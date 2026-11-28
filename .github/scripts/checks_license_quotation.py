@@ -381,7 +381,9 @@ def _selfquote_470b(ROOT, check):
 _FACES506 = (*_OUTWARD470B, "ADOPTING.md", "ACD-OSI-BOTTLENECKS*.md", "ACD-1.0.jurisdictions*.md", "*UNIQUE-READING.md")
 _NAME506 = r"[A-Z][A-Za-z'&.-]+(?: (?:[A-Z][A-Za-z'&.-]+|of|de|Pty|Ltd|Inc\.?|LLC|plc|AG|GmbH)){0,4}"
 _CASE506 = re.compile(
-    rf"(?<![\"*]){_NAME506} v\.? {_NAME506}(?=[^。\n|]{{0,40}}?(?:\b(?:19|20)\d\d\b|Cir\.|FCA|EWHC|EWCA|UKSC|UKHL|BGH|"
+    # 語の頭から拾い、除くのは引用符の中のスレッド名 ("Static v. Dynamic Linking -- redux") だけ。初版は `*` の後ろも除いたので、
+    #   斜体の判例名 (*McCallum v Projector Films*) を語の途中 ("Callum v …") から拾っていた (2026-11-29・d7)
+    rf"(?<![\"\u201c])\b{_NAME506} v\.? {_NAME506}(?=[^。\n|]{{0,40}}?(?:\b(?:19|20)\d\d\b|Cir\.|FCA|EWHC|EWCA|UKSC|UKHL|BGH|"
     r"F\.\s?(?:2d|3d|4th|Supp)|U\.S\.|S\.\s?Ct\.|判決|裁判所|Court))"
     r"|\[(?:19|20)\d\d\]\s+(?:FCA|FCAFC|HCA|EWHC|EWCA|UKSC|UKHL|NSWSC|SCC|ONCA|FC)\s+\d+"
     r"|\bBGH\b[^。|\n]{0,30}?\b[IVX]+\s?ZR\s?\d+/\d+|\b\d+\s+U\.S\.\s+\d+|\b\d+\s+F\.\s?(?:2d|3d|4th)\s+\d+"
