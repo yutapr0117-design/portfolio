@@ -85,6 +85,17 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        2026-11-27: Nelson 氏 (2003-05〜2010-12) を表に足した (d7・census_board_self_identification.py の本人の報告の語)。拾う文は
        62 → 87 で、足した日に RED になったのは 2002 年の Nelson 氏を「委員長」と書いた 2 行だけ (委員会は 2003-04 に作られた・
        同じ commit で「承認の窓口」へ直した)。日付の離れた外向きの英語 3 か所 ("committee chair said in 2002" ほか) は手で直した。
+  506. **判例を引く段落は、根拠の在りかを持つこと** (BLOCKING・2026-11-29・議題 39・d7):
+       72 の規則「記憶の判例・写しに無い条項は引かない」の判例の側。審査者と法律家が読む面 (_FACES506) で、判例の引き方 —— 英語の
+       「X v. Y」の後 40 字以内に年か裁判所の略称・判決の語があるもの、[YYYY] FCA N の形、BGH … ZR N/NN、NNN U.S. NNN、NNN F.3d NNN、
+       日本語の「○○高裁 … 令和 N 年」「（ネ）第 N 号」 —— を含む段落は、同じ段落に (a) rounds/ の path、(b) URL、(c) 「当たっていない /
+       未読 / not read」の明示のどれかを持つ。別の AI の PR (Muse・2026-11-28) が判例を根拠の在りかなしで足し、出典の無い判例が実際に
+       入りかけた (#4325 の知財高裁の判決・7f)。作った日の母数: 26 冊で英語の形 9・日本語の形 2、RED は UNIQUE-READING の BGH XII ZR 29/15
+       の 1 段落だけで、rounds/ に写しが在ったので同じ commit で path を足した。
+       **(c) は逃げ道にもなる** (7e の条件): (c) で通った段落の数を ADVISORY の行に出し、増えたら見える。**条文** (s.382・Civil Code §987・
+       UrhG 等) は対象外で、根拠の在りかの無い段落の数を ADVISORY で数えるだけ (7f の条件・BLOCKING にすると外からの条文の追記が全部止まる)。
+       **逆側**: URL が在れば、それが判決そのものかは見ない (存在の照合ではない)。事件名の形でない引き方 (「BGH の 2025 年の判決」) と、
+       対象の外の文書 (CHANGELIST・試作・readings は経緯の記録で、リストの発言の文脈として判例の名を出す) は見えない。
 """
 
 import re
@@ -357,3 +368,59 @@ def _selfquote_470b(ROOT, check):
          if _bad505 else f"Check 505: 拾えた文が {_n505} 件しか無い (25 件以上のはず。形か対象の glob が外れた)"),
         blocking=True,
     )
+
+    # ── 506. 判例を引く段落は、根拠の在りかを持つこと (BLOCKING) ─────────────────────────
+    _case_sources_506(ROOT, check)
+
+
+# 506 の対象: 審査者・採用者・法律家が読む面と、法域の分析 (除外は _SKIP_468A を流用せずここで名指す・7e の条件 (2))
+_FACES506 = (*_OUTWARD470B, "ADOPTING.md", "ACD-OSI-BOTTLENECKS*.md", "ACD-1.0.jurisdictions*.md", "*UNIQUE-READING.md")
+_NAME506 = r"[A-Z][A-Za-z'&.-]+(?: (?:[A-Z][A-Za-z'&.-]+|of|de|Pty|Ltd|Inc\.?|LLC|plc|AG|GmbH)){0,4}"
+_CASE506 = re.compile(
+    rf"(?<![\"*]){_NAME506} v\.? {_NAME506}(?=[^。\n|]{{0,40}}?(?:\b(?:19|20)\d\d\b|Cir\.|FCA|EWHC|EWCA|UKSC|UKHL|BGH|"
+    r"F\.\s?(?:2d|3d|4th|Supp)|U\.S\.|S\.\s?Ct\.|判決|裁判所|Court))"
+    r"|\[(?:19|20)\d\d\]\s+(?:FCA|FCAFC|HCA|EWHC|EWCA|UKSC|UKHL|NSWSC|SCC|ONCA|FC)\s+\d+"
+    r"|\bBGH\b[^。|\n]{0,30}?\b[IVX]+\s?ZR\s?\d+/\d+|\b\d+\s+U\.S\.\s+\d+|\b\d+\s+F\.\s?(?:2d|3d|4th)\s+\d+"
+    r"|(?:最高裁|最判|最決|知財高裁|知財高判|高裁|高判|地裁|地判|大審院)[^。\n|]{0,24}?(?:令和|平成|昭和|大正)\s?(?:元|\d+)\s?年"
+    r"|[（(](?:ネ|ワ|受|オ|行コ|行ウ|行ケ|ラ|許)[)）]\s?第\s?\d+\s?号")
+_SRC506 = re.compile(r"rounds/[\w./-]+|https?://\S+")
+_UNREAD506 = re.compile(r"当たっていない|未読|読めていない|not read|not checked|not consulted")
+_STATUTE506 = re.compile(r"(?:Civil Code|Civ\. Code|Copyright Act(?: \d{4})?|Copyright, Designs and Patents Act|UrhG|BGB|CPI|著作権法|民法)"
+                         r"\s*(?:§|s\.|ss\.|section|第|art\.|Art\.)?\s*\d+")
+
+
+def _case_sources_506(ROOT, check):
+    """506 の本体 (docstring の 506)。返り値なし。"""
+    L = ROOT / "LICENSES"
+    files = sorted({p for g in _FACES506 for p in L.glob(g)})
+    empty = [g for g in _FACES506 if not any(L.glob(g))]
+    n = unread = statute_nosrc = 0
+    bad = []
+    for f in files:
+        text = f.read_text(encoding="utf-8")
+        off = 0
+        for para in re.split(r"(\n[ \t]*\n)", text):
+            if para.strip():
+                ms = list(_CASE506.finditer(para))
+                if ms:
+                    n += len(ms)
+                    if not _SRC506.search(para):
+                        if _UNREAD506.search(para):
+                            unread += 1
+                        else:
+                            bad.append(f"{f.name}:{text.count(chr(10), 0, off + ms[0].start()) + 1} 「{ms[0].group(0)[:50]}」")
+                elif _STATUTE506.search(para) and not _SRC506.search(para):
+                    statute_nosrc += 1
+            off += len(para)
+    bad += [f"型 {g!r} に当たる文書が無い (改名・移動したなら _FACES506 を直す)" for g in empty]
+    check(bool(files) and n >= 8 and not bad,
+          f"Check 506: 審査者が読む面 {len(files)} 冊の判例の引用 {n} 件の段落が、rounds/ の写しか URL か「未読」の明示を持つ",
+          (f"Check 506: 判例を引く段落に根拠の在りか (rounds/ の path・URL・「当たっていない / 未読 / not read」) が無い {len(bad)} 件: "
+           f"{bad[:6]}。記憶で書いた判例は捏造と区別がつかない —— 写しを rounds/ に置くか (add_law_snapshot.py)、一次資料の URL と取得日を"
+           "同じ段落に書く。確かめていないなら、そう書く" if files and n >= 8 else
+           f"Check 506: 判例の引用が {n} 件しか拾えない (8 件以上のはず。形か対象の glob が外れた)"),
+          blocking=True)
+    check(True,
+          f"Check 506 (ADVISORY): 根拠の在りかの代わりに「未読」の明示で通った判例の段落 {unread} 件・条文を引くのに写しも URL も無い段落 {statute_nosrc} 件"
+          "（増えたら、逃げ道として使われていないか・条文の写しを置くべきかを読む）",
+          "", blocking=False)
