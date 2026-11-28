@@ -204,9 +204,9 @@ Dedicator を *"to the extent that person or entity holds or may hold Covered Ri
 サービス・プロバイダの責任制限・通知削除手続が主眼で、TDM の例外は入っていない
 （実務家の整理、eksiamlegal、2026-11-08 更新）。
 
-**ACD-1.0 に効く点。** タイでは学習のための複製は例外に頼れないので、1.4 §6.1 の
-*\"Computational Use of the Work is expressly permitted, for any purpose\"*（1.5 草案 §2.2 の
-*\"The licence includes any Computational Use of the Work\"*）が、例外の代わりに学習を可能にする
+**ACD-1.4 に効く点。** タイでは学習のための複製は例外に頼れないので、1.4 §6.1 の
+*"Computational Use of the Work is expressly permitted, for any purpose"*（1.5 草案 §2.2 の
+*"The licence includes any Computational Use of the Work"*）が、例外の代わりに学習を可能にする
 側に立つ。上の (1) が言う「沈黙が未解決に残すもの」とは逆に、ここでは本文の明示が例外の不在を
 埋める。同じく 1.4 §6.2・§6.3（1.5 草案 §3.1）の Reservation を置かない・撤回する旨は、
 タイには EU 指令 2019/790 第 4 条 (3) のような留保の制度が無いので、タイでは咬む相手が無い。
