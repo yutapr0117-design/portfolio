@@ -399,6 +399,20 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 506: 法律家への問いの判例 (Mission Product Holdings v. Tempnology) の段落から、rounds/ の写しの path を消す —— 記憶で書いた判例と区別がつかなくなる (2026-11-29・議題 39)",
+    "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL.md",
+    "find": "rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt",
+    "replace": "the bankruptcy snapshot",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 506: FAQ の根拠の無い段落に日本語の判例の形 (知財高裁 令和5年) を足す —— 外からの PR が出典の無い判例を足した型 (#4325・7f) を、日本語の引き方でも止める (2026-11-29・議題 39)",
+    "file": ROOT / "LICENSES" / "FAQ.md",
+    "find": "職務著作や譲渡で雇用主が権利を持つ場合、あなたは適用できる立",
+    "replace": "職務著作や譲渡で雇用主が権利を持つ場合（知財高裁 令和5年の判決のとおり）、あなたは適用できる立",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 109: living doc の一覧に無い file の名を置く —— 改名した doc が走査から黙って外れる (2026-11-26)",
     "file": ROOT / ".github" / "scripts" / "checks_canon_config.py",
     "find": '        "Claude2Claude.md",\n',
