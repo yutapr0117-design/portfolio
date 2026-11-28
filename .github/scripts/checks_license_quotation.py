@@ -96,6 +96,10 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        UrhG 等) は対象外で、根拠の在りかの無い段落の数を ADVISORY で数えるだけ (7f の条件・BLOCKING にすると外からの条文の追記が全部止まる)。
        **逆側**: URL が在れば、それが判決そのものかは見ない (存在の照合ではない)。事件名の形でない引き方 (「BGH の 2025 年の判決」) と、
        対象の外の文書 (CHANGELIST・試作・readings は経緯の記録で、リストの発言の文脈として判例の名を出す) は見えない。
+       **読んだ深さ** (72 の条件): URL は在るが rounds/ の写しが無く、「全文 / full text / 解説 / commentary / 要旨 / secondary」の語も
+       無い段落を ADVISORY で数える —— BLOCKING は在りかだけで、深さの語は人が読む。**リストの通の中で他人が引いた判例は、その通の
+       rounds/ の path で足りる** (cb の条件・判決文そのものの取得を求めない)。readings は対象外だが、可決の日に readings の
+       Hampton v. Paramount の行 (Rosen 氏 2012-03-08 の通の中の引用) にも通の写しの path を足した (72・cb の条件)。
 """
 
 import re
@@ -384,6 +388,7 @@ _CASE506 = re.compile(
     r"|(?:最高裁|最判|最決|知財高裁|知財高判|高裁|高判|地裁|地判|大審院)[^。\n|]{0,24}?(?:令和|平成|昭和|大正)\s?(?:元|\d+)\s?年"
     r"|[（(](?:ネ|ワ|受|オ|行コ|行ウ|行ケ|ラ|許)[)）]\s?第\s?\d+\s?号")
 _SRC506 = re.compile(r"rounds/[\w./-]+|https?://\S+")
+_DEPTH506 = re.compile(r"全文|full text|judgment text|解説|commentary|要旨|secondary|headnote|catchwords")
 _UNREAD506 = re.compile(r"当たっていない|未読|読めていない|not read|not checked|not consulted")
 _STATUTE506 = re.compile(r"(?:Civil Code|Civ\. Code|Copyright Act(?: \d{4})?|Copyright, Designs and Patents Act|UrhG|BGB|CPI|著作権法|民法)"
                          r"\s*(?:§|s\.|ss\.|section|第|art\.|Art\.)?\s*\d+")
@@ -394,7 +399,7 @@ def _case_sources_506(ROOT, check):
     L = ROOT / "LICENSES"
     files = sorted({p for g in _FACES506 for p in L.glob(g)})
     empty = [g for g in _FACES506 if not any(L.glob(g))]
-    n = unread = statute_nosrc = 0
+    n = unread = statute_nosrc = shallow = 0
     bad = []
     for f in files:
         text = f.read_text(encoding="utf-8")
@@ -404,6 +409,8 @@ def _case_sources_506(ROOT, check):
                 ms = list(_CASE506.finditer(para))
                 if ms:
                     n += len(ms)
+                    if not re.search(r"rounds/", para) and re.search(r"https?://", para) and not _DEPTH506.search(para):
+                        shallow += 1
                     if not _SRC506.search(para):
                         if _UNREAD506.search(para):
                             unread += 1
@@ -421,6 +428,7 @@ def _case_sources_506(ROOT, check):
            f"Check 506: 判例の引用が {n} 件しか拾えない (8 件以上のはず。形か対象の glob が外れた)"),
           blocking=True)
     check(True,
-          f"Check 506 (ADVISORY): 根拠の在りかの代わりに「未読」の明示で通った判例の段落 {unread} 件・条文を引くのに写しも URL も無い段落 {statute_nosrc} 件"
+          f"Check 506 (ADVISORY): 根拠の在りかの代わりに「未読」の明示で通った判例の段落 {unread} 件・URL だけで読んだ深さ (全文 / 解説 等) の語が無い"
+          f"判例の段落 {shallow} 件・条文を引くのに写しも URL も無い段落 {statute_nosrc} 件"
           "（増えたら、逃げ道として使われていないか・条文の写しを置くべきかを読む）",
           "", blocking=False)
