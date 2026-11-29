@@ -50,7 +50,7 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域ごとの読み・この
 | **17 U.S.C. §1202** | Cornell LII | ✅ 逐語 |
 | **11 U.S.C. §365(n)** | Cornell LII | ✅ 逐語 |
 | **消費者契約法 8 条** | e-Gov 法令 API（412AC0000000061）| ✅ 逐語 |
-| **UrhG 44b 条 / UrhG 60d 条**（Kneschke の争点）| gesetze-im-internet.de | ✅ **条文は逐語。判決本文は未取得**（openjur が captcha）|
+| **UrhG 44b 条（`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`） / UrhG 60d 条**（Kneschke の争点）| gesetze-im-internet.de | ✅ **条文は逐語。判決本文は未取得**（openjur が captcha）|
 | **HansOLG 5 U 104/24**（Kneschke 控訴審・2025-12-10）| justiz.hamburg.de の press release | ⚠ **裁判所自身の発表は逐語。判決本文ではない**（下の §9a (9)）|
 | **Jaffé v. Samsung**（Qimonda 控訴審・4th Cir. 2013-12-03）| ca4.uscourts.gov の公刊判決 PDF | ✅ **判決本文を全文（64,760 文字）**（下の §9a (10)）|
 | **CPI L121-4 / L121-7**（droit de retrait）| Légifrance LEGIARTI000006278894 / LEGIARTI000006278899 | ✅ **2026-11-08 に逐語**（L121-4 は断片を繋いだもの・下の §9a (11)）|
@@ -180,18 +180,18 @@ Dedicator になれば、**§14.1 の全部免責は 8 条 1 項 1 号で無効*
 **§14.2 の「法が許す最大の範囲」はそのための条だが、8 条は「無効とする」と書いており、
 縮減で救えるかは条文からは決まらない。**
 
-#### (8) UrhG UrhG 44b 条 / UrhG 60d 条 —— 条文は逐語、判決は未取得
+#### (8) UrhG 44b 条 / UrhG 60d 条 —— 条文は逐語、判決は未取得
 
-> **UrhG 44b 条 (3)** *Nutzungen nach Absatz 2 Satz 1 sind nur zulässig, wenn der Rechtsinhaber sich diese
+> **UrhG 44b 条 (3)（`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`）** *Nutzungen nach Absatz 2 Satz 1 sind nur zulässig, wenn der Rechtsinhaber sich diese
 > **nicht vorbehalten** hat. Ein Nutzungsvorbehalt bei online zugänglichen Werken ist nur dann
 > wirksam, wenn er **in maschinenlesbarer Form** erfolgt.*
 
 **§6.2 が名指ししているもの**（*"no notice, marking, metadata, protocol element, header, robots
-directive, or other signal … is to be read as a Reservation"*）**は、まさに UrhG 44b 条(3) が
+directive, or other signal … is to be read as a Reservation"*）**は、まさに UrhG 44b 条(3)（`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`） が
 「機械可読な形式でのみ有効」と述べている当のものである。** **§6.2 は抽象的な用心ではなく、
 名前のある制度に対応している**（§12.4 と 60 条の関係と同じ形）。
 
-**⚠ 逆側**: **UrhG 60d 条（学術研究のための TDM）には `vorbehalten` の語が無い** ——**opt-out が無い。**
+**⚠ 逆側**: **UrhG 60d 条（`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`）（学術研究のための TDM）には `vorbehalten` の語が無い** ——**opt-out が無い。**
 **したがってドイツにおける §6 の追加価値は、研究機関に対しては小さく、商用の TDM に対して大きい。**
 **日本の 30 条の 4 について出した結論と同じ形である** ——**主張を弱い方へ言い直す。**
 
@@ -220,7 +220,7 @@ ki-und-urheberrecht-hanseatisches-oberlandesgericht-weist-berufung-zurueck-11265
 
 **決まったことは 4 つ**（いずれも我々の §6 に直接当たる）:
 
-1. **UrhG 44b 条の適用が認められた** ——*"Deren Anwendbarkeit hatte das Landgericht … noch
+1. **UrhG 44b 条（`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`）の適用が認められた** ——*"Deren Anwendbarkeit hatte das Landgericht … noch
    offengelassen"*。**第一審が開いたままにした点を、控訴審が閉じた。**
 2. **エージェンシーが置いた利用留保は権利者に帰属させられる** ——
    *"müsse ein von dieser aufgestellter Nutzungsvorbehalt auch ihm als Rechtsinhaber zugerechnet
@@ -307,7 +307,7 @@ ACD が採るのは別の経路で、**(a) §3 の surrender は完了した行�
 逐語と読みは §4 に置いた。**レビューの主張（撤回権の事前放棄は無効とされる蓋然性）は構造として当たる**
 —— L121-4 は譲渡の後でも撤回を認め、§2.2 の irrevocable はそれを事前に排除できない。**射程は述べられて
 いたより狭い**: ソフトウェアの著作者は L121-7 2° によりこの権利を行使できず、残るのはソフトウェアでない
-Work（データセット、文書）である。ドイツの UrhG 42 条も同じ形の撤回を定める（§3）。
+Work（データセット、文書）である。ドイツの UrhG 42 条（`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`）も同じ形の撤回を定める（§3）。
 
 ### 9b. 外から渡された法令のまとめの記述を照合した（2026-11-20・portfolio-50）
 
