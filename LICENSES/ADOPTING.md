@@ -103,7 +103,13 @@ narrow band where those assumptions fail together.
    your copy may leave it out.
 3. **Add the notice** from §16.1 of that text, with the location of your copy. If you only place the licence
    text in a `LICENSE` file, put the notice, or at least the line `SPDX-License-Identifier: LicenseRef-ACD-1.4`,
-   at its head: the text speaks of applying the Dedication by a notice (§16.1).
+   at its head: the text speaks of applying the Dedication by a notice (§16.1). Put the notice where a
+   later buyer of the copyright would see it — the head of the `LICENSE` file in the root of the
+   repository, not a marker buried in one file of a large codebase. In the United Kingdom a licence
+   binds a later owner except a purchaser in good faith for value without notice of it (CDPA 1988
+   s.90(4)), and a buyer who never saw the notice is the case the statute leaves to the law; whether a
+   buyer who skipped the ordinary inquiries is fixed with constructive notice turns on gross negligence,
+   which no copyright case we have read decides ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 1(l)).
 4. **Mark anything the Dedication does not cover.** If your work includes material under other
    terms, mark it in a form that travels with the work (§2.6 asks this of a Dedicator for material a contributor said is not under the Dedication, or that §1.9 excludes; doing the same for any other material is good practice), so that a person or a
    program can tell what is excluded. The text names no standard; forms that say *which* material
@@ -165,7 +171,11 @@ are signed by GitHub itself (GitHub Docs, "About commit signature verification")
 (15 U.S.C. §7001(a)) reaches only transactions in or affecting interstate or foreign commerce, and
 a "transaction" under §7006(13) is conduct "between two or more persons", so whether it reaches a
 unilateral public dedication is unsettled. One form that fits the notice in §16.1 is to add, under it,
-`Signed: <name>, <date>`. No lawyer has checked any of this.
+`Signed: <name>, <date>`. That example does not by itself state the waiver expressly: the §16.1 notice
+says only that no rights are reserved, and the waiver's wording is in §12.1 of the text the notice
+points to. Whether that satisfies California's requirement that a waiver be in a writing "expressly so
+providing" (Civil Code §987(g)(3); https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=987.&lawCode=CIV) has not been checked, and no California case we have found decides
+whether a signed notice that points to the text is enough. No lawyer has checked any of this.
 
 **If you only mention ACD, say so.** In your own work, the identifier (`ACD-1.4`), an SPDX tag, or
 the name with its version can be read as a notice that applies the text to the material it
