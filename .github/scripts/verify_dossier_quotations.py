@@ -679,6 +679,22 @@ def attribution(root="."):
                         and not _REPORTED.search(_seg[_role[-1].end():])):
                     tally["役か文書が述べる (直前の名に帰属しない)"] += 1
                     continue
+                # 直前の名の後ろの助詞で話し手を選ぶ (2026-11-29・d7): 「Cowan 氏が Nelson 氏に *"…"*」「Chestek 氏は McCoy 氏の募集に対し *"…"*」
+                #   のように、最後の名が「に・の・へ・と」を伴うなら、その人は宛先か持ち主で話し手ではない。話し手は「は」を伴う最後の名、
+                #   無ければ「が」を伴う最後の名。どちらも無ければ話し手を名で書いていないので帰属しない (「前日の Swiger 氏への返事では」)
+                _pm = [(m.group(1), re.match(r"\s*(?:\d{4}(?:-\d{2}){0,2}\s*)?(?:[（(][^）)]*[）)]\s*)?(への|は|が|に|の|へ|と)?", pre[m.end():]).group(1))
+                       for m in re.finditer(r"([A-Z][a-zA-Z'\-]+) 氏", pre)]
+                #   「の」は「X 氏の *"…"*」(X の言葉) が多いので、「X 氏の問い・募集 … に対し / に」の形だけを宛先と読む (初版は「の」「と」も
+                #   宛先とし、一致が 1635 → 1564 に落ちた)
+                _lastseg = pre[[m.end() for m in re.finditer(r"[A-Z][a-zA-Z'\-]+ 氏", pre)][-1]:] if _pm else ""
+                _to = _pm and (_pm[-1][1] in ("に", "へ", "への")
+                               or (_pm[-1][1] == "の" and re.search(r"に対し|(?:問い|募集|提案|返事)[^*。]{0,20}?に", _lastseg)))
+                if names and not _post and not _cell_names and _to:
+                    _sp = [n for n, p in _pm if p == "は"] or [n for n, p in _pm if p == "が"]
+                    if not _sp:
+                        tally["話し手を名で書いていない (直前の名は宛先か持ち主)"] += 1
+                        continue
+                    names = [_sp[-1]]
                 if _post:
                     names = [_post.group(1)]
                     pre = ""
