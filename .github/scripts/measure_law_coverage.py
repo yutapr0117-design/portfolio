@@ -98,10 +98,34 @@ def unapplied() -> list[tuple[str, str]]:
         mir = ROOT / "docs" / "files" / "LICENSES" / "rounds" / f"{p.name}.md"
         rm = re.search(r"^\*\*当てる条の取り下げ\*\*[:：](.*)$", mir.read_text(encoding="utf-8"), re.M) if mir.exists() else None
         withdrawn = set(re.findall(r"§(\d+\.\d+)", rm.group(1))) if rm else set()
+        # ヘッダが提出対象と別の版の条番号を名乗る写し (「Applied to: ACD-1.5 draft Sections 2.5, 2.6」) は、読みの台帳 (§18・jurisdictions・
+        #   §19) が提出対象の番号で書かれているので、CLAUSE-MAP で提出対象の番号へ読み替えてから照らす (2026-11-29・d7): 1.5 草案は番号を
+        #   総替えしたので、11-28 以降に置いた写しは、当てた段落が在るのに「当てていない」と出ていた (12 組・7e の報告)
+        ver = re.search(r"^Applied to: (ACD-\d+\.\d+)", p.read_text(encoding="utf-8")[:2000], re.M)
+        alias = _alias_to_target(ver.group(1)[4:]) if ver else {}
         for c in sorted(set(re.findall(r"\d+\.\d+", a.group(1))) if a else (), key=ckey):
-            if c not in cited.get(p.name, set()) and c not in withdrawn:
-                out.append((p.name, c))
+            hit = cited.get(p.name, set()) & ({c} | alias.get(c, set()))
+            if not hit and c not in withdrawn:
+                out.append((p.name, c if c not in alias else f"{c}（{ver.group(1)} の番号・提出対象では §{' / §'.join(sorted(alias[c], key=ckey))}）"))
     return out
+
+
+def _alias_to_target(v: str) -> dict[str, set[str]]:
+    """版 v の条番号 → 提出対象の版の条番号の集合 (CLAUSE-MAP-<提出対象>-<v>.tsv の逆引き)。同じ版か表が無ければ空。"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from _lib_dossier import submission_target_version
+    tv = submission_target_version(L)
+    p = L / f"CLAUSE-MAP-{tv}-{v}.tsv"
+    if v == tv or not p.exists():
+        return {}
+    inv: dict[str, set[str]] = {}
+    for line in p.read_text(encoding="utf-8").splitlines():
+        c = line.split("\t")
+        m = re.match(r"(\d+\.\d+)", c[0])
+        if m and len(c) >= 2:
+            for b in re.findall(r"\d+\.\d+", c[1]):
+                inv.setdefault(b, set()).add(m.group(1))
+    return inv
 
 
 def main(argv: list[str]) -> int:
