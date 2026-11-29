@@ -277,7 +277,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > Holdings v. Tempnology* (2019) held that rejection of a contract *"operates not
 > as a rescission but as a breach"* and *"cannot rescind rights that the contract
 > previously granted"*, so even if the Dedication were treated as executory,
-> rejection would not erase the rights already given (`jurisdictions.md` §5).
+> rejection would not erase the rights already given (`jurisdictions.md` §5;
+> the opinion's text is in `rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt`).
 > The honest limit is that whether a court treats the Dedication as executory,
 > and whether § 365(n) reaches it, is open. The licences are inside the
 > definition of "intellectual property" that § 365(n) protects — the copyright
