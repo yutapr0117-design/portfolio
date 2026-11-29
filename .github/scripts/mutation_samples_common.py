@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""mutation_samples_common.py — 共有パス定数 (ROOT / CHECK) for mutation_samples*.py
+"""mutation_samples_common.py — mutation_samples*.py が共有する値と、anchor の当て方
 
-mutation_samples.py / mutation_samples_archive.py が共通で参照する ROOT / CHECK を
-単一定義する小モジュール (循環 import 回避 + 重複排除)。データは持たない。ロジックは anchor の当て方 (find_spans / apply_mutation) だけを持つ。
+持つもの (mutation のデータは持たない):
+  1. パスの定数 (ROOT / CHECK)。循環 import を避けるための単一の定義。
+  2. 版から導く値 (CURRENT_DRAFT・CURRENT_CHANGES・FROZEN_PREVIOUS・UNIQUE_READING・APPLIED_ID・SUBMISSION_TARGET・NEXT_CHECK・NO_OTHER_SIDE)。
+     版を確定した日・提出対象を替えた日に、版を決め打ちした mutation が的を外して黙って SURVIVED するのを防ぐ (2026-10-26 の 468i・11-24 の 2 件)。
+  3. anchor の当て方 (find_spans / apply_mutation)。Check 362・420・mutation_probe・prepare_version_freeze が同じ当て方を使う。
+2026-11-29: 予算 60 行は 1 だけを持っていた頃の値で、2・3 を足した後は advisory が鳴り続けていた —— 役に合わせて 150 にした (file-size-budget.md)。
 """
 from __future__ import annotations
 
