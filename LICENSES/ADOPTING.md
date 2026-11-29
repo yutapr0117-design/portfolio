@@ -24,8 +24,8 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   way it reaches that recipient only, and no lawyer has checked how it applies here.
 - **You give up credit.** Nobody has to keep your name or any notice (§10.2).
 - **You give up more patent rights than most licences ask.** The patent licence has no condition
-  and you cannot terminate it (§8.2), and it reaches models and outputs that result from using the
-  work (§8.4). If you hold a patent on a method your work explains, read
+  and you cannot terminate it under the Dedication (§8.2), and it reaches models and outputs that result from Computational Use of the
+  work where the infringing feature results, in whole or in part, from the content of the work (§8.4). If you hold a patent on a method your work explains, read
   [FAQ A32](FAQ.md) before you apply it. A claim you own is granted even if you have already
   licensed it exclusively to someone else, so check that first (errata [E91](ACD-1.0.errata.md)).
 - **You give up some claims that are not about copyright.** In 1.2 to 1.4, §5.1 also promises not to
@@ -53,8 +53,8 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   In ACD-1.4, §5 leaves alone your rights in other material you make, and the terms of a service through
   which you run the work without handing out a copy. But where such material contains a copy of the work
   or of part of it, §5 reaches your terms to the extent they restrict what may be done with that copy
-  (§5.2, final paragraph); we read a service's output as such material. Who may use the service, and a
-  payment for it, stay yours (§5.2(b)). 1.0 to 1.3 have no such carve-out: their §5.2(b) bars any
+  (§5.2, final paragraph); we read a service's output as such material. The terms on the use of such a service stay yours (§5.2, final paragraph), and §5.2(b) excepts a payment
+  You agreed to make for providing a copy or for a service that is not permission to use the work. *(2026-11-29: matched to the ACD-1.4 text.)* 1.0 to 1.3 have no such carve-out: their §5.2(b) bars any
   obligation in respect of the work imposed by terms of service, without exception for a service.
 - **Check your site's terms of service before you apply it.** In every version, §5.2(b) is a promise not to
   impose, by contract or terms of service, any obligation in respect of the work that the Dedication does
@@ -78,7 +78,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   disposition, operation of law (s.90(1)) — and abandonment is not among them, and there is no
   register for recording one as there is in the United States. Whether §3.1 puts the Work in the
   public domain in the UK is not established; what protects a recipient there is the §4.1 licence
-  and the covenant in Section 12.2 of ACD-1.4, not the surrender alone
+  and the covenants in Section 5 of ACD-1.4 (and, for moral rights, Section 12.2), not the surrender alone
   ([`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §7).
 
 ## When something else is better
@@ -105,7 +105,7 @@ narrow band where those assumptions fail together.
    text in a `LICENSE` file, put the notice, or at least the line `SPDX-License-Identifier: LicenseRef-ACD-1.4`,
    at its head: the text speaks of applying the Dedication by a notice (§16.1).
 4. **Mark anything the Dedication does not cover.** If your work includes material under other
-   terms, §2.6 has you identify it in a form that travels with the work, so that a person or a
+   terms, mark it in a form that travels with the work (§2.6 asks this of a Dedicator for material a contributor said is not under the Dedication, or that §1.9 excludes; doing the same for any other material is good practice), so that a person or a
    program can tell what is excluded. The text names no standard; forms that say *which* material
    is excluded include a per-file `SPDX-License-Identifier`, REUSE's `.license` files or
    `REUSE.toml`, and the `license` field of a dataset or model card naming the files it covers. A
