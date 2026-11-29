@@ -86,8 +86,8 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > one?"* (individual capacity, not an OSI position).
 >
 > **ACD-1.0 is fungible in exactly that sense, and this is checkable rather than argued.** §10.2
-> states a recipient need not give attribution or reproduce any notice; §4.3 and §10.1 attach no
-> condition of any kind. So the two costs a new licence usually imposes — compatibility analysis
+> states a recipient need not give attribution or reproduce any notice; §4.3 attaches no condition to the licence and §10.1 imposes none
+> upon You in respect of the Work, other than in Your capacity as a Dedicator. *(2026-11-29: matched to the ACD-1.4 text.)* So the two costs a new licence usually imposes — compatibility analysis
 > and notice bookkeeping — are near zero here, in both directions: code under ACD-1.0 combines
 > into a 0BSD project and the reverse, with nothing to track. **That is the honest answer to
 > "why another one": not that it is better in the category, but that the category's cost of
@@ -164,8 +164,8 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 >
 > **This is not a claim to be freer than 0BSD.** It is a claim that **the same freedom is
 > legible on three axes where the incumbent text is simply absent** — and §6.5 states why
-> legibility is the point: *a permission an automated system cannot determine is not, for a
-> work meant to be learned from, a permission at all.*
+> legibility is the point: *"a permission that an automated system cannot determine is, for the purposes
+> of a work meant to be learned from, no permission at all"*.
 >
 > **⚠ And the strongest counter, in the same breath.** A reviewer can answer that a grant of
 > everything **already** reaches all three, so the explicit text buys nothing and costs length —
@@ -252,8 +252,8 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > The incumbents are condition-bearing by design — attribution, notice retention, source
 > disclosure, reciprocity. An AI amendment would most naturally take the form of *permission to
 > train, subject to the existing conditions*. That is a coherent and probably good design. It is
-> not this one: §4.3 attaches no condition of any kind and §10.1 says so for the whole
-> instrument, so **there is no condition for a machine to satisfy, and therefore nothing for a
+> not this one: §4.3 attaches no condition of any kind and §10.1 says so for everything in respect of the Work
+> (the only conditions in the text are on distributing the licence text itself, §16.4) *(2026-11-29: matched to the ACD-1.4 text.)*, so **there is no condition for a machine to satisfy, and therefore nothing for a
 > compliance step to check.**
 >
 > **3. Computational use is defined once, at the top, rather than added at the edge.**
@@ -273,7 +273,7 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > - **No patent retaliation** (§8.2, expressly) — OpenMDW and MG-BY both terminate on suit, and
 >   many reviewers regard defensive termination as a feature.
 > - **A patent grant this broad is expensive for a patent holder** — an organisation that wants
->   to keep its patents cannot use this instrument (`against.md` #16).
+>   to keep the patents its work embodies, as to the acts §8.1 and §8.4 describe, cannot use this instrument (`against.md` #16).
 > - **Unfamiliarity.** Apache-2.0 with an AI clause is a document every legal team has already
 >   read. This is not, and that is a real adoption cost, not a rhetorical one.
 > - **No steward, no adoption, no legal review** (`against.md` #1, #4, #10).
@@ -348,7 +348,7 @@ rule of thumb であって規則でもない。**
 >
 > | The 2012 objection to CC0 | ACD-1.0 |
 > |---|---|
-> | The patent carve-out **weakens estoppel defences** | §2.5 builds estoppel deliberately: the Dedicator declares that reliance "is the purpose of this Dedication and not merely a foreseeable consequence of it", will not assert the instrument is "revocable or ineffective for want of consideration or formality" （**1.0 は "revocable, unsupported, or otherwise ineffective" と述べていた** —— 1.1 の圧縮で "unsupported, or otherwise" が落ちた。**意味は "ineffective for want of consideration" に吸収されており、この答えは後継でも成立する**）, and "is estopped from doing so to the extent the law of any jurisdiction gives that principle effect." Where CC0's language was said to erode the defence, §2.5 is drafted to supply it |
+> | The patent carve-out **weakens estoppel defences** | §2.5 builds estoppel deliberately: the Dedicator declares that reliance "is the purpose of this Dedication and not merely a foreseeable consequence of it", covenants not to assert that, "for want of consideration or formality, this Dedication is revocable or ineffective" （**1.0 は "revocable, unsupported, or otherwise ineffective" と述べていた** —— 1.1 の圧縮で "unsupported, or otherwise" が落ちた。**意味は "ineffective for want of consideration" に吸収されており、この答えは後継でも成立する**）, and "is estopped from doing so to the extent the law of any jurisdiction gives that principle effect." Where CC0's language was said to erode the defence, §2.5 is drafted to supply it |
 > | The carve-out **puts users on notice** of patent risk, raising exposure | There is no carve-out to give notice of. §8.1 grants a patent licence; §8.4 extends it to computational use, models and outputs; §8.3 states in terms that nothing "reserves, preserves, or leaves unaffected any patent right of the Dedicator", because "a dedication that gives away copyright while withholding patent" leaves the recipient exposed |
 > | Fixing it would require a new version CC could not then produce | Not applicable — ACD-1.0 was drafted with §8 in place from the first published version |
 >
@@ -493,7 +493,7 @@ rule of thumb であって規則でもない。**
 > 2. **OpenMDW covers trade secret rights and ACD-1.0 does not.** For model weights — where
 >    protection may rest on confidentiality rather than copyright — that is a real gap on our
 >    side. (Whether licensing a trade secret has legal meaning was itself questioned in OpenMDW's
->    review, so the advantage is contested rather than settled.)
+>    review, so the advantage is contested rather than settled.) *(2026-11-29, for the version to be submitted: ACD-1.4 still names no trade-secret right, but §5.1's second sentence, present from 1.2, is a covenant not to assert *"any claim or cause of action, whether now known or unknown, that treats as wrongful, or as without legal basis, a use of the Work that this Dedication permits or purports to permit"*, which reaches a trade-secret claim against a recipient's use. It is a covenant, not a grant, and leaves the Dedicator's rights against third parties in place — `FAQ.md` A31.)*
 > 3. **Both have institutional stewards.** ACD-1.0 has one individual (adverse fact #10).
 >
 > **Where ACD-1.0 differs, and it is not only in its favour.**
@@ -548,7 +548,7 @@ rule of thumb であって規則でもない。**
 （`clause-reference.md` は最初からそう書いていた）。**ACD-1.4 では、その利益は法域を問わず残る** ——
 ACD-1.4 の §12.1 は人格権を**放棄**し、§12.2 は不行使を約束して同意する。その約束と同意は
 *"given for every jurisdiction, whether or not Section 12.1 has effect there"*（T101）。§12.5 は、
-§11.3 に当たる行為（偽りの著作者表示）へ §12.1 の放棄も §12.2 の約束と同意も及ばないと定め、
+§11.3 に当たる行為（Dedicator が著作し、推奨し、承認し、後援し、または関係があるとの偽りの表示・2026-11-29 に本文の列に揃えた）へ §12.1 の放棄も §12.2 の約束と同意も及ばないと定め、
 その利益は *"survives all three"* と書く。
 
 **1.0 の形（記録として・書き換えない読み）**: 1.0 の §12.2 は「人格権が放棄不能である法域では
@@ -579,17 +579,17 @@ ACD-1.4 の §12.1 は人格権を**放棄**し、§12.2 は不行使を約束�
 >
 > - **GPL-2.0 / GPL-3.0** require that derivative works be distributed under the same terms
 >   and that source be made available. **AGPL-3.0** extends that to network use. Those are
->   conditions, and this instrument is built on having none (Section 10.1) — not because
+>   conditions, and this instrument is built on having none in respect of the Work (Section 10.1) — not because
 >   conditions are bad, but because the work exists to be absorbed by systems that cannot
 >   accept terms (Section 1.6 speaks of automated actors, Section 2.3 removes acceptance).
 >   A model trained on a corpus cannot "distribute the corresponding source".
 > - **LGPL** and **MPL-2.0** are weaker but still conditional: MPL is file-level copyleft with
->   a patent grant and **patent retaliation**. Section 8.2 explains why retaliation is
->   deliberately absent here.
+>   a patent grant and **patent retaliation**. Section 8.2 explains that the absence of retaliation
+>   *"follows from the structure of this Dedication rather than from a policy preference expressed here"*. *(2026-11-29: matched to the ACD-1.4 text.)*
 > - **EUPL-1.2** is a copyleft licence published in the official EU languages, all equally
 >   authentic, with a compatibility list for other copyleft licences. Its multilingual design
 >   is a genuinely good idea and Section 16.4 borrows the spirit — translations may circulate
->   under the same name — but Section 15.4 keeps English authoritative rather than making
+>   under the same name if identified as translations and stating that the English text prevails — but Section 15.4 keeps English authoritative rather than making
 >   every language equally binding, because a licence that imposes no condition has far less
 >   to lose from a translation dispute than one that does.
 >
@@ -621,7 +621,7 @@ ACD-1.4 の §12.1 は人格権を**放棄**し、§12.2 は不行使を約束�
 >
 > ACD-1.0 has **no** enumerated prohibitions, no acceptable-use policy, and no scale
 > threshold. Section 6.1 permits computational use **for any purpose**; Section 4.3 excludes
-> conditions on "field of use" and on "the identity, character, or purpose of the user" in
+> conditions on "field of use", on "the identity, character, size, revenue, or purpose of the user", and on "the scale of use or the number of users served" in
 > terms. Section 6 exists to *remove* doubt about permission, not to add limits.
 >
 > If the committee's instinct on seeing "machine learning" in a licence is "here comes
@@ -725,7 +725,7 @@ ACD-1.4 の §12.1 は人格権を**放棄**し、§12.2 は不行使を約束�
 >    managed service — do not use this. Section 4.3 forecloses every such condition, and a
 >    licence cannot both be unconditional and carve out a use.
 > 3. **Do you hold patents that read on the work?** If yes and you are not willing to license
->    them, do not use this. Section 8.3 rejects any reading that preserves them.
+>    them, do not use this. Section 8.3 says that, as to the acts Sections 8.1 and 8.4 describe, nothing in the Dedication reserves or preserves a claim they reach. *(2026-11-29: matched to the ACD-1.4 text.)*
 >
 > If all three answers are "no", the remaining question is whether an existing unconditional
 > licence already covers your case. If your work is software only, and you do not care about
