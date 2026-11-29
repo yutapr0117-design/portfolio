@@ -78,7 +78,7 @@ Any output violating one of these is self-rejected before delivery.
 | :-- | :-- |
 | Canon: C1–C7 full text, KERNEL roles, output rules, Session Records, v80+ track | `AI2AI.md` |
 | Ground truth: entity, project history, AIO declarations | `llms-full.txt` (alias `llms.txt`, `.well-known/llms.txt`) |
-| What each consistency check guards + how to add one | `docs/architecture/check-repository-consistency-map.md`; the script's own docstring is the inventory → `.github/scripts/check_repository_consistency.py` |
+| What each consistency check guards + how to add one | `docs/architecture/check-repository-consistency-map.md` (Checks below 400) and `check-repository-consistency-map-2.md` (Check 400 and up — **new Checks go at the end of map-2**); the script's own docstring is the inventory → `.github/scripts/check_repository_consistency.py` |
 | Verification runbook (layers, expected outputs, measured baselines) | `docs/architecture/total-check-runbook.md` (§9 = the authoritative measured numbers) |
 | `main.js` decomposition plan + stage gates | `docs/architecture/main-js-extraction-map.md` |
 | Maintainability map + per-increment changelog | `docs/architecture/repository-maintainability-map.md` |

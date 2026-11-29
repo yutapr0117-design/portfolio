@@ -52,7 +52,7 @@ Status        : SUBORDINATE — `/CLAUDE.md` at repo root is the primary router.
 1. `/verify` must exit 0.
 2. AIO digest chain consistent (`python3 .github/scripts/check_aio_digests.py` exit 0).
 3. New invariants machine-enforced via a `check_repository_consistency.py` Check entry (Check 45 self-integrity holds).
-4. Canonical docs (check-repository-consistency-map.md / total-check-runbook.md §9 / file-size-budget.md) synced.
+4. Canonical docs (check-repository-consistency-map.md + check-repository-consistency-map-2.md — new Check rows go at the end of map-2 / total-check-runbook.md §9 / file-size-budget.md) synced.
 5. `/deliver` produced the mandatory deliverable format (changed-file blocks + alphabetical paths in chat body + `git add <explicit paths>` + summary).
 
 ## Non-overlap with `/CLAUDE.md`
