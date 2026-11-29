@@ -163,6 +163,27 @@ def resolve_numbers_only(text: str) -> tuple[str | None, list[str]]:
                 MOVED_RECENT.append(mt.group(1))
             return ours
         if all(ln.startswith("|") for ln in o + t):
+            bl = base.splitlines(keepends=True)
+            # 元の行 (diff3 の段) が在り、3 つの側の行数が同じ塊は、行ごとに 3-way で解く (2026-11-29・d7): 片側だけが変えた行は
+            #   その側を採り、両側が同じに変えた行はそれを採り、両側が別々に変えた行は解かない。下の「main 側に無い行を足す」だけの
+            #   解き方は、main が B1・B2 を、PR が B3 を変えた BOTTLENECKS の塊 (#4367) で、PR 側の古い B1・B2 と新しい B3 を
+            #   main 側の行の後に足し、B1〜B3 が 2 行ずつになった (古い行が戻る・Check 420 が mutation の anchor の重複で偶然止めた)
+            if bl and len(o) == len(bl) == len(t):
+                out_rows = []
+                for oi, bi, ti in zip(o, bl, t):
+                    if oi == bi or oi == ti:
+                        out_rows.append(ti)
+                    elif ti == bi or re.sub(r"\d", "0", oi) == re.sub(r"\d", "0", ti):
+                        out_rows.append(oi)
+                    else:
+                        bad.append("両側が同じ表の行を別々に書き換えた: " + bi[:70])
+                        return m.group(0)
+                return "".join(out_rows)
+            # 行数が違う塊で、PR 側が書き換えた元の行が main 側に元のまま残るなら、どの行を置き換えるか決められないので止める
+            if bl and any(ln in o and ln not in t for ln in bl if ln.strip()):
+                bad.append("PR 側が書き換えた表の行が main 側に元のまま在る (行数が違い、置き換える行を決められない): "
+                           + next(ln for ln in bl if ln in o and ln not in t)[:70])
+                return m.group(0)
             # 表の行は、先頭のセル (path や番号) が main 側に在る行を足さない —— 同じ path の行を両側とも残すと、予算表 (§2) に
             #   同じ file の行が 2 つ並び Check 424c で止まった (2026-11-16・50 の報告・#3369 と #3372)。数は sync が実測から直す
             #   先頭のセルで同じ行と見なすのは、セルが path か番号のとき (予算表・反映の表) だけ。rounds/README の在庫表のように
@@ -171,7 +192,7 @@ def resolve_numbers_only(text: str) -> tuple[str | None, list[str]]:
                 c = ln.split("|")[1].strip() if ln.count("|") >= 2 else ln
                 return c if re.fullmatch(r"`?[\w./\-]+/[\w./\-]+`?|`?[\w.\-]+\.(?:md|txt|py|js|json|yml)`?(?: \d+\.\d+)?|\d+(?:\.\d+)?", c) else ln
             have = {key(ln) for ln in o}
-            _rest = [ln for ln in t if ln not in o and key(ln) not in have]
+            _rest = [ln for ln in t if ln not in o and key(ln) not in have and ln not in bl]  # 元の行は PR が足した行ではない
             if _both and any(key(ln) == ln for ln in _rest):  # path でない行を両側が書き換えた
                 bad.append("両側が同じ表の行を書き換えた: " + _both[0][:70])
                 return m.group(0)
