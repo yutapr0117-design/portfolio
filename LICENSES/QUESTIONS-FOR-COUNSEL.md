@@ -30,7 +30,7 @@ steward read ACD-1.0 in full before posting it. Neither has been reviewed by a l
 
 ## 1. Can a surrender and a licence of the same rights stand side by side? (§2.3, §3, §4, §4.4)
 
-**The clauses.** §3.1 surrenders all Covered Rights and places the Work in the public domain
+**The clauses.** §3.1 surrenders all Covered Rights in the Work *"to the fullest extent permitted by the law of each jurisdiction"*, and places the Work in the public domain
 *"in each jurisdiction that gives effect to such an act"*; §3.3 waives where surrender is not
 possible. §4.1 licenses the same rights *"for any purpose whatsoever"*, and §4.4 says the licence
 *"is granted independently of Section 3, and not as a fallback for it: it is granted whether
@@ -235,7 +235,7 @@ embedding, or output resulting from that use"*, limited to claims *"whose infrin
 the use of the Work"* — *"a question of causation and not of quantity"*. ACD-1.4 replaces
 that limit (2026-11-04): a claim is reached only where *"the feature that infringes it results, in
 whole or in part, from the content of the Work"*, and *"a feature that the Work teaches or embodies is
-taken so to result"*. §8.2 makes both unconditional and non-terminable; §8.6 adds a covenant not to assert. In ACD-1.3 the covenant
+taken so to result"*. §8.2 makes both unconditional and not terminable *"by the Dedicator under this Dedication"*; §8.6 adds a covenant not to assert. In ACD-1.3 the covenant
 arises where a licence is held ineffective; ACD-1.4 gives it for every jurisdiction without
 waiting for a licence to be held ineffective (2026-11-01; since T86 it says *"it is given for every
 jurisdiction"*, not that it operates there), because a covenant that arises only on a holding does not
@@ -256,7 +256,7 @@ in question, without breaching an obligation to or paying another person; errata
 that definition is the right one is part of the question.
 (b) A causal limit with no threshold may be read as too indefinite to operate, or as reaching any
 model that has once processed the Work; the 1.4 wording tests the infringing feature rather than the
-model, and a licensee must show that the feature came from the Work or that the Work teaches it. (c) We have not examined how an unconditional,
+model, and a licensee must show that the feature results, in whole or in part, from the content of the Work, or that the Work teaches or embodies it. (c) We have not examined how an unconditional,
 non-terminable patent licence to the public interacts with the Dedicator's other patent licensing.
 One form of that interaction was raised against CC0 in 2012: Bruce Perens wrote that a party that
 *"has licensed a patent and dedicates the software exercising that patent is obligated to help the
@@ -281,7 +281,7 @@ derived from it"*, and §8.4 followed it. Did that list leave out an act a natio
 as export and lending (Japan, Patent Act Art. 2(3)) or possession (Germany, PatG §9)? We had added
 *"otherwise practise"* so that it should not, and we have not tested the phrase. **ACD-1.4 answers this part (trial T94).** The list now reads *"make,
 have made, use, offer, sell, lend, lease, import, export, keep, possess, and otherwise practise or transfer
-the Work or anything derived from it"*, in §8.1 and in §8.4, so the acts that Japanese, German and United
+the Work or anything derived from it"* in §8.1, and the same verbs with *"any model, parameter set, weight, embedding, output, or other data, in each case resulting from Computational Use of the Work"* as their object in §8.4, so the acts that Japanese, German and United
 Kingdom patent law name are in the words. *"offer"* replaces *"offer to sell"* because those laws also
 count an offer to use a patented method; it is wider than the *"offer to sell"* of 35 U.S.C. §271(a) and
 of Apache-2.0 §3. *"otherwise practise"* stays for any act a law names that the list still misses.
@@ -315,7 +315,7 @@ it in Japan (civil code article 537, the beneficiary's declaration) is the fourt
 
 ## 3. Are the moral-rights covenants enforceable where waiver is not? (§12.1 to §12.5)
 
-**The clauses.** §12.1 waives Moral Rights to the extent the law permits. In ACD-1.3 §12.2 replaces the
+**The clauses.** §12.1: *"To the fullest extent permitted by the law of each jurisdiction, the Dedicator waives and agrees not to assert Moral Rights in the Work."* In ACD-1.3 §12.2 replaces the
 waiver, where moral rights are inalienable, with a covenant not to exercise them against You. ACD-1.4
 adds, in a sentence of its own, the Dedicator's consent to the acts the rights would otherwise forbid ((e)
 below), and since trial T101 gives the covenant and the consent *"for every jurisdiction, whether or not
@@ -389,7 +389,7 @@ inviting the reading that the covenant alone was not meant to suffice? ACD-1.4 a
 
 **The clause.** *"A Contribution is submitted under this Dedication, and the person making it
 becomes a Dedicator as to that Contribution, unless they state otherwise at the time of
-submission."* A Contribution is material *"intentionally"* submitted for inclusion.
+submission."* A Contribution is material *"intentionally"* submitted to the Dedicator or to a repository or forum offering the Work with a notice of this Dedication, for inclusion in the Work (§1.9).
 
 **Why we doubt it.** A surrender or waiver of copyright usually needs clear evidence of intent;
 an intent to contribute is not obviously an intent to surrender. Inbound-equals-outbound works
@@ -491,7 +491,7 @@ or invoking the law of circumvention against You). If a court treated the instal
 piece of "other material", the exclusion would reach terms that in fact restrict the Work
 (`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.26). **ACD-1.4 closes this part (trial T91).** §5.2 now ends
 *"A copy of the Work, or of part of it, contained in that material remains the Work, or that part of
-it."*, so the installer's terms cannot
+it, and Section 5 reaches those terms to the extent they restrict what may be done with that copy."*, so the installer's terms cannot
 reach the bundled copy through the exclusion. The cost is that a Dedicator who ships the Work inside
 its own product must keep the product's terms off that copy.
 
@@ -538,17 +538,17 @@ cuts both ways. If the limb does not reach computer-misuse law, a Dedicator may 
 front of its server and use that law against a crawler that defeats it; the purpose of §6 (a work
 meant to be learned from) is then kept only if copies remain obtainable by other means, and the text
 does not require that they do. Trial T124 sharpens the line without answering it: §5.2 now also says
-that the Dedicator *"authorises the circumvention of any technological measure that is applied at any time
-by or on behalf of the Dedicator to a copy of the Work"* in a permitted use, and waives any power under a law
+that, *"To the fullest extent the law permits"*, the Dedicator *"authorises the circumvention of any technological measure that is applied at any time
+by or on behalf of the Dedicator to a copy of the Work and restricts access to or use of that copy"*, where the circumvention is effected in a permitted use, and waives any power under a law
 concerning such circumvention to forbid it. A measure on the Dedicator's own server is not applied to a copy,
 so neither the authorisation nor the waiver reaches it, and the question above stays where it was for those
 measures; for a measure applied to a copy, the authorisation is the Dedicator's own act and does not depend on
-how a court reads *"any law concerning the circumvention"*.
+how a court reads *"any law concerning the circumvention"* (it is itself given only to the fullest extent the law permits).
 
 A sixth question was what *"a use of the Work that this Dedication permits"* means where the permission
 fails. In a jurisdiction where §4 does not take effect, is the use still one the Dedication permits, so
 that §5.1 still bars the claim, or only one the text says it permits? We read §15.1, which asks for the
-reading that gives *"the widest permission and the least obligation upon You"*, as choosing the first,
+reading that gives *"the widest permission and the least obligation upon You that its words allow"* (in respect of the Work), as choosing the first,
 so that the covenant stands on its own footing, as §2.4 says. If a court takes the second, §5.1
 falls with §4 in exactly the place it is meant to hold (`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.27, from
 portfolio-30). **ACD-1.4 answers it (trial T93):** §5.1 and §5.2(d) now say *"a use of the Work
@@ -578,7 +578,7 @@ The third is settled in ACD-1.4 by T91. The sixth is settled in ACD-1.4 by T93. 
 **The clauses.** §6.2: the Dedicator *"makes no Reservation … and expressly declines to make
 one"*, and no signal associated with the Work is to be read as a Reservation *"so far as the
 Covered Rights and patent claims of the Dedicator are concerned"*. §6.3: the Dedicator withdraws
-any Reservation *"to the fullest extent the Dedicator is able"*, and disclaims reliance on any.
+a Reservation made in respect of the Work *"to the fullest extent the Dedicator is able"*, and disclaims reliance on it; where the Reservation is another rightsholder's, *"the Dedicator has no power to withdraw it and Section 6.3 does not purport to give one; the disclaimer of reliance is given in every case"*. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Why we doubt it.** Under Article 4(3) of Directive (EU) 2019/790 a reservation is the
 rightsholder's statutory act. Whether a rightsholder can bind itself in advance never to make one,
@@ -669,12 +669,12 @@ the Dedicator's law. It would also change whether the five clauses should say *"
 
 ## 8. Does the Dedication survive the Dedicator's insolvency? (§2.9)
 
-**The clause.** Nothing in the Dedication is conditioned on, suspended by, or revived by an
+**The clause.** Nothing in the Dedication is, *"under its terms"*, conditioned on, suspended by, or revived by an
 insolvency proceeding, and an insolvency officer is a transferee bound under §2.8. What the officer
 is bound to differs by version: in ACD-1.3, §2.8 binds Sections 3, 4, 6 and 8, so the covenants in
 §5 reach transferees only through §5.3's narrower list, and §7.2 and §2.5 are left out (errata E46,
-E49). ACD-1.4 binds the whole Dedication as it concerns the Work and states that §5.3 and
-§12.4 do not narrow §2.8 (2026-11-02).
+E49). ACD-1.4 binds the whole Dedication as it concerns the Work (§2.8), and §5.3 and §12.4 bind *"the persons Section 2.8 names"*.
+A draft of 2026-11-02 also said that §5.3 and §12.4 did not narrow §2.8; trial T76 removed that sentence, and ACD-1.4 has none. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Why we doubt it.** Whether a trustee can reject the licence as an executory contract is for the
 forum's insolvency law, and *Jaffé v. Samsung* (4th Cir. 2013) shows that protection under
@@ -741,15 +741,14 @@ statute gives the administrator the power (`jurisdictions.md` §3; the statutory
 
 ## 9. Does the limitation of liability reach a breach of the Dedicator's own covenants? (§14.1, §5, §8.6, §12.2)
 
-**The clauses.** §14.1, set in capitals as conspicuous: the Dedicator *"IS NOT LIABLE TO YOU OR TO
+**The clauses.** §14.1, set in capitals as conspicuous: except for liability for wilful misconduct, gross negligence, death or personal injury where applicable law does not permit it to be excluded, and *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW"*, the Dedicator *"IS NOT LIABLE TO YOU OR TO
 ANY OTHER PERSON, ON ANY LEGAL THEORY, FOR ANY … LOSS OR DAMAGE ARISING OUT OF THIS DEDICATION OR
 THE USE OF THE WORK"*. §5.1,
-§8.6 and §12.2 are promises by the Dedicator not to assert claims against You, and §5.3 lets You
-and later recipients rely on them as intended beneficiaries.
+§8.6 and §12.2 are promises by the Dedicator not to assert claims against You; §5.3 lets You
+and later recipients rely on those in §2.5, §5.1, §5.2 and §8.6 as intended beneficiaries, and §12.2 names *"any person who receives the Work from You"* in its own words. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Our reading.** The covenants work chiefly as a defence: a recipient sued in breach of one points
-to it, and the claim fails. Damages for the breach are secondary, and §14.2 keeps whatever
-liability a jurisdiction does not allow to be excluded, which in many includes deliberate breach.
+to it, and the claim fails. Damages for the breach are secondary: §14.2 says that Section 14 does not limit the Dedicator's liability for asserting a claim in breach of a covenant in §2.5, §5, §8.6 or §12.2, and limits any other liability a jurisdiction does not allow to be excluded *"to the greatest extent that law permits"*. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Why we doubt it.** Read literally, "ARISING OUT OF THIS DEDICATION" includes a breach of the
 Dedication's own promises, so a recipient put to the cost of defending a suit the Dedicator
