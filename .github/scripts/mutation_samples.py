@@ -428,6 +428,15 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 506: QFC の Vorschaubilder I（I ZR 69/08）の段から「判決の原文は読んでいない」の句を消す —— BGH の前置きの無い"
+            "事件番号も判例として拾うので RED になるはず。それまでの 506 は ZR の番号を「BGH」の後ろでしか拾わず、仏の破毀院の番号"
+            "（n° 05-19.294）・EU の C-30/14 も拾わなかった (2026-11-29・72 の依頼・閉じた PR 4433)",
+    "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL.md",
+    "find": "(I ZR 69/08, *Vorschaubilder I*; we have not read the judgment text, only described it)",
+    "replace": "(I ZR 69/08, *Vorschaubilder I*)",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 109: living doc の一覧に無い file の名を置く —— 改名した doc が走査から黙って外れる (2026-11-26)",
     "file": ROOT / ".github" / "scripts" / "checks_canon_config.py",
     "find": '        "Claude2Claude.md",\n',

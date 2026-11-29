@@ -98,6 +98,10 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        対象の外の文書 (CHANGELIST・試作・readings は経緯の記録で、リストの発言の文脈として判例の名を出す) は見えない。
        **段落の切り方** (2026-11-29・7e の報告): 見出しの行だけの段落は、次の段落と合わせて 1 つに数える (見出しが空行で本文から切れて、
        写しを持つ本文と別に「条文の根拠の無い段落」に数えられていた)。合わせても、見出しにだけ書いて本文に在りかが無い形は次の段落で見える。
+       **仏・EU・独の番号の形** (2026-11-29・72 の依頼): 「破毀院 … YYYY 年」・Cour de cassation・Cass. civ.・n° NN-NN.NNN・EU の C-N/NN・
+       BGH の前置きの無い「I ZR N/NN」も拾う (閉じた PR 4433 が破毀院の 2 判決を在りかなしで引き、拾えなかった)。在りかには EUR-Lex の
+       CELEX 番号も数える。足した日の main で新たに拾ったのは 2 段落 (Ryanair の主文の見出しに CELEX を、QFC の Vorschaubilder I に
+       「判決の原文は読んでいない」を同じ commit で足した)。日本語の形 (知財高裁 … 令和 N 年・（ネ）第 N 号) は初めから拾っている。
        **読んだ深さ** (72 の条件): URL は在るが rounds/ の写しが無く、「全文 / full text / 解説 / commentary / 要旨 / secondary」の語も
        無い段落を ADVISORY で数える —— BLOCKING は在りかだけで、深さの語は人が読む。**リストの通の中で他人が引いた判例は、その通の
        rounds/ の path で足りる** (cb の条件・判決文そのものの取得を求めない)。readings は対象外だが、可決の日に readings の
@@ -390,8 +394,13 @@ _CASE506 = re.compile(
     r"|\[(?:19|20)\d\d\]\s+(?:FCA|FCAFC|HCA|EWHC|EWCA|UKSC|UKHL|NSWSC|SCC|ONCA|FC)\s+\d+"
     r"|\bBGH\b[^。|\n]{0,30}?\b[IVX]+\s?ZR\s?\d+/\d+|\b\d+\s+U\.S\.\s+\d+|\b\d+\s+F\.\s?(?:2d|3d|4th)\s+\d+"
     r"|(?:最高裁|最判|最決|知財高裁|知財高判|高裁|高判|地裁|地判|大審院)[^。\n|]{0,24}?(?:令和|平成|昭和|大正)\s?(?:元|\d+)\s?年"
-    r"|[（(](?:ネ|ワ|受|オ|行コ|行ウ|行ケ|ラ|許)[)）]\s?第\s?\d+\s?号")
-_SRC506 = re.compile(r"rounds/[\w./-]+|https?://\S+")
+    r"|[（(](?:ネ|ワ|受|オ|行コ|行ウ|行ケ|ラ|許)[)）]\s?第\s?\d+\s?号"
+    # 仏・EU・独の番号の形 (2026-11-29・72 の依頼): 閉じた PR 4433 が「破毀院 2006 年 11 月 21 日（n° 05-19.294）」を在りかも未読の印も
+    #   無く引いていて、506 は拾えなかった。main では Ryanair v PR Aviation（C-30/14）と「I ZR 69/08」(BGH の前置き無し) も漏れていた
+    r"|破毀院[^。\n|]{0,30}?(?:19|20)\d\d\s?年|\bCour de cassation\b|\bCass\.\s?(?:civ|com|soc|crim|ass|ch)\w*"
+    r"|\bn°\s?\d{2}-\d{2}\.\d{3}\b|\bC-\d{1,3}/\d{2}\b|\b[IVX]+\s?ZR\s?\d+/\d{2}\b")
+# CELEX は EUR-Lex の文書を一意に名指す番号で、URL と同じく辿れる (2026-11-29: Ryanair の主文の段は CELEX で在りかを名指す)
+_SRC506 = re.compile(r"rounds/[\w./-]+|https?://\S+|\bCELEX:\s?\d{5}[A-Z]{1,2}\d{4}")
 _DEPTH506 = re.compile(r"全文|full text|judgment text|解説|commentary|要旨|secondary|headnote|catchwords")
 _UNREAD506 = re.compile(r"当たっていない|未読|読めていない|not read|not checked|not consulted")
 _STATUTE506 = re.compile(r"(?:Civil Code|Civ\. Code|Copyright Act(?: \d{4})?|Copyright, Designs and Patents Act|UrhG|BGB|CPI|著作権法|民法)"
