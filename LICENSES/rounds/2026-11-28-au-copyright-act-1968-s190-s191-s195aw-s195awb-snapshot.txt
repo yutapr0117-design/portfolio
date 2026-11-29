@@ -1,0 +1,69 @@
+Source: https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/pdf (current compilation, for the
+        structure and scope of each section) and https://www.legislation.gov.au/C2004A00752/asmade/2000-12-21/text/original/pdf
+        (Copyright Amendment (Moral Rights) Act 2000, No. 159 of 2000, for the verbatim text of ss 190, 191 and 195AW to
+        195AWB as inserted; those sections were checked against the current compilation and against the full quotation of
+        ss 195AW, 195AWA and 195AXJ in McCallum v Projector Films Pty Ltd [2026] FCA 173 at [636])
+Law: Copyright Act 1968 (Cth), Compilation No. 65
+Articles: 190, 191(3), 195AW, 195AWB (4 sections below; ss 195AXJ and 195AXK were read in the current compilation for
+        structure and scope only, and no verbatim passage from them is kept here)
+Retrieved: 2026-11-28 by Muse, with the browser, reading the page text, one section at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Applied to: ACD-1.5 draft Sections 2.5, 2.6; ACD-1.0.jurisdictions.md §9c
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== section 190 (moral rights conferred on individuals) =====
+1. "Only individuals have moral rights."
+
+===== section 191(3) (director, producer and screenwriter of cinematograph film) =====
+2. "As only individuals have moral rights (see section 190), if the"
+3. "producer of a cinematograph film was a body corporate, the only"
+4. "moral rights in respect of the film are those of the director and"
+5. "screenwriter."
+
+===== section 195AW (author's consent to act or omission — films or works in films) =====
+6. "(1A) This section applies to a work that is:"
+7. "(a) a cinematograph film; or"
+8. "(b) a literary, dramatic, musical or artistic work as included in a"
+9. "cinematograph film."
+10. "(1) It is not an infringement of a moral right of an author in respect of"
+11. "a work to do, or omit to do, something if the act or omission is"
+12. "within the scope of a written consent given by the author or a"
+13. "person representing the author."
+14. "(2) A consent may be given in relation to all or any acts or omissions"
+15. "occurring before or after the consent is given."
+16. "(3) A consent may be given in relation to:"
+17. "(a) a specified work or specified works existing when the"
+18. "consent is given; or"
+19. "(b) a work or works of a particular description:"
+20. "(i) the making of which has not begun; or"
+21. "(ii) that is or are in the course of being made."
+22. "(4) A consent may be given by an employee for the benefit of his or"
+23. "her employer in relation to all works made or to be made by the"
+24. "employee in the course of his or her employment."
+25. "(5) A consent given for the benefit of the owner or prospective owner"
+26. "of copyright in the work or works to which it relates is presumed,"
+27. "unless the contrary intention appears in the consent instrument, to"
+28. "extend to his or her licensees and successors in title, and to any"
+29. "persons who are authorised by the owner or prospective owner, or"
+30. "by such a licensee or successor in title, to do acts comprised in the"
+31. "copyright."
+32. "(6) Subsections (2) to (5), inclusive, do not limit the operation of"
+33. "subsection (1)."
+
+===== section 195AWB (consent invalidated by duress or false or misleading statements) =====
+34. "(1) If a person applies duress to an author, or to a person representing"
+35. "the author, in connection with the giving of a consent for the"
+36. "purposes of section 195AW or 195AWA, the consent does not"
+37. "have any effect."
+
+===== sections 195AXJ and 195AXK (performers' consent) — structure only, no verbatim passage kept =====
+Read in the current compilation on 2026-11-28. Section 195AXJ requires a written consent by the performer or a
+person representing the performer; it contains no requirement that acts or omissions be specified and no word
+"genuinely"; a consent may be given in relation to all or any acts or omissions, in relation to a specified
+performance or performances of a particular description; an employee may consent for the benefit of the employer
+in relation to all performances made in the course of employment; and a consent given for the benefit of the owner
+or prospective owner of copyright in a recording of the performance is presumed to extend in the same way as under
+s 195AW(5). Section 195AXK is the performers' counterpart of s 195AWB. Re-fetch before quoting either section.
