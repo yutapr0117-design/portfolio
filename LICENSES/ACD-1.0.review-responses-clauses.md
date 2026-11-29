@@ -15,7 +15,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 **本書は非規範。** ここに書いた回答が ACD-1.0 の意味を変えることはない。本文が唯一の権威である。
 
-> **版の注（2026-11-29・72）**: 本書は ACD-1.0 の投稿のために書いた。見出しが版を名乗らない答えの引用と条番号は **1.0 の本文の語**で（照らすと全部 1.0 に在る）、**提出対象の ACD-1.4 では語が変わった所がある**。審査者に 1.4 について答えるときは、下の対照で 1.4 の本文に当て直す（`ACD-1.4.txt`）。「ACD-1.4」を名乗る段は 1.4 の本文に当てて書いてある。
+> **版の注（2026-11-29・72）**: 本書は ACD-1.0 の投稿のために書いた。見出しが版を名乗らない答えの引用と条番号は **1.0 の本文の語**で書いた。ただし 2026-11-29 に表（`paraphrase_sheet.py --version 1.0`）で全文に当て直すと、後から 1.4 の語や番号へ書き換えて版を名乗らなくなった答えと、1.0 の条番号を取り違えた答えが在った（見つけた所は答えの中で版を名乗る形に直した・旧文は「照らすと全部 1.0 に在る」と書いていた）。**提出対象の ACD-1.4 では語が変わった所がある**。審査者に 1.4 について答えるときは、下の対照で 1.4 の本文に当て直す（`ACD-1.4.txt`）。「ACD-1.4」を名乗る段は 1.4 の本文に当てて書いてある。
 >
 > | 1.0 の語（本書が引く） | ACD-1.4 の本文 |
 > | :-- | :-- |
@@ -23,11 +23,11 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > | ACD-1.0 said §8.2 *"its absence is deliberate"* | §8.2 *"the absence follows from the structure of this Dedication rather than from a policy preference expressed here"*、終了しないのは *"by the Dedicator under this Dedication"* |
 > | ACD-1.0 said §8.4 *"importing that proviso would restore the exposure this Section exists to remove"*、*"that would be infringed by Computational Use of the Work"* | §8.4 *"The proviso in Section 8.1 as to subject matter contained in the Work is deliberately absent from Section 8.4."*、届く請求は *"only where the feature that infringes it results, in whole or in part, from the content of the Work"* |
 > | ACD-1.0 said 可分性は §15.4 | 可分性は §15.2（§15.4 は英語が優先すること） |
-> | ACD-1.0 said §12.4 *"to the fullest extent the law permits the Dedicator to bind them"*（本書は §2.8 の語として引く所がある）・倒産を §2.8 が述べる | §2.8 と §12.4 *"to the fullest extent the law permits"*、倒産は §2.9（*"under its terms"*） |
+> | ACD-1.0 said §12.4 *"to the fullest extent the law permits the Dedicator to bind them"*（本書は §2.8 の語として引き、倒産を §2.8 に帰す所があった —— 1.0 でも §2.8 は *"to the fullest extent the law permits"*、倒産は §2.9。直した） | §2.8 と §12.4 *"to the fullest extent the law permits"*、倒産は §2.9（*"under its terms"*） |
 > | ACD-1.0 said §11.3 *"This Section states a limit …"* | §11.3 *"Section 11.3 states a limit of the Dedication's reach"* |
 > | ACD-1.0 said §9.2 *"adds nothing to Your existing freedom and takes nothing away"* | §9.2 *"adds nothing to Your existing freedom as to that right"*、*"Where a right that this Dedication reaches subsists … this Dedication applies to it"* |
 > | ACD-1.0 said §2.2 *"irrevocable"* | §2.2 *"This Dedication is made irrevocably."* |
-> | ACD-1.0 said §6.3 他の権利者の留保（本書は「否認できない」と書く所がある） | §6.3 撤回はできないが、*"the disclaimer of reliance is given in every case"* |
+> | ACD-1.0 said §6.3 *"whether by the Dedicator or by another person"* の留保を *"withdraws it and disclaims reliance on it, to the fullest extent the Dedicator is able"*（本書は他者の留保を「否認できない」と書いていた —— 誤り・直した） | §6.3 撤回はできないが、*"the disclaimer of reliance is given in every case"* |
 
 ---
 
@@ -69,12 +69,12 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 > **English:**
 >
-> Only "to the fullest extent the law permits the Dedicator to bind them" —
-> Section 12.4 uses the same formula. The clause is doing two things. It states
+> Only "to the fullest extent the law permits" — Section 12.4 uses the same
+> formula, adding in ACD-1.0 "the Dedicator to bind them". The clause is doing two things. It states
 > the Dedicator's intent, which matters for construction under Section 15.1, and
 > it puts a successor on notice, which is what makes an estoppel argument
 > available to a user who relied. It is not an assertion that a bankruptcy
-> trustee is bound in every system. Section 2.8's stated concern with insolvency
+> trustee is bound in every system. Section 2.9's stated concern with insolvency
 > is there because that is the most common route by which rights reach someone
 > who never made the promise.
 
@@ -96,10 +96,11 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 >
 > It is not, and an earlier draft of mine did over-claim here — this was
 > corrected before submission. Section 6.2 states that *the Dedicator* makes no
-> reservation. Section 6.3 addresses a reservation made by someone else, and it
-> does so only in the register Section 2.7 allows: the Dedication reaches only
+> reservation. Section 6.3 addresses a reservation made by someone else: the
+> Dedicator withdraws it and disclaims reliance on it "to the fullest extent the
+> Dedicator is able", which Section 2.7 bounds, since the Dedication reaches only
 > rights the Dedicator holds. Where a third party's reservation attaches to
-> material inside the Work, that reservation is not the Dedicator's to disclaim,
+> material inside the Work, that reservation is not the Dedicator's to withdraw,
 > and Section 11.4 says so in terms for the adjacent case of personal data.
 
 **Q. §6.2 が扱っているのは仮想の問題ではないのか（誰が signal を置いたかなど、実際に争われるのか）。**
@@ -116,7 +117,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > It then held that the reservation nonetheless failed because it did not have
 > *"die gesetzlich vorgesehene Form (Maschinenlesbarkeit)"*, the form the statute
 > requires. Section 6.2 addresses both: it declines to read a signal attached to
-> the Work as a Reservation whoever placed it, and it does so whether or not the
+> the Work as a Reservation whoever placed it, so far as the Dedicator's own rights are concerned, and it does so whether or not the
 > signal is machine-readable — which is wider than UrhG 44b 条 3 項 (`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`), since that
 > provision only reaches machine-readable reservations.
 >
@@ -260,7 +261,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > - **What is gone:** the requirement that the infringement trace to subject matter *contained
 >   in the Work*. That is the deliberate widening. A claim reading on a training technique, or on
 >   a property of the resulting model, is reachable even though the technique is not in the Work.
->   *(Version note, 2026-11-04: this describes 1.0. In 1.1 to 1.3 the limit reads two ways (#282). In the 1.4 draft such a claim is reached only where the infringing feature results from the content of the Work, or the Work teaches or embodies it.)*
+>   *(Version note, 2026-11-04: this describes 1.0. In 1.1 to 1.3 the limit reads two ways (#282). In the 1.4 draft such a claim is reached only where the infringing feature results, in whole or in part, from the content of the Work, or the Work teaches or embodies it.)*
 >
 > **This is the price of the design, and I would rather state it than let it be discovered.** A
 > Dedicator with a patent portfolio who applies ACD-1.0 to a dataset may be licensing claims that
@@ -466,7 +467,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > **English:**
 >
 > Section 8.1 does not travel down a chain. It is granted by the Dedicator
-> directly to "You", and Section 1.6 defines "You" as any person exercising
+> directly to "You", and Section 1.4 (Section 1.6 in ACD-1.4) defines "You" as any person exercising
 > permissions under the Dedication; no recipient holds the patent licence
 > through a predecessor's licence, so no link in a chain can fail and take the
 > grant with it.
@@ -598,8 +599,8 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 > transferable, and the prevailing view is that they cannot be waived outright.
 > That is why Section 12.1 is expressed "to the fullest extent permitted by the
 > law of each jurisdiction" and why Section 12.2 gives a covenant not to exercise
-> them, and a consent, for every jurisdiction whether or not the waiver takes
-> effect. A covenant not to exercise is the
+> them where the law makes them incapable of waiver (ACD-1.4 gives the covenant, and a
+> consent, for every jurisdiction whether or not the waiver takes effect). A covenant not to exercise is the
 > mechanism Japanese practice actually uses (fukōshi tokuyaku), and it is what
 > commercial agreements there rely on.
 >
@@ -642,7 +643,7 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 >   freedom and takes nothing away." Nothing is licensed, because there is nothing to licence.
 >   *(Note, 2026-11-03: "nothing is licensed" holds for that right only. §8 still licenses the
 >   Dedicator's patent claims, and §5.2 still has the Dedicator forgo technological measures (in 1.4,
->   forgo asserting them) and collateral terms, where no copyright subsists — errata E37; the 1.3 text reads "adds nothing to
+>   forgo asserting them) and collateral terms (in 1.4 with the exceptions §5.2(b) names), where no copyright subsists — errata E37; the 1.3 text reads "adds nothing to
 >   Your existing freedom as to that right".)*
 > - **Where a right subsists, or is later held to subsist**, Sections 3 to 8 and Section 12 apply
 >   to it in full.
@@ -679,7 +680,7 @@ of copyright** or words of the same purport **that such person knows to be false
 `rounds/2013-06-license-review-nosa-2-0-limbo-observed-*.txt`）。
 
 **ACD-1.0 がこの危険を負わない理由は、条文の形にある** —— §2.7 により
-**Dedicator が保持する権利にしか及ばず**、§3 も §4 も「存在する限りにおいて」しか作用しない。
+**Dedicator が保持する権利にしか及ばず**、§3 も §4 も、存在する権利にしか作用しない（引用ではない。権利が存在しない所は §9.2 が扱う・2026-11-29 に鉤括弧を外した）。
 **存在しない権利を主張する構造を持っていない。**
 **⚠ ただし「構造上そうなっている」ことと「そう読まれる」ことは別で、
 本 Q&A がその読みを保証するわけではない。**
@@ -752,7 +753,7 @@ of copyright** or words of the same purport **that such person knows to be false
 >
 > **The honest answer has two halves, and the second is a cost we accept.**
 >
-> **On the permissions**, nothing is weakened. §1.6 defines You as any person exercising
+> **On the permissions**, nothing is weakened. §1.4 (§1.6 in ACD-1.4) defines You as any person exercising
 > permissions, §4.1 grants to that person directly, and §2.3 makes the grant effective without
 > any act of acceptance. A recipient who never sees the text still holds the grant, because it
 > does not travel through a chain of assent. This is the same structure that MIT-0 and 0BSD
@@ -797,7 +798,7 @@ of copyright** or words of the same purport **that such person knows to be false
 > ACD-1.0 does not have the asymmetry, because it has no B. §10.4 states that "No permission
 > granted by this Dedication terminates for any reason. This Dedication contains no termination
 > provision and no revival provision, because it contains nothing that You could breach." §8.2
-> says the same for patents specifically and adds that "its absence is deliberate."
+> says that the patent licences are not terminable by the Dedicator on any ground, and adds that "its absence is deliberate."
 >
 > The design cost is real and is stated elsewhere: **no defensive termination** means a recipient
 > who sues the Dedicator keeps everything, and many reviewers regard defensive termination as a
@@ -831,7 +832,7 @@ of copyright** or words of the same purport **that such person knows to be false
 > attaches none to the licence, so there is nothing whose satisfiability depends on how the Work
 > reaches someone. §16.4 does place provisos on distributing the text, but §10.5 and §16.6
 > confine them to the licence text as a document: they "are not terms of the Work, they bind no
-> one in respect of the Work". A hosted-service operator is a recipient of the Work and owes
+> one in respect of the Work" (ACD-1.4's words; ACD-1.0 said "they bind no recipient of the Work"). A hosted-service operator is a recipient of the Work and owes
 > nothing.
 
 **⚠ 2026-11-01 注**: 引用した *"they bind no recipient of the Work"* は 1.0 の §16.6 の字面だが、
