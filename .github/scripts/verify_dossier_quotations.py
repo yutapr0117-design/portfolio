@@ -653,8 +653,20 @@ def attribution(root="."):
                 #   前の行の別の人名 (「…（Cowan 氏）、*"…"*（Nelson 氏）」の Cowan) を拾い、正しい帰属を「直前の名」と出していた
                 _post = re.match(r"\s*(?:[（(]\s*(?:当時の[^）)]{0,12}?)?|と(?:呼んだ|書いた|述べた|答えた|返した)\s*)(?:[A-Z][a-zA-Z'\-]+ )?([A-Z][a-zA-Z'\-]+) 氏",
                                  line[i + len(raw) + 2:i + len(raw) + 60])
+                # 表の「発言 | 誰が」の形 (「*"…"* | Joel West 氏 2005-03-02、Ernest Prabhakar 氏 2005-03-02 |」) は、次のセルの名を全部候補にする
+                #   (2026-11-29・d7): 1 つのセルに 2 人を並べる行が在る。括弧なしで引用の直後に名を書く形は帰属にしない —— 次の引用の前置き
+                #   (「…"* Fontana 氏 2013-05-30: *"…」) であることが多く、試すと「同じ行の別の人名」が 21 → 42 に増えた
+                _cell = re.match(r"\s*\|\s*([^|]*)\|", line[i + len(raw) + 2:])
+                #   次のセルを使うのは、同じセルの中で引用の直前に名が無く (「Rosen 氏も同日 *"…"*」は直前の名が帰属)、次のセルが名で始まるとき
+                #   だけ (「| **29 通**（Berkus 氏・…）|」や「| **当たらない** … Piana 氏 … |」のように、次の列が「誰が」でない表がある)
+                _cell_names = (re.findall(r"([A-Z][a-zA-Z'\-]+) 氏", _cell.group(1))
+                               if _cell and not _post and not names
+                               and re.match(r"\s*(?:[A-Z][a-zA-Z'.\-]+ )*[A-Z][a-zA-Z'\-]+ 氏", _cell.group(1)) else [])
                 if _post:
                     names = [_post.group(1)]
+                    pre = ""
+                elif _cell_names:
+                    names = _cell_names
                     pre = ""
                 # 年は人名の後ろから引用までの間に在るもの、無ければ引用の直後 30 字 (同じ文の読んだ日などを拾わない)
                 _after = (pre[[m.end() for m in re.finditer(r"[A-Z][a-zA-Z'\-]+ 氏", pre)][-1]:] if names and pre else "")
@@ -673,10 +685,13 @@ def attribution(root="."):
                     if where == "どこにも無い":
                         out.append(f"[通の本文に無い・どこにも無い] {os.path.relpath(f, root)}:{n}  {names[-1]} 氏 ← {q[:70]!r}")
                     continue
-                name_ok = any(names[-1].lower() in fr.lower() for fr, _d in hits)
+                name_ok = any(nm.lower() in fr.lower() for nm in (names if _cell_names else names[-1:]) for fr, _d in hits)
                 line_names = set(re.findall(r"([A-Z][a-zA-Z'\-]+) 氏", line))
                 senders = {re.sub(r"\s+", " ", fr.split("(")[-1]).lower() for fr, _d in hits}
-                year_ok = not years or any(d and str(d.year) == years[-1] for fr, d in hits if names[-1].lower() in fr.lower())
+                if _cell_names:  # セルの年は名ごとに違いうるので、セルの中の年のどれかに合えばよい
+                    years = re.findall(r"(?<!\d)((?:199|20[0-2])\d)(?!\d)", _cell.group(1)) or years
+                year_ok = not years or any(d and str(d.year) in (years if _cell_names else years[-1:])
+                                           for fr, d in hits if any(nm.lower() in fr.lower() for nm in (names if _cell_names else names[-1:])))
                 if all("yuta.yokoi" in fr for fr, _d in hits):
                     kind = "我々の投稿にだけ在る (ACD の本文など)"
                 elif not name_ok and not any(re.search(r"\(.*[A-Za-z].*\)", fr) for fr, _d in hits):
