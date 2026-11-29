@@ -695,6 +695,15 @@ def attribution(root="."):
                         tally["話し手を名で書いていない (直前の名は宛先か持ち主)"] += 1
                         continue
                     names = [_sp[-1]]
+                # 引用の直後に「名 氏 YYYY-MM」を置く形 (「/ *"…"* Carlo Piana 氏 2015-07-02（…）」・cb の型 (A)・2026-11-29) は、その名を帰属と
+                #   する。日付が要り、直後が「:」と次の引用なら外す (「…"* Fontana 氏 2013-05-30: *"…"*」は次の引用の前置き —— 括弧なしの名を
+                #   全部取る形は 2026-11-29 に試して「同じ行の別の人名」を 21 → 42 に増やした)
+                #   日付の後ろは「（・|・/・、・。」か行末だけを帰属と読む (「—— *"…"*」「: *"…"*」「は … を *"…"*」は次の引用・文の前置き)
+                _pnd = re.match(r"\s*(?:[A-Z][a-zA-Z'.\-]+ )*([A-Z][a-zA-Z'\-]+) 氏 ((?:199|20[0-2])\d)(?:-\d{2}){1,2}(?![-\d])\s*(?=[（(|/、。]|$)",
+                                line[i + len(raw) + 2:i + len(raw) + 80])
+                if _pnd and not _post:
+                    names, pre, years = [_pnd.group(1)], "", [_pnd.group(2)]
+                    _cell_names = []
                 if _post:
                     names = [_post.group(1)]
                     pre = ""
@@ -715,7 +724,8 @@ def attribution(root="."):
                 #   直後の文の年は括弧の中のものだけで、注記の日付 (「（2026-11-07 訂正」) は外す (「2020 年に承認された」は引用の年でない)
                 _yrx = r"(?<!\d)((?:199|20[0-2])\d)(?!\d)"
                 _tail_years = [m.group(1) for m in re.finditer(r"[（(][^）)]{0,15}?((?:199|20[0-2])\d)(?!\d)(?![-\d]*\s*(?:訂正|追記|に))", _tail)]
-                years = ([_paren.group(1)] if _paren
+                years = ([_pnd.group(2)] if _pnd and not _post
+                         else [_paren.group(1)] if _paren
                          else re.findall(_yrx, re.sub(r"[（(][^）)]*[）)]", " ", _after)) or re.findall(_yrx, _after)
                          or _tail_years[:1])
                 if not names or (names[-1], norm(q)) in seen:
