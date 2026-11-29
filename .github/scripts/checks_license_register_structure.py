@@ -342,8 +342,8 @@ def run(ctx):
         #   そこで、表の行が引く #N (1 列目の括弧の #N と 3 列目の `against.md` #N) の直後に `・**[状態]**` を置き、
         #   それが register の今の状態と一致することを見る。状態が変われば行が RED になり、行を読み直す合図になる。
         #   REVIEWERS の表は有利な記録の表で、#N の閉じ方の意味が違うので対象外 (50 の判断)
-        _sm474c = ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md"
-        _st474c = _sm474c.read_text(encoding="utf-8") if _sm474c.exists() else ""
+        # 材料は分冊しうる (2026-11-29・7f が §2 の表を SUBMISSION-MATERIALS-*.md へ出す案): どの冊に §2 が在っても読む
+        _st474c = "\n".join(_p.read_text(encoding="utf-8") for _p in sorted((ROOT / "LICENSES").glob("SUBMISSION-MATERIALS*.md")))
         _sec474c = re.search(r"^## 2\. 先に自分から名指す.*?(?=^## )", _st474c, re.M | re.S)
         _kind474c = {_n: _k for _n, _k, _st in _rows474}
         _n474c = 0

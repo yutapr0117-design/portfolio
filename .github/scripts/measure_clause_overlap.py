@@ -291,7 +291,7 @@ _REASON_REF = (r"(?:§|Section )({n})(?!\d)(?:'s own text| gives| explains| stat
 # (#133 "ours is stated in the licence itself") は出す版が変わると偽になる。行単位に分けないのは、日付の有無で
 # 近似すると日付を含む #133 を落とすから —— 余分に拾う誤りは 1 行読めば済むが、見落としは偽の主張を提出する。
 _OUTWARD = re.compile(r"(submission[^/]*|review-responses[^/]*|clause-reference|faq|comparison|against|objection-map|REVIEWERS[^/]*|"
-                      r"SUBMISSION-MATERIALS|READY-TO-SUBMIT|QUESTIONS-FOR-COUNSEL|QUESTION-INDEX|README|ADOPTING)\.md$")  # QUESTION-INDEX は 2026-11-23 (cd の報告)
+                      r"SUBMISSION-MATERIALS[^/]*|READY-TO-SUBMIT|QUESTIONS-FOR-COUNSEL|QUESTION-INDEX|README|ADOPTING)\.md$")  # QUESTION-INDEX は 2026-11-23 (cd の報告)
 
 
 def _toks(s: str) -> list[str]:
@@ -716,7 +716,7 @@ def sync(before: Path, after: Path) -> int:
     #   決められないので、読み直す候補として出す。ACD-1.0.* は 1.0 を述べる文書なので出さない
     cur = ("SUBMISSION-MATERIALS.md", "REVIEWERS.md", "READY-TO-SUBMIT.md", "QUESTIONS-FOR-PRACTITIONERS.md", "ADOPTING.md",
            "OSI-APPROVAL-PLAN.md")
-    docs = [f for f in sorted((_ROOT / "LICENSES").glob("*.md")) if f.name in cur or f.name.startswith("ACD-OSI-BOTTLENECKS")]
+    docs = [f for f in sorted((_ROOT / "LICENSES").glob("*.md")) if f.name in cur or f.name.startswith(("ACD-OSI-BOTTLENECKS", "SUBMISSION-MATERIALS"))]
     rx = re.compile(r"(?:§|Section |Sections? (?:[\d.]+, )*)(" + "|".join(re.escape(c) for c in chg) + r")(?![\d.]\d)") if chg else None
     hits = [(f.name, ln, line) for f in docs for ln, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1)
             if rx and rx.search(line)]
