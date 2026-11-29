@@ -198,7 +198,7 @@ canonical-ref: LICENSES/ACD-1.0.against.md (#279・不利な事実の一覧) / L
 | G-11 | S2｜R｜§15.5 | 改正・置換法令をすべて参照に含めることが、将来の法令内容の実質変更まで予測可能にするか。 | bb | ［対象外］ 対象外: §15.5 は法令の改正後の形を指す標準の解釈規則。§1.10 の Directive 参照は *"any provision of national or international law of similar effect"* を併記しており、改正で番号や文言が変わっても読み方は変わらない。参照した法令の確認日は `AS-OF.md` |
 | G-12 | S3｜R｜§13.3 | 保守・サポート義務なしの宣言と別のSLA/商用契約が併存する場合の独立性は。 | bb | ［対象外］ 対象外: §13.3 は Dedicator に義務が無いと述べるだけで、別契約で義務を引き受けることを妨げない（§5.2(b) が禁じるのは You への義務の付加） |
 | G-13 | S2｜R｜§14.1 | `any other person`への免責が、文書を受領していない第三者に対して効くという主張にならないか。 | bb | ［外部］ 既知・外部: §14.1 は *"TO THE FULLEST EXTENT PERMITTED"* で法域に委ねる標準形（MIT・Apache と同型） |
-| G-14 | S2｜R｜§3・§4×§15 | ある法域でsurrenderが無効・licenseも無効・covenantも効かない場合、severabilityだけで目的を救えると述べないか。 | bb | ［既知-回答済］ 既知: `jurisdictions.md` §1（5 層の受け皿）と §10（限界）が failure-tree を公開している |
+| G-14 | S2｜R｜§3・§4×§15 | ある法域でsurrenderが無効・licenseも無効・covenantも効かない場合、severabilityだけで目的を救えると述べないか。 | bb | ［既知-回答済］ 既知: `jurisdictions.md` §1（5 層の足場・並置。2026-11-29 訂正: この欄は「受け皿」と書いていたが、§1 の本体は §2.4・§4.4 で段階的なフォールバックではないと書く）と §10（限界）が failure-tree を公開している |
 
 ## H. §16：版管理・本文の同一性・名称とSPDX（H-01〜H-20）
 
