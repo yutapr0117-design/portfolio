@@ -19,6 +19,9 @@ merge された main は赤になりうる。同じ日に実際に起きた: rou
     python3 .github/scripts/safe_merge.py 3060 --reland   # 衝突したら、数の行だけなら新しい branch へ載せ直して新しい PR を出す
     python3 .github/scripts/safe_merge.py 3060 --allow-revert  # main の最近の commit を巻き戻す PR を、意図した revert として通す
 
+**終了コード**: 0 = merge した (または dry-run で止まった)、1 = 止まった、2 = 引数の誤り、**3 = --reland で新しい PR を出した**
+(最後の行 `RELANDED <旧> <新>`・新しい PR は列に入っていないので、列の末尾に足す・2026-11-29)。
+
 **--reland (2026-11-15・50 の依頼)**: 同じ日に 5 本が「main 側も動かした数の行」(rounds/README の在庫・長さの行・AS-OF の
 件数) だけで衝突し、そのたびに手で載せ直した。--reland は、いまの main から `<branch>-reland` を作って PR の commit を
 cherry-pick し、衝突の塊を次の 2 つに限って解く: 数だけが違う塊 (main 側を採り、後で sync_stated_counts.py --apply が
@@ -260,8 +263,12 @@ def reland(pr: str, info: dict) -> int:
                    "sync_stated_counts.py --apply で実測から書き直した。行を足しただけの衝突は両方を残した。"]).stdout.strip()
         run(["gh", "pr", "close", pr, "-c", f"いまの main と数の行で衝突したので {url} に載せ直しました (safe_merge.py --reland)。"])
         print(f"RELANDED: #{pr} → {url} (CI を待ってから safe_merge.py で merge する)")
+        # 新しい PR は列に入っていない (2026-11-29・d7): 0 で終わると、PR を並べて順に回す列は次の PR へ進み、新しい PR が
+        #   列から落ちた (#4348 → #4360 を統合が入れ忘れた)。終了コードを 3 にし、最後の行を決まった形にする —— 列は rc=3 を見たら
+        #   新しい番号を列の末尾に足す (`&&` や set -e で回す列は、黙って先へ進まずにここで止まる)
+        print(f"RELANDED {pr} {url.rstrip('/').rsplit('/', 1)[-1]}")
         ok = True
-        return 0
+        return 3
     finally:
         run(["git", "worktree", "remove", "--force", str(wt)], check=False)
         shutil.rmtree(tmp, ignore_errors=True)

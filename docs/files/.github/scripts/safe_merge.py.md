@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/safe_merge.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-26
+last-updated: 2026-11-29
 canonical-ref: CLAUDE.md §5 (AI2AI handoff-first commit/PR discipline・rebase merge) / .github/scripts/check_repository_consistency.py (重ねた形で回す検査)
 ---
 
@@ -47,6 +47,7 @@ python3 .github/scripts/safe_merge.py 3060 --dry-run  # 確かめるだけ
 
 ## Constraints
 
+- **`--reland` で新しい PR を出したら終了コードは 3**（最後の行 `RELANDED <旧> <新>`）。新しい PR は列に入っていないので、列を回す人が末尾に足す（2026-11-29・#4348 の載せ直しの #4360 が列から落ちた）。
 - 回すのは consistency だけで、verify の全段（lint・e2e）は回さない。並行の merge で壊れるのは、数と参照の照合だからである。e2e は PR の CI が見る。
 - force-push、rebase した branch の push、auto merge はしない。衝突したら、新しい branch へ cherry-pick して出し直す（PR branch へ main を merge しない規律と同じ）。
 - 1 回の確認に 1〜2 分かかる。その間に main が 3 回続けて動いたら止まる。
