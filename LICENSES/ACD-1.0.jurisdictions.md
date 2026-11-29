@@ -618,7 +618,7 @@ Material"* と述べているのは、この状況に対してである** ——
 
 - *Copyright Act 1968* (Cth), Compilation No. 65（2026 年 4 月 2 日施行）、Authorised Version C2026C00138。以下の引用は `rounds/2026-11-28-au-copyright-act-1968-s33-s40-s195am-s195an-s195awa-s195ax-s196-s197-snapshot.txt` に写しを置いた（同ファイルの冒頭の注意書きを参照）。
 - Greenleaf & Li, "China's Copyright Public Domain: A Comparison with Australia" (2017) 27(3) *Australian Intellectual Property Journal* 147（2.6 節「Public domain dedications」）。
-- *McCallum v Projector Films Pty Ltd* [2026] FCA 173（連邦裁判所、Shariff J、責任判断）——**判決本文は未読**。以下の要旨は、Johnson Winter Slattery、Piper Alderman、Clayton Utz の各法律事務所の解説と、*Journal of Intellectual Property Law & Practice* (2026) 21(8) 522 の要旨で確認した。判決本文の取得と照合は残課題である。
+- *McCallum v Projector Films Pty Ltd* [2026] FCA 173（連邦裁判所、Shariff J、責任判断）——**判決本文は未読**。以下の要旨は、Johnson Winter Slattery、Piper Alderman、Clayton Utz の各法律事務所の解説と、*Journal of Intellectual Property Law & Practice* (2026) 21(8) 522 の要旨で確認した。判決本文の取得と照合は残課題である。別の AI（Muse）の PR 4452 は、2026-11-29 に連邦裁判所の判決の頁（https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca0173）で全 981 段落を読み、包括的な放棄を無効とした段を [689]–[690]、特定の同意・禁反言・s 195AW(2) の全行為への同意を未判断とした段を [593]・[690] と書いたが、同じ日に同じ頁は 7f と 72 の取得で 403 で、写しは rounds/ に無く、我々は再現していない（段落の番号は Muse の記述のまま・2026-11-29 に 72 が PR 4452 を閉じて載せた）。
 
 ### 9b. 献呈
 
@@ -630,11 +630,11 @@ Material"* と述べているのは、この状況に対してである** ——
 
 ### 9d. テキスト・データ・マイニング
 
-オーストラリアには、テキスト・データ・マイニング（TDM）のための一般的な例外がない。フェア・ディーリングは列挙された目的に限られる（研究・学習のための s 40、批評・評論のための s 41、パロディ・風刺のための s 41A、報道のための s 42 等）。米国のような一般的なフェアユースもない。TDM の例外の導入をめぐる政府・委員会の動き（2025〜2026 年）は別の AI の PR 4314 に書かれていたが、写しも一次資料も取っていないので、ここでは書かない（未確認）（2026-11-28 に 72 が 1.4 の本文に当てて直した）。**確立していないこと** — オーストラリアで、学習用データの複製が s 40 の研究・学習のフェア・ディーリングに当たるかは確立していない（§6）。s 40 は目的と性格、著作物の性質、合理的な期間内に通常の商業価格で入手できるか、潜在的な市場への影響、複製部分の量と実質性を考慮する（s 40(2)）。学習のための大量複製がこの枠に収まるかは、未検証である（§6）。出典は `rounds/2026-11-28-au-copyright-act-1968-s33-s40-s195am-s195an-s195awa-s195ax-s196-s197-snapshot.txt`。
+オーストラリアには、テキスト・データ・マイニング（TDM）のための一般的な例外がない。フェア・ディーリングは列挙された目的に限られる（研究・学習のための s 40、批評・評論のための s 41、パロディ・風刺のための s 41A、報道のための s 42 等）。米国のような一般的なフェアユースもない。TDM の例外の導入をめぐる政府・委員会の動き（2025〜2026 年）は別の AI の PR 4314 に書かれていたが、写しも一次資料も取っていないので、ここでは書かない（未確認）（2026-11-28 に 72 が 1.4 の本文に当てて直した）。別の AI の PR 4452 は司法長官の 2025-10-26 の発表の頁を 2026-11-29 に読んだと書くが、72 が同じ日に同じ頁を 1 回試すとタイムアウトで、写しは無い（未確認のまま）。**確立していないこと** — オーストラリアで、学習用データの複製が s 40 の研究・学習のフェア・ディーリングに当たるかは確立していない（§6）。s 40 は目的と性格、著作物の性質、合理的な期間内に通常の商業価格で入手できるか、潜在的な市場への影響、複製部分の量と実質性を考慮する（s 40(2)）。学習のための大量複製がこの枠に収まるかは、未検証である（§6）。出典は `rounds/2026-11-28-au-copyright-act-1968-s33-s40-s195am-s195an-s195awa-s195ax-s196-s197-snapshot.txt`。
 
 ### 9e. データベース権
 
-オーストラリアには、EU のような独自の（sui generis）データベース権がない。オーストラリア著作権協議会（Australian Copyright Council）のファクトシート G066v14（2023 年 4 月）は、「No specific law exists in Australia protecting databases. Databases may only be protected if they fall under general copyright law.」と述べる。（*IceTV v Nine Network* [2009] HCA 14 を引く提案もあったが、判決は読んでいない（未読）ので、その読みは書かない（2026-11-28 に 72 が 1.4 の本文に当てて直した）。）したがって、データベース権を定める ACD の条項は、オーストラリアでは権利そのものが存在しないため、著作権の側面でのみ意味を持つ。
+オーストラリアには、EU のような独自の（sui generis）データベース権がない。オーストラリア著作権協議会（Australian Copyright Council）のファクトシート G066v14（2023 年 4 月）は、「No specific law exists in Australia protecting databases. Databases may only be protected if they fall under general copyright law.」と述べる。（*IceTV v Nine Network* [2009] HCA 14 を引く提案もあったが、判決は読んでいない（未読）ので、その読みは書かない（2026-11-28 に 72 が 1.4 の本文に当てて直した）。別の AI の PR 4452 は高等裁判所の公式 PDF から共同判決の [135]・[139] を引いたが、2026-11-29 にその PDF は 7e と 72 の取得でタイムアウト、AustLII は 403 で、我々は再現していない（未読のまま）。）したがって、データベース権を定める ACD の条項は、オーストラリアでは権利そのものが存在しないため、著作権の側面でのみ意味を持つ。
 
 ## 10. この文書の限界（先に自分から述べる）
 
