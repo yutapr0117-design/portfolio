@@ -57,6 +57,8 @@ Report: first line = number of HIGH, and how many of those are NOT LISTED. Then 
 
 ## 読みの結果（1 回だけ）
 
+**読みの材料の道具**: `python3 .github/scripts/prepare_gate_reading.py --check` が、いまの草案の区切り線より下・`CHANGES-ACD-1.5.txt`・門の文と問いが GATE-PIN の sha と一致するか（空白をつぶした sha）と、読める日（since + days・UTC）に達したかを確かめる。`--out <空の dir>` で 2 本の本文（1.4 と候補）・一覧・問い A / B を書き出す（読み手 2 席に同じものを渡すため）。結果の欄はこの節の GATE-RESULT に 1 回だけ書く（2026-11-29・d7）。
+
 `ACD-1.5-EFFECT-DIFF.md` の印の `high` は、この読みが残した HIGH の実数で、合格の結果の `listed-high` と同じ数を書く（残すと決めたものも数える）。確定の道具は両方を見る。
 
 始まらなかった回（1 文字も届かなかった回）は、日付と理由を 1 行ずつここに残す: （まだ無い）
