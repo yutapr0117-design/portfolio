@@ -464,3 +464,12 @@ def run(ctx):
     check(not _bad503, f"Check 503: register の英語の索引の行が、日本語の行の逆側を \"Other side:\" の句で持つ (対象 {len(_tg503)} 本: {', '.join(_tg503)})",
           f"Check 503: {_bad503}。英語の行は審査者が読む要約なので、日本語の行に逆側を足したら英語の行にも同じ側を 1 句で置く",
           blocking=True)
+    # 503 の ADVISORY の枝 (2026-11-29・7e と 7f の依頼・番号は振らない: probe は ADVISORY を RED と数えないので名指しの mutation を作れない):
+    #   日本語の行の日付つきの追記「**YYYY-MM-DD（§1.NNN」を、同じ B の英語の行が §番号を持たないものを数える
+    from _lib_dossier import register_dated_addition_misses
+    _n503d, _miss503d = register_dated_addition_misses(L)
+    check(not _miss503d,
+          f"Check 503 (日付つきの追記・ADVISORY): register の日本語の行の日付つきの追記 {_n503d} 件は、どれも同じ B の英語の行が §番号を持つ",
+          f"Check 503 (日付つきの追記・ADVISORY): 英語の行（入口が見る索引）が日本語の行の追記の §番号を持たない {len(_miss503d)} 件: "
+          f"{_miss503d}。中身が英語の行に在るなら §番号を 1 つ添え、無ければ 1 句で足す",
+          blocking=False)

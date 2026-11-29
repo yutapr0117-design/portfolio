@@ -457,6 +457,27 @@ def submission_target_version(licenses_dir: Path) -> str:
 _OTHER_BANNED = re.compile(r"^(?:none|n/?a|—|-|tbd|see (?:the )?japanese.*)$", re.I)
 
 
+def register_dated_addition_misses(lic: Path) -> tuple[int, list[str]]:
+    """register の日本語の行の日付つきの追記「**YYYY-MM-DD（§1.NNN」のうち、同じ B の英語の行がその §1.NNN を持たないもの (2026-11-29・7e と 7f)。
+
+    英語の行は入口が見る索引で、日本語の行に決める側の文の追記を足しても、英語の行が古いまま黙ってずれる (7f の全数: 差 15 行・17 件、
+    うち中身は英語に在るが番号を引かないだけ 6・英語に中身が無い 11)。返り値: (追記の数, 英語の行に無い追記)。ADVISORY で数える
+    (英語の行に §番号を書く運用はまだ決まっていない・BLOCKING に上げるなら議題にする)。
+    """
+    t = (lic / "ACD-OSI-BOTTLENECKS.md").read_text(encoding="utf-8")
+    ja = {m.group(1): m.group(0) for m in re.finditer(r"^\| \*\*(B\d+)\*\* \|.*$", t, re.M)}
+    en = {m.group(1): m.group(0) for m in re.finditer(r"^\| (B\d+) \|.*$", t, re.M)}
+    n, miss = 0, []
+    for b, row in ja.items():
+        for m in re.finditer(r"\*\*(\d{4}-\d{2}-\d{2})\s*[（(]\s*§\s?(1\.\d+[a-z]?)", row):
+            n += 1
+            day, sec = m.groups()
+            # §番号だけで照らす: 日付でも通すと、英語の行に同じ日の別の追記が 1 つ在るだけで、その日の追記が全部黙って通った (6 件 / §番号では 17 件)
+            if sec not in en.get(b, ""):
+                miss.append(f"{b} {day} §{sec}")
+    return n, miss
+
+
 def register_other_side_misses(licenses_dir: Path) -> tuple[list[str], list[str]]:
     """日本語の行が **逆側** を持つ B について、英語の索引の行が "Other side: …" の句を持つこと。返り値: (対象の B, 誤りの文)。
 
