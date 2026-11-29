@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
-last-updated: 2026-11-28
+last-updated: 2026-11-29
 canonical-ref: LICENSES/ACD-1.4.txt (the latest fixed text, applied to this repository) / LICENSES/ACD-1.5-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
 ---
 
@@ -182,7 +182,15 @@ Lizenzen, die Dritten vorher erteilt worden sind."* (a transfer or a licence doe
 granted to third parties before it; `rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`), so §8's licences bind a later owner of
 the patent there. In the United States, 35 U.S.C. section 261 voids an unrecorded *"assignment, grant or
 conveyance"* against a later purchaser without notice; whether a non-exclusive licence given to the
-public is such an interest we have not read a case on.
+public is such an interest we have not read a case on. A signed statement of abandonment may also
+be recorded with the Copyright Office (Compendium of U.S. Copyright Office Practices, 3rd ed.,
+§2311), which makes a public record of it but gives no opinion on its legal effect, and may not
+bind heirs, successors or joint owners; and under 17 U.S.C. §205(c) a record is constructive
+notice only for a registered work, identified in the document or its attachments so that a
+reasonable search by title or registration number would find the indexed document. Most works to
+which the Dedication is applied are unregistered. Does recording a signed statement help a
+recipient where the Work is unregistered, and does a record that identifies the Work help a
+recipient who claims under §4 rather than under §3?
 
 A further question concerns the recipient who never saw the Dedication. In ACD-1.4, §2.3 says
 *"To hold a permission granted here, You need not know of this Dedication"*, which matters because §10.2
@@ -207,6 +215,46 @@ lapses and is restored, which a term tied to subsistence would interrupt. We hav
 Italian provisions in an official copy (Légifrance refused automated retrieval on 2026-11-23), so the premise
 is the list participant's statement, not our reading of the statute.
 
+(l) A licence against a later purchaser in the United Kingdom (added 2026-11-29). CDPA
+section 90(4) makes a copyright owner's licence binding on every successor in title
+*"except a purchaser in good faith for valuable consideration and without notice (actual or
+constructive) of the licence or a person deriving title from such a purchaser"*. The one
+judgment we have found to discuss it directly, *Artificial Solutions Germany GmbH v Creative
+Virtual Ltd* [2008] EWHC 593 (Ch), [25]–[26], says in obiter that a licensee with actual notice
+of the agreement would prima facie be bound by section 90(4), and expressly leaves the point
+undecided. Three points are open. First, is a paid exclusive licensee a *"purchaser"* for
+section 90(4)? The Act does not define *"purchaser"*; the Law of Property Act 1925 defines it
+for land (section 205(1)(xxi)), and section 92(2) treats an exclusive licensee as a person who
+holds rights against a successor bound by the licence, which reads the licensee onto the
+licence's side rather than the purchaser's — but no case or commentary we have read decides it.
+Second, what inquiries must a purchaser of copyright in publicly distributed software reasonably
+make? Constructive notice in the old land cases turns on gross negligence: *Ware v Lord Egmont*
+(1854) 4 De G M & G 460, 473 (Lord Cranworth: a purchaser is affected with constructive notice
+only where he *"would have acquired it but for his gross negligence in the conduct of the business
+in question"*), and *Jones v Smith* (1841) 1 Hare 43, where the Vice-Chancellor's two classes of
+constructive notice were maintained on appeal (1 Ph. 244; Lord Lyndhurst, 11 May 1843, dismissing
+the appeal with costs: *"I do not consider this a case of gross negligence"*). *West v Reid*
+(1843) 2 Hare 249 suggests, in a *semble*, that a purchaser is presumed to have investigated
+every instrument that directly or inferentially forms a link in the title — but those are land
+cases, and what counts as a reasonable inquiry for a buyer of software copyright, and whether a
+notice published with the Work counts as an instrument forming a link in the title, has no
+authority we have found. Third, does §2.5's covenant not to sue count as a *"licence"* for
+section 90(4) at all? Section 90(4) speaks only of a licence; the covenant calls itself a
+covenant, and in United States patent law the closest analysis draws a line between consent, which
+a covenant not to sue gives, and an ownership interest that binds a successor, which it does not
+give without more (*TransCore, LP v Electronic Transaction Consultants Corp.*, 563 F.3d 1271
+(Fed. Cir. 2009); Christopher Newman, 'Is a Covenant-Not-To-Sue A License?', Harvard New Private
+Law Blog, 11 November 2015) — but no United Kingdom copyright authority we have found decides
+it. On either reading the recipient's protection against a later transferee in the United Kingdom
+rests on §4.1 and section 90(4), not on §3 or §5. Is that reading right? (Judgment texts read
+2026-11-29: Artificial Solutions at https://caselaw.nationalarchives.gov.uk/ewhc/ch/2008/593;
+Jones and Ware in *The English Reports: Chancery*, vols. 41 and 43, at
+https://books.google.co.uk/books?id=auZCAQAAMAAJ and
+https://books.google.com/books?id=5XZMAQAAIAAJ; West v Reid at
+https://vlex.co.uk/vid/west-v-reid-806241449; TransCore in
+`rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt`; Newman at
+https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-christopher-newman/.)
+
 **What a German attorney has written about the closest instrument (added 2026-11-16).** Till Kreutzer's
 analysis of CC0 under German law (c. 2011, cited on `license-review` in 2020) narrows (c). He wrote that
 the waiver is ineffective there (*"the waiver in sec. 2 of the CC0 is not legally effective under German
@@ -223,7 +271,7 @@ he turns to moral rights, so §12 is not covered by it.
 wording contracts out of a statute that forbids it. An answer to (i) would change whether §2.5 needs
 anything beyond §4.1 and §5, or whether the dossier must say that it has no answer. An answer to (j) would change whether
 the guidance for adopters should suggest a signed statement, which nothing in the text asks for. An answer to (k)
-would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name.
+would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §2.5 is any protection at all against a later transferee.
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
