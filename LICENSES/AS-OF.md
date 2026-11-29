@@ -1,7 +1,7 @@
 ---
 file: LICENSES/AS-OF.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-11-28
+last-updated: 2026-11-29
 canonical-ref: LICENSES/FROZEN.md (freeze + venue, single source) / LICENSES/ACD-1.0.against.md / LICENSES/PEER-REVIEW-WATCH.md
 ---
 
@@ -262,5 +262,5 @@ ways; that is as far as the evidence goes.
 
 | Fact | As of | Value | How to re-check |
 |---|---|---|---|
-| **オーストラリアに TDM 例外はない** | **2026-11-28 · 原典と政府発表で確認** | **ない** —— 生産性委員会の中間報告書（2025-08-05）は導入を提案したが、司法長官 Michelle Rowland は 2025-10-26 に政府として導入しないと発表し、最終報告書（2025-12-19）は直ちに導入せず 3 年間の監視を勧めた。著作権と AI に関する参照グループ（CAIRG）は 2026 年も有償の集合的ライセンスについて協議中（`jurisdictions.md` §9d） | 生産性委員会の最終報告書（2025-12-19）と司法長官の 2025-10-26 の発表 |
-| **オーストラリアで包括的な人格権の放棄は効かない** | **2026-11-28 · 判決の要旨で確認（判決本文は未読）** | **効かない見込み** —— *McCallum v Projector Films Pty Ltd* [2026] FCA 173（連邦裁判所、Shariff J）は、包括的な人格権の放棄を直接に判断した初めてのオーストラリアの判決で、包括的な放棄は無効とした。同意は特定の行為に向けられ、情報を得たうえでのものでなければならない（*Copyright Act 1968* (Cth) s 195AWA(3)）。判決本文は未読で、要旨は法律事務所の解説と *Journal of Intellectual Property Law & Practice* (2026) 21(8) 522 で確認（`jurisdictions.md` §9c） | 判決本文（AustLII / Federal Court）の取得と照合、控訴の有無の確認 |
+| **オーストラリアに TDM 例外はない** | **2026-11-28 · 原典と政府発表で確認** | **ない** —— 生産性委員会の中間報告書（2025-08-05）は TDM 例外を意見募集のための政策の選択肢として提示したが、司法長官 Michelle Rowland は 2025-10-26 に政府として導入しないと発表し、最終報告書（2025-12-19）の勧告 2.1 は直ちに導入せず 3 年間の監視を勧めた。著作権と AI に関する参照グループ（CAIRG）は 2026 年も有償の集合的ライセンスについて協議中（`jurisdictions.md` §9d） | 生産性委員会の最終報告書（2025-12-19）と司法長官の 2025-10-26 の発表 |
+| **オーストラリアで包括的な人格権の放棄は効かない** | **2026-11-29 · 判決本文で確認** | **効かない見込み** —— *McCallum v Projector Films Pty Ltd* [2026] FCA 173（連邦裁判所、Shariff J、2026-02-27 言渡し）は、包括的な人格権の放棄を直接に判断したオーストラリアの判決で、一般的放棄は無効とした（判決本文 [689]–[690]）。同意は特定の行為に向けられなければならない（*Copyright Act 1968* (Cth) s 195AWA(3)）。ただし特定の同意・放棄と禁反言、s 195AW(2) の全行為への同意が一般的放棄に当たるかは未判断（判決本文 [593]・[690]）。控訴の有無は未確認。判決本文は https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca0173 で 2026-11-29 に取得（`jurisdictions.md` §9c） | 控訴の有無の確認（連邦裁判所の判決索引） |
