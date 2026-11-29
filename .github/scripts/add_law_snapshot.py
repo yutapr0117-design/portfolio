@@ -15,7 +15,7 @@ rounds/README の在庫表の 1 行・runbook §9 の数を毎回手で揃えて
 「逐語の片 N 行・注記 M 行」と分けて書く (2026-11-20・30: 特許法 94 条 1 項の後半の言い換えの注記が逐語と同じに数えられた)。
 
 **書くもの**: `LICENSES/rounds/<YYYY-MM-DD>-<slug>-snapshot.txt` (既に在れば止まる)・mirror doc・rounds/ の在庫表 (分冊) の 1 行。
-最後に git add して `sync_stated_counts.py --apply` を回す。--dry-run は何も書かない。
+最後に写し・mirror・在庫表の分冊を git add して `sync_stated_counts.py --apply` を回し、未 stage のまま残った file を名指す。--dry-run は何も書かない。
 
 使い方:
     python3 .github/scripts/add_law_snapshot.py --slug us-17-usc-203-1201 --law "17 U.S.C. (United States Code, Title 17)" \\
@@ -134,9 +134,16 @@ def main(argv: list[str]) -> int:
         return 0
     out.write_text(text, encoding="utf-8")
     mirror.write_text(doc, encoding="utf-8")
-    insert_row(ROUNDS, today, row)
-    subprocess.run(["git", "add", str(out), str(mirror)], cwd=ROOT, check=True)
+    inv, _ = insert_row(ROUNDS, today, row)
+    # 在庫表の分冊も add する (2026-11-29・d7): 写しと mirror だけを add していたので、在庫表の行が commit から漏れた
+    #   (#4348 は在庫表の 3 行を含まずに push し、作業木で回した consistency は緑だった)
+    subprocess.run(["git", "add", str(out), str(mirror), str(inv)], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_stated_counts.py"), "--apply"], cwd=ROOT)
+    # sync_stated_counts が書き換えた file は add しない (他の作業の変更と混ざりうる)。未 stage のまま残ったものを名指す
+    left = [p for p in subprocess.run(["git", "diff", "--name-only", "-z"], cwd=ROOT, text=True,
+                                      capture_output=True).stdout.split("\0") if p]
+    if left:
+        print(f"未 stage の変更が残っている (sync_stated_counts の書き換えか、前からの変更): {left} —— 確かめて add してから commit する")
     print("書いた。§18 の行・jurisdictions の段に写しの名を書き、verify を回す")
     return 0
 
