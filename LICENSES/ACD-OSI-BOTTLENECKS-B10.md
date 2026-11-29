@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目) / LICENSES/ACD-1.0.gap-measurements.md
 ---
@@ -26,8 +26,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 それは §6.5 が述べていることそのものである。**
 
 **第 2・第 3 の枝も同日に測った**: **92 / 149 が特許に言及する**が、`output` を含む 30 件のうち
-**主要 10 件では `output` が `patent` の 250 字以内に一度も現れない**（GPL 系の *"output from
-running the Program"* は**著作権の話であって特許ではない**）。**`subsist` は 149 件中 0 件** ——
+**主要 10 件では `output` が `patent` の 250 字以内に一度も現れない**（GPL 系の output の文 —— GPL-3.0 §2 の *"The output from running a covered work is covered by this License only if the output, given its content, constitutes a covered work."*、GPL-2.0 §0 の
+*"the output from the Program is covered only if its contents constitute a work based on the Program"* —— は**著作権の話であって特許ではない**。2026-11-30 訂正: 前の文はこの 2 つを混ぜた句を逐語のように引いていた）。**`subsist` は 149 件中 0 件** ——
 **権利が「生じているか」という語彙を使う承認済みライセンスは 1 つも無い。**
 **establish しないこと**: 解釈上 output に及ばないこと。**測れるのは語の不在であって、効果は裁判所が決める。**
 
@@ -218,7 +218,7 @@ Reservation と読まないと述べている）。
 
 ### 第 3 ラウンド（2026-09-15）—— moderator が 3 つを求めた
 
-**逐語は `rounds/2026-09-15-offlist-nick-vidal-round3.txt`**（リスト外・steward 提供）。
+**逐語は `rounds/2026-09-15-offlist-nick-vidal-round3.txt` に在った**（リスト外・steward 提供）。**2026-09-23 に第三者の私信として本文を外し、いまは日付と向きだけの stub** —— steward 自身の文は、この冊が引く所に逐語で残す（stub の WHAT REMAINS AVAILABLE）。
 2026-09-14 に steward が長文で全体像を説明し、身元証拠として履歴書・職務経歴書を添付した。
 その返信で moderator が求めたのは 3 つ。
 
@@ -301,7 +301,7 @@ appropriate, I send them as written."*
 
 #### 返信は送られた（2026-09-15・steward が自分で書いた）
 
-**逐語は `rounds/2026-09-15-offlist-nick-vidal-round3-sent.txt`。**
+**逐語は `rounds/2026-09-15-offlist-nick-vidal-round3-sent.txt` に在った**（2026-09-23 に本文を外し、いまは stub）。
 **本リポジトリは文面を起草していない** —— 出したのは測定と条文の読みと選択肢までで、
 **「この往復への返信を起草しない」は守られた。**
 
