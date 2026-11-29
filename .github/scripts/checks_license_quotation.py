@@ -96,6 +96,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        UrhG 等) は対象外で、根拠の在りかの無い段落の数を ADVISORY で数えるだけ (7f の条件・BLOCKING にすると外からの条文の追記が全部止まる)。
        **逆側**: URL が在れば、それが判決そのものかは見ない (存在の照合ではない)。事件名の形でない引き方 (「BGH の 2025 年の判決」) と、
        対象の外の文書 (CHANGELIST・試作・readings は経緯の記録で、リストの発言の文脈として判例の名を出す) は見えない。
+       **段落の切り方** (2026-11-29・7e の報告): 見出しの行だけの段落は、次の段落と合わせて 1 つに数える (見出しが空行で本文から切れて、
+       写しを持つ本文と別に「条文の根拠の無い段落」に数えられていた)。合わせても、見出しにだけ書いて本文に在りかが無い形は次の段落で見える。
        **読んだ深さ** (72 の条件): URL は在るが rounds/ の写しが無く、「全文 / full text / 解説 / commentary / 要旨 / secondary」の語も
        無い段落を ADVISORY で数える —— BLOCKING は在りかだけで、深さの語は人が読む。**リストの通の中で他人が引いた判例は、その通の
        rounds/ の path で足りる** (cb の条件・判決文そのものの取得を求めない)。readings は対象外だが、可決の日に readings の
@@ -405,8 +407,18 @@ def _case_sources_506(ROOT, check):
     bad = []
     for f in files:
         text = f.read_text(encoding="utf-8")
-        off = 0
-        for para in re.split(r"(\n[ \t]*\n)", text):
+        # 段落 (空行で区切る) の (位置, 本文)。見出しの行だけの段落は、次の段落と合わせて 1 つに数える (2026-11-29・7e の報告・d7):
+        #   「#### (8) UrhG 44b 条 / UrhG 60d 条 —— 条文は逐語、判決は未取得」の見出しが空行で本文から切れ、写しを持つ次の段落と別に数えられて
+        #   ADVISORY に出ていた。合わせることで、見出しにだけ条文や判例を書き、本文に在りかが無い形も、次の段落の在りかの有無で見える
+        paras, off = [], 0
+        for piece in re.split(r"(\n[ \t]*\n)", text):
+            if piece.strip() and not re.fullmatch(r"\n[ \t]*\n", piece):
+                if paras and all(ln.lstrip().startswith("#") for ln in paras[-1][1].strip().split("\n")):
+                    paras[-1] = (paras[-1][0], paras[-1][1] + "\n\n" + piece)
+                else:
+                    paras.append((off, piece))
+            off += len(piece)
+        for off, para in paras:
             if para.strip():
                 ms = list(_CASE506.finditer(para))
                 if ms:
@@ -420,7 +432,6 @@ def _case_sources_506(ROOT, check):
                             bad.append(f"{f.name}:{text.count(chr(10), 0, off + ms[0].start()) + 1} 「{ms[0].group(0)[:50]}」")
                 elif _STATUTE506.search(para) and not _SRC506.search(para):
                     statute_nosrc += 1
-            off += len(para)
     bad += [f"型 {g!r} に当たる文書が無い (改名・移動したなら _FACES506 を直す)" for g in empty]
     check(bool(files) and n >= 8 and not bad,
           f"Check 506: 審査者が読む面 {len(files)} 冊の判例の引用 {n} 件の段落が、rounds/ の写しか URL か「未読」の明示を持つ",
