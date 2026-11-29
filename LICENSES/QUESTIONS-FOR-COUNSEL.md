@@ -128,7 +128,12 @@ Property (Miscellaneous Provisions) Act 1989, section 1(2), requires that an ins
 its face that it is intended to be a deed"* and *"is validly executed as a deed"*, which for an individual
 means a signature attested by a witness and delivery (`rounds/2026-11-19-uk-lpmpa-1989-s1-deeds-snapshot.txt`).
 A published dedication is neither, so a gratuitous promise in it is enforced there, if at all, as a contract
-where the recipient gives something in return, or through the estoppel above.
+where the recipient gives something in return, or through the estoppel above. That a promise needs
+consideration to bind as a contract is stated by the Court of Appeal in *Collier v P & MJ Wright (Holdings)*
+(2007): *"To be binding, Mr Collier had to provide consideration for Wrights’ promise."* (Arden LJ, paragraph
+27; `rounds/2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt`). It is a case on
+paying part of a debt (*Foakes v Beer*), and it states no general rule about deeds or about a gratuitous promise
+made to the public, so it confirms the requirement, not how it applies to a dedication.
 On whether a gratuitous licence can be irrevocable at all, Mummery LJ in the Court of Appeal in *Fisher v
 Brooker* (2008) said of a copyright licence that *"It may be for a consideration or gratuitous, exclusive or non-exclusive,
 revocable or irrevocable"* (paragraph 34(2); Sir Paul Kennedy agreed with Mummery LJ *"for the reasons he has given"*, paragraph
