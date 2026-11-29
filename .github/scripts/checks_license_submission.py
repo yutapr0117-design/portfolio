@@ -419,11 +419,16 @@ def run(ctx):
                         _nq472 += 1
                         if all(_x in _tgt472 for _x in _np):
                             continue
-                        _pre = _raw472[max(0, _mq.start() - 250):_mq.start()]
+                        # 印は引用の直後にも書かれる (「the words "…" were in 1.0 and were removed in 1.1」) ので、後ろ 80 字も見る (2026-11-29・
+                        #   470c は後ろ 150 字を見ている。前だけを見る版は、前に在った提出対象の「ACD-1.4」で偶然通っていた)
+                        _pre = _raw472[max(0, _mq.start() - 250):_mq.start()] + " " + _raw472[_mq.end():_mq.end() + 80]
                         # 版の目印は版を名乗る形だけ (2026-11-11・監査 #44): 旧版は §1.2 / §11.1 のような条番号の中の
                         #   "1.2" や、どの意味の "draft" でも満たされ、版を示さない引用を「明示して引いた」と数えていた
-                        if re.search(r"(?<![§\d.])(?<![Ss]ection )(?:ACD-)?1\.[1-9](?!\d)|\bsuccessor\b|"
-                                     r"\b(?:1\.\d|the|this|next|current)\s+draft\b|草案|次版", _pre, re.I):
+                        # 印に数える版は提出対象「以外」の版 (2026-11-29・d7): `1\.[1-9]` は提出対象が 1.0 だった日の形のまま残り、
+                        #   提出対象を 1.4 へ替えた後は、提出対象の 1.4 を印に数え (「matched to the ACD-1.4 text」の注で、1.0〜1.3 にだけ
+                        #   在る語の引用が黙って通った・週次 probe 46207565674 の SURVIVED)、前の版の 1.0 を印に数えていなかった
+                        if re.search(r"(?<![§\d.])(?<![Ss]ection )(?:ACD-)?1\.(?!" + re.escape(_ver472.split(".")[-1]) + r"(?!\d))\d(?!\d)"
+                                     r"|\bsuccessor\b|\b(?:1\.\d|the|this|next|current)\s+draft\b|草案|次版", _pre, re.I):
                             _marked472 += 1
                             continue
                         _ln = _raw472.count("\n", 0, _mq.start()) + 1
