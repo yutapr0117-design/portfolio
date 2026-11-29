@@ -252,8 +252,8 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > The incumbents are condition-bearing by design — attribution, notice retention, source
 > disclosure, reciprocity. An AI amendment would most naturally take the form of *permission to
 > train, subject to the existing conditions*. That is a coherent and probably good design. It is
-> not this one: §4.3 attaches no condition of any kind and §10.1 says so for everything in respect of the Work
-> (the only conditions in the text are on distributing the licence text itself, §16.4) *(2026-11-29: matched to the ACD-1.4 text.)*, so **there is no condition for a machine to satisfy, and therefore nothing for a
+> not this one: §4.3 attaches no condition of any kind and §10.1 says so for everything in respect of the Work, other than in Your capacity as a Dedicator
+> (outside that, the only conditions in the text are on distributing the licence text itself, §16.4) *(2026-11-29: matched to the ACD-1.4 text.)*, so **there is no condition for a machine to satisfy, and therefore nothing for a
 > compliance step to check.**
 >
 > **3. Computational use is defined once, at the top, rather than added at the edge.**
@@ -434,10 +434,10 @@ rule of thumb であって規則でもない。**
 > §8.3 refuses the reservation outright. An adopter who holds patents and wants to keep them
 > cannot use ACD-1.0, and that cost is recorded as `against.md` #16.
 
-**2026-11-28 追記（CC0 と同じ三段構えが、人格権の残る法域でどう読まれるか）**: CC0 は放棄（第 2 条）→フォールバックの公的ライセンス（第 3 条）→残された権利を行使しない確約（第 3 条末文）の三段構えで、ACD の §3→§4→§5 と同じ構造である。日本では著作者人格権は放棄できないため、CC0 の著作物に対しても有効であると考えるのが一般的である（東京大学 utelecon の解説）。すなわち三段構えの第 1 段が落ちても第 2 段・第 3 段が残るという点で、ACD は CC0 と同じ設計思想に立つ。2026-11-28 の調査で、その読みに次の裏づけが付いた。
+**2026-11-28 追記（CC0 と同じ三段構えが、人格権の残る法域でどう読まれるか）**: CC0 は放棄（第 2 条）→フォールバックの公的ライセンス（第 3 条）→残された権利を行使しない確約（第 3 条末文）の三段構えである。ACD の §3・§4・§5 も 3 つの足場だが、順に控える段ではなく並置で、§4 の許諾は *"not as a fallback"* に与えられる（1.4 §4.4・§2.4。構造は同じでない —— この文書の §1.4（CC0 の 2012 年の先例）を見よ。2026-11-29 訂正: この文は「同じ構造」と書いていた）。日本では著作者人格権は放棄できないため、CC0 の著作物に対しても有効であると考えるのが一般的である（東京大学 utelecon の解説）。すなわち放棄が効かない法域でも許諾と約束が残るという結果では、ACD は CC0 と同じ所に着く（CC0 では放棄が落ちたときに許諾が働き、ACD では許諾が初めから並んで立つ）。2026-11-28 の調査で、その読みに次の裏づけが付いた。
 
 - **日本**: 同一性保持権は「著作者の意に反して」改変を受けない権利（著作権法 20 条 1 項・`rounds/2026-11-19-jp-chosakukenho-19-20-30-4-tokkyoho-68-78-94-99-snapshot.txt`）なので、§12.2 の事前の同意は、侵害の成否そのものを消す方向に働く。放棄の文言を「行使しない旨の合意」と読み替えた裁判例がある、という読みは出典を確かめられていないので、ここには書かない（2026-11-29・別の AI Muse の PR 4325 が挙げた知財高裁の判決は、事件番号の頁に届かず存在を確かめられなかった）。限界——名誉・声望を害する利用（113 条 11 項）への射程と、遺族（116 条）への拘束は未解決である。
-- **中国**: 修改权の定義自体が「改変し、又は他人に改変を授権する権利」（2020 年改正著作権法第 10 条）なので、§12.2 の改変への同意は修改权の法定の内容そのものに当たる。（改変の授権と完整权の関係を論じた裁判例があると Muse の PR 4325 は書いたが、出典を確かめられていないので外した。§12.2 の「あらゆる行為への同意」が作品を歪曲・改竄する利用まで封じるかは、条文の上でも疑わしい。）人格権は許諾・譲渡の対象外（第 10 条）で、署名权・修改权・保护作品完整权の保護期は無制限（第 22 条）である。（中国の条文の写しは `rounds/` に無く、条番号と語は照合していない。）
+- **中国**: 修改权の定義自体が「改変し、又は他人に改変を授権する権利」（2020 年改正著作権法第 10 条）なので、§12.2 の改変への同意は修改权の法定の内容そのものに当たる。（改変の授権と完整权の関係を論じた裁判例があると Muse の PR 4325 は書いたが、出典を確かめられていないので外した。§12.2 の同意（You と受け手の、人格権を侵害するはずの行為への同意）が作品を歪曲・改竄する利用まで封じるかは、条文の上でも疑わしい。）人格権は許諾・譲渡の対象外（第 10 条）で、署名权・修改权・保护作品完整权の保護期は無制限（第 22 条）である。（中国の条文の写しは `rounds/` に無く、条番号と語は照合していない。）
 - **フランス**: Cour d'appel de Paris, 16 septembre 2009, Société Edu4 v AFPA (n° 04/24298) は、GPL の条件への適合を供給契約の適合性の基準として扱い、契約を旧民法典 1184 条により解除した。GPL 自体の有効性は判断しておらず、著作権侵害（contrefaçon）の請求も判断されていない。「条件の違反が著作権侵害の訴えにさらしうる」という言い方は、判決の説示ではなく、鑑定人の任務の文言と原告の主張の中にだけ現れるものである。TGI Paris, 28 mars 2007, Educaffix c/ CNRS もフランス初の無償ライセンスの判決である。同判決は GPL の派生物の条件を法的効果のある前提として扱ったが、GPL の有効性そのものは判断していない（caprioli の留保が全文で確認された）。無償のライセンスの条件がフランスの裁判所で法的な帰結のある前提として扱われたことは、ACD §4 の許諾の側の弱い裏づけにはなる。限界——どちらも GPL の事案で、献呈（§3）の事案ではなく、§3.1 の放棄の有効性については何も述べていない。判決本文は、別の AI Muse が読んだと書く（Edu4 は blog-nouveaumonde-avocats 掲載の PDF で公式の掲載ではなく、Légifrance での照合は未了。Educaffix は legalis.net の全文）—— `rounds/` に写しは無く、URL も記録されていないので、我々は本文に当てていない（2026-11-29・portfolio-7f が帰属を書いた）。この訂正は前の我々の言い過ぎ（「GPL を有効なライセンスと認め」）を狭める向きで、狭めた中身は残す。
 
 1.5 草案では §3→§2.1、§4→§2.2、§5→§2.5、§12.1/§12.2→§2.6/§2.5(c) に当たる。
@@ -546,7 +546,7 @@ rule of thumb であって規則でもない。**
 
 **§12.5 は「reach の限界」ではない。実際に利益を残す。** そう書くのが正しい
 （`clause-reference.md` は最初からそう書いていた）。**ACD-1.4 では、その利益は法域を問わず残る** ——
-ACD-1.4 の §12.1 は人格権を**放棄**し、§12.2 は不行使を約束して同意する。その約束と同意は
+ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し、§12.2 は不行使を約束して同意する。その約束と同意は
 *"given for every jurisdiction, whether or not Section 12.1 has effect there"*（T101）。§12.5 は、
 §11.3 に当たる行為（Dedicator が著作し、推奨し、承認し、後援し、または関係があるとの偽りの表示・2026-11-29 に本文の列に揃えた）へ §12.1 の放棄も §12.2 の約束と同意も及ばないと定め、
 その利益は *"survives all three"* と書く。
@@ -621,8 +621,8 @@ ACD-1.4 の §12.1 は人格権を**放棄**し、§12.2 は不行使を約束�
 >
 > ACD-1.0 has **no** enumerated prohibitions, no acceptable-use policy, and no scale
 > threshold. Section 6.1 permits computational use **for any purpose**; Section 4.3 excludes
-> conditions on "field of use", on "the identity, character, size, revenue, or purpose of the user", and on "the scale of use or the number of users served" in
-> terms. Section 6 exists to *remove* doubt about permission, not to add limits.
+> conditions on "field of use" and on "the identity, character, or purpose of the user" in
+> terms; ACD-1.4 adds "size, revenue" and "the scale of use or the number of users served", and limits Section 6.1 to the Dedicator's own rights and the patent claims Section 8 reaches. Section 6 exists to *remove* doubt about permission, not to add limits.
 >
 > If the committee's instinct on seeing "machine learning" in a licence is "here comes
 > another use restriction", I would rather that instinct be corrected in the first paragraph
@@ -722,7 +722,7 @@ ACD-1.4 の §12.1 は人格権を**放棄**し、§12.2 は不行使を約束�
 >    this. Use a permissive licence with a notice condition, or a copyleft licence. ACD-1.0
 >    asks for nothing and Section 10.3 says that a request is not a condition.
 > 2. **Do you want to restrict any use?** If yes — non-commercial, non-military, no-AI, no
->    managed service — do not use this. Section 4.3 forecloses every such condition, and a
+>    managed service — do not use this. Section 4.3 grants the licence subject to no condition of any kind, and a
 >    licence cannot both be unconditional and carve out a use.
 > 3. **Do you hold patents that read on the work?** If yes and you are not willing to license
 >    them, do not use this. Section 8.3 says that, as to the acts Sections 8.1 and 8.4 describe, nothing in the Dedication reserves or preserves a claim they reach. *(2026-11-29: matched to the ACD-1.4 text.)*
