@@ -62,6 +62,13 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        ——main.js で 74 行、e2e spec 2 本で 52 行と 84 行。**Check 124 (サイト UI の匿名性ガード) は、
        その 74 行に実名が入っても見えていなかった。** helper は espree のコメント範囲と 80 file
        全件で完全一致を確認してある。
+  507. **safe_merge.py --reland の衝突の解き方が、作った衝突の塊で期待どおりに解く** (BLOCKING・2026-11-29・d7):
+       reland は数の行の衝突を自動で解いて新しい PR を出す。解き方を誤ると、古い行が戻る・行が二重になる形が、緑のまま main に入る
+       (2026-11-29: main が B1・B2 を、PR が B3 を変えた BOTTLENECKS の塊で B1〜B3 が 2 行ずつになった・#4374 で行ごとの 3-way に直した。
+       11-15 の #3260 では REFLECTION-BACKFILL に 42 行の重複が入り、翌日に手で直された)。解き方には検査も mutation も無かった。
+       作った 6 つの塊を `resolve_numbers_only` に通し、期待どおりかを見る: 両側が行を足しただけ (元の行なし / 元の行あり) は両方を残す・
+       数だけが違う行は main 側・別々の行を変えた塊は両側の変更を採る (古い行を足さない)・同じ行を別々に変えた塊は解かずに止める・
+       行数が違い PR 側が変えた元の行が main 側に残る塊は止める。**逆側**: 作った塊の形しか見ない (実際の衝突の形の全部ではない)。
 """
 import re
 import json
@@ -368,4 +375,34 @@ def run(ctx):
         "2 段の正規表現は `//` コメント中の `/*` を起点に次の `*/` まで実コードを消し、"
         "その範囲を Check から隠す (2026-11-01 に main.js の 74 行が匿名性ガードから外れていた)。"
         "`from _lib_io import strip_js_comments` を使え",
+    )
+
+    # ── 507. safe_merge.py --reland の衝突の解き方が、作った衝突の塊で期待どおりに解く (BLOCKING) ──────────
+    import importlib
+    import sys as _sys507
+    _sys507.path.insert(0, str(ROOT / ".github" / "scripts"))
+    _sm507 = importlib.import_module("safe_merge")
+
+    def _h507(o, b, t):
+        return "x\n<<<<<<< HEAD\n" + o + ("||||||| base\n" + b if b is not None else "") + "=======\n" + t + ">>>>>>> pr\ny\n"
+    _cases507 = [
+        ("足しただけ・元の行なし", _h507("| a | 1 |\n| m | 1 |\n", "", "| a | 1 |\n| p | 1 |\n"), "| a | 1 |\n| m | 1 |\n| p | 1 |\n"),
+        ("足しただけ・元の行あり", _h507("| a | 1 |\n| m | 1 |\n", "| a | 1 |\n", "| a | 1 |\n| p | 1 |\n"), "| a | 1 |\n| m | 1 |\n| p | 1 |\n"),
+        ("数だけ", _h507("| `x.py` | 10 | 900 |\n", "| `x.py` | 9 | 900 |\n", "| `x.py` | 11 | 900 |\n"), "| `x.py` | 10 | 900 |\n"),
+        ("別々の行を変えた", _h507("| B1 new |\n| B2 |\n| B3 |\n", "| B1 |\n| B2 |\n| B3 |\n", "| B1 |\n| B2 |\n| B3 new |\n"),
+         "| B1 new |\n| B2 |\n| B3 new |\n"),
+        ("同じ行を別々に", _h507("| B1 m |\n", "| B1 |\n", "| B1 p |\n"), None),
+        ("行数が違い元の行が残る", _h507("| B1 |\n| B9 |\n", "| B1 |\n", "| B1 new |\n"), None),
+    ]
+    _bad507 = []
+    for _name507, _text507, _want507 in _cases507:
+        _out507, _unres507 = _sm507.resolve_numbers_only(_text507)
+        _got507 = _out507[2:-2] if _out507 else None
+        if _got507 != _want507:
+            _bad507.append(f"{_name507}: 期待 {_want507!r} / 実際 {_got507!r}")
+    check(
+        not _bad507,
+        f"Check 507: safe_merge.py --reland の衝突の解き方が、作った {len(_cases507)} つの塊を期待どおりに解く (古い行を足さない・決められない塊は止める)",
+        f"Check 507: safe_merge.py --reland の衝突の解き方が期待と違う: {_bad507} —— 解き方を誤ると、古い行が戻る・行が二重になる形が緑のまま "
+        "main に入る (2026-11-29 の #4367 の載せ直しで B1〜B3 が 2 行ずつになった)。resolve_numbers_only の表の分岐を直す",
     )

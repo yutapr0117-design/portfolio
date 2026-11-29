@@ -413,6 +413,13 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 507: reland の表の衝突の行ごとの 3-way を外す —— main と PR が同じ塊の別々の行を変えると、PR 側の古い行まで足して行が 2 つずつになる (2026-11-29・#4367 の載せ直しで B1〜B3 が二重になった)",
+    "file": ROOT / ".github" / "scripts" / "safe_merge.py",
+    "find": "if bl and len(o) == len(bl) == len(t):",
+    "replace": "if False and bl and len(o) == len(bl) == len(t):",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 109: living doc の一覧に無い file の名を置く —— 改名した doc が走査から黙って外れる (2026-11-26)",
     "file": ROOT / ".github" / "scripts" / "checks_canon_config.py",
     "find": '        "Claude2Claude.md",\n',
