@@ -6,7 +6,7 @@
   2. 版から導く値 (CURRENT_DRAFT・CURRENT_CHANGES・FROZEN_PREVIOUS・UNIQUE_READING・APPLIED_ID・SUBMISSION_TARGET・NEXT_CHECK・NO_OTHER_SIDE)。
      版を確定した日・提出対象を替えた日に、版を決め打ちした mutation が的を外して黙って SURVIVED するのを防ぐ (2026-10-26 の 468i・11-24 の 2 件)。
   3. anchor の当て方 (find_spans / apply_mutation)。Check 362・420・mutation_probe・prepare_version_freeze が同じ当て方を使う。
-2026-11-29: 予算 60 行は 1 だけを持っていた頃の値で、2・3 を足した後は advisory が鳴り続けていた —— 役に合わせて 150 にした (file-size-budget.md)。
+2026-11-29: 予算 60 行は 1 だけを持っていた頃の値で、2・3 を足した後は advisory が鳴り続けていた —— 役に合わせて 110 (いまの 1 割強の余裕) にした (file-size-budget.md)。
 """
 from __future__ import annotations
 
