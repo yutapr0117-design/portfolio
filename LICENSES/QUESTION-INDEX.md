@@ -8,7 +8,7 @@ canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md
 
 # If you were going to ask — where the answer already is
 
-There are **449** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
+There are **450** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
 find them by guessing which filename they are in. **It is organised by the question, not by the
 document.**
 
@@ -71,6 +71,7 @@ If your question is not here, that is our omission and worth saying on the list.
 | Do you meet the practical submission requirements (existing users, SPDX id, endorsements)? | **Three of them, no.** `review-responses-meta.md` Q32b — stated as not met rather than argued around |
 | Is the name misleading? | `review-responses-meta.md` Q14 and Q32c — no existing licence's name or identifier is used, and §16.4 applies the same rule to this one |
 | Why is it 16 sections and 82 clauses? | `review-responses-meta.md` Q17 — an accepted cost, argued against the opposite failure |
+| If a typo is found after approval, will you fix the text? | `review-responses-meta.md` Q38 — not in a frozen version; errata and the next version. Stricter than OSI's past practice after approval (`review-readings-7.md` §1.492), which has no written policy |
 | Is your own SPDX XML a "modified form" under §16.4? | **Open, and we raised it against ourselves.** `errata.md` E8; `against.md` #56. The registration path requires a re-encoded rendering carrying the identifier, and the 1.0 text does not say whether that counts. **ACD-1.1 and later say it does not**: a re-encoding with the words unchanged, identified as one, is not a modified text (§16.4) |
 | Does anything in it impose an obligation on *anyone*? | **On a recipient of the Work, no.** On a person redistributing the licence *text*, §16.4 and §16.5 do — and in 1.0 §10.4's second sentence omits the qualifier its six neighbours carry (ACD-1.1 and later add *"in respect of the Work"*). `errata.md` E9; `against.md` #57 |
 ## Machine learning, TDM, patents, data
