@@ -519,7 +519,11 @@ def stale_draft_quotes(root: Path) -> list[tuple[str, str, str]]:
     # 問いは提出対象の条を引くので、提出対象の本文に逐語で在る文も古い文ではない (2026-11-24: 1.5 草案が全文を書き直した日に、
     #   1.4 を引く問いが全部「いまの草案に無い」と出た)
     from _lib_dossier import submission_target_version
-    tp = lic / f"ACD-{submission_target_version(lic)}.txt"
+    tv = submission_target_version(lic)
+    tp = lic / f"ACD-{tv}.txt"
+    # 「前の版」の印は提出対象より前の版 (2026-11-29・d7): 決め打ちの `1\.[0-3]` は提出対象が 1.4 のいまは正しいが、提出対象を替えた日に
+    #   古くなる (472b は提出対象 1.0 の時代の `1\.[1-9]` のまま残り、1.4 へ替えた後に向きが逆になって週次 probe で SURVIVED した)
+    older = "".join(str(i) for i in range(int(tv.split(".")[1]))) or "x"
     d += " " + (n(tp.read_text(encoding="utf-8")) if tp.exists() else "")
     G = g(" ".join(n(p.read_text(encoding="utf-8")) for p in sorted(lic.glob("ACD-1.*.txt"))))
     cref = [p.name for p in sorted(lic.glob("ACD-1.[1-9]-CLAUSE-REFERENCE-DRAFT.md"))
@@ -538,7 +542,7 @@ def stale_draft_quotes(root: Path) -> list[tuple[str, str, str]]:
             for m in re.finditer(r'\*"([^"]{12,})"\*', fl):
                 if 0 <= m.start() < alt_end:
                     continue
-                if re.search(r"(?<![\d.§])(?:ACD-)?1\.[0-3](?![\d])|earlier version|T\d+ ?(?:の前|より前)|before T\d+|as adopted on"
+                if re.search(r"(?<![\d.§])(?:ACD-)?1\.[" + older + r"](?![\d])|earlier version|T\d+ ?(?:の前|より前)|before T\d+|as adopted on"
                              r"|氏 \d{4}-\d{2}", fl[:m.start()] + fl[m.end():m.end() + 40]):
                     continue
                 for fr in re.split(r"\s*(?:…|\.\.\.)\s*", m.group(1)):
