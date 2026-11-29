@@ -21,6 +21,7 @@ canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md (2026-11-29 の言い換えの�
 python3 .github/scripts/paraphrase_sheet.py                      # 外向きの文書の全部の件数（既定は提出対象の版）
 python3 .github/scripts/paraphrase_sheet.py --out <dir> LICENSES/QUESTIONS-FOR-COUNSEL.md
 python3 .github/scripts/paraphrase_sheet.py --version 1.5 --out <dir>   # 1.5 の番号へ直した文書に、草案の区切り線より下を当てる
+python3 .github/scripts/paraphrase_sheet.py --map 1.4-1.5 --out <dir>  # 1.4 の番号のままの文書の条を、CLAUSE-MAP で 1.5 の条へ写して並べる
 ```
 
 `--out` を付けると `<dir>/<file>.sheet.md` に「行 | 文 | 条の本文」の表を書き、冒頭に文の数と、当てる版と違う版を名乗る文の数を書く。
@@ -30,6 +31,7 @@ python3 .github/scripts/paraphrase_sheet.py --version 1.5 --out <dir>   # 1.5 �
 - 外す参照: md の file 名の直後の節番号（ドシエの §1.23）・他のライセンスと法令の条・文書の中の節（§1 above）・本文に無い番号。番号の直後に数字が続くもの（§1.134 の 1.13）も外す。
 - 当てる版と違う版（ACD-1.0・1.0 to 1.3・T○○・1.5 draft）を名乗る文には印を付ける。その文は名乗る版の本文で読む。
 - `--version` は文書の条番号をその版の番号として読む。1.5 は条を付け替えたので、1.4 の番号のままの文書に `--version 1.5` を当てると別の条が並ぶ。
+- `--map 1.4-1.5` は文書の番号を 1.4 として読み、`CLAUSE-MAP-1.4-1.5.tsv` の行き先の 1.5 の条の本文を並べる（1 つの条が 1.5 の複数の条へ散れば全部・行き先が無ければそう書く・同じ条へ写る複数の条は本文を 1 度だけ）。提出対象を 1.5 へ替える前に、外向きの文書が 1.5 でも言えるかを読むため（2026-11-29 追加）。`--version` とは一緒に使わない。
 
 ## Change impact
 
@@ -49,4 +51,5 @@ python3 .github/scripts/paraphrase_sheet.py --version 1.5 --out <dir>   # 1.5 �
 
 - `.github/scripts/moved_clauses.py`（条の切り出し）
 - `.github/scripts/verify_dossier_quotations.py`（引用の逐語の照合）
-- `.github/scripts/renumber_refs.py`（1.4 の番号を 1.5 の番号へ）
+- `.github/scripts/renumber_refs.py`（1.4 の番号を 1.5 の番号へ・`load_map` を `--map` が使う）
+- `LICENSES/CLAUSE-MAP-1.4-1.5.tsv`（条がどこへ動いたか）
