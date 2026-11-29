@@ -281,7 +281,7 @@ Dedicator は権利を持つ限りの者なので、日本・米国の職務著�
 事実の問いである。詳しくは
 [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §2・§3・§5・§7。法律家の助言は得ていない。
 
-**ただし 4 国の定めは、どれも雇用契約等による別段の定めを留保している。**日本の著作権法 15 条 2 項は「その作成の時における契約、勤務規則その他に別段の定めがない限り」とし、ドイツの UrhG 69b 条 1 項は「sofern nichts anderes vereinbart ist」（別段の合意が無い限り）とし、英国の CDPA 1988 s.11(2) は「subject to any agreement to the contrary」とし、米国の 17 U.S.C. §201(b) は「unless the parties have expressly agreed otherwise in a written instrument signed by them」とする。したがって雇用契約で帰属を別に定めれば、上の向きは変わる。日本 15 条・独 69b 条の逐語は `rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt`、米国 §201(b) は https://www.law.cornell.edu/uscode/text/17/201、英国 s.11(2) は legislation.gov.uk の現行版で確認した。
+**ただし 4 国の定めは、どれも雇用契約等による別段の定めを留保している。**日本の著作権法 15 条 2 項は「その作成の時における契約、勤務規則その他に別段の定めがない限り」とし、ドイツの UrhG 69b 条 1 項は「sofern nichts anderes vereinbart ist」（別段の合意が無い限り）とし、英国の CDPA 1988 s.11(2) は「subject to any agreement to the contrary」とし、米国の 17 U.S.C. §201(b) は「unless the parties have expressly agreed otherwise in a written instrument signed by them」とする。したがって雇用契約で帰属を別に定めれば、上の向きは変わる。日本 15 条・独 69b 条の逐語は `rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt`、米国 §201(b) は https://www.law.cornell.edu/uscode/text/17/201、英国 s.11(2) の語は、別の AI（Muse）が legislation.gov.uk の現行版で確かめたと書く —— rounds/ に写しは無く、我々は照合していない。
 
 **米国の職務著作には、第 2 の型もある。**17 U.S.C. §101 の "work made for hire" の定義は、(1) 雇用範囲内の従業員の著作物のほかに、(2) 特別に注文・委託された著作物（集合著作物への寄与、映画・視聴覚著作物の一部、翻訳、補足著作物、編集著作物、教科書、テスト、テストの解答資料、地図帳の 9 種類）を挙げ、当事者が署名した書面で職務著作とすることに明示的に合意した場合に限り、職務著作とする。委託（フリーランス）の案件がこの 9 種類のどれにも当たらない場合、または書面の合意が無い場合は、§101(2) の職務著作にはならない。§101 の逐語は https://www.law.cornell.edu/uscode/text/17/101。
 
@@ -496,7 +496,7 @@ ACD は前者を放棄しているだけで、後者には触れていないし�
 
 **米国の州法の例（2026-11-28 追記）**: 連邦の VARA（17 U.S.C. §106A）のほかに、州の人格権法が在る。カリフォルニア州の CAPA（Civil Code §987）は、認められた質の絵画・彫刻・素描・ガラス作品について、故意の毀損・改変・破壊の禁止と氏名表示の権利を与え、著作者の死後 50 年まで存続する（§987(g)(1)）。VARA の権利は著作者の生存期間に限られるので、死後の部分は 17 U.S.C. §301(f)(2)(C)（著作者の生存期間を超えて及ぶ権利は先占されない）により連邦法に先占されずに残る。CAPA の権利は「著作者が署名し、明示的にその旨を定めた書面」によらなければ放棄できない（§987(g)(3)）。§12.1 の包括的・無署名の放棄はこの形式を満たさないが、§12.2 の不行使の約束と同意は §12.1 と独立にどの法域でも与えられている（2026-11-29 に 1.4 の本文に当てて直した）。（CAPA の条の写しは `rounds/2026-11-29-us-ca-civil-code-987-capa-findlaw-snapshot.txt` —— 公式の頁 leginfo.legislature.ca.gov と Justia は 2026-11-29 に取得の経路で 403 で、第三者（FindLaw）の頁から取った逐語の片で、公式の写しではない。(g)(3) の放棄の条は建物に組み込まれた作品の例外（(h)(1)）で始まる。VARA と §301 は `rounds/2026-11-16-us-ucc-vara-and-eu-trademark-snapshot.txt` の範囲。）**射程の限定**: CAPA も VARA も視覚芸術（美術作品）に限られ、ソフトウェアは対象外である。ACD の通常の対象では実害は小さい。なお署名のある適用通知が、その旨（CAPA の権利を放棄すること）を明示的に定めていれば、CAPA の形式要件も満たしうる —— ACD の通知の文はそれを定めていない。
 
-**VARA の権利にも、施行前の著作物への例外がある。**17 U.S.C. §106A(d)(2) は、VARA の施行日（Visual Artists Rights Act of 1990 §610(a) の定める日）より前に作られ、その日までに著作者から所有権が移転されていない視覚芸術の著作物については、VARA の権利は §106 の権利と同範囲で、§106 の権利と同時に消滅するとする。すなわち施行前の著作物では、VARA の権利は著作者の生存期間ではなく §106 の権利の存続期間に連動する。§106A の逐語は https://www.law.cornell.edu/uscode/text/17/106A（2026-11-29 に確認）。
+**VARA の権利にも、施行前の著作物への例外がある。**17 U.S.C. §106A(d)(2) は、VARA の施行日（Visual Artists Rights Act of 1990 §610(a) の定める日）より前に作られ、その日までに著作者から所有権が移転されていない視覚芸術の著作物については、VARA の権利は §106 の権利と同範囲で、§106 の権利と同時に消滅するとする。すなわち施行前の著作物では、VARA の権利は著作者の生存期間ではなく §106 の権利の存続期間に連動する。§106A の逐語は https://www.law.cornell.edu/uscode/text/17/106A（別の AI（Muse）が 2026-11-29 に確かめたと書く・rounds/ に写しは無い）。
 
 **受け取る側にとっての実務的な帰結。** 権利者が変わったからといって、既に受け取った permission
 を確かめ直す必要はない。確かめる意味があるのは「そもそも適用時点で Dedicator がその権利を
