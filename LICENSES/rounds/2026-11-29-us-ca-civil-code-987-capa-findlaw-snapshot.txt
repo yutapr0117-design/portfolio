@@ -1,0 +1,25 @@
+Source: https://codes.findlaw.com/ca/civil-code/civ-sect-987/
+        https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=987
+Law: California Civil Code § 987 (California Art Preservation Act)
+Articles: Cal. Civ. Code § 987 (1 sections below; 9 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-11-29 01:08 UTC by portfolio-d7, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 7242441e2cfd6d2c6abbac0985e133f9fb449b5756bc891e21fb07516fdbf3ed (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.5 draft Sections 2.5, 2.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Cal. Civ. Code § 987 (California Art Preservation Act) =====
+"(c)(1) No person, except an artist who owns and possesses a work of fine art which the artist has created, shall"
+"intentionally commit, or authorize the intentional commission of, any physical defacement, mutilation, alteration,"
+"or destruction of a work of fine art."
+"(d) The artist shall retain at all times the right to claim authorship, or, for a just and valid reason,"
+"to disclaim authorship of his or her work of fine art."
+"(1) Shall, with respect to the artist, or if any artist is deceased, his or her heir, beneficiary, devisee, or"
+"personal representative, exist until the 50th anniversary of the death of the artist."
+"(3) Except as provided in paragraph (1) of subdivision (h), may not be waived except by an instrument in writing"
+"expressly so providing which is signed by the artist."
+(Note) SOURCE CAVEAT: the official site (leginfo.legislature.ca.gov) and Justia both returned HTTP 403 to the fetch tool on 2026-11-29; these fragments are from FindLaw (codes.findlaw.com), a third-party copy that states it is "Current as of January 01, 2026" and may not reflect the most recent version. Compare with the official text before relying on the wording.
+(Note) The fragments are subdivisions (c)(1), (d), (g)(1) and (g)(3); (g)(1) and (g)(3) sit under the lead-in "(g) The rights and duties created under this section:". Each subdivision is split into consecutive fragments with nothing between them. Subdivisions (a), (b), (c)(2), (e), (f), (g)(2) and (h) were not quoted; (g)(3) refers to (h)(1), which is not quoted here.
