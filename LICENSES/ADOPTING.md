@@ -123,9 +123,10 @@ writing that identifies the Work can help where the law asks for one signature:
   specifically identifies the work and the uses to which the waiver applies (§106A(e)(1)); a general
   waiver names no uses, so signing cures the form, not the specificity. In California, the rights
   under the California Art Preservation Act survive the author for 50 years (Civil Code §987(g)(1))
-  and cannot be waived except by a signed writing expressly so providing (§987(g)(3)). (Not checked
-  against the statute: the official page, leginfo.legislature.ca.gov, refused our fetch on
-  2026-11-29, and no copy is kept in `rounds/`.)
+  and, except for a work incorporated in a building (§987(h)(1)), cannot be waived except by a
+  signed writing expressly so providing (§987(g)(3)). (The official page, leginfo.legislature.ca.gov,
+  refused our fetch on 2026-11-29; the wording is checked against a third-party copy, FindLaw, kept as
+  `rounds/2026-11-29-us-ca-civil-code-987-capa-findlaw-snapshot.txt`, not against the official text.)
 - **United Kingdom.** The same signature can help if §3.1's surrender is read as an assignment,
   which is not effective unless in writing signed by or on behalf of the assignor (CDPA 1988
   s.90(3)), and a waiver of moral rights may be made by instrument in writing signed by the person
