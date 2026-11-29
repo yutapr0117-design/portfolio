@@ -164,7 +164,7 @@ Status        : 本 increment で新設。Check 52 が本ファイルの BUDGET-
 | `.github/scripts/mutation_samples_common.py` | 97 | 110 | `advisory` | mutation_samples*.py が共有する値と anchor の当て方: パスの定数 (ROOT / CHECK・循環回避)・版から導く値 (草案・提出対象・次の Check 番号ほか —— 版を替えた日に mutation が的を外さないため)・find_spans / apply_mutation (Check 362・420・probe・確定の道具が共有)。**2026-11-29: 60 行は定数だけの頃の予算で、版の導出と当て方を足した後は advisory が鳴り続けていた (93 行) —— 役に合わせて 110 にした**（いまの 1 割強の余裕・教訓 (8) どおり早く鳴らす・7e の指摘で 150 から下げた）。110 を越えたら、anchor の当て方 (find_spans / apply_mutation) を別の module へ出す |
 | `.github/scripts/_lib_io.py` | 410 | 450 | `advisory` | 純 I/O helper sibling module (read / read_bytes / extract / csp_sri_hash + 日付 helper + JS コメントの字句 helper + robots.txt の RFC 9309 グループ parser)。Check 74/95/481 で API 契約を BLOCKING 保護。2026-11-01 に `strip_js_comments` (約 125 行・字句解析の本体で WHY は docstring 1 段落のみ) を足したので 250 → 400 |
 | `index.html` | 1363 | — | `protected` | CSP / JSON-LD / AI meta / AIO anchor の中核。整理する場合は C6 の 3 不変条件 (真実性 / 全公開面での整合 / digest 再生成) を満たすこと |
-| `llms-full.txt` | 1069 | — | `protected` | AIO 正本（ground truth）。削らない |
+| `llms-full.txt` | 1071 | — | `protected` | AIO 正本（ground truth）。削らない |
 | `AI2AI.md` | 915 | — | `protected` | AIO 正本（canonical）。削らない |
 | `docs/session-records/AI2AI-archive.md` | 865 | — | `archive-growth-ok` | セッション証跡。削らない |
 | `ChatGPT2ChatGPT.md` | 970 | — | `archive-growth-ok` | AI 間対話証跡。削らない |
