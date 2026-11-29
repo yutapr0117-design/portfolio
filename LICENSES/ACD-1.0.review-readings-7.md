@@ -746,3 +746,22 @@ ACD は確定した版の本文をバイトで動かさず（`FROZEN.md`・Check
 **この節が establish しないこと。** AI の起草の開示が審査で問われないこと。法律家の目が無いことが撤回や不承認の理由になること。
 
 **反映**: B1（Berkus 氏 2026-03-13「新しい法の領域だから法律家の意見を待て」—— 同じ形の提出への応答・ドシエ役へ）/ B14（同じ形の提出で、決める側の応答は AI の起草には向かなかった・限りつき）/ against #13（Smith 氏 2026-03-17 —— 議論と提出の区別）/ errata なし。
+
+## 1.509 採用実績と先例を持つ提出も、72 日のあいだ決める側の返事を得ていない —— PSF-2.0（2026-09-09 提出・2026-11-20 に提出者が「進めるために何かできることは」と催促）（against #117・#29・B2 の材料・2026-11-29）
+
+**方法**: 2026-11 の両リストの写し（`~/osi-archive-cache`・2026-11-29 08:13 JST の取得）の通を全部読んだ（`license-discuss` 3 通・`license-review` 1 通）。`license-review` の 1 通は `rounds/2026-11-license-review-psf-2-0-no-feedback-reminder-observed.txt` に無改変で置いた。その 1 通が、`review-precedents.md` §1.66 が「同じ日に正反対の形の提出」として読んだ PSF-2.0 の続きだった。9〜11 月の写しで件名に PSF-2.0 を持つ通を全部数えた。
+
+**数えたもの（9〜11 月・件名に PSF-2.0 を持つ通・両リスト）**: 5 通。2026-09-09 の提出（Max Mehl 氏・"Submission: PSF-2.0"）、"Python licenses: Python-2.0.1, PSF-2.0, CNRI-Python-GPL-Compatible" の 3 通 —— Nico Rikken 氏 2026-09-27（*"Regarding PSF-2.0, yes I'd very much like to have that reviewed. Especially given that it is used stand-alone in the popular Matplot lib project."*）、Mehl 氏 2026-09-28（*"For PSF-2.0, I have filed a submission for review a few weeks ago, with no replies so far"*）、OSI の Nick Vidal 氏 2026-09-28（Python-2.0.1 の頁の SPDX 識別子の誤りを直したという返事で、PSF-2.0 の審査には触れない）—— と、2026-11-20 の Mehl 氏の催促。**PSF-2.0 の審査について委員長・委員・理事が書いた通は 0**（この 3 通は `rounds/2026-09-28-license-review-python-licenses-followup-observed.txt` に在る）。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| *"There has not been any feedback on the license submission of PSF-2.0 so far, see the post below."* / *"Is there anything the community can do to facilitate the process?"* | Max Mehl 氏 2026-11-20（提出者・DB Systel の署名・決める側ではない・`license-review`） | 両側。§1.66 が「道 B（既に使われていること）」と呼んだ型の提出 —— 数十年使われ、既承認の Python-2.0.1 の構成要素で、採用 3 件を挙げる —— でも、72 日のあいだ決める側の返事が無かった |
+| *"PSF currently lacks the resources to go through this process and would be happy if I would do this"*（2026-09-09 の提出の文） | Mehl 氏 2026-09-09 | §1.505 に当たる。steward（PSF）でない人が steward の了解を得て出した提出 —— Fontana 氏 2020 の「通常の提出者は steward」の読みの例外の形 |
+
+**ACD への当て。** (1) **沈黙の読み（against #117）**: #117 は「我々の下位類型では沈黙の基準率が慰めにならない」と書いた。PSF-2.0 は我々と正反対の下位類型（採用・先例・経験のある提出者）で、それでも `license-review` で 72 日返事が無い。沈黙は ACD の弱点だけに特有のものではない、と読める側の材料である。(2) **審査の容量（against #29）**: 同時に、承認に近いはずの提出も止まるということは、委員会の手が薄いことの観測でもある —— ACD のように長く（B3）新しい（B10）提出は、その薄い手に重い仕事を頼む。(3) **B2**: 採用実績は返事の速さを買わなかった。
+
+**逆側。** (1) 返事が無い理由はこの写しには無い（委員会の内部で扱われている、理事会の議題を待っている、などはどれも推測）。(2) Rikken 氏 2026-09-27 は同じ通で、Chestek 氏の *"remark"* を受けて別の通にするべきかを問うている —— 提出の形（複数のライセンスを 1 通で）が手続きの上で止まった可能性があり、委員会の手の薄さの観測とは限らない。(3) 1 件の観測で、審査の待ち時間の傾向は読めない（§1.66 の「1 件の同時代例から傾向を読まない」）。(4) 2026-11 の写しは 11-29 の取得までで、その後の返事は数えていない。
+
+**この節が establish しないこと。** PSF-2.0 が承認されない、または遅れて承認されること。ACD の提出が同じ時間待たされること。
+
+**反映**: against #117（沈黙は下位類型に特有でない側の材料・限りつき —— ドシエ役へ）/ against #29（委員会の手の薄さの観測・逆側つき）/ B2（採用実績は返事の速さを買わなかった）/ errata なし。
