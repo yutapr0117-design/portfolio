@@ -420,6 +420,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 468y: 1.5 の逐条の §1.8 の行から T155 を消す —— TRIAL §20 の表は T155 を 1.8 に結ぶので RED になるはず。"
+            "それまでの 468y は 1.5 で 0 組のまま緑だった (見出しの語が 変えない|退けた だけで、1.5 の試作は 採らない / 起こさない / 残す・2026-11-29)",
+    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-CLAUSE-REFERENCE-DRAFT.md",
+    "find": "実行の出力も Result（T155・起こさない）。",
+    "replace": "実行の出力も Result（起こさない）。",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 109: living doc の一覧に無い file の名を置く —— 改名した doc が走査から黙って外れる (2026-11-26)",
     "file": ROOT / ".github" / "scripts" / "checks_canon_config.py",
     "find": '        "Claude2Claude.md",\n',
