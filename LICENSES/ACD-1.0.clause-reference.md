@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.clause-reference.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-28
+last-updated: 2026-11-29
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答) / LICENSES/ACD-1.0.review-responses-clauses.md (条項別の想定問答)
 ---
 
@@ -234,7 +234,7 @@ sui generis データベース権。著作権とは別の権利なので、明�
 
 | 条 | 定めること | なぜ必要か / 無いとどうなるか |
 |---|---|---|
-| **12.1** | 各法域で許される最大限、人格権を**放棄し行使しない** | 放棄可能な法域ではこれで足りる。**2026-11-28 追記（2026-11-28 に 72 が写しに当てて絞った）:** 「放棄可能な法域」がどこかは、条文で分かれる。カナダは人格権の放棄を明文で認める —— Copyright Act s.14.1(2) *"Moral rights may not be assigned but may be waived in whole or in part."*、同条 (4) は、著作権の所有者または被許諾者に向けた放棄を、その人が使用を許した人も援用できるとする（*"unless there is an indication to the contrary in the waiver"*）（`rounds/2026-11-19-canada-copyright-act-14-1-moral-rights-snapshot.txt`）。放棄の方式（書面の要否）は写しの範囲の外で、確かめていない。放棄が効かない法域では §12.2 の約束と同意が残る。**限界:** フィリピン（IP Code s.195）・シンガポール（Copyright Act 2021 s.382）・オランダ（Auteurswet Art. 25(3)）の放棄の規定は、別の AI の提案（PR 4328）に在ったが写しを取っていないので、中身を書かない（未取得）。 |
+| **12.1** | 各法域で許される最大限、人格権を**放棄し行使しない** | 放棄可能な法域ではこれで足りる。**2026-11-28 追記（2026-11-28 に 72 が写しに当てて絞った）:** 「放棄可能な法域」がどこかは、条文で分かれる。カナダは人格権の放棄を明文で認める —— Copyright Act s.14.1(2) *"Moral rights may not be assigned but may be waived in whole or in part."*、同条 (4) は、著作権の所有者または被許諾者に向けた放棄を、その人が使用を許した人も援用できるとする（*"unless there is an indication to the contrary in the waiver"*）（`rounds/2026-11-19-canada-copyright-act-14-1-moral-rights-snapshot.txt`）。放棄の方式（書面の要否）は写しの範囲の外で、確かめていない。**2026-11-29 追記:** シンガポールは正式な放棄を認めるが、Copyright Act 2021 s.382(3) は正式な放棄の有効性を書面と著作者の署名に限る（*“A formal waiver is valid only if it is— (a) made in writing; and (b) signed by the author.”*）。署名のない適用では §12.1 の放棄は正式な放棄にならず、382 条 (1) の同意（書面を要しない）の層に頼る。US-1 の署名のある適用通知は 382 条 (3) の要件に届く。放棄が効かない法域では §12.2 の約束と同意が残る。**限界:** フィリピン（IP Code s.195）・オランダ（Auteurswet Art. 25(3)）の放棄の規定は、別の AI の提案（PR 4328）に在ったが写しを取っていないので、ここでは中身を書かない。ただし両条の逐語は反証再検証 9 で一次資料に当てて確認済みである（s.195 は書面による証書での放棄を認め、195.1・195.2 の 2 つの無効事由つき。Art. 25(3) は (a) は放棄可、(b)(c) は改変の範囲で放棄可、(d) は挙げられていないので放棄できないと読む）。シンガポール 382 条の逐語も SG-1 追記と反証再検証 9 で確認済みで、方式の要件は上の段に書いた。 |
 | **12.2** | 放棄不能な法域では、代わりに**行使しない旨の約束**（不行使特約）に切り替わる | 日本法（著作権法 59 条（`rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt`））を含む法域への対処。**実務が実際に使う仕組み**に合わせている |
 | **12.3** | 約束は**この Work に限られる**。他の著作物には及ばない | 無制限の放棄は無効とされやすいため、**限定するほうが生き残る**という判断 |
 | **12.4** | 承継人・相続人・遺言執行者・死後に行使しうる者を、法が許す限り拘束する | **人格権は多くの法域で著作者の死後も残り、遺族や公的機関が行使しうる**。存命中だけの約束では最も長い risk が残る |
