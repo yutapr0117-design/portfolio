@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-09
+last-updated: 2026-11-29
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / LICENSES/ACD-1.0.gap-measurements.md (差の測定) / LICENSES/ACD-1.0.against.md
 ---
 
