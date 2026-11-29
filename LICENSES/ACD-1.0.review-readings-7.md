@@ -765,3 +765,21 @@ ACD は確定した版の本文をバイトで動かさず（`FROZEN.md`・Check
 **この節が establish しないこと。** PSF-2.0 が承認されない、または遅れて承認されること。ACD の提出が同じ時間待たされること。
 
 **反映**: against #117（沈黙は下位類型に特有でない側の材料・限りつき —— ドシエ役へ）/ against #29（委員会の手の薄さの観測・逆側つき）/ B2（採用実績は返事の速さを買わなかった）/ errata なし。
+
+## 1.510 OSD の条に当てる試験か、「ソフトウェアの自由を与えるか」の試験か —— OpenMDW の審査で、元委員長が OSD に欠けている物として「自由を与えること」を要件に挙げ（Chestek 氏 2026-08-30）、委員長が「書く人はその試験を満たすために何を書けばよいか分からない」と返した（Smith 氏 2026-08-30）。同じ審査で、学習の適法性が定まるまで学習に触れる問いを先送りする案（Chestek 氏 2026-08-29）（B10・B15・提出の主張の材料・2026-11-29）
+
+**方法**: 2026 年の決める側の通（`acd-compact/6c-mining/dec.json`）から、提出・承認・献呈・特許・法律家などの語を含み、ドシエに 8 語の連なりで逐語の無い文を人ごとに数え（223 文）、ACD の主題の語（献呈・放棄・特許の許諾・モデル・学習・出力）を持つ文の通の前後をアーカイブの写しで開いた。下の 3 通は `license-review` 2026-08 の OpenMDW の審査の通で、ドシエは同じ審査を §1.496（終了の条）と against-2 #266 で読んでいるが、これらの文は引いていない（Chestek 氏 08-30 の通は `rounds/` の写しに在るが、ドシエの md に逐語で無い）。Smith 氏 08-30 の通は Chestek 氏の通を `>` で引いた後に本人の文が続く形で、下の表の Smith 氏の文は引用の外の本人の文であることを写しで確かめた。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| *"My premise is that the everyone benefits from a software commons, so, does the license encourage or discourage sharing? "Software freedom" is the ability to do anything you want with the software. A few conditions/impairments are allowed because they indirectly encourage the growth of the software commons"* / *"This, I think, is the piece that's missing from the OSD. We've seen the OSD gamed when it has been formally met but it is nevertheless clear that the license is designed to give one entity superior rights in the software or has mechanisms that will discourage the use of the software. "Providing software freedom" as a requirement is a check on that."* | Pamela Chestek 氏 2026-08-30（委員・元委員長・OpenMDW の審査・`license-review`） | 両側。OSD の条を形式的に満たしても、一者を優位に置くか使用を妨げる仕組みを持つライセンスを止める追加の試験を挙げた。ACD は条件を置かない（1.4 §10）ので「何でもできる」の端に在る（有利）。だが同じ試験は、ACD が持つ一者だけの例外 —— §16.4 の Steward の名の例外（#179）—— を「一者を優位に置く」かで問いうる（不利） |
+| *"How does one who is trying to write a license ever know what to say or not say in their license to satisfy this test? At least the OSD (and to a certain extent, the FSD) articulate tests against which one can measure the text and the rights and obligations of a particular license."* / *"I think end the end, OSI has arrived at the position, via the OSD, that neither are correct and both models make the ecosystem better off."* | McCoy Smith 氏 2026-08-30（委員長・同じ審査・Chestek 氏の通への返事） | 有利（提出の主張の形）。委員長は、審査の物差しを本文を測れる OSD の条に置く側に立った —— ACD のドシエが OSD を条ごとに当てる形（`submission-osd.md`）は、この物差しに合う |
+| *"Given the amount of controversy over the copyright trigger, I suggest, as Mike offered, that we instead consider the OpenMDW-1.0 license for approval and defer question (1) to a later time when the lawfulness of using copyrighted works for training is more settled."* | Chestek 氏 2026-08-29（同じ審査） | 両側（B15・§6）。学習の適法性が定まっていない問いは、決めずに先送りする道を審査者自身が出した。ACD の §6 は学習を許すだけで、学習の適法性を前提にした条件を持たないので、先送りされる型の問いを立てない（有利）。だが §1.3 がモデル・データまで覆うこと自体が、審査者に「定まっていない領域の物」と読まれうる（不利・B15） |
+
+**ACD-1.4 への当て。** 2026-08 の時点で、決める側の中に審査の物差しが 2 つ在った。委員長の側（OSD の条で測る）では、ACD の主張は条ごとの当てで立つ。元委員長の側（自由を与えるか・一者を優位に置かないか）では、ACD は条件を置かないので強いが、Steward の名の例外（§16.4・#179）が問いの入口になる。どちらの物差しでも、ACD の §6 は学習の適法性を決めずに許すので、審査者が先送りしたい問い（学習に著作権の引き金を付けるか）を持ち込まない。
+
+**逆側。** (1) どちらの文も OpenMDW（モデルの重みの許諾と終了の条）についてで、ACD についての文ではない。(2) Chestek 氏の試験は 1 人の委員の提案で、規則になっていない。Smith 氏の返事は「試験を満たす書き方が分からない」で、試験そのものを退けたとまでは書いていない。(3) Steward の名の例外が「一者を優位に置く」かは、本文の名前の規律（文書としての扱い・1.4 §16.6）に限られることで答えうるが、それは我々の読みで、審査者が同じに読むかは分からない。(4) Chestek 氏 08-29 の先送りは OpenMDW の 1.1 の終了の引き金についての提案で、§1.3 の列を先送りの対象にした文ではない。
+
+**この節が establish しないこと。** OSI が「自由を与えるか」の試験を採ること、または採らないこと。§16.4 が審査で問題にされること。
+
+**反映**: B10（Chestek 氏 2026-08-30 の「自由を与えるか」の試験 —— 条件を置かない ACD に有利・§16.4 が入口の逆側）/ B15（Chestek 氏 2026-08-29 の学習の問いの先送り・両側）/ 入口（Smith 氏 2026-08-30 —— 委員長は物差しを OSD の条に置く側・提出の主張の形 —— ドシエ役へ）/ errata なし。
