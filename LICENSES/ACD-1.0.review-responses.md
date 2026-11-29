@@ -109,8 +109,8 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 >
 > ACD-1.0 takes the opposite position in Section 8: a patent licence is granted,
 > on the same no-condition footing as everything else, and Section 8.3 says
-> expressly that nothing in the instrument reserves or preserves any patent
-> claim. Section 8.4 extends the grant to models, parameters and outputs,
+> expressly that nothing in the instrument "reserves, preserves, or leaves unaffected any patent
+> right of the Dedicator in respect of the Work". Section 8.4 extends the grant to models, parameters and outputs,
 > because Section 1.5 excludes patents from "Covered Rights" and I did not want
 > the copyright-side permission for computational use in Section 6 to be
 > undercut by a patent-side gap.
@@ -173,12 +173,12 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > requires those terms to reproduce this text. Selling is therefore permitted and
 > no royalty is payable to the Dedicator.
 >
-> **2. Source code.** The instrument imposes no obligation of any kind
+> **2. Source code.** The instrument imposes no obligation upon You in respect of the Work
 > (Section 10.1) and in particular does not require source to be made available
 > (Section 10.2) — but neither does it restrict it. Applied to software, the
-> Work as distributed by the Dedicator is the source. Nothing in the text
-> permits distribution in obfuscated form only, because nothing in the text
-> conditions anything.
+> Work as distributed by the Dedicator is the source. Like the approved permissive licences, the
+> text lets a recipient pass the Work on in any form (Section 4.2), object form
+> alone included; it conditions nothing on source.
 >
 > **3. Derived works.** Section 4.2 includes the rights to reproduce, adapt,
 > modify and distribute; Section 4.3 attaches no condition, so derivatives may
@@ -189,7 +189,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > a term.
 >
 > **5. No discrimination against persons or groups.** "You" is defined in
-> Section 1.6 as any person or entity exercising permissions; no class is
+> Section 1.4 (Section 1.6 in ACD-1.4) as any person or entity exercising permissions; no class is
 > excluded anywhere in the text, and Section 4.3 says in terms that the licence
 > is not conditioned on the identity, character or purpose of the user or on any
 > restriction as to persons or groups.
@@ -215,13 +215,13 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > mechanically in my repository, so that the text cannot acquire
 > project-specific content by accident.
 >
-> **9. Licence must not restrict other software.** Sections 4.3 and 10.1 impose
-> no condition of any kind, so there is nothing that could reach other software.
+> **9. Licence must not restrict other software.** Section 4.3 attaches no condition of any kind to the
+> licence and Section 10.1 imposes none upon You in respect of the Work, so there is nothing that could reach other software.
 > Section 4.5 expressly covers
 > "any adaptation or collection containing" the Work and disclaims any obligation
 > on You in respect of Your recipients. No term reaches other software distributed
-> alongside it, and Section 4.6 confirms that terms You add govern only what You
-> give.
+> alongside it, and Section 4.6 confirms that terms You add govern what You give and do not
+> narrow what the Dedicator has already given.
 >
 > **10. Licence must be technology-neutral.** No term depends on a technology,
 > interface or medium. Section 2.3 requires no click-through or other act of
@@ -405,7 +405,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 | 名称の由来 | Autonomous（本リポジトリの運用モデル）/ Commons（条件ゼロで共有領域に置く）/ Dedication（許諾ではなく献呈という法的形式）。2026-08-23 時点で SPDX License List・OSI 承認一覧のいずれにも同名・類似識別子が無いことを確認済み（`acd-license-rationale.md` §6） |
 | 実装（コード）は誰が書いたか | 本リポジトリは AI が実装し人間が設計・監査する体制で運用している。ライセンス本文もその過程で起草された。**この事実を隠さない**（§9 の存在理由と直結する） |
 | 撤回する用意はあるか | ある。Q1 の最後の一文がその表明である |
-| 前文の「献呈は特許を明示に留保するか沈黙する」には反例がある（errata E88・2026-11-23） | 認めて errata を指す。英文の要点: *"The preamble's first paragraph is about the legal tools in common use, as its first sentence says. Lifted out of that paragraph, the sentence about dedications is untrue: a modified CC0 that addresses patents was mentioned on license-discuss in 2013, and ACD is itself a dedication that grants a patent licence. Errata E88 records this. The preamble is not operative (Sections 1 to 16 are, and nothing in the preamble qualifies them), so nothing anyone may do turns on it."* 直さない理由（1 文だけを限ると、限っていない隣の文が全称に見える）は errata の E88 の行に在る。同じ段落の「許容型は学習について沈黙する」は、承認済みの 141 本については gap 測定（`ACD-1.0.gap-measurements.md` §1.97）が支える（合議の議題 1・d7 の条件） |
+| 前文の「献呈は特許を明示に留保するか沈黙する」には反例がある（errata E88・2026-11-23） | 認めて errata を指す。英文の要点: *"The preamble's first paragraph is about the legal tools in common use, as its second sentence says. Lifted out of that paragraph, the sentence about dedications is untrue: a modified CC0 that addresses patents was mentioned on license-discuss in 2013, and ACD is itself a dedication that grants a patent licence. Errata E88 records this. The preamble is not operative (Sections 1 to 16 are, and nothing in the preamble qualifies them), so nothing anyone may do turns on it."* 直さない理由（1 文だけを限ると、限っていない隣の文が全称に見える）は errata の E88 の行に在る。同じ段落の「許容型は学習について沈黙する」は、承認済みの 141 本については gap 測定（`ACD-1.0.gap-measurements.md` §1.97）が支える（合議の議題 1・d7 の条件） |
 
 ---
 
