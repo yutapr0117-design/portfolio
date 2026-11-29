@@ -78,7 +78,7 @@ The dossier is written to be checked, not believed, and that applies to its own 
 
 | Fact | As of | Value | How to re-check |
 |---|---|---|---|
-| SPDX registration | **2026-09-05** | Not registered; `LicenseRef-ACD-1.0` is the conforming form | SPDX License List |
+| SPDX registration | **2026-09-05** | Not registered; the conforming form is `LicenseRef-ACD-1.4` for the text applied since 2026-11-23 (ACD-1.4 §16.1 names it; `LicenseRef-ACD-1.0` for ACD-1.0, as this row said until 2026-11-29). The registration state was last read on 2026-09-05 | SPDX License List |
 | OSI approval | **2026-09-05** | Not approved | OSI approved-licence list |
 | Adopters | **2026-09-05** | One: this repository | Any public search; we do not track adoption and would not know of others |
 | No AI-specific licence has been OSI-approved | **2026-09-04** | True at that date | OSI approved-licence list — **this is the claim most likely to change**, and if it does, `against.md` #33 improves rather than breaks |
