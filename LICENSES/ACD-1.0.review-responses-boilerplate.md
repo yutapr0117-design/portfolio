@@ -265,8 +265,10 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > rewrote the first sentence the same way, from a result the forum decides to a
 > promise under the instrument's own terms. What ACD-1.4 §2.9 states instead:
 > nothing in the Dedication is, under its terms, conditioned on, suspended by,
-> or revived by an insolvency proceeding or an officer's act, and such an officer
-> is a transferee for the purposes of Section 2.8. Insolvency is called out
+> or revived by an insolvency, bankruptcy, administration, receivership,
+> liquidation, dissolution, or similar proceeding in respect of the Dedicator,
+> or by an officer's act, and such an officer is a transferee for the purposes
+> of Section 2.8. Insolvency is called out
 > separately because it is the most common way in which rights change hands
 > against the wishes of the person who gave them away.
 >
