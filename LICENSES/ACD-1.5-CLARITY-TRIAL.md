@@ -381,3 +381,21 @@ cb が全年の決める側の通に、拘束・承継人・禁反言・受益�
 **取り違えの注意**（cb）: 2015-09 の *exceedingly dodgy mechanism of equitable estoppel* は Rosen 氏の通に在るが、Cowan 氏の文の引用で本人の文ではないので、Rosen 氏の文として引かない。
 
 **72 のまとめ**: T170b を支える決める側の文は無く、残す側の文が 2 つある。§18.1 の推し（7.2 は弱い候補）を、門の読みの後の議題でも「弱い・残す側に傾く」として出す。
+
+## 19. T171 —— 2.6 の同意に行為・不作為の類型を並べる案（種・2026-11-29・案は別の AI の PR 4357・読み 72・**門の読み（2026-12-04 以降）の後の議題。いまは草案に当てない**）
+
+**出所**: 別の AI（Muse）の PR 4357 が、草案の区切り線より下・`CHANGES-ACD-1.5.txt`・`ACD-1.5-GATE.md` を同時に動かしていたので、統合が閉じた（門の印の対象・議題 38 の条件 (7)）。案は材料として本文の役が受けた。
+
+**案（PR 4357 の After・+127 語）**: 2.6 を 2 文に分け、放棄に *"to the fullest extent the law permits them to be waived"* を付け、同意を (a) 扱う行為、(b) 改変と同一性に関わる扱い、(c) 帰属の不作為と表示の仕方、の類型の列挙と残余の包括文にし、*"The consent in Section 2.6 is given whether or not the waiver in Section 2.6 is effective."* を足す。
+
+**種の理由（案の側）**: 豪州の Copyright Act 1968 s 195AWA(3) は、同意が特定の行為・不作為か、その類型と特定の著作物に向いていないと効かないと定める（`rounds/2026-11-28-au-copyright-act-1968-…-snapshot.txt`・`ACD-1.0.jurisdictions.md` §9c）。n8 の 2.6 は *"consents to every act … that would otherwise infringe them"* で、類型を言わず、不作為（名を表示しないこと）も言わない。1.4 §12.2 も同じ形なので、提出対象 1.4 にも当たる（1.4 は凍結しているので直さない）。
+
+**逆側（72 の読み・重い順）**:
+1. **根拠の深さ**: PR 4357 は *McCallum* [2026] FCA 173 の判決本文の段落（[637]・[689]・[690]・[692]）に当てたと書くが、同じ日に d7 は判決の全文を取れず（裁判所のサイトは 403）、`QUESTIONS-FOR-COUNSEL.md` 3(e) と `jurisdictions.md` §9c は解説だけで書いた。本文の段落番号を引く根拠は repo に無い。議題にする前に、判決の写しを rounds/ に置くか、解説の範囲に弱める。
+2. **類型を並べると、その外を外す読みを招く**: 残余の包括文を残しても、列挙は他の法域で例示か限定かの読みの割れを足す（Chestek 氏の「語は全部意味を持つ」の型・`review-readings.md`）。1.12 の *"include … do not limit"* は *"each of the following"* の列には当たらない。
+3. **(c) と 6.3 の引き合い**: (c) *"identifying the Dedicator otherwise than in a way the Dedicator has made known"* への同意は、偽りの帰属に近い表示まで同意に入るように読める。6.3 は 2.6 を偽りの表示に及ぼさないので結果は同じと読めるが、同じ場面を 2 つの条が逆の向きで述べる（議題 26 の N8 と同じ型）。
+4. **限定の句を足す向き**: 放棄に付ける *"to the fullest extent the law permits them to be waived"* は、T170（§14・§18）で 2.7 に寄せる側を検討した句の 6 か所目になる。2.7 が既に掛かるので重なる。
+5. **長さ**: +127 語は n8 の述べ直しで減らした分を戻す向き（B3）。1.4 からの一覧（CHANGES）にも 1 項目が増え、門の読み手が数える差が増える。
+6. **出す版との関係**: 豪州の効力の問題は 1.4 にも同じく在り、1.5 に替えるかの議題（GATE.md 7 項）とは別に、1.4 の側では `QUESTIONS-FOR-COUNSEL.md` 3(e) と against の register が受ける。
+
+**72 の推し**: 種として残し、門の読みの後に、(1) 判決の写しが取れた後、(2) 類型を列挙せず *"to every act or omission"* と不作為だけを足す最小の形（+2 語）と比べてから議題にする。最小の形は (2)〜(5) の逆側の大半を避けるが、s 195AWA(3) の「類型の特定」を満たすかは開いたまま。
