@@ -1,0 +1,29 @@
+Source: https://www.gesetze-im-internet.de/urhg/__42.html
+        https://www.gesetze-im-internet.de/urhg/__44b.html
+        https://www.gesetze-im-internet.de/urhg/__60d.html
+Law: Gesetz über Urheberrecht und verwandte Schutzrechte (Urheberrechtsgesetz - UrhG), §§ 42, 44b, 60d
+Articles: § 42 UrhG, § 44b UrhG, § 60d UrhG (3 sections below; 9 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-11-29 00:41 UTC by portfolio-d7, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: b6a83b307bb62920872bfcf6c4d7c0268b1ecd8eb6cbae565a9b49220284eabb (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.5 draft Sections 2.5, 2.6, 3.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== § 42 UrhG (Rückrufsrecht wegen gewandelter Überzeugung) =====
+"Der Urheber kann ein Nutzungsrecht gegenüber dem Inhaber zurückrufen, wenn das Werk seiner Überzeugung nicht mehr"
+"entspricht und ihm deshalb die Verwertung des Werkes nicht mehr zugemutet werden kann."
+"Auf das Rückrufsrecht kann im voraus nicht verzichtet werden."
+"Seine Ausübung kann nicht ausgeschlossen werden."
+(Note) Absatz 1 Satz 1 is given in two fragments split after "nicht mehr" (the tool's 125-character limit); nothing lies between them. Absatz 2 is given in full. Absätze 3–5 (compensation, re-offer, § 41 Abs. 5 and 7) were read but are not quoted here.
+===== § 44b UrhG (Text und Data Mining) =====
+"Zulässig sind Vervielfältigungen von rechtmäßig zugänglichen Werken für das Text und Data Mining."
+"Nutzungen nach Absatz 2 Satz 1 sind nur zulässig, wenn der Rechtsinhaber sich diese nicht vorbehalten hat."
+"Ein Nutzungsvorbehalt bei online zugänglichen Werken ist nur dann wirksam, wenn er in maschinenlesbarer Form erfolgt."
+(Note) The quotes are Absatz 2 Satz 1 and Absatz 3 in full. Absatz 1 (the definition) and Absatz 2 Satz 2 (deletion when no longer needed) were read but are not quoted here.
+===== § 60d UrhG (Text und Data Mining für Zwecke der wissenschaftlichen Forschung) =====
+"Vervielfältigungen für Text und Data Mining (§ 44b Absatz 1 und 2 Satz 1) sind für Zwecke der"
+"wissenschaftlichen Forschung nach Maßgabe der nachfolgenden Bestimmungen zulässig."
+(Note) Absatz 1 is given in two fragments split after "Zwecke der"; nothing lies between them. Absätze 2–6 (who is entitled, sharing, retention, rightsholders' security measures) were read but are not quoted here.
