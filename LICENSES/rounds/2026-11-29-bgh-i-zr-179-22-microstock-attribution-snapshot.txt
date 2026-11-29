@@ -1,0 +1,28 @@
+Source: https://betriebs-berater.ruw.de/wirtschaftsrecht/urteile/Microstock-Portal--Urheberbezeichnung-und-AGB-45480
+Law: BGH, Urteil vom 15.06.2023 – I ZR 179/22 (Microstock-Portal; Betriebs-Berater reprint)
+Articles: Leitsatz (a), Leitsatz (b), Leitsatz (c), Rn. 22, Rn. 37 (5 sections below; 7 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-11-29 04:03 UTC by portfolio-cb, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 9cc97dbc3751a00b80be3bbcd3c71a1d1d66fe94ad50fc0c1731ff8f3ecb481d (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.5 draft Sections 2.5, 2.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== BGH I ZR 179/22 Leitsatz (a) =====
+"Das Recht des Urhebers auf Anbringung der Urheberbezeichnung gemäß § 13 Satz 2 UrhG ist in seinem Kern unverzichtbar."
+(Note) The rest of Leitsatz (a) — outside that core the author may waive or consent by contract, expressly or impliedly — was returned as a paraphrase and is not quoted here.
+===== BGH I ZR 179/22 Leitsatz (b) =====
+"Solche Vereinbarungen unterliegen allerdings Grenzen"
+(Note) The rest — exceeding the limits makes the agreement void under § 138 Abs. 1 BGB and, for AGB, § 307 Abs. 1 und 2 BGB — was returned as a paraphrase.
+===== BGH I ZR 179/22 Leitsatz (c) =====
+"der Urheber sich pauschal und dauerhaft zum Verzicht auf die Ausübung seines Namensnennungsrechts verpflichtet hat"
+(Note) A fragment of Leitsatz (c), one factor of the overall weighing; the other factors (scope, duration, revocability, type of work) were returned as a paraphrase.
+===== BGH I ZR 179/22 Rn. 22 =====
+"oder aber der Urheber sich pauschal und dauerhaft zum Verzicht auf die Ausübung seines Namensnennungsrechts verpflichtet hat"
+===== BGH I ZR 179/22 Rn. 37 =====
+"durch Entfernung des Werks von der Webseite"
+"sich damit für die Zukunft für das jeweilige Werk wieder das Recht auf Anerkennung seiner Urheberschaft verschaffen"
+"lediglich gegenüber den Lizenznehmern der F."
+(Note) Rn. 37 reports the Berufungsgericht's reasoning ("Das Berufungsgericht hat ausgeführt, ..."), which the BGH holds free of legal error in Rn. 38; the points are the OLG's reasoning adopted by the BGH, not separate holdings. Page printed "BGH, Urteil vom 15.6.2023 – I ZR 179/22", ECLI:DE:BGH:2023:150623UIZR179.22.0, "Volltext: BB-Online BBL2023-2497-2"; page date 26.10.2023; full text Rn. 6 to 50 visible.
