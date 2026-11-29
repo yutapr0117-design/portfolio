@@ -26,7 +26,7 @@ Check 45 requires these three to agree at all times. Edit them in the same edit 
 3. **Implementation** (Python code that calls `check(condition, msg_ok, msg_fail, blocking=True)`)
 
 ### Step 4 — sync the maps
-- `docs/architecture/check-repository-consistency-map.md` — add a row in the appropriate category (A–F)
+- `docs/architecture/check-repository-consistency-map.md` — add a row in the appropriate category (A–F). **Category E rows for Check 400 and above live in `docs/architecture/check-repository-consistency-map-2.md` (split 2026-11-29); a new Check's row goes at the end of that file's table.** Checks 64 / 105 / 478 read both files via `_lib_check_map.CHECK_MAP_FILES`
 - `docs/architecture/total-check-runbook.md` §9 "consistency Check 総数" — bump the number and append a one-line description
 - **If the Check lives in a split `checks_*.py` module whose docs/files mirror ENUMERATES its check list** (e.g. `docs/files/.github/scripts/checks_css.py.md` states "Check 6/73/…（14 checks）"), update that mirror's enumeration (both the number and the per-check description line) too. Check 108 only verifies the mirror EXISTS, not its content, so a stale check-list silently drifts (learned from #752: adding Checks 383/384/385 to checks_css.py / checks_maintainability.py left the mirror enumerations at the old counts, requiring a separate cleanup PR).
 

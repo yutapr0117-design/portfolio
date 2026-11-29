@@ -209,6 +209,7 @@ def run(ctx):
         "CODEOWNERS", "CHANGELOG.md",
         "docs/README.md",
         "docs/architecture/check-repository-consistency-map.md",
+        "docs/architecture/check-repository-consistency-map-2.md",
         "docs/architecture/file-size-budget.md",
         "docs/architecture/main-js-extraction-map.md",
         "docs/architecture/major-update-readiness.md",

@@ -394,6 +394,7 @@ def run(ctx):
         "README.md",
         "docs/architecture/total-check-runbook.md",
         "docs/architecture/check-repository-consistency-map.md",
+        "docs/architecture/check-repository-consistency-map-2.md",
     ]
     # 無い file と空の型は止める (2026-11-26・df): 旧形は `if not exists: continue` で、改名・削除した living doc を黙って走査から
     #   外した (470b の FAQ の改名と同じ型)

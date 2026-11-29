@@ -9,7 +9,7 @@ Check 追加 / 削除 / 番号変更後に走らせる文書同期コマンド�
 
 1. **`docs/architecture/check-repository-consistency-map.md`**
    - table の Check 番号が 1..N で全カテゴリ一意か (Check 64)
-   - 新規 Check 番号がカテゴリ表に行追加されているか
+   - 新規 Check 番号がカテゴリ表に行追加されているか（**Check 400 以上の行は `check-repository-consistency-map-2.md` の表の末尾**・2026-11-29 に分けた。64 / 105 / 478 は両方を読む）
    - §3 級別 table の BLOCKING / ADVISORY 件数が実態に一致するか
    - `Last-Updated:` 値が今日 (or 直近 commit) に同期されているか (Check 65)
    - Subject `Check 1〜N` の N が実装最大値に一致するか

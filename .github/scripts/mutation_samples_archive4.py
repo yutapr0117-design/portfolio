@@ -275,7 +275,7 @@ MUTATIONS_ARCHIVE4 = [
 },
     {
     "name": 'Check 105: check-map から Check 480 の行番号を実在しない番号へ —— map と実装の対応が崩れる',
-    "file": ROOT / "docs" / "architecture" / "check-repository-consistency-map.md",
+    "file": ROOT / "docs" / "architecture" / "check-repository-consistency-map-2.md",
     "find": '| 480 | **mutation データ',
     "replace": '| 4800 | **mutation データ',
     "check": CHECK,
