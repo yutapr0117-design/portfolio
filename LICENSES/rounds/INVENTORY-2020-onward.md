@@ -94,6 +94,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-20 | 英 legislation.gov.uk | **観測（CDPA 1988 9 条・78 条・79 条・81 条・84 条・94 条・人格権の章のうちプログラムとコンピュータ生成物の例外と偽の帰属・WebFetch の逐語の片）** | `2026-11-20-cdpa-1988-s9-s78-s79-s81-s84-s94-legislation-gov-uk-snapshot.txt` |
 | 2026-11-28 | 豪 legislation.gov.au（著作権法） | **観測（Copyright Act 1968 (Cth) 33 条・40 条・195AM 条・195AN 条・195AWA 条・195AX 条・196 条・197 条・ブラウザの逐語の片で、バイト単位の写しではない・jurisdictions.md §9 の法源）** | `2026-11-28-au-copyright-act-1968-s33-s40-s195am-s195an-s195awa-s195ax-s196-s197-snapshot.txt` |
 | 2026-11-29 | 独連邦司法省（gesetze-im-internet.de） | **観測（UrhG 42 条・44b 条・60d 条・撤回権と TDM の例外・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt` |
+| 2026-11-29 | 判決（ドイツ連邦通常裁判所）の転載 | **観測（BGH I ZR 179/22 の Leitsatz と Rn. 22・37 の逐語の片・WebFetch・バイト単位の写しではない・Betriebs-Berater の転載）** | `2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt` |
 | 2026-11-29 | 英国 控訴院 | **観測（Collier v P & MJ Wright [2007] EWCA Civ 1329・Find Case Law の判決の頁を WebFetch で全文を 2 度に分けて読んだ逐語の片で、バイト単位の写しではない）** | `2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt` |
 | 2026-11-29 | 独連邦司法省（gesetze-im-internet.de） | **観測（UrhG 42 条 3 項・撤回は支出を償ってから効く・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt` |
 | 2026-11-29 | FindLaw（第三者の写し・公式の leginfo は 403） | **観測（Cal. Civ. Code §987・CAPA・死後 50 年・署名のある書面でしか放棄できない・**第三者の写し（FindLaw）**・公式の頁は 403・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-29-us-ca-civil-code-987-capa-findlaw-snapshot.txt` |
