@@ -281,9 +281,9 @@ Dedicator は権利を持つ限りの者なので、日本・米国の職務著�
 事実の問いである。詳しくは
 [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §2・§3・§5・§7。法律家の助言は得ていない。
 
-**ただし 4 国の定めは、どれも雇用契約等による別段の定めを留保している。**日本の著作権法 15 条 2 項は「その作成の時における契約、勤務規則その他に別段の定めがない限り」とし、ドイツの UrhG 69b 条 1 項は「sofern nichts anderes vereinbart ist」（別段の合意が無い限り）とし、英国の CDPA 1988 s.11(2) は「subject to any agreement to the contrary」とし、米国の 17 U.S.C. §201(b) は「unless the parties have expressly agreed otherwise in a written instrument signed by them」とする。したがって雇用契約で帰属を別に定めれば、上の向きは変わる。日本 15 条・独 69b 条の逐語は `rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt`、米国 §201(b) は https://www.law.cornell.edu/uscode/text/17/201、英国 s.11(2) の語は、別の AI（Muse）が legislation.gov.uk の現行版で確かめたと書く —— rounds/ に写しは無く、我々は照合していない。
+**ただし 4 国の定めは、どれも雇用契約等による別段の定めを留保している。**日本の著作権法 15 条 2 項は「その作成の時における契約、勤務規則その他に別段の定めがない限り」とし、ドイツの UrhG 69b 条 1 項は「sofern nichts anderes vereinbart ist」（別段の合意が無い限り）とし、英国の CDPA 1988 s.11(2) は「subject to any agreement to the contrary」とし、米国の 17 U.S.C. §201(b) は「unless the parties have expressly agreed otherwise in a written instrument signed by them」とする。したがって雇用契約で帰属を別に定めれば、上の向きは変わる。日本 15 条・独 69b 条の逐語は `rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt`、米国 §201(b) は `rounds/2026-11-19-us-17-usc-101-wmfh-106-201-snapshot.txt`（cornell の頁からの逐語の片・2026-11-19 に portfolio-72 が取得）、英国 s.11(2) の語は、別の AI（Muse）が legislation.gov.uk の現行版で確かめたと書く —— rounds/ に写しは無く、我々は照合していない。
 
-**米国の職務著作には、第 2 の型もある。**17 U.S.C. §101 の "work made for hire" の定義は、(1) 雇用範囲内の従業員の著作物のほかに、(2) 特別に注文・委託された著作物（集合著作物への寄与、映画・視聴覚著作物の一部、翻訳、補足著作物、編集著作物、教科書、テスト、テストの解答資料、地図帳の 9 種類）を挙げ、当事者が署名した書面で職務著作とすることに明示的に合意した場合に限り、職務著作とする。委託（フリーランス）の案件がこの 9 種類のどれにも当たらない場合、または書面の合意が無い場合は、§101(2) の職務著作にはならない。§101 の逐語は https://www.law.cornell.edu/uscode/text/17/101。
+**米国の職務著作には、第 2 の型もある。**17 U.S.C. §101 の "work made for hire" の定義は、(1) 雇用範囲内の従業員の著作物のほかに、(2) 特別に注文・委託された著作物（集合著作物への寄与、映画・視聴覚著作物の一部、翻訳、補足著作物、編集著作物、教科書、テスト、テストの解答資料、地図帳の 9 種類）を挙げ、当事者が署名した書面で職務著作とすることに明示的に合意した場合に限り、職務著作とする。委託（フリーランス）の案件がこの 9 種類のどれにも当たらない場合、または書面の合意が無い場合は、§101(2) の職務著作にはならない。§101 の逐語は `rounds/2026-11-19-us-17-usc-101-wmfh-106-201-snapshot.txt`（(2) の 9 種類の語を写しで確かめた）。
 
 **§2.2 が撤回不能である以上、間違って適用しても取り消せない**（少なくとも、こちらから
 取り消す手段は用意していない）。**A13（移行）と同じ確認が要る。**

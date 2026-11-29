@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REFLECTION-BACKFILL.md
 audience: 監査人, ai, OSI license-review / license-discuss participants
-last-updated: 2026-11-15
+last-updated: 2026-11-29
 reachable-via: README.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-2.md / LICENSES/REVISION-PROTOCOL.md (§3.6 の 6c)
 ---
