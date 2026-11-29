@@ -12,6 +12,7 @@ own: three things no approved licence does together
 own: In one screen
 own: The same gap, in detail
 00898c14a8c2c6ce
+04efc2752ac5eaf4
 04f3000ccdbdac01
 096e59bd50260ddc
 0af6dca727d5f11e
@@ -31,6 +32,7 @@ own: The same gap, in detail
 23bfa6b949340119
 24eaf7779d5a7035
 26380b60baa74043
+283c78d1ae7d0755
 285be55452eb8c7e
 28cde6973a44a632
 2af955f11785700b
@@ -65,6 +67,7 @@ own: The same gap, in detail
 527f3056cfbd21c6
 52fa2db629a642a5
 53062d6f0f9b7e70
+5466cf57873eacba
 567c69eed04a2784
 5699c7b20739a416
 57aec292b0a15502
@@ -93,6 +96,7 @@ own: The same gap, in detail
 803d560270f92655
 81440fcc206780e0
 84710b9b1eb6c5f6
+8572f36337139c9d
 87abc805128382a1
 88d10e7a0121107b
 8cb5f84693df4ef1
@@ -117,6 +121,7 @@ a9eca2b65e442769
 b2e753d29703da98
 b528acefa9a33923
 b60c7d855de7ecb5
+b69511c8558edda6
 b71a2eba1d852f22
 b8e4bf3f9f0b696b
 bd5c71028b546a3d
