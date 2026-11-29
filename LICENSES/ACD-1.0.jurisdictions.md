@@ -180,8 +180,8 @@ surrender はドイツでも少なくとも §4 と同じ作用（条件の無�
 のでは」という問いには条文がある。UrhG 42 条 1 項（`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`）は *„Der Urheber kann ein Nutzungsrecht gegenüber dem
 Inhaber zurückrufen, wenn das Werk seiner Überzeugung nicht mehr entspricht und ihm deshalb die Verwertung
 des Werkes nicht mehr zugemutet werden kann."*、2 項は *„Auf das Rückrufsrecht kann im voraus nicht
-verzichtet werden. Seine Ausübung kann nicht ausgeschlossen werden."* と定め、3 項は相手方に相当の補償を
-払うまで撤回が効かないとする。**§2.2 の irrevocable は、この撤回を事前に排除できない。** 42 条は
+verzichtet werden. Seine Ausübung kann nicht ausgeschlossen werden."* と定め、3 項は、著作者が利用権者の支出を補償するか担保を立てて初めて撤回が効くとする
+（*„Der Rückruf wird erst wirksam, wenn der Urheber die Aufwendungen ersetzt oder Sicherheit dafür geleistet hat."*）が、利用権者が撤回の宣言から 3 か月以内に支出を知らせなければ、撤回は補償や担保を待たずに期間の満了で効く（*„kommt er dieser Pflicht nicht nach, so wird der Rückruf bereits mit Ablauf dieser Frist wirksam."*・`rounds/2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt`・2026-11-29 に 3 項の写しに当てて直した —— 旧文は「補償を払うまで効かない」とだけ書き、4 文目を落としていた）。**§2.2 の irrevocable は、この撤回を事前に排除できない。** 42 条は
 どの Nutzungsrecht にも掛かるので、permissive なライセンスで出した作品も同じ立場にある。41 条（不行使
 による撤回）は *„Inhaber eines ausschließlichen Nutzungsrechts"* に限られ、§4 の非独占の許諾には及ばない。
 **有利な面**: UrhG は *„unentgeltlich ein einfaches Nutzungsrecht für jedermann"*（誰にでも無償で単純な
