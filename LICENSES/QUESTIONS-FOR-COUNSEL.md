@@ -191,7 +191,7 @@ only with declaring acceptance to the offeror (*"ohne dass die Annahme dem Antra
 werden braucht"*), and a person who does not know of an offer cannot accept it; Japan's civil code
 article 527 raises the same question. Does such a recipient hold the §4 permission? If not, does the
 public dedication still work as a unilateral consent of the kind the German Federal Court of Justice
-recognised in 2010 (I ZR 69/08, *Vorschaubilder I*), and if so, can the Dedicator revoke that consent
+recognised in 2010 (I ZR 69/08, *Vorschaubilder I*; we have not read the judgment text, only described it), and if so, can the Dedicator revoke that consent
 despite §2.2? (`jurisdictions.md` §2 and §3; `against-2.md` #321.)
 
 (k) A licence of no fixed duration (added 2026-11-23). §4.1 and §8.1 grant an *"irrevocable, perpetual"* licence.

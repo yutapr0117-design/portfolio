@@ -115,7 +115,7 @@ E25 の理由は「§16 の上で 2 つの canon が順序なく働く」こと�
 なので、**1.0 について同じ主張をされたら、答えは §6.3 自身ではなく §2.7 と「able」の語に頼ることになる**）。
 **現物に当たれる主張は当たった。当たれない主張は、当たれないと書く。**
 
-#### (3) Ryanair v PR Aviation（C-30/14）—— 主文を逐語
+#### (3) Ryanair v PR Aviation（C-30/14・EUR-Lex CELEX:62014CJ0030）—— 主文を逐語
 
 > *"Directive 96/9/EC … must be interpreted as meaning that **it is not applicable to a database
 > which is not protected either by copyright or by the sui generis right** under that directive,
