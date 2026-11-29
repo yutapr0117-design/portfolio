@@ -1,0 +1,22 @@
+Source: https://www.gesetze-im-internet.de/urhg/__42.html
+Law: Gesetz über Urheberrecht und verwandte Schutzrechte (Urheberrechtsgesetz - UrhG), § 42 Absatz 3
+Articles: § 42 UrhG, Absatz 3 (1 sections below; 8 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-11-29 01:24 UTC by portfolio-d7, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: f55f3b7d8a2979879902530182218cbbda809b151b06404ee9ff803d8796c959 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.5 draft Sections 2.5, 2.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== § 42 UrhG, Absatz 3 (Rückrufsrecht wegen gewandelter Überzeugung — Entschädigung) =====
+"(3) Der Urheber hat den Inhaber des Nutzungsrechts angemessen zu entschädigen."
+"Die Entschädigung muß mindestens die Aufwendungen decken, die der Inhaber des Nutzungsrechts bis zur Erklärung"
+"des Rückrufs gemacht hat; jedoch bleiben hierbei Aufwendungen, die auf bereits gezogene Nutzungen entfallen,"
+"außer Betracht."
+"Der Rückruf wird erst wirksam, wenn der Urheber die Aufwendungen ersetzt oder Sicherheit dafür geleistet hat."
+"Der Inhaber des Nutzungsrechts hat dem Urheber binnen einer Frist von drei Monaten nach Erklärung des Rückrufs"
+"die Aufwendungen mitzuteilen; kommt er dieser Pflicht nicht nach, so wird der Rückruf bereits mit Ablauf"
+"dieser Frist wirksam."
+(Note) Absatz 3 in full, in page order. Satz 2 is split after "Erklärung" and "entfallen,"; Satz 4 after "des Rückrufs" and "mit Ablauf"; nothing lies between consecutive fragments. Absätze 1 and 2 are in 2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt.
