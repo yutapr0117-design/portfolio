@@ -343,14 +343,17 @@ def run(ctx):
         #   それが register の今の状態と一致することを見る。状態が変われば行が RED になり、行を読み直す合図になる。
         #   REVIEWERS の表は有利な記録の表で、#N の閉じ方の意味が違うので対象外 (50 の判断)
         # 材料は分冊しうる (2026-11-29・7f が §2 の表を SUBMISSION-MATERIALS-*.md へ出す案): どの冊に §2 が在っても読む
-        _st474c = "\n".join(_p.read_text(encoding="utf-8") for _p in sorted((ROOT / "LICENSES").glob("SUBMISSION-MATERIALS*.md")))
-        _sec474c = re.search(r"^## 2\. 先に自分から名指す.*?(?=^## )", _st474c, re.M | re.S)
+        #   見出しを元の冊に残して表を分冊へ置くと、最初に当たった節 (表の無い方) だけを読んで #N を 0 と数え黙る (7f の問い・2026-11-29)。
+        #   冊ごとに §2 の節を全部読み、表の #N の合計が 0 なら RED にする (見出しは在るが表を読めない形を緑で通さない)
+        _secs474c = [_m.group(0) for _p in sorted((ROOT / "LICENSES").glob("SUBMISSION-MATERIALS*.md"))
+                     for _m in re.finditer(r"^## 2\. 先に自分から名指す.*?(?=^## |\Z)", _p.read_text(encoding="utf-8"), re.M | re.S)]
+        _sec474c = "\n".join(_secs474c)
         _kind474c = {_n: _k for _n, _k, _st in _rows474}
         _n474c = 0
         if not _sec474c:
             _bad474.append("474c: SUBMISSION-MATERIALS.md の「## 2. 先に自分から名指す…」の節を読めない")
         else:
-            for _l in _sec474c.group(0).splitlines():
+            for _l in _sec474c.splitlines():
                 if not _l.startswith("|") or _l.startswith(("| 反論", "| :--")):
                     continue
                 _c = _cells474(_l)
@@ -367,6 +370,8 @@ def run(ctx):
                         _bad474.append(f"474c: SUBMISSION-MATERIALS §2 の表の #{_r} の直後の印が "
                                        f"{'無い' if not _tok else '[' + _tok.group(1) + ']'} / register は [{_k}] —— "
                                        f"状態が変わったなら行の答えを読み直してから印を直す: {_c[0][:40]!r}")
+            if _n474c == 0:
+                _bad474.append("474c: SUBMISSION-MATERIALS の §2 の節は在るが、表の #N を 1 件も読めない (表を別の冊へ移したか、行の形が変わった)")
         _cnt474 = {k: sum(1 for v in _seen474.values() if v == k) for k in _V474}
         _open474 = sum(v for k, v in _cnt474.items() if k != "CLOSED")
         check(
