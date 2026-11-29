@@ -61,6 +61,35 @@ def faces_468yz(ROOT: Path, dr: Path, cl: set, t468: str) -> tuple[list[str], in
             bad.append(f"468y: 試作で変えない / 退けたとした条の逐条の行が、その試作に触れていない: {_miss468y}。"
                            "行に T 番号か節の番号 (§N.M) を書き、結論 (変えない理由) を辿れるようにする")
 
+    # ── 468y (1.5〜): 試作の冊の「逐条が触れる試作の結論（Check 468y が読む）」の表 ──────────────────────────
+    #   1.5 の試作は見出しの結論が「採らない / 起こさない / 残す」で、条は § の無い 1.5 の番号。結論の段も条も本文に散り、文から
+    #   取ると担当の挙げた組と合わない (2026-11-29 に測った: T155 の見出しに条が無く本文に 11 条・T156 は拾えない) ので、本文の役が
+    #   表で宣言し (TRIAL §20)、ここはそれを読む (72 と d7・2026-11-29)。それまでの 1.5 は 0 組のまま緑だった (語が 変えない|退けた だけ)。
+    #   見ること: (a) 表の条ごとに、逐条のその条の行が行の T 番号のどれかを含む (b) 表の条が草案に在る (c) 漏れの止め —— 見出しの
+    #   T 番号の部分 (—— より前) が T147 以上で、見出しに 採らない|起こさない|残す を持つ節の T 番号が表に在る
+    if _tr468y.exists():
+        _mt468y = re.search(r"^#{2,3} [\d.]+\.? 逐条が触れる試作の結論[^\n]*\n((?:(?!#{1,3} )[^\n]*\n?)*)", _trt, re.M)
+        if _mt468y:
+            _rd468y = re.findall(r"^\|\s*(T\d+(?:\s*・\s*T\d+)*)\s*\|\s*([^|\n]+?)\s*\|\s*([^|\n]+?)\s*\|\s*$", _mt468y.group(1), re.M)
+            _decl468y, _tmiss468y = set(), []
+            if not _rd468y:
+                bad.append("468y: 「逐条が触れる試作の結論」の表が在るのに、行を 1 つも読めない (| T148 | 5.4 | 採らない | の形)")
+            for _ts, _cs, _cc in _rd468y:
+                _tl = re.findall(r"T\d+", _ts)
+                _decl468y |= set(_tl)
+                for _c in re.findall(r"\d+\.\d+", _cs):
+                    _pairs468y += 1
+                    if _c not in cl:
+                        _tmiss468y.append(f"§{_c} は草案に無い ← {'/'.join(_tl)}")
+                    elif not any(re.search(re.escape(_x) + r"(?!\d)", _rows468y.get(_c, "")) for _x in _tl):
+                        _tmiss468y.append(f"§{_c} ← {'/'.join(_tl)}")
+            for _mh in re.finditer(r"^#{2,3} [\d.]+\.? (T\d+(?:\s*・\s*T\d+)*)\s*——([^\n]*)$", _trt, re.M):
+                _th = re.findall(r"T(\d+)", _mh.group(1))
+                if re.search(r"採らない|起こさない|残す", _mh.group(2)) and min(int(_x) for _x in _th) >= 147:
+                    _tmiss468y += [f"T{_x} は見出しに結論を持つのに表に無い" for _x in _th if f"T{_x}" not in _decl468y]
+            if _tmiss468y:
+                bad.append(f"468y: 試作の結論の表の組が逐条に辿れない: {_tmiss468y}。逐条のその条の行に T 番号を書くか、表を直す")
+
     # ── 468z: CHANGELIST の「記述子の下書き」の表が引く §N.M と note の "Section N.M" が、草案に実在すること ─────
     #   aa の問い (2026-11-11): 凍結版の記述子の note は 451f が照合するが、確定の日まで記述子は CHANGELIST の表の中の下書きで
     #   照合の外だった。条の番号は試作で動くので、下書きの番号が草案に無くなったら確定の日を待たずに RED にする
