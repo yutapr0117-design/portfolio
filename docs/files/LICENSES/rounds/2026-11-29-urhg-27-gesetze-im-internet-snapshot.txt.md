@@ -13,7 +13,7 @@ Gesetz über Urheberrecht und verwandte Schutzrechte (Urheberrechtsgesetz - UrhG
 
 ## Why
 
-1.5 草案 §2.1 は報酬・徴収金・使用料（remuneration, levy, or royalty）も明け渡すと書くが、ドイツの UrhG 27 条は貸与・公貸の報酬請求権を放棄できず、集中管理団体を通してしか行使できないとする。jurisdictions.md の 2.6 の段が引いていたが写しが無かった（Check 506 の ADVISORY・2026-11-29）。（当てる 1.4 草案の条: §2.1）
+1.5 草案 §2.1 は報酬・徴収金・使用料（remuneration, levy, or royalty）も明け渡すと書くが、ドイツの UrhG 27 条は貸与・公貸の報酬請求権を放棄できず、集中管理団体を通してしか行使できないとする。jurisdictions.md の 2.6 の段が引いていたが写しが無かった（Check 506 の ADVISORY・2026-11-29）。（当てる 1.5 草案の条: §2.1）
 
 ## How
 

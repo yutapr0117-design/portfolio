@@ -13,7 +13,7 @@ Gesetz über Urheberrecht und verwandte Schutzrechte (Urheberrechtsgesetz - UrhG
 
 ## Why
 
-人格権の放棄と不行使の約束（1.5 草案 §2.5・§2.6・1.4 の §12）に当たる撤回権（42 条・事前に放棄できず行使を排除できない）と、TDM の留保をしない宣言（1.5 草案 §3.1・1.4 の §6.2・§6.3）に当たる TDM の例外（44b 条・機械可読の留保・60d 条・研究目的）の条文。ドシエは jurisdictions・clause-reference・BOTTLENECKS-B10・QUESTIONS-FOR-COUNSEL でこの 3 条を引いていたが、写しが rounds/ に無かった（Check 506 の ADVISORY・2026-11-29）。（当てる 1.4 草案の条: §2.5, §2.6, §3.1）
+人格権の放棄と不行使の約束（1.5 草案 §2.5・§2.6・1.4 の §12）に当たる撤回権（42 条・事前に放棄できず行使を排除できない）と、TDM の留保をしない宣言（1.5 草案 §3.1・1.4 の §6.2・§6.3）に当たる TDM の例外（44b 条・機械可読の留保・60d 条・研究目的）の条文。ドシエは jurisdictions・clause-reference・BOTTLENECKS-B10・QUESTIONS-FOR-COUNSEL でこの 3 条を引いていたが、写しが rounds/ に無かった（Check 506 の ADVISORY・2026-11-29）。（当てる 1.5 草案の条: §2.5, §2.6, §3.1）
 
 ## How
 
