@@ -60,6 +60,12 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--who", required=True, help="rounds/README の在庫表の 2 列目 (出所の種類)")
     ap.add_argument("--dry-run", action="store_true")
     o = ap.parse_args(argv)
+    # --why と --row は mirror と在庫表にそのまま入る。`#N` は不利な事実 (against) の番号として読まれ、PR 番号を書くと Check 460 (k) が
+    #   RED になる (2026-11-29・#4369 で踏んだ)。書く前に止める
+    hashed = [x for x in re.findall(r"(?<![\w&])#\d+", f"{o.why} {o.row}")]
+    if hashed:
+        print(f"STOP: --why / --row に `#N` の形の番号がある: {hashed}。PR 番号なら `PR 4320` の形で、不利な事実なら against の番号を確かめてから書く")
+        return 1
 
     body = Path(o.body).read_text(encoding="utf-8").strip("\n") + "\n"
     heads = DIV.findall(body)
@@ -117,7 +123,7 @@ def main(argv: list[str]) -> int:
     doc = (f"---\nfile: {rel}\naudience: ai, human (新卒), 監査人, 第三者全般\nlast-updated: {today}\n"
            f"canonical-ref: LICENSES/rounds/README.md (置き方の規約)\n---\n\n# {rel}\n\n## What\n\n"
            f"{o.law} の {', '.join(o.articles)} を {today} に WebFetch で取得した結果（{o.by}）。バイト単位の写しではない。\n\n"
-           f"## Why\n\n{o.why}（当てる 1.4 草案の条: {', '.join('§' + c for c in clauses)}）\n\n"
+           f"## Why\n\n{o.why}（当てる {draft.name.split('-')[1]} 草案の条: {', '.join('§' + c for c in clauses)}）\n\n"
            "## How\n\n各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・"
            "取得した条・本文の sha256 を書いてある。\n\n## Constraints\n\n写しは道具を通ったもので、片と片の間に語が無いとは保証しない。"
            "法源は ACD を扱っていない。本文を直さない（`rounds/README.md`）。\n\n## Change impact\n\nこの写しを引く節（§18 の行・jurisdictions）"
