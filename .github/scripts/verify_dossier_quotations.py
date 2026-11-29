@@ -608,6 +608,13 @@ def rounds(root=".", files=()):
     return 1 if bad else 0
 
 
+_ROLE_SUBJ = re.compile(r"(?:steward|委員長|委員会|理事会|起草者|事務局長)\s?(?:は|が)(?!ら)"
+                        r"|(?:steward|委員長|委員会|理事会|起草者)の[^。*]{0,40}?(?:答え|文|承認|返事)|の本文で")
+# 役の後ろに「と述べ / と書い / と言っ」が在れば、役は直前の名が伝える話の中の主語で、引用はその名の文 (Fontana 氏の
+#   「理事会が保留を選んだと述べている（*"…"*」)
+_REPORTED = re.compile(r"と(?:述べ|書|言|答|返|記|勧告|指摘)")
+
+
 def attribution(root="."):
     """逐語を含む通の差出人と年を、ドシエの同じ文が帰属させている人名 (「X 氏」) と年に当てる (2026-11-12)。
 
@@ -662,6 +669,16 @@ def attribution(root="."):
                 _cell_names = (re.findall(r"([A-Z][a-zA-Z'\-]+) 氏", _cell.group(1))
                                if _cell and not _post and not names
                                and re.match(r"\s*(?:[A-Z][a-zA-Z'.\-]+ )*[A-Z][a-zA-Z'\-]+ 氏", _cell.group(1)) else [])
+                # 直前の名の後ろで別の主語 —— 役 (steward・委員長・委員会・理事会・起草者) か文書 (UPL・OIN の本文) —— が引用を述べる形は、
+                #   直前の名に帰属させない (2026-11-29・cb の 5 件: 「… と述べ、steward は *"…"*」「委員長は *"…"*」「UPL は範囲を *"…"*」
+                #   「理事会の 2023 年の OLL の承認の文（*"…"*」「起草者の答え（…）は *"…"*」)。「提出者に向けて」のように役が目的語の形は当てない
+                _last = [m.end() for m in re.finditer(r"[A-Z][a-zA-Z'\-]+ 氏", pre)]
+                _seg = pre[_last[-1]:] if _last else pre
+                _role = list(_ROLE_SUBJ.finditer(_seg))
+                if (names and not _post and not _cell_names and _role
+                        and not _REPORTED.search(_seg[_role[-1].end():])):
+                    tally["役か文書が述べる (直前の名に帰属しない)"] += 1
+                    continue
                 if _post:
                     names = [_post.group(1)]
                     pre = ""
