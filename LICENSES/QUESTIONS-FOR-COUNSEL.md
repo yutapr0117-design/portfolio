@@ -31,8 +31,8 @@ steward read ACD-1.0 in full before posting it. Neither has been reviewed by a l
 ## 1. Can a surrender and a licence of the same rights stand side by side? (§2.3, §3, §4, §4.4)
 
 **The clauses.** §3.1 surrenders all Covered Rights in the Work *"to the fullest extent permitted by the law of each jurisdiction"*, and places the Work in the public domain
-*"in each jurisdiction that gives effect to such an act"*; §3.3 waives where surrender is not
-possible. §4.1 licenses the same rights *"for any purpose whatsoever"*, and §4.4 says the licence
+*"in each jurisdiction that gives effect to such an act"*; §3.3 waives where the law does not permit a Covered Right to be surrendered
+but permits it to be waived. §4.1 licenses the same rights *"for any purpose whatsoever"*, and §4.4 says the licence
 *"is granted independently of Section 3, and not as a fallback for it: it is granted whether
 or not Section 3 is effective."*
 
@@ -40,8 +40,8 @@ or not Section 3 is effective."*
 in a given jurisdiction, without making the licence conditional on the surrender failing — CC0's
 fallback licence leaves the recipient to decide whether the waiver failed.
 
-**Our reading.** Where the surrender is effective, nothing is left to license and §4 is harmless;
-where it is not, §4 operates.
+**Our reading.** §4 is granted *"whether or not Section 3 is effective"* (§4.4) and stands beside §3 in every jurisdiction: where the surrender is effective it has nothing left to do;
+where it is not, it is what the recipient holds. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Why we doubt it.** (a) A reviewer has asked of a similar instrument, *"Which is it, a dedication
 to the public domain or a license?"*; a court construing an instrument that both abandons and
@@ -121,8 +121,8 @@ In England and Wales the doctrine is narrower and, on our reading, fits what §2
 that promissory estoppel *"cannot alone confer positive rights on the promisee"*, *"(often expressed by
 saying that the doctrine operates as a shield and not as a sword)"* (*Harvey v Dunbar Assets*, 2017, a
 case on a guarantee; `rounds/2026-11-17-harvey-v-dunbar-2017-ewca-civ-60-promissory-estoppel-snapshot.txt`).
-§2.5 needs only the shield: a recipient sued by a Dedicator who says the Dedication is revocable answers
-with the estoppel. Whether an English court applies it to a promise made to the public, and on what
+§2.5 needs only the shield: a recipient sued by a Dedicator who says that, for want of consideration or formality, the Dedication is revocable answers
+with the estoppel, to the extent the law of the jurisdiction gives that principle effect. Whether an English court applies it to a promise made to the public, and on what
 reliance, is the open part there. Nor, on our reading, can the Dedication bind as a deed in England and Wales: the Law of
 Property (Miscellaneous Provisions) Act 1989, section 1(2), requires that an instrument *"makes it clear on
 its face that it is intended to be a deed"* and *"is validly executed as a deed"*, which for an individual
@@ -143,7 +143,7 @@ laches), said of a licence presumed from conduct that *"Such a presumed licence 
 He added that *"The licence is revocable unless the defendant has acted to his detriment such that revocation
 would be unconscionable."* (paragraph 136; `rounds/2026-11-19-uk-fisher-v-brooker-2008-paras-136-141-snapshot.txt`):
 on that view what stops revocation of an implied gratuitous licence is reliance to the licensee's detriment, which is
-what §2.5 invites, and a recipient who has not relied would have no footing in §2.5 against revocation.
+what §2.5 invites, and a recipient who has not relied would have no footing in §2.5's estoppel against revocation (the covenant in §2.5 does not depend on reliance).
 The House of Lords ([2009] UKHL 41) allowed the claimant's appeal and restored the declaration that the
 implied licence had been revoked; we have its outcome only as a later judgment summarises it: *"The claimant’s
 appeal to the House of Lords was allowed and the second and third declarations"* *"made by the judge at first
@@ -151,7 +151,7 @@ instance were restored."*, quoting Lord Hope, *"it would be a very strong thing,
 proprietary estoppel, to deny him the opportunity of"* *"exercising his right of property in his own share of
 the copyright."* (`rounds/2026-11-19-uk-noel-redding-v-sony-2026-fisher-v-brooker-hl-snapshot.txt`). So the
 majority of the Court of Appeal was reversed on the point decided there, laches and estoppel, not on the
-general statement in paragraph 34(2). On our reading, formation is the smaller question in England: infringement is an act done *"without the licence of the copyright owner"*, with no element of the licensee's knowledge or acceptance (CDPA section 16(2)), and section 92(1) asks for writing and a signature only of an *"exclusive licence"* (`rounds/2026-11-19-cdpa-1988-s16-s92-licence-snapshot.txt`). A recipient who has never heard of the Dedication (§2.3) therefore plausibly holds the licence, and the question moves to revocation, where that recipient, having relied on nothing, has no footing in §2.5. The revocation holdings above concern a licence presumed from conduct. The Dedication is an
+general statement in paragraph 34(2). On our reading, formation is the smaller question in England: infringement is an act done *"without the licence of the copyright owner"*, with no element of the licensee's knowledge or acceptance (CDPA section 16(2)), and section 92(1) asks for writing and a signature only of an *"exclusive licence"* (`rounds/2026-11-19-cdpa-1988-s16-s92-licence-snapshot.txt`). A recipient who has never heard of the Dedication (§2.3) therefore plausibly holds the licence, and the question moves to revocation, where that recipient, having relied on nothing, has no footing in §2.5's estoppel (its covenant does not depend on reliance, but whether a promise to the public binds without consideration is the open part). The revocation holdings above concern a licence presumed from conduct. The Dedication is an
 express licence that calls itself irrevocable. Does an English court treat an express gratuitous licence to
 the public as irrevocable on its words, or, as with the presumed licence, as revocable unless an estoppel
 (which §2.5 invites) stops it?
@@ -160,8 +160,8 @@ conflicting transfer of copyright ownership only if it is evidenced by a written
 the owner of the rights licensed or the owner's agent, and was taken before the transfer was executed,
 or in good faith before the transfer was recorded and without notice of it (text read on 2026-11-12 at
 the Legal Information Institute; we have not read a case that applies it to a public licence). Nobody
-signs the Dedication for each recipient, and §2.8 says that it binds any person to whom a Covered Right
-is transferred *"to the fullest extent the law permits"*. Its second sentence said, without that limit,
+signs the Dedication for each recipient, and §2.8 says that, in respect of the Work, it binds any person to whom a Covered Right, or a patent claim that Section 8 reaches,
+is transferred, *"to the fullest extent the law permits"*. Its second sentence said, without that limit,
 that a transferee takes subject to it; since 2026-11-12 ACD-1.4 says *"A transferee takes subject
 to it to that extent, Section 6 included."*, so that the text claims no more than the statute may allow
 (`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.32, T59; errata E79). In the United States, does a recipient's
@@ -270,12 +270,12 @@ arises only on a holding (the 1.3 form). (e) Whether "use" in a covenant not to 
 the statutory act of using only, which is the reading the 1.4 change assumes and guards against.
 
 (f) In ACD-1.4 §8.4 says the proviso on subject matter contained in the Work is deliberately
-absent, then limits the grant to a feature resulting from the content of the Work. We read §8.1 as
+absent, then limits the grant to a feature resulting, in whole or in part, from the content of the Work (a feature the Work teaches or embodies is taken so to result). We read §8.1 as
 testing what the Work contains and §8.4 as testing where a feature of a model or output came from.
 A reader may instead see one limit taken away and the same limit put back.
 
 (g) In ACD-1.3 the acts sit in a relative clause that selects the claims, so the licence reads as a
-licence under the claim. ACD-1.4 of 2026-11-07 made the acts the object: *"licence to make,
+licence under the claim. The ACD-1.4 draft of 2026-11-07 made the acts the object (the list was later widened; ACD-1.4 as frozen says *"make, have made, use, offer, sell, lend, lease, import, export, keep, possess, and otherwise practise or transfer"*): *"licence to make,
 have made, use, offer to sell, sell, import, and otherwise practise or transfer the Work or anything
 derived from it"*, and §8.4 followed it. Did that list leave out an act a national law names, such
 as export and lending (Japan, Patent Act Art. 2(3)) or possession (Germany, PatG §9)? We had added
@@ -294,11 +294,11 @@ means."* Does it hold the line between a feature added to the Work and a feature
 output, including where the Work is itself a model?
 (h2) *(added 2026-11-24, from a counterexample by portfolio-5e)* §8.4 says the limit is *"a question of causation and not of quantity"*. Where causation is tested by asking whether the result would have occurred without the cause, a Dedicator could argue that a feature of a model, produced both by the Work and, sufficiently, by other training data, would have arisen without the Work and so does not *"result … from the content of the Work"*. That would bring back, case by case, the question *"would this have happened without the Work?"* that ACD-1.1 to 1.3 asked in words. We read *"in whole or in part"* as making a partial contribution enough, and the words *"a feature that the Work teaches or embodies is taken so to result"* as shutting the question out for a feature the Work teaches or embodies; what remains is a feature the Work neither teaches nor embodies but contributed to, where other data would also have produced it. Is that how a court applying a but-for test would read the clause, and does any jurisdiction treat a contribution "in part" differently?
 (i) §8.1 reaches claims *"owned or controlled by the Dedicator"*, and §8.5 defines *controlled* as the
-Dedicator's own right to license. A claim held by the Dedicator's affiliate is not reached. Apache-2.0
+Dedicator having, at the time in question, the right to grant these licences under the claim without breaching an obligation to, or incurring a payment to, another person. A claim held by the Dedicator's affiliate is not reached. Apache-2.0
 reaches it, because its *"Legal Entity"* includes entities under common control; UPL-1.0, BlueOak-1.0.0
 and BSD-2-Clause-Patent do not. We left ACD on the narrower side, because a Dedication cannot bind a
 company that has not applied it (§2.7), and a claim transferred to an affiliate after application is
-bound by §2.8. Is the remaining gap (a claim the affiliate already holds) a defect a reviewer would
+bound by §2.8, to the fullest extent the law permits. Is the remaining gap (a claim the affiliate already holds) a defect a reviewer would
 press, and if so, is a covenant by the Dedicator not to cause an affiliate to assert it effective?
 
 **A Japanese decision on the gap §8.6 fills (added 2026-11-20).** The IP High Court (4 October 2023,
@@ -319,9 +319,9 @@ it in Japan (civil code article 537, the beneficiary's declaration) is the fourt
 waiver, where moral rights are inalienable, with a covenant not to exercise them against You. ACD-1.4
 adds, in a sentence of its own, the Dedicator's consent to the acts the rights would otherwise forbid ((e)
 below), and since trial T101 gives the covenant and the consent *"for every jurisdiction, whether or not
-Section 12.1 has effect there"*, with no trigger. §12.3 limits the covenant to the Work. §12.4 binds successors and *"any person entitled to exercise or enforce
-Moral Rights in the Work after the Dedicator's death"*. §12.5 keeps false attribution outside the
-covenant.
+Section 12.1 has effect there"*, with no trigger. §12.3 limits the covenant and the consent to the Work. §12.4 binds the persons §2.8 names and *"any person entitled to exercise or enforce
+Moral Rights in the Work after the Dedicator's death"*, to the fullest extent the law permits. §12.5 keeps conduct falling within §11.3 outside the
+waiver, the covenant and the consent. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Meant to do.** Remove the integrity right as an obstacle to modifying the Work, in the form that
 Japanese practice already uses (a covenant not to exercise rights that Article 59 of the Copyright
@@ -389,7 +389,7 @@ inviting the reading that the covenant alone was not meant to suffice? ACD-1.4 a
 
 **The clause.** *"A Contribution is submitted under this Dedication, and the person making it
 becomes a Dedicator as to that Contribution, unless they state otherwise at the time of
-submission."* A Contribution is material *"intentionally"* submitted to the Dedicator or to a repository or forum offering the Work with a notice of this Dedication, for inclusion in the Work (§1.9).
+submission."* A Contribution is a work of authorship *"intentionally"* submitted to the Dedicator or to a repository or forum, in either case offering the Work with a notice of this Dedication to the public or to those invited to contribute, for inclusion in the Work (§1.9).
 
 **Why we doubt it.** A surrender or waiver of copyright usually needs clear evidence of intent;
 an intent to contribute is not obviously an intent to surrender. Inbound-equals-outbound works
@@ -397,7 +397,7 @@ for licences such as Apache-2.0 (§5), but a public-domain surrender may need mo
 
 A second question runs the other way. *"Unless they state otherwise"* names no addressee, so a
 contributor can opt out by telling someone who is not a Dedicator. No Dedicator then knows, and the
-undertaking in §2.6 to identify such material does not bite. We considered requiring the statement
+undertaking in §2.6 to identify such material, which has no knowledge condition, binds a Dedicator who cannot keep it. We considered requiring the statement
 to be made *"in the submission or to the Dedicator to whom it is submitted"* and did not adopt it
 (`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.27, T53): it would treat an express refusal as ineffective
 because it reached the wrong person, and we do not know whether a court would do that.
@@ -405,7 +405,7 @@ because it reached the wrong person, and we do not know whether a court would do
 A third question is about form. Lawrence Rosen wrote in 2005, of a licence that took an assignment of
 copyright from contributors, *"Nobody should rely on an unsigned copyright assignment, especially one
 that's buried in an unsigned open source license."* (`review-readings-4.md` §1.353). §2.6 makes a
-contributor a Dedicator without a signature, and §3 surrenders rights without one. Under 17 U.S.C.
+contributor a Dedicator as to the Contribution, unless they state otherwise at the time of submission, without a signature, and §3 surrenders rights without one. Under 17 U.S.C.
 section 204(a) a transfer of copyright ownership needs a signed writing; a non-exclusive licence does not.
 Is a surrender under §3, or a contributor's dedication under §2.6, a "transfer" for that purpose, or for
 the equivalent rule in other jurisdictions? Our reading is that a surrender transfers nothing to anyone
@@ -508,7 +508,7 @@ jurisdiction, and does it matter that the promise is a covenant not to sue rathe
 ordinary rule this way: *"Only the licensor can enforce the contract (unless the license has a third party
 beneficiary, in which case the third party can enforce it only insofar as that party's interest is
 impacted)."* If that rule applies, a recipient could hold the Dedicator to §5 only as to the recipient's own
-use, which is all §5.3 asks for; whether it applies to a promise that is not part of a contract is the question.
+use (§5.3 itself names no such limit; it would come from that rule); whether it applies to a promise that is not part of a contract is the question.
 For the patent covenant there may be a shorter route. In the 2023 IP High Court case under question 2, the
 court looked for, and did not find, a term that the licensor's right against the licensee's buyers was
 barred: *「一審原告が機械を製造し、これを第三者に販売した場合に、一審原告に付与した独占的通常実施権に起因して、」*
@@ -706,7 +706,7 @@ of the debtor"*; it held that §1506's public-policy exception does not foreclos
 and it noted that §103 of the German Insolvency Code, unlike §365, *"does not specifically address
 intellectual property licenses"* (`rounds/2026-11-19-us-jaffe-v-samsung-4th-cir-2013-snapshot.txt`, text extracted from the court's PDF; the
 case was about patent licences under Chapter 15 and was decided before *Tempnology*). The protection §365(n) gives reaches the licence of copyright as well as of patents: 11 U.S.C. §101(35A) defines *"intellectual property"* to include *"(E) work of authorship protected under title 17"* and *"(B) invention, process, design, or plant protected under title 35"*, and not trademarks (`rounds/2026-11-19-us-11-usc-101-35a-intellectual-property-snapshot.txt`). So the core of the question is whether §2.9's statement that nothing in the
-Dedication is *"suspended by, or revived by"* such a proceeding or an officer's act would be read
+Dedication is, *"under its terms"*, *"suspended by, or revived by"* such a proceeding or an officer's act would be read
 the same way under another jurisdiction's insolvency law.
 
 A second question is about the covenants. §365(n) protects a licensee; ACD's §5 covenants (and the
@@ -745,10 +745,10 @@ statute gives the administrator the power (`jurisdictions.md` §3; the statutory
 ANY OTHER PERSON, ON ANY LEGAL THEORY, FOR ANY … LOSS OR DAMAGE ARISING OUT OF THIS DEDICATION OR
 THE USE OF THE WORK"*. §5.1,
 §8.6 and §12.2 are promises by the Dedicator not to assert claims against You; §5.3 lets You
-and later recipients rely on those in §2.5, §5.1, §5.2 and §8.6 as intended beneficiaries, and §12.2 names *"any person who receives the Work from You"* in its own words. *(2026-11-29: matched to the ACD-1.4 text.)*
+and later recipients rely on those in §2.5, §5.1, §5.2 and §8.6 as intended beneficiaries (to the extent a jurisdiction gives effect to such reliance), and §12.2 names *"any person who receives the Work from You"* in its own words. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Our reading.** The covenants work chiefly as a defence: a recipient sued in breach of one points
-to it, and the claim fails. Damages for the breach are secondary: §14.2 says that Section 14 does not limit the Dedicator's liability for asserting a claim in breach of a covenant in §2.5, §5, §8.6 or §12.2, and limits any other liability a jurisdiction does not allow to be excluded *"to the greatest extent that law permits"*. *(2026-11-29: matched to the ACD-1.4 text.)*
+to it, and the claim fails. Damages for the breach are secondary: §14.2 says that Section 14 does not limit the Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in §2.5, §5, §8.6 or §12.2, and, subject to §14.1 (which leaves untouched liability for wilful misconduct, gross negligence, death or personal injury where it cannot be excluded), limits any other liability a jurisdiction does not allow to be excluded *"to the greatest extent that law permits"*. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Why we doubt it.** Read literally, "ARISING OUT OF THIS DEDICATION" includes a breach of the
 Dedication's own promises, so a recipient put to the cost of defending a suit the Dedicator
@@ -847,9 +847,8 @@ is settled in ACD-1.4 by T83. An answer to (b) would change whether §14.1 needs
 
 ## 10. Does the name or the short identifier collide with a mark in use? (§16.4, B6)
 
-**The clause.** §16.4 ties the name *Autonomous Commons Dedication* and the identifier *ACD-*
-followed by a version number to one fixed text, and restricts distributing a modified text under
-either. The short form used everywhere, including in this repository's notices, is *ACD*.
+**The clause.** §16.4 ties each name and identifier in the family to one fixed text: a modified text may not be distributed under any name that contains *Autonomous Commons Dedication* or any identifier that contains *ACD-*
+followed by a digit, regardless of case, except by the Steward (§16.5) for a new version. *(2026-11-29: matched to the ACD-1.4 text.)* The short form used everywhere, including in this repository's notices, is *ACD*.
 
 **Why we doubt it.** We checked that SPDX has no identifier beginning *ACD-* (B6), but not whether
 *ACD* is a registered or used mark. A software company, ACD Systems International Inc. (ACDSee),
