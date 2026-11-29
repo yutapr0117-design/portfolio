@@ -1,0 +1,36 @@
+Source: https://caselaw.nationalarchives.gov.uk/ewca/civ/2007/1329
+Law: Collier v P & MJ Wright (Holdings) Ltd [2007] EWCA Civ 1329 (Court of Appeal of England and Wales, Civil Division; judgment 14 December 2007; Mummery, Arden and Longmore LJJ)
+Articles: para 2, para 3, para 23, para 27, para 37, para 44, para 49 (7 sections below; 13 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-11-29 01:21 UTC by portfolio-7f, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: b9c46ceb99e490ee03dcdb2b52fcdb98e897450d1ab7f4dfbce028c84745f079 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.5 draft Sections 2.5, 5.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Collier v P & MJ Wright [2007] EWCA Civ 1329 para 2 (Arden LJ) =====
+"held that consideration was necessary for the discharge of the debtor’s liability"
+"The link between the rule in Pinnel’s case and the doctrine of consideration was first established by Foakes v Beer."
+===== Collier v P & MJ Wright [2007] EWCA Civ 1329 para 3 (Arden LJ) =====
+"a promise to pay part of the money to which the creditor is already entitled is not good consideration"
+"the doctrine of promissory estoppel meant that the agreement was binding if it was inequitable"
+"for the creditor to enforce his strict legal rights."
+(Note) The last two quotes are consecutive fragments of one sentence.
+===== Collier v P & MJ Wright [2007] EWCA Civ 1329 para 23 (Arden LJ) =====
+"But on the face of it Mr Collier’s promise is only a promise to pay part of what he already owed."
+"This is not good consideration: see the rule in Pinnel’s case as explained in Foakes v Beer."
+===== Collier v P & MJ Wright [2007] EWCA Civ 1329 para 27 (Arden LJ) =====
+"To be binding, Mr Collier had to provide consideration for Wrights’ promise."
+"An agreement to pay part of an existing debt is not on the authorities sufficient to constitute consideration in law."
+===== Collier v P & MJ Wright [2007] EWCA Civ 1329 para 37 (Arden LJ) =====
+"The effect of promissory estoppel is usually suspensory only, but, if the effect of resiling is sufficiently inequitable,"
+"a debtor may be able to show that the right to recover the debt is not merely postponed but extinguished"
+(Note) The two quotes are consecutive fragments of one sentence.
+===== Collier v P & MJ Wright [2007] EWCA Civ 1329 para 44 (Longmore LJ) =====
+"that cannot be a binding agreement in law since it has no consideration to support it."
+(Note) A fragment of one sentence, not the whole sentence.
+===== Collier v P & MJ Wright [2007] EWCA Civ 1329 para 49 (Longmore LJ) =====
+"Mr Collier’s promissory estoppel defence might succeed if there were to be a trial"
+(Note) The judgment states no general rule about a deed or a seal; the only "under seal" is inside a quotation of the 1937 Law Revision Committee report at para 5, so it is not quoted here as the court's own statement. No sentence on the page says in terms that promissory estoppel "is not a cause of action".
