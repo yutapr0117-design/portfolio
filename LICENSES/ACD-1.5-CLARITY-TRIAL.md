@@ -412,3 +412,15 @@ cb が全年の決める側の通に、拘束・承継人・禁反言・受益�
 | T153・T154 | 1.6 | 起こさない |
 | T155 | 1.8・1.9・10.4・5.5 | 起こさない |
 | T170 | 5.3・7.4 | 残す |
+
+## 21. T172 —— 計算の利用を明示する理由の文（種・2026-11-29・材料 cb・読み 72・**門の読み（2026-12-04 以降）の後の議題。いまは草案に当てない**）
+
+**原文**: Brian Behlendorf 氏 2025-06-20（OpenMDW について・役は未確認）*"It seems to be emphatic about things that don't need stating, like outputs of the model aren't covered by the license - but nor are "outputs" of gcc or LibreOffice."*（`rounds/1999-to-2026-license-lists-unread-threads-cited-observed-2of5.txt`。`ACD-1.0.reviewer-positions.md` の行は cb が PR 4476 で両側つきで足した）。
+
+**1.4 と n8 の差**: 1.4 の §6.5 は第 2 文で、明示する理由を本文に書く —— *"It is stated expressly because silence on this subject leaves it to be inferred whether this is permitted, and because a permission that an automated system cannot determine is, for the purposes of a work meant to be learned from, no permission at all."* n8 はこの文を外した（`CLAUSE-MAP-1.4-1.5.tsv` の 1.4 の 6.5 の行「外した（理由の文）」）。1.4 の前文の *"silence is not refusal, but neither is it permission that an automated system can rely on"* も、n8 の区切り線より下には無い（n8 は前文を持たない）。1.4 の §9.2 の *"adds nothing to Your existing freedom"* の文も n8 で外れた（CLAUSE-MAP の 9.2 の行）。n8 に残る明示の許しの語 *"expressly permitted"* は 1 回。
+
+**読み（72）**: n8 では、「なぜそれを言うのか」と問う審査者に、本文が答えない。答えは本文の外（逐条リファレンス・FAQ）に移る。Behlendorf 氏の型に向く文が減った面と、向いたときの答えが本文から消えた面が両方ある。
+
+**逆側**: (1) 理由の文は作用しない語で、Chestek 氏の *"excessively wordy"* と Piana 氏の *"the addition of aspirational language in legal text"* の向きからは、外す方が当たりにくい（`ACD-1.0.objection-map.md` の 2 行）。(2) Behlendorf 氏の文は出力の文に向き、許しの明示そのものには向いていない。1.4 の §6.4 は *"no enforceable claim arises against You"* の効果のある約束で、力説ではない（n8 では 2.5(a) と 4.1 に分かれた）。当たりうるのは 1.4 §9 の表明しない旨の文の方（cb が reviewer-positions に足す）。(3) gcc の出力と違い、モデルの出力に権利が生じるかは法域で割れている（`review-readings-7.md` §1.487）。「言う必要が無い」の前提が、ACD の題材では成り立ちにくい。
+
+**門の後に見ること**: n8 の 3.2（1.4 の §9）と 2.5(a)・4.1（1.4 の §6.4）の文が、効果を持つ文か表明だけの文かを 1 文ずつ分ける。理由の文を戻すなら、本文ではなく逐条リファレンスに置く案と比べる。採否は合議。次の番号は T173。
