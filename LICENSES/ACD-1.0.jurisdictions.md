@@ -177,7 +177,7 @@ surrender はドイツでも少なくとも §4 と同じ作用（条件の無�
 権利者の決定以外の理由で公有の作品（公的機関の作品）には当てはまらないとも述べている。
 
 **取り戻しの条文（2026-11-08 追記・gesetze-im-internet.de で原典）**: 「作者が考えを変えたら取り戻せる
-のでは」という問いには条文がある。UrhG 42 条 1 項は *„Der Urheber kann ein Nutzungsrecht gegenüber dem
+のでは」という問いには条文がある。UrhG 42 条 1 項（`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`）は *„Der Urheber kann ein Nutzungsrecht gegenüber dem
 Inhaber zurückrufen, wenn das Werk seiner Überzeugung nicht mehr entspricht und ihm deshalb die Verwertung
 des Werkes nicht mehr zugemutet werden kann."*、2 項は *„Auf das Rückrufsrecht kann im voraus nicht
 verzichtet werden. Seine Ausübung kann nicht ausgeschlossen werden."* と定め、3 項は相手方に相当の補償を
@@ -481,7 +481,7 @@ obtain a remuneration for such lending**"*。
 本掃引が定めた規則（錨がある条は clean）に従い、本文は変えない。**
 **変えるのは、この事実が我々の側から先に述べられているかどうかである。**
 
-**⚠ 確立しないこと**: 各国の実装は一様でない（ドイツは著作権法 27 条が貸与・公貸に報酬請求権を置くなど、
+**⚠ 確立しないこと**: 各国の実装は一様でない（ドイツは著作権法 27 条（`rounds/2026-11-29-urhg-27-gesetze-im-internet-snapshot.txt`）が貸与・公貸に報酬請求権を置くなど、
 指令より踏み込む例がある）。**本書はどの国内法がどこまで及ぶかを判断しない。**
 **私的複製の補償金は別の指令に由来するが、本書では原典を当てていないので触れない。**
 
