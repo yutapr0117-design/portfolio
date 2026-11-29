@@ -103,7 +103,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > *"die gesetzlich vorgesehene Form (Maschinenlesbarkeit)"*, the form the statute
 > requires. Section 6.2 addresses both: it declines to read a signal attached to
 > the Work as a Reservation whoever placed it, and it does so whether or not the
-> signal is machine-readable — which is wider than UrhG 44b 条 3 項, since that
+> signal is machine-readable — which is wider than UrhG 44b 条 3 項 (`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`), since that
 > provision only reaches machine-readable reservations.
 >
 > **Three qualifications belong in the same answer.** The decision is **not
