@@ -1,0 +1,25 @@
+Source: https://www.gesetze-im-internet.de/urhg/__27.html
+Law: Gesetz über Urheberrecht und verwandte Schutzrechte (Urheberrechtsgesetz - UrhG), § 27
+Articles: § 27 UrhG (1 sections below; 11 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-11-29 00:43 UTC by portfolio-d7, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 464efc6395ab79c77db151dfd8018a0b1d082c9e84becaedc5322f5e33665197 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.5 draft Sections 2.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== § 27 UrhG (Vergütung für Vermietung und Verleihen) =====
+"(1) Hat der Urheber das Vermietrecht (§ 17) an einem Bild- oder Tonträger dem Tonträger- oder Filmhersteller eingeräumt,"
+"so hat der Vermieter gleichwohl dem Urheber eine angemessene Vergütung für die Vermietung zu zahlen."
+"Auf den Vergütungsanspruch kann nicht verzichtet werden."
+"Er kann im voraus nur an eine Verwertungsgesellschaft abgetreten werden."
+"(2) Für das Verleihen von Originalen oder Vervielfältigungsstücken eines Werkes, deren Weiterverbreitung nach § 17 Abs. 2"
+"zulässig ist, ist dem Urheber eine angemessene Vergütung zu zahlen, wenn die Originale oder Vervielfältigungsstücke"
+"durch eine der Öffentlichkeit zugängliche Einrichtung (Bücherei, Sammlung von Bild- oder Tonträgern oder anderer"
+"Originale oder Vervielfältigungsstücke) verliehen werden."
+"Verleihen im Sinne von Satz 1 ist die zeitlich begrenzte, weder unmittelbar noch mittelbar Erwerbszwecken dienende"
+"Gebrauchsüberlassung; § 17 Abs. 3 Satz 2 findet entsprechende Anwendung."
+"Die Vergütungsansprüche nach den Absätzen 1 und 2 können nur durch eine Verwertungsgesellschaft geltend gemacht werden."
+(Note) Absätze 1–3 in full. Absatz 1 Satz 1 is split after "eingeräumt,"; Absatz 2 Satz 1 is split after "§ 17 Abs. 2", "Vervielfältigungsstücke" and "anderer", and Satz 2 after "dienende"; nothing lies between consecutive fragments. The last line is Absatz 3.
