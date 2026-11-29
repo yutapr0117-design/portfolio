@@ -432,7 +432,7 @@ _MUTATIONS_TAIL.append({
             "事件番号も判例として拾うので RED になるはず。それまでの 506 は ZR の番号を「BGH」の後ろでしか拾わず、仏の破毀院の番号"
             "（n° 05-19.294）・EU の C-30/14 も拾わなかった (2026-11-29・72 の依頼・閉じた PR 4433)",
     "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL.md",
-    "find": "(I ZR 69/08, *Vorschaubilder I*; we have not read the judgment text, only described it)",
+    "find": "(I ZR 69/08, *Vorschaubilder I*; we have not read the judgment text (it could not be retrieved on 2026-11-16); the description is our own paraphrase, given in `jurisdictions.md` §3)",
     "replace": "(I ZR 69/08, *Vorschaubilder I*)",
     "check": CHECK,
 })
