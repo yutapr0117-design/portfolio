@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-11-28
+last-updated: 2026-11-29
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
@@ -116,17 +116,27 @@ asks for no signature: an unsigned notice applies it (Section 16.2 of ACD-1.4; 1
 writing that identifies the Work can help where the law asks for one signature:
 
 - **United States.** A non-exclusive licence prevails over a later transfer of copyright ownership
-  only if it is evidenced by a signed writing (17 U.S.C. §205(e); no copy of this section is kept in
-  `rounds/`, and the wording is not checked here), so a signed application is the
-  route by which the §4.1 licence can prevail over a later transferee under that statute. A waiver
-  of the rights in 17 U.S.C. §106A (the Visual Artists Rights Act) must be in a signed writing that
-  specifically identifies the work and the uses to which the waiver applies (§106A(e)(1)); a general
-  waiver names no uses, so signing cures the form, not the specificity. In California, the rights
-  under the California Art Preservation Act survive the author for 50 years (Civil Code §987(g)(1))
-  and, except for a work incorporated in a building (§987(h)(1)), cannot be waived except by a
-  signed writing expressly so providing (§987(g)(3)). (The official page, leginfo.legislature.ca.gov,
-  refused our fetch on 2026-11-29; the wording is checked against a third-party copy, FindLaw, kept as
-  `rounds/2026-11-29-us-ca-civil-code-987-capa-findlaw-snapshot.txt`, not against the official text.)
+  only if it is evidenced by a signed writing (17 U.S.C. §205(e); wording checked against
+  uscode.house.gov, no copy of this section is kept in `rounds/`), and the licence was taken
+  before the transfer was executed, or in good faith before the transfer was recorded and without
+  notice of it. The licence itself need not be recorded, and dating a public notice does not, by
+  itself, establish when a particular recipient obtained the licence. A signed application is
+  therefore the route by which the §4.1 licence can prevail over a later transferee under that
+  statute. A waiver of the rights in 17 U.S.C. §106A (the Visual Artists Rights Act) must be in a
+  signed writing that specifically identifies the work and the uses to which the waiver applies
+  (§106A(e)(1)); a general waiver names no uses, so signing cures the form, not the specificity.
+  The Copyright Office itself noted that the House Report 'merely echoes the statutory language,
+  adding only that "The bill does not permit blanket waivers,"' and recommended that Congress
+  clarify what specificity of uses the statute requires (Waiver of Moral Rights in Visual
+  Artworks, Final Report of the Register of Copyrights, Mar. 1, 1996, ch. VII). No court has been
+  found to have held a blanket waiver invalid; the boundary remains unsettled. In California, the
+  rights under the California Art Preservation Act survive the author for 50 years (Civil Code
+  §987(g)(1)) and cannot be waived except by a signed writing expressly so providing (§987(g)(3)),
+  except that under §987(h)(1) the rights are deemed waived for a work that cannot be removed
+  from a building without substantial physical defacement, mutilation, alteration, or destruction,
+  unless the building owner expressly reserved them by a signed, recorded instrument containing a
+  legal description of the property. (The wording was checked against the official text at
+  leginfo.legislature.ca.gov on 2026-11-29.)
 - **United Kingdom.** The same signature can help if §3.1's surrender is read as an assignment,
   which is not effective unless in writing signed by or on behalf of the assignor (CDPA 1988
   s.90(3)), and a waiver of moral rights may be made by instrument in writing signed by the person
@@ -136,17 +146,24 @@ writing that identifies the Work can help where the law asks for one signature:
   at all (s.79(2)(a), s.81(2)).
 - **Recording.** In the United States you may record a signed statement of abandonment with the
   Copyright Office (Compendium of U.S. Copyright Office Practices, 3rd ed., §2311; the chapter 2300
-  PDF was fetched on 2026-11-29 but its text could not be extracted, so the wording of §2311 is
-  not checked). The Office
+  PDF was fetched on 2026-11-29 but its text could not be extracted, so the wording of §2311 was
+  checked against the Wikisource text of the Compendium instead). The Office
   records it and makes a public record, but gives no opinion on its legal effect; it is evidence
   of intent and of an overt act, not a guarantee that the surrender is effective. It may not bind
   heirs, successors or joint owners, and under §205(c) a record is constructive notice only for a
-  registered work.
+  registered work identified in the document or its attachments so that a reasonable search by
+  title or registration number would find the indexed document.
 
 What signing does **not** do: it does not defeat the termination right in 17 U.S.C. §203, which
 applies "notwithstanding any agreement to the contrary" (§203(a)(5)); it does not make a general
 waiver specific for §106A(e)(1); and whether a signed git commit counts as a signed writing has
-not been checked. One form that fits the notice in §16.1 is to add, under it,
+not been checked. A GitHub "Verified" badge shows only that the signature verifies
+cryptographically against a key on the account; it does not show that the signer owns the rights,
+had authority, or intended to sign the licence text, and commits made through the web interface
+are signed by GitHub itself (GitHub Docs, "About commit signature verification"). E-SIGN
+(15 U.S.C. §7001(a)) reaches only transactions in or affecting interstate or foreign commerce, and
+a "transaction" under §7006(13) is conduct "between two or more persons", so whether it reaches a
+unilateral public dedication is unsettled. One form that fits the notice in §16.1 is to add, under it,
 `Signed: <name>, <date>`. No lawyer has checked any of this.
 
 **If you only mention ACD, say so.** In your own work, the identifier (`ACD-1.4`), an SPDX tag, or
