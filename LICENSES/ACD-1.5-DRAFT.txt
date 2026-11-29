@@ -189,11 +189,28 @@ Short identifier: ACD-1.5
             claim that the Dedicator holds or controls, or that another person
             holds through the Dedicator.
 
-  2.6  Moral Rights. The Dedicator also waives all the Dedicator's Moral Rights
-       in the Work, and consents to every act, by You or by anyone who receives
-       the Work or anything derived from it, from anyone, that would otherwise
-       infringe them. The waiver, the consent, and the covenant in Section
-       2.5(c) extend to no other work of the Dedicator.
+  2.6  Moral Rights. The Dedicator waives all the Dedicator's Moral Rights in
+       the Work, to the fullest extent the law permits them to be waived. The
+       Dedicator also consents to each of the following acts and omissions, and
+       to any other act or omission, by You or by anyone who receives the Work
+       or anything derived from it, from anyone, that would otherwise infringe
+       those rights:
+
+       (a)  reproducing, publishing, performing, displaying, broadcasting,
+            communicating to the public, distributing, or otherwise dealing
+            with the Work or anything derived from it;
+
+       (b)  adapting, modifying, translating, arranging, or otherwise altering
+            or treating the Work or anything derived from it, including any
+            treatment that would otherwise infringe a right of integrity; and
+
+       (c)  omitting to identify the Dedicator as the author or performer of
+            the Work or of anything derived from it, and identifying the
+            Dedicator otherwise than in a way the Dedicator has made known.
+
+       The consent in Section 2.6 is given whether or not the waiver in
+       Section 2.6 is effective. The waiver, the consent, and the covenant in
+       Section 2.5(c) extend to no other work of the Dedicator.
 
   2.7  Independence. Each surrender, grant, permission, waiver, consent,
        authorisation, withdrawal, disclaimer, and covenant in this Dedication is

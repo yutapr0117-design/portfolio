@@ -10,8 +10,8 @@ ACD-1.5 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
       are left out, and the clauses are renumbered
       (LICENSES/CLAUSE-MAP-1.4-1.5.tsv). It covers Sections 1.1 to 1.12, 2.1
       to 2.7, 3.1 to 3.2, 4.1 to 4.4, 5.1 to 5.6, 6.1 to 6.5, 7.1 to 7.4, 8.1
-      to 8.2, 9.1 to 9.3, and 10.1 to 10.7. (-2400 words.)
-    * ACD-1.4: 5879 words, 80 clauses. This draft: 3479 words, 52 clauses.
+      to 8.2, 9.1 to 9.3, and 10.1 to 10.7. (-2273 words.)
+    * ACD-1.4: 5879 words, 80 clauses. This draft: 3606 words, 52 clauses.
 
   What we know to differ in effect (this list is kept by hand, and readers have
   found omissions in it; the two texts are the authority):
@@ -203,3 +203,15 @@ ACD-1.5 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        has applied the Dedication, without saying who places it (Section 10.2).
        Narrower for a recipient where someone other than a Dedicator placed the
        notice.
+   32. The consent as to Moral Rights in Section 2.6 now names classes of acts
+       and omissions -- dealing with the Work, altering or treating it, and
+       omitting to identify the Dedicator -- ahead of its general words, and
+       the waiver and the consent are stated separately. ACD-1.4's Section 12.2
+       consents to "any act" only. Wider in effect where a law gives a consent
+       effect only so far as it specifies the acts or omissions it covers
+       (for example, section 195AWA(3) of the Copyright Act 1968 (Cth) for a
+       work that is not a film); the general words remain, so no consent the
+       earlier text gave is withdrawn. Prepared 2026-11-28 after reading
+       McCallum v Projector Films Pty Ltd [2026] FCA 173; not yet adopted by
+       the panel, and the gate pin in ACD-1.5-GATE.md must be re-struck if
+       this item is merged.
