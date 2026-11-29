@@ -77,7 +77,7 @@ _MUTATIONS_TAIL.append({
 _MUTATIONS_TAIL.append({
     "name": "Check 474 (474c): 提出の材料の §2 の表で #322 の直後の印を [CLOSED] にする —— register の状態と食い違う。#326 の行は "
             "register が [CLOSED] になった後も数時間古いまま残った (2026-11-15・50 の提案)",
-    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md",
+    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS-OBJECTIONS.md",  # §2 の表は 2026-11-29 に分冊へ移した (7f・PR 4446)
     "find": "（#322・**[EXTERNAL]**）",
     "replace": "（#322・**[CLOSED]**）",
     "check": CHECK,
