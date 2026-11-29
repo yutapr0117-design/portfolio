@@ -21,7 +21,7 @@ costume of candour.
 
 ## The list
 
-**Which version a row describes (added 2026-11-29).** This list began as the case against ACD-1.0, and a row that does not name a version describes the text as it stood when the row was written — for the older rows, ACD-1.0, whose clause numbers and wording differ in places from ACD-1.4, the version to be submitted. Where a row was later checked against 1.4, it says so in a dated addition. To read a row against 1.4, use `ACD-1.4.clause-reference.md` and `CLAUSE-MAP-1.4-1.5.tsv`; a row is not corrected silently to the newer wording, because the record of what the older text said is part of the case.
+**Which version a row describes (added 2026-11-29).** This list began as the case against ACD-1.0, and a row that does not name a version describes the text as it stood when the row was written — for the older rows, ACD-1.0, whose clause numbers and wording differ in places from ACD-1.4, the version to be submitted. Where a row was later checked against 1.4, it says so in a dated addition. To read a row against 1.4, use `ACD-1.4.clause-reference.md` and `CLAUSE-MAP-1.4-1.5.tsv`; a row is not corrected silently to the newer wording, because the record of what the older text said is part of the case. A row's adverse point is not to be read as resolved for ACD-1.4 unless its `Status` says so: most still apply to the version to be submitted. *(Sentence added 2026-11-30 by the integration role, so that the version note cannot be read as narrowing the case; the dossier role had asked whether the note weakened any adverse fact.)*
 
 ### 状態の記法 —— この register は記録ではなく、潰すための backlog である
 
