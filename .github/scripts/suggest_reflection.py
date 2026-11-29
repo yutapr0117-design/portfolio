@@ -41,7 +41,7 @@ def kinds(fname: str, line: str, b: str | None = None) -> list[str]:
         out.append(f"errata {m.group(1)}")
     if fname.startswith("ACD-OSI-BOTTLENECKS"):
         out += sorted(set(re.findall(r"\bB\d+\b", line)))[:3] or [b or "B?"]
-    if fname in ENTRY:
+    if fname in ENTRY or fname.startswith("SUBMISSION-MATERIALS"):  # 分冊も入口 (2026-11-29)
         out.append("入口")
     if fname.startswith("ACD-1.4-") and ("TRIAL" in fname or "CHANGELIST" in fname or "DRAFT" in fname):
         out.append("1c")

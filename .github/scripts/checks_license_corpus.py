@@ -82,6 +82,8 @@ def run(ctx):
     _cs476c = ROOT / "LICENSES" / "ACD-1.0.gap-census.md"
     _rv476c = ROOT / "LICENSES" / "REVIEWERS.md"
     _sm476c = ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md"
+    # 材料の分冊 (SUBMISSION-MATERIALS-*.md・2026-11-29) も同じ面として読む —— 分けた冊の数の行が照合から黙って外れないように
+    _sms476c = sorted((ROOT / "LICENSES").glob("SUBMISSION-MATERIALS*.md"))
     if _cs476c.exists() and _rv476c.exists() and _sm476c.exists():
         _ct476c = _cs476c.read_text(encoding="utf-8")
         _rows476c = [_l.split("|") for _l in _ct476c.split("\n") if _l.startswith("| `")]
@@ -91,7 +93,7 @@ def run(ctx):
         _z476c = len(re.findall(r"`[^`]+`", _m476c.group(2))) if _m476c else -1
         _w476c = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
         _rt476c = " ".join(_rv476c.read_text(encoding="utf-8").split())
-        _st476c = " ".join(_sm476c.read_text(encoding="utf-8").split())
+        _st476c = " ".join(" ".join(_p.read_text(encoding="utf-8") for _p in _sms476c).split())
         # 語の列 (tdm / ml) は「0 は空欄」。0 でない行の数を数える
         _col476c = lambda _k: sum(1 for _r in _rows476c if len(_r) > _k and _r[_k].strip() not in ("", "0"))
         _tdm476c, _ml476c = _col476c(6), _col476c(7)
