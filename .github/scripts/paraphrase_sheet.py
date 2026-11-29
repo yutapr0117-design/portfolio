@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""paraphrase_sheet.py — 外向きの文書が ACD の条を名指して中身を述べる文を、その条の本文と並べた読み合わせの表を出す (2026-11-29・d7)。
+
+**判定はしない。** 読むのは人か、文脈の無い読み手 (agent)。引用 (*"…"*) は 470b / 470c / 472b が本文と照らすが、引用の外の言い換え
+(「§8.2 makes both unconditional」「§5.3 lets You … rely on them」) は誰も照らさない。2026-11-29 に 72 が QUESTIONS-FOR-COUNSEL の言い換えを
+1.4 の本文に当てて 15 か所を直した (#4413: 消えた草案の文・但し書きの落ち・強め)。言い換えを RED にする検査は精度が出ない
+(「だけ / 禁じ」の全数で 61 文中 35 件・欠け 0) ので、代わりに漏れなく当てるための表を出す。表があれば「全文に当てた」と言え、
+提出対象を替える日に全部を新しい版で当て直すのにも使える。
+
+拾う文: §X / §X.Y か Section(s) X.Y を含む文 (英語は文の終わり、日本語は「。」で切る・表の行は 1 行を 1 文)。外す参照: md の file 名の直後の節番号
+(`` `review-readings.md` §1.23 ``)・他のライセンスと法令の条 (Apache-2.0 §3・CC0・Lei 9.609 Art. 2 §1・UrhG ほか)・文書の中の節 (§1 above)・本文に無い番号。
+章 (§8) はその章の条をすべて当てる。**当てる版と違う版を名乗る文には印を付ける**
+(「ACD-1.0 …」「1.0 to 1.3 …」・試作の番号 T○○・「1.5 draft」など・72 の条件 —— その文は、名乗る版の本文で読む。当てる版だけを名乗る文には付けない)。
+条の本文は、その条の全文 (項・後の文を含む・`moved_clauses.clauses` の切り出し)。
+
+使い方 (CI では回さない):
+    python3 .github/scripts/paraphrase_sheet.py [--version 1.4|1.5] [--out <dir>] [LICENSES/<file>.md …]
+  既定の版は提出対象 (SUBMISSION-TARGET)。1.5 は作業中の草案の区切り線より下。**--version は文書の条番号をその版の番号として読む**
+  —— 1.5 は条を付け替えたので、1.4 の番号のままの文書に --version 1.5 を当てると別の条が並ぶ (文書を renumber_refs.py で 1.5 の番号へ直してから当てる)。file を挙げなければ外向きの文書 (Check 470b の面・ADOPTING・
+  register・FAQ) を全部。--out を付けると file ごとに <dir>/<file>.sheet.md を書き、付けなければ件数だけを出す。
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lib_dossier import submission_target_version  # noqa: E402
+from checks_license_quotation import _OUTWARD470B  # noqa: E402
+from moved_clauses import ROOT, clauses  # noqa: E402
+
+L = ROOT / "LICENSES"
+NUM = r"\d{1,2}(?:\.\d{1,2})?(?!\.?\d)"
+REF = re.compile(r"(?:§\s?|\bSections?\s)(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|〜|–)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
+STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md\)|`[^`]*\.md`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
+FILE_BEFORE = re.compile(r"\.md`?\]?\)?\s*$")
+OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
+                   r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)[^§.。|]{0,12}$")
+FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}|\bs\.\s?\d+\w*(?:\(\d+\))?|\d+\s*条(?:\s*\d+\s*項)?)\s*$")
+SELF = re.compile(r"^[^.。]{0,6}(?:above|below|of this (?:file|document|page)|上記|前述|後述|以下|この文書|本書)")
+VER = re.compile(r"ACD-1\.(\d)(?![\d.]\d)|(?<![\d.§\w-])1\.(\d)(?:\s*(?:to|〜|–|-|から)\s*1\.(\d))?(?=\s*(?:の|は|で|から|まで|では|draft|草案|'s|\)|,|、|・))")
+TRIAL = re.compile(r"\bT\d{1,3}\b|earlier version|as adopted on|草案では|the draft|1\.5 draft")
+
+
+def named_versions(s: str) -> set[str]:
+    """文が名乗る版 (1.N)。範囲 (1.0 to 1.3) は間を埋める。md の file 名は先に外してある。"""
+    out = set()
+    for m in VER.finditer(s):
+        a = m.group(1) or m.group(2)
+        b = m.group(3) or a
+        out |= {f"1.{k}" for k in range(int(a), int(b) + 1)}
+    return out
+
+
+ITEM = re.compile(r"^\s*(?:[-*+]\s|\d+[.)]\s|#{1,6}\s|>\s)")
+
+
+def sentences(text: str) -> list[tuple[int, str]]:
+    """(行番号, 文)。表の行は 1 行を 1 文。それ以外は段落 (箇条・見出し・引用の行で切る) をつないで文に切り、文ごとに始まりの行を返す。"""
+    out = []
+    lines = text.split("\n")
+    i = 0
+    while i < len(lines):
+        if not lines[i].strip():
+            i += 1
+            continue
+        if lines[i].lstrip().startswith("|"):
+            out.append((i + 1, lines[i]))
+            i += 1
+            continue
+        starts, buf = [], []
+        while i < len(lines) and lines[i].strip() and not lines[i].lstrip().startswith("|") and (not buf or not ITEM.match(lines[i])):
+            starts.append((sum(len(x) + 1 for x in buf), i + 1))
+            buf.append(lines[i].strip())
+            i += 1
+        para, pos = " ".join(buf), 0
+        for s in re.split(r"(?<=[.!?])\s+(?=[A-Z*(\[])|(?<=。)", para):
+            if s.strip():
+                at = para.find(s, pos)
+                pos = max(pos, at)
+                out.append((max(ln for off, ln in starts if off <= max(at, 0)), s.strip()))
+    return out
+
+
+def sheet(path: Path, cl: dict[str, str], version: str) -> tuple[list[str], int, int]:
+    rows, n, nv = [], 0, 0
+    for ln, raw in sentences(path.read_text(encoding="utf-8")):
+        s = STRIP.sub(" ", raw)
+        refs = []
+        for m in REF.finditer(s):
+            pre = s[max(0, m.start() - 40):m.start()]
+            post = s[m.end():m.end() + 30]
+            if FILE_BEFORE.search(pre) or OTHER.search(pre) or FOREIGN.search(pre) or SELF.search(post):
+                continue
+            for x in [m.group(1)] + re.findall(NUM, m.group(2) or ""):
+                # 章 (§8) はその章の条をすべて当てる
+                for y in ([x] if "." in x else [k for k in cl if k.split(".")[0] == x]):
+                    if y in cl and y not in refs:
+                        refs.append(y)
+        if not refs:
+            continue
+        n += 1
+        other = sorted(named_versions(s) - {version})
+        mark = ""
+        if other or TRIAL.search(s):
+            mark = "［版を名乗る" + (f"（{'・'.join(other)}）" if other else "（試作・草案）") + " —— その版の本文で読む］"
+            nv += 1
+        body = "<br>".join(f"**§{x}** {cl[x]}" for x in refs).replace("|", "\\|")
+        rows.append(f"| {ln} | {mark}{raw.replace('|', '¦')} | {body} |")
+    return rows, n, nv
+
+
+def main(argv: list[str]) -> int:
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    version = argv[argv.index("--version") + 1] if "--version" in argv else submission_target_version(L)
+    out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else None
+    skip = {argv.index(o) + 1 for o in ("--version", "--out") if o in argv}
+    named = [Path(a) for i, a in enumerate(argv) if not a.startswith("--") and i not in skip]
+    src = L / (f"ACD-{version}.txt" if (L / f"ACD-{version}.txt").exists() else f"ACD-{version}-DRAFT.txt")
+    if not src.exists():
+        print(f"ACD-{version} の本文が無い")
+        return 2
+    cl = clauses(src.read_text(encoding="utf-8"))
+    files = named or sorted({p for g in (*_OUTWARD470B, "ADOPTING.md", "ACD-OSI-BOTTLENECKS*.md") for p in L.glob(g)})
+    if out:
+        out.mkdir(parents=True, exist_ok=True)
+    total = 0
+    for f in files:
+        rows, n, nv = sheet(f, cl, version)
+        total += n
+        print(f"{f.name}: 条を名指す文 {n}（うち版を名乗る {nv}）")
+        if out and rows:
+            head = (f"# {f.name} の読み合わせの表（ACD-{version}・{src.name} の区切り線より下）\n\n"
+                    f"条を名指す文 **{n}**（うち版を名乗る **{nv}** —— その版の本文で読む）。判定はしない。各行を条の本文に当て、"
+                    "落ちた但し書き・強めた語・消えた文を探す。\n\n| 行 | 文 | 条の本文 |\n| --: | :-- | :-- |\n")
+            (out / f"{f.name}.sheet.md").write_text(head + "\n".join(rows) + "\n", encoding="utf-8")
+    print(f"合計 {total} 文（{len(files)} 冊・ACD-{version}）")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
