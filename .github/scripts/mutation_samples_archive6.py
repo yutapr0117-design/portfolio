@@ -361,7 +361,7 @@ MUTATIONS_ARCHIVE6 = [
 },
     {
     "name": 'Check 496b: map の表の行のコードの中の `\\|` を素の `|` へ戻す —— セルの数が見出しを超えないので 496 には見えず、描かれた行の中身がそこで切れていた (2026-11-08 まで実際にそうだった)',
-    "file": ROOT / 'docs' / 'architecture' / 'check-repository-consistency-map.md',
+    "file": ROOT / 'docs' / 'architecture' / 'check-repository-consistency-map-2.md',
     "find": '`(全\\|計)N本`',
     "replace": '`(全|計)N本`',
 },

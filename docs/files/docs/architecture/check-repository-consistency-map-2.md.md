@@ -1,0 +1,44 @@
+---
+file: docs/architecture/check-repository-consistency-map-2.md
+audience: ai, human (新卒), 監査人, 第三者全般
+last-updated: 2026-11-29
+canonical-ref: docs/architecture/check-repository-consistency-map.md (地図の本体) / .github/scripts/_lib_check_map.py (CHECK_MAP_FILES)
+---
+
+# docs/architecture/check-repository-consistency-map-2.md
+
+## What
+
+Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテゴリ E（構造パース・CI 配線・ツール整合）の表のうち、Check 400 以上の行（2026-11-29 に 108 行）を持つ。カテゴリの説明・散文・他のカテゴリは本体に在る。新しい Check の行はこの表の末尾へ足す。
+
+## Why
+
+本体が 1 冊で 403 KB になり、byte の advisory（380 KB・Check 495）を越えて上限（500 KB）へ近づいていた。大半はカテゴリ E の表の 400 番台以降の行（約 190 KB）で、散文の節を移しても足りないので、行を無改変で移した。分ける日の予行は 2026-11-16 に済んでいた（`_lib_check_map.py` の docstring）。
+
+## How (usage)
+
+行を読む Check —— 64（番号の一意）・105（地図と実装の一対一）・478（所在の列）—— は `.github/scripts/_lib_check_map.py` の `CHECK_MAP_FILES` で本体とこの冊を順に読む。496（表のセルの数）は `docs/architecture/*.md` の glob で読む。
+
+## Constraints
+
+- 行の形は本体の表と同じ（`| # | 検査内容（要約） | 級 | 所在 |`）。
+- 同じ番号の行を本体とこの冊の両方に置かない（64 が止める）。
+
+## Change impact
+
+この冊の行を消すと 105 が「地図に無い Check」で止める。冊ごと消すと、`CHECK_MAP_FILES` の 2 つ目が無くなり、105 が 108 行分の欠けで止める。
+
+## Audience-specific notes
+
+- **新卒**: Check の番号から説明を探すときは、400 未満は本体、400 以上はこの冊。
+- **監査人**: 2 冊の行の合計が実装の Check の数と一致することを 105 が保証する。
+- **エンジニア**: Check を足したら、この冊の表の末尾に 1 行を足す。
+
+## Touch points
+
+`.github/scripts/_lib_check_map.py`・`checks_aio_config.py`（64）・`checks_docs_mirror.py`（105）・`checks_canon_config.py`（478・109 の生きた文書の一覧）。
+
+## Related
+
+- `docs/architecture/check-repository-consistency-map.md`（本体）
+- `docs/architecture/total-check-runbook.md` §9（Check 総数の正値）

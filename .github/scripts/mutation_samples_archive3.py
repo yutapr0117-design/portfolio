@@ -705,7 +705,7 @@ MUTATIONS_ARCHIVE3 = [
     {
     "name": "Check 478: check-map の所在列を分割前の module へ戻す —— 468 の行が checks_license_dossier.py を"
             "指していた 2026-09-28 の実例そのもの。Check 105 は番号しか見ないので、所在の誤りは 478 だけが捕まえる",
-    "file": ROOT / "docs" / "architecture" / "check-repository-consistency-map.md",
+    "file": ROOT / "docs" / "architecture" / "check-repository-consistency-map-2.md",
     "find": "| BLOCKING | `checks_license_draft.py` |",
     "replace": "| BLOCKING | `checks_license_dossier.py` |",
     "check": CHECK,
