@@ -45,3 +45,21 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** `license-discuss` の沈黙が承認の見込みを示すこと。本申請が受け付けられること。
 
 **反映**: B14（委員長 2026-01-05 —— discuss は感触を得る正当な場・Steward 自身の提出は了解の確認が要らない）/ against #13（委員長 2026-03-13 —— discuss は承認の手続きを始めない）/ errata なし。
+
+## 1.513 「OSI は、少なくとも黙示に特許の許諾を与えないライセンスを長く退けてきた」と、許諾者を「最初の作者」と定めることの欠陥 —— 2026-05-22 に否決された OSCL への元委員長の所見（Chestek 氏 2026-02-20）（B10・§8・§1.4・B1 の材料・2026-11-29）
+
+**方法**: §1.510〜§1.512 と同じ 2026 年の未引用の文のうち、Chestek 氏の OpenMDW 以外の分から、ACD の条の作りに当たる 1 通の前後を写しで開いた。Open Source Copyleft License（OSCL）1.0 は 2026-05-22 の理事会で否決された（`board-decisions.md` の否決の表）。この通は Kevin Fleming 氏の通を `>` で引いた後に本人の文が続く形で、下の文は引用の外の本人の文であることを写しで確かめた。ドシエの md に逐語で無い（READ-THREADS-2010 に件名の読了の行だけが在る）。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| *"The clear answer to the second bullet is that no lawyer was involved in the drafting of this license. This was evident from the first two lines."* | Pamela Chestek 氏 2026-02-20（委員・元委員長・OSCL の審査・`license-review`。「second bullet」は審査の手順の「法的レビューを述べよ・法律家が起草したか」の項） | 不利（B1）。法律家の目の無さは本文の最初の 2 行で分かった、と書いた |
+| *"The licensing party for the patent rights is the Author, the "original creator of the Software." The original creator may not be the one granting the license."* / *"The original creator may have assigned their copyright and patent rights to someone else who is granting the license. If so, the assignee is not granting the patent rights since it is the Author (who now doesn't have any) who grants the rights to them."* | Chestek 氏 2026-02-20（同じ通） | 有利（§1.4）。許諾者を「最初の作者」と固定すると、権利を譲り受けた人が許諾しても特許の許諾が立たない、という欠陥の型。ACD-1.4 の §1.4 は Dedicator を *"each person or entity applying this Dedication to the Work, to the extent that person or entity holds or may hold Covered Rights, Moral Rights, or patent claims in it"* と、適用する人がその時に持つ権利で定めるので、この型に当たらない |
+| *"The OSI has long disapproved licensees that don't, at least implicitly, grant a patent license and this one in some situations may not."* | Chestek 氏 2026-02-20（同じ通） | 有利（B10・§8）。特許の許諾（少なくとも黙示の）を欠くライセンスは長く退けられてきた、と元委員長が書いた —— CC0 の 4(a) の特許の否認が審査で重く見られた理由と同じ線で、ACD の §8 の明示の特許の許諾が答える側に在る |
+
+**ACD-1.4 への当て。** 3 文は ACD の作りの 2 つ（§1.4 の Dedicator の定義・§8 の明示の特許の許諾）を、否決された提出の欠陥の側から支え、同時に B1 の重さ（本文の最初の 2 行で法律家の目の無さが分かる）を足す。ACD の本文の最初の数行（題名・前文）が審査者にどう読まれるかは、この文からは分からない。
+
+**逆側。** (1) 「黙示に特許の許諾を与えないライセンスは退けられてきた」は 1 人の委員の書いた要約で、規則の文ではない。OSD の 10 条の本文に、特許の許諾を求める条は無い —— CC0 の 2012 年の意向調査で反対の 13 人は全員が特許を理由に含めたが（`review-precedents.md` §1.138）、それは OSD の条の文として求められたのではない。(2) OSCL の否決の理由は理事会の表に書かれておらず、この通の指摘のどれが効いたかは分からない。(3) 「最初の 2 行で分かった」は OSCL の本文についてで、ACD について述べた文ではない —— だが B1 の「法律家の目の無さは本文から読まれる」という型の材料ではある。
+
+**この節が establish しないこと。** OSD が特許の許諾を要件にすること。ACD の本文から法律家の目の無さが読まれること、または読まれないこと。
+
+**反映**: B10（Chestek 氏 2026-02-20「黙示にでも特許の許諾を与えないライセンスは長く退けられてきた」—— §8 が答える側・要件ではない、の逆側つき）/ B1（同じ通「法律家の目の無さは最初の 2 行で分かった」）/ errata なし。
