@@ -50,6 +50,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Perens 氏 2024-01-29・法律家の作ったライセンス・献呈）** | `2024-01-license-discuss-sadl-perens-legal-professional-observed.txt` |
 | 2024-11 | `license-discuss` | **観測（学術医療機関が特許の許諾を狭める案・3 通）** | `2024-11-license-discuss-academic-medical-center-patents-observed.txt` |
 | 2026-11-16 | FSF・Debian | **観測（FSF の license-list の CC0・Unlicense・公有の項と、Debian Wiki の DFSGLicenses の公有の段・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-16-fsf-license-list-and-debian-dfsg-public-domain-snapshot.txt` |
+| 2026-11 | `license-review` | **観測（Submission: PSF-2.0 から 1 通・2026-11-20 Mehl 氏の催促）** | `2026-11-license-review-psf-2-0-no-feedback-reminder-observed.txt` |
 | 2026-11 | `license-review` | **観測（Mehl 氏の 1 通・PSF-2.0 の提出に 72 日返事が無いことの催促）** | `2026-11-license-review-psf-submission-no-feedback-ping-observed.txt` |
 | 2026-11-16 | 米国最高裁・米国法典 | **観測（Mission Product Holdings v. Tempnology（2019）の 4 文と 11 U.S.C. §365(n)(1) の冒頭の句・WebFetch の逐語の片で、バイト単位の写しではない・問い 8 の米国の法源）** | `2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt` |
 | 2026-11-16 | EU 指令 | **観測（製造物責任指令 2024/2853 の第 2 条 2 項・前文 14・第 15 条と、デジタルコンテンツ指令 2019/770 の第 3 条 1 項・5 項 (f)・自由でオープンなソフトウェアの除外・WebFetch の逐語の片で、EUR-Lex の文ではない）** | `2026-11-16-eu-product-liability-and-digital-content-foss-snapshot.txt` |
