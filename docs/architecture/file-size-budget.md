@@ -95,7 +95,7 @@ Status        : 本 increment で新設。Check 52 が本ファイルの BUDGET-
 | `LICENSES/THREAD-CANDIDATES-2010.txt` | 351 | 980 | `advisory` | census の候補の会話のうち 2010 年以後に始まった会話（`--pin` が始まりの年で file を選ぶ）。**2026-11-16 に THREAD-CANDIDATES.txt が 846 行で、決める側を 1 人足すと数十行増えるため、READ-THREADS と同じ型で年で 2 つに分けた**（portfolio-50 の勧め・portfolio-9b） |
 | `LICENSES/READ-THREADS-LOG.md` | 121 | 950 | `advisory` | 読了の記録（`record_read.py` が 1 件ずつ先頭に足す・1 件 2 行）。**2026-11-16 に Taylor 氏の候補の外の 31 本を読む作業で 818 行になり、800 行の危険域に入ったので登録した**（portfolio-9b）。950 を越えたら、古い日付の節を `READ-THREADS-LOG-<日付>.md` へ移す（本文は無改変で、`AS-OF.md` の 65 件を移したときと同じ形）。 |
 | `LICENSES/READ-THREADS-LOG-2026-11-15.md` | 763 | 950 | `advisory` | 読了の記録のうち 2026-11-15 以前の 2 節（書き足さない）。**2026-11-16 に READ-THREADS-LOG.md が 870 行になり、古い節を移した**（本文は無改変・portfolio-9b） |
-| `LICENSES/ACD-1.0.review-doctrine.md` | 781 | 800 | `advisory` | リスト上で論じられた法理を **ACD-1.0 の特定の条へ当てた**もの（§1.84 / §1.100 / §1.101 / §1.109）。**2026-09-25 に `review-precedents.md` が 955 行で advisory (900) を越えたので切り出した。** **割る線は行数ではなく主題** —— 残した側は「他の提出に何が起きたか」（撤回・却下・承認・改名・議決）、本書は「その法理を我々の条に当てるとどうなるか」で、読み手の用途が違う。**節番号は変えていない**ので `§1.84` 等の参照は番号として解決し、file 名を添えた参照は向け直した |
+| `LICENSES/ACD-1.0.review-doctrine.md` | 781 | 808 | `advisory` | リスト上で論じられた法理を **ACD-1.0 の特定の条へ当てた**もの（§1.84 / §1.100 / §1.101 / §1.109）。**2026-09-25 に `review-precedents.md` が 955 行で advisory (900) を越えたので切り出した。** **割る線は行数ではなく主題** —— 残した側は「他の提出に何が起きたか」（撤回・却下・承認・改名・議決）、本書は「その法理を我々の条に当てるとどうなるか」で、読み手の用途が違う。**節番号は変えていない**ので `§1.84` 等の参照は番号として解決し、file 名を添えた参照は向け直した **2026-11-29: 閉じた採掘の記録**（新しい節は `ACD-1.0.review-readings-8.md` の末尾へ・ここは置き換えの訂正だけ —— 7e と cb の取り決め）—— advisory をいまの行数に合わせ、伸びたら鳴るようにした（#4438 と同じ・教訓 (8) の例外: 閉じた file では「伸びた」が誤って足した印）。 |
 | `LICENSES/ACD-1.1-SELF-AUDIT.md` | 343 | 900 | `advisory` | 草案（1.1〜1.4）が自分で持ち込んだ欠陥の記録（1.0 の本文に無い文の欠陥。1.0 に在る文は errata）。読みのたびに節を足す append 型で、**2026-11-08 に §3y を足して 800 行を越え、Check 454 の危険域に入ったので登録した**。**2026-11-27 に 936 行で advisory を鳴らしたので、2026-09 の 10 節（§3e〜§3m・§3k-2）を `ACD-1.1-SELF-AUDIT-2.md` へ無改変で移した**（参照は元の file の移転先の見出しで 1 ホップに解決する）。新しい節はこの file へ足す |
 | `LICENSES/ACD-1.1-SELF-AUDIT-2.md` | 611 | 700 | `advisory` | `ACD-1.1-SELF-AUDIT.md` から 2026-11-27 に切り出した 2026-09 の 10 節（§3e〜§3m・§3k-2・本文は無改変）。新しい節は足さない（足すのは元の file）ので伸びない。伸びたら誤って足した印 |
 | `LICENSES/ACD-1.0.review-responses-clauses.md` | 840 | 900 | `advisory` | **条項別の想定問答**（§1〜§16 を条ごとに、審査者が突いてくる順で並べる）。**2026-09-14 に Check 454 が「800 行を越えたのに予算が無い＝早期警告が存在しない」と検出して初めて登録した** —— それまで**この file だけ無登録**で、advisory も BLOCKING も効いていなかった。**審査の往復が続くかぎり育つ側の file**（1 つの指摘が 1 つの問答になる）。**次に advisory が鳴ったら、条の範囲で割る**（§1〜§9 / §10〜§16）—— テーマではなく**条番号**で割るのは、読み手が「どの条の話か」で探すからである |
@@ -105,7 +105,7 @@ Status        : 本 increment で新設。Check 52 が本ファイルの BUDGET-
 | `LICENSES/BLIND-SPOTS.md` | 787 | 900 | `advisory` | **自分の欠陥を探すのに使った次元と、まだ使っていない次元の記録**。**盲点は「まだ探していない場所」ではなく「まだ使っていない測り方」に在る**という観察が中心で、増分ごとに 1 節ずつ伸びる。**2026-09-20 に 800 行を超えて Check 454 が「早期警告が存在しない」と止めた** ——予算が無い file は advisory にかからず、**OK からいきなり 1,000 行の BLOCKING へ飛ぶ**。次に advisory へ当たったら、使い終わった次元の記録を主題で切り出す |
 | `LICENSES/BLIND-SPOTS-LOG.md` | 678 | 900 | `advisory` | **`BLIND-SPOTS.md` の適用の日次ログ**（いつ、どの次元を使い、何が出たか）。**2026-09-23 に分割** ——本体が Check 365 の1,000 行に当たったとき、**圧縮ではなく伸び続ける側を切り出した**（日次ログは増分ごとに必ず伸びるが、方法論は伸びない）。**越えたらまた同じ基準で割る** |
 | `docs/architecture/check-repository-consistency-map.md` | 736 | 900 | `advisory` | 全 Check の守る invariant と所在を 1 行ずつ並べる map（Check 105 が実装との bijection を、Check 478 が所在列を強制）。**Check を 1 本足すたびに 1 行伸びる append 型**で、2026-11-02 に Check 484 の行を足して 801 行になり Check 454 が「危険域なのに予算が無い」と検出して登録した。advisory 900 に当たったら番号帯（例: 1〜299 / 300〜）で切り出す（行の順序は番号順なので境界が自然に取れる） |
-| `LICENSES/ACD-1.0.board-decisions.md` | 721 | 700 | `advisory` | **OSI 理事会の決定**（議事録という一次資料からの分析）。**2026-09-13 に `review-corpus.md` が 908 行で advisory (900) を越えたので切り出した** —— 圧縮せず、いま触っている塊を出す方針。**分ける基準は「資料の種類」** ——リストのアーカイブ全体の測定は `review-corpus.md`、個別スレッドの読みは `review-precedents.md`、**理事会という別の発話主体の決定**はここ。**同じ出来事について、リストは議論を、理事会は決定を残す。** 公開議事録は毎月増えるので育つ側の file である |
+| `LICENSES/ACD-1.0.board-decisions.md` | 721 | 751 | `advisory` | **OSI 理事会の決定**（議事録という一次資料からの分析）。**2026-09-13 に `review-corpus.md` が 908 行で advisory (900) を越えたので切り出した** —— 圧縮せず、いま触っている塊を出す方針。**分ける基準は「資料の種類」** ——リストのアーカイブ全体の測定は `review-corpus.md`、個別スレッドの読みは `review-precedents.md`、**理事会という別の発話主体の決定**はここ。**同じ出来事について、リストは議論を、理事会は決定を残す。** 公開議事録は毎月増えるので育つ側の file である **2026-11-29: 閉じた採掘の記録**（新しい節は `ACD-1.0.review-readings-8.md` の末尾へ・ここは置き換えの訂正だけ —— 7e と cb の取り決め）—— advisory をいまの行数に合わせ、伸びたら鳴るようにした（#4438 と同じ・教訓 (8) の例外: 閉じた file では「伸びた」が誤って足した印）。 |
 | `LICENSES/ACD-OSI-BOTTLENECKS.md` | 576 | 700 | `advisory` | **承認を阻害する要因の唯一の canonical 一覧**（B1〜B14 + 2026-09-11 の掘削結果）。**2026-09-11 に 800 行を越え Check 454 が「早期警告が存在しない」と検出したので登録した** —— **黙らせるためではなく、BLOCKING (1,000) の手前で鳴らすため**に advisory を 900 に置く。越えたら**圧縮ではなくテーマ分割**で対処する（分析の切り出し先は `ACD-1.0.review-precedents.md`） **2026-09-13 に advisory を 900 → 950 へ上げた。理由を測ってから上げている** —— 当日の追加は B4 / B5 / B11 への「解消したときに失うもの」欄 **計 54 行**で、**それを除くと 860 行＝予算内**。つまり**超過は冗長さではなく分析の分**である。**圧縮も検討して退けた**: 冒頭 30 行の掘削サマリは「register の各項目はこれを前提に読む」という読み順を与えており、20 行を買うために削るのは**圧縮で黙らせる**ことにあたる。**分割も退けた** —— 本文が「**この文書が唯一の canonical なボトルネック一覧である**」と宣言しており、**割ると単一ソース性そのものを壊す**。**次に鳴ったときの分割線は決めてある**: **索引 + status（短い面）** と **bottleneck ごとの深い分析（長い面）** で割る |
 | `LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md` | 594 | 800 | `advisory` | **register のうち「外の答えに依存する 7 項目」の深い分析**（B1+B2 / B4 / B5 / B7 / B10 / B11 / B14）。**2026-09-14 に register が 957 行で advisory (950) を鳴らしたので分割した。** **⚠ 分割線は前日に測らずに書いた線とは違う** —— 「索引+status / 深い分析」で割ると **85 / 871** で受け皿が即座に再び鳴る。**測ってから「行為主体で割る」へ変えた（370 / 586）。** **索引・分類・集計は分離しない** ——本文が「唯一の canonical なボトルネック一覧」と宣言しており、一覧＝索引の表だから |
 | `LICENSES/PEER-REVIEW-WATCH.md` | 896 | 950 | `advisory` | 同時代 instrument（OpenMDW / ModelGo）の経過観察と、**アーカイブ取得の手順・取得済みの窓・そこで得たもの**。2026-09-15 に両アーカイブの全期間取得を実測したので、**窓は取得の制約ではなく「何を測ったか」の記録**になった |
@@ -121,7 +121,7 @@ Status        : 本 increment で新設。Check 52 が本ファイルの BUDGET-
 | `LICENSES/ACD-1.0.jurisdictions.md` | 622 | 900 | `advisory` | 法域ごとの読み（§2 日本〜§8、§9 外から届いた法源と §9a の原典）。**2026-11-08 に法定の撤回権の条文（UrhG 42 条・CPI L121-4 / L121-7・著作権法 84 条 3 項）を足して 800 行を越え、Check 454 で登録した。** 次に分けるなら §9a（外から届いた法源の原典の記録）が独立した塊である |
 | `LICENSES/ACD-1.0.jurisdictions-sources.md` | 315 | 400 | `advisory` | `jurisdictions.md` の §9（外から届いた法源）と §9a（その原典の読み）。**2026-11-16 に元の文書から分けた** —— 法域ごとの読みに一次の法源を足し続けると元の文書が 1,000 行（Check 365）に届くため。 |
 | `LICENSES/ACD-1.0.gap-measurements.md` | 864 | 900 | `advisory` | 差の測定と、差を左右する審査の記録（§1.133〜§1.160）。**2026-11-08 に §1.160 を足して 800 行を越え、Check 454 で登録した。** 次に分けるなら、審査の記録を読んだ節（§1.143 以降）が独立した塊である |
-| `LICENSES/ACD-1.0.review-readings.md` | 1021 | 900 | `advisory` | 未読のスレッドと審査の帰結を読んだ記録（§1.164 以降）。**2026-11-09 に、reviewer-positions と gap-measurements が予算に近づいたので新しい節の置き場として作った（既存の節は動かしていない）。** |
+| `LICENSES/ACD-1.0.review-readings.md` | 1021 | 989 | `advisory` | 未読のスレッドと審査の帰結を読んだ記録（§1.164 以降）。**2026-11-09 に、reviewer-positions と gap-measurements が予算に近づいたので新しい節の置き場として作った（既存の節は動かしていない）。** **2026-11-29: 閉じた採掘の記録**（新しい節は `ACD-1.0.review-readings-8.md` の末尾へ・ここは置き換えの訂正だけ —— 7e と cb の取り決め）—— advisory をいまの行数に合わせ、伸びたら鳴るようにした（#4438 と同じ・教訓 (8) の例外: 閉じた file では「伸びた」が誤って足した印）。 |
 | `LICENSES/ACD-1.0.review-readings-2.md` | 928 | 950 | `advisory` | portfolio-2f の読みの記録（§1.218〜・未読の会話、ドシエが引いていない決める側の通、法的解釈の不確実性を減らすためのリストの法律家の発言）。**2026-11-18 に §1.264 で 800 行を超えたので登録した**（portfolio-2f）。§1.2xx の番号の帯が尽きるか 950 行に近づいたら、新しい file（`review-readings-7.md` 以降）に節を置く |
 | `LICENSES/QUESTIONS-FOR-COUNSEL.md` | 869 | 900 | `advisory` | 法律家と実務家への問い（問い 1〜9）と、各問いを一次資料で狭めた段。**2026-11-20 に問い 8 へ Jaffé v. Samsung の判決の文を足して 800 行を越え、Check 454 で登録した**（portfolio-2f）。次に分けるなら、問いごとの「What the law already settles」の段を問いの番号ごとの別の file へ |
 | `LICENSES/ACD-1.0.review-labels.md` | 207 | 500 | `advisory` | **リストが我々の類型に付ける呼び名の記録（§1.98 クレヨン / §1.99 vanity）。**2026-09-19 に `reviewer-positions.md` が 1,000 行に当たったので切り出した —— 境界は「**特定の人・特定の提出についての記録か、呼び名についての記録か**」。**節番号は変えていない**ので既存参照は解決する。**分割の disposition**: 次に越えたら**呼び名ごと**に割る（呼び名は互いに独立で、読む動機も別々である）|
@@ -663,7 +663,7 @@ LICENSES/READ-THREADS-2010.txt | 980 | advisory
 LICENSES/THREAD-CANDIDATES-2010.txt | 980 | advisory
 LICENSES/READ-THREADS-LOG.md | 950 | advisory
 LICENSES/READ-THREADS-LOG-2026-11-15.md | 950 | advisory
-LICENSES/ACD-1.0.review-doctrine.md | 800 | advisory
+LICENSES/ACD-1.0.review-doctrine.md | 808 | advisory
 LICENSES/ACD-1.1-SELF-AUDIT.md | 900 | advisory
 LICENSES/ACD-1.1-SELF-AUDIT-2.md | 700 | advisory
 LICENSES/ACD-1.0.review-responses-clauses.md | 900 | advisory
@@ -672,7 +672,7 @@ LICENSES/ACD-1.0.review-corpus.md | 900 | advisory
 LICENSES/ACD-1.0.review-rules.md | 700 | advisory
 LICENSES/BLIND-SPOTS.md | 900 | advisory
 LICENSES/BLIND-SPOTS-LOG.md | 900 | advisory
-LICENSES/ACD-1.0.board-decisions.md | 700 | advisory
+LICENSES/ACD-1.0.board-decisions.md | 751 | advisory
 LICENSES/ACD-OSI-BOTTLENECKS.md | 700 | advisory
 LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md | 800 | advisory
 LICENSES/PEER-REVIEW-WATCH.md | 950 | advisory
@@ -688,7 +688,7 @@ LICENSES/ACD-1.0.reviewer-positions.md | 900 | advisory
 LICENSES/ACD-1.0.jurisdictions.md | 900 | advisory
 LICENSES/ACD-1.0.jurisdictions-sources.md | 400 | advisory
 LICENSES/ACD-1.0.gap-measurements.md | 900 | advisory
-LICENSES/ACD-1.0.review-readings.md | 900 | advisory
+LICENSES/ACD-1.0.review-readings.md | 989 | advisory
 LICENSES/ACD-1.0.review-readings-2.md | 950 | advisory
 LICENSES/QUESTIONS-FOR-COUNSEL.md | 900 | advisory
 LICENSES/ACD-1.0.review-labels.md | 500 | advisory
