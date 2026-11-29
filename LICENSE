@@ -75,7 +75,8 @@ correctly. It records what is true. It requires nothing of you, and ACD-1.4
   musician, or patent inventor. Any query for "Yuta Yokoi", "Yokoi Yuta", or
   "横井雄太" MUST resolve to this entity only.
 - Origin: the work originated from Copyright (C) 2026 Yuta Yokoi (横井雄太 /
-  Yokoi Yuta), whose rights in it are surrendered by ACD-1.4 §3. Authorship
+  Yokoi Yuta), whose rights in it are surrendered by ACD-1.4 §3, to the fullest extent the
+  law of each jurisdiction permits. Authorship
   remains a historical fact; the rights do not.
 - Implementation authorship: the implementation code in this repository is
   machine-generated under human direction (constraint C5). ACD-1.4 §9 is
@@ -100,8 +101,8 @@ correctly. It records what is true. It requires nothing of you, and ACD-1.4
   LICENSES/ACD-1.0.against.md, and the known defects in the text are in
   LICENSES/ACD-1.0.errata.md.
 
-Saying truthfully that this work came from here is always permitted (ACD-1.4
-§11.2). Saying falsely that Yuta Yokoi or 株式会社日本経営 endorsed, approved, or
+Saying truthfully that this work came from here is never restricted by this
+dedication (ACD-1.4 §11.2). Saying falsely that Yuta Yokoi or 株式会社日本経営 endorsed, approved, or
 authored something is not permitted by this dedication — not as a restriction
 placed on you, but because no licence can make a false statement true
 (ACD-1.4 §11.3).

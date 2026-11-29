@@ -72,9 +72,11 @@ stays published and frozen.)
 - **No text-and-data-mining reservation is made**, and the Dedicator expressly declines to
   make one. No notice, marking, metadata, header, robots directive, or other signal
   associated with this work is to be read as such a reservation (ACD-1.4 §6.2).
-- No enforceable claim arises against you, under the dedication or under any of the Dedicator's
-  rights it covers, in respect of a model, parameter set, weight, embedding, or output derived
-  from this work (ACD-1.4 §6.4), and a patent licence reaches those things too (§8.4).
+- To the fullest extent the law permits, no enforceable claim arises against you, under the
+  dedication or under any of the Dedicator's rights it covers, in respect of a model, parameter
+  set, weight, embedding, output, or other data resulting from computational use of this work
+  (ACD-1.4 §6.4), and a patent licence reaches those things too, where the infringing feature
+  results, in whole or in part, from the content of this work (§8.4).
 - Attribution is welcome and never required (ACD-1.4 §10.2). If you cite it, the canonical
   URL is https://yutapr0117-design.github.io/portfolio/.
 - **What ACD-1.4 does not cover:** `LICENSES/rounds/` holds other people's messages (mailing-list
