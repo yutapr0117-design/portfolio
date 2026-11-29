@@ -270,8 +270,10 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > separately because it is the most common way in which rights change hands
 > against the wishes of the person who gave them away.
 >
-> The protection is the machinery, not the classification. Section 3 is a
-> completed surrender with nothing left to reject, and Section 2.9's second
+> The protection is the machinery, not the classification. Where it is
+> effective, Section 3 is a completed surrender with nothing left to reject
+> (where it is not, the licence in Section 4 stands on its own, Section 4.4),
+> and Section 2.9's second
 > sentence puts the officer inside Section 2.8 rather than outside it. In the
 > United States the question has also narrowed since 1.0: *Mission Product
 > Holdings v. Tempnology* (2019) held that rejection of a contract *"operates not
