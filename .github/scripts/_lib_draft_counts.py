@@ -531,7 +531,9 @@ def stale_draft_quotes(root: Path) -> list[tuple[str, str, str]]:
     uniq = [p.name for p in sorted(lic.glob("ACD-1.[1-9]-UNIQUE-READING.md"))
             if not (lic / p.name.replace("-UNIQUE-READING.md", ".txt")).exists()]
     out = []
-    for f in ["QUESTIONS-FOR-COUNSEL.md", "QUESTIONS-FOR-PRACTITIONERS.md"] + cref + uniq:
+    # 質問集は分冊しうる (QUESTIONS-FOR-COUNSEL-*.md・2026-11-30): 名で 1 冊だけを読むと、分けた冊の古い草案の引用が黙って外れる
+    qfc = [p.name for p in sorted(lic.glob("QUESTIONS-FOR-COUNSEL*.md"))]
+    for f in qfc + ["QUESTIONS-FOR-PRACTITIONERS.md"] + cref + uniq:
         qt = (lic / f).read_text(encoding="utf-8") if (lic / f).exists() else ""
         paras = [x for b in re.split(r"\n\s*\n", qt) for x in (b.split("\n") if b.lstrip().startswith(("|", "- §")) else [b])]
         for para in paras:
