@@ -31,7 +31,8 @@ from checks_license_quotation import _OUTWARD470B  # noqa: E402
 from moved_clauses import ROOT, clauses  # noqa: E402
 
 L = ROOT / "LICENSES"
-NUM = r"\d{1,2}(?:\.\d{1,2})?(?!\.?\d)"
+# 番号の直後に数字か英字が続くもの (§1.134 の 1.13・`§1.x` の 1) は条でない
+NUM = r"\d{1,2}(?:\.\d{1,2})?(?!\.?[0-9A-Za-z])"
 REF = re.compile(r"(?:§\s?|\bSections?\s)(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|〜|–)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
 STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md\)|`[^`]*\.md`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
 FILE_BEFORE = re.compile(r"\.md`?\]?\)?\s*$")
@@ -75,7 +76,7 @@ def sentences(text: str) -> list[tuple[int, str]]:
             buf.append(lines[i].strip())
             i += 1
         para, pos = " ".join(buf), 0
-        for s in re.split(r"(?<=[.!?])\s+(?=[A-Z*(\[])|(?<=。)", para):
+        for s in re.split(r"(?<=[.!?])\s+(?=[A-Z*(\[§])|(?<=。)", para):
             if s.strip():
                 at = para.find(s, pos)
                 pos = max(pos, at)
@@ -86,7 +87,8 @@ def sentences(text: str) -> list[tuple[int, str]]:
 def sheet(path: Path, cl: dict[str, str], version: str) -> tuple[list[str], int, int]:
     rows, n, nv = [], 0, 0
     for ln, raw in sentences(path.read_text(encoding="utf-8")):
-        s = STRIP.sub(" ", raw)
+        # md の file 名は印の語 (@FILE.md) に置き換える —— 消すと直後の節番号 (`x.md` §1.7) が FILE_BEFORE を逃れて条として拾われる
+        s = STRIP.sub(" @FILE.md ", raw)
         refs = []
         for m in REF.finditer(s):
             pre = s[max(0, m.start() - 40):m.start()]
