@@ -101,9 +101,10 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > **English:**
 >
 > This instrument makes a choice for one work — mine — and it does not argue that
-> anyone else should make the same choice. Section 6.3 is deliberate on this
-> point: where a reservation has been made by someone else, this Dedication does
-> not touch it. I have no interest in an instrument that weakens other people's
+> anyone else should make the same choice. Section 6.2 is careful on this
+> point: it states the Dedicator's own position and does not purport to defeat a
+> reservation made by another rightsholder, and Section 6.3 withdraws a reservation only
+> "to the fullest extent the Dedicator is able". I have no interest in an instrument that weakens other people's
 > ability to say no.
 >
 > The choice itself is not primarily about generosity. The project this applies
@@ -116,7 +117,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > plainly, because it disposes of Section 6 regardless of how Section 6 is
 > drafted.
 
-**なぜこう答えるか**: 価値観の議論に価値観で応じると終わらない。**「自分の 1 作品についての選択であって主張ではない」「他者の留保は侵さない（§6.3）」**という**射程の狭さ**で答えるのが唯一終わる道である。最後の一文は、議論が価値判断に流れたときに**論点を可決可能な形に戻す**ための問い返しである。
+**なぜこう答えるか**: 価値観の議論に価値観で応じると終わらない。**「自分の 1 作品についての選択であって主張ではない」「他者の留保を打ち消すとは言わない（§6.2・§6.3 はできる限りで撤回する）」**という**射程の狭さ**で答えるのが唯一終わる道である。最後の一文は、議論が価値判断に流れたときに**論点を可決可能な形に戻す**ための問い返しである。
 
 ### Q12. steward が個人 1 名である。維持されるのか
 
@@ -137,7 +138,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > prohibit modification: its third sentence expressly permits a modified text
 > "under a different name". And it names only the identifier "ACD-1.0", so it
 > does not by its wording reach a modified text distributed as "ACD-1.1" or
-> "ACD-2.0", and I assert no trademark (Section 11.1). That gap is recorded as
+> "ACD-2.0", and Section 11.1 only withholds trademark rights; it asserts none. That gap is recorded as
 > E14 in the errata and is one of the things registration would close.
 >
 > Second, Section 10.4 means there is nothing to enforce: the instrument contains
@@ -148,13 +149,14 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > jurisdiction changes and 1.0 needs a successor, someone has to write it. I
 > cannot promise to be there. What I can say is that nothing about 1.0 stops
 > anyone else from writing that successor, because Section 16.3 lets anyone apply
-> this text to anything and Section 16.4 permits translation without permission.
+> this text to anything and Section 16.5 lets a translation go out under the name if it is identified as a
+> translation and states that the English text prevails.
 
 **⚠ 2026-09-13 に第 1 の柱を書き直した。** 直前まで *"Section 16.4 makes the text of ACD-1.0 immutable: it may be copied and distributed verbatim only, and any change is a different version under a different identifier"* と書いていたが、**§16.4 は 2 点ともそう述べていない** ——第 3 文が*"A modified text may be distributed under a different name"* と**改変を明示的に許し**、識別子は **`ACD-1.0` しか名指ししていない**（後継識別子に届かないことは **E14** として**2026-09-10 に自分で記録済み**だった）。**欠陥を集めた file に書いておきながら、その欠陥に依拠する主張のほうを直していなかった**（`against.md` #138）。**主張自体は生き残る** ——Q12 の論点は「利用者が保守活動に依存しない」ことで、それを支えるのは §10.4 と凍結 pin であり、E14 はどちらにも触れない。**生き残らなかったのは言い方のほうである。**
 
 **⚠ 2026-11-07 追記 —— 答えに足せる記録。** リストが恐れてきたのは人数ではなく支配である。Kuhn 氏 2018-11-22 *"OSI really does need to trust the license steward when an upgrade clause is in play"*、Rosen 氏 2012-10-03 の回想 *"Nobody trusted that I personally (or my heirs) would forever have the good of the community at heart"* と、その解き方である AFL / OSL の §16。ACD に upgrade 条項は無く、§16.4 は同じ構造である。逆側（Kuhn 氏 *"who the license steward is"*・Landley 氏 *"walling that option off"*）も含めて register B12 に在る。
 
-**なぜこう答えるか**: 個人 steward は率直に弱点である。だが**「維持を必要としない設計になっている」**ことは実際に条文上そうなっており（§16.4 の不変性・§10.4 の非条件性）、これは言い訳ではなく設計の帰結である。**「将来版が必要になったときだけ困る」と限定して認める**のが正確。
+**なぜこう答えるか**: 個人 steward は率直に弱点である。だが**「維持を必要としない設計になっている」**ことは実際に条文上そうなっており（§16.4 が名前と識別子を 1 つの本文に結ぶこと・§10.4 の非条件性。2026-11-29 訂正: 「§16.4 の不変性」と書いていたが、上の ⚠ のとおり §16.4 は改変を禁じない）、これは言い訳ではなく設計の帰結である。**「将来版が必要になったときだけ困る」と限定して認める**のが正確。
 
 ### Q13. CC0 と Apache-2.0 を両方適用すればよいのでは
 
@@ -229,8 +231,9 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > Take Germany, where copyright is not alienable and an outright abandonment of
 > it is generally regarded as ineffective. In that jurisdiction:
 >
-> - Section 3 does not achieve a surrender. Section 3.3 anticipates this and
->   Section 15.4 severs it as to that jurisdiction only.
+> - Section 3 does not achieve a surrender. Section 3.3 anticipates this, and
+>   Section 15.4 reforms it to the minimum extent necessary or, failing that, severs it as
+>   to that jurisdiction only (Section 15.2 in ACD-1.4).
 > - **Section 4 is unaffected.** It is granted independently of Section 3 and does
 >   not wait for Section 3 to fail (Section 4.4), so what the user has is an
 >   ordinary irrevocable, royalty-free, condition-free licence — the same thing a
@@ -242,8 +245,9 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > - Section 5 sits underneath both as a covenant not to assert, enforceable on
 >   ordinary principles even where a grant is attacked.
 > - Section 12.1 (waiver of moral rights) will not operate there either. Section
->   12.2's covenant not to exercise those rights, and its consent, are given for
->   every jurisdiction whether or not Section 12.1 has effect, so they stand there.
+>   12.2's covenant not to exercise those rights applies there, because the law makes
+>   them incapable of waiver. (ACD-1.4 gives the covenant, and a consent, for every
+>   jurisdiction whether or not Section 12.1 has effect.)
 >
 > The user's position in Germany is therefore materially the same as under a
 > permissive licence, which is the point of the layering. This is also the answer
@@ -283,7 +287,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 |---|---|---|
 | 相当程度の実使用 | **満たしていない**（1 件） | 実績が増えるまで提出しない |
 | 起草途中でないこと | 満たす（凍結済み） | `FROZEN.md` + Check 453 |
-| 収録後に改変しない steward のコミット | 満たす | §16.4 が条文として定めている |
+| 収録後に改変しない steward のコミット | 満たす（1.4） | 1.4 の §16.4: Steward の例外は、前のどの本文も名乗っていない版番号と識別子の新しい版に限られ、名前と識別子ごとに本文が 1 つ（1.0 の §16.4 は Steward に触れない・2026-11-29 訂正） |
 | 既存識別子との非重複 | 満たす（2026-08-23 確認） | `acd-license-rationale.md` §6 |
 | テキストの機械照合 | 満たす | SPDX XML が本文と同期していることを Check 445 が 5 部で強制 |
 
@@ -293,7 +297,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> Not me. Section 10.4 leaves nothing I could enforce, Section 2.2 stops
+> Not me. Section 10.4 leaves nothing I could enforce, Section 15.5 (Section 2.2 in ACD-1.4) stops
 > non-enforcement from being read as reserving anything, and Sections 2.8 and
 > 12.4 aim the same restrictions at my successors, who are the people most likely
 > to want the rights back.
@@ -641,7 +645,7 @@ instrument で、`LICENSE` が「この作品に適用する」という宣言�
 
 ### Q37. 増殖の分類は古くなっている。どの分類にも置けないなら、増殖でないことをどう示すのか
 
-> **English (ACD-1.4 draft):** We claim no category, because none is maintained; Simon Phipps said so in 2020. We set ACD against its nearest approved licences instead, which is how duplication is judged in practice. Against the public-domain equivalents (the Unlicense, MIT-0, 0BSD) and the permissive licences with an express patent grant (UPL-1.0, BlueOak-1.0.0, BSD-2-Clause-Patent), the difference is that ACD imposes no condition (Sections 4.3 and 10.1) and grants a patent licence that reaches models and outputs (Section 8.4) with no condition and no termination (Section 8.2). Because Section 4.5 lets the Work go out under any terms, ACD creates no licensing dead end, the reason the Board gave in 2007 when it approved SimPL. That is one decision, not a maintained test.
+> **English (ACD-1.4 draft):** We claim no category, because none is maintained; Simon Phipps said so in 2020. We set ACD against its nearest approved licences instead, which is how duplication is judged in practice. Against the public-domain equivalents (the Unlicense, MIT-0, 0BSD) and the permissive licences with an express patent grant (UPL-1.0, BlueOak-1.0.0, BSD-2-Clause-Patent), the difference is that ACD imposes no condition on You in respect of the Work (Sections 4.3 and 10.1) and grants a patent licence that reaches models and outputs (Section 8.4) with no condition and no termination by the Dedicator under the Dedication (Section 8.2). Because Section 4.5 lets the Work go out under any terms, save that a Dedicator may not impose on its own material what Section 5 forbids, ACD creates no licensing dead end, the reason the Board gave in 2007 when it approved SimPL. That is one decision, not a maintained test.
 
 **問いの原文**: Simon Phipps 氏（`license-review` 2020-02-15、Mulan PSL v1 の審査・`opensource.org` のアドレスから）—— 増殖の分類は *"created over a decade ago by a one-off consultative committee"* で、*"Consequently, the categories have become outdated through lack of maintenance."*（`gap-measurements.md` §1.162）。
 
@@ -649,7 +653,7 @@ instrument で、`LICENSE` が「この作品に適用する」という宣言�
 
 - **分類は名乗らない。** 保守されている分類が無いので、特定の分類を主張しない（`review-responses.md` §7 の「どのカテゴリでの承認を求めるか」と同じ）。
 - **近い承認済みと条文で比べる。** 公有化に当たる Unlicense・MIT-0・0BSD とは、特許の許諾（§8）で違う。特許を明示に許諾する UPL-1.0・BlueOak-1.0.0・BSD-2-Clause-Patent とは、条件の有無で違う（これらは通知の条件を 1 つ持つ・§4.3、§10.1）。承認済み 141 本のうち、作品を超えて届く特許の許諾を、条件も終了も無しに持つものは 0 本である（`gap-census.md`・register の B10）。
-- **行き止まりを作らない。** §4.5 は Work をどんな条件ででも出せるとする。理事会は 2007 年に SimPL を、再ライセンスを許すので *"it does not create a licensing dead-end"* として承認した（`board-decisions.md`）。
+- **行き止まりを作らない。** §4.5 は Work をどんな条件ででも出せるとする（Dedicator が自分の素材に §5 の禁じることを課すのは除く）。理事会は 2007 年に SimPL を、再ライセンスを許すので *"it does not create a licensing dead-end"* として承認した（`board-decisions.md`）。
 
 **逆側**: SimPL の理由は 1 回の決定で、保守された試験ではない。ACD の家族は 1.0〜1.3 が凍結した別の識別子として在り、1.4 は草案である。後の版を出すとき、前の識別子が増殖と数えられるか、どれかを退かせるかは、記録の上で開いている（Q33 の追記）。差を条文で示しても、足りるかは審査する側の判断である（`review-readings.md` §1.170）。
 

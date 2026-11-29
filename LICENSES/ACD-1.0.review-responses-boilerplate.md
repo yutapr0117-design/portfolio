@@ -7,6 +7,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 # ACD-1.0 — 想定問答（定型条項・解釈条項への攻撃）
 
+> **版の注（2026-11-29・72）**: 題は ACD-1.0 だが、英語の答えの条番号と語の多くは後から **ACD-1.4** へ書き換えてある（§15.2 の切り離し・§15.3 の準拠法・§15.4 の正文・§15.6 の解釈の準則・§16.4 の翻訳）。版を名乗らない条番号は 1.4 の番号として読む。2026-11-29 に 1.0 と 1.4 の表で当て直し、1.0 の語や番号が残っていた所は 1.4 に揃えるか、1.0 と名乗る形にした。「ACD-1.0」を名乗る文は 1.0 について述べる。
+
 > **この文書の "I" は誰か（2026-11-25）**: 英語の引用ブロックの一人称は、AI のモデル（Claude）が書いた想定の声で、オーナー（横井雄太）の言葉ではない。リストへ送る文でもない —— 投稿と返信は、オーナーが自分の言葉で書く（B14・`REVISION-PROTOCOL.md` ゲート 0）。**In English:** where a quoted block below says "I", an AI model wrote it as a possible line of answer. It is not the steward speaking, and it is not text to be sent to a list.
 
 **本書は `ACD-1.0.review-responses-clauses.md` の第 2 層である。** 条項別の第 1 層（§2〜§16 を
@@ -70,8 +72,10 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > acceptance (Section 2.3) would be asserting a term the recipient never agreed
 > to, and would invite the argument that acceptance was needed after all.
 > Section 15.3 therefore specifies no governing law and no forum, so the
-> instrument operates under the law of each jurisdiction in which the Work is
-> used, according to that law. That is also how CC0 and the Unlicense behave in
+> instrument is read under the law each jurisdiction in which the Work is used
+> applies (ACD-1.0's §15.7 said it was "intended to operate under the law of each
+> jurisdiction in which the Work is used, according to that law"; ACD-1.4 says only
+> the first half). That is also how CC0 and the Unlicense behave in
 > practice. Section 15.2 handles the consequence — per-jurisdiction reformation
 > and severance.
 
@@ -83,9 +87,10 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > document*, and Section 10.5 states that nothing in Section 16 is a condition on
 > Your use of the Work. This is the same arrangement as the GPL, the Apache
 > Licence and MPL, all of which are distributable verbatim only. The reason is
-> identical: if "ACD-1.0" could name a modified text, the identifier would stop
+> identical: if "ACD-1.4" could name a modified text, the identifier would stop
 > carrying information, and Section 16.2 makes the identifier alone sufficient
-> notice. Section 16.4 exempts translations, and Section 15.4 keeps English
+> notice. Section 16.4 lets a translation carry the name if it is identified as a
+> translation and states that the English text prevails, and Section 15.4 keeps English
 > authoritative so that a translation cannot change the terms.
 
 ---
@@ -173,7 +178,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 **主張しないこと**: §15.1 は不明確な条項を明確にしない。**不明確なままだったとき誰が勝つかを決めるだけ**で、
 **「§8.4 の判定基準が未定義だ」という批判には何も答えていない。**
 
-### Q23. §15.3（contra proferentem を排除する）——排除できるのか
+### Q23. §15.6（1.0 の §15.3・contra proferentem を排除する）——排除できるのか
 
 **⚠ この項目は 2026-09-19 に書き直した。** 旧版の答えは **2 つの canon を 1 つとして扱っており、
 その混同は 1.1 が §15.3 を落としたときの理由にもそのまま入っていた**（errata E25・`against.md` #159）。
@@ -196,8 +201,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > respect of the Work it does no work that Section 15.1 does not already do.
 >
 > Where it does work is on this document. Section 16 governs the text of this
-> Dedication as a document; it is not a term of the Work and binds no recipient
-> of it (Sections 10.5 and 16.6). Section 15.1 is limited to the Work, so it
+> Dedication as a document; it is not a term of the Work and binds no one in
+> respect of the Work (Sections 10.5 and 16.6). Section 15.1 is limited to the Work, so it
 > does not reach Section 16 at all. Without a clause disapplying the canons,
 > both of them come back on over Section 16 and pull in opposite directions on
 > the same clause — contra proferentem reading Section 16.4's restriction
@@ -250,7 +255,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > Dedicator never enforced, nothing was ever intended to be given up. Section
 > 2.2 says that argument is not available.
 
-### Q25. §2.9「fully performed / not executory」——米国倒産法を意識しているのか
+### Q25. §2.9（1.0 の「fully performed / not executory」）——米国倒産法を意識しているのか
 
 > **English:**
 >
@@ -268,9 +273,9 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > or revived by an insolvency, bankruptcy, administration, receivership,
 > liquidation, dissolution, or similar proceeding in respect of the Dedicator,
 > or by an officer's act, and such an officer is a transferee for the purposes
-> of Section 2.8. Insolvency is called out
-> separately because it is the most common way in which rights change hands
-> against the wishes of the person who gave them away.
+> of Section 2.8. (ACD-1.0 also gave the reason: insolvency "is the most common way in
+> which rights change hands against the wishes of the person who gave them away";
+> ACD-1.4 does not.)
 >
 > The protection is the machinery, not the classification. Where it is
 > effective, Section 3 is a completed surrender with nothing left to reject
@@ -321,7 +326,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 >
 > It restricts the Dedicator, not You. Section 5.2 is a covenant by the
 > Dedicator. In the texts fixed so far (1.0 to 1.3) it reads: I will not apply a
-> technological measure to the Work, and I will not invoke anti-circumvention law
+> technological measure that restricts access to or use of the Work, and I will not invoke anti-circumvention law
 > against You. The 1.4 draft keeps the second half and narrows the first: the
 > Dedicator may put a measure on its own server, but asserts no right in it — the
 > shape of GPL-3.0 §3, which forbids no DRM but waives the legal power to stop
@@ -342,8 +347,10 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 > No — and this is the mirror image of the previous question, so I state both.
 >
 > Section 5.2(b) says the *Dedicator* will not impose, by contract, terms of
-> service, click-through, registration or any other collateral means, an
-> obligation that the Dedication does not itself impose. It closes the route by
+> service, access condition, click-through, registration or any other collateral means, an
+> obligation in respect of the Work that the Dedication does not itself impose (ACD-1.4 excepts
+> trademark rights and rights in a name, and a payment You agreed to make for a copy or for a
+> service that is not permission to use the Work). It closes the route by
 > which a grantor gives rights away in the licence and takes them back at the
 > download page.
 >
@@ -388,9 +395,12 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 > jurisdiction that will not permit certain exclusions — for instance liability
 > for death or personal injury caused by negligence, or for fraud, which many
 > systems will not allow anyone to exclude. Rather than assert an exclusion that
-> is void and risk the clause falling entirely, Section 14.2 leaves those
-> categories in place and limits the rest to the maximum the law allows. It is
-> the same technique as Section 15.4, applied locally.
+> is void and risk the clause falling entirely, Section 14.1 leaves liability for
+> wilful misconduct, gross negligence, death or personal injury untouched where the law does
+> not permit it to be excluded, and Section 14.2, subject to Section 14.1, limits any other
+> liability the law will not let be excluded to the greatest extent that law permits. It is
+> the same technique as Section 15.2, applied locally. (ACD-1.0 had no carve-out: its §14.2
+> limited those categories too, and its severance clause was §15.4.)
 
 ### Q31. 日本法固有の論点（**Dedicator（適用者）の所在地**であるため必ず問われる）
 
@@ -415,8 +425,8 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 > vulnerable, not less.
 >
 > **Succession.** Moral rights are protected after death, and relatives may act.
-> Section 12.4 aims the covenant at exactly those people, "to the fullest extent
-> the law permits the Dedicator to bind them" — which is a statement of intent and
+> Section 12.4 aims the covenant and the consent at exactly those people, "to the fullest
+> extent the law permits" (ACD-1.0: "… permits the Dedicator to bind them") — which is a statement of intent and
 > a basis for notice and estoppel, not a claim that succession law is overridden.
 >
 > None of this has been confirmed by counsel, and Section 12 is where I would
@@ -428,8 +438,9 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 
 > **English:**
 >
-> ACD-1.0's text is immutable (Section 16.4), so a correction is necessarily a new
-> version under a new identifier, and 1.0 stays exactly as approved. That is a
+> ACD-1.0's text is fixed under its name and identifier (Section 16.4 restricts
+> distributing a modified text under them; a modified text may go out under a different
+> name), so a correction published as ACD is necessarily a new version under a new identifier, and 1.0 stays exactly as approved. That is a
 > deliberate cost: it means a defect found after approval cannot be quietly
 > patched, and anyone relying on the identifier keeps getting what they were
 > shown.
