@@ -437,6 +437,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 474 (474c): 分冊 SUBMISSION-MATERIALS-OBJECTIONS.md の §2 の見出しを変える —— 474c が読む §2 は元の冊の見出しだけ"
+            "（表の無い段落）になり、表の #N が 0 件。0 件を RED にする枝 (2026-11-29・7f の問い) が無ければ緑のまま通っていた形",
+    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS-OBJECTIONS.md",
+    "find": "## 2. 先に自分から名指すと良い反論（審査者が見つける前に）",
+    "replace": "## 2. 先に名指すと良い反論（審査者が見つける前に）",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 109: living doc の一覧に無い file の名を置く —— 改名した doc が走査から黙って外れる (2026-11-26)",
     "file": ROOT / ".github" / "scripts" / "checks_canon_config.py",
     "find": '        "Claude2Claude.md",\n',
