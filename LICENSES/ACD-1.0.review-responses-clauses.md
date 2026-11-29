@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-28
+last-updated: 2026-11-29
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -14,6 +14,20 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 条項レベルの指摘は「その条文を読めば答えが出る」ように見えて、実際には**なぜその形で書いたか**を答えないと納得されない。本書は条文ごとに「想定される指摘 → 答えの材料になる英文（AI が書いた・写して送らない） → なぜそう答えるか」を並べる。
 
 **本書は非規範。** ここに書いた回答が ACD-1.0 の意味を変えることはない。本文が唯一の権威である。
+
+> **版の注（2026-11-29・72）**: 本書は ACD-1.0 の投稿のために書いた。見出しが版を名乗らない答えの引用と条番号は **1.0 の本文の語**で（照らすと全部 1.0 に在る）、**提出対象の ACD-1.4 では語が変わった所がある**。審査者に 1.4 について答えるときは、下の対照で 1.4 の本文に当て直す（`ACD-1.4.txt`）。「ACD-1.4」を名乗る段は 1.4 の本文に当てて書いてある。
+>
+> | 1.0 の語（本書が引く） | ACD-1.4 の本文 |
+> | :-- | :-- |
+> | ACD-1.0 said §10.4 *"terminates for any reason … because it contains nothing that You could breach"* | §10.4 *"terminates under it, for any reason"*、*"in respect of the Work … because it attaches no condition to any permission in respect of the Work"* |
+> | ACD-1.0 said §8.2 *"its absence is deliberate"* | §8.2 *"the absence follows from the structure of this Dedication rather than from a policy preference expressed here"*、終了しないのは *"by the Dedicator under this Dedication"* |
+> | ACD-1.0 said §8.4 *"importing that proviso would restore the exposure this Section exists to remove"*、*"that would be infringed by Computational Use of the Work"* | §8.4 *"The proviso in Section 8.1 as to subject matter contained in the Work is deliberately absent from Section 8.4."*、届く請求は *"only where the feature that infringes it results, in whole or in part, from the content of the Work"* |
+> | ACD-1.0 said 可分性は §15.4 | 可分性は §15.2（§15.4 は英語が優先すること） |
+> | ACD-1.0 said §12.4 *"to the fullest extent the law permits the Dedicator to bind them"*（本書は §2.8 の語として引く所がある）・倒産を §2.8 が述べる | §2.8 と §12.4 *"to the fullest extent the law permits"*、倒産は §2.9（*"under its terms"*） |
+> | ACD-1.0 said §11.3 *"This Section states a limit …"* | §11.3 *"Section 11.3 states a limit of the Dedication's reach"* |
+> | ACD-1.0 said §9.2 *"adds nothing to Your existing freedom and takes nothing away"* | §9.2 *"adds nothing to Your existing freedom as to that right"*、*"Where a right that this Dedication reaches subsists … this Dedication applies to it"* |
+> | ACD-1.0 said §2.2 *"irrevocable"* | §2.2 *"This Dedication is made irrevocably."* |
+> | ACD-1.0 said §6.3 他の権利者の留保（本書は「否認できない」と書く所がある） | §6.3 撤回はできないが、*"the disclaimer of reliance is given in every case"* |
 
 ---
 
@@ -46,7 +60,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > of Section 3. Sections 5.1 and 8.6 are covenants not to assert. We have no record that any of
 > these survives an argument of want of consideration. Our own answer above says the Section 5
 > covenant is enforceable "on ordinary contract or estoppel grounds", and those are the grounds
-> this case removes. "Irrevocable" in Section 2.2 states the Dedicator's position; it does not
+> this case removes. "Made irrevocably" in Section 2.2 states the Dedicator's position; it does not
 > override the law. Whether any of these clauses holds in that case is open.
 
 **なぜこう答えるか**: §2.5 は依拠と禁反言に立つので、禁反言が働かない読みでは他の条に頼るしかない。その条もそれぞれ、効くかどうかが法域の問いである。上の §2.2 の答えは「契約か禁反言で守られる」と書いており、この問いはまさにその両方を外す。答えられないことを答えられないと書く（`against.md` #236 が Rosen 氏の異論を未回答として記録している。`QUESTIONS-FOR-COUNSEL.md` は問 1 の (i) で、禁反言が働かないとき何が受領者を守るかを法律家に尋ねる —— 2026-11-12 に portfolio-aa が足した）。portfolio-aa が審査者の問いを当てて残った 1 件である。同じ問いは 2003 年に list で問われ、答えが出ないまま終わっている。Rosen 氏は放棄の代わりに *"Grant an irrevocable license."* と勧め、翌日には *"I don't know why it would any different if one granted an "irrevocable" open source license, and then revoked it. Probably a new licensee with notice of the revocation can't obtain a license."* と書いた（`gap-measurements.md` §1.146 の 2026-11-12 の追記）。§4.1 が撤回できないと書いていても、対価が無いという議論に耐えるという記録は無い、という上の答えは、この記録と同じ向きである。2003 年の文も *"Probably"* と書いた見通しで、答えではない。もう 1 つの道も ACD には無い。2000 年と 2005 年に GPL について論じられたのは、受領者の義務（ソースを配ること、帰属を表示すること、免責を受け入れること）が対価になって契約が成り立ち、撤回を防ぐ、という道だった。ACD は受領者に何も課さないので、受領者が満たした条件を対価として挙げられない（`against.md` #324・`review-readings.md` §1.191）。条件を課さないことは設計の中心で変えないので、これはその費用として答えの中で述べる。
@@ -553,8 +567,8 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 
 > **English (ACD-1.4 and the 1.5 draft):**
 >
-> It is there for the patent licence. Section 8.4 deliberately reaches a claim only where the
-> feature that infringes it results from the content of the Work, and Section 15.1 tells a reader to prefer the
+> It is there for the patent licence. Section 8.4 reaches a claim only where the
+> feature that infringes it results, in whole or in part, from the content of the Work (a feature the Work teaches or embodies is taken so to result), and Section 15.1 tells a reader to prefer the
 > reading that grants more. Without a sentence that closes implication, a recipient could argue
 > that the copyright licence in Section 4 carries an implied licence under the Dedicator's other
 > patents, past the limit Section 8.4 draws. In ACD-1.4 this is the only sentence that does that:
@@ -565,7 +579,7 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 > "whether expressly, by implication, estoppel or otherwise".
 >
 > Against that: in ACD-1.4 the sentence says more than it needs to. "It reaches nothing else" is
-> true of grants but not of everything the text does, and we have recorded that as a defect
+> followed by a "save that" for the covenants in Section 5 only, so it is true of grants and of those covenants but not of everything the text does (the authorisation and the waiver as to technological measures in Section 5.2 are neither), and we have recorded that as a defect
 > (self-audit section 3zd, low severity). The 1.5 draft replaces it with the narrower sentence
 > quoted above, which closes implication and claims nothing about reach. Neither sentence can
 > exclude an implied licence or exhaustion that a law gives regardless of the text.
