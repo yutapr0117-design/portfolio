@@ -116,7 +116,8 @@ asks for no signature: an unsigned notice applies it (Section 16.2 of ACD-1.4; 1
 writing that identifies the Work can help where the law asks for one signature:
 
 - **United States.** A non-exclusive licence prevails over a later transfer of copyright ownership
-  only if it is evidenced by a signed writing (17 U.S.C. §205(e)), so a signed application is the
+  only if it is evidenced by a signed writing (17 U.S.C. §205(e); no copy of this section is kept in
+  `rounds/`, and the wording is not checked here), so a signed application is the
   route by which the §4.1 licence can prevail over a later transferee under that statute. A waiver
   of the rights in 17 U.S.C. §106A (the Visual Artists Rights Act) must be in a signed writing that
   specifically identifies the work and the uses to which the waiver applies (§106A(e)(1)); a general
