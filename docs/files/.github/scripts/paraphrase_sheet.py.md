@@ -1,0 +1,52 @@
+---
+file: .github/scripts/paraphrase_sheet.py
+audience: ai, human (新卒), 監査人, 第三者全般
+last-updated: 2026-11-29
+canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md (2026-11-29 の言い換えの照合) / .github/scripts/moved_clauses.py (条の切り出し)
+---
+
+# .github/scripts/paraphrase_sheet.py
+
+## What
+
+外向きの文書（提出の材料・REVIEWERS・逐条リファレンス・FAQ・review-responses・objection-map・QUESTIONS-FOR-COUNSEL・ADOPTING・register）から、ACD の条（§X / §X.Y / Section X.Y）を名指す文を全部抜き、各文の横にその条の本文（項・後の文を含む全文）を並べた読み合わせの表を file ごとに出す手回しの道具。**判定はしない** —— 読むのは人か、文脈の無い読み手。
+
+## Why
+
+引用（*"…"*）は Check 470b / 470c / 472b が本文と照らすが、引用の外の言い換え（「§8.2 makes both unconditional」「§5.3 lets You … rely on them」）は誰も照らさない。2026-11-29 に 72（本文）が QUESTIONS-FOR-COUNSEL の言い換えを 1.4 の本文に当てて 15 か所を直した（PR 4413: 消えた草案の文・但し書きの落ち・強め）。そのときは文書を丸ごと読み手に渡していて、読み残しが見えなかった。言い換えを RED にする検査は精度が出ない（「だけ / 禁じ」の全数で 61 文中 35 件・本物 0）ので、漏れなく当てるための表を出す。表があれば「全文に当てた」と言え、提出対象を替える日に全部を新しい版で当て直すのにも使える。
+
+## How (usage)
+
+```bash
+python3 .github/scripts/paraphrase_sheet.py                      # 外向きの文書の全部の件数（既定は提出対象の版）
+python3 .github/scripts/paraphrase_sheet.py --out <dir> LICENSES/QUESTIONS-FOR-COUNSEL.md
+python3 .github/scripts/paraphrase_sheet.py --version 1.5 --out <dir>   # 1.5 の番号へ直した文書に、草案の区切り線より下を当てる
+```
+
+`--out` を付けると `<dir>/<file>.sheet.md` に「行 | 文 | 条の本文」の表を書き、冒頭に文の数と、当てる版と違う版を名乗る文の数を書く。
+
+## Constraints
+
+- 外す参照: md の file 名の直後の節番号（ドシエの §1.23）・他のライセンスと法令の条・文書の中の節（§1 above）・本文に無い番号。番号の直後に数字が続くもの（§1.134 の 1.13）も外す。
+- 当てる版と違う版（ACD-1.0・1.0 to 1.3・T○○・1.5 draft）を名乗る文には印を付ける。その文は名乗る版の本文で読む。
+- `--version` は文書の条番号をその版の番号として読む。1.5 は条を付け替えたので、1.4 の番号のままの文書に `--version 1.5` を当てると別の条が並ぶ。
+
+## Change impact
+
+読むだけの道具なので、変えても本文・文書・CI は動かない。条の切り出し（`moved_clauses.clauses`）の形が変わると、条が読めず止まる。
+
+## Audience-specific notes
+
+- **新卒**: 「この文は、その条が言っていることを言っているか」を 1 行ずつ確かめるための表。
+- **監査人**: 外向きの文書の言い換えを全部当てたかを、表の行の数で再現できる。
+- **エンジニア**: CI では回さない。外す参照の型を足したら、件数の前後を比べる。
+
+## Touch points
+
+`LICENSES/ACD-<版>.txt`（無ければ `-DRAFT.txt`）と外向きの文書を読むだけで、書き換えない。外向きの文書の一覧は Check 470b の `_OUTWARD470B` に ADOPTING と register を足したもの。
+
+## Related
+
+- `.github/scripts/moved_clauses.py`（条の切り出し）
+- `.github/scripts/verify_dossier_quotations.py`（引用の逐語の照合）
+- `.github/scripts/renumber_refs.py`（1.4 の番号を 1.5 の番号へ）
