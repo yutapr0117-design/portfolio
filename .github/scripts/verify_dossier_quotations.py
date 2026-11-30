@@ -462,11 +462,12 @@ def needed_years(missing, root="."):
     return need
 
 
-def fetch(months, limit=200):
-    """**上限は「取りに行かなかった月」を作る。** 既定が 30 だった間、導出された月の裾は
-    静かに落ち、その月から引いた引用は「未確認」として残った ——
-    **未取得と誤引用が同じ欄に出る。** 月の総数は導出結果で頭打ちになるので、
-    実質的に全件を取りに行く値にしてある。"""
+def fetch(months, limit=None):
+    """未確認の引用から導出した候補を、既定では月数で打ち切らずに走査する。
+
+    上位 200 月を cache 判定より前に切ると、それらが取得済みでも 201 月目以降へ進めない。
+    候補数は導出結果で有限になる。呼び出し側が明示した limit だけを適用する。
+    未取得と誤引用を混ぜないための走査であり、取得の成功や原文一致を保証するものではない。"""
     os.makedirs(CACHE, exist_ok=True)
     got = 0
     for (y, m), _ in months.most_common(limit):
@@ -824,6 +825,64 @@ def long_quotes_selftest():
     return 1 if bad else 0
 
 
+def fetch_scope_selftest():
+    """一時資料の実 main と模擬 HTTP で、200 月を越えた候補も再照合へ届くか確かめる。"""
+    import contextlib
+    import io
+    from pathlib import Path
+    import tempfile
+    from unittest.mock import patch
+    quote = "This quotation requires the complete source before review."
+    bad = []
+    years = " ".join(str(y) for y in range(2010, 2027))
+    cases = (("cached prefix", years, 200, 8, 0),
+             ("empty cache", years, 0, 408, 0),
+             ("all cached without quotation", years, 204, 0, 1),
+             ("one year", "2019", 0, 24, 0),
+             ("no date", "undated", 0, 0, 1))
+    for label, dates, cached, requests, unresolved in cases:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "LICENSES").mkdir()
+            cache = root / "cache"
+            cache.mkdir()
+            (root / "LICENSES/source.md").write_text(f'## Sources {dates}\n\nPerens 氏 *"{quote}"*\n', encoding="utf-8")
+            months = needed_years({quote: ["source.md:3"]}, td)
+            order = [month for month, _ in months.most_common()]
+            for y, m in order[:cached]:
+                for lst in ("license-review", "license-discuss"):
+                    (cache / f"{lst}-{y}-{m}.txt").write_text("Previously cached unrelated source.\n", encoding="utf-8")
+            target = f"{order[-1][0]}-{order[-1][1]}.txt" if order else None
+            calls = []
+            def response(req, **kwargs):
+                calls.append(req.full_url)
+                text = quote if target and req.full_url.endswith(target) else "Unrelated source."
+                return io.BytesIO((text + "\n").encode())
+            output = io.StringIO()
+            with patch.object(sys.modules[__name__], "CACHE", str(cache)), \
+                    patch.object(urllib.request, "urlopen", side_effect=response), \
+                    patch.dict(os.environ, {"DOSSIER_EXTRA_SOURCES": ""}), \
+                    patch.object(sys, "argv", [__file__, "--root", td, "--fetch"]), \
+                    contextlib.redirect_stdout(output):
+                code = main()
+            if code or len(calls) != requests or f"出典に当たれていない引用: {unresolved}\n" not in output.getvalue():
+                bad.append(f"{label}: rc={code}, requests={len(calls)}")
+    for label, count, options, expected in (("exactly 200", 200, {}, 400),
+                                            ("explicit cap", 204, {"limit": 2}, 4),
+                                            ("explicit zero", 204, {"limit": 0}, 0)):
+        with tempfile.TemporaryDirectory() as td:
+            months = collections.Counter((str(2010 + i // 12), MONTHS[i % 12]) for i in range(count))
+            with patch.object(sys.modules[__name__], "CACHE", td), \
+                    patch.object(urllib.request, "urlopen", side_effect=lambda *a, **k: io.BytesIO(b"Source.\n")) as http:
+                got = fetch(months, **options)
+            if got != expected or http.call_count != expected:
+                bad.append(f"{label}: got={got}, requests={http.call_count}")
+    print(f"fetch-scope self-test: {8 - len(bad)} passed / 8")
+    for problem in bad:
+        print(problem, file=sys.stderr)
+    return 1 if bad else 0
+
+
 def main():
     if sys.argv[1:] == ["--self-test-sources"]:
         import pathlib
@@ -856,6 +915,7 @@ def main():
     ap.add_argument("--root", default=".")
     ap.add_argument("--self-test-source-dates", action="store_true")
     ap.add_argument("--self-test-long-quotes", action="store_true")
+    ap.add_argument("--self-test-fetch-scope", action="store_true")
     ap.add_argument("--record-entry", action="store_true", help="入口の引用を全 corpus に当てて manifest を更新する")
     ap.add_argument("--all-italics", action="store_true", help="人名の近傍に限らず、斜体の引用をすべて当てる")
     ap.add_argument("--summaries", action="store_true", help="「要約」と書いた語句が原文に逐語で在るかを当てる")
@@ -866,6 +926,8 @@ def main():
         return source_dates_selftest()
     if args.self_test_long_quotes:
         return long_quotes_selftest()
+    if args.self_test_fetch_scope:
+        return fetch_scope_selftest()
     if args.drafts:
         return drafts(args.root)
     if args.attribution:

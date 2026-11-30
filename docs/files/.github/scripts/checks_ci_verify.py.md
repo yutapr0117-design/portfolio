@@ -31,6 +31,7 @@ Check 489 は `find_quote_retractions.py --self-test-subject` で、既知の返
 - Check 489 は不足アーカイブの年の導出を 7 条件で検査する。--fetch の実呼出経路を一時資料とモック応答で照らし、実アーカイブの取得は行わない。
 - Check 489 は逐語引用の 400 字境界と長文の抽出を一時資料の 9 条件で照らす。外部取得をせず実mainの照合経路も確認する。
 - Check 489 は `build_private_phrase_hashes.py --self-test-sources` で、別々の公開原文を継いだ8語を除外せず、登録したhashがCheck 492の読取りへ届くことを対照する。
+- Check 489 は逐語引用の取得候補が 200 月を越える場合と cache・明示上限の境界を 8 対照で照らす。実 main から模擬 HTTP・再照合まで通し、実アーカイブへ接続しない。
 
 ## Constraints
 
