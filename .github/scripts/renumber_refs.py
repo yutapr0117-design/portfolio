@@ -9,7 +9,7 @@
   many      —— 行き先が 2 つ以上（どの条の話かは文を読んで決める）
   gone      —— 行き先が無い（— の行）。文そのものを見直す
   versioned —— 同じ文の手前で版を名乗っている（「1.0 の §15.5」「ACD-1.4 §8.4」）。その版の番号なので動かさない
-  quoted    —— *"…"* の引用・`…` の中。本文の語なので動かさない（引用そのものが新しい本文に在るかは 470b / 470c が照らす）
+  quoted    —— *"…"* の引用・`…`・行頭の fenced block の中。本文の語なので動かさない（引用そのものが新しい本文に在るかは 470b / 470c が照らす）
 **判断しないもの**: 条の中身が変わった文（"§8.2 は報復条項が無いことを述べる" の言い換え）。番号だけが正しく文が偽、は人が読む。
 
 使い方 (CI では回さない):
@@ -121,10 +121,83 @@ def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tupl
     return ("one", uniq) if len(uniq) == 1 else ("many", uniq)
 
 
+def fenced_line_flags(lines: list[str]):
+    """行頭0〜3空白の fenced block を保護する。閉じなければ文書末尾まで。"""
+    fence = None
+    for line in lines:
+        protected = fence is not None
+        mark = re.match(r"^ {0,3}(~{3,}|`{3,})(.*)$", line)
+        if mark:
+            token, rest = mark.groups()
+            if fence:
+                if token[0] == fence[0] and len(token) >= fence[1] and not rest.strip(" \t"):
+                    fence = None
+            elif token[0] != "`" or "`" not in rest:
+                fence = (token[0], len(token))
+                protected = True
+        yield protected
+
+
+def fences_selftest() -> int:
+    """一時文書を実 run へ渡す。引用の保持と、その前後の通常参照の変換を同時に確認する。"""
+    import contextlib
+    import io
+    import tempfile
+    bt = chr(96)
+    f3 = bt * 3
+    f4 = bt * 4
+    f5 = bt * 5
+    inside = 'Section 8.4 is quoted here.\n'
+    prose = 'Section 1.3 defines You.\n'
+    mapped = 'Section 1.2 defines You.\n'
+    cases = [
+        ('backticks', prose + f3 + 'text\n' + inside + f3 + '\n' + prose,
+         mapped + f3 + 'text\n' + inside + f3 + '\n' + mapped),
+        ('tildes', prose + '~~~\n' + inside + '~~~\n' + prose,
+         mapped + '~~~\n' + inside + '~~~\n' + mapped),
+        ('indented fences', prose + '   ' + f3 + 'text\n' + inside + ' ' + f3 + '\n' + prose,
+         mapped + '   ' + f3 + 'text\n' + inside + ' ' + f3 + '\n' + mapped),
+        ('short internal fence', f4 + '\n' + inside + f3 + '\n' + inside + f4 + '\n' + prose,
+         f4 + '\n' + inside + f3 + '\n' + inside + f4 + '\n' + mapped),
+        ('longer closing fence', f3 + '\n' + inside + f5 + '\n' + prose,
+         f3 + '\n' + inside + f5 + '\n' + mapped),
+        ('non-breaking space is not a closer', f3 + '\n' + inside + f3 + '\u00a0\n' + inside + f3 + '\n' + prose,
+         f3 + '\n' + inside + f3 + '\u00a0\n' + inside + f3 + '\n' + mapped),
+        ('space and tab closer', f3 + '\n' + inside + f3 + ' \t\n' + prose,
+         f3 + '\n' + inside + f3 + ' \t\n' + mapped),
+        ('different marker', f3 + '\n' + inside + '~~~\n' + inside + f3 + '\n' + prose,
+         f3 + '\n' + inside + '~~~\n' + inside + f3 + '\n' + mapped),
+        ('text is not a closer', f3 + '\n' + inside + f3 + ' not closing\n' + inside + f3 + '\n' + prose,
+         f3 + '\n' + inside + f3 + ' not closing\n' + inside + f3 + '\n' + mapped),
+        ('unclosed', prose + f3 + '\n' + inside, mapped + f3 + '\n' + inside),
+        ('ordinary prose', prose, mapped),
+        ('inline code preserved', bt + 'Section 8.4' + bt + '\n' + prose,
+         bt + 'Section 8.4' + bt + '\n' + mapped),
+        ('invalid backtick info', f3 + 'invalid' + bt + '\n' + prose,
+         f3 + 'invalid' + bt + '\n' + mapped),
+        ('tilde info with backtick', '~~~' + bt + '\n' + inside + '~~~\n' + prose,
+         '~~~' + bt + '\n' + inside + '~~~\n' + mapped),
+    ]
+    bad = []
+    with tempfile.TemporaryDirectory() as td:
+        path = Path(td) / "literal.md"
+        for name, before, expected in cases:
+            path.write_text(before, encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                run(path, {"1.3": ["1.2"], "8.4": ["2.3(b)"]}, True)
+            if path.read_text(encoding="utf-8") != expected:
+                bad.append(name)
+    print(f"fenced-block self-test: {len(cases) - len(bad)} passed / {len(cases)}")
+    for error in bad:
+        print(error, file=sys.stderr)
+    return int(bool(bad))
+
+
 def run(path: Path, cmap: dict[str, list[str]], apply: bool) -> Counter:
     n, out = Counter(), []
-    for i, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
-        skip, edits = spans_to_skip(line), []
+    lines = path.read_text(encoding="utf-8").split("\n")
+    for i, (line, fenced) in enumerate(zip(lines, fenced_line_flags(lines)), 1):
+        skip, edits = ([(0, len(line))] if fenced else spans_to_skip(line)), []
         for m in REF.finditer(line):
             kind, to = classify(line, m, cmap, skip)
             n[kind] += 1
@@ -144,6 +217,8 @@ def run(path: Path, cmap: dict[str, list[str]], apply: bool) -> Counter:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test-fences"]:
+        return fences_selftest()
     args = [a for a in argv if not a.startswith("--")]
     if "-h" in argv or "--help" in argv or len(args) < 3:
         print(__doc__)
