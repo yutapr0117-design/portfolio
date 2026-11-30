@@ -42,3 +42,7 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 - `docs/architecture/check-repository-consistency-map.md`（本体）
 - `docs/architecture/total-check-runbook.md` §9（Check 総数の正値）
+
+## 2026-11-30 — Check 453 の表の境界
+
+凍結対象と入口の件数は、一意で完了した FREEZE-DATA 表から導く。表外の hash を証拠へ補充せず、重複・未完了の表と不正行を拒否する。合成13条件は、次版3成果物の追記と表外の無関係な hash を含む正常形も対照する。
