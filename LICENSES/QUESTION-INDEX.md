@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence applied here and prepared for submission) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
@@ -68,7 +68,7 @@ If your question is not here, that is our omission and worth saying on the list.
 | §8.4's patent grant looks very broad | It is, and that is a cost to adopters with patents. `against.md` #16 |
 | §16.3 invites applying the notice to anyone's work | **Not in ACD-1.4.** §16.3 lets anyone apply it *"to any material in which they hold or may hold rights of their own"*, and §2.7 bounds the effect: a notice on a compilation can reach the compiler's own rights and leave an independently owned item untouched. The objection was to ACD-1.0's wording: `against.md` #20; errata E2 |
 | Isn't it premature to licence AI-generated material when its legal status is unsettled? | `review-responses-boilerplate.md` §15/§16 — the strongest objection to §9, and largely right **against instruments that assume a right exists**. §9 is built the other way round |
-| Do you meet the practical submission requirements (existing users, SPDX id, endorsements)? | **Three of them, no.** `review-responses-meta.md` Q32b — stated as not met rather than argued around |
+| Do you have the adoption, SPDX and endorsement evidence requested of comparable submissions? | **The three items discussed in [Q32b](ACD-1.0.review-responses-meta.md) are not all supplied.** That answer records requests made in other submissions and the weaknesses of this one. It does not turn each request into a universal prerequisite: the current [review process](https://opensource.org/licenses/review-process) and the required-information table in [the submission materials](ACD-1.0.submission.md) identify what must be stated, including truthful absence where applicable. The missing evidence remains disclosed and available for reviewers to weigh. |
 | Is the name misleading? | `review-responses-meta.md` Q14 and Q32c — no existing licence's name or identifier is used, and §16.4 applies the same rule to this one |
 | Why is it 16 sections and 80 clauses? | `review-responses-meta.md` Q17 — an accepted cost, argued against the opposite failure (Q17 counts ACD-1.0's 82). `ACD-1.4.clause-reference.md` gives the reason for each provision: for example, §6.2 says no signal is to be read as the Dedicator's Reservation, and §6.3 who can withdraw a Reservation already made — a reviewer testing redundancy can ask whether merging them would erase the difference |
 | If a typo is found after approval, will you fix the text? | `review-responses-meta.md` Q38 — not in a frozen version; errata and the next version. Stricter than OSI's past practice after approval (`review-readings-7.md` §1.492), which has no written policy |
