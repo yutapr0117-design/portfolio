@@ -335,12 +335,23 @@ means."* Does it hold the line between a feature added to the Work and a feature
 output, including where the Work is itself a model?
 (h2) *(added 2026-11-24, from a counterexample by portfolio-5e)* §8.4 says the limit is *"a question of causation and not of quantity"*. Where causation is tested by asking whether the result would have occurred without the cause, a Dedicator could argue that a feature of a model, produced both by the Work and, sufficiently, by other training data, would have arisen without the Work and so does not *"result … from the content of the Work"*. That would bring back, case by case, the question *"would this have happened without the Work?"* that ACD-1.1 to 1.3 asked in words. We read *"in whole or in part"* as making a partial contribution enough, and the words *"a feature that the Work teaches or embodies is taken so to result"* as shutting the question out for a feature the Work teaches or embodies; what remains is a feature the Work neither teaches nor embodies but contributed to, where other data would also have produced it. Is that how a court applying a but-for test would read the clause, and does any jurisdiction treat a contribution "in part" differently?
 (i) §8.1 reaches claims *"owned or controlled by the Dedicator"*, and §8.5 defines *controlled* as the
-Dedicator having, at the time in question, the right to grant these licences under the claim without breaching an obligation to, or incurring a payment to, another person. A claim held by the Dedicator's affiliate is not reached. Apache-2.0
-reaches it, because its *"Legal Entity"* includes entities under common control; UPL-1.0, BlueOak-1.0.0
-and BSD-2-Clause-Patent do not. We left ACD on the narrower side, because a Dedication cannot bind a
-company that has not applied it (§2.7), and a claim transferred to an affiliate after application is
-bound by §2.8, to the fullest extent the law permits. Is the remaining gap (a claim the affiliate already holds) a defect a reviewer would
-press, and if so, is a covenant by the Dedicator not to cause an affiliate to assert it effective?
+Dedicator having, at the time in question, the right to grant these licences under the claim without
+breaching an obligation to, or incurring a payment to, another person. An affiliate-owned claim can
+therefore be reached if the Dedicator controls it in that sense, within the scope of §8.1 or §8.4;
+common corporate control alone does not establish that licensing authority. ACD does not aggregate
+a corporate group into the Dedicator merely because its members are affiliated (§1.4, §2.7).
+[Apache-2.0 §§1 and 3](https://www.apache.org/licenses/LICENSE-2.0) do use a *Legal Entity*
+definition that includes entities under common control, but the patent grant still covers only claims
+licensable by the Contributor and necessarily infringed by its Contributions alone or combined with the
+Work to which they were submitted. It does not automatically license every affiliate-held patent.
+[UPL-1.0](https://oss.oracle.com/licenses/upl/),
+[BlueOak-1.0.0](https://blueoakcouncil.org/license/1.0.0) and
+[BSD-2-Clause-Patent](https://opensource.org/license/bsd-2-clause-patent) do not use that group
+aggregation definition; their own patent-grant limits still matter (official texts checked 2026-11-30).
+A claim transferred to an affiliate after application is addressed by §2.8, to the fullest extent the law
+permits. The remaining gap is a claim already held by an affiliate that has not itself applied ACD,
+and that the Dedicator neither owns nor controls under §8.5. Is that gap a defect a reviewer would
+press, and if so, is a covenant by the Dedicator not to cause the affiliate to assert it effective?
 
 *The paragraph on a Japanese decision on the gap §8.6 fills for this question (added 2026-11-16 or later) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 2: the law side" (moved unchanged on 2026-11-30).*
 
