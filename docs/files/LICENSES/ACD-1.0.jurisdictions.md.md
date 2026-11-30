@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -34,6 +34,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 - 本書を根拠に `ACD-1.0.txt` を編集してはならない（Check 453）。
 
 ## Change impact
+
+- ドイツ UrhG 31a の撤回権は、通知の発送起算・報酬合意・死亡・複合著作物での信義則の制限をまとめて読む。公衆向け無償許諾に及ぶかという問いは残す。
 
 - 指摘を受けたら `ACD-1.0.discussion-log.md` へ記録し、必要なら本書の該当節を更新する。
 - **§12（人格権）と §2.9（non-executory）は、指摘を最も得たい面**として明示してある。ここに助言が得られたら真っ先に反映する。
