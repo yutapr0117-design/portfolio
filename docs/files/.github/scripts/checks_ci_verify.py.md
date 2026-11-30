@@ -92,6 +92,7 @@ Check 489c は `measure_patent_reach.py` の両モードを16対照で回す。�
 - Check 489 は署名と本文の `--` の違いを一時 mbox 6 条件で照らす。実表示と prose 測定が審査上の条件を署名として落とす退行を止める。
 - Check 489 は `measure_clause_overlap.py --self-test-reliance-wrap` も実行し、通常段落・blockquote の折り返しと、構造境界を越えない34対照を確認する。
 - Check 489 は `suggest_reflection.py --self-test` も実行し、終了 0 と 17/17 の出力で、候補の見出し範囲と出典の対応を一時 LICENSES に対照する。反映済みかどうかを判定する Check 501 の範囲は広げない。
+- Check 489 は `suggest_reflection.py --self-test` も実行し、終了 0 と 24/24 の出力で、候補の見出し範囲と出典の対応を一時 LICENSES に対照する。fenced code の見出し・引用は候補と出典から除き、通常の raw な当たりに残ることも照らす。本文中の他 B への言及で祖先の B が置き換わらず、祖先が無い行の 4 個目の明示 B も残ることを対照する。反映内容の意味の判定は追加しない。
 
 ## Constraints
 
