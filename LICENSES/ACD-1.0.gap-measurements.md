@@ -759,7 +759,7 @@ David A. Wheeler 氏が「Public Domain」を OSI のライセンスの一覧に
 | *"there is /one /party that needs the service the most. This is the private developer"*、*"The patent issue in CC0 is one such trap."* | 同 2012-02-21 | 特許の除外を、個人の開発者への罠と見る。§8.3 はその逆を明示する |
 | *"we just want to respond properly"* | Christopher Allan Webber 氏（Creative Commons）2012-02-21 | CC は説明を用意すると述べた。CC0 はいまも 1.0 で、clause 4(a) は残っている |
 
-**逆側（#310）。** Russ Nelson 氏は同じ日に *"Anybody who wants to set a booby trap will take steps to make sure that a separate legal entity owns the patent rights"* と述べた。1.4 の §8.5 は「支配する」を Dedicator 自身が許諾できる権利に限っており（E39）、関連会社が持つ特許には届かない。Apache-2.0 は許諾する者を Legal Entity、*"the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity"* で数えるので、ここは ACD の方が狭い。UPL-1.0、BlueOak-1.0.0、BSD-2-Clause-Patent も関連会社には届かないので、ACD はこの 3 本と同じ側に立つ。1.4 は変えないと決めた（PR 2647・問 2 (i)）。
+**逆側（#310）。** Russ Nelson 氏は同じ日に *"Anybody who wants to set a booby trap will take steps to make sure that a separate legal entity owns the patent rights"* と述べた。**2026-11-30 訂正**: §8.5 は、関連会社が持つ請求項であっても Dedicator 自身が定義どおり許諾できるなら支配する請求項として含める。関連会社というだけで除く条ではない。Apache-2.0 の Legal Entity は企業群を含むが、§3 は Contributor が許諾できる請求項と寄与の関係を限定する。UPL-1.0、BlueOak-1.0.0、BSD-2-Clause-Patent も許諾権限と各許諾の対象を確認する必要があり、関連会社の特許をすべて除くとは言えない（公式本文は `QUESTIONS-FOR-COUNSEL.md` 問 2(i)）。1.4 を変えないとした記録（PR 2647）は残るが、未解決の問いは「関連会社が保有し、Dedicator は支配しない請求項」である。
 
 **この節が establish しないこと。** 個人の発言で、OSI の決定ではない。CC がその後どう説明したかは、このスレッドの 30 通の中には無い。
 

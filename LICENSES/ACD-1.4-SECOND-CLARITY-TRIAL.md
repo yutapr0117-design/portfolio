@@ -360,13 +360,13 @@ workflow は 1 件ずつ 1 文足す案（計 +56 語）を出したが、§16.2
 
 ### 14.12 関連会社が持つ特許（変えない・#310）
 
-**問い（bb・`against.md` #310）**: 2012-02 の CC0 の審査中、Russ Nelson 氏は *"Anybody who wants to set a booby trap will take steps to make sure that a separate legal entity owns the patent rights"* と述べた。1.4 の §8.5 は *controlled* を Dedicator 自身が許諾できる権利に限るので（T25 で *if, and only if* にした）、関連会社が持つ請求項には §8 が届かない。
+**問い（bb・`against.md` #310）**: 2012-02 の CC0 の審査中、Russ Nelson 氏は *"Anybody who wants to set a booby trap will take steps to make sure that a separate legal entity owns the patent rights"* と述べた。**2026-11-30 訂正**: 当初の記録は「関連会社が持つ請求項には届かない」としていたが、§8.5 は Dedicator 自身が定義どおり許諾できる請求項を *controlled* として含める。関連会社の所有だけで除かず、会社を支配することだけでも許諾権限は証明されない。
 
-**比べたもの（手元の本文で確かめた）**: Apache-2.0 は *Legal Entity* を *"the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity"* と定め、許諾者をこの単位で数えるので、関連会社の請求項に届く。UPL-1.0 は *"owned or freely licensable by each licensor"*、BlueOak-1.0.0 は *"patent claims they can license or become able to license"*、BSD-2-Clause-Patent は *"licensable by such copyright holder or contributor"* で、どれも関連会社には届かない。
+**比較の訂正**: Apache-2.0 は Legal Entity に企業群を含む一方、§3 は Contributor が許諾でき、寄与単独又は提出先の Work との組合せで必然的に侵害される請求項に限る。UPL-1.0、BlueOak-1.0.0、BSD-2-Clause-Patent も、各許諾者が許諾できる権利と各本文の対象の限定を調べる必要がある。「関連会社には届かない」と一律にまとめることはできない。公式本文は `QUESTIONS-FOR-COUNSEL.md` 問い 2(i) を参照。
 
-**判断: 変えない。** 理由は 3 つ。(1) 適用していない会社を Dedicator の行為で縛ることになり、§2.7 *"This Dedication reaches only rights the Dedicator holds"* と食い違う。Apache-2.0 は許諾者の定義そのものを企業群に広げることでこれを避けているが、ACD の Dedicator は適用した者ごとに数える（§1.4）。(2) 適用の後に関連会社へ移した請求項は、§2.8 の譲受人の拘束に入る。Dedicator が自分の請求項を持ったまま関連会社に主張させる形は、§8.6 の *"not to authorise or assist any other person to assert"* が塞ぐ（bb の補足）。§8.6 の対象は *"the patent claims that Sections 8.1 and 8.4 reach"*、つまり Dedicator の請求項なので、関連会社が自分で持つ請求項には届かない。罠として残るのは、適用の時点で関連会社が既に持っている請求項である。(3) UPL-1.0、BlueOak-1.0.0、BSD-2-Clause-Patent と同じ側に立つ。
+**当時の判断: 変えない。** 2026-11-08 の PR 2647 が本文を変えなかった事実は変わらない。ただし、その理由を「適用していない法人の権利は必ず範囲外」とは説明しない。他人が所有する請求項でも、Dedicator が §8.5 の権限を持てば、その権限の範囲で許諾できる。適用後の移転には §2.8 が法の許す限り働き、§8.6 は §§8.1・8.4 が届く請求項について主張を許可・援助しない約束を置く。これは所有する請求項だけの約束ではない。
 
-**逆側**: 審査者が Apache-2.0 と比べると、この 1 点で ACD は狭い。§8 を Apache-2.0 より広いと書く面では、この点を併記する。Dedicator が関連会社に主張させない約束を足す案（§8.6 の *authorise or assist* を関連会社へ広げる）は、効くかどうかが法の問いなので、法律家への問 2 の (i) に置いた。
+**残る問い**: 適用時点で関連会社が持ち、Dedicator は支配しない請求項である。関連会社に主張させない約束を足す案が効くかは、法律家への問い 2(i) に残す。Apache-2.0 と比べる面では、会社の範囲だけで全体の広狭を決めず、主体・許諾権限・請求項の要件を併記する。
 
 ### 14.13 T30〜T33: 機械学習の実務の 5 つの立場で読んだ（+78 語）
 
