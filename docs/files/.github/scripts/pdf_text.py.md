@@ -10,6 +10,7 @@ canonical-ref: .github/scripts/add_law_snapshot.py (--pdf-tool が名指す道�
 ## What
 
 判決・法令の PDF から字を取り出す、標準ライブラリ（zlib と re）だけの小さな取り出し器。FlateDecode の stream を開き、ToUnicode の CMap（bfchar / bfrange）から字の表を作って、Tj / TJ の文字列を読む —— 欧文の `(…)` は cp1252、和文の `<…>` は CMap の定義幅で読む。
+判決・法令の PDF から字を取り出す、標準ライブラリだけの小さな取り出し器。無 filter または ASCII85 / Flate を指定順に解いた stream を開き、ToUnicode の CMap（bfchar / bfrange）から字の表を作って、Tj / TJ の文字列を読む —— 欧文の `(…)` は cp1252、和文の `<…>` は字の表で 2 byte ずつ。
 
 ## Why
 
@@ -43,6 +44,7 @@ CMap の符号幅を定義から読み、2 byte のコードの値がすべて `
 実際の PDF の取り出しは手で回す。写しの本文は取り出した字そのままなので、取り出しを変えると次に置く写しの字が変わる（置いた写しは変わらない）。
 `python3 -m doctest .github/scripts/pdf_text.py` に加え、Flate / ASCII85 のPDFで入れ子、escape、TJ配列、コメント、フォント切替、CMap幅、`--hex-only` の対照を確認する。
 `python3 .github/scripts/pdf_text.py --self-test` は標準ライブラリだけで一時 PDF を組み、正常な map、同一値の重なり、bfchar / bfrange の異値衝突、低い値の2 byteコード、奇数桁、両CLIモードの本文なし・非ゼロ終了を確認する。既存の tokenizer / escape / 幅の doctest も同時に回す。既存 Check 489 がこの対照を呼ぶ。実際の法源や保存済みの写しは読み書きせず、外部 PDF ライブラリは CI に追加しない。
+手で回す抽出の道具。Check 489 は `--stream-self-test` の合成対照を回す。無 filter・ASCII85・Flate と指定順の組合せ、長い辞書、直接・間接 Length と本文中の endstream を確かめる。filter と境界の根拠は [PDF 32000-1:2008](https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf) §7.3.8.2 / §7.4。未対応の filter・DecodeParms・不正な長さは推測して復号しない。この対照は PDF 全体の完全性を証明せず、元の PDF との照合は残る。取り出しを変えると次に置く写しの字が変わる（置いた写しは変わらない）。
 
 ## Audience-specific notes
 

@@ -5,7 +5,7 @@
 scratchpad で書いた取り出し器を使っていた。scratchpad は再起動で消え、写しのヘッダの `--pdf-tool` が名指す道具が後で辿れなくなるので、
 1 本にまとめてここに置く。外の依存は無い (zlib と re だけ・C1 は配信するサイトの話で、この道具はサイトに載らない)。
 
-**読むもの**: FlateDecode の stream を開き、(1) ToUnicode の CMap (beginbfchar / beginbfrange) から字の表を作り、(2) Tj / TJ の
+**読むもの**: 無filterまたは対応する filter を指定順に解いた stream を開き、(1) ToUnicode の CMap (beginbfchar / beginbfrange) から字の表を作り、(2) Tj / TJ の
 文字列を読む —— 欧文の `(…)` は括弧の入れ子と escape を読んで cp1252 で、和文の `<…>` は CMap の定義幅で解く。
 Td / TD / T* / ET は改行、TJ の中の -200 より大きく詰める数は空白として扱う (7f の版の判定)。
 
@@ -46,39 +46,116 @@ class CMapConflict(ValueError):
 
 
 def _decode_stream(dict_part: bytes, body: bytes) -> bytes | None:
-    """stream の中身を filter の順に解く。ASCII85 の前段 (`/Filter [ /ASCII85Decode /FlateDecode ]`) も読む (2026-11-30・72 の依頼:
-    legislation.gov.uk の EU 指令 2001/84 の PDF 1.2 は本文の流れの一部がこの 2 段で、Flate だけでは開けなかった)。"""
-    if b"ASCII85Decode" in dict_part:
-        raw = re.sub(rb"\s", b"", body)
-        if raw.startswith(b"<~"):
-            raw = raw[2:]
-        end = raw.find(b"~>")
-        try:
-            body = base64.a85decode(b"<~" + (raw[:end] if end >= 0 else raw) + b"~>", adobe=True)
-        except ValueError:
-            return None
-        if b"FlateDecode" not in dict_part:
-            return body
-    try:
-        return zlib.decompressobj().decompress(body)
-    except zlib.error:
+    """Filter が無ければ生の stream、在れば指定の順で解く (PDF 32000-1 §7.3.8.2)。
+
+    対応する filter は ASCII85Decode と FlateDecode。未対応の filter / DecodeParms は
+    推測して解かない。画像などもあるので None は「この stream を取り出せない」を表す。
+    """
+    declared = re.search(rb"/Filter\s*(\[[^\]]*\]|/[A-Za-z0-9]+)", dict_part)
+    if re.search(rb"/(?:F|FFilter|FDecodeParms)\b", dict_part):
         return None
+    # null は既定値を指定する。予測器等のパラメータ付き filter は実装しない。
+    params = re.search(rb"/DecodeParms\b", dict_part)
+    if params and not re.match(rb"\s+null(?=[\s/>])", dict_part[params.end():]):
+        return None
+    if declared is None:
+        return None if re.search(rb"/Filter\b", dict_part) else body
+    filters = re.findall(rb"/([A-Za-z0-9]+)", declared.group(1))
+    if any(f not in (b"ASCII85Decode", b"FlateDecode") for f in filters):
+        return None
+    for filt in filters:
+        try:
+            if filt == b"ASCII85Decode":
+                raw = re.sub(rb"\s", b"", body)
+                if raw.startswith(b"<~"):
+                    raw = raw[2:]
+                body = base64.a85decode(b"<~" + raw, adobe=True)
+            else:
+                body = zlib.decompress(body)
+        except (ValueError, zlib.error):
+            return None
+    return body
 
 
 def streams(data: bytes) -> list[bytes]:
-    """FlateDecode (と ASCII85 の前段) で開ける stream を順に。開けないもの (画像など) は飛ばす。"""
+    """stream の Length (直値または整数 object への参照) で境界を決める。
+
+    本文に endstream の文字が現れても切らず、終端語の一部を次の stream と読まない。
+    未対応の filter / 壊れた長さは飛ばす。PDF 全体の完全性はこの道具では証明しない。
+    """
     out = []
-    for m in re.finditer(rb"stream(?:\r\n|\r|\n)", data):
-        a = m.end()
-        b = data.find(b"endstream", a)
-        if b < 0:
+    integers = {(int(n), int(g)): int(v) for n, g, v in re.findall(
+        rb"\b(\d+)\s+(\d+)\s+obj\s+(\d+)\s+endobj\b", data)}
+    pattern = rb"\b\d+\s+\d+\s+obj\s*(<<(?:(?!\bendobj\b).)*?>>)\s*stream(?:\r\n|\r|\n)"
+    end = 0
+    for m in re.finditer(pattern, data, re.S):
+        if m.start() < end:
             continue
-        # この stream の dict: 直前の「obj」から stream の語まで
-        dict_part = data[max(data.rfind(b" obj", 0, m.start()), m.start() - 600, 0):m.start()]
+        dict_part = m.group(1)
+        length = re.search(rb"/Length\s+(\d+)(?:\s+(\d+)\s+R)?(?=[\s/>])", dict_part)
+        if length is None:
+            continue
+        size = (integers.get((int(length.group(1)), int(length.group(2))))
+                if length.group(2) is not None else int(length.group(1)))
+        if size is None:
+            continue
+        a = m.end()
+        b = a + size
+        tail = re.match(rb"(?:\r\n|\r|\n)?endstream\b", data[b:])
+        if tail is None:
+            continue
+        end = b + tail.end()
         dec = _decode_stream(dict_part, data[a:b])
         if dec is not None:
             out.append(dec)
     return out
+
+
+def stream_self_test() -> int:
+    """法源の取得に必要な stream の対照。実際の法源は読み書きしない。"""
+    plain = b"BT (does not grant permission) Tj ET"
+
+    def obj(body: bytes, filters: bytes = b"", length: bytes | None = None) -> bytes:
+        value = str(len(body)).encode() if length is None else length
+        return (b"1 0 obj\n<< /Length " + value + b" " + filters + b" >>\nstream\n"
+                + body + b"\nendstream\nendobj\n")
+
+    a85 = base64.a85encode(plain, adobe=True)
+    flate = zlib.compress(plain)
+    cases = [
+        ("unfiltered", obj(plain), [plain]),
+        ("empty filter array", obj(plain, b"/Filter []"), [plain]),
+        ("Flate", obj(flate, b"/Filter /FlateDecode"), [plain]),
+        ("ASCII85", obj(a85, b"/Filter /ASCII85Decode"), [plain]),
+        ("ASCII85 PDF EOD", obj(a85[2:], b"/Filter /ASCII85Decode"), [plain]),
+        ("ASCII85 then Flate", obj(base64.a85encode(flate, adobe=True),
+                                   b"/Filter [/ASCII85Decode /FlateDecode]"), [plain]),
+        ("Flate then ASCII85", obj(zlib.compress(a85[2:]),
+                                   b"/Filter [/FlateDecode /ASCII85Decode]"), [plain]),
+        ("indirect length", obj(plain, length=b"7 0 R")
+         + b"7 0 obj\n" + str(len(plain)).encode() + b"\nendobj\n", [plain]),
+        ("literal endstream", obj(b"BT (endstream) Tj ET"), [b"BT (endstream) Tj ET"]),
+        ("large dictionary", obj(flate, b"/Filter /FlateDecode /Note (" + b"x" * 700 + b")"), [plain]),
+        ("mixed streams", obj(flate, b"/Filter /FlateDecode") + obj(plain), [plain, plain]),
+        ("unknown filter", obj(flate, b"/Filter [/FlateDecode /LZWDecode]"), []),
+        ("unsupported parameters", obj(flate, b"/Filter /FlateDecode /DecodeParms << /Predictor 12 >>"), []),
+        ("truncated compressed data", obj(flate[:-2], b"/Filter /FlateDecode"), []),
+        ("short declared length", obj(plain, length=b"2"), []),
+        ("long declared length", obj(plain, length=b"99999"), []),
+        ("missing length object", obj(plain, length=b"7 0 R"), []),
+        ("default parameters", obj(flate, b"/Filter /FlateDecode /DecodeParms null"), [plain]),
+    ]
+    for label, data, want in cases:
+        got = streams(data)
+        if got != want:
+            raise AssertionError(f"{label}: {got!r} != {want!r}")
+    # 実際の本文の取り出しにも無filterと順序を通し、「字化け0・本文なし」の成功を検出する。
+    for label, data, want in cases[:8]:
+        body, _ = text(data)
+        if body.strip() != "does not grant permission":
+            raise AssertionError(f"{label}: text={body!r}")
+    print(f"stream-self-test: {len(cases) + 8} passed")
+    return 0
 
 
 # Differences の字形名 → 字 (2026-11-30・72 の依頼): Type1 / Type1C のフォントが ToUnicode を持たず、`/Encoding << /Differences [ 1 /E /N … ] >>`
@@ -333,6 +410,8 @@ def main(argv: list[str]) -> int:
             print(error, file=sys.stderr)
         print(f"pdf text self-test: {count - len(errors)} passed / {count}")
         return bool(errors)
+    if argv == ["--stream-self-test"]:
+        return stream_self_test()
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0 if argv else 2
