@@ -210,7 +210,7 @@ not relevant to approval. Does such a rule reach the licence in §4.1 or §8.1 i
 *"for the duration of copyright vested in the Original Work"*, help a text whose Covered Rights also include
 rights with no fixed statutory term (rights against unfair extraction) and sui generis database rights, whose
 term can begin again with new investment? We drafted that change for the next version and did not adopt it
-(`ACD-1.5-CLARITY-TRIAL.md` §3, T136): the single word *"perpetual"* also carries the licence across a right that
+(`ACD-1.5-EARLY-CLARITY-TRIAL.md` §3, T136): the single word *"perpetual"* also carries the licence across a right that
 lapses and is restored, which a term tied to subsistence would interrupt. We have not read the French or
 Italian provisions in an official copy (Légifrance refused automated retrieval on 2026-11-23), so the premise
 is the list participant's statement, not our reading of the statute.
