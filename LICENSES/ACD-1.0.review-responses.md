@@ -175,10 +175,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 >
 > **2. Source code.** The instrument imposes no obligation upon You in respect of the Work
 > (Section 10.1) and in particular does not require source to be made available
-> (Section 10.2) — but neither does it restrict it. Applied to software, the
-> Work as distributed by the Dedicator is the source. Like the approved permissive licences, the
-> text lets a recipient pass the Work on in any form (Section 4.2), object form
-> alone included; it conditions nothing on source.
+> (Section 10.2) — but neither does it restrict it. Section 4.2 permits distribution in source and object form. If the release contains only a binary, identify the publicised route to the preferred form for modification before making an OSD 2 claim about that release. ACD permission alone does not supply the source.
 >
 > **3. Derived works.** Section 4.2 includes the rights to reproduce, adapt,
 > modify and distribute; Section 4.3 attaches no condition, so derivatives may
