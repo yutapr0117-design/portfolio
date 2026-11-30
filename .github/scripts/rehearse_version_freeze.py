@@ -293,6 +293,37 @@ def unexpected_count_failures(messages: list[tuple[str, str]]) -> list[str]:
     return list(dict.fromkeys(problems))
 
 
+def appendix_problem(changelist: str, header: str) -> str | None:
+    r"""付録の fence の中が、確定直前の草案ヘッダを一字ずつ保つことを確かめる。
+
+    >>> header = 'Draft status\n  Changes in this draft\n    * First change.\n    * Second change.\n\n'
+    >>> title = '## 付録: 確定時点の草案ヘッダ（逐語）\n\n'
+    >>> appendix = title + 'Historical note outside the verbatim block.\n\n```\n' + header.rstrip() + '\n```\n'
+    >>> appendix_problem(appendix, header)
+    >>> appendix_problem(appendix.replace('    * Second change.\n', ''), header) is not None
+    True
+    >>> appendix_problem(appendix.replace('First change.', 'Changed words.'), header) is not None
+    True
+    >>> appendix_problem(appendix.replace('    * First', '  * First'), header) is not None
+    True
+    >>> appendix_problem(appendix + appendix, header) is not None
+    True
+    >>> appendix_problem(appendix.replace('```\n', '', 1), header) is not None
+    True
+    >>> appendix_problem('A changelist without its appendix.', header) is not None
+    True
+    """
+    parts = re.split(r"(?m)^## 付録: 確定時点の草案ヘッダ（逐語）[ \t]*$", changelist)
+    if len(parts) != 2:
+        return "逐語の付録の見出しが一つに定まらない"
+    blocks = re.findall(r"(?ms)^```\n(.*?)^```[ \t]*$", parts[1])
+    if len(blocks) != 1:
+        return "逐語の付録の fenced block が一つに定まらない"
+    if blocks[0] != header.rstrip() + "\n":
+        return "逐語の付録が確定直前の草案ヘッダ（外に置いた変更一覧を含む）と一致しない"
+    return None
+
+
 def rehearse(tree: Path) -> list[str]:
     # 調べるのはコピー先の HEAD。呼出元の未commit変更を期待値へ混ぜない。
     drafts = [p for p in sorted((tree / "LICENSES").glob("ACD-*-DRAFT.txt"))
@@ -304,6 +335,12 @@ def rehearse(tree: Path) -> list[str]:
     if not version or not applied_match:
         return ["予行の tree から確定前の草案版または適用版を読めない"]
     ver, applied = version.group(1), applied_match.group(1)
+    # 確定後は草案と外の一覧が次版への案内に替わるので、予行の tree 自身から書換え前の全文を持つ (#5809)。
+    from _lib_draft_counts import with_changes
+    draft = with_changes(drafts[0])
+    if "-" * 80 + "\n" not in draft:
+        return [f"ACD-{ver} の草案ヘッダの終端が無い"]
+    header = draft.split("-" * 80 + "\n", 1)[0]
     # 予行は確定の仕組みが届くかを見るので、提出の前提 (段 6b の 30 日・ゲート 6c) は外す (2026-11-20: 前提の止めが入った後、
     #   予行は毎週ここで止まり、仕組みの壊れを見ていなかった)。前提の止めそのものは prepare_version_freeze の gate が持つ
     # CI の UTC を予行の基準に採り、date.today() を使う子の検査も同じ日付に揃える。
@@ -318,13 +355,11 @@ def rehearse(tree: Path) -> list[str]:
     if "gh workflow run mutation-probe.yml" not in tool.stdout:
         return ["確定の道具の出力に、確定の日に mutation-probe を回す一行 (PROBE_LINE) が無い"]
     # 付録に変更の一覧の箇条が逐語で入ったか (2026-11-20・30: 一覧を草案の外 CHANGES-ACD-N.M.txt へ出した後、道具が草案の
-    #   ファイルだけを読むと付録から一覧が落ちる)。確定した版は作業中の草案の版 (予行の木の前の状態) から読む
+    #   ファイルだけを読むと付録から一覧が落ちる)。箇条が一つ残るだけでも旧照合は通った。外の CHANGES も戻した事前の全文と照らす (#5809)
     cl = (tree / "LICENSES" / f"ACD-{ver}-CHANGELIST.md").read_text(encoding="utf-8")
-    app = cl.split("## 付録: 確定時点の草案ヘッダ（逐語）", 1)[-1] if "## 付録: 確定時点の草案ヘッダ（逐語）" in cl else ""
-    # 状態の箇条 ("    * It has had no legal review") も同じ形なので、「Changes in this draft」より後の箇条だけを数える
-    lst = app.split("Changes in this draft", 1)[1] if "Changes in this draft" in app else ""
-    if len(re.findall(r"^    \* (?!ACD-\d+\.\d+: )", lst, re.M)) == 0:
-        return [f"確定した ACD-{ver} の CHANGELIST の付録に、変更の一覧の箇条が無い (草案の外の一覧を写していない)"]
+    problem = appendix_problem(cl, header)
+    if problem:
+        return [f"確定した ACD-{ver} の CHANGELIST: {problem}"]
     major, minor = ver.split(".")
     if not (tree / "LICENSES" / f"CHANGES-ACD-{major}.{int(minor) + 1}.txt").exists():
         return [f"次版の変更の一覧 CHANGES-ACD-{major}.{int(minor) + 1}.txt が作られていない"]

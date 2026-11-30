@@ -132,7 +132,7 @@ def run(ctx):
     import rehearse_version_freeze
     _bad504b += rehearse_version_freeze.rehearsal_clock_selftest_errors()
     if doctest.testmod(rehearse_version_freeze).failed:
-        _bad504b.append("consistency の予行完了・途中終了の対照が失敗")
+        _bad504b.append("consistency の予行完了・途中終了・逐語の付録の対照が失敗")
     from moved_clauses import effect_diff_source_selftest_errors
     _bad504b += effect_diff_source_selftest_errors()
     _guidance504b = effect_diff_guidance_failures()
