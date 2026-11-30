@@ -56,6 +56,10 @@ python3 .github/scripts/safe_merge.py 3060 --dry-run  # 確かめるだけ
 
 - `check_repository_consistency.py` の出力の形（`ERROR:` で始まる行）を変えると、赤の判定と表示が変わる。
 
+巻戻しの検出では、commit の件名を同一性の根拠にしない。同じ件名の PR が別の commit の修正を消しても、最近の main の追加行・削除行と PR の実差分を比較する。共通の履歴は merge-base で区切る。3 行以上・半分以上の双方向の置換、移動した行の除外、日数の範囲は従来どおりなので、すべての巻戻しを検出する保証ではない。`--allow-revert` による意図した巻戻しの扱いも保持する。
+
+Check 507 から `revert_selftest_errors()` の実 Git 7 対照を実行する。同件名と別件名で同じ巻戻しを検出し、前向きの変更、変更なし、行の移動、別ファイルの追加、閾値未満の部分置換は除外する。一時リポジトリだけを使う。
+
 ## Audience-specific notes
 
 ### For AI agents（次担当）

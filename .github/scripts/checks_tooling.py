@@ -411,7 +411,7 @@ def run(ctx):
         ("AS-OF 以外の同じ見出し", _h507("| **未読スレッドの残り** | A |\n", "| **未読スレッドの残り** | old |\n",
                                         "| **未読スレッドの残り** | B |\n"), None),
     ]
-    _bad507 = []
+    _bad507 = _sm507.revert_selftest_errors()
     for _name507, _text507, _want507, *_path507 in _cases507:
         _out507, _unres507 = _sm507.resolve_numbers_only(_text507, path=_path507[0] if _path507 else None)
         _got507 = _out507[2:-2] if _out507 else None
