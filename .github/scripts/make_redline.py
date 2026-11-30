@@ -173,7 +173,15 @@ def _words(s: str) -> list[str]:
 def coverage(A: dict[str, str], B: dict[str, str], bullets: list[str]) -> list[tuple[str, str, str, str]]:
     """条ごとの差の塊それぞれに、覆う箇条を当てる。返り値: [(条, 塊の短い表示, 当たり方, 箇条の頭)]。当たり方は quote (その条を名指す
     箇条の引用が塊の語の 3 語の連なりを持つ) / named (条を名指す箇条は在るが、引用は塊を覆わない —— 言い換えで述べた変更) / none
-    (どの箇条もその条を名指さない —— 述べられない変更)。"""
+    (どの箇条もその条を名指さない —— 述べられない変更)。追加・削除だけの条も比較する。
+
+    >>> [(r[0], r[2]) for r in coverage({}, {'1.2': 'A new permission.'}, [])]
+    [('1.2', 'none')]
+    >>> [(r[0], r[2]) for r in coverage({'1.2': 'A removed condition.'}, {}, [])]
+    [('1.2', 'none')]
+    >>> coverage({'1.1': 'Same text.'}, {'1.1': 'Same text.'}, [])
+    []
+    """
     named = []
     for b in bullets:
         keys = set(re.findall(r"Sections? (\d+\.\d+)", b)) | ({"preamble"} if re.search(r"\bPreamble\b", b) else set())
@@ -184,10 +192,10 @@ def coverage(A: dict[str, str], B: dict[str, str], bullets: list[str]) -> list[t
         quotes = " | ".join(" ".join(_words(q)) for q in re.findall(r'"([^"]+)"', b))
         named.append((keys, quotes, b))
     out = []
-    for key in B:
-        if key not in A or A[key] == B[key]:
+    for key in dict.fromkeys([*B, *A]):
+        if A.get(key, "") == B.get(key, ""):
             continue
-        aw, bw = A[key].split(), B[key].split()
+        aw, bw = A.get(key, "").split(), B.get(key, "").split()
         for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=aw, b=bw, autojunk=False).get_opcodes():
             if op == "equal":
                 continue
