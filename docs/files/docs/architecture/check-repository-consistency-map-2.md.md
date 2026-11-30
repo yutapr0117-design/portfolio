@@ -42,3 +42,7 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 - `docs/architecture/check-repository-consistency-map.md`（本体）
 - `docs/architecture/total-check-runbook.md` §9（Check 総数の正値）
+
+## 2026-11-30 — Check 504 の生の報告
+
+日付つき結果が指す報告はrepo内の非空テキストであることを確認する。11条件の合成対照は正常な相対/絶対パスとrepo内symlinkも通し、結果の実態が無い空ファイルや外部の証拠で代用しない。
