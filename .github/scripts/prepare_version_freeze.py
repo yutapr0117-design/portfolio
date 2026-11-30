@@ -517,6 +517,13 @@ def report(version: str) -> int:
     for path in (L / "ACD-1.0.txt", target):
         w, c = size(path.read_text(encoding="utf-8"))
         print(f"  {path.name}: {w:,} 語・{c} 条（区切り線の後から数える。Check 468 と同じ数え方）")
+    # 「N.M draft as adopted on <日付>」の印つきの引用を、その日付の草案に当てる (議題 43 の例外 (1)・2026-11-30・(A)): CI の 470b は印の形を
+    #   版の名乗りとして数えるだけなので、確定の前にここで逐語を照らす (浅い clone なら止まって知らせる)
+    print("\n## 「N.M draft as adopted on <日付>」の印つきの引用が、その日付の草案に逐語で在るか (verify_dossier_quotations.py --drafts)")
+    from verify_dossier_quotations import drafts
+    if drafts(str(ROOT)) != 0:
+        print("  → 無い引用か、履歴を読めない。確定の前に直す (無い引用は印の日付を直すか、その日の草案の文に揃える)")
+        return 1
     return 0
 
 

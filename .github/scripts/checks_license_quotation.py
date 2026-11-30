@@ -47,6 +47,10 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        (cd が #3899 で submission-reference §4.4 と逐条 §12.5 の 2 件を手で見つけた)。T 番号を添えた引用は試作の歴史として
        外す (逐条は「T115 の前は *"…"*」の形で途中の草案を引く)。errata・against・試作の冊は途中の草案を歴史として引くので
        対象外。導入時の実測: 1,829 片のうち 1 件 (逐条 §8.4 の行・T99 より前の §8.3 第 2 文) で、同じ commit で直した。
+       **「N.M draft as adopted on <日付>」の印 (議題 43 の例外 (1)・2026-11-30・(A))**: T 番号の印と同じく、前後 40 字にこの印が在る引用は
+       途中の草案の歴史として外す。**CI はこの印の逐語を照らさない** (浅い clone で履歴を読めない) —— 照らすのは
+       `verify_dossier_quotations.py --drafts` (履歴のある clone で、その日の JST の始まりから UTC の終わりまでの草案の全部の版に当てる) と、
+       確定の予行 `prepare_version_freeze.py --report`。導入の日に印つきの引用 23 件が、すべてその日の草案に逐語で在った。
        2026-11-27 (72 の報告・d7): 1 行ずつ探していたので、行をまたぐ *"…"* を 1 片も見ていなかった。段落の中 (空行をまたがない)
        で拾う形にし、見える片は 794 → 934。増えた片で REVIEWERS の "ACD-1.4 §1.7" (確定前の草案の語・#4273 で直した) と
        QUESTIONS-FOR-COUNSEL §12.3 (1.3 の文に 1.4 草案の複数形の動詞を継いだ・72 が #4277 で直した) の 2 件が出た。**作らなかったもの**: 「ACD-1.N と
@@ -68,6 +72,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        2026-11-27 (d7・470b と同じ穴): 1 行ずつ探していたので行をまたぐ *"…"* を見ていなかった。段落の中で拾い (219 → 250 件)、
        片の先頭 1 字の大小を区別しない (文頭の "So far as" を文の途中で小文字で引く慣行で偽の 1 件が出た)。印を探す窓は同じ段落の
        中の前 250 字・後 150 字 (旧版の「同じ行」は折り返しの偶然に依る)。増えた 31 件に前の版を名乗らない引用は無かった。
+       **errata の表の行の例外 (議題 43 の例外 (2)・2026-11-30)**: errata の家族の表の行 (`| E<n> |`) は前の版の欠陥を述べるのが本旨で、
+       版の名は行の 2 列目 (「§5.2 (1.0 to 1.3)」) や見出しに在って引用のすぐ近くに無い。**行が名乗る版のどれかの本文に逐語で在る引用**は
+       名乗りとして数える (名乗る版に無ければ RED のまま)。errata を面に入れる議題 43 の残りの段の前提で、模擬では errata の 470c が 9 → 0 件。
        **地の文は拾わない** (d7 の問い): 見るのは斜体の *"…"* だけで、引用符の無い地の文の古い語 (#4007 や想定問答の
        "Section 8.4 deliberately reaches only claims …" の形) は母数の外。地の文は確定の日に `prepare_version_freeze.py --report`
        の「同じ番号で書き直した条」の節で人が読む、という分担である。
@@ -324,9 +331,22 @@ _NOT_OUTWARD470D = {
 }
 
 
+def _row_versions_470c(row: str, bodies: dict) -> set:
+    """errata の表の行が名乗る版の集合 (「1.0 to 1.3」は間を埋め、「all versions」は全部)。"""
+    out = set()
+    if re.search(r"all versions|every version|どの版も|全版", row):
+        out |= set(bodies)
+    for a, b in re.findall(r"(?<![\d.])1\.(\d)(?:\s*(?:to|–|-|〜|から)\s*1\.(\d))?(?![\d])", row):
+        out |= {f"1.{k}" for k in range(int(a), int(b or a) + 1)}
+    if re.search(r"from 1\.(\d) on", row):
+        k0 = int(re.search(r"from 1\.(\d) on", row).group(1))
+        out |= {v for v in bodies if int(v.split(".")[1]) >= k0}
+    return out
+
+
 def _target_version_470c(ROOT, check):
     """470c の本体 (docstring の 470c)。返り値なし。"""
-    from _lib_dossier import submission_target_version
+    from _lib_dossier import is_errata, submission_target_version
     L = ROOT / "LICENSES"
     tv = submission_target_version(L)
     norm = lambda s: " ".join(s.replace("\u2019", "'").split())
@@ -365,6 +385,12 @@ def _target_version_470c(ROOT, check):
             pa = max(win.rfind("\n\n", 0, a0), -1) + 1
             pb = win.find("\n\n", a0 + len(m.group(0)))
             if older and not mark.search(win[pa:pb if pb >= 0 else len(win)]):
+                # errata の表の行 (議題 43 の例外 (2)・2026-11-30): 行は前の版の欠陥を述べるのが本旨で、版の名は行の 2 列目
+                #   (「§5.2 (1.0 to 1.3)」) や見出し (frozen 1.1 / 1.2 / 1.3) に在り、引用のすぐ近くに無い。行が名乗る版のどれかの本文に
+                #   逐語で在れば名乗りとして数える (名乗る版に無ければ RED のまま —— 印を広げすぎない)
+                row = text[text.rfind("\n", 0, m.start()) + 1:text.find("\n", m.end())]
+                if is_errata(f.name) and re.match(r"\|\s*\*{0,2}E\d+", row) and set(older) & _row_versions_470c(row, bodies):
+                    continue
                 bad.append(f"{f.name}:{ln_no} ({'/'.join(older)}) *\"{q[:70]}\"*")
     check(bool(faces) and bool(bodies.get(tv)) and not bad,
           f"Check 470c: 外向きの文書の ACD の引用 {n} 件が、提出対象 ACD-{tv} の本文に在るか、前の版を名乗るか経緯の印を持つ",
@@ -375,6 +401,9 @@ def _target_version_470c(ROOT, check):
           blocking=True)
 
 
+# 途中の草案をその日付で名乗る印 (議題 43 の例外 (1)・2026-11-30・(A)): CI は浅い clone で履歴を読めないので、印の形を版の名乗りとして数えるだけで、
+#   その日付の草案に逐語で在るかは照らさない。照らすのは verify_dossier_quotations.py --drafts (履歴のある clone) と確定の予行 (prepare_version_freeze --report)
+_ADOPTED470B = re.compile(r"\b1\.\d draft as adopted on \d{4}-\d{2}-\d{2}|\bas adopted on \d{4}-\d{2}-\d{2}")
 # 470b の対象: 審査者・法律家に出す、本文を「いまの文」として引く文書 (errata・against・試作の冊は途中の草案を歴史として引くので外す)
 _OUTWARD470B = ("ACD-1.0.submission*.md", "REVIEWERS*.md", "ACD-1.*-CLAUSE-REFERENCE-DRAFT.md", "ACD-1.*.clause-reference.md", "FAQ*.md",
                 "ACD-1.0.review-responses*.md", "ACD-1.0.objection-map.md", "SUBMISSION-MATERIALS*.md", "READY-TO-SUBMIT.md", "QUESTION-INDEX.md",
@@ -408,8 +437,8 @@ def _selfquote_470b(ROOT, check):
         for m in re.finditer(r'\*"((?:(?!\n[ \t]*\n)[^"*]){12,600})"\*', text):
             line = text[max(0, m.start() - 40):m.end() + 40]
             ln_no = text.count("\n", 0, m.start()) + 1
-            if re.search(r"\bT\d+\b", line):
-                continue  # 試作の番号を添えた引用は途中の草案の歴史
+            if re.search(r"\bT\d+\b", line) or _ADOPTED470B.search(line):
+                continue  # 試作の番号か「N.M draft as adopted on <日付>」を添えた引用は途中の草案の歴史 (後者の逐語は --drafts が照らす)
             for part in (x.strip(" ,;") for x in re.split(r"\s*(?:…|\.\.\.)\s*", norm(m.group(1)).rstrip(".,;:"))):
                 w = re.findall(r"[a-z0-9']+", part.lower())
                 if len(w) < 4:

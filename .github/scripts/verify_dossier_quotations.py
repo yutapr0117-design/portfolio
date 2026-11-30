@@ -479,6 +479,62 @@ def read_entry_manifest(root="."):
     return keys, own
 
 
+def drafts(root="."):
+    """「N.M draft as adopted on <日付>」を添えた引用が、その日付の草案の本文に逐語で在るか (議題 43 の例外 (1)・2026-11-30・(A))。
+
+    CI (浅い clone) の 470b は、この印を版の名乗りとして数えるだけで逐語を照らさない。照らすのはここ (履歴のある clone) で、確定の予行
+    (prepare_version_freeze.py --report) がこれを回す。その日付の草案は、日付の終わり (UTC) までの最後の commit の
+    LICENSES/ACD-N.M-DRAFT.txt (区切り線より下)。版は印の頭の「N.M draft」から、無ければ同じ段落の前 200 字の「N.M draft」から取る。
+    返り値: 0 (全部在る) / 1 (在らない引用が在る) / 2 (履歴を読めない —— 浅い clone では止まる)。
+    """
+    import datetime
+    import subprocess
+    if subprocess.run(["git", "-C", root, "rev-parse", "--is-shallow-repository"], capture_output=True, text=True).stdout.strip() == "true":
+        print("STOP: 浅い clone で履歴を読めない (--drafts は履歴のある clone で回す)")
+        return 2
+    rx = re.compile(r"(?:(1\.\d) draft )?as adopted on (\d{4}-\d{2}-\d{2})")
+    cache, n, miss = {}, 0, []
+    for f in sorted(glob.glob(f"{root}/LICENSES/*.md")):
+        text = open(f, encoding="utf-8").read()
+        for raw, _ in paragraph_quotes(text, 12):
+            at = text.find(raw)
+            pre = text[max(0, at - 120):at]
+            ms = list(rx.finditer(pre))
+            if not ms:
+                continue
+            m = ms[-1]
+            ver = m.group(1) or next(iter(re.findall(r"(1\.\d) draft", text[max(0, at - 320):at])[-1:]), None)
+            if not ver:
+                continue
+            day = m.group(2)
+            if (ver, day) not in cache:
+                # その日のどの時点の草案でもよい: 日付は JST でも UTC でも書かれるので、JST のその日の始まり (前日 15:00 UTC) から
+                #   UTC のその日の終わりまでに草案を変えた commit と、窓の始まりの時点の草案を全部読む (日の終わりの 1 版だけだと、同じ日の
+                #   後の commit が採った文を書き換えた形を「無い」と読む —— 2026-11-30 に 11-07 / 11-08 の境で踏んだ)
+                path = f"LICENSES/ACD-{ver}-DRAFT.txt"
+                d0 = datetime.date.fromisoformat(day)
+                start = f"{d0 - datetime.timedelta(days=1)} 15:00:00 +0000"
+                cs = subprocess.run(["git", "-C", root, "log", "--format=%H", f"--since={start}", f"--until={day} 23:59:59 +0000",
+                                     "--", path], capture_output=True, text=True).stdout.split()
+                c0 = subprocess.run(["git", "-C", root, "rev-list", "-1", f"--before={start}", "HEAD"],
+                                    capture_output=True, text=True).stdout.strip()
+                bodies = []
+                for c in ([c0] if c0 else []) + cs:
+                    b = subprocess.run(["git", "-C", root, "show", f"{c}:{path}"], capture_output=True, text=True).stdout
+                    if b:
+                        bodies.append(norm(b.split("-" * 80, 1)[-1]))
+                cache[(ver, day)] = (f"{len(bodies)} 版", bodies)
+            c, bodies = cache[(ver, day)]
+            n += 1
+            parts = [x for x in (norm(y) for y in re.split(r"\.{3}|…", re.sub(r"[*`]", "", raw))) if len(x.split()) >= 3]
+            ok = any(all(x in b for x in parts) for b in bodies)
+            print(f"  [{'在る' if ok else '無い'}] {os.path.relpath(f, root)} {ver} draft {day} (その日の草案 {c}) ← {norm(raw)[:80]!r}")
+            if not ok:
+                miss.append(raw)
+    print(f"「N.M draft as adopted on <日付>」の印つきの引用 {n} 件: その日付の草案に逐語で在る {n - len(miss)} / 無い {len(miss)}")
+    return 1 if miss else 0
+
+
 def record_entry(root="."):
     """入口の引用を全 corpus に当て、確認できたものの hash を manifest へ書く。`own: ` の行は手で足して残す。"""
     blob = load_sources(root)
@@ -785,7 +841,10 @@ def main():
     ap.add_argument("--all-italics", action="store_true", help="人名の近傍に限らず、斜体の引用をすべて当てる")
     ap.add_argument("--summaries", action="store_true", help="「要約」と書いた語句が原文に逐語で在るかを当てる")
     ap.add_argument("--attribution", action="store_true", help="逐語を含む通の差出人と年を、ドシエが帰属させた人名と年に当てる")
+    ap.add_argument("--drafts", action="store_true", help="「N.M draft as adopted on <日付>」の印つきの引用を、その日付の草案に当てる (履歴のある clone)")
     args = ap.parse_args()
+    if args.drafts:
+        return drafts(args.root)
     if args.attribution:
         return attribution(args.root)
     if args.rounds is not None:
