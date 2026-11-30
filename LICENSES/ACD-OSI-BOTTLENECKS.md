@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md (不利な事実の本体) / LICENSES/ACD-1.0.errata.md (本文の既知欠陥) / LICENSES/AS-OF.md (外部事実と検証日) / LICENSES/ACD-1.0.objection-map.md (反論の当否)
 ---
 
@@ -116,7 +116,7 @@ in parentheses.
 | **B14** | **AI 起草の投稿は拒否すると両リストの moderator が宣言した（2026-09-09）** | **最高** | 新設 | **規制判断は OSI（組織）**（AI には解けない）。**2026-11-15: 審査で問われたときに答えるのも、書いた本人であるべきとされている** —— 当時の委員長の Pamela Chestek 氏 2020-02-28（`license-discuss`）*"the people who wrote the license are ideally the ones explaining it to the license-review list because they know the ins and outs. We've had proxies participate in the past and it doesn't go well."*（`review-readings-2.md` §1.221・portfolio-2f）。B14 の線（送る文はオーナーが自分の言葉で書く）は投稿の文面についてだったが、この文は**審査の問いへの答え**まで同じ人に求める。AI が答えを書いてオーナーが送れば、審査の側からは代理人の形に見えうる。ACD の本文は AI が起草したので「書いた本人」が誰かという問い自体が立つ（B14 と B1 の結び目）。**逆側**: 同じ文は「書いた本人」を理想として述べ、要件にはしていない。ACD ではオーナーが起草を依頼し、条文の採否の記録（試作・反例・CHANGELIST）は公開で、答えの材料はオーナーが読める形で在る。 **2026-11-11: 本文を AI が書いたこと自体は、委員会の 3 人が 2026-03 に問題にしないと答えていた** —— Chestek 氏 *"Why does that matter to how the license operates?"*、Fontana 氏 *"I'm not sure the possibility that any part of this license is AI-generated matters though."*、Berkus 氏 *"There is no requirement that the license be copyrightable."*（AI-MIT の審査・`review-responses-meta.md` Q36）。B14 の moderator の宣言は投稿の文面についてで、本文の起草についてではない。**2026-11-15: 委員長自身が AI で作った比較を `license-review` に出していた** —— Pamela Chestek 氏 2026-04-11（Project Tick v2）*"Here is an AI-generated comparison to the AGPLv3 that might be helpful."*（`review-readings.md` §1.206・portfolio-2f）。審査の側は AI の出力を審査の道具として使い、そうと名乗って出している。**逆側**: これは審査者の道具であって提出者の投稿ではなく、moderator の宣言（提出者と参加者の投稿の文面）を変えない。我々に効くのは「AI を使ったことを名乗る」形が審査の側でも普通だという点だけである。逆側: 起草したモデルの会社と利害の関係は残る（#319）。**2026-09-28 訂正（旧文「オーナーは Nick 氏個人とリスト外で対応中」は 09-10 時点の現在形のまま残っていた）**: 発信は 2026-09-17 に再開（状態の単一ソースは `FROZEN.md` の `POSTING-STATUS`）、**少なくとも 3 通が moderation で拒否**（#136 / #215 / #222）、リスト外の往復は `rounds/` に 09-07 / 09-13 / 09-15 / 09-17〜18 の記録がある（本文は撤回済みの stub・#217）。**それ以後の状態は我々からは分からない** ——「対応中」とも「終わった」とも書かない | ○ **2026-11-27（§1.505）**: Fontana 氏 2020-04-22・05-15（役は未確認）は手続きの頁を、新しいライセンスの提出者は steward と読んだ（*"In the normal "For Approval" case, it's the license steward who has appropriate standing."*）。ACD の Steward はこのリポジトリのオーナーで、ゲート 0（提出はオーナーが自分の言葉で）は資格の読みからも同じ人に行き着く。**逆側**: 個人の読みで、同氏は steward 以外の提出の例を special cases として挙げている。 **2026-11-27（§1.508・限りつき）**: ACD と同じ形の提出（AI-MIT・2026-03）で、決める側の応答は AI の起草には向かず法律家の目の無さに向いた（Berkus 氏 2026-03-13・上の B1）—— B1 が B14 より重いという register の順と同じ向き。**逆側**: 提出は 7 日で撤回され、欄 4（AI の支援の開示）が審査でどう量られたかは出ていない。moderator の通知（2026-09-09）は AI-MIT の後で、投稿の書き手についての規則であって本文の起草についての判断ではない。 **2026-11-29（`review-readings-8.md` §1.512・portfolio-cb・両側）**: 委員長の Smith 氏 2026-01-05 *"Some people use license-discuss as a place to get an initial sense of whether a license might get approved, so if you're doing that here, then it's OK."* —— ACD-1.0 を `license-discuss` に出したことは、委員長が認める使い方の型である（有利）。**逆側**: 「それでよい」は場の使い方についての文で、感触の結果（アーカイブに返信が無い・少なくとも 3 通は moderation で拒否された）が何を意味するかは述べていない。steward 自身の投稿であっても、送る文をオーナーが自分の言葉で書く条件（ゲート 0）は解けない。 | — | ○ |
 | **B15** | **主題適格 —— §1.3 の列挙（1.0 では §1.2）が、2023 年に理事会が不承認とした当の理由に触れている** | **高** | 10 | **OSI 判断依存**。**2026-11-15: 2026 年の現役の委員が、ソフトウェアでないものに及ぶライセンスを「ソフトウェアなら受け入れられるか」だけで量らないと書いた** —— Carlo Piana 氏 2026-08-31（`license-review`・OpenMDW・暫定の立場と明記）*"we cannot just simply apply the "would this be acceptable for software" test."*、*"I am really wary of porting the same reasoning we apply to software to an entirely new and broader category of artifacts."*（`review-readings.md` §1.211）。2021 年の基準（ソフトウェアに使える形で書かれている）を文面で満たすという有利な読みの隣に置く。**逆側**: 同じ審査で Richard Fontana 氏 2026-08-16 は、ソフトウェアとモデルの素材の両方に当てるライセンスの提出を *"completely appropriate"* とした。Piana 氏が問うたのは量る基準で、対象は制限がソフトウェアの外へ及ぶライセンスだった。ACD は何も制限しないので、「ソフトウェアの基準で量れない」理由は弱い。それでも、ソフトウェアでないものを名指すことが入口になる点は残る。 **2026-11-11: 理事会は 2007-09-06 に *"Open Source Hardware falls within the remit of the Open Source Initiative"* と述べていた（`review-readings.md` §1.173）。ソフトウェアでないものを範囲に入れた記録で、その後の 2021 年の基準と 2023 年の不承認は、範囲を狭く引き直した側の記録になる。** **同日追記: Perens 氏は 2008-11 に *"OSI refused to consider the Open Hardware License because they felt their task should be limited to software."* と書き、フォントのライセンス（OFL・2009 承認）はフォントをソフトウェアとして扱う読みのもとで審査された（`review-readings.md` §1.175）。OFL は、ソフトウェアでないものを扱うライセンスの先例としては弱い。** **2026-11-09: MirOS（2008 承認）の提出文は "software" の代わりに "work" の語を使い、Open Knowledge Definition にも適合するはずだと書いた。読んだ範囲でこの点への反対は無い（`review-readings.md` §1.167）。逆側: MirOS はソフトウェアでないものを列挙していない。** **2026-11-07: 委員会は 2021 年に審査対象の基準を述べていた** —— *"written such that they can be used for software"*（CERN-OHL・`board-decisions.md` §2e）。事務局長は 2024 年に、審査はデータセットとパラメータの文書にも及ぶと述べた（§2g）。ACD はこれに本文で答える。本文を変えて解く手は無い（列挙の語を落としても範囲は変わらず、範囲を縮めると非コード資産を失う・#237・`gap-measurements.md` §1.134。2026-11-04: 1.4 が §1.3 と §9.1 で自分で足したパラメータの名指しは戻した —— 範囲・B10 は不変・`ACD-1.4-CLARITY-TRIAL.md` §7）| — **2026-11-27（§1.507・portfolio-cb・両側）**: 委員長の Chestek 氏 2019-07-02 は CAL の利用者データの条について *""Out of scope" is a valid reason; that is one reason why the human rights licenses are rejected."* と書いた —— 不承認の理由は OSD の条に当たることに限らない（不利）。同じ通で線を *"ensuring the right to use/modify/distribute software"* に引き、*"Patents are appropriate subject matter because the exercise of patent rights impairs the copyright grant"* —— §8 は委員長自身が線の内側に置いた主題である（有利）。**逆側**: 範囲外の例は使い方を制限する条（人権ライセンス）で、§1.3 のようにソフトウェア以外の物へ許す範囲を広げる形に同じ重さで当たるかは分からない。線の内側という読みは我々の当てはめで、同氏 2026-06-23 の mission creep（B8）と食い違いうる。 **2026-11-29（§1.510・両側）**: Chestek 氏 2026-08-29（OpenMDW の審査）は、学習の適法性が定まるまで学習に触れる問いを先送りする案を出した（*"defer question (1) to a later time when the lawfulness of using copyrighted works for training is more settled"*）。ACD の §6 は学習を許すだけで、学習の適法性を前提にした条件を持たないので、先送りされる型の問いを立てない（有利）。**逆側**: §1.3 がモデルとデータまで覆うこと自体が、審査者に「定まっていない領域の物」と読まれうる。提案は OpenMDW-1.1 の終了の引き金についてで、§1.3 のような対象の列を先送りの対象にした文ではない。 | — | ○ |
 
-**深い分析の所在**: **B1 + B2 / B4 / B5 / B7 / B11 / B15** は [`ACD-OSI-BOTTLENECKS-EXTERNAL.md`](ACD-OSI-BOTTLENECKS-EXTERNAL.md) に在る（**外の答えに依存する項目**）。**B10 は [`ACD-OSI-BOTTLENECKS-B10.md`](ACD-OSI-BOTTLENECKS-B10.md)**（2026-11-15 に EXTERNAL から丸ごと移した・EXTERNAL が advisory を越え、B10 が最大でいちばん足している節だったため）。**B14 だけは [`ACD-OSI-BOTTLENECKS-POSTING.md`](ACD-OSI-BOTTLENECKS-POSTING.md)** ——**instrument の中身ではなく、そもそも投稿できるかという手続きの問題**だから（2026-09-25 に主題で分離）。**B3 / B6 / B8 / B9 / B12 / B13** はこの file の下。**索引・分類・集計は分離していない。**
+**深い分析の所在**: **B1 + B2 / B4 / B5 / B7 / B11 / B15** は [`ACD-OSI-BOTTLENECKS-EXTERNAL.md`](ACD-OSI-BOTTLENECKS-EXTERNAL.md) に在る（**外の答えに依存する項目**）。**B10 は [`ACD-OSI-BOTTLENECKS-B10.md`](ACD-OSI-BOTTLENECKS-B10.md)**（2026-11-15 に EXTERNAL から丸ごと移した・EXTERNAL が advisory を越え、B10 が最大でいちばん足している節だったため）。**B14 だけは [`ACD-OSI-BOTTLENECKS-POSTING.md`](ACD-OSI-BOTTLENECKS-POSTING.md)** ——**instrument の中身ではなく、そもそも投稿できるかという手続きの問題**だから（2026-09-25 に主題で分離）。**B3 は [`ACD-OSI-BOTTLENECKS-B3.md`](ACD-OSI-BOTTLENECKS-B3.md)、B8 は [`ACD-OSI-BOTTLENECKS-B8.md`](ACD-OSI-BOTTLENECKS-B8.md)**（2026-11-30 に移した・この file が byte の advisory を越え、深掘りの節で大きい 2 つだったため）。**B6 / B9 / B12 / B13** はこの file の下。**索引・分類・集計は分離していない。**
 
 **集計（表から導出・Check 460 (m) が照合する）**: 主要 15 / 解消済み 0 /
 **OSI の判断が要る 8** / **弁護士が要る 2** / **人間が要る 3** / **構造的拒否候補 0**。
@@ -243,64 +243,7 @@ in parentheses.
 
 **2026-11-16 に足した（7 つ目）—— 略称の衝突は、承認の投票の前に直すべき点として挙げられたことがある。ドシエはこの点検をしていなかった（portfolio-2f が見つけ、30 が当てた）。** Josh Berkus 氏 2020-12-27（`license-review`・OIN License）は、略称「OIN」がオープンソースの分野の Open Invention Network と重なることを *"seems like a pretty clear trademark infringement in my non-lawyer eyes"* とし、*"even were it otherwise acceptable I'd request a change of license acronym before voting to approve it."* と書いた。提出者は同じ日に略称を改め、SPDX の側も混同を避けて識別子を変えた（B11 の段）。**ACD について**: 上の段の「識別子は空いている」は SPDX の識別子（ACD-1.x）の話で、略称「ACD」が他の組織や製品と重なるかは確かめていなかった。ソフトウェアの会社 ACD Systems International Inc.（ACDSee）が実在する（2f が会社の頁で確かめた・2026-11-16）。オープンソースのライセンスや特許の分野で「ACD」を名乗る組織は、ドシエの記録の範囲では見つかっていない。**商標の登録の有無と範囲は確かめていない**（開いた項目）。**逆側**: 先例の引き金は同じ分野でのはっきりした衝突で、Berkus 氏は法律家でない目と断っている。分野の違う会社名との重なりが同じ扱いを受けるかは分からない。略称を変える費用は大きい（識別子・通知・文書の全面）。
 
-## B8 —— §12 人格権。**同じ条項が「gap」と「mission creep」の両方で名指しされている**
-
-**この項目が難しいのは、賛否が割れているからではなく、賛否が同じ条項の別の面を見ているからである。**
-
-**不利な側（3 件・いずれも一次資料）**
-
-| 発言 | どこに当たるか |
-|---|---|
-| Carlo Piana 氏 *"these are **not licensable**, so anything the license says one way or the other, nothing changes"*（`license-review` 2023-11・#104）| **§12.1（放棄）に当たる。** ただし §12.2（不行使の合意）は**約束**であって許諾ではないので、同じ反論では倒れない（1.0〜1.3 の §12.2。1.4 の §12.2 は約束に同意を足した —— 同意も許諾ではなく、侵害の成否を消す方向に働く） |
-| Pamela Chestek 氏が人格権条項の追加を **"mission creep"** と名指し（`license-discuss` 2026-06-23・#6）| **§12 全体に当たる。** 「ライセンスは著作権を扱うもので、人格権まで手を伸ばすのは範囲外だ」という筋 |
-| **法域による非対称**（#118・2026-09-09 に自分で発見）| **§12.5 に当たる。** 虚偽の帰属に対抗する利益は、放棄が有効な法域では放棄され、**放棄不能な法域でだけ残る** ——「一貫していない」と読まれうる（1.0 の §12.5 は約束だけを §11.3 の外に置いた。1.4 の §12.5 は放棄・約束・同意のどれもが §11.3 の行為に及ばないとし、利益は 3 つを通して残る —— この非対称は 1.4 で閉じた） |
-
-**有利な側（1 件・そして重い）**
-
-Shuji Sado 氏（Open Source Group Japan 会長）は 2024-03 に、**著作権だけを述べるライセンス**は
-—— Blue Oak を例に、0BSD と MIT-0 も同じ読みだとして ——
-***"not open source, at least not in Japan"*** と論じている（§1.59）。**理由は同一性保持権が
-日本ではソフトウェアに及び、改変を止めるのに使えるからである。**
-
-**2026-11-07 追記 —— 同じ Chestek 氏の、逆向きの 2 通が在る。** 2021-02-20（本人の資格で・Ritchey）: *"Maybe your intention is to allow all permitted uses under
-copyright law. But what about patent law? What about moral rights?"* 許諾が述べない権利は *"we are left only to guess"* と続く。
-2024-09-09（`license-review`）: *"We consider patent rights specifically, and we have recently discussed moral rights. I believe there is sufficient expertise on the committee to
-evaluate non-copyright provisions."* どちらも §12 を支持した文ではなく、2026 年の *"mission creep"* のほうが新しい。言えるのは、委員長が人格権を審査の外とは述べていないことである。
-
-**つまり同じ §12 が、一方では「範囲外」と呼ばれ、他方では「これが無いと OSD 3 を
-満たさない法域がある」と論じられている。** どちらも `license-discuss` / `license-review` 上の発言である。
-
-**分岐（決めるのは我々ではない）**
-
-| もし審査者が採るなら | §12 に起きること | 我々に残るもの |
-|---|---|---|
-| 「人格権は licensable でない」（Piana 氏）| §12.1 は無害だが**空**になる | **§12.2 は残る**（不行使の約束。ACD-1.4 は別の文で同意も持つ・T67）。ただし約束と同意が人格権について有効かは別途争われる |
-| 「mission creep」（Chestek 氏）| §12 を削れという圧力 | **Sado 氏の論点が答えになる** ——削れば、日本で改変が止まりうる |
-| 「法域で結果が変わるのは不整合」（#118）| §12.5 の書き直し | **1.1 には入らず、1.2 草案で扱った**（errata **E26**: §12.2 が *"You are not required to determine which of Section 12.1 and this Section applies … and nothing permitted by this Dedication depends on that question"* と述べ、非対称を条文の側から説明する。**§12.5 自体は書き直していない**。**2026-09-28 訂正**: 旧文は「1.1 候補として `errata.md` に記録済み」だったが、errata に §12.5 の項目は無く、指し先が実在しなかった）|
-
-**最小の解消方法（分類 1・提示の変更）**: **§12 を「人格権も扱う」ではなく
-「改変の自由を、著作権だけでは保証できない法域で保証するための条項」として提示する。**
-**mission creep への答えは、範囲の弁明ではなく OSD 3 との接続である。**
-
-**変更によって失うもの**: 無し（提示の変更のみ）。**条文は凍結中で触らない。**
-
-**残る gap**: **§12 が有効かどうかは、我々には決められない。**
-§12.2 は「不行使の約束」（ACD-1.4 では、それに加えて別の文の「同意」）であって、**それが人格権について各法域で有効かは弁護士の領域**である（同意については `QUESTIONS-FOR-COUNSEL.md` 問 3 (e)）
-（B1 と同じ壁）。**「無効かもしれない」と書いてある条項を、有効であるかのように書かない。**
-
-**外部確認**: **必要**（B1 と同じ）。**status: 分岐を記録済み・提示のみ調整可。**
-
----
-
-**2026-11-16〜17 に足した —— §12.2 の約束と同意の足場を、4 法域の条文と 1 人の弁護士の意見で狭めた（portfolio-30・法源は `rounds/`・我々の読み）。** B8 の「gap か mission creep か」は審査者の評価の問いで、条文では決まらない。ここで狭まったのは、その下にある「§12.2 は効くのか」の側である。
-(1) **4 法域とも、人格権を譲渡できない・放棄できないと定め、1.0〜1.3 の §12.2 が働く側になる**（1.4 草案は T101 で §12.2 の引き金を無くし、約束と同意を *"given for every jurisdiction, whether or not Section 12.1 has effect there"* と §12.1 に並べたので、1.4 ではこの分けは要らない・2026-11-19 追記）: 日本の著作権法 59 条（`rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt`）、フランスの CPI L121-1（*"Il est perpétuel, inaliénable et imprescriptible."*）、ドイツの UrhG 29 条 1 項（著作権そのものが移せない）、英国の CDPA 87 条 2 項（放棄には署名ある書面が要る）。
-(2) **4 法域とも、約束や同意の形を法の側が予定している**: ドイツの UrhG 39 条 1 項（変更の禁止は *"wenn nichts anderes vereinbart ist"*）と 29 条 2 項（39 条の人格権の取引を許す）、英国の CDPA 87 条 1 項（同意した行為は侵害でない）と 4 項（署名の無い放棄にも契約と禁反言の一般法が働く・人格権の章に限る）、フランスの L121-7（ソフトウェアの著作者は名誉や声望を害さない改変に反対できない）、日本の 60 条ただし書（死後の保護は著作者の意を害しない行為に及ばない）。
-(3) **残る核は同じ形で 4 法域に在る**: 包括的・無制限の事前の同意は、名誉や声望を害する改変・歪曲には届かないと読まれる —— ドイツの UrhG 14 条と Kreutzer 氏の *"global and unrestricted disclaimers"* *"about moral rights positions are invalid."*（通説として）、フランスの L121-7 の *"préjudiciable ni à son honneur ni à sa réputation"* の除外。§12.3（the Work に限る）と §12.5（偽の帰属は約束の外）は「無制限」より狭いが、届かない部分は §12.6 と §15.2 が受ける。
-**逆側**: 法律家の審査ではない。Kreutzer 氏は 1 人の弁護士の 2011 年頃の意見で、判決ではない。日本の不行使特約は実務の形で、効く範囲を判例で確かめていない。B8 の評価の問い（この条を「必要」と見るか「行き過ぎ」と見るか）は、どの法源でも答えられない。
-
-**2026-11-20 に足した —— ソフトウェアに限ると、「gap か mission creep か」の答えが法域で割れる（portfolio-30・条文は `rounds/2026-11-20-cdpa-1988-s9-s78-s79-s81-s84-s94-legislation-gov-uk-snapshot.txt` と `rounds/2026-11-19-jp-chosakukenho-19-20-30-4-tokkyoho-68-78-94-99-snapshot.txt`・我々の読み）。** 英国の CDPA は、氏名表示権を *"(a) a computer program"* に与えず（79 条 2 項）、同一性保持権も *"The right does not apply to a computer program or to any computer-generated work."*（81 条 2 項）とする —— 英国のコードには §12.1 と §12.2 が手放す相手の大半がもともと無く、残るのは偽の帰属を受けない権利（84 条）だけで、それは §12.5 が §12 の外に置く。**英国のコードについては、§12 は mission creep の側に近い**（害は無いが、働く場面がほとんど無い）。日本は逆で、同一性保持権はプログラムにも及び、外れるのは 20 条 2 項 3 号の *「特定の電子計算機においては実行し得ないプログラムの著作物を当該電子計算機において実行し得るようにするため、又はプログラムの著作物を電子計算機においてより効果的に実行し得るようにするために必要な改変」* だけ —— Sado 氏の *"not open source, at least not in Japan"*（上）は、この狭い除外の外の改変（機能の追加・削除）を指す読みで成り立つ。**日本のコードについては、§12 は gap を埋める側に在る。** ドイツは 69b 条が財産権の行使を雇用者に置くが人格権は従業者に残り、フランスは L121-7 がソフトウェアの改変への反対を名誉と声望の侵害に限る（ドイツの条文は `rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt`）。**有利な面**: 同じ §12 が、人格権の強い法域では gap を埋め、弱い法域では害なく空になる —— 1 つの文で両方の評価に答える形で、法域ごとに条を分けずに済む。**逆側**: 審査者が英国や米国の目で読めば §12 は余分に見え、B3（長さ）の費用だけが残る。どちらに見えるかは読み手の法域で決まり、我々には決められない。
-
-**2026-11-28 に足した —— 放棄・同意・不行使の約束の三層が 24 法域でどう立つかの集計（別の AI Muse の調査・PR 4329。2026-11-29 に portfolio-7f が数と語を直し、写しの在りかを足した）。** **写しの在りか**: 条文の写しが `rounds/` に在るのは、カナダ s.14.1(2)（`2026-11-19-canada-copyright-act-14-1-moral-rights-snapshot.txt`）、英国 CDPA s.79・s.81・s.87（`2026-11-16-cdpa-1988-s87-s90-…`・`2026-11-20-cdpa-1988-s9-s78-s79-s81-s84-s94-…`）、日本 著作権法 20 条（`2026-11-19-jp-chosakukenho-19-20-30-4-…`）、フランス CPI L121-1〜L121-7（`2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt`）、米国 VARA（`2026-11-16-us-ucc-vara-and-eu-trademark-snapshot.txt`）だけである。**ほかの条（シンガポール・フィリピン・ミャンマー・ブラジル・スペイン・東ティモール・カンボジア・ベトナム・インドネシア・ラオス・中国・オランダ・マレーシア・韓国・インド、ドイツ UrhG 42 条）は Muse の調査で読まれ、写しは置かれていない —— 条番号と語は我々が確かめていない。** 条は 1.4 の番号で書く（1.5 草案では §12.1 → 2.6、§12.2 → 2.5(c)・2.6、§2.8 → 7.2）。**放棄の層**: 放棄に条文の裏づけがあるのは 5 法域 —— カナダ s.14.1(2)（*“Moral rights may not be assigned but may be waived in whole or in part.”*、方式の定めなし・写しあり）、シンガポール s.382（書面と著作者の署名）、フィリピン s.195（書面の証書・195.1・195.2 の 2 つの無効事由つき）、ミャンマー s.21(b)（「特定の利用」についての署名のある書面の合意での行使の放棄だけ）、ブルネイ Emergency (Copyright) Order 1999 s.90(2)（*“Any of those rights may be waived in writing signed by the person giving up the right.”* —— s.90(3)(a) は特定の著作物・特定の種類の著作物・一般的な著作物、現存・将来の著作物に関する放棄も明文で認める。ACD §12.1 の包括的な放棄が最も条文に乗りやすい法域の一つ。官報 2000-02-26 号の逐語で確かめた、と Muse は書く —— `rounds/` に写しは無く、我々は照合していない）で、ドシエが既に持つ米国 VARA §106A(e)(1) と英国 CDPA s.87(2)（署名のある書面で**できる**・s.87(4) は書面によらない放棄に契約法と禁反言を残す）が加わる。放棄が効かない向きが確認できるのは 8 法域で、根拠は一様ではない —— 放棄不能を明文で定めるのはブラジル Art. 27（*irrenunciáveis*）、スペイン Art. 14（*irrenunciables*）、東ティモール Art. 32(2) の 3 法域。フランス L121-1（*perpétuel, inaliénable et imprescriptible*・写しあり）とカンボジア Art. 19（*“The moral right of the author is perpetual, inalienable, undistrainable and imprescriptible.”*）は「永久・不可譲・時効にかからない」と定め、放棄不能はその読みと学説による。ベトナム Arts. 45(2)/47(2)、インドネシア Art. 5、ラオス Art. 100 は譲渡・許諾の禁止を定めるだけで、放棄の合意の有効性はベトナムでは学説が対立し裁判例が無い。オランダ Art. 25(3) は (d) だけを放棄の対象から外し、(a) は放棄でき、(b)(c) は改変の範囲で放棄できるので、「放棄を認めない」の列には入らない（部分的に放棄できる法域）。**中国とドイツは明文ではない**: 中国は第 10 条が人格権を許諾・譲渡できる権利の列の外に置くだけで、ドイツは包括的・無制限の放棄を通説が無効とする（BGH I ZR 179/22・2023-06-15・Microstock-Portal: 帰属を表示させる権利は *"in seinem Kern unverzichtbar"*（Leitsatz (a)）で、核の外では契約で放棄・同意できるが *"Solche Vereinbarungen unterliegen allerdings Grenzen"*（Leitsatz (b)）。衡量では、著作者が *"sich pauschal und dauerhaft zum Verzicht auf die Ausübung seines Namensnennungsrechts verpflichtet hat"* かを不利に数える（Leitsatz (c)・Rn. 22）—— ACD-1.4 §12.1・§12.2 の包括的で撤回できない（§2.2）放棄と同意は、その不利な側に在る。有効とされた理由のうち、作品の削除で将来に向け表示の権利を取り戻せたことと、F. のライセンシーに対してだけだったこと（Rn. 37）は控訴審の理由で、BGH は Rn. 38 で是認しただけである。写し: `rounds/2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt`（Betriebs-Berater の転載からの逐語の片・portfolio-cb が 2026-11-29 に取得・BGH の公式の掲載ではない）。）。（PR 4329 の原文は、中国とドイツを含めて「明文で禁じられるのは 11 法域」と書いていた。2026-11-29 に portfolio-7f が 9 法域に直し、同じ日に Muse（PR 4432）が内訳を分解して 8 法域とし、オランダを部分的に放棄できる法域とした。） **同意の層が最も運ぶ**: 侵害を「著作者の同意なしに」の形で書く条に §12.2 の同意が当たるのは 7 法域（マレーシア 25 条 (2)、ラオス 102 条、中国 第 10 条の修改权の定義——ソフトウェアについては、计算机软件保护条例 第 8 条 (三) の修改权の定義には授権の語が無く、同意の足場は一般法に依存する——、日本 20 条 1 項（*意に反して*・写しあり）、カナダ 28.1 条、東ティモール 34 条、フィリピン 197 条）。ただし包括的・事前の同意が有効かには、ミャンマー s.21(b) の「特定の利用」とドイツの BGH の線が上限を置く —— §12.2 は Work に限る（§12.3）が、Work のあらゆる利用・あらゆる利用者への包括的な同意で、「特定の利用形態に限った」ものではない。 **ソフトウェアで人格権が法定で絞られるのは 9 法域**（24 のうち。**過半ではない** —— PR 4329 の原文は「過半」と書いていた）: 英国（CDPA s.79(2)(a)・s.81(2) —— プログラムには氏名表示権も同一性保持権も及ばない・写しあり）、東ティモール 38 条、ブラジル Lei 9.609 Art. 2 §1、韓国 13 条 (2) 3・4 号、インド s.57(1) 但書、シンガポール（完全性の権利なし）、カナダ 28.2 条 (1) の害の要件、スペイン 14 条 (4)、オランダ 25 条 (1)(a)〜(c) の合理性の留保。 **死後の行使者への約束の拘束は全法域で未検証**: 1.4 §12.4（1.5 草案 7.2(c)）が死後の行使者を「法の許す限り」縛るが、行使者が当事者でない約束にどこまで縛られるかは、どの法域でも確かめていない。ただし同意・放棄の層では、シンガポール Copyright Act 2021 s.387(2) が、著作者の同意・放棄はその personal legal representative を拘束すると明文で定める（Muse が逐語を確かめたと書く・`rounds/` に写しは無く、我々は照合していない）。**撤回権は放棄・同意・不行使の約束のどれでも封じられない**: ドイツ UrhG 42 条、フランス L121-4（写しあり）、スペイン 14 条 (6)、ブラジル Art. 24(VI)、東ティモール 36 条。 **逆側**: (1) オーストラリアの人格権（Copyright Act 1968 Part IX）は `jurisdictions.md` §9c に反映済みだが、この集計の三層の数えにはまだ入れていない。ブルネイ・シンガポール・イタリア・スペイン・スイスの人格権の逐語は、Muse が 2 度目の調査で取ったと書き、上記の数え直し（ブルネイの追加・8 法域の内訳の分解）はそれに拠る —— 写しは `rounds/` に無い。(2) 写しの無い 18 法域の条は、我々の側では一次資料に当てていない —— この段は Muse の読みの記録で、条番号の 1 つでも違えば数が動く。(3) **B8 の評価の問い（§12 を「必要」と見るか「行き過ぎ」と見るか）は、この集計では答えられない** —— 集計が狭めたのは、その下の「§12.2 は効くのか」の側、放棄・同意・約束の三層の当たり方だけである。
+§B8（§12 人格権・gap と mission creep の両方で名指しされている）の本体は `ACD-OSI-BOTTLENECKS-B8.md` に在る。2026-11-30 にこの file が byte の advisory（200,000）を越えたので、深掘りの節で大きい B3 と B8 を丸ごと移した（本文は無改変・索引の表と英語の索引の行はこの file に残る）。B8 の追記はそちらへ書く。
 
 ## B9 —— §7 データベース権。「未検証・削除候補」だったので、検証した。**削除しない**
 
@@ -422,104 +365,7 @@ Chestek 氏が engage しなかった 2 例は**ライセンス本文**の語数
 
 **2026-11-23 に足した —— 前文の形は、審査の側が勧めた形に在る（5e の読み・`~/osi-archive-cache/license-review-2020-December.txt` の OIN License の会話）。** Roland Turner 氏 2020-12-27: *"The usual way to handle this in the construction of legal instruments is to shift statements of principle into a preamble, either a section specifically headed Preamble (e.g. Gnu licenses) or"* recitals で、*"Either is fine"*、*"Without this relationship, a court is going to have real trouble discerning the intentions of the parties."* 委員長だった Russ Nelson 氏も同じ日に *"If it's not a restriction, it does not belong in the license. It might go into a preamble, but it should be phrased in the form of encouragement, not agreement."*。ACD の前文は見出しで作用の条から分かれ、*"Sections 1 to 16 are the operative terms. This preamble is not, and nothing in it qualifies them."* で閉じる —— Turner 氏の勧めた形で、理由を条から外して前文へ移した 1.4 の作業（入口の "Reasons ACD-1.4 no longer gives in its own words"）も同じ線に在る。**逆側**: (i) 前文の第 1 段は出典の無い経験の言明（承認済みのライセンスは学習について沈黙する、など）を持つ。(ii) Nelson 氏の「約束でなく奨励の形で」に照らすと、前文の *"It gives away, once and without conditions"* は約束の形に近い。(iii) Turner 氏の同じ通は *"explicitly wording in the fashion of a license condition and then rowing it back in the following paragraph invites abuse"* と続く。ACD の「Section N … is not a condition upon You」の文は条件を言ってから引っ込める形ではないが、§16.4 の末文のように条件の語と打ち消しの語が 1 文に並ぶものは、読み手によってはその型に見える（1.5 の点検の候補・5e へ送った）。
 
-## B3 —— 長さ。測定が解消経路を示した
-
-**版の注（2026-11-29）**: この節の条番号と語数は、2026-09 に ACD-1.0 の本文を測ったもの（1.0 の §2.9・§15・§16・§1.10・§2 の語）。1.4 では条番号と語が変わった（例: 1.0 §2.9 の `not executory` の分類は E5・E30 で外れ、1.4 §2.9 は別の文）。1.4 の長さの権威は register の B3 の行と `ACD-1.0.submission-reference.md` の文長の行。
-
-**なぜ承認上の問題か（事実）**: Chestek 氏が長さを理由に engage しなかった記録が **2 件**ある（2024-10 は委員長として・2026-06 は委員として） ——
-*"approximately 4500 words … **I have not read these licenses in detail**"*（2024-10-05）と
-*"3888 words … **excessively wordy** … not a good candidate for approval"*（2026-06-23）。
-**ACD-1.0 は 4,896 語**（本体 4,574）で、**両方より長い**。
-
-**測定（本体 4,574 語・2026-09-09）**
-
-| 区分 | 語数 | 割合 |
-|---|---|---|
-| **gap 部**（§6 ML/TDM 282・§8 特許 583・§9 機械生成物 176）| **1,041** | **23%** |
-| **machinery 部**（§1 575・§2 558・§13 108・§14 98・§15 328・§16 356）| **2,023** | **44%** |
-| その他（§3 §4 §5 §7 §10 §11 §12）| 1,510 | 33% |
-
-**最小の解消方法（分類 2 / 3 / 4・gap 損失ゼロ）**
-
-| 対象 | 語数 | 削れる理由 |
-|---|---|---|
-| §2.9 | 111 | *"not executory"* は forum が決める分類（**E5 が既に記録**）。事実だけ述べて結論を落とす |
-| §15.2 / §15.3 / §15.5 / §15.6 | 168 | 単複・contra proferentem・沈黙・代理否認。**MIT / 0BSD は 1 つも持たない** |
-| **§16.4 + §16.5** | **165** | 改変した本文を同じ名と識別子で頒布することの制限と、翻訳の例外。**落とすと E2 / E3 / E12 と #108 隣接も同時に縮む** |
-| §1.10 "Reservation" の inline 化 | ≈40 | 使用箇所は §6.2 / §6.3 のみ |
-| §2.5 の圧縮 | ≈45 | estoppel は §2.2 の irrevocable と重複が大きい |
-
-**合計 ≈529 語（本体の 12%）。** ← **2026-09-09 に実際に置換文を起草して数え直した結果、正しくは 306 語（6.7%）である**（内訳と起草文は `ACD-1.1-CHANGELIST.md` §2.6）。**見積もりは 42% 外れていた** —— 節の大きさを削減量として数えたためで、§2.9 は事実を残すので 56、§15.5 は統合なので 57、§16.4+§16.5 は書き足すので 45、**§1.10 の inline 化は撤回**（"Reservation" は §2 でも使われており、74 語の列挙を3 箇所へ展開すれば長くなる）。
-
-**そしてこれで足りないことが分かった** —— 改定後は全体で約 4,590 語で、**Chestek 氏が engage しなかった 2 例（3,888 / 約 4,500）をどちらも下回らない**。**B3 は「無駄を削る」問題ではない。** そして **(b) 構造変更（説明的な節を附属文書へ出す）も成立しない** ——測って否定した（`ACD-1.1-CHANGELIST.md` §2.7）。**附属文書は審査対象ではないので移せるのは「争われても条文で答える必要がないもの」だけ**だが、引用密度が最も低い 4 節（§14 責任制限 / §13 無保証 / §5 不行使の合意 / §15 解釈・可分性）は**どれも移せない**（無保証条項の不在は permissive ライセンスとして成立しない／§5 は §3 が無効な場合の受け皿で§4.4 と対の中核主張（2026-11-29 注: 「受け皿」は 1.4 の構造と合わない —— 1.4 §2.4 は §3〜§6 を互いに独立に並べ、§4.4 は `not as a fallback for it` と書く。移せない理由は、§5 が §3 の成否に依らず働く足場であることの方）／§15.4 は他条が名指しで参照）。
-
-**残る道は (c) 本文内での圧縮のみで、対象は §1 + §2 + §15 + §16 = 1,797 語（本体の 39%）。**
-**3,888 語を下回るにはこれを半分以下にする必要があり、gap を損なわずに可能かは未実証。**
-**実際に最大の定義 3 件を書き直して測った（§2.8）—— 228 → 182 語＝ 20%、意味の変化なし。**
-**その率を機構部 1,797 語すべてに外挿しても約 360 語**（外挿であって測定ではない）で、
-§2.6 の 306 語と合わせて **4,896 → 約 4,230 語。3,888 語には届かない。**
-
-**2026-09-10 夜・実物で確かめた**（**語数はその後の errata 修正で動いた** —— 権威は草案自身の宣言と Check 468。2026-09-11 実測 **4,866 語**）: 1.1 草案は **4,742 語・77 条**（1.0 は 4,896 語・82 条）で、
-**正味 −154 語（3.1%）にしかならなかった。** 内訳は **機構部で −302**、
-**正確さのために +148**（E12 の notice の限定 +18 / E16 の opt-out 可視化 +55 /
-E15 の因果の限定 +75）。**削減の半分が、欠陥を閉じる語で相殺された。**
-
-**そこから出る、B3 についての最も重要な事実**: **長さは正確さと直接競合する。**
-**「短くする」を目標にすると、閉じるべき欠陥を閉じない方向へ圧力がかかる。**
-我々は**正確さを選んだ**（言い過ぎを削るのに語が要るなら、語を足す）。
-**したがって B3 は successor でも解消されない。**
-
-**🔴 2026-09-24 追記（上の 4,742 / 4,866 は凍結前の途中値だった）**: **凍結された 1.1 は 5,051 語・78 条で、1.0（4,896 語）より +155 語（+3.2%）長い。** 1.2 草案は**その時点で** 5,299 語・80 条（+403 語・+8.2%）だった。**草案は伸びるので現在値は草案冒頭の申告を読むこと**（Check 468c が実測と照合する・2026-09-26 時点は 5,335 語）。1.1 は凍結 pin が実測と一致させている。**この節は「1.1 で −154 語」までしか書いておらず、successor が 1.0 より短いと読める状態で止まっていた。** **結論（縮められるが答えきれない）は変わらない。変わったのは向きで、successor は実際には長くなり、長さは正確さと競合するという上の事実を実物が裏づけた。**
-
-**2026-11-04 追記 —— 語数ではなく読みの分岐を対象に、1.4 草案で試した（`ACD-1.4-CLARITY-TRIAL.md`）。** 採用したのは −157 語（§2.8・§12.4 の理由の文 −79 / §13.2 への案内と §11.4 の理由の文ほか −63 / §1.3 と §9.1 のパラメータの名指し −15）で、本文が自分で作っていた反対解釈の分岐が 3 件と、§4.6 の指示語の分岐が 1 件消えた。草案全体は 1.3 の 5,443 語より短くなった（現在値は草案冒頭の申告が権威）。
-**⚠ 逆側**: 理由の文 9 件のうち 6 件は残した。§6.5 前半と §8.4 は審査者向けの文書が本文の言葉として引いており、§11.3 は §9.4 が指す理由そのもので、§8.3 は操作条項の指示語の先である。**理由の文は反対解釈の種であると同時に、我々の答えの置き場でもある** ——四隅の原則（#124）のもとでは、外すと答えが本文の外へ出る。**−157 語は本文の約 3% で、下の結論は変わらない。**
-
-**🔴 2026-11-24 —— 下の結論は「削る」案だけを測ったもので、「同じことを 1 度ずつ述べ直す」案を測っていなかった（6c の指摘・§1.480）。** 1.5 草案（T146・`ACD-1.5-CLARITY-TRIAL.md` §12）は、1.4 の 80 条を 50 条にまとめ直して、載せた日に **3,168 語**（その後の束で動いた。現在値は草案の道具が測る）（題名から・空白区切り。第 1 条から *END OF TERMS* の手前までは 3,157 語）になった。GPL-3.0（5,644・4,617）より題名から 2,476 語、条文で 1,460 語短く、Chestek 氏が 2026-06 に長さを理由に挙げた 3,888 語も下回る。45 語超の文は 1.4 の 28 / 191 から 4 / 144、最長の文は 93 から 51 語（`measure_clause_clarity.py`）。意味が動いた所は `ACD-1.5-CHANGELIST.md` の「T146 で意味が動く所」に 1 行ずつ在る。
-
-**効く理由は短さでなく「2 度言わない」こと**（Chestek 氏 2026-01-24・§1.481）で、提出文で短さを承認の理由に立てない —— Perens 氏 2017-10-23 は、同じ効果で短いだけのライセンスの承認を *"an active disservice to the community"* と書いた。 **2026-11-26（§1.493）**: 2019 年以降の決める側の通を書き直しの語で拾うと、効果を変えずに短くしただけの書き直しを受け入れた文は見つからず、2026 年に見た書き直しは *"a poor attempt at rewriting the MIT license"* と呼ばれた（Chestek 氏 2026-03-29・AIAL v2）。受け入れられた平易な書き直しの Blue Oak（2024 承認）は、法律家が書き、特許の許諾という機能を足していた（Villa 氏 2023-11）。**逆側**: 1.5 は他人のライセンスの書き直しでなく同じ steward の次の版で、OSI は版の更新を受け入れてきた（MPL 2.0・EPL 2.0）。1.5 は効果の差を 31 項、公開の一覧に挙げており、「効果を変えずに短くしただけ」ではない（その分、効果の差の記録を問われる）。**逆側の逆**: Blue Oak の受け入れの条件（法律家が書いた）は ACD に無い（B1）。
-
-**逆側**: (1) 凍結していない。提出対象は ACD-1.4 のままで、1.4 については下の結論が立つ。(2) AI のモデルが 1 日で書き直した本文で、法律家も第三者も読んでいない。文脈なしの読みは agent のもので、人の審査ではない。(3) 2 か月の敵対的な検査を受けた 1.4 の文を置き換えた —— 回帰試験は開いた欠陥を 20 件あまり見つけて直したが、見つけられなかったものが無いことは示さない。(4) 理由の文を外したので、審査者の問いに本文の言葉で答える場所が減った。(5) McCoy Smith 氏 2019-05-11 は、複雑さそのものは却下の理由でなく、曖昧さを生む単純さは理由になると書いた。長さが答えになるかは、曖昧さが増えていないときだけである。
-
-**2026-11-24 までの結論（削る案について・提出対象の 1.4 に当たる）: B3 は「解消できる項目」ではなく「縮められるが答えきれない項目」である。**
-gap 部 1,041 語を削れば届くが、**それは B10（新規性の根拠が残っているか・最高位）を
-悪化させるので取引として成立しない。** **残る緩和は本文の外にある短い入口だけ**で、
-2026-09-09 の実測では送る文面 972 語 / 入口ページ約 1,900 語（**同日の B13 の表は 2,402 語で、git の同日版も 2,402 語。約 1,900 は誤り**）/ objection-map 653 語（`wc -w`・空白区切りなら 634。数え方は B13 の表の注）＝
-**審査者が最初に触れる面は本文の 1/5 だった。**
-**⚠ 2026-09-24: 送る文面は 1,362 語になった**（+40%・現在値の権威は `submission.md` §B.0 の見出しで、Check 460 (p) が実測と照合する）。増えた分は来歴と弱点の開示であって削れる無駄ではないが、**唯一の実効的な緩和である短い入口が、本文の 1/5 から 28% へ伸びている。**
-**successor 候補の置換文は 7 件・約 350 語・gap 損失ゼロ**（§2.6 + §2.8）。
-
-**より大きな再設計**: §1 の定義 10 件のうち `Contribution`（§2.6 のみ）と
-`Machine-Generated Material`（§9 のみ）を使用箇所へ inline すると更に ≈100 語。
-**ただし §1 は前方参照が 3 件ある（E13）ので、並べ替えと同時に行う。**
-
-**変更によって失うもの**: §15.2〜§15.6 は「争われたときの防御」であって「許諾の内容」ではない。
-**失うのは防御であって gap ではない。** §16.4 を落とすと**識別子が固定テキストを指す保証**が
-消える —— これは §16.4 の目的そのものなので、**代替（凍結 + 公開 digest）で置き換えられるかを
-検討してから決める。**
-
-**変更後も残る gap**: §6 / §8.4 / §9 は 1 語も触らない。**23% がそのまま残る。**
-
-**副作用・新たな反論**: 短くすると「防御が薄い」と読まれうる。ただし
-**MIT・0BSD・Unlicense はいずれもこの種の防御を持たずに承認されている**ので、
-**先例のある方向への移動である。**
-
-**外部確認**: 不要（AI だけで前進可能）。**status: successor candidate 化済み** ——条項ごとの判定は `ACD-1.1-CHANGELIST.md` §2.5。
-
-**⚠ 見積もりを 1 件撤回した。** 当初「§16.4 + §16.5 を落として 165 語」としたが、§11 の問い（**これが無いと何が壊れるか**）を当てると **§16.4 は登録されるまでの橋**だと分かった ——MIT / 0BSD / Unlicense が同じ条項を持たないのは **SPDX と OSI がテキストを固定しているから**で、**ACD-1.0 はまだどちらにも載っていない**。**削除ではなく §16.5 を §16.4 へ統合**し、節約は 165 → **≈85 語**。**総計 ≈529 語は据え置き**（他候補の内訳で吸収）。
-
----
-
-**2026-11-16 に足した —— 長さを確かさの代価とする読みと、その逆（`review-readings-2.md` §1.255・portfolio-2f・どちらも参加者の発言）。** Ian Lance Taylor 氏 2004-02（`license-discuss`）は AFL について *"rather more likely to be legally sound. However, for that very reason, it is much longer."* と書き、同じ月に Alex Rousskov 氏は *"new 100 page legal license attached has fewer chances succeeding in real world, no matter how many lawyers are happy"* と書いた。**ACD への当たり方は半分**: Taylor 氏の読みは、長さが法律家の起草から来る確かさの代価だという前提に立つ。ACD は法律家の起草ではない（B1）ので、長さを確かさの印として引くことはできない。Rousskov 氏の側（長いものは実際には使われにくい）は、そのまま当たる（B2）。**同じ向きの 2 つ目の記録は、構造が長さを生むと言う**: Rick Moen 氏 2015-10-02（`license-discuss`・`review-readings-2.md` §1.256）は CC0 を、献呈が効かない法域で働く許諾を含むので確かだと評し、*"(On the gripping hand, this causes its full text to be lengthy.)"* と添えた。こちらは法律家の起草を前提にせず、献呈＋許諾という構造が長さを生むと言うので、§3＋§4＋§5 を並べる ACD にはより当たる。**逆側**: 構造が長さの理由になっても、ACD は CC0 の約 5.6 倍で（長さの行）、構造だけでは説明しきれない。
-
-**2026-11-16 に足した —— 複雑さを理由に却下すべきだった、という委員会側の振り返り（`review-readings-6.md` §1.458・portfolio-9b）。** Richard Fontana 氏 2016-08-20（`license-discuss`・opensource.org のアドレスから・NOSA 2.0）*"Possibly, in retrospect, the better approach with NOSA 2.0 would have been to outright reject it as being way too complex with a number of likely or actual fatal problems."* **理由は連言である**（複雑すぎる、かつ致命的な問題を多く持つ）—— Chestek 氏の長さの文（#116）と同じく、片方だけを取らない。ACD の長さは前者に当たり、後者は B1（法律家の審査が無い）の側の問いになる。**逆側**: 逆向きの評も記録に在る —— Nelson 氏 2008-01 の委員会報告 *"Rosen suggests that this license is worthless because it is too simple."*（Boost について）。短すぎても長すぎても批判されうる。
-
-**2026-11-23 に足した —— 新しいライセンスに求められる明確さの水準と、法が既に定めることを条に書くことへの問い（`review-readings-6.md` §1.459・portfolio-d7）。** Josh Berkus 氏 2015-06-12（`license-review`・TOPPERS）*"If this were not a legacy license, I would push to replace that with the phrase "one of the following two conditions" just to make it completely clear.  Given that it is legacy (and thus, already in use with that wording), I think a framing paragraph on the OSI page is sufficent."* —— 使われてきた旧来のライセンスには語のぎこちなさを許し、新しいライセンスには「完全に明確」を求めた。ACD は新しく、使用も 1 件なので、高い側の基準が当たる（B2・B13）。Karl Fogel 氏 2014-06-30（NASA の審査の委員会報告）*"In general, I worry about building trademark-law-type provisions into licenses that are really about copyright"* —— ACD-1.4 の §11.3 と §11.4 は、法が既に定める限界（偽りの表示・他人の権利）を条で述べており、告知の形であっても「要るのか」が長さの論点として向く。**逆側**: Brian Behlendorf 氏 2004-09-28 は、Apache が商標の文を禁止から告知（*"nothing gives you the right to use"*）に変えた後、*"So far, we have not noticed a change in behavior of licensees due to the change of license"* と書いた。ACD-1.4 の §11.1 はその告知の形に在る。Perens 氏 2010-04-05 の *"The ultimate purpose of a license is to guide the judge in his or her ruling."* は、条を足して読みの分岐を閉じる作業を支える側に在る（ただし、裁判所の目で読んだのは法律家ではない・B1）。
-
-**2026-11-23 に足した —— 「効果の無い語は置くな」と「条件か否かを書け」は同じ人の文で、ACD の説明の文はその間に在る（`review-readings-6.md` §1.461・portfolio-d7）。** Pamela Chestek 氏 2020-12-26（OIN License）*"If the words aren't meant to have any effect, they shouldn't be there."* —— ACD-1.4 は条の効果を述べ直す文を多く持つ（§11.3・§11.4 の *"states a limit of the Dedication's reach; it is not a condition upon You"*、§16.4 の *"Both provisos are conditions upon distributing the text, not upon any use of the Work"*）。**逆側**: 同じ人が翌年の 2021-06-09（3D Slicer）に問うたのは *"The question was whether the phrase in the 3D license is a condition on the copyright grant or not."* で、条件でなければ書いておけ、という向きである。Lawrence Rosen 氏も同じ日に *"In my license, intentionally, only the licensor makes promises!"* と書き、AFL / OSL は条件でない文を条件でないと明記した。ACD の述べ直しの文は、条件か否かを決める働きを持つときは置き、持たないときは置かない —— この基準で条ごとに当てるのは 1.5 の試作の候補である（5e へ送った）。上の Berkus 氏 2015 と同じ線を、Richard Fontana 氏 2019-05-17（LBNL BSD の旧来の承認）は明文で書いた: *"I believe we have higher standards around open-ish license drafting quality today than we had ~15 years ago"* —— ACD は新しいライセンスとして、高い側の基準で読まれる。
-
-**2026-11-16 に足した —— 撤回不能を繰り返して述べることは「少し冗長」と読まれうる（`review-readings-2.md` §1.260）。** Josh Berkus 氏 2025-08-15 の MIT-I への文（全文と逆側は `review-precedents.md` §1.47）。ACD は撤回不能を §2.2・§3.1・§4.1・§8.1 の語と §10.4 で述べる。語数を減らす候補になるかは 1c の判断（2f の振り分け）。**逆側**: 4 か所はそれぞれ別の権利（献呈・放棄・著作権の許諾・特許の許諾）に付いていて、1 か所にまとめると、どの権利が撤回不能かの読みが割れうる。
-
-**2026-11-18 に足した —— 法的な不確実性を減らし、読みを一意にする試作は、語を足して買う（portfolio-30・数は草案の冒頭の *"This draft:"* の語数 —— `sync_stated_counts.py` が実測で揃える —— を commit ごとに読んだ）。** 2026-11-16 の T81 の前の草案は 5520 語、2026-11-18 の main（T96 の後）は 5623 語で、2 日の試作（T81〜T96）で +103 語。各試作の増減（その commit の前後の草案の冒頭の語数の差・2026-11-18 に測った）: 足した側 —— T82（§14.1・法が除外を許さない故意・重過失・人身の責任の除外・反例での直しを含め +29）、T90 と T91（§5.1 の不当利得、§5.2 末段の同梱した写し・2 巡を含め合わせて +30）、T94（§8.1・§8.4・4 法域の特許法の行為の語・+6 —— 申出を裸の *offer* にして短くした）。削った側 —— T92 と T93（§15.3 の第 2 文を外す −21 と、§5 の「許すと称する」+8 で、合わせて −13）、T80（§8.4 の閾値の理由・−12）。束 1（T97〜T99・+20）は反例待ちで、この数に入っていない。**読み**: 語の多くは「法域ごとに違う法の語に名指しで当てる」か「割れる読みを 1 つに閉じる」ために足され、どれも CHANGELIST の行が理由と逆側を持つ。B3 の上の段（Moen 氏 2015 の「構造が長さを生む」）と同じ向きで、確かさの費用として説明できる。**逆側（重い）**: 長さそのものが審査者の負担で（Fontana 氏 2016 の「複雑すぎる」・上の段）、+103 語は 1.3 → 1.4 の差（5443 → 5623・+180）の半分を超える。一意化の試作が足した語が、新しい割れを持ち込むこともある（T96 の §1.7 は 30 の反例で直した）—— 足す前に、閉じる読みが本当に立つかを反例で当てる手順が、長さの側の歯止めになっている。
+§B3（長さ・測定が解消経路を示した）の本体は `ACD-OSI-BOTTLENECKS-B3.md` に在る。2026-11-30 にこの file が byte の advisory（200,000）を越えたので、深掘りの節で大きい B3 と B8 を丸ごと移した（本文は無改変・索引の表と英語の索引の行はこの file に残る）。B3 の追記はそちらへ書く。
 
 ## B12 —— class 9（2026-11-07 に 11 から移した）
 
