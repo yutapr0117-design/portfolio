@@ -418,6 +418,10 @@ def run(ctx):
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
     )
     _bad489 = []
+    import doctest as _dt489
+    import _lib_rounds_inventory as _inventory489
+    if _dt489.testmod(_inventory489).failed:
+        _bad489.append("在庫へ追加する4列1行と日付の対照が失敗")
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),

@@ -37,6 +37,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Audience-specific notes
 
+Check 489 は在庫への追加行の doctest も回す。4列の1行、日付キーとの一致、pipe のエスケープを照合し、書込み前の下見と本書込みが同じ入力規則を使うことを守る。
+
 ### For AI agents（次担当）
 - 役割タグ: `check-split`, `ci`, `verify-chain`, `phase30`
 - 残ターゲット（freevars4-clean）: 341-343(3) / 349(1) / 357-359(3)。以降は ctx-enrich（style/html glob）か helper 同梱が必要（handoff §0 参照）。

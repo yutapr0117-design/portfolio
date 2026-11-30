@@ -44,8 +44,46 @@ def all_text(rounds: Path) -> str:
     return "\n".join(p.read_text(encoding="utf-8") for p in inventory_files(rounds) if p.exists())
 
 
+def row_problem(key: str, row: str) -> str | None:
+    r"""追加する行は日付の合う4セルの1行。入力文の pipe や改行で列・行を増やさない。
+
+    >>> row_problem('2026-11', '| 2026-11 | archive | note | `source.txt` |') is None
+    True
+    >>> row_problem('2026-11', r'| 2026-11 | archive | left \| right | `source.txt` |') is None
+    True
+    >>> row_problem('2026-11', r'| 2026-11 | archive | left \\\| right | `source.txt` |') is None
+    True
+    >>> row_problem('2026-11', '| 2026-11 | archive | left | right | `source.txt` |') is not None
+    True
+    >>> row_problem('2026-11', r'| 2026-11 | archive | left \\| right | `source.txt` |') is not None
+    True
+    >>> row_problem('2026-11', '| 2026-11 | archive | note\nmore | `source.txt` |') is not None
+    True
+    >>> row_problem('2026-11', '| 2026-11 | archive | note\rmore | `source.txt` |') is not None
+    True
+    >>> row_problem('2026-11', '| 2026-10 | archive | note | `source.txt` |') is not None
+    True
+    >>> row_problem('2026-11', '| 2026-11 | archive | `source.txt` |') is not None
+    True
+    >>> row_problem('2026-11', 'prefix | 2026-11 | archive | note | `source.txt` |') is not None
+    True
+    """
+    if "\n" in row or "\r" in row:
+        return "在庫へ追加する文は1行に限る（改行を含めない）"
+    # 偶数個の backslash は pipe を escape しない。文字列自体を書き換えず、列の境を数える時だけ畳む。
+    cells = re.split(r"(?<!\\)\|", row.replace("\\\\", ""))
+    if len(cells) != 6 or cells[0].strip() or cells[-1].strip():
+        return "在庫へ追加する行は4列を | で囲む（セル内の | は \\| と書く）"
+    if cells[1].strip() != key:
+        return f"在庫の追加位置の日付 {key} と行の日付 {cells[1].strip()} が違う"
+    return None
+
+
 def insert_row(rounds: Path, key: str, row: str, date_re: str = r"\d{4}-\d{2}(?:-\d{2})?", write: bool = True) -> tuple[Path, int]:
     """key (YYYY-MM か YYYY-MM-DD) の帯の分冊へ、日付の位置で row を差し込む。返り値は (分冊, 差し込んだ行の 1 つ前の行番号)。"""
+    problem = row_problem(key, row)
+    if problem:
+        raise ValueError(problem)
     path = band_file(rounds, key)
     text = path.read_text(encoding="utf-8")
     found = list(re.finditer(rf"^\| ({date_re})[^|]*\|.*$", text, re.M))

@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_rounds_inventory.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-23
+last-updated: 2026-11-30
 canonical-ref: LICENSES/rounds/README.md (在庫の入口) / LICENSES/rounds/INVENTORY-*.md (分冊)
 ---
 
@@ -30,6 +30,8 @@ insert_row(ROUNDS, "2008-03", "| 2008-03 | `license-review` | … | `….txt` |"
 ## Constraints
 
 帯の規則はここにだけ書く（Check 465 と 3 つの道具が読む）。帯の境は行の数でなく年で決める。
+
+追加する `row` は、`key` と同じ日付を先頭セルに持つ4列の1行に限る。セル内の pipe は `\|` と書き、改行を含めない。`write=False` の下見でも同じ検査を行い、不正な入力は `ValueError` で止める。既存の在庫行は変更しない。`add_round` と `add_law_snapshot` は下見のエラーを、写し・mirror・在庫の最初の書込み前に表示する。
 
 ## Change impact
 
