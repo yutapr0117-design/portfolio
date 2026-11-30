@@ -48,6 +48,7 @@ npm run mutation-probe  →  python3 .github/scripts/mutation_probe.py
 - **複数文字の下位 Check にも帰属する**（2026-12-01）。`Check 468ab` を名指す mutation を「名指し無し」と扱わない。登録済みの草案 §9.2 の mutation は、旧実装では語数・幅の error だけで caught になった。`468ab` の代わりに別の Check だけが発火したら MISATTRIBUTED とし、ADVISORY の番号解析も同じ粒度にする。
 - **安全性**: try/finally で必ず復元 + 全実行後の gate GREEN 確認
 - **baseline・復元確認・全体への fallback は全 Check を走らせる**（2026-12-01）。親の `CHECK_ONLY_MODULE` を子へ持ち越さず、module を絞るのは `run_gate(only)` が明示された呼出しだけとする。別の面に在る実行前からの ACD の不整合を、内部の高速化用の環境変数で検査から外さない。
+- **安全性**: 通常の例外は try/finally で復元し、全実行後に gate GREEN を確認する。SIGTERM / SIGINT は下の中断経路で処理する。SIGKILL や電源断には Python の復元処理が実行される保証が無い。
 - **Check 10**: py 構文妥当 / **Check 108**: docs/files mirror bijection (本ファイルがその mirror)
 - **e2e 子プロセスへ渡す env は 2 つ**（どちらも `probe_env` で明示・**Check 416 (d)** が (2) を機械強制）
   1. `MUTATION_PROBE=1` — service worker を block する。sw.js の SWR キャッシュが「壊す前」の旧 JS を
@@ -80,3 +81,12 @@ npm run mutation-probe  →  python3 .github/scripts/mutation_probe.py
 ## 検証範囲の明示
 
 基準線・全体での取り直し・復元確認で `run_gate()` が環境を作る際、親プロセスに残った `CHECK_ONLY_MODULE` を必ず取り除く。対象を明示した `run_gate(only=…)` だけが絞込みを指定する。親の環境自体は書き換えない。
+## 中断と復元の順序
+
+CLI 実行中の SIGTERM / SIGINT は中断要求として記録する。signal handler で例外を投げて復元の書込み自体を中断しない。検査の待機点で子プロセスを止め、その後に既存の finally が現在の mutation を戻す。consistency と e2e の両方に同じ処理を使い、連続した signal でも cleanup を途中で打ち切らない。
+
+Linux の CI / ローカル実行では `/proc` の親子関係と開始時刻から既存の子孫を記録し、Playwright のように別の process group へ移る子孫も停止対象にする。開始時刻は PID の再利用を避ける照合に使う。1 秒の終了猶予の後も生きている捕捉済みの子孫は強制終了し、検査の出力を回収してから復元へ進む。POSIX の子 command は専用 process group に置く。TERM handler が直前に新しい孫を生成して孤児化させる競合など、探索前に親子関係が失われた任意の子孫まで全て止める保証ではない。
+
+中断は `INTERRUPTED` と表示し、SIGINT は 130、SIGTERM は 143 で終了する。捕捉成功の件数や `Net is healthy` の結論には加えない。これは中断した検査を完了扱いにするものではない。SIGKILL / 電源断からの復旧や、検査外で独立して起動されたプロセスの管理は対象外。
+
+Check 489 から `mutation_interrupt_selftest.py --self-test` を実行する。実 runner を一時 repository へ写し、正常実行、両 signal、連続中断、baseline 中断について、復元・子孫停止・停止より先に復元しないこと・終了コード・結論を確認する。実 repository や凍結資料へ mutation を当てない。
