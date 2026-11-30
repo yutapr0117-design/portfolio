@@ -30,10 +30,10 @@
 #   information once the linter can run); it does not claim REUSE conformance.
 #
 # ⚠ ON THE COPYRIGHT LINE
-#   REUSE requires a copyright statement. ACD-1.0 §3 surrenders every Covered Right, so the
-#   line below records **authorship as a historical fact, not a subsisting claim** — which is
-#   the same distinction the root `LICENSE` file draws: "Authorship remains a historical fact;
-#   the rights do not." Anyone reading this file for permission should read `LICENSE`.
+#   REUSE requires a copyright statement. The line below records provenance, not a warranty
+#   that rights subsist or a determination that every right has ceased to exist. ACD-1.4 §3
+#   surrenders Covered Rights to the extent the law permits; §4.4 gives a licence independently
+#   of whether that surrender is effective. Read `LICENSE` and its referenced text for permission.
 
 # ⚠ THE APPLIED VERSION
 #   The `path = "**"` annotation names the version this repository applies, the one `LICENSE`
