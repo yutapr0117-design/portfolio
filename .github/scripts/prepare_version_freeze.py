@@ -173,7 +173,7 @@ def errata_closures(only: set[str] | None = None) -> tuple[int, dict[str, list[s
         sec = re.search(r"§(\d+)", c[2])
         key = sec.group(1) if sec else "—"
         sections[key] = sections.get(key, 0) + 1
-    return len(rows), closed, unmarked, sections
+    return sum(map(len, closed.values())) + len(unmarked), closed, unmarked, sections
 
 
 def frozen_versions() -> list[str]:
