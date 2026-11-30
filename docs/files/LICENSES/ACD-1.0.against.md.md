@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.against.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-28
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/READY-TO-SUBMIT.md / LICENSES/REVIEWERS.md
 ---
 
@@ -50,3 +50,7 @@ review-responses-boilerplate Q26、jurisdictions.md）を指す。
 - **審査者**: ここに無い不利な事実を見つけたら、それは我々の網羅の失敗なので指摘してほしい。
 - **監査人**: 自分に不利な事実を先に、しかも反論を付けずに並べるという方針が、実際の文書
   構造としてどう見えるかの実例。
+
+## 2026-11-30 — §203 の射程と反対合意
+
+著作権の終了権を特許許諾へ広げる説明と、不行使の約束が終了後も必ず残るという説明を、17 U.S.C. §203(a)(5)・(b)(5) の範囲へ戻した。公表済み本文は変えず、約束の存続は未確認として扱う。

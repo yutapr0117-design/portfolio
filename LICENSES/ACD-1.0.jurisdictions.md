@@ -317,14 +317,14 @@ L121-4 の *cessionnaire* に当たるか。L121-4 の本文は、取得の道�
 
 | 条 | §203 に対して |
 | :-- | :-- |
-| **§4（ライセンス）** | **届く。** 終了されうる |
+| **§4（ライセンス）** | 要件を満たす米国の著作権許諾の部分は、終了されうる |
 | **§3（放棄・献呈）** | **§203 の語は *"transfer or license"* である。放棄はそのどちらでもない**（権利を移すのではなく消す）——**条文の文言上は届かない** |
-| **§5（不主張の約束）** | **grant ではない。** §203(b) が復帰させるのは *"all rights … that were covered by the terminated grants"* であって covenant ではない |
+| **§5（不主張の約束）** | 本文は covenant として書いているが、その名称だけでは終了後の存続は決まらない。§203(a)(5) は反対の合意にもかかわらず終了を認めるため、§5 がその合意に当たるかは未確定 |
 
 **⚠ この表が establish しないこと**: **米国法上の著作権放棄は判例法の領域で、確立した手続が無い**
 （この文書の §5 冒頭の問いがまさにそれ）。**「§3 は §203 に届かないから安全」ではなく、
 「§3 が有効なら §203 の射程外にある」**である ——**二重の不確実性が直列につながっている。**
-**§5 の生存も同様に未確定**で、*"agreement to the contrary"* と読まれれば同じ運命になりうる。
+**§5 の生存も同様に未確定**で、*"agreement to the contrary"* と読まれれば、終了を妨げる根拠にはできない。**射程の境界（2026-11-30 訂正）**: §203(b)(5) は、この終了が影響する権利を合衆国法典第17編から生じるものに限り、他の連邦法・州法・外国法の権利には影響しないと定める。§8.1 の特許許諾まで §203 が終了させるとは読めない（公式本文の (a)(5)・(b)(5) は `rounds/2026-11-30-us-section203-boundaries-snapshot.txt`）。
 
 **言えるのはここまで**: **§3 / §4 / §5 が並置されていることは、§203 に対しては
 「同じことを 3 回言っている」ではなく「効き方の違う 3 つを置いている」。**
@@ -377,7 +377,7 @@ Tom Callaway 氏（当時 Fedora の法務窓口）は、Red Hat Legal との検
 **(3)** 2012 年の発言で、**§203 の 35 年は当時まだ誰にとっても将来の話だった**
 （1978 年以降の grant が最初に終了可能になるのは 2013 年以降）。
 
-**2026-11-12 の追記 —— 同じ点は 2007 年に、*perpetual* の語について述べられていた。** "Question on OSD #5"（`license-discuss` 2007-11・54 通・`rounds/2007-11-license-discuss-question-on-osd-5-perpetual-observed.txt` に 3 通）で、John Cowan 氏は Rick Moen 氏が挙げた 3 つの試験について *"since the GPLv2 nowhere says it is perpetual (nor can any U.S. copyright license be truly perpetual given the provisions in U.S. law for license recapture), it obviously violates the second test you mention"* と書いた（2007-11-27）。ACD の §4.1 と §8.1 は *"irrevocable, perpetual"* と書くので、この括弧の中の文は ACD の *perpetual* の語にそのまま当たる（*irrevocable* の側は 5a が扱う）。5a の読み（§4 は合衆国では §203 に服し、§15 が縮退を受ける）と同じで、新しい不利な事実ではない。**逆側**: Cowan 氏は同じスレッドで自分を法律家でないと書いており（*"IANAL"*・2007-11-22）、文は試験の当てはめについての傍論である。同じスレッドで Arnoud Engelfriet 氏（欧州の弁理士と署名）は、ライセンスの外の NDA について *"the software still is BSD. I just can't distribute it."* と書いた（2007-11-24）。ACD の外で受領者が結ぶ約束は ACD を変えない、という §4.6（*"Terms You add govern what You give; they do not narrow what the Dedicator has already given"*）と §10.1 の読みと同じ向きである。
+**2026-11-12 の追記 —— 同じ点は 2007 年に、*perpetual* の語について述べられていた。** "Question on OSD #5"（`license-discuss` 2007-11・54 通・`rounds/2007-11-license-discuss-question-on-osd-5-perpetual-observed.txt` に 3 通）で、John Cowan 氏は Rick Moen 氏が挙げた 3 つの試験について *"since the GPLv2 nowhere says it is perpetual (nor can any U.S. copyright license be truly perpetual given the provisions in U.S. law for license recapture), it obviously violates the second test you mention"* と書いた（2007-11-27）。ACD の §4.1 と §8.1 は *"irrevocable, perpetual"* と書くが、この括弧の中の文が扱うのは著作権許諾であり、§4.1 の米国の著作権許諾に関係する。§8.1 の特許許諾には、この著作権の終了権をそのまま当てられない（§203(b)(5)・上の 5a。2026-11-30 訂正。*irrevocable* の側も 5a が扱う）。5a の読み（§4 は合衆国では §203 に服し、§15 が縮退を受ける）と同じで、新しい不利な事実ではない。**逆側**: Cowan 氏は同じスレッドで自分を法律家でないと書いており（*"IANAL"*・2007-11-22）、文は試験の当てはめについての傍論である。同じスレッドで Arnoud Engelfriet 氏（欧州の弁理士と署名）は、ライセンスの外の NDA について *"the software still is BSD. I just can't distribute it."* と書いた（2007-11-24）。ACD の外で受領者が結ぶ約束は ACD を変えない、という §4.6（*"Terms You add govern what You give; they do not narrow what the Dedicator has already given"*）と §10.1 の読みと同じ向きである。
 
 **同じ追記の逆側（2003）**: list の弁護士は 4 年早く、*perpetual* の語を残すべきだと書いていた。Lawrence E. Rosen 氏は OSL の期間の語について *"I hope that parties contracting under the Open Software License (OSL, www.rosenlaw.com/osl2.0.html) really mean "perpetual" as "until the end of time."  The fact that copyright law provides an escape mechanism to protect against unequal bargaining power at the beginning of a copyright term shouldn't prevent parties from saying "perpetual" when they honestly, sincerely, presently intend it to be forever."* と書き、[*"Since the 35-year option-to-terminate rule (17 U.S.C. 203) doesn't even apply to a work made for hire, is it practical to worry about it in most software licenses?"*](rounds/2003-08-license-discuss-osl-perpetual-and-section-203-observed.txt#L63-L65) と問うた（`license-discuss` 2003-08-27・`rounds/2003-08-license-discuss-osl-perpetual-and-section-203-observed.txt`）。同じ会話で Ian Lance Taylor 氏は、著作権が切れると OSL も切れることを *"actually a drawback, not a benefit"* と書いた。ACD の *perpetual* は、Rosen 氏の言う「今の意図」の表明として読める。**逆側の逆側**: 職務著作に §203 が及ばないのは雇用者の側の著作物で、個人が書いて ACD を当てた著作物には及ぶ。AI が生成した素材の著作者が誰かという問い（B14・`jurisdictions.md` の別の節）とは別である。Rosen 氏の文は 2003 年の実務家の見通しで、判断ではない。
 
