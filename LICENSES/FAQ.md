@@ -700,6 +700,8 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 **Application (ACD-1.4).** A distributor wants to authorize its production contractor before the contractor receives any copy. Does ACD require every authorization to pass through the original author? The Covered Rights licence is expressly sublicensable and transferable. A recipient exercising permission can also have rights directly from the Dedicator. Identify which route is being invoked and the rights that the Dedicator held in the first place. [§4.1](ACD-1.4.txt#L222-L224)
 
+**適用例（ACD-1.4）**　配布者が作業を委託するとき、§4.1 の Covered Rights の許諾は再許諾も移転も認めている。委託先が配布者から再許諾を受ける場合と、受領者として適用者の許諾を直接行使する場合のどちらかを確認する。いずれも出発点は適用者が持つ権利である。
+
 ### A31. モデルの重みを営業秘密として守ってきた。ACD を付けて公開すると、営業秘密はどうなるのか
 
 **ACD は営業秘密を名指して許諾していない。ただし受け手に営業秘密を主張しない約束は届く。そして公開した時点で、秘密は事実として失われる。**
