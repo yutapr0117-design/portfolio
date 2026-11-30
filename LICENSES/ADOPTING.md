@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
@@ -132,7 +132,13 @@ writing that identifies the Work can help where the law asks for one signature:
   notice of it. The licence itself need not be recorded, and dating a public notice does not, by
   itself, establish when a particular recipient obtained the licence. A signed application is
   therefore the route by which the §4.1 licence can prevail over a later transferee under that
-  statute. A waiver of the rights in 17 U.S.C. §106A (the Visual Artists Rights Act) must be in a
+  statute. Whether a signed notice that incorporates the Dedication text by reference counts
+  as a 'written instrument' evidencing the licence under §205(e) has not been decided; the
+  closest authority is a §204(a) case in which the Ninth Circuit was 'reluctant to somehow deem
+  [other writings] incorporated' where the signed writings made no reference to them
+  (Radio Television Espanola S.A. v. New World Entertainment, Ltd., 183 F.3d 922 (9th Cir.
+  1999)). A clear reference to the Dedication text in the signed notice is therefore the safer
+  form. A waiver of the rights in 17 U.S.C. §106A (the Visual Artists Rights Act) must be in a
   signed writing that specifically identifies the work and the uses to which the waiver applies
   (§106A(e)(1)); a general waiver names no uses, so signing cures the form, not the specificity.
   The Copyright Office itself noted that the House Report 'merely echoes the statutory language,
@@ -171,7 +177,14 @@ writing that identifies the Work can help where the law asks for one signature:
 
 What signing does **not** do: it does not defeat the termination right in 17 U.S.C. §203, which
 applies "notwithstanding any agreement to the contrary" (§203(a)(5)); it does not make a general
-waiver specific for §106A(e)(1); and whether a signed git commit counts as a signed writing has
+waiver specific for §106A(e)(1); the House Report states that '[t]he bill does not permit
+blanket waivers' (H.R. Rep. No. 514, 101st Cong., 2d Sess. 18–19 (1990)), and courts construe
+VARA waivers strictly as to the uses and the person in whose favour they are made (Martin v.
+City of Indianapolis, 982 F. Supp. 625, 636 (S.D. Ind. 1997), aff'd, 192 F.3d 608 (7th Cir.
+1999); Fields v. Baseline Props., LLC, No. CIV-19-864-D (W.D. Okla. June 23, 2021)). The
+waiver in Section 12.1 covers every use by every person, so it is a blanket waiver; the
+covenant not to assert Moral Rights in Section 12.2 remains the operative layer; and whether a
+signed git commit counts as a signed writing has
 not been checked. A GitHub "Verified" badge shows only that the signature verifies
 cryptographically against a key on the account; it does not show that the signer owns the rights,
 had authority, or intended to sign the licence text, and commits made through the web interface
