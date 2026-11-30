@@ -28,10 +28,37 @@ from _lib_dossier import submission_target_version  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
-SNAP = re.compile(r"(\d{4}-\d{2}-\d{2}-[a-z0-9-]+-snapshot\.txt)")
+SNAP = re.compile(r"(?<![A-Za-z0-9._-])(\d{4}-\d{2}-\d{2}-[A-Za-z0-9][A-Za-z0-9._-]*-snapshot\.txt)(?![A-Za-z0-9._-])")
 # 法令・判例の出所 (OSI の頁や FAQ の写しは法源でないので、当たっていない写しの数に入れない)
 LAW_HOST = re.compile(r"https?://[^/\s]*(?:gesetze-im-internet|legislation\.gov\.uk|e-gov\.go\.jp|legifrance|law\.cornell|uscode\.house|"
                       r"govinfo|eur-lex|wipo\.int|caselaw\.|courtlistener|lexaris|gesetze\.co/urteile|laws-lois\.justice|copyright\.or\.kr|chinadaily\.com\.cn/npc)")
+
+
+def snapshot_names(text: str) -> list[str]:
+    """保存器が許すファイル名を完全な token として読む。別ファイルの接頭部分を引用に数えない。
+
+    >>> snapshot_names('`2026-11-30-us-17-203-snapshot.txt`')
+    ['2026-11-30-us-17-203-snapshot.txt']
+    >>> snapshot_names('`2026-11-30-US_17.203-snapshot.txt`')
+    ['2026-11-30-US_17.203-snapshot.txt']
+    >>> snapshot_names('(rounds/2026-11-30-US_17.203-snapshot.txt#L1)')
+    ['2026-11-30-US_17.203-snapshot.txt']
+    >>> snapshot_names('2026-11-30-test-snapshot.txt.invalid')
+    []
+    >>> snapshot_names('2026-11-30-test-snapshot.txt.md')
+    []
+    >>> snapshot_names('backup-2026-11-30-test-snapshot.txt')
+    []
+    >>> snapshot_names('12026-11-30-test-snapshot.txt')
+    []
+    >>> snapshot_names('2026-11-30-test-snapshot.txt-older')
+    []
+    >>> snapshot_names('2026-11-30-test-snapshot.txtを読む')
+    ['2026-11-30-test-snapshot.txt']
+    >>> snapshot_names('2026-11-30-A-snapshot.txt, 2026-11-30-b-snapshot.txt')
+    ['2026-11-30-A-snapshot.txt', '2026-11-30-b-snapshot.txt']
+    """
+    return SNAP.findall(text)
 
 
 def ckey(c: str) -> tuple:
@@ -123,12 +150,12 @@ def snapshots() -> dict[str, set[str]]:
         if a:
             snaps[name] |= target_numbers(*a)
     for c, line in s18_rows():
-        for s in SNAP.findall(line):
+        for s in snapshot_names(line):
             if s in snaps:
                 snaps[s].add(c)
     for f in sorted(L.glob("ACD-1.*.jurisdictions*.md")):
         for para in f.read_text(encoding="utf-8").split("\n\n"):
-            for s in SNAP.findall(para):
+            for s in snapshot_names(para):
                 if s in snaps:
                     snaps[s] |= {x for x in re.findall(r"§(\d+\.\d+)", para)}
     # 古い引用が残っていても、理由を記録して取り下げた組を対応済みとして復活させない。
@@ -142,11 +169,11 @@ def unapplied() -> list[tuple[str, str]]:
     その写しを引いていない組 (写し, 条) (2026-11-20)。「取ったが、その条の読みにまだ当てていない」を数える。"""
     cited = {}
     for c, line in s18_rows():
-        for s in SNAP.findall(line):
+        for s in snapshot_names(line):
             cited.setdefault(s, set()).add(c)
     for f in sorted(L.glob("ACD-1.*.jurisdictions*.md")):
         for para in f.read_text(encoding="utf-8").split("\n\n"):
-            for s in SNAP.findall(para):
+            for s in snapshot_names(para):
                 cited.setdefault(s, set()).update(re.findall(r"§(\d+\.\d+)", para))
     # §19 (一意に定める記録) の行が写しを引いて読みを書いた条も、当てたと数える (2f の §1.5 と DSM 指令 15 条の行など)
     for f in sorted(L.glob("ACD-*-UNIQUE-READING.md")):
@@ -158,7 +185,7 @@ def unapplied() -> list[tuple[str, str]]:
             if h:
                 # 括弧の「別版では §…」は、この台帳の条番号ではない。
                 header = re.sub(r"（[^）]*）|\([^)]*\)", "", h.group(1))
-                for s in SNAP.findall(line):
+                for s in snapshot_names(line):
                     cited.setdefault(s, set()).update(target_numbers(version.group(1), set(re.findall(r"(\d+\.\d+)", header))))
     out = []
     for p in sorted((L / "rounds").glob("*-snapshot.txt")):
@@ -293,7 +320,7 @@ def main(argv: list[str]) -> int:
             # 「取得経路が閉じている（403 など）」と書いた句は経路待ちとして印を付ける (2026-11-20)
             mark = "［経路待ち］" if re.search(r"取得経路|403|404", line[mu.end():mu.end() + 60]) else ""
             b["unfetched"].append(mu.group(0).strip(" ・（(") + mark)
-        b["snaps"] |= {s for s in SNAP.findall(line) if s in snaps}
+        b["snaps"] |= {s for s in snapshot_names(line) if s in snaps}
     for s, cs in snaps.items():
         for c in cs:
             by_clause[c]["snaps"].add(s)
@@ -311,7 +338,7 @@ def main(argv: list[str]) -> int:
         return 0
     print(f"# 法源の対応（提出対象 ACD-{version} {len(clauses)} 条）: §18 の行を持つ条 {len(with_row)}・写しが当たる条 {len(with_snap)}（rounds/ の写し {len(snaps)} 本・うち法令と判例 {len(law)} 本）")
     waiting = sum(1 for _, u in unf if u.endswith("［経路待ち］"))
-    print(f"# §18 の行 {len(rows)} のうち写しを引く行 {sum(1 for _, l in rows if SNAP.search(l))}・「未取得」の句 {len(unf)}"
+    print(f"# §18 の行 {len(rows)} のうち写しを引く行 {sum(1 for _, l in rows if snapshot_names(l))}・「未取得」の句 {len(unf)}"
           f"（うち取得経路が閉じている {waiting}）: "
           + "；".join(f"§{c} {u}" for c, u in unf))
     un = unapplied()
