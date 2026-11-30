@@ -354,8 +354,9 @@ If the thread is on `license-discuss`, say so plainly, and say what you want fro
   repository runs on. **The name ACD-1.0, the generalised instrument, the submission packet and
   the review apparatus took shape during that delegated work, and I came to know their concrete
   state afterwards.** It is applied to **my** work. **I do not review the repository**; what
-  reaches me is a summary, not the files. **The licence is the exception: I read it in full and
-  understood it before sending.** I am the Dedicator and the steward and I answer for it;
+  reaches me is a summary, not the files. **The recorded full reading concerns ACD-1.0 before its posting on 2026-08-26.
+  Whether the owner has read and understood ACD-1.4 is for the owner to state separately,
+  as §B.0 records; the earlier reading does not establish that fact for the current target.** I am the Dedicator and the steward and I answer for it;
   **I did not write its clauses.** The project states publicly that it
   operates this way — the human role is direction and audit, not implementation. The text cites exactly one external
   instrument (Article 4(3) of Directive (EU) 2019/790, in Section 1.10), deliberately,
