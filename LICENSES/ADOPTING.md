@@ -78,7 +78,9 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   registration requirement"* among the means, so a gated repository or dataset that you set to ask users to log
   in or to agree to conditions before downloading can be read to break the promise; and because §5.2 authorises
   the circumvention of a technological measure *"applied at any time by or on behalf of the Dedicator to a copy of
-  the Work"*, a gate you turn on can be read to be one your users may get round. Whether a host's own terms,
+  the Work"*, a gate you turn on can be read to be one your users may get round — but only to the fullest extent
+  the law permits, only in a use the Dedication permits or purports to permit, and only if a login or a
+  click-through counts as a technological measure where you are, which no lawyer has checked. Whether a host's own terms,
   which you do not set, count as your imposing them is not settled: the clause says the Dedicator will not
   impose. Read this as our reading of the words (2026-11-30); no lawyer has checked it.
 
