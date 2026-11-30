@@ -540,9 +540,7 @@ disclosed**, and this list is the wrong place to argue.
 - **No attribution requirement.** Attribution is a real wish, so Section 10.3 separates the
   wish from the obligation: under this Dedication, any request the licensor makes in respect of the Work, however phrased and wherever
   expressed, is a request and not a condition *(2026-11-27: matched to the ACD-1.4 text.)*; not observing it is not a breach and narrows
-  no permission. **Cost:** nothing carries provenance downstream. A recipient may strip every
-  trace of origin lawfully, so the chain that lets a later reader find the source is broken by
-  design, and the licence offers no answer to origin-laundering.
+  no permission. **Cost:** §10.2 allows redistribution without retaining an ACD notice. A later recipient may therefore have to look upstream for evidence of origin or dedication. A retained notice or a release record can still supply evidence, and §11.3 addresses false representations of authorship or endorsement.
 - **No field-of-use restriction of any kind**, including the "ethical" restrictions now in
   circulation. Section 4.3 says expressly that the licence is not conditioned on them, and §5.2(b) is the Dedicator's promise not to impose, by contract or any other collateral means, an obligation in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment You agreed to make for providing a copy or for a service that is not permission to use the Work (OSD 6) *(2026-11-27: matched to the ACD-1.4 text.)*. **Cost:** a Dedicator who later
   objects to a particular use has no recourse under this instrument, and adopters who want
