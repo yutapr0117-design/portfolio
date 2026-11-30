@@ -73,6 +73,12 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
         if c.returncode or errors:
             return False, (f"STOP: #{pr} をいまの main ({base[:8]}) に重ねると consistency が赤 ({len(errors)} 件):\n"
                            + "\n".join(errors))
+        # ADVISORY を知らせる (2026-11-30・d7): consistency は warning だけなら rc=0 なので、PR が新しい ADVISORY を足しても緑のまま
+        #   merge されていた (#4770 が e2e の spec を 901 行にして Check 52 の advisory を鳴らし、main で 72 と 7e が見つけた)。
+        #   merge は止めない (止める規則は合議の対象) —— 統合が読めるよう、重ねた形の warning を OK の文に添える。main は ADVISORY 0 の運用
+        warns = [ln.strip()[:240] for ln in c.stdout.splitlines() if re.match(r"\s*::warning::", ln)]
+        warn_note = (f"\n⚠ この PR を重ねた形で ADVISORY が {len(warns)} 件 (main は 0 を保つ運用・merge は止めない —— 帰属を確かめる):\n"
+                     + "\n".join(warns[:6])) if warns else ""
         # 確定の道具と、確定の直後に効く面を触る PR は、確定の予行も重ねた形で回す (2026-11-24・fc): 予行は週次 (mutation-probe.yml)
         #   でしか回らず、#3922 (道具が空の「## 記述子の候補」を置く) と #3932 (468z がその節を読む) は、それぞれ緑で入ったのに
         #   組み合わせで次の確定を止めていた (#4000 で直した)。予行は 30 秒ほどかかるので、触った file で絞る
@@ -92,12 +98,12 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
                 base_errs = {ln for ln in (rb.stdout + rb.stderr).splitlines() if ln.startswith("ERROR")} if rb.returncode else set()
                 if errs <= base_errs:
                     return True, (f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑。確定の予行は赤だが、"
-                                  f"同じ赤が main だけでも出る (帰属は main・この PR は足していない):\n" + "\n".join(sorted(errs)[:4]))
+                                  f"同じ赤が main だけでも出る (帰属は main・この PR は足していない):\n" + "\n".join(sorted(errs)[:4]) + warn_note)
                 new = sorted(errs - base_errs)
                 return False, (f"STOP: #{pr} をいまの main ({base[:8]}) に重ねると、確定の予行が一覧の外で止まる (次の確定を止める・"
                                f"main だけでは出ない赤 {len(new)} 件):\n" + "\n".join(new[:4]))
-            return True, f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑・確定の予行も通る"
-        return True, f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑"
+            return True, f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑・確定の予行も通る" + warn_note
+        return True, f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑" + warn_note
     finally:
         run(["git", "worktree", "remove", "--force", str(wt)], check=False)
         shutil.rmtree(tmp, ignore_errors=True)
