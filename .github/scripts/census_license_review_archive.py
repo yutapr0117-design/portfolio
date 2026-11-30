@@ -68,25 +68,43 @@ def _chrono(m):
 
 def load(ms, fetch):
     os.makedirs(CACHE, exist_ok=True)
-    rows = []
+    rows, problems = [], []
     for m in ms:
         path = os.path.join(CACHE, m + ".txt")
+        fresh = False
         if not os.path.exists(path):
             if not fetch:
+                problems.append(f"{m}: cached month is missing (use --fetch)")
                 continue
             try:
-                d = urllib.request.urlopen(
+                blob = urllib.request.urlopen(
                     urllib.request.Request(BASE + m + ".txt", headers={"User-Agent": UA}),
                     timeout=90).read().decode("utf-8", "replace")
-                open(path, "w", encoding="utf-8").write(d)
+                fresh = True
             except Exception as exc:  # noqa: BLE001
-                print("FETCH FAILED", m, exc, file=sys.stderr)
+                problems.append(f"{m}: fetch failed ({exc})")
                 continue
-        blob = open(path, encoding="utf-8", errors="replace").read()
+        else:
+            with open(path, encoding="utf-8", errors="replace") as source:
+                blob = source.read()
+        if not blob.startswith("From "):
+            problems.append(f"{m}: input is not a monthly mbox")
+            continue
+        found = []
         for msg in re.split(r"\nFrom ", blob):
-            s = re.search(r"^Subject: ([^\n]+(?:\n[ \t][^\n]+)*)", msg, re.M)
+            header = re.split(r"\r?\n\r?\n", msg, maxsplit=1)[0]
+            s = re.search(r"^Subject:[ \t]*([^\n]+(?:\n[ \t][^\n]+)*)", header, re.M | re.I)
             if s:
-                rows.append((m, " ".join(s.group(1).split())))
+                found.append((m, " ".join(s.group(1).split())))
+        if not found:
+            problems.append(f"{m}: no message subjects could be read")
+            continue
+        if fresh:
+            with open(path, "w", encoding="utf-8") as target:
+                target.write(blob)
+        rows.extend(found)
+    if problems:
+        raise RuntimeError("archive corpus is incomplete: " + "; ".join(problems))
     return rows
 
 
@@ -124,8 +142,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true")
     args = ap.parse_args()
-    ms = months()
-    rows = load(ms, args.fetch)
+    try:
+        ms = months()
+        rows = load(ms, args.fetch)
+    except (OSError, RuntimeError) as exc:
+        print(f"ERROR: {exc}. No full-period result was calculated.", file=sys.stderr)
+        return 2
     if not rows:
         print("no messages — run with --fetch", file=sys.stderr)
         return 1
@@ -152,5 +174,37 @@ def main():
     return 0
 
 
+def self_test_corpus():
+    import contextlib
+    import io
+    import pathlib
+    import tempfile
+    from unittest.mock import patch
+    sample = "From sender@example.org Mon Nov 30 12:00:00 2026\nSubject: For approval: Example\n\nBody.\n"
+    cases = [("complete", sample, False, None, 0), ("missing", None, False, None, 2),
+             ("invalid", "<html>Unavailable</html>", False, None, 2),
+             ("failed fetch", None, True, OSError("offline"), 2),
+             ("HTML fetch", None, True, None, 2)]
+    for label, second, fetch, error, want in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory)
+            (path / "2026-October.txt").write_text(sample, encoding="utf-8")
+            if second is not None:
+                (path / "2026-November.txt").write_text(second, encoding="utf-8")
+            with patch.dict(main.__globals__, CACHE=directory, months=lambda: ["2026-October", "2026-November"]), \
+                    patch.object(sys, "argv", ["census_license_review_archive.py"] + (["--fetch"] if fetch else [])), \
+                    patch("urllib.request.urlopen", return_value=io.BytesIO(b"<html>Unavailable</html>"), side_effect=error), \
+                    contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+                code = main()
+            if code != want or (want and "span " in out.getvalue()):
+                raise SystemExit(f"self-test failed: {label} produced a full-period census")
+            if label == "HTML fetch" and (path / "2026-November.txt").exists():
+                raise SystemExit("self-test failed: invalid response was cached as an archive")
+    print(f"self-test: {len(cases)} passed")
+    return 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test-corpus"]:
+        sys.exit(self_test_corpus())
     sys.exit(main())
