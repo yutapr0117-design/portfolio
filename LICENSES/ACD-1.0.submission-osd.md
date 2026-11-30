@@ -274,9 +274,10 @@ section prevents that conclusion.
 **The Committee has stated a test (added 2026-11-07).** Its rationale for CERN-OHL in 2021 reads:
 *"Although software is not the primary use case for the license, and the licenses include some unusual
 terminology that make the licenses more difficult to interpret, they are written such that they can be
-used for software, so they are appropriate for the OSI's review."* §1.3 opens with source code and object
-code, and this text is applied to a software repository, so ACD meets that test on its face. The Mulan
-definition had no software in it, so the two records do not conflict. Three limits: §1.3 is wider than
+used for software, so they are appropriate for the OSI's review."* §1.3 names source code and object
+code, and this text is applied to a software repository. These facts support examining its use for
+software; they do not by themselves show that every operative provision is usable for software or
+settle the boundary described in Mulan. §16.3 also permits use beyond this repository. Three limits: §1.3 is wider than
 CERN's [*"designs that includes both hardware and software"*](rounds/2021-01-09-license-review-cern-ohl-committee-rationale-observed.txt#L59-L60), the statement predates the 2023 refusal, and
 being appropriate for review is not approval.
 
