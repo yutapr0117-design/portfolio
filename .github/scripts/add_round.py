@@ -135,6 +135,38 @@ def sender_matches(msg: str, names: list[str]) -> bool:
     return not names or any(name.casefold() in sender for name in names)
 
 
+def source_copy_dates(sources: list[Path]) -> tuple[str, str]:
+    """全入力の写しの更新日時を UTC で残す。mtime は HTTP 取得日時の証明ではない。"""
+    stamps = [(p.name, datetime.datetime.fromtimestamp(p.stat().st_mtime, datetime.timezone.utc)
+               .isoformat(timespec="seconds").replace("+00:00", "Z")) for p in sources]
+    days = sorted({stamp[:10] for _name, stamp in stamps})
+    span = days[0] if len(days) == 1 else f"{days[0]}..{days[-1]}"
+    return span, "; ".join(f"{name}={stamp}" for name, stamp in sorted(stamps))
+
+
+def source_dates_selftest() -> int:
+    """複数月の古い写しを、先頭入力の新しい日付で上書きしないための対照。"""
+    import tempfile
+    cases = (("single", ("2026-09-01T12:00:00",), "2026-09-01"),
+             ("same-day", ("2026-09-01T12:00:00", "2026-09-01T16:00:00"), "2026-09-01"),
+             ("new-first", ("2026-11-30T12:00:00", "2026-09-01T12:00:00"), "2026-09-01..2026-11-30"),
+             ("old-first", ("2026-09-01T12:00:00", "2026-11-30T12:00:00"), "2026-09-01..2026-11-30"),
+             ("utc-boundary", ("2026-09-01T23:59:59", "2026-09-02T00:00:00"), "2026-09-01..2026-09-02"))
+    bad = []
+    with tempfile.TemporaryDirectory() as td:
+        for label, stamps, expected in cases:
+            paths = [Path(td) / f"source-{i}.txt" for i in range(len(stamps))]
+            for path, stamp in zip(paths, stamps):
+                path.write_text("synthetic cache input", encoding="utf-8")
+                epoch = datetime.datetime.fromisoformat(stamp).replace(tzinfo=datetime.timezone.utc).timestamp()
+                os.utime(path, (epoch, epoch))
+            span, detail = source_copy_dates(paths)
+            if span != expected or any(f"{path.name}={stamp}Z" not in detail for path, stamp in zip(paths, stamps)):
+                bad.append(label)
+    print(f"source-copy-dates self-test: {len(cases) - len(bad)} passed / {len(cases)}")
+    return 1 if bad else 0
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         return self_test()
@@ -201,19 +233,19 @@ def main(argv: list[str]) -> int:
         for m in picked:
             print(f"  {header(m, 'Date')} | {header(m, 'From')} | {own(m)[:80]}")
         return 1
-    src = srcs[0]
     first = email.utils.parsedate_to_datetime(header(thread[0], "Date")).date().isoformat()
     senders = []
     for m in picked:
         name = re.sub(r"^.*\((.*)\)\s*$", r"\1", header(m, "From"))
         if name not in senders:
             senders.append(name)
-    retrieved = datetime.date.fromtimestamp(src.stat().st_mtime).isoformat()
+    retrieved, source_dates = source_copy_dates(srcs)
     today = datetime.date.today().isoformat()
     title = subject_core(header(thread[0], "Subject"))
     body = "".join(picked)
     text = (f"Source: OSI {o.list} public archive, {', '.join(m + '.txt' for m in o.month)}\n"
-            f"Retrieved: {retrieved} (local copy of the public archive; read {today})\n"
+            f"Retrieved: {retrieved} (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read {today})\n"
+            f"Source-copy-mtimes-UTC: {source_dates}\n"
             f"Messages: {len(picked)} of {len(thread)} in \"{title}\" ({first})\n"
             f"Senders: {', '.join(senders)}\n"
             f"Position: {o.position}\n\n----- begin verbatim -----\n" + body)
@@ -306,4 +338,6 @@ def self_test() -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test-source-dates"]:
+        sys.exit(source_dates_selftest())
     sys.exit(main(sys.argv[1:]))
