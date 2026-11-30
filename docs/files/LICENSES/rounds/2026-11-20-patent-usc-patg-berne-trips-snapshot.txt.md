@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+35 USC §271 の各侵害類型と §261 の移転は別に読む。行為が侵害となり得ること、Dedicator が請求項を許諾できること、後日特許を譲り受けた者の地位の三つを独立に確かめる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt#L20-L50)。草案で対照する箇所は [1.5草案 §1.7](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L92-L96) ／ [1.5草案 §2.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L150-L168)。 [発行元の資料](https://www.govinfo.gov/link/uscode/35/271)。
+
 WebFetch で 1 頁ずつ取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
