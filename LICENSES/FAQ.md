@@ -108,6 +108,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A user retrieves the contents of a dedicated database in nightly batches instead of taking one dump. Does the timing introduce a licence condition? Section 7.2 expressly permits repeated and systematic extraction and re-utilisation within the Dedicator's Covered Rights. The extraction schedule does not clear rights in third-party material contained in the records. [§7.2](ACD-1.4.txt#L380-L383)
 
+**適用例（ACD-1.4）**　毎晩少しずつデータを取り出す場合にも、§7.2 は Dedicator の Covered Rights の範囲で反復的・体系的な抽出と再利用を許す。個々のレコードに含まれる第三者の著作物は、その権利者の許諾を別途確認する。
+
 ### A8. 学習に使ってよいか。学習して作ったモデルや出力は自由か
 
 > **English:** Yes to both, as far as the Dedicator's rights go. Section 6.1 permits Computational
