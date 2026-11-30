@@ -445,6 +445,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 470d: 外向きの面の一覧 _OUTWARD470B から QUESTION-INDEX.md を外す —— 冒頭で clause-numbers を宣言する文書が引用の照合の外に"
+            "出るので RED になるはず (2026-11-30・PR 4575 の前は実際にこの形で、別の AI の PR 27 本が直しに来るまで見えなかった)",
+    "file": ROOT / ".github" / "scripts" / "checks_license_quotation.py",
+    "find": '"READY-TO-SUBMIT.md", "QUESTION-INDEX.md",',
+    "replace": '"READY-TO-SUBMIT.md",',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 109: living doc の一覧に無い file の名を置く —— 改名した doc が走査から黙って外れる (2026-11-26)",
     "file": ROOT / ".github" / "scripts" / "checks_canon_config.py",
     "find": '        "Claude2Claude.md",\n',
