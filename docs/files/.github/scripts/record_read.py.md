@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/record_read.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/READ-THREADS.txt (census の「読んだ」の唯一の源) / LICENSES/AS-OF.md (「未読スレッドの残り」) / LICENSES/READ-THREADS-LOG.md (読了の記録)
 ---
 
@@ -37,6 +37,8 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/record_read.py
 - census を回すので、アーカイブの写しが要る（Mac の `~/osi-archive-cache`）。
 - READ-THREADS の既存の行は並べ直さない。全体を並べ直すと同じ日付の行の順が動き、試しの差分が 31 行になった。
 - AS-OF のセルの形（「（直近の 1 件: …）。 **それより前の」）が変わったら止まる。
+- census と行数表の同期は終了コード 0 を要求する。失敗した子プロセスの件数を採用しない。
+- 途中の失敗・例外・中断では、READ-THREADS、候補一覧、AS-OF、LOG、行数表の部分更新を実行前の bytes へ戻す。今回作った候補ファイルも戻す。同じ作業treeのこれらのファイルへ同時に書き込む別の処理は走らせない。強制終了や、復元先の書込み自体が不可能な障害まで原子性を保証するものではない。
 
 ## Change impact
 

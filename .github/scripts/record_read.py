@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
 
 
-def main(argv: list[str]) -> int:
+def record(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
@@ -78,28 +78,21 @@ def main(argv: list[str]) -> int:
         if at is None:
             at = max(i for i, ln in enumerate(lines) if ln) + 1
         rtt = "\n".join(lines[:at] + [row] + lines[at:])
-    # (2) census を一時的な写しの上で回す (--pin は THREAD-CANDIDATES.txt を書くので、dry-run でも本物を汚さない)
+    # (2) census は実物を読む。dry-run は --pin を付けず、行を足す前の件数を表示する。
     out = Path(tempfile.mkdtemp()) / "threads.json"
-    # 後の段で STOP したら書いた file を元に戻す (2026-11-16・9b が踏んだ: AS-OF のセルを読めずに STOP し、READ-THREADS に
-    #   14 行と --pin の THREAD-CANDIDATES だけが残った)。census は READ-THREADS を読むので、書いてから回すしかない
-    from census_decision_statements import split_files
-    backup = {f: f.read_text(encoding="utf-8") for f in [rt] + split_files("THREAD-CANDIDATES", L)}
-
     def stop(msg: str) -> int:
-        if not o.dry_run:
-            for f, txt in backup.items():
-                f.write_text(txt, encoding="utf-8")
-        print(msg + (" (READ-THREADS と THREAD-CANDIDATES は元に戻した)" if not o.dry_run else ""))
+        print(msg)
         return 1
     if not o.dry_run:
         rt.write_text(rtt, encoding="utf-8")
     pin = [] if o.dry_run else ["--pin"]
     r = subprocess.run([sys.executable, str(ROOT / ".github/scripts/census_decision_statements.py"), "threads", str(out)] + pin,
                        cwd=ROOT, text=True, capture_output=True, env=dict(os.environ))
+    if r.returncode:
+        return stop(f"STOP: census が終了コード {r.returncode} で失敗した。件数は採用しない\n{r.stdout[-500:]}{r.stderr[-500:]}")
     m = re.search(r"AS-OF: 候補 (\d+) 本のうち (\d+) 本を読んだ。(\d+) 本は読んでいない", r.stdout)
     if not m:
         return stop(f"STOP: census の出力から件数を読めない (アーカイブの写しが要る: DOSSIER_ARCHIVE_CACHE)\n{r.stdout[-500:]}{r.stderr[-500:]}")
-        return 1
     n, read, unread = m.groups()
     # (3) AS-OF のセル
     af = L / "AS-OF.md"
@@ -144,9 +137,40 @@ def main(argv: list[str]) -> int:
     lg.write_text(lt2, encoding="utf-8")
     # READ-THREADS と LOG の行数が予算表 (Check 424) とずれるので、行数の表も直す (2026-11-16・50 の依頼: 読了を足す PR が
     #   424 で赤になり、5 人とも sync-sizes を回し忘れうる)
-    subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_size_table.py")], cwd=ROOT, capture_output=True)
+    sizes = subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_size_table.py")], cwd=ROOT, capture_output=True, text=True)
+    if sizes.returncode:
+        return stop(f"STOP: 行数の表の同期が終了コード {sizes.returncode} で失敗した\n{sizes.stdout[-500:]}{sizes.stderr[-500:]}")
     print("書いた (行数の表も直した)。verify で Check 498 (h) を確かめる")
     return 0
+
+
+def main(argv: list[str]) -> int:
+    """一連の書込みが成功したときだけ残す。例外・中断・子の失敗では変更した出力を元へ戻す。"""
+    from census_decision_statements import READ_THREADS_SPLIT, split_file_for, split_files
+    paths = set(split_files("READ-THREADS", L) + split_files("THREAD-CANDIDATES", L))
+    paths.update((L / "THREAD-CANDIDATES.txt", split_file_for("THREAD-CANDIDATES", READ_THREADS_SPLIT, L),
+                  L / "AS-OF.md", L / "READ-THREADS-LOG.md", ROOT / "docs/architecture/file-size-budget.md"))
+    before = {path: path.read_bytes() if path.exists() else None for path in paths}
+    result = None
+    try:
+        result = record(argv)
+        return result
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        print(f"STOP: 読了記録を完了できなかった ({type(exc).__name__}: {exc})")
+        return 1
+    finally:
+        if result != 0:
+            restored = []
+            for path, original in before.items():
+                current = path.read_bytes() if path.exists() else None
+                if current != original:
+                    if original is None:
+                        path.unlink()
+                    else:
+                        path.write_bytes(original)
+                    restored.append(path.relative_to(ROOT).as_posix())
+            if restored:
+                print("STOP: 完了しなかった実行の部分更新を元に戻した: " + ", ".join(sorted(restored)))
 
 
 if __name__ == "__main__":
