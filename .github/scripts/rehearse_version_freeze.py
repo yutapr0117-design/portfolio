@@ -88,7 +88,20 @@ def rehearse(tree: Path) -> list[str]:
     out = check.stdout + check.stderr
     if "Traceback" in out:
         return [f"consistency が traceback で止まった: {out[-300:]}"]
-    red = {m.group(1) for m in re.finditer(r"^ERROR: Check (\S+?):", out, re.M)}
+    # 許容する RED は完走した検査の結果だけ。途中終了を「一覧の外の RED が無い」と読まない。
+    passed = re.search(r"^Repository consistency check passed (?:with \d+ warning\(s\)\.|— all invariants hold\.)$", check.stdout, re.M)
+    failed = re.search(r"^REPOSITORY CONSISTENCY CHECK FAILED — (\d+) error\(s\):$", check.stdout, re.M)
+    reports = re.findall(r"^  ::error::(.+)$", check.stdout[failed.end():] if failed else check.stdout, re.M)
+    complete = ((check.returncode == 0 and passed and not failed and not reports)
+                or (check.returncode == 1 and failed and not passed
+                    and int(failed.group(1)) > 0 and len(reports) == int(failed.group(1))))
+    if not complete:
+        return [f"consistency が完了結果を返さなかった (exit {check.returncode}): {out[-300:]}"]
+    # errors.append() で直接記録した失敗も末尾の ::error:: には載る。途中の ERROR 行だけでは落ちる。
+    parsed = [re.match(r"Check (\S+?): (.*)", report) for report in reports]
+    if any(item is None for item in parsed):
+        return [f"consistency の失敗を Check に帰属できない: {reports[:5]}"]
+    red = {item.group(1) for item in parsed}
     print(f"確定の直後の RED: {sorted(red)}")
     # 確定の直後に鳴る ADVISORY も、人が読むものとして先に出す (2026-11-30・7e の依頼): 予行は RED だけで成否を決めるので、確定の日に
     #   初めて鳴る warning (例: 464b は適用した版の逐条を `ACD-<版>.clause-reference*.md` の名で探し、1.5 の逐条がまだ
@@ -99,8 +112,7 @@ def rehearse(tree: Path) -> list[str]:
         for _w in _warns[:8]:
             print(f"  - {_w}")
     # どの face で止まったかを 1 行で添える (2026-11-26・3f の条件・議題 36): 「一覧の外の RED: Check 468」だけでは帰属に二分探索が要った
-    first = {n: next((ln[len(f"ERROR: Check {n}: "):][:260] for ln in out.splitlines() if ln.startswith(f"ERROR: Check {n}:")), "")
-             for n in red}
+    first = {n: next(item.group(2)[:260] for item in parsed if item.group(1) == n) for n in red}
     problems = [f"一覧の外の RED: Check {n} —— {first[n]}" for n in sorted(red - EXPECTED)]
     m362 = re.search(r"^ERROR: Check 362: orphaned mutation find-anchor\(s\) \((\d+) 件\): (.*)$", out, re.M)
     if "362" in red and not m362:

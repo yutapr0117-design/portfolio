@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/rehearse_version_freeze.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/prepare_version_freeze.py (予行する道具) / .github/workflows/mutation-probe.yml (週次の実行)
 ---
 
@@ -21,12 +21,13 @@ canonical-ref: .github/scripts/prepare_version_freeze.py (予行する道具) / 
 python3 .github/scripts/rehearse_version_freeze.py
 ```
 
-HEAD を別の worktree に取り出して確定の道具を走らせ、新しい file を明示パスで add し、consistency を回す。RED が `EXPECTED` の中に収まれば成功である。週次の `mutation-probe.yml` の `freeze-rehearsal` job が回す。
+HEAD を別の worktree に取り出して確定の道具を走らせ、新しい file を明示パスで add し、consistency を回す。consistency が完走し、RED が `EXPECTED` の中に収まれば成功である。週次の `mutation-probe.yml` の `freeze-rehearsal` job が回す。
 
 ## Constraints
 
 - HEAD を見る。commit していない変更は予行に入らない。
 - `EXPECTED` は確定の直後に残って正しい RED の一覧である。一覧の外の RED は、確定の日に止まる場所が増えたことを意味する。
+- consistency の終了コードと末尾の結果を照合する。正常完了は exit 0 と passed の行、RED の完了は exit 1 と FAILED の件数に一致する全 `::error::` 行が必要である。強制終了、空の出力、途中までの結果は「許容外の RED が無い」と扱わず失敗にする。RED の一覧は最終の `::error::` から読み、`errors.append()` で直接記録された失敗も含める。
 - Check 362 は番号が同じまま別の mutation の anchor でも RED になる。`EXPECTED_ORPHANS` は 362 が名指してよい mutation で、その外を名指すと失敗にする。2026-11-08 の予行で、草案の版で CHANGELIST を引いていた Check 496 の mutation が 362 に加わっていたのに、番号だけでは見えなかった。
 - 道具を壊して試した。`FROZEN TEXT` を別の語にすると Check 490 が一覧の外に出て失敗した（2026-11-07）。
 
