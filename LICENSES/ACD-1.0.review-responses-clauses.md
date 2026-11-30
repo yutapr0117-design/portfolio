@@ -123,7 +123,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > *"die gesetzlich vorgesehene Form (Maschinenlesbarkeit)"*, the form the statute
 > requires. Section 6.2 addresses both: it declines to read a signal attached to
 > the Work as a Reservation whoever placed it, so far as the Dedicator's own rights are concerned, and it does so whether or not the
-> signal is machine-readable. [UrhG section 44b(3)](https://www.gesetze-im-internet.de/urhg/__44b.html) makes the absence of a rightsholder reservation a prerequisite for the uses in section 44b(2), and its second sentence requires a reservation to be machine-readable for works available online. That form requirement is not stated for every work. ACD-1.4 §6.2 states the Dedicator's position irrespective of a signal's form; the comparison must retain the statute's online-work qualification.
+> signal is machine-readable. [UrhG section 44b(3)](https://www.gesetze-im-internet.de/urhg/__44b.html) (`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`, which quotes Absatz 2 Satz 1 and Absatz 3 in full) makes the absence of a rightsholder reservation a prerequisite for the uses in section 44b(2), first sentence, and its second sentence requires a reservation to be machine-readable for works available online. That form requirement is not stated for every work. ACD-1.4 §6.2 states the Dedicator's position irrespective of a signal's form; the comparison must retain the statute's online-work qualification.
 >
 > **Three qualifications belong in the same answer.** The decision is **not
 > final**: the Senat admitted a Revision to the Bundesgerichtshof. What I have
