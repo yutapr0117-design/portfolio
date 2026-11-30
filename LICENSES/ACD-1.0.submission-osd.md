@@ -77,7 +77,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 5 (No discrimination against persons or groups).** §4.3 states the licence is not
   conditioned "on the identity, character, size, revenue, or purpose of the user, on the scale of use or the number of users served, or on any restriction as to
   persons, groups, technologies, endeavours, or jurisdictions." §2.3 adds that the grant takes
-  effect without any act of acceptance, so there is no gate at which a person could be excluded.
+  effect without any act of acceptance, while §§1.6 and 4.1 identify the recipient and grant the licence. A large commercial operator and a volunteer receive the same grant. Access to a particular distributor's server is a separate question.
 - **OSD 6 (No discrimination against fields of endeavour).** The same sentence of §4.3 excludes
   conditioning "on field of use." §6 goes further in one direction only — it names machine
   learning and text-and-data-mining expressly in order to **permit** them, not to single them out
