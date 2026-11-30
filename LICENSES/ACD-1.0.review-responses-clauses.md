@@ -47,12 +47,13 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 > **English (ACD-1.4):**
 >
-> If a court treats the Dedication as a bare licence and refuses estoppel, Section 2.5 does no
-> work, and recipients depend on other clauses. Section 3.1 is an irrevocable surrender and
+> If a court treats the Dedication as a bare licence and refuses estoppel, the reliance limb of
+> Section 2.5 does no work, and its covenant faces the same want-of-consideration argument as the
+> other covenants, so recipients depend on other clauses. Section 3.1 is an irrevocable surrender and
 > abandonment rather than a licence, so where a jurisdiction gives it effect there is no licence
 > left to revoke. Section 4.1 calls the licence irrevocable, and Section 4.4 makes it independent
-> of Section 3. Sections 5.1 and 8.6 are covenants not to assert. We have no record that any of
-> these survives an argument of want of consideration. We now have three
+> of Section 3. Sections 2.5, 5.1, 5.2 and 8.6 are covenants not to assert. On whether any of
+> these survives an argument of want of consideration, we now have three
 > records, and none of them decides the point. In *TransCore, LP v.
 > Electronic Transaction Consultants Corp.*, 563 F.3d 1271, 1275–76 (Fed.
 > Cir. 2009), a non-exclusive patent licence is equivalent to a covenant not
@@ -71,12 +72,12 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > consent "is perfectly capable of being given and then withdrawn" (¶186),
 > and there was no unilateral contract (¶¶193–194) (those paragraphs as
 > Muse reports them; we read ¶¶1–56), and the claimants "advance no case"
-> that they "relied on or were induced by the Pledge" (¶14). Our own answer above says the Section 5
-> covenant is enforceable "on ordinary contract or estoppel grounds", and those are the grounds
-> this case removes. "Made irrevocably" in Section 2.2 states the Dedicator's position; it does not
+> that they "relied on or were induced by the Pledge" (¶14). An earlier version of our answer above said the Section 5
+> covenant is enforceable "on ordinary contract or estoppel grounds"; those are the grounds
+> this case removes, and the answer no longer says so. "Made irrevocably" in Section 2.2 states the Dedicator's position; it does not
 > override the law. Whether any of these clauses holds in that case is open.
 
-**なぜこう答えるか**: §2.5 は依拠と禁反言に立つので、禁反言が働かない読みでは他の条に頼るしかない。その条もそれぞれ、効くかどうかが法域の問いである。上の §2.2 の答えは「契約か禁反言で守られる」と書いており、この問いはまさにその両方を外す。答えられないことを答えられないと書く（`against.md` #236 が Rosen 氏の異論を未回答として記録している。`QUESTIONS-FOR-COUNSEL.md` は問 1 の (i) で、禁反言が働かないとき何が受領者を守るかを法律家に尋ねる —— 2026-11-12 に portfolio-aa が足した）。portfolio-aa が審査者の問いを当てて残った 1 件である。同じ問いは 2003 年に list で問われ、答えが出ないまま終わっている。Rosen 氏は放棄の代わりに *"Grant an irrevocable license."* と勧め、翌日には *"I don't know why it would any different if one granted an "irrevocable" open source license, and then revoked it. Probably a new licensee with notice of the revocation can't obtain a license."* と書いた（`gap-measurements.md` §1.146 の 2026-11-12 の追記）。§4.1 が撤回できないと書いていても、対価が無いという議論に耐えるという記録は無い、という上の答えは、この記録と同じ向きである。2003 年の文も *"Probably"* と書いた見通しで、答えではない。もう 1 つの道も ACD には無い。2000 年と 2005 年に GPL について論じられたのは、受領者の義務（ソースを配ること、帰属を表示すること、免責を受け入れること）が対価になって契約が成り立ち、撤回を防ぐ、という道だった。ACD は受領者に何も課さないので、受領者が満たした条件を対価として挙げられない（`against.md` #324・`review-readings.md` §1.191）。条件を課さないことは設計の中心で変えないので、これはその費用として答えの中で述べる。
+**なぜこう答えるか**: §2.5 は依拠と禁反言に立つので、禁反言が働かない読みでは他の条に頼るしかない。その条もそれぞれ、効くかどうかが法域の問いである。上の §2.2 の答えは以前「契約か禁反言で守られる」と書いていた（2026-11-30 に別の AI の review を受けて外した・確かめていない断定だったため）。この問いはまさにその両方を外す。答えられないことを答えられないと書く（`against.md` #236 が Rosen 氏の異論を未回答として記録している。`QUESTIONS-FOR-COUNSEL.md` は問 1 の (i) で、禁反言が働かないとき何が受領者を守るかを法律家に尋ねる —— 2026-11-12 に portfolio-aa が足した）。portfolio-aa が審査者の問いを当てて残った 1 件である。同じ問いは 2003 年に list で問われ、答えが出ないまま終わっている。Rosen 氏は放棄の代わりに *"Grant an irrevocable license."* と勧め、翌日には *"I don't know why it would any different if one granted an "irrevocable" open source license, and then revoked it. Probably a new licensee with notice of the revocation can't obtain a license."* と書いた（`gap-measurements.md` §1.146 の 2026-11-12 の追記）。§4.1 が撤回できないと書いていても、対価が無いという議論に耐えるという記録は無い、という上の答えは、この記録と同じ向きである。2003 年の文も *"Probably"* と書いた見通しで、答えではない。もう 1 つの道も ACD には無い。2000 年と 2005 年に GPL について論じられたのは、受領者の義務（ソースを配ること、帰属を表示すること、免責を受け入れること）が対価になって契約が成り立ち、撤回を防ぐ、という道だった。ACD は受領者に何も課さないので、受領者が満たした条件を対価として挙げられない（`against.md` #324・`review-readings.md` §1.191）。条件を課さないことは設計の中心で変えないので、これはその費用として答えの中で述べる。
 
 **2026-11-30 追記**（別の AI「Muse」の PR 4890 の案を 72 が判決の写しに当てて直した）: 上の *"We have no record that any of these survives an argument of want of consideration."* の文を、TransCore・De Forest・Moderna の 3 件の記録に置き換えた。写しは De Forest（`rounds/2026-11-30-us-de-forest-1927-implied-licence-snapshot.txt`）と Moderna の ¶1〜¶56（同じ日の写し）と TransCore の *equivalent* の句（2026-11-16 の写し）だけで、ほかは Muse の読み。De Forest の「補償を求める権利を留保した」は判決の語に無いので、判決の語（補償を後の精算に回した）にした。いずれも無償の公の約束の取消不能性を判断したものではないので、末尾の *"Whether any of these clauses holds in that case is open."* はそのまま残る。FAQ の A35（PR 4887）も同じ 3 件を別の問い（不行使の約束は許諾と同じか）に当てている。
 
@@ -194,7 +195,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > **English:**
 >
 > This is a real design choice and I will defend it rather than concede it.
-> [Apache-2.0 §3](https://www.apache.org/licenses/LICENSE-2.0) terminates patent licences for the particular Work when the recipient initiates patent litigation alleging direct or contributory infringement by that Work or an incorporated Contribution, including by counterclaim or cross-claim. ACD-1.4 §8.2 preserves its patent permissions when the recipient commences or participates in patent litigation. Section 10.4 addresses termination; the Dedicator still makes covenants that can be breached.
+> [Apache-2.0 §3](https://www.apache.org/licenses/LICENSE-2.0) terminates patent licences for the particular Work when the recipient initiates patent litigation alleging direct or contributory infringement by that Work or an incorporated Contribution, including by counterclaim or cross-claim. ACD-1.4 §8.2 makes its patent licences not terminable by the Dedicator under this Dedication on any ground, including the recipient's commencing or participating in patent litigation. Section 10.4 addresses termination; the Dedicator still makes covenants that can be breached.
 > Adding retaliation would give the user something to lose, which is exactly what
 > Section 10 removes.
 >
@@ -829,8 +830,8 @@ ACD はどちらも構造的に回避しているが、**回避しているこ�
 ある。訊かれてから §10.4 や §10.5 を指すのでは、読み手はそこへ辿り着くまでに疑いを持つ。
 
 **なお §10.5 / §16.6 の存在は、`against.md` #45 の記述を訂正する** —— あの項目は
-「§11.1 と §16 を結ぶ 1 文が紙面に無い」と書いたが、**§10.5 と §16.6 がまさにその 1 文**で
-ある。見落としだったので #45 に注記した。
+「§11.1 と §16 を結ぶ 1 文が紙面に無い」と書いたが、**§10.5 と §16.6 が §16 を Work から切り離す文**で
+ある。見落としだったので #45 に注記した。ただし §10.5 も §16.6 も §11.1 を名指さない —— 結びを語で明記したのは 1.4 の §11.1 第 3 文（*"Where Section 16 speaks of the name and the identifier of this Dedication, it speaks of the text of this Dedication as a document and not of the Work"*）である（2026-11-30 に本文で当て直した）。
 
 **§15 / §16 —— §15・§16 の問い（未登録の識別子・準拠法・本文の改変・ライセンスの外の説明）は 2026-11-27 に [`ACD-1.0.review-responses-boilerplate.md`](ACD-1.0.review-responses-boilerplate.md) の「§15 / §16（第 1 層から移した）」へ移した**（この file が 900 行の目安を越えたので、定型条項と解釈条項を扱う別冊へ・中身は変えていない）。
 
