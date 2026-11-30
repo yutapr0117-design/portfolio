@@ -37,28 +37,37 @@ def _vt(v: str) -> tuple:
 
 
 def _current_draft_version() -> str:
+    active = []
     for p in sorted(LIC.glob("ACD-*-DRAFT.txt")):
         if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]:
             m = re.match(r"ACD-(\d+\.\d+)-DRAFT\.txt$", p.name)
             if m:
-                return m.group(1)
-    raise SystemExit("ERROR: 作業中の草案 (pointer でない ACD-*-DRAFT.txt) が見つからない")
+                active.append(m.group(1))
+    if len(active) != 1:
+        raise ValueError(f"作業中の草案が1つに定まらない: {active}")
+    return active[0]
 
 
 def _latest_descriptor_version() -> str:
     vs = [re.match(r"ACD-(\d+\.\d+)\.machine\.json$", p.name).group(1)
           for p in LIC.glob("ACD-*.machine.json") if re.match(r"ACD-(\d+\.\d+)\.machine\.json$", p.name)]
     if not vs:
-        raise SystemExit("ERROR: 記述子が 1 つも無い")
+        raise ValueError("記述子が1つも無い")
     return max(vs, key=_vt)
 
 
 def clauses(ver: str) -> dict[str, str]:
     t = _path(ver).read_text(encoding="utf-8")
+    if "HAS BEEN FROZEN" in t.split("\n", 1)[0]:
+        raise ValueError(f"ACD-{ver} の本文が無く、凍結先を示すpointerだけが在る")
     sep = "\n" + "-" * 80 + "\n"
     body = t.split(sep, 1)[1] if sep in t else t
-    return {k: " ".join(v.split()) for k, v in
-            re.findall(r"^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\.\s|\Z)", body, re.M | re.S)}
+    body = re.split(r"^END OF TERMS[^\S\n]*$", body, maxsplit=1, flags=re.M)[0]
+    pairs = re.findall(r"^  (\d+\.\d+)(?:[^\S\n]+|$)(.*?)"
+                       r"(?=^  \d+\.\d+(?:[^\S\n]|$)|^\d+\.\s|\Z)", body, re.M | re.S)
+    if not pairs or len({k for k, _ in pairs}) != len(pairs) or any(not v.strip() for _, v in pairs):
+        raise ValueError(f"ACD-{ver} の条を読めない、空の条がある、または条番号が重複している")
+    return {k: " ".join(v.split()) for k, v in pairs}
 
 
 def cited(ver: str) -> list[str]:
@@ -67,7 +76,9 @@ def cited(ver: str) -> list[str]:
     def walk(o):
         if isinstance(o, dict):
             for k, v in o.items():
-                if k == "clause" and isinstance(v, str):
+                if k == "clause":
+                    if not isinstance(v, str) or not re.fullmatch(r"\d+\.\d+", v):
+                        raise ValueError(f"ACD-{ver}.machine.json のclauseが条番号でない: {v!r}")
                     out.append(v)
                 else:
                     walk(v)
@@ -75,15 +86,29 @@ def cited(ver: str) -> list[str]:
             for v in o:
                 walk(v)
 
-    walk(json.loads((LIC / f"ACD-{ver}.machine.json").read_text(encoding="utf-8")))
+    data = json.loads((LIC / f"ACD-{ver}.machine.json").read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or data.get("version") != ver:
+        raise ValueError(f"ACD-{ver}.machine.json のversionがファイル名と一致しない")
+    walk(data)
+    if not out:
+        raise ValueError(f"ACD-{ver}.machine.json にclause参照が1つも無い")
     return sorted(set(out), key=_vt)
 
 
 def main() -> int:
-    old = sys.argv[1] if len(sys.argv) > 1 else _latest_descriptor_version()
-    new = sys.argv[2] if len(sys.argv) > 2 else _current_draft_version()
-    a, b = clauses(old), clauses(new)
-    cs = cited(old)
+    try:
+        if len(sys.argv) > 3 or any(not re.fullmatch(r"\d+\.\d+", v) for v in sys.argv[1:]):
+            raise ValueError("版は N.M の形で2つまで指定する")
+        old = sys.argv[1] if len(sys.argv) > 1 else _latest_descriptor_version()
+        new = sys.argv[2] if len(sys.argv) > 2 else _current_draft_version()
+        a, b = clauses(old), clauses(new)
+        cs = cited(old)
+        absent = sorted(set(cs) - set(a), key=_vt)
+        if absent:
+            raise ValueError(f"前版の記述子が前版の本文に無い条を引く: {absent}")
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: 記述子の持越しを照合できない: {exc}", file=sys.stderr)
+        return 2
     changed, missing = [], []
     for c in cs:
         if c not in b:
