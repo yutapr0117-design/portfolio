@@ -209,6 +209,9 @@ def run(ctx):
     from census_decision_statements import inventory_selftest_errors, reading_inventory_problems
     bad += [f"(h2) {problem}" for problem in reading_inventory_problems(L) + inventory_selftest_errors()]
 
+    from prepare_version_freeze import month404_history_selftest_errors
+    bad += [f"(h2) {problem}" for problem in month404_history_selftest_errors()]
+
     # (i) AS-OF の「答えていない問い」の行: 件数「**N 件**」を手で書き、問いが届くたびに状態の欄へ
     #   「**Qn** 届いた日・発言者・`rounds/<file>`・§N・未回答｜YYYY-MM-DD にオーナーが回答」を「；」で
     #   足す (portfolio-00 が 2026-11-11 に決めた形)。件を足して件数を直し忘れると、答えていない問いを
