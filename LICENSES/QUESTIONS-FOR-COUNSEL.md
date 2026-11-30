@@ -228,7 +228,7 @@ for land (section 205(1)(xxi)), and section 92(2) treats an exclusive licensee a
 holds rights against a successor bound by the licence, which reads the licensee onto the
 licence's side rather than the purchaser's — but no case or commentary we have read decides it.
 Second, what inquiries must a purchaser of copyright in publicly distributed software reasonably
-make? The old land cases set constructive notice at gross negligence, but no authority we have found applies them to a buyer of software copyright or says whether a notice published with the Work counts as an instrument forming a link in the title (the cases and their words are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side"). Third, does §2.5's covenant not to sue count as a *"licence"* for
+make? The old land cases set constructive notice at gross negligence, but no authority we have found applies them to a buyer of software copyright or says whether a notice published with the Work counts as an instrument forming a link in the title (the cases and their words are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side"). Third, does §5's covenant not to sue count as a *"licence"* for
 section 90(4) at all? Section 90(4) speaks only of a licence; the covenant calls itself a
 covenant, and in United States patent law the closest analysis draws a line between consent, which
 a covenant not to sue gives, and an ownership interest that binds a successor, which it does not
@@ -241,7 +241,7 @@ exception such as section 90(4)? (The case and its words are in [`QUESTIONS-FOR-
 under "Question 1: the law side"; added 2026-11-30 from another AI's (Muse's) PR 4610.) On either reading the recipient's protection against a later transferee in the United Kingdom
 rests on §4.1 and section 90(4), not on §3 or §5. Is that reading right? (Artificial Solutions is at https://caselaw.nationalarchives.gov.uk/ewhc/ch/2008/593 — Muse's PR 4459 reports reading it on 2026-11-29; we have not. We hold TransCore in
 `rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt`; Newman at
-https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-christopher-newman/.)
+https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-christopher-newman/.) (2026-11-30: §2.5 corrected to §5 in the third point and in the 'An answer would change' paragraph below. In ACD-1.4 the covenant not to sue is Section 5; §2.5 is the reliance covenant, which promises only not to assert that the Dedication is revocable or ineffective for want of consideration or formality.)
 
 *The paragraph on what a German attorney has written about the closest instrument for this question (added 2026-11-16 or later) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side" (moved unchanged on 2026-11-30).*
 
@@ -262,7 +262,7 @@ with no limit to uses after the Dedication is applied. Can a claim that has alre
 wording contracts out of a statute that forbids it. An answer to (i) would change whether §2.5 needs
 anything beyond §4.1 and §5, or whether the dossier must say that it has no answer. An answer to (j) would change whether
 the guidance for adopters should suggest a signed statement, which nothing in the text asks for. An answer to (k)
-would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §2.5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open. An answer to (n) would change whether the guidance for adopters ("What you cannot get back") can say more than "take advice", and whether trial T174 (a time limit, after the gate reading) is needed at all.
+would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open. An answer to (n) would change whether the guidance for adopters ("What you cannot get back") can say more than "take advice", and whether trial T174 (a time limit, after the gate reading) is needed at all.
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
