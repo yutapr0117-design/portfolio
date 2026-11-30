@@ -853,6 +853,31 @@ def triage_identity_misses(text: str) -> list[str]:
     return bad
 
 
+
+def counted_claim_misses(text: str, pattern: str, expected: int | tuple[int, ...], label: str) -> list[str]:
+    r"""同じ入口が述べる件数を全出現で照合する。先頭の正しい数で後の矛盾を隠さない。
+
+    >>> pattern = r"All (\d+) adverse facts"
+    >>> counted_claim_misses("All 12 adverse facts. All 12 adverse facts.", pattern, 12, "entry")
+    []
+    >>> bool(counted_claim_misses("All 12 adverse facts. All 99 adverse facts.", pattern, 12, "entry"))
+    True
+    >>> bool(counted_claim_misses("All 99 adverse facts. All 12 adverse facts.", pattern, 12, "entry"))
+    True
+    >>> bool(counted_claim_misses("No count here.", pattern, 12, "entry"))
+    True
+    >>> counted_claim_misses("12 facts and 3 errata", r"(\d+) facts and (\d+) errata", (12, 3), "ready")
+    []
+    >>> bool(counted_claim_misses("12 facts and 3 errata; 12 facts and 4 errata", r"(\d+) facts and (\d+) errata", (12, 3), "ready"))
+    True
+    """
+    wanted = (expected,) if isinstance(expected, int) else expected
+    claims = list(re.finditer(pattern, text))
+    if not claims:
+        return [f"{label}: 申告が見つからない (数を書くなら数えられる形で書く)"]
+    return [f"{label}: 申告 {' / '.join(match.groups())} / 実測 {' / '.join(map(str, wanted))}"
+            for match in claims if tuple(map(int, match.groups())) != wanted]
+
 if __name__ == "__main__":
     import argparse
 
