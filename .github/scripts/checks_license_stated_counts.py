@@ -19,7 +19,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        errata の件数・閉じた件数と版ごとの内訳・残る E-ID・節ごとの件数・語数と条の数が、
        prepare_version_freeze.py の errata_closures() / size() と一致すること (2026-11-11・portfolio-00 の依頼) /
        (k) 草案の CHANGELIST の「## 語数の内訳」が述べる前版の語数と差・束の表の合計・名指した N 束の和・1.0 の語数と差が、
-       表と size() の実測に一致すること (2026-11-15・9b。50 が「増えた語の大半」の 263 ≠ 148 + 118 に気付いた) /
+       表と size() の実測に一致すること。束の名前は表で一意で、文が名指す各束は別々の1行へ対応すること
+       (2026-11-15・9b。50 が「増えた語の大半」の 263 ≠ 148 + 118 に気付いた) /
        (i) AS-OF の「答えていない問い」の行の「**N 件**」が、状態の欄の「**Q1**」「**Q2**」… の数と
        一致し、番号が 1 から N まで欠けず、各件が「；」で終わり、届いた日・`rounds/<file>`（実在）・§（私信の stub を
        指す件は § を書かず「—」）と、
@@ -322,22 +323,28 @@ def run(ctx):
     sn = lambda s: int(s.replace("−", "-").replace(",", ""))
     from _lib_draft_counts import draft_has_changes
     from _lib_draft_counts import with_changes as _wc_k
+    from _lib_draft_counts import word_bundles, selected_word_bundles, word_bundle_regressions
+    bad.extend(f"(k) 束の同定の対照が失敗: {case}" for case in word_bundle_regressions())
     if drafts_k and not draft_has_changes(_wc_k(drafts_k[0])):
         pass  # 確定の直後 (変更 0 件) は「語数の内訳」の節が空か雛形のままで正しい (2026-11-15 の確定の試走・11-23 に雛形を置いた)
     elif not (m_k and rows_k and sum_k and old_k and (L / f"ACD-{m_k.group(1)}.txt").exists()):
         bad.append(f"(k) ACD-{ver_k}-CHANGELIST.md の「## 語数の内訳」の文 (前版の語数と差・束の表・N 束の和・1.0 との差) が読めない")
     else:
         w_k, w_prev, w_10 = (size(text(p))[0] for p in (drafts_k[0], L / f"ACD-{m_k.group(1)}.txt", L / "ACD-1.0.txt"))
-        tab_k = {n.strip(): sn(v) for n, v in rows_k if n.strip() != "束"}
         names_k = [n.strip() for n in re.split(r"、|，|,", sum_k.group(1)) if n.strip()]
-        picked_k = [k for k in tab_k if any(k.startswith(n) for n in names_k)]
-        for what, got, want in (("前版の語数", sn(m_k.group(2)), w_prev), ("前版からの差", sn(m_k.group(3)), w_k - w_prev),
-                                ("束の表の合計", sum(tab_k.values()), w_k - w_prev),
-                                ("名指した束の数", int(sum_k.group(2)), len(names_k)),
-                                ("名指した束の和", sn(sum_k.group(3)), sum(tab_k[k] for k in picked_k) if len(picked_k) == len(names_k) else None),
-                                ("1.0 の語数", sn(old_k.group(1)), w_10), ("1.0 からの差", sn(old_k.group(2)) * (1 if old_k.group(3) == "長い" else -1), w_k - w_10)):
-            if got != want:
-                bad.append(f"(k) ACD-{ver_k}-CHANGELIST.md の語数の内訳: {what} {got} / 表と実測から {want}")
+        try:
+            tab_k = word_bundles(sec_k)
+            picked_k = selected_word_bundles(tab_k, names_k)
+        except ValueError as error:
+            bad.append(f"(k) ACD-{ver_k}-CHANGELIST.md の語数の内訳: {error}")
+        else:
+            for what, got, want in (("前版の語数", sn(m_k.group(2)), w_prev), ("前版からの差", sn(m_k.group(3)), w_k - w_prev),
+                                    ("束の表の合計", sum(tab_k.values()), w_k - w_prev),
+                                    ("名指した束の数", int(sum_k.group(2)), len(names_k)),
+                                    ("名指した束の和", sn(sum_k.group(3)), sum(tab_k[k] for k in picked_k)),
+                                    ("1.0 の語数", sn(old_k.group(1)), w_10), ("1.0 からの差", sn(old_k.group(2)) * (1 if old_k.group(3) == "長い" else -1), w_k - w_10)):
+                if got != want:
+                    bad.append(f"(k) ACD-{ver_k}-CHANGELIST.md の語数の内訳: {what} {got} / 表と実測から {want}")
     # (l) redline を数えたと述べる文 ("Counted on `REDLINE-…`: of ACD-x.y's N clauses, A changed …, B is new … and C are unchanged;
     #   D clauses of 1.0 no longer stand") の数が、その redline の条ごとの見出しから数えた値と一致すること (2026-11-23・cd の依頼)。
     #   redline は凍結どうしの出力だが、make_redline を直して作り直すと数が動く (#3952 で一度作り直した)。against #331 がこの形

@@ -197,6 +197,63 @@ def _num(s: str) -> int:
     return int(s.replace(",", "").replace("−", "-"))
 
 
+def word_bundles(section: str) -> dict[str, int]:
+    """Read the word-breakdown rows without overwriting an earlier named bundle."""
+    out = {}
+    for name, value in re.findall(r"^\| ([^|]+?) ?\| ([+−-]\d+) \|", section, re.M):
+        name = name.strip()
+        if name == "束":
+            continue
+        if not name:
+            raise ValueError("名前の無い束の行がある")
+        if name in out:
+            raise ValueError(f"同名の束が複数行にある: {name!r}")
+        out[name] = _num(value)
+    return out
+
+
+def selected_word_bundles(bundles: dict[str, int], names: list[str]) -> list[str]:
+    """Match each stated name to one row, with exact matches before abbreviations."""
+    selected = []
+    for name in names:
+        hits = [name] if name in bundles else [key for key in bundles if key.startswith(name)]
+        if not name or len(hits) != 1:
+            raise ValueError(f"束名 {name!r} の対応が一意でない: {hits}")
+        if hits[0] in selected:
+            raise ValueError(f"同じ束を複数回名指している: {hits[0]!r}")
+        selected.append(hits[0])
+    return selected
+
+
+def word_bundle_regressions() -> list[str]:
+    """Normal / conflicting identities, exercised by Check 498 before arithmetic."""
+    table = "| First（T1） | +5 | reason |\n| Second | −2 | reason |\n"
+    failures = []
+    cases = [
+        ("distinct names", table, ["First（T1）", "Second"], 3),
+        ("unique prefix", table, ["First", "Second"], 3),
+        ("exact before prefix", "| First | +5 | a |\n| First extended | +8 | b |\n", ["First"], 5),
+        ("different values under one name", table + "| First（T1） | +9000 | stale |\n", ["First"], None),
+        ("same value under one name", table + "| First（T1） | +5 | duplicate |\n", ["First"], None),
+        ("space around duplicate", table + "| First（T1）  | -1 | stale |\n", ["First"], None),
+        ("missing bundle name", table + "|   | +1 | unnamed |\n", ["First"], None),
+        ("ambiguous prefix", "| First | +5 | a |\n| First extended | +8 | b |\n", ["Fir"], None),
+        ("absent name", table, ["Missing"], None),
+        ("repeated name", table, ["Second", "Second"], None),
+        ("two names for one row", table, ["First", "First（T1）"], None),
+        ("one prefix cannot cover a missing name", "| First | +5 | a |\n| First extended | +8 | b |\n", ["Fir", "Missing"], None),
+    ]
+    for label, section, names, expected in cases:
+        try:
+            bundles = word_bundles(section)
+            actual = sum(bundles[key] for key in selected_word_bundles(bundles, names))
+        except ValueError:
+            actual = None
+        if actual != expected:
+            failures.append(label)
+    return failures
+
+
 def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], list[str]]:
     """草案の語数から導出する数を書いた場所の一覧 (460 (x) が照らし、sync_stated_counts.py --apply が書き換える)。
 
@@ -326,7 +383,11 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
         cl = lic / f"ACD-{ver}-CHANGELIST.md"
         ctext = cl.read_text(encoding="utf-8") if cl.exists() else ""
         sec = ctext.split("\n## 語数の内訳", 1)[1].split("\n## ", 1)[0] if "\n## 語数の内訳" in ctext else ""
-        bundles = {n.strip(): _num(v) for n, v in re.findall(r"^\| ([^|]+?) ?\| ([+−-]\d+) \|", sec, re.M) if n.strip() != "束"}
+        try:
+            bundles = word_bundles(sec)
+        except ValueError as error:
+            errs.append(f"{cl.name} の語数の内訳: {error}")
+            bundles = {}
         for ln, line in enumerate(ctext.splitlines(), 1):
             m = re.search(r"\d+\.\d+ の ([\d,]+) 語から " + re.escape(ver) + r" 草案は ([+−-]\d+) 語", line)
             if m and prev:
@@ -342,8 +403,13 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
             m = re.search(r"（([^（）]+?)の (\d+) 束で ([+−-]\d+)）", line)
             if m and bundles:
                 names = [n.strip() for n in re.split(r"、|，|,", m.group(1)) if n.strip()]
-                picked = [k for k in bundles if any(k.startswith(n) for n in names)]
-                if len(picked) == len(names):
+                try:
+                    picked = selected_word_bundles(bundles, names)
+                    if int(m.group(2)) != len(picked):
+                        raise ValueError(f"名指した束 {len(picked)} 個と申告 {m.group(2)} 個が異なる")
+                except ValueError as error:
+                    errs.append(f"{cl.name}:{ln} の語数の内訳: {error}")
+                else:
                     sites.append({"path": cl, "line": ln, "start": m.start(3), "end": m.end(3), "old": m.group(3),
                                   "new": _fmt(m.group(3), sum(bundles[k] for k in picked)), "what": "名指した束の和"})
             m = re.search(r"([\d,]+) words from the title to \*END OF TERMS\* against 1\.0's ([\d,]+), in (\d+) clauses "
