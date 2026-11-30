@@ -619,8 +619,7 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 > that any right subsists in any part of the Work, and asserts no right in Machine-Generated
 > Material." What follows is a conditional, not a claim:
 >
-> - **Where no right subsists**, §9.2 states that this Dedication "adds nothing to Your existing
->   freedom and takes nothing away." Nothing is licensed, because there is nothing to licence.
+> - **Where no right subsists**, ACD-1.4 §9.2 preserves the recipient’s existing freedom as to that particular right. A finding about copyright in a generated file leaves a separate patent claim to be assessed under §8.
 >   *(Note, 2026-11-03: "nothing is licensed" holds for that right only. §8 still licenses the
 >   Dedicator's patent claims, and §5.2 still has the Dedicator forgo technological measures (in 1.4,
 >   forgo asserting them) and collateral terms (in 1.4 with the exceptions §5.2(b) names), where no copyright subsists — errata E37; the 1.3 text reads "adds nothing to
