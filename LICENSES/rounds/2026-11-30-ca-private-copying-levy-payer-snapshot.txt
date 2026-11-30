@@ -1,0 +1,20 @@
+Source: https://laws-lois.justice.gc.ca/eng/acts/C-42/section-81.html
+        https://laws-lois.justice.gc.ca/eng/acts/C-42/section-82.html
+Law: Copyright Act, R.S.C. 1985, c. C-42
+Articles: s.81, s.82 (2 sections below; 3 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-11-30 15:43 UTC by ChatGPT-legal-review, with the search_service web open and find tools, reading the two official provision pages.
+Form: NOT A BYTE COPY. Short verbatim passages were transcribed from tool output; explicitly marked notes are our paraphrases.
+        This is not a complete statutory extract. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: ab57e315cb57d127c80cb0d62909d90a7717f8af8f6783313da98e668d584bfc (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 1.6, 3.2, 4.1 (ACD-1.5 draft Sections 1.4, 2.1, 2.2, 2.3, 2.4)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright Act s.81 (right of remuneration) =====
+"from manufacturers and importers of blank audio recording media"
+(Note) The official text, current to 2026-11-12 and last amended 2024-11-07, gives the eligible authors, performers and makers a remuneration right for private copying of the listed music-related material, subject to and in accordance with Part VIII. Subsection (2) applies the specified assignment provisions. This is a paraphrase, not a complete extract.
+===== Copyright Act s.82 (liability to pay levy) =====
+"for the purpose of trade"
+"subject to subsection (2) and section 86"
+(Note) Subsection (1) concerns a person manufacturing blank audio recording media in Canada or importing them into Canada for trade. On sale or other disposal in Canada it imposes payment to the collecting body, subject to the stated exceptions. Subsection (2) excludes media sold or otherwise disposed of on a term requiring export when they are exported. This is a paraphrase; s.86 was not independently read here, and this record does not determine whether a particular ACD recipient owes a levy or whether a right can be waived.
