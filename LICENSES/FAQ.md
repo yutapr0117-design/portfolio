@@ -43,6 +43,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **README に「引用してください」と書いてあった場合も同じ**である。§10.3 が、Dedicator の依頼・希望は、どこでどう述べられても依頼であって条件ではなく、義務を作らず、従わなくても違反でなく、どの許諾も限らず終わらせない、と述べている。
 
+**Application (ACD-1.4).** A copy arrives on an offline drive. The recipient never sees the original download site's acceptance screen. Is its ACD permission missing? The permission requires no knowledge, signature, registration or assent. The evidentiary question is whether this copy was dedicated. An acceptance record is not a condition of the permission. [§2.3](ACD-1.4.txt#L149-L152)
+
 ### A3. 改変して再配布するとき、何をすればよいか
 
 > **English:** Nothing is required. You may distribute the Work and any adaptation or
