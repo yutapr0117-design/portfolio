@@ -44,7 +44,7 @@ it in Japan (civil code article 537, the beneficiary's declaration) is the fourt
 **What the law already settles in the European Union (added 2026-11-16).** The reservation in Article
 4(3) of Directive (EU) 2019/790 is a condition of the exception in Article 4(1), not of a licence, and
 recital 18 says *"Rightholders should remain able to license"* the uses that fall outside the exception
-(`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`, read through a fetch tool). Our reading:
+([archived Article 4 and recital 18 extracts, with source URLs](rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt), read through a fetch tool). Our reading:
 a reservation closes the exception route only, so where §4 and §6.1 operate as a licence they do not
 depend on whether a Reservation exists, and the question narrows to the case where a recipient relies on
 the exception alone, for example where the licence is held ineffective.
