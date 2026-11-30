@@ -29,7 +29,7 @@ canonical-ref: LICENSES/ACD-1.5-GATE.md / .github/scripts/_lib_gate_pin.py
 ## Change impact
 
 - 印の sha の計算（`_lib_gate_pin._sha`）を変えたら、この道具の照合も同じ関数を使っているので一緒に変わる。
-- previous の版は、印と一致した CHANGES 冒頭の比較元から決める。SUBMISSION-TARGET が欠落・重複・別版なら停止し、暗黙の 1.0 を使わない。比較元の全文 SHA-256 が FREEZE-DATA の一意の行と一致し、区切り線の下に本文が在ることも要求する。Check 504b が正常・版違い・破損などの一時データ 9 例で照合する。
+- previous の版は、印と一致した CHANGES 冒頭の比較元から決める。SUBMISSION-TARGET が欠落・重複・別版なら停止し、暗黙の 1.0 を使わない。FREEZE-DATA の完了した表が一つで、追加の未閉じ marker が無く、その表の一意の行と比較元の全文 SHA-256 が一致し、区切り線の下に本文が在ることも要求する。Check 504b が正常・版違い・本文/ヘッダの破損・重複や未閉じの凍結表などの一時データ 13 例で照合する。
 
 ## Audience-specific notes
 
