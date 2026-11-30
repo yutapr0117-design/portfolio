@@ -117,8 +117,9 @@ def run(ctx):
 
     # (e) register の集計行: 460 (m) は 4 つの数を見て、「解消済み」は読んでいなかった（有利な向きの偽が通る）
     bt = text(L / "ACD-OSI-BOTTLENECKS.md")
-    sts = [re.sub(r"\*", "", c.split("|")[4]).strip() for c in re.findall(r"^\| \*\*B\d+\*\* \|.*$", bt, re.M)
-           if len(c.split("|")) > 5]
+    # ID / 問題 / 重大度 / 分類 / status。分類 (4) でなく status (5) を読む。
+    sts = [re.sub(r"\*", "", re.split(r"(?<!\\)\|", c)[5]).strip()
+           for c in re.findall(r"^\| \*\*B\d+\*\* \|.*$", bt, re.M) if len(re.split(r"(?<!\\)\|", c)) > 5]
     m = re.search(r"解消済み\s*(\d+)", bt)
     if not m:
         bad.append("(e) ACD-OSI-BOTTLENECKS.md: 集計行の「解消済み N」が読めない")
