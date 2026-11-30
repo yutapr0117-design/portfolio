@@ -820,7 +820,7 @@ Fogel 氏は +1 の暗黙の理由を *"that the license fallback portion of CC0
 評価の対象は許諾の部分だった。ACD ではそれが §4 にあたる。
 
 **2 人は要件を逆向きに述べている。** Markham 氏 *"any newly-approved open source license needs a patent grant"*、
-DiBona 氏 *"I don't think that any new licenses should be approved unless they include patent clauses"*
+DiBona 氏 [*"I don't think that any new licenses should be approved unless they include patent clauses"*](rounds/2012-03-license-review-cc0-straw-poll-observed-2of2.txt#L162-L163)
 （議事録が引いた文である）。
 
 ### 最初の反応と、異議を出した本人の回想
