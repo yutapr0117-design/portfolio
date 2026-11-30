@@ -287,6 +287,8 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 **Application (ACD-1.4).** A new repository administrator publishes a changed licence document using the ACD name. Does gaining repository permissions confer stewardship? Section 16.5 identifies the original publisher or, after an assignment, the last assignee appointed by the then holder. Repository access alone does not establish such an assignment. Even the Steward's exception reaches only a new version under a version number and identifier that no earlier text the Steward or a former Steward has published has borne, drafts identified as such aside (§16.4). [§16.5](ACD-1.4.txt#L691-L694) [§16.4](ACD-1.4.txt#L669-L689)
 
+**適用例（ACD-1.4）**　管理権限を引き継いだ人が ACD 名で改訂版を出す場合、§16.5 が定める Steward の地位の譲渡があったかを確認する。Steward 自身が新版を出す場合にも §16.4 の版番号・識別子の条件があり、草案として明示した版の扱いも同項に定める。
+
 ### A19. ACD の版を「廃止」できるのか
 
 **適用済みの作品については、できない。** §2.2 が撤回不能と定め、§2.5 が「約因や方式を欠くことを理由に、撤回できる・効かないとは主張しない」と約束している（2026-11-29 に 1.4 の本文に当てて直した）。**すでに配られたものは戻らない。**
