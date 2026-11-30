@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+著作物の改変への異議、著作者の承継人の地位、相続債務をそれぞれ別の規定に当てる。ある人が権利を相続した事実だけで、草案のどの約束について義務を負うかは決まらない。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-urhg-14-30-39-bgb-1922-1967-gesetze-im-internet-snapshot.txt#L15-L34)。草案で対照する箇所は [1.5草案 §2.6](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L196-L200) ／ [1.5草案 §7.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L337-L350)。 [発行元の資料](https://www.gesetze-im-internet.de/urhg/__30.html)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
