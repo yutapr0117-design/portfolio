@@ -30,6 +30,8 @@ canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 
 本文を省略したときは `scan_draft_terms.py` と同じ `moved_clauses.working_draft()` で未凍結の草案が厳密に1本であることを確認する。最長のファイルを選ばず、0本・複数本は候補表を出す前に非ゼロ終了する。複数の作業草案を比べるときは本文のパスを明示する。条は `moved_clauses.clauses()` で読み、空・条の無い本文を全型0件の報告にしない。`--law` / `--split` も同じ入力検証を通る。
 
+本文のパスを複数指定したときは、先頭だけを掃引せず拒否する。ファイルを開けない・UTF-8 として読めない場合も、候補表を出さず、標準エラーへ理由を表示して非ゼロ終了する。
+
 `python3 .github/scripts/probe_draft_scanners.py` は実 scanner を一時ディレクトリへコピーし、0本・複数本・長い凍結 pointer・1.9/1.10・明示した本文・不正文を対照する。Check 489 でも実行する。候補0件の有効な本文は成功のままとし、実在する草案や正式な読みの結果は変更しない。
 
 ## Constraints
