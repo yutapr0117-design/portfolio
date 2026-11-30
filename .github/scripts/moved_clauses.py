@@ -66,6 +66,7 @@ def load(spec: str | None) -> str:
 
 
 def clauses(text: str) -> dict[str, str]:
+    """番号から条文を引く。重複があれば前の条を上書きせず入力エラーとする。"""
     body = text.split("\n" + RULE + "\n", 1)[-1]
     pairs = re.findall(r"(?ms)^  (\d+\.\d+)(?:[^\S\n]+|$)(.*?)"
                        r"(?=^  \d+\.\d+(?:[^\S\n]|$)|^\d+\. [A-Z]|^END OF TERMS|\Z)", body)
