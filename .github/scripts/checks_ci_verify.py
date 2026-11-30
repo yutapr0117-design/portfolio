@@ -413,6 +413,7 @@ def run(ctx):
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),
+        (["census_license_review_archive.py", "--self-test-corpus"], r"self-test: [1-9]\d* passed"),
         (["measure_descriptor_carryover.py"], r"が引く条 [1-9]\d* 件"),
         (["measure_clause_clarity.py"], r"ACD-\S+ draft +[1-9]"),
         (["verify_dossier_quotations.py", "--self-test-sources"], r"self-test: [1-9]\d* passed"),

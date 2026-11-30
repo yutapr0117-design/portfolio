@@ -50,6 +50,7 @@ python3 .github/scripts/census_license_review_archive.py --fetch
 
 ## Constraints
 
+- 索引が挙げる月の cache 欠落・取得失敗・mbox でない応答・件名を読めない月があれば、全期間の率を計算せず終了コード 2 で止まる。取得した HTML などを archive として保存しない。`--self-test-corpus` は取得不要の 5 対照を Check 489 で実行する。
 - **⚠ これは `license-review` の数である。** 我々の 2026-08-26 の投稿は **`license-discuss`** に
   在るので、**この基準率を我々の沈黙に直接当ててはならない。** 別のリストの別の母集団。
 - **CI には入れない（意図的）。** 199 か月分の取得が要る。
