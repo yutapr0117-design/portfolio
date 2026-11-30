@@ -127,29 +127,31 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 > **English:**
 >
-> ACD-1.0 is deliberately built as three independent footings for the same
-> outcome, not as a dedication with a licence bolted on:
+> ACD-1.0 states three independent routes intended to support the same permission:
 >
 > - Section 3 surrenders the Covered Rights (Section 1.5), where surrender is possible.
 > - Section 4 grants a licence, **independently** of Section 3 and without
 >   waiting for Section 3 to fail (Section 4.4). It is not a fallback that has
 >   to be triggered.
-> - Section 5 is a covenant not to assert, which operates even if both of the
->   above are held ineffective somewhere.
+> - Section 5 states a covenant not to assert on its own footing, rather than
+>   making it conditional on the surrender or licence being effective.
 >
 > Section 2.4 states that Sections 3, 4, 5 and 6 are independent of one another.
-> So whatever a given jurisdiction thinks of abandonment of copyright — and
-> Germany and much of the civil-law world think very little of it — there is an
-> operative licence grant on the page that a court can enforce on ordinary
-> licence principles.
+> That is a relationship between the routes in the text, not a finding that at
+> least one must be legally effective in every jurisdiction. The licence grant
+> is on the page without waiting for abandonment to fail. Its formation and
+> legal effect, and those of the covenant, still depend on applicable law. The
+> German analysis in `review-responses-meta.md` Q16 and `jurisdictions.md` §3
+> records open questions about contract formation and consent; it does not
+> establish ordinary contractual enforceability for every recipient.
 >
 > If the committee's view is that OSI should evaluate only the Section 4 licence
 > and disregard Sections 3 and 5, that is a reading the text can bear, and I
 > would accept it.
 
-**なぜこう答えるか**: 「dedication は各国法で効かないことがある」は**正しい指摘**であり、否定してはならない。答えは「**§3 の成否に関わらず**、独立に作動するライセンス条項が同じページにある」であり、これは実際にそう起草されている（§2.4 / §4.4）。最後の譲歩（§4 だけ見てくれてよい）は、審査の焦点を**確実に評価可能な部分**へ寄せる実利がある。
+**なぜこう答えるか**: 「dedication は各国法で効かないことがある」は**正しい指摘**であり、否定してはならない。答えは、§3 の成否を条件としない独立の許諾と約束が本文に在る、という構造までである（§2.4 / §4.4）。**2026-11-30 訂正**: 旧答えは「どの法域で放棄がどう扱われても、裁判所が通常のライセンス原則で執行できる」と述べていた。本文の独立性は、契約成立・同意・執行可能性の問いを解かず、少なくとも 1 つの道が必ず有効になるという保証ではない。Q16 と法域分析の未解決の問いを残す。OSI がどの条項をどう評価するかも OSI の判断である。
 
-**2026-11-28 に足した**: 献呈に法定の手続がない法域が、2026-11-28 の調査（別の AI「Muse」の PR 4324）でさらに 3 つ増えた。英国・中国・韓国である。いずれでも、上の答えは変わらない——§3 の成否に関わらず §4・§5 が作動する。
+**2026-11-28 に足した**: 献呈に法定の手続がない法域が、2026-11-28 の調査（別の AI「Muse」の PR 4324）でさらに 3 つ増えた。英国・中国・韓国である。いずれでも、§3 の成否を条件とせず §4・§5 の道を本文に置くという構造は同じである。以下で「残る」「守る」と述べるのはその構造の説明であり、各法域での成立や法的効力を確認済みという意味ではない。
 
 - **英国**: CDPA 1988 s.90(1) は著作権の移転を *"by assignment, by testamentary disposition or by operation of law, as personal or moveable property"* と列挙するだけで、「放棄」は無い。英国法は著作権の放棄の手続を定めておらず、米国の Compendium §2311 のような記録の仕組みも無い。§3.1 の surrender が assignment と読まれれば s.90(3)（*"An assignment of copyright is not effective unless it is in writing signed by or on behalf of the assignor."*）が署名のある書面を求めるが、譲受人のいない譲渡が assignment かは未検証である。いずれにせよ §3 の有効性は英国では確立していない。受け手を守るのは §4.1 の許諾と §5 の誓約である。s.92(1) は *"exclusive licence"* を *"a licence in writing signed by or on behalf of the copyright owner authorising the licensee to the exclusion of all other persons"* と定義する条で、書面＋署名は独占的許諾の定義の一部である。非独占の許諾には方式を要しない。s.90(4) は許諾を承継人に拘束するが、許諾の現実または擬制の notice なく善意で有償で買い受けた買主と、その買主から権原を得た者を除く。問われるのは買主が許諾を知っていたかで、許諾取得者の notice ではない（17 U.S.C. §205(e)(2) の譲渡についての notice とは向きが逆である）。署名のある適用通知（`ADOPTING.md` が案内する任意の手順）は、§3.1 が譲渡と読まれた場合の s.90(3) と、人格権の放棄の s.87(2) にも届きうる。
 - **中国**: 著作権の放棄を認める法定の手続はない（Greenleaf & Li, *China's Copyright Public Domain: A Comparison with Australia* (2017) 27(3) AIPJ 147, §2.6——ただし事実上生じうるとされる。Muse の PR 4324 が引く論文で、我々は読んでいない）。§3 が効かなくても §4・§5 が残る構造は同じである。

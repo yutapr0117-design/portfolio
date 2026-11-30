@@ -228,33 +228,43 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> Take Germany, where copyright is not alienable and an outright abandonment of
-> it is generally regarded as ineffective. In that jurisdiction:
+> Take Germany, where an outright surrender of copyright cannot be assumed to
+> work. The current submission target, ACD-1.4, is drafted to address that problem
+> in several ways; the structure does not itself establish every route's legal
+> effect.
 >
-> - Section 3 does not achieve a surrender. Section 3.3 anticipates this, and
->   Section 15.4 reforms it to the minimum extent necessary or, failing that, severs it as
->   to that jurisdiction only (Section 15.2 in ACD-1.4).
-> - **Section 4 is unaffected.** It is granted independently of Section 3 and does
->   not wait for Section 3 to fail (Section 4.4), so what the user has is an
->   ordinary irrevocable, royalty-free, condition-free licence — the same thing a
->   permissive licence would have given them.
->   Like any licence of a German work, it remains subject to the author's
->   statutory recall for changed conviction (section 42 of the UrhG), which cannot be waived in
->   advance and takes effect only once the holder is compensated; a permissive
->   licence is in the same position.
-> - Section 5 sits underneath both as a covenant not to assert, enforceable on
->   ordinary principles even where a grant is attacked.
-> - Section 12.1 (waiver of moral rights) will not operate there either. Section
->   12.2's covenant not to exercise those rights applies there, because the law makes
->   them incapable of waiver. (ACD-1.4 gives the covenant, and a consent, for every
->   jurisdiction whether or not Section 12.1 has effect.)
+> - Section 3.3 provides for waiver where surrender is not permitted but waiver
+>   is. Section 15.2 addresses reformation or severance (Section 15.4 in 1.0).
+>   Whether reformation is legally available is itself a question, particularly
+>   for German standard terms; `jurisdictions.md` Section 3 states that limit.
+> - **Section 4 is granted independently of Section 3** (§4.4), so the text does
+>   not make the licence wait for a surrender to fail. That answers the dependency
+>   question, not every formation or enforcement question. In particular, whether
+>   a recipient who never knew of the offer holds the licence remains open
+>   (`QUESTIONS-FOR-COUNSEL.md`, Question 1).
+> - Where [UrhG Section 42](https://www.gesetze-im-internet.de/urhg/__42.html)
+>   applies, its recall right cannot be waived in advance. Paragraph 3 ordinarily
+>   requires reimbursement of expenses or security before recall takes effect,
+>   but also provides that it takes effect when three months from the declaration
+>   of recall expire if the holder of the right of use has not notified the author
+>   of those expenses in time. Prior payment is
+>   therefore not an absolute barrier; the duty to compensate is a separate
+>   matter. The dated note below preserves the source and that exception.
+> - Section 5 supplies promises alongside the surrender and grant. Their
+>   enforceability, including a downstream recipient's ability to rely on them,
+>   is subject to law; calling them covenants does not settle that question.
+> - ACD-1.4 Section 12.2 gives a covenant and consent for every jurisdiction,
+>   whether or not Section 12.1's waiver has effect. This is broader than 1.0's
+>   waiver-failure formulation, but it does not prove that a blanket, irrevocable
+>   moral-rights consent is effective in Germany. The limits discussed below
+>   remain open.
 >
-> The user's position in Germany is therefore materially the same as under a
-> permissive licence, which is the point of the layering. This is also the answer
-> to the question of what a court should do with the whole instrument if it
-> dislikes dedications: read Section 4.
+> Section 4 thus gives a separate licensing route in the text. We have not
+> established that every recipient in Germany has materially the same legal
+> position as under every permissive licence, or that a promise always survives
+> a defect in a grant. No lawyer has reviewed ACD.
 
-**なぜこう答えるか**: 抽象論（「多層だから大丈夫」）ではなく**具体的な法域で条文を順に辿って見せる**と、設計が実際に機能することが伝わる。ドイツを選ぶのは、公有化否定の代表例として議論で必ず引かれるからである。
+**なぜこう答えるか**: ドイツを例に、本文が何を別の足場として与えるかと、その足場が法の下で効くかを分ける。**2026-11-30 訂正:** 旧英文の「補償後にのみ撤回が効く」は、直下の 11-29 追記が既に述べた 3 か月の例外を落としていた。また「§5 は通常の原則で執行可能」「通常の許容型と実質同じ」は、契約の成立、受益者としての依拠、人格権の包括的な同意について残している問いを結論済みにしていた。独立に与える設計は維持し、法的結果の保証はしない。
 
 **2026-11-28 追記（ドイツの答えの裏づけを深める）**: 上の答えで述べた UrhG 42 条 の撤回について、2026-11-28 の調査で次の 2 点が分かった。（42 条の写し: `rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt` —— 1 項と 2 項の逐語。下で引く 3 項（補償と担保）の文は別の写し `rounds/2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt` で逐語に照合した。2026-11-29 に portfolio-7f が足し、同日 cb が 3 項の写しを足した。）
 
