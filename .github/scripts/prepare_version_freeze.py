@@ -388,22 +388,15 @@ def finish(v: str, prev: str, nxt: str, date: str, clauses: int) -> None:
     asof = L / "AS-OF.md"
     asof.write_text(re.sub(r"(?m)^(\| Text frozen \| \*\*)\d{4}-\d{2}-\d{2}(\*\* \| Yes; )[a-z-]+( files pinned.*?→ )\d+(× OK)",
                            rf"\g<1>{date}\g<2>{word}\g<3>{pins}\g<4>", asof.read_text(encoding="utf-8")), encoding="utf-8")
-    # 質問票は基準の版を述べる文と語だけを動かす。問いの順は `ACD-1.4-CHANGELIST.md` の切り替えの表が決める。
+    # 質問の条・引用を読まずに基準版だけを上げると、番号を組み替えた別条への質問になる。
+    # 古い基準を保持し、現適用版だという状態の説明だけを外す。472hは人の条ごとの確認が済むまで残す。
     counsel = L / "QUESTIONS-FOR-COUNSEL.md"
-    text = re.sub(r"(?m)^(canonical-ref: LICENSES/)ACD-\d+\.\d+\.txt", rf"\g<1>ACD-{v}.txt", counsel.read_text(encoding="utf-8"), count=1)
-    text = re.sub(r"Clause numbers are those of \*\*ACD-[\d.]+\*\* \(`ACD-[\d.]+\.txt`, fixed on \d{4}-\d{2}-\d{2},\s+\d+ clauses\),"
-                  r"(\s+which is the version this repository applies\.)\s+(ACD-[\d.]+) and the successor draft\s+ACD-[\d.]+ use the same numbers;"
-                  r" the draft differs only by the changes its header lists\.",
-                  lambda m: f"Clause numbers are those of **ACD-{v}** (`ACD-{v}.txt`, fixed on {date}, {clauses} clauses),{m.group(1)} "
-                            f"{m.group(2)} and ACD-{prev} use the same numbers.", text)
-    # 確定の後の形 (2026-11-23・1.4 の確定で上の式が書いた形): 「… which is the version this repository applies. ACD-1.2 and ACD-1.3
-    #   use the same numbers.」。上の式は草案を名乗る形しか読まないので、次の確定 (1.5) で基準の版が 1.4 のまま残り、予行で
-    #   472h が一覧の外の RED になった。確定の後の形も読み、前の版を「同じ番号」の列に足す
-    text = re.sub(r"Clause numbers are those of \*\*ACD-[\d.]+\*\* \(`ACD-[\d.]+\.txt`, fixed on \d{4}-\d{2}-\d{2},\s+\d+ clauses\),"
-                  r"(\s+which is the version this repository applies\.)\s+((?:ACD-[\d.]+,? )+)and (ACD-[\d.]+) use the same numbers\.",
-                  lambda m: f"Clause numbers are those of **ACD-{v}** (`ACD-{v}.txt`, fixed on {date}, {clauses} clauses),{m.group(1)} "
-                            + _and_list(re.findall(r"ACD-[\d.]+", m.group(2)) + [m.group(3), f"ACD-{prev}"]) + " use the same numbers.", text)
-    counsel.write_text(text.replace(f"the {v} draft", f"ACD-{v}").replace(f"The {v} draft", f"ACD-{v}"), encoding="utf-8")
+    text = counsel.read_text(encoding="utf-8")
+    text = text.replace("(the latest fixed text, applied to this repository)", "(the text used by these questions)")
+    text = text.replace(", which is the version this repository applies.",
+                        ". These questions retain that numbering; review the clauses and quotations before using them for a later version.")
+    counsel.write_text(text, encoding="utf-8")
+    print(f"QUESTIONS-FOR-COUNSEL の基準版と条番号は保持した。ACD-{v} 用にする前に条と引用を確認する (Check 472h)。")
     # 「いまの作業場」の行は Check 468k / 468t が場所を名指す。同じ規則を 2 か所に書かない。
     report = subprocess.run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=ROOT, text=True, capture_output=True).stdout
     found = next((line for line in report.splitlines() if line.startswith("ERROR: Check 468:")), "")
@@ -811,7 +804,8 @@ def main() -> int:
           f"凍結した ACD-{v}.txt で測る)。{nxt} 草案の長さの行は、{nxt} 草案が変わるまで作らない。"
           f"(2) Check 444m —— 入口の FAQ・準備した答え・submission-osd・submission-reference が「適用している」と述べる版を、"
           f"ACD-{v} を適用した事実に合わせる (道具は機械の面だけを直す)。"
-          "(3) Check 362 —— 下の mutation を退役させる。(4) Check 311 は --date が UTC の今日より先だと sitemap の lastmod で鳴る (JST の 0:00〜9:00 の確定では、UTC の日付が追いつくまで赤い。その後に rerun する)。")
+          "(3) Check 472h —— 質問票は旧版の基準と条番号を保持する。条と引用を新本文で確認し、質問の内容と基準版を一緒に直す。番号だけで新版へ付け替えない。"
+          "(4) Check 362 —— 下の mutation を退役させる。(5) Check 311 は --date が UTC の今日より先だと sitemap の lastmod で鳴る (JST の 0:00〜9:00 の確定では、UTC の日付が追いつくまで赤い。その後に rerun する)。")
     orphan_mutations()
     print(PROBE_LINE)
     return 0

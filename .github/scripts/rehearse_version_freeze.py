@@ -39,6 +39,32 @@ def git(*args: str, cwd: Path = ROOT) -> str:
     return subprocess.run(["git", *args], cwd=cwd, check=True, text=True, capture_output=True).stdout
 
 
+def counsel_only_472h(out: str, version: str) -> bool:
+    """質問票の基準版を保持した1件だけを手作業に残す。同じ472hの他の誤りは免除しない。"""
+    import ast
+    lines = [line for line in out.splitlines() if line.startswith("ERROR: Check 472h:")]
+    if len(lines) != 1:
+        return False
+    match = re.search(r"指していない: (\[.*\])。審査者", lines[0])
+    try:
+        issues = ast.literal_eval(match.group(1)) if match else None
+    except (SyntaxError, ValueError):
+        return False
+    return issues == [f"QUESTIONS-FOR-COUNSEL の基準の版が適用する版 ACD-{version} でない"]
+
+
+def counsel_rehearsal_selftest_errors() -> list[str]:
+    """472h全体を許可せず、質問票だけの手作業と他の破損を分ける対照。"""
+    wanted = "QUESTIONS-FOR-COUNSEL の基準の版が適用する版 ACD-1.5 でない"
+    def line(items):
+        return f"ERROR: Check 472h: 入口ページが提出対象を指していない: {items!r}。審査者が最初に開くページなので、確認する"
+    cases = ((line([wanted]), True), (line([wanted, "digest の値が違う"]), False),
+             (line(["語数の行が違う"]), False), ("ERROR: Check 472h: malformed", False),
+             (line([wanted]) + "\n" + line([wanted]), False), (line([wanted.replace("1.5", "1.6")]), False))
+    return [f"counsel rehearsal self-test {i}" for i, (output, expected) in enumerate(cases, 1)
+            if counsel_only_472h(output, "1.5") != expected]
+
+
 def rehearse(tree: Path) -> list[str]:
     # 予行は確定の仕組みが届くかを見るので、提出の前提 (段 6b の 30 日・ゲート 6c) は外す (2026-11-20: 前提の止めが入った後、
     #   予行は毎週ここで止まり、仕組みの壊れを見ていなかった)。前提の止めそのものは prepare_version_freeze の gate が持つ
@@ -101,7 +127,10 @@ def rehearse(tree: Path) -> list[str]:
     # どの face で止まったかを 1 行で添える (2026-11-26・3f の条件・議題 36): 「一覧の外の RED: Check 468」だけでは帰属に二分探索が要った
     first = {n: next((ln[len(f"ERROR: Check {n}: "):][:260] for ln in out.splitlines() if ln.startswith(f"ERROR: Check {n}:")), "")
              for n in red}
-    problems = [f"一覧の外の RED: Check {n} —— {first[n]}" for n in sorted(red - EXPECTED)]
+    unexpected = red - EXPECTED
+    if counsel_only_472h(out, ver):
+        unexpected.discard("472h")
+    problems = [f"一覧の外の RED: Check {n} —— {first[n]}" for n in sorted(unexpected)]
     m362 = re.search(r"^ERROR: Check 362: orphaned mutation find-anchor\(s\) \((\d+) 件\): (.*)$", out, re.M)
     if "362" in red and not m362:
         problems.append("Check 362 の RED の形が読めない (名指された mutation を照合できない)")
