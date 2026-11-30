@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/generate_gap_census.py
 audience: ai, human (新卒), 監査人, OSI license-review participants, 第三者全般
-last-updated: 2026-11-11
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.gap-census.md (この script の生成物) / .github/scripts/measure_gap_claim.py (同じ母集団で送る本文の主張を測る script)
 ---
 
@@ -13,8 +13,8 @@ canonical-ref: LICENSES/ACD-1.0.gap-census.md (この script の生成物) / .gi
 3 つの動作を持つ:
 
 - `--fetch` —— SPDX `license-list-data` から本文を取得し、sha256 と取得時刻をキャッシュ（`GAP_CENSUS_CACHE`・既定 `/tmp/gap-census-cache`）に記録する
-- 引数なし —— キャッシュから census を書き出す
-- `--check` —— 書き換えずに、生成結果が現在の census と一致するかだけを見る
+- 引数なし —— 完全性と sha256 を照合したキャッシュから census を書き出す
+- `--check` —— 同じ入力照合を通したうえで、書き換えずに生成結果と現在の census を比べる
 
 ## Why
 
@@ -23,6 +23,8 @@ census は「承認済み N 本の全数に当てた」と主張する文書で�
 
 ## How
 
+- `load_sources()` が対象数・取得数・hash の数と失敗一覧を照らし、全件の本文を記録済み sha256 に当てる。欠落・空の本文・UTF-8 として読めない本文・hash の不一致は生成と `--check` の両方を非ゼロで止め、既存の生成物を書き換えない。照合した同じ bytes から得た文字列を集計と引用に使うので、照合後に file を読み直して別の本文を混ぜない。
+- 2026-11-30 の反例: 語の件数が変わらないように cache の本文を変えると、以前の `--check` は成功し、生成物には変更前の hash が残った。141 本の synthetic fixture の CLI で再現し、正常な完全取得物・新しい本文と対応する新しい hash は通し、本文と取得記録が食い違う場合は出力前に止める対照で確かめた。この fixture は法的判定の証拠ではない。
 - **本文中の件数はすべて表を数えて出す**。手で書いた数は無い（Check 460 / 476 の教訓: 手で書いた数は他の更新に巻き込まれて drift する）
 - **手で判定したもの**（特許許諾の分類 `明示` / `M-免責` / `M-方針` … と範囲 `S1` / `S2` / `S3`）は script 内の定数に**データとして**置いてある。判定の根拠は census 本文の「判定基準」節
 - **`READ_PATENT`** は 2026-09-25 に本文を読んで分類した `patent` を含む本の全集合（3.29.0・82 本）。新しい版でここに無い本が `patent` を含んでいたら**生成を止める** —— 読まずに既定値 `明示` / `S1` に落ちるのを防ぐため
@@ -34,7 +36,7 @@ census は「承認済み N 本の全数に当てた」と主張する文書で�
 ## Constraints
 
 - **CI では走らせない** —— 外部取得は壊れやすい（`CLAUDE.md` §7）。`spdx.org` は一部の環境から 403 になるため、GitHub 上の同一データ（`raw.githubusercontent.com/spdx/license-list-data`）を使う
-- 取得に失敗した本は 0 件として数えず `failed` に記録し、exit 1 を返す
+- 取得に失敗した本は 0 件として数えず `failed` に記録し、exit 1 を返す。その不完全な取得記録から後で生成することも止める。hash の一致は保存した本文と取得記録の対応であり、配布元の真正性や手で決めた分類の正しさまで証明するものではない。
 
 ## Change impact
 
