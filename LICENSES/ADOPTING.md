@@ -74,6 +74,13 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   [E87](ACD-1.0.errata-2.md)). You do not need such a clause: the law against false statements and false
   endorsement still applies, and the Dedication leaves it alone (§5.1, §11.3). We decided not to change
   the text, because the line it draws is that the law stays and no new contractual obligation is added.
+  The same reading reaches a gate you switch on at a host. §5.2(b) names *"access condition, click-through,
+  registration requirement"* among the means, so a gated repository or dataset that you set to ask users to log
+  in or to agree to conditions before downloading can be read to break the promise; and because §5.2 authorises
+  the circumvention of a technological measure *"applied at any time by or on behalf of the Dedicator to a copy of
+  the Work"*, a gate you turn on can be read to be one your users may get round. Whether a host's own terms,
+  which you do not set, count as your imposing them is not settled: the clause says the Dedicator will not
+  impose. Read this as our reading of the words (2026-11-30); no lawyer has checked it.
 
 ## What nobody can tell you yet
 
