@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-license-rationale.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-09-06
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSE / AI2AI.md / robots.txt
 ---
 
@@ -296,7 +296,7 @@ OSI は提出者に対し **OSD 適合、とりわけ OSD 3・5・6・9 への�
 | **商標の許諾** | 商標は出所表示の機能を担い、無条件許諾は消費者を誤導しうる。§11.1 で明示的に対象外とし、§11.2 で**名指しによる真実の言及は自由**であることを併記した |
 | **著作権管理団体（JASRAC 等）向けの専用条項** | §3.2 が「補償金・報酬・賦課金・使用料を受ける権利」を surrender の対象に含め、§5.1 の不行使 covenant が承継人まで及ぶ（§5.3）ので、実効的には覆われる。単独著作者について団体加入を前提とした条項を置くのは**推測に基づく起草**になるため見送った |
 | **AI 生成物への出所表示要求（provenance 条項）** | §6.4 が、Computational Use から生じたモデル・重み・出力をこの Dedication も Dedicator の Covered Right も縛らないと述べている以上、出所表示を求めれば自己矛盾する。**この点は本ライセンスの核心なので妥協しない** |
-| **SPDX XML の `<optional>` / `<alt>` によるマッチング緩和**（本文側） | §16.4 が「改変したテキストを同名で配布しない」と定めるので、本文にマッチング上の可変部を作るのは条文と矛盾する。`<alt>` は **`standardLicenseHeader`（Work に添える通知）にのみ**使う —— そこは適用ごとに変わって当然の部分だから（本文と通知を分けるのは我々の読みで、条文は §16.6 が §16.4・§16.5 を文書としての本文の規律とする） |
+| **SPDX XML の `<optional>` / `<alt>` を本文に置かない方針** | 現行生成器は本文をそのまま再符号化し、`<alt>` は `standardLicenseHeader` の Full text URL に使う。**照合規則と頒布の許可は別**である。SPDX のタグは非実質的な表記差を同じライセンスと識別するためのもので、改変本文を同じ名前・識別子で頒布する許可を与えない。したがって §16.4 からタグ一般との矛盾を導いた旧説明は撤回する（2026-11-30 訂正・公式根拠は §9）。この訂正は、特定の ACD の異文を SPDX が同一と認めることや、その異文の頒布が許されることを確立しない |
 
 ---
 
@@ -407,6 +407,9 @@ OSI は提出者に OSD 適合の積極的な宣言、とくに OSD 3・5・6・
 - OSI「How the OSI checks if new licenses comply with the Open Source Definition」 — https://opensource.org/blog/how-the-osi-checks-if-new-licenses-comply-with-the-open-source-definition
 - SPDX license inclusion principles — https://github.com/spdx/license-list-XML/blob/main/DOCS/license-inclusion-principles.md
 - SPDX new license request — https://github.com/spdx/license-list-XML/blob/main/DOCS/request-new-license.md
+- SPDX matching guidelines（識別の目的、非実質的な差・replaceable / omittable text） — https://github.com/spdx/spdx-spec/blob/develop/docs/annexes/license-matching-guidelines-and-templates.md
+- SPDX XML fields（`optional` / `alt` / `titleText` の照合上の扱い） — https://github.com/spdx/license-list-XML/blob/main/DOCS/xml-fields.md
+- SPDX GPL-3.0-only XML（本文の改変禁止を記したまま、末尾の適用案内等を `optional` とする実例。ACD の異文の扱いを決める先例ではない） — https://github.com/spdx/license-list-XML/blob/main/src/GPL-3.0-only.xml
 - CC0 の OSI 取り下げ（特許条項が争点） — http://lists.opensource.org/pipermail/license-review_lists.opensource.org/2012-February/001600.html
 - Creative Commons「Introducing CC Signals」 — https://creativecommons.org/2025/06/25/introducing-cc-signals-a-new-social-contract-for-the-age-of-ai/
 - EU DSM 指令 (EU) 2019/790 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0790

@@ -29,9 +29,11 @@ SPDX License List への収録が受理されると、提出者は **XML とテ�
       </license>
     </SPDXLicenseCollection>
 
-`<optional>` / `<alt>` によるマッチング緩和は**使わない**。ACD-1.0 は
-「識別子は一つの固定テキストを指す」(§16.4) と定めており、変異を許す表現は
-その設計と矛盾するため。
+ライセンス本文には `<optional>` / `<alt>` を置かず、本文をそのまま再符号化する
+方針を採る。Work に添える通知の Full text URL には `<alt>` を使う。
+SPDX の照合用タグは、別の表記を同じライセンスと識別するための規則であり、
+改変本文を頒布する許可ではない。本文の名前・識別子の下での頒布を定める
+§16.4 とは区別する（公式の matching guidelines と XML fields は設計根拠 §9）。
 """
 
 from __future__ import annotations
@@ -198,8 +200,8 @@ def build() -> str:
     # 識別子側は ACD-1.0 なので、name も "…… 1.0" まで書かないと一覧で版が判らない。
     full_name = f"{title} {version_line.split()[-1]}"
 
-    # 本文は PREAMBLE (無い版は第 1 節) 以降すべて (preamble は informative だが SPDX のテキスト一致は
-    # file 全体で行われるので、落とすと提出テキストと配布テキストが食い違う)
+    # 本文は PREAMBLE (無い版は第 1 節) 以降を、preamble も含めてそのまま保存する。
+    # これは本生成器の方針であり、SPDX の照合規則が file 全体の byte 一致を求めるという意味ではない。
     body = src[_start:]
 
     paragraphs = "\n".join(
