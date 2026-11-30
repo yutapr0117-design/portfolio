@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_rounds_inventory.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-23
+last-updated: 2026-11-30
 canonical-ref: LICENSES/rounds/README.md (在庫の入口) / LICENSES/rounds/INVENTORY-*.md (分冊)
 ---
 
@@ -15,6 +15,7 @@ canonical-ref: LICENSES/rounds/README.md (在庫の入口) / LICENSES/rounds/INV
 - `inventory_files(rounds)` / `is_inventory(name)` / `band_file(rounds, date)` —— 分冊の一覧、在庫の文書か、日付の帯の分冊。
 - `rows(text)` / `all_text(rounds)` —— 表の行、全分冊の本文。
 - `insert_row(rounds, key, row, date_re, write)` —— 日付の位置へ 1 行差し込む。
+- `self_test()` —— 一時分冊で更新の6対照を実行し、失敗の一覧を返す。Check 465 が呼ぶ。
 
 ## Why
 
@@ -30,6 +31,19 @@ insert_row(ROUNDS, "2008-03", "| 2008-03 | `license-review` | … | `….txt` |"
 ## Constraints
 
 帯の規則はここにだけ書く（Check 465 と 3 つの道具が読む）。帯の境は行の数でなく年で決める。
+
+書込みは POSIX の `flock` が使える環境で行う（PR の検証環境は Ubuntu）。置換で inode が変わる分冊自体でなく、
+同じ `rounds` ディレクトリをロックしてから本文を読み、同じ共通部品を使う並行追加を直列化する。
+完成した一時ファイルを flush・fsync してから原子的に置換する。権限を保ち、通常の例外では一時ファイルも片付ける。
+`flock` が無ければ書込みだけを明示的な `OSError` で拒否し、読取りと `write=False` の下見はその環境でも使える。
+
+保証する単位は一つの在庫分冊の更新であり、原文・mirror・git index・後段同期までの一括更新ではない。
+ロックを使わない手編集との排他や、強制終了後の一時ファイルの除去は保証しない。置換前に強制終了すれば元の表を保ち、
+置換後なら完成した表が残る。一時ファイルが残った場合は内容を確認して片付ける。
+
+`python3 .github/scripts/_lib_rounds_inventory.py --self-test` で、正常な差込み・読取り/下見・ロック非対応時・
+置換失敗・実 OS の書込上限・並行追加を確かめる。以前は二つの追加が正常終了しても片方の行が消え、書込失敗で
+既存表を truncate していた。対照は一時ディレクトリだけに書き、実在の証拠と在庫は変更しない。
 
 ## Change impact
 
