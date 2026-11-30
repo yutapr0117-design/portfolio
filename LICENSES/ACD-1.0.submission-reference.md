@@ -413,10 +413,15 @@ to the public, public performance or display, rental, or adaptation, which ACD-1
 4.2 lists expressly for civil-law jurisdictions where those are distinct exploitation
 rights.
 
-*Would 0BSD plus a separate patent grant do?* No. A separate instrument does not travel
-with the work, and a downstream recipient has no assurance it exists. The point of Section
-6.5 — that a permission an automated system cannot determine is, for a work meant to be
-learned from, no permission at all — applies to patents as much as to training.
+*Would 0BSD plus a separate patent grant do?* A sufficiently broad additional grant
+can provide the same patent permissions; that alternative is acknowledged in
+[`REVIEWERS.md`](REVIEWERS.md), “Why not an approved licence plus an additional permission?”,
+and [`ACD-OSI-BOTTLENECKS-B10.md`](ACD-OSI-BOTTLENECKS-B10.md). A separate grant can also be
+published with the work and made directly available to downstream recipients. ACD puts its
+terms in one instrument, which may make them easier to identify, but that is not proof that
+the alternative cannot achieve the same legal effect. Neither arrangement guarantees that
+a downstream copy retains its notice: ACD-1.4 §10.2 itself requires no notice retention.
+Whether integration warrants another approved licence remains the reviewer’s question.
 
 **The best-known express patent licence: Apache-2.0.** *(Corrected 2026-09-27: this heading called Apache-2.0 "closest" on this axis. It is not — UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent, below, pair an express patent grant with one condition, and Apache-2.0 carries several. It stays here because it is the comparison most reviewers will make first.)* Apache-2.0 conditions its grant on
 notice retention, change notices and NOTICE propagation; ACD-1.0 imposes no condition
