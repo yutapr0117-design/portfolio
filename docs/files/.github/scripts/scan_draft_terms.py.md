@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/scan_draft_terms.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md / .github/scripts/measure_clause_overlap.py
 ---
 
@@ -27,6 +27,8 @@ THIRD の §15.11・§15.12 は語の揺れを人の目で見つけ、T74〜T76 
 ## Constraints
 
 - **候補であって欠陥の証拠ではない。** 語が違っても同じ働きのことがあり（単数と複数）、同じ語でも働きが違うことがある。効果は人が読む。
+- 既定の本文は `prepare_version_freeze.working_draft()` の一意な未凍結草案。候補が複数なら選ばず止まる。
+  明示した本文が読めない・条が無い場合も非0で止め、「揺れなし」の結果を出さない。本文を複数指定したときも拒否する。
 
 ## Change impact
 

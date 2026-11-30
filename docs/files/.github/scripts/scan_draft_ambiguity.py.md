@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/scan_draft_ambiguity.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 ---
 
@@ -22,6 +22,10 @@ canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 ## Constraints
 
 どれも候補で、欠陥の証拠ではない。(k) は責任を外す条だけを数える（保証と依拠の否認は約束の違反の責任を外さないので、初版の 26 件の雑音を除いた）。
+
+既定の本文は `prepare_version_freeze.working_draft()` と同じく未凍結の草案が一意に定まる場合だけ選ぶ。
+長さが最大のファイルや、複数ある草案の1つを黙って選ばない。明示した過去の本文も読めるが、
+入力を読めない・条が無い場合は結果を出す前に非0で止め、候補0件としない。`--law` / `--split` も同じ入口を通る。
 
 ## Change impact
 

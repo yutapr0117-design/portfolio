@@ -54,9 +54,18 @@ def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
-    path = Path(argv[0]) if argv else next(p for p in sorted((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt"))
-                                          if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0])
-    cl = clauses(path.read_text(encoding="utf-8"))
+    if len(argv) > 1:
+        print("ERROR: 本文は 1 つだけ指定する", file=sys.stderr)
+        return 2
+    from prepare_version_freeze import working_draft
+    try:
+        path = Path(argv[0]) if argv else working_draft()
+        cl = clauses(path.read_text(encoding="utf-8"))
+        if not cl:
+            raise ValueError(f"{path}: 条を 1 つも読めない")
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: 草案の掃引を開始できない: {exc}", file=sys.stderr)
+        return 2
     lists = [(k, m.group(1), items(m.group(1))) for k, v in cl.items() for m in LIST.finditer(v)]
     lists = [x for x in lists if len(x[2]) >= 3]
     print(f"# {path.name}: 条 {len(cl)}・3 項以上の列挙 {len(lists)}")
