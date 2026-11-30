@@ -103,6 +103,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--who", required=True, help="rounds/README の在庫表の 2 列目 (出所の種類)")
     ap.add_argument("--dry-run", action="store_true")
     o = ap.parse_args(argv)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", o.slug):
+        print("STOP: --slug は英数字で始まるファイル名の部品にする (英数字・.・_・- のみ)")
+        return 1
     # --why と --row は mirror と在庫表にそのまま入る。`#N` は不利な事実 (against) の番号として読まれ、PR 番号を書くと Check 460 (k) が
     #   RED になる (2026-11-29・#4369 で踏んだ)。書く前に止める
     hashed = [x for x in re.findall(r"(?<![\w&])#\d+", f"{o.why} {o.row}")]
@@ -158,7 +161,7 @@ def main(argv: list[str]) -> int:
     now = datetime.datetime.now(datetime.timezone.utc)
     today = now.strftime("%Y-%m-%d")
     out = ROUNDS / f"{today}-{o.slug}-snapshot.txt"
-    if out.exists():
+    if out.exists() or out.is_symlink():
         print(f"STOP: {out.name} は既に在る (同じ日に同じ slug)")
         return 1
     digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
@@ -184,6 +187,12 @@ def main(argv: list[str]) -> int:
         return 1
     rel = out.relative_to(ROOT)
     mirror = ROOT / "docs" / "files" / f"{rel}.md"
+    if mirror.exists() or mirror.is_symlink():
+        print(f"STOP: {mirror.relative_to(ROOT)} は既に在る (既存の裏面を上書きしない)")
+        return 1
+    if not out.parent.is_dir() or not mirror.parent.is_dir():
+        print("STOP: 写しと裏面の出力ディレクトリが両方そろっていない")
+        return 1
     acquisition = f"PDF を {o.pdf_tool} で手元抽出した結果" if o.pdf_tool else "WebFetch で取得した結果"
     method = (f"PDF のテキスト層を {o.pdf_tool} で手元抽出し、モデルを通さずに片を置いた" if o.pdf_tool else
               "各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた")
@@ -207,16 +216,19 @@ def main(argv: list[str]) -> int:
         print(text.split("----- begin fetched passages -----", 1)[0].rstrip())
         print("dry-run: 何も書かない")
         return 0
-    out.write_text(text, encoding="utf-8")
-    mirror.write_text(doc, encoding="utf-8")
-    inv, _ = insert_row(ROUNDS, today, row)
-    # 在庫表の分冊も add する (2026-11-29・d7): 写しと mirror だけを add していたので、在庫表の行が commit から漏れた
-    #   (#4348 は在庫表の 3 行を含まずに push し、作業木で回した consistency は緑だった)
-    subprocess.run(["git", "add", str(out), str(mirror), str(inv)], cwd=ROOT, check=True)
-    subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_stated_counts.py"), "--apply"], cwd=ROOT)
-    # sync_stated_counts が書き換えた file は add しない (他の作業の変更と混ざりうる)。未 stage のまま残ったものを名指す
-    left = [p for p in subprocess.run(["git", "diff", "--name-only", "-z"], cwd=ROOT, text=True,
-                                      capture_output=True).stdout.split("\0") if p]
+    try:
+        out.write_text(text, encoding="utf-8")
+        mirror.write_text(doc, encoding="utf-8")
+        inv, _ = insert_row(ROUNDS, today, row)
+        # 在庫表の分冊も add する (2026-11-29・d7): 写しと mirror だけを add すると、在庫表の行が commit から漏れる
+        subprocess.run(["git", "add", str(out), str(mirror), str(inv)], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_stated_counts.py"), "--apply"], cwd=ROOT, check=True)
+        # 同期が書き換えた file は add しない (他の作業と混ざりうる)。未 stage のものを名指す
+        left = [p for p in subprocess.run(["git", "diff", "--name-only", "-z"], cwd=ROOT, text=True,
+                                          capture_output=True, check=True).stdout.split("\0") if p]
+    except (OSError, subprocess.CalledProcessError) as exc:
+        print(f"STOP: 写しの作成・stage・件数同期を完了できない: {exc}。途中のファイルと index を確認してから再開する")
+        return 1
     if left:
         print(f"未 stage の変更が残っている (sync_stated_counts の書き換えか、前からの変更): {left} —— 確かめて add してから commit する")
     print("書いた。§18 の行・jurisdictions の段に写しの名を書き、verify を回す")

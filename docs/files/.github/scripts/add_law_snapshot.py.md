@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/add_law_snapshot.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-19
+last-updated: 2026-11-30
 canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/sync_stated_counts.py (runbook §9 の数を書き直す)
 ---
 
@@ -29,6 +29,8 @@ sha256・当てる ACD の版と条を書く。
 ## Constraints
 
 WebFetch 経路はモデルを通した逐語の片、PDF 経路は手元で取り出したテキスト層を保存する。どちらもバイト単位の原資料の写しではないので、選んだ経路をヘッダの Form と mirror に記し、sha256 は写しの本文の hash で原文の hash ではないと明記する。1,000 行を越える写しは止まる（Check 365）。
+
+slug はパスでなく英数字・`.`・`_`・`-` のファイル名部品。既存の写し・裏面（切れた symlink を含む）や不足した出力ディレクトリは、最初の書込み前に止める。作成後の stage・件数同期・未 stage ファイルの確認が失敗すれば exit 1 とし、完了とは表示しない。書込み開始後の失敗は自動で巻き戻さないため、表示に従って途中のファイルと index を確認する。
 
 ## Change impact
 
