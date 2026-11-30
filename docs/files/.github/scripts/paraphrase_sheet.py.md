@@ -45,7 +45,7 @@ python3 .github/scripts/paraphrase_sheet.py --map 1.4-1.5 --out <dir>  # 1.4 の
 
 ## Touch points
 
-`LICENSES/ACD-<版>.txt`（無ければ `-DRAFT.txt`）と外向きの文書を読むだけで、書き換えない。外向きの文書の一覧は Check 470b の `_OUTWARD470B` に ADOPTING と register を足したもの。**公開面**（`LICENSE`・`llms-full.txt`・`llms.txt`・`llms_well-known.txt`・`.well-known/llms.txt`・`README.md`・`index.html`）と設計根拠（`docs/architecture/acd-license-rationale.md`）も既定で読む（2026-11-30・PR 4497 で LICENSE と llms-full.txt の、PR 4498 で設計根拠の言い換えのずれが見つかった・読むだけで AIO 層を書き換えない）。小文字の `section 6.4` も拾う（`section N.M` の形だけ —— 章だけの「section 2 of the Copyright Act」は拾わない）。`--out` の file 名は path の `/` を `__` にする。
+`LICENSES/ACD-<版>.txt`（無ければ `-DRAFT.txt`）と外向きの文書を読むだけで、書き換えない。外向きの文書の一覧は Check 470b の `_OUTWARD470B` に ADOPTING と register を足したもの。**公開面**（`LICENSE`・`llms-full.txt`・`llms.txt`・`llms_well-known.txt`・`.well-known/llms.txt`・`README.md`・`index.html`）と設計根拠（`docs/architecture/acd-license-rationale.md`）・`LICENSES/OSI-APPROVAL-PLAN.md`・`LICENSES/README.md` も既定で読む。**設計根拠は ACD-1.0 の起草の記録で 1.0 の番号で書かれているので、`OWN_VERSION` の表で 1.0 の本文に当てる**（`--version` か `--map` を付けたときはその指定に従う）（2026-11-30・PR 4497 で LICENSE と llms-full.txt の、PR 4498 で設計根拠の言い換えのずれが見つかった・読むだけで AIO 層を書き換えない）。小文字の `section 6.4` も拾う（`section N.M` の形だけ —— 章だけの「section 2 of the Copyright Act」は拾わない）。`--out` の file 名は path の `/` を `__` にする。
 
 ## Related
 
