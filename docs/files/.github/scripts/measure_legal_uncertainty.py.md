@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_legal_uncertainty.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 ---
 
@@ -22,6 +22,10 @@ canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 ## Constraints
 
 「出典あり」の行の法源の file が無ければ ⚠ を出して終了コード 1。数が減ることは不確実性が減ったことの必要条件で、十分条件ではない（台帳の「establish しないこと」）。
+
+scan の候補を §19 の記録が受けているかは、条番号と候補の語をそれぞれの境界で照合する。
+§1.20 の記録を §1.2 の対応として使わず、`unreasonable` の中の `reasonable` だけでも対応済みとしない。
+これは語を記録したかの照合であり、その読みや法的な結論の正しさを証明するものではない。
 
 ## Change impact
 

@@ -204,7 +204,7 @@ def scan_uncovered() -> tuple[int, list[str]]:
     import subprocess
     out = subprocess.run([sys.executable, str(ROOT / ".github/scripts/scan_draft_ambiguity.py")], capture_output=True, text=True).stdout
     u = next(iter(sorted(L.glob("ACD-1.*-UNIQUE-READING.md"))[-1:]), None)
-    rows = [(set(re.findall(r"(\d+\.\d+)", m.group(1))), m.group(0).lower())
+    rows = [(set(re.findall(r"(?<![\dA-Za-z.])(\d+\.\d+)(?![\dA-Za-z]|\.\d)", m.group(1))), m.group(0).lower())
             for m in re.finditer(r"^- (§[^|]+?) \|(.*)$", u.read_text(encoding="utf-8") if u else "", re.M)]
     tok_of = {"o": "除外", "q": "2.8", "m": "may not"}
     typ, seen, miss = None, [], []
@@ -223,7 +223,12 @@ def scan_uncovered() -> tuple[int, list[str]]:
             continue
         seen.append(key)
         c, tl = m.group(1), tok.lower()
-        if not tl or not any((c in hs and tl in r) or (tl in r and "§" + c in r) for hs, r in rows):
+        # 別の条や語の一部を、候補を読んだ記録として使わない (§1.2 と §1.20、reasonable と unreasonable)。
+        named = re.compile(r"§\s*" + re.escape(c) + r"(?![\dA-Za-z]|\.\d)")
+        term = re.compile(r"(?<![a-z0-9_])" + re.escape(tl) + r"(?![a-z0-9_])")
+        if re.fullmatch(r"\d+\.\d+", tl):
+            term = re.compile(r"(?<![a-z0-9_.])" + re.escape(tl) + r"(?![a-z0-9_]|\.\d)")
+        if not tl or not any(term.search(r) and (c in hs or named.search(r)) for hs, r in rows):
             who = next((w for a, b, w in BAND if a <= int(c.split(".")[0]) <= b), "?")
             miss.append(f"({typ}) §{c}「{tok}」[{who}]")
     return len(seen), miss
