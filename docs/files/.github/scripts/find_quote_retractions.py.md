@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/find_quote_retractions.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/verify_dossier_quotations.py (引用の集め方と正規化を共有する) / LICENSES/AUDIT-LEDGER.md (手で回す道具の結果の置き場)
 ---
 
@@ -24,6 +24,9 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/find_quote_ret
 `--concessions` は鏡像で、`against.md` が引く発言のあとに同じ人が述べた支持や譲歩を出す。不利な側だけ後続を読むと、有利な記録を落とす向きに偏るためである。語が一般的なので誤検出は多い。
 
 月次アーカイブが要る。無ければ `verify_dossier_quotations.py --fetch` で同じ場所へ取る。
+
+件名の MIME 符号化を復号してから、返信の接頭辞とメーリングリストのタグを除いて束ねる。日付は時差を捨てず UTC へ換算し、前後関係と 45 日の窓を同じ時刻基準で照らす。出力の時刻も UTC。時差の無い Date は census と同じ UTC 扱いで、読めない日付は候補の前後関係に使わない。
+`python3 -m doctest .github/scripts/find_quote_retractions.py` で Base64・Q 符号化の件名、返信、正負の時差、時差無し、不正日付を対照できる。
 
 ## Constraints
 

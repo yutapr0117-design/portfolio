@@ -19,6 +19,8 @@ import glob
 import os
 import re
 import sys
+from email.errors import HeaderParseError
+from email.header import decode_header, make_header
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -48,10 +50,50 @@ def header(raw: str, name: str) -> str:
     return " ".join(m.group(1).split()) if m else ""
 
 
+def decoded_subject(subject: str) -> str:
+    """表示とスレッドの照合に同じ復号済み件名を使う。
+
+    >>> decoded_subject('=?utf-8?B?RHJhZnQgdGVybXM=?=')
+    'Draft terms'
+    >>> decoded_subject('=?utf-8?Q?Draft_?= =?utf-8?Q?terms?=')
+    'Draft terms'
+    """
+    try:
+        return str(make_header(decode_header(subject)))
+    except (ValueError, LookupError, HeaderParseError):
+        return subject
+
+
 def thread(subject: str) -> str:
-    s = re.sub(r"\[[^\]]*\]", " ", subject)
+    """件名の符号化が違っても同じスレッドを照らす。
+
+    >>> thread('=?utf-8?B?UmU6IERyYWZ0IHRlcm1z?=') == thread('[license-discuss] Draft terms')
+    True
+    """
+    s = re.sub(r"\[[^\]]*\]", " ", decoded_subject(subject))
     s = re.sub(r"(?i)\b(re|fwd?):", " ", s)
     return " ".join(s.lower().split())
+
+
+def message_time(date: str) -> datetime.datetime | None:
+    """Date を UTC へそろえる。時差の無い Date は census と同じく UTC と読む。
+
+    >>> message_time('Mon, 30 Nov 2026 10:00:00 +0200').isoformat()
+    '2026-11-30T08:00:00+00:00'
+    >>> message_time('Mon, 30 Nov 2026 07:30:00 -0100').isoformat()
+    '2026-11-30T08:30:00+00:00'
+    >>> message_time('Mon, 30 Nov 2026 10:00:00').isoformat()
+    '2026-11-30T10:00:00+00:00'
+    >>> message_time('not a date') is None
+    True
+    """
+    try:
+        when = email.utils.parsedate_to_datetime(date)
+    except (TypeError, ValueError, IndexError):
+        return None
+    if when is None:
+        return None
+    return (when if when.tzinfo else when.replace(tzinfo=datetime.timezone.utc)).astimezone(datetime.timezone.utc)
 
 
 def load() -> list[dict]:
@@ -62,16 +104,13 @@ def load() -> list[dict]:
         for a, b in zip(marks, marks[1:]):
             raw = text[a:b]
             head, _, body = raw.partition("\n\n")
-            try:
-                when = email.utils.parsedate_to_datetime(header(head, "Date"))
-                when = when.replace(tzinfo=None) if when else None
-            except (TypeError, ValueError):
-                when = None
+            when = message_time(header(head, "Date"))
+            subject = decoded_subject(header(head, "Subject"))
             own = "\n".join(l for l in body.splitlines() if not l.lstrip().startswith(">"))
             messages.append({"sender": header(head, "From").split("(")[0].strip().lower(),
                              "name": (re.search(r"\((.*)\)", header(head, "From")) or [None, "?"])[1],
-                             "when": when, "thread": thread(header(head, "Subject")),
-                             "subject": header(head, "Subject"), "file": os.path.basename(path),
+                             "when": when, "thread": thread(subject),
+                             "subject": subject, "file": os.path.basename(path),
                              "own": own, "n": norm(own)})
     return messages
 
@@ -103,7 +142,7 @@ def main() -> int:
             unresolved += 1
             continue
         resolved += 1
-        m0 = min(src, key=lambda m: m["when"] or datetime.datetime.max)
+        m0 = min(src, key=lambda m: m["when"] or datetime.datetime.max.replace(tzinfo=datetime.timezone.utc))
         for later in by_thread.get(m0["thread"], []):
             if later is m0 or later["sender"] != m0["sender"] or not later["when"] or not m0["when"]:
                 continue
@@ -117,7 +156,7 @@ def main() -> int:
                 seen.add(key)
                 hits += 1
                 ctx = " ".join(later["own"][max(0, r.start() - 160):r.end() + 160].split())
-                print(f"\n## {m0['name']} / {later['when']:%Y-%m-%d %H:%M} / {m0['subject'][:70]}")
+                print(f"\n## {m0['name']} / {later['when']:%Y-%m-%d %H:%M UTC} / {m0['subject'][:70]}")
                 print(f"- quoted in: {where}")
                 print(f"- quoted text: {q[:150]}")
                 print(f"- later ({days:.1f} days): ...{ctx}...")
