@@ -31,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib_dossier import submission_target_version  # noqa: E402
 from checks_license_quotation import _OUTWARD470B  # noqa: E402
 from moved_clauses import ROOT, clauses  # noqa: E402
-from renumber_refs import load_map  # noqa: E402
+from renumber_refs import document_reference, load_map  # noqa: E402
 
 L = ROOT / "LICENSES"
 # 公開面 (2026-11-30): リポジトリの外の読み手 (採用者・AI のクローラ) が最初に読む file。PR 4497 で LICENSE と llms-full.txt の §3・§6.4・
@@ -51,9 +51,11 @@ OWN_VERSION = {"docs/architecture/acd-license-rationale.md": "1.0",
                "LICENSES/ACD-1.0.comparison.md": "both", "LICENSES/ACD-1.0.jurisdictions.md": "both",
                "LICENSES/ACD-1.0.against.md": "both", "LICENSES/ACD-1.0.against-2.md": "both"}
 # 番号の直後に数字か英字が続くもの (§1.134 の 1.13・`§1.x` の 1) は条でない
-NUM = r"\d{1,2}(?:\.\d{1,2})?(?!\.?[0-9A-Za-z])"
-REF = re.compile(r"(?:§\s?|\bSections?\s|\bsections?\s(?=\d{1,2}\.\d))(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|through|〜|～|–|—|-)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
-STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md\)|`[^`]*\.md`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
+NUM = r"\d{1,2}(?:\.\d{1,2})?(?:\([a-z]\))?(?!\.?[0-9A-Za-z]|\([A-Za-z0-9])"
+LABEL = r"(?:§{1,2}\s*|\bSections?\s+|\bsections?\s+(?=\d{1,2}\.\d))"
+ATOM = r"(?:" + NUM + r"|\([a-z]\)(?![0-9A-Za-z(]))"
+REF = re.compile(LABEL + r"(" + NUM + r")((?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|/|to\b|through\b|〜|～|–|—|-)\s*(?:" + LABEL + r")?" + ATOM + r")*)")
+STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md(?:#[^)]*)?\)|`[^`]*\.md(?:#[^`]*)?`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
 FILE_BEFORE = re.compile(r"\.md`?\]?\)?\s*$")
 OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
                    r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)[^§.。|]{0,12}$")
@@ -103,48 +105,115 @@ def sentences(text: str) -> list[tuple[int, str]]:
     return out
 
 
-def reference_numbers(match: re.Match, known: dict[str, str]) -> list[str]:
-    """列と範囲の全条。範囲は本文に在る番号で埋め、単なる列は埋めない。
+def subclause_labels(body: str) -> list[str]:
+    """空白を畳んだ本文の列挙標識を読む。Section 2.5(c) や Paragraph (c) は定義でない。"""
+    return list(dict.fromkeys(re.findall(r"(?:^|[:;]\s*(?:(?:and|or)\s+)?)\s*\(([a-z])\)(?=\s)", body, re.M)))
 
-    >>> known = {f"4.{i}": "" for i in range(1, 7)}
+
+def has_ref(ref: str, known: dict[str, str]) -> bool:
+    parent = ref.split("(")[0]
+    return parent in known and ("(" not in ref or ref[-2] in subclause_labels(known[parent]))
+
+
+def union_clauses(a: dict[str, str], b: dict[str, str]) -> dict[str, str]:
+    """両版を読むとき、同じ条番号の片方の小項目を上書きで失わない。"""
+    return {key: a.get(key, "") + "\n" + b.get(key, "") for key in dict.fromkeys([*a, *b])}
+
+
+def reference_keys(match: re.Match, known: dict[str, str]) -> list[str]:
+    """範囲は実在する中間条を含め、小項目は対応表に渡すまで保持する。"""
+    tokens = list(re.finditer(ATOM, match.group(0)))
+    refs, previous = [], None
+    key = lambda s: (*map(int, s.split("(")[0].split(".")), ord(s[-2]) if "(" in s else 0)
+    for i, token in enumerate(tokens):
+        x = token.group(0)
+        if x.startswith("(") and previous:
+            x = previous.split("(")[0] + x
+        between = match.group(0)[tokens[i - 1].end():token.start()] if i else ""
+        if previous and re.search(r"\b(?:to|through)\b|[〜～–—-]", between):
+            if "(" in previous or "(" in x:
+                units = [f"{p}({letter})" for p, body in known.items() for letter in subclause_labels(body)]
+                units += [p for p, body in known.items() if not subclause_labels(body)]
+                upper = key(x) if "(" in x else (*key(x)[:-1], 256)
+                candidates = sorted((p for p in units if key(previous) <= key(p) <= upper), key=key)
+            else:
+                numeric = lambda s: tuple(map(int, s.split(".")))
+                a, b = numeric(previous), numeric(x)
+                candidates = [k for k in known if a <= numeric(k) <= b]
+                if "." not in x:
+                    candidates += [k for k in known if k.split(".")[0] == x]
+            candidates += [x]
+        else:
+            candidates = [x] if "." in x else [k for k in known if k.split(".")[0] == x]
+        for y in candidates:
+            if has_ref(y, known) and y not in refs:
+                refs.append(y)
+        previous = x
+    return refs
+
+
+def reference_numbers(match: re.Match, known: dict[str, str]) -> list[str]:
+    """Keep the existing API and CLI self-test while validating subclauses against their text.
+
+    >>> known = {f"4.{i}": "clause" for i in range(1, 7)}
     >>> reference_numbers(REF.search("Sections 4.1 to 4.6"), known)
     ['4.1', '4.2', '4.3', '4.4', '4.5', '4.6']
     >>> reference_numbers(REF.search("§4.1、4.6"), known)
     ['4.1', '4.6']
     >>> reference_numbers(REF.search("§4.1〜4.6"), known)
     ['4.1', '4.2', '4.3', '4.4', '4.5', '4.6']
-    >>> reference_numbers(REF.search("§5.2(a) and 5.2(b)"), {"5.2": "text"})
+    >>> reference_numbers(REF.search("§5.2(a) and 5.2(b)"), {"5.2": "(a) first; (b) second"})
     ['5.2(a)', '5.2(b)']
-    >>> reference_numbers(REF.search("§5.2(a) to 5.2(d)"), {"5.2": "text"})
+    >>> reference_numbers(REF.search("§5.2(a) to 5.2(d)"), {"5.2": "(a) first; (b) second; (c) third; or (d) fourth"})
     ['5.2(a)', '5.2(b)', '5.2(c)', '5.2(d)']
     """
-    text = match.group(0)
-    tokens = list(re.finditer(NUM + r"(?:\([a-z]\))?", text))
-    out = []
-    for i, token in enumerate(tokens):
-        number = token.group(0)
-        base = number.split("(", 1)[0]
-        values = [number] if "." in base else [k for k in known if k.split(".")[0] == base]
-        if i and re.search(r"(?:\bto\b|\bthrough\b|[〜～–—-])", text[tokens[i - 1].end():token.start()]):
-            previous = tokens[i - 1].group(0).split("(", 1)[0]
-            lower = tuple(map(int, previous.split(".")))
-            upper = tuple(map(int, base.split(".")))
-            # 章を終点とする範囲は、その章の末条まで含む。本文の既知の条だけを列挙する。
-            if len(lower) == 1:
-                lower += (0,)
-            if len(upper) == 1:
-                upper += (float("inf"),)
-            previous_sub = re.search(r"\(([a-z])\)$", tokens[i - 1].group(0))
-            current_sub = re.search(r"\(([a-z])\)$", number)
-            if lower == upper and previous_sub and current_sub:
-                values = [f"{base}({chr(letter)})" for letter in range(ord(previous_sub[1]), ord(current_sub[1]) + 1)]
-            else:
-                values = sorted((k for k in known if lower <= tuple(map(int, k.split("."))) <= upper),
-                                key=lambda k: tuple(map(int, k.split(".")))) + values
-        for value in values:
-            if value.split("(", 1)[0] in known and value not in out:
-                out.append(value)
-    return out
+    return reference_keys(match, known)
+
+
+def mapped_refs(key: str, mapping: dict[str, list[str]]) -> list[str]:
+    """小項目の明示行を優先する。空の行き先を条全体の行き先で置き換えない。"""
+    values = mapping[key] if key in mapping else mapping.get(key.split("(")[0], [])
+    return list(dict.fromkeys(values))
+
+
+def reference_regressions() -> list[str]:
+    """実際に欠落した範囲と小項目を、意味の異なる対照と共に検査する。"""
+    known = {f"4.{n}": "clause" for n in range(1, 7)} | {"5.2": "(a) first; (b) second; (c) third", "5.3": "(a) first; (b) second"}
+    cases = [("Sections 4.1 to 4.6", [f"4.{n}" for n in range(1, 7)]),
+             ("§4.1〜4.6", [f"4.{n}" for n in range(1, 7)]),
+             ("§4.1–§4.6", [f"4.{n}" for n in range(1, 7)]),
+             ("Sections 4.1 and 4.6", ["4.1", "4.6"]),
+             ("§5.2(a)", ["5.2(a)"]), ("§5.2(a) to 5.2(c)", ["5.2(a)", "5.2(b)", "5.2(c)"]),
+             ("§5.2(a)–(c)", ["5.2(a)", "5.2(b)", "5.2(c)"]),
+             ("§5.2(a), (b), and (c)", ["5.2(a)", "5.2(b)", "5.2(c)"]),
+             ("§5.2(b) to 5.3(a)", ["5.2(b)", "5.2(c)", "5.3(a)"]),
+             ("§4", [f"4.{n}" for n in range(1, 7)]), ("§4.134", []), ("§5.2(z)", [])]
+    bad = [s for s, expected in cases if [x for m in REF.finditer(s) for x in reference_keys(m, known)] != expected]
+    mapping = {"5.2": ["5.1", "5.2"], "5.2(a)": ["5.2"], "5.2(c)": []}
+    for key, expected in (("5.2(a)", ["5.2"]), ("5.2(c)", []), ("5.2", ["5.1", "5.2"])):
+        if mapped_refs(key, mapping) != expected:
+            bad.append("mapping " + key)
+    newer, older = {"5.2": "(a) only"}, {"5.2": "(a) first; (b) second"}
+    if reference_keys(REF.search("§5.2(b)"), union_clauses(newer, older)) != ["5.2(b)"]:
+        bad.append("both-version subclause union")
+    if has_ref("5.2(b)", newer) or not has_ref("5.2(b)", older):
+        bad.append("version-specific subclause existence")
+    cited = {"2.5": "The covenant reaches: (a) first; (b) second; or (c) third.",
+             "2.6": "The covenant in Section 2.5(c) extends to no other work. Paragraph (c) is a reference.",
+             "2.7": "Independent permissions."}
+    if has_ref("2.6(c)", cited) or not has_ref("2.5(c)", cited):
+        bad.append("a cited subclause is not a definition")
+    if reference_keys(REF.search("§2.5(c) to §2.7"), cited) != ["2.5(c)", "2.6", "2.7"]:
+        bad.append("subclause range must not invent labels from citations")
+    for text, expected in [("See [memo](memo.md) §1.206 and §2.7.", True),
+                           ("See [memo](memo.md) §1.206. §2.7 applies.", False)]:
+        text = STRIP.sub(" @FILE.md ", text)
+        if document_reference(text, REF.search(text)) != expected:
+            bad.append("document reference context " + text)
+    for link in ("[memo](memo.md#section)", "`memo.md#section`"):
+        if STRIP.sub(" @FILE.md ", link) != " @FILE.md ":
+            bad.append("document section " + link)
+    return bad
 
 
 def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str, str], dict[str, list[str]]] | None" = None,
@@ -158,12 +227,10 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
         for m in REF.finditer(s):
             pre = s[max(0, m.start() - 40):m.start()]
             post = s[m.end():m.end() + 30]
-            if FILE_BEFORE.search(pre) or OTHER.search(pre) or FOREIGN.search(pre) or SELF.search(post):
+            if document_reference(s, m) or FILE_BEFORE.search(pre) or OTHER.search(pre) or FOREIGN.search(pre) or SELF.search(post):
                 continue
-            _known = {**(both[1] if both else {}), **cl}  # 混ざった冊は両方の版の番号を拾う
-            for y in reference_numbers(m, _known):
-                if y not in refs:
-                    refs.append(y)
+            _known = union_clauses(cl, both[1]) if both else cl
+            refs.extend(x for x in reference_keys(m, _known) if x not in refs)
         if not refs:
             continue
         n += 1
@@ -176,21 +243,18 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
             v2, cl2, mp = to
             parts, seen = [], set()
             for x in refs:
-                # 小項目の専用行を優先し、専用行が無いときだけ条全体へ戻る。空の専用行は「削除」を意味する。
-                destinations = mp[x] if x in mp else mp.get(x.split("(", 1)[0], [])
-                ys = list(dict.fromkeys(re.sub(r"\(.*", "", y) for y in destinations))
-                ys = [y for y in ys if y in cl2]
+                ys = [y for y in mapped_refs(x, mp) if y.split("(")[0] in cl2]
                 # 複数の条が同じ条へ写る (1.4 §9.1〜9.3 → 1.5 §3.2) ときは、本文を 1 度だけ並べる
-                parts += ([f"**§{x}（{version}）→ §{y}（{v2}）** " + ("（上と同じ条）" if y in seen or seen.add(y) else cl2[y]) for y in ys]
+                parts += ([f"**§{x}（{version}）→ §{y}（{v2}）** " + ("（上と同じ条）" if y.split("(")[0] in seen or seen.add(y.split("(")[0]) else cl2[y.split("(")[0]]) for y in ys]
                           or [f"**§{x}（{version}）→ {v2} に行き先が無い**（CLAUSE-MAP-{version}-{v2}.tsv の注を読む）"])
             body = "<br>".join(parts).replace("|", "\\|")
         elif both:
             v2, cl2, _ = both
-            body = "<br>".join((f"**§{x}（{version}）** {cl[x.split('(', 1)[0]]}" if x.split("(", 1)[0] in cl else f"**§{x}（{version}）** —— 無い")
-                               + (f"<br>**§{x}（{v2}）** {cl2[x.split('(', 1)[0]]}" if x.split("(", 1)[0] in cl2 else f"<br>**§{x}（{v2}）** —— 無い")
+            body = "<br>".join((f"**§{x}（{version}）** {cl[x.split('(')[0]]}" if has_ref(x, cl) else f"**§{x}（{version}）** —— 無い")
+                               + (f"<br>**§{x}（{v2}）** {cl2[x.split('(')[0]]}" if has_ref(x, cl2) else f"<br>**§{x}（{v2}）** —— 無い")
                                for x in refs).replace("|", "\\|")
         else:
-            body = "<br>".join(f"**§{x}** {cl[x.split('(', 1)[0]]}" for x in refs).replace("|", "\\|")
+            body = "<br>".join(f"**§{x}** {cl[x.split('(')[0]]}" for x in refs).replace("|", "\\|")
         rows.append(f"| {ln} | {mark}{raw.replace('|', '¦')} | {body} |")
     return rows, n, nv
 

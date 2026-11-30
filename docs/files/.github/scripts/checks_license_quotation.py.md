@@ -7,6 +7,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 # .github/scripts/checks_license_quotation.py
 
+読み合わせの入力にも同じ正確さが要る。Check 470 は `paraphrase_sheet.reference_regressions()` で範囲・列・小項目別写像・版ごとの小項目・文書内アンカーを検査し、中間条の欠落と小項目の広げすぎを止める。言い換えの内容が正しいかを判定する検査ではない。
+
 ## What
 
 **引用符の中身は、帰属先に実在する** —— この 1 つの invariant だけを所有する split module。

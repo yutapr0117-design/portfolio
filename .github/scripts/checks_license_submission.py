@@ -351,6 +351,11 @@ def run(ctx):
                     blocking=True,
                 )
 
+                from renumber_refs import rewrite_regressions
+                _rewrite472 = rewrite_regressions()
+                check(not _rewrite472,
+                      "Check 472: 条番号の移行は版つき引用・複合参照・文書内参照を自動変更しない",
+                      f"Check 472: 条番号の移行で保護すべき参照が変わる: {_rewrite472}", blocking=True)
                 # 472q: 条番号がどの版のものかを、面の frontmatter が名乗り、提出対象と合う (2026-11-24・議題 25)。上の照合は「対象に無い条」
                 #   だけを止めるので、番号が在って中身が別の条 (1.4 の §10.1 = 条件なし・1.5 の §10.1 = 通知) は緑のまま審査者を別の条へ送る。
                 #   提出対象を替える日に、書き換えを読み終えた file だけ値を替える。名が版を持つ file (ACD-1.4.*.md) は名が名乗る
