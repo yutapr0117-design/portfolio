@@ -98,8 +98,7 @@ answer none of them:
    Preamble states the three footings, "three footings that stand side by side rather than in
    a queue".)*
 
-3. **Machine-generated material.** It is unsettled whether copyright subsists in it at
-   all. Section 9 makes the recipient's permissions independent of that question: the
+3. **Machine-generated material.** Identify the particular part and right at issue. A release may combine generated output with human-authored source or editing. ACD-1.4 §9.3 makes permission independent of classifying every part. Section 9 makes the recipient's permissions independent of that question: the
    licensor asserts no right in such material, the recipient is not required to determine
    which parts are machine-generated, and if a right that the Dedication reaches is later held to subsist, the
    Dedication applies to it (ACD-1.0 said that Sections 3 to 8 and Section 12 apply to it in full; ACD-1.4 §9.2: *"Where a right that this Dedication reaches subsists, or is later held to subsist, this Dedication applies to it."*) *(2026-11-27: matched to the ACD-1.4 text.)*.
