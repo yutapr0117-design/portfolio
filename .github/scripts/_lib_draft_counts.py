@@ -459,7 +459,7 @@ def materials_0d_mismatches(materials: str, clauses: dict) -> tuple[int, list[st
     最も近い § (「§8.4・§6.4 は」なら両方)。動詞の読めない引用は照らさない (照らした数は返り値に出る)。
     返り値: (照らした引用の数, 誤りの文の list)。表が読めなければ誤り。
     """
-    sec = re.search(r"^## 0d\..*?(?=^## )", materials, re.M | re.S)
+    sec = re.search(r"^## 0d\..*?(?=^## |\Z)", materials, re.M | re.S)
     if not sec:
         return 0, ["468 (§0d): SUBMISSION-MATERIALS.md の「## 0d.」の節を読めない"]
     norm = {k: " ".join(v.split()) for k, v in clauses.items()}
@@ -479,17 +479,29 @@ def materials_0d_mismatches(materials: str, clauses: dict) -> tuple[int, list[st
                 want = True
             else:
                 continue
+            cited = re.findall(r"§(\d+(?:\.\d+)*(?:\([^)]*\))?[A-Za-z0-9_]*)", before)
+            malformed = [c for c in cited if not re.fullmatch(r"\d+\.\d+(?:\([a-z]\))?", c)]
+            if malformed:
+                bad.append(f"468 (§0d): 材料 §0d の条番号の形を読めない: {malformed}")
+                continue
             grp = re.search(r"((?:§\d+\.\d+(?:\([a-z]\))?[・、 ]*)+)[^§]*$", before)
             keys = re.findall(r"§(\d+\.\d+)", grp.group(1)) if grp else []
             if want and re.search(r"は\s*$", before):
                 keys = re.findall(r"§(\d+\.\d+)", re.search(r"((?:§\d+\.\d+[・、 ]*)+)は\s*$", before).group(1)) if re.search(r"((?:§\d+\.\d+[・、 ]*)+)は\s*$", before) else keys[-1:]
             else:
                 keys = keys[-1:]
+            if not keys:
+                bad.append(f"468 (§0d): 材料 §0d の引用 *\"{m.group(1)}\"* の条番号を読めない")
             for k in keys:
                 n += 1
+                if k not in norm:
+                    bad.append(f"468 (§0d): 材料 §0d が参照する §{k} は提出対象の本文に無い")
+                    continue
                 if (m.group(1) in norm.get(k, "")) != want:
                     bad.append(f"468 (§0d): 材料 §0d の表が §{k} に *\"{m.group(1)}\"* が{'在る' if want else '無い'}と前提にしているが、"
                                f"提出対象の本文では{'無い' if want else '在る'} (提出対象を替えたなら表の行を読み直す)")
+    if not n:
+        bad.append("468 (§0d): 材料 §0d の表から、条番号と在否を照合できる引用を1件も読めない")
     return n, bad
 
 
