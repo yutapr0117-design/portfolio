@@ -109,14 +109,16 @@ def message_time(date: str) -> datetime.datetime | None:
     '2026-11-30T10:00:00+00:00'
     >>> message_time('not a date') is None
     True
+    >>> message_time('Fri, 31 Dec 9999 23:59:59 -0100') is None
+    True
     """
     try:
         when = email.utils.parsedate_to_datetime(date)
-    except (TypeError, ValueError, IndexError):
+        if when is None:
+            return None
+        return (when if when.tzinfo else when.replace(tzinfo=datetime.timezone.utc)).astimezone(datetime.timezone.utc)
+    except (TypeError, ValueError, IndexError, OverflowError):
         return None
-    if when is None:
-        return None
-    return (when if when.tzinfo else when.replace(tzinfo=datetime.timezone.utc)).astimezone(datetime.timezone.utc)
 
 
 def load() -> list[dict]:
@@ -185,6 +187,8 @@ def source_match_selftest_errors() -> list[str]:
 
 
 def main() -> int:
+    if sys.argv[1:] == ["--self-test"]:
+        return self_test()
     if sys.argv[1:] == ["--self-test-sources"]:
         errors = source_match_selftest_errors()
         if errors:
@@ -244,6 +248,44 @@ def main() -> int:
                     print(f"- later ({days:.1f} days): ...{ctx}...")
     print(f"\n# quotes resolved to a message: {resolved} / not resolved: {unresolved} / candidates: {hits}")
     print("# A candidate is for a person to read. No candidate is not proof of no retraction.")
+    return 0
+
+
+def self_test() -> int:
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    quote = "The original claim contains enough words to locate reliably"
+    def message(date, body):
+        return ("From author at example.org Mon Nov 30 00:00:00 2026\n"
+                "From: author at example.org (Author)\nDate: " + date +
+                "\nSubject: Example review\n\n" + body + "\n\n")
+    cases = [
+        ("later instant", "Mon, 30 Nov 2026 13:00:00 +0900", "Mon, 30 Nov 2026 06:00:00 +0000", 1),
+        ("earlier instant", "Mon, 30 Nov 2026 04:00:00 +0000", "Mon, 30 Nov 2026 12:00:00 +0900", 0),
+        ("45 days inclusive", "Thu, 15 Oct 2026 13:00:00 +0900", "Sun, 29 Nov 2026 04:00:00 +0000", 1),
+        ("outside 45 days", "Thu, 15 Oct 2026 13:00:00 +0900", "Sun, 29 Nov 2026 04:00:01 +0000", 0),
+        ("missing timezone", "Mon, 30 Nov 2026 04:00:00", "Mon, 30 Nov 2026 05:00:00 +0000", 1),
+        ("unreadable date", "unknown", "Mon, 30 Nov 2026 05:00:00 +0000", 0),
+    ]
+    for label, first, later, expected in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            Path(directory, "license-review-2026-November.txt").write_text(
+                message(first, quote) + message(later, "I stand corrected."), encoding="utf-8")
+            with patch.dict(main.__globals__, CACHE=directory, collect_quotes=lambda root: {quote: {"LICENSES/against.md:1"}}), \
+                    patch.object(sys, "argv", ["find_quote_retractions.py"]), \
+                    contextlib.redirect_stdout(io.StringIO()) as output:
+                main()
+            if f"/ candidates: {expected}\n" not in output.getvalue():
+                raise SystemExit(f"self-test failed: {label}")
+            if expected and " UTC /" not in output.getvalue():
+                raise SystemExit("self-test failed: output does not identify the UTC timestamp")
+    import doctest
+    result = doctest.testmod()
+    if result.failed:
+        return 1
+    print(f"self-test: {len(cases) + result.attempted} passed")
     return 0
 
 
