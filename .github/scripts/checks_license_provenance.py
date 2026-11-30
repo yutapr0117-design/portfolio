@@ -168,7 +168,7 @@ def run(ctx):
     #   実測でそこに 3 件残っていた。**「本体を直した」は「写しも直った」ではない。**
     _scope473b = ([ROOT / "LICENSE"] + sorted((ROOT / "LICENSES").rglob("*.md"))
                   + sorted((ROOT / "docs" / "files" / "LICENSES").rglob("*.md")))
-    _bad473b, _unread473b, _read473b = [], [], 0
+    _bad473b, _unread473b, _read473b = provenance_purpose_selftest_errors(), [], 0
     for _f473b in _scope473b:
         # 無改変保存は `LICENSES/rounds/` だけ (2026-11-12・監査 #47): 旧版は path のどこかに "rounds" が在れば
         #   外し、`docs/files/LICENSES/rounds/` の mirror (AI が書く通常の散文) まで射程から落としていた
@@ -208,13 +208,14 @@ def run(ctx):
         if not _p473b.exists():
             _bad473b.append(f"{_rel473b}: 存在しない (射程が drift したら Check を直せ)")
             continue
-        _t473b = re.sub(r"\s+", " ", re.sub(r"(?m)^\s*>+\s?", "", _p473b.read_text(encoding="utf-8")))
-        if "aim at external approval" not in _t473b and "aim for external approval" not in _t473b:
+        _raw473b = _p473b.read_text(encoding="utf-8")
+        _t473b = re.sub(r"\s+", " ", re.sub(r"(?m)^\s*>+\s?", "", _raw473b))
+        if not has_external_goal(_t473b):
             _bad473b.append(f"{_rel473b}: 目的の出所（人間が外部承認を目指すと述べたこと）が無い")
-        # [2026-11-08] 来歴の段落 (**Provenance.**) が複数あるなら、その全てが目的の出所を持つこと。
-        #   submission.md は送る §B.0 と注の §E.1 に 1 つずつ持ち、送る方だけを変えても file 全体の照合は通った
-        for _pv473b in re.findall(r"\*\*Provenance\.\*\*(.{0,1200})", _t473b):
-            if "aim at external approval" not in _pv473b and "aim for external approval" not in _pv473b:
+        # 現行の **Provenance of the drafting.** も読む。固定1200字では次の段落を借り、長い正しい開示は落ちた。
+        # ファイル全体の4面検査は残し、明示された来歴段落はそれぞれの中に目的の出所を求める。
+        for _pv473b in provenance_paragraphs(_raw473b):
+            if not has_external_goal(_pv473b):
                 _bad473b.append(f"{_rel473b}: Provenance の段落の 1 つが目的の出所を持たない")
     # ── 473c: `rounds/` の運用規約と、実際の file の状態が食い違わないこと ────────────────
     # **`against.md` #219。** 2026-09-23 に off-list 私信 5 件を stub 化したが、
@@ -296,3 +297,91 @@ def run(ctx):
          f" / 読めなかった file: {_unread473}"),
         blocking=True,
     )
+
+
+def provenance_paragraphs(text):
+    """来歴のラベルで始まる段落。別段落・別の箇条書きの目的を借りない。"""
+    paragraphs, buf, fence, quoted = [], [], None, 0
+    for raw in text.splitlines():
+        prefix = re.match(r"^ {0,3}(?:> ?)+", raw)
+        depth = prefix[0].count(">") if prefix else 0
+        line = raw[prefix.end():] if prefix else raw
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+            continue
+        if marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            if buf:
+                paragraphs.append(" ".join(buf)); buf = []
+            fence = marker[1][0], len(marker[1])
+            continue
+        # A new blockquote interrupts prose; an unmarked lazy continuation does not.
+        if buf and depth and depth != quoted:
+            paragraphs.append(" ".join(buf)); buf = []
+        if not buf and (line.startswith("    ") or line.startswith("\t")):
+            continue  # indented code after a block boundary, not a list's prose continuation
+        if buf and re.fullmatch(r" {0,3}(?:=+|-+)[ \t]*", line):
+            buf = []  # a setext heading is not a labelled disclosure paragraph
+            continue
+        if re.fullmatch(r" {0,3}([*_-])(?:[ \t]*\1){2,}[ \t]*", line):
+            if buf:
+                paragraphs.append(" ".join(buf)); buf = []
+            continue
+        boundary = re.match(r"^ {0,3}(?:[-+*]\s|\d+[.)]\s|#{1,6}\s|\|)", line)
+        if not line.strip() or boundary:
+            if buf:
+                paragraphs.append(" ".join(buf)); buf = []
+        if line.strip():
+            if not buf:
+                quoted = depth
+            buf.append(line.strip())
+    if buf:
+        paragraphs.append(" ".join(buf))
+    label = re.compile(r"^(?:[-+*]\s+|\d+[.)]\s+)?(?:\*\*|__)?Provenance"
+                       r"(?:\s+of\s+the\s+drafting)?\.(?:\*\*|__)?(?=\s|$)", re.I)
+    return [p for p in paragraphs if label.match(p)]
+
+
+def has_external_goal(text):
+    return bool(re.search(r"\baim\s+(?:at|for)\s+external\s+approval\b", text, re.I))
+
+
+def provenance_purpose_selftest_errors():
+    """旧/現行ラベル、段落境界、長い開示を合成した対照。実際の開示は書き換えない。"""
+    goal = "The owner said it should aim at external approval."
+    missing = "The AI generated the legal design and text."
+    cases = [
+        ("legacy", "**Provenance.** " + goal, [True]),
+        ("current", "- **Provenance of the drafting.** " + goal, [True]),
+        ("plain", "Provenance of the drafting. " + goal, [True]),
+        ("underscore", "__Provenance.__ " + goal, [True]),
+        ("folded-label", "**Provenance of the\ndrafting.** " + goal, [True]),
+        ("folded-goal", "**Provenance.** The owner said it should aim at external\n  approval.", [True]),
+        ("for-goal", "**Provenance.** " + goal.replace("at external", "for external"), [True]),
+        ("long", "**Provenance.** " + "Supporting detail. " * 90 + goal, [True]),
+        ("current-missing", "**Provenance of the drafting.** " + missing, [False]),
+        ("next-paragraph", "**Provenance.** " + missing + "\n\n" + goal, [False]),
+        ("next-list-item", "- **Provenance.** " + missing + "\n- Background: " + goal, [False]),
+        ("next-numbered-item", "1. **Provenance.** " + missing + "\n2. Background: " + goal, [False]),
+        ("next-heading", "**Provenance.** " + missing + "\n## Background\n" + goal, [False]),
+        ("next-table", "**Provenance.** " + missing + "\n| Background | " + goal + " |", [False]),
+        ("two-disclosures", "**Provenance.** " + missing + "\n\n**Provenance of the drafting.** " + goal, [False, True]),
+        ("quoted", "> **Provenance.** The owner said it should aim at external\n> approval.", [True]),
+        ("quoted-boundary", "> **Provenance.** " + missing + "\n>\n> Background: " + goal, [False]),
+        ("next-blockquote", "**Provenance.** " + missing + "\n> Background: " + goal, [False]),
+        ("thematic-break", "**Provenance.** " + missing + "\n***\n" + goal, [False]),
+        ("indented-example", "    **Provenance.** " + missing + "\n\n**Provenance.** " + goal, [True]),
+        ("lazy-quote", "> **Provenance.** The owner said it should aim at external\napproval.", [True]),
+        ("setext-heading", "**Provenance.**\n---\n\n" + goal, []),
+        ("code-example", "```md\n\n**Provenance.** " + missing + "\n\n```\n\n**Provenance.** " + goal, [True]),
+        ("tilde-example", "~~~md\n**Provenance.** " + missing + "\n~~~", []),
+        ("heading-only", "### E.1 Provenance of the drafting\n\n" + goal, []),
+        ("ordinary-mention", "The heading was **Provenance.** " + missing, []),
+    ]
+    problems = []
+    for name, fixture, expected in cases:
+        actual = [has_external_goal(p) for p in provenance_paragraphs(fixture)]
+        if actual != expected:
+            problems.append(f"provenance paragraph self-test {name}: {actual} != {expected}")
+    return problems
