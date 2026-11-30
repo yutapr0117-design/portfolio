@@ -21,6 +21,8 @@ canonical-ref: LICENSES/REVISION-PROTOCOL.md (§3.6 の 6b・6c) / LICENSES/FROZ
 python3 .github/scripts/submission_gate.py ACD-1.4
 ```
 
+拒否後の決定は `rejection_decision_problems()` で日付を検証し、日付順で最新の決定がproceedのときだけ進める。後のwait、同日の相反する決定、未来・実在しない日付、壊れたmarkerは停止する。投稿の日付も実在する過去または当日か検証し、tracebackで検査を中断しない。Check 453cが12の合成対照を毎回実行する。
+
 ## Constraints
 
 届いたことは公開アーカイブで確かめてから marker を書く (送信控えでなく・ゲート 10)。投稿の文はオーナーが書く (B14)。30 日は助言 (Chestek 氏 2026-01-23) であって規則ではない。

@@ -30,18 +30,52 @@ L = ROOT / "LICENSES"
 URL = re.compile(r"https://lists\.opensource\.org/pipermail/license-discuss_lists\.opensource\.org/(\d{4}-[A-Z][a-z]+)/\d+\.html")
 POSTED = re.compile(r"<!--\s*POSTED-VERSION:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}-\d{2})\s+(\S+)\s*-->")
 REJECTED = re.compile(r"<!--\s*POSTING-REJECTED:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}-\d{2})\s+(LICENSES/rounds/[\w.\-]+\.txt)\s*-->")
+DECISION = re.compile(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b[^<>]*-->")
 
 
-def posted_problems(frozen_text: str) -> list[str]:
+def rejection_decision_problems(frozen_text: str, rejected_day: str, today: datetime.date) -> list[str]:
+    """拒否後に進む決定は、実在する日付の最新の決定でなければならない。"""
+    records = DECISION.findall(frozen_text)
+    if not records:
+        return ["FROZEN.md に有効な STAGE-6B-DECISION が無い"]
+    if len(records) != len(re.findall(r"<!--\s*STAGE-6B-DECISION:", frozen_text)):
+        return ["STAGE-6B-DECISION の形が壊れている (日付・proceed/wait・閉じる印を確認する)"]
+    try:
+        rejected = datetime.date.fromisoformat(rejected_day)
+        decisions = [(datetime.date.fromisoformat(day), action) for day, action in records]
+    except ValueError as exc:
+        return [f"拒否または決定の日付が実在しない: {exc}"]
+    if rejected > today or any(day > today for day, _ in decisions):
+        return ["拒否または決定の日付が未来 (まだ起きていない記録では進めない)"]
+    latest = max(day for day, _ in decisions)
+    actions = {action for day, action in decisions if day == latest}
+    if actions != {"proceed"}:
+        return [f"最新の STAGE-6B-DECISION ({latest}) が wait または同日の相反する決定: {sorted(actions)}"]
+    if latest < rejected:
+        return [f"STAGE-6B-DECISION ({latest}) が拒否 ({rejected}) より前"]
+    return []
+
+
+def posted_problems(frozen_text: str, today: datetime.date | None = None) -> list[str]:
     """POSTED-VERSION marker の形の誤り (Check 453b が毎回見る・確定の日まで待たない)。"""
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
     bad = []
+    if len(POSTED.findall(frozen_text)) != len(re.findall(r"<!--\s*POSTED-VERSION:", frozen_text)):
+        bad.append("POSTED-VERSION の形が壊れている (版・日付・URL・閉じる印を確認する)")
     for ver, day, url in POSTED.findall(frozen_text):
+        try:
+            date = datetime.date.fromisoformat(day)
+        except ValueError:
+            bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} が実在しない")
+            continue
+        if date > today:
+            bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} が未来")
         if not (L / f"{ver}.txt").exists():
             bad.append(f"POSTED-VERSION {ver}: 凍結した本文 {ver}.txt が無い")
         u = URL.fullmatch(url)
         if not u:
             bad.append(f"POSTED-VERSION {ver}: URL が license-discuss の公開アーカイブの通の形でない ({url[:80]})")
-        elif u.group(1) != datetime.date.fromisoformat(day).strftime("%Y-%B"):
+        elif u.group(1) != date.strftime("%Y-%B"):
             bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} と URL の月 {u.group(1)} が合わない")
     return bad
 
@@ -98,7 +132,11 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
     out = frozen_text_problems(version, frozen)
     if out:
         return out
-    out += posted_problems(frozen)
+    out += posted_problems(frozen, today)
+    if out:
+        return out
+    if len(REJECTED.findall(frozen)) != len(re.findall(r"<!--\s*POSTING-REJECTED:", frozen)):
+        return ["POSTING-REJECTED の形が壊れている (版・日付・stub・閉じる印を確認する)"]
     posts = [(d, u) for v, d, u in POSTED.findall(frozen) if v == version]
     rejs = [(d, s) for v, d, s in REJECTED.findall(frozen) if v == version]
     if posts:
@@ -108,11 +146,9 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
             out.append(f"段 6b: {version} が license-discuss に届いた {day} から 30 日の窓が、あと {left} 日残っている")
     elif rejs:
         day, stub = max(rejs)
-        if not (ROOT / stub).exists():
+        if not (ROOT / stub).is_file():
             out.append(f"段 6b (拒否の道): stub {stub} が無い")
-        dm = re.search(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b", frozen)
-        if not dm or dm.group(1) < day or dm.group(2) != "proceed":
-            out.append(f"段 6b (拒否の道): {day} の拒否より後の STAGE-6B-DECISION proceed が FROZEN.md に無い")
+        out += [f"段 6b (拒否の道): {problem}" for problem in rejection_decision_problems(frozen, day, today)]
     else:
         out.append(f"段 6b: {version} を license-discuss に出した記録 (FROZEN.md の POSTED-VERSION marker) が無い —— 30 日の窓が"
                    "始まっていない。投稿はオーナーが自分の言葉で書く (B14)。届いたら公開アーカイブの URL と日付を marker に書く")
@@ -121,6 +157,27 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
     out += [f"段 6c: {x}" for x in gate_6c()]
     out += attachment_problems(version)
     return out
+
+
+def decision_selftest_errors() -> list[str]:
+    """古いproceedが最新のwaitや未来の日付を覆い隠さないことを確認する。"""
+    today = datetime.date(2026, 11, 30)
+    marker = lambda day, action: f"<!-- STAGE-6B-DECISION: {day} {action} -->\n"
+    cases = [(marker("2026-11-29", "proceed"), False),
+             (marker("2026-11-29", "proceed") + marker("2026-11-30", "wait"), True),
+             (marker("2026-11-29", "wait") + marker("2026-11-30", "proceed"), False),
+             (marker("2026-11-30", "wait") + marker("2026-11-29", "proceed"), True),
+             (marker("2027-01-01", "proceed"), True), (marker("2026-11-31", "proceed"), True),
+             (marker("2026-11-27", "proceed"), True), ("", True),
+             (marker("2026-11-30", "wait") + marker("2026-11-30", "proceed"), True),
+             (marker("2026-11-29", "proceed") + marker("2026-11-30", "unknown"), True)]
+    bad = [f"decision self-test: {text!r}" for text, expected in cases
+           if bool(rejection_decision_problems(text, "2026-11-28", today)) != expected]
+    for day, month, reason in (("2026-11-31", "2026-November", "実在しない"), ("2027-01-01", "2027-January", "未来")):
+        text = f"<!-- POSTED-VERSION: ACD-1.4 {day} https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/{month}/123456.html -->"
+        if not any(reason in problem for problem in posted_problems(text, today)):
+            bad.append(f"posted date self-test: {day}")
+    return bad
 
 
 def main(argv: list[str]) -> int:

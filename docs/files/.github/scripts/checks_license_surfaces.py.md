@@ -19,6 +19,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 `run(ctx)` が共有の `check()` / `ROOT` などを参照で受け取る（check.py 分割の型・exec 不使用）。各 Check は自前で対象 file を読み、`checks_aio_config.py` の 62-69 と変数を共有しない。
 
+Check 453cは投稿の日付とmarkerを検証し、拒否後の最新決定に関する12の合成対照も実行する。未成立の未来のproceedや古いproceedを根拠に提出の前提を通さない。
+
 ## Constraints
 
 - 適用する版は `LICENSE` の 2 行（SPDX 識別子と `Full text:`）から導出する。版の決め打ちを足さない。

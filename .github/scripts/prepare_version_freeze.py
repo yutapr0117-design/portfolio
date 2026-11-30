@@ -599,7 +599,10 @@ def gate_6b(today: "datetime.date | None" = None) -> list[str]:
     sec = head[m.start():]
     nxt = re.search(r"\n\s*\n\s*[*-] |\n\S", sec[1:])
     sec = sec[: nxt.start() + 1] if nxt else sec
-    d = datetime.date.fromisoformat(m.group(1))
+    try:
+        d = datetime.date.fromisoformat(m.group(1))
+    except ValueError:
+        return [f"段 6b: 投稿の日 {m.group(1)} が実在しない"]
     rej = re.search(r"Posting rejected by moderation on (\d{4}-\d{2}-\d{2})", sec)
     if rej:
         # 拒否の道 (段 6b の (3)・50 の提案・2026-11-16): 拒否された投稿は届いていないので 30 日は数えない。拒否の stub
@@ -611,11 +614,8 @@ def gate_6b(today: "datetime.date | None" = None) -> list[str]:
             bad.append("拒否の stub の path が節に無いか、file が無い")
         elif Path(stub.group(1)).name not in __import__("_lib_rounds_inventory").all_text(L / "rounds"):
             bad.append(f"拒否の stub {Path(stub.group(1)).name} が rounds/ の在庫表 (INVENTORY-*.md) に無い")
-        dm = re.search(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b", (L / "FROZEN.md").read_text(encoding="utf-8"))
-        if not dm:
-            bad.append("FROZEN.md に STAGE-6B-DECISION の marker が無い (拒否の後に進むかの決定の記録)")
-        elif dm.group(1) < rej.group(1) or dm.group(2) != "proceed":
-            bad.append(f"STAGE-6B-DECISION が {dm.group(1)} {dm.group(2)} —— 拒否 ({rej.group(1)}) より後の proceed でない")
+        from submission_gate import rejection_decision_problems
+        bad += rejection_decision_problems((L / "FROZEN.md").read_text(encoding="utf-8"), rej.group(1), today)
         return [f"段 6b (拒否の道): {x}" for x in bad]
     u = re.search(r"https://lists\.opensource\.org/pipermail/license-discuss_lists\.opensource\.org/(\d{4}-[A-Z][a-z]+)/\d+\.html", sec)
     if not u:
