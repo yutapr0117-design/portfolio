@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-25
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4.spdx.xml / docs/architecture/acd-license-rationale.md
 ---
 
@@ -41,6 +41,7 @@ AI が書いた手紙を外した議題 3b（2026-11-23）の後も残ってい�
 
 ## Constraints
 
+- 提出者の購読は OSI の公開規則に従い、登録先と投稿先は公式の listinfo で確かめる。購読の確認・moderation・公開アーカイブへの到着を同じ判定にしない。
 - **Check 441 / 445**: 参照している条項番号・SPDX XML の同期は BLOCKING で強制される
 - **Check 444**: ライセンス宣言の cross-surface coherence（本ファイルが挙げる宣言面はすべて
   CI で検査されている、という記述はこの Check の存在に依拠する）

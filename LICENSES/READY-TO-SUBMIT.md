@@ -181,8 +181,9 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.aga
    1.0〜1.4 の凍結本文は動かさない（§16.4 が条文としても名と本文を結んでいる）。
    **2026-11-30 整理**: 旧文は 1.1〜1.4 の確定履歴に「申請の日に確定する最新版」という指示を重ねていた。
    確定の履歴は `FROZEN.md`、現在の提出対象と切替の条件は上記の単一ソースで確かめる。
-6. **（未実施）** OSI の**承認申請**は `license-review@opensource.org`（**購読してから投稿**）/
-   SPDX は https://tools.spdx.org/app/submit_new_license/
+6. **（未実施）** OSI の**承認申請**は `license-review@lists.opensource.org`（[公式の購読ページ](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)で登録し、確認メールへの応答を済ませてから投稿）。
+   公開規則は提出者に購読と質問への応答を求める。購読できたことと投稿が公開アーカイブに届いたことは別で、後者は `submission.md` §D の手順 5 で確かめる。
+   SPDX の窓口は https://tools.spdx.org/app/submit_new_license/
    —— 現在開いているのは `license-discuss` のスレッドであり、**この 6 は行っていない**
 7. **（6 を行った場合の話）** **決定は「初回投稿から 60 日」ではない。** Licensing Committee の
    McCoy Smith 氏が 2026-08-28 に機構を説明している —— *"We work on a **two-month review cycle**"*
