@@ -400,7 +400,7 @@ _MUTATIONS_TAIL.append({
 })
 _MUTATIONS_TAIL.append({
     "name": "Check 506: 法律家への問いの判例 (Mission Product Holdings v. Tempnology) の段落から、rounds/ の写しの path を消す —— 記憶で書いた判例と区別がつかなくなる (2026-11-29・議題 39)",
-    "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL.md",
+    "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL-LAW.md",  # 問い 8 の米国の段は 2026-11-30 に法の側の分冊へ移った (72・PR 72/qfc-law-split)
     "find": "rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt",
     "replace": "the bankruptcy snapshot",
     "check": CHECK,
