@@ -58,6 +58,7 @@ Check 489 は引用 drift の走査先に `FAQ.md` と `SUBMISSION-MATERIALS.md`
 - Check 489 は `moved_clauses.py --effect-stamp-self-test` も実行する。EFFECT-DIFF の重複・不完全な印を正常な印で代用しないことと、従来の条参照抽出を doctest で照らす。
 
 Check 489c は `measure_patent_reach.py` の両モードを16対照で回す。条件あり・条件なし、範囲の空欄・未知の許諾分類・許諾と範囲の不整合、列の欠落・増加、明示許諾の空集合を確認する。本文とハッシュが揃っていても、分類や表の不備を比較対象 0 として主張を再現したことにしない。
+- Check 489 は `_lib_draft_counts.py --self-test` も回す。一時主表の 28 対照で費用列の整数・桁区切り・括弧注記を読み、不正な数値の先頭だけを足して合計が一致する退行を止める。実際の草案・CHANGES・CHANGELIST は対照に使わない。
 
 ## Constraints
 
