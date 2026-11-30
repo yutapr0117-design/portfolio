@@ -659,8 +659,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > The Work here is not only software (Section 1.3 includes data, metadata and audiovisual
 > material), so data licences are a fair comparison.
 >
-> - **ODbL** is share-alike for databases: derived databases must be offered under ODbL. That
->   is a condition.
+> - **ODbL §§4.4–4.5** applies share-alike to a publicly used Derivative Database. Internal use within an organisation falls outside that trigger. The available terms include ODbL, a qualifying later version and a compatible licence. ([text](https://opendatacommons.org/licenses/odbl/1-0/))
 > - **CDLA-Permissive-2.0** is close in spirit — permissive, data-oriented — but is silent on
 >   patents, on TDM reservation, and on machine-generated material. **CDLA-Sharing** adds a
 >   share-alike condition.
