@@ -468,6 +468,7 @@ def main(argv: list[str]) -> int:
         print(text.split("----- begin fetched passages -----", 1)[0].rstrip())
         print("dry-run: 何も書かない")
         return 0
+    inv = None
     try:
         out.write_text(text, encoding="utf-8")
         mirror.write_text(doc, encoding="utf-8")
@@ -481,11 +482,65 @@ def main(argv: list[str]) -> int:
                                           capture_output=True, check=True).stdout.split("\0") if p]
     except (OSError, subprocess.CalledProcessError) as exc:
         print(f"STOP: 写しの作成・stage・件数同期を完了できない: {exc}。途中のファイルと index を確認してから再開する")
+        print("途中の成果物は保存したまま (stage 済みのものを含む): "
+              + ", ".join(str(p.relative_to(ROOT)) for p in (out, mirror, inv) if p is not None and p.exists()))
+        print("派生値の一部も変更されている可能性がある。git diff / git diff --cached を確認し、失敗した後処理を直してから verify する。")
         return 1
     if left:
         print(f"未 stage の変更が残っている (sync_stated_counts の書き換えか、前からの変更): {left} —— 確かめて add してから commit する")
     print("書いた。§18 の行・jurisdictions の段に写しの名を書き、verify を回す")
     return 0
+
+
+def snapshot_write_selftest_errors() -> list[str]:
+    """同期・stage の失敗を成功扱いせず、保存済みの写しを明示する対照。取得や実リポジトリへの書込みはしない。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    from _lib_rounds_inventory import HEADER
+
+    bad = []
+    for fail, dry, expected in (("", False, 0), ("sync", False, 1), ("stage", False, 1), ("", True, 0)):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rounds = root / "LICENSES" / "rounds"
+            rounds.mkdir(parents=True)
+            (root / "docs/files/LICENSES/rounds").mkdir(parents=True)
+            (root / "LICENSES/ACD-1.5-DRAFT.txt").write_text("test draft\n" + "-" * 80 + "\n  2.2 Test.\n", encoding="utf-8")
+            inventory = rounds / "INVENTORY-2020-onward.md"
+            inventory.write_text(HEADER, encoding="utf-8")
+            body = root / "body.txt"
+            body.write_text('===== Act §203 =====\n"Synthetic test passage."\n', encoding="utf-8")
+            calls = []
+
+            def run(args, **kwargs):
+                operation = "sync" if any(str(x).endswith("sync_stated_counts.py") for x in args) else "stage" if args[:2] == ["git", "add"] else "diff"
+                calls.append(operation)
+                rc = 7 if operation == fail else 0
+                if rc and kwargs.get("check"):
+                    raise subprocess.CalledProcessError(rc, args)
+                return subprocess.CompletedProcess(args, rc, "", "synthetic failure" if rc else "")
+
+            args = ["--slug", "selftest-write", "--law", "Synthetic Act", "--url", "https://example.invalid/203", "--articles", "§203",
+                    "--by", "offline-selftest", "--body", str(body), "--why", "offline self-test", "--clauses", "2.2",
+                    "--row", "offline self-test", "--who", "test",
+                    "--retrieved-at", "2026-11-30T00:00:00Z"] + (["--dry-run"] if dry else [])
+            output = io.StringIO()
+            with patch.multiple(sys.modules[__name__], ROOT=root, ROUNDS=rounds), patch("_lib_git_guard.require_unambiguous_origin"), \
+                    patch.object(subprocess, "run", side_effect=run), contextlib.redirect_stdout(output):
+                rc = main(args)
+            created = list(rounds.glob("*-snapshot.txt"))
+            text = output.getvalue()
+            if rc != expected or bool(created) == dry:
+                bad.append(f"snapshot write self-test: {fail or 'success'}, dry={dry}, rc={rc}, created={len(created)}")
+            if fail and ("STOP:" not in text or "途中の成果物" not in text or "書いた。" in text):
+                bad.append(f"snapshot failure output: {fail}")
+            if fail == "stage" and "sync" in calls:
+                bad.append("snapshot stage failure continued to synchronization")
+            if dry and (calls or inventory.read_text(encoding="utf-8") != HEADER):
+                bad.append("snapshot dry-run changed inventory or ran a write command")
+    return bad
 
 
 if __name__ == "__main__":

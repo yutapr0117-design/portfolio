@@ -105,6 +105,8 @@ Check 489 は `verify_dossier_quotations.py --self-test-summaries` の実 CLI 5�
 
 Check 489 は `add_law_snapshot.py --note-self-test` の終了 0 と正の実行件数も確認する。法源の本文の冒頭・条内の注記を同じ行の規則で数え、注記でない引用を増やさない対照を実行する。実際の法源や取得記録は変更しない。
 
+Check 489 は `add_law_snapshot.snapshot_write_selftest_errors()` で、写しを置いた後の同期・stage 失敗を終了コード 0 にしないこと、失敗時に途中成果物を案内すること、dry-run が書かないことを確認する。fixture は一時ディレクトリだけに作る。
+
 - Check 489 は `check_submission_links_selftest.py` の合成 HTTP 応答と実 CLI で、提出 URL の未取得・到達不能を成功としないことを照合する。CI は外部へ接続せず、現在の URL が届くという認定には使わない。
 
 Check 489 は `record_read.py --self-test` も回す。読了の更新計画が失敗したときの原本不変、成功とdry-runの件数、部分書込の復旧を一時fixtureで確認する。
