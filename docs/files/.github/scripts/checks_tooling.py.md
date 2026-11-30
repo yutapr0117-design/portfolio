@@ -39,6 +39,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 7**）。74-80 は「re
 
 ## Change impact
 
+- Check 507 は、衝突解消の対照に加えて一時 Git 履歴の 7 対照を実行する。commit の件名が一致するだけで main の修正の巻戻しを見逃さず、前向きの変更や行移動は従来どおり除外する。
 - 新規 split module ゆえ Check 108 が本 doc を BLOCKING で要求。
 - Check 追加/移動時は impl（`# ── N.`）+ docstring inventory + check-map + runbook §9 の 4 面同期（自己整合 Check が横断検証）。
 - monolith 行数: 14,717 → 14,476（−241・Phase 7）。

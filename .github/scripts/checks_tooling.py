@@ -394,7 +394,7 @@ def run(ctx):
         ("同じ行を別々に", _h507("| B1 m |\n", "| B1 |\n", "| B1 p |\n"), None),
         ("行数が違い元の行が残る", _h507("| B1 |\n| B9 |\n", "| B1 |\n", "| B1 new |\n"), None),
     ]
-    _bad507 = []
+    _bad507 = _sm507.revert_selftest_errors()
     for _name507, _text507, _want507 in _cases507:
         _out507, _unres507 = _sm507.resolve_numbers_only(_text507)
         _got507 = _out507[2:-2] if _out507 else None
