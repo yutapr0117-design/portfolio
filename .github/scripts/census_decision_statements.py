@@ -287,12 +287,48 @@ def field(head, name):
     return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
 
 
+def _quoted_header_block(lines, start):
+    """Outlook の区切り名がなくても、引用メールの連続した宛先ヘッダを識別する。
+
+    >>> _quoted_header_block(['From: Other', 'Sent: Yesterday', 'To: List', 'Subject: Re: Topic'], 0)
+    True
+    >>> _quoted_header_block(['From: a book', 'This is my own explanation.'], 0)
+    False
+    >>> _quoted_header_block(['From: Other', 'To: List', 'Subject: example without date'], 0)
+    False
+    """
+    if not re.match(r"[ \t]*From:", lines[start], re.I):
+        return False
+    fields = set()
+    for line in lines[start:start + 20]:
+        field = re.match(r"[ \t]*([A-Za-z][A-Za-z-]*):", line)
+        if field:
+            key = field.group(1).lower()
+            if key not in {"from", "sent", "date", "to", "cc", "bcc", "subject", "reply-to"}:
+                return False
+            fields.add(key)
+            if {"from", "to", "subject"} <= fields and fields & {"sent", "date"}:
+                return True
+        elif line.strip() and not line.startswith((" ", "\t")):
+            break
+    return False
+
+
 def own_text(body, *, preserve_gaps=False):
+    r"""引用メールのヘッダと本文を、外側の送り手の発言として数えない。
+
+    >>> own_text('My statement.\nFrom: Other\nSent: Yesterday\nTo: List\nSubject: Reply\n\nQuoted statement.')
+    'My statement.'
+    >>> own_text('On Monday someone wrote:\n > Quoted.\nMy reply.\nOSI Board Member')
+    'My reply.\nOSI Board Member'
+    """
     kept = []
-    for line in body.split("\n"):
+    lines = body.split("\n")
+    for i, line in enumerate(lines):
         # Outlook の形 ("-----Original Message-----" の後に ">" の無い引用) は、引いた別人の文を本人の文として拾う
         #   (1c が 2026-11-15 に McCoy Smith 氏の通の中の Temeles 氏の文で踏んだ)
-        if line.startswith("-------------- next part") or re.match(r"\s*-{3,}\s*Original Message\s*-{3,}", line, re.I):
+        if (line.startswith("-------------- next part") or re.match(r"\s*-{3,}\s*Original Message\s*-{3,}", line, re.I)
+                or _quoted_header_block(lines, i)):
             break
         if not re.match(r"\s*(>|\|)", line) and not re.match(r".*wrote:\s*$", line):
             kept.append(line)
