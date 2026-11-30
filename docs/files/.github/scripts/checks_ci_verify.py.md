@@ -33,6 +33,8 @@ Check 489 は `find_quote_retractions.py --self-test-subject` で、既知の返
 - Check 489 は `build_private_phrase_hashes.py --self-test-sources` で、別々の公開原文を継いだ8語を除外せず、登録したhashがCheck 492の読取りへ届くことを対照する。
 - Check 489 は逐語引用の取得候補が 200 月を越える場合と cache・明示上限の境界を 8 対照で照らす。実 main から模擬 HTTP・再照合まで通し、実アーカイブへ接続しない。
 
+Check 489 は審査写しの照合を 6 対照で毎回実行し、囲みの無い mbox・分冊の継続部分の改変・欠落した分冊を照合対象から黙って落とさないことをネットワーク無しで確認する。
+
 ## Constraints
 
 Check 489 は `find_quote_retractions.py --self-test-sources` の一時mbox11対照も実行する。引用元が複数あるときに最古の1通だけへ縮め、別の会話の撤回を失う退行を止める。

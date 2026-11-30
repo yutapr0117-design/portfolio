@@ -69,6 +69,11 @@ python3 .github/scripts/verify_dossier_quotations.py --fetch   # 不足月を導
 
 `--self-test-summaries` は、意味の反転・無関係な原文・原文欠落・正しい言い換え・逐語一致の5条件を実 CLI に通す一時資料の対照。Check 489 が実行し、入力のbyte不変も確かめる。実際の要約を内容確認済みとして記録しない。
 
+- `--rounds` は `begin verbatim` の囲みのない raw mbox と、初期の保存ヘッダを持つ写しも照合する。
+  `-NofM` の分冊は全て揃っていることを確認して番号順に連結する。どの部を引数に指定しても家族全体を読み、
+  同じ家族を複数指定しても二重に数えない。途中の部を欠く場合は照合成功にせず終了コード 2 を返す。
+  `--self-test-rounds` は分冊の境目をまたぐ改変を含む 6 条件を検証し、Check 489 がネットワーク無しで実行する。
+
 - `paragraph_quotes(..., positions=True)` は引用の開始位置を保持する。履歴の帰属を照合する側は、同文の最初の出現を `find` して日付・版を取り違えない。
 - `rounds/README.md` と INVENTORY の内部説明は外部の引用元に含めない。`--self-test-sources` を Check 489 で実行し、在庫の説明・引用そのもの・実資料・自分の地の文を分ける。
 

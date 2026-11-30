@@ -675,6 +675,45 @@ def summary_report_selftest() -> tuple[int, list[str]]:
     return len(rows), [row["case"] for row in rows if not row["correct"]]
 
 
+def round_snapshot_bodies(targets):
+    """保存ヘッダを除き、行境界で分けた通を番号順に戻す。指定した分冊の家族は全部読む。"""
+    seen = set()
+    envelope = re.compile(r"(?m)^From \S+ at \S+  \w{3} \w{3} ")
+    for target in targets:
+        path = os.path.abspath(target)
+        part = re.fullmatch(r"(.+)-(\d+)of(\d+)\.txt", path)
+        paths = [path]
+        if part:
+            stem, number, total = part.groups()
+            if not 1 <= int(number) <= int(total):
+                raise ValueError(f"分冊の番号が不正: {target}")
+            paths = [f"{stem}-{i}of{total}.txt" for i in range(1, int(total) + 1)]
+        if paths[0] in seen:
+            continue
+        seen.add(paths[0])
+        bodies = []
+        for index, name in enumerate(paths):
+            with open(name, encoding="utf-8") as source:
+                text = source.read()
+            if "THE TEXT HAS BEEN WITHDRAWN" in text:
+                continue
+            if "----- begin verbatim -----\n" in text:
+                body = text.split("----- begin verbatim -----\n", 1)[1].split("----- end verbatim -----")[0]
+            else:
+                # 初期の保存形式も、各部の説明文をメールの本文に混ぜずに読む。
+                marker = re.search(r"(?m)^=== (?:以下、本文（無改変）|part \d+ of \d+ \(line-boundary split\)) ?===\n\n", text)
+                if marker:
+                    body = text[marker.end():]
+                elif index == 0:
+                    first = envelope.search(text)
+                    body = text[first.start():] if first else ""
+                else:
+                    # 2 部目以降は 1 通の途中で始まることがある。次の From まで捨てない。
+                    body = text
+            bodies.append(body)
+        yield paths[0], "".join(bodies)
+
+
 def rounds(root=".", files=()):
     """`LICENSES/rounds/` の各通が、アーカイブの写しに逐語で在るかを当てる (2026-11-11)。
 
@@ -691,11 +730,12 @@ def rounds(root=".", files=()):
     targets = list(files) or sorted(glob.glob(os.path.join(root, "LICENSES", "rounds", "*.txt")))
     n = whole = cut = 0
     bad, other = [], []
-    for f in targets:
-        t = open(f, encoding="utf-8").read()
-        if "----- begin verbatim -----" not in t or "THE TEXT HAS BEEN WITHDRAWN" in t:
-            continue
-        body = t.split("----- begin verbatim -----\n", 1)[-1].split("----- end verbatim -----")[0]
+    try:
+        snapshots = list(round_snapshot_bodies(targets))
+    except (OSError, ValueError) as exc:
+        print(f"rounds の入力を読めない: {exc}")
+        return 2
+    for f, body in snapshots:
         for m in re.split(r"(?m)^(?=From \S+ at \S+  \w{3} \w{3} )", body):
             if not m.startswith("From "):
                 continue
@@ -727,6 +767,58 @@ def rounds(root=".", files=()):
     for b in bad:
         print(f"  一致しない: {b}")
     return 1 if bad else 0
+
+
+def self_test_rounds():
+    """raw mbox・分冊・旧形式を、保存された通の中身まで照合する回帰。"""
+    import contextlib
+    import io
+    import tempfile
+    from pathlib import Path
+    from unittest.mock import patch
+
+    message = ("From test at example.org  Mon Jan  1 00:00:00 2001\n"
+               "From: test at example.org\nDate: Mon, 1 Jan 2001 00:00:00 +0000\n"
+               "Subject: review\n\nFirst paragraph.\nSecond paragraph.\n")
+    cases = 0
+    with tempfile.TemporaryDirectory() as directory, patch.object(sys.modules[__name__], "CACHE", directory):
+        root = Path(directory)
+        (root / "archive.txt").write_text(message, encoding="utf-8")
+        inputs = root / "snapshots"
+        inputs.mkdir()
+
+        def check(paths, status, text):
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                result = rounds(files=paths)
+            assert result == status, output.getvalue()
+            assert text in output.getvalue(), output.getvalue()
+
+        one = inputs / "raw.txt"
+        one.write_text(message.replace("Second", "Changed"), encoding="utf-8")
+        check([one], 1, "一致しない 1")
+        cases += 1
+        one.write_text("Header\n----- begin verbatim -----\n" + message + "----- end verbatim -----\n", encoding="utf-8")
+        check([one], 0, "全文 1")
+        cases += 1
+        first, second = inputs / "split-1of2.txt", inputs / "split-2of2.txt"
+        before, after = message.split("Second", 1)
+        first.write_text(before, encoding="utf-8")
+        second.write_text("Second" + after, encoding="utf-8")
+        check([second, first], 0, "rounds の通 1 件: 全文 1")
+        cases += 1
+        second.write_text("Changed" + after, encoding="utf-8")
+        check([first], 1, "一致しない 1")
+        cases += 1
+        for number, path, body in ((1, first, before), (2, second, "Second" + after)):
+            path.write_text(f"Source: archive\n=== part {number} of 2 (line-boundary split) ===\n\n" + body, encoding="utf-8")
+        check([second], 0, "全文 1")
+        cases += 1
+        second.unlink()
+        check([first], 2, "rounds の入力を読めない")
+        cases += 1
+    print(f"self-test-rounds: {cases} passed")
+    return 0
 
 
 def attribution(root="."):
@@ -912,6 +1004,7 @@ def main():
     ap.add_argument("--rounds", nargs="*", metavar="FILE",
                     help="rounds の各通がアーカイブに逐語で在るかを当てる (FILE を省くと rounds/*.txt の全部)")
     ap.add_argument("--fetch", action="store_true", help="不足月をアーカイブから取得する")
+    ap.add_argument("--self-test-rounds", action="store_true", help="保存形式と分冊の照合をネットワーク無しで検証する")
     ap.add_argument("--root", default=".")
     ap.add_argument("--self-test-source-dates", action="store_true")
     ap.add_argument("--self-test-long-quotes", action="store_true")
@@ -928,6 +1021,8 @@ def main():
         return long_quotes_selftest()
     if args.self_test_fetch_scope:
         return fetch_scope_selftest()
+    if args.self_test_rounds:
+        return self_test_rounds()
     if args.drafts:
         return drafts(args.root)
     if args.attribution:
