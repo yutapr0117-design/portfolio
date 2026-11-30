@@ -24,7 +24,7 @@ python3 .github/scripts/paraphrase_sheet.py --version 1.5 --out <dir>   # 1.5 �
 python3 .github/scripts/paraphrase_sheet.py --map 1.4-1.5 --out <dir>  # 1.4 の番号のままの文書の条を、CLAUSE-MAP で 1.5 の条へ写して並べる
 ```
 
-`--out` を付けると `<dir>/<file>.sheet.md` に「行 | 文 | 条の本文」の表を書き、冒頭に文の数と、当てる版と違う版を名乗る文の数を書く。
+`--out` を付けると `<dir>/<file>.sheet.md` に「行 | 文 | 条の本文」の表を書き、冒頭に文の数と、当てる版と違う版を名乗る文の数を書く。 条を名指す文が 0 になった file も「0 文」の表で更新する。同じ出力先で当て直したとき、前回の引用や版の本文を残さない。
 
 ## Constraints
 
