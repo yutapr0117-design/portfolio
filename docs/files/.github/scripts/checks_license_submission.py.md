@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_submission.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-26
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / docs/architecture/check-repository-consistency-map.md (全 Check の一覧) / docs/architecture/total-check-runbook.md §9 (総数の権威)
 ---
 
@@ -63,3 +63,9 @@ Check を足すときは docstring inventory + `# ── N.` + map + runbook §9
 ## 2026-09-26: 472f
 
 提出パケットの**版に紐づく欄**（識別子・Version・版付き URL・件名・SPDX 依頼の Full name）が `SUBMISSION-TARGET` と一致することを強制する。確定手順 (3) は「Check 444 が一致を強制する」と書いていたが、444 は `submission.md` を読んでいなかった。照合数の下限（10）は、欄の書式が変わって検出器が見失ったときに黙って緑になるのを防ぐ。
+
+## 2026-11-30: 472c の実行結果
+
+期待件数だけでなく、終了コード・stderr・digest 検証の全行を `_lib_review_commands.py` で照らす。
+期待数の `OK` の後に別の `FAILED` があっても、旧判定は成功だった。`grep -c` の未一致
+（終了 1・0 件）は保持し、正常・部分失敗・異常終了の doctest も同じ Check から実行する。
