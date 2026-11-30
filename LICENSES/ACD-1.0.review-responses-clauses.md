@@ -159,10 +159,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > Section 6.4 is a statement about what this instrument does, not a grant over
 > rights the Dedicator lacks. Its function is to foreclose a specific bad
 > inference: that permitting training implies some residual claim over what the
-> training produces. Several recent licence-like documents assert exactly that,
-> so silence on the point is not neutral any more. Read together with Section
-> 8.4, the effect is that a person who trains on the Work does not need to reason
-> about whether the Dedicator retained a hook into their model.
+> training produces. ACD-1.4 §6.4 addresses claims under the Dedication or the Dedicator’s Covered Rights concerning data resulting from Computational Use, to the extent the law permits. It leaves subsistence undecided. A patent claim requires its own §8.4 analysis, including the connection between the infringing feature and the Work’s content.
 
 #### §6.4 を、原理ではなく **license-review の記録** から論じる（2026-09-06 に一次資料で確認）
 
