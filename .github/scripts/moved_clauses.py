@@ -222,6 +222,14 @@ def effect_diff_gate(v: str, prev: str, draft: str) -> list[str]:
     if not m:
         return [f"{p.name} に印 (<!-- EFFECT-DIFF: base=ACD-x.y commit=… body-sha256=… readers=N read-sha256=… reapplied=none|2.3,… "
                 "high=N unsorted=N -->) が無い"]
+    # 現在の本文hashが合うだけでは、記録のcommitが別の候補・存在しない物でも通ってしまう。
+    recorded_path = f"LICENSES/ACD-{v}-DRAFT.txt"
+    try:
+        recorded = load(f"{m['commit']}:{recorded_path}")
+    except (OSError, SystemExit):
+        return [f"{p.name}: 候補commit {m['commit']} の {recorded_path} を確認できない"]
+    if body_sha(recorded) != m["body"]:
+        return [f"{p.name}: 候補commit {m['commit']} の本文SHA-256が記録の body-sha256 と一致しない"]
     out = []
     if m["base"] != prev:
         out.append(f"{p.name} の基準が ACD-{m['base']} (直前の凍結版は ACD-{prev})")
@@ -251,12 +259,63 @@ def effect_diff_gate(v: str, prev: str, draft: str) -> list[str]:
     if bad_re:
         out.append(f"{p.name}: reapplied の条 {bad_re} が候補に無い")
     if m["body"] != body_sha(draft):
-        a, b = clauses(load(m["commit"])), clauses(draft)
+        a, b = clauses(recorded), clauses(draft)
         ch, new, gone = moved(a, b)
         n = len(ch) + len(new) + len(gone)
         out.append(f"{p.name} の後に候補が動いた: 条 {n} 個 ({' '.join('§' + k for k in ch + new + gone) or '条の外 (見出し・題名)'})。"
                    + movement_guidance(n))
     return out
+
+
+def effect_diff_source_selftest_errors() -> list[str]:
+    """一時Gitの候補commitと固定hashを8対照で結ぶ。現実の読みの記録は作らない。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    import _lib_gate_pin as gate
+    problems = []
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        licenses = root / "LICENSES"
+        licenses.mkdir()
+        def git(*args):
+            return subprocess.run(["git", *args], cwd=root, text=True, capture_output=True, check=True).stdout.strip()
+        git("init", "-q")
+        git("config", "user.name", "Synthetic Fixture")
+        git("config", "user.email", "fixture@example.invalid")
+        (licenses / "ACD-1.4.txt").write_text("Frozen fixture.\n", encoding="utf-8")
+        git("add", "LICENSES/ACD-1.4.txt")
+        git("commit", "-qm", "No candidate yet")
+        no_candidate = git("rev-parse", "HEAD")
+        prefix = "Fixture header\n" + RULE + "\n"
+        a, b = (prefix + f"  1.1 {word} permission.\nEND OF TERMS\n" for word in ("Alpha", "Beta"))
+        draft = licenses / "ACD-1.5-DRAFT.txt"
+        commits = []
+        for text in (a, b):
+            draft.write_text(text, encoding="utf-8")
+            git("add", "LICENSES/ACD-1.5-DRAFT.txt")
+            git("commit", "-qm", "Synthetic candidate")
+            commits.append(git("rev-parse", "HEAD"))
+        commit_a, commit_b = commits
+        cases = (("valid", commit_b, b, False), ("other candidate", commit_a, b, True),
+                 ("missing commit", "0" * 40, b, True), ("missing candidate", no_candidate, b, True),
+                 ("short commit", commit_b[:12], b, False),
+                 ("header only", commit_b, b.replace("Fixture header", "Changed header"), False),
+                 ("whitespace only", commit_b, b.replace("Beta permission", "Beta\n       permission"), False),
+                 ("later body change", commit_b, b.replace("Beta", "Later"), True))
+        with patch.dict(globals(), ROOT=root), patch.object(gate, "ROOT", root):
+            for name, commit, candidate, invalid in cases:
+                draft.write_text(candidate, encoding="utf-8")
+                sha = body_sha(b)
+                (licenses / "ACD-1.5-EFFECT-DIFF.md").write_text(
+                    f"<!-- EFFECT-DIFF: base=ACD-1.4 commit={commit} body-sha256={sha} readers=2 read-sha256={sha} "
+                    "reapplied=none high=0 unsorted=0 -->\n", encoding="utf-8")
+                with contextlib.redirect_stderr(io.StringIO()):
+                    result = effect_diff_gate("1.5", "1.4", candidate)
+                if bool(result) != invalid:
+                    problems.append(f"{name}: {result}")
+    return problems
 
 
 def ledger(path: Path) -> int:
