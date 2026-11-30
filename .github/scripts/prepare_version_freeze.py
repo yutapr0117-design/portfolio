@@ -597,9 +597,42 @@ def _month_404_recently(lst: str, d, today) -> bool:
     root = Path.home() / "osi-fetch" / "watch"
     for k in range(4):
         s = root / (today - datetime.timedelta(days=k)).isoformat() / "summary.json"
-        if s.exists() and json.loads(s.read_text(encoding="utf-8")).get(f"license-{lst}_{d.strftime('%Y-%B')}.txt") == "HTTP 404":
-            return True
+        if s.exists():
+            observed = json.loads(s.read_text(encoding="utf-8")).get(f"license-{lst}_{d.strftime('%Y-%B')}.txt")
+            if observed == "HTTP 404":
+                return True
+            # fetch_osi_watch.summarize は取得成功した月次本文をsha256の先頭8桁で記録する。
+            # より新しい本文が在るなら、それ以前の404を「今月は投稿なし」の根拠に使わない。
+            if isinstance(observed, str) and re.fullmatch(r"[0-9a-f]{8}", observed):
+                return False
     return False
+
+
+def month404_history_selftest_errors() -> list[str]:
+    """新しい取得成功が古い404を失効させること。取得自体は行わない。"""
+    import datetime
+    import tempfile
+    from unittest.mock import patch
+    today = datetime.date(2026, 11, 30)
+    cases = (("missing", [], False), ("recent-404", [(0, "HTTP 404")], True),
+             ("success-after-404", [(0, "a1b2c3d4"), (1, "HTTP 404")], False),
+             ("404-after-success", [(0, "HTTP 404"), (1, "a1b2c3d4")], True),
+             ("unknown-after-404", [(0, "取得失敗 OSError"), (1, "HTTP 404")], True),
+             ("expired-404", [(4, "HTTP 404")], False))
+    bad = []
+    for name, observations, expected in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for days_ago, value in observations:
+                summary = root / "osi-fetch/watch" / (today - datetime.timedelta(days=days_ago)).isoformat() / "summary.json"
+                summary.parent.mkdir(parents=True)
+                summary.write_text(json.dumps({"license-review_2026-November.txt": value,
+                                               "license-discuss_2026-November.txt": "HTTP 404"}), encoding="utf-8")
+            with patch.object(Path, "home", return_value=root):
+                got = _month_404_recently("review", today, today)
+            if got != expected:
+                bad.append(f"month404 history self-test {name}: {got} != {expected}")
+    return bad
 
 
 def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
