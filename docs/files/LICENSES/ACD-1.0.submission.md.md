@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-25
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4.spdx.xml / docs/architecture/acd-license-rationale.md
 ---
 
@@ -31,6 +31,8 @@ AI が書いた手紙を外した議題 3b（2026-11-23）の後も残ってい�
 冒頭に **Status ブロック**（実際に送ったもの＝OSI license-review / 送っていないもの＝SPDX とその理由 / テキストは凍結中）と、**§E Addendum** を足した。（**⚠ この節の「OSI license-review」は誤りで、同日の次の節「venue の訂正」で license-discuss に直した**。この節は当時の記録として残している）
 
 §E は「§B に**無い** disclosure」だけを置く。**§B 自体は書き換えていない** —— 既に送信済みかもしれず、書き換えると送った記録を偽ることになる。内容は (1) **LLM 起草の開示**（想定問答 Q10 が「隠す選択肢は存在しない」と述べているのに §B の disclosures に無かった）、(2) **撤回条件**（§B は「なぜ必要か」を述べるが「どうなったら引き下がるか」を述べていない）。
+
+**現在の形（2026-11-30 確認）**: 上の「§B 自体は書き換えていない」は当時の記録。開示は 2026-09-06 に当時の手紙へ統合され、その手紙は 2026-11-23 に材料へ置き換わった。いまの所在は §B.0 の項目 1 であり、§E の歴史的な「section 5 を送る」という説明を現在の送信手順にしない。§B.0 の提出対象も未提出として示す。
 
 ## 2026-08-26 —— venue の訂正
 
