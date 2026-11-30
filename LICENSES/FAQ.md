@@ -726,6 +726,21 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 **これは法律の助言ではない。** 法的レビューは受けていない。
 
+### A35. 不行使の約束は許諾と同じか
+
+> **English (ACD-1.4):** In substance, yes, in the patent cases: a covenant not to sue is treated as a licence, and a public statement of non-enforcement is treated as consent. But none of the three cases decides whether a gratuitous public promise is irrevocable. Section 5.1 is the covenant; Section 2.2 states it is irrevocable, and Section 2.5 states the reliance the Dedication is made to induce. Whether a court treats that as enough, where no consideration was given, is unverified.
+
+**実質は同じと扱われるが、無償の場合の取消不能性はどの判決も決めていない。** 米国の特許法では、不行使の約束は非独占の許諾と等価とされる。英国の特許法では、公の不行使の言明は侵害の抗弁になる「consent」とされる。ACD-1.4 の §5.1 は不行使の約束、§2.2 は撤回不能の表示、§2.5 は依拠の意図と禁反言の約束である。この答えは **確定した ACD-1.4 の文**についてのもの（2026-11-23 に凍結した本文で引用を確かめた）。
+
+- **米国・特許——TransCore**: *TransCore, LP v. Electronic Transaction Consultants Corp.*, 563 F.3d 1271, 1275–76 (Fed. Cir. 2009)。*"A patent license agreement is in essence nothing more than a promise by the licensor not to sue the licensee."* —— *"a non-exclusive patent license is equivalent to a covenant not to sue"*。両者はともに *"authorizations"* である。根拠は、特許権者は実施の積極的な権利を与えることはできず、訴えからの自由しか与えられないことである。
+- **米国・最高裁——De Forest**: *De Forest Radio Tel. & Telegraph Co. v. United States*, 273 U.S. 236, 241–242 (1927)。*"No formal granting of a license is necessary in order to give it effect. Any language used by the owner of the patent or any conduct on his part exhibited to another, from which that other may properly infer that the owner consents to his use of the patent in making or using it, or selling it, upon which the other acts, constitutes a license, and a defense to an action for a tort."* —— 方式は要らず、相手が依拠して行為したことが許諾の成立の要素である。無償か有償かは *"must, of course, depend upon the circumstances"* とされる。
+- **英国・特許——Moderna**: *Pfizer Inc v ModernaTX Inc* [2024] EWHC 1648 (Pat) ¶183。2020-10-08 の公の言明（*"while the pandemic continues, Moderna will not enforce our COVID-19-related patents against those making vaccines intended to combat the pandemic"*）について、*"when a patentee says to another person that it will not ‘enforce’ a patent, the fair interpretation of such a statement is that the other may exploit the patent without consequence"* とし、Patents Act 1977 s.60 の *"consent"* に当たるとした。
+- **⚠ 逆側——3 つの判決のいずれも、無償の公の約束が取消不能であるとは判断していない**: TransCore の約束は 450 万ドルの和解金と交換のもので、対価があった。De Forest では許諾者が「正当な補償」を求める権利を留保しており、無償の許諾が取消不能であることは判断されていない。Moderna では、¶186 で *"consent is perfectly capable of being given and then withdrawn"* とされ、2022-03-07 の言明による撤回が認められた。¶197 は、契約があれば consent に「取消不能性という付加的な次元」が生じうるとするが、Moderna の言明にはその次元が無かった。¶14 では、Pfizer/BioNTech は依拠して行為したとの主張を立てていない。
+- **英国・著作権では未確認**: 英国の著作権法で covenant not to sue が CDPA 1988 s.90(4) の「licence」に当たり、後継者を拘束するかは未確認である。Moderna は特許法 s.60 の事案で、著作権の事案ではない。
+- **1.5 草案では**: 草案の §2.5 が同じ不行使の約束を置き、§2.2 が許諾、§2.3 が特許の許諾、§2.4 が撤回不能の条件を置く。TransCore の等価性の整理は、草案が許諾と約束を並べることの支えになる。
+
+**これは法律の助言ではない。** 法的レビューは受けていない。
+
 ## B. プロセスの疑問
 
 ### B1. いまどの段階か
