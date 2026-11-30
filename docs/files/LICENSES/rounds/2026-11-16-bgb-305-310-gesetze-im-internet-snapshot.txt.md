@@ -17,6 +17,8 @@ ACD がドイツの標準約款（AGB）に当たるか（jurisdictions §3 の�
 
 ## How
 
+定型の条項を企業間で用いる場合と、事業者が消費者に示す場合を分ける。§305 の約款の定義を確認した後、§310 の適用範囲を通ってから草案の免責や切離しを評価する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-bgb-305-310-gesetze-im-internet-snapshot.txt#L12-L32)。草案で対照する箇所は [1.5草案 §8.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L371-L382) ／ [1.5草案 §9.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L393-L397)。 [発行元の資料](https://www.gesetze-im-internet.de/bgb/__310.html)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
