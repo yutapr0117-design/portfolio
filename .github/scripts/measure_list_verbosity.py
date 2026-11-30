@@ -109,11 +109,21 @@ def split_parts(msg):
     return delivered, "\n".join(kept).strip(), inbox, attached
 
 
+def absent_archives(months):
+    """キャッシュに mbox の無いリスト・月。pipermail は投稿の無い月に mbox を作らないので、取得漏れと区別できない。
+    止めずに飛ばし、出力の窓の行の直後に名指す (2026-12-01: 止めると 2020-01〜2026-09 の再実行が
+    license-review-2021-March で止まり、review-corpus.md の「再実行」の手順が回らなくなった)。"""
+    return [f"{lst}-{mon}" for lst in LISTS for mon in months
+            if not os.path.exists(os.path.join(CACHE, f"{lst}-{mon}.txt"))]
+
+
 def measure(months):
     rows = []
     for lst in LISTS:
         for mon in months:
             path = os.path.join(CACHE, f"{lst}-{mon}.txt")
+            if not os.path.exists(path):
+                continue  # absent_archives() が名指す。在るのに空・不正な file は下で止める
             with open(path, encoding="utf-8", errors="replace") as source:
                 blob = source.read()
             if not blob.startswith("From "):
@@ -170,7 +180,12 @@ def main():
     med = lambda pop, k: statistics.median([r[k] for r in pop])
     pct = lambda v, k: 100 * sum(1 for x in sorted(r[k] for r in oth) if x < v) / len(oth)
     print(f"window: {', '.join(months)}   messages: {len(rows)} "
-          f"(ours {len(ours)} / others {len(oth)})\n")
+          f"(ours {len(ours)} / others {len(oth)})")
+    absent = absent_archives(months)
+    if absent:
+        print(f"absent from the cache (no mbox; pipermail writes none for a month without posts, "
+              f"and a missed fetch looks the same): {len(absent)} — {', '.join(absent)}")
+    print()
     print(f"{'':24}{'delivered':>12}{'prose':>10}{'words/sentence':>16}{'words/para':>12}")
     for label, pop in (("OURS   median", ours), ("OTHERS median", oth)):
         print(f"{label:24}{med(pop,'delivered'):>12.0f}{med(pop,'prose'):>10.0f}"
