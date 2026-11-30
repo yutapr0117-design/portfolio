@@ -17,6 +17,8 @@ review-responses Q3 の韓国の段（135 条の寄贈は公衆への献呈の�
 
 ## How
 
+韓国法135条が定める指定団体への寄贈と、その団体に関する商業利用制限の主語を確認する。一般公開された ACD 素材の受け手に、同じ非商業義務が課されるという読みは、この制度を利用したかを確かめてから評価する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-30-kr-copyright-act-135-donation-snapshot.txt#L13-L20)。草案で対照する箇所は [1.5草案 §2.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L39-L54) ／ [1.5草案 §4.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L228-L232)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
