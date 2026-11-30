@@ -235,6 +235,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 *前の版*: 1.0〜1.3 の §16.4 は、その版の名と識別子だけを守り、Steward の定義（§16.5）が無かった。
 
+**Application (ACD-1.4).** A new repository administrator publishes a changed licence document using the ACD name. Does gaining repository permissions confer stewardship? Section 16.5 identifies the original publisher and any last assignee appointed by the then holder. Repository access alone does not establish such an assignment. A valid steward must also meet the version-number rule in §16.4. [§16.5](ACD-1.4.txt#L691-L694) [§16.4](ACD-1.4.txt#L669-L689)
+
 ### A19. ACD の版を「廃止」できるのか
 
 **適用済みの作品については、できない。** §2.2 が撤回不能と定め、§2.5 が「約因や方式を欠くことを理由に、撤回できる・効かないとは主張しない」と約束している（2026-11-29 に 1.4 の本文に当てて直した）。**すでに配られたものは戻らない。**
