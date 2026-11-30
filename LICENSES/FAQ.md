@@ -262,6 +262,8 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 **これは cost として認めている**（想定問答 boilerplate 分冊 Q32）。後から静かに直せない代わりに、**識別子が指すものが動かない**という性質を得ている。
 
+**Application (ACD-1.4).** A developer removes yesterday's release and offers tomorrow's build on different terms. Which copy is the recipient asking about? Removing the download does not authorize new restrictions on yesterday's available copy. Determine separately which material and notice accompany tomorrow's build. Section 13.3 disclaims a duty to keep serving downloads. [§2.2](ACD-1.4.txt#L143-L147) [§13.3](ACD-1.4.txt#L579-L580)
+
 ### A20. 会社員が業務で書いたコードに適用してよいか（職務著作）
 
 **これは「適用してよいか」ではなく「あなたが権利を持っているか」の問題である。** そして
