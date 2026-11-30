@@ -1,27 +1,27 @@
 ---
 file: LICENSES/ACD-1.4.machine.json
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人, 後任 AI
-last-updated: 2026-10-25
-canonical-ref: LICENSES/ACD-1.3.txt / LICENSES/ACD-1.0.errata.md (E10)
+last-updated: 2026-12-01
+canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4.machine.json
 ---
 
 # LICENSES/ACD-1.4.machine.json
 
 ## What
 
-ACD-1.3 の機械可読記述子（非 operative）。1.2 の記述子を土台に、版・識別子・本文 URL・`notice`（1.3 の §16.1 から機械的に抽出）を 1.3 へ置き換えた。引く条番号は 1.2 と同じで、すべて 1.3 の本文に実在する（Check 451d）。
+ACD-1.4 の非規範的な機械可読記述子。`version` は `1.4`、`spdxId` は `ACD-1.4`、`text` は ACD-1.4 の英語本文を指す。適用通知の例は 1.4 §16.1 と対照できる。
 
 ## Why
 
-§6.5 は「自動化システムが判定できない許諾は、学ばれるための著作物にとって許諾ではない」と述べる。記述子は版ごとに作るので、1.3 を確定した日に作った（**errata E10 は 1.3 についてここで閉じた**）。
+§6.5 が扱う機械による許諾の判断に使えるよう、許諾や留保に対応する条番号を収録している。承認・登録などの `statusAtFixing` は 2026-11-23 時点の記録である。
 
 ## How
 
-`reservationsAndLimits.textRedistribution` が本文の唯一の制限（§16.4 の改変版頒布）を述べる（Check 468h）。
+`permissions` の各項目で `value` と `clause` を読み、1.4 本文の同じ番号を開く。`reservationsAndLimits.textRedistribution` は §16.4 のライセンス文書の頒布を扱い、ソフトウェア自体の配布条件とは区別する。
 
 ## Constraints
 
-凍結対象（Check 453）。直さない。
+凍結時の記述子を保存する。後日の承認・登録の有無は、凍結日付の値から推定しない。
 
 ## Change impact
 
@@ -29,4 +29,4 @@ ACD-1.3 の機械可読記述子（非 operative）。1.2 の記述子を土台�
 
 ## Audience-specific notes
 
-- **AI エージェント向け**: このリポジトリの許諾を 1 回の取得で判定するための面。aio-manifest の `license.machine_readable` がここを指す。
+- **AI エージェント向け**: 対象版を判定するにはファイル名と `version`・`text` を照合し、許諾の射程は参照先の本文で確かめる。
