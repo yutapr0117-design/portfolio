@@ -82,8 +82,7 @@ test('Sidebar nav link is keyboard-operable (focus + Enter activates)', async ({
   await page.waitForLoadState('domcontentloaded');
 
   const projectsLink = page.locator('a.nav-link[href="#/projects"]:visible').first();
-  // 先に見えることを expect で確かめる (2026-11-30・d7): focus() は要素が現れるまで test 全体の timeout を待つので、href が外れると
-  //   30 秒の test-timeout で落ち、何が無いのかを言わなかった (e2e の probe の捕捉の種類で見えた)
+  // 先に expect で確かめる (2026-11-30): focus() は要素を test の timeout まで待ち、href が外れると 30 秒で何も言わずに落ちていた
   await expect(projectsLink, 'サイドバーの「プロジェクト」の nav link に href が無い —— キーボードで到達できない (WCAG 2.1.1)').toBeVisible();
   await projectsLink.focus();
   await expect(projectsLink).toBeFocused();
