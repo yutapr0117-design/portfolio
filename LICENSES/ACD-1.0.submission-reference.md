@@ -557,8 +557,7 @@ disclosed**, and this list is the wrong place to argue.
   covenant by the *licensor* not to assert rights in respect of technological measures that restrict access to or use of the Work, or to invoke
   anti-circumvention law against You, and §5.2 authorises circumvention of a measure applied by or on behalf of the Dedicator to a copy *(2026-11-27: matched to the ACD-1.4 text.)* (ACD-1.0 to 1.3 promised not to *apply* such measures). **Cost:** downstream is unconstrained — a recipient may
   wrap the Work in access controls, and a measure a distribution platform applies on its own account (not on behalf of the Dedicator) is
-  outside the authorisation (`against.md` #171). **The Work stays free; copies of it need
-  not.**
+  outside the authorisation (`against.md` #171). A technical barrier can prevent access to a particular copy. The permissions the original Dedicator granted remain governed by §§4.6 and 10.4. The ability to exercise a permission in practice and the continued existence of that permission are separate questions.
 - **No barrier to translation.** Section 16.4 fixes the text that the name denotes, but
   Section 16.4 (16.5 in 1.0) makes a translation an express exception: it may carry the name and the
   identifier so long as it is identified as a translation and states that the English text
