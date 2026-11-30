@@ -51,6 +51,7 @@ Check 489 は審査写しの照合を 6 対照で毎回実行し、囲みの無�
 - Check 489 は `scan_draft_terms.py --self-test-spelling` も実行し、接頭辞が同じだけの語や共通語形を綴りの併用に数えない 16 対照を検証する。
 - Check 489 は `list_open_items.py --self-test-pass-fail` も実行し、合否の未充足・未審査の明示と既済・直後の否定・過去の説明を分ける 16 対照を検証する。
 - Check 489 は `list_open_items.py --self-test-advisory` で、現行の中黒を含む warning ラベル・本文内のコロン・正常な旧形式・読めない annotation の 12 対照を実行する。
+- Check 489 はメール密度の合成 mbox 6 対照も実行する。短い文の語を分子に入れたまま、文数から落とす退行を止める。外部アーカイブの取得・再測定は行わない。
 
 Check 489 は引用 drift の走査先に `FAQ.md` と `SUBMISSION-MATERIALS.md` が含まれることも確かめる。FAQ の改名で共有の外向き定義から漏れても、別の文書に引用が残るだけで道具の実行検査を通さない。
 

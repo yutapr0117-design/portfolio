@@ -20,7 +20,9 @@
 **条文は本文に貼られたのではなく添付されていた**（本文自身が *"attached as ACD-1.0.txt"* と述べる）。
 **どれも真だが答える問いが違う。**
 
-密度の代理指標は **1 文あたりの語数**と **1 段落あたりの語数**。**短い文・短い段落は
+密度の代理指標は **1 文あたりの語数**と **1 段落あたりの語数**。
+文は句点・疑問符・感嘆符の後の空白で区切った非空の断片で、1〜2 語の短文も含める。
+略語などを自然言語として解析するものではない。過去の数値は修正後の再測定値として使わない。**短い文・短い段落は
 読みやすさの側**なので、「長い」と「密である」は別に測る。
 
 **CI には入れない（意図的）。** 公開アーカイブの取得が要る。
@@ -172,7 +174,8 @@ def measure(months):
                 delivered, prose, inbox, attached = split_parts(msg)
                 if len(prose.split()) < 5 and delivered < 20:
                     continue
-                sents = [x for x in re.split(r"(?<=[.!?])\s+", prose) if len(x.split()) > 2]
+                # 分子に数えた短い文も分母へ含める。全て短文なら 0 語/文、混在なら過大値になるのを防ぐ。
+                sents = [x for x in re.split(r"(?<=[.!?])\s+", prose) if x.split()]
                 paras = [p for p in re.split(r"\n\s*\n", prose) if p.strip()]
                 words = len(prose.split())
                 rows.append(dict(
@@ -188,9 +191,45 @@ def measure(months):
     return rows
 
 
+def density_selftest():
+    """一時 mbox を measure へ渡し、短い文を分母だけから落とさないことを確認する。"""
+    import tempfile
+    from pathlib import Path
+    global CACHE
+    cases = (
+        ("one-word", "No. No. No. No. No.", 1.0),
+        ("two-words", "Not yet. Not now. Not again.", 2.0),
+        ("mixed", "No. We cannot approve this proposal.", 3.0),
+        ("ordinary", "We cannot approve this proposal.", 5.0),
+        ("questions", "Why? Not yet! Please explain this choice.", 7 / 3),
+        ("paragraphs", "No. No.\n\nWe cannot approve this proposal.", 7 / 3),
+    )
+    errors, previous = [], CACHE
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            CACHE = td
+            for label, prose, want in cases:
+                msg = ("From sender at example.invalid  Mon Nov 30 00:00:00 2026\n"
+                       "From: sender at example.invalid (Sender)\n"
+                       "Date: Mon, 30 Nov 2026 00:00:00 +0000\nSubject: Density control\n\n"
+                       + prose + "\n")
+                for lst in LISTS:
+                    (Path(td) / f"{lst}-2026-November.txt").write_text(msg, encoding="utf-8")
+                rows = measure(("2026-November",))
+                if len(rows) != len(LISTS) or any(abs(row["wps"] - want) > 1e-12 for row in rows):
+                    errors.append(f"{label}: {[row['wps'] for row in rows]} != {want}")
+    finally:
+        CACHE = previous
+    for error in errors:
+        print(error, file=sys.stderr)
+    print(f"density self-test: {len(cases) - len(errors)} passed / {len(cases)}")
+    return 1 if errors else 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true")
+    ap.add_argument("--self-test-density", action="store_true")
     ap.add_argument("--months", default=",".join(DEFAULT_MONTHS))
     ap.add_argument("--self-test", action="store_true", help="差出人の合成対照だけを実行する（取得しない）")
     args = ap.parse_args()
@@ -199,6 +238,8 @@ def main():
         result = doctest.testmod()
         print(f"self-test: {result.attempted - result.failed} passed")
         return 1 if result.failed else 0
+    if args.self_test_density:
+        return density_selftest()
     months = tuple(m.strip() for m in args.months.split(",") if m.strip())
     if not months or len(set(months)) != len(months):
         print("STOP: --months には重複しない月を1つ以上指定する", file=sys.stderr)
