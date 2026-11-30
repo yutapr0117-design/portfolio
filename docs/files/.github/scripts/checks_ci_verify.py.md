@@ -26,6 +26,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
+Check489は引用正規化の実入力対照も実行する。MIME本文の符号化した否定語を消した引用は拒否し、正しい復号結果は確認する。MIME宣言の無いliteralと等号末尾の行は勝手に復号・結合しない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。

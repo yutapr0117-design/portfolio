@@ -26,6 +26,8 @@ python3 .github/scripts/verify_dossier_quotations.py --drafts      # 履歴の�
 
 ## Constraints
 
+MIME宣言のある取得本文は`decoded_mail_body`で復号してから本人の文と引用行を分ける。否定語の`=XX`を空白へ消したり、符号化した引用行の`=3E`を本人の文として拾ったりしない。MIME宣言の無いliteralはそのまま扱う。
+
 - `verify_dossier_quotations.py` の norm・paragraph_quotes・load_sources ほかを import する（入口の側は、この module を関数の中で遅れて読むので循環しない）。
 
 ## Change impact
