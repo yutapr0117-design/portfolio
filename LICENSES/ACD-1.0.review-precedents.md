@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-precedents.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較はこちら) / LICENSES/PEER-REVIEW-WATCH.md (手続きの観測) / LICENSES/AS-OF.md (日付つきの外部事実)
 ---
 
@@ -305,7 +305,7 @@ McCoy 氏のこの発言は「機械的に確かめられること」の外側�
 
 ---
 
-## 1.53 PUWL —— 「撤回不能」と「自動終了」を同居させると、献呈ではなくなる（2026-01）
+## 1.53 PUWL —— 「撤回不能」と「自動終了」の整合は、対象の権利ごとに読む（2026-01）
 
 **P-EADCA Universal Waiver License (PUWL)** は `license-discuss` に出された waiver 型の草案。
 **Pamela Chestek 氏の返答は 3 行で、しかも致命的だった**（2026-01-27）:
@@ -315,15 +315,18 @@ McCoy 氏のこの発言は「機械的に確かめられること」の外側�
 > patent litigation"?
 > **This is a license, not a dedication to the public domain.**
 
-**特許報復条項を足した瞬間に、その instrument は献呈ではなくなる。**
+**この指摘は、PUWL が掲げた無制限・撤回不能の文と自動終了の文の整合を問うている。**
+他の文書でも同じ結論になるかは、終了の対象が特許許諾だけか、著作権の許諾や放棄にも
+及ぶかを読んで確かめる必要があり、特許報復の有無だけで文書全体の性質を決めない。
 
 **ACD-1.0 はこの矛盾を構造的に持てない** —— §8.2 が
 *"This Dedication contains no patent retaliation provision, and **its absence is deliberate**"* と
 明言し、§10.4 が「いかなる理由でも終了しない・復活条項も無い」と述べる。**「意図的な不在」と
 書いてあるのは、まさにこの指摘を先回りするためである。**
 
-**これで「条件を足すと献呈が壊れる」は 4 例目**（PBZC=コピーレフト混在 / AI-MIT=透明性条件 /
-Modified 0BSD=保守義務 / PUWL=特許報復）。**4 件とも承認されていない。**
+**比較した 4 件は別々の問題を持つ**（PBZC=コピーレフト混在 / AI-MIT=透明性条件 /
+Modified 0BSD=保守義務 / PUWL=特許報復）。当時いずれも承認を確認していないが、
+全てが同じ献呈構造だったことや、非承認の原因が同じだったことは示していない。
 
 ---
 
