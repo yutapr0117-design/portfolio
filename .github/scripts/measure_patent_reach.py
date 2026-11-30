@@ -73,9 +73,22 @@ def verify_sources(meta: dict, rows: list[str]) -> bool:
     指摘・オーナーが渡した)。census の sha256 も照合するので、census と取得物が別の時点のものなら止まる。
     """
     cells = [[c.strip().strip("`") for c in ln.split("|")] for ln in rows]
+    # 分類列が消えた・移った・未知の綴りになった表を、比較対象 0 件として成功させない。
+    if any(len(c) != 13 for c in cells):
+        print("ERROR: the comparison is incomplete: malformed census row (expected 11 columns).", file=sys.stderr)
+        return False
     ids = [c[1] for c in cells]
     digests = meta.get("sha256")
     issues = []
+    grant_classes = {"0", "M-免責", "M-留保", "M-方針", "選択式", "明示", "明示（不行使）"}
+    for c in cells:
+        if c[4] not in grant_classes:
+            issues.append(f"{c[1]}: unknown or missing patent-grant classification {c[4]!r}")
+        elif c[4].startswith("明示"):
+            if c[5] not in {"S1", "S2", "S3"}:
+                issues.append(f"{c[1]}: express grant has no valid scope classification {c[5]!r}")
+        elif c[5] != "—":
+            issues.append(f"{c[1]}: non-express grant has an unexpected scope classification {c[5]!r}")
     if not ids or len(set(ids)) != len(ids):
         issues.append("the census is empty or has duplicate identifiers")
     if meta.get("approved_nondeprecated") != len(ids):
@@ -113,6 +126,10 @@ def express(rows: list[str]) -> int:
         cells = [c.strip() for c in ln.split("|")]
         if len(cells) > 4 and cells[4].startswith("明示"):
             ids.append(cells[1].strip("`"))
+    if not ids:
+        print("ERROR: no licences with an express patent grant were selected; no comparison result is given.",
+              file=sys.stderr)
+        return 2
     missing = []
     for lid in sorted(ids):
         t = " ".join((CACHE / f"{lid}.txt").read_text(encoding="utf-8", errors="replace").split())
