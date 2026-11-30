@@ -216,6 +216,7 @@ Check 489 は `measure_legal_uncertainty.py --self-test-trials` で、試作の�
 ## Audience-specific notes
 
 Check 489 は `add_round.py --output-self-test` で、受領文または mirror の既存ファイル・切れた symlink・出力先ディレクトリ・欠けた親を、最初の書込み前に検出することも確認する。
+Check 489 は mutation runner の中断対照も実行する。`mutation_interrupt_selftest.py` は一時 repository の一時ソースだけを変更し、SIGTERM / SIGINT の後に子検査が停止してから復元されることを確認する。
 
 ### For AI agents（次担当）
 - 役割タグ: `check-split`, `ci`, `verify-chain`, `phase30`
