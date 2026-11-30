@@ -1,0 +1,17 @@
+Source: https://www.courdecassation.fr/en/decision/60794eab9ba5988459c48f80
+        https://www.legifrance.gouv.fr/juri/id/JURITEXT000007055933/
+Law: Cour de cassation, premiere chambre civile, 12 juillet 2006, pourvoi 05-15.472
+Articles: 05-15.472 (1 sections below; 1 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-11-30 by legal-review, with search_service official-domain search results for the full judgment text. Direct Legifrance open returned 403; direct court open returned a JavaScript/cookie page.
+Form: NOT A BYTE COPY. One short verbatim extract and marked paraphrases/limitations from
+        indexed official judgment text. Not a successful direct download or a full copy of the opinion.
+Body-SHA256: 52879a042cf91c00feedb4803eeb1a270d72bf951c566cb7984de6c379f8ba18 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 10.2, 11.3, 12.5 (ACD-1.5 draft Sections 4.2, 6.3, 6.5)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Cour de cassation 05-15.472 (second moyen, troisieme et quatrieme branches) =====
+"la mention du nom de l'auteur ne pouvait être omise sans l'autorisation de celui-ci"
+(Note) Paraphrase: applying CPI L121-1, the court quashed the rejection of the photographer's claim based on omission of his name. The lower court's reasons that the use was advertising and the reproduction was too small did not justify omission without the author's authorisation. The case also concerns separate exploitation and alteration claims, which are not summarised here.
+(Note) The quoted words and this paraphrase were checked in the full decision text returned by official-domain search results for the Cour de cassation and Legifrance. Direct Legifrance open returned HTTP 403; direct court open returned a JavaScript/cookie page. No direct page download is claimed.
