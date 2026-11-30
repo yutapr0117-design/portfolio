@@ -408,7 +408,7 @@ battlefield** to argue about patents ... OSI should please approve it."*
 
 **OSD 7**（Nelson 氏 / Swiger 氏 / Rosen 氏・2009・MXM）/ **"most of the OSD rules"**
 （Perens 氏・2009・§1.111）/ **OSD 1**（McCoy Smith 氏・2024・W3C の IP disclaimer 条項について
-*"would allow this license to include disclaimers that would make it violative of OSD 1"*）。
+[*"would allow this license to include disclaimers that would make it violative of OSD 1"*](rounds/1999-2024-license-review-w3c-software-license-observed-5of7.txt#L691-L691)）。
 
 **ACD-1.0 はどれにも当たらない** —— §8 が明示的に許諾し、§8.2 が *"subject to no condition"*、
 §10.1 が条件を付けない。**だが提出文は OSD 3 / 5 / 6 / 9 しか名指ししていなかった**
