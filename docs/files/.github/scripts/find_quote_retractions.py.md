@@ -30,6 +30,8 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/find_quote_ret
 
 ## Constraints
 
+- `--self-test` は件名・日時の doctest と、一時 mbox を使う時差逆転・45 日境界・不明日付の 6 対照を取得なしで実行する。Check 489 に接続し、日時の表現範囲を越える Date も未解決として扱う。
+
 - **Check ではない。** アーカイブの取得が要るので CI に入れない。
 - **出すのは候補である。** 撤回かどうかは人が読んで決める（"correct me if I am wrong" のような言い回しも拾う）。
 - **出なかったことは撤回が無かった証拠ではない。** 解決できない引用（アーカイブ以外の出典や省略の多い引用）、別のスレッドでの訂正、語の一覧に無い言い方は見ていない。解決できなかった件数を必ず出す。
