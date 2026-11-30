@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-precedents.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-08
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較) / LICENSES/PEER-REVIEW-WATCH.md (手続きの観測) / LICENSES/AS-OF.md
 ---
 
@@ -26,6 +26,7 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較) / LICEN
 
 ## How
 
+- §1.45 の往復数は議論への関与を示す。主題上の適格性や正式な決定を示す尺度にはしない。Mulan の返信と後の不承認を原典で併記し、議論があれば対象外とされないという旧推論を訂正した（2026-11-30）。
 - 原文を引き、**発言者と日付を書く**。提出者による後の要約で代用しない
 - **その読みが establish しないこと**を同じ場所に書く（個人資格の発言は OSI の裁定ではない）
 - **有利な材料も落とさない**（#70: 擁護している側こそ古くなる）
