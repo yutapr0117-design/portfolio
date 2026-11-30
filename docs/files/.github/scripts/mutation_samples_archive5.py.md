@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/mutation_samples_archive5.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-12
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/mutation_samples.py (hot log・新規はここへ足す) / .github/scripts/rotate_mutation_samples.py (rotate ツール) / docs/architecture/file-size-budget.md (行数予算)
 ---
 
@@ -10,6 +10,8 @@ canonical-ref: .github/scripts/mutation_samples.py (hot log・新規はここへ
 ## What
 
 consistency 側 mutation の **5 番目の archive**（退避先）。`MUTATIONS_ARCHIVE5` を定義し、`mutation_samples.py` が import して `MUTATIONS` へ連結する。
+
+比較 §1.35 の見出し・件数の文を改めたため、既存の Check 460 (j) の壊し先を `comparison points` に合わせている。検証する数の不一致と entry の件数は変えない。
 
 **新しい mutation はここへ足さない。** 追加先は常に `mutation_samples.py` の tail（`_MUTATIONS_TAIL.append(...)`）で、ここは rotate が押し出した古い entry の置き場である。
 

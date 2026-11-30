@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_self_reporting.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-09
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / LICENSES/BLIND-SPOTS.md
 ---
 
@@ -53,6 +53,7 @@ advisory (800) を越えた。**圧縮で誤魔化さず、いま触っている
 ## Constraints
 
 - **面を足したら docstring inventory と `# ── 460.` の説明の両方を更新する**（Check 45）
+- (j) は比較 §1.35 の追加条項候補と設計選択の内訳を数える。数が合うことは、その差が改訂不能だという実体判断を保証しない。
 - **`re` / `json` は本 module が自分で import する。** 切り出し時にこれを忘れて `NameError` を出し、
   **run() の途中で例外が上がると、その Check は一度も走らないまま後続もすべて skip された**
   （#885 / Check 400 と同じ形）。エラーは `ERROR:` ではなく traceback で出るので

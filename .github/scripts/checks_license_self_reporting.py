@@ -495,9 +495,9 @@ def run(ctx):
         _cmp460 = _L460 / "ACD-1.0.comparison.md"
         if _cmp460.exists():
             _ct = _cmp460.read_text(encoding="utf-8")
-            _m_j = re.search(r"\*\*Four of ACD-1\.0's (\w+) distinguishing features", _ct)
-            _h1 = _ct.find("### Differences an amendment closes")
-            _h2 = _ct.find("### Differences an amendment does not close")
+            _m_j = re.search(r"\*\*Four of the (\w+) comparison points", _ct)
+            _h1 = _ct.find("### Differences an amendment can close")
+            _h2 = _ct.find("### Design choices to compare after an amendment")
             if not _m_j or _h1 < 0 or _h2 < 0:
                 _bad460.append("comparison.md §1.35: 差別化の宣言または 2 つの見出しが見つからない")
             else:
@@ -513,7 +513,7 @@ def run(ctx):
                     _bad460.append(f"comparison.md §1.35: 総数の語 {_m_j.group(1)!r} を解釈できない")
                 elif _decl != _tbl + _open_j:
                     _bad460.append(f"comparison.md §1.35 の差別化総数: 申告 {_m_j.group(1)} ({_decl}) / "
-                                   f"実測 {_tbl + _open_j} (閉じる {_tbl} + 閉じない {_open_j})")
+                                   f"実測 {_tbl + _open_j} (追加条項 {_tbl} + 設計選択 {_open_j})")
 
         # (k) **ドシエ内の `#N` 参照が、必ず不利な事実の行番号へ解決すること。** ドシエは自分の
         #   主張を `#N` と `E<n>` で相互参照しており、**その解決性がこの文書群の信用の土台**である

@@ -114,8 +114,8 @@ MUTATIONS_ARCHIVE5 = [
     {
     "name": "Check 460 (j): §1.35 の「N のうち M」が下の列挙と合わない (face 単位の帰属・2026-11-03)",
     "file": ROOT / "LICENSES" / "ACD-1.0.comparison.md",
-    "find": " distinguishing features",
-    "replace": " distinguishing  features",
+    "find": " comparison points",
+    "replace": " comparison  points",
     "check": CHECK,
 },
     {

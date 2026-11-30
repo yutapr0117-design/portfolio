@@ -79,7 +79,7 @@ def run(ctx):
 
     # (b) comparison §1.35: 460 (j) は総数の語だけを見て、"Four" と "the remaining N" は読んでいなかった
     ct = text(L / "ACD-1.0.comparison.md")
-    h1, h2 = ct.find("### Differences an amendment closes"), ct.find("### Differences an amendment does not close")
+    h1, h2 = ct.find("### Differences an amendment can close"), ct.find("### Design choices to compare after an amendment")
     if h1 < 0 or h2 < 0:
         bad.append("(b) comparison.md §1.35: 2 つの見出しが見つからない")
     else:
@@ -88,9 +88,9 @@ def run(ctx):
         tbl = len([ln for ln in ct[h1:h2].splitlines()
                    if re.match(r"^> \|", ln) and not re.match(r"^> \|\s*(Difference|-)", ln)])
         opn = len(re.findall(r"^> \*\*\d+\. ", ct[h2:end], re.M))
-        for pat, want, what in ((r"\*\*(\w+) of ACD-1\.0's \w+ distinguishing features", tbl, "閉じる差の数"),
-                                (r"narrows to the remaining (\w+)", opn, "残る差の数"),
-                                (r"those (\w+) carry the argument", opn, "残る差の数")):
+        for pat, want, what in ((r"\*\*(\w+) of the \w+ comparison points", tbl, "追加条項で扱う点の数"),
+                                (r"narrows to the remaining (\w+)", opn, "設計選択の数"),
+                                (r"those (\w+) carry the argument", opn, "設計選択の数")):
             mm = re.search(pat, ct)
             if not mm:
                 bad.append(f"(b) comparison.md §1.35: {what}の文 ({pat}) が読めない")
