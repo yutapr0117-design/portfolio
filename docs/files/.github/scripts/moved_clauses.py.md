@@ -19,7 +19,7 @@ canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 16) / .g
 
 `<!-- EFFECT-DIFF: base=ACD-1.4 commit=<候補の commit> body-sha256=<候補> readers=2 read-sha256=<読んだ固定> reapplied=none|2.3,5.6 high=0 unsorted=0 -->`
 
-独立の読み手が 2 体以上・HIGH 0（`ACD-N.M-GATE.md` に合格の結果が在る版では、結果の listed-high と同じ実数）・仕分けの無い差 0・候補の本文の sha が草案と一致。読んだ固定が候補と違うなら、動いた条を当て直した列（reapplied）が要り、10 条を超えれば読み直し（議題 24）。
+独立の読み手が 2 体以上・HIGH 0（`ACD-N.M-GATE.md` に合格の結果が在る版では、結果の listed-high と同じ実数）・仕分けの無い差 0・候補の本文の sha が草案と一致。読んだ固定が候補と違うなら、動いた条の列（reapplied）を照合する。議題 24 の「10 条を超えれば再読・それ以下なら当て直し」という案内は、最後の門が無い版だけに出す。`ACD-N.M-GATE.md` が在る版では現行の門へ案内し、結果後に変えた本文は、この門を再読や印の更新で続行できないと示す。差の検出が、固定対象を変えてよいという許可にならないようにする。
 
 記録の印は完全な1個だけを受け付ける。同じ印の再掲も、矛盾する2個目も、不完全な印と正常な印の混在も拒否する。
 `EFFECT-DIFF` のコメントの先頭と、構文を満たす印を別々に数え、不完全な印を読み飛ばして正常な1個へ進まない。
@@ -49,6 +49,7 @@ python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READIN
 ## Change impact
 
 比較・台帳・効果差の確認は読取りだけであり、`--pin` は固定の印と開始日を更新しうる。引数をすべて検査してから動作を選び、読みたいだけの入力が固定の更新へ紛れないようにする。抜き出しの形（行頭 `^  N.M `・区切り線）を変えると、全部の条が「動いた」か「読めない」になる（読めないときは終了コード 2）。
+通常の差の照合は本文・台帳を書き換えない。`--pin` は別で、GATE の条件の下で印を書き直す。EFFECT-DIFF の移動診断は Check 504b が一時 fixture の 12 対照で照合する。抜き出しの形（行頭 `^  N.M `・区切り線）を変えると、全部の条が「動いた」か「読めない」になる（読めないときは終了コード 2）。
 
 ## Audience-specific notes
 
@@ -56,10 +57,13 @@ python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READIN
 - **監査人**: 台帳の行が古い本文についてのものでないことを、行ごとに再現できる。
 - **エンジニア**: `--command-self-test` の26対照はCheck489で回す。合成9.8/9.9の一時repoを使い、正常な比較・台帳・効果差の確認と固定の更新、不正な併用の拒否、入力ファイルの不変を照合する。実資料で固定を更新する操作はCIで行わない。
 - **エンジニア**: 実記録を使う読みは手動のまま。印の一意性と従来の条参照抽出の合成対照は `--effect-stamp-self-test` として Check 489 から実行する。
+- **エンジニア**: CLI 全体は手回しだが、EFFECT-DIFF の移動診断は CI の Check 504b が回帰検証する。
 
 ## Touch points
 
 `LICENSES/ACD-*-DRAFT.txt` は読取りだけ。`--pin` は `_lib_gate_pin.repin` を通じて作業中の版の `ACD-*-GATE.md` を更新する。本文・台帳・読みの結果は本変更で編集しない。
+
+差の照合は `LICENSES/ACD-*-DRAFT.txt` を読む。`--pin` は `ACD-N.M-GATE.md` の印を変更するので、現行の合議と門の制約を先に読む。
 
 ## Related
 
