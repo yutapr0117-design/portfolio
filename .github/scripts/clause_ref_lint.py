@@ -96,7 +96,8 @@ def main(argv: list[str]) -> int:
         if any(declared.search(x) for x in lines[:40]):
             continue
         line = lines[ln - 1]
-        if not rx.search(line) or VER.search(block(lines, ln - 1)):
+        paragraph = re.sub(r"§+\s*\d+(?:\.\d+)+", " ", block(lines, ln - 1))
+        if not rx.search(line) or VER.search(paragraph):
             continue
         for m in rx.finditer(line):
             hits += 1
