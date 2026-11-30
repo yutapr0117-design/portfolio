@@ -491,9 +491,12 @@ the act of training itself BlueOak can reach more: it has no causal limit, and A
 Section 8.4 reaches a claim only where the infringing feature *"results, in whole or in part, from the content of the Work"*, a feature the Work teaches or embodies being taken so to result *(2026-11-27: matched to the ACD-1.4 text.)* (`gap-measurements.md`
 §1.135).
 (ii) **UPL already names data as licensed material and already lets a licensor extend the patent
-grant to named downstream works** — a licensor could list a model in `lrgrwrks.txt`. The
-difference is that UPL makes that the licensor's per-work act, where Section 8.4 makes it the
-default for every recipient. (iii) **The remaining difference on every row is the condition.**
+grant to designated downstream works** — a licensor could list a model in `lrgrwrks.txt`,
+or use a designation covering future versions or a group of projects, as the
+[official UPL FAQ](https://oss.oracle.com/licenses/upl/) explains. It need not be a separate act
+for every future work. The difference is the need for that designation; Section 8.4 states its
+own scope for Computational Use results. Neither text grants patents beyond its stated limits.
+(iii) **The remaining difference on every row is the condition.**
 ACD-1.0 has none (4.3, 10.1), and that is the whole of the case against these three — not the
 patent grant, which they already have. **A reviewer who thinks a single notice condition is not
 a burden worth a new licence has answered the question against us, and that is a fair answer**
