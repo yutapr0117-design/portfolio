@@ -64,7 +64,7 @@ def fetch(months):
 
 
 def split_parts(msg):
-    """**3 つに分ける** —— body（読み手の画面に出る本文）/ attached（添付として届いたもの）/
+    r"""**3 つに分ける** —— body（読み手の画面に出る本文）/ attached（添付として届いたもの）/
     prose（その人が新しく書いた散文）。
 
     **⚠ 2026-09-17 の訂正。** 初版は `delivered` を「受け手の inbox に届いた本文全体」と
@@ -77,17 +77,26 @@ def split_parts(msg):
 
     `delivered` は body+attached の合計として残す（アーカイブを読む人が出会う量であり、
     それも真の問いに答える）が、**どちらの数かを呼び分ける。**
+
+    >>> split_parts('From: Example\n\nActual message words.\n-- \nLong signature words.')
+    (7, 'Actual message words.', 7, 0)
+    >>> split_parts('From: Example\n\n-------------- next part --------------\nAttachment only words.')
+    (7, '', 0, 7)
+    >>> split_parts('From: Example\n\nOrdinary message words.')
+    (3, 'Ordinary message words.', 3, 0)
+    >>> split_parts('From: Example\n\nText with -- inside remains.')[1]
+    'Text with -- inside remains.'
     """
     body = msg.split("\n\n", 1)[1] if "\n\n" in msg else ""
     delivered = len(body.split())
     cut = body.find("-------------- next part")
-    head = body[:cut] if cut > 0 else body
+    head = body[:cut] if cut >= 0 else body
     kept = []
     for line in head.split("\n"):
         s = line.rstrip()
         if s.startswith(">"):
             continue
-        if s.startswith("-- ") or s.startswith("_______"):
+        if line.startswith("-- ") or s.startswith("_______"):
             break
         if s.strip().startswith("----- "):
             break
