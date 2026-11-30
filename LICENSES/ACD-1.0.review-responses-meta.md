@@ -205,24 +205,30 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> They operate on different rights and both are limits on reach, not grants.
+> In the current submission target, ACD-1.4, these clauses answer different
+> questions. Section 6.4 concerns things resulting from Computational Use of the
+> Work. To the extent law permits, it excludes enforceable claims under this
+> Dedication or the Dedicator's Covered Rights in respect of those things, and
+> imposes no licensing, disclosure or attribution requirement on them. It is not
+> a grant of every right needed to make or use an output: patents are excluded
+> from Covered Rights (§1.5), and the patent permissions are in Section 8.
 >
-> Section 6.4 says that this instrument does not attach anything to a model or an
-> output derived from the Work. It removes a hook; it does not create permission.
+> Section 11.4 states the rights for which the Dedication grants no permission,
+> including data-protection, privacy, publicity and personality rights and rights
+> held by another person. Where the person depicted or described is the Dedicator,
+> Section 5.2(d) gives a separate, limited promise about the Dedicator's own
+> conduct, with an exception for a false statement or representation. It is not a
+> grant and does not change Section 11.4 or another person's rights.
 >
-> Section 11.4 says that where the Work contains personal data, or a person's
-> likeness, voice or performance, the permissions that data-protection, privacy,
-> publicity and personality law require are not mine to give. It also removes a
-> hook — from the other direction.
->
-> So a user who trains on the Work is free of *me*, in both copyright and patent
-> (Sections 6.4 and 8.4), and is not thereby free of *third parties* whose rights
-> the Work may touch (Sections 2.7 and 11.4). I state both because a work meant
-> to be learned from is frequently data about people, and a reader is entitled to
-> know exactly where the instrument stops. Section 13.2 disclaims the
-> corresponding warranty.
+> The user therefore receives the permissions and promises within their defined
+> reach, not freedom from every claim by me. In particular, Section 8.4 reaches
+> patent claims I own or control, now or in future, only for the acts it describes and where the
+> infringing feature results from the content of the Work, as that clause states
+> (§8.5 defines control). Section 6.4 does not remove those boundaries. Neither
+> clause clears third-party rights, and Section 13.2 disclaims the corresponding
+> warranty.
 
-**なぜこう答えるか**: この 2 条は**同じ「reach の限界」の両方向**であり、矛盾ではなく対称である。そう説明できることが、起草が場当たりでない証拠になる。
+**なぜこう答えるか**: 出力に ACD 上の義務を付けないこと、Covered Rights に基づく請求を排すること、特許許諾の射程、第三者の権利の不許諾を分ける。**2026-11-30 訂正:** 旧回答の「私の copyright と patent から自由」は、§8 の射程を越えていた。また「本人の権利も Dedicator が与えることはできない」という 1.0 の §11.4 の理由は E43 で欠陥として記録され、1.4 では第三者に限られた。現在の回答は 1.4 §§1.5・5.2(d)・6.4・8.3–8.5・11.4 の境界に沿う。1.0 の本文は凍結のままであり、この説明で変えない。
 
 ### Q16. §3 が無効とされる国では、実際に何が起きるのか
 
