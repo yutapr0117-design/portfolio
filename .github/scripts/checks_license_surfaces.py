@@ -95,17 +95,19 @@ def run(ctx):
         check(False, "", f"Check 445: SPDX 提出物または生成器が無い "
                          f"(xml={_xml445.exists()} / generator={_gen445.exists()})", blocking=True)
     else:
+        from generate_spdx_license_xml import source_boundary_failures
+        _boundaries445 = source_boundary_failures()
         for _xml445 in _xmls445:
             _ver445 = _xml445.name[len("ACD-"):-len(".spdx.xml")]
             # 445a — 再生成して一致するか
             _r445 = _sp445.run([sys.executable, str(_gen445), "--check", "--version", _ver445],
                                cwd=str(ROOT), capture_output=True, text=True)
             check(
-                _r445.returncode == 0,
+                _r445.returncode == 0 and not _boundaries445,
                 f"Check 445a: SPDX 提出用 XML (ACD-{_ver445}) が本文と同期している",
                 (f"Check 445a: SPDX 提出用 XML が本文と同期していない — `npm run spdx-xml` を実行して "
                  f"commit せよ。**提出物は手で編集しない** (単一ソースは LICENSES/ACD-{_ver445}.txt)。"
-                 f"詳細: {_r445.stdout.strip() or _r445.stderr.strip()}"),
+                 f"詳細: {_r445.stdout.strip() or _r445.stderr.strip()} / 本文境界の対照: {_boundaries445}"),
                 blocking=True,
             )
 

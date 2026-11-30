@@ -180,6 +180,75 @@ NOTES = """      A dedication and an independent licence, written for works that
 NOTES_1_5 = NOTES.replace("section 8.4", "section 2.3").replace("section 10.1", "section 4.1").replace("section 7.2", "section 2.2")
 
 
+def _source_parts(src: str) -> tuple[str, str, str]:
+    """既存 ACD 書式の題名・版・本文を返す。区切り線前の説明は本文にしない。"""
+    separator = "\n" + "-" * 80 + "\n"
+    _metadata, found, titled = src.partition(separator)
+    if not found:
+        titled = src  # 1.0 / 身分表示を省いた本文
+    start = re.search(r"(?m)^(?:PREAMBLE(?:[ \t]+\([^\n]*\))?|1\. DEFINITIONS)[ \t]*$", titled)
+    if not start:
+        raise ValueError("本文領域に PREAMBLE または 1. DEFINITIONS の行頭見出しが無い")
+    head = [line.strip() for line in titled[:start.start()].splitlines() if line.strip()]
+    if (len(head) not in (2, 3) or head[0] != "Autonomous Commons Dedication"
+            or not re.fullmatch(r"Version \d+\.\d+", head[1])
+            or (len(head) == 3 and not re.fullmatch(r"Short identifier: ACD-\d+\.\d+", head[2]))):
+        raise ValueError("本文領域の題名 / Version / 任意の Short identifier を一意に読めない")
+    return head[0], head[1], titled[start.start():]
+
+
+def source_boundary_failures() -> list[str]:
+    """実 build の出力で、metadata の同じ語を本文へ混ぜない対照。実在の提出物には書かない。"""
+    import tempfile
+    import xml.etree.ElementTree as ET
+    from unittest.mock import patch
+
+    title = "Autonomous Commons Dedication\nVersion 9.9\n\nShort identifier: ACD-9.9\n\n"
+    terms = "1. DEFINITIONS\n\n  1.1 A synthetic term.\n\nEND OF TERMS\n"
+    preamble = "PREAMBLE (informative)\n\nA synthetic preamble.\n\n" + terms
+    separator = "\n" + "-" * 80 + "\n"
+    cases = [
+        ("no metadata", title + preamble, True, True),
+        ("metadata", "ACD-9.9 -- FROZEN TEXT.\n" + separator + title + preamble, True, True),
+        ("inline PREAMBLE", "Administrative note: PREAMBLE remains informative.\n" + separator + title + preamble, True, True),
+        ("heading in metadata", "PREAMBLE (metadata)\n1. DEFINITIONS\n" + separator + title + preamble, True, True),
+        ("no preamble", title + terms, True, False),
+        ("metadata PREAMBLE only", "PREAMBLE (metadata)\n" + separator + title + terms, True, False),
+        ("blank lines", "\n\n" + title + preamble, True, True),
+        ("optional identifier", title.replace("Short identifier: ACD-9.9\n\n", "") + preamble, True, True),
+        ("missing heading", title + "A synthetic text.\n", False, False),
+        ("unknown heading", title + preamble.replace("PREAMBLE (informative)", "PREAMBLE-NOTE"), False, False),
+        ("missing title", title.replace("Autonomous Commons Dedication\n", "") + preamble, False, False),
+        ("missing version", title.replace("Version 9.9\n", "") + preamble, False, False),
+        ("unknown front matter", title + "Administrative note: PREAMBLE.\n" + preamble, False, False),
+        ("missing separator", "ACD-9.9 -- FROZEN TEXT.\n" + title + preamble, False, False),
+    ]
+    failures = []
+    ns = {"s": "http://www.spdx.org/license"}
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        source = root / "LICENSES" / "ACD-9.9.txt"
+        source.parent.mkdir()
+        with patch.dict(globals(), ROOT=root, SRC=source, VERSION="9.9"):
+            for name, text, valid, has_preamble in cases:
+                source.write_text(text, encoding="utf-8")
+                try:
+                    xml = ET.fromstring(build())
+                except ValueError:
+                    if valid:
+                        failures.append(name + ": 正常な入力を拒否")
+                    continue
+                license = xml.find("s:license", ns)
+                paragraphs = ["".join(p.itertext()) for p in license.findall("s:text//s:p", ns)]
+                expected = ["Autonomous Commons Dedication", "Version 9.9"]
+                if has_preamble:
+                    expected += ["PREAMBLE (informative)", "A synthetic preamble."]
+                expected += ["1. DEFINITIONS", "1.1 A synthetic term.", "END OF TERMS"]
+                if not valid or license.get("name") != "Autonomous Commons Dedication 9.9" or paragraphs != expected:
+                    failures.append(name + ": 題名または本文の範囲が違う")
+    return failures
+
+
 def build() -> str:
     spdx_id, url, _rel = _meta()
     src = SRC.read_text(encoding="utf-8")
@@ -188,20 +257,13 @@ def build() -> str:
     # **後**に題名が来る。区切り線より前を題名と読むと、SPDX の name が身分表示の文になる
     # (2026-11-01 に 1.3 で実測: name="ACD-1.3 -- FROZEN TEXT. NOT SUBMITTED FOR APPROVAL. and")。
     # 1.0 は区切り線を持たないので、従来どおり先頭行が題名 (凍結された 1.0 の出力は変わらない)。
-    _start = src.index("PREAMBLE") if "\nPREAMBLE" in src else src.index("\n1. DEFINITIONS") + 1  # 1.5 から前文が無い
-    _head = src[:_start]
-    _sep = "\n" + "-" * 80 + "\n"
-    _titled = src[_head.index(_sep) + len(_sep):] if _sep in _head else src
-    _tl = [l.strip() for l in _titled.splitlines() if l.strip()]
-    title, version_line = _tl[0], _tl[1]
+    title, version_line, body = _source_parts(src)
     # SPDX の name は版数まで含めるのが慣例 (例: "Creative Commons Zero v1.0 Universal")。
     # 識別子側は ACD-1.0 なので、name も "…… 1.0" まで書かないと一覧で版が判らない。
     full_name = f"{title} {version_line.split()[-1]}"
 
     # 本文は PREAMBLE (無い版は第 1 節) 以降すべて (preamble は informative だが SPDX のテキスト一致は
     # file 全体で行われるので、落とすと提出テキストと配布テキストが食い違う)
-    body = src[_start:]
-
     paragraphs = "\n".join(
         f"        <p>{escape(p)}</p>" for p in _blocks(body)
     )
@@ -238,7 +300,11 @@ def build() -> str:
 
 
 def main() -> int:
-    xml = build()
+    try:
+        xml = build()
+    except ValueError as error:
+        print(f"ERROR: {SRC.relative_to(ROOT)}: {error}", file=sys.stderr)
+        return 2
     changed = not OUT.exists() or OUT.read_text(encoding="utf-8") != xml
     if "--check" in sys.argv:
         if changed:
