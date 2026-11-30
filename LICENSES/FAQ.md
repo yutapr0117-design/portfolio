@@ -515,6 +515,8 @@ ACD は前者を放棄しているだけで、後者には触れていないし�
 
 **Application (ACD-1.4).** A publisher knows who directed generation but omits a credit line. Is the historical fact erased, or does §9.4 require publication of the person's name? The direction remains a fact. Section 9.4 sends the separate questions about a duty to say so and a false claim of authorship to §§10 and 11.3 respectively. An omission and an invented authorship statement call for different answers. [§9.4](ACD-1.4.txt#L463-L466)
 
+**適用例（ACD-1.4）**　生成を指揮した人の名前が書籍に載っていなくても、その人が指揮したという事実は変わらない。§9.4 は、利用者に表示義務があるかを §10 に、著作者について虚偽の主張をした場合の扱いを §11.3 に委ねている。
+
 ### A26. 権利者が複数いる作品（共同著作物・多数の貢献者）に適用できるか
 
 **適用できるが、届くのは適用した人が持つ権利までである。** §2.7 が明示している ——
