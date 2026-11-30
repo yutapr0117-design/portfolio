@@ -102,6 +102,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > permits repeated and systematic extraction and re-utilisation of the whole or any substantial
 > part of the contents, so far as the Dedicator's Covered Rights are concerned.
 
+**gated（ログインや条件への同意を求める）形で公開するなら**、`ADOPTING.md` の「Check your site's terms of service」の項を先に読む —— 自分で入れた門は、§5.2(b) が名指す手段（*"access condition, click-through, registration requirement"*）に当たると読める（我々の読み・法律家は確かめていない）。
+
 **Application (ACD-1.4).** A user retrieves the contents of a dedicated database in nightly batches instead of taking one dump. Does the timing introduce a licence condition? Section 7.2 expressly permits repeated and systematic extraction and re-utilisation within the Dedicator's Covered Rights. The extraction schedule does not clear rights in third-party material contained in the records. [§7.2](ACD-1.4.txt#L380-L383)
 
 ### A8. 学習に使ってよいか。学習して作ったモデルや出力は自由か
@@ -170,12 +172,17 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > already permits what you are about to do (a permissive licence generally lets you
 > sublicense; a copyleft one generally does not let you drop its conditions).
 >
-> Two things are worth saying plainly:
+> Three things are worth saying plainly:
 >
 > - **Applying this does not reach past distributions.** Copies already released under the
 >   old licence stay under it. Recipients keep what they were given.
 > - **Applying this is irrevocable** (Section 2.2), and Section 2.5 says the Dedicator will
 >   not argue that, for want of consideration or formality, it is revocable or ineffective. If you are not certain, do not apply it yet.
+> - **Applying this may also give up claims for earlier uses.** Section 3.2 surrenders, for the full term,
+>   *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*, and nothing in it
+>   limits that to uses after you apply it (errata E96). Whether a claim that has already arisen can be given up this
+>   way is for the law to decide, and no lawyer has checked it. If someone used the project without permission
+>   before you migrate, take advice first (`ADOPTING.md`, "What you cannot get back").
 
 **§2.6 が助けになる場面**: 今後の貢献については、貢献者が別段の意思表示をしない限り
 本 Dedication の下で提出されたものとして扱われ、**そのために CLA のような別文書は要らない**。*（2026-11-24 訂正: 旧文は「別文書を要求できない」と書いていた。それは 1.0 と 1.1 の答えである —— その §2.6 は *"none may be required of them as a condition of the Contribution being accepted"* と書く (in ACD-1.0 and ACD-1.1)。1.2 からこの句は無く「要らない」と言うだけで、1.4 の §2.6 は *"Whether the Dedicator asks a contributor for anything else is a matter of project governance and is not addressed here."* と明示する。寄与について CLA を求めることは統治の問題である。CLA の義務の目的語は Work ではなく貢献者自身の寄与で、Dedicator が受け入れる見返りでもある（§2.6 の末文は、Dedicator が何も受け入れる義務を負わないと述べる）。**ただし端が 2 つ §5.2(b) の約束に反する**: (a) CLA が貢献者の Work の使い方を縛る条項（フォークしない、改変物を Dedicator にだけ許諾する、競合に使わない など）を持つとき、(b) 署名を Work の写しやリポジトリの入手の条件にするとき（§5.2(b) の *"access condition, click-through, registration requirement"*）。portfolio-5e の読み）。**逆側**: §2.6 の *"not addressed here"* の *here* は、本文の用法（*"a permission granted here"* など）では「この Dedication」と読むのが自然で、そう読むと Dedication 全体が CLA を扱わないと言い、(a)(b) の端と緊張する。それでも (a)(b) は §5.2(b) が自分の語で扱う Work についての義務と入手の条件で、*anything else* は寄与について求めるものなので、端は §5.2(b) に残る（両方の読みが残るなら §15.1 が §5.2(b) の及ぶ読みを選ぶ・`ACD-1.4-UNIQUE-READING.md` の §2.6 の CLA の行）。当初の「我々は『§2.6』と読む」は用法に合わなかったので改めた）*
