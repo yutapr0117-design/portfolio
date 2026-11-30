@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/submission_gate.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-23
+last-updated: 2026-11-30
 canonical-ref: LICENSES/REVISION-PROTOCOL.md (§3.6 の 6b・6c) / LICENSES/FROZEN.md (POSTED-VERSION marker) / .github/scripts/prepare_version_freeze.py (gate_6b・gate_6c)
 ---
 
@@ -24,6 +24,12 @@ python3 .github/scripts/submission_gate.py ACD-1.4
 ## Constraints
 
 届いたことは公開アーカイブで確かめてから marker を書く (送信控えでなく・ゲート 10)。投稿の文はオーナーが書く (B14)。30 日は助言 (Chestek 氏 2026-01-23) であって規則ではない。
+
+拒否の道では、stub の file と在庫表への記載を、確定時の `gate_6b` と同じ関数で確かめる。
+拒否日と決定日は実在する日付で、拒否日以降・判定日以前の `proceed` が一意に必要。
+複数の `STAGE-6B-DECISION` を先頭の一件だけで判断しない。過去の判断を記録する場合も、有効な marker は一つにする。
+未来の日付・存在しない日付・未在庫の stub は、証拠が整ったこととして通さない。
+投稿 marker の不正な日付・形も、例外で落ちたり黙って無視したりせず停止理由として返す。
 
 ## Change impact
 

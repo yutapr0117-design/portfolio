@@ -35,14 +35,83 @@ REJECTED = re.compile(r"<!--\s*POSTING-REJECTED:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}
 def posted_problems(frozen_text: str) -> list[str]:
     """POSTED-VERSION marker の形の誤り (Check 453b が毎回見る・確定の日まで待たない)。"""
     bad = []
-    for ver, day, url in POSTED.findall(frozen_text):
+    records = re.findall(r"<!--\s*POSTED-VERSION:.*?-->", frozen_text, re.S)
+    if len(re.findall(r"<!--\s*POSTED-VERSION:", frozen_text)) != len(records):
+        bad.append("POSTED-VERSION: 閉じていないか入れ子になった marker がある")
+    for raw in records:
+        marker = POSTED.fullmatch(raw)
+        if not marker:
+            bad.append("POSTED-VERSION: marker の版・日付・URL の形が不正")
+            continue
+        ver, day, url = marker.groups()
+        try:
+            posted_day = datetime.date.fromisoformat(day)
+        except ValueError:
+            bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} が実在する日付でない")
+            continue
         if not (L / f"{ver}.txt").exists():
             bad.append(f"POSTED-VERSION {ver}: 凍結した本文 {ver}.txt が無い")
         u = URL.fullmatch(url)
         if not u:
             bad.append(f"POSTED-VERSION {ver}: URL が license-discuss の公開アーカイブの通の形でない ({url[:80]})")
-        elif u.group(1) != datetime.date.fromisoformat(day).strftime("%Y-%B"):
+        elif u.group(1) != posted_day.strftime("%Y-%B"):
             bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} と URL の月 {u.group(1)} が合わない")
+    return bad
+
+
+def rejection_decision_problems(day: str, frozen_text: str, today: datetime.date) -> list[str]:
+    """拒否と決定は実在する過去の日付で、決定は一意の proceed であること。
+
+    >>> now = datetime.date(2026, 11, 30)
+    >>> decision = '<!-- STAGE-6B-DECISION: 2026-01-02 proceed -->'
+    >>> rejection_decision_problems('2026-01-01', decision, now)
+    []
+    >>> bool(rejection_decision_problems('2026-01-01', decision.replace('2026-01-02', '2027-01-02'), now))
+    True
+    >>> bool(rejection_decision_problems('2026-99-99', decision, now))
+    True
+    >>> bool(rejection_decision_problems('2026-01-03', decision, now))
+    True
+    >>> bool(rejection_decision_problems('2026-01-01', decision + decision.replace('proceed', 'wait'), now))
+    True
+    >>> bool(rejection_decision_problems('2026-01-01', decision.replace('proceed', 'wait'), now))
+    True
+    >>> bool(rejection_decision_problems('2026-01-01', decision + '<!-- STAGE-6B-DECISION: 2026-02-01 wait', now))
+    True
+    """
+    try:
+        rejected = datetime.date.fromisoformat(day)
+    except ValueError:
+        return [f"拒否の日 {day} が実在する日付でない"]
+    if rejected > today:
+        return [f"拒否の日 {day} が判定日 {today} より後"]
+    records = re.findall(r"<!--\s*STAGE-6B-DECISION:.*?-->", frozen_text, re.S)
+    if len(re.findall(r"<!--\s*STAGE-6B-DECISION:", frozen_text)) != len(records):
+        return ["STAGE-6B-DECISION に閉じていないか入れ子になった marker がある"]
+    if len(records) != 1:
+        return [f"STAGE-6B-DECISION の有効な決定を一意に読めない ({len(records)} 件)"]
+    match = re.fullmatch(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b.*?-->", records[0], re.S)
+    if not match:
+        return ["STAGE-6B-DECISION の日付・判断の形が不正"]
+    try:
+        decided = datetime.date.fromisoformat(match[1])
+    except ValueError:
+        return [f"STAGE-6B-DECISION の日 {match[1]} が実在する日付でない"]
+    if not rejected <= decided <= today or match[2] != "proceed":
+        return [f"STAGE-6B-DECISION が {match[1]} {match[2]} —— 拒否日 {day} 以降、判定日 {today} 以前の proceed が必要"]
+    return []
+
+
+def rejection_problems(day: str, stub: str | None, frozen_text: str, today: datetime.date, root: Path) -> list[str]:
+    """確定時と提出時が同じ拒否の証拠・在庫・決定を確かめる。"""
+    bad = rejection_decision_problems(day, frozen_text, today)
+    if not stub or not (root / stub).is_file():
+        bad.append("拒否の stub の path が無いか、file が無い")
+    else:
+        from _lib_rounds_inventory import all_text
+        name = re.escape(Path(stub).name)
+        if not re.search(rf"(?<![\w.-]){name}(?![\w.-])", all_text(root / "LICENSES" / "rounds")):
+            bad.append(f"拒否の stub {Path(stub).name} が rounds/ の在庫表 (INVENTORY-*.md) に無い")
     return bad
 
 
@@ -99,6 +168,8 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
     if out:
         return out
     out += posted_problems(frozen)
+    if out:
+        return out
     posts = [(d, u) for v, d, u in POSTED.findall(frozen) if v == version]
     rejs = [(d, s) for v, d, s in REJECTED.findall(frozen) if v == version]
     if posts:
@@ -108,11 +179,7 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
             out.append(f"段 6b: {version} が license-discuss に届いた {day} から 30 日の窓が、あと {left} 日残っている")
     elif rejs:
         day, stub = max(rejs)
-        if not (ROOT / stub).exists():
-            out.append(f"段 6b (拒否の道): stub {stub} が無い")
-        dm = re.search(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b", frozen)
-        if not dm or dm.group(1) < day or dm.group(2) != "proceed":
-            out.append(f"段 6b (拒否の道): {day} の拒否より後の STAGE-6B-DECISION proceed が FROZEN.md に無い")
+        out += [f"段 6b (拒否の道): {x}" for x in rejection_problems(day, stub, frozen, today, ROOT)]
     else:
         out.append(f"段 6b: {version} を license-discuss に出した記録 (FROZEN.md の POSTED-VERSION marker) が無い —— 30 日の窓が"
                    "始まっていない。投稿はオーナーが自分の言葉で書く (B14)。届いたら公開アーカイブの URL と日付を marker に書く")
