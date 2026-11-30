@@ -63,9 +63,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 >
 > Section 16.6 draws the line: Sections 16.4 and 16.5 govern *this text as a
 > document*, and Section 10.5 states that nothing in Section 16 is a condition on
-> Your use of the Work. This is the same arrangement as the GPL, the Apache
-> Licence and MPL, all of which are distributable verbatim only. The reason is
-> identical: if "ACD-1.4" could name a modified text, the identifier would stop
+> Your use of the Work. ACD-1.4 §16.4 permits making a modified text and distributing it under a different name, subject to the identifier restriction. It also addresses translations and identified machine-readable re-encodings. The practical reason for the naming rule is straightforward: if "ACD-1.4" could name a modified text, the identifier would stop
 > carrying information, and Section 16.2 makes the identifier alone sufficient
 > notice. Section 16.4 lets a translation carry the name if it is identified as a
 > translation and states that the English text prevails, and Section 15.4 keeps English
