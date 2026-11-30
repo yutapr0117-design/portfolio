@@ -44,7 +44,7 @@ def run(ctx):
     # (a) face inventory (docstring) ⟺ 実装
     _self469 = (ROOT / ".github" / "scripts" / "checks_license_self_reporting.py")
     if not _self469.exists():
-        warnings.append("Check 469: self-reporting module が無い — face 照合を skip")
+        check(False, "", "Check 469: self-reporting module が無い — face 照合を skip", blocking=True)
     else:
         _src469 = _self469.read_text(encoding="utf-8")
         _doc469 = _src469.split('"""')[1] if _src469.count('"""') >= 2 else ""

@@ -341,7 +341,7 @@ def run(ctx):
             "crash する (#568/#572/#573 class)。`(Array.isArray(X) ? X : [])` へ書き換えよ",
         )
     else:
-        warnings.append("Check 364: js/store.js not found — ingestion normalizer safety skipped")
+        check(False, "", "Check 364: js/store.js not found — ingestion normalizer safety skipped", blocking=True)
 
     # ── 385. checks_*.py error-path ctx.warnings/ctx.errors unpack (BLOCKING) ─────
     # 分割 check module が bare `warnings.append` / `errors.append` を error/skip パスで使うのに
@@ -505,4 +505,4 @@ def run(ctx):
             blocking=True,
         )
     except (OSError, _sp456.CalledProcessError) as _e456:
-        warnings.append(f"Check 456: 走査に失敗 ({_e456}) — __main__ ガード位置の検査を skip")
+        check(False, "", f"Check 456: 走査に失敗 ({_e456}) — __main__ ガード位置の検査を skip", blocking=True)

@@ -344,7 +344,7 @@ def run(ctx):
     _tool457 = ROOT / ".github" / "scripts" / "check_deployed_freshness.py"
     _html457 = ROOT / "index.html"
     if not _tool457.exists() or not _html457.exists():
-        warnings.append("Check 457: freshness tool か index.html が無い — 照合を skip")
+        check(False, "", "Check 457: freshness tool か index.html が無い — 照合を skip", blocking=True)
     else:
         try:
             _spec457 = _ilu457.spec_from_file_location("_freshness457", _tool457)

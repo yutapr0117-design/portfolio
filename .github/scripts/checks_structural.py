@@ -137,10 +137,8 @@ def run(ctx):
                 blocking=True,
             )
     else:
-        warnings.append(
-            "Check 48: update-playwright-snapshots.yml not found — baseline-commit "
-            "permission-coupling check skipped"
-        )
+        check(False, "", "Check 48: update-playwright-snapshots.yml not found — baseline-commit "
+            "permission-coupling check skipped", blocking=True)
 
     # ── 49. index.html JSON-LD worksFor ↔ Organization linkage integrity (BLOCKING) ─
     # The entity-linkage strategy (connect the Person to the established employer so a
@@ -252,13 +250,9 @@ def run(ctx):
                         blocking=True,
                     )
         else:
-            warnings.append(
-                "Check 49: no JSON-LD block found in index.html — worksFor linkage check skipped"
-            )
+            check(False, "", "Check 49: no JSON-LD block found in index.html — worksFor linkage check skipped", blocking=True)
     else:
-        warnings.append(
-            "Check 49: index.html not found — worksFor linkage check skipped"
-        )
+        check(False, "", "Check 49: index.html not found — worksFor linkage check skipped", blocking=True)
 
     # ── 50. ESLint flat-config migration integrity (BLOCKING) ─────────────────────
     # The lint toolchain migrated off EOL ESLint 8.x / eslintrc onto flat config (9.x default, now v10).

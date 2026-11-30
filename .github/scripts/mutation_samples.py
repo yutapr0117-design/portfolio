@@ -471,6 +471,30 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 64: 対象の map を無い file へ向ける —— 対象が無いときの枝。議題 45 (2026-11-30) まで warning で skip して緑だった"
+            " (§7 の安全網の規律 (3))。fail-soft の RED (以降の Check は走る) を名指しで測る —— 型 1「file が無い」の代表",
+    "file": ROOT / ".github" / "scripts" / "checks_aio_config.py",
+    "find": '    _map64 = (check_map_paths(ROOT) or [ROOT / "docs" / "architecture" / "check-repository-consistency-map.md"])[0]',
+    "replace": '    _map64 = ROOT / "docs" / "architecture" / "absent-consistency-map.md"',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 455: 予算の対象の file を読む所で OSError を投げる —— 走査の例外の枝。議題 45 まで warning で skip して緑だった。"
+            "型 2「走査の例外」の代表",
+    "file": ROOT / ".github" / "scripts" / "checks_size_budget.py",
+    "find": "                _n455 = len(_p455.read_text(",
+    "replace": '                raise OSError("mutation"); _n455 = len(_p455.read_text(',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 362: mutation の登録の import を落とす (archive7 の頭で ImportError) —— import の失敗の枝。議題 45 まで 362・379・380・397・409 は"
+            " warning で skip して緑だった (手で測ると 5 本とも名指しの RED・traceback なし・以降の Check は走る)。型 3「import の失敗」の代表",
+    "file": ROOT / ".github" / "scripts" / "mutation_samples_archive7.py",
+    "find": "\nMUTATIONS_ARCHIVE7 = [",
+    "replace": '\nraise ImportError("mutation")\nMUTATIONS_ARCHIVE7 = [',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 477: 2026-08-26 に license-discuss へ送った控えの中の 1.0 の本文の 1 語を変える (ambiguous → unclear) —— 送った本文と凍結した正本が"
             "食い違う。2026-11-30 に名指す mutation の無い 28 件を当てて回ったとき、477 は試しで caught だった (登録だけが無かった)",
     "file": ROOT / "LICENSES" / "rounds" / "2026-08-26-license-discuss-sent.txt",

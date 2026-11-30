@@ -308,7 +308,7 @@ def run(ctx):
             f"(Check 52 silent-skip 防止)",
         )
     else:
-        warnings.append("Check 71: file-size-budget.md not found — BUDGET-DATA existence check skipped")
+        check(False, "", "Check 71: file-size-budget.md not found — BUDGET-DATA existence check skipped", blocking=True)
 
     # ── 424. file-size-budget.md §2 表の実測行数が実測と一致 (BLOCKING) ────────────
     # §2 は人間可読な要約で、機械可読な真値は §4 BUDGET-DATA (Check 52/71 がパース) である。
@@ -366,7 +366,7 @@ def run(ctx):
             + "。`npm run sync-sizes` で直せ (§4 BUDGET-DATA は予算値なので変更不要)",
         )
     else:
-        warnings.append("Check 424: file-size-budget.md not found — §2 line-count sync check skipped")
+        check(False, "", "Check 424: file-size-budget.md not found — §2 line-count sync check skipped", blocking=True)
 
     # ── 361. shipped JS leaf-module BUDGET-DATA registration coverage (BLOCKING) ──
     # 全 shipped JS leaf module (js/*.js ∪ js/quiz/*.js) が file-size-budget.md §4
@@ -405,7 +405,7 @@ def run(ctx):
             "(Check 52 silent-unbudgeted 防止 / bloat を「生じないように」する 1,000 行しきい値の機械強制)",
         )
     else:
-        warnings.append("Check 361: file-size-budget.md not found — JS budget coverage skipped")
+        check(False, "", "Check 361: file-size-budget.md not found — JS budget coverage skipped", blocking=True)
 
     # ── 363. shipped JS logic-leaf hard line ceiling (BLOCKING) ───────────────────
     # shipped JS *ロジック* leaf module (js/*.js・非再帰) の行数が JS-LEAF-CEILING marker
@@ -485,7 +485,7 @@ def run(ctx):
             blocking=True,
         )
     except Exception as _e365:
-        warnings.append(f"Check 365: git ls-files 実行失敗 — capstone skipped ({_e365})")
+        check(False, "", f"Check 365: git ls-files 実行失敗 — capstone skipped ({_e365})", blocking=True)
 
     # ── 408. e2e spec の予算登録 (BLOCKING) ────────────────────────────────────────
     # e2e/*.spec.js は Check 365 の 1,000 行 BLOCKING 上限だけが効いており、**超過するまで一切の
@@ -610,7 +610,7 @@ def run(ctx):
             blocking=True,
         )
     except (OSError, _sp454.CalledProcessError) as _e454:
-        warnings.append(f"Check 454: 予算登録の走査に失敗 ({_e454}) — 早期警告の存在検査を skip")
+        check(False, "", f"Check 454: 予算登録の走査に失敗 ({_e454}) — 早期警告の存在検査を skip", blocking=True)
 
     # ── 455. strong-advisory の予算は実際に tight であること (BLOCKING) ────────────────
     # §1 の分類表が strong-advisory に与えている定義は「現行行数に近い tight な上限」。
@@ -658,7 +658,7 @@ def run(ctx):
             blocking=True,
         )
     except OSError as _e455:
-        warnings.append(f"Check 455: budget doc を読めない ({_e455}) — tightness 検査を skip")
+        check(False, "", f"Check 455: budget doc を読めない ({_e455}) — tightness 検査を skip", blocking=True)
 
     # ── 495. 行数で見えない肥大をバイト数で止める (BLOCKING) ──────────────────────────
     # Check 365 は行数を見る。CLAUDE.md は 269 行で 443 KB に、runbook §9 は 1 つのセルが 222 KB に
