@@ -1,7 +1,7 @@
 ---
 file: LICENSES/OSI-APPROVAL-PLAN.md
 audience: オーナー（一次読者）/ 次のセッションの実装者 / 週次の定期実行
-last-updated: 2026-11-23
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (ボトルネックの唯一の一覧) / LICENSES/FROZEN.md (凍結・投稿先・発信状態の単一ソース) / LICENSES/REVISION-PROTOCOL.md (1 ラウンドの手順とゲート) / LICENSES/ACD-1.0.review-rules.md (OSI の公表規則の原典読み)
 ---
 
@@ -52,7 +52,7 @@ OSI に承認され得るかの自問自答と、より承認されやすくす�
 
 1. **OSI が公表した 2 つの懸念に、条文で答える。** OSI の FAQ（*Last modified on January 21, 2025*）は公有化を *"still not a license"* と述べ、CC0 の *"most serious"* な懸念は clause 4(a) の特許の除外だったと述べる。2012-03-07 の議事録も *"Recommend disapprove, due to clause 4a"* と記す。同じ時期の意向調査で −1 の 13 人は全員が特許を理由に含め、構造を理由にした人はいない（`review-precedents.md` §1.138）。OSI のサイトの記事（2017）は、放棄できる法域では放棄し、できない法域のために許諾を与える形を *"A solution would be"* と述べ、CC0 が止まった理由を特許の議論だと述べた（`board-decisions.md` §2f・決定ではない）。ACD はその 2 部を §3 と §4 に持ち（§4 は法域を問わない）、§8 で特許を許諾する。
 2. **条件を 1 つも課さないので、否決の最大の束が当たらない。** 否決の理由は「条件・利用制限・差別」と「起草の粗さ・解釈問題」の 2 束で（`ACD-OSI-BOTTLENECKS.md` 冒頭 6）、前者は §10.1（Work について You に、Dedicator の役で負うものを除き何も課さない）により構造上当たらない。OSI は条件を課さない型について外部の法律家の助言を取った（2015）。中身は非公開で、有利だったかも ACD に及ぶかも分からない。後者は我々が直せる側で、1.4 草案が閉じ続けている。
-3. **新規ライセンスの基準 8 条は、どれも本文の中に答えが在る**（`ACD-1.0.gap-measurements.md` §1.134・英語の表は `REVIEWERS.md`）。義務が無いので「提出時に遵守できる」は自明で、外部参照が無いので「完全なテキスト」も本文で確かめられる。足りるかを決めるのが OSI である基準も在る。
+3. **新規ライセンスの基準 8 条は、どれも本文の中に答えが在る**（`ACD-1.0.gap-measurements.md` §1.134・英語の表は `REVIEWERS.md`）。「提出時に遵守できる」への答えは、受領者として Work を使う条件が無いことと、Dedicator の役で負う約束を分けて述べる（§2.6・§5・§10.1）。「完全なテキスト」は別のライセンスの条項を取り込む overlay ではないことから説明する。§1.10 は EU 指令を参照するので、外部参照の件数が 0 だという主張ではない。足りるかを決めるのが OSI である基準も在る。
 4. **承認済みの全部が持たない効果を、本文で示せる。** 作品を超える特許許諾を、条件が無く、許諾した者がその許諾の下で終了できない形で与えるものは 141 本中 0 本で、ACD は §8.4 + §8.2 でそれを与える（B10・基準 7）。
 5. **決める側の言葉が、この提出を門前払いにしていない。** 委員会の理由書は、審査対象の基準を *"written such that they can be used for software"* と述べ（CERN-OHL・2021・`board-decisions.md` §2e）、委員長は AI 向けの文書について、OSI が 1 本か複数かを決めないと述べた（2024・§2g）。理由書は使われていないことを *"not a basis for rejection that the OSI has applied in the past (and the OSI has historically approved newly drafted licenses not yet in use)"* と述べた（MIT-0・2020・`board-decisions.md` §2d）。理事会は *"a license should be rejected only if it violates the OSD"* と述べ（2025-07-18）、委員長（当時）は法的レビューについて *"we do not require review by a lawyer, only recommend it. That is not a blocker."* と述べた（2024-12）。同じスレッドで逆を述べた Piana 氏は同じ日に撤回した（#127）。「重複」は承認の区分としても存在する（MIT-CMU は *Redundant with More Popular* として承認）。
 
@@ -118,9 +118,9 @@ OSI に承認され得るかの自問自答と、より承認されやすくす�
 | 3 | 曖昧さが実質的影響を持たない | §15.1 / §15.6（1.0 の番号では §15.3）が向けて書かれている | 出す版（作業場は `ACD-1.4-DRAFT.txt`）の解釈条項を、確定の時に再確認（2026-11-03 注: 旧文は「1.2 の」。1.2 は 10-17 に確定済み） |
 | 4 | 文法的・構文的に明晰 | **生きたリスク**（非母語話者・弁護士レビュー無し・長い） | B3 / B13 / B1 |
 | 5 | あらゆる適用の変化が OSD を満たす | 当たらない（選択肢も編集も無い） | 無し |
-| 6 | 提出時点で遵守可能 | 自明（義務ゼロ） | 無し |
+| 6 | 提出時点で遵守可能 | 受領者として Work を使う条件は無い（§10.1）。同時に Dedicator となる採用者・寄与者の約束（§2.6・§5 等）は残る。[OSI の基準 6](https://opensource.org/licenses/review-process) が求めるのは遵守の可能性で、義務の不在ではない | 該当する役割の約束を確認する（`ADOPTING.md`）。識別の約束や不行使の約束を「義務ゼロ」で省かない |
 | 7 | 既存が埋めない gap を埋める | **要件**。B10 | gap の 1 文を提出文と入口に置く（済）→ 出す版で gap の根拠条が縮んでいないか毎回確認（**2026-11-03 に 1.4 草案で確認** —— register B10 の再検証が、条ごとに作用として新しいものを特定した。旧文は「1.2 で」） |
-| 8 | 完全なテキスト | 通る（外部参照 0） | 無し |
+| 8 | 完全なテキスト | 本文は一式で、別のライセンスに重ねる条件や例外だけを出すものではない。§1.10 の EU 指令参照は Reservation の定義のためにある | 「外部参照 0」という測定を根拠にせず、提出本文が一式であることを確かめる（`REVIEWERS.md` の同じ基準の行） |
 
 ### 3.3 提出要件（`review-process` の "How to submit a request"・§1.76）
 

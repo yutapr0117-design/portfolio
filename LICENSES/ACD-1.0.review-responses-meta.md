@@ -141,11 +141,15 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > "ACD-2.0", and Section 11.1 only withholds trademark rights; it asserts none. That gap is recorded as
 > E14 in the errata and is one of the things registration would close.
 >
-> Second, Section 10.4 means there is nothing to enforce: the instrument contains
-> no condition and no termination provision, so there is no scenario in which a
-> user needs the steward to act, forbear, or be reachable.
+> Second, Section 10.1 places no condition on You in respect of the Work, and
+> Section 10.4 contains no termination or revival provision. A recipient
+> does not need the steward to approve a use or renew the permission. **That does
+> not mean there is nothing to enforce:** the Dedicator makes promises in
+> Sections 5 and 12, whose performance and enforcement remain subject to law.
+> Steward and Dedicator are different capacities even when I occupy both.
+> Freezing a document does not guarantee performance of those promises.
 >
-> The thing a dormant steward would actually cost is future versions — if a
+> A clear cost of a dormant steward is the loss of future versions — if a
 > jurisdiction changes and 1.0 needs a successor, someone has to write it. I
 > cannot promise to be there. What I can say is that nothing about 1.0 stops
 > anyone else from writing that successor, because Section 16.3 lets anyone apply
@@ -156,7 +160,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 **⚠ 2026-11-07 追記 —— 答えに足せる記録。** リストが恐れてきたのは人数ではなく支配である。Kuhn 氏 2018-11-22 *"OSI really does need to trust the license steward when an upgrade clause is in play"*、Rosen 氏 2012-10-03 の回想 *"Nobody trusted that I personally (or my heirs) would forever have the good of the community at heart"* と、その解き方である AFL / OSL の §16。ACD に upgrade 条項は無く、§16.4 は同じ構造である。逆側（Kuhn 氏 *"who the license steward is"*・Landley 氏 *"walling that option off"*）も含めて register B12 に在る。
 
-**なぜこう答えるか**: 個人 steward は率直に弱点である。だが**「維持を必要としない設計になっている」**ことは実際に条文上そうなっており（§16.4 が名前と識別子を 1 つの本文に結ぶこと・§10.4 の非条件性。2026-11-29 訂正: 「§16.4 の不変性」と書いていたが、上の ⚠ のとおり §16.4 は改変を禁じない）、これは言い訳ではなく設計の帰結である。**「将来版が必要になったときだけ困る」と限定して認める**のが正確。
+**なぜこう答えるか**: 個人 steward は率直に弱点である。条文と凍結 pin が支えるのは、**利用の許諾に steward の継続した承認や更新を要件にしていないこと**（§10.4）と、参照する本文を固定する運用である。§16.4 は改変そのものを禁じない（上の ⚠ のとおり）。**2026-11-30 訂正:** 旧回答の「何も enforce するものがない」「将来版が必要なときだけ困る」は広すぎた。§5・§12 の約束をする Dedicator と、文書を維持する steward の地位を分ける必要があり、本文の固定は約束の履行や法的有効性の証明ではない。
 
 ### Q13. CC0 と Apache-2.0 を両方適用すればよいのでは
 
@@ -297,10 +301,13 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> Not me. Section 10.4 leaves nothing I could enforce, Section 15.5 (Section 2.2 in ACD-1.4) stops
-> non-enforcement from being read as reserving anything, and Sections 2.8 and
-> 12.4 aim the same restrictions at my successors, who are the people most likely
-> to want the rights back.
+> The main intended beneficiary is the recipient. Section 10.4 removes any
+> condition or termination mechanism triggered by the recipient's conduct;
+> Section 15.5 (Section 2.2 in ACD-1.4) stops non-enforcement from being read as
+> reserving rights, and Sections 2.8 and 12.4 address successors.
+> That is not a claim that I have no protection or that nothing is enforceable:
+> Sections 13 and 14 protect the Dedicator through disclaimers and limitations
+> to the extent law permits, while the promises I make can constrain me.
 >
 > The intended beneficiary is a downstream user — increasingly an automated one —
 > who needs to determine, without legal advice and without contacting me, whether
@@ -308,7 +315,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > be reachable by reading, in one pass, and should not change depending on who I
 > become or who inherits from me.
 
-**なぜこう答えるか**: 「このライセンスは誰の利益のためか」は、公有化型に対して必ず向けられる懐疑である。**「自分は守られない」と条項番号で示せる**ことが最良の返答になる。
+**なぜこう答えるか**: 「このライセンスは誰の利益のためか」には、受領者へ条件を付けないことと、Dedicator がする約束を示す。**2026-11-30 訂正:** 旧回答の「自分は守られない」「nothing I could enforce」は、§13・§14 の Dedicator 側の保護や、許諾の射程外に残る権利を消していた。受領者を主な受益者とする設計は、Dedicator に一切の保護が無いという意味ではない。
 
 ### Q20. どうなったら撤回するのか（先に決めておく）
 
