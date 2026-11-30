@@ -113,8 +113,8 @@ on this," which was never true and is not claimed.
 University of Singapore) are in review. Both are drafted for machine learning model materials:
 OpenMDW's subject matter is "one or more machine learning models (including architecture and
 parameters); and all related artifacts (including associated data, documentation and software)";
-ModelGo's is the Model plus Complementary Materials, with pretraining datasets expressly outside
-scope.
+ModelGo’s is the Model plus Complementary Materials, excluding datasets used for
+pretraining, training, adapting or evaluation (the [9 December 2025 resubmission](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html)).
 
 **They answer a different question, and for their question they are better.** Theirs is *how do
 I license a model?* If that is the question, OpenMDW is the better instrument today — it names
@@ -135,10 +135,10 @@ where OpenMDW requires the agreement and notices to be retained and MG-BY requir
 a modification notice. ACD-1.4 has no patent retaliation (§8.2), where OpenMDW and MG-BY terminate on suit — the absence follows from the structure
 (§8.2: a retaliation provision would be a condition, and §10.1 admits none), but many reviewers regard defensive
 termination as a feature.
-And ModelGo **excludes** models derived by distillation or synthetic data generation from its
-Derivative Materials, where ACD-1.4 §8.4 grants toward "any model, parameter set, weight,
-embedding, output, or other data" resulting from Computational Use of the Work. That last axis is where the three are genuinely in
-tension rather than merely adjacent.
+ModelGo’s definition excludes models developed by transferring patterns from Output.
+That exclusion is not a use prohibition. ACD-1.4 §8.4’s express patent permissions for
+computational results must be compared to ModelGo’s grants by the rights and acts they
+cover; the definitions alone do not establish which instrument is more permissive.
 
 **The proliferation question this raises.** Not "is ACD-1.0 different from OpenMDW and ModelGo"
 — it is, in subject matter and in conditions. It is whether the adjacent question is worth a
