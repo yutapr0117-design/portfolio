@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -54,3 +54,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 ### For third parties / auditors
 
 本書は**結論を書いていない**。各節に「確立していないこと」があり、末尾に 4 点の限界（法的レビュー未了 / 問いの所在であって結論ではない / 法は動く / 訂正を歓迎）が明示されている。監査上は、この姿勢が `READY-TO-SUBMIT.md`「残る弱点」1 および想定問答 §4-A1 と一貫していることを見ればよい。
+
+## 2026-11-30 の deed の方式の射程
+
+通常の公開ファイルだけでは方式の充足が確認できないことと、追加の作成・交付が法的に不可能であることを区別した。LP(MP)A 1989 の対象法域と、deed の意図の明示方法を条文に合わせ、他の作成方法や効力は未確認の問いとする。counsel と Fisher 段の参照も同じ範囲に揃える。
