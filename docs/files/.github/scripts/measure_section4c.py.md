@@ -24,6 +24,7 @@ canonical-ref: LICENSES/ACD-1.0.submission-reference.md (§4c の表) / LICENSES
 ```sh
 python3 .github/scripts/measure_section4c.py        # 現行草案（導出）
 python3 .github/scripts/measure_section4c.py 1.3    # 版を指定
+python3 -m doctest .github/scripts/measure_section4c.py   # 列・範囲・無関係な数値の対照
 ```
 
 1.0 で回すと §4c の記録値（定義語 10・最少 3 回 = Contribution と Machine-Generated Material・節 16・非 ASCII 0・
@@ -33,6 +34,7 @@ python3 .github/scripts/measure_section4c.py 1.3    # 版を指定
 
 - **Check ではない**。1.0 の値は Check 460 (n) / 441b / 441d が強制している。
 - 本文は区切り線（`-` × 80）より後。草案の状態ブロックは本文に数えない（語数は本文と file 全体の両方を出す）。
+- 内部参照は Oxford comma の `and` / `or`、節番号と条番号が混ざる列、範囲の中間も読む。未知の番号を先に除かず、実在する節・条と照合する。件数は範囲を展開した参照数で、節と条の異なる対象数も分けて出す。単なる数値や参照の後の別の文は拾わない。
 - authoritative language は「authoritative」の語で決める（English + translation で探すと §16 の翻訳の文を拾った）。
 
 ## Change impact
