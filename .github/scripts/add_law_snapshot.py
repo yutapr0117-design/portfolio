@@ -460,7 +460,11 @@ def main(argv: list[str]) -> int:
     # 在庫表は年の帯ごとの分冊 (2026-11-23)。差し込みの規則は _lib_rounds_inventory が 1 つだけ持つ
     from _lib_rounds_inventory import insert_row
     row = f"| {today} | {o.who} | {o.row} | `{out.name}` |"
-    inv, at_line = insert_row(ROUNDS, today, row, write=False)
+    try:
+        inv, at_line = insert_row(ROUNDS, today, row, write=False)
+    except ValueError as exc:
+        print(f"STOP: 在庫の行を追加できない: {exc}")
+        return 1
     print(f"{rel}: {len(heads)} 条・逐語の片 {verb_lines} 行・注記 {note_lines} 行・{lines} 行・本文の sha256 {digest[:16]}…・当てる条 {clauses}")
     print(f"在庫表 ({inv.name}): {row[:100]}… を {at_line} 行目の後へ")
     if o.dry_run:

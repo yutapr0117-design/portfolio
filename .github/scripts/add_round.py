@@ -374,7 +374,11 @@ def main(argv: list[str]) -> int:
     # 在庫表は年の帯ごとの分冊 (2026-11-23・README が 800 行を越えた)。差し込みの規則は _lib_rounds_inventory が 1 つだけ持つ
     from _lib_rounds_inventory import insert_row
     row = f"| {mm} | `{o.list}` | {o.row} | `{out.name}` |"
-    inv, at_line = insert_row(ROUNDS, mm, row, date_re=r"\d{4}-\d{2}", write=False)
+    try:
+        inv, at_line = insert_row(ROUNDS, mm, row, date_re=r"\d{4}-\d{2}", write=False)
+    except ValueError as exc:
+        print(f"STOP: 在庫の行を追加できない: {exc}")
+        return 1
     print(f"{rel}: {len(picked)} 通 / 件名に一致 {len(thread)} 通・{lines} 行・差出人 {', '.join(senders)}")
     print(f"在庫表 ({inv.name}): {row[:100]}… を {at_line} 行目の後へ")
     if o.dry_run:
