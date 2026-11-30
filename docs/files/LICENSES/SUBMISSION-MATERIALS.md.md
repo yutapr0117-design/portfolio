@@ -19,6 +19,10 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 
 提出対象は `ACD-1.0.submission.md` の SUBMISSION-TARGET を参照し、条番号と値をその版に当てる（現在は確定した 1.4）。変わる数を測り直すコマンドは §0 にある。§B.0 の語数は材料の量で、送るメールの目安にはしない。
 
+承認の価値の欄は、OSI の共通の判断と一覧掲載を、個別素材の権利調査や本文の確認の代わりにしない。
+ACD の受領者に条件が無いことと、Dedicator を保護する免責・責任制限があることを両立させ、
+承認を求める理由はオーナーが自分の言葉で述べる。
+
 ## Constraints
 
 - 貼れる英文を置かない（識別子と URL を除く）。
