@@ -72,6 +72,7 @@ Check 489c は `measure_patent_reach.py` の両モードを16対照で回す。�
 - Check 489 は `prepare_gate_reading.py --self-test-publication` を実行し、合成3文字列だけで読み資料の完成前の非公開と、書込み・配置の失敗後に部分資料を残さないことを確認する。実際のゲート本文も一回限りの読みも使わない。
 
 - Check 489 は `_lib_quotation_faces.py --self-test` の30対照も実行する。別見出しの URL / 未読が前の判例の出典として誤って通らず、直後の本文の出典を保持することを一時文書で確かめる。
+- Check 489 は gap census 生成器の `--help` をキャッシュ・外部取得なしで照らす。ヘルプが生成に進み審査資料を上書きする退行を検出する。
 
 ## Constraints
 
