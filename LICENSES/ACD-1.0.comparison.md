@@ -59,9 +59,11 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > | **MIT-0** | none | no | no | no | no | no | no |
 > | **0BSD** | none | no | no | no | no | no | no |
 > | **Unlicense** | none | no (silent) | no | no | dedication form only | no | the dedication only (*"to the detriment of our heirs and successors"*) |
-> | **CC0** (not approved) | none | **expressly excluded** | no | no | dedication form only | waived where possible | the waiver only (*"to the detriment of Affirmer's heirs and successors"*) |
+> | **CC0** (not approved) | none | **expressly excluded** | no | no | dedication form only | waiver (§2); fallback licence and residual non-assertion (§3), each on its stated terms; moral rights are included in §1(ii) | the waiver only (*"to the detriment of Affirmer's heirs and successors"*) |
 > | **Apache-2.0** | redistribution duties (section 4); specified patent litigation ends the patent licences for that Work (section 3); accepting additional warranty or liability obligations while redistributing requires acting for oneself and indemnifying Contributors (section 9) ([text](https://www.apache.org/licenses/LICENSE-2.0)) | yes, limited to claims necessarily infringed | no | no | no | no | no |
 > | **ACD-1.0** | none | yes, reaching computational use, models and outputs (§8.4) | yes, affirmatively (§6) | expressly declines to make one (§6.2) | §9 makes permissions independent of subsistence | §12.1 waiver, §12.2 covenant where waiver is impossible | §2.8, §12.4 |
+>
+> **CC0 moral-rights comparison, corrected 2026-11-30.** [CC0 1.0 §§1–3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) include moral rights among Copyright and Related Rights. The text attempts a waiver, grants a fallback licence to the extent that waiver is judged invalid or ineffective, and affirms non-exercise of residual rights and associated claims contrary to its stated purpose if part of the licence is also judged invalid or ineffective. Describing only the waiver omitted those mechanisms. This does not establish that non-waivable moral rights can be licensed, or that the affirmation is effective, in any particular jurisdiction.
 >
 > **What ACD-1.0 adds, stated as narrowly as it can be.** Four differences relevant to this use case: a patent
 > grant that follows the work into training and inference; an affirmative statement about

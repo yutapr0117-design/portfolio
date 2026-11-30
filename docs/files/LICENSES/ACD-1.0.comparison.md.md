@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-08-27
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との 6 列比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -38,6 +38,14 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / doc
 - §1.35 の要約も同節の 4 + 3 の区別を保つ。受領者の許諾に条件を課さないこと、Dedicator の約束、ライセンス本文の頒布規則を混同しない。個人の steward と自己採用の存在を、制度的支援や外部採用の不在から消さない。
 - **他ライセンスの条文を引用しない。** 引用は誤りが混入しやすく、本書の主張は**構造の違い**にあって字句の差ではない（その旨を §7 に明記）。
 - **OSI 承認の一覧を写さない。** 時点依存で腐る。一次資料は OSI の公開ページ。
+
+
+### CC0 の人格権の機構（2026-11-30）
+
+CC0 の比較は放棄だけで止めない。第 1 条 (ii) が人格権を定義に含め、
+第 3 条が予備的許諾と残余権利の不行使の確約を置くことを、発動の限定ごと示す。
+機構が書かれていることと、放棄できない人格権について各法域で効くことは別にする。
+出典は CC0 1.0 の Creative Commons 公式正文。ACD の新規性を比較対象の欠落で作らない。
 
 ## Change impact
 

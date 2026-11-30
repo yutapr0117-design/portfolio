@@ -109,7 +109,7 @@ ACD-1.0 §9 は、**権利の存否を問わず結論が変わらない**構造�
 | | 無条件（条件ゼロ） | 明示的な特許許諾 | AI 学習の積極的許諾 | TDM 留保の放棄 | 機械生成著作物条項 | 人格権の法域別フォールバック |
 |---|---|---|---|---|---|---|
 | **ACD-1.0** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| CC0-1.0 | ✅ | ❌ **明示的に不許諾** | ❌ | ❌ | ❌ | 一部（放棄のみ） |
+| CC0-1.0 | ✅ | ❌ **明示的に不許諾** | ❌ | ❌ | ❌ | §1(ii) に人格権を含む。§2 の放棄、§3 の予備的許諾と残余権利の不行使の確約（発動と効力には各限定がある） |
 | Unlicense | ✅ | ❌ 言及なし | ❌ | ❌ | ❌ | ❌ |
 | MIT-0 | ✅ | ❌ 言及なし | ❌ | ❌ | ❌ | ❌ |
 | 0BSD | ✅ | ❌ 言及なし | ❌ | ❌ | ❌ | ❌ |
@@ -119,6 +119,8 @@ ACD-1.0 §9 は、**権利の存否を問わず結論が変わらない**構造�
 | PDDL-1.0 | ✅（データ向け） | ❌ | ❌ | ❌ | ❌ | 一部 |
 | CC-BY-4.0 | ❌ 表示が条件 | ❌ | 黙示的に可 | ❌ | ❌ | 一部 |
 | CC Signals | — **ライセンスではない** | — | ❌ 逆向き（条件要求） | ❌ | ❌ | — |
+
+**CC0 の人格権の行の訂正（2026-11-30）**: 旧表の「放棄のみ」は、[CC0 1.0 正文](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) 第 3 条の機構を落としていた。第 1 条 (ii) が人格権を Copyright and Related Rights に含め、第 2 条は法の許す最大限で放棄する。第 3 条は、放棄が無効または効力を持たないと判断される限度で許諾を与え、その許諾も一部無効または無効力と判断される場合には、明示された目的に反する残余権利の行使や関連請求をしないと確約する。これは本文に置かれた機構の比較で、放棄できない人格権への許諾や確約が各法域で有効という結論ではない。ACD の人格権への対応を、CC0 に放棄しか無いという前提で差別化しない。
 
 **結論**: 「無条件」列を満たす既存ライセンスはいくつもあるが、**それらはいずれも特許・AI 学習・
 機械生成著作物の 3 列すべてで沈黙している**。ACD-1.0 は 6 列すべてを満たす唯一の候補であり、
@@ -410,6 +412,7 @@ OSI は提出者に OSD 適合の積極的な宣言、とくに OSD 3・5・6・
 - SPDX matching guidelines（識別の目的、非実質的な差・replaceable / omittable text） — https://github.com/spdx/spdx-spec/blob/develop/docs/annexes/license-matching-guidelines-and-templates.md
 - SPDX XML fields（`optional` / `alt` / `titleText` の照合上の扱い） — https://github.com/spdx/license-list-XML/blob/main/DOCS/xml-fields.md
 - SPDX GPL-3.0-only XML（本文の改変禁止を記したまま、末尾の適用案内等を `optional` とする実例。ACD の異文の扱いを決める先例ではない） — https://github.com/spdx/license-list-XML/blob/main/src/GPL-3.0-only.xml
+- CC0 1.0 正文（人格権を含む定義、放棄、予備的許諾と残余権利の不行使） — https://creativecommons.org/publicdomain/zero/1.0/legalcode.en
 - CC0 の OSI 取り下げ（特許条項が争点） — http://lists.opensource.org/pipermail/license-review_lists.opensource.org/2012-February/001600.html
 - Creative Commons「Introducing CC Signals」 — https://creativecommons.org/2025/06/25/introducing-cc-signals-a-new-social-contract-for-the-age-of-ai/
 - EU DSM 指令 (EU) 2019/790 — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019L0790
