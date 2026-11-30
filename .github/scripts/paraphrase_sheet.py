@@ -199,6 +199,16 @@ def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
+    if "--self-test" in argv:
+        # 範囲・列・小項の展開 (reference_numbers の doctest) を回す (2026-12-01・#5001 の案を d7 が取り込んだ)。Check 489 が CI で毎回回し、
+        #   「両端だけに縮める」退行 (2026-11-30 まで 88 件・36 冊・中間の条 228 を落としていた・#4993 / #5005) を止める
+        import doctest
+        res = doctest.testmod(sys.modules[__name__], verbose=False)
+        if res.failed or not res.attempted:
+            print(f"self-test failed: {res.failed} / {res.attempted}")
+            return 1
+        print(f"self-test: {res.attempted} passed")
+        return 0
     version = argv[argv.index("--version") + 1] if "--version" in argv else submission_target_version(L)
     to_v = None
     if "--map" in argv:

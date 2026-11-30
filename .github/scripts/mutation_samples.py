@@ -425,6 +425,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 489: paraphrase_sheet の範囲の展開を両端だけに戻す —— 「Sections 4.1 to 4.6」が 4.1 と 4.6 だけになり、言い換えの表から中間の条が"
+            "黙って落ちる (2026-11-30 まで 88 件・36 冊・中間の条 228・#4993 / #5005)。--self-test (doctest) が Check 489 の道具の一覧で毎回回る (#5001 の案)",
+    "file": ROOT / ".github" / "scripts" / "paraphrase_sheet.py",
+    "find": 'lower <= tuple(map(int, k.split("."))) <= upper',
+    "replace": 'tuple(map(int, k.split("."))) in (lower, upper)',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 470: comparison の段落の「Section 4.3 excludes」を「Section 4.9 excludes」にする —— §4.3 の語 (\"the identity, character, or purpose of the user\")"
             " を引く段落が、綴りの Section でしか条を挙げていない形。2026-12-01 まで 470 は § の形しか候補に数えず、この段落は候補 0 で黙って通っていた (7f の観測)",
     "file": ROOT / "LICENSES" / "ACD-1.0.comparison.md",
