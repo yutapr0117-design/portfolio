@@ -36,23 +36,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 > **English:**
 >
-> It is, and it is the one place in the text that directs a reader to do something incorrect.
-> The recommended notice in Section 16.1 includes `SPDX-License-Identifier: ACD-1.0`, but SPDX
-> has not registered that identifier. The conforming form for an unregistered licence is a
-> `LicenseRef-` string, so a notice written exactly as the clause directs is not SPDX-conforming
-> and scanners will not match it.
->
-> I am not fixing it. The text is frozen for the duration of this discussion and CI pins its
-> SHA-256, because editing wording underneath a live review would mean you were reading one text
-> and commenting on another. It is recorded as the highest-severity item in
-> `LICENSES/ACD-1.0.errata.md` (E1) and is the first change a 1.1 would make.
->
-> Two things bound the practical effect. The identifier a licence assigns itself is
-> conventionally the string SPDX later registers, so the notice is not wrong about *what the
-> identifier will be* — only about whether it is usable today. And the machine-readable
-> descriptor does not repeat the error: `ACD-1.0.machine.json` records `osiApproved: false` and
-> `spdxListed: false`, and its `notice` field omits the identifier line entirely. The
-> human-facing notice should have borrowed that honesty; that asymmetry is the actual defect.
+> For ACD-1.0, yes. Its notice used the bare identifier; the frozen text and erratum E1 preserve that historical defect. For the submission candidate, ACD-1.4 §16.1 specifies `LicenseRef-ACD-1.4` while the licence is absent from the SPDX License List. Section 16.2 separately describes sufficient notice under ACD. That provision establishes neither a future SPDX identifier nor how any particular scanner will classify a file.
 
 **なぜこう答えるか**: **自分の文書が読み手に誤った行動を指示している**のは、精度の問題では
 なく実害である。隠して指摘されるより、severity を自分で「最も高い」と述べたうえで、
