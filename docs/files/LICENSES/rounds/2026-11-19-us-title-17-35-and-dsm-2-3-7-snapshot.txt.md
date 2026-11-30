@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+研究機関等による DSM指令3条の利用を想定し、2条の定義と7条1項の契約条項の扱いを合わせて確かめる。4条の権利留保の有無を確認する作業とは別に、法定例外による利用を評価できる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-us-title-17-35-and-dsm-2-3-7-snapshot.txt#L88-L104)。草案で対照する箇所は [1.5草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L141-L148) ／ [1.5草案 §3.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L211-L217)。 [発行元の資料](https://eur-lex.europa.eu/eli/dir/2019/790/oj)。
+
 WebFetch で取得した。§203 の 3 つの文字列と、DSM 2 条 2 号・7 条 1 項は同じ頁の 2 度目の取得で「その文字列が在るか」を問うて在ると確かめた。それ以外は 1 度の取得。EUR-Lex は道具に空の頁を返すので、EU の文は legislation.gov.uk の写しである。
 
 ## Constraints
