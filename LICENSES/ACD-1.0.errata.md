@@ -1,6 +1,6 @@
 ---
 file: LICENSES/ACD-1.0.errata.md
-audience: OSI license-discuss / license-review participants, licence reviewers, a future drafter (the current draft is 1.4)
+audience: OSI license-discuss / license-review participants, licence reviewers, a future drafter (LICENSES/README.md identifies the current draft)
 last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (frozen text) / LICENSES/FROZEN.md (freeze + digests) / LICENSES/ACD-1.0.against.md (the full adverse case)
 ---
@@ -18,11 +18,12 @@ frozen" reads as a discipline rather than as a way of not answering.
 
 ## Why nothing is fixed
 
-The text is frozen for the duration of the `license-discuss` thread, and CI pins the SHA-256 of
-`ACD-1.0.txt`, `ACD-1.0.spdx.xml` and `ACD-1.0.machine.json` (Check 453) so that an accidental
-edit fails the build. Editing wording underneath a live discussion would mean reviewers were
-reading one text and commenting on another — their review would be of something that no longer
-exists. A defect found now is therefore **reported and left in place**.
+ACD-1.0 stays byte-identical under the revision protocol, including after the `license-discuss`
+thread closes. CI pins the SHA-256 of `ACD-1.0.txt`, `ACD-1.0.spdx.xml` and
+`ACD-1.0.machine.json` (Check 453) so that an accidental edit fails the build. Editing wording
+underneath a live discussion would mean reviewers were reading one text and commenting on another
+— their review would be of something that no longer exists. A defect found now is therefore
+**reported and left in the affected frozen text**, with any repair made in a successor.
 
 Verify the freeze rather than taking it on trust:
 
@@ -131,11 +132,18 @@ here rather than argued with.
 
 ## When the freeze lifts
 
-On the day the freeze is lifted — that is, when the discussion closes and the owner says so — the
-correct order is: apply E1 first (it is the only one that misdirects a reader), re-measure every
-property recorded in `ACD-1.0.submission-reference.md` §4c, regenerate the digests in `FROZEN.md`, and
-record in `ACD-1.0.discussion-log.md` which changes were driven by which feedback. A property
-verified once is not a property that stays true.
+When the owner reports the discussion's outcome, follow `REVISION-PROTOCOL.md` to prepare a
+successor alongside the frozen texts. Lifting the discussion freeze does not authorise editing
+ACD-1.0 or replacing its recorded digests: the protocol's English summary keeps it byte-identical
+for ever. Use each erratum's status to identify what remains for the current draft named in
+`README.md`, rather than applying an already completed repair to a fixed version. First verify
+and record new findings outside the files pinned for that version's gate. A draft may itself be
+fixed for a gate reading, as the current 1.5 draft is under `ACD-1.5-GATE.md`; any eventual text
+change must follow that version's gate and `REVISION-PROTOCOL.md`, not this paragraph alone. Re-measure the
+properties in `ACD-1.0.submission-reference.md` §4c against the actual candidate, and record which
+feedback drove which changes in `ACD-1.0.discussion-log.md`. If a new version is finalised after the
+existing gates, record that version's own files and digests while preserving every earlier pin.
+A property verified once is not a property that stays true.
 
 ---
 

@@ -23,7 +23,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 
 ## How
 
-条番号は凍結済みの ACD-1.2（1.3 草案も同じ番号）で示す。リストへ投稿された 1.0 は §1 と §15 以降の
+条番号は本体の「Which text」が示す **ACD-1.4（2026-11-23 確定）** による。1.2・1.3 は同じ番号を使うが、
+引用と問いの前提は 1.4 の本文に当てる。リストへ投稿された 1.0 は §1 と §15 以降の
 番号が違うので、その旨と対応表の所在を冒頭に書いた。各問の根拠はドシエの既存の分析
 （`jurisdictions.md`・`against.md`・errata）を指し、新しい法的主張はしていない。
 
@@ -35,7 +36,10 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 
 ## Change impact
 
-条文が変われば問いの引用も変わる。1.3 を確定したら条番号と引用を当て直す。
+1.4 は確定済みで、回答によって凍結本文を書き換えない。新たな問題は固定対象外の資料で検証・記録し、
+本文の変更はその版の門と `REVISION-PROTOCOL.md` が許す手順に従う。`README.md` が示す現行の
+1.5 草案も `ACD-1.5-GATE.md` で固定中であり、草案という名前は変更の許可ではない。質問の対象版を変えるときは、
+「Which text」、条番号と引用、問いの前提をその版の本文に当て直す。
 回答が届いたら、その問いの節に回答の所在を足し、該当する errata / register を更新する。
 
 ## Audience-specific notes
