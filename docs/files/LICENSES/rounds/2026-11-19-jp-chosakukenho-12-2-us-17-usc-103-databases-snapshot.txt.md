@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+日本著作権法12条の2と米国17 USC §103の抜粋を用い、情報の選択・構成に係る権利と既存の収録素材の権利を別々に追う。データベースを作った一人の献呈で何を再利用できるかを示す際の区別になる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-jp-chosakukenho-12-2-us-17-usc-103-databases-snapshot.txt#L14-L26)。草案で対照する箇所は [1.5草案 §1.6](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L83-L90) ／ [1.5草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L141-L148)。 [発行元の資料](https://laws.e-gov.go.jp/law/345AC0000000048)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
