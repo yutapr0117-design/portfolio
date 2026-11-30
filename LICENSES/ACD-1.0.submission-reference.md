@@ -235,26 +235,39 @@ waiver, not a covenant, and which could be attached to any licence or to none. B
 legal operations ties two things that need not travel together, and a reader has to decide which
 of them a given sentence belongs to.
 
-**Every section listed above is a legal operation on the same Work.** §3 surrenders, §4 grants,
-§5 covenants, §6 permits, §7 and §8 and §12 do the same over a different right, and §9 states
-what is not represented. There is one subject matter throughout — the Work identified in §1.3 (§1.2 in 1.0) —
-and one section per kind of right in it. **The nearest thing here to a declaration is §9.2, and
-it is a refusal to represent rather than an information system**: it tells a recipient that the
-Dedicator makes no representation that any right subsists in any part of the Work and asserts no right in Machine-Generated Material, which is a statement
-about the grant's own reach.
+**The grants, waivers and covenants address the same Work, but not every section has that
+subject matter.** §3 surrenders, §4 grants, §5 covenants, §6 permits, §7 and §8 and §12 address
+database, patent and moral rights, and §9 states what is not represented. These provisions act
+on rights in, or uses of, the Work identified in §1.3 (§1.2 in 1.0); they are not one section per
+kind of right, since Sections 3 to 5 provide different operations over the same Covered Rights.
+**Section 9.2 refuses to represent that rights subsist and to assert rights in Machine-Generated
+Material.** That is a statement about the Dedicator's position, not a provenance-information
+system.
 
-**What would make this answer wrong.** If any section could be lifted out and applied to a
-different work, or to no work, without changing what the others do, then it is a separate purpose
-and belongs in a separate document. I do not think any of them can be, but that is the test, and
-it is the reviewer's to apply rather than mine to assert.
+**Section 16 is a distinct case, and the text says so.** Its notice and adoption provisions tell
+someone how to apply the Dedication. Sections 16.4 and 16.5 govern the licence text as a document,
+not the Work (Sections 10.5 and 16.6). A person can copy or modify that document without applying
+it to a Work. Their presence therefore cannot be defended by saying that every section has the
+same subject matter or that none can operate separately. The reason offered for keeping them
+here is that the text itself supplies its adoption and naming rules; that is a drafting choice
+for reviewers to assess, not a proof that a separate document is impossible.
+
+**What would make this answer wrong.** The intended connection among grants over the Work does
+not establish that every provision must be in this file. A reviewer may conclude that a layer
+adds no useful legal operation or that document-management rules would be clearer elsewhere.
+The independent footing of the grants and covenants (§2.4) also means that one is not justified
+merely by saying another depends on it. We need to defend each function and the cost of keeping
+it here.
 
 **⚠ Two objections in this family pull in opposite directions, and I cannot satisfy both.** Rob
 Landley has argued on this list that one instrument should carry one kind of right, which would
 mean splitting §§3–8 apart. Chestek's objection is that unrelated purposes should not be bundled.
 Elsewhere Piana and Chestek have both warned against leaving rights out, which is an argument for
 keeping them together. **A submission cannot satisfy all three by rearranging the same material.
-It can only say which principle it follows and why.** ACD-1.0 follows: one Work, one document,
-one section per kind of right in that Work, and no non-legal purposes.
+It can only say which principle it follows and why.** The principle offered here is to put the
+operations over the Work together and to include the rules for applying and identifying that
+text. The distinct subject matter of the document rules, and the possibility of separating
+parts, remain costs of that choice.
 
 ### 1b. Whether an instrument of this kind is reviewable at all
 
