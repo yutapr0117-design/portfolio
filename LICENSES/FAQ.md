@@ -633,6 +633,8 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 **これは法律の助言ではない。** 法的レビューは受けていない。
 
+**Application (ACD-1.4).** A company practices a patent claim in the dedicated tool and in an unrelated device. Does coverage of the first use clear the second? Section 8.3 ties coverage to the acts described by §§8.1 and 8.4. Identify the product, feature and act for each use. A claim number shared by the two examples cannot substitute for that analysis. [§8.3](ACD-1.4.txt#L407-L409)
+
 ### A33. ACD のファイルのタグを残したまま手を入れた。自分の改変分まで ACD になるのか
 
 > **English:** Keeping a tag that was already there is not applying the Dedication, on our reading.
