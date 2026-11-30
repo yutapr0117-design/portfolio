@@ -143,7 +143,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 
 import json
 import re
-from _lib_dossier import against_text, counsel_question_count_misses, errata_text, is_against  # register (against) の file の一覧は 1 か所
+from _lib_dossier import against_text, counsel_question_count_misses, errata_text, is_against, triage_identity_misses  # register (against) の file の一覧は 1 か所
 from _lib_draft_counts import draft_length_claims  # face (x) の本体
 import sys
 from types import SimpleNamespace  # noqa: F401  (ctx の型を読者に示すためだけの import)
@@ -256,6 +256,8 @@ def run(ctx):
         _tr460u = _L460 / "ACD-1.4-ADVERSARIAL-TRIAGE.md"
         if _tr460u.exists():
             _tt460u = _tr460u.read_text(encoding="utf-8")
+            for _msg460u in triage_identity_misses(_tt460u):
+                _bad460.append(f"(u) {_msg460u}")
             _legend460u = {_w for _w in re.findall(r"^\| \*\*([^*|]+)\*\* \| [^|]+ \|$", _tt460u, re.M) if _w != "未"}
             _rows460u = [_l for _l in _tt460u.split("\n") if re.match(r"^\| [A-J]-\d{2} \|", _l)]
             _cnt460u, _nolabel460u, _odd460u = {}, [], []
