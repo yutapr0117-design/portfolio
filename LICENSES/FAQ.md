@@ -376,10 +376,10 @@ Dedicator は権利を持つ限りの者なので、日本・米国の職務著�
 
 ### A22. コード以外（画像・音声・埋め込みメタデータ）も対象か。第三者の資産はどうなるか
 
-**このリポジトリが同梱している資産は、すべて ACD-1.4 の対象である。** §1.3 の "Work" は
-source / object / documentation に加えて **data / metadata / audiovisual** を明示的に含む定義
-なので、コードと非コードで扱いが分かれることはない。実測（2026-08-27）で追跡対象の資産は
-4 件だけである。
+**媒体だけで ACD-1.4 の対象外になるわけではない。** §1.3 の "Work" は
+source / object / documentation に加えて **data / metadata / audiovisual** を明示的に含む。
+ただし、対象は適用通知が指す素材で、許諾が届くのは Dedicator が持つ権利までである（§2.7）。
+次の画像・音声は root の `LICENSE` が対象に含める。**この表は第三者の資料を含む全ファイルの権利確認ではない。**
 
 | 資産 | 扱い |
 |---|---|
@@ -395,16 +395,15 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 その主張自体を壊す。剥がす・書き換える・別の作品へ移すことも自由で、条件は課さない
 （§10 / §11 が「条件ではない」と繰り返すとおり）。ただし、Dedicator が書いた・推奨したと偽る表示は §11.3 のとおり献呈の届く外に残る（2026-11-29 に 1.4 の本文に当てて直した）。
 
-**一方、同梱していない第三者の資産には及ばない。これは制限ではなく、及ぼしようがないという
-事実である。** 具体的には Web フォント（`fonts.googleapis.com` / `fonts.gstatic.com` から
-実行時に読み込む）で、**リポジトリには 1 バイトも入っていない**。したがって ACD が
-それらの権利を許諾することはあり得ず、利用者は提供元の条件に従う。逆に言えば、この
-リポジトリを丸ごと複製しても第三者資産の権利問題は発生しない —— 複製しているのは
-「そこへの参照」だけだからである。
+**第三者の権利には、同梱されているかどうかにかかわらず及ばない。** このリポジトリには
+`LICENSES/rounds/` に他の人の公開メッセージ等の写しがあり、root の `LICENSE` はこれを明示的に除外する。
+`REUSE.toml` も同じ範囲を `NOASSERTION` とし、このリポジトリからの許諾を主張していない。
+リポジトリを丸ごと複製する場合、この資料も含まれるので、ACD の通知だけで複製や再配布の可否は決まらない。
+また、Web フォント（`fonts.googleapis.com` / `fonts.gstatic.com` から実行時に読み込む）は
+同梱していない第三者資産であり、その利用は提供元の条件を確認する必要がある。
 
-**確かめ方**: `git ls-files` で追跡対象の資産を数え、`index.html` の外部参照ホストを見れば、
-同梱されているものと参照しているだけのものは 1 分で切り分けられる。ライセンスの主張を
-信じる必要はなく、**実測で確認できる**形にしてある。
+**確かめ方**: `git ls-files` と `index.html` の外部参照で同梱と参照を区別し、
+`LICENSE`・`REUSE.toml` と個々の資料の出典で適用範囲を確認する。ファイルの一覧や媒体の種類だけでは、権利の帰属は確定しない。
 
 **Application (ACD-1.4).** An editor dedicates the index and selection of a catalogue. Does that also dedicate each image supplied by an outside photographer? The compilation and the underlying images are separate objects of rights. Identify the material the notice covers, then identify each right the editor actually holds. A compilation-level notice supplies neither the photographer's ownership nor their consent. [§1.3](ACD-1.4.txt#L79-L82) [§2.7](ACD-1.4.txt#L184-L188)
 
@@ -439,11 +438,11 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 その部分についてまで「権利を留保しない」と宣言できるわけではない（§2.7 が他の権利者の
 権利に触れず、§6.2 が他の権利者の留保を覆さないと述べるとおり）。
 
-**現時点でこの区別が問題にならない理由**も述べておく。このリポジトリの実装コードは
-**すべて AI が生成し、人間はコードを 1 行も書いていない**（C5）。外部からの pull request は
-受け入れていないので、取り込まれた第三者の著作物は存在しない。将来受け入れるなら、
-その時点で「どの部分が誰の寄与か」を記録する必要が生じる —— **いま無いから書いていない
-のではなく、いま無いことを確かめたうえで書いていない**。
+**このリポジトリでも、実装コードと資料アーカイブは分けて考える。** 実装コードは
+**すべて AI が生成し、人間はコードを 1 行も書いていない**（C5）。しかし、AI による実装という
+制作過程は、リポジトリ内に第三者の著作物が無いことの証明ではない。
+`LICENSES/rounds/` には第三者の言葉を保存しており、その権利を ACD で許諾していない（A22）。
+引用・記録のための収録と、§1.9 の Contribution として献呈された素材の受入れを混同しない。
 
 **Application (ACD-1.4).** A project invites three contributors to a private repository that offers the Work with an ACD notice. Is a patch excluded just because the public cannot see the repository? The definition includes a recipient that offers the Work to those invited to contribute. A patch sent for inclusion can qualify there. A private note offered solely for discussion is expressly excluded even if sent to the same repository. [§1.9](ACD-1.4.txt#L121-L128)
 
@@ -529,10 +528,10 @@ ACD は前者を放棄しているだけで、後者には触れていないし�
 つまり「1 人が単独で全体を献呈できるか」は法域ごとの問いで、ここでは答えない
 （`ACD-1.0.jurisdictions.md` が結論ではなく問いを置いているのと同じ姿勢）。
 
-**このリポジトリの場合は単純である。** 実装コードはすべて AI が生成し、人間はコードを
-1 行も書いていない。外部からの pull request は受け入れておらず、取り込まれた第三者の
-著作物は存在しない（A23 と同じ事実）。したがって権利者は 1 人で、上の複雑さはここでは
-発生しない —— **他所で適用する人には発生しうる**ので、この節がある。
+**このリポジトリの C5 から、権利者が 1 人だとは結論しない。** AI による実装という
+制作過程と、どの権利が存在して誰に帰属するかは別の問いである（§9・§13.2）。
+`LICENSES/rounds/` に保存した第三者の言葉は、このリポジトリの献呈から除外している（A22・A23）。
+採用者は、実装者の人数や生成方法から推測せず、対象素材ごとの権利と適用通知を確認する。
 
 ### A27. 適用した人が亡くなったら／会社が売却・破産したら、受け取った許諾はどうなるか
 
