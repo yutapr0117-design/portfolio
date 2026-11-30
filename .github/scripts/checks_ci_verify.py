@@ -787,7 +787,7 @@ def run(ctx):
         (["read_thread.py", "--self-test-signature"], r"signature self-test: 6 passed / 6"),
         (["check_archive_groups.py"], r"archive-group-controls: 8/8 passed"),
         (["census_board_self_identification.py", "--self-test-inputs"], r"archive-input self-test: 12 passed / 12"),
-        (["suggest_reflection.py", "--self-test"], r"^suggest_reflection self-test: 17/17 passed\s*$"),
+        (["suggest_reflection.py", "--self-test"], r"^suggest_reflection self-test: 24/24 passed\s*$"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["_selftest_signed_quotes.py"], r"signed quotes self-test: 17 / 17 passed"),
         (["_selftest_private_hash_compat.py"], r"private hash compatibility self-test: 18 / 18 passed"),

@@ -194,5 +194,5 @@ def gate_6c() -> list[str]:
     out += archive_cache_staleness()
     _n, bad_b, missing = backfill_table_misses(L)
     if bad_b or missing or BACKFILL_PENDING:
-        out.append(f"古い節の反映: 表の誤り {len(bad_b)} 件・反映の無い節 {len(missing)} 件・未定の行 {len(BACKFILL_PENDING)} 件")
+        out.append(f"古い節の反映: 表・欄の誤り {len(bad_b)} 件・反映の無い節 {len(missing)} 件・未定の反映 {len(BACKFILL_PENDING)} 件")
     return out
