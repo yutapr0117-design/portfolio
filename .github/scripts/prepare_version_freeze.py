@@ -28,6 +28,7 @@ aio-guardian を通し、`update_aio_digests.py` を回す。
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import json
 import re
@@ -53,13 +54,36 @@ APPLY_FILES = (".well-known/agent-skills/index.json", ".well-known/aio-manifest.
                "REUSE.toml")
 
 
-def bump_applied(text: str, old: str, new: str, old_date: str, date: str) -> str:
-    """適用する版を上げる。版を述べる行の適用の日付も一緒に直す (版だけ置換すると公開面が偽の日付を述べる)。"""
+def bump_applied(text: str, old: str, new: str, old_date: str, date: str, path: str = "") -> str:
+    r"""適用する版を上げるが、REUSE の修正経緯は過去の版のまま保つ。
+
+    >>> text = '# ⚠ THE APPLIED VERSION\n# ACD-1.4 was applied then.\n\nSPDX-License-Identifier = "LicenseRef-ACD-1.4"'
+    >>> changed = bump_applied(text, 'ACD-1.4', 'ACD-1.5', '2026-11-23', '2026-11-30', 'REUSE.toml')
+    >>> '# ACD-1.4 was applied then.' in changed
+    True
+    >>> 'SPDX-License-Identifier = "LicenseRef-ACD-1.5"' in changed
+    True
+    >>> joined = text.replace('\n\nSPDX-', '\nSPDX-')
+    >>> 'SPDX-License-Identifier = "LicenseRef-ACD-1.5"' in bump_applied(joined, 'ACD-1.4', 'ACD-1.5', '2026-11-23', '2026-11-30', 'REUSE.toml')
+    True
+    >>> bump_applied('ACD-1.4 since 2026-11-23', 'ACD-1.4', 'ACD-1.5', '2026-11-23', '2026-11-30')
+    'ACD-1.5 since 2026-11-30'
+    """
     lines = []
+    history = False
     # shields のバッジは版の "-" を "--" と escape する (README の `license-ACD--1.3-blue`)。置換から漏れると確定後も
     #   バッジだけが前の版を述べる (2026-11-23・6d が確定の予行で見つけた)
     old_badge, new_badge = old.replace("-", "--"), new.replace("-", "--")
     for line in text.split("\n"):
+        if path == "REUSE.toml" and line.startswith("# ⚠ THE APPLIED VERSION"):
+            history = True
+        if history and line.strip() and not line.lstrip().startswith("#"):
+            history = False
+        if history:
+            lines.append(line)
+            if not line.strip():
+                history = False
+            continue
         if old in line or f"Dedication {old[4:]}" in line or old_badge in line:
             line = line.replace(old_badge, new_badge).replace(old, new).replace(f"Dedication {old[4:]}", f"Dedication {new[4:]}")
             line = re.sub(r"\(ACD-\d+\.\d+ until \d{4}-\d{2}-\d{2}\)", f"({old} until {date})", line)
@@ -311,6 +335,15 @@ def recite_1_5(d: dict) -> None:
 
 
 def descriptor(v: str, prev: str, body: str, date: str) -> str:
+    """新しい版の確定時点を記録する。旧版の確定日・外部承認を引き継がない。
+
+    本文を保存しないメタデータの対照（既存の凍結本文を入力 fixture に使う）。
+
+    >>> body = (L / 'ACD-1.4.txt').read_text(encoding='utf-8').split(RULE, 1)[1]
+    >>> snapshot = json.loads(descriptor('1.5', '1.4', body, '2026-11-30'))['statusAtFixing']
+    >>> snapshot['date'], snapshot['osiApproved'], snapshot['spdxListed'], snapshot['legalReview']
+    ('2026-11-30', False, False, False)
+    """
     raw = (L / f"ACD-{prev}.machine.json").read_text(encoding="utf-8")
     d = json.loads(raw.replace(f"ACD-{prev}", f"ACD-{v}").replace(f'"{prev}"', f'"{v}"').replace(f"Dedication {prev}", f"Dedication {v}"))
     d["notice"] = " ".join(" ".join(x.split()) for x in clause_by_lead(body, NOTICE_LEAD)[1].splitlines()
@@ -351,6 +384,9 @@ def descriptor(v: str, prev: str, body: str, date: str) -> str:
                     "recipientMustDetermineWhichParts": {"value": False, "clause": "9.3"},
                 }
         d = out
+    if "statusAtFixing" in d:
+        # 新版についての承認・登録・法的レビューは別途確認する。旧版の値を新版の事実にしない。
+        d["statusAtFixing"].update(date=date, osiApproved=False, spdxListed=False, legalReview=False)
     if v == "1.5":
         recite_1_5(d)
         d["reservationsAndLimits"]["textRedistribution"]["note"] = TEXT_REDISTRIBUTION_NOTE
@@ -679,12 +715,28 @@ def gate_6c() -> list[str]:
     return out
 
 
+def freeze_date(value: str) -> str:
+    """凍結記録へ書く日付を、実在する YYYY-MM-DD に限る。
+
+    >>> freeze_date('2024-02-29')
+    '2024-02-29'
+    >>> freeze_date('2026-02-30')
+    Traceback (most recent call last):
+        ...
+    ValueError: day is out of range for month
+    """
+    parsed = datetime.date.fromisoformat(value).isoformat()
+    if parsed != value:
+        raise ValueError("YYYY-MM-DD 形式の日付が必要")
+    return parsed
+
+
 def main() -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
     ap = argparse.ArgumentParser()
-    ap.add_argument("--date", help="確定の日 (YYYY-MM-DD)")
+    ap.add_argument("--date", type=freeze_date, help="確定の日 (YYYY-MM-DD)")
     ap.add_argument("--not-for-submission", action="store_true",
                     help="提出しない版を確定する (提出のゲート 6c を見ない・1.1〜1.3 のように作業の区切りで凍結するとき)")
     ap.add_argument("--rehearsal", action="store_true", help="予行 (rehearse_version_freeze.py が使う): 効果の差の読みの門を知らせるだけで止めない")
@@ -796,7 +848,7 @@ def main() -> int:
     old_date = re.search(r"frozen on (\d{4}-\d{2}-\d{2})", " ".join((L / f"{old}-DRAFT.txt").read_text(encoding="utf-8").split())).group(1)
     for f in APPLY_FILES:
         p = ROOT / f
-        p.write_text(bump_applied(p.read_text(encoding="utf-8"), old, f"ACD-{v}", old_date, args.date), encoding="utf-8")
+        p.write_text(bump_applied(p.read_text(encoding="utf-8"), old, f"ACD-{v}", old_date, args.date, f), encoding="utf-8")
     for f in ("LICENSE", "llms-full.txt"):
         (ROOT / f).write_text(record_history((ROOT / f).read_text(encoding="utf-8"), old, args.date), encoding="utf-8")
     lic = (ROOT / "LICENSE").read_text(encoding="utf-8")
