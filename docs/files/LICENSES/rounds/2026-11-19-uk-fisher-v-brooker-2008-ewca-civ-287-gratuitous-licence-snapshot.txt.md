@@ -17,6 +17,8 @@ Fisher v Brooker [2008] EWCA Civ 287 (Court of Appeal, Civil Division) の Fishe
 
 ## How
 
+Fisher 控訴審で問題となった許諾がどの行為から黙示されたかを確認する。無償という共通点のほかに、草案には明示の許諾と撤回不能の文があるため、同判決のどの判断がなお類推できるかを特定する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-uk-fisher-v-brooker-2008-ewca-civ-287-gratuitous-licence-snapshot.txt#L13-L36)。草案で対照する箇所は [1.5草案 §2.4](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L170-L174) ／ [1.5草案 §7.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L331-L335)。 [発行元の資料](https://caselaw.nationalarchives.gov.uk/ewca/civ/2008/287)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
