@@ -1,7 +1,7 @@
 ---
 file: LICENSES/rounds/2026-08-28-license-review-mccoy-review-cycle-observed.txt
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-21
+last-updated: 2026-11-30
 canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.review-rules.md §1.103 / LICENSES/ACD-1.0.against.md #188 / LICENSES/AS-OF.md
 ---
 
@@ -40,9 +40,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 ## Constraints
 
 - 逐語部分は無改変（規則 1）。分析は `review-rules.md` §1.103 に置く
-- **このメールから資格を「アドレス」で推論してはならない。** 送信元は
-  `mccoy at lexpan.law`（法律事務所）であり、process ページは「個人資格の参加は非 OSI
-  アドレスが期待される」と定める。**1 通の中で、アドレスの慣習と自己表示が逆を向いている。**
+- **このメールの資格を送信ドメインだけで決めない。** 法律事務所のアドレスから委員会を代表すると署名している。process ページの「個人資格なら非 OSI アドレスが期待される」は、その逆の「非 OSI アドレスなら個人資格」を意味しないので、この通はその規則への違反例ではない。フッタの別の文「OSI からの連絡は OSI アドレスから」との表面上の緊張を、process の条件と混同しない（`review-rules.md` §1.103・2026-11-30 訂正）。原文ファイルの導入部にある address convention はこのフッタの慣習について読む。逐語本文は変更しない。
 - **周期についての 2 つの一次資料は食い違う。** 公表 process ページ（改訂は 30 日・
   初回から 60 日を下回らない）と、本メールが述べる委員会の実務（最終提出から 2 か月）。
   **`READY-TO-SUBMIT.md` は両方を記録して選ばない。** ここでも選ばない
