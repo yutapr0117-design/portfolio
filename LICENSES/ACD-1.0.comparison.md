@@ -302,8 +302,13 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 >   and which makes the warranty disclaimer weaker in practice (`against.md` #41).
 > - **No patent retaliation** (§8.2, expressly) — OpenMDW and MG-BY both terminate on suit, and
 >   many reviewers regard defensive termination as a feature.
-> - **A patent grant this broad is expensive for a patent holder** — an organisation that wants
->   to keep the patents its work embodies, as to the acts §8.1 and §8.4 describe, cannot use this instrument (`against.md` #16).
+> - **The patent permission is a cost to a patent holder.** Section 8.1 grants a non-exclusive
+>   licence, not ownership of a patent. A Dedicator can retain its patents, but cannot withhold
+>   the permissions ACD grants for the claims and acts within Sections 8.1 and 8.4. For the
+>   submission candidate, ACD-1.4, Section 8.2 makes those licences unconditional and Section 8.6
+>   adds a covenant not to assert the claims for those acts. The adoption question is whether
+>   the holder accepts those permissions and promises, not whether it wishes to remain an owner
+>   (`against.md` #16).
 > - **Unfamiliarity.** Apache-2.0 with an AI clause is, apart from the clause, a document most legal
 >   teams have already read. This is not, and that is a real adoption cost, not a rhetorical one. A
 >   team familiar with Apache-2.0 would still have to examine the new clause and how it interacts
@@ -478,9 +483,12 @@ rule of thumb であって規則でもない。**
 >
 > **The uncomfortable half.** CC0's patent silence was requested by the scientific data
 > community, who wanted to place material in the public domain **without** waiving patents. That
-> is a real constituency with a real preference, and ACD-1.0 does the opposite: §8 grants, and
-> §8.3 refuses the reservation outright. An adopter who holds patents and wants to keep them
-> cannot use ACD-1.0, and that cost is recorded as `against.md` #16.
+> is a real constituency with a real preference. ACD's different choice is an express patent
+> licence, not a transfer or abandonment of patent ownership. A holder unwilling to grant the
+> permissions in Section 8 should not apply it; merely wanting to keep ownership is not that
+> objection. In ACD-1.4, Section 8.3 limits the no-reservation statement to the claims and acts
+> Sections 8.1 and 8.4 reach. The cost recorded as `against.md` #16 is that permission and its
+> accompanying promises, not a loss of title to every patent the Dedicator owns.
 
 **2026-11-28 追記（CC0 と同じ三段構えが、人格権の残る法域でどう読まれるか）**: CC0 は放棄（第 2 条）→フォールバックの公的ライセンス（第 3 条）→残された権利を行使しない確約（第 3 条末文）の三段構えである。ACD の §3・§4・§5 も 3 つの足場だが、順に控える段ではなく並置で、§4 の許諾は *"not as a fallback"* に与えられる（1.4 §4.4・§2.4。構造は同じでない —— この文書の §1.4（CC0 の 2012 年の先例）を見よ。2026-11-29 訂正: この文は「同じ構造」と書いていた）。日本では著作者人格権は放棄できないため、CC0 の著作物に対しても有効であると考えるのが一般的である（東京大学 utelecon の解説）。すなわち放棄が効かない法域でも許諾と約束が残るという結果では、ACD は CC0 と同じ所に着く（CC0 では放棄が落ちたときに許諾が働き、ACD では許諾が初めから並んで立つ）。2026-11-28 の調査で、その読みに次の裏づけが付いた。
 
