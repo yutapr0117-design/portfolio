@@ -62,6 +62,42 @@ _REDLINE_COUNT = re.compile(
     r"(?P<removed_from>[\d.]+) no longer stands?\b")
 
 
+def archive_cache_date_selftest_errors() -> list[str]:
+    """一時cacheのmtimeを対照し、未来日付を新鮮な取得として通さない。通信はしない。"""
+    import datetime
+    import os
+    import tempfile
+    from pathlib import Path
+    from prepare_version_freeze import archive_cache_staleness
+    from unittest.mock import patch
+    today = datetime.date(2026, 11, 30)
+    first = today.replace(day=1)
+    previous = first - datetime.timedelta(days=1)
+    cases = (('current-day', today, today, 0),
+             ('current-threshold', today, today - datetime.timedelta(days=3), 0),
+             ('current-stale', today, today - datetime.timedelta(days=4), 1),
+             ('previous-threshold', previous, first, 0),
+             ('previous-stale', previous, previous, 1),
+             ('future-current', today, today + datetime.timedelta(days=1), 1),
+             ('future-previous', previous, datetime.date(2030, 1, 1), 1))
+    failures = []
+    with tempfile.TemporaryDirectory(prefix='acd-cache-date-') as directory:
+        cache = Path(directory)
+        with patch.dict(os.environ, DOSSIER_ARCHIVE_CACHE=str(cache)):
+            for label, target_month, fetched, expected in cases:
+                for lst in ('review', 'discuss'):
+                    for month in (previous, today):
+                        path = cache / f"license-{lst}-{month.strftime('%Y-%B')}.txt"
+                        path.write_text('Synthetic retrieved bytes.\n', encoding='utf-8')
+                        day = fetched if lst == 'review' and month == target_month else today
+                        stamp = datetime.datetime.combine(day, datetime.time(12)).timestamp()
+                        os.utime(path, (stamp, stamp))
+                problems = archive_cache_staleness(today)
+                if len(problems) != expected or (label.startswith('future-') and '未来' not in ' '.join(problems)):
+                    failures.append(f'{label}: {problems}')
+    return failures
+
+
 def redline_count_problems(claim, redline):
     """Count only a claim about the comparison actually named by the referenced redline."""
     match = _REDLINE_COUNT.match(" ".join(claim.split()))
@@ -288,6 +324,7 @@ def run(ctx):
     bad += [f"(h2) {problem}" for problem in month404_history_selftest_errors()]
     from _lib_archive_clock_probe import archive_clock_selftest_errors
     bad += [f"(h2) {problem}" for problem in archive_clock_selftest_errors()]
+    bad.extend(f"(h2) 取得日の鮮度: {issue}" for issue in archive_cache_date_selftest_errors())
 
     bad += [f"(h2) {problem}" for problem in candidate_input_selftest_errors()]
 

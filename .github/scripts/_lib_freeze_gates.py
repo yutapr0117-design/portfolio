@@ -81,6 +81,7 @@ def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
     先月の両リストは月が終わった後に取ったもの、今月の両リストは 3 日以内に取ったものが写しに在ること。今月の初め 3 日は、
     投稿が無いと月の file が無い (404) ので今月を求めない。それより後でも、日次の取得が 3 日以内に今月を 404 と記録して
     いれば、投稿が無いとして満たす (_month_404_recently)。写しが無い機械では「写しが無い」と止まる。
+    取得日が判定日より未来なら、期限内の取得の証拠として使わず止める。
     """
     import datetime
     import os
@@ -99,6 +100,11 @@ def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
                 continue
             f = cache / f"license-{lst}-{d.strftime('%Y-%B')}.txt"
             got = datetime.datetime.fromtimestamp(f.stat().st_mtime, JST).date() if f.exists() else None
+            if got is not None and got > today:
+                # 取得日が判定日より未来なら、期限内の取得の証拠として使わず止める (#5688)
+                out.append(f"写しの {f.name} の取得日 {got} が判定日 {today} より未来 —— "
+                           "取得環境の時計を確認し、fetch_osi_watch.py --to-cache で取り直す")
+                continue
             if got is None and d is today and _month_404_recently(lst, d, today):
                 continue  # 今月はまだ投稿が無い (日次の取得が 3 日以内に 404 と記録した)。置く物が無いのは古さではない
             if got is None or got < need_after:
