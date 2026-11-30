@@ -60,6 +60,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > permits Computational Use for any purpose. There is no acceptable-use policy and no scale
 > threshold.
 
+**Application (ACD-1.4).** A company crosses a million-user threshold while running its own copy. Does its ACD licence change at that threshold? Section 4.3 excludes scale, number of users and revenue as conditions of the Covered Rights licence. Charges for a distinct hosted service raise a different question under §5.2. [§4.3](ACD-1.4.txt#L234-L240)
+
 ### A5. GPL / Apache のプロジェクトに取り込めるか
 
 > **English:** Yes. Because there is no condition to satisfy (Section 10.1), the Work can be
