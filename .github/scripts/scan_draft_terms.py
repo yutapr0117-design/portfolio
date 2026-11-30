@@ -36,7 +36,9 @@ from moved_clauses import referenced_clauses  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 LIST = re.compile(r"(?<![\w'’])((?:[A-Za-z][\w\- ]{1,40}?, ){2,}(?:and|or) [A-Za-z][\w\- ]{1,40}?)(?=[,.;:)]| (?:of|in|to|for|by|that|which|are|is|and|or)\b)")
 NUMBER = r"\d+(?:\.\d+)?(?:\([a-z]\))?(?![\w(]|\.\d)"
-GROUP = NUMBER + r"(?:\s*(?:,\s*(?:and|or)?|and|or|to|through|[–—-])\s*(?:Sections?\s+)?" + NUMBER + r")*"
+JOIN = r"(?:,\s*(?:and|or)?|and|or|to|through|[–—〜～・、/-])"
+REFERENCE_PREFIX = r"(?:Sections?\s+|§{1,2}\s*)"
+GROUP = NUMBER + r"(?:\s*" + JOIN + r"\s*(?:" + REFERENCE_PREFIX + r")?" + NUMBER + r")*"
 REF = re.compile(r"\b((?:[A-Za-z][\w\-]* ){0,3}?(?:that |which |whom |those )?Sections? (" + GROUP + r") "
                  r"(names?|reach(?:es)?|describes?|binds?|covers?|governs?))\b")
 EXTENT = re.compile(r"\bto the (?:fullest )?extent (?:that )?(?:Sections? (" + GROUP + r")|the law permits|a jurisdiction)")
@@ -121,8 +123,8 @@ def spelling_pairs(text: str) -> list[tuple[str, str, int, int]]:
     return out
 
 
-def reference_targets(group: str, known: set[str]) -> list[str]:
-    """列を個々の指し先に戻す。範囲の中間は既知の条で展開する。
+def reference_targets(group: str, known: set[str], *, complete: bool = False) -> list[str]:
+    """列を個々の指し先に戻す。complete は同一節内の範囲の欠番も照合対象にする。
 
     >>> reference_targets('8.1, 8.2, and 8.4', set())
     ['8.1', '8.2', '8.4']
@@ -132,25 +134,35 @@ def reference_targets(group: str, known: set[str]) -> list[str]:
     ['10', '8', '9']
     >>> reference_targets('2.5(a) through 2.5(c)', set())
     ['2.5(a)', '2.5(b)', '2.5(c)']
+    >>> reference_targets('5.2 to 5.4', {'5.2', '5.4'}, complete=True)
+    ['5.2', '5.3', '5.4']
+    >>> reference_targets('5.2・§5.3、5.4', set())
+    ['5.2', '5.3', '5.4']
+    >>> reference_targets('5.2〜5.4', {'5.2', '5.3', '5.4'})
+    ['5.2', '5.3', '5.4']
     >>> reference_targets('8.4 to 8.1', set())
     Traceback (most recent call last):
         ...
     ValueError: 範囲を一意に展開できない: 8.4 to 8.1
     """
-    tokens = list(re.finditer(NUMBER, group))
-    out = {m.group() for m in tokens}
+    if not re.fullmatch(GROUP, group, re.I):
+        raise ValueError(f'条の参照を一意に読めない: {group}')
+    tokens = list(re.finditer(NUMBER, group, re.I))
+    out = {m.group().lower() for m in tokens}
     for first, last in zip(tokens, tokens[1:]):
         gap = group[first.end():last.start()]
-        if not re.search(r'\b(?:to|through)\b|[–—-]', gap):
+        if not re.search(r'\b(?:to|through)\b|[–—〜～-]', gap, re.I):
             continue
-        a = re.fullmatch(r'(\d+(?:\.\d+)?)(?:\(([a-z])\))?', first.group())
-        b = re.fullmatch(r'(\d+(?:\.\d+)?)(?:\(([a-z])\))?', last.group())
+        a = re.fullmatch(r'(\d+(?:\.\d+)?)(?:\(([a-z])\))?', first.group().lower())
+        b = re.fullmatch(r'(\d+(?:\.\d+)?)(?:\(([a-z])\))?', last.group().lower())
         lo, hi = tuple(map(int, a[1].split('.'))), tuple(map(int, b[1].split('.')))
         if lo == hi and a[2] and b[2] and a[2] <= b[2]:
             out.update(f'{a[1]}({chr(c)})' for c in range(ord(a[2]), ord(b[2]) + 1))
         elif not a[2] and not b[2] and len(lo) == len(hi) and lo <= hi:
             if len(lo) == 1:
                 out.update(str(n) for n in range(lo[0], hi[0] + 1))
+            elif complete and lo[0] == hi[0]:
+                out.update(f'{lo[0]}.{n}' for n in range(lo[1], hi[1] + 1))
             else:
                 out.update(referenced_clauses(f'Sections {a[1]} to {b[1]}', known))
         else:

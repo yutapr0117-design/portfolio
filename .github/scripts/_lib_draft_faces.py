@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from scan_draft_terms import GROUP, JOIN, REFERENCE_PREFIX, reference_targets
 
 from verify_dossier_quotations import norm as quote_norm, present
 
@@ -134,9 +135,11 @@ def faces_468yz(ROOT: Path, dr: Path, cl: set, t468: str) -> tuple[list[str], in
         _secs468z = {_n.split(".", 1)[0] for _n in cl}
         _miss468z, _n468z = [], 0
         for _l in (_x for _x in _ms468z.group(0).split("\n") if _x.startswith(("|", "- "))):
-            _cs = [_c for _m in re.finditer(r"\b[Ss]ections?\s+(\d+(?:\.\d+)?(?:(?:,\s*|\s+and\s+|\s+or\s+|\s+to\s+)"
-                                              r"\d+(?:\.\d+)?)*)", _l) for _c in re.findall(r"\d+(?:\.\d+)?", _m.group(1))]
-            _cs += re.findall(r"§(\d+\.\d+)", _l)
+            try:
+                _cs = _descriptor_references(_l, cl)
+            except ValueError as exc:
+                _miss468z.append(str(exc))
+                continue
             for _c in _cs:
                 _n468z += 1
                 _u468z.add(_c)
@@ -157,3 +160,32 @@ def faces_468yz(ROOT: Path, dr: Path, cl: set, t468: str) -> tuple[list[str], in
             bad.append(f"468z: {_cltxt468z.name} の記述子の下書きから条の参照を 1 件も読めない (読めないまま黙らせない)")
 
     return bad, _pairs468y, _n468z, _u468z
+
+
+def _descriptor_references(line: str, known: set[str]) -> list[str]:
+    """記述子の候補が名指す条を全部読む。不正な末尾を切り捨てて既知の条にしない。
+
+    >>> _descriptor_references('Sections 5.2, 5.3, and 5.4; §6.1(a).', {'5.2', '5.3', '5.4', '6.1'})
+    ['5.2', '5.3', '5.4', '6.1']
+    >>> _descriptor_references('§5.2〜5.4', {'5.2', '5.4'})
+    ['5.2', '5.3', '5.4']
+    >>> _descriptor_references('§5.2.1', {'5.2'})
+    Traceback (most recent call last):
+        ...
+    ValueError: 条の参照を一意に読めない: §5.2.1
+    >>> _descriptor_references('Sections 5.2, 5.3x', {'5.2', '5.3'})
+    Traceback (most recent call last):
+        ...
+    ValueError: 条の参照を一意に読めない: Sections 5.2, 5.3x
+    """
+    line = re.sub(r"[*`]", "", line)
+    prefix = re.compile(r"\bSections?\s+|§{1,2}\s*", re.I)
+    refs, pos = [], 0
+    while match := prefix.search(line, pos):
+        group = re.match(GROUP, line[match.end():], re.I)
+        end = match.end() + group.end() if group else match.end()
+        if not group or re.match(r"\s*" + JOIN + r"\s*(?:" + REFERENCE_PREFIX + r")?\d", line[end:], re.I):
+            raise ValueError(f"条の参照を一意に読めない: {line[match.start():end + 30].strip()}")
+        refs.extend(dict.fromkeys(n.split("(", 1)[0] for n in reference_targets(group[0], known, complete=True)))
+        pos = end
+    return refs
