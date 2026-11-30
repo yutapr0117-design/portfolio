@@ -145,6 +145,7 @@ ACD-1.4 は 2026-11-23 に確定・凍結した。草案 `ACD-1.5-DRAFT.txt` は
 | E93 | §1.3（1.0）ほか → 1.3 | *to the extent that person holds or may hold …* は、権利を 1 つも持たない公開者を Dedicator の外に置き、§5.1 と §8 の免責が掛からない | 1.5 草案で閉じた（2026-11-24・議題 19） |
 | E94 | §4.2 → 2.2 | 作る行為は derivative・collective まで名指すのに、頒布などの目的語は *the Work and any adaptation of it* だけ。general な許諾が先に在るので、許諾が落ちる場面は作れない。2.3 の *anything derived from it* の語を著作権の許諾へ移すと E41 の型に戻る | 直さないと決めた（2026-11-25・議題 34・T169） |
 | E95 | §8.1・§2.6 → 2.3(a) | 寄与者の請求項のうち、寄与と、寄与を受け入れた元の Work との組み合わせで初めて侵害するものに届くかが割れる（寄与者にとって Work は寄与だけ）。2.3(a) の *by its combination with the material it was submitted for inclusion in* が閉じる。差の一覧の 5 は E89 だけを名指す（印の対象なので直さない・草案の冒頭に E95 を書いた） | 1.5 草案で閉じた（2026-11-24・議題 19・0715a0ec） |
+| E96 | §3.2 → 2.1 第 3 文 | 放棄が含む「補償・報酬・levy・royalty の権利」に時点の限りが無く、適用の前に第三者が犯した侵害への損害賠償の請求まで手放す読みが立つ（1.0〜1.4 の §3.2 *arising from any use of the Work* も同じ）。語の層は時点の句で閉じうるが、既に生じた請求が放棄できるかは法域が決める | 門の後の議題（試作 T174・`ACD-1.5-CLARITY-TRIAL.md` の T174 の節） |
 
 ## 語数の内訳（1.4 → 1.5 草案・表から集計）
 
