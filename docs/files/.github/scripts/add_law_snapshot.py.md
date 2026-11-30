@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/add_law_snapshot.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/sync_stated_counts.py (ドシエの語数・件数を書き直す)
 ---
 
