@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_clause_overlap.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt (測る対象) / LICENSES/ACD-OSI-BOTTLENECKS.md (B3 / B13)
 ---
 
@@ -56,6 +56,7 @@ python3 .github/scripts/measure_clause_overlap.py --uses <草案> Work "Computat
 ## Change impact
 
 - 草案の条の書式（2 空白 + `N.M`）が変わると条を切れなくなる。
+- 変更文と代名詞は `_lib_sentence_occurrences.sentence_alignment()` で同文を出現順に一度ずつ対応させる。重複を集合に縮めず、二度目の文を最初の出現へ戻さない。対応しない同文は追加・移動の候補として出し、変更された先行文とともに人が読む。Check 489 が追加・削除・移動・無変更・二度目の代名詞の対照を実行する。
 
 ## Audience-specific notes
 
