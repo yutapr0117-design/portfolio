@@ -645,6 +645,8 @@ approved alternative is insufficient. The effect-based gap claim is the patent c
 **Corrected 2026-11-30:** this table had treated silence on training and machine-generated material
 as absence of permission and a requirement that copyright exist, and then called every example a gap.
 Those claims exceeded the comparison. None of the examples is evidence of actual third-party adoption.
+Evidence of demand would identify an independent adopter, the material it wants to release, and
+the specific requirement an existing licence leaves unmet.
 
 **A falsifiable test.** Copy `LICENSES/ACD-1.4.txt` into any unrelated repository, add a
 `LICENSE` file containing `SPDX-License-Identifier: LicenseRef-ACD-1.4` and a pointer to the text, and the
