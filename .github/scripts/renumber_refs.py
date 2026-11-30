@@ -67,7 +67,12 @@ def load_map(prev: str, cur: str) -> dict[str, list[str]]:
 
 
 def spans_to_skip(line: str) -> list[tuple[int, int]]:
-    return [m.span() for m in re.finditer(r'\*"[^"]*"\*|`[^`]*`|"[^"]{20,}"|“[^”]*”', line)]
+    """引用とインラインコードは、短い条番号だけの引用も含めて保存する。
+
+    >>> spans_to_skip('See "§1.3" and §1.3.')
+    [(4, 10)]
+    """
+    return [m.span() for m in re.finditer(r'\*"[^"]*"\*|`[^`]*`|"[^"]*"|“[^”]*”', line)]
 
 
 def external_reference(line: str, match: re.Match) -> bool:
