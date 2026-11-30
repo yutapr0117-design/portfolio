@@ -1,7 +1,7 @@
 ---
 file: .github/workflows/mutation-probe.yml
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-01
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/mutation_probe.py (runner) / .github/scripts/mutation_samples.py (データ) / .github/scripts/checks_mutation_integrity.py (Check 362/379/380/397/399/409)
 ---
 
@@ -24,6 +24,7 @@ canonical-ref: .github/scripts/mutation_probe.py (runner) / .github/scripts/muta
 | :-- | :-- |
 | consistency probe | `MUTATIONS` を 1 件ずつ当て、`check_repository_consistency.py` が Check 362（anchor orphan）**以外**の error を出すことを確認 |
 | behavior probe | `E2E_MUTATIONS` を 1 件ずつ当て、`test` フィールドが指す playwright テストが実際に fail することを確認 |
+| freeze-rehearsal | `fetch-depth: 0` で全履歴を取り、使い捨ての worktree で確定の道具と consistency が完了するかを確認 |
 | working tree assert | probe が全 mutation を復元したか（復元ロジックの回帰検出） |
 
 SURVIVED（どの Check / e2e も捕捉しない mutation）が 1 件でもあれば run が落ちる。
@@ -55,6 +56,7 @@ consistency Check 群と behavior e2e は「**実装の**回帰」を守る。�
 - workflow 全体の `permissions` は `contents: read` のみ（コミットはしない・Check 68 の明示 permissions 要件）。
 - `report` job だけが `issues: write` を持ち、**定期実行**の consistency / behavior が success 以外（failure / cancelled）で終わったとき、同題の open Issue があればコメント、無ければ新規作成する（2026-11-01 追加: 10-19 / 10-26 の 2 週連続 failure がバッジだけでは誰にも届かなかったため）。手動実行は対象外。
 - `concurrency` で多重実行を抑止する。
+- `freeze-rehearsal` は確定の門の履歴確認にも届くよう全履歴を取得する。通常の CI の印の照合は履歴を要しない。予行の `--rehearsal` は門の不足を表示して仕組みの予行を続けるため、予行が成功しても提出の前提を満たしたとは言わない。実際の確定は浅い履歴を受け入れず、完全な履歴の取得を要求する。
 - Check 107（runbook §11 の workflow 一覧 ↔ ディスク上の workflow）と Check 108（`docs/files` mirror bijection）の対象。
 
 ## 実 CI での検証済み実績（2026-08-10）

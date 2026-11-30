@@ -106,6 +106,12 @@ def pin_problems(v: str) -> list[str] | None:
     return out
 
 
+def _git(*args: str) -> str:
+    """履歴を読めなかったことを「変更なし・結果なし」に変えない。"""
+    result = subprocess.run(["git", *args], cwd=ROOT, text=True, capture_output=True, check=True)
+    return result.stdout
+
+
 def _moved_after(v: str, since: str) -> list[str]:
     """印の since (UTC の日) より後に書かれた commit で、本文か一覧の中身が動いていればその file。
 
@@ -114,7 +120,7 @@ def _moved_after(v: str, since: str) -> list[str]:
     """
     out = []
     for rel, sha in ((f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha)):
-        log = subprocess.run(["git", "log", "--format=%H %aI", "--", rel], cwd=ROOT, text=True, capture_output=True).stdout.split("\n")
+        log = _git("log", "--format=%H %aI", "--", rel).split("\n")
         now = sha((ROOT / rel).read_text(encoding="utf-8"))
         for ln in filter(None, log):
             h, at = ln.split()
@@ -132,8 +138,8 @@ def _results_in_history(v: str) -> set[tuple[str, ...]]:
     """GATE.md の履歴に現れた、日付つきの結果の (日・数・模型) の集合。reports の path の直しは別の結果に数えない。"""
     rel = f"LICENSES/{gate_file(v).name}"
     out = set()
-    for h in subprocess.run(["git", "log", "--format=%H", "--", rel], cwd=ROOT, text=True, capture_output=True).stdout.split():
-        for m in RESULT.finditer(subprocess.run(["git", "show", f"{h}:{rel}"], cwd=ROOT, text=True, capture_output=True).stdout):
+    for h in _git("log", "--format=%H", "--", rel).split():
+        for m in RESULT.finditer(_git("show", f"{h}:{rel}")):
             if m["date"]:
                 out.add(result_key(m))
     return out
@@ -156,9 +162,16 @@ def gate_problems(v: str, today: datetime.date | None = None) -> list[str]:
     left = (datetime.date.fromisoformat(p["since"]) + datetime.timedelta(days=int(p["days"])) - today).days
     if left > 0:
         bad.append(f"固定 ({p['since']}) から {p['days']} 日のうち、あと {left} 日残っている")
-    bad += _moved_after(v, p["since"])
-    # 「1 回だけ」(議題 31 の条件): 一度書いた結果を消して読み直した・書き換えた形は、いまの file だけ見ても分からない
-    past = _results_in_history(v) | ({result_key(r)} if r["date"] else set())
+    # CI の pin_problems は履歴を要しないが、確定は過去の結果も見る。浅い clone / git の失敗を空の履歴と扱わない。
+    try:
+        shallow = _git("rev-parse", "--is-shallow-repository").strip()
+        if shallow != "false":
+            return bad + ["git の履歴が浅いか判定できない。完全な履歴を取得してから確定の門を回す (浅い clone は git fetch --unshallow)"]
+        bad += _moved_after(v, p["since"])
+        # 「1 回だけ」(議題 31 の条件): 一度書いた結果を消して読み直した・書き換えた形は、いまの file だけ見ても分からない
+        past = _results_in_history(v) | ({result_key(r)} if r["date"] else set())
+    except (OSError, subprocess.CalledProcessError, ValueError) as exc:
+        return bad + [f"git の履歴を検証できない ({type(exc).__name__})。履歴の取得・読み取りを直してから回す"]
     if len(past) > 1 or (past and not r["date"]):
         bad.append(f"読みの結果が履歴で {len(past)} 通り在る・または一度書いた結果が消えている (読みは 1 回だけ): {sorted(past)}")
     if not r["date"]:
