@@ -75,6 +75,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        （`1.1` / `1.2` / successor / draft / 草案）は、版を明示した引用として許す。
        **(472c・2026-09-24)** 入口ページ `REVIEWERS.md` が審査者に貼らせる検証コマンドの**期待値**
        （sh ブロックのコメント `→ expect N` / `→ N× OK`）が、**実際に実行した結果と一致する**こと。
+       終了コード・stderr・digest の全行も照らす。一部の `OK` と別の失敗が混在する結果を成功としない。
+       `grep -c` の未一致 (終了 1・0 件) は正当な対照として保つ。
        `grep` で始まるコマンドだけを実行する。#190 は同じページの期待値が実行結果と食い違っていた件を
        手で直したが、**機械で照合する層が無かった**。さらに 2026-09-24、置換テキストの検査が
        `<[a-z]+>` で**複数語の雛形 `<location of this file>` を拾えず 0 を返していた** ——
@@ -642,7 +644,11 @@ def run(ctx):
     _rv472c = ROOT / "LICENSES" / "REVIEWERS.md"
     if _rv472c.exists():
         import subprocess as _sp472c
+        import doctest
+        import _lib_review_commands
         _bad472c, _n472c = [], 0
+        if doctest.testmod(_lib_review_commands).failed:
+            _bad472c.append("検証コマンドの完了・失敗・grep 未一致の対照が失敗")
         for _blk in re.findall(r"```sh\n(.*?)```", _rv472c.read_text(encoding="utf-8"), re.S):
             _lines = _blk.split("\n")
             for _k, _ln in enumerate(_lines):
@@ -662,17 +668,12 @@ def run(ctx):
                 # usage を出して何も検証しない**ため、入口ページのコマンド自体は正しいのに
                 # この Check だけが RED になっていた (2026-09-24 実測)。
                 # **審査者が貼る文字列を検査すると名乗る Check が、別の文字列を実行していた。**
-                _out = _sp472c.run(_cmd, shell=True, cwd=str(ROOT), capture_output=True,
-                                   text=True).stdout
+                _run = _sp472c.run(_cmd, shell=True, cwd=str(ROOT), capture_output=True, text=True)
                 _n472c += 1
-                if _me.group(1) is not None:
-                    _got = _out.strip()
-                    if _got != _me.group(1):
-                        _bad472c.append(f"{_cmd[:60]} → 期待 {_me.group(1)} / 実行 {_got!r}")
-                else:
-                    _ok = sum(1 for _o in _out.splitlines() if _o.rstrip().endswith(": OK"))
-                    if _ok != int(_me.group(2)):
-                        _bad472c.append(f"{_cmd[:60]} → 期待 {_me.group(2)}× OK / 実行 {_ok}× OK")
+                _problem = _lib_review_commands.command_result_problem(
+                    _run.returncode, _run.stdout, _run.stderr, int(_me.group(1) or _me.group(2)), _me.group(2) is not None)
+                if _problem:
+                    _bad472c.append(f"{_cmd[:60]} → {_problem}")
         check(
             _n472c > 0 and not _bad472c,
             f"Check 472c: REVIEWERS.md の検証コマンド {_n472c} 本の期待値が実行結果と一致",
