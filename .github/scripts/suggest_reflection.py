@@ -18,24 +18,16 @@ import re
 import sys
 from pathlib import Path
 
+from _lib_dossier import b_scopes
+
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
 ENTRY = ("SUBMISSION-MATERIALS.md", "REVIEWERS.md", "REVIEWERS-RECORD.md", "QUESTION-INDEX.md", "READY-TO-SUBMIT.md", "REVISION-PROTOCOL.md", "OSI-APPROVAL-PLAN.md")
 
 
 def section_b(lines: list[str], i: int) -> tuple[str, ...]:
-    """行 i を含む見出しの階層だけを上へ辿る。過ぎた兄弟節の B は持ち越さない。"""
-    depth = 7
-    for j in range(i, -1, -1):
-        heading = re.match(r"^ {0,3}(#{1,6})[ \t]+(.*)$", lines[j])
-        if not heading or len(heading.group(1)) >= depth:
-            continue
-        depth = len(heading.group(1))
-        # 見出しの先頭の項目名だけを使う。「B15 との比較」への途中の言及は所属を変えない。
-        m = re.match(r"^[*_`]*(B\d+(?:[ \t]*\+[ \t]*B\d+)*)\b", heading.group(2))
-        if m:
-            return tuple(re.findall(r"B\d+", m.group(1)))
-    return ()
+    """行 i の見出しの祖先にある B を返す。照合器と同じ範囲を使う。"""
+    return b_scopes(lines[:i + 1])[-1]
 
 
 def kinds(fname: str, line: str, b: tuple[str, ...] = ()) -> list[str]:
@@ -58,7 +50,7 @@ def kinds(fname: str, line: str, b: tuple[str, ...] = ()) -> list[str]:
     if fname.startswith("ACD-1.0.errata") and m:  # 分冊 (ERRATA_FILES) も errata
         out.append(f"errata {m.group(1)}")
     if fname.startswith("ACD-OSI-BOTTLENECKS"):
-        out += sorted(set(re.findall(r"\bB\d+\b", line)))[:3] or list(b or ("B?",))
+        out += list(b) or sorted(set(re.findall(r"\bB\d+\b", line)))[:3] or ["B?"]
     if fname in ENTRY or fname.startswith("SUBMISSION-MATERIALS"):  # 分冊も入口 (2026-11-29)
         out.append("入口")
     if re.match(r"ACD-\d+\.\d+-", fname) and ("TRIAL" in fname or "CHANGELIST" in fname or "DRAFT" in fname):
@@ -119,7 +111,7 @@ def self_test() -> int:
                     "# Registry", "## B10 — parent", "§1.24 exact", "§1.240 separate",
                     "### Detail", "#### B15 — nested", "§1.26 nested",
                     "### Next detail", "§1.27 parent again",
-                    "### Comparison with B7", "§1.28 parent still",
+                    "### Comparison with B7", "§1.28 parent still; compare B7",
                     "## Appendix", "§1.25 outside", "| B4 | §1.35 explicit row |",
                     "# Separate", "§1.29 outside again", "##### B9 — deep", "§1.33 deep",
                     "## B1 + B2 — shared", "§1.37 both", "### B2 — specific", "§1.38 one",

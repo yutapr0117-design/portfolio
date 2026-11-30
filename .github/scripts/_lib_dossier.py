@@ -439,12 +439,40 @@ BACKFILL_PENDING: list[str] = []
 _BF_CELL = re.compile(r"^(?:`?(?P<file>[A-Za-z0-9.\-]+\.md)`?\s+|(?P<stem>[a-z][a-z0-9\-]+)\s+)?(?P<num>1\.\d+)$")
 
 
+def b_scopes(lines: list[str]) -> list[tuple[str, ...]]:
+    """各行が属する B 見出しを、階層を戻りながら求める。本文中の別 B への言及は所属を変えない。
+
+    >>> b_scopes(['## B10 gap', '#### B15 tradeoff', 'text', '### Evidence', '§1.301'])
+    [('B10',), ('B15',), ('B15',), ('B10',), ('B10',)]
+    >>> b_scopes(['## B1 + B2 external', 'text', '### B2 adoption', 'text'])
+    [('B1', 'B2'), ('B1', 'B2'), ('B2',), ('B2',)]
+    >>> b_scopes(['## B4 dedication', 'B3 is a cost; §1.225', '## Appendix', '§1.225'])
+    [('B4',), ('B4',), (), ()]
+    >>> b_scopes(['## B13 clarity; B3 is related', 'text'])
+    [('B13',), ('B13',)]
+    """
+    stack, scopes = [], []
+    for line in lines:
+        h = re.match(r"^ {0,3}(#{1,6})[ \t]+(.*)$", line)
+        if h:
+            level = len(h.group(1))
+            stack = [(n, bs) for n, bs in stack if n < level]
+            label = re.match(r"^[*_`]*(B\d+(?:[ \t]*\+[ \t]*B\d+)*)\b", h.group(2))
+            bs = tuple(re.findall(r"B\d+", label.group(1))) if label else ()
+            stack.append((level, bs))
+        scopes.append(next((bs for _, bs in reversed(stack) if bs), ()))
+    return scopes
+
+
 def _reflect_targets(licenses_dir: Path, cell: str, ag_lines: dict[int, str], er_lines: dict[str, str]) -> list[str]:
-    """反映のセルが名指す行き先の本文 (against の行・errata の行・B の文書・名指した file)。"""
+    """反映のセルが名指す行き先の本文 (against の行・errata の行・名指した B の節・名指した file)。"""
     out = [ag_lines.get(int(n), "") for n in re.findall(r"#(\d+)", cell)]
     out += [er_lines.get(e, "") for e in re.findall(r"\b(E\d+)\b", cell)]
-    if re.search(r"\bB\d+\b", cell):
-        out += [p.read_text(encoding="utf-8") for p in sorted(licenses_dir.glob("ACD-OSI-BOTTLENECKS*.md"))]
+    wanted = set(re.findall(r"\bB\d+\b", cell))
+    if wanted:
+        for p in sorted(licenses_dir.glob("ACD-OSI-BOTTLENECKS*.md")):
+            lines = p.read_text(encoding="utf-8").splitlines()
+            out.append("\n".join(line for line, bs in zip(lines, b_scopes(lines)) if wanted.intersection(bs)))
     for f in set(re.findall(r"`([A-Za-z0-9.\-]+\.md)`", cell)):
         p = licenses_dir / f
         if p.exists():
