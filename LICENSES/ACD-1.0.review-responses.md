@@ -208,12 +208,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > by name is sufficient notice. Rights attach to the recipient without any
 > further instrument.
 >
-> **8. Licence must not be specific to a product.** The text speaks only of
-> "the Work", "the Dedicator" and "You". Section 16.3 states that it may be
-> applied by anyone, to any work. My own project's application of it is a
-> separate file (`LICENSE`), not part of the text. This separation is enforced
-> mechanically in my repository, so that the text cannot acquire
-> project-specific content by accident.
+> **8. Licence must not be specific to a product.** Section 2.1 applies the Dedication to every separable part of the Work. Someone extracting a dedicated component may redistribute it under §4.2, and §4.6 preserves the original grant. Those rights travel with the component when it leaves the original product.
 >
 > **9. Licence must not restrict other software.** Section 4.3 attaches no condition of any kind to the
 > licence and Section 10.1 imposes none upon You in respect of the Work, so there is nothing that could reach other software.
