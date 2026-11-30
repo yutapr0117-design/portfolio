@@ -19,6 +19,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## How
 
+- Check 489 は法源 PDF の stream を合成入力で確かめる。無圧縮の本文、filter の指定順、Length による境界を `pdf_text.py --stream-self-test` へ通し、抽出不能なのに字化け 0 と見える退行を検出する。PDF 全体の読み順・フォントの正しさの保証ではない。
 - monolith が `_ctx = SimpleNamespace(...)` を組み、**元の実行位置（Check 344 の後・348 の前）**で `checks_ci_verify.run(_ctx)` を呼ぶ（順序保存・連続ブロックゆえ reorder なし）。
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
