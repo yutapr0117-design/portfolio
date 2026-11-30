@@ -103,6 +103,7 @@ def fragments(text: str):
             n = text.count("\n", 0, para.start() + a) + 1
             for frag in re.split(r"\s*(?:…|\.\.\.)\s*", quoted[a + 1:b]):
                 frag = norm(plain_fragment(re.sub(r"\n\s*>?\s*", " ", frag))).strip(" .,;:")
+                # 同じ語でも別の行なら版の名乗りが異なる。歴史の引用が先に在るだけで現在形の引用を消さない。
                 if len(frag) >= MIN_LEN and (n, frag) not in seen:
                     seen.add((n, frag))
                     yield n, frag
