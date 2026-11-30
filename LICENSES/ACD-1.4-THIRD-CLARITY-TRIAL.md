@@ -268,7 +268,7 @@ T77 は、理由の文が結論より狭いだけでなく、**一部の場合�
 
 ### 15.19 T79 —— §6.5 の出典の無い経験の言明を、分析の言明に替える（+4 語・2026-11-16）
 
-**種**: §15.18 で §6.5 第 2 文前半 *"silence on this subject has proved ambiguous in practice"* を「経験の言明で、出典を問われうる」とした。portfolio-50 がドシエを当て、出典が無いと確かめた —— 在るのは承認済み 141 本に ML・TDM の語が 0 件という沈黙の測定（`gap-measurements.md` §1.97・§1.133）で、それは「沈黙している」の証拠であって「実務で曖昧だった」の証拠ではない。逆向きの記録（Villa 氏の *"very clear good-faith arguments"*・against #132、Chestek 氏の #133）もある。
+**種**: §15.18 で §6.5 第 2 文前半 *"silence on this subject has proved ambiguous in practice"* を「経験の言明で、出典を問われうる」とした。portfolio-50 がドシエを当て、出典が無いと確かめた —— 在るのは承認済み 141 本に ML・TDM の語が 0 件という沈黙の測定（`dig-2026-09.md` §1.95・2026-11-30 に `gap-measurements.md` §1.97・§1.133 から直した —— あちらは義務の語と特許の効果を数えた節）で、それは「沈黙している」の証拠であって「実務で曖昧だった」の証拠ではない。逆向きの記録（Villa 氏の *"very clear good-faith arguments"*・against #132、Chestek 氏の #133）もある。
 
 Before: *"It is stated expressly because silence on this subject has proved ambiguous in practice, and because …"* / After: *"It is stated expressly because silence on this subject leaves it to be inferred whether this is permitted, and because …"*
 
