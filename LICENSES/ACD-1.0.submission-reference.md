@@ -61,8 +61,7 @@ answer none of them:
    cannot tell. ACD-1.0 Section 6 answers directly: Computational Use is expressly
    permitted (6.1); the licensor makes no reservation and declines to make one (6.2); any
    reservation attached to the work is withdrawn so far as the licensor's own rights reach
-   (6.3, bounded by 2.7); and no model, parameter set, weight, embedding or output is
-   encumbered (6.4).
+   (6.3, bounded by 2.7); and §6.4 addresses claims under the Dedication or the Dedicator’s Covered Rights in respect of results. Third-party rights require separate assessment (§2.7), as do patent claims under §8.4.
 
 2. **Patents.** Public-domain-style instruments have withheld patent rights. That is the
    very clause on which CC0 did not complete OSI review, and the committee's concern at
