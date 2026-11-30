@@ -289,9 +289,14 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
             m = re.search(r"\d+\.\d+ の ([\d,]+) 語から " + re.escape(ver) + r" 草案は ([+−-]\d+) 語", line)
             if m and prev:
                 add(cl, ln, line, m, [prev[0], title - prev[0]], "前版の語数と差")
-            m = re.search(r"1\.0 の ([\d,]+) 語から見ると (\d+) 語長い", line)
+            m = re.search(r"1\.0 の ([\d,]+) 語から見ると (\d+) 語(長|短)い", line)
             if m:
-                add(cl, ln, line, m, [w10[0], title - w10[0]], "1.0 の語数と差")
+                delta = title - w10[0] if m.group(3) == "長" else w10[0] - title
+                if delta < 0:
+                    errs.append(f"{cl.name}:{ln} の 1.0 との差の向き「{m.group(3)}い」が実測と逆 "
+                                "—— 数だけでなく、長い / 短いの向きを人が書き換える")
+                else:
+                    add(cl, ln, line, m, [w10[0], delta], "1.0 の語数と差")
             m = re.search(r"（([^（）]+?)の (\d+) 束で ([+−-]\d+)）", line)
             if m and bundles:
                 names = [n.strip() for n in re.split(r"、|，|,", m.group(1)) if n.strip()]
