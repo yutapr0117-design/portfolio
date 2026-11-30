@@ -426,7 +426,7 @@ def revert_check(head: str, base: str, days: int = 4) -> list[str]:
     d7 の #3905 (9171a4b2) は、古い file の写しを commit して、同じ日に main へ入った #3902 / #3903 ほか 5 本の行を消し、古い形を
     戻した。consistency は「古いが整合した状態」なので緑のまま通り、safe_merge も気づかなかった。PR の commit の親には消された
     行が在ったので、merge-base より後の commit だけを見ても捕まらない。そこで、PR の diff (merge-base..head) が消す行と、main の
-    最近 days 日の commit (PR 自身の commit を件名で除く) が足した行を file ごとに比べ、ある commit の足した行 (3 行以上) の
+    最近 days 日の commit が足した行を file ごとに比べ、ある commit の足した行 (3 行以上) の
     半分以上を消し (PR が別の場所へ足し直した行は移したので除く)、かつその commit が消した行 (3 行以上) の半分以上を足し戻して
     いる (古い形の復元) なら、その commit を巻き戻していると読む。
     返り値は見つけた巻き戻しの文の list (空なら無い)。意図した revert は main() の --allow-revert で通す。
@@ -435,15 +435,14 @@ def revert_check(head: str, base: str, days: int = 4) -> list[str]:
     pr_diff = _diff_lines([mb, head])
     if not pr_diff:
         return []
-    own = {s for s in run(["git", "log", "--format=%s", f"{mb}..{head}"]).stdout.splitlines()}
     # 移した行 (同じ PR が別の file か同じ file の別の場所に足し直した行) は消したと数えない —— 在庫表の分冊・確定の付録への写し
     moved = set().union(*(a for a, _r in pr_diff.values()))
     since = f"{days} days ago"
     found = []
     for c in run(["git", "log", "--format=%H%x09%ct%x09%s", f"--since={since}", base, "--", *pr_diff]).stdout.splitlines():
         sha, _ct, subj = c.split("\t", 2)
-        if subj in own:
-            continue
+        # 件名は commit の同一性を示さない。同じ件名の別 commit が修正を取り消しても、
+        # その一致だけで検査から外さない。共通の履歴は merge-base、PR の変更は差分で区別する。
         # 「消して、しかも古い行を戻す」だけを数える (2026-11-23 に main の 150 commit で測った): 「24 時間以内の commit の行を消す」も
         #   条件にすると、同じ日の書き直し (試作の節番号の付け直し・T の追い書き) で 13 件当たった。この形では今日の #3905 の 1 件だけ
         for f, (ca, cr) in _diff_lines([f"{sha}^", sha], list(pr_diff)).items():
@@ -457,6 +456,69 @@ def revert_check(head: str, base: str, days: int = 4) -> list[str]:
                 found.append(f"{sha[:8]} ({subj[:50]}) の {f}: 足した {len(ca)} 行のうち {len(lost)} 行を消し、"
                              f"消した {len(cr)} 行のうち {len(cr & pa)} 行を戻す")
     return found
+
+
+def revert_selftest_errors() -> list[str]:
+    """実 Git の一時履歴で、件名を変えても同じ巻戻しを見つけることを確認する。"""
+    import datetime
+    import os
+    from unittest.mock import patch
+
+    errors = []
+    original_run = run
+    cases = (("same-subject-revert", "docs: correct evidence", "revert", True),
+             ("different-subject-revert", "docs: restore prior wording", "revert", True),
+             ("same-subject-forward", "docs: correct evidence", "forward", False),
+             ("same-subject-no-change", "docs: correct evidence", "unchanged", False),
+             ("same-subject-move", "docs: correct evidence", "move", False),
+             ("same-subject-unrelated", "docs: correct evidence", "unrelated", False),
+             ("below-half-revert", "docs: correct evidence", "one-line", False))
+    for label, title, action, expected in cases:
+        with tempfile.TemporaryDirectory(prefix="revert-identity-") as directory:
+            root = Path(directory)
+
+            def git(*args, age=0):
+                date = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=age)).isoformat()
+                env = dict(os.environ, GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
+                return subprocess.run(["git", "-c", "user.name=Revert fixture", "-c", "user.email=fixture@example.invalid",
+                                       "-c", "commit.gpgsign=false", *args], cwd=root, env=env,
+                                      text=True, capture_output=True, check=True).stdout.strip()
+
+            before = [f"Clause {i}: prior evidence wording.\n" for i in range(3)]
+            after = [f"Clause {i}: corrected evidence wording.\n" for i in range(3)]
+            source = root / "evidence.txt"
+            git("init", "-q")
+            source.write_text("".join(before), encoding="utf-8")
+            git("add", "evidence.txt")
+            git("commit", "-qm", "baseline", age=30)
+            source.write_text("".join(after), encoding="utf-8")
+            git("add", "evidence.txt")
+            git("commit", "-qm", "docs: correct evidence")
+            base = git("rev-parse", "HEAD")
+            if action == "revert":
+                source.write_text("".join(before), encoding="utf-8")
+            elif action == "forward":
+                source.write_text("".join(after).replace("corrected", "further verified"), encoding="utf-8")
+            elif action == "one-line":
+                source.write_text(before[0] + "".join(after[1:]), encoding="utf-8")
+            elif action == "move":
+                source.rename(root / "moved.txt")
+            elif action == "unrelated":
+                (root / "unrelated.txt").write_text("An independent addition.\n", encoding="utf-8")
+            for name in ("evidence.txt", "moved.txt", "unrelated.txt"):
+                if (root / name).exists() or name == "evidence.txt":
+                    git("add", "--", name)
+            git("commit", "--allow-empty", "-qm", title)
+            head = git("rev-parse", "HEAD")
+
+            def local_run(cmd, cwd=root, check=True):
+                return original_run(cmd, cwd=cwd, check=check)
+
+            with patch.dict(revert_check.__globals__, {"run": local_run}):
+                actual = bool(revert_check(head, base))
+            if actual != expected:
+                errors.append(f"revert identity {label}: expected {expected}, got {actual}")
+    return errors
 
 
 def main(argv: list[str]) -> int:
