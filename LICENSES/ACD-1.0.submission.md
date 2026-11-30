@@ -3,7 +3,7 @@ file: LICENSES/ACD-1.0.submission.md
 audience: OSI license-discuss / license-review participants, SPDX submitters, the human who sends the message
 last-updated: 2026-11-23
 clause-numbers: ACD-1.4
-canonical-ref: LICENSES/ACD-1.0.txt (the text being submitted) / LICENSES/REVIEWERS.md (English entry point) / LICENSES/ACD-1.0.against.md (the adverse case)
+canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) / LICENSES/REVIEWERS.md (English entry point) / LICENSES/ACD-1.0.against.md (the adverse case)
 ---
 
 # ACD — submission materials (English; facts for the owner, not text to paste)
@@ -29,7 +29,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (the text being submitted) / LICENSES/REVIEW
   切り替え方: **ここを `ACD-1.2` に変えれば、残りは CI が指す。**
 -->
 
-> **Status of the licence itself:** the version submitted is `LICENSES/ACD-1.4.txt`; the version posted to `license-discuss` was `LICENSES/ACD-1.0.txt`. The rationale, the
+> **Status of the licence itself:** the submission target is `LICENSES/ACD-1.4.txt`, which has not been submitted to `license-review`; the version posted to `license-discuss` was `LICENSES/ACD-1.0.txt`. The rationale, the
 > gap analysis, the clause-level comparison with the closest OSI-approved licences, and
 > the honest weaknesses are in `docs/architecture/acd-license-rationale.md` (Japanese).
 >
@@ -54,9 +54,11 @@ is posted, including the license-discuss thread that is already open.
 Anticipated objections and prepared answers (51 worked entries plus a table of 9 short answers, across four files) are in
 `LICENSES/ACD-1.0.review-responses.md` and its `-clauses` / `-meta` / `-boilerplate` companions.
 
-A clause-by-clause reference covering **all 82 clauses** — what each one is for, and what
-breaks without it — is in `LICENSES/ACD-1.0.clause-reference.md`. If a reviewer cites a
-section number, that file answers it directly.
+A clause-by-clause reference covering **all 80 clauses of ACD-1.4** — what each one is for, and what
+breaks without it — is in [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md) (§§1–8) and
+[`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md) (§§9–16). Use the reference for the
+version a reviewer cites: `ACD-1.0.clause-reference.md` explains the historical 1.0 text,
+whose numbering and wording differ from the submission target.
 
 **What actually gets said on the list is recorded in `LICENSES/ACD-1.0.discussion-log.md`.**
 That file is the bridge to the next step: the review submission cites it so that the earlier
