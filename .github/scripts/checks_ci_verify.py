@@ -537,6 +537,8 @@ def run(ctx):
         (["list_open_items.py", "--self-test-trials"], r"trial self-test: [1-9]\d* passed"),
         (["list_open_items.py", "--self-test-legal-sources"], r"legal source self-test: 7 passed"),
         (["measure_clause_overlap.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["make_redline.py", "--self-test-duplicates"], r"self-test: 24/24 duplicate part checks passed"),
+        (["moved_clauses.py", "--self-test"], r"self-test: 11 passed"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["_selftest_signed_quotes.py"], r"signed quotes self-test: 17 / 17 passed"),
         (["_selftest_private_hash_compat.py"], r"private hash compatibility self-test: 18 / 18 passed"),
