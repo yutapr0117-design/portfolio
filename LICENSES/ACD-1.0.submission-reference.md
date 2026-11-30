@@ -715,7 +715,7 @@ machine can find are not present.
 |---|---|---|
 | Every defined term is actually defined, in one place | `grep -nE '^\s+1\.[0-9]+\s+"' LICENSES/ACD-1.4.txt` | 10 terms, all in §1.1–§1.10; one more, *"the Steward"*, is defined for Section 16.4 alone in §16.5 *(2026-11-29: matched to the ACD-1.4 text.)* |
 | No defined term is dead (each is used outside its own definition) | count occurrences of each term outside the clause that defines it | 10/10 used; the lowest is **3**, `Machine-Generated Material` (`Contribution` is 4 in ACD-1.4; in ACD-1.0 both were 3) |
-| Section numbering is contiguous with no gaps | `grep -cE '^[0-9]+\. [A-Z]' LICENSES/ACD-1.4.txt` | 16 sections, numbered 1–16 |
+| Section numbering is contiguous with no gaps | `python3 .github/scripts/measure_section4c.py 1.4` (output item 2) | 16 sections; sequence 1–16 without a gap. Counting headings alone would miss a repeated number replacing a missing one |
 | Internal cross-references all resolve to a clause that exists | enforced in CI (Check 441b) | no dangling `§N.M` |
 | The text is pure ASCII | byte scan for values > 127 | **0** non-ASCII bytes. **Corrected 2026-11-01**: this cell read *"values > 137"* from 2026-09-13, when the row was moved into this file; ASCII ends at 127, and the result was always measured at 127 |
 | **Every promise §B.0 makes about the repository resolves** | 2026-09-10 に手で掃引 —— 「in the repository」型の 4 つ（OSD 逐条 / 反対の読み方の対 / 比較 / 不利な事実の一覧）、本文の URL、backtick で名指しした 2 path（`FROZEN.md` / `REVIEWERS.md`）| **全部在る。****1 件は同日に自分で作って同日に直した** ——「The command is in the repository」と書いた時点で `measure_gap_claim.py` は無かった。**Check は作らない**: 失敗したのは path ではなく散文の約束で、backtick path を検査する gate はこの class を捕まえない ——**捕まえない gate は名前だけの gate** |
