@@ -194,7 +194,7 @@ against us more sharply than the argument does.
 | "software" | **2**, both in the explanatory preamble; **none in the operative terms** (ACD-1.0 also used it once in §8.3's reasoning, which ACD-1.4 removed — trial T71, errata E85) |
 | "source code" / "object code" | 1 each, inside §1.3's list (§1.2 in 1.0) of what a Work may be, alongside documentation, data, metadata and audiovisual material |
 
-**Read against ACD-1.0, this is a liability.** If the criterion is that OSI reviews software
+**For the ACD-1.4 text counted above, this is a scope objection.** The 1.0 count differs because its operative §8.3 also contained the word “software”. A reviewer reproducing the table should use the frozen 1.4 file. If the criterion is that OSI reviews software
 licences, an instrument whose operative provisions never mention software is further from that
 line than one that does. §1.3 (§1.2 in 1.0) places source code in a list where it is one item among six. A
 reviewer inclined to draw the line strictly has the text on their side, and I am not going to
