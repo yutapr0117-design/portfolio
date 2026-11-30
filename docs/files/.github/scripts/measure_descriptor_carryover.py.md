@@ -29,6 +29,7 @@ python3 .github/scripts/measure_descriptor_carryover.py 1.3 1.4  # 版を指定
 ## Constraints
 
 - **Check ではない**。変わった条の事実を述べ直すかは判断である。
+- 一致度は `measure_citation_drift.text_similarity` で全文字を比較する（`autojunk=False`）。長い条の頻出文字を除かず、先頭1文字の変更を大幅な書換えと誤表示しない。過去の記録の値は当時の方法の結果として残す。
 - 本文は区切り線（`-` × 80）より後。一致度 0.5 未満は「別の条になっている可能性」として印を付ける。
 
 ## Change impact

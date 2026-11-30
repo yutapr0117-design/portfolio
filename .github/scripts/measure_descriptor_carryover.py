@@ -17,7 +17,7 @@ E10 の項)。
 """
 from __future__ import annotations
 
-import difflib
+from measure_citation_drift import text_similarity
 import json
 import pathlib
 import re
@@ -89,7 +89,7 @@ def main() -> int:
         if c not in b:
             missing.append(c)
         elif a.get(c) != b[c]:
-            changed.append((c, difflib.SequenceMatcher(None, a.get(c, ""), b[c]).ratio()))
+            changed.append((c, text_similarity(a.get(c, ""), b[c])))
     print(f"ACD-{old}.machine.json が引く条 {len(cs)} 件を ACD-{new} の本文と比べた")
     print(f"  新版に無い条: {len(missing)}" + (f" {missing}" if missing else ""))
     print(f"  本文が変わった条: {len(changed)}")

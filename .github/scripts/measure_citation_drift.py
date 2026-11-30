@@ -88,12 +88,30 @@ def _order(n: str) -> tuple[int, int]:
     return int(n.split(".")[0]), int(n.split(".")[1])
 
 
+def text_similarity(before: str, after: str) -> float:
+    """Compare every character; frequent English letters are evidence, not junk.
+
+    A one-character edit must not turn a long clause into an unrelated clause.
+
+    >>> body = clauses("1.4")["1.6"]
+    >>> round(text_similarity(body, "X" + body[1:]), 3)
+    0.998
+    >>> text_similarity("alpha", "alpha")
+    1.0
+    >>> text_similarity("alpha", "omega") < 0.5
+    True
+    >>> text_similarity("x" * 200, "y" + "x" * 199) > 0.99
+    True
+    """
+    return difflib.SequenceMatcher(None, before, after, autojunk=False).ratio()
+
+
 def moved(a_ver: str, b_ver: str) -> dict[str, str]:
     """a の条のうち、b で別の条になったものと、b に無いものを返す。"""
     a, b = clauses(a_ver), clauses(b_ver)
     kinds = {n: "無い条" for n in a if n not in b}
     kinds.update({n: "別の条" for n in a if n in b
-                  and difflib.SequenceMatcher(None, a[n], b[n]).ratio() < OTHER_CLAUSE})
+                  and text_similarity(a[n], b[n]) < OTHER_CLAUSE})
     return kinds
 
 
@@ -111,7 +129,7 @@ def rewritten(a_ver: str, b_ver: str) -> dict[str, float]:
     out = {}
     for n in a:
         if n in b:
-            r = difflib.SequenceMatcher(None, a[n], b[n]).ratio()
+            r = text_similarity(a[n], b[n])
             if OTHER_CLAUSE <= r < REWRITTEN:
                 out[n] = round(r, 2)
     return out
@@ -143,6 +161,13 @@ def cited_lines(a_ver: str, b_ver: str) -> tuple[dict[str, str], list[tuple[str,
 
 
 def main() -> int:
+    if "--self-test-similarity" in sys.argv:
+        import doctest
+        result = doctest.testmod()
+        if result.failed:
+            return 1
+        print(f"self-test-similarity: {result.attempted} passed")
+        return 0
     a_ver, b_ver = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else ("1.0", _current_draft_version())
     a, b = clauses(a_ver), clauses(b_ver)
     cited: dict[str, set[str]] = collections.defaultdict(set)
@@ -157,7 +182,7 @@ def main() -> int:
         if n not in b:
             gone.append(n)
             continue
-        ratio = difflib.SequenceMatcher(None, a[n], b[n]).ratio()
+        ratio = text_similarity(a[n], b[n])
         (same if ratio > 0.97 else changed).append((n, ratio))
 
     # 定義の写像は**語で**引く。番号で推測すると並べ替えの向きを間違える。

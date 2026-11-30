@@ -28,6 +28,7 @@ canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/AC
 - 対象は外向きの文書（`measure_clause_overlap.py` の `_OUTWARD` から導出・`measure_quote_drift.py` と同じ走査先）。4 面の決め打ちだった間は想定問答と申請日の 1 枚が引く条を見ていなかった。引数なしは 1.0 → 現行草案
 - 本文は `moved_clauses.clauses` で条だけを切り出し、`difflib` の一致度で分類（0.97 超を実質同一）。条番号・次章の見出し・終端の語は比較に含めない。1.3 → 1.4 で §11 の見出しが変わっても、本文が同一の §10.5 を変更扱いにしない。`python3 -m doctest .github/scripts/measure_citation_drift.py` でこの凍結本文の対照を実行できる。
 - 条番号は識別子全体を読む。ドシエの `§1.104` の先頭を ACD `§1.10` として数えず、英字の接尾辞や追加の小数部も途中で切らない。小文字の `section N.M` と小項目つきの `§N.M(a)`、文末の `See §1.10.` は読める。`python3 -m doctest .github/scripts/measure_citation_drift.py` で境界例を確認できる。
+- 一致度は全文字を比較する（`autojunk=False`）。200文字以上の条で頻出文字を照合の手掛かりから外すと、先頭1文字だけの変更が「別の条」に落ちる。記述子の持越し比較も同じ `text_similarity` を使う。`--self-test-similarity` の対照は Check 489 でも実行する。
 - **定義は語で照合**する ——番号で推測すると**並べ替えの向きを間違える**
 
 `cited_lines()` は別の条と無い条を引く行を返す。`prepare_version_freeze.py --report` がそれを面ごとに出す。
@@ -41,7 +42,7 @@ canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/AC
 ## Change impact
 
 **版を確定させる日に必ず 1 回回す**（`ACD-1.1-CHANGELIST.md` §0.13 の確定手順）。
-**出力の「別の条」印（一致度 0.15 未満）は、引用を書き換えないかぎり必ず誤りになる。**
+**出力の「別の条」印（一致度 0.15 未満）は再読候補であり、文言の近さだけでは意味の一致・不一致は決まらない。** 過去の一致度の記録は当時の方法による値であり、今回の変更で再測定済みとは扱わない。
 
 ## Audience-specific notes
 
