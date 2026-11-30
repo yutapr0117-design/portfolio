@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+Harvey v Dunbar の第62段落は保証に関する事件で、禁反言によって積極的な権利を取得するという主張の限界を扱う。受益者が草案の約束を直接援用する場面では、その権利の根拠を別に特定する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-17-harvey-v-dunbar-2017-ewca-civ-60-promissory-estoppel-snapshot.txt#L16-L20)。草案で対照する箇所は [1.5草案 §5.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L268-L270) ／ [1.5草案 §7.4](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L356-L358)。 [発行元の資料](https://caselaw.nationalarchives.gov.uk/ewca/civ/2017/60)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
