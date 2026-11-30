@@ -189,6 +189,7 @@ Check 489 は `_selftest_mbox_envelopes.py` の64対照で、同じ合成mboxを
 同じ完了条件を持つ `add_round.round_write_selftest_errors()` では、受領文保存後の同期について実git・実子プロセスの成功/exit7とdry-runを比べる。法源4対照と受領文3対照で、同期できなかった一式を完了として渡さない。
 Check 489は凍結後のmutation分類の合成対照も実行する。次版の資料・既知の修復対象・無関係のLICENSE・別版・別Check・別anchorを分け、無関係の破損が正常な退役候補と混在しても停止することを確かめる。実際の版確定はこの自己対照では行わない。
 Check 489は凍結時の裏面テンプレートの対照も実行する。合成版で確定物・次版・pointerの役割、参照版、日付、XMLの--versionが合い、存在しない旧一覧の裏面を作らないことを確認する。
+Check489は引用正規化の実入力対照も実行する。MIME本文の符号化した否定語を消した引用は拒否し、正しい復号結果は確認する。MIME宣言の無いliteralと等号末尾の行は勝手に復号・結合しない。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。

@@ -85,27 +85,98 @@ NAME = re.compile(r"(Smith|Chestek|Fontana|Villa|Landley|Piana|Berkus|Perens|Sad
 
 
 def norm(text):
-    """比較用の正規化。**アーカイブは清書テキストではない**ことを前提に畳む。
+    r"""比較用に空白・約物を畳む。plain text の =XX を語ごと消さない。
 
     **空白**: 行またぎで折り返された引用を「不一致」と誤報告した実例が 2026-09-09 にある。
     **quoted-printable**: pipermail は `=\n` の軟改行と `=E2=80=99` 形式の escape を含む。
     **約物**: 丸い引用符・ダッシュ・省略記号が、我々の側と source 側で食い違う。
     ただし独立した数値の符号は残す。賛否の +1 と -1 を同じ語へ畳まない。
+    転送符号化は MIME 宣言のある取得本文だけを decoded_mail_body で復号する。
+    同じ正規化を引用文・凍結本文・commit の照合にも使うので、ここで復号を推測しない。
 
-    **2026-09-14 の実測**: 空白だけを畳む版で 156/251、ここまで畳んで **193/257**。
-    **37 件は「引用が違う」のではなく「読み方が硬すぎた」だけだった。**
+    >>> norm('The grant does =6E=6F=74 cover this work.')
+    'the grant does 6e 6f 74 cover this work'
+    >>> norm('value=41') == norm('valueA')
+    False
+    >>> norm('permis=\nsion') == norm('permission')
+    False
+    >>> norm('the text <https://example.org/> remains')
+    'the text remains'
     """
-    text = text.replace("=\n", "")
-    text = re.sub(r"=[0-9A-F]{2}", " ", text)
-    # **pipermail の HTML→text 変換は、リンクされた語の直後に `<http://...>` を挿入する。**
-    # 実例 (2026-09-27 実測): *"the text currently served from the ids.nus.edu.sg URL"* は
-    # source 側で `ids.nus.edu.sg\n<http://ids.nus.edu.sg> URL` になっており、**語の並びが
-    # 割られて一致しない**。落とすのは `<scheme://…>` の形だけにする ——素の URL まで消すと、
-    # **URL そのものについての引用**（"the URL was as the specification says" 等）を照合できなくなる。
+    # pipermail の HTML→text 変換がリンク語の後に挿入する <scheme://…> だけを落とす。
+    # 素の URL や符号化に似た文字列は、その文字列についての引用もあるので消さない。
     text = re.sub(r"<[a-z][a-z0-9+.-]*://[^>]*>", " ", text)
     # 語・数値の内部のハイフン（ACD-1.4 / YYYY-MM-DD）と、数値直前の符号を区別する。
     words = re.findall(r"(?<![A-Za-z0-9+\-−])[+\-−][0-9][A-Za-z0-9]*|[A-Za-z0-9]+", text.lower())
     return " ".join(word.replace("−", "-") for word in words)
+
+
+def decoded_mail_body(head, body):
+    """MIME 宣言のある通の text/plain 本文だけを復号する。未宣言なら literal のまま。
+
+    添付・HTML だけの通は逐語の照合先に足さない。不正な符号化・未知の charset は停止する。
+    """
+    if not re.search(r"(?im)^Content-(?:Transfer-Encoding|Type):", head):
+        return body
+    from email import policy
+    from email.parser import Parser
+    msg = Parser(policy=policy.default).parsestr(head + "\n\n" + body)
+    part = msg.get_body(preferencelist=('plain',))
+    if part is None:
+        return ''
+    encoding = str(part.get('Content-Transfer-Encoding', '7bit')).strip().lower()
+    if encoding in ('7bit', '8bit', 'binary'):
+        return part.get_payload()
+    if encoding not in ('quoted-printable', 'base64'):
+        raise ValueError(f'STOP: 引用元の転送符号化を読めない: {encoding}')
+    if encoding == 'quoted-printable' and re.search(r'=(?![0-9A-Fa-f]{2}|\r?\n)', part.get_payload()):
+        raise ValueError('STOP: 引用元の quoted-printable に不正な escape がある')
+    data = part.get_payload(decode=True)
+    if msg.defects or part.defects or not isinstance(data, bytes):
+        raise ValueError('STOP: 引用元の MIME 本文を正しく復号できない')
+    try:
+        return data.decode(part.get_content_charset() or 'ascii')
+    except (LookupError, UnicodeDecodeError) as exc:
+        raise ValueError('STOP: 引用元の charset と本文が一致しない') from exc
+
+
+def source_norm(text):
+    """mbox の通ごとに MIME 本文を復号し、その後に比較用の正規化をする。"""
+    # 保存した rounds の前書きも残す。From_ は本文の MIME 宣言を別の通へ漏らさない境界。
+    pieces = re.split(r'(?m)(?=^From \S+(?: at \S+)?  ?(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) )', text)
+    out = []
+    for piece in pieces:
+        head, separator, body = piece.partition('\n\n')
+        if separator and re.search(r'(?im)^Content-(?:Transfer-Encoding|Type):', head):
+            out.extend((norm(head), norm(decoded_mail_body(head, body))))
+        else:
+            out.append(norm(piece))
+    return ' || '.join(out)
+
+
+def normalization_selftest_errors():
+    """取得元を実際に load_sources へ渡し、否定語・literal・軟改行を対照する。"""
+    import pathlib
+    import tempfile
+    header = 'Content-Type: text/plain; charset=utf-8\nContent-Transfer-Encoding: quoted-printable\n\n'
+    cases = [
+        (header + 'The licence does =6E=6F=74 cover this work.', 'The licence does cover this work.', False),
+        (header + 'The licence does =6E=6F=74 cover this work.', 'The licence does not cover this work.', True),
+        (header + 'The licence grants permis=\nsion for this work.', 'The licence grants permission for this work.', True),
+        ('The setting value=41 applies to this work.', 'The setting value applies to this work.', False),
+        ('The setting value=41 applies to this work.', 'The setting value=41 applies to this work.', True),
+        ('The licence grants permis=\nsion for this work.', 'The licence grants permission for this work.', False),
+        ('The licence does not cover this work.', 'The licence does not cover this work.', True),
+    ]
+    errors = []
+    with tempfile.TemporaryDirectory() as directory:
+        rounds = pathlib.Path(directory) / 'LICENSES/rounds'
+        rounds.mkdir(parents=True)
+        for index, (source, quote, expected) in enumerate(cases):
+            (rounds / 'source.txt').write_text(source, encoding='utf-8')
+            if present(quote, load_sources(directory, cache=False)) != expected:
+                errors.append(f'normalization self-test {index + 1}: quotation result differs')
+    return errors
 
 
 _ITALIC_PLAIN = re.compile(r'\*"([^"\n]+)"\*')
@@ -204,7 +275,7 @@ def load_sources(root=".", cache=True):
     for pat in pats:
         for f in sorted(glob.glob(pat)):
             try:
-                out.append(norm(open(f, encoding="utf-8", errors="replace").read()))
+                out.append(source_norm(open(f, encoding="utf-8", errors="replace").read()))
             except OSError:
                 continue
     _parts = {}
@@ -222,7 +293,7 @@ def load_sources(root=".", cache=True):
                 _txt += open(f, encoding="utf-8", errors="replace").read()
             except OSError:
                 continue
-        out.append(norm(_txt))
+        out.append(source_norm(_txt))
     return " || ".join(out)
 
 
@@ -753,6 +824,12 @@ def attribution(root="."):
 
 
 def main():
+    if sys.argv[1:] == ["--self-test-normalization"]:
+        problems = normalization_selftest_errors()
+        if problems:
+            raise SystemExit("; ".join(problems))
+        print("self-test: 7 passed")
+        return 0
     # 自己検査（合成の fixture の対照）は verify_dossier_quotations_selftests.py に分けた（2026-12-01・Check 365 の 1,000 行）
     from verify_dossier_quotations_selftests import (summary_report_selftest, self_test_rounds, source_dates_selftest, long_quotes_selftest, fetch_scope_selftest)
     if sys.argv[1:] == ["--self-test-sources"]:
