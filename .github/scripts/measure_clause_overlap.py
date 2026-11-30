@@ -70,7 +70,15 @@ OPERATIVE = {
 
 
 def body(text: str) -> str:
-    return text.split(SEP, 1)[1] if SEP in text else text
+    r"""状態ブロックと終端以後の注記を、条文の語に混ぜない。
+
+    >>> body('Old quotation\n' + SEP + '\nCurrent terms.\nEND OF TERMS\nOld quotation.').strip()
+    'Current terms.'
+    >>> body('Current terms without a status block.')
+    'Current terms without a status block.'
+    """
+    text = text.split(SEP, 1)[1] if SEP in text else text
+    return re.split(r"(?m)^END OF TERMS\b", text, maxsplit=1)[0]
 
 
 def clauses(text: str) -> dict[str, str]:
@@ -303,7 +311,7 @@ _REASON_REF = (r"(?:§|Section )({n})(?!\d)(?:'s own text| gives| explains| stat
 # against.md はファイル単位で外向き: 入口が審査者に読ませる全ラウンド通しの一覧で、版を付けない現在形の行
 # (#133 "ours is stated in the licence itself") は出す版が変わると偽になる。行単位に分けないのは、日付の有無で
 # 近似すると日付を含む #133 を落とすから —— 余分に拾う誤りは 1 行読めば済むが、見落としは偽の主張を提出する。
-_OUTWARD = re.compile(r"(submission[^/]*|review-responses[^/]*|clause-reference|faq|FAQ|comparison|against|objection-map|REVIEWERS[^/]*|"
+_OUTWARD = re.compile(r"(submission[^/]*|review-responses[^/]*|clause-reference(?:-\d+)?|faq|FAQ|comparison|against|objection-map|REVIEWERS[^/]*|"
                       r"SUBMISSION-MATERIALS[^/]*|READY-TO-SUBMIT|QUESTIONS-FOR-COUNSEL[^/]*|QUESTION-INDEX|README|ADOPTING)\.md$")  # QUESTION-INDEX は 2026-11-23 (cd の報告)
 
 
@@ -373,12 +381,12 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
     (初版で 29 件中ほぼ全部が誤検出)。強だけにすると試作 f の誤検出 8 件は消えたが、clause-reference.md の
     「| **8.4** | … 1.4 草案は "as to the Covered Rights" へ改めた」(本物の依拠・句は他の条にも在る) を落とした。
     """
-    rest = _grams(after_all, k)
+    rest = _grams(body(after_all), k)
     grams: dict[str, list[tuple[str, bool]]] = defaultdict(list)
     for sec, (b, a) in changed.items():
         gone = _grams(b, k) - _grams(a, k)
         for g in gone:
-            grams.setdefault(g, []).append((sec, g not in rest))
+            grams[g].append((sec, g not in rest))
     # 外した句の代名詞を先行詞へ置き換えた言い換え (2026-11-12・portfolio-aa が T56 で見つけた穴): 記録は
     #   "alongside them" を "alongside the licences" と書く。代名詞の直前の語 + (冠詞) + 変更前の条にある複数名詞
     _pron = {}
@@ -399,7 +407,7 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
         for ln, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             hit = None
             for g in _gram_list(line, k):
-                for sec, strong in grams.get(g, []):
+                for sec, strong in grams.get(g, ()):
                     if strong or re.search(r"(?<![\d.])" + re.escape(sec) + r"(?![\d])", line):
                         hit = (g, sec, strong)
                         break
