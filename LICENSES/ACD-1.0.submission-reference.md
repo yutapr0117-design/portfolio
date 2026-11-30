@@ -408,10 +408,7 @@ approved texts, its versions 1.1 and 1.2 — is the only approved licence that m
 ([`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md); re-measured 2026-09-28 with German, Italian,
 Spanish and Quebec-French terms as well: no other text refers to them).
 
-The enumerated acts also differ: 0BSD's four verbs do not cover sublicensing, communication
-to the public, public performance or display, rental, or adaptation, which ACD-1.0 Section
-4.2 lists expressly for civil-law jurisdictions where those are distinct exploitation
-rights.
+The enumerated acts also differ: [0BSD](https://opensource.org/license/0bsd) names use, copying, modification and distribution. ACD-1.0 §4.2 separately enumerates sublicensing, communication to the public, performance, display, rental and adaptation. The lists establish an express wording difference. Omission of a distinct verb does not establish that 0BSD prohibits the act.
 
 *Would 0BSD plus a separate patent grant do?* No. A separate instrument does not travel
 with the work, and a downstream recipient has no assurance it exists. The point of Section
