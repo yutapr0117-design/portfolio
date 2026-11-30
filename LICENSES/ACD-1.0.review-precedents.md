@@ -472,7 +472,7 @@ rough consensus… Abstain."*）。手続きの記録として: **Simon Phipps �
 **「Autonomous Commons Dedication」という名前そのものを一度も検査していなかった**（#112）。
 
 **(2) 名前が「どちらか一方」を宣言している。** #110 で記録したとおり、Chestek 氏（委員・元委員長）は
-*"Which is it, a dedication to the public domain or a license? You can't have it both ways."*
+[*"Which is it, a dedication to the public domain or a license? You can't have it both ways."*](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt#L26-L27)
 と問う。**我々の名前は "Dedication" と言い切っている** —— 一方 §4 は licence であり、
 §4.4 は独立の許諾だと述べる。**反論が来る前に、名前の側で片方に賭けてしまっている。**
 
