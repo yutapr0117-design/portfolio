@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-11-28
+last-updated: 2026-11-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -114,21 +114,22 @@ scope.
 **They answer a different question, and for their question they are better.** Theirs is *how do
 I license a model?* If that is the question, OpenMDW is the better instrument today — it names
 the artefacts a model release consists of, it has an institutional steward, and it has been
-through counsel. ACD-1.0's question is *how do I release any work so that machine processing of
+through counsel. ACD's question is *how do I release any work so that machine processing of
 it is unencumbered?*, and it reaches models only because a model is a work.
 
 **Where their coverage exceeds ours.** OpenMDW licenses **trade secret rights** expressly;
-ACD-1.0's Covered Rights (§1.5) do not reach them. For weights protected by confidentiality
+ACD-1.4's Covered Rights (§1.5) do not name them, and whether "any right of similar effect" reaches them
+is not settled by the text. For weights protected by confidentiality
 rather than copyright, that is a gap on our side. (Whether licensing a trade secret has legal
 effect was itself questioned in OpenMDW's review, so the point is contested, not settled.)
 
-**Where ours differs.** ACD-1.0 imposes no condition at all, where OpenMDW requires the agreement
-and notices to be retained and MG-BY requires attribution and a modification notice. ACD-1.0 has
-no patent retaliation, where OpenMDW and MG-BY terminate on suit — deliberate, since a
+**Where ours differs.** ACD-1.4 imposes no condition upon a recipient in respect of the Work (§10.1),
+where OpenMDW requires the agreement and notices to be retained and MG-BY requires attribution and
+a modification notice. ACD-1.4 has no patent retaliation (§8.2), where OpenMDW and MG-BY terminate on suit — deliberate, since a
 termination trigger is a condition, but many reviewers regard defensive termination as a feature.
 And ModelGo **excludes** models derived by distillation or synthetic data generation from its
-Derivative Materials, where ACD-1.0 §8.4 grants toward "any model, parameter set, weight,
-embedding, or output" of Computational Use. That last axis is where the three are genuinely in
+Derivative Materials, where ACD-1.4 §8.4 grants toward "any model, parameter set, weight,
+embedding, output, or other data" resulting from Computational Use of the Work. That last axis is where the three are genuinely in
 tension rather than merely adjacent.
 
 **The proliferation question this raises.** Not "is ACD-1.0 different from OpenMDW and ModelGo"
@@ -627,10 +628,10 @@ and it is why the text is byte-identical for every adopter.
 
 | Adopter | Why not the nearest OSI-approved option |
 |---|---|
-| A research group publishing a corpus intended to be trained on | MIT-0 / 0BSD / Unlicense are silent on text-and-data-mining and on the EU sui generis database right. Silence is not permission where an opt-out regime exists; ACD-1.0 §6 affirmatively permits and makes no reservation |
-| A standards body publishing a reference implementation | The public-domain-like effect is wanted **together with** a patent grant. CC0's exclusion of patents is precisely what stopped it at OSI; ACD-1.0 §8 grants, and §8.4 reaches the trained model and its outputs |
-| A publisher of machine-generated artefacts | MIT/BSD assume a copyright exists to license. Where authorship may not subsist at all, that assumption is the problem; ACD-1.0 §9 makes the permissions independent of whether any right subsists |
-| A public-sector or civic-data publisher in a jurisdiction where waiver is ineffective | A bare dedication can fail outright in such jurisdictions. ACD-1.0 §3 falls back rather than failing |
+| A research group publishing a corpus intended to be trained on | MIT-0 / 0BSD / Unlicense are silent on text-and-data-mining and on the EU sui generis database right. Silence is not permission where an opt-out regime exists; ACD-1.4 §6 affirmatively permits and makes no reservation |
+| A standards body publishing a reference implementation | The public-domain-like effect is wanted **together with** a patent grant. CC0's exclusion of patents is precisely what stopped it at OSI; ACD-1.4 §8 grants, and §8.4 reaches models and outputs resulting from Computational Use of the Work |
+| A publisher of machine-generated artefacts | MIT/BSD assume a copyright exists to license. Where authorship may not subsist at all, that assumption is the problem; ACD-1.4 §9 makes the permissions independent of whether any right subsists |
+| A public-sector or civic-data publisher in a jurisdiction where waiver is ineffective | A bare dedication can fail outright in such jurisdictions. Under ACD-1.4, §3.3 waives where surrender is not permitted, and §4 grants the same rights independently of §3 and not as a fallback for it (§4.4), so a recipient does not depend on the surrender working (2026-11-30: this row said "§3 falls back rather than failing") |
 | Anyone shipping assets with embedded metadata (images, audio, models) | The status of embedded metadata is usually left unstated. ACD-1.4 §1.3 (§1.2 in 1.0) includes data, metadata and audiovisual material in the defined Work |
 
 None of these depend on anything about my project. Each is a gap that exists for the adopter
