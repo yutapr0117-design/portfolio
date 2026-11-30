@@ -24,6 +24,8 @@ python3 .github/scripts/check_repository_consistency.py # Check 504
 
 ## Constraints
 
+Check 504b は4つの合成履歴で、門の文/指示文を変更して戻した履歴は拒否し、固定内容が不変の履歴と区切りの外の説明追記だけは許容することを確かめる。
+
 - 門の文は 8 つの句（結果を見た後に選んだ門・落ちたら・1.4 のまま・3 つ目の門は作らない・1 回だけ・PARTLY LISTED・全員一致・別の agent）を持つ。
 - 印（GATE-PIN）と結果（GATE-RESULT）は 1 個ずつ。結果が在れば数え直せない。
 

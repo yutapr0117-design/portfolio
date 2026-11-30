@@ -106,14 +106,67 @@ def pin_problems(v: str) -> list[str] | None:
     return out
 
 
+def _gate_material_sha(text: str) -> str:
+    """門の文と指示文だけ。結果・固定印・説明の追記を固定内容の変更と数えない。"""
+    return _sha(_block(text, "GATE-TEXT") or "") + _sha(_block(text, "GATE-PROMPT") or "")
+
+
+def fixed_material_history_selftest_errors() -> list[str]:
+    """一時gitで4つの固定対象を照合し、結果/説明だけの追記と区別する。"""
+    import os
+    import sys
+    import tempfile
+    from unittest.mock import patch
+    bad = []
+    for case in ("unchanged", "gate-text", "prompt", "outside-note"):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            lic = root / "LICENSES"
+            lic.mkdir()
+            (lic / "ACD-9.9-DRAFT.txt").write_text("header\n" + "-" * 80 + "\n  1.1 Fixture.\n", encoding="utf-8")
+            (lic / "CHANGES-ACD-9.9.txt").write_text("Fixture changes.\n", encoding="utf-8")
+            gate = lic / "ACD-9.9-GATE.md"
+            original = ("<!-- GATE-TEXT -->\nFixed gate.\n<!-- /GATE-TEXT -->\n"
+                        "<!-- GATE-PROMPT -->\nFixed instructions.\n<!-- /GATE-PROMPT -->\n"
+                        "<!-- GATE-RESULT: none -->\n")
+            gate.write_text(original, encoding="utf-8")
+
+            def git(*args: str, day: str = "1999-12-31"):
+                env = dict(os.environ, GIT_AUTHOR_DATE=day + "T00:00:00Z", GIT_COMMITTER_DATE=day + "T00:00:00Z")
+                return subprocess.run(["git", "-c", "user.name=Offline fixture", "-c", "user.email=fixture@example.invalid",
+                                       "-c", "commit.gpgsign=false", *args], cwd=root, check=True, capture_output=True, env=env)
+
+            git("init", "--quiet")
+            git("add", ".")
+            git("commit", "--quiet", "-m", "initial synthetic materials")
+            if case != "unchanged":
+                changed = original + "\nResult explanation only.\n" if case == "outside-note" else original.replace(
+                    "Fixed gate." if case == "gate-text" else "Fixed instructions.", "Changed fixed material.")
+                gate.write_text(changed, encoding="utf-8")
+                git("add", ".")
+                git("commit", "--quiet", "-m", "synthetic change", day="2000-01-03")
+                if case != "outside-note":
+                    gate.write_text(original, encoding="utf-8")
+                    git("add", ".")
+                    git("commit", "--quiet", "-m", "restore synthetic material", day="2000-01-04")
+            with patch.object(sys.modules[__name__], "ROOT", root):
+                found = _moved_after("9.9", "2000-01-01")
+            if bool(found) != (case in ("gate-text", "prompt")):
+                bad.append(f"fixed material history self-test {case}: {found}")
+    return bad
+
+
 def _moved_after(v: str, since: str) -> list[str]:
-    """印の since (UTC の日) より後に書かれた commit で、本文か一覧の中身が動いていればその file。
+    """印の since (UTC の日) より後に書かれた commit で、本文・一覧・門の文・指示文の中身が動いていればその file。
 
     author の日で見る (rebase merge は committer の日を替える)。**限界**: author の日は書き換えられるので、印と commit の日の両方を
     昔にした形は見えない。その形でも sha が変わるので、印の差分は必ず残る。
     """
     out = []
-    for rel, sha in ((f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha)):
+    files = [(f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha)]
+    if gate_file(v).exists():
+        files.append((f"LICENSES/ACD-{v}-GATE.md", _gate_material_sha))
+    for rel, sha in files:
         log = subprocess.run(["git", "log", "--format=%H %aI", "--", rel], cwd=ROOT, text=True, capture_output=True).stdout.split("\n")
         now = sha((ROOT / rel).read_text(encoding="utf-8"))
         for ln in filter(None, log):
