@@ -421,7 +421,7 @@ def run(ctx):
         ("frontmatter の日付と別の行", _h507("last-updated: 2026-12-01\naudience: a\n", "last-updated: 2026-11-30\naudience: o\n",
                                          "last-updated: 2026-12-02\naudience: b\n"), None),
     ]
-    _bad507 = _sm507.revert_selftest_errors()
+    _bad507 = _sm507.revert_selftest_errors() + _sm507.command_mode_errors()
     for _name507, _text507, _want507, *_path507 in _cases507:
         _out507, _unres507 = _sm507.resolve_numbers_only(_text507, path=_path507[0] if _path507 else None)
         _got507 = _out507[2:-2] if _out507 else None
@@ -432,7 +432,7 @@ def run(ctx):
         _bad507.append("統合前の検証結果の完全性を調べる対照が失敗")
     check(
         not _bad507,
-        f"Check 507: safe_merge.py --reland の衝突の解き方が、作った {len(_cases507)} つの塊を期待どおりに解く (古い行を足さない・決められない塊は止める)",
+        f"Check 507: safe_merge.py --reland の衝突の解き方が、作った {len(_cases507)} つの塊を期待どおりに解き、操作モードの20対照も通る (古い行を足さない・決められない塊は止める)",
         f"Check 507: safe_merge.py --reland の衝突の解き方が期待と違う: {_bad507} —— 解き方を誤ると、古い行が戻る・行が二重になる形が緑のまま "
         "main に入る (2026-11-29 の #4367 の載せ直しで B1〜B3 が 2 行ずつになった)。resolve_numbers_only の表の分岐を直す",
     )
