@@ -61,6 +61,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from measure_clause_overlap import clauses  # noqa: E402
+from scan_draft_terms import GROUP, reference_targets  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RULE = "-" * 80
@@ -76,7 +77,69 @@ STANDARD = re.compile(r"\b(reasonabl[ey]|substantial(?:ly)?|material(?:ly)?(?= (
 MODAL = re.compile(r"\b(shall|must|will)\b", re.I)
 ARCHAIC = re.compile(r"\b(herein|hereunder|hereby|hereto|thereof|therein|thereunder|aforesaid|aforementioned|said(?= [a-z]+\b(?! that)))\b", re.I)
 PRIORITY = re.compile(r"\b(subject to|notwithstanding|despite|prevails? over|takes? precedence over|does not (?:narrow|limit|affect|reduce))"
-                      r" (?:anything in |any provision of |the |)Sections? (\d+(?:\.\d+)?)", re.I)
+                      r" (?:anything in |any provision of |the |)Sections? (" + GROUP + r")", re.I)
+PRIORITY_SOURCE = re.compile(r"\bSections? (" + GROUP + r")\s+(?:(?:is|are|shall be|will be)\s+)?$", re.I)
+BARE_PRIORITY = re.compile(r"\bSections? (" + GROUP + r") (?:prevails?|takes? precedence)\b(?! over\b)", re.I)
+NEGATED_PRIORITY = re.compile(r"\b(?:not|never|neither|without(?: being)?)(?: (?:necessarily|ever))?\s+$", re.I)
+
+
+def priority_graph(flat: dict[str, str]):
+    """明示された主語と向きを保つ。辺は下位の条から優先する条へ向ける。
+
+    >>> _, edges = priority_graph({'1.1': 'This rule prevails over Section 2.1.', '2.1': 'Subject to Section 1.1.'})
+    >>> dict(edges)
+    {'2.1': {'1.1'}}
+    >>> _, edges = priority_graph({'1.1': 'This rule does not affect Section 2.1.', '2.1': 'This rule does not narrow Section 1.1.'})
+    >>> dict(edges)
+    {}
+    >>> _, edges = priority_graph({'1.1': 'Section 2.1 is subject to Section 3.1.', '2.1': '', '3.1': ''})
+    >>> dict(edges)
+    {'2.1': {'3.1'}}
+    >>> _, edges = priority_graph({'1.1': 'Subject to Section 2.1(a).', '2.1': ''})
+    >>> dict(edges)
+    {'1.1': {'2.1(a)'}}
+    >>> _, edges = priority_graph({'1.1': 'This rule is not subject to Section 2.1.'})
+    >>> dict(edges)
+    {}
+    >>> _, edges = priority_graph({'1.1': 'This rule is not only subject to Section 2.1.'})
+    >>> dict(edges)
+    {'1.1': {'2.1'}}
+    """
+    def nodes(group):
+        out = set()
+        for target in reference_targets(group, set(flat)):
+            if target.isdigit():
+                out.update({k for k in flat if k.split('.')[0] == target} or {target})
+            else:
+                out.add(target)
+        return out
+
+    mentions, edges = [], defaultdict(set)
+    for k, v in flat.items():
+        for match in PRIORITY.finditer(v):
+            if NEGATED_PRIORITY.search(v[:match.start()]):
+                continue
+            named = PRIORITY_SOURCE.search(v[:match.start()])
+            sources = nodes(named[1]) if named else {k}
+            targets = nodes(match[2])
+            mentions.append((k, v[named.start() if named else match.start():match.end()]))
+            relation = match[1].lower()
+            if relation.startswith('does not '):
+                continue  # 非干渉を優先の辺へ変えない。読む句の一覧には残す。
+            for source in sources:
+                for target in targets:
+                    if relation == 'subject to':
+                        edges[source].add(target)
+                    else:
+                        edges[target].add(source)
+        for match in BARE_PRIORITY.finditer(v):
+            if NEGATED_PRIORITY.search(v[:match.start()]):
+                continue
+            mentions.append((k, match.group()))
+            for target in nodes(match[1]):
+                if target != k:  # 自身が prevails と言うだけでは、何に優先するかは指定していない。
+                    edges[k].add(target)
+    return mentions, edges
 
 
 def defined_terms(text: str) -> dict[str, str]:
@@ -210,6 +273,11 @@ def main(argv: list[str]) -> int:
         print(f"# {path.name}: 本文の語が 2 通りに読める候補 (代名詞の先行詞・列挙の後の修飾・5 人の帯・THIRD §19 の入力)")
         split_candidates(cl)
         return 0
+    try:
+        priority_mentions, edges = priority_graph(flat)
+    except ValueError as exc:
+        print(f'STOP: {exc}', file=sys.stderr)
+        return 2
     print(f"# {path.name}: 条 {len(cl)}・定義語 {len(terms)} ({', '.join(sorted(terms))})")
     found: dict[str, list[str]] = defaultdict(list)
 
@@ -311,11 +379,8 @@ def main(argv: list[str]) -> int:
         if not uses:
             found["c"].append(f"「{t}」 (§{k} で定義・他の条で使われない)")
     # (j) 優先の連鎖
-    edges = defaultdict(set)
-    for k, v in flat.items():
-        for m in PRIORITY.finditer(v):
-            edges[k].add(m.group(2))
-            found["j"].append(f"§{k} 「{m.group(1)} Section {m.group(2)}」")
+    for k, phrase in priority_mentions:
+        found['j'].append(f'§{k} 「{phrase}」')
 
     def reach(a, b, seen=()):
         return any(n == b or (n not in seen and reach(n, b, seen + (n,))) for n in edges.get(a, ()))
