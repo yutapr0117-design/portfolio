@@ -33,7 +33,6 @@
 """
 import argparse
 import collections
-import glob
 import os
 import re
 import statistics
@@ -59,12 +58,14 @@ def fetch(months):
                 continue
             req = urllib.request.Request(URL.format(lst, mon), headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=60) as r:
-                open(path, "w", encoding="utf-8").write(r.read().decode("utf-8", "replace"))
+                blob = r.read().decode("utf-8", "replace")
+            with open(path, "w", encoding="utf-8") as out:
+                out.write(blob)
             print("fetched", lst, mon, file=sys.stderr)
 
 
 def split_parts(msg):
-    """**3 つに分ける** —— body（読み手の画面に出る本文）/ attached（添付として届いたもの）/
+    r"""**3 つに分ける** —— body（読み手の画面に出る本文）/ attached（添付として届いたもの）/
     prose（その人が新しく書いた散文）。
 
     **⚠ 2026-09-17 の訂正。** 初版は `delivered` を「受け手の inbox に届いた本文全体」と
@@ -77,17 +78,24 @@ def split_parts(msg):
 
     `delivered` は body+attached の合計として残す（アーカイブを読む人が出会う量であり、
     それも真の問いに答える）が、**どちらの数かを呼び分ける。**
+
+    >>> split_parts('From: author\n\nOwn five words are here.\n  > quoted words')[1]
+    'Own five words are here.'
+    >>> split_parts('From: author\n\nOwn five words are here.\n-- \nSignature words')[1]
+    'Own five words are here.'
+    >>> split_parts('From: author\n\n-------------- next part --------------\nAttachment')[1:]
+    ('', 0, 5)
     """
     body = msg.split("\n\n", 1)[1] if "\n\n" in msg else ""
     delivered = len(body.split())
     cut = body.find("-------------- next part")
-    head = body[:cut] if cut > 0 else body
+    head = body[:cut] if cut >= 0 else body
     kept = []
     for line in head.split("\n"):
         s = line.rstrip()
-        if s.startswith(">"):
+        if s.lstrip().startswith(">"):
             continue
-        if s.startswith("-- ") or s.startswith("_______"):
+        if s == "--" or s.startswith(("-- ", "_______")):
             break
         if s.strip().startswith("----- "):
             break
@@ -106,13 +114,16 @@ def measure(months):
     for lst in LISTS:
         for mon in months:
             path = os.path.join(CACHE, f"{lst}-{mon}.txt")
-            if not os.path.exists(path):
-                continue
-            blob = open(path, encoding="utf-8", errors="replace").read()
-            for msg in [("From " + m) for m in re.split(r"\nFrom ", blob)]:
-                frm = re.search(r"^From: ([^\n]+)", msg, re.M)
+            with open(path, encoding="utf-8", errors="replace") as source:
+                blob = source.read()
+            if not blob.startswith("From "):
+                raise ValueError(f"{path}: mbox メッセージを読めない（空・不正な取得物）")
+            messages = 0
+            for msg in re.split(r"(?m)^From ", blob)[1:]:
+                frm = re.search(r"^From: ([^\n]+)", msg.split("\n\n", 1)[0], re.M)
                 if not frm:
                     continue
+                messages += 1
                 delivered, prose, inbox, attached = split_parts(msg)
                 if len(prose.split()) < 5 and delivered < 20:
                     continue
@@ -127,6 +138,8 @@ def measure(months):
                     wps=(words / len(sents) if sents else 0),
                     wpp=(words / len(paras) if paras else 0),
                     ours=bool(OURS.search(frm.group(1)))))
+            if not messages:
+                raise ValueError(f"{path}: 差出人を持つ mbox メッセージがない")
     return rows
 
 
@@ -136,14 +149,24 @@ def main():
     ap.add_argument("--months", default=",".join(DEFAULT_MONTHS))
     args = ap.parse_args()
     months = tuple(m.strip() for m in args.months.split(",") if m.strip())
-    if args.fetch:
-        fetch(months)
-    rows = measure(months)
+    if not months or len(set(months)) != len(months):
+        print("STOP: --months には重複しない月を1つ以上指定する", file=sys.stderr)
+        return 1
+    try:
+        if args.fetch:
+            fetch(months)
+        rows = measure(months)
+    except (OSError, ValueError) as exc:
+        print(f"STOP: 指定した全リスト・月の入力を読めない: {exc}", file=sys.stderr)
+        return 1
     if not rows:
-        print("no messages measured — run with --fetch", file=sys.stderr)
+        print("STOP: 指定窓に測定対象のメッセージがない", file=sys.stderr)
         return 1
     ours = [r for r in rows if r["ours"]]
     oth = [r for r in rows if not r["ours"]]
+    if not ours or not oth:
+        print(f"STOP: 比較する両母集団が必要 (ours {len(ours)} / others {len(oth)})", file=sys.stderr)
+        return 1
     med = lambda pop, k: statistics.median([r[k] for r in pop])
     pct = lambda v, k: 100 * sum(1 for x in sorted(r[k] for r in oth) if x < v) / len(oth)
     print(f"window: {', '.join(months)}   messages: {len(rows)} "
@@ -166,9 +189,11 @@ def main():
         cnt[key] += 1
     rank = sorted(tot.items(), key=lambda x: -x[1])
     ourrank = [i for i, (k, _) in enumerate(rank, 1) if k == "OURS"]
+    total_words = sum(tot.values())
+    prose_share = f"{100 * tot['OURS'] / total_words:.1f}%" if total_words else "n/a (no prose words)"
     print(f"\ntotal prose words per participant — our rank: "
-          f"{ourrank[0] if ourrank else 'n/a'} of {len(rank)}   "
-          f"share of all prose words: {100*tot['OURS']/sum(tot.values()):.1f}%   "
+          f"{ourrank[0] if ourrank and total_words else 'n/a'} of {len(rank)}   "
+          f"share of all prose words: {prose_share}   "
           f"share of all messages: {100*cnt['OURS']/sum(cnt.values()):.1f}%")
     for i, (k, v) in enumerate(rank[:8], 1):
         print(f"  {i:>2} {k[:34]:36}{cnt[k]:>4} msgs{v:>8} words")

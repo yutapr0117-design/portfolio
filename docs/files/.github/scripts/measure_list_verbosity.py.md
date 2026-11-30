@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_list_verbosity.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.85 (測定結果) / LICENSES/rounds/2026-09-15-offlist-nick-vidal-round3.txt (問いの出所) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md B14
 ---
 
@@ -23,16 +23,17 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.85 (測定結果) / LICENSE
 
 ## How
 
-**長さを 2 つに分けて数えるのが要点である。**
+**アーカイブに展開される量・画面の本文・新しい散文を分けて数える。**
 
 | 指標 | 何を数えるか | 何の問いに答えるか |
 | :-- | :-- | :-- |
-| **delivered** | 受け手の inbox に届いた本文全体（貼り付けた条文・引用を含む）| **時間と注意を消費するのはこちら** |
-| **prose** | その人が新しく書いた散文だけ（引用行 `>`・署名・フッタ・MIME の次パート以降を除く）| **「長い文章を書く人か」を見るのはこちら** |
+| **delivered** | 公開アーカイブへ展開された本文・引用・添付の量 | アーカイブの読み手が出会う量 |
+| **inbox** | `next part` より前の本文 | 読み手の画面に出る本文の量 |
+| **prose** | その人が新しく書いた散文だけ（字下げを含む引用行 `>`・署名・フッタ・MIME の次パート以降を除く）| **「長い文章を書く人か」を見るのはこちら** |
 
 **片方だけで語ると、有利にも不利にも見せられる。** 実例: 2026-08-26 の ACD 投稿は
-**delivered 5,778 語 / prose 867 語**（条文を本文へ貼り付けたため）。**どちらも真だが、
-答える問いが違う。**
+**delivered 5,778 語 / inbox 867 語 / prose 867 語**（条文は添付されており、本文へ貼られたのではない）。
+これはスクリプトの 2026-09-17 の訂正に対応する当時の記録であり、今回の修正による再測定値ではない。
 
 密度の代理指標は **1 文あたりの語数**と **1 段落あたりの語数**。
 **短い文・短い段落は読みやすさの側**なので、**「長い」と「密である」は別に測る**。
@@ -43,6 +44,7 @@ steward の From 行は pipermail が日本語表示名を RFC 2047 で符号化
 ```
 python3 .github/scripts/measure_list_verbosity.py --fetch
 python3 .github/scripts/measure_list_verbosity.py --months 2026-June,2026-July
+python3 -m doctest .github/scripts/measure_list_verbosity.py
 ```
 
 ## Constraints
@@ -51,6 +53,8 @@ python3 .github/scripts/measure_list_verbosity.py --months 2026-June,2026-July
   入れない」と定めている。`verify_dossier_quotations.py` / `measure_clause_clarity.py` と同じ扱い。
 - **窓を変えたら結果も変わる。** 既定は 2026-07〜09 で、§1.85 の数はその窓のものである。
   **別の窓の数を §1.85 の数として引かないこと。**
+- 指定する月は重複しない。全リスト・全月の mbox が必要で、未取得・空・不正な取得物は統計を出す前に停止する。取得失敗も成功として出力しない。
+- 比較には ours / others の両方の母集団が必要である。片方だけなら中央値・百分位・順位の表を出さず停止する。添付だけの投稿で prose の総語数が 0 の場合、prose の割合と順位は `n/a` と示す。
 - **比較は弁明ではない。** 「他にも長い人がいる」は、我々が短くする理由を消さない
   （§1.85 の「この節が establish しないこと」）。
 
@@ -59,6 +63,7 @@ python3 .github/scripts/measure_list_verbosity.py --months 2026-June,2026-July
 - 指標の定義（delivered / prose の切り方、密度の代理指標）を変えたら、
   **`review-corpus.md` §1.85 の表も同じ commit で測り直す。** 数字だけ動かして定義を据え置くと、
   `measure_clause_clarity.py` が直した当の欠陥（**方法が記録されていない数字**）を作り直すことになる。
+- 2026-11-30 の修正は既存の定義に合わせた境界処理である（字下げ引用、標準の `-- ` 署名区切り、先頭の添付境界）。過去の実測表は更新していない。再実行した結果は対象窓・入力とともに新しい測定として記録する。
 
 ## Audience-specific notes
 
