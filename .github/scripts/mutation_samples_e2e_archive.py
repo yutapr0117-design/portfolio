@@ -558,7 +558,11 @@ E2E_MUTATIONS_ARCHIVE = [
         "test": "Every non-home Speakable cssSelector resolves to real elements (AIO accuracy)",
     },
     {
-        "name": "絞り込み select の focus 復元用 id が外れる — main.js _renderCore の復元は **id を鍵にする**ので、id を失ったコントロールだけが取り残されて change のたび focus が body へ落ちる。キーボード利用者は絞り込みを 1 段変えるたびに文書先頭へ戻され、**2 回目以降の操作ができない**。Check 422 は静的に id の存在を守るが、こちらは復元が実際に働くことを見る",
+        "name": "絞り込み select の focus 復元用 id が外れる — main.js _renderCore の復元は **id を鍵にする**ので、id を失ったコントロールだけが取り残されて change のたび focus が body へ落ちる。キーボード利用者は絞り込みを 1 段変えるたびに文書先頭へ戻され、**2 回目以降の操作ができない**。Check 422 は静的に id の存在を守るが、こちらは復元が実際に働くことを見る。"
+                "[訂正 2026-11-30・d7] いまの onchange は全再描画しない (表示だけの操作として部分更新する) ので、id が無くても focus は select に残る —— "
+                "select を aria-label で探す形の test に当てると、この mutation は SURVIVED だった。caught になるのは test が id で select を探す "
+                "(getElementById が null を返し evaluate が TypeError で落ちる) からで、守っているのは id の在否 (onchange を全再描画へ戻したときに復元の鍵が要る) であり、"
+                "復元が働くことではない",
         "file": ROOT / "js" / "apps.js",
         "find": "                        id: 'task-filter-priority',\n",
         "replace": "",

@@ -130,8 +130,11 @@ E2E_MUTATIONS_ARCHIVE3 = [
     {
         "name": "behavior: pomodoro getDuration の live-state 参照 (#134) の喪失 — pomodoro-page.js getDuration の `State.get()...settings` を render 毎キャプチャの stale closure `pomo.settings` へ戻す → 稼働中に集中時間を変えても complete() の remainingSec リセットが旧設定値を使う (getRemaining #121 と同根の stale-closure バグ。既存 mid-run test に対応する mutation が未登録だった safety-net 補強の非 vacuity 検証)",
         "file": ROOT / "js" / "pomodoro-page.js",
-        "find": "const settings = State.get().appsData.pomodoro.settings;",
-        "replace": "const settings = pomo.settings;",
+        # [FIX 2026-11-30・d7] 旧 replace の `pomo.settings` は getDuration の scope に `pomo` が無く、mutation の後は ReferenceError
+        #   (「pomo is not defined」) で test が落ちて caught だった —— 名乗った「古い設定を使う」は一度も測られていなかった (e2e の
+        #   捕捉の種類が other で出た)。factory の作成時の settings を握る形にすると、test は expect (Expected 02:00 / Received 25:00) で落ちる
+        "find": "    function getDuration(mode) {\n        // [FIX] live state を読む (getRemaining と同根の stale-closure 対策): startTimer の\n        // interval は start() 時の closure に固定され、その closure の `pomo.settings` は稼働中に\n        // 設定変更されても古いまま。complete() が getDuration で remainingSec をリセットする際に\n        // 旧設定値を使うバグになるため、必ず最新 settings を参照する。\n        const settings = State.get().appsData.pomodoro.settings;",
+        "replace": "    const _renderSettings = State.get().appsData.pomodoro.settings;\n    function getDuration(mode) {\n        // [FIX] live state を読む (getRemaining と同根の stale-closure 対策): startTimer の\n        // interval は start() 時の closure に固定され、その closure の `pomo.settings` は稼働中に\n        // 設定変更されても古いまま。complete() が getDuration で remainingSec をリセットする際に\n        // 旧設定値を使うバグになるため、必ず最新 settings を参照する。\n        const settings = _renderSettings;",
         "test": "completion uses the latest focus-duration",
     },
     {
