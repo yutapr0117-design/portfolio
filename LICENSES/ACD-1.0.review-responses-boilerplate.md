@@ -325,18 +325,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 > **English:**
 >
 > It restricts the Dedicator, not You. Section 5.2 is a covenant by the
-> Dedicator. In the texts fixed so far (1.0 to 1.3) it reads: I will not apply a
-> technological measure that restricts access to or use of the Work, and I will not invoke anti-circumvention law
-> against You. The 1.4 draft keeps the second half and narrows the first: the
-> Dedicator may put a measure on its own server, but asserts no right in it — the
-> shape of GPL-3.0 §3, which forbids no DRM but waives the legal power to stop
-> circumvention.
->
-> Nothing stops You from applying whatever measures You like to Your own copy or
-> Your own distribution — Section 4.5 permits distribution "under any terms You
-> choose", which includes technically restrictive ones. This instrument does not
-> reach downstream conduct at all, which is what makes it different from a
-> copyleft term that forbids DRM.
+> Dedicator. In versions 1.0–1.3 the promise addressed applying a technological measure. Frozen ACD-1.4 §5.2(a) addresses asserting rights in a restrictive measure or invoking anti-circumvention law against You. A distributor can also be a Dedicator for material it dedicates. Section 4.5 expressly preserves the §5 limits for that material; identify the actor and the material before answering a downstream DRM question.
 
 **なぜこう答えるか**: この誤読は**高確率で起きる**。「anti-DRM 条項」という語から copyleft 型の下流制限（GPLv3 §3 のような）を連想されるためである。**「Dedicator を縛る covenant であって You を縛る条件ではない」**を一文目で言い切る。
 
