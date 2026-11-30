@@ -357,8 +357,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 > What You may do is governed by Section 4.5, which expressly permits You to
 > distribute "under any terms You choose, including terms that impose conditions
 > upon Your own recipients and including terms that are incompatible with these."
-> Section 4.6 then confirms that Your added terms govern what You give and do not
-> cut Your recipients off from this Dedication in respect of the Work itself.
+> Section 4.6 preserves what the original Dedicator gave. Under the last sentence of §4.5, a distributor that dedicates its own contribution also remains bound by §5 as to that material. The answer for a mixed distribution therefore depends on which component the additional term covers.
 
 ### Q28. §7（sui generis データベース権）は §3・§4 で足りるのでは
 
