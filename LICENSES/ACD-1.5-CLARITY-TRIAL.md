@@ -423,7 +423,12 @@ cb が全年の決める側の通に、拘束・承継人・禁反言・受益�
 
 **逆側**: (1) 理由の文は作用しない語で、Chestek 氏の *"excessively wordy"* と Piana 氏の *"the addition of aspirational language in legal text"* の向きからは、外す方が当たりにくい（`ACD-1.0.objection-map.md` の 2 行）。(2) Behlendorf 氏の文は出力の文に向き、許しの明示そのものには向いていない。1.4 の §6.4 は *"no enforceable claim arises against You"* の効果のある約束で、力説ではない（n8 では 2.5(a) と 4.1 に分かれた）。当たりうるのは 1.4 §9 の表明しない旨の文の方（cb が reviewer-positions に足す）。(3) gcc の出力と違い、モデルの出力に権利が生じるかは法域で割れている（`review-readings-7.md` §1.487）。「言う必要が無い」の前提が、ACD の題材では成り立ちにくい。
 
-**門の後に見ること**: n8 の 3.2（1.4 の §9）と 2.5(a)・4.1（1.4 の §6.4）の文が、効果を持つ文か表明だけの文かを 1 文ずつ分ける。理由の文を戻すなら、本文ではなく逐条リファレンスに置く案と比べる。採否は合議。次の番号は T173。
+**文ごとの仕分け（2026-11-30・72 が n8 の本文で先に済ませた）**: Behlendorf 氏の型（効果の無いことを力説する）に当たりうるかで、計算の利用と成果物と機械生成物を述べる n8 の文を分けた。
+- **効果を持つ文（当たりにくい）**: 2.5(a) *"any Covered Right, in respect of any use of the Work or of any Result"*（主張・行使しない約束で、7.2 で承継人も縛る）、4.1 第 1 文 *"no condition, obligation, or restriction upon You in respect of the Work or of any Result"*（成果物に表示・開示の義務を負わせない）、3.2 第 2 文 *"You need not determine which parts of the Work are so generated, and no permission given here depends on the answer."*（許しが判定に依る、という読みを止める）。OpenMDW の「出力はライセンスの対象でない」は範囲の言明で、これらは約束・無条件・解釈の規則として働く。gcc の出力と違い、モデルの成果物に Dedicator の権利が及ぶかは争いうるので、約束が空ではない。
+- **表明・確認の文（当たりうる）**: 2.2 第 3 文 *"The licence includes any Computational Use of the Work."*（第 2 文の *all Covered Rights for any purpose whatsoever* で足りるので法的には重なる —— 1.4 §6.5 が理由を述べていた文で、n8 は理由を外した）、3.2 第 3 文 *"Where a right this Dedication reaches subsists, or is later held to subsist, this Dedication applies to it."*（2.1・2.2 が既に届く権利の全部を扱うので確認）、3.2 第 1 文の前半 *"makes no representation that any right subsists"*（1.4 の §9.2 と同じ語・8.1 の保証の否認と重なる表明）。3.2 第 1 文の後半 *"and asserts none in it"* は効果を持つが 2.5(a) と重なる。
+- **読み（72）**: 当たりうる 3 つのうち、2.2 第 3 文は B9（機械学習の明示）の答えそのもので、外すと「学習を許すか」の問いに本文が直接に答えなくなる。3.2 第 3 文と第 1 文の前半は、外しても効果は変わらない側。門の後の議題では、(i) 3 つを残し理由を逐条リファレンスへ、(ii) 3.2 の 2 つを外す（語数 −30 ほど・B3）、(iii) 変えない、を比べる。**逆側**: 3.2 第 3 文は「後で権利が在るとされた部分」にも届くと明示し、受け手の「後から権利が出てきたら許しの外か」の不安に本文で答える文 —— 確認の文の価値は読み手の側に在る。
+
+**門の後に見ること**: 上の (i)〜(iii) を反例の担当に当て、理由の文を戻すなら本文ではなく逐条リファレンスに置く案と比べる。採否は合議。
 
 ## 22. T173 —— 6.4 第 2 文の *is not the Dedicator's to give*（種・2026-11-30・案は別の AI（ChatGPT）の PR 4517・読み 72・**門の読みの後の議題。いまは草案に当てない**）
 
