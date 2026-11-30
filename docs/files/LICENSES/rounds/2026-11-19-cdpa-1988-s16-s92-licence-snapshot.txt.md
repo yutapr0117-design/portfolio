@@ -17,6 +17,8 @@ Copyright, Designs and Patents Act 1988 (c. 48) の Copyright, Designs and Paten
 
 ## How
 
+CDPA s.16 で無許諾の制限行為を確認し、s.92 の署名書面がどの種類の許諾を定義しているかを読む。草案 §2.4 が明示する non-exclusive の許諾を、独占的許諾の形式だけで評価する誤りを防ぐ。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-cdpa-1988-s16-s92-licence-snapshot.txt#L14-L24)。草案で対照する箇所は [1.5草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L141-L148) ／ [1.5草案 §2.4](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L170-L174)。 [発行元の資料](https://www.legislation.gov.uk/ukpga/1988/48/section/92)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
