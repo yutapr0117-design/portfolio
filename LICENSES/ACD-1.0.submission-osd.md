@@ -138,10 +138,11 @@ is currently being argued is answering a question nobody is asking.
 | Criterion | The argument against | Why it is nonetheless met |
 |---|---|---|
 
-**The one that would actually be litigated on the list is OSD 7**, and not because the criterion
-fails — it does not — but because ACD-1.0 goes further than most approved licences in releasing
-the recipient from any obligation to carry the notice forward. That choice is deliberate (§10.2),
-it has approved precedent, and its cost is stated as an adverse fact rather than defended.
+**OSD 7 is a specific objection for which we have prepared an answer.** Section 10.2 permits
+recipients to omit the notice, and the direct-grant provisions above explain why we consider the
+criterion met. MIT-0 and 0BSD supply examples of approved texts without notice-retention duties;
+the resulting evidentiary cost remains recorded as an adverse fact. This does not predict which
+criterion a reviewer will question, or displace the other open issues in the bottleneck register.
 
 #### 3b-i. The wide reading of OSD 5, applied
 
