@@ -442,7 +442,9 @@ E2E_MUTATIONS_ARCHIVE2 = [
     {
         "name": "behavior: 全リセットの confirm ガードが消える — キャンセルしても全データが初期化される。破壊操作の確認は『押し間違い』ではなく『考え直した』を守るためのもので、これが効かないとキャンセルを押した利用者がデータを失う。最悪の silent failure なのに安全網の非 vacuity が未実証だった",
         "file": ROOT / "js" / "settings-page.js",
-        "find": "            if (!confirm('すべてのデータを初期化しますか？\\n'\n",
+        # [FIX 2026-11-30・d7] 旧 find は if の 1 行目だけを消し、残った `+ '…')) {return;}` で settings-page.js が構文で落ちて
+        #   page が読めないことで caught だった (test 全体の timeout)。if の 2 行を丸ごと消す —— 直した形でも expect で caught
+        "find": "            if (!confirm('すべてのデータを初期化しますか？\\n'\n                + '元に戻せません。スナップショットは残ります。')) {return;}\n",
         "replace": "",
         "test": "Canceling the reset confirm keeps data (data-safety)",
     },
@@ -450,7 +452,8 @@ E2E_MUTATIONS_ARCHIVE2 = [
         "name": "behavior: プロジェクト削除の confirm ガードが消える — キャンセルしても削除される。既定プロジェクトは削除できないため対象はユーザーが自分で追加したものだけで、復元手段は backup しか無い",
         "file": ROOT / "js" / "settings-page.js",
         "find": "            if (!confirm(_target && _target.name\n                ? `\u300c${_target.name}\u300d",
-        "replace": "            if (false && _target && _target.name\n                ? `\u300c${_target.name}\u300d",
+        # [FIX 2026-11-30・d7] 旧 replace は `!confirm(` の括弧を 1 つ消し、閉じ括弧が余って構文で落ちていた。confirm を残して false && で潰す
+        "replace": "            if (false && confirm(_target && _target.name\n                ? `\u300c${_target.name}\u300d",
         "test": "Canceling the delete confirm keeps the project (data-safety)",
     },
     {

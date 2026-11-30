@@ -141,6 +141,16 @@ test('data-ai-state.filter は確定後も URL の絞り込みを表す (機械�
 // いずれでも JSON は valid で fatal も無い。**上限は設けていない** —— 通常操作では作れない
 // URL であり、必要性を実測で示せないまま bound を足すのは padding だと判断した
 // (CLAUDE.md §7「一般論を根拠にコードを足すな」)。ここで固定するのは **パース可能性**。
+//
+// [FIX 2026-11-30・d7] 2 つの穴を閉じた (mutation の probe で、JSON.stringify を文字列連結へ戻す mutation が SURVIVED):
+//   (1) 上の case は encodeURIComponent を通すので、`"` も `\` も %22 / %5C になって filter に届かない。fragment の
+//       percent-encode の集合に `\` は無いので、**生のバックスラッシュ**は location.hash にそのまま残り、連結なら `\c` が
+//       不正な JSON の escape になる (`"` `<` `>` は Chromium が %22 等にする —— 生で渡しても届かない)。
+//   (2) 書き手は 3 か所 (main.js の描画前・描画後、router の replaceSilently) あり、h1 が見えた時点の 1 回の読みは
+//       描画前の値か描画後の値かが決まらない。setAttribute を包んで**書かれた値をすべて**記録し、全部を parse する。
+//   (3) 2 つ目以降の case は同じ route への hash の変化なので、h1 は**前の case の描画で既に見えている** —— h1 を待っても
+//       この case の描画を待ったことにならず、前の case の値を読んでいた (同じ見出しの stale 読み・#780 の型)。記録を空にしてから
+//       goto し、この case の描画後の書き込み (loading:false) が来るまで待つ。
 test('data-ai-state は敵対的な query でも valid JSON であり続ける (機械可読面の頑健性)', async ({ page }) => {
   const cases = [
     ['引用符とタグ', 'q=' + encodeURIComponent('"><script>alert(1)</script>')],
@@ -149,12 +159,25 @@ test('data-ai-state は敵対的な query でも valid JSON であり続ける (
     ['プロトタイプ継承キー', 'q=__proto__&cat=constructor'],
     ['不正 percent', 'q=%E0%A4%A'],
     ['長大', 'q=' + 'A'.repeat(2000)],
+    ['生のバックスラッシュ', 'q=a\\c\\'],
   ];
 
+  await page.addInitScript(() => {
+    window.__aiStateWrites = [];
+    const orig = Element.prototype.setAttribute;
+    Element.prototype.setAttribute = function (k, v) {
+      if (k === 'data-ai-state') { window.__aiStateWrites.push(String(v)); }
+      return orig.call(this, k, v);
+    };
+  });
+
   for (const [label, qs] of cases) {
+    await page.evaluate(() => { if (window.__aiStateWrites) { window.__aiStateWrites.splice(0); } });
     await page.goto('/#/projects?' + qs);
     await page.waitForLoadState('domcontentloaded');
     await expect(page.locator('#content h1', { hasText: 'プロジェクト' })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => (window.__aiStateWrites || []).some((w) => w.includes('"loading":false'))),
+      { message: `${label}: この case の描画後の data-ai-state が書かれない` }).toBe(true);
 
     const r = await page.evaluate(() => {
       const raw = document.body.getAttribute('data-ai-state') || '';
@@ -173,6 +196,11 @@ test('data-ai-state は敵対的な query でも valid JSON であり続ける (
 
     const fatal = await page.evaluate(() => (window.__fatalError ? window.__fatalError.message : null));
     expect(fatal, `${label}: 敵対的 query が fatal を起こした: ${fatal}`).toBeNull();
+
+    // この case で書かれた値をすべて parse する (描画前・描画後・router の書き手)
+    const writes = await page.evaluate(() => window.__aiStateWrites.slice());
+    const broken = writes.filter((w) => { try { JSON.parse(w); return false; } catch (_) { return true; } });
+    expect(broken, `${label}: 書かれた data-ai-state のうち valid JSON でないもの`).toEqual([]);
   }
 });
 

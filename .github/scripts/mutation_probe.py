@@ -152,8 +152,55 @@ def named_check_fired(name: str, out: str) -> bool:
     return True
 
 
+# 最後に回した e2e の出力 (2026-11-30・d7): 捕捉の種類 (e2e_failure_kind) を出すため。帰属の判定 (exit code) は変えない
+LAST_E2E_OUT = ""
+
+
+def e2e_failure_kind(out: str) -> str:
+    """落ちた e2e の出力から、何で落ちたかの種類を返す (観測だけ・gate ではない)。
+
+    **なぜ要るか**: probe は exit code が 0 でなければ「caught」と数え、assertion で落ちたのか、test 全体の
+    timeout (30 秒) で落ちたのかを区別していなかった。expect の待ち (5 秒) で落ちるのは壊れ方を捕まえた形だが、
+    test 全体の timeout は「遅くなった」「何かが永久に待った」を捕まえた形で、壊れ方を名指していない疑いがある。
+    種類を出しておけば、週次の run の出力から test-timeout の mutation を数えられる。
+    """
+    if "Test timeout of" in out:
+        return "test-timeout"
+    # 独自の文言つきの expect は「Error: <文言>」の次の行に「expect(received)…」「expect(locator)…」と出る (11-30 の 1/8 で
+    #   21 件を other と読んだ —— 行の頭の expect( で数える)
+    if re.search(r"^\s*(?:Error: )?expect(?:\.poll)?\(|Timed out \d+ms waiting for expect", out, re.M):
+        return "expect"
+    return "other"
+
+
+def js_syntax_error(suffix: str, text: str) -> str | None:
+    """mutation の後の JS が構文で落ちるなら、node の SyntaxError の行を返す (通れば None)。
+
+    **なぜ要るか** (2026-11-30・d7): e2e の mutation 5 件 (confirm の guard ×3・storage の try/catch・data-ai-state の連結) は、
+    mutation の後の file が構文で落ち、page が読み込めないことで test が落ちて「caught」になっていた。名乗った壊れ方
+    (確認を飛ばす・例外を投げる・壊れた JSON を書く) を test が捕まえるかは一度も測られていなかった (§7 の安全網の規律 (2)
+    「名指した層が赤くなった」で数える、の e2e 版)。ESM か script かは import / export の文の在否で決め、拡張子 .mjs / .cjs の
+    一時 file を node --check に渡す。
+    """
+    if suffix not in (".js", ".mjs", ".cjs"):
+        return None
+    import tempfile
+    ext = ".mjs" if re.search(r"^\s*(?:import|export)\b", text, re.M) else ".cjs"
+    with tempfile.NamedTemporaryFile("w", suffix=ext, delete=False, encoding="utf-8") as fh:
+        fh.write(text)
+        tmp = fh.name
+    try:
+        r = subprocess.run(["node", "--check", tmp], capture_output=True, text=True)
+    finally:
+        os.unlink(tmp)
+    if r.returncode == 0:
+        return None
+    return next((ln.strip() for ln in r.stderr.splitlines() if "Error" in ln), r.stderr.strip()[:120] or "node --check failed")
+
+
 def run_e2e_test(pattern: str) -> int:
     """Run a single Playwright behavior test by -g pattern; return exit code (0 = pass/green)."""
+    global LAST_E2E_OUT
     # re.escape ensures test titles with regex metacharacters (e.g. '(?q=)', '+', '.')
     # are treated as literal strings in Playwright's --grep JavaScript regex engine.
     # MUTATION_PROBE=1: playwright.config.cjs がこれを見て serviceWorkers:'block' を有効化する。
@@ -175,6 +222,7 @@ def run_e2e_test(pattern: str) -> int:
         text=True,
         env=probe_env,
     )
+    LAST_E2E_OUT = (r.stdout or "") + (r.stderr or "")
     return r.returncode
 
 
@@ -333,6 +381,8 @@ def e2e_main() -> int:
     survived: list[str] = []
     drifted: list[str] = []
     broken: list[str] = []
+    syntax: list[str] = []
+    kinds: dict[str, list[str]] = {}   # 捕捉の種類 → mutation 名 (観測だけ・e2e_failure_kind)
 
     # [FIX] **シャーディング**。behavior probe は mutation ごとに Playwright を起動するため
     #   所要時間が mutation 数にほぼ比例する。2026-08-17 に mutation を 240 → 289 件へ増やした
@@ -360,6 +410,13 @@ def e2e_main() -> int:
             drifted.append(m["name"])
             print(f"  DRIFT  : {m['name']} — find-anchor absent (probe needs updating)")
             continue
+        # (0) mutation の後の JS が構文で落ちるなら、test を回さず失敗として数える (js_syntax_error の docstring)
+        _syn = js_syntax_error(f.suffix, original.replace(m["find"], m["replace"], 1))
+        if _syn:
+            syntax.append(m["name"])
+            print(f"  SYNTAX : {m['name']} — mutation の後の {f.name} が構文で落ちる ({_syn})。page が読めずに落ちるだけで、"
+                  "名乗った壊れ方を test が捕まえるかを測っていない。構文の通る形に直す")
+            continue
         # (1) clean baseline: 対象テストは現行ソースで pass しなければならない (壊れ/flaky 排除)。
         if run_e2e_test(m["test"]) != 0:
             broken.append(m["name"])
@@ -372,7 +429,9 @@ def e2e_main() -> int:
                 survived.append(m["name"])
                 print(f"  SURVIVED: {m['name']}  <-- VACUOUS e2e (mutation 素通し)")
             else:
-                print(f"  caught  : {m['name']}")
+                _kind = e2e_failure_kind(LAST_E2E_OUT)
+                kinds.setdefault(_kind, []).append(m["name"])
+                print(f"  caught  : {m['name']}  [{_kind}]")
         finally:
             f.write_text(original, encoding="utf-8")
 
@@ -381,11 +440,23 @@ def e2e_main() -> int:
     _per = (_elapsed / len(_targets)) if _targets else 0.0
     print(f"\nelapsed: {_elapsed / 60:.1f} min for {len(_targets)} mutations "
           f"({_per:.1f}s each) — timeout に近づいたら shard 数を上げる")
+    # 捕捉の種類 (観測だけ・exit code は変えない)。test-timeout は壊れ方でなく遅さを捕まえた疑いがあるので名前を出す
+    if kinds:
+        print("caught kinds: " + ", ".join(f"{k}={len(v)}" for k, v in sorted(kinds.items())))
+        for _k in ("test-timeout", "other"):
+            for _n in kinds.get(_k, []):
+                print(f"  NOTE [{_k}]: {_n}")
 
     if drifted:
         print(f"{len(drifted)} mutation(s) DRIFTED (anchors missing) — update mutation_probe.py:")
         for d in drifted:
             print(f"  - {d}")
+        return 1
+    if syntax:
+        print(f"{len(syntax)} mutation(s) leave the JS unparseable (SYNTAX) — the test fails because the page cannot load, "
+              "not because it catches the named breakage:")
+        for s in syntax:
+            print(f"  - {s}")
         return 1
     if broken:
         print(f"{len(broken)} target test(s) RED at baseline — investigate before trusting the probe:")
