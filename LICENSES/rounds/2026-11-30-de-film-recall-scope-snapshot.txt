@@ -1,0 +1,29 @@
+Source: https://www.gesetze-im-internet.de/urhg/__88.html
+        https://www.gesetze-im-internet.de/urhg/__89.html
+        https://www.gesetze-im-internet.de/urhg/__90.html
+Law: Urheberrechtsgesetz (UrhG), official German text
+Articles: §88(1), §89(1), §90(1) (3 sections below; 5 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-11-30 16:47 UTC by legal-review, using search_service official-domain indexed retrieval of the three section pages.
+Form: Selected passages from indexed text of gesetze-im-internet.de, not a byte copy.
+        Direct web open of section 90 timed out; the official-domain results supplied the text.
+        Sections 88 and 89 were read through their official indexed pages. Omissions and our notes are marked.
+Body-SHA256: c4431040451eceab263201c687a830f4c5e6be347bfe031fef7c6332453dc3b0 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.2, 4.1 (ACD-1.5 draft Sections 2.2, 2.3, 2.4, 7.1)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== UrhG §88(1) =====
+"Gestattet der Urheber einem anderen, sein Werk zu verfilmen, so liegt darin im Zweifel die Einräumung des ausschließlichen Rechts, das Werk unverändert oder unter Bearbeitung oder Umgestaltung zur Herstellung eines Filmwerkes zu benutzen und das Filmwerk sowie Übersetzungen und andere filmische Bearbeitungen auf alle Nutzungsarten zu nutzen."
+(Note) First sentence only. The following sentence concerns section 31a and is not reproduced here.
+
+===== UrhG §89(1) =====
+"Wer sich zur Mitwirkung bei der Herstellung eines Filmes verpflichtet, räumt damit für den Fall, daß er ein Urheberrecht am Filmwerk erwirbt, dem Filmhersteller im Zweifel das ausschließliche Recht ein, das Filmwerk sowie Übersetzungen und andere filmische Bearbeitungen oder Umgestaltungen des Filmwerkes auf alle Nutzungsarten zu nutzen."
+(Note) First sentence only. The following sentence concerns section 31a and is not reproduced here.
+
+===== UrhG §90(1) =====
+"Für die in § 88 Absatz 1 und § 89 Absatz 1 bezeichneten Rechte gelten nicht die Bestimmungen"
+(Note) Items 1 and 2, concerning sections 34 and 35, are omitted from this excerpt.
+"3. über die Rückrufsrechte (§§ 41 und 42)."
+"Satz 1 findet bis zum Beginn der Dreharbeiten für das Recht zur Verfilmung keine Anwendung."
+(Note) The following sentence concerns an agreement about section 41 before shooting begins and is not reproduced. These excerpts identify a statutory exception and its qualification; they do not decide whether an ACD licence falls within it.
