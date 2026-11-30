@@ -152,6 +152,23 @@ def named_check_fired(name: str, out: str) -> bool:
     return True
 
 
+def named_warning_fired(name: str, out: str, base_out: str) -> bool:
+    """ADVISORY の Check を名指す mutation (`"advisory": True`) の捕捉: 名指した Check の `::warning::` 行が、
+    mutation の前の gate (base_out) に無い形で出ること。
+
+    **なぜ要るか** (2026-11-30・d7): 捕捉は `::error::` 行だけで数えていたので、ADVISORY の Check (34 / 36 / 52 / 60 ほか) は
+    mutation を登録しても帰属できず、479 の免除に「ADVISORY で probe が帰属できない」として残っていた —— 鳴るはずの
+    warning が鳴らなくなる退行 (条件を常に偽にする・対象を読み違える) は一度も測られていなかった。比較は前の gate と
+    行の差で行うので、もともと鳴っている warning では捕捉と数えない。
+    """
+    m = re.search(r"Check (\d+)([a-z])?\b", name)
+    if not m:
+        return False
+    pat = re.compile(r"::warning::Check " + m.group(1) + (m.group(2) or "") + r"(?![\da-z])")
+    base = {ln.strip() for ln in base_out.splitlines() if pat.search(ln)}
+    return any(pat.search(ln) and ln.strip() not in base for ln in out.splitlines())
+
+
 # 最後に回した e2e の出力 (2026-11-30・d7): 捕捉の種類 (e2e_failure_kind) を出すため。帰属の判定 (exit code) は変えない
 LAST_E2E_OUT = ""
 
@@ -231,8 +248,9 @@ def main() -> int:
         print(f"ERROR: gate not found: {CHECK}")
         return 1
 
-    # baseline: gate は実行前に GREEN でなければ結果が無意味。
-    if run_gate()[0] != 0:
+    # baseline: gate は実行前に GREEN でなければ結果が無意味。出力は ADVISORY の捕捉の比較に使う (named_warning_fired)
+    _base_rc, _base_out = run_gate()
+    if _base_rc != 0:
         print("ERROR: baseline gate is RED before any mutation — fix the repo first.")
         return 1
 
@@ -274,6 +292,17 @@ def main() -> int:
             # 速い経路: 名指した Check の module だけで走らせ、名指しどおり捕捉されればそれで決まる。
             #   捕捉されなかったときだけ gate 全体で走らせ直し、従来どおり分類する (判定は変わらない)。
             _only = module_of_check(m["name"])
+            if m.get("advisory"):
+                # ADVISORY の Check を名指す mutation は、その Check の warning が新しく出たかで数える (named_warning_fired)
+                _rc, _out = run_gate(_only) if _only else run_gate()
+                if not named_warning_fired(m["name"], _out, _base_out) and _only:
+                    _rc, _out = run_gate()
+                if named_warning_fired(m["name"], _out, _base_out):
+                    print(f"  caught  : {m['name']}  [advisory]")
+                else:
+                    survived.append(m["name"])
+                    print(f"  SURVIVED: {m['name']}  <-- ADVISORY の warning が出ない")
+                continue
             _rc, _out = run_gate(_only) if _only else (1, "")
             if _only and caught_by_real_check(_out) and named_check_fired(m["name"], _out):
                 print(f"  caught  : {m['name']}")

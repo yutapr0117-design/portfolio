@@ -480,6 +480,41 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 60: ESLint の baseline の marker の名を崩す —— marker が読めなくなると CI の比較の層 (architecture-validation の ESLint の step) が"
+            " 止まる前に ADVISORY で知らせる層。2026-11-30 に probe が ADVISORY を帰属できるようになるまで、479 の免除に残っていた",
+    "file": ROOT / "docs" / "architecture" / "file-size-budget.md",
+    "find": "<!-- ESLINT-BASELINE-DATA ",
+    "replace": "<!-- ESLINT-BASELINE-DATX ",
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 52: main.js の行数の予算を実測より小さくする (1500 → 1000) —— 予算を超えた file を ADVISORY で知らせる層 (2026-11-30・probe の ADVISORY の帰属)",
+    "file": ROOT / "docs" / "architecture" / "file-size-budget.md",
+    "find": "main.js | 1500 | strong-advisory",
+    "replace": "main.js | 1000 | strong-advisory",
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 34: AI2AI.md の Last-Updated の前に違う日付の行を置く —— 文書の名乗る日付と sitemap の lastmod が食い違う (honest dating・WARNING)。"
+            "find は日付を含まない (AI2AI.md の日付が変わっても anchor が残る)",
+    "file": ROOT / "AI2AI.md",
+    "find": "Last-Updated     :",
+    "replace": "Last-Updated     : 1999-01-01\nOld-Updated      :",
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 36: sitemap.xml の先頭の lastmod の前に未来の日付を置く —— 未来の lastmod (WARNING)。BLOCKING の層 (311 ほか) も鳴るが、36 自身の warning が出ることを数える",
+    "file": ROOT / "sitemap.xml",
+    "find": "<lastmod>",
+    "replace": "<lastmod>2099-01-01</lastmod><!-- probe --><lastmod>",
+    "first_occurrence": True,
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 64: 対象の map を無い file へ向ける —— 対象が無いときの枝。議題 45 (2026-11-30) まで warning で skip して緑だった"
             " (§7 の安全網の規律 (3))。fail-soft の RED (以降の Check は走る) を名指しで測る —— 型 1「file が無い」の代表",
     "file": ROOT / ".github" / "scripts" / "checks_aio_config.py",
