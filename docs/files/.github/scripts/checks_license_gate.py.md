@@ -37,6 +37,7 @@ Check 504b は確定の予行の doctest も実行する。終了コードと最
 Check 504bは候補commitの8対照も一時Gitで実行する。正常/短縮commit・ヘッダ/空白だけの変更を通し、別候補・存在しないcommit・当該版の本文が無いcommit・記録後の本文変更を拒否する。実在のEFFECT-DIFFや読みの結果は変更しない。
 
 Check 504b は `prepare_gate_reading.reading_history_selftest_errors()` も実行する。未使用の正常な門は通り、結果を履歴に残して削除した門、固定後に本文を変えて戻した門、履歴関数が取得失敗した門は資料作成前に止まることを、一時gitリポジトリで確認する。
+Check 504b は `prepare_gate_reading.reading_history_selftest_errors()` も実行する。未使用の正常な門は通り、結果を履歴に残して削除した門、固定後に本文を変えて戻した門、履歴関数が取得失敗した門は資料作成前に止まることを、一時gitリポジトリで確認する。実際のdepth=1 cloneと、Gitの実行失敗・履歴値の不正も含む7対照で、完全な履歴を確認できない状態を未使用としない。
 
 - 門の文は 8 つの句（結果を見た後に選んだ門・落ちたら・1.4 のまま・3 つ目の門は作らない・1 回だけ・PARTLY LISTED・全員一致・別の agent）を持つ。
 - 印（GATE-PIN）と結果（GATE-RESULT）は 1 個ずつ。結果が在れば数え直せない。
