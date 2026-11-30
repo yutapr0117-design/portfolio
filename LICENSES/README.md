@@ -1,7 +1,7 @@
 ---
 file: LICENSES/README.md
 audience: 誰でも（ここが入口）
-last-updated: 2026-11-26
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシエの分析対象) / LICENSES/ACD-1.4.txt (このリポジトリが 2026-11-23 から適用している本文) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース)
 ---
 
@@ -141,15 +141,21 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 
 1. [`FAQ.md`](FAQ.md) の A 節（**「使わないほうがよい」場合もそう書いてある**）
 2. [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) §6 の 3 つの判断基準
-3. 気になった条項だけ [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) で引く
+3. 適用中の ACD-1.4 の条項は [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md)（§1〜§8）と
+   [`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md)（§9〜§16）で引く。
+   以前の ACD-1.0 を使う場合は [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) を使う。
 
 ### レビューする人 / 批判したい人
 
-1. [`ACD-1.0.txt`](ACD-1.0.txt)（**これが権威**）
+1. 提出対象の [`ACD-1.4.txt`](ACD-1.4.txt)（**1.4 の読みの権威**）。
+   既にリストへ投稿された 1.0 の議論を確認するときは [`ACD-1.0.txt`](ACD-1.0.txt) を読み、
+   [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) で対象版との差を確かめる。
 2. [`ACD-1.0.review-responses.md`](ACD-1.0.review-responses.md) §4「認める項目」——
    **弱点は先に自分から出してある**
 3. [`READY-TO-SUBMIT.md`](READY-TO-SUBMIT.md)「残る弱点」
-4. 反論したい条項を [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) で確認
+4. 提出対象への反論を [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) で確認。
+   [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) も使う場合は、各回答が
+   名指す版を確認する。同じ条番号が版によって違う条を指すため、1.0 の回答を 1.4 へそのまま当てない。
 
 ### 監査する人
 
