@@ -49,6 +49,8 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 
 ## Constraints
 
+#5102 の対照をこの実装へ統合した。Check 453c が判断の重複・実在しない日付・未来の日付など12例を実行し、投稿・拒否の壊れたmarkerは停止理由として返す。
+
 - 段 6b の拒否経路は `submission_gate.rejection_problems` を使い、提出時と同じ証拠を要求する。
   stub の file と在庫の一致、実在する拒否日、拒否日以降・判定日以前の一意な `proceed` を確かめる。
   未来の決定や、複数の決定から都合のよい一件だけを選ぶ形では通さない。

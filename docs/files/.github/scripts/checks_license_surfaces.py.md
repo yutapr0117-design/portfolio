@@ -21,6 +21,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 ## Constraints
 
+#5102 の対照をこの実装へ統合した。Check 453c が判断の重複・実在しない日付・未来の日付など12例を実行し、投稿・拒否の壊れたmarkerは停止理由として返す。
+
 - 適用する版は `LICENSE` の 2 行（SPDX 識別子と `Full text:`）から導出する。版の決め打ちを足さない。
 - 445 の XML は凍結された 1.0 の提出物なので、識別子は出典の本文から導出する。
 

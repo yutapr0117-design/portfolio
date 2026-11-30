@@ -599,7 +599,10 @@ def gate_6b(today: "datetime.date | None" = None) -> list[str]:
     sec = head[m.start():]
     nxt = re.search(r"\n\s*\n\s*[*-] |\n\S", sec[1:])
     sec = sec[: nxt.start() + 1] if nxt else sec
-    d = datetime.date.fromisoformat(m.group(1))
+    try:
+        d = datetime.date.fromisoformat(m.group(1))
+    except ValueError:
+        return [f"段 6b: 投稿の日 {m.group(1)} が実在しない"]
     rej = re.search(r"Posting rejected by moderation on (\d{4}-\d{2}-\d{2})", sec)
     if rej:
         # 拒否の道 (段 6b の (3)・50 の提案・2026-11-16): 拒否された投稿は届いていないので 30 日は数えない。拒否の stub
