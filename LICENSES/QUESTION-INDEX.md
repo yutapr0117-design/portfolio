@@ -105,7 +105,7 @@ If your question is not here, that is our omission and worth saying on the list.
 |---|---|
 | How do I apply it? | §16.1 — but see errata E1 for the SPDX line |
 | How do I write it in an SBOM while unregistered? | `faq.md` A10, A16 — `LicenseRef-ACD-1.0` |
-| Can I relicense derivatives under anything? | Yes. `faq.md` A23 — and what that does *not* change upstream |
+| Can I relicense derivatives under anything? | Section 4.5 permits different terms for a fork or a collection. Section 4.6 preserves the recipient's permissions from the original Dedicator. Identify which part came from upstream before answering what the fork's terms govern. See [FAQ A23](FAQ.md). [§4.5](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L248-L255) [§4.6](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L257-L263) |
 | Multiple rightsholders? | `faq.md` A26 — each applies for what they hold; §2.7 keeps it honest |
 | Research and teaching? | `faq.md` A25 — nothing required, but licence terms are not citation norms |
 | Images, audio, embedded metadata? | `faq.md` A22 — all in scope; fonts loaded from elsewhere are not |
