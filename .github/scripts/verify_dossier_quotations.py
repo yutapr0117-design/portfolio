@@ -69,6 +69,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from _lib_mbox_envelope import ENVELOPE
 
@@ -534,6 +535,16 @@ def needed_years(missing, root="."):
     return need
 
 
+def archive_cache_complete(path, year, month):
+    """月末以降に取得した非空 cache だけを再利用する。未来の mtime は取得の根拠にしない。"""
+    if not os.path.isfile(path) or not os.path.getsize(path):
+        return False
+    now = datetime.datetime.now(datetime.timezone.utc)
+    end = datetime.datetime(year + month // 12, month % 12 + 1, 1, tzinfo=datetime.timezone.utc)
+    fetched = datetime.datetime.fromtimestamp(os.path.getmtime(path), datetime.timezone.utc)
+    return end <= fetched <= now
+
+
 def fetch(months, limit=None):
     """未確認の引用から導出した候補を、既定では月数で打ち切らずに走査する。
 
@@ -548,17 +559,29 @@ def fetch(months, limit=None):
             # [FIX 2026-10-10] 0 バイトの file は「取得済み」ではない。旧実装は open() を urlopen()
             # より先に呼んでいたため、存在しない月（未来の月・投稿の無い月）で空 file が残り、
             # 以後その月は二度と取りに行かれなかった —— 後から投稿が載っても照合に入らない。
-            if os.path.exists(dest) and os.path.getsize(dest) > 0:
+            # 月の途中の cache は最新の発言を含まない。stale_months が警告した file も更新する。
+            if archive_cache_complete(dest, int(y), MONTHS.index(m) + 1):
                 continue
             url = (f"https://lists.opensource.org/pipermail/"
                    f"{lst}_lists.opensource.org/{y}-{m}.txt")
+            staged = None
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": UA})
-                data = urllib.request.urlopen(req, timeout=60).read()   # 取得に成功してから書く
-                open(dest, "wb").write(data)
+                with urllib.request.urlopen(req, timeout=60) as response:
+                    data = response.read()
+                if not data.strip():
+                    continue  # 空の応答で、既存の不完全な cache さえ消さない
+                with tempfile.NamedTemporaryFile(dir=CACHE, delete=False) as target:
+                    staged = target.name
+                    target.write(data)
+                os.replace(staged, dest)
+                staged = None
                 got += 1
             except Exception:      # noqa: BLE001 — 存在しない月は普通に起きる
                 continue
+            finally:
+                if staged is not None:
+                    os.unlink(staged)
     return got
 
 
@@ -831,7 +854,7 @@ def main():
         print("self-test: 7 passed")
         return 0
     # 自己検査（合成の fixture の対照）は verify_dossier_quotations_selftests.py に分けた（2026-12-01・Check 365 の 1,000 行）
-    from verify_dossier_quotations_selftests import (summary_report_selftest, self_test_rounds, source_dates_selftest, long_quotes_selftest, fetch_scope_selftest)
+    from verify_dossier_quotations_selftests import (summary_report_selftest, self_test_rounds, source_dates_selftest, long_quotes_selftest, fetch_scope_selftest, self_test_fetch)
     if sys.argv[1:] == ["--self-test-sources"]:
         import pathlib
         import tempfile
@@ -861,6 +884,7 @@ def main():
                     help="rounds の各通がアーカイブに逐語で在るかを当てる (FILE を省くと rounds/*.txt の全部)")
     ap.add_argument("--fetch", action="store_true", help="不足月をアーカイブから取得する")
     ap.add_argument("--self-test-rounds", action="store_true", help="保存形式と分冊の照合をネットワーク無しで検証する")
+    ap.add_argument("--self-test-fetch", action="store_true", help="取得の回帰をネットワーク無しで検証する")
     ap.add_argument("--root", default=".")
     ap.add_argument("--self-test-source-dates", action="store_true")
     ap.add_argument("--self-test-long-quotes", action="store_true")
@@ -879,6 +903,8 @@ def main():
         return fetch_scope_selftest()
     if args.self_test_rounds:
         return self_test_rounds()
+    if args.self_test_fetch:
+        return self_test_fetch()
     if args.drafts:
         return drafts(args.root)
     if args.attribution:
