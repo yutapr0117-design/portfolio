@@ -28,6 +28,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -89,7 +90,6 @@ def open_items(read) -> set[tuple[str, int, str]]:
 
 def baseline_items() -> tuple[str, set] | tuple[None, set]:
     """基準線を置いた commit (LEGAL-UNCERTAINTY.md を足した commit) の時点の開いている問い。浅い clone では None。"""
-    import subprocess
     try:
         h = subprocess.run(["git", "-C", str(ROOT), "log", "--diff-filter=A", "--format=%h", "--",
                             "LICENSES/LEGAL-UNCERTAINTY.md"], capture_output=True, text=True, check=True).stdout.split()
@@ -201,9 +201,10 @@ def scan_uncovered() -> tuple[int, list[str]]:
     候補 (条・型・語) は、§19 の行の頭がその条を名指してその語を持つか、行の本文が「§条」とその語を持つとき受けたと数える。
     受けた行の分類 (一意・試作・法の側) は問わない —— 「候補を見て、読みを書いた」を数で言うため。型の (b)(c)(g)(i)(k)(l)(h) は
     0 を保つ型なので、出たら必ず受けていない側に数える。返り値: (候補の数, 受けていない候補の list)。
+    子の走査が失敗したときは例外を返す。走査できなかったことを「候補 0」と数えない。
     """
-    import subprocess
-    out = subprocess.run([sys.executable, str(ROOT / ".github/scripts/scan_draft_ambiguity.py")], capture_output=True, text=True).stdout
+    out = subprocess.run([sys.executable, str(ROOT / ".github/scripts/scan_draft_ambiguity.py")],
+                         capture_output=True, text=True, check=True).stdout
     u = next(iter(sorted(L.glob("ACD-1.*-UNIQUE-READING.md"))[-1:]), None)
     rows = [(set(re.findall(r"(\d+\.\d+)", m.group(1))), m.group(0).lower())
             for m in re.finditer(r"^- (§[^|]+?) \|(.*)$", u.read_text(encoding="utf-8") if u else "", re.M)]
@@ -333,18 +334,27 @@ def main(argv: list[str]) -> int:
     for x in NO_SRC:
         print(f"#   ・ {x}")
     c19, bad19 = section19()
+    if not c19["行"]:
+        errs.append("§19 の行を 1 つも読めない。UNIQUE-READING の存在・§19 の見出し・行の形を確かめる（未測定を合格としない）")
     print(f"# §19（本文の語の割れ）: {c19['行']} 行 —— 一意 {c19['一意']} / 試作 {c19['試作']}（本文に入ったか退けた {c19['試作で閉じた']}・"
-          f"開いている {c19['試作で開いている']}）/ 法の側 {c19['法の側']}。合格の線: 開いている試作 0、一意の行の根拠がすべて辿れる、"
-          f"行の形に合わない行 0 —— いま{'満たす' if not c19['試作で開いている'] and not bad19 else '満たさない'}"
+          f"開いている {c19['試作で開いている']}）/ 法の側 {c19['法の側']}。合格の線: 1 行以上を確認し、開いている試作 0、一意の行の根拠がすべて辿れる、"
+          f"行の形に合わない行 0 —— いま{'満たす' if c19['行'] and not c19['試作で開いている'] and not bad19 else '満たさない'}"
           f"（開いている試作 {c19['試作で開いている']}・直すべき行 {len(bad19)}）")
     for x in bad19:
         print(f"#   ⚠ {x}")
     print(f"# §19 に行の無い条: {len(MISSING19)} / {c19['条']}（全条を見たと言うには 0）: " + ", ".join("§" + x for x in MISSING19))
-    n_scan, un_scan = scan_uncovered()
-    print(f"# scan_draft_ambiguity の候補のうち §19 の行が語で受けていないもの: {len(un_scan)} / {n_scan}（[帯の人]・候補を見たと言うには 0）: " + ", ".join(un_scan))
+    try:
+        n_scan, un_scan = scan_uncovered()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        errs.append(f"scan_draft_ambiguity を完了できない（候補数は未測定）。単体で走査をやり直す: {exc}")
+    else:
+        print(f"# scan_draft_ambiguity の候補のうち §19 の行が語で受けていないもの: {len(un_scan)} / {n_scan}（[帯の人]・候補を見たと言うには 0）: " + ", ".join(un_scan))
     for e in errs:
         print(f"# ⚠ {e}")
     if "--pin" in argv:
+        if errs:
+            print("# 測定に誤りがあるため、基準線を書き込まない")
+            return 1
         block = "\n".join(f"{n} " + " ".join(str(by.get(n, Counter())[k]) for k in KEYS) for n in range(1, 17))
         text = LEDGER.read_text(encoding="utf-8")
         new = re.sub(r"<!-- BASELINE-DATA\n.*?-->", lambda _m: f"<!-- BASELINE-DATA\n{block}\n-->", text, flags=re.S)
