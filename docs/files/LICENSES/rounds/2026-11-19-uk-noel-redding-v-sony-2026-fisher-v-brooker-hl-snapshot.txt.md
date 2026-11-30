@@ -17,6 +17,8 @@ Noel Redding Estate Ltd v Sony Music Entertainment UK Ltd [2026] EWHC 983 (Ch) �
 
 ## How
 
+Noel Redding が Fisher の上告審をどう引用したかを確認する際は、引用された上告審判旨と後続裁判所自身の当てはめを区別する。草案の撤回不能性の説明に用いるとき、判断した裁判所と手続段階を明記できる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-uk-noel-redding-v-sony-2026-fisher-v-brooker-hl-snapshot.txt#L15-L34)。草案で対照する箇所は [1.5草案 §5.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L268-L270) ／ [1.5草案 §7.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L331-L335)。 [発行元の資料](https://caselaw.nationalarchives.gov.uk/ewhc/ch/2026/983)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
