@@ -2,6 +2,7 @@
 file: LICENSES/ACD-1.0.review-precedents.md
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-12-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較) / LICENSES/PEER-REVIEW-WATCH.md (手続きの観測) / LICENSES/AS-OF.md
 ---
 
@@ -29,6 +30,7 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較) / LICEN
 §1.131 の比較では、過去の人間の起草者と ACD の AI による条文起草を区別する。人間の目標・全体方針を保持し、母語の一致を推定しない。独立した英語の編集レビューや法的レビューの有無は、記録で確認できる範囲に限る。
 
 決定を確認する資料の案内では、リスト上の議論・勧告・委員長の決定通知と理事会議事録を区別する。通知と議事録を突き合わせ、一方だけを帰結の全数とは扱わない。
+§1.105 の TOPPERS 先例では、作品を規律する非英語版を審査に出す場合と、英語を正文とする ACD の便宜訳の頒布を区別する。現行の審査手続と 2015-09-14 の原文を根拠に、翻訳証明の適用条件を説明する。
 
 - 原文を引き、**発言者と日付を書く**。提出者による後の要約で代用しない
 - **その読みが establish しないこと**を同じ場所に書く（個人資格の発言は OSI の裁定ではない）
