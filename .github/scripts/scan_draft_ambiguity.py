@@ -339,9 +339,16 @@ def main(argv: list[str]) -> int:
     law = "--law" in argv
     split = "--split" in argv
     argv = [a for a in argv if a not in ("--law", "--split")]
-    path = Path(argv[0]) if argv else working_draft()
-    text = path.read_text(encoding="utf-8")
-    cl = clauses(text)
+    if len(argv) > 1:
+        print("ERROR: 本文は 1 つだけ指定する", file=sys.stderr)
+        return 2
+    try:
+        path = Path(argv[0]) if argv else working_draft()
+        text = path.read_text(encoding="utf-8")
+        cl = clauses(text)
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: 草案の掃引を開始できない: {exc}", file=sys.stderr)
+        return 2
     flat = {k: " ".join(v.split()) for k, v in cl.items()}
     terms = defined_terms(text)
     if law:
