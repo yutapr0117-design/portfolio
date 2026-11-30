@@ -17,6 +17,8 @@ Directive 2009/24/EC (Software Directive), UK-retained revised text as published
 
 ## How
 
+相互運用に必要な逆コンパイルについてはソフトウェア指令6条の条件と8条の契約上の制限を確かめる。Dedicator の権利に基づく草案の明示許諾に頼れる場合と、第三者のプログラムについて法定例外に頼る場合を分ける。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-eu-software-directive-2009-24-art-5-6-8-snapshot.txt#L13-L35)。草案で対照する箇所は [1.5草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L141-L148) ／ [1.5草案 §5.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L253-L257)。 [発行元の資料](https://eur-lex.europa.eu/eli/dir/2009/24/oj)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
