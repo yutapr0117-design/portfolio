@@ -49,6 +49,8 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 
 ## Constraints
 
+裏面は旧版の散文をfile名だけ替えて複製せず、_lib_freeze_companionsが確定版・前版・次版・日付から役割別に作る。確定本文・記述子・XMLと次版の3資料に加え、pointerへ変わった旧草案・旧英文一覧と確定した変更記録の説明も合わせる。旧英文一覧が無ければその裏面は作らない。
+
 - **判断はしない。** 文を読む書き換え（Check 444m）と、`measure_descriptor_carryover.py` が出す条の読み直しは人が行う。
 - **作業ツリーを書き換える。** LICENSE と llms 系は版を置換し、版を述べる行の適用の日付も直す（Check 444l が照合する）。過去の経緯を述べる文まで変わることがある。commit の前に差分を読み、`ACD-1.1-CHANGELIST.md` §0.13「改名は一括置換しない」に従って直す。
 - AIO 層の編集は `aio-guardian` を通し、`update_aio_digests.py` を回す。
