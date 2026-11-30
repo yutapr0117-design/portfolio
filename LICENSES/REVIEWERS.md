@@ -44,9 +44,10 @@ decide what is worth translating, and gives you the commands to check the claims
   short: it is *"still not a license"*, and CC0's *"most serious"* concern was its patent exclusion.
   An article on OSI's site named the fix in 2017: *"disclaim ownership for the jurisdictions where
   that is possible, and then grant a copyright license"*. ACD has both parts (§3, §4), with a licence that
-  applies everywhere, and grants patents (§8). It imposes no condition (§10.1), so a condition, a
-  field-of-use limit or discrimination — one of the two grounds on which submissions fail — has nothing
-  to attach to. Each published criterion has an answer below.
+  is granted worldwide, and grants patents (§8). Absence of recipient conditions
+  (§10.1) does not establish OSD compliance: grant scope and legal effect still
+  require assessment. Sections 4.1–4.3 provide broad permissions. Each published
+  criterion is addressed below.
 - **The gap it claims, in one sentence.** **No OSI-approved instrument grants all three of these
   at once**: (i) a **patent licence that survives the transformation of the work into a model** and
   its outputs; (ii) **no condition on you at all**; and (iii) a grant that expressly reaches

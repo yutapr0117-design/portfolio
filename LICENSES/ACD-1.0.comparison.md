@@ -342,10 +342,10 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 後者は §1.35 が扱っている（**7 つのうち 4 つは既存が改訂すれば閉じる**）。**1 参加者の
 rule of thumb であって規則でもない。**
 
-**(2) 「新しい *条件* を作ると compliance の摩擦が増える」。** こちらは**この instrument には
-当たらない** —— ACD-1.0 は条件を 1 つも課さない（§10.1 / §4.3）。氏が懸念しているのは
-「条項を増やすと確認作業が増える」ことで、**確認すべきことがゼロの instrument は、
-その懸念の対象外**である。
+**(2) 「新しい *条件* を作ると compliance の摩擦が増える」。** ACD は受領者としての利用に
+条件を課さないが、確認作業がゼロになるわけではない。対象素材、Dedicator の権利・権限、
+第三者の権利、許諾範囲と例外を読む必要は残り、1.4 は Dedicator としての約束も残す
+（§10.1）。条件がないことだけで、新しい本文を評価する費用への懸念を退けない。
 
 **逆に、この経験則が我々に突きつけるものもある。** 氏の最初の問いは
 「**hundreds of already existing MIT-style licenses に比べて、何の欠点を治すのか**」だった。
@@ -798,8 +798,9 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >    this. Use a permissive licence with a notice condition, or a copyleft licence. ACD-1.0
 >    asks for nothing and Section 10.3 says that a request is not a condition.
 > 2. **Do you want to restrict any use?** If yes — non-commercial, non-military, no-AI, no
->    managed service — do not use this. Section 4.3 grants the licence subject to no condition of any kind, and a
->    licence cannot both be unconditional and carve out a use.
+>    managed service — do not use this. Sections 4.1–4.3 grant broad permissions and
+>    do not reserve those uses. The scope of a grant and conditions on exercising it are
+>    separate questions; ACD’s text answers both in favour of the recipient.
 > 3. **Do you hold patents that read on the work?** If yes and you are not willing to license
 >    them, do not use this. Section 8.3 says that, as to the acts Sections 8.1 and 8.4 describe, nothing in the Dedication reserves or preserves a claim they reach. *(2026-11-29: matched to the ACD-1.4 text.)*
 >
