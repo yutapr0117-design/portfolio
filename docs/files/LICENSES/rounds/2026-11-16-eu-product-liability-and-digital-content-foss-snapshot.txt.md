@@ -17,6 +17,8 @@ EU の新しい製造物責任指令（2024/2853）の第 2 条 2 項（商業�
 
 ## How
 
+無償ソフトを商業活動中に提供する場合と、利用者が個人データを提供する場合を別々に置く。製造物責任指令2条2項とデジタルコンテンツ指令3条5項(f)の入口を取り違えると、免責文を検討すべき事例自体が変わる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-eu-product-liability-and-digital-content-foss-snapshot.txt#L25-L56)。草案で対照する箇所は [1.5草案 §8.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L362-L369) ／ [1.5草案 §8.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L371-L382)。 [発行元の資料](https://eur-lex.europa.eu/eli/dir/2024/2853/oj)。
+
 EUR-Lex は道具に空の頁を返したので、EUR-Lex の文ではない。2024/2853 の第 2 条 2 項は 2 つの別の公開元で同じ文を得た。前文 14 と第 15 条、2019/770 の文は 1 つの公開元ずつ。片と片の間は "[...]" で示した。
 
 ## Constraints
