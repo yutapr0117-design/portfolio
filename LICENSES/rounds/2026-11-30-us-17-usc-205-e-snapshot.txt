@@ -1,0 +1,20 @@
+Source: https://www.copyright.gov/title17/92chap2.html
+Law: 17 U.S.C. (United States Code, Title 17)
+Articles: §205(e) (1 sections below; 5 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-11-30 15:12 UTC by portfolio-72, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: fc895784d6dca6a68b5d71daef2f0e06367266c567c43117d662f081cf6a38b9 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.2, 2.8, 4.1 (ACD-1.5 draft Sections 2.2, 2.3, 2.4, 7.1, 7.2)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §205(e) (Priority between Conflicting Transfer of Ownership and Nonexclusive License) =====
+"(e) Priority between Conflicting Transfer of Ownership and Nonexclusive License.—A nonexclusive license,"
+" whether recorded or not, prevails over a conflicting transfer of copyright ownership if the license is evidenced"
+" by a written instrument signed by the owner of the rights licensed or such owner’s duly authorized agent, and if"
+"(1) the license was taken before execution of the transfer; or"
+"(2) the license was taken in good faith before recordation of the transfer and without notice of it."
+(Note) The five pieces are consecutive: joined with no added characters they reproduce subsection (e). The page puts (1) and (2) on new lines and writes owner’s with a curly apostrophe.
+(Note) The page states no version or "current through" date. Its footnote 4 says the Berne Convention Implementation Act of 1988 deleted former subsection (d) of section 205 and redesignated former (e) and (f) as (d) and (e).

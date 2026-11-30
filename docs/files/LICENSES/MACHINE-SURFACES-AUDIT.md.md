@@ -1,7 +1,7 @@
 ---
 file: LICENSES/MACHINE-SURFACES-AUDIT.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-24
+last-updated: 2026-11-30
 canonical-ref: LICENSES/FROZEN.md / LICENSES/ACD-1.0.txt / LICENSES/ACD-1.1.txt / LICENSES/ACD-1.2.txt (照合したのは 2026-09-24 時点の 1.2 草案で、1.2 は 2026-10-17 にこの file として確定した)
 ---
 
@@ -13,7 +13,8 @@ canonical-ref: LICENSES/FROZEN.md / LICENSES/ACD-1.0.txt / LICENSES/ACD-1.1.txt 
 対象は 2 本の記述子（`ACD-1.0/1.1.machine.json`）・`spdx.xml`・`LICENSE`・`REUSE.toml`・
 `aio-manifest.json` と `llms-full.txt` のライセンス記述、外縁として sitemap の `image:license` と
 バイナリのメタデータ。照合先は凍結テキスト・1.2 草案・`FROZEN.md` の `POSTING-STATUS`。
-欠陥の候補 15 件と、clean だった面 10 件を同じ重さで書いている。
+欠陥の候補 15 件と、clean だった面 10 件を同じ重さで書いている。冒頭の現況表は処置の追跡で、M14 は 1.4 記述子の
+`$comment` と `statusAtFixing` による是正を 2026-11-30 に確認済み。発見当時の「未作成」と現在の処置を混同しない。
 
 ## Why
 
@@ -37,7 +38,7 @@ register / 本文の作業と並行して走らせたため、**欠陥を直さ�
 
 候補が拾われて直っても、この報告は**その時点の記録**として書き換えない。
 **例外は冒頭の「現況」表だけ**で、ここは各候補の状態（是正済み / 記録済み / 未拾得）と確かめ方を
-最新に保つ（2026-09-24 新設）。**他のセッションは §1 を読まずに、この表だけで次の手を決められる**ようにしてある。
+最新に保つ（2026-09-24 新設）。表の各行は各処置時点の記録であり、表全体を同日に再検証したという意味ではない。**他のセッションは §1 を読まずに、この表だけで次の手を決められる**ようにしてある。
 同じ検証を繰り返すなら新しい日付の報告を足す。
 
 ## Audience-specific notes

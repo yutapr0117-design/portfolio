@@ -90,7 +90,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > the Dedicator's intent, which matters for construction under Section 15.1, and
 > it identifies the successors and transfers within §2.8. The text alone cannot show when a transferee learned of the dedication or whether a recipient relied on it. Section 2.9 addresses insolvency; ordinary assignments are separately covered by §2.8.
 
-**2026-11-28 追記 — 米国の譲受人に対する優先は、署名のある書面が要る（`QUESTIONS-FOR-COUNSEL.md` 問 1 (j) の材料）**: [17 U.S.C. §205(e)](https://www.copyright.gov/title17/92chap2.html)（2026-11-30 に米国著作権局が掲載する条文と照合）は、非独占の許諾と競合する著作権の譲渡との優先を定める。その法定の要件は、許諾された権利の所有者または正当に授権された代理人が署名した書面で許諾が示され、かつ譲渡の実行前に取得したか、譲渡の記録前に善意で譲渡を知らずに取得したこと。後者は、許諾を取得した時点で既に実行されている譲渡も扱う。条文の照合は ACD への適用を確立するものではない。ACD-1.4 §16.1・§16.2 の通知だけの適用（署名なし）はこの形式を満たさない。したがって §2.8 の *“to the fullest extent the law permits”* は、この点では §205(e) の要件を当該書面・事実で示せない。譲受人に対する他の抗弁、承継人の約束、禁反言の可否は別問題である。
+**2026-11-28 追記 — 米国の譲受人に対する優先は、署名のある書面が要る（`QUESTIONS-FOR-COUNSEL.md` 問 1 (j) の材料）**: [17 U.S.C. §205(e)](https://www.copyright.gov/title17/92chap2.html)（2026-11-30 に著作権局の掲載から逐語の片で取った写し `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt` に当てた。それまでは別の AI Muse が uscode.house.gov で確かめたと書くだけで、我々は照合していなかった）は、非独占の許諾と競合する著作権の譲渡との優先を定める。その法定の要件は、許諾が *“a written instrument signed by the owner of the rights licensed or such owner’s duly authorized agent”* で示され、かつ譲渡の実行前に取得したか、譲渡の記録前に善意で譲渡を知らずに取得したこと。後者は語の上で、許諾を取得した時点で既に実行されていた譲渡にも当たる（前者が実行の前の許諾を扱うので）。条文は *“prevails … if”* と書き、優先の十分な条件を述べる（それ以前のこの段の「限る」は条文より強かった）。条文の照合は ACD への適用を確立するものではない。ACD-1.4 §16.1・§16.2 の通知だけの適用（署名なし）はこの形式を満たさない。したがって §2.8 の *“to the fullest extent the law permits”* は、この点では §205(e) の要件を当該書面・事実で示せない。譲受人に対する他の抗弁、承継人の約束、禁反言の可否は別問題である。
 
 米国著作権局は、放棄をうたう宣誓供述書・宣言・陳述・その他文書を記録する（Compendium of U.S. Copyright Office Practices, 3rd ed., §2311 *“Abandonment”*。2026-11-29 に portfolio-7e が chapter 2300 の PDF を取ると本文を抽出できず、Muse は Wikisource の Compendium 全文（第3版・著作権局の掲載ではない）で文言を確かめたと書く —— 写しは `rounds/` に無く、下の要件と引用は我々は照合していない）。要件は、放棄の対象の特定（著者・題名・登録番号が望ましい）、署名者の氏名、現在の権利者である旨の陳述、放棄した旨の陳述、現在の権利者（ら）の実際の署名、手数料である。記録された文書は公開記録になり、記録の証明書が返される。ただし著作権局は *“without offering any opinion as to the legal effect of the document”* と述べ、記録が放棄を有効にするとは言わない。
 
@@ -123,8 +123,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > *"die gesetzlich vorgesehene Form (Maschinenlesbarkeit)"*, the form the statute
 > requires. Section 6.2 addresses both: it declines to read a signal attached to
 > the Work as a Reservation whoever placed it, so far as the Dedicator's own rights are concerned, and it does so whether or not the
-> signal is machine-readable — which is wider than UrhG 44b 条 3 項 (`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`), since that
-> provision only reaches machine-readable reservations.
+> signal is machine-readable. [UrhG section 44b(3)](https://www.gesetze-im-internet.de/urhg/__44b.html) (`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`, which quotes Absatz 2 Satz 1 and Absatz 3 in full) makes the absence of a rightsholder reservation a prerequisite for the uses in section 44b(2), first sentence, and its second sentence requires a reservation to be machine-readable for works available online. That form requirement is not stated for every work. ACD-1.4 §6.2 states the Dedicator's position irrespective of a signal's form; the comparison must retain the statute's online-work qualification.
 >
 > **Three qualifications belong in the same answer.** The decision is **not
 > final**: the Senat admitted a Revision to the Bundesgerichtshof. What I have
@@ -543,7 +542,7 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 働くか**の対応づけだけである。
 
 
-**Q. §11.4 の第 2 文（1.4 の *"It reaches nothing else"*、1.5 草案は 6.1 で、黙示では何も与えないと述べる）は何のために在るのか。付与していないものを付与しないと言う必要は無いのでは。**
+**Q. §11.4 の第 2 文（1.4 の *"It reaches nothing else"*、1.5 草案は 6.1 で、本文の語が与えるものを超えては黙示に何も与えないと述べる）は何のために在るのか。付与していないものを付与しないと言う必要は無いのでは。**
 
 問いの元は Pamela Chestek 氏 2022-07-04（`license-review`・Open Logistics License の審査）—— 黙示の許諾を外す文について *"What is this sentence designed to do?"*、[*"It's not necessary to say that there is no grant of what is not granted."*](rounds/2022-04-license-review-open-logistics-license-observed-2of15.txt#L176-L177)（portfolio-d7 の採掘・5e が回した）。
 
@@ -673,8 +672,8 @@ of copyright** or words of the same purport **that such person knows to be false
 > **English (ACD-1.4):**
 >
 > The draft is written so as not to assert either premise. The Preamble says "silence is not
-> refusal"; Section 6.5 says Section 6 "states expressly what Sections 3 to 5 and 8 would in any
-> event permit"; Section 6.4 says whether a right subsists in a model or output "is not decided
+> refusal"; Section 6.5 says Section 6 "operates on its own footing (Section 2.4) and also states
+> expressly what Sections 3 to 5 and 8 would in any event permit"; Section 6.4 says whether a right subsists in a model or output "is not decided
 > here and does not need to be"; and Section 9.2 "makes no representation that any right
 > subsists" and "asserts no right in Machine-Generated Material". What the text cannot control
 > is how express statements are read in aggregate: whether courts would treat many express

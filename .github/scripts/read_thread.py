@@ -33,6 +33,43 @@ def clean(body: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
 
 
+def select_conversation(convs: dict, start: str, subject: str) -> list:
+    """件名の完全一致を優先し、省略した件名は同じ開始日に 1 本だけなら使う。"""
+    key = c.title_key(subject)
+    if not key:
+        raise ValueError("件名から照合する語を得られない。アーカイブの件名を指定する")
+    keys = [key] if key in convs else [k for k in convs if k.startswith(key)]
+    hits = [(k, g) for k in keys for d, _last, g in convs[k] if d == start]
+    if not hits:
+        raise ValueError(f"会話が見つからない: {start} {subject!r} (key {key!r})")
+    if len(hits) != 1:
+        raise ValueError(f"件名が曖昧: {start} {subject!r} は {len(hits)} 本に当たる。完全な件名を指定する: "
+                         + "; ".join(k for k, _g in hits))
+    return hits[0][1]
+
+
+def selection_errors() -> list[str]:
+    """読んだ会話と記録する会話の取り違えを、写し不要の小さな対照で検査する。"""
+    convs = {"license choice revised": [("2020-01-01", None, ["revised"])],
+             "license choice": [("2020-01-01", None, ["exact"])],
+             "license choice later": [("2020-02-01", None, ["later"])]}
+    bad = []
+    cases = [("2020-01-01", "license choice", ["exact"]),
+             ("2020-01-01", "license choice rev", ["revised"]),
+             ("2020-02-01", "license choice lat", ["later"]),
+             ("2020-02-01", "license choice", None),
+             ("2020-01-01", "license", None), ("2020-01-01", "!!!", None),
+             ("2019-01-01", "license choice", None)]
+    for start, subject, want in cases:
+        try:
+            got = select_conversation(convs, start, subject)
+        except ValueError:
+            got = None
+        if got != want:
+            bad.append(f"{start} {subject!r}: {got!r} != {want!r}")
+    return bad
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", required=True)
@@ -40,16 +77,15 @@ def main() -> int:
     ap.add_argument("--deciders-only", action="store_true")
     ap.add_argument("--max-words", type=int, default=600)
     o = ap.parse_args()
-    key = c.title_key(o.subject)
     convs = c.conversations()
-    hit = [g for k, v in convs.items() if k == key or k[:len(key)] == key for (d, _last, g) in v if d == o.start]
     if not convs:
         print("STOP: アーカイブの写しが読めない。DOSSIER_ARCHIVE_CACHE=<写しの dir> を付ける")
         return 2
-    if not hit:
-        print(f"STOP: 会話が見つからない: {o.start} {o.subject!r} (key {key!r})")
+    try:
+        g = select_conversation(convs, o.start, o.subject)
+    except ValueError as exc:
+        print(f"STOP: {exc}")
         return 2
-    g = hit[0]
     n_dec = words = cut = 0
     for i, (_when, date, frm, _title, body, *_loc) in enumerate(g, 1):
         dec = c.is_decider(frm)  # アドレスと MIME の表示名も照らす (#3896 と同じ判定・2026-11-23)
