@@ -99,9 +99,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > work is well served, but a *downstream* project gains little from the licence's presence in the
 > world that it could not obtain by asking that author directly. Fungibility lowers the cost of
 > another entry; it does not by itself create a benefit. And low lock-in works the same way for
-> the adopter: **anyone who later regrets choosing ACD-1.0 can relicense outward freely**, which
-> makes adopting it cheap to reverse — a reason to be less worried about the choice, and equally
-> a reason the choice matters less than a steward would like it to.
+> the adopter: §4.5 permits distributing an adaptation on other terms. For a copy already made available, §2.2 makes the original Dedication irrevocable. A later distribution choice therefore leaves the earlier grant in place.
 >
 > **Corrected 2026-09-15 after reading the list.** The sentence above says the category's cost of
 > admitting an entry is low. **It is low, and it cannot be taken back.** Richard Fontana,
