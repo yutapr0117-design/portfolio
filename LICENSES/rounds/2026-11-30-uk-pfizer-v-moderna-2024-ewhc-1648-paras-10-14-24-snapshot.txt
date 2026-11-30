@@ -1,0 +1,19 @@
+Source: https://caselaw.nationalarchives.gov.uk/ewhc/pat/2024/1648
+Law: Pfizer Inc & Anor v ModernaTX Inc [2024] EWHC 1648 (Pat) (The National Archives, Find Case Law)
+Articles: paragraphs 10, 14 and 24 (1 sections below; 5 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-11-30 10:45 UTC by portfolio-72, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 06a750874f0b1e52c2af1458e5934ae90fedb624c91faf8503098a402a8d5ed4 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.2, 5.1 (ACD-1.5 draft Sections 2.5, 5.4, 7.1)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Pfizer Inc & Anor v ModernaTX Inc [2024] EWHC 1648 (Pat) paragraphs 10, 14 and 24 =====
+"while the pandemic continues"
+"those making vaccines intended to combat the pandemic"
+"Pfizer/BioNTech have accepted in these proceedings that they advance no case to the effect that,"
+"in manufacturing a COVID-19 vaccine, they acted or relied on or were induced by the Pledge."
+"the consent conferred by the Pledge was irrevocable because either:"
+(Note) Read on caselaw.nationalarchives.gov.uk; the fetch tool returned verbatim text only for paragraphs 1 to 56. Lines 1 and 2 are fragments of paragraph 10, which reports Moderna's statement with "its" patents; the statement itself is in Annex 1, not read. Line 5 is paragraph 24, setting out the claimants' case. Paragraphs 183, 186 and 197 were not read.

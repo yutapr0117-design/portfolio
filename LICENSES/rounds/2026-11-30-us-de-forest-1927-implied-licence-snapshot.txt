@@ -1,0 +1,24 @@
+Source: https://www.law.cornell.edu/supremecourt/text/273/236
+Law: De Forest Radio Telephone & Telegraph Co. v. United States, 273 U.S. 236 (1927) (Legal Information Institute)
+Articles: opinion (1 sections below; 10 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-11-30 10:45 UTC by portfolio-72, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: a1430643889220ad633fac2d15d336891d1cae95db87f03953ef7a154fa3f687 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.5, 5.1 (ACD-1.5 draft Sections 2.5, 5.3, 5.4, 7.1)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== De Forest Radio Telephone & Telegraph Co. v. United States, 273 U.S. 236 (1927) opinion =====
+"No formal granting of a license is necessary in order to give it effect."
+"Any language used by the owner of the patent or any conduct on his part exhibited to another"
+", from which that other may properly infer that the owner consents to his use of the patent"
+" in making or using it, or selling it, upon which the other acts, constitutes a license,"
+" and a defense to an action for a tort."
+"Whether this constitutes a gratuitous license, or one for a reasonable compensation,"
+" must, of course, depend upon the circumstances;"
+" but the relation between the parties thereafter in respect of any suit brought must be held to be contractual,"
+" and not an unlawful invasion of the rights of the owner."
+"only postponing to subsequent settlement what reasonable compensation, if any, it might claim for its license."
+(Note) Read on the Legal Information Institute page; the fetch tool returned each sentence as consecutive verbatim pieces of at most 125 characters (pieces 2 to 5 and 6 to 9 each join into one sentence). The opinion does not use the words "reserved a right to reasonable compensation"; the nearest words are the last line above.
