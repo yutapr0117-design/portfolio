@@ -19,6 +19,9 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。
 
+**444f は実行時 JSON-LD の `license` の式全体を照合する。** 適用版の完全な URL 文字列、別途値を照合する `SITE_CONFIG.LICENSE_URL`、同じ file の一意な文字列 `SITE_BASE` と path の結合を許す。似た名の変数、URL への suffix、別 origin の base は同じ許諾先にならないので拒否する。改行して式を継続しても末尾を切り捨てない。JavaScript 全体を評価する検査ではなく、別形式の式を採用する場合は検査も合わせて更新する。
+
+
 ## Constraints
 
 - **面の記号をエラー文に付ける**: 誤りは `444a:` のように面の記号で始まる。週次 mutation-probe はこの記号で、狙った面が発火したかを判定する
