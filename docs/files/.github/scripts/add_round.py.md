@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/add_round.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/sync_stated_counts.py (runbook §9 の数を書き直す)
 ---
 
@@ -11,7 +11,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 
 公開アーカイブの月の写しから通を切り出し、`LICENSES/rounds/` に受領文を 1 ファイル置く一式を 1 回で行う手回しの道具。
 
-1. 月の写し（`DOSSIER_ARCHIVE_CACHE`、既定 `~/osi-archive-cache`）を pipermail の区切り行で通に分ける。件名・差出人・Date・本文の決め手（`--needle`・引用行を除いた本文の部分一致）で通を選ぶ。
+1. 月の写し（`DOSSIER_ARCHIVE_CACHE`、既定 `~/osi-archive-cache`）を pipermail の区切り行で通に分ける。件名・差出人・Date・本文の決め手（`--needle`・引用と添付を除いた本文の部分一致）で通を選ぶ。
 2. ヘッダ（Source / Retrieved / Messages / Senders / Position）と `----- begin verbatim -----` を書き、選んだ通をそのまま続ける。Retrieved の日付は月の写しの更新日時。
 3. 1,000 行を越えるなら止め、800 行を越えるなら警告する。
 4. `docs/files/` の mirror の雛形を `--what` / `--why` で書く。
@@ -39,6 +39,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 
 道具は、件名の折り返しをつなぎ、MIME を復号し、`[License-discuss]` と `Re:` を外してから照らす。Date は空白をつぶしてから照らし、`--needle` で 1 通に絞る。`--month` は複数指定できる。
 
+`--needle` の照合には `census_decision_statements.own_text` と同じ抽出を使う。空白付きも含めた `>` / `|` の引用行を除き、Outlook の `-----Original Message-----` と MIME の `next part` 以降を照合しない。以前は行頭ぴったりの `>` しか除かず、引用された他人の文にだけ決め手がある通を `--count 1` で選べていた。CLI の 9 対照で、これら 4 形の偽選択を止め、本人の文・引用の後に書いた本人の文・通常の `>` の除外を保つことを確かめた。抽出は選択だけに使い、保存する通は引用・添付を含めたままにする。
+
 ## How (usage)
 
 ```bash
@@ -52,6 +54,7 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 
 - 通は丸ごと置く（`kept whole`）。引用を切り詰めない。既存の受領文の約半数は、末尾の長い引用を切り詰めて置いている。道具が切り出す通は、末尾の空白を除けば月の写しの通と同じである（既存 61 件のうち、通が丸ごとの 30 件で照合した）。
 - 置く先が既に在れば止まる。上書きしない。
+- 引用の印が無い文の帰属までは機械では決めない。選んだ通と前後の文脈を読んで出典にする。
 - 引用で 1,000 行を越える通は、置かずにアーカイブの月を引く（rounds/README 規則 6）。その判断は人が行う。
 
 ## Change impact

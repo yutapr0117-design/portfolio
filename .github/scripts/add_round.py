@@ -33,6 +33,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from census_decision_statements import own_text
+
 ROOT = Path(__file__).resolve().parents[2]
 ROUNDS = ROOT / "LICENSES" / "rounds"
 SEP = re.compile(r"^From \S+ at \S+\s+\w{3} \w{3}\s+\d+ \d\d:\d\d:\d\d \d{4}\s*$", re.M)
@@ -88,9 +90,9 @@ def msg_date(msg: str):
 
 
 def own(msg: str) -> str:
-    """引用行 (>) を除いた本文を空白で正規化したもの (本文の決め手 --needle を当てる先・2f の落とし穴 (3))。"""
+    """引用・添付を除いた本人の本文を --needle に当てる。保存する通そのものは変えない。"""
     body = msg.split("\n\n", 1)[1] if "\n\n" in msg else ""
-    return " ".join(" ".join(ln for ln in body.splitlines() if not ln.startswith(">")).split())
+    return " ".join(own_text(body).split())
 
 
 def main(argv: list[str]) -> int:
