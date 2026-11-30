@@ -107,7 +107,7 @@ If your question is not here, that is our omission and worth saying on the list.
 | How do I write it in an SBOM while unregistered? | `faq.md` A10, A16 — `LicenseRef-ACD-1.0` |
 | Can I relicense derivatives under anything? | Yes. `faq.md` A23 — and what that does *not* change upstream |
 | Multiple rightsholders? | `faq.md` A26 — each applies for what they hold; §2.7 keeps it honest |
-| Research and teaching? | `faq.md` A25 — nothing required, but licence terms are not citation norms |
+| Research and teaching? | ACD itself requires neither attribution nor retention of notices. A journal may ask its authors for citations under its own rules. Omitting a credit and falsely claiming another's authorship are also different questions. See [FAQ A25](FAQ.md). [§10.2](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L475-L478) [§10.3](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L480-L485) [§11.3](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L511-L517) |
 | Images, audio, embedded metadata? | `faq.md` A22 — all in scope; fonts loaded from elsewhere are not |
 ## Process
 
