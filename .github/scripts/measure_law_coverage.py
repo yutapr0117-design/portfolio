@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""measure_law_coverage.py — 1.4 草案の条ごとに、その読みが頼る法令の写し (rounds/ の *-snapshot.txt) を結ぶ対応表 (2026-11-20・5 人の分担の 9b の (2))。
+"""measure_law_coverage.py — 提出対象の条ごとに、その読みが頼る法令の写し (rounds/ の *-snapshot.txt) を結ぶ対応表 (2026-11-20・5 人の分担の 9b の (2))。
 
 **なぜ在るか**: 法令の一次資料を 5 人で分担して読む (オーナーの依頼・2026-11-20)。読んだ写しが草案のどの条に当たったか、§18 の
 「頼っている法の命題」の行がどの写しを引き、どれがまだ「未取得」と書いているかを、条ごとに数で言えないと、分担の残りが見えない。
@@ -23,6 +23,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lib_dossier import submission_target_version  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
 SNAP = re.compile(r"(\d{4}-\d{2}-\d{2}-[a-z0-9-]+-snapshot\.txt)")
@@ -35,14 +38,15 @@ def ckey(c: str) -> tuple:
     return tuple(int(x) for x in re.findall(r"\d+", c))
 
 
-def draft_clauses() -> list[str]:
-    d = next(p for p in sorted(L.glob("ACD-1.*-DRAFT.txt")) if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0])
+def target_clauses() -> list[str]:
+    """読みの台帳と同じ提出対象の本文を母集団にする。次版の同じ番号を同じ条と見なさない。"""
+    d = L / f"ACD-{submission_target_version(L)}.txt"
     body = d.read_text(encoding="utf-8").split("-" * 80, 1)[-1]
     return sorted(set(re.findall(r"^  (\d+\.\d+) ", body, re.M)), key=ckey)
 
 
 def s18_rows() -> list[tuple[str, str]]:
-    th = sorted(L.glob("ACD-1.*-THIRD-CLARITY-TRIAL.md"))[-1].read_text(encoding="utf-8")
+    th = (L / f"ACD-{submission_target_version(L)}-THIRD-CLARITY-TRIAL.md").read_text(encoding="utf-8")
     m = re.search(r"^## (?:§)?18[ .].*?(?=^## (?:§)?\d+[ .]|\Z)", th, re.M | re.S)
     out = []
     for line in (m.group(0) if m else "").split("\n"):
@@ -52,14 +56,46 @@ def s18_rows() -> list[tuple[str, str]]:
     return out
 
 
+def applied_to(head: str) -> tuple[str, set[str]] | None:
+    """先頭の版と条だけを読む。括弧内の別版への対応は宣言した条に混ぜない。
+
+    >>> applied_to('Applied to: ACD-1.4 Sections 12.1, 12.2 (ACD-1.5 draft Sections 2.5, 2.6)') == ('1.4', {'12.1', '12.2'})
+    True
+    >>> applied_to('Applied to: ACD-1.5 draft Section 1.5')
+    ('1.5', {'1.5'})
+    >>> applied_to('Source: https://example.org/') is None
+    True
+    >>> applied_to('Applied to: ACD-1.4 Section 1.50x')
+    Traceback (most recent call last):
+    ...
+    ValueError: Applied to の版と条を読み取れない
+    """
+    line = re.search(r"^Applied to:.*$", head, re.M)
+    if not line:
+        return None
+    m = re.fullmatch(r"Applied to: ACD-(\d+\.\d+)(?: draft)? Sections? "
+                     r"(\d+\.\d+(?:,\s*\d+\.\d+)*)(?:\s*\([^\n]*\))?\s*", line.group(0))
+    if not m:
+        raise ValueError("Applied to の版と条を読み取れない")
+    return m.group(1), set(re.findall(r"\d+\.\d+", m.group(2)))
+
+
+def target_numbers(version: str, clauses: set[str]) -> set[str]:
+    """異版は対応表に載る番号だけを返す。表の欠落を同番号の対応で埋めない。"""
+    if version == submission_target_version(L):
+        return clauses
+    alias = _alias_to_target(version)
+    return {target for clause in clauses for target in alias.get(clause, set())}
+
+
 def snapshots() -> dict[str, set[str]]:
     """写しの名 → 当たる条の集合 (ヘッダの Applied to か、§18・jurisdictions の引用から)。"""
     snaps = {p.name: set() for p in sorted((L / "rounds").glob("*-snapshot.txt"))}
     for name in snaps:
         head = (L / "rounds" / name).read_text(encoding="utf-8")[:2000]
-        a = re.search(r"^Applied to: .*?Sections? ([\d., ]+)$", head, re.M)
+        a = applied_to(head)
         if a:
-            snaps[name] |= set(re.findall(r"\d+\.\d+", a.group(1)))
+            snaps[name] |= target_numbers(*a)
     for c, line in s18_rows():
         for s in SNAP.findall(line):
             if s in snaps:
@@ -84,7 +120,7 @@ def unapplied() -> list[tuple[str, str]]:
             for s in SNAP.findall(para):
                 cited.setdefault(s, set()).update(re.findall(r"§(\d+\.\d+)", para))
     # §19 (一意に定める記録) の行が写しを引いて読みを書いた条も、当てたと数える (2f の §1.5 と DSM 指令 15 条の行など)
-    for f in sorted(L.glob("ACD-1.*-UNIQUE-READING.md"))[-1:]:
+    for f in L.glob(f"ACD-{submission_target_version(L)}-UNIQUE-READING.md"):
         for line in f.read_text(encoding="utf-8").splitlines():
             h = re.match(r"^- (§[^|]+?) \|", line)
             if h:
@@ -92,7 +128,10 @@ def unapplied() -> list[tuple[str, str]]:
                     cited.setdefault(s, set()).update(re.findall(r"(\d+\.\d+)", h.group(1)))
     out = []
     for p in sorted((L / "rounds").glob("*-snapshot.txt")):
-        a = re.search(r"^Applied to: .*?Sections? ([\d., ]+)$", p.read_text(encoding="utf-8")[:2000], re.M)
+        a = applied_to(p.read_text(encoding="utf-8")[:2000])
+        if not a:
+            continue
+        version, clauses = a
         # 当てる条の取り下げ (2026-11-20): 写しの本文とヘッダは直さない (Check 473d・rounds/README) ので、ヘッダの宣言が広すぎたと
         #   後から分かった条は、mirror doc の「**当てる条の取り下げ**: §x.y, …（理由）」の行で外す。黙って外さず、理由を残させる
         mir = ROOT / "docs" / "files" / "LICENSES" / "rounds" / f"{p.name}.md"
@@ -101,19 +140,20 @@ def unapplied() -> list[tuple[str, str]]:
         # ヘッダが提出対象と別の版の条番号を名乗る写し (「Applied to: ACD-1.5 draft Sections 2.5, 2.6」) は、読みの台帳 (§18・jurisdictions・
         #   §19) が提出対象の番号で書かれているので、CLAUSE-MAP で提出対象の番号へ読み替えてから照らす (2026-11-29・d7): 1.5 草案は番号を
         #   総替えしたので、11-28 以降に置いた写しは、当てた段落が在るのに「当てていない」と出ていた (12 組・7e の報告)
-        ver = re.search(r"^Applied to: (ACD-\d+\.\d+)", p.read_text(encoding="utf-8")[:2000], re.M)
-        alias = _alias_to_target(ver.group(1)[4:]) if ver else {}
-        for c in sorted(set(re.findall(r"\d+\.\d+", a.group(1))) if a else (), key=ckey):
-            hit = cited.get(p.name, set()) & ({c} | alias.get(c, set()))
+        for c in sorted(clauses, key=ckey):
+            targets = target_numbers(version, {c})
+            hit = cited.get(p.name, set()) & targets
             if not hit and c not in withdrawn:
-                out.append((p.name, c if c not in alias else f"{c}（{ver.group(1)} の番号・提出対象では §{' / §'.join(sorted(alias[c], key=ckey))}）"))
+                label = c
+                if version != submission_target_version(L):
+                    mapped = '§' + ' / §'.join(sorted(targets, key=ckey)) if targets else '対応表に条が無い'
+                    label += f"（ACD-{version} の番号・提出対象では {mapped}）"
+                out.append((p.name, label))
     return out
 
 
 def _alias_to_target(v: str) -> dict[str, set[str]]:
     """版 v の条番号 → 提出対象の版の条番号の集合 (CLAUSE-MAP-<提出対象>-<v>.tsv の逆引き)。同じ版か表が無ければ空。"""
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from _lib_dossier import submission_target_version
     tv = submission_target_version(L)
     p = L / f"CLAUSE-MAP-{tv}-{v}.tsv"
     if v == tv or not p.exists():
@@ -129,7 +169,8 @@ def _alias_to_target(v: str) -> dict[str, set[str]]:
 
 
 def main(argv: list[str]) -> int:
-    clauses = draft_clauses()
+    version = submission_target_version(L)
+    clauses = target_clauses()
     rows = s18_rows()
     snaps = snapshots()
     by_clause = defaultdict(lambda: {"rows": 0, "unfetched": [], "snaps": set()})
@@ -150,12 +191,13 @@ def main(argv: list[str]) -> int:
     with_snap = [c for c in clauses if by_clause[c]["snaps"]]
     with_row = [c for c in clauses if by_clause[c]["rows"]]
     if "--table" in argv:
+        print(f"# ACD-{version} の法源の対応\n")
         print("| 条 | §18 の行 | 当たる写し | 未取得と書かれた法源 |\n| :-- | --: | :-- | :-- |")
         for c in clauses:
             b = by_clause[c]
             print(f"| §{c} | {b['rows']} | {'<br>'.join(sorted(b['snaps'])) or '—'} | {'；'.join(b['unfetched']) or '—'} |")
         return 0
-    print(f"# 法源の対応（草案 {len(clauses)} 条）: §18 の行を持つ条 {len(with_row)}・写しが当たる条 {len(with_snap)}（rounds/ の写し {len(snaps)} 本・うち法令と判例 {len(law)} 本）")
+    print(f"# 法源の対応（提出対象 ACD-{version} {len(clauses)} 条）: §18 の行を持つ条 {len(with_row)}・写しが当たる条 {len(with_snap)}（rounds/ の写し {len(snaps)} 本・うち法令と判例 {len(law)} 本）")
     waiting = sum(1 for _, u in unf if u.endswith("［経路待ち］"))
     print(f"# §18 の行 {len(rows)} のうち写しを引く行 {sum(1 for _, l in rows if SNAP.search(l))}・「未取得」の句 {len(unf)}"
           f"（うち取得経路が閉じている {waiting}）: "
@@ -163,7 +205,7 @@ def main(argv: list[str]) -> int:
     un = unapplied()
     print(f"# 写しのヘッダが挙げる条のうち、§18 の行にも jurisdictions の段にも §19 の行にも引かれていない組 {len(un)}（取ったが、その条の読みに"
           f"まだ当てていない）: " + "；".join(f"§{c} ← {s[11:50]}" for s, c in un))
-    print(f"# 草案のどの条にも当たっていない法令・判例の写し {len(orphan)}（§18・jurisdictions が名を引かず、ヘッダに Applied to も無い）: " + ", ".join(orphan))
+    print(f"# 提出対象のどの条にも当たっていない法令・判例の写し {len(orphan)}（§18・jurisdictions が名を引かず、ヘッダにも対応する条が無い）: " + ", ".join(orphan))
     return 0
 
 
@@ -173,4 +215,8 @@ if __name__ == "__main__":
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
         print(__doc__ or 'measure_law_coverage.py (docstring なし)')
         _sys_help.exit(0)
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except (OSError, ValueError) as exc:
+        print(f"STOP: 法源の対応を測定できない: {exc}")
+        sys.exit(2)
