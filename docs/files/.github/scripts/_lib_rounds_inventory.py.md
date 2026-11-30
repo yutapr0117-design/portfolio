@@ -16,6 +16,7 @@ canonical-ref: LICENSES/rounds/README.md (在庫の入口) / LICENSES/rounds/INV
 - `rows(text)` / `all_text(rounds)` —— 表の行、全分冊の本文。
 - `insert_row(rounds, key, row, date_re, write)` —— 日付の位置へ 1 行差し込む。
 - `self_test()` —— 一時分冊で更新の6対照を実行し、失敗の一覧を返す。Check 465 が呼ぶ。
+- `reference_problems(inventory_rows, files)` —— 中身のセルが明示した具体的な受領文の実在と、1 ファイルを指す行の重複を照合する。
 
 ## Why
 
@@ -44,6 +45,10 @@ insert_row(ROUNDS, "2008-03", "| 2008-03 | `license-review` | … | `….txt` |"
 `python3 .github/scripts/_lib_rounds_inventory.py --self-test` で、正常な差込み・読取り/下見・ロック非対応時・
 置換失敗・実 OS の書込上限・並行追加を確かめる。以前は二つの追加が正常終了しても片方の行が消え、書込失敗で
 既存表を truncate していた。対照は一時ディレクトリだけに書き、実在の証拠と在庫は変更しない。
+
+受領文の名前を全行に要求しない。日付で始まる `.txt` の具体名を backtick で名指したセルだけを照らす。
+`{1,2}` や `*` の略記、表の外の変更履歴は展開しない。複数ファイルを説明するセルは、参照先の実在を確かめるが
+どれがその行の在庫かを推測して重複扱いしない。Check 465 は件数照合とこの参照照合を両方実行する。
 
 ## Change impact
 

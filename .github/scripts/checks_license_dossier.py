@@ -474,6 +474,7 @@ def run(ctx):
     # 射程を README の在庫節に限る理由: file 名そのものの出現までは求めない。**在庫表は日付と
     # 相手で引けることに意味がある**ので、file 名の列挙を強制すると読者価値のない列が増える
     # (`docs/files/` mirror に規模の申告を禁じたのと同じ判断 — Check 460 face (h))。
+    # 既に file 名を明示した行は、その実在と一意性も見る。件数が同じでも別の受領文への重複参照は誤る。
     _rd465 = ROOT / "LICENSES" / "rounds"
     _rm465 = _rd465 / "README.md"
     if not _rm465.exists():
@@ -518,6 +519,10 @@ def run(ctx):
             _rows465 += _r465
         if _mh465 and len(_rows465) != len(_files465):
             _bad465.append(f"在庫表の行数 {len(_rows465)} / 実測 file 数 {len(_files465)}")
+        _bad465 += _inv465.reference_problems(_rows465, _files465)
+        import doctest
+        if doctest.testmod(_inv465).failed:
+            _bad465.append("在庫表の明示した受領文の対照が失敗")
         # 中身があるのに不在を主張していないか (#89 の literal)
         if _files465 and re.search(r"いまの状態[^\n]*\n+[^\n]*空である", _t465):
             _bad465.append("file が置かれているのに「空である」と述べている")
