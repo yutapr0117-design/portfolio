@@ -119,7 +119,8 @@ def gate_6b(today: "datetime.date | None" = None) -> list[str]:
     議論が来る保証は無い。届いたかは公開アーカイブで確かめる (ゲート 10) —— この関数は日付しか見ない。
     """
     import datetime
-    today = today or datetime.date.today()
+    # 提出の gate (submission_gate.gate) と Check 453c の投稿日検査と同じ UTC。JST の日境界で待期や未来の決定を先に通さない。
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
     from _lib_draft_counts import with_changes
     head = with_changes(working_draft()).split(RULE, 1)[0]
     anchor = "Changes since the version posted on "
