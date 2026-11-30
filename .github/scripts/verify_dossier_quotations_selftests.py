@@ -207,7 +207,8 @@ def fetch_scope_selftest():
     from unittest.mock import patch
     quote = "This quotation requires the complete source before review."
     bad = []
-    years = " ".join(str(y) for y in range(2010, 2027))
+    # 終わった月だけを使う (#5811 から、月の途中に取った cache は取り直すので、今月を含む年の並びだと要求数が暦日で変わる)
+    years = " ".join(str(y) for y in range(2009, 2026))
     cases = (("cached prefix", years, 200, 8, 0),
              ("empty cache", years, 0, 408, 0),
              ("all cached without quotation", years, 204, 0, 1),
@@ -254,3 +255,51 @@ def fetch_scope_selftest():
     for problem in bad:
         print(problem, file=sys.stderr)
     return 1 if bad else 0
+
+
+def self_test_fetch():
+    """ネットワーク無しで、月途中の cache の更新と失敗時の保存を実際の fetch で確かめる。"""
+    import datetime
+    import tempfile
+    from contextlib import ExitStack
+    from io import BytesIO
+    from unittest.mock import patch
+
+    module = _vdq  # 本体の CACHE を差し替える (この module へ移した・2026-12-02)
+    month = collections.Counter({("2000", "January"): 1})
+    early = datetime.datetime(2000, 1, 15, tzinfo=datetime.timezone.utc).timestamp()
+    complete = datetime.datetime(2000, 2, 1, tzinfo=datetime.timezone.utc).timestamp()
+    cases = 0
+    with tempfile.TemporaryDirectory() as directory, patch.object(module, "CACHE", directory):
+        paths = [os.path.join(directory, f"license-{kind}-2000-January.txt") for kind in ("review", "discuss")]
+        def seed(when):
+            for path in paths:
+                with open(path, "wb") as target:
+                    target.write(b"original archive\n")
+                os.utime(path, (when, when))
+        for when, expected in ((early, 2), (complete, 0)):
+            seed(when)
+            with patch.object(urllib.request, "urlopen", side_effect=lambda *a, **k: BytesIO(b"updated archive\n")) as request:
+                assert module.fetch(month) == expected
+                assert request.call_count == expected
+            for path in paths:
+                with open(path, "rb") as source:
+                    assert source.read() == (b"updated archive\n" if expected else b"original archive\n")
+            cases += 1
+        # 取得・空応答・置換の失敗は、元の本文と取得時刻を保存する。
+        for failure in ("network", "empty", "replace"):
+            seed(early)
+            with ExitStack() as stack:
+                stack.enter_context(patch.object(urllib.request, "urlopen", side_effect=(OSError("offline") if failure == "network"
+                                    else lambda *a, **k: BytesIO(b"" if failure == "empty" else b"updated archive\n"))))
+                if failure == "replace":
+                    stack.enter_context(patch.object(os, "replace", side_effect=OSError("write failed")))
+                assert module.fetch(month) == 0
+            for path in paths:
+                with open(path, "rb") as source:
+                    assert source.read() == b"original archive\n"
+                assert os.path.getmtime(path) == early
+            assert len(os.listdir(directory)) == 2
+            cases += 1
+    print(f"self-test-fetch: {cases} passed")
+    return 0
