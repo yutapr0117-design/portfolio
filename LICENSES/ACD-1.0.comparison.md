@@ -118,8 +118,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > **The proliferation question is therefore not "is ACD-1.0 different?"** — it demonstrably is,
 > in the four respects above. It is "**is that difference worth another licence in the world?**"
 > That is a judgement for the list, and the honest position is that the answer is not obviously
-> yes. What can be said is that the gap is real, that no approved licence closes it, and that
-> combining approved licences does not close it either (§5.5 addresses the CC0-plus-patent-pledge
+> yes. What can be said is that the dossier compared 141 non-deprecated OSI-approved texts in SPDX License List 3.29.0. Its findings concern that corpus and the criteria recorded in [the gap measurements](ACD-1.0.gap-measurements.md). A claim about a combination also requires identifying the instruments and reading their conditions together (§5.5 addresses the CC0-plus-patent-pledge
 > construction directly). **It can be closed by an approved licence plus an additional permission
 > written for the purpose** — 0BSD with a patent grant on the terms of §8.1 and §8.4, for instance
 > (`ACD-OSI-BOTTLENECKS-B10.md`, H1-g; the committee asked exactly this of a 2026 submission,
