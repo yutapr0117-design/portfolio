@@ -1,0 +1,19 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048
+Law: 著作権法（昭和四十五年法律第四十八号）
+Articles: 第二十条第二項 (1 sections below; 3 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-11-30 by legal-review, by direct HTTPS request to the official e-Gov API v2; JSON parsed locally.
+Form: NOT A BYTE COPY. The quoted passages are the decoded Sentence children of Article Num=20 in MainProvision,
+        Paragraph Num=2 (intro, Items 3 and 4). The note is editorial. No model-generated reconstruction was used.
+Revision: 345AC0000000048_20260624_508AC0000000048 (CurrentEnforced; enforcement 2026-06-24)
+Response-SHA256: 55d18c00b4db9c3298504a85d0ac88c4abdc11a933297d5e26717a0a968a84b1 (raw API response bytes, including metadata)
+Body-SHA256: c1ecadff7d34518548dd9c539f822218fdd3a5dda24ed313e4c27f9f0794d767 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 12.1, 12.2 (ACD-1.5 draft Sections 2.5, 2.6)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 著作権法 第二十条第二項（柱書き・第三号・第四号） =====
+[1] 「前項の規定は、次の各号のいずれかに該当する改変については、適用しない。」
+[2] 「特定の電子計算機においては実行し得ないプログラムの著作物を当該電子計算機において実行し得るようにするため、又はプログラムの著作物を電子計算機においてより効果的に実行し得るようにするために必要な改変」
+[3] 「前三号に掲げるもののほか、著作物の性質並びにその利用の目的及び態様に照らしやむを得ないと認められる改変」
+（注）第一項及び第二項第一号・第二号はこの抜粋に含めていない。法令は ACD の個別の利用に当てはめた判断を含まない。
