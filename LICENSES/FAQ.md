@@ -29,7 +29,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > Section 16.1 gives a notice form, and Section 16.2 says that the identifier, an SPDX tag, or a
 > reference by name and version is sufficient notice.
 
-**先に確認すること**: **あなたがその作品の権利を持っているか**。職務著作や譲渡で雇用主が権利を持つ場合、あなたは適用できる立場にない（**A20** 参照）。共同で作ったものなら **A13** も見ること。
+**先に確認すること**: **あなたがその作品の権利を持っているか**。職務著作や譲渡で雇用主が権利を持つ場合、あなたは適用できる立場にない（**A20** 参照）。共同で作ったものなら **A26** も見ること。
 
 **適用の仕方**: §16.1 の書式の通知を作品に添える。全文の同梱は不要で、§16.2 のとおり、識別子 `ACD-1.4`、`SPDX-License-Identifier: ACD-1.4` か `LicenseRef-ACD-1.4` の tag、または**名前と版**による言及で通知として足りる。**名前だけでは足りない**。
 
@@ -61,7 +61,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > **English:** None. Section 4.3 excludes conditions on field of use, on *"the identity,
 > character, size, revenue, or purpose of the user"*, on the scale of use, and on any
 > restriction as to persons, groups, technologies, endeavours, or jurisdictions. Section 6.1
-> permits Computational Use for any purpose. There is no acceptable-use policy and no scale
+> permits Computational Use for any purpose, so far as the Dedicator's Covered Rights and the patent claims Section 8 reaches are concerned. There is no acceptable-use policy and no scale
 > threshold.
 
 **Application (ACD-1.4).** A company crosses a million-user threshold while running its own copy. Does its ACD licence change at that threshold? Section 4.3 excludes scale, number of users and revenue as conditions of the Covered Rights licence. Charges for a distinct hosted service raise a different question under §5.2. [§4.3](ACD-1.4.txt#L234-L240)
@@ -78,7 +78,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **逆向き**（ACD の作品に GPL のコードを混ぜる）は**別の話**である。混ぜた相手の条件はその相手のライセンスが決め、本 Dedication は §2.7 のとおり **Dedicator が持つ権利にしか及ばない**。例として、独立して動く ACD のツールと GPLv3 のプログラムを同じ媒体に収録し、GPLv3 §5 の aggregate の要件を満たす場合、ACD ツールには元の条件が続く。一方、GPLv3 のプログラムを ACD コードで改変して一つの作品として配布する場合は、その作品全体に GPLv3 §5(c) が適用される。ACD は第三者のコードを別条件で許諾する権限を与えない。根拠は [GPLv3 §§5–6](https://opensource.org/license/gpl-3.0)。
 
-**Application (ACD-1.4).** A project receives an Apache-2.0 contribution and compares it with an ACD-1.4 Work used to train a model. Do both licences reach every "derivative", and does Apache always require a NOTICE file? Apache-2.0 §3 grants claims licensable by each contributor that are necessarily infringed by its contribution alone or combined with the Work it was submitted to, and its §4(d) requires preserving NOTICE attributions in a distributed derivative only if the original Work includes a NOTICE file. For ACD, the patent question is which claims the Dedicator owns or controls and whether the infringing feature results from the Work's content (§§8.4–8.5); ACD imposes no notice duty on You (§10.2). The label "derivative" answers neither comparison. (A scene from another AI's (ChatGPT's) PR 4894, checked against the 1.4 text on 2026-11-30, agenda 47.)
+**Application (ACD-1.4).** A project receives an Apache-2.0 contribution and compares it with an ACD-1.4 Work used to train a model. Do both licences reach every "derivative", and does Apache always require a NOTICE file? Apache-2.0 §3 grants claims licensable by each contributor that are necessarily infringed by its contribution alone or combined with the Work it was submitted to, and its §4(d) requires preserving NOTICE attributions in a distributed derivative only if the original Work includes a NOTICE file. For ACD, the patent question is which claims the Dedicator owns or controls and whether the infringing feature results, in whole or in part, from the Work's content (§§8.4–8.5); ACD imposes no notice duty on You (§10.2). The label "derivative" answers neither comparison. (A scene from another AI's (ChatGPT's) PR 4894, checked against the 1.4 text on 2026-11-30, agenda 47.)
 
 ### A6. 特許を持っている。適用してよいか
 
@@ -134,7 +134,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > nothing in the Dedication is, under its terms, conditioned on, suspended by, or revived by an
 > insolvency or similar proceeding, and treats an officer in one as a transferee.
 
-**どこまで拘束できるかは法域による**（`ACD-1.0.jurisdictions.md` 参照）。条文は「法が許す限り」と書いており、**拘束できると断言はしていない**。米国では 17 U.S.C. §203 が 35 年後に許諾の撤回を許しうる（**A27**）。
+**どこまで拘束できるかは法域による**（`ACD-1.0.jurisdictions.md` 参照）。条文は「法が許す限り」と書いており、**拘束できると断言はしていない**。米国では 17 U.S.C. §203 が 35 年後に許諾の撤回を許しうる（`ACD-1.0.jurisdictions.md` §5a）。
 
 *前の版*: 1.0 の §2.8 は拘束する条を §3・§4・§6・§8 と列挙し、§2.5 の禁反言が列の外にあった（errata E49）。1.0 の §2.9 は *"fully performed"* として「未履行でない」と言い切っていた（1.1 で外れた・errata E5・E30）。
 
@@ -151,7 +151,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > equivalent). The tag is a notice form the Dedication defines; it is not a claim that the
 > identifier is registered.
 
-*前の版*: 1.0〜1.3 の §16.1 は `SPDX-License-Identifier: ACD-1.0`（各版の番号）だけを示し、`LicenseRef-` の形は本文に無かった。識別子は適用する版の番号で書く。
+*前の版*: 1.0 の §16.1 は `SPDX-License-Identifier: ACD-1.0` だけを示し、`LicenseRef-` の形は本文に無かった（1.1 から *LicenseRef-ACD-1.x while not on the SPDX License List* の形が在る）。識別子は適用する版の番号で書く。
 
 ### A11. 依存関係スキャナが「未知のライセンス」と言う
 
@@ -189,7 +189,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 >   before you migrate, take advice first (`ADOPTING.md`, "What you cannot get back").
 
 **§2.6 が助けになる場面**: 今後の貢献については、貢献者が提出の時に別段の意思表示をしない限り
-本 Dedication の下で提出されたものとして扱われ、**そのために CLA のような別文書は要らない**。*（2026-11-24 訂正: 旧文は「別文書を要求できない」と書いていた。それは 1.0 と 1.1 の答えである —— その §2.6 は *"none may be required of them as a condition of the Contribution being accepted"* と書く (in ACD-1.0 and ACD-1.1)。1.2 からこの句は無く「要らない」と言うだけで、1.4 の §2.6 は *"Whether the Dedicator asks a contributor for anything else is a matter of project governance and is not addressed here."* と明示する。寄与について CLA を求めることは統治の問題である。CLA の義務の目的語は Work ではなく貢献者自身の寄与で、Dedicator が受け入れる見返りでもある（§2.6 の末文は、Dedicator が何も受け入れる義務を負わないと述べる）。**ただし端が 2 つ §5.2(b) の約束に反する**: (a) CLA が貢献者の Work の使い方を縛る条項（フォークしない、改変物を Dedicator にだけ許諾する、競合に使わない など）を持つとき、(b) 署名を Work の写しやリポジトリの入手の条件にするとき（§5.2(b) の *"access condition, click-through, registration requirement"*）。portfolio-5e の読み）。**逆側**: §2.6 の *"not addressed here"* の *here* は、本文の用法（*"a permission granted here"* など）では「この Dedication」と読むのが自然で、そう読むと Dedication 全体が CLA を扱わないと言い、(a)(b) の端と緊張する。それでも (a)(b) は §5.2(b) が自分の語で扱う Work についての義務と入手の条件で、*anything else* は寄与について求めるものなので、端は §5.2(b) に残る（両方の読みが残るなら §15.1 が §5.2(b) の及ぶ読みを選ぶ・`ACD-1.4-UNIQUE-READING.md` の §2.6 の CLA の行）。当初の「我々は『§2.6』と読む」は用法に合わなかったので改めた）*
+本 Dedication の下で提出されたものとして扱われ、**そのために CLA のような別文書は要らない**。*（2026-11-24 訂正: 旧文は「別文書を要求できない」と書いていた。それは 1.0 と 1.1 の答えである —— その §2.6 は *"none may be required of them as a condition of the Contribution being accepted"* と書く (in ACD-1.0 and ACD-1.1)。1.2 からこの句は無く「要らない」と言うだけで、1.4 の §2.6 は *"Whether the Dedicator asks a contributor for anything else is a matter of project governance and is not addressed here."* と明示する。寄与について CLA を求めることは統治の問題である。CLA の義務の目的語は Work ではなく貢献者自身の寄与で、Dedicator が受け入れる見返りでもある（§2.6 の末文は、§2.6 の何も Dedicator に何かを受け入れる義務を負わせないと述べる）。**ただし端が 2 つ §5.2(b) の約束に反する**: (a) CLA が貢献者の Work の使い方を縛る条項（フォークしない、改変物を Dedicator にだけ許諾する、競合に使わない など）を持つとき、(b) 署名を Work の写しやリポジトリの入手の条件にするとき（§5.2(b) の *"access condition, click-through, registration requirement"*）。portfolio-5e の読み）。**逆側**: §2.6 の *"not addressed here"* の *here* は、本文の用法（*"a permission granted here"* など）では「この Dedication」と読むのが自然で、そう読むと Dedication 全体が CLA を扱わないと言い、(a)(b) の端と緊張する。それでも (a)(b) は §5.2(b) が自分の語で扱う Work についての義務と入手の条件で、*anything else* は寄与について求めるものなので、端は §5.2(b) に残る（両方の読みが残るなら §15.1 が §5.2(b) の及ぶ読みを選ぶ・`ACD-1.4-UNIQUE-READING.md` の §2.6 の CLA の行）。当初の「我々は『§2.6』と読む」は用法に合わなかったので改めた）*
 ただしこれは**将来の貢献**についての規律であって、**過去の貢献を遡って変えるものではない**。
 
 **貢献を受ける側の実務**: §2.6 の *"unless they state otherwise"* は記録を残さない（別段の意思が述べられた素材を Work に含める Dedicator は、それを Work に添えて識別する —— 同じ §2.6）。Apache-2.0 §5 も同じ形（*"Unless You explicitly state otherwise"*）で、承認済みの先例があるので本文は変えない。違いは費用で、ACD の放棄は寄与者にとって取り消せない。**別段の意思が述べられた貢献は、merge しないのが最も簡単である。**
@@ -210,7 +210,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **「無条件」は「法的義務が消える」という意味ではない。** §2.7・§11.4 が**「Dedicator が持っているものしか渡せない」**と述べ、§13.2 は Dedicator が権利を持つことも保証しないので、公法上の義務はその外側にある。
 
-*前の版*: 1.0 の §11.4 は *"It reaches nothing else."* を無限定で述べ、§16（本文という文書）にも掛かって読めた（errata E44・1.4 で *in respect of the Work* を前置）。§5 の約束の但し書きは 1.4 から（SELF-AUDIT §3zd が残る食い違いを記録）。
+*前の版*: 1.0 の §11.4 は *"It reaches nothing else."* を無限定で述べ、§16（本文という文書）にも掛かって読めた（errata E44・1.4 で *in respect of the Work* を前置）。§5 の約束の但し書きは 1.2 から（SELF-AUDIT §3zd が残る食い違いを記録）。
 
 ### A15. 公共調達・組織のポリシーで「OSI 承認済み」が要件になっている
 
@@ -414,9 +414,9 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 プロプライエタリでも、好きな条件を付けられる。copyleft のような「同じ条件で配れ」という
 要求は存在しない（§10 / §11 が「条件ではない」と繰り返すのはこのため）。
 
-ただし正確に言うと、**あなたが付けたライセンスが及ぶのはあなたの寄与部分だけ**である。
-元の部分は ACD のまま誰でも自由に使える —— あなたが派生物に条件を付けても、
-**上流のテキストから直接受け取る人の自由は減らない**（§4.6）。これは ACD に限らず、
+ただし正確に言うと、**あなたが付けた条件は、あなたが与えるもの（ACD の部分の写しを含む）を規律するが、Dedicator が既に与えたものは狭めない**。
+あなたから受け取った人も、許しを行使すれば自分の権利で You になる —— あなたが派生物に条件を付けても、
+**ACD の部分について Dedicator から受ける自由は減らない**（§4.6）。これは ACD に限らず、
 留保しない型の instrument に共通する帰結である。
 
 **逆方向（他人がこのリポジトリへ貢献する場合）。** CLA も DCO も要求していない。**ただし
@@ -425,7 +425,7 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 表示をした場合を除く**、と定める（*"unless they state otherwise at the time of submission"*）。つまり**既定は献呈で、外れたい人は提出時にそう言う**。
 別途の証書や合意は要らない。CLA を求めるかはプロジェクトの統治の問題である（A13）。**Contribution に当たらないもの**も §1.9 が決める: 議論のためだけに送ったもの、提出者が Contribution でないと印したものは外れ、Contribution は、Dedicator またはリポジトリ・forum への提出で、どちらもこの Dedication の通知とともに Work を公衆または寄与を招かれた人に提供している場合に限る。
 
-*前の版*: 受入の条件として別文書を要求してはならなかったのは 1.0 と 1.1 だけで、1.2 からはその句が無い。§1.9 の「提出先（Dedicator を含む）が通知とともに Work を提供している」という限定と、印による除外は 1.4 から。
+*前の版*: 受入の条件として別文書を要求してはならなかったのは 1.0 と 1.1 だけで、1.2 からはその句が無い。§1.9 の「提出先（Dedicator を含む）が通知とともに Work を提供している」という限定は 1.4 から（印による除外は 1.0 から在る）。
 
 この既定の限界も書いておく。**ライセンスが自分の文言で第三者の行為の法的効果を決めることは
 できない** —— 貢献者が拘束されるかは、その人が知らされていたか・提出をどう評価するかに
@@ -478,7 +478,7 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 倒れるのではなく、その責任だけが法の認める範囲に戻る。これは §15 の可分性（severability）と
 同じ考え方で、**一部が効かない法域でも instrument 全体は生き残る**ように組んである。
 
-**Application (ACD-1.4).** The Dedicator asserts a covered patent contrary to §8.6 and invokes the general limitation of liability. Does §14 answer every damages question in its favour? Section 14.2 excludes liability for assertion or exercise in breach of specified covenants from the limitation, expressly listing §8.6. The carve-out removes that contractual limit. It does not determine breach, loss or the remedy available in a jurisdiction. [§14.2](ACD-1.4.txt#L594-L599)
+**Application (ACD-1.4).** The Dedicator asserts a covered patent contrary to §8.6 and invokes the general limitation of liability. Does §14 answer every damages question in its favour? Section 14.2 excludes liability for assertion or exercise in breach of specified covenants from the limitation, expressly listing §8.6. The carve-out removes that limitation. It does not determine breach, loss or the remedy available in a jurisdiction. [§14.2](ACD-1.4.txt#L594-L599)
 
 ### A25. 研究・教育で使いたい。引用は要るのか、論文やデータセットに含めてよいか
 
@@ -497,7 +497,7 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 ものとして提示すれば、ライセンスに違反していなくても剽窃（plagiarism）になりうる。
 ACD は前者を放棄しているだけで、後者には触れていないし、触れられない。
 
-**逆に、ライセンスが放棄していない唯一のこと**も述べておく。§11.3 は、この献呈の届く外に置くものとして「私が書いた」「私が
+**逆に、ライセンスが届かないことの一つ**も述べておく。§11.3 は、この献呈の届く外に置くものとして「私が書いた」「私が
 推奨している」という**虚偽の表示**を挙げる（禁じる文ではない —— *"is outside what this Dedication reaches"*）。これはライセンスが課した条件ではなく、
 虚偽表示がそれ自体として成立するという確認である（§11.3 *"This Dedication does not make a false statement true."*）。ACD が何を許諾しようと独立に成り立つ。
 
@@ -536,12 +536,11 @@ ACD は前者を放棄しているだけで、後者には触れていないし�
 
 ### A27. 適用した人が亡くなったら／会社が売却・破産したら、受け取った許諾はどうなるか
 
-**変わらない。そう書いてある。** §2.8 は *"This Dedication, in respect of the Work, binds"* と、Dedication 全体で **Dedicator の承継人・譲受人・相続人・遺言執行者**、および Covered Right や §8 が届く特許請求項の移転先を、法の許す最大限まで拘束すると述べる。移転先は *"takes subject to it to that extent, Section 6 included"* —— Reservation（学習の opt-out）を置いて取り戻すこともできない。§15.5 は *"person"* が法人を含むと定めるので、会社が売却されて権利を受け取る法人も移転先である。
+**本文は、法が許す最大限まで承継人等を拘束すると書く**（どこまで効くかは法域による・A9）。 §2.8 は *"This Dedication, in respect of the Work, binds"* と、Dedication 全体で **Dedicator の承継人・譲受人・相続人・遺言執行者**、および Covered Right や §8 が届く特許請求項の移転先を、法の許す最大限まで拘束すると述べる。移転先は *"takes subject to it to that extent, Section 6 included"* —— Reservation（学習の opt-out）を置いて取り戻すこともできない。§15.5 は *"person"* が法人を含むと定めるので、会社が売却されて権利を受け取る法人も移転先である。
 
-*前の版*: 1.0〜1.3 の §2.8 は拘束する条を §3・§4・§6・§8 と列挙し、§7.2（データベースの抽出の許可）と §2.5（禁反言）を名指していなかった（errata E46・E49）。*person* が法人を含む規定も無かった（errata E58）。1.4 は列挙をやめ、§15.5 を足した。
+*前の版*: 1.0〜1.3 の §2.8 は拘束する条を §3・§4・§6・§8 と列挙し、§7.2（データベースの抽出の許可）と §2.5（禁反言）を名指していなかった（errata E46・E49）。*person* が法人を含む規定も無かった（errata E58）。1.4 は列挙をやめ、§15.5 に *"person" includes an entity* を足した（§15.5 そのものは 1.2 から）。
 
-**破産・管財人。** §2.9 は、この Dedication のどれも、その条項の上で Dedicator についての倒産手続や管財人の行為を条件にせず、それによって止まりも戻りもしないと述べ、管財人を §2.8 の移転先とする。未履行双務契約に当たるかは法廷地の倒産法が決め、本文は決めない（1.0 の §2.9 は *"fully performed"*・*"and so is not executory"* と分類まで言い切っていたが、欠陥として外した・errata E5・E30）。どちらの側にも継続的な
-義務を残さない構造は、管財人が「履行を拒絶してライセンスを終わらせる」筋道に乗りにくくする
+**破産・管財人。** §2.9 は、この Dedication のどれも、その条項の上で Dedicator についての倒産手続や管財人の行為を条件にせず、それによって止まりも戻りもしないと述べ、管財人を §2.8 の移転先とする。未履行双務契約に当たるかは法廷地の倒産法が決め、本文は決めない（1.0 の §2.9 は *"fully performed"*・*"and so is not executory"* と分類まで言い切っていたが、欠陥として外した・errata E5・E30）。受領者に義務を課さない構造（§10.1）は、管財人が「履行を拒絶してライセンスを終わらせる」筋道に乗りにくくする
 ことを狙っている。米国では 2019 年の最高裁判決（*Mission Product Holdings v. Tempnology*）が、倒産での
 拒絶は解除ではなく違反として働き、すでに与えた権利を消さないと判示したので、問いは狭まった
 （`ACD-1.0.jurisdictions.md` §5）。米国の外については、**それで足りるかは我々には判断できず、法律家の確認は無い**
@@ -578,7 +577,7 @@ Dedicator が与えうるものではなく、本 Dedication はそれを与え�
 
 | 段 | 何を確かめるか | どこで答えが出るか |
 |---|---|---|
-| **1 段目: 適用者の権利** | Dedicator が持つ著作権・DB 権・特許について、学習を含む一切の利用が自由か | **本ライセンスで完結する**（§4.1・§6.1・§6.4、特許は §8.1・§8.4 —— Work の中身から生じた特徴について）。追加の確認は要らない |
+| **1 段目: 適用者の権利** | Dedicator が持つ著作権・DB 権・特許について、学習を含む一切の利用が自由か | **本ライセンスで完結する**（§4.1・§6.1・§6.4、特許は §8.1・§8.4 —— Work の中身から生じた特徴について）。ただし Dedicator が権利を持つかは §13.2 が保証しない |
 | **2 段目: 第三者の権利** | 個人データ・肖像・音声・実演について、必要な法的根拠があるか | **本ライセンスの外**。GDPR や各国法、契約、同意の有無で決まる |
 
 **なぜ 2 段目を引き受けないのか。** 引き受けられないからである。データ保護法上の適法性は
@@ -594,7 +593,7 @@ Dedicator が与えうるものではなく、本 Dedication はそれを与え�
 それは本ライセンスが要求する義務ではない（§10.1 は Work について受領者に何も求めず、データの来歴の記述は Dedicator にも求めていない）が、
 **受領者が 2 段目を評価するために必要な唯一の材料**である。
 
-**使う側への実務的な帰結。** 1 段目は本ライセンスを読めば済み、**2 段目は誰が何と言おうと
+**使う側への実務的な帰結。** 1 段目は本ライセンスが答え（Dedicator が権利を持つかは別に確かめる）、**2 段目は誰が何と言おうと
 自分で評価する必要がある**。§13.2 が「使用が他者の権利を侵害しないことを保証しない」と
 明示するのは、この境界を曖昧にしないためである。
 
@@ -694,7 +693,7 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 **付けてよいが、その方法の特許を手放すことに近い。** ACD-1.4 の §8.4 は、Work が教える特徴について、学習から生じたモデルと出力に特許許諾を及ぼす。
 
-- **何が起きるか**: 誰かがあなたの文書でモデルを学習し、そのモデルが方法を実施するコードを出力すれば、その出力についてあなたの請求項は許諾されている。文書そのものは方法を実施しないので §8.1 は発火しないが、§8.4 は発火する。**小さなモデルを経由するだけで足りる。**
+- **何が起きるか**: 誰かがあなたの文書でモデルを学習し、そのモデルが方法を実施するコードを出力すれば、その出力についてあなたの請求項は許諾されている。文書そのものは方法を実施しないので §8.1 が届くかは読みが分かれるが、§8.4 は届く。**小さなモデルを経由するだけで足りる。**
 - **止められるか**: 止められない。§8.2 は条件を置かず、Dedicator がこの Dedication の下で終わらせることもできない（特許訴訟を起こされても）。範囲を後から狭める根拠は §2.2 が与えず、特許を主張しない約束は §8.6 に在る（2026-11-29 に 1.4 の本文に当てて直した）。
 - **どうすればよいか**: その方法の特許を保ちたいなら、説明文書に ACD を付けない。**特許を持つ組織が文書に適用する前に確かめるべき最大の点である**（`against.md` #16 / #282・register B7）。
 - **版**: 1.0 の §8.4 は因果の限定を持たず、もっと広い。1.1〜1.3 は読みが割れている（#282）。
@@ -714,7 +713,7 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 - **読みの根拠**: §16.1 は *"To apply this Dedication, place a notice"* で、目的の語と「置く」行為の語を持つ。残すことはどちらにも当たらない。寄与の黙示の許諾（inbound=outbound）についても、Pamela Chestek 氏（OSI のライセンス委員会の委員・元委員長。委員会の判断ではない）は *"But implied licenses are narrowly construed and there is also some really weird, underinclusive case law around implied licenses in some circuits in the U.S."* と書いた（`license-discuss` 2025-12-08）—— 上流への寄与の話で、下流で改変して配る人のタグの話ではないが、「残しただけで適用」と扱う読みは黙示の側で、狭く解釈される向きに在る。 **⚠ 同じ通の後段は逆の向き**: 氏は、寄与した人は寄与するときに project の licence の条件を受け入れている（*"When I created my contribution I necessarily accepted the terms of the outbound license"*）と書き、条件を知り、寄与がその条件で許諾されると分かっていたことを、黙示の inbound=outbound と同じ仕組みと述べた。タグを残したまま改変して配る人にこの仕組みを当てれば、改変分を同じ条件で出したと読む側の材料になる（写し: `rounds/2025-12-license-discuss-contributor-clauses-chestek-express-observed.txt`）。
 - **どうすればよいか**: 改変分を別の条件で出すなら、タグの隣にそう書く。書かないと次の読み手には区別できない。
-- **⚠ 逆側**: これは読みであって判決ではない。残したまま配ったことを適用の表示と見る余地はある。この余地は errata E90（重さ Medium・1.4 では一部）に記録した: 1.4 の §16.2 は「Dedicator が置いた notice」に絞ったが、Dedicator は「適用する者」と定義されるので語が円を描き、この答えは本文ではなく我々の読みに頼っている。1.5 草案は、他人の notice を*それが適用している素材と一緒に*渡す・記録すること、名を挙げることは、適用するためでない限り適用でない、と本文に足した（CHANGES の 16）。逆に、notice を新しい素材へ写した人はその素材に適用している（そうでないと受け手はタグに頼れない）。
+- **⚠ 逆側**: これは読みであって判決ではない。残したまま配ったことを適用の表示と見る余地はある。この余地は errata E90（重さ Medium・1.4 では一部）に記録した: 1.4 の §16.2 は「Dedicator が置いた notice」に絞ったが、Dedicator は「適用する者」と定義されるので語が円を描き、この答えは本文ではなく我々の読みに頼っている。1.5 草案は、他人の notice を*それが適用している素材と一緒に*渡す・記録すること、名を挙げることは、適用するためでない限り適用でない、と本文に足した（CHANGES の 16）。errata E90 の逆側は、notice を新しい素材へ写した人はその素材に適用している（そうでないと受け手はタグに頼れない）と読む —— 写すことは 1.5 草案の除外（渡す・記録する）に当たらず、その人がその素材の Dedicator なら適用と読まれうる、までで、本文の語がそう決めるのではない。
 - **本文の外の話**: 改変者の表示に依拠した受領者の主張（黙示の許諾や estoppel）は ACD の外の一般法の問題である。§2.5 は Dedicator（と §5.3 により §2.8 が名指す承継人など）の行為にしか掛からない。
 
 **これは法律の助言ではない。** 法的レビューは受けていない。
@@ -723,12 +722,12 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 ### A34. 自分の作品の一部（例: `corpus/`）だけは学習に使わせたくない。opt-out の通知を置けば ACD から外れるか
 
-> **English (ACD-1.4):** No. To keep material out of the Dedication, assign it to other terms: a notice that names another licence, or that reserves all rights. A notice that only reserves text and data mining or training (an Article 4(3) DSM opt-out, a robots or "noai" signal) assigns nothing to other terms (Section 16.2), and Section 6.2 does not read it as a Reservation. Material already released under the Dedication cannot be taken back (Section 2.2).
+> **English (ACD-1.4):** No. To keep material out of the Dedication, assign it to other terms: a notice that names another licence, or that reserves all rights. A notice that only reserves text and data mining or training (an Article 4(3) DSM opt-out, a robots or "noai" signal) assigns nothing to other terms (Section 16.2), and So far as the Dedicator's Covered Rights and patent claims are concerned, Section 6.2 does not read it as a Reservation. Material already released under the Dedication cannot be taken back (Section 2.2).
 
 **外れない。素材を ACD から外すには、その素材を別の条件へ割り当てる。DSM 指令 4 条 3 項の opt-out だけでは外れない。** この答えは **確定した ACD-1.4 の文**についてのもの（2026-11-23 に凍結した本文で引用を確かめた）（§16.2 の第 3 文と、2026-11-10 に足した *"a notice that is only a Reservation assigns nothing to other terms (Section 6.2)"*・`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.24 の T52）。
 
 - **外す方法**: その素材の隣に、別のライセンスを名指す通知か、すべての権利を留保する表示を置く（§16.2 の「狭い通知」）。学習だけを禁じたいなら、そのための別の条件を書いた通知が要る。
-- **外れない通知**: TDM や学習の留保だけを述べる通知、robots の指示、"noai" の meta、ホスティングが既定で付ける信号。どれも「他の条件への割り当て」ではなく、§6.2 はそれを Reservation として読まない。§6.3 は Dedicator 自身が後から置いた Reservation も撤回する。
+- **外れない通知**: TDM や学習の留保だけを述べる通知、robots の指示、"noai" の meta、ホスティングが既定で付ける信号。どれも「他の条件への割り当て」ではなく、§6.2 は Dedicator の Covered Rights と特許請求項に関する限り、それを Reservation として読まない。§6.3 は Dedicator 自身が後から置いた Reservation も撤回する。
 - **なぜこう決めたか**: 留保だけの通知で素材が外れると読めると、サイト全体に置いた robots の AI 拒否まで「狭い通知」になり、§6 の約束が通知 1 つで外れる。自動化システムが判定できない許可は、学ばれるための作品にとっては許可でない、という §6.5 の理由にも反する。
 - **1.0 では**: 1.0 には「狭い通知」の文が無い。ACD-1.0 の通知が `corpus/` を含む素材に付いていれば、`corpus/` は Work で、そこに置いた opt-out は §6.2 により Reservation と読まれず、§6.3 により撤回される。通知の範囲を `corpus/` の外に限っても、§1.2 の *"in whole or in part"* により素材全体が Work と読まれうる（errata E61・1.4 草案で外した）。1.0 で `corpus/` を確実に外すには、範囲を限るだけでなく、`corpus/` が別の条件に属することを明示する（他のライセンスを名指すか、すべての権利の留保を置く）。E61 自体は害が確実だとは言っていない（*"to which"* と表示の範囲は逆を指す）ので、ここも「読まれうる」に留める（portfolio-aa の指摘で 2026-11-10 に足した）。
 - **⚠ 逆側**: opt-out だけで外れると思って置いた Dedicator には、学習への献呈が取り消せない形で起きる（§2.2）。EU の Dedicator は opt-out を「外す標準の手段」と考えがちなので、この罠は現実にありうる。この項はその緩和のために置いている。
@@ -787,7 +786,7 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 **後から静かにパッチを当てられない**のは意図的な cost である（想定問答 boilerplate 分冊 Q32）。**§16.4 は改変そのものを禁じてもいない** —— 別の名前でなら頒布してよい。
 
-*前の版*: 1.0 の §16.4 は `ACD-1.0` しか名指さず、第三者が改変版を `ACD-1.1` の名で頒布することを 1.0 の文言は止めなかった（errata E14・1.1 で閉じた）。1.4 は「`ACD-` に数字が続く識別子」全体と Steward（§16.5）へ広げた。
+*前の版*: 1.0 の §16.4 は `ACD-1.0` しか名指さず、第三者が改変版を `ACD-1.1` の名で頒布することを 1.0 の文言は止めなかった（errata E14・1.1 で閉じた）。1.1 で `ACD-N`・`ACD-N.N` の族と Steward（§16.5）へ、1.4 で「`ACD-` に数字が続く識別子」と名を含む名へ（大文字小文字を問わず）広げた。
 
 ### B5. 誰に連絡すればよいか
 
@@ -803,7 +802,7 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 **一般には別人**であり（他の人が ACD を適用した作品について、本文の steward に尋ねても答えは無い）、
 §A にあるのは steward の**名前**であって連絡先の欄ではない（個人の連絡先は公開リポジトリに置かない）。
 
-**どちらにも義務は無い。** §13.3 のとおり Dedicator は保守・更新・修正・サポート・防御の義務を負わず、
+**保守・返答の義務は無い。** §13.3 のとおり Dedicator は Work について保守・更新・修正・サポート・防御の義務を負わず、
 §10.4 により**終了規定が無い**ので、利用者が誰かの行動を必要とする場面は無い。
 
 ---
