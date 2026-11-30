@@ -1,0 +1,18 @@
+Source: https://www.law.cornell.edu/uscode/text/17/203
+Law: 17 U.S.C. (United States Code, Title 17), as published by the Legal Information Institute
+Articles: §203 (1 sections below; 4 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-11-30 07:40 UTC by portfolio-72, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 7943770003bb36f314889fdf5684c619516a560a089ffa8aefb9e4f642a59037 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.2, 4.1 (ACD-1.5 draft Sections 2.2, 2.3, 2.4, 7.1)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §203 (Termination of transfers and licenses granted by the author) (a) =====
+"In the case of any work other than a work made for hire, "
+"the exclusive or nonexclusive grant of a transfer or license of copyright "
+"or of any right under a copyright, executed by the author on or after January 1, 1978, "
+"otherwise than by will, is subject to termination under the following conditions:"
+(Note) The opening sentence of subsection (a), asked for as consecutive verbatim pieces of at most 125 characters each, with no gap and no overlap; joined in order they give the whole sentence (pieces 1 to 3 end in a space that belongs to the text). The 2026-11-19 snapshot of the same section holds only the first 125 characters of this sentence.
