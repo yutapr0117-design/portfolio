@@ -39,6 +39,8 @@ import sys
 import textwrap
 from pathlib import Path
 
+from moved_clauses import referenced_clauses
+
 ROOT = Path(__file__).resolve().parents[2]
 RULE = "-" * 80
 CLAUSE = re.compile(r"^  (\d+\.\d+)(?=[ \t]|\r?$)[ \t]*(.*?)(?=^  \d+\.\d+(?=[ \t]|\r?$)|^\d+\.[ \t]|^END OF TERMS|\Z)", re.M | re.S)
@@ -173,14 +175,22 @@ def _words(s: str) -> list[str]:
 def coverage(A: dict[str, str], B: dict[str, str], bullets: list[str]) -> list[tuple[str, str, str, str]]:
     """条ごとの差の塊それぞれに、覆う箇条を当てる。返り値: [(条, 塊の短い表示, 当たり方, 箇条の頭)]。当たり方は quote (その条を名指す
     箇条の引用が塊の語の 3 語の連なりを持つ) / named (条を名指す箇条は在るが、引用は塊を覆わない —— 言い換えで述べた変更) / none
-    (どの箇条もその条を名指さない —— 述べられない変更)。"""
+    (どの箇条もその条を名指さない —— 述べられない変更)。
+
+    >>> [(key, level) for key, _show, level, _hit in coverage({}, {'1.1': 'New words.'}, [])]
+    [('1.1', 'none')]
+    >>> [(key, level) for key, _show, level, _hit in coverage({'1.1': 'Old words.'}, {}, [])]
+    [('1.1', 'none')]
+    >>> coverage({'1.1': 'old'}, {'1.1': 'use'}, ['Section 1.1 now says "abuse".'])[0][2]
+    'named'
+    >>> coverage({'1.1': 'old'}, {'1.1': 'use'}, ['Section 1.1 now says "use".'])[0][2]
+    'quote'
+    """
     named = []
+    known = {key for key in set(A) | set(B) if re.fullmatch(r"\d+\.\d+", key)}
     for b in bullets:
-        keys = set(re.findall(r"Sections? (\d+\.\d+)", b)) | ({"preamble"} if re.search(r"\bPreamble\b", b) else set())
+        keys = referenced_clauses(b, known) | ({"preamble"} if re.search(r"\bPreamble\b", b) else set())
         keys |= {f"head {n}" for n in re.findall(r"[Hh]eading of Section (\d+)\b", b)}  # 節の見出し ("The heading of Section 11 …")
-        for rng in re.finditer(r"Sections (\d+)\.(\d+) to (\d+)\.(\d+)", b):
-            if rng.group(1) == rng.group(3):
-                keys |= {f"{rng.group(1)}.{i}" for i in range(int(rng.group(2)), int(rng.group(4)) + 1)}
         quotes = " | ".join(" ".join(_words(q)) for q in re.findall(r'"([^"]+)"', b))
         named.append((keys, quotes, b))
     out = []
@@ -196,7 +206,7 @@ def coverage(A: dict[str, str], B: dict[str, str], bullets: list[str]) -> list[t
             pw = _words(" ".join(bw[j1:j2])) or _words(" ".join(aw[i1:i2]))
             # 塊の語の 3 語の連なり (3 語に満たなければ塊の全部) のどれかが、その条を名指す箇条の引用の中に在れば「引用で覆う」
             grams = {" ".join(pw[i:i + 3]) for i in range(max(1, len(pw) - 2))} if pw else set()
-            hit = next((b for keys, q, b in named if key in keys and any(g and g in q for g in grams)), "")
+            hit = next((b for keys, q, b in named if key in keys and any(g and f" {g} " in f" {q} " for g in grams)), "")
             level = "quote" if hit else ("named" if any(key in keys for keys, _q, _b in named) else "none")
             if not hit and level == "named":
                 hit = next(b for keys, _q, b in named if key in keys)
