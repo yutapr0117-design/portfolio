@@ -28,8 +28,8 @@ merge された main は赤になりうる。同じ日に実際に起きた: rou
 
 **--reland (2026-11-15・50 の依頼)**: 同じ日に 5 本が「main 側も動かした数の行」(rounds/README の在庫・長さの行・AS-OF の
 件数) だけで衝突し、そのたびに手で載せ直した。--reland は、いまの main から `<branch>-reland` を作って PR の commit を
-cherry-pick し、衝突の塊を次の 2 つに限って解く: 数だけが違う塊 (main 側を採り、後で sync_stated_counts.py --apply が
-実測から書き直す) と、両側が行を足しただけの塊 (表の行・READ-THREADS の行・mutation の append-log の末尾 (2026-11-23)。両方を残す)。それ以外の塊があれば何も
+cherry-pick し、衝突の塊は片側だけの変更、予算表の実測行数だけの違い (main 側を採り、後で実測から書き直す)、
+両側が行を足しただけの塊 (表の行・READ-THREADS の行・mutation の append-log の末尾 (2026-11-23)。両方を残す) に限って解く。それ以外の塊があれば何も
 しないで止まる。載せ直した形で consistency を回し、緑なら push して新しい PR を出し、元の PR を閉じる。merge はしない
 (新しい PR の CI を待ってから safe_merge.py で入れる)。push 済みの branch は rebase しない規則を守るための形である。
 """
@@ -156,25 +156,49 @@ _APPEND_LINE = re.compile(r'^(?:\s+(?:"|#|[A-Za-z_(\]\[f\'])|\}\)\s*$|_\w+_TAIL\
 _TAIL_OPEN = re.compile(r"^(_\w+_TAIL\.append\(\{)\s*$", re.M)
 
 
-def resolve_numbers_only(text: str) -> tuple[str | None, list[str]]:
-    """衝突の塊を、数だけが違う塊 (main 側を採る) と、両側が行を足しただけの塊 (両方を残す) に限って解く。
+def resolve_numbers_only(text: str, *, path: str | None = None) -> tuple[str | None, list[str]]:
+    """片側だけの変更、予算表の実測行数の差、両側による独立した追加に限って衝突を解く。
 
-    返り値: (解いた本文 か 解けなければ None, 解けなかった塊の頭)。数は後で sync_stated_counts.py --apply が実測から
-    書き直すので、main 側の数を採ってよい。行を足しただけの塊は在庫表の行・READ-THREADS の行の形で、順は main → PR。
+    返り値: (解いた本文 か 解けなければ None, 解けなかった塊の頭)。path は repository 相対。一般の数字には条番号・法令年・
+    版・上限もあるため置換しない。実測から直せる予算表の第 2 セルだけ main 側を採る。独立した追加の順は main → PR。
     """
     bad = []
 
+    def derived_count_only(ours, theirs):
+        if path != "docs/architecture/file-size-budget.md":
+            return False
+        rows = ours.splitlines(), theirs.splitlines()
+        if not rows[0] or len(rows[0]) != len(rows[1]):
+            return False
+        normalized = []
+        for side in rows:
+            matches = [re.fullmatch(r"(\|\s*`[^`|]+`\s*\|\s*)\d+(\s*\|.*)", row) for row in side]
+            if not all(matches):
+                return False
+            normalized.append([m.group(1) + "<measured-lines>" + m.group(2) for m in matches])
+        return normalized[0] == normalized[1]
+
     def fix(m):
         ours, base, theirs = m.group(1), m.group(2) or "", m.group(3)  # cherry-pick では ours = main 側 (HEAD)、theirs = PR の commit
+        if ours == theirs or (m.group(2) is not None and theirs == base):
+            return ours
+        if m.group(2) is not None and ours == base:
+            return theirs
         # 両側が同じ元の行を書き換えた (元の行がどちらにも残っていない) のは「行を足した」ではない (2026-11-16・1c の報告):
         #   T77 の載せ直し (#3398) で、30 が #3396 で直した submission-osd の OSD 5 の行と、PR が同じ行を古い理由のまま
-        #   書き換えた行が「表の行を足しただけ」として両方残り、古い形が戻った。数だけの違いと path の行 (main 側を採る) は従来どおり
-        _both = [ln for ln in base.splitlines(keepends=True) if ln.strip() and ln not in ours and ln not in theirs]
-        if re.sub(r"\d", "0", ours) == re.sub(r"\d", "0", theirs):
-            return ours
-        if not ours.strip() or not theirs.strip():
-            return ours + theirs
+        #   書き換えた行が「表の行を足しただけ」として両方残り、古い形が戻った。
         o, t = ours.splitlines(keepends=True), theirs.splitlines(keepends=True)
+        _both = [ln for ln in base.splitlines(keepends=True) if ln.strip() and ln not in o and ln not in t]
+        if derived_count_only(ours, theirs):
+            return ours
+        if m.group(2) is None:
+            bad.append("元の行が無く、独立した追加か変更かを判別できない")
+            return m.group(0)
+        if not ours.strip() or not theirs.strip():
+            if not base.strip():
+                return ours + theirs
+            bad.append("削除と変更が競合した: " + base.splitlines()[0][:70])
+            return m.group(0)
         # mutation の append-log の末尾 (2026-11-23・6d の依頼・fc): 5 人が同じ末尾に `_MUTATIONS_TAIL.append({…})` を 1 つずつ
         #   足すので、両側の entry の本文が同じ append の中で衝突する。両方を別々の append として残す (main → PR の順)。
         #   1 つの dict に融合させると片方の key が黙って消える (Check 480 の形) ので、間で閉じて開き直す
@@ -187,7 +211,7 @@ def resolve_numbers_only(text: str) -> tuple[str | None, list[str]]:
         # AS-OF の「未読スレッドの残り」の行 (2026-11-15・50 の依頼): 5 人の record_read が毎回この 1 行を書き換える。
         #   main 側を採り、PR 側の「直近の 1 件」は LOG の先頭へ移す (reland が書く)。件数は sync_stated_counts が
         #   READ-THREADS と THREAD-CANDIDATES から導き直す (498 (h) と同じ数え方)
-        if len(o) == len(t) == 1 and o[0].startswith(_ASOF_ROW) and t[0].startswith(_ASOF_ROW):
+        if path == "LICENSES/AS-OF.md" and len(o) == len(t) == 1 and o[0].startswith(_ASOF_ROW) and t[0].startswith(_ASOF_ROW):
             mo, mt = _RECENT.search(o[0]), _RECENT.search(t[0])
             if mt and (not mo or mo.group(1) != mt.group(1)):
                 MOVED_RECENT.append(mt.group(1))
@@ -203,7 +227,7 @@ def resolve_numbers_only(text: str) -> tuple[str | None, list[str]]:
                 for oi, bi, ti in zip(o, bl, t):
                     if oi == bi or oi == ti:
                         out_rows.append(ti)
-                    elif ti == bi or re.sub(r"\d", "0", oi) == re.sub(r"\d", "0", ti):
+                    elif ti == bi or derived_count_only(oi, ti):
                         out_rows.append(oi)
                     else:
                         bad.append("両側が同じ表の行を別々に書き換えた: " + bi[:70])
@@ -214,20 +238,25 @@ def resolve_numbers_only(text: str) -> tuple[str | None, list[str]]:
                 bad.append("PR 側が書き換えた表の行が main 側に元のまま在る (行数が違い、置き換える行を決められない): "
                            + next(ln for ln in bl if ln in o and ln not in t)[:70])
                 return m.group(0)
-            # 表の行は、先頭のセル (path や番号) が main 側に在る行を足さない —— 同じ path の行を両側とも残すと、予算表 (§2) に
-            #   同じ file の行が 2 つ並び Check 424c で止まった (2026-11-16・50 の報告・#3369 と #3372)。数は sync が実測から直す
+            # 同じ path / 番号の異なる行を main 側優先で落とすと、根拠や条件の修正まで消える。同じ行、元のままの PR 行、
+            #   予算表の実測行数だけの差以外は止める (単に 2 行を残すと、予算表の一意性も壊れる)。
             #   先頭のセルで同じ行と見なすのは、セルが path か番号のとき (予算表・反映の表) だけ。rounds/README の在庫表のように
             #   先頭が月 (「2002-10」) の表は、別の受領文の行まで落とすので、行全体で比べる
             def key(ln):
                 c = ln.split("|")[1].strip() if ln.count("|") >= 2 else ln
                 return c if re.fullmatch(r"`?[\w./\-]+/[\w./\-]+`?|`?[\w.\-]+\.(?:md|txt|py|js|json|yml)`?(?: \d+\.\d+)?|\d+(?:\.\d+)?", c) else ln
             have = {key(ln) for ln in o}
+            for ln in t:
+                same_key = [oi for oi in o if key(oi) == key(ln)]
+                if ln not in o and ln not in bl and same_key and not all(derived_count_only(oi, ln) for oi in same_key):
+                    bad.append("同じ key の表の行が異なる: " + ln[:70])
+                    return m.group(0)
             _rest = [ln for ln in t if ln not in o and key(ln) not in have and ln not in bl]  # 元の行は PR が足した行ではない
-            if _both and any(key(ln) == ln for ln in _rest):  # path でない行を両側が書き換えた
+            if _both:
                 bad.append("両側が同じ表の行を書き換えた: " + _both[0][:70])
                 return m.group(0)
             return ours + "".join(_rest)
-        if all(re.match(r"\d{4}-\d{2}-\d{2}\t", ln) for ln in o + t):
+        if all(re.match(r"\d{4}-\d{2}-\d{2}\t", ln) for ln in o + t) and not _both:
             return ours + "".join(ln for ln in t if ln not in o)
         # READ-THREADS-LOG の先頭の項目 (`- …` と空行): 5 人が同じ位置に 1 項目ずつ挿す。両方を残す (main → PR の順)
         if all(ln.startswith("- ") or not ln.strip() for ln in o + t) and not _both:
@@ -270,7 +299,7 @@ def reland(pr: str, info: dict) -> int:
                 continue
             files = [f for f in run(["git", "diff", "-z", "--name-only", "--diff-filter=U"], cwd=wt).stdout.split("\0") if f]
             for f in files:
-                solved, bad = resolve_numbers_only((wt / f).read_text(encoding="utf-8"))
+                solved, bad = resolve_numbers_only((wt / f).read_text(encoding="utf-8"), path=f)
                 if solved is None:
                     print(f"STOP: {f} に数以外の衝突がある ({bad})。手で載せ直す")
                     run(["git", "cherry-pick", "--abort"], cwd=wt, check=False)
@@ -396,13 +425,17 @@ def main(argv: list[str]) -> int:
             if not _HUNK.search(text):
                 print(f"skip: {fn} に衝突の塊が無い")
                 continue
-            fixed, bad = resolve_numbers_only(text)
+            try:
+                relative = p.resolve().relative_to(ROOT).as_posix()
+            except ValueError:
+                relative = None
+            fixed, bad = resolve_numbers_only(text, path=relative)
             if fixed is None:
                 rc = 1
                 print(f"STOP: {fn} は解けない塊を持つ (file は変えていない): " + " / ".join(b[:80] for b in bad[:3]))
                 continue
             p.write_text(fixed, encoding="utf-8")
-            print(f"解いた: {fn} (数の行は main 側・足しただけの表の行は両方を main → 自分の順で残した) —— 読んでから git add する")
+            print(f"解いた: {fn} (片側の変更を保持・予算表の実測行数は main 側・独立した追加は両方を保持) —— 読んでから git add する")
         if MOVED_RECENT:
             print("注意: AS-OF の「直近の 1 件」で main 側を採った。自分の側の 1 件は LOG へ移す: " + " / ".join(MOVED_RECENT))
         return rc

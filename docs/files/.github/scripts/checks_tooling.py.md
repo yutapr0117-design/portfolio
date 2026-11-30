@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_tooling.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-07-05
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
 
@@ -55,3 +55,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 7**）。74-80 は「re
 
 ### For third parties / auditors
 - 各 PR で `npm run verify` exit 0・自己整合 Check 45/70/105 が monolith + 4 split module 横断で緑を保ちながら、監査可能な小刻みステップで monolith を縮小している透明な記録（Phase 7 で 14,717→14,476）。
+
+## Check 507: 衝突を解く際の意味の保持
+
+`safe_merge.resolve_numbers_only` を diff3 fixture で実行する。条番号・法令年・予算上限・根拠 path の説明・削除と訂正・TSV の競合は止まり、片側だけの変更と独立した追加は保持されることを照らす。数値の自動選択を許す対照は、対象 path が `docs/architecture/file-size-budget.md` で実測行数セルだけが異なる場合に限る。base の空文字と base の節の欠落も別々に試す。

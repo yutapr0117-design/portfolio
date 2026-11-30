@@ -42,3 +42,7 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 - `docs/architecture/check-repository-consistency-map.md`（本体）
 - `docs/architecture/total-check-runbook.md` §9（Check 総数の正値）
+
+## Check 507 の衝突対照
+
+実測行数の差だけを対象 path とセルで限定し、条番号・法令年・根拠の説明・削除と訂正などの意味が変わる衝突を自動で片側選択しない対照を加えた。片側の変更と独立した追加を保持する正常対照も残す。
