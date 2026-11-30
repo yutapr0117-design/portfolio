@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+再配布先が Dedicator に直接許諾を主張する根拠と、約束の受益者として履行を求める根拠を分ける。後者について、受益の意思表示を扱う日本民法537条と英国法・ドイツ法の該当箇所を並べて確認する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-third-party-beneficiary-minpo-537-crtpa-1999-bgb-328-snapshot.txt#L15-L30)。草案で対照する箇所は [1.5草案 §2.4](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L170-L174) ／ [1.5草案 §7.4](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L356-L358)。 [発行元の資料](https://laws.e-gov.go.jp/law/129AC0000000089)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
