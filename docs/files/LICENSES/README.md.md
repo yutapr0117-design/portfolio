@@ -2,7 +2,7 @@
 file: LICENSES/README.md
 audience: 誰でも（ライセンス関連の入口）, ai, 監査人, 採用検討者
 last-updated: 2026-11-03
-canonical-ref: LICENSES/ACD-1.0.txt (本文・唯一の権威) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース) / LICENSES/FAQ.md (§C に同種の逆引き表)
+canonical-ref: LICENSES/ACD-1.0.txt (リストに投稿した版の本文) / LICENSES/ACD-1.4.txt (適用中・提出予定の版の本文) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース) / LICENSES/FAQ.md (§C に同種の逆引き表)
 ---
 
 # LICENSES/README.md
@@ -24,7 +24,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (本文・唯一の権威) / LICENSES/FROZEN
 ## How
 
 - **状態を直書きしない。** venue は `FROZEN.md` の `VENUE-DATA` marker が単一ソースで、Check 458 が複数ファイルとの整合を強制する。README に書けば必ず drift する（実際 2026-08-26 の 1 日で venue の記録が 2 度 drift した）。
-- **立場別の読み順**を置いたのは、同じ索引でも「使う人」と「批判したい人」では最初に読むべきものが違うため。批判したい人には **§4「認める項目」と「残る弱点」を先に**示している。
+- **立場別の読み順**では、まず対象の版を識別する。使う人は適用通知の版、レビューする人は提出予定の版と議論に投稿された版を区別し、その版の本文と逐条解説に当てる。批判したい人には **§4「認める項目」と「残る弱点」を先に**示している。
 - 相対リンクで書き、`docs/architecture/acd-license-rationale.md` だけはディレクトリ外なので `../` で指す。
 
 ## 横断整合の監査（2026-08-27・方法と結果）
@@ -62,7 +62,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (本文・唯一の権威) / LICENSES/FROZEN
 
 ## Constraints
 
-- **非規範。** 権威は `ACD-1.0.txt` のみ。
+- **非規範。** 権威は各版の本文であり、別の版の条番号や解説で置き換えない。
 - **Check 459 (BLOCKING)** が「`LICENSES/*.md` がすべてここに現れる」ことを機械強制する。新しい文書を足して索引に載せ忘れると CI が止まる。
 - 本書を根拠に `ACD-1.0.txt` を編集してはならない（Check 453）。
 
