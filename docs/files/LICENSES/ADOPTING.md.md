@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-11-30
 canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B2)
 ---
 
@@ -23,6 +23,7 @@ canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-O
 ## Constraints
 
 - 採用を促す文を足さない。採用の捏造は失格事由である
+- 第 1 手順では権利の保有と他者のための行為の権限を分け、詳細は FAQ A20 へつなぐ
 - 別のライセンスの方が良い場合を先に書く位置を動かさない
 
 ## Change impact

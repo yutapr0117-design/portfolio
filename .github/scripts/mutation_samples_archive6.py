@@ -758,8 +758,8 @@ MUTATIONS_ARCHIVE6 = [
     {
     "name": "Check 472j: ADOPTING が版で別の条を指す §1.3 を引く —— 番号が全部の版に在るかしか見ず、§1.3 が 1.0 では Dedicator、1.1 からは Work を定義していても通った",
     "file": ROOT / "LICENSES" / "ADOPTING.md",
-    "find": "1. **Check that you hold the rights.**",
-    "replace": "1. **Check that you hold the rights in the Work (§1.3).**",
+    "find": "1. **Identify the rightsholder and your authority.**",
+    "replace": "1. **Identify the rightsholder and your authority in the Work (§1.3).**",
 },
     {
     "name": "Check 146: relatedProjectIds の 1 つを綴りの崩れた id (pO4) にする —— 全要素が pNN の配列しか拾わず、配列ごと参照から消えて dangling が 0 と出ていた",

@@ -23,13 +23,15 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A1. 自分の作品に使ってよいか
 
-> **English:** Yes, without asking, if you hold rights in it. Section 16.3 says that the
+> **English:** Yes, without asking the authors of the Dedication, for rights you hold or may
+> hold in it. Acting for another rightsholder requires authority from that rightsholder; identify
+> whose rights the notice dedicates. Section 16.3 says that the
 > Dedication may be applied by anyone, *"to any material in which they hold or may hold rights
 > of their own"*, without permission from, notice to, or any relationship with its authors.
 > Section 16.1 gives a notice form, and Section 16.2 says that the identifier, an SPDX tag, or a
 > reference by name and version is sufficient notice.
 
-**先に確認すること**: **あなたがその作品の権利を持っているか**。職務著作や譲渡で雇用主が権利を持つ場合、あなたは適用できる立場にない（**A20** 参照）。共同で作ったものなら **A26** も見ること。
+**先に確認すること**: **どの権利を誰が持ち、誰のために適用するか**。職務著作や譲渡で雇用主が持つ権利を、自分の権利として処分することはできない。雇用主のために適用する権限のある行為と、社員自身に残る権利についての行為は分けて確かめる（**A20**）。§1.4 は権利を持つ範囲で各人を Dedicator とし、§2.7 は他人の権利を動かさない。共同で作ったものなら **A26** も見ること。
 
 **適用の仕方**: §16.1 の書式の通知を作品に添える。全文の同梱は不要で、§16.2 のとおり、識別子 `ACD-1.4`、`SPDX-License-Identifier: ACD-1.4` か `LicenseRef-ACD-1.4` の tag、または**名前と版**による言及で通知として足りる。**名前だけでは足りない**。
 
@@ -304,16 +306,19 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 ### A20. 会社員が業務で書いたコードに適用してよいか（職務著作）
 
-**これは「適用してよいか」ではなく「あなたが権利を持っているか」の問題である。** そして
-**実務で最も多い取り違え**でもある。
+**まず「どの権利を誰が持ち、誰の名義と権限で適用するか」を分ける問題である。**
+会社が著作権を持つことから、社員が別の権利も持たないことや、会社のために行為する権限が無いことまでは決まらない。
 
 > **English:** Section 1.4 defines the Dedicator as each person or entity applying this
 > Dedication **"to the extent that person or entity holds or may hold Covered Rights, Moral
 > Rights, or patent claims in it"**, and Section 16.3 lets anyone apply it to material in which
 > they hold or may hold rights of their own.
-> If your employer holds the rights — through a work-for-hire rule, an employment agreement,
-> or an assignment — then you are not the person who can apply this, and applying it does not
-> transfer anything you do not have (Section 2.7).
+> If your employer holds the relevant rights — through a work-for-hire rule, an employment
+> agreement, or an assignment — applying the Dedication in your own name does not dispose of
+> those rights (Section 2.7). Establish authority before applying it on the employer's behalf,
+> and distinguish that act from dedicating rights you retain yourself. A copyright owner and
+> a holder of Moral Rights need not be the same person; the examples below explain why the
+> employer's notice alone may not reach both.
 >
 > The instrument does not warn you about this and cannot: Section 13.2 disclaims any warranty
 > that the Dedicator holds any right in the Work. **Check before you apply it, not after.**

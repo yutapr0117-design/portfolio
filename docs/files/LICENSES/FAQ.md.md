@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-26
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定版・答えはこの本文に当てる) / LICENSES/ACD-1.4.clause-reference.md (逐条) / LICENSES/ACD-1.0.comparison.md (族比較) / LICENSES/ACD-1.0.jurisdictions.md (法域) / LICENSES/FROZEN.md (投稿先の単一ソース)
 ---
 
@@ -26,6 +26,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ## How
 
+- A1・A20 は権利の保有者、会社のために行為する権限、社員に残る権利を分ける。会社の著作権の保有だけから、社員の適用行為を一律に排除しない（1.4 §1.4・§2.7）。
 - 各問に「答えの材料になる英文（AI が書いた・写して送らない）」＋日本語の補足。
 - **A12（法務への説明材料）は表で場所を示し、最後に「弱点の場所を先に示すこと」と書いた** ―― 法務が自分で見つけると、その後の説明が全部疑われるため。
 - **C の逆引き表**が「疑問 → 見る場所」の入口。**ここに無い疑問が出たら、それはこの一覧の欠落である**と明記した。
