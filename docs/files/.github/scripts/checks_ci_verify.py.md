@@ -47,6 +47,7 @@ Check 489 は読み合わせ表と移行下書きの実 CLI へ 20 文を渡す 
 
 Check 489 は `find_quote_retractions.py --self-test-sender` で、表示名が変わった同じ mailbox の後続を拾い、別人や曖昧な From を同一差出人と扱わないことを検査する。
 
+- Check 489 は法源 PDF の stream を合成入力で確かめる。無圧縮の本文、filter の指定順、Length による境界を `pdf_text.py --stream-self-test` へ通し、抽出不能なのに字化け 0 と見える退行を検出する。PDF 全体の読み順・フォントの正しさの保証ではない。
 - monolith が `_ctx = SimpleNamespace(...)` を組み、**元の実行位置（Check 344 の後・348 の前）**で `checks_ci_verify.run(_ctx)` を呼ぶ（順序保存・連続ブロックゆえ reorder なし）。
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
