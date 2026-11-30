@@ -49,7 +49,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   rate limit, a proof-of-work check or a crawler block on your own download server (errata
   [E82](ACD-1.0.errata-2.md)). ACD-1.4, fixed on 2026-11-23, drops *apply*: you may put such measures on
   your server and promise only not to assert rights in them or use anti-circumvention law against
-  people who get round them. It also authorises anyone to get round a measure that you apply to a copy
+  people who get round them. To the fullest extent the law permits, it also authorises anyone to get round a measure that you apply to a copy
   of the work, in a use the Dedication permits, and waives any power such a law gives you to forbid that
   (§5.2, the paragraph after (d)). A measure on your server can slow people down, but as far as your own
   rights go it cannot stop them. If you apply 1.0 to 1.3, the safer course is still to let a host you do
@@ -129,7 +129,7 @@ narrow band where those assumptions fail together.
    buyer who skipped the ordinary inquiries is fixed with constructive notice turns on gross negligence,
    which no copyright case we have read decides ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 1(l)).
 4. **Mark anything the Dedication does not cover.** If your work includes material under other
-   terms, mark it in a form that travels with the work (§2.6 asks this of a Dedicator for material a contributor said is not under the Dedication, or that §1.9 excludes; doing the same for any other material is good practice), so that a person or a
+   terms, mark it in a form that travels with the work (§2.6 asks this of a Dedicator for material a contributor said, when submitting it, is not under the Dedication, or that §1.9 excludes; doing the same for any other material is good practice), so that a person or a
    program can tell what is excluded. The text names no standard; forms that say *which* material
    is excluded include a per-file `SPDX-License-Identifier`, REUSE's `.license` files or
    `REUSE.toml`, and the `license` field of a dataset or model card naming the files it covers. A
@@ -217,14 +217,14 @@ are signed by GitHub itself (GitHub Docs, "About commit signature verification")
 a "transaction" under §7006(13) is conduct "between two or more persons", so whether it reaches a
 unilateral public dedication is unsettled. One form that fits the notice in §16.1 is to add, under it,
 `Signed: <name>, <date>`. That example does not by itself state the waiver expressly: the §16.1 notice
-says only that no rights are reserved, and the waiver's wording is in §12.1 of the text the notice
+says that no rights are reserved and names no moral right and no waiver; the waiver's wording is in §12.1 of the text the notice
 points to. Whether that satisfies California's requirement that a waiver be in a writing "expressly so
 providing" (Civil Code §987(g)(3); https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=987.&lawCode=CIV) has not been checked, and no California case we have found decides
 whether a signed notice that points to the text is enough. No lawyer has checked any of this.
 
 **If you only mention ACD, say so.** In your own work, the identifier (`ACD-1.4`), an SPDX tag, or
 the name with its version can be read as a notice that applies the text to the material it
-accompanies (Section 16 of ACD-1.4, on notices). A README that names ACD only to compare it with other licences should name it without
+identifies or, where it identifies none, to the material it accompanies (Section 16.2 of ACD-1.4). A README that names ACD only to compare it with other licences should name it without
 a version, or say in the same sentence that the work is not under it. Section 16 speaks of a notice that
 a Dedicator places, so an article or a comparison table about other people's work does not apply
 ACD to that work; that is our reading, and no lawyer has checked it.
@@ -235,8 +235,8 @@ does not say that keeping or recording another person's notice leaves your own m
 under another licence and includes an ACD file, state your terms for patches.** In 1.4 a patch to that file,
 sent to a repository that offers it with its notice, is read as a contribution under ACD unless its author
 says otherwise (`ACD-1.1-SELF-AUDIT.md` §3zg). **If you accept contributions and count on contributors'
-patent licences, know where they stop.** In 1.0 to 1.4 a contributor is a Dedicator as to the contribution, and
-§8.1 reaches infringement caused by subject matter contained in the Work; a claim that the project infringes only
+patent licences, know where they stop.** In 1.0 to 1.4 a contributor is a Dedicator as to the contribution unless they say otherwise when submitting it, and
+§8.1 reaches infringement caused by subject matter contained in the Work as made available by the Dedicator; a claim that the project infringes only
 once the contribution is merged into it can be read to fall outside the contributor's licence (errata
 [E95](ACD-1.0.errata-2.md)). Apache-2.0 names that case and ACD-1.4 does not; ACD-1.4's Section 15.1 takes the wider reading, and no
 lawyer has checked which reading a court would take. These three are repaired in the 1.5 draft, which is not
