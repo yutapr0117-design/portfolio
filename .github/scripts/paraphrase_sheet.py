@@ -19,7 +19,7 @@
   —— 1.5 は条を付け替えたので、1.4 の番号のままの文書に --version 1.5 を当てると別の条が並ぶ (文書を renumber_refs.py で 1.5 の番号へ直してから当てる)。
   **--map 1.4-1.5** は、1.4 の番号のままの文書の条を CLAUSE-MAP-1.4-1.5.tsv で 1.5 の条へ写し、写した先の 1.5 の本文を並べる
   (提出対象を 1.5 へ替える日の前に、外向きの文書が 1.5 でも言えるかを読むため・行き先の無い条はそう書く)。file を挙げなければ外向きの文書 (Check 470b の面・ADOPTING・
-  register・FAQ) を全部。--out を付けると file ごとに <dir>/<file>.sheet.md を書き、付けなければ件数だけを出す。
+  register・FAQ) と公開面 (LICENSE・llms*.txt・README・index.html) を全部。--out を付けると file ごとに <dir>/<file>.sheet.md を書き、付けなければ件数だけを出す。
 """
 from __future__ import annotations
 
@@ -34,6 +34,10 @@ from moved_clauses import ROOT, clauses  # noqa: E402
 from renumber_refs import load_map  # noqa: E402
 
 L = ROOT / "LICENSES"
+# 公開面 (2026-11-30): リポジトリの外の読み手 (採用者・AI のクローラ) が最初に読む file。PR 4497 で LICENSE と llms-full.txt の §3・§6.4・
+#   §8.4・§11.2 の言い換えが 1.4 の本文から外れていたのが見つかった (LICENSES/ の外なので、この表にも入っていなかった)。読むだけで、
+#   AIO 層 (C6) の file を書き換えない
+PUBLIC = ("LICENSE", "llms-full.txt", "llms.txt", "llms_well-known.txt", ".well-known/llms.txt", "README.md", "index.html")
 # 番号の直後に数字か英字が続くもの (§1.134 の 1.13・`§1.x` の 1) は条でない
 NUM = r"\d{1,2}(?:\.\d{1,2})?(?!\.?[0-9A-Za-z])"
 REF = re.compile(r"(?:§\s?|\bSections?\s)(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|〜|–)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
@@ -142,7 +146,7 @@ def main(argv: list[str]) -> int:
         version, to_v = m.group(1), m.group(2)
     out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else None
     skip = {argv.index(o) + 1 for o in ("--version", "--out", "--map") if o in argv}
-    named = [Path(a) for i, a in enumerate(argv) if not a.startswith("--") and i not in skip]
+    named = [Path(a).resolve() for i, a in enumerate(argv) if not a.startswith("--") and i not in skip]
     src = L / (f"ACD-{version}.txt" if (L / f"ACD-{version}.txt").exists() else f"ACD-{version}-DRAFT.txt")
     if not src.exists():
         print(f"ACD-{version} の本文が無い")
@@ -155,20 +159,23 @@ def main(argv: list[str]) -> int:
             print(f"ACD-{to_v} の本文が無い")
             return 2
         to = (to_v, clauses(src2.read_text(encoding="utf-8")), load_map(version, to_v))
-    files = named or sorted({p for g in (*_OUTWARD470B, "ADOPTING.md", "ACD-OSI-BOTTLENECKS*.md") for p in L.glob(g)})
+    files = named or (sorted({p for g in (*_OUTWARD470B, "ADOPTING.md", "ACD-OSI-BOTTLENECKS*.md") for p in L.glob(g)})
+                      + [ROOT / x for x in PUBLIC if (ROOT / x).exists()])
     if out:
         out.mkdir(parents=True, exist_ok=True)
     total = 0
     for f in files:
         rows, n, nv = sheet(f, cl, version, to)
         total += n
-        print(f"{f.name}: 条を名指す文 {n}（うち版を名乗る {nv}）")
+        _shown = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else str(f)
+        print(f"{_shown}: 条を名指す文 {n}（うち版を名乗る {nv}）")
         if out and rows:
-            head = (f"# {f.name} の読み合わせの表（ACD-{version}・{src.name} の区切り線より下"
+            head = (f"# {_shown} の読み合わせの表（ACD-{version}・{src.name} の区切り線より下"
                     + (f" —— 文書の {version} の番号を {to[0]} の条へ写して並べる" if to else "") + "）\n\n"
                     f"条を名指す文 **{n}**（うち版を名乗る **{nv}** —— その版の本文で読む）。判定はしない。各行を条の本文に当て、"
                     "落ちた但し書き・強めた語・消えた文を探す。\n\n| 行 | 文 | 条の本文 |\n| --: | :-- | :-- |\n")
-            (out / f"{f.name}.sheet.md").write_text(head + "\n".join(rows) + "\n", encoding="utf-8")
+            _rel = re.sub(r"^\.", "_", _shown.replace("/", "__"))  # .well-known は隠し file にしない
+            (out / f"{_rel}.sheet.md").write_text(head + "\n".join(rows) + "\n", encoding="utf-8")
     print(f"合計 {total} 文（{len(files)} 冊・ACD-{version}" + (f" → {to[0]}" if to else "") + "）")
     return 0
 
