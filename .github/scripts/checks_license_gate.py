@@ -77,6 +77,7 @@ def effect_diff_guidance_failures():
                     candidate = before.replace("Alpha", "Beta", count)
                     current_sha = moved.body_sha(candidate)
                     stamp_sha = current_sha if reapplied else old_sha
+                    moved.load = lambda _spec: candidate if reapplied else before  # 記録した候補commitの本文を返す (5459 の照合に合わせる)
                     redo = ",".join(f"1.{i}" for i in range(1, 12)) if reapplied else "none"
                     (licenses / "ACD-1.5-EFFECT-DIFF.md").write_text(
                         f"<!-- EFFECT-DIFF: base=ACD-1.4 commit=abcdef123 body-sha256={stamp_sha} readers=2 "
@@ -129,10 +130,12 @@ def run(ctx):
     import rehearse_version_freeze
     if doctest.testmod(rehearse_version_freeze).failed:
         _bad504b.append("consistency の予行完了・途中終了の対照が失敗")
+    from moved_clauses import effect_diff_source_selftest_errors
+    _bad504b += effect_diff_source_selftest_errors()
     _guidance504b = effect_diff_guidance_failures()
     check(
         not _bad504b and not _guidance504b,
-        f"Check 504b: EFFECT-DIFF の high は門の条件に従い ({len(_tab504)} 例)、本文移動の診断は現行の門を回し直させない (12 例)",
+        f"Check 504b: EFFECT-DIFF の high は門の条件に従い ({len(_tab504)} 例)、本文移動の診断は現行の門を回し直させない (12 例)・候補commitの本文照合 (8 対照)",
         f"Check 504b: EFFECT-DIFF の high の条件の不整合 {_bad504b}、本文移動の誤った案内 {_guidance504b}",
         blocking=True,
     )
