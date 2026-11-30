@@ -64,6 +64,7 @@ self-reporting module 側の face 一覧であって、この mirror ではな�
 
 ## Constraints
 
+- Check 467d は CHANGELIST の「語数の内訳」で束名の重複も照合する。値や理由が違う同名の行は先頭150字の一致では見つからず、集計側が辞書の上書きで隠すためである。他の種類の表へ、第一セルを一律に一意とする条件は広げない。
 - **module-global 結合なし**: 依存はすべて `ctx` 経由。`exec` 不使用。
 - **自己整合（Check 45/70/105/431）**: docstring inventory と `# ── N.` section は 1 対 1、monolith と
   合わせて bijection。`CHECK_SOURCE_FILES` への登録と `run(_ctx)` の呼び出しがそろって初めて機能する。
