@@ -320,6 +320,8 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 **Application (ACD-1.4).** A developer removes yesterday's release and offers tomorrow's build on different terms. Which copy is the recipient asking about? Removing the download does not authorize new restrictions on yesterday's available copy. Determine separately which material and notice accompany tomorrow's build. Section 13.3 disclaims a duty to keep serving downloads. [§2.2](ACD-1.4.txt#L143-L147) [§13.3](ACD-1.4.txt#L579-L580)
 
+**適用例（ACD-1.4）**　昨日のリリースを公開停止しても、すでに適用された ACD を撤回することはできない（§2.2）。配布者にはダウンロード提供を続ける義務はない（§13.3）。次のビルドについては、含まれる素材とそれに付された通知を確認する。
+
 ### A20. 会社員が業務で書いたコードに適用してよいか（職務著作）
 
 **これは「適用してよいか」ではなく「あなたが権利を持っているか」の問題である。** そして
