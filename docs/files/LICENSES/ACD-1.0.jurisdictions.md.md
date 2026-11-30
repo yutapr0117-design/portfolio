@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -34,6 +34,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 - 本書を根拠に `ACD-1.0.txt` を編集してはならない（Check 453）。
 
 ## Change impact
+
+- カナダ s.14.1(4) の下流援用は、放棄の受益者・使用の授権・反対表示の有無を別々に確かめる。§12.2 の約束や同意の名宛人から、§12.1 の放棄の法定効果を導かない。
 
 - 指摘を受けたら `ACD-1.0.discussion-log.md` へ記録し、必要なら本書の該当節を更新する。
 - **§12（人格権）と §2.9（non-executory）は、指摘を最も得たい面**として明示してある。ここに助言が得られたら真っ先に反映する。
