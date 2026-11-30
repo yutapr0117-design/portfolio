@@ -33,6 +33,8 @@ canonical-ref: LICENSES/ACD-1.0.against.md (#228 が結果と誤りの経緯) / 
 キャッシュは索引 `https://lists.opensource.org/pipermail/license-{review,discuss}_lists.opensource.org/`
 から **ブラウザ相当の UA** で取る（既定の python UA は 403）。
 
+対象期間の月次ファイルが無い場合、またはファイルから件名を持つ通を読めない場合は、測定不能として終了コード2で止まる。欠けた入力を「0通・返信ゼロ率0%」として出さない。ダイジェストを除いた結果だけが0スレッドになる場合は、率を算出不可（JSONではnull）として出す。`--help` とmoduleのimportは集計を実行しない。
+
 ## Constraints
 
 - **CI には入れない。** 外部フォーラムの定期取得は壊れやすい（`CLAUDE.md` §7）。
