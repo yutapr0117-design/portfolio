@@ -17,6 +17,8 @@ FSF の license-list の CC0・Unlicense・公有・0BSD（#Zero-BSD）・Expat0
 
 ## How
 
+FSF の CC0・Unlicense の説明と、Debian Wiki の public domain の扱いは別々の評価に使う。特定の文書についての推奨を、他団体による採用や OSI による承認の証拠に使わない。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-fsf-license-list-and-debian-dfsg-public-domain-snapshot.txt#L24-L59)。草案で対照する箇所は [1.5草案 §2.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L39-L54) ／ [1.5草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L141-L148)。 [発行元の資料](https://www.gnu.org/licenses/license-list.html)。
+
 WebFetch で取得した（curl での生の取得は自動の判定で止められ、取り直しは 429 で止まった）。先頭に取得の方法と限界を書き、以下に道具の返した片を番号つきで置いた。
 
 ## Constraints
