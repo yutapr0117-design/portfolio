@@ -17,12 +17,14 @@ Td / TD / T* / ET は改行、TJ の中の -200 より大きく詰める数は�
 
 **限り (結果の読み方)**:
   - Differences の表は資源の名ごとに 1 つで、名が頁ごとに別のフォントを指す PDF では後の頁の対応で上書きする。GLYPHS に無い字形名は字化けに数える。
-  - font ごとの CMap を 1 つの表に合わせ、符号幅は最大のものを使う。同じ code を別の字に当てる font や、符号幅が異なる font が
-    在る PDF では字が混ざりうる。字化け 0 は完全な抽出の証明ではなく、写しは元の PDF と照らす。
+  - font ごとの CMap を 1 つの表に合わせ、符号幅は最大のものを使う。同じ code に異なる Unicode が在るときは、合成できないので
+    本文を出さず exit 2 で止める。font ごとの解釈はしないので、符号幅が異なる font などはなお未対応。
+    字化け 0 は完全な抽出の証明ではなく、写しは元の PDF と照らす。
   - 字の並びは content stream の順で、段組みや表の読み順は直さない。暗号化・画像だけの PDF は読めない (字化けの数を stderr に出す)。
   - 取り出した字はモデルを通していないが、バイト単位の写しでもない。add_law_snapshot.py の Form はそう書く (`--pdf-tool`)。
 
 使い方: python3 .github/scripts/pdf_text.py <file.pdf> [--hex-only] > out.txt   (stderr に「字の表 N・stream N・字化け N」)
+対照: python3 .github/scripts/pdf_text.py --self-test   (標準ライブラリの一時 PDF のみ・実際の法源は読み書きしない)
   courts.go.jp の判決は余白の行番号 (1・5・10 …) を欧文の `(…)` で持つので、既定の出力には行番号と段の印 (1)・(2) が混ざる。
   --hex-only は和文の `<…>` だけを読む (72 の版と同じ出力・段の印も落ちる)。逐語を照らすときは、行番号が文の間に入って一致を切らないよう
   --hex-only の出力で当て、段の印は既定の出力で確かめる。
@@ -37,6 +39,10 @@ import sys
 import zlib
 
 REPL = "�"
+
+
+class CMapConflict(ValueError):
+    """font を分けない抽出では、同じ code の異なる Unicode を決められない。"""
 
 
 def _decode_stream(dict_part: bytes, body: bytes) -> bytes | None:
@@ -134,26 +140,32 @@ def font_differences(data: bytes) -> dict[bytes, dict[int, str]]:
 
 
 def to_unicode(sts: list[bytes]) -> dict[int, str]:
-    """ToUnicode の CMap (bfchar / bfrange) を 1 つの表へ合わせる (font ごとには分けない —— 限りは docstring)。"""
+    """ToUnicode の CMap を合わせる。同じ code の異値は後勝ちにせず拒否する。"""
     cmap: dict[int, str] = {}
+
+    def put(code: int, value: str) -> None:
+        if code in cmap and cmap[code] != value:
+            raise CMapConflict(f"ToUnicode の code 0x{code:X} に異なる Unicode {cmap[code]!r} / {value!r} がある。"
+                               "font を区別する抽出器を使い、元の PDF と照らす")
+        cmap[code] = value
 
     def u(h: bytes) -> str:
         return bytes.fromhex(h.decode()).decode("utf-16-be", "replace")
     for s in sts:
         for blk in re.findall(rb"beginbfchar(.*?)endbfchar", s, re.S):
             for src, dst in re.findall(rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>", blk):
-                cmap[int(src, 16)] = u(dst)
+                put(int(src, 16), u(dst))
         for blk in re.findall(rb"beginbfrange(.*?)endbfrange", s, re.S):
             for lo, hi, rest in re.findall(rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*(\[[^\]]*\]|<[0-9A-Fa-f]+>)", blk):
                 lo_i, hi_i = int(lo, 16), int(hi, 16)
                 if rest.startswith(b"["):
                     for i, d in enumerate(re.findall(rb"<([0-9A-Fa-f]+)>", rest)):
-                        cmap[lo_i + i] = u(d)
+                        put(lo_i + i, u(d))
                 else:
                     base = bytes.fromhex(rest[1:-1].decode())
                     n = int.from_bytes(base, "big")
                     for c in range(lo_i, hi_i + 1):
-                        cmap[c] = (n + c - lo_i).to_bytes(len(base), "big").decode("utf-16-be", "replace")
+                        put(c, (n + c - lo_i).to_bytes(len(base), "big").decode("utf-16-be", "replace"))
     return cmap
 
 
@@ -315,14 +327,111 @@ def text(data: bytes, hex_only: bool = False) -> tuple[str, dict[str, int]]:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        errors, count = self_test()
+        for error in errors:
+            print(error, file=sys.stderr)
+        print(f"pdf text self-test: {count - len(errors)} passed / {count}")
+        return bool(errors)
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0 if argv else 2
-    with open(argv[0], "rb") as fh:
-        body, st = text(fh.read(), hex_only="--hex-only" in argv)
+    try:
+        with open(argv[0], "rb") as fh:
+            body, st = text(fh.read(), hex_only="--hex-only" in argv)
+    except CMapConflict as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2  # 本文を書き出す前に止め、成功した引用の取り出しに見せない。
     sys.stderr.write(f"字の表 {st['cmap']}・Differences のフォント {st['diffs']}・stream {st['streams']}・字化け {st['repl']}\n")
     sys.stdout.write(body)
     return 0
+
+
+def self_test() -> tuple[list[str], int]:
+    """標準ライブラリの合成 PDF で抽出と CLI を確認し、既存の構文 doctest も回す。"""
+    from contextlib import redirect_stderr, redirect_stdout
+    import doctest
+    from io import StringIO
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    def fixture(maps: list[bytes], content: bytes) -> bytes:
+        def stream(data: bytes) -> bytes:
+            compressed = zlib.compress(data)
+            return (f"<< /Filter /FlateDecode /Length {len(compressed)} >>\nstream\n".encode()
+                    + compressed + b"\nendstream")
+
+        fonts = b" ".join(f"/F{i + 1} {5 + 2 * i} 0 R".encode() for i in range(len(maps)))
+        objects = [b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+                   b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 240 150] /Resources << /Font << " + fonts
+                   + b" >> >> /Contents 4 0 R >>", stream(content)]
+        for i, mapping in enumerate(maps):
+            objects += [f"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /ToUnicode {6 + 2 * i} 0 R >>".encode(),
+                        stream(mapping)]
+        data = bytearray(b"%PDF-1.3\n")
+        offsets = [0]
+        for i, obj in enumerate(objects, 1):
+            offsets.append(len(data))
+            data += f"{i} 0 obj\n".encode() + obj + b"\nendobj\n"
+        start = len(data)
+        data += f"xref\n0 {len(offsets)}\n0000000000 65535 f \n".encode()
+        data += b"".join(f"{n:010d} 00000 n \n".encode() for n in offsets[1:])
+        data += f"trailer\n<< /Size {len(offsets)} /Root 1 0 R >>\nstartxref\n{start}\n%%EOF\n".encode()
+        return bytes(data)
+
+    def cmap(body: bytes, high: bytes = b"FF") -> bytes:
+        low = b"0" * len(high)
+        return (b"/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n"
+                b"/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n"
+                b"/CMapName /Fixture def\n/CMapType 2 def\n1 begincodespacerange\n<" + low
+                + b"> <" + high + b">\nendcodespacerange\n" + body
+                + b"\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n")
+
+    a = cmap(b"1 beginbfchar <41> <0041> endbfchar")
+    b = cmap(b"1 beginbfchar <41> <0042> endbfchar")
+    ab = cmap(b"1 beginbfrange <41> <42> <0041> endbfrange")
+    pair = b"BT /F1 12 Tf <41> Tj /F2 12 Tf <41> Tj ET"
+    cases = [
+        ("single map", [a], b"BT /F1 12 Tf <41> Tj ET", "A"),
+        ("same-value overlap", [a, a], pair, "AA"),
+        ("disjoint maps", [a, cmap(b"1 beginbfchar <42> <0042> endbfchar")],
+         b"BT /F1 12 Tf <41> Tj /F2 12 Tf <42> Tj ET", "AB"),
+        ("same-value range", [a, ab], pair, "AA"),
+        ("conflicting bfchar", [a, b], pair, None),
+        ("conflicting linear range", [ab, cmap(b"1 beginbfrange <41> <42> <0058> endbfrange")], pair, None),
+        ("conflicting array range", [ab, cmap(b"1 beginbfrange <41> <42> [<0041> <0043>] endbfrange")],
+         b"BT /F1 12 Tf <42> Tj /F2 12 Tf <42> Tj ET", None),
+        ("two-byte low value", [cmap(b"1 beginbfchar <0001> <0041> endbfchar", b"FFFF")],
+         b"BT /F1 12 Tf <00 01> Tj ET", "A"),
+        ("odd hex padding", [cmap(b"2 beginbfchar <41> <0041> <40> <0040> endbfchar")],
+         b"BT /F1 12 Tf <414> Tj ET", "A@"),
+    ]
+    errors, count = [], 0
+    for name, maps, content, expected in cases:
+        for hex_only in (False, True):
+            count += 1
+            try:
+                body, stats = text(fixture(maps, content), hex_only=hex_only)
+                if expected is None or body.strip() != expected or stats["repl"]:
+                    errors.append(f"{name} hex_only={hex_only}: {body!r}, {stats}")
+            except CMapConflict:
+                if expected is not None:
+                    errors.append(f"{name} hex_only={hex_only}: 正常な map を拒否した")
+    with TemporaryDirectory(prefix="acd-pdf-cmap-") as directory:
+        path = Path(directory) / "collision.pdf"
+        path.write_bytes(fixture([a, b], pair))
+        for options in ([], ["--hex-only"]):
+            count += 1
+            stdout, stderr = StringIO(), StringIO()
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                rc = main([str(path), *options])
+            if rc != 2 or stdout.getvalue() or "ERROR: " not in stderr.getvalue():
+                errors.append(f"collision CLI {options}: rc={rc}, out={stdout.getvalue()!r}, err={stderr.getvalue()!r}")
+    with redirect_stdout(StringIO()):
+        result = doctest.testmod(sys.modules[__name__])
+    count += result.attempted
+    errors += [f"既存の構文 doctest が {result.failed} 件失敗"] * result.failed
+    return errors, count
 
 
 if __name__ == "__main__":
