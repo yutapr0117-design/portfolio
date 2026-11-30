@@ -67,7 +67,7 @@ def current(v: str, gate_text: str) -> dict[str, str]:
             "text": _sha(_block(gate_text, "GATE-TEXT") or ""), "prompt": _sha(_block(gate_text, "GATE-PROMPT") or "")}
 
 
-def pin_problems(v: str) -> list[str] | None:
+def pin_problems(v: str, today: datetime.date | None = None) -> list[str] | None:
     """Check 504 の本体。GATE.md が無ければ None (門を置いていない版)。"""
     f = gate_file(v)
     if not f.exists():
@@ -78,6 +78,11 @@ def pin_problems(v: str) -> list[str] | None:
         return ["門の文 (GATE-TEXT) か指示文 (GATE-PROMPT) の区切りが 1 組でない"]
     out = [f"門の文に「{w}」が無い" for w in MUST_SAY if w not in text]
     pins, results = list(PIN.finditer(t)), list(RESULT.finditer(t))
+    # 読めた印だけ数えると、正しい結果に続く不正な結果・閉じ忘れを無視してしまう。
+    pin_count = len(re.findall(r"<!--\s*GATE-PIN:", t))
+    result_count = len(re.findall(r"<!--\s*GATE-RESULT:", t))
+    if pin_count != 1 or result_count != 1:
+        return out + [f"印の marker が {pin_count} 個・結果の marker が {result_count} 個 (形の不正・閉じ忘れを含め、各1個が必要)"]
     if not pins and t.count("<!-- GATE-PIN: pending -->") == 1 and len(results) == 1 and not results[0]["date"]:
         return out  # まだ数え始めていない (門の文の必須の句だけを見る。確定の道具は印が無いので止まる)
     if len(pins) != 1 or len(results) != 1:
@@ -87,23 +92,44 @@ def pin_problems(v: str) -> list[str] | None:
         out.append(f"印の版 {p['v']} が {v} でない")
     if int(p["days"]) < MIN_DAYS:
         out.append(f"印の日数 {p['days']} が {MIN_DAYS} より短い (門の文の日数を印で縮めている)")
-    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-    if p["since"] > today or (r["date"] or "") > today:
+    try:
+        since = datetime.date.fromisoformat(p["since"])
+        result_day = datetime.date.fromisoformat(r["date"]) if r["date"] else None
+    except ValueError:
+        return out + ["固定の日か結果の日が実在する日付でない"]
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
+    if since > today or (result_day is not None and result_day > today):
         out.append("固定の日か結果の日が未来 (UTC)。まだ起きていないことを書いている")
     if r["date"]:
         # 門は終わった: 合否は確定の道具が見る。読んだものが固定したものと違う (結果の後に数え直した) なら止める
-        if r["date"] < p["since"]:
+        if result_day < since:
             out.append("結果の日が固定の日より前 (結果を見た後に固定し直している。読みは 1 回だけ)")
-        elif (datetime.date.fromisoformat(r["date"]) - datetime.date.fromisoformat(p["since"])).days < int(p["days"]):
+        elif (result_day - since).days < int(p["days"]):
             out.append(f"固定から {p['days']} 日たつ前に読んでいる")
-        if not (ROOT / r["reports"]).exists():
-            out.append(f"結果の報告 {r['reports']} が無い")
+        if not (ROOT / r["reports"]).is_file():
+            out.append(f"結果の報告 {r['reports']} が file として存在しない")
         if failed(r):
             return out  # 落ちた門: 草案は次の版のために動いてよいので sha は照らさない (確定は gate_problems が止める)
     now = current(v, t)
     out += [f"{k}-sha256 がいまの{n}と違う (動かしたら `moved_clauses.py --pin` で日数を数え直す)"
             for k, n in (("body", "草案の本文"), ("changes", "変更の一覧"), ("text", "門の文"), ("prompt", "指示文")) if p[k] != now[k]]
     return out
+
+
+class HistoryError(RuntimeError):
+    """git の履歴を取得できず、過去の変更・結果を検証できない。"""
+
+
+def _history_git(*args: str) -> str:
+    try:
+        result = subprocess.run(["git", *args], cwd=ROOT, text=True, capture_output=True)
+    except OSError as exc:
+        raise HistoryError(f"履歴を取得できない (git {args[0]}): {exc}") from exc
+    if result.returncode != 0:
+        raise HistoryError(f"履歴を取得できない (git {args[0]}・終了コード {result.returncode}): {result.stderr[-200:].strip()}")
+    if args[0] == "log" and not result.stdout.strip():
+        raise HistoryError(f"現在の対象 file の履歴が無い: {args[-1]} (未追跡・履歴の欠落を確認)")
+    return result.stdout
 
 
 def _moved_after(v: str, since: str) -> list[str]:
@@ -114,15 +140,15 @@ def _moved_after(v: str, since: str) -> list[str]:
     """
     out = []
     for rel, sha in ((f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha)):
-        log = subprocess.run(["git", "log", "--format=%H %aI", "--", rel], cwd=ROOT, text=True, capture_output=True).stdout.split("\n")
+        log = _history_git("log", "--format=%H %aI", "--", rel).split("\n")
         now = sha((ROOT / rel).read_text(encoding="utf-8"))
         for ln in filter(None, log):
             h, at = ln.split()
             day = datetime.datetime.fromisoformat(at).astimezone(datetime.timezone.utc).date().isoformat()
             if day <= since:
                 break
-            parent = subprocess.run(["git", "show", f"{h}^:{rel}"], cwd=ROOT, text=True, capture_output=True)
-            if parent.returncode != 0 or sha(parent.stdout) != now:
+            parent = _history_git("show", f"{h}^:{rel}")
+            if sha(parent) != now:
                 out.append(f"{rel} が {day} ({h[:8]}) に動いた")
                 break
     return out
@@ -132,8 +158,8 @@ def _results_in_history(v: str) -> set[tuple[str, ...]]:
     """GATE.md の履歴に現れた、日付つきの結果の (日・数・模型) の集合。reports の path の直しは別の結果に数えない。"""
     rel = f"LICENSES/{gate_file(v).name}"
     out = set()
-    for h in subprocess.run(["git", "log", "--format=%H", "--", rel], cwd=ROOT, text=True, capture_output=True).stdout.split():
-        for m in RESULT.finditer(subprocess.run(["git", "show", f"{h}:{rel}"], cwd=ROOT, text=True, capture_output=True).stdout):
+    for h in _history_git("log", "--format=%H", "--", rel).split():
+        for m in RESULT.finditer(_history_git("show", f"{h}:{rel}")):
             if m["date"]:
                 out.add(result_key(m))
     return out
@@ -146,9 +172,11 @@ def result_key(m: re.Match) -> tuple[str, ...]:
 def gate_problems(v: str, today: datetime.date | None = None) -> list[str]:
     """確定の道具の門: 印・日数・結果・履歴。"""
     today = today or datetime.datetime.now(datetime.timezone.utc).date()
-    bad = pin_problems(v)
+    bad = pin_problems(v, today)
     if bad is None:
         return [f"{gate_file(v).name} が無い (出す版を替える前の門・議題 29 の丁)"]
+    if bad:
+        return bad  # 不正な日付・印は、後段で再解釈して例外や部分的な成功にしない。
     t = gate_file(v).read_text(encoding="utf-8")
     p, r = PIN.search(t), RESULT.search(t)
     if not p or not r:
@@ -156,9 +184,12 @@ def gate_problems(v: str, today: datetime.date | None = None) -> list[str]:
     left = (datetime.date.fromisoformat(p["since"]) + datetime.timedelta(days=int(p["days"])) - today).days
     if left > 0:
         bad.append(f"固定 ({p['since']}) から {p['days']} 日のうち、あと {left} 日残っている")
-    bad += _moved_after(v, p["since"])
-    # 「1 回だけ」(議題 31 の条件): 一度書いた結果を消して読み直した・書き換えた形は、いまの file だけ見ても分からない
-    past = _results_in_history(v) | ({result_key(r)} if r["date"] else set())
+    try:
+        bad += _moved_after(v, p["since"])
+        # 「1 回だけ」(議題 31 の条件): 一度書いた結果を消した形は、いまの file だけ見ても分からない。
+        past = _results_in_history(v) | ({result_key(r)} if r["date"] else set())
+    except HistoryError as exc:
+        return bad + [str(exc)]
     if len(past) > 1 or (past and not r["date"]):
         bad.append(f"読みの結果が履歴で {len(past)} 通り在る・または一度書いた結果が消えている (読みは 1 回だけ): {sorted(past)}")
     if not r["date"]:
