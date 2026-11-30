@@ -303,7 +303,10 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 >   teams have already read. This is not, and that is a real adoption cost, not a rhetorical one. A
 >   team familiar with Apache-2.0 would still have to examine the new clause and how it interacts
 >   with the rest; how that effort compares with reviewing ACD would need evidence from adopters.
-> - **No steward, no adoption, no legal review** (`against.md` #1, #4, #10).
+> - **One individual steward, one known adopter (this repository), and no legal review.**
+>   Yuta Yokoi is the named steward; the limitation is the absence of an institutional
+>   steward and independently maintained adoption, not the absence of a steward or use
+>   (`against.md` #1, #4, #10; [`REVIEWERS.md`](REVIEWERS.md)).
 >
 > **The narrow claim.** If the incumbents amend, ACD-1.0's distinctiveness reduces to two things:
 > **it does not presume that a right exists, and it imposes no condition on anyone.** Whether
