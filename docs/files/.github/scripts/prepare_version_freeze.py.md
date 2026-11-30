@@ -57,6 +57,8 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 - `REUSE.toml` の THE APPLIED VERSION は修正経緯の記録で、適用する版を上げてもその過去の版を置換しない。
   `statusAtFixing` は新版の確定日を使い、旧版の承認・登録・法的レビューを新版の事実として引き継がない。
   外部の状態は新版ごとに確認する。`python3 -m doctest .github/scripts/prepare_version_freeze.py` で日付と歴史記録の対照を実行できる。
+`errata_closures(only=...)` の総件数・閉鎖・未解決・節ごとの数は、すべて同じ指定集合から導く。凍結済みの説明を当時の集合で同期するとき、全時点の総件数を混ぜない。
+
 - **判断はしない。** 文を読む書き換え（Check 444m）と、`measure_descriptor_carryover.py` が出す条の読み直しは人が行う。
 - 新版は既存の凍結版より新しく、本文・記述子・XML・次版の草案・変更一覧・mirror の出力先が未使用である必要がある。実ファイルが消えていても FREEZE-DATA に固定済みの出力は拒否する。既存の出力、ディレクトリ、壊れた symlink も上書きしない。
 - FREEZE-DATA は閉じた表が1つで、空でなく、行の形式・パスの一意性・既存ファイルの全文 SHA が一致する必要がある。新版の pin は確認した表の中へ追記する。
