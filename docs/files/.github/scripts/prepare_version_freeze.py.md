@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/prepare_version_freeze.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定の手順) / LICENSES/SUBMISSION-MATERIALS.md (§0 申請の日の手順) / LICENSES/ACD-1.4-CHANGELIST.md (記述子の下書き)
 ---
 
@@ -53,6 +53,10 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 
 段6bの待期は草案冒頭の投稿記録のうち最新の日から数える。記録の順序では選ばない。最新の記録の節だけからURLや拒否記録を読み、別の投稿の証拠を借りない。日付が欠ける・実在しない記録や、同じ最新の日に根拠の節が複数ある状態は止める。10個の合成対照をCheck 453cが実行する。
 
+- `--date` は実在する `YYYY-MM-DD` に限り、暦にない日付はファイルを書き始める前に拒否する。
+- `REUSE.toml` の THE APPLIED VERSION は修正経緯の記録で、適用する版を上げてもその過去の版を置換しない。
+  `statusAtFixing` は新版の確定日を使い、旧版の承認・登録・法的レビューを新版の事実として引き継がない。
+  外部の状態は新版ごとに確認する。`python3 -m doctest .github/scripts/prepare_version_freeze.py` で日付と歴史記録の対照を実行できる。
 - **判断はしない。** 文を読む書き換え（Check 444m）と、`measure_descriptor_carryover.py` が出す条の読み直しは人が行う。
 - **作業ツリーを書き換える。** LICENSE と llms 系は版を置換し、版を述べる行の適用の日付も直す（Check 444l が照合する）。過去の経緯を述べる文まで変わることがある。commit の前に差分を読み、`ACD-1.1-CHANGELIST.md` §0.13「改名は一括置換しない」に従って直す。
 - AIO 層の編集は `aio-guardian` を通し、`update_aio_digests.py` を回す。
