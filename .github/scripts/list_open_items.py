@@ -99,7 +99,8 @@ def b_items() -> list[tuple[str, str, str, str]]:
     out = []
     for line in (L / "ACD-OSI-BOTTLENECKS.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"^\| (B\d+) \| ([^|]+)\| ([^|]+)\| ([^|]+)\|", line)
-        if m and not re.search(r"Decided|Checked and kept", m.group(4)):
+        # 終結のラベルは状態欄の先頭に在るものだけ。再開した行の過去の説明や引用から閉鎖を借りない。
+        if m and not re.match(r"(?:Decided|Checked and kept)(?:[ .:;]|$)", m.group(4).strip()):
             out.append((m.group(1), m.group(3).strip(), f"{m.group(2).strip()} —— {m.group(4).strip()}"[:110], "30"))
     return out
 
