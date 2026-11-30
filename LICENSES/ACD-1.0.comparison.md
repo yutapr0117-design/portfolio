@@ -578,7 +578,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > work is for.
 >
 > - **GPL-2.0 / GPL-3.0** require that derivative works be distributed under the same terms
->   and that source be made available. **AGPL-3.0** extends that to network use. Those are
+>   and that source be made available. Under **AGPL-3.0 §13**, a modified version supporting remote interaction must offer its corresponding source to the users interacting with it remotely. ([text](https://opensource.org/license/agpl-3.0)) Those are
 >   conditions, and this instrument is built on having none in respect of the Work (Section 10.1) — not because
 >   conditions are bad, but because the work exists to be absorbed by systems that cannot
 >   accept terms (Section 1.6 speaks of automated actors, Section 2.3 removes acceptance).
