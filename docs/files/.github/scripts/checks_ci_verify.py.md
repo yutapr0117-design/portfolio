@@ -98,6 +98,8 @@ Check489は `moved_clauses --command-self-test` の26条件で、動作の混在
 
 - Check 489 は `measure_descriptor_carryover.py --self-test` の20対照も実行する。carryover と section4c の
   両入口で不正な記述子を参照0件の成功とせず、正常時の異なる参照数・延べ参照数をそれぞれ保つことを確かめる。
+
+- Check 489 は `_lib_sentence_occurrences.py --self-test` で重複する文の出現順と先行文の対照を実行する。
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
