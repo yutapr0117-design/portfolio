@@ -383,8 +383,13 @@ def run(ctx):
     # 取得の行は `| YYYY-MM-DD（[YYYY-MM-DD ]HH:MM[〜HH:MM] UTC・… 取得 …` の形 (時刻の無い行は数えない)
     _fetch499 = []
     for _f499 in sorted(L.glob("OSI-EVENTS-*.md")):
-        for _m499 in re.finditer(r"(?m)^\| (\d{4}-\d{2}-\d{2})（(?:(\d{4}-\d{2}-\d{2}) )?(\d{2}:\d{2})(?:〜\d{2}:\d{2})? UTC・[^|]*取得", text(_f499)):
-            _fetch499.append(datetime.datetime.fromisoformat(f"{_m499.group(2) or _m499.group(1)}T{_m499.group(3)}"))
+        for _m499 in re.finditer(r"(?m)^\| (\d{4}-\d{2}-\d{2})（(?:(\d{4}-\d{2}-\d{2}) )?(\d{2}:\d{2})(?:〜(\d{2}:\d{2}))? UTC・[^|]*取得", text(_f499)):
+            # 時間帯の終了を使う。終了が開始より早い HH:MM は翌日の日付へ進む。
+            _start499 = datetime.datetime.fromisoformat(f"{_m499.group(2) or _m499.group(1)}T{_m499.group(3)}")
+            _end499 = datetime.datetime.fromisoformat(f"{_m499.group(2) or _m499.group(1)}T{_m499.group(4) or _m499.group(3)}")
+            if _end499 < _start499:
+                _end499 += datetime.timedelta(days=1)
+            _fetch499.append(_end499)
     _rv499 = re.search(r"when last read, (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC", text(L / "REVIEWERS.md"))
     if not _fetch499 or not _rv499:
         check(False, "", f"Check 499: 取得の記録 ({len(_fetch499)} 行) か入口の \"when last read, … UTC\" が読めない", blocking=True)
