@@ -102,10 +102,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > CC0 was withdrawn from this list by Creative Commons in 2012. As I read the
 > archive, the objection that mattered was not "dedications are bad" in the
 > abstract but a concrete one: CC0 Section 4(a) states that no patent rights are
-> waived, abandoned, surrendered, licensed or otherwise affected. An instrument
-> that hands over copyright while expressly preserving patents can leave a user
-> worse off than a permissive licence, because the user has no notice that the
-> patent risk was carved out.
+> waived, abandoned, surrendered, licensed or otherwise affected. [CC0 §4(a)](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) gives express notice of the exclusion. The practical question is whether a recipient has patent permission from some other source for the act it wants to perform.
 >
 > ACD-1.0 takes the opposite position in Section 8: a patent licence is granted,
 > on the same no-condition footing as everything else, and Section 8.3 says
