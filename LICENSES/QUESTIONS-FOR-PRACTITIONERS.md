@@ -114,6 +114,9 @@ the text name one, or is naming none the right choice because the formats change
 
 Any of the five, in any length. Public answers on `license-discuss` are recorded verbatim in
 `rounds/`; a private answer is recorded only as a dated stub (`rounds/README.md`), and nothing
-from it is quoted. An answer that a clause does not match practice goes to the draft as a trial
-(`ACD-1.4-SECOND-CLARITY-TRIAL.md`) with the answer as its source, and, if the frozen text has the
-same words, to `ACD-1.0.errata.md`.
+from it is quoted. An answer that a clause does not match practice is recorded and tested against
+the current successor draft named in `README.md`, under `REVISION-PROTOCOL.md`, with the answer
+as its source. A defect shared by frozen ACD-1.0 goes to `ACD-1.0.errata.md`; one introduced only
+by a successor goes to `ACD-1.1-SELF-AUDIT.md`. The 1.4 trial records describe the work before
+that version was fixed; new feedback does not reopen the frozen ACD-1.4 text. *(2026-11-30:
+this instruction still directed new trials to the 1.4 drafting record after the 1.4 freeze.)*
