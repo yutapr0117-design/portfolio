@@ -139,9 +139,10 @@ narrow band where those assumptions fail together.
 asks for no signature: an unsigned notice applies it (Section 16.2 of ACD-1.4; 1.5 draft Section 10.2). But a signed, dated
 writing that identifies the Work can help where the law asks for one signature:
 
-- **United States.** A non-exclusive licence prevails over a later transfer of copyright ownership
-  only if it is evidenced by a signed writing (17 U.S.C. §205(e); another AI, Muse, says it checked the wording against
-  uscode.house.gov; no copy is kept in `rounds/`, and we have not checked it), and the licence was taken
+- **United States.** To obtain the priority that [17 U.S.C. §205(e)](https://uscode.house.gov/us/usc/t17/s205/) provides over a conflicting
+  transfer, a non-exclusive licence must be evidenced by a written instrument signed by the owner
+  of the licensed rights or that owner’s duly authorized agent. A recipient’s signature alone is
+  insufficient. We checked the official statute on 2026-11-30. The licence must also have been taken
   before the transfer was executed, or in good faith before the transfer was recorded and without
   notice of it. The licence itself need not be recorded, and dating a public notice does not, by
   itself, establish when a particular recipient obtained the licence. A signed application is
