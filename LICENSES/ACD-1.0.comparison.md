@@ -525,8 +525,10 @@ rule of thumb であって規則でもない。**
 >    counsel. ACD-1.0 covers the same material only by generality. If the question is "what
 >    licence do I put on my weights", the honest answer today is OpenMDW, not ACD-1.0.
 > 2. **OpenMDW names trade secret rights; ACD-1.0 does not name them.** For model weights — where
->    protection may rest on confidentiality rather than copyright — the express treatment differs.
->    ACD-1.0 §1.5's open definition supports competing readings, so this is not proof of exclusion.
+>    protection may rest on confidentiality rather than copyright — that is a real gap on our side in
+>    express terms: a reviewer or a company's counsel will not have to argue for OpenMDW's coverage,
+>    and will have to argue for ours. ACD-1.0 §1.5's open definition supports competing readings, so
+>    the gap is not proof of exclusion.
 >    (Whether licensing a trade secret has legal meaning was itself questioned in OpenMDW's
 >    review, so the advantage is contested rather than settled.) *(2026-11-29, for the version to be submitted: ACD-1.4 still names no trade-secret right, but §5.1's second sentence, present from 1.2, is a covenant not to assert *"any claim or cause of action, whether now known or unknown, that treats as wrongful, or as without legal basis, a use of the Work that this Dedication permits or purports to permit"*, whose listed exceptions (patent infringement, trademark rights or rights in a name, a false statement or representation, an agreed payment) do not include trade secrets, so it reaches a trade-secret claim against a recipient's use. It is a covenant, not a grant, and leaves the Dedicator's rights against third parties in place — `FAQ.md` A31.)*
 > 3. **Both have institutional stewards.** ACD-1.0 has one individual (adverse fact #10).
