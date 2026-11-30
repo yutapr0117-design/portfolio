@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READY-TO-SUBMIT.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / docs/architecture/acd-license-rationale.md §5.2
 ---
 
@@ -28,6 +28,8 @@ ACD-1.0 が「**レビュー結果を見たいと思える水準に達した**�
 判断は勘ではなく、**レンズを変えて読み、発見がゼロになるまで繰り返す**手順で下した。
 発見数の推移（4 → 2 → 1 → 2 → 0）を本文に記録している。使ったレンズの一覧は
 `acd-license-rationale.md` §5.2。
+
+Check 463 の材料表の行・非空・一部の語句の検査と、実際に送る本文・添付の要件照合を分ける。機械検査を内容の正しさや最終メッセージの充足の証明にしない。
 
 ## Constraints
 

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READY-TO-SUBMIT.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-discuss・license-review participants / 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.against.md (不利な事実) / LICENSES/ACD-1.0.errata.md (既知の欠陥)
 ---
@@ -156,8 +156,11 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.aga
    2026-11-23 に手紙を事実の箇条へ替えた後（議題 3b）も残り、従えば AI の文をリストへ貼る指示になっていた。
    §B.1 は「材料の背後にある参考資料」であり、リストは code of conduct で
    **簡潔かつ低 volume** を求めている（`REVISION-PROTOCOL.md` §3.7）。
-   **§B.0 は OSI が求める項目をすべて含んでおり、Check 463 がその存在を BLOCKING で守る**
-   （項目数は Check 463 自身の OK 行が述べる —— ここへ書き写すと、要求が増えたときに古くなる）。
+   **Check 463 が守るのは、材料の要件表に登録した行と非空の事実欄があること、および一部の語句である。**
+   項目数は Check 自身の OK 行を読む。内容の正しさや、オーナーが別に書く送信文の充足は検査しない。
+   送る文を書いた後に、その本文と添付を [OSI の現行要件](https://opensource.org/licenses/review-process)へ照合する。
+   材料表との比較だけで終えず、新規ライセンスに必要な gap・最も近い承認済みライセンスとの比較・法的レビューの開示、
+   OSD 3 / 5 / 6 / 9 の積極的言明、名前・版・steward / 提出者の連絡先等が実際の送信物にあるかを確かめる。
 2. **本文を plain text で添付する。** OSI の process は「attachment in simple text format」を
    求めており、2026-07 の実例では審査者の最初の返信が
    「**動的に変わらない版が評価には要る**」だった。**公開ファイルの凍結と、実際の添付の一致は別々に確かめる。**
