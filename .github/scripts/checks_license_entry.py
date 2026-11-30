@@ -147,9 +147,10 @@ def run(ctx):
     #   なる。行数と語数 (length_sites の「題名から」と同じ数え方) も照らし、空なら RED にする
     import hashlib as _h472p
     _sub472p = (ROOT / "LICENSES" / "ACD-1.0.submission.md").read_text(encoding="utf-8")
-    _row472p = next((_l for _l in _sub472p.splitlines() if _l.startswith("| Canonical text |")), "")
+    from submission_gate import canonical_attachment_row, attachment_selftest_errors
     _tg472p = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", _sub472p)
-    _bad472p = []
+    _row472p, _bad472p = canonical_attachment_row(_sub472p, _tg472p.group(1) if _tg472p else "(提出対象不明)")
+    _bad472p.extend(f"添付の自己対照: {_case}" for _case in attachment_selftest_errors())
     _vals472p = re.search(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", _row472p)
     # 再現のコマンドは shasum -a 256 (mac) と sha256sum (Linux) のどちらの形も読む。欄に両方を併記すれば両方を照らす
     #   (2026-11-24・d7 の候補・6d の依頼: Linux の審査者は sha256sum を使うことが多い)

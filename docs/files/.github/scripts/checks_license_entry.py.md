@@ -23,6 +23,8 @@ python3 .github/scripts/check_repository_consistency.py
 
 ## Constraints
 
+Check 472p は `submission_gate.canonical_attachment_row` で欄の一意性と先頭の source path を確認し、同moduleの10対照も毎回実行する。再現コマンドの出力が正しくても、審査者へ示す主sourceが違う欄は通さない。
+
 - 番号の inventory は Check 472 の本体（`checks_license_submission.py`）が持つ。ここは下位部だけ。
 
 ## Change impact
