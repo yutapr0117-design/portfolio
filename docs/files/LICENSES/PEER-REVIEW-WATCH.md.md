@@ -1,7 +1,7 @@
 ---
 file: LICENSES/PEER-REVIEW-WATCH.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-1.0.against.md / LICENSES/REVISION-PROTOCOL.md
 ---
 
@@ -37,6 +37,10 @@ MG-BY-2.0）の経過観察の手順と、**2026-09-04 時点のベースライ�
 承認プロセスには提出されていない」と述べる一方、オーナーからは正式レビュー進行中と共有
 されている。投稿が提出前の時点のものである可能性が高いが未確認なので、**どちらとも断定
 せず**「次に license-review アーカイブで確かめる」と書いてある。
+
+ModelGo の待ち時間は起点を分けて読む。2026-07-26 の最後のフォローアップから 08-28 の返信までは
+UTC の暦日で 33 日、01-27 からなら 213 日である。旧「最後から 7 か月」は取り違えだった。
+初回提出以降の約 1 年半には実際の議論・改訂があり、全期間の沈黙と呼ばない。
 
 ## Constraints
 

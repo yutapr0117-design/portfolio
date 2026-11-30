@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVISION-PROTOCOL.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-04
+last-updated: 2026-11-30
 canonical-ref: LICENSES/FROZEN.md / LICENSES/ACD-1.0.discussion-log.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -33,6 +33,10 @@ OSI 承認までを**複数ラウンドの長期戦**として回すための手
 
 `FROZEN.md` の FREEZE-DATA は**行を足す**運用（置き換えない）。Check 453 が表を単一ソースに
 するので、1.0 の 3 行（本文・SPDX XML・記述子）を残したまま、確定した版ごとに行が増える形で自然に動く（実際に足されたのは 1.1〜1.3 の各 2 行 —— 本文と記述子。SPDX XML は 1.0 にしか無い）。
+
+ModelGo の待ち時間は起点を分けて読む。2026-07-26 の最後のフォローアップから 08-28 の返信までは
+UTC の暦日で 33 日、01-27 からなら 213 日である。旧「最後から 7 か月」は取り違えだった。
+初回提出以降の約 1 年半には実際の議論・改訂があり、全期間の沈黙と呼ばない。
 
 ## Constraints
 
