@@ -69,7 +69,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   and Bruce Perens, 2022-09-19, that the OSD does not require a licence to permit *all* modifications
   (`ACD-1.0.review-readings-7.md` §1.477). In ACD-1.4, §16.3 reaches the parts in which the modifier holds
   rights, and §4.6 keeps the original parts under the original Dedication.
-- **OSD 4 (Integrity of the author's source code).** No restriction is imposed. Section
+- **OSD 4 (Integrity of the author's source code).** A fork may ship a complete modified source tree under §4.2. ACD requires neither a separate patch file nor a change notice (§10.2). Section
   16.4 concerns the text of the licence *as a document*, not the licensed work; Sections
   10.5 and 16.6 state this expressly. *(Corrected 2026-11-01: this said "10.5 and 16.5"; in
   ACD-1.0 §16.5 is the translation rule and §16.6 is the clause that says §16.4 and §16.5 are not
