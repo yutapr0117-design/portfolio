@@ -39,19 +39,24 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.85 (測定結果) / LICENSE
 密度の代理指標は **1 文あたりの語数**と **1 段落あたりの語数**。
 **短い文・短い段落は読みやすさの側**なので、**「長い」と「密である」は別に測る**。
 
-steward の From 行は pipermail が日本語表示名を RFC 2047 で符号化するため、
-**素の綴りと符号化後の両方**を見る（片方だけだと自分の投稿を 3 通見落とす）。
+差出人は From の **メールアドレス**で照合する。pipermail の `user at host (表示名)` と RFC の
+`表示名 <user@host>` を読み、折り返しと domain の大文字小文字を正規化する。local-part は保存し、
+別アドレス・別名義を同一人物だと推測しない。送信記録にある steward のアドレスへの完全一致だけを
+OURS とし、表示名や RFC 2047 の符号化された名前の部分一致は使わない。他参加者の総量も同じ mailbox
+で集約するため、表示名の変更だけで別参加者に分かれない。複数アドレスや読めない From は比較を止める。
 
 ```
 python3 .github/scripts/measure_list_verbosity.py --fetch
 python3 .github/scripts/measure_list_verbosity.py --months 2026-June,2026-July
 python3 -m doctest .github/scripts/measure_list_verbosity.py
+python3 .github/scripts/measure_list_verbosity.py --self-test
 ```
 
 ## Constraints
 
-- **CI には入れない（意図的）。** 公開アーカイブの取得が要り、CLAUDE.md §7 が「自動監視は CI に
+- **公開アーカイブの取得・実測は CI には入れない（意図的）。** 公開アーカイブの取得が要り、CLAUDE.md §7 が「自動監視は CI に
   入れない」と定めている。`verify_dossier_quotations.py` / `measure_clause_clarity.py` と同じ扱い。
+- 差出人の合成対照 `--self-test` は外部取得をせず、Check 489 で毎回実行する。紛らわしい別アドレス、同じ表示名、符号化表示名、折り返し、表示名の変更、複数アドレスを含む。
 - **窓を変えたら結果も変わる。** 既定は 2026-07〜09 で、§1.85 の数はその窓のものである。
   **別の窓の数を §1.85 の数として引かないこと。**
 - 署名の `-- ` 区切りは末尾の空白を落とす前に判定する。`next part` が本文の先頭にある通は inbox と prose が0となり、展開された量は attached に残る。通常の本文中のハイフンを区切りとはしない。
