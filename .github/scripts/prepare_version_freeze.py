@@ -708,10 +708,9 @@ def main() -> int:
     new_descriptor = descriptor(v, prev, body, args.date)
     old = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M).group(1)
     old_date = re.search(r"frozen on (\d{4}-\d{2}-\d{2})", " ".join((L / f"{old}-DRAFT.txt").read_text(encoding="utf-8").split())).group(1)
-    mirrors = ((f"ACD-{v}.txt", f"ACD-{prev}.txt"), (f"ACD-{v}.machine.json", f"ACD-{prev}.machine.json"),
-               (f"ACD-{v}.spdx.xml", "ACD-1.0.spdx.xml"), (f"ACD-{nxt}-DRAFT.txt", f"ACD-{v}-DRAFT.txt"),
-               (f"ACD-{nxt}-CHANGELIST.md", f"ACD-{v}-CHANGELIST.md"))
-    mirror_texts = {new: (MIRROR / f"{src}.md").read_text(encoding="utf-8").replace(src, new) for new, src in mirrors}
+    # 裏面は旧版の散文を複写せず、版・役割・確定日から作る (#5432)。書込みの前に作っておく (途中で止まる半端な状態を残さない)
+    from _lib_freeze_companions import freeze_companions
+    mirror_texts = freeze_companions(v, prev, nxt, args.date, changes_pointer=changes_path.exists())
     for rel in (*APPLY_FILES, "LICENSES/README.md", "LICENSES/REVIEWERS.md", "LICENSES/ACD-1.0.errata.md",
                 "LICENSES/AS-OF.md", "LICENSES/QUESTIONS-FOR-COUNSEL.md"):
         (ROOT / rel).read_text(encoding="utf-8")
@@ -738,12 +737,6 @@ def main() -> int:
             + para(f"ACD-{v} was frozen on {args.date}. This list is kept word for word in the appendix of "
                    f"LICENSES/ACD-{v}-CHANGELIST.md. The list for the next version is LICENSES/CHANGES-ACD-{nxt}.txt.") + "\n",
             encoding="utf-8")
-        old_mirror = MIRROR / f"{changes_path.name}.md"
-        if old_mirror.exists():
-            (MIRROR / f"CHANGES-ACD-{nxt}.txt.md").write_text(
-                old_mirror.read_text(encoding="utf-8").replace(f"CHANGES-ACD-{v}.txt", f"CHANGES-ACD-{nxt}.txt")
-                .replace(f"ACD-{v}-DRAFT.txt", f"ACD-{nxt}-DRAFT.txt").replace(f"ACD-{v}-CHANGELIST.md", f"ACD-{nxt}-CHANGELIST.md"),
-                encoding="utf-8")
     (L / f"ACD-{nxt}-CHANGELIST.md").write_text(
         f"---\nfile: LICENSES/ACD-{nxt}-CHANGELIST.md\naudience: OSI license-discuss / license-review participants, licence "
         f"reviewers, a future drafter\nlast-updated: {args.date}\ncanonical-ref: LICENSES/ACD-{nxt}-DRAFT.txt (草案) / "
@@ -787,8 +780,8 @@ def main() -> int:
     at = tables[0].end(1)
     frozen.write_text(freeze_record[:at] + "\n".join(pins) + "\n" + freeze_record[at:], encoding="utf-8")
 
-    for new, text in mirror_texts.items():
-        (MIRROR / f"{new}.md").write_text(text.replace(f"ACD-{v}-DRAFT.txt", f"ACD-{nxt}-DRAFT.txt"), encoding="utf-8")
+    for name, text in mirror_texts.items():
+        (MIRROR / name).write_text(text, encoding="utf-8")
     index = L / "README.md"
     rows = index.read_text(encoding="utf-8").replace(f"[`ACD-{v}-DRAFT.txt`](ACD-{v}-DRAFT.txt) |", f"[`ACD-{nxt}-DRAFT.txt`](ACD-{nxt}-DRAFT.txt) |", 1)
     row = f"| **次版に反映するものの集約点（{v}）** | [`ACD-{v}-CHANGELIST.md`](ACD-{v}-CHANGELIST.md) |\n"
