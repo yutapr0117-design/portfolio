@@ -87,6 +87,53 @@ def attachment(version: str) -> tuple[int, int, str]:
     return att.count("\n"), len(att.split()), hashlib.sha256(att.encode("utf-8")).hexdigest()
 
 
+def canonical_attachment_row(submission: str, version: str) -> tuple[str, list[str]]:
+    """Canonical text は一意の行で、その最初の code span が添付の source path を名指す。"""
+    rows = [line for line in submission.splitlines() if re.match(r"^\|\s*Canonical text\s*\|", line)]
+    if len(rows) != 1:
+        return "", [f"添付: Canonical text の行が {len(rows)} 個 (1 個が必要)"]
+    row = rows[0]
+    first = re.search(r"`([^`]+)`", row)
+    if not first or first.group(1) != f"LICENSES/{version}.txt":
+        return row, [f"添付: Canonical text の先頭の source が LICENSES/{version}.txt でない (別の版・後ろの URL やコマンドで代用しない)"]
+    return row, []
+
+
+def attachment_selftest_errors() -> list[str]:
+    """一時ファイルで欄の同定と本文の実測を対照する。実在の添付や投稿記録は変えない。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    problems = []
+    with tempfile.TemporaryDirectory() as directory:
+        licenses = Path(directory)
+        (licenses / "ACD-1.4.txt").write_text("Header\n" + "-" * 80 + "\nFixture body.\n", encoding="utf-8")
+        with patch.dict(globals(), L=licenses):
+            lines, words, sha = attachment("ACD-1.4")
+            values = f"({lines} lines, {words} words, SHA-256 `{sha}`)"
+            row = f"| Canonical text | `LICENSES/ACD-1.4.txt` {values} |"
+            cases = (
+                ("valid", row, False),
+                ("same target later", row + " `LICENSES/ACD-1.4.txt`", False),
+                ("source suffix", row.replace(".txt`", ".txt.invalid`"), True),
+                ("other primary", row.replace("ACD-1.4.txt", "ACD-1.0.txt"), True),
+                ("other primary with target aside", row.replace("ACD-1.4.txt", "ACD-1.0.txt") + " `LICENSES/ACD-1.4.txt`", True),
+                ("conflicting duplicate", row + "\n" + row.replace("ACD-1.4.txt", "ACD-1.0.txt"), True),
+                ("identical duplicate", row + "\n" + row, True),
+                ("missing row", "", True),
+                ("incorrect hash", row.replace(sha, "0" * 64), True),
+                ("incorrect count", row.replace(f"{words} words", f"{words + 1} words"), True),
+            )
+            for name, text, bad in cases:
+                (licenses / "ACD-1.0.submission.md").write_text(text, encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()):
+                    actual = attachment_problems("ACD-1.4")
+                if bool(actual) != bad:
+                    problems.append(name)
+    return problems
+
+
 def attachment_problems(version: str) -> list[str]:
     """提出の日に添付する本文の値を出し、submission.md §A の Canonical text の欄と照らす (2026-11-24・議題 4 の続き)。
 
@@ -98,9 +145,11 @@ def attachment_problems(version: str) -> list[str]:
     if not n_lines:
         return [f"添付: {version}.txt に区切り線 (- × 80) が無いか、その下が空"]
     sub = (L / "ACD-1.0.submission.md").read_text(encoding="utf-8")
-    row = next((ln for ln in sub.splitlines() if ln.startswith("| Canonical text |")), "")
+    row, problems = canonical_attachment_row(sub, version)
+    if problems:
+        return problems
     m = re.search(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", row)
-    if not m or f"LICENSES/{version}.txt" not in row:
+    if not m:
         return [f"添付: submission.md の Canonical text の欄が {version}.txt と (N lines, N words, SHA-256 `…`) を述べていない"]
     said = (int(m.group(1).replace(",", "")), int(m.group(2).replace(",", "")), m.group(3))
     return [] if said == (n_lines, n_words, sha) else [f"添付: 欄 {said[0]} 行・{said[1]} 語・{said[2][:12]}… / {version} の実測 "
