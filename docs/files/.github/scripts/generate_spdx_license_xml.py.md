@@ -37,9 +37,10 @@ SPDX への収録が受理されると提出者は **XML とテストテキス�
 - 出典の file 名・本文の `Version`・任意の `Short identifier` が指定した版に一致しなければ、XML を書く前に止まる。
   `ACD-1.5.txt` の中身が `Version 1.4` のままでも旧版は `licenseId="ACD-1.5"` を作れた。
   本文の過去の版への参照は識別子の宣言と混同しない。`--identity-self-test` はこの対照を行い、Check 489 からも回す。
-- **`<optional>` / `<alt>` によるマッチング緩和は使わない。** ACD-1.0 §16.4 が
-  「識別子は一つの固定テキストを指す」と定めており、変異を許す表現はその設計と矛盾する。
-- **preamble を落とさない。** informative だが SPDX のテキスト一致は file 全体で行われる。
+- **現行生成器は本文に `<optional>` / `<alt>` を置かない。** 本文をそのまま再符号化する実装方針であり、
+  SPDX の照合規則を §16.4 が禁じるという意味ではない。照合用タグは表記の識別を定め、改変本文の頒布を許可しない。
+  Work に添える通知の Full text URL には `<alt>` を使う。公式根拠は `docs/architecture/acd-license-rationale.md` §9。
+- **preamble を落とさない。** 現行生成器はこれも含めて保存する。SPDX の照合は定められた非実質的な差を扱い、ファイル全体の byte 一致を求めるものではない。
 - Python 3.10+ 専用 (PEP 604)。Check 104 が version guard を強制する。
 
 ## Change impact

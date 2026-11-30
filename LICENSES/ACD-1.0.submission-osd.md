@@ -29,10 +29,11 @@ approve the license. Why? Because we have a trademark to preserve. If you can fi
 with the OSD in a way that does not achieve the desired open source effect ... then we MUST deny
 your license OSI approval."* I am not offering the clause-by-clause analysis below as a
 sufficient condition, and the question I take to be live is the one behind it: whether this
-instrument achieves the effect, not merely the form. **My answer is that it imposes no condition upon a
-recipient in respect of the Work (Section 10.1), so it has nowhere to put a discrepancy between form and effect** —
-the evasions that provision guards against live inside conditions, and there are none here. That is
-an argument, not a proof, and it is the part of this submission I would most like you to test.
+instrument achieves the effect, not merely the form. **Section 10.1 addresses recipient
+conditions in respect of the Work; it does not by itself establish software freedom.** A grant
+can still fall short through its scope or legal effect, and a particular release may omit
+source. The provisions below therefore need to establish the relevant permissions and be
+tested against each criterion; absence of conditions is one part of that argument.
 (2026-11-30: this sentence said "no conditions at all". Section 10.1 of ACD-1.4 is narrower — *"upon You in respect
 of the Work, other than in Your capacity as a Dedicator"* — and the one undertaking it leaves is a Dedicator's own, described next.)
 
