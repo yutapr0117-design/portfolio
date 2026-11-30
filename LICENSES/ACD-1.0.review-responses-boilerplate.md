@@ -412,13 +412,9 @@ verified when. [`ACD-1.0.against.md`](ACD-1.0.against.md) is the case against ap
 ドシエ全体を検索すると、**この構造を説明した箇所は 1 つも無かった**（引用としての出現のみ）。
 **明らかに来る問いに答えが無い状態**だったので、ここに置く。
 
-> **The automated system is not a rights-holder, and this text does not make it one.**
+> **Who receives permission when an automated system acts?**
 >
-> The definition says that "You" may be human, organisational, or automated, and then places
-> the permission in a legal person: where an automated system exercises a permission, that
-> permission is granted **equally to the person or entity on whose behalf it acts and to the
-> person or entity that operates it**. Both of those are legal persons. Nothing is granted to
-> a machine that is not simultaneously granted to a person.
+> Section 1.6 expressly grants the same permission to the person or entity on whose behalf the system acts and to its operator. For a crawler run by a contractor for a publisher, the reader can identify both roles. The clause supplies that answer without requiring a conclusion about the system’s own legal status.
 >
 > The word "automated" earns its place in one narrow way. This is a licence for works that are
 > meant to be read and used by machines, and a great deal of that use happens with no human in
