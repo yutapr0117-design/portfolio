@@ -11,7 +11,11 @@ Check (465・add_round・add_law_snapshot・prepare_version_freeze の拒否の 
 """
 from __future__ import annotations
 
+import errno
+import os
 import re
+import stat
+import tempfile
 from pathlib import Path
 
 # (最初の年, 最後の年, file 名)。最後の帯は終わりを持たない
@@ -44,10 +48,8 @@ def all_text(rounds: Path) -> str:
     return "\n".join(p.read_text(encoding="utf-8") for p in inventory_files(rounds) if p.exists())
 
 
-def insert_row(rounds: Path, key: str, row: str, date_re: str = r"\d{4}-\d{2}(?:-\d{2})?", write: bool = True) -> tuple[Path, int]:
-    """key (YYYY-MM か YYYY-MM-DD) の帯の分冊へ、日付の位置で row を差し込む。返り値は (分冊, 差し込んだ行の 1 つ前の行番号)。"""
-    path = band_file(rounds, key)
-    text = path.read_text(encoding="utf-8")
+def _inserted(text: str, key: str, row: str, date_re: str) -> tuple[str, int]:
+    """読んだ一つの本文から、完成した差込み結果と直前の行番号を作る。"""
     found = list(re.finditer(rf"^\| ({date_re})[^|]*\|.*$", text, re.M))
     before = [r for r in found if r.group(1) <= key]
     if before:
@@ -56,6 +58,148 @@ def insert_row(rounds: Path, key: str, row: str, date_re: str = r"\d{4}-\d{2}(?:
         at = found[0].start() - 1
     else:
         at = text.index(HEADER) + len(HEADER) - 1
-    if write:
-        path.write_text(text[:at] + "\n" + row + text[at:], encoding="utf-8")
-    return path, text[:at].count("\n") + 1
+    return text[:at] + "\n" + row + text[at:], text[:at].count("\n") + 1
+
+
+def insert_row(rounds: Path, key: str, row: str, date_re: str = r"\d{4}-\d{2}(?:-\d{2})?", write: bool = True) -> tuple[Path, int]:
+    """同じ在庫への更新を直列化し、完成した本文へ置き換える。返り値は (分冊, 差込み直前の行番号)。"""
+    path = band_file(rounds, key)
+    if not write:
+        return path, _inserted(path.read_text(encoding="utf-8"), key, row, date_re)[1]
+    # rename で置き換わる file 自体でなく、同じ rounds directory をロックする。
+    # fcntl の無い環境でも読取と dry-run は使える。書込みだけを明示的に拒否する。
+    try:
+        import fcntl
+    except ImportError as exc:
+        raise OSError(errno.ENOSYS, "inventory writes require POSIX flock; reads and dry-run remain available") from exc
+    lock_fd = os.open(rounds, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+    temporary = None
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX)
+        text, line = _inserted(path.read_text(encoding="utf-8"), key, row, date_re)
+        mode = stat.S_IMODE(path.stat().st_mode)
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=rounds,
+                                         prefix=f".{path.name}.", suffix=".tmp", delete=False) as handle:
+            temporary = Path(handle.name)
+            handle.write(text)
+            handle.flush()
+            os.fchmod(handle.fileno(), mode)
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+        return path, line
+    finally:
+        try:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+        finally:
+            os.close(lock_fd)
+
+
+def self_test() -> list[str]:
+    """一時在庫だけで並行更新・書込失敗・既存行保持を確かめる。空の list が成功。"""
+    import concurrent.futures
+    import subprocess
+    import sys
+    import threading
+    from unittest.mock import patch
+
+    bad = []
+    with tempfile.TemporaryDirectory(prefix="inventory-controls-") as tmp:
+        rounds = Path(tmp)
+        for path in inventory_files(rounds):
+            path.write_text(HEADER, encoding="utf-8")
+        path = band_file(rounds, "2026-11")
+        original = HEADER + "".join(f"| 2020-{i + 1:02d} | archive | prior {i} | `old-{i}.txt` |\n" for i in range(10))
+        path.write_text(original, encoding="utf-8")
+        path.chmod(0o640)
+        row = "| 2026-11 | archive | new | `new.txt` |"
+        before_files = set(rounds.iterdir())
+        with patch.dict(sys.modules, {"fcntl": None}):
+            result = insert_row(rounds, "2026-11", row, write=False)
+            if result != (path, original.count("\n")) or path.read_text(encoding="utf-8") != original or \
+                    set(rounds.iterdir()) != before_files or "old-9.txt" not in all_text(rounds):
+                bad.append("read/dry-run changes inventory or requires the write lock")
+            try:
+                insert_row(rounds, "2026-11", row)
+                bad.append("unsupported write lock accepted a write")
+            except OSError as exc:
+                if exc.errno != errno.ENOSYS or path.read_text(encoding="utf-8") != original:
+                    bad.append("unsupported write lock did not leave inventory intact")
+        path.write_text(original, encoding="utf-8")
+        result = insert_row(rounds, "2026-11", row)
+        if result != (path, original.count("\n")) or path.read_text(encoding="utf-8") != original + row + "\n" or \
+                stat.S_IMODE(path.stat().st_mode) != 0o640:
+            bad.append("normal insertion loses previous rows, position, or permissions")
+        path.write_text(original, encoding="utf-8")
+        with patch.object(os, "replace", side_effect=OSError(errno.EIO, "publication failed")):
+            try:
+                insert_row(rounds, "2026-11", row)
+                bad.append("failed publication returned success")
+            except OSError:
+                if path.read_text(encoding="utf-8") != original or set(rounds.iterdir()) != before_files:
+                    bad.append("failed publication changed inventory or leaked its temporary file")
+        path.write_text(original, encoding="utf-8")
+        # 実 OS の file-size limit で write/flush を失敗させる。元の表を truncate してはならない。
+        child = '''import importlib.util, resource, signal, sys
+from pathlib import Path
+spec = importlib.util.spec_from_file_location("inventory", sys.argv[1])
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+resource.setrlimit(resource.RLIMIT_FSIZE, (64, 64))
+try:
+    module.insert_row(Path(sys.argv[2]), "2026-11", "| 2026-11 | archive | new | `new.txt` |")
+except OSError:
+    sys.exit(3)
+sys.exit(0)
+'''
+        run = subprocess.run([sys.executable, "-c", child, str(Path(__file__).resolve()), str(rounds)],
+                             capture_output=True, text=True, timeout=10,
+                             env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+        if run.returncode != 3 or path.read_text(encoding="utf-8") != original or set(rounds.iterdir()) != before_files:
+            bad.append(f"interrupted write damages existing inventory (child rc {run.returncode})")
+        path.write_text(original, encoding="utf-8")
+        first_read, second_read, release = threading.Event(), threading.Event(), threading.Event()
+        read_text = Path.read_text
+
+        def paused_read(p, *args, **kwargs):
+            text = read_text(p, *args, **kwargs)
+            if p == path:
+                if threading.current_thread().name.endswith("_0"):
+                    first_read.set()
+                    if not release.wait(5):
+                        raise TimeoutError("first writer was not released")
+                else:
+                    second_read.set()
+            return text
+
+        added = ["| 2026-11 | archive | A | `a.txt` |", "| 2026-11 | archive | B | `b.txt` |"]
+        with patch.object(Path, "read_text", paused_read), \
+                concurrent.futures.ThreadPoolExecutor(max_workers=2, thread_name_prefix="inventory-writer") as pool:
+            a = pool.submit(insert_row, rounds, "2026-11", added[0])
+            try:
+                if not first_read.wait(5):
+                    raise TimeoutError("first writer did not read")
+                b = pool.submit(insert_row, rounds, "2026-11", added[1])
+                second_read.wait(1)
+                release.set()
+                a.result(timeout=5)
+                b.result(timeout=5)
+            finally:
+                release.set()
+        result = path.read_text(encoding="utf-8")
+        if not result.startswith(original) or any(result.count(r) != 1 for r in added) or \
+                set(rounds.iterdir()) != before_files:
+            bad.append("parallel successful writes lose or duplicate an inventory row")
+    return bad
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["--self-test"]:
+        errors = self_test()
+        for error in errors:
+            print(f"FAIL: {error}")
+        print(f"self-test: {6 - len(errors)} / 6 inventory checks passed")
+        raise SystemExit(1 if errors else 0)
+    print(__doc__)
