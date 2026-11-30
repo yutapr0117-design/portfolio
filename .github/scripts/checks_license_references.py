@@ -59,6 +59,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 import re
 import sys
 
+from _lib_license_tables import table_cells as _table_cells, delimiter_matches as _table_delimiter_matches
+
 
 class _FaceTagged471(list):
     """471 の誤りへ face のラベル "(x)" を付ける (2026-11-04)。face は append を呼んだ行の直前にある
@@ -155,14 +157,17 @@ def run(ctx):
             if _r494.lstrip().startswith("```"):
                 _fence494 = not _fence494
             _next494 = _l494[_i494 + 1] if _i494 + 1 < len(_l494) else ""
+            _prev494 = _l494[_i494 - 1] if _i494 else ""
+            _after_header494 = (_i494 > 1 and _l494[_i494 - 2].startswith("|")
+                                and _table_delimiter_matches(_l494[_i494 - 2], _prev494))
             if (not _fence494 and _r494.startswith("|") and _r494.rstrip().endswith("|")
-                    and not (_l494[_i494 - 1] if _i494 else "").startswith("|")
-                    and not re.match(r"^\|[\s:|-]+\|\s*$", _next494)):
+                    and not (_prev494.startswith("|") or _after_header494)
+                    and not _table_delimiter_matches(_r494, _next494)):
                 _orphans494.append(f"{_p494.name}:{_i494 + 1}")
     check(
         not _orphans494,
         "Check 494: LICENSES/*.md と README の表の行がすべて表の中にある",
-        f"Check 494: 見出しの無い表の行がある: {_orphans494[:8]}。空行を除くか、見出しの行を足す。GitHub は `|` の見える段落として描く",
+        f"Check 494: 正しい見出し・区切り行を持たない表の行がある: {_orphans494[:8]}。空行や区切り行の列数・形を直す。GitHub は `|` の見える段落として描く",
         blocking=True,
     )
 
@@ -170,10 +175,7 @@ def run(ctx):
     #   GFM は見出しより多いセルを描かずに捨て、少なければ空のセルを足す。本文の `|` (コードの中も) は
     #   `\|` と書かないと列を分ける。Check 494 は行が表の中にあるかしか見ず、セルの数は見ていなかった。
     def _cells496(_row):
-        _r = _row.strip()
-        _r = _r[1:] if _r.startswith("|") else _r
-        _r = _r[:-1] if _r.endswith("|") and not _r.endswith("\\|") else _r
-        return len(re.split(r"(?<!\\)\|", _r))
+        return len(_table_cells(_row))
     _wide496, _rows496, _code496 = [], 0, []
     for _p496 in [*sorted((ROOT / "LICENSES").glob("*.md")), *sorted((ROOT / "docs" / "architecture").glob("*.md")),
                   ROOT / "README.md", ROOT / "CLAUDE.md", ROOT / "AI2AI.md"]:
@@ -181,8 +183,10 @@ def run(ctx):
         _i496 = 0
         while _i496 < len(_l496):
             if (_l496[_i496].startswith("|") and _i496 + 1 < len(_l496)
-                    and re.match(r"^\|?\s*:?-{2,}", _l496[_i496 + 1])):
+                    and re.match(r"^\|?\s*:?-+", _l496[_i496 + 1])):
                 _h496 = _cells496(_l496[_i496])
+                if not _table_delimiter_matches(_l496[_i496], _l496[_i496 + 1]):
+                    _wide496.append(f"{_p496.name}:{_i496 + 2} (区切り行の形か列数が不正)")
                 _j496 = _i496 + 2
                 while _j496 < len(_l496) and _l496[_j496].startswith("|"):
                     _rows496 += 1
@@ -199,7 +203,7 @@ def run(ctx):
     check(
         _rows496 > 1000 and not _wide496,
         f"Check 496: 表の {_rows496} 行が見出しの列の数を超えない",
-        (f"Check 496: 見出しより多いセルを持つ表の行がある: {_wide496[:8] or '表の行が読めない'}。"
+        (f"Check 496: 区切り行の形・列数が不正か、見出しより多いセルを持つ表の行がある: {_wide496[:8] or '表の行が読めない'}。"
          "GFM は超えた分を描かずに捨てる。本文の `|` は `\\|` と書き、列が足りないなら見出しに列を足す"),
         blocking=True,
     )
