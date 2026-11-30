@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.errata.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-30
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/FROZEN.md / LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.submission.md
 ---
 
@@ -9,8 +9,9 @@ canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/FROZEN.md / LICENSES/ACD-1.0.agai
 
 ## What
 
-本文に見つかった**不正確さ**（`E<n>` で採番・件数は本体が権威）と、**そのどれも直していない理由**、そして
-次版で何をするか（各行の状態欄が、1.1 / 1.2 草案で閉じたかを述べる）を 1 箇所に集めた英語の文書。severity 順ではなく条ごとに並べ、
+ACD の各版に見つかった**不正確さ**（`E<n>` で採番・件数は本体が権威）と、**影響する凍結本文を動かさない理由**、そして
+後の版で何をしたかを集めた記録。ファイル名に 1.0 とあるが、E24・E25・E34 のように、1.0 にあった語を
+1.1 が落とした回帰も含む。総件数を特定の版の欠陥数とせず、各行の対象版と状態を読む。severity 順ではなく条ごとに並べ、
 「利用者にできることを変える欠陥は 1 件も無い」ことを明示する。
 
 ## Why
