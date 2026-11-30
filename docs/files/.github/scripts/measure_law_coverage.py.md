@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_law_coverage.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-19
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md §18 (頼っている法の命題) / .github/scripts/add_law_snapshot.py (写しの置き方)
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md §18 (頼っている法�
 
 ## What
 
-1.4 草案の条ごとに、§18 の「頼っている法の命題」の行と、rounds/ の法令・判例の写し（`*-snapshot.txt`）を結ぶ対応表を出す。要約は
+作業中の草案の条ごとに、§18 の「頼っている法の命題」の行と、rounds/ の法令・判例の写し（`*-snapshot.txt`）を結ぶ対応表を出す。要約は
 §18 の行を持つ条・写しが当たる条・§18 に残る「未取得」の句・どの条にも当たっていない法令の写しを数える。`--table` で条ごとの表。
 
 ## Why
@@ -19,13 +19,13 @@ canonical-ref: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md §18 (頼っている法�
 
 ## How
 
-写しが当たる条は、ヘッダの `Applied to: … Sections …`（add_law_snapshot.py の形）か、§18 の行と jurisdictions*.md の段がその写しの名を
-引く所の §x.y から取る。法令・判例の写しは Source の URL の出所（gesetze-im-internet・legislation.gov.uk・e-Gov・Legifrance・Cornell LII・
+写しが当たる条は、ヘッダの `Applied to: … Sections …`（add_law_snapshot.py の形）か、§18・§19 の行と jurisdictions*.md の段がその写しの名を
+引く所の §x.y から取る。集計表は草案の版を明記し、別版の条は CLAUSE-MAP の正引き・逆引きでその版へ写す。§18・§19 は台帳のファイル名の版、Applied to は最初に名指した版で読む。jurisdictions は初版と後日の追記が混在するので、段の中で版を一つに特定できるときだけ使い、無記名や複数の版が混在する段を現在の番号と推測しない。版や対応表が分からない参照は「対応未確認」として出す。法令・判例の写しは Source の URL の出所（gesetze-im-internet・legislation.gov.uk・e-Gov・Legifrance・Cornell LII・
 EUR-Lex・WIPO・判例の公開元）で見分け、OSI の頁などは「当たっていない写し」に数えない。
 
 ## Constraints
 
-「未取得」の句は、取った写しで行を直したかを語で見るだけで、行が名指す法令と写しの中身の一致は見ない。読み（その法源が命題を支えるか）は人が書く。
+「未取得」の句は、取った写しで行を直したかを語で見るだけで、行が名指す法令と写しの中身の一致は見ない。読み（その法源が命題を支えるか）は人が書く。対応表で参照先を移したことも、新版の命題を法源が支持するとの確認ではない。1 行が複数の草案の条へ対応する場合は各条へ数えるので、表の行数や「未取得」の句の合計と元の §18 の行数は同じとは限らない。
 
 ## Change impact
 
@@ -34,3 +34,5 @@ EUR-Lex・WIPO・判例の公開元）で見分け、OSI の頁などは「当�
 ## Audience-specific notes
 
 - **監査人**: 対応表の各写しはヘッダの URL から原文に当てて確かめられる。
+
+「対応する版への引用を確認できない組」の照合では、Applied to の最初の版と条番号を宣言として読み、後ろの括弧の別版の対応番号は混ぜない。提出対象と別の版では CLAUSE-MAP の移り先で照合し、同じ数字であるだけでは当てたと数えない。UNIQUE-READING の引用もファイル名の版から提出対象へ写して照らす（提出対象の古い版の台帳も読む）。対応表が無い別版は、同じ番号へ推測で対応させない。この数は引用先の対応の測定で、法源がその命題を支持するとの判定ではない。
