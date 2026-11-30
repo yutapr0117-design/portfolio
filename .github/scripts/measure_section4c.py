@@ -10,7 +10,7 @@ Check 460 face (n) は §4c の数値を **1.0** について強制するが、�
   1. 定義語: 数・すべて §1 にあること・未使用 0 (定義した条の外での出現回数の最小値)
   2. 節番号が 1〜N で連番
   3. 非 ASCII バイト 0
-  4. 内部の `Section N.M` / `Sections N.M` 参照がすべて実在する条を指す
+  4. 内部の Section(s) の列・範囲を展開し、節と条の参照がすべて実在する対象を指す
   5. authoritative language を定める条がある
   6. 本文 (区切り線より後・草案の状態ブロックを除く) の `shall` / `must` の数
   7. 条数・語数
@@ -48,6 +48,55 @@ def _current_draft_version() -> str:
     raise SystemExit("ERROR: no working draft found (an ACD-*-DRAFT.txt that is not a pointer)")
 
 
+def internal_references(text: str, known_clauses=()) -> list[str]:
+    """列・範囲の参照を順に返す。未知の番号も解決の検査へ渡す。
+
+    >>> internal_references('Sections 2.5(d), 5.1, and 99.9 apply.')
+    ['2.5', '5.1', '99.9']
+    >>> internal_references('Section 2.5, 5, 8.6, or 12.2 applies.')
+    ['2.5', '5', '8.6', '12.2']
+    >>> internal_references('Sections 8.1 to 8.4 apply.')
+    ['8.1', '8.2', '8.3', '8.4']
+    >>> internal_references('Sections 3 through 5 apply.')
+    ['3', '4', '5']
+    >>> internal_references('Sections 1.2 to 2.2 apply.', {'1.2', '1.3', '2.1', '2.2'})
+    ['1.2', '1.3', '2.1', '2.2']
+    >>> internal_references('Sections 1.2 to 3.2 apply.', {'1.2', '1.3', '3.1', '3.2'})
+    ['1.2', '1.3', '2', '3.1', '3.2']
+    >>> internal_references('Section 2.3 applies. A separate value is 9.9.')
+    ['2.3']
+    >>> internal_references('The ratio is 2.3, and 9.9 is unrelated.')
+    []
+    """
+    number = r"\d+(?:\.\d+)?(?![\dA-Za-z]|\.\d)"
+    item = number + r"(?:\([a-z]\))?"
+    group = re.compile(r"\bSections?\s+(" + item + r"(?:\s*(?:,\s*(?:and|or)?|and|or|to|through|[–—-])\s*"
+                       r"(?:Sections?\s+)?" + item + r")*)")
+    limits = {}
+    for clause in known_clauses:
+        chapter, sub = map(int, clause.split('.'))
+        limits[chapter] = max(limits.get(chapter, 0), sub)
+    out = []
+    for match in group.finditer(' '.join(text.split())):
+        tokens = list(re.finditer(item, match.group(1)))
+        for i, token in enumerate(tokens):
+            key = token.group(0).split('(', 1)[0]
+            if i and re.search(r"\b(?:to|through)\b|[–—-]", match.group(1)[tokens[i - 1].end():token.start()]):
+                first = tuple(map(int, tokens[i - 1].group(0).split('(', 1)[0].split('.')))
+                last = tuple(map(int, key.split('.')))
+                if len(first) == len(last) == 1:
+                    out.extend(str(n) for n in range(first[0] + 1, last[0]))
+                elif len(first) == len(last) == 2:
+                    for chapter in range(first[0], last[0] + 1):
+                        if first[0] < chapter < last[0] and chapter not in limits:
+                            out.append(str(chapter))  # 節全体の欠落も未知の参照として照合へ渡す
+                        lo = first[1] + 1 if chapter == first[0] else 1
+                        hi = last[1] - 1 if chapter == last[0] else limits.get(chapter, 0)
+                        out.extend(f'{chapter}.{n}' for n in range(lo, hi + 1))
+            out.append(key)
+    return out
+
+
 def main() -> int:
     ver = sys.argv[1] if len(sys.argv) > 1 else _current_draft_version()
     path = _path(ver)
@@ -72,12 +121,10 @@ def main() -> int:
     unused = [t for t, n in uses.items() if n == 0]
 
     # 4. 内部参照
-    refs, occ = set(), 0
-    for m in re.finditer(r"\bSections?\s+(\d+\.\d+(?:\([a-z]\))?(?:(?:,\s*|\s+(?:and|or|to)\s+)\d+\.\d+(?:\([a-z]\))?)*)", " ".join(body.split())):
-        _ns = re.findall(r"\d+\.\d+", m.group(1))
-        occ += len(_ns)
-        refs.update(_ns)
-    dangling = sorted(r for r in refs if r not in clauses)
+    occurrences = internal_references(body, clauses)
+    refs, occ = set(occurrences), len(occurrences)
+    targets = set(clauses) | {str(n) for n in sections}
+    dangling = sorted(r for r in refs if r not in targets)
 
     # 6. 義務語
     deontic = {w: len(re.findall(r"\b%s\b" % w, body)) for w in ("shall", "must")}
@@ -89,7 +136,7 @@ def main() -> int:
     contiguous = sections == list(range(1, len(sections) + 1))
     print(f"  2. sections: {len(sections)}, numbered 1–{len(sections)} without a gap: {'yes' if contiguous else 'NO ' + str(sections)}")
     print(f"  3. non-ASCII bytes: {sum(1 for b in raw if b > 127)}")
-    print(f"  4. internal references: {occ} ({len(refs)} clauses), unresolved: {len(dangling)}" + (f" {dangling}" if dangling else ""))
+    print(f"  4. internal references: {occ} ({sum('.' in r for r in refs)} clauses, {sum('.' not in r for r in refs)} sections), unresolved: {len(dangling)}" + (f" {dangling}" if dangling else ""))
     # 「authoritative」の語で決める (English + translation で探すと §16 の翻訳の扱いの文を拾う・初版で実測)
     al = [k for k, v in flat.items() if "authoritative" in v.lower()]
     print(f"  5. authoritative language clause: {', '.join('§' + k for k in al) or 'none'}")
