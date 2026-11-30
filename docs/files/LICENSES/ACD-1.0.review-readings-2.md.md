@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-2.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -31,3 +31,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSE
 
 - **審査者**: ここは読みの記録で、提出文ではない。
 - **監査人**: 各節の `rounds/` の file で原文を確かめられる。
+
+## 2026-11-30 — VARA の方式と個別の適用書面
+
+無署名の公開だけの場合と、著作者の署名通知等がある場合を分けた。署名に加えて作品・用途の具体的特定を要すること、covenant の形式を採れば法定要件の外になるかは未確認であることを、法域別解説・反対論・読書記録で揃えた。

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.against.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-28
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/READY-TO-SUBMIT.md / LICENSES/REVIEWERS.md
 ---
 
@@ -50,3 +50,7 @@ review-responses-boilerplate Q26、jurisdictions.md）を指す。
 - **審査者**: ここに無い不利な事実を見つけたら、それは我々の網羅の失敗なので指摘してほしい。
 - **監査人**: 自分に不利な事実を先に、しかも反論を付けずに並べるという方針が、実際の文書
   構造としてどう見えるかの実例。
+
+## 2026-11-30 — VARA の方式と個別の適用書面
+
+無署名の公開だけの場合と、著作者の署名通知等がある場合を分けた。署名に加えて作品・用途の具体的特定を要すること、covenant の形式を採れば法定要件の外になるかは未確認であることを、法域別解説・反対論・読書記録で揃えた。
