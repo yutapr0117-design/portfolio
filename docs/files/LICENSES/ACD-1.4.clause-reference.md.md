@@ -27,6 +27,8 @@ canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.clause-reference.md / LIC
 
 ## Change impact
 
+- §8.5 の支払いの要件は `controls` の定義にだけ掛かる。`owns` は別の肢であり、所有する請求項についての E91 と合わせて読む。説明の訂正は特許許諾の本文も、他者への義務の法的効果も変えない。
+
 - 1.4 の本文は凍結されているので、行を直すのは読みの誤りを見つけたときと、後から見つかった errata を条の行に足すとき（範囲が 1.4 を含む errata は「欠陥（errata EN）」と次版の草案での扱いを足す・Check 464b・2026-11-30 から）。写すときは errata の題・記述・重さ・逆側の 4 つを当てる。
 - 入口（submission.md・REVIEWERS.md・README.md・QUESTION-INDEX.md）は 2026-11-23（PR 3959）からこの file を指す。§9〜§16 の行を名指す参照は `-2.md` を指す。
 - 1.5 を確定してこのリポジトリに適用する日には、464b が読む版も 1.5 の逐条へ移る（`LICENSE` の SPDX-License-Identifier の行から導く —— APPLIED_ID と同じ導き方）。
