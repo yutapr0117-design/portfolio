@@ -23,6 +23,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
+- Check 489 は受領文の全入力の更新日時を 5 条件で照合する。複数月の写しを先頭の月だけの日付に縮める退行を止め、外部取得や正式な保存を行わない。
 
 ## Constraints
 
