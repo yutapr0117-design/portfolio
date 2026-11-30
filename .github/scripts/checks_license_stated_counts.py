@@ -209,6 +209,8 @@ def run(ctx):
 
     from prepare_version_freeze import month404_history_selftest_errors
     bad += [f"(h2) {problem}" for problem in month404_history_selftest_errors()]
+    from _lib_archive_clock_probe import archive_clock_selftest_errors
+    bad += [f"(h2) {problem}" for problem in archive_clock_selftest_errors()]
 
     # (i) AS-OF の「答えていない問い」の行: 件数「**N 件**」を手で書き、問いが届くたびに状態の欄へ
     #   「**Qn** 届いた日・発言者・`rounds/<file>`・§N・未回答｜YYYY-MM-DD にオーナーが回答」を「；」で
