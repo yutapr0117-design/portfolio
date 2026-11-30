@@ -424,3 +424,13 @@ cb が全年の決める側の通に、拘束・承継人・禁反言・受益�
 **逆側**: (1) 理由の文は作用しない語で、Chestek 氏の *"excessively wordy"* と Piana 氏の *"the addition of aspirational language in legal text"* の向きからは、外す方が当たりにくい（`ACD-1.0.objection-map.md` の 2 行）。(2) Behlendorf 氏の文は出力の文に向き、許しの明示そのものには向いていない。1.4 の §6.4 は *"no enforceable claim arises against You"* の効果のある約束で、力説ではない（n8 では 2.5(a) と 4.1 に分かれた）。当たりうるのは 1.4 §9 の表明しない旨の文の方（cb が reviewer-positions に足す）。(3) gcc の出力と違い、モデルの出力に権利が生じるかは法域で割れている（`review-readings-7.md` §1.487）。「言う必要が無い」の前提が、ACD の題材では成り立ちにくい。
 
 **門の後に見ること**: n8 の 3.2（1.4 の §9）と 2.5(a)・4.1（1.4 の §6.4）の文が、効果を持つ文か表明だけの文かを 1 文ずつ分ける。理由の文を戻すなら、本文ではなく逐条リファレンスに置く案と比べる。採否は合議。次の番号は T173。
+
+## §6.4 第2文の置換案（2026-11-29・未採択）
+
+第1文は ACD を通じてデータ保護や肖像等の許諾を与えないと定める。第2文の *is not the Dedicator's to give* は、同じ人が別の立場で同意する権限まで否定するように読める。たとえば、親が撮影した子どもの写真を子ども自身が対象のオンラインサービスにアップロードする場面では、COPPA 規則の適用条件を満たし例外がなければ、運営者は親の検証可能な事前同意を得る。写真の著作権者として ACD を適用した親が、別途その手続で同意を与えることはありうる。[16 CFR 312.5(a)–(c)](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312/section-312.5)
+
+**第2文だけを次の英文に置き換える案。**
+
+> Where another person's permission is required for use of personal data, likeness, voice, or performance in the Work, this Dedication does not supply it.
+
+第1文と第3文を残す。親が適法な手続で特定の利用に同意した場合、その効力はその同意の範囲で決まる。ACD の通知しかない場合、それだけで同意を得たことにはならない。本人以外の権限を持たない配布者についても同じである。§2.5(d) の不行使約束の射程はこの置換では動かない。原文の利点は当事者以外の権利に注意を向ける点にあるため、候補文にも *another person's permission* を残した。
