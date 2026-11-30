@@ -23,6 +23,8 @@ import pathlib
 import re
 import sys
 
+from _lib_descriptor_references import descriptor_references
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LIC = ROOT / "LICENSES"
 
@@ -71,31 +73,17 @@ def clauses(ver: str) -> dict[str, str]:
 
 
 def cited(ver: str) -> list[str]:
-    out = []
-
-    def walk(o):
-        if isinstance(o, dict):
-            for k, v in o.items():
-                if k == "clause":
-                    if not isinstance(v, str) or not re.fullmatch(r"\d+\.\d+", v):
-                        raise ValueError(f"ACD-{ver}.machine.json のclauseが条番号でない: {v!r}")
-                    out.append(v)
-                else:
-                    walk(v)
-        elif isinstance(o, list):
-            for v in o:
-                walk(v)
-
     data = json.loads((LIC / f"ACD-{ver}.machine.json").read_text(encoding="utf-8"))
-    if not isinstance(data, dict) or data.get("version") != ver:
-        raise ValueError(f"ACD-{ver}.machine.json のversionがファイル名と一致しない")
-    walk(data)
-    if not out:
-        raise ValueError(f"ACD-{ver}.machine.json にclause参照が1つも無い")
+    out = descriptor_references(data, ver)
     return sorted(set(out), key=_vt)
 
 
 def main() -> int:
+    if sys.argv[1:] == ["--self-test"]:
+        from _lib_descriptor_validation_probe import descriptor_validation_selftest
+        total, problems = descriptor_validation_selftest()
+        print(f"self-test: {total - len(problems)}/{total} passed" + (f" {problems}" if problems else ""))
+        return 1 if problems else 0
     try:
         if len(sys.argv) > 3 or any(not re.fullmatch(r"\d+\.\d+", v) for v in sys.argv[1:]):
             raise ValueError("版は N.M の形で2つまで指定する")

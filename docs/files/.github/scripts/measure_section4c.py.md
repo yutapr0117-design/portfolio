@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_section4c.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (§4c の表) / LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定手順) / .github/scripts/checks_license_self_reporting.py (Check 460 face (n))
 ---
 
@@ -34,6 +34,12 @@ python3 .github/scripts/measure_section4c.py 1.3    # 版を指定
 - **Check ではない**。1.0 の値は Check 460 (n) / 441b / 441d が強制している。
 - 本文は区切り線（`-` × 80）より後。草案の状態ブロックは本文に数えない（語数は本文と file 全体の両方を出す）。
 - authoritative language は「authoritative」の語で決める（English + translation で探すと §16 の翻訳の文を拾った）。
+- 記述子が存在する場合は、表を出す前に `_lib_descriptor_references` で版・clause の型・非空性を照合する。
+  不正な JSON、別版、非文字列の clause や空の参照集合は exit 2 とし、「参照0件・本文に無い0件」と表示しない。
+  記述子をまだ作っていない場合の表示は保持する。参照の延べ数は重複を除かず、従来どおり数える。
+- この書式検査と、読み取れた参照先の実在は区別する。本文に無い有効形式の番号は従来どおり件数を報告する。
+  終了コード0は法的正しさや提出可能性の判定ではない。`measure_descriptor_carryover.py --self-test` の
+  20対照が、この入口にも架空の不正な記述子と正常・未作成の対照を通す。
 
 ## Change impact
 
