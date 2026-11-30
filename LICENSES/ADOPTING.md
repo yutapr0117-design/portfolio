@@ -43,7 +43,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   ([`ACD-1.1-SELF-AUDIT.md`](ACD-1.1-SELF-AUDIT.md) §3zf, in Japanese). Many laws do not let a promise
   made in advance cover deliberate harm; no lawyer has checked how far this one goes. The 1.5 draft limits it, and is not fixed and not applied.
 - **You cannot answer a patent suit by ending the suer's rights.** Retaliation clauses are absent,
-  and a competitor can take the work and still sue you (`ACD-1.0.against.md` #174).
+  and under §8.2, a recipient’s participation in patent litigation leaves its existing §8.1 and §8.4 permissions in place. For any disputed implementation, check that the claim and act were covered in the first place (`ACD-1.0.against.md` #174).
 - **If you serve copies from your own server, read §5.2 first.** In 1.0 to 1.3 you covenant not to
   *apply* any technological measure that restricts access to the work. Read on its words, that reaches a
   rate limit, a proof-of-work check or a crawler block on your own download server (errata
