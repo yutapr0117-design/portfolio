@@ -574,10 +574,17 @@ meant to be learned from) is then kept only if copies remain obtainable by other
 does not require that they do. Trial T124 sharpens the line without answering it: §5.2 now also says
 that, *"To the fullest extent the law permits"*, the Dedicator *"authorises the circumvention of any technological measure that is applied at any time
 by or on behalf of the Dedicator to a copy of the Work and restricts access to or use of that copy"*, where the circumvention is effected in a use of the Work that this Dedication permits or purports to permit, and waives any power under a law
-concerning such circumvention to forbid it. A measure on the Dedicator's own server is not applied to a copy,
-so neither the authorisation nor the waiver reaches it, and the question above stays where it was for those
-measures; for a measure applied to a copy, the authorisation is the Dedicator's own act and does not depend on
-how a court reads *"any law concerning the circumvention"* (it is itself given only to the fullest extent the law permits).
+concerning such circumvention to forbid it. The measure's location on the Dedicator's server does not by
+itself decide whether it is applied to a copy. Section 5.2's final paragraph excludes terms or measures on
+the use of a service through which the Dedicator runs the Work without providing a copy. A download gate
+restricting access to a copy is a different case: whether it is a measure applied by or on behalf of the
+Dedicator to that copy must be examined against the clause's words and the facts (see the host-gate example
+in [ADOPTING.md](ADOPTING.md), under "Check your site's terms of service before you apply it"). We have not
+established which server-side rate limits, authentication steps or other measures satisfy that description.
+Where the clause's copy, actor and permitted-use requirements are met, its authorisation and waiver are
+given only to the fullest extent the law permits. Whether they answer a computer-misuse claim, and whose
+rights are affected, remains a question for counsel; server location alone does not settle it either way.
+(2026-11-30: corrected the previous categorical exclusion of server measures; no change to §5.2.)
 
 A sixth question was what *"a use of the Work that this Dedication permits"* means where the permission
 fails. In a jurisdiction where §4 does not take effect, is the use still one the Dedication permits, so
