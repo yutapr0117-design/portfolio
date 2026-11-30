@@ -601,6 +601,8 @@ ACD は前者を放棄しているだけで、後者には触れていないし�
 
 **Application (ACD-1.4).** A reseller receives a copy through two intermediaries and wants to rely on a covenant. Must it show a direct transfer from the Dedicator? Section 5.3 names direct and indirect recipients and identifies the covenants covered. Reliance as an intended beneficiary depends on the effect local law gives it. Sections 3 and 4 operate in the recipient's favour independently of Section 5.3. [§5.3](ACD-1.4.txt#L324-L329)
 
+**適用例（ACD-1.4）**　二つの仲介業者を経て複製を受け取った販売店も、§5.3 が列挙する約束について、適用法が認める範囲で受益者として援用できる。適用者から直接受け取ったことは条件に含まれない。§3 と §4 は、この受益者としての扱いとは独立して受領者にも効く。
+
 ### A28. 個人データを含む作品に適用したい／そういう作品を学習に使いたい。何を確かめればよいか
 
 **このライセンスは、その問いに答えられない。答えられないことを条文が明示している。**
