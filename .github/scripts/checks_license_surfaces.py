@@ -139,8 +139,8 @@ def run(ctx):
             check(
                 _r445.returncode == 0 and not _boundaries445,
                 f"Check 445a: SPDX 提出用 XML (ACD-{_ver445}) が本文と同期している",
-                (f"Check 445a: SPDX 提出用 XML が本文と同期していない — `npm run spdx-xml` を実行して "
-                 f"commit せよ。**提出物は手で編集しない** (単一ソースは LICENSES/ACD-{_ver445}.txt)。"
+                (f"Check 445a: SPDX 提出用 XML が本文と同期していない — 比較する版と生成器を確認せよ。"
+                 f"凍結済みの XML を再生成して差分を上書きしない。単一ソースは LICENSES/ACD-{_ver445}.txt。"
                  f"詳細: {_r445.stdout.strip() or _r445.stderr.strip()} / 本文境界の対照: {_boundaries445}"),
                 blocking=True,
             )
