@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/census_decision_statements.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (§1.140 が rules の出力を読んだ記録) / LICENSES/AUDIT-LEDGER.md
 ---
 
@@ -20,6 +20,10 @@ OSI の 2 つのリストのアーカイブ全数から、決める側の発言�
 ## How
 
 `DOSSIER_ARCHIVE_CACHE` に月次の写しを置いて手で走らせる。CI には入れない。
+
+本人の本文は `>` / `|` の引用行、`wrote:` の帰属行と添付を除く。`Original Message` の区切りに加え、連続した `From`・`Sent / Date`・`To`・`Subject` の引用ヘッダ以後も除く。区切り名のない Outlook 返信でも、引いた他人の規則文を外側の送り手の発言にしない。`From:` だけの本文は切らず、通常の行間返信とその後の署名は残す。
+
+`python3 -m doctest .github/scripts/census_decision_statements.py`
 
 - **`first` は全体で最も早い通の日付（2026-11-11）**: 月の file は list ごとに時系列で読む（license-discuss の全期間のあとに license-review）ので、先に読んだ通を first にすると、2 つの list にまたがるスレッドで後の list の早い通（提出・"[PROPOSAL]" の起こし）を取り逃した（候補 778 本のうち 46 本・1 日以上ずれたのは 15 本で、うち 12 本は 2 つの list にまたがる）。Date 欄をタイムゾーンつきの時刻にして最も早いものを取る。`--pin` は一覧（THREAD-CANDIDATES.txt）の既存の行の日付もこの first に合わせ、出力に「一覧の日付が最初の通の日付と違う N 行」を出す。（同日に下の会話単位へ改めたので、この限界は閉じた）
 

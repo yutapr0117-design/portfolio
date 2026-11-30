@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/census_board_self_identification.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-27
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt
 ---
 
@@ -19,15 +19,20 @@ canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2
 
 `DOSSIER_ARCHIVE_CACHE=<dir> python3 .github/scripts/census_board_self_identification.py [<名の正規表現>]`
 
+`python3 -m doctest .github/scripts/census_board_self_identification.py`
+
 ## Constraints
 
 - **在任の下限の根拠だけ。否定の根拠にしない**（名乗らない月も在任でありうる）。署名は自己申告で正式な記録ではない。
 - body の行の多くは理事会への言及で、自己申告ではない。読んで選ぶ。
+- 送り手は最初のヘッダブロックだけから読み、折り返しと MIME 表示名を復号する。pipermail の `(Name)`、RFC の `Name <address>`、名前のない宛名を保ち、本文の引用にある `From:` を本人の名として使わない。
+- 本人の行の切り分けは `census_decision_statements.own_text` と共通にする。字下げを含む `>` / `|` 引用、`wrote:` の帰属行、Outlook の Original Message または引用ヘッダブロック以後を除く。通常の引用行の後の本人の返信・署名は残す。添付境界も除く。
 - CI に入れない・Check にしない（否定の根拠にできないので RED の基準にならない）。
 
 ## Change impact
 
 - 出力は判断の材料。ドシエの役の文を直すのは、その file の担当（readings は採掘、register はドシエ）。
+- 2026-11-30 の修正は送り手と本人の行の対応を保つためのもの。過去の役職判断、集計値、DECIDERS の人名一覧は更新していない。
 
 ## Audience-specific notes
 

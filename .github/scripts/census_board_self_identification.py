@@ -24,10 +24,13 @@ sig の役の名乗りと、body のうち本人が役を述べた文（"in my c
 from __future__ import annotations
 
 import collections
+import email.utils
 import os
 import re
 import sys
 from pathlib import Path
+
+from census_decision_statements import decode_sender, field, own_text
 
 MON = {m: i for i, m in enumerate("January February March April May June July August September October November December".split(), 1)}
 ROLE = re.compile(
@@ -49,11 +52,26 @@ def own_lines(msg: str) -> list[str]:
     2008-03 の "L-D Moderator, OSI Board Observer" を落とした (2026-11-27)。`>` の付かない引用 (Outlook の形) だけ切る。
     """
     body = msg.split("\n\n", 1)[1] if "\n\n" in msg else ""
-    lines = [ln for ln in body.split("-------------- next part")[0].split("\n") if not ln.lstrip().startswith(">")]
-    for i, ln in enumerate(lines):
-        if re.match(r"\s*-----\s*Original Message", ln):
-            return lines[:i]
-    return lines
+    return own_text(body.split("-------------- next part", 1)[0]).split("\n")
+
+
+def sender_name(head: str) -> str:
+    """ヘッダだけから名前を復号する。本文で引用した From は本人の名前ではない。
+
+    >>> sender_name('From: person at example.invalid (=?utf-8?b?SmFuZSBEb2U=?=)')
+    'Jane Doe'
+    >>> sender_name('From: "Jane Doe" <person@example.invalid>')
+    'Jane Doe'
+    >>> sender_name('From: person@example.invalid')
+    'person@example.invalid'
+    """
+    sender = decode_sender(field(head, "From"))
+    # pipermail の `address at domain (Name)` は RFC の address ではない。
+    comment = re.search(r"\((.*)\)\s*$", sender)
+    if comment:
+        return comment.group(1).strip()
+    name, _address = email.utils.parseaddr(sender)
+    return name or sender or "?"
 
 
 def census(cache: Path) -> dict[str, list[tuple[str, str, str, str]]]:
@@ -65,8 +83,7 @@ def census(cache: Path) -> dict[str, list[tuple[str, str, str, str]]]:
             continue
         month = f"{m.group(1)}-{MON[m.group(2)]:02d}"
         for msg in MSG.split(f.read_text(encoding="utf-8", errors="replace")):
-            fm = re.search(r"^From: .*?\((.*?)\)\s*$", msg, re.M)
-            who = fm.group(1).strip() if fm else "?"
+            who = sender_name(msg.split("\n\n", 1)[0])
             lines = own_lines(msg)
             for i, ln in enumerate(lines):
                 if ROLE.search(ln):
