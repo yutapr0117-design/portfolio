@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+著作権の譲受人に利用権を対抗する場面では著作権法63条の2を、著作者死亡後の行為を検討する場面では60条を引く。財産権を承継した人と人格的利益の保護に関わる人を区別して草案 §7.2 の各号を読む。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt#L25-L39)。草案で対照する箇所は [1.5草案 §2.6](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L196-L200) ／ [1.5草案 §7.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L337-L350)。 [発行元の資料](https://laws.e-gov.go.jp/law/345AC0000000048)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
