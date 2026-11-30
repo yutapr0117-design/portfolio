@@ -408,10 +408,22 @@ the alternative cannot achieve the same legal effect. Neither arrangement guaran
 a downstream copy retains its notice: ACD-1.4 §10.2 itself requires no notice retention.
 Whether integration warrants another approved licence remains the reviewer’s question.
 
-**The best-known express patent licence: Apache-2.0.** *(Corrected 2026-09-27: this heading called Apache-2.0 "closest" on this axis. It is not — UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent, below, pair an express patent grant with one condition, and Apache-2.0 carries several. It stays here because it is the comparison most reviewers will make first.)* Apache-2.0 conditions its grant on
-notice retention, change notices and NOTICE propagation; ACD-1.0 imposes no condition
-(4.3, 10.1). Apache-2.0 terminates the patent licence on patent litigation; ACD-1.0
-contains no retaliation provision and says so expressly (8.2). [Apache-2.0 §3](https://www.apache.org/licenses/LICENSE-2.0) limits the grant to licensable claims necessarily infringed by a contributor’s contribution alone or combined with the Work to which it was submitted. For a trained model, identifying a derivative work would not by itself establish patent coverage. ACD §8.4 supplies a separate test for Computational Use and resulting artefacts.
+**The best-known express patent licence: Apache-2.0.** It is a useful comparator,
+although UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent below carry fewer kinds of conditions.
+[Apache-2.0](https://opensource.org/license/apache-2.0) §2 grants copyright permission over
+the Work and Derivative Works. Its **patent** grant is different: §3 licenses the listed acts
+with the Work only under claims licensable by the Contributor and necessarily infringed by
+the Contribution alone or by its combination with the Work to which it was submitted.
+Section 3 terminates patent licences for that Work when the recipient institutes patent
+litigation alleging direct or contributory infringement by the Work or an incorporated
+Contribution; it does not terminate them for every unrelated patent suit. Section 4 separately
+sets redistribution requirements, including a licence copy, change notices, retained notices
+and, where applicable, NOTICE attribution.
+
+ACD-1.4 §§8.1 and 8.4 state their own claim and causal limits, §8.2 has no patent
+retaliation trigger, and §10.2 requires no notice retention. Whether a particular trained model
+is covered by Apache’s terms requires applying its definitions and §3 to that model and claim.
+It cannot be settled by borrowing the wording of Apache’s copyright grant.
 
 **Closest on "reaches beyond copyright": CAL-1.0.** This is the comparison a reviewer who knows
 the approved list will reach for, and it is the one that most narrows the claim above.
