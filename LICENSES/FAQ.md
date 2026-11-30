@@ -471,12 +471,7 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 | ドイツ | BGB §309（`rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt`） が約款による責任排除を強く制限し、故意・重過失は免責できない |
 | 米国 | UCC §2-316 の下でも "AS IS" は広く有効だが、州によっては consequential damages の排除が unconscionable とされうる |
 
-**ただし ACD の場面では、そもそも「消費者契約」に当たらないことが多い。** これは
-献呈（dedication）であって、対価も申込・承諾もない。受領者は何も支払わず、何の約束もして
-いない（§2.3 は受け入れの行為を要らないとし、§10.1 は Work について受領者に条件も義務も課さない）。消費者保護法の多くは
-**事業者と消費者の間の契約**を対象にするので、対価なしの一方的な献呈がその枠に入るかは
-法域ごとに別途の判断になる。**「入らないから安心」とは書かない** —— 判断できないことを
-断定しないのが、この文書群の方針である。
+**消費者契約に当たるかは、ACD の呼び名や無償であることだけでは決まらない。** §2.3 は受け入れの行為を許しの条件にせず、§10.1 は Work について受領者に条件も義務も課さない。しかし、これは適用法上の契約の成立や、別に結んだ提供・サービスの契約の分類まで決める文ではない。日本では、消費者契約法 2 条 3 項の定義は消費者と事業者との間で締結される契約である（[消費者庁の第 2 条解説](https://www.caa.go.jp/policies/policy/consumer_system/consumer_contract_act/annotations/assets/consumer_system_cms203_230915_04.pdf)）。当事者の立場、提供の経緯、契約の有無を適用法に当てる必要があり、「当たらないことが多い」とする実証はない。
 
 **同じ理由が、逆の向きにも働く（2026-11-12 に足した）。** 献呈が契約でないことは、消費者保護法が当たらない理由になりうる一方で、免責そのものが受領者を縛らない理由にもなりうる。受け入れの行為を求めない形（§2.3・1.0 から同じ）について、OSI の委員長は 2002 年に *"From what various legal scholars tell me, a non-contractual license (such as the GPL) cannot cause you to give up your warranty rights. Only a contract can do that."* と書き、同じ年に Rod Dixon 氏（署名に J.D., LL.M.）は同意の表示が無いことを理由に条項を争いやすいと述べ、2015 年に Lawrence Rosen 氏は *"Indeed, some courts will NOT enforce a license that has NOT been seen and approved by the licensee."* と書いた（`review-readings.md` §1.180・§1.190、`against.md` #321）。**免責は受け入れを要らない形で書かれていて、効き方は法域による** —— これがこの問いへの正確な答えである。**逆側**: GPL をはじめ同意を求めない承認済みライセンスも保証を否認しており、ACD だけの問題ではない。受け入れの手順を求めることは OSD 10 が退けている。
 
