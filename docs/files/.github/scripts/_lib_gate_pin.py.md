@@ -36,7 +36,7 @@ python3 .github/scripts/check_repository_consistency.py # Check 504
 
 - **新卒**: 門は GATE.md が在る版だけで働く。
 - **監査人**: 数え直しは差分に必ず出る。印の since だけを昔へ書き換える形は、確定の道具が git の履歴で見る。
-- **エンジニア**: 日付は UTC。履歴は author の日で見る（rebase merge は committer の日を替える）。
+- **エンジニア**: 日付は UTC。門の文が「直しが main に入った日」から数えるので、first-parent の履歴を committer の日で見る。古い author 日を保つ cherry-pick や、古い branch の後日の merge でも、採用後の本文・一覧の変化を見落とさない。ヘッダだけの replay は本文の hash が同じなら日数を数え直さない。git log の順と日付順は一致するとは限らないため、since 以前の commit に当たっても後続を読み続ける。commit の日自体を偽った履歴までは検出できない。
 
 ## Touch points
 

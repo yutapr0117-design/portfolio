@@ -107,20 +107,21 @@ def pin_problems(v: str) -> list[str] | None:
 
 
 def _moved_after(v: str, since: str) -> list[str]:
-    """印の since (UTC の日) より後に書かれた commit で、本文か一覧の中身が動いていればその file。
+    """印の since (UTC の日) より後の採用履歴で、本文か一覧の中身が動いていればその file。
 
-    author の日で見る (rebase merge は committer の日を替える)。**限界**: author の日は書き換えられるので、印と commit の日の両方を
-    昔にした形は見えない。その形でも sha が変わるので、印の差分は必ず残る。
+    門の文は「直しが main に入った日」から数える。first-parent の committer の日なら、古い author 日を保つ
+    cherry-pick と、古い branch の後日の merge も採用の日で読む。**限界**: commit の日自体を偽った履歴は検出できない。
     """
     out = []
     for rel, sha in ((f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha)):
-        log = subprocess.run(["git", "log", "--format=%H %aI", "--", rel], cwd=ROOT, text=True, capture_output=True).stdout.split("\n")
+        log = subprocess.run(["git", "log", "--first-parent", "--format=%H %cI", "--", rel], cwd=ROOT, text=True, capture_output=True).stdout.split("\n")
         now = sha((ROOT / rel).read_text(encoding="utf-8"))
         for ln in filter(None, log):
             h, at = ln.split()
             day = datetime.datetime.fromisoformat(at).astimezone(datetime.timezone.utc).date().isoformat()
             if day <= since:
-                break
+                # git log の走査順は日付順とは限らない。古い日付の commit の後ろにも固定後の変更が在りうる。
+                continue
             parent = subprocess.run(["git", "show", f"{h}^:{rel}"], cwd=ROOT, text=True, capture_output=True)
             if parent.returncode != 0 or sha(parent.stdout) != now:
                 out.append(f"{rel} が {day} ({h[:8]}) に動いた")
