@@ -28,6 +28,8 @@ sha256・当てる ACD の版と条を書く。
 
 ## Constraints
 
+- `--self-test` は識別子境界の doctest と、一時ディレクトリで WebFetch / PDF の両方式を生成する対照を実行する。Check 489 で回し、写しと mirror が同じ取得経路を記録することを確認する。
+
 WebFetch 経路はモデルを通した逐語の片、PDF 経路は手元で取り出したテキスト層を保存する。どちらもバイト単位の原資料の写しではないので、選んだ経路をヘッダの Form と mirror に記し、sha256 は写しの本文の hash で原文の hash ではないと明記する。1,000 行を越える写しは止まる（Check 365）。
 
 ## Change impact
