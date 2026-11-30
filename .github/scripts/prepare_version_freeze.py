@@ -354,6 +354,18 @@ def descriptor(v: str, prev: str, body: str, date: str) -> str:
     if v == "1.5":
         recite_1_5(d)
         d["reservationsAndLimits"]["textRedistribution"]["note"] = TEXT_REDISTRIBUTION_NOTE
+    # Schema 2 already exists in 1.4. Its dated record and explanatory clause
+    # numbers are not facts about the successor and must not be inherited.
+    status = d.get("statusAtFixing")
+    if not isinstance(status, dict) or any(status.get(k) is not False for k in ("osiApproved", "spdxListed", "legalReview")):
+        raise SystemExit("前版の外部状態を次版へ引き継げない。出す版の承認・掲載・法的レビューの状態を確定手順で確認する")
+    status["date"] = date
+    d["$comment"] = (
+        f"NON-OPERATIVE. The operative terms are LICENSES/ACD-{v}.txt; where this file and the text differ, the text governs. "
+        "Every entry with a clause key cites a clause in that version. A blocking CI check verifies the existence of "
+        "cited clauses, not the legal accuracy of each summary. name, version, text, and steward identify this file; "
+        "statusAtFixing records outside facts on the date this file was fixed and is not drawn from any clause. "
+        f"Any adopter of ACD-{v} may copy this file verbatim.")
     return json.dumps(d, ensure_ascii=False, indent=2) + "\n"
 
 
