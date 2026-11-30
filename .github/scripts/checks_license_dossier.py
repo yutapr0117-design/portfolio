@@ -400,8 +400,11 @@ def run(ctx):
             _mf = re.search(r"from 1\.(\d) on", head)
             return bool(_mf and int(_mf.group(1)) <= v)
         if _v464b is None or not _cr464b.exists():
+            # 適用した日に逐条の下書きが改名されていない形を名指す (2026-11-30・7e): 確定の道具は逐条を改名しない (1.4 は 2026-11-23 に手で改名した)
+            _dr464b = ROOT / "LICENSES" / (f"ACD-{_lm464b.group(1)}.{_lm464b.group(2)}-CLAUSE-REFERENCE-DRAFT.md" if _lm464b else "ACD-UNRESOLVED")
             check(False, "", f"Check 464b (ADVISORY): 適用中の版の逐条 {_cr464b.name} が見つからない (LICENSE の SPDX-License-Identifier から導いた)"
-                  " —— 確定・改名したなら導き方を直す (黙って skip しない)", blocking=False)
+                  + (f" —— 下書き {_dr464b.name} が在る。適用の日に {_cr464b.name} へ改名する (1.4 は 2026-11-23 に改名した)" if _dr464b.exists()
+                     else " —— 確定・改名したなら導き方を直す (黙って skip しない)"), blocking=False)
         else:
             _rows464b = re.findall(r"^\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|\s*([^|]*)\|", errata_text(ROOT / "LICENSES"), re.M)
             _in464b = [_e for _e, _h in _rows464b if _covers464b(_h, _v464b)]
