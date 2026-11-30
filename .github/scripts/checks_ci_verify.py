@@ -658,6 +658,7 @@ def run(ctx):
         (["add_round.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["clause_ref_lint.py", "--self-test-declaration"], r"declaration self-test: [1-9]\d* passed"),
         (["moved_clauses.py", "--command-self-test"], r"command-self-test: 26/26 passed"),
+        (["_lib_draft_markers.py", "--self-test"], r"self-test: 18 / 18 operative-boundary checks passed"),
         (["measure_descriptor_carryover.py"], r"が引く条 [1-9]\d* 件"),
         (["_selftest_private_input_encoding.py"], r"private input encoding self-test: 22 / 22 passed"),
         (["check_submission_links_selftest.py"], r"submission link self-test: [1-9]\d* / [1-9]\d* passed"),
