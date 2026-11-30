@@ -562,7 +562,7 @@ and updating it **requires approval from the project manager**"* として**も�
 
 **言えること。** 手順の語は「法律家の分析を出す」から「受けたレビューを述べる」へ動いた。委員長の 2024-12-18 の *"we do not require review by a lawyer, only recommend it. That is not a blocker."* はこの続きにある。
 
-**言えないこと。** 外した理由の文は見つかっていない。議事録 2007-12-12 は *"the new approval process"* と書くだけで、分析の要件に触れていない。要件がどこまで守られていたかも分からない。Prabhakar 氏は 2004-10 に *"there's not strict requirement for prior legal review -- though it is strongly suggested for various reasons."* と述べ、同じ時期に提出者は step 3 を守ろうとしていた。2012-01 にも John Cowan 氏は *"you can reasonably ask for the outside legal review to be waived, given the simplicity of your license."* と述べており、手順が変わったあとも要件のように読まれていた。
+**言えないこと。** 外した理由の文は見つかっていない。議事録 2007-12-12 は *"the new approval process"* と書くだけで、分析の要件に触れていない。要件がどこまで守られていたかも分からない。Prabhakar 氏は 2004-10 に *"there's not strict requirement for prior legal review -- though it is strongly suggested for various reasons."* と述べ、同じ時期に提出者は step 3 を守ろうとしていた。2012-01 にも John Cowan 氏は [*"you can reasonably ask for the outside legal review to be waived, given the simplicity of your license."*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-1of5.txt#L304-L305) と述べており、手順が変わったあとも要件のように読まれていた。
 
 **逆側。** 手順の語が緩んでも、審査の実際は緩んでいない。Bruce Perens 氏 2008-03: *"I would think that legal review is a reasonable prerequisite before you submit a license here these days"*。Josh Berkus 氏 2013-05-30: *"Personally, I don't have a problem with making legal review a de facto requirement of submitting a new license."*。McCoy Smith 氏 2021-02: *"ought to be a requirement of submission to license-review"*。どれも個人の意見で手順の語にはなっていないが、審査をするのはこの人たちである。
 
