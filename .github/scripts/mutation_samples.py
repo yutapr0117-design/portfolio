@@ -453,6 +453,24 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 470b: errata の E67 の引用の前の「1.4 draft as adopted on 2026-11-08」の日付を外す —— 引用はその日の 1.4 草案にだけ在り、"
+            "どの凍結した版にも逐語で無いので RED になるはず。日付つきの草案の名乗りの例外 (議題 43・#4618) が、日付の無い「1.4 draft」まで通すほど"
+            "広くないことを見る (2026-11-30)",
+    "file": ROOT / "LICENSES" / "ACD-1.0.errata-2.md",
+    "find": '**1.4 draft as adopted on 2026-11-08: *"Section 5 does not reach',
+    "replace": '**1.4 draft: *"Section 5 does not reach',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 470c: errata の E23 の行から「1.2 草案で閉じた」の版の名を外す —— 引用 *\"A transferee takes subject to them, Section 6 included.\"* は"
+            " 1.2・1.3 にだけ在り、行が名乗る版は 1.0 / 1.1 だけになるので RED になるはず。errata の表の行が名乗る版の例外 (議題 43・#4618) が、"
+            "行が名乗らない版まで通すほど広くないことを見る (2026-11-30)",
+    "file": ROOT / "LICENSES" / "ACD-1.0.errata.md",
+    "find": "（移転されるのは既に負担の付いた権利である） **1.2 草案で閉じた",
+    "replace": "（移転されるのは既に負担の付いた権利である） **草案で閉じた",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 109: living doc の一覧に無い file の名を置く —— 改名した doc が走査から黙って外れる (2026-11-26)",
     "file": ROOT / ".github" / "scripts" / "checks_canon_config.py",
     "find": '        "Claude2Claude.md",\n',
