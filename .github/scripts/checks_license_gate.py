@@ -139,6 +139,8 @@ def run(ctx):
     from prepare_gate_reading import reading_history_selftest_errors
     _bad504b += reading_history_selftest_errors()
     _bad504b += rehearse_version_freeze.rehearsal_tree_selftest_errors()
+    from _lib_gate_output_probe import output_location_selftest
+    _bad504b += output_location_selftest()[0]
     check(
         not _bad504b and not _guidance504b,
         f"Check 504b: EFFECT-DIFF の high は門の条件に従い ({len(_tab504)} 例)、本文移動の診断は現行の門を回し直させない (12 例)・候補commitの本文照合 (8 対照)",
