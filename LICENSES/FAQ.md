@@ -286,10 +286,13 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 ### A18. 名称や識別子は商標登録されているのか
 
-**されていない。** §11.1 は「商標・サービスマーク・商号・ロゴ・氏名の権利を与えない」と述べるが、これは**存在する商標を留保する**条項であって、**商標を主張する**条項ではない。
+**本 FAQ は、名称について商標権を主張しないという立場を述べる。登録・使用標章の調査が完了したという意味ではない。** [法律家への問い 10](QUESTIONS-FOR-COUNSEL.md) が記録するのは SPDX 識別子との衝突確認までで、登録商標や使用中の標章との衝突を確認したことではない（B6）。§11.1 は商標・サービスマーク・商号・ロゴ・氏名の権利を与えない条項であり、第三者の商標権が存在しないことを示すものではない。§13.2 も非侵害を保証しない。
 
-> **English:** No trademark is claimed or registered. What keeps "ACD-1.4" pointing at one
-> fixed text is **not** trademark law but Section 16.4: the text may be copied verbatim by
+> **English:** This FAQ states that no trademark right is claimed in the name. That is
+> distinct from a completed search for registered or used marks: the dossier records that
+> search as unresolved (counsel question 10, B6). Section 11.1 grants no trademark rights;
+> it does not establish that the name is clear of third-party rights. Section 16.4 ties
+> "ACD-1.4" to one fixed text as a rule for copying the licence document: the text may be copied verbatim by
 > anyone, and a modified text may not be distributed under any name containing "Autonomous
 > Commons Dedication" or any identifier containing "ACD-" followed by a digit, except by the
 > Steward (Section 16.5) for a new version under a version number and identifier that no earlier
@@ -297,7 +300,7 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 > text may circulate freely — under a different name. Section 16.6 says these rules govern the
 > text as a document and bind no one in respect of the Work.
 
-**なぜ商標ではなく条文で守るのか**: 商標は登録・維持・行使のコストを steward に課し、**§13.3 が Dedicator に Work の保守義務を負わせないのと同じ考え方に合わない**。§16.4 なら、守る主体が消えても条文としての意味は残る。
+**§16.4 が扱うもの。** 改変本文をどの名・識別子で頒布できるかという、ライセンス文書の複製許諾の規則である。第三者の商標との衝突がないという結論を与える規則ではない。§13.3 の Work の保守義務と、Steward が名称についてどの権利を持ち、どう管理するかも別の問題である。識別子を本申請前に変更すべき衝突があるかは、問い 10 の調査・法的レビューに残る。
 
 *前の版*: 1.0 の §16.4 は、その版の名と識別子 ACD-1.0 だけを守り、Steward の定義が無かった（1.0 の §16.5 は訳の条）。1.1〜1.3 の §16.4 は既に「ACD-N」「ACD-N.N」の形の識別子の族を守り、§16.5 で Steward を定義していた（2026-11-30 訂正: 旧文は 1.0〜1.3 をまとめて 1.0 の形で書いていた）。1.4 は、名を含む名と、大文字小文字を問わない識別子へ広げた（errata E76・E77）。
 
