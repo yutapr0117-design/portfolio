@@ -645,9 +645,7 @@ and it is why the text is byte-identical for every adopter.
 None of these depend on anything about my project. Each is a gap that exists for the adopter
 regardless of who drafted the instrument.
 
-**A falsifiable test.** Copy `LICENSES/ACD-1.0.txt` into any unrelated repository, add a
-`LICENSE` file containing `SPDX-License-Identifier: ACD-1.0` and a pointer to the text, and the
-adoption is complete. If any step required editing the licence body, the claim in this section
+**A falsifiable test.** In an unrelated repository, use a file whose rights the adopter holds. Apply the notice in ACD-1.4 §16.1 to that file, using `SPDX-License-Identifier: LicenseRef-ACD-1.4` while unlisted and pointing to the frozen [ACD-1.4 text](ACD-1.4.txt). Check whether this requires changing the licence body. This tests the application procedure; it does not establish actual third-party use. If any step required editing the licence body, the claim in this section
 would be false. It does not.
 
 **What this section does not claim.** It does not claim adoption. Actual use is one repository,
