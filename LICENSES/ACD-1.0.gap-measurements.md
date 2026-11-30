@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.gap-measurements.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 後任 AI
-last-updated: 2026-11-12
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.comparison.md (切り出し元・条項比較) / LICENSES/ACD-1.0.gap-census.md (同じ 141 本への 3 gap の全数表)
 ---
 
@@ -331,9 +331,9 @@ census（`ACD-1.0.gap-census.md`）は各ライセンスの特許の扱いを「
 | EUPL-1.1 / EUPL-1.2 | *"to any patents held by the Licensor, to the extent necessary to make use of the rights granted on the Work under this Licence"* —— Work に与えた権利の行使に必要な範囲 | *"The grant of the rights mentioned above is subject to some restrictions and obligations imposed on the Licensee"*（Attribution right・Copyleft clause）| *"The Licence and the rights granted hereunder will terminate automatically upon any breach by the Licensee of the terms of the Licence."* |
 | CERN-OHL-P-2.0 | §6.1 *"patent license to Make, have Made, use, offer to sell, sell, import, and otherwise transfer the Covered Source and Products, where such licence applies only to those patent claims licensable by such Licensor that are necessarily infringed by exercising rights under the Covered Source as Conveyed by that Licensor"* —— Products（*"any device, component, work or physical object … arising from the use, application or processing of Covered Source"*）は**モデルを含みうる**が、請求項は「Covered Source の権利の行使で**必然的に**侵害されるもの」に限る | §4 *"You may Make Products, and/or Convey them, provided that You ensure that the recipient of the Product has access to any Notices applicable to the Product."* | §6.1 *"irrevocable (except as stated in this section 6, or where terminated by the Licensor for cause)"* / §6.2 特許訴訟または無効の確認を求めたとき *"any rights granted to You under this Licence shall terminate"* |
 | CERN-OHL-S-2.0 / CERN-OHL-W-2.0 | P と同じ §6.1 の文（*"necessarily infringed by exercising rights under the Covered Source as Conveyed"*）| 互恵（S は強・W は弱）の頒布条件 | §6.1 *"irrevocable (except as stated in subsections 7.2 and 8.4)"* / §7.2 は P の §6.2 と同文 |
-| UPL-1.0 | *"(ii) the Larger Works (as defined below) … (b) any piece of software and/or hardware listed in the lrgrwrks.txt file if one is included with the Software"* —— 作品を超えるのは**事前に列挙した** Larger Works だけで、学習でこれから生じるモデルは列挙できない | *"This license is subject to the following condition: The above copyright notice and either this complete permission notice or at a minimum a reference to the UPL must be included in all copies or substantial portions of the Software."* | （終了の定めは無い。条件は在る）|
+| UPL-1.0 | *"(ii) the Larger Works (as defined below) … (b) any piece of software and/or hardware listed in the lrgrwrks.txt file if one is included with the Software"* —— Larger Work の列挙と licensor による Software の寄与が必要。将来モデルを一律に排除する文はなく、該当するかは具体的な記載・寄与次第（R6 と整合させた訂正・[原文](https://opensource.org/license/upl-1.0)） | *"This license is subject to the following condition: The above copyright notice and either this complete permission notice or at a minimum a reference to the UPL must be included in all copies or substantial portions of the Software."* | （終了の定めは無い。条件は在る）|
 
-**したがって**: 範囲の面でモデルに届きうるのは CERN-OHL-P / S / W の 3 本で、3 本とも条件と終了を持つ（**差の根拠はこの 2 つであって、請求項の範囲ではない** —— 「必然的に」の限定は §8.4 の因果の限定と比べて優劣を言えない）。
+**したがって**: CERN-OHL-P / S / W の Product はモデルを含み得る。UPL の Larger Work にモデルが該当する場合も一律には除けない。各条文の対象・請求項・行為を個別に読む必要があり、モデルへの到達可能性を CERN の 3 本だけに限る旧結論は撤回する。**条件の差は原文で確認できるが、請求項の範囲の優劣までは立証していない。**
 条件の無い 3 本（P0）は特許の明示の許諾を持たない。**141 本のどの 1 本も、範囲・無条件・終了なしを同時には満たさない。**
 
 ### 法的効果の対照 —— 1 つの場面で
@@ -349,7 +349,7 @@ D は 3 つの請求項を持つ。C1 は R が選んだ学習の手法の請求
 | CERN-OHL-P-2.0 | C3 が *"necessarily infringed by exercising rights under the Covered Source"* に当たるかは読みに依存する。**当たるとしても** (2) は §4 の条件、(3) は §6.2 の終了に当たる |
 | BlueOak-1.0.0 | M の販売は *"everything with this software"* の外と読むのが素直。仮に内と読んでも、(2) は Notices の不履行で、通知から 30 日で *"your license ends immediately"* |
 | EUPL-1.2 | C は *"necessary to make use of the rights granted on the Work"* ではない。(2) は Attribution right の違反で *"terminate automatically"* |
-| UPL-1.0 | M は lrgrwrks.txt に列挙されていない。(2) は条件の違反 |
+| UPL-1.0 | M が `lrgrwrks.txt` の指定に含まれない場合は Larger Works の許諾に頼れない。指定に含まれる場合は許諾の要件を別途読む。(2) はいずれも条件の違反 |
 | Apache-2.0 | C は寄与が必然的に侵害する請求項ではない。(3) は Work の侵害を主張する訴訟なら終了（*"alleging that the Work … constitutes direct or contributory patent infringement"*）|
 
 ### 再現（審査者が自分で確かめる手順）
@@ -495,17 +495,19 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 | A 学習の実行 | P1 | **及ばない** | **及ぶ**（そのソフトウェアで行う学習なら）| 及ばない（*"necessarily"*）| 及ばない |
 | B モデルの製造 | P4 | 及ぶ（示すのは R）| 読みが分かれる | 読みが分かれる | 及ばない |
 | B モデルの製造 | P3 | 及ばない | 読みが分かれる | 及ばない | 及ばない |
-| C モデルの販売 | P4 | **及ぶ** | 素直には及ばない | モデルが Product なら読みが立つ | 採用者が `lrgrwrks.txt` に書いたモデルなら及ぶ。これから生じるモデル一般は及ばない|
+| C モデルの販売 | P4 | **及ぶ** | 素直には及ばない | モデルが Product なら読みが立つ | 指定の無い場合は及ばない。指定された Larger Work に当たるなら届く読みが立つ。将来生じることだけでは除外できない|
 | C モデルの販売 | P3 | 及ばない | 及ばない | 及ばない | 及ばない |
 | D 出力の利用 | P2 | **及ぶ** | 素直には及ばない | 出力が Product なら読みが立つ | 及ばない |
 | 対象外 | 著作物を使わないモデル | 及ばない | 及ばない | 及ばない | 及ばない |
+
+**UPL 列の前提**: モデル・出力を Larger Works に指定していない場合を読む。C 行は指定した場合も併記した。将来版や作品群を含む指定があるなら、B・C・D の到達範囲と請求項も読み直す必要があり、この表の「及ばない」をそのまま当てない（§1.136 R6）。
 
 **条件と終了（原文）**: BlueOak は *"You must ensure that everyone who gets a copy of any part of this software from you"* が通知の条件で、終了はその不履行だけである（*"your license ends immediately"*・30 日の猶予）。特許訴訟による終了は無い。CERN-OHL-P は §4 の通知、§6.1 の *"or where terminated by the Licensor for cause"*、§6.2 の特許訴訟による終了を持つ。UPL は通知の条件を持ち、終了の文は無い。ACD は §8.2 と §10.1 によりどれも持たない。
 
 **分かったこと**:
 
 1. **類型 A では ACD に差が無く、請求項の範囲は BlueOak の方が広い場面がある。** BlueOak の許諾は *"any patent claims they can license or become able to license"* で因果の限定が無い。R が複製を配らず学習するだけなら通知の条件も発火しない。1.4 草案の ACD は P1 に及ばない。**§1.133 の組み合わせは「作品を超える対象」で立つので結論は変わらないが、学習の実行そのものを差として言ってはならない。**
-2. **効果の差が立つのは類型 C と D である。** モデルの販売と出力の利用について、許諾が届く読みを持つのは ACD と CERN-OHL-P で、CERN-OHL-P は §4 の条件と §6.2 の終了を持つ。
+2. **類型 C と D は、到達範囲だけでなく条件を比較する。** モデルの販売と出力の利用には ACD と CERN-OHL-P の許諾が届く読みがあり、UPL も Larger Works の指定と許諾の要件次第で届きうる。CERN-OHL-P は §4 の条件と §6.2 の終了、UPL は通知の条件を持つ。
 3. **買い手の位置**: ACD の買い手は §1.6 の You として §8.4 の *using* の許諾を直接受ける。R からの再許諾を要しない。CERN-OHL-P も §2.2 で Licensor から直接許諾されるが、同じ条件が付く。
 4. **別個の誓約は 4 類型すべてで同じ効果を出せる**（0BSD + 無条件の特許の不行使の誓約・§1.133 の ⑥・`against.md` #276 (e)）。差は審査済みの 1 本の本文かどうかで、効果の差ではない。
 
@@ -547,7 +549,7 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 
 **R5 類型によっては差が消える（5a の原文の読み）。** 学習の実行だけなら、BlueOak-1.0.0 の *"do everything with this software"* に因果の限定は無く、再頒布しない受領者に条件は発動しない。**この類型では BlueOak は 1.4 の §8.4 より広い可能性がある。** 差が立つのはモデルを売る場面である。CERN-OHL-P の Product は機器を含むので、モデルを組み込んだ機器については ACD より広い。
 
-**R6 UPL の採用者は lrgrwrks.txt にモデルを書ける（5a）。** 承認済みの本文のままモデルへ届かせる構成が考えられる。*"listed"* と *"to which the Software is contributed"* が、学習で後から生じるモデルに当たるかは読みである。当たるとしても UPL の条件は残る。
+**R6 UPL の採用者は lrgrwrks.txt にモデルを書ける（5a・2026-11-30 訂正）。** 承認済みの本文のままモデルへ届かせる構成が考えられる。[Oracle の公式 FAQ](https://oss.oracle.com/licenses/upl/)（Larger Works の指定方法）は、版を限定しない製品の将来版や、会社の全製品・プロジェクトを含む指定例を示す。したがって「後で生じるので列挙できない」とは言えない。ただし、具体的なモデルが指定に含まれ、*"to which the Software is contributed"* の要件に当たるかは別の読みで、FAQ が学習された全モデルを許諾したわけではない。当たるとしても UPL の通知の条件は残る。
 
 **別個の誓約の記録（R2 への補足・5a）**: 承認の審査に掛かった別個の誓約の実例はアーカイブに見つからなかった。Duan 氏（2025-05-15）は別個の promise について *"may not be effective/enforceable (especially if the Licensor transfers or sells the patent to someone else)"* と述べたが、§8.6 にも同じ問いが返る。
 
