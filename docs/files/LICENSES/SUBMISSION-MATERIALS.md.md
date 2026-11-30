@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-10-26
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---
 
@@ -17,7 +17,7 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 
 ## How
 
-版番号は `<版>` のまま置き、変わる数は書かずに提出の日に測るコマンドを書いた（写した数は古くなるため）。条番号は 1.3 本文で確かめた（1.4 草案も同じ番号）。
+提出対象は `ACD-1.0.submission.md` の SUBMISSION-TARGET を参照し、条番号と値をその版に当てる（現在は確定した 1.4）。変わる数を測り直すコマンドは §0 にある。§B.0 の語数は材料の量で、送るメールの目安にはしない。
 
 ## Constraints
 
