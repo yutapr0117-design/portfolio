@@ -756,6 +756,31 @@ def main() -> int:
             return 2
     draft_path = working_draft()
     v = re.match(r"ACD-(\d+\.\d+)-DRAFT\.txt$", draft_path.name).group(1)
+    versions = frozen_versions()
+    major, minor = v.split(".")
+    nxt = f"{major}.{int(minor) + 1}"
+    names = (f"ACD-{v}.txt", f"ACD-{v}.machine.json", f"ACD-{v}.spdx.xml",
+             f"ACD-{nxt}-DRAFT.txt", f"CHANGES-ACD-{nxt}.txt", f"ACD-{nxt}-CHANGELIST.md")
+    outputs = [L / n for n in names] + [MIRROR / f"{n}.md" for n in names]
+    freeze_record = (L / "FROZEN.md").read_text(encoding="utf-8")
+    tables = list(re.finditer(r"^<!-- FREEZE-DATA:[^\n]*-->\n```\n(.*?)^```$", freeze_record, re.M | re.S))
+    if len(tables) != 1 or freeze_record.count("<!-- FREEZE-DATA:") != 1:
+        print("STOP: FREEZE-DATA の完了した表が一意でない")
+        return 1
+    rows = tables[0].group(1).splitlines()
+    if not rows or any(not re.fullmatch(r"[0-9a-f]{64}  LICENSES/\S+", row) for row in rows):
+        print("STOP: FREEZE-DATA の固定行が読めない")
+        return 1
+    pins = {row.split()[1] for row in rows}
+    if len(pins) != len(rows) or any(not (ROOT / row.split()[1]).is_file()
+                                   or hashlib.sha256((ROOT / row.split()[1]).read_bytes()).hexdigest() != row.split()[0] for row in rows):
+        print("STOP: FREEZE-DATA の固定行が重複しているか、既存の凍結物と一致しない")
+        return 1
+    conflicts = [str(p.relative_to(ROOT)) for p in outputs
+                 if p.exists() or p.is_symlink() or str(p.relative_to(ROOT)) in pins]
+    if not versions or tuple(map(int, v.split("."))) <= tuple(map(int, versions[-1].split("."))) or conflicts:
+        print(f"STOP: 新版の出力先が未使用でないか、草案が最新の凍結版より新しくない: {conflicts} (凍結版 {versions} / 草案 {v})")
+        return 1
     # 凍結は提出するかに依らず取り消せないので、--not-for-submission でも見る (2026-11-24・議題 18)
     from moved_clauses import effect_diff_gate
     undone = effect_diff_gate(v, frozen_versions()[-1], draft_path.read_text(encoding="utf-8"))
@@ -767,9 +792,6 @@ def main() -> int:
         print("凍結の門「効果の差の読み」が満たされていない:\n" + "\n".join(f"  - {x}" for x in undone))
         if not args.rehearsal:
             return 2
-    major, minor = v.split(".")
-    nxt = f"{major}.{int(minor) + 1}"
-    versions = frozen_versions()
     prev = versions[-1]
     # 付録へ写す冒頭は、草案の外の変更の一覧 (CHANGES-ACD-N.M.txt) をもとの位置へ戻した文 (2026-11-20・30 の指摘: 草案のファイル
     #   だけを読むと付録から一覧が落ち、frozen_header の "its appendix keeps … the change list" が偽になる)
@@ -781,11 +803,25 @@ def main() -> int:
     if "Changes in this draft" not in header:
         print("STOP: 草案の冒頭にも CHANGES-ACD-N.M.txt にも変更の一覧が無い (付録に写すものが無い)")
         return 1
+    if "Still open in this draft" not in header:
+        print("STOP: 草案に Still open in this draft が無い (次版へ引き継ぐ未解決事項が読めない)")
+        return 1
     (pw, pc), (w, c) = size(prev_text), size(draft)
-
-    (L / f"ACD-{v}.txt").write_text(frozen_header(v, prev, nxt, args.date, pw, pc, w, c) + RULE + body, encoding="utf-8")
+    # 読めない入力や記述子の変換失敗で、本文だけが凍結済み・草案だけが pointer という半端な状態を残さない。
     changelist = L / f"ACD-{v}-CHANGELIST.md"
     head = changelist.read_text(encoding="utf-8").rstrip("\n")
+    new_descriptor = descriptor(v, prev, body, args.date)
+    old = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M).group(1)
+    old_date = re.search(r"frozen on (\d{4}-\d{2}-\d{2})", " ".join((L / f"{old}-DRAFT.txt").read_text(encoding="utf-8").split())).group(1)
+    mirrors = ((f"ACD-{v}.txt", f"ACD-{prev}.txt"), (f"ACD-{v}.machine.json", f"ACD-{prev}.machine.json"),
+               (f"ACD-{v}.spdx.xml", "ACD-1.0.spdx.xml"), (f"ACD-{nxt}-DRAFT.txt", f"ACD-{v}-DRAFT.txt"),
+               (f"ACD-{nxt}-CHANGELIST.md", f"ACD-{v}-CHANGELIST.md"))
+    mirror_texts = {new: (MIRROR / f"{src}.md").read_text(encoding="utf-8").replace(src, new) for new, src in mirrors}
+    for rel in (*APPLY_FILES, "LICENSES/README.md", "LICENSES/REVIEWERS.md", "LICENSES/ACD-1.0.errata.md",
+                "LICENSES/AS-OF.md", "LICENSES/QUESTIONS-FOR-COUNSEL.md"):
+        (ROOT / rel).read_text(encoding="utf-8")
+
+    (L / f"ACD-{v}.txt").write_text(frozen_header(v, prev, nxt, args.date, pw, pc, w, c) + RULE + body, encoding="utf-8")
     changelist.write_text(appendix(head, header), encoding="utf-8")
     draft_path.write_text(pointer(v, nxt, prev, args.date), encoding="utf-8")
     # 草案の「Still open」は errata の状態と照合される (Check 468) ので、文を引き継ぎ、版の列だけ足す。
@@ -835,10 +871,7 @@ def main() -> int:
     if rv.exists() and f"ACD-{nxt}-CHANGELIST.md" not in rv.read_text(encoding="utf-8"):
         rv.write_text(rv.read_text(encoding="utf-8").replace(f"{link} |", f"{link} / [`ACD-{nxt}-CHANGELIST.md`](ACD-{nxt}-CHANGELIST.md) |", 1),
                       encoding="utf-8")
-    (L / f"ACD-{v}.machine.json").write_text(descriptor(v, prev, body, args.date), encoding="utf-8")
-
-    old = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M).group(1)
-    old_date = re.search(r"frozen on (\d{4}-\d{2}-\d{2})", " ".join((L / f"{old}-DRAFT.txt").read_text(encoding="utf-8").split())).group(1)
+    (L / f"ACD-{v}.machine.json").write_text(new_descriptor, encoding="utf-8")
     for f in APPLY_FILES:
         p = ROOT / f
         p.write_text(bump_applied(p.read_text(encoding="utf-8"), old, f"ACD-{v}", old_date, args.date, f), encoding="utf-8")
@@ -854,17 +887,12 @@ def main() -> int:
     subprocess.run([sys.executable, ".github/scripts/generate_spdx_license_xml.py", "--version", v], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 
     frozen = L / "FROZEN.md"
-    lines = frozen.read_text(encoding="utf-8").split("\n")
-    idx = max(k for k, line in enumerate(lines) if re.match(r"^[0-9a-f]{64}  LICENSES/", line))
     pins = [f"{hashlib.sha256((L / n).read_bytes()).hexdigest()}  LICENSES/{n}"
             for n in (f"ACD-{v}.txt", f"ACD-{v}.machine.json", f"ACD-{v}.spdx.xml") if (L / n).exists()]
-    lines[idx + 1:idx + 1] = pins
-    frozen.write_text("\n".join(lines), encoding="utf-8")
+    at = tables[0].end(1)
+    frozen.write_text(freeze_record[:at] + "\n".join(pins) + "\n" + freeze_record[at:], encoding="utf-8")
 
-    for new, src in ((f"ACD-{v}.txt", f"ACD-{prev}.txt"), (f"ACD-{v}.machine.json", f"ACD-{prev}.machine.json"),
-                     (f"ACD-{v}.spdx.xml", "ACD-1.0.spdx.xml"),
-                     (f"ACD-{nxt}-DRAFT.txt", f"ACD-{v}-DRAFT.txt"), (f"ACD-{nxt}-CHANGELIST.md", f"ACD-{v}-CHANGELIST.md")):
-        text = (MIRROR / f"{src}.md").read_text(encoding="utf-8").replace(src, new)
+    for new, text in mirror_texts.items():
         (MIRROR / f"{new}.md").write_text(text.replace(f"ACD-{v}-DRAFT.txt", f"ACD-{nxt}-DRAFT.txt"), encoding="utf-8")
     index = L / "README.md"
     rows = index.read_text(encoding="utf-8").replace(f"[`ACD-{v}-DRAFT.txt`](ACD-{v}-DRAFT.txt) |", f"[`ACD-{nxt}-DRAFT.txt`](ACD-{nxt}-DRAFT.txt) |", 1)
