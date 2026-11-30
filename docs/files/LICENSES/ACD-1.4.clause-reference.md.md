@@ -27,6 +27,8 @@ canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.clause-reference.md / LIC
 
 ## Change impact
 
+- §6.2 は、有効な許諾に依る利用と DSM 指令 4 条の例外に依る利用を分けて説明する。留保をしない立場を明示することを、既存の許諾では一律に足りない証拠にしない。
+
 - 1.4 の本文は凍結されているので、行を直すのは読みの誤りを見つけたときと、後から見つかった errata を条の行に足すとき（範囲が 1.4 を含む errata は「欠陥（errata EN）」と次版の草案での扱いを足す・Check 464b・2026-11-30 から）。写すときは errata の題・記述・重さ・逆側の 4 つを当てる。
 - 入口（submission.md・REVIEWERS.md・README.md・QUESTION-INDEX.md）は 2026-11-23（PR 3959）からこの file を指す。§9〜§16 の行を名指す参照は `-2.md` を指す。
 - 1.5 を確定してこのリポジトリに適用する日には、464b が読む版も 1.5 の逐条へ移る（`LICENSE` の SPDX-License-Identifier の行から導く —— APPLIED_ID と同じ導き方）。
