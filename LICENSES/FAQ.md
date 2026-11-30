@@ -557,10 +557,11 @@ ACD は前者を放棄しているだけで、後者には触れていないし�
 
 **VARA の権利にも、施行前の著作物への例外がある。**17 U.S.C. §106A(d)(2) は、VARA の施行日（Visual Artists Rights Act of 1990 §610(a) の定める日）より前に作られ、その日までに著作者から所有権が移転されていない視覚芸術の著作物については、VARA の権利は §106 の権利と同範囲で、§106 の権利と同時に消滅するとする。すなわち施行前の著作物では、VARA の権利は著作者の生存期間ではなく §106 の権利の存続期間に連動する。§106A の逐語は https://www.law.cornell.edu/uscode/text/17/106A（別の AI（Muse）が 2026-11-29 に確かめたと書く・rounds/ に写しは無い）。
 
-**受け取る側にとっての実務的な帰結。** 権利者が変わったからといって、既に受け取った permission
-を確かめ直す必要はない。確かめる意味があるのは「そもそも適用時点で Dedicator がその権利を
-持っていたか」で、それは §2.7（保有する権利にのみ及ぶ）と §13.2（無保証）の話であり、
-承継とは別の論点である。
+**受け取る側にとっての実務的な帰結。** 権利者の変更だけを理由に、ACD が新たな受け入れや
+許可の取り直しを要求することはない（§2.3・§2.8）。ただし、これは特定の承継人に必ず対抗
+できるという意味ではない。「Dedicator がその権利を持っていたか」（§2.7・§13.2）に加え、
+承継人への効力・優先関係は適用法による。`ADOPTING.md` の署名・記録・後の譲受人の説明も
+参照し、権利関係が争われた場合はその法域で確認する。これらは ACD が加える利用条件ではない。
 
 **Application (ACD-1.4).** A reseller receives a copy through two intermediaries and wants to rely on a covenant. Must it show a direct transfer from the Dedicator? Section 5.3 names direct and indirect recipients and identifies the covenants covered. Reliance as an intended beneficiary depends on the effect local law gives it. Sections 3 and 4 operate in the recipient's favour independently of Section 5.3. [§5.3](ACD-1.4.txt#L324-L329)
 
