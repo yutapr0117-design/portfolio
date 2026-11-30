@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.against.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-28
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/READY-TO-SUBMIT.md / LICENSES/REVIEWERS.md
 ---
 
@@ -25,6 +25,8 @@ canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/
 体裁を変えた弁護になる。
 
 ## How
+
+#200 の翻訳証明は、非英語のライセンスが作品を規律する場合の審査手続と、ACD の便宜訳の頒布を区別して読む。過去の専門業者の宣誓供述書の要求を、便宜訳すべてへの要件に一般化しない。
 
 「答えられるか」ではなく「**審査者が持ち出しうるか**」を採用基準にする。分類は
 `Unanswerable by us` / `Unresolved` / `Accepted cost` / `Answered` の 4 つで、
