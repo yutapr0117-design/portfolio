@@ -45,7 +45,7 @@ from collections import defaultdict
 from pathlib import Path
 
 SEP = "-" * 80
-CLAUSE_RX = re.compile(r"^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\.\s|\Z)", re.M | re.S)
+CLAUSE_RX = re.compile(r"^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\.\s|^END OF TERMS\s*$|\Z)", re.M | re.S)
 
 # 効果を運ぶ語。**網羅ではない** —— 反例探しの起点を作るための語彙で、ここに無い語の消失は拾わない。
 OPERATIVE = {
@@ -73,6 +73,11 @@ def body(text: str) -> str:
 
 
 def clauses(text: str) -> dict[str, str]:
+    """本文以外の終端表示は最終条の語に含めない。
+
+    >>> clauses("  1.1 Text." + chr(10) + "END OF TERMS")
+    {'1.1': 'Text.'}
+    """
     return {k: " ".join(v.split()) for k, v in CLAUSE_RX.findall(body(text))}
 
 
