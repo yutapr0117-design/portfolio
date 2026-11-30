@@ -185,8 +185,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > be distributed under any terms the distributor chooses.
 >
 > **4. Integrity of the author's source code.** No requirement to mark changes
-> is imposed (Section 10.2). This criterion permits, but does not require, such
-> a term.
+> is imposed (Section 10.2). Section 4.2 permits distribution of the modified source tree and its compiled form. ACD imposes no patch-only distribution scheme. The naming rule for a modified licence document is confined to that document (§§10.5, 16.6).
 >
 > **5. No discrimination against persons or groups.** "You" is defined in
 > Section 1.4 (Section 1.6 in ACD-1.4) as any person or entity exercising permissions; no class is
