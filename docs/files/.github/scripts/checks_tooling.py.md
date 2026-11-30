@@ -59,3 +59,5 @@ owner 合意 C-first の check.py 段階分割（**Phase 7**）。74-80 は「re
 ## Check 507: 衝突を解く際の意味の保持
 
 `safe_merge.resolve_numbers_only` を diff3 fixture で実行する。条番号・法令年・予算上限・根拠 path の説明・削除と訂正・TSV の競合は止まり、片側だけの変更と独立した追加は保持されることを照らす。数値の自動選択を許す対照は、対象 path が `docs/architecture/file-size-budget.md` で実測行数セルだけが異なる場合に限る。base の空文字と base の節の欠落も別々に試す。
+
+Check 507 は safe_merge の doctest も実行し、統合前の検査の正常完了・既知の rehearsal エラー・異常終了の区別を対照で保つ。
