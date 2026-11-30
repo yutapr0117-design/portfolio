@@ -258,7 +258,7 @@ verzichtet werden. Seine Ausübung kann nicht ausgeschlossen werden."* と定め
 **本文の手当て**: §12.1 →（譲渡不能・放棄不能なら）§12.2 の不行使の約束 / §12.3（Work 限定）/
 §12.4（死後に行使しうる者まで）/ §12.5（**虚偽の帰属に対抗する利益は残す**）/ §12.6（可分）。
 
-**確立していないこと**: 不行使の約束が人格権について有効かは争いがありうる。**§12.5 で 虚偽帰属への対抗利益を残しているのは、全部を捨てさせない設計だが、それで足りるかは 助言を得ていない。** 条文で言える所（2026-11-16・portfolio-30）: 知的財産法典の第 L121-1 条は *"L'auteur jouit du droit au respect de son nom, de sa qualité et de son oeuvre."* —— 名前の尊重は権利の 3 つの柱の 1 つとして名指されており、§12.5 が残す偽の帰属への対抗は、その柱の 1 つにそのまま当たる。残る 2 つ（qualité と oeuvre）は §12.2 の約束と同意の下に在り、ソフトウェアでは L121-7 が法の側で狭める（下の段）。条文の写しは `rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt`。
+**確立していないこと**: 不行使の約束が人格権について有効かは争いがありうる。**§12.5 で 虚偽帰属への対抗利益を残しているのは、全部を捨てさせない設計だが、それで足りるかは 助言を得ていない。** 条文で言える所（2026-11-16・portfolio-30）: 知的財産法典の第 L121-1 条は *"L'auteur jouit du droit au respect de son nom, de sa qualité et de son oeuvre."* —— [L121-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278891/2026-11-09) の名前の尊重と、§12.5 が留保する虚偽帰属への対抗は重なるが同じ範囲ではない。§12.5 は §11.3 に当たる虚偽表示を放棄・約束・同意の外に置くもので、氏名表示権全体を保存するとは書かない。§10.2 はクレジットを要求しないので、虚偽表示を伴わない氏名の省略についても §12.1・§12.2 がどこまで効くかを検討する必要がある。「名前の柱は全て残り、qualité と oeuvre だけが約束の下」とは整理できない。ソフトウェアの L121-7 による制限は別に下で扱う。条文の写しは `rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt`。
 
 **撤回の条文（2026-11-08 追記・Légifrance で原典）**: フランスには人格権としての撤回権がある。
 L121-4 は *« Nonobstant la cession de son droit d'exploitation, l'auteur, même postérieurement à la
