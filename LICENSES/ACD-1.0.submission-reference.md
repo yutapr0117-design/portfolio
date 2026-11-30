@@ -568,8 +568,7 @@ disclosed**, and this list is the wrong place to argue.
   Section 15.4 makes English authoritative, but **a reader who relies on the translation is
   misled in fact even where the text is right in law.**
 - **No trademark licence.** Section 11.1. Trademarks identify origin, and an unconditional
-  grant would mislead. Section 11.2 preserves truthful nominative reference. **Cost:** an
-  adopter cannot use the Dedicator's marks to signal what they have adopted, and the notice
+  grant would mislead. Section 11.2 preserves truthful nominative reference. **Cost:** ACD supplies no trademark licence for branding an adopter’s offering. Section 11.2 nevertheless preserves truthful identification of the Work and its origin, and the notice
   in Section 16.1 named this carve-out while passing over the wider one in Section 11.4 until
   errata E29 (`against.md` #173).
 - **No provenance or disclosure requirement for AI output.** Section 6.4 says that, to the fullest extent the law permits, no enforceable claim arises against You, under this Dedication or under any Covered Right of the Dedicator, in respect of a model, output or other data resulting from Computational Use of the Work *(2026-11-29: matched to the ACD-1.4 text.)*; requiring their labelling would contradict the licence's central purpose.
