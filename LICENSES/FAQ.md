@@ -52,6 +52,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ただし §4.6 が、**あなたが付けた条件は「あなたが与えるもの」を規律するだけ**で、受領者と本 Dedication の関係を切らないと定めている。受領者は自分の権利として §1.6 の "You" になる。**あなた自身がその素材の Dedicator でもある**とき（自分の寄与を含めて配るときなど）は、§4.5 の末文のとおり、§5 が禁じることをその素材に課すことはできない。
 
+**Application (ACD-1.4).** A vendor has only the object version of a dedicated program and proposes a translated build. Does the text reserve adaptation to recipients of source code? Section 4.2 enumerates reverse engineering, translation and modification, including in object form. Permission to perform those acts is distinct from a duty to supply buildable source or continuing support. [§4.2](ACD-1.4.txt#L226-L232) [§13.3](ACD-1.4.txt#L579-L580)
+
 ### A4. 商用利用・軍事利用・その他の用途制限はあるか
 
 > **English:** None. Section 4.3 excludes conditions on field of use, on *"the identity,
