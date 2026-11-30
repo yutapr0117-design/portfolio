@@ -107,9 +107,9 @@ def attachment_problems(version: str) -> list[str]:
                                                      f"{n_lines} 行・{n_words} 語・{sha[:12]}…"]
 
 
-def frozen_text_problems(version: str, frozen: str) -> list[str]:
-    """提出する版の全文を FREEZE-DATA の一意の行と照合する（添付範囲の照合とは別）。"""
-    path = L / f"{version}.txt"
+def frozen_text_problems(version: str, frozen: str, licenses: Path | None = None) -> list[str]:
+    """全文を FREEZE-DATA の一意の行と照合する。比較元の読みにも同じ検査を使う。"""
+    path = (licenses if licenses is not None else L) / f"{version}.txt"
     table = re.search(r"^<!-- FREEZE-DATA:[^\n]*-->\n```\n(.*?)^```$", frozen, re.MULTILINE | re.DOTALL)
     row = rf"^([0-9a-f]{{64}})  LICENSES/{re.escape(path.name)}$"
     hashes = re.findall(row, table.group(1), re.MULTILINE) if table else []
