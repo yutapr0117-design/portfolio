@@ -129,14 +129,28 @@ _SELF_TEST = [
 
 
 def self_test() -> int:
+    import contextlib
+    import io
+    from unittest.mock import patch
     bad = []
     for text, family, want in _SELF_TEST:
         got = list(directions(text).get(family, {"(no sentence)": []}))
         if len(got) != 1 or not got[0].startswith(want):
             bad.append(f"{family}: expected '{want}…', got {got} for {text[:60]!r}")
+    corpus_cases = [([], False), ([("empty", " \n ")], False),
+                    ([("same", "first text"), ("same", "second text")], False),
+                    ([("wrapped", "machine\nlearning; text and\ndata mining")], True)]
+    for rows, valid in corpus_cases:
+        with patch.object(sys, "argv", ["measure_gap_claim.py"]), \
+                patch.dict(main.__globals__, _corpus=lambda _argv: ("test corpus", rows)), \
+                contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+            code = main()
+        if (code == 0) != valid or (valid and not re.search(r"machine learning\s+1\b", out.getvalue())):
+            bad.append(f"corpus measurement: expected valid={valid}, got rc={code} for {rows!r}")
     for b in bad:
         print("FAIL:", b)
-    print(f"self-test: {len(_SELF_TEST) - len(bad)} / {len(_SELF_TEST)} sentences sorted as expected")
+    total = len(_SELF_TEST) + len(corpus_cases)
+    print(f"self-test: {total - len(bad)} / {total} direction and corpus checks passed")
     return 1 if bad else 0
 
 
@@ -181,16 +195,20 @@ def main() -> int:
     verbose = "--verbose" in sys.argv
     label, rows = _corpus(sys.argv)
     print(label)
+    ids = [lid for lid, _raw in rows]
+    if not rows or len(ids) != len(set(ids)):
+        print("ERROR: corpus is empty or contains duplicate identifiers; no measurement was made.", file=sys.stderr)
+        return 2
 
     hits: dict[str, list[str]] = {t: [] for t in TERMS}
     near_patent_output: list[str] = []
     failures: list[str] = []
     directed: dict[str, dict[str, list[tuple[str, str]]]] = {}
     for lid, raw in rows:
-        if raw is None:
+        if raw is None or not raw.strip():
             failures.append(lid)
             continue
-        text = raw.lower()
+        text = " ".join(raw.lower().split())
         for fam, by in directions(raw).items():
             for d, ss in by.items():
                 directed.setdefault(fam, {}).setdefault(d, []).append((lid, ss[0]))
@@ -220,7 +238,7 @@ def main() -> int:
                 for lid, sent in v:
                     print(f"           {lid}: {sent[:200]}")
     if failures:
-        print(f"  WARNING: {len(failures)} fetch failure(s). A failure is not counted as zero: {failures}")
+        print(f"  WARNING: {len(failures)} unavailable or empty source(s). A failure is not counted as zero: {failures}")
 
     print("\nWhat this output does not establish: that machine learning is not permitted. A permissive licence "
           "permits it implicitly by permitting every use. The absence of a word is not the absence of an effect.")
