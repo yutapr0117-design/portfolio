@@ -532,6 +532,8 @@ ACD は前者を放棄しているだけで、後者には触れていないし�
 持っていたか」で、それは §2.7（保有する権利にのみ及ぶ）と §13.2（無保証）の話であり、
 承継とは別の論点である。
 
+**Application (ACD-1.4).** A reseller receives a copy through two intermediaries and wants to rely on a covenant. Must it show a direct transfer from the Dedicator? Section 5.3 names direct and indirect recipients and identifies the covenants covered. Reliance as an intended beneficiary depends on the effect local law gives it. Sections 3 and 4 operate independently. [§5.3](ACD-1.4.txt#L324-L329)
+
 ### A28. 個人データを含む作品に適用したい／そういう作品を学習に使いたい。何を確かめればよいか
 
 **このライセンスは、その問いに答えられない。答えられないことを条文が明示している。**
