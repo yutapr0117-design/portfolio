@@ -46,6 +46,11 @@ python3 .github/scripts/verify_dossier_quotations.py --fetch   # 不足月を導
 
 ## Constraints
 
+- `--rounds` は `begin verbatim` の囲みのない raw mbox と、初期の保存ヘッダを持つ写しも照合する。
+  `-NofM` の分冊は全て揃っていることを確認して番号順に連結する。どの部を引数に指定しても家族全体を読み、
+  同じ家族を複数指定しても二重に数えない。途中の部を欠く場合は照合成功にせず終了コード 2 を返す。
+  `--self-test-rounds` は分冊の境目をまたぐ改変を含む 6 条件を検証し、Check 489 がネットワーク無しで実行する。
+
 - `paragraph_quotes(..., positions=True)` は引用の開始位置を保持する。履歴の帰属を照合する側は、同文の最初の出現を `find` して日付・版を取り違えない。
 
 - **CI に入れない（意図的）。** 検証に外部アーカイブの取得が要り、CLAUDE.md §7 が
