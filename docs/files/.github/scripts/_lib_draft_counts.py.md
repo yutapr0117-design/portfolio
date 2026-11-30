@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_draft_counts.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/checks_license_draft.py (Check 468n / 468s / 定義語) / .github/scripts/checks_license_self_reporting.py (Check 460 (x))
 ---
 
@@ -14,6 +14,7 @@ canonical-ref: .github/scripts/checks_license_draft.py (Check 468n / 468s / 定�
 - `bullet_components(hdr, prev, cur, changed, prev_body, cur_body, prev_ver)` —— 468n（箇条ごと）。冒頭の変更一覧の語数申告を、箇条が名指す変わった条でまとめた（union-find）まとまりごとに、本文の差と照らす。
 - `changelist_table_total(path)` —— 468s。CHANGELIST の主表（「## 表」〜「## errata 由来」）の「費用（語）」列の合計。
 - `length_sites(licenses_dir, skip, scope)` —— 草案の語数から導出する数を書いた場所の一覧（2026-11-15）。`scope="outward"` は B3 の見出しと SUBMISSION-MATERIALS の長さの行（後半の「条文では N 語長いまま」を含む）、`"all"` は草案冒頭の申告・CHANGELIST の語数の内訳と英文も含む。`apply_sites(sites)` が書き換える（`sync_stated_counts.py --apply`）。
+- `word_bundles(section)` / `selected_word_bundles(bundles, names)` —— 語数内訳の同名行を辞書の上書きで失わず、本文が名指した各束を別々の1行へ対応させる。完全な名前を優先し、省略は対応先が1行のときだけ使う。
 - `draft_length_claims(licenses_dir, skip)` —— 460 (x)。`length_sites(..., "outward")` の場所のうち、実測と違うものを誤りの文にする。
 - `materials_0d_mismatches(materials, clauses)` —— 468（§0d）。提出の材料 §0d の表が前提にする草案の状態（外した語が無い・足した語が在る）を、草案の本文と照らす（2026-11-15）。
 - `errata_list_mismatch(pre, ver, errata)` —— 468i の両向き。errata が「この草案で閉じた」とする番号が冒頭の一覧に在ること（順向き）と、変更の箇条が名乗る番号がこの草案で閉じた印を持つこと（逆向き・2026-11-15）。
@@ -36,6 +37,8 @@ uses, bad = defined_term_uses(cur_clauses)
 - 読めないもの（区間・申告・GPL-3.0 の行・定義）は 0 にせず誤りの文にする。無いと黙る gate にしない。
 - 460 (x) は英語の "N words from the title to *END OF TERMS*" を読まない。それは 498 (j) が CHANGELIST では ADVISORY と決めた「1.0 から何が変わったか」の下書きである。
 - 468n は箇条が「変更」ごとに語を数える前提に立つ。条ごとの 1 対 1 照合はしない。
+- 語数内訳の束名が重複した表、曖昧または未存在の束名、同じ行を二度名指す列挙からは和を作らない。`length_sites(..., "all")` は診断を返すため、`sync_stated_counts.py --apply` は書込み前に止まる。束の分類そのものの適否や、語数が効果を表すかは判定しない。
+- Check 498 は12対照を実行し、同名行の値が同じ場合・異なる場合、無名行と、一意な省略・曖昧な省略・別名で同じ行を二度選ぶ場合を照合する。Check 467d も同じ表の読取りを使う。
 
 ## Change impact
 
