@@ -711,6 +711,7 @@ submission. It cannot be repaired by asserting confidence, so what follows is th
 narrow set of properties that **can** be established without counsel, each with the command that
 establishes it. None of these substitute for legal review. They report the results of the listed checks on the stated inputs.
 They do not establish that every mechanically detectable defect is absent.
+A clause reference can resolve while pointing to a provision about a different subject.
 
 | Property | Command | Result |
 |---|---|---|
