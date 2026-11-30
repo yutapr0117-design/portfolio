@@ -95,7 +95,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 9 (Licence must not restrict other software).** Sections 4.3 and 10.1 impose no
   requirement on anything distributed alongside the Work. If an installer contains an ACD command-line tool and an independently written editor, §4.5 permits the collection and §10.2 leaves the editor's licensing terms to its rightsholder. Packaging them together supplies no grant in the editor (§2.7).
 - **OSD 10 (Licence must be technology-neutral).** Section 2.3 requires no click-through
-  or other individual act of assent; in Section 5.2(b) the Dedicator promises not to impose, by click-through or any other collateral means, an obligation
+  or other individual act of assent. A recipient who obtains a copy on physical media can exercise the same permissions as one using a web download: §4.2 covers any medium and means of distribution. In Section 5.2(b) the Dedicator promises not to impose, by click-through or any other collateral means, an obligation
   that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment
   You agreed to make for a copy or for a service that is not permission to use the Work. *(2026-11-27: matched to the ACD-1.4 text.)*
 
