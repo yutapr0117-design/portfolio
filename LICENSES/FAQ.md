@@ -593,6 +593,8 @@ Dedicator が与えうるものではなく、本 Dedication はそれを与え�
 付いていないかは自分で確かめる必要がある。** このライセンスはそれを肩代わりしない ——
 §13.2（無保証）と §2.7（保有する権利にのみ及ぶ）が、その限界を条文で述べている。
 
+**Application (ACD-1.4).** A hosting provider adds a default no-training header to every response. Does that alone establish a reservation by the Dedicator of the Dedicator's rights? Section 6.2 addresses the signal whoever placed it, within the Dedicator's rights. The provider could separately hold a right of its own. Whether it exercised that right and whether the Dedicator can withdraw anything are separate questions. [§6.2](ACD-1.4.txt#L338-L346) [§6.3](ACD-1.4.txt#L348-L355)
+
 ### A30. 適用した本人が、同じ作品を別のライセンス（GPL・商用ライセンス等）でも配ってよいか
 
 **配ってよい。ただし、その別ライセンスは ACD を狭めない。** 本人（Dedicator）も、作品を
