@@ -40,8 +40,7 @@ or not Section 3 is effective."*
 in a given jurisdiction, without making the licence conditional on the surrender failing — CC0's
 fallback licence leaves the recipient to decide whether the waiver failed.
 
-**Our reading.** §4 is granted *"whether or not Section 3 is effective"* (§4.4) and stands beside §3 in every jurisdiction: where the surrender is effective it has nothing left to do;
-where it is not, it is what the recipient holds. *(2026-11-29: matched to the ACD-1.4 text.)*
+**Our reading.** §4 is granted *"whether or not Section 3 is effective"* (§4.4) and stands beside §3 in every jurisdiction: it operates beside §3 and §5 in every jurisdiction, cumulatively where more than one operates (§2.4), and the recipient need not decide whether §3 took effect. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Why we doubt it.** (a) A reviewer has asked of a similar instrument, *"Which is it, a dedication
 to the public domain or a license?"*; a court construing an instrument that both abandons and
@@ -56,7 +55,7 @@ future"* (§1.2, errata E50). Whether a surrender, waiver or licence of a right 
 effect when the right arises, or needs a further act then, is a question of each forum's law
 that the text cannot answer for itself. (e) In ACD-1.4 a one-line tag can apply the
 Dedication (§16.1, §16.2). Whether so short a mark shows the intention an abandonment needs is
-open; if it does not, §3 may fail there while §4 stands, which is what §4.4 is for. (f) OSI's FAQ
+open; if it does not, §3 may fail there while §4 still stands beside it (§4.4: not as a fallback). (f) OSI's FAQ
 says *"we don't know how or whether the author would be protected from liability for software
 released into the public domain"*. The concern is old: Lawrence Rosen, answering a request to list
 public-domain dedications in 2003, wrote *"please consider using a regular open source license that
@@ -239,7 +238,7 @@ it. Fourth, who bears the burden of proof when the purchaser's exception is liti
 allocation that an 1872 land case gives the plea of purchase for value without notice apply to a statutory
 exception such as section 90(4)? (The case and its words are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md),
 under "Question 1: the law side"; added 2026-11-30 from another AI's (Muse's) PR 4610.) On either reading the recipient's protection against a later transferee in the United Kingdom
-rests on §4.1 and section 90(4), not on §3 or §5. Is that reading right? (Artificial Solutions is at https://caselaw.nationalarchives.gov.uk/ewhc/ch/2008/593 — Muse's PR 4459 reports reading it on 2026-11-29; we have not. We hold TransCore in
+rests on §4.1 and section 90(4), not on §3, and on §5 only if the third point is answered yes. Is that reading right? (Artificial Solutions is at https://caselaw.nationalarchives.gov.uk/ewhc/ch/2008/593 — Muse's PR 4459 reports reading it on 2026-11-29; we have not. We hold TransCore in
 `rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt`; Newman at
 https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-christopher-newman/.) (2026-11-30: §2.5 corrected to §5 in the third point and in the 'An answer would change' paragraph below. In ACD-1.4 the covenant not to sue is Section 5; §2.5 is the reliance covenant, which promises only not to assert that the Dedication is revocable or ineffective for want of consideration or formality.)
 
@@ -248,7 +247,7 @@ https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-ch
 (m) A non-exclusive licence in France (added 2026-11-30 from Muse's PR 4610). CPI article L131-3 is not among
 our snapshots; Muse's PR describes it as requiring that each right assigned be mentioned distinctly and that the
 field of exploitation be delimited as to scope, purpose, place and duration. The Cour de cassation limited it in
-2006 to the contracts L131-2 names (read 2026-11-30 at https://www.legifrance.gouv.fr/juri/id/JURITEXT000007505716); the 2016 'Création' law widened the words of L131-2 (the decisions are in
+2006 to the contracts L131-2 names (read 2026-11-30 at https://www.legifrance.gouv.fr/juri/id/JURITEXT000007505716); another AI's (Muse's) PR 4610 reports, which we have not checked, that the 2016 'Création' law widened the words of L131-2 (the decisions are in
 [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side"). We ask, first, after the 2016 wording, does L131-3's requirement reach every contract of the author, including a
 non-exclusive licence given to the public? And second, if it does, does §4.1's *"for any purpose whatsoever"* (1.5
 draft 2.2) count as a delimitation of its destination, or is answering a requirement to delimit with "without
@@ -286,7 +285,7 @@ acts (making, selling, importing) that §8.1 and §8.4 license (errata E45).
 **Meant to do.** Close the gap on which CC0 stopped at OSI (patent rights expressly withheld), and
 reach trained models and outputs, which no approved licence names (`gap-census.md`).
 
-**Our reading.** "Controlled" bears its ordinary meaning (the power to license), and the causation
+**Our reading.** "Controlled" has the meaning §8.5 gives it (the right to grant these licences without breaching an obligation to, or incurring a payment to, another person), and the causation
 limit is definite enough to apply.
 
 **Why we doubt it.** (a) "Controlled" is undefined in ACD-1.3; GPL-3.0 and MPL-2.0 define their
@@ -327,7 +326,7 @@ of Apache-2.0 §3. *"otherwise practise"* stays for any act a law names that the
 For a process patent, TRIPS Article 28.1(b) extends the owner's right to *"the product obtained directly
 by that process"* (`rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`); §8.4's list of acts reaches a model or output that
 results from Computational Use, so a model that is the direct product of a patented training method is
-within the words.
+within the list of acts; the claim itself is reached only where the infringing feature results, in whole or in part, from the content of the Work (for example, where the Work teaches or embodies the method).
 (h) ACD-1.4 adds to §8.4 *"Section 8.1 alone governs a feature added to the Work, by whatever
 means."* Does it hold the line between a feature added to the Work and a feature of a model or
 output, including where the Work is itself a model?
@@ -386,10 +385,10 @@ in a non-restrictive clause about why the Dedicator placed the Work, not about w
 covers, so the reading that confines the consent to acts serving §6 is weaker. Whether a court in a
 jurisdiction that reads advance consents narrowly would still use the purpose that way is the open part.
 (d) Whether any jurisdiction treats Moral Rights as transferable yet requires a formality, such as
-a signed writing, for a waiver. There §12.2's covenant would not operate, since its trigger is that
+a signed writing, for a waiver. In ACD-1.0 to 1.3, §12.2's covenant would not operate there, since its trigger was that
 the rights are personal, inalienable, or incapable of waiver, while §12.1's waiver, given without a
 signature, may fail for want of form. The United States (17 U.S.C. §106A(e)(1)) and the United
-Kingdom (CDPA s.94) make the rights non-transferable, so §12.2 applies there; we know of no
+Kingdom (CDPA s.94) make the rights non-transferable, so in those versions §12.2 applied there; we know of no
 jurisdiction in the gap, which is why the text was not changed (2026-11-01).
 ACD-1.4 (trial T101, 2026-11-19) now gives §12.2's covenant and consent *"for every
 jurisdiction, whether or not Section 12.1 has effect there"*, so the gap no longer arises in
@@ -502,8 +501,7 @@ read as representing that the Dedicator authored the altered file. On one readin
 write it, in part, so nothing false is represented; on the other the altered whole is not what the
 Dedicator wrote. We did not widen §11.3 to name an altered work presented as unaltered, because that
 would turn §10.2 into a condition in practice (`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.18, T41). Which
-reading a court would take, and whether an author's claim for this survives in a jurisdiction where
-§12.2 applies (§12.5 keeps false attribution outside the covenant), we cannot say. **ACD-1.4
+reading a court would take, and whether an author's claim for this survives, given that §12.5 keeps §11.3 conduct (false attribution) outside the waiver, the covenant and the consent, we cannot say. **ACD-1.4
 answers the first part (trial T123).** §11.3 now adds *"Retaining a notice that accompanied or was
 contained in the Work is not such a representation."*, so leaving the original authorship line in an
 altered file is not within §11.3, and since trial T122 §12.5 keeps only §11.3 conduct outside the waiver,
@@ -540,7 +538,7 @@ ordinary rule this way: *"Only the licensor can enforce the contract (unless the
 beneficiary, in which case the third party can enforce it only insofar as that party's interest is
 impacted)."* If that rule applies, a recipient could hold the Dedicator to §5 only as to the recipient's own
 use (§5.3 itself names no such limit; it would come from that rule); whether it applies to a promise that is not part of a contract is the question.
-For the patent covenant there may be a shorter route. In the 2023 IP High Court case under question 2, the
+For the patent covenant there may be a shorter route. In the 2023 IP High Court case ([`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), "Question 2: the law side"), the
 court looked for, and did not find, a term that the licensor's right against the licensee's buyers was
 barred: *「一審原告が機械を製造し、これを第三者に販売した場合に、一審原告に付与した独占的通常実施権に起因して、」*
 *「その第三者に対する一審被告による本件特許権の行使が妨げられる旨の定めは何ら存せず」*
@@ -570,7 +568,7 @@ front of its server and use that law against a crawler that defeats it; the purp
 meant to be learned from) is then kept only if copies remain obtainable by other means, and the text
 does not require that they do. Trial T124 sharpens the line without answering it: §5.2 now also says
 that, *"To the fullest extent the law permits"*, the Dedicator *"authorises the circumvention of any technological measure that is applied at any time
-by or on behalf of the Dedicator to a copy of the Work and restricts access to or use of that copy"*, where the circumvention is effected in a permitted use, and waives any power under a law
+by or on behalf of the Dedicator to a copy of the Work and restricts access to or use of that copy"*, where the circumvention is effected in a use of the Work that this Dedication permits or purports to permit, and waives any power under a law
 concerning such circumvention to forbid it. A measure on the Dedicator's own server is not applied to a copy,
 so neither the authorisation nor the waiver reaches it, and the question above stays where it was for those
 measures; for a measure applied to a copy, the authorisation is the Dedicator's own act and does not depend on
@@ -658,14 +656,14 @@ notable license dropping it for good is Creative Commons (v3 -> v4)"*, and Mike 
 the EPL, recalled lawyers who *"found the EPL-1.0 USA-centric because of its choice of law provision"*
 and avoided it (`rounds/2022-04-license-review-open-logistics-license-observed-10of15.txt` and `-12of15.txt`,
 the second as Lawrence Rosen quoted it). Rosen answered by asking whether omitting the clause sends the
-licence to the licensee's law at all. In the European Union the paragraph below answers in two parts:
+licence to the licensee's law at all. In the European Union the paragraph in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md) ("Question 7: the law side") answers in two parts:
 infringement follows the country for which protection is claimed, and the contract side, if any, the
 Dedicator's.
 
 *The paragraph on what the law already settles in the European Union for this question (added 2026-11-16 or later) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 7: the law side" (moved unchanged on 2026-11-30).*
 
 **ACD-1.4 answers the first part (trial T92).** #23 read the second sentence as a declaration
-about conflict of laws that a forum need not follow, and the law above shows it did no work on the
+about conflict of laws that a forum need not follow, and the law quoted in `QUESTIONS-FOR-COUNSEL-LAW.md` ("Question 7: the law side") shows it did no work on the
 infringement side, so ACD-1.4 removed it. One consequence follows: that sentence was the only words
 that could be read as an implied choice of each place of use, so without it, on the contract side,
 Rome I Article 4(2) points to the Dedicator's habitual residence. Is that a cost to a recipient sued
@@ -725,7 +723,7 @@ E79)? ACD-1.4 does not add such a sentence, for that second reason
 For patents in the United States the gap narrows: the Federal Circuit held that *"a non-exclusive
 patent license is equivalent to a covenant not to sue"* (*TransCore v. Electronic Transaction
 Consultants*, 2009; `rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt`), so the patent
-covenant of §8.6 and the licences of §8.1 and §8.4 should fare alike there, and after *Tempnology* (above)
+covenant of §8.6 and the licences of §8.1 and §8.4 should fare alike there, and after *Tempnology* (`QUESTIONS-FOR-COUNSEL-LAW.md`, "Question 8: the law side")
 rejection leaves either in place. The case is about patent exhaustion; whether the same line reaches the
 copyright covenants of §5 we have not found.
 
@@ -764,8 +762,8 @@ the covenants, which share no term with it (`ACD-1.4-CHANGELIST.md`, the pre-fin
 
 **ACD-1.4 answers this part (trials T83 and T88).** §14.2 now ends *"Section 14 does not limit the
 Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in Section 2.5,
-5, 8.6, or 12.2"*. A recipient put to the cost of a suit the Dedicator promised not to bring keeps the
-claim for it. A breach that consists only of imposing terms (§5.2(b)) is outside that sentence until the
+5, 8.6, or 12.2"*. For a recipient put to the cost of a suit the Dedicator promised not to bring, §14 no longer takes
+that claim away; whether the claim exists is for the law (and for a later recipient, §5.3 applies only to the extent a jurisdiction gives effect to such reliance). A breach that consists only of imposing terms (§5.2(b)) is outside that sentence until the
 Dedicator sues on them. What stays open for counsel is (b) below and the questions about the T82 exception.
 
 (b) A second question about the same clause concerns whom it protects. §1.4 defines the Dedicator
@@ -780,7 +778,7 @@ subject *"any Contributor"*, defined to include the Licensor. We did not change 
 named the parts without rights produced a sentence about a Dedicator who, for those parts, is not one
 (`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.19).
 
-A second question is whether §14 survives at all where a court will not cut a limitation down to what
+(c) A further question is whether §14 survives at all where a court will not cut a limitation down to what
 the law allows. Pamela Chestek wrote in 2023 of clauses of this form that *"the clause isn't effective in
 the same way in some countries and would instead be ignored altogether, leading to liability for
 everything"*. §14.1 and §14.2 both rely on being cut down (*"TO THE FULLEST EXTENT PERMITTED"*, *"limited
