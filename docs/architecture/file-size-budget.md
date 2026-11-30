@@ -562,6 +562,8 @@ Check 52 が advisory 警告を出した場合、人間（横井雄太）は次�
      「それは本当にクリティカルパスに要るのか」を問うこと。**
 -->
 
+**閉じた記録の byte の advisory（2026-11-30）**: `LICENSES/ACD-1.0.review-readings-6.md` は閉じた採掘の記録（新しい節は readings-8 へ・ここは置き換えの訂正だけ）なので、byte の advisory を 140000 → 183000（いまの 181,152 の 1% 弱の余り —— 置き換えの訂正で数十バイトは動くので、行の閉じた記録 #4438・#4455 のように「いまの値ちょうど」にはしない）。ceiling 200000 は変えない。
+
 <!-- BYTE-BUDGET-DATA
 CLAUDE.md | 60000 | 80000
 .claude/CLAUDE.md | 20000 | 30000
@@ -576,7 +578,7 @@ LICENSES/ACD-1.5-CLARITY-TRIAL.md | 130000 | 200000
 LICENSES/AS-OF.md | 130000 | 200000
 LICENSES/OSI-EVENTS-2026-10.md | 130000 | 200000
 LICENSES/SUBMISSION-MATERIALS.md | 120000 | 160000
-LICENSES/ACD-1.0.review-readings-6.md | 140000 | 200000
+LICENSES/ACD-1.0.review-readings-6.md | 183000 | 200000
 LICENSES/ACD-OSI-BOTTLENECKS.md | 200000 | 280000
 docs/architecture/check-repository-consistency-map.md | 380000 | 500000
 docs/architecture/check-repository-consistency-map-2.md | 300000 | 500000
