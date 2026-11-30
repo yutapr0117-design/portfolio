@@ -511,30 +511,24 @@ except for the names of the departments"* だった。**提出パケット §4b�
 
 **動議は理由つきで記録されている。** ACD に当たるものを、有利・不利の両方で並べる。
 
-### 8.1 🔴 **我々と同じ類型が、まさにその理由で却下されている（2009-03-04・WTFPL）**
+### 8.1 🔴 **WTFPL の拒否推奨と、Fair License との重複による最終決定（2009-03-04）**
 
-Licensing Committee の報告が理事会の議事録に逐語で入っている:
+Licensing Committee の拒否推奨が理事会の議事録に逐語で入っている。これは後に続く最終動議とは区別する:
 
 > Title: WTFPL … Comments: **It's no different from dedication to the public domain. Author has
 > submitted license approval request — author is free to make public domain dedication.**
 > Although he agrees with the recommendation, Mr. Michlmayr notes that **public domain doesn't
 > exist in Europe.** Recommend: **Reject**
 
-**却下の理由は「悪い条文だから」ではない。「それはライセンスでなく献呈であり、献呈は自分でできる」である。**
-**これは #84 と B4 に対する、これまでで最も正面からの反証**で、
-*「公有化の献呈は、それ単体では open source ライセンスとして承認されない」*という
-我々が §7 handoff に書いてきた命題の、**理事会側の出典**でもある。
+**この後にある最終決定を落としていた（2026-11-30 訂正）。** [公式議事録](https://opensource.org/meeting-minutes/minutes20090304) の続く審議では、Michlmayr 氏が公有に関する理由に同意しなかったと記録され、**Fair License との重複を理由に拒否する動議が全会一致で可決**されている。最終動議の短い抜粋は `rounds/2009-03-04-osi-board-minutes-wtfpl-final-motion-excerpt.txt`。
 
-**⚠ そして同じ 4 行に、我々の §4 が存在する理由も書かれている。**
-**推薦に同意した委員自身が「ヨーロッパに public domain は存在しない」と付言している。**
-**ACD-1.0 の構造 ——§3 が献呈で、§4 が §3 と独立に付与される許諾—— は、
-この 2009 年の記録の中で、反対意見と反論が同じ段落に並んでいる当のものである。**
-**⚠ ただし WTFPL は許諾条項を持たない。** ACD は持つ。**だから同じ結論になるとは限らない**
-——**が、「献呈と同じに見える」段階で止められる危険は、実例で示されている。**
+したがって、先の委員会報告を「献呈だけは承認しない」という理事会の決定理由に置き換えない。この先例が直接示すのは、既存ライセンスとの重複が拒否の理由になったこと（B10）。欧州についての留保は構造を考える材料として残るが、ACD の §4 が最終決定への回答になったとは言えない。
+
+**WTFPL に許諾の文が無いという従来の比較も訂正する。** [公式本文](https://www.wtfpl.net/about/) の条 0 は Work のコピー・頒布・改変に包括的な許しを述べる。ACD は §3 / §4 / §5 を分けて明示するが、相手に許諾が無いことを差としない。この比較は特定法域での有効性を判定するものではない。
 
 **2026-11-16 に足した —— 却下の時の委員長自身の理由（`review-readings-6.md` §1.458・portfolio-9b）。** Russ Nelson 氏 2009-03-14（`license-review`・委員会報告の改訂の会話）[*"The only (ONLY) reason to write a license rather than putting your software into the public domain is because you plan to sue at least one of your users eventually."*](rounds/2009-03-license-review-wtfpl-nelson-no-reason-to-exist-observed.txt#L24-L26)、*"The WTFPL is impossible to violate, since I can do whatever the fuck I want. Thus, it is a license with no reason to exist, and a license which the OSI has no reason to approve."* ACD も §10.1 で条件を課さないので、同じ問いがそのまま向く（違反しようのない文書を、なぜ公有への献呈でなくライセンスとして書くのか）。**ACD の答え**: 公有への献呈が効かない法域が在り（`jurisdictions.md`）、§4 はその場合にも働く独立の許諾である —— 訴えるためではなく、献呈が届かない所で受け手に許しを残すためにライセンスの形を持つ。**逆側（同じ重さ）**: この理由は同じ委員長の個人の言い方で、その後に委員会は違反しようのない文書を通している —— 2015 年の FPL（0BSD）は「WTFPL と本質的に同じ」と言われたまま 8 対 0 で承認され（下の §8.6）、2020 年には MIT-0 と Unlicense が承認された。同じ Nelson 氏も 2008-01 の委員会報告で、バイナリで表示を求めない Boost を承認へ勧めていた。
 
-**2026-11-23 に足した —— 同じ委員長の 5 日後の理由（`review-readings-6.md` §1.459・portfolio-d7）。** Nelson 氏 2009-03-19（`rounds/2009-03-license-review-wtfpl-nelson-three-things-a-license-can-do-observed.txt`）*"Would it be approvable? No.  It serves no purpose.  Yes, a license CAN be used to disclaim warranty, but this one does not.  Yes, a license CAN be used to deny use of a trademark, but this one does not.  Yes, a license can require that you keep its terms constant, but this one does not."* ACD-1.4 は前の 2 つを持つ —— §13 の保証の否認と、§11.1 の「商標の権利を与えない」。**3 つ目が何を指すかは原文から決まらない**（次の文 *"This license does nothing to protect the licensor"* は、3 つを licensor を守る手段として挙げたことだけを示す）。(i) WTFPL 自身の *"changing it is allowed as long as the name is changed"*（ライセンスの文の改変）を指すなら、ACD-1.4 の §16.4 も *"A modified text may be distributed under a different name"* で同じ型である。ただし §16.4 は名と識別子の側を WTFPL より強く固定する —— "Autonomous Commons Dedication" を含む名と "ACD-" に数字が続く識別子の族の全体で改変した文を配れず、Steward の例外もまだ使われていない版番号に限られ、目的を *"so that each name and identifier in this family continues to denote one fixed text"* と書く。「同じ名の条項が変わらないこと」を指すなら、ACD はそれを満たす側に在る（有利な面）。(ii) 受け手が再配布するときに同じ条項を保たせることを指すなら、ACD は §10.2 で表示を外すことを許すので持たず、WTFPL と同じ側に在る。**逆側（同じ重さ）**: 同じ通の *"This license does nothing to protect the licensor, and gives the licensees all permissions."* は ACD にそのまま当たる（§10.1 は You に条件を課さない）。上の 03-14 の理由と同じく、これは委員長個人の言い方で、理事会の決定の文は「パブリックドメインへの献呈と違わない」だった。3 つの「できること」が決定の理由と同じだったかは確かめられない（§1.459 の establish しないこと）。
+**2026-11-23 に足した —— 同じ委員長の 5 日後の理由（`review-readings-6.md` §1.459・portfolio-d7）。** Nelson 氏 2009-03-19（`rounds/2009-03-license-review-wtfpl-nelson-three-things-a-license-can-do-observed.txt`）*"Would it be approvable? No.  It serves no purpose.  Yes, a license CAN be used to disclaim warranty, but this one does not.  Yes, a license CAN be used to deny use of a trademark, but this one does not.  Yes, a license can require that you keep its terms constant, but this one does not."* ACD-1.4 は前の 2 つを持つ —— §13 の保証の否認と、§11.1 の「商標の権利を与えない」。**3 つ目が何を指すかは原文から決まらない**（次の文 *"This license does nothing to protect the licensor"* は、3 つを licensor を守る手段として挙げたことだけを示す）。(i) WTFPL 自身の *"changing it is allowed as long as the name is changed"*（ライセンスの文の改変）を指すなら、ACD-1.4 の §16.4 も *"A modified text may be distributed under a different name"* で同じ型である。ただし §16.4 は名と識別子の側を WTFPL より強く固定する —— "Autonomous Commons Dedication" を含む名と "ACD-" に数字が続く識別子の族の全体で改変した文を配れず、Steward の例外もまだ使われていない版番号に限られ、目的を *"so that each name and identifier in this family continues to denote one fixed text"* と書く。「同じ名の条項が変わらないこと」を指すなら、ACD はそれを満たす側に在る（有利な面）。(ii) 受け手が再配布するときに同じ条項を保たせることを指すなら、ACD は §10.2 で表示を外すことを許すので持たず、WTFPL と同じ側に在る。**逆側（同じ重さ）**: 同じ通の *"This license does nothing to protect the licensor, and gives the licensees all permissions."* は ACD にそのまま当たる（§10.1 は You に条件を課さない）。上の 03-14 の理由と同じく、これは委員長個人の言い方で、理事会の最終動議は Fair License との重複による拒否だった。3 つの「できること」を理事会の採用した理由として扱わない（§1.459 の establish しないこと）。
 
 ### 8.2 🔴 **長さ・複雑さ・曖昧さが、承認でも却下でもない決議を生んだ（2017 秋 f2f・NOSA 2.0）**
 
@@ -618,8 +612,8 @@ impossible to determine whether or not it complies with the OSD"* と**同じ構
    `submission-reference.md` §3b が「実際に争われるのは OSD 7 だ」と書いた当の点に、
    **理事会側の言明が在る。**
 2. **同じ席で *"Essentially the same as the WTFPL license"* と言われながら承認されている。**
-   **2009 年に却下された WTFPL との違いは、条文が献呈ではなく*ライセンス*として書かれていることである**
-   （§8.1）。**ACD の §3 / §4 の並存は、この 2 つの記録の差そのものに当たる。**
+   [2015 年の議事録](https://opensource.org/meeting-minutes/minutes20151014) は ISC 由来の理解された文言を利点として挙げるが、
+   許諾の有無を 2009 年との決定的な差とは述べない（§8.1）。ACD の §3 / §4 の並存だけで、両決定の違いを説明できるとは推定しない。
 3. **「本当に使われるのか」は問われ、そして承認を止めていない**（B2）。
    *"This might be a thought experiment–is it really going to be used?"*
 

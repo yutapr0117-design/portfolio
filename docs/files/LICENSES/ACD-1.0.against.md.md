@@ -29,6 +29,7 @@ canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/
 ## How
 
 - 156 の EU 報酬の説明は、第 5 条の賃貸の放棄不能と、第 6 条の公貸の制度を分ける。6 条 3 項が加盟国に認める特定カテゴリーの施設への支払免除を落とさず、個別の支払義務を ACD の適用だけから決めない。
+#182 は、委員会の推奨を理事会の最終決定の理由へ置き換えていた箇所を訂正した。行を削らず、WTFPL の重複による拒否と ACD に残る問いを記録する。
 
 「答えられるか」ではなく「**審査者が持ち出しうるか**」を採用基準にする。分類は
 `Unanswerable by us` / `Unresolved` / `Accepted cost` / `Answered` の 4 つで、

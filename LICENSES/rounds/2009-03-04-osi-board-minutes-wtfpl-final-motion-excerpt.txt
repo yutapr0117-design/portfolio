@@ -1,0 +1,12 @@
+Source: https://opensource.org/meeting-minutes/minutes20090304
+Retrieved: 2026-11-30, direct open of the official page through the web reader.
+Position: the final motion paragraph following the Licensing Committee report and the Board's discussion.
+Scope: two short, non-contiguous excerpts, not a complete paragraph, page or byte-preserving HTML snapshot. The earlier committee recommendation is a distinct passage.
+
+----- begin verbatim excerpt: ground -----
+as redundant to the Fair License
+----- end verbatim excerpt -----
+
+----- begin verbatim excerpt: outcome -----
+Passed unanimously.
+----- end verbatim excerpt -----
