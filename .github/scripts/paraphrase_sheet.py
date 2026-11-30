@@ -37,10 +37,13 @@ L = ROOT / "LICENSES"
 # 公開面 (2026-11-30): リポジトリの外の読み手 (採用者・AI のクローラ) が最初に読む file。PR 4497 で LICENSE と llms-full.txt の §3・§6.4・
 #   §8.4・§11.2 の言い換えが 1.4 の本文から外れていたのが見つかった (LICENSES/ の外なので、この表にも入っていなかった)。読むだけで、
 #   AIO 層 (C6) の file を書き換えない
-PUBLIC = ("LICENSE", "llms-full.txt", "llms.txt", "llms_well-known.txt", ".well-known/llms.txt", "README.md", "index.html")
+PUBLIC = ("LICENSE", "llms-full.txt", "llms.txt", "llms_well-known.txt", ".well-known/llms.txt", "README.md", "index.html",
+          # 設計根拠 (2026-11-30・72 の報告): 英語の段が小文字の "section 6.4 states that …" で条を名指し、§6.4 の限りの落ちを読み手が
+          #   別に見つけた (PR 4498)。表は LICENSES/ と公開面しか読まず、小文字の section も拾わなかった
+          "docs/architecture/acd-license-rationale.md")
 # 番号の直後に数字か英字が続くもの (§1.134 の 1.13・`§1.x` の 1) は条でない
 NUM = r"\d{1,2}(?:\.\d{1,2})?(?!\.?[0-9A-Za-z])"
-REF = re.compile(r"(?:§\s?|\bSections?\s)(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|〜|–)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
+REF = re.compile(r"(?:§\s?|\bSections?\s|\bsections?\s(?=\d{1,2}\.\d))(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|〜|–)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
 STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md\)|`[^`]*\.md`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
 FILE_BEFORE = re.compile(r"\.md`?\]?\)?\s*$")
 OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
