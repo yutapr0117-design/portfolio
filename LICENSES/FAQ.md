@@ -189,7 +189,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 >   before you migrate, take advice first (`ADOPTING.md`, "What you cannot get back").
 
 **§2.6 が助けになる場面**: 今後の貢献については、貢献者が提出の時に別段の意思表示をしない限り
-本 Dedication の下で提出されたものとして扱われ、**そのために CLA のような別文書は要らない**。*（2026-11-24 訂正: 旧文は「別文書を要求できない」と書いていた。それは 1.0 と 1.1 の答えである —— その §2.6 は *"none may be required of them as a condition of the Contribution being accepted"* と書く (in ACD-1.0 and ACD-1.1)。1.2 からこの句は無く「要らない」と言うだけで、1.4 の §2.6 は *"Whether the Dedicator asks a contributor for anything else is a matter of project governance and is not addressed here."* と明示する。寄与について CLA を求めることは統治の問題である。CLA の義務の目的語は Work ではなく貢献者自身の寄与で、Dedicator が受け入れる見返りでもある（§2.6 の末文は、§2.6 の何も Dedicator に何かを受け入れる義務を負わせないと述べる）。**ただし端が 2 つ §5.2(b) の約束に反する**: (a) CLA が貢献者の Work の使い方を縛る条項（フォークしない、改変物を Dedicator にだけ許諾する、競合に使わない など）を持つとき、(b) 署名を Work の写しやリポジトリの入手の条件にするとき（§5.2(b) の *"access condition, click-through, registration requirement"*）。portfolio-5e の読み）。**逆側**: §2.6 の *"not addressed here"* の *here* は、本文の用法（*"a permission granted here"* など）では「この Dedication」と読むのが自然で、そう読むと Dedication 全体が CLA を扱わないと言い、(a)(b) の端と緊張する。それでも (a)(b) は §5.2(b) が自分の語で扱う Work についての義務と入手の条件で、*anything else* は寄与について求めるものなので、端は §5.2(b) に残る（両方の読みが残るなら §15.1 が §5.2(b) の及ぶ読みを選ぶ・`ACD-1.4-UNIQUE-READING.md` の §2.6 の CLA の行）。当初の「我々は『§2.6』と読む」は用法に合わなかったので改めた）*
+本 Dedication の下で提出されたものとして扱われ、**そのために CLA のような別文書は要らない**。*（2026-11-24 訂正: 旧文は「別文書を要求できない」と書いていた。それは 1.0 と 1.1 の答えである —— その §2.6 は *"none may be required of them as a condition of the Contribution being accepted"* と書く (in ACD-1.0 and ACD-1.1)。1.2 からこの句は無く「要らない」と言うだけで、1.4 の §2.6 は *"Whether the Dedicator asks a contributor for anything else is a matter of project governance and is not addressed here."* と明示する。寄与について CLA を求めることは統治の問題である。CLA の義務の目的語は Work ではなく貢献者自身の寄与で、Dedicator が受け入れる見返りでもある（§2.6 の末文は、§2.6 のどこも Dedicator に何かを受け入れる義務を負わせないと述べる）。**ただし端が 2 つ §5.2(b) の約束に反する**: (a) CLA が貢献者の Work の使い方を縛る条項（フォークしない、改変物を Dedicator にだけ許諾する、競合に使わない など）を持つとき、(b) 署名を Work の写しやリポジトリの入手の条件にするとき（§5.2(b) の *"access condition, click-through, registration requirement"*）。portfolio-5e の読み）。**逆側**: §2.6 の *"not addressed here"* の *here* は、本文の用法（*"a permission granted here"* など）では「この Dedication」と読むのが自然で、そう読むと Dedication 全体が CLA を扱わないと言い、(a)(b) の端と緊張する。それでも (a)(b) は §5.2(b) が自分の語で扱う Work についての義務と入手の条件で、*anything else* は寄与について求めるものなので、端は §5.2(b) に残る（両方の読みが残るなら §15.1 が §5.2(b) の及ぶ読みを選ぶ・`ACD-1.4-UNIQUE-READING.md` の §2.6 の CLA の行）。当初の「我々は『§2.6』と読む」は用法に合わなかったので改めた）*
 ただしこれは**将来の貢献**についての規律であって、**過去の貢献を遡って変えるものではない**。
 
 **貢献を受ける側の実務**: §2.6 の *"unless they state otherwise"* は記録を残さない（別段の意思が述べられた素材を Work に含める Dedicator は、それを Work に添えて識別する —— 同じ §2.6）。Apache-2.0 §5 も同じ形（*"Unless You explicitly state otherwise"*）で、承認済みの先例があるので本文は変えない。違いは費用で、ACD の放棄は寄与者にとって取り消せない。**別段の意思が述べられた貢献は、merge しないのが最も簡単である。**
@@ -414,7 +414,7 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 プロプライエタリでも、好きな条件を付けられる。copyleft のような「同じ条件で配れ」という
 要求は存在しない（§10 / §11 が「条件ではない」と繰り返すのはこのため）。
 
-ただし正確に言うと、**あなたが付けた条件は、あなたが与えるもの（ACD の部分の写しを含む）を規律するが、Dedicator が既に与えたものは狭めない**。
+ただし正確に言うと、**あなたが付けた条件は、あなたが与えるものを規律するが、Work について Dedicator が既に与えたものは狭めない**（§4.6・あなたが与えるものに ACD の部分の写しも入る、と我々は読む）。
 あなたから受け取った人も、許しを行使すれば自分の権利で You になる —— あなたが派生物に条件を付けても、
 **ACD の部分について Dedicator から受ける自由は減らない**（§4.6）。これは ACD に限らず、
 留保しない型の instrument に共通する帰結である。
