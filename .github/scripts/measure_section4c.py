@@ -88,6 +88,22 @@ def internal_references(text: str, known_clauses: set[str] | None = None) -> tup
     return found, unmeasured
 
 
+def authoritative_language_clause(text: str) -> bool:
+    """正文の言語を直接定める既知の文型を拾い、翻訳に求める表示と区別する。
+
+    >>> authoritative_language_clause('English is the authoritative language of this Dedication.')
+    True
+    >>> authoritative_language_clause('This English text prevails over any translation.')
+    True
+    >>> authoritative_language_clause('a translation that states that the English text prevails')
+    False
+    >>> authoritative_language_clause('English translations are available.')
+    False
+    """
+    return bool(re.search(r"English is the authoritative language|This English text prevails over any translation",
+                          ' '.join(text.split())))
+
+
 def main() -> int:
     ver = sys.argv[1] if len(sys.argv) > 1 else _current_draft_version()
     path = _path(ver)
@@ -137,8 +153,9 @@ def main() -> int:
     print(f"  4. internal references: {occ} ({len(refs)} clauses), unresolved: {len(dangling)}" + (f" {dangling}" if dangling else ""))
     if unmeasured:
         print(f"  4. ranges requiring review (not fully measured): {unmeasured}")
-    # 「authoritative」の語で決める (English + translation で探すと §16 の翻訳の扱いの文を拾う・初版で実測)
-    al = [k for k, v in flat.items() if "authoritative" in v.lower()]
+    # 1.5 は authoritative を使わず This English text prevails... と直接定める。
+    # 翻訳に求める表示の文 (states that the English text prevails) は正文規則そのものではない。
+    al = [k for k, v in flat.items() if authoritative_language_clause(v)]
     print(f"  5. authoritative language clause: {', '.join('§' + k for k in al) or 'none'}")
     print(f"  6. in the terms: shall {deontic['shall']} / must {deontic['must']}  (after the separator line; the status block is excluded)")
     print(f"  7. clauses: {len(clauses)}, words: {len(body.split())} (terms) / {len(text.split())} (whole file, including any status block)")
