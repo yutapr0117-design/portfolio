@@ -11,7 +11,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 
 公開アーカイブの月の写しから通を切り出し、`LICENSES/rounds/` に受領文を 1 ファイル置く一式を 1 回で行う手回しの道具。
 
-1. 月の写し（`DOSSIER_ARCHIVE_CACHE`、既定 `~/osi-archive-cache`）を pipermail の区切り行で通に分ける。件名・差出人・Date・本文の決め手（`--needle`・引用行を除いた本文の部分一致）で通を選ぶ。
+1. 月の写し（`DOSSIER_ARCHIVE_CACHE`、既定 `~/osi-archive-cache`）を pipermail の区切り行で通に分ける。件名・差出人・Date・本文の決め手（`--needle`・引用と添付を除いた本文の部分一致）で通を選ぶ。
 2. ヘッダ（Source / Retrieved / Messages / Senders / Position）と `----- begin verbatim -----` を書き、選んだ通をそのまま続ける。Retrieved の日付は月の写しの更新日時。
 3. 1,000 行を越えるなら止め、800 行を越えるなら警告する。
 4. `docs/files/` の mirror の雛形を `--what` / `--why` で書く。
@@ -41,6 +41,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 
 ヘッダと `--needle` の照合だけは改行・空白を正規化する。字下げされた `>` の引用行も本人の決め手に使わない。保存する通は LF / CRLF、末尾の改行の有無と本数、UTF-8 で復号できない bytes を保つ。`python3 -m doctest .github/scripts/add_round.py` で CRLF の折り返しヘッダと字下げ引用の対照を実行できる。
 
+`--needle` の照合には `census_decision_statements.own_text` と同じ抽出を使う。空白付きも含めた `>` / `|` の引用行を除き、Outlook の `-----Original Message-----` と MIME の `next part` 以降を照合しない。以前は行頭ぴったりの `>` しか除かず、引用された他人の文にだけ決め手がある通を `--count 1` で選べていた。CLI の 9 対照で、これら 4 形の偽選択を止め、本人の文・引用の後に書いた本人の文・通常の `>` の除外を保つことを確かめた。抽出は選択だけに使い、保存する通は引用・添付を含めたままにする。
+
 ## How (usage)
 
 ```bash
@@ -54,6 +56,7 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 
 - 通は丸ごと置く（`kept whole`）。引用も末尾の空白も切り詰めない。選んだ通の byte 列をそのまま連ねて保存する。既存の受領文は書き換えない。
 - 置く先が既に在れば止まる。上書きしない。
+- 引用の印が無い文の帰属までは機械では決めない。選んだ通と前後の文脈を読んで出典にする。
 - 引用で 1,000 行を越える通は、置かずにアーカイブの月を引く（rounds/README 規則 6）。その判断は人が行う。
 
 ## Change impact
