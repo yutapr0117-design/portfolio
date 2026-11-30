@@ -41,6 +41,8 @@ errata の番号・B の節（見出しの階層を上へ辿る）・入口の�
 
 ## Change impact
 
+B の候補は、見出しの階層に従った所属を優先する。同じ段落の別 B への言及や、既に終わった下位の B 見出しを行き先へ取り違えない。`B1 + B2` の共同節は両方を返す。所属の計算は `_lib_dossier.b_scopes` と共有し、Check 501b の照合先と揃える。
+
 - 行き先の種類（against / errata / B / 入口 / 1c）を足すときは、Check 501 の語彙（`_lib_dossier._REFLECT_VOCAB`）と揃える。
 
 ## Audience-specific notes

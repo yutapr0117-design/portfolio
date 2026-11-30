@@ -56,6 +56,8 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 ## Change impact
 
 - `python3 .github/scripts/_lib_dossier.py --self-test-register` は一時表の21対照を実行する。Check 489 から同じ対照を回し、別の節番号・別 B の行・同じ日付だけで追記があると扱う退行を止める。修正時の実資料では48追記の結果が変わらないことも比較した。
+反映の表の grep 照合は、セルに名指した B の節内に限定する。別の B の文書に同じ引用番号があるだけでは通さない。`b_scopes` は見出しの階層と先頭の B 名から各行の所属を求め、`suggest_reflection.py` と共有する。`python3 -m doctest .github/scripts/_lib_dossier.py` で、下位節の終了・共同節・本文中の別 B・無関係な後続節を確認する。
+
 - 2 つ目の file を足すときは、同じ PR で mirror doc（Check 108）・索引からの導線（Check 459）・バイトの予算の行（Check 495）を足す。
 
 ## Audience-specific notes

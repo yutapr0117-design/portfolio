@@ -197,12 +197,12 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 1.121 | against #263 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-1.0.against-2.md:58） |
 | 1.122 | against #264 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-1.0.against-2.md:59・ACD-1.0.review-outcomes.md:568） |
 | 1.126 | against #264 / against #268 / 入口（`SUBMISSION-MATERIALS.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-1.0.against-2.md:59・ACD-1.0.against-2.md:63・SUBMISSION-MATERIALS.md:230） |
-| 1.223 | B15 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS-B10.md:156） |
-| 1.224 | B15 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS-B10.md:160） |
-| 1.225 | B3 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS-EXTERNAL.md:491） |
+| 1.223 | B10 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS-B10.md:156） |
+| 1.224 | B10 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS-B10.md:160） |
+| 1.225 | B4 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS-EXTERNAL.md:491） |
 | 1.226 | 1c（`ACD-1.4.clause-reference.md`・2026-11-30 に後半を `ACD-1.4.clause-reference-2.md` へ移した） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-1.4.clause-reference.md:218・ACD-1.4.clause-reference.md:219） |
 | 1.227 | 1c（`ACD-1.4.clause-reference.md`・`ACD-1.4-THIRD-CLARITY-TRIAL.md`） / B1 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-1.4.clause-reference.md:61・ACD-1.4-THIRD-CLARITY-TRIAL.md:43・ACD-OSI-BOTTLENECKS-EXTERNAL.md:300） |
-| 1.228 | B1 / B2 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS-EXTERNAL.md:324・ACD-OSI-BOTTLENECKS.md:392） |
+| 1.228 | B13 / B2 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS-EXTERNAL.md:324・ACD-OSI-BOTTLENECKS.md:392） |
 | 1.229 | B10 / against #328 / 入口（`OSI-APPROVAL-PLAN.md`・`SUBMISSION-MATERIALS.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-1.0.against-2.md:123・ACD-1.0.submission-osd.md:258・ACD-OSI-BOTTLENECKS-B10.md:136・OSI-APPROVAL-PLAN.md:157） |
 | 1.230 | 入口（`REVISION-PROTOCOL.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・REVISION-PROTOCOL.md:406） |
 | 1.231 | B11 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS-EXTERNAL.md:227） |
@@ -210,9 +210,9 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 1.233 | B2 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS-EXTERNAL.md:326） |
 | 1.234 | B1 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS-EXTERNAL.md:296） |
 | 1.235 | B6 / against #328 / 入口（`OSI-APPROVAL-PLAN.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-1.0.against-2.md:123・ACD-1.0.submission-osd.md:297・ACD-OSI-BOTTLENECKS.md:221・OSI-APPROVAL-PLAN.md:157） |
-| 1.236 | B10 / B12 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS.md:537） |
+| 1.236 | B12 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS.md:537） |
 | 1.237 | B2 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-OSI-BOTTLENECKS-EXTERNAL.md:324） |
-| 1.238 | 1c（`ACD-1.4-THIRD-CLARITY-TRIAL.md`） / B15 / B6 / 入口（`REVISION-PROTOCOL.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-1.4-THIRD-CLARITY-TRIAL.md:19・ACD-OSI-BOTTLENECKS-B10.md:138・ACD-OSI-BOTTLENECKS.md:224・REVISION-PROTOCOL.md:426） |
+| 1.238 | 1c（`ACD-1.4-THIRD-CLARITY-TRIAL.md`） / B10 / B6 / 入口（`REVISION-PROTOCOL.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-1.4-THIRD-CLARITY-TRIAL.md:19・ACD-OSI-BOTTLENECKS-B10.md:138・ACD-OSI-BOTTLENECKS.md:224・REVISION-PROTOCOL.md:426） |
 | 1.239 | 1c（`ACD-1.4.clause-reference.md`） / B1 / B2 / B6 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-1.4.clause-reference.md:218・ACD-OSI-BOTTLENECKS-EXTERNAL.md:298・ACD-OSI-BOTTLENECKS-EXTERNAL.md:328・ACD-OSI-BOTTLENECKS.md:224） |
 | 1.240 | against #320 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-1.0.against-2.md:115） |
 | 1.241 | 1c（`ACD-1.4-THIRD-CLARITY-TRIAL.md`） / 入口（`REVISION-PROTOCOL.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-9b・ACD-1.4-THIRD-CLARITY-TRIAL.md:92・REVISION-PROTOCOL.md:279） |
