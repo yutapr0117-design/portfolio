@@ -378,7 +378,7 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
     for sec, (b, a) in changed.items():
         gone = _grams(b, k) - _grams(a, k)
         for g in gone:
-            grams[g] = (sec, g not in rest)
+            grams.setdefault(g, []).append((sec, g not in rest))
     # 外した句の代名詞を先行詞へ置き換えた言い換え (2026-11-12・portfolio-aa が T56 で見つけた穴): 記録は
     #   "alongside them" を "alongside the licences" と書く。代名詞の直前の語 + (冠詞) + 変更前の条にある複数名詞
     _pron = {}
@@ -399,11 +399,12 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
         for ln, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             hit = None
             for g in _gram_list(line, k):
-                if g in grams:
-                    sec, strong = grams[g]
+                for sec, strong in grams.get(g, []):
                     if strong or re.search(r"(?<![\d.])" + re.escape(sec) + r"(?![\d])", line):
                         hit = (g, sec, strong)
                         break
+                if hit:
+                    break
             if hit:
                 g, sec, strong = hit
                 tier = "外した語の引用" if strong else "条から外した語 (本文の他所に残る) を、条番号つきで引く"
