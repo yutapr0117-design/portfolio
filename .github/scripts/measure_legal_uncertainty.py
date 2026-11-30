@@ -47,9 +47,16 @@ KEYS = ("Q", "P", "J", "E", "R", "R①", "R②", "R③", "狭まった", "J出�
 def sections(text: str) -> set[int]:
     """§ の参照を節番号の集合に畳む。"§12.1 to §12.5" と "Sections 3 to 8" は範囲として広げる。"""
     out = set()
-    for a, b in re.findall(r"§\s?(\d+)(?:\.\d+)?(?:\([a-z]\))?\s*(?:to|〜|–|-)\s*§?\s?(\d+)", text):
-        out |= set(range(int(a), int(b) + 1))
-    out |= {int(n) for n in re.findall(r"§\s?(\d+)", text)}
+    part = r"\d+(?:\.\d+)?(?:\([a-z]\))?"
+    for match in re.finditer(r"(?:§\s*|\bSections?\s+)(" + part + r"(?:\s*(?:,|、|・|and|or|to|〜|–|-)\s*§?\s*" + part + r")*)", text, re.I):
+        group = match.group(1)
+        refs = list(re.finditer(part, group))
+        for i, ref in enumerate(refs):
+            n = int(re.match(r"\d+", ref.group(0)).group(0))
+            out.add(n)
+            if i and re.search(r"\bto\b|[〜–-]", group[refs[i - 1].end():ref.start()], re.I):
+                a = int(re.match(r"\d+", refs[i - 1].group(0)).group(0))
+                out.update(range(a, n + 1))
     return {n for n in out if 1 <= n <= 16}
 
 
@@ -91,6 +98,10 @@ def open_items(read) -> set[tuple[str, int, str]]:
 def baseline_items() -> tuple[str, set] | tuple[None, set]:
     """基準線を置いた commit (LEGAL-UNCERTAINTY.md を足した commit) の時点の開いている問い。浅い clone では None。"""
     try:
+        shallow = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--is-shallow-repository"],
+                                 capture_output=True, text=True, check=True).stdout.strip()
+        if shallow != "false":
+            return None, set()
         h = subprocess.run(["git", "-C", str(ROOT), "log", "--diff-filter=A", "--format=%h", "--",
                             "LICENSES/LEGAL-UNCERTAINTY.md"], capture_output=True, text=True, check=True).stdout.split()
         if not h:
@@ -203,8 +214,14 @@ def scan_uncovered() -> tuple[int, list[str]]:
     0 を保つ型なので、出たら必ず受けていない側に数える。返り値: (候補の数, 受けていない候補の list)。
     子の走査が失敗したときは例外を返す。走査できなかったことを「候補 0」と数えない。
     """
-    out = subprocess.run([sys.executable, str(ROOT / ".github/scripts/scan_draft_ambiguity.py")],
-                         capture_output=True, text=True, check=True).stdout
+    try:
+        result = subprocess.run([sys.executable, str(ROOT / ".github/scripts/scan_draft_ambiguity.py")],
+                                capture_output=True, text=True, check=True, timeout=60)
+    except subprocess.SubprocessError as exc:
+        raise RuntimeError(f"scan_draft_ambiguity failed: {exc}") from exc
+    if result.returncode or not re.search(r"^## \(a\) ", result.stdout, re.M):
+        raise RuntimeError(f"scan_draft_ambiguity failed or returned no report (rc={result.returncode}): {result.stderr.strip()[:160]}")
+    out = result.stdout
     u = next(iter(sorted(L.glob("ACD-1.*-UNIQUE-READING.md"))[-1:]), None)
     rows = [(set(re.findall(r"(\d+\.\d+)", m.group(1))), m.group(0).lower())
             for m in re.finditer(r"^- (§[^|]+?) \|(.*)$", u.read_text(encoding="utf-8") if u else "", re.M)]
@@ -293,7 +310,89 @@ def baseline() -> dict[int, dict[str, int]]:
     return out
 
 
+def measurement_self_test() -> tuple[int, list[str]]:
+    """実入力と実子プロセスで未測定の基準線を書かないことを確認する。台帳はすべて一時ファイル。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    cases = ("zero", "unresolved", "missing-ledger", "missing-heading", "empty-ledger", "malformed-row",
+             "child-failed", "child-empty", "missing-source")
+    bad = []
+    for case in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            lic = root / "LICENSES"
+            lic.mkdir()
+            for name in ("QUESTIONS-FOR-COUNSEL.md", "QUESTIONS-FOR-PRACTITIONERS.md"):
+                (lic / name).write_text("Synthetic questions.\n", encoding="utf-8")
+            (lic / "ACD-1.5-DRAFT.txt").write_text("fixture\n" + "-" * 80 + "\n  1.1 Synthetic clause.\n", encoding="utf-8")
+            ledger = lic / "LEGAL-UNCERTAINTY.md"
+            original = "<!-- BASELINE-DATA\n1 " + " ".join("9" for _ in KEYS) + "\n-->\n"
+            ledger.write_text(original, encoding="utf-8")
+            unique = "## 19. Synthetic reading\n- §1.1 | 別の読み: Synthetic choice | 一意 | 根拠: §1.2.\n"
+            if case == "missing-heading":
+                unique = unique.replace("## 19.", "## 20.")
+            elif case == "empty-ledger":
+                unique = "## 19. Synthetic reading\n"
+            elif case == "malformed-row":
+                unique = "## 19. Synthetic reading\n- §1.1 | malformed row\n"
+            if case != "missing-ledger":
+                (lic / "ACD-1.4-UNIQUE-READING.md").write_text(unique, encoding="utf-8")
+            if case == "missing-source":
+                (lic / "ACD-1.4-THIRD-CLARITY-TRIAL.md").write_text(
+                    "## 18. Synthetic sources\n- §1.1 | 命題: Synthetic | ③ | 状態: 出典あり | 法源: rounds/missing.txt\n", encoding="utf-8")
+            scripts = root / ".github/scripts"
+            scripts.mkdir(parents=True)
+            report = "## (a) synthetic scan\n" + ("- §1.1「ambiguous」\n" if case == "unresolved" else "")
+            child = "raise SystemExit(7)\n" if case == "child-failed" else "pass\n" if case == "child-empty" else f"print({report!r})\n"
+            (scripts / "scan_draft_ambiguity.py").write_text(child, encoding="utf-8")
+            output = io.StringIO()
+            with patch.multiple(sys.modules[__name__], ROOT=root, L=lic, LEDGER=ledger), contextlib.redirect_stdout(output):
+                code = main(["--pin"])
+            complete = case in ("zero", "unresolved")
+            changed = ledger.read_text(encoding="utf-8") != original
+            if code != (0 if complete else 1) or changed != complete or ("基準線を書き込んだ" in output.getvalue()) != complete:
+                bad.append(f"measurement self-test {case}: rc={code}, baseline_changed={changed}")
+            if case.startswith("child-") and "# scan_draft_ambiguity の候補のうち" in output.getvalue():
+                bad.append(f"measurement self-test {case}: unavailable candidates were reported as measured")
+    return len(cases), bad
+
+
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        from unittest.mock import patch
+        cases = [("Sections 3 to 8", set(range(3, 9))), ("§12.1 to §12.5", {12}),
+                 ("Sections 8.1 and 12.1", {8, 12}), ("§8.1・12.1", {8, 12}), ("§18", set())]
+        for text, expected in cases:
+            if sections(text) != expected:
+                raise SystemExit(f"self-test failed: section references {text!r}")
+        read = lambda name: "| E999 | §8.1 | open |" if name == ERRATA_FILES[0] else ""
+        if open_items(read) != {("E", 8, "E999")}:
+            raise SystemExit("self-test failed: historical errata came from the working tree")
+        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, "true\n", "")):
+            if baseline_items() != (None, set()):
+                raise SystemExit("self-test failed: shallow history treated as an original baseline")
+        for code, output in [(2, ""), (0, "")]:
+            with patch("subprocess.run", return_value=subprocess.CompletedProcess([], code, output, "scanner error")):
+                try:
+                    scan_uncovered()
+                except RuntimeError:
+                    pass
+                else:
+                    raise SystemExit("self-test failed: unavailable scan reported as zero candidates")
+        with patch("subprocess.run", side_effect=subprocess.TimeoutExpired("scanner", 60)):
+            try:
+                scan_uncovered()
+            except RuntimeError:
+                pass
+            else:
+                raise SystemExit("self-test failed: scanner timeout was not reported as unavailable")
+        measured, bad = measurement_self_test()
+        if bad:
+            raise SystemExit("\n".join(bad))
+        print(f"self-test: {len(cases) + 5 + measured} passed")
+        return 0
     if argv and argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0
@@ -326,6 +425,8 @@ def main(argv: list[str]) -> int:
             print(f"#   + {x[0]} §{x[1]} {x[2][:50]} {SNIP.get(x[2], '')[:40]}")
         for x in gone:
             print(f"#   − {x[0]} §{x[1]} {x[2][:50]} {SNIP.get(x[2], '')[:40]}")
+    else:
+        print("# 基準線の commit の履歴を確認できないため、問いの追加・消失の比較は未測定")
     print(f"# ③ の行で行き先（問い N / jurisdictions / 法律家）を書いていない行: {len(NO_DEST)}"
           "（語では消せない不確実性が第 18 節にだけ在り、台帳の Q / J に数えられない）")
     for x in NO_DEST:
@@ -345,7 +446,7 @@ def main(argv: list[str]) -> int:
     print(f"# §19 に行の無い条: {len(MISSING19)} / {c19['条']}（全条を見たと言うには 0）: " + ", ".join("§" + x for x in MISSING19))
     try:
         n_scan, un_scan = scan_uncovered()
-    except (OSError, subprocess.CalledProcessError) as exc:
+    except (OSError, subprocess.SubprocessError, RuntimeError) as exc:
         errs.append(f"scan_draft_ambiguity を完了できない（候補数は未測定）。単体で走査をやり直す: {exc}")
     else:
         print(f"# scan_draft_ambiguity の候補のうち §19 の行が語で受けていないもの: {len(un_scan)} / {n_scan}（[帯の人]・候補を見たと言うには 0）: " + ", ".join(un_scan))
