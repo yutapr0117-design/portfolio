@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/read_thread.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/AS-OF.md / LICENSES/THREAD-CANDIDATES.txt
 ---
 
@@ -22,7 +22,10 @@ census の会話 1 本（`--start` は会話の始まりの日付、`--subject` 
 ## How
 
 会話の切り方は `census_decision_statements.conversations()` をそのまま使う（読了の記録と同じ会話の単位になる）。
-アーカイブの写しは `DOSSIER_ARCHIVE_CACHE`。CI には入れない（入力は手元の写し）。
+件名は開始日と合わせて完全一致を優先する。省略した件名は、その開始日に一致する候補が 1 本だけの場合に使う。
+複数候補や照合語の無い件名では STOP し、先に見つかった別の会話を黙って表示しない。
+アーカイブの写しは `DOSSIER_ARCHIVE_CACHE`。実アーカイブを読む処理は CI に入れない（入力は手元の写し）。
+会話の選択は、完全一致・一意の省略・同日複数候補・別の日・空の照合語の対照を Check 498 で毎回検査する。
 
 ## Constraints
 

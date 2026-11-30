@@ -178,8 +178,12 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 >
 > Three things are worth saying plainly:
 >
-> - **Applying this does not reach past distributions.** Copies already released under the
->   old licence stay under it. Recipients keep what they were given.
+> - **Applying this does not take away permissions already given.** Recipients keep their
+>   earlier permissions. But ACD can give them additional permissions in the same material:
+>   the Work is the material you apply it to, not a particular copy (Section 1.3), and Sections 2.1,
+>   2.3 and 4.1 do not require them to obtain a new copy or accept the new licence.
+>   This does not dedicate another person's rights (Section 2.7), erase obligations owed to
+>   that person, or decide the separate question about accrued claims below.
 > - **Applying this is irrevocable** (Section 2.2), and Section 2.5 says the Dedicator will
 >   not argue that, for want of consideration or formality, it is revocable or ineffective. If you are not certain, do not apply it yet.
 > - **Applying this may also give up claims for earlier uses.** Section 3.2 makes the surrender in Section 3.1, and any waiver under Section 3.3, for the full term, and has it include
@@ -198,9 +202,12 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A14. 輸出規制・制裁法との関係は
 
-> **English:** This instrument grants intellectual-property permissions and nothing else.
-> Export control, sanctions, and similar public-law obligations are not the Dedicator's to
-> grant or to waive. Section 11.4 states the shape of that limit: the Dedication, in respect of
+> **English:** This instrument does not clear export control, sanctions, or similar
+> public-law obligations. It addresses the Dedicator's rights and promises about the
+> Dedicator's own conduct; Section 5.2 also authorises circumvention of specified measures
+> and waives the Dedicator's power to forbid it, to the fullest extent the law permits.
+> Those provisions do not give the Dedicator authority to waive public-law obligations.
+> Section 11.4 states the shape of the rights limit: the Dedication, in respect of
 > the Work, reaches Covered Rights, the patent claims Section 8 reaches, and Moral Rights to the
 > extent stated in Section 12; *"It reaches nothing else, save that the covenants in Section 5
 > are promises about the Dedicator's own conduct and are not limited by this sentence."*
@@ -376,10 +383,10 @@ Dedicator は権利を持つ限りの者なので、日本・米国の職務著�
 
 ### A22. コード以外（画像・音声・埋め込みメタデータ）も対象か。第三者の資産はどうなるか
 
-**このリポジトリが同梱している資産は、すべて ACD-1.4 の対象である。** §1.3 の "Work" は
-source / object / documentation に加えて **data / metadata / audiovisual** を明示的に含む定義
-なので、コードと非コードで扱いが分かれることはない。実測（2026-08-27）で追跡対象の資産は
-4 件だけである。
+**媒体だけで ACD-1.4 の対象外になるわけではない。** §1.3 の "Work" は
+source / object / documentation に加えて **data / metadata / audiovisual** を明示的に含む。
+ただし、対象は適用通知が指す素材で、許諾が届くのは Dedicator が持つ権利までである（§2.7）。
+次の画像・音声は root の `LICENSE` が対象に含める。**この表は第三者の資料を含む全ファイルの権利確認ではない。**
 
 | 資産 | 扱い |
 |---|---|
@@ -395,16 +402,15 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 その主張自体を壊す。剥がす・書き換える・別の作品へ移すことも自由で、条件は課さない
 （§10 / §11 が「条件ではない」と繰り返すとおり）。ただし、Dedicator が書いた・推奨したと偽る表示は §11.3 のとおり献呈の届く外に残る（2026-11-29 に 1.4 の本文に当てて直した）。
 
-**一方、同梱していない第三者の資産には及ばない。これは制限ではなく、及ぼしようがないという
-事実である。** 具体的には Web フォント（`fonts.googleapis.com` / `fonts.gstatic.com` から
-実行時に読み込む）で、**リポジトリには 1 バイトも入っていない**。したがって ACD が
-それらの権利を許諾することはあり得ず、利用者は提供元の条件に従う。逆に言えば、この
-リポジトリを丸ごと複製しても第三者資産の権利問題は発生しない —— 複製しているのは
-「そこへの参照」だけだからである。
+**第三者の権利には、同梱されているかどうかにかかわらず及ばない。** このリポジトリには
+`LICENSES/rounds/` に他の人の公開メッセージ等の写しがあり、root の `LICENSE` はこれを明示的に除外する。
+`REUSE.toml` も同じ範囲を `NOASSERTION` とし、このリポジトリからの許諾を主張していない。
+リポジトリを丸ごと複製する場合、この資料も含まれるので、ACD の通知だけで複製や再配布の可否は決まらない。
+また、Web フォント（`fonts.googleapis.com` / `fonts.gstatic.com` から実行時に読み込む）は
+同梱していない第三者資産であり、その利用は提供元の条件を確認する必要がある。
 
-**確かめ方**: `git ls-files` で追跡対象の資産を数え、`index.html` の外部参照ホストを見れば、
-同梱されているものと参照しているだけのものは 1 分で切り分けられる。ライセンスの主張を
-信じる必要はなく、**実測で確認できる**形にしてある。
+**確かめ方**: `git ls-files` と `index.html` の外部参照で同梱と参照を区別し、
+`LICENSE`・`REUSE.toml` と個々の資料の出典で適用範囲を確認する。ファイルの一覧や媒体の種類だけでは、権利の帰属は確定しない。
 
 **Application (ACD-1.4).** An editor dedicates the index and selection of a catalogue. Does that also dedicate each image supplied by an outside photographer? The compilation and the underlying images are separate objects of rights. Identify the material the notice covers, then identify each right the editor actually holds. A compilation-level notice supplies neither the photographer's ownership nor their consent. [§1.3](ACD-1.4.txt#L79-L82) [§2.7](ACD-1.4.txt#L184-L188)
 
@@ -439,11 +445,11 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 その部分についてまで「権利を留保しない」と宣言できるわけではない（§2.7 が他の権利者の
 権利に触れず、§6.2 が他の権利者の留保を覆さないと述べるとおり）。
 
-**現時点でこの区別が問題にならない理由**も述べておく。このリポジトリの実装コードは
-**すべて AI が生成し、人間はコードを 1 行も書いていない**（C5）。外部からの pull request は
-受け入れていないので、取り込まれた第三者の著作物は存在しない。将来受け入れるなら、
-その時点で「どの部分が誰の寄与か」を記録する必要が生じる —— **いま無いから書いていない
-のではなく、いま無いことを確かめたうえで書いていない**。
+**このリポジトリでも、実装コードと資料アーカイブは分けて考える。** 実装コードは
+**すべて AI が生成し、人間はコードを 1 行も書いていない**（C5）。しかし、AI による実装という
+制作過程は、リポジトリ内に第三者の著作物が無いことの証明ではない。
+`LICENSES/rounds/` には第三者の言葉を保存しており、その権利を ACD で許諾していない（A22）。
+引用・記録のための収録と、§1.9 の Contribution として献呈された素材の受入れを混同しない。
 
 **Application (ACD-1.4).** A project invites three contributors to a private repository that offers the Work with an ACD notice. Is a patch excluded just because the public cannot see the repository? The definition includes a recipient that offers the Work to those invited to contribute. A patch sent for inclusion can qualify there. A private note offered solely for discussion is expressly excluded even if sent to the same repository. [§1.9](ACD-1.4.txt#L121-L128)
 
@@ -470,9 +476,10 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 
 **同じ理由が、逆の向きにも働く（2026-11-12 に足した）。** 献呈が契約でないことは、消費者保護法が当たらない理由になりうる一方で、免責そのものが受領者を縛らない理由にもなりうる。受け入れの行為を求めない形（§2.3・1.0 から同じ）について、OSI の委員長は 2002 年に *"From what various legal scholars tell me, a non-contractual license (such as the GPL) cannot cause you to give up your warranty rights. Only a contract can do that."* と書き、同じ年に Rod Dixon 氏（署名に J.D., LL.M.）は同意の表示が無いことを理由に条項を争いやすいと述べ、2015 年に Lawrence Rosen 氏は *"Indeed, some courts will NOT enforce a license that has NOT been seen and approved by the licensee."* と書いた（`review-readings.md` §1.180・§1.190、`against.md` #321）。**免責は受け入れを要らない形で書かれていて、効き方は法域による** —— これがこの問いへの正確な答えである。**逆側**: GPL をはじめ同意を求めない承認済みライセンスも保証を否認しており、ACD だけの問題ではない。受け入れの手順を求めることは OSD 10 が退けている。
 
-**利用者にとっての実務的な帰結は 1 つだけ。** 無保証条項がどこまで効くかに関わらず、
-**この作品は無保証で提供されている**。重要な用途に使うなら、自分で検証する。それは
-ライセンスの文言ではなく、他人が書いたものを使うこと自体の性質である。
+**利用者にとっては、無保証の表示とその効力を分けて考える。** §13.1 は無保証で提供する
+という表示であって、その文を置けば法が認めない保証排除まで有効になるわけではない。
+無保証条項や免責が効かない範囲では、適用法が認める保証・責任・救済が残りうる。重要な
+用途では自分でも検証することが有用だが、それは残る法的保護を放棄することではない。
 
 **逆に、Dedicator にとっての帰結。** 一部の法域で免責が制限されても、§14.2 により条項全体が
 倒れるのではなく、その責任だけが法の認める範囲に戻る。これは §15 の可分性（severability）と
@@ -529,10 +536,10 @@ ACD は前者を放棄しているだけで、後者には触れていないし�
 つまり「1 人が単独で全体を献呈できるか」は法域ごとの問いで、ここでは答えない
 （`ACD-1.0.jurisdictions.md` が結論ではなく問いを置いているのと同じ姿勢）。
 
-**このリポジトリの場合は単純である。** 実装コードはすべて AI が生成し、人間はコードを
-1 行も書いていない。外部からの pull request は受け入れておらず、取り込まれた第三者の
-著作物は存在しない（A23 と同じ事実）。したがって権利者は 1 人で、上の複雑さはここでは
-発生しない —— **他所で適用する人には発生しうる**ので、この節がある。
+**このリポジトリの C5 から、権利者が 1 人だとは結論しない。** AI による実装という
+制作過程と、どの権利が存在して誰に帰属するかは別の問いである（§9・§13.2）。
+`LICENSES/rounds/` に保存した第三者の言葉は、このリポジトリの献呈から除外している（A22・A23）。
+採用者は、実装者の人数や生成方法から推測せず、対象素材ごとの権利と適用通知を確認する。
 
 ### A27. 適用した人が亡くなったら／会社が売却・破産したら、受け取った許諾はどうなるか
 
@@ -557,10 +564,11 @@ ACD は前者を放棄しているだけで、後者には触れていないし�
 
 **VARA の権利にも、施行前の著作物への例外がある。**17 U.S.C. §106A(d)(2) は、VARA の施行日（Visual Artists Rights Act of 1990 §610(a) の定める日）より前に作られ、その日までに著作者から所有権が移転されていない視覚芸術の著作物については、VARA の権利は §106 の権利と同範囲で、§106 の権利と同時に消滅するとする。すなわち施行前の著作物では、VARA の権利は著作者の生存期間ではなく §106 の権利の存続期間に連動する。§106A の逐語は https://www.law.cornell.edu/uscode/text/17/106A（別の AI（Muse）が 2026-11-29 に確かめたと書く・rounds/ に写しは無い）。
 
-**受け取る側にとっての実務的な帰結。** 権利者が変わったからといって、既に受け取った permission
-を確かめ直す必要はない。確かめる意味があるのは「そもそも適用時点で Dedicator がその権利を
-持っていたか」で、それは §2.7（保有する権利にのみ及ぶ）と §13.2（無保証）の話であり、
-承継とは別の論点である。
+**受け取る側にとっての実務的な帰結。** 権利者の変更だけを理由に、ACD が新たな受け入れや
+許可の取り直しを要求することはない（§2.3・§2.8）。ただし、これは特定の承継人に必ず対抗
+できるという意味ではない。「Dedicator がその権利を持っていたか」（§2.7・§13.2）に加え、
+承継人への効力・優先関係は適用法による。`ADOPTING.md` の署名・記録・後の譲受人の説明も
+参照し、権利関係が争われた場合はその法域で確認する。これらは ACD が加える利用条件ではない。
 
 **Application (ACD-1.4).** A reseller receives a copy through two intermediaries and wants to rely on a covenant. Must it show a direct transfer from the Dedicator? Section 5.3 names direct and indirect recipients and identifies the covenants covered. Reliance as an intended beneficiary depends on the effect local law gives it. Sections 3 and 4 operate in the recipient's favour independently of Section 5.3. [§5.3](ACD-1.4.txt#L324-L329)
 
@@ -737,9 +745,9 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 ### A35. 不行使の約束は許諾と同じか
 
-> **English (ACD-1.4):** In substance, yes, in the patent cases: a covenant not to sue is treated as a licence, and a public statement of non-enforcement is treated as consent. But none of the three cases decides whether a gratuitous public promise is irrevocable. Section 5.1 is the covenant; Section 2.2 states it is irrevocable, and Section 2.5 states the reliance the Dedication is made to induce. Whether a court treats that as enough, where no consideration was given, is unverified.
+> **English (ACD-1.4):** In substance, yes, in the patent cases: a covenant not to sue is treated as a licence, and a public statement of non-enforcement is treated as consent. But none of the three cases decides whether a gratuitous public promise is irrevocable. Section 8.6 is the patent covenant, tied to the claims and acts Sections 8.1 and 8.4 reach; Section 5.1 expressly excepts patent infringement from its general claim covenant. Section 2.2 states the Dedication is irrevocable, and Section 2.5 states the reliance it is made to induce. Whether a court treats that as enough, where no consideration was given, is unverified.
 
-**実質は同じと扱われるが、無償の場合の取消不能性はどの判決も決めていない。** 米国の特許法では、不行使の約束は非独占の許諾と等価とされる。英国の特許法では、公の不行使の言明は侵害の抗弁になる「consent」とされる。ACD-1.4 の §5.1 は不行使の約束、§2.2 は撤回不能の表示、§2.5 は依拠の意図と禁反言の約束である。この答えは **確定した ACD-1.4 の文**についてのもの（2026-11-23 に凍結した本文で引用を確かめた）。
+**実質は同じと扱われるが、無償の場合の取消不能性はどの判決も決めていない。** 米国の特許法では、不行使の約束は非独占の許諾と等価とされる。英国の特許法では、公の不行使の言明は侵害の抗弁になる「consent」とされる。ACD-1.4 の特許不行使の約束は §8.6 で、§8.1・§8.4 が届く請求項と行為に対応する。§5.1 の一般の請求についての約束は特許侵害を除外して §8 を指す。§2.2 は献呈の撤回不能の表示、§2.5 は依拠の意図と禁反言の約束である。この答えは **確定した ACD-1.4 の文**についてのもの（2026-11-23 に凍結した本文で引用を確かめた）。
 
 - **米国・特許——TransCore**: *TransCore, LP v. Electronic Transaction Consultants Corp.*, 563 F.3d 1271, 1275–76 (Fed. Cir. 2009)。*"A patent license agreement is in essence nothing more than a promise by the licensor not to sue the licensee."* —— *"a non-exclusive patent license is equivalent to a covenant not to sue"*。両者はともに *"authorizations"* である。根拠は、特許権者は実施の積極的な権利を与えることはできず、訴えからの自由しか与えられないことである。我々の写し（`rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt`）に在るのは *"a non-exclusive patent license is equivalent to a covenant not to sue"* だけで、ほかの 2 つの引用と根拠の説明は別の AI（Muse）の PR 4887 が判決から引くもの —— 判決の本文は我々は読んでいない（Justia と CourtListener は 2026-11-30 に 403）。
 - **米国・最高裁——De Forest**: *De Forest Radio Tel. & Telegraph Co. v. United States*, 273 U.S. 236, 241–242 (1927)。*"No formal granting of a license is necessary in order to give it effect. Any language used by the owner of the patent or any conduct on his part exhibited to another, from which that other may properly infer that the owner consents to his use of the patent in making or using it, or selling it, upon which the other acts, constitutes a license, and a defense to an action for a tort."* —— 方式は要らず、相手が依拠して行為したことが許諾の成立の要素である。無償か有償かは *"must, of course, depend upon the circumstances"* とされる（引用は `rounds/2026-11-30-us-de-forest-1927-implied-licence-snapshot.txt` の写しに当てた）。
@@ -747,7 +755,7 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 - **⚠ 逆側——3 つの判決のいずれも、無償の公の約束が取消不能であるとは判断していない**: TransCore の約束は 450 万ドルの和解金と交換のもので、対価があった。De Forest では、許諾者は補償を後の精算に回していた（*"only postponing to subsequent settlement what reasonable compensation, if any, it might claim for its license"*）ので、無償の許諾が取消不能であることは判断されていない。Moderna では、¶186 で *"consent is perfectly capable of being given and then withdrawn"* とされ、2022-03-07 の言明による撤回が認められた。¶197 は、契約があれば consent に「取消不能性という付加的な次元」が生じうるとするが、Moderna の言明にはその次元が無かった。¶14 では、Pfizer/BioNTech は *"they advance no case to the effect that, in manufacturing a COVID-19 vaccine, they acted or relied on or were induced by the Pledge"* と、依拠して行為したとの主張を立てないと認めている（我々の写しに在る）。
 - **⚠ 逆側——TransCore の系統そのものの読みにくさ**: のちに委員長になった McCoy Smith 氏（2026-01〜）は、当時 Intel で BSD+Patent を提出した立場で、*"I find the Transcore line of cases, considered together, quite murky on how one determines when, and of what scope, an implied patent license exists"* と書いた（`license-review` 2016-01-21）。論じたのは黙示の特許の許諾の範囲で、約束の撤回ではないが、上の「実質は同じ」を TransCore の 1 句だけで支えるのは強すぎるという向きの材料になる。アーカイブ全体で、Moderna の誓約の撤回や、公の特許の誓約の撤回可能性を論じた通は見つかっていない（cb の採掘・2026-11-30）。
 - **英国・著作権では未確認**: 英国の著作権法で covenant not to sue が CDPA 1988 s.90(4) の「licence」に当たり、後継者を拘束するかは未確認である。Moderna は特許法 s.60 の事案で、著作権の事案ではない。
-- **1.5 草案では**: 草案の 2.5 が同じ不行使の約束を置き、2.2 が許諾、2.3 が特許の許諾、2.4 が許諾を撤回不能（irrevocable）とし、7.1 が献呈そのものを撤回不能とする。TransCore の等価性の整理は、草案が許諾と約束を並べることの支えになる。
+- **1.5 草案では**: 草案の 2.5(b) が特許不行使の約束を置き、2.5(a)・(c)・(d) は別の権利・請求を扱う。2.2 が Covered Rights の許諾、2.3 が特許の許諾、2.4 が許諾を撤回不能（irrevocable）とし、7.1 が献呈そのものを撤回不能とする。TransCore の等価性の整理は、草案が許諾と約束を並べることの支えになる。
 
 **これは法律の助言ではない。** 法的レビューは受けていない。
 
