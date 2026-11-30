@@ -23,7 +23,9 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る
 
 ---
 
-### B.1a 送り状の代替形（短い header 版・参考）
+### B.1a 送り状の代替形（ACD-1.0 当時の参考例）
+
+以下の件名・本文リンク・使用例は 1.0 当時のもの。現行の提出候補は [ACD-1.4](ACD-1.4.txt) であり、リポジトリへの適用版と適用期間は [ルートの通知](../LICENSE) に記載されている。
 
 **Subject:** For Approval: Autonomous Commons Dedication 1.0 (ACD-1.0)
 
