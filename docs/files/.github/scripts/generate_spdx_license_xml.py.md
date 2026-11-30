@@ -36,7 +36,6 @@ SPDX への収録が受理されると提出者は **XML とテストテキス�
   SPDX の照合規則を §16.4 が禁じるという意味ではない。照合用タグは表記の識別を定め、改変本文の頒布を許可しない。
   Work に添える通知の Full text URL には `<alt>` を使う。公式根拠は `docs/architecture/acd-license-rationale.md` §9。
 - **preamble を落とさない。** 現行生成器はこれも含めて保存する。SPDX の照合は定められた非実質的な差を扱い、ファイル全体の byte 一致を求めるものではない。
-
 - **ライセンス本文には `<optional>` / `<alt>` によるマッチング緩和を使わない。** ACD-1.0 §16.4 が
   「識別子は一つの固定テキストを指す」と定めており、変異を許す表現はその設計と矛盾する。
 - Work に添える通知の Full text URL は可変なので、`standardLicenseHeader` では `<alt>` を使う。
