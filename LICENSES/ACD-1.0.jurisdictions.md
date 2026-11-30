@@ -471,8 +471,7 @@ levy, or royalty** arising from any use of the Work."*
 > 2. **The right to obtain an equitable remuneration for rental cannot be waived by authors or
 > performers.**"*
 
-**同第 6 条（公貸権）**: 加盟国は貸与の排他権を制限できるが *"**provided that at least authors
-obtain a remuneration for such lending**"*。
+**同第 6 条（公貸権）は第 5 条の賃貸報酬と分ける（2026-11-30 訂正）**: [官報本文の WIPO Lex 掲載](https://www.wipo.int/wipolex/en/legislation/details/5815)を全項照合した。6 条 1 項は、少なくとも著作者が報酬を得ることを条件に公貸の排他権からの例外を認め、2 項は録音物・映画・プログラムについて排他権を適用しない場合の報酬を定める。ただし、**3 項は加盟国が特定のカテゴリーの施設を 1・2 項の報酬の支払いから免除することを認める**。すべての公貸について例外なく報酬の支払いを要すると読んではいけない。国内法が適法に設けた免除の対象施設なら支払義務がない場合があるが、ACD の適用それ自体を指令上の免除とは扱わない。第 5 条の賃貸報酬の放棄不能と、第 6 条の公貸の制度・施設免除は異なる規則であり、具体的な施設の支払義務は国内実装に当てて確認する。
 
 ### なぜ ACD に当たりうるのか
 
