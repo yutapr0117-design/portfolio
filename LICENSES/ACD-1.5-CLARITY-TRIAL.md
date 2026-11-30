@@ -435,4 +435,8 @@ cb が全年の決める側の通に、拘束・承継人・禁反言・受益�
 
 **逆側**: (1) 元の文は、Work の中の他人の権利に注意を向ける働きがあり、案は *another person's permission* でそれを残す。(2) 「この Dedication はそれを与えない」は、Dedicator が別の手続でそれを与えうることを開いたまま読ませる —— それが案の意図だが、Dedicator が自分の権限の外の同意を ACD の通知だけで与えたと主張する読みを招かないかは見る。(3) 1.4 と同じ句なので、替えると門の後に CHANGES の差の一覧へ 1 項足すことになる。
 
-**門の後に見ること**: 1.4 の同じ句の由来（`git log -S "not the Dedicator's to give"`）と、それを足した errata・試作を確かめ、案の文が由来の指摘を落とさないかを見る。採否は合議。次の番号は T174。
+**由来（2026-11-30・72 が確かめた）**: 句は 1.0 の §11.4 から在る（1.0〜1.3 は *"Where the Work contains personal data, or the likeness, voice, or performance of a person, any permission those laws require is not the Dedicator's to give"*）。errata E43（2026-11-01 の外部の敵対的監査 F-07）が、Dedicator 自身の肖像・声については偽だとして、1.4 で *"a person other than the Dedicator"* に限った（n8 の 6.4 は *another person's* でそれを保つ）。**E43 は、理由を外して「ここでは許しを与えない」とだけ言う代案を、理由が §5.2(d)（n8 の 2.5(d)）の在る理由を読み手に伝えるので採らなかった** —— PR 4517 の案（*this Dedication does not supply it*）はその代案と同じ形で、E43 の理由に答える必要がある。PR 4517 が持ち込んだ新しい場面は、E43 が扱った「Dedicator 自身の権利」でなく「Dedicator が別の立場（親権・代理）で持つ他人の同意の権限」である。
+
+**最小の別案（72）**: 理由を残したまま別の立場を開くなら、*"any permission that law requires is not the Dedicator's to give under this Dedication"*（+3 語）—— 「この Dedication の下では」と限るので、別の手続での同意は文の外に出て、*not the Dedicator's to give* が §5.2(d) の在る理由を伝える働きは残る。**逆側**: *under this Dedication* は 6.4 の第 1 文（*grants no permission under the law of data protection …*）と重なって見える（同じことを 2 度言う型・Chestek 氏 2026-01-24）。案と別案と「変えない」の 3 つを、門の後に反例の担当に当てる。
+
+**門の後に見ること**: 上の 3 つの形を比べ、E43 の理由（なぜ 2.5(d) が在るかを本文が伝える）を落とさない形を選ぶ。採否は合議。次の番号は T174。
