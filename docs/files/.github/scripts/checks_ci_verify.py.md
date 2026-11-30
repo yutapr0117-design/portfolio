@@ -46,3 +46,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ### For third parties / auditors
 - 各 PR で `npm run verify` exit 0・自己整合 Check 45/70/105 が monolith + 27 split module 横断で緑（Phase 30 で 6,965→6,840）。抽出前後の全 check 出力 diff で byte-equivalence を実証。
+
+## 2026-11-30: 受領文の差出人照合
+
+Check 489 は `add_round.py --sender-self-test` も実行する。Q / B / 異なるcharsetの表示名、平文名、
+アドレス、別人、選択条件なしの対照で、符号化された差出人の取り落としを防ぐ。実際の保存は行わない。
