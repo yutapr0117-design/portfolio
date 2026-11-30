@@ -828,6 +828,7 @@ def run(ctx):
         (["_lib_draft_counts.py", "--self-test"], r"changelist cost self-test: [1-9]\d* passed"),
         (["_lib_quotation_faces.py", "--self-test"], r"self-test: 30 / 30 case-source boundary checks passed"),
         (["renumber_refs.py", "--self-test-inputs"], r"input-identity self-test: 9 passed / 9"),
+        (["pdf_text.py", "--stream-self-test"], r"stream-self-test: [1-9]\d* passed"),
     )
     _bad489 = comparison_argument_errors(ROOT) + submission_argument_errors() + reference_context_errors(ROOT)
     _bad489 += [f"measure_quote_drift.py: 外向きの走査先に {_face489} が無い"
