@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -20,6 +20,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 **手当てがあることと、それが有効であることは別**であり、本書は前者しか主張しない。
 
 ## How ―― 断定しないための設計
+
+- 米国 35 U.S.C. 261 条の要約は、有償・事情を知らない後取得、抵当権者、3 か月以内又は後の取得前の記録の例外を落とさない。QFC 問 1 (j) と同じ条件で説明し、公開の非独占許諾への適用は未確定のままにする（2026-11-30 訂正）。
 
 **この文書は最も捏造の危険が高い。** `review-responses-meta.md` Q10 は「confidently invented doctrine（自信ありげに捏造された法理）」を機械起草の特徴的失敗として挙げており、法域別の議論はまさにその温床である。そこで:
 
