@@ -76,8 +76,7 @@ def drafts(root="."):
                 cache[(ver, day)] = (f"{len(bodies)} 版", bodies)
             c, bodies = cache[(ver, day)]
             n += 1
-            parts = [x for x in (norm(y) for y in re.split(r"\.{3}|…", re.sub(r"[*`]", "", raw))) if len(x.split()) >= 3]
-            ok = any(all(x in b for x in parts) for b in bodies)
+            ok = any(present(re.sub(r"[*`]", "", raw), b) for b in bodies)
             print(f"  [{'在る' if ok else '無い'}] {os.path.relpath(f, root)} {ver} draft {day} (その日の草案 {c}) ← {norm(raw)[:80]!r}")
             if not ok:
                 miss.append(raw)
@@ -93,8 +92,7 @@ def drafts(root="."):
             if not m:
                 continue
             body = subprocess.run(["git", "-C", root, "show", f"{m.group(2)}:LICENSES/{m.group(1)}"], capture_output=True, text=True).stdout
-            parts = [x for x in (norm(y) for y in re.split(r"\.{3}|…", re.sub(r"[*`]", "", raw))) if len(x.split()) >= 3]
-            ok = bool(body) and all(x in norm(body) for x in parts)
+            ok = bool(body) and present(re.sub(r"[*`]", "", raw), norm(body))
             pn += 1
             print(f"  [{'在る' if ok else '無い'}] {os.path.relpath(f, root)} {m.group(1)}@{m.group(2)} ← {norm(raw)[:80]!r}")
             if not ok:
@@ -232,8 +230,7 @@ def attribution(root="."):
                 if not names or (names[-1], norm(q)) in seen:
                     continue
                 seen.add((names[-1], norm(q)))
-                segs = [x for x in (norm(y) for y in re.split(r"\.{3}|…", q)) if len(x.split()) >= 3] or [norm(q)]
-                _hitsx = [(fr, d, mid, refs) for fr, d, t, mid, refs in msgs if all(x in t for x in segs)]
+                _hitsx = [(fr, d, mid, refs) for fr, d, t, mid, refs in msgs if present(q, t)]
                 hits = [(fr, d) for fr, d, _mid, _refs in _hitsx]
                 if not hits:
                     # 通の本文に無い引用を、出典の種類で分ける (2026-11-12): 議事録・告知・サイトの文は rounds/ や

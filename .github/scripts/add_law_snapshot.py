@@ -45,6 +45,41 @@ def norm(s: str) -> str:
     return re.sub(r"[\s§第条]", "", s).lower()
 
 
+def article_in_heading(article: str, heading: str) -> bool:
+    """番号の一部を別の条として受け付けない。空白・§・第・条の表記差は従来どおり畳む。
+
+    >>> article_in_heading("§20", "17 U.S.C. §203 (Termination)")
+    False
+    >>> article_in_heading("§203", "17 U.S.C. §203 (Termination)")
+    True
+    >>> article_in_heading("第2条", "著作権法 第20条（同一性保持権）")
+    False
+    >>> article_in_heading("§305", "BGB §305c (Clauses)")
+    False
+    >>> article_in_heading("第2条", "法律 第2条の2（枝番号）")
+    False
+    >>> article_in_heading("section 195AM", "section 195AM(2) (duration)")
+    True
+    >>> article_in_heading("§20", "Regulation §20.3 (Requirements)")
+    False
+    >>> article_in_heading("§20", "Regulation §20-3 (Requirements)")
+    False
+    >>> article_in_heading("§20", "Regulation §20(1) (Requirements)")
+    True
+    >>> article_in_heading("§20", "Regulation §20. Requirements")
+    True
+    """
+    identifier = norm(article)
+    if not identifier:
+        return False
+    # 見出しの空白は境界として残す。全空白を消すと、203 と後続の英語の見出しが1語になる。
+    haystack = re.sub(r"[§第条]", " ", heading).lower()
+    number_chars = "0-9a-z一二三四五六七八九十百千万億〇零"
+    pattern = r"(?<![" + number_chars + r"の.\-])" + r"\s*".join(map(re.escape, identifier))
+    pattern += r"(?![" + number_chars + r"]|\s*(?:の|[.\-])\s*[0-9一二三四五六七八九十])"
+    return re.search(pattern, haystack) is not None
+
+
 def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
@@ -80,8 +115,8 @@ def main(argv: list[str]) -> int:
     if not heads:
         print("STOP: 本文に `===== <法令の名> <条> (<見出し>) =====` の区切りが無い")
         return 1
-    missing = [a for a in o.articles if not any(norm(a) in norm(h) for h in heads)]
-    extra = [h for h in heads if not any(norm(a) in norm(h) for a in o.articles)]
+    missing = [a for a in o.articles if not any(article_in_heading(a, h) for h in heads)]
+    extra = [h for h in heads if not any(article_in_heading(a, h) for a in o.articles)]
     if missing or extra:
         print(f"STOP: --articles と本文の区切りが合わない —— 挙げたのに区切りが無い: {missing} / 区切りが在るのに挙げていない: {extra}")
         return 1
@@ -149,11 +184,14 @@ def main(argv: list[str]) -> int:
         return 1
     rel = out.relative_to(ROOT)
     mirror = ROOT / "docs" / "files" / f"{rel}.md"
+    acquisition = f"PDF を {o.pdf_tool} で手元抽出した結果" if o.pdf_tool else "WebFetch で取得した結果"
+    method = (f"PDF のテキスト層を {o.pdf_tool} で手元抽出し、モデルを通さずに片を置いた" if o.pdf_tool else
+              "各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた")
     doc = (f"---\nfile: {rel}\naudience: ai, human (新卒), 監査人, 第三者全般\nlast-updated: {today}\n"
            f"canonical-ref: LICENSES/rounds/README.md (置き方の規約)\n---\n\n# {rel}\n\n## What\n\n"
-           f"{o.law} の {', '.join(o.articles)} を {today} に WebFetch で取得した結果（{o.by}）。バイト単位の写しではない。\n\n"
+           f"{o.law} の {', '.join(o.articles)} を {today} に {acquisition}（{o.by}）。バイト単位の写しではない。\n\n"
            f"## Why\n\n{o.why}（当てる条: {applied}）\n\n"
-           "## How\n\n各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・"
+           f"## How\n\n{method}（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・"
            "取得した条・本文の sha256 を書いてある。\n\n## Constraints\n\n写しは道具を通ったもので、片と片の間に語が無いとは保証しない。"
            "法源は ACD を扱っていない。本文を直さない（`rounds/README.md`）。\n\n## Change impact\n\nこの写しを引く節（§18 の行・jurisdictions）"
            "を直すときは、引用が本文に在るかを確かめる。版が改められたら取り直して新しい日付の写しを置く。\n\n"

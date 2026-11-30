@@ -27,6 +27,7 @@ python3 .github/scripts/verify_dossier_quotations.py --drafts      # 履歴の�
 ## Constraints
 
 - `verify_dossier_quotations.py` の norm・paragraph_quotes・load_sources ほかを import する（入口の側は、この module を関数の中で遅れて読むので循環しない）。
+- 草案の日付指定・commit 指定と通の帰属のすべてで、共通の `present` を使う。省略した引用の短い否定語も必須とし、全断片が同じ版・同じ通に順序どおり、単語境界つきで在ることを求める。3 語未満の断片を捨てたために、異なる草案や別の発言を確認済みとはしない。
 
 ## Change impact
 

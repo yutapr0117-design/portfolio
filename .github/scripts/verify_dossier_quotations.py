@@ -337,6 +337,15 @@ def _source_segments(blob):
     return tuple(" " + source.strip() + " " for source in blob.split(" || "))
 
 
+@functools.lru_cache(maxsize=2)
+def _quote_pieces(quote):
+    """同じ引用を各通へ当てる帰属検査でも、省略・補完の解析は一度だけ行う。"""
+    variants = (re.sub(r"\s*\[[^\]]*\]", "", quote), re.sub(r"[\[\]]", "", quote), quote)
+    return tuple(tuple(" " + piece + " " for piece in
+                       (norm(part) for part in re.split(r"\.{3}|…", variant)) if piece)
+                 for variant in variants)
+
+
 def present(quote, blob):
     """引用の全断片が、1 つの source に同じ順序・単語境界で在るかを確かめる。
 
@@ -362,17 +371,13 @@ def present(quote, blob):
     False
     """
     # [sic] の挿入と appropri[ate] の補完を両方扱う。ただしどの読みでも全断片を要求する。
-    variants = (re.sub(r"\s*\[[^\]]*\]", "", quote), re.sub(r"[\[\]]", "", quote), quote)
     sources = _source_segments(blob)
-    for variant in variants:
-        pieces = [norm(piece) for piece in re.split(r"\.{3}|…", variant)]
-        pieces = [piece for piece in pieces if piece]
+    for pieces in _quote_pieces(quote):
         if not pieces:
             continue
         for source in sources:
             position = 0
-            for piece in pieces:
-                needle = " " + piece + " "
+            for needle in pieces:
                 found = source.find(needle, position)
                 if found < 0:
                     break
