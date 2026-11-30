@@ -83,7 +83,33 @@ def _reference_rows(books: list[Path]) -> tuple[dict[str, str], list[str]]:
 
 
 def faces_468yz(ROOT: Path, dr: Path, cl: set, t468: str) -> tuple[list[str], int, "int | None", set]:
-    """468y と 468z。返り値: (誤りの文, 468y の組の数, 468z の参照の数 (節が無ければ None), 468z の異なる条)。"""
+    r"""468y と 468z。返り値: (誤りの文, 468y の組の数, 468z の参照の数 (節が無ければ None), 468z の異なる条)。
+
+    表や条のセルが読めない場合を「0組の確認済み」にしない。結論のない試作には表を強制しない。
+
+    >>> import tempfile
+    >>> with tempfile.TemporaryDirectory() as td:
+    ...     root = Path(td)
+    ...     lic = root / 'LICENSES'
+    ...     lic.mkdir()
+    ...     draft = lic / 'ACD-1.5-DRAFT.txt'
+    ...     trial = lic / 'ACD-1.5-CLARITY-TRIAL.md'
+    ...     _ = (lic / 'ACD-1.5-CLAUSE-REFERENCE-DRAFT.md').write_text('| **5.4** | T148 |\n', encoding='utf-8')
+    ...     head = '## 1. T148 —— 採らない\n'
+    ...     table = '\n## 2. 逐条が触れる試作の結論\n| T148 | {} | 採らない |\n'
+    ...     results = []
+    ...     for cell in ('5.4', 'unreadable', '5.4x', '5.4.1'):
+    ...         _ = trial.write_text(head + table.format(cell), encoding='utf-8')
+    ...         results.append(bool(faces_468yz(root, draft, {'5.4'}, '')[0]))
+    ...     print(results)
+    ...     _ = trial.write_text(head, encoding='utf-8')
+    ...     print(bool(faces_468yz(root, draft, {'5.4'}, '')[0]))
+    ...     _ = trial.write_text('## 1. T173 —— 未決の種\n', encoding='utf-8')
+    ...     print(bool(faces_468yz(root, draft, {'5.4'}, '')[0]))
+    [False, True, True, True]
+    True
+    False
+    """
     bad: list[str] = []
     # ── 468y: 試作で「変えない」「退けた」とした条の、逐条の下書きの行がその試作に触れていること ─────────
     #   portfolio-aa の依頼 (2026-11-11)。見出しが「変えない」「退けた」を述べる試作の節について、見出しの §N.M と、
@@ -131,27 +157,41 @@ def faces_468yz(ROOT: Path, dr: Path, cl: set, t468: str) -> tuple[list[str], in
     #   見ること: (a) 表の条ごとに、逐条のその条の行が行の T 番号のどれかを含む (b) 表の条が草案に在る (c) 漏れの止め —— 見出しの
     #   T 番号の部分 (—— より前) が T147 以上で、見出しに 採らない|起こさない|残す を持つ節の T 番号が表に在る
     if _tr468y.exists():
-        _mt468y = re.search(r"^#{2,3} [\d.]+\.? 逐条が触れる試作の結論[^\n]*\n((?:(?!#{1,3} )[^\n]*\n?)*)", _trt, re.M)
-        if _mt468y:
-            _rd468y = re.findall(r"^\|\s*(T\d+(?:\s*・\s*T\d+)*)\s*\|\s*([^|\n]+?)\s*\|\s*([^|\n]+?)\s*\|\s*$", _mt468y.group(1), re.M)
-            _decl468y, _tmiss468y = set(), []
+        _mts468y = list(re.finditer(r"^#{2,3} [\d.]+\.? 逐条が触れる試作の結論[^\n]*\n((?:(?!#{1,3} )[^\n]*\n?)*)", _trt, re.M))
+        _decl468y, _tmiss468y = set(), []
+        for _mt468y in _mts468y:
+            _rd468y = []
+            for _line in re.findall(r"^\|[^\n]*", _mt468y.group(1), re.M):
+                _cells = [re.sub(r"[*\x60]", "", x).strip() for x in re.split(r"(?<!\\)\|", _line.strip().strip("|"))]
+                if _cells[0] in ("試作", "Trial") or all(re.fullmatch(r":?-+:?", x) for x in _cells):
+                    continue
+                if (len(_cells) != 3 or not re.search(r"(?<!\\)\|\s*$", _line)
+                        or not re.fullmatch(r"T\d+(?:\s*・\s*T\d+)*", _cells[0]) or not all(_cells)):
+                    bad.append(f"468y: 試作の結論の表に読めない行がある: {_line[:80]} (試作・条・結論の3列を読む)")
+                    continue
+                _rd468y.append(_cells)
             if not _rd468y:
                 bad.append("468y: 「逐条が触れる試作の結論」の表が在るのに、行を 1 つも読めない (| T148 | 5.4 | 採らない | の形)")
             for _ts, _cs, _cc in _rd468y:
                 _tl = re.findall(r"T\d+", _ts)
                 _decl468y |= set(_tl)
+                _num = r"§?\s*\d+\.\d+(?:\([a-z]\))?"
+                if not re.fullmatch(_num + r"(?:\s*(?:[・、,/]|\band\b)\s*" + _num + r")*", _cs):
+                    _tmiss468y.append(f"{'/'.join(_tl)} の条の列を読めない: {_cs!r} (1.7・7.2 のように列挙する)")
+                    continue
                 for _c in re.findall(r"\d+\.\d+", _cs):
                     _pairs468y += 1
                     if _c not in cl:
                         _tmiss468y.append(f"§{_c} は草案に無い ← {'/'.join(_tl)}")
                     elif not any(re.search(re.escape(_x) + r"(?!\d)", _rows468y.get(_c, "")) for _x in _tl):
                         _tmiss468y.append(f"§{_c} ← {'/'.join(_tl)}")
-            for _mh in re.finditer(r"^#{2,3} [\d.]+\.? (T\d+(?:\s*・\s*T\d+)*)\s*——([^\n]*)$", _trt, re.M):
-                _th = re.findall(r"T(\d+)", _mh.group(1))
-                if re.search(r"採らない|起こさない|残す", _mh.group(2)) and min(int(_x) for _x in _th) >= 147:
-                    _tmiss468y += [f"T{_x} は見出しに結論を持つのに表に無い" for _x in _th if f"T{_x}" not in _decl468y]
-            if _tmiss468y:
-                bad.append(f"468y: 試作の結論の表の組が逐条に辿れない: {_tmiss468y}。逐条のその条の行に T 番号を書くか、表を直す")
+        # 表ごと消した場合にも、結論を持つ見出しから必要な宣言を照らす。
+        for _mh in re.finditer(r"^#{2,3} [\d.]+\.? (T\d+(?:\s*・\s*T\d+)*)\s*——([^\n]*)$", _trt, re.M):
+            _th = re.findall(r"T(\d+)", _mh.group(1))
+            if re.search(r"採らない|起こさない|残す", _mh.group(2)) and min(int(_x) for _x in _th) >= 147:
+                _tmiss468y += [f"T{_x} は見出しに結論を持つのに表に無い" for _x in _th if f"T{_x}" not in _decl468y]
+        if _tmiss468y:
+            bad.append(f"468y: 試作の結論の表の組が逐条に辿れない: {_tmiss468y}。逐条のその条の行に T 番号を書くか、表を直す")
 
     if _pairs468y:
         bad.extend(_sourcebad468y)
