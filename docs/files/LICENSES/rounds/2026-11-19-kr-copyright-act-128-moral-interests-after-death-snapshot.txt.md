@@ -17,6 +17,8 @@ Copyright Act of the Republic of Korea (English translation by the Korea Copyrig
 
 ## How
 
+著作者本人が死亡した後、韓国著作権法128条により誰がどの救済を請求できるかを確認する。その人が著作権を相続したかと、法定の原告となれるかを別々に検討して草案 §7.2(c) に当てる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-kr-copyright-act-128-moral-interests-after-death-snapshot.txt#L13-L20)。草案で対照する箇所は [1.5草案 §7.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L337-L350)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
