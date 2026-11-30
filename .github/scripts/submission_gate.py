@@ -32,8 +32,9 @@ POSTED = re.compile(r"<!--\s*POSTED-VERSION:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}-\d{
 REJECTED = re.compile(r"<!--\s*POSTING-REJECTED:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}-\d{2})\s+(LICENSES/rounds/[\w.\-]+\.txt)\s*-->")
 
 
-def posted_problems(frozen_text: str) -> list[str]:
+def posted_problems(frozen_text: str, today: datetime.date | None = None) -> list[str]:
     """POSTED-VERSION marker の形の誤り (Check 453b が毎回見る・確定の日まで待たない)。"""
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
     bad = []
     records = re.findall(r"<!--\s*POSTED-VERSION:.*?-->", frozen_text, re.S)
     if len(re.findall(r"<!--\s*POSTED-VERSION:", frozen_text)) != len(records):
@@ -49,6 +50,8 @@ def posted_problems(frozen_text: str) -> list[str]:
         except ValueError:
             bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} が実在する日付でない")
             continue
+        if posted_day > today:
+            bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} が未来")
         if not (L / f"{ver}.txt").exists():
             bad.append(f"POSTED-VERSION {ver}: 凍結した本文 {ver}.txt が無い")
         u = URL.fullmatch(url)
@@ -235,9 +238,11 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
     out = frozen_text_problems(version, frozen)
     if out:
         return out
-    out += posted_problems(frozen)
+    out += posted_problems(frozen, today)
     if out:
         return out
+    if len(REJECTED.findall(frozen)) != len(re.findall(r"<!--\s*POSTING-REJECTED:", frozen)):
+        return ["POSTING-REJECTED の形が壊れている (版・日付・stub・閉じる印を確認する)"]
     posts = [(d, u) for v, d, u in POSTED.findall(frozen) if v == version]
     rejs = [(d, s) for v, d, s in REJECTED.findall(frozen) if v == version]
     if posts:
@@ -256,6 +261,27 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
     out += [f"段 6c: {x}" for x in gate_6c()]
     out += attachment_problems(version)
     return out
+
+
+def decision_selftest_errors() -> list[str]:
+    """判断の重複・wait・未来の日付で進めないことを確認する。"""
+    today = datetime.date(2026, 11, 30)
+    marker = lambda day, action: f"<!-- STAGE-6B-DECISION: {day} {action} -->\n"
+    cases = [(marker("2026-11-29", "proceed"), False),
+             (marker("2026-11-29", "proceed") + marker("2026-11-30", "wait"), True),
+             (marker("2026-11-29", "wait") + marker("2026-11-30", "proceed"), True),
+             (marker("2026-11-30", "wait") + marker("2026-11-29", "proceed"), True),
+             (marker("2027-01-01", "proceed"), True), (marker("2026-11-31", "proceed"), True),
+             (marker("2026-11-27", "proceed"), True), ("", True),
+             (marker("2026-11-30", "wait") + marker("2026-11-30", "proceed"), True),
+             (marker("2026-11-29", "proceed") + marker("2026-11-30", "unknown"), True)]
+    bad = [f"decision self-test: {text!r}" for text, expected in cases
+           if bool(rejection_decision_problems("2026-11-28", text, today)) != expected]
+    for day, month, reason in (("2026-11-31", "2026-November", "実在する日付でない"), ("2027-01-01", "2027-January", "未来")):
+        text = f"<!-- POSTED-VERSION: ACD-1.4 {day} https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/{month}/123456.html -->"
+        if not any(reason in problem for problem in posted_problems(text, today)):
+            bad.append(f"posted date self-test: {day}")
+    return bad
 
 
 def main(argv: list[str]) -> int:
