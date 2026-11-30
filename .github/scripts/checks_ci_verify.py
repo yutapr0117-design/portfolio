@@ -721,6 +721,7 @@ def run(ctx):
     _sc489 = ROOT / ".github" / "scripts"
     _draft489 = f"LICENSES/ACD-{_mqd489._current_draft_version()}-DRAFT.txt"
     _tools489 = (
+        (["mutation_interrupt_selftest.py", "--self-test"], r"self-test: (?:[1-9]\d* passed / [1-9]\d* cancellation controls|skipped \(Linux /proc)"),
         (["add_law_snapshot.py", "--retrieval-self-test"], r"retrieval self-test: [1-9]\d* passed / 0 failed"),
         (["verify_dossier_quotations.py", "--self-test-summaries"], r"summary-report self-test: 5/5 passed"),
         (["record_read.py", "--self-test"], r"self-test: 10 passed"),
