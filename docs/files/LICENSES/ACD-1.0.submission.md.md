@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-25
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4.spdx.xml / docs/architecture/acd-license-rationale.md
 ---
 
@@ -26,6 +26,12 @@ AI が書いた手紙を外した議題 3b（2026-11-23）の後も残ってい�
 冒頭と §D の第 1 項は、`LICENSES/READY-TO-SUBMIT.md` が記録する判断の対象・日付と、現在の提出対象の
 `submission_gate.py <版>` を分けて確認させる。ファイルの存在や通常の CI 成功だけで送信可能とはしない。
 投稿・規程について機械が確かめない条件は `SUBMISSION-MATERIALS.md` §0 へつなぐ。
+
+## 現在の §E と初期の追記の区別
+
+§E は初期の開示漏れとその是正の経緯を残し、現在の短い開示を §B.0 の 1、詳細を §E.1 へ案内する。
+旧 §B §5 は現行の送信文面ではない。§E.0 は venue と目的を確認する材料で、完成した一人称の投稿文を置かない。
+Q21 と README の案内も同じ役割へそろえる。以下の 2026-08-26 の記述は当時の作業記録である。
 
 ## 2026-08-26 の追記
 

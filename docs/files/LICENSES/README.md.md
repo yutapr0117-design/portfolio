@@ -1,7 +1,7 @@
 ---
 file: LICENSES/README.md
 audience: 誰でも（ライセンス関連の入口）, ai, 監査人, 採用検討者
-last-updated: 2026-11-03
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (リストに投稿した版の本文) / LICENSES/ACD-1.4.txt (適用中・提出予定の版の本文) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース) / LICENSES/FAQ.md (§C に同種の逆引き表)
 ---
 
@@ -25,6 +25,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストに投稿した版の本文) / LIC
 
 - **状態を直書きしない。** venue は `FROZEN.md` の `VENUE-DATA` marker が単一ソースで、Check 458 が複数ファイルとの整合を強制する。README に書けば必ず drift する（実際 2026-08-26 の 1 日で venue の記録が 2 度 drift した）。
 - **立場別の読み順**では、まず対象の版を識別する。使う人は適用通知の版、レビューする人は提出予定の版と議論に投稿された版を区別し、その版の本文と逐条解説に当てる。批判したい人には **§4「認める項目」と「残る弱点」を先に**示している。
+- 提出材料への案内は、オーナーが事実を確かめて自分の言葉で書くための入口とする。「送るだけ」という旧案内は、完成メールを外した議題 3b と矛盾するため使わない。
 - 相対リンクで書き、`docs/architecture/acd-license-rationale.md` だけはディレクトリ外なので `../` で指す。
 
 ## 横断整合の監査（2026-08-27・方法と結果）
