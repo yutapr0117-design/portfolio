@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-10-26
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---
 
@@ -13,11 +13,11 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 
 ## Why
 
-提出メールはオーナーが自分の言葉で書く（B14）。旧パケット `ACD-1.0.submission.md` §B.0 は 1.0 向けの AI 起草文で、改訂の注記が積み重なり、出す版（1.4 以降）とも合わなくなっていた。
+提出メールはオーナーが自分の言葉で書く（B14）。本書を作った時点の `ACD-1.0.submission.md` §B.0 は 1.0 向けの AI 起草文だったが、2026-11-23 の議題 3b で、現在の提出対象に合わせた英語の材料へ変えた。本書は手順と日本語の材料の入口、あちらは提出対象の印と英語の欄・添付値の参照先であり、双方を一致させる。
 
 ## How
 
-版番号は `<版>` のまま置き、変わる数は書かずに提出の日に測るコマンドを書いた（写した数は古くなるため）。条番号は 1.3 本文で確かめた（1.4 草案も同じ番号）。
+提出対象は `ACD-1.0.submission.md` の SUBMISSION-TARGET を参照し、条番号と値をその版に当てる（現在は確定した 1.4）。変わる数を測り直すコマンドは §0 にある。§B.0 の語数は材料の量で、送るメールの目安にはしない。
 
 ## Constraints
 
