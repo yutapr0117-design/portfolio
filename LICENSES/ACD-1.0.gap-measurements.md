@@ -333,6 +333,8 @@ census（`ACD-1.0.gap-census.md`）は各ライセンスの特許の扱いを「
 | CERN-OHL-S-2.0 / CERN-OHL-W-2.0 | P と同じ §6.1 の文（*"necessarily infringed by exercising rights under the Covered Source as Conveyed"*）| 互恵（S は強・W は弱）の頒布条件 | §6.1 *"irrevocable (except as stated in subsections 7.2 and 8.4)"* / §7.2 は P の §6.2 と同文 |
 | UPL-1.0 | *"(ii) the Larger Works (as defined below) … (b) any piece of software and/or hardware listed in the lrgrwrks.txt file if one is included with the Software"* —— 作品を超えるのは**事前に列挙した** Larger Works だけで、学習でこれから生じるモデルは列挙できない | *"This license is subject to the following condition: The above copyright notice and either this complete permission notice or at a minimum a reference to the UPL must be included in all copies or substantial portions of the Software."* | （終了の定めは無い。条件は在る）|
 
+**表の範囲（2026-11-30 補足）**: 条件と終了の欄は、同じ組み合わせでないことを示す条の抜粋であり、受領者の負担をすべて列挙したものではない。[CERN-OHL-P-2.0 の OSI 承認本文](https://opensource.org/license/cern-ohl-p-2.0)の §5.2 末尾は、You に対し、その利用に関する責任・費用・損害・手数料等（第三者からの請求を含む）から Licensor(s) を免れさせる約束も課している。同じ条の前半にある Licensor の責任制限や、§4 の通知の条件とは区別して読む必要がある。どの場面で何を負担するか、どこまで法的に効くかは本比較では確立していない。
+
 **したがって**: 範囲の面でモデルに届きうるのは CERN-OHL-P / S / W の 3 本で、3 本とも条件と終了を持つ（**差の根拠はこの 2 つであって、請求項の範囲ではない** —— 「必然的に」の限定は §8.4 の因果の限定と比べて優劣を言えない）。
 条件の無い 3 本（P0）は特許の明示の許諾を持たない。**141 本のどの 1 本も、範囲・無条件・終了なしを同時には満たさない。**
 
@@ -500,7 +502,7 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 | D 出力の利用 | P2 | **及ぶ** | 素直には及ばない | 出力が Product なら読みが立つ | 及ばない |
 | 対象外 | 著作物を使わないモデル | 及ばない | 及ばない | 及ばない | 及ばない |
 
-**条件と終了（原文）**: BlueOak は *"You must ensure that everyone who gets a copy of any part of this software from you"* が通知の条件で、終了はその不履行だけである（*"your license ends immediately"*・30 日の猶予）。特許訴訟による終了は無い。CERN-OHL-P は §4 の通知、§6.1 の *"or where terminated by the Licensor for cause"*、§6.2 の特許訴訟による終了を持つ。UPL は通知の条件を持ち、終了の文は無い。ACD は §8.2 と §10.1 によりどれも持たない。
+**条件と終了（原文）**: BlueOak は *"You must ensure that everyone who gets a copy of any part of this software from you"* が通知の条件で、終了はその不履行だけである（*"your license ends immediately"*・30 日の猶予）。特許訴訟による終了は無い。CERN-OHL-P は §4 の通知、§5.2 末尾の Licensor(s) を責任・費用等から免れさせる約束（§1.133 の補足）、§6.1 の *"or where terminated by the Licensor for cause"*、§6.2 の特許訴訟による終了を持つ。UPL は通知の条件を持ち、終了の文は無い。ACD は §8.2 と §10.1 によりどれも持たない。
 
 **分かったこと**:
 
@@ -543,7 +545,7 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 
 **R3 OSD は特許許諾を求めていない**（#236）。gap は OSD の要件ではなく基準 7 の話で、**足りるかは OSI が決める。**
 
-**R4 CERN-OHL-P との差は通知 1 種と終了である。** 請求項の範囲の差は主張しない（§1.133）。差が小さいと読まれれば、Berkus 氏の *"It's not the goal of the OSI to have licenses for every possible combination of conditions"* に当たる。
+**R4 CERN-OHL-P との条件差は、通知 1 種だけではない。** §4 の通知と §6 の終了に加え、§5.2 末尾が受領者に課す約束も比較する（§1.133 の補足）。ACD-1.4 の §13・§14 も無保証と責任制限を置くが、§10.1 の受領者に同じ約束を課す文ではない。同時に Dedicator となる立場で負う ACD の約束は別に残る。**2026-11-30 訂正**: 旧「差は通知 1 種と終了」は、比較表の抜粋を負担の全体と取り違えていた。請求項の範囲の差は主張しない（§1.133）。追加の約束を挙げるだけでは ACD の必要性や法的効果の優位は証明できず、差が小さいと読まれれば、Berkus 氏の *"It's not the goal of the OSI to have licenses for every possible combination of conditions"* に当たる。
 
 **R5 類型によっては差が消える（5a の原文の読み）。** 学習の実行だけなら、BlueOak-1.0.0 の *"do everything with this software"* に因果の限定は無く、再頒布しない受領者に条件は発動しない。**この類型では BlueOak は 1.4 の §8.4 より広い可能性がある。** 差が立つのはモデルを売る場面である。CERN-OHL-P の Product は機器を含むので、モデルを組み込んだ機器については ACD より広い。
 
