@@ -274,8 +274,7 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 >   many reviewers regard defensive termination as a feature.
 > - **A patent grant this broad is expensive for a patent holder** — an organisation that wants
 >   to keep the patents its work embodies, as to the acts §8.1 and §8.4 describe, cannot use this instrument (`against.md` #16).
-> - **Unfamiliarity.** Apache-2.0 with an AI clause is a document every legal team has already
->   read. This is not, and that is a real adoption cost, not a rhetorical one.
+> - **Unfamiliarity.** A team familiar with Apache-2.0 can reuse its analysis of the existing text, but would still have to examine a new AI clause and its interaction with that text. Comparing that effort with reviewing ACD would require evidence from adopters.
 > - **No steward, no adoption, no legal review** (`against.md` #1, #4, #10).
 >
 > **The narrow claim.** If the incumbents amend, ACD-1.0's distinctiveness reduces to two things:
