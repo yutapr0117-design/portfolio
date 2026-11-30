@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+無償というだけで民法典の贈与に当たると決めず、まず931条の方式が関係する法律行為かを問う。贈与と評価する場合に初めて、953条以下の撤回事由と草案の撤回不能の文言を突き合わせる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-code-civil-931-953-955-957-960-legifrance-snapshot.txt#L17-L37)。草案で対照する箇所は [1.5草案 §2.4](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L170-L174) ／ [1.5草案 §7.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L331-L335)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
