@@ -397,10 +397,13 @@ approved texts, its versions 1.1 and 1.2 — is the only approved licence that m
 ([`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md); re-measured 2026-09-28 with German, Italian,
 Spanish and Quebec-French terms as well: no other text refers to them).
 
-The enumerated acts also differ: 0BSD's four verbs do not cover sublicensing, communication
-to the public, public performance or display, rental, or adaptation, which ACD-1.0 Section
-4.2 lists expressly for civil-law jurisdictions where those are distinct exploitation
-rights.
+The enumerated acts differ: [0BSD](https://opensource.org/license/0bsd) uses the broad
+verbs use, copy, modify and distribute, for any purpose. ACD-1.4 §4.2 additionally names
+sublicensing, communication to the public, public performance and display, rental and adaptation.
+That is a difference in express wording. In particular, 0BSD already permits modification;
+the absence of the word adaptation, or of the other listed verbs, does not by itself prove
+that the corresponding act falls outside its grant. The broader legal-effect claim would
+need a jurisdiction-specific analysis.
 
 *Would 0BSD plus a separate patent grant do?* A sufficiently broad additional grant
 can provide the same patent permissions; that alternative is acknowledged in
