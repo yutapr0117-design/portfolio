@@ -20,6 +20,7 @@ gate_6c で見る。止まれば理由を出して非 0 で終わる。何も書
 from __future__ import annotations
 
 import datetime
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -47,7 +48,6 @@ def posted_problems(frozen_text: str) -> list[str]:
 
 def attachment(version: str) -> tuple[int, int, str]:
     """添付の範囲 (凍結本文の区切り線 - × 80 より下・議題 4) の (行数, 語数, SHA-256)。区切り線が無ければ (0, 0, "")。"""
-    import hashlib
     lines = (L / f"{version}.txt").read_text(encoding="utf-8").split("\n")
     cut = next((i for i, ln in enumerate(lines) if ln == "-" * 80), None)
     if cut is None:
@@ -76,13 +76,28 @@ def attachment_problems(version: str) -> list[str]:
                                                      f"{n_lines} 行・{n_words} 語・{sha[:12]}…"]
 
 
+def frozen_text_problems(version: str, frozen: str) -> list[str]:
+    """提出する版の全文を FREEZE-DATA の一意の行と照合する（添付範囲の照合とは別）。"""
+    path = L / f"{version}.txt"
+    table = re.search(r"^<!-- FREEZE-DATA:[^\n]*-->\n```\n(.*?)^```$", frozen, re.MULTILINE | re.DOTALL)
+    row = rf"^([0-9a-f]{{64}})  LICENSES/{re.escape(path.name)}$"
+    hashes = re.findall(row, table.group(1), re.MULTILINE) if table else []
+    # 案は別の AI の PR 4518 (ChatGPT・2026-11-30): 旧版は FROZEN.md のどこかに path の文字列が在れば通し (説明文にだけ path が在る形)、
+    #   区切り線より上の bytes の違いも見なかった。CI では Check 453 が同じ表を照らすが、この道具は提出の日に手で回すので、ここでも照らす
+    if not path.is_file() or len(hashes) != 1:
+        return [f"{version} は凍結した版でない (LICENSES/{version}.txt と、FROZEN.md の FREEZE-DATA の表にその path の行がちょうど 1 つ —— "
+                f"いまは {len(hashes)} 行)。確定する版は prepare_version_freeze.py が gate_6b / gate_6c を見る"]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != hashes[0]:
+        return [f"{version} の全文 SHA-256 が FREEZE-DATA と一致しない"]
+    return []
+
+
 def gate(version: str, today: datetime.date | None = None) -> list[str]:
     today = today or datetime.date.today()
     frozen = (L / "FROZEN.md").read_text(encoding="utf-8")
-    out = []
-    if not (L / f"{version}.txt").exists() or f"LICENSES/{version}.txt" not in frozen:
-        return [f"{version} は凍結した版でない (LICENSES/{version}.txt と FROZEN.md の FREEZE-DATA に無い)。確定する版は "
-                "prepare_version_freeze.py が gate_6b / gate_6c を見る"]
+    out = frozen_text_problems(version, frozen)
+    if out:
+        return out
     out += posted_problems(frozen)
     posts = [(d, u) for v, d, u in POSTED.findall(frozen) if v == version]
     rejs = [(d, s) for v, d, s in REJECTED.findall(frozen) if v == version]
