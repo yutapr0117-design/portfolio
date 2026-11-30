@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/FROZEN.md / LICENSES/ACD-1.0.submission.md / README.md
 ---
 
@@ -34,6 +34,7 @@ root README の license バッジが `Public Experiment` のまま提出中の�
 
 UPL との比較は公式 FAQ の Larger Works の指定方法も読む。将来版・作品群を指定できるため、
 後からできるモデルを時間の前後だけで対象外としない。ACD §8.4 との差は指定の要否と各本文の範囲で示す。
+- 新規ライセンスの基準 5 は、選択欄が無いことだけでは満たしたとしない。献呈の成否・再配布で加わる条件・貢献者の立場という適用の分岐を本文へ当て、強行法や切離しの効果は未解決の問いへ案内する。
 
 ## Constraints
 
