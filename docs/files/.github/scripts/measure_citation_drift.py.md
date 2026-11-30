@@ -33,6 +33,7 @@ canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/AC
 
 ## Constraints
 
+- 一致度の入力は `moved_clauses.clauses` と共通の条本文。条番号自身、次の節の見出し、`END OF TERMS` より後を含めない。見出しだけの改訂を前の条の意味の変更として分類しないため、Check 489 が `--self-test` で境界を確認する。
 - **Check にしない。** 「意味が変わった」の閾値は判断であり、**正当な改訂まで RED にする**
   （E4 が §6.4 の文言を直したような場合）。**道具として手で回し、出た一覧を人が当たる。**
 - 公開アーカイブの取得は不要（リポジトリ内で完結する）

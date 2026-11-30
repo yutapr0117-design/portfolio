@@ -27,6 +27,7 @@ import re
 import sys
 
 from measure_quote_drift import FACES, _current_draft_version
+from moved_clauses import clauses as term_clauses
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 # 走査先と既定の版は導出する (measure_quote_drift.py と同じ外向きの定義)。4 面の決め打ちと既定「1.0 → 1.2」の
@@ -47,15 +48,7 @@ def _path(ver: str) -> pathlib.Path:
 def clauses(ver: str) -> dict[str, str]:
     """条番号 → 空白正規化した本文。冒頭の説明部は 80 本のダッシュで切る。"""
     t = _path(ver).read_text(encoding="utf-8")
-    sep = "-" * 80
-    lic = t.split(sep, 1)[1] if sep in t else t
-    parts = re.split(r"\n  (?=(\d{1,2}\.\d{1,2})\s)", "\n" + lic)
-    out: dict[str, str] = {}
-    i = 1
-    while i < len(parts):
-        out[parts[i]] = " ".join(parts[i + 1].split())
-        i += 2
-    return out
+    return term_clauses(t)
 
 
 def defined_term(body: str) -> str | None:
@@ -122,6 +115,18 @@ def cited_lines(a_ver: str, b_ver: str) -> tuple[dict[str, str], list[tuple[str,
 
 
 def main() -> int:
+    if sys.argv[1:] == ["--self-test"]:
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "license.txt"
+            p.write_text("1. DEFINITIONS\n  1.1 Identical text.\n2. NEW HEADING\n  2.1 Last clause.\nEND OF TERMS\nOutside commentary.\n", encoding="utf-8")
+            with patch.object(sys.modules[__name__], "_path", return_value=p):
+                got = clauses("test")
+            if got != {"1.1": "Identical text.", "2.1": "Last clause."}:
+                raise SystemExit(f"self-test failed: non-clause text included in similarity input: {got}")
+        print("self-test: 2 passed")
+        return 0
     a_ver, b_ver = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else ("1.0", _current_draft_version())
     a, b = clauses(a_ver), clauses(b_ver)
     cited: dict[str, set[str]] = collections.defaultdict(set)
