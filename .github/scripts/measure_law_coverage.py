@@ -66,9 +66,35 @@ def s18_rows() -> list[tuple[str, str]]:
 
 
 def applied_to(text: str) -> tuple[str | None, set[str]]:
-    """最初の版と条の宣言を読む。括弧の別版の対応番号は、宣言した条に混ぜない。"""
-    m = re.search(r"^Applied to: ACD-(\d+\.\d+)(?: draft)? Sections? ([\d., ]+)(?:\([^\n]*\))?\s*$", text, re.M)
-    return (m.group(1), set(re.findall(r"\d+\.\d+", m.group(2)))) if m else (None, set())
+    """最初の版と条の宣言を読む。不正な宣言を、宣言の不在として落とさない。
+
+    >>> applied_to('Applied to: ACD-1.4 Sections 12.1, 12.2 (ACD-1.5 draft Sections 2.5, 2.6)') == ('1.4', {'12.1', '12.2'})
+    True
+    >>> applied_to('Applied to: ACD-1.5 draft Section 1.5')
+    ('1.5', {'1.5'})
+    >>> applied_to('Source: https://example.org/')
+    (None, set())
+    >>> applied_to('Applied to: ACD-1.4 Section 1.50x')
+    Traceback (most recent call last):
+    ...
+    ValueError: Applied to の版と条を読み取れない
+    >>> applied_to('Applied to: ACD-1.4 Sections ')
+    Traceback (most recent call last):
+    ...
+    ValueError: Applied to の版と条を読み取れない
+    >>> applied_to('Applied to: ACD-1.4 Sections 1.5, nonsense')
+    Traceback (most recent call last):
+    ...
+    ValueError: Applied to の版と条を読み取れない
+    """
+    line = re.search(r"^Applied to:.*$", text, re.M)
+    if not line:
+        return None, set()
+    m = re.fullmatch(r"Applied to: ACD-(\d+\.\d+)(?: draft)? Sections? "
+                     r"(\d+\.\d+(?:,\s*\d+\.\d+)*)(?:\s*\([^\n]*\))?\s*", line.group(0))
+    if not m:
+        raise ValueError("Applied to の版と条を読み取れない")
+    return m.group(1), set(re.findall(r"\d+\.\d+", m.group(2)))
 
 
 def clause_map(version: str, target: str) -> dict[str, set[str]]:
@@ -193,6 +219,13 @@ def print_mapping_gaps(full: bool = False) -> None:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        import doctest
+        result = doctest.testmod()
+        if result.failed:
+            return 1
+        print(f"self-test: {result.attempted} passed")
+        return 0
     UNMAPPED.clear()
     version = file_version(draft_path())
     clauses = draft_clauses()
@@ -244,4 +277,8 @@ if __name__ == "__main__":
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
         print(__doc__ or 'measure_law_coverage.py (docstring なし)')
         _sys_help.exit(0)
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except (OSError, ValueError) as exc:
+        print(f"STOP: 法源の対応を測定できない: {exc}")
+        sys.exit(2)

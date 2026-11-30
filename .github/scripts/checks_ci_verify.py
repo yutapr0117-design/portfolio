@@ -407,6 +407,7 @@ def run(ctx):
     _sc489 = ROOT / ".github" / "scripts"
     _draft489 = f"LICENSES/ACD-{_mqd489._current_draft_version()}-DRAFT.txt"
     _tools489 = (
+        (["measure_law_coverage.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),
