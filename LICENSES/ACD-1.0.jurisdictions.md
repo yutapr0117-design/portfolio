@@ -548,21 +548,13 @@ Material"* と述べているのは、この状況に対してである** ——
 **これは §9 が冗長でないことの、条文に基づく最短の証明である**（「権利が無いなら §9 は要らない」
 という反論は、**権利が有る法域を挙げれば足りる**）。
 
-### 7c. TDM —— 英国の例外は**非営利研究に限られ、しかも謝辞を要求する**
+### 7c. TDM —— s.29A の非商用研究の範囲と謝辞の例外
 
-> **s.29A(1)** *"… for the **sole purpose of research for a non-commercial purpose**, and
-> (b) the copy is **accompanied by a sufficient acknowledgement**"*
-> **s.29A(5)** *"To the extent that a term of a contract purports to prevent or restrict the making
-> of a copy which, by virtue of this section, would not infringe copyright, **that term is
-> unenforceable**."*
+**2026-11-30 に現行条文と既存の写しを再照合した。** s.29A(1) は適法にアクセスできる著作物の計算解析のための複製について、非商用目的の研究だけを目的とすることを要件とする。1 項 (b) は十分な謝辞を原則とするが、*"unless this would be impossible for reasons of practicality or otherwise"* という例外を明記している。旧説明はこの括弧書きを落とし、謝辞を無条件に要求すると書いていた。原典と片の全体は `rounds/2026-11-19-uk-database-regulations-1997-cdpa-29a-snapshot.txt` に在る。
 
-**したがって英国では、商用の学習に法定の例外が無い。** そして**法定例外を使う場合は謝辞が要る。**
-**ACD は商用の Computational Use を明示的に許し（§6.1）、謝辞を求めない（§10.2）** ——
-**英国においては、法定例外より広く、かつ条件が少ない。**
+**ACD との比較はこの条の範囲で行う。** s.29A は商用目的の研究を許す規定ではない。ACD は Dedicator が持つ権利の範囲で商用の Computational Use も明示的に許し（§6.1）、謝辞を求めない（§10.2）。その意味で s.29A の条件に依存しない許しを意図するが、同条だけを読んで英国法全体に他の例外が無いと結論したり、どの権利者のどの利用にも ACD の許しが届くと扱ったりはしない。
 
-**⚠ 逆側**: s.29A(5) は**契約で例外を狭めることを禁じる**規定である。
-**ACD は何も狭めていないので衝突しない**が、**この条が示しているのは「英国は例外を契約より優先させる」
-という政策**であって、**我々の許諾が優越することの根拠ではない。**
+**法定の経路は残る。** s.29A(5) は、同条によって侵害にならない複製を契約で妨げる条項を執行不能とする。ACD はこの例外を制限しない。この規定は ACD の許諾が法定例外に優越することの根拠ではない。
 
 ### 7d. 人格権 —— 放棄には署名が要る。だが**同意には要らない**
 
@@ -604,7 +596,7 @@ Material"* と述べているのは、この状況に対してである** ——
 **§7（データベース権）と §6（TDM）—— 英国のデータベース権は 1997 年の規則に在り、§7.2 と同じ線を法が引く（2026-11-20 追記・portfolio-30・オーナーの依頼で法令を分担して読んだ分・条文は `rounds/2026-11-19-uk-database-regulations-1997-cdpa-29a-snapshot.txt`・我々の読み）**:
 (1) **置き場所**: 英国の独自データベース権は CDPA ではなく Copyright and Rights in Databases Regulations 1997 に在る —— 13 条 1 項 *"A property right ("database right") subsists, in accordance with this Part, in a database if there has been a substantial"* *"investment in obtaining, verifying or presenting the contents of the database."*、2 項は著作物であるか否かを問わない。オーナーが貼った外の AI のまとめは「CDPA がデータベース権を定める」と書いていたが、条文はこの規則（照合は 50 が 1 か所に記録する）。
 (2) **§7.2 と規則の線が揃う（狭まる向き）**: 16 条 1 項は *"extracts or re-utilises all or a substantial part of the contents"* を侵害とし、2 項は *"the repeated and systematic extraction or re-utilisation of insubstantial"* *"parts of the contents of a database may amount to the extraction or re-utilisation of a substantial part of those contents."* —— §7.2 の *"the whole or any substantial part … repeatedly and systematically"* は、侵害となりうる行為をちょうど覆う。19 条 1 項は適法な利用者が実質的でない部分を *"for any purpose"* 抽出・再利用できるとし、2 項はそれを妨げる契約の条項を無効にする —— EU の DB 指令 8 条・15 条（`rounds/2026-11-16-eu-database-directive-snapshot.txt`）と同じ形。
-(3) **§6 と CDPA 29A 条**: 29A 条 1 項の TDM の例外は *"for the sole purpose of research for a non-commercial purpose"* に限られ、*"(b) the copy is accompanied by a sufficient acknowledgement"* を求める（§7c の段と同じ）。5 項は、例外が許す複製を妨げる契約の条項を *"unenforceable"* とする。ACD の §6.1 は目的を問わず条件も付けずに計算の利用を許す（Dedicator 自身の Covered Rights と §8 の届く特許について・§2.7）ので、その範囲では英国の例外より広く、例外に頼る必要が無い（Work の中の他人の素材には例外が要る）。
+(3) **§6 と CDPA 29A 条**: 非商用目的の研究という要件と、十分な謝辞の原則（謝辞が実行不可能な場合には例外がある）を、§7c にまとめた。5 項は、同条が許す複製を妨げる契約条項を執行不能とする。ACD の §6.1 は Dedicator が持つ権利の範囲で目的を問わず計算の利用を許すので、その許しが有効に届く利用は s.29A に頼らずに行える。Work の中の他人の素材については、別の許諾・適用される例外など、利用を許す根拠を別に確かめる（§2.7）。
 
 **§5.2(a) と T124（回避の授権と放棄）—— 英国の技術的手段の条は、守る対象を「著作権者が許していない行為」に限る（2026-11-20 追記・portfolio-30・portfolio-50 と 2f の §1.269 の依頼・条文は `rounds/2026-11-19-cdpa-1988-s296-s296za-s296zf-snapshot.txt`・我々の読み）**: 296ZF 条 3 項 (a) は保護を *"the prevention or restriction of acts that are not authorised by the copyright owner"* *" of that work and are restricted by copyright"* と定め、1 項は技術的手段を *"other than a computer program"* の著作物に限る。プログラムの側は 296 条で、6 項は技術的手段を *"intended to prevent or restrict acts that are not authorised by the copyright owner of that computer program"* とし、1 項 (b) は手段を扱う者を *"knowing or having reason to believe that it will be used to make infringing copies"* の場合に限る。**読み（狭まる向き）**: ACD の §4 は著作権が制限する行為を全部許すので、許された行為を妨げる手段は、英国では著作物でもプログラムでも法律が守る「技術的手段」の保護に当たらない —— 2f が EU の指令 2001/29 6 条 3 項で示した読み（§1.269）と同じ形。ACD の下で作る写しは侵害の写しでないので、296 条の手段の取引の規制も働きにくい。T124 の授権と放棄は、この読みを本文の側から確かめる。**確立していないこと**: 手段が Work の許された行為と許されていない行為（例: 他人の素材と混ざった部分）の両方を妨げるときの扱い。
 
