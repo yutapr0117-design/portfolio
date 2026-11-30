@@ -113,8 +113,29 @@ meta = json.load(open(OSI + "_meta.json", encoding="utf-8"))
 ids = verified_ids(meta, CACHE)
 
 
+def verified_sources():
+    """全数の取得が完了し、記録した sha256 と同じ bytes の本文だけを一度読んで使う。"""
+    if not ids or meta.get("failed") or any(meta.get(k) != len(ids) for k in ("approved_nondeprecated", "fetched")):
+        raise SystemExit("STOP: 全数の取得が完了していない。failed / fetched / approved_nondeprecated と sha256 の本数を確認せよ")
+    sources = {}
+    for lid in ids:
+        try:
+            data = (CACHE / (lid + ".txt")).read_bytes()
+        except OSError as exc:
+            raise SystemExit(f"STOP: {lid} の記録済み本文を読めない: {exc}") from exc
+        recorded = meta["sha256"][lid]
+        if not isinstance(recorded, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", recorded) \
+                or hashlib.sha256(data).hexdigest() != recorded.lower():
+            raise SystemExit(f"STOP: {lid} の本文 SHA-256 が取得記録と一致しない。--fetch で取得し直して差分を確認せよ")
+        sources[lid] = re.sub(r"\s+", " ", data.decode("utf-8", errors="replace"))
+    return sources
+
+
+SOURCES = verified_sources()
+
+
 def text(i):
-    return re.sub(r"\s+", " ", open(OSI + i + ".txt", encoding="utf-8", errors="replace").read())
+    return SOURCES[i]
 
 
 TERMS = {
