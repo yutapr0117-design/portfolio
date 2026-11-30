@@ -563,6 +563,7 @@ def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
     先月の両リストは月が終わった後に取ったもの、今月の両リストは 3 日以内に取ったものが写しに在ること。今月の初め 3 日は、
     投稿が無いと月の file が無い (404) ので今月を求めない。それより後でも、日次の取得が 3 日以内に今月を 404 と記録して
     いれば、投稿が無いとして満たす (_month_404_recently)。写しが無い機械では「写しが無い」と止まる。
+    取得日が判定日より未来なら、期限内の取得の証拠として使わず止める。
     """
     import datetime
     import os
@@ -579,12 +580,50 @@ def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
                 continue
             f = cache / f"license-{lst}-{d.strftime('%Y-%B')}.txt"
             got = datetime.date.fromtimestamp(f.stat().st_mtime) if f.exists() else None
+            if got is not None and got > today:
+                out.append(f"写しの {f.name} の取得日 {got} が判定日 {today} より未来 —— "
+                           "取得環境の時計を確認し、fetch_osi_watch.py --to-cache で取り直す")
+                continue
             if got is None and d is today and _month_404_recently(lst, d, today):
                 continue  # 今月はまだ投稿が無い (日次の取得が 3 日以内に 404 と記録した)。置く物が無いのは古さではない
             if got is None or got < need_after:
                 out.append(f"写しの {f.name} が{'無い' if got is None else f' {got} の取得で古い'} —— "
                            "fetch_osi_watch.py --to-cache で取り直し、census を --pin で回し直して未読を確かめる")
     return out
+
+
+def archive_cache_date_selftest_errors() -> list[str]:
+    """一時cacheのmtimeを対照し、未来日付を新鮮な取得として通さない。通信はしない。"""
+    import datetime
+    import os
+    import tempfile
+    from unittest.mock import patch
+    today = datetime.date(2026, 11, 30)
+    first = today.replace(day=1)
+    previous = first - datetime.timedelta(days=1)
+    cases = (('current-day', today, today, 0),
+             ('current-threshold', today, today - datetime.timedelta(days=3), 0),
+             ('current-stale', today, today - datetime.timedelta(days=4), 1),
+             ('previous-threshold', previous, first, 0),
+             ('previous-stale', previous, previous, 1),
+             ('future-current', today, today + datetime.timedelta(days=1), 1),
+             ('future-previous', previous, datetime.date(2030, 1, 1), 1))
+    errors = []
+    with tempfile.TemporaryDirectory(prefix='acd-cache-date-') as directory:
+        cache = Path(directory)
+        with patch.dict(os.environ, DOSSIER_ARCHIVE_CACHE=str(cache)):
+            for label, target_month, fetched, expected in cases:
+                for lst in ('review', 'discuss'):
+                    for month in (previous, today):
+                        path = cache / f"license-{lst}-{month.strftime('%Y-%B')}.txt"
+                        path.write_text('Synthetic retrieved bytes.\n', encoding='utf-8')
+                        day = fetched if lst == 'review' and month == target_month else today
+                        stamp = datetime.datetime.combine(day, datetime.time(12)).timestamp()
+                        os.utime(path, (stamp, stamp))
+                problems = archive_cache_staleness(today)
+                if len(problems) != expected or (label.startswith('future-') and '未来' not in ' '.join(problems)):
+                    errors.append(f'{label}: {problems}')
+    return errors
 
 
 def gate_6b(today: "datetime.date | None" = None) -> list[str]:

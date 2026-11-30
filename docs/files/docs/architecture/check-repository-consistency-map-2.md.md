@@ -42,3 +42,7 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 - `docs/architecture/check-repository-consistency-map.md`（本体）
 - `docs/architecture/total-check-runbook.md` §9（Check 総数の正値）
+
+## 2026-11-30 — Check 498(h2) の取得日
+
+提出日のcacheの取得日が期限内で、判定日より未来でないことを7条件で対照する。実際のアーカイブをCIへ取りに行く検査ではなく、合成入力の判定境界を毎回確認する。

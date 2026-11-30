@@ -49,6 +49,8 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 
 ## Constraints
 
+段6cの写しの鮮度は、取得日の下限だけでなく判定日以下であることも要求する。未来のmtimeを持つ写しは取得環境の時計を確認して取り直すよう診断し、古い写しが将来の日付で長く通り続けることを防ぐ。今月の3日窓・先月の月末後の取得・月初の猶予は維持する。`archive_cache_date_selftest_errors` は合成cacheの7条件を既存 Check 498(h2) から対照し、実際の取得や資料の変更は行わない。
+
 - **判断はしない。** 文を読む書き換え（Check 444m）と、`measure_descriptor_carryover.py` が出す条の読み直しは人が行う。
 - **作業ツリーを書き換える。** LICENSE と llms 系は版を置換し、版を述べる行の適用の日付も直す（Check 444l が照合する）。過去の経緯を述べる文まで変わることがある。commit の前に差分を読み、`ACD-1.1-CHANGELIST.md` §0.13「改名は一括置換しない」に従って直す。
 - AIO 層の編集は `aio-guardian` を通し、`update_aio_digests.py` を回す。

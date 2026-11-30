@@ -204,6 +204,8 @@ def run(ctx):
     #   決める側の照合 (DECIDERS) や閾値を変えて --pin を回さなければ、gate_6c と (h) は古い定義の一覧を読み「未読 0」を返し
     #   続ける (6d の指摘・「無いと黙る」gate と同じ形)。11-23 に d7 が、表示名が小文字・アドレスだけ・MIME 符号化の決める側の
     #   通 約 224 通が照合から落ちていたのを見つけ、直すと候補が 19 本増えた
+    from prepare_version_freeze import archive_cache_date_selftest_errors
+    bad.extend(f"(h2) 取得日の鮮度: {issue}" for issue in archive_cache_date_selftest_errors())
     from census_decision_statements import FP_LINE, definition_fingerprint, split_files as _sf498
     _fps = {_f.name: next((l[len(FP_LINE):].split()[0] for l in text(_f).splitlines() if l.startswith(FP_LINE)), None)
             for _f in _sf498("THREAD-CANDIDATES", L)}
