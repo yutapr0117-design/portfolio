@@ -352,6 +352,11 @@ def run(ctx):
         _named471 = re.compile(r"`[A-Za-z0-9._\-]+\.md`\s*(?:\u306e)?\s*$")
 
         _bad471 = _FaceTagged471(f"(b) {problem}" for problem in _regbad471)
+        # (d) 名指し先が無い形と、表示名と相対リンクが別の文書を指す形も合成で照らす。
+        from _lib_named_references import named_reference_examples, named_section_problems
+        _named_count471, _named_errors471 = named_reference_examples()
+        if _named_errors471:
+            _bad471.append(f"名指し参照の自己対照 {_named_count471} 条件が壊れた: {_named_errors471}")
         _files471 = sorted(_lic471.glob("*.md")) + sorted((ROOT / "docs" / "files" / "LICENSES").glob("*.md"))
         # [2026-09-29] 系列の節番号集合はファイルにも行にも依存しないので、行ループの外で 1 回だけ作る。
         # 旧実装は行ごとに glob + sorted を回しており、1 回の gate で glob が約 69 万回呼ばれて
@@ -388,26 +393,8 @@ def run(ctx):
                 # 「実測 94 箇所」はフル名の分だけで、**分割で節が移ったあとに旧 file 名のまま残った参照が
                 # 43 件**（comparison → review-precedents → reviewer-positions の二段移転を含む）あった。
                 # リンク形式 `` [`x.md`](x.md) §N `` も同じく射程外だった。
-                for _m471 in re.finditer(
-                        r"`([A-Za-z0-9._\-]+\.md)`(?:\]\([^)]*\))?\s*(\u306e)?\s*\u00a7\s*"
-                        r"([0-9]+(?:\.[0-9]+)*[a-z]{0,2}|[A-Z](?:\.[0-9]+)*)", _l471):
-                    _tgt471, _no471, _sec471 = _m471.group(1), _m471.group(2), _m471.group(3)
-                    if _tgt471 not in _heads471 and ("ACD-1.0." + _tgt471) in _heads471:
-                        _tgt471 = "ACD-1.0." + _tgt471
-                    # 逐条リファレンスは条を**表の行**で持つので、凍結本文の条番号はそこで解決する。
-                    if _tgt471 == "ACD-1.0.clause-reference.md" and _sec471 in _clause471:
-                        continue
-                    # 「`review-responses-clauses.md` の §4 の問答」のように、**条を論じる文書の中の
-                    # ライセンス条番号**を指す書き方がある（文書の節番号ではない）。**「の」でつないだ形に
-                    # 限り**、条番号であって名指しした文書の本文にその条番号が現れるなら条への言及として解決する。
-                    # **「の」を条件にしない初版は、`submission-reference.md` §9 のような誤りを素通しした** ——
-                    # 同文書の節 1〜5 はライセンスの節番号と同じ数字で、本文に `§9` も現れるため（2026-09-28 実測）。
-                    if (_no471 and _sec471 in _clause471 and _tgt471 in _heads471
-                            and ("\u00a7" + _sec471) in (_lic471 / _tgt471).read_text(encoding="utf-8")):
-                        continue
-                    if _tgt471 in _heads471 and _sec471 not in _heads471[_tgt471]:
-                        _bad471.append(
-                            f"{_f471.name}:{_i471} `{_tgt471}` \u00a7{_sec471} \u304c\u5b9f\u5728\u3057\u306a\u3044")
+                for _problem471 in named_section_problems(_l471, _f471, _lic471, _heads471, _clause471):
+                    _bad471.append(f"{_f471.name}:{_i471} {_problem471}")
                 # (e) **裸の `§N.M`** —— 文書を名指ししない節参照 (実測 3,190 箇所)。
                 # **2026-09-14 には「文脈でしか決まらないので Check にしない」と書いた。
                 # その判断は、記法を 1 つの形として見ていたから出た。** 実際には
