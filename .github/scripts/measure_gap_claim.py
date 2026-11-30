@@ -187,7 +187,7 @@ def main() -> int:
     failures: list[str] = []
     directed: dict[str, dict[str, list[tuple[str, str]]]] = {}
     for lid, raw in rows:
-        if raw is None:
+        if raw is None or not raw.strip():
             failures.append(lid)
             continue
         text = raw.lower()
@@ -220,7 +220,7 @@ def main() -> int:
                 for lid, sent in v:
                     print(f"           {lid}: {sent[:200]}")
     if failures:
-        print(f"  WARNING: {len(failures)} fetch failure(s). A failure is not counted as zero: {failures}")
+        print(f"  WARNING: {len(failures)} source failure(s) (unavailable or empty text). A failure is not counted as zero: {failures}")
 
     print("\nWhat this output does not establish: that machine learning is not permitted. A permissive licence "
           "permits it implicitly by permitting every use. The absence of a word is not the absence of an effect.")
