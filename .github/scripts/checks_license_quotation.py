@@ -281,58 +281,13 @@ def run(ctx):
         )
         _selfquote_470b(ROOT, check)
         _target_version_470c(ROOT, check)
-        _declared_faces_470d(ROOT, check)
+        from _lib_quotation_faces import declared_faces_470d  # 本体は _lib_quotation_faces (2026-11-30 に移した)
+        declared_faces_470d(ROOT, check, _OUTWARD470B)
     else:
         # 対象が無いのに黙って skip しない (2026-11-02): 改名・移動を正しく済ませると他の Check は全部緑のまま、
         # ここだけが OK も ERROR も出さずに消える (460 / 469 で踏んだ形)。
         check(False, "Check 470: 対象ファイル",
               f"Check 470: 検査対象 {_lic470.relative_to(ROOT).as_posix()} が無い —— 改名・移動したならこの Check の参照先を直す (黙って skip しない)")
-
-
-def _declared_faces_470d(ROOT, check):
-    """470d の本体 (docstring の 470d)。返り値なし。"""
-    L = ROOT / "LICENSES"
-    faces = {p.name for g in _OUTWARD470B for p in L.glob(g)}
-    declared = []
-    for p in sorted(L.glob("*.md")):
-        t = p.read_text(encoding="utf-8")
-        fm = t.split("---", 2)[1] if t.startswith("---") else ""
-        if re.search(r"^clause-numbers:", fm, re.M):
-            declared.append(p.name)
-    miss = [n for n in declared if n not in faces]
-    check(bool(declared) and not miss,
-          f"Check 470d: 冒頭で clause-numbers を宣言する外向きの文書 {len(declared)} 冊が、すべて引用の照合の面 (_OUTWARD470B) に在る",
-          (f"Check 470d: clause-numbers を宣言するのに引用の照合の面 (_OUTWARD470B) に無い文書: {miss}。審査者に条の番号で読ませる文書なので、"
-           "checks_license_quotation._OUTWARD470B に足す (470b・470c・506 と paraphrase_sheet がそこから面を導く)"
-           if declared else "Check 470d: clause-numbers を宣言する文書が 1 つも読めない (front matter の形が変わったなら直す —— 無いと黙らせない)"),
-          blocking=True)
-    # 470d の逆側 (ADVISORY・議題 42 の 72 の条件・470d の名で出す —— ADVISORY は mutation で捕捉を測れないので枝番を分けない): 宣言も面への載りも無いまま §N.M を 10 以上引く冊を数えて出す。作業記録は名の型で外し、
-    #   型に当たらない記録は _NOT_OUTWARD470D に理由つきで外す。残りは「外向きなら宣言して面へ・記録なら理由を書いて外す」の候補
-    cands = []
-    for p in sorted(L.glob("*.md")):
-        if p.name in faces or p.name in declared or p.name in _NOT_OUTWARD470D or _RECORD470D.search(p.name):
-            continue
-        n = len(re.findall(r"§\s?\d{1,2}\.\d{1,2}(?![\d.]\d)", p.read_text(encoding="utf-8")))
-        if n >= 10:
-            cands.append(f"{p.name} ({n})")
-    check(not cands,
-          "Check 470d (ADVISORY・逆側): §N.M を 10 以上引くのに宣言も面への載りも無い冊は 0 (作業記録は名の型と理由の表で外した)",
-          (f"Check 470d (ADVISORY・逆側): §N.M を 10 以上引くのに clause-numbers の宣言も _OUTWARD470B への載りも無い冊: {cands}。"
-           "審査者に条の番号で読ませる文書なら冒頭に clause-numbers を書いて面へ、作業記録なら _NOT_OUTWARD470D に理由を書いて外す"),
-          blocking=False)
-
-
-# 470d の逆側が外す作業記録の名の型 (採掘・審査の記録・起草の記録・register と errata・運用の記録)。導入の日に 72 の基準 (§N.M が 10 以上・宣言なし・
-#   面に無し) に当たった 66 冊のうち 59 冊がこの型だった
-_RECORD470D = re.compile(r"readings|review-(?!responses)|reviewer-|board-decisions|dig-|gap-|census|corpus|outcomes|precedents|labels|venue|rules|doctrine"
-                         r"|TRIAL|CHANGELIST|SELF-AUDIT|EFFECT-DIFF|UNIQUE-READING|TRIAGE|DRAFT|against|errata|BOTTLENECKS"
-                         r"|READ-THREADS|AUDIT|OSI-EVENTS|PEER-REVIEW|BLIND|REFLECTION|AS-OF|FROZEN|README|PLAN|PROTOCOL|SYNTHESIS|LEGAL")
-# 型に当たらない記録 (理由つき・470d の逆側)。jurisdictions と comparison は 1.0 と 1.4 の番号が混ざる冊で、面に入れるかは議題 43 で数えて決める
-_NOT_OUTWARD470D = {
-    "ACD-1.0.discussion-log.md": "license-discuss から license-review への橋渡しの議論ログ (記録)",
-    "ACD-1.4-RESEARCH-RECORDS.md": "1.4 の作業で外部資料を当てた記録 (audience は実装者と監査人)",
-    "ACD-1.0.jurisdictions-sources.md": "jurisdictions の §9 に届いた法源とその原典の写し (原典の逐語を持つので 470b の本文照合の対象でない)",
-}
 
 
 def _row_versions_470c(row: str, bodies: dict) -> set:
@@ -479,77 +434,10 @@ def _selfquote_470b(ROOT, check):
     )
 
     # ── 506. 判例を引く段落は、根拠の在りかを持つこと (BLOCKING) ─────────────────────────
-    _case_sources_506(ROOT, check)
+    from _lib_quotation_faces import case_sources_506  # 本体は _lib_quotation_faces (2026-11-30 に移した)
+    for _ok506, _okm506, _errm506, _blk506 in case_sources_506(ROOT, _FACES506):
+        check(_ok506, "Check 506" + _okm506, ("Check 506" + _errm506) if _errm506 else "", blocking=_blk506)
 
 
 # 506 の対象: 審査者・採用者・法律家が読む面と、法域の分析 (除外は _SKIP_468A を流用せずここで名指す・7e の条件 (2))
 _FACES506 = (*_OUTWARD470B, "ADOPTING.md", "ACD-OSI-BOTTLENECKS*.md", "ACD-1.0.jurisdictions*.md", "*UNIQUE-READING.md")
-_NAME506 = r"[A-Z][A-Za-z'&.-]+(?: (?:[A-Z][A-Za-z'&.-]+|of|de|Pty|Ltd|Inc\.?|LLC|plc|AG|GmbH)){0,4}"
-_CASE506 = re.compile(
-    # 語の頭から拾い、除くのは引用符の中のスレッド名 ("Static v. Dynamic Linking -- redux") だけ。初版は `*` の後ろも除いたので、
-    #   斜体の判例名 (*McCallum v Projector Films*) を語の途中 ("Callum v …") から拾っていた (2026-11-29・d7)
-    rf"(?<![\"\u201c])\b{_NAME506} v\.? {_NAME506}(?=[^。\n|]{{0,40}}?(?:\b(?:19|20)\d\d\b|Cir\.|FCA|EWHC|EWCA|UKSC|UKHL|BGH|"
-    r"F\.\s?(?:2d|3d|4th|Supp)|U\.S\.|S\.\s?Ct\.|判決|裁判所|Court))"
-    r"|\[(?:19|20)\d\d\]\s+(?:FCA|FCAFC|HCA|EWHC|EWCA|UKSC|UKHL|NSWSC|SCC|ONCA|FC)\s+\d+"
-    r"|\bBGH\b[^。|\n]{0,30}?\b[IVX]+\s?ZR\s?\d+/\d+|\b\d+\s+U\.S\.\s+\d+|\b\d+\s+F\.\s?(?:2d|3d|4th)\s+\d+"
-    r"|(?:最高裁|最判|最決|知財高裁|知財高判|高裁|高判|地裁|地判|大審院)[^。\n|]{0,24}?(?:令和|平成|昭和|大正)\s?(?:元|\d+)\s?年"
-    r"|[（(](?:ネ|ワ|受|オ|行コ|行ウ|行ケ|ラ|許)[)）]\s?第\s?\d+\s?号"
-    # 仏・EU・独の番号の形 (2026-11-29・72 の依頼): 閉じた PR 4433 が「破毀院 2006 年 11 月 21 日（n° 05-19.294）」を在りかも未読の印も
-    #   無く引いていて、506 は拾えなかった。main では Ryanair v PR Aviation（C-30/14）と「I ZR 69/08」(BGH の前置き無し) も漏れていた
-    r"|破毀院[^。\n|]{0,30}?(?:19|20)\d\d\s?年|\bCour de cassation\b|\bCass\.\s?(?:civ|com|soc|crim|ass|ch)\w*"
-    r"|\bn°\s?\d{2}-\d{2}\.\d{3}\b|\bC-\d{1,3}/\d{2}\b|\b[IVX]+\s?ZR\s?\d+/\d{2}\b")
-# CELEX は EUR-Lex の文書を一意に名指す番号で、URL と同じく辿れる (2026-11-29: Ryanair の主文の段は CELEX で在りかを名指す)
-_SRC506 = re.compile(r"rounds/[\w./-]+|https?://\S+|\bCELEX:\s?\d{5}[A-Z]{1,2}\d{4}")
-_DEPTH506 = re.compile(r"全文|full text|judgment text|解説|commentary|要旨|secondary|headnote|catchwords")
-_UNREAD506 = re.compile(r"当たっていない|未読|読めていない|not read|not checked|not consulted")
-_STATUTE506 = re.compile(r"(?:Civil Code|Civ\. Code|Copyright Act(?: \d{4})?|Copyright, Designs and Patents Act|UrhG|BGB|CPI|著作権法|民法)"
-                         r"\s*(?:§|s\.|ss\.|section|第|art\.|Art\.)?\s*\d+")
-
-
-def _case_sources_506(ROOT, check):
-    """506 の本体 (docstring の 506)。返り値なし。"""
-    L = ROOT / "LICENSES"
-    files = sorted({p for g in _FACES506 for p in L.glob(g)})
-    empty = [g for g in _FACES506 if not any(L.glob(g))]
-    n = unread = statute_nosrc = shallow = 0
-    bad = []
-    for f in files:
-        text = f.read_text(encoding="utf-8")
-        # 段落 (空行で区切る) の (位置, 本文)。見出しの行だけの段落は、次の段落と合わせて 1 つに数える (2026-11-29・7e の報告・d7):
-        #   「#### (8) UrhG 44b 条 / UrhG 60d 条 —— 条文は逐語、判決は未取得」の見出しが空行で本文から切れ、写しを持つ次の段落と別に数えられて
-        #   ADVISORY に出ていた。合わせることで、見出しにだけ条文や判例を書き、本文に在りかが無い形も、次の段落の在りかの有無で見える
-        paras, off = [], 0
-        for piece in re.split(r"(\n[ \t]*\n)", text):
-            if piece.strip() and not re.fullmatch(r"\n[ \t]*\n", piece):
-                if paras and all(ln.lstrip().startswith("#") for ln in paras[-1][1].strip().split("\n")):
-                    paras[-1] = (paras[-1][0], paras[-1][1] + "\n\n" + piece)
-                else:
-                    paras.append((off, piece))
-            off += len(piece)
-        for off, para in paras:
-            if para.strip():
-                ms = list(_CASE506.finditer(para))
-                if ms:
-                    n += len(ms)
-                    if not re.search(r"rounds/", para) and re.search(r"https?://", para) and not _DEPTH506.search(para):
-                        shallow += 1
-                    if not _SRC506.search(para):
-                        if _UNREAD506.search(para):
-                            unread += 1
-                        else:
-                            bad.append(f"{f.name}:{text.count(chr(10), 0, off + ms[0].start()) + 1} 「{ms[0].group(0)[:50]}」")
-                elif _STATUTE506.search(para) and not _SRC506.search(para):
-                    statute_nosrc += 1
-    bad += [f"型 {g!r} に当たる文書が無い (改名・移動したなら _FACES506 を直す)" for g in empty]
-    check(bool(files) and n >= 8 and not bad,
-          f"Check 506: 審査者が読む面 {len(files)} 冊の判例の引用 {n} 件の段落が、rounds/ の写しか URL か「未読」の明示を持つ",
-          (f"Check 506: 判例を引く段落に根拠の在りか (rounds/ の path・URL・「当たっていない / 未読 / not read」) が無い {len(bad)} 件: "
-           f"{bad[:6]}。記憶で書いた判例は捏造と区別がつかない —— 写しを rounds/ に置くか (add_law_snapshot.py)、一次資料の URL と取得日を"
-           "同じ段落に書く。確かめていないなら、そう書く" if files and n >= 8 else
-           f"Check 506: 判例の引用が {n} 件しか拾えない (8 件以上のはず。形か対象の glob が外れた)"),
-          blocking=True)
-    check(True,
-          f"Check 506 (ADVISORY): 根拠の在りかの代わりに「未読」の明示で通った判例の段落 {unread} 件・URL だけで読んだ深さ (全文 / 解説 等) の語が無い"
-          f"判例の段落 {shallow} 件・条文を引くのに写しも URL も無い段落 {statute_nosrc} 件"
-          "（増えたら、逃げ道として使われていないか・条文の写しを置くべきかを読む）",
-          "", blocking=False)
