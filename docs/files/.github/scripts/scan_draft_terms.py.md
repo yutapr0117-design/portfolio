@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/scan_draft_terms.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md / .github/scripts/measure_clause_overlap.py
 ---
 
@@ -28,6 +28,12 @@ THIRD の §15.11・§15.12 は語の揺れを人の目で見つけ、T74〜T76 
 `programme` を `program` 側にも数えたり、`analysis`・`organism`・`laboratory`・`characteristic` を語幹の一致だけで数えたりしない。
 `--self-test-spelling` の 16 対照を Check 489 が実行する。単独の形、本当に二つの形がある場合、出現数、共通語、大小文字、所有格、単語境界を確認する。
 
+`Sections 8.1 and 8.4` のような列を、8.1 と 8.4 それぞれの指し先へ戻して比較する。
+Oxford comma を持つ列、`to` / `through` / ダッシュの範囲、`2.5(a)` の小項目も読む。
+小項目は親条に丸めず保持する。数値の範囲は `moved_clauses.referenced_clauses()` で既知の条を補い、
+節番号だけの範囲と同一条内の小項目の範囲も展開する。逆向き・混在した粒度の範囲は STOP (exit 2)。
+長い番号の先頭を別の条に切らず、引用する句は単語の途中から始めない。
+
 ## Constraints
 
 - **候補であって欠陥の証拠ではない。** 語が違っても同じ働きのことがあり（単数と複数）、同じ語でも働きが違うことがある。効果は人が読む。
@@ -38,6 +44,9 @@ THIRD の §15.11・§15.12 は語の揺れを人の目で見つけ、T74〜T76 
 ## Change impact
 
 - 本文の条の形（`  N.M  …`）が変わると、measure_clause_overlap と同じく読み方が変わる。
+- 参照の抽出を変えたら `python3 -m doctest .github/scripts/scan_draft_terms.py` と、列/範囲で指す条を
+  単独でも指す対照を実 CLI で確かめる。保存済み 1.4 の §8.3/§8.6 の並列参照と §8.4 の単独参照も
+  同じ指し先として出る。過去の候補件数や、語の違いの法的評価は書き換えない。
 
 ## Audience-specific notes
 
