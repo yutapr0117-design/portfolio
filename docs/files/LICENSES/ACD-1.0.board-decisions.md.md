@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.board-decisions.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-13
+last-updated: 2026-11-30
 canonical-ref: LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt (逐語) / LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-OSI-BOTTLENECKS.md (B2 / B10)
 ---
 
@@ -26,6 +26,8 @@ by a project**"*（2025-07-18）。**duplicative（#84）と not-used（B2）の
 その区別は理事会が公表を指示してから 14 か月経っても process ページに入っていない。**
 
 ## How
+
+WTFPL（§8.1）は委員会の拒否推奨と最終動議を分ける。2026-11-30 に最終動議の脱落を訂正し、§8.6 の 0BSD との比較もそれに合わせた。
 
 `https://opensource.org/minutes` の索引から全 12 回（2025-06-20〜2026-06-29）を
 ブラウザ相当の UA で取得し、逐語を `rounds/` へ保存した上で分析した。

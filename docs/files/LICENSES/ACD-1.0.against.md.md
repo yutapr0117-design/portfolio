@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.against.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-28
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/READY-TO-SUBMIT.md / LICENSES/REVIEWERS.md
 ---
 
@@ -25,6 +25,8 @@ canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/
 体裁を変えた弁護になる。
 
 ## How
+
+#182 は、委員会の推奨を理事会の最終決定の理由へ置き換えていた箇所を訂正した。行を削らず、WTFPL の重複による拒否と ACD に残る問いを記録する。
 
 「答えられるか」ではなく「**審査者が持ち出しうるか**」を採用基準にする。分類は
 `Unanswerable by us` / `Unresolved` / `Accepted cost` / `Answered` の 4 つで、

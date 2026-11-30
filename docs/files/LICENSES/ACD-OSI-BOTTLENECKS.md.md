@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-09
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.errata.md / LICENSES/AS-OF.md / LICENSES/ACD-1.0.objection-map.md
 ---
 
@@ -26,6 +26,8 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.errata.md / LICENS
 片方だけが更新されて drift する（このリポジトリが繰り返し記録してきた失敗）。
 
 ## How
+
+B4 の WTFPL 先例は、委員会の構造への意見と最終動議の重複理由を区別する。§4 を持つことだけで後者へ答えたとは扱わない。
 
 - **2026-09-09 に現物と一次資料から再構築した**（既存の一覧を鵜呑みにしない）
 - **B3 は測定で解消経路を出した** —— 本体 4,574 語のうち gap 部は 23%、machinery 部が 44%。

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-6.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-2.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -169,7 +169,7 @@ census の `unquoted-decider`（候補の外の会話のうち、決める側の
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"The only (ONLY) reason to write a license rather than putting your software into the public domain is because you plan to sue at least one of your users eventually."* / *"The WTFPL is impossible to violate"* … *"Thus, it is a license with no reason to exist, and a license which the OSI has no reason to approve."* | Russ Nelson 氏 2009-03-14（委員長・WTFPL の審査・`rounds/2009-03-license-review-wtfpl-nelson-no-reason-to-exist-observed.txt`） | **不利な面（B4・B10）。** ACD は §10.1 で受け手に条件を課さない。この基準では ACD も「違反のしようが無い」ので、存在理由が問われる。`board-decisions.md` §8.1 の WTFPL の不承認（*"It's no different from dedication to the public domain"*）の、委員長自身の言葉での理由である |
+| *"The only (ONLY) reason to write a license rather than putting your software into the public domain is because you plan to sue at least one of your users eventually."* / *"The WTFPL is impossible to violate"* … *"Thus, it is a license with no reason to exist, and a license which the OSI has no reason to approve."* | Russ Nelson 氏 2009-03-14（委員長・WTFPL の審査・`rounds/2009-03-license-review-wtfpl-nelson-no-reason-to-exist-observed.txt`） | **不利な面（B4・B10）。** ACD は §10.1 で受け手に条件を課さない。この基準では ACD も「違反のしようが無い」ので、存在理由が問われる。不承認後の委員長自身の説明である。理事会の最終動議が採用した理由は Fair License との重複で、先の委員会の推奨と同一視しない（`board-decisions.md` §8.1・2026-11-30 訂正） |
 | Boost について *"The license is closest to the MIT license, but gives the additional release from needing to include the copyright notice in binaries."* / *"Recommend: Approval"*。同じ報告で別の提出に *"Rosen suggests that this license is worthless because it is too simple."* | Nelson 氏 2008-01-09（委員長の委員会報告・`rounds/2008-01-license-discuss-committee-report-nelson-boost-observed.txt`） | **有利な面（§10.2・#326）。** 表示の義務を MIT から外したライセンスを、同じ委員長が承認へ勧めた。ACD の §10.2 はすべての形で表示を求めない。外したのはバイナリの表示だけなので、ACD ほど遠くはない。**両面（B3）**: 短すぎることも欠点として挙がった |
 | *"the discernable record of purported provenance and copyright ownership in most open source codebases is generally inaccurate and gets decreasingly accurate over time. I don't actually think this is a problem, in practice"* | Richard Fontana 氏 2015-10-13（委員長・FPL 1.0.0（0BSD）の報告への Moen 氏の異議への答え・`rounds/2015-10-license-review-committee-report-fontana-provenance-observed.txt`） | **有利な面（§10.2・#326 の補強）。** `review-readings.md` §1.216 の報告の続きで、写しから出所が消えることを問題としない理由を述べた |
 | *"Conforming to the OSD is a necessary but not sufficient condition."* / 「好きにしてよい」が文字どおりなら *"it offers nothing over public domain"*、国際的な同等物が要るなら CC0 | Ernest Prabhakar 氏 2009-03-31（理事会オブザーバーと署名・`rounds/2009-04-license-review-committee-report-prabhakar-net-benefit-observed.txt`） | **不利な面（B10・B4）。** 承認は共同体への利益で量られ、考慮は *"proliferation, validity, and comprehensibility"* だと書いた。ACD には「CC0 で足りるのでは」が向く |

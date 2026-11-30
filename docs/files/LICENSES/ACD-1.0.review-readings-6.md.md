@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-6.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 ---
 
@@ -17,6 +17,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 衝突し、1 つの文書が 1,000 行（Check 365）へ伸びるので、年の帯ごとに書き場所と節番号の帯を分けた。
 
 ## How
+
+§1.458 の Nelson 氏の説明は個人の発言として読む。WTFPL の理事会最終動議の理由は `board-decisions.md` §8.1 へ当て、委員会の推奨へ戻さない。
 
 節の形は `review-readings-2.md` と同じ。読了は `record_read.py`（論点の無い会話は `--log-only`・`--start` は census の
 会話の始まりの日付で、違えば道具が止まる）。register・against・errata に効く点は読んだ人が自分で書く（against の新しい行は

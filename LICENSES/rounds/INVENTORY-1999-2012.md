@@ -1,7 +1,7 @@
 ---
 file: LICENSES/rounds/INVENTORY-1999-2012.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-discuss・license-review participants / 監査人
-last-updated: 2026-11-23
+last-updated: 2026-11-30
 canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一覧)
 ---
 
@@ -11,6 +11,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 
 | 日付 | venue | 相手 / 向き | 中身 |
 |---|---|---|---|
+| 2009-03-04 | OSI 理事会の公式議事録 | **観測（最終動議の短い抜粋）** | `2009-03-04-osi-board-minutes-wtfpl-final-motion-excerpt.txt`。委員会の推奨と最終動議を区別する（`board-decisions.md` §8.1） |
 | 2002〜2005 | `license-discuss` | **観測（著作権を伴わない特許の許諾と、標準の特許方針・3 通）** | `2002-to-2005-license-discuss-standalone-patent-licences-observed.txt` |
 | 2012-02 | `license-review` | **観測（CC0 の審査から、特許について述べた 7 通）** | `2012-02-license-review-cc0-submission-patent-statements-observed.txt` |
 | 2012-02 | `license-review` | **観測（CC0 の取り下げの会話から 1 通・Tzeng 氏 2012-02-27・別の献呈と予備の許諾は増殖）** | `2012-02-license-review-cc0-withdrawal-tzeng-new-pd-dedication-proliferation-observed.txt` |
