@@ -36,6 +36,8 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 
 ## Constraints
 
+`faq_identity_misses(text)` は FAQ の H3 質問 ID の一意性と、その頭文字が直前の H2 分類に一致することを照合する。新しい H2 が分類名でなければ前の分類を持ち越さず、未分類として質問を拒否する。通常の H3 小見出しと H4 は対象にせず、組込みの doctest で正しい分類・重複・節外の配置を対照する。
+
 - 一覧の順は #N の順と同じにする（#N の参照の解決は番号で行う）。
 - `startswith("ACD-1.0.against")` で名前を見ている所（472e の除外・`find_quote_retractions.py`）は、2 つ目の file 名がその接頭辞を持つ限りそのまま働く。
 
