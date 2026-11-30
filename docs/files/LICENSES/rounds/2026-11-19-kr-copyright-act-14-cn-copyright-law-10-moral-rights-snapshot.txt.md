@@ -17,6 +17,8 @@ Copyright Act of the Republic of Korea (English translation by the Korea Copyrig
 
 ## How
 
+韓国法14条の一身専属性・死後の保護と、中国法10条の権利の列挙を区別する。中国法については許諾・譲渡に触れる部分が列挙のどこを指すかを確認してから、氏名表示や改変を扱う草案の文言と突き合わせる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-kr-copyright-act-14-cn-copyright-law-10-moral-rights-snapshot.txt#L14-L32)。草案で対照する箇所は [1.5草案 §1.5](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L77-L81) ／ [1.5草案 §2.6](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L196-L200)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
