@@ -74,6 +74,7 @@ import xml.etree.ElementTree as ET
 
 from _lib_draft_counts import clause_map
 from _lib_draft_markers import NOTICE_LEAD, TEXT_RULE_LEADS, clause_by_lead
+from _lib_descriptor_json import loads_descriptor
 
 
 def draft_posting_selftest_errors() -> list[str]:
@@ -383,10 +384,10 @@ def run(ctx):
         _src451 = _lic451.read_text(encoding="utf-8")
         _nums451 = set(re.findall(r"^  (\d+\.\d+)\s", _src451, re.M))
         try:
-            _d451 = _json451.loads(_md451.read_text(encoding="utf-8"))
+            _d451 = loads_descriptor(_md451.read_text(encoding="utf-8"))
         except ValueError as _e451:
             _d451 = None
-            check(False, "", f"Check 451: ACD-1.0.machine.json が JSON として不正: {_e451}",
+            check(False, "", f"Check 451: ACD-1.0.machine.json を一意に読めない: {_e451}",
                   blocking=True)
         if _d451 is not None:
             _cited451 = []
@@ -471,7 +472,6 @@ def run(ctx):
     #   **記述子の側ではなく検査の側を、その主張が真になるように広げる**。版を確定するたびに
     #   記述子が 1 つ増えるので、対象は glob で導出する（決め打ちにすると次の版で黙って外れる）。
     #   照合するのは 451a / 451b と同じ 2 面 + `text` が自分の版の本文を指すこと。
-    import json as _json451d
     _bad451d = []
     _seen451d = []
     _tgt451e = []
@@ -487,9 +487,9 @@ def run(ctx):
         _src = _txt.read_text(encoding="utf-8")
         _nums = set(re.findall(r"^  (\d+\.\d+)\s", _src, re.M))
         try:
-            _d = _json451d.loads(_md.read_text(encoding="utf-8"))
+            _d = loads_descriptor(_md.read_text(encoding="utf-8"))
         except ValueError as _e:
-            _bad451d.append(f"{_md.name}: JSON として不正 ({_e})")
+            _bad451d.append(f"{_md.name}: 記述子 JSON を一意に読めない ({_e})")
             continue
         _cited = []
 

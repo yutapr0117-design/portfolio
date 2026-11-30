@@ -30,6 +30,8 @@ python3 -m doctest .github/scripts/measure_section4c.py
 1.0 で回すと §4c の記録値（定義語 10・最少 3 回 = Contribution と Machine-Generated Material・節 16・非 ASCII 0・
 §15.8・記述子 33/33）と一致する —— 道具の較正はこれで取った。
 
+記述子は集計表を出す前に共有 `loads_descriptor` で読む。同じ object 内の重複メンバーは最後の値に縮めず、stderr と非0で停止する。別 object に繰り返される条参照の延べ数と、まだ記述子が無い版の扱いは保持する。
+
 ## Constraints
 
 - 版を省いた場合は quote_drift と共有する選択関数で、凍結案内を除いた草案を1件に定める。0件・複数件は監査表を出す前に失敗する。版を明示した場合は従来どおりその版を測る。

@@ -27,6 +27,8 @@ python3 .github/scripts/measure_descriptor_carryover.py 1.3 1.4  # 版を指定
 python3 .github/scripts/measure_descriptor_carryover.py --self-test  # 合成記述子の両入口対照
 ```
 
+同じ JSON object に同名メンバーを持つ記述子は、共有 `loads_descriptor` で情報を捨てる前に拒む。重複名のある入力で持越し件数を出さず、stderr と非0で停止する。別 object の同じ条への参照は従来どおり条ごとにまとめる。
+
 ## Constraints
 
 - **Check ではない**。変わった条の事実を述べ直すかは判断である。

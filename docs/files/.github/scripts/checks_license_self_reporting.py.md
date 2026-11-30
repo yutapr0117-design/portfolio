@@ -50,6 +50,8 @@ advisory (800) を越えた。**圧縮で誤魔化さず、いま触っている
 - monolith 側の import 位置コメントは **番号の直後に "." を置かない** ——
   `_sec_re` が `# ── N.` を section header として数えるため、置くと二重計上で Check 45b が RED になる
 
+`_json_clauses` は共有 `loads_descriptor` を使い、同じ object の重複メンバーを読めない記述子として呼出側へ返す。前の値を捨てた件数と提出パケットを照合しない。
+
 ## Constraints
 
 - face (u) は分類の集計だけでなく、仕分け表の ID と見出しの範囲の対応を `_lib_dossier.triage_identity_misses` で検査する。同じ件数を保った ID の重複・欠落や別分類への誤配置を、網羅したことにしない。
