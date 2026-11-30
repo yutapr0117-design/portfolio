@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.against-2.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/REVIEWERS.md
 ---
 
@@ -19,6 +19,8 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/REVIEWERS.md
 同じ日がもう一度来る。分けた後は 1 冊目が約 534 KB で止まり、この file だけが伸びる。
 
 ## How
+
+#321 の逆側は、OSD 10 の技術中立を同意手順一般の禁止としない。受諾不要は ACD 自身の設計とし、免責の効力を外部判断に残す状態と引用を保持する。
 
 register の file の一覧は `.github/scripts/_lib_dossier.py` の `AGAINST_FILES` だけが持つ。数える側（460 (e)/(f)/(g)・
 474・491・`sync_stated_counts.py`）は `against_text()` で 2 冊を合わせて読む。分ける日の予行と作業の一覧は同じ file の

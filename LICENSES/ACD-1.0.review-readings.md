@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / LICENSES/ACD-1.0.gap-measurements.md (差の測定) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -283,7 +283,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 | *"At the July OSI board meeting last week, we approved the Academic Free License (think MIT/BSD/X11/Apache with a patent grant)"* | Russell Nelson 氏 2002-08-02 | B10 の参考。寛容なライセンスに特許の許諾を足したものは 2002 年に承認されている（AFL は通知の条件を持つ）。register の B10 が測った差（明示の特許許諾 ∧ 無条件）は、この型に条件の無さを足したところにある |
 | *"One of the benefits of the OSI Certified certification mark is that users of such certified software can be assured that the licenses are OSD compliant without having to read and understand the entire license."* | Lawrence E. Rosen 氏 2002-08-14 | B13 の逆側。承認の印は、利用者が本文を全部読まずに済むためのもの、という見方。ACD の長さ（B3）の費用の一部は、承認されれば利用者の側では小さくなる。**逆側**: 審査する側は全部を読む |
 
-**2026-11-12 の追記 —— 同じ年の 10 月、click-wrap の議論（2002）。** `rounds/2002-10-license-discuss-click-wrap-observed.txt`（3 通・スレッドは全 11 通）。Rod Dixon 氏（署名に J.D., LL.M.）は、同意を形づくる手順はライセンスを出す側の利益だと書き、*"many on this list seem to have no aversion to the warranty disclaimer, which, if enforceable in a particular state, is not exactly user-friendly."* と続けた。同じスレッドの最後で同氏は *"If there were no clickwrap or if you lived in Russ' world, you might have a better argument challenging the license (browser-wrap) on the basis that there is no manifestation of mutual assent."* と書いた。**不利な面**: 同意を求めない形（ACD の §2.3）は、相互の同意の表示が無いことを理由に条項を争われる余地を残す —— #321 の向きを、法律家の肩書きを持つ人が述べた記録である。**逆側**: Nelson 氏は同じ日に *"I guess I just can't believe that so many sober people take click-wrap so seriously."* と click-wrap の効き目そのものを疑い、OSD は後に特定の受け入れの手順を求めることを退けた（OSD 10）。同意の手順を足すことは ACD の設計（§2.3）と OSD の両方に反する。
+**2026-11-12 の追記 —— 同じ年の 10 月、click-wrap の議論（2002）。** `rounds/2002-10-license-discuss-click-wrap-observed.txt`（3 通・スレッドは全 11 通）。Rod Dixon 氏（署名に J.D., LL.M.）は、同意を形づくる手順はライセンスを出す側の利益だと書き、*"many on this list seem to have no aversion to the warranty disclaimer, which, if enforceable in a particular state, is not exactly user-friendly."* と続けた。同じスレッドの最後で同氏は *"If there were no clickwrap or if you lived in Russ' world, you might have a better argument challenging the license (browser-wrap) on the basis that there is no manifestation of mutual assent."* と書いた。**不利な面**: 同意を求めない形（ACD の §2.3）は、相互の同意の表示が無いことを理由に条項を争われる余地を残す —— #321 の向きを、法律家の肩書きを持つ人が述べた記録である。**逆側**: Nelson 氏は同じ日に *"I guess I just can't believe that so many sober people take click-wrap so seriously."* と click-wrap の効き目そのものを疑い、OSD 10 は後に特定の技術やインターフェースへの依存を禁じた。**2026-11-30 訂正**: 同意の手順一般を禁じたわけではない（公式本文・注釈と承認済み OSL-3.0 / AFL-3.0 §9 は [FAQ A24](FAQ.md)）。受諾を ACD の許諾の要件として足すことは §2.3 と異なるが、それだけで OSD 10 に反するとはいえない。
 
 **この節が establish しないこと。** 2002 年の個人の発言と承認の窓口の報告で、法律家の判断ではない（Nelson 氏は「法学者から聞いた」と書いている）。保証の否認が契約なしに効くかは法域の問いで、この節は決めない。
 **2026-11-12 の追記 —— 同じ 10 月、Nelson 氏が OSD に「使用と改変を制限しない」を足そうとした（2002）。** "a proposed change to the OSD"（`license-discuss` 2002-10〜11・74 通・`rounds/2002-10-license-discuss-proposed-osd-change-use-and-click-wrap-observed.txt` に 11 通）。Russell Nelson 氏（承認の窓口）は、次の木曜の理事会に 1 つの条を出すと書いた —— *"A license may not restrict use or modification of a lawfully obtained copy of a work."* 議論はすぐ、クリックラップ（受け入れの手順）と、契約が無くても免責が効くかへ移った。
@@ -299,7 +299,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 | *"consent is for the product liability clauses in the licenses, not the copyright grants."* | Mahesh T Pai 氏 2002-11-01 | 不利な面。同意が要るのは許諾ではなく責任の条だ、という区別。ACD の許諾は同意を要らないが、§13 と §14 はこの区別の後ろ側に在る |
 | *"Some of us would like to see people who give away software relieved of all liability by law.  The trick is to get this to be true in all possible jurisdictions"* | Cowan 氏 2002-11-02 | 法域の問い。ACD の §14 は「法が許す限り」の形で、法がそれを許すかは法域による（`jurisdictions.md`） |
 
-**読み。** 2002 年 10 月の議論は、受け入れを求めない形の費用（#321）を、承認の窓口（Nelson 氏）と list の弁護士が正面から争った記録である。Nelson 氏は贈与の形を守る側、弁護士は契約を作る側に立った。ACD は前者の形をとり、費用は免責の効き方に出る。のちの OSD 10（技術の中立）の理由書はクリックラップを要件にすることを退けた（`submission-osd.md` の OSD 10 の行）が、それは受け入れの手順を求めてはならないという側の決定で、受け入れなしの免責が効くという決定ではない。
+**読み。** 2002 年 10 月の議論は、受け入れを求めない形の費用（#321）を、承認の窓口（Nelson 氏）と list の弁護士が正面から争った記録である。Nelson 氏は贈与の形を守る側、弁護士は契約を作る側に立った。ACD は前者の形をとり、費用は免責の効き方に出る。のちの OSD 10 とその注釈が扱うのは、特定の技術やインターフェースへの依存である（`submission-osd.md` の OSD 10 の行）。**2026-11-30 訂正**: 同意の手順一般を禁じるとも、受け入れなしの免責が効くとも決めていない。
 
 **この追記が establish しないこと。** Nelson 氏の案が理事会でどう扱われたかは、このスレッドには無い。いまの OSD に同じ文は無い（ドシエの OSD の写しに *"lawfully obtained copy"* は現れない）。Sybase のライセンスの審査そのもの（別のスレッド）は読んでいない。
 
@@ -462,7 +462,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
 | NCCL は、ライセンスを添えずに配ることを勧める（原文は *encourages* を強調）初めての提出だ —— *"distributors to distribute the code without the license attached."*、*"Disributing a copy of the license with the software isn't just about protecting the rights of the original author; it's about protecting the users, but informing them of their rights under the license."*（原文ママ） | Josh Berkus 氏 2015-07-31 | 両面。ACD の §16.2 は識別子だけで足りる通知とし、本文が添えられていなくても条項が全部当たると書く。受領者に義務を課さないので、NCCL の「知らずに条件に縛られる」害は起きない（有利）。**逆側**: 受領者が自分の権利を知らされない、という Berkus 氏の後半の懸念は、条件の有無に関わらず当たる —— 途中で通知が落とされれば、受け取った人は与えられた許諾を知らない |
-| *"Indeed, some courts will NOT enforce a license that has NOT been seen and approved by the licensee."* | Lawrence Rosen 氏 2015-07-31 | 不利な面。#321（同意を求めない形の免責は効かないかもしれない）の 3 例目として #321 に足した。逆側は §1.180 の追記と同じ（受け入れの手順を求めることは OSD 10 が退けた） |
+| *"Indeed, some courts will NOT enforce a license that has NOT been seen and approved by the licensee."* | Lawrence Rosen 氏 2015-07-31 | 不利な面。#321（同意を求めない形の免責は効かないかもしれない）の 3 例目として #321 に足した。逆側は §1.180 の追記と同じ（OSD 10 は特定の技術やインターフェースへの依存を禁じる。受諾そのものを不要とするのは ACD §2.3 の設計） |
 | *"Nobody on this committee has spoken in favor of it. Therefore, I believe "rejected" is the correct status."*（2015-08-07）、同じ日に *"I don't believe that "30 days" is intended as some kind of guaranteed minimum."*、*"Really, this is up to the Chair, though."* | Josh Berkus 氏 2015-08-07 | 審査の時間の逆の端。提出から 18 日で、委員会で誰も賛成しないことを理由に「却下」と述べられた。個人の起草で、反対は 4 人だった。§1.187 の 2017 年の委員長（list の沈黙は読まれていない印）と並べると、「賛成が無い」の扱いは人と年で違う。同氏は決めるのは委員長だとも書いた |
 
 **読み。** NCCL は CC0 と同じ方向（権利を手放す）とコピーレフトを 1 つにしようとして、両立しないと読まれた。ACD はコピーレフトを持たず、この矛盾は無い。ACD に残るのは、本文を添えない配り方を許すことの両面（義務が無いので害は無いが、権利を知らされない受領者が出る）と、同意を求めない形の費用（#321）と、誰も賛成しないときに早く閉じられうることである。
