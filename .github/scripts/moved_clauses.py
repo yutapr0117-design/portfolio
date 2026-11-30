@@ -164,8 +164,12 @@ def referenced_clauses(text: str, known: set[str]) -> set[str]:
     ['4.1', '4.2', '4.3']
     >>> referenced_clauses("Section 2.2 applies. The ratio is 2.3.", {"2.2", "2.3"})
     {'2.2'}
+    >>> sorted(referenced_clauses("See Sections 2.2 and 2.3.", {"2.2", "2.3"}))
+    ['2.2', '2.3']
+    >>> referenced_clauses("Section 2.3.1 applies.", {"2.3"})
+    set()
     """
-    number = r"\d+\.\d+(?![\d.A-Za-z])"
+    number = r"\d+\.\d+(?![\dA-Za-z]|\.\d)"
     item = number + r"(?:\([a-z]\))?"
     group = re.compile(r"\bSections?\s+(" + item + r"(?:\s*(?:,\s*(?:and|or)?|and|or|to|through|[–—-])\s*"
                        r"(?:Sections?\s+)?" + item + r")*)")
