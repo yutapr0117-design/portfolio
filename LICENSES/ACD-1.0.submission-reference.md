@@ -708,8 +708,7 @@ question.
 No lawyer has read this. That is stated plainly in §5 and it is the weakest point of the
 submission. It cannot be repaired by asserting confidence, so what follows is the opposite: the
 narrow set of properties that **can** be established without counsel, each with the command that
-establishes it. None of these substitute for legal review. They only mean that the failures a
-machine can find are not present.
+establishes it. None of these substitute for legal review. A passing result establishes the property tested by that command for the input version shown. A clause reference can resolve while pointing to a provision about a different subject.
 
 | Property | Command | Result |
 |---|---|---|
