@@ -42,6 +42,10 @@ census は「承認済み N 本の全数に当てた」と主張する文書で�
 
 ## Constraints
 
+`READ_PATENT`と`READ_MISHITS`のID集合が同じでも、同じIDの本文が変われば過去の手読判定は再利用できない。`REVIEWED_TEXT_SHA256`は判定対象の141本文を固定する。SPDX v3.29.0の取得本文と既存census表の141個の12桁hashが全件一致したことを確かめ、本文から計算した完全なSHA256を保持する。過去の法的な判定を新しく再評価したという意味ではない。
+
+取得時のmetaのhashと一致していても、この固定値と本文が違う場合、または対象集合が変わった場合は、結論やcensusを書き出す前に停止する。`--fetch`は取得物を更新するが、この手読の固定値を更新しない。再読して分類・命中の文脈・結論を確認した変更と一緒に固定値を更新し、`--check`を実行する。hashだけを自動追認しない。入力の全数・取得metaとの整合性・upstream commitの固定は、これと別に必要である。
+
 - **CI では走らせない** —— 外部取得は壊れやすい（`CLAUDE.md` §7）。`spdx.org` は一部の環境から 403 になるため、GitHub 上の同一データ（`raw.githubusercontent.com/spdx/license-list-data`）を使う
 - 取得に失敗した本は 0 件として数えず `failed` に記録し、exit 1 を返す。生成・`--check` の前にも取得件数と全数、本文の存在・非空、取得時の sha256 を照合する。不完全・不一致なら census を書き換えず exit 2 で止まる
 - **CI では外部取得を走らせない** —— 外部取得は壊れやすい（`CLAUDE.md` §7）。`spdx.org` は一部の環境から 403 になるため、GitHub 上の同一データ（`raw.githubusercontent.com/spdx/license-list-data`）を使う。Check 489 の `--self-test` は固定応答と一時キャッシュだけで12対照を検証する（正常取得、上流更新、commit・索引の不備、本文の取得失敗・空・不正UTF-8）。
