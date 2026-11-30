@@ -46,6 +46,7 @@ def run(ctx):
     import rehearse_version_freeze
     if doctest.testmod(rehearse_version_freeze).failed:
         _bad504b.append("consistency の予行完了・途中終了の対照が失敗")
+    _bad504b += rehearse_version_freeze.rehearsal_tree_selftest_errors()
     check(
         not _bad504b,
         f"Check 504b: EFFECT-DIFF の印の high は、門の無い版では 0・合格の結果では listed-high と同じ数だけが通る ({len(_tab504)} 例)",
