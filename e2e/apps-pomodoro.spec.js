@@ -271,9 +271,15 @@ test('Pomodoro completion uses the latest focus-duration setting changed mid-run
 
   // 開始 (work=1 の endAtMs で稼働)
   await page.getByRole('button', { name: '開始' }).click();
+  // **開始の再描画が済んでから入力する** (2026-11-30・d7): 開始は State.update で #content を作り直す。待たずに fill すると、
+  //   fill が古い入力欄に値を入れた直後に新しい入力欄 (値は state の 1) へ置き換わり、blur の change が起きず state は 1 のまま ——
+  //   下の control の poll が「Expected 2 / Received 1」で落ちた (PR 4503 の 1 回目の run・直近 100 run で 1 回)。
+  //   一時停止ボタンは稼働中の描画にだけ在るので、それが見えたら置き換えは済んでいる
+  await expect(page.getByRole('button', { name: '一時停止' })).toBeVisible();
 
   // 稼働中に集中時間を 2 分へ変更 (active なので remainingSec/endAtMs は据え置き=稼働継続)
   await workInput.fill('2');
+  await expect(workInput).toHaveValue('2');
   await workInput.blur();
 
   // **前提を待ってから満了させる。** ここを待たずに fastForward すると「設定変更が state へ
