@@ -86,7 +86,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
   489. 版確定日に手で回す道具が今の tree で動く: 確定手順 (ACD-1.1-CHANGELIST.md §0.13) が頼る道具は
        CI のどこからも実行されず、版の命名や本文の書式が変わって壊れても確定当日まで分からない。実際に
        実行し、終了コードと「何かを測った」ことを示す出力 (件数が 0 でない等) を見る。
-       .github/scripts/*.py 全件の構文も見る。(BLOCKING)
+       FAQ.md / SUBMISSION-MATERIALS.md が走査先に在ることと、.github/scripts/*.py 全件の構文も見る。(BLOCKING)
 
 """
 import hashlib
@@ -415,7 +415,8 @@ def run(ctx):
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
     )
-    _bad489 = []
+    _bad489 = [f"measure_quote_drift.py: 外向きの走査先に {_face489} が無い"
+               for _face489 in ("FAQ.md", "SUBMISSION-MATERIALS.md") if _face489 not in _mqd489.FACES]
     for _args, _want in _tools489:
         try:
             _r = subprocess.run([sys.executable, str(_sc489 / _args[0]), *_args[1:]], cwd=ROOT, text=True,

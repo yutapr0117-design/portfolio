@@ -24,6 +24,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
 
+Check 489 は引用 drift の走査先に `FAQ.md` と `SUBMISSION-MATERIALS.md` が含まれることも確かめる。FAQ の改名で共有の外向き定義から漏れても、別の文書に引用が残るだけで道具の実行検査を通さない。
+
 ## Constraints
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
