@@ -99,9 +99,9 @@ def defects_sites() -> list[dict]:
     prepare_version_freeze.errata_closures() (498 (j) と同じ)。§ ごとの件数の括弧も同じ関数の節の数で書き直す。
     """
     from prepare_version_freeze import errata_closures
-    total, closed, _unmarked, sections = errata_closures()
+    total, closed, unmarked, sections = errata_closures()
     sites = []
-    for p in sorted((ROOT / "LICENSES").glob("ACD-*-CHANGELIST.md")) + [ROOT / "LICENSES" / "REVIEWERS.md"]:
+    for p in sorted((ROOT / "LICENSES").glob("ACD-*-CHANGELIST*.md")) + [ROOT / "LICENSES" / "REVIEWERS.md"]:
         text = p.read_text(encoding="utf-8")
         toks = []  # (語, file の中の始まり)
         for m in re.finditer(r"^>[ \t]?(.*)$", text, re.M):
@@ -119,11 +119,21 @@ def defects_sites() -> list[dict]:
         rx = (r"Of the (\d+) defects recorded against 1\.0 .{0,80}?, (\d+) are closed: (\d+) in 1\.1 to (\d+\.\d+) "
               r"\(([\d, and]+)\) and (\d+) for the first time in (\d+\.\d+)\.(.{0,900})")
         for m in re.finditer(rx, joined):
-            tgt = m.group(7)
-            olds = sorted((v for v in closed if v != tgt), key=lambda x: tuple(map(int, x.split("."))))
+            tgt, rest = m.group(7), m.group(8)
+            vk = lambda v: tuple(map(int, v.split(".")))
+            olds = sorted((v for v in closed if vk(v) < vk(tgt)), key=vk)
+            total_t, closed_t, sections_t = total, closed, sections
+            if any(vk(v) > vk(tgt) for v in closed) and (ROOT / "LICENSES" / f"ACD-{tgt}.txt").exists():
+                # Check 498 (j) と同じ時点: 後の版で閉じた行は、この版の閉鎖に足さない。
+                # 英文が未解決として名指す行だけを残し、節ごとの数も同じ集合で測る。
+                named = [e for e in unmarked + [e for v in closed if vk(v) > vk(tgt) for e in closed[v]]
+                         if re.search(rf"\b{e}\b", rest[:200])]
+                closed_t = {v: closed[v] for v in olds + [tgt] if v in closed}
+                ids = {e for group in closed_t.values() for e in group} | set(named)
+                total_t, _closed, _unmarked, sections_t = errata_closures(ids)
             per = [str(len(closed[v])) for v in olds]
             per_s = ", ".join(per[:-1]) + " and " + per[-1] if len(per) > 1 else "".join(per)
-            vals = {1: str(total), 2: str(sum(map(len, closed.values()))), 3: str(sum(len(closed[v]) for v in olds)),
+            vals = {1: str(total_t), 2: str(sum(map(len, closed_t.values()))), 3: str(sum(len(closed[v]) for v in olds)),
                     5: per_s, 6: str(len(closed.get(tgt, [])))}
             for gi, v in vals.items():
                 a, b = orig(m.start(gi)), orig(m.end(gi) - 1) + 1
@@ -132,12 +142,12 @@ def defects_sites() -> list[dict]:
                                   "old": m.group(gi), "new": v, "what": "1.0 からの変化の英文の errata の数"})
             rest_off = m.start(8)
             for sm in re.finditer(r"§(\d+) \([^()]*?, (\d+)\)", m.group(8)):
-                if sm.group(1) in sections:
+                if sm.group(1) in sections_t:
                     a = orig(rest_off + sm.start(2))
                     b = a + len(sm.group(2))
                     if text[a:b] == sm.group(2):
                         sites.append({"path": p, "line": text[:a].count("\n") + 1, "abs": True, "start": a, "end": b,
-                                      "old": sm.group(2), "new": str(sections[sm.group(1)]),
+                                      "old": sm.group(2), "new": str(sections_t[sm.group(1)]),
                                       "what": f"1.0 からの変化の英文の §{sm.group(1)} の件数"})
     return sites
 
