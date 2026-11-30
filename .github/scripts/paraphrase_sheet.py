@@ -79,7 +79,11 @@ ITEM = re.compile(r"^\s*(?:[-*+]\s|\d+[.)]\s|#{1,6}\s|>\s)")
 
 
 def sentences(text: str) -> list[tuple[int, str]]:
-    """(行番号, 文)。表の行は 1 行を 1 文。それ以外は段落 (箇条・見出し・引用の行で切る) をつないで文に切り、文ごとに始まりの行を返す。"""
+    """(行番号, 文)。表の行は 1 行を 1 文。それ以外は段落 (箇条・見出し・引用の行で切る) をつないで文に切り、文ごとに始まりの行を返す。
+
+    >>> [n for n, text in sentences("See §4.1." + chr(10) + "See §4.1.")]
+    [1, 2]
+    """
     out = []
     lines = text.split("\n")
     i = 0
@@ -100,7 +104,7 @@ def sentences(text: str) -> list[tuple[int, str]]:
         for s in re.split(r"(?<=[.!?])\s+(?=[A-Z*(\[§])|(?<=。)", para):
             if s.strip():
                 at = para.find(s, pos)
-                pos = max(pos, at)
+                pos = at + len(s)
                 out.append((max(ln for off, ln in starts if off <= max(at, 0)), s.strip()))
     return out
 
