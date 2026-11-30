@@ -23,6 +23,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
+- Check 489 は逐語引用の取得候補が 200 月を越える場合と cache・明示上限の境界を 8 対照で照らす。実 main から模擬 HTTP・再照合まで通し、実アーカイブへ接続しない。
 
 ## Constraints
 
