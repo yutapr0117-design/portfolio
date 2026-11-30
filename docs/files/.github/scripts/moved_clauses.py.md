@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/moved_clauses.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 16) / .github/scripts/make_redline.py (凍結した版どうしの語の差)
 ---
 
@@ -23,13 +23,15 @@ canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 16) / .g
 
 ## How (usage)
 
+通常の比較、`--ledger FILE`、`--effect-diff`、`--pin` は別々の動作である。`--pin` だけが作業中の版の `ACD-N.M-GATE.md` を書き直す。動作を併用したり、未知のオプションや余分な入力を渡したりすると、終了2で操作前に止まる。`--refs` は通常の比較だけで使う。`--dry-run` は未提供であり、`--pin --dry-run` は書込みを行わず拒否する。
+
 ```bash
 python3 .github/scripts/moved_clauses.py <commit> --refs
 python3 .github/scripts/moved_clauses.py --effect-diff
 python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READING.md
 ```
 
-終了コード: 動いた条（または当て直しの要る行）が在れば 1、無ければ 0、本文を読めなければ 2（空の本文を「全部動いた」と読まない）。
+終了コード: 動いた条（または当て直しの要る行）が在れば 1、無ければ 0、本文を読めないか引数が不正なら 2（空の本文を「全部動いた」と読まない）。
 
 ## Constraints
 
@@ -42,17 +44,17 @@ python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READIN
 
 ## Change impact
 
-読むだけの道具なので、変えても本文・台帳・CI は動かない。抜き出しの形（行頭 `^  N.M `・区切り線）を変えると、全部の条が「動いた」か「読めない」になる（読めないときは終了コード 2）。
+比較・台帳・効果差の確認は読取りだけであり、`--pin` は固定の印と開始日を更新しうる。引数をすべて検査してから動作を選び、読みたいだけの入力が固定の更新へ紛れないようにする。抜き出しの形（行頭 `^  N.M `・区切り線）を変えると、全部の条が「動いた」か「読めない」になる（読めないときは終了コード 2）。
 
 ## Audience-specific notes
 
 - **新卒**: 「この行の判定は、いまの文についての判定か」を確かめる道具。
 - **監査人**: 台帳の行が古い本文についてのものでないことを、行ごとに再現できる。
-- **エンジニア**: CI では回さない。
+- **エンジニア**: `--command-self-test` の26対照はCheck489で回す。合成9.8/9.9の一時repoを使い、正常な比較・台帳・効果差の確認と固定の更新、不正な併用の拒否、入力ファイルの不変を照合する。実資料で固定を更新する操作はCIで行わない。
 
 ## Touch points
 
-`LICENSES/ACD-*-DRAFT.txt` を読むだけで、書き換えない。
+`LICENSES/ACD-*-DRAFT.txt` は読取りだけ。`--pin` は `_lib_gate_pin.repin` を通じて作業中の版の `ACD-*-GATE.md` を更新する。本文・台帳・読みの結果は本変更で編集しない。
 
 ## Related
 
