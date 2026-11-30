@@ -754,7 +754,7 @@ but rather are proprietary by default**"*（Berne 以降、著作権は創作と
 
 **#243 の未読在庫を「我々の類型に近いもの」から読んだ 1 本目。** 一次資料は `license-review` 2014-03〜05 / 2015-06 / 2015-09 のアーカイブ（2026-11-01 にローカルの取得済みコピーで読んだ）。
 
-**提出の形が我々に近い。** 提出者 Vladimir Slyshchenkov 氏は 2014-03-16 に *"The license was drafted **by me upon my own initiative**"* と述べ、英語版について 2014-04-16 に *"**The English version was also proofread by a UK lawyer** (who however did not know Russian)"*。**単独の起草者・寛容型・新規・英語が母語でない**の 4 点が ACD と同じで、違うのは提出者が弁護士だったこと。
+**提出の形が我々に近い。** 提出者 Vladimir Slyshchenkov 氏は 2014-03-16 に *"The license was drafted **by me upon my own initiative**"* と述べ、英語版について 2014-04-16 に *"**The English version was also proofread by a UK lawyer** (who however did not know Russian)"*。**寛容型・新規という点は ACD と共通する。起草者の属性は同じではない。** この提出者は自ら起草した人間の弁護士であり、ACD の条文は人間のオーナーの目標・全体方針の下で AI が起草した（`submission.md` §E.1）。ACD の起草を非母語話者の人間によるものとは説明しない。独立した英語の編集レビューや法的レビューの記録が無いという ACD 側の課題は残る。
 
 **委員の反応は条文の個別論点ではなく、構造だった。** Richard Fontana 氏 2014-04-13 ——
 
