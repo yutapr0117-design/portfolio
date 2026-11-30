@@ -16,10 +16,35 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from verify_dossier_quotations import (  # noqa: E402
-    CACHE, italic_quotes, load_sources, norm, paragraph_quotes, paragraph_text, present)
+    CACHE, load_sources, norm, paragraph_quotes, paragraph_text, present, quote_occurrences)
+
+
+def _history(root, *args):
+    """履歴コマンドの失敗を、履歴が無いという空の成功へ変えない。"""
+    import subprocess
+    result = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError(f"git {args[0]} に失敗: {result.stderr.strip()}")
+    return result.stdout
+
+
+def _historical_file(root, commit, path):
+    # 窓より前の commit では草案がまだ無いことがある。存在しない file と取得失敗は分ける。
+    if not _history(root, "ls-tree", "--name-only", commit, "--", path).strip():
+        return ""
+    return _history(root, "show", f"{commit}:{path}")
 
 
 def drafts(root="."):
+    """日付・commit 付き引用の履歴を照合する。証拠を読めない場合は 2 で停止する。"""
+    try:
+        return _drafts(root)
+    except (OSError, ValueError, RuntimeError) as exc:
+        print(f"STOP: 草案の引用の履歴を照合できない: {exc}")
+        return 2
+
+
+def _drafts(root="."):
     """「N.M draft as adopted on <日付>」を添えた引用が、その日付の草案の本文に逐語で在るか (議題 43 の例外 (1)・2026-11-30・(A))。
 
     CI (浅い clone) の 470b は、この印を版の名乗りとして数えるだけで逐語を照らさない。照らすのはここ (履歴のある clone) で、確定の予行
@@ -28,32 +53,32 @@ def drafts(root="."):
     返り値: 0 (全部在る) / 1 (在らない引用が在る) / 2 (履歴を読めない —— 浅い clone では止まる)。
     """
     import datetime
-    import subprocess
-    rx = re.compile(r"(?:(1\.\d) draft )?as adopted on (\d{4}-\d{2}-\d{2})")
-    if subprocess.run(["git", "-C", root, "rev-parse", "--is-shallow-repository"], capture_output=True, text=True).stdout.strip() == "true":
+    rx = re.compile(r"(?:(?<![\d.])(\d+\.\d+) draft )?as adopted on ([0-9][^\s,.;:。・()（）\[\]*`\"“”']*)")
+    shallow = _history(root, "rev-parse", "--is-shallow-repository").strip()
+    if shallow not in {"true", "false"}:
+        raise RuntimeError("git rev-parse の浅い clone の判定が読めない")
+    if shallow == "true":
         # 浅い clone (CI の Check 489 が prepare_version_freeze --report を回す経路・2026-11-30) では照らせない。印つきの引用の数だけを出して
         #   2 を返す —— 呼ぶ側が「照らせなかった N 件」を目立たせて書き、確定の日は履歴のある clone で回す
         cnt = 0
         for f in glob.glob(f"{root}/LICENSES/*.md"):
             text = open(f, encoding="utf-8").read()
-            for raw, _ in paragraph_quotes(text, 12):
-                at = text.find(raw)
+            for raw, at in paragraph_quotes(text, 12, positions=True):
                 ms = list(rx.finditer(text[max(0, at - 120):at]))
                 # 版を読めない印は数えない (下の照合と同じ数え方 —— 履歴のある clone の「印つきの引用 N 件」と同じ N を出す)
-                cnt += bool(ms and (ms[-1].group(1) or re.findall(r"(1\.\d) draft", text[max(0, at - 320):at])))
+                cnt += bool(ms and (ms[-1].group(1) or re.findall(r"(?<![\d.])(\d+\.\d+) draft", text[max(0, at - 320):at])))
         print(f"STOP: 浅い clone で履歴を読めない —— 印つきの引用 {cnt} 件を照らせなかった (--drafts は履歴のある clone で回す)")
         return 2
     cache, n, miss = {}, 0, []
     for f in sorted(glob.glob(f"{root}/LICENSES/*.md")):
         text = open(f, encoding="utf-8").read()
-        for raw, _ in paragraph_quotes(text, 12):
-            at = text.find(raw)
+        for raw, at in paragraph_quotes(text, 12, positions=True):
             pre = text[max(0, at - 120):at]
             ms = list(rx.finditer(pre))
             if not ms:
                 continue
             m = ms[-1]
-            ver = m.group(1) or next(iter(re.findall(r"(1\.\d) draft", text[max(0, at - 320):at])[-1:]), None)
+            ver = m.group(1) or next(iter(re.findall(r"(?<![\d.])(\d+\.\d+) draft", text[max(0, at - 320):at])[-1:]), None)
             if not ver:
                 continue
             day = m.group(2)
@@ -62,15 +87,17 @@ def drafts(root="."):
                 #   UTC のその日の終わりまでに草案を変えた commit と、窓の始まりの時点の草案を全部読む (日の終わりの 1 版だけだと、同じ日の
                 #   後の commit が採った文を書き換えた形を「無い」と読む —— 2026-11-30 に 11-07 / 11-08 の境で踏んだ)
                 path = f"LICENSES/ACD-{ver}-DRAFT.txt"
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+                    raise ValueError(f"採用日 {day} が YYYY-MM-DD の日付でない")
                 d0 = datetime.date.fromisoformat(day)
+                if d0 > datetime.datetime.now(datetime.timezone.utc).date():
+                    raise ValueError(f"採用日 {day} が未来の日付")
                 start = f"{d0 - datetime.timedelta(days=1)} 15:00:00 +0000"
-                cs = subprocess.run(["git", "-C", root, "log", "--format=%H", f"--since={start}", f"--until={day} 23:59:59 +0000",
-                                     "--", path], capture_output=True, text=True).stdout.split()
-                c0 = subprocess.run(["git", "-C", root, "rev-list", "-1", f"--before={start}", "HEAD"],
-                                    capture_output=True, text=True).stdout.strip()
+                cs = _history(root, "log", "--format=%H", f"--since={start}", f"--until={day} 23:59:59 +0000", "--", path).split()
+                c0 = _history(root, "rev-list", "-1", f"--before={start}", "HEAD").strip()
                 bodies = []
                 for c in ([c0] if c0 else []) + cs:
-                    b = subprocess.run(["git", "-C", root, "show", f"{c}:{path}"], capture_output=True, text=True).stdout
+                    b = _historical_file(root, c, path)
                     if b:
                         bodies.append(norm(b.split("-" * 80, 1)[-1]))
                 cache[(ver, day)] = (f"{len(bodies)} 版", bodies)
@@ -83,16 +110,15 @@ def drafts(root="."):
                 miss.append(raw)
     print(f"「N.M draft as adopted on <日付>」の印つきの引用 {n} 件: その日付の草案に逐語で在る {n - len(miss)} / 無い {len(miss)}")
     # 草案の file を commit で名指す印 (「`LICENSES/ACD-1.2-DRAFT.txt@e669d468`」) の引用は、その commit の file の全文 (冒頭の状態の欄を含む) に当てる
-    pin = re.compile(r"(ACD-1\.\d-DRAFT\.txt)@([0-9a-f]{7,40})")
+    pin = re.compile(r"(ACD-\d+\.\d+-DRAFT\.txt)@([0-9a-f]{7,40})(?![0-9a-f])")
     pn, pmiss = 0, []
     for f in sorted(glob.glob(f"{root}/LICENSES/*.md")):
         text = open(f, encoding="utf-8").read()
-        for raw, _ in paragraph_quotes(text, 12):
-            at = text.find(raw)
+        for raw, at in paragraph_quotes(text, 12, positions=True):
             m = pin.search(text[max(0, at - 80):at + len(raw) + 80])
             if not m:
                 continue
-            body = subprocess.run(["git", "-C", root, "show", f"{m.group(2)}:LICENSES/{m.group(1)}"], capture_output=True, text=True).stdout
+            body = _historical_file(root, m.group(2), f"LICENSES/{m.group(1)}")
             parts = [x for x in (norm(y) for y in re.split(r"\.{3}|…", re.sub(r"[*`]", "", raw))) if len(x.split()) >= 3]
             ok = bool(body) and all(x in norm(body) for x in parts)
             pn += 1
@@ -141,7 +167,7 @@ def attribution(root="."):
             for _p, h, b in cds.messages()]
     print(f"通 {len(msgs)} 件 (cache {CACHE})")
     side = load_sources(root)   # rounds/・本文・DOSSIER_EXTRA_SOURCES・アーカイブ (引用の中も含む)
-    seen, tally, out = set(), collections.Counter(), []
+    tally, out = collections.Counter(), []
     for f in sorted(glob.glob(f"{root}/LICENSES/*.md")):
         _text = open(f, encoding="utf-8").read()
         _st = 0
@@ -149,12 +175,13 @@ def attribution(root="."):
         #   前の行に書いた人名と年 (「Perens 氏 2019-05-28、提出者に向けて ——」の次の行の引用) を見なかった
         for line in paragraph_text(_text).split("\n"):
             _base, _st = _st, _st + len(line) + 1
-            for raw in italic_quotes(line, 12):
-                n = _text.count("\n", 0, _base + max(line.find(raw), 0)) + 1
+            for match in quote_occurrences(line, 12, 100000):
+                raw = match.group(1)
+                n = _text.count("\n", 0, _base + match.start()) + 1
                 q = re.sub(r"[*`]", "", " ".join(raw.split()))
                 if len(q.split()) < 4 or re.search(r"[ぁ-んァ-ヶ一-龠]", q):
                     continue
-                i = line.find(raw[:30])
+                i = match.start(1)
                 pre = re.split(r"。|\||——|；", line[:max(i, 0)])[-1]
                 names = re.findall(r"([A-Z][a-zA-Z'\-]+) 氏", pre)
                 # 引用の直後の括弧に人名を書く形「*"…"*（Nelson 氏）」は、その名を帰属とする (2026-11-27・d7): 段落単位で読むと
@@ -229,9 +256,8 @@ def attribution(root="."):
                          else [_paren.group(1)] if _paren
                          else re.findall(_yrx, re.sub(r"[（(][^）)]*[）)]", " ", _after)) or re.findall(_yrx, _after)
                          or _tail_years[:1])
-                if not names or (names[-1], norm(q)) in seen:
+                if not names:
                     continue
-                seen.add((names[-1], norm(q)))
                 segs = [x for x in (norm(y) for y in re.split(r"\.{3}|…", q)) if len(x.split()) >= 3] or [norm(q)]
                 _hitsx = [(fr, d, mid, refs) for fr, d, t, mid, refs in msgs if all(x in t for x in segs)]
                 hits = [(fr, d) for fr, d, _mid, _refs in _hitsx]
