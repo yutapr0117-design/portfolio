@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/generate_gap_census.py
 audience: ai, human (新卒), 監査人, OSI license-review participants, 第三者全般
-last-updated: 2026-11-11
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.gap-census.md (この script の生成物) / .github/scripts/measure_gap_claim.py (同じ母集団で送る本文の主張を測る script)
 ---
 
@@ -10,11 +10,12 @@ canonical-ref: LICENSES/ACD-1.0.gap-census.md (この script の生成物) / .gi
 ## What
 
 `LICENSES/ACD-1.0.gap-census.md`（ACD-1.0 の 3 つの gap を、OSI 承認済みで非 deprecated の全ライセンスに当てた全数表）を**生成する script**。
-3 つの動作を持つ:
+4 つの動作を持つ:
 
-- `--fetch` —— SPDX `license-list-data` から本文を取得し、sha256 と取得時刻をキャッシュ（`GAP_CENSUS_CACHE`・既定 `/tmp/gap-census-cache`）に記録する
+- `--fetch` —— SPDX `license-list-data` の main を開始時に commit SHA へ解決し、索引と全本文をその commit から取得する。上流 commit、索引・本文の sha256、取得時刻をキャッシュ（`GAP_CENSUS_CACHE`・既定 `/tmp/gap-census-cache`）に記録する
 - 引数なし —— キャッシュから census を書き出す
 - `--check` —— 書き換えずに、生成結果が現在の census と一致するかだけを見る
+- `--self-test` —— 固定応答と一時キャッシュで取得処理の12対照を確認する
 
 ## Why
 
@@ -23,6 +24,8 @@ census は「承認済み N 本の全数に当てた」と主張する文書で�
 
 ## How
 
+- 可変の main URL をファイルごとに読むと、取得途中の上流更新で索引の版と本文の版が混ざり、各本文の hash が合っていても一つの出典時点を再現できない。commit SHA を先に確定し、以後の全 URL を固定する。解決や索引の検証に失敗した場合は既存キャッシュへ書く前に停止し、可変 URL へ戻らない。
+- 新しい取得記録には `source_commit` と `source_index_sha256` を持ち、生成文の取得行にも commit を示す。旧キャッシュから commit を推測して補うことはしない。取得中の各本文の失敗は従来どおり失敗一覧へ記録し、非ゼロで返す。キャッシュ全体の同時更新や強制中断に対する一括の原子性までは、この変更は保証しない。
 - **本文中の件数はすべて表を数えて出す**。手で書いた数は無い（Check 460 / 476 の教訓: 手で書いた数は他の更新に巻き込まれて drift する）
 - **手で判定したもの**（特許許諾の分類 `明示` / `M-免責` / `M-方針` … と範囲 `S1` / `S2` / `S3`）は script 内の定数に**データとして**置いてある。判定の根拠は census 本文の「判定基準」節
 - **`READ_PATENT`** は 2026-09-25 に本文を読んで分類した `patent` を含む本の全集合（3.29.0・82 本）。新しい版でここに無い本が `patent` を含んでいたら**生成を止める** —— 読まずに既定値 `明示` / `S1` に落ちるのを防ぐため
@@ -33,7 +36,7 @@ census は「承認済み N 本の全数に当てた」と主張する文書で�
 
 ## Constraints
 
-- **CI では走らせない** —— 外部取得は壊れやすい（`CLAUDE.md` §7）。`spdx.org` は一部の環境から 403 になるため、GitHub 上の同一データ（`raw.githubusercontent.com/spdx/license-list-data`）を使う
+- **CI では外部取得を走らせない** —— 外部取得は壊れやすい（`CLAUDE.md` §7）。`spdx.org` は一部の環境から 403 になるため、GitHub 上の同一データ（`raw.githubusercontent.com/spdx/license-list-data`）を使う。Check 489 の `--self-test` は固定応答と一時キャッシュだけで12対照を検証する（正常取得、上流更新、commit・索引の不備、本文の取得失敗・空・不正UTF-8）。
 - 取得に失敗した本は 0 件として数えず `failed` に記録し、exit 1 を返す
 
 ## Change impact
