@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
 
@@ -38,7 +38,7 @@ B7（§8.4 の特許射程）/ B10（gap が残っているか）/ B11（SPDX �
 - **項目を足すときは、必ず register 側の索引にも行を足す。**
   **Check 460 face (m)** が索引の表から集計行を導出して照合するので、**索引に無い項目は集計に現れない。**
 - **ここは分析であって一覧ではない。** 「何が詰まっているか」を数える読者は register を見る。
-- **「動かせない」は「やることが無い」ではない** —— B1 は提出の産物、B2 は discoverability のみ制御可、
+- **「動かせない」は「やることが無い」ではない** —— B1 は対象版と質問を提示して法律家へレビューを依頼できる。投稿だけで取得済みとせず、実施されたレビューを記録する。B2 は discoverability のみ制御可、
   B7 / B10 は提出資料での説明可能性が我々の持ち分。**各節の末尾にそれが書いてある。**
 
 ## Change impact

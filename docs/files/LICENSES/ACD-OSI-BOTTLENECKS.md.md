@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-09
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.errata.md / LICENSES/AS-OF.md / LICENSES/ACD-1.0.objection-map.md
 ---
 
@@ -32,6 +32,8 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.errata.md / LICENS
   **削減候補 ≈529 語はすべて machinery 側**で、gap には 1 語も触れない
 - **B4 は class 12 候補として検証し、否定した** —— 委員長の批判の実体は並置ではなく
   「全部放棄と言いながら個別に留保する」ことで、挙げられた 4 留保のうち ACD に在るのは 1 つ
+
+B1 の状態は実施された法律家のレビューの記録で更新する。提出の有無をレビューの取得と読み替えず、事前に依頼する経路も示す。
 
 ## Constraints
 
