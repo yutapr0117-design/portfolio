@@ -115,7 +115,7 @@ def run(ctx):
             f"Entity の canonical URL は最重要 anchor。両者を再同期せよ (C6 範疇)",
         )
     else:
-        check(False, "", "Check 62: aio-manifest.json or llms-full.txt not found — entity-URL check skipped", blocking=True)
+        check(False, "", "Check 62: aio-manifest.json or llms-full.txt not found — entity-URL check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 63. Crawler discovery origin alignment (BLOCKING) ─────────────────────────
     # robots.txt の `Sitemap:` URL の origin、aio-manifest.json `entity.canonical_url` の origin、
@@ -155,7 +155,7 @@ def run(ctx):
             f"robots.txt Sitemap, sitemap.xml <loc> origins, aio-manifest entity.canonical_url origin は全て同一ホストでなければクローラが取りこぼす",
         )
     else:
-        check(False, "", "Check 63: robots.txt / sitemap.xml / aio-manifest.json 一部欠落 — origin alignment skipped", blocking=True)
+        check(False, "", "Check 63: robots.txt / sitemap.xml / aio-manifest.json 一部欠落 — origin alignment skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 64. check-repository-consistency-map.md Check-number uniqueness (BLOCKING) ─
     # docs/architecture/check-repository-consistency-map.md は本ファイル check_repository_
@@ -185,7 +185,7 @@ def run(ctx):
             f"新規 Check の挿入位置を誤って番号衝突 (Stage 5-l / 5-k' クラス)。重複番号を解消せよ",
         )
     else:
-        check(False, "", "Check 64: check-repository-consistency-map.md not found — uniqueness check skipped", blocking=True)
+        check(False, "", "Check 64: check-repository-consistency-map.md not found — uniqueness check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 65. doc Last-Updated ISO-8601 format (BLOCKING) ───────────────────────────
     # docs/architecture/ 配下の全 .md (`Last-Updated:`) と docs/files/ 配下の全 mirror

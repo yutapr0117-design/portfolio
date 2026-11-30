@@ -221,7 +221,7 @@ def run(ctx):
                 blocking=True,
             )
         except (OSError, _sp459.CalledProcessError) as _e459:
-            check(False, "", f"Check 459: LICENSES の走査に失敗 ({_e459}) — 索引到達性を skip", blocking=True)
+            check(False, "", f"Check 459: LICENSES の走査に失敗 ({_e459}) — 索引到達性を skip" + " —— 道具が落ちた。例外の元を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 459b. 索引の冒頭に英語の入口案内があること (BLOCKING) ─────────────────────────
     # **459 は「索引に載っているか」しか見ない。** 実測 (2026-09-05): LICENSES/README.md は

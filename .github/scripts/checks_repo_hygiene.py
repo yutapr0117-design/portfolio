@@ -74,7 +74,7 @@ def run(ctx):
         else:
             warnings.append("Check 31: no Session Record number found in AI2AI.md")
     else:
-        check(False, "", "Check 31: AI2AI.md or Claude2Claude.md not found — Claude2Claude sync check skipped", blocking=True)
+        check(False, "", "Check 31: AI2AI.md or Claude2Claude.md not found — Claude2Claude sync check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 32. index.html JSON-LD blocks are valid JSON (BLOCKING) ──────────────────
     # Mechanizes a gap found in Session #18: the checker validated CSP inline-script
@@ -98,7 +98,7 @@ def run(ctx):
             except Exception as _e32:  # noqa: BLE001
                 check(False, "", f"Check 32: index.html JSON-LD block #{_i32} is INVALID JSON: {_e32}")
     else:
-        check(False, "", "Check 32: index.html not found — JSON-LD parse check skipped", blocking=True)
+        check(False, "", "Check 32: index.html not found — JSON-LD parse check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 462. UI が名乗る Zenn 記事数 == 実際にリンクしている記事数 (BLOCKING) ──
     # サイトは「Zennで全N本の記事を読む」と**数を名乗る**。Check 33 は canonical slug 集合が
@@ -176,11 +176,11 @@ def run(ctx):
                 _JS_SHIPPED_AGGREGATE = _agg33
             _txt33 = _JS_SHIPPED_AGGREGATE
             if not _txt33:
-                check(False, "", "Check 33: main.js not found — Zenn slug check skipped for it", blocking=True)
+                check(False, "", "Check 33: main.js not found — Zenn slug check skipped for it" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
                 continue
             _layer_label33 = "main.js∪js/components.js"
         elif not _p33.exists():
-            check(False, "", f"Check 33: {_layer33} not found — Zenn slug check skipped for it", blocking=True)
+            check(False, "", f"Check 33: {_layer33} not found — Zenn slug check skipped for it" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
             continue
         else:
             _txt33 = _p33.read_text(encoding="utf-8")
@@ -258,7 +258,7 @@ def run(ctx):
                 f"Check 35: robots.txt: Sitemap: directive '{_sm_url35}' does not resolve to an existing sitemap.xml",
             )
     else:
-        check(False, "", "Check 35: robots.txt not found — Sitemap directive check skipped", blocking=True)
+        check(False, "", "Check 35: robots.txt not found — Sitemap directive check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 36. sitemap.xml has no future-dated <lastmod> (WARNING) ──────────────────
     # A lastmod in the future is an unnatural freshness signal and usually a typo
