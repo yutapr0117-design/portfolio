@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/make_redline.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-24
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 (1.0 → 1.1 の条番号対応・この道具が読む単一の出所) / LICENSES/OSI-APPROVAL-PLAN.md (段 6b)
 ---
 
@@ -43,6 +43,8 @@ python3 .github/scripts/make_redline.py --changed-only LICENSES/ACD-1.3.txt LICE
 
 ## Constraints
 
+`--coverage` は両方の版にある変更箇所に加え、新設・削除された条・前文・見出しも差の塊として数える。変更の箇条が列や範囲で名指す条は全項目へ展開し、引用の一致は単語の境界で当てる。`use` を `abuse` の一部として「引用で覆う」とは数えない。これは記録との照合であり、法的効果や説明の十分さを判定するものではない。
+
 - 1.0 を旧にしたときだけ、`ACD-1.1-CHANGELIST.md` §0.5 の表で条番号を対応させる。それ以外の組は、番号再編をまたがないことを確認してから同じ番号を当てる（1.1〜1.4 の間）。表を読めなければ止まる。黙って同じ番号を当てることはしない。
 - 語の差は効果の差の証拠ではない。版番号と識別子の差も、そのまま差として出す。
 - 草案の冒頭の注記（区切り線より上）は読まない。
@@ -66,3 +68,5 @@ python3 .github/scripts/make_redline.py --changed-only LICENSES/ACD-1.3.txt LICE
 ### For third parties / auditors
 
 冒頭の sha256 を `sha256sum LICENSES/<file>` の先頭 16 桁と照らせば、どの本文の差かを確かめられる。
+
+**2026-11-30 の完全性補完:** `--coverage` は共通の条だけでなく、新設・削除した条、見出し、前文の差も数える。どちらかの本文から条を1つも読めない場合や、番号だけで本文のない条がある場合は、通常差分・coverageともexit 2で止まり、差分0件として扱わない。空の条番号の次に別の条が続いても、次の条をその本文へ飲み込まない。`python3 -m doctest .github/scripts/make_redline.py` は両モードの空・一部だけ空の入力と、正常な入力・追加・削除を対照で確かめる。既存の版間対応の制限と、凍結時の変更一覧の付録を読む処理はそのまま保つ。

@@ -11,20 +11,20 @@ license-discuss へ出す。差を手で作ると、条の対応を取り違え 
 冒頭に 2 つの入力の file 名・sha256・語数を書く (どの本文の差かを読み手が確かめられるように)。
 
 **条の対応**: 1.0 → 1.1 は条番号が並べ替えられた。対応は `LICENSES/ACD-1.1-CHANGELIST.md` §0.5 の表を読む
-(確定版に当て直した表・単一の出所。この道具に写さない)。1.1 以降は条番号が同じ (草案の冒頭が
-"Clause numbers follow ACD-1.3 (which follows ACD-1.1)" と述べる)。1.0 を旧にしたときは表を、
+(確定版に当て直した表・単一の出所。この道具に写さない)。1.1〜1.4 は条番号が同じ。1.5 の総替えは
+比較を止める。1.0 を旧にした通常の redline は表を、
 それ以外は同じ番号を当てる。表の行が読めなければ止まる (黙って同じ番号を当てない)。
 表が結ばなかった条は、同じ節の結ばれていない条のうち語の並びが最も近いもの (比 0.5 以上) へ結ぶ (2026-11-23・`match_leftovers`)。
 
 **測っていないもの**: 法的効果。語の差は効果の差の証拠ではない。版番号と識別子の差も、そのまま差として出す。
 
 使い方 (CI では回さない。出力は投稿の日・申請の日に作り、そのとき使った commit を書き添える):
-    python3 .github/scripts/make_redline.py LICENSES/ACD-1.0.txt LICENSES/ACD-1.4-DRAFT.txt > redline.txt
-    python3 .github/scripts/make_redline.py --changed-only LICENSES/ACD-1.3.txt LICENSES/ACD-1.4-DRAFT.txt
-    python3 .github/scripts/make_redline.py --changed-only --context 8 LICENSES/ACD-1.0.txt LICENSES/ACD-1.4-DRAFT.txt
+    python3 .github/scripts/make_redline.py LICENSES/ACD-1.0.txt LICENSES/ACD-1.4.txt > redline.txt
+    python3 .github/scripts/make_redline.py --changed-only LICENSES/ACD-1.3.txt LICENSES/ACD-1.4.txt
+    python3 .github/scripts/make_redline.py --changed-only --context 8 LICENSES/ACD-1.0.txt LICENSES/ACD-1.4.txt
         # 変わった語の前後 8 語だけを残し、間を "..." にする (list に貼れる長さへ・2026-11-15。全文の redline は 1.0→1.4 で
         #   5,702 語あり、本体とほぼ同じ長さだった)
-    python3 .github/scripts/make_redline.py --coverage LICENSES/ACD-1.3.txt LICENSES/ACD-1.4-DRAFT.txt
+    python3 .github/scripts/make_redline.py --coverage LICENSES/ACD-1.3.txt LICENSES/ACD-1.4.txt
         # 段 7 の「差分の完全性」(2026-11-20・50 の依頼 (3)): 条ごとの語の差の塊 (hunk) それぞれについて、変更の一覧
         #   (CHANGES-ACD-N.M.txt か草案の冒頭の一覧) のどの箇条の引用が、その塊の新しい語 (無ければ消えた語) を覆うかを出す。
         #   覆う箇条は、その条を名指し (Section N.M・前文は Preamble)、引用 ("…") の中にその塊の語の連なりを持つもの。
@@ -39,9 +39,11 @@ import sys
 import textwrap
 from pathlib import Path
 
+from moved_clauses import referenced_clauses
+
 ROOT = Path(__file__).resolve().parents[2]
 RULE = "-" * 80
-CLAUSE = re.compile(r"^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\.\s|^END OF TERMS|\Z)", re.M | re.S)
+CLAUSE = re.compile(r"^  (\d+\.\d+)(?=[ \t]|\r?$)[ \t]*(.*?)(?=^  \d+\.\d+(?=[ \t]|\r?$)|^\d+\.[ \t]|^END OF TERMS|\Z)", re.M | re.S)
 HEAD = re.compile(r"^(\d+)\.\s+(\S.*)$", re.M)
 MAP_TABLE = ROOT / "LICENSES" / "ACD-1.1-CHANGELIST.md"
 
@@ -177,28 +179,38 @@ def _words(s: str) -> list[str]:
 def coverage(A: dict[str, str], B: dict[str, str], bullets: list[str]) -> list[tuple[str, str, str, str]]:
     """条ごとの差の塊それぞれに、覆う箇条を当てる。返り値: [(条, 塊の短い表示, 当たり方, 箇条の頭)]。当たり方は quote (その条を名指す
     箇条の引用が塊の語の 3 語の連なりを持つ) / named (条を名指す箇条は在るが、引用は塊を覆わない —— 言い換えで述べた変更) / none
-    (どの箇条もその条を名指さない —— 述べられない変更)。"""
+    (どの箇条もその条を名指さない —— 述べられない変更)。
+
+    >>> [(key, level) for key, _show, level, _hit in coverage({}, {'1.1': 'New words.'}, [])]
+    [('1.1', 'none')]
+    >>> [(key, level) for key, _show, level, _hit in coverage({'1.1': 'Old words.'}, {}, [])]
+    [('1.1', 'none')]
+    >>> coverage({'1.1': 'old'}, {'1.1': 'use'}, ['Section 1.1 now says "abuse".'])[0][2]
+    'named'
+    >>> coverage({'1.1': 'old'}, {'1.1': 'use'}, ['Section 1.1 now says "use".'])[0][2]
+    'quote'
+    """
     named = []
+    known = {key for key in set(A) | set(B) if re.fullmatch(r"\d+\.\d+", key)}
     for b in bullets:
-        keys = set(re.findall(r"Sections? (\d+\.\d+)", b)) | ({"preamble"} if re.search(r"\bPreamble\b", b) else set())
+        keys = referenced_clauses(b, known) | ({"preamble"} if re.search(r"\bPreamble\b", b) else set())
         keys |= {f"head {n}" for n in re.findall(r"[Hh]eading of Section (\d+)\b", b)}  # 節の見出し ("The heading of Section 11 …")
-        for rng in re.finditer(r"Sections (\d+)\.(\d+) to (\d+)\.(\d+)", b):
-            if rng.group(1) == rng.group(3):
-                keys |= {f"{rng.group(1)}.{i}" for i in range(int(rng.group(2)), int(rng.group(4)) + 1)}
         quotes = " | ".join(" ".join(_words(q)) for q in re.findall(r'"([^"]+)"', b))
         named.append((keys, quotes, b))
     out = []
-    for key in B:
-        if key not in A or A[key] == B[key]:
+    # Added and removed clauses, headings, and preamble text are changes too.
+    for key in dict.fromkeys([*B, *A]):
+        old, new = A.get(key, ""), B.get(key, "")
+        if old == new:
             continue
-        aw, bw = A[key].split(), B[key].split()
+        aw, bw = old.split(), new.split()
         for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=aw, b=bw, autojunk=False).get_opcodes():
             if op == "equal":
                 continue
             pw = _words(" ".join(bw[j1:j2])) or _words(" ".join(aw[i1:i2]))
             # 塊の語の 3 語の連なり (3 語に満たなければ塊の全部) のどれかが、その条を名指す箇条の引用の中に在れば「引用で覆う」
             grams = {" ".join(pw[i:i + 3]) for i in range(max(1, len(pw) - 2))} if pw else set()
-            hit = next((b for keys, q, b in named if key in keys and any(g and g in q for g in grams)), "")
+            hit = next((b for keys, q, b in named if key in keys and any(g and f" {g} " in f" {q} " for g in grams)), "")
             level = "quote" if hit else ("named" if any(key in keys for keys, _q, _b in named) else "none")
             if not hit and level == "named":
                 hit = next(b for keys, _q, b in named if key in keys)
@@ -262,6 +274,57 @@ def comparison_problem(va: str, vb: str, pa: Path, pb: Path, coverage_mode: bool
     return None
 
 
+def empty_parts_problem(pa: Path, A: dict[str, str], pb: Path, B: dict[str, str]) -> str | None:
+    """Do not count labels with no body, or a partly empty text, as readable clauses."""
+    for path, parsed in ((pa, A), (pb, B)):
+        operative = {key: body for key, body in parsed.items() if re.fullmatch(r"\d+\.\d+", key)}
+        if not operative or not any(body.strip() for body in operative.values()):
+            return f"ERROR: {path.name} contains no readable clauses; no comparison was measured."
+        empty = [key for key, body in operative.items() if not body.strip()]
+        if empty:
+            return f"ERROR: {path.name} contains empty clauses ({', '.join(empty)}); no comparison was measured."
+    return None
+
+
+def redline_regressions() -> list[str]:
+    """Empty input must fail in both CLI modes, while real additions and removals remain visible.
+
+    >>> redline_regressions()
+    []
+    """
+    from contextlib import redirect_stderr, redirect_stdout
+    from io import StringIO
+    from tempfile import TemporaryDirectory
+
+    bad = []
+    if parts("1. HEADING\n\n  1.1\n\n  1.2 words\nEND OF TERMS\n") != {"head 1": "HEADING", "1.1": "", "1.2": "words"}:
+        bad.append("an empty label consumed the following clause")
+    same, extra = {"1.1": "same words"}, {"1.1": "same words", "1.2": "new clause words"}
+    for old, new in ((same, extra), (extra, same)):
+        if [r[0::2] for r in coverage(old, new, [])] != [("1.2", "none")]:
+            bad.append("an added or removed clause disappeared")
+    if coverage(same, same, []) or coverage(same, extra, ['Section 1.2 adds "new clause words".'])[0][2] != "quote":
+        bad.append("unchanged or quoted addition control")
+    header = "Short identifier: ACD-{version}\nChanges in this draft\n    * Section 1.1 retains \"valid words\".\n" + RULE + "\n"
+    valid = "1. HEADING\n\n  1.1 valid words\nEND OF TERMS\n"
+    unreadable = ["", "1. HEADING\n", "1. HEADING\n\n  1.1 \nEND OF TERMS\n",
+                  "1. HEADING\n\n  1.1\n\n  1.2 words\nEND OF TERMS\n"]
+    with TemporaryDirectory() as directory:
+        paths = [Path(directory) / f"ACD-{version}.txt" for version in ("1.3", "1.4")]
+        for body in [valid, *unreadable]:
+            for which in (0, 1):
+                for i, (path, version) in enumerate(zip(paths, ("1.3", "1.4"))):
+                    path.write_text(header.format(version=version) + (body if i == which else valid), encoding="utf-8")
+                for mode in ([], ["--coverage"]):
+                    stdout, stderr = StringIO(), StringIO()
+                    with redirect_stdout(stdout), redirect_stderr(stderr):
+                        rc = main([*mode, *map(str, paths)])
+                    expected = 0 if body == valid else 2
+                    if rc != expected or (expected == 2 and (stdout.getvalue() or "no comparison was measured" not in stderr.getvalue())):
+                        bad.append(f"input {which}, mode {mode}, body {body!r}: exit {rc}, expected {expected}")
+    return bad
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test-duplicates"]:
         count, failed = duplicate_parts_selftest()
@@ -269,10 +332,18 @@ def main(argv: list[str]) -> int:
         return 1 if failed else 0
     if "--coverage" in argv:
         args = [a for a in argv if not a.startswith("--")]
+        if len(args) != 2:
+            print("ERROR: --coverage requires two input files", file=sys.stderr)
+            return 2
         pa, pb = Path(args[0]), Path(args[1])
         ta, tb = pa.read_text(encoding="utf-8"), pb.read_text(encoding="utf-8")
         va, vb = version_of(pa, ta), version_of(pb, tb)
-        if problem := comparison_problem(va, vb, pa, pb, coverage_mode=True):
+        try:
+            A, B = parts(ta), parts(tb)
+        except ValueError as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 2
+        if problem := comparison_problem(va, vb, pa, pb, coverage_mode=True) or empty_parts_problem(pa, A, pb, B):
             print(problem, file=sys.stderr)
             return 2
         try:
@@ -280,14 +351,9 @@ def main(argv: list[str]) -> int:
         except ValueError as error:
             print(f"ERROR: {error}", file=sys.stderr)
             return 2
-        try:
-            A, B = parts(ta), parts(tb)
-        except ValueError as error:
-            print(f"ERROR: {error}", file=sys.stderr)
-            return 2
         rows = coverage(A, B, bullets)
         n = {lv: sum(1 for r in rows if r[2] == lv) for lv in ("quote", "named", "none")}
-        print(f"Coverage: {len(rows)} hunks in changed parts of {pb.name} against {pa.name}: {n['quote']} covered by a quote in a "
+        print(f"Coverage: {len(rows)} hunks in added, removed or changed parts of {pb.name} against {pa.name}: {n['quote']} covered by a quote in a "
               f"bullet that names the clause, {n['named']} in a clause a bullet names but not by its quotes (described in other "
               f"words), {n['none']} in a clause no bullet names.")
         for key, show, lv, hit in rows:
@@ -303,13 +369,13 @@ def main(argv: list[str]) -> int:
     pa, pb = Path(args[0]), Path(args[1])
     ta, tb = pa.read_text(encoding="utf-8"), pb.read_text(encoding="utf-8")
     va, vb = version_of(pa, ta), version_of(pb, tb)
-    if problem := comparison_problem(va, vb, pa, pb):
-        print(problem, file=sys.stderr)
-        return 2
     try:
         A, B = parts(ta), parts(tb)
     except ValueError as error:
         print(f"ERROR: {error}", file=sys.stderr)
+        return 2
+    if problem := comparison_problem(va, vb, pa, pb) or empty_parts_problem(pa, A, pb, B):
+        print(problem, file=sys.stderr)
         return 2
     m10 = map_from_10() if va == "1.0" and vb != "1.0" else {}
     to_new = {k: (m10.get(k, k) if re.fullmatch(r"\d+\.\d+", k) else k) for k in A}
