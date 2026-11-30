@@ -7,7 +7,7 @@
 Check 460 face (n) は §4c の数値を **1.0** について強制するが、出す版は 1.0 とは限らない。
 
 **測るもの** (§4c の行と同じ順):
-  1. 定義語: 数・すべて §1 にあること・未使用 0 (定義した条の外での出現回数の最小値)
+  1. 定義語: 数・§1 以外の定義・未使用 (定義した条の外での出現回数の最小値)
   2. 節番号が 1〜N で連番
   3. 非 ASCII バイト 0
   4. 内部の `Section N.M` / `Sections N.M` 参照がすべて実在する条を指す
@@ -34,6 +34,62 @@ from _lib_descriptor_references import descriptor_references
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LIC = ROOT / "LICENSES"
+ITEM = r"\d+(?:\.\d+)+(?:\([a-z]\))?(?![\dA-Za-z]|\.\d)"
+REFERENCES = re.compile(r"\bSections?\s+(" + ITEM
+                        + r"(?:\s*(?:,\s*(?:and|or)?|and|or|to|through|[–—-])\s*(?:Sections?\s+)?" + ITEM + r")*)")
+
+
+def reference_targets(text: str, clauses: dict[str, str]) -> list[str]:
+    """列と範囲の全対象を返す。範囲の中間が本文から消えていても照合する。
+
+    >>> reference_targets('Sections 1.1, 1.2, and 9.9.', {})
+    ['1.1', '1.2', '9.9']
+    >>> reference_targets('Sections 1.1 to 1.3 apply.', {'1.1': '', '1.3': ''})
+    ['1.1', '1.2', '1.3']
+    >>> reference_targets('Sections 1.1(a) through 1.1(c).', {})
+    ['1.1(a)', '1.1(b)', '1.1(c)']
+    >>> reference_targets('Section 1.2.3 applies. See Section 1.2.', {})
+    ['1.2.3', '1.2']
+    >>> reference_targets('Sections 1.1 to 2.2.', {'1.1': '', '1.3': '', '2.2': ''})
+    ['1.1', '1.2', '1.3', '2.1', '2.2']
+    """
+    out = []
+    for match in REFERENCES.finditer(" ".join(text.split())):
+        tokens = list(re.finditer(ITEM, match.group(1)))
+        out.append(tokens[0].group())
+        for first, last in zip(tokens, tokens[1:]):
+            gap = match.group(1)[first.end():last.start()]
+            if not re.search(r"\b(?:to|through)\b|[–—-]", gap):
+                out.append(last.group())
+                continue
+            a = re.fullmatch(r"(\d+)\.(\d+)(?:\(([a-z])\))?", first.group())
+            b = re.fullmatch(r"(\d+)\.(\d+)(?:\(([a-z])\))?", last.group())
+            if not a or not b:
+                raise ValueError(f"範囲の条番号を読めない: {first.group()} to {last.group()}")
+            lo, hi = tuple(map(int, a.group(1, 2))), tuple(map(int, b.group(1, 2)))
+            if lo == hi and a[3] and b[3] and a[3] <= b[3]:
+                out.extend(f"{a[1]}.{a[2]}({chr(c)})" for c in range(ord(a[3]) + 1, ord(b[3]) + 1))
+            elif not a[3] and not b[3] and lo <= hi:
+                for section in range(lo[0], hi[0] + 1):
+                    start = lo[1] if section == lo[0] else 1
+                    end = hi[1] if section == hi[0] else max(
+                        [int(k.split('.')[1]) for k in clauses if int(k.split('.')[0]) == section] or [start])
+                    out.extend(f"{section}.{minor}" for minor in range(start, end + 1)
+                               if (section, minor) != lo)
+            else:
+                raise ValueError(f"範囲を一意に展開できない: {first.group()} to {last.group()}")
+    return out
+
+
+def resolved_reference(target: str, clauses: dict[str, str]) -> bool:
+    r"""段を名指す参照は、親条だけでなく実際の段を照合する。
+
+    >>> cs = {'1.2': 'A grant.\n       (a) First paragraph.\n'}
+    >>> [resolved_reference(t, cs) for t in ('1.2', '1.2(a)', '1.2(z)', '1.2.3')]
+    [True, True, False, False]
+    """
+    m = re.fullmatch(r"(\d+\.\d+)(?:\(([a-z])\))?", target)
+    return bool(m and m[1] in clauses and (not m[2] or re.search(r"(?m)^[ \t]+\(" + m[2] + r"\)\s", clauses[m[1]])))
 
 
 def _path(ver: str) -> pathlib.Path:
@@ -113,24 +169,35 @@ def main() -> int:
     text = raw.decode("utf-8")
     sep = "\n" + "-" * 80 + "\n"
     body = text.split(sep, 1)[1] if sep in text else text
+    body = re.split(r"(?m)^END OF TERMS\b", body, maxsplit=1)[0]
 
     clauses = dict(re.findall(r"^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\.\s|\Z)", body, re.M | re.S))
     sections = [int(n) for n in re.findall(r"^(\d+)\. [A-Z]", body, re.M)]
+    if not clauses or not sections:
+        print("STOP: 番号付きの節と条を読めない。空の本文を監査結果にしない", file=sys.stderr)
+        return 2
 
     # 1. 定義語
-    terms = re.findall(r'^  (1\.\d+)\s+"([^"]+)"\s+means', body, re.M)
+    terms = [(num, term) for num, clause in clauses.items()
+             for term in re.findall(r'"([^"]+)"\s+means\b', clause)]
+    elsewhere = [f"§{num} {term}" for num, term in terms if not num.startswith("1.")]
     flat = {k: " ".join(v.split()) for k, v in clauses.items()}
-    alltext = " ".join(flat.values())
     uses = {}
     for num, term in terms:
-        outside = alltext.replace(flat.get(num, ""), " ")
-        uses[term] = len(re.findall(r"\b" + re.escape(term) + r"\b", outside))
+        outside = " ".join(v for k, v in flat.items() if k != num)
+        # 定義の先頭の冠詞だけは文頭で大文字になる (1.5: "The Steward" / the Steward)。
+        pattern = r"[Tt]he " + re.escape(term[4:]) if term.startswith(("The ", "the ")) else re.escape(term)
+        uses[term] = len(re.findall(r"\b" + pattern + r"\b", outside))
     unused = [t for t, n in uses.items() if n == 0]
 
     # 4. 内部参照
-    occurrences, unmeasured = internal_references(" ".join(body.split()))
-    refs, occ = set(occurrences), len(occurrences)
-    dangling = sorted(r for r in refs if r not in clauses)
+    try:
+        targets = reference_targets(body, clauses)
+    except ValueError as exc:
+        print(f"STOP: 内部参照を測れない: {exc}", file=sys.stderr)
+        return 2
+    refs, occ = set(targets), len(targets)
+    dangling = sorted(r for r in refs if not resolved_reference(r, clauses))
 
     # 6. 義務語
     deontic = {w: len(re.findall(r"\b%s\b" % w, body)) for w in ("shall", "must")}
@@ -144,15 +211,15 @@ def main() -> int:
         return 2
 
     print(f"ACD-{ver}  ({path.relative_to(ROOT)})")
-    print(f"  1. defined terms: {len(terms)} (§{terms[0][0]}–§{terms[-1][0]}), unused: {len(unused)}"
+    span = f"§{terms[0][0]}–§{terms[-1][0]}" if terms else "none"
+    print(f"  1. defined terms: {len(terms)} ({span}), outside section 1: {len(elsewhere)}"
+          + (f" {elsewhere}" if elsewhere else "") + f", unused: {len(unused)}"
           + (f" {unused}" if unused else "")
           + (f", fewest uses: {min(uses.values())} ({', '.join(t for t, n in uses.items() if n == min(uses.values()))})" if uses else ""))
     contiguous = sections == list(range(1, len(sections) + 1))
     print(f"  2. sections: {len(sections)}, numbered 1–{len(sections)} without a gap: {'yes' if contiguous else 'NO ' + str(sections)}")
     print(f"  3. non-ASCII bytes: {sum(1 for b in raw if b > 127)}")
-    print(f"  4. internal references: {occ} ({len(refs)} clauses), unresolved: {len(dangling)}" + (f" {dangling}" if dangling else ""))
-    if unmeasured:
-        print(f"  4. ranges requiring review (not fully measured): {unmeasured}")
+    print(f"  4. internal references: {occ} ({len(refs)} distinct targets), unresolved: {len(dangling)}" + (f" {dangling}" if dangling else ""))
     # 1.5 は authoritative を使わず This English text prevails... と直接定める。
     # 翻訳に求める表示の文 (states that the English text prevails) は正文規則そのものではない。
     al = [k for k, v in flat.items() if authoritative_language_clause(v)]
@@ -164,7 +231,7 @@ def main() -> int:
         print(f"  8. descriptor clause references: {len(cited)}, not in the text: {len(bad)}" + (f" {bad}" if bad else ""))
     else:
         print(f"  8. descriptor {md.name} does not exist yet (it is made when the version is fixed)")
-    return 1 if unmeasured else 0
+    return 0  # 展開できない範囲は reference_targets が ValueError で rc 2 にする
 
 
 if __name__ == "__main__":

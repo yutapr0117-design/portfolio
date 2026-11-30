@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.0.submission-reference.md (§4c の表) / LICENSES
 
 ## What
 
-**提出パケット §4c の「機械で確かめたこと」を、任意の版について測り直す道具。** 定義語（数・未使用 0・最少使用回数）、
+**提出パケット §4c の「機械で確かめたこと」を、任意の版について測り直す道具。** 定義語（数・第1節以外の定義・未使用・最少使用回数）、
 節の連番、非 ASCII バイト、内部 `Section N.M` 参照の解決、authoritative language の条、本文の `shall` / `must`、
 条数と語数、記述子の `clause` の解決を 1 回で出す。
 
@@ -24,6 +24,7 @@ canonical-ref: LICENSES/ACD-1.0.submission-reference.md (§4c の表) / LICENSES
 ```sh
 python3 .github/scripts/measure_section4c.py        # 現行草案（導出）
 python3 .github/scripts/measure_section4c.py 1.3    # 版を指定
+python3 -m doctest .github/scripts/measure_section4c.py
 ```
 
 1.0 で回すと §4c の記録値（定義語 10・最少 3 回 = Contribution と Machine-Generated Material・節 16・非 ASCII 0・
@@ -32,7 +33,11 @@ python3 .github/scripts/measure_section4c.py 1.3    # 版を指定
 ## Constraints
 
 - **Check ではない**。1.0 の値は Check 460 (n) / 441b / 441d が強制している。
-- 本文は区切り線（`-` × 80）より後。草案の状態ブロックは本文に数えない（語数は本文と file 全体の両方を出す）。
+- 本文は区切り線（`-` × 80）より後から `END OF TERMS` の前まで。草案の状態ブロックと末尾の注記は本文に数えない（語数は本文と file 全体の両方を出す）。従来含めていた終端の3語も本文語数から外れる。過去の表を再測定した値として読み替えない。
+- 定義は条文内の `"語" means` を拾い、第1節に限定しない。定義した条を番号で除いて使用回数を測る。冠詞 `The / the` だけは文頭の大小を同じに扱い、他の綴りの大小は保持する。0語でも測定を中断しない。
+- 内部参照は `Sections 1.1, 1.2, and 1.3` の末尾も、`to / through / – / — / -` の範囲の中間も含める。段の範囲は同じ条の `(a)`〜`(c)` を展開し、引用先にその段があるか確認する。数字の長い参照を短い条番号へ切り詰めない。
+- 参照件数は範囲を展開した対象の延べ数、括弧内は重複を除いた対象数である。逆向きや条と段を混ぜた展開不能な範囲は、部分的な監査表を出す前に exit 2 で停止する。
+- 番号付きの節・条を読めない入力も exit 2 で停止する。定義語が0個の有効な条文と、条文を読み取れなかった状態を分ける。
 - authoritative language は「authoritative」の語で決める（English + translation で探すと §16 の翻訳の文を拾った）。
 - 記述子が存在する場合は、表を出す前に `_lib_descriptor_references` で版・clause の型・非空性を照合する。
   不正な JSON、別版、非文字列の clause や空の参照集合は exit 2 とし、「参照0件・本文に無い0件」と表示しない。
