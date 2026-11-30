@@ -124,10 +124,13 @@ narrow band where those assumptions fail together.
    at its head: the text speaks of applying the Dedication by a notice (§16.1). Put the notice where a
    later buyer of the copyright would see it — the head of the `LICENSE` file in the root of the
    repository, not a marker buried in one file of a large codebase. In the United Kingdom a licence
-   binds a later owner except a purchaser in good faith for value without notice of it (CDPA 1988
-   s.90(4)), and a buyer who never saw the notice is the case the statute leaves to the law; whether a
-   buyer who skipped the ordinary inquiries is fixed with constructive notice turns on gross negligence,
-   which no copyright case we have read decides ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 1(l)).
+   normally binds successors, but [CDPA 1988 s.90(4)](https://www.legislation.gov.uk/ukpga/1988/48/section/90)
+   excepts a purchaser in good faith for value without actual or constructive notice, and a person
+   deriving title from such a purchaser. Publication helps people find the terms; it does not by itself
+   establish either kind of notice. Conversely, a buyer's not having seen the notice does not by itself
+   establish the exception. What inquiries a copyright buyer must make remains a question for counsel;
+   the gross-negligence language discussed in land cases has not been verified as the governing test
+   here ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 1(l)).
 4. **Mark anything the Dedication does not cover.** If your work includes material under other
    terms, mark it in a form that travels with the work (§2.6 asks this of a Dedicator for material a contributor said, when submitting it, is not under the Dedication, or that §1.9 excludes; doing the same for any other material is good practice), so that a person or a
    program can tell what is excluded. The text names no standard; forms that say *which* material

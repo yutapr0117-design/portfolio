@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-11-30
 canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B2)
 ---
 
@@ -28,6 +28,8 @@ canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-O
 ## Change impact
 
 `README.md` の「使いたい人」の案内と `LICENSES/README.md` の表がこの file を指す。
+
+2026-11-30: 英国 CDPA s.90(4) の例外を買主だけに縮めず、その買主から権原を得る人も含めた。公開と現実・擬制 notice の成立を区別し、土地判例の基準が著作権にも確立したように案内しない。
 
 ## Audience-specific notes
 
