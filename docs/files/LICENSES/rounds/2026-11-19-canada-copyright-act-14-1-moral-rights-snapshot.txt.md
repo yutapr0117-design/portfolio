@@ -17,6 +17,8 @@ Copyright Act (Canada), R.S.C. 1985, c. C-42 (Justice Laws Website, laws-lois.ju
 
 ## How
 
+カナダ著作権法14.1条について、著作権を譲渡した事実、人格権を放棄した事実、誰のための放棄かを順に点検する。改変版の受領者がその放棄を援用できるかは、同条(4)と草案の人的範囲を対照する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-canada-copyright-act-14-1-moral-rights-snapshot.txt#L13-L21)。草案で対照する箇所は [1.5草案 §2.6](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L196-L200)。 [発行元の資料](https://laws-lois.justice.gc.ca/eng/acts/C-42/section-14.1.html)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
