@@ -523,7 +523,11 @@ obtain a remuneration for such lending**"*。
 **確立していないこと**: 当該規定の適用範囲・存続期間の扱い・生成 AI への当てはめは議論が
 続いている。**本書はその議論に立ち入らない。**
 
-**§14.1（T82 の後）と UCTA —— 規制は事業上の責任に限られる（2026-11-16 追記・portfolio-30・条文は `rounds/2026-11-16-ucta-1977-s1-s2-legislation-gov-uk-snapshot.txt`・我々の読み）**: UCTA 1 条 3 項は、2〜7 条を *" only to business liability, that is liability for breach of obligations or duties arising—"* *"(a)from things done or to be done by a person in the course of a business (whether his own business or another's); or"* に限る。事業の外で無償に ACD を当てる個人の Dedicator には、2 条の規制がそもそも当たらない（不確実性が狭まる向き）。事業として当てる場合は 2 条 1 項 *"exclude or restrict his liability for death or personal injury resulting from negligence."* が当たり、2 項は他の損害の過失の責任の除外を合理性の要件に服させる。T82 の除外（法が除外を許さない故意・重過失・死亡・人身の責任）は 1 項と同じ向きで、*"WHICH NOTHING IN SECTION 14 LIMITS"* が 1 項の「制限（restrict）」の禁止にも合う。**確立していないこと**: 2 項の合理性の要件を、無償の公の付与の免責が満たすか（費用を取らないことは合理性の側に働くと読むが、確かめていない）。消費者への通知は 2 条 4 項で消費者権利法 2015 の側に移る（`rounds/2026-11-16-consumer-rights-act-2015-s2-s61-s65-legislation-gov-uk-snapshot.txt`）。その Part 2 は *"This Part applies to a contract between a trader and a consumer."* と、通知については *"(b)purports to exclude or restrict a trader's liability to a consumer."* に限り、trader は *"a person acting for purposes relating to that person's trade, business, craft or profession,"* —— UCTA と同じく、事業の外の個人の Dedicator には当たらない。事業者が当てる場合は 65 条 1 項 *"A trader cannot by a term of a consumer contract or by a consumer notice exclude or restrict liability for death or"* *"personal injury resulting from negligence."* が当たり、T82 の除外と同じ向きにある。
+**§14.1（T82 の後）と UCTA —— 事業上の責任だけでは適用は決まらない（2026-11-30 訂正）**: ここで引く UCTA Part I はイングランド・ウェールズ・北アイルランドの規定である。1 条 3 項の事業上の責任という要件に加え、**1 条 2 項と Schedule 1 paragraph 1(c) の知財契約の除外**を先に確かめる。2 条・3 条は、特許・著作権等の権利または利益の創設・移転・終了に関する限度で、契約に及ばない。従来の段はこの条件を落とし、事業者が ACD を当てれば 2 条が適用されると書いていた。
+
+**ACD について未確認のこと**: ACD を契約として扱うか、どの部分が上の知財の範囲に当たるか、他の義務・不法行為・通知に基づく請求にどの規制が及ぶかは、条文だけでは決めない。2 条が適用される場合は、1 項が過失による死亡・人身損害の責任の除外・制限を禁じ、2 項が他の損害について合理性を要する。§14.1 がその基準を満たすかは未確認である。知財の除外から ACD の免責がすべて有効とも、事業上の付与からすべてが UCTA の規制を受けるとも結論しない。スコットランドの規定の当てはめも、この段では扱わない。
+
+**消費者の経路は別**: 2 条 4 項は消費者契約の条項と消費者への通知を 2 条から外し、消費者権利法 2015 の 62 条・65 条を指す。事業者と消費者の関係など同法の適用要件を確かめ、その経路の公正性・責任の制限を問う。今回の原典は `rounds/2026-11-30-uk-ucta-ip-contract-scope-snapshot.txt`、既存の消費者権利法の写しは `rounds/2026-11-16-consumer-rights-act-2015-s2-s61-s65-legislation-gov-uk-snapshot.txt`。法的助言で確認する問いは `QUESTIONS-FOR-COUNSEL.md` 問い 9 に揃える。
 
 ### 7a. 原典（2026-09-19 に legislation.gov.uk で確認）
 
