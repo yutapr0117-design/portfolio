@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/census_board_self_identification.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-27
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt
 ---
 
@@ -19,7 +19,12 @@ canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2
 
 `DOSSIER_ARCHIVE_CACHE=<dir> python3 .github/scripts/census_board_self_identification.py [<名の正規表現>]`
 
+架空の送り手と一時cacheの15対照は `python3 .github/scripts/census_board_self_identification.py --self-test` で実行する。実際の在任判定をCIの合否にはしない。
+
 ## Constraints
+
+- 送り手は外側のFromヘッダだけから取る。RFC形式・Pipermail形式・MIMEで符号化された表示名を読み、本文中の転送ヘッダを送り手にしない。
+- Original Message / Forwarded message / Begin forwarded message の明示的な転送区切りより後と、引用の行を数えない。未知の転送書式まで完全に識別できる保証ではなく、候補行の意味は人が確認する。
 
 - **在任の下限の根拠だけ。否定の根拠にしない**（名乗らない月も在任でありうる）。署名は自己申告で正式な記録ではない。
 - body の行の多くは理事会への言及で、自己申告ではない。読んで選ぶ。

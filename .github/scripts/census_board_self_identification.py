@@ -14,16 +14,20 @@ Prabhakar 氏の 6 通は "-- Ernie P." だけで、前後の月は "OSI Board O
 
 使い方:
     DOSSIER_ARCHIVE_CACHE=<dir> python3 .github/scripts/census_board_self_identification.py [<名の正規表現>]
+    python3 .github/scripts/census_board_self_identification.py --self-test
 
 <dir> は `census_decision_statements.py` と同じ写し（`<list>-<YYYY>-<Month>.txt`）。既定は ~/osi-archive-cache。
 出力は人ごと、役を述べた行ごとに「最初の月..最後の月 (通数) 行 [最初の写しの file]」。sig = 本文の末尾 12 行（署名の帯）、
 body = それ以外。**body の行の多くは理事会への言及で、自己申告ではない**（"the OSI Board shares that belief"）。根拠に使うのは
 sig の役の名乗りと、body のうち本人が役を述べた文（"in my capacity as a Board member"）だけで、読んで選ぶ。
-引用（`>` で始まる行）と、"-----Original Message" より後は、他人の文なので数えない。
+引用の行と、Original Message / Forwarded message / Begin forwarded message の明示的な転送区切りより後は数えない。
+送り手は外側の From ヘッダだけから読み、本文中の From を送り手にしない。
 """
 from __future__ import annotations
 
 import collections
+import email.header
+import email.utils
 import os
 import re
 import sys
@@ -43,17 +47,34 @@ MSG = re.compile(r"\n(?=From \S+ at \S+ +\w{3} \w{3} +\d+ )")
 
 
 def own_lines(msg: str) -> list[str]:
-    """通の本文のうち送り手自身の行 (`>` の引用と、"-----Original Message" より後を除く)。
-
-    "wrote:" で切らない: 行間に答える形では、本人の署名は引用の後ろに来る。"wrote:" で切った初版は、Prabhakar 氏の
-    2008-03 の "L-D Moderator, OSI Board Observer" を落とした (2026-11-27)。`>` の付かない引用 (Outlook の形) だけ切る。
-    """
+    """引用と明示された転送の本文を除き、行間に書いた本人の返信・署名は残す。"""
     body = msg.split("\n\n", 1)[1] if "\n\n" in msg else ""
-    lines = [ln for ln in body.split("-------------- next part")[0].split("\n") if not ln.lstrip().startswith(">")]
-    for i, ln in enumerate(lines):
-        if re.match(r"\s*-----\s*Original Message", ln):
-            return lines[:i]
+    lines = []
+    for ln in body.split("\n"):
+        if (ln.startswith("-------------- next part")
+                or re.match(r"\s*-{3,}\s*(?:Original Message|Forwarded message)\b", ln, re.I)
+                or re.match(r"\s*Begin forwarded message:\s*$", ln, re.I)):
+            break
+        if not ln.lstrip().startswith((">", "|")):
+            lines.append(ln)
     return lines
+
+
+def sender_name(msg: str) -> str:
+    """外側のFromだけを読み、本文中の転送ヘッダを送り手の名にしない。"""
+    head = msg.split("\n\n", 1)[0]
+    m = re.search(r"^From:[ \t]*(.*(?:\n[ \t].*)*)", head, re.M | re.I)
+    if not m:
+        return "?"
+    raw = re.sub(r"\s+", " ", m.group(1)).strip()
+    name, address = email.utils.parseaddr(raw)
+    # MIME の表示名に含む comma 等を、アドレスの構文として再解釈しない。
+    # Pipermail の at 表記がローカル部だけに切られる場合は、元の表示を保持する。
+    display = name.strip() or (address if "@" in address else raw)
+    try:
+        return str(email.header.make_header(email.header.decode_header(display))).strip() or "?"
+    except (LookupError, UnicodeError, ValueError):
+        return display or "?"
 
 
 def census(cache: Path) -> dict[str, list[tuple[str, str, str, str]]]:
@@ -65,8 +86,7 @@ def census(cache: Path) -> dict[str, list[tuple[str, str, str, str]]]:
             continue
         month = f"{m.group(1)}-{MON[m.group(2)]:02d}"
         for msg in MSG.split(f.read_text(encoding="utf-8", errors="replace")):
-            fm = re.search(r"^From: .*?\((.*?)\)\s*$", msg, re.M)
-            who = fm.group(1).strip() if fm else "?"
+            who = sender_name(msg)
             lines = own_lines(msg)
             for i, ln in enumerate(lines):
                 if ROLE.search(ln):
@@ -74,10 +94,48 @@ def census(cache: Path) -> dict[str, list[tuple[str, str, str, str]]]:
     return rows
 
 
+def self_test() -> int:
+    """架空の送り手と一時cacheだけで本人・引用・転送の境界を試す。"""
+    import tempfile
+    fixtures = (
+        ("pipermail", "From: ann at example.invalid (Ann Example)", "OSI Board Member", "Ann Example"),
+        ("rfc", "From: Ann Example <ann@example.invalid>", "OSI Board Member", "Ann Example"),
+        ("folded-mime", "From: =?utf-8?b?QW5uIEV4YW1wbGU=?=\n <ann@example.invalid>", "OSI Board Member", "Ann Example"),
+        ("encoded-comma", "From: =?utf-8?q?Doe=2C_Jane?= <jane@example.invalid>", "OSI Board Member", "Doe, Jane"),
+        ("quoted-comma", 'From: "Doe, Jane" <jane@example.invalid>', "OSI Board Member", "Doe, Jane"),
+        ("encoded-parentheses", "From: =?utf-8?q?Ann_=28Team=29?= <ann@example.invalid>", "OSI Board Member", "Ann (Team)"),
+        ("quoted-parentheses", 'From: "Ann (Team)" <ann@example.invalid>', "OSI Board Member", "Ann (Team)"),
+        ("from-in-body", "Subject: No outer sender", "From: bob at example.invalid (Bob Example)\nOSI Board Member", "?"),
+        ("gmail-forward", "From: ann at example.invalid (Ann Example)", "FYI\n---------- Forwarded message ---------\nFrom: Bob Example\nOSI Board Member", None),
+        ("apple-forward", "From: Ann Example <ann@example.invalid>", "FYI\nBegin forwarded message:\nFrom: Bob Example\nOSI Board Member", None),
+        ("outlook-forward", "From: Ann Example <ann@example.invalid>", "FYI\n-----original message-----\nOSI Board Member", None),
+        ("quoted", "From: Ann Example <ann@example.invalid>", "   > OSI Board Member", None),
+        ("quoted-bar", "From: Ann Example <ann@example.invalid>", "| OSI Board Member", None),
+        ("inline-reply", "From: Ann Example <ann@example.invalid>", "Bob wrote:\n> OSI President\nMy response.\nAnn Example\nOSI Board Member", "Ann Example"),
+        ("attachment", "From: Ann Example <ann@example.invalid>", "FYI\n-------------- next part --------------\nOSI Board Member", None),
+    )
+    errors = []
+    with tempfile.TemporaryDirectory() as td:
+        cache = Path(td)
+        path = cache / "license-review-2026-November.txt"
+        for label, header, body, expected in fixtures:
+            path.write_text("From ann at example.invalid  Mon Nov 30 00:00:00 2026\n"
+                            + header + "\nDate: Mon, 30 Nov 2026 00:00:00 +0000\n\n" + body + "\n", encoding="utf-8")
+            got = census(cache)
+            if (expected is None and got) or (expected is not None and (set(got) != {expected} or len(got[expected]) != 1)):
+                errors.append(f"{label}: {dict(got)}")
+    for error in errors:
+        print(error, file=sys.stderr)
+    print(f"self-test: {len(fixtures) - len(errors)} passed / {len(fixtures)}")
+    return 1 if errors else 0
+
+
 def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
+    if "--self-test" in argv:
+        return self_test()
     cache = Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", Path.home() / "osi-archive-cache"))
     if not cache.is_dir():
         print(f"写しが無い: {cache}", file=sys.stderr)
