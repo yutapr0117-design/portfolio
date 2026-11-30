@@ -41,6 +41,7 @@ L = ROOT / "LICENSES"
 LEDGER = L / "LEGAL-UNCERTAINTY.md"
 ROW = re.compile(r"^- §(\d+(?:\.\d+)?(?:\([a-z]\))?) \| 命題: (.+?) \| ([①②③]) \| 状態: (出典なし|出典あり|本文で消えた|法律家のみ)"
                  r"(?: \| 法源: (\S+))?\s*$", re.M)
+J_MARKER = re.compile(r"\*\*確立していないこと(?:（(?P<label>追加)）)?\*\*")
 KEYS = ("Q", "P", "J", "E", "R", "R①", "R②", "R③", "狭まった", "J出典")  # J出典 は末尾に足した (基準線の列の位置を変えない)
 
 
@@ -73,19 +74,22 @@ def open_items(read) -> set[tuple[str, int, str]]:
             items |= {(key, n, f"{key}{num}") for n in sections(h)}
     jfiles = sorted({"ACD-1.0.jurisdictions.md"} | {p.name for p in L.glob("ACD-1.0.jurisdictions*.md")})
     for jf in jfiles:
-        last_fix, head, nth = "", "", 0
+        last_fix, head, nth = "", "", Counter()
         for p in re.split(r"\n\s*\n", read(jf)):
             # 鍵は「ファイル・直前の見出し・その見出しの下で何番目の段か」(2026-11-17): 段の文の先頭を鍵にすると、30 が法源で
             #   段を狭めて書き換えたとき、同じ段が「消えた + 足された」と出た
             hm = re.match(r"#{2,4} (.+)", p.strip())
             if hm:
-                head, nth = hm.group(1)[:40], 0
+                head, nth = hm.group(1)[:40], Counter()
             if "**本文の手当て**" in p:
                 last_fix = p
-            if "**確立していないこと**" in p:
-                nth += 1
-                k = f"{jf.replace('ACD-1.0.', '')} {head} #{nth}"
-                SNIP[k] = " ".join(p.split("**確立していないこと**", 1)[1].split())[:50]
+            marker = J_MARKER.search(p)
+            if marker:
+                # 追加ラベルの段を新たに拾っても、従来の通常ラベルの段番号をずらさない。
+                tag = marker.group("label") or ""
+                nth[tag] += 1
+                k = f"{jf.replace('ACD-1.0.', '')} {head} #{tag}{nth[tag]}"
+                SNIP[k] = " ".join(p[marker.end():].split())[:50]
                 items |= {("J", n, k) for n in (sections(p) or sections(last_fix))}
     # read は比較する版の読み手。現在の errata を混ぜると、過去の問いまで今日の修正で消えてしまう。
     for line in "\n".join(read(name) for name in ERRATA_FILES).splitlines():
@@ -141,7 +145,7 @@ def count() -> tuple[dict[int, Counter], list[str]]:
             continue
         if "**本文の手当て**" in p:
             last_fix = p
-        if "**確立していないこと**" in p:
+        if J_MARKER.search(p):
             for n in (sections(p) or sections(last_fix)):
                 by[n]["J"] += 1
                 # 段が法源 (rounds/ の file) を挙げていれば、問いは残るが狭まった (30 の提案・2026-11-16): 件数の増えが
