@@ -110,12 +110,68 @@ def is_decider(sender: str) -> bool:
 FP_LINE = "# census-definition: "
 
 
-def definition_fingerprint() -> str:
-    """候補の定義 (決める側・会話の切り方・閾値) の指紋。THREAD-CANDIDATES の見出しに書き、定義を変えたのに一覧を作り直して
-    いない形を Check 498 (h2) が止める (2026-11-23・6d: 古い一覧を読んで「未読 0」を返す gate は「無いと黙る」と同じ形)。"""
-    src = "\n".join([DECIDERS.pattern, DECIDER_ADDRS.pattern, str(GAP_DAYS), str(CANDIDATE_MIN), str(UNQUOTED_MIN)])
-    return hashlib.sha256(src.encode("utf-8")).hexdigest()[:16]
+def candidate_algorithm_sha(source: str) -> str:
+    r"""候補を計算する threads と、参照する同一 module 内の実装・定数を固定する。
 
+    コメント・docstring・無関係な関数の追加では変えず、呼び先の変更も数える。
+
+    >>> s = "def helper(): return 1\ndef threads(): return helper()\n"
+    >>> candidate_algorithm_sha(s) == candidate_algorithm_sha(s + "# a comment\n")
+    True
+    >>> candidate_algorithm_sha(s) == candidate_algorithm_sha(s + "def unused(): return 2\n")
+    True
+    >>> candidate_algorithm_sha(s) != candidate_algorithm_sha(s.replace("return 1", "return 2"))
+    True
+    >>> candidate_algorithm_sha(s) != candidate_algorithm_sha(s.replace("helper()\n", "helper() + 1\n"))
+    True
+    """
+    import ast
+    nodes = {}
+    for node in ast.parse(source).body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names = [node.name]
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            names = [n.id for target in targets for n in ast.walk(target) if isinstance(n, ast.Name)]
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            names = [a.asname or (a.name.split('.')[0] if isinstance(node, ast.Import) else a.name) for a in node.names]
+        else:
+            continue
+        for child in ast.walk(node):
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and child.body \
+                    and isinstance(child.body[0], ast.Expr) and isinstance(child.body[0].value, ast.Constant) \
+                    and isinstance(child.body[0].value.value, str):
+                child.body = child.body[1:]  # prose is not the candidate algorithm
+        nodes.update((name, node) for name in names)
+    chosen, pending = {}, ['threads']
+    while pending:
+        name = pending.pop()
+        if name in chosen or name not in nodes or name == 'definition_fingerprint':
+            continue
+        node = nodes[name]
+        chosen[name] = ast.dump(node, include_attributes=False)
+        pending += [n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)]
+    if 'threads' not in chosen:
+        raise ValueError('候補を計算する threads が無い (定義の指紋を作れない)')
+    return hashlib.sha256(json.dumps(sorted(chosen.items()), ensure_ascii=False).encode('utf-8')).hexdigest()
+
+
+# 既存の一覧の旧指紋は、この正確なアルゴリズムに限って互換にする。新しい実装へ無条件には持ち越さない。
+# 基準: 0861e1f0b0f1ab86e04383a1db1e2638e2395016。写しを回さず、この値を更新して検査を通してはならない。
+CANDIDATE_ALGORITHM_BASELINE = "0fffe7d4de054b8c4103b9ced81a709ad2b0e44041dca4554f65310223bb6c46"
+
+
+def definition_fingerprint() -> str:
+    """候補の定義 (決める側・会話の切り方・閾値・計算実装) の指紋。
+
+    旧指紋は定数だけを見ていたので、同じ 90 日という設定でも日数を丸める実装と秒まで比べる実装を区別できなかった。
+    候補の実装が基準から変われば指紋も変え、threads --pin を回すまで既存一覧を新定義の結果として通さない。
+    """
+    src = "\n".join([DECIDERS.pattern, DECIDER_ADDRS.pattern, str(GAP_DAYS), str(CANDIDATE_MIN), str(UNQUOTED_MIN)])
+    algorithm = candidate_algorithm_sha(pathlib.Path(__file__).read_text(encoding='utf-8'))
+    if algorithm != CANDIDATE_ALGORITHM_BASELINE:
+        src += '\nalgorithm-sha256=' + algorithm
+    return hashlib.sha256(src.encode("utf-8")).hexdigest()[:16]
 
 RULE = re.compile(r"""(
  \b(?:osi|we|the\ board|the\ committee|lrc|board|committee)\b[^.?!\n]{0,60}\b(?:will\ not|won't|wouldn't|would\ not|cannot|can't|should\ not|shouldn't|must\ not|never|refuse[sd]?|reject(?:s|ed)?|decline[sd]?|don't|do\ not|does\ not|doesn't|did\ not)\b[^.?!\n]{0,60}\b(?:approv\w+|certif\w+|accept\w*|list\w*)\b
