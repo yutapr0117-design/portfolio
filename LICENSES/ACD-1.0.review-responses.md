@@ -138,10 +138,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 >   above are held ineffective somewhere.
 >
 > Section 2.4 states that Sections 3, 4, 5 and 6 are independent of one another.
-> So whatever a given jurisdiction thinks of abandonment of copyright — and
-> Germany and much of the civil-law world think very little of it — there is an
-> operative licence grant on the page that a court can enforce on ordinary
-> licence principles.
+> For a jurisdiction in which surrender fails, §4.4 still supplies an express grant without requiring the recipient to establish failure first. Whether that grant is enforceable on the particular facts remains a separate question.
 >
 > If the committee's view is that OSI should evaluate only the Section 4 licence
 > and disregard Sections 3 and 5, that is a reading the text can bear, and I
