@@ -3,7 +3,7 @@
 **なぜ在るか (2026-11-23・fc)**: `checks_license_draft.py` が 933 行で Check 52 の advisory (900) を越え、BLOCKING の 1,000 行
 (Check 365) に近づいた。Check 468 は 1 つの `# ── 468.` 区間なので面を module 間で分けられず、面の本体を helper へ移す
 (2026-11-15 に 468n・468s を `_lib_draft_counts.py` へ移したのと同じ手)。区間・ラベル・OK 行は `checks_license_draft.py` に残る。
-本体は移す前と同じ (変数の名だけを引数に替えた)。
+移動時は本体を変えなかった。2026-11-30: 468y の逐条を対象版で選び、重複行を根拠にしない。
 """
 from __future__ import annotations
 
@@ -34,6 +34,54 @@ def _draft_quote_body(text: str) -> str | None:
     return quote_norm(terms[0]) if len(terms) == 2 and terms[0].strip() else None
 
 
+def _reference_books(licenses: Path, version: str) -> list[Path]:
+    """作業版の下書き / 確定名、次に直前の凍結版。凍結本文は読まず名前だけを見る。"""
+    draft = licenses / f"ACD-{version}-CLAUSE-REFERENCE-DRAFT.md"
+    if draft.is_file():
+        return [draft]
+
+    def published(v: str) -> list[Path]:
+        pattern = re.compile(r"ACD-" + re.escape(v) + r"\.clause-reference(?:-\d+)?\.md")
+        return sorted(p for p in licenses.glob(f"ACD-{v}.clause-reference*.md")
+                      if p.is_file() and pattern.fullmatch(p.name))
+
+    current = published(version)
+    if current:
+        return current
+    target = tuple(int(n) for n in version.split("."))
+    frozen = [tuple(map(int, m.groups())) for p in licenses.glob("ACD-*.txt")
+              if (m := re.fullmatch(r"ACD-(\d+)\.(\d+)\.txt", p.name)) and p.is_file()]
+    previous = max((v for v in frozen if v < target), default=None)
+    if previous is None:
+        return [draft]  # 未作成でも照合対象が 0 組ならエラーにしない
+    v = ".".join(map(str, previous))
+    books = published(v)
+    if books:
+        return books
+    old_draft = licenses / f"ACD-{v}-CLAUSE-REFERENCE-DRAFT.md"
+    # 直前版の逐条が無いことを、もっと古い / 将来の版の同番号で埋めない。
+    return [old_draft if old_draft.is_file() else licenses / f"ACD-{v}.clause-reference.md"]
+
+
+def _reference_rows(books: list[Path]) -> tuple[dict[str, str], list[str]]:
+    rows, locations, bad = {}, {}, []
+    for book in books:
+        if not book.is_file():
+            bad.append(f"468y: 対象版の逐条が無い: {book.name}")
+            continue
+        for number, line in enumerate(book.read_text(encoding="utf-8").splitlines(), 1):
+            match = re.match(r"^\|\s*\*\*(\d+\.\d+)\*\*\s*\|", line)
+            if match:
+                clause = match.group(1)
+                locations.setdefault(clause, []).append(f"{book.name}:{number}")
+                rows[clause] = line
+    for clause, places in locations.items():
+        if len(places) > 1:
+            del rows[clause]  # 両方に同じ T があっても、一意な逐条の行としては扱わない
+            bad.append(f"468y: §{clause} の逐条が複数行にある: {places}")
+    return rows, bad
+
+
 def faces_468yz(ROOT: Path, dr: Path, cl: set, t468: str) -> tuple[list[str], int, "int | None", set]:
     """468y と 468z。返り値: (誤りの文, 468y の組の数, 468z の参照の数 (節が無ければ None), 468z の異なる条)。"""
     bad: list[str] = []
@@ -51,23 +99,12 @@ def faces_468yz(ROOT: Path, dr: Path, cl: set, t468: str) -> tuple[list[str], in
     # 逐条の下書きは作業中の版のものが無ければ、直前の版のもの (次版の逐条は確定まで書き直さない・1.4 の逐条が 1.5 の条を述べる)
     # 逐条は確定の後に ACD-N.M.clause-reference.md へ改名しうる (2026-11-23 の合議の小議題)。新旧どちらの名も読む
     # 確定した逐条は冊を分けうる (2026-11-30・72: 1.4 の §9〜§16 を ACD-1.4.clause-reference-2.md へ)。同じ版の冊を全部連結して読む
-    _crs468y = sorted([*(ROOT / "LICENSES").glob("ACD-1.*-CLAUSE-REFERENCE-DRAFT.md"), *(ROOT / "LICENSES").glob("ACD-1.*.clause-reference*.md")],
-                      key=lambda _p: (int(re.match(r"ACD-1\.(\d+)", _p.name).group(1)), _p.name))
-    _cr468y = ROOT / "LICENSES" / f"ACD-{_v468y}-CLAUSE-REFERENCE-DRAFT.md"
-    _crall468y = [_cr468y]
-    if not _cr468y.exists() and _crs468y:
-        _cr468y = _crs468y[-1]
-        _crv468y = re.match(r"ACD-1\.(\d+)", _cr468y.name).group(1)
-        _crall468y = [_p for _p in _crs468y if re.match(r"ACD-1\.(\d+)", _p.name).group(1) == _crv468y]
-        _cr468y = _crall468y[0]
+    _crall468y = _reference_books(ROOT / "LICENSES", _v468y)
     _pairs468y, _miss468y = 0, []
+    _sourcebad468y = []
     if _tr468y.exists():
         _trt = "\n".join(_p.read_text(encoding="utf-8") for _p in _trs468y if _p.exists())
-        _rows468y = {}
-        for _l in ("\n".join(_p.read_text(encoding="utf-8") for _p in _crall468y if _p.exists()).split("\n") if _cr468y.exists() else []):
-            _mr = re.match(r"^\|\s*\*\*(\d+\.\d+)\*\*\s*\|", _l)
-            if _mr:
-                _rows468y[_mr.group(1)] = _l
+        _rows468y, _sourcebad468y = _reference_rows(_crall468y)
         # 見出しは 1.4 の冊が「### 14.25 …」、1.5 の冊が「## 1. T135 —— …」の形 (2026-11-23)。両方を節として読む
         _secs = list(re.finditer(r"^#{2,3} (\d+(?:\.\d+)?)\.? (.*)$", _trt, re.M))
         for _k, _ms in enumerate(_secs):
@@ -83,9 +120,7 @@ def faces_468yz(ROOT: Path, dr: Path, cl: set, t468: str) -> tuple[list[str], in
                 _pairs468y += 1
                 if not any(re.search(re.escape(_x) + r"(?!\d)", _rows468y.get(_c, "")) for _x in _refs):
                     _miss468y.append(f"§{_c} ← {'/'.join(_refs)}")
-        if not _cr468y.exists() and _pairs468y:
-            bad.append(f"468y: {_tr468y.name} は在るのに {_cr468y.name} が無い")
-        elif _miss468y:
+        if _miss468y:
             bad.append(f"468y: 試作で変えない / 退けたとした条の逐条の行が、その試作に触れていない: {_miss468y}。"
                            "行に T 番号か節の番号 (§N.M) を書き、結論 (変えない理由) を辿れるようにする")
 
@@ -117,6 +152,9 @@ def faces_468yz(ROOT: Path, dr: Path, cl: set, t468: str) -> tuple[list[str], in
                     _tmiss468y += [f"T{_x} は見出しに結論を持つのに表に無い" for _x in _th if f"T{_x}" not in _decl468y]
             if _tmiss468y:
                 bad.append(f"468y: 試作の結論の表の組が逐条に辿れない: {_tmiss468y}。逐条のその条の行に T 番号を書くか、表を直す")
+
+    if _pairs468y:
+        bad.extend(_sourcebad468y)
 
     # ── 468z: CHANGELIST の「記述子の下書き」の表が引く §N.M と note の "Section N.M" が、草案に実在すること ─────
     #   aa の問い (2026-11-11): 凍結版の記述子の note は 451f が照合するが、確定の日まで記述子は CHANGELIST の表の中の下書きで
@@ -189,3 +227,83 @@ def _descriptor_references(line: str, known: set[str]) -> list[str]:
         refs.extend(dict.fromkeys(n.split("(", 1)[0] for n in reference_targets(group[0], known, complete=True)))
         pos = end
     return refs
+
+
+def selftest_468y(checker=None) -> tuple[list[str], int]:
+    """一時 LICENSES の対照。実際の草案・凍結本文・逐条は読み書きしない。"""
+    from tempfile import TemporaryDirectory
+
+    checker = checker or faces_468yz
+    good = "| **2.3** | T150 |\n"
+    missing = "| **2.3** | marker absent |\n"
+    trial = "## 1. T150 —— §2.3 変えない\n"
+    declared = ("## 1. T150 —— 採らない\n"
+                "## 2. 逐条が触れる試作の結論\n| T150 | 2.3 | 採らない |\n")
+    frozen = {"ACD-1.4.txt": b"\xff"}  # UTF-8 ですらない本文。版選択が名前だけを読む対照
+    old_good = frozen | {"ACD-1.4.clause-reference.md": good}
+    old_missing = frozen | {"ACD-1.4.clause-reference.md": missing}
+    # name, files, trial text (None = 未作成), working version, expected error fragment (None = OK), pairs
+    cases = [
+        ("previous marker missing", old_missing, trial, "1.5", "§2.3", 1),
+        ("future cannot fill missing marker", old_missing | {"ACD-1.6.clause-reference.md": good}, trial, "1.5", "§2.3", 1),
+        ("older cannot fill missing previous book", frozen | {"ACD-1.0.txt": b"\xff", "ACD-1.0.clause-reference.md": good},
+         trial, "1.5", "ACD-1.4.clause-reference.md", 1),
+        ("previous reference", old_good, trial, "1.5", None, 1),
+        ("future cannot replace valid previous", old_good | {"ACD-1.6.txt": b"\xff", "ACD-1.6.clause-reference.md": missing},
+         trial, "1.5", None, 1),
+        ("current draft wins", old_missing | {"ACD-1.5-CLAUSE-REFERENCE-DRAFT.md": good, "ACD-1.6.clause-reference.md": missing},
+         trial, "1.5", None, 1),
+        ("current draft cannot fall back", old_good | {"ACD-1.5-CLAUSE-REFERENCE-DRAFT.md": missing, "ACD-1.5.clause-reference.md": good},
+         trial, "1.5", "§2.3", 1),
+        ("current published name", old_missing | {"ACD-1.5.clause-reference.md": good}, trial, "1.5", None, 1),
+        ("previous split books", frozen | {"ACD-1.4.clause-reference.md": "| **2.2** | other |\n", "ACD-1.4.clause-reference-2.md": good},
+         trial, "1.5", None, 1),
+        ("duplicate missing then marker", frozen | {"ACD-1.4.clause-reference.md": missing + good}, trial, "1.5", "複数行", 1),
+        ("duplicate marker then missing", frozen | {"ACD-1.4.clause-reference.md": good + missing}, trial, "1.5", "複数行", 1),
+        ("duplicate identical rows", frozen | {"ACD-1.4.clause-reference.md": good + good}, trial, "1.5", "複数行", 1),
+        ("duplicate across books", old_good | {"ACD-1.4.clause-reference-2.md": good}, trial, "1.5", "複数行", 1),
+        ("previous draft name", frozen | {"ACD-1.4-CLAUSE-REFERENCE-DRAFT.md": good}, trial, "1.5", None, 1),
+        ("numeric version order", {"ACD-1.9.txt": b"\xff", "ACD-1.10.txt": b"\xff", "ACD-1.9.clause-reference.md": missing,
+                                   "ACD-1.10.clause-reference.md": good}, trial, "1.11", None, 1),
+        ("unrelated suffix is not a book", old_missing | {"ACD-1.4.clause-reference-backup.md": good}, trial, "1.5", "§2.3", 1),
+        ("empty trial needs no reference", frozen, "# New trial\n", "1.5", None, 0),
+        ("absent trial needs no reference", frozen, None, "1.5", None, 0),
+        ("empty trial does not validate unused rows", frozen | {"ACD-1.4.clause-reference.md": good + good}, "# New trial\n", "1.5", None, 0),
+        ("declared pair", old_good, declared, "1.5", None, 1),
+        ("declared pair cannot use future", old_missing | {"ACD-1.6.clause-reference.md": good}, declared, "1.5", "§2.3", 1),
+        ("declared pair needs previous book", frozen | {"ACD-1.0.txt": b"\xff", "ACD-1.0.clause-reference.md": good},
+         declared, "1.5", "ACD-1.4.clause-reference.md", 1),
+    ]
+    errors = []
+    for name, files, trial_text, version, expected, pairs in cases:
+        with TemporaryDirectory(prefix="acd-468y-") as directory:
+            root = Path(directory)
+            licenses = root / "LICENSES"
+            licenses.mkdir()
+            for filename, content in files.items():
+                (licenses / filename).write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
+            draft = licenses / f"ACD-{version}-DRAFT.txt"
+            draft.write_text("synthetic draft\n", encoding="utf-8")
+            if trial_text is not None:
+                (licenses / f"ACD-{version}-CLARITY-TRIAL.md").write_text(trial_text, encoding="utf-8")
+            try:
+                bad, actual_pairs, n468z, u468z = checker(root, draft, {"2.3"}, "")
+                valid = not bad if expected is None else any(expected in message for message in bad)
+                if not valid or actual_pairs != pairs or n468z is not None or u468z:
+                    errors.append(f"468y: 対照 {name} が不一致: {bad}, pairs={actual_pairs}")
+            except Exception as error:
+                errors.append(f"468y: 対照 {name} が例外: {error}")
+    return errors, len(cases)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--self-test", action="store_true", required=True)
+    parser.parse_args()
+    errors, count = selftest_468y()
+    for error in errors:
+        print(error)
+    print(f"468y reference self-test: {count - len(errors)}/{count} passed")
+    raise SystemExit(bool(errors))
