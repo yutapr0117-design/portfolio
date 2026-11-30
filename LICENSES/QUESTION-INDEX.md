@@ -39,7 +39,7 @@ If your question is not here, that is our omission and worth saying on the list.
 
 | Question | Where |
 |---|---|
-| Does it meet each OSD criterion? | `submission-reference.md` §3 — all ten, individually |
+| Where is the project's argument for each OSD criterion? | Read [the ten-criterion assessment](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.0.submission-osd.md#L22-L88) alongside the [frozen candidate](ACD-1.4.txt). The assessment is the project's argument. The English terms are the evidence for deciding whether each criterion is satisfied. |
 | Where is each criterion arguable? | `submission-reference.md` §3b — the counter-argument for all ten, written by us. **OSD 7 is the one we expect to be litigated** |
 | You grant over several kinds of right — do you react to litigation over all of them? | **There is nothing to react with.** §10.4 terminates nothing; §8.2 says the absence is deliberate. `review-responses-boilerplate.md` §15/§16; the cost is `against.md` #16, #46 |
 | With no notice obligation, how does a downstream recipient show the patent licence covers them ("chain of custody")? | **§8.1 does not run down a chain — it is granted to every You (§1.6, which also reaches the person on whose behalf an automated system acts) — but proving provenance is harder, and that cost is admitted.** An intermediary may remove notices (§10.2), so a recipient may need its own evidence connecting its copy to this Dedicator and the claim to the patented subject matter (§8.1, §8.5). `review-responses-clauses.md` 帰属ゼロ + 明示特許; `against.md` #276 |
