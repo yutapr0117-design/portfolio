@@ -2,6 +2,8 @@
 file: .github/scripts/checks_ci_verify.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
 last-updated: 2026-12-01
+
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
 
@@ -94,6 +96,8 @@ Check 489 は `clause_ref_lint.py --reference-self-test` で、§とSection/Sect
 Check489は `moved_clauses --command-self-test` の26条件で、動作の混在や余分な引数が固定の書込みを起こさないことを検査する。正常動作も合成の一時repoで実行し、実際の草案や門には触れない。
 - Check 489 は `measure_quote_drift.py --input-self-test` の終了 0 と正の実行件数も確かめる。空の本文や凍結後の案内を引用0件の結果に変えず、条本文がある正常入力の正規化を保つ対照を実行する。実際の条文・提出物を書き換えない。
 
+- Check 489 は `measure_descriptor_carryover.py --self-test` の20対照も実行する。carryover と section4c の
+  両入口で不正な記述子を参照0件の成功とせず、正常時の異なる参照数・延べ参照数をそれぞれ保つことを確かめる。
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
