@@ -44,7 +44,7 @@ it — undertakes to identify it in a form that accompanies the Work (§2.6). Th
 
 The following analysis tests those provisions against the [Open Source Definition](https://opensource.org/osd).
 
-- **OSD 1 (Free redistribution).** Section 4.2 permits distribution and sale by any means;
+- **OSD 1 (Free redistribution).** Consider a vendor selling a collection containing an ACD utility and independently licensed programs. Section 4.2 expressly permits collective works and sale, so inclusion in the collection requires no separate sale permission from the Dedicator;
   Section 4.1 makes the licence royalty-free and Section 4.3 attaches no condition to it. *(2026-11-27: matched to the ACD-1.4 text.)*
 - **OSD 2 (Source code).** The licence permits distribution in source form, object form,
   or any other form (§4.2). For a binary release, a reviewer can ask where recipients can obtain
