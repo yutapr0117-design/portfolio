@@ -170,8 +170,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > condition to it. Section 4.5 states the consequence for redistribution: You may
 > distribute the Work, and any adaptation or collection containing it, **under
 > any terms You choose**, including terms incompatible with these, and nothing
-> requires those terms to reproduce this text. Selling is therefore permitted and
-> no royalty is payable to the Dedicator.
+> requires those terms to reproduce this text. Section 4.2 expressly permits sale. A distributor may sell the Work in a collection without owing a resale royalty under ACD. Section 5.2(b) separately preserves an agreed payment for providing a copy.
 >
 > **2. Source code.** The instrument imposes no obligation upon You in respect of the Work
 > (Section 10.1) and in particular does not require source to be made available
