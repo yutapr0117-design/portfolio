@@ -46,12 +46,26 @@ def norm(s: str) -> str:
 
 
 def article_in_heading(article: str, heading: str) -> bool:
-    """番号の一部を別の条として受け付けない。空白・§・第・条の表記差は従来どおり畳む。
+    """条の表示を当て、法典の編番号や法律の制定年をその条と数えない。
 
-    >>> article_in_heading("§20", "17 U.S.C. §203 (Termination)")
+    >>> article_in_heading("§17", "17 U.S.C. §203 (Termination)")
+    False
+    >>> article_in_heading("17", "17 U.S.C. §203 (Termination)")
+    False
+    >>> article_in_heading("§1988", "Copyright, Designs and Patents Act 1988 section 87")
+    False
+    >>> article_in_heading("第17条", "平成17年 法律第108号 第30条")
     False
     >>> article_in_heading("§203", "17 U.S.C. §203 (Termination)")
     True
+    >>> article_in_heading("203", "17 U.S.C. §203 (Termination)")
+    True
+    >>> article_in_heading("第2条", "法律 第2条（定義）")
+    True
+    >>> article_in_heading("195AM", "Copyright Act 1968 section 195AM(2) (duration)")
+    True
+    >>> article_in_heading("§20", "17 U.S.C. §203 (Termination)")
+    False
     >>> article_in_heading("第2条", "著作権法 第20条（同一性保持権）")
     False
     >>> article_in_heading("§305", "BGB §305c (Clauses)")
@@ -68,17 +82,37 @@ def article_in_heading(article: str, heading: str) -> bool:
     True
     >>> article_in_heading("§20", "Regulation §20. Requirements")
     True
+    >>> article_in_heading("XII ZR 29/15", "BGH XII ZR 29/15 (Judgment)")
+    True
+    >>> article_in_heading("14 and 24", "Pfizer v Moderna paragraphs 10, 14 and 24")
+    True
+    >>> article_in_heading("", "Act section 20")
+    False
     """
     identifier = norm(article)
     if not identifier:
         return False
-    # 見出しの空白は境界として残す。全空白を消すと、203 と後続の英語の見出しが1語になる。
-    haystack = re.sub(r"[§第条]", " ", heading).lower()
     number_chars = "0-9a-z一二三四五六七八九十百千万億〇零"
-    pattern = r"(?<![" + number_chars + r"の.\-])" + r"\s*".join(map(re.escape, identifier))
-    pattern += r"(?![" + number_chars + r"]|\s*(?:の|[.\-])\s*[0-9一二三四五六七八九十])"
+    tail = r"(?![" + number_chars + r"]|\s*(?:の|[.\-])\s*[0-9一二三四五六七八九十])"
+    spaced = lambda s: r"\s*".join(map(re.escape, s))
+    jp = re.fullmatch(r"第\s*(.+?)\s*条(?:\s*の\s*(.+))?", article.strip())
+    if jp:
+        pattern = r"第\s*" + spaced(norm(jp.group(1))) + r"\s*条"
+        if jp.group(2):
+            pattern += r"\s*の\s*" + spaced(norm(jp.group(2)))
+        else:
+            pattern += r"(?!\s*の\s*[0-9一二三四五六七八九十])"
+        return re.search(pattern + tail, heading.lower()) is not None
+    # §付き、または裸の番号は条を示す接頭辞の直後で照合する。数字を全見出しから探すと Title 17 や Act 1988 に当たる。
+    bare_number = re.fullmatch(r"\d[\da-z]*(?:[.\-]\d[\da-z]*)*(?:\([\da-z]+\))*", article.strip().lower())
+    if article.lstrip().startswith("§") or bare_number:
+        prefix = r"(?:§\s*|\b(?:sections?|articles?)\s+|\b(?:s|art)\.\s*)"
+        pattern = prefix + spaced(identifier) + tail
+        return re.search(pattern, heading.lower()) is not None
+    # 法令名を含む条名、判決番号、paragraph 等の完全な指定は、従来どおり指定された語全体を当てる。
+    haystack = re.sub(r"[§第条]", " ", heading).lower()
+    pattern = r"(?<![" + number_chars + r"の.\-])" + spaced(identifier) + tail
     return re.search(pattern, haystack) is not None
-
 
 def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
