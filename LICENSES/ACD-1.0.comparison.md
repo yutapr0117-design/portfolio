@@ -104,15 +104,12 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > a reason the choice matters less than a steward would like it to.
 >
 > **Corrected 2026-09-15 after reading the list.** The sentence above says the category's cost of
-> admitting an entry is low. **It is low, and it cannot be taken back.** Richard Fontana,
+> admitting an entry is low. The September 2026 discussion documents the participants’ understanding of the process at that date. It supports treating the cost as potentially lasting; it cannot establish what a future board will do. Richard Fontana,
 > `license-review` 2026-09-11: *"The OSI does not currently have a process for de-listing
 > licenses ... there are actually worse licenses on the OSI-approved list."* Carlo Piana, the
 > following day, declining to open the question: the committee *"discussed internally many times
 > and for the time being ... defaulted to not take any action, even though revising ALL the
-> approved licenses (which we have done recently)."* **A list that cannot remove entries and has
-> just finished re-reading itself has a reason to be slower at the door.** So the honest answer
-> to "why another one" is not *"the cost of admitting an entry is low"* but ***"the cost is low
-> and permanent"*** — a worse answer than the one we had, and the true one. Neither speaker was
+> approved licenses (which we have done recently)."* Those comments give a reviewer reason to consider the long-term cost of admitting an entry. The quoted discussion establishes neither a permanent bar to delisting nor the cost of reviewing ACD. Neither speaker was
 > addressing ACD-1.0 (`review-outcomes.md` §1.88, `against.md` #146).
 >
 > **The proliferation question is therefore not "is ACD-1.0 different?"** — it demonstrably is,
