@@ -26,6 +26,9 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
+Check 489 は `make_redline.py --self-test-duplicates` の24対照で、重複した条・節見出しを辞書の上書きで失い、差なしと報告する退行を止める。通常の redline と coverage の両方を、旧・新それぞれの入力で確認する。
+同じ検査は `moved_clauses.py --self-test` の11対照も回し、変更条の比較が重複番号や空の条を「変化なし」にしないこと、正常な変更と折返しを引き続き区別できることを実 CLI で確認する。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
