@@ -1,7 +1,7 @@
 ---
 file: LICENSES/PEER-REVIEW-WATCH.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-09-04
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-1.0.against.md / LICENSES/REVISION-PROTOCOL.md
 ---
 
@@ -33,6 +33,10 @@ MG-BY-2.0）の経過観察の手順と、**2026-09-04 時点のベースライ�
 承認プロセスには提出されていない」と述べる一方、オーナーからは正式レビュー進行中と共有
 されている。投稿が提出前の時点のものである可能性が高いが未確認なので、**どちらとも断定
 せず**「次に license-review アーカイブで確かめる」と書いてある。
+
+承認の報は、OSI が承認した名前・版・本文を確かめてから状態へ反映する。開発ブランチの最新本文は
+その代わりにならない。同じ AI 分野の新しい承認例は比較候補だが、OSI が求める「最も似た」相手かは
+具体的な効果で判断する。有利な先例と自動判定せず、gap を弱める差があればその結果も記録する。
 
 ## Constraints
 
