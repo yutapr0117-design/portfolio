@@ -409,6 +409,18 @@ def _snippet(line: str, at: int) -> str:
     return " ".join(line[max(0, at - 50):at + 110].split())
 
 
+def consistency_report() -> str:
+    """完了した検査だけを、確定後に直す行の根拠として返す。予定された RED は許す。"""
+    from rehearse_version_freeze import consistency_execution_problem
+    result = subprocess.run([sys.executable, ".github/scripts/check_repository_consistency.py"],
+                            cwd=ROOT, text=True, capture_output=True)
+    output = result.stdout + result.stderr
+    problem = consistency_execution_problem(result.returncode, output)
+    if problem:
+        raise SystemExit(f"STOP: 確定後の修正箇所を検証できない: {problem}")
+    return output
+
+
 def finish(v: str, prev: str, nxt: str, date: str, clauses: int) -> None:
     """機械で決まる残りを片付ける。文を読むもの (Check 444m) は人に残す。"""
     from checks_license_self_reporting import _NUM_WORDS
@@ -453,7 +465,7 @@ def finish(v: str, prev: str, nxt: str, date: str, clauses: int) -> None:
                             + _and_list(re.findall(r"ACD-[\d.]+", m.group(2)) + [m.group(3), f"ACD-{prev}"]) + " use the same numbers.", text)
     counsel.write_text(text.replace(f"the {v} draft", f"ACD-{v}").replace(f"The {v} draft", f"ACD-{v}"), encoding="utf-8")
     # 「いまの作業場」の行は Check 468k / 468t が場所を名指す。同じ規則を 2 か所に書かない。
-    report = subprocess.run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=ROOT, text=True, capture_output=True).stdout
+    report = consistency_report()
     found = next((line for line in report.splitlines() if line.startswith("ERROR: Check 468:")), "")
     for path, n in re.findall(r"'([^':]+):(\d+) → ACD-[\d.]+-DRAFT\.txt'", found):
         lines = (ROOT / path).read_text(encoding="utf-8").split("\n")
@@ -949,6 +961,7 @@ def orphan_mutations() -> None:
               "退役させた Check の面に mutation が残るか (Check 479c / 479d) も確かめる:")
         for n in names:
             print(f"  - {n}")
+
 
 
 if __name__ == "__main__":
