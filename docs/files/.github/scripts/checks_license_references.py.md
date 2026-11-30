@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_references.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-25
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / LICENSES/AUDIT-LEDGER.md §7 (出自)
 ---
 
@@ -9,8 +9,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 ## What
 
-**ドシエが書いた矢印が、指した先に在るか**だけを所有する split module。現在の内容は
-**Check 471（BLOCKING・5 形）**。
+**ドシエが書いた矢印が、指した先に在るか**を照らす split module。参照の検査に加え、表の描画を守るCheck 494/496も持つ。以下は
+**Check 471（BLOCKING・5 形）**の内訳。
 
 | 形 | 箇所（実測）| 何を守るか |
 | :-- | --: | :-- |
@@ -58,6 +58,7 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 ## Constraints
 
+- **Check 494/496 の区切り行**: `_lib_license_tables.py` を共有し、見出しと区切り行の列数が等しく、区切りセルがハイフンと端のコロンだけであることを照らす。外側の縦棒は任意で、エスケープしたセル内の縦棒は列を分けない。列数が違う形はGFMで表にならないため、既存の表の列数の検査でも不正を保持する。根拠は [GFM §4.10](https://github.github.com/gfm/#tables-extension-)、実入口の14対照は同helperの `--self-test`。
 - **`_allnum471`（全 file の見出し番号の和集合）は意図的に緩い。** ドシエは file を跨いで
   節番号を引き合うので、厳密に「その file の節」だけに絞ると**正当な相互参照を大量に RED にする**。
   **緩さの代償は、番号が偶然どこかに在れば通ってしまうこと**で、それは受け入れている。
