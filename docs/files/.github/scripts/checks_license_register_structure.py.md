@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_register_structure.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-27
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/checks_license_self_reporting.py (自己申告した「数」を守る側) / docs/architecture/check-repository-consistency-map.md
 ---
 
@@ -14,6 +14,12 @@ canonical-ref: .github/scripts/checks_license_self_reporting.py (自己申告し
 - **469** 自己申告の「列挙」が、消化した項目で古くならないこと
 - **474** 不利な事実の register が、潰すための backlog として機械可読であること（state token）
 - **475** 反証表の全行が日付つきの状態を宣言していること
+
+475 は `_lib_refutation_state.inspect_refutation_table` で、コード外にある同見出しの
+反証表をすべて検査する。表は従来どおり空行までとし、後続の反証表も走査する。
+状態に隣接する日付は数字・ハイフンの続きを含めて暦として検証するため、
+`2026-11-300` の有効な接頭辞だけで合格させない。同じ Check で合成 38 対照も実行する。
+複数の状態履歴と日本語の注記を許し、状態の意味・鮮度・未来日かどうかは判断しない。
 
 ## Why
 
