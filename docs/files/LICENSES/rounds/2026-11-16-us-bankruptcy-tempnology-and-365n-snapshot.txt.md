@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+Tempnology の契約拒絶の効果を述べる判決の抜粋と、倒産法 §365(n) の選択権を別々に検討する。商標の扱いを、法律上の intellectual property の定義に含まれる権利の扱いへそのまま移さない。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt#L24-L41)。草案で対照する箇所は [1.5草案 §7.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L337-L350) ／ [1.5草案 §7.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L352-L354)。 [発行元の資料](https://www.supremecourt.gov/opinions/18pdf/17-1657_4f15.pdf)。
+
 WebFetch で取得し、4 つの文は同じ頁の 2 度目の取得で「その文字列が在るか」を問うて全て在ると確かめた。justia・supremecourt.gov・oyez からの取得は 403・404・空で、確かめは 1 つの出所の 2 度の取得である。§365(n)(1) は冒頭の句だけが逐語で、残りは道具の言い換えなので、そう印を付けた。
 
 ## Constraints
