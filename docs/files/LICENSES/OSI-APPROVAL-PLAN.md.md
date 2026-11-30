@@ -1,7 +1,7 @@
 ---
 file: LICENSES/OSI-APPROVAL-PLAN.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/FROZEN.md / LICENSES/REVISION-PROTOCOL.md
 ---
 

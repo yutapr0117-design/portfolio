@@ -132,7 +132,7 @@ OSI に承認され得るかの自問自答と、より承認されやすくす�
 
 ### 3.3 提出要件（`review-process` の "How to submit a request"・§1.76）
 
-提出文 `ACD-1.0.submission.md` §B.0 が要求項目のすべてに答えることを **Check 463** が機械で確かめている。
+**Check 463 は材料表の構造を検査する。** `ACD-1.0.submission.md` §B.0 と `SUBMISSION-MATERIALS.md` の要件表で、実装に登録した項目の行・非空の事実欄・一部の語句を確認する（`.github/scripts/checks_license_submission.py`）。内容が正しいか、[OSI の現行の要求](https://opensource.org/licenses/review-process)に十分答えているか、オーナーが別に書く実際の送信文へ情報が移ったかは検査しない。**送信前には、実際に送る本文と plain text の添付を公表要件に照らして読む。** 材料表が通ったことをその確認の代わりにせず、版・連絡先・OSD 3 / 5 / 6 / 9 の積極的言明・gap と比較・法的レビュー等の開示が送信物にあるかを確かめる（`READY-TO-SUBMIT.md` の手順 1）。
 **要件の答えのうち「無い」と書く項目**（Debian / FSF / Fedora の承認、法的レビュー、採用実績）が
 弱点の中心であり、B1 / B2 が動けば書き換える。**提出する版を確定したら、§B.0 をその版に
 合わせて書き直す**（`submission.md` の確定手順・2026-11-01 注: 旧文は「1.2 に変えるときは」）。
