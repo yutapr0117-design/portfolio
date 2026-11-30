@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_citation_drift.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/ACD-1.0.submission.md (SUBMISSION-TARGET) / .github/scripts/checks_license_dossier.py (Check 472)
 ---
 
@@ -28,6 +28,8 @@ canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/AC
 - 対象は外向きの文書（`measure_clause_overlap.py` の `_OUTWARD` から導出・`measure_quote_drift.py` と同じ走査先）。4 面の決め打ちだった間は想定問答と申請日の 1 枚が引く条を見ていなかった。引数なしは 1.0 → 現行草案
 - 本文は `moved_clauses.clauses` で条だけを切り出し、`difflib` の一致度で分類（0.97 超を実質同一）。条番号・次章の見出し・終端の語は比較に含めない。1.3 → 1.4 で §11 の見出しが変わっても、本文が同一の §10.5 を変更扱いにしない。`python3 -m doctest .github/scripts/measure_citation_drift.py` でこの凍結本文の対照を実行できる。
 - 条番号は識別子全体を読む。ドシエの `§1.104` の先頭を ACD `§1.10` として数えず、英字の接尾辞や追加の小数部も途中で切らない。小文字の `section N.M` と小項目つきの `§N.M(a)`、文末の `See §1.10.` は読める。`python3 -m doctest .github/scripts/measure_citation_drift.py` で境界例を確認できる。
+- 並列の `Sections 5.1, 5.2, and 5.3` は全項目、`§§5.1–5.3` は中間の条も読む。複数節をまたぐ範囲は比較元の条集合で展開する。小項目は親条の変更を調べ、逆向きの範囲は判定を停止する。
+- `rewritten_lines()` は条番号の列を除いた文から版名を探す。`§1.4` や `Sections 5.3, 1.4` を ACD-1.4 の明示と取り違えず、版の名がない参照を一覧に残す。
 - **定義は語で照合**する ——番号で推測すると**並べ替えの向きを間違える**
 
 `cited_lines()` は別の条と無い条を引く行を返す。`prepare_version_freeze.py --report` がそれを面ごとに出す。

@@ -34,14 +34,17 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 # 間は、想定問答と申請日の 1 枚が引く条を見ず、引数なしだと 2 版前の草案と比べていた (2026-11-04)。
 
 
-CITE = re.compile(r"§\s?(\d{1,2}\.\d{1,2})(?![\dA-Za-z]|\.\d)|[Ss]ections?\s+(\d{1,2}\.\d{1,2})(?![\dA-Za-z]|\.\d)")
+NUMBER = r"\d{1,2}\.\d{1,2}(?:\([a-z]\))?(?![\dA-Za-z_(]|\.\d)"
+CITE = re.compile(r"(?:§+\s*|\b[Ss]ections?\s+)(" + NUMBER
+                  + r"(?:\s*(?:,\s*(?:and|or)?|and|or|to|through|[–—/、・-])\s*(?:§+\s*|[Ss]ections?\s+)?" + NUMBER
+                  + r"(?!\s*(?:草案|(?i:draft)\b)))*)")
 OTHER_CLAUSE = 0.15  # これ未満の一致度は、番号が同じでも別の条として扱う
 # 申請の日に全部読む面。審査者と採用者が最初に読む。残りの外向きの面は、前の版と名指していない行だけ読む。
 FIRST_READ = re.compile(r"(submission[^/]*|REVIEWERS[^/]*|objection-map|SUBMISSION-MATERIALS[^/]*|READY-TO-SUBMIT|QUESTION-INDEX|ADOPTING)\.md$")  # 分冊 (SUBMISSION-MATERIALS-*.md) も入口 (2026-11-29)
 
 
-def cited_numbers(text: str) -> set[str]:
-    """長いドシエ節番号の先頭を ACD の条番号として返さない。
+def cited_numbers(text: str, known=()) -> set[str]:
+    """列と範囲の条を拾う。長いドシエ節番号の先頭を ACD の条番号として返さない。
 
     >>> cited_numbers("review-readings §1.104 and §1.102")
     set()
@@ -55,8 +58,43 @@ def cited_numbers(text: str) -> set[str]:
     {'1.10'}
     >>> cited_numbers("See Section 6.4.")
     {'6.4'}
+    >>> sorted(cited_numbers('Sections 1.1, 1.2, and 9.9.'))
+    ['1.1', '1.2', '9.9']
+    >>> sorted(cited_numbers('§§1.1–1.3 and Section 2.5(c).'))
+    ['1.1', '1.2', '1.3', '2.5']
+    >>> sorted(cited_numbers('Sections 1.2 through 2.2.', ['1.2', '1.3', '2.1', '2.2']))
+    ['1.2', '1.3', '2.1', '2.2']
+    >>> cited_numbers('See §5.3, 1.4 draft uses a different number.')
+    {'5.3'}
     """
-    return {match.group(1) or match.group(2) for match in CITE.finditer(text)}
+    out = set()
+    for match in CITE.finditer(text):
+        items = list(re.finditer(NUMBER, match.group(1)))
+        targets = [re.sub(r"\([a-z]\)$", "", item.group()) for item in items]
+        out.update(targets)
+        for i, (first, last) in enumerate(zip(items, items[1:])):
+            gap = match.group(1)[first.end():last.start()]
+            if re.search(r"\b(?:to|through)\b|[–—-]", gap):
+                lo, hi = _order(targets[i]), _order(targets[i + 1])
+                if lo > hi:
+                    raise ValueError(f"逆向きの条番号範囲: {first.group()} to {last.group()}")
+                if lo[0] == hi[0]:
+                    out.update(f"{lo[0]}.{n}" for n in range(lo[1], hi[1] + 1))
+                else:
+                    out.update(n for n in known if lo <= _order(n) <= hi)
+    return out
+
+
+def names_version(text: str, *versions: str) -> bool:
+    """条番号の列を除いて版名を見る。§1.4 自体は ACD-1.4 の名乗りではない。
+
+    >>> [names_version(t, '1.4', '1.5') for t in ('§1.4 and §5.3', 'Sections 5.3, 1.4', 'ACD-1.4: §5.3', '1.4 draft: §5.3')]
+    [False, False, True, True]
+    >>> names_version('See §5.3, 1.4 draft uses a different number.', '1.4', '1.5')
+    True
+    """
+    versions_rx = '|'.join(re.escape(v) for v in versions)
+    return bool(re.search(rf"(?<![\w.§])(?:ACD-)?(?:{versions_rx})(?![\dA-Za-z_]|\.\d)", CITE.sub(' ', text)))
 
 
 def _path(ver: str) -> pathlib.Path:
@@ -120,12 +158,11 @@ def rewritten(a_ver: str, b_ver: str) -> dict[str, float]:
 def rewritten_lines(a_ver: str, b_ver: str) -> tuple[dict[str, float], list[tuple[str, int, list[str], str]]]:
     """`rewritten` の番号を、版の名 (ACD-a / a の / in a) なしに引く外向きの面の行。"""
     kinds = rewritten(a_ver, b_ver)
-    named = re.compile(rf"(?:ACD-)?{re.escape(a_ver)}\b|{re.escape(b_ver)}\b")
     rows = []
     for f in FACES:
         for i, line in enumerate((ROOT / "LICENSES" / f).read_text(encoding="utf-8").split("\n"), 1):
-            hit = cited_numbers(line) & set(kinds)
-            if hit and not named.search(line):
+            hit = cited_numbers(line, kinds) & set(kinds)
+            if hit and not names_version(line, a_ver, b_ver):
                 rows.append((f, i, sorted(hit, key=_order), line))
     return kinds, rows
 
@@ -136,7 +173,7 @@ def cited_lines(a_ver: str, b_ver: str) -> tuple[dict[str, str], list[tuple[str,
     rows = []
     for f in FACES:
         for i, line in enumerate((ROOT / "LICENSES" / f).read_text(encoding="utf-8").split("\n"), 1):
-            hit = cited_numbers(line) & set(kinds)
+            hit = cited_numbers(line, kinds) & set(kinds)
             if hit:
                 rows.append((f, i, sorted(hit, key=_order), line))
     return kinds, rows
@@ -148,7 +185,7 @@ def main() -> int:
     cited: dict[str, set[str]] = collections.defaultdict(set)
     for f in FACES:
         t = (ROOT / "LICENSES" / f).read_text(encoding="utf-8")
-        for n in cited_numbers(t):
+        for n in cited_numbers(t, a):
             if n in a:
                 cited[n].add(f)
 
