@@ -222,7 +222,7 @@ constructive) of the licence or a person deriving title from such a purchaser"*.
 judgment we have found to discuss it directly, *Artificial Solutions Germany GmbH v Creative
 Virtual Ltd* [2008] EWHC 593 (Ch), [25]–[26], says in obiter that a licensee with actual notice
 of the agreement would prima facie be bound by section 90(4), and expressly leaves the point
-undecided. Three points are open. First, is a paid exclusive licensee a *"purchaser"* for
+undecided. Four points are open. First, is a paid exclusive licensee a *"purchaser"* for
 section 90(4)? The Act does not define *"purchaser"*; the Law of Property Act 1925 defines it
 for land (section 205(1)(xxi)), and section 92(2) treats an exclusive licensee as a person who
 holds rights against a successor bound by the licence, which reads the licensee onto the
@@ -245,7 +245,17 @@ a covenant not to sue gives, and an ownership interest that binds a successor, w
 give without more (*TransCore, LP v Electronic Transaction Consultants Corp.*, 563 F.3d 1271
 (Fed. Cir. 2009); Christopher Newman, 'Is a Covenant-Not-To-Sue A License?', Harvard New Private
 Law Blog, 11 November 2015) — but no United Kingdom copyright authority we have found decides
-it. On either reading the recipient's protection against a later transferee in the United Kingdom
+it. Fourth, who bears the burden of proof when the purchaser's exception is litigated? In
+*Pilcher v Rawlins* (1872) LR 7 Ch App 259, a land case, the burden runs in two stages: the
+purchaser must first satisfy the terms of the plea of purchase for valuable consideration
+without notice — Lord Justice James: the purchaser *"may be interrogated and tested to any
+extent as to the valuable consideration which he has given … and also the presence or the
+absence of notice"* — and once that is satisfied, Lord Hatherley LC says *"the Plaintiff in
+equity must disprove the plea before he can proceed any further with his suit"* (LR 7 Ch App
+267–269; the headnote disapproves *Carter v Carter*). Whether that two-stage allocation applies
+to a statutory exception such as section 90(4), where the licensee asserts the licence binds
+and the purchaser asserts the exception, we have not read any authority on. (Judgment text at
+https://www.uniset.ca/other/cs3/LR7ChApp259.html.) On either reading the recipient's protection against a later transferee in the United Kingdom
 rests on §4.1 and section 90(4), not on §3 or §5. Is that reading right? (Judgment texts read
 2026-11-29: Artificial Solutions at https://caselaw.nationalarchives.gov.uk/ewhc/ch/2008/593;
 Jones and Ware in *The English Reports: Chancery*, vols. 41 and 43, at
@@ -255,6 +265,31 @@ https://vlex.co.uk/vid/west-v-reid-806241449; TransCore in
 `rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt`; Newman at
 https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-christopher-newman/.)
 
+(m) A non-exclusive licence in France (added 2026-11-30). CPI article L131-3 requires that
+each right assigned be mentioned distinctly and that the field of exploitation be delimited
+as to scope, purpose, place and duration (`jurisdictions.md` §4). Doctrine reads that
+requirement as applying to licences libres too — JurisPedia: *"L'exigence s'applique bien aux
+licences libres, puisque le caractère gratuit de la cession est indifférent"* — and most
+licences libres fail the delimitation, so nullity follows, and doctrine reads the sanction as
+a relative nullity invocable only by the author — but the Cour de cassation held in 2006 that
+L131-3 *"ne visent que les seuls contrats énumérés à l'article L. 131-2, alinéa 1er, à
+savoir les contrats de représentation, d'édition et de production audiovisuelle"* and does
+not apply to other contracts (Cass. 1re civ., 21 Nov. 2006, n° 05-19.294). The 2016
+'Création' law added to L131-2 the words *"Les contrats par lesquels sont transmis des droits
+d'auteur"*, which on its face seems to cover every contract whose object is a protected work;
+but the Cour de cassation in 2024 decided only that L131-2 and L131-3 govern *"les seuls
+contrats consentis par l'auteur dans l'exercice de son droit d'exploitation"* and not
+contracts between an assignee and a sub-exploiter (Cass. 1re civ., 28 Feb. 2024, n°
+22-18.120, Chris Music), leaving open whether the 2006 limitation survives the 2016 wording
+(Boisson, Observations, HAL hal-04588004: the new wording is a 'mystérieuse « transmission »').
+Two questions. First, does the 2016 wording extend L131-3's specificity requirement to every
+contract of the author, including a non-exclusive software licence given to the public?
+Second, if it does, does §2.2's *"for any purpose"* count as a delimitation of 'destination',
+or is answering a requirement to delimit with 'without limit' no delimitation at all?
+(JurisPedia is a collaboratively edited wiki, not a primary source; the 2006 judgment at
+https://www.legifrance.gouv.fr/juri/id/JURITEXT000007505716; the 2024 judgment is reprinted in
+the annex to Boisson's note at https://hal.science/hal-04588004v1/document.)
+
 *The paragraph on what a German attorney has written about the closest instrument for this question (added 2026-11-16 or later) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side" (moved unchanged on 2026-11-30).*
 
 **An answer would change** whether the text keeps three footings (register B4) and how §4.4 says
@@ -262,7 +297,7 @@ https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-ch
 wording contracts out of a statute that forbids it. An answer to (i) would change whether §2.5 needs
 anything beyond §4.1 and §5, or whether the dossier must say that it has no answer. An answer to (j) would change whether
 the guidance for adopters should suggest a signed statement, which nothing in the text asks for. An answer to (k)
-would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §2.5 is any protection at all against a later transferee.
+would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §2.5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §2.2 licence satisfies the French formality, or must leave it open.
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
