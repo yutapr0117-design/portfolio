@@ -20,6 +20,8 @@ EU の DSM 著作権指令 2019/790 の第 4 条 1〜3 項（TDM の例外と、
 
 ## How
 
+DSM指令4条の適法なアクセスと権利留保を確認し、法定例外を根拠とする利用と、Dedicator が草案上許した利用を分ける。第三者の権利まで留保が消えるという読みは、草案が対象とする権利の範囲から検討する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt#L23-L40)。草案で対照する箇所は [1.5草案 §1.10](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L110-L115) ／ [1.5草案 §3.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L211-L217)。 [発行元の資料](https://eur-lex.europa.eu/eli/dir/2019/790/oj)。
+
 各項目を 1 度ずつ legislation.gov.uk から取得した（EU の採択時の文）。EUR-Lex は道具に空の頁を返した。前文 18 は道具が全文を返し、ここには ACD に当たる部分を連続した片で置いた。
 
 ## Constraints
