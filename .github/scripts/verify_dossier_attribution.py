@@ -82,7 +82,25 @@ def drafts(root="."):
             if not ok:
                 miss.append(raw)
     print(f"「N.M draft as adopted on <日付>」の印つきの引用 {n} 件: その日付の草案に逐語で在る {n - len(miss)} / 無い {len(miss)}")
-    return 1 if miss else 0
+    # 草案の file を commit で名指す印 (「`LICENSES/ACD-1.2-DRAFT.txt@e669d468`」) の引用は、その commit の file の全文 (冒頭の状態の欄を含む) に当てる
+    pin = re.compile(r"(ACD-1\.\d-DRAFT\.txt)@([0-9a-f]{7,40})")
+    pn, pmiss = 0, []
+    for f in sorted(glob.glob(f"{root}/LICENSES/*.md")):
+        text = open(f, encoding="utf-8").read()
+        for raw, _ in paragraph_quotes(text, 12):
+            at = text.find(raw)
+            m = pin.search(text[max(0, at - 80):at + len(raw) + 80])
+            if not m:
+                continue
+            body = subprocess.run(["git", "-C", root, "show", f"{m.group(2)}:LICENSES/{m.group(1)}"], capture_output=True, text=True).stdout
+            parts = [x for x in (norm(y) for y in re.split(r"\.{3}|…", re.sub(r"[*`]", "", raw))) if len(x.split()) >= 3]
+            ok = bool(body) and all(x in norm(body) for x in parts)
+            pn += 1
+            print(f"  [{'在る' if ok else '無い'}] {os.path.relpath(f, root)} {m.group(1)}@{m.group(2)} ← {norm(raw)[:80]!r}")
+            if not ok:
+                pmiss.append(raw)
+    print(f"草案の file を commit で名指す印つきの引用 {pn} 件: その commit の file に逐語で在る {pn - len(pmiss)} / 無い {len(pmiss)}")
+    return 1 if (miss or pmiss) else 0
 
 
 _ROLE_SUBJ = re.compile(r"(?:steward|委員長|委員会|理事会|起草者|事務局長)\s?(?:は|が)(?!ら)"
