@@ -17,6 +17,8 @@ Gesetz über Urheberrecht und verwandte Schutzrechte (Urheberrechtsgesetz - UrhG
 
 ## How
 
+UrhG §44b の権利留保と、科学研究を対象にする §60d を対照する。研究機関による利用と一般企業による利用で、草案の留保をしない約束を持ち出す前にどの法定例外を検討するかを明示できる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt#L21-L29)。草案で対照する箇所は [1.5草案 §1.10](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L110-L115) ／ [1.5草案 §3.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L211-L217)。 [発行元の資料](https://www.gesetze-im-internet.de/urhg/__60d.html)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
