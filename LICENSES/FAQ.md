@@ -168,6 +168,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **貢献を受ける側の実務**: §2.6 の *"unless they state otherwise"* は記録を残さない。Apache-2.0 §5 も同じ形（*"Unless You explicitly state otherwise"*）で、承認済みの先例があるので本文は変えない。違いは費用で、ACD の放棄は寄与者にとって取り消せない。**別段の意思が述べられた貢献は、merge しないのが最も簡単である。**
 
+**Application (ACD-1.4).** A supplier can ship a third-party codec but shows no authority to dedicate it. Does bundling the codec with ACD source establish ACD permission for the codec? Permission to ship and authority over the relevant rights are distinct facts. Section 2.7 leaves the outside owner's rights untouched and disclaims any representation that the material is unencumbered. [§2.7](ACD-1.4.txt#L184-L188)
+
 ### A14. 輸出規制・制裁法との関係は
 
 > **English:** This instrument grants intellectual-property permissions and nothing else.
