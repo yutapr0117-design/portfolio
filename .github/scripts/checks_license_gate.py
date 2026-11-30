@@ -42,6 +42,8 @@ def run(ctx):
     _bad504b = [(h, k) for h, k, ok in _tab504 if (high_problem(h, _r504[k] if k else None) is None) != ok]
     from _lib_gate_pin import history_selftest_errors
     _bad504b += history_selftest_errors()
+    from rehearse_version_freeze import freeze_process_selftest_errors
+    _bad504b += freeze_process_selftest_errors()
     import doctest
     import rehearse_version_freeze
     if doctest.testmod(rehearse_version_freeze).failed:
