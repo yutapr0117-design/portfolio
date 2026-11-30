@@ -40,6 +40,10 @@ def run(ctx):
     _tab504 = [(0, None, True), (1, None, False), (3, "合格", True), (0, "合格", False), (2, "合格", False),
                (3, "一覧に無い", False), (3, "PARTLY", False), (3, "反対あり", False)]
     _bad504b = [(h, k) for h, k, ok in _tab504 if (high_problem(h, _r504[k] if k else None) is None) != ok]
+    import doctest
+    import rehearse_version_freeze
+    if doctest.testmod(rehearse_version_freeze).failed:
+        _bad504b.append("consistency の予行完了・途中終了の対照が失敗")
     check(
         not _bad504b,
         f"Check 504b: EFFECT-DIFF の印の high は、門の無い版では 0・合格の結果では listed-high と同じ数だけが通る ({len(_tab504)} 例)",

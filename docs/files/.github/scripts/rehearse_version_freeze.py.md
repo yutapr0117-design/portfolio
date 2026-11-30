@@ -27,6 +27,8 @@ consistency は最後の成功・失敗集計まで出たことを確認する�
 
 ## Constraints
 
+- 上の doctest は Check 504b からも毎回実行する。
+
 - HEAD を見る。commit していない変更は予行に入らない。
 - `EXPECTED` は確定の直後に残って正しい RED の一覧である。一覧の外の RED は、確定の日に止まる場所が増えたことを意味する。
 - Check 362 は番号が同じまま別の mutation の anchor でも RED になる。orphan の件数を確定の道具が出す退役候補の一覧と照合する。2026-11-08 の予行で、草案の版で CHANGELIST を引いていた Check 496 の mutation が 362 に加わっていたのに、番号だけでは見えなかった。
