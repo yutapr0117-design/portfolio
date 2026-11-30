@@ -175,6 +175,36 @@ def sent_license_problems(sent: str, texts: dict[str, str]) -> tuple[int, list[s
     return len(headers), bad
 
 
+def submission_fact_matches(value: str, pattern: str) -> bool:
+    """A punctuation placeholder is not an answer; an explicit None/N/A is.
+
+    This checks presence, not whether the factual claim is correct. Unicode
+    letters/numbers keep Japanese and other natural-language answers eligible.
+    """
+    return any(char.isalnum() for char in value) and re.search(pattern, value) is not None
+
+
+def submission_fact_failures() -> list[str]:
+    cases = [
+        ("empty", "", r"\S", False),
+        ("whitespace", " \t\u3000", r"\S", False),
+        ("dash", "—", r"\S", False),
+        ("ellipsis", "…", r"\S", False),
+        ("hyphen", "-", r"\S", False),
+        ("formatting", "**—**", r"\S", False),
+        ("code placeholder", "`—`", r"\S", False),
+        ("explicit absence", "None", r"None", True),
+        ("not applicable", "N/A", r"\S", True),
+        ("Japanese", "新規", r"\S", True),
+        ("other language", "Νέα", r"\S", True),
+        ("zero", "0", r"\S", True),
+        ("URL", "https://example.test/", r"https://", True),
+        ("required pattern absent", "New", r"None", False),
+    ]
+    return [name for name, value, pattern, expected in cases
+            if submission_fact_matches(value, pattern) != expected]
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -217,7 +247,7 @@ def run(ctx):
         ]
         _i463 = _t463.find("### B.0 Facts for the owner's message")
         _j463 = _t463.find("### B.1 ", _i463 + 1) if _i463 >= 0 else -1
-        _bad463 = []
+        _bad463 = [f"事実欄の空欄対照: {_case}" for _case in submission_fact_failures()]
         if _i463 < 0 or _j463 < 0:
             _bad463.append("§B.0 (Facts for the owner's message) / §B.1 の見出しが見つからない (材料と参考資料の境界が失われている)")
         else:
@@ -227,7 +257,7 @@ def run(ctx):
             _miss463 = []
             for _n, _left, _fact in _req463:
                 _hit = [_r for _r in _rows463 if len(_r) >= 2 and re.search(_left, _r[0], re.I)]
-                if not _hit or not any(re.search(_fact, _r[1]) for _r in _hit):
+                if not _hit or not any(submission_fact_matches(_r[1], _fact) for _r in _hit):
                     _miss463.append(_n)
             if _miss463:
                 _bad463.append(f"§B.0 の材料の表に OSI 要求項目の行が無いか、事実の列が空: {_miss463}")
