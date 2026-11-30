@@ -113,14 +113,14 @@
       "sha256": "8b919cc6aecfc80935161cc40c298eb0150cb24a8d021bd2d95716cf7677e3b9"
     }
   ],
-  "generated_at": "2026-11-29T21:57:57Z",
+  "generated_at": "2026-11-30T09:17:53Z",
   "manifest_version": "1.0",
   "observational_evidence": [
     {
       "path": "docs/evidence/aio-monitoring-log.json",
       "role": "AIO monitoring attempt log — records search attempts; not yet confirmed citation evidence",
       "canonical": false,
-      "sha256": "59fb9bad82b195e3663208ab2edecc59bb021517dfd61c2be16ae86f9c46b441"
+      "sha256": "4f3ec57dee9b1f99b475c2df2f21877a452eac91c88fa2b652de213893f2dd2c"
     }
   ],
   "last_metadata_update": "2026-11-22T15:45:13Z"
