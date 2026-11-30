@@ -125,7 +125,7 @@ is not settled by the text. For weights protected by confidentiality
 rather than copyright, that is a gap on our side. (Whether licensing a trade secret has legal
 effect was itself questioned in OpenMDW's review, so the point is contested, not settled.)
 
-**Where ours differs.** ACD-1.4 imposes no condition upon a recipient in respect of the Work (§10.1),
+**Where ours differs.** ACD-1.4 imposes no condition upon a recipient in respect of the Work, other than in a recipient's capacity as a Dedicator (§10.1),
 where OpenMDW requires the agreement and notices to be retained and MG-BY requires attribution and
 a modification notice. ACD-1.4 has no patent retaliation (§8.2), where OpenMDW and MG-BY terminate on suit — the absence follows from the structure
 (§8.2: a retaliation provision would be a condition, and §10.1 admits none), but many reviewers regard defensive
@@ -631,10 +631,10 @@ and it is why the text is byte-identical for every adopter.
 
 | Adopter | Why not the nearest OSI-approved option |
 |---|---|
-| A research group publishing a corpus intended to be trained on | MIT-0 / 0BSD / Unlicense are silent on text-and-data-mining and on the EU sui generis database right. Silence is not permission where an opt-out regime exists; ACD-1.4 §6 affirmatively permits and makes no reservation |
+| A research group publishing a corpus intended to be trained on | MIT-0 / 0BSD / Unlicense are silent on text-and-data-mining and on the EU sui generis database right. Silence is not permission where an opt-out regime exists; ACD-1.4 §6 affirmatively permits and makes no reservation, so far as the Dedicator's own rights are concerned (§2.7; a reservation by another rightsholder is not defeated, §6.2) |
 | A standards body publishing a reference implementation | The public-domain-like effect is wanted **together with** a patent grant. CC0's exclusion of patents is precisely what stopped it at OSI; ACD-1.4 §8 grants, and §8.4 reaches models and outputs resulting from Computational Use of the Work |
-| A publisher of machine-generated artefacts | MIT/BSD assume a copyright exists to license. Where authorship may not subsist at all, that assumption is the problem; ACD-1.4 §9 makes the permissions independent of whether any right subsists |
-| A public-sector or civic-data publisher in a jurisdiction where waiver is ineffective | A bare dedication can fail outright in such jurisdictions. Under ACD-1.4, §3.3 waives where surrender is not permitted, and §4 grants the same rights independently of §3 and not as a fallback for it (§4.4), so a recipient does not depend on the surrender working (2026-11-30: this row said "§3 falls back rather than failing") |
+| A publisher of machine-generated artefacts | MIT/BSD assume a copyright exists to license. Where authorship may not subsist at all, that assumption is the problem; ACD-1.4 §9 applies the Dedication to any right that subsists or is later held to subsist, adds nothing and takes nothing where none does (§9.2), and makes no permission depend on which parts are machine-generated (§9.3) |
+| A public-sector or civic-data publisher in a jurisdiction where waiver is ineffective | A bare dedication can fail outright in such jurisdictions. Under ACD-1.4, §3.3 waives where the law does not permit surrender but permits waiver, and §4 grants the same rights independently of §3 and not as a fallback for it (§4.4), so a recipient does not depend on the surrender working (2026-11-30: this row said "§3 falls back rather than failing") |
 | Anyone shipping assets with embedded metadata (images, audio, models) | The status of embedded metadata is usually left unstated. ACD-1.4 §1.3 (§1.2 in 1.0) includes data, metadata and audiovisual material in the defined Work |
 
 None of these depend on anything about my project. Each is a gap that exists for the adopter
