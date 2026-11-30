@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.1-CHANGELIST.md
 audience: ai, 監査人, OSI license-review / license-discuss participants, 第三者全般
-last-updated: 2026-11-23
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.errata.md (欠陥の一次記録) / LICENSES/REVISION-PROTOCOL.md (§1 ラウンドの流れ・§2 版管理) / LICENSES/FROZEN.md (1.0 が動かないことの機械強制)
 ---
 
@@ -490,7 +490,7 @@ open だった理由が 4 件とも違った。** 宣言ではなく errata の�
 
 ## 2.5 縮小候補（B3・gap を 1 語も削らずに ≈529 語）
 
-**`ACD-OSI-BOTTLENECKS.md` B3 の測定に基づく。** 本体 4,574 語のうち **gap 部は 23%
+**`ACD-OSI-BOTTLENECKS.md` B3 の測定に基づく。**（測定の節は 2026-11-30 から `ACD-OSI-BOTTLENECKS-B3.md` に在る —— byte の予算で分けた・本文は無改変） 本体 4,574 語のうち **gap 部は 23%
 （§6 / §8.4 / §9）**、**machinery 部が 44%**。**削減はすべて machinery 側で行う。**
 
 各候補について「**これが無いと何が壊れるか**」を先に答える（§11 の規律）。

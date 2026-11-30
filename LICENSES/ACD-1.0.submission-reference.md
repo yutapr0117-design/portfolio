@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-11-28
+last-updated: 2026-11-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -114,21 +114,25 @@ scope.
 **They answer a different question, and for their question they are better.** Theirs is *how do
 I license a model?* If that is the question, OpenMDW is the better instrument today — it names
 the artefacts a model release consists of, it has an institutional steward, and it has been
-through counsel. ACD-1.0's question is *how do I release any work so that machine processing of
-it is unencumbered?*, and it reaches models only because a model is a work.
+through counsel. ACD's question is *how do I release any work so that machine processing of
+it is unencumbered?*, and it reaches a model either as a Work released under it or, through §6.4 and §8.4,
+as something resulting from Computational Use of a Work (2026-11-30: this sentence said "only because a model is a work",
+which does not hold for ACD-1.4).
 
 **Where their coverage exceeds ours.** OpenMDW licenses **trade secret rights** expressly;
-ACD-1.0's Covered Rights (§1.5) do not reach them. For weights protected by confidentiality
+ACD-1.4's Covered Rights (§1.5) do not name them, and whether "any right of similar effect" reaches them
+is not settled by the text. For weights protected by confidentiality
 rather than copyright, that is a gap on our side. (Whether licensing a trade secret has legal
 effect was itself questioned in OpenMDW's review, so the point is contested, not settled.)
 
-**Where ours differs.** ACD-1.0 imposes no condition at all, where OpenMDW requires the agreement
-and notices to be retained and MG-BY requires attribution and a modification notice. ACD-1.0 has
-no patent retaliation, where OpenMDW and MG-BY terminate on suit — deliberate, since a
-termination trigger is a condition, but many reviewers regard defensive termination as a feature.
+**Where ours differs.** ACD-1.4 imposes no condition upon a recipient in respect of the Work, other than in a recipient's capacity as a Dedicator (§10.1),
+where OpenMDW requires the agreement and notices to be retained and MG-BY requires attribution and
+a modification notice. ACD-1.4 has no patent retaliation (§8.2), where OpenMDW and MG-BY terminate on suit — the absence follows from the structure
+(§8.2: a retaliation provision would be a condition, and §10.1 admits none), but many reviewers regard defensive
+termination as a feature.
 And ModelGo **excludes** models derived by distillation or synthetic data generation from its
-Derivative Materials, where ACD-1.0 §8.4 grants toward "any model, parameter set, weight,
-embedding, or output" of Computational Use. That last axis is where the three are genuinely in
+Derivative Materials, where ACD-1.4 §8.4 grants toward "any model, parameter set, weight,
+embedding, output, or other data" resulting from Computational Use of the Work. That last axis is where the three are genuinely in
 tension rather than merely adjacent.
 
 **The proliferation question this raises.** Not "is ACD-1.0 different from OpenMDW and ModelGo"
@@ -614,12 +618,12 @@ else would plausibly reach for it.
 
 | Property | How to check | Result |
 |---|---|---|
-| No project, author, domain or URL appears in the licence body | `grep -icE "yokoi\|portfolio\|github\|https?://" LICENSES/ACD-1.0.txt` | **0** |
-| No placeholder or replaceable text in the operative clauses (`<year>`, `[name]`, templates) | `grep -cE "<[^>]+>\|\[year\]\|\[name\]\|YYYY" LICENSES/ACD-1.0.txt` | **1** — the only hit is §16.1's recommended-notice template *"Full text: &lt;location of this file&gt;"*, a blank the adopter fills in **their own notice**, not in the licence; the licence text itself is never edited. *(Corrected 2026-09-24: this row used `<[a-z]+>`, which cannot match a multi-word placeholder, and reported **0**. Our own `spdx.xml` marks that blank as an `<alt>` variable.)* |
-| Defined terms are generic role names, not identities | `"Work"`, `"You"`, `"Your"`, `"Dedicator"`, `"Contribution"`, `"Dedication"`, `"Reservation"` | 7 terms, none naming a person or project |
-| The application declaration is a separate file | `LICENSE` carries `SPDX-License-Identifier` and a path; `LICENSES/ACD-1.0.txt` is the generic instrument | Applied **by reference**, never by editing |
+| No project, author, domain or URL appears in the licence body | `grep -icE "yokoi\|portfolio\|github\|https?://" LICENSES/ACD-1.4.txt` | **0** (the same in ACD-1.0, measured 2026-11-30) |
+| No placeholder or replaceable text in the operative clauses (`<year>`, `[name]`, templates) | `grep -cE "<[^>]+>\|\[year\]\|\[name\]\|YYYY" LICENSES/ACD-1.4.txt` | **1** (the same in ACD-1.0, measured 2026-11-30) — the only hit is §16.1's recommended-notice template *"Full text: &lt;location of this file&gt;"*, a blank the adopter fills in **their own notice**, not in the licence; the licence text itself is never edited. *(Corrected 2026-09-24: this row used `<[a-z]+>`, which cannot match a multi-word placeholder, and reported **0**. Our own `spdx.xml` marks that blank as an `<alt>` variable.)* |
+| Defined terms are generic role names, not identities | every term defined in the form `"…" means`, including a lower-case *the* (`grep -oE '"[A-Za-z][A-Za-z -]*" means' LICENSES/ACD-1.4.txt \| sort -u`) | **11** in ACD-1.4 — Computational Use, Contribution, Covered Rights, Dedication, Dedicator, Machine-Generated Material, Moral Rights, Reservation, Work, You, and *the Steward* (§16.5, a role defined for §16.4); 10 in ACD-1.0, which has no Steward. None names a person or project. *(Corrected 2026-11-30: this row listed 7, counting "Your" — which is construed, not defined — and leaving out Covered Rights, Moral Rights, Computational Use and Machine-Generated Material.)* |
+| The application declaration is a separate file | `LICENSE` carries `SPDX-License-Identifier: ACD-1.4` and the path `LICENSES/ACD-1.4.txt`, the generic instrument | Applied **by reference**, never by editing |
 
-The practical consequence: adopting ACD-1.0 requires **no edit to the licence text at all**. That
+The practical consequence: adopting ACD-1.4 requires **no edit to the licence text at all**. That
 is a stronger form of reusability than licences that must be filled in with a name and a year,
 and it is why the text is byte-identical for every adopter.
 
@@ -627,10 +631,10 @@ and it is why the text is byte-identical for every adopter.
 
 | Adopter | Why not the nearest OSI-approved option |
 |---|---|
-| A research group publishing a corpus intended to be trained on | MIT-0 / 0BSD / Unlicense are silent on text-and-data-mining and on the EU sui generis database right. Silence is not permission where an opt-out regime exists; ACD-1.0 §6 affirmatively permits and makes no reservation |
-| A standards body publishing a reference implementation | The public-domain-like effect is wanted **together with** a patent grant. CC0's exclusion of patents is precisely what stopped it at OSI; ACD-1.0 §8 grants, and §8.4 reaches the trained model and its outputs |
-| A publisher of machine-generated artefacts | MIT/BSD assume a copyright exists to license. Where authorship may not subsist at all, that assumption is the problem; ACD-1.0 §9 makes the permissions independent of whether any right subsists |
-| A public-sector or civic-data publisher in a jurisdiction where waiver is ineffective | A bare dedication can fail outright in such jurisdictions. ACD-1.0 §3 falls back rather than failing |
+| A research group publishing a corpus intended to be trained on | MIT-0 / 0BSD / Unlicense are silent on text-and-data-mining and on the EU sui generis database right. Silence is not permission where an opt-out regime exists; ACD-1.4 §6 affirmatively permits and makes no reservation, so far as the Dedicator's own rights are concerned (§2.7; a reservation by another rightsholder is not defeated, §6.2) |
+| A standards body publishing a reference implementation | The public-domain-like effect is wanted **together with** a patent grant. CC0's exclusion of patents is precisely what stopped it at OSI; ACD-1.4 §8 grants, and §8.4 reaches models and outputs resulting from Computational Use of the Work |
+| A publisher of machine-generated artefacts | MIT/BSD assume a copyright exists to license. Where authorship may not subsist at all, that assumption is the problem; ACD-1.4 §9 applies the Dedication to any right that subsists or is later held to subsist, adds nothing and takes nothing where none does (§9.2), and makes no permission depend on which parts are machine-generated (§9.3) |
+| A public-sector or civic-data publisher in a jurisdiction where waiver is ineffective | A bare dedication can fail outright in such jurisdictions. Under ACD-1.4, §3.3 waives where the law does not permit surrender but permits waiver, and §4 grants the same rights independently of §3 and not as a fallback for it (§4.4), so a recipient does not depend on the surrender working (2026-11-30: this row said "§3 falls back rather than failing") |
 | Anyone shipping assets with embedded metadata (images, audio, models) | The status of embedded metadata is usually left unstated. ACD-1.4 §1.3 (§1.2 in 1.0) includes data, metadata and audiovisual material in the defined Work |
 
 None of these depend on anything about my project. Each is a gap that exists for the adopter

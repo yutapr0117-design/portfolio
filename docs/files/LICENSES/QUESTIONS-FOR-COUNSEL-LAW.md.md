@@ -1,0 +1,32 @@
+---
+file: LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md
+audience: ai, human (新卒), 監査人, 第三者全般
+last-updated: 2026-11-30
+canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
+---
+
+# LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md
+
+## What
+
+法律家への問い（`QUESTIONS-FOR-COUNSEL.md`）から、問いを含まない法の材料の段（ドイツの弁護士の文・日本の判決・EU と米国の「What the law already settles」の 5 段）を 2026-11-30 に 1 字も変えずに移した分冊。
+
+## Why
+
+`QUESTIONS-FOR-COUNSEL.md` が 931 行で行の advisory（900・Check 52）を越えた。問いを含む段はすべて本体に残すので、10 問は本体の 1 冊で読める。予算の表の注が「次に分けるなら、問いごとの What the law already settles の段を別の file へ」と書いていた分け方。
+
+## How (usage)
+
+本体の各問いの、移した段の位置に 1 行の指しが在る。見出しは「Question N: the law side」で、番号の後に点を付けない（`_lib_dossier` が本体の「## N.」を問いの数として数えるため）。引用と判例の照合（470b・470c・506）は `QUESTIONS-FOR-COUNSEL*.md` の家族として読む（d7 の PR 4496）。
+
+## Constraints
+
+段は本体から 1 字も変えずに移した。問いを含む段はここへ移さない（本体だけで 10 問が読めることを保つ）。法令と判例は `rounds/` の写しか URL と読んだ深さを同じ段に書く（議題 39・Check 506）。
+
+## Change impact
+
+本体の指しの 1 行と、ここの見出し「Question N: the law side」が対になる。段を足すときは、本体の問いの番号と見出しの番号を合わせる。引用と判例の Check（470b・470c・506）は家族として読むので、ここへ移しても照合から外れない。mutation の anchor がここの段に在るものは `QUESTIONS-FOR-COUNSEL-LAW.md` を指す。
+
+## Audience-specific notes
+
+法律家は本体から読み、法の材料が要る問いだけこちらを開く。AI の実装者は、本体の「## N.」の数（問いの数）を数える道具がこの file を数えないことを確かめてから見出しを変える。

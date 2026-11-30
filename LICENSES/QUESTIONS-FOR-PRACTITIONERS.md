@@ -29,8 +29,8 @@ The 1.5 draft restates the same clauses under new numbers, and four of the five 
 | Question | ACD-1.4 | 1.5 draft | What changed |
 | :-- | :-- | :-- | :-- |
 | 1 | §1.7, §15.5 | 1.9, 1.12 | Nothing in the list of uses; the example acts are fewer. |
-| 2 | §1.7, §6.4, §8.4 | §1.8 | One definition, *Result*, with *"directly or indirectly"*; a copy of the Work is not a Result. |
-| 3 | §8.4 | §2.3 (b) | The causal test is gone: the licence reaches a feature the Work teaches or embodies, that is extracted from its content, or that is learned from it, alone or together with other material, *"however much or little of the Work was used"*. **Would you find it easier or harder to say whether a feature was learned from a dataset than whether it results from it?** |
+| 2 | §1.7, §6.4, §8.4 | §1.8 | One definition, *Result*, with *"directly or indirectly"*; §1.8 expressly includes compiled object code in the copy exclusion. If a model package contains a copy, identify the copy and the surrounding artefact separately. The embedded copy is excluded as such; its presence alone does not classify the whole package. |
+| 3 | §8.4 | §2.3 (b) | The causal inquiry changes. Suppose the Work only supplied a benchmark that selected an already-trained model. What evidence would connect the particular infringing feature to the benchmark's content, beyond the fact that the benchmark selected the model? Under §2.3(b) the licence reaches a feature the Work teaches or embodies, that is extracted from its content, or that is learned from it, alone or together with other material, *"however much or little of the Work was used"*. **Would you find it easier or harder to say whether a feature was learned from a dataset than whether it results from it?** |
 | 4 | §6.2, §6.3 | §3.1 | The list of signals is shorter: *"notice, metadata, protocol element, header, robots directive, or other signal"*. It no longer names markings. **Would you read those as outside it?** |
 | 5 | §2.6 | §10.4 | The promise is the same and still names no standard. |
 
@@ -46,8 +46,7 @@ including use of the Work *"as input to train, fine-tune, evaluate, align, disti
 develop a machine learning model"*.
 
 **Our reading.** The general words come first and the list only illustrates them, so an act that
-is not named (retrieval at inference time, generating synthetic data from the Work, building a
-vector index, an agent reading the Work as a tool result) is still covered.
+is not named can still be assessed under those words. Retrieval and indexing are expressly listed. For a retrieval-augmented system, distinguish those named operations from the later step of assembling a prompt with retrieved passages. Which step, if any, is hard to recognise as automated processing of the Work?
 
 **Why we doubt it.** A reader looking for their own act in the list and not finding it may take
 the list as the boundary. **The 1.4 draft answers that reading:** §15.5 says that "including" and "in
@@ -92,7 +91,7 @@ content? If not, does the second half (*"teaches or embodies"*) do the work on i
 
 §6.2 says that *"no notice, marking, metadata, protocol element, header, robots directive, or
 other signal associated with the Work is to be read as a Reservation"*, so far as the Dedicator's
-rights are concerned, and §6.3 withdraws one the Dedicator made.
+rights are concerned. Section 6.3 addresses reservations whoever made them, limits withdrawal to the Dedicator’s power and disclaims reliance in every case. For a host-supplied header, record who set the signal and whose rights it represents; the header alone does not answer either question.
 
 **The question:** which signals do your systems actually read (robots.txt and its AI-specific
 user agents, `ai.txt`, TDMRep, licence fields in a model card or dataset card, C2PA assertions,
@@ -105,7 +104,7 @@ permission at all"*).
 
 §2.6 asks a Dedicator who includes excluded material to identify it *"so that a person or an
 automated system reading the Work can determine what this Dedication does not cover"*. It does
-not say how.
+not say how. Consider one JSONL file containing a thousand records, two of which the Dedicator identifies as excluded. Can your loader identify exactly those two records after a shuffle or shard split? Specify which identifier it follows and what it reports if the identifier is missing. This tests whether a proposed format communicates the exclusion at the necessary granularity.
 
 **The question:** what would a dataset or model loader you use actually read — an SPDX
 expression per file, a REUSE `.license` file, a field in a dataset card, a manifest — and should

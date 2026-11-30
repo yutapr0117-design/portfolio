@@ -85,9 +85,9 @@ def run(ctx):
                 ),
             )
         else:
-            warnings.append("Check 59: BUDGET-DATA block not found — §2/§4 set check skipped")
+            check(False, "", "Check 59: BUDGET-DATA block not found — §2/§4 set check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
     else:
-        warnings.append("Check 59: file-size-budget.md not found — §2/§4 set check skipped")
+        check(False, "", "Check 59: file-size-budget.md not found — §2/§4 set check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 60. ESLint warning baseline regression guard (ADVISORY) ───────────────────
     # file-size-budget.md の <!-- ESLINT-BASELINE-DATA --> ブロックに warning 数 baseline が記録

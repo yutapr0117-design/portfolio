@@ -777,12 +777,14 @@ E2E_MUTATIONS_ARCHIVE3 = [
     "test": "全ルートの aria-* id 参照が実在要素へ解決する",
 },
     {
-    "name": "data-ai-state を JSON.stringify でなく文字列連結で組む —— filter は URL の query をそのまま echo するので、引用符を含む query 1 つで属性全体が壊れた JSON になり agent は route も loading も読めなくなる。視覚に一切出ない機械可読面の silent failure",
+    "name": "data-ai-state を JSON.stringify でなく文字列連結で組む —— filter は URL の query をそのまま echo するので、生のバックスラッシュを含む query 1 つで属性全体が壊れた JSON になり agent は route も loading も読めなくなる (引用符は Chromium が fragment で %22 にするので届かない)。視覚に一切出ない機械可読面の silent failure。"
+            "[FIX 2026-11-30・d7] 旧 replace は元の式を `void JSON.stringify({` として残したが、元の閉じの `}));` の括弧が 1 つ余り、mutation の後の main.js が構文で落ちて page が読めないことで caught だった (壊れ方を捕まえていなかった)。"
+            "setAttribute の 3 つ目の引数へ元の式を退かせて構文を保つ。直した形では test が 2 つの書き手のどちらでも SURVIVED で、test 側も直した",
     "file": ROOT / "main.js",
     "find": """                document.body.setAttribute('data-ai-state', JSON.stringify({
                     route: route.name || 'home',
                     // [FIX] 従来は `''` 決め打ちで絞り込みを宣言できなかった (router の単一ソースへ)。""",
-    "replace": """                document.body.setAttribute('data-ai-state', '{"route":"' + (route.name || 'home') + '","filter":"' + Router.getFilterString() + '","loading":false}'); void JSON.stringify({
+    "replace": """                document.body.setAttribute('data-ai-state', '{"route":"' + (route.name || 'home') + '","filter":"' + Router.getFilterString() + '","loading":true}', JSON.stringify({
                     route: route.name || 'home',
                     // [FIX] 従来は `''` 決め打ちで絞り込みを宣言できなかった (router の単一ソースへ)。""",
     "test": "data-ai-state は敵対的な query でも valid JSON であり続ける",

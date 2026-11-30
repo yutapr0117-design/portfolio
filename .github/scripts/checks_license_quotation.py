@@ -47,6 +47,14 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        (cd が #3899 で submission-reference §4.4 と逐条 §12.5 の 2 件を手で見つけた)。T 番号を添えた引用は試作の歴史として
        外す (逐条は「T115 の前は *"…"*」の形で途中の草案を引く)。errata・against・試作の冊は途中の草案を歴史として引くので
        対象外。導入時の実測: 1,829 片のうち 1 件 (逐条 §8.4 の行・T99 より前の §8.3 第 2 文) で、同じ commit で直した。
+       **「N.M draft as adopted on <日付>」の印 (議題 43 の例外 (1)・2026-11-30・(A))**: T 番号の印と同じく、前後 40 字にこの印が在る引用は
+       途中の草案の歴史として外す。**CI はこの印の逐語を照らさない** (浅い clone で履歴を読めない) —— 照らすのは
+       `verify_dossier_quotations.py --drafts` (履歴のある clone で、その日の JST の始まりから UTC の終わりまでの草案の全部の版に当てる) と、
+       確定の予行 `prepare_version_freeze.py --report`。導入の日に印つきの引用 23 件が、すべてその日の草案に逐語で在った。
+       **草案の file を commit で名指す印** (「`LICENSES/ACD-1.2-DRAFT.txt@e669d468`」・2026-11-30): 同じ扱い。against #207 が 1.2 草案の冒頭の
+       状態の欄の文を引き、確定の予行 (週次の probe) で、次の草案の雛形の「It is at present identical to ACD-<版> …」にほぼ一致して 470b が
+       一覧の外の RED になった (main では雛形の草案が無いので鳴らない —— mutation を置けず、効きは週次の確定の予行が見る)。逐語は
+       --drafts がその commit の file の全文 (冒頭を含む) に当てる (導入の日に 1 件・在る)。
        2026-11-27 (72 の報告・d7): 1 行ずつ探していたので、行をまたぐ *"…"* を 1 片も見ていなかった。段落の中 (空行をまたがない)
        で拾う形にし、見える片は 794 → 934。増えた片で REVIEWERS の "ACD-1.4 §1.7" (確定前の草案の語・#4273 で直した) と
        QUESTIONS-FOR-COUNSEL §12.3 (1.3 の文に 1.4 草案の複数形の動詞を継いだ・72 が #4277 で直した) の 2 件が出た。**作らなかったもの**: 「ACD-1.N と
@@ -68,10 +76,26 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        2026-11-27 (d7・470b と同じ穴): 1 行ずつ探していたので行をまたぐ *"…"* を見ていなかった。段落の中で拾い (219 → 250 件)、
        片の先頭 1 字の大小を区別しない (文頭の "So far as" を文の途中で小文字で引く慣行で偽の 1 件が出た)。印を探す窓は同じ段落の
        中の前 250 字・後 150 字 (旧版の「同じ行」は折り返しの偶然に依る)。増えた 31 件に前の版を名乗らない引用は無かった。
+       **errata の表の行の例外 (議題 43 の例外 (2)・2026-11-30)**: errata の家族の表の行 (`| E<n> |`) は前の版の欠陥を述べるのが本旨で、
+       版の名は行の 2 列目 (「§5.2 (1.0 to 1.3)」) や見出しに在って引用のすぐ近くに無い。**行が名乗る版のどれかの本文に逐語で在る引用**は
+       名乗りとして数える (名乗る版に無ければ RED のまま)。errata を面に入れる議題 43 の残りの段の前提で、模擬では errata の 470c が 9 → 0 件。
+       行の版の語は「1.0 to 1.3」「1.2 草案で閉じた」「all versions」の形で読み、**条の番号 (「§1.6」「Section 1.3」「1.3(a)」) は版と読まない**
+       (2026-11-30: 初版は §1.6・§1.7 を版と数えていた)。**限り**: § を付けない番号 (E93 の「(1.6, 1.7)」は 1.5 草案の条) は版と区別できない ——
+       在る版 (1.0〜1.4) と同じ番号のときだけ誤って名乗りに数えうる。mutation 2 件 (E23 の版の名を外す・E67 の日付を外す) が、2 つの例外が
+       名乗らない版や日付の無い「1.4 draft」まで通すほど広くないことを見る。
        **地の文は拾わない** (d7 の問い): 見るのは斜体の *"…"* だけで、引用符の無い地の文の古い語 (#4007 や想定問答の
        "Section 8.4 deliberately reaches only claims …" の形) は母数の外。地の文は確定の日に `prepare_version_freeze.py --report`
        の「同じ番号で書き直した条」の節で人が読む、という分担である。
        導入時の実測: 12 冊の引用 201 件のうち 0 件 (cd が against #110 を直した後・SUBMISSION-MATERIALS の経緯の文 1 件は印の語「外し」で外れる)。
+       **470d (2026-11-30・d7・BLOCKING)**: 冒頭の front matter で `clause-numbers:` を宣言する LICENSES/*.md は、すべて _OUTWARD470B の面に
+       在ること。QUESTION-INDEX.md は冒頭で audience を審査者、clause-numbers を ACD-1.4 と宣言し § の参照が 90 あるのに、470b・470c・506・
+       472n と paraphrase_sheet のどの面にも入っておらず、別の AI の PR が 27 本続けて言い換えのずれを直しに来て初めて見えた (PR 4575 で足した)。
+       audience の欄はドシエのほぼ全冊が審査者を挙げるので区別にならない (53 冊) —— clause-numbers の宣言は「審査者に条の番号で読ませる」
+       という強い印で、導入の日に宣言する 8 冊はすべて面に在った。宣言する文書が 0 冊なら RED (front matter の形が変わったまま黙らせない)。
+       **逆側 (議題 42)**: 470d は「宣言したのに面に無い」だけを止め、**審査者向けなのに宣言しない文書は見えない**。その形を **470d の逆側 (ADVISORY・
+       72 の条件)** が数える: §N.M を 10 以上引き、宣言も面への載りも無い冊。導入の日に 66 冊が当たり、59 冊は作業記録の名の型 (_RECORD470D)、
+       3 冊は理由つきの表 (_NOT_OUTWARD470D) で外し、外向きの 2 冊 (QUESTIONS-FOR-PRACTITIONERS・ADOPTING) は面へ足した (470b 22 冊 1080 片・
+       470c 323 件・506 30 件で緑)。残る 2 冊 (jurisdictions・comparison) は 1.0 と 1.4 の番号が混ざり、面に入れるかは議題 43 で決める。
 
   505. **委員長でなかった時期の発言者を「委員長」「chair」と書かないこと** (BLOCKING・2026-11-25・議題 33):
        決める側の誰が、どの資格で言ったかは重みを変える (against #186)。2026-10 に約 115 か所を直した型が、提出の材料 2 か所で再発した
@@ -261,6 +285,8 @@ def run(ctx):
         )
         _selfquote_470b(ROOT, check)
         _target_version_470c(ROOT, check)
+        from _lib_quotation_faces import declared_faces_470d  # 本体は _lib_quotation_faces (2026-11-30 に移した)
+        declared_faces_470d(ROOT, check, _OUTWARD470B)
     else:
         # 対象が無いのに黙って skip しない (2026-11-02): 改名・移動を正しく済ませると他の Check は全部緑のまま、
         # ここだけが OK も ERROR も出さずに消える (460 / 469 で踏んだ形)。
@@ -268,9 +294,24 @@ def run(ctx):
               f"Check 470: 検査対象 {_lic470.relative_to(ROOT).as_posix()} が無い —— 改名・移動したならこの Check の参照先を直す (黙って skip しない)")
 
 
+def _row_versions_470c(row: str, bodies: dict) -> set:
+    """errata の表の行が名乗る版の集合 (「1.0 to 1.3」は間を埋め、「all versions」は全部)。"""
+    out = set()
+    if re.search(r"all versions|every version|どの版も|全版", row):
+        out |= set(bodies)
+    # 条の番号 (「§1.6」「Section 1.3」「1.3(a)」) を版と読まない (2026-11-30・d7: 初版は §1.6・§1.7 を版 1.6・1.7 と数え、行に
+    #   「§1.3」が在るだけで 1.3 を名乗ったことにしていた —— 例外が広すぎる形)
+    for a, b in re.findall(r"(?<![\d.§])(?<!Section )(?<!Sections )(?<!§ )1\.(\d)(?:\s*(?:to|–|-|〜|から)\s*1\.(\d))?(?![\d(])", row):
+        out |= {f"1.{k}" for k in range(int(a), int(b or a) + 1)}
+    if re.search(r"from 1\.(\d) on", row):
+        k0 = int(re.search(r"from 1\.(\d) on", row).group(1))
+        out |= {v for v in bodies if int(v.split(".")[1]) >= k0}
+    return out
+
+
 def _target_version_470c(ROOT, check):
     """470c の本体 (docstring の 470c)。返り値なし。"""
-    from _lib_dossier import submission_target_version
+    from _lib_dossier import is_errata, submission_target_version
     L = ROOT / "LICENSES"
     tv = submission_target_version(L)
     norm = lambda s: " ".join(s.replace("\u2019", "'").split())
@@ -309,6 +350,12 @@ def _target_version_470c(ROOT, check):
             pa = max(win.rfind("\n\n", 0, a0), -1) + 1
             pb = win.find("\n\n", a0 + len(m.group(0)))
             if older and not mark.search(win[pa:pb if pb >= 0 else len(win)]):
+                # errata の表の行 (議題 43 の例外 (2)・2026-11-30): 行は前の版の欠陥を述べるのが本旨で、版の名は行の 2 列目
+                #   (「§5.2 (1.0 to 1.3)」) や見出し (frozen 1.1 / 1.2 / 1.3) に在り、引用のすぐ近くに無い。行が名乗る版のどれかの本文に
+                #   逐語で在れば名乗りとして数える (名乗る版に無ければ RED のまま —— 印を広げすぎない)
+                row = text[text.rfind("\n", 0, m.start()) + 1:text.find("\n", m.end())]
+                if is_errata(f.name) and re.match(r"\|\s*\*{0,2}E\d+", row) and set(older) & _row_versions_470c(row, bodies):
+                    continue
                 bad.append(f"{f.name}:{ln_no} ({'/'.join(older)}) *\"{q[:70]}\"*")
     check(bool(faces) and bool(bodies.get(tv)) and not bad,
           f"Check 470c: 外向きの文書の ACD の引用 {n} 件が、提出対象 ACD-{tv} の本文に在るか、前の版を名乗るか経緯の印を持つ",
@@ -319,9 +366,24 @@ def _target_version_470c(ROOT, check):
           blocking=True)
 
 
+# 途中の草案をその日付で名乗る印 (議題 43 の例外 (1)・2026-11-30・(A)): CI は浅い clone で履歴を読めないので、印の形を版の名乗りとして数えるだけで、
+#   その日付の草案に逐語で在るかは照らさない。照らすのは verify_dossier_quotations.py --drafts (履歴のある clone) と確定の予行 (prepare_version_freeze --report)
+_ADOPTED470B = re.compile(r"\b1\.\d draft as adopted on \d{4}-\d{2}-\d{2}|\bas adopted on \d{4}-\d{2}-\d{2}"
+                          # 草案の file を commit で名指す印 (「`LICENSES/ACD-1.2-DRAFT.txt@e669d468`」・2026-11-30): その commit の草案の文の引用。
+                          #   確定の予行で、次の草案の雛形の「It is at present identical to ACD-<版> …」に against #207 の引用 (1.2 草案の冒頭の文) が
+                          #   ほぼ一致して 470b が RED になった。逐語は --drafts がその commit の file に当てる
+                          r"|ACD-1\.\d-DRAFT\.txt@[0-9a-f]{7,40}")
 # 470b の対象: 審査者・法律家に出す、本文を「いまの文」として引く文書 (errata・against・試作の冊は途中の草案を歴史として引くので外す)
 _OUTWARD470B = ("ACD-1.0.submission*.md", "REVIEWERS*.md", "ACD-1.*-CLAUSE-REFERENCE-DRAFT.md", "ACD-1.*.clause-reference.md", "FAQ*.md",
-                "ACD-1.0.review-responses*.md", "ACD-1.0.objection-map.md", "SUBMISSION-MATERIALS*.md", "READY-TO-SUBMIT.md",
+                "ACD-1.0.review-responses*.md", "ACD-1.0.objection-map.md", "SUBMISSION-MATERIALS*.md", "READY-TO-SUBMIT.md", "QUESTION-INDEX.md",
+                "QUESTIONS-FOR-PRACTITIONERS.md", "ADOPTING.md",  # 議題 42 の 72 の条件の数えで出た外向きの 2 冊 (2026-11-30)
+                # 議題 43 の最初の段 (5/0/0・2026-11-30): 面に入れても 470b・470c・506 が 0 件の 6 冊。against・errata の家族と jurisdictions は
+                #   470b の 9 件の直しと errata の 470c の例外の後に入れる (残りの段)
+                "ACD-1.0.comparison.md", "ACD-OSI-BOTTLENECKS.md", "ACD-OSI-BOTTLENECKS-B3.md", "ACD-OSI-BOTTLENECKS-B8.md",
+                "ACD-OSI-BOTTLENECKS-B10.md", "ACD-OSI-BOTTLENECKS-POSTING.md",
+                # 議題 43 の残りの段 (2026-11-30): errata・against の家族・jurisdictions・BOTTLENECKS-EXTERNAL。前提の直し (470b の 9 件・
+                #   against の 470c 5 件・errata:65 の案の語を backtick へ) と照合の側の 2 つの例外 (#4618) の後に入れた
+                "ACD-1.0.errata*.md", "ACD-1.0.against*.md", "ACD-1.0.jurisdictions.md", "ACD-OSI-BOTTLENECKS-EXTERNAL.md",
                 "QUESTIONS-FOR-COUNSEL*.md")  # 分冊 (法の側の段・72 の案・2026-11-30) も同じ面
 
 
@@ -347,8 +409,8 @@ def _selfquote_470b(ROOT, check):
         for m in re.finditer(r'\*"((?:(?!\n[ \t]*\n)[^"*]){12,600})"\*', text):
             line = text[max(0, m.start() - 40):m.end() + 40]
             ln_no = text.count("\n", 0, m.start()) + 1
-            if re.search(r"\bT\d+\b", line):
-                continue  # 試作の番号を添えた引用は途中の草案の歴史
+            if re.search(r"\bT\d+\b", line) or _ADOPTED470B.search(line):
+                continue  # 試作の番号か「N.M draft as adopted on <日付>」を添えた引用は途中の草案の歴史 (後者の逐語は --drafts が照らす)
             for part in (x.strip(" ,;") for x in re.split(r"\s*(?:…|\.\.\.)\s*", norm(m.group(1)).rstrip(".,;:"))):
                 w = re.findall(r"[a-z0-9']+", part.lower())
                 if len(w) < 4:
@@ -380,77 +442,10 @@ def _selfquote_470b(ROOT, check):
     )
 
     # ── 506. 判例を引く段落は、根拠の在りかを持つこと (BLOCKING) ─────────────────────────
-    _case_sources_506(ROOT, check)
+    from _lib_quotation_faces import case_sources_506  # 本体は _lib_quotation_faces (2026-11-30 に移した)
+    for _ok506, _okm506, _errm506, _blk506 in case_sources_506(ROOT, _FACES506):
+        check(_ok506, "Check 506" + _okm506, ("Check 506" + _errm506) if _errm506 else "", blocking=_blk506)
 
 
 # 506 の対象: 審査者・採用者・法律家が読む面と、法域の分析 (除外は _SKIP_468A を流用せずここで名指す・7e の条件 (2))
 _FACES506 = (*_OUTWARD470B, "ADOPTING.md", "ACD-OSI-BOTTLENECKS*.md", "ACD-1.0.jurisdictions*.md", "*UNIQUE-READING.md")
-_NAME506 = r"[A-Z][A-Za-z'&.-]+(?: (?:[A-Z][A-Za-z'&.-]+|of|de|Pty|Ltd|Inc\.?|LLC|plc|AG|GmbH)){0,4}"
-_CASE506 = re.compile(
-    # 語の頭から拾い、除くのは引用符の中のスレッド名 ("Static v. Dynamic Linking -- redux") だけ。初版は `*` の後ろも除いたので、
-    #   斜体の判例名 (*McCallum v Projector Films*) を語の途中 ("Callum v …") から拾っていた (2026-11-29・d7)
-    rf"(?<![\"\u201c])\b{_NAME506} v\.? {_NAME506}(?=[^。\n|]{{0,40}}?(?:\b(?:19|20)\d\d\b|Cir\.|FCA|EWHC|EWCA|UKSC|UKHL|BGH|"
-    r"F\.\s?(?:2d|3d|4th|Supp)|U\.S\.|S\.\s?Ct\.|判決|裁判所|Court))"
-    r"|\[(?:19|20)\d\d\]\s+(?:FCA|FCAFC|HCA|EWHC|EWCA|UKSC|UKHL|NSWSC|SCC|ONCA|FC)\s+\d+"
-    r"|\bBGH\b[^。|\n]{0,30}?\b[IVX]+\s?ZR\s?\d+/\d+|\b\d+\s+U\.S\.\s+\d+|\b\d+\s+F\.\s?(?:2d|3d|4th)\s+\d+"
-    r"|(?:最高裁|最判|最決|知財高裁|知財高判|高裁|高判|地裁|地判|大審院)[^。\n|]{0,24}?(?:令和|平成|昭和|大正)\s?(?:元|\d+)\s?年"
-    r"|[（(](?:ネ|ワ|受|オ|行コ|行ウ|行ケ|ラ|許)[)）]\s?第\s?\d+\s?号"
-    # 仏・EU・独の番号の形 (2026-11-29・72 の依頼): 閉じた PR 4433 が「破毀院 2006 年 11 月 21 日（n° 05-19.294）」を在りかも未読の印も
-    #   無く引いていて、506 は拾えなかった。main では Ryanair v PR Aviation（C-30/14）と「I ZR 69/08」(BGH の前置き無し) も漏れていた
-    r"|破毀院[^。\n|]{0,30}?(?:19|20)\d\d\s?年|\bCour de cassation\b|\bCass\.\s?(?:civ|com|soc|crim|ass|ch)\w*"
-    r"|\bn°\s?\d{2}-\d{2}\.\d{3}\b|\bC-\d{1,3}/\d{2}\b|\b[IVX]+\s?ZR\s?\d+/\d{2}\b")
-# CELEX は EUR-Lex の文書を一意に名指す番号で、URL と同じく辿れる (2026-11-29: Ryanair の主文の段は CELEX で在りかを名指す)
-_SRC506 = re.compile(r"rounds/[\w./-]+|https?://\S+|\bCELEX:\s?\d{5}[A-Z]{1,2}\d{4}")
-_DEPTH506 = re.compile(r"全文|full text|judgment text|解説|commentary|要旨|secondary|headnote|catchwords")
-_UNREAD506 = re.compile(r"当たっていない|未読|読めていない|not read|not checked|not consulted")
-_STATUTE506 = re.compile(r"(?:Civil Code|Civ\. Code|Copyright Act(?: \d{4})?|Copyright, Designs and Patents Act|UrhG|BGB|CPI|著作権法|民法)"
-                         r"\s*(?:§|s\.|ss\.|section|第|art\.|Art\.)?\s*\d+")
-
-
-def _case_sources_506(ROOT, check):
-    """506 の本体 (docstring の 506)。返り値なし。"""
-    L = ROOT / "LICENSES"
-    files = sorted({p for g in _FACES506 for p in L.glob(g)})
-    empty = [g for g in _FACES506 if not any(L.glob(g))]
-    n = unread = statute_nosrc = shallow = 0
-    bad = []
-    for f in files:
-        text = f.read_text(encoding="utf-8")
-        # 段落 (空行で区切る) の (位置, 本文)。見出しの行だけの段落は、次の段落と合わせて 1 つに数える (2026-11-29・7e の報告・d7):
-        #   「#### (8) UrhG 44b 条 / UrhG 60d 条 —— 条文は逐語、判決は未取得」の見出しが空行で本文から切れ、写しを持つ次の段落と別に数えられて
-        #   ADVISORY に出ていた。合わせることで、見出しにだけ条文や判例を書き、本文に在りかが無い形も、次の段落の在りかの有無で見える
-        paras, off = [], 0
-        for piece in re.split(r"(\n[ \t]*\n)", text):
-            if piece.strip() and not re.fullmatch(r"\n[ \t]*\n", piece):
-                if paras and all(ln.lstrip().startswith("#") for ln in paras[-1][1].strip().split("\n")):
-                    paras[-1] = (paras[-1][0], paras[-1][1] + "\n\n" + piece)
-                else:
-                    paras.append((off, piece))
-            off += len(piece)
-        for off, para in paras:
-            if para.strip():
-                ms = list(_CASE506.finditer(para))
-                if ms:
-                    n += len(ms)
-                    if not re.search(r"rounds/", para) and re.search(r"https?://", para) and not _DEPTH506.search(para):
-                        shallow += 1
-                    if not _SRC506.search(para):
-                        if _UNREAD506.search(para):
-                            unread += 1
-                        else:
-                            bad.append(f"{f.name}:{text.count(chr(10), 0, off + ms[0].start()) + 1} 「{ms[0].group(0)[:50]}」")
-                elif _STATUTE506.search(para) and not _SRC506.search(para):
-                    statute_nosrc += 1
-    bad += [f"型 {g!r} に当たる文書が無い (改名・移動したなら _FACES506 を直す)" for g in empty]
-    check(bool(files) and n >= 8 and not bad,
-          f"Check 506: 審査者が読む面 {len(files)} 冊の判例の引用 {n} 件の段落が、rounds/ の写しか URL か「未読」の明示を持つ",
-          (f"Check 506: 判例を引く段落に根拠の在りか (rounds/ の path・URL・「当たっていない / 未読 / not read」) が無い {len(bad)} 件: "
-           f"{bad[:6]}。記憶で書いた判例は捏造と区別がつかない —— 写しを rounds/ に置くか (add_law_snapshot.py)、一次資料の URL と取得日を"
-           "同じ段落に書く。確かめていないなら、そう書く" if files and n >= 8 else
-           f"Check 506: 判例の引用が {n} 件しか拾えない (8 件以上のはず。形か対象の glob が外れた)"),
-          blocking=True)
-    check(True,
-          f"Check 506 (ADVISORY): 根拠の在りかの代わりに「未読」の明示で通った判例の段落 {unread} 件・URL だけで読んだ深さ (全文 / 解説 等) の語が無い"
-          f"判例の段落 {shallow} 件・条文を引くのに写しも URL も無い段落 {statute_nosrc} 件"
-          "（増えたら、逃げ道として使われていないか・条文の写しを置くべきかを読む）",
-          "", blocking=False)

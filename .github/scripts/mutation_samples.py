@@ -220,7 +220,9 @@ _MUTATIONS_TAIL.append({
     "name": "Check 468y: 1.5 の試作の T135 の見出しを「§11.4 は変えない」にする —— 逐条の §11.4 の行は T135 に触れていないので RED に"
             "なるはず。1.4 の確定の後、468y は名で決め打ちした SECOND / THIRD しか読まず、1.5 の試作を 1 つも読まなかった (2026-11-23)",
     # 作業中の版から導く (2026-11-24・479e): 1.5 を確定した日に anchor が消え、362 と確定の道具の退役の一覧に出る
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-CLARITY-TRIAL.md",
+    # 2026-11-30 (d7): §1〜§12 (T135〜T146) は 72 が EARLY の冊へ 1 字も変えずに移した。468y は `ACD-{版}-*CLARITY-TRIAL.md` の
+    #   glob で両方の冊を読むので、mutation はいまの在りかの EARLY を打つ (親の指しは § 前置で 468y に節として読まれない)
+    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-EARLY-CLARITY-TRIAL.md",
     "find": "## 1. T135 —— §11.4 第 2 文の",
     "replace": "## 1. T135 —— §11.4 は変えない。第 2 文の",
 })
@@ -400,7 +402,7 @@ _MUTATIONS_TAIL.append({
 })
 _MUTATIONS_TAIL.append({
     "name": "Check 506: 法律家への問いの判例 (Mission Product Holdings v. Tempnology) の段落から、rounds/ の写しの path を消す —— 記憶で書いた判例と区別がつかなくなる (2026-11-29・議題 39)",
-    "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL.md",
+    "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL-LAW.md",  # 問い 8 の米国の段は 2026-11-30 に法の側の分冊へ移った (72・PR 72/qfc-law-split)
     "find": "rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt",
     "replace": "the bankruptcy snapshot",
     "check": CHECK,
@@ -442,6 +444,96 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS-OBJECTIONS.md",
     "find": "## 2. 先に自分から名指すと良い反論（審査者が見つける前に）",
     "replace": "## 2. 先に名指すと良い反論（審査者が見つける前に）",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 470d: 外向きの面の一覧 _OUTWARD470B から QUESTION-INDEX.md を外す —— 冒頭で clause-numbers を宣言する文書が引用の照合の外に"
+            "出るので RED になるはず (2026-11-30・PR 4575 の前は実際にこの形で、別の AI の PR 27 本が直しに来るまで見えなかった)",
+    "file": ROOT / ".github" / "scripts" / "checks_license_quotation.py",
+    "find": '"READY-TO-SUBMIT.md", "QUESTION-INDEX.md",',
+    "replace": '"READY-TO-SUBMIT.md",',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 470b: errata の E67 の引用の前の「1.4 draft as adopted on 2026-11-08」の日付を外す —— 引用はその日の 1.4 草案にだけ在り、"
+            "どの凍結した版にも逐語で無いので RED になるはず。日付つきの草案の名乗りの例外 (議題 43・#4618) が、日付の無い「1.4 draft」まで通すほど"
+            "広くないことを見る (2026-11-30)",
+    "file": ROOT / "LICENSES" / "ACD-1.0.errata-2.md",
+    "find": '**1.4 draft as adopted on 2026-11-08: *"Section 5 does not reach',
+    "replace": '**1.4 draft: *"Section 5 does not reach',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 470c: errata の E23 の行から「1.2 草案で閉じた」の版の名を外す —— 引用 *\"A transferee takes subject to them, Section 6 included.\"* は"
+            " 1.2・1.3 にだけ在り、行が名乗る版は 1.0 / 1.1 だけになるので RED になるはず。errata の表の行が名乗る版の例外 (議題 43・#4618) が、"
+            "行が名乗らない版まで通すほど広くないことを見る (2026-11-30)",
+    "file": ROOT / "LICENSES" / "ACD-1.0.errata.md",
+    "find": "（移転されるのは既に負担の付いた権利である） **1.2 草案で閉じた",
+    "replace": "（移転されるのは既に負担の付いた権利である） **草案で閉じた",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 64: 対象の map を無い file へ向ける —— 対象が無いときの枝。議題 45 (2026-11-30) まで warning で skip して緑だった"
+            " (§7 の安全網の規律 (3))。fail-soft の RED (以降の Check は走る) を名指しで測る —— 型 1「file が無い」の代表",
+    "file": ROOT / ".github" / "scripts" / "checks_aio_config.py",
+    "find": '    _map64 = (check_map_paths(ROOT) or [ROOT / "docs" / "architecture" / "check-repository-consistency-map.md"])[0]',
+    "replace": '    _map64 = ROOT / "docs" / "architecture" / "absent-consistency-map.md"',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 455: 予算の対象の file を読む所で OSError を投げる —— 走査の例外の枝。議題 45 まで warning で skip して緑だった。"
+            "型 2「走査の例外」の代表",
+    "file": ROOT / ".github" / "scripts" / "checks_size_budget.py",
+    "find": "                _n455 = len(_p455.read_text(",
+    "replace": '                raise OSError("mutation"); _n455 = len(_p455.read_text(',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 362: mutation の登録の import を落とす (archive7 の頭で ImportError) —— import の失敗の枝。議題 45 まで 362・379・380・397・409 は"
+            " warning で skip して緑だった (手で測ると 5 本とも名指しの RED・traceback なし・以降の Check は走る)。型 3「import の失敗」の代表",
+    "file": ROOT / ".github" / "scripts" / "mutation_samples_archive7.py",
+    "find": "\nMUTATIONS_ARCHIVE7 = [",
+    "replace": '\nraise ImportError("mutation")\nMUTATIONS_ARCHIVE7 = [',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 477: 2026-08-26 に license-discuss へ送った控えの中の 1.0 の本文の 1 語を変える (ambiguous → unclear) —— 送った本文と凍結した正本が"
+            "食い違う。2026-11-30 に名指す mutation の無い 28 件を当てて回ったとき、477 は試しで caught だった (登録だけが無かった)",
+    "file": ROOT / "LICENSES" / "rounds" / "2026-08-26-license-discuss-sent.txt",
+    "find": "       proved ambiguous in practice, and because a permission that an automated",
+    "replace": "       proved unclear in practice, and because a permission that an automated",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 16: screenshot の test から baseline-skip guard の if を消す —— baseline の無い run で常に落ちる。旧版は関数の定義 "
+            "(function baselineExists) で満たされ SURVIVED だった (2026-11-30・名指す mutation の無い 29 件の 1 つ)",
+    "file": ROOT / "e2e" / "portfolio.spec.js",
+    "find": "  if (!baselineExists('homepage-baseline') && !isSnapshotUpdateMode()) {\n"
+            "    test.skip(true, 'No screenshot baseline found. Run update-playwright-snapshots workflow to generate.');\n  }\n",
+    "replace": "",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 41: aio-monitoring.yml の git add から .well-known/aio-manifest.json を外す —— 監視ログと digest が別の commit になる。"
+            "旧版は注釈の「aio-manifest.json の」で満たされ、この mutation が SURVIVED だった (2026-11-30・名指す mutation の無い 32 件の 1 つ)",
+    "file": ROOT / ".github" / "workflows" / "aio-monitoring.yml",
+    "find": "              .well-known/aio-manifest.json \\\n",
+    "replace": "",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 48: update-playwright-snapshots.yml の pull-requests を read へ —— PR を作る step が権限を欠く (2026-11-30・名指す mutation の無い 32 件の 1 つ)",
+    "file": ROOT / ".github" / "workflows" / "update-playwright-snapshots.yml",
+    "find": "  contents: write\n  pull-requests: write",
+    "replace": "  contents: write\n  pull-requests: read",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 55: architecture-validation.yml の node --check の step を、globstar も npm run lint:js も無い生の LINT_TARGET の展開へ戻す —— js/ の直下の file が"
+            " lint から黙って外れる (Stage 5-j)。旧版は注釈の「`npm run lint:js` as the …」で満たされ SURVIVED だった (2026-11-30)",
+    "file": ROOT / ".github" / "workflows" / "architecture-validation.yml",
+    "find": "          shopt -s globstar\n          npm run lint:js\n          echo \"node --check: PASS (via npm run lint:js — package.json authoritative)\"",
+    "replace": "          LINT_TARGET=\"js/**/*.js main.js\"\n          for f in $LINT_TARGET; do node --check \"$f\"; done\n          echo \"node --check: PASS\"",
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({

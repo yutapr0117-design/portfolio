@@ -112,10 +112,23 @@ def run(ctx):
     spec_path = ROOT / "e2e" / "portfolio.spec.js"
     if spec_path.exists():
         spec = spec_path.read_text(encoding="utf-8")
+        # toHaveScreenshot を呼ぶ test ごとに、その test の中で !baselineExists( と test.skip( を見る (2026-11-30・d7): 旧版は
+        #   file のどこかに "baselineExists" か "test.skip" が在れば緑で、guard の if を消しても関数の定義 (function baselineExists)
+        #   で満たされていた (mutation で実測)。コメントは字句で消して読む (注釈で満たされないように・安全網の規律 (2))
+        from _lib_io import strip_js_comments as _strip16
+        _code16 = _strip16(spec)
+        _shots16 = [m.start() for m in re.finditer(r"toHaveScreenshot\(", _code16)]
+        _bad16 = []
+        for _p16 in _shots16:
+            _t16 = _code16.rfind("test(", 0, _p16)
+            _body16 = _code16[_t16:_p16] if _t16 >= 0 else ""
+            if not (re.search(r"!\s*baselineExists\(", _body16) and "test.skip(" in _body16):
+                _bad16.append(_code16.count("\n", 0, _p16) + 1)
         check(
-            "baselineExists" in spec or "test.skip" in spec,
-            "e2e/portfolio.spec.js: screenshot test has baseline-skip guard",
-            "Check 16: e2e/portfolio.spec.js: toHaveScreenshot() without baseline-skip guard — add test.skip when no baseline exists",
+            not _bad16,
+            f"Check 16: e2e/portfolio.spec.js: toHaveScreenshot() を呼ぶ test {len(_shots16)} 本がすべて baseline-skip guard を持つ",
+            f"Check 16: e2e/portfolio.spec.js: toHaveScreenshot() without baseline-skip guard (行 {_bad16}) — その test の中で "
+            "`if (!baselineExists(...)) test.skip(...)` を toHaveScreenshot より前に置く",
         )
     else:
         # 2026-11-01: 以前は print だけで warnings にも errors にも入らず、file を改名すると
@@ -328,7 +341,7 @@ def run(ctx):
             "crash する (#568/#572/#573 class)。`(Array.isArray(X) ? X : [])` へ書き換えよ",
         )
     else:
-        warnings.append("Check 364: js/store.js not found — ingestion normalizer safety skipped")
+        check(False, "", "Check 364: js/store.js not found — ingestion normalizer safety skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 385. checks_*.py error-path ctx.warnings/ctx.errors unpack (BLOCKING) ─────
     # 分割 check module が bare `warnings.append` / `errors.append` を error/skip パスで使うのに
@@ -492,4 +505,4 @@ def run(ctx):
             blocking=True,
         )
     except (OSError, _sp456.CalledProcessError) as _e456:
-        warnings.append(f"Check 456: 走査に失敗 ({_e456}) — __main__ ガード位置の検査を skip")
+        check(False, "", f"Check 456: 走査に失敗 ({_e456}) — __main__ ガード位置の検査を skip" + " —— 道具が落ちた。例外の元を直す (黙って skip しない・議題 45)", blocking=True)

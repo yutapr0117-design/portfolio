@@ -242,9 +242,26 @@ def _self_audit_items(st: str) -> list[tuple[str, str, str, str]]:
 
 def _trial_items() -> list[tuple[str, str, str, str]]:
     out = []
-    for p in sorted(L.glob("ACD-1.4-*TRIAL.md")):
+    # 全版の試作の冊を読む (2026-11-30・d7): 旧版は `ACD-1.4-*TRIAL.md` の名で決め打ちし、1.4 の確定の後に作った
+    #   ACD-1.5-CLARITY-TRIAL.md を 1 つも読まなかった。1.5 の冊は答えを待つ試作を「**先に登録する反例」の段落でなく
+    #   見出しの「**反例待ち**」で名乗るので、その形も読む (§10 T143 が一覧に出ていなかった)
+    for p in sorted(L.glob("ACD-1.*-*TRIAL.md")):
         lines = p.read_text(encoding="utf-8").splitlines()
         for i, ln in enumerate(lines):
+            if re.match(r"^#{2,3} ", ln) and "**反例待ち**" in ln:
+                # 節の中に反例の段 (「**反例（…）**」) が既に在れば、答えは来ていて見出しの印だけが古い (2026-11-30・7e の照合:
+                #   T143 は 59 の「反例: なし」を持ったまま見出しが「反例待ち」だった)。開いた反例としては数えず、印の直しとして出す
+                body = []
+                for nx in lines[i + 1:]:
+                    if re.match(r"^#{2,3} ", nx):
+                        break
+                    body.append(nx)
+                head = re.sub(r"\*\*", "", ln.lstrip("# "))[:110]
+                if any(b.startswith("**反例（") or b.startswith("**反例の") for b in body):
+                    out.append((f"{p.name}:{i + 1}", "印が古い", "節に反例の段が在るのに見出しが「反例待ち」: " + head, "本文"))
+                else:
+                    out.append((f"{p.name}:{i + 1}", "反例待ち", head, "反例 / 本文"))
+                continue
             if ln.startswith("**先に登録する反例"):
                 rest = []
                 for nx in lines[i + 1:]:

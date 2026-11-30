@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
@@ -23,14 +23,20 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   published text as a writing ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Either
   way it reaches that recipient only, and no lawyer has checked how it applies here.
 - **You give up credit.** Nobody has to keep your name or any notice (§10.2).
+- **You may also give up claims for uses that happened before you applied it.** §3.2 surrenders, for the full term,
+  *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*, and nothing in it
+  limits that to uses after you apply ACD (errata [E96](ACD-1.0.errata-2.md)). Whether a claim that has already arisen
+  can be given up this way is for the law where you would bring it; no lawyer has checked it. If you have a claim
+  against someone who used the work before, take advice before you apply the text.
 - **You give up more patent rights than most licences ask.** The patent licence has no condition
   and you cannot terminate it under the Dedication (§8.2), and it reaches models and outputs that result from Computational Use of the
   work where the infringing feature results, in whole or in part, from the content of the work (§8.4). If you hold a patent on a method your work explains, read
-  [FAQ A32](FAQ.md) before you apply it. For claims you own, the grant does not contain the
-  permission-to-license test that §8.5 applies to claims you control. If you previously granted
+  [FAQ A32](FAQ.md) before you apply it. Under ACD's wording, a claim you own is granted even if you have already
+  licensed it exclusively to someone else: §8.5's permission-to-license test applies only to
+  claims you control. If you previously granted
   exclusivity, check the acts, territory and term it covers and any right you kept to license
   others. ACD's wording alone cannot establish what rights a recipient can enforce against
-  the earlier licensee or whether a further grant breaches your agreement. See [E91](ACD-1.0.errata.md).
+  the earlier licensee or whether a further grant breaches your agreement. See [E91](ACD-1.0.errata-2.md).
 - **You give up some claims that are not about copyright.** In 1.2 to 1.4, §5.1 also promises not to
   assert claims that treat a permitted use as wrongful, with listed exceptions. Read literally that reaches
   a claim against someone who attacks you with a tool you released
@@ -41,7 +47,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 - **If you serve copies from your own server, read §5.2 first.** In 1.0 to 1.3 you covenant not to
   *apply* any technological measure that restricts access to the work. Read on its words, that reaches a
   rate limit, a proof-of-work check or a crawler block on your own download server (errata
-  [E82](ACD-1.0.errata.md)). ACD-1.4, fixed on 2026-11-23, drops *apply*: you may put such measures on
+  [E82](ACD-1.0.errata-2.md)). ACD-1.4, fixed on 2026-11-23, drops *apply*: you may put such measures on
   your server and promise only not to assert rights in them or use anti-circumvention law against
   people who get round them. It also authorises anyone to get round a measure that you apply to a copy
   of the work, in a use the Dedication permits, and waives any power such a law gives you to forbid that
@@ -65,9 +71,18 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   ACD-1.4 a clause such as "do not imply that we endorse you" is within that exception only if it rests on
   your name or marks, and under 1.0 to 1.3 even that would break the promise; a bare "do not
   misrepresent the work" breaks it in every version (errata
-  [E87](ACD-1.0.errata.md)). You do not need such a clause: the law against false statements and false
+  [E87](ACD-1.0.errata-2.md)). You do not need such a clause: the law against false statements and false
   endorsement still applies, and the Dedication leaves it alone (§5.1, §11.3). We decided not to change
   the text, because the line it draws is that the law stays and no new contractual obligation is added.
+  The same reading reaches a gate you switch on at a host. §5.2(b) names *"access condition, click-through,
+  registration requirement"* among the means, so a gated repository or dataset that you set to ask users to log
+  in or to agree to conditions before downloading can be read to break the promise; and because §5.2 authorises
+  the circumvention of a technological measure *"applied at any time by or on behalf of the Dedicator to a copy of
+  the Work"*, a gate you turn on can be read to be one your users may get round — but only to the fullest extent
+  the law permits, only in a use the Dedication permits or purports to permit, and only if a login or a
+  click-through counts as a technological measure where you are, which no lawyer has checked. Whether a host's own terms,
+  which you do not set, count as your imposing them is not settled: the clause says the Dedicator will not
+  impose. Read this as our reading of the words (2026-11-30); no lawyer has checked it.
 
 ## What nobody can tell you yet
 
@@ -131,7 +146,13 @@ writing that identifies the Work can help where the law asks for one signature:
   notice of it. The licence itself need not be recorded, and dating a public notice does not, by
   itself, establish when a particular recipient obtained the licence. A signed application is
   therefore the route by which the §4.1 licence can prevail over a later transferee under that
-  statute. A waiver of the rights in 17 U.S.C. §106A (the Visual Artists Rights Act) must be in a
+  statute. Whether a signed notice that incorporates the Dedication text by reference counts
+  as a 'written instrument' evidencing the licence under §205(e) has not been decided. The
+  nearest authority found is a §204(a) case — so it applies here only by analogy — in which the
+  Ninth Circuit was 'reluctant to somehow deem [other writings] incorporated' where the signed
+  writings made no reference to them (Radio Television Espanola S.A. v. New World Entertainment,
+  Ltd., 183 F.3d 922 (9th Cir. 1999); quoted by Muse, not checked by us). A clear reference to
+  the Dedication text in the signed notice is therefore the safer form. A waiver of the rights in 17 U.S.C. §106A (the Visual Artists Rights Act) must be in a
   signed writing that specifically identifies the work and the uses to which the waiver applies
   (§106A(e)(1)); a general waiver names no uses, so signing cures the form, not the specificity.
   The Copyright Office itself noted that the House Report 'merely echoes the statutory language,
@@ -170,7 +191,16 @@ writing that identifies the Work can help where the law asks for one signature:
 
 What signing does **not** do: it does not defeat the termination right in 17 U.S.C. §203, which
 applies "notwithstanding any agreement to the contrary" (§203(a)(5)); it does not make a general
-waiver specific for §106A(e)(1); and whether a signed git commit counts as a signed writing has
+waiver specific for §106A(e)(1) — the House Report says the bill does not permit blanket
+waivers (H.R. Rep. No. 514, 101st Cong., 2d Sess. 18–19 (1990)), and courts have construed VARA
+waivers strictly as to the uses and the person in whose favour they are made (Martin v. City of
+Indianapolis, 982 F. Supp. 625, 636 (S.D. Ind. 1997), aff'd, 192 F.3d 608 (7th Cir. 1999);
+Fields v. Baseline Props., LLC, No. CIV-19-864-D (W.D. Okla. June 23, 2021); all three cited by
+Muse, not checked by us). The waiver in Section 12.1 covers every use by every person, so if the House Report says what
+Muse quotes it as saying, it is the kind of waiver the Report describes. Section 12.2 is a different form — a covenant not
+to exercise Moral Rights, and a consent — but whether VARA requires the same specificity of a
+covenant and a consent has not been decided, so it may fail for the same reason; and whether a
+signed git commit counts as a signed writing has
 not been checked. A GitHub "Verified" badge shows only that the signature verifies
 cryptographically against a key on the account; it does not show that the signer owns the rights,
 had authority, or intended to sign the licence text, and commits made through the web interface
@@ -193,14 +223,14 @@ ACD to that work; that is our reading, and no lawyer has checked it.
 
 **If you pass on a file that carries someone else's ACD notice, say whose it is.** The text of 1.0 to 1.4
 does not say that keeping or recording another person's notice leaves your own material outside it
-(errata [E90](ACD-1.0.errata.md)); we read it that way ([FAQ A33](FAQ.md)). **If your project is
+(errata [E90](ACD-1.0.errata-2.md)); we read it that way ([FAQ A33](FAQ.md)). **If your project is
 under another licence and includes an ACD file, state your terms for patches.** In 1.4 a patch to that file,
 sent to a repository that offers it with its notice, is read as a contribution under ACD unless its author
 says otherwise (`ACD-1.1-SELF-AUDIT.md` §3zg). **If you accept contributions and count on contributors'
 patent licences, know where they stop.** In 1.0 to 1.4 a contributor is a Dedicator as to the contribution, and
 §8.1 reaches infringement caused by subject matter contained in the Work; a claim that the project infringes only
 once the contribution is merged into it can be read to fall outside the contributor's licence (errata
-[E95](ACD-1.0.errata.md)). Apache-2.0 names that case and ACD-1.4 does not; ACD-1.4's Section 15.1 takes the wider reading, and no
+[E95](ACD-1.0.errata-2.md)). Apache-2.0 names that case and ACD-1.4 does not; ACD-1.4's Section 15.1 takes the wider reading, and no
 lawyer has checked which reading a court would take. These three are repaired in the 1.5 draft, which is not
 fixed and not applied.
 

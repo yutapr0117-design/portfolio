@@ -105,7 +105,11 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
 
 # 確定の予行を重ねて回す PR の file (確定の道具・草案の Check・CHANGELIST の雛形を読む面・mutation の版の組み立て)
 REHEARSE_TRIGGER = re.compile(r"^\.github/scripts/(?:prepare_version_freeze|rehearse_version_freeze|checks_license_draft|_lib_draft_\w+"
-                              r"|checks_license_stated_counts|mutation_samples_common|make_redline)\.py$"
+                              r"|checks_license_stated_counts|mutation_samples_common|make_redline"
+                              # 照合の面と照合の本体も (2026-11-30・d7・議題 44): #4627 は checks_license_quotation.py だけを触って外向きの面を
+                              #   広げ、PR の CI も safe_merge も緑のまま入り、週次の予行で初めて 470b が一覧の外の RED になった (#4649 で直した)。
+                              #   checks_license_* と _lib_* と verify_dossier_* は、確定の後の tree で何を照らすかを変えうる
+                              r"|checks_license_[a-z_]+|_lib_[a-z_]+|verify_dossier_[a-z_]+)\.py$"
                               # ドシエの文も (2026-11-26・df・議題 36): 468a は「N.M の草案」と書いて引いた逐語を、確定の後はその版の本文に当てる。
                               #   #4208 が変更の一覧の句を「1.5 の草案」として引き、PR の CI では緑のまま入って、週次の予行で初めて止まった。
                               #   受領文 (rounds/) は引用の当てに掛からないので外す

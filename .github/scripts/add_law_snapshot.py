@@ -62,7 +62,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--clauses-of", default="draft",
                     help="--clauses の番号の版 (draft = 作業中の草案・既定 / 1.4 などの凍結した版)。凍結した版なら、その本文で条を確かめ、"
                          "CLAUSE-MAP-<版>-<草案の版>.tsv が在れば草案の番号を括弧で添える (2026-11-30・7f: 1.4 の番号を渡すと 1.5 を名乗った)")
-    ap.add_argument("--pdf-tool", help="法令を PDF から手元で取り出したとき、その道具の名と版 (pdftotext 24.02 など)。"
+    ap.add_argument("--pdf-tool", help="法令を PDF から手元で取り出したとき、その道具の名と版 (repo の .github/scripts/pdf_text.py なら \"pdf_text.py (repo)\"・pdftotext 24.02 など)。"
                                        "ヘッダの Retrieved と Form をモデルを通した取得でなく手元の取り出しとして書く")
     ap.add_argument("--row", required=True, help="rounds/README の在庫表の 3 列目")
     ap.add_argument("--who", required=True, help="rounds/README の在庫表の 2 列目 (出所の種類)")

@@ -1,0 +1,25 @@
+Source: https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92130.pdf
+        https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92550.pdf
+        https://www.courts.go.jp/assets/hanrei/hanrei-pdf-12402.pdf
+Law: Japanese court judgments on clauses that waive or promise not to exercise moral rights (courts.go.jp)
+Articles: 令和3年（ワ）第13311号, 令和5年（ネ）第10073号, 平成11年（ワ）第17262号 (4 sections below; 4 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-11-30 01:30 UTC by portfolio-72, from the PDF at the Source, extracted locally with a local Python reader for the PDFs' compressed streams and ToUnicode CMaps (zlib and re only; written 2026-11-30 by portfolio-72).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 1de25272dce79bac4e4d69e58a93f889c81c513d1d44d111dc50822c94908b09 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 12.1, 12.2 (ACD-1.5 draft Sections 2.5, 2.6)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 東京地方裁判所 令和3年（ワ）第13311号 (原審・結論) =====
+「原告と被告トーセの間で本件各動画につき著作者人格権の不行使の合意がされたと認められるから、原告の被告トーセに対する著作者人格権侵害に基づく損害賠償請求は理由がない」
+===== 東京地方裁判所 令和3年（ワ）第13311号 (原審・引かれた約定) =====
+「成果物の著作者人格権を甲及び甲の指定する第三者に対する関係で放棄し、甲による本件プログラムの著作権の行使及び甲の著作権に基づく第三者による権利の行使に対し、著作者人格権を含む一切の権利を主張しない」
+(Note) The clause is quoted as the 2023 first-instance judgment prints it, not from the contract itself; the appeal judgment calls it 同条第３項の約定. The article number of the contract is not printed next to the quotation in the extracted text, so it is not given here.
+===== 知的財産高等裁判所 令和5年（ネ）第10073号 (控訴審) =====
+「仮に、争点７で原告が主張するとおり原告が本件ソフトの著作者であるとしても、原告は、同条第３項の約定により、被告トーセとの間で、本件ソフトに係る著作者人格権を行使しない旨の合意をしたものと認められる」
+===== 東京地方裁判所 平成11年（ワ）第17262号 (宇宙戦艦ヤマト事件) =====
+「被告東北新社（又は，その許諾を受けた者）による本件各著作物を利用する行為が，原告の著作者人格権を害するなど通常の利用形態に著しく反する特段の事情の存在する場合はさておき，そのような事情の存在しない通常の利用行為に関する限りは，原告は，本件譲渡契約によって，原告の有する著作者人格権に基づく権利を行使しない旨を約した（原告が同被告に対して許諾した，あるいは，請求権を放棄する旨約した。）と解するのが合理的である」
+(Note) Searched after NFKC normalisation for 59条, 第59条 and 五十九条 in the extracted text of all three documents: no occurrence. The extracted text runs from the case number to the judges' names (and, for the 1999 case, the list of works), so the search covers the body; a passage the extraction missed would not be seen.
+(Note) The 1999 case's PDF prints the last oral hearing date (平成13年3月14日) and no date of judgment.

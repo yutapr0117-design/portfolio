@@ -44,9 +44,9 @@ it — undertakes to identify it in a form that accompanies the Work (§2.6). Th
 
 The following analysis tests those provisions against the [Open Source Definition](https://opensource.org/osd).
 
-- **OSD 1 (Free redistribution).** Section 4.2 permits distribution and sale by any means;
+- **OSD 1 (Free redistribution).** Consider a vendor selling a collection containing an ACD utility and independently licensed programs. Section 4.2 expressly permits collective works and sale, so inclusion in the collection requires no separate sale permission from the Dedicator;
   Section 4.1 makes the licence royalty-free and Section 4.3 attaches no condition to it. *(2026-11-27: matched to the ACD-1.4 text.)*
-- **OSD 2 (Source code).** The licence permits distribution in source form, object form,
+- **OSD 2 (Source code).** If developers edit a grammar and generate a parser, publishing only the generated listing leaves a reviewer asking where to obtain the grammar in its preferred editable form. The licence permits distribution in source form, object form,
   or any other form (§4.2). For a binary release, a reviewer can ask where recipients can obtain
   the preferred form for modification. Section 10.2 permits redistribution without disclosing
   source, so the licence alone does not establish that a particular release supplies it. That is the line
@@ -59,7 +59,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   consequence positively — the Work and any adaptation or collection containing it may be
   distributed under any terms the recipient chooses, **including terms incompatible with
   these**, with nothing reaching through to their recipients. A recipient may therefore
-  place the Work inside a copyleft project without friction. **The criterion's second limb
+  include the Work in a copyleft project as far as ACD's Covered Rights are concerned. Rights in third-party material still need separate review (§2.7). **The criterion's second limb
   is met expressly as well**: OSD 3 requires that derived works be allowed *"to be distributed
   **under the same terms as the license of the original software**"*, and §16.3 permits anyone
   to apply this text to *"any material in which they hold or may hold rights of their own"*. Thus a modifier may distribute
@@ -69,7 +69,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   and Bruce Perens, 2022-09-19, that the OSD does not require a licence to permit *all* modifications
   (`ACD-1.0.review-readings-7.md` §1.477). In ACD-1.4, §16.3 reaches the parts in which the modifier holds
   rights, and §4.6 keeps the original parts under the original Dedication.
-- **OSD 4 (Integrity of the author's source code).** No restriction is imposed. Section
+- **OSD 4 (Integrity of the author's source code).** A fork may ship a complete modified source tree under §4.2. ACD requires neither a separate patch file nor a change notice (§10.2). Section
   16.4 concerns the text of the licence *as a document*, not the licensed work; Sections
   10.5 and 16.6 state this expressly. *(Corrected 2026-11-01: this said "10.5 and 16.5"; in
   ACD-1.0 §16.5 is the translation rule and §16.6 is the clause that says §16.4 and §16.5 are not
@@ -77,25 +77,25 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 5 (No discrimination against persons or groups).** §4.3 states the licence is not
   conditioned "on the identity, character, size, revenue, or purpose of the user, on the scale of use or the number of users served, or on any restriction as to
   persons, groups, technologies, endeavours, or jurisdictions." §2.3 adds that the grant takes
-  effect without any act of acceptance, so there is no gate at which a person could be excluded.
+  effect without any act of acceptance, while §§1.6 and 4.1 identify the recipient and grant the licence. A large commercial operator and a volunteer receive the same grant. Access to a particular distributor's server is a separate question.
 - **OSD 6 (No discrimination against fields of endeavour).** The same sentence of §4.3 excludes
   conditioning "on field of use." §6 goes further in one direction only — it names machine
   learning and text-and-data-mining expressly in order to **permit** them, not to single them out
-  for a condition.
+  for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
 - **OSD 7 (Distribution of licence).** Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
-  makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it.
+  makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. If a mirror drops the tag, §10.2 permits that omission and §4.6 preserves the original grant. Establishing which version was applied can still require evidence from upstream.
 - **OSD 8 (Licence must not be specific to a product).** The Work is the material the Dedication
   was applied to, not a distribution (§1.2 in 1.0, §1.3 from 1.1). Section 2.1 applies it to the
   Work as a whole and to every separable part of it, and Section 4.6 makes each person who
   exercises a permission You in their own right *(2026-11-27: matched to the ACD-1.4 text.)*, so the rights do not depend on the Work staying in any
-  particular distribution. Section 16.3 adds that the text itself is not specific to any project. *(Corrected 2026-11-06: this line cited only §16.3, which speaks of
+  particular distribution. For example, a recipient may extract a separable parser and ship it in a different product. Section 2.1 identifies the parser as covered, and §4.2 supplies the distribution permission. Section 16.3 adds that the text itself is not specific to any project. *(Corrected 2026-11-06: this line cited only §16.3, which speaks of
   the instrument, not of the rights in a program.)*
 - **OSD 9 (Licence must not restrict other software).** Sections 4.3 and 10.1 impose no
-  requirement on anything distributed alongside the Work.
+  requirement on anything distributed alongside the Work. If an installer contains an ACD command-line tool and an independently written editor, §4.5 permits the collection, and §10.2 asks nothing about the editor (You need not *"license anything under this Dedication or any other terms"*); the editor's terms are its rightsholder's, and packaging them together supplies no grant in the editor (§2.7). *(2026-11-30: lines in OSD 1 to 10 take the examples of another AI's review PRs 4667 to 4676, checked against the ACD-1.4 text.)*
 - **OSD 10 (Licence must be technology-neutral).** Section 2.3 requires no click-through
-  or other individual act of assent; in Section 5.2(b) the Dedicator promises not to impose, by click-through or any other collateral means, an obligation
+  or other individual act of assent. A recipient who obtains a copy on physical media can exercise the same permissions as one using a web download: §4.2 covers any medium and means of distribution. In Section 5.2(b) the Dedicator promises not to impose, by click-through or any other collateral means, an obligation
   that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment
   You agreed to make for a copy or for a service that is not permission to use the Work. *(2026-11-27: matched to the ACD-1.4 text.)*
 

@@ -20,6 +20,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
   33. Zenn featuring layers share the canonical article slug set + PRIMARY (BLOCKING)
   462. 公開面が名乗る記事本数 (総数 / 本編) がすべて実体から導出した件数と一致 (BLOCKING)
   34. doc Last-Updated equals its sitemap <lastmod> — honest dating (WARNING)
+      (sitemap.xml が無いときの skip も WARNING のまま —— 議題 45 で skip の枝を RED に揃えたとき、Check 自体が WARNING
+       なので外した。sitemap.xml の在否は 35 ほかの BLOCKING が守る)
   35. robots.txt advertises a Sitemap: directive resolving to sitemap.xml (BLOCKING)
   36. sitemap.xml has no future-dated <lastmod> (WARNING)
   38. package.json <-> package-lock.json sync: lockfileVersion 3, lock root
@@ -72,7 +74,7 @@ def run(ctx):
         else:
             warnings.append("Check 31: no Session Record number found in AI2AI.md")
     else:
-        warnings.append("Check 31: AI2AI.md or Claude2Claude.md not found — Claude2Claude sync check skipped")
+        check(False, "", "Check 31: AI2AI.md or Claude2Claude.md not found — Claude2Claude sync check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 32. index.html JSON-LD blocks are valid JSON (BLOCKING) ──────────────────
     # Mechanizes a gap found in Session #18: the checker validated CSP inline-script
@@ -96,7 +98,7 @@ def run(ctx):
             except Exception as _e32:  # noqa: BLE001
                 check(False, "", f"Check 32: index.html JSON-LD block #{_i32} is INVALID JSON: {_e32}")
     else:
-        warnings.append("Check 32: index.html not found — JSON-LD parse check skipped")
+        check(False, "", "Check 32: index.html not found — JSON-LD parse check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 462. UI が名乗る Zenn 記事数 == 実際にリンクしている記事数 (BLOCKING) ──
     # サイトは「Zennで全N本の記事を読む」と**数を名乗る**。Check 33 は canonical slug 集合が
@@ -174,11 +176,11 @@ def run(ctx):
                 _JS_SHIPPED_AGGREGATE = _agg33
             _txt33 = _JS_SHIPPED_AGGREGATE
             if not _txt33:
-                warnings.append("Check 33: main.js not found — Zenn slug check skipped for it")
+                check(False, "", "Check 33: main.js not found — Zenn slug check skipped for it" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
                 continue
             _layer_label33 = "main.js∪js/components.js"
         elif not _p33.exists():
-            warnings.append(f"Check 33: {_layer33} not found — Zenn slug check skipped for it")
+            check(False, "", f"Check 33: {_layer33} not found — Zenn slug check skipped for it" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
             continue
         else:
             _txt33 = _p33.read_text(encoding="utf-8")
@@ -256,7 +258,7 @@ def run(ctx):
                 f"Check 35: robots.txt: Sitemap: directive '{_sm_url35}' does not resolve to an existing sitemap.xml",
             )
     else:
-        warnings.append("Check 35: robots.txt not found — Sitemap directive check skipped")
+        check(False, "", "Check 35: robots.txt not found — Sitemap directive check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 36. sitemap.xml has no future-dated <lastmod> (WARNING) ──────────────────
     # A lastmod in the future is an unnatural freshness signal and usually a typo
@@ -460,14 +462,17 @@ def run(ctx):
     _wf_dir = ROOT / ".github" / "workflows"
     if _wf_dir.is_dir():
         for _wf in sorted(_wf_dir.glob("*.yml")):
-            _wf_text = _wf.read_text(encoding="utf-8")
+            # 行の頭の # の注釈を外して読む (2026-11-30・d7): 注釈の「aio-manifest.json の」で _stages_manifest が立ち、git add の行から
+            #   manifest を外しても緑のままだった (注釈で満たされる gate —— mutation で実測)。manifest は git add の命令 (継続行を含む) の中に在ること
+            _wf_text = "\n".join(_l for _l in _wf.read_text(encoding="utf-8").split("\n") if not _l.lstrip().startswith("#"))
             # A workflow "commits the monitoring log" iff it references the log AND both
             # stages (git add) and commits (git commit). Comment-only mentions without a
             # commit do not trip this (conservative — avoids false positives).
             _commits_log = (_MON_LOG in _wf_text) and ("git add" in _wf_text) and ("git commit" in _wf_text)
             if _commits_log:
                 _has_regen = "update_aio_digests.py" in _wf_text
-                _stages_manifest = "aio-manifest.json" in _wf_text
+                _stages_manifest = any("aio-manifest.json" in _blk41
+                                       for _blk41 in re.findall(r"git add((?:[^\n]*\\\n)*[^\n]*)", _wf_text))
                 check(_has_regen and _stages_manifest,
                       f"Check 41: {_wf.name} commits the monitoring log AND regenerates/stages the "
                       "manifest in the same workflow (atomic log+digest commit)",

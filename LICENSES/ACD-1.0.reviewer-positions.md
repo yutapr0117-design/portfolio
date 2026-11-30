@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.reviewer-positions.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出ごとの記録) / LICENSES/ACD-1.0.objection-map.md (1 表の要約) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -484,7 +484,7 @@ than you will ever use this license"* である。**ACD-1.0 は proscriptive で
 | 彼女が挙げた留保 | ACD-1.0 |
 |---|---|
 | (b) 違法な利用を許さない条項 | **無い**（`grep -i 'unlawful\|illegal'` で 0 件）|
-| (c) 特許訴訟による終了 | **無い。** §8.2 が *"contains no patent retaliation provision, and its absence is deliberate"* |
+| (c) 特許訴訟による終了 | **無い。** §8.2 が *"contains no patent retaliation provision, and its absence is deliberate"* （1.0・1.1 の語。1.2 以降の §8.2 は、報復の条は条件になり §10.1 が条件を認めないので不在は構造から従う、と書き、*"rather than from a policy preference expressed here"* と意図の選びでないことを明言する） |
 | (d) 責任の否認 | **有る**（§13 / §14）。**ただし承認済みライセンスはすべて持つ**ので、この項目は我々を他と区別しない |
 | (a) 虚偽の著作者主張 | **有る** —— §11.3 と §12.5。**ここが当たる** |
 

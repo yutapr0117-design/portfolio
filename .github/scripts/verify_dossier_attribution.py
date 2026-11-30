@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""verify_dossier_attribution.py — verify_dossier_quotations.py の --attribution と --drafts の本体 (2026-11-30・d7 が移した)。
+
+verify_dossier_quotations.py が 936 行で advisory 900 (Check 52) を越えたので、通の差出人と年をドシエの帰属に当てる照合 (--attribution) と、
+「N.M draft as adopted on <日付>」の印つきの引用をその日の草案に当てる照合 (--drafts) をここへ移した。引数と出力は変えない —— 呼び出しは
+これまでどおり `verify_dossier_quotations.py --attribution` / `--drafts` で、そちらがこの module を読む (prepare_version_freeze.py も同じ入口)。
+本文は 1 字も変えずに移した (git diff の移動で確かめられる)。
+"""
+from __future__ import annotations
+
+import collections
+import glob
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from verify_dossier_quotations import (  # noqa: E402
+    CACHE, italic_quotes, load_sources, norm, paragraph_quotes, paragraph_text, present)
+
+
+def drafts(root="."):
+    """「N.M draft as adopted on <日付>」を添えた引用が、その日付の草案の本文に逐語で在るか (議題 43 の例外 (1)・2026-11-30・(A))。
+
+    CI (浅い clone) の 470b は、この印を版の名乗りとして数えるだけで逐語を照らさない。照らすのはここ (履歴のある clone) で、確定の予行
+    (prepare_version_freeze.py --report) がこれを回す。その日付の草案は、日付の終わり (UTC) までの最後の commit の
+    LICENSES/ACD-N.M-DRAFT.txt (区切り線より下)。版は印の頭の「N.M draft」から、無ければ同じ段落の前 200 字の「N.M draft」から取る。
+    返り値: 0 (全部在る) / 1 (在らない引用が在る) / 2 (履歴を読めない —— 浅い clone では止まる)。
+    """
+    import datetime
+    import subprocess
+    rx = re.compile(r"(?:(1\.\d) draft )?as adopted on (\d{4}-\d{2}-\d{2})")
+    if subprocess.run(["git", "-C", root, "rev-parse", "--is-shallow-repository"], capture_output=True, text=True).stdout.strip() == "true":
+        # 浅い clone (CI の Check 489 が prepare_version_freeze --report を回す経路・2026-11-30) では照らせない。印つきの引用の数だけを出して
+        #   2 を返す —— 呼ぶ側が「照らせなかった N 件」を目立たせて書き、確定の日は履歴のある clone で回す
+        cnt = 0
+        for f in glob.glob(f"{root}/LICENSES/*.md"):
+            text = open(f, encoding="utf-8").read()
+            for raw, _ in paragraph_quotes(text, 12):
+                at = text.find(raw)
+                ms = list(rx.finditer(text[max(0, at - 120):at]))
+                # 版を読めない印は数えない (下の照合と同じ数え方 —— 履歴のある clone の「印つきの引用 N 件」と同じ N を出す)
+                cnt += bool(ms and (ms[-1].group(1) or re.findall(r"(1\.\d) draft", text[max(0, at - 320):at])))
+        print(f"STOP: 浅い clone で履歴を読めない —— 印つきの引用 {cnt} 件を照らせなかった (--drafts は履歴のある clone で回す)")
+        return 2
+    cache, n, miss = {}, 0, []
+    for f in sorted(glob.glob(f"{root}/LICENSES/*.md")):
+        text = open(f, encoding="utf-8").read()
+        for raw, _ in paragraph_quotes(text, 12):
+            at = text.find(raw)
+            pre = text[max(0, at - 120):at]
+            ms = list(rx.finditer(pre))
+            if not ms:
+                continue
+            m = ms[-1]
+            ver = m.group(1) or next(iter(re.findall(r"(1\.\d) draft", text[max(0, at - 320):at])[-1:]), None)
+            if not ver:
+                continue
+            day = m.group(2)
+            if (ver, day) not in cache:
+                # その日のどの時点の草案でもよい: 日付は JST でも UTC でも書かれるので、JST のその日の始まり (前日 15:00 UTC) から
+                #   UTC のその日の終わりまでに草案を変えた commit と、窓の始まりの時点の草案を全部読む (日の終わりの 1 版だけだと、同じ日の
+                #   後の commit が採った文を書き換えた形を「無い」と読む —— 2026-11-30 に 11-07 / 11-08 の境で踏んだ)
+                path = f"LICENSES/ACD-{ver}-DRAFT.txt"
+                d0 = datetime.date.fromisoformat(day)
+                start = f"{d0 - datetime.timedelta(days=1)} 15:00:00 +0000"
+                cs = subprocess.run(["git", "-C", root, "log", "--format=%H", f"--since={start}", f"--until={day} 23:59:59 +0000",
+                                     "--", path], capture_output=True, text=True).stdout.split()
+                c0 = subprocess.run(["git", "-C", root, "rev-list", "-1", f"--before={start}", "HEAD"],
+                                    capture_output=True, text=True).stdout.strip()
+                bodies = []
+                for c in ([c0] if c0 else []) + cs:
+                    b = subprocess.run(["git", "-C", root, "show", f"{c}:{path}"], capture_output=True, text=True).stdout
+                    if b:
+                        bodies.append(norm(b.split("-" * 80, 1)[-1]))
+                cache[(ver, day)] = (f"{len(bodies)} 版", bodies)
+            c, bodies = cache[(ver, day)]
+            n += 1
+            parts = [x for x in (norm(y) for y in re.split(r"\.{3}|…", re.sub(r"[*`]", "", raw))) if len(x.split()) >= 3]
+            ok = any(all(x in b for x in parts) for b in bodies)
+            print(f"  [{'在る' if ok else '無い'}] {os.path.relpath(f, root)} {ver} draft {day} (その日の草案 {c}) ← {norm(raw)[:80]!r}")
+            if not ok:
+                miss.append(raw)
+    print(f"「N.M draft as adopted on <日付>」の印つきの引用 {n} 件: その日付の草案に逐語で在る {n - len(miss)} / 無い {len(miss)}")
+    # 草案の file を commit で名指す印 (「`LICENSES/ACD-1.2-DRAFT.txt@e669d468`」) の引用は、その commit の file の全文 (冒頭の状態の欄を含む) に当てる
+    pin = re.compile(r"(ACD-1\.\d-DRAFT\.txt)@([0-9a-f]{7,40})")
+    pn, pmiss = 0, []
+    for f in sorted(glob.glob(f"{root}/LICENSES/*.md")):
+        text = open(f, encoding="utf-8").read()
+        for raw, _ in paragraph_quotes(text, 12):
+            at = text.find(raw)
+            m = pin.search(text[max(0, at - 80):at + len(raw) + 80])
+            if not m:
+                continue
+            body = subprocess.run(["git", "-C", root, "show", f"{m.group(2)}:LICENSES/{m.group(1)}"], capture_output=True, text=True).stdout
+            parts = [x for x in (norm(y) for y in re.split(r"\.{3}|…", re.sub(r"[*`]", "", raw))) if len(x.split()) >= 3]
+            ok = bool(body) and all(x in norm(body) for x in parts)
+            pn += 1
+            print(f"  [{'在る' if ok else '無い'}] {os.path.relpath(f, root)} {m.group(1)}@{m.group(2)} ← {norm(raw)[:80]!r}")
+            if not ok:
+                pmiss.append(raw)
+    print(f"草案の file を commit で名指す印つきの引用 {pn} 件: その commit の file に逐語で在る {pn - len(pmiss)} / 無い {len(pmiss)}")
+    return 1 if (miss or pmiss) else 0
+
+
+_ROLE_SUBJ = re.compile(r"(?:steward|委員長|委員会|理事会|起草者|事務局長)\s?(?:は|が)(?!ら)"
+                        r"|(?:steward|委員長|委員会|理事会|起草者)の[^。*]{0,40}?(?:答え|文|承認|返事)|の本文で")
+# 役の後ろに「と述べ / と書い / と言っ」が在れば、役は直前の名が伝える話の中の主語で、引用はその名の文 (Fontana 氏の
+#   「理事会が保留を選んだと述べている（*"…"*」)
+_REPORTED = re.compile(r"と(?:述べ|書|言|答|返|記|勧告|指摘)")
+
+
+def attribution(root="."):
+    """逐語を含む通の差出人と年を、ドシエの同じ文が帰属させている人名 (「X 氏」) と年に当てる (2026-11-12)。
+
+    存在の照合は「その逐語がどこかに在るか」しか見ない。いちばん傷の深い誤りは「在るが、別の人・別の年の文だった」で
+    (§1.141 の 4 月の返信の取り違え)、審査者が 1 件見つけるだけで全体の信用が落ちる (portfolio-00 の優先度)。
+    通は引用を除いた本文で探す (返信が引いた他人の文を、返信者の文と取り違えないため)。人名と年は、引用の前の同じ文
+    (。・表のセル・ —— ・；で区切る) から取り、年は引用の直後 40 字も見る。誤検出は残るので、一覧は人が読んで決める。
+    """
+    import email.header
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import census_decision_statements as cds
+
+    def who(raw):
+        try:
+            return str(email.header.make_header(email.header.decode_header(raw)))
+        except Exception:
+            return raw
+    def own_plus(body):
+        """引用を除いた本文に、相手の文の中へ ">>…<<" の形で書き込んだ自分の文を足す (portfolio-00 の型 (b)・2026-11-12:
+        McCoy Smith 氏は 2017-04-14 に ">>Have you confirmed … ?<<" と書き、> で始まる行として落ちていた)"""
+        ins = [re.sub(r"(?m)^\s*>+\s?", " ", x) for x in re.findall(r">>(.+?)<<", body, re.S)]
+        return cds.own_text(body) + " " + " ".join(ins)
+    msgs = [(who(cds.field(h, "From")), cds._when(cds.field(h, "Date")), norm(own_plus(b))) for _p, h, b in cds.messages()]
+    print(f"通 {len(msgs)} 件 (cache {CACHE})")
+    side = load_sources(root)   # rounds/・本文・DOSSIER_EXTRA_SOURCES・アーカイブ (引用の中も含む)
+    seen, tally, out = set(), collections.Counter(), []
+    for f in sorted(glob.glob(f"{root}/LICENSES/*.md")):
+        _text = open(f, encoding="utf-8").read()
+        _st = 0
+        # 段落を 1 つの「行」として読む (paragraph_text・2026-11-27・d7): 1 行ずつ読む版は、行をまたぐ引用と、
+        #   前の行に書いた人名と年 (「Perens 氏 2019-05-28、提出者に向けて ——」の次の行の引用) を見なかった
+        for line in paragraph_text(_text).split("\n"):
+            _base, _st = _st, _st + len(line) + 1
+            for raw in italic_quotes(line, 12):
+                n = _text.count("\n", 0, _base + max(line.find(raw), 0)) + 1
+                q = re.sub(r"[*`]", "", " ".join(raw.split()))
+                if len(q.split()) < 4 or re.search(r"[ぁ-んァ-ヶ一-龠]", q):
+                    continue
+                i = line.find(raw[:30])
+                pre = re.split(r"。|\||——|；", line[:max(i, 0)])[-1]
+                names = re.findall(r"([A-Z][a-zA-Z'\-]+) 氏", pre)
+                # 引用の直後の括弧に人名を書く形「*"…"*（Nelson 氏）」は、その名を帰属とする (2026-11-27・d7): 段落単位で読むと
+                #   前の行の別の人名 (「…（Cowan 氏）、*"…"*（Nelson 氏）」の Cowan) を拾い、正しい帰属を「直前の名」と出していた
+                _post = re.match(r"\s*(?:[（(]\s*(?:当時の[^）)]{0,12}?)?|と(?:呼んだ|書いた|述べた|答えた|返した)\s*)(?:[A-Z][a-zA-Z'\-]+ )?([A-Z][a-zA-Z'\-]+) 氏",
+                                 line[i + len(raw) + 2:i + len(raw) + 60])
+                # 表の「発言 | 誰が」の形 (「*"…"* | Joel West 氏 2005-03-02、Ernest Prabhakar 氏 2005-03-02 |」) は、次のセルの名を全部候補にする
+                #   (2026-11-29・d7): 1 つのセルに 2 人を並べる行が在る。括弧なしで引用の直後に名を書く形は帰属にしない —— 次の引用の前置き
+                #   (「…"* Fontana 氏 2013-05-30: *"…」) であることが多く、試すと「同じ行の別の人名」が 21 → 42 に増えた
+                _cell = re.match(r"\s*\|\s*([^|]*)\|", line[i + len(raw) + 2:])
+                #   次のセルを使うのは、同じセルの中で引用の直前に名が無く (「Rosen 氏も同日 *"…"*」は直前の名が帰属)、次のセルが名で始まるとき
+                #   だけ (「| **29 通**（Berkus 氏・…）|」や「| **当たらない** … Piana 氏 … |」のように、次の列が「誰が」でない表がある)
+                _cell_names = (re.findall(r"([A-Z][a-zA-Z'\-]+) 氏", _cell.group(1))
+                               if _cell and not _post and not names
+                               and re.match(r"\s*(?:[A-Z][a-zA-Z'.\-]+ )*[A-Z][a-zA-Z'\-]+ 氏", _cell.group(1)) else [])
+                # 直前の名の後ろで別の主語 —— 役 (steward・委員長・委員会・理事会・起草者) か文書 (UPL・OIN の本文) —— が引用を述べる形は、
+                #   直前の名に帰属させない (2026-11-29・cb の 5 件: 「… と述べ、steward は *"…"*」「委員長は *"…"*」「UPL は範囲を *"…"*」
+                #   「理事会の 2023 年の OLL の承認の文（*"…"*」「起草者の答え（…）は *"…"*」)。「提出者に向けて」のように役が目的語の形は当てない
+                _last = [m.end() for m in re.finditer(r"[A-Z][a-zA-Z'\-]+ 氏", pre)]
+                _seg = pre[_last[-1]:] if _last else pre
+                _role = list(_ROLE_SUBJ.finditer(_seg))
+                if (names and not _post and not _cell_names and _role
+                        and not _REPORTED.search(_seg[_role[-1].end():])):
+                    tally["役か文書が述べる (直前の名に帰属しない)"] += 1
+                    continue
+                # 直前の名の後ろの助詞で話し手を選ぶ (2026-11-29・d7): 「Cowan 氏が Nelson 氏に *"…"*」「Chestek 氏は McCoy 氏の募集に対し *"…"*」
+                #   のように、最後の名が「に・の・へ・と」を伴うなら、その人は宛先か持ち主で話し手ではない。話し手は「は」を伴う最後の名、
+                #   無ければ「が」を伴う最後の名。どちらも無ければ話し手を名で書いていないので帰属しない (「前日の Swiger 氏への返事では」)
+                _pm = [(m.group(1), re.match(r"\s*(?:\d{4}(?:-\d{2}){0,2}\s*)?(?:[（(][^）)]*[）)]\s*)?(への|は|が|に|の|へ|と)?", pre[m.end():]).group(1))
+                       for m in re.finditer(r"([A-Z][a-zA-Z'\-]+) 氏", pre)]
+                #   「の」は「X 氏の *"…"*」(X の言葉) が多いので、「X 氏の問い・募集 … に対し / に」の形だけを宛先と読む (初版は「の」「と」も
+                #   宛先とし、一致が 1635 → 1564 に落ちた)
+                _lastseg = pre[[m.end() for m in re.finditer(r"[A-Z][a-zA-Z'\-]+ 氏", pre)][-1]:] if _pm else ""
+                _to = _pm and (_pm[-1][1] in ("に", "へ", "への")
+                               or (_pm[-1][1] == "の" and re.search(r"に対し|(?:問い|募集|提案|返事)[^*。]{0,20}?に", _lastseg)))
+                if names and not _post and not _cell_names and _to:
+                    _sp = [n for n, p in _pm if p == "は"] or [n for n, p in _pm if p == "が"]
+                    if not _sp:
+                        tally["話し手を名で書いていない (直前の名は宛先か持ち主)"] += 1
+                        continue
+                    names = [_sp[-1]]
+                # 引用の直後に「名 氏 YYYY-MM」を置く形 (「/ *"…"* Carlo Piana 氏 2015-07-02（…）」・cb の型 (A)・2026-11-29) は、その名を帰属と
+                #   する。日付が要り、直後が「:」と次の引用なら外す (「…"* Fontana 氏 2013-05-30: *"…"*」は次の引用の前置き —— 括弧なしの名を
+                #   全部取る形は 2026-11-29 に試して「同じ行の別の人名」を 21 → 42 に増やした)
+                #   日付の後ろは「（・|・/・、・。」か行末だけを帰属と読む (「—— *"…"*」「: *"…"*」「は … を *"…"*」は次の引用・文の前置き)
+                _pnd = re.match(r"\s*(?:[A-Z][a-zA-Z'.\-]+ )*([A-Z][a-zA-Z'\-]+) 氏 ((?:199|20[0-2])\d)(?:-\d{2}){1,2}(?![-\d])\s*(?=[（(|/、。]|$)",
+                                line[i + len(raw) + 2:i + len(raw) + 80])
+                if _pnd and not _post:
+                    names, pre, years = [_pnd.group(1)], "", [_pnd.group(2)]
+                    _cell_names = []
+                if _post:
+                    names = [_post.group(1)]
+                    pre = ""
+                elif _cell_names:
+                    names = _cell_names
+                    pre = ""
+                # 年は人名の後ろから引用までの間に在るもの、無ければ引用の直後 30 字 (同じ文の読んだ日などを拾わない)
+                _after = (pre[[m.end() for m in re.finditer(r"[A-Z][a-zA-Z'\-]+ 氏", pre)][-1]:] if names and pre else "")
+                # 引用の直後の括弧の年 (「*"…"*（2025）」) はその引用の年で、名と引用の間の年 (前の引用の「（2020）」) より先に取る。
+                #   直後 30 字の年は最初の 1 つだけ —— 最後を取ると「（2017-04-13）。#84 は 2026 年」の 2026 や「2026-11-15 追記」を拾った
+                #   (2026-11-29・d7: 「年が違う」19 件のうち多くがこの読み違いだった)
+                #   括弧は日付だけのもの (「（2025）」「（2017-04-13）」「（2024-12・…」) に限る —— 「（`rounds/2004-…`」の path や
+                #   「（2026-11-27 に帰属を訂正 …」の注記の年は引用の年ではない。直後の文は文の終わり (。・|・——) で切る
+                _tail = re.split(r"。|\||——|；|\*\*", line[i + len(raw):i + len(raw) + 30])[0]
+                _paren = re.match(r"[\"*]*\s*[（(]\s*((?:199|20[0-2])\d)(?:-\d{2}){0,2}\s*(?:[）)]|・|、)", _tail)
+                #   名と引用の間では引用にいちばん近い年を取るが、括弧の中の脇の年 (「Smith 氏 2024-01-29（SADL・2025 年の通では…）」の 2025) は
+                #   外して数える (名のすぐ後ろの年を先に取る形は試して捨てた: 「Nelson 氏 2001-10: … 2004-12: *"…"*」で 6 件を新たに誤った)。
+                #   直後の文の年は括弧の中のものだけで、注記の日付 (「（2026-11-07 訂正」) は外す (「2020 年に承認された」は引用の年でない)
+                _yrx = r"(?<!\d)((?:199|20[0-2])\d)(?!\d)"
+                _tail_years = [m.group(1) for m in re.finditer(r"[（(][^）)]{0,15}?((?:199|20[0-2])\d)(?!\d)(?![-\d]*\s*(?:訂正|追記|に))", _tail)]
+                years = ([_pnd.group(2)] if _pnd and not _post
+                         else [_paren.group(1)] if _paren
+                         else re.findall(_yrx, re.sub(r"[（(][^）)]*[）)]", " ", _after)) or re.findall(_yrx, _after)
+                         or _tail_years[:1])
+                if not names or (names[-1], norm(q)) in seen:
+                    continue
+                seen.add((names[-1], norm(q)))
+                segs = [x for x in (norm(y) for y in re.split(r"\.{3}|…", q)) if len(x.split()) >= 3] or [norm(q)]
+                hits = [(fr, d) for fr, d, t in msgs if all(x in t for x in segs)]
+                if not hits:
+                    # 通の本文に無い引用を、出典の種類で分ける (2026-11-12): 議事録・告知・サイトの文は rounds/ や
+                    #   DOSSIER_EXTRA_SOURCES に在るのが正しい。どこにも無いものだけが、出典を確かめる候補になる
+                    where = "rounds・本文・サイト・通の引用の中のどこかに在る" if present(q, side) else "どこにも無い"
+                    tally[f"通の本文に無い ({where})"] += 1
+                    if where == "どこにも無い":
+                        out.append(f"[通の本文に無い・どこにも無い] {os.path.relpath(f, root)}:{n}  {names[-1]} 氏 ← {q[:70]!r}")
+                    continue
+                name_ok = any(nm.lower() in fr.lower() for nm in (names if _cell_names else names[-1:]) for fr, _d in hits)
+                line_names = set(re.findall(r"([A-Z][a-zA-Z'\-]+) 氏", line))
+                senders = {re.sub(r"\s+", " ", fr.split("(")[-1]).lower() for fr, _d in hits}
+                if _cell_names:  # セルの年は名ごとに違いうるので、セルの中の年のどれかに合えばよい
+                    years = re.findall(r"(?<!\d)((?:199|20[0-2])\d)(?!\d)", _cell.group(1)) or years
+                year_ok = not years or any(d and str(d.year) in (years if _cell_names else years[-1:])
+                                           for fr, d in hits if any(nm.lower() in fr.lower() for nm in (names if _cell_names else names[-1:])))
+                if all("yuta.yokoi" in fr for fr, _d in hits):
+                    kind = "我々の投稿にだけ在る (ACD の本文など)"
+                elif not name_ok and not any(re.search(r"\(.*[A-Za-z].*\)", fr) for fr, _d in hits):
+                    kind = "差出人の名がラテン文字でない (人が見る)"
+                elif not name_ok and len(senders) >= 3:
+                    # 型 (c): ライセンス本文の句や広く引かれた句は、3 人以上の差出人が自分の文として書いている
+                    kind = "3 人以上の差出人の通に在る (ライセンス本文や広く引かれた句)"
+                elif not name_ok and any(n.lower() in fr.lower() for n in line_names for fr, _d in hits):
+                    # 型 (a): 同じ行の別の人名の通に在る。直前の名が別の人の文を指していることが多い
+                    kind = "同じ行の別の人名の通に在る (直前の名を拾った可能性)"
+                else:
+                    kind = "一致" if name_ok and year_ok else "人名が違う" if not name_ok else "年が違う (同じ文の別の年を拾いやすい)"
+                tally[kind] += 1
+                if kind != "一致" and not kind.startswith("我々の投稿"):
+                    got = sorted({f"{fr[:40]} {d.date() if d else '?'}" for fr, d in hits})[:3]
+                    out.append(f"[{kind}] {os.path.relpath(f, root)}:{n}  {names[-1]} 氏{' ' + years[-1] if years else ''} ← "
+                               f"{q[:70]!r}  / 通: {got}")
+    print("帰属の照合: " + " / ".join(f"{k} {v}" for k, v in tally.most_common()))
+    for o in out:
+        print("  " + o)
+    return 0
