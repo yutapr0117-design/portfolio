@@ -39,6 +39,7 @@ Check 491 は `_lib_bottleneck_indexes` で、列見出しから日英の索引�
 
 ## Constraints
 
+- Check 474c の「所在」セルは、`AGAINST_FILES` に在る against のフル名・短縮名・分冊と単純な Markdown リンクを `_lib_material_references` で読む。リンク化や分冊名への変更で状態の照合を落とさず、番号の直後の印を現在の register と比べる。20条件の合成対照を同じCheckへ接続する。
 - **`warnings = ctx.warnings` を明示的に束縛する**（Check 385 が bare append を禁じる）。
 - **section header の `# ── N.` は 1 か所にしか書かない**（Check 45b が二重計上を検出する）。
 - 新しい Check を足すときは docstring の inventory も同じ commit で足す（Check 45）。
