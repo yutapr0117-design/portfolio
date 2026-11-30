@@ -241,8 +241,7 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > disclosure, reciprocity. An AI amendment would most naturally take the form of *permission to
 > train, subject to the existing conditions*. That is a coherent and probably good design. It is
 > not this one: §4.3 attaches no condition of any kind and §10.1 says so for everything in respect of the Work, other than in Your capacity as a Dedicator
-> (outside that, the only conditions in the text are on distributing the licence text itself, §16.4) *(2026-11-29: matched to the ACD-1.4 text.)*, so **there is no condition for a machine to satisfy, and therefore nothing for a
-> compliance step to check.**
+> (outside that, the only conditions in the text are on distributing the licence text itself, §16.4) *(2026-11-29: matched to the ACD-1.4 text.)*, so an automated recipient has no ACD attribution or notice-retention step for using the Work. A pipeline handling mixed inputs may still need to establish which material the Dedicator covered.
 >
 > **3. Computational use is defined once, at the top, rather than added at the edge.**
 > §1.7 defines Computational Use to include reproduction, extraction, normalisation, indexing,
