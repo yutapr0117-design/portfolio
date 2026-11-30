@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/read_thread.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/AS-OF.md / LICENSES/THREAD-CANDIDATES.txt
 ---
 
@@ -12,7 +12,7 @@ canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/AS-OF.md
 census の会話 1 本（`--start` は会話の始まりの日付、`--subject` は件名）を、引用（`>` の行と Outlook の
 "-----Original Message-----" 以降）と署名を除いて時刻順に出す。決める側の差出人には ★ を付ける。
 `--deciders-only` は決める側の通と最初の通だけ、`--max-words` は 1 通の語数の上限。
-件名は完全一致を優先する。短い先頭部分で指定した場合は一致する会話が1本のときだけ表示し、複数なら候補の件名を出して終了コード2で止まる。末尾には選ばれた会話の完全な件名と、実際に表示した本文の語数を出す。`--max-words` は1以上を必要とする。
+末尾には選ばれた会話の完全な件名と、実際に表示した本文の語数を出す。`--max-words` は1以上を必要とする。
 
 ## Why
 
@@ -23,9 +23,10 @@ census の会話 1 本（`--start` は会話の始まりの日付、`--subject` 
 ## How
 
 会話の切り方は `census_decision_statements.conversations()` をそのまま使う（読了の記録と同じ会話の単位になる）。
-アーカイブの写しは `DOSSIER_ARCHIVE_CACHE`。CI には入れない（入力は手元の写し）。
-
-`python3 -m doctest .github/scripts/read_thread.py` で、完全一致・曖昧な先頭一致・違う日付の選択を対照できる。
+件名は開始日と合わせて完全一致を優先する。省略した件名は、その開始日に一致する候補が 1 本だけの場合に使う。
+複数候補や照合語の無い件名では STOP し、先に見つかった別の会話を黙って表示しない。
+アーカイブの写しは `DOSSIER_ARCHIVE_CACHE`。実アーカイブを読む処理は CI に入れない（入力は手元の写し）。
+会話の選択は、完全一致・一意の省略・同日複数候補・別の日・空の照合語の対照を Check 498 で毎回検査する。
 
 ## Constraints
 
