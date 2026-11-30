@@ -634,8 +634,7 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 > That last clause is the point. The jurisdictional divergence is real — the UK's CDPA s.9(3)
 > and China's approach differ from the human-authorship requirement elsewhere, and the position
 > may move. An instrument that **presumed** an answer would be premature and would go stale. An
-> instrument that is **indifferent to the answer** is not: the recipient's position is identical
-> whichever way any jurisdiction rules, and identical if a jurisdiction changes its mind.
+> instrument that is **indifferent to the answer** is not: §9.3 removes classification of machine-generated parts as a prerequisite to exercising ACD permissions. A jurisdiction’s decision can still affect what rights exist, who holds them and what claims a third party has.
 >
 > So I would put it this way: the objection is correct that a licence should not predetermine the
 > legal status of AI-generated material. §9 does not predetermine it. It is drafted so that the
