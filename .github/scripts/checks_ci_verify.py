@@ -439,6 +439,7 @@ def run(ctx):
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
         (["_lib_dossier.py", "--self-test-register"], r"dated addition self-test: 21 passed / 21"),
+        (["pdf_text.py", "--self-test"], r"pdf text self-test: [1-9]\d* passed"),
     )
     _bad489 = []
     from _lib_quotation_faces import declaration_boundary_selftest_errors
