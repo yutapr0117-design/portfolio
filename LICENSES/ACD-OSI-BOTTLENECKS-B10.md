@@ -181,7 +181,7 @@ Richard Fontana 氏は PUWL（公有化の放棄・責任の否認・代わり�
 
 ### 2026-11-16 —— 「本文を書く前に、既存のどれも使えない理由をリストに書け」（`review-readings-2.md` §1.255・参加者の発言）
 
-Ian Lance Taylor 氏 2003-07-16（`license-discuss`）*"If you can't use an existing license, then your first step should not be to write a license, but instead to write to the list and explain clearly why no existing license will work"*。**逆側（ACD に不利な順序）**: ACD は G1 に理由を書いたが、リストに尋ねる前に本文を書き、1.0 を出した（2026-08-26）。**有利な面**: 1.0 は `license-review` ではなく `license-discuss` に出し、理由（gap）を最初の投稿に添えた。Taylor 氏は決める側の記録の無い参加者で、規則ではない。
+Ian Lance Taylor 氏 2003-07-16（`license-discuss`）[*"If you can't use an existing license, then your first step should not be to write a license, but instead to write to the list and explain clearly why no existing license will work"*](rounds/2003-07-license-discuss-license-idea-taylor-first-step-observed.txt#L25-L27)。**逆側（ACD に不利な順序）**: ACD は G1 に理由を書いたが、リストに尋ねる前に本文を書き、1.0 を出した（2026-08-26）。**有利な面**: 1.0 は `license-review` ではなく `license-discuss` に出し、理由（gap）を最初の投稿に添えた。Taylor 氏は決める側の記録の無い参加者で、規則ではない。
 
 ### 2026-11-16 —— 「違反しようのないライセンスは存在する理由が無い」（2009 の委員長）と、「増殖への扉は、それだけでは却下の理由ではない」（2011）（`review-readings-6.md` §1.458・portfolio-9b）
 
