@@ -19,6 +19,10 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 
 提出対象は `ACD-1.0.submission.md` の SUBMISSION-TARGET を参照し、条番号と値をその版に当てる（現在は確定した 1.4）。変わる数を測り直すコマンドは §0 にある。§B.0 の語数は材料の量で、送るメールの目安にはしない。
 
+基準 6 は受領者だけでなく Dedicator・寄与者の役割にも当てる。受領者の無条件の許可を、Dedicator の約束や
+§2.6 の特定義務が存在しないことへ広げない。対象外の素材をファイルごとに識別する具体例を採用案内へつなぎ、
+履行可能性と法的有効性・第三者の権利の許諾を区別する。
+
 ## Constraints
 
 - 貼れる英文を置かない（識別子と URL を除く）。
