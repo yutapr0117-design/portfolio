@@ -1,7 +1,7 @@
 ---
 file: LICENSES/LEGAL-UNCERTAINTY.md
 audience: ai, human (新卒), 監査人, 法律家
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/measure_legal_uncertainty.py
 ---
 
@@ -21,7 +21,7 @@ canonical-ref: .github/scripts/measure_legal_uncertainty.py
 
 ## Constraints
 
-基準線を書き換えるのは 5 人が決めた日だけ。
+基準線を書き換えるのは 5 人が決めた日だけ。件数が不変でも、同じ問いの未確認の範囲が狭まることはある。件数減を進展の必要条件にせず、法源・射程・残る問いの内容と合わせて評価する。
 
 ## Change impact
 
