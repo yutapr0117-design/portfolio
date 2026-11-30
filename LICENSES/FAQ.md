@@ -330,10 +330,14 @@ Dedicator は権利を持つ限りの者なので、日本・米国の職務著�
 著作権に及ばず、ドイツでは社員に残る人格権にだけ及ぶ。使用者が Dedicator になるのは、社員の提出が使用者の
 ための提出と読め（§1.9 の意図の判定 *by or on behalf of the person for that purpose*）、§2.6 で使用者が Dedicator になる場合である（2026-11-29 に本文に当てて直した —— Dedicator にするのは §2.6 で、§1.9 は提出の意図の判定）。会社が社員の関与なしに提出した
 場合は、社員の人格権は残る。（1.5 草案の 10.4 は、作って出した人と、その権限で出された人のそれぞれを名指して
-これを語で言う —— 草案で、凍結も提出もしていない。）委託（フリーランス）の場合は別で、英国では作成者が著作権を保持し、書面の合意が
-なければ会社は第一所有者にならない。譲渡の書面なしに会社が委託先のコードに ACD を適用しても、
-献呈は空になる。どれが Dedicator かは雇用契約と事実次第で、"in the course of employment" かは
-事実の問いである。詳しくは
+これを語で言う —— 草案で、凍結も提出もしていない。）委託（フリーランス）の場合は、雇用による第一所有権と後の譲渡を分ける。英国 CDPA s.11(1) は
+原則として著作者を第一所有者とし、s.11(2) は職務上作成した対象作品について使用者を第一所有者とする。
+独立した委託先から会社への譲渡は s.90(3) の署名した書面の要件を満たす必要があるが、譲渡を受けた会社が
+遡って「第一所有者」になるわけではない（[s.11](https://www.legislation.gov.uk/ukpga/1988/48/section/11)・
+[s.90](https://www.legislation.gov.uk/ukpga/1988/48/section/90)）。また、譲渡書面が無いことだけでは、会社が
+別の権利や許諾・代理の権限を一切持たないとは決まらない。ACD が授与する範囲を支える権利・権限が
+実際にあるかを契約と事実で確認するのであり、「献呈は空」と一律に結論しない。"in the course of employment"
+かも事実の問いである。詳しくは
 [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §2・§3・§5・§7。法律家の助言は得ていない。
 
 **ただし 4 国の定めは、どれも雇用契約等による別段の定めを留保している。**日本の著作権法 15 条 2 項は「その作成の時における契約、勤務規則その他に別段の定めがない限り」とし、ドイツの UrhG 69b 条 1 項は「sofern nichts anderes vereinbart ist」（別段の合意が無い限り）とし、英国の CDPA 1988 s.11(2) は「subject to any agreement to the contrary」とし、米国の 17 U.S.C. §201(b) は「unless the parties have expressly agreed otherwise in a written instrument signed by them」とする。したがって雇用契約で別に定めれば、上の向きは変わる —— ただし動くものが国で違う。日本では著作者が（15 条 2 項）、ドイツでは財産的な権能の行使の権限が（69b 条 1 項 *"ausschließlich der Arbeitgeber zur Ausübung aller vermögensrechtlichen Befugnisse"* —— 著作者も著作権も社員に残る）、英国では最初の権利者が（s.11(2)・著作者は社員のまま）動き、米国の職務著作では雇用者が著作者とみなされる（*"is considered the author"*）ままで、合意で動くのは権利の所有（*"owns all of the rights comprised in the copyright"*）だけである。ACD では、適用した人が、権利を持つ限りで Dedicator になる（1.4 §1.4・寄与は §2.6）ので、結論の向きは同じ。（2026-11-29・portfolio-72 の照合で、動くものを国ごとに分け、§1.4 の言い換えを本文に合わせた。）日本 15 条・独 69b 条の逐語は `rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt`、米国 §201(b) は `rounds/2026-11-19-us-17-usc-101-wmfh-106-201-snapshot.txt`（cornell の頁からの逐語の片・2026-11-19 に portfolio-72 が取得）、英国 s.11(2) の語は、別の AI（Muse）が legislation.gov.uk の現行版で確かめたと書く —— rounds/ に写しは無く、我々は照合していない。
