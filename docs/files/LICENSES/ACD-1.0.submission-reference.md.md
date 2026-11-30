@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-09-09
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
 
@@ -52,3 +52,7 @@ OSI 自身の却下理由リスト（§3c）／意図的な不在（§4）／ど
 - **審査者**: 具体的な質問への答えはここに在る。§3b は**我々自身が書いた反対論**である
 - **後任 AI**: 次に advisory を越えたら §3 系を切り出す（disposition は
   `file-size-budget.md` に事前に書いてある）。**事前計画から外れるときは、外れた理由をそこへ書く**
+
+## 2026-11-30 — 免責の書体と法的な顕著性
+
+大文字の箇所という観察と、法的な conspicuousness の充足の評価を分けた。Washington RCW 62A.1-201(b)(10) の事情全体・合理的な読み手・裁判所の判断という基準を参照し、適用法と実際の表示が未評価であることを明示する。凍結した ACD 本文は変えない。

@@ -134,11 +134,11 @@ cd が `submission-osd.md` の早見表の OSD 3 の行に「The second limb …
 | 再許諾 | *"nowadays sublicenses are generally disfavored in open source licenses and the better practice is that everyone is a direct licensee"*（Chestek 氏 2025-10-23）。対して上の Smith 氏 2026-01（*sublicense* が無いのは劣る） | 割れる。§4.6 が全員を直接の You とし、§4.1 が *sublicensable* も持つ —— 両方に応えるので変えない |
 | 限定句の繰り返し | *"The phrase "to the fullest extent permitted by applicable law" is surplusage too; it goes without saying that's the extent to which it can be enforced."*（Chestek 氏 2025-10-06・献呈型の PUWL） | **当たる。** *"to the fullest extent"* の型が §2.8・§3.1・§5.2・§5.3・§6.3・§6.4・§12.1・§12.4・§14.1・§14.2 に在る。1 か所にまとめれば足りる（逆側: §14 は各法域の強行法の上で働く語なので残す） |
 | 責任の制限 | OSC License の勧告文（2025-03）*"an attempt to disclaim liability that cannot lawfully be disclaimed might create greater liability than necessary for the copyright owner"* | **満たす。** §14.1 は除外できない責任を先に除く。縮約でこの除外を「法の許す限り」だけにすると当たりうる |
-| 目立つ免責 | *"The disclaimers are not made "conspicuous""*（Smith 氏 2025-12・MG0-2.0） | **満たす**（大文字） |
+| 目立つ免責 | *"The disclaimers are not made "conspicuous""*（Smith 氏 2025-12・MG0-2.0） | **書体を確認した範囲。** §13.1・§13.2・§14.1 は大文字。法的な顕著性の充足は未確認で、適用法と実際の表示の評価が要る（`submission-reference.md` §4c・2026-11-30 訂正） |
 | 献呈と許諾を 1 本に | *"I sort of feel like it is not necessarily fatal to have the two concepts together in a single "license,""*（Smith 氏 2024-12-18・PBZC。既に記録） | 支え。対の Chestek 氏 2025-10-06 *"You can't have it both ways"*（既に記録）は、権利を 1 つずつ留保した案への文 |
 | 版の固定 | *"Please do not ask for review until you have finalized your work."*（Chestek 氏 2026-06-23・Linkumori） | 段 6b の投稿の前に版を凍結する理由 |
 
-**読み。** ACD は「許諾の完全さ」「免責」「定義の語」では決める側の指摘を満たし、**「同じことを二度言う」「説明を条に置く」「前文が条を言い直す」「番号の無い段落」の 4 つで当たる**。どれも効果を変えずに直せる型で、0d の縮約の試作はこの 4 つを同時に外す。前の判断（F1・F2 の不採用、前文を残す判断）は、この通を見ていない段階のものなので、議題 12 で当て直す材料になる。
+**読み。** ACD は「許諾の完全さ」「定義の語」では決める側の指摘を満たすと読む。免責については、大文字という外観から法的な顕著性の充足までは結論しない。**「同じことを二度言う」「説明を条に置く」「前文が条を言い直す」「番号の無い段落」の 4 つで当たる**。どれも効果を変えずに直せる型で、0d の縮約の試作はこの 4 つを同時に外す。前の判断（F1・F2 の不採用、前文を残す判断）は、この通を見ていない段階のものなので、議題 12 で当て直す材料になる。
 
 **逆側。** (1) 念押しは、実際に付け忘れが欠陥になった歴史（errata E26・SELF-AUDIT §3r）への対処で、外すときは一般の 1 文が同じ誤読を閉じることを反例で確かめる。(2) Chestek 氏の指摘は copyleft・帰属型の長い案への文が多く、条件の無い道具に同じ重さで当たるとは限らない。(3) Nelson 氏 2020（*"It might go into a preamble"*）と Turner 氏 2020 は前文を許す側。
 
