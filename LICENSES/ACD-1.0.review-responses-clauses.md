@@ -408,12 +408,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 
 > **English:**
 >
-> It has social meaning and no legal effect, and Section 10.3 says which is
-> which. The reason for stating it that bluntly is that "please cite me" in a
-> README, sitting next to a licence, is routinely read as a term. If I want
-> credit and do not get it, that is a disappointment, not a breach — and a user
-> should be able to determine that from the licence rather than from my
-> temperament.
+> Section 10.3 addresses a request expressed by the Dedicator in respect of the Work. A citation request in a README communicates the author’s preference. Under ACD it creates no condition, however emphatic the wording. A reviewer assessing any separate undertaking should identify its parties and terms.
 
 **Q. §10.2 は、下流の写しからライセンスを剥がすことを許す。2015 年にこの性質は「理事会の方針判断を要する」と言われた。なぜもう 1 本承認すべきなのか。**（`against.md` #326 の合否・2026-11-15）
 
