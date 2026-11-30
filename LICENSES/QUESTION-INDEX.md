@@ -104,7 +104,7 @@ If your question is not here, that is our omission and worth saying on the list.
 | Question | Where |
 |---|---|
 | How do I apply it? | §16.1 — but see errata E1 for the SPDX line |
-| How do I write it in an SBOM while unregistered? | `faq.md` A10, A16 — `LicenseRef-ACD-1.0` |
+| How should an SPDX document identify a component actually released under ACD-1.4 while the identifier is unlisted? | Use the project-specific identifier `LicenseRef-ACD-1.4` and associate it with the matching [frozen text](ACD-1.4.txt). Reserve `LicenseRef-ACD-1.0` for a component carrying version 1.0. A scanner's detection of the family name alone does not establish the version. [§16.1](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L635-L646) [§16.2](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L648-L661) |
 | Can I relicense derivatives under anything? | Yes. `faq.md` A23 — and what that does *not* change upstream |
 | Multiple rightsholders? | `faq.md` A26 — each applies for what they hold; §2.7 keeps it honest |
 | Research and teaching? | `faq.md` A25 — nothing required, but licence terms are not citation norms |
