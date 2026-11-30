@@ -25,6 +25,8 @@ python3 .github/scripts/submission_gate.py ACD-1.4
 
 届いたことは公開アーカイブで確かめてから marker を書く (送信控えでなく・ゲート 10)。投稿の文はオーナーが書く (B14)。30 日は助言 (Chestek 氏 2026-01-23) であって規則ではない。
 
+拒否の道では、stub が通常の file として存在し `rounds/` の在庫表にも載ること、拒否と決定の日が判定日より未来でないこと、拒否以後の有効な `STAGE-6B-DECISION proceed` がちょうど 1 つあることを確かめる。複数の決定から最初の `proceed` だけを拾わない。確定前の `gate_6b` も同じ `rejection_problems` を使う。
+
 ## Change impact
 
 marker の形を変えたら `POSTED` / `REJECTED` の正規表現と Check 453c を同じ commit で直す。

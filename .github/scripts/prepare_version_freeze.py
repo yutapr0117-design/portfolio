@@ -667,17 +667,10 @@ def gate_6b(today: "datetime.date | None" = None) -> list[str]:
         # 拒否の道 (段 6b の (3)・50 の提案・2026-11-16): 拒否された投稿は届いていないので 30 日は数えない。拒否の stub
         #   (B14 の off-list の stub と同じ形・本文を置かない) が rounds/ に実在して在庫に載り、FROZEN.md の
         #   STAGE-6B-DECISION marker が拒否の日より後に「proceed」と決めていれば通す。判断が記録に残ることが条件
-        bad = []
+        from submission_gate import rejection_problems
         stub = re.search(r"(LICENSES/rounds/[\w.\-]+\.txt)", sec)
-        if not stub or not (ROOT / stub.group(1)).exists():
-            bad.append("拒否の stub の path が節に無いか、file が無い")
-        elif Path(stub.group(1)).name not in __import__("_lib_rounds_inventory").all_text(L / "rounds"):
-            bad.append(f"拒否の stub {Path(stub.group(1)).name} が rounds/ の在庫表 (INVENTORY-*.md) に無い")
-        dm = re.search(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b", (L / "FROZEN.md").read_text(encoding="utf-8"))
-        if not dm:
-            bad.append("FROZEN.md に STAGE-6B-DECISION の marker が無い (拒否の後に進むかの決定の記録)")
-        elif dm.group(1) < rej.group(1) or dm.group(2) != "proceed":
-            bad.append(f"STAGE-6B-DECISION が {dm.group(1)} {dm.group(2)} —— 拒否 ({rej.group(1)}) より後の proceed でない")
+        bad = rejection_problems(rej.group(1), stub.group(1) if stub else None,
+                                 (L / "FROZEN.md").read_text(encoding="utf-8"), today)
         return [f"段 6b (拒否の道): {x}" for x in bad]
     u = re.search(r"https://lists\.opensource\.org/pipermail/license-discuss_lists\.opensource\.org/(\d{4}-[A-Z][a-z]+)/\d+\.html", sec)
     if not u:
