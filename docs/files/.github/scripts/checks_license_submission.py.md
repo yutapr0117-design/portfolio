@@ -41,6 +41,8 @@ Check 472 は `renumber_refs.rewrite_regressions()` も呼び、版を名乗る�
   （`against.md` #189）
 - 移動は**逐語**で、条文ロジックは 1 バイトも変えていない
 
+Check 477 は貼り付け本文の Version 行で正本を選び、凍結ファイル冒頭の管理ヘッダを除いた本文を空白正規化して比べる。全版共通の表題だけで1.0を選ばない。未知版・語の改変・途中の切断は停止し、本文のない通常の投稿は対象外とする。`python3 -m doctest .github/scripts/checks_license_submission.py` で版別の正例と異常系を検証できる。
+
 ## Constraints
 
 - **`# ── N.` の section header と docstring inventory の bijection は Check 45 が強制する。**
