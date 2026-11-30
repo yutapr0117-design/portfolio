@@ -227,18 +227,23 @@ def run(ctx):
 
     # ── 493. 採用者の受け口のリンクが template へ解決すること (BLOCKING) ───────────────────
     from _lib_issue_form_schema import issue_form_problems, issue_form_regressions
+    from _lib_issue_templates import issue_template_examples, issue_template_problems
     _forms493 = ROOT / ".github" / "ISSUE_TEMPLATE"
-    _links493 = []
-    for _p493 in [ROOT / "README.md", *sorted((ROOT / "LICENSES").glob("*.md"))]:
-        _links493 += [(_p493.name, _t) for _t in re.findall(r"issues/new\?template=([\w.-]+)", _p493.read_text(encoding="utf-8"))]
-    _bad493 = [f"{_f} → {_t}" for _f, _t in _links493 if not (_forms493 / _t).is_file()]
-    for _t in {_t for _, _t in _links493 if (_forms493 / _t).is_file()}:
-        _body493 = (_forms493 / _t).read_text(encoding="utf-8")
-        _bad493 += [f"{_t}: {_why}" for _why in issue_form_problems(_body493)]
+    # query の先頭とファイル名の prefix だけで選ばない。%2E 以後が欠けた値や、
+    # template 以外の parameter が先に在る URL は、正規表現の部分読取で誤判定していた。
+    _n493, _bad493 = issue_template_problems(_forms493, [
+        (_p493.name, _p493.read_text(encoding="utf-8"))
+        for _p493 in [ROOT / "README.md", *sorted((ROOT / "LICENSES").glob("*.md"))]])
+    _probe_n493, _probe_bad493 = issue_template_examples()
+    if _probe_bad493:
+        _bad493.append(f"template query の自己対照 {_probe_n493} 条件が壊れた: {_probe_bad493}")
+    # (束ねで合流: 5850) 解決した template の form schema も読む。URL 解決 (5468) と schema (5850) は別の欠陥。
+    for _t in sorted(_forms493.glob("*.yml")):
+        _bad493 += [f"{_t.name}: {_why}" for _why in issue_form_problems(_t.read_text(encoding="utf-8"))]
     _bad493 += issue_form_regressions()
     check(
-        len(_links493) >= 2 and not _bad493,
-        f"Check 493: 採用者の受け口のリンク {len(_links493)} 件が template へ解決する",
+        _n493 >= 2 and not _bad493,
+        f"Check 493: 採用者の受け口のリンク {_n493} 件が template へ解決する",
         f"Check 493: 採用者の受け口が壊れている: {_bad493 or 'リンクが無い'}。GitHub は黙って空の issue 画面へ落とす",
         blocking=True,
     )
