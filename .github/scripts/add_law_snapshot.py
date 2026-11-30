@@ -8,6 +8,7 @@ rounds/README の在庫表の 1 行・runbook §9 の数を毎回手で揃えて
 **取得はこの道具の外で行う**: このリポジトリの自走では curl などの直接取得が許されていないので、各自が WebFetch で 1 条ずつ取得し、
 返った逐語の片を本文ファイルに書いてから、この道具で置く。だから写しは **バイト単位の写しではない** (道具がモデルを通して返す)。
 ヘッダの Form にそう書き、本文の sha256 は「この写しの本文」の hash (原文の hash ではない) と明記する。
+取得日時は --retrieved-at にタイムゾーンつきで渡す。保存した現在時刻を取得日時に読み替えない。
 PDF から手元で取り出したときは --pdf-tool でその道具を名指し、Form をモデルを通さない取り出しとして書く。--clauses は既定で作業中の
 草案の番号で、凍結した版の番号なら --clauses-of <版> (2026-11-30・7f)。--dry-run は書く前にヘッダを出す。
 
@@ -22,7 +23,7 @@ PDF から手元で取り出したときは --pdf-tool でその道具を名指�
 使い方:
     python3 .github/scripts/add_law_snapshot.py --slug us-17-usc-203-1201 --law "17 U.S.C. (United States Code, Title 17)" \\
         --url "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section203" --url "…section1201" \\
-        --articles "§203" "§1201" --by portfolio-9b --body /path/to/body.txt \\
+        --articles "§203" "§1201" --by portfolio-9b --body /path/to/body.txt --retrieved-at 2026-11-20T09:30:00Z \\
         --why "§2.2・§4.1 の irrevocable と §5.2(a) の技術的手段が当たる米国の法源。" --clauses "2.2" "4.1" "5.2" \\
         --row "**観測（17 U.S.C. §203・§1201・WebFetch の逐語の片で、バイト単位の写しではない）**" --who "米国法典" [--dry-run]
 """
@@ -189,7 +190,47 @@ def snapshot_draft(licenses: Path) -> Path:
     return candidates[0]
 
 
+def retrieval_time(value: str) -> datetime.datetime:
+    """取得済み資料の日時を UTC にする。保存日時・ローカルの時差は推測しない。
+
+    >>> retrieval_time('2026-11-20T09:30:05Z').isoformat()
+    '2026-11-20T09:30:05+00:00'
+    >>> retrieval_time('2026-11-21T00:30:05+09:00').isoformat()
+    '2026-11-20T15:30:05+00:00'
+    >>> retrieval_time('2026-11-20 09:30-05:00').isoformat()
+    '2026-11-20T14:30:00+00:00'
+    >>> retrieval_time('2026-11-20T09:30')
+    Traceback (most recent call last):
+        ...
+    argparse.ArgumentTypeError: 取得日時には時刻とタイムゾーンが必要 (例: 2026-11-20T09:30:00Z)
+    >>> retrieval_time('2026-11-20')
+    Traceback (most recent call last):
+        ...
+    argparse.ArgumentTypeError: 取得日時には時刻とタイムゾーンが必要 (例: 2026-11-20T09:30:00Z)
+    >>> retrieval_time('2026-02-30T09:30:00Z')
+    Traceback (most recent call last):
+        ...
+    argparse.ArgumentTypeError: 取得日時には時刻とタイムゾーンが必要 (例: 2026-11-20T09:30:00Z)
+    >>> retrieval_time('2026-11-20T09:30:00+09:99')
+    Traceback (most recent call last):
+        ...
+    argparse.ArgumentTypeError: 取得日時には時刻とタイムゾーンが必要 (例: 2026-11-20T09:30:00Z)
+    """
+    try:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)", value):
+            raise ValueError("日時の形が違う")
+        parsed = datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed.astimezone(datetime.timezone.utc)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("取得日時には時刻とタイムゾーンが必要 (例: 2026-11-20T09:30:00Z)") from exc
+
+
 def main(argv: list[str]) -> int:
+    if argv == ["--retrieval-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"retrieval self-test: {result.attempted - result.failed} passed / {result.failed} failed")
+        return int(bool(result.failed))
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
@@ -200,6 +241,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--articles", nargs="+", required=True, help="取得した条 (本文の区切りの見出しに在ること)")
     ap.add_argument("--by", required=True, help="取得したセッション (portfolio-30 など)")
     ap.add_argument("--body", required=True, help="条ごとに ===== 見出し ===== で区切った逐語の片のファイル")
+    ap.add_argument("--retrieved-at", required=True, type=retrieval_time,
+                    help="原資料を取得した日時 (例: 2026-11-20T09:30:00Z / 2026-11-20T18:30:00+09:00)。保存日時ではない")
     ap.add_argument("--why", required=True)
     ap.add_argument("--clauses", nargs="+", required=True,
                     help="この写しを当てる条 (2.2 4.1 …)。既定は作業中の草案の番号。凍結した版の番号なら --clauses-of でその版を名指す")
@@ -282,11 +325,11 @@ def main(argv: list[str]) -> int:
     text = (f"{urls}\n"
             f"Law: {o.law}\n"
             f"Articles: {', '.join(o.articles)} ({len(heads)} sections below; {verb_lines} lines of verbatim passages, {note_lines} note lines)\n"
-            + (f"Retrieved: {now.strftime('%Y-%m-%d %H:%M')} UTC by {o.by}, from the PDF at the Source, extracted locally with {o.pdf_tool}.\n"
+            + (f"Retrieved: {o.retrieved_at.strftime('%Y-%m-%d %H:%M:%S')} UTC by {o.by}, from the PDF at the Source, extracted locally with {o.pdf_tool}.\n"
                "Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running\n"
                "        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.\n"
                if o.pdf_tool else
-               f"Retrieved: {now.strftime('%Y-%m-%d %H:%M')} UTC by {o.by}, with the WebFetch tool, one page at a time.\n"
+               f"Retrieved: {o.retrieved_at.strftime('%Y-%m-%d %H:%M:%S')} UTC by {o.by}, with the WebFetch tool, one page at a time.\n"
                "Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim\n"
                "        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.\n")
             +
@@ -311,7 +354,8 @@ def main(argv: list[str]) -> int:
               "各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた")
     doc = (f"---\nfile: {rel}\naudience: ai, human (新卒), 監査人, 第三者全般\nlast-updated: {today}\n"
            f"canonical-ref: LICENSES/rounds/README.md (置き方の規約)\n---\n\n# {rel}\n\n## What\n\n"
-           f"{o.law} の {', '.join(o.articles)} を {today} に {acquisition}（{o.by}）。バイト単位の写しではない。\n\n"
+           f"{o.law} の {', '.join(o.articles)} を {o.retrieved_at.strftime('%Y-%m-%d %H:%M:%S')} UTC に {acquisition}（{o.by}）。"
+           f"この写しは {today} に保存した。バイト単位の写しではない。\n\n"
            f"## Why\n\n{o.why}（当てる条: {applied}）\n\n"
            f"## How\n\n{method}（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・"
            "取得した条・本文の sha256 を書いてある。\n\n## Constraints\n\n写しは道具を通ったもので、片と片の間に語が無いとは保証しない。"

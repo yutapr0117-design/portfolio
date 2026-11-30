@@ -51,3 +51,7 @@ Check 489 は `find_quote_retractions.py --self-test-sources` の一時mbox11対
 
 ### For third parties / auditors
 - 各 PR で `npm run verify` exit 0・自己整合 Check 45/70/105 が monolith + 27 split module 横断で緑（Phase 30 で 6,965→6,840）。抽出前後の全 check 出力 diff で byte-equivalence を実証。
+
+## 2026-11-30: 法源を取得した日時
+
+Check 489 から `add_law_snapshot.py --retrieval-self-test` を実行する。取得日時は明示的な入力を UTC に直し、保存時刻で置き換えない。時差で UTC の日付が変わる対照と、時差の無い入力・実在しない日付を止める対照を含む。

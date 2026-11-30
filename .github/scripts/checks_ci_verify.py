@@ -407,6 +407,7 @@ def run(ctx):
     _sc489 = ROOT / ".github" / "scripts"
     _draft489 = f"LICENSES/ACD-{_mqd489._current_draft_version()}-DRAFT.txt"
     _tools489 = (
+        (["add_law_snapshot.py", "--retrieval-self-test"], r"retrieval self-test: [1-9]\d* passed / 0 failed"),
         # 言い換えの表の範囲・列・小項の展開 (2026-12-01・#5001 の案): 範囲を両端だけに縮める退行は表の行数が少し減るだけで黙る
         (["paraphrase_sheet.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["record_read.py", "--self-test-target"], r"target self-test: 7 passed / 7"),
