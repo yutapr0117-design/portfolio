@@ -46,3 +46,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ### For third parties / auditors
 - 各 PR で `npm run verify` exit 0・自己整合 Check 45/70/105 が monolith + 27 split module 横断で緑（Phase 30 で 6,965→6,840）。抽出前後の全 check 出力 diff で byte-equivalence を実証。
+
+## 2026-11-30: SPDX の版の同一性
+
+Check 489 から `generate_spdx_license_xml.py --identity-self-test` を実行する。出典のファイル名、Version、任意の Short identifier、指定した版の不一致を止め、本文中の過去の版への参照は許容する。

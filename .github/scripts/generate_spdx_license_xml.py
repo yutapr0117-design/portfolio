@@ -180,6 +180,36 @@ NOTES = """      A dedication and an independent licence, written for works that
 NOTES_1_5 = NOTES.replace("section 8.4", "section 2.3").replace("section 10.1", "section 4.1").replace("section 7.2", "section 2.2")
 
 
+def source_identity_problem(source_id: str, version_line: str, source: str,
+                            requested_version: str) -> str | None:
+    r"""出力の名・本文の版・任意の短い識別子を同じ版に結び付ける。
+
+    >>> source_identity_problem('ACD-9.9', 'Version 9.9', 'Short identifier: ACD-9.9\nPREAMBLE\n', '9.9') is None
+    True
+    >>> source_identity_problem('ACD-9.9', 'Version 9.8', 'Short identifier: ACD-9.9\nPREAMBLE\n', '9.9') is not None
+    True
+    >>> source_identity_problem('ACD-9.9', 'Version 9.9', 'Short identifier: ACD-9.8\nPREAMBLE\n', '9.9') is not None
+    True
+    >>> source_identity_problem('ACD-9.8', 'Version 9.9', 'PREAMBLE\n', '9.9') is not None
+    True
+    >>> source_identity_problem('ACD-9.9', 'Version 9.9', '1. DEFINITIONS\nA historical ACD-9.8 reference.\n', '9.9') is None
+    True
+    >>> source_identity_problem('ACD-9.9', 'Version 9.9', 'PREAMBLE\nShort identifier: ACD-9.8\n', '9.9') is None
+    True
+    >>> source_identity_problem('ACD-9.9', 'Version 9.9', 'Short identifier: ACD-9.8\n' + '-' * 80 + '\nVersion 9.9\nPREAMBLE\n', '9.9') is None
+    True
+    """
+    expected = f"ACD-{requested_version}"
+    if source_id != expected or version_line != f"Version {requested_version}":
+        return f"出典の file 名 {source_id}・見出し {version_line!r}・指定した版 {expected} が一致しない"
+    titled = source.split("\n" + "-" * 80 + "\n", 1)[-1]
+    front = re.split(r"(?m)^(?:PREAMBLE|1\. DEFINITIONS)\b", titled, maxsplit=1)[0]
+    identifiers = [line.strip() for line in front.splitlines() if line.strip().startswith("Short identifier:")]
+    if identifiers and identifiers != [f"Short identifier: {expected}"]:
+        return f"本文の Short identifier {identifiers!r} が出典の版 {expected} に一意に定まらない"
+    return None
+
+
 def build() -> str:
     spdx_id, url, _rel = _meta()
     src = SRC.read_text(encoding="utf-8")
@@ -194,6 +224,9 @@ def build() -> str:
     _titled = src[_head.index(_sep) + len(_sep):] if _sep in _head else src
     _tl = [l.strip() for l in _titled.splitlines() if l.strip()]
     title, version_line = _tl[0], _tl[1]
+    problem = source_identity_problem(spdx_id, version_line, src, VERSION)
+    if problem:
+        raise ValueError(problem)
     # SPDX の name は版数まで含めるのが慣例 (例: "Creative Commons Zero v1.0 Universal")。
     # 識別子側は ACD-1.0 なので、name も "…… 1.0" まで書かないと一覧で版が判らない。
     full_name = f"{title} {version_line.split()[-1]}"
@@ -238,7 +271,16 @@ def build() -> str:
 
 
 def main() -> int:
-    xml = build()
+    if "--identity-self-test" in sys.argv:
+        import doctest
+        result = doctest.testmod()
+        print(f"identity self-test: {result.attempted - result.failed} passed / {result.failed} failed")
+        return int(bool(result.failed))
+    try:
+        xml = build()
+    except ValueError as error:
+        print(f"ERROR: {SRC.relative_to(ROOT)}: {error}", file=sys.stderr)
+        return 2
     changed = not OUT.exists() or OUT.read_text(encoding="utf-8") != xml
     if "--check" in sys.argv:
         if changed:

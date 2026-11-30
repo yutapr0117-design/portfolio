@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/generate_spdx_license_xml.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.spdx.xml / .github/scripts/generate_status.py
 ---
 
@@ -26,17 +26,17 @@ SPDX への収録が受理されると提出者は **XML とテストテキス�
 
 ## How (usage)
 
-識別子と canonical URL は**決め打ちせず `LICENSE` の 2 行から導出**する:
-
-    SPDX-License-Identifier: ACD-1.0
-    Full text: LICENSES/ACD-1.0.txt
-
-Check 444 と同じ単一ソースなので、path を変えても生成器と Check が同時に追従する。
+識別子と canonical URL は、`--version N.M` で選んだ出典 `LICENSES/ACD-N.M.txt` の path から導く。
+リポジトリに適用中の版 (`LICENSE`) を替えても、過去の版の XML が別の版を名乗らない。
+本文の `Version N.M` と、あれば `Short identifier: ACD-N.M` も同じ版であることを生成前に確かめる。
 
 `notes` は 1.0 だけ凍結された文を使い、1.1 以降は今の主張を述べる。出力は SPDX の `ListedLicense.xsd` で検証できる（`xmllint --noout --schema`）。2026-11-07 に 1.0 と予行の 1.4 が通った。
 
 ## Constraints
 
+- 出典の file 名・本文の `Version`・任意の `Short identifier` が指定した版に一致しなければ、XML を書く前に止まる。
+  `ACD-1.5.txt` の中身が `Version 1.4` のままでも旧版は `licenseId="ACD-1.5"` を作れた。
+  本文の過去の版への参照は識別子の宣言と混同しない。`--identity-self-test` はこの対照を行い、Check 489 からも回す。
 - **`<optional>` / `<alt>` によるマッチング緩和は使わない。** ACD-1.0 §16.4 が
   「識別子は一つの固定テキストを指す」と定めており、変異を許す表現はその設計と矛盾する。
 - **preamble を落とさない。** informative だが SPDX のテキスト一致は file 全体で行われる。
