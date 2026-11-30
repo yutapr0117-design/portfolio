@@ -223,9 +223,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > alongside it, and Section 4.6 confirms that terms You add govern what You give and do not
 > narrow what the Dedicator has already given.
 >
-> **10. Licence must be technology-neutral.** No term depends on a technology,
-> interface or medium. Section 2.3 requires no click-through or other act of
-> assent.
+> **10. Licence must be technology-neutral.** Section 4.2 allows redistribution in any medium and by any means. Section 2.3 requires no click-through or other acceptance step. ACD names technologies such as robots directives in §6.2, but holding the permission requires no particular interface or signalling protocol.
 
 **なぜこう答えるか**: OSD 6 が最大の誤読ポイントである。近年この種のリストに来る「AI を扱うライセンス」の大半は**制限**（学習禁止・用途制限）であり、レビュアはその前提で読み始める。**「§6 は許諾であって制限ではない」を OSD 6 の項で先に言う**のが最も効く。OSD 8 については「本文とプロジェクトへの適用宣言が別ファイルであり、それが機械強制されている」という事実が強い（Check 441 の「プロジェクト固有要素ゼロ」）。
 
