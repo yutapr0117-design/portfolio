@@ -1,8 +1,8 @@
 ---
 file: .github/scripts/add_round.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
-canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/sync_stated_counts.py (runbook §9 の数を書き直す)
+last-updated: 2026-11-30
+canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/sync_stated_counts.py (ドシエの語数・件数を書き直す)
 ---
 
 # .github/scripts/add_round.py
@@ -15,8 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 2. ヘッダ（Source / Retrieved / Messages / Senders / Position）と `----- begin verbatim -----` を書き、選んだ通をそのまま続ける。Retrieved の日付は月の写しの更新日時。
 3. 1,000 行を越えるなら止め、800 行を越えるなら警告する。
 4. `docs/files/` の mirror の雛形を `--what` / `--why` で書く。
-5. `rounds/README.md` の在庫表に、日付の位置で 1 行差し込む。
-6. 新しい 2 file を `git add` し、`sync_stated_counts.py --apply` で runbook §9 の追跡ファイルの数を書き直す。
+5. `rounds/INVENTORY-*.md` の年の帯に合う在庫表へ、日付の位置で 1 行差し込む。
+6. 新しい 2 file を `git add` し、`sync_stated_counts.py --apply` でドシエの語数・件数を同期する。
 
 `--dry-run` は何も書かない。
 
@@ -39,6 +39,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 
 道具は、件名の折り返しをつなぎ、MIME を復号し、`[License-discuss]` と `Re:` を外してから照らす。Date は空白をつぶしてから照らし、`--needle` で 1 通に絞る。`--month` は複数指定できる。
 
+ヘッダと `--needle` の照合だけは改行・空白を正規化する。字下げされた `>` の引用行も本人の決め手に使わない。保存する通は LF / CRLF、末尾の改行の有無と本数、UTF-8 で復号できない bytes を保つ。`python3 -m doctest .github/scripts/add_round.py` で CRLF の折り返しヘッダと字下げ引用の対照を実行できる。
+
 ## How (usage)
 
 ```bash
@@ -50,13 +52,13 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 
 ## Constraints
 
-- 通は丸ごと置く（`kept whole`）。引用を切り詰めない。既存の受領文の約半数は、末尾の長い引用を切り詰めて置いている。道具が切り出す通は、末尾の空白を除けば月の写しの通と同じである（既存 61 件のうち、通が丸ごとの 30 件で照合した）。
+- 通は丸ごと置く（`kept whole`）。引用も末尾の空白も切り詰めない。選んだ通の byte 列をそのまま連ねて保存する。既存の受領文は書き換えない。
 - 置く先が既に在れば止まる。上書きしない。
 - 引用で 1,000 行を越える通は、置かずにアーカイブの月を引く（rounds/README 規則 6）。その判断は人が行う。
 
 ## Change impact
 
-- `rounds/README.md` の在庫表の行の形（`| YYYY-MM | \`list\` | … | \`file\` |`）を変えると、差し込みの位置がずれる。
+- `rounds/INVENTORY-*.md` の在庫表の行の形（`| YYYY-MM | \`list\` | … | \`file\` |`）を変えると、差し込みの位置がずれる。
 
 ## Audience-specific notes
 
