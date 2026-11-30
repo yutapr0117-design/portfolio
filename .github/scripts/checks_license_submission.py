@@ -234,7 +234,7 @@ def run(ctx):
             #   and 9")。欠落は議論の不成立を招く (`against.md` #97)。明言はオーナーの言葉で書く (§A.1)
             ("OSD affirmation (3/5/6/9)", r"affirmation.*Open Source Definition.*OSD 3, 5, 6 and 9", r"\S"),
             # 委員長は BOS Public License の提出に対し、欠けている項目のうちこの 1 件だけを名指しした (2026-07-23・§1.75)
-            ("legal review", r"legal review", r"None"),
+            ("legal review", r"legal review", r"[0-9A-Za-z\u3040-\u30ff\u4e00-\u9fff]"),
             ("projects using it", r"^Projects that use it$", r"https://"),
             ("steward contact", r"^Steward and contact$", r"\S"),
             # 答えが「無い」項目ほど書き落としても自然に読めるので機械で縛る (`review-precedents.md` §1.76)
@@ -248,6 +248,15 @@ def run(ctx):
         _i463 = _t463.find("### B.0 Facts for the owner's message")
         _j463 = _t463.find("### B.1 ", _i463 + 1) if _i463 >= 0 else -1
         _bad463 = [f"事実欄の空欄対照: {_case}" for _case in submission_fact_failures()]
+        # レビューの有無を開示する項目であって、答えを None に固定する項目ではない。
+        # 実際に表へ適用する条件を対照し、現在の不在も、将来の具体的な開示も通す。
+        _legal463 = next(_fact for _name, _left, _fact in _req463 if _name == "legal review")
+        for _value, _want in (("None. No lawyer has drafted or reviewed any version", True),
+                              ("Independent counsel reviewed this version; report gives the scope and findings", True),
+                              ("弁護士のレビューを受けた。対象版と報告書の所在を記す", True),
+                              ("", False), (" \t ", False), ("—", False)):
+            if bool(re.search(_legal463, _value)) != _want:
+                _bad463.append("legal-review 開示の正負対照が失敗 (不在を必須にせず、空欄は認めない)")
         if _i463 < 0 or _j463 < 0:
             _bad463.append("§B.0 (Facts for the owner's message) / §B.1 の見出しが見つからない (材料と参考資料の境界が失われている)")
         else:
