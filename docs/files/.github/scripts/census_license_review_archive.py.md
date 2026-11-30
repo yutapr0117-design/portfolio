@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/census_license_review_archive.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.87 (測定結果) / LICENSES/ACD-1.0.against.md #84 / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md B2
 ---
 
@@ -33,6 +33,8 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.87 (測定結果) / LICENSE
 
 - 索引は **`.txt.gz` へリンクしている。`.txt` で探すと 0 件になる**（初版で実際にそうなった）。
   月次 mbox 自体は `.txt` で取れる。
+- **索引にある全月を読めて初めて集計する。** 月の欠落・取得失敗・空や重複した索引・読めない mbox があれば終了 2 で停止し、返信ゼロ率などの集計を表示しない。返信のある月だけ欠けると、部分的な資料から返信ゼロ 100% を作れてしまうため。`--fetch` でも HTML や空の取得結果は月次キャッシュへ保存しない。
+- **件名は各通のヘッダ内の一意な `Subject` だけを読む。** 折返しと大文字小文字を扱い、本文の `Subject:` や通常の `From` 行を投稿にしない。ヘッダと本文の境界がない通、件名が欠ける通、複数の件名がある通は全期間の測定を停止する。
 - **件名の encoded-word（`=?utf-8?q?…?=`）を復号してからスレッドをまとめる。**
   **これを忘れると、同じスレッドが複数に割れる。** 2026-09-15 の初版はこれを欠いており、
   提出スレッドを **105 → 99**、返信ゼロを **12 → 10** と過少に数えた。
@@ -56,7 +58,7 @@ python3 .github/scripts/census_license_review_archive.py --fetch
 
 - **⚠ これは `license-review` の数である。** 我々の 2026-08-26 の投稿は **`license-discuss`** に
   在るので、**この基準率を我々の沈黙に直接当ててはならない。** 別のリストの別の母集団。
-- **CI には入れない（意図的）。** 199 か月分の取得が要る。
+- **全期間の取得・集計は CI には入れない（意図的）。** 199 か月分の取得が要る。外部取得をしないヘッダ復号の対照だけを CI で実行する。
 - **取得した月次 mbox は `rounds/` に置かない。** `rounds/` は「何と言われたか / 何と言ったか」の
   記録であって、**読んだものの置き場ではない**（`rounds/README.md`）。
   **証拠を持つのではなく、到達手順を持つ。**
@@ -67,6 +69,7 @@ python3 .github/scripts/census_license_review_archive.py --fetch
 - 判定（厳しい / 緩い）を変えたら **`review-corpus.md` §1.87 の数も同じ commit で測り直す。**
   **数字だけ動かして定義を据え置くと、`measure_clause_clarity.py` が直した当の欠陥
   （方法が記録されていない数字）を作り直すことになる。**
+- 全月の取得を確認する今回の停止条件は、過去の保存済み測定値の再測定ではない。この鏡の過去のレンジと件数は据え置き、現在の取得結果として表示しない。
 
 ## Audience-specific notes
 

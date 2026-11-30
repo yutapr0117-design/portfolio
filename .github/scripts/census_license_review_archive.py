@@ -27,6 +27,7 @@ import argparse
 import collections
 import email.errors
 import email.header
+import email.parser
 import os
 import re
 import statistics
@@ -64,30 +65,73 @@ _MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augu
 
 def _chrono(m):
     y, _, name = m.partition("-")
-    return (int(y), _MONTHS.index(name) if name in _MONTHS else 99)
+    if not re.fullmatch(r"\d{4}", y) or int(y) == 0 or name not in _MONTHS:
+        raise ValueError(f"月次アーカイブ名を読めない: {m!r}")
+    return (int(y), _MONTHS.index(name))
+
+
+def message_subjects(blob):
+    r"""mbox の各通のヘッダだけを読む。本文の Subject を別の通にしない。
+
+    >>> sample = 'From a@example.org Thu Jan 1 00:00:00 2026\nSubject: For Approval:\n Example\n\nSubject: This is body text.\n'
+    >>> message_subjects(sample)
+    ['For Approval: Example']
+    >>> message_subjects('Subject: A page is not an mbox\n\nBody')
+    Traceback (most recent call last):
+    ...
+    ValueError: 月次アーカイブの mbox 境界を読めない
+    >>> message_subjects('From a@example.org Thu Jan 1 00:00:00 2026\nFrom: a@example.org\n\nSubject: Quoted submission')
+    Traceback (most recent call last):
+    ...
+    ValueError: 件名を一意に読めない通がある: 1
+    """
+    blob = blob.replace("\r\n", "\n").replace("\r", "\n")
+    envelope = re.compile(r"^From .*\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b.*$", re.M)
+    starts = list(envelope.finditer(blob))
+    if not starts or blob[:starts[0].start()].strip():
+        raise ValueError("月次アーカイブの mbox 境界を読めない")
+    subjects = []
+    for i, start in enumerate(starts):
+        msg = blob[start.end() + 1:starts[i + 1].start() if i + 1 < len(starts) else len(blob)]
+        head, boundary, _ = msg.partition("\n\n")
+        if not boundary:
+            raise ValueError(f"ヘッダと本文の境界が無い通がある: {i + 1}")
+        parsed = email.parser.Parser().parsestr(head, headersonly=True)
+        values = parsed.get_all("Subject", [])
+        if len(values) != 1 or not values[0].strip():
+            raise ValueError(f"件名を一意に読めない通がある: {i + 1}")
+        subjects.append(" ".join(values[0].split()))
+    return subjects
 
 
 def load(ms, fetch):
+    if not ms or len(set(ms)) != len(ms):
+        raise ValueError("索引の月が空か重複している")
+    for m in ms:
+        _chrono(m)
     os.makedirs(CACHE, exist_ok=True)
     rows = []
     for m in ms:
         path = os.path.join(CACHE, m + ".txt")
-        if not os.path.exists(path):
+        fetched = not os.path.exists(path)
+        if fetched:
             if not fetch:
-                continue
-            try:
-                d = urllib.request.urlopen(
-                    urllib.request.Request(BASE + m + ".txt", headers={"User-Agent": UA}),
-                    timeout=90).read().decode("utf-8", "replace")
-                open(path, "w", encoding="utf-8").write(d)
-            except Exception as exc:  # noqa: BLE001
-                print("FETCH FAILED", m, exc, file=sys.stderr)
-                continue
-        blob = open(path, encoding="utf-8", errors="replace").read()
-        for msg in re.split(r"\nFrom ", blob):
-            s = re.search(r"^Subject: ([^\n]+(?:\n[ \t][^\n]+)*)", msg, re.M)
-            if s:
-                rows.append((m, " ".join(s.group(1).split())))
+                raise ValueError(f"索引に在る月のキャッシュが無い: {m} (--fetch で取得)")
+            with urllib.request.urlopen(
+                urllib.request.Request(BASE + m + ".txt", headers={"User-Agent": UA}), timeout=90
+            ) as response:
+                blob = response.read().decode("utf-8", "replace")
+        else:
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                blob = fh.read()
+        try:
+            subjects = message_subjects(blob)
+        except ValueError as exc:
+            raise ValueError(f"{m}: {exc}") from exc
+        if fetched:
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(blob)  # 取得に成功し、通を読めた月だけを保存する。
+        rows.extend((m, subject) for subject in subjects)
     return rows
 
 
@@ -135,8 +179,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true")
     args = ap.parse_args()
-    ms = months()
-    rows = load(ms, args.fetch)
+    try:
+        ms = months()
+        rows = load(ms, args.fetch)
+    except (OSError, ValueError, email.errors.MessageError) as exc:
+        print(f"STOP: 全期間の提出統計を測定できない: {exc}", file=sys.stderr)
+        return 2
     if not rows:
         print("no messages — run with --fetch", file=sys.stderr)
         return 1

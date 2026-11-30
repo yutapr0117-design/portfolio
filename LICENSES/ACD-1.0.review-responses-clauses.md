@@ -123,8 +123,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > *"die gesetzlich vorgesehene Form (Maschinenlesbarkeit)"*, the form the statute
 > requires. Section 6.2 addresses both: it declines to read a signal attached to
 > the Work as a Reservation whoever placed it, so far as the Dedicator's own rights are concerned, and it does so whether or not the
-> signal is machine-readable — which is wider than UrhG 44b 条 3 項 (`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`), since that
-> provision only reaches machine-readable reservations.
+> signal is machine-readable. [UrhG section 44b(3)](https://www.gesetze-im-internet.de/urhg/__44b.html) (`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`, which quotes Absatz 2 Satz 1 and Absatz 3 in full) makes the absence of a rightsholder reservation a prerequisite for the uses in section 44b(2), first sentence, and its second sentence requires a reservation to be machine-readable for works available online. That form requirement is not stated for every work. ACD-1.4 §6.2 states the Dedicator's position irrespective of a signal's form; the comparison must retain the statute's online-work qualification.
 >
 > **Three qualifications belong in the same answer.** The decision is **not
 > final**: the Senat admitted a Revision to the Bundesgerichtshof. What I have
@@ -543,7 +542,7 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 働くか**の対応づけだけである。
 
 
-**Q. §11.4 の第 2 文（1.4 の *"It reaches nothing else"*、1.5 草案は 6.1 で、黙示では何も与えないと述べる）は何のために在るのか。付与していないものを付与しないと言う必要は無いのでは。**
+**Q. §11.4 の第 2 文（1.4 の *"It reaches nothing else"*、1.5 草案は 6.1 で、本文の語が与えるものを超えては黙示に何も与えないと述べる）は何のために在るのか。付与していないものを付与しないと言う必要は無いのでは。**
 
 問いの元は Pamela Chestek 氏 2022-07-04（`license-review`・Open Logistics License の審査）—— 黙示の許諾を外す文について *"What is this sentence designed to do?"*、[*"It's not necessary to say that there is no grant of what is not granted."*](rounds/2022-04-license-review-open-logistics-license-observed-2of15.txt#L176-L177)（portfolio-d7 の採掘・5e が回した）。
 
