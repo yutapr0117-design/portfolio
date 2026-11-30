@@ -115,7 +115,9 @@ scope.
 I license a model?* If that is the question, OpenMDW is the better instrument today — it names
 the artefacts a model release consists of, it has an institutional steward, and it has been
 through counsel. ACD's question is *how do I release any work so that machine processing of
-it is unencumbered?*, and it reaches models only because a model is a work.
+it is unencumbered?*, and it reaches a model either as a Work released under it or, through §6.4 and §8.4,
+as something resulting from Computational Use of a Work (2026-11-30: this sentence said "only because a model is a work",
+which does not hold for ACD-1.4).
 
 **Where their coverage exceeds ours.** OpenMDW licenses **trade secret rights** expressly;
 ACD-1.4's Covered Rights (§1.5) do not name them, and whether "any right of similar effect" reaches them
@@ -125,8 +127,9 @@ effect was itself questioned in OpenMDW's review, so the point is contested, not
 
 **Where ours differs.** ACD-1.4 imposes no condition upon a recipient in respect of the Work (§10.1),
 where OpenMDW requires the agreement and notices to be retained and MG-BY requires attribution and
-a modification notice. ACD-1.4 has no patent retaliation (§8.2), where OpenMDW and MG-BY terminate on suit — deliberate, since a
-termination trigger is a condition, but many reviewers regard defensive termination as a feature.
+a modification notice. ACD-1.4 has no patent retaliation (§8.2), where OpenMDW and MG-BY terminate on suit — the absence follows from the structure
+(§8.2: a retaliation provision would be a condition, and §10.1 admits none), but many reviewers regard defensive
+termination as a feature.
 And ModelGo **excludes** models derived by distillation or synthetic data generation from its
 Derivative Materials, where ACD-1.4 §8.4 grants toward "any model, parameter set, weight,
 embedding, output, or other data" resulting from Computational Use of the Work. That last axis is where the three are genuinely in
@@ -615,12 +618,12 @@ else would plausibly reach for it.
 
 | Property | How to check | Result |
 |---|---|---|
-| No project, author, domain or URL appears in the licence body | `grep -icE "yokoi\|portfolio\|github\|https?://" LICENSES/ACD-1.0.txt` | **0** |
-| No placeholder or replaceable text in the operative clauses (`<year>`, `[name]`, templates) | `grep -cE "<[^>]+>\|\[year\]\|\[name\]\|YYYY" LICENSES/ACD-1.0.txt` | **1** — the only hit is §16.1's recommended-notice template *"Full text: &lt;location of this file&gt;"*, a blank the adopter fills in **their own notice**, not in the licence; the licence text itself is never edited. *(Corrected 2026-09-24: this row used `<[a-z]+>`, which cannot match a multi-word placeholder, and reported **0**. Our own `spdx.xml` marks that blank as an `<alt>` variable.)* |
-| Defined terms are generic role names, not identities | `"Work"`, `"You"`, `"Your"`, `"Dedicator"`, `"Contribution"`, `"Dedication"`, `"Reservation"` | 7 terms, none naming a person or project |
-| The application declaration is a separate file | `LICENSE` carries `SPDX-License-Identifier` and a path; `LICENSES/ACD-1.0.txt` is the generic instrument | Applied **by reference**, never by editing |
+| No project, author, domain or URL appears in the licence body | `grep -icE "yokoi\|portfolio\|github\|https?://" LICENSES/ACD-1.4.txt` | **0** (the same in ACD-1.0, measured 2026-11-30) |
+| No placeholder or replaceable text in the operative clauses (`<year>`, `[name]`, templates) | `grep -cE "<[^>]+>\|\[year\]\|\[name\]\|YYYY" LICENSES/ACD-1.4.txt` | **1** (the same in ACD-1.0, measured 2026-11-30) — the only hit is §16.1's recommended-notice template *"Full text: &lt;location of this file&gt;"*, a blank the adopter fills in **their own notice**, not in the licence; the licence text itself is never edited. *(Corrected 2026-09-24: this row used `<[a-z]+>`, which cannot match a multi-word placeholder, and reported **0**. Our own `spdx.xml` marks that blank as an `<alt>` variable.)* |
+| Defined terms are generic role names, not identities | every term defined in the form `"…" means`, including a lower-case *the* (`grep -oE '"[A-Za-z][A-Za-z -]*" means' LICENSES/ACD-1.4.txt \| sort -u`) | **11** in ACD-1.4 — Computational Use, Contribution, Covered Rights, Dedication, Dedicator, Machine-Generated Material, Moral Rights, Reservation, Work, You, and *the Steward* (§16.5, a role defined for §16.4); 10 in ACD-1.0, which has no Steward. None names a person or project. *(Corrected 2026-11-30: this row listed 7, counting "Your" — which is construed, not defined — and leaving out Covered Rights, Moral Rights, Computational Use and Machine-Generated Material.)* |
+| The application declaration is a separate file | `LICENSE` carries `SPDX-License-Identifier: ACD-1.4` and the path `LICENSES/ACD-1.4.txt`, the generic instrument | Applied **by reference**, never by editing |
 
-The practical consequence: adopting ACD-1.0 requires **no edit to the licence text at all**. That
+The practical consequence: adopting ACD-1.4 requires **no edit to the licence text at all**. That
 is a stronger form of reusability than licences that must be filled in with a name and a year,
 and it is why the text is byte-identical for every adopter.
 
