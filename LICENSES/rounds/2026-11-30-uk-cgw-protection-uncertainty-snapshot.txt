@@ -1,0 +1,20 @@
+Source: https://www.legislation.gov.uk/ukpga/1988/48/section/1
+        https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence
+Law: Copyright, Designs and Patents Act 1988; UK Government Report on Copyright and Artificial Intelligence (2026)
+Articles: section 1, Section I (2 sections below; 2 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-11-30 15:17 UTC by ChatGPT-legal-review, with search_service web open of official legislation and the GOV.UK report.
+Form: NOT A BYTE COPY. Short verbatim passages were transcribed from tool output; explicitly marked notes are our paraphrases.
+        This is not a complete copy of either source. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 372b471d527fb2c7a9e4a811a52041bace7babb4c95801c6fea24b3b2fb3ec77 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 9.2, 9.3 (ACD-1.5 draft Sections 3.2)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright, Designs and Patents Act 1988 section 1 (protected works and qualification) =====
+"original literary, dramatic, musical or artistic works"
+(Note) The official revised section was read by search_service web open on 2026-11-30. Subsection (1)(a) specifies originality for these categories, and subsection (3) also requires the Part's qualification conditions to be met. Section 9(3)'s deemed-author provision does not by itself state that every wholly machine-generated output satisfies those conditions. This is a paraphrase, not a ruling on ACD or any particular output.
+
+===== Report on Copyright and Artificial Intelligence (18 March 2026), Section I: Legal scope of computer-generated works protection =====
+"unclear in the absence of case law"
+(Note) This UK government policy report was read directly on GOV.UK on 2026-11-30. Section I identifies uncertainty over how an original but wholly machine-authored work would be defined, given the relation between the originality requirement and CDPA section 9(3). It also considers it unlikely that a court would treat the provision as having no possible effect. This is the government's assessment, not a judicial holding. The report's proposed removal of the provision is not enacted repeal; the current official section 9 still contains subsection (3). These are paraphrases.

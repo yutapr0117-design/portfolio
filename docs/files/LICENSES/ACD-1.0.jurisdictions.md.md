@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -45,7 +45,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 - 役割タグ: `license`, `jurisdictions`, `question-map`, `no-legal-conclusions`, `non-normative`
 - **「確立していないこと」の節を削らない。** 断定へ書き換えたくなるが、それが Q10 で警告した失敗そのものである。
 - **条文番号を増やさない。** 増やすなら一次資料で確認したうえで、確認した旨を書くこと。
-- 英国の computer-generated works の記述は **§9.2 が両方向（権利が無い場合／ある場合）を書いてあるので利用者の立場が変わらない**、という論法が要点。ここを削ると §9 の設計意図が伝わらなくなる。
+- 英国の computer-generated works の記述は、著作者の擬制と個別の出力の保護要件を区別する。§9 は権利の有無の両方を扱う設計であり、英国で特定の出力が必ず保護されるという証明ではない。
 
 ### For human engineers（新卒レベル）
 
@@ -54,3 +54,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 ### For third parties / auditors
 
 本書は**結論を書いていない**。各節に「確立していないこと」があり、末尾に 4 点の限界（法的レビュー未了 / 問いの所在であって結論ではない / 法は動く / 訂正を歓迎）が明示されている。監査上は、この姿勢が `READY-TO-SUBMIT.md`「残る弱点」1 および想定問答 §4-A1 と一貫していることを見ればよい。
+
+## 2026-11-30 の機械生成物の保護の区別
+
+英国の擬制規定だけから同一材料の権利成立を断言した §7b を訂正した。現行法の保護要件と政府報告の不確実性を明示し、ACD §9 の説明を権利の有無の両方を扱う設計へ戻す。政府の撤廃提案は成立済みの法律とは扱わない。

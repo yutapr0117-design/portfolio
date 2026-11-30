@@ -520,8 +520,7 @@ obtain a remuneration for such lending**"*。
 権利が存在しうる**。§9.2 は「存在しなければ何も足さず何も奪わない／**存在すれば §3〜§8 と
 §12 が全面適用される**」と両方向を書いてあるので、この違いで利用者の立場は変わらない。
 
-**確立していないこと**: 当該規定の適用範囲・存続期間の扱い・生成 AI への当てはめは議論が
-続いている。**本書はその議論に立ち入らない。**
+**確立していないこと**: 生成 AI の個別の出力が保護要件を満たすかは、著作者の擬制だけからは決まらない。§7b で現行条文と英国政府報告の示す不確実性を分ける。
 
 **§14.1（T82 の後）と UCTA —— 規制は事業上の責任に限られる（2026-11-16 追記・portfolio-30・条文は `rounds/2026-11-16-ucta-1977-s1-s2-legislation-gov-uk-snapshot.txt`・我々の読み）**: UCTA 1 条 3 項は、2〜7 条を *" only to business liability, that is liability for breach of obligations or duties arising—"* *"(a)from things done or to be done by a person in the course of a business (whether his own business or another's); or"* に限る。事業の外で無償に ACD を当てる個人の Dedicator には、2 条の規制がそもそも当たらない（不確実性が狭まる向き）。事業として当てる場合は 2 条 1 項 *"exclude or restrict his liability for death or personal injury resulting from negligence."* が当たり、2 項は他の損害の過失の責任の除外を合理性の要件に服させる。T82 の除外（法が除外を許さない故意・重過失・死亡・人身の責任）は 1 項と同じ向きで、*"WHICH NOTHING IN SECTION 14 LIMITS"* が 1 項の「制限（restrict）」の禁止にも合う。**確立していないこと**: 2 項の合理性の要件を、無償の公の付与の免責が満たすか（費用を取らないことは合理性の側に働くと読むが、確かめていない）。消費者への通知は 2 条 4 項で消費者権利法 2015 の側に移る（`rounds/2026-11-16-consumer-rights-act-2015-s2-s61-s65-legislation-gov-uk-snapshot.txt`）。その Part 2 は *"This Part applies to a contract between a trader and a consumer."* と、通知については *"(b)purports to exclude or restrict a trader's liability to a consumer."* に限り、trader は *"a person acting for purposes relating to that person's trade, business, craft or profession,"* —— UCTA と同じく、事業の外の個人の Dedicator には当たらない。事業者が当てる場合は 65 条 1 項 *"A trader cannot by a term of a consumer contract or by a consumer notice exclude or restrict liability for death or"* *"personal injury resulting from negligence."* が当たり、T82 の除外と同じ向きにある。
 
@@ -535,18 +534,13 @@ obtain a remuneration for such lending**"*。
 
 **英国は「人間の著作者がいない」ことを前提にしたうえで、著作者を擬制する。**
 
-### 7b. 同じ材料が、英国では権利を持ち、米国では持たない —— これが §9 の存在理由である
+### 7b. 機械生成材料の保護の可能性と §9 の役割
 
-**米国著作権局は 2025 年の報告で、純粋な AI 生成物それ自体には人間の著作者性が無く
-著作権適格が無いとの立場を示している**（`review-corpus.md`）。**英国は s.9(3) で著作者を擬制する。**
+米国著作権局の 2025 年報告は、純粋な AI 生成物それ自体の人間の著作者性を認めない立場を示している（`review-corpus.md`）。英国には s.9(3) の著作者の擬制がある。しかし **著作者を擬制する規定があることと、特定の出力に著作権が成立することは別**である。s.1(1)(a) の originality と s.1(3) の保護の資格要件も確かめる必要がある。
 
-**つまり同一の機械生成材料が、一方の法域では権利の対象で、他方では対象でない。**
-**§9.3 が *"You are not required to determine which parts of the Work are Machine-Generated
-Material"* と述べているのは、この状況に対してである** ——**利用者が法域ごとに権利の存否を
-判定しなくてよいようにする。**
+**2026-11-30 の照合**: 英国政府の *Report on Copyright and Artificial Intelligence*（2026-03-18）Section I は、original でありながら完全に機械が作った著作物をどう定義するか、判例が無いため明確でないと説明している。同時に、s.9(3) が全く効果を持たないと裁判所が判断する可能性は低いとの政府の見方も示す。これは政府の評価であり、特定の生成物の保護を認めた判決ではない。撤廃の提案も現行法の廃止と同じではなく、今回読んだ現行 s.9(3) は残っている。追加の原典は `rounds/2026-11-30-uk-cgw-protection-uncertainty-snapshot.txt`、s.9(3) の既存の写しは `rounds/2026-11-20-cdpa-1988-s9-s78-s79-s81-s84-s94-legislation-gov-uk-snapshot.txt`。
 
-**これは §9 が冗長でないことの、条文に基づく最短の証明である**（「権利が無いなら §9 は要らない」
-という反論は、**権利が有る法域を挙げれば足りる**）。
+**ACD への読み**: 各法域の枠組みが違い、保護される可能性や判断に不確実性があることが、§9 が権利の有無の両方を扱う理由になる。旧説明のように、同一材料に英国では必ず権利があり米国では無いと確定して §9 の必要性を証明しない。§9.3 は受領者に材料の分類を義務として課さないが、Dedicator が持たない権利を与えたり、他人の素材に必要な許しを消したりはしない（§2.7）。
 
 ### 7c. TDM —— 英国の例外は**非営利研究に限られ、しかも謝辞を要求する**
 
