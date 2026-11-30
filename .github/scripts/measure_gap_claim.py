@@ -151,9 +151,62 @@ def self_test() -> int:
                 any(not re.search(r"^  " + re.escape(term) + rf"\s+{count}\b", out.getvalue(), re.M)
                     for term, count in (expected or {}).items())):
             bad.append(f"corpus measurement: expected {expected}, got rc={code} for {rows!r}")
+    # 入力経路も実ファイルから通す。失敗なら、読めた一部だけの件数表を出してはならない。
+    import tempfile
+    input_checks = 0
+
+    def check_input(name, argv, expected):
+        nonlocal input_checks
+        input_checks += 1
+        with patch.object(sys, "argv", ["measure_gap_claim.py", *argv]), \
+                contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
+            code = main()
+        if code != expected or (expected and ("STOP:" not in err.getvalue() or
+                                               "Words that approved texts" in out.getvalue() or
+                                               re.search(r"^  machine learning\s+\d+\b", out.getvalue(), re.M))) or \
+                (not expected and not re.search(r"^  machine learning\s+1\b", out.getvalue(), re.M)):
+            bad.append(f"input {name}: expected rc={expected}, got rc={code}: {err.getvalue()[:160]}")
+
+    with tempfile.TemporaryDirectory(prefix="gap-input-controls-") as tmp:
+        root = Path(tmp)
+        texts = root / "texts"
+        texts.mkdir()
+        (texts / "Example.txt").write_text("Use machine\nlearning.", encoding="utf-8")
+        pages = {
+            "valid": [{"slug": "Example", "content": {"rendered": "<p>Use machine\nlearning.</p>"}}],
+            "not-list": {}, "not-object": ["Example"],
+            "no-id": [{"content": {"rendered": "body"}}],
+            "bad-content": [{"slug": "Example", "content": ["body"]}],
+            "bad-body": [{"slug": "Example", "content": {"rendered": 42}}],
+            "empty-body": [{"slug": "Example", "content": {"rendered": "<p> </p>"}}],
+            "partial": [{"slug": "Good", "content": {"rendered": "Use machine learning."}},
+                        {"slug": "Missing", "content": {}}],
+        }
+        for name, page in pages.items():
+            (root / f"{name}.json").write_text(json.dumps(page), encoding="utf-8")
+        (root / "invalid.json").write_text("{", encoding="utf-8")
+        wp = lambda name: ["--wp-json", str(root / f"{name}.json")]
+        cases = [
+            ("texts", ["--texts", str(texts)], 0), ("wp", wp("valid"), 0),
+            ("texts-arg", ["--texts"], 2), ("texts-path", ["--texts", str(root / "missing")], 2),
+            ("both", ["--texts", str(texts), *wp("valid")], 2),
+            ("not-list", wp("not-list"), 2), ("not-object", wp("not-object"), 2),
+            ("no-id", wp("no-id"), 2), ("bad-content", wp("bad-content"), 1),
+            ("bad-body", wp("bad-body"), 1), ("empty-body", wp("empty-body"), 1),
+            ("partial", wp("partial"), 1), ("invalid-json", wp("invalid"), 2),
+            ("duplicates", [*wp("valid"), str(root / "valid.json")], 2),
+        ]
+        for name, argv, expected in cases:
+            check_input(name, argv, expected)
+    # SPDX の応答だけを固定し、同じ取得・検証・計測経路へ渡す（ネットワーク無し）。
+    for name, detail, expected in (("spdx", {"licenseText": "Use machine learning."}, 0),
+                                   ("spdx-missing", {}, 1), ("spdx-nontext", {"licenseText": 42}, 1)):
+        index = {"licenseListVersion": "test", "licenses": [{"licenseId": "Example", "isOsiApproved": True}]}
+        with patch.dict(main.__globals__, _get=lambda url: json.dumps(index if url == INDEX else detail)):
+            check_input(name, [], expected)
     for b in bad:
         print("FAIL:", b)
-    total = len(_SELF_TEST) + len(corpus_cases)
+    total = len(_SELF_TEST) + len(corpus_cases) + input_checks
     print(f"self-test: {total - len(bad)} / {total} direction and corpus checks passed")
     return 1 if bad else 0
 
@@ -163,10 +216,47 @@ def _get(url: str) -> str:
     return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
 
 
+def checked_rows(rows) -> list[tuple[str, str | None]]:
+    """空集合や重複した出所を測定せず、本文欠落を明示する。
+
+    >>> checked_rows([('Example', 'Use machine learning.'), ('Missing', '  ')])
+    [('Example', 'Use machine learning.'), ('Missing', None)]
+    >>> checked_rows([])
+    Traceback (most recent call last):
+        ...
+    ValueError: corpus contains no license texts
+    >>> checked_rows([('Example', 'one'), ('Example', 'two')])
+    Traceback (most recent call last):
+        ...
+    ValueError: duplicate corpus identifier: Example
+    >>> checked_rows([(None, 'body')])
+    Traceback (most recent call last):
+        ...
+    ValueError: corpus row has no usable identifier
+    """
+    if not rows:
+        raise ValueError('corpus contains no license texts')
+    out, seen = [], set()
+    for lid, raw in rows:
+        if not isinstance(lid, str) or not lid.strip():
+            raise ValueError('corpus row has no usable identifier')
+        if lid in seen:
+            raise ValueError(f'duplicate corpus identifier: {lid}')
+        seen.add(lid)
+        out.append((lid, raw if isinstance(raw, str) and raw.strip() else None))
+    return out
+
+
 def _corpus(argv: list[str]):
     """(母集団の説明, [(id, 本文 or None)])。None は取得の失敗 (0 として数えない)。"""
+    if '--texts' in argv and '--wp-json' in argv:
+        raise ValueError('choose one corpus: --texts or --wp-json')
     if "--texts" in argv:
+        if argv.index('--texts') + 1 >= len(argv) or argv[argv.index('--texts') + 1].startswith('--'):
+            raise ValueError('--texts requires a directory')
         d = Path(argv[argv.index("--texts") + 1])
+        if not d.is_dir():
+            raise ValueError(f'text directory does not exist: {d}')
         files = sorted(d.glob("*.txt"))
         return f"{len(files)} text file(s) in {d}", [(f.stem, f.read_text(encoding="utf-8", errors="replace")) for f in files]
     if "--wp-json" in argv:
@@ -176,9 +266,16 @@ def _corpus(argv: list[str]):
                 break
             raw = Path(f).read_bytes()
             digests.append(f"{Path(f).name} sha256 {hashlib.sha256(raw).hexdigest()[:12]}")
-            pages += json.loads(raw.decode("utf-8"))
-        rows = [(p.get("slug", "?"), html.unescape(re.sub(r"<[^>]+>", " ", (p.get("content") or {}).get("rendered", ""))))
-                for p in pages]
+            page = json.loads(raw.decode("utf-8"))
+            if not isinstance(page, list) or not all(isinstance(p, dict) for p in page):
+                raise ValueError(f'WP input is not a list of license pages: {f}')
+            pages += page
+        rows = []
+        for p in pages:
+            content = p.get('content')
+            rendered = content.get('rendered') if isinstance(content, dict) else None
+            body = html.unescape(re.sub(r'<[^>]+>', ' ', rendered)) if isinstance(rendered, str) else None
+            rows.append((p.get('slug'), body))
         return (f"opensource.org WP API license pages: {len(rows)} ({'; '.join(digests)})\n"
                 f"  source: {WP_LICENSE_API.format('1, 2, …')}"), rows
 
@@ -187,7 +284,7 @@ def _corpus(argv: list[str]):
     rows = []
     for lid in osi:
         try:
-            rows.append((lid, json.loads(_get(DETAIL.format(lid))).get("licenseText") or ""))
+            rows.append((lid, json.loads(_get(DETAIL.format(lid))).get("licenseText")))
         except Exception:            # noqa: BLE001 — 取得失敗は「未測定」として数える
             rows.append((lid, None))
     return f"SPDX License List {index.get('licenseListVersion')} — OSI-approved: {len(osi)}", rows
@@ -197,21 +294,22 @@ def main() -> int:
     if "--self-test" in sys.argv:
         return self_test()
     verbose = "--verbose" in sys.argv
-    label, rows = _corpus(sys.argv)
-    print(label)
-    ids = [lid for lid, _raw in rows]
-    if not rows or len(ids) != len(set(ids)):
-        print("ERROR: corpus is empty or contains duplicate identifiers; no measurement was made.", file=sys.stderr)
+    try:
+        label, rows = _corpus(sys.argv)
+        rows = checked_rows(rows)
+    except (OSError, ValueError) as exc:
+        print(f'STOP: {exc}', file=sys.stderr)
         return 2
+    print(label)
+    failures = [lid for lid, raw in rows if raw is None]
+    if failures:
+        print(f'STOP: {len(failures)} text(s) unavailable or empty; no complete measurement: {failures}', file=sys.stderr)
+        return 1
 
     hits: dict[str, list[str]] = {t: [] for t in TERMS}
     near_patent_output: list[str] = []
-    failures: list[str] = []
     directed: dict[str, dict[str, list[tuple[str, str]]]] = {}
     for lid, raw in rows:
-        if raw is None or not raw.strip():
-            failures.append(lid)
-            continue
         # 折返しやタブは語の不在ではない。行末の実在するハイフンも保ったまま、分割された複合語をつなぐ。
         flat = " ".join(re.sub(r"(?<=\w)-\s*\n\s*(?=\w)", "-", raw).split())
         text = flat.lower()
@@ -243,12 +341,9 @@ def main() -> int:
             if verbose:
                 for lid, sent in v:
                     print(f"           {lid}: {sent[:200]}")
-    if failures:
-        print(f"  WARNING: {len(failures)} unavailable or empty source(s). A failure is not counted as zero: {failures}")
-
     print("\nWhat this output does not establish: that machine learning is not permitted. A permissive licence "
           "permits it implicitly by permitting every use. The absence of a word is not the absence of an effect.")
-    return 1 if failures else 0
+    return 0
 
 
 if __name__ == "__main__":
