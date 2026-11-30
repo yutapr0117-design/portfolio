@@ -193,9 +193,12 @@ writing that identifies the Work can help where the law asks for one signature:
   distinct from that reservation and recording. Subsection (g)'s protection otherwise continues
   until the fiftieth anniversary of the artist's death, and subsection (b)'s artist definition
   excludes art created by an employee within employment. Whether a signed notice incorporating
-  ACD satisfies the express-waiver requirement remains unverified. The official Legislature page's
-  indexed text was checked on 2026-11-30; direct retrieval timed out. The short source record and
-  retrieval limits are in `rounds/2026-11-30-us-ma-85s-building-waiver-snapshot.txt`.
+  ACD satisfies the express-waiver requirement remains unverified. Another AI (ChatGPT) read the
+  official Legislature page's indexed text on 2026-11-30 through a search tool; direct retrieval
+  timed out for it and refused our connection, so we have not read the live statute. Its record —
+  two short verbatim passages, the rest marked as notes in its own words — is
+  `rounds/2026-11-30-us-ma-85s-building-waiver-snapshot.txt`. Take advice before relying on any of
+  this for a work of fine art.
 
 - **United Kingdom.** The same signature can help if §3.1's surrender is read as an assignment,
   which is not effective unless in writing signed by or on behalf of the assignor (CDPA 1988
