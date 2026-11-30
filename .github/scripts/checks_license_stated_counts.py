@@ -53,6 +53,43 @@ import re
 from checks_license_self_reporting import _NUM_WORDS
 
 
+def archive_cache_date_selftest_errors() -> list[str]:
+    """一時cacheのmtimeを対照し、未来日付を新鮮な取得として通さない。通信はしない。"""
+    import datetime
+    import os
+    import tempfile
+    from pathlib import Path
+    from prepare_version_freeze import archive_cache_staleness
+    from unittest.mock import patch
+    today = datetime.date(2026, 11, 30)
+    first = today.replace(day=1)
+    previous = first - datetime.timedelta(days=1)
+    cases = (('current-day', today, today, 0),
+             ('current-threshold', today, today - datetime.timedelta(days=3), 0),
+             ('current-stale', today, today - datetime.timedelta(days=4), 1),
+             ('previous-threshold', previous, first, 0),
+             ('previous-stale', previous, previous, 1),
+             ('future-current', today, today + datetime.timedelta(days=1), 1),
+             ('future-previous', previous, datetime.date(2030, 1, 1), 1))
+    failures = []
+    with tempfile.TemporaryDirectory(prefix='acd-cache-date-') as directory:
+        cache = Path(directory)
+        with patch.dict(os.environ, DOSSIER_ARCHIVE_CACHE=str(cache)):
+            for label, target_month, fetched, expected in cases:
+                for lst in ('review', 'discuss'):
+                    for month in (previous, today):
+                        path = cache / f"license-{lst}-{month.strftime('%Y-%B')}.txt"
+                        path.write_text('Synthetic retrieved bytes.\n', encoding='utf-8')
+                        day = fetched if lst == 'review' and month == target_month else today
+                        stamp = datetime.datetime.combine(day, datetime.time(12)).timestamp()
+                        os.utime(path, (stamp, stamp))
+                problems = archive_cache_staleness(today)
+                if len(problems) != expected or (label.startswith('future-') and '未来' not in ' '.join(problems)):
+                    failures.append(f'{label}: {problems}')
+    return failures
+
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -204,7 +241,6 @@ def run(ctx):
     #   決める側の照合 (DECIDERS) や閾値を変えて --pin を回さなければ、gate_6c と (h) は古い定義の一覧を読み「未読 0」を返し
     #   続ける (6d の指摘・「無いと黙る」gate と同じ形)。11-23 に d7 が、表示名が小文字・アドレスだけ・MIME 符号化の決める側の
     #   通 約 224 通が照合から落ちていたのを見つけ、直すと候補が 19 本増えた
-    from prepare_version_freeze import archive_cache_date_selftest_errors
     bad.extend(f"(h2) 取得日の鮮度: {issue}" for issue in archive_cache_date_selftest_errors())
     from census_decision_statements import FP_LINE, definition_fingerprint, split_files as _sf498
     _fps = {_f.name: next((l[len(FP_LINE):].split()[0] for l in text(_f).splitlines() if l.startswith(FP_LINE)), None)

@@ -592,40 +592,6 @@ def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
     return out
 
 
-def archive_cache_date_selftest_errors() -> list[str]:
-    """一時cacheのmtimeを対照し、未来日付を新鮮な取得として通さない。通信はしない。"""
-    import datetime
-    import os
-    import tempfile
-    from unittest.mock import patch
-    today = datetime.date(2026, 11, 30)
-    first = today.replace(day=1)
-    previous = first - datetime.timedelta(days=1)
-    cases = (('current-day', today, today, 0),
-             ('current-threshold', today, today - datetime.timedelta(days=3), 0),
-             ('current-stale', today, today - datetime.timedelta(days=4), 1),
-             ('previous-threshold', previous, first, 0),
-             ('previous-stale', previous, previous, 1),
-             ('future-current', today, today + datetime.timedelta(days=1), 1),
-             ('future-previous', previous, datetime.date(2030, 1, 1), 1))
-    errors = []
-    with tempfile.TemporaryDirectory(prefix='acd-cache-date-') as directory:
-        cache = Path(directory)
-        with patch.dict(os.environ, DOSSIER_ARCHIVE_CACHE=str(cache)):
-            for label, target_month, fetched, expected in cases:
-                for lst in ('review', 'discuss'):
-                    for month in (previous, today):
-                        path = cache / f"license-{lst}-{month.strftime('%Y-%B')}.txt"
-                        path.write_text('Synthetic retrieved bytes.\n', encoding='utf-8')
-                        day = fetched if lst == 'review' and month == target_month else today
-                        stamp = datetime.datetime.combine(day, datetime.time(12)).timestamp()
-                        os.utime(path, (stamp, stamp))
-                problems = archive_cache_staleness(today)
-                if len(problems) != expected or (label.startswith('future-') and '未来' not in ' '.join(problems)):
-                    errors.append(f'{label}: {problems}')
-    return errors
-
-
 def gate_6b(today: "datetime.date | None" = None) -> list[str]:
     """段 6b (OSI-APPROVAL-PLAN.md §4・SUBMISSION-MATERIALS §0 の 0b): 出す版を license-discuss に少なくとも 30 日置いてから確定する。
 
