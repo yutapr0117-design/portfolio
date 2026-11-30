@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/generate_gap_census.py
 audience: ai, human (新卒), 監査人, OSI license-review participants, 第三者全般
-last-updated: 2026-11-11
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.gap-census.md (この script の生成物) / .github/scripts/measure_gap_claim.py (同じ母集団で送る本文の主張を測る script)
 ---
 
@@ -24,6 +24,7 @@ census は「承認済み N 本の全数に当てた」と主張する文書で�
 ## How
 
 - **本文中の件数はすべて表を数えて出す**。手で書いた数は無い（Check 460 / 476 の教訓: 手で書いた数は他の更新に巻き込まれて drift する）
+- 生成と `--check` は、取得失敗がなく、取得対象・取得済み・SHA 記録の本数が一致することを先に確認する。各本文の bytes を記録済み SHA-256 と照合し、その一度読んだ本文を語の計数と引用に共用する。別の本文に古い SHA を添えて「同じ取得物」とは報告しない。
 - **手で判定したもの**（特許許諾の分類 `明示` / `M-免責` / `M-方針` … と範囲 `S1` / `S2` / `S3`）は script 内の定数に**データとして**置いてある。判定の根拠は census 本文の「判定基準」節
 - **`READ_PATENT`** は 2026-09-25 に本文を読んで分類した `patent` を含む本の全集合（3.29.0・82 本）。新しい版でここに無い本が `patent` を含んでいたら**生成を止める** —— 読まずに既定値 `明示` / `S1` に落ちるのを防ぐため
 - **`READ_MISHITS`**（2026-11-11）は、語（`tdm` / `ml` / `train` / `model` / `param` / `art4`）の命中のうち本文を読んで「概念は無い」と判定した本の全集合。「誤命中」節の判定の文と (a) / (c) の結論文は、この集合を読んだ結果を**固定の文で**書くので、命中の集合が違えば**生成を止める**（読まずに同じ結論を書き続けないため）。Check 476e が census の判定の行・表の列と照合する
@@ -35,6 +36,8 @@ census は「承認済み N 本の全数に当てた」と主張する文書で�
 
 - **CI では走らせない** —— 外部取得は壊れやすい（`CLAUDE.md` §7）。`spdx.org` は一部の環境から 403 になるため、GitHub 上の同一データ（`raw.githubusercontent.com/spdx/license-list-data`）を使う
 - 取得に失敗した本は 0 件として数えず `failed` に記録し、exit 1 を返す。生成・`--check` の前にも取得件数と全数、本文の存在・非空、取得時の sha256 を照合する。不完全・不一致なら census を書き換えず exit 2 で止まる
+- 取得に失敗した本は 0 件として数えず `failed` に記録し、exit 1 を返す
+- 不完全な取得記録、欠落した本文、SHA の不一致では生成も `--check` も exit 1 で止め、既存の census を書き換えない。語の数が同じでも本文の同一性は別に必要。
 
 ## Change impact
 
