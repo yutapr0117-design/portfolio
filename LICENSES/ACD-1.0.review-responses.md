@@ -44,7 +44,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 |---|---|
 | 出したもの | OSI **`license-discuss`** への投稿（一般的な議論リスト・意見を聞くこと） |
 | 出していないもの | **`license-review`（承認申請の窓口）** / SPDX License List への収録申請。**承認の手続きはまだ何も始めていない** |
-| SPDX を見送った理由 | SPDX は「相当程度の実使用」を求める。現在の使用実績は本リポジトリ 1 件で、その条件を満たしていない。**満たしていないものを出さない**のが誠実である |
+| SPDX を見送った理由 | [SPDX の収録指針（2026 年 10 月版）](https://github.com/spdx/license-list-XML/blob/main/DOCS/license-inclusion-principles.md) は、1 件又は少数でも重要なプロジェクトでの利用を評価する一方、起草者だけの利用は substantial use に当たらないと明記する。現在の実績は自分の本リポジトリだけなので、見送りを維持する。件数が 1 であること自体を失格の基準とはしない |
 | いま欲しいもの | 起草では解消できない論点（dedication 型の是非・§12 の各国法での効き方・§8.4 の射程）について、**第三者の目による判断** |
 
 **この区別は最初の投稿で明示したほうがよい。** 「approval を求めているのか discussion を求めているのか」はリストで頻繁に確認される点であり、先に述べておくと以後のやり取りが噛み合う。
@@ -55,8 +55,9 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > I have posted here on license-discuss rather than submitting to license-review,
 > because I would rather find out whether this instrument should exist at all
 > before asking anyone to approve it. I have deliberately not submitted this to the SPDX
-> License List, because SPDX asks for substantial real-world use and this text
-> currently has exactly one user — my own project. I would rather be told that
+> License List. Its October 2026 guidelines exclude drafter-only use from substantial use,
+> and this text currently has only my own project as a user. One significant project can
+> otherwise qualify, so the count alone is not the reason. I would rather be told that
 > the instrument is unnecessary, or that a particular section does not work,
 > than have it listed on the strength of nobody having read it closely.
 
@@ -272,10 +273,12 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **English:**
 >
 > One project uses this: mine. I have not sought adopters, and I would rather
-> say that plainly than present a single repository as an ecosystem. This is
-> also why I have not gone to SPDX, which asks for substantial use. If the
-> committee's view is that a licence with one user should not be reviewed at
-> all until that changes, that is a reasonable position and I will accept it.
+> say that plainly than present a single repository as an ecosystem. SPDX's
+> October 2026 guidelines distinguish one significant project from use confined
+> to the drafter; the latter does not demonstrate substantial use. That is the
+> basis for deferring a separate SPDX request. If the committee's view is that
+> a licence with one user should not be reviewed at all until that changes,
+> that is a reasonable position and I will accept it.
 
 ### A3. 長い
 
