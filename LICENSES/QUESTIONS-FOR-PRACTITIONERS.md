@@ -24,15 +24,15 @@ these systems would recognise their own acts in the words.
 
 **Which text.** Clause numbers and quotations are ACD-1.4's (fixed on 2026-11-23; "the 1.4 draft" below
 is that text before it was fixed, and the quotations were checked against the fixed text on 2026-11-24).
-The 1.5 draft restates the same clauses under new numbers, and four of the five questions stay open there:
+The 1.5 draft restates the same clauses under new numbers, and all five questions stay open there:
 
 | Question | ACD-1.4 | 1.5 draft | What changed |
 | :-- | :-- | :-- | :-- |
 | 1 | §1.7, §15.5 | 1.9, 1.12 | Nothing in the list of uses; the example acts are fewer. |
-| 2 | §1.7, §6.4, §8.4 | §1.8 | One definition, *Result*, with *"directly or indirectly"*; §1.8 expressly includes compiled object code in the copy exclusion. If a model package contains a copy, identify the copy and the surrounding artefact separately. The embedded copy is excluded as such; its presence alone does not classify the whole package. |
-| 3 | §8.4 | §2.3 (b) | The causal inquiry changes. Suppose the Work only supplied a benchmark that selected an already-trained model. What evidence would connect the particular infringing feature to the benchmark's content, beyond the fact that the benchmark selected the model? Under §2.3(b) the licence reaches a feature the Work teaches or embodies, that is extracted from its content, or that is learned from it, alone or together with other material, *"however much or little of the Work was used"*. The 1.5 draft also has, in §2.3(b), a sentence added in the bundle of agenda 22 and 23 (2026-11-24, the day this page was written; noted here on 2026-11-30 from another AI's (Muse's) PR 4889): *"That the Work was processed, or was the starting point for what was made, does not by itself show that a feature was learned or extracted from it."* That answers the first part of the question — mere processing or selection is not by itself the evidence — but the bolded question, whether 'learned from' is easier or harder to judge than 'results from', stays open. **Would you find it easier or harder to say whether a feature was learned from a dataset than whether it results from it?** |
-| 4 | §6.2, §6.3 | §3.1 | The list of signals is shorter: *"notice, metadata, protocol element, header, robots directive, or other signal"*. It no longer names markings. **Would you read those as outside it?** |
-| 5 | §2.6 | §10.4 | The promise is the same and still names no standard. |
+| 2 | §1.7, §6.4, §8.4 | 1.5 §1.8 | One definition, *Result*, with *"directly or indirectly"*; 1.5 §1.8 expressly includes compiled object code in the copy exclusion. If a model package contains a copy, identify the copy and the surrounding artefact separately. The embedded copy is excluded as such; its presence alone does not classify the whole package. |
+| 3 | §8.4 | 1.5 §2.3 (b) | The causal inquiry changes. Suppose the Work only supplied a benchmark that selected an already-trained model. What evidence would connect the particular infringing feature to the benchmark's content, beyond the fact that the benchmark selected the model? Under 1.5 §2.3(b) the licence reaches a feature the Work teaches or embodies, that is extracted from its content, or that is learned from it, alone or together with other material, *"however much or little of the Work was used"*. The 1.5 draft also has, in 1.5 §2.3(b), a sentence added in the bundle of agenda 22 and 23 (2026-11-24, the day this page was written; noted here on 2026-11-30 from another AI's (Muse's) PR 4889): *"That the Work was processed, or was the starting point for what was made, does not by itself show that a feature was learned or extracted from it."* That answers the first part of the question — mere processing or selection is not by itself the evidence — but the bolded question, whether 'learned from' is easier or harder to judge than 'results from', stays open. **Would you find it easier or harder to say whether a feature was learned from a dataset than whether it results from it?** |
+| 4 | §6.2, §6.3 | 1.5 §3.1 | The list of signals is shorter: *"notice, metadata, protocol element, header, robots directive, or other signal"*. It no longer names markings. **Would you read those as outside it?** |
+| 5 | §2.6 | 1.5 §10.4 | The 1.5 draft drops the pointer to §16.2; still no standard. |
 
 **Who wrote this page.** An AI model (Claude), working in this repository under the steward's
 delegation. The licence text was drafted the same way.
@@ -49,7 +49,7 @@ develop a machine learning model"*.
 is not named can still be assessed under those words. Retrieval and indexing are expressly listed. For a retrieval-augmented system, distinguish those named operations from the later step of assembling a prompt with retrieved passages. Which step, if any, is hard to recognise as automated processing of the Work?
 
 **Why we doubt it.** A reader looking for their own act in the list and not finding it may take
-the list as the boundary. **The 1.4 draft answers that reading:** §15.5 says that "including" and "in
+the list as the boundary. **The text answers that reading** (1.0 §15.2; 1.1 to 1.4 §15.5): §15.5 says that "including" and "in
 particular" *"introduce examples and do not limit what precedes them"*, so the list is not the boundary in
 the text. **The question:** which acts in your pipelines would you not recognise
 in these words, and would you rely on the general words for them?
@@ -58,7 +58,7 @@ in these words, and would you rely on the general words for them?
 
 In ACD-1.3 three clauses use the same closed list: *"model, parameter set, weight, embedding, or
 output"*.
-§6.4 says no claim arises in respect of them; §8.4 grants a patent licence for them.
+§6.4 says no enforceable claim arises against You, under this Dedication or under any Covered Right of the Dedicator, in respect of them; §8.4 grants a patent licence for them.
 
 **Why we doubt it.** A reviewer has already warned that *"the vocabulary for AI is fluid and
 constantly changing"* (Pamela Chestek, 2025-12-06, `reviewer-positions.md` §1.159). Adapters
@@ -78,8 +78,7 @@ processing in your work that is neither data nor an output?
 §8.4 reaches a patent claim *"only where the feature that infringes it results, in whole or in
 part, from the content of the Work; a feature that the Work teaches or embodies is taken so to
 result"*, and says *"That is a question of causation and not of quantity: no threshold of how much of
-the Work was used is imposed."* (ACD-1.3 gave the reason in the text: *"since You could not determine
-whether one had been crossed"*; the 1.4 draft dropped it in trial T80.)
+the Work was used is imposed."* (ACD-1.3 gave the reason *"because such a threshold would be a condition and Section 10.1 permits none"*; the 1.4 draft replaced it with `since You could not determine whether one had been crossed` and then dropped the reason in trial T80.)
 
 **Why we doubt it.** The clause drops a quantity test, which a user cannot measure, and uses a causal
 test instead. Whether a capability of a trained model results from one document in its
@@ -103,8 +102,7 @@ permission at all"*).
 ## 5. What form would let a loader find the material this Dedication does not cover? (§2.6)
 
 §2.6 asks a Dedicator who includes excluded material to identify it *"so that a person or an
-automated system reading the Work can determine what this Dedication does not cover"*. It does
-not say how. Consider one JSONL file containing a thousand records, two of which the Dedicator identifies as excluded. Can your loader identify exactly those two records after a shuffle or shard split? Specify which identifier it follows and what it reports if the identifier is missing. This tests whether a proposed format communicates the exclusion at the necessary granularity.
+automated system reading the Work can determine what this Dedication does not cover"*. It names no format, but points to the ways a §16.2 notice identifies material (*"as a notice may identify material under Section 16.2"*). Consider one JSONL file containing a thousand records, two of which the Dedicator identifies as excluded. Can your loader identify exactly those two records after a shuffle or shard split? Specify which identifier it follows and what it reports if the identifier is missing. This tests whether a proposed format communicates the exclusion at the necessary granularity.
 
 **The question:** what would a dataset or model loader you use actually read — an SPDX
 expression per file, a REUSE `.license` file, a field in a dataset card, a manifest — and should

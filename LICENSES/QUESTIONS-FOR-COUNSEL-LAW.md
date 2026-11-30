@@ -8,18 +8,18 @@ canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md (the questions; this file holds
 
 # Questions for counsel — the law side
 
-These paragraphs were moved, unchanged, out of [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) on 2026-11-30, when that file passed its line budget. Each states what a statute, a court or a practitioner has already said on one question, with the text it rests on. None of them contains a question: every question to counsel stays in `QUESTIONS-FOR-COUNSEL.md`, which can be read on its own. Clause numbers are those the moved paragraph used (ACD-1.4 unless a version is named).
+Most of these paragraphs were moved, unchanged, out of [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) on 2026-11-30, when that file passed its line budget; those marked "added 2026-11-30" were written here, and some were revised after the move. Each states what a statute, a court or a practitioner has already said on one question, with the text it rests on. None of them contains a question: every question to counsel stays in `QUESTIONS-FOR-COUNSEL.md`, which can be read on its own. Clause numbers are those the moved paragraph used (ACD-1.4 unless a version is named).
 
 ## Question 1: the law side
 
 **What a German attorney has written about the closest instrument (added 2026-11-16).** Till Kreutzer's
-analysis of CC0 under German law (c. 2011, cited on `license-review` in 2020) narrows (c). He wrote that
+analysis of CC0 under German law (c. 2011, cited on `license-review` in 2020) narrows question 1 (c) in `QUESTIONS-FOR-COUNSEL.md`. He wrote that
 the waiver is ineffective there (*"the waiver in sec. 2 of the CC0 is not legally effective under German
 copyright law"*), that the fallback licence is effective, and that even without one *"public domain
 licenses ... are reinterpreted as unconditional, unlimited, non-exclusive (i.e. public) licenses"* in the
 prevailing opinion of scholars. He read the non-assertion as *"a valid and binding assurance to desist
 from taking legal actions"* ([archived extract and original PDF details](rounds/2026-11-16-kreutzer-cc0-german-law-analysis-snapshot.txt)). On that view §3 does
-nothing in Germany, as (c) supposes, but §4 and §5 carry the Dedication there, and §4.4 does not depend on
+nothing in Germany, as question 1 (c) supposes, but §4 and §5 carry the Dedication there, and §4.4 does not depend on
 a reinterpretation. It is one attorney's opinion on CC0, not a decision, and the extract breaks off where
 he turns to moral rights, so §12 is not covered by it.
 
