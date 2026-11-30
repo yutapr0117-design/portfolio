@@ -76,6 +76,11 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    # --help は本処理を走らせずに docstring を出して終わる (2026-11-30・d7: 25 本の道具が --help で本処理を走らせていた —— 書き込む道具も含む)
+    import sys as _sys_help
+    if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
+        print(__doc__ or 'build_private_phrase_hashes.py (docstring なし)')
+        _sys_help.exit(0)
     if sys.version_info < (3, 10):
         sys.exit("Python 3.10 or later is required")
     sys.exit(main())

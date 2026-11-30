@@ -626,6 +626,11 @@ def threads(out):
 
 
 if __name__ == "__main__":
+    # --help は本処理を走らせずに docstring を出して終わる (2026-11-30・d7: 25 本の道具が --help で本処理を走らせていた —— 書き込む道具も含む)
+    import sys as _sys_help
+    if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
+        print(__doc__ or 'census_decision_statements.py (docstring なし)')
+        _sys_help.exit(0)
     if len(sys.argv) not in (3, 4) or sys.argv[1] not in ("rules", "threads", "noreview") or sys.argv[3:] not in ([], ["--pin"]):
         sys.exit(__doc__)
     {"rules": rules, "threads": threads, "noreview": noreview}[sys.argv[1]](sys.argv[2])
