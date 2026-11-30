@@ -78,6 +78,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **逆向き**（ACD の作品に GPL のコードを混ぜる）は**別の話**である。混ぜた相手の条件はその相手のライセンスが決め、本 Dedication は §2.7 のとおり **Dedicator が持つ権利にしか及ばない**。例として、独立して動く ACD のツールと GPLv3 のプログラムを同じ媒体に収録し、GPLv3 §5 の aggregate の要件を満たす場合、ACD ツールには元の条件が続く。一方、GPLv3 のプログラムを ACD コードで改変して一つの作品として配布する場合は、その作品全体に GPLv3 §5(c) が適用される。ACD は第三者のコードを別条件で許諾する権限を与えない。根拠は [GPLv3 §§5–6](https://opensource.org/license/gpl-3.0)。
 
+**Application (ACD-1.4).** A project receives an Apache-2.0 contribution and compares it with an ACD-1.4 Work used to train a model. Do both licences reach every "derivative", and does Apache always require a NOTICE file? Apache-2.0 §3 grants claims licensable by each contributor that are necessarily infringed by its contribution alone or combined with the Work it was submitted to, and its §4(d) requires preserving NOTICE attributions in a distributed derivative only if the original Work includes a NOTICE file. For ACD, the patent question is which claims the Dedicator owns or controls and whether the infringing feature results from the Work's content (§§8.4–8.5); ACD imposes no notice duty (§10.2). The label "derivative" answers neither comparison. (A scene from another AI's (ChatGPT's) PR 4894, checked against the 1.4 text on 2026-11-30, agenda 47.)
+
 ### A6. 特許を持っている。適用してよいか
 
 > **English:** Only if You are willing to license them. Section 8.1 grants a licence under every
@@ -135,6 +137,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 **どこまで拘束できるかは法域による**（`ACD-1.0.jurisdictions.md` 参照）。条文は「法が許す限り」と書いており、**拘束できると断言はしていない**。米国では 17 U.S.C. §203 が 35 年後に許諾の撤回を許しうる（**A27**）。
 
 *前の版*: 1.0 の §2.8 は拘束する条を §3・§4・§6・§8 と列挙し、§2.5 の禁反言が列の外にあった（errata E49）。1.0 の §2.9 は *"fully performed"* として「未履行でない」と言い切っていた（1.1 で外れた・errata E5・E30）。
+
+**Application (ACD-1.4).** A recipient obtains an unchanged library from a mirror; a successor to the original rightsholder argues that the licence allows a narrower set of uses. First identify the permission and the readings its words support: §15.1 directs the choice between them, and §5.2(c) separately promises that the Dedicator will not assert a narrower permission than that construction requires. Then identify the successor and what it acquired: §2.8 binds successors and transferees "to the fullest extent the law permits", and §5.3 says who may rely on the covenant, to the extent a jurisdiction gives effect to such reliance. What a permission means and whether a covenant can be enforced are separate questions. (A scene from another AI's (ChatGPT's) PR 4898, checked against the 1.4 text on 2026-11-30, agenda 47.)
 
 ### A10. SPDX 識別子が無い。ツールにどう書けばよいか
 
@@ -592,6 +596,8 @@ Dedicator が与えうるものではなく、本 Dedication はそれを与え�
 
 **この節が言っていないこと。** 個人データを含む作品を学習に使ってよいかどうか。それは
 法域と目的と根拠によって決まり、**ライセンスの読み方では決まらない**。
+
+**Application (ACD-1.4).** A compiler applies ACD-1.4 to a training dataset and says that OSI approval of ACD would also settle who owns the photographs in it and the privacy of the people shown. It would not: approval concerns the licence text, not a particular dataset. §2.7 limits the Dedication to the Dedicator's own rights, and §11.4 leaves privacy and data-protection law outside the grant. For a given use, record the licence version, the compiler's rights, any rights others hold, and any other legal basis the use needs. (A scene from another AI's (ChatGPT's) PR 4895, checked against the 1.4 text on 2026-11-30, agenda 47.)
 
 ### A29. 作品に第三者が付けた「学習禁止」シグナルは、このライセンスで無効になるのか
 
