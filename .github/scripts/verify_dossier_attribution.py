@@ -118,6 +118,7 @@ def attribution(root="."):
     通は引用を除いた本文で探す (返信が引いた他人の文を、返信者の文と取り違えないため)。人名と年は、引用の前の同じ文
     (。・表のセル・ —— ・；で区切る) から取り、年は引用の直後 40 字も見る。誤検出は残るので、一覧は人が読んで決める。
     """
+    import datetime as _dt
     import email.header
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import census_decision_statements as cds
@@ -255,6 +256,17 @@ def attribution(root="."):
                     kind = "同じ行の別の人名の通に在る (直前の名を拾った可能性)"
                 else:
                     kind = "一致" if name_ok and year_ok else "人名が違う" if not name_ok else "年が違う (同じ文の別の年を拾いやすい)"
+                # 一致でも、同じ文が先に (より早い Date で) 別の差出人の通に在れば、名指した人の通の文は `>` の印の落ちた引用の
+                #   疑いがある (2026-12-01・cb の型: McCoy Smith 氏 2020-03-30 の通が、Cem Karan 氏の同じ日の先の通の文を、HTML の返信で
+                #   印なしに引いていた。本人の文を「> で始まらない行」で取る道具はみなこれを本人の文と読む)。人が両方の通を読んで決める
+                #   絞り (初版は 28,905 通で短い定型句 ——「I agree with this.」「in my personal capacity」—— や、何年も前の別の人の
+                #   同じ句を拾い過ぎた): 引用が 8 語以上、先の通は名指した人の最初の通の 31 日前まで (同じスレッドの返信の窓)
+                if kind == "一致" and len(q.split()) >= 8:
+                    _nm = names if _cell_names else names[-1:]
+                    _own_d = [d for fr, d in hits if d and any(x.lower() in fr.lower() for x in _nm)]
+                    _oth_d = [d for fr, d in hits if d and not any(x.lower() in fr.lower() for x in _nm) and "yuta.yokoi" not in fr]
+                    if _own_d and any(min(_own_d) - _dt.timedelta(days=31) <= d < min(_own_d) for d in _oth_d):
+                        kind = "一致だが、先に別の差出人の通に在る (> の印の落ちた引用の疑い・人が読む)"
                 tally[kind] += 1
                 if kind != "一致" and not kind.startswith("我々の投稿"):
                     got = sorted({f"{fr[:40]} {d.date() if d else '?'}" for fr, d in hits})[:3]
