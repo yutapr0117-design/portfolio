@@ -405,7 +405,9 @@ def run(ctx):
         else:
             _rows464b = re.findall(r"^\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|\s*([^|]*)\|", errata_text(ROOT / "LICENSES"), re.M)
             _in464b = [_e for _e, _h in _rows464b if _covers464b(_h, _v464b)]
-            _crt464b = _cr464b.read_text(encoding="utf-8")
+            # 逐条は冊を分けうる (2026-11-30・72: 1.4 の §9〜§16 を -2 の冊へ)。同じ版の冊を全部読む
+            _crt464b = "\n".join(_p.read_text(encoding="utf-8")
+                                  for _p in sorted(_cr464b.parent.glob(_cr464b.name.replace(".md", "") + "*.md")))
             _miss464b = [_e for _e in _in464b if not re.search(rf"(?<![A-Za-z0-9]){_e}(?![0-9])", _crt464b)]
             check(
                 not _miss464b,

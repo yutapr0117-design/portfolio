@@ -27,16 +27,21 @@ def faces_468yz(ROOT: Path, dr: Path, cl: set, t468: str) -> tuple[list[str], in
     _tr468y = _trs468y[0] if _trs468y else ROOT / "LICENSES" / f"ACD-{_v468y}-CLARITY-TRIAL.md"
     # 逐条の下書きは作業中の版のものが無ければ、直前の版のもの (次版の逐条は確定まで書き直さない・1.4 の逐条が 1.5 の条を述べる)
     # 逐条は確定の後に ACD-N.M.clause-reference.md へ改名しうる (2026-11-23 の合議の小議題)。新旧どちらの名も読む
-    _crs468y = sorted([*(ROOT / "LICENSES").glob("ACD-1.*-CLAUSE-REFERENCE-DRAFT.md"), *(ROOT / "LICENSES").glob("ACD-1.*.clause-reference.md")],
-                      key=lambda _p: int(re.match(r"ACD-1\.(\d+)", _p.name).group(1)))
+    # 確定した逐条は冊を分けうる (2026-11-30・72: 1.4 の §9〜§16 を ACD-1.4.clause-reference-2.md へ)。同じ版の冊を全部連結して読む
+    _crs468y = sorted([*(ROOT / "LICENSES").glob("ACD-1.*-CLAUSE-REFERENCE-DRAFT.md"), *(ROOT / "LICENSES").glob("ACD-1.*.clause-reference*.md")],
+                      key=lambda _p: (int(re.match(r"ACD-1\.(\d+)", _p.name).group(1)), _p.name))
     _cr468y = ROOT / "LICENSES" / f"ACD-{_v468y}-CLAUSE-REFERENCE-DRAFT.md"
+    _crall468y = [_cr468y]
     if not _cr468y.exists() and _crs468y:
         _cr468y = _crs468y[-1]
+        _crv468y = re.match(r"ACD-1\.(\d+)", _cr468y.name).group(1)
+        _crall468y = [_p for _p in _crs468y if re.match(r"ACD-1\.(\d+)", _p.name).group(1) == _crv468y]
+        _cr468y = _crall468y[0]
     _pairs468y, _miss468y = 0, []
     if _tr468y.exists():
         _trt = "\n".join(_p.read_text(encoding="utf-8") for _p in _trs468y if _p.exists())
         _rows468y = {}
-        for _l in (_cr468y.read_text(encoding="utf-8").split("\n") if _cr468y.exists() else []):
+        for _l in ("\n".join(_p.read_text(encoding="utf-8") for _p in _crall468y if _p.exists()).split("\n") if _cr468y.exists() else []):
             _mr = re.match(r"^\|\s*\*\*(\d+\.\d+)\*\*\s*\|", _l)
             if _mr:
                 _rows468y[_mr.group(1)] = _l
