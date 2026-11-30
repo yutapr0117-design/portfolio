@@ -266,9 +266,7 @@ publication de son oeuvre, jouit d'un droit de repentir ou de retrait vis-à-vis
 定め、行使には相手方への事前の補償を要する。**ソフトウェアは外れる**: L121-7 は *« Sauf stipulation
 contraire plus favorable à l'auteur d'un logiciel, celui-ci ne peut : »* と始まり、その 2° が
 *« Exercer son droit de repentir ou de retrait. »* である。**データセットや文書の Work には L121-4 が
-残る**ので、§2.2 の irrevocable（1.0〜1.3 の語・1.4 は文書の言明・T109）はそこで無条件には立たない。**有利な面**: L122-7-1（2006 年創設）は
-*« L'auteur est libre de mettre ses oeuvres gratuitement à la disposition du public »* と、無償で公衆に
-提供する自由を明文で認める。**確立していないこと**: 無償・非独占で誰にでも与えた許諾の受領者が
+残る**ので、§2.2 の irrevocable（1.0〜1.3 の語・1.4 は文書の言明・T109）はそこで無条件には立たない。**有利な面と同じ条の限界**: [CPI L122-7-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278923/)（2006 年創設・2026-11-30 に公式本文の全文を再照合）は、著作者が作品を無償で公衆に提供する自由を認める一方、共著者・第三者の権利と、著作者が締結した契約を守ることを明示する。ACD-1.4 §2.7 の権利者限定と合わせて読む必要があり、この条だけで共同権利や既存契約の制約まで消えるとは言えない。従来の引用は自由を認める前半だけを取り、同じ文の留保を省いていた。**確立していないこと**: 無償・非独占で誰にでも与えた許諾の受領者が
 L121-4 の *cessionnaire* に当たるか。L121-4 の本文は、取得の道具が断片で返したものを繋いだもので、
 1 か所の句読点が欠けている（25 が 2026-11-08 に取得）。
 
