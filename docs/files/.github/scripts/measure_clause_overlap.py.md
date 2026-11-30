@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_clause_overlap.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt (測る対象) / LICENSES/ACD-OSI-BOTTLENECKS.md (B3 / B13)
 ---
 
@@ -19,7 +19,7 @@ ACD の草案と試作文について、条の重複と「効果を運ぶ語」�
 
 - **そろえ残し**（2026-11-15）: `--compare` は、試作が「the A」を「the A and the B」/「neither the A nor the B」へ増やしたとき、変わった条を参照する文や、A を含む 3 つ以上の列挙で、A だけが残り B が無い文を出す。T67（§12.2 に consent）で 9b と 30 が人の目で見つけた §12.3 と §2.4 の 2 件を出し、1.3 → 1.4 草案の全差分では 0 件（冠詞を両方に持つ対に絞る前は 23 件の誤検知）。語を 1 か所だけ揃えると、揃えていない場所との対比が「B は含まれない」と読ませる。
 
-- **--sync の読み直す候補**（2026-11-15）: 変わった条を名指す、いまの草案を述べる外向きの文書（SUBMISSION-MATERIALS・REVIEWERS・READY-TO-SUBMIT・QUESTIONS-FOR-PRACTITIONERS・ADOPTING・OSI-APPROVAL-PLAN・ACD-OSI-BOTTLENECKS*）の行を出す。T67 の後に材料 §1b の「§12.2（放棄できない法域での不行使）」が古いまま残り、50 が手で拾った（#3144）。条の中身の言い換えは機械で正誤を決められないので、候補として出す。
+- **--sync の読み直す候補**（2026-11-15・2026-11-30 に改名後の FAQ を追加）: 変わった条を名指す、入口・計画文書（SUBMISSION-MATERIALS・REVIEWERS・READY-TO-SUBMIT・QUESTIONS-FOR-PRACTITIONERS・ADOPTING・OSI-APPROVAL-PLAN・FAQ・ACD-OSI-BOTTLENECKS*）の行を出す。T67 の後に材料 §1b の「§12.2（放棄できない法域での不行使）」が古いまま残り、50 が手で拾った（#3144）。条の中身の言い換えは機械で正誤を決められないので、候補として出す。
 
 ## Why
 
@@ -42,6 +42,8 @@ python3 .github/scripts/measure_clause_overlap.py --uses <草案> Work "Computat
 族は「同じ言い回しを共有する条の集合」で数える。条を言い回しで結んだ連結成分も参考に出すが、汎用の言い回しが数珠つなぎにする（1.4 草案では 37 条が 1 つになる）ので族の数には使わない。
 
 ## Constraints
+
+- 改名後の実務 `FAQ.md` も外向きの説明資料として扱う。`--compare` で外した語への依拠を「記録」に分類せず、`--sync` でも変わった条を名指す行を読み直す候補に出す。過去の監査記録は引き続き記録として分け、各候補が比較対象の版を説明する行かは人が確認する。
 
 - **測っていないもの: 法的効果。** 語の一致は同じ働きの証拠ではなく、語の消失は効果の消失の証拠ではない。出すのは「人が読んで確かめるべき箇所の一覧」まで。
 - 効果を運ぶ語の語彙は網羅ではない。ここに無い語の消失は拾わない。
