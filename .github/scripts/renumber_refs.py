@@ -15,7 +15,8 @@
 使い方 (CI では回さない):
     python3 .github/scripts/renumber_refs.py 1.4 1.5 LICENSES/ADOPTING.md …          # 分類と下書き
     python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md …  # one だけを書き換える
-終了コード: many か gone が残れば 1、無ければ 0、対応表を読めなければ 2。
+同一ファイルはパス表記・symlink・hardlink が異なっても一度だけ処理する。別のファイルなら同じ内容でも両方を処理する。
+終了コード: many か gone が残れば 1、無ければ 0、対応表又は入力集合を確認できなければ 2。
 """
 from __future__ import annotations
 
@@ -58,6 +59,70 @@ def load_map(prev: str, cur: str) -> dict[str, list[str]]:
     except (OSError, ValueError) as exc:
         print(f"対応表を読めない: {exc}", file=sys.stderr)
         sys.exit(2)
+
+
+
+def distinct_input_paths(names: list[str]) -> list[Path]:
+    """同じファイルを一度だけ移行する。相対名・symlink・hardlink でも同じ inode は同一入力。"""
+    import stat
+    paths, seen = [], set()
+    for name in names:
+        path = Path(name)
+        info = path.stat()
+        if not stat.S_ISREG(info.st_mode):
+            raise ValueError(f"通常のファイルではない: {path}")
+        identity = (info.st_dev, info.st_ino)
+        if identity not in seen:
+            seen.add(identity)
+            paths.append(path)
+    return paths
+
+
+def inputs_selftest() -> int:
+    """一時資料を実 main へ渡し、同じ入力へ対応表を二重適用しないことを照らす。"""
+    import contextlib
+    import io
+    import os
+    import tempfile
+    from unittest.mock import patch
+    labels = ("single", "duplicate", "relative", "symlink", "hardlink", "distinct", "dry", "unresolved", "missing")
+    bad = []
+    for label in labels:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "LICENSES").mkdir()
+            (root / "LICENSES/CLAUSE-MAP-9.1-9.2.tsv").write_text("1.3\t1.2\tfirst hop\n1.2\t1.5\tsecond hop\n2.3\t4.1 4.2\tmanual review\n", encoding="utf-8")
+            first = root / "submission.md"
+            before = "Section 1.3 defines the Work.\n" + ("Section 2.3 needs review.\n" if label == "unresolved" else "")
+            first.write_text(before, encoding="utf-8")
+            names = [str(first)]
+            if label in ("duplicate", "dry", "unresolved"):
+                names.append(str(first))
+            elif label == "relative":
+                names.append(os.path.relpath(first))
+            elif label in ("symlink", "hardlink", "distinct"):
+                second = root / "second.md"
+                if label == "symlink":
+                    second.symlink_to(first)
+                elif label == "hardlink":
+                    os.link(first, second)
+                else:
+                    second.write_text(before, encoding="utf-8")
+                names.append(str(second))
+            elif label == "missing":
+                names.append(str(root / "missing.md"))
+            output = io.StringIO()
+            with patch.dict(globals(), {"ROOT": root}), contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
+                code = main(["9.1", "9.2", *([] if label == "dry" else ["--apply"]), *names])
+            expected = before if label in ("dry", "missing") else before.replace("Section 1.3", "Section 1.2")
+            total = re.search(r"合計: one (\d+)・many (\d+)", output.getvalue())
+            counts = label == "missing" or (total and tuple(map(int, total.groups())) == (2 if label == "distinct" else 1, int(label == "unresolved")))
+            if code != (2 if label == "missing" else int(label == "unresolved")) or not counts or any(p.read_text(encoding="utf-8") != expected for p in root.glob("*.md")):
+                bad.append(label)
+    print(f"input-identity self-test: {len(labels) - len(bad)} passed / {len(labels)}")
+    for label in bad:
+        print(label, file=sys.stderr)
+    return int(bool(bad))
 
 
 def spans_to_skip(line: str) -> list[tuple[int, int]]:
@@ -282,11 +347,18 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 0 if ("-h" in argv or "--help" in argv) else 2
     cmap, total = load_map(args[0], args[1]), Counter()
-    for f in args[2:]:
-        total += run(Path(f), cmap, "--apply" in argv)
+    try:
+        paths = distinct_input_paths(args[2:])
+    except (OSError, ValueError) as exc:
+        print(f"STOP: 入力ファイルの集合を確かめられない: {exc}", file=sys.stderr)
+        return 2
+    for path in paths:
+        total += run(path, cmap, "--apply" in argv)
     print(f"合計: one {total['one']}・many {total['many']}・gone {total['gone']}・versioned {total['versioned']}・quoted {total['quoted']}")
     return 1 if total["many"] or total["gone"] else 0
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test-inputs"]:
+        sys.exit(inputs_selftest())
     sys.exit(main(sys.argv[1:]))
