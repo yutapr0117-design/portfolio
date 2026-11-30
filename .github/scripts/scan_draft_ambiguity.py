@@ -60,10 +60,9 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from measure_clause_overlap import clauses  # noqa: E402
+from moved_clauses import clauses, working_draft  # noqa: E402
 from scan_draft_terms import GROUP, reference_targets  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
 RULE = "-" * 80
 # 定義語ではないが大文字で書く語 (固有名・見出しの語・文書の語)
 PROPER = {"Section", "Sections", "Article", "Directive", "EU", "English", "SPDX", "ACD", "AS", "IS", "Autonomous",
@@ -340,8 +339,7 @@ def main(argv: list[str]) -> int:
     law = "--law" in argv
     split = "--split" in argv
     argv = [a for a in argv if a not in ("--law", "--split")]
-    path = Path(argv[0]) if argv else sorted((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt"),
-                                             key=lambda p: len(p.read_text(encoding="utf-8")))[-1]
+    path = Path(argv[0]) if argv else working_draft()
     text = path.read_text(encoding="utf-8")
     cl = clauses(text)
     flat = {k: " ".join(v.split()) for k, v in cl.items()}

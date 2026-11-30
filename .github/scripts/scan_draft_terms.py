@@ -30,10 +30,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from measure_clause_overlap import clauses  # noqa: E402
+from moved_clauses import clauses, working_draft  # noqa: E402
 from moved_clauses import referenced_clauses  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
 LIST = re.compile(r"(?<![\w'’])((?:[A-Za-z][\w\- ]{1,40}?, ){2,}(?:and|or) [A-Za-z][\w\- ]{1,40}?)(?=[,.;:)]| (?:of|in|to|for|by|that|which|are|is|and|or)\b)")
 NUMBER = r"\d+(?:\.\d+)?(?:\([a-z]\))?(?![\w(]|\.\d)"
 JOIN = r"(?:,\s*(?:and|or)?|and|or|to|through|[–—〜～・、/-])"
@@ -192,8 +191,7 @@ def main(argv: list[str]) -> int:
         result = doctest.testmod()
         print(f"self-test: {result.attempted - result.failed} passed; {result.failed} failed")
         return 1 if result.failed else 0
-    path = Path(argv[0]) if argv else next(p for p in sorted((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt"))
-                                          if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0])
+    path = Path(argv[0]) if argv else working_draft()
     cl = clauses(path.read_text(encoding="utf-8"))
     try:
         refs = references(cl)
