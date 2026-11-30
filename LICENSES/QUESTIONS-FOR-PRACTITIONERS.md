@@ -104,7 +104,7 @@ permission at all"*).
 
 §2.6 asks a Dedicator who includes excluded material to identify it *"so that a person or an
 automated system reading the Work can determine what this Dedication does not cover"*. It does
-not say how.
+not say how. Consider one JSONL file containing a thousand records, two of which the Dedicator identifies as excluded. Can your loader identify exactly those two records after a shuffle or shard split? Specify which identifier it follows and what it reports if the identifier is missing. This tests whether a proposed format communicates the exclusion at the necessary granularity.
 
 **The question:** what would a dataset or model loader you use actually read — an SPDX
 expression per file, a REUSE `.license` file, a field in a dataset card, a manifest — and should
