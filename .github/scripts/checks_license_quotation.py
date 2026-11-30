@@ -379,6 +379,10 @@ def _target_version_470c(ROOT, check):
 _OUTWARD470B = ("ACD-1.0.submission*.md", "REVIEWERS*.md", "ACD-1.*-CLAUSE-REFERENCE-DRAFT.md", "ACD-1.*.clause-reference.md", "FAQ*.md",
                 "ACD-1.0.review-responses*.md", "ACD-1.0.objection-map.md", "SUBMISSION-MATERIALS*.md", "READY-TO-SUBMIT.md", "QUESTION-INDEX.md",
                 "QUESTIONS-FOR-PRACTITIONERS.md", "ADOPTING.md",  # 議題 42 の 72 の条件の数えで出た外向きの 2 冊 (2026-11-30)
+                # 議題 43 の最初の段 (5/0/0・2026-11-30): 面に入れても 470b・470c・506 が 0 件の 6 冊。against・errata の家族と jurisdictions は
+                #   470b の 9 件の直しと errata の 470c の例外の後に入れる (残りの段)
+                "ACD-1.0.comparison.md", "ACD-OSI-BOTTLENECKS.md", "ACD-OSI-BOTTLENECKS-B3.md", "ACD-OSI-BOTTLENECKS-B8.md",
+                "ACD-OSI-BOTTLENECKS-B10.md", "ACD-OSI-BOTTLENECKS-POSTING.md",
                 "QUESTIONS-FOR-COUNSEL*.md")  # 分冊 (法の側の段・72 の案・2026-11-30) も同じ面
 
 
