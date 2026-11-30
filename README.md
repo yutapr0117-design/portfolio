@@ -231,7 +231,7 @@ Authoritative Source: https://yutapr0117-design.github.io/portfolio/llms-full.tx
 ![License](https://img.shields.io/badge/license-ACD--1.4-blue?style=flat-square)
 
 > **このリポジトリのライセンス（ACD-1.4・2026-11-23 までは ACD-1.3）は、あなたの著作物にもそのまま使えます。**
-> 学習・TDM を明示的に許諾し、特許も許諾し、条件を一切課さない献呈型のライセンスです。
+> 学習・TDM を明示的に許諾し、特許も許諾し、Work について受領者に条件を課さない献呈型のライセンスです。
 > 本文は [`LICENSES/ACD-1.4.txt`](LICENSES/ACD-1.4.txt)（プロジェクト固有の記述はゼロ・§16.3）、
 > **適用する前に [`LICENSES/ADOPTING.md`](LICENSES/ADOPTING.md)（英語）を読んでください** —— 本文に適用を取り消す手段は無く、**法的レビューを受けておらず、OSI 承認も SPDX 登録もありません。**
 > 不利な事実の全部は [`LICENSES/ACD-1.0.against.md`](LICENSES/ACD-1.0.against.md) にあります。
