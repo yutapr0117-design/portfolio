@@ -68,16 +68,22 @@ claimed."* ([Berne Convention extract and WIPO text, Article 5(2)](rounds/2026-1
 
 ## Question 8: the law side
 
-**What the law already settles in the United States (added 2026-11-16).** The Supreme Court held in
-*Mission Product Holdings v. Tempnology* (2019) that *"Rejection of a contract—any contract—in bankruptcy
-operates not as a rescission but as a breach"*, that *"Such an act cannot rescind rights that the
-contract previously granted"*, and that *"the counterparty retains the rights it has received under
-the agreement"*; the opinion uses the definition that a contract is executory if *"performance remains
-due to some extent on both sides"* (`rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt`,
-read through a fetch tool and not a byte copy). So in the United States the question narrows to two
-steps: whether a licence that puts no obligation on the licensee is executory at all (our reading is
-that it is not; the Court did not decide a case like this), and, if it is, rejection still leaves the
-rights already granted, without relying on §365(n). The same reasoning reaches the covenants if they
-are "any contract", which narrows the second question (question 8 in [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md)) to jurisdictions other than the United
-States. Whether the surviving rights include a particular ACD covenant remains a question for counsel (the opinion and the statutory extracts are in the snapshot cited above). What remains open is the law of those jurisdictions (Germany is being read under §103 of the
-Insolvency Code) and the cross-border balancing of *Jaffé v. Samsung*.
+**What the law already settles in the United States (added 2026-11-16; scope corrected 2026-11-30).**
+In [*Mission Product Holdings v. Tempnology* (2019)](https://www.supremecourt.gov/opinions/18pdf/17-1657_4f15.pdf),
+the Supreme Court treats rejection as breach, preserving rights that would survive a breach under
+non-bankruptcy law (opinion of the Court, pp. 1, 9–10). That rule is not confined to §365(n).
+The Court separately distinguishes avoidance powers, which can undo a transfer when their own
+requirements are met (pp. 11–12). Neither result guarantees that every ACD right or covenant survives.
+We still read a licence imposing no recipient obligation as potentially outside executory contracts;
+the Court did not decide that classification for ACD. What rights survive a breach, and how the
+covenants are treated, remain questions for United States counsel as well as for other jurisdictions.
+
+For example, [11 U.S.C. §548(a)(1)](https://uscode.house.gov/us/usc/t11/s548/) permits avoidance of
+certain transfers of a debtor's property interests or obligations incurred within two years before
+the petition. One route requires less than reasonably equivalent value together with an additional
+statutory condition; being a free grant alone does not establish them. Whether an ACD application is
+such a transfer or obligation, and whether the conditions are present, needs facts and legal review.
+The earlier extracts and the limits of their provenance are recorded in
+`rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt`. The German avoidance question and
+the cross-border balancing of *Jaffé v. Samsung* also remain open; they are not a contrast with a
+United States rule that already-granted rights can never be disturbed.

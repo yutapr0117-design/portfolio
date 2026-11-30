@@ -258,11 +258,10 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > and Section 2.9's second
 > sentence puts the officer inside Section 2.8 rather than outside it. In the
 > United States the question has also narrowed since 1.0: *Mission Product
-> Holdings v. Tempnology* (2019) held that rejection of a contract *"operates not
-> as a rescission but as a breach"* and *"cannot rescind rights that the contract
-> previously granted"*, so even if the Dedication were treated as executory,
-> rejection would not erase the rights already given (`jurisdictions.md` §5;
-> the opinion's text is in `rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt`).
+> Holdings v. Tempnology* (2019) treats rejection as breach. Which rights survive
+> depends on non-bankruptcy law; separate avoidance powers remain ([Court opinion](https://www.supremecourt.gov/opinions/18pdf/17-1657_4f15.pdf), pp. 1, 9–12; consulted 2026-11-30). That protects
+> recipients without establishing every ACD covenant's survival
+> ([the holding and its limits](QUESTIONS-FOR-COUNSEL-LAW.md#question-8-the-law-side)).
 > The honest limit is that whether a court treats the Dedication as executory,
 > and whether § 365(n) reaches it, is open. The licences are inside the
 > definition of "intellectual property" that § 365(n) protects — the copyright
