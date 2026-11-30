@@ -8,7 +8,7 @@
 (2026-11-01 に 1.4 草案で回し、既知の §6.4 の 1 件だけだった)。portfolio-25 の依頼で道具にした。
 
 **やること**: 外向きの文書 (`measure_clause_overlap.py` の `_OUTWARD`・審査者が本文と並べて読むもの) から
-40 字以上の引用 (`*"…"*` と `"…"`) を取り、省略記号 (`…` / `...`) で
+40 字以上の引用 (`*"…"*`・`"…"`・`“…”`) を取り、省略記号 (`…` / `...`) で
 断片に分け、空白を正規化して、**旧版の本文に在り、新版の本文に無い断片**を列挙する。
 どちらの版にも無い断片 (ライセンス本文以外の引用) は対象外。
 
@@ -71,17 +71,30 @@ def fragments(text: str):
     """
     seen = set()
     for para in re.finditer(r"(?:[^\n]+\n?)+", text):
-        marks = [m.start() for m in re.finditer('"', para.group(0))]
+        marks = [m.start() for m in re.finditer('["“”]', para.group(0))]
         for a, b in zip(marks, marks[1:]):
             n = text.count("\n", 0, para.start() + a) + 1
             for frag in re.split(r"\s*(?:…|\.\.\.)\s*", para.group(0)[a + 1:b]):
                 frag = norm(re.sub(r"\n\s*>?\s*", " ", frag)).strip(" .,;:")
-                if len(frag) >= MIN_LEN and frag not in seen:
-                    seen.add(frag)
+                # 同じ語でも行が違えば版の名乗りが異なる。最初の歴史引用で現行の説明を隠さない。
+                if len(frag) >= MIN_LEN and (n, frag) not in seen:
+                    seen.add((n, frag))
                     yield n, frag
 
 
 def main() -> int:
+    if sys.argv[1:] == ["--self-test"]:
+        quote = "The Work is provided under this License without any warranty whatsoever"
+        text = f'ACD-1.0: "{quote}"\n\nCurrent terms: "{quote}"\n\nSmart quotes: “{quote}”\n'
+        if list(fragments(text)) != [(1, quote), (3, quote), (5, quote)]:
+            raise SystemExit("self-test failed: a later or typographic quotation was hidden")
+        if list(fragments(f'"{quote}" and "{quote}"')) != [(1, quote)]:
+            raise SystemExit("self-test failed: duplicate fragments on the same line")
+        wrapped = quote.replace("under this", "under\n> this")
+        if list(fragments(f'“{wrapped}”')) != [(1, quote)]:
+            raise SystemExit("self-test failed: multiline quote normalization or line number")
+        print("self-test: 3 passed")
+        return 0
     if any(a in ("-h", "--help") for a in sys.argv[1:]):
         print(__doc__)
         return 0
