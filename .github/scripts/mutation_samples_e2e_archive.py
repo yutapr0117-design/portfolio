@@ -288,8 +288,9 @@ E2E_MUTATIONS_ARCHIVE = [
     {
         "name": "resilience: localStorage 不在環境での白画面化 — js/storage.js の get() から try/catch を外し素の localStorage アクセスへ → プライベートブラウジング等で localStorage アクセス自体が SecurityError を投げる環境の全ユーザーがコンテンツ非描画 (白画面) になる。quota 超過 (書き込み失敗) とは別クラスの堅牢性の回帰防止",
         "file": ROOT / "js" / "storage.js",
-        "find": "        try {\n            return localStorage.getItem(key);",
-        "replace": "        {\n            return localStorage.getItem(key);",
+        # [FIX 2026-11-30・d7] 旧 replace は `try {` だけを `{` にし、残った `} catch {` で storage.js が構文で落ちていた。try/catch を丸ごと外す
+        "find": "        try {\n            return localStorage.getItem(key);\n        } catch {\n            return null;\n        }",
+        "replace": "        return localStorage.getItem(key);",
         "test": "SPA still renders when localStorage access itself throws",
     },
     {
@@ -895,8 +896,9 @@ E2E_MUTATIONS_ARCHIVE = [
     {
     "name": "削除の confirm ガードが外れる —— 「考え直してキャンセルを押した」利用者のプロジェクトが消える。最悪の silent failure で、しかも default 以外は復元手段が無い",
     "file": ROOT / "js" / "settings-page.js",
+    # [FIX 2026-11-30・d7] 旧 replace は `!confirm(` の括弧を 1 つ消し、閉じ括弧が余って構文で落ちていた。confirm を残して false && で潰す
     "find": "            if (!confirm(_target && _target.name",
-    "replace": "            if (false && _target && _target.name",
+    "replace": "            if (false && confirm(_target && _target.name",
     "test": "削除の確認をキャンセルしたら削除を報告しない",
 },
     {
