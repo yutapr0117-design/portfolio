@@ -68,6 +68,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.request
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -411,6 +412,16 @@ def needed_years(missing, root="."):
     return need
 
 
+def archive_cache_complete(path, year, month):
+    """月末以降に取得した非空 cache だけを再利用する。未来の mtime は取得の根拠にしない。"""
+    if not os.path.isfile(path) or not os.path.getsize(path):
+        return False
+    now = datetime.datetime.now(datetime.timezone.utc)
+    end = datetime.datetime(year + month // 12, month % 12 + 1, 1, tzinfo=datetime.timezone.utc)
+    fetched = datetime.datetime.fromtimestamp(os.path.getmtime(path), datetime.timezone.utc)
+    return end <= fetched <= now
+
+
 def fetch(months, limit=200):
     """**上限は「取りに行かなかった月」を作る。** 既定が 30 だった間、導出された月の裾は
     静かに落ち、その月から引いた引用は「未確認」として残った ——
@@ -424,18 +435,76 @@ def fetch(months, limit=200):
             # [FIX 2026-10-10] 0 バイトの file は「取得済み」ではない。旧実装は open() を urlopen()
             # より先に呼んでいたため、存在しない月（未来の月・投稿の無い月）で空 file が残り、
             # 以後その月は二度と取りに行かれなかった —— 後から投稿が載っても照合に入らない。
-            if os.path.exists(dest) and os.path.getsize(dest) > 0:
+            # 月の途中の cache は最新の発言を含まない。stale_months が警告した file も更新する。
+            if archive_cache_complete(dest, int(y), MONTHS.index(m) + 1):
                 continue
             url = (f"https://lists.opensource.org/pipermail/"
                    f"{lst}_lists.opensource.org/{y}-{m}.txt")
+            staged = None
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": UA})
-                data = urllib.request.urlopen(req, timeout=60).read()   # 取得に成功してから書く
-                open(dest, "wb").write(data)
+                with urllib.request.urlopen(req, timeout=60) as response:
+                    data = response.read()
+                if not data.strip():
+                    continue  # 空の応答で、既存の不完全な cache さえ消さない
+                with tempfile.NamedTemporaryFile(dir=CACHE, delete=False) as target:
+                    staged = target.name
+                    target.write(data)
+                os.replace(staged, dest)
+                staged = None
                 got += 1
             except Exception:      # noqa: BLE001 — 存在しない月は普通に起きる
                 continue
+            finally:
+                if staged is not None:
+                    os.unlink(staged)
     return got
+
+
+def self_test_fetch():
+    """ネットワーク無しで、月途中の cache の更新と失敗時の保存を実際の fetch で確かめる。"""
+    from contextlib import ExitStack
+    from io import BytesIO
+    from unittest.mock import patch
+
+    module = sys.modules[__name__]
+    month = collections.Counter({("2000", "January"): 1})
+    early = datetime.datetime(2000, 1, 15, tzinfo=datetime.timezone.utc).timestamp()
+    complete = datetime.datetime(2000, 2, 1, tzinfo=datetime.timezone.utc).timestamp()
+    cases = 0
+    with tempfile.TemporaryDirectory() as directory, patch.object(module, "CACHE", directory):
+        paths = [os.path.join(directory, f"license-{kind}-2000-January.txt") for kind in ("review", "discuss")]
+        def seed(when):
+            for path in paths:
+                with open(path, "wb") as target:
+                    target.write(b"original archive\n")
+                os.utime(path, (when, when))
+        for when, expected in ((early, 2), (complete, 0)):
+            seed(when)
+            with patch.object(urllib.request, "urlopen", side_effect=lambda *a, **k: BytesIO(b"updated archive\n")) as request:
+                assert fetch(month) == expected
+                assert request.call_count == expected
+            for path in paths:
+                with open(path, "rb") as source:
+                    assert source.read() == (b"updated archive\n" if expected else b"original archive\n")
+            cases += 1
+        # 取得・空応答・置換の失敗は、元の本文と取得時刻を保存する。
+        for failure in ("network", "empty", "replace"):
+            seed(early)
+            with ExitStack() as stack:
+                stack.enter_context(patch.object(urllib.request, "urlopen", side_effect=(OSError("offline") if failure == "network"
+                                    else lambda *a, **k: BytesIO(b"" if failure == "empty" else b"updated archive\n"))))
+                if failure == "replace":
+                    stack.enter_context(patch.object(os, "replace", side_effect=OSError("write failed")))
+                assert fetch(month) == 0
+            for path in paths:
+                with open(path, "rb") as source:
+                    assert source.read() == b"original archive\n"
+                assert os.path.getmtime(path) == early
+            assert len(os.listdir(directory)) == 2
+            cases += 1
+    print(f"self-test-fetch: {cases} passed")
+    return 0
 
 
 def stale_months():
@@ -645,6 +714,7 @@ def main():
     ap.add_argument("--rounds", nargs="*", metavar="FILE",
                     help="rounds の各通がアーカイブに逐語で在るかを当てる (FILE を省くと rounds/*.txt の全部)")
     ap.add_argument("--fetch", action="store_true", help="不足月をアーカイブから取得する")
+    ap.add_argument("--self-test-fetch", action="store_true", help="取得の回帰をネットワーク無しで検証する")
     ap.add_argument("--root", default=".")
     ap.add_argument("--record-entry", action="store_true", help="入口の引用を全 corpus に当てて manifest を更新する")
     ap.add_argument("--all-italics", action="store_true", help="人名の近傍に限らず、斜体の引用をすべて当てる")
@@ -652,6 +722,8 @@ def main():
     ap.add_argument("--attribution", action="store_true", help="逐語を含む通の差出人と年を、ドシエが帰属させた人名と年に当てる")
     ap.add_argument("--drafts", action="store_true", help="「N.M draft as adopted on <日付>」の印つきの引用を、その日付の草案に当てる (履歴のある clone)")
     args = ap.parse_args()
+    if args.self_test_fetch:
+        return self_test_fetch()
     if args.drafts:
         return drafts(args.root)
     if args.attribution:
