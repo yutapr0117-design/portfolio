@@ -49,9 +49,12 @@ develop a machine learning model"*.
 is not named can still be assessed under those words. Retrieval and indexing are expressly listed. For a retrieval-augmented system, distinguish those named operations from the later step of assembling a prompt with retrieved passages. Which step, if any, is hard to recognise as automated processing of the Work?
 
 **Why we doubt it.** A reader looking for their own act in the list and not finding it may take
-the list as the boundary. **The text answers that reading** (1.0 §15.2; 1.1 to 1.4 §15.5): §15.5 says that "including" and "in
-particular" *"introduce examples and do not limit what precedes them"*, so the list is not the boundary in
-the text. **The question:** which acts in your pipelines would you not recognise
+the list as the boundary. **For the ACD-1.4 text addressed here, §15.5 answers that reading**:
+"including" and "in particular" *"introduce examples and do not limit what precedes them"*.
+This is a version-specific textual basis. ACD-1.0 §15.2 contained that rule; ACD-1.1 omitted it
+and has no §15.5. ACD-1.2 §15.5 restored the rule for "including", and ACD-1.3 added back
+"in particular" (errata E24). The absence of that rule in 1.1 is not itself proof that a list
+is exhaustive: read that version's grant and definition. **The question:** which acts in your pipelines would you not recognise
 in these words, and would you rely on the general words for them?
 
 ## 2. Do the five nouns name every artefact you produce? (§1.7, §6.4, §8.4)
