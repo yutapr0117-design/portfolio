@@ -557,13 +557,17 @@ disclosed**, and this list is the wrong place to argue.
   limits venue for US federal civil actions, subject to other applicable provisions.
   The exposure is discussed in `review-responses-clauses.md`; §15.3 leaves those external
   rules in place rather than choosing one jurisdiction for all recipients.
-- **No anti-DRM condition on the licensee.** A licence that imposes nothing cannot impose
-  this either. The same protection is achieved from the other side: Section 5.2(a) is a
-  covenant by the *licensor* not to assert rights in respect of technological measures that restrict access to or use of the Work, or to invoke
-  anti-circumvention law against You, and §5.2 authorises circumvention of a measure applied by or on behalf of the Dedicator to a copy *(2026-11-27: matched to the ACD-1.4 text.)* (ACD-1.0 to 1.3 promised not to *apply* such measures). **Cost:** downstream is unconstrained — a recipient may
-  wrap the Work in access controls, and a measure a distribution platform applies on its own account (not on behalf of the Dedicator) is
-  outside the authorisation (`against.md` #171). **The Work stays free; copies of it need
-  not.**
+- **No anti-DRM condition on the licensee.** Section 5.2 gives a different and
+  narrower protection: in (a) the Dedicator promises not to assert the specified rights in
+  technological measures or invoke anti-circumvention law against You, and its closing
+  paragraph authorises circumvention, in a use the Dedication permits, of measures applied
+  by or on its behalf to a copy of the Work. ACD-1.0 to 1.3 instead promised not to apply such measures.
+  **Cost:** this is not a prohibition on access controls imposed by every downstream
+  recipient. A recipient may add controls, and a platform’s measure applied on its own
+  account falls outside that authorisation (`against.md` #171). Section 2.7 also limits
+  what the Dedicator can grant. The continuing permissions under ACD-1.4 therefore do not
+  guarantee practical access to every copy or permission to defeat every third-party measure.
+
 - **No barrier to translation.** Section 16.4 fixes the text that the name denotes, but
   Section 16.4 (16.5 in 1.0) makes a translation an express exception: it may carry the name and the
   identifier so long as it is identified as a translation and states that the English text
