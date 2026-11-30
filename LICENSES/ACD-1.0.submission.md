@@ -347,12 +347,12 @@ If the thread is on `license-discuss`, say so plainly, and say what you want fro
   operates this way — the human role is direction and audit, not implementation. The text cites exactly one external
   instrument (Article 4(3) of Directive (EU) 2019/790, in Section 1.10), deliberately,
   because invented or misattributed authority is the characteristic failure of
-  machine-drafted legal text. Its internal consistency — contiguous clause numbering,
-  resolution of all 82 cross-references, use of all 10 defined terms, absence of any
-  obligation-imposing word directed at the user, and absence of anything specific to my
-  project — is enforced in continuous integration, so those are conditions the repository
-  cannot be in violation of rather than assertions of care. What none of that establishes
-  is that the reasoning is sound, which is what I am here to find out.
+  machine-drafted legal text. CI checks enumerated structural properties, including numbering, reference targets,
+  use of defined terms, and listed obligation-imposing and project-specific constructions.
+  A passing result establishes those checks for their stated inputs; it does not establish
+  the absence of every possible obligation, project dependency, or drafting defect.
+  The version-specific measurements and their limits are in
+  `ACD-1.0.submission-reference.md` §4c. Whether the reasoning is sound remains a question for review.
 
 > **送る文ではない注記（2026-11-11）。** 起草に使ったモデルの名前（Anthropic の Claude。
 > Claude Code で動かした）と、名前を出す理由（モデルの作り手はモデルを訓練し、§6.4 と §8.4
