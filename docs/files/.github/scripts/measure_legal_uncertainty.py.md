@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_legal_uncertainty.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 ---
 
@@ -10,6 +10,8 @@ canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 ## What
 
 法的解釈の不確実性の台帳を数える道具。草案の節ごとに、法律家への問い（Q）・実務家への問い（P）・jurisdictions の「確立していないこと」（J）・開いている errata（E）・THIRD の第 18 節 の記録の行（R と ①②③・狭まった）を数え、`LICENSES/LEGAL-UNCERTAINTY.md` の基準線からの増減を出す。
+
+草案の曖昧さ scan は子プロセスの成功と、表題・全型の見出し・各型の宣言件数と候補行数の一致を確認する。失敗や形式の欠けは計測未完了として終了コード 1 で止める。終了コード 0 でも空出力や部分出力を「未対応候補 0 件」または完全な件数として使わず、`--pin` の書込みにも進まない。scan の型や出力形式を変えたら、この受け手も同時に更新する。
 
 ## Why
 
