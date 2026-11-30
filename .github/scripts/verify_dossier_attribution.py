@@ -35,6 +35,22 @@ def _historical_file(root, commit, path):
     return _history(root, "show", f"{commit}:{path}")
 
 
+def _history(root, *args):
+    """履歴コマンドの失敗を、履歴が無いという空の成功へ変えない。"""
+    import subprocess
+    result = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError(f"git {args[0]} に失敗: {result.stderr.strip()}")
+    return result.stdout
+
+
+def _historical_file(root, commit, path):
+    # 窓より前の commit では草案がまだ無いことがある。存在しない file と取得失敗は分ける。
+    if not _history(root, "ls-tree", "--name-only", commit, "--", path).strip():
+        return ""
+    return _history(root, "show", f"{commit}:{path}")
+
+
 def drafts(root="."):
     """日付・commit 付き引用の履歴を照合する。証拠を読めない場合は 2 で停止する。"""
     try:
