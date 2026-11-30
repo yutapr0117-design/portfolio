@@ -108,7 +108,7 @@ If your question is not here, that is our omission and worth saying on the list.
 | Can I relicense derivatives under anything? | Yes. `faq.md` A23 — and what that does *not* change upstream |
 | Multiple rightsholders? | `faq.md` A26 — each applies for what they hold; §2.7 keeps it honest |
 | Research and teaching? | `faq.md` A25 — nothing required, but licence terms are not citation norms |
-| Images, audio, embedded metadata? | `faq.md` A22 — all in scope; fonts loaded from elsewhere are not |
+| Images, audio, embedded metadata? | The medium does not decide. Check what the Dedicator's notice identifies and which rights the Dedicator holds. A font separately identified under another licence remains subject to those terms even if bundled locally. An audio file identified by the notice can be in scope. [§1.3](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L79-L82) [§2.7](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L184-L188) [§16.2](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L648-L661) |
 ## Process
 
 | Question | Where |
