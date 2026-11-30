@@ -37,7 +37,7 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt (この文書が説明する草案・�
 | **1.9** | §1.7 | 「Computational Use」= あらゆる自動処理。索引・解析・TDM・学習への入力と、Result の作成・頒布・使用 | 著作権の許諾（§2.2）と特許の許諾（§2.3）が同じ語を使う 読み手の 4 場面は 1.4 と同じ扱い（T155・起こさない）。 |
 | **1.10** | §1.10 | 「Reservation」= TDM・機械学習の許しを留保すると称する手段。EU DSM 指令 4 条 3 項の留保を含む | 本文が引く唯一の外部法令 |
 | **1.11** | §1.9 | 「Contribution」= 意図して、Work に入れるために、この Dedication の表示つきで Work を公衆か寄与を招かれた者へ提供する Dedicator・repository・forum へ提出された素材 | *work of authorship* を *material* にした —— 機械が生成した寄与を外さないため。議論だけの素材、提出のときに著者か提出者が Contribution でないと標示した素材、**代わりに別の条件を定める** repository・forum への提出を除く（T147・`ACD-1.1-SELF-AUDIT.md` §3zg。*instead* は CLA を求めるだけの受け入れ先を外さないため）。**逆側**: 寄与の条件を書いていないリポジトリでは、ファイルの通知の条件で寄与したことになる |
-| **1.12** | §15.5 | 単数と複数、*person* は entity を、*patent* は実用新案を含む、*including* は限らない、法令は改正後を含む | 定義の節に移した（E58） |
+| **1.12** | §15.5 | 単数と複数、*person* は entity を、*patent* は実用新案を含む、*including* は限らない、法令は改正後を含む | 定義の節に移した（E58） **適用例**　実用新案が「特許」に含まれても、Work と無関係な装置の実施が当然に許されるわけではない。対象の請求項と行為について §1.7 と §2.3 の要件を確かめる。 [草案の該当箇所](https://github.com/yutapr0117-design/portfolio/blob/3c3c2093b842458d7b9c49558accbf10514e376b/LICENSES/ACD-1.5-DRAFT.txt#L126-L129) |
 
 ## §2. DEDICATION, LICENCE, AND COVENANT
 
