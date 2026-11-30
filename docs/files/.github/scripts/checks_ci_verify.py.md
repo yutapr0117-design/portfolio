@@ -23,6 +23,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
+- Check 489 は逐語引用の 400 字境界と長文の抽出を一時資料の 9 条件で照らす。外部取得をせず実mainの照合経路も確認する。
 
 ## Constraints
 

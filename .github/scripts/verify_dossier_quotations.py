@@ -282,7 +282,7 @@ def collect_quotes(root=".", named=True):
             context = " ".join(lines[max(0, n - 3):n + 3 + _text.count("\n", _st, _st + len(_fl))])  # 段落の頭の 3 行前から末尾の 3 行後まで
             if named and not NAME.search(context):
                 continue
-            for _raw in italic_quotes(line, 25, 400):
+            for _raw in italic_quotes(line, 25):
                 # **生のまま集める。** norm() は約物を落とすので、ここで正規化すると
                 # **省略記号が消え、present() の分割照合が永久に発火しなくなる**
                 # （2026-09-14 に実際にそうなり、確認数が 193 → 155 へ落ちた）。
@@ -624,18 +624,69 @@ def attribution(root="."):
     return _attribution(root)
 
 
+def long_quotes_selftest():
+    """400 字境界と長い引用の抽出を実 collect_quotes/main で照らす。外部取得や記録更新はしない。"""
+    import contextlib
+    import io
+    from pathlib import Path
+    import tempfile
+    from unittest.mock import patch
+    long = ("This source sentence preserves every relevant qualification. " * 10).strip()
+    wrapped = long.replace(". ", ".\n", 1)
+    short = "A separate quotation must remain a separate source claim."
+    cases = (("short", f'Perens 氏 *"{short}"*', {short}),
+             ("400", f'Perens 氏 *"{long[:400]}"*', {long[:400].strip()}),
+             ("401", f'Perens 氏 *"{long[:401]}"*', {long[:401].strip()}),
+             ("long", f'Perens 氏 *"{long}"*', {long}),
+             ("wrapped", f'Perens 氏 *"{wrapped}"*', {long}),
+             ("neighbors", f'Perens 氏 *"{long}"* and *"{short}"*', {long, short}),
+             ("duplicate", f'Perens 氏 *"{long}"*\n\nPerens 氏 *"{long}"*', {long}),
+             ("plain emphasis", f'Perens 氏 *{long}*', set()),
+             ("broken paragraph", f'Perens 氏 *"{long}\n\n{short}"*', set()))
+    bad = []
+    for label, text, expected in cases:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "LICENSES/rounds").mkdir(parents=True)
+            (root / "LICENSES/source.md").write_text(text + "\n", encoding="utf-8")
+            (root / "LICENSES/rounds/source.txt").write_text(long + "\n" + short + "\n", encoding="utf-8")
+            found = collect_quotes(td)
+            if set(found) != expected:
+                bad.append(f"{label}: extracted quotations differ")
+                continue
+            if label == "duplicate" and len(found[long]) != 2:
+                bad.append("duplicate: distinct locations disappeared")
+                continue
+            if label == "long":
+                output = io.StringIO()
+                with patch.dict(os.environ, {"DOSSIER_EXTRA_SOURCES": ""}), \
+                        patch.object(sys.modules[__name__], "CACHE", str(root / "cache")), \
+                        patch.object(sys, "argv", [__file__, "--root", td]), \
+                        contextlib.redirect_stdout(output):
+                    code = main()
+                if code or "帰属つき英語の逐語引用: 1" not in output.getvalue() or "確認できた: 1   確認できない: 0" not in output.getvalue():
+                    bad.append("long: real CLI path did not verify the full quotation")
+    print(f"long-quotes self-test: {len(cases) - len(bad)} passed / {len(cases)}")
+    for problem in bad:
+        print(problem, file=sys.stderr)
+    return 1 if bad else 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rounds", nargs="*", metavar="FILE",
                     help="rounds の各通がアーカイブに逐語で在るかを当てる (FILE を省くと rounds/*.txt の全部)")
     ap.add_argument("--fetch", action="store_true", help="不足月をアーカイブから取得する")
     ap.add_argument("--root", default=".")
+    ap.add_argument("--self-test-long-quotes", action="store_true")
     ap.add_argument("--record-entry", action="store_true", help="入口の引用を全 corpus に当てて manifest を更新する")
     ap.add_argument("--all-italics", action="store_true", help="人名の近傍に限らず、斜体の引用をすべて当てる")
     ap.add_argument("--summaries", action="store_true", help="「要約」と書いた語句が原文に逐語で在るかを当てる")
     ap.add_argument("--attribution", action="store_true", help="逐語を含む通の差出人と年を、ドシエが帰属させた人名と年に当てる")
     ap.add_argument("--drafts", action="store_true", help="「N.M draft as adopted on <日付>」の印つきの引用を、その日付の草案に当てる (履歴のある clone)")
     args = ap.parse_args()
+    if args.self_test_long_quotes:
+        return long_quotes_selftest()
     if args.drafts:
         return drafts(args.root)
     if args.attribution:
