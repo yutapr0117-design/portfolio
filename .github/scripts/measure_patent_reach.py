@@ -73,6 +73,10 @@ def verify_sources(meta: dict, rows: list[str]) -> bool:
     指摘・オーナーが渡した)。census の sha256 も照合するので、census と取得物が別の時点のものなら止まる。
     """
     cells = [[c.strip().strip("`") for c in ln.split("|")] for ln in rows]
+    # 列の欠落・増加で分類の位置が変わった表を、完全な比較と扱わない。
+    if any(len(c) != 13 for c in cells):
+        print("ERROR: the comparison is incomplete: malformed census row (expected 11 columns).", file=sys.stderr)
+        return False
     ids = [c[1] for c in cells]
     digests = meta.get("sha256")
     issues = []
@@ -88,9 +92,6 @@ def verify_sources(meta: dict, rows: list[str]) -> bool:
     if set(digests) != set(ids):
         issues.append("the census identifiers and the source checksum manifest differ")
     for c in cells:
-        if len(c) < 6:
-            issues.append(f"{c[1]}: the census grant/scope columns are missing")
-            continue
         lid, recorded = c[1], c[2]
         grant, scope = c[4], c[5]
         express_grants = {"明示", "明示（不行使）"}
@@ -123,6 +124,10 @@ def express(rows: list[str]) -> int:
         cells = [c.strip() for c in ln.split("|")]
         if len(cells) > 4 and cells[4].startswith("明示"):
             ids.append(cells[1].strip("`"))
+    if not ids:
+        print("ERROR: no licences with an express patent grant were selected; no comparison result is given.",
+              file=sys.stderr)
+        return 2
     missing = []
     for lid in sorted(ids):
         t = " ".join((CACHE / f"{lid}.txt").read_text(encoding="utf-8", errors="replace").split())
