@@ -120,12 +120,15 @@ def unapplied() -> list[tuple[str, str]]:
             for s in SNAP.findall(para):
                 cited.setdefault(s, set()).update(re.findall(r"§(\d+\.\d+)", para))
     # §19 (一意に定める記録) の行が写しを引いて読みを書いた条も、当てたと数える (2f の §1.5 と DSM 指令 15 条の行など)
-    for f in L.glob(f"ACD-{submission_target_version(L)}-UNIQUE-READING.md"):
+    for f in sorted(L.glob("ACD-*-UNIQUE-READING.md")):
+        version = re.fullmatch(r"ACD-(\d+\.\d+)-UNIQUE-READING.md", f.name)
+        if not version:
+            continue
         for line in f.read_text(encoding="utf-8").splitlines():
             h = re.match(r"^- (§[^|]+?) \|", line)
             if h:
                 for s in SNAP.findall(line):
-                    cited.setdefault(s, set()).update(re.findall(r"(\d+\.\d+)", h.group(1)))
+                    cited.setdefault(s, set()).update(target_numbers(version.group(1), set(re.findall(r"(\d+\.\d+)", h.group(1)))))
     out = []
     for p in sorted((L / "rounds").glob("*-snapshot.txt")):
         a = applied_to(p.read_text(encoding="utf-8")[:2000])
@@ -169,6 +172,44 @@ def _alias_to_target(v: str) -> dict[str, set[str]]:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            lic = root / "LICENSES"
+            lic.mkdir()
+            (lic / "rounds").mkdir()
+            (lic / "ACD-1.4.txt").write_text("  8.4 Patent scope.\n", encoding="utf-8")
+            (lic / "ACD-1.5-DRAFT.txt").write_text("  2.3 Patent scope.\n", encoding="utf-8")
+            (lic / "ACD-1.0.submission.md").write_text("<!-- SUBMISSION-TARGET: ACD-1.4 -->", encoding="utf-8")
+            (lic / "CLAUSE-MAP-1.4-1.5.tsv").write_text("8.4\t2.3\tpatent scope\n", encoding="utf-8")
+            (lic / "ACD-1.4-THIRD-CLARITY-TRIAL.md").write_text(
+                "## 18. law\n- §2.3 | 2026-11-30-test-snapshot.txt\n", encoding="utf-8")
+            name = "2026-11-30-test-snapshot.txt"
+            (lic / "rounds" / name).write_text("Applied to: ACD-1.5 draft Sections 2.3 (see ACD-1.4 Section 8.4)\n", encoding="utf-8")
+            with patch.multiple(sys.modules[__name__], ROOT=root, L=lic):
+                if target_clauses() != ["8.4"]:
+                    raise SystemExit("self-test failed: target clauses came from the working draft")
+                if applied_to("Applied to: ACD-1.4 Sections 2.2, 2.3, 2.4 (ACD-1.5 Sections 8.1)") != ("1.4", {"2.2", "2.3", "2.4"}):
+                    raise SystemExit("self-test failed: mixed header versions")
+                if target_numbers("1.5", {"2.3"}) != {"8.4"} or target_numbers("1.6", {"2.3"}):
+                    raise SystemExit("self-test failed: same-number fallback")
+                if not unapplied():
+                    raise SystemExit("self-test failed: unrelated same-number citation counted as applied")
+                unique = lic / "ACD-1.5-UNIQUE-READING.md"
+                unique.write_text(f"- §2.3 | {name}\n", encoding="utf-8")
+                if unapplied():
+                    raise SystemExit("self-test failed: mapped UNIQUE-READING evidence was lost")
+                unique.write_text(f"- §8.4 | {name}\n", encoding="utf-8")
+                if not unapplied():
+                    raise SystemExit("self-test failed: UNIQUE-READING used an unrelated same-number clause")
+        import doctest
+        result = doctest.testmod()
+        if result.failed:
+            return 1
+        print(f"self-test: {7 + result.attempted} passed")
+        return 0
     version = submission_target_version(L)
     clauses = target_clauses()
     rows = s18_rows()
