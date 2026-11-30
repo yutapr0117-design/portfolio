@@ -17,6 +17,10 @@
 - 安全性: 各 mutation は try/finally で必ず元へ復元し、全実行後に gate が GREEN へ戻ることも確認する。
   CI gate ではなく on-demand ツール (`npm run mutation-probe`)。
 
+`--touched [<base>]` は、いまの branch が base (既定 origin/main) から変えた file を打つ mutation と、変えた checks_*.py の Check を
+名指す mutation だけを回す (2026-12-01・Check の分岐を書き換える PR を出す前の当て直し用。議題 45 の #4678 が checks_aio_config.py を
+書き換えて Check 385 の mutation を鈍らせ、翌朝の全 shard まで見えなかった)。
+
 `--license` は LICENSES/ を打つ mutation と checks_license* の Check を名指す mutation だけを回す (版を確定した日の当て直し用・
 `--shard i/n` と併用できる)。全件の代わりにはならない —— 出力の最後の行は「of N total」で範囲を名乗る。
 
@@ -99,6 +103,28 @@ def module_of_check(name: str) -> str | None:
             for n in re.findall(r"^\s*# ── (\d+)\.", f.read_text(encoding="utf-8"), re.M):
                 _MODULE_OF.setdefault(n, f.stem)
     return _MODULE_OF.get(m.group(1), "__monolith__")
+
+
+def touched_files(base: str = "origin/main") -> set[str]:
+    """いまの HEAD と作業ツリーが base から変えた file (repo からの相対 path)。commit していない変更も含める。"""
+    names = set()
+    for args in (["git", "diff", "-z", "--name-only", f"{base}...HEAD"], ["git", "diff", "-z", "--name-only"],
+                 ["git", "diff", "-z", "--name-only", "--cached"]):
+        r = subprocess.run(args, cwd=str(ROOT), capture_output=True, text=True)
+        names |= {p for p in r.stdout.split("\0") if p}   # -z: 非 ASCII の path を引用符で返させない (Check 434c)
+    return names
+
+
+def touched_surface(m: dict, touched: set[str]) -> bool:
+    """True iff the mutation hits a touched file, or names a Check whose module (checks_*.py) was touched."""
+    try:
+        rel = m["file"].resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        rel = ""
+    if rel in touched:
+        return True
+    mod = module_of_check(m["name"]) or ""
+    return bool(mod) and f".github/scripts/{mod}.py" in touched
 
 
 def license_surface(m: dict) -> bool:
@@ -269,6 +295,12 @@ def main() -> int:
     _shard, _shards = _parse_shard()
     _license = "--license" in sys.argv
     _pool = [m for m in MUTATIONS if license_surface(m)] if _license else MUTATIONS
+    if "--touched" in sys.argv:
+        _ti = sys.argv.index("--touched")
+        _base = sys.argv[_ti + 1] if _ti + 1 < len(sys.argv) and not sys.argv[_ti + 1].startswith("-") else "origin/main"
+        _touched = touched_files(_base)
+        _pool = [m for m in _pool if touched_surface(m, _touched)]
+        print(f"--touched: {_base} から変えた file {len(_touched)} 本に当たる mutation {len(_pool)} 件")
     _targets = [m for i, m in enumerate(_pool) if i % _shards == _shard - 1]
     if not _targets:
         # 0 件を「全件捕捉」と言わない (選び方が壊れると、何も当てずに healthy を出す)
@@ -360,10 +392,10 @@ def main() -> int:
 
     # shard 実行では **その shard が検証した件数**だけを主張する (e2e 側 [FIX] と同じ理由 ——
     # 一部しか回していない shard が全件主張を出すと、ログだけ読んで「健全」と誤結論できる)。
-    _kind = "license-surface mutations" if _license else "mutations"
+    _kind = ("license-surface mutations" if _license else "mutations") + (" on touched files" if "--touched" in sys.argv else "")
     _scope = (f"All {len(_targets)} {_kind}" if _shards == 1
               else f"All {len(_targets)} {_kind} in shard {_shard}/{_shards}")
-    if _license or _shards > 1:
+    if _license or _shards > 1 or "--touched" in sys.argv:
         _scope += f" (of {len(MUTATIONS)} total)"
     print(f"{_scope} were caught by the safety net. Net is healthy. ✓")
     return 0
