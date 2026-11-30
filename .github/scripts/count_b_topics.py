@@ -41,11 +41,20 @@ YEAR = re.compile(r"(?<!\d)(199[89]|20\d\d)(?!\d)")
 DATE = r"\d{4}-\d{2}-\d{2}"
 SOURCE_COLUMN = re.compile(r"^(?:誰|発言者|日付|日時|出典|source\b|date\b)|^型[（(]誰", re.I)
 # 反映の行き先の種類 (2026-11-16・2f の合成の 3 つの表 —— 条文は 1c、register は 30、入口は 50 が持つ)
-DEST = (("条文", re.compile(r"\b1c\b|THIRD|ACD-1\.4-")), ("register", re.compile(r"against #|#\d+|errata E\d+|\bE\d+\b|\bB\d+\b")),
+DEST = (("条文", re.compile(r"\b1c\b|THIRD|ACD-\d+\.\d+-")), ("register", re.compile(r"against #|#\d+|errata E\d+|\bE\d+\b|\bB\d+\b")),
         ("入口", re.compile(r"入口|SUBMISSION-MATERIALS|REVIEWERS|READY-TO-SUBMIT|QUESTION-INDEX")), ("なし", re.compile(r"なし（")))
 
 
 def destinations(cell: str) -> set[str]:
+    """明示された条文側の文書名は、1.4 と後継版を同じ分類で数える。
+
+    >>> destinations('`ACD-1.5-CLARITY-TRIAL.md`')
+    {'条文'}
+    >>> destinations('`ACD-1.4-CHANGELIST.md`')
+    {'条文'}
+    >>> destinations('B13')
+    {'register'}
+    """
     return {name for name, rx in DEST if rx.search(cell)}
 
 
