@@ -222,7 +222,7 @@ constructive) of the licence or a person deriving title from such a purchaser"*.
 judgment we have found to discuss it directly, *Artificial Solutions Germany GmbH v Creative
 Virtual Ltd* [2008] EWHC 593 (Ch), [25]–[26], says in obiter that a licensee with actual notice
 of the agreement would prima facie be bound by section 90(4), and expressly leaves the point
-undecided. Three points are open. First, is a paid exclusive licensee a *"purchaser"* for
+undecided. Four points are open. First, is a paid exclusive licensee a *"purchaser"* for
 section 90(4)? The Act does not define *"purchaser"*; the Law of Property Act 1925 defines it
 for land (section 205(1)(xxi)), and section 92(2) treats an exclusive licensee as a person who
 holds rights against a successor bound by the licence, which reads the licensee onto the
@@ -245,7 +245,10 @@ a covenant not to sue gives, and an ownership interest that binds a successor, w
 give without more (*TransCore, LP v Electronic Transaction Consultants Corp.*, 563 F.3d 1271
 (Fed. Cir. 2009); Christopher Newman, 'Is a Covenant-Not-To-Sue A License?', Harvard New Private
 Law Blog, 11 November 2015) — but no United Kingdom copyright authority we have found decides
-it. On either reading the recipient's protection against a later transferee in the United Kingdom
+it. Fourth, who bears the burden of proof when the purchaser's exception is litigated: does the two-stage
+allocation that an 1872 land case gives the plea of purchase for value without notice apply to a statutory
+exception such as section 90(4)? (The case and its words are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md),
+under "Question 1: the law side"; added 2026-11-30 from another AI's (Muse's) PR 4610.) On either reading the recipient's protection against a later transferee in the United Kingdom
 rests on §4.1 and section 90(4), not on §3 or §5. Is that reading right? (Judgment texts read
 2026-11-29: Artificial Solutions at https://caselaw.nationalarchives.gov.uk/ewhc/ch/2008/593;
 Jones and Ware in *The English Reports: Chancery*, vols. 41 and 43, at
@@ -257,12 +260,21 @@ https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-ch
 
 *The paragraph on what a German attorney has written about the closest instrument for this question (added 2026-11-16 or later) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side" (moved unchanged on 2026-11-30).*
 
+(m) A non-exclusive licence in France (added 2026-11-30 from Muse's PR 4610). CPI article L131-3 is not among
+our snapshots; Muse's PR describes it as requiring that each right assigned be mentioned distinctly and that the
+field of exploitation be delimited as to scope, purpose, place and duration. The Cour de cassation limited it in
+2006 to the contracts L131-2 names (read 2026-12-01 at https://www.legifrance.gouv.fr/juri/id/JURITEXT000007505716); the 2016 'Création' law widened the words of L131-2 (the decisions are in
+[`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side"). We ask, first, after the 2016 wording, does L131-3's requirement reach every contract of the author, including a
+non-exclusive licence given to the public? And second, if it does, does §4.1's *"for any purpose whatsoever"* (1.5
+draft 2.2) count as a delimitation of its destination, or is answering a requirement to delimit with "without
+limit" no delimitation at all?
+
 **An answer would change** whether the text keeps three footings (register B4) and how §4.4 says
 "independent". An answer to (b) or (h) would change what the dossier says rather than the text: no
 wording contracts out of a statute that forbids it. An answer to (i) would change whether §2.5 needs
 anything beyond §4.1 and §5, or whether the dossier must say that it has no answer. An answer to (j) would change whether
 the guidance for adopters should suggest a signed statement, which nothing in the text asks for. An answer to (k)
-would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §2.5 is any protection at all against a later transferee.
+would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §2.5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open.
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
