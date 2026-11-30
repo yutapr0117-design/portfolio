@@ -62,7 +62,7 @@ the contract has his habitual residence"*; for a grant, that is the Dedicator
 these texts. Outside the European Union the same rule for protection comes from the Berne Convention,
 Article 5(2): *"the extent of protection, as well as the means of redress afforded to the author to
 protect his rights, shall be governed exclusively by the laws of the country where protection is
-claimed."* (`rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`).
+claimed."* ([Berne Convention extract and WIPO text, Article 5(2)](rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt)).
 
 ## Question 8: the law side
 
