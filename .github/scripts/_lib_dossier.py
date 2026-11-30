@@ -376,7 +376,7 @@ def section_heading_duplicates(licenses_dir: Path) -> tuple[int, list[str]]:
     """
     seen: dict[int, list[str]] = {}
     for p in sorted(licenses_dir.glob("*.md")):
-        for m in re.finditer(r"^## 1\.(\d+)\b", p.read_text(encoding="utf-8"), re.M):
+        for m in re.finditer(r"^## 1\.(\d+)\b", _mask_reflection_fences(p.read_text(encoding="utf-8")), re.M):
             if int(m.group(1)) >= SECTION_SERIES_FLOOR:
                 seen.setdefault(int(m.group(1)), []).append(p.name)
     bad = [f"§1.{n}: {', '.join(v)}" for n, v in sorted(seen.items()) if len(v) > 1]
@@ -389,6 +389,64 @@ _REFLECT_LINE = re.compile(r"^\*\*反映\*\*[:：][ \t]*(.*)$", re.M)
 _REFLECT_VOCAB = re.compile(r"\bB\d+|against #\d+|errata E\d+|\b1c\b|THIRD|入口|なし（[^）]+）|未定")
 
 
+def _mask_reflection_fences(text: str) -> str:
+    """行頭の fenced code を空白にし、文字位置・改行を保つ。見出しと欄は同じ写しから読む。"""
+    # CommonMark 0.31.2 §4.5: 同じ文字・開き以上の長さで閉じる。閉じなければ文書末尾まで。
+    # ここは既存の行頭の反映欄の形式に対応する。引用・list 等の Markdown 全体を構文解析するものではない。
+    out, fence = [], ""
+    for line in re.findall(r"[^\r\n]*(?:\r\n|\r|\n|$)", text):
+        raw = line.rstrip("\r\n")
+        if fence:
+            out.append(re.sub(r"[^\r\n]", " ", line))
+            if re.fullmatch(r" {0,3}" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}[ \t]*", raw):
+                fence = ""
+            continue
+        match = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", raw)
+        if match and not (match.group(1)[0] == "`" and "`" in match.group(2)):
+            fence = match.group(1)
+            out.append(re.sub(r"[^\r\n]", " ", line))
+        else:
+            out.append(line)
+    return "".join(out)
+
+
+def _reflection_register_text(paths: list[Path]) -> str:
+    """反映先の登録簿だけを各 file ごとに mask してつなぐ。未閉じ fence を次の分冊へ持ち越さない。"""
+    return "\n".join(_mask_reflection_fences(p.read_text(encoding="utf-8")) for p in paths)
+
+
+def _reflection_body(text: str, heading) -> str:
+    """## の節は次の同格・上位見出しまで。下位見出しはその節に含める。"""
+    tail = text[heading.end():]
+    end = re.search(r"^ {0,3}#{1,2}(?:[ \t]+|$)", tail, re.M)
+    return tail[:end.start()] if end else tail
+
+
+def reflection_line_bs(lines: list[str], i: int) -> tuple[str, ...]:
+    """B 表は先頭セル。一般段落は祖先 B を優先し、祖先が無い時だけ全明示 B を使う。"""
+    row = re.match(r"^\|\s*[*`]*(B\d+(?:[ \t]*[+・/][ \t]*B\d+)*)\b", lines[i])
+    if row:
+        return tuple(re.findall(r"B\d+", row.group(1)))
+    parent = b_scopes(lines[:i + 1])[-1]
+    return parent or tuple(sorted(set(re.findall(r"\bB\d+\b", lines[i]))))
+
+
+def _reflection_field_problems(body: str, where: str, ag_rows, er_rows) -> tuple[list[str], bool]:
+    lines = _REFLECT_LINE.findall(body)
+    if len(lines) != 1 or not lines[0].strip():
+        return [f"{where}: 「**反映**: …」の行が {len(lines)} 行" + (" (空)" if lines and not lines[0].strip() else "")], False
+    value, bad = lines[0], []
+    if not _REFLECT_VOCAB.search(value):
+        bad.append(f"{where}: 反映の欄が語彙 (B# / against #N / errata E# / 1c / THIRD / 入口 / なし（理由） / 未定) で始まらない: {value[:60]}")
+    for number in re.findall(r"against #(\d+)", value):
+        if int(number) not in ag_rows:
+            bad.append(f"{where}: 反映の欄の against #{number} が register に無い")
+    for number in re.findall(r"errata (E\d+)", value):
+        if number not in er_rows:
+            bad.append(f"{where}: 反映の欄の errata {number} が errata に無い")
+    return bad, "未定" in value
+
+
 def reflect_field_misses(licenses_dir: Path) -> tuple[int, list[str], list[str]]:
     """§1.242 以降の各節 (`## 1.N`) が「**反映**: …」の行を 1 つ持ち、行き先を語彙で述べること。
 
@@ -397,44 +455,31 @@ def reflect_field_misses(licenses_dir: Path) -> tuple[int, list[str], list[str]]
     語彙: B# / against #N / errata E# / 1c / THIRD / 入口 / なし（理由） / 未定。against #N と errata E# は実在を照らす
     (反映したと書いて行が無い形を止める)。返り値: (照らした節の数, RED の文, 未定の節 (ADVISORY))。
     """
-    ag = against_text(licenses_dir)
+    ag = _reflection_register_text(against_paths(licenses_dir))
     ag_rows = {int(n) for n in re.findall(r"^\| (\d+) \|", ag, re.M)}
     er = licenses_dir / "ACD-1.0.errata.md"
-    er_rows = set(re.findall(r"^\| (E\d+) \|", errata_text(licenses_dir), re.M)) if er.exists() else set()
+    er_rows = set(re.findall(r"^\| (E\d+) \|", _reflection_register_text(errata_paths(licenses_dir)), re.M)) if er.exists() else set()
     n, bad, pending = 0, [], []
     for p in sorted(licenses_dir.glob("*.md")):
-        t = p.read_text(encoding="utf-8")
+        t = _mask_reflection_fences(p.read_text(encoding="utf-8"))
         heads = list(re.finditer(r"^## 1\.(\d+)\b", t, re.M))
         for i, h in enumerate(heads):
             num = int(h.group(1))
             if num < REFLECT_FROM:
                 continue
             n += 1
-            nxt = re.search(r"^## ", t[h.end():], re.M)
-            body = t[h.end(): h.end() + nxt.start()] if nxt else t[h.end():]
-            lines = _REFLECT_LINE.findall(body)
             where = f"{p.name} §1.{num}"
-            if len(lines) != 1 or not lines[0].strip():
-                bad.append(f"{where}: 「**反映**: …」の行が {len(lines)} 行" + (" (空)" if lines and not lines[0].strip() else ""))
-                continue
-            v = lines[0]
-            if not _REFLECT_VOCAB.search(v):
-                bad.append(f"{where}: 反映の欄が語彙 (B# / against #N / errata E# / 1c / THIRD / 入口 / なし（理由） / 未定) で始まらない: {v[:60]}")
-            for a in re.findall(r"against #(\d+)", v):
-                if int(a) not in ag_rows:
-                    bad.append(f"{where}: 反映の欄の against #{a} が register に無い")
-            for e in re.findall(r"errata (E\d+)", v):
-                if e not in er_rows:
-                    bad.append(f"{where}: 反映の欄の errata {e} が errata に無い")
-            if "未定" in v:
+            errors, is_pending = _reflection_field_problems(_reflection_body(t, h), where, ag_rows, er_rows)
+            bad.extend(errors)
+            if is_pending:
                 pending.append(where)
     return n, bad, pending
 
 
 # ── 古い節の反映の表 (REFLECTION-BACKFILL.md・Check 501 の 2 つ目の面・2026-11-15) ─────────────────
 REFLECT_SCOPE_EXCLUDE = ("ACD-1.0.comparison.md", "REVISION-PROTOCOL.md")  # §1.N が読みの節でない文書 (CHANGELIST も外す)
-# 表の行のうち反映が「未定」のもの (呼ぶたびに作り直す・2026-11-16): 節の末尾の欄の未定は reflect_field_misses が返すが、
-#   表の行の未定はどこも数えておらず、gate_6c は 1.161 の未定の行を残したまま「満たした」と返した
+# 古い節の表の行・節内の欄で反映が「未定」のもの (呼ぶたびに作り直す)。
+#   REFLECT_FROM より前の節内の欄は reflect_field_misses の範囲外なので、ここで両形式を数える。
 BACKFILL_PENDING: list[str] = []
 _BF_CELL = re.compile(r"^(?:`?(?P<file>[A-Za-z0-9.\-]+\.md)`?\s+|(?P<stem>[a-z][a-z0-9\-]+)\s+)?(?P<num>1\.\d+)$")
 
@@ -453,11 +498,11 @@ def b_scopes(lines: list[str]) -> list[tuple[str, ...]]:
     """
     stack, scopes = [], []
     for line in lines:
-        h = re.match(r"^ {0,3}(#{1,6})[ \t]+(.*)$", line)
+        h = re.match(r"^ {0,3}(#{1,6})(?:[ \t]+(.*)|$)", line)
         if h:
             level = len(h.group(1))
             stack = [(n, bs) for n, bs in stack if n < level]
-            label = re.match(r"^[*_`]*(B\d+(?:[ \t]*\+[ \t]*B\d+)*)\b", h.group(2))
+            label = re.match(r"^[*_`]*(B\d+(?:[ \t]*\+[ \t]*B\d+)*)\b", h.group(2) or "")
             bs = tuple(re.findall(r"B\d+", label.group(1))) if label else ()
             stack.append((level, bs))
         scopes.append(next((bs for _, bs in reversed(stack) if bs), ()))
@@ -468,15 +513,18 @@ def _reflect_targets(licenses_dir: Path, cell: str, ag_lines: dict[int, str], er
     """反映のセルが名指す行き先の本文 (against の行・errata の行・名指した B の節・名指した file)。"""
     out = [ag_lines.get(int(n), "") for n in re.findall(r"#(\d+)", cell)]
     out += [er_lines.get(e, "") for e in re.findall(r"\b(E\d+)\b", cell)]
-    wanted = set(re.findall(r"\bB\d+\b", cell))
-    if wanted:
+    bs = set(re.findall(r"\bB\d+\b", cell))
+    if bs:
         for p in sorted(licenses_dir.glob("ACD-OSI-BOTTLENECKS*.md")):
-            lines = p.read_text(encoding="utf-8").splitlines()
-            out.append("\n".join(line for line, bs in zip(lines, b_scopes(lines)) if wanted.intersection(bs)))
+            lines = _mask_reflection_fences(p.read_text(encoding="utf-8")).split("\n")
+            # 呼び出し元の grep は §1.N の行だけを見る。B 表の先頭セルか祖先 B、祖先が無い時は明示 B (候補生成と共用)。
+            out.append("\n".join(line for i, line in enumerate(lines)
+                                 if "§1." in line and bs.intersection(reflection_line_bs(lines, i))))
     for f in set(re.findall(r"`([A-Za-z0-9.\-]+\.md)`", cell)):
         p = licenses_dir / f
-        if p.exists():
-            out.append(p.read_text(encoding="utf-8"))
+        # B10（`ACD-OSI-BOTTLENECKS.md`）という併記で、上で絞った B の範囲を全文へ戻さない。
+        if p.exists() and not (bs and f.startswith("ACD-OSI-BOTTLENECKS")):
+            out.append(_mask_reflection_fences(p.read_text(encoding="utf-8")))
     return out
 
 
@@ -487,23 +535,32 @@ def backfill_table_misses(licenses_dir: Path) -> tuple[int, list[str], list[str]
     どれかに「§1.N」が実在すること (反映したと書いて行き先が引いていない形を止める)。
     返り値: (表の行の数, RED の文, 反映の無い節 (欄も行も無い・2026-11-16 から BLOCKING))。
     """
-    ag = against_text(licenses_dir)
+    ag = _reflection_register_text(against_paths(licenses_dir))
     ag_lines = {int(m.group(1)): m.group(0) for m in re.finditer(r"^\| (\d+) \|.*$", ag, re.M)}
     erp = licenses_dir / "ACD-1.0.errata.md"
-    er_lines = {m.group(1): m.group(0) for m in re.finditer(r"^\| (E\d+) \|.*$", errata_text(licenses_dir), re.M)} if erp.exists() else {}
+    er_lines = {m.group(1): m.group(0) for m in re.finditer(r"^\| (E\d+) \|.*$", _reflection_register_text(errata_paths(licenses_dir)), re.M)} if erp.exists() else {}
+    bad = []
+    BACKFILL_PENDING.clear()
     heads: dict[tuple[str, int], bool] = {}  # (file, N) -> 節の末尾に反映の欄が在るか
     for p in sorted(licenses_dir.glob("*.md")):
         if p.name in REFLECT_SCOPE_EXCLUDE or p.name.endswith("-CHANGELIST.md") or p.name == "REFLECTION-BACKFILL.md":
             continue
-        t = p.read_text(encoding="utf-8")
+        t = _mask_reflection_fences(p.read_text(encoding="utf-8"))
         hs = list(re.finditer(r"^## 1\.(\d+)\b", t, re.M))
         for i, h in enumerate(hs):
-            body = t[h.end(): hs[i + 1].start() if i + 1 < len(hs) else len(t)]
-            heads[(p.name, int(h.group(1)))] = bool(_REFLECT_LINE.search(body))
-    BACKFILL_PENDING.clear()
+            num = int(h.group(1))
+            body = _reflection_body(t, h)
+            has_field = bool(_REFLECT_LINE.search(body))
+            heads[(p.name, num)] = has_field
+            if has_field and num < REFLECT_FROM:
+                where = f"{p.name} §1.{num}"
+                errors, is_pending = _reflection_field_problems(body, where, ag_lines, er_lines)
+                bad.extend(errors)
+                if is_pending:
+                    BACKFILL_PENDING.append(where)
     bf = licenses_dir / "REFLECTION-BACKFILL.md"
-    rows = [r for r in re.findall(r"^\|(.+)\|\s*$", bf.read_text(encoding="utf-8"), re.M)] if bf.exists() else []
-    bad, covered = [], set()
+    rows = [r for r in re.findall(r"^\|(.+)\|\s*$", _mask_reflection_fences(bf.read_text(encoding="utf-8")), re.M)] if bf.exists() else []
+    covered = set()
     n = 0
     for r in rows:
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", r)]

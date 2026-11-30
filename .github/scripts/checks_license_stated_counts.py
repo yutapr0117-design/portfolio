@@ -497,7 +497,9 @@ def run(ctx):
     # ── 501. 読んだ節の「反映」の欄 (BLOCKING・未定は ADVISORY) ──────────────────────────────
     # 5 人で未読を読む日 (2026-11-15) から、節ごとに「どこへ効いたか」を書く。合成 (2f の提案 (C)) は B# を鍵に集める
     from _lib_dossier import REFLECT_FROM, reflect_field_misses
+    from _lib_reflection_probe import reflection_scope_selftest
     _n501, _bad501, _pend501 = reflect_field_misses(L)
+    _bad501 += reflection_scope_selftest()[0]  # 一時入力で見出しの境界・重複と旧節の欄を照合
     check(not _bad501, f"Check 501: §1.{REFLECT_FROM} 以降の {_n501} 節がすべて反映の欄を語彙で持つ",
           (f"Check 501: 反映の欄が欠けるか誤る: {_bad501}。節の末尾に「**反映**: B# / against #N / errata E# / 1c 種 / 入口 / "
            "なし（理由）」を 1 行書く。**未反映のまま本申請は出せない** (オーナー・2026-11-15)"), blocking=True)
@@ -515,8 +517,8 @@ def run(ctx):
     check(not _miss501, f"Check 501b: §1.242 より前の節はすべて欄か表の行で反映を述べる (表 {_nb501} 行)",
           f"Check 501b: 反映の無い古い節 {len(_miss501)} 件 (先頭: {_miss501[:6]})。表に行を足す。**未反映のまま本申請は出せない** (6c)",
           blocking=True)
-    check(not _pendb501, "Check 501b (ADVISORY): 反映の表に「未定」の行は無い",
-          f"Check 501b (ADVISORY): 反映の表に「未定」の行 {len(_pendb501)} 件: {_pendb501[:6]}。提出の前に決める (6c)",
+    check(not _pendb501, "Check 501b (ADVISORY): 古い節の反映に「未定」の欄・行は無い",
+          f"Check 501b (ADVISORY): 古い節の反映に「未定」の欄・行 {len(_pendb501)} 件: {_pendb501[:6]}。提出の前に決める (6c)",
           blocking=False)
     check(not _pend501, f"Check 501 (ADVISORY): 反映が「未定」の節は無い",
           f"Check 501 (ADVISORY): 反映が「未定」の節 {len(_pend501)} 件: {_pend501[:8]}。提出の前に決める", blocking=False)

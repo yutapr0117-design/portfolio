@@ -18,7 +18,7 @@ import re
 import sys
 from pathlib import Path
 
-from _lib_dossier import b_scopes
+from _lib_dossier import _mask_reflection_fences, b_scopes, reflection_line_bs
 
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
@@ -50,7 +50,7 @@ def kinds(fname: str, line: str, b: tuple[str, ...] = ()) -> list[str]:
     if fname.startswith("ACD-1.0.errata") and m:  # 分冊 (ERRATA_FILES) も errata
         out.append(f"errata {m.group(1)}")
     if fname.startswith("ACD-OSI-BOTTLENECKS"):
-        out += list(b) or sorted(set(re.findall(r"\bB\d+\b", line)))[:3] or ["B?"]
+        out += list(b) or sorted(set(re.findall(r"\bB\d+\b", line))) or ["B?"]
     if fname in ENTRY or fname.startswith("SUBMISSION-MATERIALS"):  # 分冊も入口 (2026-11-29)
         out.append("入口")
     if re.match(r"ACD-\d+\.\d+-", fname) and ("TRIAL" in fname or "CHANGELIST" in fname or "DRAFT" in fname):
@@ -69,11 +69,12 @@ def main(argv: list[str]) -> int:
     files = [p for p in sorted(L.glob("*.md")) if "review-readings" not in p.name and p.name != "REFLECTION-BACKFILL.md"
              and not p.name.startswith(("READ-THREADS", "AS-OF"))]
     texts = {p.name: p.read_text(encoding="utf-8").split("\n") for p in files}
+    visible = {f: _mask_reflection_fences("\n".join(lines)).split("\n") for f, lines in texts.items()}
     for n in range(lo, hi + 1):
         rx = re.compile(rf"§1\.{n}(?![\d])")
         hits = [(f, i + 1, ln) for f, lines in texts.items() for i, ln in enumerate(lines) if rx.search(ln)]
-        tagged = [(f, i, ln, [k for k in kinds(f, ln, section_b(texts[f], i - 1)) if k != "B?"])
-                  for f, i, ln in hits]
+        tagged = [(f, i, ln, [k for k in kinds(f, visible[f][i - 1], reflection_line_bs(visible[f], i - 1)) if k != "B?"])
+                  for f, i, ln in hits if rx.search(visible[f][i - 1])]
         classified = [(f, i, ln, ks) for f, i, ln, ks in tagged if ks]
         cand = sorted({k for _, _, _, ks in classified for k in ks})
         if rows:
@@ -116,6 +117,9 @@ def self_test() -> int:
                     "# Separate", "§1.29 outside again", "##### B9 — deep", "§1.33 deep",
                     "## B1 + B2 — shared", "§1.37 both", "### B2 — specific", "§1.38 one",
                     "### Background", "§1.39 shared again",
+                    "## B10 — fence fixtures", "```markdown", "### B15 — example", "```", "§1.41 actual citation",
+                    "~~~markdown", "§1.42 example citation", "| B99 | §1.43 example row |", "~~~", "§1.43 actual citation",
+                    "§1.44 actual discussion mentions B3", "# Index", "B1 B2 B3 B4 all refer to §1.45",
                 ]),
                 "ACD-1.4-THIRD-CLARITY-TRIAL.md": "§1.31 frozen trial\n",
                 "ACD-1.5-CLARITY-TRIAL.md": "§1.31 draft trial\n",
@@ -152,6 +156,14 @@ def self_test() -> int:
                        ("unclassified hit remains visible", "ACD-1.5-CLARITY-TRIAL.md" in output(31, False)),
                        ("against and errata retained", "against #7 / errata E8" in output(32)),
                        ("no hit remains pending", "| 未定 |" in output(36) and "当たり無し" in output(36))]
+            row42, row43 = output(42), output(43)
+            checks += [("fenced heading is not parent", "| B10 |" in output(41)),
+                       ("fenced citation is not candidate", "| 未定 |" in row42 and "ACD-OSI-BOTTLENECKS.md" not in row42),
+                       ("fenced raw hit stays visible", "ACD-OSI-BOTTLENECKS.md:31" in output(42, False)),
+                       ("fenced B row is not candidate", "| B10 |" in row43 and "B99" not in row43),
+                       ("fenced source is not evidence", "ACD-OSI-BOTTLENECKS.md:34" in row43 and "ACD-OSI-BOTTLENECKS.md:32" not in row43),
+                       ("prose mention does not add to parent", "| B10 |" in output(44)),
+                       ("all explicit B references remain", "| B1 / B2 / B3 / B4 |" in output(45))]
     finally:
         L = original
     failed = [name for name, ok in checks if not ok]
