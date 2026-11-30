@@ -29,7 +29,7 @@ if sys.version_info < (3, 10):
     sys.exit(1)
 
 ROOT = Path(__file__).resolve().parents[2]
-NUMBER = r"\d{1,2}\.\d{1,2}(?![\d.A-Za-z])"
+NUMBER = r"\d{1,2}\.\d{1,2}(?![\dA-Za-z]|\.\d)"
 REF = re.compile(r"(?P<head>§\s?|[Ss]ections?\s)(?P<num>" + NUMBER + r")(?P<sub>\([a-z]\))?"
                  r"(?P<more>(?:\s*(?:[,、・/]\s*(?:and|or)?|and|or|to|through|[〜～–—-])\s*"
                  r"(?:(?:§|[Ss]ections?)\s*)?" + NUMBER + r"(?:\([a-z]\))?)+)?")
@@ -86,6 +86,10 @@ def external_reference(line: str, match: re.Match) -> bool:
     >>> external_reference(text, REF.search(text))
     False
     >>> REF.search("§1.3a or §1.300") is None
+    True
+    >>> REF.search("See §1.3.").group("num")
+    '1.3'
+    >>> REF.search("Section 1.3.1") is None
     True
     >>> REF.search("Sections 1.2–1.4").group("more")
     '–1.4'
