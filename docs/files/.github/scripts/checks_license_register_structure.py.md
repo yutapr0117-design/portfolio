@@ -15,6 +15,12 @@ canonical-ref: .github/scripts/checks_license_self_reporting.py (自己申告し
 - **474** 不利な事実の register が、潰すための backlog として機械可読であること（state token）
 - **475** 反証表の全行が日付つきの状態を宣言していること
 
+475 は `_lib_refutation_state.inspect_refutation_table` で、コード外にある同見出しの
+反証表をすべて検査する。表は従来どおり空行までとし、後続の反証表も走査する。
+状態に隣接する日付は数字・ハイフンの続きを含めて暦として検証するため、
+`2026-11-300` の有効な接頭辞だけで合格させない。同じ Check で合成 38 対照も実行する。
+複数の状態履歴と日本語の注記を許し、状態の意味・鮮度・未来日かどうかは判断しない。
+
 ## Why
 
 **`checks_license_self_reporting.py` から 2026-09-27 に切り出した。引き金は advisory 予算
