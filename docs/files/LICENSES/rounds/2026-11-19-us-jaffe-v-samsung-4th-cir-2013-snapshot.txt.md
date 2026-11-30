@@ -17,6 +17,8 @@ Jaffé v. Samsung Electronics Co., No. 12-1802 (4th Cir. 2013), published opinio
 
 ## How
 
+外国の倒産手続が米国で承認された Jaffé の事実関係を前提に、どの特許許諾についてどの保護が判断されたかを読む。すべての法域の倒産管財人を草案だけで拘束できるという根拠には用いない。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-us-jaffe-v-samsung-4th-cir-2013-snapshot.txt#L13-L19)。草案で対照する箇所は [1.5草案 §7.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L337-L350) ／ [1.5草案 §7.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L352-L354)。 [発行元の資料](https://www.ca4.uscourts.gov/Opinions/Published/121802.P.pdf)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
