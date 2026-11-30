@@ -257,6 +257,121 @@ def public_equivalent_count(census, rows):
     return len(groups[0]), problems
 
 
+_CENSUS_COLUMNS = ("識別子", "sha256", "patent", "許諾", "範囲", "tdm", "ml", "train", "model", "param", "output")
+_CENSUS_GRANTS = {"0", "明示", "明示（不行使）", "選択式", "M-免責", "M-留保", "M-方針"}
+
+
+def census_table_rows(text):
+    """生成器の全数表を検証して読む。壊れた行を落として正常な母集団に見せない。"""
+    # 見出しより前からコードフェンスを追う。例の中の「全数表」を実表にしない。
+    visible, fence = [], None
+    for line in text.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+            visible.append("")
+        elif marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            fence = (marker[1][0], len(marker[1]))
+            visible.append("")
+        else:
+            visible.append(line)
+    text = "\n".join(visible)
+    headings = list(re.finditer(r"(?m)^## 全数表[ \t]*$", text))
+    if len(headings) != 1:
+        return [], [f"全数表の見出しが一意でない ({len(headings)})"]
+    section = re.split(r"(?m)^## ", text[headings[0].end():], maxsplit=1)[0]
+    lines = section.splitlines()
+    positions = [i for i, line in enumerate(lines) if line.lstrip().startswith("|")]
+    if not positions or positions != list(range(positions[0], positions[-1] + 1)):
+        return [], ["全数表が無いか、表の行が連続していない"]
+    table = [lines[i].strip() for i in positions]
+    if any(not line.endswith("|") for line in table):
+        return [], ["全数表の行に終端の | が無い"]
+    cells = [[c.strip() for c in line.split("|")[1:-1]] for line in table]
+    if tuple(cells[0]) != _CENSUS_COLUMNS:
+        return [], ["全数表の列見出しが生成器の11列と一致しない"]
+    if (len(cells) < 2 or len(cells[1]) != len(_CENSUS_COLUMNS)
+            or any(not re.fullmatch(r":?-{2,}:?", c) for c in cells[1])):
+        return [], ["全数表の区切り行が読めない"]
+    if len(cells) == 2:
+        return [], ["全数表のデータ行が無い"]
+    problems, seen, rows = [], set(), []
+    for offset, row in enumerate(cells[2:], 3):
+        label = f"全数表の{offset}行目"
+        if len(row) != len(_CENSUS_COLUMNS):
+            problems.append(f"{label}: 11列でなく{len(row)}列")
+            continue
+        identifier = re.fullmatch(r"`([^`\s|]+)`", row[0])
+        if not identifier:
+            problems.append(f"{label}: 識別子が空かコード表記でない")
+        elif identifier[1] in seen:
+            problems.append(f"{label}: 識別子が重複 ({identifier[1]})")
+        else:
+            seen.add(identifier[1])
+        if not re.fullmatch(r"`[0-9a-fA-F]{12}`", row[1]):
+            problems.append(f"{label}: sha256の先頭12桁でない")
+        for index in (2, 5, 6, 7, 8, 9, 10):
+            if not re.fullmatch(r"(?:0|[1-9][0-9]*)?", row[index]):
+                problems.append(f"{label}: {_CENSUS_COLUMNS[index]}が空欄または非負整数でない")
+        if row[3] not in _CENSUS_GRANTS:
+            problems.append(f"{label}: 未定義の許諾分類 {row[3]!r}")
+        scopes = {"S1", "S2", "S3"} if row[3].startswith("明示") else {"—"}
+        if row[4] not in scopes:
+            problems.append(f"{label}: 許諾分類と範囲が対応しない ({row[3]!r}, {row[4]!r})")
+        # 既存の476b/c/eの列位置を保つ。検証に失敗した表は部分的にも返さない。
+        rows.append(["", *row, ""])
+    return ([], problems) if problems else (rows, [])
+
+
+def census_table_selftest_errors():
+    """全数を過大表示する重複と、値を黙って落とす欠損を合成表で検出する。"""
+    header = "| " + " | ".join(_CENSUS_COLUMNS) + " |\n"
+    separator = "| " + " | ".join("--" for _ in _CENSUS_COLUMNS) + " |\n"
+    row = "| `Example` | `abcdef012345` |  | 0 | — |  |  |  |  |  |  |\n"
+    other = row.replace("`Example`", "`Other`").replace("abcdef012345", "123456abcdef")
+    prefix = "## 全数表\n\n説明。\n\n" + header + separator
+    valid = prefix + row + other
+    cases = [("valid", valid, True),
+             ("same-digest-distinct-ids", prefix + row + other.replace("123456abcdef", "abcdef012345"), True),
+             ("explicit-zero", valid.replace("|  | 0 |", "| 0 | 0 |"), True),
+             ("other-section", valid + "\n## 別の表\n" + row, True),
+             ("missing-heading", valid.replace("## 全数表", "## 一覧"), False),
+             ("duplicate-heading", valid + "\n" + valid, False),
+             ("wrong-header", valid.replace("| sha256 |", "| hash |"), False),
+             ("missing-separator", valid.replace(separator, ""), False),
+             ("empty-table", prefix, False),
+             ("duplicate-id", valid.replace("`Other`", "`Example`"), False),
+             ("missing-cell", prefix + row.rsplit("|", 2)[0] + "|\n", False),
+             ("extra-cell", prefix + row.rstrip() + " extra |\n", False),
+             ("missing-end-pipe", prefix + row.rstrip()[:-1] + "\n", False),
+             ("split-table", prefix + row + "\n" + other, False),
+             ("empty-id", valid.replace("`Example`", "``"), False),
+             ("unquoted-id", valid.replace("`Example`", "Example"), False),
+             ("bad-digest", valid.replace("`abcdef012345`", "`not-a-digest`"), False),
+             ("unread-count", valid.replace("|  | 0 |", "| unread | 0 |"), False),
+             ("negative-count", valid.replace("|  | 0 |", "| -1 | 0 |"), False),
+             ("fractional-count", valid.replace("|  | 0 |", "| 1.5 | 0 |"), False),
+             ("padded-zero", valid.replace("|  | 0 |", "| 00 | 0 |"), False),
+             ("unknown-grant", valid.replace("| 0 | — |", "| unknown | — |"), False),
+             ("unknown-scope", valid.replace("| — |", "| S9 |"), False),
+             ("unscoped-grant", valid.replace("| 0 | — |", "| 明示 | — |"), False),
+             ("fenced-table", valid.replace(header, "```\n" + header) + "```\n", False),
+             ("fenced-document", "```markdown\n" + valid + "\n## example footer\n```\n", False),
+             ("tilde-document", "~~~markdown\n" + valid + "\n## example footer\n~~~\n", False),
+             ("real-after-example", "```\n" + valid + "```\n\n" + valid, True),
+             ("short-fence-not-close", "````\n```\n" + valid + "\n## example footer\n````\n", False)]
+    for grant in _CENSUS_GRANTS - {"0"}:
+        scope = "S1" if grant.startswith("明示") else "—"
+        cases.append((grant, prefix + row.replace("|  | 0 | — |", f"| 1 | {grant} | {scope} |"), True))
+    failures = []
+    for name, text, expected in cases:
+        rows, problems = census_table_rows(text)
+        if (bool(rows) and not problems) != expected or (problems and rows):
+            failures.append(f"census table self-test {name}: {problems}")
+    return failures
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -303,6 +418,19 @@ def run(ctx):
          "`_SPDX476` にその版と値を足せ"),
         blocking=True,
     )
+    # 476f: 行数が合っても重複・欠損を持つ表を母集団として数えない。
+    _census476 = ROOT / "LICENSES" / "ACD-1.0.gap-census.md"
+    try:
+        _text476 = _census476.read_text(encoding="utf-8")
+        _rows476, _bad476f = census_table_rows(_text476)
+    except (OSError, UnicodeError) as _error476f:
+        _rows476, _bad476f = [], [f"全数表が読めない: {_error476f}"]
+    _bad476f += census_table_selftest_errors()
+    check(not _bad476f,
+          f"Check 476f: census の全数表は一意な識別子と11列の有効な値を持つ ({len(_rows476)} 本)",
+          f"Check 476f: census の表が壊れており全数を集計できない: {_bad476f[:12]}", blocking=True)
+    if _bad476f:
+        return  # 不完全な表から476b/c/eの件数や誤命中の集合を作らない。
     # 476c —— 入口ページと申請日の 1 枚が述べる全数の数が、census の表から導いた数と一致する (2026-11-06)。
     #   476b は §1.133 の表しか見ない。審査者が読む 2 面の文は census と照合されておらず、census を作り直した
     #   日に入口だけ古くなる。数は語で書かれているので語も読む (portfolio-00 の提案)。
@@ -312,8 +440,7 @@ def run(ctx):
     # 材料の分冊 (SUBMISSION-MATERIALS-*.md・2026-11-29) も同じ面として読む —— 分けた冊の数の行が照合から黙って外れないように
     _sms476c = sorted((ROOT / "LICENSES").glob("SUBMISSION-MATERIALS*.md"))
     if _cs476c.exists() and _rv476c.exists() and _sm476c.exists():
-        _ct476c = _cs476c.read_text(encoding="utf-8")
-        _rows476c = [_l.split("|") for _l in _ct476c.split("\n") if _l.startswith("| `")]
+        _ct476c, _rows476c = _text476, _rows476
         _n476c = len(_rows476c)
         _b476c = sum(_r[5].strip() in ("S2", "S3") for _r in _rows476c if len(_r) > 5)
         _z476c, _pd476c = public_equivalent_count(_ct476c, _rows476c)
@@ -368,7 +495,7 @@ def run(ctx):
     _gm476b = (ROOT / "LICENSES" / "ACD-1.0.gap-measurements.md")
     _cs476b = (ROOT / "LICENSES" / "ACD-1.0.gap-census.md")
     if _gm476b.exists() and _cs476b.exists():
-        _rows476b = [_l.split("|") for _l in _cs476b.read_text(encoding="utf-8").split("\n") if _l.startswith("| `")]
+        _rows476b = _rows476
         _sc476b = [(_r[5].strip() if len(_r) > 5 else "") for _r in _rows476b]
         _want476b = {"P0": len(_rows476b) - sum(_x in ("S1", "S2", "S3") for _x in _sc476b),
                      "P1": _sc476b.count("S1"), "P2": _sc476b.count("S2"), "P3": _sc476b.count("S3")}
@@ -430,8 +557,7 @@ def run(ctx):
                                                             else set(_ast476e.literal_eval(_v)))
     except (OSError, SyntaxError, ValueError, AttributeError) as _e:
         _bad476e.append(f"生成器の READ_MISHITS が読めない ({type(_e).__name__})")
-    _ct476e = _cs476e.read_text(encoding="utf-8") if _cs476e.exists() else ""
-    _rows476e = [_l.split("|") for _l in _ct476e.split("\n") if _l.startswith("| `")]
+    _ct476e, _rows476e = _text476, _rows476
     _col476e = {"tdm": 6, "ml": 7, "train": 8, "model": 9, "param": 10}
     for _k in ("tdm", "ml", "train", "model", "param", "art4"):
         _sets = {}
