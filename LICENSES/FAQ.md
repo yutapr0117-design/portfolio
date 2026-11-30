@@ -178,8 +178,11 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 >
 > Three things are worth saying plainly:
 >
-> - **Applying this does not reach past distributions.** Copies already released under the
->   old licence stay under it. Recipients keep what they were given.
+> - **Applying this does not take away permissions already given.** Recipients keep their
+>   earlier permissions. But ACD can give them additional permissions in the same material:
+>   Sections 2.1, 2.3 and 4.1 do not require them to obtain a new copy or accept the new licence.
+>   This does not dedicate another person's rights (Section 2.7), erase obligations owed to
+>   that person, or decide the separate question about accrued claims below.
 > - **Applying this is irrevocable** (Section 2.2), and Section 2.5 says the Dedicator will
 >   not argue that, for want of consideration or formality, it is revocable or ineffective. If you are not certain, do not apply it yet.
 > - **Applying this may also give up claims for earlier uses.** Section 3.2 makes the surrender in Section 3.1, and any waiver under Section 3.3, for the full term, and has it include
