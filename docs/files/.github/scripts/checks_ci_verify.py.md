@@ -23,7 +23,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
-- Check 489 は `suggest_reflection.py --self-test` も実行し、終了 0 と 17/17 の出力で、候補の見出し範囲と出典の対応を一時 LICENSES に対照する。反映済みかどうかを判定する Check 501 の範囲は広げない。
+- Check 489 は `suggest_reflection.py --self-test` も実行し、終了 0 と 24/24 の出力で、候補の見出し範囲と出典の対応を一時 LICENSES に対照する。fenced code の見出し・引用は候補と出典から除き、通常の raw な当たりに残ることも照らす。本文中の他 B への言及で祖先の B が置き換わらず、祖先が無い行の 4 個目の明示 B も残ることを対照する。反映内容の意味の判定は追加しない。
 
 ## Constraints
 
