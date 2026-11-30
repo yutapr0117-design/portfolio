@@ -61,16 +61,26 @@ OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0
                    r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)[^§.。|]{0,12}$")
 FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}|\bs\.\s?\d+\w*(?:\(\d+\))?|\d+\s*条(?:\s*\d+\s*項)?)\s*$")
 SELF = re.compile(r"^[^.。]{0,6}(?:above|below|of this (?:file|document|page)|上記|前述|後述|以下|この文書|本書)")
-VER = re.compile(r"ACD-1\.(\d)(?![\d.]\d)|(?<![\d.§\w-])1\.(\d)(?:\s*(?:to|〜|–|-|から)\s*1\.(\d))?(?=\s*(?:の|は|で|から|まで|では|draft|草案|'s|\)|,|、|・))")
+VER = re.compile(
+    r"(?:(?:ACD-1\.(?P<named>\d+)(?![\d.]\d))|"
+    r"(?<![\d.§\w-])1\.(?P<bare>\d+)(?=\s*(?:の|は|で|から|まで|では|draft|草案|'s|\)|,|、|・|to|[〜～–—-])))"
+    r"(?:\s*(?:to|[〜～–—-]|から)\s*(?:ACD-)?1\.(?P<end>\d+)(?![\d.]\d))?"
+)
 TRIAL = re.compile(r"\bT\d{1,3}\b|earlier version|as adopted on|草案では|the draft|1\.5 draft")
 
 
 def named_versions(s: str) -> set[str]:
-    """文が名乗る版 (1.N)。範囲 (1.0 to 1.3) は間を埋める。md の file 名は先に外してある。"""
+    """文が名乗る版 (1.N)。範囲 (1.0 to 1.3) は間を埋める。md の file 名は先に外してある。
+
+    >>> sorted(named_versions("ACD-1.0 to ACD-1.3"))
+    ['1.0', '1.1', '1.2', '1.3']
+    >>> named_versions("§1.2 の見出し")
+    set()
+    """
     out = set()
     for m in VER.finditer(s):
-        a = m.group(1) or m.group(2)
-        b = m.group(3) or a
+        a = m["named"] or m["bare"]
+        b = m["end"] or a
         out |= {f"1.{k}" for k in range(int(a), int(b) + 1)}
     return out
 
