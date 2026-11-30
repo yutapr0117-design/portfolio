@@ -27,6 +27,52 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 import re
 
 
+def law_snapshot_problems(text: str) -> list[str] | None:
+    """新形式の写しは、hashの欠落を旧形式として免除しない。Noneは従来の旧形式。"""
+    import hashlib
+    rule = "----- begin fetched passages -----\n"
+    if rule not in text and not re.search(r"^Body-SHA256\b", text, re.M):
+        return None
+    if text.count(rule) != 1:
+        return ["本文の区切りが1つでない"]
+    header, body = text.split(rule, 1)
+    fields = re.findall(r"^Body-SHA256\b[^\n]*", header, re.M)
+    if len(fields) != 1:
+        return [f"ヘッダの Body-SHA256 が {len(fields)} 個 (新形式の写しには1個必要)"]
+    match = re.fullmatch(r"Body-SHA256: ([0-9a-f]{64})(?: \([^\n]*\))?", fields[0])
+    if not match:
+        return ["ヘッダの Body-SHA256 の形が不正"]
+    if hashlib.sha256(body.encode("utf-8")).hexdigest() != match.group(1):
+        return ["本文の sha256 がヘッダの Body-SHA256 と違う (本文が置いた後に変わった)"]
+    return []
+
+
+def law_snapshot_selftest_errors() -> list[str]:
+    """欠損・不正・重複を、本文の検査対象から外して成功させないための対照。"""
+    import hashlib
+    body = '===== Synthetic section 1 =====\n"Synthetic quotation."\n'
+    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    field = "Body-SHA256: " + digest
+    rule = "----- begin fetched passages -----\n"
+    text = field + "\n" + rule + body
+    cases = [("valid", text, []), ("comment", text.replace(field, field + " (local body)"), []),
+             ("legacy", "Source: synthetic legacy fixture\n", None),
+             ("missing", text.replace(field + "\n", ""), True),
+             ("malformed", text.replace(digest, "not-a-digest"), True),
+             ("duplicate", text.replace(field, field + "\n" + field), True),
+             ("trailing-junk", text.replace(digest, digest + "x"), True),
+             ("changed-body", text.replace("Synthetic quotation", "Changed quotation"), True),
+             ("missing-rule", text.replace(rule, ""), True),
+             ("duplicate-rule", text + rule, True)]
+    problems = []
+    for name, fixture, expected in cases:
+        result = law_snapshot_problems(fixture)
+        passed = bool(result) if expected is True else result == expected
+        if not passed:
+            problems.append(f"snapshot integrity self-test {name}: {result}")
+    return problems
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -210,19 +256,13 @@ def run(ctx):
     )
 
     # ── 473d: 法令の写しの本文が、ヘッダの Body-SHA256 と一致すること (2026-11-20) ──────────────
-    import hashlib
-    _law473d, _bad473d = 0, []
+    _law473d, _bad473d = 0, law_snapshot_selftest_errors()
     for _p473d in sorted((ROOT / "LICENSES" / "rounds").glob("*-snapshot.txt")):
-        _t473d = _p473d.read_text(encoding="utf-8")
-        _h473d = re.search(r"^Body-SHA256: ([0-9a-f]{64})", _t473d, re.M)
-        if not _h473d:
-            continue  # add_law_snapshot.py の前に手で置いた写し (ヘッダに hash が無い) は母数の外
+        _issues473d = law_snapshot_problems(_p473d.read_text(encoding="utf-8"))
+        if _issues473d is None:
+            continue  # hashの印も新形式の本文境界も無い、従来の手置きの写し
         _law473d += 1
-        _body473d = _t473d.split("----- begin fetched passages -----\n", 1)
-        if len(_body473d) != 2:
-            _bad473d.append(f"{_p473d.name}: 本文の区切り「----- begin fetched passages -----」が無い")
-        elif hashlib.sha256(_body473d[1].encode("utf-8")).hexdigest() != _h473d.group(1):
-            _bad473d.append(f"{_p473d.name}: 本文の sha256 がヘッダの Body-SHA256 と違う (本文が置いた後に変わった)")
+        _bad473d.extend(f"{_p473d.name}: {issue}" for issue in _issues473d)
     check(
         not _bad473d,
         f"Check 473d: 法令の写し {_law473d} 本の本文が、ヘッダの Body-SHA256 と一致",
