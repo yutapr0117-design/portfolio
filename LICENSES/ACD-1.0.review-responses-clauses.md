@@ -39,7 +39,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 >
 > Section 2.2 states the Dedicator's position; it does not claim to override a
 > jurisdiction that provides an inalienable withdrawal right (Germany's
-> Rückrufsrecht wegen gewandelter Überzeugung, for instance). Under ACD-1.4 §15.2 (1.0 §15.4), a provision held unenforceable is first to be reformed as little as necessary. Severance in that jurisdiction follows if reformation is unavailable. Section 2.4 gives the surrender, licence and covenant independent footing; their local effect remains a question for applicable law.
+> Rückrufsrecht wegen gewandelter Überzeugung, for instance). Under ACD-1.4 §15.2 (1.0 §15.4), a provision held unenforceable is first to be reformed as little as necessary. Severance in that jurisdiction follows if reformation is unavailable. Section 2.4 gives the surrender, licence and covenant independent footing; their local effect remains a question for applicable law. A user's protection against a change of heart is therefore the layering, not the word "irrevocable".
 
 **Q. 裁判所が献呈を bare license と見て禁反言を認めなければ、§2.5 は働かない。そのとき、対価が無いことを理由にした撤回から受領者を何が守るのか。（2026-11-11 追加）**
 
@@ -105,7 +105,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 > **English:**
 >
-> ACD-1.4 §6.2 states the Dedicator’s position for its own Covered Rights and patent claims. Section 6.3 distinguishes the power to withdraw a reservation from the Dedicator’s disclaimer of reliance. The disclaimer applies in every case. Another rightsholder’s reservation made under its own rights remains outside the Dedicator’s withdrawal power, even if both parties’ material appears in one dataset.
+> It is not, and an earlier draft over-claimed here; that was corrected before submission. ACD-1.4 §6.2 states the Dedicator’s position for its own Covered Rights and patent claims. Section 6.3 distinguishes the power to withdraw a reservation from the Dedicator’s disclaimer of reliance. The disclaimer applies in every case. Another rightsholder’s reservation made under its own rights remains outside the Dedicator’s withdrawal power, even if both parties’ material appears in one dataset.
 
 **Q. §6.2 が扱っているのは仮想の問題ではないのか（誰が signal を置いたかなど、実際に争われるのか）。**
 
@@ -471,7 +471,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > 10.3 lets the Dedicator ask for one, and Section 11.2 preserves the right to
 > state truthfully where the Work came from.
 >
-> Mr Landley’s objection concerns how broadly a grant without a notice requirement may be exercised. ACD-1.4 §8.3 limits coverage to the acts described in §§8.1 and 8.4. The same patent can contain a claim, or cover an act, outside those grants. A comparison to abandonment should preserve that boundary.
+> Mr Landley's description — that a patent grant with no attribution is close to abandoning the patent as against anyone practising the Work — is, as to effect, accurate for the claims and acts that §§8.1 and 8.4 reach, and it is the intended effect. ACD-1.4 §8.3 limits coverage to the acts those sections describe; the same patent can contain a claim, or cover an act, outside those grants, so the comparison to abandonment holds only within that boundary. He offers it as a reason not to want the combination; that is a judgement I do not ask anyone to share.
 
 **Q. 特許の gap なら、0BSD に別個の特許許諾を足せば済む。新しいライセンスは要らないのではないか。**
 
