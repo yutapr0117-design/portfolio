@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-11-30
 canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B2)
 ---
 
@@ -32,3 +32,7 @@ canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-O
 ## Audience-specific notes
 
 - AI: 条文の読みを足すときは `FAQ.md` に書き、ここには指し先だけを置く
+
+## 2026-11-30 のフランス贈与の射程
+
+採用案内で撤回事由全体（953 条）と忘恩の類型（955 条）を分け、公証が無いことだけから贈与性を推論しない。間接贈与の一次判例と、ACD の未確認の分類を区別する。
