@@ -768,8 +768,10 @@ the covenants, which share no term with it (`ACD-1.4-CHANGELIST.md`, the pre-fin
 **ACD-1.4 answers this part (trials T83 and T88).** §14.2 now ends *"Section 14 does not limit the
 Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in Section 2.5,
 5, 8.6, or 12.2"*. For a recipient put to the cost of a suit the Dedicator promised not to bring, §14 no longer takes
-that claim away; whether the claim exists is for the law (and for a later recipient, §5.3 applies only to the extent a jurisdiction gives effect to such reliance). A breach that consists only of imposing terms (§5.2(b)) is outside that sentence until the
-Dedicator sues on them. What stays open for counsel is (b) below and the questions about the T82 exception.
+that claim away; whether the claim exists is for the law (and for a later recipient, §5.3 applies only to the extent a jurisdiction gives effect to such reliance). The exception asks whether the Dedicator asserted a claim or exercised a right in breach of a listed
+covenant; it does not name filing a suit as a requirement. For terms imposed under §5.2(b), whether a demand
+or another act outside court satisfies that test, and whether any liability arises, remain questions under
+the covenant and the applicable law. The questions in (b) below and about the T82 exception also remain open.
 
 (b) A second question about the same clause concerns whom it protects. §1.4 defines the Dedicator
 *"to the extent that person or entity holds or may hold Covered Rights, Moral Rights, or patent claims
