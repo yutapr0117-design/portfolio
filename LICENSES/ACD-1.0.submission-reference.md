@@ -413,8 +413,7 @@ to the public, public performance or display, rental, or adaptation, which ACD-1
 4.2 lists expressly for civil-law jurisdictions where those are distinct exploitation
 rights.
 
-*Would 0BSD plus a separate patent grant do?* No. A separate instrument does not travel
-with the work, and a downstream recipient has no assurance it exists. The point of Section
+*Would 0BSD plus a separate patent grant do?* For the patent question, the answer depends on the rider. A distributor can bundle it with the Work. Compare its covered claims, beneficiaries, acts and termination terms, then check whether a later recipient can identify the applicable version. ACD §10.2 likewise allows a downstream copy to lose its notice. The point of Section
 6.5 — that a permission an automated system cannot determine is, for a work meant to be
 learned from, no permission at all — applies to patents as much as to training.
 
