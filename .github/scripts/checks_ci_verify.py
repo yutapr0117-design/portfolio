@@ -409,6 +409,7 @@ def run(ctx):
     _tools489 = (
         # 言い換えの表の範囲・列・小項の展開 (2026-12-01・#5001 の案): 範囲を両端だけに縮める退行は表の行数が少し減るだけで黙る
         (["paraphrase_sheet.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["record_read.py", "--self-test-target"], r"target self-test: 7 passed / 7"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),

@@ -34,6 +34,9 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/record_read.py
 
 ## Constraints
 
+- READ-THREADS への追加前に、取得済みアーカイブの会話が開始日と件名の key に一意に一致することを確認する。候補一覧に無いことを、候補外の会話を読んだ証拠とはしない。誤記・省略件名・異なる開始日では書込み前に停止する。`--no-thread` は会話を追加しないためこの照合を行わない。会話の存在は、実際に読んだことの証明ではない。
+- `--self-test-target` は一時 mbox の実パーサと main を 7 条件で照らす。失敗時は記録ファイルを作らず、実際の読了も増やさない。
+
 - census を回すので、アーカイブの写しが要る（Mac の `~/osi-archive-cache`）。
 - READ-THREADS の既存の行は並べ直さない。全体を並べ直すと同じ日付の行の順が動き、試しの差分が 31 行になった。
 - AS-OF のセルの形（「（直近の 1 件: …）。 **それより前の」）が変わったら止まる。

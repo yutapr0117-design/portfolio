@@ -32,6 +32,66 @@ ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
 
 
+def require_read_target(start: str, subject: str) -> None:
+    """候補一覧の外も、実際の会話の開始日・件名を照らしてから読了へ足す。読んだ事実の証明ではない。"""
+    from census_decision_statements import conversations, title_key
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start):
+        raise ValueError("--start は YYYY-MM-DD の会話の開始日で指定する")
+    datetime.date.fromisoformat(start)
+    if any(c in subject for c in "\n\r\t"):
+        raise ValueError("--subject は会話1本の件名を1行で指定する")
+    key = title_key(subject)
+    groups = conversations().get(key, [])
+    matches = [group for group in groups if group[0] == start]
+    if len(matches) != 1:
+        raise ValueError(f"取得済みのアーカイブに開始日と件名が一致する会話が一意に無い: {start} {subject!r}。"
+                         "read_thread.py と同じ会話の完全な件名・start を確認する")
+
+
+def target_selftest() -> int:
+    """一時 mbox の会話同定と、失敗時に書込みへ進まない実 main の対照。"""
+    import contextlib
+    import io
+    from unittest.mock import patch
+    import census_decision_statements as c
+    cases = (("exact", "2026-11-01", "Valid review subject", True),
+             ("reply-prefix", "2026-11-01", "Re: Valid review subject", True),
+             ("unknown", "2026-11-01", "Mistyped review subject", False),
+             ("wrong-start", "2026-10-31", "Valid review subject", False),
+             ("partial-title", "2026-11-01", "Valid review", False),
+             ("bad-date", "2026-02-30", "Valid review subject", False),
+             ("multiple-lines", "2026-11-01", "Valid review subject\nOther subject", False))
+    bad = []
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        cache = root / "cache"
+        cache.mkdir()
+        (cache / "license-review-2026-November.txt").write_text(
+            "From example at example.invalid  Sun Nov  1 00:00:00 2026\n"
+            "From: example at example.invalid (Example)\nDate: Sun, 01 Nov 2026 00:00:00 +0000\n"
+            "Subject: Valid review subject\n\nA synthetic source body.\n", encoding="utf-8")
+        before = {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+        with patch.object(c, "CACHE", cache), patch.dict(main.__globals__, ROOT=root, L=root / "LICENSES"):
+            for label, start, subject, valid in cases:
+                try:
+                    require_read_target(start, subject)
+                    accepted = True
+                except ValueError:
+                    accepted = False
+                if accepted != valid:
+                    bad.append(label + ": identity")
+                if not valid:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        rc = main(["--entry", "synthetic target control", "--start", start, "--subject", subject])
+                    after = {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+                    if rc != 2 or after != before:
+                        bad.append(label + ": write boundary")
+    print(f"target self-test: {len(cases) - len(bad)} passed / {len(cases)}")
+    for problem in bad:
+        print(problem, file=sys.stderr)
+    return 1 if bad else 0
+
+
 def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
@@ -49,6 +109,12 @@ def main(argv: list[str]) -> int:
     if not o.no_thread and not (o.start and o.subject):
         print("STOP: 会話を読んだなら --start と --subject が要る (通だけなら --no-thread)")
         return 2
+    if not o.no_thread:
+        try:
+            require_read_target(o.start, o.subject)
+        except ValueError as exc:
+            print(f"STOP: {exc}")
+            return 2
     from census_decision_statements import read_rows, read_threads_file_for
     # 書く file は会話の始まりの年で選ぶ (2026-11-16 に 2 つに分けた)。--no-thread は書かないが、戻すために 1 つ持つ
     rt = read_threads_file_for(o.start or "0000", L)
@@ -66,7 +132,7 @@ def main(argv: list[str]) -> int:
                   "census の start (会話の始まり) を渡す")
             return 2
         if not same:
-            print("注意: この件名は THREAD-CANDIDATES に無い (候補の外を読んだ)。候補の数 N と読了 M が同じだけ増える")
+            print("注意: この件名は THREAD-CANDIDATES に無い。取得済みの会話との一致を確認し、候補外の読了として記録する。件数は census で確かめる")
         row = f"{o.start}\t{o.subject}"
         if (title_key(o.subject), o.start) in {(k, d) for k, d, _t in read_rows(L)}:
             print(f"STOP: READ-THREADS に既に在る: {row}")
@@ -150,4 +216,6 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test-target"]:
+        sys.exit(target_selftest())
     sys.exit(main(sys.argv[1:]))
