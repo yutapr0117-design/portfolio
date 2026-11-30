@@ -263,7 +263,7 @@ https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-ch
 (m) A non-exclusive licence in France (added 2026-11-30 from Muse's PR 4610). CPI article L131-3 is not among
 our snapshots; Muse's PR describes it as requiring that each right assigned be mentioned distinctly and that the
 field of exploitation be delimited as to scope, purpose, place and duration. The Cour de cassation limited it in
-2006 to the contracts L131-2 names (read 2026-12-01 at https://www.legifrance.gouv.fr/juri/id/JURITEXT000007505716); the 2016 'Création' law widened the words of L131-2 (the decisions are in
+2006 to the contracts L131-2 names (read 2026-11-30 at https://www.legifrance.gouv.fr/juri/id/JURITEXT000007505716); the 2016 'Création' law widened the words of L131-2 (the decisions are in
 [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side"). We ask, first, after the 2016 wording, does L131-3's requirement reach every contract of the author, including a
 non-exclusive licence given to the public? And second, if it does, does §4.1's *"for any purpose whatsoever"* (1.5
 draft 2.2) count as a delimitation of its destination, or is answering a requirement to delimit with "without
