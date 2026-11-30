@@ -25,8 +25,9 @@
 """
 import argparse
 import collections
+import email.errors
+import email.header
 import os
-import quopri
 import re
 import statistics
 import sys
@@ -97,21 +98,20 @@ def decode_words(s):
     `license-discuss` では PUWL への返信が別スレッドへ落ちて「返信ゼロ」に見え、
     `license-review` では提出スレッドが 105 → 99 に、返信ゼロが 12 → 10 に見えた。
     **どちらも結論は変えなかったが、数は変えた。**
+
+    >>> decode_words('=?utf-8?B?Rm9yIEFwcHJvdmFsOiBFeGFtcGxlIExpY2Vuc2U=?=')
+    'For Approval: Example License'
+    >>> decode_words('=?utf-8?q?For_App?= =?utf-8?q?roval=3A_Example?=')
+    'For Approval: Example'
+    >>> decode_words('=?iso-8859-1?q?For_Approval=3A_caf=E9?=')
+    'For Approval: café'
+    >>> decode_words('For Approval: Plain License')
+    'For Approval: Plain License'
     """
-    def _q(m):
-        try:
-            return quopri.decodestring(m.group(1).replace("_", " ")).decode("utf-8", "replace")
-        except Exception:  # noqa: BLE001
-            return m.group(1)
-
-    def _b(m):
-        try:
-            return base64.b64decode(m.group(1) + "===").decode("utf-8", "replace")
-        except Exception:  # noqa: BLE001
-            return m.group(1)
-
-    s = re.sub(r"=\?[^?]+\?[qQ]\?([^?]*)\?=", _q, s)
-    return re.sub(r"=\?[^?]+\?[bB]\?([^?]*)\?=", _b, s)
+    try:
+        return str(email.header.make_header(email.header.decode_header(s)))
+    except (ValueError, LookupError, email.errors.HeaderParseError):
+        return s
 
 
 def norm(s):
@@ -140,9 +140,12 @@ def main():
 
     sub = [(k, th[k], first[k]) for k in th if STRICT.match(k)]
     zero = [s for s in sub if s[1] == 1]
-    counts = [s[1] for s in sub]
-    print(f"\n提出スレッド {len(sub)}   返信ゼロ {len(zero)} ({100*len(zero)/len(sub):.1f}%)"
-          f"   中央値 {statistics.median(counts):.0f} 通   最大 {max(counts)}")
+    if sub:
+        counts = [s[1] for s in sub]
+        print(f"\n提出スレッド {len(sub)}   返信ゼロ {len(zero)} ({100*len(zero)/len(sub):.1f}%)"
+              f"   中央値 {statistics.median(counts):.0f} 通   最大 {max(counts)}")
+    else:
+        print("\n提出スレッド 0   返信ゼロ率・中央値・最大値は算出不可 (提出の条件に合うスレッドが無い)")
     print("  ⚠ これは license-review の数である。我々の 2026-08-26 の投稿は license-discuss に在る。")
 
     pd = [s for s in th.items() if PD.search(s[0])]

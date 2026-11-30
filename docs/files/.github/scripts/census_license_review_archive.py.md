@@ -39,10 +39,12 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.87 (測定結果) / LICENSE
   **同じ欠陥が `license-discuss` 側では「PUWL への返信が別スレッドに落ちて返信ゼロに見える」
   という形で出て、我々に有利な誤報を作りかけた**（`review-corpus.md` §1.90）。
 - スレッドは件名を正規化（`Re:` / `Fwd:` / `[License-review]` を落とす）してまとめる。
+- encoded-wordは標準のメールヘッダ復号で読み、Base64・Q符号化・宣言された文字コードを扱う。隣接するencoded-wordの間に表示用の空白を挿入しない。Base64の提出と平文の返信も同じスレッドへ束ねる。`python3 -m doctest .github/scripts/census_license_review_archive.py` で各形式を対照できる。
 - **提出の判定は「件名が承認依頼の形で*始まる*」と厳しく取る。** 緩い判定
   （件名のどこかに `submission` 等）は *"recent submissions merit no action"* のような
   議論スレッドを拾い、**返信ゼロ率を 16.5% へ押し上げる**（実測）。厳しい判定では **10.1%**。
 - 類型の判定は**名称一致＝下限**である。件名に類型名を書かなかった提出は取りこぼす。
+- 通は読めても提出の条件に合うスレッドが0なら、率・中央値・最大値は算出不可と表示する。0で割ったり、返信ゼロ率0%とみなしたりしない。
 
 ```
 python3 .github/scripts/census_license_review_archive.py --fetch
