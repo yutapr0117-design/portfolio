@@ -23,6 +23,7 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.against.md / 
 
 - 貼れる英文を置かない（親と同じ・B14）。
 - 表が引く #N の状態の印は Check 474c が照らす（家族の §2 の #N を合計し 0 件なら RED）。
+- インドの法定放棄は s.21 と Rules 4–5 の通知方法・必要事項、Form I の経路を区別する。ACD の例示通知と法定通知を同じものとせず、通知の条番号は提出対象1.4の §16.1 を使う。
 
 ## Change impact
 
