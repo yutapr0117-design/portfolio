@@ -37,9 +37,12 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A2. 通知や帰属表示を残す必要はあるか
 
-> **English:** No. Section 10.2 says in terms that You need not give attribution, reproduce any
+> **English:** No, in Your capacity as a recipient. Section 10.2 says in terms that You need not give attribution, reproduce any
 > notice, state that the Work was modified, make source available, license anything under this
 > Dedication or any other terms, **retain this file**, or inform anyone of anything.
+> Section 2.6 separately binds a Dedicator who includes, or causes to be included with the Work,
+> material for which a person stated otherwise when submitting it, or which Section 1.9 excludes
+> from being a Contribution: that Dedicator will identify it in a form accompanying the Work.
 
 **README に「引用してください」と書いてあった場合も同じ**である。§10.3 が、本 Dedication の下では、Work について Dedicator が述べた依頼・希望は、どこでどう述べられても依頼であって条件ではなく、義務を作らず、従わなくても違反でなく、どの許諾も限らず終わらせない、と述べている。
 
@@ -47,10 +50,12 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A3. 改変して再配布するとき、何をすればよいか
 
-> **English:** Nothing is required. You may distribute the Work and any adaptation or
+> **English:** In Your capacity as a recipient, nothing is required. You may distribute the Work and any adaptation or
 > collection containing it under **any terms You choose**, including terms that impose
 > conditions on Your own recipients and terms incompatible with this Dedication (Section 4.5).
 > You need not mark changes (Section 10.2).
+> If You are also a Dedicator of material in that distribution, Section 4.5 does not permit You
+> to impose on that material anything Section 5 forbids.
 
 ただし §4.6 が、**あなたが付けた条件は「あなたが与えるもの」を規律するだけ**で、受領者と本 Dedication の関係を切らないと定めている。ここで与えられた許諾を行使する受領者は、自分の権利として §1.6 の "You" になる。**あなた自身がその素材の Dedicator でもある**とき（自分の寄与を含めて配るときなど）は、§4.5 の末文は、§5 が禁じることをその素材に課すことまでは許さない。
 
