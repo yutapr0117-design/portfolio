@@ -426,7 +426,7 @@ def run(ctx):
             f"{_only_preload57}; only in _modules47: {_only_modules57}",
         )
     else:
-        warnings.append("Check 57: index.html not found — modulepreload set check skipped")
+        check(False, "", "Check 57: index.html not found — modulepreload set check skipped", blocking=True)
 
     # ── 61. js/*.js factory documentation marker (BLOCKING) ───────────────────────
     # 各 js/ 葉モジュールが factory pattern (`export function createXxx({...})`) を export する

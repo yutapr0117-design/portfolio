@@ -11,6 +11,8 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
 日付の鮮度）。
 
   458. **投稿先 (venue) の記録が単一ソースと一致すること** (BLOCKING): ライセンスの
+       (FROZEN.md が無いときだけは ADVISORY の skip のまま —— 2026-11-30 の議題 45 で「対象が無いと skip する枝」を RED に
+       揃えたとき外した。FROZEN.md はオーナーが結果を伝えたときに消して凍結を解く file で、無いことが正当な状態でありうる)
        「いまどこへ出しているか」は `LICENSES/FROZEN.md` の `VENUE-DATA` marker を単一ソースと
        し、状態を述べる各ファイルがそれと一致することを強制する。2026-08-26 の 1 日で venue の
        記録が **2 度 drift した** (「SPDX / OSI へ申請」→ `license-review` と誤記 →
@@ -219,7 +221,7 @@ def run(ctx):
                 blocking=True,
             )
         except (OSError, _sp459.CalledProcessError) as _e459:
-            warnings.append(f"Check 459: LICENSES の走査に失敗 ({_e459}) — 索引到達性を skip")
+            check(False, "", f"Check 459: LICENSES の走査に失敗 ({_e459}) — 索引到達性を skip", blocking=True)
 
     # ── 459b. 索引の冒頭に英語の入口案内があること (BLOCKING) ─────────────────────────
     # **459 は「索引に載っているか」しか見ない。** 実測 (2026-09-05): LICENSES/README.md は

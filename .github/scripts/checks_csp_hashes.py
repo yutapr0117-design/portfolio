@@ -66,4 +66,4 @@ def run(ctx):
             f"Add '{_spec_hash}' to script-src (recompute if the JSON was edited).",
         )
     else:
-        warnings.append("index.html: speculationrules block not found — Check 7c skipped")
+        check(False, "", "index.html: speculationrules block not found — Check 7c skipped", blocking=True)

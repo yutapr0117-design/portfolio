@@ -420,9 +420,7 @@ def run(ctx):
             "package.json lint scripts (single source of truth). See Stage 5-j incident.",
         )
     else:
-        warnings.append(
-            "Check 55: architecture-validation.yml not found — cannot verify lint-target coupling"
-        )
+        check(False, "", "Check 55: architecture-validation.yml not found — cannot verify lint-target coupling", blocking=True)
 
     # ── 58. e2e ALL_ROUTES ↔ main.js switch case set equality (BLOCKING) ──────────
     # Stage 5-j で発見した「未訪問ルートに残る hidden runtime error」class を構造的に閉じる
@@ -471,4 +469,4 @@ def run(ctx):
             f"to prevent the Stage 5-j hidden-ReferenceError class",
         )
     else:
-        warnings.append("Check 58: e2e/*.spec.js or main.js not found — route set check skipped")
+        check(False, "", "Check 58: e2e/*.spec.js or main.js not found — route set check skipped", blocking=True)
