@@ -57,11 +57,14 @@ the exception alone, for example where the licence is held ineffective.
 that of the country for which protection is claimed: Rome II, Article 8(1), *"shall be the law of the
 country for which protection is claimed"*, and Article 8(3), *"may not be derogated from by an
 agreement pursuant to Article 14"*. Naming no governing law therefore gives up nothing on the
-infringement side. On the contract side, if the Dedication is a contract at all, Rome I, Article 4(2)
-points to the law of the country *"where the party required to effect the characteristic performance of
-the contract has his habitual residence"*; for a grant, that is the Dedicator
-(`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`). Whether it is a contract is not settled by
-these texts. Outside the European Union the same rule for protection comes from the Berne Convention,
+infringement side. On the contract side, if Rome I applies and the Dedication is a contract, Article 4(2) supplies a
+starting point where Article 4(1) does not determine a single contract category. Treating the grant
+as the characteristic performance would point to the Dedicator’s habitual residence. This is our
+classification, not a result established for ACD. Article 4(3) instead applies the law of a manifestly
+more closely connected country; Article 4(4) uses the closest connection where paragraphs 1 and 2
+do not determine the law. Articles 5–8 and overriding mandatory provisions also require consideration.
+The [full Regulation, Articles 4 and 9](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=celex%3A32008R0593)
+therefore does not establish that every ACD contract follows the Dedicator’s law. Outside the European Union the same rule for protection comes from the Berne Convention,
 Article 5(2): *"the extent of protection, as well as the means of redress afforded to the author to
 protect his rights, shall be governed exclusively by the laws of the country where protection is
 claimed."* ([Berne Convention extract and WIPO text, Article 5(2)](rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt)).
