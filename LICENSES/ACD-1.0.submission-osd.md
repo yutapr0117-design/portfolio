@@ -269,7 +269,7 @@ terminology that make the licenses more difficult to interpret, they are written
 used for software, so they are appropriate for the OSI's review."* §1.3 opens with source code and object
 code, and this text is applied to a software repository, so ACD meets that test on its face. The Mulan
 definition had no software in it, so the two records do not conflict. Three limits: §1.3 is wider than
-CERN's *"designs that includes both hardware and software"*, the statement predates the 2023 refusal, and
+CERN's [*"designs that includes both hardware and software"*](rounds/2021-01-09-license-review-cern-ohl-committee-rationale-observed.txt#L59-L60), the statement predates the 2023 refusal, and
 being appropriate for review is not approval.
 
 **OSI's Executive Director went further in 2024**: such documents *"may apply, not just to copyrighted software,
