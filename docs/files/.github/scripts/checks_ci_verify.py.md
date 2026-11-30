@@ -212,3 +212,8 @@ Check 489 から `add_law_snapshot.py --retrieval-self-test` を実行する。�
 ## 2026-11-30: SPDX の版の同一性
 
 Check 489 から `generate_spdx_license_xml.py --identity-self-test` を実行する。出典のファイル名、Version、任意の Short identifier、指定した版の不一致を止め、本文中の過去の版への参照は許容する。
+
+## 2026-11-30: 受領文の差出人照合
+
+Check 489 は `add_round.py --sender-self-test` も実行する。Q / B / 異なるcharsetの表示名、平文名、
+アドレス、別人、選択条件なしの対照で、符号化された差出人の取り落としを防ぐ。実際の保存は行わない。

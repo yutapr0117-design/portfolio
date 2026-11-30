@@ -112,9 +112,37 @@ def own(msg: str) -> str:
     return " ".join(own_text(body).split())
 
 
+def sender_matches(msg: str, names: list[str]) -> bool:
+    """表示名の符号化を復号して照らす。保存する msg は変更しない。
+
+    >>> sender_matches('From: a@example.org (=?UTF-8?Q?Christoph_R=C3=B6th?=)', ['Christoph Röth'])
+    True
+    >>> sender_matches('From: a@example.org (=?utf-8?B?QW5kcmVhcyBOZXR0c3Ryw6R0ZXI=?=)', ['Andreas Nettsträter'])
+    True
+    >>> sender_matches('From: a@example.org (=?iso-8859-1?Q?Andreas_Nettstr=E4ter?=)', ['Andreas Nettsträter'])
+    True
+    >>> sender_matches('From: a@example.org (Plain Name)', ['plain name'])
+    True
+    >>> sender_matches('From: a@example.org (Plain Name)', ['b@example.org'])
+    False
+    >>> sender_matches('From: a@example.org (=?unknown?Q?Name?=)', ['a@example.org'])
+    True
+    >>> sender_matches('From: a@example.org (Plain Name)', [])
+    True
+    """
+    from census_decision_statements import decode_sender
+    sender = decode_sender(header(msg, "From")).casefold()
+    return not names or any(name.casefold() in sender for name in names)
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         return self_test()
+    if argv == ["--sender-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"sender self-test: {result.attempted - result.failed} passed / {result.failed} failed")
+        return int(bool(result.failed))
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
@@ -161,7 +189,7 @@ def main(argv: list[str]) -> int:
     thread = [m for s in srcs for m in read_messages(s)
               if rx.search(subject_core(header(m, "Subject")))]
     picked = [m for m in thread
-              if (not o.sender or any(s.lower() in header(m, "From").lower() for s in o.sender))
+              if sender_matches(m, o.sender)
               and (not want_dates or any(date_matches(m, d, tm) for d, tm in want_dates))
               and (not o.needle or any(n in own(m) for n in o.needle))]
     if not picked:
