@@ -98,7 +98,7 @@ If your question is not here, that is our omission and worth saying on the list.
 | Does it warrant that it works? | **No** — §13.2 says so expressly. `against.md` #26 |
 | What if the Dedicator dies, or the rights are sold? | §2.8 and §12.4 bind successors. `faq.md` A27 |
 | Consumer-protection law? | `faq.md` A24 — some of §13/§14 may not survive contact with it, and §14.2 anticipates that |
-| Does this licence make anyone else give up a claim? | **No, and §11.4 says so in terms.** It reaches the Dedicator's Covered Rights, the §8 patent claims and §12 moral rights, and it "reaches nothing else", and grants no permission under any right held by another person (1.0's "reaches nothing else" is unqualified while §16 reaches the licence text itself —— errata E44; the 1.4 draft adds *"in respect of the Work"*). `review-responses-clauses.md` §11 — with the honest carve-out that §13/§14 *are* a contractual disclaimer, of the ordinary kind |
+| Can the Dedicator give away rights held independently by someone else? | Section 2.7 leaves independently held rights untouched. Someone who later takes a covered right from the Dedicator is a different case under §2.8. Section 11.4 also preserves §5 as promises about the Dedicator's own conduct. [§2.7](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L184-L188) [§2.8](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L190-L194) [§11.4](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L519-L530) |
 ## Using it
 
 | Question | Where |
