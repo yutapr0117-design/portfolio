@@ -40,13 +40,27 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _lib_dossier import against_text, errata_text  # noqa: E402
+from _lib_dossier import AGAINST_FILES, ERRATA_FILES, against_text, errata_text  # noqa: E402
 from _lib_errata_closure import closure_matches
 from errata_faces import checked_output  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
 OURS = {"TEXT": "1c", "DOSSIER": "30", "OPEN": "30", "UNTRIAGED": "30"}
+
+
+def require_sources() -> None:
+    """宣言した分冊と直接読む文書の欠落を、開いた項目が無いことと取り違えない。"""
+    names = (*AGAINST_FILES, *ERRATA_FILES, "ACD-OSI-BOTTLENECKS.md", "AS-OF.md",
+             "READINGS-SYNTHESIS.md", "OSI-APPROVAL-PLAN.md",
+             "QUESTIONS-FOR-COUNSEL.md", "QUESTIONS-FOR-PRACTITIONERS.md")
+    for name in names:
+        try:
+            text = (L / name).read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            raise ValueError(f"{name}: 集計元の文書を読めない ({exc})") from exc
+        if not text.strip():
+            raise ValueError(f"{name}: 集計元の文書が空")
 
 
 def register_items() -> tuple[list[tuple[str, str, str, str]], list[tuple[str, str, str, str]]]:
@@ -470,6 +484,11 @@ def main(argv: list[str]) -> int:
         except (OSError, RuntimeError) as exc:
             print(f'STOP: {exc}', file=sys.stderr)
             return 2
+    try:
+        require_sources()
+    except ValueError as exc:
+        print(f"ERROR: 未完了の集計は表示しません: {exc}", file=sys.stderr)
+        return 2
     ours, external = register_items()
     groups = [("我々が手を打てる register の行（TEXT・DOSSIER・OPEN・UNTRIAGED）", ours),
               ("閉じていない errata", errata_items()), ("決着していない B", b_items()),
