@@ -23,6 +23,8 @@ canonical-ref: .github/scripts/measure_legal_uncertainty.py / LICENSES/ACD-1.4-T
 
 末尾に足さない（衝突の元）。行の形を変えるときは section19() の ROW19 と同じ PR で。
 
+§2.6 の識別約束を誰が承継するかと、§5.3 によって誰が約束を援用できるかは別の問い。§2.8 の承継人の全類型を確認し、権利の譲受人だけから義務・責任の不承継を導かない。
+
 ## Change impact
 
 草案の版が上がれば `ACD-N.M-UNIQUE-READING.md` を作る（道具は glob で最新の版を読む）。
