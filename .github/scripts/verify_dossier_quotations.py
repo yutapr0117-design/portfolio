@@ -489,10 +489,20 @@ def drafts(root="."):
     """
     import datetime
     import subprocess
-    if subprocess.run(["git", "-C", root, "rev-parse", "--is-shallow-repository"], capture_output=True, text=True).stdout.strip() == "true":
-        print("STOP: 浅い clone で履歴を読めない (--drafts は履歴のある clone で回す)")
-        return 2
     rx = re.compile(r"(?:(1\.\d) draft )?as adopted on (\d{4}-\d{2}-\d{2})")
+    if subprocess.run(["git", "-C", root, "rev-parse", "--is-shallow-repository"], capture_output=True, text=True).stdout.strip() == "true":
+        # 浅い clone (CI の Check 489 が prepare_version_freeze --report を回す経路・2026-11-30) では照らせない。印つきの引用の数だけを出して
+        #   2 を返す —— 呼ぶ側が「照らせなかった N 件」を目立たせて書き、確定の日は履歴のある clone で回す
+        cnt = 0
+        for f in glob.glob(f"{root}/LICENSES/*.md"):
+            text = open(f, encoding="utf-8").read()
+            for raw, _ in paragraph_quotes(text, 12):
+                at = text.find(raw)
+                ms = list(rx.finditer(text[max(0, at - 120):at]))
+                # 版を読めない印は数えない (下の照合と同じ数え方 —— 履歴のある clone の「印つきの引用 N 件」と同じ N を出す)
+                cnt += bool(ms and (ms[-1].group(1) or re.findall(r"(1\.\d) draft", text[max(0, at - 320):at])))
+        print(f"STOP: 浅い clone で履歴を読めない —— 印つきの引用 {cnt} 件を照らせなかった (--drafts は履歴のある clone で回す)")
+        return 2
     cache, n, miss = {}, 0, []
     for f in sorted(glob.glob(f"{root}/LICENSES/*.md")):
         text = open(f, encoding="utf-8").read()
