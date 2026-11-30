@@ -397,13 +397,19 @@ def run(ctx):
     # どちらでも単一 SoT (package.json の lint script) と一致する lint 対象が保証される。
     _wf55 = ROOT / ".github" / "workflows" / "architecture-validation.yml"
     if _wf55.exists():
-        _wfsrc55 = _wf55.read_text(encoding="utf-8")
+        # 行の頭の # の注釈を外して読む (2026-11-30・d7): 注釈の「`npm run lint:js` as the …」で _uses_npm_lint55 が立ち、生の
+        #   LINT_TARGET を戻して npm run lint:js の行を外しても緑のままだった (注釈で満たされる gate —— mutation で実測)
+        _wfsrc55 = "\n".join(_l for _l in _wf55.read_text(encoding="utf-8").split("\n") if not _l.lstrip().startswith("#"))
         # node --check section: identify by the comment marker that names the step
         _has_globstar55 = "shopt -s globstar" in _wfsrc55
         _uses_npm_lint55 = ("npm run lint:js" in _wfsrc55) or ("npm run lint" in _wfsrc55)
         # 古い独自 LINT_TARGET expansion が残っているなら、globstar かつ npm が無いと vacuous
         _has_raw_target55 = 'LINT_TARGET="js/**/*.js' in _wfsrc55 or 'LINT_TARGET="js/**' in _wfsrc55
-        _vacuous55 = _has_raw_target55 and not (_has_globstar55 or _uses_npm_lint55)
+        # step ごとに見る (2026-11-30・d7): 生の LINT_TARGET を使う step 自身が globstar を有効にするか npm run lint を呼ぶこと。
+        #   file 全体で見ていた旧版は、別の step の `npm run lint` で満たされ、node --check の step を生の展開へ戻しても緑だった
+        _steps55 = re.split(r"\n\s*- name:", _wfsrc55)
+        _vacuous55 = any('LINT_TARGET="js/**' in _st55 and "shopt -s globstar" not in _st55
+                         and "npm run lint" not in _st55 for _st55 in _steps55)
         check(
             not _vacuous55,
             "Check 55: architecture-validation.yml lint targets are authoritatively coupled "
