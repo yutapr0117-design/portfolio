@@ -133,6 +133,8 @@ def run(ctx):
     from moved_clauses import effect_diff_source_selftest_errors
     _bad504b += effect_diff_source_selftest_errors()
     _guidance504b = effect_diff_guidance_failures()
+    from prepare_gate_reading import previous_selftest_errors
+    _bad504b += previous_selftest_errors()
     check(
         not _bad504b and not _guidance504b,
         f"Check 504b: EFFECT-DIFF の high は門の条件に従い ({len(_tab504)} 例)、本文移動の診断は現行の門を回し直させない (12 例)・候補commitの本文照合 (8 対照)",

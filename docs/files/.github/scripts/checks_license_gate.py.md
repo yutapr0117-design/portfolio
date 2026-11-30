@@ -38,6 +38,7 @@ Check 504bは候補commitの8対照も一時Gitで実行する。正常/短縮co
 
 - 門の文は 8 つの句（結果を見た後に選んだ門・落ちたら・1.4 のまま・3 つ目の門は作らない・1 回だけ・PARTLY LISTED・全員一致・別の agent）を持つ。
 - 印（GATE-PIN）と結果（GATE-RESULT）は 1 個ずつ。結果が在れば数え直せない。
+- Check 504b は比較元の準備も一時データ 9 例で照合する。CHANGES が固定した比較元と SUBMISSION-TARGET が一致し、比較元の全文が FREEZE-DATA に合うことを要求し、欠けた marker から 1.0 へ戻らない。
 
 ## Change impact
 
