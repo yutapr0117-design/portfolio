@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-outcomes.md
 audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
-last-updated: 2026-12-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出そのものの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会議事録の分析) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -79,8 +79,10 @@ Landley 氏の問いは「代替可能な類型に 1 件足す費用」を問う
 ## 1.108 理事会が実際に不承認にした、我々の時代でいちばん近い審査 —— 理由は OSD ではなく主題だった（2026-09-25）
 
 **Mulan Open Works Licenses（MulanOWL BY / BY-SA / BY-PL / BY-PL-SA）**。
-提出 2023-02-20、**理事会の議決 2023-09-15、結論は不承認**。
+勧告文が記す提出日は 2023-02-20、**理事会の議決は 2023-09-15、結論は不承認**。
 一次資料は `rounds/2023-02-license-review-mulanowl-open-works-observed-*.txt`（14 通・11 部）。
+
+**所要日数の起点（2026-11-30 訂正）**: [議決報告に引用された勧告文](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2023-October/005425.html) は提出日を 2 月 20 日と記す。一方、そこからリンクされた [初回の公開投稿](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2023-February/005356.html) は 2 月 10 日付で、保存原文 `rounds/2023-02-license-review-mulanowl-open-works-observed-1of11.txt` の Date ヘッダーも同日である。[2 月 17 日の返信](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2023-February/005358.html) も確認できる。9 月 15 日までの暦日の差は、勧告文の 2 月 20 日を起点にすると 207 日、公開投稿の 2 月 10 日を起点にすると 217 日である。日付が異なる理由はこの資料から確定できないため、どちらかを唯一の正式な審査期間としない。以下の決定期限は勧告文の記載をそのまま引き、公開投稿日起点で計算し直した期限へ置き換えない。
 
 **このスレッドは、件名に主題語を 1 つも含まないので、我々の census には一度も現れなかった**
 （`against.md` #240 —— 件名がライセンスの名前でできているから）。
@@ -128,7 +130,7 @@ they **expressly carve out patents** from the scope of the license."*
 a time**."* **ACD は 1 本なので当たらないが、1.x 系列を同時に出す誘惑への答えになる。**
 
 **(2) 公表された決定期限は守られていない。** 勧告文自身が *"Decision date: due no later than the
-first Board meeting after **April 20, 2023**"* と述べ、**実際の議決は 2023-09-15**（提出から 207 日）。
+first Board meeting after **April 20, 2023**"* と述べ、**実際の議決は 2023-09-15**（勧告文の提出日から 207 日、公開投稿から 217 日。起点の区別は上記）。
 委員長は *"I apologize for not processing these licenses sooner, time slipped away from me."* と書いている。
 **`AS-OF.md` の所要日数（実測中央値 101 日）は「決まった場合」の値であり、期限は上限ではない。**
 
@@ -442,7 +444,7 @@ non-English language and **run through a machine translator without subsequent h
 
 *"Decision date: due no later than the first Board meeting after 21 May 2022"* に対し、
 **理事会の議決は 2023-09-15**（**約 16 か月遅い**）。
-Mulan の 207 日（§1.108）、NOSA 2.0 の 3 年半（§1.118）に続く 3 例目 ——
+Mulan の勧告文の提出日から 207 日／公開投稿から 217 日（§1.108）、NOSA 2.0 の 3 年半（§1.118）に続く 3 例目 ——
 **公表された決定期限は上限として機能していない。**
 
 ## 1.121 OSD 適合だけで承認を確定しないという見解 —— 当時の委員長が挙げた商標保全（2026-09-27）
