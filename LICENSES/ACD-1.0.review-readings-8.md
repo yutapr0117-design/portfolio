@@ -63,3 +63,21 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** OSD が特許の許諾を要件にすること。ACD の本文から法律家の目の無さが読まれること、または読まれないこと。
 
 **反映**: B10（Chestek 氏 2026-02-20「黙示にでも特許の許諾を与えないライセンスは長く退けられてきた」—— §8 が答える側・要件ではない、の逆側つき）/ B1（同じ通「法律家の目の無さは最初の 2 行で分かった」）/ errata なし。
+
+## 1.514 決める側は FAQ と解説を、本文を直さない明確化の受け皿として勧めた —— Phipps 氏 2015・Kuhn 氏 2022・Berkus 氏 2025（議題 47 の材料・against #124 の逆側・B13・2026-11-30）
+
+**方法**: 決める側の通の本人の文（`acd-compact/6c-mining/dec.json`・2015 年以降）から、FAQ・commentary・examples・explanatory などの語と licen の語を同じ文に持ち、ドシエに 8 語の連なりで逐語の無い文を出した（119 文）。主題が FAQ・解説の文書そのものの文を読んだ。1 文（2020-03-30 の *"annotated to the license"*）は McCoy Smith 氏の通の中に `>` の印なしで引かれた Cem Karan 氏の文で、外した。議題 47（ChatGPT の英語の事例 31 冊を入れるか）の票で cb が「事例集の量を論じた決める側の文は見ていない」と書いた限りを埋めるために当てた。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| *"You may want to add an FAQ to your licenses that clarifies potential confusions. In another context I found that using an FAQ to capture clarifications that did not merit changes to the license text was very helpful to developers learning about the impact of the license."* | Simon Phipps 氏 2015-10-12（ケベックのライセンスの審査・`license-review`・この時の役は確かめていない） | 有利な向き。本文を変えるに値しない明確化の受け皿として FAQ を勧めた |
+| *"If the license submitter doesn't provide that FAQ, OSI should really write it as part of the approval document."* | Bradley M. Kuhn 氏 2022-12-23（Open Logistics License v1.2 の審査・`license-review`・この時の役は確かめていない） | 両側。直前の文が FAQ の中身を決めている —— *"whether the license is in service to a broader FOSS community beyond the organization submitting it"*（同じ通）。明確化の FAQ ではなく、採用の問い（B2）に答える FAQ |
+| *"I do think it would be useful to have a commentary on the license in the OSI's catalog if it's approved, though, explaining exactly what this license is intended for."* | Josh Berkus 氏 2025-02-07（Luther-LAW の審査・`license-review`・本人が *"By my personal vote"* と書く・委員長の在任の表では 2025-03 から） | 有利な向き。承認の後に、用途を説明する解説をカタログに置くことを勧めた |
+
+**ACD への当て。** (1) **against #124 の逆側**: #124 は Chestek 氏 2026-09-01 の「本文の外の説明で本文の曖昧さは直らない」を記録する。Phipps 氏の文はこれと食い違わない —— Chestek 氏が退けたのは**本文の欠陥を FAQ で直すこと**、Phipps 氏が勧めたのは**本文を変えるに値しない明確化を FAQ に置くこと**。ACD の `FAQ.md` は冒頭で「非規範。齟齬があれば本文が勝つ」と書き、後者の形をとっている。(2) **議題 47 と B13**: 3 人とも勧めたのは 1 つの FAQ か 1 つの解説で、事例の量ではない。問いを `FAQ.md` か逐条へ移して受け皿を 1 つに保つ乙と合い、31 冊を別に足す甲を支える文は無い。(3) **B2**: Kuhn 氏の FAQ は「提出者の組織を越えて広い共同体に仕えるか」に答える FAQ である。`FAQ.md`（使う人向け・日本語）にこの問いの項は無く、答えは against #4 と入口（`REVIEWERS.md`）の 2 行が持つ —— 使っているのは作者の 1 リポジトリだけ、という答えで、Kuhn 氏の問いには不利に答えることになる。
+
+**逆側。** (1) 3 つとも提出者への勧めで、FAQ や解説の有無が承認・不承認に効いた記録は採掘で見ていない。(2) Phipps 氏と Kuhn 氏のその時の役は確かめていない（census が拾った名をそのまま決める側とは書かない）。Berkus 氏はこの通の時点で委員長ではない。(3) FAQ を足しても本文の欠陥は閉じない（#124）—— この節は、FAQ を増やすことが承認の確率を上げると読む材料にはならない。(4) 事例集（worked examples）そのものの量を論じた決める側の文は、この当てでも出なかった。
+
+**この節が establish しないこと。** OSI が提出者に FAQ を求めること。ACD の `FAQ.md` が審査で読まれること。
+
+**反映**: against #124（逆側に Phipps 氏 2015-10-12 —— 本文を変えるに値しない明確化の受け皿としての FAQ・本文の欠陥を直すこととは別、の限りつき —— ドシエ役へ）/ B13（3 人の勧めは 1 つの受け皿で量ではない —— 議題 47 の乙の材料）/ B2（Kuhn 氏 2022-12-23「提出者が FAQ を出さないなら OSI が承認の文書の一部として書くべき」—— 広い共同体に仕えるかの問い）/ errata なし。
