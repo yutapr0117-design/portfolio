@@ -163,7 +163,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 OSD への適合は提出者が**自分から**述べるべきものである。以下は 10 条それぞれについて、根拠条項を指した形。
 
-> **English (paste as a block if asked for an OSD walkthrough):**
+> **English reference notes for the owner’s OSD walkthrough. Historical clause numbers are labelled where they differ from ACD-1.4. For a public response, the owner writes the answer in their own words.**
 >
 > **1. Free redistribution.** The licence in Section 4.1 is worldwide,
 > royalty-free, non-exclusive and irrevocable, and Section 4.3 attaches no
