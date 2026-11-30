@@ -34,7 +34,7 @@ Reiwa 3 (ne) 10061, patent licence) held that a licensor could assert its patent
 party made with machines the licensee had sold, because the licence had no non-assertion clause:
 *「不起訴の合意に関する条項もないから、」* and *「本件の特許権を行使してはならないとの義務を負うと解することはできない。」*
 (the court's own summary, not the full judgment;
-`rounds/2026-11-19-jp-ip-high-court-2023-10-04-r3-ne-10061-non-assert-snapshot.txt`). ACD has what that
+[archived passages and the court’s summary URL](rounds/2026-11-19-jp-ip-high-court-2023-10-04-r3-ne-10061-non-assert-snapshot.txt)). ACD has what that
 licence lacked: a covenant not to assert (§8.6) and a grant that names no counterparty (§1.6, §2.3). The court
 did not hold that such a covenant would have worked, and whether a person who is not party to it can rely on
 it in Japan (civil code article 537, the beneficiary's declaration) is the fourth question under question 5.
