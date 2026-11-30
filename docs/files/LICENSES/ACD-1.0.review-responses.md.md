@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-03
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断と残る弱点) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -65,3 +65,7 @@ ACD-1.0 が OSI の公開メーリングリストで受けるであろう指摘�
 ### For third parties / auditors
 
 本書は**提出者に有利な材料だけを集めたものではない**。§4 は自分から述べる弱点（法的レビュー未了・実使用 1 件・長さ・冗長性）に充てられており、§6 の比較表は自分に不利な列（Apache-2.0 の特許報復条項が ACD-1.0 に無いこと）を含む。§9 は「指摘されたら直す候補」を先に列挙している。監査上は、これらの記述と `READY-TO-SUBMIT.md`「残る弱点」・`acd-license-rationale.md` §7 が互いに矛盾しないことを見ればよい。
+
+## 2026-11-30 — 韓国の消滅と持分放棄
+
+Q3 の韓国法の説明を現行の 39 条・48 条・49 条へ合わせた。49 条の著作財産権者を著作者に狭めず、保護期間と共同著作物の持分放棄を区別する。48 条の持分配分から ACD の公衆への献呈の有効性は断定しない。原文で今回確認した範囲と、従来の英訳に依拠する 135 条の説明を分けた。
