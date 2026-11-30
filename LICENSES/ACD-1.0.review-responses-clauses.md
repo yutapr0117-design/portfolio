@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -58,12 +58,31 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > abandonment rather than a licence, so where a jurisdiction gives it effect there is no licence
 > left to revoke. Section 4.1 calls the licence irrevocable, and Section 4.4 makes it independent
 > of Section 3. Sections 5.1 and 8.6 are covenants not to assert. We have no record that any of
-> these survives an argument of want of consideration. Our own answer above says the Section 5
+> these survives an argument of want of consideration. We now have three
+> records, and none of them decides the point. In *TransCore, LP v.
+> Electronic Transaction Consultants Corp.*, 563 F.3d 1271, 1275–76 (Fed.
+> Cir. 2009), a non-exclusive patent licence is equivalent to a covenant not
+> to sue, but the covenant there was exchanged for $4.5 million, and the
+> legal-estoppel line the court applies turns on the patentee having
+> "received consideration, and then sought to derogate from the right
+> granted". In *De Forest Radio Telephone & Telegraph Co. v. United States*,
+> 273 U.S. 236, 241–242 (1927), a licence can arise from conduct on which the
+> other acts, and whether it is gratuitous or for reasonable compensation
+> "must, of course, depend upon the circumstances", but the licensor had
+> reserved a right to seek reasonable compensation, and the Court did not
+> decide that a gratuitous licence is irrevocable. In *Pfizer Inc v
+> ModernaTX Inc* [2024] EWHC 1648 (Pat), a public statement of
+> non-enforcement is "consent" under Patents Act 1977 s.60 (¶183), but
+> consent "is perfectly capable of being given and then withdrawn" (¶186),
+> there was no unilateral contract for want of offer, acceptance, or
+> consideration (¶¶193–194), and reliance was never pleaded (¶14). Our own answer above says the Section 5
 > covenant is enforceable "on ordinary contract or estoppel grounds", and those are the grounds
 > this case removes. "Made irrevocably" in Section 2.2 states the Dedicator's position; it does not
 > override the law. Whether any of these clauses holds in that case is open.
 
 **なぜこう答えるか**: §2.5 は依拠と禁反言に立つので、禁反言が働かない読みでは他の条に頼るしかない。その条もそれぞれ、効くかどうかが法域の問いである。上の §2.2 の答えは「契約か禁反言で守られる」と書いており、この問いはまさにその両方を外す。答えられないことを答えられないと書く（`against.md` #236 が Rosen 氏の異論を未回答として記録している。`QUESTIONS-FOR-COUNSEL.md` は問 1 の (i) で、禁反言が働かないとき何が受領者を守るかを法律家に尋ねる —— 2026-11-12 に portfolio-aa が足した）。portfolio-aa が審査者の問いを当てて残った 1 件である。同じ問いは 2003 年に list で問われ、答えが出ないまま終わっている。Rosen 氏は放棄の代わりに *"Grant an irrevocable license."* と勧め、翌日には *"I don't know why it would any different if one granted an "irrevocable" open source license, and then revoked it. Probably a new licensee with notice of the revocation can't obtain a license."* と書いた（`gap-measurements.md` §1.146 の 2026-11-12 の追記）。§4.1 が撤回できないと書いていても、対価が無いという議論に耐えるという記録は無い、という上の答えは、この記録と同じ向きである。2003 年の文も *"Probably"* と書いた見通しで、答えではない。もう 1 つの道も ACD には無い。2000 年と 2005 年に GPL について論じられたのは、受領者の義務（ソースを配ること、帰属を表示すること、免責を受け入れること）が対価になって契約が成り立ち、撤回を防ぐ、という道だった。ACD は受領者に何も課さないので、受領者が満たした条件を対価として挙げられない（`against.md` #324・`review-readings.md` §1.191）。条件を課さないことは設計の中心で変えないので、これはその費用として答えの中で述べる。
+
+**2026-11-30 追記**: 上の *"We have no record that any of these survives an argument of want of consideration."* の文を、TransCore・De Forest・Moderna の 3 件の記録に置き換えた。いずれも無償の公の約束の取消不能性を判断したものではないので、末尾の *"Whether any of these clauses holds in that case is open."* はそのまま残る。FAQ の A35（PR #4887）も同じ 3 件を別の問い（不行使の約束は許諾と同じか）に当てている。
 
 **Q. §2.8 が承継人を拘束すると書いているが、そんなことができるのか。**
 
