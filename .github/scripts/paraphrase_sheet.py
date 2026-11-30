@@ -52,7 +52,9 @@ OWN_VERSION = {"docs/architecture/acd-license-rationale.md": "1.0",
                "LICENSES/ACD-1.0.against.md": "both", "LICENSES/ACD-1.0.against-2.md": "both"}
 # 番号の直後に数字か英字が続くもの (§1.134 の 1.13・`§1.x` の 1) は条でない
 NUM = r"\d{1,2}(?:\.\d{1,2})?(?!\.?[0-9A-Za-z])"
-REF = re.compile(r"(?:§\s?|\bSections?\s|\bsections?\s(?=\d{1,2}\.\d))(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|〜|–)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
+PART = NUM + r"(?:\([a-z]\))?"
+REF = re.compile(r"(?:§\s?|\bSections?\s|\bsections?\s(?=\d{1,2}\.\d))(" + PART
+                 + r")((?:\s*(?:,|、|・|and|or|/|to|〜|–|—|-)\s*(?:§\s?|[Ss]ections?\s)?" + PART + r")*)")
 STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md\)|`[^`]*\.md`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
 FILE_BEFORE = re.compile(r"\.md`?\]?\)?\s*$")
 OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
@@ -74,6 +76,26 @@ def named_versions(s: str) -> set[str]:
 
 
 ITEM = re.compile(r"^\s*(?:[-*+]\s|\d+[.)]\s|#{1,6}\s|>\s)")
+
+
+def cited_refs(match: re.Match, known: dict[str, str]) -> list[str]:
+    """列と範囲を展開し、小項の識別子を保つ。範囲は実在する条の順で展開する。"""
+    text = match.group(1) + (match.group(2) or "")
+    tokens = list(re.finditer(PART, text))
+    refs = []
+    order = lambda x: tuple(map(int, x.split("(" , 1)[0].split(".")))
+    for i, token in enumerate(tokens):
+        x = token.group(0)
+        parent = x.split("(", 1)[0]
+        between = text[tokens[i - 1].end():token.start()] if i else ""
+        if i and re.search(r"\bto\b|[〜–—-]", between):
+            prev = tokens[i - 1].group(0)
+            if "(" not in prev + x:
+                refs.extend(k for k in sorted(known, key=order) if order(prev) < order(k) < order(x))
+            elif prev.split("(", 1)[0] == parent and "(" in prev and "(" in x:
+                refs.extend(f"{parent}({chr(c)})" for c in range(ord(prev[-2]) + 1, ord(x[-2])))
+        refs.extend([x] if parent in known else [k for k in known if "." not in parent and k.split(".")[0] == parent])
+    return list(dict.fromkeys(refs))
 
 
 def sentences(text: str) -> list[tuple[int, str]]:
@@ -116,12 +138,8 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
             post = s[m.end():m.end() + 30]
             if FILE_BEFORE.search(pre) or OTHER.search(pre) or FOREIGN.search(pre) or SELF.search(post):
                 continue
-            for x in [m.group(1)] + re.findall(NUM, m.group(2) or ""):
-                # 章 (§8) はその章の条をすべて当てる
-                _known = {**(both[1] if both else {}), **cl}  # 混ざった冊は両方の版の番号を拾う
-                for y in ([x] if "." in x else [k for k in _known if k.split(".")[0] == x]):
-                    if y in _known and y not in refs:
-                        refs.append(y)
+            _known = {**(both[1] if both else {}), **cl}  # 混ざった冊は両方の版の番号を拾う
+            refs.extend(y for y in cited_refs(m, _known) if y not in refs)
         if not refs:
             continue
         n += 1
@@ -134,7 +152,8 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
             v2, cl2, mp = to
             parts, seen = [], set()
             for x in refs:
-                ys = list(dict.fromkeys(re.sub(r"\(.*", "", y) for y in mp.get(x, [])))
+                mapped = mp[x] if x in mp else mp.get(x.split("(", 1)[0], [])
+                ys = list(dict.fromkeys(re.sub(r"\(.*", "", y) for y in mapped))
                 ys = [y for y in ys if y in cl2]
                 # 複数の条が同じ条へ写る (1.4 §9.1〜9.3 → 1.5 §3.2) ときは、本文を 1 度だけ並べる
                 parts += ([f"**§{x}（{version}）→ §{y}（{v2}）** " + ("（上と同じ条）" if y in seen or seen.add(y) else cl2[y]) for y in ys]
@@ -142,16 +161,38 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
             body = "<br>".join(parts).replace("|", "\\|")
         elif both:
             v2, cl2, _ = both
-            body = "<br>".join((f"**§{x}（{version}）** {cl[x]}" if x in cl else f"**§{x}（{version}）** —— 無い")
-                               + (f"<br>**§{x}（{v2}）** {cl2[x]}" if x in cl2 else f"<br>**§{x}（{v2}）** —— 無い")
+            body = "<br>".join((f"**§{x}（{version}）** {cl[x.split('(', 1)[0]]}" if x.split('(', 1)[0] in cl else f"**§{x}（{version}）** —— 無い")
+                               + (f"<br>**§{x}（{v2}）** {cl2[x.split('(', 1)[0]]}" if x.split('(', 1)[0] in cl2 else f"<br>**§{x}（{v2}）** —— 無い")
                                for x in refs).replace("|", "\\|")
         else:
-            body = "<br>".join(f"**§{x}** {cl[x]}" for x in refs).replace("|", "\\|")
+            body = "<br>".join(f"**§{x}** {cl[x.split('(', 1)[0]]}" for x in refs).replace("|", "\\|")
         rows.append(f"| {ln} | {mark}{raw.replace('|', '¦')} | {body} |")
     return rows, n, nv
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        import tempfile
+        source = {f"4.{i}": f"source {i}" for i in range(1, 7)} | {"5.2": "source paragraph"}
+        cases = {"Sections 4.1 to 4.6": [f"4.{i}" for i in range(1, 7)],
+                 "§4.1〜4.6": [f"4.{i}" for i in range(1, 7)],
+                 "§4.1–4.6": [f"4.{i}" for i in range(1, 7)],
+                 "Sections 4.1 and 4.6": ["4.1", "4.6"],
+                 "§5.2(a)": ["5.2(a)"],
+                 "§5.2(a) to 5.2(d)": [f"5.2({c})" for c in "abcd"]}
+        for text, want in cases.items():
+            got = [x for m in REF.finditer(text) for x in cited_refs(m, source)]
+            if got != want:
+                raise SystemExit(f"self-test failed: {text}: {got} != {want}")
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "source.md"
+            p.write_text("§5.2(a) protects this case.\n", encoding="utf-8")
+            rows, _, _ = sheet(p, source, "1.4", ("1.5", {"5.2": "correct", "9.1": "unrelated"},
+                                                   {"5.2": ["5.2", "9.1"], "5.2(a)": ["5.2"]}))
+            if len(rows) != 1 or "correct" not in rows[0] or "unrelated" in rows[0]:
+                raise SystemExit(f"self-test failed: paragraph mapping: {rows}")
+        print(f"self-test: {len(cases) + 1} passed")
+        return 0
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
