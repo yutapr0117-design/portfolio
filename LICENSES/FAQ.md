@@ -766,6 +766,8 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 **Application (ACD-1.4).** A maintainer includes a translation whose submitter expressly chose other terms. A mirror later redistributes the package. Who promised to identify the exception? The undertaking attaches to the Dedicator who included the material or caused its inclusion. It calls for identification accompanying the Work. Its text does not impose the undertaking on the mirror merely for receiving or redistributing the package. [§2.6](ACD-1.4.txt#L168-L182)
 
+**適用例（ACD-1.4）**　投稿者が提出時に別条件を指定した翻訳を作品に含める場合、§2.6 で対象外の素材を識別できる表示を約束しているのは、その翻訳を含めた、または含めさせた適用者である。完成したパッケージを受け取って再配布しただけのミラーには、この約束は課されない。
+
 ### A34. 自分の作品の一部（例: `corpus/`）だけは学習に使わせたくない。opt-out の通知を置けば ACD から外れるか
 
 > **English (ACD-1.4):** No. To keep material out of the Dedication, assign it to other terms: a notice that names another licence, or that reserves all rights. A notice that only reserves text and data mining or training (an Article 4(3) DSM opt-out, a robots or "noai" signal) assigns nothing to other terms (Section 16.2), and So far as the Dedicator's Covered Rights and patent claims are concerned, Section 6.2 does not read it as a Reservation. Material already released under the Dedication cannot be taken back (Section 2.2).
