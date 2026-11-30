@@ -485,7 +485,7 @@ OSI にとって選択の余地のない拒否事由になる。**
 構造を取りようがない。** **抜け道は条件の中にしか作れず、条件が無いからである。**
 
 **⚠ だが Nelson 氏が挙げた例は条件の抜け道ではない** ——
-*"a license which permitted distribution of all the source code you didn't get"* は
+[*"a license which permitted distribution of all the source code you didn't get"*](rounds/2008-12-license-review-tgppl-trademark-rule-observed-4of8.txt#L142-L143) は
 **許諾の形をした空洞**で、**条件ゼロでも作りうる**。
 **ACD-1.0 が空洞でないことは、§4.2 が改変と派生物を許し、§10.1 が条件を付けないことから
 言えるが、それは我々の読みである。**
