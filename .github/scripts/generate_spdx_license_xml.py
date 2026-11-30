@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-generate_spdx_license_xml.py — ACD-1.0 の SPDX 提出用 XML を **本文から生成** する。
+generate_spdx_license_xml.py — 指定した版の SPDX 提出用 XML を **本文から生成** する。
 
 実行: python3 .github/scripts/generate_spdx_license_xml.py
 出力: LICENSES/ACD-<版>.spdx.xml（`--version N.M`・既定 1.0。1.0 の出力は凍結された提出物で 1 byte も変えない）
@@ -14,7 +14,8 @@ SPDX License List への収録が受理されると、提出者は **XML とテ�
 
 そこで **`LICENSES/ACD-1.0.txt` を単一ソースとして XML を導出**し、Check 445 が
 「再生成して一致するか」を BLOCKING で検証する (STATUS.md に対する Check 121 と同じ設計)。
-本文を直したら `npm run spdx-xml` を叩くだけで提出物が追従する。
+未凍結の版は本文から生成する。既に FREEZE-DATA に固定した XML と異なる生成内容は、
+書込み前に停止する。凍結済みの版は `--version N.M --check` で照合し、差分を上書きしない。
 
 ## SPDX の schema
 
@@ -38,6 +39,7 @@ SPDX の照合用タグは、別の表記を同じライセンスと識別する
 
 from __future__ import annotations
 
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -71,11 +73,7 @@ LICENSE_DECL = ROOT / "LICENSE"
 
 
 def _meta() -> tuple[str, str, str]:
-    """LICENSE (適用宣言) から識別子と canonical URL を導出する。
-
-    Check 444 と同じ単一ソースを使う —— 決め打ちすると、path を変えたときに
-    生成器だけが古い場所を指す。
-    """
+    """選択した出典 SRC から識別子と canonical URL を導出する。"""
     # 2026-10-25: このリポジトリに適用する版を ACD-1.3 へ切り替えた。この XML は凍結された
     # **1.0 の提出物**なので、識別子と URL は適用宣言 (LICENSE) ではなく**出典の本文**から導出する
     # (LICENSE から導出したままだと、適用する版を変えた瞬間に 1.0 の XML が 1.3 を名乗る)。
@@ -301,13 +299,66 @@ def build() -> str:
 """
 
 
+def frozen_output_problems(xml: str) -> list[str]:
+    r"""生成内容が、既に固定した XML の SHA-256 を変えないことを確認する。
+
+    >>> import tempfile
+    >>> from unittest.mock import patch
+    >>> with tempfile.TemporaryDirectory() as d:
+    ...     root = Path(d)
+    ...     out = root / 'LICENSES/ACD-1.4.spdx.xml'
+    ...     out.parent.mkdir()
+    ...     _ = out.write_text('fixed\n', encoding='utf-8')
+    ...     record = out.parent / 'FROZEN.md'
+    ...     pin = hashlib.sha256(b'fixed\n').hexdigest() + '  LICENSES/ACD-1.4.spdx.xml\n'
+    ...     def check(data, xml='fixed\n'):
+    ...         _ = record.write_text(data, encoding='utf-8')
+    ...         with patch.dict(frozen_output_problems.__globals__, ROOT=root, OUT=out):
+    ...             return bool(frozen_output_problems(xml))
+    ...     table = '<!-- FREEZE-DATA: test -->\n```\n' + pin + '```\n'
+    ...     print(check(table), check(table, 'changed\n'))
+    ...     print(check(table + table), check(table.replace(pin, pin + pin)))
+    ...     print(check(table.replace(pin, 'invalid  LICENSES/ACD-1.4.spdx.xml\n')))
+    ...     print(check(table.replace('.spdx.xml', '.txt')))
+    ...     print(check(table.replace('1.4', '1.3')))
+    False True
+    True True
+    True
+    True
+    False
+    """
+    record = ROOT / "LICENSES" / "FROZEN.md"
+    if not record.exists():
+        return []
+    frozen = record.read_text(encoding="utf-8")
+    tables = re.findall(r"^<!-- FREEZE-DATA:[^\n]*-->\n```\n(.*?)^```$", frozen, re.M | re.S)
+    if len(tables) != 1 or len(re.findall(r"<!--\s*FREEZE-DATA:", frozen)) != 1:
+        return ["FREEZE-DATA の表が一意に読めない"]
+    rel = OUT.relative_to(ROOT).as_posix()
+    rows = [line for line in tables[0].splitlines() if line.split() and line.split()[-1] == rel]
+    pins = re.findall(rf"^([0-9a-f]{{64}})  {re.escape(rel)}$", tables[0], re.M)
+    if len(rows) != len(pins) or len(pins) > 1:
+        return [f"{rel} の固定 SHA-256 が一意でない"]
+    source_rel = rel.removesuffix(".spdx.xml") + ".txt"
+    source_fixed = any(line.split() and line.split()[-1] == source_rel for line in tables[0].splitlines())
+    if source_fixed and OUT.exists() and not pins:
+        return [f"凍結本文に対応する {rel} の固定 SHA-256 が無い"]
+    if pins and hashlib.sha256(xml.encode("utf-8")).hexdigest() != pins[0]:
+        return [f"{rel} は凍結済みで、生成内容が固定 SHA-256 と違う。生成器と比較する版を確認し、凍結物を上書きしない"]
+    return []
+
+
 def main() -> int:
     try:
         xml = build()
     except ValueError as error:
         print(f"ERROR: {SRC.relative_to(ROOT)}: {error}", file=sys.stderr)
         return 2
-    changed = not OUT.exists() or OUT.read_text(encoding="utf-8") != xml
+    bad = frozen_output_problems(xml)
+    if bad:
+        print("STOP: " + "; ".join(bad))
+        return 1
+    changed = not OUT.exists() or OUT.read_bytes() != xml.encode("utf-8")
     if "--check" in sys.argv:
         if changed:
             print(f"ERROR: {OUT.relative_to(ROOT)} が本文と同期していない — "
@@ -315,7 +366,8 @@ def main() -> int:
             return 1
         print("OK: SPDX XML は本文と同期している")
         return 0
-    OUT.write_text(xml, encoding="utf-8")
+    if changed:
+        OUT.write_text(xml, encoding="utf-8")
     print(f"{'regenerated' if changed else 'unchanged'}: {OUT.relative_to(ROOT)} "
           f"({len(xml.splitlines())} 行)")
     return 0
