@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+氏名表示や同一性をめぐるフランス法上の一般則 L121-1 と、ソフトウェアに関する L121-7 を引き分ける。プログラムと同梱の説明書に、ソフトウェアの特則を一括して適用できるかを点検する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt#L16-L27)。草案で対照する箇所は [1.5草案 §2.5](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L176-L194) ／ [1.5草案 §2.6](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L196-L200)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
