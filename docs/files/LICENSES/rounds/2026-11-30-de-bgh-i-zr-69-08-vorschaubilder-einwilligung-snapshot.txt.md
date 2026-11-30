@@ -17,6 +17,8 @@ BGH, Urteil vom 29.04.2010 – I ZR 69/08 (Vorschaubilder I; BGHZ 185, 291) の 
 
 ## How
 
+Vorschaubilder における検索画像の掲載という事実から、どの利用への同意が推認されたかを確認する。権利者の行動から推認する同意の撤回と、草案の明示の許諾の存続を同じ判断として引用しない。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-30-de-bgh-i-zr-69-08-vorschaubilder-einwilligung-snapshot.txt#L17-L32)。草案で対照する箇所は [1.5草案 §4.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L234-L238) ／ [1.5草案 §7.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L331-L335)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
