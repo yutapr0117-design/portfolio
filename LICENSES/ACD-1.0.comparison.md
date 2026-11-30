@@ -387,11 +387,20 @@ rule of thumb であって規則でもない。**
 > > So, I am reading this as **either an abandonment of rights OR acquiescence, but not both**."
 >
 > That is an objection to the **fallback** shape: a licence whose operation is conditioned on the
-> dedication having failed. **ACD-1.0 §4.4 is written so that the objection does not reach it** ——
+> dedication having failed. **ACD-1.0 §4.4 chooses a different grant structure** ——
 > the licence "is granted independently of Section 3 and does not depend on Section 3 being
-> ineffective", and where §3 is effective §4 is "redundant but not void" and remains available.
-> A recipient never has to decide which of the two operated, which is precisely the decision
-> Perens was pointing at.
+> ineffective". Its further claim that §4 is "redundant but not void" where §3 is effective was
+> removed in ACD-1.1 as an overstatement (errata E11); ACD-1.4 §4.4 retains the independent grant.
+>
+> **The comparison must also account for the rest of [CC0 §3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en#s3).**
+> Its fallback is conditional on the waiver being judged invalid or ineffective, but its stated
+> effective date is the date CC0 was applied. If the licence is judged invalid or ineffective, the
+> Affirmer also promises not to exercise remaining Copyright and Related Rights in the Work or
+> assert associated claims contrary to the stated purpose. CC0 does not impose a duty on the
+> recipient to choose which route operated. Perens's structural objection
+> does not by itself establish such a duty or a period without permission before a court ruling.
+> What *judged* requires and whether each route is effective remain legal questions. ACD's
+> independent grant removes that textual dependency, without proving its own legal effect.
 >
 > **This also explains why `against.md` #24 mattered more than a wording slip.** That entry
 > corrected our own documents for describing §3 as having a "fallback licence" —— i.e. for
