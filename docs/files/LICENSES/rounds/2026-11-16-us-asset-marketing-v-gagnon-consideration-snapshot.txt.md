@@ -20,6 +20,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+Asset Marketing のソフトウェア引渡し事例について、利用許諾の存在を裏付けた事実と、撤回の可否に関係した対価の事実を分けて読む。明示の無償許諾に同じ結論を当てるには、どの事実を置き換えたかを示す。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-us-asset-marketing-v-gagnon-consideration-snapshot.txt#L19-L36)。草案で対照する箇所は [1.5草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L141-L148) ／ [1.5草案 §5.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L268-L270)。
+
 WebFetch が PDF を読めず保存したので、Python の標準ライブラリ（zlib）で本文の流れを解いて文字を取り出した。改行による語の分割（"consid-eration"）はそのまま残した。justia の写しは 403。
 
 ## Constraints
