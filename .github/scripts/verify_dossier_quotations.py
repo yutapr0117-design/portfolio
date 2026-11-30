@@ -136,8 +136,17 @@ def paragraph_text(text):
     return "".join(out)
 
 
-def paragraph_quotes(text, minlen=12, maxlen=100000):
-    """本文の斜体の引用を [(引用, 行番号 (1 始まり・引用の始まりの行))] で返す。行をまたぐ引用も拾う。"""
+def paragraph_quotes(text, minlen=12, maxlen=100000, *, positions=False):
+    r"""本文の斜体引用と開始行を返す。positions=True は元テキスト内の開始位置を返す。
+
+    改行を同じ長さの空白へ畳むので、行をまたぐ引用でも位置は元の本文に対応する。
+
+    >>> t = '*"the same quotation"*\n\n*"the same quotation"*'
+    >>> [(q, at) for q, at in paragraph_quotes(t, positions=True)]
+    [('the same quotation', 2), ('the same quotation', 26)]
+    >>> paragraph_quotes(t)
+    [('the same quotation', 1), ('the same quotation', 3)]
+    """
     flat = paragraph_text(text)
     out, seen = [], set()
     for rx in (_ITALIC_PLAIN, _ITALIC_INNER):
@@ -145,7 +154,7 @@ def paragraph_quotes(text, minlen=12, maxlen=100000):
             q = m.group(1)
             if minlen <= len(q) <= maxlen and (q, m.start()) not in seen:
                 seen.add((q, m.start()))
-                out.append((q, text.count("\n", 0, m.start()) + 1))
+                out.append((q, m.start(1) if positions else text.count("\n", 0, m.start()) + 1))
     return out
 
 
