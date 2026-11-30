@@ -1,7 +1,7 @@
 ---
 file: LICENSES/OSI-APPROVAL-PLAN.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/FROZEN.md / LICENSES/REVISION-PROTOCOL.md
 ---
 
@@ -30,6 +30,14 @@ OSD 10 条・新規ライセンスの基準 8 条・提出要件 12 項目・よ
 - **外への送信・提出はオーナーが自分で行う。** AI は送信用の文面を完成品として提示しない（ゲート 0）。
 - **条文の選択・名称・出す版も AI が決め、理由と逆側を記録する**（2026-10-24 オーナー明言「OSI通過の為の何かで私の裁可が必要なものは無い」・`against.md` #278）。凍結テキストは動かさない（Check 453）。
 - 見込みの評価は一次資料からの推論であって、OSI の判断の予測ではない。
+
+
+### 起草の来歴の照合（2026-11-30）
+
+文法的・構文的な明晰さのリスクは、`submission.md` §E.1 に記録された AI 起草と、
+独立した英語の編集レビュー・法的レビューの記録が無いことから述べる。
+人間のオーナーが示した目標・全体方針と、AI が作った条文を区別し、
+人間の母語を AI 起草者の属性にしない。
 
 ## Change impact
 
