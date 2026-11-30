@@ -45,8 +45,9 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 >
 > **The nearest OSI-approved licences.** MIT-0 and 0BSD are the closest by effect: both are
 > permissive grants with the notice condition removed, so like ACD-1.0 they ask nothing of a
-> recipient. The Unlicense is the closest by *form*: it is a public domain dedication with a
-> fallback grant, approved in 2020 on a legacy request. CC0 is the closest by *intent* but is
+> recipient. The Unlicense is the closest by *form*: it combines a public-domain dedication
+> with a broad permission paragraph, approved in 2020 on a legacy request. That permission is not
+> expressly conditioned on the dedication failing ([text](https://opensource.org/license/unlicense)). CC0 is the closest by *intent* but is
 > not approved — Creative Commons withdrew it from review in 2012 over its express exclusion
 > of patent rights.
 >
