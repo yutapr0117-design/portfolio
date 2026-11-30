@@ -39,6 +39,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / doc
   （`against.md` #189）
 - 移動は**逐語**で、条文ロジックは 1 バイトも変えていない
 
+Check 472b の過去版の明示は、`§ 1.3` や `Sections 1.2 and 1.3` の条番号列を除いてから判定する。条番号そのものを別の版の名乗りと数え、現在の提出対象にない引用を黙って許さない。切り出しは `clause_ref_lint.without_clause_numbers` と共用する。
+
 ## Constraints
 
 - **`# ── N.` の section header と docstring inventory の bijection は Check 45 が強制する。**

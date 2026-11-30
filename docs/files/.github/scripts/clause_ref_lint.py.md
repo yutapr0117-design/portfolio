@@ -13,7 +13,7 @@ canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 (1.0 → 1.1 の条番号対
 
 - 曖昧な番号とは、1.0 と 1.1 以降で中身が違う番号のことである。`ACD-1.1-CHANGELIST.md` §0.5 の表から導く（いまは 1.2, 1.3, 1.4, 1.6, 15.2〜15.8, 16.5 の 12 個）。
 - 読むのは `--since`（既定 origin/main）からの差分で足した行だけ。
-- 同じ段落か同じ表の行に版の名乗り（1.0 / ACD-1.4 / 1.4 草案 / 1.4 draft など）があれば、名乗ったとみなす。
+- 同じ段落か同じ表の行に版の名乗り（1.0 / ACD-1.4 / 1.4 草案 / 1.4 draft など）があれば、名乗ったとみなす。`§1.3` や `Sections 1.2 and 1.3` の条番号列は先に外し、参照した番号そのものを版の名乗りには数えない。数字の途中にある `1.4` も名乗りには数えない。
 - 各件に、その番号の 1.0 の条の頭と、いまの草案の条の頭を並べる。
 
 ## Why
@@ -25,6 +25,7 @@ canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 (1.0 → 1.1 の条番号対
 ```bash
 python3 .github/scripts/clause_ref_lint.py                  # origin/main から足した行
 python3 .github/scripts/clause_ref_lint.py --since HEAD~3
+python3 -m doctest .github/scripts/clause_ref_lint.py        # 条番号列と明示した版の陽性・陰性対照
 ```
 
 ## Constraints

@@ -30,7 +30,49 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_redline import map_from_10, parts  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-VER = re.compile(r"(?:ACD-)?1\.\d+(?:\s*(?:草案|draft))?(?=\s|§|の|$|[）),、。])|version 1\.\d", re.I)
+VER = re.compile(r"(?<![0-9.§A-Za-z-])(?:ACD-)?1\.\d+(?:\s*(?:草案|draft))?(?=\s|§|の|$|[）),、。])|version 1\.\d", re.I)
+# §1.3 や Sections 1.2 and 1.3 は版の名ではない。条番号を残すと、曖昧さを探す参照そのものが
+# 「1.3 の版を名乗った」と判定され、§1 の定義の取り違えがすべて黙ってしまう。
+_CLAUSE_NUMBERS = re.compile(
+    r"(?:§{1,2}\s*|\bSections?\s+)\d+(?:\.\d+)?(?:\([a-z]\))?"
+    r"(?:\s*(?:[,、・/]\s*(?:(?:and|or)\s+)?|and|or|to|through|–|〜|-)\s*(?:(?:§\s*|Sections?\s+))?"
+    r"\d+(?:\.\d+)?(?:\([a-z]\))?)*", re.I)
+
+
+def without_clause_numbers(text: str) -> str:
+    """版と同じ形の条番号列を、空白で置き換える。"""
+    return _CLAUSE_NUMBERS.sub(" ", text)
+
+
+def names_version(text: str) -> bool:
+    """条番号の列を外してから、段落が版を名乗るかを調べる。
+
+    >>> names_version('§1.3 の定義')
+    False
+    >>> names_version('§1.4 is cited')
+    False
+    >>> names_version('§ 1.6 defines You')
+    False
+    >>> names_version('Sections 1.2 and 1.3')
+    False
+    >>> names_version('§1.3 and §1.4')
+    False
+    >>> names_version('Sections 2.5(d), 1.2, and 1.3')
+    False
+    >>> names_version('§§ 1.2, 1.3 and 1.4')
+    False
+    >>> names_version('Section 1.3 of ACD-1.4')
+    True
+    >>> names_version('11.4 is a different number')
+    False
+    >>> names_version('ACD-1.4 §1.3')
+    True
+    >>> names_version('1.4 草案 §1.3')
+    True
+    >>> names_version('version 1.4 §1.3')
+    True
+    """
+    return bool(VER.search(without_clause_numbers(text)))
 
 
 def ambiguous() -> set[str]:
@@ -85,7 +127,7 @@ def main(argv: list[str]) -> int:
               if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
     hd = heads(drafts[0].read_text(encoding="utf-8")) if drafts else {}
     dv = drafts[0].name.split("-")[1] if drafts else "?"
-    rx = re.compile(r"§(%s)(?![\d.])" % "|".join(re.escape(a) for a in sorted(amb, key=len, reverse=True)))
+    rx = re.compile(r"§\s*(%s)(?![\d.])" % "|".join(re.escape(a) for a in sorted(amb, key=len, reverse=True)))
     hits = 0
     cache: dict[str, list[str]] = {}
     declared = re.compile(r"Clause numbers are those of|条番号は\s*(?:ACD-)?\d")
@@ -96,7 +138,7 @@ def main(argv: list[str]) -> int:
         if any(declared.search(x) for x in lines[:40]):
             continue
         line = lines[ln - 1]
-        if not rx.search(line) or VER.search(block(lines, ln - 1)):
+        if not rx.search(line) or names_version(block(lines, ln - 1)):
             continue
         for m in rx.finditer(line):
             hits += 1
