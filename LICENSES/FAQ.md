@@ -246,6 +246,8 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 **「似ているから」で既存識別子に丸めないこと。** とくに CC0 は**特許を明示的に除外**して
 おり（§8.3 が拒絶する結果そのもの）、丸めると SBOM が**実態と逆のことを記録する**。
 
+**Application (ACD-1.4).** An old package says only "Autonomous Commons Dedication", with no version, and an inventory tool must decide which version was applied. ACD-1.0 to ACD-1.2 counted a reference by name as sufficient notice; ACD-1.4 §16.2 asks for the identifier, a tag, or a reference by name *and version* (FAQ A1). A name without a version does not by itself show that 1.4 was applied, so look for the original notice, the text that came with it, or a versioned release before recording an SPDX reference. Separately, a recipient need not accept anything to hold the permission (§2.3). (A scene from another AI's (ChatGPT's) PR 4922, checked against the 1.0 and 1.4 texts on 2026-11-30, agenda 47.)
+
 ### A17. fork / vendoring / ミラーは自由か
 
 > **English:** Yes, and nothing is required. Section 4.5 permits distribution of the Work and
