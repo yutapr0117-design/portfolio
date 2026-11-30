@@ -644,7 +644,9 @@ def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
     """
     import datetime
     import os
-    today = today or datetime.date.today()
+    from fetch_osi_watch import JST
+    # 取得側が月と summary.json の日別 dir を JST で作る。同じ暦で取得日も照らす。
+    today = today or datetime.datetime.now(JST).date()
     cache = Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", Path.home() / "osi-archive-cache"))
     if not cache.is_dir():
         return [f"census の写し {cache} が無い (未読 0 を確かめられない)"]
@@ -656,7 +658,7 @@ def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
             if d is today and today.day <= 3:
                 continue
             f = cache / f"license-{lst}-{d.strftime('%Y-%B')}.txt"
-            got = datetime.date.fromtimestamp(f.stat().st_mtime) if f.exists() else None
+            got = datetime.datetime.fromtimestamp(f.stat().st_mtime, JST).date() if f.exists() else None
             if got is None and d is today and _month_404_recently(lst, d, today):
                 continue  # 今月はまだ投稿が無い (日次の取得が 3 日以内に 404 と記録した)。置く物が無いのは古さではない
             if got is None or got < need_after:
