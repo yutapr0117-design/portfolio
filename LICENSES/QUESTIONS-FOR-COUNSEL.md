@@ -37,8 +37,11 @@ but permits it to be waived. §4.1 licenses the same rights *"for any purpose wh
 or not Section 3 is effective."*
 
 **Meant to do.** Give the recipient a footing that does not depend on whether the surrender works
-in a given jurisdiction, without making the licence conditional on the surrender failing — CC0's
-fallback licence leaves the recipient to decide whether the waiver failed.
+in a given jurisdiction, without making the licence conditional on the surrender failing.
+[CC0 §3](https://creativecommons.org/publicdomain/zero/1.0/legalcode) instead provides a fallback to the
+extent its waiver is judged invalid or ineffective and deems that licence effective from the date
+CC0 was applied. This is a difference in the clauses' legal structure, not a separate obligation
+on a CC0 recipient to investigate the waiver or obtain a ruling before using the work.
 
 **Our reading.** §4 is granted *"whether or not Section 3 is effective"* (§4.4) and stands beside §3 in every jurisdiction: it operates beside §3 and §5 in every jurisdiction, cumulatively where more than one operates (§2.4), and the recipient need not decide whether §3 took effect. *(2026-11-29: matched to the ACD-1.4 text.)*
 
