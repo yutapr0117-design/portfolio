@@ -481,6 +481,8 @@ ACD は前者を放棄しているだけで、後者には触れていないし�
 **`FREEZE-DATA` に列挙された凍結ファイルすべての sha256 を pin している**ので、「いつ時点のテキストを見たか」は
 機械的に確定できる。主張を信じる必要がなく、確かめられる形にしてあるのは他の面と同じ。
 
+**Application (ACD-1.4).** A publisher knows who directed generation but omits a credit line. Is the historical fact erased, or does §9.4 require publication of the person's name? The direction remains a fact. Section 9.4 sends the separate questions about a duty to say so and a false claim of authorship to §§10 and 11.3 respectively. An omission and an invented authorship statement call for different answers. [§9.4](ACD-1.4.txt#L463-L466)
+
 ### A26. 権利者が複数いる作品（共同著作物・多数の貢献者）に適用できるか
 
 **適用できるが、届くのは適用した人が持つ権利までである。** §2.7 が明示している ——
