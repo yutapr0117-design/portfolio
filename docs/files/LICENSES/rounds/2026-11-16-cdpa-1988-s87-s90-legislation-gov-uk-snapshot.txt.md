@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+英国で改変版を再配布する例では、CDPA s.87 の同意と署名付き放棄、s.90 の譲渡の方式と既存の許諾の扱いが別の問いになる。ある行為についての同意から、著作権の譲渡まで推定しない。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt#L14-L34)。草案で対照する箇所は [1.5草案 §2.6](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L196-L200) ／ [1.5草案 §7.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L337-L350)。 [発行元の資料](https://www.legislation.gov.uk/ukpga/1988/48/section/87)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
