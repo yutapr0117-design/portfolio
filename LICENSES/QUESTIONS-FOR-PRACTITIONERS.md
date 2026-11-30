@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-PRACTITIONERS.md
 audience: a person who builds machine-learning systems, asked to read ACD's machine-learning clauses; the steward, when asking one
-last-updated: 2026-11-24
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5-DRAFT.txt (the successor draft) / LICENSES/ACD-1.4.txt (the latest fixed text, applied to this repository) / LICENSES/QUESTIONS-FOR-COUNSEL.md (the same page for a lawyer)
 ---
 
@@ -30,7 +30,7 @@ The 1.5 draft restates the same clauses under new numbers, and four of the five 
 | :-- | :-- | :-- | :-- |
 | 1 | §1.7, §15.5 | 1.9, 1.12 | Nothing in the list of uses; the example acts are fewer. |
 | 2 | §1.7, §6.4, §8.4 | §1.8 | One definition, *Result*, with *"directly or indirectly"*; §1.8 expressly includes compiled object code in the copy exclusion. If a model package contains a copy, identify the copy and the surrounding artefact separately. The embedded copy is excluded as such; its presence alone does not classify the whole package. |
-| 3 | §8.4 | §2.3 (b) | The causal inquiry changes. Suppose the Work only supplied a benchmark that selected an already-trained model. What evidence would connect the particular infringing feature to the benchmark's content, beyond the fact that the benchmark selected the model? Under §2.3(b) the licence reaches a feature the Work teaches or embodies, that is extracted from its content, or that is learned from it, alone or together with other material, *"however much or little of the Work was used"*. **Would you find it easier or harder to say whether a feature was learned from a dataset than whether it results from it?** |
+| 3 | §8.4 | §2.3 (b) | The causal inquiry changes. Suppose the Work only supplied a benchmark that selected an already-trained model. What evidence would connect the particular infringing feature to the benchmark's content, beyond the fact that the benchmark selected the model? Under §2.3(b) the licence reaches a feature the Work teaches or embodies, that is extracted from its content, or that is learned from it, alone or together with other material, *"however much or little of the Work was used"*. Since this page was written (2026-11-24), the 1.5 draft has added a sentence to §2.3(b): *"That the Work was processed, or was the starting point for what was made, does not by itself show that a feature was learned or extracted from it."* That answers the first part of the question — mere processing or selection is not by itself the evidence — but the bolded question, whether 'learned from' is easier or harder to judge than 'results from', stays open. **Would you find it easier or harder to say whether a feature was learned from a dataset than whether it results from it?** |
 | 4 | §6.2, §6.3 | §3.1 | The list of signals is shorter: *"notice, metadata, protocol element, header, robots directive, or other signal"*. It no longer names markings. **Would you read those as outside it?** |
 | 5 | §2.6 | §10.4 | The promise is the same and still names no standard. |
 
