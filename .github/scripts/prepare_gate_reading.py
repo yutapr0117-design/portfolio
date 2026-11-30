@@ -22,6 +22,7 @@ from __future__ import annotations
 import datetime
 import hashlib
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -40,9 +41,13 @@ def below_rule(text: str) -> str:
 def reading_history_problems(v: str, since: str) -> list[str]:
     """読みを始める前にも、確定時と同じ履歴の証拠を使う。既に一度読んだ結果は消しても再利用できない。"""
     try:
+        shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=gate_pin.ROOT,
+                                 text=True, capture_output=True, check=True).stdout.strip()
+        if shallow != "false":
+            return ["git の履歴が浅いか完全性を判定できない。完全な履歴で過去の読みと固定期間を確かめる"]
         bad = gate_pin._moved_after(v, since)
         past = gate_pin._results_in_history(v)
-    except (OSError, RuntimeError) as exc:
+    except (OSError, RuntimeError, subprocess.CalledProcessError, ValueError) as exc:
         return [f"読みの前に履歴を確かめられない: {exc}"]
     if past:
         bad.append(f"読みの結果が git の履歴に {len(past)} 通り在る。現行の結果を消しても、もう一度の読み資料は作らない")
@@ -146,16 +151,16 @@ def previous_selftest_errors() -> list[str]:
 
 
 def reading_history_selftest_errors() -> list[str]:
-    """実git履歴で、未使用・結果の削除・変更して戻した本文・履歴取得失敗を比べる。読み手は起動しない。"""
+    """実git履歴で未使用・削除済み結果・復元・浅い履歴・取得失敗を比べる。読み手は起動しない。"""
     import os
-    import subprocess
     import tempfile
     from unittest.mock import patch
     bad = []
     version, since = "9.9", "2000-01-01"
-    for case in ("unused", "removed-result", "restored-body", "unavailable"):
+    for case in ("unused", "removed-result", "restored-body", "unavailable", "shallow", "git-error", "invalid-history"):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory) / "full"
+            root.mkdir()
             lic = root / "LICENSES"
             lic.mkdir()
             draft = lic / f"ACD-{version}-DRAFT.txt"
@@ -178,16 +183,17 @@ def reading_history_selftest_errors() -> list[str]:
             git("init", "--quiet")
             git("config", "user.name", "Offline fixture")
             git("config", "user.email", "fixture@example.invalid")
+            git("config", "commit.gpgsign", "false")
             git("add", "--", str(draft), str(gate), str(lic / f"CHANGES-ACD-{version}.txt"))
             git("commit", "--quiet", "-m", "initial fixture")
-            if case == "removed-result":
+            if case in ("removed-result", "shallow"):
                 gate.write_text(text.replace("<!-- GATE-RESULT: none -->", "<!-- GATE-RESULT: date=2000-01-08 unlisted-high=0 partly-high=0 "
                                              "listed-high=0 listed-high-agreed=0 models=A,B reports=reports.txt -->"), encoding="utf-8")
                 git("add", "--", str(gate))
-                git("commit", "--quiet", "-m", "record fixture result", day="2000-01-08")
+                git("commit", "--quiet", "-m", "record fixture result", day="1999-12-31" if case == "shallow" else "2000-01-08")
                 gate.write_text(text, encoding="utf-8")
                 git("add", "--", str(gate))
-                git("commit", "--quiet", "-m", "remove fixture result", day="2000-01-09")
+                git("commit", "--quiet", "-m", "remove fixture result", day="1999-12-31" if case == "shallow" else "2000-01-09")
             elif case == "restored-body":
                 body = draft.read_text(encoding="utf-8")
                 draft.write_text(body.replace("Synthetic clause", "Changed synthetic clause"), encoding="utf-8")
@@ -196,14 +202,23 @@ def reading_history_selftest_errors() -> list[str]:
                 draft.write_text(body, encoding="utf-8")
                 git("add", "--", str(draft))
                 git("commit", "--quiet", "-m", "restore fixture body", day="2000-01-04")
+            if case == "shallow":
+                shallow = Path(directory) / "shallow"
+                git("clone", "--quiet", "--depth=1", root.as_uri(), str(shallow))
+                root = shallow
+            failures = {"unavailable": RuntimeError("synthetic history failure"),
+                        "git-error": subprocess.CalledProcessError(128, ["git", "log"]),
+                        "invalid-history": ValueError("synthetic missing history")}
             with patch.object(gate_pin, "ROOT", root):
-                if case == "unavailable":
-                    with patch.object(gate_pin, "_results_in_history", side_effect=RuntimeError("synthetic history failure")):
+                if case in failures:
+                    with patch.object(gate_pin, "_results_in_history", side_effect=failures[case]):
                         found, _ = problems(version, datetime.date(2000, 1, 10))
                 else:
                     found, _ = problems(version, datetime.date(2000, 1, 10))
             if bool(found) != (case != "unused"):
                 bad.append(f"reading history self-test {case}: {found}")
+            if case == "shallow" and not any("履歴が浅い" in problem for problem in found):
+                bad.append(f"reading history self-test shallow completeness: {found}")
     return bad
 
 
