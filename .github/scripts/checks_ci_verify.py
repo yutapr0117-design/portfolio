@@ -895,6 +895,8 @@ def run(ctx):
                 _bad489.append(f"{_args[0]}: rc={_r.returncode} {(_r.stderr or _r.stdout)[-160:]!r}")
         except subprocess.TimeoutExpired:
             _bad489.append(f"{_args[0]}: 60 秒で終わらない")
+    from _lib_freeze_companions import selftest_errors as _companion_selftest489
+    _bad489 += _companion_selftest489()
     for _py in sorted(_sc489.glob("*.py")):
         try:
             compile(_py.read_text(encoding="utf-8"), str(_py), "exec")
