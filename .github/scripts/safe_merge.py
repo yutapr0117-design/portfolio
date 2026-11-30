@@ -77,8 +77,24 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
         #   merge されていた (#4770 が e2e の spec を 901 行にして Check 52 の advisory を鳴らし、main で 72 と 7e が見つけた)。
         #   merge は止めない (止める規則は合議の対象) —— 統合が読めるよう、重ねた形の warning を OK の文に添える。main は ADVISORY 0 の運用
         warns = [ln.strip()[:240] for ln in c.stdout.splitlines() if re.match(r"\s*::warning::", ln)]
-        warn_note = (f"\n⚠ この PR を重ねた形で ADVISORY が {len(warns)} 件 (main は 0 を保つ運用・merge は止めない —— 帰属を確かめる):\n"
-                     + "\n".join(warns[:6])) if warns else ""
+        warn_note = ""
+        if warns:
+            # main だけでも出る warning は省く (2026-11-30・7e の条件): 赤の「main だけでも同じ赤か」と同じ比べ方。main に 1 件鳴っている間に
+            #   どの PR の OK にも同じ行が出て、毎回帰属を確かめることになるため。main の consistency は warning があるときだけ回す (ふつうは 0)
+            bwt = tmp / "base-warn"
+            run(["git", "worktree", "add", "-q", "--detach", str(bwt), base])
+            try:
+                cb = run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=bwt, check=False)
+            finally:
+                run(["git", "worktree", "remove", "--force", str(bwt)], check=False)
+            base_warns = {ln.strip()[:240] for ln in cb.stdout.splitlines() if re.match(r"\s*::warning::", ln)}
+            added = [w for w in warns if w not in base_warns]
+            kept = len(warns) - len(added)
+            if added:
+                warn_note = (f"\n⚠ この PR が足した ADVISORY が {len(added)} 件 (main は 0 を保つ運用・merge は止めない —— 作者へ返す):\n"
+                             + "\n".join(added[:6]))
+            if kept:
+                warn_note += f"\n(main にも在る ADVISORY {kept} 件は省いた)"
         # 確定の道具と、確定の直後に効く面を触る PR は、確定の予行も重ねた形で回す (2026-11-24・fc): 予行は週次 (mutation-probe.yml)
         #   でしか回らず、#3922 (道具が空の「## 記述子の候補」を置く) と #3932 (468z がその節を読む) は、それぞれ緑で入ったのに
         #   組み合わせで次の確定を止めていた (#4000 で直した)。予行は 30 秒ほどかかるので、触った file で絞る
