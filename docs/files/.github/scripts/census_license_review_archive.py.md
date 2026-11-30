@@ -52,6 +52,8 @@ python3 .github/scripts/census_license_review_archive.py --fetch
 
 ## Constraints
 
+- `--self-test` は平文・Base64・Base64 の返信・ISO-8859-1・折り返した Q 符号化を正規化した件名へ照らす 5 対照。外部取得を行わず Check 489 でも実行する。
+
 - **⚠ これは `license-review` の数である。** 我々の 2026-08-26 の投稿は **`license-discuss`** に
   在るので、**この基準率を我々の沈黙に直接当ててはならない。** 別のリストの別の母集団。
 - **CI には入れない（意図的）。** 199 か月分の取得が要る。

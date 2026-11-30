@@ -121,6 +121,17 @@ def norm(s):
 
 
 def main():
+    if sys.argv[1:] == ["--self-test"]:
+        cases = [("For approval: Test License", "For approval: Test License"),
+                 ("=?UTF-8?B?Rm9yIGFwcHJvdmFsOiBUZXN0IExpY2Vuc2U=?=", "For approval: Test License"),
+                 ("Re: =?UTF-8?B?Rm9yIGFwcHJvdmFsOiBUZXN0IExpY2Vuc2U=?=", "For approval: Test License"),
+                 ("=?ISO-8859-1?Q?For_approval:_Caf=E9_License?=", "For approval: Café License"),
+                 ("=?UTF-8?Q?For_approval:_Test_?=\n =?UTF-8?Q?License?=", "For approval: Test License")]
+        for encoded, expected in cases:
+            if norm(encoded) != expected:
+                raise SystemExit(f"self-test failed: encoded subject split into another thread: {encoded!r}")
+        print(f"self-test: {len(cases)} passed")
+        return 0
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true")
     args = ap.parse_args()
