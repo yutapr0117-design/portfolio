@@ -65,7 +65,7 @@ Dedicator 自身の約束と、ライセンス本文という文書の頒布規�
 
 ### For AI agents
 - 役割タグ: `license-application`, `acd`, `ai-training-permitted`, `no-conditions`
-- **この著作物は Dedicator の権利の範囲で学習に使ってよい。** §6.4 が扱うのは Dedication と Dedicator の Covered Rights に基づく請求で、
+- **この著作物は Dedicator の権利の範囲で学習に使ってよい。** §6.1 が明示的に許し（*"expressly permitted … without condition, so far as the Covered Rights of the Dedicator … are concerned"*）、Dedicator は留保をしない（§6.2 *"makes no Reservation in respect of the Work and expressly declines to make one"*）。§6.4 が扱うのは Dedication と Dedicator の Covered Rights に基づく請求で、
   第三者の権利や特許許諾の範囲を消す意味ではない。
 
 ### For human engineers (新卒レベル)
