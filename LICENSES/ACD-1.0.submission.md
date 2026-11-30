@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: OSI license-discuss / license-review participants, SPDX submitters, the human who sends the message
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) / LICENSES/REVIEWERS.md (English entry point) / LICENSES/ACD-1.0.against.md (the adverse case)
 ---
@@ -282,10 +282,15 @@ in §B.0.
    not by finding it in your sent folder. `https://lists.opensource.org/pipermail/license-review_lists.opensource.org/<YYYY>-<Month>.txt`,
    fetched with a browser user-agent. **This step exists because two of our substantive
    messages to `license-review` were rejected in moderation and never appeared** (`against.md`
-   #128). **From the list's side, "could not send" and "did not answer" look identical**, and
-   the board minutes record two submissions withdrawn for *"lack of communication with their
-   submitters"* alone, with the committee holding delegated authority since 2026-05-22 to
-   reject an unresponsive submitter without a board vote (`ACD-1.0.board-decisions.md` §4).
+   #128). **From the list's side, "could not send" and "did not answer" look identical.**
+   The [2026-05-22 Board motion](https://opensource.org/meeting-minutes/2026-05-22)
+   authorizes the committee to reject without Board approval when the submitter does not
+   answer requests for information or explain how they have responded to constructive
+   feedback. **Delivery alone is therefore insufficient:** identify how each substantive
+   point was addressed, including the reason for keeping text unchanged. This does not
+   require accepting every suggestion; if the text is to change, withdraw and resubmit
+   under the [published process](https://opensource.org/licenses/review-process).
+   `ACD-1.0.board-decisions.md` §4a and `REVISION-PROTOCOL.md` §3.8 describe that response path.
    An initial request that never reaches the list does not establish that review has begun;
    do not calculate a Decision Date from the sent-folder timestamp alone. Once a review is
    underway, a reply lost in moderation can instead leave the submitter appearing unresponsive.
