@@ -177,6 +177,36 @@ def _chrono(path):
     return (path.rsplit("-", 2)[0], int(m.group(1)), MONTHS.index(m.group(2))) if m and m.group(2) in MONTHS else (path, 0, 0)
 
 
+def mailbox_messages(text: str, source: str) -> list[tuple[str, str]]:
+    r"""1か月の取得物が mbox として読めなければ、0通へ縮めず停止する。
+
+    >>> mailbox_messages('', 'empty.txt')
+    Traceback (most recent call last):
+        ...
+    ValueError: empty.txt: mbox の開始を読めない（空・不正な取得物）
+    >>> mailbox_messages('<html>fetch failed</html>', 'error.txt')
+    Traceback (most recent call last):
+        ...
+    ValueError: error.txt: mbox の開始を読めない（空・不正な取得物）
+    >>> mailbox_messages('From a at example.invalid  Mon Jan  1 00:00:00 2024\nFrom: a@example.invalid\n\n', 'valid.txt')[0][1]
+    ''
+    >>> mailbox_messages('From a at example.invalid  Mon Jan  1 00:00:00 2024\n', 'truncated.txt')
+    Traceback (most recent call last):
+        ...
+    ValueError: truncated.txt: 1通目のヘッダ/本文境界か From 欄を読めない
+    """
+    marks = [m.start() for m in SPLIT.finditer(text)]
+    if not marks or text[:marks[0]].strip():
+        raise ValueError(f"{source}: mbox の開始を読めない（空・不正な取得物）")
+    out = []
+    for i, (a, b) in enumerate(zip(marks, marks[1:] + [len(text)]), 1):
+        head, separator, body = text[a:b].partition("\n\n")
+        if not separator or not field(head, "From"):
+            raise ValueError(f"{source}: {i}通目のヘッダ/本文境界か From 欄を読めない")
+        out.append((head, body))
+    return out
+
+
 def messages():
     # 写しが無いか空なら止める (2026-11-23・d7 の報告): import して回すと DOSSIER_ARCHIVE_CACHE が無いとき CACHE が cwd 相対の
     #   "archive-cache" になり、黙って 0 通を返した (「該当 0」と読みかけた)。「無いと黙る」gate は RED にする
@@ -185,9 +215,11 @@ def messages():
         raise SystemExit(f"STOP: アーカイブの写しが無いか空 ({CACHE.resolve()})。DOSSIER_ARCHIVE_CACHE=<写しの dir> を付ける")
     for path in paths:
         text = open(path, errors="replace").read()
-        marks = [m.start() for m in SPLIT.finditer(text)] + [len(text)]
-        for a, b in zip(marks, marks[1:]):
-            head, _, body = text[a:b].partition("\n\n")
+        try:
+            parsed = mailbox_messages(text, path)
+        except ValueError as exc:
+            raise SystemExit(f"STOP: アーカイブの写しを完全に読めない: {exc}") from exc
+        for head, body in parsed:
             yield os.path.basename(path), head, body
 
 
