@@ -417,6 +417,9 @@ def run(ctx):
         _got507 = _out507[2:-2] if _out507 else None
         if _got507 != _want507:
             _bad507.append(f"{_name507}: 期待 {_want507!r} / 実際 {_got507!r}")
+    import doctest as _doctest507
+    if _doctest507.testmod(_sm507).failed:
+        _bad507.append("統合前の検証結果の完全性を調べる対照が失敗")
     check(
         not _bad507,
         f"Check 507: safe_merge.py --reland の衝突の解き方が、作った {len(_cases507)} つの塊を期待どおりに解く (古い行を足さない・決められない塊は止める)",
