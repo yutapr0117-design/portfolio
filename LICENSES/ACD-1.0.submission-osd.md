@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-11-23
+last-updated: 2026-11-30
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -29,11 +29,18 @@ approve the license. Why? Because we have a trademark to preserve. If you can fi
 with the OSD in a way that does not achieve the desired open source effect ... then we MUST deny
 your license OSI approval."* I am not offering the clause-by-clause analysis below as a
 sufficient condition, and the question I take to be live is the one behind it: whether this
-instrument preserves those freedoms in practice. In ACD-1.4, a mirror may redistribute an
-unchanged copy without carrying a notice (§§4.2, 10.1–10.2). A person who applies ACD to a
-contribution also acts as a Dedicator as to that material. A Dedicator who includes material
-excepted under §2.6 undertakes to identify it in a form that accompanies the Work. That
-undertaking belongs to that Dedicator. A downstream mirror does not take it on by copying.
+instrument achieves the effect, not merely the form. **My answer is that it imposes no condition upon a
+recipient in respect of the Work (Section 10.1), so it has nowhere to put a discrepancy between form and effect** —
+the evasions that provision guards against live inside conditions, and there are none here. That is
+an argument, not a proof, and it is the part of this submission I would most like you to test.
+(2026-11-30: this sentence said "no conditions at all". Section 10.1 of ACD-1.4 is narrower — *"upon You in respect
+of the Work, other than in Your capacity as a Dedicator"* — and the one undertaking it leaves is a Dedicator's own, described next.)
+
+In ACD-1.4, a mirror may redistribute an unchanged copy without carrying a notice (§§4.2, 10.1–10.2). A person who
+submits a Contribution becomes a Dedicator as to it, unless they state otherwise at the time of submission (§2.6).
+A Dedicator who includes material that is not a Contribution — because its author said so, or because §1.9 excludes
+it — undertakes to identify it in a form that accompanies the Work (§2.6). That undertaking binds that Dedicator and
+*"imposes nothing upon You"*: a downstream mirror does not take it on by copying.
 
 The following analysis tests those provisions against the [Open Source Definition](https://opensource.org/osd).
 
@@ -42,7 +49,11 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 2 (Source code).** The licence permits distribution in source form, object form,
   or any other form (§4.2). For a binary release, a reviewer can ask where recipients can obtain
   the preferred form for modification. Section 10.2 permits redistribution without disclosing
-  source, so the licence alone does not establish that a particular release supplies it.
+  source, so the licence alone does not establish that a particular release supplies it. That is the line
+  Lawrence Rosen drew on `license-discuss` (2008-09-27, on Apache-2.0): *"If some other company were to apply the Apache License 2.0 to their own software but then not actually provide you with source code to that software, that's not open source as I understand it."*
+  Whether a release is open source is a question about the release; the licence's part is to permit source
+  distribution, and §4.2 names it expressly (*"in source form, in object form, or in any other form"*). The naming matters:
+  reviewing a short dedication-style submission on `license-review` (2020-10-16), McCoy Smith wrote *"Another is that it doesn't anywhere discuss source code (which would seem to violate OSD 2)."* (`review-readings-7.md` §1.479)
 - **OSD 3 (Derived works).** Section 4.2 permits modification and derivative works;
   Section 4.3 says the licence is not conditioned on reciprocal or compatible licensing *(2026-11-27: matched to the ACD-1.4 text.)*; and Section 4.5 states the
   consequence positively — the Work and any adaptation or collection containing it may be
@@ -51,7 +62,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   place the Work inside a copyleft project without friction. **The criterion's second limb
   is met expressly as well**: OSD 3 requires that derived works be allowed *"to be distributed
   **under the same terms as the license of the original software**"*, and §16.3 permits anyone
-  to apply this text to material in which they hold rights. Thus a modifier may distribute
+  to apply this text to *"any material in which they hold or may hold rights of their own"*. Thus a modifier may distribute
   their changes under ACD-1.4 alongside the original code under ACD-1.4. **Checked word for word against the source on 2026-09-13**; the earlier rendering
   answered the first limb only. Those who decide have read the second limb as a permission the licence must give, not a term it must
   impose: Russ Nelson, 2004-09-21, *"#3 says explicitly that a license has to allow redistribution under the same terms as the license of the original software."*;
