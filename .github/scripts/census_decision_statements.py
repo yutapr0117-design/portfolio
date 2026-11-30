@@ -693,6 +693,21 @@ def conversation_span(group):
     return _iso(group[0][1]), max((message[0] for message in group if message[0] is not None), default=None)
 
 
+def exceeds_conversation_gap(delta: datetime.timedelta) -> bool:
+    """GAP_DAYS を越えた空白は、端数の日を切り捨てず別の会話にする。
+
+    >>> exceeds_conversation_gap(datetime.timedelta(days=90, seconds=-1))
+    False
+    >>> exceeds_conversation_gap(datetime.timedelta(days=90))
+    False
+    >>> exceeds_conversation_gap(datetime.timedelta(days=90, seconds=1))
+    True
+    >>> exceeds_conversation_gap(datetime.timedelta(days=91))
+    True
+    """
+    return delta > datetime.timedelta(days=GAP_DAYS)
+
+
 def conversations(input_hashes=None):
     """件名 key ごとに通を時刻順に並べ、通と通の間が GAP_DAYS を越えるところで会話に切る (2026-11-11・portfolio-00 と
     決めた)。件名だけでまとめると、年をまたいで同じ件名の別の会話が 1 本になり、1 つを読むと別の会話まで読了に数えて
@@ -713,7 +728,7 @@ def conversations(input_hashes=None):
     for key, v in by_key.items():
         groups, prev = [], None
         for x in sorted((x for x in v if x[0]), key=lambda x: x[0]):
-            if prev is None or (x[0] - prev).days > GAP_DAYS:
+            if prev is None or exceeds_conversation_gap(x[0] - prev):
                 groups.append([])
             groups[-1].append(x)
             prev = x[0]
