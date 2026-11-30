@@ -22,6 +22,8 @@ canonical-ref: docs/files/.github/scripts/prepare_version_freeze.py.md (本体�
 - import の順: 本体 → この module の順でも、この module → 本体の順でも動くこと（12-01 に両方を実測）。本体の冒頭でこの module を import してはならない（循環）。
 - `gate_6c` は一覧の読める形（`reading_inventory_problems`）を確かめた後に、候補を作った取得入力（`LICENSES/THREAD-CANDIDATES-INPUTS.json` の file 集合と SHA-256・両分冊の入力 digest）と現在の写し（`DOSSIER_ARCHIVE_CACHE`、無ければ `~/osi-archive-cache`）を `candidate_input_problems` で照らし、合わなければその理由だけを返して止まる（PR 5413 の変更を、gate が移った先のこの module へ当てた）。
 
+`gate_6b` の判定日は、明示 `today` が無ければ UTC（#5149 の時計の対照・`submission_gate.clock_selftest_errors` は、この module の `L` と `working_draft` も一時の tree へ差し替えて確定の入口を照らす）。
+
 ## Change impact
 本体 `prepare_version_freeze.py` の末尾の包み紙（名を足したら包み紙も足す）、`submission_gate.py`・`_lib_archive_clock_probe.py`・`checks_license_stated_counts.py`・`checks_license_gate.py`（本体の名で呼ぶ）、この doc。
 

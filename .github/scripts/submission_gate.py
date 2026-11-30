@@ -105,9 +105,10 @@ def rejection_decision_problems(day: str, frozen_text: str, today: datetime.date
     return []
 
 
-def rejection_problems(day: str, stub: str | None, frozen_text: str, today: datetime.date, root: Path = ROOT) -> list[str]:
+def rejection_problems(day: str, stub: str | None, frozen_text: str, today: datetime.date, root: Path | None = None) -> list[str]:
     """確定時と提出時が同じ拒否の証拠・在庫・決定を確かめる。未来の出来事や複数の決定を成功として読まない
     (凍結前の gate_6b と提出前の gate が同じ根拠を要する)。"""
+    root = root or ROOT  # 既定は呼んだ時点の ROOT (clock self-test が一時の tree へ差し替える)
     bad = rejection_decision_problems(day, frozen_text, today)
     if not stub or not re.fullmatch(r"LICENSES/rounds/[\w.\-]+\.txt", stub) or not (root / stub).is_file():
         bad.append("拒否の stub の path が無いか、file が無い")
@@ -233,7 +234,8 @@ def frozen_text_problems(version: str, frozen: str, licenses: Path | None = None
 
 
 def gate(version: str, today: datetime.date | None = None) -> list[str]:
-    today = today or datetime.date.today()
+    # Check 453c の投稿日検査と同じ UTC。JST の日境界で待期や未来の決定を先に通さない。
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
     frozen = (L / "FROZEN.md").read_text(encoding="utf-8")
     out = frozen_text_problems(version, frozen)
     if out:
@@ -281,6 +283,74 @@ def decision_selftest_errors() -> list[str]:
         text = f"<!-- POSTED-VERSION: ACD-1.4 {day} https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/{month}/123456.html -->"
         if not any(reason in problem for problem in posted_problems(text, today)):
             bad.append(f"posted date self-test: {day}")
+    return bad
+
+
+def clock_selftest_errors() -> list[str]:
+    """同一瞬間の UTC/JST で既定の判定をそろえ、明示 today は保つ。実資料は使わない。"""
+    import tempfile
+    from unittest.mock import patch
+    import prepare_version_freeze as freeze
+    import _lib_freeze_gates as gates  # gate_6b の本体はここに在り、L と working_draft を import 時に束ねる
+    module = sys.modules[__name__]
+    instant = datetime.datetime(2026, 11, 30, 15, 30, tzinfo=datetime.timezone.utc)
+    explicit = datetime.date(2026, 12, 1)
+    cases = (("waiting", "2026-11-01", None, "あと 1 日"),
+             ("elapsed", "2026-10-31", None, None),
+             ("future-decision", "2026-11-30", "2026-12-01", "STAGE-6B-DECISION"),
+             ("future-rejection", "2026-12-01", "2026-12-01", "拒否の日"),
+             ("valid-decision", "2026-11-30", "2026-11-30", None))
+
+    class LocalDate(datetime.date):
+        @classmethod
+        def today(cls):
+            return instant.astimezone(local_zone).date()
+
+    class FixedNow(datetime.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            value = instant.astimezone(local_zone if tz is None else tz)
+            return value.replace(tzinfo=None) if tz is None else value
+
+    bad = []
+    with tempfile.TemporaryDirectory(prefix="acd-submission-clock-") as directory:
+        root = Path(directory)
+        lic = root / "LICENSES"
+        rounds = lic / "rounds"
+        rounds.mkdir(parents=True)
+        body = "Synthetic frozen content.\n"
+        (lic / "ACD-9.9.txt").write_text(body, encoding="utf-8")
+        table = "<!-- FREEZE-DATA: synthetic -->\n```\n" + hashlib.sha256(body.encode()).hexdigest() + "  LICENSES/ACD-9.9.txt\n```\n"
+        stub = "LICENSES/rounds/synthetic-rejection.txt"
+        (root / stub).write_text("Synthetic rejection.\n", encoding="utf-8")
+        (rounds / "INVENTORY-2020-onward.md").write_text("synthetic-rejection.txt\n", encoding="utf-8")
+        draft = lic / "ACD-9.9-DRAFT.txt"
+        with patch.object(module, "ROOT", root), patch.object(module, "L", lic), \
+                patch.object(module, "attachment_problems", return_value=[]), \
+                patch.object(freeze, "ROOT", root), patch.object(freeze, "L", lic), \
+                patch.object(freeze, "working_draft", return_value=draft), patch.object(freeze, "gate_6c", return_value=[]), \
+                patch.object(gates, "L", lic), patch.object(gates, "working_draft", return_value=draft):
+            for local_zone in (datetime.timezone.utc, datetime.timezone(datetime.timedelta(hours=9))):
+                with patch.object(datetime, "date", LocalDate), patch.object(datetime, "datetime", FixedNow):
+                    for name, day, decision, expected in cases:
+                        header = f"  Changes since the version posted on {day}:\n"
+                        if decision is None:
+                            month = datetime.date.fromisoformat(day).strftime("%Y-%B")
+                            url = f"https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/{month}/000001.html"
+                            marker = f"<!-- POSTED-VERSION: ACD-9.9 {day} {url} -->\n"
+                            header += f"    {url}\n"
+                        else:
+                            marker = (f"<!-- POSTING-REJECTED: ACD-9.9 {day} {stub} -->\n"
+                                      f"<!-- STAGE-6B-DECISION: {decision} proceed -->\n")
+                            header += f"    Posting rejected by moderation on {day} {stub}\n"
+                        (lic / "FROZEN.md").write_text(table + marker, encoding="utf-8")
+                        draft.write_text(header + "\n" + freeze.RULE + "Synthetic body.\n", encoding="utf-8")
+                        for label, call in (("submission", lambda today=None: gate("ACD-9.9", today)), ("freeze", freeze.gate_6b)):
+                            got = call()
+                            if (got != [] if expected is None else not any(expected in item for item in got)):
+                                bad.append(f"clock self-test {local_zone}/{name}/{label}: {got}")
+                            if call(explicit):
+                                bad.append(f"clock self-test {local_zone}/{name}/{label}: explicit today was ignored")
     return bad
 
 
