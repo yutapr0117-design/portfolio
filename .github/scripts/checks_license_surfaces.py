@@ -56,6 +56,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        本文に欠陥を見つけたときの正しい行動は、凍結した本文を直すことではなく、errata に
        記録して次版の草案で直すこと (審査中の差し替えは、審査側が見ているテキストとの乖離を
        生む。2026-11-02 訂正: 旧文は「オーナーへ報告すること」)。 (BLOCKING)
+       FREEZE-DATA は完了した一意の表として読み、重複・不正行を拒否し、表外の pin を証拠にしない。入口の pin 件数も同じ表から導く。
        453b: 冒頭で FROZEN TEXT を名乗る版の本文と、あればその記述子・SPDX XML が FREEZE-DATA に pin されていること (2026-11-01)。
   490. 確定した本文が、確定の作業で壊れていないこと (BLOCKING・2026-11-06)。Check 468 は草案しか見ず、
        Check 453 は pin した byte しか見ないので、草案から確定本文を作る手作業の誤りを見る層が無かった。
@@ -611,8 +612,14 @@ def run(ctx):
     _fz453 = ROOT / "LICENSES" / "FROZEN.md"
     if _fz453.exists():
         import hashlib as _hl453
+        from _lib_freeze_data import freeze_rows, freeze_record_selftest_errors
         _txt453 = _fz453.read_text(encoding="utf-8")
-        _rows453 = re.findall(r"^([0-9a-f]{64})  (\S+)$", _txt453, re.M)
+        _bad453 = freeze_record_selftest_errors()
+        try:
+            _rows453 = freeze_rows(_txt453)
+        except ValueError as _exc453:
+            _rows453 = []
+            _bad453.append(str(_exc453))
         # **必須の下限**。ここから*外す*ことは実質的な凍結解除なので禁じる。
         # **足すことは禁じない** —— 版が確定するたびに凍結対象は増える
         # (`REVISION-PROTOCOL.md` §2「1.0 は永久凍結・次版は併置」)。
@@ -625,7 +632,6 @@ def run(ctx):
             "LICENSES/ACD-1.0.spdx.xml",
             "LICENSES/ACD-1.0.machine.json",
         }
-        _bad453 = []
         _paths453 = {_p for _, _p in _rows453}
         _missing453 = sorted(_EXPECT453 - _paths453)
         if _missing453:
@@ -712,7 +718,7 @@ def run(ctx):
     _fz453d = (ROOT / "LICENSES" / "FROZEN.md")
     _rv453d = (ROOT / "LICENSES" / "REVIEWERS.md")
     if _fz453d.exists() and _rv453d.exists():
-        _pins453d = {_m.rsplit("/", 1)[-1] for _m in re.findall(r"(?m)^[0-9a-f]{64}  (\S+)", _fz453d.read_text(encoding="utf-8"))}
+        _pins453d = {_path.rsplit("/", 1)[-1] for _sha, _path in _rows453}
         _rvt453d = _rv453d.read_text(encoding="utf-8")
         _m453d = re.search(r"pins the SHA-256 of\*?\*? ?(?:\*\*)?([a-z-]+|\d+) files(.*?)(?:none of them|so that an accidental)", _rvt453d, re.S)
         _bad453d = []
