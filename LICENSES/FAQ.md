@@ -379,6 +379,8 @@ Dedicator は権利を持つ限りの者なので、日本・米国の職務著�
 
 **Application (ACD-1.4).** A distributor is asked to prove that no third party owns the code and offers the ACD notice as its sole proof. What does the notice establish? The operative grants address rights the Dedicator holds or may hold. Section 13.2 expressly disclaims a warranty of ownership, effectiveness or non-infringement. Proof of a rights chain is a separate evidentiary task. [§13.2](ACD-1.4.txt#L574-L577)
 
+**適用例（ACD-1.4）**　納品時に「第三者がコードの権利を持っていない証拠」を求められた場合、ACDの通知だけでは答えにならない。§13.2 は、適用者が権利を持つことも、利用が第三者の権利を侵害しないことも保証していない。権利の来歴を示すには、作者や譲渡の記録など、通知とは別の資料が要る。
+
 ---
 
 ### A22. コード以外（画像・音声・埋め込みメタデータ）も対象か。第三者の資産はどうなるか
