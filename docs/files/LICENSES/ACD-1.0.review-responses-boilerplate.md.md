@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-02
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -50,3 +50,7 @@ ACD-1.0 想定問答の**第 2 層** —— **Q22〜Q33**。条項別分冊（�
 ### For third parties / auditors
 
 各項は**自分に不利な可能性を明示的に認めている**（「拘束できるとは言っていない」「court が同意するかは保証できない」「redundancy charge は形式的に認める」）。監査上は、これらの記述と `READY-TO-SUBMIT.md`「残る弱点」1（法的レビュー未了）が整合していることを見ればよい。
+
+## 2026-11-30 — 米国倒産の拒絶と否認
+
+Tempnology の拒絶の効果を、米国で既存の付与があらゆる倒産上の手段に耐えるという結論へ広げていた説明を修正した。破産外の違反後に存続する権利と、別の法定要件を持つ否認を分け、個別の ACD の付与や covenant の効力を解決済みと扱わない。凍結したライセンス本文は変えない。

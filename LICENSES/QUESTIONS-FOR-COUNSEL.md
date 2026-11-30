@@ -729,8 +729,10 @@ For patents in the United States the gap narrows: the Federal Circuit held that 
 patent license is equivalent to a covenant not to sue"* (*TransCore v. Electronic Transaction
 Consultants*, 2009; `rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt`), so the patent
 covenant of §8.6 and the licences of §8.1 and §8.4 should fare alike there, and after *Tempnology* (`QUESTIONS-FOR-COUNSEL-LAW.md`, "Question 8: the law side")
-rejection leaves either in place. The case is about patent exhaustion; whether the same line reaches the
-copyright covenants of §5 we have not found.
+rejection itself cannot rescind rights that would survive breach under applicable non-bankruptcy law.
+That does not decide which rights a particular covenant gives or whether statutory avoidance can
+reach a grant. *TransCore* is about patent exhaustion; whether the same line reaches the copyright
+covenants of §5 we have not found.
 
 A third question is German. German insolvency law gives the administrator two tools. The election not to
 perform (InsO section 103) is limited to a mutual contract (*"Ist ein gegenseitiger Vertrag"*), and ACD asks

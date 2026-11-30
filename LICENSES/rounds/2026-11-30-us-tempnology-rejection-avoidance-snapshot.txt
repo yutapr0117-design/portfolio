@@ -1,0 +1,21 @@
+Source: https://www.supremecourt.gov/opinions/18pdf/17-1657_4f15.pdf
+        https://uscode.house.gov/us/usc/119-136/t11/s548/
+Law: Mission Product Holdings v. Tempnology (2019); 11 U.S.C. section 548
+Articles: p.11, 548(a)(1) (2 sections below; 4 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-11-30 by legal-review, with search_service web open of the Supreme Court official PDF and OLRC section 548.
+Form: NOT A BYTE COPY. Short verbatim passages and explicitly marked paraphrases from the
+        official opinion and statute. Opinion page numbers are printed page numbers, not PDF indexes.
+Body-SHA256: 685813b169b2744ed0b25431316daa88cd11aa6effdbada6c0895480041080d0 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.9, 5.1, 8.6 (ACD-1.5 draft Sections 2.5, 2.7, 5.4, 7.2, 7.3)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Mission Product Holdings v. Tempnology p.11 (rejection and avoidance) =====
+"the same counterparty rights survive rejection as survive breach"
+"the exceptional cases in which trustees (or debtors) may indeed unwind pre-bankruptcy transfers"
+(Note) Paraphrase of the Court's opinion, pp.9-12 (printed opinion page numbers, not PDF indexes): the effect of rejection follows non-bankruptcy breach law; the licensing example excludes special contract terms or state law. The opinion distinguishes rejection under section 365 from the avoidance powers in sections 544-553, which require narrower circumstances, and names section 548(a) as an example. This is not a holding on a public dedication or on any particular ACD covenant.
+===== 11 U.S.C. section 548(a)(1) (statutory avoidance requirements) =====
+"The trustee may avoid any transfer"
+"of an interest of the debtor in property"
+(Note) Paraphrase: section 548(a)(1) addresses a transfer or obligation within two years before the petition when its statutory conditions are met. Subparagraph (A) concerns actual intent to hinder, delay or defraud; (B) combines less than reasonably equivalent value with one of the specified additional conditions. The provision's other limits and exceptions remain applicable. This extract does not classify an ACD grant or decide whether avoidance could reach one.
