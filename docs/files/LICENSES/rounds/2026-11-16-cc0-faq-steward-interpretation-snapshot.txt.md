@@ -17,6 +17,8 @@ CC0 は 1.4 草案の §3〜§5（放棄・許諾・不行使）と同じ 3 部�
 
 ## How
 
+CC0 の放棄が効かない場合の説明と、特許権を対象から除く説明は FAQ の別の箇所にある。特許の違いを評価する際は後者を草案 §2.3 の請求項の範囲と突き合わせる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-cc0-faq-steward-interpretation-snapshot.txt#L15-L27)。草案で対照する箇所は [1.5草案 §2.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L39-L54) ／ [1.5草案 §2.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L150-L168)。 [発行元の資料](https://wiki.creativecommons.org/wiki/CC0_FAQ)。
+
 1 度目の取得で片と見出しを得て、2 度目の取得で 7 つの文字列の在ることを確かめた。
 
 ## Constraints
