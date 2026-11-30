@@ -31,6 +31,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 ## Constraints
 
 - **法的助言ではなく、OSD 適合の判断を求めるものでもない**（それは OSI の問い）。
+- 問い 1 (k) の EUPL 比較は、Article 2 の著作権期間の文と別段落の特許の利用権を区別する。ACD の期間の効力への答えとして扱わない。
 - **AI が起草したことを冒頭で開示する。** 薄めない（`REVISION-PROTOCOL.md` ゲート 0 と同じ規律）。
 - 公開の回答は `rounds/` に逐語で、私信は日付・向き・指し先だけの stub で記録する（`rounds/README.md`）。
 

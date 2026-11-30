@@ -208,10 +208,14 @@ despite §2.2, given that the court says such a consent can be revoked for the f
 A list participant who is a lawyer wrote on `license-review` (2025-02-24, on another submission) that in some
 jurisdictions an agreement of no fixed duration can be ended on reasonable notice, while saying it was probably
 not relevant to approval. Does such a rule reach the licence in §4.1 or §8.1 in Italy or France, despite
-*"irrevocable"* and §2.2? If it does, would tying the term to the life of the rights, as EUPL does with
-*"for the duration of copyright vested in the Original Work"*, help a text whose Covered Rights also include
-rights with no fixed statutory term (rights against unfair extraction) and sui generis database rights, whose
-term can begin again with new investment? We drafted that change for the next version and did not adopt it
+*"irrevocable"* and §2.2? If it does, would tying the term to the life of the rights help a text whose
+Covered Rights also include rights with no fixed statutory term (rights against unfair extraction) and
+sui generis database rights, whose term can begin again with new investment?
+[EUPL 1.2 Article 2](https://eur-lex.europa.eu/eli/dec_impl/2017/863/oj/eng) puts its copyright-duration wording
+on the listed licence and grants patent usage rights in a separate paragraph, limited to what is necessary
+to use the rights granted on the Work. It is not a copyright-only instrument (comparison corrected 2026-11-30).
+How should the relation between those grants inform the comparison with ACD §4.1 and §8.1, including
+rights with no fixed term and rights that lapse and are restored? We drafted that change for the next version and did not adopt it
 (`ACD-1.5-EARLY-CLARITY-TRIAL.md` §3, T136): the single word *"perpetual"* also carries the licence across a right that
 lapses and is restored, which a term tied to subsistence would interrupt. We have not read the French or
 Italian provisions in an official copy (Légifrance refused automated retrieval on 2026-11-23), so the premise

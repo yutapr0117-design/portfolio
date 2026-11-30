@@ -21,6 +21,8 @@ canonical-ref: LICENSES/ACD-1.5-CLARITY-TRIAL.md / LICENSES/README.md
 
 ## Constraints
 
+T136 の不採用と過去の反例は保持する。EUPL を著作権だけの文書とした比較根拠には、特許の段落を示す後日付の訂正を添え、期間の効力を解決済みと扱わない。
+
 名は `…CLARITY-TRIAL.md` で終わる（468y の glob `ACD-{版}-*CLARITY-TRIAL.md` に当たり、measure_clause_overlap の `_XDOC_SKIP` で試作の冊として外れるため・d7 の数え）。節の見出しは `## N. <題>` のまま（468y が「変えない・退けた」の節を読む）。
 
 ## Change impact
