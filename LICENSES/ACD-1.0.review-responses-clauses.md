@@ -514,12 +514,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > **English:**
 >
 > For the patent gap taken alone, that route is available, and nothing in this
-> Dedication argues against using it. A separate grant is drafted by each
-> project that wants one, however, and each such grant is an unreviewed text:
-> its scope, whether it reaches models and outputs (Section 8.4 here), and
-> whether it can be terminated (Section 8.2 here) differ from project to
-> project. That moves the proliferation problem down a level rather than
-> removing it. It is also an answer to one of the three gaps this Dedication is
+> Dedication argues against using it. A project could write a rider or reuse one already published and reviewed. Identify its version, who grants which claims, whether computational results fall within scope, and what triggers termination. A bespoke rider adds drafting and review work; the cost of reusing a common rider is an empirical question. It is also an answer to one of the three gaps this Dedication is
 > submitted for, not to the others. I do not claim that the patent part alone
 > would justify a new licence, and I have recorded elsewhere that this
 > Dedication is interchangeable with existing public-domain-equivalent licences
