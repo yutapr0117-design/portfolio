@@ -120,15 +120,24 @@ borrow the honesty of the descriptor**, not the other way round.
 
 ## What is *not* on this list
 
-No defect has been found that changes what a recipient may do. Every entry above is a matter of
-precision, scope of wording, or the form in which a conclusion is stated. If a defect of the
-first kind is found, it goes here immediately and the honest response may be to withdraw rather
-than to patch — `ACD-1.0.submission.md` §E.2 and `ACD-1.0.against.md` record the conditions.
+The earlier blanket statement that no defect changes what a recipient may do is withdrawn
+(2026-11-30). The ledger now includes disputed readings of the patent grant
+(E15 and E95) and an interval before the patent covenant arises in 1.0–1.3 (E42), as well as
+wording and notice defects. Calling a finding a wording defect does not establish that its
+effect is immaterial. Read the affected version, severity, proposed or adopted repair, and
+converse in each entry; a recorded repair does not establish legal effectiveness.
 
-Two of these were found by a third party's adversarial reading and three by auditing the
-dossier's own citations against the text. Neither route was exhaustive. **If you find a sixth,
-that is a failure of our review and not of yours** — say so on the list and it will be added
-here rather than argued with.
+The ledger is not a finding that any of those readings will prevail in court, nor an exhaustive
+review of recipient effects. A material new finding belongs here even if the honest response
+may be withdrawal rather than a patch; `ACD-1.0.submission.md` §E.2 and
+`ACD-1.0.against.md` record the conditions.
+
+**Historical discovery note:** the earlier summary reported two findings from a third party's
+adversarial reading and three from a citation audit, and invited a "sixth". That described an
+earlier set, not the present ledger or a provenance audit of every entry. **A further finding
+is a limitation of our review, not a fault in the person reporting it.** Record the source,
+affected version, and evidence for each new finding rather than treating this earlier count as
+a claim of completeness.
 
 ## When the freeze lifts
 
