@@ -549,11 +549,14 @@ disclosed**, and this list is the wrong place to argue.
   circulation. Section 4.3 says expressly that the licence is not conditioned on them, and §5.2(b) is the Dedicator's promise not to impose, by contract or any other collateral means, an obligation in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment You agreed to make for providing a copy or for a service that is not permission to use the Work (OSD 6) *(2026-11-27: matched to the ACD-1.4 text.)*. **Cost:** a Dedicator who later
   objects to a particular use has no recourse under this instrument, and adopters who want
   such limits cannot get them here. **OSD 6 requires this; the cost is still real.**
-- **No choice of law or forum.** Section 15.3 (15.7 in 1.0). Naming one jurisdiction would disadvantage
-  recipients everywhere else. **Cost:** a plaintiff chooses the venue, and neither party can
-  predict which law governs before a dispute begins. An adversarial reading of 2026-09-20
-  called this the instrument's greatest systemic defect; **the dossier answers it
-  (`review-responses-clauses.md`) but the text does not.**
+- **No choice of law or forum.** Section 15.3 (15.7 in 1.0) supplies no agreed governing
+  law or forum. **Cost:** the parties must assess the relevant jurisdiction, venue and
+  conflict-of-laws rules for the dispute; this document does not settle the result. Silence
+  does not give a plaintiff unrestricted choice or make the governing law unknowable in
+  every case. For example, [28 U.S.C. §1391](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title28-section1391&num=0&edition=prelim)
+  limits venue for US federal civil actions, subject to other applicable provisions.
+  The exposure is discussed in `review-responses-clauses.md`; §15.3 leaves those external
+  rules in place rather than choosing one jurisdiction for all recipients.
 - **No anti-DRM condition on the licensee.** A licence that imposes nothing cannot impose
   this either. The same protection is achieved from the other side: Section 5.2(a) is a
   covenant by the *licensor* not to assert rights in respect of technological measures that restrict access to or use of the Work, or to invoke
