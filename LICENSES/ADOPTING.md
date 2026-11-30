@@ -183,7 +183,20 @@ writing that identifies the Work can help where the law asks for one signature:
   unless the building owner expressly reserved them by a signed, recorded instrument containing a
   legal description of the property. (Muse says it checked this against the official text at
   leginfo.legislature.ca.gov on 2026-11-29; our own fetch of that page was refused the same day, and
-  what we hold is a third-party copy, FindLaw, kept as `rounds/2026-11-29-us-ca-civil-code-987-capa-findlaw-snapshot.txt`, not the official text.) In Massachusetts, on the wording Muse quotes (we have not read the statute), the rights under M.G.L. c. 231, §85S survive the artist for 50 years (§85S(g)) and may not be waived except by an instrument in writing expressly so providing, signed by the artist, referring to specific works with identification, and applying only to the works so identified. Unlike VARA, no "uses" need be specified — but whether a signed notice that incorporates the Dedication text by reference satisfies "expressly so providing" has not been checked, and no Massachusetts case we have found decides it. §85S(b) defines "artist" as the natural person who actually creates the work, not including art created by an employee within the scope of employment, so a work made as an employee is outside the section altogether. (Wording as quoted by Muse from the Justia copy of the 2025 General Laws, law.justia.com/codes/massachusetts/part-iii/title-ii/chapter-231/section-85s/; not checked by us — the official malegislature.gov page timed out for Muse and refused the connection when we tried on 2026-11-30, and we hold no copy in `rounds/`. The subsection letters are Muse's too; take advice before relying on any of this for a work of fine art.)
+  what we hold is a third-party copy, FindLaw, kept as `rounds/2026-11-29-us-ca-civil-code-987-capa-findlaw-snapshot.txt`, not the official text.)
+  In Massachusetts, [M.G.L. c. 231, §85S(g)](https://malegislature.gov/Laws/GeneralLaws/PartIII/TitleII/Chapter231/Section85S)
+  generally requires an express written waiver signed by the artist and identifying the works; it
+  does not require identified uses as VARA does. **The statute expressly excepts §85S(h)(1).** For
+  fine art that cannot be removed from a building without substantial physical damage of the kinds
+  listed there, the section's rights and duties are deemed waived unless the building owner signed
+  an express reservation that was properly recorded before installation. Signing an ACD notice is
+  distinct from that reservation and recording. Subsection (g)'s protection otherwise continues
+  until the fiftieth anniversary of the artist's death, and subsection (b)'s artist definition
+  excludes art created by an employee within employment. Whether a signed notice incorporating
+  ACD satisfies the express-waiver requirement remains unverified. The official Legislature page's
+  indexed text was checked on 2026-11-30; direct retrieval timed out. The short source record and
+  retrieval limits are in `rounds/2026-11-30-us-ma-85s-building-waiver-snapshot.txt`.
+
 - **United Kingdom.** The same signature can help if §3.1's surrender is read as an assignment,
   which is not effective unless in writing signed by or on behalf of the assignor (CDPA 1988
   s.90(3)), and a waiver of moral rights may be made by instrument in writing signed by the person
