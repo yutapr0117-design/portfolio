@@ -306,7 +306,9 @@ T2 / T3 は説明の側なので、**書かない判断も同じ重さで妥当*
 | 相互定義 | 1 対（Work ⇄ Dedicator）| **2 対**（Work ⇄ Dedicator・**Dedicator ⇄ Covered Rights**）|
 | 前方参照 | 3 件 | **2 件**（§1.3 Work → §1.4 Dedicator / §1.4 Dedicator → §1.5 Covered Rights）|
 
-**差し替える段落（英文・確定日はこれを貼るだけ）**:
+**2026-11-30 の訂正（下の引用は当時の予定文として保存）**: MIT / Apache-2.0 が同じ相互定義を持つという先例の説明は誤りだった。MIT は Work / Licensor を定義せず、Apache-2.0 §1 の両定義は互いを参照しない。また、上表と直後の「相互定義が 1 対から 2 対へ増えた」も旧測定の誤りで、1.0 にも 2 対ある（errata E13 の 2026-09-10 訂正）。2026-11-30 に両版の §1 を再走査し、同じ 2 対を確かめた。現在の提出資料で使う説明と公式原典へのリンクは `ACD-1.0.submission-reference.md` §4c の定義グラフの行、先例の訂正は errata E13 にも記録した。下の文を現在の説明として転記しない。
+
+**差し替える段落（英文・当時の予定文）**:
 
 > **Two mutual pairs and two forward references, all stated rather than denied.** The pairs are
 > **"Work" ⇄ "Dedicator"** (§1.3 defines the Work by reference to the Dedicator, §1.4 the Dedicator
