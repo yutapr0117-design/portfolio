@@ -1,8 +1,8 @@
 ---
 file: LICENSES/ACD-1.5-EFFECT-DIFF.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-24
-canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4.txt
+last-updated: 2026-11-30
+canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.5-GATE.md / .github/scripts/prepare_gate_reading.py
 ---
 
 # LICENSES/ACD-1.5-EFFECT-DIFF.md
@@ -10,17 +10,20 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4.txt
 ## What
 
 1.4 と 1.5 草案の 2 本だけを、ドシエを持たない読み手に読ませて挙げさせた効果の差と、その仕分けの記録。
-1〜8 回目の「直す」の一覧、推移、意図した変更として渡した差、LOW、読みの記録の訂正を持つ。
+1〜11 回目の読みの推移、「直す」の一覧、意図した変更として渡した差、LOW、読みの記録の訂正を持つ。
 
 ## Why
 
 1.5 は 1.4 を短く述べ直した本文で、過去に問題になった語の回帰だけでは、問題にならなかった許しや限定の落ちが出ない。
-凍結の門（印）は、この記録がいまの候補についてのものかを機械で見る。
+この記録の EFFECT-DIFF の印は、候補についての読みの記録を照合するもの。現行の最後の門は別の `ACD-1.5-GATE.md` が持ち、この記録にはまだ EFFECT-DIFF の印が無い。
 
 ## How
 
-印は `moved_clauses.py --effect-diff` が照らす（候補の本文の sha256・読み手の数・読んだ固定・当て直した条・HIGH の数・仕分けの無い差の数）。
-本文が動いたら、動いた条を当て直して印を書き直す。10 条を超えて動いたら読み手に読み直させる。
+現行の順は `ACD-1.5-GATE.md` に従う。GATE-PIN で本文・一覧・門の文・指示文を固定して 7 日置き、これまでの読みをしていない 2 席に 1 回だけ読ませる。`prepare_gate_reading.py --check` が印と読める日を照合し、`--out <空の dir>` が読みの材料を出す。
+
+合格した後に限り、この記録へ EFFECT-DIFF の印を書く。`high` は残した HIGH の実数で、GATE-RESULT の `listed-high` と合わせる。`moved_clauses.py --effect-diff` はその印を照合する道具であり、読みや印の書き込みを行わない。印が無い現在の診断を消すために、門の前に結果を作らない。
+
+旧い印の検査にある「10 条を超えれば再読・それ以下なら当て直し」は、現行の門を回し直す許可ではない。読みの後は本文と一覧を動かさず、落ちたら 1.4 のままにする（GATE の 5・6 項）。
 
 ## Constraints
 
@@ -30,7 +33,7 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4.txt
 
 ## Change impact
 
-草案の条を動かしたら、その条の当て直しと印の書き直しが要る。
+草案・一覧・指示文・門の文を動かす必要が出たら、現行 GATE と合議の条件を先に読む。EFFECT-DIFF の当て直しだけで GATE-PIN の固定期間や「1 回だけ」を満たしたことにはならない。読みの後の本文・一覧の変更は GATE の 5 項が認めない。
 
 ## Audience-specific notes
 
