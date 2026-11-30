@@ -77,6 +77,8 @@ def main() -> int:
     ap.add_argument("--deciders-only", action="store_true")
     ap.add_argument("--max-words", type=int, default=600)
     o = ap.parse_args()
+    if o.max_words <= 0:
+        ap.error("--max-words は正の整数で指定する")
     convs = c.conversations()
     if not convs:
         print("STOP: アーカイブの写しが読めない。DOSSIER_ARCHIVE_CACHE=<写しの dir> を付ける")
@@ -94,7 +96,8 @@ def main() -> int:
             continue
         txt = clean(body)
         w = txt.split()
-        words += len(w)
+        # 最後の「出した本文」は実際に表示した語だけ。切って隠した語を読んだ量へ含めない。
+        words += min(len(w), o.max_words)
         if len(w) > o.max_words:
             cut += 1
             txt = " ".join(w[:o.max_words]) + f" …[+{len(w) - o.max_words} 語]"
