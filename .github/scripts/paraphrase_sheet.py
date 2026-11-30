@@ -43,7 +43,13 @@ PUBLIC = ("LICENSE", "llms-full.txt", "llms.txt", "llms_well-known.txt", ".well-
           "docs/architecture/acd-license-rationale.md", "LICENSES/OSI-APPROVAL-PLAN.md", "LICENSES/README.md")
 # 冊が自分の版の番号で書かれているもの (2026-11-30・72): 設計根拠は ACD-1.0 の起草の記録で 1.0 の番号 (You は §1.4・Work は §1.2)。提出対象の
 #   1.4 で当てると、1.0 の正しい文が全部食い違って見える。--map を付けないときは、この版の本文で当てる
-OWN_VERSION = {"docs/architecture/acd-license-rationale.md": "1.0"}
+#   72 の仕分け (2026-11-30): 1.0 の番号で一貫する冊は "1.0"、1.0 と 1.4 が混ざる冊は "both" (同じ番号の両方の版の本文を並べ、片方の版で
+#   だけ食い違う文を「版を名乗っていない」候補として読む —— 72 が手でした形)。表に無い冊は提出対象 (既定) で当てる
+OWN_VERSION = {"docs/architecture/acd-license-rationale.md": "1.0",
+               "LICENSES/ACD-1.0.clause-reference.md": "1.0", "LICENSES/ACD-1.0.review-responses.md": "1.0",
+               "LICENSES/ACD-1.0.review-responses-clauses.md": "1.0", "LICENSES/ACD-1.0.review-responses-meta.md": "1.0",
+               "LICENSES/ACD-1.0.comparison.md": "both", "LICENSES/ACD-1.0.jurisdictions.md": "both",
+               "LICENSES/ACD-1.0.against.md": "both", "LICENSES/ACD-1.0.against-2.md": "both"}
 # 番号の直後に数字か英字が続くもの (§1.134 の 1.13・`§1.x` の 1) は条でない
 NUM = r"\d{1,2}(?:\.\d{1,2})?(?!\.?[0-9A-Za-z])"
 REF = re.compile(r"(?:§\s?|\bSections?\s|\bsections?\s(?=\d{1,2}\.\d))(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|〜|–)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
@@ -97,7 +103,8 @@ def sentences(text: str) -> list[tuple[int, str]]:
     return out
 
 
-def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str, str], dict[str, list[str]]] | None" = None) -> tuple[list[str], int, int]:
+def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str, str], dict[str, list[str]]] | None" = None,
+          both: "tuple[str, dict[str, str], dict] | None" = None) -> tuple[list[str], int, int]:
     """to = (写す先の版, その版の条, CLAUSE-MAP の対応)。在れば、文書の番号 (version) の条を写す先の版の条へ写して、その本文を並べる。"""
     rows, n, nv = [], 0, 0
     for ln, raw in sentences(path.read_text(encoding="utf-8")):
@@ -111,8 +118,9 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
                 continue
             for x in [m.group(1)] + re.findall(NUM, m.group(2) or ""):
                 # 章 (§8) はその章の条をすべて当てる
-                for y in ([x] if "." in x else [k for k in cl if k.split(".")[0] == x]):
-                    if y in cl and y not in refs:
+                _known = {**(both[1] if both else {}), **cl}  # 混ざった冊は両方の版の番号を拾う
+                for y in ([x] if "." in x else [k for k in _known if k.split(".")[0] == x]):
+                    if y in _known and y not in refs:
                         refs.append(y)
         if not refs:
             continue
@@ -132,6 +140,11 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
                 parts += ([f"**§{x}（{version}）→ §{y}（{v2}）** " + ("（上と同じ条）" if y in seen or seen.add(y) else cl2[y]) for y in ys]
                           or [f"**§{x}（{version}）→ {v2} に行き先が無い**（CLAUSE-MAP-{version}-{v2}.tsv の注を読む）"])
             body = "<br>".join(parts).replace("|", "\\|")
+        elif both:
+            v2, cl2, _ = both
+            body = "<br>".join((f"**§{x}（{version}）** {cl[x]}" if x in cl else f"**§{x}（{version}）** —— 無い")
+                               + (f"<br>**§{x}（{v2}）** {cl2[x]}" if x in cl2 else f"<br>**§{x}（{v2}）** —— 無い")
+                               for x in refs).replace("|", "\\|")
         else:
             body = "<br>".join(f"**§{x}** {cl[x]}" for x in refs).replace("|", "\\|")
         rows.append(f"| {ln} | {mark}{raw.replace('|', '¦')} | {body} |")
@@ -174,13 +187,18 @@ def main(argv: list[str]) -> int:
     for f in files:
         _shown = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else str(f)
         _fv, _fcl, _fsrc = version, cl, src
+        _both = None
         if _shown in OWN_VERSION and not to and "--version" not in argv:
             _fv = OWN_VERSION[_shown]
+            if _fv == "both":
+                # 番号は 1.0 で拾い (1.0 の条の集合の方が大きい)、各番号の 1.0 と提出対象の本文を並べる
+                _fv, _both = "1.0", (version, cl, {})
             _fsrc = L / f"ACD-{_fv}.txt"
             _fcl = _own_cl.setdefault(_fv, clauses(_fsrc.read_text(encoding="utf-8")))
-        rows, n, nv = sheet(f, _fcl, _fv, to)
+        rows, n, nv = sheet(f, _fcl, _fv, to, _both)
         total += n
-        print(f"{_shown}: 条を名指す文 {n}（うち版を名乗る {nv}）" + (f"（この冊は ACD-{_fv} の番号で当てた）" if _fv != version else ""))
+        print(f"{_shown}: 条を名指す文 {n}（うち版を名乗る {nv}）" + ("（1.0 と提出対象の両方の本文を並べた）" if _both
+                                                                 else f"（この冊は ACD-{_fv} の番号で当てた）" if _fv != version else ""))
         if out and rows:
             head = (f"# {_shown} の読み合わせの表（ACD-{_fv}・{_fsrc.name} の区切り線より下"
                     + (f" —— 文書の {version} の番号を {to[0]} の条へ写して並べる" if to else "") + "）\n\n"
