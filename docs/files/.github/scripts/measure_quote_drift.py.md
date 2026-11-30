@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_quote_drift.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-04
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定手順) / .github/scripts/measure_citation_drift.py (条番号の意味の drift を測る姉妹の道具)
 ---
 
@@ -33,6 +33,9 @@ python3 .github/scripts/measure_quote_drift.py 1.0 1.4    # 版を指定
 
 - **Check ではない**。旧版の引用だと明示して残すのが正しい場合もあり、それは判断である。手で回し、出た一覧を人が当たる。
 - 本文は区切り線（`-` × 80）の後を読む。区切り線が無い 1.0 は全文。
+- 曲がった引用符も ASCII の引用符と同じ境界として読み、引用内の対になった強調・code 記号を表示上の文に戻してから照合する。単独の記号は削除しない。
+- 同じ断片でも別の行の出現を残す。最初の行が旧版を明示していても、別の行の古い引用まで確認済みとして落とさない。同じ行・同じ断片だけを重複除去する。
+- `python3 -m doctest .github/scripts/measure_quote_drift.py` で、強調・code・曲がった引用符、短い引用が先行する場合、同文の別行への出現を対照する。
 
 ## Change impact
 
