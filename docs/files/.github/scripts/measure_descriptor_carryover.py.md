@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_descriptor_carryover.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4-CHANGELIST.md (E10 の項・記述子の作り方) / .github/scripts/checks_license_surfaces.py (Check 451d / 451e)
 ---
 
@@ -30,6 +30,7 @@ python3 .github/scripts/measure_descriptor_carryover.py 1.3 1.4  # 版を指定
 
 - **Check ではない**。変わった条の事実を述べ直すかは判断である。
 - 本文は区切り線（`-` × 80）より後。一致度 0.5 未満は「別の条になっている可能性」として印を付ける。
+- 一致度は引用差分と共通の `_lib_clause_similarity.clause_similarity()` を使う。文字の頻度による autojunk を無効にし、長い条の先頭の小変更を大変更と誤分類しない。数値が高くても法的効果が同じとは限らないため、変更された条は従来どおり全件を列挙する。
 
 ## Change impact
 

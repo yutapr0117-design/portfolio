@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_citation_drift.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/ACD-1.0.submission.md (SUBMISSION-TARGET) / .github/scripts/checks_license_dossier.py (Check 472)
 ---
 
@@ -29,6 +29,7 @@ canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/AC
 - 本文は `moved_clauses.clauses` で条だけを切り出し、`difflib` の一致度で分類（0.97 超を実質同一）。条番号・次章の見出し・終端の語は比較に含めない。1.3 → 1.4 で §11 の見出しが変わっても、本文が同一の §10.5 を変更扱いにしない。`python3 -m doctest .github/scripts/measure_citation_drift.py` でこの凍結本文の対照を実行できる。
 - 条番号は識別子全体を読む。ドシエの `§1.104` の先頭を ACD `§1.10` として数えず、英字の接尾辞や追加の小数部も途中で切らない。小文字の `section N.M` と小項目つきの `§N.M(a)`、文末の `See §1.10.` は読める。`python3 -m doctest .github/scripts/measure_citation_drift.py` で境界例を確認できる。
 - **定義は語で照合**する ——番号で推測すると**並べ替えの向きを間違える**
+- 一致度は `_lib_clause_similarity.clause_similarity()` に統一し、文字単位の `SequenceMatcher` の autojunk を無効にする。頻出文字が多い長い条でも、先頭の小変更だけで一致度が急落しない。0.15 / 0.5 / 0.97 の閾値は従来のまま。Check 489 が実際の凍結本文を使う対照を実行する。
 
 `cited_lines()` は別の条と無い条を引く行を返す。`prepare_version_freeze.py --report` がそれを面ごとに出す。
 
@@ -41,7 +42,7 @@ canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/AC
 ## Change impact
 
 **版を確定させる日に必ず 1 回回す**（`ACD-1.1-CHANGELIST.md` §0.13 の確定手順）。
-**出力の「別の条」印（一致度 0.15 未満）は、引用を書き換えないかぎり必ず誤りになる。**
+**出力の「別の条」印（一致度 0.15 未満）は、引用元と現行本文を読み直す起点である。** 一致度だけで引用の誤りや法的効果の違いを確定しない。autojunk を使っていた過去の測定値は、現在の方法で再実行した値とは区別する。
 
 ## Audience-specific notes
 

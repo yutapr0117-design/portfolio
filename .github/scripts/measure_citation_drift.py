@@ -21,13 +21,13 @@
 from __future__ import annotations
 
 import collections
-import difflib
 import pathlib
 import re
 import sys
 
 from measure_quote_drift import FACES, _current_draft_version
 from moved_clauses import clauses as split_clauses
+from _lib_clause_similarity import clause_similarity
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 # 走査先と既定の版は導出する (measure_quote_drift.py と同じ外向きの定義)。4 面の決め打ちと既定「1.0 → 1.2」の
@@ -93,7 +93,7 @@ def moved(a_ver: str, b_ver: str) -> dict[str, str]:
     a, b = clauses(a_ver), clauses(b_ver)
     kinds = {n: "無い条" for n in a if n not in b}
     kinds.update({n: "別の条" for n in a if n in b
-                  and difflib.SequenceMatcher(None, a[n], b[n]).ratio() < OTHER_CLAUSE})
+                  and clause_similarity(a[n], b[n]) < OTHER_CLAUSE})
     return kinds
 
 
@@ -111,7 +111,7 @@ def rewritten(a_ver: str, b_ver: str) -> dict[str, float]:
     out = {}
     for n in a:
         if n in b:
-            r = difflib.SequenceMatcher(None, a[n], b[n]).ratio()
+            r = clause_similarity(a[n], b[n])
             if OTHER_CLAUSE <= r < REWRITTEN:
                 out[n] = round(r, 2)
     return out
@@ -157,7 +157,7 @@ def main() -> int:
         if n not in b:
             gone.append(n)
             continue
-        ratio = difflib.SequenceMatcher(None, a[n], b[n]).ratio()
+        ratio = clause_similarity(a[n], b[n])
         (same if ratio > 0.97 else changed).append((n, ratio))
 
     # 定義の写像は**語で**引く。番号で推測すると並べ替えの向きを間違える。
