@@ -21,6 +21,8 @@ Check 468 の面のうち本体の長い 468y (試作で「変えない」「退
 
 ## How (usage)
 
+468z の条参照は `scan_draft_terms.reference_targets()` と構文を共有する。`Section(s)` と `§` の列・範囲を全て読み、同一節の範囲は欠番を含めて実在を照らす。`§5.2.1` や `§5.2x` を 5.2 に切り詰めず、既知の参照の後ろに続く読めない番号も停止する。文末の句点、節全体の参照と、親条を指す小項目表記は保持する。小項目自体の存在をこの面で検査したとは表示しない。
+
 ```python
 from _lib_draft_faces import faces_468yz
 bad, pairs, n468z, u468z = faces_468yz(ROOT, draft_path, clause_numbers, draft_text)
