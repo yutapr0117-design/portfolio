@@ -13,6 +13,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 
 1. 月の写し（`DOSSIER_ARCHIVE_CACHE`、既定 `~/osi-archive-cache`）を pipermail の区切り行で通に分ける。件名・差出人・Date・本文の決め手（`--needle`・引用と添付を除いた本文の部分一致）で通を選ぶ。
 2. ヘッダ（Source / Retrieved / Messages / Senders / Position）と `----- begin verbatim -----` を書き、選んだ通をそのまま続ける。Retrieved の日付は月の写しの更新日時。
+1. 月の写し（`DOSSIER_ARCHIVE_CACHE`、既定 `~/osi-archive-cache`）を pipermail の区切り行で通に分ける。件名・差出人・Date・本文の決め手（`--needle`・引用行を除いた本文の部分一致）で通を選ぶ。
+2. ヘッダ（Source / Retrieved / Messages / Senders / Position）と `----- begin verbatim -----` を書き、選んだ通をそのまま続ける。Retrieved は全入力の月の写しの更新日（UTC）の単一日または最古..最新の範囲。Source-copy-mtimes-UTC に各ファイル名と UTC の更新日時を残す。先頭の月の更新日で他の月を代表させない。mtime は HTTP 取得日時を証明する記録ではない。
 3. 1,000 行を越えるなら止め、800 行を越えるなら警告する。
 4. `docs/files/` の mirror の雛形を `--what` / `--why` で書く。
 5. `rounds/INVENTORY-*.md` の年の帯に合う在庫表へ、日付の位置で 1 行差し込む。
@@ -66,6 +68,8 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 - 通は丸ごと置く（`kept whole`）。引用も末尾の空白も切り詰めない。選んだ通の byte 列をそのまま連ねて保存する。既存の受領文は書き換えない（2026-11-15 の時点で、既存 61 件の約半数は末尾の長い引用を切り詰めて置いていた。道具が置く通と形が違うのはそのため）。
 - `--self-test` は一時gitで写し・mirror・在庫行が同じindexに入り、無関係な変更をstageせず、dry-runが保存しないことを確認する。外部取得なしで Check 489 でも実行する。
 - `--self-test` は一時gitで写し・mirror・在庫行が同じindexに入り、他ファイルの無関係な変更をstageせず、dry-runが保存しないことを確認する。外部取得なしで Check 489 でも実行する。
+
+- `--self-test-source-dates` は一時ファイルの更新日時を 5 条件で照らす。複数月・指定順の逆転・UTC の日境界を含み、アーカイブの取得や正式な受領文の保存はしない。
 
 - 通は丸ごと置く（`kept whole`）。引用を切り詰めない。既存の受領文の約半数は、末尾の長い引用を切り詰めて置いている。道具が切り出す通は、末尾の空白を除けば月の写しの通と同じである（既存 61 件のうち、通が丸ごとの 30 件で照合した）。
 - 置く先が既に在れば止まる。上書きしない。
