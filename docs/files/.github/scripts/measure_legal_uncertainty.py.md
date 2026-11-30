@@ -30,3 +30,5 @@ canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 ## Audience-specific notes
 
 - **AI / 後任**: 基準線は 5 人が決めた日だけ `--pin` で書き換える。
+
+履歴の問いの増減を取る `open_items(read)` は、Q / P / J に加えて errata の E も同じ版の読み手を通す。現在の作業木で errata を閉じても、過去の commit の開いていた問いは消えない。errata の分冊は共通の `ERRATA_FILES` を使い、当時存在しない分冊は空として読む。
