@@ -812,8 +812,7 @@ of copyright** or words of the same purport **that such person knows to be false
 > attaches none to the licence, so there is nothing whose satisfiability depends on how the Work
 > reaches someone. §16.4 does place provisos on distributing the text, but §10.5 and §16.6
 > confine them to the licence text as a document: they "are not terms of the Work, they bind no
-> one in respect of the Work" (ACD-1.4's words; ACD-1.0 said "they bind no recipient of the Work"). A hosted-service operator is a recipient of the Work and owes
-> nothing.
+> one in respect of the Work" (ACD-1.4's words; ACD-1.0 said "they bind no recipient of the Work"). An operator running an ACD-covered model owes no attribution under §10.2 merely for serving predictions. If it dedicates its own model changes, its undertakings as Dedicator apply to those changes. Check separately whether a response contains a copy of material subject to other terms.
 
 **⚠ 2026-11-01 注**: 引用した *"they bind no recipient of the Work"* は 1.0 の §16.6 の字面だが、
 §16.4 は改変した本文を名前・識別子の下で頒布する誰でもを制限し、§16.5 は翻訳の頒布に条件を置くので、
