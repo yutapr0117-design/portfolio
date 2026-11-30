@@ -45,7 +45,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A copy arrives on an offline drive. The recipient never sees the original download site's acceptance screen. Is its ACD permission missing? The permission requires no knowledge, signature, registration or assent. The evidentiary question is whether this copy was dedicated. An acceptance record is not a condition of the permission. [§2.3](ACD-1.4.txt#L149-L152)
 
-**適用例（ACD-1.4）**　媒体で受け取った人が元のサイトの同意画面を見ていなくても、§2.3 の許諾は利用者の署名や登録を要しない。確認すべきなのは、受け取った複製に ACD が適用されていたかである。
+**適用例（ACD-1.4）**　媒体で受け取った人が元のサイトの同意画面を見ていなくても、許諾は欠けない。§2.3 により、ここで与えられる許諾を持つのに、ACD を知ることも、署名・登録・同意も要らない。同意の記録は許諾の条件ではない。確かめるべきは、この複製が ACD を適用された素材かである。
 
 ### A3. 改変して再配布するとき、何をすればよいか
 
@@ -58,7 +58,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A vendor has only the object version of a dedicated program and proposes a translated build. Does the text reserve adaptation to recipients of source code? Section 4.2 enumerates reverse engineering, translation and modification, including in object form. Permission to perform those acts is distinct from a duty to supply buildable source or continuing support. [§4.2](ACD-1.4.txt#L226-L232) [§13.3](ACD-1.4.txt#L579-L580)
 
-**適用例（ACD-1.4）**　実行形式しか入手できなくても、§4.2 はリバースエンジニアリング、翻訳、改変を許す。一方、受領者がこれらを行えることから、配布者にビルド可能なソースの提供や継続的なサポートを求めることはできない。
+**適用例（ACD-1.4）**　実行形式しか入手できなくても、§4.1 の許諾は、§4.2 のとおりオブジェクト形式でのリバースエンジニアリング・翻訳・改変を含む。これらを行う許諾と、ビルド可能なソースや継続的なサポートを提供する義務とは別の問いである（§13.3 は Dedicator の保守・サポート・提供継続の義務を否定する）。
 
 ### A4. 商用利用・軍事利用・その他の用途制限はあるか
 
@@ -70,7 +70,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A company crosses a million-user threshold while running its own copy. Does its ACD licence change at that threshold? Section 4.3 excludes scale, number of users and revenue as conditions of the Covered Rights licence. Charges for a distinct hosted service raise a different question under §5.2. [§4.3](ACD-1.4.txt#L234-L240)
 
-**適用例（ACD-1.4）**　自社で動かしている複製の利用者が100万人を超えても、§4.3 の許諾条件は変わらない。規模、利用者数、収益のいずれにも閾値はない。別途提供するホスティングサービスの料金は §5.2 で判断する。
+**適用例（ACD-1.4）**　自社で動かしている複製の利用者が100万人を超えても、ACD の許諾は変わらない。§4.3 により、§4.1 の Covered Rights の許諾は規模・利用者数・収益を条件としない。別のホスティングサービスの料金は、§5.2 の下の別の問いである。
 
 ### A5. GPL / Apache のプロジェクトに取り込めるか
 
@@ -102,7 +102,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A distributor joins patent litigation against someone other than the Dedicator. Must its downstream engineers stop exercising the ACD patent licence? Section 8.2 expressly covers commencement of or participation in patent litigation against the Dedicator or anyone else. Such participation supplies no ACD termination trigger. The separate question whether a particular claim or act was ever licensed remains open. [§8.2](ACD-1.4.txt#L397-L405)
 
-**適用例（ACD-1.4）**　配布者が第三者との特許訴訟に参加しても、§8.2 により、その参加を理由に ACD の特許許諾は終了しない。下流の利用者が特定の行為を続けられるかを判断する際は、その請求項と行為がもともと許諾の対象かを確認する。
+**適用例（ACD-1.4）**　配布者が Dedicator 以外の者に対する特許訴訟に加わっても、§8.2 により、Dedicator はこの Dedication の下でそれを理由に §8.1・§8.4 の特許許諾を終わらせることはできない（Dedicator に対する訴訟でも同じ）。下流の利用者が特定の行為を続けられるかを判断する際は、その請求項と行為がもともと許諾の対象かを確認する。
 
 ### A7. データセットやモデルに使えるか
 
@@ -116,7 +116,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A user retrieves the contents of a dedicated database in nightly batches instead of taking one dump. Does the timing introduce a licence condition? Section 7.2 expressly permits repeated and systematic extraction and re-utilisation within the Dedicator's Covered Rights. The extraction schedule does not clear rights in third-party material contained in the records. [§7.2](ACD-1.4.txt#L380-L383)
 
-**適用例（ACD-1.4）**　毎晩少しずつデータを取り出す場合にも、§7.2 は Dedicator の Covered Rights の範囲で反復的・体系的な抽出と再利用を許す。個々のレコードに含まれる第三者の著作物は、その権利者の許諾を別途確認する。
+**適用例（ACD-1.4）**　毎晩少しずつ取り出しても、時期は許諾の条件にならない。§7.2 は、Dedicator の Covered Rights に関する限り、内容の全部または相当部分の反復的・体系的な抽出と再利用を、無制限・無条件で許す。取り出し方にかかわらず、レコードに含まれる第三者の素材の権利は ACD では処理されない（§2.7）。
 
 ### A8. 学習に使ってよいか。学習して作ったモデルや出力は自由か
 
@@ -135,7 +135,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A person edits one machine-generated chapter and writes another from scratch. Must a recipient sort every sentence by origin before using the book? The definition applies by part and can include human-reviewed generation. Section 9.3 removes any duty under ACD to classify the parts as a prerequisite to permission. Human involvement is a fact distinct from whether rights subsist. [§1.8](ACD-1.4.txt#L117-L119) [§9.3](ACD-1.4.txt#L458-L461)
 
-**適用例（ACD-1.4）**　人が加筆した生成章と人が一から書いた章を含む本でも、受領者は利用前に各文の由来を分類する必要はない（§9.3）。§1.8 の定義は部分ごとに適用され、人が確認した生成物も含みうる。各部分に権利が成立するかは別の問いである。
+**適用例（ACD-1.4）**　人が編集した生成章と人が一から書いた章を含む本でも、ACD の下では、受領者は利用前に各文の由来を分類する必要はなく、どの許諾もその答えに依らない（§9.3）。§1.8 の定義は部分ごとに適用され、人が確認した生成物も含みうる。各部分に権利が成立するかは別の問いである。
 
 ### A9. 作者が気を変えたら / 亡くなったら / 会社が破産したら
 
@@ -212,7 +212,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A supplier can ship a third-party codec but shows no authority to dedicate it. Does bundling the codec with ACD source establish ACD permission for the codec? Permission to ship and authority over the relevant rights are distinct facts. Section 2.7 leaves the outside owner's rights untouched and disclaims any representation that the material is unencumbered. [§2.7](ACD-1.4.txt#L184-L188)
 
-**適用例（ACD-1.4）**　第三者のコーデックを配布する許可があっても、供給者がそれに ACD を適用する権限まで持つとは限らない。§2.7 により、ACD のソースと同梱しても第三者の権利はそのまま残る。
+**適用例（ACD-1.4）**　第三者のコーデックを配布する許可があっても、供給者がそれに ACD を適用する権限まで持つとは限らない。§2.7 により、ACD のソースと同梱しても、ACD は第三者の権利に影響せず、影響させようともしない。その素材に負担が無いとの表明もしない。
 
 ### A14. 輸出規制・制裁法との関係は
 
@@ -303,7 +303,7 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 **Application (ACD-1.4).** A new repository administrator publishes a changed licence document using the ACD name. Does gaining repository permissions confer stewardship? Section 16.5 identifies the original publisher or, after an assignment, the last assignee appointed by the then holder. Repository access alone does not establish such an assignment. Even the Steward's exception reaches only a new version under a version number and identifier that no earlier text the Steward or a former Steward has published has borne, drafts identified as such aside (§16.4). [§16.5](ACD-1.4.txt#L691-L694) [§16.4](ACD-1.4.txt#L669-L689)
 
-**適用例（ACD-1.4）**　管理権限を引き継いだ人が ACD 名で改訂版を出す場合、§16.5 が定める Steward の地位の譲渡があったかを確認する。Steward 自身が新版を出す場合にも §16.4 の版番号・識別子の条件があり、草案として明示した版の扱いも同項に定める。
+**適用例（ACD-1.4）**　管理権限を引き継いだ人が ACD の名で改訂版を出す場合、その人が §16.5 の Steward か（最初に公表した者、または譲渡の後は、その時の Steward から最後に役割を譲り受けた者）を確かめる。リポジトリの権限を得ただけでは、その譲渡があったことにはならない。Steward でも、§16.4 の例外が及ぶのは、Steward または前の Steward が公表した以前の本文（草案と明示したものを除く）が帯びたことのない版番号と識別子の新版だけである。
 
 ### A19. ACD の版を「廃止」できるのか
 
@@ -320,7 +320,7 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 **Application (ACD-1.4).** A developer removes yesterday's release and offers tomorrow's build on different terms. Which copy is the recipient asking about? Removing the download does not authorize new restrictions on yesterday's available copy. Determine separately which material and notice accompany tomorrow's build. Section 13.3 disclaims a duty to keep serving downloads. [§2.2](ACD-1.4.txt#L143-L147) [§13.3](ACD-1.4.txt#L579-L580)
 
-**適用例（ACD-1.4）**　昨日のリリースを公開停止しても、すでに適用された ACD を撤回することはできない（§2.2）。配布者にはダウンロード提供を続ける義務はない（§13.3）。次のビルドについては、含まれる素材とそれに付された通知を確認する。
+**適用例（ACD-1.4）**　昨日のリリースを公開停止しても、§2.2 は ACD を撤回不能とし、Dedicator がそれを撤回することも、すでに提供された複製の扱いに新たな条件や制限を課すことも許さない。Dedicator はダウンロードの提供を続ける義務を負わない（§13.3）。次のビルドについては、含まれる素材とそれに付された通知を確認する。
 
 ### A20. 会社員が業務で書いたコードに適用してよいか（職務著作）
 
