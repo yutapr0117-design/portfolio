@@ -2,7 +2,7 @@
 file: .github/scripts/add_law_snapshot.py
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-11-30
-canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/sync_stated_counts.py (runbook §9 の数を書き直す)
+canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/sync_stated_counts.py (ドシエの語数・件数を書き直す)
 ---
 
 # .github/scripts/add_law_snapshot.py
@@ -10,7 +10,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 ## What
 
 法令の条を WebFetch で取得した逐語の片、または PDF から手元で抽出したテキストを、`LICENSES/rounds/<日付>-<slug>-snapshot.txt` に写しとして置く一式（写し・mirror doc・
-rounds/README の在庫表の 1 行・runbook §9 の数）を 1 回で行う手回しの道具。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の
+`rounds/INVENTORY-*.md` の在庫表（年の帯ごとの分冊）の 1 行・`sync_stated_counts.py --apply` によるドシエの語数・件数の同期）を 1 回で行う手回しの道具。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の
 sha256・当てる ACD の版と条を書く。
 
 ## Why
@@ -38,7 +38,7 @@ slug はパスでなく英数字・`.`・`_`・`-` のファイル名部品。�
 
 ## Change impact
 
-写しの名を §18 の行・jurisdictions の段に書く。rounds/README の在庫表の形（日付の列）を変えたら、差し込みの位置の計算を直す。
+写しの名を §18 の行・jurisdictions の段に書く。`rounds/INVENTORY-*.md` の在庫表の形（日付の列）を変えたら、差し込みの位置の計算（`_lib_rounds_inventory.insert_row`）を直す。
 
 ## Audience-specific notes
 

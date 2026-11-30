@@ -242,7 +242,8 @@ def main(argv: list[str]) -> int:
         print(f"STOP: 閉じた非空の逐語の片 (「…」か \"…\") が無い区切り: {empty} —— 道具が要約した条は置かず、外したと Form に書く")
         return 1
     clauses = sorted(set(o.clauses), key=lambda x: tuple(map(int, re.findall(r"\d+", x))))
-    # 曖昧な草案から先頭を選ぶと Applied to の版を誤って固定するので、書く前に止める。
+    # 凍結した版の草案 (1 行目に HAS BEEN FROZEN) は外し、作業中の版を使う (初版は 1.2 の草案を拾った)。
+    #   曖昧な草案から先頭を選ぶと Applied to の版を誤って固定するので、書く前に止める。
     try:
         draft = snapshot_draft(ROOT / "LICENSES")
     except (OSError, ValueError) as exc:
@@ -332,7 +333,8 @@ def main(argv: list[str]) -> int:
         out.write_text(text, encoding="utf-8")
         mirror.write_text(doc, encoding="utf-8")
         inv, _ = insert_row(ROUNDS, today, row)
-        # 在庫表の分冊も add する (2026-11-29・d7): 写しと mirror だけを add すると、在庫表の行が commit から漏れる
+        # 在庫表の分冊も add する (2026-11-29・d7): 写しと mirror だけを add していたので、在庫表の行が commit から漏れた
+        #   (#4348 は在庫表の 3 行を含まずに push し、作業木で回した consistency は緑だった)
         subprocess.run(["git", "add", str(out), str(mirror), str(inv)], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_stated_counts.py"), "--apply"], cwd=ROOT, check=True)
         # 同期が書き換えた file は add しない (他の作業と混ざりうる)。未 stage のものを名指す
