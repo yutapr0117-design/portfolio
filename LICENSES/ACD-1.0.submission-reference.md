@@ -394,7 +394,7 @@ seven respects, each of which is operative rather than stylistic:
 | Subject matter | "software" | any Work: source, object, documentation, **data, metadata, audiovisual material**, and compilations (1.2) |
 | Patents | silent | 8.1–8.5, with 8.4 granting separately over Computational Use and its outputs |
 | ML / TDM | silent | 6.1–6.5 |
-| Sui generis database right | silent | 7.1–7.2 (extraction and re-utilisation of a substantial part, repeatedly and systematically) |
+| Sui generis database right | silent | 7.1–7.2 (extraction and re-utilisation of the whole database contents or any substantial part, including repeated and systematic extraction) |
 | Moral rights | silent | 12.1–12.6: waiver, and in jurisdictions where moral rights cannot be waived, a covenant not to exercise them **limited to the Work** and binding successors |
 | Machine-generated material | silent | 9.1–9.4 |
 | Irrevocability / successors | silent | 2.2, 2.5 (reliance and estoppel), 2.8 (Sections 3, 4, 6 and 8 bind successors and transferees; *2026-11-02: the list omits §7.2 and §2.5, errata E46 and E49, and the 1.4 draft binds them to the whole Dedication as it concerns the Work*), 2.9 (not executory; unaffected by insolvency and by the acts of a trustee) |
