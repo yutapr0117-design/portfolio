@@ -8,6 +8,8 @@ rounds/README の在庫表の 1 行・runbook §9 の数を毎回手で揃えて
 **取得はこの道具の外で行う**: このリポジトリの自走では curl などの直接取得が許されていないので、各自が WebFetch で 1 条ずつ取得し、
 返った逐語の片を本文ファイルに書いてから、この道具で置く。だから写しは **バイト単位の写しではない** (道具がモデルを通して返す)。
 ヘッダの Form にそう書き、本文の sha256 は「この写しの本文」の hash (原文の hash ではない) と明記する。
+PDF から手元で取り出したときは --pdf-tool でその道具を名指し、Form をモデルを通さない取り出しとして書く。--clauses は既定で作業中の
+草案の番号で、凍結した版の番号なら --clauses-of <版> (2026-11-30・7f)。--dry-run は書く前にヘッダを出す。
 
 **本文ファイルの形**: 条ごとに `===== <法令の名> <条> (<見出し>) =====` の行で区切り、続く行に逐語の片を「」か "…" で置く。
 道具は区切りの数を数え、`--articles` に挙げた条と区切りの見出しを照らす (挙げたのに無い条・無いのに在る条を出して止まる)。
@@ -55,7 +57,13 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--by", required=True, help="取得したセッション (portfolio-30 など)")
     ap.add_argument("--body", required=True, help="条ごとに ===== 見出し ===== で区切った逐語の片のファイル")
     ap.add_argument("--why", required=True)
-    ap.add_argument("--clauses", nargs="+", required=True, help="この写しを当てる 1.4 草案の条 (2.2 4.1 …)")
+    ap.add_argument("--clauses", nargs="+", required=True,
+                    help="この写しを当てる条 (2.2 4.1 …)。既定は作業中の草案の番号。凍結した版の番号なら --clauses-of でその版を名指す")
+    ap.add_argument("--clauses-of", default="draft",
+                    help="--clauses の番号の版 (draft = 作業中の草案・既定 / 1.4 などの凍結した版)。凍結した版なら、その本文で条を確かめ、"
+                         "CLAUSE-MAP-<版>-<草案の版>.tsv が在れば草案の番号を括弧で添える (2026-11-30・7f: 1.4 の番号を渡すと 1.5 を名乗った)")
+    ap.add_argument("--pdf-tool", help="法令を PDF から手元で取り出したとき、その道具の名と版 (pdftotext 24.02 など)。"
+                                       "ヘッダの Retrieved と Form をモデルを通した取得でなく手元の取り出しとして書く")
     ap.add_argument("--row", required=True, help="rounds/README の在庫表の 3 列目")
     ap.add_argument("--who", required=True, help="rounds/README の在庫表の 2 列目 (出所の種類)")
     ap.add_argument("--dry-run", action="store_true")
@@ -90,11 +98,27 @@ def main(argv: list[str]) -> int:
     # 凍結した版の草案 (1 行目に HAS BEEN FROZEN) は外し、作業中の版を使う (初版は 1.2 の草案を拾った)
     draft = next(p for p in sorted((ROOT / "LICENSES").glob("ACD-1.*-DRAFT.txt"))
                  if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0])
-    dtext = draft.read_text(encoding="utf-8").split("-" * 80, 1)[-1]
+    dver = draft.name.split("-")[1]
+    src = draft if o.clauses_of == "draft" else ROOT / "LICENSES" / f"ACD-{o.clauses_of}.txt"
+    if not src.exists():
+        print(f"STOP: --clauses-of {o.clauses_of} の本文 ({src.name}) が無い")
+        return 1
+    dtext = src.read_text(encoding="utf-8").split("-" * 80, 1)[-1]
     unknown = [c for c in clauses if not re.search(r"^  " + re.escape(c) + r" ", dtext, re.M)]
     if unknown:
-        print(f"STOP: --clauses の条が草案 ({draft.name}) に無い: {unknown}")
+        print(f"STOP: --clauses の条が {src.name} に無い: {unknown}" + ("" if o.clauses_of != "draft" else
+              " (凍結した版の番号なら --clauses-of でその版を名指す)"))
         return 1
+    if o.clauses_of == "draft":
+        applied = f"ACD-{dver} draft Sections {', '.join(clauses)}"
+    else:
+        applied = f"ACD-{o.clauses_of} Sections {', '.join(clauses)}"
+        mp = ROOT / "LICENSES" / f"CLAUSE-MAP-{o.clauses_of}-{dver}.tsv"
+        if mp.exists():
+            from renumber_refs import load_map
+            to = sorted({re.sub(r"\(.*", "", y) for c in clauses for y in load_map(o.clauses_of, dver).get(c, [])},
+                        key=lambda x: tuple(map(int, re.findall(r"\d+", x))))
+            applied += f" (ACD-{dver} draft Sections {', '.join(to) if to else '—'})"
 
     now = datetime.datetime.now(datetime.timezone.utc)
     today = now.strftime("%Y-%m-%d")
@@ -107,11 +131,16 @@ def main(argv: list[str]) -> int:
     text = (f"{urls}\n"
             f"Law: {o.law}\n"
             f"Articles: {', '.join(o.articles)} ({len(heads)} sections below; {verb_lines} lines of verbatim passages, {note_lines} note lines)\n"
-            f"Retrieved: {now.strftime('%Y-%m-%d %H:%M')} UTC by {o.by}, with the WebFetch tool, one page at a time.\n"
-            "Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim\n"
-            "        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.\n"
+            + (f"Retrieved: {now.strftime('%Y-%m-%d %H:%M')} UTC by {o.by}, from the PDF at the Source, extracted locally with {o.pdf_tool}.\n"
+               "Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running\n"
+               "        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.\n"
+               if o.pdf_tool else
+               f"Retrieved: {now.strftime('%Y-%m-%d %H:%M')} UTC by {o.by}, with the WebFetch tool, one page at a time.\n"
+               "Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim\n"
+               "        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.\n")
+            +
             f"Body-SHA256: {digest} (of this file's text below the rule, not of the official source)\n"
-            f"Applied to: {draft.name.replace('-DRAFT.txt', '')} draft Sections {', '.join(clauses)}\n\n"
+            f"Applied to: {applied}\n\n"
             "WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.\n\n"
             "----- begin fetched passages -----\n" + body)
     lines = text.count("\n")
@@ -123,7 +152,7 @@ def main(argv: list[str]) -> int:
     doc = (f"---\nfile: {rel}\naudience: ai, human (新卒), 監査人, 第三者全般\nlast-updated: {today}\n"
            f"canonical-ref: LICENSES/rounds/README.md (置き方の規約)\n---\n\n# {rel}\n\n## What\n\n"
            f"{o.law} の {', '.join(o.articles)} を {today} に WebFetch で取得した結果（{o.by}）。バイト単位の写しではない。\n\n"
-           f"## Why\n\n{o.why}（当てる {draft.name.split('-')[1]} 草案の条: {', '.join('§' + c for c in clauses)}）\n\n"
+           f"## Why\n\n{o.why}（当てる条: {applied}）\n\n"
            "## How\n\n各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・"
            "取得した条・本文の sha256 を書いてある。\n\n## Constraints\n\n写しは道具を通ったもので、片と片の間に語が無いとは保証しない。"
            "法源は ACD を扱っていない。本文を直さない（`rounds/README.md`）。\n\n## Change impact\n\nこの写しを引く節（§18 の行・jurisdictions）"
@@ -136,6 +165,8 @@ def main(argv: list[str]) -> int:
     print(f"{rel}: {len(heads)} 条・逐語の片 {verb_lines} 行・注記 {note_lines} 行・{lines} 行・本文の sha256 {digest[:16]}…・当てる条 {clauses}")
     print(f"在庫表 ({inv.name}): {row[:100]}… を {at_line} 行目の後へ")
     if o.dry_run:
+        # 書く前にヘッダ (Retrieved・Form・Applied to) を目で見られるように出す (2026-11-30・7f: 版の名乗りの誤りは書いてから気づいた)
+        print(text.split("----- begin fetched passages -----", 1)[0].rstrip())
         print("dry-run: 何も書かない")
         return 0
     out.write_text(text, encoding="utf-8")
