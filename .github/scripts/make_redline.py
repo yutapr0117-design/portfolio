@@ -260,14 +260,34 @@ def match_leftovers(A: dict[str, str], B: dict[str, str], to_new: dict[str, str 
 
 
 def wdiff(a: str, b: str, context: int | None = None) -> str:
-    """語の差を [-旧-]{+新+} で。context を与えると、変わらない語の連なりは前後 context 語だけを残し、間を " ... " にする (出力は ASCII のまま)。"""
+    """語の差を [-旧-]{+新+} で。context を与えると、変わらない語の連なりは前後 context 語だけを残し、間を " ... " にする (出力は ASCII のまま)。
+
+    >>> wdiff("one two three old four five six", "one two three new four five six", 0)
+    '... [-old-] {+new+} ...'
+    >>> wdiff("a old b old c", "a new b new c", 0)
+    '... [-old-] {+new+} ... [-old-] {+new+} ...'
+    >>> wdiff("one two three four old five six seven eight", "one two three four new five six seven eight", 1)
+    '... four [-old-] {+new+} five ...'
+    >>> wdiff("old", "new", 0)
+    '[-old-] {+new+}'
+    >>> wdiff("same old", "same new")
+    'same [-old-] {+new+}'
+    >>> wdiff("old", "new", -1)
+    Traceback (most recent call last):
+        ...
+    ValueError: context must be a nonnegative integer
+    """
+    if context is not None and context < 0:
+        raise ValueError("context must be a nonnegative integer")
     aw, bw = a.split(), b.split()
     out = []
     ops = difflib.SequenceMatcher(a=aw, b=bw, autojunk=False).get_opcodes()
     for n, (op, i1, i2, j1, j2) in enumerate(ops):
         if op == "equal":
             run = aw[i1:i2]
-            if context is not None and len(run) > 2 * context + 1:
+            if context == 0:
+                out.append("...")
+            elif context is not None and len(run) > 2 * context + 1:
                 head = run[:context] if n > 0 else []
                 tail = run[-context:] if n < len(ops) - 1 else []
                 out.extend(head + ["..."] + tail)
@@ -458,6 +478,12 @@ def redline_regressions() -> list[str]:
     from tempfile import TemporaryDirectory
 
     bad = []
+    for value in (["-1"], ["no"], []):
+        stdout, stderr = StringIO(), StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            rc = main(["--context", *value])
+        if rc != 2 or stdout.getvalue() or "nonnegative integer" not in stderr.getvalue():
+            bad.append(f"invalid context {value} did not fail before comparison")
     if parts("1. HEADING\n\n  1.1\n\n  1.2 words\nEND OF TERMS\n") != {"head 1": "HEADING", "1.1": "", "1.2": "words"}:
         bad.append("an empty label consumed the following clause")
     same, extra = {"1.1": "same words"}, {"1.1": "same words", "1.2": "new clause words"}
@@ -535,8 +561,18 @@ def main(argv: list[str]) -> int:
                 print(f"  [{lv}] {label(key)}: {show}  <-  {hit or '-'}")
         return 1 if n["none"] else 0
     changed_only = "--changed-only" in argv
-    context = int(argv[argv.index("--context") + 1]) if "--context" in argv else None
-    args = [a for a in argv if not a.startswith("--") and not (context is not None and a == str(context))]
+    context = None
+    if "--context" in argv:
+        at = argv.index("--context")
+        try:
+            context = int(argv[at + 1])
+            if context < 0:
+                raise ValueError
+        except (IndexError, ValueError):
+            print("ERROR: --context requires a nonnegative integer", file=sys.stderr)
+            return 2
+        argv = argv[:at] + argv[at + 2:]  # 値の位置だけを除く。0 という入力名や 00 / +1 の表記を壊さない。
+    args = [a for a in argv if not a.startswith("--")]
     if len(args) != 2 or "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0 if ("-h" in argv or "--help" in argv) else 2
