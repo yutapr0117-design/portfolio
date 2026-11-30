@@ -198,13 +198,17 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A16. SBOM にはどう記載すればよいか
 
-**A10（SPDX 識別子が無い問題）の実務面である。** SBOM（SPDX / CycloneDX いずれの形式でも）は
-ライセンスを識別子で持つので、**未登録の識別子はそのまま書けない**。
+SPDX 2.3.1 では、たとえば `licenseDeclared` に `LicenseRef-ACD-1.4` を置き、同じ文書の `hasExtractedLicensingInfos` に同じ `licenseId` と全文を入れた `extractedText` を置く。[SPDX 2.3.1 §10](https://spdx.github.io/spdx-spec/v2.3.1/other-licensing-information-detected/)
 
-> **English:** Record it as a user-defined licence entry — `LicenseRef-ACD-1.4` in SPDX terms —
-> and attach the full text, which is short enough to embed. Do **not** map it to a
-> superficially similar listed identifier (CC0, 0BSD, Unlicense) just to make the tool quiet:
-> those differ on patents, which is the one place where the difference has teeth (Section 8.3).
+CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使える。`license.name` にはリスト外の名称を書ける。`license.id` は規格の SPDX 列挙値に限られる。[CycloneDX 1.6 JSON Schema](https://cyclonedx.org/schema/bom-1.6.schema.json)
+
+```json
+{"licenses": [{"license": {"name": "Autonomous Commons Dedication 1.4"}}]}
+```
+
+> **English:** Use a document-local reference and the extracted text in SPDX 2.3.1. In
+> CycloneDX 1.6, a named licence can carry the ACD name and version. Preserve the actual
+> licence in either format so that the patent terms remain identifiable (Section 8).
 
 **「似ているから」で既存識別子に丸めないこと。** とくに CC0 は**特許を明示的に除外**して
 おり（§8.3 が拒絶する結果そのもの）、丸めると SBOM が**実態と逆のことを記録する**。
