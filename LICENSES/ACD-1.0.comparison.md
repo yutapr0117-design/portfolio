@@ -248,8 +248,7 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > retrieval, analysis and TDM, *and* training, fine-tuning, evaluation, alignment and
 > distillation, *and* the making, distribution and use of any resulting model, weights,
 > embeddings or outputs. Because it is a defined term, §6.1 permits all of it in one sentence and
-> §8.4 follows it into patents. An amendment adds a clause; a definition changes what every other
-> clause is about.
+> §8.4 follows it into patents. The relevant drafting test is to trace the term through §§1.7, 6.1 and 8.4. A change to the definition affects provisions that use or incorporate it; a proposed amendment can be checked against the same references.
 >
 > ### What this costs
 >
