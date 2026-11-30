@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.board-decisions.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt (逐語の一次資料) / LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-OSI-BOTTLENECKS.md (B2 / B10)
 ---
 
@@ -264,9 +264,11 @@ B15 は「主題で不承認になった例が在る」から始まるが、同�
 **基準は「ソフトウェアに使えるように書かれているか」である。** ソフトウェアが主な用途でなくてよい、と述べている。
 CERN-OHL の 3 本は承認済みの 141 本に在る。
 
-**ACD はこの基準に本文で答える。** §1.2 は source code と object code から始まり、PREAMBLE の第 1 文は *"Software and the works
-that surround it"* で、適用先はソフトウェアのリポジトリである。**Mulan の不承認（2023）とも矛盾しない** ——
-Mulan の定義にはソフトウェアが 1 語も無く、Chestek 氏の *"tied to software"*（2023-08-10）と同じ線である。
+**ACD の本文と適用例は、この問いへの材料になる。** §1.2 は source code と object code から始まり、PREAMBLE の第 1 文は *"Software and the works
+that surround it"* で、適用先はソフトウェアのリポジトリである。ただし、**列挙に software が
+あることや自己利用の例だけでは、全ての作用する条をソフトウェアへ適用できることは示せない**。
+§16.3 は適用先をソフトウェアに限らず、Mulan で示された *"tied to software"*（2023-08-10）との
+境界も、単語の有無だけで解消しない。CERN の判断は比較材料であり、ACD の B15 の判断は残る。
 
 **同じ理由書は、用語が解釈を難しくしていても審査対象性を変えなかった**（*"more difficult to interpret"*）。
 これは審査対象性についての文で、承認の基準についての文ではない。
