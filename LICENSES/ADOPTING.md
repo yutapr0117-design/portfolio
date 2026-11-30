@@ -250,8 +250,7 @@ ACD to that work; that is our reading, and no lawyer has checked it.
 does not say that keeping or recording another person's notice leaves your own material outside it
 (errata [E90](ACD-1.0.errata-2.md)); we read it that way ([FAQ A33](FAQ.md)). **If your project is
 under another licence and includes an ACD file, state your terms for patches.** In 1.4 a patch to that file,
-sent to a repository that offers it with its notice, is read as a contribution under ACD unless its author
-says otherwise (`ACD-1.1-SELF-AUDIT.md` §3zg). **If you accept contributions and count on contributors'
+qualifies under §§1.9 and 2.6 when intentionally submitted for inclusion to a repository offering the Work with the ACD notice and meeting the definition. Check any different contribution terms, a discussion-only submission, and any exclusion stated by the author or submitter at submission (`ACD-1.1-SELF-AUDIT.md` §3zg). **If you accept contributions and count on contributors'
 patent licences, know where they stop.** In 1.0 to 1.4 a contributor is a Dedicator as to the contribution unless they say otherwise when submitting it, and
 §8.1 reaches infringement caused by subject matter contained in the Work as made available by the Dedicator; a claim that the project infringes only
 once the contribution is merged into it can be read to fall outside the contributor's licence (errata
