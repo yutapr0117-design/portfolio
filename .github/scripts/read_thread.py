@@ -24,7 +24,7 @@ import census_decision_statements as c  # noqa: E402
 def clean(body: str) -> str:
     out = []
     for ln in body.split("\n"):
-        if ln.startswith("-- ") or ln.strip() in ("--", "-------------- next part --------------") \
+        if ln.strip() in ("--", "-------------- next part --------------") \
                 or re.match(r"\s*-{3,}\s*Original Message\s*-{3,}", ln, re.I):
             break  # 署名・添付・Outlook の形の引用 (">" の無い別人の文) から先は本人の文ではない
         if ln.lstrip().startswith(">") or re.match(r"^\s*On .{5,80} wrote:\s*$", ln) or re.match(r"^.{0,60} writes:\s*$", ln):
@@ -70,6 +70,39 @@ def selection_errors() -> list[str]:
     return bad
 
 
+def signature_selftest() -> int:
+    """署名区切りの後は隠し、本文の -- に続く審査上の条件は隠さない。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    from measure_list_verbosity import split_parts
+    cases = (("dash-continuation", "A license must improve.\n-- a visibly better license.\nOtherwise it may be rejected.", "Otherwise it may be rejected.", True),
+             ("dash-exception", "Licensors may grant rights\n-- except patent rights.\nThis matters for review.", "This matters for review.", True),
+             ("signature", "A complete message.\n-- \nHidden signature words.", "Hidden signature words.", False),
+             ("bare-signature", "A complete message.\n--\nHidden signature words.", "Hidden signature words.", False),
+             ("inline-dashes", "Text with -- an exception -- remains.", "an exception", True),
+             ("ordinary", "A complete message without a signature.", "without a signature", True))
+    bad = []
+    with tempfile.TemporaryDirectory() as td:
+        cache = Path(td)
+        for label, body, needle, wanted in cases:
+            raw = ("From sender at example.invalid  Sun Nov  1 00:00:00 2026\n"
+                   "From: sender at example.invalid (Sender)\nDate: Sun, 01 Nov 2026 00:00:00 +0000\n"
+                   "Subject: Signature control\n\n" + body + "\n")
+            (cache / "license-review-2026-November.txt").write_text(raw, encoding="utf-8")
+            output = io.StringIO()
+            with patch.object(c, "CACHE", cache), patch.object(sys, "argv", [__file__, "--start", "2026-11-01", "--subject", "Signature control"]), contextlib.redirect_stdout(output):
+                rc = main()
+            prose = split_parts(raw)[1]
+            if rc or (needle in output.getvalue()) != wanted or (needle in prose) != wanted:
+                bad.append(label)
+    print(f"signature self-test: {len(cases) - len(bad)} passed / {len(cases)}")
+    for problem in bad:
+        print(problem, file=sys.stderr)
+    return 1 if bad else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", required=True)
@@ -111,4 +144,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test-signature"]:
+        sys.exit(signature_selftest())
     sys.exit(main())
