@@ -29,8 +29,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        ただし second source of truth は必ず drift するので 3 面を BLOCKING で縛る:
        451a = 記述子が引く clause 番号がすべて本文に実在する (記述子は要約ではなく**索引**
        なので、番号がずれた時点で「根拠を辿れる」という唯一の価値が消える)。
-       451b = 記述子の notice が §16.1 の通知文と一致する (二重管理すると、片方だけ更新した
-       瞬間に**採用者が古い通知を貼る**)。451c = 公開 manifest の license boolean と食い違わ
+       451b = notice を通知例の全体と照合する（凍結 1.0/1.1 は Full text: より前の全段落も許す）。
+       正常な通知・空白差と、先頭/末尾の欠落・識別子だけ・別版・型違いの対照を実行する。二重管理すると、片方だけ更新した
+       瞬間に**採用者が古い通知を貼る**。451c = 公開 manifest の license boolean と食い違わ
        ない (判定する側はどちらか一方しか読まないので、食い違いは片方の読み手を確実に誤らせる
        —— C6 の「全公開面で食い違わない」の license 面)。3 部それぞれ単独で RED を実測済。
        (BLOCKING)
@@ -105,6 +106,57 @@ def draft_posting_selftest_errors() -> list[str]:
                 if (result != [] if expected is None else not any(expected in item for item in result)):
                     problems.append(f"draft posting self-test {name}: {result}")
     return problems
+
+
+def descriptor_notice_problem(source, notice, version):
+    """記述子に複製した通知例の全体を照合する。採用者の通知形式を制限する検査ではない。"""
+    number, body = clause_by_lead(source, NOTICE_LEAD)
+    expected = " ".join(line.strip() for line in body.splitlines()
+                        if line.strip() and len(line) - len(line.lstrip()) >= 11)
+    expected = " ".join(expected.split())
+    if not number or not expected:
+        return "本文から通知例の全体を読み取れない"
+    if not isinstance(notice, str):
+        return f"notice は文字列でなければならない ({type(notice).__name__})"
+    actual = " ".join(notice.split())
+    allowed = {expected}
+    if version in ("1.0", "1.1") and " Full text:" in expected:
+        # この 2 版は凍結済みで、通知例の末尾 2 行を元から載せていない。その段落全体だけを例外とする。
+        allowed.add(expected.split(" Full text:", 1)[0])
+    if actual not in allowed:
+        return f"notice が §{number} の通知例全体と一致しない: 記述子={actual[:70]!r} / 本文={expected[:70]!r}"
+    return ""
+
+
+def descriptor_notice_failures(root):
+    """完全な通知と空白差は通し、欠落・別版・型違いを通さない対照 (451b)。"""
+    failures = []
+    for path in sorted((root / "LICENSES").glob("ACD-*.machine.json")):
+        version = path.name[len("ACD-"):-len(".machine.json")]
+        source = path.with_name(path.name.replace(".machine.json", ".txt"))
+        if not source.exists():
+            continue  # 本文の欠落自体は 451a/d が検出する。
+        try:
+            notice = json.loads(path.read_text(encoding="utf-8"))["notice"]
+        except (ValueError, KeyError, TypeError):
+            continue  # 実データは 451b/d が検出する。
+        if not isinstance(notice, str):
+            continue
+        text = source.read_text(encoding="utf-8")
+        cases = [("全体", notice, True), ("空白差", "\n  ".join(notice.split()), True),
+                 ("識別子だけ", path.name[:-len(".machine.json")], False),
+                 ("末尾の欠落", notice.rsplit(" ", 1)[0], False),
+                 ("先頭の欠落", notice.split(" ", 1)[-1], False),
+                 ("別版", notice.replace("ACD-", "ACD-999.", 1), False),
+                 ("null", None, False), ("配列", [notice], False)]
+        for label, candidate, valid in cases:
+            if (not descriptor_notice_problem(text, candidate, version)) != valid:
+                failures.append(f"{path.name}: {label}")
+    if not list((root / "LICENSES").glob("ACD-*.machine.json")):
+        failures.append("通知の対照を作る記述子が無い")
+    if not descriptor_notice_problem("", "ACD-1.4", "1.4"):
+        failures.append("本文の通知例が無い")
+    return failures
 
 
 def run(ctx):
@@ -312,22 +364,13 @@ def run(ctx):
                  "という唯一の価値が消える。条項を再採番したら記述子も同一 commit で追従させよ"),
                 blocking=True,
             )
-            # 451b — notice が §16.1 の通知文と一致する
-            _n451 = " ".join((_d451.get("notice") or "").split())
-            _blk451 = ""
-            try:
-                _body451 = clause_by_lead(_src451, NOTICE_LEAD)[1]
-                _blk451 = " ".join(
-                    " ".join(_l.split()) for _l in _body451.splitlines()
-                    if _l.strip() and (len(_l) - len(_l.lstrip())) >= 11
-                )
-            except ValueError:
-                _blk451 = ""
+            # 451b — 記述子に複製した通知例全体を照合する。部分文字列では識別子だけでも通った。
+            _notice451 = descriptor_notice_problem(_src451, _d451.get("notice"), "1.0")
+            _notice_probes451 = descriptor_notice_failures(ROOT)
             check(
-                bool(_n451) and _n451 and _n451 in _blk451,
-                "Check 451b: 記述子の notice が §16.1 の通知文と一致",
-                (f"Check 451b: 記述子の notice が §16.1 の通知文に含まれない。"
-                 f"記述子={_n451[:70]!r} / §16.1={_blk451[:70]!r}。"
+                not _notice451 and not _notice_probes451,
+                "Check 451b: 記述子の notice が通知例と一致 (凍結 1.0/1.1 の既存短縮形のみ許す・欠落と型違いの対照も検証)",
+                (f"Check 451b: {_notice451}; 対照={_notice_probes451}。"
                  "通知文を二重管理すると、片方だけ更新した瞬間に**採用者が古い通知を貼る**"),
                 blocking=True,
             )
@@ -419,18 +462,9 @@ def run(ctx):
             _bad451d.append(f"{_md.name}: clause を 1 件も引いていない")
         if _miss:
             _bad451d.append(f"{_md.name}: 本文に無い条項を引いている {_miss}")
-        _n = " ".join((_d.get("notice") or "").split())
-        _blk = ""
-        try:
-            # 条は書き出しで探し、次の条の行頭まで取る: 1.4 の §16.1 は本文で "Section 16.2" を引くので、素の "16.2" だと通知文の
-            #   手前で切れた (2026-11-06 の段 7 で判明。確定の日に正しい記述子が 451d で赤くなるところだった)。
-            _body = clause_by_lead(_src, NOTICE_LEAD)[1]
-            _blk = " ".join(" ".join(_l.split()) for _l in _body.splitlines()
-                            if _l.strip() and (len(_l) - len(_l.lstrip())) >= 11)
-        except ValueError:
-            _blk = ""
-        if not _n or _n not in _blk:
-            _bad451d.append(f"{_md.name}: notice が ACD-{_ver}.txt の通知の条 (§{clause_by_lead(_src, NOTICE_LEAD)[0]}) に含まれない")
+        _notice = descriptor_notice_problem(_src, _d.get("notice"), _ver)
+        if _notice:
+            _bad451d.append(f"{_md.name}: {_notice}")
         if not str(_d.get("text", "")).endswith(f"/LICENSES/ACD-{_ver}.txt"):
             _bad451d.append(f"{_md.name}: text が自分の版の本文を指していない ({_d.get('text')!r})")
         if str(_d.get("version", "")) != _ver or str(_d.get("spdxId", "")) != f"ACD-{_ver}":
