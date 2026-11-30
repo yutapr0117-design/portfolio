@@ -72,7 +72,9 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > regime is in play, and if authorship is not in doubt, then **MIT-0 or 0BSD is the better
 > licence**, and this submission says so plainly. They are shorter, they are approved, licence
 > scanners recognise them, and a reader's legal team has seen them before. ACD-1.0 earns its
-> existence only in the narrow band where those four assumptions fail together — a proposed use case. Applying ACD to this repository demonstrates the licensing choice. To establish that §8.4 matters to an actual implementation, identify a claim the Dedicator owns or controls and the act it would cover.
+> existence only in the narrow band where those four assumptions fail together — which is not where most projects sit.
+> This repository applies ACD (its LICENSE names the version) to demonstrate the choice; that does
+> not show §8.4 matters to an implementation, which would need a claim the Dedicator owns or controls and an act it would cover.
 >
 > **The cost of another entry in this category, in the terms the list itself uses.** On
 > 2026-08-07 a solo author brought another public-domain-equivalent instrument to
@@ -86,28 +88,51 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 >
 > **ACD-1.0 is fungible in exactly that sense, and this is checkable rather than argued.** §10.2
 > states a recipient need not give attribution or reproduce any notice; §4.3 attaches no condition to the licence and §10.1 imposes none
-> upon You in respect of the Work, other than in Your capacity as a Dedicator. *(2026-11-29: matched to the ACD-1.4 text.)* This removes an ACD notice-retention step when redistributing covered code. Comparing components, checking which rights were dedicated and documenting third-party terms can still take work. This comparison contains no measurement of that cost. The evidence supports a narrower point about combining covered code without carrying an ACD notice.
+> upon You in respect of the Work, other than in Your capacity as a Dedicator. *(2026-11-29: matched to the ACD-1.4 text.)* So code under ACD combines into a 0BSD project and the reverse without carrying an ACD notice:
+> there is no ACD notice-retention step in either direction. Comparing components, checking which
+> rights were dedicated, and documenting third-party terms can still take work, and this
+> comparison has not measured that cost. **That is the honest answer to "why another one": not that
+> it is better in the category, but that the category's cost of admitting an entry is unusually
+> low**, and the three subjects above are absent from the incumbent. *(2026-11-30: this said the two
+> costs a new licence usually imposes, compatibility analysis and notice bookkeeping, were near zero;
+> only the notice step is shown by the text.)*
 >
 > **It cuts against us as well, and the same sentence carries both edges.** If combining is free
 > and nothing must be carried, then an author who wants ACD-1.0's four properties for *their own*
 > work is well served, but a *downstream* project gains little from the licence's presence in the
 > world that it could not obtain by asking that author directly. Fungibility lowers the cost of
-> another entry; it does not by itself create a benefit. And low lock-in works the same way for
-> the adopter: §4.5 permits distributing an adaptation on other terms. For a copy already made available, §2.2 makes the original Dedication irrevocable. A later distribution choice therefore leaves the earlier grant in place.
+> another entry; it does not by itself create a benefit. Low lock-in does not work the same way for
+> the adopter: §4.5 lets anyone distribute the Work or an adaptation on other terms, but for a copy
+> already made available §2.2 makes the Dedication irrevocable, so a later choice leaves the earlier
+> grant in place, and adopting ACD is not cheap to reverse. *(2026-11-30: this said until then that
+> anyone who later regrets choosing ACD can relicense outward freely, which made adopting it cheap to
+> reverse; that was wrong as to the copies already released.)*
 >
 > **Corrected 2026-09-15 after reading the list.** The sentence above says the category's cost of
-> admitting an entry is low. The September 2026 discussion documents the participants’ understanding of the process at that date. It supports treating the cost as potentially lasting; it cannot establish what a future board will do. Richard Fontana,
+> admitting an entry is low. **It is low, and on the process as it stood in September 2026 it cannot
+> be taken back.** Richard Fontana,
 > `license-review` 2026-09-11: *"The OSI does not currently have a process for de-listing
 > licenses ... there are actually worse licenses on the OSI-approved list."* Carlo Piana, the
 > following day, declining to open the question: the committee *"discussed internally many times
 > and for the time being ... defaulted to not take any action, even though revising ALL the
-> approved licenses (which we have done recently)."* Those comments give a reviewer reason to consider the long-term cost of admitting an entry. The quoted discussion establishes neither a permanent bar to delisting nor the cost of reviewing ACD. Neither speaker was
+> approved licenses (which we have done recently)."* **A list that cannot remove entries and has
+> just finished re-reading itself has a reason to be slower at the door.** So the honest answer
+> to "why another one" is not *"the cost of admitting an entry is low"* but ***"the cost is low
+> and permanent"*** — a worse answer than the one we had, and the true one on the process as its
+> participants described it. The discussion does not establish what a future board will do, nor
+> what reviewing ACD would cost. Neither speaker was
 > addressing ACD-1.0 (`review-outcomes.md` §1.88, `against.md` #146).
 >
 > **The proliferation question is therefore not "is ACD-1.0 different?"** — it demonstrably is,
 > in the four respects above. It is "**is that difference worth another licence in the world?**"
 > That is a judgement for the list, and the honest position is that the answer is not obviously
-> yes. What can be said is that the dossier compared 141 non-deprecated OSI-approved texts in SPDX License List 3.29.0. Its findings concern that corpus and the criteria recorded in [the gap measurements](ACD-1.0.gap-measurements.md). A claim about a combination also requires identifying the instruments and reading their conditions together (§5.5 addresses the CC0-plus-patent-pledge
+> yes. What can be said is that the gap is real on the measure the dossier recorded —
+> no approved licence closes it (the 141 non-deprecated OSI-approved texts in SPDX License List
+> 3.29.0, read against the criteria in [the gap measurements](ACD-1.0.gap-measurements.md)) — and
+> that the combinations tested there do not close it either: offered as alternatives, a recipient
+> gets only the licence it picks; taken together, the conditions stay attached to the patent grant
+> (gap measurements §1.133, H1-f and H1-g). Any other combination has to be judged by naming the
+> instruments and reading their conditions together (§5.5 addresses the CC0-plus-patent-pledge
 > construction directly). **It can be closed by an approved licence plus an additional permission
 > written for the purpose** — 0BSD with a patent grant on the terms of §8.1 and §8.4, for instance
 > (`ACD-OSI-BOTTLENECKS-B10.md`, H1-g; the committee asked exactly this of a 2026 submission,
@@ -241,14 +266,18 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > disclosure, reciprocity. An AI amendment would most naturally take the form of *permission to
 > train, subject to the existing conditions*. That is a coherent and probably good design. It is
 > not this one: §4.3 attaches no condition of any kind and §10.1 says so for everything in respect of the Work, other than in Your capacity as a Dedicator
-> (outside that, the only conditions in the text are on distributing the licence text itself, §16.4) *(2026-11-29: matched to the ACD-1.4 text.)*, so an automated recipient has no ACD attribution or notice-retention step for using the Work. A pipeline handling mixed inputs may still need to establish which material the Dedicator covered.
+> (outside that, the only conditions in the text are on distributing the licence text itself, §16.4) *(2026-11-29: matched to the ACD-1.4 text.)*, so **there is no condition in respect of the Work for a machine to satisfy, and no ACD attribution
+> or notice-retention step to check.** A pipeline handling mixed inputs may still need to establish
+> which material the Dedicator covered.
 >
 > **3. Computational use is defined once, at the top, rather than added at the edge.**
 > §1.7 defines Computational Use to include reproduction, extraction, normalisation, indexing,
 > retrieval, analysis and TDM, *and* training, fine-tuning, evaluation, alignment and
 > distillation, *and* the making, distribution and use of any resulting model, weights,
 > embeddings or outputs. Because it is a defined term, §6.1 permits all of it in one sentence and
-> §8.4 follows it into patents. The relevant drafting test is to trace the term through §§1.7, 6.1 and 8.4. A change to the definition affects provisions that use or incorporate it; a proposed amendment can be checked against the same references.
+> §8.4 follows it into patents. An amendment adds a clause; a definition changes every clause that
+> uses the term — in ACD-1.4, §5.2, §6.1, §6.4 and §8.4 — and a proposed amendment can be checked
+> against the same clauses.
 >
 > ### What this costs
 >
@@ -260,7 +289,10 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 >   many reviewers regard defensive termination as a feature.
 > - **A patent grant this broad is expensive for a patent holder** — an organisation that wants
 >   to keep the patents its work embodies, as to the acts §8.1 and §8.4 describe, cannot use this instrument (`against.md` #16).
-> - **Unfamiliarity.** A team familiar with Apache-2.0 can reuse its analysis of the existing text, but would still have to examine a new AI clause and its interaction with that text. Comparing that effort with reviewing ACD would require evidence from adopters.
+> - **Unfamiliarity.** Apache-2.0 with an AI clause is, apart from the clause, a document most legal
+>   teams have already read. This is not, and that is a real adoption cost, not a rhetorical one. A
+>   team familiar with Apache-2.0 would still have to examine the new clause and how it interacts
+>   with the rest; how that effort compares with reviewing ACD would need evidence from adopters.
 > - **No steward, no adoption, no legal review** (`against.md` #1, #4, #10).
 >
 > **The narrow claim.** If the incumbents amend, ACD-1.0's distinctiveness reduces to two things:
