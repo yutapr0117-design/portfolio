@@ -339,10 +339,10 @@ point"*。
 Richard Fontana 氏 —— *"**I did not read it as a blanket prohibition** on mentioning 'Unicode' in
 an advertisement. I see it as equivalent to the ... 3-clause BSD"* の endorsement 条項。
 
-**ACD-1.0 §11 は名称と商標を扱い、唯一撤回していない制限が
-「entity 名で endorsement を偽装すること」である。**
-**この往復は、その種の条項が「広すぎる」と読まれうることと、
-それでも BSD-3 と同等なら通ることの、両方を示している。**
+**ACD-1.0 §11 は名称・商標の許諾除外と、真実の言及等の例外を扱い、虚偽の是認も扱う。**
+この往復では Perens 氏は広い読みを示しつつ、それだけで承認を止めるとは述べず、
+Fontana 氏は BSD-3 の条に近い読みを示した。**後の承認を「BSD-3 と同等なら通る」という
+一般的な十分条件へ変えず、ACD の各除外・例外が同じ範囲かを別に検討する。**
 
 ### 手続きの再確認
 
