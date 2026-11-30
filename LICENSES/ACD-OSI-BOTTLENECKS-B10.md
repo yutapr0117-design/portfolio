@@ -185,7 +185,7 @@ Ian Lance Taylor 氏 2003-07-16（`license-discuss`）*"If you can't use an exis
 
 ### 2026-11-16 —— 「違反しようのないライセンスは存在する理由が無い」（2009 の委員長）と、「増殖への扉は、それだけでは却下の理由ではない」（2011）（`review-readings-6.md` §1.458・portfolio-9b）
 
-不利な側: Russ Nelson 氏 2009-03-14 の WTFPL への理由（全文と ACD の答えは `board-decisions.md` §8.1）。有利な側: Karl Fogel 氏 2011-12-15（`license-review`・MPL 2.0）*"Agree with Bruce that the clause that opens the door to license proliferation is not in itself grounds for rejection."*（同じ通で *"We should of course still do everything we can to stop proliferation!"* と添える）。**逆側**: Fogel 氏の文は MPL 2.0 の版の更新の条についてで、新しいライセンスそのものの増殖を許す文ではない。
+不利な側: Russ Nelson 氏 2009-03-14 の WTFPL への理由（全文と ACD の答えは `board-decisions.md` §8.1）。有利な側: Karl Fogel 氏 2011-12-15（`license-review`・MPL 2.0）[*"Agree with Bruce that the clause that opens the door to license proliferation is not in itself grounds for rejection."*](rounds/2011-12-license-review-mpl2-fogel-proliferation-not-grounds-observed.txt#L27-L28)（同じ通で *"We should of course still do everything we can to stop proliferation!"* と添える）。**逆側**: Fogel 氏の文は MPL 2.0 の版の更新の条についてで、新しいライセンスそのものの増殖を許す文ではない。
 
 ### 2026-11-23 —— 「OSD に無い理由で却下するのも務め」（Perens 氏 2009）と、「単純な許容型にも、既存より改善になる点が無い」（Chestek 氏 2020）（`review-readings-6.md` §1.460・portfolio-d7・`review-readings-6.md` §1.461・portfolio-d7）
 
