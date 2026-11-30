@@ -499,9 +499,63 @@ def register_dated_addition_misses(lic: Path) -> tuple[int, list[str]]:
             n += 1
             day, sec = m.groups()
             # §番号だけで照らす: 日付でも通すと、英語の行に同じ日の別の追記が 1 つ在るだけで、その日の追記が全部黙って通った (6 件 / §番号では 17 件)
-            if sec not in en.get(b, ""):
+            # 節番号全体を照らす。1.4590 / 1.459a / 1.459.txt は §1.459 の参照ではない。
+            # 文末の句点は許し、さらに数字・文字が続く小節や拡張子とは区別する。
+            if not re.search(r"§[ \t]*" + re.escape(sec) + r"(?!\w|\.\w)", en.get(b, "")):
                 miss.append(f"{b} {day} §{sec}")
     return n, miss
+
+
+def register_dated_addition_selftest(checker=None) -> tuple[list[str], int]:
+    """英語索引の同じ B・同じ節番号を一時文書で照合し、実資料の追記は変更しない。"""
+    from tempfile import TemporaryDirectory
+
+    checker = checker or register_dated_addition_misses
+    cases = [
+        ("exact", "1.459", "§1.459", True),
+        ("space", "1.459", "§ 1.459", True),
+        ("tab", "1.459", "§\t1.459", True),
+        ("sentence period", "1.459", "See §1.459.", True),
+        ("punctuation", "1.459", "(§1.459); another note", True),
+        ("letter suffix", "1.459a", "§1.459a", True),
+        ("another exact citation", "1.459", "§1.4590 and §1.459", True),
+        ("longer number", "1.459", "§1.4590", False),
+        ("different letter section", "1.459", "§1.459a", False),
+        ("missing letter section", "1.459a", "§1.459", False),
+        ("longer letter suffix", "1.459a", "§1.459ab", False),
+        ("numeric suffix", "1.459a", "§1.459a2", False),
+        ("nested number", "1.459", "§1.459.1", False),
+        ("filename", "1.459", "notes-1.459.txt", False),
+        ("marked filename", "1.459", "§1.459.txt", False),
+        ("bare number", "1.459", "version 1.459", False),
+        ("same date only", "1.459", "added 2026-11-23", False),
+        ("different citation", "1.459", "§1.458", False),
+    ]
+    errors = []
+    with TemporaryDirectory(prefix="acd-register-dated-") as directory:
+        lic = Path(directory)
+        book = lic / "ACD-OSI-BOTTLENECKS.md"
+        for name, sec, english, present in cases:
+            book.write_text(f"| **B1** | **2026-11-23（§{sec}）** Japanese addition |\n"
+                            f"| B1 | {english} |\n", encoding="utf-8")
+            expected = (1, [] if present else [f"B1 2026-11-23 §{sec}"])
+            got = checker(lic)
+            if got != expected:
+                errors.append(f"dated addition {name}: {got!r} != {expected!r}")
+        contexts = [
+            ("other B", "| B2 | §1.459 |\n", ["B1 2026-11-23 §1.459"]),
+            ("missing English row", "", ["B1 2026-11-23 §1.459"]),
+            ("two additions on same day", "| B1 | §1.459 |\n", ["B1 2026-11-23 §1.460"]),
+        ]
+        for name, english, missing in contexts:
+            second = " **2026-11-23（§1.460）** Second addition" if name.startswith("two") else ""
+            book.write_text("| **B1** | **2026-11-23（§1.459）** First addition" + second + " |\n" + english,
+                            encoding="utf-8")
+            expected = (2 if second else 1, missing)
+            got = checker(lic)
+            if got != expected:
+                errors.append(f"dated addition {name}: {got!r} != {expected!r}")
+    return errors, len(cases) + len(contexts)
 
 
 def register_other_side_misses(licenses_dir: Path) -> tuple[list[str], list[str]]:
@@ -583,3 +637,16 @@ def chair_term_misses(files: list[Path]) -> tuple[int, list[str]]:
                 if (other and inside and m["d"] not in border) or (not other and not inside):
                     bad.append(f"{f.name}:{i} 「{m.group(0)[:50]}」")
     return n, bad
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--self-test-register", action="store_true", required=True)
+    parser.parse_args()
+    failures, count = register_dated_addition_selftest()
+    for failure in failures:
+        print(failure)
+    print(f"dated addition self-test: {count - len(failures)} passed / {count}")
+    raise SystemExit(bool(failures))

@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_dossier.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md (不利な事実の register) / docs/architecture/file-size-budget.md (Check 495 のバイトの予算)
 ---
 
@@ -36,11 +36,14 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 
 ## Constraints
 
+- `register_dated_addition_misses()` は日本語の追記が挙げる `§1.N` を、同じ B の英語行が完全な節番号として持つか照らす。`§1.4590`・`§1.459a`・`§1.459.1`・file 名 `1.459.txt` で `§1.459` の参照を代用しない。`§ 1.459`、英語の文末の `§1.459.`、実際に名指した英字つき節は受け入れる。
+- この照合は索引の参照の有無だけを見る。翻訳や追記の内容が対応するかは人が読む。実資料の欠けは引き続き Check 503 の ADVISORY とし、BLOCKING へ変更しない。
 - 一覧の順は #N の順と同じにする（#N の参照の解決は番号で行う）。
 - `startswith("ACD-1.0.against")` で名前を見ている所（472e の除外・`find_quote_retractions.py`）は、2 つ目の file 名がその接頭辞を持つ限りそのまま働く。
 
 ## Change impact
 
+- `python3 .github/scripts/_lib_dossier.py --self-test-register` は一時表の21対照を実行する。Check 489 から同じ対照を回し、別の節番号・別 B の行・同じ日付だけで追記があると扱う退行を止める。修正時の実資料では48追記の結果が変わらないことも比較した。
 - 2 つ目の file を足すときは、同じ PR で mirror doc（Check 108）・索引からの導線（Check 459）・バイトの予算の行（Check 495）を足す。
 
 ## Audience-specific notes
