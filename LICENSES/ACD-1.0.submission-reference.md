@@ -55,9 +55,7 @@ ACD-1.0 is written for works that are *meant to be learned from* by machines. Th
    **grants a further licence, in its own right, over
    Computational Use and over any model, parameter set, weight, embedding, output, or other data
    resulting from it (8.4)**. Section 8.4 is a grant *"in its own right and not a clarification of Section 8.1"* (§8.4; what 1.4 calls deliberate is the absence from Section 8.4 of the proviso in Section 8.1) *(2026-11-27: matched to the ACD-1.4 text.)*:
-   whether a trained model is "the Work" or a derivative of it is unresolved, and a
-   provision that merely avoided doubt would be read down together with the reading it was
-   written to correct. Section 8.5 states the limits of the grant honestly, and §8.6 adds a
+   a reviewer can test §8.4 directly when a model results from Computational Use. The recipient need not first show that the model is a derivative work. The relevant patent claim, act and connection between the infringing feature and the Work’s content still need to satisfy §8.4. Section 8.5 states the limits of the grant honestly, and §8.6 adds a
    covenant not to assert, given for every jurisdiction and not waiting for the patent licence
    to be held ineffective. Permission under the Covered Rights stands on three footings in this
    instrument (surrender, licence, covenant); Section 8.6 gives the patent grant the second
