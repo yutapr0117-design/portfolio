@@ -86,3 +86,16 @@ face (b) の参照先は `_lib_bottleneck_targets.bottleneck_targets()` が cano
 - **第三者**: 「参照が解決する」は「参照先の内容が正しい」を意味しない。**矢印の先に何かが在る、だけ。**
 
 Check 493 のフォーム検査は `_lib_issue_form_schema.issue_form_problems()` へ委譲し、YAML を parse して必須文字列・body配列・入力欄の基本構造を検証する。鍵の字面だけでは、全値null・空body・壊れたYAML・markdownだけのフォームが成功していた。30対照を同じCheckへ接続する。URLの選択・復号はこのhelperの範囲ではない。
+
+## 採用者フォームの query（Check 493）
+
+`_lib_issue_templates.py` が、本文に書かれた単純な `issues/new?…` URL の `template` 値を丸ごと読む。
+以前は `template` が query の先頭にある場合だけを拾い、値もファイル名の prefix までだった。
+そのため、既存名の後ろに percent-encoded の拡張を付けて存在しない名前にしても成功し、
+反対に、正しい名前を percent-encode した形や query の順序を変えた形を誤って拒否した。
+
+空値と重複指定は未解決とし、復号後の値を basename に限って `.github/ISSUE_TEMPLATE` の外を読まない。
+フォームに必要な `name` / `description` / `body` の鍵の存在検査は保持する。
+20 条件を CI へ接続し、実 Check の隔離対照は旧 10/18 → 新 18/18、現行資料に対する module の
+7 判定はすべて同一だった。現在の README と ADOPTING の 2 URL は正常な通常形である。
+ここで確認するのは query の指定値・ファイル・鍵の対応であり、GitHub UI の到達性や受付動作は実測していない。
