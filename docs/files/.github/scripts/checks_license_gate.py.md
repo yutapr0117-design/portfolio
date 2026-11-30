@@ -45,3 +45,5 @@ python3 .github/scripts/check_repository_consistency.py # Check 504
 
 - `.github/scripts/moved_clauses.py`
 - `.github/scripts/prepare_version_freeze.py`
+
+確定の予行が consistency の空出力・途中終了・シグナル終了を成功にしない対照も 504b で検査する。

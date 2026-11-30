@@ -9,7 +9,8 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
        門の文を薄めた形を RED にする。数え直しは `moved_clauses.py --pin` が印を書き直すので差分に必ず出る。
        GATE.md の無い版では何も見ない (門を置いたときだけ働く)。落ちた門 (HIGH か PARTLY LISTED の HIGH が 1 以上) の後は、草案は次の版の
        ために動いてよいので sha は照らさず、確定の道具 (`_lib_gate_pin.gate_problems`) が確定を止め続ける。
-       504b は、EFFECT-DIFF の印の high が通る条件 (門の無い版は 0・合格の結果では listed-high と同じ実数) を作り物の結果で当てる。
+       504b は、EFFECT-DIFF の印の high が通る条件 (門の無い版は 0・合格の結果では listed-high と同じ実数) と、
+       確定の予行が検査の途中終了を成功にしないことを作り物の結果で当てる。
        **逆側**: 誤字 1 つの直しでも日数が数え直しになる (丁の趣旨)。印の since だけを昔へ書き換える形は、浅い履歴の CI からは見えず、
        確定の道具が git の履歴で見る。
 """
@@ -40,6 +41,8 @@ def run(ctx):
     _tab504 = [(0, None, True), (1, None, False), (3, "合格", True), (0, "合格", False), (2, "合格", False),
                (3, "一覧に無い", False), (3, "PARTLY", False), (3, "反対あり", False)]
     _bad504b = [(h, k) for h, k, ok in _tab504 if (high_problem(h, _r504[k] if k else None) is None) != ok]
+    from rehearse_version_freeze import completion_selftest_errors
+    _bad504b += completion_selftest_errors()
     check(
         not _bad504b,
         f"Check 504b: EFFECT-DIFF の印の high は、門の無い版では 0・合格の結果では listed-high と同じ数だけが通る ({len(_tab504)} 例)",

@@ -11,6 +11,9 @@ canonical-ref: .github/scripts/prepare_version_freeze.py (予行する道具) / 
 
 確定の道具が今の tree で確定まで届くことを、使い捨ての worktree で確かめる。作業ツリーは触らない。
 
+確定後の consistency は終了コードと最後の集計行も照合する。終了コード 0 の空出力、許容する Check の行を出した後の途中終了、
+シグナル終了を「一覧の外の RED が無い」として成功にしない。8 つの合成対照を Check 504b で毎回実行する。
+
 ## Why
 
 `prepare_version_freeze.py` は確定の日にしか走らない。本文やドシエの形が変わって壊れても、確定の日まで分からない。Check 489 の道具と同じ問題だが、これはファイルを書き換えるので consistency の中では走らせられない。

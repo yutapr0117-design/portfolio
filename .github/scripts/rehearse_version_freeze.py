@@ -39,6 +39,33 @@ def git(*args: str, cwd: Path = ROOT) -> str:
     return subprocess.run(["git", *args], cwd=cwd, check=True, text=True, capture_output=True).stdout
 
 
+def consistency_completion_errors(returncode: int, output: str) -> list[str]:
+    """許容する RED を読む前に、検査プロセスが最後まで走ったことを確認する。"""
+    if "Traceback" in output:
+        return [f"consistency が traceback で止まった: {output[-300:]}"]
+    if returncode == 0:
+        if not re.search(r"^Repository consistency check passed(?: with \d+ warning\(s\)\.| — all invariants hold\.)$", output, re.M):
+            return ["consistency は終了コード 0 だが完了の行が無い (検査を完走したと確かめられない)"]
+    elif returncode == 1:
+        if not re.search(r"^REPOSITORY CONSISTENCY CHECK FAILED — [1-9]\d* error\(s\):$", output, re.M):
+            return ["consistency は終了コード 1 だが失敗の集計が無い (途中で止まった可能性がある)"]
+        if not re.search(r"^ERROR: Check \S+?:", output, re.M):
+            return ["consistency は失敗したが、許容する RED と照合できる Check の行が無い"]
+    else:
+        return [f"consistency が正常な検査終了でないコード {returncode} で止まった: {output[-300:]}"]
+    return []
+
+
+def completion_selftest_errors() -> list[str]:
+    """途中終了を『一覧の外の RED が 0』として通さないための対照。"""
+    ok = "Repository consistency check passed — all invariants hold.\n"
+    red = "ERROR: Check 460: expected\nREPOSITORY CONSISTENCY CHECK FAILED — 1 error(s):\n"
+    cases = [(0, ok, False), (0, "Repository consistency check passed with 2 warning(s).\n", False),
+             (1, red, False), (-9, "", True), (2, "cannot open file\n", True), (0, "", True),
+             (1, "ERROR: Check 460: expected\n", True), (1, "Traceback: broken\n", True)]
+    return [f"rc={rc} output={out!r}" for rc, out, want in cases if bool(consistency_completion_errors(rc, out)) != want]
+
+
 def rehearse(tree: Path) -> list[str]:
     # 予行は確定の仕組みが届くかを見るので、提出の前提 (段 6b の 30 日・ゲート 6c) は外す (2026-11-20: 前提の止めが入った後、
     #   予行は毎週ここで止まり、仕組みの壊れを見ていなかった)。前提の止めそのものは prepare_version_freeze の gate が持つ
@@ -86,8 +113,9 @@ def rehearse(tree: Path) -> list[str]:
     git("add", "--", *git("ls-files", "--others", "--exclude-standard", cwd=tree).split(), cwd=tree)
     check = subprocess.run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=tree, text=True, capture_output=True)
     out = check.stdout + check.stderr
-    if "Traceback" in out:
-        return [f"consistency が traceback で止まった: {out[-300:]}"]
+    completion = consistency_completion_errors(check.returncode, out)
+    if completion:
+        return completion
     red = {m.group(1) for m in re.finditer(r"^ERROR: Check (\S+?):", out, re.M)}
     print(f"確定の直後の RED: {sorted(red)}")
     # 確定の直後に鳴る ADVISORY も、人が読むものとして先に出す (2026-11-30・7e の依頼): 予行は RED だけで成否を決めるので、確定の日に
