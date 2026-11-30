@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.5-UNIQUE-READING.md
 audience: 次のセッションの実装者（一次読者）/ 監査人 / 法律家
-last-updated: 2026-11-27
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / .github/scripts/measure_legal_uncertainty.py（section19 が行を数える）/ LICENSES/ACD-1.4-UNIQUE-READING.md（1.4 の条の行。条の対応は CLAUSE-MAP-1.4-1.5.tsv）
 ---
 
@@ -72,6 +72,7 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / .github/scripts/measure_legal_uncert
 - §2.6 第 1 文 | 別の読み: §1.5 の Moral Rights は持ち主を Dedicator に限らないので、放棄と同意が共著者・実演家ほか他人の人格権まで及ぶ（3f の二度目の読み） | 試作 T165 で入った | 根拠: *"waives all the Dedicator's Moral Rights in the Work"* が持ち主を語で限り、*"infringe them"* の them はその権利を受ける | 本文 031190f10
 - §2.6 | 別の読み: *"every act … that would otherwise infringe them"* が、虚偽の表示の行為まで同意する | 一意 | 根拠: §6.3 *"Sections 2.5(c), 2.5(d), and 2.6 do not extend to a false representation"* | 本文 031190f10
 - §2.7 | 別の読み: 列に無いもの（§3.2 の *"asserts none in it"*・§3.1 の *"makes no Reservation"*）は独立でなく、法の許す最大限でもない | 一意 | 根拠: 列は *"Each surrender, grant, permission, waiver, consent, authorisation, withdrawal, disclaimer, and covenant"* で、§3.1 の撤回と否認は入った。残る 2 つの言明は他の条の効力に依らず、依る相手が無い | 本文 031190f10
+- §2.1 第 3 文（時点・既に生じた請求） | 別の読み: *"any right under the Covered Rights to compensation"* が、適用の前に第三者が犯した侵害への損害賠償の請求（既に生じた請求）まで放棄する —— 第 1 文の *"for their full term"* も時を限らない | 法の側（語でも閉じうる・本文の役へ種） | 根拠: 2.2 の許諾と 7.1 の撤回不能は *"any copy of the Work that has been made available"* と適用の後へ向くが、2.1 の放棄の時の範囲は語に無い。既に生じた請求が「Covered Rights の下の補償の権利」に入るか、著作権から分かれた権利と扱われるかは法域が決め、確かめていない（法律家への問い）。ACD-1.4 §3.2 *"include any right to compensation, remuneration, levy, or royalty arising from any use of the Work"* も同じ読みが立つ（過去の侵害も *use*）。逆側: 受け手には害が無く、Dedicator が過去の侵害者への請求を手放したくないときに驚く読み。閉じるなら第 3 文に時点（適用の時から）を足す形が在る（7f・2026-11-30） | 本文 04429539d
 
 ### 19.3 §3〜§5（portfolio-df・2026-11-24）
 
