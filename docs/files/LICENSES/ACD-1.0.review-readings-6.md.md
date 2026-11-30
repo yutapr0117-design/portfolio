@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-6.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 ---
 
@@ -17,6 +17,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 衝突し、1 つの文書が 1,000 行（Check 365）へ伸びるので、年の帯ごとに書き場所と節番号の帯を分けた。
 
 ## How
+
+§1.459・§1.460 は、過去の人間の起草者に対する言語の助言を ACD の AI による条文起草と区別する。人間の目標・全体方針は来歴として保ち、AI に母語を帰属させない。独立したレビューの不在ではなく、記録で確認できないという限界を書く。
 
 節の形は `review-readings-2.md` と同じ。読了は `record_read.py`（論点の無い会話は `--log-only`・`--start` は census の
 会話の始まりの日付で、違えば道具が止まる）。register・against・errata に効く点は読んだ人が自分で書く（against の新しい行は
