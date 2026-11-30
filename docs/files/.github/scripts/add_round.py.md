@@ -16,7 +16,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 3. 1,000 行を越えるなら止め、800 行を越えるなら警告する。
 4. `docs/files/` の mirror の雛形を `--what` / `--why` で書く。
 5. `rounds/README.md` の在庫表に、日付の位置で 1 行差し込む。
-6. 新しい 2 file を `git add` し、`sync_stated_counts.py --apply` で runbook §9 の追跡ファイルの数を書き直す。
+6. 新しい写し・mirror と、行を追加した在庫表の分冊を `git add` し、`sync_stated_counts.py --apply` で runbook §9 の追跡ファイルの数を書き直す。
 
 `--dry-run` は何も書かない。
 
@@ -49,6 +49,8 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 ```
 
 ## Constraints
+
+- `--self-test` は一時gitで写し・mirror・在庫行が同じindexに入り、無関係な変更をstageせず、dry-runが保存しないことを確認する。外部取得なしで Check 489 でも実行する。
 
 - 通は丸ごと置く（`kept whole`）。引用を切り詰めない。既存の受領文の約半数は、末尾の長い引用を切り詰めて置いている。道具が切り出す通は、末尾の空白を除けば月の写しの通と同じである（既存 61 件のうち、通が丸ごとの 30 件で照合した）。
 - 置く先が既に在れば止まる。上書きしない。
