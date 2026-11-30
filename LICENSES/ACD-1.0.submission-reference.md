@@ -94,10 +94,7 @@ parameters); and all related artifacts (including associated data, documentation
 ModelGo’s is the Model plus Complementary Materials, excluding datasets used for
 pretraining, training, adapting or evaluation (the [9 December 2025 resubmission](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html)).
 
-**They answer a different question, and for their question they are better.** Theirs is *how do
-I license a model?* If that is the question, OpenMDW is the better instrument today — it names
-the artefacts a model release consists of, it has an institutional steward, and it has been
-through counsel. ACD's question is *how do I release any work so that machine processing of
+**Which question does the adopter need to answer?** For a model release, identify the weights, configuration, code, documentation and data being offered. Compare which components each text covers and which notices the adopter can maintain. Naming model artefacts is one selection criterion; it does not settle suitability for every release. ACD's question is *how do I release any work so that machine processing of
 it is unencumbered?*, and it reaches a model either as a Work released under it or, through §6.4 and §8.4,
 as something resulting from Computational Use of a Work (2026-11-30: this sentence said "only because a model is a work",
 which does not hold for ACD-1.4).
