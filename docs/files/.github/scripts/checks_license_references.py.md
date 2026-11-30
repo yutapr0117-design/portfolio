@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_references.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-25
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / LICENSES/AUDIT-LEDGER.md §7 (出自)
 ---
 
@@ -17,7 +17,7 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 | (a) `rounds/<file>` | 28 | **「一次資料はここに在る」という証拠の主張そのもの** |
 | (b) `B<n>` | 286 | **方針を決めている register の項目** |
 | (c) `Check <N>` | 178 | **存在しない機械強制を根拠として示さないこと**（最大番号は実装から導出）|
-| (d) `` `file.md` `` §N.M | 530（2026-09-28。旧 94 はフル名の分だけ） | **文書を名指しした節参照**。短い名前は `ACD-1.0.` 付きに解決し、リンク形式も見る |
+| (d) `` `file.md` `` §N.M | 530（2026-09-28。旧 94 はフル名の分だけ） | **文書を名指しした節参照**。短い名前は `ACD-1.0.` 付きに解決し、リンク形式も見る。内部のフル名が無い場合と、既知の内部名と対応する単純な相対 destination の実体が違う場合も拒否する |
 | (e) 裸の `§N.M` | 3,190 | 上記以外のすべての節参照 |
 | (i) 英語の `section B.0` | 1 | **§ を付けずに英語で書いた英字節参照**（2026-09-25 追加。SPDX 提出文の「section B.2 above」が分割で消えた節を指していた） |
 
@@ -56,8 +56,19 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
    gate が素通しした。**
 4. face (d) が受け持つ「名指しした形」
 
+face (d) の照合は `_lib_named_references.py` に置く。2026-11-30 の隔離した実 Check 対照では、
+内部文書のフル名を存在しないものへ変えても、リンクの表示名を保って href だけを別の文書や
+別のディレクトリへ変えても GREEN だった。名指しした文書の存在を先に要求し、単純な相対 destination は
+参照元から解決して同じ文書を指すことを確認する。逐条表の特例も、表が実在してから使う。
+29 条件の正負対照を同じ face の CI に接続する。手元の実 Check 対照は旧 17/25 → 新 25/25、
+現行資料に対する本 module の 7 判定は変更前後で同一だった。
+
 ## Constraints
 
+- 名指しの対象は、既知の内部名・その短縮名と `ACD-` で始まるフル名。`HANDOFF.md` のような
+  repo 外文書、別の規範層、説明例まで存在を推測しない。外部 URL・ホスト根からの URL と fragment の内容照合は追加しない。
+- destination は単純な裸の形と `<>`、任意の一重/二重引用符の title に対応する。未対応の Markdown は
+  従来の名前/節の照合に留める。URL の構文解析エラーは未解決として報告し、検査全体をクラッシュさせない。
 - **`_allnum471`（全 file の見出し番号の和集合）は意図的に緩い。** ドシエは file を跨いで
   節番号を引き合うので、厳密に「その file の節」だけに絞ると**正当な相互参照を大量に RED にする**。
   **緩さの代償は、番号が偶然どこかに在れば通ってしまうこと**で、それは受け入れている。
