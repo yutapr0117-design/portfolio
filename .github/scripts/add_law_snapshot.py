@@ -80,6 +80,44 @@ def article_in_heading(article: str, heading: str) -> bool:
     return re.search(pattern, haystack) is not None
 
 
+def snapshot_draft(licenses: Path) -> Path:
+    """Applied to に名乗る草案を一意に定める。版の1桁目で候補を落とさない。
+
+    >>> import tempfile
+    >>> with tempfile.TemporaryDirectory() as directory:
+    ...     root = Path(directory)
+    ...     first = root / 'ACD-1.5-DRAFT.txt'
+    ...     second = root / 'ACD-1.6-DRAFT.txt'
+    ...     _ = first.write_text('Active draft')
+    ...     print(snapshot_draft(root).name)
+    ...     _ = second.write_text('Another active draft')
+    ...     try:
+    ...         snapshot_draft(root)
+    ...     except ValueError:
+    ...         print('ambiguous rejected')
+    ...     _ = first.write_text('HAS BEEN FROZEN')
+    ...     print(snapshot_draft(root).name)
+    ...     _ = second.rename(root / 'ACD-2.0-DRAFT.txt')
+    ...     print(snapshot_draft(root).name)
+    ...     (root / 'ACD-2.0-DRAFT.txt').unlink()
+    ...     try:
+    ...         snapshot_draft(root)
+    ...     except ValueError:
+    ...         print('missing rejected')
+    ACD-1.5-DRAFT.txt
+    ambiguous rejected
+    ACD-1.6-DRAFT.txt
+    ACD-2.0-DRAFT.txt
+    missing rejected
+    """
+    candidates = [path for path in sorted(licenses.glob("ACD-*-DRAFT.txt"))
+                  if re.fullmatch(r"ACD-\d+\.\d+-DRAFT\.txt", path.name)
+                  and "HAS BEEN FROZEN" not in path.read_text(encoding="utf-8").split("\n", 1)[0]]
+    if len(candidates) != 1:
+        raise ValueError(f"作業中の草案が1つに定まらない: {[path.name for path in candidates]}")
+    return candidates[0]
+
+
 def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
@@ -130,9 +168,12 @@ def main(argv: list[str]) -> int:
         print(f"STOP: 逐語の片 (「」か \"…\") が無い区切り: {empty} —— 道具が要約した条は置かず、外したと Form に書く")
         return 1
     clauses = sorted(set(o.clauses), key=lambda x: tuple(map(int, re.findall(r"\d+", x))))
-    # 凍結した版の草案 (1 行目に HAS BEEN FROZEN) は外し、作業中の版を使う (初版は 1.2 の草案を拾った)
-    draft = next(p for p in sorted((ROOT / "LICENSES").glob("ACD-1.*-DRAFT.txt"))
-                 if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0])
+    # 曖昧な草案から先頭を選ぶと Applied to の版を誤って固定するので、書く前に止める。
+    try:
+        draft = snapshot_draft(ROOT / "LICENSES")
+    except (OSError, ValueError) as exc:
+        print(f"STOP: {exc}")
+        return 1
     dver = draft.name.split("-")[1]
     src = draft if o.clauses_of == "draft" else ROOT / "LICENSES" / f"ACD-{o.clauses_of}.txt"
     if not src.exists():
