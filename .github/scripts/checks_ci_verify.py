@@ -419,6 +419,10 @@ def run(ctx):
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
     )
     _bad489 = []
+    import doctest, census_decision_statements as _cds489
+    _hdr489 = doctest.testmod(_cds489)
+    if _hdr489.failed or _hdr489.attempted < 8:
+        _bad489.append(f"census header syntax: {_hdr489.failed} failed / {_hdr489.attempted} attempted")
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),

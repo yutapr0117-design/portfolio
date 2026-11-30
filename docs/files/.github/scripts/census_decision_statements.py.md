@@ -62,3 +62,5 @@ OSI の 2 つのリストのアーカイブ全数から、決める側の発言�
 **途中に決める側の文（2026-11-12・portfolio-00 の報告）**: 最初の通は提出者で、途中の通で委員・理事が勧告・却下・承認を述べる会話（2013 の "License drafting quality and process" の Berkus 氏、2005 の OSL 3.0 / AFL 3.0 の Nelson 氏）は「決める側の文書の形」に入らなかった。各行の json に `decision_inside` を足し、「途中に決める側・未読」で別に出す（追加した日の main で 82 件。*approved* などは一般の語なので誤検出は多い・並べ替えの手がかり）。
 
 **「途中に決める側」を出来事の形に絞った（2026-11-12・portfolio-00 の測定）**: 82 本のうち 68 本は bare の *approved*（*OSI-approved licenses*・仮定の *would be approved*）だけで入っていた。途中の通には `DECISION_EVENT`（*was / has been … approved / rejected*、*the board / we / the OSI has … approved / rejected*、*board resolution*、*resolved that* など）だけを当てる。最初の通が決める側という強い条件がある「決める側の文書の形」は `DECISION` のまま（絞ると 6 本が落ちた）。絞った日の main で途中の側は 82 → 12 件。
+
+**ヘッダの構文（2026-12-01）**: `field` は RFC 5322 §§2.2.3 / 3.6 / 4.5 の大文字小文字・コロン後の空白なしや tab・折返しを受け付ける。From / Date / Subject / Message-ID の同じ値を表記だけで欠落させず、本文中の同名行と X-From は読まない。Check 489 が合成ヘッダの8対照を実行する。現アーカイブ全体の新しい件数はこの修正だけから推測せず、取得物で再測定する。
