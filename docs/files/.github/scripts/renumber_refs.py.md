@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/renumber_refs.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-24
+last-updated: 2026-11-30
 canonical-ref: LICENSES/CLAUSE-MAP-1.4-1.5.tsv (条の対応) / LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 20)
 ---
 
@@ -34,6 +34,7 @@ python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 
 ## Constraints
 
+- 対応表は `_lib_clause_map.read_clause_map` で全行を検証する。数字だけを部分的に読む行、重複した左欄、空の右欄、空表は終了値2で止め、引数の文書を1つも書き換えない。部分名・小項・`—` の既存の対応は保つ。
 - 外部ライセンス・法令・Markdown 文書・文書内の節を指す番号は除外する。ACD の条と同じ番号でも書き換えない。
 - 範囲（`to`・`through`・`〜`・`–`・`-` 等）や複数条の列はまとめて `many` として残し、片端や途中の条だけを自動更新しない。`§1.3a` や長い節番号の一部も条番号として扱わない。
 - 小項目に行き先の無い専用行がある場合は `gone` を維持し、親条の対応へ戻さない。
@@ -51,7 +52,7 @@ python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 
 - **新卒**: 一覧の [many] と [gone] の行だけを人が決める。
 - **監査人**: 書き換えは対応表の 1 対 1 の行だけで、対応表そのものは両向きの被覆を Check 468n が BLOCKING で見る。
-- **エンジニア**: CI では回さない。
+- **エンジニア**: 実資料への書換えは CI で回さない。Check 468 の合成対照だけが、一時ディレクトリの架空の9.8→9.9で CLI の停止と正常な書換えを確かめる。
 
 ## Touch points
 
