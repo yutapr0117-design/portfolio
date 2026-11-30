@@ -611,14 +611,17 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > I am not arguing that copyleft is wrong. I am saying it does not fit what this particular
 > work is for.
 >
-> - **GPL-2.0 / GPL-3.0** require that derivative works be distributed under the same terms
->   and that source be made available. **AGPL-3.0** extends that to network use: under its
->   section 13, a modified version that supports remote interaction must offer its remote
->   users the corresponding source ([text](https://opensource.org/license/agpl-3.0)). Those are
->   conditions, and this instrument is built on having none in respect of the Work (Section 10.1; ACD-1.4 excepts Your capacity as a Dedicator) — not because
->   conditions are bad, but because the work exists to be absorbed by systems that cannot
->   accept terms (Section 1.6 speaks of automated actors, Section 2.3 removes acceptance).
->   A model trained on a corpus cannot "distribute the corresponding source".
+> - **GPL-2.0 / GPL-3.0** attach same-licence and source requirements to specified
+>   distribution of covered works; making or training a model does not by itself establish
+>   that those requirements are triggered. **AGPL-3.0** section 13 requires a modified
+>   version supporting remote interaction to offer its remote users the corresponding
+>   source ([text](https://opensource.org/license/agpl-3.0)). The responsible licensee is a
+>   person or organisation, not the model: [GPL-3.0 §0](https://opensource.org/license/gpl-3.0)
+>   defines its licensees that way, and ACD-1.4 §1.6 also reaches an automated actor’s
+>   principal or operator. ACD chooses to impose no such recipient conditions in respect
+>   of the Work (§10.1, excepting the recipient’s capacity as a Dedicator). That reduces
+>   obligations on operators; it does not show that automated processing makes copyleft
+>   compliance legally impossible.
 > - **LGPL** and **MPL-2.0** are weaker but still conditional: MPL is file-level copyleft with
 >   a patent grant and **patent retaliation**: under its section 5.2, a party that brings a
 >   patent infringement claim alleging that a Contributor Version infringes — other than a
