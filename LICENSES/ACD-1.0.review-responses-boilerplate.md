@@ -391,15 +391,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 
 > **English:**
 >
-> It prevents the whole of Section 14 from being struck as overreaching in a
-> jurisdiction that will not permit certain exclusions — for instance liability
-> for death or personal injury caused by negligence, or for fraud, which many
-> systems will not allow anyone to exclude. Rather than assert an exclusion that
-> is void and risk the clause falling entirely, Section 14.1 leaves liability for
-> wilful misconduct, gross negligence, death or personal injury untouched where the law does
-> not permit it to be excluded, and Section 14.2, subject to Section 14.1, limits any other
-> liability the law will not let be excluded to the greatest extent that law permits. It is
-> the same technique as Section 15.2, applied locally. (ACD-1.0 had no carve-out: its §14.2
+> Section 14.2 describes the intended treatment if applicable law prevents an exclusion. Subject to §14.1, the limitation goes only as far as the law permits. Its final sentence also preserves liability for asserting a claim or exercising a right in breach of a covenant in §2.5, §5, §8.6 or §12.2. That carve-out removes the §14 limit for the specified conduct; establishing a breach and a remedy remains a separate question. (ACD-1.0 had no carve-out: its §14.2
 > limited those categories too, and its severance clause was §15.4.)
 
 ### Q31. 日本法固有の論点（**Dedicator（適用者）の所在地**であるため必ず問われる）
