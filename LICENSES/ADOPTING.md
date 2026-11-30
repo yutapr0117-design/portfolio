@@ -182,8 +182,8 @@ waivers (H.R. Rep. No. 514, 101st Cong., 2d Sess. 18–19 (1990)), and courts ha
 waivers strictly as to the uses and the person in whose favour they are made (Martin v. City of
 Indianapolis, 982 F. Supp. 625, 636 (S.D. Ind. 1997), aff'd, 192 F.3d 608 (7th Cir. 1999);
 Fields v. Baseline Props., LLC, No. CIV-19-864-D (W.D. Okla. June 23, 2021); all three cited by
-Muse, not checked by us). The waiver in Section 12.1 covers every use by every person, so it is
-the kind of waiver the House Report describes. Section 12.2 is a different form — a covenant not
+Muse, not checked by us). The waiver in Section 12.1 covers every use by every person, so if the House Report says what
+Muse quotes it as saying, it is the kind of waiver the Report describes. Section 12.2 is a different form — a covenant not
 to exercise Moral Rights, and a consent — but whether VARA requires the same specificity of a
 covenant and a consent has not been decided, so it may fail for the same reason; and whether a
 signed git commit counts as a signed writing has
