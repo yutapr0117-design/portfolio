@@ -126,6 +126,8 @@ def run(ctx):
     from rehearse_version_freeze import freeze_process_selftest_errors
     _bad504b += freeze_process_selftest_errors()
     _bad504b += freeze_date_selftest_errors()
+    from _lib_gate_pin import report_selftest_errors
+    _bad504b += report_selftest_errors()
     import doctest
     import rehearse_version_freeze
     _bad504b += rehearse_version_freeze.rehearsal_clock_selftest_errors()

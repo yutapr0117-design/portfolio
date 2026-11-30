@@ -59,6 +59,50 @@ def gate_file(v: str) -> Path:
     return ROOT / "LICENSES" / f"ACD-{v}-GATE.md"
 
 
+def report_problem(reference: str, root: Path) -> str | None:
+    """結果の生の報告が、repo 内で読める非空のテキストであることを確かめる。"""
+    try:
+        path = (root / reference).resolve()
+        if not path.is_relative_to(root.resolve()):
+            return f"結果の報告 {reference} がリポジトリの外を指す"
+        if not path.is_file():
+            return f"結果の報告 {reference} が通常のファイルでないか存在しない"
+        if not path.read_text(encoding="utf-8").strip():
+            return f"結果の報告 {reference} が空か空白だけ (生の出力が無い)"
+    except (OSError, ValueError) as exc:
+        return f"結果の報告 {reference} をテキストとして読めない: {exc}"
+    return None
+
+
+def report_selftest_errors() -> list[str]:
+    """実際の門を使わず、報告の所在と非空性を一時ファイルで対照する。"""
+    import tempfile
+    errors = []
+    with tempfile.TemporaryDirectory(prefix="acd-report-evidence-") as directory:
+        root = Path(directory) / "repo"
+        reports = root / "reports"
+        reports.mkdir(parents=True)
+        path = reports / "reading.txt"
+        for label, content, invalid in (("nonempty", b"Synthetic report.\n", False), ("empty", b"", True),
+                                        ("whitespace", b" \t\n", True), ("not-utf8", b"\xff", True)):
+            path.write_bytes(content)
+            if bool(report_problem("reports/reading.txt", root)) != invalid:
+                errors.append(label)
+        path.write_text("Synthetic report.\n", encoding="utf-8")
+        outside = root.parent / "outside.txt"
+        outside.write_text("External file.\n", encoding="utf-8")
+        (reports / "inside-link.txt").symlink_to(path)
+        (reports / "outside-link.txt").symlink_to(outside)
+        for label, reference, invalid in (("missing", "reports/missing.txt", True), ("directory", "reports", True),
+                                           ("inside-absolute", str(path), False), ("outside-absolute", str(outside), True),
+                                           ("outside-relative", "../outside.txt", True),
+                                           ("inside-symlink", "reports/inside-link.txt", False),
+                                           ("outside-symlink", "reports/outside-link.txt", True)):
+            if bool(report_problem(reference, root)) != invalid:
+                errors.append(label)
+    return errors
+
+
 def current(v: str, gate_text: str) -> dict[str, str]:
     """いまの 4 つの sha。"""
     draft = (ROOT / "LICENSES" / f"ACD-{v}-DRAFT.txt").read_text(encoding="utf-8")
@@ -96,8 +140,8 @@ def pin_problems(v: str) -> list[str] | None:
             out.append("結果の日が固定の日より前 (結果を見た後に固定し直している。読みは 1 回だけ)")
         elif (datetime.date.fromisoformat(r["date"]) - datetime.date.fromisoformat(p["since"])).days < int(p["days"]):
             out.append(f"固定から {p['days']} 日たつ前に読んでいる")
-        if not (ROOT / r["reports"]).exists():
-            out.append(f"結果の報告 {r['reports']} が無い")
+        if problem := report_problem(r["reports"], ROOT):
+            out.append(problem)
         if failed(r):
             return out  # 落ちた門: 草案は次の版のために動いてよいので sha は照らさない (確定は gate_problems が止める)
     now = current(v, t)
