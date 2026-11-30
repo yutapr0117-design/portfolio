@@ -126,6 +126,20 @@ def candidate_algorithm_sha(source: str) -> str:
     True
     """
     import ast
+
+    def syntax(value):
+        # ast.dump の空 field の表示は Python 3.12/3.13 で異なる。構文は同じなら同じ表現にする。
+        if isinstance(value, ast.AST):
+            return {"node": type(value).__name__, **{key: syntax(item) for key, item in ast.iter_fields(value)
+                                                   if item is not None and item != []}}
+        if isinstance(value, list):
+            return [syntax(item) for item in value]
+        if isinstance(value, bytes):
+            return {"bytes": value.hex()}
+        if value is Ellipsis:
+            return {"ellipsis": True}
+        return value
+
     nodes = {}
     for node in ast.parse(source).body:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
@@ -149,16 +163,18 @@ def candidate_algorithm_sha(source: str) -> str:
         if name in chosen or name not in nodes or name == 'definition_fingerprint':
             continue
         node = nodes[name]
-        chosen[name] = ast.dump(node, include_attributes=False)
+        chosen[name] = syntax(node)
         pending += [n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)]
     if 'threads' not in chosen:
         raise ValueError('候補を計算する threads が無い (定義の指紋を作れない)')
-    return hashlib.sha256(json.dumps(sorted(chosen.items()), ensure_ascii=False).encode('utf-8')).hexdigest()
+    return hashlib.sha256(json.dumps(sorted(chosen.items()), ensure_ascii=False, sort_keys=True,
+                                     separators=(',', ':')).encode('utf-8')).hexdigest()
 
 
 # 既存の一覧の旧指紋は、この正確なアルゴリズムに限って互換にする。新しい実装へ無条件には持ち越さない。
-# 基準: 0861e1f0b0f1ab86e04383a1db1e2638e2395016。写しを回さず、この値を更新して検査を通してはならない。
-CANDIDATE_ALGORITHM_BASELINE = "0fffe7d4de054b8c4103b9ced81a709ad2b0e44041dca4554f65310223bb6c46"
+# 基準: 0861e1f0b0f1ab86e04383a1db1e2638e2395016。旧一覧の最終変更 2b5cd713 の計算実装とも同じ構文。
+# AST 表現の正規化による再計算であって、別の候補計算を追認する値ではない。写しを回さず基準を更新してはならない。
+CANDIDATE_ALGORITHM_BASELINE = "2bfe502d1b7c727af0748ab9087c8fae8bbca1b0107d87e2d1138d26693b31cc"
 
 
 def definition_fingerprint() -> str:
