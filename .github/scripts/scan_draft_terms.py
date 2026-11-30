@@ -31,12 +31,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from measure_clause_overlap import clauses  # noqa: E402
+from moved_clauses import referenced_clauses  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 LIST = re.compile(r"(?<![\w'’])((?:[A-Za-z][\w\- ]{1,40}?, ){2,}(?:and|or) [A-Za-z][\w\- ]{1,40}?)(?=[,.;:)]| (?:of|in|to|for|by|that|which|are|is|and|or)\b)")
-REF = re.compile(r"((?:[a-z][\w\-]* ){0,3}?(?:that |which |whom |those )?Sections? (\d+(?:\.\d+)?(?:(?:, | and | or | to )\d+(?:\.\d+)?)*) "
+NUMBER = r"\d+(?:\.\d+)?(?:\([a-z]\))?(?![\w(]|\.\d)"
+GROUP = NUMBER + r"(?:\s*(?:,\s*(?:and|or)?|and|or|to|through|[–—-])\s*(?:Sections?\s+)?" + NUMBER + r")*"
+REF = re.compile(r"\b((?:[A-Za-z][\w\-]* ){0,3}?(?:that |which |whom |those )?Sections? (" + GROUP + r") "
                  r"(names?|reach(?:es)?|describes?|binds?|covers?|governs?))\b")
-EXTENT = re.compile(r"to the (?:fullest )?extent (?:that )?(?:Sections? (\d+(?:\.\d+)?)|the law permits|a jurisdiction)")
+EXTENT = re.compile(r"\bto the (?:fullest )?extent (?:that )?(?:Sections? (" + GROUP + r")|the law permits|a jurisdiction)")
 # 語形を列挙する。裸の語幹 + \w* では programme を両側に、analysis / laboratory / organism を片側に数えていた。
 # 完全な辞書ではない。共通の programming / programmed、名詞にもなる practice / practices / analyses は候補から外す。
 SPELL = (
@@ -118,6 +121,56 @@ def spelling_pairs(text: str) -> list[tuple[str, str, int, int]]:
     return out
 
 
+def reference_targets(group: str, known: set[str]) -> list[str]:
+    """列を個々の指し先に戻す。範囲の中間は既知の条で展開する。
+
+    >>> reference_targets('8.1, 8.2, and 8.4', set())
+    ['8.1', '8.2', '8.4']
+    >>> reference_targets('8.1 to 8.4', {'8.1', '8.2', '8.3', '8.4'})
+    ['8.1', '8.2', '8.3', '8.4']
+    >>> reference_targets('8 to 10', set())
+    ['10', '8', '9']
+    >>> reference_targets('2.5(a) through 2.5(c)', set())
+    ['2.5(a)', '2.5(b)', '2.5(c)']
+    >>> reference_targets('8.4 to 8.1', set())
+    Traceback (most recent call last):
+        ...
+    ValueError: 範囲を一意に展開できない: 8.4 to 8.1
+    """
+    tokens = list(re.finditer(NUMBER, group))
+    out = {m.group() for m in tokens}
+    for first, last in zip(tokens, tokens[1:]):
+        gap = group[first.end():last.start()]
+        if not re.search(r'\b(?:to|through)\b|[–—-]', gap):
+            continue
+        a = re.fullmatch(r'(\d+(?:\.\d+)?)(?:\(([a-z])\))?', first.group())
+        b = re.fullmatch(r'(\d+(?:\.\d+)?)(?:\(([a-z])\))?', last.group())
+        lo, hi = tuple(map(int, a[1].split('.'))), tuple(map(int, b[1].split('.')))
+        if lo == hi and a[2] and b[2] and a[2] <= b[2]:
+            out.update(f'{a[1]}({chr(c)})' for c in range(ord(a[2]), ord(b[2]) + 1))
+        elif not a[2] and not b[2] and len(lo) == len(hi) and lo <= hi:
+            if len(lo) == 1:
+                out.update(str(n) for n in range(lo[0], hi[0] + 1))
+            else:
+                out.update(referenced_clauses(f'Sections {a[1]} to {b[1]}', known))
+        else:
+            raise ValueError(f'範囲を一意に展開できない: {first.group()} to {last.group()}')
+    return sorted(out)
+
+
+def references(cl: dict[str, str]):
+    refs = defaultdict(list)
+    for k, v in cl.items():
+        for m in REF.finditer(v):
+            for target in reference_targets(m.group(2), set(cl)):
+                refs[target].append((k, m.group(1), KIND[m.group(3)]))
+        for m in EXTENT.finditer(v):
+            if m.group(1):
+                for target in reference_targets(m.group(1), set(cl)):
+                    refs[target].append((k, m.group(0), '限度'))
+    return refs
+
+
 def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
@@ -130,6 +183,11 @@ def main(argv: list[str]) -> int:
     path = Path(argv[0]) if argv else next(p for p in sorted((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt"))
                                           if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0])
     cl = clauses(path.read_text(encoding="utf-8"))
+    try:
+        refs = references(cl)
+    except ValueError as exc:
+        print(f'STOP: {exc}', file=sys.stderr)
+        return 2
     lists = [(k, m.group(1), items(m.group(1))) for k, v in cl.items() for m in LIST.finditer(v)]
     lists = [x for x in lists if len(x[2]) >= 3]
     print(f"# {path.name}: 条 {len(cl)}・3 項以上の列挙 {len(lists)}")
@@ -144,16 +202,9 @@ def main(argv: list[str]) -> int:
         if j >= 0.6 and key not in seen:
             seen.add(key)
             print(f"- §{k1} 「{s1}」 / §{k2} 「{s2}」 —— 片方だけ: {sorted(sa ^ sb)}")
-    refs = defaultdict(list)
-    for k, v in cl.items():
-        for m in REF.finditer(v):
-            refs[m.group(2)].append((k, " ".join(m.group(1).split()), KIND.get(m.group(3), "?")))
-        for m in EXTENT.finditer(v):
-            if m.group(1):
-                refs[m.group(1)].append((k, m.group(0), "限度"))
     print("\n## (b) 同じ指し先を指す句の言い方が 2 通り以上")
     for tgt, rs in sorted(refs.items()):
-        phr = sorted({re.sub(r"^(?:(?:and|or|the|a|any|every|against|under|of|in|to|for|by|bind|You) )+", "", p) for _k, p, _w in rs})
+        phr = sorted({re.sub(r"^(?:(?:and|or|the|a|any|every|against|under|of|in|to|for|by|bind|You) )+", "", p, flags=re.I) for _k, p, _w in rs})
         if len(phr) >= 2:
             print(f"- Section {tgt}: " + " / ".join(f"「{p}」" for p in phr) + f"（{', '.join(sorted({'§' + k for k, _p, _w in rs}))}）")
     print("\n## (c) 定義を借りる語 —— 指し先ごとに、借りる種類（人・範囲・限度・拘束の相手）")
