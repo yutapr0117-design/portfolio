@@ -52,6 +52,7 @@ advisory (800) を越えた。**圧縮で誤魔化さず、いま触っている
 
 ## Constraints
 
+- face (k) は HTTP(S) URL の path・query・fragment を `#N` / `E<n>` の名前空間から除く。法令の `#205` アンカーを PR 番号と誤認して出典リンクを拒まないため。Markdown のリンク表示ラベルと URL の外の参照は検査し続け、Check 489 の正負例で両側を確認する。
 - **面を足したら docstring inventory と `# ── 460.` の説明の両方を更新する**（Check 45）
 - **`re` / `json` は本 module が自分で import する。** 切り出し時にこれを忘れて `NameError` を出し、
   **run() の途中で例外が上がると、その Check は一度も走らないまま後続もすべて skip された**
