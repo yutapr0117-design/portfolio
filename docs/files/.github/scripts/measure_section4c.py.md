@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_section4c.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (§4c の表) / LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定手順) / .github/scripts/checks_license_self_reporting.py (Check 460 face (n))
 ---
 
@@ -34,6 +34,8 @@ python3 .github/scripts/measure_section4c.py 1.3    # 版を指定
 - **Check ではない**。1.0 の値は Check 460 (n) / 441b / 441d が強制している。
 - 本文は区切り線（`-` × 80）より後。草案の状態ブロックは本文に数えない（語数は本文と file 全体の両方を出す）。
 - authoritative language は「authoritative」の語で決める（English + translation で探すと §16 の翻訳の文を拾った）。
+- 内部参照は `Section` / `Sections` の大小文字、折返し、Oxford comma を含む列挙の末尾まで読む。節番号と条番号が混在する列も読み、`N.M` の条への参照を数える。同じ節の `to` / `through` の範囲は中間の条も数えて存在を確かめる。節をまたぐ範囲・逆向きの範囲・節番号と条番号の範囲は未測定として名指し、終了コード 1 にする。両端だけを照らして「すべて解決」と読ませない。
+- この参照の読み手は `measure_citation_drift.py` と共有する。`§` と日本語の列挙・範囲記号も読む。drift 側で既知の条の集合を渡したときだけ、節をまたぐ範囲や節番号を含む範囲の中の実在する条も候補にする。
 
 ## Change impact
 

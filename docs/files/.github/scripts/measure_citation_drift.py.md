@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_citation_drift.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/ACD-1.0.submission.md (SUBMISSION-TARGET) / .github/scripts/checks_license_dossier.py (Check 472)
 ---
 
@@ -33,6 +33,8 @@ canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/AC
 `cited_lines()` は別の条と無い条を引く行を返す。`prepare_version_freeze.py --report` がそれを面ごとに出す。
 
 ## Constraints
+
+条番号の抽出は `measure_section4c.internal_references` と共有し、列挙の先頭だけでなく Oxford comma の末尾や範囲の中間も読む。`Section(s)` と `§` の参照を扱い、節をまたぐ範囲は比較元にある条で照合する。逆向きなど読めない範囲を未参照として落とさず、未測定として止める。`CITE` は表示する文脈の先頭位置に使い、列の抽出には使わない。
 
 - **Check にしない。** 「意味が変わった」の閾値は判断であり、**正当な改訂まで RED にする**
   （E4 が §6.4 の文言を直したような場合）。**道具として手で回し、出た一覧を人が当たる。**
