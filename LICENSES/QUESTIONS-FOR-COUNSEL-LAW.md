@@ -76,6 +76,6 @@ read through a fetch tool and not a byte copy). So in the United States the ques
 steps: whether a licence that puts no obligation on the licensee is executory at all (our reading is
 that it is not; the Court did not decide a case like this), and, if it is, rejection still leaves the
 rights already granted, without relying on §365(n). The same reasoning reaches the covenants if they
-are "any contract", which narrows the second question below to jurisdictions other than the United
-States. What remains open is the law of those jurisdictions (Germany is being read under §103 of the
+are "any contract", which narrows the second question (question 8 in [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md)) to jurisdictions other than the United
+States. Whether the surviving rights include a particular ACD covenant remains a question for counsel (the opinion and the statutory extracts are in the snapshot cited above). What remains open is the law of those jurisdictions (Germany is being read under §103 of the
 Insolvency Code) and the cross-border balancing of *Jaffé v. Samsung*.
