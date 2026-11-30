@@ -17,6 +17,8 @@ THIRD §18.5 の §15.1・§15.6 の行が「未取得」と書いていた法�
 
 ## How
 
+同じ商取引で Dedicator が常に約款使用者になるとは限らない。BGB §305c(2) の使用者と指令93/13の消費者をまず特定し、草案 §9.1 が選ぶ「広い許し」の読みと結論が一致する条件を調べる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-bgb-305c-directive-93-13-art5-berne-5-2-snapshot.txt#L15-L28)。草案で対照する箇所は [1.5草案 §9.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L386-L391)。 [発行元の資料](https://www.gesetze-im-internet.de/bgb/__305c.html)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
