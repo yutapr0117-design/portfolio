@@ -272,8 +272,12 @@ in §B.0.
    the board minutes record two submissions withdrawn for *"lack of communication with their
    submitters"* alone, with the committee holding delegated authority since 2026-05-22 to
    reject an unresponsive submitter without a board vote (`ACD-1.0.board-decisions.md` §4).
-   **A submission that is not delivered is worse than one not sent**: the clock runs and the
-   silence is attributed to us.
+   An initial request that never reaches the list does not establish that review has begun;
+   do not calculate a Decision Date from the sent-folder timestamp alone. Once a review is
+   underway, a reply lost in moderation can instead leave the submitter appearing unresponsive.
+   Record delivery of the initial request and delivery of later replies separately. The
+   [published process](https://opensource.org/licenses/review-process) starts its normal
+   Decision Date calculation from submission to the license-review list and permits extensions.
 6. **Decision timing: read the rule, not the folklore.** The published rule is 60 days from
    first submission, or 30 days from a revised version but never earlier than 60 days from the
    original; the Licensing Committee has separately described *"two months from your final
