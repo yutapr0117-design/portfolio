@@ -93,7 +93,7 @@ If your question is not here, that is our omission and worth saying on the list.
 |---|---|
 | What happens where abandonment is ineffective? | `jurisdictions.md` — questions, not conclusions, by jurisdiction |
 | **Has a lawyer looked at it, and what would you ask one?** | **No legal review yet.** `QUESTIONS-FOR-COUNSEL.md` — ten questions on which a lawyer's reading would most change the text, ranked by consequence, each answerable on its own |
-| Germany specifically? | `jurisdictions.md` §3 — including that §15.4's reformation may not be available there, and why the outcome holds anyway |
+| Which ACD-1.4 provisions should a reviewer test for German-law severability? | Start with §15.2, which calls for minimum reformation and then local severance if reformation is unavailable. Section 4.4 gives a separate licence independently of surrender. These are the intended mechanisms. Their local effect is a question for counsel. See the [jurisdiction notes](ACD-1.0.jurisdictions.md). [§15.2](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L609-L614) [§4.4](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L242-L246) |
 | Moral rights in France? | `jurisdictions.md` §4; §12.1/§12.2 are a two-step, not a single waiver |
 | Does it warrant that it works? | **No** — §13.2 says so expressly. `against.md` #26 |
 | What if the Dedicator dies, or the rights are sold? | §2.8 and §12.4 bind successors. `faq.md` A27 |
