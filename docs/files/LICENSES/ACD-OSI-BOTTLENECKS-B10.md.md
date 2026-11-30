@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 ---
 
@@ -21,12 +21,13 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ## Constraints
 
-- 本文は切り出しの前と 1 字も変えていない。
+- 切り出した時点では本文を変えていない。その後の説明の訂正では、比較対象の原文と、撤回する旧判定を示す。
 - 指し先の段は見出しにしない（parser が番号の所有者と読むため）。
 
 ## Change impact
 
 - 節を引く文書は、この file 名で引く。
+- H1-d は、モデルを Work / Contribution から一律に外す比較を撤回した。対象素材と請求項の必要侵害の要件を、原文で確認できる通知条件・終了の差と区別する。
 
 ## Audience-specific notes
 
@@ -40,4 +41,4 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ### For third parties / auditors
 
-内容は分ける前と同じで、置き場所だけが変わった。
+切り出し時の移動と、その後の比較の訂正は別である。現在の判断は各行の原文・条件・判定を合わせて検証する。
