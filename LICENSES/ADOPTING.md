@@ -135,7 +135,11 @@ writing that identifies the Work can help where the law asks for one signature:
   adding only that "The bill does not permit blanket waivers,"' and recommended that Congress
   clarify what specificity of uses the statute requires (Waiver of Moral Rights in Visual
   Artworks, Final Report of the Register of Copyrights, Mar. 1, 1996, ch. VII; quoted by Muse, not checked by us). No court has been
-  found to have held a blanket waiver invalid; the boundary remains unsettled. In California, the
+  found to have held a blanket waiver invalid; the boundary remains unsettled. For a joint work
+  within the statutory definition of a work of visual art, an effective waiver by one co-author
+  covers all co-authors' §106A(a) rights for the identified work and uses. Copyright ownership
+  remains separate. See [17 U.S.C. §§101 and 106A(e)](https://www.copyright.gov/title17/92chap1.html#106a).
+  In California, the
   rights under the California Art Preservation Act survive the author for 50 years (Civil Code
   §987(g)(1)) and cannot be waived except by a signed writing expressly so providing (§987(g)(3)),
   except that under §987(h)(1) the rights are deemed waived for a work that cannot be removed
