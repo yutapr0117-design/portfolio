@@ -594,6 +594,8 @@ def run(ctx):
         _bad489.append(f"census header syntax: {_hdr489.failed} failed / {_hdr489.attempted} attempted")
     from _lib_freeze_scope import selftest_errors as _scope_selftest489
     _bad489 += _scope_selftest489()
+    from _lib_draft_counts import apply_sites_selftest_errors
+    _bad489.extend(apply_sites_selftest_errors())
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),
