@@ -121,6 +121,8 @@ Check489は `moved_clauses --command-self-test` の26条件で、動作の混在
 Check 489 は `checks_license_corpus.py --self-test-public-equivalent` の終了コード 0 と専用の成功表示を要求する。16 の宣言／列挙の対照と、現行資料を複写した一時ツリーでの旧判定／修正後の実 476 群 22 対照を実行し、公有等価の宣言数を読み捨てる退行を検出する。元の census・入口・材料・凍結資料には書き込まない。
 
 - Check 489 は提出材料の版の読取りを12対照で検査する。過去の送信・投稿と、現在の主張の `present` などに含まれる部分語を区別する。
+
+Check 489 は `_lib_draft_markers.py --self-test` の18対照も実行する。通知・本文再頒布の条と gap の目印が、冒頭の変更メモや END OF TERMS 後の付記へ誤って結び付かず、複数の候補から黙って最初を選ばないことを合成本文で確認する。
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
