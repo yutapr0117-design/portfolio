@@ -77,11 +77,40 @@ def fetch():
 if "--fetch" in sys.argv:
     raise SystemExit(fetch())
 
+def verified_ids(metadata, cache):
+    """本文を数える前に、取得時の全数・hash と手元の本文が揃っていることを確かめる。"""
+    checksums = metadata.get("sha256")
+    if not isinstance(checksums, dict) or not checksums:
+        print("ERROR: cache has no source checksum manifest; no census was generated.", file=sys.stderr)
+        raise SystemExit(2)
+    problems = []
+    if (metadata.get("failed") or metadata.get("fetched") != len(checksums)
+            or metadata.get("approved_nondeprecated") != len(checksums)):
+        problems.append("the fetch is incomplete or its population counts disagree")
+    for lid, expected in checksums.items():
+        path = cache / f"{lid}.txt"
+        if not path.is_file():
+            problems.append(f"{lid}: source is missing")
+            continue
+        data = path.read_bytes()
+        if not data.strip():
+            problems.append(f"{lid}: source is empty")
+        if hashlib.sha256(data).hexdigest() != expected:
+            problems.append(f"{lid}: source differs from its fetched checksum")
+    if problems:
+        for problem in problems[:20]:
+            print(f"ERROR: {problem}", file=sys.stderr)
+        print("No census was generated. Fetch a complete, consistent set of sources before retrying.",
+              file=sys.stderr)
+        raise SystemExit(2)
+    return sorted(checksums, key=str.lower)
+
+
 OSI = str(CACHE) + "/"
 if not (CACHE / "_meta.json").exists():
     raise SystemExit(f"キャッシュが無い: {CACHE} —— 先に --fetch を実行せよ")
 meta = json.load(open(OSI + "_meta.json", encoding="utf-8"))
-ids = sorted(meta["sha256"], key=str.lower)
+ids = verified_ids(meta, CACHE)
 
 
 def text(i):

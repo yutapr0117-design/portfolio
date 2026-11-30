@@ -34,7 +34,7 @@ census は「承認済み N 本の全数に当てた」と主張する文書で�
 ## Constraints
 
 - **CI では走らせない** —— 外部取得は壊れやすい（`CLAUDE.md` §7）。`spdx.org` は一部の環境から 403 になるため、GitHub 上の同一データ（`raw.githubusercontent.com/spdx/license-list-data`）を使う
-- 取得に失敗した本は 0 件として数えず `failed` に記録し、exit 1 を返す
+- 取得に失敗した本は 0 件として数えず `failed` に記録し、exit 1 を返す。生成・`--check` の前にも取得件数と全数、本文の存在・非空、取得時の sha256 を照合する。不完全・不一致なら census を書き換えず exit 2 で止まる
 
 ## Change impact
 
