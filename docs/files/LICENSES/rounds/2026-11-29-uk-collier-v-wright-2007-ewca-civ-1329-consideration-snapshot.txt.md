@@ -17,6 +17,8 @@ Collier v P & MJ Wright (Holdings) Ltd [2007] EWCA Civ 1329 (Court of Appeal of 
 
 ## How
 
+Collier が扱った既存債務の一部弁済について、対価に関する命題、禁反言に関する意見、手続段階を分けて読む。無償許諾を受けた人の事例では信頼に当たる行為を別に特定する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt#L13-L36)。草案で対照する箇所は [1.5草案 §5.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L268-L270)。 [発行元の資料](https://caselaw.nationalarchives.gov.uk/ewca/civ/2007/1329)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
