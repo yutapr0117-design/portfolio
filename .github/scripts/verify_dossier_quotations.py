@@ -247,17 +247,23 @@ def load_self(root="."):
 
 _PROV = re.compile(r"`(?P<file>[\w./-]+\.\w+)@(?P<sha>[0-9a-f]{7,40})`")
 _NOT_VERBATIM = re.compile(r"^\s*<!-- not-verbatim: [^>]*\S[^>]* -->")
-PROVENANCE: dict = {}      # 引用 → (file, sha)。collect_quotes が埋める
-NOT_VERBATIM: dict = {}    # 引用 → 場所。逐語として当てない
+PROVENANCE: dict = {}      # (引用, 場所, 文字位置) → (file, sha)
+NOT_VERBATIM: dict = {}    # (引用, 場所, 文字位置) → 場所。逐語として当てない
 
 
-def _after(line, raw):
-    """引用 raw の閉じ (*"…"* の後ろ) から 80 字。"""
-    i = line.find(raw)
-    if i < 0:
-        return ""
-    j = line.find('"*', i + len(raw))
-    return line[j + 2:j + 82] if j >= 0 else ""
+def quote_occurrences(line, minlen=25, maxlen=400):
+    """同じ語の再引用を残し、2 つの構文が拾う同じ出現だけを一度にする。"""
+    matches = {}
+    for rx in (_ITALIC_PLAIN, _ITALIC_INNER):
+        for match in rx.finditer(line):
+            if minlen <= len(match.group(1)) <= maxlen:
+                matches.setdefault(match.span(), match)
+    return [matches[span] for span in sorted(matches)]
+
+
+def _after(line, end):
+    """この出現の閉じの後 80 字まで。次の引用の印は借りない。"""
+    return line[end:end + 80].split('*"', 1)[0]
 
 
 def at_provenance(quote, file, sha, root="."):
@@ -266,40 +272,41 @@ def at_provenance(quote, file, sha, root="."):
     return present(quote, norm(r.stdout)) if r.returncode == 0 else None
 
 
-def collect_quotes(root=".", named=True):
-    """`*"..."*` 形式の英語の逐語引用を集める。named は人名の近傍のものに絞る。"""
+def collect_quotes(root=".", named=True, separate_provenance=False):
+    """逐語を集める。main は版の印のある出現を外部 corpus の照合から分ける。"""
+    PROVENANCE.clear()
+    NOT_VERBATIM.clear()
     quotes = {}
     for path in sorted(glob.glob(f"{root}/LICENSES/*.md")):
         _text = open(path, encoding="utf-8").read()
         lines = _text.split("\n")
-        _flat = paragraph_text(_text).split("\n")  # 行をまたぐ引用も拾う (paragraph_text): 段落は 1 つの「行」になる
+        _flat = paragraph_text(_text).split("\n")
         _starts = [0]
         for _fl in _flat[:-1]:
             _starts.append(_starts[-1] + len(_fl) + 1)
-        for _fl, _st in zip(_flat, _starts):
-            n = _text.count("\n", 0, _st)
-            line = _fl
-            context = " ".join(lines[max(0, n - 3):n + 3 + _text.count("\n", _st, _st + len(_fl))])  # 段落の頭の 3 行前から末尾の 3 行後まで
+        for line, _st in zip(_flat, _starts):
+            paragraph_line = _text.count("\n", 0, _st)
+            context = " ".join(lines[max(0, paragraph_line - 3):paragraph_line + 3 + _text.count("\n", _st, _st + len(line))])
             if named and not NAME.search(context):
                 continue
-            for _raw in italic_quotes(line, 25, 400):
-                # **生のまま集める。** norm() は約物を落とすので、ここで正規化すると
-                # **省略記号が消え、present() の分割照合が永久に発火しなくなる**
-                # （2026-09-14 に実際にそうなり、確認数が 193 → 155 へ落ちた）。
-                q = re.sub(r"[*`]", "", " ".join(_raw.split()))
-                n = _text.count("\n", 0, _st + max(line.find(_raw), 0))  # 引用の始まりの行 (0 始まり)
-                if len(q.split()) < 5:
+            for match in quote_occurrences(line):
+                # 生の引用の省略記号を保つ。比較の正規化は present() でだけ行う。
+                q = re.sub(r"[*`]", "", " ".join(match.group(1).split()))
+                n = _text.count("\n", 0, _st + match.start())
+                if len(q.split()) < 5 or sum(ord(c) < 128 for c in q) / len(q) <= 0.9:
                     continue
-                if sum(ord(c) < 128 for c in q) / len(q) <= 0.9:
-                    continue
-                tail = _after(line, _raw)
+                loc = f"{os.path.basename(path)}:{n + 1}"
+                occurrence = (q, loc, _st + match.start())
+                tail = _after(line, match.end())
                 if _NOT_VERBATIM.match(tail):
-                    NOT_VERBATIM.setdefault(q, f"{os.path.basename(path)}:{n + 1}")
+                    NOT_VERBATIM[occurrence] = loc
                     continue
                 pm = _PROV.search(tail)
                 if pm:
-                    PROVENANCE[q] = (pm["file"], pm["sha"])
-                quotes.setdefault(q, set()).add(f"{os.path.basename(path)}:{n + 1}")
+                    PROVENANCE[occurrence] = (pm["file"], pm["sha"])
+                    if separate_provenance:
+                        continue
+                quotes.setdefault(q, set()).add(loc)
     return quotes
 
 
@@ -649,20 +656,18 @@ def main():
 
     if stale_months():
         print(f"⚠ cache に欠けがある: {stale_months()}。その月の発言が未確認に落ちるので足す")
-    quotes = collect_quotes(args.root, named=not args.all_italics)
+    quotes = collect_quotes(args.root, named=not args.all_italics, separate_provenance=True)
     blob = load_sources(args.root)
-    # 出所の版を名指した引用は、その版だけに当てる (外部の corpus で偶然一致しても確認にしない)
-    prov = {q: (PROVENANCE[q], at_provenance(q, *PROVENANCE[q], root=args.root)) for q in quotes if q in PROVENANCE}
-    for q in prov:
-        quotes.pop(q)
+    # 同じ逐語でも出所の版は出現ごとに照らす。別の出現の正常な印で誤った印を隠さない。
+    prov = {occ: (pin, at_provenance(occ[0], *pin, root=args.root)) for occ, pin in PROVENANCE.items()}
     miss = {q: sorted(v) for q, v in quotes.items() if not present(q, blob)}
     if prov or NOT_VERBATIM:
         print(f"出所の版を名指した引用: {len(prov)}（その版で確認 {sum(1 for _, ok in prov.values() if ok)}）"
               f"・逐語として当てない印: {len(NOT_VERBATIM)}")
-        for q, ((f, sha), ok) in prov.items():
+        for (q, loc, _position), ((f, sha), ok) in prov.items():
             if not ok:
-                print(f"  出所の版に{'無い' if ok is False else '当たれない (file か commit が無い)'}: {f}@{sha} {q[:90]}")
-        for q, loc in NOT_VERBATIM.items():
+                print(f"  出所の版に{'無い' if ok is False else '当たれない (file か commit が無い)'}: [{loc}] {f}@{sha} {q[:90]}")
+        for (q, _loc, _position), loc in NOT_VERBATIM.items():
             print(f"  逐語として当てない: [{loc}] {q[:90]}")
     print(f"帰属つき英語の逐語引用: {len(quotes)}")
     print(f"  確認できた: {len(quotes) - len(miss)}   確認できない: {len(miss)}")

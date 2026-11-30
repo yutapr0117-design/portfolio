@@ -26,7 +26,8 @@ python3 .github/scripts/verify_dossier_quotations.py --drafts      # 履歴の�
 
 ## Constraints
 
-- `verify_dossier_quotations.py` の norm・paragraph_quotes・load_sources ほかを import する（入口の側は、この module を関数の中で遅れて読むので循環しない）。
+- `verify_dossier_quotations.py` の norm・paragraph_quotes・quote_occurrences・load_sources ほかを import する（入口の側は、この module を関数の中で遅れて読むので循環しない）。
+- 帰属は引用の出現ごとに照合する。同じ人の同じ語でも、別の箇所で示した年を省略しない。表示の行番号と人名・年の前後関係は、その出現の位置から求める。
 
 ## Change impact
 
