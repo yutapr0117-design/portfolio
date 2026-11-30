@@ -64,6 +64,36 @@ def message_version_selftest_errors():
     return problems
 
 
+def licence_reading_cost(reviewers, read_text):
+    """表がリンクする本文を、凍結時と同じ「題名から」の範囲で数える。
+
+    >>> row = '| [text](ACD-1.4.txt) | **3** | the licence: current |'
+    >>> licence_reading_cost(row, lambda name: 'A short text')
+    (3, [])
+    >>> licence_reading_cost(row.replace('**3**', '**1**'), lambda name: 'A short text')[1]
+    ['ACD-1.4.txt: 表は 1 語 / 実測 3 語']
+    >>> licence_reading_cost(row + '\\n' + row, lambda name: 'A short text')[0] is None
+    True
+    >>> licence_reading_cost(row, lambda name: '')[0] is None
+    True
+    >>> licence_reading_cost(row, lambda name: 'header ignored\\n' + '-' * 80 + '\\nA short text')
+    (3, [])
+    """
+    rows = re.findall(r"\((ACD-\d+\.\d+\.txt)\) \| \*\*([\d,]+)\*\* \| the licence\b", reviewers)
+    if len(rows) != 1:
+        return None, ["the licence の行が 1 つに定まらない"]
+    filename, stated = rows[0]
+    try:
+        from prepare_version_freeze import size
+        words, _ = size(read_text(filename))
+    except (OSError, UnicodeError) as exc:
+        return None, [f"{filename}: 本文を読めない ({exc})"]
+    if not words:
+        return None, [f"{filename}: 本文が空"]
+    claimed = int(stated.replace(",", ""))
+    return words, [] if claimed == words else [f"{filename}: 表は {claimed} 語 / 実測 {words} 語"]
+
+
 def run(ctx):
     """Run the entry-face sub-checks of 472. ctx carries shared check()/ROOT by reference."""
     ROOT = ctx.ROOT
@@ -102,7 +132,11 @@ def run(ctx):
     _two472m = re.search(r"\| ~(\d+) \|", _rv472m)
     _sum472m = re.search(r"\*\*≈ ([\d,]+) words\*\*", _rv472m)
     _real472m = len((ROOT / "LICENSES" / "ACD-1.0.objection-map.md").read_text(encoding="utf-8").split())
-    _bad472m = []
+    _lw472m, _bad472m = licence_reading_cost(_rv472m, lambda name: (ROOT / "LICENSES" / name).read_text(encoding="utf-8"))
+    import doctest
+    import sys
+    if doctest.testmod(sys.modules[__name__]).failed:
+        _bad472m.append("読む費用の本文照合の自己対照に失敗")
     if not (_map472m and _lic472m and _two472m and _sum472m):
         _bad472m.append("表の行か合計が読めない")
     else:
@@ -118,11 +152,10 @@ def run(ctx):
     _ls472m = subprocess.run(["git", "ls-files", "-z", "LICENSES", ":!LICENSES/rounds"], cwd=ROOT, text=True, capture_output=True).stdout
     _size472m = sum(len((ROOT / _f).read_text(encoding="utf-8", errors="replace").split()) for _f in _ls472m.split("\0") if _f)
     _dev472m = None
-    if not _all472m or not _lic472m:
+    if not _all472m or _lw472m is None:
         _bad472m.append("ドシエ全体の語数の文が読めない")
     else:
         _said472m = int(_all472m.group(1).replace(",", ""))
-        _lw472m = int(_lic472m.group(1).replace(",", ""))
         _dev472m = abs(_said472m - _size472m) / _size472m
         if abs(_said472m - _size472m) > _size472m * 0.1:
             _bad472m.append(f"ドシエ全体 {_said472m} 語 / 実測 {_size472m} 語")
@@ -130,7 +163,7 @@ def run(ctx):
             _bad472m.append(f"{_all472m.group(2)} 倍 / {_said472m} ÷ {_lw472m}")
     check(
         not _bad472m,
-        f"Check 472m: 入口の短い経路の表が objection-map の {_real472m} 語と合計に合い、ドシエ全体の語数も 10% の幅に収まる",
+        f"Check 472m: 入口の短い経路の表がリンクする本文の {_lw472m} 語・objection-map の {_real472m} 語と合計に合い、ドシエ全体の語数も 10% の幅に収まる",
         (f"Check 472m: 入口の短い経路の表が実物と違う: {_bad472m}。審査者に示す読む費用なので、"
          "objection-map を直したら同じ commit で表と合計を直せ"),
         blocking=True,
