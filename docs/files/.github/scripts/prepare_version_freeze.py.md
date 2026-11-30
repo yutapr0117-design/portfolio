@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/prepare_version_freeze.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定の手順) / LICENSES/SUBMISSION-MATERIALS.md (§0 申請の日の手順) / LICENSES/ACD-1.4-CHANGELIST.md (記述子の下書き)
 ---
 
@@ -22,6 +22,8 @@ python3 .github/scripts/prepare_version_freeze.py --date 2026-11-13
 ```
 
 走ったあと新しい file を明示パスで `git add` し、consistency の RED を順に直す。RED がそのまま残りの作業の一覧である。
+
+修正箇所を導く consistency は、終了コードと最後の集計の両方で完了を確かめる。確定直後に予定された RED は扱うが、途中終了や空の出力を「直す箇所なし」と扱わない。Check 504b が、完了した成功・予定された RED・途中終了などの合成対照を実行する。
 
 道具は、機械で決まるものも片付ける。凍結件数と検証コマンドの期待値（REVIEWERS / errata / AS-OF の「Text frozen」の行）、入口の「ドシエ全体は N 語・本文の M 倍」とその測定日（Check 472m が 10% の幅で照合する。確定で増える file で約 1 万語増える）、質問票の基準の版と *the 1.4 draft* の語、「いまの作業場」の行（Check 468k / 468t が名指す）、digest、`STATUS.md`、予算表である。2026-11-07 の予行で残った RED は次の 2 種だった。
 
