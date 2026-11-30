@@ -493,12 +493,14 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 |---|---|---|---|---|---|
 | A 学習の実行 | P2 | 及ぶ | 及ぶ | 及ぶ読みが立つ | 請求項がソフトウェアを覆うなら及ぶ |
 | A 学習の実行 | P1 | **及ばない** | **及ぶ**（そのソフトウェアで行う学習なら）| 及ばない（*"necessarily"*）| 及ばない |
-| B モデルの製造 | P4 | 及ぶ（示すのは R）| 読みが分かれる | 読みが分かれる | 及ばない |
-| B モデルの製造 | P3 | 及ばない | 読みが分かれる | 及ばない | 及ばない |
-| C モデルの販売 | P4 | **及ぶ** | 素直には及ばない | モデルが Product なら読みが立つ | 採用者が `lrgrwrks.txt` に書いたモデルなら及ぶ。これから生じるモデル一般は及ばない|
-| C モデルの販売 | P3 | 及ばない | 及ばない | 及ばない | 及ばない |
+| B モデルの製造 | P4 | 及ぶ（示すのは R）| 読みが分かれる | 読みが分かれる | 下記の Larger Works 指定と請求項の条件を満たせば及ぶ |
+| B モデルの製造 | P3 | 及ばない | 読みが分かれる | 及ばない | 下記の Larger Works 指定と請求項の条件を満たせば及ぶ |
+| C モデルの販売 | P4 | **及ぶ** | 素直には及ばない | モデルが Product なら読みが立つ | 下記の Larger Works 指定と請求項の条件を満たせば及ぶ |
+| C モデルの販売 | P3 | 及ばない | 及ばない | 及ばない | 下記の Larger Works 指定と請求項の条件を満たせば及ぶ |
 | D 出力の利用 | P2 | **及ぶ** | 素直には及ばない | 出力が Product なら読みが立つ | 及ばない |
 | 対象外 | 著作物を使わないモデル | 及ばない | 及ばない | 及ばない | 及ばない |
+
+**2026-11-30、UPL 列の限定を同期**: [UPL 原文](https://opensource.oracle.com/licenses/upl/index.html)は、許諾者が所有し又は自由に許諾できる特許権のうち、指定された Larger Works を覆うものについて、その製造も販売も許す。したがって同じ指定と請求項について、販売だけに及び製造には及ばないとは読まない。モデルの構造が Work の内容に由来しないという P3 の前提も、それだけで UPL の対象外にする語ではない。一方、モデルが指定された software / hardware であり、Software がそこへ contributed されたと言えることが要る（§1.136 の R6）。表はその条件を満たす場合の読みで、モデル一般が自動的に指定されるとも、特定のモデルが要件を満たすとも判定していない。
 
 **条件と終了（原文）**: BlueOak は *"You must ensure that everyone who gets a copy of any part of this software from you"* が通知の条件で、終了はその不履行だけである（*"your license ends immediately"*・30 日の猶予）。特許訴訟による終了は無い。CERN-OHL-P は §4 の通知、§6.1 の *"or where terminated by the Licensor for cause"*、§6.2 の特許訴訟による終了を持つ。UPL は通知の条件を持ち、終了の文は無い。ACD は §8.2 と §10.1 によりどれも持たない。
 
@@ -547,7 +549,7 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 
 **R5 類型によっては差が消える（5a の原文の読み）。** 学習の実行だけなら、BlueOak-1.0.0 の *"do everything with this software"* に因果の限定は無く、再頒布しない受領者に条件は発動しない。**この類型では BlueOak は 1.4 の §8.4 より広い可能性がある。** 差が立つのはモデルを売る場面である。CERN-OHL-P の Product は機器を含むので、モデルを組み込んだ機器については ACD より広い。
 
-**R6 UPL の採用者は lrgrwrks.txt にモデルを書ける（5a）。** 承認済みの本文のままモデルへ届かせる構成が考えられる。*"listed"* と *"to which the Software is contributed"* が、学習で後から生じるモデルに当たるかは読みである。当たるとしても UPL の条件は残る。**2026-11-30 一次資料との照合**: [OSI が掲載する UPL-1.0](https://opensource.org/license/upl-1.0) の Larger Works の定義と、[Oracle の公式 FAQ](https://opensource.oracle.com/licenses/upl/index.html) の Larger Works file の説明を読んだ。FAQ は版を限らずプロジェクトを指定する例と、その後の版への適用を説明している。したがって「将来生じるので列挙できない」とは言えない。一方、任意の学習結果が指定された software / hardware と Software の寄与の要件に当たることを、この FAQ が保証するわけではない。§1.133 の UPL 行と結論、§1.135 の結論、`REVIEWERS.md` の同じ断定をこの範囲に訂正した。
+**R6 UPL の採用者は lrgrwrks.txt にモデルを書ける（5a）。** 承認済みの本文のままモデルへ届かせる構成が考えられる。*"listed"* と *"to which the Software is contributed"* が、学習で後から生じるモデルに当たるかは読みである。当たるとしても UPL の条件は残る。**2026-11-30 一次資料との照合**: [OSI が掲載する UPL-1.0](https://opensource.org/license/upl-1.0) の Larger Works の定義と、[Oracle の公式 FAQ](https://opensource.oracle.com/licenses/upl/index.html) の Larger Works file の説明を読んだ。FAQ は版を限らずプロジェクトを指定する例と、その後の版への適用を説明している。したがって「将来生じるので列挙できない」とは言えない。一方、任意の学習結果が指定された software / hardware と Software の寄与の要件に当たることを、この FAQ が保証するわけではない。§1.133 の UPL 行と結論、§1.135 の表と結論、`REVIEWERS.md` と B10 H1-c の同じ断定をこの範囲に訂正した。
 
 **別個の誓約の記録（R2 への補足・5a）**: 承認の審査に掛かった別個の誓約の実例はアーカイブに見つからなかった。Duan 氏（2025-05-15）は別個の promise について *"may not be effective/enforceable (especially if the Licensor transfers or sells the patent to someone else)"* と述べたが、§8.6 にも同じ問いが返る。
 
