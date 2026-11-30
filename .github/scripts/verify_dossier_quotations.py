@@ -60,6 +60,7 @@ import argparse
 import calendar
 import collections
 import datetime
+import functools
 import glob
 import hashlib
 import html
@@ -218,6 +219,31 @@ def load_sources(root=".", cache=True):
     return " || ".join(out)
 
 
+def without_italic_quotes(text):
+    r'''引用を抽出するものと同じ構文で除き、引用自体を自己引用の根拠にしない。
+
+    >>> norm(without_italic_quotes('Our text *"the "covered work" is not licensed"* follows.'))
+    'our text follows'
+    >>> norm(without_italic_quotes('Our text *"source line\ncontinued here"* follows.'))
+    'our text follows'
+    >>> norm(without_italic_quotes('Our text *"' + 'longquote ' * 50 + '"* follows.'))
+    'our text follows'
+    >>> norm(without_italic_quotes('Our own unquoted words remain.'))
+    'our own unquoted words remain'
+    '''
+    joined = paragraph_text(text)
+    spans = sorted((m.start(), m.end()) for rx in (_ITALIC_PLAIN, _ITALIC_INNER)
+                   for m in rx.finditer(joined))
+    out, cursor = [], 0
+    for start, end in spans:
+        if end <= cursor:
+            continue
+        out.extend((text[cursor:max(cursor, start)], " "))
+        cursor = end
+    out.append(text[cursor:])
+    return "".join(out)
+
+
 def load_self(root="."):
     """**自分自身の成果物**（ドシエ本体・commit message・README 等）を、外部 source とは
     **別の blob** として読む。
@@ -237,13 +263,12 @@ def load_self(root="."):
     # ——324 件中 73 件の残差が「自己引用 73 / 出典に当たれていない 0」という、
     # **一見きれいで中身の無い数**を返した）。**判定したいのは「同じ語が、引用符の外の、
     # 我々自身の地の文に在るか」**である。
-    strip = re.compile(r'\*"[^"]{1,400}"\*')
     out = []
     for pat in (f"{root}/LICENSES/*.md", f"{root}/README.md",
                 f"{root}/docs/architecture/*.md"):
         for f in glob.glob(pat):
             try:
-                out.append(norm(strip.sub(" ", open(f, encoding="utf-8", errors="replace").read())))
+                out.append(norm(without_italic_quotes(open(f, encoding="utf-8", errors="replace").read())))
             except OSError:
                 continue
     try:
@@ -319,36 +344,56 @@ def collect_quotes(root=".", named=True, separate_provenance=False):
     return quotes
 
 
-def present(quote, blob):
-    """引用が source に在るか。**正規化は比較の時にだけ行う。**
+@functools.lru_cache(maxsize=2)
+def _source_segments(blob):
+    """同じ corpus の引用を続けて測る際に、source の区切りを毎回コピーしない。"""
+    return tuple(" " + source.strip() + " " for source in blob.split(" || "))
 
-    **省略記号を挟む部分引用は断片ごとに照合する** —— そのために、分割は
-    *生の引用*に対して行い、正規化はそのあとで各断片に当てる。
+
+def present(quote, blob):
+    """引用の全断片が、1 つの source に同じ順序・単語境界で在るかを確かめる。
+
+    正規化は比較の時だけ行う。省略記号の前後にある短い語も検証から落とさない。
+
+    >>> present("grant covers every work ... not", "grant covers every work")
+    False
+    >>> present("first second third ... fourth fifth sixth", "fourth fifth sixth first second third")
+    False
+    >>> present("first second third ... fourth fifth sixth", "first second third || fourth fifth sixth")
+    False
+    >>> present("permitted use of the work", "unpermitted use of the workplace")
+    False
+    >>> present("first second third ... fourth fifth sixth", "first second third intervening words fourth fifth sixth")
+    True
+    >>> present("3888 words ... excessively wordy and proscriptive", "3888 words and it is excessively wordy and proscriptive")
+    True
+    >>> present("the word [sic] appears", "the word appears")
+    True
+    >>> present("appropri[ate] terms", "appropriate terms")
+    True
+    >>> present("...", "anything")
+    False
     """
-    # **角括弧は 2 通りに読める。** `[sic]` と `code[s]` は**挿入なので落とす**のが正しく、
-    # `appropri[ate]` は**補完なので中身を残す**のが正しい。**どちらが正しいかは書き手の意図で、
-    # 記法からは決まらない**ので、**両方を試して片方でも一致すれば可**とする
-    # （2026-09-19: `[sic]` を付けて出典へ戻した引用が、その `[sic]` のせいで
-    # 「出典に当たれていない」に落ちた ——**忠実さを上げた修正が、忠実さの検査を落とした**）。
-    import re as _re
-    for _v in (_re.sub(r"\s*\[[^\]]*\]", "", quote), _re.sub(r"[\[\]]", "", quote), quote):
-        if norm(_v) in blob:
-            return True
-        _s = [norm(x) for x in _re.split(r"\.{3}|…", _v)]
-        _k = [x for x in _s if len(x.split()) >= 3] or [x for x in _s if len(x.split()) >= 2]
-        if _k and all(x in blob for x in _k):
-            return True
-    if norm(quote) in blob:
-        return True
-    segs = [norm(s) for s in re.split(r"\.{3}|…", quote)]
-    # **短い断片を捨てない。** 5 語未満を捨てる実装では、断片が全部短い引用
-    # （*"3888 words … excessively wordy and proscriptive"* ——2 語と 4 語）で
-    # **segs が空になり、照合せずに「未確認」を返していた**（2026-09-19 実測）。
-    # **短い断片も要求するのは緩和ではなく強化である**（満たすべき条件が増える）。
-    keep = [s for s in segs if len(s.split()) >= 3]
-    if not keep:
-        keep = [s for s in segs if len(s.split()) >= 2]
-    return bool(keep) and all(s in blob for s in keep)
+    # [sic] の挿入と appropri[ate] の補完を両方扱う。ただしどの読みでも全断片を要求する。
+    variants = (re.sub(r"\s*\[[^\]]*\]", "", quote), re.sub(r"[\[\]]", "", quote), quote)
+    sources = _source_segments(blob)
+    for variant in variants:
+        pieces = [norm(piece) for piece in re.split(r"\.{3}|…", variant)]
+        pieces = [piece for piece in pieces if piece]
+        if not pieces:
+            continue
+        for source in sources:
+            position = 0
+            for piece in pieces:
+                needle = " " + piece + " "
+                found = source.find(needle, position)
+                if found < 0:
+                    break
+                # 次の断片は、この断片の後から探す。末尾の空白は次の語の境界として共有してよい。
+                position = found + len(needle) - 1
+            else:
+                return True
+    return False
 
 
 def needed_months(missing, root="."):
