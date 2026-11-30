@@ -19,6 +19,9 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 
 提出対象は `ACD-1.0.submission.md` の SUBMISSION-TARGET を参照し、条番号と値をその版に当てる（現在は確定した 1.4）。変わる数を測り直すコマンドは §0 にある。§B.0 の語数は材料の量で、送るメールの目安にはしない。
 
+提案タグは利用可能な一覧に照らす項目で、proliferation category や提出区分と混同しない。採用件数による
+提案資格の制限を作らず、OSI の License Tagging 節の現況を提出日に確認する。英語の §A と同じ区別を保つ。
+
 ## Constraints
 
 - 貼れる英文を置かない（識別子と URL を除く）。
