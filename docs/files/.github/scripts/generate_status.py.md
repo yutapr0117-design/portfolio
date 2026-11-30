@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/generate_status.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-10
+last-updated: 2026-11-30
 canonical-ref: STATUS.md (output) / Check 121 (freshness enforcement)
 ---
 
@@ -58,6 +58,11 @@ Check 415        →  **生成器と独立に** workflow を直接 parse し、P
 （Check 460 と同じ導出）。**外部の日付（審査会合・意見締切）は STATUS に書かない** ——
 導出できない値を生成物へ入れると、機械生成の中に手で古くなる値が混ざる。
 外部の日付の権威は `LICENSES/PEER-REVIEW-WATCH.md` である。
+
+段6bの投稿記録は `SUBMISSION-TARGET` が指定する版で選ぶ。適用版の投稿や別の草案の投稿を
+提出対象の記録として表示しない。凍結版ではその版の `POSTED-VERSION` の最新日付を表示し、
+草案では同じ版の冒頭（分冊の変更一覧を含む）の節だけを読む。対象の印が無ければ未判定とする。
+記録があることとゲートを通ることは別で、公開アーカイブ到達・30日・6cの判定は各ゲートに委ねる。
 
 ## Constraints
 

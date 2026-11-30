@@ -229,18 +229,25 @@ def build_status() -> str:
         # 投稿の記録は 2 か所に在りうる: 凍結済みの版を出す道は FROZEN.md の POSTED-VERSION marker (submission_gate.py
         # が読む・#3929)、次版の草案を出す道は草案の冒頭の "Changes since the version posted on" の節 (gate_6b が読む)。
         # 片方だけを見ると、オーナーが投稿した日に STATUS だけが「未了」のまま残る (2026-11-23・6d)。
-        app_id = m_app.group(1) if m_app else ""
-        posted_frozen = re.search(rf"<!--\s*POSTED-VERSION:\s*{re.escape(app_id)}\s+(\d{{4}}-\d{{2}}-\d{{2}})\s+\S+\s*-->",
-                                  frozen_txt) if app_id else None
-        posted = bool(posted_frozen) or (draft is not None
-                                         and "Changes since the version posted on" in draft.read_text(encoding="utf-8"))
-        if posted_frozen:
-            stage6b = (f"段 6b の投稿は記録済み（`FROZEN.md` の POSTED-VERSION・{app_id} が公開アーカイブに届いた日 "
-                       f"{posted_frozen.group(1)}。30 日と 6c は `submission_gate.py {app_id}` が確かめる）。")
-        elif posted:
-            stage6b = "段 6b の投稿は記録済み（作業中の草案の冒頭の *Changes since the version posted on* の節）。"
+        # 6b は提出対象の記録だけで判定する。適用版の投稿や、別の次版草案の投稿は代用にならない。
+        target_id = m_tgt.group(1) if m_tgt else ""
+        posted_days = re.findall(rf"<!--\s*POSTED-VERSION:\s*{re.escape(target_id)}\s+(\d{{4}}-\d{{2}}-\d{{2}})\s+\S+\s*-->",
+                                 frozen_txt) if target_id else []
+        target_draft = next((d for d in drafts if d.name == f"{target_id}-DRAFT.txt"), None)
+        from _lib_draft_counts import RULE, with_changes
+        draft_head = with_changes(target_draft).split(RULE, 1)[0] if target_draft else ""
+        posted_draft = re.search(r"Changes since the version posted on \d{4}-\d{2}-\d{2}", draft_head)
+        if not target_id:
+            stage6b = "**段 6b は未判定** —— `ACD-1.0.submission.md` の SUBMISSION-TARGET が無く、対象の投稿記録を選べない。"
+        elif posted_days:
+            stage6b = (f"段 6b の投稿は記録済み（`FROZEN.md` の POSTED-VERSION・{target_id} が公開アーカイブに届いた日 "
+                       f"{max(posted_days)}。30 日と 6c は `submission_gate.py {target_id}` が確かめる）。")
+        elif posted_draft:
+            stage6b = (f"提出対象の草案に投稿に関する記録がある（`{target_draft.relative_to(ROOT)}` の冒頭・分冊の変更一覧を含む "
+                       "*Changes since the version posted on* の節）。届いた記録と 30 日は "
+                       "`prepare_version_freeze.py` の gate_6b が確かめる。")
         else:
-            stage6b = (f"**段 6b が未了** —— 確定した {app_id or '版'} の新しい語を、1.0 との差として"
+            stage6b = (f"**段 6b が未了** —— 提出対象 {target_id} の新しい語を、1.0 との差として"
                        "自分の言葉で `license-discuss` へ出す（30 日の時計はここから動く・材料は "
                        "`LICENSES/SUBMISSION-MATERIALS.md` §0b / §0d）。")
         lic_lines.append("- **オーナーにしかできないこと（提出の前提）**: " + stage6b
