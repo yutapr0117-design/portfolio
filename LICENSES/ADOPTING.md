@@ -23,6 +23,11 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   published text as a writing ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Either
   way it reaches that recipient only, and no lawyer has checked how it applies here.
 - **You give up credit.** Nobody has to keep your name or any notice (§10.2).
+- **You may also give up claims for uses that happened before you applied it.** §3.2 surrenders, for the full term,
+  *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*, and nothing in it
+  limits that to uses after you apply ACD (errata [E96](ACD-1.0.errata-2.md)). Whether a claim that has already arisen
+  can be given up this way is for the law where you would bring it; no lawyer has checked it. If you have a claim
+  against someone who used the work before, take advice before you apply the text.
 - **You give up more patent rights than most licences ask.** The patent licence has no condition
   and you cannot terminate it under the Dedication (§8.2), and it reaches models and outputs that result from Computational Use of the
   work where the infringing feature results, in whole or in part, from the content of the work (§8.4). If you hold a patent on a method your work explains, read
