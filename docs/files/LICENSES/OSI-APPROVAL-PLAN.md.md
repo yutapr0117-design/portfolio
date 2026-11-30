@@ -1,7 +1,7 @@
 ---
 file: LICENSES/OSI-APPROVAL-PLAN.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/FROZEN.md / LICENSES/REVISION-PROTOCOL.md
 ---
 
@@ -30,6 +30,7 @@ OSD 10 条・新規ライセンスの基準 8 条・提出要件 12 項目・よ
 基準 1 では、同じ本文の再利用可能性と、各 Dedicator の権利保有・許諾権限・適用法による効果を分ける。法域差だけを結果の差の原因とせず、§12.2 の改訂だけで評価を完了しない。
 
 基準 2 は、受領者の無条件性だけで充足としない。Dedicator の義務と保護、Steward の文書の版管理を区別し、役割ごとの説明と未解決の評価を残す。
+委員会に委任された却下の条件は無応答だけではない。公開リストへの到達と、建設的な指摘にどう対応したかの説明を別に確認し、改訂する場合は取り下げ・再提出へつなぐ。
 
 ## Constraints
 
