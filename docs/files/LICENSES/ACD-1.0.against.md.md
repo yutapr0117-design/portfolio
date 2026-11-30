@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.against.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-28
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/READY-TO-SUBMIT.md / LICENSES/REVIEWERS.md
 ---
 
@@ -50,3 +50,7 @@ review-responses-boilerplate Q26、jurisdictions.md）を指す。
 - **審査者**: ここに無い不利な事実を見つけたら、それは我々の網羅の失敗なので指摘してほしい。
 - **監査人**: 自分に不利な事実を先に、しかも反論を付けずに並べるという方針が、実際の文書
   構造としてどう見えるかの実例。
+
+## 2026-11-30 — CMI と表示省略の射程
+
+Work の表示を省く許しを、ライセンス文書や偽の著作権管理情報にも拡張していた説明を修正した。17 U.S.C. §1202(a)・(b)・(c) の別の要件を保ち、識別子の法的保護が一切無いとは断定しない。凍結本文は変えない。

@@ -1,0 +1,28 @@
+Source: https://uscode.house.gov/us/usc/119-136/t17/s1202/
+Law: 17 U.S.C. §1202 (Office of the Law Revision Counsel)
+Articles: §1202(a), §1202(b), §1202(c) (3 sections below; 9 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-11-30 16:40 UTC by legal-review, using search_service web open on the official OLRC section page.
+Form: Selected statutory passages from the web tool's rendered official text, not a byte copy.
+        The clauses were read in context; omissions and our notes are identified separately.
+Body-SHA256: a332e660f9446a64964e66ecd21fbfe8b5f3a466f100de92409352ddad48cb71 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 10.2, 10.5, 16.4 (ACD-1.5 draft Sections 4.2, 10.5, 10.7)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §1202(a) =====
+"No person shall knowingly and with the intent to induce, enable, facilitate, or conceal infringement—"
+"(1) provide copyright management information that is false, or"
+"(2) distribute or import for distribution copyright management information that is false."
+
+===== 17 U.S.C. §1202(b) =====
+"No person shall, without the authority of the copyright owner or the law—"
+"(1) intentionally remove or alter any copyright management information,"
+(Note) Paragraphs (2) and (3), concerning distribution, importation and public performance, are not reproduced in this excerpt.
+"knowing, or, with respect to civil remedies under section 1203, having reasonable grounds to know, that it will induce, enable, facilitate, or conceal an infringement of any right under this title."
+
+===== 17 U.S.C. §1202(c) =====
+"As used in this section, the term “copyright management information” means any of the following information conveyed in connection with copies or phonorecords of a work or performances or displays of a work, including in digital form, except that such term does not include any personally identifying information about a user of a work or of a copy, phonorecord, performance, or display of a work:"
+"(6) Terms and conditions for use of the work."
+"(7) Identifying numbers or symbols referring to such information or links to such information."
+(Note) Paragraphs (1)–(5) and (8) are not reproduced. The statute does not decide whether a particular ACD name or identifier is CMI or whether a particular act meets the elements of a claim.
