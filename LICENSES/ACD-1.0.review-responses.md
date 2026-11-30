@@ -204,9 +204,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > been restrictive ones.
 >
 > **7. Distribution of licence.** Section 2.3: the Dedication takes effect
-> without any act of acceptance; Section 16.2: an SPDX identifier or a reference
-> by name is sufficient notice. Rights attach to the recipient without any
-> further instrument.
+> without any act of acceptance; §4.6 gives each recipient exercising permission the benefit of the original grant directly. Section 16.2 separately identifies sufficient notice for dedicated material, including a reference by **name and version**. A recipient need not execute a further licence.
 >
 > **8. Licence must not be specific to a product.** The text speaks only of
 > "the Work", "the Dedicator" and "You". Section 16.3 states that it may be
