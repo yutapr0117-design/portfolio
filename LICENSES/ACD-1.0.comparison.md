@@ -295,8 +295,7 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 >
 > - **No conditions means no attribution and no notice retention** — which some publishers want,
 >   and which makes the warranty disclaimer weaker in practice (`against.md` #41).
-> - **No patent retaliation** (§8.2, expressly) — OpenMDW and MG-BY both terminate on suit, and
->   many reviewers regard defensive termination as a feature.
+> - **No patent retaliation** (§8.2, expressly) — OpenMDW and MG-BY have different litigation triggers and different terminating grants (see §1.5); defensive termination is a feature some adopters may want.
 > - **A patent grant this broad is expensive for a patent holder** — an organisation that wants
 >   to keep the patents its work embodies, as to the acts §8.1 and §8.4 describe, cannot use this instrument (`against.md` #16).
 > - **Unfamiliarity.** Apache-2.0 with an AI clause is, apart from the clause, a document most legal
@@ -496,8 +495,14 @@ rule of thumb であって規則でもない。**
 > related artifacts (including associated data, documentation and software)"; ModelGo's
 > "Licensed Materials" are the Model plus Complementary Materials, with pretraining datasets
 > expressly outside scope (the exclusion also covers training, adapting and evaluation
-> datasets). The ModelGo comparison here uses the [9 December 2025 resubmission](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html),
-> not the different May 2025 text still displayed on the NUS HTML pages. ACD-1.0 answers a different question — *"how do I release any work
+> datasets). ModelGo was [resubmitted on 9 December 2025](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html).
+> The comparison below uses [MG0](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG0/LICENSE)
+> and [MG-BY](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG-BY/LICENSE)
+> at commit `8868837dc14a0dedb55e5fec1e97c549a36be990`, dated 23 September 2026, including
+> the [MG-BY termination revision announced that day](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2026-September/006280.html).
+> Their headings still say Version 2.0, Dec 2025; that heading does not identify the later
+> termination wording. The older May 2025 NUS HTML text is not the comparison source.
+> ACD-1.0 answers a different question — *"how do I release any work
 > so that machine processing of it is unencumbered?"* — and reaches models only because a model
 > is a work like any other.
 >
@@ -507,9 +512,9 @@ rule of thumb であって規則でもない。**
 > | Copyright | yes | yes | yes | §3 surrender, §4 licence |
 > | Patent | yes, incl. indirect infringement | express grant, §2.1(a) | express grant, §2.1(a), subject to §2.2 | §8.1, and §8.4 reaching models and outputs |
 > | Database rights | yes | yes | yes | §7 (sui generis + unfair extraction) |
-> | **Trade secret** | **yes, expressly** | not named | not named | **not covered** — §1.5 lists copyright, performance, broadcast, database, unfair extraction, "any right of similar effect", and excludes patents, trademarks, moral rights |
+> | **Trade secret** | **yes, expressly** | not named | not named | **not expressly named** — §1.5 opens with every right held in the Work and an illustrative list, including "any right of similar effect"; whether it reaches a trade-secret right is unsettled (`against.md` #31) |
 > | Conditions on You | **retain agreement + notices** | trademark/publicity consent | **attribution + modification notice + retained notices**; trademark/publicity consent | none (§10.1) |
-> | Patent retaliation | **terminates on suit** | — | **terminates on suit** | **none, expressly** (§8.2) |
+> | Litigation termination | **all grants end** for specified patent or copyright suits, except a corresponding defensive response | no express patent-suit termination clause | **patent licence ends** for initiating a claim that Licensed Materials infringe a patent | **none, expressly** (§8.2, patents) |
 > | Outputs | no restrictions or obligations | disclaimed | disclaimed | §6.4 unencumbered; §8.4 patent grant follows outputs |
 > | Models developed by transferring patterns from Output | not addressed | **excluded from Derivative Materials** | same exclusion | not carved out; §8.4 reaches "any model, parameter set, weight, embedding, or output" |
 >
@@ -526,9 +531,12 @@ rule of thumb であって規則でもない。**
 >    release actually consists of, it is drafted by the Linux Foundation, and it has been through
 >    counsel. ACD-1.0 covers the same material only by generality. If the question is "what
 >    licence do I put on my weights", the honest answer today is OpenMDW, not ACD-1.0.
-> 2. **OpenMDW covers trade secret rights and ACD-1.0 does not.** For model weights — where
->    protection may rest on confidentiality rather than copyright — that is a real gap on our
->    side. (Whether licensing a trade secret has legal meaning was itself questioned in OpenMDW's
+> 2. **OpenMDW names trade secret rights; ACD-1.0 does not name them.** For model weights — where
+>    protection may rest on confidentiality rather than copyright — that is a real gap on our side in
+>    express terms: a reviewer or a company's counsel will not have to argue for OpenMDW's coverage,
+>    and will have to argue for ours. ACD-1.0 §1.5's open definition supports competing readings, so
+>    the gap is not proof of exclusion.
+>    (Whether licensing a trade secret has legal meaning was itself questioned in OpenMDW's
 >    review, so the advantage is contested rather than settled.) *(2026-11-29, for the version to be submitted: ACD-1.4 still names no trade-secret right, but §5.1's second sentence, present from 1.2, is a covenant not to assert *"any claim or cause of action, whether now known or unknown, that treats as wrongful, or as without legal basis, a use of the Work that this Dedication permits or purports to permit"*, whose listed exceptions (patent infringement, trademark rights or rights in a name, a false statement or representation, an agreed payment) do not include trade secrets, so it reaches a trade-secret claim against a recipient's use. It is a covenant, not a grant, and leaves the Dedicator's rights against third parties in place — `FAQ.md` A31.)*
 > 3. **Both have institutional stewards.** ACD-1.0 has one individual (adverse fact #10).
 >
@@ -537,7 +545,7 @@ rule of thumb であって規則でもない。**
 > 1. **ACD-1.0 imposes no condition at all.** OpenMDW requires the agreement and notices to be
 >    retained; MG-BY requires attribution and a modification notice. Whether "no condition" is
 >    better depends on the adopter, not on the instrument.
-> 2. **ACD-1.0 has no patent retaliation.** OpenMDW and MG-BY terminate on suit. ACD-1.0 §8.2
+> 2. **ACD-1.0 has no patent retaliation.** [OpenMDW-1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1) ends all its grants for the specified patent or copyright litigation, with an exception for a corresponding suit brought in response. [MG-BY-2.0](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG-BY/LICENSE), section 5, ends its patent licence for the specified patent action; its other grants are not ended by that sentence. ACD-1.0 §8.2
 >    declines that expressly. This is a deliberate difference — a termination trigger is a
 >    condition — but many reviewers regard defensive termination as a feature. *(2026-11-30, for the version to be submitted: ACD-1.4 §8.2 does not call the absence deliberate — it says *"the absence follows from the structure of this Dedication rather than from a policy preference expressed here"*, because a retaliation provision would be a condition and §10.1 admits none.)*
 > 3. **ModelGo excludes models developed by transferring patterns from Output from its
@@ -548,14 +556,16 @@ rule of thumb であって規則でもない。**
 > 4. **ModelGo restricts referring to the Licensor for publicity without prior written consent.**
 >    ACD-1.0 grants no trademark right (§11.1) but imposes no such restriction.
 >
-> **Do they compete?** Partly. They overlap where the Work is a model and the question is
-> licensing its artefacts — there OpenMDW is purpose-built and ACD-1.0 is general. They do not
-> overlap where the Work is not a model: OpenMDW and ModelGo have nothing to say about a
-> documentation set, a dataset released on its own, a metadata layer, or material whose
-> authorship is uncertain, and ACD-1.0's §9 is addressed to exactly that last case. The three
-> are best read as answering adjacent questions, and **that is an argument for ACD-1.0 existing
-> only if the adjacent question is worth a separate instrument** — which §1 of this document
-> says is true in a narrow band and false outside it.
+> **Do they compete?** Yes, where the material fits their respective definitions, including
+> model-related documentation: [OpenMDW](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1) includes associated artifacts, and
+> [ModelGo](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG0/LICENSE) includes documentation within Complementary Materials.
+> ACD's Work definition is general and does not require a relationship to a model; ModelGo
+> also expressly excludes specified datasets. For a standalone dataset or metadata release,
+> the definitions and the material actually designated must therefore be checked.
+> Uncertain authorship alone is not an express exclusion in either model licence. ACD §9
+> addresses subsistence expressly, which is a textual difference, not proof that the other
+> instruments have nothing to say about such material. Whether these differences justify a
+> separate instrument remains the proliferation question.
 
 ## 1.7 承認済みライセンスは、これより**強い**「留保」を持っている（2026-09-09・一次資料で確認）
 

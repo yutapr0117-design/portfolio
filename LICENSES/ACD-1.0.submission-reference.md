@@ -114,7 +114,12 @@ University of Singapore) are in review. Both are drafted for machine learning mo
 OpenMDW's subject matter is "one or more machine learning models (including architecture and
 parameters); and all related artifacts (including associated data, documentation and software)";
 ModelGo’s is the Model plus Complementary Materials, excluding datasets used for
-pretraining, training, adapting or evaluation (the [9 December 2025 resubmission](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html)).
+pretraining, training, adapting or evaluation. The [9 December 2025 resubmission](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html)
+is part of the review history. This comparison uses [MG0](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG0/LICENSE)
+and [MG-BY](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG-BY/LICENSE)
+at commit `8868837dc14a0dedb55e5fec1e97c549a36be990` (23 September 2026), including the
+[termination revision announced that day](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2026-September/006280.html),
+although both texts retain their Version 2.0, Dec 2025 headings.
 
 **They answer a different question, and for their question they are better.** Theirs is *how do
 I license a model?* If that is the question, OpenMDW is the better instrument today — it names
@@ -132,9 +137,14 @@ effect was itself questioned in OpenMDW's review, so the point is contested, not
 
 **Where ours differs.** ACD-1.4 imposes no condition upon a recipient in respect of the Work, other than in a recipient's capacity as a Dedicator (§10.1),
 where OpenMDW requires the agreement and notices to be retained and MG-BY requires attribution and
-a modification notice. ACD-1.4 has no patent retaliation (§8.2), where OpenMDW and MG-BY terminate on suit — the absence follows from the structure
-(§8.2: a retaliation provision would be a condition, and §10.1 admits none), but many reviewers regard defensive
-termination as a feature.
+a modification notice. ACD-1.4 has no patent retaliation (§8.2). OpenMDW ends all its grants
+for specified patent or copyright litigation, except a corresponding lawsuit brought in
+response to one first brought against the recipient. In the pinned September 2026 text,
+MG-BY section 5 ends only the patent licence for an action initiated by the recipient alleging
+that Licensed Materials infringe a patent; its separate material-breach rule can end the whole
+licence. ACD’s absence of patent retaliation follows from its structure (§8.2: retaliation
+would be a condition, and §10.1 admits none in respect of the Work outside the recipient’s
+capacity as a Dedicator). Defensive termination is a feature some adopters may want.
 ModelGo’s definition excludes models developed by transferring patterns from Output.
 That exclusion is not a use prohibition. ACD-1.4 §8.4’s express patent permissions for
 computational results must be compared to ModelGo’s grants by the rights and acts they
