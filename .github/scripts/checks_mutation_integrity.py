@@ -258,7 +258,7 @@ def run(ctx):
         # 作業中の草案の版の名を "file" に直書きしない形は 479e に一本化した (2026-11-24・fc): ここは 2026-11-15 から DRAFT.txt・
         #   CHANGELIST・逐条の 4 形だけを見ていて、ACD-1.5-CLARITY-TRIAL.md を直書きした 468y の mutation を通していた
     except ImportError as _e362:
-        check(False, "", f"Check 362: mutation_samples import failed ({_e362}) — anchor resolution skipped", blocking=True)
+        check(False, "", f"Check 362: mutation_samples import failed ({_e362}) — anchor resolution skipped" + " —— 道具が落ちた。例外の元を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 379. mutation_samples E2E_MUTATIONS `test`-field resolution (BLOCKING) ─────
     # E2E_MUTATIONS の各 entry は `test` フィールドを持ち、mutation_probe の --e2e runner がそれを
@@ -292,7 +292,7 @@ def run(ctx):
             blocking=True,
         )
     except ImportError as _e379:
-        check(False, "", f"Check 379: mutation_samples import failed ({_e379}) — test-field resolution skipped", blocking=True)
+        check(False, "", f"Check 379: mutation_samples import failed ({_e379}) — test-field resolution skipped" + " —— 道具が落ちた。例外の元を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 380. mutation_samples no-op guard (`replace` ≠ `find`) (BLOCKING) ──────────
     # MUTATIONS ∪ E2E_MUTATIONS の各 entry は `replace` が `find` と異なる必要がある。find==replace の
@@ -320,7 +320,7 @@ def run(ctx):
             "replace を find と異なる実 mutation へ修正するか、機能しない mutation なら除去せよ",
         )
     except ImportError as _e380:
-        check(False, "", f"Check 380: mutation_samples import failed ({_e380}) — no-op guard skipped", blocking=True)
+        check(False, "", f"Check 380: mutation_samples import failed ({_e380}) — no-op guard skipped" + " —— 道具が落ちた。例外の元を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 397. mutation_samples E2E_MUTATIONS `test`-field UNAMBIGUITY (==1) (BLOCKING) ──
     # mutation_probe --e2e は `test` フィールドを `playwright -g "<field>"` に渡し、substring 一致する
@@ -356,7 +356,7 @@ def run(ctx):
             blocking=True,
         )
     except ImportError as _e397:
-        check(False, "", f"Check 397: mutation_samples import failed ({_e397}) — anchor-unambiguity skipped", blocking=True)
+        check(False, "", f"Check 397: mutation_samples import failed ({_e397}) — anchor-unambiguity skipped" + " —— 道具が落ちた。例外の元を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 409. mutation の登録先 (consistency / e2e) の分離 (BLOCKING) ───────────────
     # mutation は 2 系統ある: MUTATIONS (consistency 安全網用・gate = check_repository_consistency.py)
@@ -400,7 +400,7 @@ def run(ctx):
             blocking=True,
         )
     except ImportError as _e409:
-        check(False, "", f"Check 409: mutation_samples import 失敗 ({_e409}) — 登録先分離の検証を skip", blocking=True)
+        check(False, "", f"Check 409: mutation_samples import 失敗 ({_e409}) — 登録先分離の検証を skip" + " —— 道具が落ちた。例外の元を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 399. mutation-probe の catch 帰属 (BLOCKING) ───────────────────────────────
     # consistency mode の probe は mutation 適用後に gate を走らせるが、適用によりその mutation

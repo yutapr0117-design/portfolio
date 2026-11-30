@@ -138,7 +138,7 @@ def run(ctx):
             )
     else:
         check(False, "", "Check 48: update-playwright-snapshots.yml not found — baseline-commit "
-            "permission-coupling check skipped", blocking=True)
+            "permission-coupling check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 49. index.html JSON-LD worksFor ↔ Organization linkage integrity (BLOCKING) ─
     # The entity-linkage strategy (connect the Person to the established employer so a
@@ -250,9 +250,9 @@ def run(ctx):
                         blocking=True,
                     )
         else:
-            check(False, "", "Check 49: no JSON-LD block found in index.html — worksFor linkage check skipped", blocking=True)
+            check(False, "", "Check 49: no JSON-LD block found in index.html — worksFor linkage check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
     else:
-        check(False, "", "Check 49: index.html not found — worksFor linkage check skipped", blocking=True)
+        check(False, "", "Check 49: index.html not found — worksFor linkage check skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
     # ── 50. ESLint flat-config migration integrity (BLOCKING) ─────────────────────
     # The lint toolchain migrated off EOL ESLint 8.x / eslintrc onto flat config (9.x default, now v10).

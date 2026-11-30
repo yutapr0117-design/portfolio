@@ -66,4 +66,4 @@ def run(ctx):
             f"Add '{_spec_hash}' to script-src (recompute if the JSON was edited).",
         )
     else:
-        check(False, "", "index.html: speculationrules block not found — Check 7c skipped", blocking=True)
+        check(False, "", "index.html: speculationrules block not found — Check 7c skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
