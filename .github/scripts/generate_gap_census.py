@@ -14,10 +14,12 @@
     python3 .github/scripts/generate_gap_census.py --fetch   # SPDX から取得してキャッシュへ（ネットワーク要）
     python3 .github/scripts/generate_gap_census.py           # キャッシュから census を生成
     python3 .github/scripts/generate_gap_census.py --check   # 生成結果が現在の census と一致するか（書き換えない）
+    python3 .github/scripts/generate_gap_census.py --self-test  # 固定応答だけの取得テスト
 
 キャッシュ: 環境変数 `GAP_CENSUS_CACHE`（既定 `/tmp/gap-census-cache`）。
-取得元は SPDX `license-list-data` の既定ブランチ（`spdx.org` は一部の環境から 403 になるため
-GitHub 上の同一データを使う）。**CI では走らせない** —— 外部取得は壊れやすい（`CLAUDE.md` §7）。
+取得元は SPDX `license-list-data` の main を取得開始時に commit SHA へ解決し、索引と全本文を
+その同じ commit から取る（`spdx.org` は一部の環境から 403 になるため GitHub 上の同一データを使う）。
+**CI では外部取得を走らせない** —— `--self-test` は一時キャッシュと固定応答だけで検証する。
 """
 import collections
 import datetime
@@ -33,7 +35,8 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUTFILE = ROOT / "LICENSES" / "ACD-1.0.gap-census.md"
 CACHE = pathlib.Path(os.environ.get("GAP_CENSUS_CACHE", "/tmp/gap-census-cache"))
-BASE = "https://raw.githubusercontent.com/spdx/license-list-data/main/"
+BASE = "https://raw.githubusercontent.com/spdx/license-list-data/"
+HEAD_URL = "https://api.github.com/repos/spdx/license-list-data/commits/main"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 
@@ -43,23 +46,44 @@ def _get(url):
 
 
 def fetch():
-    """isOsiApproved かつ非 deprecated の本文を取得し、sha256 と取得時刻を記録する."""
+    """同じ上流 commit の索引・本文を取り、commit と sha256 と取得時刻を記録する。"""
+    try:
+        resolved = json.loads(_get(HEAD_URL))
+        commit = resolved.get("sha") if isinstance(resolved, dict) else None
+        if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+            raise ValueError("SPDX main の commit SHA を確定できない")
+        base = BASE + commit + "/"
+        index_bytes = _get(base + "json/licenses.json")
+        idx = json.loads(index_bytes)
+        if not isinstance(idx, dict) or not isinstance(idx.get("licenses"), list):
+            raise ValueError("SPDX の索引に licenses 一覧が無い")
+        approved = [l for l in idx["licenses"] if isinstance(l, dict) and l.get("isOsiApproved")]
+        all_ids = [l.get("licenseId") for l in approved]
+        if (any(not isinstance(lid, str) or not lid or "/" in lid or "\\" in lid for lid in all_ids)
+                or len(set(all_ids)) != len(all_ids)):
+            raise ValueError("SPDX の索引に不正または重複した識別子がある")
+        ok = sorted(l["licenseId"] for l in approved if not l.get("isDeprecatedLicenseId"))
+        dep = sorted(l["licenseId"] for l in approved if l.get("isDeprecatedLicenseId"))
+        if not ok:
+            raise ValueError("SPDX の索引に取得対象が無い")
+    except (OSError, ValueError, TypeError) as exc:
+        print(f"STOP: 同じ SPDX commit の取得元を確定できない: {exc}", file=sys.stderr)
+        return 1
     CACHE.mkdir(parents=True, exist_ok=True)
-    idx = json.loads(_get(BASE + "json/licenses.json"))
-    ok = sorted(l["licenseId"] for l in idx["licenses"]
-                if l.get("isOsiApproved") and not l.get("isDeprecatedLicenseId"))
-    dep = sorted(l["licenseId"] for l in idx["licenses"]
-                 if l.get("isOsiApproved") and l.get("isDeprecatedLicenseId"))
     sha, failed = {}, []
     for lid in ok:
         try:
-            b = _get(BASE + "text/" + urllib.parse.quote(lid) + ".txt")
+            b = _get(base + "text/" + urllib.parse.quote(lid) + ".txt")
+            if not b.decode("utf-8").strip():
+                raise ValueError("取得本文が空")
         except Exception:  # noqa: BLE001 — 失敗は 0 件として数えず、failed に記録する
             failed.append(lid)
             continue
         (CACHE / (lid + ".txt")).write_bytes(b)
         sha[lid] = hashlib.sha256(b).hexdigest()
     meta = {
+        "source_commit": commit,
+        "source_index_sha256": hashlib.sha256(index_bytes).hexdigest(),
         "fetched_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "licenseListVersion": idx.get("licenseListVersion"),
         "releaseDate": idx.get("releaseDate"),
@@ -105,6 +129,65 @@ def load_sources(meta):
     if errors:
         raise ValueError("; ".join(errors))
     return sources
+def fetch_selftest_errors():
+    """取得中の上流更新と失敗を、実出典や既存キャッシュへ触れずに確認する。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    cases = ("success", "branch-moved", "resolve-failed", "bad-sha", "index-failed", "index-shape",
+             "duplicate", "unsafe-id", "empty-index", "text-failed", "empty-text", "bad-utf8")
+    errors = []
+    for case in cases:
+        commit = "a" * 40
+        idx = {"licenseListVersion": "fixture-old", "releaseDate": "2000-01-01",
+               "licenses": [{"licenseId": "Example", "isOsiApproved": True}]}
+        if case == "index-shape": idx["licenses"] = None
+        if case == "duplicate": idx["licenses"] *= 2
+        if case == "unsafe-id": idx["licenses"][0]["licenseId"] = "../outside"
+        if case == "empty-index": idx["licenses"] = []
+        index_bytes = json.dumps(idx).encode()
+        requests = []
+        def get(url):
+            requests.append(url)
+            if url == HEAD_URL:
+                if case == "resolve-failed": raise OSError("fixture unavailable")
+                return json.dumps({"sha": "main" if case == "bad-sha" else commit}).encode()
+            if url.endswith("json/licenses.json"):
+                if case == "index-failed": raise OSError("fixture index unavailable")
+                return index_bytes
+            if case == "text-failed": raise OSError("fixture source unavailable")
+            if case == "empty-text": return b" \n"
+            if case == "bad-utf8": return b"\xff"
+            if case == "branch-moved" and "/main/" in url: return b"new upstream text\n"
+            return b"old upstream text\n"
+        with tempfile.TemporaryDirectory(prefix="gap-fetch-test-") as d:
+            cache = pathlib.Path(d) / "cache"
+            with patch.dict(fetch.__globals__, CACHE=cache, _get=get), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                code = fetch()
+            good = case in ("success", "branch-moved")
+            valid = code == (0 if good else 1)
+            if good:
+                metadata = json.loads((cache / "_meta.json").read_text())
+                valid = valid and metadata["source_commit"] == commit and metadata["licenseListVersion"] == "fixture-old"
+                valid = valid and metadata["source_index_sha256"] == hashlib.sha256(index_bytes).hexdigest()
+                valid = valid and (cache / "Example.txt").read_bytes() == b"old upstream text\n"
+                valid = valid and all(url.startswith(BASE + commit + "/") for url in requests[1:])
+            elif case in ("text-failed", "empty-text", "bad-utf8"):
+                metadata = json.loads((cache / "_meta.json").read_text())
+                valid = valid and metadata["failed"] == ["Example"] and metadata["fetched"] == 0
+            else:
+                valid = valid and not cache.exists()
+            if not valid:
+                errors.append(f"{case}: rc={code}, requests={requests}")
+    return errors
+
+
+if sys.argv[1:] == ["--self-test"]:
+    errors = fetch_selftest_errors()
+    print(f"self-test: {12 - len(errors)} passed" + (f"; {errors}" if errors else ""))
+    raise SystemExit(1 if errors else 0)
 
 
 if "--fetch" in sys.argv:
@@ -314,7 +397,8 @@ w(f"> 規定は GPL 系・Artistic-1.0 系に古くから在る**。gap は「�
 w("")
 w("## 方法")
 w("")
-w(f"- **取得**: {meta['fetched_at']}（UTC）。SPDX `license-list-data` 既定ブランチの `json/licenses.json`")
+_SOURCE_REF = f"commit `{meta['source_commit']}` の" if meta.get("source_commit") else "既定ブランチの"
+w(f"- **取得**: {meta['fetched_at']}（UTC）。SPDX `license-list-data` {_SOURCE_REF} `json/licenses.json`")
 w(f"  （licenseListVersion **{meta['licenseListVersion']}**・releaseDate {meta['releaseDate'][:10]}）から")
 w(f"  `isOsiApproved` かつ非 deprecated の識別子を列挙し、各 `text/<id>.txt` を取得した。")
 w("- **母集団の限界**: この表の「承認済み」は SPDX の `isOsiApproved` であって、OSI の一覧そのものではない。2026-11-04 に OSI の")
