@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+同じ従業員が作ったプログラムを日独で比較する。日本の職務著作の要件とドイツ UrhG §69b の経済的権利行使の規定を区別し、提出者と、草案の許諾を与え得る権利者が誰かを確かめる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt#L15-L30)。草案で対照する箇所は [1.5草案 §1.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L65-L71) ／ [1.5草案 §1.6](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L83-L90)。 [発行元の資料](https://www.gesetze-im-internet.de/urhg/__69b.html)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
