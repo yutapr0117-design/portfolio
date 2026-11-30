@@ -50,6 +50,44 @@ def _current_draft_version() -> str:
     raise SystemExit("ERROR: no working draft found (an ACD-*-DRAFT.txt that is not a pointer)")
 
 
+def internal_references(text: str, known_clauses: set[str] | None = None) -> tuple[list[str], list[str]]:
+    """列挙を最後まで読み、同じ節の条番号の範囲を展開する。展開しない範囲は未測定として返す。"""
+    # 参照に続く「, 2026-11-30」の日付を節の範囲へ取り込まない。
+    number = r"(?!\d{4}-\d{2}-\d{2})\d+(?:\.\d+)?(?:\([a-z]+\))*(?![\dA-Za-z]|\.\d)"
+    head = r"(?:\bSections?\s+|§\s*)"
+    join = r"(?:,\s*(?:(?:and|or)\s+)?|[、・/]\s*|\s+(?:and|or|to|through)\s+|\s*[〜～–-]\s*)"
+    groups = re.finditer(rf"{head}({number}(?:{join}(?:{head})?{number})*)", text, re.I)
+    found, unmeasured = [], []
+    for group in groups:
+        value = group.group(1)
+        found.extend(re.findall(r"\d+\.\d+", value))
+        for span in re.finditer(rf"({number})\s*(?:to|through|[〜～–-])\s*(?:{head})?({number})", value, re.I):
+            first, last = (re.sub(r"\(.*", "", x) for x in span.groups())
+            if "." not in first or "." not in last:
+                if known_clauses is None:
+                    if "." in first or "." in last:
+                        unmeasured.append(span.group(0))
+                    continue  # §4c は節全体の参照を件数に含めない。
+                a = tuple(map(int, first.split("."))) if "." in first else (int(first), 0)
+                b = tuple(map(int, last.split("."))) if "." in last else (int(last) + 1, 0)
+                if a > b:
+                    unmeasured.append(span.group(0))
+                else:
+                    found.extend(c for c in known_clauses if a < tuple(map(int, c.split("."))) < b)
+                continue
+            a, b = [tuple(map(int, x.split("."))) for x in (first, last)]
+            if a > b:
+                unmeasured.append(span.group(0))
+            elif a[0] != b[0]:
+                if known_clauses is None:
+                    unmeasured.append(span.group(0))
+                else:
+                    found.extend(c for c in known_clauses if a < tuple(map(int, c.split("."))) < b)
+            else:
+                found.extend(f"{a[0]}.{i}" for i in range(a[1] + 1, b[1]))
+    return found, unmeasured
+
+
 def main() -> int:
     ver = sys.argv[1] if len(sys.argv) > 1 else _current_draft_version()
     path = _path(ver)
@@ -74,11 +112,8 @@ def main() -> int:
     unused = [t for t, n in uses.items() if n == 0]
 
     # 4. 内部参照
-    refs, occ = set(), 0
-    for m in re.finditer(r"\bSections?\s+(\d+\.\d+(?:\([a-z]\))?(?:(?:,\s*|\s+(?:and|or|to)\s+)\d+\.\d+(?:\([a-z]\))?)*)", " ".join(body.split())):
-        _ns = re.findall(r"\d+\.\d+", m.group(1))
-        occ += len(_ns)
-        refs.update(_ns)
+    occurrences, unmeasured = internal_references(" ".join(body.split()))
+    refs, occ = set(occurrences), len(occurrences)
     dangling = sorted(r for r in refs if r not in clauses)
 
     # 6. 義務語
@@ -100,6 +135,8 @@ def main() -> int:
     print(f"  2. sections: {len(sections)}, numbered 1–{len(sections)} without a gap: {'yes' if contiguous else 'NO ' + str(sections)}")
     print(f"  3. non-ASCII bytes: {sum(1 for b in raw if b > 127)}")
     print(f"  4. internal references: {occ} ({len(refs)} clauses), unresolved: {len(dangling)}" + (f" {dangling}" if dangling else ""))
+    if unmeasured:
+        print(f"  4. ranges requiring review (not fully measured): {unmeasured}")
     # 「authoritative」の語で決める (English + translation で探すと §16 の翻訳の扱いの文を拾う・初版で実測)
     al = [k for k, v in flat.items() if "authoritative" in v.lower()]
     print(f"  5. authoritative language clause: {', '.join('§' + k for k in al) or 'none'}")
@@ -110,7 +147,7 @@ def main() -> int:
         print(f"  8. descriptor clause references: {len(cited)}, not in the text: {len(bad)}" + (f" {bad}" if bad else ""))
     else:
         print(f"  8. descriptor {md.name} does not exist yet (it is made when the version is fixed)")
-    return 0
+    return 1 if unmeasured else 0
 
 
 if __name__ == "__main__":
