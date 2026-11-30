@@ -90,6 +90,11 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
        強制する（2026-09-18 から版に依らない形。1.1 を確定した後は 1.2 で閉じた errata が 1.1 の表に
        無いのが正しいため。旧 docstring は 1.1 決め打ちのまま残っていた —— 2026-09-29 訂正）。
        内容の複製は要求しない（複製は drift する）—— **落ちていないこと**だけを見る。(BLOCKING)
+       **464b** (ADVISORY・2026-11-30・72 の観測・統合の判断): errata の題の版の範囲（「(1.0 to 1.4)」「(all versions)」
+       「(1.4)」「from 1.4 on」「and in part 1.4」）が、いま適用している版（LICENSE の SPDX-License-Identifier）を含むのに、
+       その版の逐条（`ACD-<版>.clause-reference.md`）が `E<n>` を引いていない行を数える。2026-11-30 に 1.4 の逐条から E87〜E96 の
+       9 件が落ちていた（72 が手で見つけ #4781 で足した）。版は 1.4 と書かず適用中の ID から導く（確定の日に古い逐条を見続けない）。
+       範囲を題の文字列で読むので、範囲の書き方が増えたら読みを足す。範囲の印の無い古い行は判定しない。
 
   461c. **`LICENSES/*.md` がすべて `last-updated` を宣言していること** (BLOCKING):
        461b（stale 検査）の被覆は「その項目を持つファイル」で定義されており、
@@ -379,6 +384,35 @@ def run(ctx):
                  "そのまま忘れられる**。errata に entry を足したら "
                  "`ACD-<版>-CHANGELIST.md` のいずれかへ同じ `E<n>` を足せ (内容の複製は不要)"),
                 blocking=True,
+            )
+        # 464b: 適用中の版を範囲に含む errata が、その版の逐条に引かれていること (ADVISORY・docstring の 464b)
+        _lm464b = re.search(r"^SPDX-License-Identifier: ACD-(\d+)\.(\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M)
+        _v464b = int(_lm464b.group(2)) if _lm464b else None
+        _cr464b = ROOT / "LICENSES" / (f"ACD-{_lm464b.group(1)}.{_lm464b.group(2)}.clause-reference.md" if _lm464b else "ACD-UNRESOLVED")
+
+        def _covers464b(head, v):
+            if re.search(r"all versions", head, re.I) or re.search(rf"in part 1\.{v}\b", head):
+                return True
+            if any(int(a) <= v <= int(b) for a, b in re.findall(r"\(1\.(\d)\s*(?:to|–|-)\s*1\.(\d)", head)):
+                return True
+            if re.search(rf"\(1\.{v}\)", head):
+                return True
+            _mf = re.search(r"from 1\.(\d) on", head)
+            return bool(_mf and int(_mf.group(1)) <= v)
+        if _v464b is None or not _cr464b.exists():
+            check(False, "", f"Check 464b (ADVISORY): 適用中の版の逐条 {_cr464b.name} が見つからない (LICENSE の SPDX-License-Identifier から導いた)"
+                  " —— 確定・改名したなら導き方を直す (黙って skip しない)", blocking=False)
+        else:
+            _rows464b = re.findall(r"^\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|\s*([^|]*)\|", errata_text(ROOT / "LICENSES"), re.M)
+            _in464b = [_e for _e, _h in _rows464b if _covers464b(_h, _v464b)]
+            _crt464b = _cr464b.read_text(encoding="utf-8")
+            _miss464b = [_e for _e in _in464b if not re.search(rf"(?<![A-Za-z0-9]){_e}(?![0-9])", _crt464b)]
+            check(
+                not _miss464b,
+                f"Check 464b: 適用中の ACD-1.{_v464b} を題の範囲に含む errata {len(_in464b)} 件すべてを、{_cr464b.name} が引く",
+                (f"Check 464b (ADVISORY): errata {_miss464b} の題が適用している ACD-1.{_v464b} を範囲に含むのに、{_cr464b.name} の条の行が"
+                 " それを引いていない。条の行に「欠陥（errata EN）」と次版の草案での扱いを足す"),
+                blocking=False,
             )
     else:
         # 対象が無いのに黙って skip しない (2026-11-02): 改名・移動を正しく済ませると他の Check は全部緑のまま、

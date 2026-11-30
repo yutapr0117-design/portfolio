@@ -480,6 +480,15 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 464b: 適用中の版の逐条から errata E96 の引用を崩す (E96 → E-96) —— 題の範囲が適用中の版を含む errata を逐条が引かない形"
+            " (2026-11-30 に 1.4 の逐条から 9 件が落ちていた・72 の観測)。file は適用中の ID から導く (確定の日に古い逐条を打ち続けない・479e)",
+    "file": ROOT / "LICENSES" / f"{APPLIED_ID}.clause-reference.md",
+    "find": "**欠陥（errata E96・2026-11-30）**",
+    "replace": "**欠陥（errata E-96・2026-11-30）**",
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 60: ESLint の baseline の marker の名を崩す —— marker が読めなくなると CI の比較の層 (architecture-validation の ESLint の step) が"
             " 止まる前に ADVISORY で知らせる層。2026-11-30 に probe が ADVISORY を帰属できるようになるまで、479 の免除に残っていた",
     "file": ROOT / "docs" / "architecture" / "file-size-budget.md",
