@@ -123,6 +123,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 import hashlib
 import re
 
+from clause_ref_lint import without_clause_numbers
+
 from _lib_dossier import is_against  # register (against) の file の一覧は 1 か所
 
 
@@ -526,6 +528,7 @@ def run(ctx):
                         # 印に数える版は提出対象「以外」の版 (2026-11-29・d7): `1\.[1-9]` は提出対象が 1.0 だった日の形のまま残り、
                         #   提出対象を 1.4 へ替えた後は、提出対象の 1.4 を印に数え (「matched to the ACD-1.4 text」の注で、1.0〜1.3 にだけ
                         #   在る語の引用が黙って通った・週次 probe 46207565674 の SURVIVED)、前の版の 1.0 を印に数えていなかった
+                        _pre = without_clause_numbers(_pre)
                         if re.search(r"(?<![§\d.])(?<![Ss]ection )(?:ACD-)?1\.(?!" + re.escape(_ver472.split(".")[-1]) + r"(?!\d))\d(?!\d)"
                                      r"|\bsuccessor\b|\b(?:1\.\d|the|this|next|current)\s+draft\b|草案|次版", _pre, re.I):
                             _marked472 += 1
