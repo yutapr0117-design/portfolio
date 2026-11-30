@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-precedents.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-08
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較) / LICENSES/PEER-REVIEW-WATCH.md (手続きの観測) / LICENSES/AS-OF.md
 ---
 
@@ -36,6 +36,13 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較) / LICEN
 - ACD-1.0 本文は凍結中（Check 453）。本書は本文ではないので凍結対象外
 - Check 108（mirror 1 対 1）/ Check 459（索引からの到達性）/ Check 461c（last-updated）が縛る
 - **逐語引用は逐語のまま**。引用の忠実性は `BLIND-SPOTS.md` の「逐語引用の忠実性」次元で検査済み
+
+
+### AI-MIT の時系列（2026-11-30）
+
+「提出の翌日に撤回」という見出し・索引の説明を、本文が記録する 3 月 12 日提出・3 月 19 日撤回と区別して訂正した。
+再確認した一次資料は 3 月 12・15・17 日の投稿で、3 月 19 日の撤回原文を今回取得できたとは述べない。
+提出、事前議論への希望、撤回の確認を同じ出来事として扱わない。
 
 ## Change impact
 

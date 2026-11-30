@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.against-2.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/REVIEWERS.md
 ---
 
@@ -19,6 +19,8 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/REVIEWERS.md
 同じ日がもう一度来る。分けた後は 1 冊目が約 534 KB で止まり、この file だけが伸びる。
 
 ## How
+
+#237・#261 の Mulan の日付と日数は、勧告文記載の提出日と公開投稿の日時を区別する。207 日と 217 日の起点を明示し、どちらかを唯一の正式期間としない（2026-11-30、review-outcomes §1.108 の原典照合）。
 
 register の file の一覧は `.github/scripts/_lib_dossier.py` の `AGAINST_FILES` だけが持つ。数える側（460 (e)/(f)/(g)・
 474・491・`sync_stated_counts.py`）は `against_text()` で 2 冊を合わせて読む。分ける日の予行と作業の一覧は同じ file の
