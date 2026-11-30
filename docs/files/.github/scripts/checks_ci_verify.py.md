@@ -24,6 +24,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
 
+Check 489c は `measure_patent_reach.py` の両モードを、条件あり・条件なしに加えて、範囲の空欄・未知の許諾分類・許諾と範囲の不整合でも回す。本文とハッシュが揃っていても、分類の未完了を比較対象 0 として主張を再現したことにしない。
+
 ## Constraints
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
