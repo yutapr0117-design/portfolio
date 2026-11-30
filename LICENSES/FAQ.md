@@ -764,7 +764,7 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 > makes a Dedicator of the person applying it. You are free to keep or remove the tag (Section 10.2).
 > If your changes are under other terms, say so next to the tag. No court has tested this.
 
-**なぜ問うか**: §3 は取り消せず §8 は終了しないので、誤って成立したときの費用が他のライセンスより重い。SPDX のタグは REUSE などの道具が既定で残すので、起きやすい。ACD-1.4 からタグだけでも適用になるので（§16.1・`ACD-1.1-SELF-AUDIT.md` §3v）、この線がタグにも引かれる。
+**なぜ問うか**: 有効に適用された場合、§3 の献呈と §8 の許諾には本文上の撤回・終了の仕組みがない。そのため既存のタグを残して改変版を配るときにも、誰がどの素材に適用したのかを確かめる必要がある。§16.2 は Dedicator が置いたタグを十分な通知とするが、誤って残しただけでも有効な適用が必ず成立し、錯誤などの法上の救済も無いとまでは定めない。成立と法上の救済は **A20** と[法律家への問い 4](QUESTIONS-FOR-COUNSEL.md)に残る。
 
 - **読みの根拠**: §16.1 は *"To apply this Dedication, place a notice"* で、目的の語と「置く」行為の語を持つ。残すことはどちらにも当たらない。寄与の黙示の許諾（inbound=outbound）についても、Pamela Chestek 氏（OSI のライセンス委員会の委員・元委員長。委員会の判断ではない）は *"But implied licenses are narrowly construed and there is also some really weird, underinclusive case law around implied licenses in some circuits in the U.S."* と書いた（`license-discuss` 2025-12-08）—— 上流への寄与の話で、下流で改変して配る人のタグの話ではないが、「残しただけで適用」と扱う読みは黙示の側で、狭く解釈される向きに在る。 **⚠ 同じ通の後段は逆の向き**: 氏は、寄与した人は寄与するときに project の licence の条件を受け入れている（*"When I created my contribution I necessarily accepted the terms of the outbound license"*）と書き、条件を知り、寄与がその条件で許諾されると分かっていたことを、黙示の inbound=outbound と同じ仕組みと述べた。タグを残したまま改変して配る人にこの仕組みを当てれば、改変分を同じ条件で出したと読む側の材料になる（写し: `rounds/2025-12-license-discuss-contributor-clauses-chestek-express-observed.txt`）。
 - **どうすればよいか**: 改変分を別の条件で出すなら、タグの隣にそう書く。書かないと次の読み手には区別できない。
@@ -787,7 +787,7 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 - **外れない通知**: TDM や学習の留保だけを述べる通知、robots の指示、"noai" の meta、ホスティングが既定で付ける信号。どれも「他の条件への割り当て」ではなく、§6.2 は Dedicator の Covered Rights と特許請求項に関する限り、それを Reservation として読まない。§6.3 は Dedicator 自身が後から置いた Reservation も撤回する。
 - **なぜこう決めたか**: 留保だけの通知で素材が外れると読めると、サイト全体に置いた robots の AI 拒否まで「狭い通知」になり、§6 の約束が通知 1 つで外れる。自動化システムが判定できない許可は、学ばれるための作品にとっては許可でない、という §6.5 の理由にも反する。
 - **1.0 では**: 1.0 には「狭い通知」の文が無い。ACD-1.0 の通知が `corpus/` を含む素材に付いていれば、`corpus/` は Work で、そこに置いた opt-out は §6.2 により Reservation と読まれず、§6.3 により撤回される。通知の範囲を `corpus/` の外に限っても、§1.2 の *"in whole or in part"* により素材全体が Work と読まれうる（errata E61・1.4 草案で外した）。1.0 で `corpus/` を確実に外すには、範囲を限るだけでなく、`corpus/` が別の条件に属することを明示する（他のライセンスを名指すか、すべての権利の留保を置く）。E61 自体は害が確実だとは言っていない（*"to which"* と表示の範囲は逆を指す）ので、ここも「読まれうる」に留める（portfolio-aa の指摘で 2026-11-10 に足した）。
-- **⚠ 逆側**: opt-out だけで外れると思って置いた Dedicator には、学習への献呈が取り消せない形で起きる（§2.2）。EU の Dedicator は opt-out を「外す標準の手段」と考えがちなので、この罠は現実にありうる。この項はその緩和のために置いている。
+- **⚠ 逆側**: 有効な適用の範囲に含まれる素材については、opt-out だけを置いても本文上の除外にはならず、§2.2 は撤回の仕組みを置かない。ただし、opt-out で除外したつもりの人にも有効な適用が成立したか、錯誤について法上の救済があるかは別の問いである（**A20**・法律家への問い 4）。この項は通知の本文上の扱いを説明するもので、誤認があっても必ず撤回不能の献呈が成立するとの判断ではない。
 - **一度出した素材は戻らない**: 後から別の条件の通知を置いても、既に ACD で出した素材は戻らない（§2.2）。受領者からは、どちらの通知が先かが見えにくいことがある。
 
 **これは法律の助言ではない。** 法的レビューは受けていない。
