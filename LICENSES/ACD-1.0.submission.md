@@ -153,7 +153,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 
 ---
 
-### B.0 Facts for the owner's message (**1,876 words**, measured 2026-11-29 from the line after this heading to §B.1; **material, not a message to send**)
+### B.0 Facts for the owner's message (**1,887 words**, measured 2026-11-30 from the line after this heading to §B.1; **material, not a message to send**)
 
 > **This is not a message.** It is a list of facts and sources, drafted by an AI, for the owner to draw on when he writes his own message to `license-review` in his own words (B14, gate 0 of `REVISION-PROTOCOL.md`). It has no greeting, no first-person sentences and no signature, on purpose. Decision 3b of the five (2026-11-23, 5/0/0) replaced the letter that stood here; that letter, drafted for ACD-1.0, is kept as a record in the history of this file at commit `87c52107474d` and is not to be sent.
 
@@ -226,7 +226,7 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 - ACD-1.0 was posted on 2026-08-26, and a narrower question on 2026-09-06; as of the last check (`REVIEWERS.md`, Status) neither had a reply in the public archive. A short request to discuss ACD-1.1, sent on 2026-09-17, was rejected in moderation (`LICENSES/FROZEN.md`, POSTING-NOTE; `ACD-1.0.against.md` #215), and at least three of the project's posts in all were rejected. **No version after 1.0 has reached the list.**
 - Note for the writer, not a statement to send: do not present the silence as agreement (`ACD-1.0.against.md` #109).
 - The changes from 1.0 to 1.4 are mostly defects found in the project's own review, some found by reviewers outside the list, and one a question put to the list and not answered: re-count by origin from `ACD-1.0.errata.md` on the day.
-- ACD-1.4 is the text submitted and does not change while it is under review: it is pinned by SHA-256, and a defect found in it is recorded (`ACD-1.0.errata.md`, `ACD-1.1-SELF-AUDIT.md`) rather than repaired in place. The list's practice is that a text under review is not edited; a change is made by withdrawing and resubmitting, after the comments have been collected (Pamela Chestek, a Licensing Committee member and former chair, on `license-review` 2026-03-15, the AI-MIT thread).
+- ACD-1.4 is the selected submission target and has not been submitted to `license-review`. It is already frozen and will remain unchanged throughout any future review: it is pinned by SHA-256, and a defect found in it is recorded (`ACD-1.0.errata.md`, `ACD-1.1-SELF-AUDIT.md`) rather than repaired in place. The list's practice is that a text under review is not edited; a change is made by withdrawing and resubmitting, after the comments have been collected (Pamela Chestek, a Licensing Committee member and former chair, on `license-review` 2026-03-15, the AI-MIT thread).
 - Where the case against approval is collected, adverse items first: `LICENSES/REVIEWERS.md`.
 
 ---
@@ -321,7 +321,7 @@ in §B.0.
 
 ---
 
-## E. Addendum (2026-08-26) — disclosures that section B does not contain
+## E. Addendum (2026-08-26) — disclosures added after the original section B
 
 Section B was written before the text was frozen and before the anticipated-objection
 dossier existed. Reviewing the two against each other surfaced one disclosure that the
@@ -332,8 +332,11 @@ gave has been carried out (2026-09-06).** It said "Section B is not rewritten he
 may already have been sent — or fold it into section 5 if section B has not gone out yet."
 Section B has *not* gone out: what is open is a thread on `license-discuss`, nothing has been
 submitted to `license-review`, and CI enforces that statement against a single source
-(Check 458). So the condition for folding was satisfied and **E.1 now also appears, in shorter
-form, inside section 5 — the part that would actually be sent.**
+(Check 458). The disclosure was therefore folded into section 5 of the then-current letter
+on 2026-09-06. **That letter is now historical:** on 2026-11-23 it was replaced by facts for
+an owner-written message, not a message to copy. The current disclosure is in **§B.0, item 1**.
+This addendum records how the omission was found and closed; neither the old reference to
+section 5 nor the quoted instruction above authorises sending AI-drafted text (B14).
 
 **Why that mattered.** Left as it was, the message a reviewer receives would not have said that
 the licence was drafted autonomously by an AI, while the repository's own adverse list calls
