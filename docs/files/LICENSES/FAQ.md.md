@@ -83,6 +83,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 - 実際に質問が来たら追記する。**C の逆引き表も同時に更新すること**（入口が古いと本文が増えても届かない）。
 - SPDX へ登録された時点で A10 / A11 / B3 は書き換えが必要になる。
+- A22・A23・A26 は、実装コードの制作過程と第三者資料の権利を区別する。`LICENSES/rounds/` の除外は root `LICENSE` と `REUSE.toml` に合わせ、AI による実装を全ファイルの権利帰属の証明にしない。
 
 ## Audience-specific notes
 
