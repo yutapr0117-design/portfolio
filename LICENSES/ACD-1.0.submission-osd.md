@@ -226,8 +226,8 @@ is the OSI stating that saying nothing about patents is a risk, which is the cas
 
 **The decision this answers.** On 15 September 2023 the OSI Board declined the four Mulan Open
 Works Licenses. The recommendation carried to the Board did not find any Open Source Definition
-failure. It reads: *"Resolved that it is the opinion of the OSI that the licenses, **as open
-culture licenses, are not appropriate for OSI approval**."* The rationale quotes the licences'
+failure. It reads: [*"Resolved that it is the opinion of the OSI that the licenses, **as open
+culture licenses, are not appropriate for OSI approval**."*](rounds/2023-02-license-review-mulanowl-open-works-observed-5of11.txt#L737-L738) The rationale quotes the licences'
 own definition — *"a written work, a musical work, a fine art work, an architecture work, a
 photographic work, **an audiovisual work**, a graphic work, and a model work"* — and concludes
 that *"open culture licenses are outside the purview of the Open Source Initiative."*
