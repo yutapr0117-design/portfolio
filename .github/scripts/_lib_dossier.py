@@ -465,14 +465,22 @@ def backfill_table_misses(licenses_dir: Path) -> tuple[int, list[str], list[str]
 
 # ── 提出対象の版 (2026-11-23・議題 3 の下ごしらえ・fc) ───────────────────────────
 def submission_target_version(licenses_dir: Path) -> str:
-    """submission.md の `<!-- SUBMISSION-TARGET: ACD-x.y -->` の版 ("1.0" など)。読めなければ "1.0"。
+    """submission.md の一意で正しい `<!-- SUBMISSION-TARGET: ACD-x.y -->` の版。読めなければ止める。
 
     §4c の機械監査の表 (定義語・節・非 ASCII・記述子の条の参照・逐条の行) を照らす 460 (i)・(n) と 498 (d) は、ACD-1.0.txt と
     ACD-1.0.machine.json を名で読んでいた。提出対象を 1.4 へ切り替えると、表を 1.4 で測り直しても照合だけが 1.0 を見続ける。
     """
     sm = licenses_dir / "ACD-1.0.submission.md"
-    m = re.search(r"<!--\s*SUBMISSION-TARGET:\s*ACD-(\d+\.\d+)\s*-->", sm.read_text(encoding="utf-8")) if sm.exists() else None
-    return m.group(1) if m else "1.0"
+    try:
+        text = sm.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise SystemExit(f"ERROR: {sm.name} の SUBMISSION-TARGET を読めない: {exc}") from exc
+    starts = list(re.finditer(r"<!--\s*SUBMISSION-TARGET(?=[:\s]|-->|$)", text))
+    matches = list(re.finditer(r"<!--\s*SUBMISSION-TARGET:\s*ACD-(\d+\.\d+)\s*-->", text))
+    if len(starts) != 1 or len(matches) != 1 or starts[0].start() != matches[0].start():
+        raise SystemExit(f"ERROR: {sm.name} の SUBMISSION-TARGET は正しい marker がちょうど1つ必要 "
+                         f"(開始 {len(starts)}・正しい形 {len(matches)})。提出対象の版を推測しない")
+    return matches[0].group(1)
 
 
 # ── register の英語の索引の "Other side:" の欄 (Check 503・2026-11-23 の議題 7・5/0/0) ─────────────

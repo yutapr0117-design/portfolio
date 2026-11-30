@@ -209,7 +209,7 @@ def main(argv: list[str]) -> int:
             return 1
         print(f"self-test: {res.attempted} passed")
         return 0
-    version = argv[argv.index("--version") + 1] if "--version" in argv else submission_target_version(L)
+    version = argv[argv.index("--version") + 1] if "--version" in argv else None
     to_v = None
     if "--map" in argv:
         m = re.fullmatch(r"(1\.\d+)-(1\.\d+)", argv[argv.index("--map") + 1])
@@ -217,6 +217,8 @@ def main(argv: list[str]) -> int:
             print("--map は 1.4-1.5 の形で、--version と一緒には使わない")
             return 2
         version, to_v = m.group(1), m.group(2)
+    if version is None:
+        version = submission_target_version(L)
     out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else None
     skip = {argv.index(o) + 1 for o in ("--version", "--out", "--map") if o in argv}
     named = [Path(a).resolve() for i, a in enumerate(argv) if not a.startswith("--") and i not in skip]

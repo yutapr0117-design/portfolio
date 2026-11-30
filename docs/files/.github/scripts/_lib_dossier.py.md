@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_dossier.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md (不利な事実の register) / docs/architecture/file-size-budget.md (Check 495 のバイトの予算)
 ---
 
@@ -36,11 +36,13 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 
 ## Constraints
 
+- `submission_target_version()` は submission.md の正しい `SUBMISSION-TARGET` 宣言がちょうど1つある場合だけその版を返す。欠落・不正・同じ値を含む重複・読込失敗では、出典を明示したエラーで停止する。旧版1.0や最初の宣言を既定として選ばない。提出対象の本文や条が実在するかは従来どおり呼出側が確認する。
 - 一覧の順は #N の順と同じにする（#N の参照の解決は番号で行う）。
 - `startswith("ACD-1.0.against")` で名前を見ている所（472e の除外・`find_quote_retractions.py`）は、2 つ目の file 名がその接頭辞を持つ限りそのまま働く。
 
 ## Change impact
 
+- `probe_submission_target.py` の一時資料24対照で、宣言の検証と `paraphrase_sheet.main()` の実出力を確認する。明示した `--version` / `--map` は提出対象の既定値に依存せず使え、不明な既定値で表を書き出さない。
 - 2 つ目の file を足すときは、同じ PR で mirror doc（Check 108）・索引からの導線（Check 459）・バイトの予算の行（Check 495）を足す。
 
 ## Audience-specific notes
