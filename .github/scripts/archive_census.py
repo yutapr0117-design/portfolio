@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """OSI 両リストのアーカイブ全数から、スレッド単位の基準率を出す。
 
-**CI には入れない** —— 外部フォーラムの定期取得は壊れやすい (CLAUDE.md §7)。
+**外部取得・実アーカイブ測定は CI に入れない** —— 定期取得は壊れやすい (CLAUDE.md §7)。
+CI は隔離した合成2通の件名読取だけを対照にする。
 手で走らせる道具で、キャッシュ先は `DOSSIER_ARCHIVE_CACHE` と同じ形の
 `<list>-<YYYY>-<Month>.txt` を並べたディレクトリ。
 
@@ -29,7 +30,7 @@ DIGEST = re.compile(r"^license-(discuss|review) digest, vol ")
 
 def unfold(lines, i):
     """折り返しを畳んでヘッダ値を返す。"""
-    val = lines[i].split(": ", 1)[1] if ": " in lines[i] else ""
+    val = lines[i].partition(":")[2].lstrip(" \t")
     j = i + 1
     while j < len(lines) and lines[j][:1] in (" ", "\t"):
         val += " " + lines[j].strip(); j += 1
@@ -55,7 +56,9 @@ def parse(p):
             if cur: out.append(cur)
             cur = {"s": ""}; inhdr = True; i += 1; continue
         if inhdr and not l.strip(): inhdr = False
-        if inhdr and cur is not None and not cur["s"] and l.startswith("Subject: "):
+        # RFC 5322: header names are case-insensitive; FWS is optional after the colon.
+        # Historical archives may also use obs-subject's whitespace before the colon.
+        if inhdr and cur is not None and not cur["s"] and re.match(r"^Subject[ \t]*:", l, re.I | re.A):
             cur["s"], i = unfold(lines, i); continue
         i += 1
     if cur: out.append(cur)
