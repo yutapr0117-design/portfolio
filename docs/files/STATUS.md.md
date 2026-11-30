@@ -1,7 +1,7 @@
 ---
 file: STATUS.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-10
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/generate_status.py (generator) / Check 121
 ---
 
@@ -41,6 +41,7 @@ Check 121                 # generator を import し build_status() と byte 一
 ## Constraints
 
 - **手で編集しない**（全文機械生成。手編集は Check 121 で fail）
+- 段6bは提出対象の版の投稿記録を表示する。適用版や別草案の記録を代用せず、提出可否はゲートの判定に委ねる。
 - **Check 121**: regenerate-compare で鮮度を BLOCKING 強制
 - **Check 108**: 全 tracked file の docs/files mirror bijection（本ファイルがその mirror）
 
