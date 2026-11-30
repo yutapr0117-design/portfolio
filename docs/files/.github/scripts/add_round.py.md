@@ -2,7 +2,7 @@
 file: .github/scripts/add_round.py
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-11-30
-canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/sync_stated_counts.py (ドシエの語数・件数を書き直す)
+canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/sync_stated_counts.py (runbook §9 の数を書き直す)
 ---
 
 # .github/scripts/add_round.py
@@ -21,6 +21,13 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 6. 新しい写し・mirror と、行を追加した在庫表の分冊を `git add` し、`sync_stated_counts.py --apply` で runbook §9 の追跡ファイルの数を書き直す。
 
 `--dry-run` は何も書かない。
+
+`--sender` は MIME encoded-word の表示名を復号してから照合する。保存済みの curl の通の
+`Christoph_R=C3=B6th` と Open Logistics の通の Q / B 符号化表示名は、そのままの文字列では
+本人の名前に一致しなかった。照合にだけ `census_decision_statements.decode_sender` を使い、
+記録へ保存する通のヘッダ・本文は変更しない。アドレスと平文名の部分一致も保つ。
+`python3 .github/scripts/add_round.py --sender-self-test` は架空の差出人ヘッダだけでこの境界を確かめ、
+Check 489 が毎回実行する（書込み・原典の取得は行わない）。
 
 2026-11-15 の 2f の検証で 3 点を直した。
 
