@@ -263,12 +263,20 @@ determine whether Section 3 is effective in any jurisdiction."
 
 *(Note 2026-11-01: the quotations in this paragraph are ACD-1.0's §4.4. The successors say the same thing more directly — ACD-1.2, ACD-1.3 and the 1.4 draft: "is granted independently of Section 3, and not as a fallback for it: it takes effect whether or not Section 3 does" (2026-11-23: the frozen ACD-1.4 ends that sentence "it is granted whether or not Section 3 is effective") — and ACD-1.1 removed "redundant but not void" as an overstatement (errata E11). When this paragraph is rewritten for the version actually submitted, quote that version.)*
 
-That construction is stronger than a fallback, and the difference matters to this question. A
-fallback invites the argument that the licence exists only if and when a court first finds the
-dedication ineffective — leaving open who decides, under which law, and what the recipient may
-rely on meanwhile. §4.1 grants outright: worldwide, royalty-free, non-exclusive, irrevocable, perpetual,
-sublicensable, transferable, "subject to no condition of any kind" (§4.3). In every jurisdiction the recipient
-holds a licence on its own terms, and holds it without having to resolve anything about §3.
+That differs from the fallback in [CC0 §3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en#s3):
+CC0 grants to the extent its waiver is judged invalid or ineffective, but also makes the licence
+effective as of the date CC0 was applied. If the licence is itself judged invalid or ineffective,
+it preserves the remainder and records the Affirmer's promise not to exercise remaining Copyright
+and Related Rights in the Work or assert associated claims contrary to its stated purpose. CC0
+does not require the recipient to decide first whether the waiver failed. Who may make the judgment, under which law, and how those provisions take effect
+remain questions; the fallback wording alone does not establish a period without permission
+while a recipient waits for a court ruling.
+
+ACD-1.0 §4.1 instead states its grant without a waiver-failure condition: worldwide, royalty-free,
+non-exclusive, irrevocable, perpetual, sublicensable, transferable, "subject to no condition of any
+kind" (§4.3). The text does not make that grant depend on resolving §3's effect. Whether the grant
+is effective in a particular jurisdiction remains a question of its law, not a result established
+by choosing this structure over CC0's.
 
 **There is precedent for reviewing exactly this hybrid.** The Unlicense — an attempt at a public
 domain dedication that also uses licence-grant wording — was submitted in March 2020 and
