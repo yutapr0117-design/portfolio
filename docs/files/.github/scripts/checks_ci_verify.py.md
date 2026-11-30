@@ -26,6 +26,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
+Check489はgap比較の手読本文hashの対照も実行する。同じIDの本文変更、集合の追加・欠落、file欠落、不正な固定値を拒否し、同一本文は通す。外部取得や実censusの書換えは行わない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
