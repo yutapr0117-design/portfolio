@@ -37,6 +37,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Audience-specific notes
 
+Check 489 は mutation runner の中断対照も実行する。`mutation_interrupt_selftest.py` は一時 repository の一時ソースだけを変更し、SIGTERM / SIGINT の後に子検査が停止してから復元されることを確認する。
+
 ### For AI agents（次担当）
 - 役割タグ: `check-split`, `ci`, `verify-chain`, `phase30`
 - 残ターゲット（freevars4-clean）: 341-343(3) / 349(1) / 357-359(3)。以降は ctx-enrich（style/html glob）か helper 同梱が必要（handoff §0 参照）。

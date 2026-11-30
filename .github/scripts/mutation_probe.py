@@ -45,8 +45,8 @@ if sys.version_info < (3, 10):
 
 import os
 import re
-import subprocess
 from pathlib import Path
+from _lib_mutation_interrupt import check_interrupted, run_command, run_probe
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECK = ROOT / ".github" / "scripts" / "check_repository_consistency.py"
@@ -76,11 +76,9 @@ def run_gate(only: str | None = None) -> tuple[int, str]:
     env = dict(os.environ)
     if only:
         env["CHECK_ONLY_MODULE"] = only
-    r = subprocess.run(
+    r = run_command(
         [sys.executable, str(CHECK)],
         cwd=str(ROOT),
-        capture_output=True,
-        text=True,
         env=env,
     )
     return r.returncode, (r.stdout or "") + (r.stderr or "")
@@ -110,7 +108,7 @@ def touched_files(base: str = "origin/main") -> set[str]:
     names = set()
     for args in (["git", "diff", "-z", "--name-only", f"{base}...HEAD"], ["git", "diff", "-z", "--name-only"],
                  ["git", "diff", "-z", "--name-only", "--cached"]):
-        r = subprocess.run(args, cwd=str(ROOT), capture_output=True, text=True)
+        r = run_command(args, cwd=str(ROOT))
         names |= {p for p in r.stdout.split("\0") if p}   # -z: 非 ASCII の path を引用符で返させない (Check 434c)
     return names
 
@@ -233,7 +231,7 @@ def js_syntax_error(suffix: str, text: str) -> str | None:
         fh.write(text)
         tmp = fh.name
     try:
-        r = subprocess.run(["node", "--check", tmp], capture_output=True, text=True)
+        r = run_command(["node", "--check", tmp])
     finally:
         os.unlink(tmp)
     if r.returncode == 0:
@@ -258,11 +256,9 @@ def run_e2e_test(pattern: str) -> int:
     # (447ms → 39ms)。probe は e2e を mutation ごとに起動するため所要短縮の効果も大きい。
     # probe は screenshot test を実行しないので、実フォントを要する制約はここには無い。
     probe_env = {**os.environ, "MUTATION_PROBE": "1", "E2E_HERMETIC": "1"}
-    r = subprocess.run(
+    r = run_command(
         ["npx", "playwright", "test", "--config=playwright.config.cjs", "-g", re.escape(pattern)],
         cwd=str(ROOT),
-        capture_output=True,
-        text=True,
         env=probe_env,
     )
     LAST_E2E_OUT = (r.stdout or "") + (r.stderr or "")
@@ -310,6 +306,7 @@ def main() -> int:
           f"(shard {_shard}/{_shards})...\n")
     _t0c = time.monotonic()
     for m in _targets:
+        check_interrupted()
         f: Path = m["file"]
         original = f.read_text(encoding="utf-8")
         mutated = apply_mutation(m, original)
@@ -397,6 +394,7 @@ def main() -> int:
               else f"All {len(_targets)} {_kind} in shard {_shard}/{_shards}")
     if _license or _shards > 1 or "--touched" in sys.argv:
         _scope += f" (of {len(MUTATIONS)} total)"
+    check_interrupted()
     print(f"{_scope} were caught by the safety net. Net is healthy. ✓")
     return 0
 
@@ -465,6 +463,7 @@ def e2e_main() -> int:
     #   「そろそろ分割数を上げる時期だ」と気付ける。
     _t0 = time.monotonic()
     for m in _targets:
+        check_interrupted()
         f: Path = m["file"]
         original = f.read_text(encoding="utf-8")
         if m["find"] not in original:
@@ -536,6 +535,7 @@ def e2e_main() -> int:
     _scope = (f"All {len(_targets)} behavior mutations" if _shards == 1
               else f"All {len(_targets)} behavior mutations in shard {_shard}/{_shards} "
                    f"(of {len(E2E_MUTATIONS)} total)")
+    check_interrupted()
     print(f"{_scope} were caught by the e2e net. Net is healthy. ✓")
     return 0
 
@@ -546,5 +546,5 @@ if __name__ == "__main__":
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
         print(__doc__ or 'mutation_probe.py (docstring なし)')
         _sys_help.exit(0)
-    sys.exit(e2e_main() if "--e2e" in sys.argv else main())
+    sys.exit(run_probe(e2e_main if "--e2e" in sys.argv else main))
 

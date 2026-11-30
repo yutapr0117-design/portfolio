@@ -1,0 +1,148 @@
+"""Mutation runner cancellation: stop child checks before unwinding source restoration.
+
+Signal handlers only record a request. Raising from a signal handler could interrupt
+the very write that restores the source. Child waits and verdict boundaries instead
+raise ProbeInterrupted at stable points; repeated signals cannot cut cleanup short.
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import signal
+import subprocess
+import time
+
+
+_requested: int | None = None
+
+
+class ProbeInterrupted(BaseException):
+    """Cancellation is not a failed test and must not become a caught mutation."""
+
+    def __init__(self, signum: int):
+        self.signum = signum
+
+
+def check_interrupted() -> None:
+    if _requested is not None:
+        raise ProbeInterrupted(_requested)
+
+
+def _proc_state(pid: int) -> tuple[int, int, str] | None:
+    """Linux parent / start-time / state; start-time prevents signalling a reused PID."""
+    try:
+        fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+        return int(fields[1]), int(fields[19]), fields[0]
+    except (FileNotFoundError, ProcessLookupError, PermissionError, ValueError, IndexError):
+        return None
+
+
+def _descendants(parent: int) -> dict[int, int]:
+    # Playwright starts browsers / web servers in separate process groups. Keep
+    # their identities before terminating the parent that would otherwise orphan them.
+    states = {}
+    for path in Path("/proc").glob("[0-9]*"):
+        state = _proc_state(int(path.name))
+        if state is not None:
+            states[int(path.name)] = state
+    found = {parent: states[parent][1]} if parent in states else {}
+    parents = {parent}
+    while True:
+        children = {pid for pid, (ppid, _, _) in states.items() if ppid in parents and pid not in parents}
+        if not children:
+            return found
+        found.update({pid: states[pid][1] for pid in children})
+        parents.update(children)
+
+
+def _live(known: dict[int, int]) -> list[int]:
+    return [pid for pid, started in known.items()
+            if (state := _proc_state(pid)) is not None and state[1] == started and state[2] != "Z"]
+
+
+def _signal_pid(pid: int, sig: int) -> None:
+    try:
+        os.kill(pid, sig)
+    except ProcessLookupError:
+        pass
+
+
+def _stop_child(proc: subprocess.Popen) -> None:
+    known = _descendants(proc.pid)
+    if os.name == "posix":
+        try:
+            os.killpg(proc.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+    elif proc.poll() is None:
+        proc.terminate()
+    for pid in _live(known):
+        _signal_pid(pid, signal.SIGTERM)
+    deadline = time.monotonic() + 1.0
+    while _live(known) and time.monotonic() < deadline:
+        known.update(_descendants(proc.pid))
+        time.sleep(0.02)
+    if os.name == "posix":
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    elif proc.poll() is None:
+        proc.kill()
+    for pid in _live(known):
+        _signal_pid(pid, signal.SIGKILL)
+    # Reap the direct child and drain its pipes before the caller restores source.
+    proc.communicate(timeout=5)
+    deadline = time.monotonic() + 1.0
+    while _live(known) and time.monotonic() < deadline:
+        time.sleep(0.02)
+    if _live(known):
+        raise RuntimeError("interrupted checker children did not stop; probe has no verdict")
+
+
+def run_command(args, *, cwd=None, env=None):
+    """subprocess.run's captured-output form, with cooperative cancellation."""
+    check_interrupted()
+    with subprocess.Popen(args, cwd=cwd, env=env, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, text=True,
+                          start_new_session=os.name == "posix") as proc:
+        try:
+            while True:
+                check_interrupted()
+                try:
+                    stdout, stderr = proc.communicate(timeout=0.1)
+                    check_interrupted()
+                    return subprocess.CompletedProcess(args, proc.returncode, stdout, stderr)
+                except subprocess.TimeoutExpired:
+                    continue
+        except BaseException:
+            _stop_child(proc)
+            raise
+
+
+def run_probe(entry) -> int:
+    """Install handlers only around a CLI run, then restore the caller's handlers."""
+    global _requested
+    prior_request = _requested
+    _requested = None
+    signals = (signal.SIGINT, signal.SIGTERM)
+    previous = {sig: signal.getsignal(sig) for sig in signals}
+
+    def request(signum, _frame):
+        global _requested
+        if _requested is None:
+            _requested = signum
+
+    try:
+        for sig in signals:
+            signal.signal(sig, request)
+        result = entry()
+        check_interrupted()
+        return result
+    except ProbeInterrupted as exc:
+        print(f"INTERRUPTED: {signal.Signals(exc.signum).name}; child checks stopped and mutation cleanup completed. No probe verdict.")
+        return 128 + exc.signum
+    finally:
+        for sig, handler in previous.items():
+            signal.signal(sig, handler)
+        _requested = prior_request
