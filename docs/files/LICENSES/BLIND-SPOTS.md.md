@@ -1,7 +1,7 @@
 ---
 file: LICENSES/BLIND-SPOTS.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-09-05
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/REVISION-PROTOCOL.md / LICENSES/READY-TO-SUBMIT.md
 ---
 
@@ -26,6 +26,8 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/REVISION-PROTOCOL.md / LIC
 「どう見つけたか」のほうが引き継ぐ価値が高い**。
 
 ## How
+
+往復数から主題上の適格性を推定した旧説明は、Mulan の審査と不承認を反例として訂正した（2026-11-30）。過去の問いと測定の記録を残し、関与、正式な不承認の確認状態、承認対象としての判断を別々に確かめる。
 
 使い終わった次元（10 種）と、まだ使っていない候補（10 種）を表と箇条書きで並べる。
 **候補に優先順位を付けない** —— 付けると、付けた根拠のほうが先に古くなる。
