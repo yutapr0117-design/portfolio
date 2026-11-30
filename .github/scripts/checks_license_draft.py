@@ -93,7 +93,8 @@ import re
 
 
 from _lib_draft_markers import EFFECT_MARKERS_468U, TEXT_RULE_LEADS, clause_by_lead, state_hits  # 一覧は _lib_draft_markers.py (measure_clause_overlap.py --guard と共有)
-from _lib_dossier import errata_draft_quote_misses, dossier_draft_quote_misses, errata_text  # 草案の逐語の照合 (468w / 468a)
+from _lib_dossier import (errata_draft_quote_misses, dossier_draft_quote_misses, errata_text,
+                          _draft_quote_present, _quote_body, _parts)  # 草案の逐語 (468w / 468a / 468x)
 from _lib_draft_counts import with_changes, bullet_components, changelist_table_total, clause_map, clause_map_bad, defined_term_uses, errata_list_mismatch, materials_0d_mismatches, draft_has_changes  # 468n / 468s / 定義語 / 468i / §0d
 from _lib_clause_map import clause_map_self_test
 
@@ -787,7 +788,7 @@ def run(ctx):
         #   採った日の文を「1.4 draft」として引き続け、10 件がいまの草案に無かった (PR 2801 / 2804 / 2806 で
         #   "as adopted on YYYY-MM-DD" へ直した)。照合先は、その版の草案が作業中ならその草案、凍結済みなら凍結した
         #   本文 (確定の日に向け直す作業が無い)。"draft" の後 200 字以内の最初の *"…"* を取り、"…" で切った
-        #   15 字を超える断片がすべて在ること。"as adopted"・行番号 ("line 280")・"earlier version" の説明は除く
+        #   全断片が本文に同じ順序・単語境界で在ること。"as adopted"・行番号 ("line 280")・"earlier version" の説明は除く
         _n468w, _miss468w = errata_draft_quote_misses(ROOT / "LICENSES", _dr468)   # 照合は _lib_dossier.py (468a と共有)
         if not _n468w:
             _bad468.append("468w: errata から「N.M draft」の後の逐語を 1 件も読めない (読めないまま黙らせない)")
@@ -835,7 +836,7 @@ def run(ctx):
                                 [_q for _e, _q in _sp if re.match(r"\s*を(?:[^。|]{0,12})?(?:外|削|消|落と)", _w[_e:])]))
         # 本文 (区切り線の後) だけで照らす (2026-11-23・fc): _t468 は冒頭の変更の一覧 (CHANGES-ACD-N.M.txt) も含み、一覧は After を
         #   逐語で引くので、本文から After が消えても一覧の引用で「在る」になり、468x は鳴らなかった (1.5 の T135 の mutation で実測)
-        _flat468x = " ".join(_t468.split(_sep468, 1)[-1].split())
+        _flat468x = _quote_body(_t468)
         _n468x, _miss468x = 0, []
         for _k, (_key, _row, _bef, _aft, _rem) in enumerate(_parsed468x):
             _later = " ".join(" ".join(_p[2]) for _p in _parsed468x[_k + 1:])
@@ -843,9 +844,11 @@ def run(ctx):
             _marked = any(_m in _row for _m in _mk468x)
             for _a in _aft:
                 _n468x += 1
-                _lack = [_y for _y in (_nm468x(_z) for _z in re.split(r"…|\.\.\.", _a)) if len(_y) > 15 and _y not in _flat468x]
-                if _lack and not all(_y in _later for _y in _lack) and not _marked:
-                    _miss468x.append(f"{_key[:30]}: {_lack[0][:50]!r}")
+                _a = _nm468x(_a)
+                _lack = [_y for _y in _parts(_a) if not _draft_quote_present(_y, _flat468x)]
+                _chained = bool(_lack) and all(_draft_quote_present(_y, _later) for _y in _lack)
+                if not _draft_quote_present(_a, _flat468x) and not _chained and not _marked:
+                    _miss468x.append(f"{_key[:30]}: {(_lack[0] if _lack else _a)[:50]!r}")
             _nums = re.findall(r"§(\d+\.\d+)", _key)
             for _r in _rem:
                 _q = _nm468x(_r)
