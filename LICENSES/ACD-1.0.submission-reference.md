@@ -666,7 +666,7 @@ reusable licence should not do (2019-02-11). Measured against them:
 | *"hard code a specific person/company as being the licensor and the code base being licensed"* | **Clear** — §16.3; the first grep above returns 0 and the second finds only the adopter's own notice blank in §16.1 |
 | *"hard code the licensor being in an **unreasonably privileged position**"* | **Clear in ACD-1.0, at the cost of errata E14; not clear from 1.1 on. See below** |
 | *"required significant changes or modifications to the license text to be used by others"* | **Clear** — adoption requires no edit at all |
-| *"if only the company sponsoring the license is capable of **complying**"* | **Clear, and this is the strongest of the four** — §10.1 imposes no condition, so there is no one who can fail to comply |
+| *"if only the company sponsoring the license is capable of **complying**"* | §10.1 imposes no condition on a recipient in that capacity. The Dedicator’s promises in §§5 and 12 are not limited to a named company; they still call for compliance by whoever undertakes them. **Corrected 2026-11-30:** this row said no one could fail to comply, which erased those promises. This answers the identity restriction in the question; it does not prove their legal enforceability |
 
 **Why ACD-1.0 clears it, and what that costs — stated here rather than left to be found.**
 ACD-1.0's §16.4 forbids distributing a *modified text* under the name "Autonomous Commons
