@@ -139,14 +139,18 @@ narrow band where those assumptions fail together.
 asks for no signature: an unsigned notice applies it (Section 16.2 of ACD-1.4; 1.5 draft Section 10.2). But a signed, dated
 writing that identifies the Work can help where the law asks for one signature:
 
-- **United States.** A non-exclusive licence prevails over a later transfer of copyright ownership
-  only if it is evidenced by a signed writing (17 U.S.C. §205(e); another AI, Muse, says it checked the wording against
-  uscode.house.gov; no copy is kept in `rounds/`, and we have not checked it), and the licence was taken
-  before the transfer was executed, or in good faith before the transfer was recorded and without
-  notice of it. The licence itself need not be recorded, and dating a public notice does not, by
-  itself, establish when a particular recipient obtained the licence. A signed application is
-  therefore the route by which the §4.1 licence can prevail over a later transferee under that
-  statute. On the history Muse reports (we have not read the sources), the signed-writing requirement
+- **United States.** [17 U.S.C. §205(e)](https://www.copyright.gov/title17/92chap2.html) says a
+  non-exclusive licence prevails over a conflicting transfer of copyright ownership if it is evidenced
+  by a writing signed by the owner of the licensed rights or the owner's duly authorised agent, and
+  the licence was taken either before the transfer was executed, or in good faith before it was
+  recorded and without notice of it. The official text and the extract in
+  `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt` have been compared. The statute states sufficient
+  conditions for priority; this does not establish that every unsigned licence loses to a
+  transferee. Other defences and their application to ACD remain separate questions. The licence
+  itself need not be recorded, and dating a public notice does not, by itself, establish when a
+  particular recipient obtained the licence. A signed application may supply the writing this
+  statutory route requires; signing alone does not establish priority. On the history Muse reports
+  (we have not read the sources), the signed-writing requirement
   was not in the 1965 bill: in 1967 the House committee, while recognising that transferees have
   practical problems with outstanding non-exclusive licences, concluded that the burdens of any
   requirement to record them would outweigh the limited advantages, and accepted a proposal of
