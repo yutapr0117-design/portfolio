@@ -274,7 +274,7 @@ being appropriate for review is not approval.
 
 **OSI's Executive Director went further in 2024**: such documents [*"may apply, not just to copyrighted software,
 but to non-software artifacts like datasets, documentation, and model parameters"*](rounds/2024-09-01-license-review-maffulli-ai-terms-observed.txt#L18-L20), and the chair of the Committee
-said *"the documents may assure the necessary rights through the use of legal mechanisms other than a license"*
+said [*"the documents may assure the necessary rights through the use of legal mechanisms other than a license"*](rounds/2024-09-10-license-review-chestek-other-mechanisms-observed.txt#L39-L41)
 (`license-review`, 2024-09-01 and 2024-09-10). That was said of OSAID terms, and it is not a published rule.
 
 ### 3e. Pre-flight: would the FSF and Debian accept it as well? (2026-11-15)
