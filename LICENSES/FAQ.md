@@ -96,6 +96,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A distributor joins patent litigation against someone other than the Dedicator. Must its downstream engineers stop exercising the ACD patent licence? Section 8.2 expressly covers commencement of or participation in patent litigation against the Dedicator or anyone else. Such participation supplies no ACD termination trigger. The separate question whether a particular claim or act was ever licensed remains open. [§8.2](ACD-1.4.txt#L397-L405)
 
+**適用例（ACD-1.4）**　配布者が第三者との特許訴訟に参加しても、§8.2 により、その参加を理由に ACD の特許許諾は終了しない。下流の利用者が特定の行為を続けられるかを判断する際は、その請求項と行為がもともと許諾の対象かを確認する。
+
 ### A7. データセットやモデルに使えるか
 
 > **English:** Yes. Section 1.3 defines the Work as the material to which the Dedicator has
