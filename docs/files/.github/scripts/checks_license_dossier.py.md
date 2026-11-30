@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_dossier.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_governance_sync.py (分割元) / LICENSES/README.md (対象ディレクトリの索引)
 ---
 
@@ -86,3 +86,7 @@ Check を足す / 面を足すときは、docstring inventory・`# ── N.` se
   実例つきで記録されている（いずれも「書いた数字が翌日には古い」形で起きた）。
 
 Check 458b の投稿済み表現は `_submission_claim458()` が読む。助詞の「へは」だけでは否定にせず、英語の大小文字をそろえ、`not submitted` と既知の日本語の直接の否定を受け入れる。文末または別の投稿先の開始で対象句を切り、別文の提出済み・未提出を混ぜない。31の肯定・否定対照を同じCheckへ接続する。従来の投稿先直後40字という範囲と「まだ出していない」等の否定は保ち、曖昧な散文の真偽を推定する範囲へ広げない。
+
+## 2026-11-30: 465 の受領文への参照
+
+在庫表の件数だけでなく、中身のセルが明示した具体的な受領文の実在と、1 ファイルを指す行の一意性を `_lib_rounds_inventory.reference_problems` で照らす。名前の無い説明行、略記、表の外の変更履歴は従来どおり許容する。複数のファイルを説明するセルは参照先の実在だけを見て、行の所属を決めつけない。同じ Check から正常・欠落・重複・略記の doctest を実行する。

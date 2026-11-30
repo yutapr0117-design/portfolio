@@ -48,6 +48,44 @@ def all_text(rounds: Path) -> str:
     return "\n".join(p.read_text(encoding="utf-8") for p in inventory_files(rounds) if p.exists())
 
 
+def reference_problems(inventory_rows: list[str], files: list[str]) -> list[str]:
+    """明示した受領文は実在し、1 ファイルを指す行は別の行と同じ受領文を名乗らない。
+
+    >>> row = '| 2026-01 | archive | observed | `2026-01-a.txt` |'
+    >>> reference_problems([row], ['2026-01-a.txt'])
+    []
+    >>> bool(reference_problems([row], []))
+    True
+    >>> bool(reference_problems([row, row], ['2026-01-a.txt']))
+    True
+    >>> reference_problems([row.replace('`2026-01-a.txt`', '説明だけ')], [])
+    []
+    >>> reference_problems([row.replace('2026-01-a.txt', '2026-01-{a,b}.txt')], [])
+    []
+    >>> reference_problems([row, row.replace('`2026-01-a.txt`', '`2026-01-a.txt` / `2026-01-b.txt`')], ['2026-01-a.txt', '2026-01-b.txt'])
+    []
+    >>> reference_problems(['以前の行は `2026-01-a.txt` を名指していた。'], [])
+    []
+    """
+    have, seen, bad = set(files), set(), []
+    for row in inventory_rows:
+        if not re.match(r"^\|\s*\d{4}", row):
+            continue
+        cells = re.split(r"(?<!\\)\|", row.strip())[1:-1]
+        if len(cells) != 4:
+            continue
+        # 日付始まりの具体的な file 名だけ。{1,2} / * などの略記や ACD の本文への参照は推測しない。
+        names = set(re.findall(r"`(?:LICENSES/rounds/)?(\d{4}-[\w.-]+\.txt)`", cells[3]))
+        bad += [f"在庫表が名指す受領文 {name} が無い" for name in sorted(names - have)]
+        # 複数の写しを説明するセルは、その行がどれの在庫なのか決めつけない。参照先の実在だけを見る。
+        if len(names) == 1:
+            name = next(iter(names))
+            if name in seen:
+                bad.append(f"在庫表の複数行が同じ受領文 {name} を名指している")
+            seen.add(name)
+    return bad
+
+
 def _inserted(text: str, key: str, row: str, date_re: str) -> tuple[str, int]:
     """読んだ一つの本文から、完成した差込み結果と直前の行番号を作る。"""
     found = list(re.finditer(rf"^\| ({date_re})[^|]*\|.*$", text, re.M))
