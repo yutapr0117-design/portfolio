@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_legal_uncertainty.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 ---
 
@@ -10,6 +10,8 @@ canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 ## What
 
 法的解釈の不確実性の台帳を数える道具。草案の節ごとに、法律家への問い（Q）・実務家への問い（P）・jurisdictions の「確立していないこと」（J）・開いている errata（E）・THIRD の第 18 節 の記録の行（R と ①②③・狭まった）を数え、`LICENSES/LEGAL-UNCERTAINTY.md` の基準線からの増減を出す。
+
+J の件数と問い一覧は、通常の `**確立していないこと**` に加えて既存の `**確立していないこと（追加）**` も同じ規則で拾う。追加ラベルには別系列の鍵を与え、通常ラベルの段番号をずらさない。取得漏れを補った増分は、本文に新しい不確実性が生じたことを意味しない。
 
 ## Why
 
