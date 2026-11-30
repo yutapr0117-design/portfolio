@@ -96,6 +96,8 @@ Check 489c は `measure_patent_reach.py` の両モードを16対照で回す。�
 
 Check 489 は `_lib_descriptor_json_probe.py --self-test` も実行し、raw JSON の重複名が両測定入口・Check 460 の reader・次版変換・CI 451 / 451d / 468 で停止することと、正常な延べ参照数を対照する。
 
+Check 489 は引用アーカイブ取得の 5 対照を毎回実行し、月途中の cache を更新できることと、取得・空応答・置換の失敗で既存の証拠を失わないことをネットワーク無しで確認する。
+
 ## Constraints
 
 Check 489 は `find_quote_retractions.py --self-test-sources` の一時mbox11対照も実行する。引用元が複数あるときに最古の1通だけへ縮め、別の会話の撤回を失う退行を止める。
