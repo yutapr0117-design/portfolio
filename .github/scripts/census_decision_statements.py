@@ -649,25 +649,24 @@ def threads(out):
                 rows.append(row)
             elif n >= 3 and topic >= TOPIC_MIN:
                 topical.append(row)
-    # 読了は READ-THREADS.txt だけから数える (portfolio-00 と 2026-11-09 に決めた)。行は会話を指す: 日付が会話の
-    #   始まりと一致すればその会話、一致しなければ日付を含む会話 (無ければ日付より前で最も遅く始まる会話) に当て、
-    #   一致しない行の数を出す (READ-THREADS の振り分けは portfolio-00)
+    # 読了行は件名と会話の始まりの日付で指す。旧い行の日付を含む会話は対応づけるが、
+    #   期間外の日付を最も近い過去や最初の会話へ移して別の会話を読了にしない。
     def to_conv(key, date):
-        """一覧の行 (件名, 日付) が指す会話の始まり。一致しなければ日付を含む会話、無ければ日付より前で最も遅く始まる
-        会話 (それも無ければ最初の会話)。アーカイブに件名が無ければ None。"""
+        """一覧の行が指す会話の始まり。開始日が一致するか日付を含む会話だけを返す。"""
         cs = convs.get(key, [])
         if not cs:
             return None
         hit = next((c for c in cs if c[0] == date), None) or next(
-            (c for c in cs if c[0] <= date <= c[1].date().isoformat()), None) or max(
-            (c for c in cs if c[0] <= date), key=lambda c: c[0], default=cs[0])
-        return hit[0]
+            (c for c in cs if c[0] <= date <= c[1].date().isoformat()), None)
+        return hit[0] if hit else None
 
     read, off = set(), []
     for key, date, title in read_rows():
         start = to_conv(key, date)
         if start is not None and start != date:
             off.append(f"{date}\t{title} → {start}")
+        elif start is None and key in convs:
+            off.append(f"{date}\t{title} → 日付を含む会話なし（別の会話へ読了を移さない）")
         read.add((key, start or date))
     in_rounds = rounds_titles()
     pinned_rows = candidate_rows()
@@ -719,7 +718,7 @@ def threads(out):
     #   書けるようにする (語の当たりの数は、候補の閾値 8 を越えた分だけ「読まずにドシエに語が入った」ことを示す)
     for r in sorted((r for r in kept if not is_read(r)), key=lambda r: r["start"]):
         print(f"  候補の外・未読: {r['start']}\t{r['title']}  (ドシエの語 {r['dossier_hits']}・決める側の語 {r['decider_words']})")
-    print(f"READ-THREADS の行で、日付が会話の始まりと違う {len(off)} 行（日付を含む会話に当てた）" + ("" if not off else ""))
+    print(f"READ-THREADS の行で、日付が会話の始まりと違う {len(off)} 行（期間内の日付だけ会話へ対応づけた）" + ("" if not off else ""))
     for o in off:
         print(f"  {o}")
     # 新しい候補のうち、閾値では候補の外で、読んだので母数に入った会話 (2026-11-15・2f の問い): 読むと N と M が同じだけ
