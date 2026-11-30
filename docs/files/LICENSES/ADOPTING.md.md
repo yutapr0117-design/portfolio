@@ -24,6 +24,7 @@ canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-O
 
 - 採用を促す文を足さない。採用の捏造は失格事由である
 - 草案への言及は最終確定・適用・独立読解用の固定を区別する。提案した変更を審査済みの修復と表示しない（`ACD-1.5-GATE.md`）。
+- 第 1 手順では権利の保有と他者のための行為の権限を分け、詳細は FAQ A20 へつなぐ
 - 別のライセンスの方が良い場合を先に書く位置を動かさない
 
 ## Change impact

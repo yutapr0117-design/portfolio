@@ -113,8 +113,10 @@ narrow band where those assumptions fail together.
 
 ## How to apply it
 
-1. **Check that you hold the rights.** Your employer may hold them ([FAQ A20](FAQ.md)).
-   If other people contributed, read [FAQ A13](FAQ.md).
+1. **Identify the rightsholder and your authority.** Determine which rights you hold or may hold,
+   and which your employer holds. If acting for the employer, establish that authority and identify
+   whose rights the notice dedicates ([FAQ A20](FAQ.md)). Rights you retain yourself are a separate
+   question. If other people contributed, read [FAQ A13](FAQ.md).
 2. **Copy the text unchanged.** Use the version named in this repository's root
    [`LICENSE`](../LICENSE), which is the latest fixed version we apply ourselves (at present ACD-1.4:
    [`ACD-1.4.txt`](ACD-1.4.txt)). Record that version in your notice. The header above
