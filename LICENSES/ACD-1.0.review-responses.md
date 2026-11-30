@@ -270,9 +270,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 > **English:**
 >
-> One project uses this: mine. I have not sought adopters, and I would rather
-> say that plainly than present a single repository as an ecosystem. This is
-> also why I have not gone to SPDX, which asks for substantial use. If the
+> The steward’s repository provides a verifiable example: its [root licence](../LICENSE) identifies the version applied there. This example establishes use by the steward. A claim of independent adoption needs a separately identifiable third-party project, version and application notice. If the
 > committee's view is that a licence with one user should not be reviewed at
 > all until that changes, that is a reasonable position and I will accept it.
 
