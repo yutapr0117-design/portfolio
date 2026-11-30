@@ -642,8 +642,7 @@ and it is why the text is byte-identical for every adopter.
 | A public-sector or civic-data publisher in a jurisdiction where waiver is ineffective | A bare dedication can fail outright in such jurisdictions. Under ACD-1.4, §3.3 waives where the law does not permit surrender but permits waiver, and §4 grants the same rights independently of §3 and not as a fallback for it (§4.4), so a recipient does not depend on the surrender working (2026-11-30: this row said "§3 falls back rather than failing") |
 | Anyone shipping assets with embedded metadata (images, audio, models) | The status of embedded metadata is usually left unstated. ACD-1.4 §1.3 (§1.2 in 1.0) includes data, metadata and audiovisual material in the defined Work |
 
-None of these depend on anything about my project. Each is a gap that exists for the adopter
-regardless of who drafted the instrument.
+None of these depend on anything about my project. These profiles illustrate possible uses. Evidence of demand would identify an independent adopter, the material it wants to release, and the specific requirement an existing licence leaves unmet.
 
 **A falsifiable test.** Copy `LICENSES/ACD-1.0.txt` into any unrelated repository, add a
 `LICENSE` file containing `SPDX-License-Identifier: ACD-1.0` and a pointer to the text, and the
