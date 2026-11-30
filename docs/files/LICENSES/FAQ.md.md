@@ -2,6 +2,7 @@
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
 last-updated: 2026-12-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定版・答えはこの本文に当てる) / LICENSES/ACD-1.4.clause-reference.md (逐条) / LICENSES/ACD-1.0.comparison.md (族比較) / LICENSES/ACD-1.0.jurisdictions.md (法域) / LICENSES/FROZEN.md (投稿先の単一ソース)
 ---
 
@@ -25,6 +26,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 2. **依存関係スキャナが「未知のライセンス」と言う** ―― 想定内である。手動登録 / ポリシー上の分類へマップ / **判断できないなら使わない**（これは正当な選択であり、こちらから止める理由は無い）。
 
 ## How
+
+- A24 は、OSD 10 の技術中立と ACD §2.3 の受諾不要の設計を分ける。公式 OSD 本文・注釈と OSL-3.0 / AFL-3.0 §9 に照合し、同意手順一般の禁止という説明を訂正した。免責の効力は引き続き法域の問いである。
 
 - 各問に「答えの材料になる英文（AI が書いた・写して送らない）」＋日本語の補足。
 - **A12（法務への説明材料）は表で場所を示し、最後に「弱点の場所を先に示すこと」と書いた** ―― 法務が自分で見つけると、その後の説明が全部疑われるため。

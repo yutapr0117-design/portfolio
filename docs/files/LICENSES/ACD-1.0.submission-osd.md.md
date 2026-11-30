@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-04
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md / LICENSES/ACD-1.0.submission.md
 ---
 
@@ -20,6 +20,8 @@ canonical-ref: LICENSES/ACD-1.0.submission-reference.md / LICENSES/ACD-1.0.submi
 「OSD に照らしてどうか」という単一の問いで読まれ、他の節と読み手が分かれる。
 
 ## How
+
+- OSD 10 の行は、特定技術・インターフェースへの依存と同意手順一般を分ける。受諾の全面撤廃を OSD の要求とせず、ACD §2.3 自身の設計として説明する。
 
 - 節番号は動かしていない
 - 切り出し元の同じ位置に**案内見出し**（`### 3b. … → submission-osd.md`）を残したので、
