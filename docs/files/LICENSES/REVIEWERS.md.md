@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-27
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/FROZEN.md / LICENSES/ACD-1.0.submission.md / README.md
 ---
 
@@ -33,6 +33,7 @@ root README の license バッジが `Public Experiment` のまま提出中の�
 - **ライセンス本文は凍結中**（Check 453）。本ページは本文に触れない。
 - 現況（どの list に出したか）の単一ソースは `FROZEN.md`。本ページはそれを参照する側で、
   食い違ったら FROZEN.md が正。
+- SPDX の見送り理由は、現在確認できる利用が steward 自身の個人リポジトリだけであることと指針へ結び付ける。件数が 1 なら常に不適格とはせず、通常審査と fast-track も区別する。
 - 索引（`LICENSES/README.md`）への掲載は Check 459 が BLOCKING で強制する。
 
 ## Change impact

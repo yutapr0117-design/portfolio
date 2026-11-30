@@ -186,8 +186,10 @@ analysis in this directory, much of which was written against 1.0; this page cit
 
 **Posted to `license-discuss` and received. No responses in the archive when last read, 2026-11-30 00:47 UTC.** (The October archives of both lists were unchanged; the November archives held three messages on `license-discuss` and one on `license-review`, all on other subjects (the last a reminder about the PSF-2.0 submission of 2026-09-09) — see `OSI-EVENTS-2026-10.md`.) That list is for general
 discussion — it is **not** the approval venue. Nothing has been submitted to `license-review`,
-and nothing has been submitted to SPDX. SPDX asks for substantial real-world use, this work has
-one adopter, and we are not submitting something that does not meet the stated bar.
+and nothing has been submitted to SPDX. Known use is confined to the steward's personal repository,
+which the [guidelines](https://github.com/spdx/license-list-XML/blob/main/DOCS/license-inclusion-principles.md)
+exclude from substantial use; we continue to defer. One significant project can otherwise
+demonstrate such use. Fast-track is separate (FAQ B3).
 
 **What will be submitted is a later version, not 1.0.** The sequence — post to `license-discuss`,
 collect what the list says, fold it into a revised version, submit **that** to `license-review`,
