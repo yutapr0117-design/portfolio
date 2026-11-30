@@ -243,7 +243,8 @@ def main(argv: list[str]) -> int:
         total += n
         print(f"{_shown}: 条を名指す文 {n}（うち版を名乗る {nv}）" + ("（1.0 と提出対象の両方の本文を並べた）" if _both
                                                                  else f"（この冊は ACD-{_fv} の番号で当てた）" if _fv != version else ""))
-        if out and rows:
+        # 0 行になった file も書き直す。前回の表を残すと、今回読んだ文書に無い条を読み手へ渡してしまう。
+        if out:
             head = (f"# {_shown} の読み合わせの表（ACD-{_fv}・{_fsrc.name} の区切り線より下"
                     + (f" —— 文書の {version} の番号を {to[0]} の条へ写して並べる" if to else "") + "）\n\n"
                     f"条を名指す文 **{n}**（うち版を名乗る **{nv}** —— その版の本文で読む）。判定はしない。各行を条の本文に当て、"
