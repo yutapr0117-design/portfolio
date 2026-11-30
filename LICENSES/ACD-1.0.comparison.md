@@ -629,8 +629,9 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >   authentic, with a compatibility list for other copyleft licences. Its multilingual design
 >   is a genuinely good idea and Section 16.4 borrows the spirit — translations may circulate
 >   under the same name if identified as translations and stating that the English text prevails — but Section 15.4 keeps English authoritative rather than making
->   every language equally binding, because a licence that imposes no condition has far less
->   to lose from a translation dispute than one that does.
+>   every language equally binding. That chooses one authoritative text for the scope
+>   of the grants, exclusions and disclaimers. Having no recipient conditions does not
+>   make a translation dispute harmless or allow a translation to enlarge those grants.
 >
 > **What ACD-1.0 gives up by not being copyleft:** a downstream user may take the work,
 > improve it, and share nothing back. That is a real cost and I accept it. Section 4.5 says
