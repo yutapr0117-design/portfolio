@@ -268,29 +268,30 @@ def permit_count(s: str) -> int:
 
 
 def changed_sentences(cb: dict[str, str], ca: dict[str, str]) -> list[tuple[str, str]]:
-    """(条, 文)。After の文のうち Before の同じ条に無い文。"""
+    """(条, 文)。順序つき照合で旧版に対応しない出現 (新設・変更・移動の候補)。"""
+    from _lib_sentence_occurrences import sentence_alignment
     out = []
     for c in ca:
         if cb.get(c) == ca[c]:
             continue
-        sb = {" ".join(x.split()) for x in _SENT.split(" ".join(cb.get(c, "").split()))}
-        out += [(c, x) for x in (" ".join(y.split()) for y in _SENT.split(" ".join(ca[c].split()))) if x and x not in sb]
+        _, sa, paired = sentence_alignment(cb.get(c, ""), ca[c], _SENT)
+        out += [(c, sent) for j, sent in enumerate(sa) if j not in paired]
     return out
 
 
 def pronoun_shift(cb: dict[str, str], ca: dict[str, str]) -> list[tuple[str, str, str, str]]:
-    """(条, 代名詞, 文の抜粋, 理由)。理由は「文が変わった」か「直前の文が変わった」。"""
+    """(条, 代名詞, 文の抜粋, 理由)。同文の出現増・移動も再読の候補に含める。"""
+    from _lib_sentence_occurrences import sentence_alignment
     out = []
     for c in ca:
         if cb.get(c) == ca[c]:
             continue
-        sb = [" ".join(x.split()) for x in _SENT.split(" ".join(cb.get(c, "").split())) if x.strip()]
-        sa = [" ".join(x.split()) for x in _SENT.split(" ".join(ca[c].split())) if x.strip()]
+        sb, sa, paired = sentence_alignment(cb.get(c, ""), ca[c], _SENT)
         for j, sent in enumerate(sa):
-            if sent not in sb:
-                why = "文が変わった"
+            if j not in paired:
+                why = "文が変わった" if sent not in sb else "文の出現が増えた・移動した"
             else:
-                i = sb.index(sent)
+                i = paired[j]
                 prev_b, prev_a = (sb[i - 1] if i else None), (sa[j - 1] if j else None)
                 if prev_b == prev_a:
                     continue
@@ -590,7 +591,7 @@ def compare(before: Path, after: Path, n: int) -> None:
         print(f"#   ⚠ 新たに宙に浮いた: §{k}: …{ctx}…")
     _cs = changed_sentences(cb, ca)
     _cmp = [(k, m.group(0), sent[max(0, m.start() - 50):m.end() + 40]) for k, sent in _cs for m in _COMPARE.finditer(sent)]
-    print(f"# 変わった文の比較・照応の句 (相手が書かれているか読む): {len(_cmp)}")
+    print(f"# 変更・新設・移動の候補文の比較・照応の句 (相手が書かれているか読む): {len(_cmp)}")
     for k, w, ctx in _cmp:
         print(f"#   ・ §{k} {w!r}: …{ctx}…")
     _pv = [(k, permit_count(cb.get(k, "")), permit_count(ca[k])) for k in ca if cb.get(k) != ca[k]]
@@ -599,7 +600,7 @@ def compare(before: Path, after: Path, n: int) -> None:
     for k, b_, a_ in _pv:
         print(f"#   ⚠ §{k}: {b_} → {a_}")
     _ps = pronoun_shift(cb, ca)
-    print(f"# 文が変わったか直前の文が変わった文の代名詞: {len(_ps)} (先行詞を読み直す・形式主語の it も出る)")
+    print(f"# 文の出現か直前の文が変わった候補の代名詞: {len(_ps)} (先行詞を読み直す・形式主語の it も出る)")
     for k, w, ctx, why in _ps:
         print(f"#   ・ §{k} [{why}] {w!r}: …{ctx}…")
     # 参照の宙づり (2026-11-04・25 の依頼): 内容が変わった条を参照している箇所を全部挙げる。
