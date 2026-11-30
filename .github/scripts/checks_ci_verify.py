@@ -419,6 +419,7 @@ def run(ctx):
         (["verify_dossier_quotations.py", "--self-test-sources"], r"self-test: [1-9]\d* passed"),
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
+        (["_lib_dossier.py", "--self-test-register"], r"dated addition self-test: 21 passed / 21"),
     )
     _bad489 = []
     from checks_license_self_reporting import URL_REFERENCE
