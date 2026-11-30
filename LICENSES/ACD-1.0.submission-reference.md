@@ -211,10 +211,9 @@ waiver, not a covenant, and which could be attached to any licence or to none. B
 legal operations ties two things that need not travel together, and a reader has to decide which
 of them a given sentence belongs to.
 
-**Every section listed above is a legal operation on the same Work.** §3 surrenders, §4 grants,
+**Most of these sections concern the identified Work.** Section 16 also governs copying, naming and translating the licence document. Under §§10.5 and 16.6 those document rules impose no condition on use of the Work. §3 surrenders, §4 grants,
 §5 covenants, §6 permits, §7 and §8 and §12 do the same over a different right, and §9 states
-what is not represented. There is one subject matter throughout — the Work identified in §1.3 (§1.2 in 1.0) —
-and one section per kind of right in it. **The nearest thing here to a declaration is §9.2, and
+what is not represented. The Work identified in §1.3 (§1.2 in 1.0) anchors the grants. Section 16 also addresses a different object: the words of the instrument. **The nearest thing here to a declaration is §9.2, and
 it is a refusal to represent rather than an information system**: it tells a recipient that the
 Dedicator makes no representation that any right subsists in any part of the Work and asserts no right in Machine-Generated Material, which is a statement
 about the grant's own reach.
@@ -230,7 +229,7 @@ mean splitting §§3–8 apart. Chestek's objection is that unrelated purposes s
 Elsewhere Piana and Chestek have both warned against leaving rights out, which is an argument for
 keeping them together. **A submission cannot satisfy all three by rearranging the same material.
 It can only say which principle it follows and why.** ACD-1.0 follows: one Work, one document,
-one section per kind of right in that Work, and no non-legal purposes.
+distinct provisions for the rights in that Work, and separate rules for the instrument itself.
 
 ### 1b. Whether an instrument of this kind is reviewable at all
 
