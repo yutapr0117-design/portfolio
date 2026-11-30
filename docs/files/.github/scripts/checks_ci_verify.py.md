@@ -48,3 +48,5 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ### For third parties / auditors
 - 各 PR で `npm run verify` exit 0・自己整合 Check 45/70/105 が monolith + 27 split module 横断で緑（Phase 30 で 6,965→6,840）。抽出前後の全 check 出力 diff で byte-equivalence を実証。
+
+**Check 489 の census ヘッダ対照（2026-12-01）**: `census_decision_statements.field` の8 doctestを実行し、From / Date / Subject / Message-ID の合法な表記違いで規則・会話の入力を落とす退行を検出する。外部アーカイブは使わない。
