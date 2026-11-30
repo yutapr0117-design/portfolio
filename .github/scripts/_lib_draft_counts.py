@@ -462,11 +462,12 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
 
 
 def apply_sites(sites: list[dict]) -> int:
-    """場所の old を new へ書き換える (同じ行の中は右から)。書き換えた場所の数を返す。"""
+    """全対象の old を確かめてから new を書く (同じ行の中は右から)。書き換えた場所の数を返す。"""
     by_file: dict = {}
     for s in sites:
         if s["old"] != s["new"]:
             by_file.setdefault(s["path"], []).append(s)
+    prepared = {}
     for path, ss in by_file.items():
         # file 全体の位置で持つ場所 ("abs") は先に後ろから、行の中の位置で持つ場所はその後に
         text = path.read_text(encoding="utf-8")
@@ -478,8 +479,37 @@ def apply_sites(sites: list[dict]) -> int:
             ln = lines[s["line"] - 1]
             assert ln[s["start"]:s["end"]] == s["old"], (path, s)
             lines[s["line"] - 1] = ln[:s["start"]] + s["new"] + ln[s["end"]:]
-        path.write_text("\n".join(lines), encoding="utf-8")
+        prepared[path] = "\n".join(lines)
+    # 後の file の old 不一致や読取り失敗で、先の file だけを更新した状態を残さない。
+    for path, text in prepared.items():
+        path.write_text(text, encoding="utf-8")
     return sum(len(v) for v in by_file.values())
+
+
+def apply_sites_selftest_errors() -> list[str]:
+    """合成の2文書で、後続対象の検証失敗が前の文書を更新しないことを確かめる。"""
+    import tempfile
+
+    errors = []
+    for case in ("valid", "stale", "missing", "line"):
+        with tempfile.TemporaryDirectory() as directory:
+            first, second = Path(directory) / "first.md", Path(directory) / "second.md"
+            first.write_text("Count: 9\n", encoding="utf-8")
+            if case != "missing":
+                second.write_text("Count: 8\n", encoding="utf-8")
+            sites = [{"path": first, "line": 1, "start": 7, "end": 8, "old": "9", "new": "10"},
+                     {"path": second, "line": 9 if case == "line" else 1, "start": 7, "end": 8,
+                      "old": "7" if case == "stale" else "8", "new": "11"}]
+            try:
+                count = apply_sites(sites)
+                if case != "valid" or count != 2 or first.read_text(encoding="utf-8") != "Count: 10\n" or second.read_text(encoding="utf-8") != "Count: 11\n":
+                    errors.append(f"count update validation: {case}")
+            except (AssertionError, OSError, IndexError):
+                if case == "valid" or first.read_text(encoding="utf-8") != "Count: 9\n":
+                    errors.append(f"count update wrote before validation: {case}")
+                if second.exists() and second.read_text(encoding="utf-8") != "Count: 8\n":
+                    errors.append(f"count update changed the invalid target: {case}")
+    return errors
 
 
 def draft_length_claims(lic: Path, skip) -> tuple[int, list[str]]:
