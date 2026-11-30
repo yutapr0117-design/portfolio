@@ -24,6 +24,8 @@ python3 .github/scripts/check_repository_consistency.py # Check 504
 
 ## Constraints
 
+Check 504b は `_lib_gate_output_probe.output_location_selftest()` の18対照も実行する。実 Git の一時 repository・linked worktree・bare repository と、合成本文の実出力を使い、別 checkout 内を外部の資料置場として許さない。正常な外部出力では3ファイルと比較元の bytes を保持する。
+
 - 門の文は 8 つの句（結果を見た後に選んだ門・落ちたら・1.4 のまま・3 つ目の門は作らない・1 回だけ・PARTLY LISTED・全員一致・別の agent）を持つ。
 - 印（GATE-PIN）と結果（GATE-RESULT）は 1 個ずつ。結果が在れば数え直せない。
 

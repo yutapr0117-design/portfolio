@@ -23,6 +23,7 @@ canonical-ref: LICENSES/ACD-1.5-GATE.md / .github/scripts/_lib_gate_pin.py
 
 ## Constraints
 
+- 出力先は実行元だけでなく、別の Git checkout・linked worktree・bare repository・Git 管理領域の外でなければならない。存在しない出力先は最も近い既存の親から確認し、symlink は解決した先を使う。継承した Git 用の環境変数で別の場所を調べず、Git の実行失敗や壊れた管理情報も停止理由にする。これは書込み前の場所の確認であり、読み手のアクセス権限や検査後の他プロセスの変更を制御するものではない。
 - 読み手（agent）を起動しない。予行の読みは作らない。結果（GATE-RESULT）を書かない。
 - 止まる: GATE.md が無い・結果が既に在る・印が崩れている（Check 504）・固定から days 日たっていない（UTC の日付）・書く物の sha が印と違う（印と同じ空白を畳む sha で照らす）・dir が空でない・dir がリポジトリの中。
 
