@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_draft_counts.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/checks_license_draft.py (Check 468n / 468s / 定義語) / .github/scripts/checks_license_self_reporting.py (Check 460 (x))
 ---
 
@@ -35,6 +35,8 @@ uses, bad = defined_term_uses(cur_clauses)
 ## Constraints
 
 - `clause_map` は `_lib_clause_map` と同じ構文で表全体を読み、小項を N.M へ畳む。ファイルが無い版だけ `{}` を返し、既存の空表・不正行・重複左欄は例外にして Check 468 / 490 の診断へ残す。
+- `apply_sites` はすべての対象を読み、置換前の文字列と位置を検証して、全更新後の文をメモリに用意してから書く。後の文書の不一致・欠損・範囲外の行で停止しても、先の文書だけを更新しない。書込み段階のI/O障害までを巻き戻すトランザクションではない。
+- Check 489 は一時ディレクトリの合成2文書で、正常な一括更新と、後続対象の不一致・欠損・範囲外の行の3失敗を対照する。実際の草案や提出資料は変更しない。
 - 読めないもの（区間・申告・GPL-3.0 の行・定義）は 0 にせず誤りの文にする。無いと黙る gate にしない。
 - 提出材料 §0d は照合できる引用が1件以上必要で、条番号を読めない在否の主張や、提出対象に存在しない条は誤りとする。
   とくに「語を外した」という主張を、存在しない条の空文字列へ当てて確認済みにしない。`§5.2x` や `§5.2.3` を `§5.2` へ縮めず、末尾の節でも同じように照合する。
