@@ -36,8 +36,17 @@ ROOT = Path(__file__).resolve().parents[2]
 VER = re.compile(r"(?<![\w.§-])(?:(?:ACD-|version\s+)\d+\.\d+|1\.\d+)(?![\dA-Za-z]|\.\d)", re.I)
 NUMBER = r"\d+\.\d+(?:\([a-z]\))?(?![\dA-Za-z]|\.\d)"
 REFERENCES = re.compile(rf"(?:§{{1,2}}|\bSections?)\s*{NUMBER}"
-                        rf"(?:\s*(?:[,、/・&–—~〜-]|\b(?:and|or|to)\b)\s*(?:§{{1,2}}\s*)?"
+                        rf"(?:\s*(?:[,、/・&–—~〜-]\s*(?:(?:and|or)\s+)?|\b(?:and|or|to)\b)\s*(?:§{{1,2}}\s*)?"
                         rf"{NUMBER}(?!\s*(?:草案|draft\b)))*", re.I)
+
+
+def without_clause_numbers(text: str) -> str:
+    """版と同じ形の条番号列を空白で置き換える（checks_license_submission が版の名乗りを探す前に使う・#5252）。
+
+    >>> without_clause_numbers('Sections 1.2 and 1.3 of ACD-1.4').split()
+    ['of', 'ACD-1.4']
+    """
+    return REFERENCES.sub(" ", text)
 
 
 def ambiguous(draft_version: str | None) -> set[str]:
@@ -119,6 +128,8 @@ def declares_version(text: str) -> bool:
     """条番号を版名と取り違えない。番号の列・範囲はまとめて照合から外す。
 
     >>> declares_version('See §1.3 and §15.3.')
+    False
+    >>> declares_version('Sections 2.5(d), 1.2, and 1.3')
     False
     >>> declares_version('See § 1.3, 1.4 and 1.6.')
     False
