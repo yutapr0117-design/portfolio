@@ -489,6 +489,15 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 495: バイト数の表に advisory を 1 バイトにした行 (LICENSE) を差し込む —— advisory を越えた file を ADVISORY で知らせる層 (495a の上限の手前)。"
+            "2026-11-30 に ADVISORY を出す Check を数えると、495 の ADVISORY の層には名指す mutation が無かった (probe が warning で帰属できるようになった後の穴)",
+    "file": ROOT / "docs" / "architecture" / "file-size-budget.md",
+    "find": "<!-- BYTE-BUDGET-DATA\n",
+    "replace": "<!-- BYTE-BUDGET-DATA\nLICENSE | 1 | 9999999\n",
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 60: ESLint の baseline の marker の名を崩す —— marker が読めなくなると CI の比較の層 (architecture-validation の ESLint の step) が"
             " 止まる前に ADVISORY で知らせる層。2026-11-30 に probe が ADVISORY を帰属できるようになるまで、479 の免除に残っていた",
     "file": ROOT / "docs" / "architecture" / "file-size-budget.md",
