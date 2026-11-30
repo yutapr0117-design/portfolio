@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence applied here and prepared for submission) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
@@ -31,7 +31,7 @@ If your question is not here, that is our omission and worth saying on the list.
 | 0BSD already exists and is fungible — why another one in this category? | `comparison.md` §1 — **answered in the frame the list actually used** (Rob Landley, `license-discuss` 2026-08-07). ACD-1.0 is fungible in the same sense (§10.2), so the cost of another entry is low; that is the whole of the answer, and **the same fact cuts against us** |
 | Other AI licences have been submitted and none approved — why would this one differ? | `comparison.md` §1.45 — **the three objections that stopped the nearest comparator (AI-MIT / AIAL-1.0, withdrawn one day after submission) mapped clause by clause**. They do not fire here because ACD-1.0 removes conditions where the others add them. **What that does not establish** is also stated there |
 | Doesn't OpenMDW or ModelGo already do this? | `comparison.md` §1.5 — adjacent, not the same question; and where they are better than this one. `against.md` #28, #31 |
-| Suppose they do add AI terms — what is left? | `comparison.md` §1.35 — **four of seven distinguishing features would close**; three would not (it does not presume a right exists; it imposes no condition; computational use is defined once at the top rather than added at the edge). With the costs of that structure listed beside them |
+| Suppose they do add AI terms — what is left? | **It depends on the amendment actually published.** [The comparison](ACD-1.0.comparison.md) §1.35 separates features an additional clause could provide from ACD's present structural choices. It does not establish what an unseen revision will retain or remove: an amendment can change definitions and conditions as well as add permissions. The current combination of patent scope and absence of recipient conditions must be compared with the resulting text; the chapter's three structural arguments do not prove that future text cannot close the gap. |
 | Won't GPL or Apache just add AI terms in their next version? | `comparison.md` §1.3 — **checked**: FSF and ASF are responding through criteria and guidance, not licence text, and no GPLv4 is announced. **If that changes, the section gets rewritten, not defended** |
 | Is this just licence proliferation? | The honest answer is that it is not obviously not. `comparison.md` §1 closing; `against.md` #28, #33. **§1.38 quotes the heuristic a reviewer actually applied in 2026-07** — "if in more than 25 years nobody thought of it … unless something new has come around (see the SaaS model, or extensive AI model usage)" — which speaks to the category, not to this instrument |
 
