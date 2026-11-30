@@ -61,7 +61,11 @@ def load_map(prev: str, cur: str) -> dict[str, list[str]]:
 
 
 def spans_to_skip(line: str) -> list[tuple[int, int]]:
-    """先に fence 全体を取る。長い閉じ fence と、未閉じの EOF までを含む。"""
+    """先に fence 全体を取る。長い閉じ fence と、未閉じの EOF までを含む。引用とインラインコードは、短い条番号だけの引用も含めて保存する。
+
+    >>> spans_to_skip('See "§1.3" and §1.3.')
+    [(4, 10)]
+    """
     fences, opened, offset = [], None, 0
     for raw in line.splitlines(keepends=True):
         content = raw.rstrip("\r\n")
@@ -78,7 +82,7 @@ def spans_to_skip(line: str) -> list[tuple[int, int]]:
     if opened:
         fences.append((opened[0], len(line)))
     spans, start = list(fences), 0
-    inline = re.compile(r'\*"[^"]*"\*|(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|"[^"]{20,}"|“[^”]*”')
+    inline = re.compile(r'\*"[^"]*"\*|(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|"[^"]*"|“[^”]*”')
     for a, b in [*fences, (len(line), len(line))]:
         spans.extend((start + m.start(), start + m.end()) for m in inline.finditer(line[start:a]))
         start = b
