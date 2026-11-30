@@ -59,13 +59,13 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > | **Apache-2.0** | on redistribution (section 4): a copy of the licence, notices in changed files, the retained notices, and, where the Work has a NOTICE file, its attribution notices in a derivative ([text](https://opensource.org/license/apache-2.0)) | yes, limited to claims necessarily infringed | no | no | no | no | no |
 > | **ACD-1.0** | none | yes, reaching computational use, models and outputs (§8.4) | yes, affirmatively (§6) | expressly declines to make one (§6.2) | §9 makes permissions independent of subsistence | §12.1 waiver, §12.2 covenant where waiver is impossible | §2.8, §12.4 |
 >
-> **What ACD-1.0 adds, stated as narrowly as it can be.** Four things, and only four: a patent
+> **What ACD-1.0 adds, stated as narrowly as it can be.** Four differences relevant to this use case: a patent
 > grant that follows the work into training and inference; an affirmative statement about
 > machine learning and text-and-data-mining, including a refusal to make a reservation; a
 > construction that does not assume any right subsists in the first place; and provisions that
 > follow the rights when they change hands — for the licence, the patent grant and the
 > machine-learning statement, not only for the dedication (the Unlicense and CC0 already say their
-> dedication binds heirs and successors; §2.8 extends that to Sections 4, 6 and 8). Everything else it shares with MIT-0 and 0BSD.
+> dedication binds heirs and successors; §2.8 extends that to Sections 4, 6 and 8). These four points explain the comparison with MIT-0 and 0BSD. The table also identifies separate provisions on moral rights (§12); the four points do not exhaust the textual differences.
 >
 > **When the approved alternatives are the better choice — which is most of the time.** If the
 > work is ordinary software, if the author holds no patents, if no text-and-data-mining opt-out
