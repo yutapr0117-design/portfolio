@@ -865,7 +865,7 @@ Evans 氏 *"a CC00 or CIP0 public domain dedication that additionally includes p
 ### 逆側
 
 - **票は −1 が多い。** 13 対 8 で、委員会の報告は *"Recommend disapprove"* だった。Phipps 氏の *"a majority view supporting CC0"* と Tzeng 氏の *"the list was in favor of approval"* は、この集計と一致しない。「リストは賛成だった」とは書けない。
-- **ACD の形そのものへの反対が記録にある。** Nelson 氏 *"A patent license is antithetical to a public domain declaration."*、*"Am pretty sure that tying a patent license to a public domain declaration is not a good solution."*（`against.md` #288）。Fogel 氏も *"It gets messy really quickly :-)."* と述べた。
+- **ACD の形そのものへの反対が記録にある。** Nelson 氏 *"A patent license is antithetical to a public domain declaration."*、[*"Am pretty sure that tying a patent license to a public domain declaration is not a good solution."*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L157-L158)（`against.md` #288）。Fogel 氏も *"It gets messy really quickly :-)."* と述べた。
 - **構造が争点にならなかったのは、特許が先に当たったからかもしれない。** Ingo 氏も *"didn't try hard to find more problems"* と断っている。特許の除外を除いた CC0 を審査した人はいない。Scott 氏は放棄の部分を *"statement of forbearance"* と呼び、それだけでは足りないと読む。ACD では §3 ではなく §4 がこれに答える。
 - **求められた形は短かった。** Evans 氏は *"a 10-15 line "MIT" style copyright *and* patent public domain dedication"* を求め、CC0 すら *"simply too long"* と書いた。ACD はそれより長い（B3）。
 - **法律家の支えが前提とされていた。** Phipps 氏 *"this will only happen if someone who does write licenses thinks it through with support from legal professionals and then submits it for approval."* ACD にはそれが無い（B1）。
