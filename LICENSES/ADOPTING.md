@@ -8,7 +8,7 @@ canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FA
 # Before you apply ACD to your own work
 
 **Read this first. It is short, and you should treat the decision as final.** ACD is written so that anyone
-can apply it to any work without asking us. For most projects an approved licence is the better
+can apply it without asking the steward to material in which they hold or may hold rights of their own (§16.3). If a release contains other people’s work, identify those parts and their terms before writing a package-wide notice. For most projects an approved licence is the better
 choice. Section numbers below are the same in every version from ACD-1.0 to ACD-1.4 unless the page says otherwise.
 
 ## What you cannot get back
