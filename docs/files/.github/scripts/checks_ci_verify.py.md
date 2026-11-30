@@ -26,6 +26,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
+Check 489は `census_decision_statements.py --self-test-noreview` の一時mbox12対照を実行する。同件名の後年の提出を落とさないこと、継続中の会話の返信を先頭へ繰り上げないこと、日付不明では出力前に止まることを守る。全アーカイブの再集計や法的レビューの認定は行わない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
