@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_git_guard.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-23
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/safe_merge.py (merge の門) / CLAUDE.md §7【5 人体制】(worktree の共有)
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: .github/scripts/safe_merge.py (merge の門) / CLAUDE.md §7【5 
 
 ## What
 
-道具が git の参照を読む前に、`origin` / `origin/...` という名のローカル branch・tag が無いこと (= `origin/main` が remote の main に解決されること) を確かめる。在れば STOP して改名を促す (終了コード 3)。safe_merge・add_round・add_law_snapshot・record_read・sync_stated_counts・prepare_version_freeze・rehearse_version_freeze・errata_faces・submission_gate の main の最初で呼ぶ。
+道具が git の参照を読む前に、`origin` / `origin/...` という名のローカル branch・tag による衝突が無いことを確かめる。在れば STOP して改名を促す (終了コード 3)。safe_merge・add_round・add_law_snapshot・record_read・sync_stated_counts・prepare_version_freeze・rehearse_version_freeze・errata_faces・submission_gate の main の最初で呼ぶ。
 
 ## Why
 
@@ -25,6 +25,8 @@ require_unambiguous_origin()
 ## Constraints
 
 worktree は参照を共有するので、1 人が作った branch が全員の道具に効く。止めるだけで、改名は作った人が行う。
+
+`git for-each-ref` の非ゼロ終了や起動失敗も終了コード 3 で止める。参照を読めない状態を「衝突 0 件」として通さない。remote の参照が存在することや最新であることまで、この検証だけで保証するものではない。
 
 ## Change impact
 
