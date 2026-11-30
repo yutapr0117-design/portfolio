@@ -17,7 +17,7 @@ B3 の行（日本語の索引の表と、審査者向けの英語の索引）�
 
 **なぜ承認上の問題か（事実）**: Chestek 氏が長さを理由に engage しなかった記録が **2 件**ある（2024-10 は委員長として・2026-06 は委員として） ——
 *"approximately 4500 words … **I have not read these licenses in detail**"*（2024-10-05）と
-*"3888 words … **excessively wordy** … not a good candidate for approval"*（2026-06-23）。
+*"It is now 3888 words, longer than the GPLv3. It is **excessively wordy** and proscriptive. These qualities mean that no one other than you will ever use this license, so it does not seem to be a good candidate for approval."*（2026-06-23・2026-11-30 訂正: 旧文は「3888 words … excessively wordy … not a good candidate for approval」と継ぎ合わせ、*"does not seem to be"* を落として断定に強めていた）。
 **ACD-1.0 は 4,896 語**（本体 4,574）で、**両方より長い**。
 
 **測定（本体 4,574 語・2026-09-09）**

@@ -54,7 +54,7 @@
     {
       "path": "llms-full.txt",
       "role": "full AI context",
-      "sha256": "459778a659a04af5a2be097a21508edbfb11df4367fef97d862939701e954de3"
+      "sha256": "333a001ac0f00ddeae28ad587a6939e7b01a527ff5517e5733a3ddf07902e066"
     },
     {
       "path": "AI2AI.md",
@@ -113,7 +113,7 @@
       "sha256": "8b919cc6aecfc80935161cc40c298eb0150cb24a8d021bd2d95716cf7677e3b9"
     }
   ],
-  "generated_at": "2026-11-30T09:17:53Z",
+  "generated_at": "2026-11-30T22:31:48Z",
   "manifest_version": "1.0",
   "observational_evidence": [
     {

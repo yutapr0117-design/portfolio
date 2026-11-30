@@ -4,14 +4,14 @@
 **なぜ在るか (2026-11-15・2f の依頼)**: 2f は受領文を 1 日に 15 回ほど手で置き、2 回ずれた。件名の折り返し
 (`Subject: … reinvention\\n dilemma`) で照合が外れ、Date の先頭の空白 (" 2 Sep") でも外れた。一式は 5 段で、どれも
 機械にできる: (1) 通の切り出しとヘッダ、(2) 行数の止め (1,000 行で止め・800 行で警告)、(3) docs/files の mirror の雛形、
-(4) rounds/ の在庫表 (年の帯ごとの分冊 INVENTORY-*.md) へ日付の位置で 1 行差し込む、(5) runbook §9 の数 (sync_stated_counts.py が実測から書き直す)。
+(4) rounds/ の在庫表 (年の帯ごとの分冊 INVENTORY-*.md) へ日付の位置で 1 行差し込む、(5) ドシエの語数・件数 (sync_stated_counts.py が実測から書き直す)。
 
 **切り出し**: pipermail の月の写しを `From <addr>  <曜日> <月> …` の区切りで通に分け、件名は折り返しをつないでから
 `[License-discuss]` / `Re:` を外して照らす。Date は空白を 1 つにつぶしてから部分一致で照らす。通の本文は 1 byte も
 変えずにそのまま書く (`----- begin verbatim -----` より下は無改変・rounds/README の規約)。
 
 **書くもの**: `LICENSES/rounds/<YYYY-MM>-<list>-<slug>-observed.txt` (既に在れば止まる)、mirror doc、在庫表 (分冊) の 1 行。
-最後に git add して `sync_stated_counts.py --apply` を回す (runbook §9 の追跡ファイルの数)。--dry-run は何も書かない。
+最後に git add して `sync_stated_counts.py --apply` を回す (ドシエに書かれた語数・件数の同期)。--dry-run は何も書かない。
 
 使い方:
     python3 .github/scripts/add_round.py --list license-discuss --month 2024-March \\
@@ -33,6 +33,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from census_decision_statements import own_text
+
 ROOT = Path(__file__).resolve().parents[2]
 ROUNDS = ROOT / "LICENSES" / "rounds"
 SEP = re.compile(r"^From \S+ at \S+\s+\w{3} \w{3}\s+\d+ \d\d:\d\d:\d\d \d{4}\s*$", re.M)
@@ -44,8 +46,19 @@ def messages(text: str) -> list[str]:
     return [text[a:b] for a, b in zip(starts, starts[1:] + [len(text)])]
 
 
+def read_messages(path: Path) -> list[str]:
+    """改行と未復号の bytes を保って読む。保存する通へ universal-newline 変換をかけない。"""
+    with path.open(encoding="utf-8", errors="surrogateescape", newline="") as source:
+        return messages(source.read())
+
+
 def header(msg: str, name: str) -> str:
-    head = msg.split("\n\n", 1)[0]
+    r"""照合するヘッダだけは改行を正規化する。通の原文には書き戻さない。
+
+    >>> header('Subject: Fixture\r\n evidence\r\n\r\nBody', 'Subject')
+    'Fixture evidence'
+    """
+    head = msg.replace("\r\n", "\n").split("\n\n", 1)[0]
     m = re.search(rf"^{name}: (.*(?:\n[ \t].*)*)", head, re.M)
     return " ".join(m.group(1).split()) if m else ""
 
@@ -88,9 +101,15 @@ def msg_date(msg: str):
 
 
 def own(msg: str) -> str:
-    """引用行 (>) を除いた本文を空白で正規化したもの (本文の決め手 --needle を当てる先・2f の落とし穴 (3))。"""
+    r"""引用・添付を除いた本人の本文を空白で正規化したもの (本文の決め手 --needle を当てる先・2f の落とし穴 (3))。
+    保存する通そのものは変えない。照合の前にだけ CRLF を LF へ畳む。
+
+    >>> own('Subject: Test\r\n\r\nOwn words.\r\n  > Other person.\r\n\t> More quoted words.\r\n')
+    'Own words.'
+    """
+    msg = msg.replace("\r\n", "\n")
     body = msg.split("\n\n", 1)[1] if "\n\n" in msg else ""
-    return " ".join(" ".join(ln for ln in body.splitlines() if not ln.startswith(">")).split())
+    return " ".join(own_text(body).split())
 
 
 def source_copy_dates(sources: list[Path]) -> tuple[str, str]:
@@ -169,7 +188,7 @@ def main(argv: list[str]) -> int:
         else:
             print(f"STOP: --date を日付として読めない: {d!r} (例: '2 Sep 2015' / 2015-09-02 / '16 Mar 2008 13:57:10')")
             return 1
-    thread = [m for s in srcs for m in messages(s.read_text(encoding="utf-8", errors="surrogateescape"))
+    thread = [m for s in srcs for m in read_messages(s)
               if rx.search(subject_core(header(m, "Subject")))]
     picked = [m for m in thread
               if (not o.sender or any(s.lower() in header(m, "From").lower() for s in o.sender))
@@ -199,8 +218,8 @@ def main(argv: list[str]) -> int:
             f"Source-copy-mtimes-UTC: {source_dates}\n"
             f"Messages: {len(picked)} of {len(thread)} in \"{title}\" ({first})\n"
             f"Senders: {', '.join(senders)}\n"
-            f"Position: {o.position}\n\n----- begin verbatim -----\n" + body.rstrip("\n") + "\n")
-    lines = text.count("\n")
+            f"Position: {o.position}\n\n----- begin verbatim -----\n" + body)
+    lines = text.count("\n") + int(not text.endswith("\n"))
     if lines > 1000:
         print(f"STOP: {lines} 行で 1,000 行 (Check 365) を越える。--sender / --date で通を絞るか、2 分割して置く")
         return 1
@@ -223,7 +242,7 @@ def main(argv: list[str]) -> int:
     if o.dry_run:
         print("dry-run: 何も書かない")
         return 0
-    out.write_text(text, encoding="utf-8", errors="surrogateescape")
+    out.write_text(text, encoding="utf-8", errors="surrogateescape", newline="")
     mirror.write_text(doc, encoding="utf-8")
     insert_row(ROUNDS, mm, row, date_re=r"\d{4}-\d{2}")
     subprocess.run(["git", "add", str(out), str(mirror)], cwd=ROOT, check=True)
