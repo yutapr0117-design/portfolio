@@ -20,9 +20,10 @@ canonical-ref: .github/scripts/verify_dossier_quotations.py (入口 —— --att
 ```bash
 DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/verify_dossier_quotations.py --attribution
 python3 .github/scripts/verify_dossier_quotations.py --drafts      # 履歴のある clone で（浅い clone では数だけ出して 2）
+python3 .github/scripts/verify_dossier_attribution.py --self-test-attribution  # 合成の通と表・本文による41対照
 ```
 
-この module を直接回さない —— 入口は `verify_dossier_quotations.py` で、`prepare_version_freeze.py --report` も入口の `drafts` を呼ぶ。
+実資料を読む入口は `verify_dossier_quotations.py` で、`prepare_version_freeze.py --report` も入口の `drafts` を呼ぶ。この module の直接実行は合成入力の自己検査だけを行う。
 
 ## Constraints
 
@@ -33,10 +34,13 @@ python3 .github/scripts/verify_dossier_quotations.py --drafts      # 履歴の�
 - `verify_dossier_quotations.py` の norm・paragraph_quotes・load_sources ほかを import する（入口の側は、この module を関数の中で遅れて読むので循環しない）。
 - 日付・commit の指定は各引用の実際の位置から読む。同じ文の最初の出現へ戻らず、行またぎも位置を保持する。版は N.M として読み、1.10 や別の主版も黙って対象外にしない。
 - 不正・未来の採用日、git の失敗や読めない履歴は「照合できない」と exit 2 で停止する。その日の窓の前には草案がまだ無い場合と、存在する file の取得失敗を分ける。
+- 帰属の人名は差出人の完全な名前の語に照らす。`Smith` を `Smithson` や `Smith-Jones` の一部として一致させない。表示名があればそれを優先し、無ければ mailbox の local part までを照らす。ドメイン名を発言者の姓にしない。
+- 表の「誰が」セルに複数人と別々の年がある場合、同じ候補の人名と年を一通が満たすことが必要。人名と年を別々の集合にして交差させない。役職・訂正などの括弧書きの人名や年は発言者・発言年にしない。日付だけの括弧、両名で共有した日付、同一人の複数日付は照らせる。
+- 候補が複数あるときは一組の一致を求める。セル全体に年を述べていなければ人名だけを照らす。年が在るのに候補へ結び付けられない場合や、注記の年しか読めない場合は「年の対応未確認」を残し、年なしとして一致にしない。`（2024年）`、括弧内の複数日付、`氏、2024年`、日本語の年月日も年の条件として保つ。これは表記との照合であり、同姓の人物の同一性や引用の解釈を確定するものではない。
 
 ## Change impact
 
-帰属と日付の草案の照合の判定が変わる。CI では回さない（--drafts は確定の予行の --report の末で回る）。
+帰属と日付の草案の照合の判定が変わる。実資料の帰属照合は CI では回さず、Check 489 は合成入力41対照だけを回す（--drafts は確定の予行の --report の末で回る）。
 
 ## Audience-specific notes
 

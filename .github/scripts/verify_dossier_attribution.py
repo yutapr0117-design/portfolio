@@ -152,6 +152,59 @@ _ROLE_SUBJ = re.compile(r"(?:steward|委員長|委員会|理事会|起草者|事
 _REPORTED = re.compile(r"と(?:述べ|書|言|答|返|記|勧告|指摘)")
 
 
+def sender_has_name(name: str, sender: str) -> bool:
+    """Smith と Smithson のような部分一致を、同じ差出人の根拠にしない。"""
+    from email.utils import parseaddr
+    display, _address = parseaddr(sender)
+    # 表示名があればそれを使う。無ければ mailbox の local part までとし、ドメインを人名にしない。
+    identity = display or re.split(r"@|\s+at\s+", sender, maxsplit=1, flags=re.I)[0]
+    return bool(re.search(r"(?<![\w'-])" + re.escape(name) + r"(?![\w'-])", identity, re.I))
+
+
+def cell_attributions(cell: str) -> list[tuple[str, tuple[str, ...] | None]]:
+    """表の「誰が」セルから、人名とその人に添えた年の組を取る。
+
+    役職などの括弧書きにある人名・年は候補にしない。日付だけの括弧は保ち、
+    「A 氏と B 氏 2024」の共有日付は両名へ当てる。年の無いセルは人名だけを照らし、
+    セルに年が在るのに特定の候補へ結び付けられない場合は None (未確認) を残す。
+    """
+    # 内側から外すので、役職の注記の中にさらに括弧があっても、その年を発言年にしない。
+    bracket = re.compile(r"[（(]([^（）()]*)[）)]")
+    year = r"(?<!\d)((?:199|20[0-2])\d)(?!\d)"
+    unpaired_note_year = False
+    def date_only(match):
+        nonlocal unpaired_note_year
+        value = match.group(1)
+        if re.search(year, value):
+            if re.fullmatch(r"[\d\s,、・〜～–—:/年月日と-]+", value):
+                return value
+            unpaired_note_year = True
+        return " "
+    while bracket.search(cell):
+        cell = bracket.sub(date_only, cell)
+    names = list(re.finditer(r"(?:[A-Z][a-zA-Z'.\-]+ )*([A-Z][a-zA-Z'\-]+) 氏", cell))
+    claims = []
+    for index, match in enumerate(names):
+        tail = cell[match.end():names[index + 1].start() if index + 1 < len(names) else len(cell)]
+        years = tuple(dict.fromkeys(re.findall(year, tail)))
+        claims.append([match.group(1), years, tail.strip()])
+    for index in range(len(claims) - 2, -1, -1):
+        if not claims[index][1] and claims[index][2] in ("と", "・", "、", "and", "&"):
+            claims[index][1] = claims[index + 1][1]
+    # 同じ人名が再び現れても、年なしの再言及で先の明示した年を無効にしない。
+    by_name = {}
+    for name, years, _tail in claims:
+        by_name.setdefault(name, set()).update(years)
+    has_year = unpaired_note_year or bool(re.search(year, cell))
+    return [(name, tuple(sorted(years)) if years or not has_year else None) for name, years in by_name.items()]
+
+
+def matches_attribution(sender, day, claims) -> bool:
+    """一通が、同じ候補の人名と年をともに満たすこと。"""
+    return any(sender_has_name(name, sender) and years is not None and (not years or day and str(day.year) in years)
+               for name, years in claims)
+
+
 def attribution(root="."):
     """逐語を含む通の差出人と年を、ドシエの同じ文が帰属させている人名 (「X 氏」) と年に当てる (2026-11-12)。
 
@@ -210,9 +263,9 @@ def attribution(root="."):
                 _cell = re.match(r"\s*\|\s*([^|]*)\|", line[i + len(raw) + 2:])
                 #   次のセルを使うのは、同じセルの中で引用の直前に名が無く (「Rosen 氏も同日 *"…"*」は直前の名が帰属)、次のセルが名で始まるとき
                 #   だけ (「| **29 通**（Berkus 氏・…）|」や「| **当たらない** … Piana 氏 … |」のように、次の列が「誰が」でない表がある)
-                _cell_names = (re.findall(r"([A-Z][a-zA-Z'\-]+) 氏", _cell.group(1))
-                               if _cell and not _post and not names
-                               and re.match(r"\s*(?:[A-Z][a-zA-Z'.\-]+ )*[A-Z][a-zA-Z'\-]+ 氏", _cell.group(1)) else [])
+                _cell_claims = (cell_attributions(_cell.group(1)) if _cell and not _post and not names
+                                and re.match(r"\s*(?:[A-Z][a-zA-Z'.\-]+ )*[A-Z][a-zA-Z'\-]+ 氏", _cell.group(1)) else [])
+                _cell_names = [name for name, _years in _cell_claims]
                 # 直前の名の後ろで別の主語 —— 役 (steward・委員長・委員会・理事会・起草者) か文書 (UPL・OIN の本文) —— が引用を述べる形は、
                 #   直前の名に帰属させない (2026-11-29・cb の 5 件: 「… と述べ、steward は *"…"*」「委員長は *"…"*」「UPL は範囲を *"…"*」
                 #   「理事会の 2023 年の OLL の承認の文（*"…"*」「起草者の答え（…）は *"…"*」)。「提出者に向けて」のように役が目的語の形は当てない
@@ -285,13 +338,11 @@ def attribution(root="."):
                     if where == "どこにも無い":
                         out.append(f"[通の本文に無い・どこにも無い] {os.path.relpath(f, root)}:{n}  {names[-1]} 氏 ← {q[:70]!r}")
                     continue
-                name_ok = any(nm.lower() in fr.lower() for nm in (names if _cell_names else names[-1:]) for fr, _d in hits)
+                claims = _cell_claims if _cell_names else [(names[-1], tuple(years[-1:]))]
+                name_ok = any(sender_has_name(nm, fr) for nm, _years in claims for fr, _d in hits)
                 line_names = set(re.findall(r"([A-Z][a-zA-Z'\-]+) 氏", line))
                 senders = {re.sub(r"\s+", " ", fr.split("(")[-1]).lower() for fr, _d in hits}
-                if _cell_names:  # セルの年は名ごとに違いうるので、セルの中の年のどれかに合えばよい
-                    years = re.findall(r"(?<!\d)((?:199|20[0-2])\d)(?!\d)", _cell.group(1)) or years
-                year_ok = not years or any(d and str(d.year) in (years if _cell_names else years[-1:])
-                                           for fr, d in hits if any(nm.lower() in fr.lower() for nm in (names if _cell_names else names[-1:])))
+                year_ok = any(matches_attribution(fr, d, claims) for fr, d in hits)
                 if all("yuta.yokoi" in fr for fr, _d in hits):
                     kind = "我々の投稿にだけ在る (ACD の本文など)"
                 elif not name_ok and not any(re.search(r"\(.*[A-Za-z].*\)", fr) for fr, _d in hits):
@@ -299,7 +350,7 @@ def attribution(root="."):
                 elif not name_ok and len(senders) >= 3:
                     # 型 (c): ライセンス本文の句や広く引かれた句は、3 人以上の差出人が自分の文として書いている
                     kind = "3 人以上の差出人の通に在る (ライセンス本文や広く引かれた句)"
-                elif not name_ok and any(n.lower() in fr.lower() for n in line_names for fr, _d in hits):
+                elif not name_ok and any(sender_has_name(n, fr) for n in line_names for fr, _d in hits):
                     # 型 (a): 同じ行の別の人名の通に在る。直前の名が別の人の文を指していることが多い
                     kind = "同じ行の別の人名の通に在る (直前の名を拾った可能性)"
                 else:
@@ -311,20 +362,111 @@ def attribution(root="."):
                 #   同じ句を拾い過ぎた): 引用が 8 語以上、先の通は名指した人の最初の通の 31 日前まで (同じスレッドの返信の窓)
                 if kind == "一致" and len(q.split()) >= 8:
                     _nm = names if _cell_names else names[-1:]
-                    _own_d = [d for fr, d in hits if d and any(x.lower() in fr.lower() for x in _nm)]
-                    _own_ids = {mid for fr, d, mid, refs in _hitsx if mid and any(x.lower() in fr.lower() for x in _nm)}  # id の無い通は Date の比較に戻る
+                    _own_d = [d for fr, d in hits if d and matches_attribution(fr, d, claims)]
+                    _own_ids = {mid for fr, d, mid, refs in _hitsx if mid and matches_attribution(fr, d, claims)}  # id の無い通は Date の比較に戻る
                     #   先の通が、名指した人の通を In-Reply-To / References で指していれば (返事の下流)、その通は先に来たのではなく引いた側
                     #   (2026-12-01・cb の 4 件の (4): Rosen 氏の通は Date が 09:05 UTC と読めるが、Piana 氏 → DiBona 氏の返事で実際は後)
-                    _oth_d = [d for fr, d, mid, refs in _hitsx if d and not any(x.lower() in fr.lower() for x in _nm)
+                    _oth_d = [d for fr, d, mid, refs in _hitsx if d and not any(sender_has_name(x, fr) for x in _nm)
                               and "yuta.yokoi" not in fr and not (refs & _own_ids)]
                     if _own_d and any(min(_own_d) - _dt.timedelta(days=31) <= d < min(_own_d) for d in _oth_d):
                         kind = "一致だが、先に別の差出人の通に在る (> の印の落ちた引用の疑い・人が読む)"
                 tally[kind] += 1
                 if kind != "一致" and not kind.startswith("我々の投稿"):
                     got = sorted({f"{fr[:40]} {d.date() if d else '?'}" for fr, d in hits})[:3]
-                    out.append(f"[{kind}] {os.path.relpath(f, root)}:{n}  {names[-1]} 氏{' ' + years[-1] if years else ''} ← "
+                    claimed = " / ".join(f"{name} 氏" + (" 年の対応未確認" if ys is None else ' ' + ','.join(ys) if ys else '')
+                                         for name, ys in claims)
+                    out.append(f"[{kind}] {os.path.relpath(f, root)}:{n}  {claimed} ← "
                                f"{q[:70]!r}  / 通: {got}")
     print("帰属の照合: " + " / ".join(f"{k} {v}" for k, v in tally.most_common()))
     for o in out:
         print("  " + o)
     return 0
+
+
+def attribution_selftest():
+    """実際の帰属照合へ合成の通を渡し、人名と年の取り違えを測る。"""
+    import contextlib
+    import io
+    from pathlib import Path
+    import tempfile
+    from unittest.mock import patch
+    import census_decision_statements as cds
+
+    quote = "every person may use this licensed software"
+    cases = [
+        ("crossed years", "Alex Smith 氏 2025-01-03、Pat Jones 氏 2024-01-03", [("Smith", 2024), ("Jones", 2025)], False),
+        ("paired years", "Alex Smith 氏 2024-01-03、Pat Jones 氏 2025-01-03", [("Smith", 2024), ("Jones", 2025)], True),
+        ("one candidate matches", "Smith 氏 2024、Jones 氏 2025", [("Smith", 2024)], True),
+        ("same year", "Smith 氏 2024、Jones 氏 2024", [("Jones", 2024)], True),
+        ("shared year", "Smith 氏と Jones 氏 2024", [("Smith", 2024)], True),
+        ("shared year mismatch", "Smith 氏と Jones 氏 2024", [("Smith", 2025)], False),
+        ("two years for one author", "Smith 氏 2023-01-03、2024-01-03", [("Smith", 2024)], True),
+        ("role before date", "Smith 氏（当時の委員）2024-01-03", [("Smith", 2024)], True),
+        ("date in parentheses", "Smith 氏（2024-01-03）", [("Smith", 2024)], True),
+        ("middle dot date", "Smith 氏・2024-01-03", [("Smith", 2024)], True),
+        ("annotation year cannot substitute", "Smith 氏 2024（2026 年に訂正）", [("Smith", 2026)], False),
+        ("nested annotation year cannot substitute", "Smith 氏（役（2026 年の注記））2024", [("Smith", 2026)], False),
+        ("annotation author is not candidate", "Smith 氏 2024（Jones 氏 2025 への返信）", [("Jones", 2025)], False),
+        ("repeat name preserves year", "Smith 氏 2024、Smith 氏は委員", [("Smith", 2025)], False),
+        ("explicit year needs source date", "Smith 氏 2024", [("Smith", None)], False),
+        ("no claimed year", "Smith 氏", [("Smith", None)], True),
+        ("surname prefix", "Smith 氏 2024", [("Smithson", 2024)], False),
+        ("surname suffix", "Smith 氏 2024", [("Goldsmith", 2024)], False),
+        ("compound surname", "Smith 氏 2024", [("Smith-Jones", 2024)], False),
+        ("complete compound surname", "Smith-Jones 氏 2024", [("Smith-Jones", 2024)], True),
+        ("apostrophe name", "O'Connor 氏 2024", [("O'Connor", 2024)], True),
+        ("lowercase sender", "Smith 氏 2024", [("smith", 2024)], True),
+        ("domain is not a surname", "Smith 氏 2024", [("someone@smith.example", 2024)], False),
+        ("display name takes priority", "Smith 氏 2024", [("smith@example.test (Alex Jones)", 2024)], False),
+        ("local part fallback", "Smith 氏 2024", [("smith@example.test", 2024)], True),
+        ("standard display name", "Smith 氏 2024", [("Alex Smith <sender@example.test>", 2024)], True),
+        ("parenthesized Japanese year", "Smith 氏（2024年）", [("Smith", 2024)], True),
+        ("parenthesized Japanese year mismatch", "Smith 氏（2024年）", [("Smith", 2026)], False),
+        ("parenthesized date list", "Smith 氏（2024-01-03、2025-01-03）", [("Smith", 2025)], True),
+        ("parenthesized date list mismatch", "Smith 氏（2024-01-03、2025-01-03）", [("Smith", 2026)], False),
+        ("leading comma before date", "Smith 氏、2024年", [("Smith", 2024)], True),
+        ("leading comma date mismatch", "Smith 氏、2024年", [("Smith", 2026)], False),
+        ("Japanese full date", "Smith 氏（2024年1月3日）", [("Smith", 2024)], True),
+        ("Japanese full date mismatch", "Smith 氏（2024年1月3日）", [("Smith", 2026)], False),
+        ("date not paired with candidate", "Smith 氏 / Jones 氏 2024", [("Smith", 2026)], False),
+        ("date not borrowed from candidate", "Smith 氏 / Jones 氏 2024", [("Smith", 2024)], False),
+        ("explicit pair beside undated candidate", "Smith 氏 / Jones 氏 2024", [("Jones", 2024)], True),
+        ("unparsed dated note cannot erase year", "Smith 氏（2024年1月の通）", [("Smith", 2026)], False),
+        ("note year alone is unconfirmed", "Smith 氏（2026年の訂正）", [("Smith", 2026)], False),
+    ]
+    failed = []
+    with tempfile.TemporaryDirectory(prefix="acd-attribution-pairs-") as directory:
+        licenses = Path(directory) / "LICENSES"
+        licenses.mkdir()
+        for name, claim, senders, expected in cases:
+            (licenses / "fixture.md").write_text(f'| *"{quote}"* | {claim} |\n', encoding="utf-8")
+            messages = [("synthetic", "From: " + (sender if "@" in sender else f"sender at example.test (Alex {sender})") + "\n"
+                         + (f"Date: 03 Jan {year} 00:00:00 +0000\n" if year else "")
+                         + f"Message-ID: <synthetic-{index}@example.test>\n", quote)
+                        for index, (sender, year) in enumerate(senders)]
+            output = io.StringIO()
+            with patch.object(cds, "messages", return_value=messages), patch(__name__ + ".load_sources", return_value=""), contextlib.redirect_stdout(output):
+                code = attribution(directory)
+            if code != 0 or ("帰属の照合: 一致 1" in output.getvalue()) != expected:
+                failed.append(name)
+        # 表だけでなく、通常の前置きの人名にも同じ境界を使う。
+        for sender, expected in (("Smith", True), ("Smithson", False)):
+            (licenses / "fixture.md").write_text(f'Smith 氏 2024: *"{quote}"*\n', encoding="utf-8")
+            messages = [("synthetic", f"From: sender at example.test (Alex {sender})\nDate: 03 Jan 2024 00:00:00 +0000\n", quote)]
+            output = io.StringIO()
+            with patch.object(cds, "messages", return_value=messages), patch(__name__ + ".load_sources", return_value=""), contextlib.redirect_stdout(output):
+                code = attribution(directory)
+            if code != 0 or ("帰属の照合: 一致 1" in output.getvalue()) != expected:
+                failed.append(f"prose {sender}")
+    return len(cases) + 2, failed
+
+
+if __name__ == "__main__":
+    if "-h" in sys.argv or "--help" in sys.argv:
+        print(__doc__)
+        raise SystemExit(0)
+    if sys.argv[1:] == ["--self-test-attribution"]:
+        count, failed = attribution_selftest()
+        print(f"self-test: {count - len(failed)}/{count} attribution checks passed" + (f" {failed}" if failed else ""))
+        raise SystemExit(1 if failed else 0)
+    print(__doc__)
