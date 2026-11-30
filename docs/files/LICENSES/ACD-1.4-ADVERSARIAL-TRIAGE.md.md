@@ -32,6 +32,7 @@ canonical-ref: LICENSES/ACD-1.0.against.md (#279) / LICENSES/ACD-1.4-CHANGELIST.
 
 ## Change impact
 
+- B-06 の公開済みという仮定を訂正する。Work の定義は公衆への公開を要件にしないため、営業秘密の論点をその仮定で除外しない。初回の分類と新しい訂正を区別して残す。
 行を「新規→修正」にしたら、`ACD-1.4-CHANGELIST.md` と（1.0 からの欠陥なら）errata を同じ PR で揃える。
 
 ## Audience-specific notes
