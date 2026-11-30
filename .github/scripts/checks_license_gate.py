@@ -40,11 +40,11 @@ def run(ctx):
     _tab504 = [(0, None, True), (1, None, False), (3, "合格", True), (0, "合格", False), (2, "合格", False),
                (3, "一覧に無い", False), (3, "PARTLY", False), (3, "反対あり", False)]
     _bad504b = [(h, k) for h, k, ok in _tab504 if (high_problem(h, _r504[k] if k else None) is None) != ok]
-    from _lib_gate_pin import history_selftest_errors, pin_selftest_errors, fixed_material_history_selftest_errors
-    _bad504b += history_selftest_errors() + pin_selftest_errors() + fixed_material_history_selftest_errors()
+    from _lib_gate_pin import history_selftest_errors, pin_selftest_errors, fixed_material_history_selftest_errors, block_selftest_errors
+    _bad504b += history_selftest_errors() + pin_selftest_errors() + fixed_material_history_selftest_errors() + block_selftest_errors()
     check(
         not _bad504b,
-        f"Check 504b: EFFECT-DIFF の印の high は、門の無い版では 0・合格の結果では listed-high と同じ数だけが通る ({len(_tab504)} 例・固定印13対照・履歴11対照・門/指示4対照)",
+        f"Check 504b: EFFECT-DIFF の印の high は、門の無い版では 0・合格の結果では listed-high と同じ数だけが通る ({len(_tab504)} 例・固定印13対照・履歴11対照・門/指示4対照・境界11対照)",
         f"Check 504b: EFFECT-DIFF の印の high の条件が外れた例がある: {_bad504b} (high, 結果の型)",
         blocking=True,
     )

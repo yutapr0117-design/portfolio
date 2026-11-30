@@ -47,8 +47,14 @@ def gate_result(v: str) -> re.Match | None:
 
 
 def _block(text: str, tag: str) -> str | None:
-    m = re.findall(rf"<!-- {tag} -->\n(.*?)\n<!-- /{tag} -->", text, re.S)
-    return m[0] if len(m) == 1 else None
+    # 完成した組だけを数えると、後続の閉じ忘れや孤立した閉じ印を無視してしまう。
+    boundaries = re.findall(rf"<!--\s*(/?)\s*{re.escape(tag)}(?=[\s:>]|$)", text)
+    if boundaries != ["", "/"]:
+        return None
+    match = re.search(rf"<!-- {tag} -->\n(.*?)\n<!-- /{tag} -->", text, re.S)
+    if not match or re.search(r"<!--\s*/?\s*GATE-(?:TEXT|PROMPT)\b", match.group(1)):
+        return None
+    return match.group(1)
 
 
 def _sha(s: str) -> str:
@@ -239,6 +245,53 @@ def history_problems(v: str, since: str, result: re.Match) -> list[str]:
         bad.append(f"読みの結果が履歴で {len(past)} 通り在る・または一度書いた結果が消えている (読みは 1 回だけ): {sorted(past)}")
     return bad
 
+
+
+def block_selftest_errors() -> list[str]:
+    """一時の門で11種類の境界を、検査と印の書直しの両方へ渡す。"""
+    import sys
+    import tempfile
+    from unittest.mock import patch
+    problems = []
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        licenses = root / "LICENSES"
+        licenses.mkdir()
+        draft = licenses / "ACD-1.5-DRAFT.txt"
+        draft.write_text("header\n" + "-" * 80 + "\n  1.1 Fixture.\n", encoding="utf-8")
+        (licenses / "CHANGES-ACD-1.5.txt").write_text("Fixture changes.\n", encoding="utf-8")
+        text = "<!-- GATE-TEXT -->\n" + " / ".join(MUST_SAY) + "\n<!-- /GATE-TEXT -->\n"
+        prompt = "<!-- GATE-PROMPT -->\nSynthetic instructions.\n<!-- /GATE-PROMPT -->\n"
+        with patch.multiple(sys.modules[__name__], ROOT=root, working_draft=lambda: draft):
+            hashes = current("1.5", text + prompt)
+            pin = ("<!-- GATE-PIN: version=1.5 since=2026-11-01 days=7 "
+                   + " ".join(f"{key}-sha256={value}" for key, value in hashes.items()) + " -->\n")
+            valid = text + prompt + pin + "<!-- GATE-RESULT: none -->\n"
+            cases = (
+                ("valid", valid, False),
+                ("outside explanation", valid + "An explanation outside the fixed blocks.\n", False),
+                ("unclosed text", valid + "<!-- GATE-TEXT -->\nAnother condition.\n", True),
+                ("unclosed prompt", valid + "<!-- GATE-PROMPT -->\nAnother instruction.\n", True),
+                ("orphan text close", valid + "<!-- /GATE-TEXT -->\n", True),
+                ("orphan prompt close", valid + "<!-- /GATE-PROMPT -->\n", True),
+                ("nested same tag", valid.replace("<!-- /GATE-TEXT -->", "<!-- GATE-TEXT -->\n<!-- /GATE-TEXT -->"), True),
+                ("reversed text", valid.replace("<!-- GATE-TEXT -->", "<!-- /GATE-TEXT -->", 1).replace("<!-- /GATE-TEXT -->\n<!-- GATE-PROMPT", "<!-- GATE-TEXT -->\n<!-- GATE-PROMPT", 1), True),
+                ("malformed text opener", valid + "<!-- GATE-TEXT broken -->\n", True),
+                ("unfinished prompt comment", valid + "<!-- GATE-PROMPT", True),
+                ("crossing tags", valid.replace("<!-- /GATE-TEXT -->\n", "").replace("<!-- /GATE-PROMPT -->", "<!-- /GATE-TEXT -->\n<!-- /GATE-PROMPT -->"), True),
+            )
+            for name, value, invalid in cases:
+                gate_file("1.5").write_text(value, encoding="utf-8")
+                if bool(pin_problems("1.5", datetime.date(2026, 11, 30))) != invalid:
+                    problems.append(f"{name}: pin validation")
+                refused = False
+                try:
+                    repin(datetime.date(2026, 11, 30))
+                except SystemExit:
+                    refused = True
+                if refused != invalid or gate_file("1.5").read_text(encoding="utf-8") != value:
+                    problems.append(f"{name}: repin refusal or unchanged bytes")
+    return problems
 
 
 def pin_selftest_errors() -> list[str]:
@@ -441,6 +494,8 @@ def repin(today: datetime.date | None = None) -> str:
     v = re.match(r"ACD-(\d+\.\d+)-DRAFT", d.name).group(1)
     f = gate_file(v)
     t = f.read_text(encoding="utf-8")
+    if any(_block(t, tag) is None for tag in ("GATE-TEXT", "GATE-PROMPT")):
+        raise SystemExit("門の文か指示文の区切りが一意の正常な1組でない。固定の印は書き換えない")
     r = RESULT.search(t)
     if r and r["date"]:
         raise SystemExit("結果 (GATE-RESULT) が在る。読みは 1 回だけなので、数え直さない")
