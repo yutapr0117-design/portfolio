@@ -39,13 +39,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 >
 > Section 2.2 states the Dedicator's position; it does not claim to override a
 > jurisdiction that provides an inalienable withdrawal right (Germany's
-> Rückrufsrecht wegen gewandelter Überzeugung, for instance). That is what
-> Section 15.4 is for: a provision held unenforceable in a jurisdiction is
-> reformed to the minimum extent necessary there and severed as to that
-> jurisdiction only. In practice a user's protection against a change of heart
-> is the layering, not the word "irrevocable" — Section 5 is a covenant not to
-> assert, which is enforceable on ordinary contract or estoppel grounds in most
-> systems even where the surrender in Section 3 is not.
+> Rückrufsrecht wegen gewandelter Überzeugung, for instance). Under ACD-1.4 §15.2 (1.0 §15.4), a provision held unenforceable is first to be reformed as little as necessary. Severance in that jurisdiction follows if reformation is unavailable. Section 2.4 gives the surrender, licence and covenant independent footing; their local effect remains a question for applicable law.
 
 **Q. 裁判所が献呈を bare license と見て禁反言を認めなければ、§2.5 は働かない。そのとき、対価が無いことを理由にした撤回から受領者を何が守るのか。（2026-11-11 追加）**
 
