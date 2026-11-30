@@ -113,6 +113,8 @@ def own(msg: str) -> str:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        return self_test()
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
@@ -213,9 +215,64 @@ def main(argv: list[str]) -> int:
     out.write_text(text, encoding="utf-8", errors="surrogateescape", newline="")
     mirror.write_text(doc, encoding="utf-8")
     insert_row(ROUNDS, mm, row, date_re=r"\d{4}-\d{2}")
-    subprocess.run(["git", "add", str(out), str(mirror)], cwd=ROOT, check=True)
+    subprocess.run(["git", "add", str(out), str(mirror), str(inv)], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_stated_counts.py"), "--apply"], cwd=ROOT)
     print("書いた。引く節に §・逐語を書き、verify を回す")
+    return 0
+
+
+def self_test() -> int:
+    """実gitのindexで、受領文と在庫の行が同じcommit候補になることを確かめる。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    from _lib_rounds_inventory import HEADER
+    for dry in (False, True):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rounds = root / "LICENSES/rounds"
+            rounds.mkdir(parents=True)
+            (root / "docs/files/LICENSES/rounds").mkdir(parents=True)
+            inventory = rounds / "INVENTORY-2020-onward.md"
+            inventory.write_text(HEADER, encoding="utf-8")
+            scripts = root / ".github/scripts"
+            scripts.mkdir(parents=True)
+            sync = scripts / "sync_stated_counts.py"
+            sync.write_text("raise SystemExit(0)\n", encoding="utf-8")
+            unrelated = root / "unrelated.txt"
+            unrelated.write_text("before\n", encoding="utf-8")
+            cache = root / "cache"
+            cache.mkdir()
+            (cache / "license-review-2026-November.txt").write_text(
+                "From sender at example.org Mon Nov 30 12:00:00 2026\nFrom: sender at example.org (Reader)\n"
+                "Date: Mon, 30 Nov 2026 12:00:00 +0000\nSubject: Fixture evidence\n\nSynthetic source passage.\n", encoding="utf-8")
+            def git(*args):
+                return subprocess.check_output(["git", "-c", "user.name=Round fixture", "-c", "user.email=round@example.invalid",
+                                                "-c", "commit.gpgsign=false", *args], cwd=root, text=True).strip()
+            git("init", "-q")
+            git("add", str(inventory), str(sync), str(unrelated))
+            git("commit", "-qm", "fixture baseline")
+            unrelated.write_text("unrelated edit\n", encoding="utf-8")
+            args = ["--list", "license-review", "--month", "2026-November", "--subject", "Fixture evidence", "--count", "1",
+                    "--slug", "stage-fixture", "--position", "Observed", "--what", "Synthetic fixture", "--why", "Synthetic fixture",
+                    "--row", "Synthetic fixture"] + (["--dry-run"] if dry else [])
+            with patch.dict(os.environ, DOSSIER_ARCHIVE_CACHE=str(cache)), patch.dict(main.__globals__, ROOT=root, ROUNDS=rounds), \
+                    patch("_lib_git_guard.require_unambiguous_origin"), contextlib.redirect_stdout(io.StringIO()):
+                code = main(args)
+            name = "2026-11-license-review-stage-fixture-observed.txt"
+            staged = set(git("diff", "--cached", "--name-only").splitlines())
+            expected = {f"LICENSES/rounds/{name}", f"docs/files/LICENSES/rounds/{name}.md", "LICENSES/rounds/INVENTORY-2020-onward.md"}
+            if code or staged != (set() if dry else expected):
+                raise SystemExit(f"self-test failed: staged evidence is incomplete or unrelated changes were staged: {staged}")
+            if dry:
+                if (rounds / name).exists() or inventory.read_text(encoding="utf-8") != HEADER:
+                    raise SystemExit("self-test failed: dry-run wrote evidence")
+            elif name not in git("show", ":LICENSES/rounds/INVENTORY-2020-onward.md"):
+                raise SystemExit("self-test failed: inventory row is absent from the git index")
+            if git("diff", "--name-only") != "unrelated.txt":
+                raise SystemExit("self-test failed: unrelated unstaged edit was changed or staged")
+    print("self-test: 2 passed")
     return 0
 
 
