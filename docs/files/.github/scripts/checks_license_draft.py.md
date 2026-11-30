@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_draft.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-26
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / LICENSES/ACD-1.3-DRAFT.txt (検査対象) / docs/architecture/check-repository-consistency-map.md (全 Check の一覧)
 ---
 
@@ -36,6 +36,7 @@ Check **468**（草案が NOT IN FORCE / NOT SUBMITTED / NOT APPLIED を述べ�
 
 ## Constraints
 
+- CLAUSE-MAP は共通の読み手で全行を検証する。対応表が無い版と、不正な表が在る版を区別し、後者を468nの誤りに残す。`_lib_clause_map.clause_map_self_test` の32条件も同じCheckに接続し、実資料を使わず構文とCLIの書込み前の停止を保つ。
 - `# ── N.` と docstring inventory の bijection は Check 45 が強制する
 - 番号 468 は動かさない（他文書が番号で参照している）
 
