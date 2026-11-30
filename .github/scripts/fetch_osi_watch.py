@@ -59,12 +59,14 @@ def main() -> int:
     base_path = root / "baseline.json"
     base = json.loads(base_path.read_text(encoding="utf-8")) if base_path.exists() else {}
     current: dict[str, str] = {}
+    downloaded: set[str] = set()  # 同じ日の前回の file が残っていても、今回の取得成功とは数えない
     for name, url in targets(now):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
                 data = r.read()
             (day / name).write_bytes(data)
             current[name] = summarize(name, data)
+            downloaded.add(name)
         except urllib.error.HTTPError as e:
             current[name] = f"HTTP {e.code}"  # 月の最初の投稿が来るまで今月のページは 404 になる
         except OSError as e:
@@ -73,7 +75,7 @@ def main() -> int:
     print("取得", now.strftime("%Y-%m-%d %H:%M JST"), "保存先", day)
     for name, value in current.items():
         print(f"  {name}: {value}")
-    failed = [n for n, v in current.items() if v.startswith("取得失敗") or v == "HTTP 403"]
+    failed = [n for n, v in current.items() if v.startswith("取得失敗") or (v.startswith("HTTP ") and v != "HTTP 404")]
     changed = {n: (base.get(n), v) for n, v in current.items() if n in base and base[n] != v}
     new = [n for n in current if n not in base]
     print("変化:", json.dumps(changed, ensure_ascii=False) if changed else "なし", "/ 新しい対象:", new or "なし")
@@ -88,13 +90,13 @@ def main() -> int:
         cache = pathlib.Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", pathlib.Path.home() / "osi-archive-cache"))
         for name, _url in targets(now):
             m = re.match(r"license-(review|discuss)_(\d{4}-\w+)\.txt$", name)
-            if m and (day / name).exists() and name not in failed:
+            if m and name in downloaded:
                 shutil.copyfile(day / name, cache / f"license-{m.group(1)}-{m.group(2)}.txt")
                 print(f"写しへ: {cache / f'license-{m.group(1)}-{m.group(2)}.txt'}")
         print("次に census を回し直す: DOSSIER_ARCHIVE_CACHE=… python3 .github/scripts/census_decision_statements.py threads <out> --pin")
-    good = {n: v for n, v in current.items() if n not in failed}
+    good = {n: current[n] for n in downloaded}
     base_path.write_text(json.dumps({**base, **good}, ensure_ascii=False, indent=1), encoding="utf-8")
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
