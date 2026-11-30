@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_citation_drift.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/ACD-1.0.submission.md (SUBMISSION-TARGET) / .github/scripts/checks_license_dossier.py (Check 472)
 ---
 
@@ -34,6 +34,7 @@ canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/AC
 
 ## Constraints
 
+- 既定の現行草案は quote_drift の選択関数を共有し、凍結案内を除いて1件に定まる場合だけ比較する。候補なし・複数候補は比較表を出す前に失敗する。明示した2版の比較はこの選択を使わない。
 - **Check にしない。** 「意味が変わった」の閾値は判断であり、**正当な改訂まで RED にする**
   （E4 が §6.4 の文言を直したような場合）。**道具として手で回し、出た一覧を人が当たる。**
 - 公開アーカイブの取得は不要（リポジトリ内で完結する）

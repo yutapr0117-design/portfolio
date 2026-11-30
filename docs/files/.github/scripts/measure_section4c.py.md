@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_section4c.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (§4c の表) / LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定手順) / .github/scripts/checks_license_self_reporting.py (Check 460 face (n))
 ---
 
@@ -31,6 +31,7 @@ python3 .github/scripts/measure_section4c.py 1.3    # 版を指定
 
 ## Constraints
 
+- 版を省いた場合は quote_drift と共有する選択関数で、凍結案内を除いた草案を1件に定める。0件・複数件は監査表を出す前に失敗する。版を明示した場合は従来どおりその版を測る。
 - **Check ではない**。1.0 の値は Check 460 (n) / 441b / 441d が強制している。
 - 本文は区切り線（`-` × 80）より後。草案の状態ブロックは本文に数えない（語数は本文と file 全体の両方を出す）。
 - authoritative language は「authoritative」の語で決める（English + translation で探すと §16 の翻訳の文を拾った）。

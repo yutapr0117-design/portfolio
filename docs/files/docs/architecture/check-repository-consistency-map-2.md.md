@@ -42,3 +42,7 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 - `docs/architecture/check-repository-consistency-map.md`（本体）
 - `docs/architecture/total-check-runbook.md` §9（Check 総数の正値）
+
+## 2026-11-30 — Check 489 の既定比較先
+
+quote_drift の草案選択対照を既存 Check 489 に追加。引用・条番号・提出監査・参照lintが、複数の作業草案から辞書順先頭を黙って比較先にする退行を止める。対象は入力の一意性であり、引用をどの版へ合わせるかという判断は変えない。

@@ -30,6 +30,8 @@ import pathlib
 import re
 import sys
 
+from measure_quote_drift import _current_draft_version as current_draft_version
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LIC = ROOT / "LICENSES"
 
@@ -40,12 +42,7 @@ def _path(ver: str) -> pathlib.Path:
 
 
 def _current_draft_version() -> str:
-    for p in sorted(LIC.glob("ACD-*-DRAFT.txt")):
-        if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]:
-            m = re.match(r"ACD-(\d+\.\d+)-DRAFT\.txt$", p.name)
-            if m:
-                return m.group(1)
-    raise SystemExit("ERROR: no working draft found (an ACD-*-DRAFT.txt that is not a pointer)")
+    return current_draft_version(LIC)
 
 
 def main() -> int:

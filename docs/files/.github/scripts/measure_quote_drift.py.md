@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_quote_drift.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-04
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定手順) / .github/scripts/measure_citation_drift.py (条番号の意味の drift を測る姉妹の道具)
 ---
 
@@ -25,12 +25,15 @@ canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定手順) / .github/sc
 ```sh
 python3 .github/scripts/measure_quote_drift.py            # 1.0 → 現行草案（導出）
 python3 .github/scripts/measure_quote_drift.py 1.0 1.4    # 版を指定
+python3 .github/scripts/measure_quote_drift.py --self-test  # 草案選択の合成対照
 ```
 
 引用の取り方は、**段落の中で隣り合う引用符の組をすべて取る**形。開閉を判定しない。以前は行単位と段落単位（40 字以上）の和集合だったが、同じ段落の短い引用（`"10.5 and 16.5"`）の閉じ引用符を開始と取り違えて対応が 1 つずれ、`submission-osd.md` の §4.3 の逐語を落としていた。本文の語が変わっているのに 1.3 → 1.4 が 0 件と報告し、2026-11-04 に `measure_clause_overlap.py --compare` の 5 語照合と食い違って判明した。隣り合う組をすべて取ると引用の外側の文も断片になるが、「旧版の本文に逐語で在る」ことを要求するので誤検出にはなりにくい。
 
 ## Constraints
 
+- 既定の比較先は、凍結済みの案内を除いた草案が1件のときだけ選ぶ。0件・複数件では比較表を出す前に失敗し、辞書順先頭を現行版としない。この選択関数を citation_drift・section4c・clause_ref_lint も共有する。
+- `--self-test` は一時ディレクトリで候補なし・草案1件・草案2件・凍結案内との併存を対照する。1.9 / 1.10 の並びも使い、既存 Check 489 が毎回実行する。
 - **Check ではない**。旧版の引用だと明示して残すのが正しい場合もあり、それは判断である。手で回し、出た一覧を人が当たる。
 - 本文は区切り線（`-` × 80）の後を読む。区切り線が無い 1.0 は全文。
 

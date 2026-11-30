@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 / LICENSES/CLAUSE-MAP-1.4-1.
 
 ## What
 
-新しく書いた行のうち、版を名乗らずに曖昧な条番号を引く箇所を出す手回しの道具（ADVISORY・exit は常に 0）。
+新しく書いた行のうち、版を名乗らずに曖昧な条番号を引く箇所を出す手回しの道具（検出した候補はADVISORY・exit 0）。対象の草案を一意に定められない場合は非0で停止する。
 
 - 曖昧な番号とは、版をまたいで別の条を指す番号のことである。`ACD-1.1-CHANGELIST.md` §0.5 と、いまの草案を行き先に持つ `CLAUSE-MAP-*-<草案の版>.tsv` から、移動・分割・削除・追加された番号を導く。1.5 の総替えも含め、過去の 12 個に固定しない。
 - 読むのは `--since`（既定 origin/main）からの差分で足した行だけ。
@@ -30,6 +30,7 @@ python3 -m doctest .github/scripts/clause_ref_lint.py
 
 ## Constraints
 
+- 比較先の現行草案は quote_drift と共有する選択関数で一意に定める。候補なし・複数候補は診断前に停止し、辞書順先頭や不明な版の空の条一覧でADVISORYを出さない。
 - 版を名に持つ文書（`ACD-N.M-` で始まる file。CHANGELIST・試作・逐条の下書き）は、文書全体がその版の番号なので読まない。
 - rounds/ は逐語なので読まない。
 - 冒頭 40 行で「Clause numbers are those of …」/「条番号は ACD-N.M」と文書全体の版を宣言している文書（QUESTIONS-FOR-COUNSEL・QUESTIONS-FOR-PRACTITIONERS・objection-map）も読まない（30 の提案・2026-11-15。今日の差分で 10 件 → 8 件）。
