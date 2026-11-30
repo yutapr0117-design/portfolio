@@ -44,6 +44,7 @@ def effect_diff_guidance_failures():
                     candidate = before.replace("Alpha", "Beta", count)
                     current_sha = moved.body_sha(candidate)
                     stamp_sha = current_sha if reapplied else old_sha
+                    moved.load = lambda _spec: candidate if reapplied else before  # 記録した候補commitの本文を返す
                     redo = ",".join(f"1.{i}" for i in range(1, 12)) if reapplied else "none"
                     (licenses / "ACD-1.5-EFFECT-DIFF.md").write_text(
                         f"<!-- EFFECT-DIFF: base=ACD-1.4 commit=abcdef123 body-sha256={stamp_sha} readers=2 "

@@ -26,6 +26,8 @@ python3 .github/scripts/check_repository_consistency.py # Check 504
 
 ## Constraints
 
+効果差の12診断対照では、合成commitの読出しを記録の候補本文へ結び付ける。当て直した印は候補本文、それ以外は読んだ旧本文を返し、診断の比較に別の候補commitとhashの不一致を混ぜない。
+
 - 門の文は 8 つの句（結果を見た後に選んだ門・落ちたら・1.4 のまま・3 つ目の門は作らない・1 回だけ・PARTLY LISTED・全員一致・別の agent）を持つ。
 - 印（GATE-PIN）と結果（GATE-RESULT）は 1 個ずつ。結果が在れば数え直せない。
 
