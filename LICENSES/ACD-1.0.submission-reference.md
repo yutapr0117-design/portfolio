@@ -696,8 +696,8 @@ question.
 No lawyer has read this. That is stated plainly in §5 and it is the weakest point of the
 submission. It cannot be repaired by asserting confidence, so what follows is the opposite: the
 narrow set of properties that **can** be established without counsel, each with the command that
-establishes it. None of these substitute for legal review. They only mean that the failures a
-machine can find are not present.
+establishes it. None of these substitute for legal review. They report the results of the listed checks on the stated inputs.
+They do not establish that every mechanically detectable defect is absent.
 
 | Property | Command | Result |
 |---|---|---|
@@ -784,12 +784,11 @@ verified once is not a property that stays true.
   understood it before sending.** I am the Dedicator and the steward and I answer for it;
   **I did not write its clauses.** The text cites exactly one external instrument
   (Article 4(3) of Directive (EU) 2019/790, in Section 1.10), deliberately, because invented or
-  misattributed authority is the characteristic failure of machine-drafted legal text. Its
-  internal consistency — contiguous numbering, resolution of every cross-reference, use of all
-  ten defined terms, no obligation-imposing word directed at the user, nothing specific to my
-  project — is enforced in continuous integration, so those are conditions the repository cannot
-  be in violation of rather than assertions of care. **What none of that establishes is that the
-  reasoning is sound**, which is what I am here to find out. A fuller statement is in section E.1.
+  misattributed authority is the characteristic failure of machine-drafted legal text. CI checks enumerated structural properties: numbering, reference targets, use of
+  defined terms, and listed obligation-imposing and project-specific constructions.
+  The measurements in §4c state their versions and scope. Passing these checks does not
+  establish the absence of every possible obligation, project dependency, or drafting defect.
+  **It does not establish that the reasoning is sound**, which remains a question for review. A fuller statement is in section E.1.
 - **Form.** The instrument is styled a *dedication* and contains a public-domain dedication
   (Section 3). I am aware of the committee's history with dedication-shaped instruments.
   Section 4 is a licence granted **independently** of Section 3 and expressly does not
