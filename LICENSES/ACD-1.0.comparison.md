@@ -501,21 +501,23 @@ rule of thumb であって規則でもない。**
 > are "one or more machine learning models (including architecture and parameters); and all
 > related artifacts (including associated data, documentation and software)"; ModelGo's
 > "Licensed Materials" are the Model plus Complementary Materials, with pretraining datasets
-> expressly outside scope. ACD-1.0 answers a different question — *"how do I release any work
+> expressly outside scope (the exclusion also covers training, adapting and evaluation
+> datasets). The ModelGo comparison here uses the [9 December 2025 resubmission](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html),
+> not the different May 2025 text still displayed on the NUS HTML pages. ACD-1.0 answers a different question — *"how do I release any work
 > so that machine processing of it is unencumbered?"* — and reaches models only because a model
 > is a work like any other.
 >
 > | | OpenMDW-1.1 | MG0-2.0 | MG-BY-2.0 | ACD-1.0 |
 > |---|---|---|---|---|
-> | Subject matter | Model Materials (model + data + docs + software) | Model + Complementary Materials; **pretraining data excluded** | same as MG0 | any Work; data, metadata, audiovisual named (§1.3) |
+> | Subject matter | Model Materials (model + data + docs + software) | Model + Complementary Materials; **pretraining, training, adapting and evaluation datasets excluded** | same as MG0 | any Work; data, metadata, audiovisual named (§1.3) |
 > | Copyright | yes | yes | yes | §3 surrender, §4 licence |
-> | Patent | yes, incl. indirect infringement | yes | termination clause; grant not stated in the same terms | §8.1, and §8.4 reaching models and outputs |
+> | Patent | yes, incl. indirect infringement | express grant, §2.1(a) | express grant, §2.1(a), subject to §2.2 | §8.1, and §8.4 reaching models and outputs |
 > | Database rights | yes | yes | yes | §7 (sui generis + unfair extraction) |
 > | **Trade secret** | **yes, expressly** | not named | not named | **not expressly named** — §1.5 opens with every right held in the Work and an illustrative list, including "any right of similar effect"; whether it reaches a trade-secret right is unsettled (`against.md` #31) |
 > | Conditions on You | **retain agreement + notices** | trademark/publicity consent | **attribution + modification notice + retained notices**; trademark/publicity consent | none (§10.1) |
 > | Patent retaliation | **terminates on suit** | — | **terminates on suit** | **none, expressly** (§8.2) |
 > | Outputs | no restrictions or obligations | disclaimed | disclaimed | §6.4 unencumbered; §8.4 patent grant follows outputs |
-> | Distilled / synthetic-data models | not addressed | **excluded from Derivative Materials** | excluded | not carved out; §8.4 reaches "any model, parameter set, weight, embedding, or output" |
+> | Models developed by transferring patterns from Output | not addressed | **excluded from Derivative Materials** | same exclusion | not carved out; §8.4 reaches "any model, parameter set, weight, embedding, or output" |
 >
 > *(The ACD column quotes ACD-1.0. In ACD-1.4: §1.5 also excludes data-protection, privacy,
 > publicity and personality rights (§11.4); §10.1 excepts Your capacity as a Dedicator; §6.4 says
@@ -547,10 +549,11 @@ rule of thumb であって規則でもない。**
 > 2. **ACD-1.0 has no patent retaliation.** OpenMDW and MG-BY terminate on suit. ACD-1.0 §8.2
 >    declines that expressly. This is a deliberate difference — a termination trigger is a
 >    condition — but many reviewers regard defensive termination as a feature. *(2026-11-30, for the version to be submitted: ACD-1.4 §8.2 does not call the absence deliberate — it says *"the absence follows from the structure of this Dedication rather than from a policy preference expressed here"*, because a retaliation provision would be a condition and §10.1 admits none.)*
-> 3. **ModelGo carves distilled and synthetic-data-derived models out of Derivative Materials;
->    ACD-1.0 grants toward them.** §8.4 reaches "any model, parameter set, weight, embedding, or
->    output" of Computational Use. On this axis ACD-1.0 is the more permissive instrument, and
->    it is the axis where the three are genuinely in tension rather than merely different.
+> 3. **ModelGo excludes models developed by transferring patterns from Output from its
+>    Derivative Materials definition.** This is not a prohibition of distillation. ACD §8.4
+>    expressly grants specified patent permissions for computational results; comparing that
+>    grant with ModelGo requires examining the relevant rights and acts, not ranking the
+>    instruments solely by the derivative-materials definition.
 > 4. **ModelGo restricts referring to the Licensor for publicity without prior written consent.**
 >    ACD-1.0 grants no trademark right (§11.1) but imposes no such restriction.
 >
