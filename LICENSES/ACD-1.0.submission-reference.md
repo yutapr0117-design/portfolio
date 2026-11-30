@@ -547,9 +547,7 @@ disclosed**, and this list is the wrong place to argue.
   circulation. Section 4.3 says expressly that the licence is not conditioned on them, and §5.2(b) is the Dedicator's promise not to impose, by contract or any other collateral means, an obligation in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment You agreed to make for providing a copy or for a service that is not permission to use the Work (OSD 6) *(2026-11-27: matched to the ACD-1.4 text.)*. **Cost:** a Dedicator who later
   objects to a particular use has no recourse under this instrument, and adopters who want
   such limits cannot get them here. **OSD 6 requires this; the cost is still real.**
-- **No choice of law or forum.** Section 15.3 (15.7 in 1.0). Naming one jurisdiction would disadvantage
-  recipients everywhere else. **Cost:** a plaintiff chooses the venue, and neither party can
-  predict which law governs before a dispute begins. An adversarial reading of 2026-09-20
+- **No choice of law or forum.** Section 15.3 (15.7 in 1.0). **Cost:** ACD supplies no contractual answer to where a dispute may be heard or which law governs. A party assessing a claim must identify the relevant forum’s jurisdictional and choice-of-law rules and the facts connecting the parties and the Work to it. An adversarial reading of 2026-09-20
   called this the instrument's greatest systemic defect; **the dossier answers it
   (`review-responses-clauses.md`) but the text does not.**
 - **No anti-DRM condition on the licensee.** A licence that imposes nothing cannot impose
