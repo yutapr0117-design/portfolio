@@ -272,8 +272,8 @@ definition had no software in it, so the two records do not conflict. Three limi
 CERN's [*"designs that includes both hardware and software"*](rounds/2021-01-09-license-review-cern-ohl-committee-rationale-observed.txt#L59-L60), the statement predates the 2023 refusal, and
 being appropriate for review is not approval.
 
-**OSI's Executive Director went further in 2024**: such documents *"may apply, not just to copyrighted software,
-but to non-software artifacts like datasets, documentation, and model parameters"*, and the chair of the Committee
+**OSI's Executive Director went further in 2024**: such documents [*"may apply, not just to copyrighted software,
+but to non-software artifacts like datasets, documentation, and model parameters"*](rounds/2024-09-01-license-review-maffulli-ai-terms-observed.txt#L18-L20), and the chair of the Committee
 said *"the documents may assure the necessary rights through the use of legal mechanisms other than a license"*
 (`license-review`, 2024-09-01 and 2024-09-10). That was said of OSAID terms, and it is not a published rule.
 
