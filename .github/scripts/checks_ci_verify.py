@@ -301,7 +301,15 @@ def run(ctx):
     # 赤くする。bot の main 直 push は PR ゲートを通らないので、ずれは作った run ではなく次の無関係な PR で
     # 初めて見える (#252 の digest desync と同じ形)。生成器の入力は `_read("…")` から導出する。
     _gen487 = ROOT / ".github" / "scripts" / "generate_status.py"
-    _inputs487 = set(re.findall(r'_read\("([^"]+)"\)', _gen487.read_text(encoding="utf-8"))) if _gen487.exists() else set()
+    _src487 = _gen487.read_text(encoding="utf-8") if _gen487.exists() else ""
+    _inputs487 = set(re.findall(r'_read\("([^"]+)"\)', _src487))
+    # 家族の file を読む helper (against_text・errata_text) を通す入力も数える (2026-11-30・d7): `_read("…")` だけから導くと、
+    #   against を helper へ寄せた日から register が、errata を寄せた日から errata が入力から黙って外れた (7 → 6 件)
+    import importlib as _il487
+    _ld487 = _il487.import_module("_lib_dossier")
+    for _fn487, _names487 in (("against_text", _ld487.AGAINST_FILES), ("errata_text", _ld487.ERRATA_FILES)):
+        if _fn487 + "(" in _src487:
+            _inputs487 |= {f"LICENSES/{_n}" for _n in _names487}
     _bots487, _bad487 = 0, []
     for _wf in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
         _code = "\n".join(_l for _l in _wf.read_text(encoding="utf-8").splitlines()

@@ -27,7 +27,7 @@ Run: `npm run status` (regenerates STATUS.md). CI/Check 121 fails if it is stale
 """
 import json
 import re
-from _lib_dossier import against_text
+from _lib_dossier import against_text, errata_text
 import sys
 from pathlib import Path
 
@@ -270,7 +270,7 @@ def build_status() -> str:
     else:
         lic_lines.append("- **本文の状態**: 凍結は解除されている（`LICENSES/FROZEN.md` が無い）。")
     against = against_text(ROOT / "LICENSES")   # register の file の一覧は _lib_dossier.py の 1 か所
-    errata = _read("LICENSES/ACD-1.0.errata.md")
+    errata = errata_text(ROOT / "LICENSES")
     n_adv = len(re.findall(r"(?m)^\| (\d+) \|", against))
     n_err = len(re.findall(r"(?m)^\| (E\d+) \|", errata))
     # **閉じた件数も導出する。** 旧文は「全件未修正＝凍結中のため」とだけ述べ、1.0 について正しい一方で、

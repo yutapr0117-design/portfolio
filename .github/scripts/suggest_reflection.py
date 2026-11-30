@@ -37,7 +37,7 @@ def kinds(fname: str, line: str, b: str | None = None) -> list[str]:
     if fname.startswith("ACD-1.0.against") and m:
         out.append(f"against #{m.group(1)}")
     m = re.match(r"^\| (E\d+) \|", line)
-    if fname == "ACD-1.0.errata.md" and m:
+    if fname.startswith("ACD-1.0.errata") and m:  # 分冊 (ERRATA_FILES) も errata
         out.append(f"errata {m.group(1)}")
     if fname.startswith("ACD-OSI-BOTTLENECKS"):
         out += sorted(set(re.findall(r"\bB\d+\b", line)))[:3] or [b or "B?"]

@@ -49,7 +49,8 @@ def main(argv: list[str]) -> int:
         print(__doc__.split("使い方:")[1].split("errata の行そのもの")[0])
         return 2
     eid = ids[0]
-    errata = (ROOT / "LICENSES" / "ACD-1.0.errata.md").read_text(encoding="utf-8")
+    from _lib_dossier import errata_text
+    errata = errata_text(ROOT / "LICENSES")
     if not re.search(rf"^\| {eid} \|", errata, re.M):
         print(f"STOP: {eid} の行が ACD-1.0.errata.md の表に無い。先に行を足す (| {eid} | **§N.M (1.0 to 1.x) —— 見出し** | 本文 | 直す版 | 状態 |)")
         return 1

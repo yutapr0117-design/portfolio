@@ -38,7 +38,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _lib_dossier import against_text  # noqa: E402
+from _lib_dossier import against_text, errata_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
@@ -74,7 +74,7 @@ def errata_items() -> list[tuple[str, str, str, str]]:
     出すと、閉じ忘れと誤読される)。宣言に無い E は「未閉 (宣言なし)」で、Check 468 が宣言と errata を照らす。"""
     from prepare_version_freeze import RULE, errata_closures, working_draft
     _t, _c, unmarked, _s = errata_closures()
-    text = (L / "ACD-1.0.errata.md").read_text(encoding="utf-8")
+    text = errata_text(L)
     from _lib_draft_counts import with_changes
     head = " ".join(with_changes(working_draft()).split(RULE, 1)[0].split())
     still = head[head.find("Still open in this draft"):]

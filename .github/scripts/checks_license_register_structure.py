@@ -20,7 +20,7 @@ import ast
 import datetime
 import io
 import re
-from _lib_dossier import against_text  # register (against) の file の一覧は 1 か所
+from _lib_dossier import against_text, errata_text  # register (against) の file の一覧は 1 か所
 import tokenize
 
 from collections import Counter
@@ -115,7 +115,7 @@ def run(ctx):
               "Check 469: errata か CHANGELIST が見つからない — (b) 状態照合が skip される。"
               "改名したなら本 Check の読み先も直せ", blocking=True)
     else:
-        _ert = _er469.read_text(encoding="utf-8")
+        _ert = errata_text(_L460)
         _clt = "\n".join(_p.read_text(encoding="utf-8") for _p in _cls469)
         _erids = set(re.findall(r"^\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|", _ert, re.M))
         _rows469 = dict(re.findall(r"^\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|(.*)$", _clt, re.M))

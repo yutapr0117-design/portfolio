@@ -143,7 +143,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 
 import json
 import re
-from _lib_dossier import against_text, counsel_question_count_misses, is_against  # register (against) の file の一覧は 1 か所
+from _lib_dossier import against_text, counsel_question_count_misses, errata_text, is_against  # register (against) の file の一覧は 1 か所
 from _lib_draft_counts import draft_length_claims  # face (x) の本体
 import sys
 from types import SimpleNamespace  # noqa: F401  (ctx の型を読者に示すためだけの import)
@@ -348,7 +348,7 @@ def run(ctx):
                 _bad460.append("(e) against.md の総括の文 (produced **N adverse facts) が読めない —— 言い換えたなら face を直す")
             _er460 = ROOT / "LICENSES" / "ACD-1.0.errata.md"
             if _er460.exists():
-                _ercnt = len(re.findall(r"^\| E\d+ \|", _er460.read_text(encoding="utf-8"), re.M))
+                _ercnt = len(re.findall(r"^\| E\d+ \|", errata_text(ROOT / "LICENSES"), re.M))
                 for _m7 in re.finditer(r"(\d+)\s+errata\b", _agt):
                     if int(_m7.group(1)) != _ercnt:
                         _bad460.append(f"against.md の errata 数: 申告 {_m7.group(1)} / 実測 {_ercnt}")
@@ -373,7 +373,7 @@ def run(ctx):
         # (g) 入口ページと readiness が述べる規模 (2026-09-05 に 5 件 stale: 118 / 14 / 5 と書き実体は 144 / 57 / 9)。
         #   どれも過少申告で、「全部開示する」ドシエが開示量を小さく言うのは間違える向きとして最悪である。
         _erp460 = _L460 / "ACD-1.0.errata.md"
-        _ern460 = len(re.findall(r"^\| E\d+ \|", _erp460.read_text(encoding="utf-8"), re.M)) if _erp460.exists() else -1
+        _ern460 = len(re.findall(r"^\| E\d+ \|", errata_text(_L460), re.M)) if _erp460.exists() else -1
         _agp460 = _L460 / "ACD-1.0.against.md"
         _agn460 = len(re.findall(r"^\| \d+ \|", against_text(_L460), re.M)) if _agp460.exists() else -1
         _rvp = _L460 / "REVIEWERS.md"
@@ -524,7 +524,7 @@ def run(ctx):
         #   説明するのではなく、**ドシエ内では `#N` を 1 つの意味に限定する**方が確実である。
         if _ag460.exists() and _erp460.exists():
             _nums_k = {int(_m) for _m in re.findall(r"^\| (\d+) \|", _agt, re.M)}
-            _ers_k = set(re.findall(r"^\| (E\d+) \|", _erp460.read_text(encoding="utf-8"), re.M))
+            _ers_k = set(re.findall(r"^\| (E\d+) \|", errata_text(_L460), re.M))
             # ⚠ **2026-09-22 に射程を mirror へ広げた。** face (k) は `LICENSES/*.md` だけを
             #    見ており、**`docs/files/LICENSES/` の mirror に在る 124 件の `#N` / `E<n>` は
             #    無防備だった** ——mirror は「この file を理解するには何を読むか」を渡す層で、
@@ -548,7 +548,7 @@ def run(ctx):
         # (l) **`errata.md` 自身の冒頭が述べる件数が、その下の表の行数と一致すること。** 2026-09-09 に冒頭は
         #   「Seven items」と述べ表は 10 行だった —— 自分の既知欠陥を過少に申告する、最悪の向き (#58 と同じ構造)。
         if _erp460.exists():
-            _et_l = _erp460.read_text(encoding="utf-8")
+            _et_l = errata_text(_L460)
             _rows_l = len(re.findall(r"^\| (E\d+) \|", _et_l, re.M))
             _WORDS_L = _NUM_WORDS
 

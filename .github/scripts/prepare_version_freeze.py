@@ -132,7 +132,8 @@ def errata_closures(only: set[str] | None = None) -> tuple[int, dict[str, list[s
     切り替えの日に REVIEWERS の "Which text" と草案の冒頭が述べる数は、ここから出す (手で数えない)。
     only を渡すと、その E-ID の行だけを数える (凍結した版の英文を、その版の確定までの errata に当てる・498 (j))。
     """
-    rows = [re.split(r"(?<!\\)\|", line) for line in (L / "ACD-1.0.errata.md").read_text(encoding="utf-8").split("\n")
+    from _lib_dossier import errata_text
+    rows = [re.split(r"(?<!\\)\|", line) for line in errata_text(L).split("\n")
             if re.match(r"^\|\s*\*{0,2}E\d+", line)]
     closed: dict[str, list[str]] = {}
     unmarked, sections = [], {}

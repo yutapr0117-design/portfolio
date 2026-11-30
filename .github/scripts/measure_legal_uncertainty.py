@@ -32,6 +32,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lib_dossier import errata_text  # noqa: E402  errata の file の一覧は 1 か所
+
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
 LEDGER = L / "LEGAL-UNCERTAINTY.md"
@@ -76,7 +79,7 @@ def open_items(read) -> set[tuple[str, int, str]]:
                 k = f"{jf.replace('ACD-1.0.', '')} {head} #{nth}"
                 SNIP[k] = " ".join(p.split("**確立していないこと**", 1)[1].split())[:50]
                 items |= {("J", n, k) for n in (sections(p) or sections(last_fix))}
-    for line in read("ACD-1.0.errata.md").splitlines():
+    for line in errata_text(L).splitlines():
         m = re.match(r"\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|([^|]*)\|", line)
         if m and not re.search(r"\d+\.\d+ 草案で閉じた", line):
             items |= {("E", n, m.group(1)) for n in sections(m.group(2))}
@@ -133,7 +136,7 @@ def count() -> tuple[dict[int, Counter], list[str]]:
                 #   「新しく見えた問い」か「法源で狭めた問い」かを分けて読む
                 if re.search(r"rounds/[\w.\-]+\.txt", p):
                     by[n]["J出典"] += 1
-    for line in (L / "ACD-1.0.errata.md").read_text(encoding="utf-8").splitlines():
+    for line in errata_text(L).splitlines():
         m = re.match(r"\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|([^|]*)\|", line)
         if m and not re.search(r"\d+\.\d+ 草案で閉じた", line):
             for n in sections(m.group(2)):
