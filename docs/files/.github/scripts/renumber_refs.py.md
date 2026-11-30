@@ -26,13 +26,16 @@ Check 472 は `rewrite_regressions()` で、この保護と、単独の移行可
 ## How (usage)
 
 別ライセンスの名は単語の境界で読む。OSD の基準から ACD の条への対応や、ACD が主語となる比較文には、その前の他ライセンス名を掛けない。共通判定を読み合わせ表も使う。実際の Apache・MPL・MIT 等の参照、別文書の節、逐語引用は移行対象にしない。
+- 入力は device/inode で同一性を照合し、最初に指定された名前で一度だけ処理する。繰返し指定・相対名・symlink・hardlink の別名を通じて、移行済みの番号へ対応表をもう一度当てない。別ファイルは内容が同じでも独立に処理する。
+- 処理前に全入力の存在と通常ファイルであることを確かめる。途中のI/O障害や同時編集の巻戻しを保証する仕組みではない。
+- `--self-test-inputs` は一時文書を実mainへ渡す9対照。Check489で二重適用の防止、通常の複数文書、dry-run、manyの保留を確認する。
 
 ```bash
 python3 .github/scripts/renumber_refs.py 1.4 1.5 LICENSES/ADOPTING.md
 python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 ```
 
-終了コード: many か gone が残れば 1、無ければ 0、対応表を読めなければ 2。
+終了コード: many か gone が残れば 1、無ければ 0、対応表又は入力集合を確認できなければ 2。
 
 ## Constraints
 
@@ -59,6 +62,7 @@ python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 - **新卒**: 一覧の [many] と [gone] の行だけを人が決める。
 - **監査人**: 書き換えは対応表の 1 対 1 の行だけで、対応表そのものは両向きの被覆を Check 468n が BLOCKING で見る。
 - **エンジニア**: 実資料への書換えは CI で回さない。Check 468 の合成対照だけが、一時ディレクトリの架空の9.8→9.9で CLI の停止と正常な書換えを確かめる。
+- **エンジニア**: 実資料への書換えは CI では回さない。自己検証は一時資料を用いて Check 489 で実行する。
 
 ## Touch points
 
