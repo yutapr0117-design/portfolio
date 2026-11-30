@@ -56,14 +56,36 @@ def is_errata(name: str) -> bool:
 
 
 # ── 草案の逐語の照合 (Check 468w / 468a が使う) ──────────────────────────────────────
-def _parts(quote: str, minlen: int) -> list[str]:
+def _parts(quote: str) -> list[str]:
     q = " ".join(quote.replace('\\"', '"').split())
-    return [p for p in (" ".join(x.split()).strip(" ,;.:") for x in re.split(r"…|\.\.\.", q)) if len(p) > minlen]
+    return [p for p in (" ".join(x.split()).strip(" ,;.:") for x in re.split(r"…|\.\.\.", q)) if p]
+
+
+def _quote_body(text: str) -> str:
+    """状態の注記と END OF TERMS 後の記録を、条文の引用元にしない。"""
+    body = re.split(r"(?m)^-{80}[ \t]*\r?$", text, maxsplit=1)[-1]
+    return " ".join(re.split(r"(?m)^END OF TERMS[ \t]*\r?$", body, maxsplit=1)[0].split())
+
+
+def _draft_quote_present(quote: str, source: str | None) -> bool:
+    """省略の前後の全断片が、同じ本文に同じ順序・単語境界で在ること。"""
+    parts = _parts(quote)
+    if source is None or not parts:
+        return False
+    position = 0
+    for part in parts:
+        left = r"(?<![\w'-])" if part[0].isalnum() else ""
+        right = r"(?![\w'-])" if part[-1].isalnum() else ""
+        match = re.compile(left + re.escape(part) + right).search(source, position)
+        if match is None:
+            return False
+        position = match.end()
+    return True
 
 
 def errata_draft_quote_misses(licenses_dir: Path, working_draft: Path) -> tuple[int, list[str]]:
     """468w: errata の各行が「N.M draft」として引く逐語が、その版の本文 (作業中ならその草案・凍結済みなら凍結した本文) に在るか。
-    "draft" の後 200 字以内の最初の *"…"* を取り、"…" で切った 15 字を超える断片がすべて在ること。"as adopted"・行番号・
+    "draft" の後 200 字以内の最初の *"…"* を取り、"…" で切った全断片が本文に同じ順序で在ること。"as adopted"・行番号・
     "earlier version" の説明は除く (2026-11-11 に checks_license_draft.py で作り、2026-11-12 にここへ移した)。"""
     texts, n, miss = {}, 0, []
     for line in errata_text(licenses_dir).split("\n"):
@@ -80,11 +102,10 @@ def errata_draft_quote_misses(licenses_dir: Path, working_draft: Path) -> tuple[
             if v not in texts:
                 d, f = licenses_dir / f"ACD-{v}-DRAFT.txt", licenses_dir / f"ACD-{v}.txt"
                 src = d if d == working_draft else f if f.exists() else None
-                texts[v] = " ".join(src.read_text(encoding="utf-8").split()) if src else None
+                texts[v] = _quote_body(src.read_text(encoding="utf-8")) if src else None
             n += 1
-            lack = [x for x in _parts(q.group(1), 15) if texts[v] is None or x not in texts[v]]
-            if lack:
-                miss.append(f"{me.group(1)} ({v} draft): {lack[0][:60]!r}")
+            if not _draft_quote_present(q.group(1), texts[v]):
+                miss.append(f"{me.group(1)} ({v} draft): {q.group(1)[:60]!r}" + (" (原文が無い)" if texts[v] is None else ""))
     return n, miss
 
 
@@ -95,18 +116,18 @@ _SKIP_468A = re.compile(r"CHANGELIST|TRIAL|SELF-AUDIT|ADVERSARIAL|RESEARCH-RECOR
 def dossier_draft_quote_misses(licenses_dir: Path, version: str, draft_text: str) -> tuple[int, list[str]]:
     """468a: ドシエ (作業記録と errata を除く LICENSES/*.md) が「N.M draft / N.M 草案 / N.M の草案」の後 80 字以内に引く
     逐語が、いまの草案に在るか (2026-11-12・portfolio-00 の提案: 日付つきの注記が後の試作で古くなる)。前後に過去の形の印が
-    あれば除き、草案の語と引用の間に「氏」があれば審査者の文として除く。"…" で切った 8 字を超える断片を当てる。
+    あれば除き、草案の語と引用の間に「氏」があれば審査者の文として除く。"…" で切った全断片を当てる。
 
     2026-11-24 (fc・mutation の全数の当て直しで MISSED): 作業中の版の「N.M 草案」しか読んでいなかったので、1.4 を確定した日から
     「1.4 草案」と書いた引用を 1 つも照らさなくなった (FAQ の *"a payment You agreed to make"* を別の語にしても黙っていた)。
     468w と同じく、作業中の版は草案に、凍結した版は凍結した本文 (区切り線より下) に当てる。"""
-    texts = {version: " ".join(draft_text.split())}
+    texts = {version: _quote_body(draft_text)}
 
     def body(v: str):
         if v not in texts:
             f = licenses_dir / f"ACD-{v}.txt"
             raw = f.read_text(encoding="utf-8") if f.exists() else None
-            texts[v] = " ".join(raw.split("-" * 80, 1)[-1].split()) if raw else None
+            texts[v] = _quote_body(raw) if raw is not None else None
         return texts[v]
     n, miss = 0, []
     for f in sorted(licenses_dir.glob("*.md")):
@@ -114,19 +135,158 @@ def dossier_draft_quote_misses(licenses_dir: Path, version: str, draft_text: str
             continue
         for i, line in enumerate(f.read_text(encoding="utf-8").split("\n"), 1):
             for m in re.finditer(r"(?<![\d.])(1\.[1-9]) (?:draft|草案|の草案)", line):
-                flat_draft = body(m.group(1))
-                if flat_draft is None:
-                    continue
                 tail = line[m.end():m.end() + 80]
-                qm = re.search(r'\*"(.{12,}?)"\*', tail)
+                qm = re.search(r'\*"(.+?)"\*', tail)
                 if not qm or '*"' in tail[:qm.start()] or "氏" in tail[:qm.start()]:
                     continue
                 n += 1
-                if all(p in flat_draft for p in _parts(qm.group(1), 8)):
+                flat_draft = body(m.group(1))
+                if _draft_quote_present(qm.group(1), flat_draft):
                     continue
                 if not _PAST_468A.search(line[max(0, m.start() - 200):m.end() + 300]):
-                    miss.append(f"{f.name}:{i} ({m.group(1)}) {qm.group(1)[:50]!r}")
+                    miss.append(f"{f.name}:{i} ({m.group(1)}) {qm.group(1)[:50]!r}" + (" (原文が無い)" if flat_draft is None else ""))
     return n, miss
+
+
+def draft_quote_selftest() -> tuple[int, list[str]]:
+    """468w/468a の実際の読取りへ合成資料を渡し、読めなかった引用を成功にしないことを測る。"""
+    from tempfile import TemporaryDirectory
+
+    rule = "-" * 80
+    cases = [
+        ("complete quote", "every person may copy", "every person may copy", True),
+        ("folded source", "every person may copy", "every person\nmay copy", True),
+        ("short negation missing", "every person may copy ... not", "every person may copy", False),
+        ("short negation retained", "every person may copy ... not", "every person may copy but not modify", True),
+        ("reversed fragments", "first second third ... fourth fifth sixth", "fourth fifth sixth first second third", False),
+        ("ordered fragments", "first second third ... fourth fifth sixth", "first second third then fourth fifth sixth", True),
+        ("same occurrence reused", "first second third ... first second third", "first second third", False),
+        ("two occurrences", "first second third ... first second third", "first second third then first second third", True),
+        ("word substring", "permitted acts are allowed", "unpermitted acts are allowed", False),
+        ("punctuation boundaries", "permitted acts are allowed", "Also, permitted acts are allowed.", True),
+        ("short quote missing", "not permitted", "other words", False),
+        ("short quote present", "not permitted", "not permitted", True),
+        ("whole short negation missing", "may not", "other words", False),
+        ("whole short negation present", "may not", "You may not copy", True),
+        ("ellipsis only", "............", "other words", False),
+        ("header only", "every person may copy", "every person may copy\n" + rule + "\nother words\nEND OF TERMS", False),
+        ("appendix only", "every person may copy", "other words\nEND OF TERMS\nevery person may copy", False),
+        ("end marker words inside clause", "the label END OF TERMS is quoted", "The provision says the label END OF TERMS is quoted here", True),
+        ("empty source", "every person may copy", "", False),
+    ]
+    failed, count = [], 0
+    with TemporaryDirectory(prefix="acd-draft-quotes-") as directory:
+        licenses = Path(directory)
+        working = licenses / "ACD-1.5-DRAFT.txt"
+        for version in ("1.4", "1.5"):
+            source_path = licenses / (f"ACD-{version}-DRAFT.txt" if version == "1.5" else f"ACD-{version}.txt")
+            for label, quote, source, expected in cases:
+                working.write_text("unrelated working draft", encoding="utf-8")
+                source_path.write_text(source, encoding="utf-8")
+                (licenses / "ACD-1.0.errata.md").write_text(f'| E1 | {version} draft *"{quote}"* |\n', encoding="utf-8")
+                (licenses / "fixture.md").write_text(f'{version} draft *"{quote}"*\n', encoding="utf-8")
+                results = (("468w", errata_draft_quote_misses(licenses, working)),
+                           ("468a", dossier_draft_quote_misses(licenses, "1.5", working.read_text(encoding="utf-8"))))
+                for check, (n, misses) in results:
+                    count += 1
+                    if n != 1 or bool(misses) == expected:
+                        failed.append(f"{check} {version} {label}: measured={n}, misses={misses}")
+        # 存在しない凍結原文を対象数から消さない。通常の草案本文が在っても、別版の代わりにはならない。
+        (licenses / "ACD-1.4.txt").unlink()
+        (licenses / "ACD-1.0.errata.md").write_text('| E1 | 1.4 draft *"every person may copy"* |\n', encoding="utf-8")
+        (licenses / "fixture.md").write_text('1.4 draft *"every person may copy"*\n', encoding="utf-8")
+        for check, (n, misses) in (("468w", errata_draft_quote_misses(licenses, working)),
+                                  ("468a", dossier_draft_quote_misses(licenses, "1.5", "every person may copy"))):
+            count += 1
+            if n != 1 or len(misses) != 1 or "原文が無い" not in misses[0]:
+                failed.append(f"{check} absent source: measured={n}, misses={misses}")
+        # 採用日を明記した過去の文は、従来どおりこの現在形の照合の外に保つ。
+        (licenses / "ACD-1.0.errata.md").write_text('| E1 | 1.4 draft as adopted on 2024-01-03 *"every person may copy"* |\n', encoding="utf-8")
+        (licenses / "fixture.md").write_text('1.4 draft as adopted on 2024-01-03 *"every person may copy"*\n', encoding="utf-8")
+        for check, (n, misses), expected_count in (("468w", errata_draft_quote_misses(licenses, working), 0),
+                                                  ("468a", dossier_draft_quote_misses(licenses, "1.5", "other words"), 1)):
+            count += 1
+            if n != expected_count or misses:
+                failed.append(f"{check} historical control: measured={n}, misses={misses}")
+    return count, failed
+
+
+def changelist_after_selftest() -> tuple[int, list[str]]:
+    """468x の実入口を合成の After/Before/削除行で対照し、原文と記録は書き換えない。"""
+    import re
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    import checks_license_draft as draft
+
+    root = Path(__file__).resolve().parents[2]
+    licenses = root / "LICENSES"
+    active = [p for p in licenses.glob("ACD-*-DRAFT.txt")
+              if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
+    if len(active) != 1:
+        return 1, ["468x: 合成対照の基になる作業草案が一意でない"]
+    working = active[0]
+    version = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", working.name).group(1)
+    changelist = licenses / f"ACD-{version}-CHANGELIST.md"
+    read_text = Path.read_text
+    before = read_text(changelist)
+    lines = before.splitlines()
+    start = next(i for i, line in enumerate(lines) if line.startswith("|") and "何を変えるか" in line)
+    end = next(i for i in range(start + 2, len(lines)) if not lines[i].startswith("|"))
+    first = "Synthetic grant permits every recipient to copy"
+    second = "Synthetic second fragment follows the first"
+    clauses = f"\n99. SYNTHETIC FIXTURE\n\n  99.1 {first}. {second}.\n\n  99.2 Unrelated synthetic material remains unchanged.\n\n"
+    raw = read_text(working)
+    source, replacements = re.subn(r"(?m)^END OF TERMS[ \t]*$", lambda match: clauses + match.group(0), raw, count=1)
+    if replacements != 1:
+        return 1, ["468x: 合成本文を置く END OF TERMS が無い"]
+
+    # 後続 Before の免除で、別の否定句の欠落まで埋まらないように語を分ける。
+    rows = [
+        ("QGOOD", "99.1", f'*"{first} ... {second}"* を足す', False),
+        ("QSHORTGOOD", "99.1", '*"copy"* を足す', False),
+        ("QSHORT", "99.1", '*"must not"* を足す', True),
+        ("QNEGATION", "99.1", f'*"{first} ... shall not"* を足す', True),
+        ("QREVERSE", "99.1", f'*"{second} ... {first}"* を足す', True),
+        ("QEMPTY", "99.1", '*"..."* を足す', True),
+        ("QHISTORY", "99.1", '*"unless Z9"* を足す', False),
+        ("QREPLACEMENT", "99.1", f'*"unless Z9"* を *"{first}"* へ', False),
+        ("QMARKER", "99.1", '*"a missing synthetic revision"* を足す（後の行で再改）', False),
+        ("QDELETE-SHORT", "99.1", '*"copy"* を外す', False),
+        ("QDELETE-OTHER", "99.2", f'*"{first}"* を外す', False),
+        ("QDELETE-LONG", "99.1", f'*"{first}"* を外す', True),
+    ]
+    entries = [f"| §{number} {label} | {change} | 合成対照 | +0 | 合成対照 |" for label, number, change, _ in rows]
+    record = "\n".join(lines[:end] + entries + lines[end:]) + "\n"
+    failed, count = [], 0
+
+    def inspect():
+        checks = []
+        ctx = SimpleNamespace(ROOT=root, check=lambda ok, good, bad, **kw: checks.append((ok, good, bad)))
+        draft.run(ctx)
+        return [bad for ok, _, bad in checks if not ok]
+
+    # 正常な実資料は同じ入口で通る。次の合成では追加した条数等の他面の失敗と 468x を区別する。
+    failures = inspect()
+    count += 1
+    if failures:
+        failed.append("468x: 現資料の正常対照が失敗した")
+
+    def inject(path, *args, **kwargs):
+        if path == working:
+            return source
+        if path == changelist:
+            return record
+        return read_text(path, *args, **kwargs)
+
+    with patch.object(Path, "read_text", inject):
+        failures = inspect()
+    face = " ".join(match.group(0) for failure in failures
+                    for match in re.finditer(r"468x:.*?(?=。|\Z)", failure))
+    for label, _, _, rejected in rows:
+        count += 1
+        if (label in face) != rejected:
+            failed.append(f"468x {label}: expected_rejection={rejected}")
+    return count, failed
 
 
 # ── 質問集の問数 (Check 460 (w) が使う・2026-11-15 に checks_license_self_reporting.py から移した) ──────────────
@@ -650,3 +810,17 @@ if __name__ == "__main__":
         print(failure)
     print(f"dated addition self-test: {count - len(failures)} passed / {count}")
     raise SystemExit(bool(failures))
+
+
+if __name__ == "__main__":
+    import sys
+    if "-h" in sys.argv or "--help" in sys.argv:
+        print(__doc__)
+        raise SystemExit(0)
+    if sys.argv[1:] == ["--self-test-draft-quotes"]:
+        count, failed = draft_quote_selftest()
+        extra_count, extra_failed = changelist_after_selftest()
+        count, failed = count + extra_count, failed + extra_failed
+        print(f"self-test: {count - len(failed)}/{count} draft quote checks passed" + (f" {failed}" if failed else ""))
+        raise SystemExit(1 if failed else 0)
+    print(__doc__)
