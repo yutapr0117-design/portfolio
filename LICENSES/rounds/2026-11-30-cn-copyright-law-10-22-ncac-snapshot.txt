@@ -1,0 +1,21 @@
+Source: https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html
+Law: Copyright Law of the People's Republic of China, third amendment adopted 2020-11-11; Chinese text published by the National Copyright Administration on 2021-03-09.
+Articles: Article 10 (opening line, first-paragraph items (3) and (4), and the last two paragraphs); Article 22 (two sections below; selected provisions, not the whole of Article 10).
+Retrieved: 2026-11-30 23:07:53 UTC by the OSI review task, using the web search service's open command on the official URL.
+Form: SELECTED TEXT EXCERPTS, NOT A BYTE COPY. The service returned an HTML text rendering. Source line prefixes were removed and section headings were added below; the selected Chinese text was otherwise preserved. No translation is supplied here. Re-open the Source to check wording and context.
+Body-SHA256: a2944bf789917432f05731fefe1a731e47d5420ab3dac151ea7284dfc95beffc (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 12.2
+Context: LICENSES/ACD-1.0.comparison.md (the China comparison, not a formal review of the successor draft).
+
+WHAT THIS FILE IS NOT. It is not a legal opinion about the validity, scope or enforceability of ACD's consent or covenants.
+
+----- begin fetched passages -----
+===== Copyright Law of the People's Republic of China (2020 amendment), Article 10 (selected provisions) =====
+第十条 著作权包括下列人身权和财产权：
+（三）修改权，即修改或者授权他人修改作品的权利；
+（四）保护作品完整权，即保护作品不受歪曲、篡改的权利；
+著作权人可以许可他人行使前款第五项至第十七项规定的权利，并依照约定或者本法有关规定获得报酬。
+著作权人可以全部或者部分转让本条第一款第五项至第十七项规定的权利，并依照约定或者本法有关规定获得报酬。
+
+===== Copyright Law of the People's Republic of China (2020 amendment), Article 22 (protection period) =====
+第二十二条 作者的署名权、修改权、保护作品完整权的保护期不受限制。

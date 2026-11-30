@@ -95,6 +95,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-28 | 豪 legislation.gov.au（著作権法） | **観測（Copyright Act 1968 (Cth) 33 条・40 条・195AM 条・195AN 条・195AWA 条・195AX 条・196 条・197 条・ブラウザの逐語の片で、バイト単位の写しではない・jurisdictions.md §9 の法源）** | `2026-11-28-au-copyright-act-1968-s33-s40-s195am-s195an-s195awa-s195ax-s196-s197-snapshot.txt` |
 | 2026-11-29 | 独連邦司法省（gesetze-im-internet.de） | **観測（UrhG 42 条・44b 条・60d 条・撤回権と TDM の例外・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt` |
 | 2026-11-30 | ドイツ連邦通常裁判所の判決 | **観測（BGH I ZR 69/08 Vorschaubilder I の Leitsatz c) と同意・撤回の段・RWS の判決の写しの PDF から字を取り出した）** | `2026-11-30-de-bgh-i-zr-69-08-vorschaubilder-einwilligung-snapshot.txt` |
+| 2026-11-30 | 中国法（国家版权局） | **観測（2020 年改正著作権法 10 条の該当部分・22 条の公式中国語を web open で確認した抜粋。HTML のバイト単位の写しではない）** | `2026-11-30-cn-copyright-law-10-22-ncac-snapshot.txt` |
 | 2026-11-30 | 米国法典（著作権局の掲載） | **観測（17 U.S.C. §205(e)・著作権局の第 2 章の掲載・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-30-us-17-usc-205-e-snapshot.txt` |
 | 2026-11-30 | カナダ著作権法 | **観測（カナダ著作権法 13 条 (3)(4)(7)・14 条 (1)・14.1 条 (2)〜(4)・Justice Laws・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-30-ca-copyright-act-13-14-14-1-snapshot.txt` |
 | 2026-11-30 | 英国の判決 | **観測（Pfizer v Moderna 2024・Find Case Law の 1〜56 段だけ・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-30-uk-pfizer-v-moderna-2024-ewhc-1648-paras-10-14-24-snapshot.txt` |
