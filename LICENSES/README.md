@@ -141,15 +141,15 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 
 1. [`FAQ.md`](FAQ.md) の A 節（**「使わないほうがよい」場合もそう書いてある**）
 2. [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) §6 の 3 つの判断基準
-3. 気になった条項だけ [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) で引く
+3. 適用中の ACD-1.4 の条項は [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md)（§1〜§8）と [`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md)（§9〜§16）で引き、[`ACD-1.4.txt`](ACD-1.4.txt) に当てる。1.0 の通知が付いた素材を検討する場合は [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) と [`ACD-1.0.txt`](ACD-1.0.txt) を使う
 
 ### レビューする人 / 批判したい人
 
-1. [`ACD-1.0.txt`](ACD-1.0.txt)（**これが権威**）
+1. まず [`REVIEWERS.md`](REVIEWERS.md) の版の案内で対象を決める。提出予定の版は [`ACD-1.4.txt`](ACD-1.4.txt)、`license-discuss` に投稿された版は [`ACD-1.0.txt`](ACD-1.0.txt)（**各版について、その本文が権威**）
 2. [`ACD-1.0.review-responses.md`](ACD-1.0.review-responses.md) §4「認める項目」——
    **弱点は先に自分から出してある**
 3. [`READY-TO-SUBMIT.md`](READY-TO-SUBMIT.md)「残る弱点」
-4. 反論したい条項を [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) で確認
+4. 反論したい条項を [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) で確認し、回答が名指す版の本文に当てる。1.0 から 1.4 への語の差は [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) で確認できる
 
 ### 監査する人
 
