@@ -75,6 +75,29 @@ def consistency_execution_problem(returncode: int, output: str) -> str | None:
     return None
 
 
+def freeze_process_selftest_errors() -> list[str]:
+    """途中で止まった consistency と、確定後に予定している RED を混同しない。"""
+    from prepare_version_freeze import consistency_report
+    from unittest.mock import patch
+    good = "Repository consistency check passed — all invariants hold.\n"
+    expected = "REPOSITORY CONSISTENCY CHECK FAILED — 1 error(s):\n  ::error::Check 468: planned transition\n"
+    cases = ((consistency_report, 0, good, True), (consistency_report, 1, expected, True),
+             (consistency_report, 1, "ERROR: Check 468: unfinished\n", False),
+             (consistency_report, 0, "", False), (consistency_report, -9, "", False))
+    errors = []
+    for call, rc, output, allowed in cases:
+        result = subprocess.CompletedProcess(["synthetic-freeze-worker"], rc, output, "")
+        with patch.object(subprocess, "run", return_value=result):
+            try:
+                call()
+                passed = True
+            except SystemExit:
+                passed = False
+        if passed != allowed:
+            errors.append(f"{call.__name__}: rc={rc}, completed={allowed}")
+    return errors
+
+
 def rehearse(tree: Path) -> list[str]:
     # 予行は確定の仕組みが届くかを見るので、提出の前提 (段 6b の 30 日・ゲート 6c) は外す (2026-11-20: 前提の止めが入った後、
     #   予行は毎週ここで止まり、仕組みの壊れを見ていなかった)。前提の止めそのものは prepare_version_freeze の gate が持つ
