@@ -32,6 +32,8 @@ canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/AC
 
 `cited_lines()` は別の条と無い条を引く行を返す。`prepare_version_freeze.py --report` がそれを面ごとに出す。
 
+`rewritten_lines()` は同じ番号のまま大きく書き直した条を、比較する版の名なしに引く行を返す。版の名は `measure_quote_drift.names_version()` と共有する。`§1.4` や `Section 1.4` の条番号だけで「版 1.4 の説明」と見なして読み直し候補から外さない。明示的な版名を持つ行の扱いは変えない。
+
 ## Constraints
 
 - `--self-test` は条番号・本文境界の doctest を実行する。Check 489 が実測コマンドに加えてこの対照を回し、凍結本文の同一条を次章見出しの差で変更扱いにしないことを確認する。
