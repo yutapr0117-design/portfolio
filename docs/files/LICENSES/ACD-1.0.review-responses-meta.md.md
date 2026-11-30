@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-meta.md
 audience: ai, human (提出者), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-02
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.review-responses-clauses.md (条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -10,6 +10,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 ## What
 
 ACD-1.0 のレビューで、テキストの**外側**に向けられる指摘への想定問答（12 問）。「誰が書いたのか」「誰が維持するのか」「そもそも何のためか」を扱う。
+
+Q34 の検出可能性では、SPDX License List への登録と各スキャナの独自収録を区別する。SPDX 未登録から全ツールの規則不在を導かず、ツール・規則の版と対象本文を固定した実測を求める。固定本文であることは全文認識の成功を証明しない（2026-11-30 訂正、FAQ A11 と同じ根拠）。
 
 **Q10「これは LLM に書かせたライセンスではないのか」が中心。** ほか、AI 学習を許す倫理 / steward が個人 1 名 / CC0+Apache-2.0 のデュアルで足りるのでは / 名称 "Autonomous" の誤読 / §6.4 と §11.4 の関係 / **§3 が無効な法域で実際に何が起きるか（ドイツを例に条文を辿る）** / 条項数 / SPDX で後日問われること（先出し）/ この instrument は誰を守るのか / **撤回条件（議論の前に決めておく）** / 最初の投稿に足すべき差分。
 
