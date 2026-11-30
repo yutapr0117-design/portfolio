@@ -20,16 +20,20 @@
   状態: 出典なし / 出典あり (法源の rounds/ の file が在る) / 本文で消えた (試作で命題が要らなくなった) / 法律家のみ
   「狭まった」= 状態が「出典あり」か「本文で消えた」。出典ありの行の法源が rounds/ に無ければ誤りとして出す。
 
-**基準線**: `LICENSES/LEGAL-UNCERTAINTY.md` の BASELINE-DATA。`--pin` で今日の数を書き込む (書き換えは人が決めた日だけ)。
+**基準線**: `LICENSES/LEGAL-UNCERTAINTY.md` の BASELINE-DATA。`--pin` は同じ入力から数と問いのキー一覧を一緒に固定する
+(書き換えは人が決めた日だけ)。従来の数だけの基準線は、対応する履歴と件数を確認できる場合だけ問いの一覧を復元する。
 使い方:
     python3 .github/scripts/measure_legal_uncertainty.py          # 節ごとの表と、基準線からの増減
     python3 .github/scripts/measure_legal_uncertainty.py --pin    # 今日の数を基準線にする
 """
 from __future__ import annotations
 
+import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -44,6 +48,47 @@ ROW = re.compile(r"^- §(\d+(?:\.\d+)?(?:\([a-z]\))?) \| 命題: (.+?) \| ([①�
                  r"(?: \| 法源: (\S+))?\s*$", re.M)
 J_MARKER = re.compile(r"\*\*確立していないこと(?:（(?P<label>追加)）)?\*\*")
 KEYS = ("Q", "P", "J", "E", "R", "R①", "R②", "R③", "狭まった", "J出典")  # J出典 は末尾に足した (基準線の列の位置を変えない)
+BASELINE_RE = re.compile(r"<!-- BASELINE-DATA\n(.*?)-->", re.S)
+ITEMS_PREFIX = "items-v1 "
+
+
+def current_inputs() -> tuple[dict[str, str], list[str]]:
+    """数と問いの一覧が別々の作業時点を読まないよう、対象の本文を一度だけ読む。"""
+    required = ("QUESTIONS-FOR-COUNSEL.md", "QUESTIONS-FOR-PRACTITIONERS.md")
+    jfiles = sorted(p.name for p in L.glob("ACD-1.0.jurisdictions*.md"))
+    names = set(required) | set(jfiles) | set(ERRATA_FILES) | {"ACD-1.4-THIRD-CLARITY-TRIAL.md"}
+    texts = {name: (L / name).read_text(encoding="utf-8")
+             if name in required or (L / name).exists() else "" for name in names}
+    return texts, jfiles
+
+
+def baseline_block(text: str, *, required: bool = False):
+    matches = list(BASELINE_RE.finditer(text))
+    if len(matches) > 1 or text.count("<!-- BASELINE-DATA") != len(matches) or (required and not matches):
+        raise ValueError("BASELINE-DATA は閉じたブロックが一つだけ必要")
+    return matches[0] if matches else None
+
+
+def baseline_counts(block: str) -> dict[int, dict[str, int]]:
+    out = {}
+    for line in block.splitlines():
+        fields = line.split()
+        if not fields or not fields[0].isdigit():
+            continue
+        n = int(fields[0])
+        values = list(map(int, fields[1:]))
+        if n in out or not 1 <= n <= 16 or len(values) not in (len(KEYS) - 1, len(KEYS)) or min(values) < 0:
+            raise ValueError("BASELINE-DATA の節・列数・件数が不正")
+        out[n] = dict(zip(KEYS, values))
+    if out and set(out) != set(range(1, 17)):
+        raise ValueError("BASELINE-DATA の数値行は第 1〜16 節が必要")
+    return out
+
+
+def items_match_counts(items, counts) -> bool:
+    actual = Counter((kind, n) for kind, n, _key in items)
+    return all(actual[kind, n] == counts.get(n, {}).get(kind, 0)
+               for n in range(1, 17) for kind in "QPJE")
 
 
 def sections(text: str) -> set[int]:
@@ -65,16 +110,18 @@ def sections(text: str) -> set[int]:
 SNIP: dict[str, str] = {}  # 鍵 → 段の先頭 (表示だけに使う・比べるのは鍵)
 
 
-def open_items(read) -> set[tuple[str, int, str]]:
+def open_items(read, jfiles=None) -> set[tuple[str, int, str]]:
     """開いている法的な問い Q / P / J / E を (種類, 節, 鍵) の集合で返す。read(相対 path) は本文 (無ければ "")。
-    鍵: Q/P は見出しの文、J は段の先頭 60 字、E は errata の番号。基準線の後に足した問いと消えた問いを分けるため (2f の依頼)。"""
+    鍵: Q/P は問いの番号、J はファイル・見出し・その下の段番号、E は errata の番号。
+    基準線の後に足した問いと消えた問いを分けるため (2f の依頼)。"""
     items = set()
     for fname, key in (("QUESTIONS-FOR-COUNSEL.md", "Q"), ("QUESTIONS-FOR-PRACTITIONERS.md", "P")):
         # 鍵は問いの番号 (見出しの文にすると、見出しに § を足しただけで「消えた + 足された」と出た・2026-11-16 の問い 1)
         for num, h in re.findall(r"^## (\d+)\. (.*)$", read(fname), re.M):
             items |= {(key, n, f"{key}{num}") for n in sections(h)}
-    jfiles = sorted({"ACD-1.0.jurisdictions.md"} | {p.name for p in L.glob("ACD-1.0.jurisdictions*.md")})
-    for jf in jfiles:
+    if jfiles is None:
+        jfiles = [p.name for p in L.glob("ACD-1.0.jurisdictions*.md")]
+    for jf in sorted({"ACD-1.0.jurisdictions.md"} | set(jfiles)):
         last_fix, head, nth = "", "", Counter()
         for p in re.split(r"\n\s*\n", read(jf)):
             # 鍵は「ファイル・直前の見出し・その見出しの下で何番目の段か」(2026-11-17): 段の文の先頭を鍵にすると、30 が法源で
@@ -100,23 +147,62 @@ def open_items(read) -> set[tuple[str, int, str]]:
     return items
 
 
-def baseline_items() -> tuple[str, set] | tuple[None, set]:
-    """基準線を置いた commit (LEGAL-UNCERTAINTY.md を足した commit) の時点の開いている問い。浅い clone では None。"""
-    try:
-        shallow = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--is-shallow-repository"],
-                                 capture_output=True, text=True, check=True).stdout.strip()
-        if shallow != "false":
-            return None, set()
-        h = subprocess.run(["git", "-C", str(ROOT), "log", "--diff-filter=A", "--format=%h", "--",
-                            "LICENSES/LEGAL-UNCERTAINTY.md"], capture_output=True, text=True, check=True).stdout.split()
-        if not h:
-            return None, set()
+def baseline_items(text: str | None = None) -> tuple[str, set] | tuple[None, set]:
+    """pin と同時に保存した一覧。旧形式は数値ブロックの変更時点を検証できる場合だけ復元する。"""
+    text = text if text is not None else LEDGER.read_text(encoding="utf-8") if LEDGER.exists() else ""
+    match = baseline_block(text)
+    if not match:
+        return None, set()
+    block = match.group(1).strip()
+    counts = baseline_counts(block)
+    saved = [line[len(ITEMS_PREFIX):] for line in block.splitlines() if line.startswith(ITEMS_PREFIX)]
+    if saved:
+        if len(saved) != 1:
+            raise ValueError("基準線の items-v1 は一つだけ必要")
+        rows = json.loads(saved[0])
+        if not isinstance(rows, list) or any(
+            not isinstance(row, list) or len(row) != 3 or not isinstance(row[0], str)
+            or row[0] not in "QPJE" or len(row[0]) != 1 or type(row[1]) is not int
+            or not 1 <= row[1] <= 16 or not isinstance(row[2], str) or not row[2]
+            for row in rows
+        ):
+            raise ValueError("基準線の items-v1 の形が不正")
+        items = {tuple(row) for row in rows}
+        if len(items) != len(rows) or not counts or not items_match_counts(items, counts):
+            raise ValueError("基準線の問い一覧と Q/P/J/E の件数が一致しない")
+        return "BASELINE-DATA に保存した問い", items
 
+    def git(*args):
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True,
+                              text=True, check=True).stdout
+
+    try:
+        # 浅い clone では履歴の最初の基準線を確かめられない (先行の束の判定を保つ)。境界の commit の判定は下にも残す
+        if git("rev-parse", "--is-shallow-repository").strip() != "false":
+            return None, set()
+        history = git("log", "--format=%H", "--", "LICENSES/LEGAL-UNCERTAINTY.md").split()
+        chosen = None
+        for commit in history:
+            old = baseline_block(git("show", f"{commit}:LICENSES/LEGAL-UNCERTAINTY.md"))
+            if not old or old.group(1).strip() != block:
+                break  # 作業中の未確定の基準線、または直前の異なる基準線
+            chosen = commit
+        if not chosen:
+            return None, set()
+        shallow = Path(git("rev-parse", "--git-path", "shallow").strip())
+        if not shallow.is_absolute():
+            shallow = ROOT / shallow
+        if shallow.exists() and chosen in shallow.read_text(encoding="utf-8").split():
+            return None, set()  # 浅い clone の境界を「初めて固定した commit」と扱わない
+        names = {p.removeprefix("LICENSES/") for p in
+                 git("ls-tree", "-r", "--name-only", chosen, "--", "LICENSES").splitlines()}
         def read(rel):
-            r = subprocess.run(["git", "-C", str(ROOT), "show", f"{h[-1]}:LICENSES/{rel}"], capture_output=True, text=True)
-            return r.stdout if r.returncode == 0 else ""
-        return h[-1], open_items(read)
-    except (OSError, subprocess.CalledProcessError):
+            return git("show", f"{chosen}:LICENSES/{rel}") if rel in names else ""
+        jfiles = [name for name in names if name.startswith("ACD-1.0.jurisdictions") and name.endswith(".md")]
+        items = open_items(read, jfiles)
+        return (f"旧形式の数値ブロック変更 commit {chosen[:12]}", items) \
+            if counts and items_match_counts(items, counts) else (None, set())
+    except (OSError, subprocess.CalledProcessError, ValueError):
         return None, set()
 
 
@@ -125,20 +211,25 @@ NO_DEST: list[str] = []  # ③ の行で行き先 (問い N / jurisdictions / �
 NO_SRC: list[str] = []   # ③ の行で法源 (rounds/) も試作の着地も無い行 —— 30 と 2f が次に取りに行く法源の一覧 (2026-11-18)
 
 
-def count() -> tuple[dict[int, Counter], list[str]]:
+def count(read=None, jfiles=None) -> tuple[dict[int, Counter], list[str]]:
+    if read is None:
+        texts, jfiles = current_inputs()
+        read = lambda rel: texts.get(rel, "")
+    if jfiles is None:
+        jfiles = sorted(p.name for p in L.glob("ACD-1.0.jurisdictions*.md"))
     by: dict[int, Counter] = defaultdict(Counter)
     errs = []
     NO_DEST.clear()
     NO_SRC.clear()
     for fname, key in (("QUESTIONS-FOR-COUNSEL.md", "Q"), ("QUESTIONS-FOR-PRACTITIONERS.md", "P")):
-        for h in re.findall(r"^## \d+\. .*$", (L / fname).read_text(encoding="utf-8"), re.M):
+        for h in re.findall(r"^## \d+\. .*$", read(fname), re.M):
             for n in sections(h):
                 by[n][key] += 1
     # jurisdictions は分けることがある (2026-11-16・30 が §9 / §9a を別ファイルへ移す相談)。分けた先も読む。ファイルごとに
     #   「本文の手当て」の段を引き継がない (分けた先の最初の「確立していない」が、元のファイルの最後の手当てを借りないように)
     paras = []
-    for jf in sorted(L.glob("ACD-1.0.jurisdictions*.md")):
-        paras += [""] + re.split(r"\n\s*\n", jf.read_text(encoding="utf-8"))
+    for jf in sorted(jfiles):
+        paras += [""] + re.split(r"\n\s*\n", read(jf))
     last_fix = ""
     for p in paras:
         if p == "":
@@ -153,13 +244,12 @@ def count() -> tuple[dict[int, Counter], list[str]]:
                 #   「新しく見えた問い」か「法源で狭めた問い」かを分けて読む
                 if re.search(r"rounds/[\w.\-]+\.txt", p):
                     by[n]["J出典"] += 1
-    for line in errata_text(L).splitlines():
+    for line in "\n".join(read(name) for name in ERRATA_FILES).splitlines():
         m = re.match(r"\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|([^|]*)\|", line)
         if m and not closure_matches(r"\d+\.\d+ 草案で閉じた", line):
             for n in sections(m.group(2)):
                 by[n]["E"] += 1
-    third = L / "ACD-1.4-THIRD-CLARITY-TRIAL.md"
-    t = third.read_text(encoding="utf-8") if third.exists() else ""
+    t = read("ACD-1.4-THIRD-CLARITY-TRIAL.md")
     s18 = re.search(r"^## (?:§)?18[ .].*?(?=^## (?:§)?\d+[ .]|\Z)", t, re.M | re.S)
     body18 = s18.group(0) if s18 else ""
     for m in ROW.finditer(body18):
@@ -352,13 +442,27 @@ def section19() -> tuple[Counter, list[str]]:
 def baseline() -> dict[int, dict[str, int]]:
     if not LEDGER.exists():
         return {}
-    m = re.search(r"<!-- BASELINE-DATA\n(.*?)-->", LEDGER.read_text(encoding="utf-8"), re.S)
-    out = {}
-    for line in (m.group(1).splitlines() if m else []):
-        f = line.split()
-        if f and f[0].isdigit():
-            out[int(f[0])] = dict(zip(KEYS, map(int, f[1:])))
-    return out
+    match = baseline_block(LEDGER.read_text(encoding="utf-8"))
+    return baseline_counts(match.group(1)) if match else {}
+
+
+def write_baseline(text: str, replacement: str) -> None:
+    """検証した元の台帳を保ち、完成した一つのブロックだけを原子的に置き換える。"""
+    match = baseline_block(text, required=True)
+    new = text[:match.start()] + replacement + text[match.end():]
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=LEDGER.parent,
+                                         prefix=f".{LEDGER.name}.", delete=False) as handle:
+            temporary = Path(handle.name)
+            handle.write(new)
+        temporary.chmod(LEDGER.stat().st_mode & 0o777)
+        if LEDGER.read_text(encoding="utf-8") != text:
+            raise ValueError("計測中に台帳が変わったため基準線を書き込まない")
+        os.replace(temporary, LEDGER)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def measurement_self_test() -> tuple[int, list[str]]:
@@ -379,7 +483,8 @@ def measurement_self_test() -> tuple[int, list[str]]:
                 (lic / name).write_text("Synthetic questions.\n", encoding="utf-8")
             (lic / "ACD-1.5-DRAFT.txt").write_text("fixture\n" + "-" * 80 + "\n  1.1 Synthetic clause.\n", encoding="utf-8")
             ledger = lic / "LEGAL-UNCERTAINTY.md"
-            original = "<!-- BASELINE-DATA\n1 " + " ".join("9" for _ in KEYS) + "\n-->\n"
+            # 数値行は第 1〜16 節が揃っていないと基準線として読まない (PR 5342 の baseline_counts) ので、16 行で置く
+            original = "<!-- BASELINE-DATA\n" + "".join(f"{n} " + " ".join("9" for _ in KEYS) + "\n" for n in range(1, 17)) + "-->\n"
             ledger.write_text(original, encoding="utf-8")
             unique = "## 19. Synthetic reading\n- §1.1 | 別の読み: Synthetic choice | 一意 | 根拠: §1.2.\n"
             if case == "missing-heading":
@@ -543,8 +648,16 @@ def main(argv: list[str]) -> int:
     if argv and argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0
-    by, errs = count()
-    base = baseline()
+    try:
+        ledger_text = LEDGER.read_text(encoding="utf-8") if LEDGER.exists() else ""
+        match = baseline_block(ledger_text, required="--pin" in argv)
+        base = baseline_counts(match.group(1)) if match else {}
+        texts, jfiles = current_inputs()
+        read = lambda rel: texts.get(rel, "")
+        by, errs = count(read, jfiles)
+    except (OSError, ValueError) as exc:
+        print(f"# ⚠ 基準線を更新しない: {exc}")
+        return 1
     print("| 節 | " + " | ".join(KEYS) + " | 基準線からの増減 (Q+P+J+E) |")
     print("| :-- | " + " | ".join("--:" for _ in KEYS) + " | :-- |")
     tot, btot = Counter(), Counter()
@@ -563,15 +676,21 @@ def main(argv: list[str]) -> int:
     print(f"# jurisdictions の「確立していないこと」{tot['J']} のうち、段の中に法源 (rounds/) を挙げて狭めたもの {tot['J出典']}")
     print(f"# §18 の記録: {tot['R']} 行 (① {tot['R①']} / ② {tot['R②']} / ③ {tot['R③']})・狭まった {tot['狭まった']}")
     # 基準線の後に足した問いと消えた問い (2f の依頼): 数の増減を「問いを分けた・足した」と「消えた・閉じた」に分ける
-    bh, before = baseline_items()
+    try:
+        bh, before = baseline_items(ledger_text)
+    except (OSError, ValueError) as exc:
+        bh, before = None, set()
+        errs.append(str(exc))
+    after = open_items(read, jfiles)
     if bh:
-        after = open_items(lambda rel: (L / rel).read_text(encoding="utf-8") if (L / rel).exists() else "")
         added, gone = sorted(after - before), sorted(before - after)
-        print(f"# 基準線の commit {bh} の後に足された問い {len(added)}・消えた問い {len(gone)}（種類, 節, 鍵）")
+        print(f"# 基準線 {bh} から足された問い {len(added)}・消えた問い {len(gone)}（種類, 節, 鍵）")
         for x in added:
             print(f"#   + {x[0]} §{x[1]} {x[2][:50]} {SNIP.get(x[2], '')[:40]}")
         for x in gone:
             print(f"#   − {x[0]} §{x[1]} {x[2][:50]} {SNIP.get(x[2], '')[:40]}")
+    elif base:
+        print("# 基準線の問い一覧を検証できないため、足された問い・消えた問いは未算定（0 件ではない）")
     else:
         print("# 基準線の commit の履歴を確認できないため、問いの追加・消失の比較は未測定")
     print(f"# ③ の行で行き先（問い N / jurisdictions / 法律家）を書いていない行: {len(NO_DEST)}"
@@ -600,14 +719,18 @@ def main(argv: list[str]) -> int:
     for e in errs:
         print(f"# ⚠ {e}")
     if "--pin" in argv:
-        if errs:
-            print("# 測定に誤りがあるため、基準線を書き込まない")
+        if errs or not items_match_counts(after, by):
+            print("# ⚠ 入力エラーまたは問いのキーと件数の不一致があるため、基準線を書き込まない")
             return 1
         block = "\n".join(f"{n} " + " ".join(str(by.get(n, Counter())[k]) for k in KEYS) for n in range(1, 17))
-        text = LEDGER.read_text(encoding="utf-8")
-        new = re.sub(r"<!-- BASELINE-DATA\n.*?-->", lambda _m: f"<!-- BASELINE-DATA\n{block}\n-->", text, flags=re.S)
-        LEDGER.write_text(new, encoding="utf-8")
-        print("# 基準線を書き込んだ")
+        items = json.dumps(sorted(after), ensure_ascii=False, separators=(",", ":")).replace(
+            ">", "\\u003e").replace("<", "\\u003c")
+        try:
+            write_baseline(ledger_text, f"<!-- BASELINE-DATA\n{block}\n{ITEMS_PREFIX}{items}\n-->")
+        except (OSError, ValueError) as exc:
+            print(f"# ⚠ 基準線を更新できない: {exc}")
+            return 1
+        print("# 基準線を書き込んだ（数と問い一覧を同じ入力から）")
     return 1 if errs else 0
 
 
