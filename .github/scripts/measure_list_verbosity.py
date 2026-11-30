@@ -81,7 +81,7 @@ def split_parts(msg):
     body = msg.split("\n\n", 1)[1] if "\n\n" in msg else ""
     delivered = len(body.split())
     cut = body.find("-------------- next part")
-    head = body[:cut] if cut > 0 else body
+    head = body[:cut] if cut >= 0 else body
     kept = []
     for line in head.split("\n"):
         s = line.rstrip()
@@ -106,9 +106,9 @@ def measure(months):
     for lst in LISTS:
         for mon in months:
             path = os.path.join(CACHE, f"{lst}-{mon}.txt")
-            if not os.path.exists(path):
-                continue
             blob = open(path, encoding="utf-8", errors="replace").read()
+            if blob.strip() and not re.search(r"^From: ", blob, re.M):
+                raise ValueError(f"{path}: no readable From: headers in a nonempty archive")
             for msg in [("From " + m) for m in re.split(r"\nFrom ", blob)]:
                 frm = re.search(r"^From: ([^\n]+)", msg, re.M)
                 if not frm:
@@ -138,7 +138,11 @@ def main():
     months = tuple(m.strip() for m in args.months.split(",") if m.strip())
     if args.fetch:
         fetch(months)
-    rows = measure(months)
+    try:
+        rows = measure(months)
+    except (OSError, ValueError) as exc:
+        print(f"comparison window is incomplete; no comparison is given: {exc}. Run with --fetch or restore the archive.", file=sys.stderr)
+        return 1
     if not rows:
         print("no messages measured — run with --fetch", file=sys.stderr)
         return 1
