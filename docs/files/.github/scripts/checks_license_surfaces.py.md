@@ -23,6 +23,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 #5102 の対照をこの実装へ統合した。Check 453c が判断の重複・実在しない日付・未来の日付など12例を実行し、投稿・拒否の壊れたmarkerは停止理由として返す。
 
+Check 453c は `submission_gate.clock_selftest_errors()` の10条件も実行する。同一瞬間にUTCとJSTで日付が異なっても、提出と確定の入口が既定UTCで同じ待期・未来日付を判定し、明示 `today` は保持する。一時資料とmock時計だけを使い、正式な固定資料や読みを扱わない。
+
 - 適用する版は `LICENSE` の 2 行（SPDX 識別子と `Full text:`）から導出する。版の決め打ちを足さない。
 - 445 の XML は凍結された 1.0 の提出物なので、識別子は出典の本文から導出する。
 

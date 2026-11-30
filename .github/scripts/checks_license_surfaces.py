@@ -631,8 +631,8 @@ def run(ctx):
     from submission_gate import posted_problems as _pp453c
     _fz453c = ROOT / "LICENSES" / "FROZEN.md"
     _bad453c = _pp453c(_fz453c.read_text(encoding="utf-8")) if _fz453c.exists() else []
-    from submission_gate import decision_selftest_errors
-    _bad453c += decision_selftest_errors()
+    from submission_gate import clock_selftest_errors, decision_selftest_errors
+    _bad453c += decision_selftest_errors() + clock_selftest_errors()
     check(not _bad453c, "Check 453c: FROZEN.md の投稿の記録 (POSTED-VERSION) の形が正しい (無ければ照らすものは無い)",
           f"Check 453c: {_bad453c}。段 6b の 30 日は submission_gate.py がこの記録から数える", blocking=True)
 

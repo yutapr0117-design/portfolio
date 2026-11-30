@@ -587,7 +587,7 @@ def gate_6b(today: "datetime.date | None" = None) -> list[str]:
     議論が来る保証は無い。届いたかは公開アーカイブで確かめる (ゲート 10) —— この関数は日付しか見ない。
     """
     import datetime
-    today = today or datetime.date.today()
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
     from _lib_draft_counts import with_changes
     head = with_changes(working_draft()).split(RULE, 1)[0]
     m = re.search(r"Changes since the version posted on (\d{4}-\d{2}-\d{2})", head)
