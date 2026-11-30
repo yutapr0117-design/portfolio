@@ -391,7 +391,7 @@ Tom Callaway 氏（当時 Fedora の法務窓口）は、Red Hat Legal との検
 
 **同じ追記の逆側（2003）**: list の弁護士は 4 年早く、*perpetual* の語を残すべきだと書いていた。Lawrence E. Rosen 氏は OSL の期間の語について *"I hope that parties contracting under the Open Software License (OSL, www.rosenlaw.com/osl2.0.html) really mean "perpetual" as "until the end of time."  The fact that copyright law provides an escape mechanism to protect against unequal bargaining power at the beginning of a copyright term shouldn't prevent parties from saying "perpetual" when they honestly, sincerely, presently intend it to be forever."* と書き、[*"Since the 35-year option-to-terminate rule (17 U.S.C. 203) doesn't even apply to a work made for hire, is it practical to worry about it in most software licenses?"*](rounds/2003-08-license-discuss-osl-perpetual-and-section-203-observed.txt#L63-L65) と問うた（`license-discuss` 2003-08-27・`rounds/2003-08-license-discuss-osl-perpetual-and-section-203-observed.txt`）。同じ会話で Ian Lance Taylor 氏は、著作権が切れると OSL も切れることを *"actually a drawback, not a benefit"* と書いた。ACD の *perpetual* は、Rosen 氏の言う「今の意図」の表明として読める。**逆側の逆側**: 職務著作に §203 が及ばないのは雇用者の側の著作物で、個人が書いて ACD を当てた著作物には及ぶ。AI が生成した素材の著作者が誰かという問い（B14・`jurisdictions.md` の別の節）とは別である。Rosen 氏の文は 2003 年の実務家の見通しで、判断ではない。
 
-### 5b. 人格権（17 U.S.C. §106A・VARA）—— §12.1 は米国では形式要件を満たさない。だから §12.2 がある
+### 5b. 人格権（17 U.S.C. §106A・VARA）—— 署名・作品と用途の特定を、実際の適用書面で確かめる
 
 **2026-09-19 に原典で確認した**（`https://www.law.cornell.edu/uscode/text/17/106A`。(e)(1) の全文は 2026-11-16 の写し `rounds/2026-11-16-us-ucc-vara-and-eu-trademark-snapshot.txt` の [5] に、片を継いだ形で在る）:
 
@@ -401,16 +401,22 @@ Tom Callaway 氏（当時 Fedora の法務窓口）は、Red Hat Legal との検
 > waiver applies …"*（§106A(e)(1)。**2026-11-01 に冒頭の 1 句を補った** —— 旧版は *"those rights
 > may be waived"* から引いており、下の結論が依拠する当の句を落としていた）
 
-**§12.1 の放棄は、この形式を満たさない。** リポジトリに置かれた LICENSE file は
-**著作者が署名した書面ではなく**、**用途を特定してもいない。**
-**したがって米国では §12.1 は放棄として成立しないと考えるのが素直である。**
+**無署名の LICENSE file を公開するだけでは、著作者が署名した書面という要件を満たさない。**
+ただし、ACD を適用するすべての場合に署名書面が無いと決めることはできない（2026-11-30 訂正）。
+`ADOPTING.md` が案内する任意の署名通知などが添えられる場合は、その書面も含めて要件を検討する。
+**署名があっても、著作物とその用途を具体的に特定する要件は別に残る。** §12.1 の一般的な文と
+個別の通知でその要件を満たすか、git の署名が著作者による当該書面への署名になるかは確認していない。
+原典の要件は `rounds/2026-11-30-us-vara-formality-scope-snapshot.txt`、適用手順と留保は
+`ADOPTING.md` の署名の節にある。
 
-**それは設計どおりである** ——§12.2 が *"Where the law of a jurisdiction provides that Moral Rights
-are personal to the author, **inalienable**, or incapable of waiver, Section 12.1 does not apply …
-and instead the Dedicator covenants not to exercise"* と述べており、**covenant には形式要件が無い。**
+**§12.2 は別の約束を置くが、方式の要件から外れることまでは保証しない。** 1.0〜1.3 は
+*"Where the law of a jurisdiction provides that Moral Rights are personal to the author, **inalienable**,
+or incapable of waiver, Section 12.1 does not apply … and instead the Dedicator covenants not to exercise"*
+と述べている。§106A(e)(1) は covenant と呼べば放棄の要件を免れるとは定めておらず、
+裁判所が §12.2 の約束や 1.4 の同意にも同じ特定・方式を求めるかは未確認である。
 
 **⚠ 当たっているのは 3 つの語のうち *inalienable* である（2026-11-01 訂正）。** 旧版はここで
-*"incapable of waiver"* を引いていたが、**VARA の権利は署名書面があれば放棄できる**ので、
+*"incapable of waiver"* を引いていたが、**VARA の権利は作品・用途の特定などの法定要件を満たす署名書面により放棄できる**ので、
 その語には当たらない。§12.2 を発動させるのは §106A(e)(1) 冒頭の *"may not be transferred"*
 （譲渡できない＝inalienable）である。**結論は変わらない** —— 3 語は「or」で並んでいるので
 1 つ当たれば足りる —— が、**根拠に引く語を取り違えると、「放棄できるのだから §12.2 は働かない」
@@ -424,8 +430,8 @@ and instead the Dedicator covenants not to exercise"* と述べており、**cov
 **この節は「米国には人格権の問題がある」ではなく、「あるとしても §12.2 が受け止める形になっている」
 ことを示すためにある。**
 
-**⚠ そして §12.2 自体の有効性は別問題である。** 形式要件が無いことと、
-**covenant が裁判所で執行されることは同じではない。** ここは外部の法律意見が要る（register B1）。
+**⚠ §12.2 自体の有効性は未確認である。** 方式の要件の適用と、**covenant が裁判所で
+執行されるか**の両方について、外部の法律意見が要る（register B1）。
 
 ---
 
