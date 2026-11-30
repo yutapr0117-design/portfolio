@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -212,8 +212,9 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 >
 > **The honest shape of the argument, stated with the concession first.** If GPLv4 or a revised
 > Apache License were announced tomorrow with TDM and model-output terms, the case for ACD-1.0
-> would be materially weaker — not eliminated, since neither would address material whose
-> authorship may not subsist (§9), but weaker. **Nothing in this submission depends on the
+> would have to be reassessed against those actual texts, including their treatment of
+> subsistence, conditions and patent scope. No conclusion about what an unpublished revision
+> cannot address follows from its predecessor. **Nothing in this submission depends on the
 > incumbents staying silent for ever.** What it depends on is that a work released today needs an
 > answer today, and that "wait for the next version of a licence whose next version has not been
 > announced" is not an answer a publisher can act on.
@@ -227,7 +228,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 
 この文書の §1.3 は「待てば済むのでは」に答えた。**ここは別の問いに答える** —— **既存ライセンスが
 AI 条項を実際に取り込んだとして、そのとき何が残るのか。** 「根本が異なる」と述べるだけでは
-主張であって説明ではないので、**条項を追加すれば埋まる差**と**追加では埋まらない差**を分ける。
+主張であって説明ではないので、**AI の許可を足せば埋められる差**と、**既存の条件・定義を維持する限定的な追加なら残りうる差**を分ける。将来の改訂が後者を変えられないという分類ではない。
 
 > **English:**
 >
@@ -243,9 +244,10 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > | Patent grant extending to models and outputs | Apache-2.0 already has the machinery; extending its scope is a drafting change |
 > | Database rights addressed | A clause can enumerate them |
 >
-> **Four of ACD-1.0's seven distinguishing features are of this kind.** If the incumbents move,
-> the case for this instrument narrows to the remaining three — and the honest position is that
-> those three carry the argument, not the seven.
+> **Four of ACD-1.0's seven distinguishing features are of this kind.** If an amendment
+> addresses those four on comparable terms and leaves everything else unchanged, the comparison
+> narrows to the remaining three. Only under that limited assumption do those three carry the argument.
+> A broader revision must be checked for changes to all seven.
 >
 > *(Corrected 2026-09-06. This section said "six" and "the remaining two" while enumerating
 > four below one heading and three below the other. Both numbers were written in the same
@@ -253,14 +255,15 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > the third instance of that failure found in this dossier on one day. The arithmetic is now
 > derived from the two lists on every CI run.)*
 >
-> ### Differences an amendment does not close
+> ### Differences a limited AI amendment may leave open
 >
-> These follow from **where a licence starts**, not from what it contains.
+> These are differences that adding an AI permission alone may leave in place. A broader
+> revision can address them too; its content cannot be inferred from the current licence.
 >
-> **1. A licence that presumes a right cannot be amended into one that does not.**
-> Apache-2.0, MIT and the GPL all begin from a grant by a copyright holder. That is their
-> operative premise: rights exist, and the holder permits certain uses of them. ACD-1.0 begins
-> one step earlier — §9.2 makes no representation that any right subsists, and states that where
+> **1. Express treatment of rights that may not subsist.**
+> Apache-2.0, MIT and the GPL provide permissions under protected rights; a grant does not
+> by itself establish that every part of a particular work is protected. ACD-1.0 addresses the
+> question expressly: §9.2 makes no representation that any right subsists, and states that where
 > none does, the instrument "adds nothing to Your existing freedom and takes nothing away";
 > §9.3 removes from the user any duty to determine which parts are machine-generated, and makes
 > no permission depend on "how any jurisdiction answers it, or on whether the answer changes."
@@ -271,17 +274,15 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > "adds nothing to Your existing freedom as to that right". The argument of this paragraph is
 > per right and does not change.)*
 >
-> An AI clause bolted onto a conventional licence still inherits the premise. Applied to material
-> whose authorship may not subsist, it grants permissions under rights that may not be there —
-> which is precisely the "false IP norms" criticism levelled at AI-specific licences on
-> license-discuss in March 2026. **Restructuring around that premise is not an amendment; it is a
-> different instrument.**
+> Adding an AI permission without addressing subsistence can leave that question implicit.
+> A revision could instead expressly say what follows when a relevant right does not exist.
+> The comparison must check that wording; it cannot establish ACD's continuing distinctiveness
+> by declaring such a revision impossible or by calling it a different instrument.
 >
 > **2. "Conditions plus an exception" is not the same thing as no conditions.**
-> The incumbents are condition-bearing by design — attribution, notice retention, source
-> disclosure, reciprocity. An AI amendment would most naturally take the form of *permission to
-> train, subject to the existing conditions*. That is a coherent and probably good design. It is
-> not this one: §4.3 attaches no condition of any kind and §10.1 says so for everything in respect of the Work, other than in Your capacity as a Dedicator
+> Apache-2.0 and the GPL retain conditions in their current texts. If an AI amendment leaves
+> those conditions applicable, permission to train remains subject to them. A revision could
+> also change or remove conditions, so that outcome must be read rather than assumed. In ACD, §4.3 attaches no condition of any kind and §10.1 says so for everything in respect of the Work, other than in Your capacity as a Dedicator
 > (outside that, the only conditions in the text are on distributing the licence text itself, §16.4) *(2026-11-29: matched to the ACD-1.4 text.)*, so **there is no condition in respect of the Work for a machine to satisfy, and no ACD attribution
 > or notice-retention step to check.** A pipeline handling mixed inputs may still need to establish
 > which material the Dedicator covered.
@@ -292,9 +293,9 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > distillation, *and* the making, distribution and use of any resulting model, weights,
 > embeddings or outputs. Because it is a defined term, §6.1 permits all of it in one sentence (so far as the Dedicator's
 > rights reach, in ACD-1.4's words) and
-> §8.4 follows it into patents. An amendment adds a clause; a definition changes every clause that
-> uses the term — in ACD-1.4, §5.2, §6.1, §6.4 and §8.4 — and a proposed amendment can be checked
-> against the same clauses.
+> §8.4 follows it into patents. In ACD-1.4 the term is used in §5.2, §6.1, §6.4 and §8.4.
+> An amendment can introduce or change a shared definition as well as add a clause. Its
+> operative uses and interactions must be checked before claiming that ACD alone has that structure.
 >
 > ### What this costs
 >
@@ -320,10 +321,11 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 >   steward and independently maintained adoption, not the absence of a steward or use
 >   (`against.md` #1, #4, #10; [`REVIEWERS.md`](REVIEWERS.md)).
 >
-> **The narrow claim.** If the incumbents add the four features listed above, the three
+> **The narrow claim.** If the incumbents add only the four features listed above, the three
 > structural differences argued here remain: **no presumption that a right exists; no condition
 > on a recipient's permission to use the Work; and Computational Use defined once for the clauses
-> that use it.** The absence of recipient conditions does not erase the Dedicator's covenants
+> that use it.** Whether any of them remains after a broader revision depends on the published
+> text, which has to be read when it exists. The absence of recipient conditions does not erase the Dedicator's covenants
 > (ACD-1.4 §10.1 excepts that capacity), or the rules for distributing the Dedication as a
 > document (§16.4). Whether those three differences warrant a separate instrument is the
 > proliferation question, and this document does not claim the answer is obvious.

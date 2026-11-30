@@ -500,7 +500,7 @@ def run(ctx):
             _ct = _cmp460.read_text(encoding="utf-8")
             _m_j = re.search(r"\*\*Four of ACD-1\.0's (\w+) distinguishing features", _ct)
             _h1 = _ct.find("### Differences an amendment closes")
-            _h2 = _ct.find("### Differences an amendment does not close")
+            _h2 = _ct.find("### Differences a limited AI amendment may leave open")
             if not _m_j or _h1 < 0 or _h2 < 0:
                 _bad460.append("comparison.md §1.35: 差別化の宣言または 2 つの見出しが見つからない")
             else:
