@@ -635,10 +635,14 @@ def gate_6c() -> list[str]:
     """
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_dossier import BACKFILL_PENDING, backfill_table_misses, reflect_field_misses
-    from census_decision_statements import candidate_rows, read_rows
+    from census_decision_statements import candidate_input_problems, candidate_rows, read_rows
     cand = {(k, d) for k, d, _t in candidate_rows(L)}
     read = {(k, d) for k, d, _t in read_rows(L)} & cand
-    out = []
+    import os
+    cache = Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", Path.home() / "osi-archive-cache"))
+    out = candidate_input_problems(L, cache)
+    if out:
+        return [f"ゲート 6c の候補入力を検証できない: {problem}" for problem in out]
     if len(cand) - len(read):
         out.append(f"未読のスレッドが {len(cand) - len(read)} 本ある (候補 {len(cand)} 本のうち {len(read)} 本を読んだ)")
     _n, bad, pending = reflect_field_misses(L)
