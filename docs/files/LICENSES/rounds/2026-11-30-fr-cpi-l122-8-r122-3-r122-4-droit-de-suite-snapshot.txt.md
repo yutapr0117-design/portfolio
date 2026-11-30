@@ -17,6 +17,8 @@ jurisdictions §6a（放棄できない報酬請求権）に足すフランス�
 
 ## How
 
+フランス法の L122-8 と R122-3・R122-4 を組み合わせ、取引が対象となるかと、対象ならどのように額を算出するかを分ける。草案の royalty-free が、原作品の売買に関わる誰の請求と比較されているかを特定する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-30-fr-cpi-l122-8-r122-3-r122-4-droit-de-suite-snapshot.txt#L16-L30)。草案で対照する箇所は [1.5草案 §2.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L39-L54) ／ [1.5草案 §2.4](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L170-L174)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
