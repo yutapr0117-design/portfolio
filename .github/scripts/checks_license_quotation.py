@@ -72,6 +72,11 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        "Section 8.4 deliberately reaches only claims …" の形) は母数の外。地の文は確定の日に `prepare_version_freeze.py --report`
        の「同じ番号で書き直した条」の節で人が読む、という分担である。
        導入時の実測: 12 冊の引用 201 件のうち 0 件 (cd が against #110 を直した後・SUBMISSION-MATERIALS の経緯の文 1 件は印の語「外し」で外れる)。
+       **470d (2026-11-30・d7・BLOCKING)**: 冒頭の front matter で `clause-numbers:` を宣言する LICENSES/*.md は、すべて _OUTWARD470B の面に
+       在ること。QUESTION-INDEX.md は冒頭で audience を審査者、clause-numbers を ACD-1.4 と宣言し § の参照が 90 あるのに、470b・470c・506・
+       472n と paraphrase_sheet のどの面にも入っておらず、別の AI の PR が 27 本続けて言い換えのずれを直しに来て初めて見えた (PR 4575 で足した)。
+       audience の欄はドシエのほぼ全冊が審査者を挙げるので区別にならない (53 冊) —— clause-numbers の宣言は「審査者に条の番号で読ませる」
+       という強い印で、導入の日に宣言する 8 冊はすべて面に在った。宣言する文書が 0 冊なら RED (front matter の形が変わったまま黙らせない)。
 
   505. **委員長でなかった時期の発言者を「委員長」「chair」と書かないこと** (BLOCKING・2026-11-25・議題 33):
        決める側の誰が、どの資格で言ったかは重みを変える (against #186)。2026-10 に約 115 か所を直した型が、提出の材料 2 か所で再発した
@@ -261,11 +266,31 @@ def run(ctx):
         )
         _selfquote_470b(ROOT, check)
         _target_version_470c(ROOT, check)
+        _declared_faces_470d(ROOT, check)
     else:
         # 対象が無いのに黙って skip しない (2026-11-02): 改名・移動を正しく済ませると他の Check は全部緑のまま、
         # ここだけが OK も ERROR も出さずに消える (460 / 469 で踏んだ形)。
         check(False, "Check 470: 対象ファイル",
               f"Check 470: 検査対象 {_lic470.relative_to(ROOT).as_posix()} が無い —— 改名・移動したならこの Check の参照先を直す (黙って skip しない)")
+
+
+def _declared_faces_470d(ROOT, check):
+    """470d の本体 (docstring の 470d)。返り値なし。"""
+    L = ROOT / "LICENSES"
+    faces = {p.name for g in _OUTWARD470B for p in L.glob(g)}
+    declared = []
+    for p in sorted(L.glob("*.md")):
+        t = p.read_text(encoding="utf-8")
+        fm = t.split("---", 2)[1] if t.startswith("---") else ""
+        if re.search(r"^clause-numbers:", fm, re.M):
+            declared.append(p.name)
+    miss = [n for n in declared if n not in faces]
+    check(bool(declared) and not miss,
+          f"Check 470d: 冒頭で clause-numbers を宣言する外向きの文書 {len(declared)} 冊が、すべて引用の照合の面 (_OUTWARD470B) に在る",
+          (f"Check 470d: clause-numbers を宣言するのに引用の照合の面 (_OUTWARD470B) に無い文書: {miss}。審査者に条の番号で読ませる文書なので、"
+           "checks_license_quotation._OUTWARD470B に足す (470b・470c・506 と paraphrase_sheet がそこから面を導く)"
+           if declared else "Check 470d: clause-numbers を宣言する文書が 1 つも読めない (front matter の形が変わったなら直す —— 無いと黙らせない)"),
+          blocking=True)
 
 
 def _target_version_470c(ROOT, check):
