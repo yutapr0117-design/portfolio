@@ -131,7 +131,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 ## B. OSI License Review — material for the owner's message (**not yet sent**)
 
 > **This is the approval-request step, and it has not been taken.** Send a message only when the
-> decision is to request approval, to `license-review@opensource.org` (subscribe first). OSI asks
+> decision is to request approval, to `license-review@lists.opensource.org` (subscribe first using the [official list page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)). OSI asks
 > submitters to state the rationale, to distinguish the licence from the closest approved one, to
 > address the Open Source Definition, and to say where the licence is used —
 > the facts for each are below.
@@ -271,8 +271,13 @@ in §B.0.
    `curl -sI https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`
 3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
    resolve, and every declaration surface agrees).
-4. Subscribe to `license-review@opensource.org` before posting; the list rejects mail from
-   non-subscribers.
+4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
+   and complete its email confirmation before posting to `license-review@lists.opensource.org`.
+   The [published review process](https://opensource.org/licenses/review-process) requires the
+   submitter to join and respond to questions. Subscription does not establish that a message
+   passed moderation or reached the public archive; verify that separately in step 5.
+   *(2026-11-30: use the posting address published by the list; remove the unsupported claim
+   that every message from a non-subscriber is rejected.)*
 5. **Confirm the message actually reached the list**, by finding it in the public archive —
    not by finding it in your sent folder. `https://lists.opensource.org/pipermail/license-review_lists.opensource.org/<YYYY>-<Month>.txt`,
    fetched with a browser user-agent. **This step exists because two of our substantive
