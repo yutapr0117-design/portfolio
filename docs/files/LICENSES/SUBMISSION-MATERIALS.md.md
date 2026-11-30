@@ -28,6 +28,8 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 
 出す版の条番号が変われば表の条番号も当て直す。
 
+OSI の 2026-10-17 の 126 本測定は原入力が公開リポジトリに無く、同じ byte による再現をここからは行えない。同じ API URL の再取得は新しい測定として、入力・取得日時・完全な hash・script の commit・出力を結んで記録する。
+
 ## Audience-specific notes
 
 - **オーナー向け**: §0 の順に進め、§1 の表を見ながら書けば要件の漏れが出ない。
