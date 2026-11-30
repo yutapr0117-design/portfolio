@@ -88,7 +88,17 @@ def verify_sources(meta: dict, rows: list[str]) -> bool:
     if set(digests) != set(ids):
         issues.append("the census identifiers and the source checksum manifest differ")
     for c in cells:
+        if len(c) < 6:
+            issues.append(f"{c[1]}: the census grant/scope columns are missing")
+            continue
         lid, recorded = c[1], c[2]
+        grant, scope = c[4], c[5]
+        express_grants = {"明示", "明示（不行使）"}
+        if grant not in express_grants | {"0", "M-免責", "M-留保", "M-方針", "選択式"}:
+            issues.append(f"{lid}: the census patent-grant classification is missing or unknown: {grant!r}")
+        expected_scopes = {"S1", "S2", "S3"} if grant in express_grants else {"—"}
+        if scope not in expected_scopes:
+            issues.append(f"{lid}: the census scope classification is missing or inconsistent with {grant!r}: {scope!r}")
         source = CACHE / f"{lid}.txt"
         if not source.is_file():
             issues.append(f"{lid}: the SPDX source is missing")
