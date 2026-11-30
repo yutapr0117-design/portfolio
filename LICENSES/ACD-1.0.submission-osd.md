@@ -53,7 +53,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   Lawrence Rosen drew on `license-discuss` (2008-09-27, on Apache-2.0): *"If some other company were to apply the Apache License 2.0 to their own software but then not actually provide you with source code to that software, that's not open source as I understand it."*
   Whether a release is open source is a question about the release; the licence's part is to permit source
   distribution, and §4.2 names it expressly (*"in source form, in object form, or in any other form"*). The naming matters:
-  reviewing a short dedication-style submission on `license-review` (2020-10-16), McCoy Smith wrote *"Another is that it doesn't anywhere discuss source code (which would seem to violate OSD 2)."* (`review-readings-7.md` §1.479)
+  reviewing a short dedication-style submission on `license-review` (2020-10-16), McCoy Smith wrote [*"Another is that it doesn't anywhere discuss source code (which would seem to violate OSD 2)."*](rounds/2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt#L17-L19) (`review-readings-7.md` §1.479)
 - **OSD 3 (Derived works).** Section 4.2 permits modification and derivative works;
   Section 4.3 says the licence is not conditioned on reciprocal or compatible licensing *(2026-11-27: matched to the ACD-1.4 text.)*; and Section 4.5 states the
   consequence positively — the Work and any adaptation or collection containing it may be
