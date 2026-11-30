@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_dossier.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-05
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_governance_sync.py (分割元) / LICENSES/README.md (対象ディレクトリの索引)
 ---
 
@@ -79,3 +79,7 @@ Check を足す / 面を足すときは、docstring inventory・`# ── N.` se
   内容の正しさの保証ではない。内容の反対材料は `LICENSES/ACD-1.0.against.md` にある。
 - **学術研究者 / 第三者**: 自己申告の件数を検査する層が要る理由は `against.md` #52 / #55 / #58 に
   実例つきで記録されている（いずれも「書いた数字が翌日には古い」形で起きた）。
+
+## 2026-11-30: 465 の受領文への参照
+
+在庫表の件数だけでなく、中身のセルが明示した具体的な受領文の実在と、1 ファイルを指す行の一意性を `_lib_rounds_inventory.reference_problems` で照らす。名前の無い説明行、略記、表の外の変更履歴は従来どおり許容する。複数のファイルを説明するセルは参照先の実在だけを見て、行の所属を決めつけない。同じ Check から正常・欠落・重複・略記の doctest を実行する。

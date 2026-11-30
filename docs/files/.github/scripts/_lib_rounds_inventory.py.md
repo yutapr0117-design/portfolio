@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_rounds_inventory.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-23
+last-updated: 2026-11-30
 canonical-ref: LICENSES/rounds/README.md (在庫の入口) / LICENSES/rounds/INVENTORY-*.md (分冊)
 ---
 
@@ -15,6 +15,7 @@ canonical-ref: LICENSES/rounds/README.md (在庫の入口) / LICENSES/rounds/INV
 - `inventory_files(rounds)` / `is_inventory(name)` / `band_file(rounds, date)` —— 分冊の一覧、在庫の文書か、日付の帯の分冊。
 - `rows(text)` / `all_text(rounds)` —— 表の行、全分冊の本文。
 - `insert_row(rounds, key, row, date_re, write)` —— 日付の位置へ 1 行差し込む。
+- `reference_problems(inventory_rows, files)` —— 中身のセルが明示した具体的な受領文の実在と、1 ファイルを指す行の重複を照合する。
 
 ## Why
 
@@ -30,6 +31,10 @@ insert_row(ROUNDS, "2008-03", "| 2008-03 | `license-review` | … | `….txt` |"
 ## Constraints
 
 帯の規則はここにだけ書く（Check 465 と 3 つの道具が読む）。帯の境は行の数でなく年で決める。
+
+受領文の名前を全行に要求しない。日付で始まる `.txt` の具体名を backtick で名指したセルだけを照らす。
+`{1,2}` や `*` の略記、表の外の変更履歴は展開しない。複数ファイルを説明するセルは、参照先の実在を確かめるが
+どれがその行の在庫かを推測して重複扱いしない。Check 465 は件数照合とこの参照照合を両方実行する。
 
 ## Change impact
 
