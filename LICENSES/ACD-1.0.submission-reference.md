@@ -11,8 +11,8 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る
 **2026-09-09 に `ACD-1.0.submission.md` から切り出した。** 節番号は変えていない
 （`§1`〜`§5`）ので、既存の `submission.md §4c` 等の参照は**本書の同じ節へ解決する**。
 
-**なぜ分けたか。** `submission.md` は「**何を送るか**」（§A の要求情報・§B.0 の本文・
-§C の SPDX 用文面・§D の送信前チェック・§E の追加開示）で、読み手は**送る人**である。
+**なぜ分けたか。** `submission.md` は「**書くために何を確かめるか**」（§A の要求情報・§B.0 の事実・
+§C の SPDX 依頼の欄・§D の送信前チェック・§E の来歴の記録）で、読み手は**送る人**である。送る文面は持たない。
 本書は「**送ったあとに、審査者が具体的な質問をしたときに指し示す先**」で、読み手は**審査者**で
 ある。**同じ文書に置くと、送る人が貼ってはいけないものを貼る危険が残る** ——
 `submission.md` §B.0 は 3 度にわたり「§1〜§5 を貼るな」と書いていたが、
@@ -23,21 +23,9 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る
 
 ---
 
-### B.1a 送り状の代替形（短い header 版・参考）
+### B.1a 送り状の項目を確認する場所
 
-**Subject:** For Approval: Autonomous Commons Dedication 1.0 (ACD-1.0)
-
-Dear License Review Committee,
-
-I am submitting the **Autonomous Commons Dedication 1.0 (ACD-1.0)** for approval.
-
-**Text:** https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.0.txt
-**Steward:** Yuta Yokoi
-**In use by:** https://github.com/yutapr0117-design/portfolio (the entire repository,
-including source, documentation, data and media assets)
-**Proposed proliferation category:** I do not ask for a "popular / widely used"
-designation. I submit it as a new licence and accept whatever category the committee
-considers appropriate on the evidence of use.
+2026-11-23 の材料化に合わせ、ここに残っていた ACD-1.0 向けの完成メールを外した。現在の提出対象、本文の添付方法、steward、実使用、識別子は [`ACD-1.0.submission.md`](ACD-1.0.submission.md) §A・§A.0・§B.0 に集めてある。これらは事実の材料で、送信する語はオーナーが書く（`REVISION-PROTOCOL.md` ゲート 0）。旧メールは本ファイルの git 履歴に記録として残り、送信文の候補にはしない。
 
 ---
 
@@ -808,8 +796,6 @@ verified once is not a property that stays true.
   depend on Section 3 being ineffective (2.4, 4.4). Section 4 is granted *"whether or not Section 3 is effective"* (ACD-1.4 §4.4; the words "redundant but not void" were in 1.0 and were removed in 1.1) *(2026-11-27: matched to the ACD-1.4 text.)*. The licence is therefore
   a licence in its own right, and is what I ask the committee to review.
 
-Thank you for your time.
-
-Yuta Yokoi
+以上は審査者向けの参考資料であり、送信するメールではない。
 
 ---
