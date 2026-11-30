@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-09
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.errata.md / LICENSES/AS-OF.md / LICENSES/ACD-1.0.objection-map.md
 ---
 
@@ -40,6 +40,14 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.errata.md / LICENS
 - **class 12 と断定するには**、一次情報・論理経路・代替設計・縮小案・削除案・構造変更案まで
   検討してからにする（B4 はその手順で否定した）
 - **削って gap が消えたら失敗**である（B10 が gap を担う 3 条項を特定している）
+
+
+### 起草の来歴の照合（2026-11-30）
+
+`submission.md` §E.1 の開示に照らし、人間の母語を AI 起草者に帰属させない。
+人間のオーナーが目標と全体方針を示し、条文は AI が作ったという役割を区別する。
+過去の人間の非母語起草者への指摘は、その事実のまま残し、ACD への類推の範囲を示す。
+独立した英語の編集レビューと法的レビューは、ドシエに記録が無いという証拠の限界で述べる。
 
 ## Change impact
 

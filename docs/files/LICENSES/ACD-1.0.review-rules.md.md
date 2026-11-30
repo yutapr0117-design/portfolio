@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -54,6 +54,14 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイ
   （`2026-09-14-osi-normative-pages-snapshot.txt` / `2026-09-15-osi-mailing-list-code-of-conduct-snapshot.txt`）。
   **pin していないページを引かないこと** ——更新された瞬間、我々の読みが誤りだったのか
   ページが動いたのかを区別できなくなる。
+
+
+### 起草の来歴の照合（2026-11-30）
+
+文法的・構文的な明晰さのリスクは、`submission.md` §E.1 に記録された AI 起草と、
+独立した英語の編集レビュー・法的レビューの記録が無いことから述べる。
+人間のオーナーが示した目標・全体方針と、AI が作った条文を区別し、
+人間の母語を AI 起草者の属性にしない。
 
 ## Change impact
 

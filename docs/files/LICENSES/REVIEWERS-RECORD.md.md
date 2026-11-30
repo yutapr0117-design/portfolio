@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS-RECORD.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-24
+last-updated: 2026-11-30
 canonical-ref: LICENSES/REVIEWERS.md / LICENSES/ACD-1.4.txt
 ---
 
@@ -27,6 +27,14 @@ ACD に有利なものの表（話者・日付・ACD のどこに当たるか）
 
 - 引用の語を動かさない（Check 472n の manifest に当たる）。
 - 発言の表は「同じだから承認せよ」という議論ではない（表の前文がそう述べる）。
+
+
+### 起草の来歴の照合（2026-11-30）
+
+`submission.md` §E.1 の開示に照らし、人間の母語を AI 起草者に帰属させない。
+人間のオーナーが目標と全体方針を示し、条文は AI が作ったという役割を区別する。
+過去の人間の非母語起草者への指摘は、その事実のまま残し、ACD への類推の範囲を示す。
+独立した英語の編集レビューと法的レビューは、ドシエに記録が無いという証拠の限界で述べる。
 
 ## Change impact
 
