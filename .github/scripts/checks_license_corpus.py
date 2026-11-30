@@ -28,9 +28,43 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
        それは取得し直した日にしか走らないので、CI で同期を見る。
        どの Check も気付かない。** 本数を名乗る数が、実測済みの版の値（`_SPDX476`）の
        どれかであることを強制する。新しい版を測ったら `_SPDX476` に足す（足すこと自体が
-       「その版を実際に測った」という記録になる）。(BLOCKING)
+       「その版を実際に測った」という記録になる）。単一の登録済み版を名指した行では、別の版の値で代用しない。(BLOCKING)
 """
 import re
+
+
+def corpus_count_scope(line, measured):
+    """Bind a claim to its one explicitly named measured revision, when unambiguous.
+
+    Lines comparing multiple revisions retain the existing union: this helper does
+    not guess which count belongs to which historical clause of that line.
+    """
+    names = tuple(sorted(version for version in measured if re.search(
+        r"(?<![\w.])" + (r"v?" if "." in version else "") + re.escape(version) + r"(?!\w|\.\w)", line)))
+    return (measured[names[0]] if len(names) == 1 else set().union(*measured.values())), names
+
+
+def corpus_count_scope_errors():
+    """Independent old/new count pairs; accepted historical comparisons stay valid."""
+    measured = {"3.28.0": {149, 136}, "3.29.0": {154, 141}, "8791eda": {154, 141}}
+    cases = (("SPDX 3.28.0: 149 OSI-approved", 149, True),
+             ("SPDX **3.28.0**: 承認済み 136 本", 136, True),
+             ("SPDX 3.28.0: 154 OSI-approved", 154, False),
+             ("SPDX v3.28.0: 154 OSI-approved", 154, False),
+             ("SPDX 3.28.0: 承認済み 141 本", 141, False),
+             ("SPDX 3.29.0: 154 OSI-approved", 154, True),
+             ("SPDX 3.29.0: 149 OSI-approved", 149, False),
+             ("SPDX 8791eda: 141 OSI-approved", 141, True),
+             ("SPDX 8791eda: 136 OSI-approved", 136, False),
+             ("SPDX 3.28.0 / 3.29.0: 149 OSI-approved formerly", 149, True),
+             ("149 OSI-approved; no revision on this line", 149, True),
+             ("v3.28.01: 154 OSI-approved", 154, True),
+             ("SPDX 3.28.0. There are 149 OSI-approved licences.", 149, True),
+             ("SPDX 3.28.0. There are 154 OSI-approved licences.", 154, False),
+             ("149 and 154 OSI-approved licences for SPDX 3.28.0 and 3.29.0.", 154, True),
+             ("SPDX 3.28.0.1: 154 OSI-approved", 154, True),
+             ("SPDX 3.28.0: 151 OSI-approved", 151, False))
+    return [line for line, count, expected in cases if (count in corpus_count_scope(line, measured)[0]) != expected]
 
 
 def run(ctx):
@@ -54,7 +88,7 @@ def run(ctx):
         # 2026-09-19 の実例の形: 「`isOsiApproved` 全件の本文を … | **151 件」—— 語と数の間が表のセル境界を越える
         re.compile(r"isOsiApproved[^\n]{0,80}?\*\*(\d{3})\s*件"),
     ]
-    _bad476 = []
+    _bad476 = [f"版と本数の対応の対照が失敗: {case}" for case in corpus_count_scope_errors()]
     _files476 = sorted((ROOT / "LICENSES").glob("*.md")) + sorted((ROOT / "docs" / "files" / "LICENSES").glob("*.md"))
     for _f476 in _files476:
         for _i476, _l476 in enumerate(_f476.read_text(encoding="utf-8").split("\n"), 1):
@@ -63,14 +97,16 @@ def run(ctx):
             #   逐語を省略記号で削らせていた。逐語は改変しないのが規律で、Check が引用を書き換えさせてはならない。
             #   我々自身の英文 (> の下書き・本文) は *"…"* で囲わないので、照合は残る
             _l476 = re.sub(r'\*"[^"\n]*?"\*|\*“[^”\n]*?”\*', lambda _q: " " * len(_q.group(0)), _l476)
+            _allowed476, _versions476 = corpus_count_scope(_l476, _SPDX476)
             for _p476 in _pats476:
                 for _m476 in _p476.finditer(_l476):
-                    if int(_m476.group(1)) not in _ok476:
-                        _bad476.append(f"{_f476.relative_to(ROOT)}:{_i476} {_m476.group(1)}")
+                    if int(_m476.group(1)) not in _allowed476:
+                        _bad476.append(f"{_f476.relative_to(ROOT)}:{_i476} {_m476.group(1)} "
+                                       f"/ この行の版 {_versions476 or '指定なし'} の許容値 {sorted(_allowed476)}")
     check(
         not _bad476,
-        f"Check 476: 承認済みライセンスの本数の申告はすべて実測値 ({sorted(_ok476)}) のどれか",
-        (f"Check 476: 承認済みライセンスの本数として、どの版の実測値でもない数がある: {_bad476}。"
+        f"Check 476: 承認済み本数は実測値 ({sorted(_ok476)}) に一致し、単一の版を名指す行はその版の値に一致",
+        (f"Check 476: 承認済みライセンスの本数が、名指した版または登録済みの実測値と合わない: {_bad476}。"
          "**不利な事実の件数など別の量の一括更新に巻き込まれていないか**を先に疑え "
          "(2026-09-19 に 149 → 150 → 151 の実例)。新しい SPDX 版を実際に測ったなら "
          "`_SPDX476` にその版と値を足せ"),
