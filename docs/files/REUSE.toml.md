@@ -2,7 +2,7 @@
 file: REUSE.toml
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-11-30
-canonical-ref: LICENSE (適用版と許諾の権威) / LICENSES/ACD-1.4.txt (現在の適用本文) / LICENSES/ACD-1.0.against.md #106 / LICENSES/ACD-1.0.against.md #108 / LICENSES/MACHINE-SURFACES-AUDIT.md (M2 の測定記録)
+canonical-ref: LICENSE (許諾の権威) / LICENSES/ACD-1.0.txt (本文) / LICENSES/ACD-1.0.against.md #106 / LICENSES/ACD-1.0.against.md #108
 ---
 
 # REUSE.toml
@@ -63,6 +63,7 @@ REUSE 3.3 は comment header を **RECOMMENDED** と述べるだけで required 
 
 ## Change impact
 
+- `# ⚠ THE APPLIED VERSION` の修正経緯は当時の版を記録する。適用版の更新でもこの履歴は置換しない。2026-11-08 までの適用版は 1.3 であり、1.4 の適用開始は 2026-11-23 である。
 - 識別子を変えるときは `LICENSE` / `machine.json` / Check 444 の 6 面と**同時に**。
 - **SPDX へ登録されたら** 実際に登録された版と識別子を確認して、注釈・本文の path・適用面を揃える。
   その後に `reuse lint` を再実行し、登録を根拠に全適合を推定しない。
