@@ -19,6 +19,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。
 
+Check 473dは法源の本文境界かBody-SHA256欄を持つ写しを検査対象とし、ヘッダのhashが一意で形式が正しく、本文と一致することを確かめる。hashの削除・不正化・重複を旧形式として免除しない。両方の印が無い従来の写しは今までどおり母数の外とする。10個の合成対照を同じCheckから実行する。
+
 ## Constraints
 
 - **肯定の半分を同じ段落に置く**: 「人間は起草を指示していない」だけを書くと、人間の関与を実際より小さく述べる。方向を人が決めたことを同じ段落に書く
