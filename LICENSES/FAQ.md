@@ -45,6 +45,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A copy arrives on an offline drive. The recipient never sees the original download site's acceptance screen. Is its ACD permission missing? The permission requires no knowledge, signature, registration or assent. The evidentiary question is whether this copy was dedicated. An acceptance record is not a condition of the permission. [§2.3](ACD-1.4.txt#L149-L152)
 
+**適用例（ACD-1.4）**　媒体で受け取った人が元のサイトの同意画面を見ていなくても、§2.3 の許諾は利用者の署名や登録を要しない。確認すべきなのは、受け取った複製に ACD が適用されていたかである。
+
 ### A3. 改変して再配布するとき、何をすればよいか
 
 > **English:** Nothing is required. You may distribute the Work and any adaptation or
