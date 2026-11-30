@@ -135,6 +135,8 @@ Check 489 は `generate_gap_census.py --self-test` で12対照も回す。SPDX �
 Check489はgap比較の手読本文hashの対照も実行する。同じIDの本文変更、集合の追加・欠落、file欠落、不正な固定値を拒否し、同一本文は通す。外部取得や実censusの書換えは行わない。
 
 - Check 489 は `measure_citation_drift.py --self-test-classification` で、短い否定・条件の変更が一致度によって変更一覧から消えないことを実集計の8対照で確認する。
+Check 489 は `measure_law_coverage.law_withdrawal_selftest_errors()` で、取り下げ済みの法源を対応済みに数えないこと、理由中に有効とする条は残すこと、別版の取り下げを同じ番号だけで当てないことを確認する。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
