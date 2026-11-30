@@ -77,6 +77,8 @@ Check 489c は `measure_patent_reach.py` の両モードを16対照で回す。�
 - Check 489 は `_lib_quotation_faces.py --self-test` の30対照も実行する。別見出しの URL / 未読が前の判例の出典として誤って通らず、直後の本文の出典を保持することを一時文書で確かめる。
 - Check 489 は gap census 生成器の `--help` をキャッシュ・外部取得なしで照らす。ヘルプが生成に進み審査資料を上書きする退行を検出する。
 - Check 489 は条番号移行の fenced block 保護を一時文書14条件で照合する。引用内の番号を変えず、引用の外の通常参照は変換する。
+- Check 489 の `measure_clause_clarity.py` は `--diff` で手元の確定版と草案を比較する。
+  外部ライセンスのキャッシュが無い CI でも測定を完了させ、比較相手を欠いた既定の比較表を成功扱いしない。
 
 ## Constraints
 
