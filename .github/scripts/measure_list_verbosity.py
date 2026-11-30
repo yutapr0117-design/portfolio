@@ -23,7 +23,10 @@
 密度の代理指標は **1 文あたりの語数**と **1 段落あたりの語数**。**短い文・短い段落は
 読みやすさの側**なので、「長い」と「密である」は別に測る。
 
-**CI には入れない（意図的）。** 公開アーカイブの取得が要る。
+**測定対象は全投稿ではない。** prose が 5 語未満、かつ delivered が 20 語未満の通は除く。
+除外前に認識した通数・除外数・対象数を表示し、中央値・百分位・順位・割合は対象内の値として出す。
+
+**実測は CI には入れない（意図的）。** 公開アーカイブの取得が要る。合成入力の --self-test だけを CI で回す。
 `verify_dossier_quotations.py` / `measure_clause_clarity.py` と同じく、手で回す道具である。
 
 使い方:
@@ -48,6 +51,7 @@ DEFAULT_MONTHS = ("2026-July", "2026-August", "2026-September")
 URL = "https://lists.opensource.org/pipermail/{}_lists.opensource.org/{}.txt"
 # steward の From 行。pipermail は日本語表示名を RFC 2047 で符号化するので両方を見る。
 OURS = re.compile(r"yuta\.yokoi|5qiq5Lq")
+MIN_PROSE, MIN_DELIVERED = 5, 20
 
 
 def fetch(months):
@@ -101,8 +105,11 @@ def split_parts(msg):
     return delivered, "\n".join(kept).strip(), inbox, attached
 
 
-def measure(months):
+def measure(months, *, counts=None):
+    """対象行の list を返す。任意の counts へ長さの除外前・後の件数も返す。"""
     rows = []
+    counts = {} if counts is None else counts
+    counts.update(parsed=0, eligible=0, excluded_short=0)
     for lst in LISTS:
         for mon in months:
             path = os.path.join(CACHE, f"{lst}-{mon}.txt")
@@ -113,8 +120,10 @@ def measure(months):
                 frm = re.search(r"^From: ([^\n]+)", msg, re.M)
                 if not frm:
                     continue
+                counts["parsed"] += 1
                 delivered, prose, inbox, attached = split_parts(msg)
-                if len(prose.split()) < 5 and delivered < 20:
+                if len(prose.split()) < MIN_PROSE and delivered < MIN_DELIVERED:
+                    counts["excluded_short"] += 1
                     continue
                 sents = [x for x in re.split(r"(?<=[.!?])\s+", prose) if len(x.split()) > 2]
                 paras = [p for p in re.split(r"\n\s*\n", prose) if p.strip()]
@@ -127,6 +136,7 @@ def measure(months):
                     wps=(words / len(sents) if sents else 0),
                     wpp=(words / len(paras) if paras else 0),
                     ours=bool(OURS.search(frm.group(1)))))
+    counts["eligible"] = len(rows)
     return rows
 
 
@@ -134,26 +144,36 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--months", default=",".join(DEFAULT_MONTHS))
+    ap.add_argument("--self-test", action="store_true", help="合成入力で母集団の表示を検証する（取得しない）")
     args = ap.parse_args()
+    if args.self_test:
+        from _lib_list_population_probe import list_population_selftest
+        total, problems = list_population_selftest(sys.modules[__name__])
+        print(f"self-test: {total - len(problems)}/{total} passed" + (f" {problems}" if problems else ""))
+        return 1 if problems else 0
     months = tuple(m.strip() for m in args.months.split(",") if m.strip())
     if args.fetch:
         fetch(months)
-    rows = measure(months)
+    counts = {}
+    rows = measure(months, counts=counts)
+    print(f"window: {', '.join(months)}   parsed messages: {counts['parsed']}   "
+          f"eligible messages: {counts['eligible']}   excluded short messages: {counts['excluded_short']}")
+    print(f"selection: exclude prose < {MIN_PROSE} AND delivered < {MIN_DELIVERED}; "
+          "all comparisons below use eligible messages\n")
     if not rows:
-        print("no messages measured — run with --fetch", file=sys.stderr)
+        print("no eligible messages measured — check the parsed count, exclusions, and input window", file=sys.stderr)
         return 1
     ours = [r for r in rows if r["ours"]]
     oth = [r for r in rows if not r["ours"]]
     med = lambda pop, k: statistics.median([r[k] for r in pop])
     pct = lambda v, k: 100 * sum(1 for x in sorted(r[k] for r in oth) if x < v) / len(oth)
-    print(f"window: {', '.join(months)}   messages: {len(rows)} "
-          f"(ours {len(ours)} / others {len(oth)})\n")
+    print(f"eligible messages: ours {len(ours)} / others {len(oth)}\n")
     print(f"{'':24}{'delivered':>12}{'prose':>10}{'words/sentence':>16}{'words/para':>12}")
     for label, pop in (("OURS   median", ours), ("OTHERS median", oth)):
         print(f"{label:24}{med(pop,'delivered'):>12.0f}{med(pop,'prose'):>10.0f}"
               f"{med(pop,'wps'):>16.1f}{med(pop,'wpp'):>12.1f}")
     print()
-    print("our messages (percentile is against the other participants):")
+    print("our eligible messages (percentile is against other eligible messages):")
     for r in sorted(ours, key=lambda x: -x["delivered"]):
         print(f"  {r['date'][:17]:19}{r['list']:17}"
               f"delivered={r['delivered']:5} ({pct(r['delivered'],'delivered'):4.1f}th)  "
@@ -166,10 +186,10 @@ def main():
         cnt[key] += 1
     rank = sorted(tot.items(), key=lambda x: -x[1])
     ourrank = [i for i, (k, _) in enumerate(rank, 1) if k == "OURS"]
-    print(f"\ntotal prose words per participant — our rank: "
+    print(f"\ntotal prose words per participant within eligible messages — our rank: "
           f"{ourrank[0] if ourrank else 'n/a'} of {len(rank)}   "
-          f"share of all prose words: {100*tot['OURS']/sum(tot.values()):.1f}%   "
-          f"share of all messages: {100*cnt['OURS']/sum(cnt.values()):.1f}%")
+          f"share of prose words in eligible messages: {100*tot['OURS']/sum(tot.values()):.1f}%   "
+          f"share of eligible messages: {100*cnt['OURS']/sum(cnt.values()):.1f}%")
     for i, (k, v) in enumerate(rank[:8], 1):
         print(f"  {i:>2} {k[:34]:36}{cnt[k]:>4} msgs{v:>8} words")
     return 0

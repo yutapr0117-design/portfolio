@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-corpus.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-13
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-OSI-BOTTLENECKS.md (canonical なボトルネック一覧)
 ---
 
@@ -47,6 +47,9 @@ canonical-ref: LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読�
 
 - **測定には instrument を併記する。** どの月を取り、どう分割し、何を数えたかを節ごとに書く
   （#87 —— 数を報告するときは、その数を作った道具も同じ場所に書く）。
+- §1.85 の数値は当時の原値を保持する。現行の道具は prose 5 語未満かつ delivered 20 語未満の通を除くが、
+  当時の除外前件数・除外件数は記録されていない。対象内の比率・順位・分布を「全投稿」へ読み替えず、
+  再実行では認識した通数と除外数・閾値を示す。歴史的な除外数を推定して埋めない。
 - **折り返しヘッダは展開してから解析する**（#99）。
 - **名称一致で数えたものは floor だと明記する** —— §1.71 は実例で外している（OSC License）。
 - **予算 advisory 900 / BLOCKING 1,000**（Check 52 / 365）。越えたら**圧縮ではなくテーマ分割**。
