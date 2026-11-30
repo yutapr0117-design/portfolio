@@ -471,10 +471,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > 10.3 lets the Dedicator ask for one, and Section 11.2 preserves the right to
 > state truthfully where the Work came from.
 >
-> Mr Landley's description — that a patent grant with no attribution is close
-> to abandoning the patent as against anyone practising the Work — is, as to
-> effect, accurate, and it is the intended effect. He offers it as a reason not
-> to want the combination; that is a judgement I do not ask anyone to share.
+> Mr Landley’s objection concerns how broadly a grant without a notice requirement may be exercised. ACD-1.4 §8.3 limits coverage to the acts described in §§8.1 and 8.4. The same patent can contain a claim, or cover an act, outside those grants. A comparison to abandonment should preserve that boundary.
 
 **Q. 特許の gap なら、0BSD に別個の特許許諾を足せば済む。新しいライセンスは要らないのではないか。**
 
