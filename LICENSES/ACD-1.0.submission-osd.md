@@ -29,18 +29,20 @@ approve the license. Why? Because we have a trademark to preserve. If you can fi
 with the OSD in a way that does not achieve the desired open source effect ... then we MUST deny
 your license OSI approval."* I am not offering the clause-by-clause analysis below as a
 sufficient condition, and the question I take to be live is the one behind it: whether this
-instrument achieves the effect, not merely the form. **My answer is that it has no conditions at
-all (Section 10.1), so it has nowhere to put a discrepancy between form and effect** — the
-evasions that provision guards against live inside conditions, and there are none here. That is
-an argument, not a proof, and it is the part of this submission I would most like you to test.
+instrument preserves those freedoms in practice. In ACD-1.4, a mirror may redistribute an
+unchanged copy without carrying a notice (§§4.2, 10.1–10.2). A person who applies ACD to a
+contribution also acts as a Dedicator as to that material. A Dedicator who includes material
+excepted under §2.6 undertakes to identify it in a form that accompanies the Work. That
+undertaking belongs to that Dedicator. A downstream mirror does not take it on by copying.
 
-ACD-1.0 imposes no conditions at all, so conformance is straightforward. Addressing the
-criteria the committee asks submitters to speak to directly:
+The following analysis tests those provisions against the [Open Source Definition](https://opensource.org/osd).
 
 - **OSD 1 (Free redistribution).** Section 4.2 permits distribution and sale by any means;
   Section 4.1 makes the licence royalty-free and Section 4.3 attaches no condition to it. *(2026-11-27: matched to the ACD-1.4 text.)*
 - **OSD 2 (Source code).** The licence permits distribution in source form, object form,
-  or any other form (4.2), and imposes no obstacle to providing source.
+  or any other form (§4.2). For a binary release, a reviewer can ask where recipients can obtain
+  the preferred form for modification. Section 10.2 permits redistribution without disclosing
+  source, so the licence alone does not establish that a particular release supplies it.
 - **OSD 3 (Derived works).** Section 4.2 permits modification and derivative works;
   Section 4.3 says the licence is not conditioned on reciprocal or compatible licensing *(2026-11-27: matched to the ACD-1.4 text.)*; and Section 4.5 states the
   consequence positively — the Work and any adaptation or collection containing it may be
@@ -49,8 +51,8 @@ criteria the committee asks submitters to speak to directly:
   place the Work inside a copyleft project without friction. **The criterion's second limb
   is met expressly as well**: OSD 3 requires that derived works be allowed *"to be distributed
   **under the same terms as the license of the original software**"*, and §16.3 permits anyone
-  to apply this text to a work in which they hold rights — so a derivative may carry ACD-1.0
-  itself. **Checked word for word against the source on 2026-09-13**; the earlier rendering
+  to apply this text to material in which they hold rights. Thus a modifier may distribute
+  their changes under ACD-1.4 alongside the original code under ACD-1.4. **Checked word for word against the source on 2026-09-13**; the earlier rendering
   answered the first limb only. Those who decide have read the second limb as a permission the licence must give, not a term it must
   impose: Russ Nelson, 2004-09-21, *"#3 says explicitly that a license has to allow redistribution under the same terms as the license of the original software."*;
   and Bruce Perens, 2022-09-19, that the OSD does not require a licence to permit *all* modifications
