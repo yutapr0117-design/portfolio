@@ -635,10 +635,21 @@ def gate_6c() -> list[str]:
     """
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_dossier import BACKFILL_PENDING, backfill_table_misses, reflect_field_misses
-    from census_decision_statements import candidate_rows, read_rows
+    from census_decision_statements import (FP_LINE, READ_THREADS_SPLIT, candidate_rows, definition_fingerprint,
+                                            read_rows, split_file_for, split_files)
+    out = []
+    # 一覧の欠落・空・古い定義を「候補 0、未読 0」と扱わない。提出の日は CI の Check 498 を経ずにこの道具を回すことがある。
+    for stem in ("THREAD-CANDIDATES", "READ-THREADS"):
+        required = {split_file_for(stem, "0000", L), split_file_for(stem, READ_THREADS_SPLIT, L)}
+        out += [f"未読の計算に必要な {f.name} が無い" for f in sorted(required) if not f.is_file()]
+    for f in split_files("THREAD-CANDIDATES", L):
+        fields = [ln[len(FP_LINE):].split() for ln in f.read_text(encoding="utf-8").splitlines() if ln.startswith(FP_LINE)]
+        if len(fields) != 1 or not fields[0] or fields[0][0] != definition_fingerprint():
+            out.append(f"{f.name} の census の定義の指紋が現在と一致しない。census を --pin で回し直してから未読を確認する")
     cand = {(k, d) for k, d, _t in candidate_rows(L)}
     read = {(k, d) for k, d, _t in read_rows(L)} & cand
-    out = []
+    if not cand:
+        out.append("候補の行を読めない。空の母数から未読 0 とは判断しない")
     if len(cand) - len(read):
         out.append(f"未読のスレッドが {len(cand) - len(read)} 本ある (候補 {len(cand)} 本のうち {len(read)} 本を読んだ)")
     _n, bad, pending = reflect_field_misses(L)

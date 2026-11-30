@@ -56,6 +56,8 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 
 `rehearse_version_freeze.py` が週次でこの道具を確定まで回す。残る RED の一覧を変えたら、同じ file の `EXPECTED` も合わせる。
 
+段 6c の未読数は、候補・読了の両年代の分冊が存在し、候補の行が空でなく、各候補分冊の census-definition が現在の定義と一致する場合にだけ提出根拠にできる。欠落や古い定義から導いた 0 件で通さない（Check 498 と同じ候補定義の指紋を使う）。
+
 ## Change impact
 
 §0.13 の型を変えたら `frozen_header` を合わせる。記述子の形を変えたら `descriptor` を合わせる。
