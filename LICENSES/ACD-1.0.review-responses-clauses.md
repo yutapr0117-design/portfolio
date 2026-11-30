@@ -49,7 +49,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 **Q. 裁判所が献呈を bare license と見て禁反言を認めなければ、§2.5 は働かない。そのとき、対価が無いことを理由にした撤回から受領者を何が守るのか。（2026-11-11 追加）**
 
-問いの元は Lawrence Rosen 氏（`license-discuss` 2004-01-27）—— *"I don't think your analysis is correct. Promissory estoppel is a contract doctrine that has nothing to do with a bare license like the GPL."*（`rounds/2004-to-2026-license-lists-bare-licence-and-extrinsic-statements-observed.txt`）。
+問いの元は Lawrence Rosen 氏（`license-discuss` 2004-01-27）—— [*"I don't think your analysis is correct. Promissory estoppel is a contract doctrine that has nothing to do with a bare license like the GPL."*](rounds/2004-01-license-discuss-promissory-estoppel-observed.txt#L191-L192)（`rounds/2004-to-2026-license-lists-bare-licence-and-extrinsic-statements-observed.txt`）。
 
 > **English (ACD-1.4):**
 >
