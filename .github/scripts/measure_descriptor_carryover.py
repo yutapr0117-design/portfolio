@@ -17,11 +17,11 @@ E10 の項)。
 """
 from __future__ import annotations
 
-import difflib
 import json
 import pathlib
 import re
 import sys
+from _lib_clause_similarity import clause_similarity
 
 from _lib_descriptor_references import descriptor_references
 
@@ -102,7 +102,7 @@ def main() -> int:
         if c not in b:
             missing.append(c)
         elif a.get(c) != b[c]:
-            changed.append((c, difflib.SequenceMatcher(None, a.get(c, ""), b[c]).ratio()))
+            changed.append((c, clause_similarity(a.get(c, ""), b[c])))
     print(f"ACD-{old}.machine.json が引く条 {len(cs)} 件を ACD-{new} の本文と比べた")
     print(f"  新版に無い条: {len(missing)}" + (f" {missing}" if missing else ""))
     print(f"  本文が変わった条: {len(changed)}")

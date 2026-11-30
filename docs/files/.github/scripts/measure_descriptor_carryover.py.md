@@ -39,6 +39,7 @@ python3 .github/scripts/measure_descriptor_carryover.py --self-test  # 合成記
 - 記述子の版・clause の型・非空性は `_lib_descriptor_references` で検証する。共有readerは出現順と重複を
   保ち、この道具の `cited` だけが従来どおり重複を除いて番号順にする。延べ件数を使う section4c と混同しない。
 - `--self-test` は架空本文・記述子で20条件を両測定入口へ通す。既存 Check 489 からも実行する。
+- 一致度は引用差分と共通の `_lib_clause_similarity.clause_similarity()` を使う。文字の頻度による autojunk を無効にし、長い条の先頭の小変更を大変更と誤分類しない。数値が高くても法的効果が同じとは限らないため、変更された条は従来どおり全件を列挙する。
 
 ## Change impact
 
