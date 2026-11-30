@@ -39,6 +39,42 @@ def git(*args: str, cwd: Path = ROOT) -> str:
     return subprocess.run(["git", *args], cwd=cwd, check=True, text=True, capture_output=True).stdout
 
 
+def consistency_execution_problem(returncode: int, output: str) -> str | None:
+    r"""終了コードだけでなく最終集計の完了を確かめ、途中終了を RED 0 件にしない。
+
+    >>> consistency_execution_problem(-9, "") is not None
+    True
+    >>> consistency_execution_problem(2, "python: can't open file") is not None
+    True
+    >>> consistency_execution_problem(1, "ERROR: Check 444m: expected failure\n") is not None
+    True
+    >>> consistency_execution_problem(0, "Repository consistency check passed — all invariants hold.\n")
+    >>> consistency_execution_problem(0, "Repository consistency check passed with 2 warning(s).\n")
+    >>> complete = "REPOSITORY CONSISTENCY CHECK FAILED — 1 error(s):\n  ::error::Check 444m: expected failure\n"
+    >>> consistency_execution_problem(1, complete)
+    >>> consistency_execution_problem(0, complete) is not None
+    True
+    >>> consistency_execution_problem(1, complete.replace("1 error", "2 error")) is not None
+    True
+    """
+    if returncode not in (0, 1):
+        return f"consistency が異常終了した (終了コード {returncode}): {output[-300:]}"
+    failed = re.search(r"^REPOSITORY CONSISTENCY CHECK FAILED — (\d+) error\(s\):$", output, re.M)
+    passed = re.search(r"^Repository consistency check passed (?:— all invariants hold\.|with \d+ warning\(s\)\.)$", output, re.M)
+    if returncode == 0:
+        if not passed or failed or re.search(r"^(?:ERROR: |  ::error::)", output, re.M):
+            return "consistency の正常終了コードと完了した成功集計が一致しない"
+        return None
+    if not failed or passed:
+        return "consistency が失敗したが、完了した失敗集計が無い"
+    errors = re.findall(r"^  ::error::(.*)$", output[failed.end():], re.M)
+    if not errors or len(errors) != int(failed.group(1)):
+        return "consistency の失敗集計の件数と、最後まで出力されたエラーの件数が一致しない"
+    if any(not re.match(r"Check \S+?:", error) for error in errors):
+        return "consistency の失敗集計に、Check 番号を読めないエラーがある"
+    return None
+
+
 def rehearse(tree: Path) -> list[str]:
     # 予行は確定の仕組みが届くかを見るので、提出の前提 (段 6b の 30 日・ゲート 6c) は外す (2026-11-20: 前提の止めが入った後、
     #   予行は毎週ここで止まり、仕組みの壊れを見ていなかった)。前提の止めそのものは prepare_version_freeze の gate が持つ
@@ -88,7 +124,12 @@ def rehearse(tree: Path) -> list[str]:
     out = check.stdout + check.stderr
     if "Traceback" in out:
         return [f"consistency が traceback で止まった: {out[-300:]}"]
-    red = {m.group(1) for m in re.finditer(r"^ERROR: Check (\S+?):", out, re.M)}
+    execution_problem = consistency_execution_problem(check.returncode, out)
+    if execution_problem:
+        return [execution_problem]
+    # errors.append で記録した Check は途中の ERROR 行を持たないので、最終集計も読む。
+    messages = re.findall(r"^(?:ERROR: |  ::error::)Check (\S+?):\s*(.*)$", out, re.M)
+    red = {number for number, _ in messages}
     print(f"確定の直後の RED: {sorted(red)}")
     # 確定の直後に鳴る ADVISORY も、人が読むものとして先に出す (2026-11-30・7e の依頼): 予行は RED だけで成否を決めるので、確定の日に
     #   初めて鳴る warning (例: 464b は適用した版の逐条を `ACD-<版>.clause-reference*.md` の名で探し、1.5 の逐条がまだ
@@ -99,10 +140,9 @@ def rehearse(tree: Path) -> list[str]:
         for _w in _warns[:8]:
             print(f"  - {_w}")
     # どの face で止まったかを 1 行で添える (2026-11-26・3f の条件・議題 36): 「一覧の外の RED: Check 468」だけでは帰属に二分探索が要った
-    first = {n: next((ln[len(f"ERROR: Check {n}: "):][:260] for ln in out.splitlines() if ln.startswith(f"ERROR: Check {n}:")), "")
-             for n in red}
+    first = {n: next(message[:260] for number, message in messages if number == n) for n in red}
     problems = [f"一覧の外の RED: Check {n} —— {first[n]}" for n in sorted(red - EXPECTED)]
-    m362 = re.search(r"^ERROR: Check 362: orphaned mutation find-anchor\(s\) \((\d+) 件\): (.*)$", out, re.M)
+    m362 = re.search(r"^(?:ERROR: |  ::error::)Check 362: orphaned mutation find-anchor\(s\) \((\d+) 件\): (.*)$", out, re.M)
     if "362" in red and not m362:
         problems.append("Check 362 の RED の形が読めない (名指された mutation を照合できない)")
     elif m362:
