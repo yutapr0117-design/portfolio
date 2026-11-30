@@ -112,45 +112,29 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 > **English:**
 >
-> Yes, and that is not an oversight. Section 15.1 resolves ambiguity toward the reading that
-> grants more to You. Applied to Section 8.4, whose reach is deliberately wide and whose
-> causal boundary I conceded was not defined in 1.0 to 1.3 (1.4 states a test: the feature must result, in whole or in part, from the content of the Work), it means the uncertainty does not sit
-> evenly: **it resolves outward.** A Dedicator with a patent portfolio should assume the wider
-> reading of Section 8.4, not the narrower one.
+> Section 15.1 directs a choice between meanings the words can bear toward
+> the meaning that grants more in respect of the Work. Whether a court gives
+> effect to that direction depends on applicable law. Applied to Section 8.4,
+> the direction can favor a wider patent permission.
+> A patent-owning Dedicator should assess that risk rather than assume the
+> narrowest reading. It does not supply a missing causal fact: ACD-1.4 still
+> asks whether the feature results, in whole or in part, from the Work's content.
 >
-> I would rather state that than have it found. It is the same cost Section 8.4 already carries
-> — an organisation that wants to keep its patents should not use this instrument — and
-> Section 15.1 sharpens it rather than creating it.
+> Section 5.2(c) separately promises not to assert a narrower reading than
+> Section 15.1 requires. The scope and enforceability of that promise remain
+> questions in their own right. Neither clause guarantees the outcome of a
+> dispute or establishes that an ambiguity has no material effect.
 >
-> **Why the clause stays anyway.** Two reasons, and the second matters more for this review.
-> First, an instrument whose whole claim is that it imposes no condition cannot also have its
-> ambiguities resolved against the recipient; that would defeat the thing it exists to do.
-> Second, **a construction rule that fixes the direction is how ambiguity is kept from having
-> substantive effect.** The approval standard asks that ambiguities not have a significant
-> effect on what the licence does. Without Section 15.1 an ambiguous clause could be argued to
-> narrow a permission; with it, the text says the wider reading prevails in respect of the Work, and §5.2(c) bars the Dedicator from asserting the narrower one. Removing the rule would make the text look simpler
-> and make its permissions less certain.
->
-> **What I am not claiming.** Section 15.1 does not make an unclear clause clear. It decides who
-> wins if it stays unclear. Those are different, and the criticism that Section 8.4's test is
-> unclear at its edges is untouched by it.
+> **Why retain the rule?** It expresses the intended direction of construction
+> and constrains the Dedicator's assertions. That is a reason to retain it,
+> not proof of compliance with OSI's new-license standard on ambiguity.
+> A reviewer must still assess the possible readings and their practical
+> effects; unclear patent scope can matter even when both readings favor a
+> recipient relative to having no patent permission.
 
-**なぜこの問答を足すか**: **Q22 は §15.1 を扱っているが、扱っているのは*執行可能性*である**
-（当事者が裁判所に読み方を指示できるのか / §5.2(c) の covenant がそれを実効化する）。
-**「どちら向きに効くか」は扱っていなかった** —— 外部レビュー（2026-09-14）が
-「利用者保護には有利だが、ライセンサーの特許許諾範囲なども広がり得る」と指摘して初めて出た角度である。
+**背景**: 2026-09-14 の外部レビューは、受領者に有利な解釈が献呈者の特許許諾を広げうると指摘した。この不利な可能性は残す。ただし、§15.1 は語が取りうる意味と適用法の限界の内側で働き、誰が紛争に勝つかをあらかじめ決定するものではない。
 
-**これは我々に不利な方向の事実なので、先に述べる。** §8.4 の因果の境界が未定義であることは
-既に認めており（直前の問答）、**§15.1 はその未定義を「どちらに転ぶか分からない」ではなく
-「広い方に転ぶ」に変える。** 特許を持つ採用者にとっての費用は、**§8.4 単独で見るより重い。**
-
-**そのうえで条項は残す**。理由は 2 つで、**2 つ目が審査では効く** ——
-**解釈規則は、曖昧さが実質的効果を持つのを防ぐ機構である。** 承認基準の 1 つが
-「曖昧さが重大な効果を持たないこと」なので、**§15.1 を外すと、曖昧な条項が許諾を*狭める*方向に
-主張されうるようになる。** **外せばテキストは簡単に見え、許諾は不確かになる。**
-
-**主張しないこと**: §15.1 は不明確な条項を明確にしない。**不明確なままだったとき誰が勝つかを決めるだけ**で、
-**「§8.4 の判定基準が未定義だ」という批判には何も答えていない。**
+**審査基準との関係**: [OSI の新ライセンス基準3](https://opensource.org/licenses/review-process) は、曖昧さが適用に重大な効果を持たないことを問う。広く読むという方向を指定しても、どこまで広いか、どの権利や行為に及ぶかという実質的な疑問が自動的に解消するわけではない。§8.4 の境界の評価は引き続き必要である。
 
 ### Q23. §15.6（1.0 の §15.3・contra proferentem を排除する）——排除できるのか
 
