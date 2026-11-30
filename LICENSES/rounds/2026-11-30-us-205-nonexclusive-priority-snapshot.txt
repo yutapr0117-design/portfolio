@@ -1,0 +1,17 @@
+Source: https://uscode.house.gov/us/usc/119-136/t17/s205/
+Law: 17 U.S.C. §205 and reproduced House Report No. 94-1476
+Articles: §205(e) (1 sections below; 2 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-11-30 14:52 UTC by ChatGPT-legal-review, with the search_service web open tool, reading the cited provision and reproduced report.
+Form: NOT A BYTE COPY. Short verbatim passages were transcribed from tool output; explicitly marked notes are our paraphrases.
+        This is not a complete statutory extract. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 0465c6ca4f4fc0c0457385847c6650946db42cffdc9b6be0dc09cd89a9d39944 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.8, 4.1 (ACD-1.5 draft Sections 2.2, 2.3, 2.4, 7.2)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §205(e) (nonexclusive licence priority) =====
+"whether recorded or not"
+"the owner of the rights licensed or such owner’s duly authorized agent"
+(Note) The official Office of the Law Revision Counsel text, current through Public Law 119-136 (October 22, 2026), was read on 2026-11-30. It requires a written instrument evidencing the licence, signed by that rights owner or authorised agent, plus one of two timing alternatives: the licence was taken before execution of the conflicting transfer; or it was taken in good faith before recordation and without notice of the transfer. This is a paraphrase, not the complete statutory text.
+(Note) The same official page reproduces House Report No. 94-1476. Its explanation expressly covers both a later transfer and a prior unrecorded transfer taken without notice and in good faith. That historical explanation calls the provision subsection (f); the page's 1988 amendment note explains the redesignation to current subsection (e). This source does not decide how an ACD notice meets the instrument, signature or acquisition-time requirements.

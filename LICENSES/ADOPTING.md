@@ -137,25 +137,22 @@ narrow band where those assumptions fail together.
 
 **You may sign the notice, and in the United States you may record it (optional).** The Dedication
 asks for no signature: an unsigned notice applies it (Section 16.2 of ACD-1.4; 1.5 draft Section 10.2). But a signed, dated
-writing that identifies the Work can help where the law asks for one signature:
+writing that identifies the Work can help where the law requires a signature from the rights holder or an authorised person:
 
-- **United States.** A non-exclusive licence prevails over a later transfer of copyright ownership
-  only if it is evidenced by a signed writing (17 U.S.C. §205(e); another AI, Muse, says it checked the wording against
-  uscode.house.gov; no copy is kept in `rounds/`, and we have not checked it), and the licence was taken
-  before the transfer was executed, or in good faith before the transfer was recorded and without
-  notice of it. The licence itself need not be recorded, and dating a public notice does not, by
-  itself, establish when a particular recipient obtained the licence. A signed application is
-  therefore the route by which the §4.1 licence can prevail over a later transferee under that
-  statute. On the history Muse reports (we have not read the sources), the signed-writing requirement
-  was not in the 1965 bill: in 1967 the House committee, while recognising that transferees have
-  practical problems with outstanding non-exclusive licences, concluded that the burdens of any
-  requirement to record them would outweigh the limited advantages, and accepted a proposal of
-  producers of audiovisual materials that such a licence be in writing and signed by the copyright
-  owner before it could prevail over a conflicting transfer (H.R. Rep. No. 90-83, at 96 (1967), as
-  quoted in Eric Priest, Copyright and the Harvard Open Access Mandate, 10 Nw. J. Tech. & Intell.
-  Prop. 377, n.264 (2012); Muse also cites the HathiTrust scan of the report. The article's PDF
-  refused our fetch on 2026-11-30, and we hold no copy in `rounds/`.) Whether a signed notice that incorporates the Dedication text by reference counts
-  as a 'written instrument' evidencing the licence under §205(e) has not been decided. The
+- **United States.** [17 U.S.C. §205(e)](https://uscode.house.gov/us/usc/119-136/t17/s205/)
+  gives a non-exclusive licence priority over a conflicting transfer of copyright ownership,
+  whether or not the licence is recorded, when a written instrument evidences the licence and
+  is signed by the owner of the rights licensed or that owner's duly authorised agent. In addition,
+  the licence must have been taken either before the transfer was executed, or in good faith
+  before the transfer was recorded and without notice of it. The second alternative can reach an
+  earlier, unrecorded transfer; the rule is not limited to later buyers. These are the conditions
+  for priority under §205(e), not a finding that an unsigned public licence is invalid.
+  A signature alone does not establish all those conditions, and dating a public notice does not,
+  by itself, establish when a particular recipient obtained the licence. The current official
+  provision and its reproduced House Report were checked on 2026-11-30; the short source record
+  is `rounds/2026-11-30-us-205-nonexclusive-priority-snapshot.txt`. We have not verified a decision
+  on whether a signed notice incorporating the Dedication text by reference is a sufficient
+  written instrument under §205(e). The
   nearest authority found is a §204(a) case — so it applies here only by analogy — in which the
   Ninth Circuit was 'reluctant to somehow deem [other writings] incorporated' where the signed
   writings made no reference to them (Radio Television Espanola S.A. v. New World Entertainment,

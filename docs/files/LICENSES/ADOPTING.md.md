@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-11-30
 canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B2)
 ---
 
@@ -28,6 +28,8 @@ canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-O
 ## Change impact
 
 `README.md` の「使いたい人」の案内と `LICENSES/README.md` の表がこの file を指す。
+
+2026-11-30: 米国 §205(e) の署名者・二つの時点要件・先行する未記録の譲渡を区別した。署名だけで優先が決まるとも、署名のない許諾が無効になるとも案内しない。出典と未確認の適用問題は本文と counsel 問 1(j) に置く。
 
 ## Audience-specific notes
 
