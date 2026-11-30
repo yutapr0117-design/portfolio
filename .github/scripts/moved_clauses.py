@@ -153,6 +153,36 @@ def ledger(path: Path) -> int:
     return 1 if stale else 0
 
 
+def referenced_clauses(text: str, known: set[str]) -> set[str]:
+    """Sections の後の列・範囲を読む。条番号の小数点は文の終わりではない。
+
+    >>> sorted(referenced_clauses("Sections 2.2 and 2.3 are unconditional.", {"2.2", "2.3"}))
+    ['2.2', '2.3']
+    >>> sorted(referenced_clauses("Sections 2.5(d), 5.1, and 5.2 do not reach:", {"2.5", "5.1", "5.2"}))
+    ['2.5', '5.1', '5.2']
+    >>> sorted(referenced_clauses("Sections 4.1 to 4.3 apply.", {"4.1", "4.2", "4.3"}))
+    ['4.1', '4.2', '4.3']
+    >>> referenced_clauses("Section 2.2 applies. The ratio is 2.3.", {"2.2", "2.3"})
+    {'2.2'}
+    """
+    number = r"\d+\.\d+(?![\d.A-Za-z])"
+    item = number + r"(?:\([a-z]\))?"
+    group = re.compile(r"\bSections?\s+(" + item + r"(?:\s*(?:,\s*(?:and|or)?|and|or|to|through|[–—-])\s*"
+                       r"(?:Sections?\s+)?" + item + r")*)")
+    out = set()
+    for match in group.finditer(text):
+        tokens = list(re.finditer(item, match.group(1)))
+        for i, token in enumerate(tokens):
+            key = token.group(0).split("(", 1)[0]
+            if key in known:
+                out.add(key)
+            if i and re.search(r"\b(?:to|through)\b|[–—-]", match.group(1)[tokens[i - 1].end():token.start()]):
+                first = tokens[i - 1].group(0).split("(", 1)[0]
+                lower, upper = tuple(map(int, first.split("."))), tuple(map(int, key.split(".")))
+                out.update(k for k in known if lower <= tuple(map(int, k.split("."))) <= upper)
+    return out
+
+
 def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv or not argv:
         print(__doc__)
@@ -179,7 +209,9 @@ def main(argv: list[str]) -> int:
     print(f"新しい条 {len(new)}: {' '.join('§' + k for k in new) or 'なし'}")
     print(f"消えた条 {len(gone)}: {' '.join('§' + k for k in gone) or 'なし'}")
     if "--refs" in argv:
-        refs = {k: sorted({c for c in b if c not in ch and re.search(rf"Sections? [^.;]*?\b{re.escape(k)}\b", b[c])}) for k in ch}
+        changed = set(ch + new + gone)
+        dependencies = {c: referenced_clauses(body, set(a) | set(b)) for c, body in b.items() if c not in changed}
+        refs = {k: sorted(c for c, targets in dependencies.items() if k in targets) for k in ch + new + gone}
         for k, v in refs.items():
             if v:
                 print(f"  §{k} を参照する条 (本文は動いていない): {' '.join('§' + x for x in v)}")
