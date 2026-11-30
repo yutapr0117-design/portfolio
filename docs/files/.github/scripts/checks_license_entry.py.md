@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_entry.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-26
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/checks_license_submission.py (Check 472 の本体) / docs/architecture/check-repository-consistency-map.md (472)
 ---
 
@@ -24,6 +24,8 @@ python3 .github/scripts/check_repository_consistency.py
 ## Constraints
 
 - 番号の inventory は Check 472 の本体（`checks_license_submission.py`）が持つ。ここは下位部だけ。
+- 472m は `the licence` の行を一意に読み、そのリンク先の本文を `prepare_version_freeze.size()` と同じ範囲（凍結の説明ヘッダを除き、題名から）で数える。表の数と合計だけを互いに合わせても通らない。ドシエ全体の倍率の分母も、この本文の実測を使う。
+- 本文の欠損・空・複数の licence 行は照合不能として止める。本文の固定・hash を書き換えず、誤った申告を直す。正常・偽の語数・重複行・空本文・説明ヘッダの対照を 472m 内で毎回実行する。
 
 ## Change impact
 
