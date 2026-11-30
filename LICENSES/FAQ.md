@@ -513,6 +513,8 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 
 **Application (ACD-1.4).** The Dedicator asserts a covered patent contrary to §8.6 and invokes the general limitation of liability. Does §14 answer every damages question in its favour? Section 14.2 excludes liability for assertion or exercise in breach of specified covenants from the limitation, expressly listing §8.6. The carve-out removes that limitation. It does not determine breach, loss or the remedy available in a jurisdiction. [§14.2](ACD-1.4.txt#L594-L599)
 
+**適用例（ACD-1.4）**　適用者が §8.6 の約束に反して特許を行使した場合、§14.2 により、その行使に伴う適用者の責任には §14 の責任制限が及ばない。実際に違反があったか、どんな損害が生じ、どの救済を受けられるかは、別途判断する。
+
 ### A25. 研究・教育で使いたい。引用は要るのか、論文やデータセットに含めてよいか
 
 **ライセンス上は何も要らない。ただし学術の作法は別の体系である。** ここを混ぜると誤る。
