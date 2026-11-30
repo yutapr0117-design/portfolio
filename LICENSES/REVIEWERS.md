@@ -395,10 +395,14 @@ grep -cE "^[0-9]+\. [A-Z]" LICENSES/ACD-1.4.txt
 grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c
 ```
 
-The last one is the important one. `LICENSES/FROZEN.md` records the digests in the same format
-`shasum` emits, so the check is a single pipe with no trust in anything this repository says
-about itself: if the licence text had been altered since the discussion began, that line would
-print `FAILED` instead of `OK`. It currently prints `OK` for all twelve files (re-run 2026-11-23, together with the three counts above: 0, 1 and 16).
+The last command checks the local files against the expected digests in `LICENSES/FROZEN.md`.
+A changed file prints `FAILED` if its recorded digest is held fixed. Because the expected digests
+come from the same checkout, `OK` alone does not authenticate that record or prove what was
+posted to the mailing list: changing both a file and its expected digest can still produce `OK`.
+For a historical comparison, use a trusted digest or attachment retained separately from the
+previously reviewed record. The attachment check above also distinguishes the attached body
+from the complete repository file. The local check prints `OK` for all twelve files (re-run
+2026-11-23, together with the three counts above: 0, 1 and 16).
 
 **The strongest claim can be checked too, and this one needs a network** and Python 3.10 or later:
 
