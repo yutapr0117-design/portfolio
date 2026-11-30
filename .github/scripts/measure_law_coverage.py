@@ -127,8 +127,10 @@ def unapplied() -> list[tuple[str, str]]:
         for line in f.read_text(encoding="utf-8").splitlines():
             h = re.match(r"^- (§[^|]+?) \|", line)
             if h:
+                # 括弧の「別版では §…」は、この台帳の条番号ではない。
+                header = re.sub(r"（[^）]*）|\([^)]*\)", "", h.group(1))
                 for s in SNAP.findall(line):
-                    cited.setdefault(s, set()).update(target_numbers(version.group(1), set(re.findall(r"(\d+\.\d+)", h.group(1)))))
+                    cited.setdefault(s, set()).update(target_numbers(version.group(1), set(re.findall(r"(\d+\.\d+)", header))))
     out = []
     for p in sorted((L / "rounds").glob("*-snapshot.txt")):
         a = applied_to(p.read_text(encoding="utf-8")[:2000])
@@ -204,11 +206,14 @@ def main(argv: list[str]) -> int:
                 unique.write_text(f"- §8.4 | {name}\n", encoding="utf-8")
                 if not unapplied():
                     raise SystemExit("self-test failed: UNIQUE-READING used an unrelated same-number clause")
+                unique.write_text(f"- §2.5（ACD-1.0 では §2.3） | {name}\n", encoding="utf-8")
+                if not unapplied():
+                    raise SystemExit("self-test failed: UNIQUE-READING counted a different version inside parentheses")
         import doctest
         result = doctest.testmod()
         if result.failed:
             return 1
-        print(f"self-test: {7 + result.attempted} passed")
+        print(f"self-test: {8 + result.attempted} passed")
         return 0
     version = submission_target_version(L)
     clauses = target_clauses()
