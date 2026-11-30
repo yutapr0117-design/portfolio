@@ -37,6 +37,8 @@ import textwrap
 from pathlib import Path
 
 from _lib_draft_markers import NOTICE_LEAD, clause_by_lead
+from _lib_descriptor import (TEXT_REDISTRIBUTION_NOTE, TEXT_REDISTRIBUTION_TERMS,
+                             CLAUSES_1_5, OUT_OF_SCOPE_1_5, recite_1_5, descriptor as build_descriptor)
 
 if sys.version_info < (3, 10):
     sys.exit("prepare_version_freeze.py requires Python 3.10+")
@@ -254,107 +256,9 @@ def pointer(v: str, nxt: str, prev: str, date: str) -> str:
     ])
 
 
-# 次版の記述子の textRedistribution の注 (errata E10 を閉じる鍵・§16.4 の機械可読の写し)。Check 451g が、草案の §16.4 の鍵の語を
-#   この注が落としていないかを照らす (2026-11-16・9b: 1.4 草案の §16.4 は「ACD- を含む・大文字小文字を問わない・前の Steward・
-#   折り返しは改変でない」へ動いたが、注は「ACD- で始まる」のまま残っていた —— 確定すると記述子が本文と違うことを言う)
-TEXT_REDISTRIBUTION_NOTE = (
-    "Anyone may copy and distribute the text of this Dedication verbatim. A modified text may not be distributed under a name "
-    "that contains \"Autonomous Commons Dedication\" or an identifier that contains \"ACD-\" followed by a digit, in either case "
-    "regardless of case. Making a modified text is not restricted, and one may be distributed under any other name and "
-    "identifier. Not modified texts: a translation that is identified as one and states that the English text prevails; a "
-    "re-encoding that is identified as one and leaves the words unchanged; and a new version that the Steward publishes under "
-    "a version number and identifier that no earlier text published by the Steward or a former Steward, other than a draft identified as such, has "
-    "borne. This restriction concerns the text of this Dedication as a document; it is not a term of the Work (section 10.7).")
-# 草案の §16.4 に在れば注にも在るべき語 (Check 451g)
-#   語は「どの部分の語か」が分かる句にする: "contains" だけだと名前の側にも在り、識別子の側を「begins with」へ戻しても通った
-#   (mutation で実測・2026-11-16)
-TEXT_REDISTRIBUTION_TERMS = ("name that contains", "identifier that contains", "regardless of case", "any other name and identifier",
-                             "version number and identifier", "a former Steward", "translation", "re-encoding",
-                             "draft identified as such")
-
-
-# 1.5 の書き直し (2026-11-24・議題 15) の条の番号。記述子の key ごとに 1.5 の条を置く (1 つの旧条が複数の新条へ分かれるので、
-#   条から条への写しでは決まらない)。1.4 以前から引き継いだ key がここに無ければ descriptor() が止まる
-CLAUSES_1_5 = {
-    "reusableByAnyone": "10.3",
-    **{k: "2.2" for k in ("use", "studyAndAnalysis", "reverseEngineering", "reproduction", "modification", "distribution",
-                          "commercialUse", "computationalUse", "machineLearningTraining", "textAndDataMining",
-                          "databaseExtraction")},
-    "sublicensing": "2.4", "relicensingUnderAnyTerms": "4.3", "modelAndOutputUnencumbered": "4.1",
-    "patentUse": "2.3", "patentUseForTraining": "2.3",
-    **{k: "4.2" for k in ("attribution", "noticeRetention", "stateChanges", "sourceDisclosure", "reciprocalLicensing",
-                          "actOfAcceptance", "fieldOfUseRestriction")},
-    "tdmReservation": "3.1", "patentRetaliation": "4.1", "termination": "4.1", "trademarkGrant": "6.2",
-    "governingLawSpecified": "9.3", "textRedistribution": "10.5",
-    "noAssertionOfCoveredRights": "2.5", "noCollateralObligationByDedicator": "5.1",
-    "noAssertionOfLicensedPatentClaims": "2.5",
-    "rightAssertedByDedicator": "3.2", "recipientMustDetermineWhichParts": "3.2",
-    "warranty": "8.1", "liability": "8.2",
-}
-OUT_OF_SCOPE_1_5 = ("6.2", "6.4", "6.1", "2.6")
-
-
-def recite_1_5(d: dict) -> None:
-    """記述子の clause を 1.5 の番号へ。key が一覧に無ければ止める (古い番号のまま残すと 451 が別の条を指す記述子を通しうる)。"""
-    for part in [d] + [x for x in d.values() if isinstance(x, dict)]:
-        for k, x in part.items():
-            if isinstance(x, dict) and "clause" in x:
-                if k not in CLAUSES_1_5:
-                    raise SystemExit(f"記述子の key {k} の 1.5 の条が CLAUSES_1_5 に無い")
-                x["clause"] = CLAUSES_1_5[k]
-                if k != "textRedistribution" and "Section 5.2" in x.get("note", ""):
-                    del x["note"]
-    if len(d["outOfScope"]) != len(OUT_OF_SCOPE_1_5):
-        raise SystemExit("記述子の outOfScope の件数が OUT_OF_SCOPE_1_5 と違う")
-    for x, c in zip(d["outOfScope"], OUT_OF_SCOPE_1_5):
-        x["clause"] = c
-
-
 def descriptor(v: str, prev: str, body: str, date: str) -> str:
-    raw = (L / f"ACD-{prev}.machine.json").read_text(encoding="utf-8")
-    d = json.loads(raw.replace(f"ACD-{prev}", f"ACD-{v}").replace(f'"{prev}"', f'"{v}"').replace(f"Dedication {prev}", f"Dedication {v}"))
-    d["notice"] = " ".join(" ".join(x.split()) for x in clause_by_lead(body, NOTICE_LEAD)[1].splitlines()
-                           if x.strip() and len(x) - len(x.lstrip()) >= 11)
-    # 状態の key は凍結すると承認の日に偽になるので、日付つきの記録へ移す (ACD-1.4-CHANGELIST-VERIFICATION.md「確定前検証（段 7）」・2026-11-24 に本体から分けた)。
-    if "osiApproved" in d:
-        d["schemaVersion"] = 2
-        d["$comment"] = d["$comment"].replace(
-            "Every fact below cites the clause it comes from, and a blocking CI check verifies that each cited clause exists in the text.",
-            "Every entry with a clause key cites the clause it comes from, and a blocking CI check verifies that each cited "
-            "clause exists in the text. name, version, text, and steward identify this file; statusAtFixing records outside "
-            "facts on the date this file was fixed and is not drawn from any clause.")
-        out = {}
-        for k, val in d.items():
-            if k in ("osiApproved", "spdxListed"):
-                continue
-            out[k] = val
-            if k == "steward":
-                out["statusAtFixing"] = {"date": date, "osiApproved": False, "spdxListed": False, "legalReview": False,
-                                         "note": "True on the date above. LICENSES/FROZEN.md records what has happened since."}
-        d = out
-        d["permissions"] = {**{k: x for k, x in d["permissions"].items() if k == "use"},
-                            "studyAndAnalysis": {"value": True, "clause": "4.2"},
-                            "reverseEngineering": {"value": True, "clause": "4.2"},
-                            **{k: x for k, x in d["permissions"].items() if k != "use"}}
-        d["reservationsAndLimits"]["textRedistribution"]["note"] = TEXT_REDISTRIBUTION_NOTE
-        out = {}
-        for k, val in d.items():
-            out[k] = val
-            if k == "reservationsAndLimits":
-                out["covenants"] = {
-                    "noAssertionOfCoveredRights": {"value": True, "clause": "5.1"},
-                    "noCollateralObligationByDedicator": {"value": True, "clause": "5.2", "note": "Section 5.2, paragraph (b)."},
-                    "noAssertionOfLicensedPatentClaims": {"value": True, "clause": "8.6"},
-                }
-                out["machineGeneratedMaterial"] = {
-                    "rightAssertedByDedicator": {"value": False, "clause": "9.2"},
-                    "recipientMustDetermineWhichParts": {"value": False, "clause": "9.3"},
-                }
-        d = out
-    if v == "1.5":
-        recite_1_5(d)
-        d["reservationsAndLimits"]["textRedistribution"]["note"] = TEXT_REDISTRIBUTION_NOTE
-    return json.dumps(d, ensure_ascii=False, indent=2) + "\n"
+    """公開の呼出し口を保ち、記述子の生成だけを共有 module へ委ねる。"""
+    return build_descriptor(v, prev, body, date, L)
 
 
 def _snippet(line: str, at: int) -> str:

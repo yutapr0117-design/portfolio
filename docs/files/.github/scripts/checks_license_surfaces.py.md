@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_surfaces.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-10-26
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース) / LICENSES/FROZEN.md
 ---
 
@@ -18,6 +18,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 ## How
 
 `run(ctx)` が共有の `check()` / `ROOT` などを参照で受け取る（check.py 分割の型・exec 不使用）。各 Check は自前で対象 file を読み、`checks_aio_config.py` の 62-69 と変数を共有しない。
+
+Check 451g は作業中の草案と再頒布注を照合し、さらに schema 1 / 2 から 1.5 への生成を一時領域で試す。確定日、言語の §9.3・定義の §1.1、消えた旧 §6.5 の理由を持ち越さないことを見る。前版が承認済みの対照も通し、新版の承認を推定しない。凍結した JSON には書き込まない。
 
 ## Constraints
 

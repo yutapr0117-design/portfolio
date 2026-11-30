@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/prepare_version_freeze.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定の手順) / LICENSES/SUBMISSION-MATERIALS.md (§0 申請の日の手順) / LICENSES/ACD-1.4-CHANGELIST.md (記述子の下書き)
 ---
 
@@ -58,7 +58,7 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 
 ## Change impact
 
-§0.13 の型を変えたら `frozen_header` を合わせる。記述子の形を変えたら `descriptor` を合わせる。
+§0.13 の型を変えたら `frozen_header` を合わせる。記述子の形を変えたら `_lib_descriptor.py` を合わせる。`descriptor(v, prev, body, date)` は呼出し口を保ち、生成を同 module へ委ねる。前版の schema に関わらず確定日は引数から置き、言語と Dedication の定義の参照先は渡された本文で識別する。前版の承認・収録・法律家の確認を新版へ引き継がない。Check 451g が schema 1 / 2 の対照を確かめる。
 
 ## Audience-specific notes
 
