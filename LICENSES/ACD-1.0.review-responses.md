@@ -375,7 +375,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > | Unlicense | Not addressed | No | No | No | None |
 > | 0BSD / MIT-0 | Not addressed | No | No | No | None |
 > | MIT / BSD-2 | Not addressed | No | No | No | Notice |
-> | Apache-2.0 | Yes, limited to the Work and Derivative Works | No | No | No | Notice, NOTICE file, change marking |
+> | Apache-2.0 | [§3](https://www.apache.org/licenses/LICENSE-2.0) covers licensable claims necessarily infringed by a contributor’s contribution alone or with the Work to which it was submitted | No | No | No | §4 redistribution conditions; §4(d) applies to relevant attribution notices if the Work includes NOTICE |
 > | BSD-2-Clause-Patent | Yes, to Contributions alone or in the combination they were added to | No | No | No | Notice |
 > | BlueOak-1.0.0 | Yes, *"everything with this software"* | No | No | No | Licence text or link (30-day cure) |
 > | UPL-1.0 | Yes, to the Software and listed Larger Works | No (but names *data* as licensed material) | No | No | Notice |
