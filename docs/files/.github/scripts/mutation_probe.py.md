@@ -70,3 +70,7 @@ npm run mutation-probe  →  python3 .github/scripts/mutation_probe.py
 
 ### For third parties
 - machine-enforced quality net を「mutation で自己検証する」meta-QA の実装例
+
+## 完了した検査への帰属
+
+名指した ERROR / warning が途中で出ても、その後の例外・強制終了・完了表示の欠落は CRASHED として扱う。基準線と復元確認は全体の成功表示を必要とし、部分検査の成功を代用しない。失敗表示のエラー件数と annotation 数も照合する。構造上の成功・失敗・中断の対照は Check 399 の doctest で保つ。

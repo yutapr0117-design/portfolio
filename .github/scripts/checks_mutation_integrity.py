@@ -419,12 +419,15 @@ def run(ctx):
     # 旧 vacuous 判定 (`if run_gate() == 0:`) が残っていないこと。run_gate は tuple を返すため
     # 残存すると常に False = 全件 caught へ静かに戻る (退行の実体をピンポイントで禁止する)。
     _legacy399 = re.search(r"if\s+run_gate\(\)\s*==\s*0\s*:", _src399)
+    import doctest as _doctest399
+    import mutation_probe as _probe_module399
+    _complete399 = _doctest399.testmod(_probe_module399).failed == 0
     check(
-        bool(_src399) and bool(_marker399) and _attrib399 and _named399 and not _legacy399,
+        bool(_src399) and bool(_marker399) and _attrib399 and _named399 and not _legacy399 and _complete399,
         "Check 399: mutation-probe の catch 判定が Check 362 (anchor orphan) を除外して帰属する",
         "Check 399: mutation_probe.py の consistency mode が catch を Check 362 以外の error で "
         "帰属していない (ANCHOR_ORPHAN_MARKER 定数 / caught_by_real_check() のいずれかが欠落、または "
-        "旧判定 `if run_gate() == 0:` が残存、または名指し帰属 named_check_fired() が未使用)。mutation 適用は必ず自身の find-anchor を消して Check 362 "
+        "旧判定 `if run_gate() == 0:` が残存、または名指し帰属 named_check_fired() が未使用、または検査完了判定の対照が失敗)。mutation 適用は必ず自身の find-anchor を消して Check 362 "
         "を RED にするため、exit code だけの判定では全 mutation が自動的に caught になり probe が "
         "「意図した Check が捕捉するか」を検証しない vacuous な meta-QA へ退行する",
     )
