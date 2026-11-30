@@ -114,10 +114,14 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 >
 > Section 15.1 directs a choice between meanings the words can bear toward
 > the meaning that grants more in respect of the Work. Whether a court gives
-> effect to that direction depends on applicable law. Applied to Section 8.4,
-> the direction can favor a wider patent permission.
-> A patent-owning Dedicator should assess that risk rather than assume the
-> narrowest reading. It does not supply a missing causal fact: ACD-1.4 still
+> effect to that direction depends on applicable law. Applied to Section 8.4 —
+> whose causal boundary I conceded was not defined in 1.0 to 1.3 (1.4 states a
+> test) — the uncertainty does not sit evenly: it resolves outward. A Dedicator
+> with a patent portfolio should assume the wider reading of Section 8.4, not the
+> narrower one, subject to whether a court gives effect to the direction. It is the
+> same cost Section 8.4 already carries — an organisation that wants to keep its
+> patents should not use this instrument — and Section 15.1 sharpens it rather
+> than creating it. It does not supply a missing causal fact: ACD-1.4 still
 > asks whether the feature results, in whole or in part, from the Work's content.
 >
 > Section 5.2(c) separately promises not to assert a narrower reading than
@@ -132,7 +136,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > effects; unclear patent scope can matter even when both readings favor a
 > recipient relative to having no patent permission.
 
-**背景**: 2026-09-14 の外部レビューは、受領者に有利な解釈が献呈者の特許許諾を広げうると指摘した。この不利な可能性は残す。ただし、§15.1 は語が取りうる意味と適用法の限界の内側で働き、誰が紛争に勝つかをあらかじめ決定するものではない。
+**背景**: 2026-09-14 の外部レビューは「利用者保護には有利だが、ライセンサーの特許許諾範囲なども広がり得る」と指摘した（Q22 は §15.1 の執行可能性を扱い、どちら向きに効くかは扱っていなかった）。**これは我々に不利な方向の事実なので、先に述べる。** §8.4 の因果の境界が 1.0〜1.3 で未定義だったことは既に認めており（直前の問答）、§15.1 はその不確かさを「広い方に転ぶ」に変える。特許を持つ採用者にとっての費用は、§8.4 単独で見るより重い。ただし、§15.1 は語が取りうる意味と適用法の限界の内側で働き、誰が紛争に勝つかをあらかじめ決定するものではない。
 
 **審査基準との関係**: [OSI の新ライセンス基準3](https://opensource.org/licenses/review-process) は、曖昧さが適用に重大な効果を持たないことを問う。広く読むという方向を指定しても、どこまで広いか、どの権利や行為に及ぶかという実質的な疑問が自動的に解消するわけではない。§8.4 の境界の評価は引き続き必要である。
 
