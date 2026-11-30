@@ -143,9 +143,10 @@ writing that identifies the Work can help where the law asks for one signature:
   covers a non-exclusive licence and a conflicting transfer of copyright ownership. It requires a
   written instrument signed by the owner of the licensed rights or that owner's duly authorised
   agent, and either that the licence was taken before the transfer was executed, or that it was
-  taken in good faith before the transfer was recorded and without notice of it. The second route
-  can concern a transfer already executed when the licence was taken. (Checked against the Copyright
-  Office's published statutory text on 2026-11-30; this confirms the wording, not ACD's effect.) The licence itself need not be recorded, and dating a public notice does not, by
+  taken in good faith before the transfer was recorded and without notice of it. On its words, the second
+  route can concern a transfer already executed when the licence was taken. (The wording is in
+  `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt`, from the Copyright Office's text of Title 17; it
+  confirms the words of the statute, not ACD's effect.) The licence itself need not be recorded, and dating a public notice does not, by
   itself, establish when a particular recipient obtained the licence. A signed application is
   therefore the route by which the §4.1 licence can prevail over a later transferee under that
   statute. On the history Muse reports (we have not read the sources), the signed-writing requirement
