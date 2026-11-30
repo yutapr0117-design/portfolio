@@ -10,6 +10,28 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from verify_dossier_quotations import norm as quote_norm, present
+
+
+def _draft_quote_body(text: str) -> str | None:
+    r"""一意な本文の境界の内側だけを引用へ照らす。冒頭の変更一覧や末尾の注は証拠にしない。
+
+    >>> source = 'Header words\n' + '-' * 80 + '\nThe clause says "END OF TERMS" here.\nEND OF TERMS\nPostscript words\n'
+    >>> _draft_quote_body(source)
+    'the clause says end of terms here'
+    >>> _draft_quote_body('Header words without a body separator') is None
+    True
+    >>> _draft_quote_body(source.replace('\nEND OF TERMS\n', '\n')) is None
+    True
+    >>> _draft_quote_body(source + '\nEND OF TERMS\n') is None
+    True
+    """
+    parts = re.split(r"(?m)^[ \t]*-{80}[ \t]*\r?$", text)
+    if len(parts) != 2:
+        return None
+    terms = re.split(r"(?m)^[ \t]*END OF TERMS[ \t]*\r?$", parts[1])
+    return quote_norm(terms[0]) if len(terms) == 2 and terms[0].strip() else None
+
 
 def faces_468yz(ROOT: Path, dr: Path, cl: set, t468: str) -> tuple[list[str], int, "int | None", set]:
     """468y と 468z。返り値: (誤りの文, 468y の組の数, 468z の参照の数 (節が無ければ None), 468z の異なる条)。"""
@@ -121,13 +143,13 @@ def faces_468yz(ROOT: Path, dr: Path, cl: set, t468: str) -> tuple[list[str], in
                 if _c not in (cl if "." in _c else _secs468z):
                     _miss468z.append(_c)
         # 表の逐語 (*"…"*) も草案に在る (11-12・aa: T22 より前の語が残っていた)。記述子自身の文 (note / $comment) と旧い文は除く
-            # 本文 (区切り線の後) だけで照らす (2026-11-23): t468 は冒頭の変更の一覧も含み、一覧が逐語を引けば本文から消えても通る
+        # 本文 (区切り線の後、END OF TERMS の前) だけで照らす: t468 は冒頭の変更の一覧と末尾の注も含む。
         #   (468x で実測した形・#3970)
-        _d468z = " ".join(t468.split("-" * 80, 1)[-1].split())
+        _d468z = _draft_quote_body(t468)
         for _mq in re.finditer(r'\*"(.+?)"\*', "\n".join(_x for _x in _ms468z.group(0).split("\n") if _x.startswith(("|", "- ")))):
-            _q = " ".join(_mq.group(1).replace('\\"', '"').split()).strip(" .,;:")
-            if not re.search(r"note|\$comment|より前の|旧|訂正前", _mq.string[max(0, _mq.start() - 40):_mq.start()]) and not all(
-                    _p.strip(" .,;:") in _d468z for _p in re.split(r"…|\.\.\.", _q) if len(_p.strip()) > 3):
+            _q = re.sub(r"[*`]", "", " ".join(_mq.group(1).replace('\\"', '"').split()))
+            if not re.search(r"note|\$comment|より前の|旧|訂正前", _mq.string[max(0, _mq.start() - 40):_mq.start()]) and (
+                    _d468z is None or not present(_q, _d468z)):
                 _miss468z.append(f"逐語 {_q[:50]!r}")
         if _miss468z:
             bad.append(f"468z: {_cltxt468z.name} の記述子の下書きが、草案に無い条か語を引く: {sorted(set(_miss468z))}")

@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_draft_faces.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-23
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/checks_license_draft.py (Check 468 の区間・ラベル・OK 行) / .github/scripts/_lib_draft_counts.py (468n・468s の本体)
 ---
 
@@ -24,11 +24,17 @@ bad, pairs, n468z, u468z = faces_468yz(ROOT, draft_path, clause_numbers, draft_t
 
 ## Constraints
 
-本体は移す前と同じ (変数の名だけを引数に替えた)。OK 行は移す前と 1 字も変わらないことを確かめた。468x は `_cltxt468z` を読むので、呼び出し側で同じ値を作り直している。
+分離時には本体を変えず (変数の名だけを引数に替えた)、OK 行が移す前と 1 字も変わらないことを確かめた。468x は `_cltxt468z` を読むので、呼び出し側で同じ値を作り直している。
+
+468z の引用は `verify_dossier_quotations.present` と同じ照合を使う。省略記号の前後にある `not` / `no` などの短い断片も、同じ本文に同じ順序・単語境界で存在する必要がある。引用内の強調記法は除き、比較時の空白・約物の正規化と角括弧の補完は共通の規則に従う。記述子の `note` / `$comment` 自身の文と、旧い文として明記した引用の除外は維持する。
+
+照合先は、単独行の 80 個のハイフンと単独行の `END OF TERMS` の間だけ。冒頭の変更一覧や本文後の注記にしかない語を「草案に存在」としない。本文の境界を一意に読めなければ、その逐語は確認済みにしない。条文の文中で `"END OF TERMS"` を述べる場合は本文を切らない。
 
 ## Change impact
 
 468y・468z を直すときはこの file を直す。mutation の file は対象の文書 (試作・CHANGELIST) なので変わらない。
+
+`python3 -m doctest .github/scripts/_lib_draft_faces.py` と `python3 -m doctest .github/scripts/verify_dossier_quotations.py` で、本文の範囲と短い否定・順序・単語境界を対照できる。
 
 ## Audience-specific notes
 
