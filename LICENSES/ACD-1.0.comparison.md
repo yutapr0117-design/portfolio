@@ -581,14 +581,16 @@ rule of thumb であって規則でもない。**
 > 4. **ModelGo restricts referring to the Licensor for publicity without prior written consent.**
 >    ACD-1.0 grants no trademark right (§11.1) but imposes no such restriction.
 >
-> **Do they compete?** Partly. They overlap where the Work is a model and the question is
-> licensing its artefacts — there OpenMDW is purpose-built and ACD-1.0 is general. They do not
-> overlap where the Work is not a model: OpenMDW and ModelGo have nothing to say about a
-> documentation set, a dataset released on its own, a metadata layer, or material whose
-> authorship is uncertain, and ACD-1.0's §9 is addressed to exactly that last case. The three
-> are best read as answering adjacent questions, and **that is an argument for ACD-1.0 existing
-> only if the adjacent question is worth a separate instrument** — which §1 of this document
-> says is true in a narrow band and false outside it.
+> **Do they compete?** Partly, including for related artefacts that are not themselves models.
+> [OpenMDW-1.1's FAQ, question 2](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/FAQ-1.1.md),
+> includes data, documentation and metadata provided under it and does not require every component to be released.
+> ModelGo's §1 includes model-related documentation as Complementary Materials while excluding the specified datasets.
+> Neither subject-matter definition excludes material merely because its authorship is uncertain;
+> that does not establish that rights subsist. ACD's Work definition does not require a model connection,
+> and §9 expressly addresses machine-generated material. A standalone release said to fall outside the
+> model licences must be checked against their definitions; "not itself a model" does not establish the gap.
+> **Whether that broader Work definition and the different terms warrant a separate instrument remains
+> the proliferation question.** §1 of this document argues for a narrow band, not every non-model artefact.
 
 ## 1.7 承認済みライセンスは、これより**強い**「留保」を持っている（2026-09-09・一次資料で確認）
 
@@ -698,9 +700,16 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > - **RAIL / OpenRAIL** licences impose **use-based restrictions**: enumerated behavioural
 >   prohibitions that flow down to derivatives. Whatever their merits, they are not
 >   OSD-conformant, because OSD 6 forbids discrimination against fields of endeavour.
-> - **Llama Community License** and similar model licences add an acceptable-use policy and,
->   in Llama's case, a scale threshold above which a separate licence must be negotiated.
->   That is a restriction on persons and on scale.
+> - **Llama 3.3 Community License** incorporates an acceptable-use policy (section 1.b.iv).
+>   Its section 2 tests the licensee's and its affiliates' products or services against
+>   700 million monthly active users in the calendar month preceding that version's release
+>   date, 6 December 2024. Above that threshold, the licensee must request permission from
+>   Meta, which may grant it at its sole discretion; the agreement grants no exercisable rights
+>   until Meta expressly does so. Section 1.b.ii excepts recipients of an integrated end-user
+>   product from section 2 ([versioned text](https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE)).
+>   This is a version-specific eligibility restriction, not a rolling threshold at which
+>   every later user must negotiate. It remains a material contrast with ACD's absence of
+>   a recipient-size condition.
 > - **BigScience BLOOM RAIL** likewise enumerates prohibited uses.
 >
 > ACD-1.0 has **no** enumerated prohibitions, no acceptable-use policy, and no scale
@@ -752,11 +761,17 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > The Work here is not only software (Section 1.3 includes data, metadata and audiovisual
 > material), so data licences are a fair comparison.
 >
-> - **ODbL** is share-alike for databases: a Derivative Database that is Publicly Used — and it
+> - **ODbL-1.0** is share-alike for databases: a Derivative Database that is Publicly Used — and it
 >   is, if a Produced Work made from it is — must be only under ODbL, a later version similar
 >   in spirit, or a compatible licence (section 4.4). Internal use within an organisation is
->   not public, and a Produced Work is not itself a Derivative Database (section 4.5)
->   ([text](https://opendatacommons.org/licenses/odbl/1-0/)). That is a condition.
+>   not public, and a Produced Work is not itself a Derivative Database (section 4.5).
+>   That distinction does not make publicly used outputs condition-free: section 4.3 requires
+>   an associated notice identifying the database source and its ODbL availability when a
+>   Produced Work is Publicly Used. Section 2.4 also leaves rights in individual contents,
+>   other than Database Rights or in contract, outside the grant
+>   ([text](https://opendatacommons.org/licenses/odbl/1-0/)). Compare both that scope and those
+>   conditions with ACD's own-rights limit (§2.7), result provision (§6.4) and absence of a
+>   notice requirement (§10.2); a Produced Work is not automatically free of every obligation.
 > - **CDLA-Permissive-2.0** is close in spirit — permissive, data-oriented. Its condition on
 >   sharing is that the text of the agreement be made available with the Data, modified or not
 >   (section 2.1), and it imposes no restriction or obligation on Results (section 3.1), which it
@@ -765,8 +780,14 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >   *(2026-11-30: this passage also said it was silent on machine-generated material; sections
 >   3.1 and 5.4 speak to the outcomes of computational analysis, so that was withdrawn.)* **CDLA-Sharing** adds a
 >   share-alike condition.
-> - **PDDL-1.0** is a dedication for data and is the closest data-side analogue, but like CC0
->   it does not grant patents and says nothing about reservation.
+> - **PDDL-1.0** is a dedication for databases, their contents, or both, as identified by the
+>   rightsholder. Its scope needs to be compared as well as its patent exclusion: the
+>   subsection headed "Rights not covered" expressly excludes computer programs used to make
+>   or operate the database, as well as patents and trademarks
+>   ([text](https://opendatacommons.org/licenses/pddl/1-0/), section 2). PDDL can therefore be a
+>   close alternative for a dataset without supplying the same instrument for its database
+>   software. ACD's Work definition includes software (§1.3); its patent grant is separate
+>   (§8). PDDL does not expressly address TDM reservation signals.
 > - **CC-BY-SA-4.0** conditions sharing on attribution (section 3(a)) and, for Adapted Material
 >   You share, on applying a Creative Commons licence with the same License Elements, this
 >   version or later, or a BY-SA Compatible License (section 3(b))
