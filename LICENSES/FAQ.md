@@ -198,9 +198,12 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A14. 輸出規制・制裁法との関係は
 
-> **English:** This instrument grants intellectual-property permissions and nothing else.
-> Export control, sanctions, and similar public-law obligations are not the Dedicator's to
-> grant or to waive. Section 11.4 states the shape of that limit: the Dedication, in respect of
+> **English:** This instrument does not clear export control, sanctions, or similar
+> public-law obligations. It addresses the Dedicator's rights and promises about the
+> Dedicator's own conduct; Section 5.2 also authorises circumvention of specified measures
+> and waives the Dedicator's power to forbid it, to the fullest extent the law permits.
+> Those provisions do not give the Dedicator authority to waive public-law obligations.
+> Section 11.4 states the shape of the rights limit: the Dedication, in respect of
 > the Work, reaches Covered Rights, the patent claims Section 8 reaches, and Moral Rights to the
 > extent stated in Section 12; *"It reaches nothing else, save that the covenants in Section 5
 > are promises about the Dedicator's own conduct and are not limited by this sentence."*
