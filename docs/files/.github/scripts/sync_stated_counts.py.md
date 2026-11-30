@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/sync_stated_counts.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/_lib_draft_counts.py (length_sites・場所の一覧の単一の出所) / .github/scripts/checks_license_self_reporting.py (Check 460 (x))
 ---
 
@@ -40,6 +40,7 @@ python3 .github/scripts/sync_stated_counts.py --apply  # 書き換える
 - 判断の数は書き換えない。束の表の各行と、草案冒頭の箇条の (+N words.) がそれに当たる。どの変更に何語かは人が決め、Check 468n が照らす。
 - 外向きの行は「N.M 草案は」から、最初の日付つきの追記の手前までを読む。後ろは当時の記録なので書き換えない。「条文では N 語長いまま」だけは現在形の主張なので、行のどこでも書き換える。
 - 数の書き方（3 桁区切り・符号・全角のマイナス）は元の書き方を保つ。
+- errata の閉鎖を述べる英文は CHANGELIST の分冊も読む。確定済みの版より後に閉じた行があれば、Check 498 (j) と同じく、その版までに閉じた行と英文が未解決として名指す行から件数・節ごとの数を出す。後の版の閉鎖を過去の「1.1 to 1.3」の内訳へ足さない。
 
 ## Change impact
 
