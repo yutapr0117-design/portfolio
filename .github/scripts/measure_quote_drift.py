@@ -60,24 +60,51 @@ def body(ver: str) -> str:
     return norm(t.split(sep, 1)[1] if sep in t else t)
 
 
+def plain_fragment(text: str) -> str:
+    r"""引用の表示に使う強調と code の対だけを外す。単独の記号は保持する。
+
+    >>> plain_fragment('This **permission** is `irrevocable` and *unconditional*.')
+    'This permission is irrevocable and unconditional.'
+    >>> plain_fragment('2 * 3 and **unfinished')
+    '2 * 3 and **unfinished'
+    >>> plain_fragment('*The **permission** is irrevocable*')
+    'The permission is irrevocable'
+    """
+    while True:
+        plain = re.sub(r"(?<![\\*`])(\*{1,2}|`+)(?=\S)(.+?)(?<=\S)\1(?![*`])", r"\2", text)
+        if plain == text:
+            return plain
+        text = plain
+
+
 def fragments(text: str):
-    """(行番号, 断片) を返す。段落の中で**隣り合う引用符の組をすべて**取り、中身を省略記号で割る。
+    r"""(行番号, 断片) を返す。段落の中で**隣り合う引用符の組をすべて**取り、中身を省略記号で割る。
 
     開閉を判定しない理由 (2026-11-04): 40 字以上の引用だけを正規表現で探すと、同じ段落の短い引用
     (`"10.5 and 16.5"`) の閉じ引用符を開始と取り違え、以降の対応が 1 つずれて次の引用を飲み込む。
     `submission-osd.md` の §4.3 の逐語はこれで落ち、本文の語が変わっているのに 1.3 → 1.4 が 0 件だった。
     隣り合う組をすべて取れば開閉の奇偶に依らない。引用の外側の文も断片になるが、どの断片も「旧版の本文に
     逐語で在る」ことを要求するので、取り過ぎても誤検出にはなりにくい。
+
+    >>> q = 'This permission is irrevocable and has no conditions.'
+    >>> list(fragments('“This **permission** is irrevocable and has no conditions.”'))
+    [(1, 'This permission is irrevocable and has no conditions')]
+    >>> list(fragments('1.4 said "' + q + '"\n\nCurrent rule says "' + q + '"'))
+    [(1, 'This permission is irrevocable and has no conditions'), (3, 'This permission is irrevocable and has no conditions')]
+    >>> list(fragments('"short" then "' + q + '"'))
+    [(1, 'This permission is irrevocable and has no conditions')]
     """
     seen = set()
     for para in re.finditer(r"(?:[^\n]+\n?)+", text):
-        marks = [m.start() for m in re.finditer('"', para.group(0))]
+        # 1 文字ずつ置換して行と位置を保つ。norm() の空白圧縮を走査前には使わない。
+        quoted = para.group(0).translate(str.maketrans({'“': '"', '”': '"'}))
+        marks = [m.start() for m in re.finditer('"', quoted)]
         for a, b in zip(marks, marks[1:]):
             n = text.count("\n", 0, para.start() + a) + 1
-            for frag in re.split(r"\s*(?:…|\.\.\.)\s*", para.group(0)[a + 1:b]):
-                frag = norm(re.sub(r"\n\s*>?\s*", " ", frag)).strip(" .,;:")
-                if len(frag) >= MIN_LEN and frag not in seen:
-                    seen.add(frag)
+            for frag in re.split(r"\s*(?:…|\.\.\.)\s*", quoted[a + 1:b]):
+                frag = norm(plain_fragment(re.sub(r"\n\s*>?\s*", " ", frag))).strip(" .,;:")
+                if len(frag) >= MIN_LEN and (n, frag) not in seen:
+                    seen.add((n, frag))
                     yield n, frag
 
 
