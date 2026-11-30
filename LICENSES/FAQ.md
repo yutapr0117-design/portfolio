@@ -469,9 +469,10 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 
 **同じ理由が、逆の向きにも働く（2026-11-12 に足した）。** 献呈が契約でないことは、消費者保護法が当たらない理由になりうる一方で、免責そのものが受領者を縛らない理由にもなりうる。受け入れの行為を求めない形（§2.3・1.0 から同じ）について、OSI の委員長は 2002 年に *"From what various legal scholars tell me, a non-contractual license (such as the GPL) cannot cause you to give up your warranty rights. Only a contract can do that."* と書き、同じ年に Rod Dixon 氏（署名に J.D., LL.M.）は同意の表示が無いことを理由に条項を争いやすいと述べ、2015 年に Lawrence Rosen 氏は *"Indeed, some courts will NOT enforce a license that has NOT been seen and approved by the licensee."* と書いた（`review-readings.md` §1.180・§1.190、`against.md` #321）。**免責は受け入れを要らない形で書かれていて、効き方は法域による** —— これがこの問いへの正確な答えである。**逆側**: GPL をはじめ同意を求めない承認済みライセンスも保証を否認しており、ACD だけの問題ではない。受け入れの手順を求めることは OSD 10 が退けている。
 
-**利用者にとっての実務的な帰結は 1 つだけ。** 無保証条項がどこまで効くかに関わらず、
-**この作品は無保証で提供されている**。重要な用途に使うなら、自分で検証する。それは
-ライセンスの文言ではなく、他人が書いたものを使うこと自体の性質である。
+**利用者にとっては、無保証の表示とその効力を分けて考える。** §13.1 は無保証で提供する
+という表示であって、その文を置けば法が認めない保証排除まで有効になるわけではない。
+無保証条項や免責が効かない範囲では、適用法が認める保証・責任・救済が残りうる。重要な
+用途では自分でも検証することが有用だが、それは残る法的保護を放棄することではない。
 
 **逆に、Dedicator にとっての帰結。** 一部の法域で免責が制限されても、§14.2 により条項全体が
 倒れるのではなく、その責任だけが法の認める範囲に戻る。これは §15 の可分性（severability）と
