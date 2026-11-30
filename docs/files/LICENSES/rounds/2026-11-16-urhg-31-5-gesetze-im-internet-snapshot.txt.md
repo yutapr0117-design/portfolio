@@ -17,6 +17,8 @@ portfolio-30 が 1.4 草案の試作 T79（§6.5）への反例として 31 条 
 
 ## How
 
+許諾対象の利用方法が個別に明示されている場合と、明示されていない場合を分け、UrhG §31(5) の条件を確認する。草案の利用方法の列挙と最も広い許しを採る解釈規則の役割を別々に読める。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-urhg-31-5-gesetze-im-internet-snapshot.txt#L19-L27)。草案で対照する箇所は [1.5草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L141-L148) ／ [1.5草案 §9.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L386-L391)。 [発行元の資料](https://www.gesetze-im-internet.de/urhg/__31.html)。
+
 WebFetch で取得した。先頭に取得の方法と限界を書き、以下に道具の返した片を番号つきで置いた。
 
 ## Constraints
