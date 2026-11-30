@@ -23,6 +23,8 @@ canonical-ref: .github/scripts/measure_legal_uncertainty.py / LICENSES/ACD-1.4-T
 
 末尾に足さない（衝突の元）。行の形を変えるときは section19() の ROW19 と同じ PR で。
 
+本文の作者、適用対象の Dedicator、名称・識別子を管理する Steward は別の役割として読む。兼務や役の譲渡の事実は条文の語だけから推定しない。
+
 ## Change impact
 
 草案の版が上がれば `ACD-N.M-UNIQUE-READING.md` を作る（道具は glob で最新の版を読む）。
