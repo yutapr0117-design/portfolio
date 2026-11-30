@@ -21,6 +21,7 @@
 その同じ commit から取る（`spdx.org` は一部の環境から 403 になるため GitHub 上の同一データを使う）。
 **CI では外部取得を走らせない** —— `--self-test` は一時キャッシュと固定応答だけで検証する。
 """
+import argparse
 import collections
 import datetime
 import hashlib
@@ -31,6 +32,16 @@ import re
 import sys
 import urllib.parse
 import urllib.request
+
+parser = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 allow_abbrev=False)
+modes = parser.add_mutually_exclusive_group()
+modes.add_argument("--fetch", action="store_true", help="SPDX の写しを取得する")
+modes.add_argument("--check", action="store_true", help="キャッシュから照合する（書き換えない）")
+modes.add_argument("--self-test", action="store_true", help="固定応答と一時キャッシュで取得処理を対照する")
+modes.add_argument("--self-test-reviewed", action="store_true", help="手読本文 hash の対照を回す")
+args = parser.parse_args()
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUTFILE = ROOT / "LICENSES" / "ACD-1.0.gap-census.md"
@@ -184,7 +195,7 @@ def fetch_selftest_errors():
     return errors
 
 
-if sys.argv[1:] == ["--self-test"]:
+if args.self_test:
     errors = fetch_selftest_errors()
     print(f"self-test: {12 - len(errors)} passed" + (f"; {errors}" if errors else ""))
     raise SystemExit(1 if errors else 0)
@@ -383,13 +394,13 @@ def reviewed_text_selftest_errors():
     return errors
 
 
-if sys.argv[1:] == ['--self-test-reviewed']:
+if args.self_test_reviewed:
     errors = reviewed_text_selftest_errors()
     print(f'self-test: {7 - len(errors)} passed' + (f'; {errors}' if errors else ''))
     raise SystemExit(1 if errors else 0)
 
 
-if "--fetch" in sys.argv:
+if args.fetch:
     raise SystemExit(fetch())
 
 def verified_ids(metadata, cache):
@@ -769,7 +780,7 @@ w("- **CERN-OHL の Products 条項**は (c) の最も近い先例。**提出参
 w("- **再現**: `python3 .github/scripts/generate_gap_census.py --fetch` で取得し、引数なしで本書を生成する（`--check` は書き換えずに一致だけを見る）。**本文中の件数はすべてこのスクリプトが表を数えて出したもの**で、手で判定した分類はスクリプト内にデータとして置いてある。**数が違ったら、それは我々の誤りか、リストの版の差である。**")
 w("")
 _new = "\n".join(out)
-if "--check" in sys.argv:
+if args.check:
     _cur = OUTFILE.read_text(encoding="utf-8") if OUTFILE.exists() else ""
     # 取得時刻だけで変わる 3 行は比較しない。含めると、取り直すたびに分類が同じでも DRIFT になり、
     # gap-measurements.md §1.133 の再現手順が毎回失敗する (2026-11-04・bb)。

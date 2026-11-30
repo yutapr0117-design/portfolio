@@ -639,6 +639,7 @@ def run(ctx):
         (["checks_license_corpus.py", "--self-test-public-equivalent"], r"public-equivalent self-test: [1-9]\d* passed"),
         (["_lib_license_tables.py", "--self-test"], r"self-test: 14/14 table shape checks passed"),
         (["sync_stated_counts.py", "--self-test-inputs"], r"count input self-test: 19 passed / 19"),
+        (["generate_gap_census.py", "--help"], r"usage: generate_gap_census.py"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["_selftest_signed_quotes.py"], r"signed quotes self-test: 17 / 17 passed"),
         (["_selftest_private_hash_compat.py"], r"private hash compatibility self-test: 18 / 18 passed"),
