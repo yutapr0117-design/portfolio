@@ -49,7 +49,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 **この区別は最初の投稿で明示したほうがよい。** 「approval を求めているのか discussion を求めているのか」はリストで頻繁に確認される点であり、先に述べておくと以後のやり取りが噛み合う。
 
-> **English (use in the opening message if not already stated):**
+> **English reference material (the owner writes the opening in their own words):**
 >
 > To be clear about what I am asking for: I am seeking discussion and criticism.
 > I have posted here on license-discuss rather than submitting to license-review,
@@ -163,7 +163,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 OSD への適合は提出者が**自分から**述べるべきものである。以下は 10 条それぞれについて、根拠条項を指した形。
 
-> **English (paste as a block if asked for an OSD walkthrough):**
+> **English reference material for an OSD walkthrough (not text to paste):**
 >
 > **1. Free redistribution.** The licence in Section 4.1 is worldwide,
 > royalty-free, non-exclusive and irrevocable, and Section 4.3 attaches no
@@ -412,7 +412,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 ## 8. 議論の進め方（回答内容ではなく態度の話）
 
 1. **聞かれたことに答える。** この種のリストで最も嫌われるのは、指摘に答えず別の長所を語ることである。
-2. **一度に全部貼らない。** 本ドシエは長いが、リストに投げるのは**その回に問われた項目だけ**にする。全文投下は読まれない。
+2. **答える範囲を絞る。** その回に問われた項目について、このドシエを材料にオーナーが自分の言葉で答える。AI が書いた段落や表を、全部でも一部でも転載する指示ではない（B14・ゲート 0）。**2026-11-30 訂正**: 旧見出しの「paste as a block」と、旧手順の「全部ではなく一部を貼る」は、冒頭の「写さない」と食い違っていた。
 3. **「その指摘は正しい」を惜しまない。** §4 の 4 項目はいつでも認めてよい。認めても失うものが無いように書いてある。
 4. **本文を審査中に直さない。** 妥当な指摘は「次版でこうする」と述べて記録する（1.1 は凍結済み・次版は 1.2）。直したくなったら `FROZEN.md` を消したくなるが、それは**審査側が見ているテキストとの乖離**を作る行為である（Check 453 が機械的に止める）。
 5. **沈黙も返答である。** 数日で反応が無いのは普通で、催促しない。**決定までの時間は「初回投稿から 60 日」ではなく、最終提出から 2 か月の審査サイクル + 理事会の会合日程**である（**2026-09-10 補足**: 公開規則は Decision Date を「初回提出から 60 日、改訂版は提出から 30 日・ただし初回から 60 日を下回らない」と定める。**改訂は全部やり直しではない。** 実務の説明（McCoy 氏）と公開規則の両方を記録している ——`AS-OF.md`）（McCoy Smith 氏・2026-08-28・`AS-OF.md`）。**改訂のたびに時計が戻る。**
