@@ -22,6 +22,7 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.against.md / 
 ## Constraints
 
 - 貼れる英文を置かない（親と同じ・B14）。
+- 各法域の献呈経路は、条番号と法令の版を公式掲載に照らす。ある条に手続が無いことを、法域全体の経路不存在へ広げない。中国の未明示権利の準則は2020年改正法の29条である。
 - 表が引く #N の状態の印は Check 474c が照らす（家族の §2 の #N を合計し 0 件なら RED）。
 
 ## Change impact
