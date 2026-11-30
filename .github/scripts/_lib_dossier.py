@@ -913,3 +913,38 @@ if __name__ == "__main__":
         print(f"self-test: {count - len(failed)}/{count} draft quote checks passed" + (f" {failed}" if failed else ""))
         raise SystemExit(1 if failed else 0)
     print(__doc__)
+
+
+def faq_identity_misses(text: str) -> list[str]:
+    r"""FAQ の質問 ID は一意で、直前の H2 が名乗る分類の下に置かれる。
+
+    >>> faq_identity_misses("## A. Users\n### A1. One\n### A2. Two\n## B. Process\n### B1. Three")
+    []
+    >>> any("重複" in error for error in faq_identity_misses("## A. Users\n### A1. One\n### A1. Two"))
+    True
+    >>> any("未分類" in error for error in faq_identity_misses("## A. Users\n## Appendix\n### A1. One"))
+    True
+    >>> any("B 節" in error for error in faq_identity_misses("## B. Process\n### A1. One"))
+    True
+    >>> bool(faq_identity_misses("### A1. One"))
+    True
+    >>> faq_identity_misses("## A. Users\n### Explanation\n### Explanation\n#### A1. Detail")
+    []
+    >>> any("重複" in error for error in faq_identity_misses("## A. Users\n### A1. One\n## B. Process\n### A1. Two"))
+    True
+    """
+    section, seen, bad = None, set(), []
+    for line in text.splitlines():
+        if line.startswith("## "):
+            heading = re.match(r"^## ([A-Z])\. ", line)
+            section = heading.group(1) if heading else None
+            continue
+        question = re.match(r"^### ([A-Z])(\d+)\. ", line)
+        if question:
+            key = "".join(question.groups())
+            if key in seen:
+                bad.append(f"FAQ の質問 ID {key} が重複")
+            seen.add(key)
+            if question.group(1) != section:
+                bad.append(f"FAQ の質問 {key} は {section or '未分類'} 節の下")
+    return bad
