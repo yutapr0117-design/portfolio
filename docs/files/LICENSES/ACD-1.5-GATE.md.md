@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.5-GATE.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-25
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録) / .github/scripts/_lib_gate_pin.py (Check 504)
 ---
 
@@ -17,9 +17,9 @@ canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録) / .github/script
 
 ## How (usage)
 
-```bash
-python3 .github/scripts/moved_clauses.py --pin   # 固定する・動かしたら数え直す
-```
+`prepare_gate_reading.py --check` が固定対象と読める日を照合し、`--out <空の dir>` が読みの材料を出す。読むのはこの門の条件に従う 1 回だけで、EFFECT-DIFF の昔の読み直し手順へ戻さない。
+
+`moved_clauses.py --pin` は印を書き直すための手段であって、固定対象を変えてよいという許可ではない。「印の後の直し」（議題 38）は一覧の直しを 1 度だけとし、その後の欠けは門の読みへ残した。先にその条件を確認する。
 
 ## Constraints
 
@@ -28,7 +28,7 @@ python3 .github/scripts/moved_clauses.py --pin   # 固定する・動かした�
 
 ## Change impact
 
-草案の本文か `CHANGES-ACD-1.5.txt` を動かす PR は、印も動かす（動かさないと Check 504 が RED）。
+固定対象と印が違えば Check 504 が RED になる。ただし、印の更新だけで変更を正当化できない。読みの後は本文も一覧も動かさず、合格後に EFFECT-DIFF の印を書く。落ちたら 1.4 のまま、3 つ目の門や読み直しは作らない。
 
 ## Audience-specific notes
 
