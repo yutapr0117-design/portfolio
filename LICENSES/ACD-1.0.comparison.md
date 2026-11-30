@@ -47,7 +47,10 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > permissive grants with the notice condition removed, so like ACD-1.0 they ask nothing of a
 > recipient. The Unlicense is the closest by *form*: it combines a public-domain dedication
 > with a broad permission paragraph, approved in 2020 on a legacy request. That permission is not
-> expressly conditioned on the dedication failing ([text](https://opensource.org/license/unlicense)). CC0 is the closest by *intent* but is
+> expressly conditioned on the dedication failing ([text](https://opensource.org/license/unlicense)).
+> The FSF's licence list describes it as an *"additional lax license that helps cover any cases
+> where the dedication is inadequate"* (`submission-osd.md`); that is the FSF's account of its
+> purpose, while the Unlicense's own words attach no such condition. CC0 is the closest by *intent* but is
 > not approved — Creative Commons withdrew it from review in 2012 over its express exclusion
 > of patent rights.
 >
