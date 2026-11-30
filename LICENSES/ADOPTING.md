@@ -191,9 +191,14 @@ writing that identifies the Work can help where the law asks for one signature:
   The Copyright Office's [Compendium, 3rd ed., §2311](https://www.copyright.gov/comp3/chap2300/ch2300-recordation.pdf#page=74)
   (chapter dated 2021-01-28, official PDF checked on 2026-11-30) asks the document to identify
   the abandoned claim, name the signer, state the signer's current ownership and the abandonment,
-  and satisfy the signature and filing-fee requirements. Where the copyright is unregistered or
+  and satisfy the signature and filing-fee requirements. For a registered copyright still held by
+  the claimant(s) named in the certificate, §2311 calls for their signatures or those of their
+  authorised agents. Where the copyright is unregistered or
   has been transferred to a party not named in the registration, it calls for signatures from all
-  owners or co-owners of the specified rights, or their authorised agent. Follow the Office's
+  owners or co-owners of the specified rights, or their authorised agent.
+  [17 U.S.C. §205(a)](https://uscode.house.gov/us/usc/t17/s205/) requires an actual signature or
+  a sworn or official certification that the submitted copy is a true copy of the signed original.
+  Follow the Office's
   current filing instructions; the `Signed:` example below does not replace that process.
   The Office records the document and makes a public record, but gives no opinion on its legal
   effect. Recordation does not establish that the surrender is effective against heirs, successors
