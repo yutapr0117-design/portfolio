@@ -19,6 +19,7 @@ Check 479e (作業中の版の名を mutation に直書きしない) が持つ�
 """
 from __future__ import annotations
 
+import ast
 import datetime
 import os
 import re
@@ -162,6 +163,43 @@ def rehearsal_clock_selftest_errors() -> list[str]:
     return problems
 
 
+def unexpected_count_failures(messages: list[tuple[str, str]]) -> list[str]:
+    """Check 460 の全体を許さず、確定で残す長さの face (x) だけを許す。
+
+    >>> prefix = "自己申告と実測がずれている: "
+    >>> suffix = "。**読み手は数字を根拠に網羅を判断する**"
+    >>> expected = "(x) 草案の長さを述べる行が見つからない"
+    >>> unexpected_count_failures([("460", prefix + repr([expected]) + suffix)])
+    []
+    >>> bool(unexpected_count_failures([("460", prefix + repr(["REVIEWERS.md: 凍結件数が違う"]) + suffix)]))
+    True
+    >>> bool(unexpected_count_failures([("460", prefix + repr([expected, "FAQ 件数が違う"]) + suffix)]))
+    True
+    >>> all(unexpected_count_failures([("460", prefix + value + suffix)]) for value in ("[]", "[1]", "None", "[broken"))
+    True
+    >>> bool(unexpected_count_failures([("460", "件数照合の対象文書が無い")]))
+    True
+    >>> unexpected_count_failures([("444m", "適用している版の説明が古い")])
+    []
+    """
+    problems = []
+    for number, message in messages:
+        if number != "460":
+            continue
+        match = re.fullmatch(r"自己申告と実測がずれている: (\[.*\])。\*\*読み手.*", message)
+        try:
+            details = ast.literal_eval(match.group(1)) if match else None
+        except (ValueError, SyntaxError):
+            details = None
+        if not isinstance(details, list) or not details or any(not isinstance(item, str) for item in details):
+            problems.append("Check 460 の RED の内訳が読めない (確定で残す face (x) と確認できない)")
+        else:
+            outside = [item for item in details if not item.startswith("(x) ")]
+            if outside:
+                problems.append(f"確定で残す face (x) 以外の RED: Check 460 —— {outside}")
+    return list(dict.fromkeys(problems))
+
+
 def rehearse(tree: Path) -> list[str]:
     # 調べるのはコピー先の HEAD。呼出元の未commit変更を期待値へ混ぜない。
     drafts = [p for p in sorted((tree / "LICENSES").glob("ACD-*-DRAFT.txt"))
@@ -239,6 +277,7 @@ def rehearse(tree: Path) -> list[str]:
     # どの face で止まったかを 1 行で添える (2026-11-26・3f の条件・議題 36): 「一覧の外の RED: Check 468」だけでは帰属に二分探索が要った
     first = {n: next(message[:260] for number, message in messages if number == n) for n in red}
     problems = [f"一覧の外の RED: Check {n} —— {first[n]}" for n in sorted(red - EXPECTED)]
+    problems += unexpected_count_failures(messages)
     m362 = re.search(r"^(?:ERROR: |  ::error::)Check 362: orphaned mutation find-anchor\(s\) \((\d+) 件\): (.*)$", out, re.M)
     if "362" in red and not m362:
         problems.append("Check 362 の RED の形が読めない (名指された mutation を照合できない)")
