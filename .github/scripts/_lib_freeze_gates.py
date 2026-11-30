@@ -174,10 +174,15 @@ def gate_6c() -> list[str]:
     """
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_dossier import BACKFILL_PENDING, backfill_table_misses, reflect_field_misses
-    from census_decision_statements import candidate_rows, read_rows, reading_inventory_problems
+    from census_decision_statements import candidate_input_problems, candidate_rows, read_rows, reading_inventory_problems
     out = reading_inventory_problems(L)
     if out:
         return [f"ゲート 6c の一覧を検証できない: {problem}" for problem in out]
+    import os
+    cache = Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", Path.home() / "osi-archive-cache"))
+    out = candidate_input_problems(L, cache)
+    if out:
+        return [f"ゲート 6c の候補入力を検証できない: {problem}" for problem in out]
     cand = {(k, d) for k, d, _t in candidate_rows(L)}
     read = {(k, d) for k, d, _t in read_rows(L)} & cand
     if len(cand) - len(read):

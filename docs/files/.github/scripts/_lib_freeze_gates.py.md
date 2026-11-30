@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_freeze_gates.py
 audience: ai, human (新卒), 監査人
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: docs/files/.github/scripts/prepare_version_freeze.py.md (本体の doc) / LICENSES/REVISION-PROTOCOL.md (§3.6 の段 6b・6c) / docs/architecture/file-size-budget.md (Check 365)
 ---
 
@@ -20,6 +20,7 @@ canonical-ref: docs/files/.github/scripts/prepare_version_freeze.py.md (本体�
 - C1〜C7 の対象外（配信するサイトに載らない道具）。
 - 機械強制: Check 489（確定の道具が動く）・Check 108（この doc との対）・Check 52 / 365（行数）・Check 468a〜（門の判定の文は本体の docstring と REVISION-PROTOCOL が持つ）。
 - import の順: 本体 → この module の順でも、この module → 本体の順でも動くこと（12-01 に両方を実測）。本体の冒頭でこの module を import してはならない（循環）。
+- `gate_6c` は一覧の読める形（`reading_inventory_problems`）を確かめた後に、候補を作った取得入力（`LICENSES/THREAD-CANDIDATES-INPUTS.json` の file 集合と SHA-256・両分冊の入力 digest）と現在の写し（`DOSSIER_ARCHIVE_CACHE`、無ければ `~/osi-archive-cache`）を `candidate_input_problems` で照らし、合わなければその理由だけを返して止まる（PR 5413 の変更を、gate が移った先のこの module へ当てた）。
 
 ## Change impact
 本体 `prepare_version_freeze.py` の末尾の包み紙（名を足したら包み紙も足す）、`submission_gate.py`・`_lib_archive_clock_probe.py`・`checks_license_stated_counts.py`・`checks_license_gate.py`（本体の名で呼ぶ）、この doc。
