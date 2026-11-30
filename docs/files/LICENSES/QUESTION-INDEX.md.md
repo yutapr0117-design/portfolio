@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-09-04
+last-updated: 2026-11-30
 canonical-ref: LICENSES/REVIEWERS.md / LICENSES/ACD-1.0.against.md / LICENSES/README.md
 ---
 
@@ -35,6 +35,7 @@ canonical-ref: LICENSES/REVIEWERS.md / LICENSES/ACD-1.0.against.md / LICENSES/RE
 
 ## Constraints
 
+- 先例は新規提出と legacy の経路を分けて案内する。PBZC 1 件を類型全体の唯一の審査と述べず、詳細表が増えた後も古い件数や支持の要約を固定しない。
 - **ライセンス本文は凍結中**（Check 453）。本書は所在を示すだけで本文に触れない。
 - 索引掲載は Check 459 が BLOCKING で強制。
 - ドシエに項目が増えたら本書にも行を足す。**指す先が無い行を残さない**（`against.md` の

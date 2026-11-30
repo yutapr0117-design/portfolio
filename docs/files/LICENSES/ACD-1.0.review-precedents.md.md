@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-precedents.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-08
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較) / LICENSES/PEER-REVIEW-WATCH.md (手続きの観測) / LICENSES/AS-OF.md
 ---
 
@@ -33,6 +33,7 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較) / LICEN
 
 ## Constraints
 
+- PBZC の新規提出と Unlicense の legacy 審査を分ける。1 件の撤回を類型全体の唯一の審査とせず、献呈と許諾の組合せへの発言を ACD の本文への支持へ置き換えない。
 - ACD-1.0 本文は凍結中（Check 453）。本書は本文ではないので凍結対象外
 - Check 108（mirror 1 対 1）/ Check 459（索引からの到達性）/ Check 461c（last-updated）が縛る
 - **逐語引用は逐語のまま**。引用の忠実性は `BLIND-SPOTS.md` の「逐語引用の忠実性」次元で検査済み

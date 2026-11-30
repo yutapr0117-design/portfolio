@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-08-27
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との 6 列比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -33,6 +33,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / doc
 
 ## Constraints
 
+- Unlicense の許可の列挙を、献呈の失敗を明示の発動条件とする CC0 の fallback と同一視しない。ACD の独立性の明文と、他の本文にその言葉が無いことの差を述べる。
 - **非規範。** 齟齬があれば本文が勝つ。
 - 営業秘密の比較では「明示しない」と「範囲から除く」を区別する。ACD-1.0 §1.5 の開いた定義について `against.md` #31 が残す二つの読みを、表で一方に確定しない。
 - **他ライセンスの条文を引用しない。** 引用は誤りが混入しやすく、本書の主張は**構造の違い**にあって字句の差ではない（その旨を §7 に明記）。
