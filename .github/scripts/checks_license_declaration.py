@@ -155,12 +155,22 @@ def run(ctx):
             for _f444, _label444 in ((ROOT / "main.js", "route 追従ノード (#webpage-dynamic)"),
                                      (ROOT / "js" / "meta-management.js", "speakable ノード")):
                 _src444 = _strip444f(_f444.read_text(encoding="utf-8"))
-                _vals444 = re.findall(r"""['"]license['"]\s*:\s*([^,\n}]+)""", _src444)
+                _vals444 = re.findall(r"""(?:['"]license['"]|\blicense)\s*:\s*([^,}]+)""", _src444)
                 if not _vals444:
                     _bad444.append(f"444f: {_f444.name} の {_label444} が JSON-LD に license を宣言していない")
+                # 部分一致では、別変数・URL の suffix・別 origin の SITE_BASE も通っていた。
+                # 実際に使う3形式だけを全式で照合する。新しい構文は検査も更新して導入する。
+                _bases444 = re.findall(r"""\b(?:var|let|const)\s+SITE_BASE\s*=\s*(['"])([^'"\n\\]+)\1\s*;""", _src444)
                 for _v444 in _vals444:
-                    if "SITE_CONFIG.LICENSE_URL" not in _v444 and _rel444 not in _v444:
-                        _bad444.append(f"444f: {_f444.name} の {_label444} の license が適用する版を指さない: {_v444.strip()[:80]}")
+                    _expr444 = _v444.strip()
+                    _literal444 = re.fullmatch(r"""(['"])([^'"\n\\]+)\1""", _expr444)
+                    _joined444 = re.fullmatch(r"""SITE_BASE\s*\+\s*(['"])([^'"\n\\]+)\1""", _expr444)
+                    _valid444 = (bool(re.fullmatch(r"SITE_CONFIG\s*\.\s*LICENSE_URL", _expr444))
+                                 or bool(_literal444 and _literal444.group(2) == _url444)
+                                 or bool(_joined444 and len(_bases444) == 1
+                                         and _bases444[0][1] + _joined444.group(2) == _url444))
+                    if not _valid444:
+                        _bad444.append(f"444f: {_f444.name} の {_label444} の license が適用する版の完全な URL と確認できない: {_expr444[:80]}")
 
             # 444c — aio-manifest の license 宣言
             _mf444 = ROOT / ".well-known" / "aio-manifest.json"
