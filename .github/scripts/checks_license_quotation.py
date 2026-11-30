@@ -197,6 +197,10 @@ def run(ctx):
         _verrx470 = re.compile(r"(?<![\d.§])(?:ACD-1\.([1-9])(?![\d\-])|1\.([1-9])\s*(?:草案|draft)|version 1\.([1-9])(?!\d))")
 
         _sec470 = re.compile(r"\u00a7\s?(\d{1,2}(?:\.\d{1,2})?)(?![0-9a-zA-Z.])")
+        # 英語の綴り「Section 4.3」「Sections 4.3 and 6.5」も段落が挙げる条番号に数える (2026-12-01・7f の観測): § の形しか数えないと、
+        #   "Section 4.3 excludes …" と §4.3 の語を引いた段落は候補 0 で黙って通り、別の主張の「§6.5」を 1 つ書くとそれだけが候補になって
+        #   「引用は §4.3 の語だが段落が挙げるのは §6.5」と誤って RED になった (comparison §3・PR 4978 は番号を書かない形で避けた)
+        _secw470 = re.compile(r"\bSections?\s+((?:\d{1,2}(?:\.\d{1,2})?(?![0-9a-zA-Z])(?:\s*(?:,|and|to|–|-)\s*)?)+)")
         _q470 = re.compile(r'\*"([^"]{6,300})"\*|"([A-Za-z][^"\u201c\u201d]{8,300})"|\u201c([^\u201d]{8,300})\u201d')
         _bad470, _pop470 = [], 0
         for _f470 in sorted((ROOT / "LICENSES").glob("*.md")):
@@ -215,6 +219,10 @@ def run(ctx):
             for _blk470 in _paras470:
                 _txt470 = "\n".join(_l for _, _l in _blk470)
                 _refs470 = {_m.group(1) for _m in _sec470.finditer(_txt470)}
+                #   引用の中の「Section 3」(本文の語 "is granted independently of Section 3 …") は段落が挙げる番号ではないので、引用を外して読む。
+                #   *"…"* は中に "the Work" のような二重引用符を持つので、_q470 ([^"]) では外れない —— *"…"* の塊ごと外す
+                _noq470 = _q470.sub(" ", re.sub(r'\*".*?"\*', " ", _txt470, flags=re.S))
+                _refs470 |= {_n for _m in _secw470.finditer(_noq470) for _n in re.findall(r"\d{1,2}(?:\.\d{1,2})?", _m.group(1))}
                 if not _refs470:
                     continue
                 # 版を名に持つ作業の文書 (ACD-1.4-…-TRIAL・CHANGELIST など) は自分の節にも § を振る (§14.22) ので、条の番号と

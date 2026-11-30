@@ -489,6 +489,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 470: comparison の段落の「Section 4.3 excludes」を「Section 4.9 excludes」にする —— §4.3 の語 (\"the identity, character, or purpose of the user\")"
+            " を引く段落が、綴りの Section でしか条を挙げていない形。2026-12-01 まで 470 は § の形しか候補に数えず、この段落は候補 0 で黙って通っていた (7f の観測)",
+    "file": ROOT / "LICENSES" / "ACD-1.0.comparison.md",
+    "find": "Section 4.3 excludes",
+    "replace": "Section 4.9 excludes",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 471l: 行への link の行番号を、引用の無い行へずらす (submission-osd の Smith の OSD 2 の引用・L17-L19 → L1-L2) —— 書いた日の"
             "打ち間違いの形 (2026-12-01・統合の判断で ADVISORY・ChatGPT の link の PR が 1 日 60 本ほど足していた)",
     "file": ROOT / "LICENSES" / "ACD-1.0.submission-osd.md",
