@@ -74,6 +74,39 @@ def fetch():
     return 1 if failed else 0
 
 
+def load_sources(meta):
+    """全数と記録された sha256 を照合した同じ本文を、集計と引用に渡す。"""
+    if not isinstance(meta, dict):
+        raise ValueError("_meta.json は object でなければならない")
+    hashes = meta.get("sha256")
+    if not isinstance(hashes, dict) or not hashes:
+        raise ValueError("_meta.json に本文の sha256 が無い")
+    expected, fetched, failed = (meta.get(k) for k in ("approved_nondeprecated", "fetched", "failed"))
+    if (type(expected) is not int or expected <= 0 or type(fetched) is not int
+            or fetched != expected or len(hashes) != expected or failed != []):
+        raise ValueError(f"取得が全数でない: 対象={expected!r} / 取得={fetched!r} / hash={len(hashes)} / 失敗={failed!r}")
+    sources, errors = {}, []
+    for lid, digest in hashes.items():
+        if not isinstance(lid, str) or not lid or "/" in lid or "\\" in lid:
+            errors.append(f"本文の識別子が不正: {lid!r}")
+            continue
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
+            errors.append(f"{lid}: sha256 が不正")
+            continue
+        try:
+            data = (CACHE / (lid + ".txt")).read_bytes()
+            if not data.strip():
+                raise ValueError("本文が空")
+            if hashlib.sha256(data).hexdigest() != digest.lower():
+                raise ValueError("本文の sha256 が _meta.json と違う")
+            sources[lid] = data.decode("utf-8")
+        except (OSError, UnicodeError, ValueError) as exc:
+            errors.append(f"{lid}: {exc}")
+    if errors:
+        raise ValueError("; ".join(errors))
+    return sources
+
+
 if "--fetch" in sys.argv:
     raise SystemExit(fetch())
 
@@ -109,33 +142,19 @@ def verified_ids(metadata, cache):
 OSI = str(CACHE) + "/"
 if not (CACHE / "_meta.json").exists():
     raise SystemExit(f"キャッシュが無い: {CACHE} —— 先に --fetch を実行せよ")
-meta = json.load(open(OSI + "_meta.json", encoding="utf-8"))
+try:
+    meta = json.load(open(OSI + "_meta.json", encoding="utf-8"))
+except (OSError, ValueError) as exc:
+    raise SystemExit(f"キャッシュの根拠を確認できない: {exc}。完全な取得物と _meta.json を同じ取得から揃える")
 ids = verified_ids(meta, CACHE)
-
-
-def verified_sources():
-    """全数の取得が完了し、記録した sha256 と同じ bytes の本文だけを一度読んで使う。"""
-    if not ids or meta.get("failed") or any(meta.get(k) != len(ids) for k in ("approved_nondeprecated", "fetched")):
-        raise SystemExit("STOP: 全数の取得が完了していない。failed / fetched / approved_nondeprecated と sha256 の本数を確認せよ")
-    sources = {}
-    for lid in ids:
-        try:
-            data = (CACHE / (lid + ".txt")).read_bytes()
-        except OSError as exc:
-            raise SystemExit(f"STOP: {lid} の記録済み本文を読めない: {exc}") from exc
-        recorded = meta["sha256"][lid]
-        if not isinstance(recorded, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", recorded) \
-                or hashlib.sha256(data).hexdigest() != recorded.lower():
-            raise SystemExit(f"STOP: {lid} の本文 SHA-256 が取得記録と一致しない。--fetch で取得し直して差分を確認せよ")
-        sources[lid] = re.sub(r"\s+", " ", data.decode("utf-8", errors="replace"))
-    return sources
-
-
-SOURCES = verified_sources()
+try:
+    sources = load_sources(meta)
+except ValueError as exc:
+    raise SystemExit(f"キャッシュの根拠を確認できない: {exc}。完全な取得物と _meta.json を同じ取得から揃える")
 
 
 def text(i):
-    return SOURCES[i]
+    return re.sub(r"\s+", " ", sources[i])
 
 
 TERMS = {
