@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md (§1〜§9・規則はそちらに従う) / LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md (§10〜§14) / LICENSES/ACD-1.4.txt (試作の対象・この file は草案を上書きしない) / LICENSES/ACD-1.4-CHANGELIST.md (採用した変更の記録先)
 ---
 
@@ -320,7 +320,7 @@ Before: *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, THE DEDICATOR IS NO
 
 ### 15.23 §2.3 の受諾の言い切りと、"irrevocable" の 4 か所（どちらも変えない・2026-11-16）
 
-**§2.3（「どの法域でも真か」の続き）**: *"This Dedication takes effect without any act of acceptance by You. To hold a permission granted here, You need not know of this Dedication …"* は法の効果を言い切る形で、§4 を契約と読む法域では、申込みを知らない受け手に受諾の意思が無いので許諾が成立しないと読む余地がある —— ドイツ BGB 151 条は受諾の表示を要しないだけで受諾そのものは要し（portfolio-30 が条文を取得）、日本の民法 527 条も承諾の意思表示と認めるべき事実を要する。**変えない理由（30 の読み）**: (1) 危険は条文ではなく法の側にあり、"takes effect" を Dedicator の要求の言明（*"The Dedicator requires no act of acceptance"*）に絞っても、知らない受け手の地位は変わらない —— §2.5（禁反言）は信頼を要するので知らない受け手には効かず、§15.2（reform）は成立しない契約を成立させない。(2) 絞ると B10 の gap の主張と入口の文（`review-responses-clauses.md` の *"the same structure that MIT-0 and 0BSD rely on"*）を弱めるだけである。(3) T81 との違い: §10.4 は外部の法（17 U.S.C. §203）が明らかに否定する命題を言い切っていた。§2.3 の *"You need not know"* は、文書が課す条件の文（この Dedication は知ることを条件にしない）として読める。ドイツには一方的な同意（schlichte Einwilligung・BGH 2010-04-29 I ZR 69/08・判決の原文はまだ取得できていない）という別の道があり、受諾を要しない —— ただし将来に向かって撤回できると読まれ、§2.2 と食い違う。法域の読みは 30 が `jurisdictions.md` と法律家への問いに書き、against #321 から指す。**逆側**: 審査者が「文書が法の効果を言い切っている」と読む可能性は残り、その場合の答えは上の「条件の文」の読みである。
+**§2.3（「どの法域でも真か」の続き）**: *"This Dedication takes effect without any act of acceptance by You. To hold a permission granted here, You need not know of this Dedication …"* は法の効果を言い切る形で、§4 を契約と読む法域では、申込みを知らない受け手に受諾の意思が無いので許諾が成立しないと読む余地がある —— ドイツ BGB 151 条は受諾の表示を要しないだけで受諾そのものは要し（portfolio-30 が条文を取得）、日本の民法 527 条も承諾の意思表示と認めるべき事実を要する。**変えない理由（30 の読み）**: (1) 危険は条文ではなく法の側にあり、"takes effect" を Dedicator の要求の言明（*"The Dedicator requires no act of acceptance"*）に絞っても、知らない受け手の地位は変わらない —— §2.5（禁反言）は信頼を要するので知らない受け手には効かず、§15.2（reform）は成立しない契約を成立させない。(2) 絞ると B10 の gap の主張と入口の文（`review-responses-clauses.md` の *"the same structure that MIT-0 and 0BSD rely on"*）を弱めるだけである。(3) T81 との違い: §10.4 は外部の法（17 U.S.C. §203）が明らかに否定する命題を言い切っていた。§2.3 の *"You need not know"* は、文書が課す条件の文（この Dedication は知ることを条件にしない）として読める。ドイツには一方的な同意（schlichte Einwilligung・BGH 2010-04-29 I ZR 69/08・判決の原文はまだ取得できていない —— 2026-11-30 に取得した（`rounds/2026-11-30-de-bgh-i-zr-69-08-vorschaubilder-einwilligung-snapshot.txt`）。将来に向かっての撤回は判決自身が述べる）という別の道があり、受諾を要しない —— ただし将来に向かって撤回できると読まれ、§2.2 と食い違う。法域の読みは 30 が `jurisdictions.md` と法律家への問いに書き、against #321 から指す。**逆側**: 審査者が「文書が法の効果を言い切っている」と読む可能性は残り、その場合の答えは上の「条件の文」の読みである。
 
 **"irrevocable" の 4 か所（portfolio-2f・2026-11-16 の読み）**: Berkus 氏 2025-08-15（MIT-I の審査）は、既に頒布された写しについて撤回できないと明記することを *"a bit redundant"* とした。1.4 草案は *irrevocable* を §2.2（*"This Dedication is irrevocable."*）・§3.1・§4.1・§8.1 に持つ。**変えない理由**: §2.2 は Dedication 全体の性質、§3.1 は放棄の行為、§4.1 と §8.1 は許諾の性質を述べ、役割が違う。同じ審査で委員長は *perpetual* と *irrevocable* の語を許諾の語として求めており（`review-precedents.md` §1.47）、§4.1・§8.1 から語を外すとその最小限を外れる読みが立つ。**逆側**: 4 か所の繰り返しは長さ（B3）の一部で、Berkus 氏の「冗長」の評に当たる。
 

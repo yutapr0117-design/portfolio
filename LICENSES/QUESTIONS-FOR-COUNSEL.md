@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4.txt (the latest fixed text, applied to this repository) / LICENSES/ACD-1.5-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
 ---
 
@@ -199,8 +199,8 @@ only with declaring acceptance to the offeror (*"ohne dass die Annahme dem Antra
 werden braucht"*), and a person who does not know of an offer cannot accept it; Japan's civil code
 article 527 raises the same question. Does such a recipient hold the §4 permission? If not, does the
 public dedication still work as a unilateral consent of the kind the German Federal Court of Justice
-recognised in 2010 (I ZR 69/08, *Vorschaubilder I*; we have not read the judgment text (it could not be retrieved on 2026-11-16); the description is our own paraphrase, given in `jurisdictions.md` §3), and if so, can the Dedicator revoke that consent
-despite §2.2? (`jurisdictions.md` §2 and §3; `against-2.md` #321.)
+recognised in 2010 (I ZR 69/08, *Vorschaubilder I*; read on 2026-11-30 from a publisher's PDF of the full judgment, passages in `rounds/2026-11-30-de-bgh-i-zr-69-08-vorschaubilder-einwilligung-snapshot.txt`: the consent gives the person consented to no right of any kind, needs no declaration of intent aimed at that effect, and in that case was read as addressed to an indefinite circle of persons), and if so, can the Dedicator revoke that consent
+despite §2.2, given that the court says such a consent can be revoked for the future (*"Eine Einwilligung kann zwar mit Wirkung für die Zukunft widerrufen werden (vgl. § 183 Satz 1 BGB)."*)? (`jurisdictions.md` §2 and §3; `against-2.md` #321.)
 
 (k) A licence of no fixed duration (added 2026-11-23). §4.1 and §8.1 grant an *"irrevocable, perpetual"* licence.
 A list participant who is a lawyer wrote on `license-review` (2025-02-24, on another submission) that in some

@@ -428,11 +428,11 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
-    "name": "Check 506: QFC の Vorschaubilder I（I ZR 69/08）の段から「判決の原文は読んでいない」の句を消す —— BGH の前置きの無い"
+    "name": "Check 506: QFC の Vorschaubilder I（I ZR 69/08）の段から写しの在りか（rounds/ の path）を消す —— BGH の前置きの無い"
             "事件番号も判例として拾うので RED になるはず。それまでの 506 は ZR の番号を「BGH」の後ろでしか拾わず、仏の破毀院の番号"
-            "（n° 05-19.294）・EU の C-30/14 も拾わなかった (2026-11-29・72 の依頼・閉じた PR 4433)",
+            "（n° 05-19.294）・EU の C-30/14 も拾わなかった (2026-11-29・72 の依頼・閉じた PR 4433)。2026-11-30 に判決を読んで写しを置いたので、消す句を「未読」の明示から写しの在りかへ替えた（7f）",
     "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL.md",
-    "find": "(I ZR 69/08, *Vorschaubilder I*; we have not read the judgment text (it could not be retrieved on 2026-11-16); the description is our own paraphrase, given in `jurisdictions.md` §3)",
+    "find": "(I ZR 69/08, *Vorschaubilder I*; read on 2026-11-30 from a publisher's PDF of the full judgment, passages in `rounds/2026-11-30-de-bgh-i-zr-69-08-vorschaubilder-einwilligung-snapshot.txt`: the consent gives the person consented to no right of any kind, needs no declaration of intent aimed at that effect, and in that case was read as addressed to an indefinite circle of persons)",
     "replace": "(I ZR 69/08, *Vorschaubilder I*)",
     "check": CHECK,
 })
