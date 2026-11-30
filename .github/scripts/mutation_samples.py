@@ -471,6 +471,15 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 16: screenshot の test から baseline-skip guard の if を消す —— baseline の無い run で常に落ちる。旧版は関数の定義 "
+            "(function baselineExists) で満たされ SURVIVED だった (2026-11-30・名指す mutation の無い 29 件の 1 つ)",
+    "file": ROOT / "e2e" / "portfolio.spec.js",
+    "find": "  if (!baselineExists('homepage-baseline') && !isSnapshotUpdateMode()) {\n"
+            "    test.skip(true, 'No screenshot baseline found. Run update-playwright-snapshots workflow to generate.');\n  }\n",
+    "replace": "",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 41: aio-monitoring.yml の git add から .well-known/aio-manifest.json を外す —— 監視ログと digest が別の commit になる。"
             "旧版は注釈の「aio-manifest.json の」で満たされ、この mutation が SURVIVED だった (2026-11-30・名指す mutation の無い 32 件の 1 つ)",
     "file": ROOT / ".github" / "workflows" / "aio-monitoring.yml",
