@@ -489,6 +489,15 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 471l: 行への link の行番号を、引用の無い行へずらす (submission-osd の Smith の OSD 2 の引用・L17-L19 → L1-L2) —— 書いた日の"
+            "打ち間違いの形 (2026-12-01・統合の判断で ADVISORY・ChatGPT の link の PR が 1 日 60 本ほど足していた)",
+    "file": ROOT / "LICENSES" / "ACD-1.0.submission-osd.md",
+    "find": "anti-ip-smith-source-code-osd-2-observed.txt#L17-L19)",
+    "replace": "anti-ip-smith-source-code-osd-2-observed.txt#L1-L2)",
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 495: バイト数の表に advisory を 1 バイトにした行 (LICENSE) を差し込む —— advisory を越えた file を ADVISORY で知らせる層 (495a の上限の手前)。"
             "2026-11-30 に ADVISORY を出す Check を数えると、495 の ADVISORY の層には名指す mutation が無かった (probe が warning で帰属できるようになった後の穴)",
     "file": ROOT / "docs" / "architecture" / "file-size-budget.md",

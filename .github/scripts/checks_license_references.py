@@ -48,6 +48,11 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        SPDX 提出文が存在しない「section B.2 above」を指していたのを素通りした。
        **(h)・2026-09-24**: 他文書を行番号（`` `file.md` L123 ``）で指さないこと —— 行番号は書いた日の
        位置でしかなく、確定手順の表が 11 箇所中 9 箇所で既に別の行を指していた。
+       **471l (ADVISORY)・2026-12-01**: markdown の行への link（`](rounds/<file>.txt#L12-L14)`）の行の範囲が対象の file に在ること、
+       同じ行で link の直前の `*"…"*` の頭 40 字が、link の行（±1 行）に在ること。(h) と違い、byte が動かない写し（rounds/）の
+       行への link は腐らないので許す —— 誤りは書いた日の打ち間違いだけで、それを捕まえる。2026-12-01 の main で link 93・
+       引用との組 62・外れ 0（ChatGPT の link の PR が 1 日 60 本ほど足していた）。統合の判断で ADVISORY。
+       逆側: 引用の頭で見るので、省略（…）で始めた引用や、行をまたぐ引用の後半を指す link は外れと読む（いまの 62 に 0）。
 
 """
 
@@ -499,6 +504,38 @@ def run(ctx):
              "**`Check <N>` \u306f\u5b58\u5728\u3057\u306a\u3044\u6a5f\u68b0\u5f37\u5236\u3092\u6839\u62e0\u3068\u3057\u3066\u793a\u3059\u3053\u3068\u306b\u306a\u308b**\u3002"
              "\u53c2\u7167\u5148\u3092\u76f4\u3059\u304b\u3001\u53c2\u7167\u3092\u3084\u3081\u3066\u8a18\u8ff0\u306b\u305b\u3088"),
             blocking=True,
+        )
+        # 471l (ADVISORY): 行への link の範囲と、直前の引用の頭がその行に在ること (docstring の 471l)
+        import unicodedata as _ud471l
+
+        def _n471l(x):
+            return re.sub(r"\s+", " ", _ud471l.normalize("NFKC", x)).strip().lower()
+        _cache471l, _links471l, _pairs471l, _bad471l = {}, 0, 0, []
+        for _lf471l in sorted(_lic471.glob("*.md")):
+            for _li471l, _ln471l in enumerate(_lf471l.read_text(encoding="utf-8").split("\n"), 1):
+                for _m471l in re.finditer(r"\]\(([^)\s#]+\.(?:txt|md))#L(\d+)(?:-L(\d+))?\)", _ln471l):
+                    _t471l = (_lf471l.parent / _m471l.group(1)).resolve()
+                    _links471l += 1
+                    if _t471l not in _cache471l:
+                        _cache471l[_t471l] = _t471l.read_text(encoding="utf-8", errors="replace").split("\n") if _t471l.is_file() else None
+                    _L471l = _cache471l[_t471l]
+                    _a471l, _b471l = int(_m471l.group(2)), int(_m471l.group(3) or _m471l.group(2))
+                    _where471l = f"{_lf471l.name}:{_li471l} の {_m471l.group(1).split('/')[-1]}#L{_a471l}"
+                    if _L471l is None or _b471l > len(_L471l) or _a471l > _b471l:
+                        _bad471l.append(f"{_where471l}: 行の範囲が無い ({'file が無い' if _L471l is None else f'{len(_L471l)} 行'})")
+                        continue
+                    _q471l = [q for q in re.finditer(r'\*"([^"]{12,})"\*', _ln471l) if q.end() <= _m471l.start()]
+                    if _q471l and _m471l.group(1).endswith(".txt"):
+                        _pairs471l += 1
+                        _k471l = _n471l(_q471l[-1].group(1))[:40].rstrip(".…")
+                        if _k471l not in _n471l(" ".join(_L471l[max(0, _a471l - 2):_b471l + 1])):
+                            _bad471l.append(f"{_where471l}: 直前の引用の頭「{_q471l[-1].group(1)[:30]}…」がその行 (±1) に無い")
+        check(
+            not _bad471l,
+            f"Check 471l: 行への link {_links471l} 本の範囲が対象に在り、直前の引用との組 {_pairs471l} 本で引用がその行に在る",
+            (f"Check 471l (ADVISORY): 行への link が外れている: {_bad471l[:5]}。link の行番号を写しの実際の行へ直すか、"
+             "引用をその行の語に直す (写しは byte が動かないので、外れは書いた日の打ち間違い)"),
+            blocking=False,
         )
     else:
         # 対象が無いのに黙って skip しない (2026-11-02): 改名・移動を正しく済ませると他の Check は全部緑のまま、
