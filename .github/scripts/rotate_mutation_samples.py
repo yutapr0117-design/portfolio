@@ -85,8 +85,25 @@ def _pick_archive(stem="mutation_samples_e2e_archive", list_base="E2E_MUTATIONS_
             )
             return path
         if len(path.read_text(encoding="utf-8").splitlines()) + ARCHIVE_SLACK <= ARCHIVE_TARGET:
+            _refresh_common_import(path, base)
             return path
         n += 1
+
+
+def _refresh_common_import(path, base):
+    """既存の受け皿の `from mutation_samples_common import …` の行を、いまの common の全部の名前へ直す (2026-12-01・d7)。
+
+    新しい受け皿は common の名前を導出して全部 import する (2026-11-08) が、**既に在る受け皿の行は作った日の名前のまま**だった。
+    archive7 は UNIQUE_READING が common に足される前に作られ、UNIQUE_READING を使う entry を移した rotate が NameError で止まった
+    (rollback が tree を戻した)。移す前に行を直す。名前を足すだけなので、既存の entry には影響しない。
+    """
+    names = ", ".join(re.findall(r"(?m)^([A-Z][A-Z0-9_]*) = ", (base / "mutation_samples_common.py").read_text(encoding="utf-8")))
+    src = path.read_text(encoding="utf-8")
+    new = re.sub(r"(?m)^from mutation_samples_common import [^\n#]*?(\s*#[^\n]*)?$",
+                 lambda m: f"from mutation_samples_common import {names}" + (m.group(1) or "  # noqa: F401 (entry 内で参照)"),
+                 src, count=1)
+    if new != src:
+        path.write_text(new, encoding="utf-8")
 
 
 ARCHIVE = None          # main() で _pick_archive() から決める
