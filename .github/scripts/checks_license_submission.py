@@ -41,17 +41,17 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        able to see** in order to ensure we know what it is is being approved/disapproved)"* と
        述べ、その submitter は **大学サーバー上の複製が古いまま残る**ことを自ら述べた。
        判定は**空白を正規化した語単位の一致**で行う (メールの折り返しは byte を変えるが
-       テキストの同一性を変えないため)。**版は file 自身から導出する** —— 貼り付け部分の
-       先頭が一致する `LICENSES/ACD-<版>.txt` を探し、見つからなければ RED。
+       テキストの同一性を変えないため)。**版は貼り付け本文の Version 行から導出する** —— 対応する `LICENSES/ACD-<版>.txt`
+       （未凍結なら `-DRAFT.txt`）の版付き本文と比べ、正本が見つからなければ RED。管理ヘッダは送信本文へ含めない。
        ⚠ **射程を正直に書く**: 本 Check は**一致**しか見ない。**届いたかどうかは別の層**であり、
        我々の投稿が moderation で拒否されている事実 (`against.md` #215 / #222) は救えない。
        ⚠ **語の精度**: 候補集合 `ACD-[0-9]*.txt` には**凍結されていない次版の草案も入る**
        （どの file かは Check 468 が導出する）。**比べているのは「リポジトリにある正本」であって、常に「凍結
        テキスト」とは限らない。** 草案を送ることは無いので実害は無いが、**Check の言葉が対象を
        実際より狭く述べるのは、次に読む人へ誤った前提を渡す**（#1103 と同じ規律）。
-       導出は 2026-09-27 に 3 版すべてで隔離検証した —— 1.0 / 1.1 / 1.2 草案のいずれも
-       先頭行が 20 字以上で一意に決まり、貼り付け本文から正しい正本を選べる。
-       ⚠ **mutation は登録しない（理由を残す）**: 非 vacuity は手で 2 通り実測してある
+       2026-11-30 に再検証: 版によらない先頭行や凍結ファイルの管理ヘッダでは正本を選べなかった。
+       Version 行で選び、1.0 と凍結1.4の本文、未知版、改変、切断、空白の対照で確かめる。
+       ⚠ **以下は当初 mutation を登録しなかった理由の記録**（現在は送信控え1語の mutation が登録済み）。当初は2通りを手で実測した
        （貼り付け本文の 1 語を書き換える → 「語 15 番目で食い違う」で RED / 末尾 120 行を削る →
        「途中で切れている」で RED）。**登録しないのは、この Check の対象が `rounds/` だから**で、
        probe は mutate → 復元の順に動くが **SIGTERM で中断すると mutated のまま残る**
@@ -122,6 +122,57 @@ import hashlib
 import re
 
 from _lib_dossier import is_against  # register (against) の file の一覧は 1 か所
+
+
+
+LICENSE_HEADER = re.compile(
+    r"(?m)^[ \t]*Autonomous Commons Dedication[ \t]*\n[ \t]*Version[ \t]+(\d+\.\d+)[ \t]*(?:\n|$)")
+
+
+def sent_license_problems(sent: str, texts: dict[str, str]) -> tuple[int, list[str]]:
+    r"""送信本文が名乗る版を選び、凍結ファイルの管理ヘッダを除いて比べる。
+
+    >>> one = 'Autonomous Commons Dedication\nVersion 1.0\nYou may copy.\nEND OF TERMS'
+    >>> four = one.replace('1.0', '1.4').replace('copy.', 'use.')
+    >>> texts = {'ACD-1.0.txt': one, 'ACD-1.4.txt': 'ACD-1.4 -- FROZEN TEXT.\n' + four}
+    >>> sent_license_problems(one, texts)
+    (1, [])
+    >>> sent_license_problems(four, texts)
+    (1, [])
+    >>> sent_license_problems(four.replace('may use', 'may not use'), texts)[1] != []
+    True
+    >>> sent_license_problems(four.replace('1.4', '9.9'), texts)[1] != []
+    True
+    >>> sent_license_problems(four.removesuffix('END OF TERMS'), texts)[1] != []
+    True
+    >>> sent_license_problems(four.replace('Autonomous', '  Autonomous').replace('Version', '    Version'), texts)
+    (1, [])
+    >>> sent_license_problems('Please review Autonomous Commons Dedication 1.4.', texts)
+    (0, [])
+    >>> sent_license_problems(one + '\n' + four, texts)
+    (2, [])
+    """
+    bad = []
+    headers = list(LICENSE_HEADER.finditer(sent))
+    for header in headers:
+        version = header.group(1)
+        name = next((n for n in (f'ACD-{version}.txt', f'ACD-{version}-DRAFT.txt') if n in texts), None)
+        if name is None:
+            bad.append(f'ACD-{version} と名乗る貼り付け本文の正本が無い')
+            continue
+        source = texts[name]
+        start = LICENSE_HEADER.search(source)
+        if not start or start.group(1) != version:
+            bad.append(f'{name}: 正本の版付き本文見出しが無いか、版が違う')
+            continue
+        expected = source[start.start():].split()
+        actual = sent[header.start():].split()
+        mismatch = next((i for i, (a, b) in enumerate(zip(expected, actual)) if a != b), None)
+        if mismatch is not None:
+            bad.append(f'{name}: 語 {mismatch} 番目で食い違う (正本={expected[mismatch]!r} / 送信={actual[mismatch]!r})')
+        elif len(actual) < len(expected):
+            bad.append(f'{name}: 途中で切れている ({len(actual)} 語 / 正本 {len(expected)} 語)')
+    return len(headers), bad
 
 
 def run(ctx):
@@ -766,43 +817,20 @@ def run(ctx):
     # テキストの同一性を変えない。byte 比較にすると**必ず RED になる brittle gate** になる。
     #
     # 版を決め打ちしない理由: 次に送る 1 通は 1.0 ではない (`REVISION-PROTOCOL.md` §3.6 分岐 B)。
-    # 貼り付け部分の先頭と一致する `ACD-<版>.txt` を探す形なら、そのまま働く。
+    # 版によらない表題や凍結管理ヘッダで選ばず、貼り付け本文の Version 行で正本を選ぶ。
     _sent477 = sorted((ROOT / "LICENSES" / "rounds").glob("*-sent.txt"))
-    _texts477 = sorted((ROOT / "LICENSES").glob("ACD-[0-9]*.txt"))
+    _texts477 = {p.name: p.read_text(encoding="utf-8")
+                 for p in sorted((ROOT / "LICENSES").glob("ACD-[0-9]*.txt"))}
     _bad477, _checked477 = [], 0
-
-    def _norm477(s):
-        return re.sub(r"\s+", " ", s).strip()
-
     for _s477 in _sent477:
         try:
             _body477 = _s477.read_text(encoding="utf-8")
         except Exception as _e477:
             _bad477.append(f"{_s477.name}: 読めない ({_e477})")
             continue
-        for _c477 in _texts477:
-            _canon477 = _c477.read_text(encoding="utf-8")
-            # 貼り付けの開始点は、canonical 側の最初の見出し行で決める
-            _head477 = next((ln for ln in _canon477.splitlines()
-                             if ln.strip() and not ln.startswith(("#", "-"))), "")
-            if len(_head477) < 20 or _head477 not in _body477:
-                continue
-            _checked477 += 1
-            _a477 = _norm477(_canon477[_canon477.index(_head477):]).split(" ")
-            _b477 = _norm477(_body477[_body477.index(_head477):]).split(" ")
-            _n477 = min(len(_a477), len(_b477))
-            _diff477 = next((i for i in range(_n477) if _a477[i] != _b477[i]), None)
-            if _diff477 is not None:
-                _bad477.append(
-                    f"{_s477.name} が貼り付けた {_c477.name} の本文が、リポジトリの正本と"
-                    f"語 {_diff477} 番目で食い違う "
-                    f"(正本={_a477[_diff477]!r} / 送信={_b477[_diff477]!r})")
-            elif len(_b477) < len(_a477):
-                _bad477.append(
-                    f"{_s477.name} が貼り付けた {_c477.name} の本文はリポジトリの正本より短い "
-                    f"({len(_b477)} 語 / 正本 {len(_a477)} 語) —— **途中で切れている**")
-            break
-
+        _n477, _problems477 = sent_license_problems(_body477, _texts477)
+        _checked477 += _n477
+        _bad477.extend(f"{_s477.name}: {problem}" for problem in _problems477)
     check(
         not _bad477,
         f"Check 477: 送信控え {len(_sent477)} 件・本文を貼り付けた {_checked477} 件がリポジトリの正本と一致",
