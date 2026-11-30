@@ -36,7 +36,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 > **English:**
 >
-> For ACD-1.0, yes. Its notice used the bare identifier; the frozen text and erratum E1 preserve that historical defect. For the submission candidate, ACD-1.4 §16.1 specifies `LicenseRef-ACD-1.4` while the licence is absent from the SPDX License List. Section 16.2 separately describes sufficient notice under ACD. That provision establishes neither a future SPDX identifier nor how any particular scanner will classify a file.
+> For ACD-1.0, yes. Its notice used the bare identifier; the frozen text and erratum E1 preserve that historical defect. For the submission candidate, the notice ACD-1.4 §16.1 recommends reads `SPDX-License-Identifier: ACD-1.4 (LicenseRef-ACD-1.4 while not on the SPDX License List)`, and a notice in a form §16.2 names also suffices. Section 16.2 separately describes sufficient notice under ACD. That provision establishes neither a future SPDX identifier nor how any particular scanner will classify a file.
 
 **なぜこう答えるか**: **自分の文書が読み手に誤った行動を指示している**のは、精度の問題では
 なく実害である。隠して指摘されるより、severity を自分で「最も高い」と述べたうえで、
@@ -63,7 +63,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 >
 > Section 16.6 draws the line: Sections 16.4 and 16.5 govern *this text as a
 > document*, and Section 10.5 states that nothing in Section 16 is a condition on
-> Your use of the Work. ACD-1.4 §16.4 permits making a modified text and distributing it under a different name, subject to the identifier restriction. It also addresses translations and identified machine-readable re-encodings. The practical reason for the naming rule is straightforward: if "ACD-1.4" could name a modified text, the identifier would stop
+> Your use of the Work. ACD-1.4 §16.4 permits making a modified text and distributing it under a name that does not contain "Autonomous Commons Dedication" and an identifier that does not contain "ACD-" followed by a digit, regardless of case (the Steward's new versions aside). It also addresses translations and identified machine-readable re-encodings. The practical reason for the naming rule is straightforward: if "ACD-1.4" could name a modified text, the identifier would stop
 > carrying information, and Section 16.2 makes the identifier alone sufficient
 > notice. Section 16.4 lets a translation carry the name if it is identified as a
 > translation and states that the English text prevails, and Section 15.4 keeps English
@@ -80,7 +80,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > We agree with the premise. Where someone other than the Steward applies the Dedication under
 > Section 16.3, our dossier is a non-party's statement. In ACD-1.4 the Steward appears only
 > in Sections 16.4 and 16.5, which Section 16.6 says "bind no one in respect of the Work", so the dossier alone cannot settle how another Dedicator’s grant will be construed. A reader can check these interpretive provisions in the instrument itself: the
-> reason sentences in Sections 6.5 and 8.2 to 8.4, and the construction rules in Sections 15.1
+> reason sentences in Sections 6.5 and 8.2 (1.4 removed those of Sections 8.3 and 8.4), and the construction rules in Sections 15.1
 > and 15.6. For the split between Sections 8.1 and 8.4, the text itself says the Section 8.1
 > proviso is "deliberately absent" from Section 8.4, that "Section 8.1 alone governs a feature
 > added to the Work", and that Section 8.4 reaches a claim only where the infringing feature
@@ -88,7 +88,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > tests, or as one limit taken away and put back, is still open. We have not checked every
 > reading the dossier supplies against the 1.4 text.
 
-**なぜこう答えるか**: 前提には同意する。ドシエは本文の外の説明で、§16.3 によって誰でも適用できる以上、争いの当事者は steward でないことが多い。だから読みの答えは本文の理由の文と解釈の規則にしか置けない。§8.1 と §8.4 の分け方は本文に理由を入れたが、それが 2 つの試験と読まれるか、外した限定を戻しただけと読まれるかは開いている（`QUESTIONS-FOR-COUNSEL.md` 2(f)）。どの理由の文を本文の外へ出せるか（`against.md` #295）は、1.4 を確定するまで開いている。portfolio-aa が審査者の問いを当てて残った 1 件である。
+**なぜこう答えるか**: 前提には同意する。ドシエは本文の外の説明で、§16.3 によって誰でも適用できる以上、争いの当事者は steward でないことが多い。だから読みの答えは本文の理由の文と解釈の規則にしか置けない。§8.1 と §8.4 の分け方は本文に明記した（1.4 の §8.4 は *"is deliberately absent from Section 8.4"* と言い、1.0〜1.3 に在った理由の文は外した）が、それが 2 つの試験と読まれるか、外した限定を戻しただけと読まれるかは開いている（`QUESTIONS-FOR-COUNSEL.md` 2(f)）。どの理由の文を本文の外へ出せるか（`against.md` #295）は、1.4 を確定するまで開いている。portfolio-aa が審査者の問いを当てて残った 1 件である。
 
 ### Q22. §15.1（最も広く読め）——当事者が裁判所に読み方を指示できるのか
 
@@ -105,7 +105,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > narrower than Section 15.1 requires it to be read. Section 5.3 identifies who may rely on that covenant and qualifies reliance by applicable law. A dispute still turns on what the Dedicator asserted, the reading §15.1 supports, and the legal effect of the covenant.
 >
 > If the criticism is that a construction clause adds nothing a court would not
-> do anyway for a gratuitous grant, I would not fight that. It costs three
+> do anyway for a gratuitous grant, I would not fight that. It costs one
 > sentences and it removes an argument.
 
 ### Q22b. §15.1 は、どちら向きに効くのか ——特許許諾まで広げてしまうのではないか
@@ -114,7 +114,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 >
 > Yes, and that is not an oversight. Section 15.1 resolves ambiguity toward the reading that
 > grants more to You. Applied to Section 8.4, whose reach is deliberately wide and whose
-> causal boundary I have already conceded is not defined, it means the uncertainty does not sit
+> causal boundary I conceded was not defined in 1.0 to 1.3 (1.4 states a test: the feature must result, in whole or in part, from the content of the Work), it means the uncertainty does not sit
 > evenly: **it resolves outward.** A Dedicator with a patent portfolio should assume the wider
 > reading of Section 8.4, not the narrower one.
 >
@@ -128,12 +128,12 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > Second, **a construction rule that fixes the direction is how ambiguity is kept from having
 > substantive effect.** The approval standard asks that ambiguities not have a significant
 > effect on what the licence does. Without Section 15.1 an ambiguous clause could be argued to
-> narrow a permission; with it, it cannot. Removing the rule would make the text look simpler
+> narrow a permission; with it, the text says the wider reading prevails in respect of the Work, and §5.2(c) bars the Dedicator from asserting the narrower one. Removing the rule would make the text look simpler
 > and make its permissions less certain.
 >
 > **What I am not claiming.** Section 15.1 does not make an unclear clause clear. It decides who
 > wins if it stays unclear. Those are different, and the criticism that Section 8.4's test is
-> undefined is untouched by it.
+> unclear at its edges is untouched by it.
 
 **なぜこの問答を足すか**: **Q22 は §15.1 を扱っているが、扱っているのは*執行可能性*である**
 （当事者が裁判所に読み方を指示できるのか / §5.2(c) の covenant がそれを実効化する）。
@@ -175,8 +175,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > respect of the Work it does no work that Section 15.1 does not already do.
 >
 > Where it does work is on this document. Section 16 governs the text of this
-> Dedication as a document; it is not a term of the Work and binds no one in
-> respect of the Work (Sections 10.5 and 16.6). Section 15.1 is limited to the Work, so it
+> Dedication as a document and is no condition on Your use of the Work (Section 10.5);
+> Sections 16.4 and 16.5 are not terms of the Work and bind no one in respect of it (Section 16.6). Section 15.1 is limited to the Work, so it
 > does not reach Section 16 at all. Without a clause disapplying the canons,
 > both of them come back on over Section 16 and pull in opposite directions on
 > the same clause — contra proferentem reading Section 16.4's restriction
@@ -187,8 +187,9 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > so leaving it to be read by two canons at once is not a small thing.
 >
 > Whether a court gives effect to any of this I cannot say. Severability means
-> that if it is struck the rest survives (Section 15.4 in 1.0; Section 15.2 in
-> ACD-1.2 and later, including ACD-1.4, which this repository applies).
+> that if a provision is held invalid or unenforceable in a jurisdiction, it is reformed, or failing that
+> treated as severed as to that jurisdiction only, and the rest continues (Section 15.4 in 1.0; Section 15.2 in
+> ACD-1.1 and later, including ACD-1.4, which this repository applies).
 >
 > **What I had wrong, since you can see it in the history anyway.** The answer
 > given here until 2026-09-19 said that applying contra proferentem "would
@@ -252,8 +253,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > ACD-1.4 does not.)
 >
 > The protection is the machinery, not the classification. Where it is
-> effective, Section 3 is a completed surrender with nothing left to reject
-> (where it is not, the licence in Section 4 stands on its own, Section 4.4),
+> effective, Section 3 is a completed surrender, and the licence in Section 4 is granted alongside it
+> whether or not Section 3 is effective (Section 4.4: not as a fallback),
 > and Section 2.9's second
 > sentence puts the officer inside Section 2.8 rather than outside it. In the
 > United States the question has also narrowed since 1.0: *Mission Product
@@ -289,8 +290,8 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 > they had been given — **but only as the outcome of a discretionary balance.**
 > That is the reason this instrument does not rest on § 365(n) alone. **The
 > honest limit is the same one stated above, now with a case attached**: a
-> forum decides these questions on its own facts, and the first sentence of
-> Section 2.9, as 1.0 wrote it, stated a result rather than producing it
+> forum decides these questions on its own facts, and the
+> sentence of Section 2.9 beginning "No insolvency", as 1.0 and 1.1 wrote it, stated a result rather than producing it
 > (errata E30; rewritten in 1.2). That is recorded against
 > us at `against.md` #178.
 
@@ -310,7 +311,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 > No — and this is the mirror image of the previous question, so I state both.
 >
 > Section 5.2(b) says the *Dedicator* will not impose, by contract, terms of
-> service, access condition, click-through, registration or any other collateral means, an
+> service, acceptable-use policy, access condition, click-through, registration requirement or any other collateral means, an
 > obligation in respect of the Work that the Dedication does not itself impose (ACD-1.4 excepts
 > trademark rights and rights in a name, and a payment You agreed to make for a copy or for a
 > service that is not permission to use the Work). It closes the route by
@@ -319,7 +320,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 >
 > What You may do is governed by Section 4.5, which expressly permits You to
 > distribute "under any terms You choose, including terms that impose conditions
-> upon Your own recipients and including terms that are incompatible with these."
+> upon Your own recipients and including terms that are incompatible with this Dedication."
 > Section 4.6 preserves what the original Dedicator gave. Under the last sentence of §4.5, a distributor that dedicates its own contribution also remains bound by §5 as to that material. The answer for a mixed distribution therefore depends on which component the additional term covers.
 
 ### Q28. §7（sui generis データベース権）は §3・§4 で足りるのでは
@@ -389,7 +390,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 >
 > ACD-1.0's text is fixed under its name and identifier (Section 16.4 restricts
 > distributing a modified text under them; a modified text may go out under a different
-> name), so a correction published as ACD is necessarily a new version under a new identifier, and 1.0 stays exactly as approved. That is a
+> name); 1.0 itself has no exception for a new version under the name, which later versions give the Steward (Section 16.4 with 16.5 from 1.1), so a correction is a new version under a new identifier, and 1.0 stays exactly as approved. That is a
 > deliberate cost: it means a defect found after approval cannot be quietly
 > patched, and anyone relying on the identifier keeps getting what they were
 > shown.
@@ -431,7 +432,7 @@ verified when. [`ACD-1.0.against.md`](ACD-1.0.against.md) is the case against ap
 **2026-11-12 訂正**: 英文の "The second sentence" は誤りだった。1.0 の §1.4 でも 1.4 草案の §1.6 でも、許可を運用者と委託者に置く文は 3 文目である（2 文目は *"Your" is construed accordingly.*）。文の数え違いを避けるため、文の書き出しで名指す形に直した（portfolio-00 が T55 の反例を当てる途中で見つけた）。
 
 **⚠ この問答が establish しないこと**: **機械が権利を持ちうるか**という問いには触れていない。
-§9 が「権利が存在するかは決めない」と述べているのと同じ姿勢で、ここでも決めない。
+§9.2 が権利の存否を表明しない（*"makes no representation that any right subsists"*）のと同じ姿勢で、ここでも決めない。
 **述べているのは、許諾が人に置かれている、ということだけである。**
 
 **⚠ 逆側（外部レビューの指摘を退けたのではない）**: **「削れば意味をほぼ失わず clarity を上げられる」
