@@ -222,6 +222,20 @@ def scan_uncovered() -> tuple[int, list[str]]:
     if result.returncode or not re.search(r"^## \(a\) ", result.stdout, re.M):
         raise RuntimeError(f"scan_draft_ambiguity failed or returned no report (rc={result.returncode}): {result.stderr.strip()[:160]}")
     out = result.stdout
+    # 正常な 0 件にも表題と全型の見出しがある。rc 0 の空出力・途中出力を成功にしない。
+    lines = out.splitlines()
+    if not lines or not re.fullmatch(r"# [^:]+: 条 \d+・定義語 \d+ \([^\r\n]*\)", lines[0]):
+        raise RuntimeError("scan_draft_ambiguity が未完了: 表題が読めない")
+    heads = [m for m in re.finditer(r"^## \(([a-z])\) [^\r\n]+: (\d+)$", out, re.M)]
+    if [m.group(1) for m in heads] != list("abcdefghijklmnoqr"):
+        raise RuntimeError("scan_draft_ambiguity が未完了: 期待する型の見出しがそろっていない")
+    if out[out.find("\n") + 1:heads[0].start()].strip():
+        raise RuntimeError("scan_draft_ambiguity が未完了: 最初の型の前に解釈できない出力がある")
+    for i, h in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(out)
+        items = [s for s in out[h.end():end].splitlines() if s.strip()]
+        if len(items) != int(h.group(2)) or any(not s.startswith("- ") for s in items):
+            raise RuntimeError(f"scan_draft_ambiguity が未完了: 型 ({h.group(1)}) の件数と出力が一致しない")
     u = next(iter(sorted(L.glob("ACD-1.*-UNIQUE-READING.md"))[-1:]), None)
     rows = [(set(re.findall(r"(\d+\.\d+)", m.group(1))), m.group(0).lower())
             for m in re.finditer(r"^- (§[^|]+?) \|(.*)$", u.read_text(encoding="utf-8") if u else "", re.M)]
@@ -344,7 +358,10 @@ def measurement_self_test() -> tuple[int, list[str]]:
                     "## 18. Synthetic sources\n- §1.1 | 命題: Synthetic | ③ | 状態: 出典あり | 法源: rounds/missing.txt\n", encoding="utf-8")
             scripts = root / ".github/scripts"
             scripts.mkdir(parents=True)
-            report = "## (a) synthetic scan\n" + ("- §1.1「ambiguous」\n" if case == "unresolved" else "")
+            # 子の出力は表題と全型の見出し (a)〜(r) を持つ形で作る（scan_uncovered がその形を検証するため・5350）
+            report = "# synthetic: 条 1・定義語 0 (fixture)\n" + "".join(
+                f"## ({c}) synthetic scan: {1 if c == 'a' and case == 'unresolved' else 0}\n"
+                + ("- §1.1「ambiguous」\n" if c == "a" and case == "unresolved" else "") for c in "abcdefghijklmnoqr")
             child = "raise SystemExit(7)\n" if case == "child-failed" else "pass\n" if case == "child-empty" else f"print({report!r})\n"
             (scripts / "scan_draft_ambiguity.py").write_text(child, encoding="utf-8")
             output = io.StringIO()
