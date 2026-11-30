@@ -204,7 +204,10 @@ def load_sources(root=".", cache=True):
             except OSError:
                 continue
     _parts = {}
+    from _lib_rounds_inventory import is_inventory
     for f in sorted(glob.glob(f"{root}/LICENSES/rounds/*")):
+        if is_inventory(os.path.basename(f)):
+            continue
         _m = re.match(r"(.*)-(\d+)of(\d+)(\.[^.]+)$", f)
         _key, _idx = ((_m.group(1) + _m.group(4)), int(_m.group(2))) if _m else (f, 0)
         _parts.setdefault(_key, []).append((_idx, f))
@@ -686,6 +689,26 @@ def attribution(root="."):
 
 
 def main():
+    if sys.argv[1:] == ["--self-test-sources"]:
+        import pathlib
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            rounds_path = root / "LICENSES/rounds"
+            rounds_path.mkdir(parents=True)
+            own = "This sentence appears only in our internal inventory"
+            quote = 'Nobody actually said the "covered work" is unconditional here'
+            for name in ("README.md", "INVENTORY-2020-onward.md"):
+                (rounds_path / name).write_text(own, encoding="utf-8")
+            (rounds_path / "source.txt").write_text("A genuine source sentence remains available", encoding="utf-8")
+            (root / "LICENSES/notes.md").write_text(f'*"{quote}"*\n\nOur ordinary explanation remains available.', encoding="utf-8")
+            sources, self_text = load_sources(directory, cache=False), load_self(directory)
+            if norm(own) in sources or norm(quote) in self_text:
+                raise SystemExit("self-test failed: self-authored inventory or the quotation itself became evidence")
+            if norm("A genuine source sentence remains available") not in sources or norm("Our ordinary explanation remains available") not in self_text:
+                raise SystemExit("self-test failed: ordinary source or self-authored prose disappeared")
+        print("self-test: 4 passed")
+        return 0
     ap = argparse.ArgumentParser()
     ap.add_argument("--rounds", nargs="*", metavar="FILE",
                     help="rounds の各通がアーカイブに逐語で在るかを当てる (FILE を省くと rounds/*.txt の全部)")
