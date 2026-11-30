@@ -24,6 +24,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
 
+Check 489 は `_lib_descriptor_json_probe.py --self-test` も実行し、raw JSON の重複名が両測定入口・Check 460 の reader・次版変換・CI 451 / 451d / 468 で停止することと、正常な延べ参照数を対照する。
+
 ## Constraints
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。

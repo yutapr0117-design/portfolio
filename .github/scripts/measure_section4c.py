@@ -25,10 +25,11 @@ Check 460 face (n) は §4c の数値を **1.0** について強制するが、�
 """
 from __future__ import annotations
 
-import json
 import pathlib
 import re
 import sys
+
+from _lib_descriptor_json import loads_descriptor
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LIC = ROOT / "LICENSES"
@@ -82,6 +83,15 @@ def main() -> int:
     # 6. 義務語
     deontic = {w: len(re.findall(r"\b%s\b" % w, body)) for w in ("shall", "must")}
 
+    # 同じ object の重複名を落とした後で「参照はすべて実在する」と測らない。
+    md = LIC / f"ACD-{ver}.machine.json"
+    has_descriptor = md.exists()
+    try:
+        descriptor = loads_descriptor(md.read_text(encoding="utf-8")) if has_descriptor else None
+    except ValueError as exc:
+        print(f"ERROR: {md.name} を一意に読めない: {exc}", file=sys.stderr)
+        return 2
+
     print(f"ACD-{ver}  ({path.relative_to(ROOT)})")
     print(f"  1. defined terms: {len(terms)} (§{terms[0][0]}–§{terms[-1][0]}), unused: {len(unused)}"
           + (f" {unused}" if unused else "")
@@ -95,8 +105,7 @@ def main() -> int:
     print(f"  5. authoritative language clause: {', '.join('§' + k for k in al) or 'none'}")
     print(f"  6. in the terms: shall {deontic['shall']} / must {deontic['must']}  (after the separator line; the status block is excluded)")
     print(f"  7. clauses: {len(clauses)}, words: {len(body.split())} (terms) / {len(text.split())} (whole file, including any status block)")
-    md = LIC / f"ACD-{ver}.machine.json"
-    if md.exists():
+    if has_descriptor:
         cited = []
 
         def walk(o):
@@ -110,7 +119,7 @@ def main() -> int:
                 for v in o:
                     walk(v)
 
-        walk(json.loads(md.read_text(encoding="utf-8")))
+        walk(descriptor)
         bad = sorted({c for c in cited if c not in clauses})
         print(f"  8. descriptor clause references: {len(cited)}, not in the text: {len(bad)}" + (f" {bad}" if bad else ""))
     else:

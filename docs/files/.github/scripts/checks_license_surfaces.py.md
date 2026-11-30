@@ -19,6 +19,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 `run(ctx)` が共有の `check()` / `ROOT` などを参照で受け取る（check.py 分割の型・exec 不使用）。各 Check は自前で対象 file を読み、`checks_aio_config.py` の 62-69 と変数を共有しない。
 
+Check 451 / 451d は `loads_descriptor` で記述子を読む。同じ object 内で条番号や事実が上書きされる入力を、本文と一致する索引として通さない。
+
 ## Constraints
 
 - 適用する版は `LICENSE` の 2 行（SPDX 識別子と `Full text:`）から導出する。版の決め打ちを足さない。

@@ -50,6 +50,8 @@ advisory (800) を越えた。**圧縮で誤魔化さず、いま触っている
 - monolith 側の import 位置コメントは **番号の直後に "." を置かない** ——
   `_sec_re` が `# ── N.` を section header として数えるため、置くと二重計上で Check 45b が RED になる
 
+`_json_clauses` は共有 `loads_descriptor` を使い、同じ object の重複メンバーを読めない記述子として呼出側へ返す。前の値を捨てた件数と提出パケットを照合しない。
+
 ## Constraints
 
 - face (k) は HTTP(S) URL の path・query・fragment を `#N` / `E<n>` の名前空間から除く。法令の `#205` アンカーを PR 番号と誤認して出典リンクを拒まないため。Markdown のリンク表示ラベルと URL の外の参照は検査し続け、Check 489 の正負例で両側を確認する。

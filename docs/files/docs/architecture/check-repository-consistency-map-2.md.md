@@ -42,3 +42,7 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 - `docs/architecture/check-repository-consistency-map.md`（本体）
 - `docs/architecture/total-check-runbook.md` §9（Check 総数の正値）
+
+## 記述子の復号境界
+
+Check 489 は raw JSON の同名メンバーが捨てられる前に停止する対照も回す。別 object の同名キーと延べ参照数を正常な対照に持つ。

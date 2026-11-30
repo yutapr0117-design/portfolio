@@ -18,10 +18,11 @@ E10 の項)。
 from __future__ import annotations
 
 import difflib
-import json
 import pathlib
 import re
 import sys
+
+from _lib_descriptor_json import loads_descriptor
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LIC = ROOT / "LICENSES"
@@ -75,7 +76,7 @@ def cited(ver: str) -> list[str]:
             for v in o:
                 walk(v)
 
-    walk(json.loads((LIC / f"ACD-{ver}.machine.json").read_text(encoding="utf-8")))
+    walk(loads_descriptor((LIC / f"ACD-{ver}.machine.json").read_text(encoding="utf-8")))
     return sorted(set(out), key=_vt)
 
 
@@ -83,7 +84,11 @@ def main() -> int:
     old = sys.argv[1] if len(sys.argv) > 1 else _latest_descriptor_version()
     new = sys.argv[2] if len(sys.argv) > 2 else _current_draft_version()
     a, b = clauses(old), clauses(new)
-    cs = cited(old)
+    try:
+        cs = cited(old)
+    except ValueError as exc:
+        print(f"ERROR: ACD-{old}.machine.json を一意に読めない: {exc}", file=sys.stderr)
+        return 2
     changed, missing = [], []
     for c in cs:
         if c not in b:
