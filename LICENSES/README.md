@@ -1,7 +1,7 @@
 ---
 file: LICENSES/README.md
 audience: 誰でも（ここが入口）
-last-updated: 2026-11-26
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシエの分析対象) / LICENSES/ACD-1.4.txt (このリポジトリが 2026-11-23 から適用している本文) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース)
 ---
 
@@ -149,7 +149,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 2. [`ACD-1.0.review-responses.md`](ACD-1.0.review-responses.md) §4「認める項目」——
    **弱点は先に自分から出してある**
 3. [`READY-TO-SUBMIT.md`](READY-TO-SUBMIT.md)「残る弱点」
-4. 反論したい条項を [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) で確認し、回答が名指す版の本文に当てる。1.0 から 1.4 への語の差は [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) で確認できる
+4. 提出対象への反論は [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) で引く。条項ごとの回答は [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) で確認し、回答が名指す版の本文に当てる（同じ条番号が版によって違う条を指すので、1.0 の回答を 1.4 へそのまま当てない）。1.0 から 1.4 への語の差は [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) で確認できる
 
 ### 監査する人
 
