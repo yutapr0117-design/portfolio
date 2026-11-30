@@ -227,3 +227,5 @@ Check 489 は `add_round.py --sender-self-test` も実行する。Q / B / 異な
 - Check 489 は `add_round.py --month-self-test` で、同じ月の入力の反復を一意な受領通数に見せず、保存前に拒否する境界を照合する。
 
 - Check 489 は `add_round.py --selector-self-test` で、空/空白の選択条件の拒否と、非空の値を変更しないことを対照する。
+
+Check 489 は probe_scope の doctest も回し、実在する全 Check module の指定を受け、存在しない指定とパスを拒む対照を保持する。
