@@ -189,8 +189,8 @@ def frozen_header(v: str, prev: str, nxt: str, date: str, pw: int, pc: int, w: i
             bullet(f"On the date this text was fixed ({date}), it had had no legal review, it had not been submitted to OSI "
                    "license-review, and it was not on the SPDX License List. A frozen text cannot be updated, so this line "
                    "describes that date only; LICENSES/FROZEN.md records what has happened since."),
-            bullet(f"Clause numbers follow ACD-{prev}, not ACD-1.0. Citations to an earlier version must keep using that "
-                   "version's text."),
+            bullet(f"Clause references in this file are to ACD-{v}. Citations to an earlier version must keep using that "
+                   "version's text; matching numbers across versions do not establish matching provisions."),
             bullet(f"Every change from ACD-{prev}, with what it closes and what it cost in words, is recorded in "
                    f"LICENSES/ACD-{v}-CHANGELIST.md. That record is in Japanese; its appendix keeps, word for word and in "
                    "English, the change list this file carried while it was a draft."),
