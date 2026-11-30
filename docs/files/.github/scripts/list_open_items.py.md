@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/list_open_items.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.against-2.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-OSI-BOTTLENECKS.md / .github/scripts/prepare_version_freeze.py
 ---
 
@@ -48,6 +48,9 @@ warning は `::warning::` の後の最初の `: ` で Check のラベルと本�
 完了した報告でも warning の形を読めなければ STOP / exit 2 とし、無警告とは表示しない。
 `--self-test-advisory` の 12 対照を Check 489 が実行する。
 
+一覧を作る前に、`AGAINST_FILES` / `ERRATA_FILES` に宣言された分冊と、直接読む B・AS-OF・合成・オーナーの行為・法律家と実務家への問いの文書が読めること、空でないことを確認する。
+欠落・空・読取失敗は文書名を stderr に出して exit 2 とし、部分的な件数表を出さない。`--help` は資料が無くても読める。
+
 ## Constraints
 
 B の英語の表は、状態欄の先頭が終結ラベル `Decided` / `Checked and kept` の行だけを閉じたものとして除く。未解決・再開した行の引用や過去の説明に同じ語が出ても閉鎖へ数えず、`Decidedly` のような部分語もラベルとしない。既存の B6 / B9 の終結ラベルはそのまま扱う。
@@ -67,6 +70,7 @@ errata は `prepare_version_freeze.errata_closures` の共通判定を受ける�
 - 試作の依頼を回答と取り違えると、未回答が「印が古い」として本文担当だけへ回る。依頼のみは反例担当との待ち項目を保つ。
 - consistency の報告の形を変えたら、`errata_faces` の完了確認とあわせて、無警告・警告付き・不合格で完了した
   対照、および未完了で一覧が出ない対照を確認する。
+- 宣言された分冊を削除しただけで項目が「閉じた」ように減る形を止める。文書の存在・非空の確認は、本文の網羅性や個々の判断の正しさを保証しない。
 
 ## Audience-specific notes
 
