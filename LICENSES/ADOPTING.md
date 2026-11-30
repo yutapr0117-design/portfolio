@@ -108,8 +108,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   UPL-1.0 or BSD-2-Clause-Patent.
 - **You want changes to stay open**: a copyleft licence.
 
-[`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) gives the reasons. ACD earns its place only in the
-narrow band where those assumptions fail together.
+[`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) gives the reasons. For your release, identify which provision would affect a real decision: for example, a patent claim you can license, or a reservation signal attached to data you control. Compare that provision and the obligations you would assume before choosing ACD.
 
 ## How to apply it
 
