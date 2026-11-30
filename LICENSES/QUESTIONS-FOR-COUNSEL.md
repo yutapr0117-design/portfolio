@@ -514,9 +514,11 @@ rights in material, other than the Work, that the Dedicator itself makes or make
 terms or measures the Dedicator applies to that material"*. Suppose a Dedicator ships the Work only inside its own
 installer, under a click-through and a licence key that forbid extracting the bundled components. We
 read the copy inside the installer as still the Work (§2.1: *"every separable part of it"*), so the terms
-stay inside §5.2(b), and the key stays inside §5.2(a) as far as asserting rights in respect of it goes
-(since T64 ACD-1.4 no longer forbids applying a measure, only asserting rights in respect of one
-or invoking the law of circumvention against You). If a court treated the installer as one
+stay inside §5.2(b). The key is less clear: the exclusion names *"the terms or measures the Dedicator
+applies to that material"*, and the sentence that brings the copy back (below) returns only *"those
+terms"*. Whether a key on the installer is a measure in respect of the Work, within §5.2(a) (which
+since T64 forbids only asserting rights in respect of a measure or invoking the law of circumvention
+against You), is open. If a court treated the installer as one
 piece of "other material", the exclusion would reach terms that in fact restrict the Work
 (`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.26). **ACD-1.4 closes this part (trial T91).** §5.2 now ends
 *"A copy of the Work, or of part of it, contained in that material remains the Work, or that part of
@@ -581,8 +583,8 @@ reading that gives *"the widest permission and the least obligation upon You tha
 so that the covenant stands on its own footing, as §2.4 says. If a court takes the second, §5.1
 falls with §4 in exactly the place it is meant to hold (`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.27, from
 portfolio-30). **ACD-1.4 answers it (trial T93):** §5.1 and §5.2(d) now say *"a use of the Work
-that this Dedication permits or purports to permit"*, so the covenant holds where §4 does not take
-effect.
+that this Dedication permits or purports to permit"*, so on its words the covenant no longer depends on
+§4 taking effect (whether a jurisdiction gives effect to it is still for the law, §5.3).
 
 A seventh question is where the covenant stops when the harm is not the use of rights but what was done
 with a tool. Suppose a Dedicator releases a network scanner under ACD-1.4 and someone uses it to break into
@@ -600,7 +602,7 @@ a claim made by reason of the use being a use, or of what the Work contains (Sec
 **An answer would change** whether §5.1's *"treats as wrongful, or as without legal basis"* is the right wording,
 and whether data protection needs its own exception. An answer to the seventh would change whether adopters who
 release security or generative tools under ACD-1.4 should be told to wait for a later version. An answer to the second question would change whether §11.3 needs the altered-work case in words.
-The third is settled in ACD-1.4 by T91. The sixth is settled in ACD-1.4 by T93. An answer to the fourth would change whether §5.3 should keep the words *intended beneficiary*, and whether T66 should have extended them to §8.6. An answer to the fifth would change whether the second limb of §5.2(a) needs a carve-out for computer-misuse law.
+The third is settled in ACD-1.4 by T91 for the terms; for a measure such as the key it is open. The sixth is settled in ACD-1.4 by T93. An answer to the fourth would change whether §5.3 should keep the words *intended beneficiary*, and whether T66 should have extended them to §8.6. An answer to the fifth would change whether the second limb of §5.2(a) needs a carve-out for computer-misuse law.
 
 ## 6. Do the text-and-data-mining declarations do anything? (§6.2, §6.3)
 
