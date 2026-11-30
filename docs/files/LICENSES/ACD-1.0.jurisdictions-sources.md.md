@@ -1,8 +1,8 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-sources.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-30
-last-updated: 2026-12-01
+last-updated: 2026-12-02
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (元の文書)
 ---
 

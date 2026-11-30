@@ -114,6 +114,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-30 | 日本の裁判所（判決） | **観測（トーセ事件の原審と控訴審・宇宙戦艦ヤマト事件・courts.go.jp の判決 PDF から手元で取り出した逐語の片で、バイト単位の写しではない）** | `2026-11-30-jp-tose-2023-yamato-2001-moral-rights-nonexercise-snapshot.txt` |
 | 2026-11-30 | 中国法（国家版权局） | **観測（2020 年改正著作権法 10 条の該当部分・22 条の公式中国語を web open で確認した抜粋。HTML のバイト単位の写しではない）** | `2026-11-30-cn-copyright-law-10-22-ncac-snapshot.txt` |
 | 2026-11-30 | e-Gov 法令 API v2（現行施行版） | 著作権法20条2項の柱書き・3号・4号（同一性保持権の例外） | `2026-11-30-jp-integrity-exceptions-snapshot.txt` |
+| 2026-11-30 | 一次資料（OLRC の合衆国法典） | CMI の除去・偽情報・定義の区別（Work の表示省略からの過剰な結論を修正） | `2026-11-30-us-cmi-scope-snapshot.txt` |
 | 2026-12-01 | EUR-Lex・European Commission | **観測（CRA 規則 2024/2847 の対象主体・保守・報告・適用時期。別の AI（ChatGPT）が公式本文の検索索引と欧州委員会の説明を読んだと書く逐語の片で、バイト単位の写しではない）** | `2026-12-01-eu-cra-support-and-reporting-snapshot.txt` |
 | 2026-11-29 | 判決（ドイツ連邦通常裁判所）の転載 | **観測（BGH I ZR 179/22 の Leitsatz と Rn. 22・37 の逐語の片・WebFetch・バイト単位の写しではない・Betriebs-Berater の転載）** | `2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt` |
 | 2026-11-29 | 英国 控訴院 | **観測（Collier v P & MJ Wright [2007] EWCA Civ 1329・Find Case Law の判決の頁を WebFetch で全文を 2 度に分けて読んだ逐語の片で、バイト単位の写しではない）** | `2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt` |
