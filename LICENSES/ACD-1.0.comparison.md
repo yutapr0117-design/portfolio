@@ -584,7 +584,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >   accept terms (Section 1.6 speaks of automated actors, Section 2.3 removes acceptance).
 >   A model trained on a corpus cannot "distribute the corresponding source".
 > - **LGPL** and **MPL-2.0** are weaker but still conditional: MPL is file-level copyleft with
->   a patent grant and **patent retaliation**. Section 8.2 explains that the absence of retaliation
+>   a patent grant. Under **MPL §5.2**, initiating patent litigation alleging infringement by a Contributor Version terminates the initiating party’s §2.1 grants from all contributors for the Covered Software. The trigger excludes declaratory judgment actions, counterclaims and cross-claims. ([text](https://www.mozilla.org/en-US/MPL/2.0/)) Section 8.2 explains that the absence of retaliation
 >   *"follows from the structure of this Dedication rather than from a policy preference expressed here"*. *(2026-11-29: matched to the ACD-1.4 text.)*
 > - **EUPL-1.2** is a copyleft licence published in the official EU languages, all equally
 >   authentic, with a compatibility list for other copyleft licences. Its multilingual design
