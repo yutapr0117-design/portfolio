@@ -57,6 +57,8 @@ python3 .github/scripts/measure_list_verbosity.py --self-test
 
 ## Constraints
 
+- 署名の区切りは末尾の空白を除いた行全体が `--` のとき。`-- except patent rights` のような本文の続きは prose に残す。読み手の表示と同じ6対照を `read_thread.py --self-test-signature` で回す。非標準の1行署名は残り得るため、この切分けだけで全署名を識別したとはしない。
+
 - **公開アーカイブの取得・実測は CI には入れない（意図的）。** 公開アーカイブの取得が要り、CLAUDE.md §7 が「自動監視は CI に
   入れない」と定めている。`verify_dossier_quotations.py` / `measure_clause_clarity.py` と同じ扱い。
 - 差出人の合成対照 `--self-test` は外部取得をせず、Check 489 で毎回実行する。紛らわしい別アドレス、同じ表示名、符号化表示名、折り返し、表示名の変更、複数アドレスを含む。
