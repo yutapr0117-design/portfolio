@@ -75,6 +75,10 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        **errata の表の行の例外 (議題 43 の例外 (2)・2026-11-30)**: errata の家族の表の行 (`| E<n> |`) は前の版の欠陥を述べるのが本旨で、
        版の名は行の 2 列目 (「§5.2 (1.0 to 1.3)」) や見出しに在って引用のすぐ近くに無い。**行が名乗る版のどれかの本文に逐語で在る引用**は
        名乗りとして数える (名乗る版に無ければ RED のまま)。errata を面に入れる議題 43 の残りの段の前提で、模擬では errata の 470c が 9 → 0 件。
+       行の版の語は「1.0 to 1.3」「1.2 草案で閉じた」「all versions」の形で読み、**条の番号 (「§1.6」「Section 1.3」「1.3(a)」) は版と読まない**
+       (2026-11-30: 初版は §1.6・§1.7 を版と数えていた)。**限り**: § を付けない番号 (E93 の「(1.6, 1.7)」は 1.5 草案の条) は版と区別できない ——
+       在る版 (1.0〜1.4) と同じ番号のときだけ誤って名乗りに数えうる。mutation 2 件 (E23 の版の名を外す・E67 の日付を外す) が、2 つの例外が
+       名乗らない版や日付の無い「1.4 draft」まで通すほど広くないことを見る。
        **地の文は拾わない** (d7 の問い): 見るのは斜体の *"…"* だけで、引用符の無い地の文の古い語 (#4007 や想定問答の
        "Section 8.4 deliberately reaches only claims …" の形) は母数の外。地の文は確定の日に `prepare_version_freeze.py --report`
        の「同じ番号で書き直した条」の節で人が読む、という分担である。
@@ -336,7 +340,9 @@ def _row_versions_470c(row: str, bodies: dict) -> set:
     out = set()
     if re.search(r"all versions|every version|どの版も|全版", row):
         out |= set(bodies)
-    for a, b in re.findall(r"(?<![\d.])1\.(\d)(?:\s*(?:to|–|-|〜|から)\s*1\.(\d))?(?![\d])", row):
+    # 条の番号 (「§1.6」「Section 1.3」「1.3(a)」) を版と読まない (2026-11-30・d7: 初版は §1.6・§1.7 を版 1.6・1.7 と数え、行に
+    #   「§1.3」が在るだけで 1.3 を名乗ったことにしていた —— 例外が広すぎる形)
+    for a, b in re.findall(r"(?<![\d.§])(?<!Section )(?<!Sections )(?<!§ )1\.(\d)(?:\s*(?:to|–|-|〜|から)\s*1\.(\d))?(?![\d(])", row):
         out |= {f"1.{k}" for k in range(int(a), int(b or a) + 1)}
     if re.search(r"from 1\.(\d) on", row):
         k0 = int(re.search(r"from 1\.(\d) on", row).group(1))
