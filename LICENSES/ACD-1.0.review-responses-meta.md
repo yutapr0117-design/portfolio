@@ -48,8 +48,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > would be misrepresenting it if I let you think otherwise.
 >
 > If the provenance makes you weigh the text more sceptically, that is the correct
-> response, and it is why everything in it that can be checked without trusting anyone is
-> checked mechanically.
+> response. Mechanical checks make some structural claims reproducible; their
+> scope is stated below, and they do not verify every claim in the text.
 >
 > The project says publicly that it operates this way — implementation runs without
 > human intervention and the human role is direction and audit — so this is not a
@@ -73,14 +73,16 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > more of the weight than they would otherwise. They are not a substitute for the
 > reasoning being sound; they are what can be verified without taking my word.
 >
-> - **Every structural property that can be checked mechanically, is.** Clause
->   numbering is contiguous and non-duplicated; all 82 internal cross-references
->   resolve to clauses that exist; all 10 defined terms are actually used; the
->   text contains no obligation-imposing word directed at the user (which is what
->   Section 10.1 claims); the text is pure ASCII; and it contains nothing
->   specific to my project. These run in CI and fail the build, so the claims in
->   this paragraph are not assertions of diligence — they are conditions the
->   repository cannot be in violation of.
+> - **CI enforces specified structural checks, with a stated scope.** Check 441
+>   tests clause-number continuity, resolves the internal references its parser
+>   recognises, checks use of the Section 1 defined terms (ten in ACD-1.0), and
+>   scans for non-ASCII bytes. Its recipient-obligation check searches seven
+>   listed constructions; its project-specific-content check also searches a
+>   listed set of patterns. A passing result establishes those tests, not the
+>   absence of every possible obligation or project-specific statement. It also
+>   does not show that a reference supports the proposition citing it. The scope
+>   and manual checks are set out in `submission-reference.md` Section 4c and
+>   `READY-TO-SUBMIT.md`.
 > - **The text was read adversarially, on purpose, from positions that want it to
 >   fail**: a hostile successor looking for a way back in, a translator looking
 >   for ambiguity, defence counsel looking for a hole, a machine consuming the
@@ -92,7 +94,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > conclusion of this review is that the text reads well and does not work, that
 > is a useful result and I will take it.
 
-**なぜこう答えるか**: 3 つの要素で構成してある。**(1) 即座に認める**（言い繕う余地を残すと、そこが攻撃点になる）。**(2) 一般論ではなく検証可能な事実を出す** —— 「気をつけました」は無価値だが「引用は 1 件で、それは正確である」「82 の相互参照が解決することを CI が強制している」は相手が確かめられる。**(3) 判断を相手に委ねる** —— 「読めるが機能しない、という結論なら受け入れる」は、この提出の目的（承認ではなくレビュー結果）と完全に整合する。
+**なぜこう答えるか**: 3 つの要素で構成してある。**(1) 即座に認める**（言い繕う余地を残すと、そこが攻撃点になる）。**(2) 一般論ではなく検証可能な事実を出す** —— 「気をつけました」は無価値だが「引用は 1 件で、それは正確である」「Check 441 が認識する参照の実在を検査する」は、原文や実装へ戻って確かめられる。**2026-11-30 訂正:** 旧回答の「82 の相互参照すべて」「機械で検査できる全構造」「義務語の不在」は保証の射程を広げすぎていた。82 は改行をまたがない旧パターンの件数で、取りこぼしは `against.md` #151 に記録済みだった。列挙した構文の検査は、あらゆる義務や意味の矛盾の不在を証明しない。**(3) 判断を相手に委ねる** —— 「読めるが機能しない、という結論なら受け入れる」は、この提出の目的（承認ではなくレビュー結果）と完全に整合する。
 
 ### Q11. 「AI に学習させてよい」と積極的に述べるのは倫理的にどうなのか
 
