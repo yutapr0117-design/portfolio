@@ -28,6 +28,10 @@ SPDX への収録が受理されると提出者は **XML とテストテキス�
 
 識別子と canonical URL は**選択した本文のパスから導出**する。適用宣言 `LICENSE` から取ると、適用版が変わった日に旧版の XML が別の版を名乗ってしまう。
 
+識別子と canonical URL は、`--version N.M` で選んだ出典 `LICENSES/ACD-N.M.txt` の path から導く。
+リポジトリに適用中の版 (`LICENSE`) を替えても、過去の版の XML が別の版を名乗らない。
+本文の `Version N.M` と、あれば `Short identifier: ACD-N.M` も同じ版であることを生成前に確かめる。
+
 `notes` は 1.0 だけ凍結された文を使い、1.1 以降は今の主張を述べる。出力は SPDX の `ListedLicense.xsd` で検証できる（`xmllint --noout --schema`）。2026-11-07 に 1.0 と予行の 1.4 が通った。
 
 ## Constraints
@@ -37,6 +41,11 @@ SPDX への収録が受理されると提出者は **XML とテストテキス�
   Work に添える通知の Full text URL には `<alt>` を使う。公式根拠は `docs/architecture/acd-license-rationale.md` §9。
 - **preamble を落とさない。** 現行生成器はこれも含めて保存する。SPDX の照合は定められた非実質的な差を扱い、ファイル全体の byte 一致を求めるものではない。
 - **ライセンス本文には `<optional>` / `<alt>` によるマッチング緩和を使わない。** ACD-1.0 §16.4 が
+
+- 出典の file 名・本文の `Version`・任意の `Short identifier` が指定した版に一致しなければ、XML を書く前に止まる。
+  `ACD-1.5.txt` の中身が `Version 1.4` のままでも旧版は `licenseId="ACD-1.5"` を作れた。
+  本文の過去の版への参照は識別子の宣言と混同しない。`--identity-self-test` はこの対照を行い、Check 489 からも回す。
+- **`<optional>` / `<alt>` によるマッチング緩和は使わない。** ACD-1.0 §16.4 が
   「識別子は一つの固定テキストを指す」と定めており、変異を許す表現はその設計と矛盾する。
 - Work に添える通知の Full text URL は可変なので、`standardLicenseHeader` では `<alt>` を使う。
 - FREEZE-DATA の表の欠落・重複、不正または重複した出力の pin、既に固定した本文と既存の XML に対する pin 欠落も停止理由。未凍結の新版や、XML をまだ置いていない版の初回生成は引き続き可能。

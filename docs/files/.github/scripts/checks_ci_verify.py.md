@@ -158,3 +158,7 @@ Check 489 から `add_law_snapshot.py --retrieval-self-test` を実行する。�
 - Check 489 は `make_redline.py --identity-self-test` で、本文の版と先行する注記を区別し、欠落・重複・不完全な識別子を拒否する対照を実行する。
 
 - Check 489 は `make_redline.py --change-items-self-test` で、変更一覧の番号付き項目と箇条の境界、後続する注記の除外を対照する。
+
+## 2026-11-30: SPDX の版の同一性
+
+Check 489 から `generate_spdx_license_xml.py --identity-self-test` を実行する。出典のファイル名、Version、任意の Short identifier、指定した版の不一致を止め、本文中の過去の版への参照は許容する。
