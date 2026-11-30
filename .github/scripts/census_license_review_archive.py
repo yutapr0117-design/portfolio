@@ -26,11 +26,12 @@
 import argparse
 import collections
 import os
-import quopri
 import re
 import statistics
 import sys
 import urllib.request
+from email.errors import HeaderParseError
+from email.header import decode_header, make_header
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
@@ -98,20 +99,11 @@ def decode_words(s):
     `license-review` では提出スレッドが 105 → 99 に、返信ゼロが 12 → 10 に見えた。
     **どちらも結論は変えなかったが、数は変えた。**
     """
-    def _q(m):
-        try:
-            return quopri.decodestring(m.group(1).replace("_", " ")).decode("utf-8", "replace")
-        except Exception:  # noqa: BLE001
-            return m.group(1)
-
-    def _b(m):
-        try:
-            return base64.b64decode(m.group(1) + "===").decode("utf-8", "replace")
-        except Exception:  # noqa: BLE001
-            return m.group(1)
-
-    s = re.sub(r"=\?[^?]+\?[qQ]\?([^?]*)\?=", _q, s)
-    return re.sub(r"=\?[^?]+\?[bB]\?([^?]*)\?=", _b, s)
+    try:
+        return str(make_header(decode_header(s)))
+    except (HeaderParseError, LookupError, UnicodeError):
+        # 壊れた符号化は元の件名を残す。payload だけにして別題に変えない。
+        return s
 
 
 def norm(s):
@@ -121,6 +113,17 @@ def norm(s):
 
 
 def main():
+    if sys.argv[1:] == ["--self-test"]:
+        cases = [("For approval: Test License", "For approval: Test License"),
+                 ("=?UTF-8?B?Rm9yIGFwcHJvdmFsOiBUZXN0IExpY2Vuc2U=?=", "For approval: Test License"),
+                 ("Re: =?UTF-8?B?Rm9yIGFwcHJvdmFsOiBUZXN0IExpY2Vuc2U=?=", "For approval: Test License"),
+                 ("=?ISO-8859-1?Q?For_approval:_Caf=E9_License?=", "For approval: Café License"),
+                 ("=?UTF-8?Q?For_approval:_Test_?=\n =?UTF-8?Q?License?=", "For approval: Test License")]
+        for encoded, expected in cases:
+            if norm(encoded) != expected:
+                raise SystemExit(f"self-test failed: encoded subject split into another thread: {encoded!r}")
+        print(f"self-test: {len(cases)} passed")
+        return 0
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true")
     args = ap.parse_args()
