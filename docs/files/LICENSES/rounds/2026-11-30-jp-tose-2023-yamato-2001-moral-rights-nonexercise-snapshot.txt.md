@@ -17,6 +17,8 @@ Japanese court judgments on clauses that waive or promise not to exercise moral 
 
 ## How
 
+トーセ事件の契約相手・約定と、ヤマト事件で留保された利用態様を対照する。「不行使合意が認められた」と書く場合、対象作品、誰に対する合意か、どの行為に及ぶかを併記して草案と比較できる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-30-jp-tose-2023-yamato-2001-moral-rights-nonexercise-snapshot.txt#L15-L25)。草案で対照する箇所は [1.5草案 §2.5](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L176-L194) ／ [1.5草案 §2.6](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L196-L200)。 [発行元の資料](https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92550.pdf)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
