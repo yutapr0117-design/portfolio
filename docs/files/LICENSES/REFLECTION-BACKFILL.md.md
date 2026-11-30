@@ -29,4 +29,4 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/REVISION-PROTOCOL.
 
 ## Audience-specific notes
 
-- **監査人**: 各行の反映先の文書で、その節の番号を grep すれば確かめられる。
+- **監査人**: 各行の反映先で、その節の番号を grep して確かめる。B を名指した場合はその B の見出しに属する範囲へ限定し、別の B にだけある引用は根拠にしない。
