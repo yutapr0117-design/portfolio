@@ -380,12 +380,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 
 > **English:**
 >
-> It is a US convention about conspicuousness for warranty disclaimers and
-> limitations of liability, and it is what every widely used licence does, so the
-> cost of following it is zero and the cost of departing from it is an argument I
-> do not want to have. I do not claim it is required outside the US, and Section
-> 15.4 means that if a jurisdiction disregards it, only the affected provision is
-> reformed or severed.
+> Capitals make the disclaimer and liability language visible in the plain-text copy. Typography alone does not establish enforceability. In ACD-1.4, §15.2 addresses reformation and severance if a provision is held invalid or unenforceable; §15.4 identifies the authoritative language. ACD-1.0 used §15.4 for severance.
 
 ### Q30. §14.2（責任制限が認められない法域）は何をしているのか
 
