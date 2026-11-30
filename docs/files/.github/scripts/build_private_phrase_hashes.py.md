@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/build_private_phrase_hashes.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/rounds/README.md (例外節) / .github/scripts/private_phrase_hashes.txt (一覧) / .github/scripts/checks_license_references.py (Check 492)
 ---
 
@@ -28,6 +28,8 @@ DOSSIER_ARCHIVE_CACHE=<cache> python3 .github/scripts/build_private_phrase_hashe
 `--self-test-sources` は合成資料の一時gitとcacheで登録を実行し、その後に全文をtreeへ戻して、Check 492 が使う
 `read_hashes()` / `tree_hits()` で検出する。単一原文の公開文・既存treeの除外、複数原文とcacheの境界、既存hashの保持も対照する。
 
+対象は Git が追跡する file。既知の7拡張子に加え、UTF-8で復号できNULを含まないfileも読む。`.mjs`・CSS・XML・無拡張子などを拡張子だけで落とさず、検出と登録時の公開文除外で同じ選択を使う。公開 `LICENSES/rounds/` は除外し、名前に `offlist` を含むstubは見る。hash一覧自身と未追跡fileは見ない。
+
 ## Constraints
 
 - 保管済みhashの語分割は `_private_norm` に固定する。逐語引用の比較で数値の符号を保持する変更を、私信hashの入力へ持ち込まない。`+2` / `-2` / `2` の約物の折畳みと、従来の軟改行・`=XX`・挿入URLの扱いは既存キーの互換形式であり、一般の本文の復号規則ではない。作成と Check 492 の `tree_hits` は同じ `keys_of` を使う。
@@ -37,6 +39,8 @@ DOSSIER_ARCHIVE_CACHE=<cache> python3 .github/scripts/build_private_phrase_hashe
 - 本文は repo の外に置く。一覧と誤りの文に本文を出さない。
 - 新しい私信が届いたら stub を置くときに回す。
 - 語を入れ替えた要約は当たらない。見るのは 8 語が同じ順で続く逐語だけである。
+- 追加対象のUTF-8・非NULという判別は、バイナリや他の符号化の中身まで読む保証ではない。既知7拡張子の置換復号は保持し、不正byteやNULの周辺にある従来の検出を弱めない。
+- Check 492 は `_lib_private_scan_probe.py` の28対象・3登録対照も実行する。合成資料だけを一時Gitに作り、本文を戻り値・診断・hash一覧へ出さないことを確かめる。
 
 ## Change impact
 
