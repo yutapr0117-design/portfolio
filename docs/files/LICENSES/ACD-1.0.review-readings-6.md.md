@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-6.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 ---
 
@@ -35,3 +35,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 
 - **審査者**: `REVIEWERS.md` → `review-readings.md` の末尾から辿る。
 - **AI / 後任**: 帯の外の番号を使わない。1,000 行に近づいたら次の file へ分ける。
+
+## 2026-11-30 — 免責の書体と法的な顕著性
+
+大文字の箇所という観察と、法的な conspicuousness の充足の評価を分けた。Washington RCW 62A.1-201(b)(10) の事情全体・合理的な読み手・裁判所の判断という基準を参照し、適用法と実際の表示が未評価であることを明示する。凍結した ACD 本文は変えない。

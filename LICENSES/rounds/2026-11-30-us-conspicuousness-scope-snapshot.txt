@@ -1,0 +1,16 @@
+Source: https://app.leg.wa.gov/rcw/default.aspx?cite=62A.1-201
+Law: Washington Revised Code RCW 62A.1-201
+Articles: 62A.1-201(b)(10) (1 sections below; 2 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-11-30 by legal-review, from the official Washington Legislature page through the web search tool open response.
+Form: NOT A BYTE COPY. Selected text passages as returned by the tool; navigation and unselected text are omitted.
+        The parenthetical note is our paraphrase, not statutory wording. Re-open the Source before relying on exact wording.
+Body-SHA256: 955ae25ab2255a0cf753658b5190086cb69343ff504034188f2d26a8e219417a (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 13.1, 13.2, 14.1, 14.2 (ACD-1.5 draft Sections 8.1, 8.2)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Washington RCW 62A.1-201(b)(10) (Conspicuous: selected phrases) =====
+[1] "based on the totality of the circumstances"
+[2] "Whether a term is "conspicuous" or not is a decision for the court."
+(Note) These are selected phrases, not the whole definition. The surrounding first sentence asks whether a reasonable person against whom the term operates ought to have noticed it. No conclusion about ACD or the applicability of this state's UCC is part of the statute.
