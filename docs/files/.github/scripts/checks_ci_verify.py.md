@@ -81,3 +81,5 @@ Check 489 は `record_read.py --self-test` も回す。読了の更新計画が�
 ## 2026-11-30: 法源を取得した日時
 
 Check 489 から `add_law_snapshot.py --retrieval-self-test` を実行する。取得日時は明示的な入力を UTC に直し、保存時刻で置き換えない。時差で UTC の日付が変わる対照と、時差の無い入力・実在しない日付を止める対照を含む。
+
+**Check 489 の census ヘッダ対照（2026-12-01）**: `census_decision_statements.field` の8 doctestを実行し、From / Date / Subject / Message-ID の合法な表記違いで規則・会話の入力を落とす退行を検出する。外部アーカイブは使わない。
