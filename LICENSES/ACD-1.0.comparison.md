@@ -303,12 +303,18 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 >   teams have already read. This is not, and that is a real adoption cost, not a rhetorical one. A
 >   team familiar with Apache-2.0 would still have to examine the new clause and how it interacts
 >   with the rest; how that effort compares with reviewing ACD would need evidence from adopters.
-> - **No steward, no adoption, no legal review** (`against.md` #1, #4, #10).
+> - **No institutional steward, no demonstrated external adoption, no legal review**
+>   (`against.md` #1, #4, #10). There is an individual steward. This repository applies ACD
+>   (its LICENSE names the version); neither fact establishes institutional support or adoption
+>   by an independent project.
 >
-> **The narrow claim.** If the incumbents amend, ACD-1.0's distinctiveness reduces to two things:
-> **it does not presume that a right exists, and it imposes no condition on anyone.** Whether
-> those two are worth a separate instrument is the proliferation question, and this document
-> does not claim the answer is obvious.
+> **The narrow claim.** If the incumbents add the four features listed above, the three
+> structural differences argued here remain: **no presumption that a right exists; no condition
+> on a recipient's permission to use the Work; and Computational Use defined once for the clauses
+> that use it.** The absence of recipient conditions does not erase the Dedicator's covenants
+> (ACD-1.4 §10.1 excepts that capacity), or the rules for distributing the Dedication as a
+> document (§16.4). Whether those three differences warrant a separate instrument is the
+> proliferation question, and this document does not claim the answer is obvious.
 
 ## 1.38 「なぜ新しいライセンスが要るのか」に、審査者が実際に使っている経験則（2026-07・一次資料）
 
