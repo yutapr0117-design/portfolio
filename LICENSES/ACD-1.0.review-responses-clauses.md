@@ -105,14 +105,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 > **English:**
 >
-> It is not, and an earlier draft of mine did over-claim here — this was
-> corrected before submission. Section 6.2 states that *the Dedicator* makes no
-> reservation. Section 6.3 addresses a reservation made by someone else: the
-> Dedicator withdraws it and disclaims reliance on it "to the fullest extent the
-> Dedicator is able", which Section 2.7 bounds, since the Dedication reaches only
-> rights the Dedicator holds. Where a third party's reservation attaches to
-> material inside the Work, that reservation is not the Dedicator's to withdraw,
-> and Section 11.4 says so in terms for the adjacent case of personal data.
+> ACD-1.4 §6.2 states the Dedicator’s position for its own Covered Rights and patent claims. Section 6.3 distinguishes the power to withdraw a reservation from the Dedicator’s disclaimer of reliance. The disclaimer applies in every case. Another rightsholder’s reservation made under its own rights remains outside the Dedicator’s withdrawal power, even if both parties’ material appears in one dataset.
 
 **Q. §6.2 が扱っているのは仮想の問題ではないのか（誰が signal を置いたかなど、実際に争われるのか）。**
 
