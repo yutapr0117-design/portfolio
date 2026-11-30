@@ -799,6 +799,60 @@ def chair_term_misses(files: list[Path]) -> tuple[int, list[str]]:
     return n, bad
 
 
+
+def triage_identity_misses(text: str) -> list[str]:
+    r"""仕分け表の各 ID は、見出しの範囲の下に一度だけ置かれる。集計が同じでも ID の取り違えを許さない。
+
+    >>> sample = "## A. Topics（A-01〜A-02）\n| A-01 | first |\n| A-02 | second |\n"
+    >>> triage_identity_misses(sample)
+    []
+    >>> any("重複" in error for error in triage_identity_misses(sample.replace("| A-02 |", "| A-01 |")))
+    True
+    >>> any("不足" in error for error in triage_identity_misses(sample.replace("| A-02 | second |\n", "")))
+    True
+    >>> any("範囲外" in error for error in triage_identity_misses(sample.replace("| A-02 |", "| A-03 |")))
+    True
+    >>> any("配置" in error for error in triage_identity_misses(sample.replace("| A-02 |", "## Other\n| A-02 |")))
+    True
+    >>> bool(triage_identity_misses(sample.replace("A-01〜A-02", "A-02〜A-01")))
+    True
+    >>> bool(triage_identity_misses(sample.replace("A-01〜A-02", "B-01〜B-02")))
+    True
+    >>> bool(triage_identity_misses("| A-01 | first |\n"))
+    True
+    """
+    expected, counts, bad, section = set(), {}, [], set()
+    for line in text.splitlines():
+        if line.startswith("## "):
+            section = set()
+            head = re.match(r"^## ([A-Z])\..*[（(]([A-Z])-(\d{2})[〜–-]([A-Z])-(\d{2})[）)]", line)
+            if head:
+                group, first_group, first, last_group, last = head.groups()
+                if group != first_group or group != last_group or int(first) > int(last):
+                    bad.append(f"仕分け表の範囲が不正: {line}")
+                    continue
+                section = {f"{group}-{i:02d}" for i in range(int(first), int(last) + 1)}
+                if section & expected:
+                    bad.append(f"仕分け表の見出しの範囲が重複: {sorted(section & expected)}")
+                expected.update(section)
+        row = re.match(r"^\| ([A-Z]-\d+) \|", line)
+        if row:
+            key = row.group(1)
+            counts[key] = counts.get(key, 0) + 1
+            if key not in section:
+                bad.append(f"仕分け表の配置が範囲外: {key}")
+    if not expected:
+        bad.append("仕分け表の見出しから ID の範囲を読めない")
+    if expected - counts.keys():
+        bad.append(f"仕分け表の ID が不足: {sorted(expected - counts.keys())}")
+    if counts.keys() - expected:
+        bad.append(f"仕分け表の ID が範囲外: {sorted(counts.keys() - expected)}")
+    duplicates = sorted(key for key, count in counts.items() if count > 1)
+    if duplicates:
+        bad.append(f"仕分け表の ID が重複: {duplicates}")
+    return bad
+
+
 if __name__ == "__main__":
     import argparse
 
