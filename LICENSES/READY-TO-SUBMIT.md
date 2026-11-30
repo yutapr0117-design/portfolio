@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READY-TO-SUBMIT.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-discuss・license-review participants / 監査人
-last-updated: 2026-11-27
+last-updated: 2026-11-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.against.md (不利な事実) / LICENSES/ACD-1.0.errata.md (既知の欠陥)
 ---
@@ -168,8 +168,13 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.aga
    別の返信が「**your links are broken**」だった。`REVISION-PROTOCOL.md` ゲート 7b）
 5. **テキストは既に凍結されている**（2026-08-24〜・`LICENSES/FROZEN.md` の存在が凍結を意味し、
    Check 453 が `FROZEN.md` の FREEZE-DATA に列挙した全 file の sha256 を pin する ——**2026-11-01 訂正**: 旧文は「3 file」で、1.1〜1.3 の確定により 9 file になっていた）。**提出時にすることは凍結ではなく、凍結を解かない
-   こと**である。以後の改善は `ACD-1.1` / `ACD-1.2` / `ACD-2.0` という別識別子で行い（**1.1 は 2026-09-17 に確定・凍結済みで、次に出す版は 1.2**。**2026-11-01 訂正**: 1.2 は 2026-10-17、1.3 は 2026-10-25 に確定・凍結し、1.3 をこのリポジトリに適用した。**出す版は申請の日に確定する最新版（いまの作業場は `ACD-1.4-DRAFT.txt`。2026-11-23 に 1.4 も確定し、いまの作業場は `ACD-1.5-DRAFT.txt`）**で、手順は `SUBMISSION-MATERIALS.md` §0）、`ACD-1.0` が指す
-   テキストは動かさない（§16.4 が条文としてもこれを定めている）
+   こと**である。**現在の提出対象は、2026-11-23 に確定・凍結した ACD-1.4**
+   （`ACD-1.0.submission.md` の SUBMISSION-TARGET）であり、提出のためにもう一度確定しない。
+   以後の本文の改善は別識別子の草案（いまは `ACD-1.5-DRAFT.txt`）で行う。新しい草案があることだけでは
+   提出対象を替えず、変更を要する場合の判断と 30 日・6c のゲートは `SUBMISSION-MATERIALS.md` §0 に従う。
+   1.0〜1.4 の凍結本文は動かさない（§16.4 が条文としても名と本文を結んでいる）。
+   **2026-11-30 整理**: 旧文は 1.1〜1.4 の確定履歴に「申請の日に確定する最新版」という指示を重ねていた。
+   確定の履歴は `FROZEN.md`、現在の提出対象と切替の条件は上記の単一ソースで確かめる。
 6. **（未実施）** OSI の**承認申請**は `license-review@opensource.org`（**購読してから投稿**）/
    SPDX は https://tools.spdx.org/app/submit_new_license/
    —— 現在開いているのは `license-discuss` のスレッドであり、**この 6 は行っていない**
