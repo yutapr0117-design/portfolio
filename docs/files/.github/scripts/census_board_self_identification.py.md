@@ -24,6 +24,8 @@ canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2
 
 `python3 .github/scripts/census_board_self_identification.py --self-test-inputs` は、一時cacheと実CLIで正常な抽出・役の行0件・名前の不一致と入力の欠落・不正を12条件で対照する。実在のcacheや役職の記録を変更しない。
 
+`python3 -m doctest .github/scripts/census_board_self_identification.py`
+
 ## Constraints
 
 月次の通の境界は `_lib_mbox_envelope.ENVELOPE` の形を使う。通常アドレスと Mailman の `at` 形式が混在しても、後続の通の役の文を先行する差出人へまとめない。従来の区切り直前のLFを除く動作を保ち、末尾12行の署名帯の分け方は変えない。CIで照らすのは合成の通の境界で、実在の役の件数や在任を判定する検査ではない。
@@ -34,11 +36,15 @@ canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2
 - 一つの通が複数の役名行や帯に現れることがある。出力行の通数の和は総通数ではなく、再収録された同一メールを識別する集計でもない。
 - 対象月が1件も無い場合、月次取得物にmboxの開始が無い場合、通にヘッダと本文の境界が無い場合は、一覧を出す前に終了2で止める。空・HTML・ヘッダと本文の境界を失った通を正常な0件にしない。通が読めて役の行が無い場合や名前のフィルタに当たらない場合は正常な終了0のまま。
 - 実アーカイブの役の件数はCIのCheckにしない（否定の根拠にできないので RED の基準にならない）。Check 489 には入力と終了状態の合成対照だけを接続する。取得物の完全性や役の名乗りの真偽を証明する検査ではない。
+- 送り手は最初のヘッダブロックだけから読み、折り返しと MIME 表示名を復号する。pipermail の `(Name)`、RFC の `Name <address>`、名前のない宛名を保ち、本文の引用にある `From:` を本人の名として使わない。
+- 本人の行の切り分けは `census_decision_statements.own_text` と共通にする。字下げを含む `>` / `|` 引用、`wrote:` の帰属行、Outlook の Original Message または引用ヘッダブロック以後を除く。通常の引用行の後の本人の返信・署名は残す。添付境界も除く。
+- CI に入れない・Check にしない（否定の根拠にできないので RED の基準にならない）。
 
 ## Change impact
 
 - 出力は判断の材料。ドシエの役の文を直すのは、その file の担当（readings は採掘、register はドシエ）。
 - この計算の対照は実 corpus の過大集計を立証しない。既存資料の在任範囲や通数は再測定せず変更しない。
+- 2026-11-30 の修正は送り手と本人の行の対応を保つためのもの。過去の役職判断、集計値、DECIDERS の人名一覧は更新していない。
 
 ## Audience-specific notes
 
