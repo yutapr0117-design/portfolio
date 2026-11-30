@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-09
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.gap-measurements.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -16,6 +16,8 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.gap-mea
 決める側と審査に近い人の発言を、ACD への当たり方と逆側をつけて残し、提出文と register が引けるようにする。
 
 ## How
+
+§1.180・§1.190 の現在の考察は、OSD 10 を同意手順一般の禁止へ広げない。2026-11-30 の訂正で技術中立と ACD §2.3 の設計を分け、当時の引用・発言者・日付と免責の未解決点を保持した。
 
 各節は原文の引用・発言者・日付・ACD への当たり方・逆側・「この節が establish しないこと」を持つ。原文は `rounds/` に置く。§1.xx は `ACD-1.0.*.md` の共有の採番で、Check 471 (f) が衝突を見る。
 
