@@ -1,0 +1,17 @@
+Source: https://uscode.house.gov/us/usc/119-136/t17/s106A/
+Law: 17 U.S.C. §106A, official OLRC text through Public Law 119-136
+Articles: §106A(e)(1), first two sentences (1 sections below; 2 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-11-30 16:56 UTC by legal-review, using search_service open of the official OLRC page.
+Form: Selected verbatim passages from the rendered official text, not a byte copy.
+        The page states that its text contains laws in effect through Public Law 119-136 (22 October 2026).
+        The first two sentences of subsection (e)(1) are reproduced; the omission and our note are marked.
+Body-SHA256: c492999b497ad25257d64bb1d4a2ab83d733de35f4e1de1c4e8bdd57f2f51ac8 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 12.1, 12.2 (ACD-1.5 draft Sections 2.5, 2.6)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §106A(e)(1), first two sentences =====
+"The rights conferred by subsection (a) may not be transferred, but those rights may be waived if the author expressly agrees to such waiver in a written instrument signed by the author."
+"Such instrument shall specifically identify the work, and uses of that work, to which the waiver applies, and the waiver shall apply only to the work and uses so identified."
+(Note) The following joint-work sentence is omitted. These sentences identify conditions for a statutory waiver; they do not decide whether a particular ACD notice satisfies them, or the treatment of its covenant and consent.

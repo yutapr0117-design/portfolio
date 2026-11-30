@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -88,3 +88,6 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 カナダ §8a の最初の公表の分類は、別の AI が Justice Laws の s. 14.1(1)・s. 3(1) を読んだと書く記録で、足場（Covered Rights か Moral Rights か）は法律家への問い 1・3 に残す。逆側の「献呈した Work は普通公表済みで §12.1 が放棄するので結果はほぼ同じ」も同じ段に残す。
 
 §5d の2000年の放棄に関する見通しを、その後の第9巡回区の判断へ照合した。2020年の費用の判断、2019年の非先例の本案判断と、ACDへの未解決の適用を分ける。
+
+## 2026-11-30 — VARA の方式と個別の適用書面
+無署名の公開だけの場合と、著作者の署名通知等がある場合を分けた。署名に加えて作品・用途の具体的特定を要すること、covenant の形式を採れば法定要件の外になるかは未確認であることを、法域別解説・反対論・読書記録で揃えた。
