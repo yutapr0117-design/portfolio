@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+契約拒絶後に §365(n) を援用する事例では、まず §101(35A) の列挙に対象の権利が入るかを確認する。商標を含む製品でも、草案が許諾する著作権・特許と、§6.2 が扱う商標を一括で分類しない。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-us-11-usc-101-35a-intellectual-property-snapshot.txt#L13-L19)。草案で対照する箇所は [1.5草案 §6.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L309-L312) ／ [1.5草案 §7.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L352-L354)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
