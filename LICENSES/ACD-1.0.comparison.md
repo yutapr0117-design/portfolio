@@ -87,12 +87,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 >
 > **ACD-1.0 is fungible in exactly that sense, and this is checkable rather than argued.** §10.2
 > states a recipient need not give attribution or reproduce any notice; §4.3 attaches no condition to the licence and §10.1 imposes none
-> upon You in respect of the Work, other than in Your capacity as a Dedicator. *(2026-11-29: matched to the ACD-1.4 text.)* So the two costs a new licence usually imposes — compatibility analysis
-> and notice bookkeeping — are near zero here, in both directions: code under ACD-1.0 combines
-> into a 0BSD project and the reverse, with nothing to track. **That is the honest answer to
-> "why another one": not that it is better in the category, but that the category's cost of
-> admitting an entry is unusually low**, and the three subjects above are absent from the
-> incumbent.
+> upon You in respect of the Work, other than in Your capacity as a Dedicator. *(2026-11-29: matched to the ACD-1.4 text.)* This removes an ACD notice-retention step when redistributing covered code. Comparing components, checking which rights were dedicated and documenting third-party terms can still take work. This comparison contains no measurement of that cost. The evidence supports a narrower point about combining covered code without carrying an ACD notice.
 >
 > **It cuts against us as well, and the same sentence carries both edges.** If combining is free
 > and nothing must be carried, then an author who wants ACD-1.0's four properties for *their own*
