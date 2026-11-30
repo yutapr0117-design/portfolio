@@ -71,13 +71,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > A choice-of-law clause in a unilateral grant that takes effect without
 > acceptance (Section 2.3) would be asserting a term the recipient never agreed
 > to, and would invite the argument that acceptance was needed after all.
-> Section 15.3 therefore specifies no governing law and no forum, so the
-> instrument is read under the law each jurisdiction in which the Work is used
-> applies (ACD-1.0's §15.7 said it was "intended to operate under the law of each
-> jurisdiction in which the Work is used, according to that law"; ACD-1.4 says only
-> the first half). That is also how CC0 and the Unlicense behave in
-> practice. Section 15.2 handles the consequence — per-jurisdiction reformation
-> and severance.
+> Section 15.3 specifies no governing law and no forum. The ACD-1.4 text ends there. Determining the applicable law for a particular issue requires a separate analysis. Section 15.2 describes how the text treats a provision held invalid or unenforceable in a jurisdiction.
 
 **Q. §16.4 は本文の改変を禁じている。ライセンス文書自体が自由でないのは矛盾では。**
 
