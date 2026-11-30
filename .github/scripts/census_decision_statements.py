@@ -13,10 +13,10 @@
 `rules`: 下の DECIDERS の差出人の本文から、承認や適合について規則の形をした文を
 抜き出す。`reviewer-positions.md` §1.140 はこの出力を読んだ記録である。
 
-`threads`: 同じ差出人が発言したスレッドのうち、ドシエの分析文書に 8 語連鎖が
-ほとんど現れず、`LICENSES/rounds/` に逐語で置いた通の件名にも無いものを並べる。
-未読の候補であって、未読の証明ではない。rounds の件名で除いた数も出すので、AS-OF の
-「未読スレッドの残り」を手で数え直さずに済む。
+`threads`: 決める側の語数と通数の閾値を満たし、ドシエとの 8 語連鎖の一致が少ない会話を候補にする。
+固定済みの候補は残し、同じ通数・語数の条件を満たす読了済みの会話も、語連鎖が増えただけでは外さない。
+読了は READ-THREADS の記録から数える。rounds に通があるだけでは読了にせず、
+「rounds に在るが READ-THREADS に無い」候補を別に出す。未読の候補であって、未読の証明ではない。
 `threads` は隣に `<out>.unquoted-decider.json` も出す (2026-11-15): 候補の外 (会話全体のドシエ一致が閾値以上) の
 会話のうち、決める側の通で、その通単独ではドシエに 8 語連鎖が 1 つも無いもの (40 語以上) を会話ごとに並べる。
 **「引いていない」であって「読んでいない」ではない** —— 読んでも引かなかった通も出る。母数 (候補・読了・AS-OF の数) は
@@ -311,7 +311,16 @@ def strip_subject_history(subject):
 
 
 def subject_key(subject):
-    s = re.sub(r"=\?[^?]+\?[qQbB]\?[^?]*\?=", " ", subject)
+    """MIME 件名を復号してから返信・リストの印を除く。符号化された語を捨てない。
+
+    >>> subject_key('[License-review] =?utf-8?q?For_Approval_=E2=80=93_CERN_OHL?=')
+    'For Approval – CERN OHL'
+    >>> title_key('=?utf-8?b?TGljZW5zZSByZXZpZXc=?=') == title_key('License review')
+    True
+    >>> subject_key('Re: [License-review] Plain subject')
+    'Plain subject'
+    """
+    s = decode_sender(subject)  # From と同じ MIME ヘッダの復号を使う。
     s = re.sub(r"^((\[[^\]]*\]|Re:|RE:|Fwd:|FW:|Aw:|AW:)\s*)+", "", s)
     s = strip_subject_history(s)
     s = re.sub(r"^((\[[^\]]*\]|Re:|RE:)\s*)+", "", s).strip()
@@ -599,11 +608,24 @@ def inventory_selftest_errors():
     return failures
 
 
+def conversation_span(group):
+    """日付不明の通を末尾へ足しても、読める最後の時刻を失わない。
+
+    >>> when = _when('Mon, 01 Jan 2024 12:00:00 +0000')
+    >>> conversation_span([(when, 'Mon, 01 Jan 2024 12:00:00 +0000'), (None, 'unknown')])
+    ('2024-01-01', datetime.datetime(2024, 1, 1, 12, 0, tzinfo=datetime.timezone.utc))
+    >>> conversation_span([(None, 'unknown')])
+    ('unknown', None)
+    """
+    return _iso(group[0][1]), max((message[0] for message in group if message[0] is not None), default=None)
+
+
 def conversations():
     """件名 key ごとに通を時刻順に並べ、通と通の間が GAP_DAYS を越えるところで会話に切る (2026-11-11・portfolio-00 と
     決めた)。件名だけでまとめると、年をまたいで同じ件名の別の会話が 1 本になり、1 つを読むと別の会話まで読了に数えて
     未読を少なく出していた (候補の件名 778 本のうち 48 本が複数の会話を含み、23 本は読了と記録されていた)。
-    戻り値は {key: [(会話の最初の通の日付 ISO, 最後の通の時刻, [通…])]}。日付の読めない通は最初の会話に入れる。"""
+    戻り値は {key: [(会話の最初の通の日付 ISO, 最後に読める通の時刻 (全通不明なら None), [通…])]}。
+    日付の読めない通は最初の会話に入れる。"""
     by_key = collections.defaultdict(list)
     for fname, head, body in messages():
         title = subject_key(field(head, "Subject"))
@@ -625,7 +647,7 @@ def conversations():
         undated = [x for x in v if not x[0]]
         if undated:
             (groups[0] if groups else groups.append([]) or groups[0]).extend(undated)
-        convs[key] = [(_iso(g[0][1]), g[-1][0], g) for g in groups]
+        convs[key] = [(*conversation_span(g), g) for g in groups]
     return convs
 
 
@@ -707,7 +729,7 @@ def threads(out):
         if not cs:
             return None
         hit = next((c for c in cs if c[0] == date), None) or next(
-            (c for c in cs if c[0] <= date <= c[1].date().isoformat()), None)
+            (c for c in cs if c[1] is not None and c[0] <= date <= c[1].date().isoformat()), None)
         return hit[0] if hit else None
 
     read, off = set(), []
