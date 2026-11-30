@@ -56,7 +56,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > | **0BSD** | none | no | no | no | no | no | no |
 > | **Unlicense** | none | no (silent) | no | no | dedication form only | no | the dedication only (*"to the detriment of our heirs and successors"*) |
 > | **CC0** (not approved) | none | **expressly excluded** | no | no | dedication form only | waived where possible | the waiver only (*"to the detriment of Affirmer's heirs and successors"*) |
-> | **Apache-2.0** | notice, NOTICE file | yes, limited to claims necessarily infringed | no | no | no | no | no |
+> | **Apache-2.0** | redistribution terms in §4(a–d); §4(d) requires relevant attribution notices when the Work includes NOTICE and a derivative is distributed; several display locations are permitted ([text](https://opensource.org/license/apache-2.0)) | yes, limited to claims necessarily infringed | no | no | no | no | no |
 > | **ACD-1.0** | none | yes, reaching computational use, models and outputs (§8.4) | yes, affirmatively (§6) | expressly declines to make one (§6.2) | §9 makes permissions independent of subsistence | §12.1 waiver, §12.2 covenant where waiver is impossible | §2.8, §12.4 |
 >
 > **What ACD-1.0 adds, stated as narrowly as it can be.** Four things, and only four: a patent
