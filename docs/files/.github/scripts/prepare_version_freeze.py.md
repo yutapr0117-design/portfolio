@@ -64,6 +64,8 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 
 `rehearse_version_freeze.py` が週次でこの道具を確定まで回す。残る RED の一覧を変えたら、同じ file の `EXPECTED` も合わせる。
 
+拒否の道の段 6b は `submission_gate.rejection_problems` と共通で、stub の実在と在庫、未来でない拒否日、拒否以後の一意の `proceed` 決定を確かめる。凍結前と凍結済み版の提出前で、根拠の要件を変えない。
+
 ## Change impact
 
 §0.13 の型を変えたら `frozen_header` を合わせる。記述子の形を変えたら `descriptor` を合わせる。schema 2 から作る次版も `statusAtFixing.date` を今回の確定日にし、旧版の条番号を含む説明文を持ち越さない。外部の承認・掲載・法的レビューの状態は次版へ推定して引き継がず、前版で真になっていれば状態の確認を求めて止まる。
