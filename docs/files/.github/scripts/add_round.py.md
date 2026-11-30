@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 4. `docs/files/` の mirror の雛形を `--what` / `--why` で書く。
 5. `rounds/INVENTORY-*.md` の年の帯に合う在庫表へ、日付の位置で 1 行差し込む。
 6. 新しい 2 file を `git add` し、`sync_stated_counts.py --apply` でドシエの語数・件数を同期する。
+5. `rounds/README.md` の在庫表に、日付の位置で 1 行差し込む。
+6. 新しい写し・mirror と、行を追加した在庫表の分冊を `git add` し、`sync_stated_counts.py --apply` で runbook §9 の追跡ファイルの数を書き直す。
 
 `--dry-run` は何も書かない。
 
@@ -55,6 +57,9 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 ## Constraints
 
 - 通は丸ごと置く（`kept whole`）。引用も末尾の空白も切り詰めない。選んだ通の byte 列をそのまま連ねて保存する。既存の受領文は書き換えない（2026-11-15 の時点で、既存 61 件の約半数は末尾の長い引用を切り詰めて置いていた。道具が置く通と形が違うのはそのため）。
+- `--self-test` は一時gitで写し・mirror・在庫行が同じindexに入り、無関係な変更をstageせず、dry-runが保存しないことを確認する。外部取得なしで Check 489 でも実行する。
+
+- 通は丸ごと置く（`kept whole`）。引用を切り詰めない。既存の受領文の約半数は、末尾の長い引用を切り詰めて置いている。道具が切り出す通は、末尾の空白を除けば月の写しの通と同じである（既存 61 件のうち、通が丸ごとの 30 件で照合した）。
 - 置く先が既に在れば止まる。上書きしない。
 - 引用の印が無い文の帰属までは機械では決めない。選んだ通と前後の文脈を読んで出典にする。
 - 引用で 1,000 行を越える通は、置かずにアーカイブの月を引く（rounds/README 規則 6）。その判断は人が行う。
