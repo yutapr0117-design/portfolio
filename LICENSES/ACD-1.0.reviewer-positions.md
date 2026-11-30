@@ -715,7 +715,7 @@ Piana 氏 2018-10-17: *"A license must be approved for its text, not for its con
 
 ### 法域（B4・B8）
 
-ドイツの弁護士 Till Jaeger 氏の見解を、Chestek 氏が本人の許可を得てリストへ載せた（2020-05-19・Unlicense）: *"Under German law the Unlicense would work as a license."*、*"it is the prevailing opinion that even without such license language a public domain dedication needs to be interpreted as a license without license conditions (but moral rights still apply)."* 委員会の理由書の *"The lawyers who opined"* の 1 人である。1 人の見解で、1 法域である。
+ドイツの弁護士 Till Jaeger 氏の見解を、Chestek 氏が本人の許可を得てリストへ載せた（2020-05-19・Unlicense）: *"Under German law the Unlicense would work as a license."*、[*"it is the prevailing opinion that even without such license language a public domain dedication needs to be interpreted as a license without license conditions (but moral rights still apply)."*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-1of6.txt#L549-L551) 委員会の理由書の *"The lawyers who opined"* の 1 人である。1 人の見解で、1 法域である。
 
 ### 一般的な規則の移り変わり
 
