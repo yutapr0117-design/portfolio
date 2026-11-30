@@ -162,7 +162,7 @@ to it to that extent"*（1.4・1.0 は *"A transferee takes subject to them"*）
 
 **問い**: 著作権は譲渡も放棄もできないのではないか。作者が考えを変えたら取り戻せるのでは。
 
-**本文の手当て**: §3.3 / §4.4（§3 が効かなくても**通常のライセンス**が残る）/ §2.2（撤回不能の
+**本文の手当て**: §3.3 / §4.4（§3 の成否を条件とせずに**通常のライセンス**を与える）/ §2.2（撤回不能の
 意思表明）/ §2.5（**信頼が目的であり、方式や約因の欠如を理由に撤回できる・無効と主張せず、法域が効果を与える限り禁反言で縛られる**）/
 §15.4（最小限に改め、改められなければその法域に限り切り離す）。
 
@@ -175,10 +175,10 @@ to it to that extent"*（1.4・1.0 は *"A transferee takes subject to them"*）
 一般に認めず、無効な条項は縮められるのではなく脱落する、と理解されている。つまり
 **この法域では①が使えない可能性がある**。
 
-ただし結論は変わらない。②の severance が残り、**§4.4 によりライセンスは §3 から独立**なので、
-§3 がドイツで脱落しても **§4 は無傷で、利用者は通常の撤回不能・無償・無条件のライセンスを
-持つ**（ただし下の 42 条の撤回を除く）。①が使えないことが効くのは「§3 を部分的にでも生かせるか」という場面に限られ、
-利用者が持つものは変わらない。
+本文は①が使えない場合に②の severance を置き、**§4.4 でライセンスを §3 から独立して与えている**。
+これは §3 の成否を §4 の許諾の条件にしていないという設計であって、ドイツ法上も §4 が無傷で残ると
+確認したものではない。切り離しの効力、許諾の成立・拘束力、下で扱う法定の撤回をそれぞれ確かめる必要がある。
+①が使えない場合にも利用者の地位が変わらないと、この条項だけから結論することはできない。
 
 **確立していないこと（追加）**: そもそも ACD-1.0 が標準約款（AGB）に当たるかが不明である ——
 対価も交換もなく、相手方に条件を課す当事者もいない一方的な付与だからである。当たらなければ
@@ -188,9 +188,9 @@ Reduktion の制限もそのままには及ばない。**どちらであるか�
 ドイツの弁護士 Till Jaeger 氏の見解を本人の許可を得てリストに載せた（`rounds/2020-05-license-review-unlicense-veto-observed.txt`・
 `ACD-1.0.reviewer-positions.md` §1.140 の「法域」）: *"Under German law the Unlicense would work as a license."*、
 *"it is the prevailing opinion that even without such license language a public domain dedication needs to be
-interpreted as a license without license conditions (but moral rights still apply)."* この読みなら、§3 の
-surrender はドイツでも少なくとも §4 と同じ作用（条件の無い許諾）に読まれ、上の「§3 が脱落しても §4 が残る」
-より強い。**逆側**: 1 人の見解で、Unlicense についてのものである。人格権は残る（§12 の領分）。同じ通で、
+interpreted as a license without license conditions (but moral rights still apply)."* この読みを ACD にも当てはめれば、§3 の
+surrender を条件の無い許諾として読む道がある。ただし、それは §4.4 の本文上の独立性だけから出る結論ではない。
+**逆側**: 1 人の見解で、Unlicense についてのものである。人格権は残る（§12 の領分）。同じ通で、
 権利者の決定以外の理由で公有の作品（公的機関の作品）には当てはまらないとも述べている。
 
 **取り戻しの条文（2026-11-08 追記・gesetze-im-internet.de で原典）**: 「作者が考えを変えたら取り戻せる
@@ -209,15 +209,16 @@ verzichtet werden. Seine Ausübung kann nicht ausgeschlossen werden."* と定め
 
 > **English:**
 >
-> In a system where copyright cannot be alienated and abandonment is generally regarded as
-> ineffective, Section 3 does not achieve a surrender. Section 4 is unaffected — it does not
-> wait for Section 3 to fail (Section 4.4) — so what the user has is an ordinary irrevocable,
-> royalty-free, condition-free licence: the same thing a permissive licence would give them.
-> Like any licence of a German work, it remains subject to the author's statutory recall for
+> Section 4.4 grants a licence independently of whether Section 3 achieves a surrender.
+> That is a statement about the text: it does not establish that severance preserves the
+> licence, or that the licence is valid and irrevocable under German law. Its formation and
+> effect remain subject to the unresolved questions in this section. An effective licence
+> remains subject to the author's statutory recall for
 > changed conviction (section 42 of the UrhG), which cannot be waived in advance and takes effect once the
 > holder is compensated or, if the holder does not reply to the author's notice in time, when that period ends (see the German paragraph above); a permissive licence is in the same position.
-> Section 5 sits underneath as a covenant. Section 2.5 addresses the "no consideration, no
-> formality" attack directly by stating that reliance is the purpose, not a side effect.
+> Section 5 is a separate covenant. Section 2.5 addresses the "no consideration, no
+> formality" objection by stating that reliance is the purpose, not a side effect. Neither
+> provision by itself establishes the enforceability of the promised protection.
 
 ---
 
