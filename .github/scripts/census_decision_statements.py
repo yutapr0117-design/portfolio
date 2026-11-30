@@ -225,7 +225,29 @@ def messages():
 
 
 def field(head, name):
-    m = re.search(rf"^{name}: (.*(?:\n[ \t].*)*)", head, re.M)
+    r"""ヘッダ名の大小文字・コロン後の空白・折返しに依らず同じ欄を読む。
+
+    RFC 5322 §§2.2.3 / 3.6 / 4.5 の構文。本文や X-From は From ではない。
+
+    >>> field("from:Bruce Perens\nSubject: Test", "From")
+    'Bruce Perens'
+    >>> field("FROM:\tBruce Perens", "From")
+    'Bruce Perens'
+    >>> field("From:\n Bruce Perens", "From")
+    'Bruce Perens'
+    >>> field("From : Bruce\r\n\tPerens", "From")
+    'Bruce Perens'
+    >>> field("date:Mon, 01 Jan 2024 00:00:00 +0000", "Date")
+    'Mon, 01 Jan 2024 00:00:00 +0000'
+    >>> field("message-id:<one@example.test>", "Message-ID")
+    '<one@example.test>'
+    >>> field("X-From: Other\nSubject: Test\n\nFrom: Bruce Perens", "From")
+    ''
+    >>> field("Subject: First\n continuation\nDate: Later", "Subject")
+    'First continuation'
+    """
+    header = head.replace("\r\n", "\n").split("\n\n", 1)[0]
+    m = re.search(rf"^{re.escape(name)}[ \t]*:[ \t]*(.*(?:\n[ \t].*)*)", header, re.M | re.I | re.ASCII)
     return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
 
 
