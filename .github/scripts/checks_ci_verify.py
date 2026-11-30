@@ -756,6 +756,10 @@ def run(ctx):
     _bad489 += snapshot_write_selftest_errors()
     from fetch_osi_watch import summary_selftest_errors
     _bad489.extend(summary_selftest_errors())
+    import doctest as _dt489
+    import _lib_rounds_inventory as _inventory489
+    if _dt489.testmod(_inventory489).failed:
+        _bad489.append("在庫へ追加する4列1行と日付の対照が失敗")
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),

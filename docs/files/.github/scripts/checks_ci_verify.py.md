@@ -232,6 +232,8 @@ Check 489 は `record_read --self-test-population` の5対照で、写しの増�
 Check 489 は `add_round.py --output-self-test` で、受領文または mirror の既存ファイル・切れた symlink・出力先ディレクトリ・欠けた親を、最初の書込み前に検出することも確認する。
 Check 489 は mutation runner の中断対照も実行する。`mutation_interrupt_selftest.py` は一時 repository の一時ソースだけを変更し、SIGTERM / SIGINT の後に子検査が停止してから復元されることを確認する。
 
+Check 489 は在庫への追加行の doctest も回す。4列の1行、日付キーとの一致、pipe のエスケープを照合し、書込み前の下見と本書込みが同じ入力規則を使うことを守る。
+
 ### For AI agents（次担当）
 - 役割タグ: `check-split`, `ci`, `verify-chain`, `phase30`
 - 残ターゲット（freevars4-clean）: 341-343(3) / 349(1) / 357-359(3)。以降は ctx-enrich（style/html glob）か helper 同梱が必要（handoff §0 参照）。
