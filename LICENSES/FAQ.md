@@ -403,7 +403,7 @@ Dedicator は権利を持つ限りの者なので、日本・米国の職務著�
 
 **Application (ACD-1.4).** A distributor is asked to prove that no third party owns the code and offers the ACD notice as its sole proof. What does the notice establish? The operative grants address rights the Dedicator holds or may hold. Section 13.2 expressly disclaims a warranty of ownership, effectiveness or non-infringement. Proof of a rights chain is a separate evidentiary task. [§13.2](ACD-1.4.txt#L574-L577)
 
-**適用例（ACD-1.4）**　納品時に「第三者がコードの権利を持っていない証拠」を求められた場合、ACDの通知だけでは答えにならない。§13.2 は、適用者が権利を持つことも、利用が第三者の権利を侵害しないことも保証していない。権利の来歴を示すには、作者や譲渡の記録など、通知とは別の資料が要る。
+**適用例（ACD-1.4）**　納品時に「第三者がコードの権利を持っていない証拠」を求められた場合、ACD の通知だけでは答えにならない。§13.2 は、適用者が権利を持つことも、利用が第三者の権利を侵害しないことも保証していない。権利の来歴を示すには、作者や譲渡の記録など、通知とは別の資料が要る。
 
 ---
 
@@ -440,7 +440,7 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 
 **Application (ACD-1.4).** An editor dedicates the index and selection of a catalogue. Does that also dedicate each image supplied by an outside photographer? The compilation and the underlying images are separate objects of rights. Identify the material the notice covers, then identify each right the editor actually holds. A compilation-level notice supplies neither the photographer's ownership nor their consent. [§1.3](ACD-1.4.txt#L79-L82) [§2.7](ACD-1.4.txt#L184-L188)
 
-**適用例（ACD-1.4）**　写真目録の索引と写真の選択に編集者がACDを適用しても、外部の写真家が持つ個々の写真の権利には及ばない。写真を再利用するには、まず通知がどの素材を指すか（§1.3）、次にその素材について編集者がどの権利を持つか（§2.7）を確認する。
+**適用例（ACD-1.4）**　写真目録の索引と写真の選択に編集者がACDを適用しても、外部の写真家が持つ個々の写真の権利には及ばない。写真について判断するには、まず通知がどの素材を指すか（§1.3）、次にその素材について編集者が実際に持つ権利はどれか（§2.7）を確認する。目録に付けた通知は、写真家の権利の帰属も写真家の同意も与えない。
 
 ### A23. 派生物に別のライセンスを付けてよいか。逆に、他人の貢献はどう扱われるか
 
@@ -481,7 +481,7 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 
 **Application (ACD-1.4).** A project invites three contributors to a private repository that offers the Work with an ACD notice. Is a patch excluded just because the public cannot see the repository? The definition includes a recipient that offers the Work to those invited to contribute. A patch sent for inclusion can qualify there. A private note offered solely for discussion is expressly excluded even if sent to the same repository. [§1.9](ACD-1.4.txt#L121-L128)
 
-**適用例（ACD-1.4）**　招待した開発者にACDの通知付きで作品を提供している場合、その開発者が取り込みを意図して送ったパッチは、リポジトリが非公開でも §1.9 の Contribution に該当しうる。同じ場所に送った資料でも、議論だけを目的とするものや、寄与ではないと明示したものは定義から除かれる。
+**適用例（ACD-1.4）**　提出先（Dedicator またはリポジトリ）が招待した開発者に ACD の通知付きで作品を提供している場合、その開発者が取り込みを意図して送ったパッチは、リポジトリが非公開でも §1.9 の Contribution に該当しうる。同じ場所に送った資料でも、議論だけを目的とするものや、寄与ではないと印したものは定義から除かれる。
 
 ### A24. 「無保証・免責」は、消費者保護法のある国でも本当に効くのか
 
@@ -512,7 +512,7 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 
 **Application (ACD-1.4).** The Dedicator asserts a covered patent contrary to §8.6 and invokes the general limitation of liability. Does §14 answer every damages question in its favour? Section 14.2 excludes liability for assertion or exercise in breach of specified covenants from the limitation, expressly listing §8.6. The carve-out removes that limitation. It does not determine breach, loss or the remedy available in a jurisdiction. [§14.2](ACD-1.4.txt#L594-L599)
 
-**適用例（ACD-1.4）**　適用者が §8.6 の約束に反して特許を行使した場合、§14.2 により、その行使に伴う適用者の責任には §14 の責任制限が及ばない。実際に違反があったか、どんな損害が生じ、どの救済を受けられるかは、別途判断する。
+**適用例（ACD-1.4）**　適用者が §8.6 の約束に反して §8.1・§8.4 が届く特許請求項を主張した場合、§14.2 により、その行使に伴う適用者の責任には §14 の責任制限が及ばない。§14.2 は、違反があったか、どんな損害が生じたか、その法域でどの救済が得られるかまでは決めない。
 
 ### A25. 研究・教育で使いたい。引用は要るのか、論文やデータセットに含めてよいか
 
@@ -666,7 +666,7 @@ Dedicator が与えうるものではなく、本 Dedication はそれを与え�
 
 **Application (ACD-1.4).** A hosting provider adds a default no-training header to every response. Does that alone establish a reservation by the Dedicator of the Dedicator's rights? Section 6.2 addresses the signal whoever placed it, within the Dedicator's rights. The provider could separately hold a right of its own. Whether it exercised that right and whether the Dedicator can withdraw anything are separate questions. [§6.2](ACD-1.4.txt#L338-L346) [§6.3](ACD-1.4.txt#L348-L355)
 
-**適用例（ACD-1.4）**　配信事業者が既定で付ける学習拒否ヘッダーは、§6.2 により、ACD適用者自身の権利留保を示すものとは読まない。配信事業者が自ら持つ権利を行使して留保した場合、§6.3 はその留保を取り消す権限を適用者に与えていない。
+**適用例（ACD-1.4）**　配信事業者が既定で付ける学習拒否ヘッダーは、§6.2 により、適用者の Covered Rights と特許請求項に関する限り、Reservation とは読まない。配信事業者が自ら持つ権利を行使して留保した場合、適用者にはそれを撤回する力が無く、§6.3 もその力を与えようとしない。依拠しない旨の宣言はこの場合も与えられる（§6.3）。
 
 ### A30. 適用した本人が、同じ作品を別のライセンス（GPL・商用ライセンス等）でも配ってよいか
 
@@ -700,7 +700,7 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 **Application (ACD-1.4).** A distributor wants to authorize its production contractor before the contractor receives any copy. Does ACD require every authorization to pass through the original author? The Covered Rights licence is expressly sublicensable and transferable. A recipient exercising permission can also have rights directly from the Dedicator. Identify which route is being invoked and the rights that the Dedicator held in the first place. [§4.1](ACD-1.4.txt#L222-L224)
 
-**適用例（ACD-1.4）**　配布者が作業を委託するとき、§4.1 の Covered Rights の許諾は再許諾も移転も認めている。委託先が配布者から再許諾を受ける場合と、受領者として適用者の許諾を直接行使する場合のどちらかを確認する。いずれも出発点は適用者が持つ権利である。
+**適用例（ACD-1.4）**　配布者が作業を委託するとき、§4.1 の Covered Rights の許諾は再許諾も移転も認めている。委託先が配布者から再許諾を受ける場合と、自ら許しを行使する者（§1.6・§4.6 の You）として適用者の許諾を直接行使する場合のどちらかを確認する。いずれも出発点は適用者が持つ権利である。
 
 ### A31. モデルの重みを営業秘密として守ってきた。ACD を付けて公開すると、営業秘密はどうなるのか
 
@@ -745,7 +745,7 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 **Application (ACD-1.4).** A company practices a patent claim in the dedicated tool and in an unrelated device. Does coverage of the first use clear the second? Section 8.3 ties coverage to the acts described by §§8.1 and 8.4. Identify the product, feature and act for each use. A claim number shared by the two examples cannot substitute for that analysis. [§8.3](ACD-1.4.txt#L407-L409)
 
-**適用例（ACD-1.4）**　ACDのツールと無関係な装置の双方で同じ特許請求項を実施しても、ツールについての許諾だけで装置の実施まで許諾されたとは判断できない。§8.3 に従い、それぞれの製品のどの機能について、どの行為が §8.1 または §8.4 に該当するかを確認する。
+**適用例（ACD-1.4）**　ACD を適用したツールと無関係な装置の双方で同じ特許請求項を実施しても、ツールについての許諾だけで装置の実施まで許諾されたとは判断できない。§8.3 に従い、それぞれの製品のどの機能について、どの行為が §8.1 または §8.4 に該当するかを確認する。
 
 ### A33. ACD のファイルのタグを残したまま手を入れた。自分の改変分まで ACD になるのか
 
