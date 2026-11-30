@@ -269,7 +269,7 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 **なぜ商標ではなく条文で守るのか**: 商標は登録・維持・行使のコストを steward に課し、**§13.3 が保守義務を負わないと述べているのと整合しない**。§16.4 なら、守る主体が消えても条文としての意味は残る。
 
-*前の版*: 1.0〜1.3 の §16.4 は、その版の名と識別子だけを守り、Steward の定義（§16.5）が無かった。
+*前の版*: 1.0 の §16.4 は、その版の名と識別子 ACD-1.0 だけを守り、Steward の定義が無かった（1.0 の §16.5 は訳の条）。1.1〜1.3 の §16.4 は既に「ACD-N」「ACD-N.N」の形の識別子の族を守り、§16.5 で Steward を定義していた（2026-11-30 訂正: 旧文は 1.0〜1.3 をまとめて 1.0 の形で書いていた）。1.4 は、名を含む名と、大文字小文字を問わない識別子へ広げた（errata E76・E77）。
 
 **Application (ACD-1.4).** A new repository administrator publishes a changed licence document using the ACD name. Does gaining repository permissions confer stewardship? Section 16.5 identifies the original publisher and any last assignee appointed by the then holder. Repository access alone does not establish such an assignment. Even the Steward's exception reaches only a new version under a version number and identifier that no earlier text has borne, drafts identified as such aside (§16.4). [§16.5](ACD-1.4.txt#L691-L694) [§16.4](ACD-1.4.txt#L669-L689)
 
