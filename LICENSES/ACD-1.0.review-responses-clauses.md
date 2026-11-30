@@ -90,7 +90,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > the Dedicator's intent, which matters for construction under Section 15.1, and
 > it identifies the successors and transfers within §2.8. The text alone cannot show when a transferee learned of the dedication or whether a recipient relied on it. Section 2.9 addresses insolvency; ordinary assignments are separately covered by §2.8.
 
-**2026-11-28 追記 — 米国の譲受人に対する優先は、署名のある書面が要る（`QUESTIONS-FOR-COUNSEL.md` 問 1 (j) の材料）**: 17 U.S.C. §205(e)（別の AI Muse は uscode.house.gov で文言を確かめたと書く。写しは `rounds/` に無く、我々は照合していない）は、非独占の許諾が後の著作権の譲渡に優先するのは、その許諾が *“a written instrument signed by the owner of the rights licensed”* で示され、かつ譲渡の前に取られたか、譲渡の記録の前に善意で通知なく取られた場合に限ると定める。ACD-1.4 §16.1・§16.2 の通知だけの適用（署名なし）はこの形式を満たさない。したがって §2.8 の *“to the fullest extent the law permits”* は、この点では §205(e) の要件を当該書面・事実で示せない。譲受人に対する他の抗弁、承継人の約束、禁反言の可否は別問題である。
+**2026-11-28 追記 — 米国の譲受人に対する優先は、署名のある書面が要る（`QUESTIONS-FOR-COUNSEL.md` 問 1 (j) の材料）**: [17 U.S.C. §205(e)](https://www.copyright.gov/title17/92chap2.html)（2026-11-30 に著作権局の掲載から逐語の片で取った写し `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt` に当てた。それまでは別の AI Muse が uscode.house.gov で確かめたと書くだけで、我々は照合していなかった）は、非独占の許諾と競合する著作権の譲渡との優先を定める。その法定の要件は、許諾が *“a written instrument signed by the owner of the rights licensed or such owner’s duly authorized agent”* で示され、かつ譲渡の実行前に取得したか、譲渡の記録前に善意で譲渡を知らずに取得したこと。後者は語の上で、許諾を取得した時点で既に実行されていた譲渡にも当たる（前者が実行の前の許諾を扱うので）。条文は *“prevails … if”* と書き、優先の十分な条件を述べる（それ以前のこの段の「限る」は条文より強かった）。条文の照合は ACD への適用を確立するものではない。ACD-1.4 §16.1・§16.2 の通知だけの適用（署名なし）はこの形式を満たさない。したがって §2.8 の *“to the fullest extent the law permits”* は、この点では §205(e) の要件を当該書面・事実で示せない。譲受人に対する他の抗弁、承継人の約束、禁反言の可否は別問題である。
 
 米国著作権局は、放棄をうたう宣誓供述書・宣言・陳述・その他文書を記録する（Compendium of U.S. Copyright Office Practices, 3rd ed., §2311 *“Abandonment”*。2026-11-29 に portfolio-7e が chapter 2300 の PDF を取ると本文を抽出できず、Muse は Wikisource の Compendium 全文（第3版・著作権局の掲載ではない）で文言を確かめたと書く —— 写しは `rounds/` に無く、下の要件と引用は我々は照合していない）。要件は、放棄の対象の特定（著者・題名・登録番号が望ましい）、署名者の氏名、現在の権利者である旨の陳述、放棄した旨の陳述、現在の権利者（ら）の実際の署名、手数料である。記録された文書は公開記録になり、記録の証明書が返される。ただし著作権局は *“without offering any opinion as to the legal effect of the document”* と述べ、記録が放棄を有効にするとは言わない。
 
@@ -673,8 +673,8 @@ of copyright** or words of the same purport **that such person knows to be false
 > **English (ACD-1.4):**
 >
 > The draft is written so as not to assert either premise. The Preamble says "silence is not
-> refusal"; Section 6.5 says Section 6 "states expressly what Sections 3 to 5 and 8 would in any
-> event permit"; Section 6.4 says whether a right subsists in a model or output "is not decided
+> refusal"; Section 6.5 says Section 6 "operates on its own footing (Section 2.4) and also states
+> expressly what Sections 3 to 5 and 8 would in any event permit"; Section 6.4 says whether a right subsists in a model or output "is not decided
 > here and does not need to be"; and Section 9.2 "makes no representation that any right
 > subsists" and "asserts no right in Machine-Generated Material". What the text cannot control
 > is how express statements are read in aggregate: whether courts would treat many express
