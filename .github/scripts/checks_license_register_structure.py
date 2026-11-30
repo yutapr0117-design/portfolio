@@ -448,21 +448,20 @@ def run(ctx):
 
     # ── 491. register の英語の索引が日本語の索引の写しであること (BLOCKING) ───────────────
     #   英語の審査者が読むのは冒頭の索引で、日本語の索引は下に在る。項目を足すと片方だけ増える。
+    from _lib_bottleneck_indexes import bottleneck_indexes, bottleneck_index_examples
     _br491 = _L460 / "ACD-OSI-BOTTLENECKS.md"
     _t491 = _br491.read_text(encoding="utf-8") if _br491.exists() else ""
     #   ID の重複も RED: dict は後の行で前の行を上書きし、上に置いた古い行が差にも件数にも出なかった。
-    _enl491 = re.findall(r"^\| (B\d+) \|[^|]*\| (Highest|High|Medium|Low) \|", _t491, re.M)
-    _sev491 = {"最高": "Highest", "高": "High", "中": "Medium", "低": "Low"}
-    _jal491 = [(_b, _sev491.get(_v.strip(" *"), _v.strip())) for _b, _v in
-               re.findall(r"^\| \*\*(B\d+)\*\* \|[^|]*\| ([^|]+?) \|", _t491, re.M)]
+    _enl491, _jal491, _bad491 = bottleneck_indexes(_t491)
+    _bad491.extend(bottleneck_index_examples()[0])
     _en491, _ja491 = dict(_enl491), dict(_jal491)
     _dup491 = sorted({_b for _l491 in (_enl491, _jal491) for _b, _ in _l491 if [_x for _x, _ in _l491].count(_b) > 1})
     _diff491 = sorted((_b, _en491.get(_b), _ja491.get(_b)) for _b in set(_en491) | set(_ja491)
                       if _en491.get(_b) != _ja491.get(_b))
     check(
-        len(_en491) >= 10 and not _diff491 and not _dup491,
+        len(_en491) >= 10 and not _diff491 and not _dup491 and not _bad491,
         f"Check 491: register の英語の索引 {len(_en491)} 項目が日本語の索引と ID・重大度で一致",
-        (f"Check 491: register の 2 つの索引が食い違う (項目 {len(_en491)} / 差 (ID, 英語, 日本語) {_diff491} / 重複した ID {_dup491})。"
+        (f"Check 491: register の 2 つの索引が食い違う (項目 {len(_en491)} / 差 (ID, 英語, 日本語) {_diff491} / 重複した ID {_dup491} / 読取エラー {_bad491})。"
          "**審査者が読むのは英語の索引である。** 項目を足したら両方へ書け"),
         blocking=True,
     )

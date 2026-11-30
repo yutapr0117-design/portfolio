@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_register_structure.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-27
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/checks_license_self_reporting.py (自己申告した「数」を守る側) / docs/architecture/check-repository-consistency-map.md
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: .github/scripts/checks_license_self_reporting.py (自己申告し
 
 ## What
 
-ライセンス register の**構造**が機械可読で在り続けることを守る 3 Check。
+ライセンス register の**構造**が機械可読で在り続けることを守る Check 群。
 
 - **469** 自己申告の「列挙」が、消化した項目で古くならないこと
 - **474** 不利な事実の register が、潰すための backlog として機械可読であること（state token）
@@ -30,6 +30,8 @@ canonical-ref: .github/scripts/checks_license_self_reporting.py (自己申告し
 
 ## How
 
+Check 491 は `_lib_bottleneck_indexes` で、列見出しから日英の索引を区別する。未知の重大度や欠損行を黙って除外せず、IDの装飾・escaped pipe・fenced example による誤読を防ぐ。26条件の対照を同じCheckで検証する。
+
 `CHECK_SOURCE_FILES` に登録し、`check_repository_consistency.py` が `run(_ctx)` で呼ぶ。
 **`_L460` という名前は切り出し元から引き継いでいる** ——
 **移した本文を書き換えないため**（書き換えると差分が「移動」ではなく「改変」になり、
@@ -48,5 +50,5 @@ canonical-ref: .github/scripts/checks_license_self_reporting.py (自己申告し
 
 ## Audience-specific notes
 
-- **監査人**: 3 Check とも BLOCKING。落ちた場合、メッセージが「宣言のみ / 実装のみ」の形で差分を出す。
+- **監査人**: 構造の不一致は BLOCKING。491 の objection-map が追いついた番号の鮮度だけは ADVISORY として区別する。落ちた場合は失敗メッセージの差分・読取エラーを確認する。
 - **第三者**: ここは内部の品質機構で、ライセンスの法的意味には関与しない。
