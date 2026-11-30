@@ -44,9 +44,9 @@ fallback licence leaves the recipient to decide whether the waiver failed.
 
 **Why we doubt it.** (a) A reviewer has asked of a similar instrument, *"Which is it, a dedication
 to the public domain or a license?"*; a court construing an instrument that both abandons and
-licenses a right may read one in the light of the other. (b) In the United States §4 is a licence
-executed by the author and so, on our reading of 17 U.S.C. §203, terminable after 35 years
-*"notwithstanding any agreement to the contrary"*; abandonment is neither a transfer nor a licence,
+licenses a right may read one in the light of the other. (b) In the United States a §4 licence may be terminable under 17 U.S.C. §203 if the grant meets
+that provision’s conditions; works made for hire are excluded, and timing, statutory ownership
+of the termination interest, notice and recordation matter (`jurisdictions.md` §5a); abandonment is neither a transfer nor a licence,
 but whether copyright can be abandoned at all is unsettled (`jurisdictions.md` §5a). (c) In
 Germany, where copyright cannot be transferred or waived, §3 may do nothing and everything rests
 on §4 and §5. (d) Covered Rights include rights the Dedicator *"may come to hold … now or in
