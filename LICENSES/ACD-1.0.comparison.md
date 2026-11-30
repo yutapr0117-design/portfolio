@@ -639,7 +639,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > These are not comparable and I mention them only because the phrase "not a standard
 > licence" sometimes pulls them into the conversation.
 >
-> **BUSL-1.1** permits non-production use and lets the licensor specify additional production uses. For each version, rights under the Change License begin at the earlier of the stated Change Date and four years after that version’s first public distribution under BUSL. ([text](https://mariadb.com/bsl11/)) **SSPL** requires the source of the entire service stack. **Elastic
+> **BUSL-1.1** permits non-production use and lets the licensor specify additional production uses. For each version, rights under the Change License begin at the earlier of the stated Change Date and four years after that version’s first public distribution under BUSL. ([text](https://mariadb.com/bsl11/)) **SSPL §13** applies when the program’s functionality is offered to third parties as a service. Its defined Service Source Code includes the programs used to provide that service and must be offered to everyone for download without charge under SSPL. ([text](https://www.mongodb.com/legal/licensing/server-side-public-license)) **Elastic
 > License 2.0** forbids providing the work as a managed service. **PolyForm** is a family of
 > deliberately non-open licences.
 >
