@@ -58,6 +58,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 ## Constraints
 
+Check 492 は、既知7拡張子とUTF-8・非NULの追跡fileを検査する。公開roundsの除外とofflist stubの検査は保ち、全符号化・全媒体の検出とは主張しない。既存のhash照合に加え、`_lib_private_scan_probe.private_scan_selftest_errors()` の28対象・3登録対照が失敗しても同じCheckをREDにする。実資料・実hash一覧を合成対照へ使わず、診断にも本文を出さない。
+
 - **`_allnum471`（全 file の見出し番号の和集合）は意図的に緩い。** ドシエは file を跨いで
   節番号を引き合うので、厳密に「その file の節」だけに絞ると**正当な相互参照を大量に RED にする**。
   **緩さの代償は、番号が偶然どこかに在れば通ってしまうこと**で、それは受け入れている。
