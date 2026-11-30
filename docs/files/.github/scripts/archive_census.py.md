@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/archive_census.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-25
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md (#228 が結果と誤りの経緯) / LICENSES/AS-OF.md (反証表の第 1 行)
 ---
 
@@ -37,12 +37,15 @@ canonical-ref: LICENSES/ACD-1.0.against.md (#228 が結果と誤りの経緯) / 
 
 ## Constraints
 
-- **CI には入れない。** 外部フォーラムの定期取得は壊れやすい（`CLAUDE.md` §7）。
-- **スレッドは Subject の正規化で束ねる近似である。** pipermail の月次 file は
-  `In-Reply-To` を保持しないため、同題の別スレッドを 1 つに潰しうる。
+- **外部フォーラムの取得や実アーカイブの全数測定をCIには入れない。** 定期取得は壊れやすい（`CLAUDE.md` §7）。Check 489 が隔離した合成2通で件名の書式11条件だけを検査する。
+- **スレッドは Subject の正規化で束ねる近似である。** この道具では
+  `In-Reply-To` による親子関係を使わないため、同題の別スレッドを 1 つに潰しうる。
 - **RFC 5322 のヘッダ折り返しと encoded-word を必ず畳む。** これが v1 の誤りだった（下記）。
+- Subject の名前は大文字小文字を区別せず、コロン後の空白を必須にしない。歴史的な `Subject :` も読む（[RFC 5322 §3.6.5 / §4.5.5](https://www.rfc-editor.org/rfc/rfc5322.html#section-3.6.5)、文字列の大小同一視は [RFC 5234 §2.3](https://www.rfc-editor.org/rfc/rfc5234.html#section-2.3)）。空行より後の本文や `X-Subject` を件名として扱わない。
 
 ## Change impact
+
+2026-11-30 の合成対照では、正しい返信の Subject が小文字・空白なし・tab・先頭折り返し等の場合に、2通を1通と数えて返信ゼロ率を 0% から100%にしていた。名前と区切りの読み取りを直し、11条件を実CLIで確認する。上の過去の全数測定はこの合成対照で再計算したものではなく、原数値を保持する。
 
 **v1 は誤りで、誤りは我々に有利な向きだった（#228）。** `Subject:` の 1 物理行だけを読んだため、
 **同じスレッドが違う位置で折り返されると別題として割れた**（実測: 対象窓の Subject 行 491 のうち

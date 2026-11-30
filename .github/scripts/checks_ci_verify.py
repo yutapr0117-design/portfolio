@@ -440,6 +440,34 @@ def run(ctx):
             compile(_py.read_text(encoding="utf-8"), str(_py), "exec")
         except SyntaxError as _e:
             _bad489.append(f"{_py.name}: 構文エラー {_e.lineno} 行")
+    # Subject の書式で返信を失い、返信ゼロ率が膨らまないこと。取得せず合成した2通だけを読む。
+    _headers489 = ["Subject: Re: Synthetic approval", "subject: Re: Synthetic approval",
+                   "SUBJECT: Re: Synthetic approval", "sUbJeCt: Re: Synthetic approval",
+                   "Subject:Re: Synthetic approval", "Subject:\tRe: Synthetic approval",
+                   "Subject:\n\tRe: Synthetic approval", "suBJeCt: Re:\n\tSynthetic approval",
+                   "Subject :Re: Synthetic approval", "Subject\t:\tRe: Synthetic approval",
+                   "X-Subject: Re: Synthetic approval"]
+    with tempfile.TemporaryDirectory(prefix="archive-subject-") as _ad489:
+        for _i489, _header489 in enumerate(_headers489):
+            _mail489 = ("From author@example.test Mon Jan  5 00:00:00 2026\n"
+                        "From: author@example.test\nDate: Mon, 05 Jan 2026 00:00:00 +0000\n"
+                        "Subject: Synthetic approval\n\nOpening.\n\n"
+                        "From reviewer@example.test Tue Jan  6 00:00:00 2026\n"
+                        "From: reviewer@example.test\nDate: Tue, 06 Jan 2026 00:00:00 +0000\n"
+                        + _header489 + "\n\nBody only:\nSubject: Re: Synthetic approval\n")
+            for _list489 in ("license-review", "license-discuss"):
+                (Path(_ad489) / f"{_list489}-2026-January.txt").write_text(_mail489, encoding="utf-8")
+            _want489 = [1, 1, 1, 1, 100.0] if _header489.startswith("X-") else [1, 2, 1, 0, 0.0]
+            try:
+                _r = subprocess.run([sys.executable, str(_sc489 / "archive_census.py")], cwd=ROOT,
+                                    text=True, capture_output=True, timeout=10,
+                                    env={**os.environ, "DOSSIER_ARCHIVE_CACHE": _ad489, "PYTHONDONTWRITEBYTECODE": "1"})
+                _data489 = json.loads(_r.stdout.splitlines()[-1])
+                if _r.returncode or not isinstance(_data489, dict) or any(
+                        _data489.get(k) != _want489 for k in ("license-review", "license-discuss")):
+                    _bad489.append(f"archive_census Subject 対照 {_i489 + 1}: 件数または返信ゼロ率が違う")
+            except (OSError, ValueError, IndexError, subprocess.TimeoutExpired) as _exc489:
+                _bad489.append(f"archive_census Subject 対照 {_i489 + 1}: {type(_exc489).__name__}")
     # 489b — 全数が揃わなければ結論を出さないこと。census の識別子だけを持つ空のキャッシュを作り、両モードで止まるかを見る。
     #   SPDX の原文は CI に無いので、欠けた形だけを確かめる (正常な形は審査者の手元で走る)。
     _ids489 = [_l.split("|")[1].strip().strip("`")
