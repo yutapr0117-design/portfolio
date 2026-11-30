@@ -21,6 +21,8 @@ canonical-ref: LICENSES/ACD-1.4.clause-reference.md / LICENSES/ACD-1.4.txt / LIC
 
 ## Constraints
 
+§16.5 の承認済み先例は、CPL の IBM と EPL の Eclipse Foundation を区別し、両本文の譲受人の要件を ACD の役割の定義と比較する。役割を譲れるという共通点だけで同じ制度と扱わない。
+
 名は `ACD-1.4.clause-reference` で始まる（470 の版の帰属は `ACD-(1\.[1-9])[.-]` で決まるので、この冊も 1.4 の地図で受ける・d7 の数え）。470b・468y・464b は同じ版の逐条の冊を全部読む形へ d7 が付け替える。
 
 ## Change impact
