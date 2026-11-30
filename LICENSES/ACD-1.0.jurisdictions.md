@@ -30,17 +30,18 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 
 どの法域の話であっても、答えの骨格は同じである。
 
-| 層 | 条項 | 効かなかったときに何が残るか |
+| 層 | 条項 | 本文が用意する手当て（その効力を確認した表ではない） |
 |---|---|---|
-| 放棄（public domain 化）| §3.1 / §3.2 | §3.3（公有化を許さず waiver を許す法なら waive する）→ それも駄目なら §15.4 で最小限に改め、改められなければ**その法域に限り**切り離す |
-| ライセンス | §4.1〜§4.3 | **§3 の成否に依存しない**（§4.4）。通常のライセンス法理で立つ |
-| 不行使の約束 | §5.1〜§5.3 | 契約・禁反言の一般法理。承継人にも及ぶ（§5.3）|
+| 放棄（public domain 化）| §3.1 / §3.2 | §3.3（公有化を許さず waiver を許す法なら waive する）→ それも駄目なら §15.4 が最小限の改釈、改釈できなければ**その法域に限る**切り離しを求める |
+| ライセンス | §4.1〜§4.3 | **§3 の成否を許諾の条件にしない**（§4.4）。当該法域での許諾の成立・効力は別の確認事項 |
+| 不行使の約束 | §5.1〜§5.3 | §5.3 は承継人にも及ぶと定める。約束の効力と承継人に対する拘束力は、それぞれ当該法域での確認事項 |
 | 特許 | §8.1 / §8.4 | ライセンスが無効なら §8.6 が**同じ範囲の不行使の約束**へ切り替わる |
 | 人格権 | §12.1 | 一身専属・譲渡不能・放棄不能の法域では §12.2 が**不行使の約束**へ切り替わる |
 
 **§2.4 が「§3・§4・§5・§6 は互いに独立」と定めているのが要**である。段階的なフォールバック
-（まず §3、駄目なら §4）ではないので、**利用者は §3 が効いたかを判定しなくてよい**
+（まず §3、駄目なら §4）ではなく、**本文は利用者に §3 が効いたかを判定する義務を課さない**
 （§4.4 が明示。1.0 では §8.6・§12.2 は法域ごとに切り替わる層で、1.4 はそれも並置にして §12.2 が §12.1 について同じことを言う）。
+これは本文上の条件の説明であり、**独立と宣言した各層が当該法域で有効だという確認ではない**。
 
 **ACD-1.4 では（上の表は 1.0 の番号と構造・2026-11-29 に 72 が 1.4 の本文に当てて足した）**: 1.0 の表の
 特許と人格権の行は「効かなければ約束へ切り替わる」二段構えで、**1.4 はその 2 つも並置にした**。
@@ -53,12 +54,15 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 
 > **English (use when asked "does this work in my country?"):**
 >
-> The honest answer is that I do not know how each jurisdiction will treat Section 3, and the
-> instrument is built so that You do not have to know either. Sections 3, 4, 5 and 6 are
-> independent (Section 2.4); Section 4 is granted without waiting for Section 3 to fail
-> (Section 4.4); Section 5 is a covenant that survives an attack on either; Section 15.4
-> (Section 15.2 in ACD-1.4) reforms a failed provision or, failing that, severs it **as to that jurisdiction only**. So the question "is abandonment
-> effective here?" changes which layer is doing the work, not whether You may use the Work.
+> The honest answer is that I cannot confirm the effect of each layer in each jurisdiction.
+> The text makes Sections 3, 4, 5 and 6 independent (Section 2.4), and does not make the
+> Section 4 grant depend on Section 3 being ineffective (Section 4.4). Section 5 is a separate
+> covenant, but its enforceability also needs to be assessed. Section 15.4 (Section 15.2 in
+> ACD-1.4) calls for reformation or severance **as to that jurisdiction only**; that instruction
+> does not establish that another layer will remain effective. The drafting therefore removes
+> a dependency on abandonment failing, but it does not prove that permission survives every
+> legal objection. We have not established that at least one layer will operate in every
+> jurisdiction; the limits in this document's Section 10 below apply to this answer too.
 
 ---
 
