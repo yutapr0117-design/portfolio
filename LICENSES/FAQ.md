@@ -83,6 +83,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 *前の版*: 1.0 の §8.4 は因果の限定を持たず、モデル・出力に関わる請求項に広く届いた（1.1〜1.3 は 2 通りに読める・`against.md` #282）。「支配」の定義は 1.4 から（errata E39）。
 
+**Application (ACD-1.4).** A distributor joins patent litigation against someone other than the Dedicator. Must its downstream engineers stop exercising the ACD patent licence? Section 8.2 expressly covers commencement of or participation in patent litigation against the Dedicator or anyone else. Such participation supplies no ACD termination trigger. The separate question whether a particular claim or act was ever licensed remains open. [§8.2](ACD-1.4.txt#L397-L405)
+
 ### A7. データセットやモデルに使えるか
 
 > **English:** Yes. Section 1.3 defines the Work as the material to which the Dedicator has
