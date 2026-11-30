@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_references.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-25
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / LICENSES/AUDIT-LEDGER.md §7 (出自)
 ---
 
@@ -76,3 +76,16 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
   本日 3 度、注記が自分の Check に引っかかった（450 / 436b / 本 Check）。**引用をやめて記述で指す。**
 - **監査人**: 除外は 4 つだけで、すべて docstring に理由つきで書いてある。
 - **第三者**: 「参照が解決する」は「参照先の内容が正しい」を意味しない。**矢印の先に何かが在る、だけ。**
+
+## 採用者フォームの query（Check 493）
+
+`_lib_issue_templates.py` が、本文に書かれた単純な `issues/new?…` URL の `template` 値を丸ごと読む。
+以前は `template` が query の先頭にある場合だけを拾い、値もファイル名の prefix までだった。
+そのため、既存名の後ろに percent-encoded の拡張を付けて存在しない名前にしても成功し、
+反対に、正しい名前を percent-encode した形や query の順序を変えた形を誤って拒否した。
+
+空値と重複指定は未解決とし、復号後の値を basename に限って `.github/ISSUE_TEMPLATE` の外を読まない。
+フォームに必要な `name` / `description` / `body` の鍵の存在検査は保持する。
+20 条件を CI へ接続し、実 Check の隔離対照は旧 10/18 → 新 18/18、現行資料に対する module の
+7 判定はすべて同一だった。現在の README と ADOPTING の 2 URL は正常な通常形である。
+ここで確認するのは query の指定値・ファイル・鍵の対応であり、GitHub UI の到達性や受付動作は実測していない。
