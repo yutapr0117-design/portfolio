@@ -116,20 +116,18 @@ def pin_problems(v: str, today: datetime.date | None = None) -> list[str] | None
     return out
 
 
-class HistoryError(RuntimeError):
-    """git の履歴を取得できず、過去の変更・結果を検証できない。"""
+def _git(*args: str) -> str:
+    """履歴を取れなかった結果を、変更や過去の結果が無いことと区別する。"""
+    return subprocess.run(["git", *args], cwd=ROOT, text=True, capture_output=True, check=True).stdout
 
 
-def _history_git(*args: str) -> str:
-    try:
-        result = subprocess.run(["git", *args], cwd=ROOT, text=True, capture_output=True)
-    except OSError as exc:
-        raise HistoryError(f"履歴を取得できない (git {args[0]}): {exc}") from exc
-    if result.returncode != 0:
-        raise HistoryError(f"履歴を取得できない (git {args[0]}・終了コード {result.returncode}): {result.stderr[-200:].strip()}")
-    if args[0] == "log" and not result.stdout.strip():
-        raise HistoryError(f"現在の対象 file の履歴が無い: {args[-1]} (未追跡・履歴の欠落を確認)")
-    return result.stdout
+
+def _historical_text(commit: str, rel: str) -> str | None:
+    # 削除の commit には file が無い。それ以外の git show の失敗は履歴の欠落として呼び手へ返す。
+    if not _git("ls-tree", "--name-only", commit, "--", rel).strip():
+        return None
+    return _git("show", f"{commit}:{rel}")
+
 
 
 def _moved_after(v: str, since: str) -> list[str]:
@@ -140,15 +138,18 @@ def _moved_after(v: str, since: str) -> list[str]:
     """
     out = []
     for rel, sha in ((f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha)):
-        log = _history_git("log", "--format=%H %aI", "--", rel).split("\n")
-        now = sha((ROOT / rel).read_text(encoding="utf-8"))
+        log = _git("log", "--full-history", "--format=%H %cI", "--", rel).splitlines()
+        if not log:
+            raise ValueError(f"{rel} の履歴が無い (固定期間を確認できない)")
         for ln in filter(None, log):
             h, at = ln.split()
             day = datetime.datetime.fromisoformat(at).astimezone(datetime.timezone.utc).date().isoformat()
             if day <= since:
-                break
-            parent = _history_git("show", f"{h}^:{rel}")
-            if sha(parent) != now:
+                continue  # commit の日は履歴の順に単調とは限らない。ここで打ち切ると、より新しい日の祖先を見落とす
+            parents = _git("rev-list", "--parents", "-n", "1", h).split()[1:]
+            before = _historical_text(parents[0], rel) if parents else None
+            after = _historical_text(h, rel)
+            if before is None or after is None or sha(before) != sha(after):
                 out.append(f"{rel} が {day} ({h[:8]}) に動いた")
                 break
     return out
@@ -158,8 +159,11 @@ def _results_in_history(v: str) -> set[tuple[str, ...]]:
     """GATE.md の履歴に現れた、日付つきの結果の (日・数・模型) の集合。reports の path の直しは別の結果に数えない。"""
     rel = f"LICENSES/{gate_file(v).name}"
     out = set()
-    for h in _history_git("log", "--format=%H", "--", rel).split():
-        for m in RESULT.finditer(_history_git("show", f"{h}:{rel}")):
+    commits = _git("log", "--full-history", "--format=%H", "--", rel).split()
+    if not commits:
+        raise ValueError(f"{rel} の履歴が無い (過去の結果を確認できない)")
+    for h in commits:
+        for m in RESULT.finditer(_historical_text(h, rel) or ""):
             if m["date"]:
                 out.add(result_key(m))
     return out
@@ -167,6 +171,142 @@ def _results_in_history(v: str) -> set[tuple[str, ...]]:
 
 def result_key(m: re.Match) -> tuple[str, ...]:
     return tuple(m[k] for k in ("date", "high", "partly", "listed", "agreed", "models"))
+
+
+def history_problems(v: str, since: str, result: re.Match) -> list[str]:
+    """完全な履歴だけで固定期間と一度だけの読みを確かめる。取れなければ停止する。"""
+    try:
+        if _git("rev-parse", "--is-shallow-repository").strip() != "false":
+            return ["git の履歴が浅いか完全性を判定できない。完全な履歴で固定期間と過去の結果を確かめる"]
+        bad = _moved_after(v, since)
+        past = _results_in_history(v) | ({result_key(result)} if result["date"] else set())
+    except (OSError, subprocess.CalledProcessError, ValueError) as exc:
+        return [f"git の履歴を検証できない: {exc}"]
+    if len(past) > 1 or (past and not result["date"]):
+        bad.append(f"読みの結果が履歴で {len(past)} 通り在る・または一度書いた結果が消えている (読みは 1 回だけ): {sorted(past)}")
+    return bad
+
+
+
+def pin_selftest_errors() -> list[str]:
+    """架空の門だけで、正常形と不正な印・日付・報告を試す。"""
+    import sys
+    import tempfile
+    from unittest.mock import patch
+    errors = []
+    cases = ("valid", "pending", "bad-since", "bad-result", "future-since", "future-result",
+             "duplicate-result", "open-result", "missing-report", "directory-report",
+             "before-fixed", "early-result", "changed-body")
+    for case in cases:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            lic = root / "LICENSES"
+            lic.mkdir()
+            draft = lic / "ACD-1.5-DRAFT.txt"
+            draft.write_text("header\n" + "-" * 80 + "\n  1.1 Fixture.\n", encoding="utf-8")
+            (lic / "CHANGES-ACD-1.5.txt").write_text("fixture changes\n", encoding="utf-8")
+            report = root / "fixture-report.txt"
+            if case == "directory-report":
+                report.mkdir()
+            elif case != "missing-report":
+                report.write_text("synthetic fixture only\n", encoding="utf-8")
+            gate = ("<!-- GATE-TEXT -->\n" + " / ".join(MUST_SAY) + "\n<!-- /GATE-TEXT -->\n"
+                    "<!-- GATE-PROMPT -->\nsynthetic instructions\n<!-- /GATE-PROMPT -->\n")
+            with patch.object(sys.modules[__name__], "ROOT", root):
+                hashes = current("1.5", gate)
+                since = "2026-02-30" if case == "bad-since" else "2026-12-01" if case == "future-since" else "2026-11-20"
+                day = {"bad-result": "2026-02-30", "future-result": "2026-12-01",
+                       "before-fixed": "2026-11-19", "early-result": "2026-11-25"}.get(case, "2026-11-28")
+                pin = (f"<!-- GATE-PIN: version=1.5 since={since} days=7 "
+                       + " ".join(f"{k}-sha256={hashes[k]}" for k in ("body", "changes", "text", "prompt")) + " -->\n")
+                result = (f"<!-- GATE-RESULT: date={day} unlisted-high=0 partly-high=0 listed-high=0 "
+                          "listed-high-agreed=0 models=one,two reports=fixture-report.txt -->\n")
+                if case == "pending":
+                    pin, result = "<!-- GATE-PIN: pending -->\n", "<!-- GATE-RESULT: none -->\n"
+                if case == "duplicate-result":
+                    result += "<!-- GATE-RESULT: malformed -->\n"
+                if case == "open-result":
+                    result += "<!-- GATE-RESULT: unfinished\n"
+                if case == "changed-body":
+                    draft.write_text(draft.read_text(encoding="utf-8") + "  1.2 Changed.\n", encoding="utf-8")
+                gate_file("1.5").write_text(gate + pin + result, encoding="utf-8")
+                problems = pin_problems("1.5", datetime.date(2026, 11, 30))
+            if bool(problems) != (case not in ("valid", "pending")):
+                errors.append(f"{case}: {problems}")
+    return errors
+
+
+def history_selftest_errors() -> list[str]:
+    """実際の一時git履歴で、日付の逆転・古いauthor日・削除済み結果・浅い履歴を試す (本物の門は読まない)。"""
+    import os
+    import sys
+    import tempfile
+    from unittest.mock import patch
+    errors = []
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td) / "full"
+        root.mkdir()
+        lic = root / "LICENSES"
+        lic.mkdir()
+
+        def git(*args: str, day: str = "2026-11-20", commit_day: str | None = None) -> None:
+            env = dict(os.environ, GIT_AUTHOR_DATE=day + "T12:00:00+00:00", GIT_COMMITTER_DATE=(commit_day or day) + "T12:00:00+00:00")
+            subprocess.run(["git", "-c", "user.name=Gate fixture", "-c", "user.email=gate@example.invalid",
+                            "-c", "commit.gpgsign=false", *args], cwd=root, env=env, check=True, capture_output=True)
+
+        def commit(message: str, day: str = "2026-11-20", commit_day: str | None = None) -> None:
+            git("add", ".")
+            git("commit", "-qm", message, day=day, commit_day=commit_day)
+
+        git("init", "-q")
+        draft, changes, gate = (lic / name for name in ("ACD-1.5-DRAFT.txt", "CHANGES-ACD-1.5.txt", "ACD-1.5-GATE.md"))
+        prefix = "header\n" + "-" * 80 + "\n"
+        draft.write_text(prefix + "  1.1 Old.\n", encoding="utf-8")
+        changes.write_text("changes\n", encoding="utf-8")
+        old_author_draft = lic / "ACD-1.6-DRAFT.txt"
+        old_author_draft.write_text(prefix + "  1.1 Old.\n", encoding="utf-8")
+        (lic / "CHANGES-ACD-1.6.txt").write_text("changes\n", encoding="utf-8")
+        none = "<!-- GATE-RESULT: none -->"
+        gate.write_text(none, encoding="utf-8")
+        commit("baseline")
+        with patch.object(sys.modules[__name__], "ROOT", root):
+            if history_problems("1.5", "2026-11-27", RESULT.search(none)):
+                errors.append("complete unchanged history was rejected")
+            draft.write_text(prefix + "  1.1 New.\n", encoding="utf-8")
+            commit("new body", "2026-11-29")
+            draft.write_text("updated " + prefix + "  1.1 New.\n", encoding="utf-8")
+            commit("older author header")
+            if not _moved_after("1.5", "2026-11-27"):
+                errors.append("out-of-order commit dates concealed a changed body")
+            old_author_draft.write_text(prefix + "  1.1 New.\n", encoding="utf-8")
+            commit("retained old author date", "2026-11-20", commit_day="2026-11-29")
+            if not _moved_after("1.6", "2026-11-27"):
+                errors.append("old author date concealed a newly committed body")
+            try:
+                _results_in_history("9.9")
+            except ValueError:
+                pass
+            else:
+                errors.append("untracked gate was accepted as an empty result history")
+            gate.write_text("<!-- GATE-RESULT: date=2026-11-28 unlisted-high=0 partly-high=0 listed-high=0 "
+                            "listed-high-agreed=0 models=one,two reports=fixture.txt -->", encoding="utf-8")
+            commit("synthetic result")
+            gate.unlink()
+            commit("delete synthetic result")
+            if not any("消えている" in problem for problem in history_problems("1.5", "2026-12-01", RESULT.search(none))):
+                errors.append("deleted result disappeared from the history")
+            with patch.object(sys.modules[__name__], "_git", side_effect=subprocess.CalledProcessError(2, ["git", "log"])):
+                if not any("検証できない" in problem for problem in history_problems("1.5", "2026-12-01", RESULT.search(none))):
+                    errors.append("git failure was treated as an empty history")
+            if not history_problems("1.7", "2026-12-01", RESULT.search(none)):
+                errors.append("unrecorded files were treated as fixed history")
+        shallow = Path(td) / "shallow"
+        git("clone", "-q", "--depth=1", root.as_uri(), str(shallow))
+        with patch.object(sys.modules[__name__], "ROOT", shallow):
+            if not any("浅い" in problem for problem in history_problems("1.5", "2026-12-01", RESULT.search(none))):
+                errors.append("shallow clone concealed older results")
+    return errors
+
 
 
 def gate_problems(v: str, today: datetime.date | None = None) -> list[str]:
@@ -184,14 +324,7 @@ def gate_problems(v: str, today: datetime.date | None = None) -> list[str]:
     left = (datetime.date.fromisoformat(p["since"]) + datetime.timedelta(days=int(p["days"])) - today).days
     if left > 0:
         bad.append(f"固定 ({p['since']}) から {p['days']} 日のうち、あと {left} 日残っている")
-    try:
-        bad += _moved_after(v, p["since"])
-        # 「1 回だけ」(議題 31 の条件): 一度書いた結果を消した形は、いまの file だけ見ても分からない。
-        past = _results_in_history(v) | ({result_key(r)} if r["date"] else set())
-    except HistoryError as exc:
-        return bad + [str(exc)]
-    if len(past) > 1 or (past and not r["date"]):
-        bad.append(f"読みの結果が履歴で {len(past)} 通り在る・または一度書いた結果が消えている (読みは 1 回だけ): {sorted(past)}")
+    bad += history_problems(v, p["since"], r)
     if not r["date"]:
         bad.append("読みの結果 (GATE-RESULT) が無い")
     elif failed(r):
