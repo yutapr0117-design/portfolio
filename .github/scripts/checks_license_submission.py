@@ -250,7 +250,8 @@ def run(ctx):
     # である（#885 と同型）。実際、初版はそれで落ちた。
     _sb463 = ROOT / "LICENSES" / "ACD-1.0.submission.md"
     if _sb463.exists():
-        _t463 = _sb463.read_text(encoding="utf-8")
+        from _lib_submission_source import requirement_source, requirement_source_failures
+        _t463 = requirement_source(_sb463.read_text(encoding="utf-8"))
         # 2026-11-23 (議題 3b の C′・5/0/0): §B.0 は AI が書いた「そのまま送る手紙」から、オーナーが自分の言葉で書くための
         #   事実の材料 (OSI の要求 1 項目 1 行の表) に替わった (B14 のゲート 0)。463 は表の左の列に各要求の行が在り、右の列が
         #   空でないことを見る。旧版は手紙の **Subject:** から後を正規表現で探していた。
@@ -289,10 +290,11 @@ def run(ctx):
             if bool(re.search(_legal463, _value)) != _want:
                 _bad463.append("legal-review 開示の正負対照が失敗 (不在を必須にせず、空欄は認めない)")
         _bad463.extend(f"材料行の一意性の対照が失敗: {_case}" for _case in requirement_row_failures())
+        _bad463.extend(f"要件表の出所対照: {_case}" for _case in requirement_source_failures())
         if _i463 < 0 or _j463 < 0:
             _bad463.append("§B.0 (Facts for the owner's message) / §B.1 の見出しが見つからない (材料と参考資料の境界が失われている)")
         else:
-            _b0 = re.sub(r"<!--.*?-->", "", _t463[_i463:_j463], flags=re.S)
+            _b0 = _t463[_i463:_j463]
             _rows463 = [[_c.strip() for _c in re.split(r"(?<!\\)\|", _l.strip())[1:-1]] for _l in _b0.splitlines()
                         if _l.startswith("| ") and not _l.startswith(("| OSI asks for", "| :--"))]
             _miss463 = []
@@ -323,7 +325,7 @@ def run(ctx):
             #   行を読み、要件表の行を消しても別の表の同じ語で始まる行が代わりを務めうる形だった。見出しが
             #   読めなければ RED。事実の列は、字 (英数字・かな・漢字) を 1 つも持たなければ空と数える ——
             #   旧版は空文字列だけを空とし、事実を「—」にした行を事実ありと数えた (監査 #37)
-            _ls463b = _sm463.read_text(encoding="utf-8").splitlines()
+            _ls463b = requirement_source(_sm463.read_text(encoding="utf-8")).splitlines()
             _h463b = next((_k for _k, _ln in enumerate(_ls463b) if re.match(r"^\|\s*項目\s*\|\s*事実", _ln)), None)
             _tbl463b = []
             for _ln in (_ls463b[_h463b + 2:] if _h463b is not None else []):
