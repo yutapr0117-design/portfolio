@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+当事者の未履行債務を問う §103 と、既にした無償行為を問う §§129・134 は区別する。ACD が何を契約上存続させるかと、管財人が法定の権限を行使できるかを同じ問いにしない。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-inso-103-129-134-143-gesetze-im-internet-snapshot.txt#L15-L38)。草案で対照する箇所は [1.5草案 §7.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L337-L350) ／ [1.5草案 §7.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L352-L354)。 [発行元の資料](https://www.gesetze-im-internet.de/inso/__134.html)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
