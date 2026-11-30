@@ -32,6 +32,17 @@ def section_b(lines: list[str], i: int) -> str | None:
 
 
 def kinds(fname: str, line: str, b: str | None = None) -> list[str]:
+    """反映先の種類を版に依らず分類する。一般の資料を条文側へ広げない。
+
+    >>> kinds('ACD-1.5-CLARITY-TRIAL.md', '§1.481')
+    ['1c']
+    >>> kinds('ACD-1.4-CHANGELIST.md', '§1.481')
+    ['1c']
+    >>> kinds('ACD-1.5-CLAUSE-REFERENCE-DRAFT.md', '§1.481')
+    ['1c']
+    >>> kinds('ACD-1.5-EFFECT-DIFF.md', '§1.481')
+    []
+    """
     out = []
     m = re.match(r"^\| (\d+) \|", line)
     if fname.startswith("ACD-1.0.against") and m:
@@ -43,7 +54,7 @@ def kinds(fname: str, line: str, b: str | None = None) -> list[str]:
         out += sorted(set(re.findall(r"\bB\d+\b", line)))[:3] or [b or "B?"]
     if fname in ENTRY or fname.startswith("SUBMISSION-MATERIALS"):  # 分冊も入口 (2026-11-29)
         out.append("入口")
-    if fname.startswith("ACD-1.4-") and ("TRIAL" in fname or "CHANGELIST" in fname or "DRAFT" in fname):
+    if re.match(r"ACD-\d+\.\d+-", fname) and ("TRIAL" in fname or "CHANGELIST" in fname or "DRAFT" in fname):
         out.append("1c")
     return out
 

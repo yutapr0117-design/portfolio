@@ -10,7 +10,9 @@ canonical-ref: LICENSES/REFLECTION-BACKFILL.md / .github/scripts/_lib_dossier.py
 ## What
 
 §1.N の範囲を受け取り、各節の番号を review-readings 以外の LICENSES/*.md から引いて、反映先の候補（against の行の番号・
-errata の番号・B の節（見出しを上へ辿る）・入口の文書・1c の文書）を出す。`--rows` で REFLECTION-BACKFILL の行の下書き。
+errata の番号・B の節（見出しを上へ辿る）・入口の文書・1c の文書）を出す。`--rows` で REFLECTION-BACKFILL の行の下書き。条文側は ACD の版を固定せず、TRIAL・CHANGELIST・DRAFT の文書名で分類する。1.5 の試作や逐条草案が節を引いている場合も候補に残す。
+
+`python3 -m doctest .github/scripts/suggest_reflection.py .github/scripts/count_b_topics.py` で、旧版・後継版の分類と一般資料を含めない対照を確かめる。
 
 ## Why
 

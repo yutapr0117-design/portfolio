@@ -38,11 +38,20 @@ EXCLUDE = ("ACD-1.0.comparison.md", "REVISION-PROTOCOL.md", "REFLECTION-BACKFILL
 B = re.compile(r"\bB(1[0-5]|[1-9])\b")
 REFLECT = re.compile(r"^\*\*反映\*\*[:：](.*)$", re.M)
 # 反映の行き先の種類 (2026-11-16・2f の合成の 3 つの表 —— 条文は 1c、register は 30、入口は 50 が持つ)
-DEST = (("条文", re.compile(r"\b1c\b|THIRD|ACD-1\.4-")), ("register", re.compile(r"against #|#\d+|errata E\d+|\bE\d+\b|\bB\d+\b")),
+DEST = (("条文", re.compile(r"\b1c\b|THIRD|ACD-\d+\.\d+-")), ("register", re.compile(r"against #|#\d+|errata E\d+|\bE\d+\b|\bB\d+\b")),
         ("入口", re.compile(r"入口|SUBMISSION-MATERIALS|REVIEWERS|READY-TO-SUBMIT|QUESTION-INDEX")), ("なし", re.compile(r"なし（")))
 
 
 def destinations(cell: str) -> set[str]:
+    """明示された条文側の文書名は、1.4 と後継版を同じ分類で数える。
+
+    >>> destinations('`ACD-1.5-CLARITY-TRIAL.md`')
+    {'条文'}
+    >>> destinations('`ACD-1.4-CHANGELIST.md`')
+    {'条文'}
+    >>> destinations('B13')
+    {'register'}
+    """
     return {name for name, rx in DEST if rx.search(cell)}
 
 
