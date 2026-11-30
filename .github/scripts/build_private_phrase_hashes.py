@@ -55,10 +55,24 @@ def read_hashes(root: Path) -> set[str]:
 
 
 def scanned_files(root: Path) -> list[str]:
-    """tree のうち見る file。公開リストの逐語の保存は見ない (私信の stub は見る)。"""
+    """既知形式と UTF-8・非 NUL の file。公開リストは見ない (私信の stub は見る)。"""
     tracked = subprocess.run(["git", "ls-files", "-z"], cwd=root, check=True, text=True, capture_output=True).stdout.split("\0")
-    return [f for f in tracked if f.endswith(TEXT) and f != HASHES
-            and (not f.startswith("LICENSES/rounds/") or "offlist" in f)]
+    selected = []
+    for f in tracked:
+        if not f or f == HASHES or (f.startswith("LICENSES/rounds/") and "offlist" not in f):
+            continue
+        if not f.endswith(TEXT):
+            # 拡張子だけで mjs/CSS/XML/無拡張子等の公開テキストを落とさない。
+            # 既知形式の置換復号は保ち、追加分だけを UTF-8・非 NUL に限る。
+            data = (root / f).read_bytes()
+            if b"\0" in data:
+                continue
+            try:
+                data.decode("utf-8")
+            except UnicodeDecodeError:
+                continue
+        selected.append(f)
+    return selected
 
 
 def tree_hits(root: Path, hashes: set[str]) -> dict[str, int]:
