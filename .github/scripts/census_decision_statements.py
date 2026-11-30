@@ -208,10 +208,29 @@ def own_text(body):
     return "\n".join(kept)
 
 
+def strip_subject_history(subject):
+    """明示された旧件名の印だけを外し、普通の英文の was を切らない。
+
+    >>> strip_subject_history('Why the licence was approved')
+    'Why the licence was approved'
+    >>> strip_subject_history('Was the licence approved?')
+    'Was the licence approved?'
+    >>> strip_subject_history('New subject (was Old subject)')
+    'New subject'
+    >>> strip_subject_history('New subject WAS: Old subject')
+    'New subject'
+    >>> strip_subject_history('New subject [Was: Old subject]')
+    'New subject'
+    >>> strip_subject_history('OSI mark. was[Re: Backlog assistance?]')
+    'OSI mark. was[Re: Backlog assistance?]'
+    """
+    return re.sub(r"\s*(?:[\[(]\s*was\b|\bwas\s*:).*$", "", subject, flags=re.I).strip()
+
+
 def subject_key(subject):
     s = re.sub(r"=\?[^?]+\?[qQbB]\?[^?]*\?=", " ", subject)
     s = re.sub(r"^((\[[^\]]*\]|Re:|RE:|Fwd:|FW:|Aw:|AW:)\s*)+", "", s)
-    s = re.sub(r"\s*[\[(]?(was|Was|WAS)[: ].*$", "", s)
+    s = strip_subject_history(s)
     s = re.sub(r"^((\[[^\]]*\]|Re:|RE:)\s*)+", "", s).strip()
     return s
 
@@ -248,7 +267,14 @@ def grams(text, n=8):
 
 
 def title_key(subject):
-    return re.sub(r"[^a-z0-9]+", " ", subject_key(subject).lower()).strip()[:90]
+    """同じ先頭90字を持つ別件名も、完全な正規化鍵で区別する。
+
+    >>> title_key('x' * 90 + ' Alpha') == title_key('x' * 90 + ' Beta')
+    False
+    >>> title_key('Re: [License-review] Full subject') == title_key('Full subject')
+    True
+    """
+    return re.sub(r"[^a-z0-9]+", " ", subject_key(subject).lower()).strip()
 
 
 CANDIDATES = REPO / "LICENSES" / "THREAD-CANDIDATES.txt"
@@ -331,7 +357,7 @@ def noreview(out):
         if not name.startswith("license-review"):
             continue
         title = subject_key(field(head, "Subject"))
-        key = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()[:90]
+        key = title_key(title)
         if not SUBMISSION.search(title) or key in first:
             continue
         first[key] = True
@@ -480,7 +506,7 @@ def conversations():
     by_key = collections.defaultdict(list)
     for fname, head, body in messages():
         title = subject_key(field(head, "Subject"))
-        key = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()[:90]
+        key = title_key(title)
         if len(key) < 6:
             continue
         date = field(head, "Date")
