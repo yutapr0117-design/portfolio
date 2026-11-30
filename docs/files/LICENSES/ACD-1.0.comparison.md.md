@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-08-27
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との 6 列比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -33,6 +33,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / doc
 
 ## Constraints
 
+- 中国の第 10 条の改変の授権・完整权・末尾の許諾と譲渡、第 22 条の保護期間を分ける。公式の中国語を確認したことを ACD の包括的な同意の効力へ広げず、2026-11-19 の参考英訳と今回の原文の抜粋を区別する。
 - **非規範。** 齟齬があれば本文が勝つ。
 - 特許の採用費用は、§8.1 の非独占許諾と §8.4 が届く請求項・行為について説明する。特許の所有を保つことと、その許諾や不行使の約束を受け入れないことを同じ条件にしない。1.4 の §8.3・§8.6 も同じ対象へ結ぶ。
 - 営業秘密の比較では「明示しない」と「範囲から除く」を区別する。ACD-1.0 §1.5 の開いた定義について `against.md` #31 が残す二つの読みを、表で一方に確定しない。
