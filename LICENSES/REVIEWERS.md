@@ -217,11 +217,11 @@ records those exchanges as dated stubs only (`rounds/README.md`, exception secti
 project, whose licence was drafted by an AI agent (disclosed in `ACD-1.0.submission.md` §E.1
 since before the text was posted). Nothing was sent to either list between 2026-09-09 and
 2026-09-17, when posting resumed with a short ACD-1.1 discussion request in the owner's own words.
-**He states that the human decides the direction and that he checks and sends the messages
-himself** — the notice rejects posts made *"without careful review from the author"*, and that is
-the line it draws. **The policy decision belongs to OSI as an organisation.** The verbatim notices
-are in `rounds/`; the analysis is `against.md` #119 and `ACD-OSI-BOTTLENECKS.md` B14. **We are not
-reducing the disclosure in response.**
+**He says he directs, checks and sends the messages himself.** The [notice](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2026-September/006256.html)
+requires careful author review **and** rejects posts suspected of being wholly or mostly
+AI-written; review alone does not resolve B14. It permits help with comprehension and language.
+**OSI decides the policy.** Verbatim notices: `rounds/`; analysis: `against.md` #119 and
+`ACD-OSI-BOTTLENECKS.md` B14. **The disclosure remains unchanged.**
 
 The text is **frozen** while this is open. `LICENSES/FROZEN.md` exists to say so, and
 **Check 453 in CI pins the SHA-256 of twelve files** (`FREEZE-DATA` in `FROZEN.md`:
