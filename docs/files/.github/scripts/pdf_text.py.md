@@ -20,7 +20,7 @@ canonical-ref: .github/scripts/add_law_snapshot.py (--pdf-tool が名指す道�
 ```bash
 python3 .github/scripts/pdf_text.py judgment.pdf > out.txt            # stderr に「字の表 N・stream N・字化け N」
 python3 .github/scripts/pdf_text.py judgment.pdf --hex-only > out.txt # 和文の <…> だけ（余白の行番号を入れない）
-python3 .github/scripts/add_law_snapshot.py … --pdf-tool "pdf_text.py (repo)"
+python3 .github/scripts/add_law_snapshot.py … --retrieved-at 2026-11-20T09:30:00Z --pdf-tool "pdf_text.py (repo)"
 ```
 
 ## Constraints
