@@ -200,11 +200,13 @@ line than one that does. §1.3 (§1.2 in 1.0) places source code in a list where
 reviewer inclined to draw the line strictly has the text on their side, and I am not going to
 argue that "any Work" quietly means "software".
 
-**Read the other way, it is what makes the instrument coherent.** A licence that says "software"
-in its grants has to be stretched to cover a dataset, a set of weights, or a documentation
-corpus — and stretching is where the ambiguities that this whole review process exists to catch
-come from. §1.7's "Computational Use" is defined over the Work, not over programs, so §6.1 and
-§8.4 apply identically to code and to a corpus with no clause doing double duty.
+**Read the other way, the Work definition states the intended breadth.** The label
+“software” alone does not establish another licence’s limits: [UPL-1.0](https://opensource.org/license/upl-1.0)
+defines Software to include associated documentation and data, and
+[GPL-3.0 §0](https://opensource.org/license/gpl-3.0) defines Program over copyrightable works.
+Those definitions must be read before claiming that a dataset or documentation corpus needs
+an extension. ACD §1.7 defines Computational Use over its broad Work definition; that is an
+express drafting choice, not proof that incumbent licences cannot cover non-code material.
 
 **What this does not resolve.** Whether the OSD, written for software, is the right instrument
 to judge this by. That question is live in another review as this is written (§1a), and it will
