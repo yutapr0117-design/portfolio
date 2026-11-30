@@ -867,8 +867,8 @@ MUTATIONS_ARCHIVE4 = [
     {
     "name": 'Check 398: warning 本文の出力を、失敗時の exit より後ろ (成功時の経路) へ戻す —— errors がある実行でだけ warnings.append 由来の ADVISORY 本文が 1 件も出なくなる (2026-11-02 まで実際にこの形だった)',
     "file": ROOT / ".github" / "scripts" / "check_repository_consistency.py",
-    "find": '    print(f"{len(warnings)} warning(s):")\n    for w in warnings:\n        print(f"  ::warning::{w}")\nif errors:\n    print(f"REPOSITORY CONSISTENCY CHECK FAILED — {len(errors)} error(s):")\n    for e in errors:\n        print(f"  ::error::{e}")\n    sys.exit(1)\n\nif warnings:\n    print(f"Repository consistency check passed with {len(warnings)} warning(s).")\n',
-    "replace": '    print(f"{len(warnings)} warning(s):")\nif errors:\n    print(f"REPOSITORY CONSISTENCY CHECK FAILED — {len(errors)} error(s):")\n    for e in errors:\n        print(f"  ::error::{e}")\n    sys.exit(1)\n\nif warnings:\n    print(f"Repository consistency check passed with {len(warnings)} warning(s).")\n    for w in warnings:\n        print(f"  ::warning::{w}")\n',
+    "find": '    print(f"{len(warnings)} warning(s):")\n    for w in warnings:\n        print(f"  ::warning::{w}")\nif errors:\n    print(f"REPOSITORY CONSISTENCY CHECK FAILED — {len(errors)} error(s):")\n    for e in errors:\n        print(f"  ::error::{e}")\n    sys.exit(1)\n',
+    "replace": '    print(f"{len(warnings)} warning(s):")\nif errors:\n    print(f"REPOSITORY CONSISTENCY CHECK FAILED — {len(errors)} error(s):")\n    for e in errors:\n        print(f"  ::error::{e}")\n    sys.exit(1)\nfor w in warnings:\n    print(f"  ::warning::{w}")\n',
     "check": CHECK,
 },
     {

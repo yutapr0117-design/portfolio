@@ -74,6 +74,8 @@ def run_gate(only: str | None = None) -> tuple[int, str]:
     `only` を渡すと、その module の Check だけを走らせる (probe_scope.py の import hook)。
     """
     env = dict(os.environ)
+    # 全体の基準線・取り直し・復元確認には、呼び出し元で残った絞込みを引き継がない。
+    env.pop("CHECK_ONLY_MODULE", None)
     if only:
         env["CHECK_ONLY_MODULE"] = only
     r = subprocess.run(

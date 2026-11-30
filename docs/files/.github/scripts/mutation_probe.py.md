@@ -70,3 +70,7 @@ npm run mutation-probe  →  python3 .github/scripts/mutation_probe.py
 
 ### For third parties
 - machine-enforced quality net を「mutation で自己検証する」meta-QA の実装例
+
+## 検証範囲の明示
+
+基準線・全体での取り直し・復元確認で `run_gate()` が環境を作る際、親プロセスに残った `CHECK_ONLY_MODULE` を必ず取り除く。対象を明示した `run_gate(only=…)` だけが絞込みを指定する。親の環境自体は書き換えない。

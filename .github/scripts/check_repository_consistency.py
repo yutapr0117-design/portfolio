@@ -926,7 +926,9 @@ if errors:
         print(f"  ::error::{e}")
     sys.exit(1)
 
-if warnings:
+if probe_scope.scope_name():
+    print(f"Scoped consistency check passed — {probe_scope.scope_name()} and monolith only; full repository not verified.")
+elif warnings:
     print(f"Repository consistency check passed with {len(warnings)} warning(s).")
 else:
     print("Repository consistency check passed — all invariants hold.")
