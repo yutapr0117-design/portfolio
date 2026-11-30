@@ -40,7 +40,10 @@ L = ROOT / "LICENSES"
 PUBLIC = ("LICENSE", "llms-full.txt", "llms.txt", "llms_well-known.txt", ".well-known/llms.txt", "README.md", "index.html",
           # 設計根拠 (2026-11-30・72 の報告): 英語の段が小文字の "section 6.4 states that …" で条を名指し、§6.4 の限りの落ちを読み手が
           #   別に見つけた (PR 4498)。表は LICENSES/ と公開面しか読まず、小文字の section も拾わなかった
-          "docs/architecture/acd-license-rationale.md")
+          "docs/architecture/acd-license-rationale.md", "LICENSES/OSI-APPROVAL-PLAN.md", "LICENSES/README.md")
+# 冊が自分の版の番号で書かれているもの (2026-11-30・72): 設計根拠は ACD-1.0 の起草の記録で 1.0 の番号 (You は §1.4・Work は §1.2)。提出対象の
+#   1.4 で当てると、1.0 の正しい文が全部食い違って見える。--map を付けないときは、この版の本文で当てる
+OWN_VERSION = {"docs/architecture/acd-license-rationale.md": "1.0"}
 # 番号の直後に数字か英字が続くもの (§1.134 の 1.13・`§1.x` の 1) は条でない
 NUM = r"\d{1,2}(?:\.\d{1,2})?(?!\.?[0-9A-Za-z])"
 REF = re.compile(r"(?:§\s?|\bSections?\s|\bsections?\s(?=\d{1,2}\.\d))(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|〜|–)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
@@ -167,13 +170,19 @@ def main(argv: list[str]) -> int:
     if out:
         out.mkdir(parents=True, exist_ok=True)
     total = 0
+    _own_cl: dict[str, dict[str, str]] = {}
     for f in files:
-        rows, n, nv = sheet(f, cl, version, to)
-        total += n
         _shown = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else str(f)
-        print(f"{_shown}: 条を名指す文 {n}（うち版を名乗る {nv}）")
+        _fv, _fcl, _fsrc = version, cl, src
+        if _shown in OWN_VERSION and not to and "--version" not in argv:
+            _fv = OWN_VERSION[_shown]
+            _fsrc = L / f"ACD-{_fv}.txt"
+            _fcl = _own_cl.setdefault(_fv, clauses(_fsrc.read_text(encoding="utf-8")))
+        rows, n, nv = sheet(f, _fcl, _fv, to)
+        total += n
+        print(f"{_shown}: 条を名指す文 {n}（うち版を名乗る {nv}）" + (f"（この冊は ACD-{_fv} の番号で当てた）" if _fv != version else ""))
         if out and rows:
-            head = (f"# {_shown} の読み合わせの表（ACD-{version}・{src.name} の区切り線より下"
+            head = (f"# {_shown} の読み合わせの表（ACD-{_fv}・{_fsrc.name} の区切り線より下"
                     + (f" —— 文書の {version} の番号を {to[0]} の条へ写して並べる" if to else "") + "）\n\n"
                     f"条を名指す文 **{n}**（うち版を名乗る **{nv}** —— その版の本文で読む）。判定はしない。各行を条の本文に当て、"
                     "落ちた但し書き・強めた語・消えた文を探す。\n\n| 行 | 文 | 条の本文 |\n| --: | :-- | :-- |\n")
