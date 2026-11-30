@@ -31,7 +31,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   claims you control. If you previously granted
   exclusivity, check the acts, territory and term it covers and any right you kept to license
   others. ACD's wording alone cannot establish what rights a recipient can enforce against
-  the earlier licensee or whether a further grant breaches your agreement. See [E91](ACD-1.0.errata.md).
+  the earlier licensee or whether a further grant breaches your agreement. See [E91](ACD-1.0.errata-2.md).
 - **You give up some claims that are not about copyright.** In 1.2 to 1.4, §5.1 also promises not to
   assert claims that treat a permitted use as wrongful, with listed exceptions. Read literally that reaches
   a claim against someone who attacks you with a tool you released
@@ -42,7 +42,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 - **If you serve copies from your own server, read §5.2 first.** In 1.0 to 1.3 you covenant not to
   *apply* any technological measure that restricts access to the work. Read on its words, that reaches a
   rate limit, a proof-of-work check or a crawler block on your own download server (errata
-  [E82](ACD-1.0.errata.md)). ACD-1.4, fixed on 2026-11-23, drops *apply*: you may put such measures on
+  [E82](ACD-1.0.errata-2.md)). ACD-1.4, fixed on 2026-11-23, drops *apply*: you may put such measures on
   your server and promise only not to assert rights in them or use anti-circumvention law against
   people who get round them. It also authorises anyone to get round a measure that you apply to a copy
   of the work, in a use the Dedication permits, and waives any power such a law gives you to forbid that
@@ -66,7 +66,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   ACD-1.4 a clause such as "do not imply that we endorse you" is within that exception only if it rests on
   your name or marks, and under 1.0 to 1.3 even that would break the promise; a bare "do not
   misrepresent the work" breaks it in every version (errata
-  [E87](ACD-1.0.errata.md)). You do not need such a clause: the law against false statements and false
+  [E87](ACD-1.0.errata-2.md)). You do not need such a clause: the law against false statements and false
   endorsement still applies, and the Dedication leaves it alone (§5.1, §11.3). We decided not to change
   the text, because the line it draws is that the law stays and no new contractual obligation is added.
 
@@ -209,14 +209,14 @@ ACD to that work; that is our reading, and no lawyer has checked it.
 
 **If you pass on a file that carries someone else's ACD notice, say whose it is.** The text of 1.0 to 1.4
 does not say that keeping or recording another person's notice leaves your own material outside it
-(errata [E90](ACD-1.0.errata.md)); we read it that way ([FAQ A33](FAQ.md)). **If your project is
+(errata [E90](ACD-1.0.errata-2.md)); we read it that way ([FAQ A33](FAQ.md)). **If your project is
 under another licence and includes an ACD file, state your terms for patches.** In 1.4 a patch to that file,
 sent to a repository that offers it with its notice, is read as a contribution under ACD unless its author
 says otherwise (`ACD-1.1-SELF-AUDIT.md` §3zg). **If you accept contributions and count on contributors'
 patent licences, know where they stop.** In 1.0 to 1.4 a contributor is a Dedicator as to the contribution, and
 §8.1 reaches infringement caused by subject matter contained in the Work; a claim that the project infringes only
 once the contribution is merged into it can be read to fall outside the contributor's licence (errata
-[E95](ACD-1.0.errata.md)). Apache-2.0 names that case and ACD-1.4 does not; ACD-1.4's Section 15.1 takes the wider reading, and no
+[E95](ACD-1.0.errata-2.md)). Apache-2.0 names that case and ACD-1.4 does not; ACD-1.4's Section 15.1 takes the wider reading, and no
 lawyer has checked which reading a court would take. These three are repaired in the 1.5 draft, which is not
 fixed and not applied.
 
