@@ -757,9 +757,10 @@ def run(ctx):
         # ── 468y / 468z の本体は _lib_draft_faces.faces_468yz (2026-11-23 に移した・checks_license_draft.py が 933 行で advisory を越えた)
         #   468y: 試作で「変えない」「退けた」とした条の、逐条の下書きの行がその試作に触れていること (portfolio-aa の依頼・2026-11-11)
         #   468z: CHANGELIST の記述子の下書き (と 1.5 からの「## 記述子の候補」) が引く条と逐語が、草案に実在すること (aa の問い・2026-11-11)
-        from _lib_draft_faces import faces_468yz
+        from _lib_draft_faces import faces_468yz, selftest_468y
         _b468yz, _pairs468y, _n468z, _u468z = faces_468yz(ROOT, _dr468, _cl468, _t468)
         _bad468 += _b468yz
+        _bad468 += selftest_468y()[0]  # 対象版・行の一意性・照合対象 0 組の対照 (一時 LICENSES のみ)
         _cltxt468z = _dr468.with_name(_dr468.name.replace("-DRAFT.txt", "-CHANGELIST.md"))  # 468x も読む
 
         # ── 468v: 草案の冒頭が述べる最新の凍結版・適用中の版・pin された版の一覧が実物と合う ─────────
