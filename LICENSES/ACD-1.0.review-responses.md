@@ -211,9 +211,10 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **8. Licence must not be specific to a product.** The text speaks only of
 > "the Work", "the Dedicator" and "You". Section 16.3 states that it may be
 > applied by anyone, to any work. My own project's application of it is a
-> separate file (`LICENSE`), not part of the text. This separation is enforced
-> mechanically in my repository, so that the text cannot acquire
-> project-specific content by accident.
+> separate file (`LICENSE`), not part of the text. Check 441g scans the licence
+> for a listed set of project names, identifiers, URLs and placeholder patterns.
+> A pass supports that limited check; it does not prove that no other
+> project-specific wording could enter the text. Reusability still needs reading.
 >
 > **9. Licence must not restrict other software.** Section 4.3 attaches no condition of any kind to the
 > licence and Section 10.1 imposes none upon You in respect of the Work, so there is nothing that could reach other software.
@@ -227,7 +228,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > interface or medium. Section 2.3 requires no click-through or other act of
 > assent.
 
-**なぜこう答えるか**: OSD 6 が最大の誤読ポイントである。近年この種のリストに来る「AI を扱うライセンス」の大半は**制限**（学習禁止・用途制限）であり、レビュアはその前提で読み始める。**「§6 は許諾であって制限ではない」を OSD 6 の項で先に言う**のが最も効く。OSD 8 については「本文とプロジェクトへの適用宣言が別ファイルであり、それが機械強制されている」という事実が強い（Check 441 の「プロジェクト固有要素ゼロ」）。
+**なぜこう答えるか**: OSD 6 が最大の誤読ポイントである。近年この種のリストに来る「AI を扱うライセンス」の大半は**制限**（学習禁止・用途制限）であり、レビュアはその前提で読み始める。**「§6 は許諾であって制限ではない」を OSD 6 の項で先に言う**のが最も効く。OSD 8 については、本文とプロジェクトへの適用宣言が別ファイルであることと、Check 441g が列挙したプロジェクト名等のパターンを検査することを示す。**2026-11-30 訂正**: 旧文の「偶然にプロジェクト固有の内容が入ることはできない」は保証が広すぎた。列挙外の名称や固有の条件まで不在と証明する検査ではない。
 
 ---
 
