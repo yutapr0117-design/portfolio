@@ -23,11 +23,13 @@ python3 .github/scripts/rehearse_version_freeze.py
 
 HEAD を別の worktree に取り出して確定の道具を走らせ、新しい file を明示パスで add し、consistency を回す。RED が `EXPECTED` の中に収まれば成功である。週次の `mutation-probe.yml` の `freeze-rehearsal` job が回す。
 
+consistency は最後の成功・失敗集計まで出たことを確認する。終了コード 0 は成功集計、終了コード 1 は件数の合う失敗集計を必要とし、シグナル停止・起動エラー・途中までの出力は予行失敗になる。最終集計にだけ出たエラーも `EXPECTED` と照合する。`python3 -m doctest .github/scripts/rehearse_version_freeze.py` で、異常終了・途中終了・完了した成功・想定内の失敗を対照できる。
+
 ## Constraints
 
 - HEAD を見る。commit していない変更は予行に入らない。
 - `EXPECTED` は確定の直後に残って正しい RED の一覧である。一覧の外の RED は、確定の日に止まる場所が増えたことを意味する。
-- Check 362 は番号が同じまま別の mutation の anchor でも RED になる。`EXPECTED_ORPHANS` は 362 が名指してよい mutation で、その外を名指すと失敗にする。2026-11-08 の予行で、草案の版で CHANGELIST を引いていた Check 496 の mutation が 362 に加わっていたのに、番号だけでは見えなかった。
+- Check 362 は番号が同じまま別の mutation の anchor でも RED になる。orphan の件数を確定の道具が出す退役候補の一覧と照合する。2026-11-08 の予行で、草案の版で CHANGELIST を引いていた Check 496 の mutation が 362 に加わっていたのに、番号だけでは見えなかった。
 - 道具を壊して試した。`FROZEN TEXT` を別の語にすると Check 490 が一覧の外に出て失敗した（2026-11-07）。
 
 ## Change impact
