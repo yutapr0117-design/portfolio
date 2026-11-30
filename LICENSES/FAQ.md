@@ -666,6 +666,8 @@ Dedicator が与えうるものではなく、本 Dedication はそれを与え�
 
 **Application (ACD-1.4).** A hosting provider adds a default no-training header to every response. Does that alone establish a reservation by the Dedicator of the Dedicator's rights? Section 6.2 addresses the signal whoever placed it, within the Dedicator's rights. The provider could separately hold a right of its own. Whether it exercised that right and whether the Dedicator can withdraw anything are separate questions. [§6.2](ACD-1.4.txt#L338-L346) [§6.3](ACD-1.4.txt#L348-L355)
 
+**適用例（ACD-1.4）**　配信事業者が既定で付ける学習拒否ヘッダーは、§6.2 により、ACD適用者自身の権利留保を示すものとは読まない。配信事業者が自ら持つ権利を行使して留保した場合、§6.3 はその留保を取り消す権限を適用者に与えていない。
+
 ### A30. 適用した本人が、同じ作品を別のライセンス（GPL・商用ライセンス等）でも配ってよいか
 
 **配ってよい。ただし、その別ライセンスは ACD を狭めない。** 本人（Dedicator）も、作品を
