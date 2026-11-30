@@ -325,9 +325,11 @@ def own_text(body, *, preserve_gaps=False):
     kept = []
     lines = body.split("\n")
     for i, line in enumerate(lines):
+        # 明示された転送区切りの後は、引用符や宛先ヘッダがなくても他人の文として除く。
         # Outlook の形 ("-----Original Message-----" の後に ">" の無い引用) は、引いた別人の文を本人の文として拾う
         #   (1c が 2026-11-15 に McCoy Smith 氏の通の中の Temeles 氏の文で踏んだ)
-        if (line.startswith("-------------- next part") or re.match(r"\s*-{3,}\s*Original Message\s*-{3,}", line, re.I)
+        if (line.startswith("-------------- next part") or re.match(r"\s*-{3,}\s*(?:Original Message|Forwarded message)\b", line, re.I)
+                or re.match(r"\s*Begin forwarded message:\s*$", line, re.I)
                 or _quoted_header_block(lines, i)):
             break
         if not re.match(r"\s*(>|\|)", line) and not re.match(r".*wrote:\s*$", line):
