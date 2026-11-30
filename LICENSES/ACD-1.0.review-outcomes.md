@@ -443,7 +443,7 @@ non-English language and **run through a machine translator without subsequent h
 Mulan の 207 日（§1.108）、NOSA 2.0 の 3 年半（§1.118）に続く 3 例目 ——
 **公表された決定期限は上限として機能していない。**
 
-## 1.121 「OSD 適合は十分条件ではない」の理由 —— 商標を一貫して行使する義務がある、と当時の会長が述べている（2026-09-27）
+## 1.121 OSD 適合だけで承認を確定しないという見解 —— 当時の委員長が挙げた商標保全（2026-09-27）
 
 一次資料は `rounds/2008-12-license-review-tgppl-trademark-rule-observed-*.txt`（134 通・8 部）。
 Transitive Grace Period Public Licence（2008-12 提出）は**承認されていない。**
@@ -467,13 +467,11 @@ Russ Nelson 氏（当時 OSI の license approval committee の委員長）2009-
 > *"we've given the plank to smart-asses before who thought that **strict OSD compliance (which
 > technically doesn't even require that you SHIP SOURCE CODE) was sufficient**."*
 
-**#248 は「OSD 適合は必要条件であって十分条件ではない」を 3 人の発言で記録した。
-ここにはその理由が在る** ——**商標は一貫して行使しなければ保護を失うので、
-「形式的には適合するが効果を達成しない」ライセンスを承認することは、
-OSI にとって選択の余地のない拒否事由になる。**
-
-**これは #248 の Villa 氏の *"political game"* という言い方より正確である** ——
-**恣意ではなく、商標という法的資産の保全から来ている。**
+**#248 は「OSD 適合は必要条件であって十分条件ではない」を 3 人の発言で記録した。**
+ここで Nelson 氏は、その理由を OSI の商標保全として説明している。**商標法が個別案件で
+拒否を必ず要求するという法的命題は、この発言だけでは確認できない。**
+現在の公表手順も、software freedom を確保しないという合意により不承認になりうるとするが、
+それと氏の法的説明を同一視しない。Villa 氏との表現の違いも、どちらが法的に正確かの判定にはしない。
 
 ### ACD-1.0 にとって何を意味するか
 
