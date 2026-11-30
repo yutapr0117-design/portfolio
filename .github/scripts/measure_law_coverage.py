@@ -88,6 +88,32 @@ def target_numbers(version: str, clauses: set[str]) -> set[str]:
     return {target for clause in clauses for target in alias.get(clause, set())}
 
 
+def withdrawn_clauses(snapshot: Path) -> set[str]:
+    """取り下げ行の先頭の列挙だけを読む。理由中の「§5.2 だけに当たる」等を取り下げに含めない。"""
+    mirror = ROOT / "docs" / "files" / "LICENSES" / "rounds" / f"{snapshot.name}.md"
+    if not mirror.is_file():
+        return set()
+    out = set()
+    for line in re.findall(r"^\*\*当てる条の取り下げ\*\*[:：](.*)$", mirror.read_text(encoding="utf-8"), re.M):
+        listed = re.match(r"\s*(§\d+\.\d+(?:\s*[,、・]\s*§\d+\.\d+)*)", line)
+        if listed:
+            out.update(re.findall(r"§(\d+\.\d+)", listed.group(1)))
+    return out
+
+
+def withdrawn_target_clauses(snapshot: Path) -> set[str]:
+    """ヘッダの版で宣言した取り下げを、引用側の提出対象の条へ変換する。別版の同じ番号を代用しない。"""
+    from _lib_dossier import submission_target_version
+    target = submission_target_version(L)
+    version = re.search(r"^Applied to: ACD-(\d+\.\d+)", snapshot.read_text(encoding="utf-8")[:2000], re.M)
+    source = version.group(1) if version else target
+    withdrawn = withdrawn_clauses(snapshot)
+    if source == target:
+        return withdrawn
+    aliases = _alias_to_target(source)
+    return {other for clause in withdrawn for other in aliases.get(clause, set())}
+
+
 def snapshots() -> dict[str, set[str]]:
     """写しの名 → 当たる条の集合 (ヘッダの Applied to か、§18・jurisdictions の引用から)。"""
     snaps = {p.name: set() for p in sorted((L / "rounds").glob("*-snapshot.txt"))}
@@ -105,6 +131,9 @@ def snapshots() -> dict[str, set[str]]:
             for s in SNAP.findall(para):
                 if s in snaps:
                     snaps[s] |= {x for x in re.findall(r"§(\d+\.\d+)", para)}
+    # 古い引用が残っていても、理由を記録して取り下げた組を対応済みとして復活させない。
+    for name, clauses in snaps.items():
+        clauses.difference_update(withdrawn_target_clauses(L / "rounds" / name))
     return snaps
 
 
@@ -139,9 +168,7 @@ def unapplied() -> list[tuple[str, str]]:
         version, clauses = a
         # 当てる条の取り下げ (2026-11-20): 写しの本文とヘッダは直さない (Check 473d・rounds/README) ので、ヘッダの宣言が広すぎたと
         #   後から分かった条は、mirror doc の「**当てる条の取り下げ**: §x.y, …（理由）」の行で外す。黙って外さず、理由を残させる
-        mir = ROOT / "docs" / "files" / "LICENSES" / "rounds" / f"{p.name}.md"
-        rm = re.search(r"^\*\*当てる条の取り下げ\*\*[:：](.*)$", mir.read_text(encoding="utf-8"), re.M) if mir.exists() else None
-        withdrawn = set(re.findall(r"§(\d+\.\d+)", rm.group(1))) if rm else set()
+        withdrawn = withdrawn_clauses(p)
         # ヘッダが提出対象と別の版の条番号を名乗る写し (「Applied to: ACD-1.5 draft Sections 2.5, 2.6」) は、読みの台帳 (§18・jurisdictions・
         #   §19) が提出対象の番号で書かれているので、CLAUSE-MAP で提出対象の番号へ読み替えてから照らす (2026-11-29・d7): 1.5 草案は番号を
         #   総替えしたので、11-28 以降に置いた写しは、当てた段落が在るのに「当てていない」と出ていた (12 組・7e の報告)
@@ -171,6 +198,45 @@ def _alias_to_target(v: str) -> dict[str, set[str]]:
             for b in re.findall(r"\d+\.\d+", c[1]):
                 inv.setdefault(b, set()).add(m.group(1))
     return inv
+
+
+def law_withdrawal_selftest_errors() -> list[str]:
+    """取り下げ済みの組を coverage に数えず、理由中の有効な条は未適用の検査に残す。"""
+    import tempfile
+    from unittest.mock import patch
+    bad = []
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        lic = root / "LICENSES"
+        rounds = lic / "rounds"
+        rounds.mkdir(parents=True)
+        mirrors = root / "docs/files/LICENSES/rounds"
+        mirrors.mkdir(parents=True)
+        (lic / "ACD-1.0.submission.md").write_text("<!-- SUBMISSION-TARGET: ACD-1.4 -->\n", encoding="utf-8")
+        snapshot = rounds / "2026-11-19-test-snapshot.txt"
+        snapshot.write_text("Applied to: ACD-1.4 Sections 2.2, 4.1, 5.2, 8.2\n", encoding="utf-8")
+        mirror = mirrors / f"{snapshot.name}.md"
+        mirror.write_text("**当てる条の取り下げ**: §2.2, §4.1, §8.2（この写しが当たるのは §5.2 だけ）\n", encoding="utf-8")
+        rows = lic / "ACD-1.4-THIRD-CLARITY-TRIAL.md"
+        rows.write_text("## 18. law\n" + "".join(f"- §{c} | {snapshot.name}\n" for c in ("2.2", "5.2", "8.2")), encoding="utf-8")
+        with patch.multiple(sys.modules[__name__], ROOT=root, L=lic):
+            if withdrawn_clauses(snapshot) != {"2.2", "4.1", "8.2"}:
+                bad.append("withdrawal list included a clause from the reason")
+            if snapshots()[snapshot.name] != {"5.2"} or unapplied():
+                bad.append("withdrawn evidence was counted, or valid cited evidence was lost")
+            rows.write_text("## 18. law\n", encoding="utf-8")
+            if unapplied() != [(snapshot.name, "5.2")]:
+                bad.append("valid clause in the reason was excluded from unapplied checks")
+            mirror.unlink()
+            if snapshots()[snapshot.name] != {"2.2", "4.1", "5.2", "8.2"}:
+                bad.append("evidence without a withdrawal was removed")
+            snapshot.write_text("Applied to: ACD-1.5 draft Sections 2.3\n", encoding="utf-8")
+            mirror.write_text("**当てる条の取り下げ**: §2.3（別の根拠を用いる）\n", encoding="utf-8")
+            (lic / "CLAUSE-MAP-1.4-1.5.tsv").write_text("8.4\t2.3\tpatent\n", encoding="utf-8")
+            rows.write_text(f"## 18. law\n- §2.3 | {snapshot.name}\n- §8.4 | {snapshot.name}\n", encoding="utf-8")
+            if withdrawn_target_clauses(snapshot) != {"8.4"} or snapshots()[snapshot.name] != {"2.3"}:
+                bad.append("withdrawal was applied to an unrelated same-number clause of another version")
+    return bad
 
 
 def main(argv: list[str]) -> int:
