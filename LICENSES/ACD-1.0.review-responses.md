@@ -295,7 +295,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **English:**
 >
 > Partly, yes, and Section 6.5 says so on its face: it states expressly what
-> Sections 3 to 5 would in any event achieve. I kept it for two reasons that I
+> Sections 3 to 5 would in any event permit. I kept it for two reasons that I
 > think survive the redundancy objection, but I acknowledge it is a judgement
 > call.
 >
@@ -402,7 +402,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 | どのカテゴリでの承認を求めるか | カテゴリの割当は委員会の判断に委ねる。特定のカテゴリを主張しない |
 | 機械可読記述子（JSON）の位置づけ | 非規範。本文が唯一の権威。記述子が本文と食い違えば本文が勝ち、CI（Check 451）が食い違いを BLOCKING で検出する |
 | なぜ ASCII 限定か | 転記・メール・古いツールでの毀損を避けるため。CI（Check 441）が純 ASCII を強制する |
-| 名称の由来 | Autonomous（本リポジトリの運用モデル）/ Commons（条件ゼロで共有領域に置く）/ Dedication（許諾ではなく献呈という法的形式）。2026-08-23 時点で SPDX License List・OSI 承認一覧のいずれにも同名・類似識別子が無いことを確認済み（`acd-license-rationale.md` §6） |
+| 名称の由来 | Autonomous（本リポジトリの運用モデル）/ Commons（条件ゼロで共有領域に置く）/ Dedication（§3 の献呈を表す名称。法的構造はそれだけでなく、§4 の独立した許諾と §5 の約束も並ぶ）。2026-08-23 時点で SPDX License List・OSI 承認一覧のいずれにも同名・類似識別子が無いことを確認済み（`acd-license-rationale.md` §6） |
 | 実装（コード）は誰が書いたか | 本リポジトリは AI が実装し人間が設計・監査する体制で運用している。ライセンス本文もその過程で起草された。**この事実を隠さない**（§9 の存在理由と直結する） |
 | 撤回する用意はあるか | ある。Q1 の最後の一文がその表明である |
 | 前文の「献呈は特許を明示に留保するか沈黙する」には反例がある（errata E88・2026-11-23） | 認めて errata を指す。英文の要点: *"The preamble's first paragraph is about the legal tools in common use, as its second sentence says. Lifted out of that paragraph, the sentence about dedications is untrue: a modified CC0 that addresses patents was mentioned on license-discuss in 2013, and ACD is itself a dedication that grants a patent licence. Errata E88 records this. The preamble is not operative (Sections 1 to 16 are, and nothing in the preamble qualifies them), so nothing anyone may do turns on it."* 直さない理由（1 文だけを限ると、限っていない隣の文が全称に見える）は errata の E88 の行に在る。同じ段落の「許容型は学習について沈黙する」は、承認済みの 141 本については `ACD-1.0.dig-2026-09.md` §1.95 の表（機械学習・学習の語が 141 本で 0 件・2026-11-30 に `gap-measurements.md` §1.97 から直した —— あちらは義務の語の全数を数えた節）が支える（合議の議題 1・d7 の条件） |

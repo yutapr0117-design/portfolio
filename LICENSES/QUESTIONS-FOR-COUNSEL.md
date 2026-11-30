@@ -158,11 +158,14 @@ general statement in paragraph 34(2). On our reading, formation is the smaller q
 express licence that calls itself irrevocable. Does an English court treat an express gratuitous licence to
 the public as irrevocable on its words, or, as with the presumed licence, as revocable unless an estoppel
 (which §2.5 invites) stops it?
-(j) A transfer after the Dedication. Under 17 U.S.C. section 205(e), a nonexclusive licence prevails over a
-conflicting transfer of copyright ownership only if it is evidenced by a written instrument signed by
-the owner of the rights licensed or the owner's agent, and was taken before the transfer was executed,
-or in good faith before the transfer was recorded and without notice of it (text read on 2026-11-12 at
-the Legal Information Institute; we have not read a case that applies it to a public licence). Nobody
+(j) A transfer after the Dedication. The statutory priority rule in
+[17 U.S.C. section 205(e)](https://www.copyright.gov/title17/92chap2.html) requires a nonexclusive
+licence evidenced by a written instrument signed by the owner of the rights licensed or that owner's
+duly authorised agent, and taken either before the transfer was executed or in good faith before the
+transfer was recorded and without notice of it. The second alternative can cover a licence taken after
+execution of the transfer. (Text: `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt`, verbatim pieces
+taken from the Copyright Office's page on 2026-11-30; read earlier, on 2026-11-12, at the Legal
+Information Institute. We have not read a case that applies it to a public licence.) Nobody
 signs the Dedication for each recipient, and §2.8 says that, in respect of the Work, it binds any person to whom a Covered Right, or a patent claim that Section 8 reaches,
 is transferred, *"to the fullest extent the law permits"*. Its second sentence said, without that limit,
 that a transferee takes subject to it; since 2026-11-12 ACD-1.4 says *"A transferee takes subject
@@ -518,9 +521,11 @@ rights in material, other than the Work, that the Dedicator itself makes or make
 terms or measures the Dedicator applies to that material"*. Suppose a Dedicator ships the Work only inside its own
 installer, under a click-through and a licence key that forbid extracting the bundled components. We
 read the copy inside the installer as still the Work (§2.1: *"every separable part of it"*), so the terms
-stay inside §5.2(b), and the key stays inside §5.2(a) as far as asserting rights in respect of it goes
-(since T64 ACD-1.4 no longer forbids applying a measure, only asserting rights in respect of one
-or invoking the law of circumvention against You). If a court treated the installer as one
+stay inside §5.2(b). The key is less clear: the exclusion names *"the terms or measures the Dedicator
+applies to that material"*, and the sentence that brings the copy back (below) returns only *"those
+terms"*. Whether a key on the installer is a measure in respect of the Work, within §5.2(a) (which
+since T64 forbids only asserting rights in respect of a measure or invoking the law of circumvention
+against You), is open. If a court treated the installer as one
 piece of "other material", the exclusion would reach terms that in fact restrict the Work
 (`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.26). **ACD-1.4 closes this part (trial T91).** §5.2 now ends
 *"A copy of the Work, or of part of it, contained in that material remains the Work, or that part of
@@ -585,8 +590,8 @@ reading that gives *"the widest permission and the least obligation upon You tha
 so that the covenant stands on its own footing, as §2.4 says. If a court takes the second, §5.1
 falls with §4 in exactly the place it is meant to hold (`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.27, from
 portfolio-30). **ACD-1.4 answers it (trial T93):** §5.1 and §5.2(d) now say *"a use of the Work
-that this Dedication permits or purports to permit"*, so the covenant holds where §4 does not take
-effect.
+that this Dedication permits or purports to permit"*, so on its words the covenant no longer depends on
+§4 taking effect (whether a jurisdiction gives effect to it is still for the law, §5.3).
 
 A seventh question is where the covenant stops when the harm is not the use of rights but what was done
 with a tool. Suppose a Dedicator releases a network scanner under ACD-1.4 and someone uses it to break into
@@ -604,7 +609,7 @@ a claim made by reason of the use being a use, or of what the Work contains (Sec
 **An answer would change** whether §5.1's *"treats as wrongful, or as without legal basis"* is the right wording,
 and whether data protection needs its own exception. An answer to the seventh would change whether adopters who
 release security or generative tools under ACD-1.4 should be told to wait for a later version. An answer to the second question would change whether §11.3 needs the altered-work case in words.
-The third is settled in ACD-1.4 by T91. The sixth is settled in ACD-1.4 by T93. An answer to the fourth would change whether §5.3 should keep the words *intended beneficiary*, and whether T66 should have extended them to §8.6. An answer to the fifth would change whether the second limb of §5.2(a) needs a carve-out for computer-misuse law.
+The third is settled in ACD-1.4 by T91 for the terms; for a measure such as the key it is open. The sixth is settled in ACD-1.4 by T93. An answer to the fourth would change whether §5.3 should keep the words *intended beneficiary*, and whether T66 should have extended them to §8.6. An answer to the fifth would change whether the second limb of §5.2(a) needs a carve-out for computer-misuse law.
 
 ## 6. Do the text-and-data-mining declarations do anything? (§6.2, §6.3)
 
