@@ -12,7 +12,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        (d) submission-reference §4c の "**X / Y**, no gaps either way" の両辺 / (e) register の
        集計行の「解消済み N」「構造的拒否候補 N」(分類の列の `12`) / (f) 逐条リファレンスが繰り返す「N 条すべてを収録」「抽出した N 条」/
        (g) submission.md の "across N files" と、そこで名指す分冊 / (h) AS-OF の「未読スレッドの残り」の (h2 は候補の一覧の census の定義の指紋)
-       「候補 N 本のうち M 本を読んだ。K 本は読んでいない」が N = M + K であり、N が THREAD-CANDIDATES.txt の
+       「候補 N 本のうち M 本を読んだ。K 本は読んでいない」が N = M + K であり、
+       読む会話の選択が完全一致優先・曖昧な省略では停止する対照を通り、N が THREAD-CANDIDATES.txt の
        会話の数、M が READ-THREADS.txt のうちそこに在る会話の数であること (後者 2 つは 2026-11-15・9b) /
        (j) 「1.0 から何が変わったか」の英文 (CHANGELIST の切り替えの日の節・切り替えた後は REVIEWERS) が述べる
        errata の件数・閉じた件数と版ごとの内訳・残る E-ID・節ごとの件数・語数と条の数が、
@@ -167,6 +168,8 @@ def run(ctx):
     #   (件名の key と日付の組・key は道具と同じ title_key) で、アーカイブ無しに再現できる (11-15 に 800 / 486 で一致)。
     #   読了の行を足して AS-OF を直し忘れる形と、日付が会話の始まりでない行 (道具は会話に当て直すが、ここでは
     #   外れる) の両方を RED にする。読了の 519 行のうち 33 行は候補の外の会話で、M に入らないのが正しい
+    from read_thread import selection_errors
+    bad.extend(f"(h) 読む会話の選択: {issue}" for issue in selection_errors())
     m = re.search(r"候補 (\d+) 本のうち (\d+) 本を読んだ。(\d+) 本は読んでいない", text(L / "AS-OF.md"))
     if not m:
         bad.append("(h) AS-OF.md: 「候補 N 本のうち M 本を読んだ。K 本は読んでいない」が読めない")
