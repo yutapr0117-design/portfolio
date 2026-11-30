@@ -50,6 +50,7 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 `--report` の「{版} 草案は … と述べる」の段（2026-11-16）は、その版だけを名乗る文が、その版の本文に無い語（試作で外した語）を引いている行を出す。errata・against と、版を名に持つ作業の文書、ほかの版も名乗る文は除く。測った値: main で 1 件（clause-reference の経緯の文・正しい）、T77 の枝で +2 件（§1.453 と submission-osd の OSD 5 の行・本物）。Check にしなかった理由は `check-repository-consistency-map.md` §2.9。
 
 提出のゲート6cは差集合を数える前に、候補・読了の各2分冊と現行census定義の指紋を検証する。欠落・不正な行・空の母数では停止する。一覧を読めなかった状態を未読0として扱わない。検証はCheck 498(h2)と共有する。
+`descriptor()` は前版の raw JSON を共有 `loads_descriptor` で読む。同じ object に同名メンバーがあれば次版の候補を返さず、最後の値だけを継承しない。
 
 ## Constraints
 

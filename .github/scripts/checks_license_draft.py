@@ -91,6 +91,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 import json
 import re
 
+from _lib_descriptor_json import loads_descriptor
 
 from _lib_draft_markers import EFFECT_MARKERS_468U, TEXT_RULE_LEADS, clause_by_lead, state_hits  # 一覧は _lib_draft_markers.py (measure_clause_overlap.py --guard と共有)
 from _lib_dossier import (errata_draft_quote_misses, dossier_draft_quote_misses, errata_text,
@@ -399,9 +400,9 @@ def run(ctx):
         _bad468h = []
         for _d in _desc468h:
             try:
-                _j = json.loads(_d.read_text(encoding="utf-8"))
+                _j = loads_descriptor(_d.read_text(encoding="utf-8"))
             except Exception as _e:
-                _bad468h.append(f"{_d.name}: JSON として読めない ({type(_e).__name__})")
+                _bad468h.append(f"{_d.name}: 記述子 JSON を一意に読めない ({_e})")
                 continue
             _r = _j.get("reservationsAndLimits")
             if not isinstance(_r, dict):
