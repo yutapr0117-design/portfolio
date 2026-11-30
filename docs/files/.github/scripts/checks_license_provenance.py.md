@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_provenance.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-08
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSES/ACD-1.0.submission.md §E.1
 ---
 
@@ -19,10 +19,13 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。
 
+Check 473b は、主要4面に目的の出所が在ることに加え、旧 `Provenance.` と現行 `Provenance of the drafting.` のラベルで始まる各段落に `aim at/for external approval` が在ることを確かめる。空行・別の箇条書き・見出し・表・引用ブロックの開始・区切り線で段落を分け、引用の折り返しは結び、fenceと段落の外の字下げコード例は対象にしない。1200字の窓で隣の説明を借りたり、長い正しい開示を落としたりしない。26の合成対照を同じCheckで実行する。
+
 ## Constraints
 
 - **肯定の半分を同じ段落に置く**: 「人間は起草を指示していない」だけを書くと、人間の関与を実際より小さく述べる。方向を人が決めたことを同じ段落に書く
 - **免除は欠陥の記録に限る**: 訂正の注一般は免除しない
+- ラベルと目的の定型句を検査する範囲であり、来歴の説明の真実性や、自由な言い換えの意味まで判定しない。検査のために実際の来歴を変更しない。
 
 ## Change impact
 
