@@ -84,3 +84,7 @@ Check を足すときは docstring inventory + `# ── N.` + map + runbook §9
 期待件数だけでなく、終了コード・stderr・digest 検証の全行を `_lib_review_commands.py` で照らす。
 期待数の `OK` の後に別の `FAILED` があっても、旧判定は成功だった。`grep -c` の未一致
 （終了 1・0 件）は保持し、正常・部分失敗・異常終了の doctest も同じ Check から実行する。
+
+## Check 463 の要件表の出所
+
+§B.0 と申請日の資料は、`_lib_submission_source.requirement_source()` で fenced example と HTML comment を除いてから読む。例・非表示の表で正式な材料の欠落を補わず、不完全な例の後にある正式な表も読めるようにする。既存の必要項目と充足条件は維持し、17 条件の合成対照を同じ Check 463 に接続する。資料自体への追記や事実の判断は行わない。
