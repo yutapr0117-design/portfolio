@@ -17,6 +17,8 @@ Law of Property (Miscellaneous Provisions) Act 1989 (c. 34) の Law of Property 
 
 ## How
 
+リポジトリへの適用通知を deed としても援用したい例では、英国法の文面上の意思、署名・立会い、交付の各要件を個別に確認する。草案の通知が十分であることと、英国の deed が成立することは別の問いになる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-uk-lpmpa-1989-s1-deeds-snapshot.txt#L13-L31)。草案で対照する箇所は [1.5草案 §5.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L268-L270) ／ [1.5草案 §10.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L420-L432)。 [発行元の資料](https://www.legislation.gov.uk/ukpga/1989/34/section/1)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
