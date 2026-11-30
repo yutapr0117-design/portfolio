@@ -26,6 +26,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
+Check 489 は `measure_law_coverage.law_withdrawal_selftest_errors()` で、取り下げ済みの法源を対応済みに数えないこと、理由中に有効とする条は残すこと、別版の取り下げを同じ番号だけで当てないことを確認する。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。

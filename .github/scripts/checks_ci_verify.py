@@ -418,6 +418,8 @@ def run(ctx):
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
     )
     _bad489 = []
+    from measure_law_coverage import law_withdrawal_selftest_errors
+    _bad489 += law_withdrawal_selftest_errors()
     for _args, _want in _tools489:
         try:
             _r = subprocess.run([sys.executable, str(_sc489 / _args[0]), *_args[1:]], cwd=ROOT, text=True,
