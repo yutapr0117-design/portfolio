@@ -19,6 +19,7 @@
 取得元は SPDX `license-list-data` の既定ブランチ（`spdx.org` は一部の環境から 403 になるため
 GitHub 上の同一データを使う）。**CI では走らせない** —— 外部取得は壊れやすい（`CLAUDE.md` §7）。
 """
+import argparse
 import collections
 import datetime
 import hashlib
@@ -29,6 +30,14 @@ import re
 import sys
 import urllib.parse
 import urllib.request
+
+parser = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 allow_abbrev=False)
+modes = parser.add_mutually_exclusive_group()
+modes.add_argument("--fetch", action="store_true", help="SPDX の写しを取得する")
+modes.add_argument("--check", action="store_true", help="キャッシュから照合する（書き換えない）")
+args = parser.parse_args()
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUTFILE = ROOT / "LICENSES" / "ACD-1.0.gap-census.md"
@@ -74,7 +83,7 @@ def fetch():
     return 1 if failed else 0
 
 
-if "--fetch" in sys.argv:
+if args.fetch:
     raise SystemExit(fetch())
 
 OSI = str(CACHE) + "/"
@@ -405,7 +414,7 @@ w("- **CERN-OHL の Products 条項**は (c) の最も近い先例。**提出参
 w("- **再現**: `python3 .github/scripts/generate_gap_census.py --fetch` で取得し、引数なしで本書を生成する（`--check` は書き換えずに一致だけを見る）。**本文中の件数はすべてこのスクリプトが表を数えて出したもの**で、手で判定した分類はスクリプト内にデータとして置いてある。**数が違ったら、それは我々の誤りか、リストの版の差である。**")
 w("")
 _new = "\n".join(out)
-if "--check" in sys.argv:
+if args.check:
     _cur = OUTFILE.read_text(encoding="utf-8") if OUTFILE.exists() else ""
     # 取得時刻だけで変わる 3 行は比較しない。含めると、取り直すたびに分類が同じでも DRIFT になり、
     # gap-measurements.md §1.133 の再現手順が毎回失敗する (2026-11-04・bb)。

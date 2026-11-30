@@ -15,6 +15,7 @@ canonical-ref: LICENSES/ACD-1.0.gap-census.md (この script の生成物) / .gi
 - `--fetch` —— SPDX `license-list-data` から本文を取得し、sha256 と取得時刻をキャッシュ（`GAP_CENSUS_CACHE`・既定 `/tmp/gap-census-cache`）に記録する
 - 引数なし —— キャッシュから census を書き出す
 - `--check` —— 書き換えずに、生成結果が現在の census と一致するかだけを見る
+- `--help` / `-h` —— キャッシュを読まず、使い方だけ表示する
 
 ## Why
 
@@ -32,6 +33,9 @@ census は「承認済み N 本の全数に当てた」と主張する文書で�
 `--check` は取得時刻だけで変わる 3 行（`last-updated` / 題 / 取得）を比較しない。含めると取り直すたびに分類が同じでも DRIFT になり、`gap-measurements.md` §1.133 の再現手順が毎回失敗した（2026-11-04・bb）。表の変更は今も DRIFT になることを実測済み。母集団は SPDX の `isOsiApproved` で、OSI の `/licenses` の頁にだけ在る 8 本は含まない（census 本文に明記・結果は §1.133）。
 
 ## Constraints
+
+- 引数は外部取得・キャッシュ読取り・census 書込みの前に検査する。未知の引数、短縮した `--chec`、`--fetch --check` の併用は exit 2 で停止する。引数なしの生成は維持する。以前は `--help` や誤記が生成へ進み、`--check --fetch` が取得へ進んでいた。
+- Check 489 で `--help` のキャッシュ不要な経路を確認する。生成・取得を CI で実行するものではない。
 
 - **CI では走らせない** —— 外部取得は壊れやすい（`CLAUDE.md` §7）。`spdx.org` は一部の環境から 403 になるため、GitHub 上の同一データ（`raw.githubusercontent.com/spdx/license-list-data`）を使う
 - 取得に失敗した本は 0 件として数えず `failed` に記録し、exit 1 を返す
