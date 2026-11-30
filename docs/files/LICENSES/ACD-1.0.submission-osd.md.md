@@ -28,6 +28,7 @@ OSD 2 の説明では、source / object の形での頒布を許す効果と、�
 - 切り出し元の同じ位置に**案内見出し**（`### 3b. … → submission-osd.md`）を残したので、
   他文書からの `submission-reference.md §3b` 等の参照は張り替えずに解決する
 - 本文中の裸の `§4c` などは切り出し元の節を指す（本文冒頭に明記）
+- FSF の Unlicense 評価でいう「献呈が不十分な場合を助ける」は許諾の機能の説明。CC0 §3 の発効条件と同一視せず、Unlicense 本文に無い条件を ACD の差として作らない。
 
 ## Constraints
 

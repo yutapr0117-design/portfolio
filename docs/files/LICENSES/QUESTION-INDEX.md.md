@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/REVIEWERS.md / LICENSES/ACD-1.0.against.md / LICENSES/README.md
 ---
 
@@ -34,6 +34,7 @@ canonical-ref: LICENSES/REVIEWERS.md / LICENSES/ACD-1.0.against.md / LICENSES/RE
 各行は「審査者が実際に持つであろう疑問」を主語にする。**不利な答えも同じ表に並べる** ——
 「弁護士は読んだか → **No**」「採用は何件か → **1 件**」のように、答えを行内に書いてから
 所在を示す。探させてから不利な事実に出会わせるのではなく、**索引の時点で分かる**ようにする。
+- 先例は新規提出と legacy の経路を分けて案内する。PBZC 1 件を類型全体の唯一の審査と述べず、詳細表が増えた後も古い件数や支持の要約を固定しない。
 
 ## Constraints
 
