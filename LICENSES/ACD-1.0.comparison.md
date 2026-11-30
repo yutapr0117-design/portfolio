@@ -641,7 +641,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >
 > **BUSL-1.1** restricts production use until a change date, after which the work converts to
 > an open licence. **SSPL** requires the source of the entire service stack. **Elastic
-> License 2.0** forbids providing the work as a managed service. **PolyForm** is a family of
+> License 2.0** restricts providing the software to third parties as a hosted or managed service when users can access a substantial set of its features or functionality. ([text](https://www.elastic.co/licensing/elastic-license)) **PolyForm** is a family of
 > deliberately non-open licences.
 >
 > Every one of them adds restrictions relative to a permissive licence. ACD-1.0 removes them
