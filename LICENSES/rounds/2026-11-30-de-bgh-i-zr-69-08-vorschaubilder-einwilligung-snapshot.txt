@@ -1,0 +1,32 @@
+Source: https://rws-verlag.de/fileadmin/zbb-volltexte/1zr6908.pdf
+Law: BGH, Urteil vom 29.04.2010 – I ZR 69/08 (Vorschaubilder I; BGHZ 185, 291)
+Articles: Leitsatz c), Gründe e) aa), Gründe e) bb), Gründe e) cc) (4 sections below; 9 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-11-30 00:18 UTC by portfolio-7f, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. WebFetch saved the PDF's bytes; the text was taken out of its compressed streams on this machine
+        (zlib, no model in between). Removed by hand: spaces the PDF's kerning put inside words, line-break hyphens, and the
+        margin and page numbers that fell inside one sentence (Rn. 34 / page 17). Each passage was compared with the extracted
+        text after removing spaces and hyphens: all 9 match. Re-read the PDF before relying on the exact wording.
+        The RWS file carries the court's document layout (court header, Leitsätze, page numbers up to - 23 -, 40 margin
+        numbers, the judges' names and the lower instances); it is a publisher's copy, not the court's own website.
+Body-SHA256: a3f597e885a7d069ff609b01da219f32085e2f1b136ece5053b9bf81b238ca9a (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.2, 2.3, 4.1 (ACD-1.5 draft Sections 7.1, 4.1, 4.2, 2.2–2.4, by CLAUSE-MAP-1.4-1.5.tsv)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== BGH I ZR 69/08 Leitsatz c) =====
+"Ein rechtswidriger Eingriff in urheberrechtliche Befugnisse ist nicht nur dann zu verneinen, wenn der Berechtigte rechtsgeschäftlich entweder durch Einräumung entsprechender Nutzungsrechte über sein Recht verfügt oder dem Nutzer die entsprechende Werknutzung schuldrechtlich gestattet hat."
+"Vielmehr ist die Rechtswidrigkeit eines Eingriffs in ein ausschließliches Verwertungsrecht auch dann ausgeschlossen, wenn der Berechtigte in die rechtsverletzende Handlung eingewilligt hat."
+"Eine solche Einwilligung setzt keine auf den Eintritt dieser Rechtsfolge gerichtete rechtsgeschäftliche Willenserklärung voraus."
+===== BGH I ZR 69/08 Gründe e) aa) (schlichte Einwilligung) =====
+"Die schlichte Einwilligung in die Urheberrechtsverletzung unterscheidet sich von der (dinglichen) Übertragung von Nutzungsrechten und der schuldrechtlichen Gestattung dadurch, dass sie zwar als Erlaubnis zur Rechtmäßigkeit der Handlung führt, der Einwilligungsempfänger aber weder ein dingliches Recht noch einen schuldrechtlichen Anspruch oder ein sonstiges gegen den Willen des Rechtsinhabers durchsetzbares Recht erwirbt"
+"Sie erfordert daher auch keine auf den Eintritt einer solchen Rechtsfolge gerichtete rechtsgeschäftliche Willenserklärung."
+(Note) The margin number is about Rn. 34; margin numbers do not survive the text extraction in a reliable position, so this file names the court's own sub-heading instead.
+===== BGH I ZR 69/08 Gründe e) bb) (Verhalten als Einverständnis) =====
+"aus der Sicht der Beklagten als Betreiberin einer Suchmaschine objektiv als Einverständnis damit verstanden werden konnte, dass Abbildungen der Werke der Klägerin in dem bei der Bildersuche üblichen Umfang genutzt werden dürfen"
+(Note) The subject of the sentence is the plaintiff's conduct of making her website's content accessible to search engines without using the technical means to exclude the images; that part is summarised here, not quoted.
+===== BGH I ZR 69/08 Gründe e) cc) (Widerruf) =====
+"Eine Einwilligung kann zwar mit Wirkung für die Zukunft widerrufen werden (vgl. § 183 Satz 1 BGB)."
+"bedarf es für einen rechtlich beachtlichen Widerruf jedoch grundsätzlich eines gegenläufigen Verhaltens, also der Vornahme der entsprechenden Sicherungen gegen das Auffinden der eingestellten Bilder durch Bildersuchmaschinen"
+"weil diese Einwilligungserklärung als solche an einen unbestimmten Personenkreis gerichtet ist"
+(Note) Revocation for the future is the court's statement of the general rule; the holding is that a protest addressed to one search-engine operator did not revoke a consent addressed to an indefinite circle of persons while the images stayed unprotected.
