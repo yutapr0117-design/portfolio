@@ -33,6 +33,8 @@ OSI の 2 つのリストのアーカイブ全数から、決める側の発言�
 
 ## Change impact
 
+取得物は file が存在するだけでは有効としない。各月で mbox の開始、各通のヘッダ/本文境界と From 欄を確認し、空・エラーページ・切れた通は対象fileと理由を示して停止する。正常月と不正月が混在しても、読み取れた月だけで `rules` / `noreview` / `threads` を成功させない。空本文の正常な通は認める。`python3 -m doctest .github/scripts/census_decision_statements.py` で構造の陽性/陰性を確かめる。この検査は保存済みfileの構造の検査で、取得対象月が全部あることは別に確認する。
+
 `LICENSES/ACD-1.0.reviewer-positions.md` §1.140 と `LICENSES/AS-OF.md` の数はこの道具の出力である。差出人や正規表現を変えると数が動く。
 
 「rounds に在るが READ-THREADS に無い」の照合は、`rounds/` の `Subject:` を折り返し（次の行が空白で始まる）ごとつないで鍵にする（2026-11-12）。1 行目だけを読んでいた間は、折り返した件名（rounds の 100 file・408 件）の会話がこの照合から外れていた。直した日に main で 1 件（2026-09-05 の "Weak copyleft license with network use requirement?"）が新たに出た。読了の数（READ-THREADS の行から数える）はこの照合を使わないので動かない。
