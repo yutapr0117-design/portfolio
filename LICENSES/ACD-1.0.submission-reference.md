@@ -373,25 +373,24 @@ systems that cannot litigate an implication — an express grant and an implied 
 same thing. That is a design argument, not a legal opinion, and no legal opinion has been
 obtained (§5).
 
-**Closest on "zero conditions": 0BSD.** 0BSD grants permission to *use, copy, modify and
-distribute this software*. ACD-1.0 shares that zero-condition character and differs in
-seven respects, each of which is operative rather than stylistic:
+**Closest on "zero conditions": 0BSD.** [0BSD](https://opensource.org/license/0bsd) grants permission to use, copy, modify and distribute software for any purpose. The comparison below uses **ACD-1.4, the submission target**. ACD-1.0 remains available as the historical text; its different numbering and mechanisms are not the current comparison. These are express textual provisions, not a finding that every silent comparator lacks the corresponding legal effect.
 
-| | 0BSD | ACD-1.0 |
+| | 0BSD | ACD-1.4 |
 |---|---|---|
-| Subject matter | "software" | any Work: source, object, documentation, **data, metadata, audiovisual material**, and compilations (1.2) |
-| Patents | silent | 8.1–8.5, with 8.4 granting separately over Computational Use and its outputs |
-| ML / TDM | silent | 6.1–6.5 |
-| Sui generis database right | silent | 7.1–7.2 (extraction and re-utilisation of a substantial part, repeatedly and systematically) |
-| Moral rights | silent | 12.1–12.6: waiver, and in jurisdictions where moral rights cannot be waived, a covenant not to exercise them **limited to the Work** and binding successors |
-| Machine-generated material | silent | 9.1–9.4 |
-| Irrevocability / successors | silent | 2.2, 2.5 (reliance and estoppel), 2.8 (Sections 3, 4, 6 and 8 bind successors and transferees; *2026-11-02: the list omits §7.2 and §2.5, errata E46 and E49, and the 1.4 draft binds them to the whole Dedication as it concerns the Work*), 2.9 (not executory; unaffected by insolvency and by the acts of a trustee) |
+| Subject matter | software | Work includes source code, object code, documentation, data, metadata, audiovisual material and collections (§1.3) |
+| Patents | no express patent term | §§8.1–8.5 provide licences with their stated claim and causal limits; §8.6 adds a covenant without waiting for either licence to be held ineffective |
+| ML / TDM | not named | §§6.1–6.5 state permissions and treatment of reservations; §§2.7 and 6.2–6.3 preserve other rightsholders’ rights |
+| Sui generis database right | not named | §§7.1–7.2 address extraction and re-utilisation, to the extent of the Dedicator’s Covered Rights |
+| Moral rights | not named | §12.1 waives to the extent each jurisdiction permits; §12.2 gives a covenant and consent for every jurisdiction, whether or not the waiver has effect. §§12.3–12.6 provide their limits, including false attribution and the extent the law permits binding successors |
+| Machine-generated material | not named | §§9.1–9.4 address uncertainty about subsistence and origin without creating rights where none exist |
+| Irrevocability / successors | no express provisions on these matters | §§2.2 and 2.5 address withdrawal and reliance; §2.8 binds successors in respect of the Work to the extent the law permits; §2.9 creates no insolvency trigger under the Dedication’s terms. Unlike 1.0, 1.4 does not declare the arrangement non-executory or settle how insolvency law treats it |
 
 **On the moral-rights row, against us**: 0BSD is silent, but the approved EUPL-1.1 and 1.2 are
 not — *"In the countries where moral rights apply, the Licensor waives his right to exercise his
-moral right to the extent allowed by law"*. The structure of Section 12 (waive where possible,
-do not exercise where not) therefore has an approved precedent; what Section 12 adds is naming
-whom the covenant protects (12.2) and binding successors (12.4). EUPL — two of the 141
+moral right to the extent allowed by law"*. That is a precedent for addressing moral rights expressly, not a determination that
+ACD-1.4’s distinct waiver, covenant and consent will work in every jurisdiction. Section 12.2
+gives the covenant and consent for every jurisdiction; Section 12.4 states whom they bind,
+to the extent the law permits. EUPL — two of the 141
 approved texts, its versions 1.1 and 1.2 — is the only approved licence that mentions moral rights
 ([`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md); re-measured 2026-09-28 with German, Italian,
 Spanish and Quebec-French terms as well: no other text refers to them).
