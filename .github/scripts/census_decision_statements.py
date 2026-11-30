@@ -26,6 +26,10 @@
 隣に `<out>.unquoted-decider.ranked.tsv` (通ごとの順位表・点の降順・日付・Message-ID で決定的) も出す。読んだ節は
 「ranked.tsv の 1〜N 位」と書けば、次の人が同じ通を引き直せる。
 
+`noreview` の会話は review の通だけを件名ごとに日時順で並べ、直前の通から90日を超える空白で分ける。
+同じ件名の別年の提出を最初の1件へ潰さず、各会話の最初の通だけを見る。日付不明なら出力前に止まる。
+会話の分割は提出の同一性を認定しない。結果は原文で確かめる。以下の13件/23件は過去の測定で、再測の値ではない。
+
 `noreview`: `license-review` の提出 (件名が For Approval / Approval / Submission の
 スレッドの最初の通) から、法的レビューの不在を述べた可能性のある文を抽出する。
 作者が「弁護士ではない」「IANAL」と述べたことや、弁護士が起草していないことだけでは、
@@ -534,16 +538,34 @@ def no_review_sentences(text: str) -> list[str]:
     return [x for x in re.split(r"(?<=[.?!])\s+", text) if NO_REVIEW.search(x)]
 
 
-def noreview(out):
-    first, found = {}, []
+def submission_first_messages():
+    """review の提出候補を会話ごとに分け、各会話で最初の通だけを返す。"""
+    by_key = collections.defaultdict(list)
     for name, head, body in messages():
         if not name.startswith("license-review"):
             continue
         title = subject_key(field(head, "Subject"))
-        key = title_key(title)
-        if not SUBMISSION.search(title) or key in first:
+        if not SUBMISSION.search(title):
             continue
-        first[key] = True
+        when = _when(field(head, "Date"))
+        if when is None:
+            raise SystemExit(f"STOP: 提出候補の Date が読めず最初の通を選べない: {name}: {title}")
+        by_key[title_key(title)].append((when, name, head, body))
+    first = []
+    for group in by_key.values():
+        previous = None
+        for when, name, head, body in sorted(group, key=lambda row: row[0]):
+            # 空白は先頭からでなく、直前の通から測る。長いが続いている会話を再提出にしない。
+            if previous is None or exceeds_conversation_gap(when - previous):
+                first.append((name, head, body))
+            previous = when
+    return first
+
+
+def noreview(out):
+    first, found = submission_first_messages(), []
+    for name, head, body in first:
+        title = subject_key(field(head, "Subject"))
         flat = re.sub(r"\s+", " ", own_text(body))
         hits = no_review_sentences(flat)
         if hits:
@@ -962,12 +984,74 @@ def threads(out):
     print(f"AS-OF: 候補 {len(candidates)} 本のうち {len(candidates) - len(unread)} 本を読んだ。{len(unread)} 本は読んでいない")
 
 
+def noreview_conversation_selftest_errors():
+    """一時mboxの12対照。本文は全て合成で、実在の提出のレビュー状況を証明しない。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    title, ordinary, absent = "License for approval", "Please review the submitted licence.", "No legal review."
+    def row(date, sender, body=ordinary, subject=title, list_name="license-review"):
+        return date, sender, body, subject, list_name
+    first = row("2026-01-01T00:00:00+00:00", "first")
+    # 最初の2組の件名と日付は READ-THREADS の記録から取り、本文と差出人は合成した。
+    cases = (
+        ("later year", [row("2001-07-24", "first"), row("2008-03-27", "later", absent)], 2, ["later"]),
+        ("same title reused", [row("2011-05-24", "first", subject="FOR APPROVAL - Python License Changes"),
+                              row("2011-08-28", "later", absent, "FOR APPROVAL - Python License Changes")], 2, ["later"]),
+        ("reply only", [first, row("2026-01-02", "reply", absent, "Re: " + title)], 1, []),
+        ("continuing conversation", [first, row("2026-03-22", "bridge"), row("2026-06-10", "reply", absent)], 1, []),
+        ("exactly ninety days", [first, row("2026-04-01", "reply", absent)], 1, []),
+        ("over ninety days", [first, row("2026-04-01T00:00:01+00:00", "later", absent)], 2, ["later"]),
+        ("message order", [row("2026-01-02", "reply", absent), first], 1, []),
+        ("discuss cannot bridge review", [first, row("2026-03-22", "discuss", list_name="license-discuss"),
+                                           row("2026-06-10", "later", absent)], 2, ["later"]),
+        ("timezone boundary", [first, row("2026-04-01T00:00:01+01:00", "reply", absent)], 1, []),
+        ("separate subjects", [row("2026-01-01", "alpha", absent, "Alpha for approval"),
+                               row("2026-01-02", "beta", absent, "Beta for approval")], 2, ["alpha", "beta"]),
+        ("unknown chronology", [first, row("invalid", "unknown", absent)], None, []),
+        ("quoted statement", [first, row("2026-06-10", "later", "> No legal review.")], 2, []),
+    )
+    errors = []
+    for label, rows, count, expected in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            cache = pathlib.Path(directory)
+            for date, sender, body, subject, list_name in rows:
+                when = datetime.datetime.fromisoformat(date) if date != "invalid" else datetime.datetime(2026, 1, 1)
+                when = when if when.tzinfo else when.replace(tzinfo=datetime.timezone.utc)
+                date_header = email.utils.format_datetime(when) if date != "invalid" else date
+                message = (f"From {sender} at example.org  {when:%a %b %d %H:%M:%S %Y}\n"
+                           f"From: {sender}\nDate: {date_header}\nSubject: {subject}\n\n{body}\n\n")
+                with (cache / f"{list_name}-{when:%Y-%B}.txt").open("a", encoding="utf-8") as stream:
+                    stream.write(message)
+            out = cache / "result.json"
+            out.write_text("untouched", encoding="utf-8")
+            stopped = None
+            with patch.dict(noreview.__globals__, CACHE=cache), contextlib.redirect_stdout(io.StringIO()) as stdout:
+                try:
+                    noreview(out)
+                except SystemExit as exc:
+                    stopped = str(exc)
+            if count is None:
+                passed = bool(stopped and stopped.startswith("STOP:")) and out.read_text() == "untouched"
+            else:
+                passed = (stopped is None and f"submissions (first messages) {count};" in stdout.getvalue()
+                          and [item["from"] for item in json.loads(out.read_text())] == expected)
+            if not passed:
+                errors.append(label)
+    return errors
+
+
 if __name__ == "__main__":
     # --help は本処理を走らせずに docstring を出して終わる (2026-11-30・d7: 25 本の道具が --help で本処理を走らせていた —— 書き込む道具も含む)
     import sys as _sys_help
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
         print(__doc__ or 'census_decision_statements.py (docstring なし)')
         _sys_help.exit(0)
+    if sys.argv[1:] == ["--self-test-noreview"]:
+        errors = noreview_conversation_selftest_errors()
+        print(f"noreview-conversation-self-test: {errors or '12 passed'}")
+        sys.exit(1 if errors else 0)
     if len(sys.argv) not in (3, 4) or sys.argv[1] not in ("rules", "threads", "noreview") or sys.argv[3:] not in ([], ["--pin"]):
         sys.exit(__doc__)
     {"rules": rules, "threads": threads, "noreview": noreview}[sys.argv[1]](sys.argv[2])
