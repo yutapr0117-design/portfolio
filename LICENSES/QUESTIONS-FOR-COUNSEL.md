@@ -753,7 +753,7 @@ statute gives the administrator the power (`jurisdictions.md` §3; the statutory
 
 ## 9. Does the limitation of liability reach a breach of the Dedicator's own covenants? (§14.1, §5, §8.6, §12.2)
 
-**The clauses.** §14.1, set in capitals as conspicuous: except for liability for wilful misconduct, gross negligence, death or personal injury where applicable law does not permit it to be excluded, and *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW"*, the Dedicator *"IS NOT LIABLE TO YOU OR TO
+**The clauses.** §14.1, set in capitals to draw attention: except for liability for wilful misconduct, gross negligence, death or personal injury where applicable law does not permit it to be excluded, and *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW"*, the Dedicator *"IS NOT LIABLE TO YOU OR TO
 ANY OTHER PERSON, ON ANY LEGAL THEORY, FOR ANY … LOSS OR DAMAGE ARISING OUT OF THIS DEDICATION OR
 THE USE OF THE WORK"*. §5.1 and
 §8.6 are promises by the Dedicator not to assert claims against You, and §12.2 a promise not to exercise Moral Rights against You with a consent; §5.3 lets You
@@ -824,9 +824,12 @@ A third question is about form. §13.1, §13.2 and §14.1 are set in capitals; �
 sentence is itself a limitation: subject to §14.1, a liability the law does not allow to be excluded is
 limited to the greatest extent that law permits. Where a jurisdiction requires a clause limiting liability
 to be conspicuous, or to give fair notice, does that reach this sentence, and if it does, what is left of
-§14 there? We have no text of such a requirement for limitations of liability, as opposed to the
-conspicuousness asked of a disclaimer of warranty, which §13 answers by its capitals (`ACD-1.0.submission-reference.md`
-§4c, the row on conspicuousness).
+§14 there? The capitalised warranty disclaimers also need a legal assessment. For example,
+[Washington RCW 62A.1-201(b)(10)](https://app.leg.wa.gov/rcw/default.aspx?cite=62A.1-201) considers all
+the circumstances, asks whether a reasonable person ought to have noticed the term, and leaves
+conspicuousness to the court. Which law applies, whether its requirements reach this grant, and whether
+the actual presentation meets them remain open; the capitals in §13.1 and §13.2 do not establish the
+answer (`ACD-1.0.submission-reference.md` §4c, the typography row; clarified 2026-11-30).
 
 ACD-1.4 (trials T82 and T102) now opens §14.1 with *"EXCEPT FOR ANY LIABILITY FOR WILFUL MISCONDUCT,
 GROSS NEGLIGENCE, DEATH, OR PERSONAL INJURY, IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE
