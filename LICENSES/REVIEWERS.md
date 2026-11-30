@@ -23,9 +23,9 @@ that it must be**. *(Re-measure: `git ls-files -z LICENSES ':!LICENSES/rounds' |
 | :-- | --: | :-- |
 | [`ACD-1.4.txt`](ACD-1.4.txt) | **5,879** | the licence: the version this repository applies and the one that would be submitted. Nothing outside it fixes it. [`ACD-1.0.txt`](ACD-1.0.txt) (4,896 words) is the text posted to `license-discuss` on 2026-08-26 and the base of [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt), which shows every changed word |
 | the two facts **#1 and #4** in [`ACD-1.0.against.md`](ACD-1.0.against.md) | ~220 | **no lawyer has read this text**, and **the only project using it is the author's**. These are the strongest points against it. Neither is one of the eight published criteria, and the Licensing Committee's chair has called legal review *"not a blocker"*, but a reviewer may weigh both |
-| [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) | **6,065** | every objection we found on these lists in 24 months, and whether it lands. The first table is the part that counts |
+| [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) | **6,083** | every objection we found on these lists in 24 months, and whether it lands. The first table is the part that counts |
 
-**≈ 12,160 words** *(`wc -w`, 2026-11-30.)* **What you give up by stopping there**: the clause-by-clause reasoning, the
+**≈ 12,182 words** *(`wc -w`, 2026-12-01.)* **What you give up by stopping there**: the clause-by-clause reasoning, the
 jurisdiction analysis, and the archive measurements — **all of which are evidence for claims,
 not claims themselves.** The four commands below check the licence text without trusting any
 of it.
@@ -127,9 +127,10 @@ licence that deems outputs derivative and puts its terms on them (TRPL, `license
 permissions/exceptions or guidance cannot achieve the same goals"*. For the patent grant, the
 honest answer is that they could: an additional permission can grant a patent licence of any
 reach, §8.4's included, and 0BSD plus a few hundred words would carry the first row of the table
-above. What that would not remove: an identifier such as *0BSD WITH* an exception is read by
-scanners only once the exception is on SPDX's list, so the cost of a new name stays; and the
-exception would itself be new, unreviewed legal text. The approved precedent went the other way:
+above. [SPDX 3.0.1](https://spdx.github.io/spdx-spec/v3.0.1/annexes/spdx-license-expressions/) permits an expression such as `0BSD WITH AdditionRef-PatentGrant`;
+[SPDX 2.3.1](https://spdx.github.io/spdx-spec/v2.3.1/SPDX-license-expressions/) uses a `LicenseRef` for the complete terms when the exception is unlisted.
+The additional text still needs to be supplied and reviewed. Scanner support for these
+alternatives has not been measured. The approved precedent went the other way:
 BSD-2-Clause-Patent was submitted as *"a simple permissive license that is compatible with the
 GNU General Public License (GPL), version 2, but which also has an express patent grant
 included"* and approved in 2017 as a licence of its own; we found no post in that thread asking
