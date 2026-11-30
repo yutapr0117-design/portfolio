@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-25
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4.spdx.xml / docs/architecture/acd-license-rationale.md
 ---
 
@@ -38,6 +38,8 @@ AI が書いた手紙を外した議題 3b（2026-11-23）の後も残ってい�
 実際に投稿されたのは **OSI `license-discuss`**（一般的な議論リスト）であって、承認申請の窓口である `license-review` ではない。§B は license-review 宛の文面で、**まだ送っていない将来の手順**である。Status ブロックと §B 冒頭にその旨を明記し、§E.0 に「どのリストに出しているかを最初に言う」文面を足した。
 
 **これは細かい区別ではない。** license-discuss で「承認してほしい」と書くと venue を理解していないと見なされ、license-review へ出したつもりで discuss に出していると「まだ何も申請していない」ことに気付けない。
+
+委員会に委任された却下の条件は無応答だけではない。公開リストへの到達と、建設的な指摘にどう対応したかの説明を別に確認し、改訂する場合は取り下げ・再提出へつなぐ。
 
 ## Constraints
 
