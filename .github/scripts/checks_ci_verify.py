@@ -771,6 +771,7 @@ def run(ctx):
         (["_lib_spdx_population.py"], r"SPDX population self-test: 28 / 28 passed"),
         (["probe_draft_scanners.py"], r"self-test: [1-9]\d* passed"),
         (["update_binary_aio_rights.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["add_round.py", "--self-test-source-dates"], r"source-copy-dates self-test: 5 passed / 5"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["_selftest_signed_quotes.py"], r"signed quotes self-test: 17 / 17 passed"),
         (["_selftest_private_hash_compat.py"], r"private hash compatibility self-test: 18 / 18 passed"),
