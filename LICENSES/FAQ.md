@@ -282,6 +282,8 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 **Application (ACD-1.4).** A utility is separable from a larger dedicated source archive. Must the recipient redistribute the rest of the archive to use the utility? Section 2.1 extends the Dedication to each separable part. This does not establish that a separately licensed vendored file was dedicated in the first place. Determine its notice and ownership before applying the separability rule. [§2.1](ACD-1.4.txt#L140-L141) [§16.2](ACD-1.4.txt#L648-L661)
 
+**適用例（ACD-1.4）**　ACD を適用したアーカイブから分離可能なツールだけを取り出して利用できる（§2.1）。別のライセンス表示がある同梱ファイルについては、まず表示と権利者を確認する。分離可能というだけでは、そのファイルに ACD が適用された根拠にはならない。
+
 ### A18. 名称や識別子は商標登録されているのか
 
 **されていない。** §11.1 は「商標・サービスマーク・商号・ロゴ・氏名の権利を与えない」と述べるが、これは**存在する商標を留保する**条項であって、**商標を主張する**条項ではない。
