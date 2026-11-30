@@ -138,7 +138,7 @@ def main() -> int:
         print(f"\n[{i}] {date[:31]} · {'★' if dec else ''}{name}\n{txt}")
     # 切った通の数を最後に出す (2026-11-16・30 の依頼): 2f と 9b は決める側の通を上限で切ったまま「論点なし」と読み、
     #   全文で読み直すと論点が出た。切ったことを末尾の 1 行で見えるようにする (出力の末尾だけを読んでも目に入る)
-    print(f"\n# {o.start} {o.subject}: {len(g)} 通 (決める側 {n_dec}) · 出した本文 {words} 語"
+    print(f"\n# {o.start} {g[0][3]}: {len(g)} 通 (決める側 {n_dec}) · 出した本文 {words} 語"
           + (f" · ⚠ 上限 {o.max_words} 語で切った通 {cut} —— 論点の判断の前に全文で読む" if cut else ""))
     return 0
 

@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/read_thread.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-02
 canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/AS-OF.md / LICENSES/THREAD-CANDIDATES.txt
 ---
 
@@ -12,6 +12,7 @@ canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/AS-OF.md
 census の会話 1 本（`--start` は会話の始まりの日付、`--subject` は件名）を、引用（`>` の行と Outlook の
 "-----Original Message-----" 以降）と署名を除いて時刻順に出す。決める側の差出人には ★ を付ける。
 `--deciders-only` は決める側の通と最初の通だけ、`--max-words` は 1 通の語数の上限。
+末尾には選ばれた会話の完全な件名と、実際に表示した本文の語数を出す。`--max-words` は1以上を必要とする。
 
 ## Why
 
