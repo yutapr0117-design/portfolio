@@ -154,11 +154,13 @@ general statement in paragraph 34(2). On our reading, formation is the smaller q
 express licence that calls itself irrevocable. Does an English court treat an express gratuitous licence to
 the public as irrevocable on its words, or, as with the presumed licence, as revocable unless an estoppel
 (which §2.5 invites) stops it?
-(j) A transfer after the Dedication. Under 17 U.S.C. section 205(e), a nonexclusive licence prevails over a
-conflicting transfer of copyright ownership only if it is evidenced by a written instrument signed by
-the owner of the rights licensed or the owner's agent, and was taken before the transfer was executed,
-or in good faith before the transfer was recorded and without notice of it (text read on 2026-11-12 at
-the Legal Information Institute; we have not read a case that applies it to a public licence). Nobody
+(j) A conflicting transfer of copyright ownership. The statutory priority rule in
+[17 U.S.C. section 205(e)](https://www.copyright.gov/title17/92chap2.html) requires a nonexclusive
+licence evidenced by a written instrument signed by the owner of the rights licensed or that owner's
+duly authorised agent, and taken either before the transfer was executed or in good faith before the
+transfer was recorded and without notice of it. The second alternative can cover a licence taken after
+execution of the transfer. (The Copyright Office's published statutory text was checked on 2026-11-30;
+we have not read a case that applies it to a public licence.) Nobody
 signs the Dedication for each recipient, and §2.8 says that, in respect of the Work, it binds any person to whom a Covered Right, or a patent claim that Section 8 reaches,
 is transferred, *"to the fullest extent the law permits"*. Its second sentence said, without that limit,
 that a transferee takes subject to it; since 2026-11-12 ACD-1.4 says *"A transferee takes subject

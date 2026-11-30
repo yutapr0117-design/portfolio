@@ -139,11 +139,13 @@ narrow band where those assumptions fail together.
 asks for no signature: an unsigned notice applies it (Section 16.2 of ACD-1.4; 1.5 draft Section 10.2). But a signed, dated
 writing that identifies the Work can help where the law asks for one signature:
 
-- **United States.** A non-exclusive licence prevails over a later transfer of copyright ownership
-  only if it is evidenced by a signed writing (17 U.S.C. §205(e); another AI, Muse, says it checked the wording against
-  uscode.house.gov; no copy is kept in `rounds/`, and we have not checked it), and the licence was taken
-  before the transfer was executed, or in good faith before the transfer was recorded and without
-  notice of it. The licence itself need not be recorded, and dating a public notice does not, by
+- **United States.** The priority rule in [17 U.S.C. §205(e)](https://www.copyright.gov/title17/92chap2.html)
+  covers a non-exclusive licence and a conflicting transfer of copyright ownership. It requires a
+  written instrument signed by the owner of the licensed rights or that owner's duly authorised
+  agent, and either that the licence was taken before the transfer was executed, or that it was
+  taken in good faith before the transfer was recorded and without notice of it. The second route
+  can concern a transfer already executed when the licence was taken. (Checked against the Copyright
+  Office's published statutory text on 2026-11-30; this confirms the wording, not ACD's effect.) The licence itself need not be recorded, and dating a public notice does not, by
   itself, establish when a particular recipient obtained the licence. A signed application is
   therefore the route by which the §4.1 licence can prevail over a later transferee under that
   statute. On the history Muse reports (we have not read the sources), the signed-writing requirement
@@ -155,7 +157,8 @@ writing that identifies the Work can help where the law asks for one signature:
   quoted in Eric Priest, Copyright and the Harvard Open Access Mandate, 10 Nw. J. Tech. & Intell.
   Prop. 377, n.264 (2012); Muse also cites the HathiTrust scan of the report. The article's PDF
   refused our fetch on 2026-11-30, and we hold no copy in `rounds/`.) Whether a signed notice that incorporates the Dedication text by reference counts
-  as a 'written instrument' evidencing the licence under §205(e) has not been decided. The
+  as a 'written instrument' evidencing the licence under §205(e) remains unverified: we have not
+  identified a decision applying that section to an ACD notice. The
   nearest authority found is a §204(a) case — so it applies here only by analogy — in which the
   Ninth Circuit was 'reluctant to somehow deem [other writings] incorporated' where the signed
   writings made no reference to them (Radio Television Espanola S.A. v. New World Entertainment,
