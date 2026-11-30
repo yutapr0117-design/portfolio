@@ -180,7 +180,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 >
 > - **Applying this does not take away permissions already given.** Recipients keep their
 >   earlier permissions. But ACD can give them additional permissions in the same material:
->   Sections 2.1, 2.3 and 4.1 do not require them to obtain a new copy or accept the new licence.
+>   the Work is the material you apply it to, not a particular copy (Section 1.3), and Sections 2.1,
+>   2.3 and 4.1 do not require them to obtain a new copy or accept the new licence.
 >   This does not dedicate another person's rights (Section 2.7), erase obligations owed to
 >   that person, or decide the separate question about accrued claims below.
 > - **Applying this is irrevocable** (Section 2.2), and Section 2.5 says the Dedicator will
