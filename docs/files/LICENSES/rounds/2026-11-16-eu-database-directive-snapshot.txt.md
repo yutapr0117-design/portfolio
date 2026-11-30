@@ -17,6 +17,8 @@ EU のデータベース指令 96/9/EC の第 7 条 1 項（作成者の sui gen
 
 ## How
 
+一部ずつ定期取得する例では、指令7条5項の反復・系統的抽出と、8条1項の適法な利用者の権利、15条が無効とする契約条項の範囲を区別する。草案の明示許諾の射程はその後で照合する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-eu-database-directive-snapshot.txt#L17-L30)。草案で対照する箇所は [1.5草案 §1.6](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L83-L90) ／ [1.5草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L141-L148)。 [発行元の資料](https://eur-lex.europa.eu/eli/dir/1996/9/oj)。
+
 legislation.gov.uk から条ごとに 1 度ずつ取得した。EUR-Lex は道具に空の頁を返した。
 
 ## Constraints
