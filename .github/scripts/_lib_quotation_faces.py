@@ -109,7 +109,7 @@ _CASE506 = re.compile(
 # CELEX は EUR-Lex の文書を一意に名指す番号で、URL と同じく辿れる (2026-11-29: Ryanair の主文の段は CELEX で在りかを名指す)
 _SRC506 = re.compile(r"rounds/[\w./-]+|https?://\S+|\bCELEX:\s?\d{5}[A-Z]{1,2}\d{4}")
 _DEPTH506 = re.compile(r"全文|full text|judgment text|解説|commentary|要旨|secondary|headnote|catchwords")
-_UNREAD506 = re.compile(r"当たっていない|未読|読めていない|not read|not checked|not consulted")
+_UNREAD506 = re.compile(r"当たっていない|未読|読めていない|(?i:\bnot (?:read|checked|consulted)\b)")
 _STATUTE506 = re.compile(r"(?:Civil Code|Civ\. Code|Copyright Act(?: \d{4})?|Copyright, Designs and Patents Act|UrhG|BGB|CPI|著作権法|民法)"
                          r"\s*(?:§|s\.|ss\.|section|第|art\.|Art\.)?\s*\d+")
 
@@ -144,6 +144,45 @@ def has_source_506(paragraph):
     return False
 
 
+def paragraphs_506(text):
+    """空行と ATX 見出しで区切る。見出しは下位の見出しと直後の本文まで結び、同格・上位で止める。"""
+    blocks, start, off, fence = [], None, 0, None
+
+    def flush(end):
+        nonlocal start
+        if start is not None:
+            blocks.append((start, text[start:end], 0))
+            start = None
+
+    for line in text.splitlines(keepends=True):
+        in_fence = fence is not None
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})([^\r\n]*)", line)
+        if marker:
+            token, tail = marker.groups()
+            if fence and token[0] == fence[0] and len(token) >= fence[1] and not tail.strip():
+                fence = None
+            elif not fence and (token[0] != "`" or "`" not in tail):
+                fence = (token[0], len(token))
+        heading = not in_fence and re.match(r"^ {0,3}(#{1,6})(?:[ \t]+|[\r\n]*$)", line)
+        if heading:
+            flush(off)
+            blocks.append((off, line, len(heading[1])))
+        elif not line.strip():
+            flush(off)
+        elif start is None:
+            start = off
+        off += len(line)
+    flush(len(text))
+    paras = []
+    for off, piece, level in blocks:
+        if paras and paras[-1][2] and (not level or level > paras[-1][2]):
+            first = paras[-1][0]
+            paras[-1] = (first, text[first:off + len(piece)], level)
+        else:
+            paras.append((off, piece, level))
+    return [(off, piece) for off, piece, _ in paras]
+
+
 def case_sources_506(ROOT, _FACES506):
     """506 の本体。返り値: [(緑か, OK の文, ERROR の文, BLOCKING か), …] —— check の呼び出しは checks_license_quotation の 506 の区間に残す
     (Check 105 は区間の中に自分の番号を名指す check 呼び出しを求める)。文の頭の「Check 506」は呼ぶ側が付ける。"""
@@ -155,18 +194,9 @@ def case_sources_506(ROOT, _FACES506):
     bad = []
     for f in files:
         text = f.read_text(encoding="utf-8")
-        # 段落 (空行で区切る) の (位置, 本文)。見出しの行だけの段落は、次の段落と合わせて 1 つに数える (2026-11-29・7e の報告・d7):
-        #   「#### (8) UrhG 44b 条 / UrhG 60d 条 —— 条文は逐語、判決は未取得」の見出しが空行で本文から切れ、写しを持つ次の段落と別に数えられて
-        #   ADVISORY に出ていた。合わせることで、見出しにだけ条文や判例を書き、本文に在りかが無い形も、次の段落の在りかの有無で見える
-        paras, off = [], 0
-        for piece in re.split(r"(\n[ \t]*\n)", text):
-            if piece.strip() and not re.fullmatch(r"\n[ \t]*\n", piece):
-                if paras and all(ln.lstrip().startswith("#") for ln in paras[-1][1].strip().split("\n")):
-                    paras[-1] = (paras[-1][0], paras[-1][1] + "\n\n" + piece)
-                else:
-                    paras.append((off, piece))
-            off += len(piece)
-        for off, para in paras:
+        # 見出しだけの判例は、連続する下位見出しと直後の本文の出典で検査する。同格・上位へは渡さない。
+        # 空行が無くても ATX 見出しで区切り、別節の URL / 未読の印を根拠として借りない。
+        for off, para in paragraphs_506(text):
             if para.strip():
                 ms = list(_CASE506.finditer(para))
                 if ms:
@@ -283,3 +313,79 @@ if __name__ == "__main__":
     parser.add_argument("--self-test-source-urls", action="store_true", required=True)
     parser.parse_args()
     raise SystemExit(source_url_self_test())
+
+
+def self_test():
+    """実際の506を一時文書に当てる。合成した事件名は法的資料として扱わない。"""
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    case = "Alpha v. Beta (2024)"
+    source = "https://example.test/alpha full text"
+    prefix = "\n\n".join(f"[2020] FCA {n} — synthetic fixture. https://example.test/{n} full text"
+                           for n in range(1, 9)) + "\n\n"
+    fixtures = [
+        ("same paragraph", f"{case}: {source}\n", True),
+        ("own heading source", f"## {case}: {source}\n", True),
+        ("heading then own paragraph", f"## {case}\n\n{source}\n", True),
+        ("heading without blank", f"## {case}\n{source}\n", True),
+        ("own unread marker", f"## {case}\n\nnot read\n", True),
+        ("initial-capital unread marker", f"{case}: Not read.\n", True),
+        ("uppercase unread marker", f"{case}: NOT CHECKED.\n", True),
+        ("not consulted marker", f"{case}: not consulted.\n", True),
+        ("readiness is not unread", f"{case}: not ready for submission.\n", False),
+        ("readability is not unread", f"{case}: not readable in this font.\n", False),
+        ("own snapshot path", f"## {case}\n\nrounds/synthetic.txt\n", True),
+        ("missing source", f"{case}: source is omitted.\n", False),
+        ("unrelated paragraph", f"{case}: source is omitted.\n\n{source}\n", False),
+        ("sibling heading URL", f"## {case}\n\n## Other topic {source}\n", False),
+        ("parent heading URL", f"### {case}\n\n## Other topic {source}\n", False),
+        ("source in child heading", f"## {case}\n\n### Source {source}\n", True),
+        ("child heading then own paragraph", f"## {case}\n\n### Source\n\n{source}\n", True),
+        ("sibling heading unread", f"## {case}\n\n## Other topic not read\n", False),
+        ("new heading without blanks", f"## {case}\n## Other topic\n{source}\n", False),
+        ("prose before new heading", f"{case}\n## Other topic\n{source}\n", False),
+        ("new heading unread", f"{case}\n## Other topic\nnot read\n", False),
+        ("empty ATX heading", f"{case}\n##\n{source}\n", False),
+        ("indented ATX heading", f"{case}\n   ## Other topic\n{source}\n", False),
+        ("literal hash", f"{case}\n#not-a-heading\n{source}\n", True),
+        ("escaped heading", f"{case}\n\\## literal\n{source}\n", True),
+        ("seven hashes", f"{case}\n####### literal\n{source}\n", True),
+        ("backtick fence", f"```text\n{case}\n## literal\n{source}\n```\n", True),
+        ("tilde fence", f"~~~\n{case}\n## literal\n{source}\n~~~\n", True),
+        ("long fence and short literal", f"````\n{case}\n```\n## literal\n{source}\n````\n", True),
+        ("heading after closed fence", f"```\n{case}\n```\n## Other topic\n{source}\n", False),
+    ]
+    failed = []
+    with TemporaryDirectory(prefix="acd-case-source-") as directory:
+        root = Path(directory)
+        (root / "LICENSES").mkdir()
+        face = root / "LICENSES" / "face.md"
+        for name, tail, expected in fixtures:
+            text = prefix + tail
+            face.write_text(text, encoding="utf-8")
+            result = case_sources_506(root, ("face.md",))[0]
+            ok = result[0] == expected
+            if expected:
+                ok = ok and "引用 9 件" in result[1]
+            else:
+                line = text.count("\n", 0, text.index(case)) + 1
+                ok = ok and f"face.md:{line} " in result[2]
+            ok = ok and all(text[off:off + len(para)] == para for off, para in paragraphs_506(text))
+            if not ok:
+                failed.append(name)
+    return len(fixtures), failed
+
+
+if __name__ == "__main__":
+    import sys
+    if "-h" in sys.argv or "--help" in sys.argv:
+        print(__doc__)
+    elif sys.argv[1:] == ["--self-test"]:
+        count, failed = self_test()
+        for name in failed:
+            print(f"FAIL: {name}")
+        print(f"self-test: {count - len(failed)} / {count} case-source boundary checks passed")
+        raise SystemExit(1 if failed else 0)
+    else:
+        print(__doc__)
