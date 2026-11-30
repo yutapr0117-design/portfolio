@@ -49,6 +49,8 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 
 ## Constraints
 
+段6cの今月cache欠落を免除する404観測は、新しい成功観測より前へ遡って採用しない。取得成功のhashを記録済みなら、古い404が3日以内でもcacheへ反映してcensusを回し直す。後続の取得失敗だけでは、それ以前の有効期間内の404観測を書き換えない。
+
 - **判断はしない。** 文を読む書き換え（Check 444m）と、`measure_descriptor_carryover.py` が出す条の読み直しは人が行う。
 - **作業ツリーを書き換える。** LICENSE と llms 系は版を置換し、版を述べる行の適用の日付も直す（Check 444l が照合する）。過去の経緯を述べる文まで変わることがある。commit の前に差分を読み、`ACD-1.1-CHANGELIST.md` §0.13「改名は一括置換しない」に従って直す。
 - AIO 層の編集は `aio-guardian` を通し、`update_aio_digests.py` を回す。
