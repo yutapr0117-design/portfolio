@@ -295,7 +295,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **English:**
 >
 > Partly, yes, and Section 6.5 says so on its face: it states expressly what
-> Sections 3 to 5 would in any event permit. I kept it for two reasons that I
+> Sections 3 to 5 would in any event permit in the original 1.0 wording. Frozen ACD-1.4 §6.5 also names §8. Its patent permissions must be read within §§8.1 and 8.4. I kept it for two reasons that I
 > think survive the redundancy objection, but I acknowledge it is a judgement
 > call.
 >
