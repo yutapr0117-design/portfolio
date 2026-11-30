@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+草案に信頼を意図した旨があっても、利用者が実際に行動を変えたかは別の事実である。Restatement §90 を引用する各州裁判例の抜粋を使い、準拠法と当事者の具体的な信頼を明示して検討する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-us-restatement-90-promissory-estoppel-snapshot.txt#L23-L32)。草案で対照する箇所は [1.5草案 §5.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L268-L270) ／ [1.5草案 §7.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L331-L335)。
+
 各判決の頁を 1 度ずつ WebFetch で取得した。リステイトメントは米国法律協会の出版物で、公開の公式の写しが無い。
 
 ## Constraints
