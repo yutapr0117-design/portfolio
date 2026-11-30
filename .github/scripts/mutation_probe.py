@@ -75,6 +75,7 @@ def run_gate(only: str | None = None) -> tuple[int, str]:
     親の CHECK_ONLY_MODULE は継承しない。未指定の baseline・復元確認・fallback は全体を検査する。
     """
     env = dict(os.environ)
+    # 全体の基準線・取り直し・復元確認には、呼び出し元で残った絞込みを引き継がない。
     env.pop("CHECK_ONLY_MODULE", None)
     if only:
         env["CHECK_ONLY_MODULE"] = only

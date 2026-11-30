@@ -15,9 +15,33 @@ mutation-probe.yml のコメントは 2026-09-29 に「余裕が 1.5 倍を切�
 import importlib.abc
 import importlib.machinery
 import os
+from pathlib import Path
+import re
 import sys
 
 _ONLY = os.environ.get("CHECK_ONLY_MODULE")
+
+
+def scope_name():
+    """全体検証と区別する出力名。環境は import 時に一度だけ読む。"""
+    return _ONLY
+
+
+def valid_scope(name):
+    """存在しない module 名を全 split Check の省略として扱わない。
+
+    >>> valid_scope('checks_tooling')
+    True
+    >>> valid_scope('__monolith__')
+    True
+    >>> all(valid_scope(p.stem) for p in Path(__file__).parent.glob('checks_*.py'))
+    True
+    >>> valid_scope('checks_this_module_does_not_exist')
+    False
+    >>> valid_scope('../checks_tooling')
+    False
+    """
+    return name == "__monolith__" or bool(re.fullmatch(r"checks_[a-z0-9_]+", name) and Path(__file__).with_name(name + ".py").is_file())
 
 
 class _ScopedFinder(importlib.abc.MetaPathFinder):
@@ -42,4 +66,6 @@ class _ScopedFinder(importlib.abc.MetaPathFinder):
 
 
 if _ONLY:
+    if not valid_scope(_ONLY):
+        sys.exit(f"ERROR: unknown CHECK_ONLY_MODULE: {_ONLY!r}; no checks were run")
     sys.meta_path.insert(0, _ScopedFinder())

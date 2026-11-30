@@ -76,3 +76,7 @@ npm run mutation-probe  →  python3 .github/scripts/mutation_probe.py
 ## 完了した検査への帰属
 
 名指した ERROR / warning が途中で出ても、その後の例外・強制終了・完了表示の欠落は CRASHED として扱う。基準線と復元確認は全体の成功表示を必要とし、部分検査の成功を代用しない。失敗表示のエラー件数と annotation 数も照合する。構造上の成功・失敗・中断の対照は Check 399 の doctest で保つ。
+
+## 検証範囲の明示
+
+基準線・全体での取り直し・復元確認で `run_gate()` が環境を作る際、親プロセスに残った `CHECK_ONLY_MODULE` を必ず取り除く。対象を明示した `run_gate(only=…)` だけが絞込みを指定する。親の環境自体は書き換えない。

@@ -55,3 +55,7 @@ npm run check (= npm run verify の一部)
 - リポジトリ全体の invariant カタログ。99 Check は AI 実装に安全に委任するための governance 機構
 
 **Check 105 を `checks_docs_mirror.py` へ移した（2026-11-12）**: 本体が行の予算 950 ちょうどだったため。`_ctx.aggregate_check_numbers` と `_ctx.CHECK_SOURCE_FILES` を docs_mirror の run の前に渡す。
+
+## 検証範囲の明示
+
+mutation probe 用の `CHECK_ONLY_MODULE` が指定された部分実行は `Scoped consistency check passed` と表示し、全体の完了表示を出さない。通常の全体検証とエラーの終了コードは変わらない。
