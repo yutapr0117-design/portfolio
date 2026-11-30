@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/prepare_gate_reading.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5-GATE.md / .github/scripts/_lib_gate_pin.py
 ---
 
@@ -24,6 +24,7 @@ canonical-ref: LICENSES/ACD-1.5-GATE.md / .github/scripts/_lib_gate_pin.py
 ## Constraints
 
 - 読み手（agent）を起動しない。予行の読みは作らない。結果（GATE-RESULT）を書かない。
+- 指示文は A / B 各 1 つで、空でなく、それぞれ `<DIR>` を持つ必要がある。欠落・重複・別の席・置換先の欠落は、`--check` でも資料の書込み前でも停止する。固定の SHA が一致しても、指示文の構造が正しいとは限らない。
 - 止まる: GATE.md が無い・結果が既に在る・印が崩れている（Check 504）・固定から days 日たっていない（UTC の日付）・書く物の sha が印と違う（印と同じ空白を畳む sha で照らす）・dir が空でない・dir がリポジトリの中。
 
 ## Change impact
