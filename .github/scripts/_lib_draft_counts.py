@@ -430,7 +430,8 @@ def errata_list_mismatch(pre: str, ver: str, errata: Path) -> list[str]:
         return []
     listed = set(re.findall(r"\bE\d+\b", pre))
     closed = set()
-    for ln in errata.read_text(encoding="utf-8").splitlines():
+    from _lib_dossier import errata_text
+    for ln in errata_text(errata.parent).splitlines():
         m = re.match(r"\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|", ln)
         if m and (ver + " 草案で閉じた") in ln:
             closed.add(m.group(1))

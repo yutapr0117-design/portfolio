@@ -33,6 +33,28 @@ def is_against(name: str) -> bool:
     return name in AGAINST_FILES
 
 
+# errata の file の一覧 (2026-11-30・d7・7e の合意): 201 KB で byte の advisory を越え、番号の範囲で分ける前段。against と同じ形で、
+#   行を読む所はすべて errata_text を読む。冒頭の件数の文 ("N items are recorded" ほか) は親 (1 つ目) に残し、分冊は表の行だけを持つ
+#   (つないだ本文の先頭が親の冒頭になる)。冒頭の文を書き戻す道具 (sync_stated_counts・確定の道具・_lib_dossier の length の site) は親だけを読む。
+#   分けた日は ERRATA_FILES に 2 つ目の file 名を足す
+ERRATA_FILES = ("ACD-1.0.errata.md",)
+
+
+def errata_paths(licenses_dir: Path) -> list[Path]:
+    """errata の file を順に (在るものだけ)。"""
+    return [licenses_dir / n for n in ERRATA_FILES if (licenses_dir / n).exists()]
+
+
+def errata_text(licenses_dir: Path) -> str:
+    """errata の全 file の本文をつないだもの (無ければ空)。"""
+    return "\n".join(p.read_text(encoding="utf-8") for p in errata_paths(licenses_dir))
+
+
+def is_errata(name: str) -> bool:
+    """file 名が errata の file か。"""
+    return name in ERRATA_FILES
+
+
 # ── 草案の逐語の照合 (Check 468w / 468a が使う) ──────────────────────────────────────
 def _parts(quote: str, minlen: int) -> list[str]:
     q = " ".join(quote.replace('\\"', '"').split())
@@ -44,7 +66,7 @@ def errata_draft_quote_misses(licenses_dir: Path, working_draft: Path) -> tuple[
     "draft" の後 200 字以内の最初の *"…"* を取り、"…" で切った 15 字を超える断片がすべて在ること。"as adopted"・行番号・
     "earlier version" の説明は除く (2026-11-11 に checks_license_draft.py で作り、2026-11-12 にここへ移した)。"""
     texts, n, miss = {}, 0, []
-    for line in (licenses_dir / "ACD-1.0.errata.md").read_text(encoding="utf-8").split("\n"):
+    for line in errata_text(licenses_dir).split("\n"):
         me = re.match(r"^\|\s*\*{0,2}(E\d+)", line)
         if not me:
             continue
@@ -157,7 +179,7 @@ def _word_value(w: str) -> int | None:
 def dossier_counts(licenses_dir: Path) -> dict:
     """ドシエの規模の実測: 不利な事実の行・errata の行・worked entries の総数 (Check 460 (f) と同じ数え方)。"""
     ag = against_text(licenses_dir)
-    er = (licenses_dir / "ACD-1.0.errata.md").read_text(encoding="utf-8")
+    er = errata_text(licenses_dir)
     tot = 0
     for f in sorted(licenses_dir.glob("*.md")):
         ft = f.read_text(encoding="utf-8")
@@ -305,7 +327,7 @@ def reflect_field_misses(licenses_dir: Path) -> tuple[int, list[str], list[str]]
     ag = against_text(licenses_dir)
     ag_rows = {int(n) for n in re.findall(r"^\| (\d+) \|", ag, re.M)}
     er = licenses_dir / "ACD-1.0.errata.md"
-    er_rows = set(re.findall(r"^\| (E\d+) \|", er.read_text(encoding="utf-8"), re.M)) if er.exists() else set()
+    er_rows = set(re.findall(r"^\| (E\d+) \|", errata_text(licenses_dir), re.M)) if er.exists() else set()
     n, bad, pending = 0, [], []
     for p in sorted(licenses_dir.glob("*.md")):
         t = p.read_text(encoding="utf-8")
@@ -367,7 +389,7 @@ def backfill_table_misses(licenses_dir: Path) -> tuple[int, list[str], list[str]
     ag = against_text(licenses_dir)
     ag_lines = {int(m.group(1)): m.group(0) for m in re.finditer(r"^\| (\d+) \|.*$", ag, re.M)}
     erp = licenses_dir / "ACD-1.0.errata.md"
-    er_lines = {m.group(1): m.group(0) for m in re.finditer(r"^\| (E\d+) \|.*$", erp.read_text(encoding="utf-8"), re.M)} if erp.exists() else {}
+    er_lines = {m.group(1): m.group(0) for m in re.finditer(r"^\| (E\d+) \|.*$", errata_text(licenses_dir), re.M)} if erp.exists() else {}
     heads: dict[tuple[str, int], bool] = {}  # (file, N) -> 節の末尾に反映の欄が在るか
     for p in sorted(licenses_dir.glob("*.md")):
         if p.name in REFLECT_SCOPE_EXCLUDE or p.name.endswith("-CHANGELIST.md") or p.name == "REFLECTION-BACKFILL.md":

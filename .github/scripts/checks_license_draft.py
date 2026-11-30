@@ -93,7 +93,7 @@ import re
 
 
 from _lib_draft_markers import EFFECT_MARKERS_468U, TEXT_RULE_LEADS, clause_by_lead, state_hits  # 一覧は _lib_draft_markers.py (measure_clause_overlap.py --guard と共有)
-from _lib_dossier import errata_draft_quote_misses, dossier_draft_quote_misses  # 草案の逐語の照合 (468w / 468a)
+from _lib_dossier import errata_draft_quote_misses, dossier_draft_quote_misses, errata_text  # 草案の逐語の照合 (468w / 468a)
 from _lib_draft_counts import with_changes, bullet_components, changelist_table_total, clause_map, clause_map_bad, defined_term_uses, errata_list_mismatch, materials_0d_mismatches, draft_has_changes  # 468n / 468s / 定義語 / 468i / §0d
 
 def run(ctx):
@@ -348,7 +348,7 @@ def run(ctx):
             _declared468 = set(re.findall(r"\bE\d+\b", _st468.group(1)))
             _erp468 = ROOT / "LICENSES" / "ACD-1.0.errata.md"
             if _erp468.exists():
-                _ert468 = _erp468.read_text(encoding="utf-8")
+                _ert468 = errata_text(ROOT / "LICENSES")
                 _openset468 = set()
                 for _ln468 in _ert468.splitlines():
                     _m468 = re.match(r"\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|", _ln468)

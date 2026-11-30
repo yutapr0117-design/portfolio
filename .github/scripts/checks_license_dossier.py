@@ -99,7 +99,7 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
 
 """
 import re
-from _lib_dossier import AGAINST_FILES  # register (against) の file の一覧は 1 か所
+from _lib_dossier import AGAINST_FILES, errata_text  # register (against) の file の一覧は 1 か所
 import json
 import subprocess
 import datetime as _dt461
@@ -363,7 +363,7 @@ def run(ctx):
             blocking=True,
         )
         if _cls464:
-            _ers = set(re.findall(r"^\| (E\d+) \|", _er464.read_text(encoding="utf-8"), re.M))
+            _ers = set(re.findall(r"^\| (E\d+) \|", errata_text(ROOT / "LICENSES"), re.M))
             # **どの版の変更リストに載っていてもよい。** 1.0 の欠陥は、1.1 で閉じたものも
             # 1.2 で閉じたものもあり、**行き先は版ごとに分かれる**。見たいのは
             # 「**どこにも載っていない entry が無いこと**」であって、特定の file への集約ではない。

@@ -67,7 +67,8 @@ def run(ctx):
 
     # ── 498. 自己申告の文の 2 つ目の数が、1 つ目と同じ実測に一致すること (BLOCKING) ─────────────
     # (a) errata 冒頭: 460 (l) は "N items are recorded" の N だけを見ていた。動機の失敗は 2 つ目の数だった
-    er = text(L / "ACD-1.0.errata.md")
+    from _lib_dossier import errata_text
+    er = errata_text(L)
     rows_e = len(re.findall(r"^\| E\d+ \|", er, re.M))
     m = re.search(r"items are recorded, and all \**([A-Za-z]+(?:-[A-Za-z]+)?|\d+)\** are unrepaired", er)
     if not m:
