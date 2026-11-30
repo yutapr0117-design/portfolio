@@ -35,7 +35,7 @@ python3 -m doctest .github/scripts/measure_section4c.py   # 列・範囲・無�
 - **Check ではない**。1.0 の値は Check 460 (n) / 441b / 441d が強制している。
 - 本文は区切り線（`-` × 80）より後。草案の状態ブロックは本文に数えない（語数は本文と file 全体の両方を出す）。
 - 内部参照は Oxford comma の `and` / `or`、節番号と条番号が混ざる列、範囲の中間も読む。未知の番号を先に除かず、実在する節・条と照合する。件数は範囲を展開した参照数で、節と条の異なる対象数も分けて出す。単なる数値や参照の後の別の文は拾わない。
-- authoritative language は「authoritative」の語で決める（English + translation で探すと §16 の翻訳の文を拾った）。
+- 英語正文を直接定める文型を探す。1.0〜1.4 の `English is the authoritative language` と1.5 の `This English text prevails over any translation` を読む。翻訳に英語優先の表示を求める別の文は拾わない。語で探す候補であり、法的効果を判定するものではない。`python3 -m doctest .github/scripts/measure_section4c.py` で両文型と翻訳の表示・一般的な英語案内の対照を実行できる。
 
 ## Change impact
 
