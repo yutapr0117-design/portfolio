@@ -55,7 +55,7 @@ If your question is not here, that is our omission and worth saying on the list.
 
 | Question | Where |
 |---|---|
-| Is there any condition anywhere in this instrument? | **One, and the text names it itself.** §16.5 conditions *distributing a translation of the licence text* on identifying it as a translation — and says in terms that this is not a condition on any use of the Work (§10.5). `clause-reference.md` |
+| Does distributing the licence document itself have conditions? | Yes. Under ACD-1.4, a translation distributed under the ACD name must identify itself as a translation and state that English prevails. A re-encoding under that name must be identified as such and preserve the words. Both rules concern distribution of the document. [§16.4](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L669-L689) [§16.5](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L691-L694) [§10.5](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L492-L494) |
 | Why is the same protection expressed three different ways? | Deliberate layering: surrender (§3), licence (§4), covenant (§5) — and §8.6 gives patents the second footing, §12.2 does the same for moral rights. `clause-reference.md` |
 | What does each of the 82 clauses do? | `clause-reference.md` — one row per clause, checked against the text (82/82) |
 | Didn't you say the text was finished? | **We said "zero findings" and were wrong to put it that way.** `READY-TO-SUBMIT.md` now records what the word meant and what the standard for submitting actually was. `against.md` #52 |
