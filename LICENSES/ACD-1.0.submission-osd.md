@@ -59,7 +59,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   consequence positively — the Work and any adaptation or collection containing it may be
   distributed under any terms the recipient chooses, **including terms incompatible with
   these**, with nothing reaching through to their recipients. A recipient may therefore
-  place the Work inside a copyleft project without friction. **The criterion's second limb
+  include the Work in a copyleft project as far as ACD's Covered Rights are concerned. Rights in third-party material still need separate review (§2.7). **The criterion's second limb
   is met expressly as well**: OSD 3 requires that derived works be allowed *"to be distributed
   **under the same terms as the license of the original software**"*, and §16.3 permits anyone
   to apply this text to *"any material in which they hold or may hold rights of their own"*. Thus a modifier may distribute
