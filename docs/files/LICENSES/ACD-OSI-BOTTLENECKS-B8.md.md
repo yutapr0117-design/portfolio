@@ -21,7 +21,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ## Constraints
 
-- 本文は切り出しの前と 1 字も変えていない。
+- 2026-11-30 の切り出し時点では本文を変えていない。その後、4 法域の非譲渡性・放棄・同意・法定の制限を区別し、共通する効力や限界を一括して推論しないよう訂正した。
 - 指し先の段は見出しにしない（parser が番号の所有者と読むため）。
 - B8 の行（日本語・英語の索引）は親に残す。行に日付つきで足したら、深掘りの追記はこちらへ。
 
@@ -41,4 +41,4 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ### For third parties / auditors
 
-内容は分ける前と同じで、置き場所だけが変わった。
+切り出し後の訂正では、英国 CDPA 87 条の放棄と同意の各経路を区別し、他法域の資料から同じ限界を一般化しない。原文の条項を変えるものではない。

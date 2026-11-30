@@ -32,6 +32,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 - **法的助言ではなく、OSD 適合の判断を求めるものでもない**（それは OSI の問い）。
 - **AI が起草したことを冒頭で開示する。** 薄めない（`REVISION-PROTOCOL.md` ゲート 0 と同じ規律）。
 - 公開の回答は `rounds/` に逐語で、私信は日付・向き・指し先だけの stub で記録する（`rounds/README.md`）。
+- 問い 3(a) は英国の署名書面の放棄、informal waiver、同意を区別し、実際の適用通知と一般法の要件を法律家へ尋ねる。公表された献呈が必ず無署名だとは仮定しない。
 
 ## Change impact
 

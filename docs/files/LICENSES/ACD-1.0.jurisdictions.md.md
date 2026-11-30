@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -32,6 +32,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 - **非規範。** 法的助言ではない。
 - **弁護士の確認を経ていない**（`READY-TO-SUBMIT.md`「残る弱点」1 と一貫）。
 - 本書を根拠に `ACD-1.0.txt` を編集してはならない（Check 453）。
+- 英国 §7d では s.87(2) の署名書面の放棄、s.87(4) の informal waiver 等に関する一般法、s.87(1) の同意を別の経路として扱う。無署名の公表だけを前提に全ての放棄を否定せず、適用の有効性は未確認として残す。
 
 ## Change impact
 
