@@ -586,6 +586,14 @@ _MUTATIONS_TAIL.append({
     "replace": "values = mapping.get(key.split(\"(\")[0], [])",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 476f: 全数表の識別子を重複させる —— 行数が合っても同じ本を二度数えた母集団を受け付けない",
+    "file": ROOT / "LICENSES" / "ACD-1.0.gap-census.md",
+    "find": "| `AAL` | `0f4015683803` |",
+    "replace": "| `0BSD` | `0f4015683803` |",
+    "check": CHECK,
+})
+
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
