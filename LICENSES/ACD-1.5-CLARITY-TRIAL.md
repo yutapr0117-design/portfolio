@@ -448,7 +448,7 @@ cb が全年の決める側の通に、拘束・承継人・禁反言・受益�
 
 ## 23. T174 —— 放棄が含む「補償の権利」に時点の限りが無い（種・2026-11-30・材料は 7f（1.5 の台帳 §19.2・PR 4662）と 7e の照合・読み 72・**門の読みの後の議題。いまは草案に当てない**）
 
-**文**: n8 の 2.1 第 3 文 *"The surrender and the waiver include any right under the Covered Rights to compensation, remuneration, levy, or royalty."*。1.0〜1.3 の §3.2 は *"… and includes any right to compensation, remuneration, levy, or royalty arising from any use of the Work."*、1.4 の §3.2 も同じ語（*"and include"*）。1.0 から在るので、欠陥の記録は errata の側（7f が番号を振る）。
+**文**: n8 の 2.1 第 3 文 *"The surrender and the waiver include any right under the Covered Rights to compensation, remuneration, levy, or royalty."*。1.0〜1.3 の §3.2 は *"… and includes any right to compensation, remuneration, levy, or royalty arising from any use of the Work."*、1.4 の §3.2 も同じ語（*"and include"*）。1.0 から在るので、欠陥の記録は errata の側 —— errata E96（Low・7f が 2026-11-30 に足した・`ACD-1.0.errata-2.md`）。1.5 の CHANGELIST の errata の表と草案の冒頭の「Still open」にも E96 を載せた（PR 4664）。
 
 **別の読み**: 適用の前に第三者が犯した侵害への損害賠償の請求（既に生じた請求）まで放棄に含まれる。*any use* も *for the full term* も時点を限らないので、採用者は、適用の前の侵害者を訴える権利を知らずに手放しうる。
 
