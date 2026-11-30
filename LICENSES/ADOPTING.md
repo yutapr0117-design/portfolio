@@ -146,7 +146,11 @@ writing that identifies the Work can help where the law asks for one signature:
   notice of it. The licence itself need not be recorded, and dating a public notice does not, by
   itself, establish when a particular recipient obtained the licence. A signed application is
   therefore the route by which the §4.1 licence can prevail over a later transferee under that
-  statute. Whether a signed notice that incorporates the Dedication text by reference counts
+  statute. The signed-writing requirement was not in the 1965 bill; the committee added it in 1967
+  at the proposal of producers of audiovisual materials, having concluded that requiring recordation
+  of non-exclusive licences would burden transferees more than it would help them (H.R. Rep. No. 90-83,
+  at 96 (1967), quoted in Eric Priest, Copyright and the Harvard Open Access Mandate, 10 Nw. J. Tech.
+  & Intell. Prop. 377, n.264 (2012)). Whether a signed notice that incorporates the Dedication text by reference counts
   as a 'written instrument' evidencing the licence under §205(e) has not been decided. The
   nearest authority found is a §204(a) case — so it applies here only by analogy — in which the
   Ninth Circuit was 'reluctant to somehow deem [other writings] incorporated' where the signed
