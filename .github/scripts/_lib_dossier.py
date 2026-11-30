@@ -183,13 +183,29 @@ _TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
 
 
 def number_word(n: int, capital: bool = False) -> str:
-    """1〜99 を英語の数詞に ("eighty-two")。capital なら頭を大文字に。"""
+    """1〜99 は既存の英語数詞、0 と 100 以上は十進数字で申告する。
+
+    >>> [number_word(n) for n in (0, 1, 19, 20, 99, 100, 101)]
+    ['0', 'one', 'nineteen', 'twenty', 'ninety-nine', '100', '101']
+    >>> number_word(99, True), number_word(100, True)
+    ('Ninety-nine', '100')
+    >>> number_word(-1)
+    Traceback (most recent call last):
+        ...
+    ValueError: count must be non-negative
+    """
+    if n < 0:
+        raise ValueError("count must be non-negative")
+    if n == 0 or n >= 100:
+        return str(n)
     w = _ONES[n - 1] if n < 20 else _TENS[n // 10 - 2] + ("" if n % 10 == 0 else "-" + _ONES[n % 10 - 1])
     return w[:1].upper() + w[1:] if capital else w
 
 
 def _word_value(w: str) -> int | None:
     w = w.lower()
+    if w.isascii() and w.isdigit():
+        return int(w)
     for n in range(1, 100):
         if number_word(n) == w:
             return n
@@ -253,20 +269,49 @@ def count_sites(licenses_dir: Path) -> list[dict]:
     base = 0
     for ln, line in enumerate(lines, 1):
         off, base = base, base + len(line) + 1  # 行の頭の位置 (場所は file 全体の位置で持つ)
-        m = re.search(r"\*\*([A-Z][a-z]+(?:-[a-z]+)?) items are recorded, and all ([a-z]+(?:-[a-z]+)?) are unrepaired", line)
+        m = re.search(r"\*\*(\d+|[A-Z][a-z]+(?:-[a-z]+)?) items are recorded, and all (\d+|[a-z]+(?:-[a-z]+)?) are unrepaired", line)
         if m:
             for gi, cap in ((1, True), (2, False)):
-                if _word_value(m.group(gi)):
+                if _word_value(m.group(gi)) is not None:
                     sites.append({"path": er, "line": ln, "abs": True, "start": off + m.start(gi), "end": off + m.end(gi),
                                   "old": m.group(gi), "new": number_word(c["errata"], cap), "what": "errata 冒頭の件数の数詞"})
-        m = re.search(r"\*\*([a-z]+(?:-[a-z]+)?) of them \(((?:E\d+, )*E\d+)\) are closed", line)
-        if m and _word_value(m.group(1)):
+        m = re.search(r"\*\*(\d+|[a-z]+(?:-[a-z]+)?) of them \(((?:E\d+(?:, E\d+)*)?)\) are closed", line)
+        if m and _word_value(m.group(1)) is not None:
             ids = sorted(c["closed"], key=lambda e: int(e[1:]))
             sites.append({"path": er, "line": ln, "abs": True, "start": off + m.start(1), "end": off + m.end(1),
                           "old": m.group(1), "new": number_word(len(ids)), "what": "errata 冒頭の閉じた件数の数詞"})
             sites.append({"path": er, "line": ln, "abs": True, "start": off + m.start(2), "end": off + m.end(2),
                           "old": m.group(2), "new": ", ".join(ids), "what": "errata 冒頭の閉じた番号の一覧"})
     return sites
+
+
+def count_range_regressions() -> list[str]:
+    """件数の同期が 99→100→101 と 0→1 を往復できる (実資料には書かない)。"""
+    from tempfile import TemporaryDirectory
+    from _lib_draft_counts import apply_sites
+    bad = []
+    with TemporaryDirectory() as tmp:
+        lic = Path(tmp)
+        er = lic / ERRATA_FILES[0]
+        header = "**Ninety-eight items are recorded, and all ninety-eight are unrepaired** — **ninety-eight of them (E1) are closed in 1.5**"
+        for n, upper, lower in ((99, "Ninety-nine", "ninety-nine"), (100, "100", "100"),
+                                (101, "101", "101"), (0, "0", "0"), (1, "One", "one")):
+            er.write_text(header + "\n" + "\n".join(
+                f"| E{i} | title | text | 1.5 草案で閉じた |" for i in range(1, n + 1)) + "\n", encoding="utf-8")
+            try:
+                sites = count_sites(lic)
+                ids = ", ".join(f"E{i}" for i in range(1, n + 1))
+                if [s["new"] for s in sites] != [upper, lower, lower, ids]:
+                    bad.append(f"{n}: 冒頭の4欄を全て正しい件数・IDへ同期できない")
+                    continue
+                apply_sites(sites)
+                header = er.read_text(encoding="utf-8").splitlines()[0]
+                stable = count_sites(lic)
+                if len(stable) != 4 or any(s["old"] != s["new"] for s in stable):
+                    bad.append(f"{n}: 同期後の数値表記を再読できない")
+            except (IndexError, ValueError, AssertionError) as exc:
+                bad.append(f"{n}: {type(exc).__name__}: {exc}")
+    return bad
 
 
 # ── 審査者向けの文書が英語の入口から辿れること (Check 459c が使う・2026-11-15) ───────────────────────

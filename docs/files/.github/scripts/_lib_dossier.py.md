@@ -48,6 +48,8 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 
 `dossier_counts` と `count_sites` の閉鎖集計は `_lib_errata_closure.closure_matches` を使う。既存の最後の状態セルと閉鎖印の形式は保ち、「1.5 草案で閉じたとは言えない」など、印に直接付く定型の否定を閉鎖済み件数・番号へ加えない。対応する否定形と限界は helper の mirror に列挙する。
 
+件数の書式は1〜99を従来の英語数詞、0と100以上を十進数字とする。`count_sites` はどちらも再読し、閉鎖0件の空のID一覧も更新できる。`count_range_regressions` は一時台帳だけで99→100→101、0→1の4欄の同期と再読の安定性を試し、Check 498(a)から毎回呼ぶ。実資料の数・状態・閉鎖の判定は変更しない。
+
 - 一覧の順は #N の順と同じにする（#N の参照の解決は番号で行う）。
 - `startswith("ACD-1.0.against")` で名前を見ている所（472e の除外・`find_quote_retractions.py`）は、2 つ目の file 名がその接頭辞を持つ限りそのまま働く。
 
