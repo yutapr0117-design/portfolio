@@ -46,6 +46,37 @@ def posted_problems(frozen_text: str) -> list[str]:
     return bad
 
 
+def rejection_problems(day: str, stub: str | None, frozen: str, today: datetime.date) -> list[str]:
+    """拒否の道は凍結前・提出前で同じ根拠を要する。未来の出来事や複数の決定を成功として読まない。"""
+    bad = []
+    try:
+        rejected = datetime.date.fromisoformat(day)
+    except ValueError:
+        return [f"拒否の日 {day} が有効な日付でない"]
+    if rejected > today:
+        bad.append(f"拒否の日 {day} が判定の日 {today} より未来")
+    if not stub or not re.fullmatch(r"LICENSES/rounds/[\w.\-]+\.txt", stub) or not (ROOT / stub).is_file():
+        bad.append("拒否の stub の path が無いか、file が無い")
+    else:
+        from _lib_rounds_inventory import all_text
+        if Path(stub).name not in all_text(L / "rounds"):
+            bad.append(f"拒否の stub {Path(stub).name} が rounds/ の在庫表 (INVENTORY-*.md) に無い")
+    markers = re.findall(r"<!--\s*STAGE-6B-DECISION:([^<]*?)-->", frozen)
+    decisions = [re.fullmatch(r"\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b.*", m, re.S) for m in markers]
+    if len(decisions) != 1 or len(re.findall(r"<!--\s*STAGE-6B-DECISION:", frozen)) != 1 or decisions[0] is None:
+        return bad + ["STAGE-6B-DECISION が有効な 1 つの決定に定まらない (最初の proceed だけを採らない)"]
+    decision = decisions[0]
+    try:
+        decided = datetime.date.fromisoformat(decision.group(1))
+    except ValueError:
+        return bad + [f"STAGE-6B-DECISION の日 {decision.group(1)} が有効な日付でない"]
+    if decided > today:
+        bad.append(f"STAGE-6B-DECISION の日 {decided} が判定の日 {today} より未来")
+    if decided < rejected or decision.group(2) != "proceed":
+        bad.append(f"STAGE-6B-DECISION が {decided} {decision.group(2)} —— 拒否 ({day}) 以後の proceed でない")
+    return bad
+
+
 def attachment(version: str) -> tuple[int, int, str]:
     """添付の範囲 (凍結本文の区切り線 - × 80 より下・議題 4) の (行数, 語数, SHA-256)。区切り線が無ければ (0, 0, "")。"""
     lines = (L / f"{version}.txt").read_text(encoding="utf-8").split("\n")
@@ -108,11 +139,7 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
             out.append(f"段 6b: {version} が license-discuss に届いた {day} から 30 日の窓が、あと {left} 日残っている")
     elif rejs:
         day, stub = max(rejs)
-        if not (ROOT / stub).exists():
-            out.append(f"段 6b (拒否の道): stub {stub} が無い")
-        dm = re.search(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b", frozen)
-        if not dm or dm.group(1) < day or dm.group(2) != "proceed":
-            out.append(f"段 6b (拒否の道): {day} の拒否より後の STAGE-6B-DECISION proceed が FROZEN.md に無い")
+        out += [f"段 6b (拒否の道): {x}" for x in rejection_problems(day, stub, frozen, today)]
     else:
         out.append(f"段 6b: {version} を license-discuss に出した記録 (FROZEN.md の POSTED-VERSION marker) が無い —— 30 日の窓が"
                    "始まっていない。投稿はオーナーが自分の言葉で書く (B14)。届いたら公開アーカイブの URL と日付を marker に書く")
@@ -135,7 +162,7 @@ def main(argv: list[str]) -> int:
     for p in problems:
         print(f"STOP: {p}")
     if not problems:
-        print(f"OK: {vers[0]} は段 6b (30 日) と 6c (未読 0・反映・写しの鮮度) を満たす。提出の文面はオーナーが書く (B14)")
+        print(f"OK: {vers[0]} は段 6b (30 日の窓または拒否の道) と 6c (未読 0・反映・写しの鮮度) を満たす。提出の文面はオーナーが書く (B14)")
     return 1 if problems else 0
 
 
