@@ -26,7 +26,6 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _lib_dossier import submission_target_version  # noqa: E402
 from _lib_gate_pin import PIN, RESULT, _block, _sha, gate_file, pin_problems  # noqa: E402
 from moved_clauses import RULE, ROOT, working_draft  # noqa: E402
 
@@ -60,6 +59,64 @@ def prompts(gate_text: str, out: str) -> dict[str, str]:
     return {parts[i]: parts[i + 1].strip().replace("<DIR>", out) for i in range(1, len(parts) - 1, 2)}
 
 
+def checked_previous(v: str, changes: str, licenses: Path) -> tuple[str, str]:
+    """固定された CHANGES の比較元・現在の提出対象・凍結済み bytes が一致した本文だけを返す。"""
+    from submission_gate import frozen_text_problems
+    header = changes.splitlines()[0] if changes.splitlines() else ""
+    m = re.fullmatch(r"ACD-(\d+\.\d+) -- CHANGES FROM ACD-(\d+\.\d+) \(DRAFT\)\. Not part of the Dedication\.", header)
+    if not m or m.group(1) != v or m.group(2) == v:
+        raise ValueError("固定した CHANGES の冒頭が候補の版と別の比較元の版を一意に述べていない")
+    prev_v = m.group(2)
+    submission = (licenses / "ACD-1.0.submission.md").read_text(encoding="utf-8")
+    targets = re.findall(r"<!--\s*SUBMISSION-TARGET:\s*ACD-(\d+\.\d+)\s*-->", submission)
+    if len(targets) != 1 or len(re.findall(r"<!--\s*SUBMISSION-TARGET\b", submission)) != 1:
+        raise ValueError("SUBMISSION-TARGET が一意に読めない。比較元を暗黙に 1.0 としない")
+    if targets[0] != prev_v:
+        raise ValueError(f"提出対象 ACD-{targets[0]} が固定した比較元 ACD-{prev_v} と違う")
+    frozen = (licenses / "FROZEN.md").read_text(encoding="utf-8")
+    bad = frozen_text_problems(f"ACD-{prev_v}", frozen, licenses)
+    if bad:
+        raise ValueError("比較元の凍結を確認できない: " + "; ".join(bad))
+    previous = (licenses / f"ACD-{prev_v}.txt").read_text(encoding="utf-8")
+    parts = previous.split("\n" + RULE + "\n")
+    if len(parts) != 2 or not parts[1].strip():
+        raise ValueError("比較元は区切り線が 1 本で、その下に本文が在ること")
+    return prev_v, parts[1]
+
+
+def previous_selftest_errors() -> list[str]:
+    """架空の凍結資料で、比較元のすり替わり・不在・破損を止めることを検証する。"""
+    import tempfile
+    errors = []
+    changes = "ACD-1.5 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.\n"
+    original = "fixture header\n" + RULE + "\n  1.1 Synthetic fixture only.\n"
+    target = "<!-- SUBMISSION-TARGET: ACD-1.4 -->"
+    with tempfile.TemporaryDirectory() as td:
+        lic = Path(td)
+        for name in ("valid", "missing target", "duplicate target", "different target", "different candidate",
+                     "tampered previous", "missing freeze row", "duplicate freeze row", "missing separator"):
+            body = original if name != "missing separator" else "Synthetic fixture without separator.\n"
+            sha = hashlib.sha256(body.encode()).hexdigest()
+            row = f"{sha}  LICENSES/ACD-1.4.txt\n"
+            (lic / "ACD-1.4.txt").write_text(body, encoding="utf-8")
+            (lic / "ACD-1.0.submission.md").write_text(
+                "" if name == "missing target" else target + "\n" + target if name == "duplicate target"
+                else target.replace("1.4", "1.0") if name == "different target" else target, encoding="utf-8")
+            (lic / "FROZEN.md").write_text("<!-- FREEZE-DATA: fixture -->\n```\n" +
+                ("" if name == "missing freeze row" else row + row if name == "duplicate freeze row" else row) + "```\n", encoding="utf-8")
+            if name == "tampered previous":
+                (lic / "ACD-1.4.txt").write_text(original + "Changed.\n", encoding="utf-8")
+            try:
+                got = checked_previous("1.5", changes.replace("ACD-1.5", "ACD-1.6") if name == "different candidate" else changes, lic)
+            except (OSError, ValueError):
+                if name == "valid":
+                    errors.append("正常な比較元を止めた")
+            else:
+                if name != "valid" or got != ("1.4", below_rule(original)):
+                    errors.append(f"{name}: 誤った比較元を通した")
+    return errors
+
+
 def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv or not argv:
         print(__doc__)
@@ -74,11 +131,8 @@ def main(argv: list[str]) -> int:
     if bad:
         print("STOP: いまは読めない:\n  " + "\n  ".join(bad))
         return 1
-    prev_v = submission_target_version(ROOT / "LICENSES")
-    prev = ROOT / "LICENSES" / f"ACD-{prev_v}.txt"
     changes = ROOT / "LICENSES" / f"CHANGES-ACD-{v}.txt"
-    files = {"previous.txt": below_rule(prev.read_text(encoding="utf-8")),
-             "candidate.txt": below_rule(d.read_text(encoding="utf-8")),
+    files = {"candidate.txt": below_rule(d.read_text(encoding="utf-8")),
              "listed-changes.txt": changes.read_text(encoding="utf-8")}
     pin = ctx["pin"]
     # 印と同じ計算 (_lib_gate_pin._sha = 空白を畳んだ sha256) で照らす。初版は一覧を生の sha で計算して、正しい一覧を「印と違う」と止めた
@@ -87,6 +141,11 @@ def main(argv: list[str]) -> int:
             (("body", pin["body"], got_body), ("changes", pin["changes"], got_changes)) if want != got]
     if mism:
         print("STOP: 書く物が固定の印と違う (固定した物と別の物を読ませることになる):\n  " + "\n  ".join(mism))
+        return 1
+    try:
+        prev_v, files["previous.txt"] = checked_previous(v, files["listed-changes.txt"], ROOT / "LICENSES")
+    except (OSError, ValueError) as exc:
+        print(f"STOP: 比較元を確定できない: {exc}")
         return 1
     if "--check" in argv:
         print(f"OK: ACD-{v} の門はいま読める (previous = ACD-{prev_v} の区切り線より下・candidate = {d.name} の区切り線より下・"
