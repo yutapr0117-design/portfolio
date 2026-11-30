@@ -693,12 +693,22 @@ test('localStorage がどんな形で壊れていても既定 store で起動す
     ['projects が数値', '{"schemaVersion":12,"projects":42}'],
   ];
 
+  // [FIX 2026-11-30・d7] 2 つ目以降の case は `goto('/#/projects')` が**いまと同じ URL** への遷移で、文書は読み直されず
+  //   (performance.timeOrigin が 9 case で同じ・localStorage は 1 つ目の値のまま —— 一時の spec で実測)、addInitScript も
+  //   走らなかった。9 case のうち検証していたのは 1 つ目の「壊れた JSON」だけで、たとえば最後の「projects が数値」だけが
+  //   通る guard (mergeProjectsWithDefaults の Array.isArray) を外す mutation は SURVIVED だった。about:blank を挟んで
+  //   毎回新しい文書を読み、読み直したことを timeOrigin で確かめる (init script は足した順に全部走り、最後の値が勝つ)
+  let prevOrigin = null;
   for (const [label, raw] of CASES) {
     await page.addInitScript((r) => {
       try { localStorage.setItem('portfolio_enhanced_v45', r); } catch { /* noop */ }
     }, raw);
+    await page.goto('about:blank');
     await page.goto('/#/projects');
     await page.waitForLoadState('domcontentloaded');
+    const origin = await page.evaluate(() => performance.timeOrigin);
+    expect(origin, `${label}: 文書が読み直されていない (前の case の状態を見ている)`).not.toBe(prevOrigin);
+    prevOrigin = origin;
 
     await expect(page.locator('#content h1', { hasText: 'プロジェクト一覧' }),
       `${label}: プロジェクト一覧が描画されない`).toBeVisible();
