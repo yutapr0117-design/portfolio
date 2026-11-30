@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+TransCore で売却が権限あるものかを判断した文脈を読み、下流での消尽の論点と、ACD が受け手に明示的に与える特許許諾・不行使約束の論点を区別する。同判決から全ての約束の効果を一律に導かない。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt#L21-L28)。草案で対照する箇所は [1.5草案 §2.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L150-L168) ／ [1.5草案 §2.5](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L176-L194)。
+
 hallapproved.com の全文から 1 度目の取得で 3 つの文字列を得て、2 度目の取得で 3 つとも在ると確かめた。vLex は一部しか見せず、[3] だけを確かめた。
 
 ## Constraints
