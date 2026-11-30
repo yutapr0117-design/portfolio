@@ -20,12 +20,13 @@ canonical-ref: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md §18 (頼っている法�
 ## How
 
 写しが当たる条は、ヘッダの `Applied to: … Sections …`（add_law_snapshot.py の形）か、§18 の行と jurisdictions*.md の段がその写しの名を
-引く所の §x.y から取る。法令・判例の写しは Source の URL の出所（gesetze-im-internet・legislation.gov.uk・e-Gov・Legifrance・Cornell LII・
-EUR-Lex・WIPO・判例の公開元）で見分け、OSI の頁などは「当たっていない写し」に数えない。
+引く所の §x.y から取る。法令・判例の写しは、取得本文より前の非空の `Law:` ヘッダで保存時の分類を読む。`Law:` を持たない旧形式は、従来の Source URL の出所による分類を保つ。これにより、URLの列挙に無かった copyright.gov・courts.go.jp・ca4.uscourts.gov・legislation.gov.au等の現存Law記録10本も母集団に含める。OSI FAQなど、Law宣言も従来の法源の出所も無い資料は「当たっていない法源」に数えない。
 
 ## Constraints
 
 引用する写しの名前は、保存器と同じ英数字・`.`・`_`・`-` の slug を含む完全なファイル名として読む。大文字や区切り文字を落として別名にせず、`.txt.invalid`・`.txt.md`・別の接頭辞の一部を元の写しへの引用と数えない。§18・jurisdictions・§19・要約は `snapshot_names` を共有する。10個の doctest は正常な大文字/underscore/period、path/行anchor、別ファイルの接頭部分、複数引用を対照する。
+
+`Law:` は資料が法令・判例として保存されたという分類で、公式な取得元であることや、原文との一致、ACDの命題への支持を証明しない。転載元の写しも宣言した分類へ数える。引用本文に現れる `Law:` はヘッダと扱わない。7個の doctest で現行/旧形式・本文内の同じ語・空欄・FAQの対照を確認する。
 
 「未取得」の句は、取った写しで行を直したかを語で見るだけで、行が名指す法令と写しの中身の一致は見ない。読み（その法源が命題を支えるか）は人が書く。
 
