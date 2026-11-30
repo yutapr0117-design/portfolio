@@ -17,6 +17,8 @@ THIRD §18.5 の §14.2 の行が「効力維持的縮減の禁止の BGH の判
 
 ## How
 
+XII ZR 29/15 第19段落の判断は相殺禁止条項についてのもの。草案の免責等に援用する際は、対象条項と、無効部分の切離し・許される範囲への書換えのどちらが問題かを示す。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-bgh-xii-zr-29-15-geltungserhaltende-reduktion-snapshot.txt#L13-L15)。草案で対照する箇所は [1.5草案 §9.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L393-L397)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
