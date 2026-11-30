@@ -167,6 +167,42 @@ def source_dates_selftest() -> int:
     return 1 if bad else 0
 
 
+def new_output_problem(out: Path, mirror: Path) -> str | None:
+    """受領文と裏面の両方を、新規作成できる場合だけ先へ進む。
+
+    >>> import tempfile
+    >>> with tempfile.TemporaryDirectory() as directory:
+    ...     for case in ('clean', 'record', 'mirror', 'record-link', 'mirror-link', 'record-dir', 'mirror-dir', 'missing-parent'):
+    ...         root = Path(directory) / case
+    ...         out, mirror = root / 'records' / 'message.txt', root / 'docs' / 'message.txt.md'
+    ...         out.parent.mkdir(parents=True)
+    ...         mirror.parent.mkdir()
+    ...         if case in ('record', 'mirror'):
+    ...             _ = (out if case == 'record' else mirror).write_text('existing annotation')
+    ...         elif case.endswith('-link'):
+    ...             (out if case == 'record-link' else mirror).symlink_to(root / 'absent')
+    ...         elif case.endswith('-dir'):
+    ...             (out if case == 'record-dir' else mirror).mkdir()
+    ...         elif case == 'missing-parent':
+    ...             mirror.parent.rmdir()
+    ...         print((new_output_problem(out, mirror) is None) == (case == 'clean'))
+    True
+    True
+    True
+    True
+    True
+    True
+    True
+    True
+    """
+    for path in (out, mirror):
+        if path.exists() or path.is_symlink():
+            return f"既に在る出力先を上書きしない: {path}"
+        if not path.parent.is_dir():
+            return f"出力先の親ディレクトリが無い: {path.parent}"
+    return None
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         return self_test()
@@ -174,6 +210,11 @@ def main(argv: list[str]) -> int:
         import doctest
         result = doctest.testmod()
         print(f"sender self-test: {result.attempted - result.failed} passed / {result.failed} failed")
+        return int(bool(result.failed))
+    if argv == ["--output-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"output self-test: {result.attempted - result.failed} passed / {result.failed} failed")
         return int(bool(result.failed))
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
@@ -200,8 +241,10 @@ def main(argv: list[str]) -> int:
     year, mon = o.month[0].split("-")
     mm = f"{year}-{MONTHS.index(mon) + 1:02d}"
     out = ROUNDS / f"{mm}-{o.list}-{o.slug}-observed.txt"
-    if out.exists():
-        print(f"STOP: 既に在る: {out.relative_to(ROOT)}")
+    mirror = ROOT / "docs" / "files" / f"{out.relative_to(ROOT)}.md"
+    problem = new_output_problem(out, mirror)
+    if problem:
+        print(f"STOP: {problem}")
         return 1
     # 件名は既定で文字どおりに照らす (2026-11-15・2f の検証: "BSD + Patent" を正規表現として読み 0 通で止まった)
     rx = re.compile(o.subject_regex if o.subject_regex else r"\s+".join(re.escape(w) for w in o.subject.split()), re.I)
@@ -256,7 +299,6 @@ def main(argv: list[str]) -> int:
     if lines > 800:
         print(f"警告: {lines} 行で 800 行 (早期警告) を越える")
     rel = out.relative_to(ROOT)
-    mirror = ROOT / "docs" / "files" / f"{rel}.md"
     doc = (f"---\nfile: {rel}\naudience: ai, human (新卒), 監査人, 第三者全般\nlast-updated: {today}\n"
            f"canonical-ref: LICENSES/rounds/README.md (置き方の規約)\n---\n\n# {rel}\n\n## What\n\n{o.what}\n\n## Why\n\n{o.why}\n\n"
            f"## How\n\n公開アーカイブのローカルの写しから {today} に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、"
