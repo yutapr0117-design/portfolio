@@ -17,7 +17,6 @@
 """
 
 import ast
-import datetime
 import io
 import re
 from _lib_dossier import against_text, errata_text  # register (against) の file の一覧は 1 か所
@@ -399,42 +398,13 @@ def run(ctx):
     _as475 = ROOT / "LICENSES" / "AS-OF.md"
     if _as475.exists():
         _t475 = _as475.read_text(encoding="utf-8")
-        # **表は 1 つではない** —— AS-OF.md は「何を測ったか」の在庫表も持つので、
-        #   反証表の見出し行から次の空行までに限定する。**初版は file 全体の `| **` を
-        #   拾って 65 行を誤検出した** ——走査の起点を決めずに書いた結果である。
-        #   表は空行で終わる (GFM と同じ)。`|` で始まらない行で走査を止めると、先頭に空白が 1 つ入った行から
-        #   下が黙って「全 N 行」から外れていた。印と日付は隣り合うものだけを状態と読む: 行のどこかの日付
-        #   (引用の日付・訂正の日付) で、状態の日付を消した行が緑のままだった。日付は暦として読む。
-        _rows475, _in475 = [], False
-        for _l in _t475.splitlines():
-            if _l.startswith("| いま採っている読み"):
-                _in475 = True
-                continue
-            if _in475:
-                if not _l.strip():
-                    break
-                if re.match(r"^\s*\|?[\s:|-]+$", _l):
-                    continue
-                _rows475.append(_l)
-        _bad475 = []
-        for _r475 in _rows475:
-            _head = re.sub(r"\*\*|\*", "", (_r475.split("|") + ["", ""])[1]).strip()[:36]
-            _st475 = re.findall(r"(?:\U0001F534|\U0001F7E1|\u26aa|\u26ab)\s*[^\s|（(<*]{0,8}\s*[（(]?\s*(20\d\d-\d\d-\d\d)", _r475)
-            if not _r475.startswith("|"):
-                _bad475.append(f"「{_head}」が `|` で始まらない")
-            elif not re.search(r"(\U0001F534|\U0001F7E1|\u26aa|\u26ab)", _r475):
-                _bad475.append(f"「{_head}」に状態の印が無い")
-            elif not _st475:
-                _bad475.append(f"「{_head}」の状態の印の隣に日付が無い")
-            else:
-                for _d475 in _st475:
-                    try:
-                        datetime.date.fromisoformat(_d475)
-                    except ValueError:
-                        _bad475.append(f"「{_head}」の状態の日付 {_d475} は暦に無い")
+        # 在庫表と混ぜず、コード外の反証表を空行まで読む。後続の同見出し表も落とさない。
+        from _lib_refutation_state import inspect_refutation_table, refutation_state_selftest_errors
+        _n475, _bad475 = inspect_refutation_table(_t475)
+        _bad475 += refutation_state_selftest_errors()
         check(
-            bool(_rows475) and not _bad475,
-            f"Check 475: 反証表の全 {len(_rows475)} 行が日付つきの状態を宣言",
+            bool(_n475) and not _bad475,
+            f"Check 475: 反証表の全 {_n475} 行が日付つきの状態を宣言",
             (f"Check 475: 反証表の行が状態を宣言していない: {_bad475 or '行が 0 件 —— 走査が対象を見失っている'}。"
              "**この表は「観測が来たら、まずここを見る」と自分で述べている**のに、"
              "見る層が無かった（#192: 条件が満たされてから 9 日間 / #225 の掃引で 2 例目）。"
