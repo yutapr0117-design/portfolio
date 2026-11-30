@@ -14,9 +14,10 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結対象の本文) / LICENSES/REVISION-
 提出先   : **OSI `license-discuss` のみ**（2026-08-26 オーナー明確化）。
             `license-discuss` は OSI の**一般的な議論リスト**であって、承認申請の窓口では
             ない。承認申請の窓口は `license-review` で、そこへはまだ出していない。
-            SPDX License List にも出していない —— SPDX は「相当程度の実使用」を求めるが
-            現在の使用実績は本リポジトリ 1 件で条件を満たさないため。**満たしていない
-            ものを出さない**という判断であり、順序の都合ではない。
+            SPDX License List にも出していない —— 確認できる利用は steward 自身の個人
+            リポジトリだけで、現行指針はこの種の利用を substantial use に含めない。
+            1 件または少数の significant projects は考慮されるので、件数だけの条件ではない
+            （READY-TO-SUBMIT.md の SPDX 見送り理由と 2026 年 10 月の収録指針を参照）。
             `LICENSES/ACD-1.0.submission.md` §B は license-review 宛の文面だが、
             それは**将来の手順**であって送ったものではない
 解除条件 : **オーナーが結果を伝えたときのみ。** それ以外に解除の条件は無い

@@ -346,8 +346,9 @@ the basis of this response, I wrote everything else myself"*）。**これを毎
 
 - **沈黙を理由に催促を繰り返す**（§3.5）。空へ向けて何度も送るのは審査側の帯域を奪うだけ
 - **移動と同時に本文を差し替える**。凍結は venue が変わっても解けない（§2）
-- **SPDX を先に出す**。SPDX は相当程度の実使用を求め、実績は 1 件で条件を満たさない。
-  **満たしていないものを出さない**という判断であり、順序の都合ではない
+- **現状の実使用のまま SPDX へ出す**。[2026 年 10 月の収録指針](https://github.com/spdx/license-list-XML/blob/main/DOCS/license-inclusion-principles.md) は、起草者だけ・個人プロジェクトだけの利用を substantial use に含めない。
+  いま確認できる利用は steward 自身の本リポジトリのみなので、見送りを維持する。1 件または少数の significant projects は評価されうるため、件数だけを理由にはしない。
+  新しい実使用の根拠や OSI 承認による fast-track が成立した時点で再評価する
 
 ## 3.7 リストでの振る舞い —— 短く、少なく（2026-08 に一次資料で確認）
 

@@ -45,7 +45,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (the text being submitted) / LICENSES/REVIEW
 |---|---|
 | **Sent** | **OSI `license-discuss`** — posted, awaiting reaction. This is OSI's *general discussion* list, **not the venue for an approval request**. The steward posted there to find out whether the instrument should exist at all, before asking anyone to approve it. |
 | **Not sent** | **OSI `license-review`** — the venue that actually starts an approval request. **Section B below is written for that step and has not been sent.** |
-| **Not sent** | SPDX License List. SPDX asks for substantial real-world use; this text has one user. **Not meeting the condition is the reason, not the ordering** — section C below stays unsent until that changes. |
+| **Not sent** | SPDX License List. Use is confined to the steward’s own personal repository. The [October 2026 inclusion guidelines](https://github.com/spdx/license-list-XML/blob/main/DOCS/license-inclusion-principles.md) exclude drafter-only and personal-project-only use from substantial use. One or a few significant projects can otherwise qualify, so the count of one is not the rule. Section C remains unsent on the current evidence. |
 | **Text** | Frozen. `LICENSES/FROZEN.md` records the freeze and CI pins the sha256 of the three submitted artefacts. A sound criticism received during review is answered with *"that is right, and ACD-1.1 will do X"* — not by editing the text under review. |
 
 **Section E below lists disclosures that section B does not contain.** They apply to whatever
