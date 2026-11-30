@@ -65,6 +65,8 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 
 ## Constraints
 
+受領文と mirror の両方が新規作成できることを、最初の書込み前に確認する。既存の mirror だけが残る場合も上書きしない。切れた symlink、ディレクトリを出力ファイルに使う形、親ディレクトリの欠落でも止まる。既存の注記と在庫を保持したまま、出力先を確認してから再実行する。`--output-self-test` はこれらの出力状態を一時ディレクトリで対照し、Check 489 から毎回実行する。
+
 - 通は丸ごと置く（`kept whole`）。引用も末尾の空白も切り詰めない。選んだ通の byte 列をそのまま連ねて保存する。既存の受領文は書き換えない（2026-11-15 の時点で、既存 61 件の約半数は末尾の長い引用を切り詰めて置いていた。道具が置く通と形が違うのはそのため）。
 - `--self-test` は一時gitで写し・mirror・在庫行が同じindexに入り、無関係な変更をstageせず、dry-runが保存しないことを確認する。外部取得なしで Check 489 でも実行する。
 - `--self-test` は一時gitで写し・mirror・在庫行が同じindexに入り、他ファイルの無関係な変更をstageせず、dry-runが保存しないことを確認する。外部取得なしで Check 489 でも実行する。

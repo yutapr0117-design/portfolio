@@ -184,6 +184,8 @@ Check 489 は `measure_legal_uncertainty.py --self-test-trials` で、試作の�
 
 ## Audience-specific notes
 
+Check 489 は `add_round.py --output-self-test` で、受領文または mirror の既存ファイル・切れた symlink・出力先ディレクトリ・欠けた親を、最初の書込み前に検出することも確認する。
+
 ### For AI agents（次担当）
 - 役割タグ: `check-split`, `ci`, `verify-chain`, `phase30`
 - 残ターゲット（freevars4-clean）: 341-343(3) / 349(1) / 357-359(3)。以降は ctx-enrich（style/html glob）か helper 同梱が必要（handoff §0 参照）。
