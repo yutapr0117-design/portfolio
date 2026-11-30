@@ -66,9 +66,14 @@ def load(spec: str | None) -> str:
 
 
 def clauses(text: str) -> dict[str, str]:
+    """番号から条文を引く。重複があれば前の条を上書きせず入力エラーとする。"""
     body = text.split("\n" + RULE + "\n", 1)[-1]
-    out = {k: " ".join(v.split()) for k, v in
-           re.findall(r"(?ms)^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\. [A-Z]|^END OF TERMS|\Z)", body)}
+    out = {}
+    for k, v in re.findall(r"(?ms)^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\. [A-Z]|^END OF TERMS|\Z)", body):
+        if k in out:
+            print(f"条番号 {k} が重複しているため本文を比較できない", file=sys.stderr)
+            sys.exit(2)
+        out[k] = " ".join(v.split())
     if not out:
         print("条を 1 つも読めない (本文の形が変わったなら直す)", file=sys.stderr)
         sys.exit(2)
