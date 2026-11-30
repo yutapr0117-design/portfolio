@@ -109,6 +109,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 *前の版*: 1.0 の §8.4 は因果の限定を持たなかった（**A6** の「前の版」）。
 
+**Application (ACD-1.4).** A person edits one machine-generated chapter and writes another from scratch. Must a recipient sort every sentence by origin before using the book? The definition applies by part and can include human-reviewed generation. Section 9.3 removes any duty under ACD to classify the parts as a prerequisite to permission. Human involvement is a fact distinct from whether rights subsist. [§1.8](ACD-1.4.txt#L117-L119) [§9.3](ACD-1.4.txt#L458-L461)
+
 ### A9. 作者が気を変えたら / 亡くなったら / 会社が破産したら
 
 > **English:** Section 2.2 makes the Dedication irrevocable. Section 2.5 states that reliance is
