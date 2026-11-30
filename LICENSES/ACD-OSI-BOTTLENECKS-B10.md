@@ -27,7 +27,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 
 **第 2・第 3 の枝も同日に測った**: **92 / 149 が特許に言及する**が、`output` を含む 30 件のうち
 **主要 10 件では `output` が `patent` の 250 字以内に一度も現れない**（GPL 系の output の文 —— GPL-3.0 §2 の *"The output from running a covered work is covered by this License only if the output, given its content, constitutes a covered work."*、GPL-2.0 §0 の
-*"the output from the Program is covered only if its contents constitute a work based on the Program"* —— は**著作権の話であって特許ではない**。2026-11-30 訂正: 前の文はこの 2 つを混ぜた句を逐語のように引いていた）。**`subsist` は 149 件中 0 件** ——
+*"the output from the Program is covered only if its contents constitute a work based on the Program"* —— は、出力の内容が対象著作物となる場合を定める文で、**出力一般への独立の特許許諾を示すものではない**。ただし GPL-3.0 の特許範囲を否定する根拠にもならず、§11 の contributor version / essential patent claims を別に適用する（[原文](https://opensource.org/license/gpl-3.0)）。2026-11-30 訂正: 前の文はこの 2 つを混ぜた句を逐語のように引いていた）。**`subsist` は 149 件中 0 件** ——
 **権利が「生じているか」という語彙を使う承認済みライセンスは 1 つも無い。**
 **establish しないこと**: 解釈上 output に及ばないこと。**測れるのは語の不在であって、効果は裁判所が決める。**
 
