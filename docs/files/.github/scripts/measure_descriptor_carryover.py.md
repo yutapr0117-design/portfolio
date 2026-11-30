@@ -24,6 +24,7 @@ canonical-ref: LICENSES/ACD-1.4-CHANGELIST.md (E10 の項・記述子の作り�
 ```sh
 python3 .github/scripts/measure_descriptor_carryover.py          # 最新の記述子の版 → 現行草案（どちらも導出）
 python3 .github/scripts/measure_descriptor_carryover.py 1.3 1.4  # 版を指定
+python3 .github/scripts/measure_descriptor_carryover.py --self-test  # 合成記述子の両入口対照
 ```
 
 ## Constraints
@@ -35,6 +36,9 @@ python3 .github/scripts/measure_descriptor_carryover.py 1.3 1.4  # 版を指定
   空の本文・空の条・重複条番号・凍結pointerだけの入力は、照合不能 (exit 2) とし比較表を出さない。
 - 版を省く場合は作業中の草案が1つであることを求める。複数から黙って1つを選ばない。
 - 正常な比較のexit 0は測定の完了を示す。変更・削除した条の事実をそのまま持ち越せるという承認ではない。
+- 記述子の版・clause の型・非空性は `_lib_descriptor_references` で検証する。共有readerは出現順と重複を
+  保ち、この道具の `cited` だけが従来どおり重複を除いて番号順にする。延べ件数を使う section4c と混同しない。
+- `--self-test` は架空本文・記述子で20条件を両測定入口へ通す。既存 Check 489 からも実行する。
 
 ## Change impact
 
