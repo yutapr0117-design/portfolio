@@ -55,7 +55,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > A choice-of-law clause in a unilateral grant that takes effect without
 > acceptance (Section 2.3) would be asserting a term the recipient never agreed
 > to, and would invite the argument that acceptance was needed after all.
-> Section 15.3 specifies no governing law and no forum. The ACD-1.4 text ends there. Determining the applicable law for a particular issue requires a separate analysis. Section 15.2 describes how the text treats a provision held invalid or unenforceable in a jurisdiction.
+> Section 15.3 specifies no governing law and no forum. The ACD-1.4 text ends there. Determining the applicable law for a particular issue requires a separate analysis. (ACD-1.0's §15.7 said it was "intended to operate under the law of each jurisdiction in which the Work is used, according to that law"; ACD-1.4 keeps only the statement that it specifies no governing law and no forum.) Section 15.2 describes how the text treats a provision held invalid or unenforceable in a jurisdiction.
 
 **Q. §16.4 は本文の改変を禁じている。ライセンス文書自体が自由でないのは矛盾では。**
 
@@ -299,7 +299,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 > **English:**
 >
 > It restricts the Dedicator, not You. Section 5.2 is a covenant by the
-> Dedicator. In versions 1.0–1.3 the promise addressed applying a technological measure. Frozen ACD-1.4 §5.2(a) addresses asserting rights in a restrictive measure or invoking anti-circumvention law against You. A distributor can also be a Dedicator for material it dedicates. Section 4.5 expressly preserves the §5 limits for that material; identify the actor and the material before answering a downstream DRM question.
+> Dedicator. In versions 1.0–1.3 the promise addressed applying a technological measure. Frozen ACD-1.4 §5.2(a) addresses asserting rights in a restrictive measure or invoking anti-circumvention law against You. A distributor can also be a Dedicator for material it dedicates. Section 4.5 expressly preserves the §5 limits for that material; identify the actor and the material before answering a downstream DRM question. The shape is that of GPL-3.0 §3, which forbids no DRM but waives the legal power to stop circumvention. A recipient who is not a Dedicator of the material may apply whatever measures it likes to its own copy or distribution — §4.5 permits distribution "under any terms You choose" — so, unlike a copyleft term that forbids DRM, the instrument does not reach that downstream conduct.
 
 **なぜこう答えるか**: この誤読は**高確率で起きる**。「anti-DRM 条項」という語から copyleft 型の下流制限（GPLv3 §3 のような）を連想されるためである。**「Dedicator を縛る covenant であって You を縛る条件ではない」**を一文目で言い切る。
 
@@ -342,13 +342,13 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 
 > **English:**
 >
-> Capitals make the disclaimer and liability language visible in the plain-text copy. Typography alone does not establish enforceability. In ACD-1.4, §15.2 addresses reformation and severance if a provision is held invalid or unenforceable; §15.4 identifies the authoritative language. ACD-1.0 used §15.4 for severance.
+> Capitals make the disclaimer and liability language visible in the plain-text copy; this follows a US convention about conspicuousness for warranty disclaimers and limitations of liability, and is not claimed to be required outside the US. Typography alone does not establish enforceability. In ACD-1.4, §15.2 addresses reformation and severance if a provision is held invalid or unenforceable; §15.4 identifies the authoritative language. ACD-1.0 used §15.4 for severance.
 
 ### Q30. §14.2（責任制限が認められない法域）は何をしているのか
 
 > **English:**
 >
-> Section 14.2 describes the intended treatment if applicable law prevents an exclusion. Subject to §14.1, the limitation goes only as far as the law permits. Its final sentence also preserves liability for asserting a claim or exercising a right in breach of a covenant in §2.5, §5, §8.6 or §12.2. That carve-out removes the §14 limit for the specified conduct; establishing a breach and a remedy remains a separate question. (ACD-1.0 had no carve-out: its §14.2
+> Section 14.1 leaves liability for wilful misconduct, gross negligence, death or personal injury untouched where the law does not permit it to be excluded, so the section does not assert an exclusion that is void in a jurisdiction that will not permit it. Section 14.2 describes the intended treatment if applicable law prevents an exclusion. Subject to §14.1, the limitation goes only as far as the law permits. Its final sentence also preserves liability for asserting a claim or exercising a right in breach of a covenant in §2.5, §5, §8.6 or §12.2. That carve-out removes the §14 limit for the specified conduct; establishing a breach and a remedy remains a separate question. (ACD-1.0 had no carve-out: its §14.2
 > limited those categories too, and its severance clause was §15.4.)
 
 ### Q31. 日本法固有の論点（**Dedicator（適用者）の所在地**であるため必ず問われる）
