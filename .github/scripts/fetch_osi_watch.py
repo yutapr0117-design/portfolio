@@ -37,16 +37,28 @@ def targets(now: datetime.datetime) -> list[tuple[str, str]]:
     return out
 
 
+class SummaryUnavailable(OSError):
+    """取得できても、監視する日付・リンクを読めず変化を判断できない。"""
+
+
 def summarize(name: str, data: bytes) -> str:
     """ページの生成で揺れる byte ではなく、変わったら意味のある値を返す。"""
     text = data.decode("utf-8", "replace")
     if "conduct" in name or name == "oso_faq.html":
         found = re.findall(r"Last modified on [A-Za-z]+ \d+, \d+", text)
-        return found[0] if found else "Last modified が無い"
+        if not found:
+            raise SummaryUnavailable("Last modified が無い")
+        return found[0]
     if name == "oso_minutes.html":
-        return max(re.findall(r"meeting-minutes/(\d{4}-\d{2}-\d{2})", text), default="議事録の link が無い")
+        found = re.findall(r"meeting-minutes/(\d{4}-\d{2}-\d{2})", text)
+        if not found:
+            raise SummaryUnavailable("議事録の link が無い")
+        return max(found)
     if name == "oso_blog.html":
-        return max(re.findall(r'published" datetime="([^"]+)"', text), default="記事の日付が無い")
+        found = re.findall(r'published" datetime="([^"]+)"', text)
+        if not found:
+            raise SummaryUnavailable("記事の日付が無い")
+        return max(found)
     return hashlib.sha256(data).hexdigest()[:8]
 
 
