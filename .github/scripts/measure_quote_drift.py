@@ -90,6 +90,16 @@ def measured_body(text: str, label: str = "input") -> str:
     return norm(text_body)
 
 
+def names_version(text: str, *versions: str) -> bool:
+    """行の版の名。§1.4 / Section 1.4 の条番号を ACD-1.4 の説明と取り違えない。"""
+    number = r"\d+(?:\.\d+)?(?:\([a-z]+\))*"
+    head = r"(?:§\s*|\bSections?\s+)"
+    join = r"(?:,\s*(?:(?:and|or)\s+)?|[、・/]\s*|\s+(?:and|or|to|through)\s+|\s*[〜～–-]\s*)"
+    # 「Sections 1.1, 1.4」の後半も条番号である。参照の列を除いてから版の名を読む。
+    without_refs = re.sub(rf"{head}{number}(?:{join}(?:{head})?{number})*", " ", text, flags=re.I)
+    return any(re.search(rf"(?<![A-Za-z0-9_.])(?:ACD-)?{re.escape(v)}(?![A-Za-z0-9_]|\.\d)", without_refs) for v in versions)
+
+
 def body(ver: str) -> str:
     """区切り線 (`-` × 80) の後の本文。区切り線が無い版 (1.0) は全文。"""
     path = _path(ver)
@@ -186,9 +196,10 @@ def main() -> int:
     print(f"  そのうち ACD-{new} の本文に無いもの: {len(lost)}")
     # 行が旧版を名乗っているか (2026-11-16): 「1.0 はこう書いていた」は正当で残す。名乗りの無い行は、出す版を切り替える
     #   日に書き換えるか、旧版の引用だと明示するかを決める。名乗りで 2 つに分けて、決める行を先に出す
-    named = re.compile(rf"(?<![\d.§])(?:ACD-)?{re.escape(old)}(?![\d])|\b(?:earlier|previous|former) (?:version|text)|旧版")
+    historical = re.compile(r"\b(?:earlier|previous|former) (?:version|text)|旧版")
     lines = {face: (ROOT / "LICENSES" / face).read_text(encoding="utf-8").split("\n") for face in {f for f, _n, _q in lost}}
-    unnamed = [(f, n, q) for f, n, q in lost if not named.search(lines[f][n - 1])]
+    unnamed = [(f, n, q) for f, n, q in lost
+               if not names_version(lines[f][n - 1], old) and not historical.search(lines[f][n - 1])]
     print(f"  うち、行が ACD-{old} を名乗らない (確定の日に書き換えるか旧版の引用と明示するかを決める): {len(unnamed)}")
     for face, n, frag in unnamed:
         print(f"  [{face}:{n}] {frag[:160]}")

@@ -26,7 +26,7 @@ import pathlib
 import re
 import sys
 
-from measure_quote_drift import FACES, _current_draft_version
+from measure_quote_drift import FACES, _current_draft_version, names_version
 from measure_section4c import internal_references
 from moved_clauses import clauses as split_clauses
 
@@ -125,12 +125,11 @@ def rewritten(a_ver: str, b_ver: str) -> dict[str, float]:
 def rewritten_lines(a_ver: str, b_ver: str) -> tuple[dict[str, float], list[tuple[str, int, list[str], str]]]:
     """`rewritten` の番号を、版の名 (ACD-a / a の / in a) なしに引く外向きの面の行。"""
     kinds = rewritten(a_ver, b_ver)
-    named = re.compile(rf"(?:ACD-)?{re.escape(a_ver)}\b|{re.escape(b_ver)}\b")
     rows = []
     for f in FACES:
         for i, line in enumerate((ROOT / "LICENSES" / f).read_text(encoding="utf-8").split("\n"), 1):
             hit = cited_numbers(line, set(kinds)) & set(kinds)
-            if hit and not named.search(line):
+            if hit and not names_version(line, a_ver, b_ver):
                 rows.append((f, i, sorted(hit, key=_order), line))
     return kinds, rows
 
