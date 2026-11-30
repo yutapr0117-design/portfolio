@@ -164,28 +164,34 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> That combination is a reasonable thing to do and I considered it. Three things
-> made me stop.
+> That combination can be a reasonable choice. Its effect depends on how the
+> rights holder offers the two instruments; their patent clauses do not contradict
+> each other merely because one excludes patents and the other grants them.
 >
-> First, it produces a document set whose interaction the user has to work out.
-> CC0 Section 4(a) says patents are *not* affected; Apache-2.0 Section 3 grants
-> patents but terminates that grant on litigation. A recipient of both has to
-> decide which sentence governs their situation, and that is a worse position
-> than either alone.
+> [CC0 Section 4(a)](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en)
+> says patent rights are not affected **by CC0**. It does not prohibit a separate
+> grant. [Apache-2.0 Section 3](https://www.apache.org/licenses/LICENSE-2.0) supplies
+> a defined patent licence, subject to its terms, including the stated litigation
+> termination rule.
 >
-> Second, Apache-2.0 imposes conditions — notice retention, the NOTICE file,
-> marking changes. Combining it with CC0 does not make those conditions go away;
-> it makes it ambiguous whether they apply. The property I wanted is
-> *no conditions*, stated once, unambiguously (Section 10.1).
+> If the instruments are offered as alternatives (OR), choosing CC0 supplies no
+> express patent licence; choosing Apache supplies its patent licence with its
+> terms, including Section 4's redistribution requirements where applicable. If
+> both are offered together (AND), adding CC0 does not delete the terms governing
+> Apache's patent grant. The offer and the rights held still need to be identified;
+> attaching two files is not a complete description of that arrangement.
 >
-> Third, neither instrument says anything about reservation for TDM, and the
-> combination still says nothing.
+> The difference relevant to ACD's gap claim is therefore an express patent grant
+> without those conditions or termination, including the defined computational-use
+> reach — not an inherent contradiction in the combination. This follows the
+> OR/AND distinction in `gap-measurements.md` Section 1.133. Neither text expressly
+> addresses TDM Reservations, but silence alone does not prove an absence of
+> permission. An approved licence plus an additional patent permission remains
+> another alternative (`ACD-OSI-BOTTLENECKS-B10.md`, H1-g).
 >
-> If the committee's view is that the ambiguity is tolerable and the combination
-> is preferable to a new text, that is exactly the kind of answer this review is
-> for.
+> Whether these differences justify another licence is for the reviewers to decide.
 
-**なぜこう答えるか**: 「既存の組み合わせで足りる」は proliferation 指摘の**最も強い形**であり、Q1 の一般論では答えきれない。**具体的に矛盾する条文（CC0 §4(a) と Apache §3）を突き合わせて示す**のが有効。
+**なぜこう答えるか**: 「既存の組み合わせで足りる」は、適用の形と残る条件を区別して答える必要がある。**2026-11-30 訂正:** 旧回答は CC0 §4(a) と Apache §3 を「具体的に矛盾する条文」と呼び、組み合わせれば条件が曖昧になると断定した。CC0 自身が特許に及ばないことと、別の文書が特許を許すことは両立する。OR / AND のどちらか、どの権利を誰が与えるかを示し、その特許許諾の条件が残ることを gap の比較へ戻す。公式本文を同日に照合した。この説明は、特定の二重ライセンスの法的効果や ACD の承認を保証しない。
 
 ### Q14. 名称の "Autonomous" は誤解を招かないか
 
