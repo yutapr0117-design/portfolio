@@ -70,6 +70,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A company crosses a million-user threshold while running its own copy. Does its ACD licence change at that threshold? Section 4.3 excludes scale, number of users and revenue as conditions of the Covered Rights licence. Charges for a distinct hosted service raise a different question under §5.2. [§4.3](ACD-1.4.txt#L234-L240)
 
+**適用例（ACD-1.4）**　自社で動かしている複製の利用者が100万人を超えても、§4.3 の許諾条件は変わらない。規模、利用者数、収益のいずれにも閾値はない。別途提供するホスティングサービスの料金は §5.2 で判断する。
+
 ### A5. GPL / Apache のプロジェクトに取り込めるか
 
 > **English:** Yes. Because the licence imposes no condition, the Work and any adaptation or
