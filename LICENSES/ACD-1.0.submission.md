@@ -49,8 +49,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) /
 | **Not sent** | SPDX License List. SPDX asks for substantial real-world use; this text has one user. **Not meeting the condition is the reason, not the ordering** — section C below stays unsent until that changes. |
 | **Text** | Frozen. `LICENSES/FROZEN.md` records the freeze and CI pins the sha256 of the three submitted artefacts. A sound criticism received during review is answered with *"that is right, and ACD-1.1 will do X"* — not by editing the text under review. |
 
-**Section E below preserves the disclosure omission and its correction as history, alongside
-the current provenance and withdrawal materials.** The current short disclosure is in §B.0 item 1.
+**Section E below lists disclosures that section B does not contain.** They apply to whatever
+is posted, including the license-discuss thread that is already open.
 
 Anticipated objections and prepared answers (51 worked entries plus a table of 9 short answers, across four files) are in
 `LICENSES/ACD-1.0.review-responses.md` and its `-clauses` / `-meta` / `-boilerplate` companions.
@@ -316,19 +316,25 @@ in §B.0.
 
 ---
 
-## E. Disclosures and withdrawal criteria — addendum history and current materials
+## E. Addendum (2026-08-26) — disclosures that section B does not contain
 
-This addendum began on 2026-08-26 because the then-current section B omitted a drafting
-provenance disclosure recorded in the anticipated-objection dossier. Once the venue record
-confirmed that section B had not been submitted to `license-review`, a shorter disclosure
-was incorporated into its then-section 5 on 2026-09-06. That closes the original omission;
-it is not a current instruction to append a second disclosure or to send an old section 5.
+Section B was written before the text was frozen and before the anticipated-objection
+dossier existed. Reviewing the two against each other surfaced one disclosure that the
+dossier argues is mandatory and that section B did not make.
 
-**Section B changed again on 2026-11-23: it now contains facts for the owner to use, not a
-ready-to-send message.** The current short disclosure is in **§B.0 item 1**, and the fuller
-provenance material is in **§E.1**. The owner writes the submission in their own words under
-B14. The historical omission and its correction remain recorded because a disclosure hidden
-in background material is not equivalent to disclosing it to a reviewer.
+**The hedge this addendum was written under has since been resolved, and the instruction it
+gave has been carried out (2026-09-06).** It said "Section B is not rewritten here, because it
+may already have been sent — or fold it into section 5 if section B has not gone out yet."
+Section B has *not* gone out: what is open is a thread on `license-discuss`, nothing has been
+submitted to `license-review`, and CI enforces that statement against a single source
+(Check 458). So the condition for folding was satisfied and **E.1 now also appears, in shorter
+form, inside section 5 — the part that would actually be sent.**
+
+**Why that mattered.** Left as it was, the message a reviewer receives would not have said that
+the licence was drafted autonomously by an AI, while the repository's own adverse list calls
+that something "reviewers are entitled to weigh" (#5). A disclosure that lives only where the
+reader has to go looking is not the same as a disclosure. This addendum is kept rather than
+deleted, because how the omission was found and closed is itself part of the record.
 
 ### E.0 Which list this is on
 
