@@ -212,6 +212,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A supplier can ship a third-party codec but shows no authority to dedicate it. Does bundling the codec with ACD source establish ACD permission for the codec? Permission to ship and authority over the relevant rights are distinct facts. Section 2.7 leaves the outside owner's rights untouched and disclaims any representation that the material is unencumbered. [§2.7](ACD-1.4.txt#L184-L188)
 
+**適用例（ACD-1.4）**　第三者のコーデックを配布する許可があっても、供給者がそれに ACD を適用する権限まで持つとは限らない。§2.7 により、ACD のソースと同梱しても第三者の権利はそのまま残る。
+
 ### A14. 輸出規制・制裁法との関係は
 
 > **English:** This instrument does not clear export control, sanctions, or similar
