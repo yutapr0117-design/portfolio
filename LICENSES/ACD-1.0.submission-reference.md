@@ -40,8 +40,7 @@ ACD-1.0 is written for works that are *meant to be learned from* by machines. Th
    CDLA-Permissive-2.0 frees Results, which it defines to include machine learning models
    (its sections 3.1 and 5.4), and says nothing about reservation (`ACD-1.0.errata-2.md` E88).
    Silence is not refusal — Article 4(3) of Directive (EU) 2019/790 requires an *express*
-   reservation — but silence is not something an automated consumer can rely on either.
-   The question is unsettled in most jurisdictions, and where a reservation mechanism
+   reservation — but a crawler may see a signal without knowing who controls the rights it concerns. Where a reservation mechanism
    exists it can be operated by parties *other than the licensor* (a host, a platform, an
    aggregator) through signals attached to the work. A consumer reading only the licence
    cannot tell. ACD-1.0 Section 6 answers directly: Computational Use is expressly
