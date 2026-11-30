@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-7.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-24
+last-updated: 2026-11-30
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-6.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -19,15 +19,16 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | *"It doesn't matter whether the law would characterize the code as copyrightable, it is a contractually adopted and legally enforceable statement about the legal status of the content"* … *"It gives adopters security about their use."* | Pamela Chestek 氏 2026-03-15（`license-review`・AI-MIT License の審査・`rounds/2026-03-license-review-ai-mit-chestek-contractual-statement-of-status-observed.txt`） | **採る側（T142 の「確実さのために本文で決める」を支える）。** 法の性格づけに関わらず、本文の言明が採用者に確実さを与える、と書いた。**ただし形が違う**: AI-MIT の言明は Originator が自分の権利を主張しないという自己拘束で、T142 は特許の射程を Work の外へ広げる擬制である（cd の反例の「範囲を広げる」と同じ点） |
 | *"The problem is that public domain is a concept that exists as part of international copyright law, and in fact predates it. You can't just rewrite in a way you like."* | McCoy Smith 氏 2024-12-18（PBZC の審査・`ACD-1.0.review-precedents.md` に在る） | **採らない側。** 法の概念を本文で書き換えることへの拒否。T142 は因果という法の問いの答えを本文で擬制する型に当たる |
 | *"I have no opinion on whether something is legally enforceable; I leave that to the lawyers."* | Josh Berkus 氏 2019-08-22（CAL の審査） | **採らない側（弱い）。** 法の効果の問いを本文や審査で決めず、法律家に任せる |
-| *"I'll leave it up to the lawyers to decide whether the sections you intend to be legally non-binding statements actually are non-binding."* | McCoy Smith 氏 2020-12-26（OIN License の審査） | **採らない側（弱い）。** 本文が「拘束しない」と言っても、その効果は法律家が決める —— 本文の言明が法の答えを決めない、という読み |
+| *"I'll leave it up to the lawyers to decide whether the sections you intend to be legally non-binding statements actually are non-binding."* | **Eric Schultz 氏** 2020-12-26 11:54 -0600（OIN License の審査・決める側ではない —— census の `DECIDERS` に無く、役は確かめていない）。**2026-11-30 訂正**: 初版はこの文を McCoy Smith 氏の文とした。Smith 氏の同じ日の通（11:16 -0800）は Outlook の形の返信で、Schultz 氏の通を `>` の印なしで下に引いていた（d7 の帰属の照合が「先に別の差出人の通に在る」で拾い、cb が写しで確かめた） | **採らない側（弱い）。** 本文が「拘束しない」と言っても、その効果は法律家が決める —— ただし決める側の文ではない |
+| *"This license does raise an interesting issue that the past ethical license submissions have not"* … *"it might be worth them opining upon the question, even if it is dicta with regard to a decision on this particular license."* | McCoy Smith 氏 2020-12-26 11:16 -0800（同じ審査・上の Schultz 氏の文を引いた通の本人の文・その時の役は確かめていない） | **中立。** 拘束しない言明を足したライセンスが OSD に合うかを、法律家に任せるとは言わず、理事会がいつか答えるべき開いた問いとして置いた |
 
-**読み。** 決める側の記録は、本文の言明が採用者に確実さを与えることを認める文（Chestek 氏 2026）と、法の概念や効果を本文で決めることに慎重な文（Smith 氏 2024・2020、Berkus 氏 2019）の両方を持つ。前者は与える側が自分を縛る言明、後者は法の概念そのものの書き換えや効果の判定についてで、T142 は後者に近い —— 5e の案（採らず、法律家への問い 2 (h2) の答えまで候補で置く）を支える。ACD-1.4 の §15.3 が準拠法を定めないのも、法の問いを本文で決めない同じ線である。
+**読み。** 決める側の記録は、本文の言明が採用者に確実さを与えることを認める文（Chestek 氏 2026）と、法の概念や効果を本文で決めることに慎重な文（Smith 氏 2024、Berkus 氏 2019 —— 2020 の「法律家に任せる」は決める側でない Schultz 氏の文で、Smith 氏 2020 は同じ問いを理事会への開いた問いとして置いた）の両方を持つ。前者は与える側が自分を縛る言明、後者は法の概念そのものの書き換えや効果の判定についてで、T142 は後者に近い —— 5e の案（採らず、法律家への問い 2 (h2) の答えまで候補で置く）を支える。ACD-1.4 の §15.3 が準拠法を定めないのも、法の問いを本文で決めない同じ線である。
 
-**逆側。** Chestek 氏 2026 の文は、法の答えが不確かなところでこそ本文の言明が価値を持つと言う —— T142 が閉じようとする不確かさ（Work が無くても生じた特徴が「生じた」に入るか）にもそのまま当たる読みがある。Smith 氏 2020 と Berkus 氏 2019 は個別の論点への短い返答で、一般の基準ではない。
+**逆側。** Chestek 氏 2026 の文は、法の答えが不確かなところでこそ本文の言明が価値を持つと言う —— T142 が閉じようとする不確かさ（Work が無くても生じた特徴が「生じた」に入るか）にもそのまま当たる読みがある。Berkus 氏 2019 と Schultz 氏 2020 は個別の論点への短い返答で、一般の基準ではない。
 
 **この節が establish しないこと。** T142 の文が法域の法で効くか効かないか。
 
-**反映**: 1c（議題 9 の材料 —— T142 を採らない側 3 つと採る側 1 つ・5e と 6d へ）。本文は変えない。
+**反映**: 1c（議題 9 の材料 —— T142 を採らない側 3 つと採る側 1 つ・5e と 6d へ。2026-11-30 の訂正で、採らない側のうち決める側の文は 2 つ（Smith 氏 2024・Berkus 氏 2019）、1 つは決める側でない Schultz 氏 —— 議題 9 の決定の記録の材料の行も同じ訂正が要る・統合へ）。本文は変えない。
 
 ## 1.477 「OSD 3 は、元と同じ条件で配ることを許せと言う」（Nelson 氏 2004）、「OSD は全ての改変を許せとは言わない」（Perens 氏 2022）—— 決める側は OSD 3 の後半を「許す」で読んできた。ACD-1.4 の §4.5 と §16.3 の答え（cd の PR 4050）の支え（2026-11-24）
 
