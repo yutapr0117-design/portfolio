@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/safe_merge.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: CLAUDE.md §5 (AI2AI handoff-first commit/PR discipline・rebase merge) / .github/scripts/check_repository_consistency.py (重ねた形で回す検査)
 ---
 
@@ -18,7 +18,7 @@ PR を「いまの main に重ねた形」で consistency check に通してか�
    予行が赤のときは、main だけでも予行を回し、同じ赤なら止めずに「帰属は main」と書く（PR が足した赤だけで止まる・59 の条件）。止まった赤は、どの Check のどの行かを 1 行ずつ出す（3f・6c の条件）。
 4. PR の CI が緑で、確かめている間に main が動いていなければ merge する。main が動いていたら新しい main に重ね直して回し直す（最大 3 回）。
 
-`--dry-run` は 4 の merge をしない。worktree は止まった場合も必ず消す。
+`--dry-run` は 4 の merge をしない。書込みを伴う `--reland` との併用は引数エラーで停止する。`--resolve` はローカルの衝突ファイル専用で、PR 用のオプションとの併用を認めない。未知のオプション・省略形・不正な PR 番号は Git や GitHub を呼ぶ前に終了コード2で拒否する。`--help` もリポジトリへアクセスせず表示する。worktree は止まった場合も必ず消す。
 
 `--reland`（2026-11-15・50 の依頼）は、3 で衝突したときに、数の行だけの衝突を解いて出し直す。手順は次のとおり。
 
@@ -71,3 +71,5 @@ python3 .github/scripts/safe_merge.py 3060 --dry-run  # 確かめるだけ
 merge の直前の main との組み合わせを検査した記録は、出力の `OK: #N (head) をいまの main (base) に重ねて consistency は緑` の行に残る。
 
 - **両側が同じ行を書き換えた衝突は止まる（2026-11-16・1c の報告）**: --reland は `merge.conflictStyle=diff3` で cherry-pick し、衝突の塊の元の行（base）を読む。元の行が main 側にも PR 側にも残っていなければ、両側が同じ行を書き換えたので「行を足した」とは扱わず STOP する。T77 の載せ直し（PR 3398）では、30 が PR 3396 で直した submission-osd の OSD 5 と §11.3 の行が、PR 側の古い理由の行と並んで残り、古い形が戻った。直した道具で同じ cherry-pick を再生すると STOP する（旧版は「解いた」）。数だけの違い・path の行（main 側）・元の行の無い追加は従来どおり解く。
+
+**2026-11-30・操作モードの対照**: `command_mode_errors()` が実際の `main()` を20条件で呼ぶ。Git/GitHub の操作は差し替え、衝突解決だけは一時ファイルで確かめる。誤記やモードの併用で merge・PR 作成・ファイル書換えへ進まないことと、明示した正常な操作を保持することを Check 507 から検査する。

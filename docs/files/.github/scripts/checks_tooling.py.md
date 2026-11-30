@@ -55,3 +55,5 @@ owner 合意 C-first の check.py 段階分割（**Phase 7**）。74-80 は「re
 
 ### For third parties / auditors
 - 各 PR で `npm run verify` exit 0・自己整合 Check 45/70/105 が monolith + 4 split module 横断で緑を保ちながら、監査可能な小刻みステップで monolith を縮小している透明な記録（Phase 7 で 14,717→14,476）。
+
+**2026-11-30・Check 507 の操作モード**: `safe_merge.command_mode_errors()` の20対照を既存の衝突対照と併せて実行する。未知のオプションや確認・書込みモードの併用を操作開始前に拒否し、正常な merge・dry-run・reland・ローカル解決を保持する。Git/GitHub の副作用は差し替え、一時の衝突ファイル以外を書き換えない。

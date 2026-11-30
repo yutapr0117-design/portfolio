@@ -394,7 +394,7 @@ def run(ctx):
         ("同じ行を別々に", _h507("| B1 m |\n", "| B1 |\n", "| B1 p |\n"), None),
         ("行数が違い元の行が残る", _h507("| B1 |\n| B9 |\n", "| B1 |\n", "| B1 new |\n"), None),
     ]
-    _bad507 = []
+    _bad507 = _sm507.command_mode_errors()
     for _name507, _text507, _want507 in _cases507:
         _out507, _unres507 = _sm507.resolve_numbers_only(_text507)
         _got507 = _out507[2:-2] if _out507 else None
@@ -402,7 +402,7 @@ def run(ctx):
             _bad507.append(f"{_name507}: 期待 {_want507!r} / 実際 {_got507!r}")
     check(
         not _bad507,
-        f"Check 507: safe_merge.py --reland の衝突の解き方が、作った {len(_cases507)} つの塊を期待どおりに解く (古い行を足さない・決められない塊は止める)",
+        f"Check 507: safe_merge.py --reland の衝突の解き方が、作った {len(_cases507)} つの塊を期待どおりに解き、操作モードの20対照も通る (古い行を足さない・決められない塊は止める)",
         f"Check 507: safe_merge.py --reland の衝突の解き方が期待と違う: {_bad507} —— 解き方を誤ると、古い行が戻る・行が二重になる形が緑のまま "
         "main に入る (2026-11-29 の #4367 の載せ直しで B1〜B3 が 2 行ずつになった)。resolve_numbers_only の表の分岐を直す",
     )
