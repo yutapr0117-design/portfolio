@@ -90,6 +90,12 @@ Check inventory (kept in sync with the `# \u2500\u2500 N.` sections in run() bel
        **`npm run rotate-mutations` からは一度も動いたことがなかった** (サンドボックスで
        CLI 実行し `NameError: name '_wire_new_archive' is not defined` を実測)。
        しかも失敗するのは受け皿が満杯になった瞬間 —— **最も助けが要るときにだけ**壊れる。
+       **456b** (2026-11-30・議題 46): `__main__` を持つ道具は、argparse を使う (add_help=False でない) か、
+       -h / --help を argv から読んで止まる。2026-11-30 に 54 本中 25 本が --help で本処理を走らせていた
+       (監視ログへの追記・manifest や binary の metadata の書き換え・mutation の全件・外への取得を含む・#4743 で直した)。
+       注釈と docstring は ast で外して読む (文字列の定数の "-h" / "--help" を数え、docstring の中の語では満たされない)。
+       checks_* / _lib_* / mutation_samples* は外す —— consistency から import される module か mutation のデータで、
+       CLI として渡される引数を持たない (`__main__` を持つものも自己検査用)。
        導入時の走査で誤検出 0 件 (13 file がガードを持ち、違反 0)。(BLOCKING)
 """
 import re
@@ -484,6 +490,31 @@ def run(ctx):
         _ls456 = _sp456.run(["git", "ls-files", "-z", ".github/scripts"], cwd=str(ROOT),
                             capture_output=True, text=True, check=True)
         _bad456 = []
+        _help456b, _nohelp456b = [], []
+
+        def _answers_help456b(src):
+            import ast as _ast456b
+            try:
+                _t = _ast456b.parse(src)
+            except SyntaxError:
+                return True   # 構文は別の層 (lint) が見る
+            _docs = set()
+            for _n in _ast456b.walk(_t):
+                if isinstance(_n, (_ast456b.Module, _ast456b.FunctionDef, _ast456b.AsyncFunctionDef, _ast456b.ClassDef)) and _n.body \
+                        and isinstance(_n.body[0], _ast456b.Expr) and isinstance(getattr(_n.body[0], "value", None), _ast456b.Constant):
+                    _docs.add(id(_n.body[0].value))
+            _consts = {_n.value for _n in _ast456b.walk(_t)
+                       if isinstance(_n, _ast456b.Constant) and isinstance(_n.value, str) and id(_n) not in _docs}
+            if _consts & {"-h", "--help"}:
+                return True
+            _uses_argparse = any(isinstance(_n, (_ast456b.Import, _ast456b.ImportFrom))
+                                 and any((a.name if isinstance(_n, _ast456b.Import) else (_n.module or "")) == "argparse"
+                                         for a in (_n.names if isinstance(_n, _ast456b.Import) else [_n]))
+                                 for _n in _ast456b.walk(_t))
+            _no_help = any(isinstance(_n, _ast456b.keyword) and _n.arg == "add_help"
+                           and isinstance(_n.value, _ast456b.Constant) and _n.value.value is False for _n in _ast456b.walk(_t))
+            return _uses_argparse and not _no_help
+
         for _rel456 in (ln for ln in _ls456.stdout.split("\0") if ln.endswith(".py")):
             _p456 = ROOT / _rel456
             if not _p456.is_file():
@@ -495,6 +526,12 @@ def run(ctx):
             _defs456 = re.findall(r"^(?:def|class)\s+(\w+)", _src456[_m456.end():], re.M)
             if _defs456:
                 _bad456.append(f"{_rel456}: {', '.join(_defs456[:3])}")
+            # 456b: --help で本処理を走らせない (docstring の 456b)
+            _name456 = _rel456.rsplit("/", 1)[-1]
+            if not _name456.startswith(("checks_", "_lib_", "mutation_samples")):
+                _help456b.append(_rel456)
+                if not _answers_help456b(_src456):
+                    _nohelp456b.append(_rel456)
         check(
             not _bad456,
             "Check 456: __main__ ガードより後に def/class を置いていない (CLI 実行時の NameError 防止)",
@@ -502,6 +539,15 @@ def run(ctx):
              f" 定義している: {_bad456[:3]}。ガード本体はその場で実行されるため、後ろの定義は"
              " **スクリプト実行時にはまだ束縛されていない**。import すると定義されるので"
              " **import 経由のテストでは動くのに CLI では NameError** になる。ガードより前へ移せ"),
+            blocking=True,
+        )
+        check(
+            _help456b and not _nohelp456b,
+            f"Check 456b: __main__ を持つ道具 {len(_help456b)} 本はすべて --help で止まる (argparse か -h / --help を読む)",
+            (f"Check 456b: {len(_nohelp456b)} 本の道具が --help を読まず、渡すと本処理を走らせる: {_nohelp456b[:4]}。"
+             " `if __name__ == \"__main__\":` の頭で -h / --help を argv から読み docstring を出して止めるか、argparse を使う"
+             " (議題 46・#4743 の 25 本の形)" if _help456b else
+             "Check 456b: __main__ を持つ道具が 1 本も見つからない —— 走査の対象が変わった (黙って緑にしない)"),
             blocking=True,
         )
     except (OSError, _sp456.CalledProcessError) as _e456:

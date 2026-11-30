@@ -473,6 +473,13 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 456b: sync_size_table.py の --help の guard を消す —— --help を渡すと予算表を書き換える本処理が走る (2026-11-30・議題 46・#4743 の 25 本の 1 つ)",
+    "file": ROOT / ".github" / "scripts" / "sync_size_table.py",
+    "find": "    import sys as _sys_help\n    if any(_a in (\"-h\", \"--help\") for _a in _sys_help.argv[1:]):\n        print(__doc__ or 'sync_size_table.py (docstring なし)')\n        _sys_help.exit(0)\n",
+    "replace": "",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 64: 対象の map を無い file へ向ける —— 対象が無いときの枝。議題 45 (2026-11-30) まで warning で skip して緑だった"
             " (§7 の安全網の規律 (3))。fail-soft の RED (以降の Check は走る) を名指しで測る —— 型 1「file が無い」の代表",
     "file": ROOT / ".github" / "scripts" / "checks_aio_config.py",
