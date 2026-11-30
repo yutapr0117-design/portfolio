@@ -21,6 +21,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 ## Constraints
 
+Check 453cは草案の再投稿の選択も10個の一時ファイルで検査する。記録の順序が変わっても最新の投稿から30日を数え、別の節のURLを借りず、不正または曖昧な投稿記録を古い記録で代用しない。
+
 - 適用する版は `LICENSE` の 2 行（SPDX 識別子と `Full text:`）から導出する。版の決め打ちを足さない。
 - 445 の XML は凍結された 1.0 の提出物なので、識別子は出典の本文から導出する。
 

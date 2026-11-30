@@ -73,6 +73,40 @@ from _lib_draft_counts import clause_map
 from _lib_draft_markers import NOTICE_LEAD, TEXT_RULE_LEADS, clause_by_lead
 
 
+def draft_posting_selftest_errors() -> list[str]:
+    """再投稿の並び順で待期が短くならず、選んだ節の根拠だけを見る対照。"""
+    import datetime
+    import tempfile
+    from pathlib import Path
+    from unittest.mock import patch
+    import prepare_version_freeze as freeze
+    old = ("  Changes since the version posted on 2000-01-01:\n"
+           "    https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2000-January/000001.html\n")
+    recent = old.replace("2000-01-01", "2000-01-29").replace("000001.html", "000002.html")
+    cases = [("old", old, None), ("recent", recent, "あと 28 日"),
+             ("old-first", old + "\n" + recent, "あと 28 日"),
+             ("recent-first", recent + "\n" + old, "あと 28 日"),
+             ("malformed-later", old + recent.replace("2000-01-29", "not-a-date"), "日付が無い"),
+             ("invalid-later", old + recent.replace("2000-01-29", "2000-02-30"), "実在しない"),
+             ("future-later", old + recent.replace("2000-01-29", "2000-02-01").replace("2000-January", "2000-February"), "あと 31 日"),
+             ("duplicate-latest", old + recent + recent, "一意に選べない"),
+             ("no-url-latest", recent.split("\n", 1)[0] + "\n" + old, "同じ節に無い"),
+             ("no-posting", "Synthetic unposted draft.\n", "記録が草案の冒頭に無い")]
+    problems = []
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        lic = root / "LICENSES"
+        lic.mkdir()
+        draft = lic / "ACD-1.5-DRAFT.txt"
+        with patch.object(freeze, "ROOT", root), patch.object(freeze, "L", lic), patch.object(freeze, "working_draft", return_value=draft):
+            for name, header, expected in cases:
+                draft.write_text("ACD-1.5 -- DRAFT.\n\n" + header + "\n" + freeze.RULE + "Synthetic body.\n", encoding="utf-8")
+                result = freeze.gate_6b(datetime.date(2000, 1, 31))
+                if (result != [] if expected is None else not any(expected in item for item in result)):
+                    problems.append(f"draft posting self-test {name}: {result}")
+    return problems
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -633,6 +667,7 @@ def run(ctx):
     from submission_gate import posted_problems as _pp453c
     _fz453c = ROOT / "LICENSES" / "FROZEN.md"
     _bad453c = _pp453c(_fz453c.read_text(encoding="utf-8")) if _fz453c.exists() else []
+    _bad453c += draft_posting_selftest_errors()
     check(not _bad453c, "Check 453c: FROZEN.md の投稿の記録 (POSTED-VERSION) の形が正しい (無ければ照らすものは無い)",
           f"Check 453c: {_bad453c}。段 6b の 30 日は submission_gate.py がこの記録から数える", blocking=True)
 
