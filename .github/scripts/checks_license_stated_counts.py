@@ -289,6 +289,8 @@ def run(ctx):
     from _lib_archive_clock_probe import archive_clock_selftest_errors
     bad += [f"(h2) {problem}" for problem in archive_clock_selftest_errors()]
 
+    bad += [f"(h2) {problem}" for problem in candidate_input_selftest_errors()]
+
     # (i) AS-OF の「答えていない問い」の行: 件数「**N 件**」を手で書き、問いが届くたびに状態の欄へ
     #   「**Qn** 届いた日・発言者・`rounds/<file>`・§N・未回答｜YYYY-MM-DD にオーナーが回答」を「；」で
     #   足す (portfolio-00 が 2026-11-11 に決めた形)。件を足して件数を直し忘れると、答えていない問いを
@@ -561,3 +563,52 @@ def run(ctx):
           f"Check 503 (日付つきの追記・ADVISORY): 英語の行（入口が見る索引）が日本語の行の追記の §番号を持たない {len(_miss503d)} 件: "
           f"{_miss503d}。中身が英語の行に在るなら §番号を 1 つ添え、無ければ 1 句で足す",
           blocking=False)
+
+
+def candidate_input_selftest_errors():
+    """架空の候補だけで、入力集合・内容・旧一覧・再pinの記録を照合する。"""
+    import contextlib
+    import io
+    import json
+    import tempfile
+    from pathlib import Path
+    from census_decision_statements import (FP_LINE, INPUT_LINE, INPUTS_NAME, archive_input_hashes,
+                                            candidate_input_problems, definition_fingerprint, pin_candidate_inputs)
+    bad = []
+    for case in ("legacy", "valid", "changed", "added", "removed", "missing-manifest", "missing-stamp", "wrong-stamp", "repinned"):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            licenses, cache = root / "LICENSES", root / "cache"
+            licenses.mkdir()
+            cache.mkdir()
+            source = cache / "license-review-2026-November.txt"
+            source.write_text("Synthetic source.\n", encoding="utf-8")
+            read = licenses / "READ-THREADS-2010.txt"
+            read.write_text("2026-11-01\tAlready read conversation\n", encoding="utf-8")
+
+            def repin():
+                with contextlib.redirect_stdout(io.StringIO()):
+                    digest = pin_candidate_inputs(licenses, archive_input_hashes(cache))
+                for name in ("THREAD-CANDIDATES.txt", "THREAD-CANDIDATES-2010.txt"):
+                    (licenses / name).write_text(FP_LINE + definition_fingerprint() + "\n" + INPUT_LINE + digest + "\n", encoding="utf-8")
+
+            if case != "legacy":
+                repin()
+            if case in ("changed", "repinned"):
+                source.write_text("Updated source.\n", encoding="utf-8")
+            elif case == "added":
+                (cache / "license-discuss-2026-November.txt").write_text("New source.\n", encoding="utf-8")
+            elif case == "removed":
+                source.unlink()
+            elif case == "missing-manifest":
+                (licenses / INPUTS_NAME).unlink()
+            elif case in ("missing-stamp", "wrong-stamp"):
+                (licenses / "THREAD-CANDIDATES.txt").write_text("# old unstamped candidates\n" if case == "missing-stamp" else INPUT_LINE + "0" * 64 + "\n", encoding="utf-8")
+            if case == "repinned":
+                repin()
+            problems = candidate_input_problems(licenses, cache)
+            if bool(problems) != (case not in ("valid", "repinned")):
+                bad.append(f"candidate inputs self-test {case}: {problems}")
+            if read.read_text(encoding="utf-8") != "2026-11-01\tAlready read conversation\n":
+                bad.append(f"candidate inputs self-test {case}: input stamp altered reading evidence")
+    return bad

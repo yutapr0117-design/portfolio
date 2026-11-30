@@ -109,6 +109,76 @@ def is_decider(sender: str) -> bool:
 
 
 FP_LINE = "# census-definition: "
+INPUT_LINE = "# census-input-sha256: "
+INPUTS_NAME = "THREAD-CANDIDATES-INPUTS.json"
+
+
+def archive_input_hashes(cache=None):
+    """候補の生成に使う月次fileの集合と、その全bytesのhash。"""
+    paths = sorted(pathlib.Path(cache or CACHE).glob("license-*.txt"))
+    if not paths:
+        raise ValueError("候補を作るアーカイブ入力が無い")
+    return {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+
+
+def archive_input_digest(hashes):
+    return hashlib.sha256(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def pin_candidate_inputs(licenses, hashes):
+    """実際に読んだ入力集合を保存する。候補分冊には返したdigestを同時に記録する。"""
+    target = licenses / INPUTS_NAME
+    target.write_text(json.dumps({"schemaVersion": 1, "files": hashes}, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    mirror = licenses.parent / "docs/files/LICENSES" / (INPUTS_NAME + ".md")
+    if not mirror.exists():
+        mirror.parent.mkdir(parents=True, exist_ok=True)
+        mirror.write_text("---\nfile: LICENSES/" + INPUTS_NAME + "\naudience: ai, human, auditors\nlast-updated: "
+                          + datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+                          + "\ncanonical-ref: .github/scripts/census_decision_statements.py\n---\n\n# 候補一覧を作った取得入力\n\n"
+                          "## What\n\nthreads --pin が実際に読んだ月次file名とSHA-256。候補分冊もこの集合のdigestを持つ。\n\n"
+                          "## Why\n\n提出の日に、候補を作った入力と現在のcacheが同じかを確かめる。\n\n"
+                          "## How\n\ncacheを更新したらthreads --pinを実行し、候補分冊・この記録・mirrorを一緒に保存する。\n\n"
+                          "## Constraints\n\n取得元の真正性や読了を証明しない。手でhashを合わせずcensusを実行する。\n\n"
+                          "## Change impact\n\n未読数と読了記録は別であり、この記録を更新しても読了にはならない。\n", encoding="utf-8")
+    print(f"候補の取得入力 {len(hashes)} file: {target} とそのmirrorを候補分冊と一緒に保存する")
+    return archive_input_digest(hashes)
+
+
+def candidate_input_problems(licenses=None, cache=None):
+    """候補の入力記録・分冊の印・現在cacheの集合と内容を照合する。旧一覧は未確認とする。"""
+    licenses = licenses or (REPO / "LICENSES")
+    target = licenses / INPUTS_NAME
+    try:
+        record = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [f"候補を作った取得入力の記録が無いか読めない ({target.name}: {exc})。threads --pin で実入力から再作成する"]
+    hashes = record.get("files") if isinstance(record, dict) else None
+    if (not isinstance(hashes, dict) or not hashes or record.get("schemaVersion") != 1
+            or any(not isinstance(name, str) or pathlib.Path(name).name != name or not name.startswith("license-")
+                   or not name.endswith(".txt") or not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value)
+                   for name, value in hashes.items())):
+        return [f"{target.name} の入力集合/hashを確認できない。threads --pin で再作成する"]
+    digest, bad = archive_input_digest(hashes), []
+    files = set(split_files("THREAD-CANDIDATES", licenses)) | {
+        split_file_for("THREAD-CANDIDATES", start, licenses) for start in ("0000", READ_THREADS_SPLIT)}
+    for path in sorted(files):
+        try:
+            marks = [line for line in path.read_text(encoding="utf-8").splitlines() if line.startswith(INPUT_LINE)]
+        except (OSError, UnicodeError) as exc:
+            bad.append(f"{path.name} の入力hashを読めない: {exc}")
+            continue
+        if marks != [INPUT_LINE + digest]:
+            bad.append(f"{path.name} の入力hashが無い・重複する・取得入力の記録と違う。旧一覧は確認不能なのでthreads --pinを実行する")
+    try:
+        current = archive_input_hashes(cache)
+    except (OSError, ValueError) as exc:
+        return bad + [f"現在のcacheを候補の取得入力と照合できない: {exc}"]
+    missing, added = sorted(hashes.keys() - current.keys()), sorted(current.keys() - hashes.keys())
+    changed = sorted(name for name in hashes.keys() & current.keys() if hashes[name] != current[name])
+    if missing or added or changed:
+        bad.append(f"候補生成後に取得入力が変わった (欠落 {missing[:5]} / 追加 {added[:5]} / 本文変更 {changed[:5]})。"
+                   "同じcacheでthreads --pinを回し直してから未読を確かめる")
+    return bad
 
 
 def definition_fingerprint() -> str:
@@ -227,14 +297,17 @@ def mailbox_messages(text: str, source: str) -> list[tuple[str, str]]:
     return out
 
 
-def messages():
+def messages(input_hashes=None):
     # 写しが無いか空なら止める (2026-11-23・d7 の報告): import して回すと DOSSIER_ARCHIVE_CACHE が無いとき CACHE が cwd 相対の
     #   "archive-cache" になり、黙って 0 通を返した (「該当 0」と読みかけた)。「無いと黙る」gate は RED にする
     paths = sorted(glob.glob(str(CACHE / "license-*.txt")), key=_chrono)
     if not paths:
         raise SystemExit(f"STOP: アーカイブの写しが無いか空 ({CACHE.resolve()})。DOSSIER_ARCHIVE_CACHE=<写しの dir> を付ける")
     for path in paths:
-        text = open(path, errors="replace").read()
+        data = pathlib.Path(path).read_bytes()
+        if input_hashes is not None:
+            input_hashes[os.path.basename(path)] = hashlib.sha256(data).hexdigest()
+        text = data.decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")
         try:
             parsed = mailbox_messages(text, path)
         except ValueError as exc:
@@ -620,14 +693,14 @@ def conversation_span(group):
     return _iso(group[0][1]), max((message[0] for message in group if message[0] is not None), default=None)
 
 
-def conversations():
+def conversations(input_hashes=None):
     """件名 key ごとに通を時刻順に並べ、通と通の間が GAP_DAYS を越えるところで会話に切る (2026-11-11・portfolio-00 と
     決めた)。件名だけでまとめると、年をまたいで同じ件名の別の会話が 1 本になり、1 つを読むと別の会話まで読了に数えて
     未読を少なく出していた (候補の件名 778 本のうち 48 本が複数の会話を含み、23 本は読了と記録されていた)。
     戻り値は {key: [(会話の最初の通の日付 ISO, 最後に読める通の時刻 (全通不明なら None), [通…])]}。
     日付の読めない通は最初の会話に入れる。"""
     by_key = collections.defaultdict(list)
-    for fname, head, body in messages():
+    for fname, head, body in messages(input_hashes):
         title = subject_key(field(head, "Subject"))
         key = title_key(title)
         if len(key) < 6:
@@ -677,7 +750,8 @@ def threads(out):
     for rel in listed:
         if rel.endswith(".md") and "/rounds/" not in rel:
             seen_in_dossier.update(grams(open(REPO / rel, errors="replace").read()))
-    convs = conversations()
+    input_hashes = {}
+    convs = conversations(input_hashes)
     # 写しが無いと会話は 0 で、固定の行だけが「アーカイブに無い候補」として残り、AS-OF と同じ数 (候補 N 本のうち N 本) を
     #   それらしく出していた (2026-11-16・9b が DOSSIER_ARCHIVE_CACHE を渡さずに回し、誤った結論を 50 へ送った)。止まる
     if not convs:
@@ -760,12 +834,16 @@ def threads(out):
     new = [r for r in candidates if (r["key"], r["start"]) not in pinned]
     stale = [l for l in pinned_rows if (l[0], l[1]) not in pairs | pinned]
     if "--pin" in sys.argv:
+        if archive_input_hashes(CACHE) != input_hashes:
+            raise SystemExit("STOP: 読み取り中にアーカイブ入力の集合または本文が変わった。候補を固定せず、同じcacheでやり直す")
+        input_digest = pin_candidate_inputs(REPO / "LICENSES", input_hashes)
         # 年で分けた 2 つの file へ、それぞれの見出しを残して書く (2026-11-16)。定義の指紋の行は毎回書き直す (2026-11-23):
         #   新しい候補が 0 でも、定義を変えて回し直したことを一覧が記録する (Check 498 (h2) が照らす)
         body = {f"{r['start']}\t{r['title']}\n" for r in candidates}
         for _f in {CANDIDATES, split_file_for("THREAD-CANDIDATES", READ_THREADS_SPLIT)}:
-            head = [l for l in open(_f, encoding="utf-8") if l.startswith("#") and not l.startswith(FP_LINE)] if _f.exists() else []
+            head = [l for l in open(_f, encoding="utf-8") if l.startswith("#") and not l.startswith((FP_LINE, INPUT_LINE))] if _f.exists() else []
             head.append(f"{FP_LINE}{definition_fingerprint()} (census_decision_statements.py の候補の定義。変えたら --pin で回し直す)\n")
+            head.append(INPUT_LINE + input_digest + "\n")
             mine = [l for l in body if split_file_for("THREAD-CANDIDATES", l[:10]) == _f]
             _f.write_text("".join(head) + "".join(sorted(mine, key=lambda l: (l[:10], l))), encoding="utf-8")
     unread = sorted((r for r in candidates if not is_read(r)), key=lambda r: -r["decider_words"])
