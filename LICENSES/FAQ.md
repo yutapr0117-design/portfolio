@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定版・答えはこの本文に当てる) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
 
@@ -62,13 +62,15 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A5. GPL / Apache のプロジェクトに取り込めるか
 
-> **English:** ACD-1.4 permits redistribution under other terms (§4.5). The recipient retains
-> the original Dedicator's grant (§4.6), and the licence on third-party code still governs that
+> **English:** Yes. Because the licence imposes no condition, the Work and any adaptation or
+> collection containing it may be distributed under any terms, including a copyleft licence
+> (§4.5); nothing flows back from this instrument to constrain the combined work. Recipients
+> keep the Dedicator's grant (§4.6), and the licence on third-party code still governs that
 > code (§2.7). For example, GPLv3 §5 lets independent programs share a distribution medium
 > in an aggregate. If instead you convey a modified GPLv3-covered program incorporating ACD
 > code as one work, §5(c) requires GPLv3 for the whole work. For object code, see GPLv3 §6.
 
-例として、独立して動く ACD のツールと GPLv3 のプログラムを同じ媒体に収録し、GPLv3 §5 の aggregate の要件を満たす場合、ACD ツールには元の条件が続く。一方、GPLv3 のプログラムを ACD コードで改変して一つの作品として配布する場合は、その作品全体に GPLv3 §5(c) が適用される。ACD は第三者のコードを別条件で許諾する権限を与えない。根拠は [GPLv3 §§5–6](https://opensource.org/license/gpl-3.0)。
+**逆向き**（ACD の作品に GPL のコードを混ぜる）は**別の話**である。混ぜた相手の条件はその相手のライセンスが決め、本 Dedication は §2.7 のとおり **Dedicator が持つ権利にしか及ばない**。例として、独立して動く ACD のツールと GPLv3 のプログラムを同じ媒体に収録し、GPLv3 §5 の aggregate の要件を満たす場合、ACD ツールには元の条件が続く。一方、GPLv3 のプログラムを ACD コードで改変して一つの作品として配布する場合は、その作品全体に GPLv3 §5(c) が適用される。ACD は第三者のコードを別条件で許諾する権限を与えない。根拠は [GPLv3 §§5–6](https://opensource.org/license/gpl-3.0)。
 
 ### A6. 特許を持っている。適用してよいか
 
@@ -198,6 +200,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A16. SBOM にはどう記載すればよいか
 
+**A10（SPDX 識別子が無い問題）の実務面である。** SBOM はライセンスを識別子か名前で持ち、**未登録の識別子を標準の識別子の欄にそのまま書くことはできない**。
+
 SPDX 2.3.1 では、たとえば `licenseDeclared` に `LicenseRef-ACD-1.4` を置き、同じ文書の `hasExtractedLicensingInfos` に同じ `licenseId` と全文を入れた `extractedText` を置く。[SPDX 2.3.1 §10](https://spdx.github.io/spdx-spec/v2.3.1/other-licensing-information-detected/)
 
 CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使える。`license.name` にはリスト外の名称を書ける。`license.id` は規格の SPDX 列挙値に限られる。[CycloneDX 1.6 JSON Schema](https://cyclonedx.org/schema/bom-1.6.schema.json)
@@ -207,8 +211,10 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 ```
 
 > **English:** Use a document-local reference and the extracted text in SPDX 2.3.1. In
-> CycloneDX 1.6, a named licence can carry the ACD name and version. Preserve the actual
-> licence in either format so that the patent terms remain identifiable (Section 8).
+> CycloneDX 1.6, a named licence can carry the ACD name and version. Do **not** map it to a
+> superficially similar listed identifier (CC0, 0BSD, Unlicense) just to make the tool quiet:
+> those differ on patents, among other things (Section 8), and the SBOM would then record a
+> different licence from the one that applies.
 
 **「似ているから」で既存識別子に丸めないこと。** とくに CC0 は**特許を明示的に除外**して
 おり（§8.3 が拒絶する結果そのもの）、丸めると SBOM が**実態と逆のことを記録する**。
@@ -462,14 +468,15 @@ ACD は前者を放棄しているだけで、後者には触れていないし�
 
 **適用する側の実務。** §1.4 の Dedicator は「この Dedication を適用する各人または各主体」
 なので、**複数人がそれぞれ適用できる**。§1.4 は、Dedicator が複数いるとき各人について別々に働き、1 人の適用が効かなくても他の人の適用に影響しないと述べる。多人数の作品で全体を自由にしたいなら、
-各人が何を許諾・放棄できるかを、権利の種類と適用法ごとに確認する。たとえば米国では、法律上の *work of visual art* に該当する共同作品につき、共同著作者の一人が作品と対象用途を特定した書面に署名して明示的に放棄すると、その用途について全員の §106A(a) の権利に効く。共同著作者全員の著作財産権を献呈する効果は伴わない。根拠は [17 U.S.C. §§101, 106A(e)(1)–(2)](https://www.copyright.gov/title17/92chap1.html#106a)。
+**権利者全員が適用する**のが確かな道である。一部だけが適用した状態は「その人の持ち分については
+自由」という中途半端な状態で、受領者から見ると使えるかどうかが判断できない。1 人の行為が全員に及ぶ場合があるかは、権利の種類と適用法ごとに違う（下の段）。
 
 **受け取る側が確かめること。** リポジトリが「全貢献者が適用している」と述べているか、
 述べていないなら誰が適用したのかを見る。ACD はそれを保証しない —— **保証しないことを
 §2.7 と §13.2 で正面から書いている**のであって、書き忘れているのではない。
 
 **法域による差がある（結論は書かない）。** 日本の著作権法 65 条（`rounds/2026-11-29-jp-chosakukenho-65-e-gov-snapshot.txt`）は共同著作物の権利行使に
-共有者全員の合意を求める。ドイツのように共同著作の持分処分に制約を置く法域もある。
+共有者全員の合意を求める。ドイツのように共同著作の持分処分に制約を置く法域もある。逆向きの例もある —— 米国では、法律上の *work of visual art* に該当する共同作品につき、共同著作者の一人が作品と対象用途を特定した書面に署名して明示的に放棄すると、その用途について全員の §106A(a) の権利に効く。ただし人格権（§106A）の話で、共同著作者全員の著作財産権を献呈する効果は伴わない（[17 U.S.C. §§101, 106A(e)(1)–(2)](https://www.copyright.gov/title17/92chap1.html#106a)・§106A(e)(1) の冒頭の文は `rounds/2026-11-16-us-ucc-vara-and-eu-trademark-snapshot.txt`）。
 つまり「1 人が単独で全体を献呈できるか」は法域ごとの問いで、ここでは答えない
 （`ACD-1.0.jurisdictions.md` が結論ではなく問いを置いているのと同じ姿勢）。
 
