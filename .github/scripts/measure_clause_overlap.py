@@ -374,7 +374,7 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
     「| **8.4** | … 1.4 草案は "as to the Covered Rights" へ改めた」(本物の依拠・句は他の条にも在る) を落とした。
     """
     rest = _grams(after_all, k)
-    grams = {}
+    grams: dict[str, list[tuple[str, bool]]] = defaultdict(list)
     for sec, (b, a) in changed.items():
         gone = _grams(b, k) - _grams(a, k)
         for g in gone:
