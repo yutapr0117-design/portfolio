@@ -19,6 +19,9 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 
 提出対象は `ACD-1.0.submission.md` の SUBMISSION-TARGET を参照し、条番号と値をその版に当てる（現在は確定した 1.4）。変わる数を測り直すコマンドは §0 にある。§B.0 の語数は材料の量で、送るメールの目安にはしない。
 
+基準 4 の明晰さは、読みの記録と修正の記録を持つことだけでは証明できない。errata の Status を版ごとに読み、
+後継草案での修正を提出対象 1.4 の修正に数えない。E95 と E96 は、旧「見つけたものは閉じた」という説明に対する具体的な反例である。
+
 ## Constraints
 
 - 貼れる英文を置かない（識別子と URL を除く）。
