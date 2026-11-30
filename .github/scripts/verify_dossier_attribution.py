@@ -133,7 +133,12 @@ def attribution(root="."):
         McCoy Smith 氏は 2017-04-14 に ">>Have you confirmed … ?<<" と書き、> で始まる行として落ちていた)"""
         ins = [re.sub(r"(?m)^\s*>+\s?", " ", x) for x in re.findall(r">>(.+?)<<", body, re.S)]
         return cds.own_text(body) + " " + " ".join(ins)
-    msgs = [(who(cds.field(h, "From")), cds._when(cds.field(h, "Date")), norm(own_plus(b))) for _p, h, b in cds.messages()]
+    # 通の id と返信の連なり (2026-12-01・cb の案): 「先に別の差出人の通に在る」の判定で、Date のずれで順が入れ替わる組を落とすため
+    def _ids(v):
+        return set(re.findall(r"<[^<>\s]+>", v or ""))
+    msgs = [(who(cds.field(h, "From")), cds._when(cds.field(h, "Date")), norm(own_plus(b)),
+             cds.field(h, "Message-ID").strip(), _ids(cds.field(h, "In-Reply-To")) | _ids(cds.field(h, "References")))
+            for _p, h, b in cds.messages()]
     print(f"通 {len(msgs)} 件 (cache {CACHE})")
     side = load_sources(root)   # rounds/・本文・DOSSIER_EXTRA_SOURCES・アーカイブ (引用の中も含む)
     seen, tally, out = set(), collections.Counter(), []
@@ -228,7 +233,8 @@ def attribution(root="."):
                     continue
                 seen.add((names[-1], norm(q)))
                 segs = [x for x in (norm(y) for y in re.split(r"\.{3}|…", q)) if len(x.split()) >= 3] or [norm(q)]
-                hits = [(fr, d) for fr, d, t in msgs if all(x in t for x in segs)]
+                _hitsx = [(fr, d, mid, refs) for fr, d, t, mid, refs in msgs if all(x in t for x in segs)]
+                hits = [(fr, d) for fr, d, _mid, _refs in _hitsx]
                 if not hits:
                     # 通の本文に無い引用を、出典の種類で分ける (2026-11-12): 議事録・告知・サイトの文は rounds/ や
                     #   DOSSIER_EXTRA_SOURCES に在るのが正しい。どこにも無いものだけが、出典を確かめる候補になる
@@ -264,7 +270,11 @@ def attribution(root="."):
                 if kind == "一致" and len(q.split()) >= 8:
                     _nm = names if _cell_names else names[-1:]
                     _own_d = [d for fr, d in hits if d and any(x.lower() in fr.lower() for x in _nm)]
-                    _oth_d = [d for fr, d in hits if d and not any(x.lower() in fr.lower() for x in _nm) and "yuta.yokoi" not in fr]
+                    _own_ids = {mid for fr, d, mid, refs in _hitsx if mid and any(x.lower() in fr.lower() for x in _nm)}  # id の無い通は Date の比較に戻る
+                    #   先の通が、名指した人の通を In-Reply-To / References で指していれば (返事の下流)、その通は先に来たのではなく引いた側
+                    #   (2026-12-01・cb の 4 件の (4): Rosen 氏の通は Date が 09:05 UTC と読めるが、Piana 氏 → DiBona 氏の返事で実際は後)
+                    _oth_d = [d for fr, d, mid, refs in _hitsx if d and not any(x.lower() in fr.lower() for x in _nm)
+                              and "yuta.yokoi" not in fr and not (refs & _own_ids)]
                     if _own_d and any(min(_own_d) - _dt.timedelta(days=31) <= d < min(_own_d) for d in _oth_d):
                         kind = "一致だが、先に別の差出人の通に在る (> の印の落ちた引用の疑い・人が読む)"
                 tally[kind] += 1
