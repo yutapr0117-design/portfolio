@@ -213,7 +213,7 @@ cd が `submission-osd.md` の早見表の OSD 3 の行に「The second limb …
 
 **この節が establish しないこと。** 新しい語が法域の法でどう働くか。
 
-**反映**: 1c 種（0d・*sublicensable* の両側）/ B7（Perens 氏 2025-11-12 を広さの逆側へ・59 へ）。法律家への問いの候補として *by reason of its being a use of the Work* を 59 へ。
+**反映**: 1c 種（0d・*sublicensable* の両側）/ B7（Perens 氏 2025-11-12 を広さの逆側へ・59 へ）。法律家への問いの候補として *by reason of its being a use of the Work* を 59 へ。**2026-11-30 に先送り**: この句は 1.5 草案 2.5(d) の語で、`QUESTIONS-FOR-COUNSEL.md` は提出する 1.4 についての問いを持ち、入口は 1.5 を出さない（議題 2′・5）ので、門の読み（12-04 以降）まで QFC に入れない（7f の反映先の全数の洗いで決め、統合も賛成）。
 
 ## 1.485 特許の許諾の射程を、決める側はどの語で量ってきたか —— 「具現した」（Rosen 氏 2002・2016、Berkus 氏 2016）、「必然的に侵害する、それ以上は無い」（Perens 氏 2025）、「全ポートフォリオへ、際限なく」（Smith 氏 2018）（議題 21 の材料・2026-11-24）
 
