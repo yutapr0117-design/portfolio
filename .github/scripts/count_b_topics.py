@@ -10,8 +10,8 @@
   - 節の B#: 節の表の「ACD への当たり方」の列 (表の最後の列) と、節の末尾の「**反映**:」の行に出る B1〜B15。§1.242 より前の節は
     REFLECTION-BACKFILL の行の反映のセルの B# も足す。1 つの節で同じ B# は 1 回だけ数える (節ごとの有無)。
   - 決める側: 節の表の行の「誰が」の列 (2 列目) が census の DECIDERS に当たる行の B# を、別の列「決める側の行」で数える。
-  - 年代: 節の見出しの末尾の括弧の中の年 (「・2002-10」など・見出しの日付 (2026-11-15) は除く)。読めなければ本文の最初の
-    年 (1998〜2025)、それも無ければ「不明」。会話の年であって、節を書いた年ではない。
+  - 年代: 見出しから記録日・編集注を除いた最初の年。無ければ「誰が」等の出所の列の年、次いで受領文の
+    rounds/YYYY-MM-license-review/discuss 参照の年。帰属できなければ「不明」。背景の年や取得日を会話の年にしない。
 
 **数えないもの (重要)**: 「最初に問われた」の順そのもの —— 節は我々が読んだ会話の記録で、審査の問いの母集団ではない。
 読む順と選び方 (census の候補) の偏りがそのまま入る。出力は「我々の記録の中での頻度」であって、審査の頻度ではない。
@@ -37,6 +37,9 @@ L = ROOT / "LICENSES"
 EXCLUDE = ("ACD-1.0.comparison.md", "REVISION-PROTOCOL.md", "REFLECTION-BACKFILL.md")
 B = re.compile(r"\bB(1[0-5]|[1-9])\b")
 REFLECT = re.compile(r"^\*\*反映\*\*[:：](.*)$", re.M)
+YEAR = re.compile(r"(?<!\d)(199[89]|20\d\d)(?!\d)")
+DATE = r"\d{4}-\d{2}-\d{2}"
+SOURCE_COLUMN = re.compile(r"^(?:誰|発言者|日付|日時|出典|source\b|date\b)|^型[（(]誰", re.I)
 # 反映の行き先の種類 (2026-11-16・2f の合成の 3 つの表 —— 条文は 1c、register は 30、入口は 50 が持つ)
 DEST = (("条文", re.compile(r"\b1c\b|THIRD|ACD-1\.4-")), ("register", re.compile(r"against #|#\d+|errata E\d+|\bE\d+\b|\bB\d+\b")),
         ("入口", re.compile(r"入口|SUBMISSION-MATERIALS|REVIEWERS|READY-TO-SUBMIT|QUESTION-INDEX")), ("なし", re.compile(r"なし（")))
@@ -46,22 +49,86 @@ def destinations(cell: str) -> set[str]:
     return {name for name, rx in DEST if rx.search(cell)}
 
 
+def table_cells(row: str) -> list[str]:
+    r"""引用中のエスケープした縦棒で、誰がの列をずらさない。
+
+    >>> table_cells('| x \\| y | McCoy Smith | B1 |')
+    ['x \\| y', 'McCoy Smith', 'B1']
+    """
+    return [c.strip() for c in re.split(r'(?<!\\)\|', row.strip().strip('|'))]
+
+
+def conversation_year(head: str, body: str) -> int | None:
+    r"""記録・取得の日付を発言の年代へ変えず、帰属できる年を読む。
+
+    >>> conversation_year('A statement（Piana 氏 2026-08-31）（B10 の材料・2026-11-29）', 'Background 2004.')
+    2026
+    >>> conversation_year('A reading（2026-11-29・license-review・2002-10）', '')
+    2002
+    >>> conversation_year('A reading（2026-11-29）', 'Background 2004.') is None
+    True
+    >>> conversation_year('A reading（2026-11-29）', '| 発言 | 誰が | 向き |\n| words | McCoy Smith 氏 2026-01-05 | B14 |')
+    2026
+    >>> conversation_year('A reading（2026-11-29）', 'Background 2004. rounds/2026-01-license-review-example.txt')
+    2026
+    >>> conversation_year('A reading（2026-11-29）', 'rounds/2026-11-29-license-review-past-observed.txt') is None
+    True
+    >>> conversation_year('A reading（2026-11-29）', '| Statement | **Source** | ACD |\n| words | McCoy Smith, 2026-01 | B1 |')
+    2026
+    """
+    def note(match):
+        text = match[1]
+        if re.fullmatch(DATE, text.strip()):
+            return ''  # 日付だけの注は記録日と区別できない。出所の欄へ戻る。
+        if re.search(r'訂正|追記|追補|更新|収録|記録|取得|実測|オーナー指摘', text):
+            text = re.sub(DATE, '', text)
+        elif re.search(r'材料|議題|\bB\d+\b|against #', text):
+            text = re.sub(r'[・、]\s*' + DATE + r'\s*$', '', text)
+        lead = re.match('(' + DATE + r')[・、](.*)', text)
+        if lead and YEAR.search(lead[2]) and not re.fullmatch(DATE, lead[2].strip()):
+            text = lead[2]  # 「記録日・会話の年代」の既存の見出し。
+        return '(' + text + ')'
+
+    clean = re.sub(r'[（(]([^()（）]*)[）)]', note, head)
+    years = YEAR.findall(clean)
+    if years:
+        return int(years[0])
+    columns = []
+    for line in body.splitlines():
+        if not line.startswith('|'):
+            columns = []
+            continue
+        cells = table_cells(line)
+        heading = [i for i, cell in enumerate(cells) if SOURCE_COLUMN.search(cell.strip("*_` "))]
+        if heading:
+            columns = heading
+            continue
+        for index in columns:
+            years = YEAR.findall(cells[index]) if index < len(cells) else []
+            if years:
+                return int(years[0])
+    source = re.search(r'rounds/((?:19|20)\d\d)-\d\d-license-(?:review|discuss)', body)
+    # YYYY-MM-DD で始まる保存名は取得日にも使われるので、発言日の根拠にしない。
+    return int(source[1]) if source else None
+
+
 def sections() -> list[dict]:
     out = []
     for p in sorted(L.glob("*.md")):
         if p.name in EXCLUDE or p.name.endswith("-CHANGELIST.md"):
             continue
         t = p.read_text(encoding="utf-8")
-        hs = list(re.finditer(r"^## 1\.(\d+)\b(.*)$", t, re.M))
-        for i, h in enumerate(hs):
-            body = t[h.end(): hs[i + 1].start() if i + 1 < len(hs) else len(t)]
+        hs = list(re.finditer(r"^## (.*)$", t, re.M))
+        for i, heading in enumerate(hs):
+            h = re.match(r"1\.(\d+)\b(.*)$", heading[1])
+            if not h:
+                continue
+            body = t[heading.end(): hs[i + 1].start() if i + 1 < len(hs) else len(t)]
             head = h.group(2)
-            years = [int(y) for y in re.findall(r"(?<!\d)(199[89]|20[0-2]\d)(?:-\d\d)?(?!\d)", head) if int(y) <= 2025]
-            if not years:
-                years = [int(y) for y in re.findall(r"(?<!\d)(199[89]|20[0-2]\d)(?!\d)", body) if int(y) <= 2025][:1]
+            year = conversation_year(head, body)
             bs, dec, dest = set(), set(), set()
             for row in re.findall(r"^\|(.+)\|\s*$", body, re.M):
-                cells = [c.strip() for c in row.split("|")]
+                cells = table_cells(row)
                 if len(cells) < 3 or set(cells[0]) <= set(":- "):
                     continue
                 found = {f"B{m}" for m in B.findall(cells[-1])}
@@ -71,7 +138,7 @@ def sections() -> list[dict]:
             for v in REFLECT.findall(body):
                 bs |= {f"B{m}" for m in B.findall(v)}
                 dest |= destinations(v)
-            out.append({"file": p.name, "num": int(h.group(1)), "year": years[0] if years else None, "B": bs, "dec": dec,
+            out.append({"file": p.name, "num": int(h.group(1)), "year": year, "B": bs, "dec": dec,
                         "dest": dest})
     bf = L / "REFLECTION-BACKFILL.md"
     if bf.exists():
@@ -79,7 +146,7 @@ def sections() -> list[dict]:
         for s in out:
             idx.setdefault(s["num"], []).append(s)
         for row in re.findall(r"^\|(.+)\|\s*$", bf.read_text(encoding="utf-8"), re.M):
-            cells = [c.strip() for c in row.split("|")]
+            cells = table_cells(row)
             m = re.search(r"(?:`?(ACD-1\.0\.[\w\-]+\.md)`?\s+|([a-z][\w\-]+)\s+)?1\.(\d+)$", cells[0]) if cells else None
             if not m or len(cells) < 2:
                 continue
