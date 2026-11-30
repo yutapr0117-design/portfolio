@@ -698,9 +698,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >
 > Three structural differences made me not take that route.
 >
-> 1. **Two instruments, and the user must find both.** A licence travels with the work; a
->    pledge published elsewhere does not. A recipient three hops downstream sees CC0 and has
->    no way to know a pledge exists, or whether it still does. Section 8 is in the same file
+> 1. **Two instruments, and the user must find both.** If a downstream copy carries only CC0, a separately published pledge can be hard to identify. An adopter could distribute both texts together. ACD puts the grants in one instrument, although §10.2 allows a recipient to redistribute the Work without its notice or licence file. Section 8 is in the same file
 >    as Section 3, and Section 16.2 makes the identifier alone sufficient notice for both.
 > 2. **The pledge's own terms are separate.** Scope, duration, revocability, and who may rely
 >    on it are decided by the pledge, not by the licence, and they differ between arrangements.
