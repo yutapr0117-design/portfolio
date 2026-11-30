@@ -217,12 +217,14 @@ def run(ctx):
     #   第三者との private off-list correspondence は本文を公開しない。hash の一覧だけを持ち、8 語の連なりが
     #   当たった file を出す。誤りの文に本文を出さない (ログも公開される)。
     import build_private_phrase_hashes as _pp492
+    from _lib_private_scan_probe import private_scan_selftest_errors
+    _probe492 = private_scan_selftest_errors()
     _keys492 = _pp492.read_hashes(ROOT)
     _hits492 = _pp492.tree_hits(ROOT, _keys492)
     check(
-        len(_keys492) >= 100 and not _hits492,
-        f"Check 492: 私信の語の連なり {len(_keys492)} 件が tree に無い",
-        (f"Check 492: 私信の語の連なりが tree にある: {_hits492 or '一覧が読めない'}。"
+        len(_keys492) >= 100 and not _hits492 and not _probe492,
+        f"Check 492: 私信の語の連なり {len(_keys492)} 件が走査対象の file に無い",
+        (f"Check 492: 私信の語の連なりの検査: {_hits492 or _probe492 or '一覧が読めない'}。"
          "逐語を要約へ置き換えよ。steward 本人の文や公開の文に当たったのなら build_private_phrase_hashes.py の除外を確かめる"),
         blocking=True,
     )
