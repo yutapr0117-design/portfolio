@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_legal_uncertainty.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 ---
 
@@ -17,11 +17,17 @@ canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 
 ## How
 
-`python3 .github/scripts/measure_legal_uncertainty.py`（表）・`--pin`（今日の数を基準線にする）。2026-11-16 の基準線: Q 16・P 7・J 21・E 1、計 45（節ごとに数えるので、2 つの節を名指す問いは 2）。第 18 節の記録の行は `- §N.M | 命題: … | ①/②/③ | 状態: … | 法源: rounds/…` の形だけを読む。
+`python3 .github/scripts/measure_legal_uncertainty.py`（表）・`--pin`（同じ入力から数と問いのキー一覧を基準線へ保存）。Q/P/J/E/R の本文は一度読み、数と問い一覧で共有する。第 18 節は行と表の両方の形を読む。
+
+新しく固定する BASELINE-DATA には数値行と `items-v1` の一覧が入り、未 commit の再 pin や、件数が同じまま問いが入れ替わる場合も同じ時点で比べる。従来形式は基準線ブロックが最後に変わった commit を調べ、当時のファイル一覧・errata を読み、Q/P/J/E の件数が合う場合だけ復元する。浅い clone の境界・取得失敗・件数不一致は「増減未算定」と表示し、0 件とは扱わない。
+
+従来形式で件数が変わらない再 pin は履歴に残らないため、遡って特定できない。旧形式の表示はあくまで数値ブロックを変更した commit との比較であり、保存した項目一覧と区別する。
 
 ## Constraints
 
 「出典あり」の行の法源の file が無ければ ⚠ を出して終了コード 1。数が減ることは不確実性が減ったことの必要条件で、十分条件ではない（台帳の「establish しないこと」）。
+
+`--pin` は入力エラー、問いのキーと件数の不一致、BASELINE-DATA の欠落・重複・未完結があれば書き込まない。数と一覧は一つのブロックとして原子的に置き換える。既存の実台帳をこの実装修正のためだけに再 pin してはならない。
 
 ## Change impact
 
