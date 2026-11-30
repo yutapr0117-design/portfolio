@@ -44,8 +44,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from moved_clauses import clauses as split_clauses
+
 SEP = "-" * 80
-CLAUSE_RX = re.compile(r"^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\.\s|\Z)", re.M | re.S)
 
 # 効果を運ぶ語。**網羅ではない** —— 反例探しの起点を作るための語彙で、ここに無い語の消失は拾わない。
 OPERATIVE = {
@@ -73,7 +74,19 @@ def body(text: str) -> str:
 
 
 def clauses(text: str) -> dict[str, str]:
-    return {k: " ".join(v.split()) for k, v in CLAUSE_RX.findall(body(text))}
+    r"""条の本文だけを測る。次の節・END OF TERMS・後書きは含めない。
+
+    >>> source = "1. TERMS\n  1.1  You may use.\n2. OTHER\n  2.1  You may copy.\nEND OF TERMS\nPublic explanation."
+    >>> clauses(source)
+    {'1.1': 'You may use.', '2.1': 'You may copy.'}
+    >>> clauses(source.replace('Public explanation.', 'Revised explanation.')) == clauses(source)
+    True
+    >>> clauses(source.replace('You may copy.', 'You may not copy.')) == clauses(source)
+    False
+    >>> clauses(source.replace('may copy.', 'may\n       copy.')) == clauses(source)
+    True
+    """
+    return split_clauses(text)
 
 
 def preamble(text: str) -> str:

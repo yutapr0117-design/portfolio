@@ -33,6 +33,7 @@ python3 .github/scripts/measure_clause_overlap.py --min 8 LICENSES/ACD-1.4-DRAFT
 python3 .github/scripts/measure_clause_overlap.py --compare LICENSES/ACD-1.4-DRAFT.txt <試作>
 python3 .github/scripts/measure_clause_overlap.py --guard <試作>          # 468u の目印（効果を運ぶ句）が残っているか・468r の状態の語が無いか
 python3 .github/scripts/measure_clause_overlap.py --uses <草案> Work "Computational Use"   # 定義語を使う条と回数
+python3 -m doctest .github/scripts/measure_clause_overlap.py   # 節見出し・後書き・実際の条文変更の対照
 ```
 
 比較では、内容が変わった条を参照している箇所（`Section N.M`）も全件を文脈つきで出し、参照先の内容を述べる形（前後に purpose / states / explains / why など）に ⚠ を付ける。文を外すと、その文を「理由」や「目的」として指していた参照が宙に浮く（2026-11-04、F3 の T3 で §9.4 "Section 11.3 explains why …" が、外す候補の理由の文そのものを指していると分かった）。括弧の指し先も中身に依拠しうるので、全件を読む前提。
@@ -46,7 +47,7 @@ python3 .github/scripts/measure_clause_overlap.py --uses <草案> Work "Computat
 - **測っていないもの: 法的効果。** 語の一致は同じ働きの証拠ではなく、語の消失は効果の消失の証拠ではない。出すのは「人が読んで確かめるべき箇所の一覧」まで。
 - 効果を運ぶ語の語彙は網羅ではない。ここに無い語の消失は拾わない。
 - 品詞は見ない。許諾の動詞の語が名詞として使われる形（直前が the / these / those / its / any / every / each / a）は数えないが、それ以外の名詞用法は数えてしまう（2026-11-04 に §2.8 の試算で「the grants themselves」を動詞と数えた誤検出から足した）。
-- 語数は条の本文だけで、見出しや冒頭の変更一覧を含まない（草案が冒頭で申告する語数とは別の数）。
+- 語数は条の本文だけで、見出しや冒頭の変更一覧を含まない（草案が冒頭で申告する語数とは別の数）。条の切り出しは `moved_clauses.clauses` と共用し、最後の条も `END OF TERMS` の手前で止め、その後の説明を含めない。後書きだけの変更を条文変更に数えず、実際の条文変更は比較する。条を1つも読めない入力は exit 2 で止まる。
 
 - 文書をまたぐ照合は、外した **5 語の連なり**（空白・大小・引用符と `*` `_` を正規化）と、理由を本文に帰す形（"§N.N gives" / "Section N.N's own text" / "§N.N 自身が述べ" 等）だけを見る。**言い換えは拾わない** —— `faq.md` A8 の *"because Covered Rights exclude patents"* は構造を自分の言葉で述べるだけで、理由の文を外しても真のままなので、拾わないのが正しい。
 - 照合する句は 2 段: 変更後の本文の**どこにも**無い句は常に出し、その条からは消えたが他の条や PREAMBLE に残る句は**行がその条番号を名指すときだけ**出す。段を分けたのは実測による —— 文単位では残った後半まで拾って 29 件中ほぼ全部が誤検出、本文全体だけで差し引くと試作 f の誤検出 8 件は消えたが `clause-reference.md` の 8.4 行（本物の依拠・句は他の条にも在る）を落とした。偶然 5 語が一致するだけの行（試作 e で `review-responses-clauses.md` の §15.7 の説明が §2.8 の句と一致）は残るので、出た行は全件を読む。
