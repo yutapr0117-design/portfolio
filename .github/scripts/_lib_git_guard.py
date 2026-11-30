@@ -16,13 +16,19 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def ambiguous_origin_refs(root: Path = ROOT) -> list[str]:
     """`origin` や `origin/...` という名のローカル branch・tag (remote の名と衝突するもの) の一覧。"""
-    out = subprocess.run(["git", "for-each-ref", "--format=%(refname)", "refs/heads/origin", "refs/heads/origin/",
-                          "refs/tags/origin", "refs/tags/origin/"], cwd=root, text=True, capture_output=True).stdout
-    return sorted({ln for ln in out.splitlines() if ln.strip()})
+    result = subprocess.run(["git", "for-each-ref", "--format=%(refname)", "refs/heads/origin", "refs/heads/origin/",
+                             "refs/tags/origin", "refs/tags/origin/"], cwd=root, text=True, capture_output=True)
+    if result.returncode:
+        raise RuntimeError(f"git for-each-ref が失敗 (exit {result.returncode}): {result.stderr.strip()}")
+    return sorted({ln for ln in result.stdout.splitlines() if ln.strip()})
 
 
 def require_unambiguous_origin(root: Path = ROOT) -> None:
-    bad = ambiguous_origin_refs(root)
+    try:
+        bad = ambiguous_origin_refs(root)
+    except (OSError, RuntimeError) as exc:
+        print(f"STOP: git の参照を検証できない。曖昧な参照が無いとは判断できない: {exc}")
+        sys.exit(3)
     if bad:
         print(f"STOP: `origin/main` が曖昧 —— ローカルの参照 {bad} が remote の名と衝突し、`origin/main` が古い作業 branch に "
               "解決される。作った人が `git branch -m <古い名> <新しい名>` で改名してから回す (worktree は参照を共有する)")
