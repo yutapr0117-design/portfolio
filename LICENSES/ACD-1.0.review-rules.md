@@ -568,7 +568,7 @@ and updating it **requires approval from the project manager**"* として**も�
 
 ### レビューが無いと自分で述べた新規の提出は、少なくとも 24 件で、一覧に在るのは 1 件
 
-2007-12 以降の `license-review` で、提出者がレビューの不在を自分で述べた新規の提出を数えた。数は 2 つある。道具（`census_decision_statements.py noreview`・2026-11-08）が提出の第 1 通の語で拾うのは 200 件中 13 件で、語の幅を広げて手で読むと 24 件になる（うち 1 件は返信で述べた）。どちらも床の数で、語を使わずに書いた提出は漏れている。道具は最初、アーカイブを月の名の辞書順で読んで 4 月の返信を第 1 通と取り違えており、年と月の順に直して 7 件から 13 件になった（portfolio-9b・PR 2610）。
+2007-12 以降の `license-review` について、道具の候補数と手読みの記録がある。道具（`census_decision_statements.py noreview`・2026-11-08）の旧パターンは、提出の第 1 通から200件中13件を拾った。これは作者が弁護士でないことや起草者についての言明も含む候補数で、レビュー不在を確認した下限ではない。現在の道具は、その言明だけを不在の代わりには数えず、結果を文脈確認が要る候補として出す。修正後の全アーカイブの数は未測定である。手で読んだ24件（うち1件は返信で述べた）は別の記録で、道具の13件とそのまま比較しない。道具は最初、アーカイブを月の名の辞書順で読んで4月の返信を第1通と取り違えており、年と月の順に直して候補が7件から13件になった（portfolio-9b・PR 2610）。
 
 Æsthetic Permissive（2007）、beer-ware（2008）、Modular Open Software（2012）、Public Software（2014・返信で述べた）、Russian Permissive（2014）、GG（2014）、Non-Coercive Copyleft（2015）、**Free Public License（2015）**、Binary Filters（2015）、YetiForce（2018）、libpng 2.0（2018・*"There was no other legal review that I'm aware of."*）、GPL-3+-with-whonix（2019）、ViraTrace（2020）、Qlovatech（2021）、Ritchey Permissive（2021）、Zeppelin（2023）、Setup Tooling（2024）、Accountable Resolver（2024）、PPPL BSD-3（2025）、Irrevocable MIT（2025）、OSCL（2026）、AI-MIT（2026）、Project Tick GPL（2026）、CompanioNation（2026）。
 
