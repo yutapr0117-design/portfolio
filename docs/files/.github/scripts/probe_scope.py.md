@@ -32,3 +32,7 @@ probe は mutation 1 件ごとに gate 全体（約 60 module）を走らせて�
 ## Audience-specific notes
 
 - **AI**: probe の所要が timeout に近づいたら、まず速い経路が実際に使われているか（ログの所要）を確かめる。
+
+## 検証範囲の明示
+
+未知の `CHECK_ONLY_MODULE` は全 split Check を省略するのでなく、検査前に非ゼロで停止する。実在する `checks_*.py` と `__monolith__` だけを受け付ける。部分実行には専用の完了文を出し、全 repository の検証済み表示と区別する。`python3 -m doctest .github/scripts/probe_scope.py` で名の正常・不正対照を試せる。

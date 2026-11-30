@@ -850,6 +850,10 @@ def run(ctx):
     _bad489.extend(message_version_selftest_errors())
     _bad489.extend(f"quotation attribution wrapping: {e}" for e in attribution_wrap_selftest_errors())
     _bad489.extend(f"quotation reference ranges: {e}" for e in attribution_range_selftest_errors())
+    import doctest as _doctest489
+    import probe_scope as _scope489
+    if _doctest489.testmod(_scope489).failed:
+        _bad489.append("probe_scope: 実在 module と無効な絞込みの対照が失敗")
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),

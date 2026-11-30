@@ -53,3 +53,5 @@ mutation は append-only で増え続けるため、hot log は放置すると C
 自動生成物であり、内容は既存 entry の移動のみ（新規の意味的追加はない）。移動の前後で mutation 総数が変わらないことを rotate ツールが `importlib` で検証しており、その不変条件が破れれば ツールが `SystemExit` で止まる。
 
 **2026-11-01 新設**: archive3 が受け皿の余裕を失ったので rotate ツールが自動で起こした 4 つ目の退避先。版を導出する entry を受け取れるよう、共有定数 (`CURRENT_DRAFT` / `CURRENT_DRAFT_VER` / `PREVIOUS_VER`) も import する。
+
+Check 398 の失敗時 warning 消失 mutation は、成功時の表示に依存せず、warning のループを失敗時の exit より後ろへ移す。部分検査の完了表示が変わっても同じ退行を実行する。
