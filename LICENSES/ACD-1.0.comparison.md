@@ -56,7 +56,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > | **0BSD** | none | no | no | no | no | no | no |
 > | **Unlicense** | none | no (silent) | no | no | dedication form only | no | the dedication only (*"to the detriment of our heirs and successors"*) |
 > | **CC0** (not approved) | none | **expressly excluded** | no | no | dedication form only | waived where possible | the waiver only (*"to the detriment of Affirmer's heirs and successors"*) |
-> | **Apache-2.0** | redistribution terms in §4(a–d); §4(d) requires relevant attribution notices when the Work includes NOTICE and a derivative is distributed; several display locations are permitted ([text](https://opensource.org/license/apache-2.0)) | yes, limited to claims necessarily infringed | no | no | no | no | no |
+> | **Apache-2.0** | on redistribution (section 4): a copy of the licence, notices in changed files, the retained notices, and, where the Work has a NOTICE file, its attribution notices in a derivative ([text](https://opensource.org/license/apache-2.0)) | yes, limited to claims necessarily infringed | no | no | no | no | no |
 > | **ACD-1.0** | none | yes, reaching computational use, models and outputs (§8.4) | yes, affirmatively (§6) | expressly declines to make one (§6.2) | §9 makes permissions independent of subsistence | §12.1 waiver, §12.2 covenant where waiver is impossible | §2.8, §12.4 |
 >
 > **What ACD-1.0 adds, stated as narrowly as it can be.** Four things, and only four: a patent
@@ -578,13 +578,18 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > work is for.
 >
 > - **GPL-2.0 / GPL-3.0** require that derivative works be distributed under the same terms
->   and that source be made available. Under **AGPL-3.0 §13**, a modified version supporting remote interaction must offer its corresponding source to the users interacting with it remotely. ([text](https://opensource.org/license/agpl-3.0)) Those are
+>   and that source be made available. **AGPL-3.0** extends that to network use: under its
+>   section 13, a modified version that supports remote interaction must offer its remote
+>   users the corresponding source ([text](https://opensource.org/license/agpl-3.0)). Those are
 >   conditions, and this instrument is built on having none in respect of the Work (Section 10.1) — not because
 >   conditions are bad, but because the work exists to be absorbed by systems that cannot
 >   accept terms (Section 1.6 speaks of automated actors, Section 2.3 removes acceptance).
 >   A model trained on a corpus cannot "distribute the corresponding source".
 > - **LGPL** and **MPL-2.0** are weaker but still conditional: MPL is file-level copyleft with
->   a patent grant. Under **MPL §5.2**, initiating patent litigation alleging infringement by a Contributor Version terminates the initiating party’s §2.1 grants from all contributors for the Covered Software. The trigger excludes declaratory judgment actions, counterclaims and cross-claims. ([text](https://www.mozilla.org/en-US/MPL/2.0/)) Section 8.2 explains that the absence of retaliation
+>   a patent grant and **patent retaliation**: under its section 5.2, a party that brings a
+>   patent infringement claim alleging that a Contributor Version infringes — other than a
+>   declaratory judgment action, counter-claim or cross-claim — loses the section 2.1 grants
+>   of every contributor ([text](https://www.mozilla.org/en-US/MPL/2.0/)). Section 8.2 explains that the absence of retaliation
 >   *"follows from the structure of this Dedication rather than from a policy preference expressed here"*. *(2026-11-29: matched to the ACD-1.4 text.)*
 > - **EUPL-1.2** is a copyleft licence published in the official EU languages, all equally
 >   authentic, with a compatibility list for other copyleft licences. Its multilingual design
@@ -639,8 +644,17 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > These are not comparable and I mention them only because the phrase "not a standard
 > licence" sometimes pulls them into the conversation.
 >
-> **BUSL-1.1** permits non-production use and lets the licensor specify additional production uses. For each version, rights under the Change License begin at the earlier of the stated Change Date and four years after that version’s first public distribution under BUSL. ([text](https://mariadb.com/bsl11/)) **SSPL §13** applies when the program’s functionality is offered to third parties as a service. Its defined Service Source Code includes the programs used to provide that service and must be offered to everyone for download without charge under SSPL. ([text](https://www.mongodb.com/legal/licensing/server-side-public-license)) **Elastic
-> License 2.0** restricts providing the software to third parties as a hosted or managed service when users can access a substantial set of its features or functionality. ([text](https://www.elastic.co/licensing/elastic-license)) **PolyForm** is a family of
+> **BUSL-1.1** permits non-production use, and production use only as far as the licensor's
+> Additional Use Grant allows; each version converts to the Change License on the Change Date or
+> four years after its first public distribution under BUSL, whichever comes first
+> ([text](https://mariadb.com/bsl11/)). **SSPL** requires, once the program's functionality is
+> offered to third parties as a service, the source of every program used to provide that
+> service — management, interface, monitoring, backup, storage and hosting software included —
+> to be offered to everyone at no charge under the SSPL (section 13;
+> [text](https://www.mongodb.com/legal/licensing/server-side-public-license)). **Elastic
+> License 2.0** forbids providing the software to third parties as a hosted or managed service
+> that gives users access to any substantial set of its features or functionality
+> ([text](https://www.elastic.co/licensing/elastic-license)). **PolyForm** is a family of
 > deliberately non-open licences.
 >
 > Every one of them adds restrictions relative to a permissive licence. ACD-1.0 removes them
@@ -659,13 +673,25 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > The Work here is not only software (Section 1.3 includes data, metadata and audiovisual
 > material), so data licences are a fair comparison.
 >
-> - **ODbL §§4.4–4.5** applies share-alike to a publicly used Derivative Database. Internal use within an organisation falls outside that trigger. The available terms include ODbL, a qualifying later version and a compatible licence. ([text](https://opendatacommons.org/licenses/odbl/1-0/))
-> - **CDLA-Permissive-2.0 §2.1** requires the agreement text to be made available with shared Data, including modified Data. [Section 3.1](https://cdla.dev/permissive-2-0/) imposes no obligations on using, modifying or sharing Results as defined in the agreement. The agreement is silent on
->   patents, on TDM reservation, and on machine-generated material. **CDLA-Sharing** adds a
+> - **ODbL** is share-alike for databases: a Derivative Database that is Publicly Used — and it
+>   is, if a Produced Work made from it is — must be only under ODbL, a later version similar
+>   in spirit, or a compatible licence (section 4.4). Internal use within an organisation is
+>   not public, and a Produced Work is not itself a Derivative Database (section 4.5)
+>   ([text](https://opendatacommons.org/licenses/odbl/1-0/)). That is a condition.
+> - **CDLA-Permissive-2.0** is close in spirit — permissive, data-oriented. Its condition on
+>   sharing is that the text of the agreement be made available with the Data, modified or not
+>   (section 2.1), and it imposes no restriction or obligation on Results (section 3.1), which it
+>   defines to include machine learning models (section 5.4)
+>   ([text](https://cdla.dev/permissive-2-0/)). It is silent on patents and on TDM reservation.
+>   *(2026-11-30: this passage also said it was silent on machine-generated material; sections
+>   3.1 and 5.4 speak to the outcomes of computational analysis, so that was withdrawn.)* **CDLA-Sharing** adds a
 >   share-alike condition.
 > - **PDDL-1.0** is a dedication for data and is the closest data-side analogue, but like CC0
 >   it does not grant patents and says nothing about reservation.
-> - **CC-BY-SA-4.0 §3(a)** specifies attribution requirements when licensed material is shared. Section 3(b) adds requirements when Adapted Material is shared, including an adapter’s licence with the same licence elements (this version or later) or a BY-SA Compatible License. ([text](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en))
+> - **CC-BY-SA-4.0** conditions sharing on attribution (section 3(a)) and, for Adapted Material
+>   You share, on applying a Creative Commons licence with the same License Elements, this
+>   version or later, or a BY-SA Compatible License (section 3(b))
+>   ([text](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en)).
 >
 > Section 7 exists precisely because the sui generis database right is a *different* right
 > with its own vocabulary (extraction, re-utilisation). A licence that covers copyright and
@@ -695,7 +721,9 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >    on it are decided by the pledge, not by the licence, and they differ between arrangements.
 >    A user evaluating risk has to read and reconcile two documents written by different
 >    people for different purposes.
-> 3. **Coverage of models and outputs depends on the pledge.** CC0 §4(a) excludes the affirmer’s patent rights from its waiver and licence. For a combined arrangement, identify the pledge and check which claims, acts and beneficiaries its own terms cover. ([text](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en)) Section 8.4 exists because Covered Rights exclude
+> 3. **CC0 withholds patents, and whether a pledge reaches models and outputs depends on the
+>    pledge.** CC0 Section 4(a) leaves the affirmer's patent rights untouched
+>    ([text](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en)). Section 8.4 exists because Covered Rights exclude
 >    patents (Section 1.5), so a copyright-side permission for computational use leaves a
 >    patent-shaped hole over models, weights and outputs. A general patent pledge aimed at
 >    software implementations does not obviously close that hole, and I did not want to rely
