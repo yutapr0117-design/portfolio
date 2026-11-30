@@ -27,16 +27,36 @@ import re
 import sys
 
 from measure_quote_drift import FACES, _current_draft_version
+from moved_clauses import clauses as split_clauses
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 # 走査先と既定の版は導出する (measure_quote_drift.py と同じ外向きの定義)。4 面の決め打ちと既定「1.0 → 1.2」の
 # 間は、想定問答と申請日の 1 枚が引く条を見ず、引数なしだと 2 版前の草案と比べていた (2026-11-04)。
 
 
-CITE = re.compile(r"§\s?(\d{1,2}\.\d{1,2})|Sections?\s+(\d{1,2}\.\d{1,2})")
+CITE = re.compile(r"§\s?(\d{1,2}\.\d{1,2})(?![\dA-Za-z]|\.\d)|[Ss]ections?\s+(\d{1,2}\.\d{1,2})(?![\dA-Za-z]|\.\d)")
 OTHER_CLAUSE = 0.15  # これ未満の一致度は、番号が同じでも別の条として扱う
 # 申請の日に全部読む面。審査者と採用者が最初に読む。残りの外向きの面は、前の版と名指していない行だけ読む。
 FIRST_READ = re.compile(r"(submission[^/]*|REVIEWERS[^/]*|objection-map|SUBMISSION-MATERIALS[^/]*|READY-TO-SUBMIT|QUESTION-INDEX|ADOPTING)\.md$")  # 分冊 (SUBMISSION-MATERIALS-*.md) も入口 (2026-11-29)
+
+
+def cited_numbers(text: str) -> set[str]:
+    """長いドシエ節番号の先頭を ACD の条番号として返さない。
+
+    >>> cited_numbers("review-readings §1.104 and §1.102")
+    set()
+    >>> cited_numbers("§1.10 defines Reservation.")
+    {'1.10'}
+    >>> cited_numbers("section 6.4 applies; §1.10a and §1.10.3 do not.")
+    {'6.4'}
+    >>> cited_numbers("§5.2(a) applies.")
+    {'5.2'}
+    >>> cited_numbers("See §1.10.")
+    {'1.10'}
+    >>> cited_numbers("See Section 6.4.")
+    {'6.4'}
+    """
+    return {match.group(1) or match.group(2) for match in CITE.finditer(text)}
 
 
 def _path(ver: str) -> pathlib.Path:
@@ -45,17 +65,18 @@ def _path(ver: str) -> pathlib.Path:
 
 
 def clauses(ver: str) -> dict[str, str]:
-    """条番号 → 空白正規化した本文。冒頭の説明部は 80 本のダッシュで切る。"""
-    t = _path(ver).read_text(encoding="utf-8")
-    sep = "-" * 80
-    lic = t.split(sep, 1)[1] if sep in t else t
-    parts = re.split(r"\n  (?=(\d{1,2}\.\d{1,2})\s)", "\n" + lic)
-    out: dict[str, str] = {}
-    i = 1
-    while i < len(parts):
-        out[parts[i]] = " ".join(parts[i + 1].split())
-        i += 2
-    return out
+    """条本文だけを比較する。次章の見出し・条番号・END OF TERMS を含めない。
+
+    1.3 → 1.4 は §11 の見出しだけが変わり、直前の §10.5 の本文は同じ。
+
+    >>> clauses("1.3")["10.5"] == clauses("1.4")["10.5"]
+    True
+    >>> "11. TRADEMARKS" in clauses("1.4")["10.5"]
+    False
+    >>> "END OF TERMS" in clauses("1.4")["16.6"]
+    False
+    """
+    return split_clauses(_path(ver).read_text(encoding="utf-8"))
 
 
 def defined_term(body: str) -> str | None:
@@ -103,7 +124,7 @@ def rewritten_lines(a_ver: str, b_ver: str) -> tuple[dict[str, float], list[tupl
     rows = []
     for f in FACES:
         for i, line in enumerate((ROOT / "LICENSES" / f).read_text(encoding="utf-8").split("\n"), 1):
-            hit = {m.group(1) or m.group(2) for m in CITE.finditer(line)} & set(kinds)
+            hit = cited_numbers(line) & set(kinds)
             if hit and not named.search(line):
                 rows.append((f, i, sorted(hit, key=_order), line))
     return kinds, rows
@@ -115,7 +136,7 @@ def cited_lines(a_ver: str, b_ver: str) -> tuple[dict[str, str], list[tuple[str,
     rows = []
     for f in FACES:
         for i, line in enumerate((ROOT / "LICENSES" / f).read_text(encoding="utf-8").split("\n"), 1):
-            hit = {m.group(1) or m.group(2) for m in CITE.finditer(line)} & set(kinds)
+            hit = cited_numbers(line) & set(kinds)
             if hit:
                 rows.append((f, i, sorted(hit, key=_order), line))
     return kinds, rows
@@ -127,8 +148,7 @@ def main() -> int:
     cited: dict[str, set[str]] = collections.defaultdict(set)
     for f in FACES:
         t = (ROOT / "LICENSES" / f).read_text(encoding="utf-8")
-        for m in CITE.finditer(t):
-            n = m.group(1) or m.group(2)
+        for n in cited_numbers(t):
             if n in a:
                 cited[n].add(f)
 

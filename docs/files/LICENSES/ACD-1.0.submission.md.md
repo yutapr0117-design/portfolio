@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.0.submission.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
 last-updated: 2026-11-25
-canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.spdx.xml / docs/architecture/acd-license-rationale.md
+canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4.spdx.xml / docs/architecture/acd-license-rationale.md
 ---
 
 # LICENSES/ACD-1.0.submission.md
@@ -11,7 +11,7 @@ canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.spdx.xml / docs/architect
 
 提出対象の版（file の頭の `SUBMISSION-TARGET`・いまは ACD-1.4）を **OSI License Review** と **SPDX License List** へ出すときに、オーナーが
 自分の言葉で書くための**事実と欄の材料**（英語）。gap の説明・OSD への当て・開示・SPDX の欄・送信前の確かめを持つ。**送る文は入っていない。**
-file 名の `1.0` は由来で、中身の版ではない。
+file 名の `1.0` は由来で、中身の版ではない。冒頭の権威本文と逐条への案内も提出対象の 1.4 に合わせる。1.4 の逐条は前半（§§1〜8）・後半（§§9〜16）の 2 冊で、1.0 の 82 条の説明と取り違えない。
 
 ## Why
 
