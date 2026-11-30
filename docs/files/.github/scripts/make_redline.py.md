@@ -30,7 +30,8 @@ python3 .github/scripts/make_redline.py LICENSES/ACD-1.0.txt LICENSES/ACD-1.4.tx
 python3 .github/scripts/make_redline.py --changed-only LICENSES/ACD-1.3.txt LICENSES/ACD-1.4.txt
 ```
 
-CI では回さない。出力は投稿の日・申請の日に作る。どの commit の本文から作ったかは、冒頭の sha256 で確かめられる。
+実資料の出力は投稿の日・申請の日に作る。どの commit の本文から作ったかは、冒頭の sha256 で確かめられる。
+`python3 .github/scripts/make_redline.py --self-test-duplicates` は合成本文の24対照で、通常の redline と coverage の双方を確認する。Check 489 はこの対照だけを CI で回す。
 
 `--coverage <前版> <草案>`（2026-11-20・50 の依頼）: 条ごとの語の差の塊（hunk）それぞれを、変更の一覧（`CHANGES-ACD-N.M.txt`、無ければ草案の
 冒頭）の箇条に当てる。quote = その条（N.M・前文は Preamble・節の見出しは "heading of Section N"）を名指す箇条の引用が塊の語の 3 語の
@@ -49,6 +50,7 @@ CI では回さない。出力は投稿の日・申請の日に作る。どの c
 - 1.0 を旧にしたときだけ、`ACD-1.1-CHANGELIST.md` §0.5 の表で条番号を対応させる。それ以外の組は、番号再編をまたがないことを確認してから同じ番号を当てる（1.1〜1.4 の間）。表を読めなければ止まる。黙って同じ番号を当てることはしない。
 - 語の差は効果の差の証拠ではない。版番号と識別子の差も、そのまま差として出す。
 - 草案の冒頭の注記（区切り線より上）は読まない。
+- 本文内で同じ条番号または節見出し番号が2回現れたら、同文でも別文でも終了コード2で止める。辞書へ後の文を上書きして、先行する禁止・許可を差分から落とさない。区切り線より上と END OF TERMS より後は、この重複検査の対象外である。
 
 ## Change impact
 
