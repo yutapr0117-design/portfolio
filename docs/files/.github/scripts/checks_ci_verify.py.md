@@ -23,6 +23,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
+- Check 489 は `probe_draft_scanners.py` も実行する。両 scanner の作業草案の一意性と空本文の拒否を、一時入力の実 CLI で確かめる。実在の草案や正式な結果は書き換えない。
 
 ## Constraints
 

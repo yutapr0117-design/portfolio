@@ -30,9 +30,8 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from measure_clause_overlap import clauses  # noqa: E402
+from moved_clauses import clauses, working_draft  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
 LIST = re.compile(r"(?<![\w'’])((?:[A-Za-z][\w\- ]{1,40}?, ){2,}(?:and|or) [A-Za-z][\w\- ]{1,40}?)(?=[,.;:)]| (?:of|in|to|for|by|that|which|are|is|and|or)\b)")
 REF = re.compile(r"((?:[a-z][\w\-]* ){0,3}?(?:that |which |whom |those )?Sections? (\d+(?:\.\d+)?(?:(?:, | and | or | to )\d+(?:\.\d+)?)*) "
                  r"(names?|reach(?:es)?|describes?|binds?|covers?|governs?))\b")
@@ -54,8 +53,7 @@ def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
-    path = Path(argv[0]) if argv else next(p for p in sorted((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt"))
-                                          if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0])
+    path = Path(argv[0]) if argv else working_draft()
     cl = clauses(path.read_text(encoding="utf-8"))
     lists = [(k, m.group(1), items(m.group(1))) for k, v in cl.items() for m in LIST.finditer(v)]
     lists = [x for x in lists if len(x[2]) >= 3]

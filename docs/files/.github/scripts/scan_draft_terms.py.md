@@ -1,8 +1,8 @@
 ---
 file: .github/scripts/scan_draft_terms.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-16
-canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md / .github/scripts/measure_clause_overlap.py
+last-updated: 2026-11-30
+canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md / .github/scripts/moved_clauses.py
 ---
 
 # .github/scripts/scan_draft_terms.py
@@ -21,8 +21,12 @@ THIRD の §15.11・§15.12 は語の揺れを人の目で見つけ、T74〜T76 
 
 ## How
 
-条は measure_clause_overlap.clauses() で読む。列挙は「x, y, and z」の形、借りる語は「… Section N reaches / names / binds / governs」
+条は moved_clauses.clauses() で読む。列挙は「x, y, and z」の形、借りる語は「… Section N reaches / names / binds / governs」
 と「to the extent Section N」。
+
+本文を省略したときは `moved_clauses.working_draft()` で未凍結の草案が厳密に1本であることを確認する。0本または複数本なら候補表を出さず非ゼロ終了し、候補名を診断する。ファイル名の辞書順・版の大小・長さで対象を推測しない。比較したい版は引数で明示でき、凍結版の本文も明示すれば読める。自動選択では凍結済み pointer を除外する。条を1つも読めない入力も非ゼロ終了し、正常な候補0件と区別する。
+
+`python3 .github/scripts/probe_draft_scanners.py` は一時草案だけで、両 scanner の選択・拒否・正常な候補の保持を対照する。Check 489 でも実行する。
 
 ## Constraints
 
