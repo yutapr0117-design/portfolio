@@ -75,6 +75,7 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 - `--self-test` は一時gitで写し・mirror・在庫行が同じindexに入り、他ファイルの無関係な変更をstageせず、dry-runが保存しないことを確認する。外部取得なしで Check 489 でも実行する。
 
 - `--self-test-source-dates` は一時ファイルの更新日時を 5 条件で照らす。複数月・指定順の逆転・UTC の日境界を含み、アーカイブの取得や正式な受領文の保存はしない。
+受領文・mirror・在庫を書いた後の `sync_stated_counts.py --apply` が失敗したら終了コード1で止め、完了とは表示しない。途中の成果物を残してそのパスを案内するので、`git diff` / `git diff --cached` を確認し、同期を直してから verify する。Check 489 は一時gitと実際の子プロセスで成功・同期exit7・dry-runの3対照を確認する。
 
 - 通は丸ごと置く（`kept whole`）。引用を切り詰めない。既存の受領文の約半数は、末尾の長い引用を切り詰めて置いている。道具が切り出す通は、末尾の空白を除けば月の写しの通と同じである（既存 61 件のうち、通が丸ごとの 30 件で照合した）。
 - 置く先が既に在れば止まる。上書きしない。

@@ -881,6 +881,8 @@ def run(ctx):
     _bad489.extend(f"dossier URL/reference namespaces: {a!r}" for a, b in _urls489 if URL_REFERENCE.sub("", a) != b)
     from measure_law_coverage import law_withdrawal_selftest_errors
     _bad489 += law_withdrawal_selftest_errors()
+    from add_round import round_write_selftest_errors
+    _bad489 += round_write_selftest_errors()
     for _args, _want in _tools489:
         try:
             _r = subprocess.run([sys.executable, str(_sc489 / _args[0]), *_args[1:]], cwd=ROOT, text=True,

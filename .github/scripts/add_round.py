@@ -384,7 +384,13 @@ def main(argv: list[str]) -> int:
     mirror.write_text(doc, encoding="utf-8")
     insert_row(ROUNDS, mm, row, date_re=r"\d{4}-\d{2}")
     subprocess.run(["git", "add", str(out), str(mirror), str(inv)], cwd=ROOT, check=True)
-    subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_stated_counts.py"), "--apply"], cwd=ROOT)
+    try:
+        subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_stated_counts.py"), "--apply"], cwd=ROOT, check=True)
+    except (subprocess.CalledProcessError, OSError) as exc:
+        print(f"STOP: 受領文を置いた後の派生値の同期が完了しなかった: {exc}")
+        print("途中の成果物は保存したまま (stage 済みのものを含む): " + ", ".join(str(p.relative_to(ROOT)) for p in (out, mirror, inv)))
+        print("git diff / git diff --cached を確認し、同期を直してから verify する。受領文は重ねて作らない。")
+        return 1
     print("書いた。引く節に §・逐語を書き、verify を回す")
     return 0
 
@@ -443,6 +449,59 @@ def self_test() -> int:
                 raise SystemExit("self-test failed: unrelated unstaged edit was changed or staged")
     print("self-test: 2 passed")
     return 0
+
+
+def round_write_selftest_errors() -> list[str]:
+    """実gitと同期の子プロセスで、途中の受領文を一式完了と報告しないことを確かめる。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    from _lib_rounds_inventory import HEADER
+    bad = []
+    for sync_code, dry in ((0, False), (7, False), (7, True)):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rounds = root / "LICENSES/rounds"
+            rounds.mkdir(parents=True)
+            (root / "docs/files/LICENSES/rounds").mkdir(parents=True)
+            inventory = rounds / "INVENTORY-2020-onward.md"
+            inventory.write_text(HEADER, encoding="utf-8")
+            scripts = root / ".github/scripts"
+            scripts.mkdir(parents=True)
+            sync = scripts / "sync_stated_counts.py"
+            sync.write_text("from pathlib import Path\nPath('sync-ran').write_text('started')\n"
+                            f"raise SystemExit({sync_code})\n", encoding="utf-8")
+            def git(*args):
+                return subprocess.run(["git", "-c", "user.name=Round fixture", "-c", "user.email=round@example.invalid",
+                                       "-c", "commit.gpgsign=false", *args], cwd=root, text=True, capture_output=True, check=True)
+            git("init", "--quiet")
+            git("add", str(inventory), str(sync))
+            git("commit", "--quiet", "-m", "fixture baseline")
+            cache = root / "cache"
+            cache.mkdir()
+            (cache / "license-review-2026-November.txt").write_text(
+                "From sender at example.org Mon Nov 30 12:00:00 2026\nFrom: sender at example.org (Reader)\n"
+                "Date: Mon, 30 Nov 2026 12:00:00 +0000\nSubject: Fixture evidence\n\nSynthetic source passage.\n", encoding="utf-8")
+            args = ["--list", "license-review", "--month", "2026-November", "--subject", "Fixture evidence", "--count", "1",
+                    "--slug", "sync-fixture", "--position", "Observed", "--what", "Synthetic fixture", "--why", "Synthetic fixture",
+                    "--row", "Synthetic fixture"] + (["--dry-run"] if dry else [])
+            output = io.StringIO()
+            with patch.dict(os.environ, DOSSIER_ARCHIVE_CACHE=str(cache)), patch.multiple(sys.modules[__name__], ROOT=root, ROUNDS=rounds), \
+                    patch("_lib_git_guard.require_unambiguous_origin"), contextlib.redirect_stdout(output):
+                code = main(args)
+            expected = 1 if sync_code and not dry else 0
+            name = "2026-11-license-review-sync-fixture-observed.txt"
+            saved = [(rounds / name).exists(), (root / f"docs/files/LICENSES/rounds/{name}.md").exists()]
+            if code != expected or (any(saved) if dry else not all(saved)) or (root / "sync-ran").exists() == dry:
+                bad.append(f"round write self-test: sync={sync_code}, dry={dry}, rc={code}, saved={saved}")
+            if not dry and name not in inventory.read_text(encoding="utf-8"):
+                bad.append("round write did not retain the inventory row")
+            if expected and ("STOP:" not in output.getvalue() or "途中の成果物" not in output.getvalue() or "書いた。" in output.getvalue()):
+                bad.append("round synchronization failure was not reported as incomplete")
+            if dry and (inventory.read_text(encoding="utf-8") != HEADER or git("diff", "--cached", "--name-only").stdout):
+                bad.append("round dry-run changed inventory or staged evidence")
+    return bad
 
 
 if __name__ == "__main__":
