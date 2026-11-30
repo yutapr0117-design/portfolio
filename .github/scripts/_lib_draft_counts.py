@@ -9,6 +9,8 @@
 import re
 from pathlib import Path
 
+from _lib_clause_map import read_clause_map
+
 RULE = "-" * 80
 
 
@@ -39,14 +41,10 @@ def clause_map(licenses_dir: Path, prev_ver: str, cur_ver: str) -> dict[str, lis
     左の欄は "5.2(a)"・"5.2 回避の授権" のように条の一部も指すので N.M に畳み、右は "2.5(a) 2.5(d)" を N.M に畳む。"—" は引き継がない条。
     """
     p = licenses_dir / f"CLAUSE-MAP-{prev_ver}-{cur_ver}.tsv"
-    out: dict[str, list[str]] = {}
-    if p.exists():
-        for line in p.read_text(encoding="utf-8").splitlines():
-            c = line.split("\t")
-            k = re.match(r"\d+\.\d+", c[0])
-            if k and len(c) >= 2:
-                out.setdefault(k.group(0), []).extend(re.findall(r"\d+\.\d+", c[1]))
-    return out
+    try:
+        return read_clause_map(p, collapse_subclauses=True)
+    except FileNotFoundError:
+        return {}
 
 
 def clause_map_bad(m: dict[str, list[str]], prev: dict, cur: dict) -> list[str]:
