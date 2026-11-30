@@ -448,7 +448,11 @@ def entry_quotes(root="."):
     # register の英語の索引も、入口と同じく審査者が英語で最初に読む面 (portfolio-00 の提案・2026-11-08)
     # 実務家に英語で問う QUESTIONS-FOR-PRACTITIONERS も入口と同じく英語で直接読まれる (2026-11-15・9b): 草案の引用を 1 語
     #   変えても、どの Check も鳴らなかった (QUESTIONS-FOR-PRACTITIONERS は 1.4 草案の番号で書かれている)
-    faces = [f for f in FACES if FIRST_READ.search(f)] + ["ACD-OSI-BOTTLENECKS.md", "QUESTIONS-FOR-PRACTITIONERS.md"]
+    # register は分冊の家族 (ACD-OSI-BOTTLENECKS*.md) ごと読む (2026-11-29・d7): 名で 1 冊だけを持っていたので、B10・EXTERNAL の分冊の
+    #   引用は 472n の外で、B3・B8 を分ける模擬では 806 → 776 と 30 件が黙って外れた
+    faces = ([f for f in FACES if FIRST_READ.search(f)]
+             + sorted(os.path.basename(p) for p in glob.glob(f"{root}/LICENSES/ACD-OSI-BOTTLENECKS*.md"))
+             + ["QUESTIONS-FOR-PRACTITIONERS.md"])
     for face in faces:
         with open(f"{root}/LICENSES/{face}", encoding="utf-8") as fh:
             # 行をまたぐ引用も拾う (2026-11-27・d7): 1 行ずつ見た版は、入口の折り返した段落の引用を 472n に渡していなかった
