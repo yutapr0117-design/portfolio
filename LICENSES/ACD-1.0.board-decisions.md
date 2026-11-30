@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.board-decisions.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt (逐語の一次資料) / LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-OSI-BOTTLENECKS.md (B2 / B10)
 ---
 
@@ -367,7 +367,7 @@ Mulan の不承認（2023-09）の 1 年後、OSI の事務局長が `license-re
 
 **(5) 通知のうち、いまのページに無い文がある。** 通知は *"discussion of substantive issues off-list is not recommended"* と述べ、提出者が off-list の問いに答えるときは *"encouraged to copy the license-review list also on their response after redacting the identity of the person sending the communication"* と勧めた。公開の場での開発も勧めている（*"We recommend that you carry out your license development process on a publicly viewable venue (preferably one where collaboration is also possible) and regularly seek views on license-discuss."*）。ACD の開発はこの形である。いまのページに残るのは *"we also encourage license submitters to ask for advice on the license-discuss list before formally submitting a license"* までで、どちらの文も現行の規則としては引けない。ただし委員会が見るのはリストなので、off-list で答えた内容は、提出の本文で述べ直さないと委員会の記録に入らない。
 
-## 3. 🔴 その区別は、14 か月経っても公表されていない
+## 3. 🔴 14 か月後の process 頁でも、その区別の説明を確認できなかった
 
 同じ議事録の次の文はこう続く:
 
@@ -384,7 +384,7 @@ Mulan の不承認（2023-09）の 1 年後、OSI の事務局長が `license-re
 | `non-OSD` | **0** |
 | ページの自己申告 last modified | **March 13, 2024** |
 
-**「次の理事会まで」と述べられた改訂は、14 か月後の今日も入っていない。**
+**「次の理事会まで」と述べられた帰結の区別は、この日の process 頁では説明を確認できなかった。**
 
 **そしてこれは 1 件ではない。** 2026-01-16 の議事録にも同じ形がある ——
 *"BarrerSoftware License **will be withdrawn** as it is a non-commercial license. **We have to update
@@ -395,17 +395,19 @@ withdrawn**."*
 cookie バナーである）。**ページの自己申告 last modified は March 12, 2024** ——
 **この指示より 22 か月前である。**
 
-**⚠ 一般化しすぎない。** 言えるのは **「理事会が公表を指示した 2 件が、公表されていない」**ことだけで、
-**OSI のページ全般が古いとも、指示が無視されたとも述べていない**（内部で進行中かもしれない）。
-**我々にとっての含意は 1 つだけ ——公表された基準を読み尽くしても、委員会が実際に使う基準を
-読み尽くしたことにはならない。**
+**⚠ 一般化しすぎない。** この観測で言えるのは、**指定された 2 つの頁では、その時点に、指示された帰結の区別を説明する文を確認できなかった**ことまでである。
+**OSI のページ全般が古いとも、指示が無視されたとも述べない**（別の公開経路や内部での進行は、この語の検索では確かめていない）。
+公表された手続きと、その後の委員会・理事会の個別記録を合わせて読む必要はあるが、**語の不在から追加基準の不在を導かない。**
 （`duplicative` は 1 回出るが *"Purpose of the process: Discourage duplicative and poorly written
 licenses"* で、**2024 年から在る文言**である ——**懸念は目的として公表されているが、
-帰結の状態と非 OSD 基準は公表されていない。**）
+この語だけでは帰結の状態がどう定義されているかまでは分からない。**）
+
+**2026-11-30 訂正:** 旧文の「非 OSD 基準は公表されていない」は広すぎた。[review-process の新規ライセンス基準](https://opensource.org/licenses/review-process) は、OSD 適合に加えて再利用性・構造的優遇・曖昧さ・明晰さ・適用の変化・遵守可能性・gap・完全な本文の 8 条を公表している（`ACD-1.0.review-rules.md` §1.70）。上の 2026-09-13 の語数表はその日の検索記録として残すが、`non-OSD` が 0 件であることは、これらの基準が無い証拠ではない。2025-07-18 の議事録が求めた説明の明確化と、既に公表されている追加基準の存在を分ける。
 
 **これが提出戦略に効く。** 我々は**公表された基準**（8 条の standard / OSD / 拒否理由ページ /
-提出要件）を原典で読み、1 項目ずつ当ててきた。**だが我々の輪郭に最も当たりうる基準は、
-そのどれにも書かれていない。** **公表されていない基準に対しては、当てて確かめることができない。**
+提出要件）を原典で読み、1 項目ずつ当ててきた。加えて、**「重複かつ未使用なら保留」という
+運用上の帰結は、取得した process 頁で説明を確認できなかった。** 8 基準に対する自己評価だけでは、
+この個別記録への答えにはならない。委員会・理事会の記録も照合し、その観察を「追加基準は未公表」へ一般化しない。
 
 **打てる手は 1 つだけある** ——**先に自分から名指しする。** #84 への答え
 （「この類型に 1 件足す費用が低い」・`comparison.md` §1）は既に書いてあるが、
