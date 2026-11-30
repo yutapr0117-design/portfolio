@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_surfaces.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-10-26
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース) / LICENSES/FROZEN.md
 ---
 
@@ -18,6 +18,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 ## How
 
 `run(ctx)` が共有の `check()` / `ROOT` などを参照で受け取る（check.py 分割の型・exec 不使用）。各 Check は自前で対象 file を読み、`checks_aio_config.py` の 62-69 と変数を共有しない。
+
+451b / 451d は、記述子に複製された通知例を空白を畳んで全体照合する。部分文字列では、識別子だけや留保・URL を欠く途中の文でも同期済みと判定していた。1.0 / 1.1 は凍結時から `Full text:` 以下を載せていないので、その前の段落全体に限って許す。1.2 以後にはこの例外を広げない。正常な通知・空白差と、先頭/末尾の欠落・識別子だけ・別版・型違いの対照を 451b で実行する。これは記述子の複製の同期であり、採用者に通知例の逐語使用を義務付けるものではない。
 
 ## Constraints
 
