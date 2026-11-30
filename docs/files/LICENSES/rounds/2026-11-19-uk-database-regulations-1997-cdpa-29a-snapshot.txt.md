@@ -17,6 +17,8 @@ Copyright and Rights in Databases Regulations 1997 (SI 1997/3032)・Copyright, D
 
 ## How
 
+商用の解析でデータベースを複製する場合、1997年規則のデータベース権と CDPA s.29A の非商業研究の例外は異なる対象・条件を持つ。どの権利について草案の許諾を必要とするかを分けて確認する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-19-uk-database-regulations-1997-cdpa-29a-snapshot.txt#L16-L45)。草案で対照する箇所は [1.5草案 §1.6](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L83-L90) ／ [1.5草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L141-L148)。 [発行元の資料](https://www.legislation.gov.uk/ukpga/1988/48/section/29A)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
