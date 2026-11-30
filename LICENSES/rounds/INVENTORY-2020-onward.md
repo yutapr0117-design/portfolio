@@ -96,6 +96,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-29 | 独連邦司法省（gesetze-im-internet.de） | **観測（UrhG 42 条・44b 条・60d 条・撤回権と TDM の例外・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt` |
 | 2026-11-30 | ドイツ連邦通常裁判所の判決 | **観測（BGH I ZR 69/08 Vorschaubilder I の Leitsatz c) と同意・撤回の段・RWS の判決の写しの PDF から字を取り出した）** | `2026-11-30-de-bgh-i-zr-69-08-vorschaubilder-einwilligung-snapshot.txt` |
 | 2026-11-30 | カナダ著作権法 | **観測（カナダ著作権法 13 条 (3)(4)(7)・14 条 (1)・14.1 条 (2)〜(4)・Justice Laws・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-30-ca-copyright-act-13-14-14-1-snapshot.txt` |
+| 2026-11-30 | 英国の判決 | **観測（Pfizer v Moderna 2024・Find Case Law の 1〜56 段だけ・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-30-uk-pfizer-v-moderna-2024-ewhc-1648-paras-10-14-24-snapshot.txt` |
+| 2026-11-30 | 米国最高裁判決 | **観測（De Forest 1927・LII・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-30-us-de-forest-1927-implied-licence-snapshot.txt` |
 | 2026-11-30 | EU 指令 | **観測（EU 追及権指令 2001/84 の 1 条 1 項・4 項・legislation.gov.uk の as adopted の PDF を手元で取り出した）** | `2026-11-30-eu-directive-2001-84-resale-right-art-1-snapshot.txt` |
 | 2026-11-30 | 米国法典 | **観測（17 U.S.C. §203(a) の頭の文の全文・片を継いだもの・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-30-us-17-usc-203-a-opening-sentence-snapshot.txt` |
 | 2026-11-30 | 韓国著作権法 | **観測（韓国著作権法 135 条・KCC の英訳・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-30-kr-copyright-act-135-donation-snapshot.txt` |
