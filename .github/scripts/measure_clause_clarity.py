@@ -51,8 +51,6 @@ import statistics
 import sys
 import urllib.request
 
-from measure_quote_drift import _current_draft_version
-
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 CACHE = os.environ.get("CLARITY_CACHE", "/tmp/lic")
@@ -79,6 +77,8 @@ def sentences(text):
 
 def row(name, text):
     ss = sentences(text)
+    if not ss:
+        raise ValueError(f"{name}: 測定できる文が無い")
     wl = [len(s.split()) for s in ss]
     lg = [s for s in ss if len(s.split()) > 45]
     enum = [s for s in lg if s.count(",") >= 3]
@@ -90,9 +90,27 @@ def row(name, text):
 
 def body(text, start="1. DEFINITIONS", end="END OF TERMS"):
     """ACD の本文（条項部分）だけを取る。前文と末尾の注記は条文ではない。"""
-    if start in text and end in text:
-        return text[text.index(start):text.index(end)]
-    return text
+    starts = list(re.finditer(r"^" + re.escape(start) + r"[^\S\n]*$", text, re.M))
+    ends = list(re.finditer(r"^" + re.escape(end) + r"[^\S\n]*$", text, re.M))
+    if len(starts) != 1 or len(ends) != 1 or starts[0].start() >= ends[0].start():
+        raise ValueError("ACD の条項の開始・終了行を一意に確定できない")
+    return text[starts[0].start():ends[0].start()]
+
+
+def versions(here):
+    """比較する草案を一意に選び、直前版は実在する確定本文から導く。"""
+    lic = pathlib.Path(here, "LICENSES")
+    drafts = [m[1] for p in lic.glob("ACD-*-DRAFT.txt")
+              if (m := re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT.txt", p.name))
+              and "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
+    fixed = sorted((m[1] for p in lic.glob("ACD-*.txt")
+                    if (m := re.fullmatch(r"ACD-(\d+\.\d+).txt", p.name))), key=lambda v: tuple(map(int, v.split('.'))))
+    if len(drafts) != 1 or not fixed:
+        raise ValueError(f"作業中の草案または確定本文が定まらない: drafts={drafts}, fixed={fixed}")
+    previous = [v for v in fixed if tuple(map(int, v.split('.'))) < tuple(map(int, drafts[0].split('.')))]
+    if not previous:
+        raise ValueError("草案より前の確定本文が無い")
+    return drafts[0], previous[-1], fixed
 
 
 def fetch_peers():
@@ -105,16 +123,16 @@ def fetch_peers():
         req = urllib.request.Request(SPDX.format(lid), headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.load(r)
+        if not isinstance(data, dict) or not isinstance(data.get("licenseText"), str) or not data["licenseText"].strip():
+            raise ValueError(f"{lid}: SPDX 応答に本文が無い")
         with open(path, "w", encoding="utf-8") as fh:
-            fh.write(data.get("licenseText", ""))
+            fh.write(data["licenseText"])
         print("fetched", lid, file=sys.stderr)
 
 
 def diff(here):
     """作業中の草案と直前の確定版の差 (--diff)。返り値は表示した行の数 (テスト用)。"""
-    _v = _current_draft_version()
-    major, minor = _v.split(".")
-    prev = f"{major}.{int(minor) - 1}"
+    _v, prev, _fixed = versions(here)
     texts = {}
     for name, path in ((f"ACD-{prev}", f"LICENSES/ACD-{prev}.txt"), (f"ACD-{_v} draft", f"LICENSES/ACD-{_v}-DRAFT.txt")):
         with open(os.path.join(here, path), encoding="utf-8") as fh:
@@ -138,7 +156,7 @@ def diff(here):
     return shown
 
 
-def main():
+def run():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true",
                     help="比較対象の本文を SPDX から取得してキャッシュする")
@@ -147,16 +165,14 @@ def main():
     args = ap.parse_args()
     if args.diff:
         diff(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-        return
+        return 0
     if args.fetch:
         fetch_peers()
     here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     rows = []
     # 投稿した 1.0、最新の凍結版、作業中の草案を測る。出す版は申請の日に確定する最新版なので、版を決め打ちすると
     # 確定した日に出す版の行が消える (2026-11-07: 1.1 を名指していたので、1.4 確定後の表に 1.4 が出なかった)。
-    _v = _current_draft_version()
-    _fixed = sorted((p.name[4:-4] for p in pathlib.Path(here, "LICENSES").glob("ACD-[0-9].[0-9]*.txt")
-                     if not p.name.endswith("-DRAFT.txt")), key=lambda v: tuple(map(int, v.split("."))))
+    _v, _prev, _fixed = versions(here)
     for name, path in [(f"ACD-{v}", f"LICENSES/ACD-{v}.txt") for v in dict.fromkeys((_fixed[0], _fixed[-1]))] + [
             (f"ACD-{_v} draft", f"LICENSES/ACD-{_v}-DRAFT.txt")]:
         with open(os.path.join(here, path), encoding="utf-8") as fh:
@@ -169,14 +185,22 @@ def main():
             continue
         with open(path, encoding="utf-8") as fh:
             rows.append(row(lid, fh.read()))
+    if missing:
+        raise ValueError(f"比較対象の本文が無い: {missing}。--fetch で取得してから比較する")
     hdr = ("licence", "sents", "mean", "median", "max", "45+%", "enum%", "sub2%")
     print(f"{hdr[0]:16}{hdr[1]:>6}{hdr[2]:>7}{hdr[3]:>8}{hdr[4]:>6}{hdr[5]:>7}{hdr[6]:>7}{hdr[7]:>7}")
     for r in rows:
         print(f"{r[0]:16}{r[1]:>6}{r[2]:>7}{r[3]:>8}{r[4]:>6}{r[5]:>7}{r[6]:>7}{r[7]:>7}")
-    if missing:
-        print(f"\nWARNING: comparison texts are not available: {missing}. Run with --fetch. "
-              "A table with texts missing is not a comparison.", file=sys.stderr)
+    return 0
+
+
+def main():
+    try:
+        return run()
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: 明晰さの比較を完了できない: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
