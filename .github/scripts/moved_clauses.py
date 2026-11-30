@@ -18,12 +18,16 @@
     python3 .github/scripts/moved_clauses.py --pin
         # 出す版を替える前の門 (ACD-N.M-GATE.md・議題 31) の印を、いまの草案・一覧・文で書き直す (動いたら since は今日 = 数え直し)
 
+動作は1つだけ指定する。未知のオプション・余分な入力・動作の併用は終了2で止め、--pin の書込みを始めない。
+--dry-run は提供していない。--pin と一緒に指定しても固定を更新せず拒否する。
+
 **条の本文**は空白を畳んで比べる（折り返しだけの差は動いたと数えない）。条の中の段 (a)〜(e) は条に含める。
 **測っていないもの**: 動いた条を引く別の条の読み（`Section N.M` の参照）。--refs を付けると、動いた条を参照する条も添える。
 終了コード: 動いた条（--ledger では当て直しの要る行）が 1 つ以上なら 1、無ければ 0、読めなければ 2。
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import re
 import subprocess
@@ -253,19 +257,36 @@ def referenced_clauses(text: str, known: set[str]) -> set[str]:
     return out
 
 
+def command_arguments(argv: list[str]) -> argparse.Namespace:
+    """動作と入力を全部確かめてから、読取り又は固定の書込みへ進む。"""
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--pin", action="store_true", help="作業中の草案の固定の印を書き直す")
+    mode.add_argument("--effect-diff", action="store_true", help="効果の差の記録を確認する")
+    mode.add_argument("--ledger", metavar="FILE", help="判定の台帳を確認する")
+    parser.add_argument("--refs", action="store_true", help="通常の比較で、動いた条を参照する条も出す")
+    parser.add_argument("inputs", nargs="*", metavar="BEFORE_OR_AFTER")
+    options = parser.parse_intermixed_args(argv)
+    if options.pin or options.effect_diff or options.ledger is not None:
+        if options.inputs or options.refs:
+            parser.error("--pin / --effect-diff / --ledger は通常の比較の入力や --refs と併用できない")
+    elif len(options.inputs) not in (1, 2):
+        parser.error("通常の比較は BEFORE と、必要なら AFTER の2本までを指定する")
+    return options
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         errors = clause_input_selftest_errors()
         print("\n".join(errors) if errors else "self-test: 11 passed (clause identity and nonempty bodies)")
         return 1 if errors else 0
-    if "-h" in argv or "--help" in argv or not argv:
-        print(__doc__)
-        return 0 if argv else 2
-    if argv[0] == "--pin":
+    options = command_arguments(argv)
+    if options.pin:
         from _lib_gate_pin import repin
         print(repin())
         return 0
-    if argv[0] == "--effect-diff":
+    if options.effect_diff:
         d = working_draft()
         v = re.match(r"ACD-(\d+\.\d+)-DRAFT", d.name).group(1)
         prev = max((re.match(r"ACD-(\d+\.\d+)\.txt$", p.name).group(1) for p in (ROOT / "LICENSES").glob("ACD-*.txt")
@@ -274,15 +295,15 @@ def main(argv: list[str]) -> int:
         print(f"候補 {d.name} の body-sha256 {body_sha(d.read_text(encoding='utf-8'))}")
         print("\n".join(f"  - {x}" for x in bad) if bad else "OK: 効果の差の読みは、いまの候補についてのもので、仕分けの無い差は 0")
         return 1 if bad else 0
-    if argv[0] == "--ledger":
-        return ledger(Path(argv[1]))
-    args = [a for a in argv if not a.startswith("--")]
+    if options.ledger is not None:
+        return ledger(Path(options.ledger))
+    args = options.inputs
     a, b = clauses(load(args[0])), clauses(load(args[1] if len(args) > 1 else None))
     ch, new, gone = moved(a, b)
     print(f"動いた条 {len(ch)}: {' '.join('§' + k for k in ch) or 'なし'}")
     print(f"新しい条 {len(new)}: {' '.join('§' + k for k in new) or 'なし'}")
     print(f"消えた条 {len(gone)}: {' '.join('§' + k for k in gone) or 'なし'}")
-    if "--refs" in argv:
+    if options.refs:
         changed = set(ch + new + gone)
         dependencies = {c: referenced_clauses(body, set(a) | set(b)) for c, body in b.items() if c not in changed}
         refs = {k: sorted(c for c, targets in dependencies.items() if k in targets) for k in ch + new + gone}
@@ -292,5 +313,96 @@ def main(argv: list[str]) -> int:
     return 1 if ch or new or gone else 0
 
 
+def command_selftest() -> tuple[int, list[str]]:
+    """実CLIと固定の書き手を合成9.8/9.9の一時repoで試す。実在の読みや門は操作しない。"""
+    import shutil
+    import tempfile
+    repo = Path(__file__).resolve().parents[2]
+    cases = [
+        ("pin", ["--pin"], 0, True),
+        ("repin", ["--pin"], 0, True),
+        ("repin dry-run", ["--pin", "--dry-run"], 2, False),
+        ("pin dry-run", ["--pin", "--dry-run"], 2, False),
+        ("pin effect", ["--pin", "--effect-diff"], 2, False),
+        ("effect pin", ["--effect-diff", "--pin"], 2, False),
+        ("pin source", ["--pin", "before.txt"], 2, False),
+        ("pin refs", ["--pin", "--refs"], 2, False),
+        ("pin ledger", ["--pin", "--ledger", "ledger.md"], 2, False),
+        ("pin typo", ["--pin", "--chek"], 2, False),
+        ("effect source", ["--effect-diff", "before.txt"], 2, False),
+        ("ledger extra", ["--ledger", "ledger.md", "before.txt"], 2, False),
+        ("comparison extra", ["before.txt", "after.txt", "another.txt"], 2, False),
+        ("comparison unknown", ["before.txt", "after.txt", "--ref"], 2, False),
+        ("compare same", ["after.txt", "after.txt"], 0, False),
+        ("compare changed", ["before.txt", "after.txt"], 1, False),
+        ("compare current", ["before.txt"], 1, False),
+        ("compare refs", ["before.txt", "after.txt", "--refs"], 1, False),
+        ("compare refs first", ["--refs", "before.txt", "after.txt"], 1, False),
+        ("compare refs middle", ["before.txt", "--refs", "after.txt"], 1, False),
+        ("ledger", ["--ledger", "ledger.md"], 0, False),
+        ("effect", ["--effect-diff"], 1, False),
+        ("help", ["--help"], 0, False),
+        ("pin help", ["--pin", "--help"], 0, False),
+        ("missing ledger", ["--ledger"], 2, False),
+        ("empty", [], 2, False),
+    ]
+    rows = []
+    for label, argv, expected_code, writes_gate in cases:
+        with tempfile.TemporaryDirectory(prefix="acd-moved-command-") as td:
+            root = Path(td)
+            scripts, lic = root / ".github/scripts", root / "LICENSES"
+            scripts.mkdir(parents=True)
+            lic.mkdir()
+            for name in ("moved_clauses.py", "_lib_gate_pin.py"):
+                shutil.copy2(repo / ".github/scripts" / name, scripts / name)
+            # No real draft, reading, pin or result is copied into this repository.
+            prefix = "Synthetic CLI fixture\n" + "-" * 80 + "\n1. TERMS\n"
+            before = prefix + "  1.1 You may publish.\n  1.2 See Section 1.1.\nEND OF TERMS\n"
+            after = before.replace("may publish", "may copy")
+            for name, body in (("before.txt", before), ("after.txt", after), ("another.txt", before)):
+                (root / name).write_text(body, encoding="utf-8")
+            (lic / "ACD-9.9-DRAFT.txt").write_text(after, encoding="utf-8")
+            (lic / "ACD-9.8.txt").write_text(before, encoding="utf-8")
+            (lic / "CHANGES-ACD-9.9.txt").write_text("Synthetic changes.\n", encoding="utf-8")
+            gate = lic / "ACD-9.9-GATE.md"
+            gate.write_text("<!-- GATE-TEXT -->\nSynthetic rule.\n<!-- /GATE-TEXT -->\n"
+                            "<!-- GATE-PROMPT -->\nSynthetic instruction.\n<!-- /GATE-PROMPT -->\n"
+                            "<!-- GATE-PIN: pending -->\n<!-- GATE-RESULT: none -->\n", encoding="utf-8")
+            if label.startswith("repin"):
+                old_pin = "<!-- GATE-PIN: version=9.9 since=2000-01-01 days=7 " + " ".join(
+                    key + "-sha256=" + "0" * 64 for key in ("body", "changes", "text", "prompt")) + " -->"
+                gate.write_text(gate.read_text(encoding="utf-8").replace("<!-- GATE-PIN: pending -->", old_pin), encoding="utf-8")
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True, capture_output=True)
+            subprocess.run(["git", "add", "LICENSES"], cwd=root, check=True, capture_output=True)
+            subprocess.run(["git", "-c", "user.name=Synthetic fixture", "-c", "user.email=fixture@example.invalid",
+                            "-c", "commit.gpgsign=false", "commit", "-qm", "Synthetic input"],
+                           cwd=root, check=True, capture_output=True)
+            commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            (root / "ledger.md").write_text(f"- §1.1 | synthetic | 本文 {commit}\n", encoding="utf-8")
+            watched = [*lic.glob("*"), *root.glob("*.txt"), root / "ledger.md"]
+            original = {p: p.read_bytes() for p in watched}
+            cp = subprocess.run([sys.executable, str(scripts / "moved_clauses.py"), *argv], cwd=root,
+                                capture_output=True, text=True)
+            changed = [p.relative_to(root).as_posix() for p in watched if p.read_bytes() != original[p]]
+            wanted_changes = ["LICENSES/ACD-9.9-GATE.md"] if writes_gate else []
+            output_ok = True
+            if label in ("compare changed", "compare current") or label.startswith("compare refs"):
+                output_ok = "動いた条 1: §1.1" in cp.stdout
+            if label.startswith("compare refs"):
+                output_ok = output_ok and "§1.1 を参照する条" in cp.stdout and "§1.2" in cp.stdout
+            if label == "effect":
+                output_ok = "ACD-9.9-EFFECT-DIFF.md が無い" in cp.stdout
+            if label == "ledger":
+                output_ok = "当て直しの要る (行, 条) 0" in cp.stdout
+            ok = cp.returncode == expected_code and changed == wanted_changes and output_ok
+            rows.append({"label": label, "argv": argv, "passed": ok, "returncode": cp.returncode,
+                         "changed": changed, "stdout": cp.stdout, "stderr": cp.stderr})
+    return len(rows), [row["label"] for row in rows if not row["passed"]]
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--command-self-test"]:
+        count, bad = command_selftest()
+        print(f"command-self-test: {count - len(bad)}/{count} passed" + (f" {bad}" if bad else ""))
+        sys.exit(1 if bad else 0)
     sys.exit(main(sys.argv[1:]))
