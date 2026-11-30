@@ -83,6 +83,32 @@ def snapshot_names(text: str) -> list[str]:
     return SNAP.findall(text)
 
 
+def is_law_snapshot(text: str) -> bool:
+    r"""法令・判例という保存時の分類。公式性や、その資料がACDの命題を支えるかは判定しない。
+
+    >>> is_law_snapshot('Source: https://www.courts.go.jp/fixture\nLaw: Synthetic judgment\n\n----- begin fetched passages -----\nText')
+    True
+    >>> is_law_snapshot('Source: https://www.copyright.gov/fixture\nLaw: Synthetic statute\n')
+    True
+    >>> is_law_snapshot('Source: https://uscode.house.gov/fixture\nRetrieved: legacy record\n')
+    True
+    >>> is_law_snapshot('Source: https://opensource.org/faq\n\n----- begin fetched passages -----\nLaw: quoted body label')
+    False
+    >>> is_law_snapshot('Source: https://opensource.org/faq\nLaw:   \n')
+    False
+    >>> is_law_snapshot('Source: https://example.org/reprint\nLaw: Declared legal-source reprint\n')
+    True
+    >>> is_law_snapshot('Source: https://opensource.org/faq\n')
+    False
+    """
+    marker = "----- begin fetched passages -----"
+    header = text.split(marker, 1)[0] if marker in text else text.split("\n\n", 1)[0]
+    if re.search(r"^Law:[ \t]*\S[^\n]*$", header, re.M):
+        return True
+    # Law を持たない旧形式は従来の出所による分類を保つ。
+    return bool(LAW_HOST.search(text[:1500]))
+
+
 def ckey(c: str) -> tuple:
     return tuple(int(x) for x in re.findall(r"\d+", c))
 
