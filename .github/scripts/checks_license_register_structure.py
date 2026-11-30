@@ -21,6 +21,7 @@ import datetime
 import io
 import re
 from _lib_dossier import against_text, errata_text  # register (against) の file の一覧は 1 か所
+from _lib_material_references import named_register_references, material_reference_examples
 import tokenize
 
 from collections import Counter
@@ -286,7 +287,7 @@ def run(ctx):
             _r = _row.strip()[1:]
             _r = _r[:-1] if _r.endswith("|") and not _r.endswith("\\|") else _r
             return [_x.strip() for _x in re.split(r"(?<!\\)\|", _r)]
-        _bad474, _seen474, _rows474 = [], {}, []
+        _bad474, _seen474, _rows474 = material_reference_examples()[0], {}, []
         for _l in _t474.splitlines():
             _m = re.match(r"^\s{0,3}\|\s*\**\s*(\d+)\s*\**\s*\|", _l)
             if not _m:
@@ -359,7 +360,7 @@ def run(ctx):
                 _c = _cells474(_l)
                 _hits = [(_m, _c[0]) for _m in re.finditer(r"#(\d+)(?!\d)", _c[0])]
                 if len(_c) > 2:
-                    _hits += [(_m, _c[2]) for _m in re.finditer(r"against\.md`?\s*#(\d+)(?!\d)", _c[2])]
+                    _hits += [(_m, _c[2]) for _m in named_register_references(_c[2])]
                 for _m, _cell in _hits:
                     _n474c += 1
                     _r, _k = _m.group(1), _kind474c.get(_m.group(1))
