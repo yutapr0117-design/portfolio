@@ -14,8 +14,13 @@
 22% → 38.9% へ **我々に有利な向きに** 膨らんでいた。
 **対照（新しい道具で既知の数字を再現してみる）だけがこれを教えた。**
 """
+import argparse
+import collections
+import json
 import os
-import pathlib, re, collections, json, re, collections, json
+import pathlib
+import re
+import sys
 from email.header import decode_header, make_header
 SP = pathlib.Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", "archive-cache"))
 FROM = re.compile(r"^From .*\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b")
@@ -57,13 +62,15 @@ def parse(p):
     return [m for m in out if m["s"]]
 
 def run(lst, lo=0, hi=9999):
-    MON = "January February March April May June July August September October November December".split()
     th, msgs, months = collections.defaultdict(int), 0, 0
     for p in sorted(SP.glob(f"{lst}-*.txt")):
         y = int(p.stem.split("-")[2])
         if not (lo <= y <= hi): continue
         months += 1
-        for m in parse(p):
+        records = parse(p)
+        if not records:
+            raise ValueError(f"{p.name} から件名を持つ通を1つも読めない (空の写し・mbox の形式を確認)")
+        for m in records:
             s = norm(m["s"])
             # **ダイジェストはスレッドではない。** mailman の `<list> digest, vol N, issue M` は
             # 1 通ごとに別題になるので、**必ず「返信ゼロのスレッド」として数えられる**。
@@ -75,15 +82,29 @@ def run(lst, lo=0, hi=9999):
             # 「沈黙は普通だ」という我々に**有利な**読みを水増しする (#87 / #88 の class)。
             if DIGEST.match(s): continue
             th[s] += 1; msgs += 1
+    if not months:
+        raise ValueError(f"{lst} ({lo}–{hi}) の月次アーカイブが無い: {SP}")
     z = sum(1 for v in th.values() if v == 1)
-    return months, msgs, len(th), z, (round(z/len(th)*100, 1) if th else 0)
+    return months, msgs, len(th), z, (round(z/len(th)*100, 1) if th else None)
 
-print("=== 対照: #109 の窓に当てる（#109 は 30 か月 / 439 通 / 68 スレッド / 22%）===")
-print("  license-discuss 2024-2026:", run("license-discuss", 2024, 2026))
-print("\n=== 全数 ===")
-res = {}
-for lst in ("license-review", "license-discuss"):
-    res[lst] = run(lst)
-    mo, ms, t, z, r = res[lst]
-    print(f"  {lst:16} {mo} か月 / {ms} 通 / {t} スレッド / 返信ゼロ {z} = {r}%")
-print(json.dumps(res, ensure_ascii=False))
+
+def main():
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    try:
+        control = run("license-discuss", 2024, 2026)
+        res = {lst: run(lst) for lst in ("license-review", "license-discuss")}
+    except (OSError, ValueError) as exc:
+        print(f"STOP: 返信ゼロ率を測定できない: {exc}", file=sys.stderr)
+        return 2
+    print("=== 対照: #109 の窓に当てる（#109 は 30 か月 / 439 通 / 68 スレッド / 22%）===")
+    print("  license-discuss 2024-2026:", control)
+    print("\n=== 全数 ===")
+    for lst, (mo, ms, t, z, rate) in res.items():
+        shown = f"{rate}%" if rate is not None else "算出不可 (対象スレッド0)"
+        print(f"  {lst:16} {mo} か月 / {ms} 通 / {t} スレッド / 返信ゼロ {z} = {shown}")
+    print(json.dumps(res, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
