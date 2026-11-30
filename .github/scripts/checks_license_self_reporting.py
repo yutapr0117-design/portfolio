@@ -144,7 +144,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 import json
 import re
 from _lib_descriptor_json import loads_descriptor
-from _lib_dossier import against_text, counsel_question_count_misses, errata_text, is_against, triage_identity_misses, counted_claim_misses  # register (against) の file の一覧は 1 か所
+from _lib_dossier import against_text, counsel_question_count_misses, errata_text, is_against, triage_identity_misses, counted_claim_misses, faq_identity_misses  # register (against) の file の一覧は 1 か所
 from _lib_errata_closure import closure_matches
 from _lib_draft_counts import draft_length_claims  # face (x) の本体
 import sys
@@ -288,17 +288,8 @@ def run(ctx):
                 _bad460.append(f"(u) 凡例に無い分類語がある: {_odd460u[:8]}")
 
         # (t) FAQ の項番の頭文字が、それが置かれた節 (`## X.`) と一致すること
-        _sec460t, _bad460t = None, []
-        for _ln460t in _fq460.split("\n"):
-            _ms460t = re.match(r"^## ([A-Z])\. ", _ln460t)
-            if _ms460t:
-                _sec460t = _ms460t.group(1)
-                continue
-            _mq460t = re.match(r"^### ([A-Z])(\d+)\. ", _ln460t)
-            if _mq460t and _mq460t.group(1) != _sec460t:
-                _bad460t.append(f"{_mq460t.group(1)}{_mq460t.group(2)} は {_sec460t} 節の下")
-        if _bad460t:
-            _bad460.append(f"(t) FAQ の項番が節と食い違う: {_bad460t} (索引は頭文字で数えるので、読み手は別の節を探す)")
+        for _msg460t in faq_identity_misses(_fq460):
+            _bad460.append(f"(t) {_msg460t} (索引の質問 ID は一意で、同じ頭文字の節の下に置く)")
 
         # (b) 索引の「使う側 N 問 / プロセス M 問」
         _fa460 = len(re.findall(r"^### A\d+\.", _fq460, re.M))
