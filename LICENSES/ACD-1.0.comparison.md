@@ -614,14 +614,20 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > I am not arguing that copyleft is wrong. I am saying it does not fit what this particular
 > work is for.
 >
-> - **GPL-2.0 / GPL-3.0** require that derivative works be distributed under the same terms
->   and that source be made available. **AGPL-3.0** extends that to network use: under its
->   section 13, a modified version that supports remote interaction must offer its remote
->   users the corresponding source ([text](https://opensource.org/license/agpl-3.0)). Those are
->   conditions, and this instrument is built on having none in respect of the Work (Section 10.1; ACD-1.4 excepts Your capacity as a Dedicator) — not because
->   conditions are bad, but because the work exists to be absorbed by systems that cannot
->   accept terms (Section 1.6 speaks of automated actors, Section 2.3 removes acceptance).
->   A model trained on a corpus cannot "distribute the corresponding source".
+> - **GPL-2.0 / GPL-3.0** attach copyleft and source obligations when covered works are
+>   distributed or conveyed ([GPL-2.0 §§2–3](https://opensource.org/license/gpl-2.0),
+>   [GPL-3.0 §§5–6](https://opensource.org/license/gpl-3.0)). **AGPL-3.0** also addresses network
+>   use: under its section 13, a modified version that supports remote interaction must offer
+>   its remote users the corresponding source ([text](https://opensource.org/license/agpl-3.0)).
+>   ACD chooses not to impose those obligations on a recipient in respect of the Work
+>   (Section 10.1; ACD-1.4 excepts Your capacity as a Dedicator).
+>   That is a difference in terms, not proof that automated use makes compliance impossible.
+>   GPL-3.0 §0 addresses individuals and organisations as licensees; §9 requires no acceptance
+>   merely to receive or run a copy, while modification or propagation indicates acceptance.
+>   ACD-1.4 §1.6 likewise gives permission to the operator and the person or entity on whose
+>   behalf a system acts. Whether a particular trained model or output is a covered work,
+>   and which act triggers an obligation, must be assessed separately. A model's inability
+>   to perform a legal act does not establish that its operator cannot supply source.
 > - **LGPL** and **MPL-2.0** are weaker but still conditional: MPL is file-level copyleft with
 >   a patent grant and **patent retaliation**: under its section 5.2, a party that brings a
 >   patent infringement claim alleging that a Contributor Version infringes — other than a
@@ -638,6 +644,8 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > **What ACD-1.0 gives up by not being copyleft:** a downstream user may take the work,
 > improve it, and share nothing back. That is a real cost and I accept it. Section 4.5 says
 > so plainly — You may redistribute under terms incompatible with these.
+
+**2026-11-30 訂正**: 旧答えは、機械は条件を受諾できずモデルはソースを配れないことを理由にしていた。ACD の §1.6 は運用者と委託者にも許諾を与え、GPL-3.0 も個人・組織を licensee としている。学習を行うことだけで全ての copyleft 条件が発動する、または運用者が遵守できない、とは本文から言えない。対象物・行為・主体を分けたうえで、ACD が受領者に条件を課さないという差を述べる。
 
 **なぜこう答えるか**: copyleft 支持者に対して「条件は悪」と言うと議論が価値観の衝突になる。**「あなたの選択が誤りだとは言っていない。この作品には合わないだけだ」**と述べ、**失うもの（還元されない）を自分から認める**のが唯一噛み合う形である。EUPL の多言語設計を褒めているのは追従ではなく、§16.4 が実際にその方向を採っているからである。
 
