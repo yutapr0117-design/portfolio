@@ -77,6 +77,10 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        472n と paraphrase_sheet のどの面にも入っておらず、別の AI の PR が 27 本続けて言い換えのずれを直しに来て初めて見えた (PR 4575 で足した)。
        audience の欄はドシエのほぼ全冊が審査者を挙げるので区別にならない (53 冊) —— clause-numbers の宣言は「審査者に条の番号で読ませる」
        という強い印で、導入の日に宣言する 8 冊はすべて面に在った。宣言する文書が 0 冊なら RED (front matter の形が変わったまま黙らせない)。
+       **逆側 (議題 42)**: 470d は「宣言したのに面に無い」だけを止め、**審査者向けなのに宣言しない文書は見えない**。その形を **470d の逆側 (ADVISORY・
+       72 の条件)** が数える: §N.M を 10 以上引き、宣言も面への載りも無い冊。導入の日に 66 冊が当たり、59 冊は作業記録の名の型 (_RECORD470D)、
+       3 冊は理由つきの表 (_NOT_OUTWARD470D) で外し、外向きの 2 冊 (QUESTIONS-FOR-PRACTITIONERS・ADOPTING) は面へ足した (470b 22 冊 1080 片・
+       470c 323 件・506 30 件で緑)。残る 2 冊 (jurisdictions・comparison) は 1.0 と 1.4 の番号が混ざり、面に入れるかは議題 43 で決める。
 
   505. **委員長でなかった時期の発言者を「委員長」「chair」と書かないこと** (BLOCKING・2026-11-25・議題 33):
        決める側の誰が、どの資格で言ったかは重みを変える (against #186)。2026-10 に約 115 か所を直した型が、提出の材料 2 か所で再発した
@@ -291,6 +295,33 @@ def _declared_faces_470d(ROOT, check):
            "checks_license_quotation._OUTWARD470B に足す (470b・470c・506 と paraphrase_sheet がそこから面を導く)"
            if declared else "Check 470d: clause-numbers を宣言する文書が 1 つも読めない (front matter の形が変わったなら直す —— 無いと黙らせない)"),
           blocking=True)
+    # 470d の逆側 (ADVISORY・議題 42 の 72 の条件・470d の名で出す —— ADVISORY は mutation で捕捉を測れないので枝番を分けない): 宣言も面への載りも無いまま §N.M を 10 以上引く冊を数えて出す。作業記録は名の型で外し、
+    #   型に当たらない記録は _NOT_OUTWARD470D に理由つきで外す。残りは「外向きなら宣言して面へ・記録なら理由を書いて外す」の候補
+    cands = []
+    for p in sorted(L.glob("*.md")):
+        if p.name in faces or p.name in declared or p.name in _NOT_OUTWARD470D or _RECORD470D.search(p.name):
+            continue
+        n = len(re.findall(r"§\s?\d{1,2}\.\d{1,2}(?![\d.]\d)", p.read_text(encoding="utf-8")))
+        if n >= 10:
+            cands.append(f"{p.name} ({n})")
+    check(not cands,
+          "Check 470d (ADVISORY・逆側): §N.M を 10 以上引くのに宣言も面への載りも無い冊は 0 (作業記録は名の型と理由の表で外した)",
+          (f"Check 470d (ADVISORY・逆側): §N.M を 10 以上引くのに clause-numbers の宣言も _OUTWARD470B への載りも無い冊: {cands}。"
+           "審査者に条の番号で読ませる文書なら冒頭に clause-numbers を書いて面へ、作業記録なら _NOT_OUTWARD470D に理由を書いて外す"),
+          blocking=False)
+
+
+# 470d の逆側が外す作業記録の名の型 (採掘・審査の記録・起草の記録・register と errata・運用の記録)。導入の日に 72 の基準 (§N.M が 10 以上・宣言なし・
+#   面に無し) に当たった 66 冊のうち 59 冊がこの型だった
+_RECORD470D = re.compile(r"readings|review-(?!responses)|reviewer-|board-decisions|dig-|gap-|census|corpus|outcomes|precedents|labels|venue|rules|doctrine"
+                         r"|TRIAL|CHANGELIST|SELF-AUDIT|EFFECT-DIFF|UNIQUE-READING|TRIAGE|DRAFT|against|errata|BOTTLENECKS"
+                         r"|READ-THREADS|AUDIT|OSI-EVENTS|PEER-REVIEW|BLIND|REFLECTION|AS-OF|FROZEN|README|PLAN|PROTOCOL|SYNTHESIS|LEGAL")
+# 型に当たらない記録 (理由つき・470d の逆側)。jurisdictions と comparison は 1.0 と 1.4 の番号が混ざる冊で、面に入れるかは議題 43 で数えて決める
+_NOT_OUTWARD470D = {
+    "ACD-1.0.discussion-log.md": "license-discuss から license-review への橋渡しの議論ログ (記録)",
+    "ACD-1.4-RESEARCH-RECORDS.md": "1.4 の作業で外部資料を当てた記録 (audience は実装者と監査人)",
+    "ACD-1.0.jurisdictions-sources.md": "jurisdictions の §9 に届いた法源とその原典の写し (原典の逐語を持つので 470b の本文照合の対象でない)",
+}
 
 
 def _target_version_470c(ROOT, check):
@@ -347,6 +378,7 @@ def _target_version_470c(ROOT, check):
 # 470b の対象: 審査者・法律家に出す、本文を「いまの文」として引く文書 (errata・against・試作の冊は途中の草案を歴史として引くので外す)
 _OUTWARD470B = ("ACD-1.0.submission*.md", "REVIEWERS*.md", "ACD-1.*-CLAUSE-REFERENCE-DRAFT.md", "ACD-1.*.clause-reference.md", "FAQ*.md",
                 "ACD-1.0.review-responses*.md", "ACD-1.0.objection-map.md", "SUBMISSION-MATERIALS*.md", "READY-TO-SUBMIT.md", "QUESTION-INDEX.md",
+                "QUESTIONS-FOR-PRACTITIONERS.md", "ADOPTING.md",  # 議題 42 の 72 の条件の数えで出た外向きの 2 冊 (2026-11-30)
                 "QUESTIONS-FOR-COUNSEL*.md")  # 分冊 (法の側の段・72 の案・2026-11-30) も同じ面
 
 
