@@ -21,7 +21,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ## Constraints
 
-- 本文は切り出しの前と 1 字も変えていない。
+- 切り出し時の本文は保持し、その後の法源照合による訂正は照合日と一次資料を付けて行う。
 - 指し先の段は見出しにしない（parser が番号の所有者と読むため）。
 - B8 の行（日本語・英語の索引）は親に残す。行に日付つきで足したら、深掘りの追記はこちらへ。
 
@@ -41,4 +41,4 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ### For third parties / auditors
 
-内容は分ける前と同じで、置き場所だけが変わった。
+人格権の法域比較では、プログラム固有の適用除外・特定の変更の例外・作品一般の権利要件を分ける。異なる分類を足した法域数から §12 の必要性や有効性を判定しない。同じプログラムの特則をブラジルと東ティモールの撤回権の評価にも当て、コードと同梱文書を一律に扱わない。
