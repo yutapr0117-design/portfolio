@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+トゥーボン法2条の商品・サービスの表示と、5条の特定の契約とでは対象が異なる。フランス語を使う義務が生じる行為を特定してから、翻訳が草案の解釈上どの地位にあるかを検討する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-18-loi-toubon-94-665-art-2-5-legifrance-snapshot.txt#L12-L22)。草案で対照する箇所は [1.5草案 §9.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L399-L400)。 [発行元の資料](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000349929)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
