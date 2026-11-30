@@ -95,6 +95,7 @@ import re
 from _lib_draft_markers import EFFECT_MARKERS_468U, TEXT_RULE_LEADS, clause_by_lead, state_hits  # 一覧は _lib_draft_markers.py (measure_clause_overlap.py --guard と共有)
 from _lib_dossier import errata_draft_quote_misses, dossier_draft_quote_misses, errata_text  # 草案の逐語の照合 (468w / 468a)
 from _lib_draft_counts import with_changes, bullet_components, changelist_table_total, clause_map, clause_map_bad, defined_term_uses, errata_list_mismatch, materials_0d_mismatches, draft_has_changes  # 468n / 468s / 定義語 / 468i / §0d
+from _lib_clause_map import clause_map_self_test
 
 def run(ctx):
     ROOT = ctx.ROOT
@@ -113,7 +114,7 @@ def run(ctx):
               else ROOT / "LICENSES" / "ACD-UNRESOLVED-DRAFT.txt")
     if _dr468.exists():
         _t468 = with_changes(_dr468)  # 外へ出した変更の一覧も冒頭として読む (2026-11-20・案 A の準備)
-        _bad468 = []
+        _bad468 = clause_map_self_test()[0]
         _comps468nb, _uses468d = [], {}  # 468n (箇条ごと) のまとまりと定義語の使用回数。OK の行に数を出す
         for _phrase in ("NOT IN FORCE", "NOT SUBMITTED", "NOT APPLIED"):
             if _phrase not in _t468:
@@ -631,7 +632,11 @@ def run(ctx):
                 for _a468n, _f468n, _l468n in re.findall(r"\b(\d+)\.(\d+) (?:to|through) \1\.(\d+)\b", _bul468n):
                     _named468n |= {f"{_a468n}.{_i}" for _i in range(int(_f468n), int(_l468n) + 1)}
                 # 番号を総替えした版 (CLAUSE-MAP が在る版) では、次版に無い前版の条は対応表が行き先を述べる (2026-11-24・議題 15)
-                _map468n = clause_map(ROOT / "LICENSES", _pv468n, _dvs468n)
+                try:
+                    _map468n = clause_map(ROOT / "LICENSES", _pv468n, _dvs468n)
+                except (OSError, ValueError) as _e468n:
+                    _map468n = {}
+                    _bad468.append(f"468n: {_e468n}")
                 _bad468 += clause_map_bad(_map468n, _pc468n, _dc468n) if _map468n else []
                 _moved468n = {k for k in _pc468n if k not in _dc468n and k in _map468n}
                 _unlisted468n = [k for k in _changed468n if k not in _named468n and k not in _moved468n]
