@@ -30,6 +30,7 @@ consistency は最後の成功・失敗集計まで出たことを確認する�
 - 上の doctest は Check 504b からも毎回実行する。`freeze_process_selftest_errors()` は確定の道具が呼ぶ consistency の結果も、完了した成功・予定された RED・途中終了・空出力・シグナル停止で対照する。
 
 - HEAD を見る。commit していない変更は予行に入らない。
+- 草案版と適用版は、確定処理の前にコピー先の tree から読む。呼出元の未commitの変更を、HEADの検証に期待値として混ぜない。Check 504bは異なる版を持つ2つの合成treeで経路を確認する。
 - `EXPECTED` は確定の直後に残って正しい RED の一覧である。一覧の外の RED は、確定の日に止まる場所が増えたことを意味する。
 - Check 362 は番号が同じまま別の mutation の anchor でも RED になる。orphan の件数を確定の道具が出す退役候補の一覧と照合する。2026-11-08 の予行で、草案の版で CHANGELIST を引いていた Check 496 の mutation が 362 に加わっていたのに、番号だけでは見えなかった。
 - 道具を壊して試した。`FROZEN TEXT` を別の語にすると Check 490 が一覧の外に出て失敗した（2026-11-07）。

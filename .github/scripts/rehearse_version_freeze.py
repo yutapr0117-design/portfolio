@@ -99,6 +99,16 @@ def freeze_process_selftest_errors() -> list[str]:
 
 
 def rehearse(tree: Path) -> list[str]:
+    # 調べるのはコピー先の HEAD。呼出元の未commit変更を期待値へ混ぜない。
+    drafts = [p for p in sorted((tree / "LICENSES").glob("ACD-*-DRAFT.txt"))
+              if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
+    if len(drafts) != 1:
+        return [f"予行の tree の作業中の草案が 1 つに定まらない: {[p.name for p in drafts]}"]
+    version = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", drafts[0].name)
+    applied_match = re.search(r"^SPDX-License-Identifier: (\S+)$", (tree / "LICENSE").read_text(encoding="utf-8"), re.M)
+    if not version or not applied_match:
+        return ["予行の tree から確定前の草案版または適用版を読めない"]
+    ver, applied = version.group(1), applied_match.group(1)
     # 予行は確定の仕組みが届くかを見るので、提出の前提 (段 6b の 30 日・ゲート 6c) は外す (2026-11-20: 前提の止めが入った後、
     #   予行は毎週ここで止まり、仕組みの壊れを見ていなかった)。前提の止めそのものは prepare_version_freeze の gate が持つ
     tool = subprocess.run([sys.executable, ".github/scripts/prepare_version_freeze.py", "--date", datetime.date.today().isoformat(),
@@ -111,8 +121,6 @@ def rehearse(tree: Path) -> list[str]:
         return ["確定の道具の出力に、確定の日に mutation-probe を回す一行 (PROBE_LINE) が無い"]
     # 付録に変更の一覧の箇条が逐語で入ったか (2026-11-20・30: 一覧を草案の外 CHANGES-ACD-N.M.txt へ出した後、道具が草案の
     #   ファイルだけを読むと付録から一覧が落ちる)。確定した版は作業中の草案の版 (予行の木の前の状態) から読む
-    ver = re.match(r"ACD-(\d+\.\d+)-DRAFT", next(p for p in sorted((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt"))
-                                                if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]).name).group(1)
     cl = (tree / "LICENSES" / f"ACD-{ver}-CHANGELIST.md").read_text(encoding="utf-8")
     app = cl.split("## 付録: 確定時点の草案ヘッダ（逐語）", 1)[-1] if "## 付録: 確定時点の草案ヘッダ（逐語）" in cl else ""
     # 状態の箇条 ("    * It has had no legal review") も同じ形なので、「Changes in this draft」より後の箇条だけを数える
@@ -122,7 +130,6 @@ def rehearse(tree: Path) -> list[str]:
     major, minor = ver.split(".")
     if not (tree / "LICENSES" / f"CHANGES-ACD-{major}.{int(minor) + 1}.txt").exists():
         return [f"次版の変更の一覧 CHANGES-ACD-{major}.{int(minor) + 1}.txt が作られていない"]
-    applied = re.search(r"^SPDX-License-Identifier: (\S+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M).group(1)
     for name in ("LICENSE", "llms-full.txt"):
         if not re.search(rf"this\s+repository\s+applied\s+{re.escape(applied)}\b", (tree / name).read_text(encoding="utf-8")):
             return [f"{name} の適用の履歴が前の版 {applied} を述べていない"]
@@ -178,6 +185,40 @@ def rehearse(tree: Path) -> list[str]:
             problems.append(f"Check 362 の orphan {m362.group(1)} 件と、確定の道具が退役の候補に出した一覧 {len(names)} 件が合わない "
                             "(道具の一覧の外で anchor が壊れた)")
     return problems
+
+
+def rehearsal_tree_selftest_errors() -> list[str]:
+    """Different caller and disposable trees must not exchange draft or licence identities."""
+    from unittest.mock import patch
+
+    errors = []
+    for caller_version, caller_applied in (("9.9", "ACD-9.8"), ("8.1", "ACD-8.0")):
+        with tempfile.TemporaryDirectory() as directory:
+            parent = Path(directory)
+            caller, target = parent / "caller", parent / "target"
+            for root, version, applied in ((caller, caller_version, caller_applied), (target, "9.9", "ACD-9.8")):
+                (root / "LICENSES").mkdir(parents=True)
+                (root / "LICENSES" / f"ACD-{version}-DRAFT.txt").write_text("Synthetic draft\n", encoding="utf-8")
+                (root / "LICENSE").write_text(f"SPDX-License-Identifier: {applied}\n", encoding="utf-8")
+            (target / "LICENSES/ACD-9.9-CHANGELIST.md").write_text(
+                "## 付録: 確定時点の草案ヘッダ（逐語）\nChanges in this draft\n    * Synthetic change\n", encoding="utf-8")
+            (target / "LICENSES/CHANGES-ACD-9.10.txt").write_text("Synthetic next list\n", encoding="utf-8")
+
+            def fake_run(command, **kwargs):
+                if "prepare_version_freeze.py" in command[1]:
+                    for name in ("LICENSE", "llms-full.txt"):
+                        (target / name).write_text("Until today this repository applied ACD-9.8\n", encoding="utf-8")
+                    return subprocess.CompletedProcess(command, 0, "gh workflow run mutation-probe.yml\n", "")
+                return subprocess.CompletedProcess(command, 0, "Repository consistency check passed — all invariants hold.\n", "")
+
+            with patch.dict(globals(), {"ROOT": caller}), patch(__name__ + ".git", return_value=""), \
+                    patch(__name__ + ".subprocess.run", side_effect=fake_run):
+                result = rehearse(target)
+            if result:
+                errors.append(f"rehearsal copied tree {caller_version}: {result}")
+            if (caller / "LICENSE").read_text(encoding="utf-8") != f"SPDX-License-Identifier: {caller_applied}\n":
+                errors.append("rehearsal changed the caller")
+    return errors
 
 
 def main() -> int:
