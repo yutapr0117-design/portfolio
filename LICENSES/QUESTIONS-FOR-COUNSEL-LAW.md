@@ -18,7 +18,7 @@ the waiver is ineffective there (*"the waiver in sec. 2 of the CC0 is not legall
 copyright law"*), that the fallback licence is effective, and that even without one *"public domain
 licenses ... are reinterpreted as unconditional, unlimited, non-exclusive (i.e. public) licenses"* in the
 prevailing opinion of scholars. He read the non-assertion as *"a valid and binding assurance to desist
-from taking legal actions"* (`rounds/2026-11-16-kreutzer-cc0-german-law-analysis-snapshot.txt`). On that view §3 does
+from taking legal actions"* ([archived extract and original PDF details](rounds/2026-11-16-kreutzer-cc0-german-law-analysis-snapshot.txt)). On that view §3 does
 nothing in Germany, as (c) supposes, but §4 and §5 carry the Dedication there, and §4.4 does not depend on
 a reinterpretation. It is one attorney's opinion on CC0, not a decision, and the extract breaks off where
 he turns to moral rights, so §12 is not covered by it.
