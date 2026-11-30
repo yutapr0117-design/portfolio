@@ -176,6 +176,7 @@ Check 489 は `add_round.py --selection-self-test` で、保存する通の件�
 Check 489 は添付生成器の30合成条件を実行する。正常出力のbytes一致、宣言・pinの不一致、既存出力・symlinkの保持、入力の途中変更と保存のない確認を対照する。
 - Check 489 は `measure_patent_reach.py --self-test-sources` の18対照で、全数の本文が空・復号不能の場合に結論を出さず、hash と同じ bytes の本文を計測することを両モードで確かめる。
 Check 489は `census_decision_statements.py --self-test-noreview` の一時mbox12対照を実行する。同件名の後年の提出を落とさないこと、継続中の会話の返信を先頭へ繰り上げないこと、日付不明では出力前に止まることを守る。全アーカイブの再集計や法的レビューの認定は行わない。
+- Check 489 は `measure_quote_drift.py --self-test` も実行し、引用・条番号・提出監査・参照lintの既定対象を複数草案から黙って選ぶ退行を止める。実際の草案や凍結本文は変更せず、一時ディレクトリで候補なし・単独・複数・凍結案内の対照を作る。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。

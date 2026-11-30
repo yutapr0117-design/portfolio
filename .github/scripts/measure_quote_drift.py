@@ -46,13 +46,42 @@ def _path(ver: str) -> pathlib.Path:
     return p if p.exists() else ROOT / "LICENSES" / f"ACD-{ver}-DRAFT.txt"
 
 
-def _current_draft_version() -> str:
-    for p in sorted((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt")):
-        if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]:
-            m = re.match(r"ACD-(\d+\.\d+)-DRAFT\.txt$", p.name)
-            if m:
-                return m.group(1)
-    raise SystemExit("ERROR: 作業中の草案 (pointer でない ACD-*-DRAFT.txt) が見つからない")
+def _current_draft_version(licenses: pathlib.Path | None = None) -> str:
+    r"""現行草案を一意に定める。複数の草案から辞書順で比較先を選ばない。
+
+    >>> import tempfile
+    >>> with tempfile.TemporaryDirectory() as directory:
+    ...     lic = pathlib.Path(directory)
+    ...     pointer = lic / 'ACD-1.4-DRAFT.txt'
+    ...     first = lic / 'ACD-1.9-DRAFT.txt'
+    ...     second = lic / 'ACD-1.10-DRAFT.txt'
+    ...     _ = pointer.write_text('HAS BEEN FROZEN\n', encoding='utf-8')
+    ...     try:
+    ...         _current_draft_version(lic)
+    ...     except SystemExit:
+    ...         print('missing rejected')
+    ...     _ = first.write_text('Active draft', encoding='utf-8')
+    ...     print(_current_draft_version(lic))
+    ...     _ = second.write_text('Another active draft', encoding='utf-8')
+    ...     try:
+    ...         _current_draft_version(lic)
+    ...     except SystemExit:
+    ...         print('ambiguous rejected')
+    ...     _ = first.write_text('HAS BEEN FROZEN\n', encoding='utf-8')
+    ...     print(_current_draft_version(lic))
+    missing rejected
+    1.9
+    ambiguous rejected
+    1.10
+    """
+    active = []
+    for p in sorted((licenses if licenses is not None else ROOT / "LICENSES").glob("ACD-*-DRAFT.txt")):
+        m = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", p.name)
+        if m and "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]:
+            active.append(m.group(1))
+    if len(active) != 1:
+        raise SystemExit(f"ERROR: 作業中の草案が1つに定まらない: {active}")
+    return active[0]
 
 
 def comparison_versions(arguments: list[str]) -> tuple[str, str]:

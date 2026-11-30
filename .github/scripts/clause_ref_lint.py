@@ -12,7 +12,7 @@
 他版へ直接続く条番号列はそのライセンスの参照として除くが、比較の後で ACD へ主語が移った参照は読む。
 
 出すもの: file:行・番号・その番号の 1.0 の条の頭と、いまの草案の条の頭 (取り違えかを、その場で決められるように)。
-通常の exit は常に 0 (ADVISORY)。--self-test-version-owner は回帰があれば 1。版を名に持つ文書 (`ACD-1.4-CHANGELIST.md`・`ACD-1.4-…-TRIAL.md` など、`ACD-N.M-` で始まる file) は
+通常の走査で検出した候補は exit 0 (ADVISORY)。対象の草案が一意に定まらない場合は非0で停止する。--self-test-version-owner は回帰があれば 1。版を名に持つ文書 (`ACD-1.4-CHANGELIST.md`・`ACD-1.4-…-TRIAL.md` など、`ACD-N.M-` で始まる file) は
 文書全体がその版の番号なので読まない。冒頭 40 行で "Clause numbers are those of …" / 「条番号は ACD-N.M」と文書全体の版を
 宣言している文書 (QUESTIONS-FOR-COUNSEL・objection-map など) も読まない。読むのは 1.0 のドシエ (`ACD-1.0.*.md`) と入口の文書 (REVIEWERS など)。
 
@@ -31,6 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_redline import map_from_10, parts  # noqa: E402
 from renumber_refs import FILE_BEFORE, OTHER  # noqa: E402 — 別文書名の既存の語彙を共有する
+from measure_quote_drift import _current_draft_version  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 VER = re.compile(r"(?<![\w.§-])(?:(?:ACD-|version\s+)\d+\.\d+|1\.\d+)(?![\dA-Za-z]|\.\d)", re.I)
@@ -360,12 +361,10 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 0
     since = argv[argv.index("--since") + 1] if "--since" in argv else "origin/main"
+    dv = _current_draft_version(ROOT / "LICENSES")
     h10 = heads((ROOT / "LICENSES" / "ACD-1.0.txt").read_text(encoding="utf-8"))
-    drafts = [p for p in sorted((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt"))
-              if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
-    hd = heads(drafts[0].read_text(encoding="utf-8")) if drafts else {}
-    dv = drafts[0].name.split("-")[1] if drafts else "?"
-    amb = ambiguous(dv if drafts else None)
+    hd = heads((ROOT / "LICENSES" / f"ACD-{dv}-DRAFT.txt").read_text(encoding="utf-8"))
+    amb = ambiguous(dv)
     hits = 0
     cache: dict[str, list[str]] = {}
     for f, ln in added_lines(since):
