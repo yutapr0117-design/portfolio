@@ -58,6 +58,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **Application (ACD-1.4).** A vendor has only the object version of a dedicated program and proposes a translated build. Does the text reserve adaptation to recipients of source code? Section 4.2 enumerates reverse engineering, translation and modification, including in object form. Permission to perform those acts is distinct from a duty to supply buildable source or continuing support. [§4.2](ACD-1.4.txt#L226-L232) [§13.3](ACD-1.4.txt#L579-L580)
 
+**適用例（ACD-1.4）**　実行形式しか入手できなくても、§4.2 はリバースエンジニアリング、翻訳、改変を許す。一方、受領者がこれらを行えることから、配布者にビルド可能なソースの提供や継続的なサポートを求めることはできない。
+
 ### A4. 商用利用・軍事利用・その他の用途制限はあるか
 
 > **English:** None. Section 4.3 excludes conditions on field of use, on *"the identity,
