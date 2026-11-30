@@ -280,8 +280,10 @@ questions a lawyer would be asked. It is not legal review, and it does not answe
 For every clause of ACD-1.4 we also wrote down at least the strongest other reading its words
 allow (a modifier after a list, a pronoun without an antecedent, an exception present in one covenant
 and missing from its twin, a sentence that asserts a legal effect rather than what the document does).
-Readings that stood were closed in the text; readings that did not stand are recorded with the clause
-that closes them; the few that only the law can settle went to the questions for counsel
+The ledger distinguishes readings addressed in the text from defects still present in frozen 1.4
+and changes proposed for a later version. For example, the second sentence of §4.5 (*here*) still
+has a wording conflict in 1.4; the proposed repair is 1.5 trial T143. Readings we judge not to stand
+are recorded with the clause that answers them; questions only the law can settle go to counsel
 ([`ACD-1.4-UNIQUE-READING.md`](ACD-1.4-UNIQUE-READING.md)). We do not claim to have found every
 reading: a second pass found new ones. That a reading does not stand is our judgment, not a lawyer's.
 
