@@ -402,13 +402,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > unmistakable: "This Section states a limit of the Dedication's reach; it is not
 > a condition upon You, and Section 10.1 is unaffected by it."
 >
-> Falsely representing that I authored or endorsed something is actionable, where
-> it is actionable, under trademark, passing-off, unfair-competition or
-> personality law — none of which are mine to license away. Saying so is not
-> imposing a term; it is declining to mislead the reader about how far the
-> instrument goes. Apache-2.0 Section 6 does the same job for trademarks, and
-> Section 11.2 preserves nominative use expressly so that the clause cannot be
-> read as suppressing truthful statements about provenance.
+> Under ACD-1.4 §11.3, false representations of authorship, endorsement or association fall outside the Dedication’s reach. Merely retaining an accompanying notice does not constitute such a representation. Section 11.2 preserves truthful identification of origin. Whether someone can bring a claim for a misleading statement is a separate question.
 
 **Q. §10.3「attribution の依頼は条件ではない」——では依頼に意味はあるのか。**
 
