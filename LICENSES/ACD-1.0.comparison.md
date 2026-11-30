@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -503,7 +503,7 @@ rule of thumb であって規則でもない。**
 >    better depends on the adopter, not on the instrument.
 > 2. **ACD-1.0 has no patent retaliation.** OpenMDW and MG-BY terminate on suit. ACD-1.0 §8.2
 >    declines that expressly. This is a deliberate difference — a termination trigger is a
->    condition — but many reviewers regard defensive termination as a feature.
+>    condition — but many reviewers regard defensive termination as a feature. *(2026-11-30, for the version to be submitted: ACD-1.4 §8.2 does not call the absence deliberate — it says *"the absence follows from the structure of this Dedication rather than from a policy preference expressed here"*, because a retaliation provision would be a condition and §10.1 admits none.)*
 > 3. **ModelGo carves distilled and synthetic-data-derived models out of Derivative Materials;
 >    ACD-1.0 grants toward them.** §8.4 reaches "any model, parameter set, weight, embedding, or
 >    output" of Computational Use. On this axis ACD-1.0 is the more permissive instrument, and
