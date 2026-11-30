@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_surfaces.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-10-26
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース) / LICENSES/FROZEN.md
 ---
 
@@ -31,3 +31,7 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 ## Audience-specific notes
 
 - **AI（次のセッション）**: 新しい版を確定・適用するとき、ここの Check が版の決め打ちで赤くならないかを最初に見る。
+
+## Check 445 の本文境界の対照
+
+445a は既存 XML の再生成比較に加え、生成器の `source_boundary_failures()` を実行する。14 条件の架空入力で、metadata に現れる `PREAMBLE`・`1. DEFINITIONS` を題名や本文へ混ぜないこと、前文の無い本文を読めること、対象外の題名・版・本文見出しから成功出力を作らないことを確かめる。生成器を壊した結果どうしが一致しても、この対照の失敗で 445a を止める。
