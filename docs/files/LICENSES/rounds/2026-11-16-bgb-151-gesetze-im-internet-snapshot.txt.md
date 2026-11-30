@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+受け手が献呈を知らずに使った場合を考える。BGB §151 が扱う「申込者への受諾の表示を要しない場合」と、そもそも受諾を条件としない草案の許しを区別して読む。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-bgb-151-gesetze-im-internet-snapshot.txt#L12-L18)。草案で対照する箇所は [1.5草案 §4.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L234-L238) ／ [1.5草案 §5.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L268-L270)。 [発行元の資料](https://www.gesetze-im-internet.de/bgb/__151.html)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
