@@ -521,8 +521,13 @@ def report(version: str) -> int:
     #   版の名乗りとして数えるだけなので、確定の前にここで逐語を照らす (浅い clone なら止まって知らせる)
     print("\n## 「N.M draft as adopted on <日付>」の印つきの引用が、その日付の草案に逐語で在るか (verify_dossier_quotations.py --drafts)")
     from verify_dossier_quotations import drafts
-    if drafts(str(ROOT)) != 0:
-        print("  → 無い引用か、履歴を読めない。確定の前に直す (無い引用は印の日付を直すか、その日の草案の文に揃える)")
+    rc_d = drafts(str(ROOT))
+    if rc_d == 2:
+        # CI の Check 489 は浅い clone でこの --report を回す (2026-11-30・7e の報告: 初版はここで rc=1 を返し 489 が RED になった)。
+        #   照らせなかったことを目立たせて書き、rc は落とさない —— 確定の日は履歴のある clone (人が手で回す) で、その日は 2 にならない
+        print("  ⚠⚠ 上の印つきの引用を照らせなかった (浅い clone)。**確定の日は履歴のある clone でこの --report を回し、ここが「無い 0」になることを確かめる**")
+    elif rc_d != 0:
+        print("  → 無い引用が在る。確定の前に直す (印の日付を直すか、その日の草案の文に揃える)")
         return 1
     return 0
 
