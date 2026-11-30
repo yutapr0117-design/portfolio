@@ -354,6 +354,8 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 同梱されているものと参照しているだけのものは 1 分で切り分けられる。ライセンスの主張を
 信じる必要はなく、**実測で確認できる**形にしてある。
 
+**Application (ACD-1.4).** An editor dedicates the index and selection of a catalogue. Does that also dedicate each image supplied by an outside photographer? The compilation and the underlying images are separate objects of rights. Identify the material the notice covers, then identify each right the editor actually holds. A compilation-level notice supplies neither the photographer's ownership nor their consent. [§1.3](ACD-1.4.txt#L79-L82) [§2.7](ACD-1.4.txt#L184-L188)
+
 ### A23. 派生物に別のライセンスを付けてよいか。逆に、他人の貢献はどう扱われるか
 
 **付けてよい。制限は無い。** ACD は権利を留保しないので、派生物へ GPL でも Apache-2.0 でも
