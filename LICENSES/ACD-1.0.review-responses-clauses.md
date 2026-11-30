@@ -805,8 +805,7 @@ of copyright** or words of the same purport **that such person knows to be false
 > **The general principle is worth stating, because it is a failure mode rather than a defect of
 > that licence.** A condition has to be satisfiable in every mode of distribution the licence
 > defines, or it decays into a rule that binds some distributors and not others depending on
-> delivery mechanism. Where AI models are concerned, that split is not marginal: hosted inference
-> is the dominant mode.
+> delivery mechanism. An API that returns only predictions and a download that supplies the weights are two concrete ways to test the condition. The question arises whenever the delivery mode changes what the recipient receives.
 >
 > ACD does not encounter this because §10.1 imposes no condition in respect of the Work and §4.3
 > attaches none to the licence, so there is nothing whose satisfiability depends on how the Work
