@@ -33,6 +33,8 @@ python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READIN
 
 ## Constraints
 
+EFFECT-DIFFの `commit` は当該版の `LICENSES/ACD-N.M-DRAFT.txt` を読み出せる必要があり、その本文の空白正規化SHA-256が記録の `body-sha256` と一致しなければ止める。現在の草案とhashが同じでも、別本文のcommitや存在しないcommitを候補の記録として代用しない。正常な短縮commit・ヘッダだけ/空白だけの変更は保つ。読んだ固定の `read-sha256` はリポジトリ外の物の場合もあるため、その実在や実際の独立読みをこの照合だけで認定しない。
+
 - 台帳の行は `- §N.M … | …` の形で、行のどこかに `本文 <commit 7 桁以上>` を持つこと。持たない行は「名乗らない行」として数だけ出す。
 - `--refs` は変更・新設・削除された条について、変更されていない条からの参照を出す。`Sections 2.2 and 2.3` の後方の条や、列・範囲・小項目を含む参照も対象。小数点で走査を止めない。`python3 -m doctest .github/scripts/moved_clauses.py` で抽出の回帰例を実行できる。
 - 条の中の段 (a)〜(e) は条に含めて比べる。折り返しだけの差は動いたと数えない。

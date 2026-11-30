@@ -24,6 +24,8 @@ python3 .github/scripts/check_repository_consistency.py # Check 504
 
 ## Constraints
 
+Check 504bは候補commitの8対照も一時Gitで実行する。正常/短縮commit・ヘッダ/空白だけの変更を通し、別候補・存在しないcommit・当該版の本文が無いcommit・記録後の本文変更を拒否する。実在のEFFECT-DIFFや読みの結果は変更しない。
+
 - 門の文は 8 つの句（結果を見た後に選んだ門・落ちたら・1.4 のまま・3 つ目の門は作らない・1 回だけ・PARTLY LISTED・全員一致・別の agent）を持つ。
 - 印（GATE-PIN）と結果（GATE-RESULT）は 1 個ずつ。結果が在れば数え直せない。
 
