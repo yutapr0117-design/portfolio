@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_clause_overlap.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt (測る対象) / LICENSES/ACD-OSI-BOTTLENECKS.md (B3 / B13)
 ---
 
@@ -40,6 +40,8 @@ python3 .github/scripts/measure_clause_overlap.py --uses <草案> Work "Computat
 `--guard` の目印の一覧は `_lib_draft_markers.py` の `EFFECT_MARKERS_468U` だけに置き、Check 468u と同じものを読む（2 か所に持つと食い違う・2026-11-12 に `checks_license_draft.py` から移した）。`--uses` は、定義を狭める試作（例: B15 の検証で §1.3 の "Work" を狭める）の前に、到達範囲が変わりうる条を一覧にする。
 
 族は「同じ言い回しを共有する条の集合」で数える。条を言い回しで結んだ連結成分も参考に出すが、汎用の言い回しが数珠つなぎにする（1.4 草案では 37 条が 1 つになる）ので族の数には使わない。
+
+短い一致を長い一致へまとめるときは、正規化した**単語の列**と、その句を共有する条の集合を照らす。文字列の部分一致ではないため、`use` で始まる句を `reuse` で始まる別の句の切れ端として消さない。正常な部分句の統合とこの非同一語の対照は `--self-test` で実行し、Check 489 でも毎回確かめる。
 
 ## Constraints
 
