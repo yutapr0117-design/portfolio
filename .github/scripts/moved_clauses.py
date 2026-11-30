@@ -228,16 +228,25 @@ def effect_diff_gate(v: str, prev: str, draft: str) -> list[str]:
     if int(m["readers"]) < 2:
         out.append(f"{p.name} の読み手が {m['readers']} 体 (独立の 2 体が要る・議題 24)")
     from _lib_gate_pin import gate_result, high_problem
-    if hp := high_problem(int(m["high"]), gate_result(v)):
+    result = gate_result(v)
+    if hp := high_problem(int(m["high"]), result):
         out.append(f"{p.name}: {hp}")
     if int(m["unsorted"]):
         out.append(f"{p.name} に仕分けの無い差が {m['unsorted']} 件ある")
-    # 読み手が読んだ固定と候補が違うなら、動いた条を当て直した印が要る。読んだ固定は repo に無いことがあるので、条の列が正しいかは見えない
+    def movement_guidance(n: int) -> str:
+        # 旧い印の再読基準は、最後の門を置いた版の「1 回だけ」を覆す許可にならない。
+        if (ROOT / "LICENSES" / f"ACD-{v}-GATE.md").exists():
+            if result and result["date"]:
+                return "門の結果が在る。読後に変えた本文はこの門で確定できず、読み直しや印の更新では続行できない"
+            return "現行 GATE の固定期間と合議の条件を確認する。この診断は読み直しや印の更新を許可しない"
+        return "10 条を超えるので、読み手に読み直させる" if n > 10 else "動いた条だけを当て直し、印を書き直す"
+
+    # 読んだ固定と候補の差を検出する。最後の門が無い版だけ、旧い印の当て直し・再読を案内する。
     redo = [] if m["re"] == "none" else [x for x in m["re"].split(",") if x]
     if m["read"] != m["body"] and not redo:
         out.append(f"{p.name}: 読んだ固定と候補の本文が違うのに、当て直した条 (reapplied) が無い")
     if len(redo) > 10:
-        out.append(f"{p.name}: 読んだ後に {len(redo)} 条が動いた。10 条を超えるので、読み手に読み直させる")
+        out.append(f"{p.name}: 読んだ後に {len(redo)} 条が動いた。{movement_guidance(len(redo))}")
     bad_re = [x for x in redo if x not in clauses(draft)]
     if bad_re:
         out.append(f"{p.name}: reapplied の条 {bad_re} が候補に無い")
@@ -246,7 +255,7 @@ def effect_diff_gate(v: str, prev: str, draft: str) -> list[str]:
         ch, new, gone = moved(a, b)
         n = len(ch) + len(new) + len(gone)
         out.append(f"{p.name} の後に候補が動いた: 条 {n} 個 ({' '.join('§' + k for k in ch + new + gone) or '条の外 (見出し・題名)'})。"
-                   + ("10 条を超えるので、読み手に読み直させる" if n > 10 else "動いた条だけを当て直し、印を書き直す"))
+                   + movement_guidance(n))
     return out
 
 
