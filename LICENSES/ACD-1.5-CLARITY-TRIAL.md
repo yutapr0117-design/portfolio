@@ -424,3 +424,15 @@ cb が全年の決める側の通に、拘束・承継人・禁反言・受益�
 **逆側**: (1) 理由の文は作用しない語で、Chestek 氏の *"excessively wordy"* と Piana 氏の *"the addition of aspirational language in legal text"* の向きからは、外す方が当たりにくい（`ACD-1.0.objection-map.md` の 2 行）。(2) Behlendorf 氏の文は出力の文に向き、許しの明示そのものには向いていない。1.4 の §6.4 は *"no enforceable claim arises against You"* の効果のある約束で、力説ではない（n8 では 2.5(a) と 4.1 に分かれた）。当たりうるのは 1.4 §9 の表明しない旨の文の方（cb が reviewer-positions に足す）。(3) gcc の出力と違い、モデルの出力に権利が生じるかは法域で割れている（`review-readings-7.md` §1.487）。「言う必要が無い」の前提が、ACD の題材では成り立ちにくい。
 
 **門の後に見ること**: n8 の 3.2（1.4 の §9）と 2.5(a)・4.1（1.4 の §6.4）の文が、効果を持つ文か表明だけの文かを 1 文ずつ分ける。理由の文を戻すなら、本文ではなく逐条リファレンスに置く案と比べる。採否は合議。次の番号は T173。
+
+## 22. T173 —— 6.4 第 2 文の *is not the Dedicator's to give*（種・2026-11-30・案は別の AI（ChatGPT）の PR 4517・読み 72・**門の読みの後の議題。いまは草案に当てない**）
+
+**n8 の文**: 6.4 第 2 文 *"Where the Work contains another person's personal data, likeness, voice, or performance, any permission that law requires is not the Dedicator's to give."*（1.4 にも同じ句が在る —— 1.4 との差ではないので、変えるなら CHANGES に足す差になる）。
+
+**案（PR 4517）**: 第 2 文だけを *"Where another person's permission is required for use of personal data, likeness, voice, or performance in the Work, this Dedication does not supply it."* に替え、第 1 文と第 3 文を残す。案の読み: *not the Dedicator's to give* は、同じ人が別の立場（例えば子の写真に ACD を当てた親が、子のための手続で親として同意する場面）で与える同意まで否定すると読める。替えた文は「この Dedication はそれを与えない」とだけ言い、別の手続での同意の効力はその同意の範囲で決まる。PR 4517 は米国の規則（16 CFR 312.5）を引くが、rounds/ に写しが無いので、ここでは場面の例としてだけ書く（議題 39）。
+
+**読み（72）**: 案の指摘は当たる —— *the Dedicator's* は、Dedicator である人がその役の外で持つ権限（親権・代理・本人の同意）にまで掛かると読める。替えた文は主語を *this Dedication* にして、Dedication が何をしないかだけを言う。語数は −2。
+
+**逆側**: (1) 元の文は、Work の中の他人の権利に注意を向ける働きがあり、案は *another person's permission* でそれを残す。(2) 「この Dedication はそれを与えない」は、Dedicator が別の手続でそれを与えうることを開いたまま読ませる —— それが案の意図だが、Dedicator が自分の権限の外の同意を ACD の通知だけで与えたと主張する読みを招かないかは見る。(3) 1.4 と同じ句なので、替えると門の後に CHANGES の差の一覧へ 1 項足すことになる。
+
+**門の後に見ること**: 1.4 の同じ句の由来（`git log -S "not the Dedicator's to give"`）と、それを足した errata・試作を確かめ、案の文が由来の指摘を落とさないかを見る。採否は合議。次の番号は T174。
