@@ -120,7 +120,9 @@ effect was itself questioned in OpenMDW's review, so the point is contested, not
 
 **Where ours differs.** ACD-1.4 imposes no condition upon a recipient in respect of the Work, other than in a recipient's capacity as a Dedicator (§10.1),
 where OpenMDW requires the agreement and notices to be retained and MG-BY requires attribution and
-a modification notice. ACD-1.4 has no patent retaliation (§8.2), where OpenMDW and MG-BY terminate on suit — the absence follows from the structure
+a modification notice. ACD-1.4 has no patent retaliation (§8.2). OpenMDW-1.1 covers specified patent/copyright litigation with a response exception;
+MG-BY-2.0 §5 addresses specified patent actions against the Licensor. The triggers and primary texts are set out in
+[`ACD-1.0.comparison.md` §1.5](ACD-1.0.comparison.md). For ACD-1.4, the absence follows from the structure
 (§8.2: a retaliation provision would be a condition, and §10.1 admits none), but many reviewers regard defensive
 termination as a feature.
 ModelGo’s definition excludes models developed by transferring patterns from Output.
