@@ -72,8 +72,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > regime is in play, and if authorship is not in doubt, then **MIT-0 or 0BSD is the better
 > licence**, and this submission says so plainly. They are shorter, they are approved, licence
 > scanners recognise them, and a reader's legal team has seen them before. ACD-1.0 earns its
-> existence only in the narrow band where those four assumptions fail together — which is where
-> this repository sits, and which is not where most projects sit.
+> existence only in the narrow band where those four assumptions fail together — a proposed use case. Applying ACD to this repository demonstrates the licensing choice. To establish that §8.4 matters to an actual implementation, identify a claim the Dedicator owns or controls and the act it would cover.
 >
 > **The cost of another entry in this category, in the terms the list itself uses.** On
 > 2026-08-07 a solo author brought another public-domain-equivalent instrument to
