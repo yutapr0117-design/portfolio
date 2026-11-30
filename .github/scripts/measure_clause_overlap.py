@@ -145,19 +145,27 @@ def phrase_families(ov: list[tuple[str, str, int, str]]) -> list[tuple[str, set[
 
     連結成分 (families) は汎用の言い回しが多くの条を数珠つなぎにし、1.4 草案では 37 条が 1 族になる。
     人が「同じ働きを言い直しているか」を読むのは言い回しの単位なので、こちらを主に使う。
+
+    >>> cs = {'1.1': 'You may use this work under these terms. You may reuse this work under these terms.',
+    ...       '1.2': 'One can use this work under these terms. One can reuse this work under these terms.'}
+    >>> sorted(phrase for phrase, _ in phrase_families(overlaps(cs, 5)))
+    ['reuse this work under these terms.', 'use this work under these terms.']
+    >>> [(p, sorted(cs)) for p, cs in phrase_families([('1.1', '1.2', 3, 'same words here'), ('1.1', '1.2', 4, 'These same words here.')])]
+    [('These same words here.', ['1.1', '1.2'])]
     """
-    norm = lambda t: " ".join(w.lower().strip(".,;:()\"'") for w in t.split())
-    fam: dict[str, set[str]] = defaultdict(set)
-    rep: dict[str, str] = {}
+    norm = lambda t: tuple(w.lower().strip(".,;:()\"'") for w in t.split())
+    fam: dict[tuple[str, ...], set[str]] = defaultdict(set)
+    rep: dict[tuple[str, ...], str] = {}
     for a, b, _, txt in ov:
         k = norm(txt)
         fam[k] |= {a, b}
         rep.setdefault(k, txt)
     # 他の言い回しに丸ごと含まれ、条の集合も同じものは落とす (同じ一致の短い切れ端)
-    keys = sorted(fam, key=len, reverse=True)
+    keys = sorted(fam, key=lambda tokens: len(" ".join(tokens)), reverse=True)
     out = []
     for k in keys:
-        if any(k != o and k in o and fam[k] <= fam[o] for o in keys):
+        if any(k != o and fam[k] <= fam[o]
+               and any(o[i:i + len(k)] == k for i in range(len(o) - len(k) + 1)) for o in keys):
             continue
         out.append((rep[k], fam[k]))
     return sorted(out, key=lambda r: (-len(r[1]), -len(r[0].split())))
@@ -756,6 +764,11 @@ def sync(before: Path, after: Path) -> int:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        import doctest
+        result = doctest.testmod(optionflags=doctest.ELLIPSIS)
+        print(f"self-test: {result.attempted - result.failed} passed")
+        return 1 if result.failed else 0
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0 if argv else 2
