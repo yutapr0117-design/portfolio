@@ -203,7 +203,25 @@ def scan_uncovered() -> tuple[int, list[str]]:
     0 を保つ型なので、出たら必ず受けていない側に数える。返り値: (候補の数, 受けていない候補の list)。
     """
     import subprocess
-    out = subprocess.run([sys.executable, str(ROOT / ".github/scripts/scan_draft_ambiguity.py")], capture_output=True, text=True).stdout
+    result = subprocess.run([sys.executable, str(ROOT / ".github/scripts/scan_draft_ambiguity.py")],
+                            capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError(f"scan_draft_ambiguity が未完了 (exit {result.returncode}): {result.stderr.strip()}")
+    out = result.stdout
+    # 正常な 0 件にも表題と全型の見出しがある。rc 0 の空出力・途中出力を成功にしない。
+    lines = out.splitlines()
+    if not lines or not re.fullmatch(r"# [^:]+: 条 \d+・定義語 \d+ \([^\r\n]*\)", lines[0]):
+        raise RuntimeError("scan_draft_ambiguity が未完了: 表題が読めない")
+    heads = [m for m in re.finditer(r"^## \(([a-z])\) [^\r\n]+: (\d+)$", out, re.M)]
+    if [m.group(1) for m in heads] != list("abcdefghijklmnoqr"):
+        raise RuntimeError("scan_draft_ambiguity が未完了: 期待する型の見出しがそろっていない")
+    if out[out.find("\n") + 1:heads[0].start()].strip():
+        raise RuntimeError("scan_draft_ambiguity が未完了: 最初の型の前に解釈できない出力がある")
+    for i, h in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(out)
+        items = [s for s in out[h.end():end].splitlines() if s.strip()]
+        if len(items) != int(h.group(2)) or any(not s.startswith("- ") for s in items):
+            raise RuntimeError(f"scan_draft_ambiguity が未完了: 型 ({h.group(1)}) の件数と出力が一致しない")
     u = next(iter(sorted(L.glob("ACD-1.*-UNIQUE-READING.md"))[-1:]), None)
     rows = [(set(re.findall(r"(\d+\.\d+)", m.group(1))), m.group(0).lower())
             for m in re.finditer(r"^- (§[^|]+?) \|(.*)$", u.read_text(encoding="utf-8") if u else "", re.M)]
@@ -340,7 +358,11 @@ def main(argv: list[str]) -> int:
     for x in bad19:
         print(f"#   ⚠ {x}")
     print(f"# §19 に行の無い条: {len(MISSING19)} / {c19['条']}（全条を見たと言うには 0）: " + ", ".join("§" + x for x in MISSING19))
-    n_scan, un_scan = scan_uncovered()
+    try:
+        n_scan, un_scan = scan_uncovered()
+    except (OSError, RuntimeError) as exc:
+        print(f"# ⚠ scan の未対応候補を計測できない: {exc}")
+        return 1
     print(f"# scan_draft_ambiguity の候補のうち §19 の行が語で受けていないもの: {len(un_scan)} / {n_scan}（[帯の人]・候補を見たと言うには 0）: " + ", ".join(un_scan))
     for e in errs:
         print(f"# ⚠ {e}")
