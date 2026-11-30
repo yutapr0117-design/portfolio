@@ -52,7 +52,7 @@ OWN_VERSION = {"docs/architecture/acd-license-rationale.md": "1.0",
                "LICENSES/ACD-1.0.against.md": "both", "LICENSES/ACD-1.0.against-2.md": "both"}
 # 番号の直後に数字か英字が続くもの (§1.134 の 1.13・`§1.x` の 1) は条でない
 NUM = r"\d{1,2}(?:\.\d{1,2})?(?!\.?[0-9A-Za-z])"
-REF = re.compile(r"(?:§\s?|\bSections?\s|\bsections?\s(?=\d{1,2}\.\d))(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|through|〜|～|–|—|-)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
+REF = re.compile(r"(?:§\s?|\bSections?\s|\bsections?\s(?=\d{1,2}\.\d))(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,(?:\s*(?:and|or)\b)?|、|・|and|or|/|to|through|〜|～|–|—|-)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
 STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md\)|`[^`]*\.md`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
 FILE_BEFORE = re.compile(r"\.md`?\]?\)?\s*$")
 OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
@@ -109,6 +109,8 @@ def reference_numbers(match: re.Match, known: dict[str, str]) -> list[str]:
     >>> known = {f"4.{i}": "" for i in range(1, 7)}
     >>> reference_numbers(REF.search("Sections 4.1 to 4.6"), known)
     ['4.1', '4.2', '4.3', '4.4', '4.5', '4.6']
+    >>> reference_numbers(REF.search("Sections 4.1, 4.2, and 4.3"), known)
+    ['4.1', '4.2', '4.3']
     >>> reference_numbers(REF.search("§4.1、4.6"), known)
     ['4.1', '4.6']
     >>> reference_numbers(REF.search("§4.1〜4.6"), known)
