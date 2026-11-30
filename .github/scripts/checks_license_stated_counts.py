@@ -12,7 +12,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        (d) submission-reference §4c の "**X / Y**, no gaps either way" の両辺 / (e) register の
        集計行の「解消済み N」「構造的拒否候補 N」(分類の列の `12`) / (f) 逐条リファレンスが繰り返す「N 条すべてを収録」「抽出した N 条」/
        (g) submission.md の "across N files" と、そこで名指す分冊 / (h) AS-OF の「未読スレッドの残り」の (h2 は候補の一覧の census の定義の指紋)
-       「候補 N 本のうち M 本を読んだ。K 本は読んでいない」が N = M + K であり、N が THREAD-CANDIDATES.txt の
+       「候補 N 本のうち M 本を読んだ。K 本は読んでいない」が N = M + K であり、
+       読む会話の選択が完全一致優先・曖昧な省略では停止する対照を通り、N が THREAD-CANDIDATES.txt の
        会話の数、M が READ-THREADS.txt のうちそこに在る会話の数であること (後者 2 つは 2026-11-15・9b) /
        (j) 「1.0 から何が変わったか」の英文 (CHANGELIST の切り替えの日の節・切り替えた後は REVIEWERS) が述べる
        errata の件数・閉じた件数と版ごとの内訳・残る E-ID・節ごとの件数・語数と条の数が、
@@ -167,6 +168,8 @@ def run(ctx):
     #   (件名の key と日付の組・key は道具と同じ title_key) で、アーカイブ無しに再現できる (11-15 に 800 / 486 で一致)。
     #   読了の行を足して AS-OF を直し忘れる形と、日付が会話の始まりでない行 (道具は会話に当て直すが、ここでは
     #   外れる) の両方を RED にする。読了の 519 行のうち 33 行は候補の外の会話で、M に入らないのが正しい
+    from read_thread import selection_errors
+    bad.extend(f"(h) 読む会話の選択: {issue}" for issue in selection_errors())
     m = re.search(r"候補 (\d+) 本のうち (\d+) 本を読んだ。(\d+) 本は読んでいない", text(L / "AS-OF.md"))
     if not m:
         bad.append("(h) AS-OF.md: 「候補 N 本のうち M 本を読んだ。K 本は読んでいない」が読めない")
@@ -202,6 +205,7 @@ def run(ctx):
     #   続ける (6d の指摘・「無いと黙る」gate と同じ形)。11-23 に d7 が、表示名が小文字・アドレスだけ・MIME 符号化の決める側の
     #   通 約 224 通が照合から落ちていたのを見つけ、直すと候補が 19 本増えた
     from census_decision_statements import inventory_selftest_errors, reading_inventory_problems
+    bad += [f"(h2) archive input self-test: {x}" for x in archive_input_selftest_errors()]
     bad += [f"(h2) {problem}" for problem in reading_inventory_problems(L) + inventory_selftest_errors()]
 
     # (i) AS-OF の「答えていない問い」の行: 件数「**N 件**」を手で書き、問いが届くたびに状態の欄へ
@@ -468,3 +472,44 @@ def run(ctx):
           f"Check 503 (日付つきの追記・ADVISORY): 英語の行（入口が見る索引）が日本語の行の追記の §番号を持たない {len(_miss503d)} 件: "
           f"{_miss503d}。中身が英語の行に在るなら §番号を 1 つ添え、無ければ 1 句で足す",
           blocking=False)
+
+
+def archive_input_selftest_errors():
+    """更新時刻だけ新しい空fileなどを、最新月を読んだ根拠にしない。"""
+    import datetime
+    import json
+    import os
+    import tempfile
+    from pathlib import Path
+    from unittest.mock import patch
+    from prepare_version_freeze import archive_cache_staleness
+    bad = []
+    today = datetime.date(2026, 11, 30)
+    sample = "From author at example.org  Mon Nov 30 00:00:00 2026\nSubject: Example\n\nBody\n"
+    cases = ("valid", "empty", "html", "directory", "future", "stale", "missing", "no-posts", "broken-observation")
+    for case in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cache = root / "cache"
+            cache.mkdir()
+            for lst in ("review", "discuss"):
+                for month in ("October", "November"):
+                    path = cache / f"license-{lst}-2026-{month}.txt"
+                    if month == "November" and case in ("missing", "no-posts", "broken-observation"):
+                        continue
+                    if case == "directory":
+                        path.mkdir()
+                    else:
+                        path.write_text("" if case == "empty" else "<html>Unavailable</html>" if case == "html" else sample, encoding="utf-8")
+                    day = today + datetime.timedelta(days=2) if case == "future" else today - datetime.timedelta(days=35) if case == "stale" else today
+                    stamp = datetime.datetime.combine(day, datetime.time()).timestamp()
+                    os.utime(path, (stamp, stamp))
+            if case in ("no-posts", "broken-observation"):
+                summary = root / "osi-fetch/watch" / today.isoformat() / "summary.json"
+                summary.parent.mkdir(parents=True)
+                summary.write_text("{" if case == "broken-observation" else json.dumps({f"license-{lst}_2026-November.txt": "HTTP 404" for lst in ("review", "discuss")}), encoding="utf-8")
+            with patch.dict(os.environ, DOSSIER_ARCHIVE_CACHE=str(cache)), patch.object(Path, "home", return_value=root):
+                problems = archive_cache_staleness(today)
+            if bool(problems) != (case not in ("valid", "no-posts")):
+                bad.append(f"{case}: {problems}")
+    return bad

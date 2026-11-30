@@ -203,15 +203,75 @@ def coverage(A: dict[str, str], B: dict[str, str], bullets: list[str]) -> list[t
     return out
 
 
+def change_bullets(path: Path, text: str) -> list[str]:
+    """現行の変更一覧、または凍結時に逐語保存された付録から変更の箇条を読む。
+
+    凍結後の CHANGES file は案内だけなので、それを空の変更一覧として扱わない。
+    """
+    changes = path.with_name("CHANGES-" + path.name.replace("-DRAFT.txt", ".txt"))
+    source = changes.read_text(encoding="utf-8") if changes.exists() else text.split(RULE, 1)[0]
+    if "HAS BEEN FROZEN" in source.split("\n", 1)[0]:
+        version = version_of(path, text)
+        changelist = path.with_name(f"ACD-{version}-CHANGELIST.md")
+        if not changelist.exists():
+            raise ValueError(f"{changes.name} is a frozen pointer, but {changelist.name} is missing")
+        appendix = re.search(r"(?ms)^## 付録:[^\n]*\n(.*?)(?=^## |\Z)", changelist.read_text(encoding="utf-8"))
+        block = re.search(r"(?ms)^```[^\n]*\n(.*?)\n```", appendix[1]) if appendix else None
+        if not block:
+            raise ValueError(f"{changelist.name}: cannot read the verbatim frozen draft appendix")
+        source = block[1]
+    if "Changes in this draft" not in source:
+        raise ValueError(f"{path.name}: cannot locate the change list; coverage was not measured")
+    listing = source.split("Changes in this draft", 1)[1]
+    bullets = [" ".join(item.split()) for item in re.split(r"\n    \* ", listing)[1:]]
+    if not bullets:
+        raise ValueError(f"{path.name}: no change bullets were read; coverage was not measured")
+    return bullets
+
+
+def comparison_problem(va: str, vb: str, pa: Path, pb: Path, coverage_mode: bool = False) -> str | None:
+    """通常の差分と coverage の両方で、番号が別の条を指す比較を止める。
+
+    >>> p = ROOT / "LICENSES" / "ACD-1.4.txt"
+    >>> comparison_problem("1.4", "1.5", p, p, True) is not None
+    True
+    >>> comparison_problem("1.5", "1.4", p, p) is not None
+    True
+    >>> comparison_problem("1.3", "1.4", p, p, True) is None
+    True
+    >>> comparison_problem("1.0", "1.4", p, p, True) is not None
+    True
+    """
+    vk = lambda v: tuple(int(x) for x in v.split("."))
+    lower, upper = sorted((vk(va), vk(vb)))
+    directories = {ROOT / "LICENSES", pa.resolve().parent, pb.resolve().parent}
+    for cm in sorted({cm for directory in directories for cm in directory.glob("CLAUSE-MAP-*-*.tsv")}):
+        match = re.fullmatch(r"CLAUSE-MAP-(\d+\.\d+)-(\d+\.\d+)\.tsv", cm.name)
+        if match and lower <= vk(match[1]) and vk(match[2]) <= upper:
+            return (f"ACD-{match[2]} restates ACD-{match[1]} and renumbers its clauses, so a clause-by-clause comparison "
+                    f"from ACD-{va} to ACD-{vb} would set different clauses side by side. Use the full text, "
+                    f"CHANGES-ACD-{match[2]}.txt (what differs in effect) and {cm.name} (where each clause went).")
+    if coverage_mode and (va == "1.0") != (vb == "1.0"):
+        return "Coverage does not apply the ACD-1.0 clause map. Use the mapped redline; do not compare these clause numbers directly."
+    if vk(va) > vk(vb):
+        return "The old version must precede the new version; reverse clause mapping is not supported."
+    return None
+
+
 def main(argv: list[str]) -> int:
     if "--coverage" in argv:
         args = [a for a in argv if not a.startswith("--")]
         pa, pb = Path(args[0]), Path(args[1])
         ta, tb = pa.read_text(encoding="utf-8"), pb.read_text(encoding="utf-8")
-        ch = pb.with_name("CHANGES-" + pb.name.replace("-DRAFT.txt", ".txt"))
-        src = ch.read_text(encoding="utf-8") if ch.exists() else tb.split(RULE, 1)[0]
-        lst = src.split("Changes in this draft", 1)[-1]
-        bullets = [" ".join(x.split()) for x in re.split(r"\n    \* ", lst)[1:]]
+        va, vb = version_of(pa, ta), version_of(pb, tb)
+        if problem := comparison_problem(va, vb, pa, pb, coverage_mode=True):
+            print(problem, file=sys.stderr)
+            return 2
+        try:
+            bullets = change_bullets(pb, tb)
+        except ValueError as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 2
         rows = coverage(parts(ta), parts(tb), bullets)
         n = {lv: sum(1 for r in rows if r[2] == lv) for lv in ("quote", "named", "none")}
         print(f"Coverage: {len(rows)} hunks in changed parts of {pb.name} against {pa.name}: {n['quote']} covered by a quote in a "
@@ -230,16 +290,9 @@ def main(argv: list[str]) -> int:
     pa, pb = Path(args[0]), Path(args[1])
     ta, tb = pa.read_text(encoding="utf-8"), pb.read_text(encoding="utf-8")
     va, vb = version_of(pa, ta), version_of(pb, tb)
-    # 述べ直した版 (CLAUSE-MAP-x-y.tsv が間に在る) をまたぐ差は、同じ番号を当てると別の条どうしを並べる。1 条が複数の条へ分かれ、
-    #   複数の条が 1 条に集まるので、条ごとの語の差は成り立たない。黙って誤った差を出さず止まる (2026-11-24・議題 16)
-    vk = lambda v: tuple(int(x) for x in re.findall(r"\d+", v))
-    for cm in sorted(pb.resolve().parent.glob("CLAUSE-MAP-*-*.tsv")):
-        m = re.match(r"CLAUSE-MAP-(\d+\.\d+)-(\d+\.\d+)\.tsv$", cm.name)
-        if m and vk(va) <= vk(m.group(1)) and vk(m.group(2)) <= vk(vb):
-            print(f"ACD-{m.group(2)} restates ACD-{m.group(1)} and renumbers its clauses, so a clause-by-clause redline from ACD-{va} to "
-                  f"ACD-{vb} would set different clauses side by side. Use the full text, CHANGES-ACD-{m.group(2)}.txt (what differs in "
-                  f"effect) and {cm.name} (where each clause went).", file=sys.stderr)
-            return 2
+    if problem := comparison_problem(va, vb, pa, pb):
+        print(problem, file=sys.stderr)
+        return 2
     A, B = parts(ta), parts(tb)
     m10 = map_from_10() if va == "1.0" and vb != "1.0" else {}
     to_new = {k: (m10.get(k, k) if re.fullmatch(r"\d+\.\d+", k) else k) for k in A}

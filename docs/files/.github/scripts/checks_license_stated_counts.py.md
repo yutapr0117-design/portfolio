@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_stated_counts.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-11
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / .github/scripts/checks_license_self_reporting.py (Check 460)
 ---
 
@@ -15,6 +15,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 2026-11-08 の Check の監査で、Check 460 の面は自己申告の文の最初の数しか読んでいないことが分かった（findings #114〜#123）。1 つ目だけを直して 2 つ目を残すと、緑のまま偽の数が残る。導入した時点で submission.md が「three files」と述べ、worked entry 13 件を持つ `-boilerplate` を名指していなかった。`checks_license_self_reporting.py` は予算の縁にあるので別の module に置いた。
 
+読了の件数の前提として、`read_thread.select_conversation()` が件名の完全一致を優先し、曖昧な省略や一致しない日付で別の会話を返さないことも Check 498 で確かめる。
+
 ## How (usage)
 
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。数の綴り語は `checks_license_self_reporting._NUM_WORDS` を使う。
@@ -22,6 +24,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 Check 498(h2)はゲート6cと共通の `reading_inventory_problems()` を使う。候補・読了の両分冊の存在と構文、重複・年の置き違い、候補の非空性、指紋の欠落・重複・古さを確認し、10個の合成対照も実行する。
 
 ## Constraints
+
+提出ゲート6cの月次写しは更新日だけでなく、censusが読める通を含む通常fileかも確認する。空・HTML・directory・未来の時刻・読めない404観測を完了の証拠にしない。Check498に9対照を置き、正常な写しと直近404の例外は通る。写しの全通の完全性や取得元の真正性までは証明しない。
 
 - **文が読めないことも RED にする**: 言い換えると何も比べずに緑になる形を残さない
 - 「答えていない問い」の件は portfolio-00 が決めた形（「**Qn** 届いた日・発言者・`rounds/<file>`・§N・未回答｜YYYY-MM-DD にオーナーが回答」を「；」で区切る）で読む。件は「；」で終わること（最後の件が行の説明文まで伸びないように）。私信の stub（本文に "THE TEXT HAS BEEN WITHDRAWN" を持つ file）を指す件は、私信の中身を出さないよう § を書かず「—」にする（§ を書けば RED。同じ問いが後でリストに出たら、その通を逐語で置いた別の件にする・portfolio-00）。形を変えたらこの module を同じ commit で直す

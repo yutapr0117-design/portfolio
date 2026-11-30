@@ -540,7 +540,11 @@ def _month_404_recently(lst: str, d, today) -> bool:
     root = Path.home() / "osi-fetch" / "watch"
     for k in range(4):
         s = root / (today - datetime.timedelta(days=k)).isoformat() / "summary.json"
-        if s.exists() and json.loads(s.read_text(encoding="utf-8")).get(f"license-{lst}_{d.strftime('%Y-%B')}.txt") == "HTTP 404":
+        try:
+            summary = json.loads(s.read_text(encoding="utf-8")) if s.is_file() else {}
+        except (OSError, ValueError):
+            continue  # 読めない観測は「今月の投稿が無い」という証拠にならない
+        if isinstance(summary, dict) and summary.get(f"license-{lst}_{d.strftime('%Y-%B')}.txt") == "HTTP 404":
             return True
     return False
 
@@ -566,7 +570,19 @@ def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
             if d is today and today.day <= 3:
                 continue
             f = cache / f"license-{lst}-{d.strftime('%Y-%B')}.txt"
+            if f.exists():
+                try:
+                    from census_decision_statements import SPLIT
+                    if not f.is_file() or not SPLIT.search(f.read_text(encoding="utf-8", errors="replace")):
+                        out.append(f"写しの {f.name} からcensusが読む通を1件も確認できない (空・HTML・通常file以外は取得済みと数えない)")
+                        continue
+                except OSError as exc:
+                    out.append(f"写しの {f.name} を読めない: {exc}")
+                    continue
             got = datetime.date.fromtimestamp(f.stat().st_mtime) if f.exists() else None
+            if got is not None and got > today:
+                out.append(f"写しの {f.name} の取得日 {got} が判定日 {today} より後 (取得時刻を検証できない)")
+                continue
             if got is None and d is today and _month_404_recently(lst, d, today):
                 continue  # 今月はまだ投稿が無い (日次の取得が 3 日以内に 404 と記録した)。置く物が無いのは古さではない
             if got is None or got < need_after:
