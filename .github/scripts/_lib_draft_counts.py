@@ -108,6 +108,7 @@ def bullet_components(hdr: str, prev: dict, cur: dict, changed: set, prev_body: 
 def changelist_table_total(path: Path):
     """468s: CHANGELIST の主表 (「## 表」の節の最初の「| 対象 |」の表) の「費用（語）」列 (右から 2 列目) の合計。
 
+    符号つき整数（3 桁ごとの comma も可）と、その後の括弧注記をセル全体で読む。小数・範囲・途中までの数字は読めない行にする。
     返り値: (行の数, 合計, 読めない行の頭) か、区間が無ければ None。読めないセルは 0 扱いにしない。
     """
     text = path.read_text(encoding="utf-8") if path.exists() else ""
@@ -130,12 +131,55 @@ def changelist_table_total(path: Path):
     total, unread = 0, []
     for ln in rows:
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", ln.strip().strip("|"))]
-        mc = re.match(r"([+\-−]?)\s*(\d+)", cells[-2]) if len(cells) >= 2 else None
+        mc = re.fullmatch(r"([+\-−]?)\s*(\d{1,3}(?:,\d{3})+|\d+)"
+                          r"(?:\s*(?:（[^（）]*）|\([^()]*\)))*", cells[-2]) if len(cells) >= 2 else None
         if not mc:
             unread.append(cells[0][:30])
             continue
-        total += -int(mc.group(2)) if mc.group(1) in ("-", "−") else int(mc.group(2))
+        value = int(mc.group(2).replace(",", ""))
+        total += -value if mc.group(1) in ("-", "−") else value
     return len(rows), total, unread
+
+
+def changelist_cost_self_test(checker=None) -> tuple[list[str], int]:
+    """一時主表で数値の全体・既存の注記・不正セルの unread を確認。実際の CHANGELIST は触らない。"""
+    from tempfile import TemporaryDirectory
+
+    checker = checker or changelist_table_total
+    cases = [
+        ("0", 0), ("+1", 1), ("−1", -1), ("-1", -1), ("+ 7", 7), ("1000", 1000),
+        ("+1,000", 1000), ("−1,000", -1000), ("+12,345,678", 12345678),
+        ("+1（2 語足し、改行で割れていた click-through が 1 語に戻った）", 1),
+        ("−1（§8.1 は 0・§8.4 は −1）", -1),
+        ("+7（8 語足し、SPDX タグが行で割れなくなった）", 7),
+        ("−15（45 語超の文の数は変わらない）", -15), ("+7 (note)", 7),
+        ("", None), ("—", None), ("+", None), ("+1.5", None), ("+1,00", None),
+        ("+1,000,00", None), ("+1,000.5", None), ("+1-2", None), ("+1e3", None),
+        ("+1 typo", None), ("+1 (unclosed", None), ("+1（mismatched)", None),
+    ]
+    header = ("# Synthetic\n\n## 表\n\n| 対象 | 何を変えるか | なぜ | 費用（語） | 状態 |\n"
+              "| :-- | :-- | :-- | :-- | :-- |\n")
+    errors = []
+    with TemporaryDirectory(prefix="acd-cost-cell-") as directory:
+        path = Path(directory) / "ACD-fixture-CHANGELIST.md"
+
+        def table(values: list[str]) -> None:
+            rows = "".join(f"| row{i} | fixture | fixture | {value} | fixture |\n" for i, value in enumerate(values))
+            path.write_text(header + rows + "\n## errata 由来\n", encoding="utf-8")
+
+        for cell, expected in cases:
+            table([cell])
+            got = checker(path)
+            want = (1, 0, ["row0"]) if expected is None else (1, expected, [])
+            if got != want:
+                errors.append(f"費用セル {cell!r}: {got!r} != {want!r}")
+        for values, expected in ((["+1,000", "−15（注記）", "+5"], (3, 990, [])),
+                                 (["+1,000", "+1.5", "−15（注記）"], (3, 985, ["row1"]))):
+            table(values)
+            got = checker(path)
+            if got != expected:
+                errors.append(f"複数行 {values!r}: {got!r} != {expected!r}")
+    return errors, len(cases) + 2
 
 
 def _fmt(old: str, value: int) -> str:
@@ -568,3 +612,16 @@ def stale_draft_quotes(root: Path) -> list[tuple[str, str, str]]:
                     if len(fr.split()) >= 5 and nf not in d and gs and len(gs & G) >= 0.4 * len(gs):
                         out.append((f, fl[:60], fr))
     return out
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--self-test", action="store_true", required=True)
+    parser.parse_args()
+    errors, count = changelist_cost_self_test()
+    for error in errors:
+        print(error)
+    print(f"changelist cost self-test: {count - len(errors)} passed / {count}")
+    raise SystemExit(bool(errors))

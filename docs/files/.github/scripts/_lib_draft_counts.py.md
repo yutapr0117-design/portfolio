@@ -9,10 +9,10 @@ canonical-ref: .github/scripts/checks_license_draft.py (Check 468n / 468s / 定�
 
 ## What
 
-次版の草案（いまは `LICENSES/ACD-1.4-DRAFT.txt`）について、文書に「書かれた数」を「数え直した数」と照らす関数を置く小さな module。各関数は誤りの文の list を返す。
+作業中の次版の草案について、文書に「書かれた数」を「数え直した数」と照らす関数を置く小さな module。各関数は誤りの文の list を返す。
 
 - `bullet_components(hdr, prev, cur, changed, prev_body, cur_body, prev_ver)` —— 468n（箇条ごと）。冒頭の変更一覧の語数申告を、箇条が名指す変わった条でまとめた（union-find）まとまりごとに、本文の差と照らす。
-- `changelist_table_total(path)` —— 468s。CHANGELIST の主表（「## 表」〜「## errata 由来」）の「費用（語）」列の合計。
+- `changelist_table_total(path)` —— 468s。CHANGELIST の主表（「## 表」〜「## errata 由来」）の「費用（語）」列の合計。符号つき整数をセル全体で読み、3 桁ごとの comma と、整数の後の括弧注記を扱う。
 - `length_sites(licenses_dir, skip, scope)` —— 草案の語数から導出する数を書いた場所の一覧（2026-11-15）。`scope="outward"` は B3 の見出しと SUBMISSION-MATERIALS の長さの行（後半の「条文では N 語長いまま」を含む）、`"all"` は草案冒頭の申告・CHANGELIST の語数の内訳と英文も含む。`apply_sites(sites)` が書き換える（`sync_stated_counts.py --apply`）。
 - `draft_length_claims(licenses_dir, skip)` —— 460 (x)。`length_sites(..., "outward")` の場所のうち、実測と違うものを誤りの文にする。
 - `materials_0d_mismatches(materials, clauses)` —— 468（§0d）。提出の材料 §0d の表が前提にする草案の状態（外した語が無い・足した語が在る）を、草案の本文と照らす（2026-11-15）。
@@ -39,6 +39,7 @@ uses, bad = defined_term_uses(cur_clauses)
   とくに「語を外した」という主張を、存在しない条の空文字列へ当てて確認済みにしない。`§5.2x` や `§5.2.3` を `§5.2` へ縮めず、末尾の節でも同じように照合する。
 - 460 (x) は英語の "N words from the title to *END OF TERMS*" を読まない。それは 498 (j) が CHANGELIST では ADVISORY と決めた「1.0 から何が変わったか」の下書きである。
 - 468n は箇条が「変更」ごとに語を数える前提に立つ。条ごとの 1 対 1 照合はしない。
+- 468s の費用は整数の語数。`+1,000` は +1000 と読み、小数 `+1.5`、範囲 `+1-2`、不正な区切り `+1,00`、括弧外の接尾字を +1 として通さない。読めない行は `unread` に残し、呼び出し側が RED にする。既存の `−15（45 語超の文の数は変わらない）` のような注記は数へ足さず、そのまま受け入れる。半角・全角の対応した括弧で囲む注記を扱い、任意の文章から語数を推測しない。
 
 ## Change impact
 
@@ -46,6 +47,7 @@ uses, bad = defined_term_uses(cur_clauses)
 
 - 関数の誤りの文の頭（`468n (箇条ごと)`・`468s`・`(x)`・`468 (定義語)`）は mutation の帰属に使われる。変えるなら mutation の名前と合わせる。
 - 460 (x) の誤りは呼び出し側で `# (x)` の直後に append する。Check 469 (a) と 479c はその組を数える。
+- `python3 .github/scripts/_lib_draft_counts.py --self-test` は一時主表の 28 対照で数値・注記・不正セル・複数行を確認する。同じ対照を Check 489 が実行する。実際の草案、CHANGES、CHANGELIST は自己試験で読み書きしない。
 
 ## Audience-specific notes
 
