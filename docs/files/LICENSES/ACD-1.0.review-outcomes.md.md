@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-outcomes.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-27
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出そのものの読み) / LICENSES/ACD-1.0.board-decisions.md (議事録からの分析)
 ---
 
@@ -23,6 +23,8 @@ canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出そのものの読�
 ここは**メーリングリスト上に現れた OSI 側の言動**。**同じ決定を両方から見ることがある。**
 
 ## How
+
+Mulan の所要日数は、勧告文が記す提出日と、リンク先の公開投稿の Date ヘッダーを分けて読む。2 月 20 日起点の 207 日と 2 月 10 日起点の 217 日は異なる資料の起点であり、どちらかを唯一の正式期間としない。引用された決定期限は改変しない（2026-11-30 訂正）。
 
 **節番号は変えていない**ので `§1.88` 等の参照は番号として解決する。
 **file 名を添えていた参照 2 件は同じ commit で向け直し、mutation anchor 1 件も移動先へ付け替えた**
