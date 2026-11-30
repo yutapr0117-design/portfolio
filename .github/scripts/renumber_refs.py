@@ -24,6 +24,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from _lib_clause_map import read_clause_map
+
 if sys.version_info < (3, 10):
     print("ERROR: renumber_refs.py requires Python 3.10+ (got %d.%d)" % sys.version_info[:2])
     sys.exit(1)
@@ -51,24 +53,11 @@ BREAK = re.compile(r"[。;|]|(?<=[a-z)])\.\s|\n[ \t]*\n|\n(?=[ \t]*(?:#{1,6}\s|[
 
 def load_map(prev: str, cur: str) -> dict[str, list[str]]:
     p = ROOT / "LICENSES" / f"CLAUSE-MAP-{prev}-{cur}.tsv"
-    if not p.exists():
-        print(f"{p.name} が無い", file=sys.stderr)
+    try:
+        return read_clause_map(p)
+    except (OSError, ValueError) as exc:
+        print(f"対応表を読めない: {exc}", file=sys.stderr)
         sys.exit(2)
-    out: dict[str, list[str]] = {}
-    for line in p.read_text(encoding="utf-8").splitlines():
-        c = line.split("\t")
-        m = re.match(r"(\d+\.\d+)(\([a-z]\))?", c[0])
-        if not m or len(c) < 2:
-            continue
-        # "5.2(a)" は段の行き先、"5.2 末段" のような行は条全体の行き先にも足す
-        key = m.group(0) if m.group(2) else m.group(1)
-        out.setdefault(key, []).extend(x for x in re.findall(r"\d+\.\d+(?:\([a-z]\))?", c[1]))
-        if m.group(2):
-            out.setdefault(m.group(1), []).extend(x for x in re.findall(r"\d+\.\d+(?:\([a-z]\))?", c[1]))
-    if not out:
-        print(f"{p.name} から行を 1 つも読めない", file=sys.stderr)
-        sys.exit(2)
-    return out
 
 
 def spans_to_skip(line: str) -> list[tuple[int, int]]:

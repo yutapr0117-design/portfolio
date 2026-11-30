@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_draft_counts.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/checks_license_draft.py (Check 468n / 468s / 定義語) / .github/scripts/checks_license_self_reporting.py (Check 460 (x))
 ---
 
@@ -33,6 +33,7 @@ uses, bad = defined_term_uses(cur_clauses)
 
 ## Constraints
 
+- `clause_map` は `_lib_clause_map` と同じ構文で表全体を読み、小項を N.M へ畳む。ファイルが無い版だけ `{}` を返し、既存の空表・不正行・重複左欄は例外にして Check 468 / 490 の診断へ残す。
 - 読めないもの（区間・申告・GPL-3.0 の行・定義）は 0 にせず誤りの文にする。無いと黙る gate にしない。
 - 460 (x) は英語の "N words from the title to *END OF TERMS*" を読まない。それは 498 (j) が CHANGELIST では ADVISORY と決めた「1.0 から何が変わったか」の下書きである。
 - 468n は箇条が「変更」ごとに語を数える前提に立つ。条ごとの 1 対 1 照合はしない。
