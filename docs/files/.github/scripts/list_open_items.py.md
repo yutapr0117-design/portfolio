@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/list_open_items.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-27
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.against-2.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-OSI-BOTTLENECKS.md / .github/scripts/prepare_version_freeze.py
 ---
 
@@ -23,6 +23,11 @@ ACD の OSI 承認に向けて「開いている項目」をドシエ全体か�
 どれも現物から導く（件数を宣言しない）。register の状態は Check 474 と同じトークン、errata は prepare_version_freeze.errata_closures、
 ゲートは同じ道具の gate_6b / gate_6c を呼ぶ。
 
+`--advisory` は一覧を出す前に consistency の完了を確認する。`errata_faces.checked_output()` と共通の
+終了コード・合否報告・申告件数と末尾 annotation の照合を使い、起動失敗や途中終了を「ADVISORY なし」にしない。
+確認できなければ stderr に STOP を出して exit 2、一覧も出さない。正常に完了した不合格の検査からも、
+末尾の `::warning::` を拾う。`--advisory` を付けなければ検査を起動しない。
+
 ## Constraints
 
 - **載るのはドシエが自分で「開いている」と書いた項目と道具が数えられる欠けだけ**で、誰も書いていない欠陥は載らない。洗い出しの残りは、
@@ -31,6 +36,8 @@ ACD の OSI 承認に向けて「開いている項目」をドシエ全体か�
 ## Change impact
 
 - register の状態の語彙（Check 474）や B の表の列を変えたら、ここの読み方も合わせる。
+- consistency の報告の形を変えたら、`errata_faces` の完了確認とあわせて、無警告・警告付き・不合格で完了した
+  対照、および未完了で一覧が出ない対照を確認する。
 
 ## Audience-specific notes
 
