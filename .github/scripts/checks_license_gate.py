@@ -44,7 +44,7 @@ def run(ctx):
     _bad504b += history_selftest_errors() + pin_selftest_errors()
     check(
         not _bad504b,
-        f"Check 504b: EFFECT-DIFF の印の high は、門の無い版では 0・合格の結果では listed-high と同じ数だけが通る ({len(_tab504)} 例・固定印13対照・履歴8対照)",
+        f"Check 504b: EFFECT-DIFF の印の high は、門の無い版では 0・合格の結果では listed-high と同じ数だけが通る ({len(_tab504)} 例・固定印13対照・履歴11対照)",
         f"Check 504b: EFFECT-DIFF の印の high の条件が外れた例がある: {_bad504b} (high, 結果の型)",
         blocking=True,
     )

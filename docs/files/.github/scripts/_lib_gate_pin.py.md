@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_gate_pin.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-25
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 29 / 31) / docs/architecture/check-repository-consistency-map.md (504)
 ---
 
@@ -24,8 +24,8 @@ python3 .github/scripts/check_repository_consistency.py # Check 504
 
 ## Constraints
 
-- 固定期間は author 日ではなく commit 日（UTC）で照合し、古い author 日を保つ cherry-pick で新しい本文変更を隠さない。完全な履歴で各 commit とその親を比較し、日付の逆転で走査を打ち切らず、削除済みの結果も読む。浅い履歴・未追跡の対象・git 失敗は検証不能として止める。
-- Check 504b は一時 git の履歴8対照と、架空の固定印13対照を実行する。現実の読みの実行・結果の追記・GATE-PIN の変更は行わない。
+- 固定期間は first-parent の committer 日（UTC）で照合し、古い author 日を保つ cherry-pick や古い branch の後日の採用で本文変更を隠さない。各採用 commit とその最初の親を比較し、本文を変えてから戻して main に採用しなかった branch 内の試作では日数を数え直さない。日付の逆転で走査を打ち切らない。読みの結果は全履歴から削除済みのものも読む。浅い履歴・未追跡の対象・git 失敗は検証不能として止める。
+- Check 504b は一時 git の履歴11対照（採用の3対照を含む）と、架空の固定印13対照を実行する。現実の読みの実行・結果の追記・GATE-PIN の変更は行わない。
 
 - 門の文は 8 つの句（結果を見た後に選んだ門・落ちたら・1.4 のまま・3 つ目の門は作らない・1 回だけ・PARTLY LISTED・全員一致・別の agent）を持つ。
 - 印（GATE-PIN）と結果（GATE-RESULT）は 1 個ずつ。不正な形・閉じ忘れの marker も数え、正しい1個だけを選んで後続の結果を無視しない。結果が在れば数え直せない。印の days は 7 以上、印と結果の日は実在し、未来でない（Check 504）。報告のpathはfileを指す必要があり、同名のディレクトリでは満たさない。
@@ -40,7 +40,7 @@ python3 .github/scripts/check_repository_consistency.py # Check 504
 
 - **新卒**: 門は GATE.md が在る版だけで働く。
 - **監査人**: 数え直しは差分に必ず出る。印の since だけを昔へ書き換える形は、確定の道具が git の履歴で見る。
-- **エンジニア**: 日付は UTC。履歴は author の日で見る（rebase merge は committer の日を替える）。
+- **エンジニア**: 固定期間は first-parent の committer 日（UTC）で見る。ヘッダだけの変更は本文の hash が同じなら日数を数え直さない。fast-forward の ref 更新日時は commit 履歴だけから復元できず、commit 日自体を偽った履歴も検出できない。浅い clone は `git fetch --unshallow` で履歴を取得してから回す。
 
 ## Touch points
 

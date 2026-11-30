@@ -131,14 +131,15 @@ def _historical_text(commit: str, rel: str) -> str | None:
 
 
 def _moved_after(v: str, since: str) -> list[str]:
-    """印の since (UTC の日) より後に書かれた commit で、本文か一覧の中身が動いていればその file。
+    """印の since (UTC の日) より後の採用履歴で、本文か一覧の中身が動いていればその file。
 
-    author の日で見る (rebase merge は committer の日を替える)。**限界**: author の日は書き換えられるので、印と commit の日の両方を
-    昔にした形は見えない。その形でも sha が変わるので、印の差分は必ず残る。
+    main に入った日を first-parent の committer 日で見る。古い author 日を保つ cherry-pick や branch の後日の merge も
+    採用時点で照合し、merge 前に戻した branch 内の試作では固定期間を数え直さない。fast-forward の ref 更新日時は
+    commit 履歴だけでは復元できず、commit 日自体を偽った履歴も検出できない。
     """
     out = []
     for rel, sha in ((f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha)):
-        log = _git("log", "--full-history", "--format=%H %cI", "--", rel).splitlines()
+        log = _git("log", "--first-parent", "--full-history", "--format=%H %cI", "--", rel).splitlines()
         if not log:
             raise ValueError(f"{rel} の履歴が無い (固定期間を確認できない)")
         for ln in filter(None, log):
@@ -236,6 +237,55 @@ def pin_selftest_errors() -> list[str]:
     return errors
 
 
+def adoption_selftest_errors() -> list[str]:
+    """一時gitで、古いbranchの採用と、採用しなかった本文の変更・見出しだけの変更を区別する。"""
+    import os
+    import sys
+    import tempfile
+    from unittest.mock import patch
+    errors = []
+    for case in ("adopted-body", "reverted-before-merge", "header-only"):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            lic = root / "LICENSES"
+            lic.mkdir()
+
+            def git(*args: str, day: str = "2026-11-20") -> None:
+                env = dict(os.environ, GIT_AUTHOR_DATE=day + "T12:00:00+00:00", GIT_COMMITTER_DATE=day + "T12:00:00+00:00")
+                subprocess.run(["git", "-c", "user.name=Gate fixture", "-c", "user.email=gate@example.invalid",
+                                "-c", "commit.gpgsign=false", *args], cwd=root, env=env, check=True, capture_output=True)
+
+            def commit(message: str, day: str) -> None:
+                git("add", ".")
+                git("commit", "-qm", message, day=day)
+
+            git("init", "-q", "-b", "fixture-main")
+            draft = lic / "ACD-9.9-DRAFT.txt"
+            original = "header\n" + "-" * 80 + "\n  1.1 Original.\n"
+            draft.write_text(original, encoding="utf-8")
+            (lic / "CHANGES-ACD-9.9.txt").write_text("changes\n", encoding="utf-8")
+            commit("baseline", "2026-11-20")
+            git("checkout", "-qb", "candidate")
+            if case == "header-only":
+                draft.write_text("updated " + original, encoding="utf-8")
+                commit("change header only", "2026-11-28")
+            else:
+                draft.write_text(original.replace("Original.", "Changed."), encoding="utf-8")
+                commit("branch body", "2026-11-21" if case == "adopted-body" else "2026-11-28")
+                if case == "reverted-before-merge":
+                    draft.write_text(original, encoding="utf-8")
+                    commit("restore before adoption", "2026-11-29")
+            git("checkout", "-q", "fixture-main")
+            (root / "unrelated.txt").write_text("main progress\n", encoding="utf-8")
+            commit("main progress", "2026-11-22")
+            git("merge", "--no-ff", "-qm", "adopt candidate", "candidate", day="2026-11-30")
+            with patch.object(sys.modules[__name__], "ROOT", root):
+                found = _moved_after("9.9", "2026-11-27")
+            if bool(found) != (case == "adopted-body"):
+                errors.append(f"adoption {case}: {found}")
+    return errors
+
+
 def history_selftest_errors() -> list[str]:
     """実際の一時git履歴で、日付の逆転・古いauthor日・削除済み結果・浅い履歴を試す (本物の門は読まない)。"""
     import os
@@ -305,7 +355,7 @@ def history_selftest_errors() -> list[str]:
         with patch.object(sys.modules[__name__], "ROOT", shallow):
             if not any("浅い" in problem for problem in history_problems("1.5", "2026-12-01", RESULT.search(none))):
                 errors.append("shallow clone concealed older results")
-    return errors
+    return errors + adoption_selftest_errors()
 
 
 
