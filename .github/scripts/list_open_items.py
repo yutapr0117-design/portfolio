@@ -33,12 +33,12 @@
 from __future__ import annotations
 
 import re
-import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib_dossier import against_text, errata_text  # noqa: E402
+from errata_faces import checked_output  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
@@ -274,10 +274,9 @@ def _trial_items() -> list[tuple[str, str, str, str]]:
 
 
 def advisory_items() -> list[tuple[str, str, str, str]]:
-    r = subprocess.run([sys.executable, str(ROOT / ".github/scripts/check_repository_consistency.py")], cwd=ROOT,
-                       capture_output=True, text=True)
+    output = checked_output('check_repository_consistency.py', report=True)
     seen, out = set(), []
-    for ln in r.stdout.splitlines():
+    for ln in output.splitlines():
         m = re.match(r"\s*::warning::(Check [\w ()]+?)(?: \(ADVISORY\))?: (.*)$", ln)
         if m and m.group(2) not in seen:
             seen.add(m.group(2))
@@ -311,6 +310,13 @@ def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
+    advisory = None
+    if '--advisory' in argv:
+        try:
+            advisory = advisory_items()
+        except (OSError, RuntimeError) as exc:
+            print(f'STOP: {exc}', file=sys.stderr)
+            return 2
     ours, external = register_items()
     groups = [("我々が手を打てる register の行（TEXT・DOSSIER・OPEN・UNTRIAGED）", ours),
               ("閉じていない errata", errata_items()), ("決着していない B", b_items()),
@@ -320,8 +326,8 @@ def main(argv: list[str]) -> int:
               ("オーナーにしかできない行為", owner_items()), ("法律家と実務家への問い（未回答）", question_items()),
               ("法的解釈の台帳で手を打てる行（§18 の ② の未着手・③ の行き先なし、§19 の開いている試作）", legal_uncertainty_items()),
               ("閉じた印の無い SELF-AUDIT の 🔴 と、答えの記録の無い先に登録した反例", candidate_items())]
-    if "--advisory" in argv:
-        groups.append(("ADVISORY の警告", advisory_items()))
+    if advisory is not None:
+        groups.append(("ADVISORY の警告", advisory))
     groups.append(("外部に依る register の行（EXTERNAL・我々の側でできることは行の「潰し方」に在る）", external))
     print("# ACD の開いている項目（list_open_items.py の出力・現物から導いた数）")
     print("\n" + " / ".join(f"{t.split('（')[0]} {len(r)}" for t, r in groups))
