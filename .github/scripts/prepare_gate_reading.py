@@ -29,11 +29,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib_dossier import submission_target_version  # noqa: E402
 from _lib_gate_pin import PIN, RESULT, _block, _sha, gate_file, pin_problems  # noqa: E402
 from moved_clauses import RULE, ROOT, working_draft  # noqa: E402
+from submission_gate import frozen_text_problems  # noqa: E402
 
 
 def below_rule(text: str) -> str:
     """区切り線 (80 個の -) の後の本文 (区切り線が無ければ全文)。印の body-sha256 と同じ切り方。"""
     return text.split("\n" + RULE + "\n", 1)[-1]
+
+
+def previous_body(licenses: Path) -> tuple[str, str]:
+    """比較元も凍結記録に当てる。候補と一覧の pin だけでは previous.txt の変更を検出できない。"""
+    submission = (licenses / "ACD-1.0.submission.md").read_text(encoding="utf-8")
+    targets = re.findall(r"<!--\s*SUBMISSION-TARGET:\s*ACD-(\d+\.\d+)\s*-->", submission)
+    if len(targets) != 1 or len(re.findall(r"<!--\s*SUBMISSION-TARGET\b", submission)) != 1:
+        raise ValueError("比較元の SUBMISSION-TARGET が一意に定まらない (1.0 への代替は使わない)")
+    version = submission_target_version(licenses)
+    frozen = (licenses / "FROZEN.md").read_text(encoding="utf-8")
+    bad = frozen_text_problems(f"ACD-{version}", frozen, licenses)
+    if bad:
+        raise ValueError("比較元: " + "; ".join(bad))
+    text = (licenses / f"ACD-{version}.txt").read_text(encoding="utf-8")
+    if "\n" + RULE + "\n" not in text or not below_rule(text).strip():
+        raise ValueError(f"比較元 ACD-{version} に区切り線か本文が無い")
+    return version, below_rule(text)
 
 
 def problems(v: str, today: datetime.date) -> tuple[list[str], dict | None]:
@@ -74,10 +92,13 @@ def main(argv: list[str]) -> int:
     if bad:
         print("STOP: いまは読めない:\n  " + "\n  ".join(bad))
         return 1
-    prev_v = submission_target_version(ROOT / "LICENSES")
-    prev = ROOT / "LICENSES" / f"ACD-{prev_v}.txt"
+    try:
+        prev_v, previous = previous_body(ROOT / "LICENSES")
+    except (OSError, UnicodeError, ValueError) as e:
+        print(f"STOP: 比較元の凍結を確認できない: {e}")
+        return 1
     changes = ROOT / "LICENSES" / f"CHANGES-ACD-{v}.txt"
-    files = {"previous.txt": below_rule(prev.read_text(encoding="utf-8")),
+    files = {"previous.txt": previous,
              "candidate.txt": below_rule(d.read_text(encoding="utf-8")),
              "listed-changes.txt": changes.read_text(encoding="utf-8")}
     pin = ctx["pin"]
@@ -90,7 +111,7 @@ def main(argv: list[str]) -> int:
         return 1
     if "--check" in argv:
         print(f"OK: ACD-{v} の門はいま読める (previous = ACD-{prev_v} の区切り線より下・candidate = {d.name} の区切り線より下・"
-              f"listed-changes = {changes.name}・印と一致)。--out <空の dir> で書く")
+              f"listed-changes = {changes.name}・比較元は凍結 SHA、候補と一覧は印と一致)。--out <空の dir> で書く")
         return 0
     if "--out" not in argv or argv.index("--out") + 1 >= len(argv):
         print("STOP: --out <空の dir> が要る")

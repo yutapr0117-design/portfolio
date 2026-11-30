@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/prepare_gate_reading.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5-GATE.md / .github/scripts/_lib_gate_pin.py
 ---
 
@@ -23,6 +23,7 @@ canonical-ref: LICENSES/ACD-1.5-GATE.md / .github/scripts/_lib_gate_pin.py
 
 ## Constraints
 
+- 比較元は一意の `SUBMISSION-TARGET` で選び、`FROZEN.md` の `FREEZE-DATA` にある一意の行と全文 SHA-256 で照合してから切り出す。候補と一覧の pin が合っていても、比較元の変更・欠落・二重の記録・本文の欠落があれば出力しない。版の印が無いときに 1.0 へ代替しない。
 - 読み手（agent）を起動しない。予行の読みは作らない。結果（GATE-RESULT）を書かない。
 - 止まる: GATE.md が無い・結果が既に在る・印が崩れている（Check 504）・固定から days 日たっていない（UTC の日付）・書く物の sha が印と違う（印と同じ空白を畳む sha で照らす）・dir が空でない・dir がリポジトリの中。
 

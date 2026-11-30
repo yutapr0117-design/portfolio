@@ -27,6 +27,7 @@ python3 .github/scripts/submission_gate.py ACD-1.4
 
 ## Change impact
 
+- `frozen_text_problems` は提出日と比較用ディレクトリ作成の双方が使う。渡された `LICENSES` ディレクトリに対し、`FREEZE-DATA` の一意の行と全文の SHA-256 を同じ規則で照合する。
 marker の形を変えたら `POSTED` / `REJECTED` の正規表現と Check 453c を同じ commit で直す。
 
 ## Audience-specific notes
