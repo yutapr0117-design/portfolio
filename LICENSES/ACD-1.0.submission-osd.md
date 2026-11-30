@@ -90,7 +90,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   was applied to, not a distribution (§1.2 in 1.0, §1.3 from 1.1). Section 2.1 applies it to the
   Work as a whole and to every separable part of it, and Section 4.6 makes each person who
   exercises a permission You in their own right *(2026-11-27: matched to the ACD-1.4 text.)*, so the rights do not depend on the Work staying in any
-  particular distribution. Section 16.3 adds that the text itself is not specific to any project. *(Corrected 2026-11-06: this line cited only §16.3, which speaks of
+  particular distribution. For example, a recipient may extract a separable parser and ship it in a different product. Section 2.1 identifies the parser as covered, and §4.2 supplies the distribution permission. Section 16.3 adds that the text itself is not specific to any project. *(Corrected 2026-11-06: this line cited only §16.3, which speaks of
   the instrument, not of the rights in a program.)*
 - **OSD 9 (Licence must not restrict other software).** Sections 4.3 and 10.1 impose no
   requirement on anything distributed alongside the Work.
