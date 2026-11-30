@@ -36,6 +36,8 @@ Check **468**（草案が NOT IN FORCE / NOT SUBMITTED / NOT APPLIED を述べ�
   （移動元が module 先頭で import していた `json` を持ってくるのを忘れ、468 が「descriptor を JSON として読めない
   (NameError)」と**誤った理由で**RED になったのを実行して捕まえた）
 
+468h の記述子は共有 `loads_descriptor` で読む。同じ object の重複メンバーがあれば、最後の textRedistribution 等だけを採用して正常とせず、入力の衝突を報告する。
+
 ## Constraints
 
 - CLAUSE-MAP は共通の読み手で全行を検証する。対応表が無い版と、不正な表が在る版を区別し、後者を468nの誤りに残す。`_lib_clause_map.clause_map_self_test` の32条件も同じCheckに接続し、実資料を使わず構文とCLIの書込み前の停止を保つ。

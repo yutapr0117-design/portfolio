@@ -25,6 +25,8 @@ from _lib_clause_similarity import clause_similarity
 
 from _lib_descriptor_references import descriptor_references
 
+from _lib_descriptor_json import loads_descriptor
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LIC = ROOT / "LICENSES"
 
@@ -73,7 +75,7 @@ def clauses(ver: str) -> dict[str, str]:
 
 
 def cited(ver: str) -> list[str]:
-    data = json.loads((LIC / f"ACD-{ver}.machine.json").read_text(encoding="utf-8"))
+    data = loads_descriptor((LIC / f"ACD-{ver}.machine.json").read_text(encoding="utf-8"))  # 同じ object の重複名は ValueError
     out = descriptor_references(data, ver)
     return sorted(set(out), key=_vt)
 

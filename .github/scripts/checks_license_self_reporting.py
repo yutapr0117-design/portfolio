@@ -143,6 +143,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 
 import json
 import re
+from _lib_descriptor_json import loads_descriptor
 from _lib_dossier import against_text, counsel_question_count_misses, errata_text, is_against, triage_identity_misses, counted_claim_misses  # register (against) の file の一覧は 1 か所
 from _lib_errata_closure import closure_matches
 from _lib_draft_counts import draft_length_claims  # face (x) の本体
@@ -180,7 +181,7 @@ class _FaceTagged460(list):
 def _json_clauses(path):
     """記述子の `clause` の値を深さ優先で全部返す (face (i) と (n) が共有する・読めなければ None)。"""
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = loads_descriptor(path.read_text(encoding="utf-8"))
     except ValueError:
         return None
     out, stack = [], [data]

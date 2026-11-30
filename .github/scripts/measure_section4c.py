@@ -25,11 +25,11 @@ Check 460 face (n) は §4c の数値を **1.0** について強制するが、�
 """
 from __future__ import annotations
 
-import json
 import pathlib
 import re
 import sys
 
+from _lib_descriptor_json import loads_descriptor
 from _lib_descriptor_references import descriptor_references
 
 from measure_quote_drift import _current_draft_version as current_draft_version
@@ -202,7 +202,7 @@ def main() -> int:
     # 記述子が存在するなら、表を出す前に読む。壊れた clause を「0 件・未解決 0」にしない。
     md = LIC / f"ACD-{ver}.machine.json"
     try:
-        cited = descriptor_references(json.loads(md.read_text(encoding="utf-8")), ver) if md.exists() else None
+        cited = descriptor_references(loads_descriptor(md.read_text(encoding="utf-8")), ver) if md.exists() else None
     except (OSError, ValueError) as exc:
         print(f"ERROR: 記述子の参照を測れない: {exc}", file=sys.stderr)
         return 2

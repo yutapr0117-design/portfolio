@@ -94,6 +94,8 @@ Check 489c は `measure_patent_reach.py` の両モードを16対照で回す。�
 - Check 489 は `suggest_reflection.py --self-test` も実行し、終了 0 と 17/17 の出力で、候補の見出し範囲と出典の対応を一時 LICENSES に対照する。反映済みかどうかを判定する Check 501 の範囲は広げない。
 - Check 489 は `suggest_reflection.py --self-test` も実行し、終了 0 と 24/24 の出力で、候補の見出し範囲と出典の対応を一時 LICENSES に対照する。fenced code の見出し・引用は候補と出典から除き、通常の raw な当たりに残ることも照らす。本文中の他 B への言及で祖先の B が置き換わらず、祖先が無い行の 4 個目の明示 B も残ることを対照する。反映内容の意味の判定は追加しない。
 
+Check 489 は `_lib_descriptor_json_probe.py --self-test` も実行し、raw JSON の重複名が両測定入口・Check 460 の reader・次版変換・CI 451 / 451d / 468 で停止することと、正常な延べ参照数を対照する。
+
 ## Constraints
 
 Check 489 は `find_quote_retractions.py --self-test-sources` の一時mbox11対照も実行する。引用元が複数あるときに最古の1通だけへ縮め、別の会話の撤回を失う退行を止める。
