@@ -426,11 +426,13 @@ though it names no right beyond that list; a full-text scan of the 141 approved 
 [`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md).) Two differences remain, and they are the ones
 that matter here. First, CAL-1.0 §3.1 opens *"Conditioned on compliance with section 4"*, and
 §4 carries attribution, source-availability and Recipient-Data obligations; ACD-1.0 imposes no
-condition of any kind (4.3, 10.1). Second, CAL-1.0 §3.2(a) states that the Licensor *"does not
-grant any patent license for claims that are only infringed due to … the combination of the
-Work as provided by Licensor, directly or indirectly, with any other component"* — a trained
-model is such a combination, so the patent grant stops before the artefact ACD-1.0 Section 8.4
-is written to reach.
+condition of any kind (4.3, 10.1). Second, [CAL-1.0](https://opensource.org/license/CAL-1.0) §3.1(b) limits the patent
+permission to claims embodied in the Work as distributed, and §3.2(a) excludes claims infringed
+only because of modification or combination with another component. A trained model is not
+automatically an excluded combination: one must identify the relevant Work, modification or
+combination, and patent claim. Those limitations may exclude a claim that ACD-1.4 §8.4 reaches,
+but the comparison must establish that result for the particular case. CAL’s conditions and
+ACD’s absence of recipient conditions remain a separate textual difference.
 
 **Closest on "a patent grant that reaches things made from the work": CERN-OHL-P-2.0**
 (and its S and W variants, which share the definition). **This is the comparison that most
