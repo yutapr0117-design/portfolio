@@ -167,8 +167,8 @@ that approved licences carry for their own texts**, so a reading of OSD 5 that c
 condemn a large part of the approved list with it. OSD 4 contemplates name restrictions of a
 similar shape for a different subject, the modified **software**: a licence may require derived
 works to carry a different name or version number. §16.4 names the licence **text**, which OSD 4
-does not address; Bruce Perens, 2019-08-23, read the sentence narrowly: *"The last sentence of OSD #4
-is specific to trademark and branding."* We cite OSD 4 for the idea, not as authority for §16.4
+does not address; Bruce Perens, 2019-08-23, read the sentence narrowly: [*"The last sentence of OSD #4
+is specific to trademark and branding."*](rounds/2019-04-license-review-cal-approval-observed-32of61.txt#L342-L343) We cite OSD 4 for the idea, not as authority for §16.4
 (`review-readings-7.md` §1.479; corrected 2026-11-24 — this sentence had said that OSD 4 "expressly
 contemplates" restrictions of this shape). **In ACD-1.0 there is no role-based difference at all**: §16.4 closes
 the name and the identifier to every distributor alike. **What remains, and we state it rather
