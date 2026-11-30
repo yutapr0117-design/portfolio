@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+契約を結ばず配布ページに免責を掲げた例では、CRA s.61 の consumer notice の範囲も確認する。s.2 の当事者の属性と s.65 の死亡・人身損害の規律を分けて草案に当てる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-consumer-rights-act-2015-s2-s61-s65-legislation-gov-uk-snapshot.txt#L13-L33)。草案で対照する箇所は [1.5草案 §8.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L362-L369) ／ [1.5草案 §8.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L371-L382)。 [発行元の資料](https://www.legislation.gov.uk/ukpga/2015/15/section/65)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
