@@ -62,12 +62,13 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A5. GPL / Apache のプロジェクトに取り込めるか
 
-> **English:** Yes. Because there is no condition to satisfy (Section 10.1), the Work can be
-> combined with material under any licence, and the combination can be distributed under that
-> licence's terms (Section 4.5). Nothing flows back from this instrument to constrain the
-> combined work.
+> **English:** ACD-1.4 permits redistribution under other terms (§4.5). The recipient retains
+> the original Dedicator's grant (§4.6), and the licence on third-party code still governs that
+> code (§2.7). For example, GPLv3 §5 lets independent programs share a distribution medium
+> in an aggregate. If instead you convey a modified GPLv3-covered program incorporating ACD
+> code as one work, §5(c) requires GPLv3 for the whole work. For object code, see GPLv3 §6.
 
-**逆向き**（ACD の作品に GPL のコードを混ぜる）は**別の話**である。混ぜた相手の条件はその相手のライセンスが決めるので、**GPL コードを取り込めば結果物は GPL の条件に従う**。本 Dedication は §2.7 のとおり **Dedicator が持つ権利にしか及ばない**。
+例として、独立して動く ACD のツールと GPLv3 のプログラムを同じ媒体に収録し、GPLv3 §5 の aggregate の要件を満たす場合、ACD ツールには元の条件が続く。一方、GPLv3 のプログラムを ACD コードで改変して一つの作品として配布する場合は、その作品全体に GPLv3 §5(c) が適用される。ACD は第三者のコードを別条件で許諾する権限を与えない。根拠は [GPLv3 §§5–6](https://opensource.org/license/gpl-3.0)。
 
 ### A6. 特許を持っている。適用してよいか
 
