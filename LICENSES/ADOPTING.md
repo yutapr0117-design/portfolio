@@ -120,9 +120,7 @@ narrow band where those assumptions fail together.
    your copy may leave it out.
 3. **Add the notice** from §16.1 of that text, with the location of your copy. If you only place the licence
    text in a `LICENSE` file, put the notice, or at least the line `SPDX-License-Identifier: LicenseRef-ACD-1.4`,
-   at its head: the text speaks of applying the Dedication by a notice (§16.1). Put the notice where a
-   later buyer of the copyright would see it — the head of the `LICENSE` file in the root of the
-   repository, not a marker buried in one file of a large codebase. In the United Kingdom a licence
+   at its head: the text speaks of applying the Dedication by a notice (§16.1). For a whole-repository dedication, a prominent root notice helps later readers find it. If you dedicate only one file or a marked portion, §16.2 permits a notice identifying that narrower material. A root index can point to the file and specify its scope. In the United Kingdom a licence
    binds a later owner except a purchaser in good faith for value without notice of it (CDPA 1988
    s.90(4)), and a buyer who never saw the notice is the case the statute leaves to the law; whether a
    buyer who skipped the ordinary inquiries is fixed with constructive notice turns on gross negligence,
