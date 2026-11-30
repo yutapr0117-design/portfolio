@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_gate.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-25
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 29 / 31) / docs/architecture/check-repository-consistency-map.md (504)
 ---
 
@@ -27,6 +27,8 @@ Check 504bは一時git履歴の6ケースも検証する。正常な完全履歴
 ## Constraints
 
 Check 504b は確定の予行の doctest も実行する。終了コードと最終集計が食い違う状態や途中終了を成功と扱わないことを、毎回のCIで確認する（#5033 の回帰導線を #5078 の実装へ統合）。
+
+逐語の付録を事前の草案ヘッダの全文と照らす対照も実行する。箇条が一つでも残れば成功する旧判定を使わず、変更の脱落・語の変更・字下げの変化・付録の重複を検出する。
 
 - 門の文は 8 つの句（結果を見た後に選んだ門・落ちたら・1.4 のまま・3 つ目の門は作らない・1 回だけ・PARTLY LISTED・全員一致・別の agent）を持つ。
 - 印（GATE-PIN）と結果（GATE-RESULT）は 1 個ずつ。結果が在れば数え直せない。

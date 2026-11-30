@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/rehearse_version_freeze.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/prepare_version_freeze.py (予行する道具) / .github/workflows/mutation-probe.yml (週次の実行)
 ---
 
@@ -24,6 +24,8 @@ python3 .github/scripts/rehearse_version_freeze.py
 HEAD を別の worktree に取り出して確定の道具を走らせ、新しい file を明示パスで add し、consistency を回す。RED が `EXPECTED` の中に収まれば成功である。週次の `mutation-probe.yml` の `freeze-rehearsal` job が回す。
 
 consistency は最後の成功・失敗集計まで出たことを確認する。終了コード 0 は成功集計、終了コード 1 は件数の合う失敗集計を必要とし、シグナル停止・起動エラー・途中までの出力は予行失敗になる。最終集計にだけ出たエラーも `EXPECTED` と照合する。`python3 -m doctest .github/scripts/rehearse_version_freeze.py` で、異常終了・途中終了・完了した成功・想定内の失敗を対照できる。
+
+CHANGELIST の逐語の付録は、確定直前に予行の tree から読んだ草案ヘッダと全文で照合する。草案の外の `CHANGES-ACD-N.M.txt` も元の位置へ戻してから保存し、確定後の案内文を比較元にはしない。箇条の一部だけが残る、語が変わる、並びや字下げが変わる場合は失敗する。付録の前の説明文は逐語の本体に混ぜない。
 
 ## Constraints
 
