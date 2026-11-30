@@ -420,6 +420,8 @@ def run(ctx):
     _bad489 = []
     from add_law_snapshot import snapshot_write_selftest_errors
     _bad489 += snapshot_write_selftest_errors()
+    from add_round import round_write_selftest_errors
+    _bad489 += round_write_selftest_errors()
     for _args, _want in _tools489:
         try:
             _r = subprocess.run([sys.executable, str(_sc489 / _args[0]), *_args[1:]], cwd=ROOT, text=True,

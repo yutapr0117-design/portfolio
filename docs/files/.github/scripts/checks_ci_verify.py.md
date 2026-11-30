@@ -28,6 +28,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 Check 489 は `add_law_snapshot.snapshot_write_selftest_errors()` で、写しを置いた後の同期・stage 失敗を終了コード 0 にしないこと、失敗時に途中成果物を案内すること、dry-run が書かないことを確認する。fixture は一時ディレクトリだけに作る。
 
+同じ完了条件を持つ `add_round.round_write_selftest_errors()` では、受領文保存後の同期について実git・実子プロセスの成功/exit7とdry-runを比べる。法源4対照と受領文3対照で、同期できなかった一式を完了として渡さない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
