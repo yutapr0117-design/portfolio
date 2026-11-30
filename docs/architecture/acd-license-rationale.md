@@ -2,10 +2,15 @@
 file: docs/architecture/acd-license-rationale.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
 last-updated: 2026-12-03
-canonical-ref: LICENSES/ACD-1.0.txt / LICENSE / AI2AI.md / robots.txt
+canonical-ref: LICENSES/ACD-1.0.txt (本書の分析対象) / LICENSES/FROZEN.md (版と投稿先) / LICENSES/SUBMISSION-MATERIALS.md (現行提出資料) / LICENSE
 ---
 
-# Autonomous Commons Dedication 1.0 — 設計根拠と申請ドシエ
+# Autonomous Commons Dedication 1.0 — 設計根拠と旧版の申請資料
+
+> **読む版を先に確認する**: 本書は ACD-1.0 の設計・申請準備を記録した非規範の資料であり、以下の条番号・比較・英文案は 1.0 に対するもの。
+> リポジトリが適用する版と提出予定版は ACD-1.4、`license-discuss` で議論した版は 1.0 である。
+> 現在の提出準備は [`SUBMISSION-MATERIALS.md`](../../LICENSES/SUBMISSION-MATERIALS.md) と [`REVIEWERS.md`](../../LICENSES/REVIEWERS.md)、
+> 版の固定と実際の投稿先は [`FROZEN.md`](../../LICENSES/FROZEN.md) を確認する。本書の XML や宣言文を 1.4 の提出物としてコピーしない。
 
 ```
 License Name      : Autonomous Commons Dedication
@@ -21,9 +26,9 @@ Status            : **凍結中**（2026-08-24〜・`LICENSES/FROZEN.md` の存�
                     VENUE-DATA marker で、Check 458 が各 status ファイルとの一致を強制する
 ```
 
-> **この文書の役割**: ACD-1.0 を SPDX License List / OSI License Review へ提出する際に
-> 必要になる根拠一式を、提出者がそのまま使える形で置く。**実際の提出は人間しか行えない**
-> ので、AI 側は「提出可能な状態にする」ところまでを担当する。
+> **この文書の役割**: ACD-1.0 について SPDX License List / OSI License Review への提出を準備した際の
+> 根拠と文案を残す。各節の分析を後の版の根拠として使う場合は、その版の本文と現在の審査資料へ当て直す。
+> **実際の提出は人間しか行えない**という作業分担と、提出準備が完了しているかは別である。
 >
 > **免責**: 私（実装 AI）は弁護士ではなく、本書は法的助言ではない。本書は公開されている
 > 審査基準に対して**機械的に照合した結果**であって、承認を保証するものではない。
@@ -325,10 +330,11 @@ License List / OSI 承認一覧のいずれにも同名・類似識別子は存�
    案内されている。**対策**: 提出前に、本リポジトリでの適用を公開・安定させ、
    採用実績を積む。急いで提出するより実績を作るほうが通過率に直結する。
 
-2. **テキストの freeze が未了**
+2. **テキストの固定と新しい版の区別**
    SPDX は「起草途中でないこと」と「収録後に改変しないという steward のコミット」を求める。
-   本文は現在も改善対象であり、**提出時点で 1.0 を凍結する**必要がある。以後の改善は
-   1.1 / 2.0 という別バージョンとして行い、`ACD-1.0` が指すテキストは動かさない。
+   **1.0 は 2026-08-24 に凍結済み**であり、提出時点まで編集できる本文ではない。
+   後の改善は別バージョンとして行われている。現在の固定済みの版と次版の状態は `LICENSES/FROZEN.md` で確認し、
+   `ACD-1.0` が指す本文・機械記述・XML は動かさない。
 
 3. **OSI の審査は 60 日以上かかる**
    決定日は初回提出から通常 60 日後（改訂版提出の場合は 30 日後、ただし初回から 60 日以降）。
@@ -344,7 +350,9 @@ License List / OSI 承認一覧のいずれにも同名・類似識別子は存�
 
 ---
 
-## 8. 提出手順（人間しか行えない部分）
+## 8. 1.0 の提出を準備した際の手順と文案
+
+以下は 1.0 のために用意した記録。現在の提出対象に使う手順・文案は冒頭で示した提出資料から確認する。
 
 ### SPDX License List
 1. https://tools.spdx.org/app/submit_new_license/ から提出（推奨経路）。
@@ -353,9 +361,9 @@ License List / OSI 承認一覧のいずれにも同名・類似識別子は存�
 3. 承認要件: SPDX-legal メンバー 3 名（うち 1 名は弁護士）の同意 ＋ GitHub issue で
    コミュニティから異議が出ないこと。Fedora / Debian で既に許容され当該ディストロに
    コードが存在する場合は 2 名で可という迅速経路がある。
-4. **XML は既に生成済み** —— `LICENSES/ACD-1.0.spdx.xml` をそのまま渡せる。
-   本文から導出しており (`npm run spdx-xml`)、Check 445 が同期を BLOCKING 強制しているので
-   **提出物が本文と食い違うことはない**。テストテキストは `LICENSES/ACD-1.0.txt` そのもの。
+4. **1.0 の XML は生成・凍結済み** —— `LICENSES/ACD-1.0.spdx.xml` は `LICENSES/ACD-1.0.txt` に対応する。
+   この対応は、別の版を提出するときに同じ XML を渡せるという意味ではない。
+   提出する版の本文・XML・テストテキストを一組として選ぶ。
 
 ### OSI License Review（**未実施**）
 
@@ -369,10 +377,10 @@ License List / OSI 承認一覧のいずれにも同名・類似識別子は存�
 4. 既に使用しているプロジェクトを明示する → 本リポジトリ。
 5. license steward を明示する → 横井雄太。
 
-### 提出時に貼り付ける OSD 自己証明文 (英文・そのまま使える)
+### 1.0 用に起草した OSD 自己証明文（英文・旧版の参考）
 
 OSI は提出者に OSD 適合の積極的な宣言、とくに OSD 3・5・6・9 への言及を求める。
-以下は本書 §3 の表を宣言形へ直したもの。
+以下は本書 §3 の 1.0 の表を宣言形へ直したもの。1.4 の OSD 説明は現行提出資料で確認する。
 
 > I affirm that the Autonomous Commons Dedication 1.0 (ACD-1.0) conforms to the Open Source
 > Definition. It imposes no condition of any kind on the recipient (section 10.1), from which

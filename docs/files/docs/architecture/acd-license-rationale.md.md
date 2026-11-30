@@ -1,16 +1,17 @@
 ---
 file: docs/architecture/acd-license-rationale.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-03
-canonical-ref: LICENSES/ACD-1.0.txt / LICENSE
+last-updated: 2026-11-30
+canonical-ref: LICENSES/ACD-1.0.txt (分析対象) / LICENSES/FROZEN.md / LICENSES/SUBMISSION-MATERIALS.md / LICENSE
 ---
 
 # docs/architecture/acd-license-rationale.md
 
 ## What
 
-ACD-1.0 の**設計根拠と申請ドシエ**。SPDX License List / OSI License Review への提出時に
-必要になる材料を、提出者がそのまま使える形で置いてある。
+ACD-1.0 の**設計根拠と旧版の申請準備の記録**。条番号・比較・英文案は 1.0 に対するもの。
+適用版・提出予定版は 1.4 であり、現在の提出に本書の XML や宣言文をそのまま使わない。
+現行の入口は `SUBMISSION-MATERIALS.md` / `REVIEWERS.md`、版と実際の投稿先は `FROZEN.md`。
 
 - §1 gap 分析（OSI の必須要件「既存で埋まらない gap を埋めること」への回答）
 - §2 既存ライセンス 11 種との比較表（非重複の証明）
@@ -18,7 +19,7 @@ ACD-1.0 の**設計根拠と申請ドシエ**。SPDX License List / OSI License 
 - §4 SPDX inclusion principles 適合表
 - §5 主要な起草判断とその理由
 - §7 **正直な弱点**
-- §8 提出手順（人間しか行えない部分）
+- §8 1.0 用に起草した提出手順と文案
 
 ## Why
 
@@ -26,14 +27,14 @@ ACD-1.0 の**設計根拠と申請ドシエ**。SPDX License List / OSI License 
 **既存で埋まらない gap を埋めることを明示的な要件**にし、SPDX も既存テキストとの非一致を
 definitive requirement に置く。したがって**根拠文書が無いライセンスは提出できない**。
 
-同時に、**通らない理由も先に書いておく**必要がある。§7 は実使用の薄さ・テキスト未凍結・
-公有化型ツールに対する OSI の歴史的慎重論を隠さず記録している。都合の良い面だけを並べた
+同時に、**通らない理由も先に書いておく**必要がある。§7 は実使用の薄さ・版の固定・
+公有化型ツールに対する OSI の歴史的慎重論を記録している。都合の良い面だけを並べた
 ドシエは、査読で覆されたときに信用を失う。
 
 ## How (usage)
 
-提出前に §7 の ⚠️ 3 点（実使用・凍結・steward コミット）を解消してから、§8 の手順に従う。
-提出そのものは人間の作業。
+1.0 の起草判断を読む参考資料として使う。後の版の提出準備には、その版の本文と現行提出資料へ
+当て直す。1.0 が未凍結であることや、1.0 の XML が 1.4 に使えることを前提にしない。
 
 ## Constraints
 
@@ -53,9 +54,8 @@ CC0 の比較は放棄だけで止めない。第 1 条 (ii) が人格権を定�
 
 ## Change impact
 
-- **ACD-1.0 の本文を変えたら、本書の §2 比較表と §3 OSD 表も同一 commit で見直す。**
-  条項番号を参照している箇所が多いので、再採番すると本書が stale になる。
-- 提出後に本文を凍結したら、§7-2 の記述を「凍結済み」へ更新する。
+- **ACD-1.0 の本文・機械記述・XML は凍結済みであり、編集しない。**
+- 本書の説明を訂正するときは、1.0 の記録と後の版の説明を混ぜず、どの版への分析かを明示する。
 
 ## Audience-specific notes
 
