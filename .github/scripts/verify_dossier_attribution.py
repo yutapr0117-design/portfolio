@@ -16,7 +16,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from verify_dossier_quotations import (  # noqa: E402
-    CACHE, italic_quotes, load_sources, norm, paragraph_quotes, paragraph_text, present)
+    CACHE, load_sources, norm, paragraph_quotes, paragraph_text, present, quote_occurrences)
 
 
 def _history(root, *args):
@@ -167,7 +167,7 @@ def attribution(root="."):
             for _p, h, b in cds.messages()]
     print(f"通 {len(msgs)} 件 (cache {CACHE})")
     side = load_sources(root)   # rounds/・本文・DOSSIER_EXTRA_SOURCES・アーカイブ (引用の中も含む)
-    seen, tally, out = set(), collections.Counter(), []
+    tally, out = collections.Counter(), []
     for f in sorted(glob.glob(f"{root}/LICENSES/*.md")):
         _text = open(f, encoding="utf-8").read()
         _st = 0
@@ -175,12 +175,13 @@ def attribution(root="."):
         #   前の行に書いた人名と年 (「Perens 氏 2019-05-28、提出者に向けて ——」の次の行の引用) を見なかった
         for line in paragraph_text(_text).split("\n"):
             _base, _st = _st, _st + len(line) + 1
-            for raw in italic_quotes(line, 12):
-                n = _text.count("\n", 0, _base + max(line.find(raw), 0)) + 1
+            for match in quote_occurrences(line, 12, 100000):
+                raw = match.group(1)
+                n = _text.count("\n", 0, _base + match.start()) + 1
                 q = re.sub(r"[*`]", "", " ".join(raw.split()))
                 if len(q.split()) < 4 or re.search(r"[ぁ-んァ-ヶ一-龠]", q):
                     continue
-                i = line.find(raw[:30])
+                i = match.start(1)
                 pre = re.split(r"。|\||——|；", line[:max(i, 0)])[-1]
                 names = re.findall(r"([A-Z][a-zA-Z'\-]+) 氏", pre)
                 # 引用の直後の括弧に人名を書く形「*"…"*（Nelson 氏）」は、その名を帰属とする (2026-11-27・d7): 段落単位で読むと
@@ -255,9 +256,8 @@ def attribution(root="."):
                          else [_paren.group(1)] if _paren
                          else re.findall(_yrx, re.sub(r"[（(][^）)]*[）)]", " ", _after)) or re.findall(_yrx, _after)
                          or _tail_years[:1])
-                if not names or (names[-1], norm(q)) in seen:
+                if not names:
                     continue
-                seen.add((names[-1], norm(q)))
                 segs = [x for x in (norm(y) for y in re.split(r"\.{3}|…", q)) if len(x.split()) >= 3] or [norm(q)]
                 _hitsx = [(fr, d, mid, refs) for fr, d, t, mid, refs in msgs if all(x in t for x in segs)]
                 hits = [(fr, d) for fr, d, _mid, _refs in _hitsx]
