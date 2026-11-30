@@ -41,7 +41,7 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
   467d. **LICENSES/*.md の 1 つの表の中で、先頭 150 字が同じ行が 2 度出ないこと** (BLOCKING): SUBMISSION-MATERIALS §2 の
        「| 長さ |」の行が 11-16 の T77 から 2 行に重なり、sync_stated_counts が両方を揃え続けたので、Check 460 (x) は 13 か所として
        通っていた (2026-11-20・50 が #3818 で外した)。表は連続する "|" の行の塊で、見出しの行と区切りの行は数えない。別の表に
-       同じ行が在るのは正しい (案と採用の文の 2 つの表など)。
+       同じ行が在るのは正しい (案と採用の文の 2 つの表など)。CHANGELIST の語数内訳では、異なる数を持つ同名の束も拒否する。
   467. **発信を止めているかどうかの記録が単一ソースと一致すること** (BLOCKING): 2026-09-09 に
        OSI Moderators が両リストへ「AI が全部または大半を書いたと疑われる投稿は拒否する」と
        投稿したため発信を止めた (`against.md` #119 / `ACD-OSI-BOTTLENECKS.md` B14)。
@@ -648,8 +648,16 @@ def run(ctx):
     #   重なった行は数を揃える道具にも Check にも「2 か所」と数えられ、誤りを持ったまま網羅を名乗る。見出しと区切りの行は除く
     _sep467d = re.compile(r"^\|(?:\s*:?-+:?\s*\|)+\s*$")
     _dup467d = []
+    from _lib_draft_counts import word_bundles
     for _p467d in sorted((ROOT / "LICENSES").glob("*.md")):
-        _ls467d = _p467d.read_text(encoding="utf-8").splitlines()
+        _text467d = _p467d.read_text(encoding="utf-8")
+        _ls467d = _text467d.splitlines()
+        if re.fullmatch(r"ACD-\d+\.\d+-CHANGELIST\.md", _p467d.name) and "\n## 語数の内訳" in _text467d:
+            _bundles467d = _text467d.split("\n## 語数の内訳", 1)[1].split("\n## ", 1)[0]
+            try:
+                word_bundles(_bundles467d)
+            except ValueError as _error467d:
+                _dup467d.append(f"{_p467d.name}: 語数の内訳の {_error467d}")
         _i = 0
         while _i < len(_ls467d):
             if not _ls467d[_i].startswith("|"):
@@ -671,7 +679,7 @@ def run(ctx):
             _i = _j
     check(
         not _dup467d,
-        "Check 467d: LICENSES/*.md の表に、同じ表の中で先頭 150 字が重なる行が無い",
+        "Check 467d: LICENSES/*.md の表に先頭 150 字が重なる行が無く、CHANGELIST の語数内訳の束名が一意",
         (f"Check 467d: 同じ表の中で行が重なっている: {_dup467d[:5]}。重なった行は数を揃える道具 (sync_stated_counts) にも Check にも"
          "別の場所と数えられ、片方が古くても網羅を名乗る。1 行にまとめよ"),
         blocking=True,
