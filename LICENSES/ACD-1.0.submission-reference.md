@@ -101,8 +101,7 @@ which does not hold for ACD-1.4).
 
 **Where their coverage exceeds ours.** OpenMDW licenses **trade secret rights** expressly;
 ACD-1.4's Covered Rights (§1.5) do not name them, and whether "any right of similar effect" reaches them
-is not settled by the text. For weights protected by confidentiality
-rather than copyright, that is a gap on our side. (Whether licensing a trade secret has legal
+is not settled by the text. For restricted weights, identify the holder of the alleged trade secret and any separate confidentiality undertaking. Naming trade secret rights in a grant does not itself establish authority to release a third party’s confidential material. (Whether licensing a trade secret has legal
 effect was itself questioned in OpenMDW's review, so the point is contested, not settled.)
 
 **Where ours differs.** ACD-1.4 imposes no condition upon a recipient in respect of the Work, other than in a recipient's capacity as a Dedicator (§10.1),
