@@ -528,6 +528,26 @@ def conversations():
     return convs
 
 
+def message_key(sender, date, body, message_id):
+    """通の重複は Message-ID で除く。無い通は差出人・時刻だけでは同一と決めない。
+
+    >>> message_key('A', 'Mon, 01 Jan 2024 12:00:00 +0000', 'first', '<a@invalid>') == message_key('A', 'Mon, 01 Jan 2024 12:00:00 +0000', 'second', '<b@invalid>')
+    False
+    >>> message_key('A', 'Mon, 01 Jan 2024 12:00:00 +0000', 'body', '<a@invalid>') == message_key('A via another list', 'Mon, 01 Jan 2024 13:00:00 +0100', 'body plus list footer', '<a@invalid>')
+    True
+    >>> message_key('A', 'unknown', 'first', '') == message_key('A', 'unknown', 'second', '')
+    False
+    >>> message_key('A', 'Mon, 01 Jan 2024 12:00:00 +0000', 'same body', '') == message_key('A', 'Mon, 01 Jan 2024 13:00:00 +0100', 'same body', '')
+    True
+    >>> message_key('A', 'unknown', 'body', '(archive copy) <a@invalid>') == message_key('A', 'unknown', 'body', '<a@invalid>')
+    True
+    """
+    mids = re.findall(r"<[^<>\s@]+@[^<>\s@]+>", message_id)
+    if len(mids) == 1:
+        return ("message-id", mids[0])
+    return ("content", sender, _when(date) or date, " ".join(body.split()))
+
+
 def threads(out):
     listed = subprocess.check_output(["git", "-C", str(REPO), "ls-files", "LICENSES"], text=True).split()
     seen_in_dossier = set()
@@ -545,9 +565,10 @@ def threads(out):
         for start, _end, g in cs:
             seen, n, words, hits, topic, unquoted = set(), 0, 0, 0, 0, []
             for _t, date, sender, title, body, fname, msgid in g:
-                if (sender, date) in seen:
+                identity = message_key(sender, date, body, msgid)
+                if identity in seen:
                     continue
-                seen.add((sender, date))
+                seen.add(identity)
                 n += 1
                 text = own_text(body)
                 own_hits = sum(1 for gm in grams(text) if gm in seen_in_dossier)
