@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_gap_claim.py
 audience: ai, human (新卒), 監査人, OSI license-review participants, 第三者全般
-last-updated: 2026-11-11
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.submission.md §B.0 (この script を「the command is in the repository」と述べている面) / LICENSES/AS-OF.md (測定結果と検証日) / LICENSES/ACD-OSI-BOTTLENECKS.md B10
 ---
 
@@ -39,7 +39,11 @@ repository."* と述べる。** その約束は**実際に走るものが在っ�
   **語族の語を持つ本はどれかの向きに必ず入る**ので、仕分けが外れても本が数から消えない（総数と `other` が見える）
 - **`--self-test`**: 承認済みの本文（EPL-2.0 / APSL-2.0 / GPL-2.0）と ACD-1.4 草案から逐語で取った 9 文を仕分け、
   期待どおりの向きに落ちるかを確かめる（ネットワーク不要）。**Check 476d が consistency でこれを走らせる**
-- **取得失敗は 0 件として数えず、警告して exit 1** ——**未測定を「該当なし」と混同しない**
+- **本文を読めない行があれば件数表を出さず exit 1**。取得例外のほか、SPDX の `licenseText` 欠落、
+  WP の `content.rendered` 欠落・可視テキストが空、空白だけのローカル本文も未測定として止める。
+  一部だけ読めた集合のゼロ件を、全件での不在として表示しない。
+- 空集合、存在しない `--texts` ディレクトリ、ID 欠落、同じ ID の重複は exit 2。
+  同じ WP ページを二度渡して件数を膨らませることも防ぐ。入力の失敗は stderr の `STOP` で示す。
 
 ## Constraints
 
@@ -47,6 +51,8 @@ repository."* と述べる。** その約束は**実際に走るものが在っ�
 - **測っているのは語の有無であって効果ではない。** permissive ライセンスは「すべての利用」を
   許すことで機械学習を暗黙に許している ——**script の出力自身がその但し書きを印字する**
 - 結果を引用するときは **SPDX List の版と取得日を併記する**（`AS-OF.md` の規律）
+- `--texts` / `--wp-json` で全件と呼べるのは渡した集合の全件。
+  この入力検査だけで、保存していないページを含む承認済みライセンス全数の網羅を証明しない。
 
 ## Change impact
 
@@ -54,8 +60,12 @@ repository."* と述べる。** その約束は**実際に走るものが在っ�
 
 検索語を足す/変えると、`AS-OF.md` と §B.0 の記述が実測とずれる。**語を変えたら両方を同じ増分で直す。**
 
+入力の扱いを変えたら `python3 -m doctest .github/scripts/measure_gap_claim.py` で空集合・重複・
+ID 欠落・本文欠落を確認する。正常なローカル本文、WP ページ、SPDX 応答の件数も対照にする。
+2026-11-30 の変更は検索語・向きの分類・過去の実測表を変更しない。
+
 ## Audience-specific notes
 
 - **審査者**: §B.0 の主張はこの 1 コマンドで再現できる。**限界も同じ出力に印字される**
 - **後任 AI**: 引用する前に**走らせ直す** ——SPDX List は版が上がる（`AS-OF.md` の「動く数」の族）
-- **監査人**: 取得失敗があれば exit 1。**緑でないときの出力を読むこと**
+- **監査人**: 本文欠落は exit 1、集合の不備は exit 2。どちらも件数表を出さないので `STOP` と入力を確認する。

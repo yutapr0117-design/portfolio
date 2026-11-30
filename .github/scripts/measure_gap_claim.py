@@ -145,10 +145,47 @@ def _get(url: str) -> str:
     return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
 
 
+def checked_rows(rows) -> list[tuple[str, str | None]]:
+    """空集合や重複した出所を測定せず、本文欠落を明示する。
+
+    >>> checked_rows([('Example', 'Use machine learning.'), ('Missing', '  ')])
+    [('Example', 'Use machine learning.'), ('Missing', None)]
+    >>> checked_rows([])
+    Traceback (most recent call last):
+        ...
+    ValueError: corpus contains no license texts
+    >>> checked_rows([('Example', 'one'), ('Example', 'two')])
+    Traceback (most recent call last):
+        ...
+    ValueError: duplicate corpus identifier: Example
+    >>> checked_rows([(None, 'body')])
+    Traceback (most recent call last):
+        ...
+    ValueError: corpus row has no usable identifier
+    """
+    if not rows:
+        raise ValueError('corpus contains no license texts')
+    out, seen = [], set()
+    for lid, raw in rows:
+        if not isinstance(lid, str) or not lid.strip():
+            raise ValueError('corpus row has no usable identifier')
+        if lid in seen:
+            raise ValueError(f'duplicate corpus identifier: {lid}')
+        seen.add(lid)
+        out.append((lid, raw if isinstance(raw, str) and raw.strip() else None))
+    return out
+
+
 def _corpus(argv: list[str]):
     """(母集団の説明, [(id, 本文 or None)])。None は取得の失敗 (0 として数えない)。"""
+    if '--texts' in argv and '--wp-json' in argv:
+        raise ValueError('choose one corpus: --texts or --wp-json')
     if "--texts" in argv:
+        if argv.index('--texts') + 1 >= len(argv) or argv[argv.index('--texts') + 1].startswith('--'):
+            raise ValueError('--texts requires a directory')
         d = Path(argv[argv.index("--texts") + 1])
+        if not d.is_dir():
+            raise ValueError(f'text directory does not exist: {d}')
         files = sorted(d.glob("*.txt"))
         return f"{len(files)} text file(s) in {d}", [(f.stem, f.read_text(encoding="utf-8", errors="replace")) for f in files]
     if "--wp-json" in argv:
@@ -158,9 +195,16 @@ def _corpus(argv: list[str]):
                 break
             raw = Path(f).read_bytes()
             digests.append(f"{Path(f).name} sha256 {hashlib.sha256(raw).hexdigest()[:12]}")
-            pages += json.loads(raw.decode("utf-8"))
-        rows = [(p.get("slug", "?"), html.unescape(re.sub(r"<[^>]+>", " ", (p.get("content") or {}).get("rendered", ""))))
-                for p in pages]
+            page = json.loads(raw.decode("utf-8"))
+            if not isinstance(page, list) or not all(isinstance(p, dict) for p in page):
+                raise ValueError(f'WP input is not a list of license pages: {f}')
+            pages += page
+        rows = []
+        for p in pages:
+            content = p.get('content')
+            rendered = content.get('rendered') if isinstance(content, dict) else None
+            body = html.unescape(re.sub(r'<[^>]+>', ' ', rendered)) if isinstance(rendered, str) else None
+            rows.append((p.get('slug'), body))
         return (f"opensource.org WP API license pages: {len(rows)} ({'; '.join(digests)})\n"
                 f"  source: {WP_LICENSE_API.format('1, 2, …')}"), rows
 
@@ -169,7 +213,7 @@ def _corpus(argv: list[str]):
     rows = []
     for lid in osi:
         try:
-            rows.append((lid, json.loads(_get(DETAIL.format(lid))).get("licenseText") or ""))
+            rows.append((lid, json.loads(_get(DETAIL.format(lid))).get("licenseText")))
         except Exception:            # noqa: BLE001 — 取得失敗は「未測定」として数える
             rows.append((lid, None))
     return f"SPDX License List {index.get('licenseListVersion')} — OSI-approved: {len(osi)}", rows
@@ -179,17 +223,22 @@ def main() -> int:
     if "--self-test" in sys.argv:
         return self_test()
     verbose = "--verbose" in sys.argv
-    label, rows = _corpus(sys.argv)
+    try:
+        label, rows = _corpus(sys.argv)
+        rows = checked_rows(rows)
+    except (OSError, ValueError) as exc:
+        print(f'STOP: {exc}', file=sys.stderr)
+        return 2
     print(label)
+    failures = [lid for lid, raw in rows if raw is None]
+    if failures:
+        print(f'STOP: {len(failures)} text(s) unavailable or empty; no complete measurement: {failures}', file=sys.stderr)
+        return 1
 
     hits: dict[str, list[str]] = {t: [] for t in TERMS}
     near_patent_output: list[str] = []
-    failures: list[str] = []
     directed: dict[str, dict[str, list[tuple[str, str]]]] = {}
     for lid, raw in rows:
-        if raw is None:
-            failures.append(lid)
-            continue
         text = raw.lower()
         for fam, by in directions(raw).items():
             for d, ss in by.items():
@@ -219,12 +268,9 @@ def main() -> int:
             if verbose:
                 for lid, sent in v:
                     print(f"           {lid}: {sent[:200]}")
-    if failures:
-        print(f"  WARNING: {len(failures)} fetch failure(s). A failure is not counted as zero: {failures}")
-
     print("\nWhat this output does not establish: that machine learning is not permitted. A permissive licence "
           "permits it implicitly by permitting every use. The absence of a word is not the absence of an effect.")
-    return 1 if failures else 0
+    return 0
 
 
 if __name__ == "__main__":
