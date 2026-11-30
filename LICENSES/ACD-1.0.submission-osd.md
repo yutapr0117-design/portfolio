@@ -46,7 +46,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 
 - **OSD 1 (Free redistribution).** Section 4.2 permits distribution and sale by any means;
   Section 4.1 makes the licence royalty-free and Section 4.3 attaches no condition to it. *(2026-11-27: matched to the ACD-1.4 text.)*
-- **OSD 2 (Source code).** The licence permits distribution in source form, object form,
+- **OSD 2 (Source code).** If developers edit a grammar and generate a parser, publishing only the generated listing leaves a reviewer asking where to obtain the grammar in its preferred editable form. The licence permits distribution in source form, object form,
   or any other form (§4.2). For a binary release, a reviewer can ask where recipients can obtain
   the preferred form for modification. Section 10.2 permits redistribution without disclosing
   source, so the licence alone does not establish that a particular release supplies it. That is the line
