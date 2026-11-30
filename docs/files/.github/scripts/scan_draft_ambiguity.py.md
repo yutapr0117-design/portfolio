@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/scan_draft_ambiguity.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 ---
 
@@ -19,13 +19,30 @@ canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 
 `python3 .github/scripts/scan_draft_ambiguity.py [本文]`。2026-11-16 の草案で: (a) 4・(d) 8・(e) 7・(f) 3・(h) 5・(j) 1・(k) 1（§14.1 の "ARISING OUT OF THIS DEDICATION" が §5・§8.6・§12 などの約束 13 条を外していない）、(b)(c)(g)(i) は 0。
 
+(j) の参照の列・範囲・小項目は `scan_draft_terms.reference_targets()` と同じ読み方を使う。
+節番号だけの参照は、その節に実在する条へ展開する。`Section X is subject to Section Y` のように
+主語が明示されているときは、文を置いた条でなく X の関係として読む。
+辺は「下位の条 → 優先する条」に揃え、`subject to` と `prevails over` / `notwithstanding` /
+`despite` / `takes precedence over` では向きを反転する。`Section X prevails` も読む。
+`does not narrow/limit/affect/reduce` は句の一覧に残すが、非干渉を優先の辺へ変えない。
+`not subject to` / `does not prevail over` など直前で否定された句は、肯定の優先関係として拾わない。
+`not only subject to` のように関係を否定していない形は残す。
+
 ## Constraints
 
 どれも候補で、欠陥の証拠ではない。(k) は責任を外す条だけを数える（保証と依拠の否認は約束の違反の責任を外さないので、初版の 26 件の雑音を除いた）。
 
+(j) は認識できた明示の主語・参照・接続句から作る候補のグラフで、法的な優先関係を確定しない。
+条件付きの文や、主語を省略した小項目の関係は原文を読む。小項目の参照を親条へ丸めないので、
+親条が小項目を指すだけで自己循環にはしない。逆向きなど展開できない範囲は表の前に STOP (exit 2)。
+
 ## Change impact
 
 候補は 1c（試作）、30（反例）、50（法律家への問い）、2f（先例）へ回す。
+
+`python3 -m doctest .github/scripts/scan_draft_terms.py .github/scripts/scan_draft_ambiguity.py` を実行し、
+実 CLI でも、同じ優先順を両側から述べた対照が循環にならず、互いに下位となる対照が循環になることを確認する。
+2026-11-30 の変更は過去の候補件数や凍結本文を書き換えない。
 
 ## Audience-specific notes
 
