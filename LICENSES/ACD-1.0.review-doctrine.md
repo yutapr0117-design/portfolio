@@ -323,7 +323,7 @@ Russ Nelson 氏（当時 OSI）—— *"This license **obviously does not comply
 Definition's term #7**, Distribution of License."*
 Chuck Swiger 氏 —— OSD 7 の *"without the need for execution of an additional license by those
 parties"* を引き、*"suggests that the contributors don't really intend to open-source their stuff
-in the first place."* Lawrence Rosen 氏 —— *"the MXM Public License doesn't pass the OSD test."*
+in the first place."* Lawrence Rosen 氏 —— [*"the MXM Public License doesn't pass the OSD test."*](rounds/2009-04-license-review-mxm-public-license-observed-3of4.txt#L103-L103)
 
 **ACD-1.0 には当たらない** —— §8 が明示的に許諾し、§10.1 が条件を付けず、
 §8.2 が *"subject to no condition"* と述べる。**だが「どの条で切られるか」を知っているのと
