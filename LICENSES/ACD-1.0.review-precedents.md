@@ -860,7 +860,7 @@ Evans 氏 *"a CC00 or CIP0 public domain dedication that additionally includes p
 | Nelson 氏 *"With no copyright license, there is no patent license."* | §8.1 は著作権の許諾に依存しない（§2.4）。Dedicator が保持する特許を、それ自体として許諾している |
 | Perens 氏 *"either an abandonment of rights OR acquiescence, but not both"* | §4.4 と §2.4。許諾は放棄の代替ではなく、並行して働く（`comparison.md` §1.4）|
 | Perens 氏 *"I am not as concerned about the n-1 people who can still sue a developer over patents as I am about the successors to the party that uses the CC0 dedication."* | §2.8 は承継人と特許の譲受人を拘束する |
-| Perens 氏 *"a party that has licensed a patent and dedicates the software exercising that patent is obligated to help the licensee of the patent to prosecute the party using the software"* | §8.6 は他者の主張を *"authorise or assist"* しないと約束する。請求項を譲渡したあとなら Dedicator はそれを持たず、及ばない。独占実施権を与えただけなら Dedicator は持ち主のままで §8.1 の語には当たるが、与えられるのが残っている権利だけかは法の問いである（§8.5 の *"controlled"* の定義は *"owned"* に掛からない）|
+| Perens 氏 [*"a party that has licensed a patent and dedicates the software exercising that patent is obligated to help the licensee of the patent to prosecute the party using the software"*](rounds/2012-03-license-review-cc0-straw-poll-observed-1of2.txt#L63-L65) | §8.6 は他者の主張を *"authorise or assist"* しないと約束する。請求項を譲渡したあとなら Dedicator はそれを持たず、及ばない。独占実施権を与えただけなら Dedicator は持ち主のままで §8.1 の語には当たるが、与えられるのが残っている権利だけかは法の問いである（§8.5 の *"controlled"* の定義は *"owned"* に掛からない）|
 
 ### 逆側
 
