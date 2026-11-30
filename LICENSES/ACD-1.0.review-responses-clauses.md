@@ -696,8 +696,7 @@ of copyright** or words of the same purport **that such person knows to be false
 > the recipient is asked for nothing and can lose nothing. **The disclaimers are the one place
 > where the instrument keeps something for the person applying it.**
 >
-> **Why I do not think the requirement reaches them.** The requirement, as the Committee has
-> actually applied it, is about the **allocation of the rights the licence deals in**. The
+> **Why I do not think the requirement reaches them.** The cited exchange raises a question about how the parties’ rights are allocated. It illustrates one objection a reviewer might raise; it cannot establish the full scope of the Committee’s criterion. The
 > application I have read (ModelGo Attribution 2.0, 2026-09-22) concerned a termination that
 > fired on claims against the Licensor but not on claims against a licensee, so one class of
 > participant could be sued without consequence and another could not. **ACD-1.0 has no class
