@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md §18 (頼っている法�
 
 ## What
 
-1.4 草案の条ごとに、§18 の「頼っている法の命題」の行と、rounds/ の法令・判例の写し（`*-snapshot.txt`）を結ぶ対応表を出す。要約は
+提出対象 (`SUBMISSION-TARGET`) の条ごとに、同じ版の §18 の「頼っている法の命題」の行と、rounds/ の法令・判例の写し（`*-snapshot.txt`）を結ぶ対応表を出す。要約は
 §18 の行を持つ条・写しが当たる条・§18 に残る「未取得」の句・どの条にも当たっていない法令の写しを数える。`--table` で条ごとの表。
 
 ## Why
@@ -24,6 +24,8 @@ canonical-ref: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md §18 (頼っている法�
 EUR-Lex・WIPO・判例の公開元）で見分け、OSI の頁などは「当たっていない写し」に数えない。
 
 ## Constraints
+
+Applied to と UNIQUE-READING の条番号は、名乗る版から提出対象へ対応表で変換してから比べる。対応表がない別版の同番号を代用しない。Applied to の先頭の版と条を読み、括弧内に併記された別版を混ぜない。Check 489 が `--self-test` で版を混ぜた false positive を防ぐ。
 
 「未取得」の句は、取った写しで行を直したかを語で見るだけで、行が名指す法令と写しの中身の一致は見ない。読み（その法源が命題を支えるか）は人が書く。
 
