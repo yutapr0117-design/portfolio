@@ -214,9 +214,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > **English:**
 >
 > This is a real design choice and I will defend it rather than concede it.
-> Apache-2.0's Section 3 terminates the patent licence if the licensee sues.
-> Termination is a condition, and the whole architecture of this instrument is
-> that there are no conditions and nothing that can be breached (Section 10.4).
+> [Apache-2.0 §3](https://www.apache.org/licenses/LICENSE-2.0) terminates patent licences for the particular Work when the recipient initiates patent litigation alleging direct or contributory infringement by that Work or an incorporated Contribution, including by counterclaim or cross-claim. ACD-1.4 §8.2 preserves its patent permissions when the recipient commences or participates in patent litigation. Section 10.4 addresses termination; the Dedicator still makes covenants that can be breached.
 > Adding retaliation would give the user something to lose, which is exactly what
 > Section 10 removes.
 >
