@@ -64,10 +64,7 @@ answer none of them:
    (6.3, bounded by 2.7); and no model, parameter set, weight, embedding or output is
    encumbered (6.4).
 
-2. **Patents.** Public-domain-style instruments have withheld patent rights. That is the
-   very clause on which CC0 did not complete OSI review, and the committee's concern at
-   the time was that approving it would weaken, not strengthen, the position of users of
-   software so released. ACD-1.4 Section 8 grants an express patent licence, states that
+2. **Patents.** CC0 §4(a) expressly excludes patent rights. The dossier records objections to that exclusion in the 2012 discussion and Creative Commons’ withdrawal of CC0. The withdrawal establishes neither a formal rejection nor a rule covering every public-domain-style instrument. See [the review chronology](ACD-1.0.review-precedents.md). ACD-1.4 Section 8 grants an express patent licence, states that
    it is subject to no condition and not terminable under the Dedication (8.2), says that
    nothing in the Dedication reserves a patent claim as to the acts the licences describe
    (8.3; ACD-1.0's 8.3 instead rejected any reading that would reserve patent rights), and
