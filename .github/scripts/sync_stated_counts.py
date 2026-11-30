@@ -4,10 +4,10 @@
 **なぜ在るか (2026-11-15)**: 1c は草案の語数が変わるたびに 7 か所を手で直しており、同じ日に 263→281 の誤りと
 597 の直し忘れが起きた。Check 460 (x) / 468 / 498 (k) は「書かれた数と実測が違う」と言えるが、直すのは人だった。
 sync-sizes が §2 の行数を実測から書き直すのと同じく、この道具は場所の一覧 (`_lib_draft_counts.length_sites`) を
-読んで、各場所の数を実測の値へ書き換える。照合 (Check) と書き換え (この道具) は同じ一覧を読むので食い違わない。
+読んで、各場所の数を実測の値へ書き換える。Check 460 (x) も、この一覧を作る関数で外向き資料を照合する。Check 468 / 498 (k) は別の照合も持つので、書き換えた後に verify でも確かめる。
 
 **場所の一覧**: 草案の語数から導出する数 —— 草案冒頭の "ACD-前版: N words, M clauses. This draft: N words, M clauses."、
-CHANGELIST の「前版の N 語から +N 語」「1.0 の N 語から見ると M 語長い」「（束名、束名の N 束で +M）」と英文の
+CHANGELIST の「前版の N 語から +N 語」「1.0 の N 語から見ると M 語長い / 短い」「（束名、束名の N 束で +M）」と英文の
 "N words from the title to *END OF TERMS* against 1.0's N, in M clauses against M"、B3 の見出しのかっこ、
 SUBMISSION-MATERIALS の長さの行 (後半の「条文では N 語長いまま」を含む)。ドシエの規模の数 (2026-11-15・30 の依頼) —— 不利な事実の件数 (against の総括・REVIEWERS・READY-TO-SUBMIT・§4c)、
 errata の件数 (against・REVIEWERS・READY-TO-SUBMIT・errata 冒頭の英語の数詞と閉じた番号の一覧)、worked entries の総数

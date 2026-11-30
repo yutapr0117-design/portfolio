@@ -14,7 +14,7 @@ canonical-ref: .github/scripts/_lib_draft_counts.py (length_sites・場所の一
 いま書き換える場所は、草案の語数から導出する数である。
 
 - 草案冒頭の "ACD-前版: N words, M clauses. This draft: N words, M clauses."
-- CHANGELIST の「前版の N 語から +N 語」「1.0 の N 語から見ると M 語長い」「（束名、束名の N 束で +M）」と、英文の "N words from the title to *END OF TERMS* against 1.0's N, in M clauses against M"
+- CHANGELIST の「前版の N 語から +N 語」「1.0 の N 語から見ると M 語長い / 短い」「（束名、束名の N 束で +M）」と、英文の "N words from the title to *END OF TERMS* against 1.0's N, in M clauses against M"
 - B3 の見出しのかっこ
 - SUBMISSION-MATERIALS の長さの行（後半の「条文では N 語長いまま」を含む）
 
@@ -33,7 +33,7 @@ python3 .github/scripts/sync_stated_counts.py          # 違う場所を出す
 python3 .github/scripts/sync_stated_counts.py --apply  # 書き換える
 ```
 
-試作を採る commit で、草案を直したあとに `--apply` を回す。その後に残る Check 468 / 498 (k) の赤は、判断の数（箇条の語数・束の表・CHANGELIST の主表）である。
+試作を採る commit で、草案を直したあとに `--apply` を回す。その後に Check 468 / 498 (k) でも照らし、判断の数（箇条の語数・束の表・CHANGELIST の主表）や長短の向きなど、自動では書き換えない箇所を確認する。
 
 ## Constraints
 
