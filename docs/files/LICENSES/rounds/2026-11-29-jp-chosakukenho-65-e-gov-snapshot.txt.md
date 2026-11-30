@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+共同著作者の一人だけが通知を付けたとき、その人が献呈を適用した事実と、共有著作権の行使に必要な合意を分ける。著作権法65条の持分譲渡・権利行使・正当な理由の各規定を取り違えずに確認できる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-29-jp-chosakukenho-65-e-gov-snapshot.txt#L13-L18)。草案で対照する箇所は [1.5草案 §1.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L65-L71) ／ [1.5草案 §6.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L304-L307)。 [発行元の資料](https://laws.e-gov.go.jp/law/345AC0000000048)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
