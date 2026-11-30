@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+約款の一部が無効なら、BGB §306 の三つの項に沿って、契約の残部、法定規定による補充、契約全体を維持し難い場合を分ける。草案 §9.2 が求める修正が可能かは、そのうちどの段階の問いかを示す。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-18-bgb-306-gesetze-im-internet-snapshot.txt#L15-L21)。草案で対照する箇所は [1.5草案 §8.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L371-L382) ／ [1.5草案 §9.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L393-L397)。 [発行元の資料](https://www.gesetze-im-internet.de/bgb/__306.html)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
