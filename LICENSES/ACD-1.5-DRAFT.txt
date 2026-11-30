@@ -21,8 +21,10 @@ ACD-1.5 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
       must keep using that version's text.
     * Changes are recorded in LICENSES/ACD-1.5-CHANGELIST.md.
 
-  The list of changes from ACD-1.4, with its word count, is in
-  LICENSES/CHANGES-ACD-1.5.txt.
+  For two changes affecting patent scope, compare items 5 and 6 of
+  LICENSES/CHANGES-ACD-1.5.txt. Item 5 addresses a contributor's patch
+  combined with the material it was submitted for. Item 6 addresses, among
+  other cases, using the Work only to evaluate or select a model.
 
   Still open in this draft: E6 (whether the patent licence for results needs to
   reach outputs as well as the use of the Work -- examined and deliberately not
