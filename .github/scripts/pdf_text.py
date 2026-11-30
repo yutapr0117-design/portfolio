@@ -9,7 +9,14 @@ scratchpad で書いた取り出し器を使っていた。scratchpad は再起�
 文字列を読む —— 欧文の `(…)` は 8 進の escape を戻して cp1252 で、和文の `<…>` は字の表で 2 byte (または 1 byte) ずつ解く。
 Td / TD / T* / ET は改行、TJ の中の -200 より大きく詰める数は空白として扱う (7f の版の判定)。
 
+**2026-11-30 に足した 2 つの型** (72 の依頼: legislation.gov.uk の EU 追及権指令 2001/84 の PDF 1.2 が「字の表 0」で化けた):
+  (a) stream の filter の前段の ASCII85 (`/Filter [ /ASCII85Decode /FlateDecode ]`) —— ASCII85 を解いてから Flate を解く。
+  (b) ToUnicode を持たず `/Encoding << /Differences [ 1 /E /N … ] >>` の字形名で字を決める Type1 / Type1C のフォント —— 資源の名 (/F1) から
+      フォントの obj の Differences を引き、`/F1 9 Tf` で切り替わるフォントごとに `(…)` の byte を字形名 → 字 (GLYPHS) で読む。
+  手元の PDF 4 本 (courts.go.jp の判決 3・欧文 1) は、足す前と出力が byte 単位で同じ (既定・--hex-only の両方)。
+
 **限り (結果の読み方)**:
+  - Differences の表は資源の名ごとに 1 つで、名が頁ごとに別のフォントを指す PDF では後の頁の対応で上書きする。GLYPHS に無い字形名は字化けに数える。
   - font ごとの CMap を 1 つの表に合わせる。同じ code を別の字に当てる font が 2 つ在る PDF では字が混ざる —— 写しの照合は逐語の一致で
     見るので、混ざっても偽の一致にはならず、一致しないだけ (72)。
   - 字の並びは content stream の順で、段組みや表の読み順は直さない。暗号化・画像だけの PDF は読めない (字化けの数を stderr に出す)。
@@ -23,6 +30,7 @@ Td / TD / T* / ET は改行、TJ の中の -200 より大きく詰める数は�
 """
 from __future__ import annotations
 
+import base64
 import re
 import sys
 import zlib
@@ -30,18 +38,97 @@ import zlib
 REPL = "�"
 
 
+def _decode_stream(dict_part: bytes, body: bytes) -> bytes | None:
+    """stream の中身を filter の順に解く。ASCII85 の前段 (`/Filter [ /ASCII85Decode /FlateDecode ]`) も読む (2026-11-30・72 の依頼:
+    legislation.gov.uk の EU 指令 2001/84 の PDF 1.2 は本文の流れの一部がこの 2 段で、Flate だけでは開けなかった)。"""
+    if b"ASCII85Decode" in dict_part:
+        raw = re.sub(rb"\s", b"", body)
+        if raw.startswith(b"<~"):
+            raw = raw[2:]
+        end = raw.find(b"~>")
+        try:
+            body = base64.a85decode(b"<~" + (raw[:end] if end >= 0 else raw) + b"~>", adobe=True)
+        except ValueError:
+            return None
+        if b"FlateDecode" not in dict_part:
+            return body
+    try:
+        return zlib.decompressobj().decompress(body)
+    except zlib.error:
+        return None
+
+
 def streams(data: bytes) -> list[bytes]:
-    """FlateDecode で開ける stream を順に。開けないもの (画像など) は飛ばす。"""
+    """FlateDecode (と ASCII85 の前段) で開ける stream を順に。開けないもの (画像など) は飛ばす。"""
     out = []
-    for m in re.finditer(rb"stream\r?\n", data):
+    for m in re.finditer(rb"stream(?:\r\n|\r|\n)", data):
         a = m.end()
         b = data.find(b"endstream", a)
         if b < 0:
             continue
-        try:
-            out.append(zlib.decompressobj().decompress(data[a:b]))
-        except zlib.error:
-            continue
+        # この stream の dict: 直前の「obj」から stream の語まで
+        dict_part = data[max(data.rfind(b" obj", 0, m.start()), m.start() - 600, 0):m.start()]
+        dec = _decode_stream(dict_part, data[a:b])
+        if dec is not None:
+            out.append(dec)
+    return out
+
+
+# Differences の字形名 → 字 (2026-11-30・72 の依頼): Type1 / Type1C のフォントが ToUnicode を持たず、`/Encoding << /Differences [ 1 /E /N … ] >>`
+#   の字形名で字を決める PDF のため。1 字の名 (A〜Z・a〜z) はその字。ほかは Adobe Glyph List のよく使う名だけを持つ (無い名は REPL)
+GLYPHS = {
+    "space": " ", "period": ".", "comma": ",", "colon": ":", "semicolon": ";", "hyphen": "-", "endash": "–", "emdash": "—",
+    "parenleft": "(", "parenright": ")", "bracketleft": "[", "bracketright": "]", "braceleft": "{", "braceright": "}",
+    "slash": "/", "backslash": "\\", "quoteright": "’", "quoteleft": "‘", "quotesingle": "'", "quotedbl": '"',
+    "quotedblleft": "“", "quotedblright": "”", "percent": "%", "ampersand": "&", "asterisk": "*", "question": "?",
+    "exclam": "!", "section": "§", "paragraph": "¶", "degree": "°", "plus": "+", "equal": "=", "less": "<", "greater": ">",
+    "numbersign": "#", "dollar": "$", "at": "@", "underscore": "_", "bar": "|", "bullet": "•", "ellipsis": "…",
+    "zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9",
+    "fi": "fi", "fl": "fl", "ff": "ff", "ffi": "ffi", "ffl": "ffl",
+    "eacute": "é", "egrave": "è", "ecircumflex": "ê", "edieresis": "ë", "agrave": "à", "aacute": "á", "acircumflex": "â",
+    "adieresis": "ä", "ccedilla": "ç", "odieresis": "ö", "oacute": "ó", "ocircumflex": "ô", "udieresis": "ü", "uacute": "ú",
+    "ugrave": "ù", "ucircumflex": "û", "iacute": "í", "icircumflex": "î", "idieresis": "ï", "ntilde": "ñ", "germandbls": "ß",
+    "Eacute": "É", "Adieresis": "Ä", "Odieresis": "Ö", "Udieresis": "Ü", "euro": "€", "sterling": "£",
+}
+
+
+def glyph_char(name: str) -> str:
+    if len(name) == 1:
+        return name
+    if name in GLYPHS:
+        return GLYPHS[name]
+    m = re.fullmatch(r"uni([0-9A-Fa-f]{4})", name)
+    return chr(int(m.group(1), 16)) if m else REPL
+
+
+def font_differences(data: bytes) -> dict[bytes, dict[int, str]]:
+    """フォントの資源の名 (/F1 …) → Differences の表 (code → 字)。資源の dict (`/Font << /F1 27 0 R … >>`) → フォントの obj の
+    `/Encoding` (参照か inline) → Differences。限り: 資源の名が頁ごとに別のフォントを指す PDF では、後の頁の対応で上書きする。"""
+    objs = {int(m.group(1)): m.group(2) for m in re.finditer(rb"(\d+) 0 obj(.*?)endobj", data, re.S)}
+
+    def diff_of(enc: bytes) -> dict[int, str] | None:
+        mr = re.match(rb"\s*(\d+) 0 R", enc)
+        if mr:
+            enc = objs.get(int(mr.group(1)), b"")
+        md = re.search(rb"/Differences\s*\[(.*?)\]", enc, re.S)
+        if not md:
+            return None
+        table, code = {}, 0
+        for tok in re.findall(rb"\d+|/[^\s/\[\]<>()]+", md.group(1)):
+            if tok[:1] == b"/":
+                table[code] = glyph_char(tok[1:].decode("latin-1"))
+                code += 1
+            else:
+                code = int(tok)
+        return table
+    out: dict[bytes, dict[int, str]] = {}
+    for mf in re.finditer(rb"/Font\s*<<(.*?)>>", data, re.S):
+        for name, num in re.findall(rb"/(\S+?)\s+(\d+) 0 R", mf.group(1)):
+            fo = objs.get(int(num), b"")
+            me = re.search(rb"/Encoding\s*(\d+ 0 R|<<.*?>>)", fo, re.S)
+            t = diff_of(me.group(1)) if me else None
+            if t:
+                out[name] = t
     return out
 
 
@@ -69,22 +156,29 @@ def to_unicode(sts: list[bytes]) -> dict[int, str]:
     return cmap
 
 
-def _literal(s: bytes) -> str:
+def _literal(s: bytes, table: dict[int, str] | None = None) -> str:
     s = re.sub(rb"\\([0-7]{1,3})", lambda x: bytes([int(x.group(1), 8) & 0xFF]), s)
     s = s.replace(rb"\(", b"(").replace(rb"\)", b")").replace(rb"\\", b"\\")
+    if table:   # Differences の字形名で字を決めるフォント (font_differences)
+        return "".join(table.get(c, bytes([c]).decode("cp1252", "replace")) for c in s)
     return s.decode("cp1252", "replace")
 
 
 def text(data: bytes, hex_only: bool = False) -> tuple[str, dict[str, int]]:
     sts = streams(data)
     cmap = to_unicode(sts)
+    diffs = font_differences(data)
     width = 4 if any(k > 0xFF for k in cmap) else 2   # 和文の CID は 2 byte (16 進 4 桁)
     out = []
     for s in sts:
         if b"TJ" not in s and b"Tj" not in s:
             continue
         txt: list[str] = []
-        for tm in re.finditer(rb"\[(.*?)\]\s*TJ|\(((?:\\.|[^\\)])*)\)\s*Tj|<([0-9A-Fa-f]+)>\s*Tj|(T\*|Td|TD|ET)", s, re.S):
+        table = None   # いまの Tf のフォントの Differences の表 (無ければ cp1252)
+        for tm in re.finditer(rb"\[(.*?)\]\s*TJ|\(((?:\\.|[^\\)])*)\)\s*Tj|<([0-9A-Fa-f]+)>\s*Tj|(T\*|Td|TD|ET)|/(\S+?)\s+-?[\d.]+\s+Tf", s, re.S):
+            if tm.group(5) is not None:
+                table = diffs.get(tm.group(5))
+                continue
             if tm.group(4):
                 txt.append("\n" if tm.group(4) in (b"T*", b"ET", b"TD") else " ")
                 continue
@@ -93,7 +187,7 @@ def text(data: bytes, hex_only: bool = False) -> tuple[str, dict[str, int]]:
             for sm in re.finditer(rb"\(((?:\\.|[^\\)])*)\)|<([0-9A-Fa-f]+)>|(-?\d+(?:\.\d+)?)", seg):
                 if sm.group(1) is not None:
                     if not hex_only:
-                        txt.append(_literal(sm.group(1)))
+                        txt.append(_literal(sm.group(1), table))
                 elif sm.group(2) is not None:
                     h = sm.group(2).decode()
                     for i in range(0, len(h) - width + 1, width):
@@ -102,7 +196,7 @@ def text(data: bytes, hex_only: bool = False) -> tuple[str, dict[str, int]]:
                     txt.append(" ")
         out.append("".join(txt))
     body = "\n".join(out)
-    return body, {"cmap": len(cmap), "streams": len(sts), "repl": body.count(REPL)}
+    return body, {"cmap": len(cmap), "streams": len(sts), "repl": body.count(REPL), "diffs": len(diffs)}
 
 
 def main(argv: list[str]) -> int:
@@ -111,7 +205,7 @@ def main(argv: list[str]) -> int:
         return 0 if argv else 2
     with open(argv[0], "rb") as fh:
         body, st = text(fh.read(), hex_only="--hex-only" in argv)
-    sys.stderr.write(f"字の表 {st['cmap']}・stream {st['streams']}・字化け {st['repl']}\n")
+    sys.stderr.write(f"字の表 {st['cmap']}・Differences のフォント {st['diffs']}・stream {st['streams']}・字化け {st['repl']}\n")
     sys.stdout.write(body)
     return 0
 
