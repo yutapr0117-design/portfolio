@@ -1,0 +1,21 @@
+Source: https://en.wikisource.org/wiki/Copyright_Act_2021/Part_7
+Law: Copyright Act 2021 (Singapore), section 382 (Wikisource transcription)
+Articles: s.382 heading, s.382(1), s.382(3) (3 sections below; 3 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-11-30 02:49 UTC by portfolio-7f, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: b3ceca17a55d441812c61af466a53d66b831122b097a041f844efabe3e100c04 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 12.1, 12.2 (ACD-1.5 draft Sections 2.5, 2.6)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Singapore Copyright Act 2021 s.382 heading =====
+"Consent and formal waiver"
+===== Singapore Copyright Act 2021 s.382(1) =====
+"Despite any provision of this Division, the moral rights of an author are not infringed by any act or omission to which …"
+(Note) The rest of subsection (1) — the consent may be given in writing or otherwise — was returned as a paraphrase and is not quoted here.
+===== Singapore Copyright Act 2021 s.382(3) =====
+"(3) A formal waiver is valid only if it is—(a) made in writing; and (b) signed by the author."
+(Note) Subsections (4) to (6) were returned as paraphrase: (4) a formal waiver may relate to a specific work, a class of works or works generally, to existing or future works and to some or all moral rights, and may be conditional or revocable; (5) subject to a contrary intention, a waiver in favour of the copyright owner extends to that person's licensees and successors in title; (6) the section does not affect contract or estoppel law for informal waivers.
+(Note) The page is a Wikisource transcription; its Source link names a scanned edition of the Act ("Index:Copyright_Act_2021.pdf"). It is not the Singapore Statutes Online text.
