@@ -51,6 +51,10 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        途中の草案の歴史として外す。**CI はこの印の逐語を照らさない** (浅い clone で履歴を読めない) —— 照らすのは
        `verify_dossier_quotations.py --drafts` (履歴のある clone で、その日の JST の始まりから UTC の終わりまでの草案の全部の版に当てる) と、
        確定の予行 `prepare_version_freeze.py --report`。導入の日に印つきの引用 23 件が、すべてその日の草案に逐語で在った。
+       **草案の file を commit で名指す印** (「`LICENSES/ACD-1.2-DRAFT.txt@e669d468`」・2026-11-30): 同じ扱い。against #207 が 1.2 草案の冒頭の
+       状態の欄の文を引き、確定の予行 (週次の probe) で、次の草案の雛形の「It is at present identical to ACD-<版> …」にほぼ一致して 470b が
+       一覧の外の RED になった (main では雛形の草案が無いので鳴らない —— mutation を置けず、効きは週次の確定の予行が見る)。逐語は
+       --drafts がその commit の file の全文 (冒頭を含む) に当てる (導入の日に 1 件・在る)。
        2026-11-27 (72 の報告・d7): 1 行ずつ探していたので、行をまたぐ *"…"* を 1 片も見ていなかった。段落の中 (空行をまたがない)
        で拾う形にし、見える片は 794 → 934。増えた片で REVIEWERS の "ACD-1.4 §1.7" (確定前の草案の語・#4273 で直した) と
        QUESTIONS-FOR-COUNSEL §12.3 (1.3 の文に 1.4 草案の複数形の動詞を継いだ・72 が #4277 で直した) の 2 件が出た。**作らなかったもの**: 「ACD-1.N と
@@ -364,7 +368,11 @@ def _target_version_470c(ROOT, check):
 
 # 途中の草案をその日付で名乗る印 (議題 43 の例外 (1)・2026-11-30・(A)): CI は浅い clone で履歴を読めないので、印の形を版の名乗りとして数えるだけで、
 #   その日付の草案に逐語で在るかは照らさない。照らすのは verify_dossier_quotations.py --drafts (履歴のある clone) と確定の予行 (prepare_version_freeze --report)
-_ADOPTED470B = re.compile(r"\b1\.\d draft as adopted on \d{4}-\d{2}-\d{2}|\bas adopted on \d{4}-\d{2}-\d{2}")
+_ADOPTED470B = re.compile(r"\b1\.\d draft as adopted on \d{4}-\d{2}-\d{2}|\bas adopted on \d{4}-\d{2}-\d{2}"
+                          # 草案の file を commit で名指す印 (「`LICENSES/ACD-1.2-DRAFT.txt@e669d468`」・2026-11-30): その commit の草案の文の引用。
+                          #   確定の予行で、次の草案の雛形の「It is at present identical to ACD-<版> …」に against #207 の引用 (1.2 草案の冒頭の文) が
+                          #   ほぼ一致して 470b が RED になった。逐語は --drafts がその commit の file に当てる
+                          r"|ACD-1\.\d-DRAFT\.txt@[0-9a-f]{7,40}")
 # 470b の対象: 審査者・法律家に出す、本文を「いまの文」として引く文書 (errata・against・試作の冊は途中の草案を歴史として引くので外す)
 _OUTWARD470B = ("ACD-1.0.submission*.md", "REVIEWERS*.md", "ACD-1.*-CLAUSE-REFERENCE-DRAFT.md", "ACD-1.*.clause-reference.md", "FAQ*.md",
                 "ACD-1.0.review-responses*.md", "ACD-1.0.objection-map.md", "SUBMISSION-MATERIALS*.md", "READY-TO-SUBMIT.md", "QUESTION-INDEX.md",
