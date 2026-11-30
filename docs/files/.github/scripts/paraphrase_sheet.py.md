@@ -45,7 +45,7 @@ python3 .github/scripts/paraphrase_sheet.py --map 1.4-1.5 --out <dir>  # 1.4 の
 
 ## Touch points
 
-`LICENSES/ACD-<版>.txt`（無ければ `-DRAFT.txt`）と外向きの文書を読むだけで、書き換えない。外向きの文書の一覧は Check 470b の `_OUTWARD470B` に ADOPTING と register を足したもの。
+`LICENSES/ACD-<版>.txt`（無ければ `-DRAFT.txt`）と外向きの文書を読むだけで、書き換えない。外向きの文書の一覧は Check 470b の `_OUTWARD470B` に ADOPTING と register を足したもの。**公開面**（`LICENSE`・`llms-full.txt`・`llms.txt`・`llms_well-known.txt`・`.well-known/llms.txt`・`README.md`・`index.html`）も既定で読む（2026-11-30・PR 4497 で LICENSE と llms-full.txt の言い換えのずれが見つかった・読むだけで AIO 層を書き換えない）。`--out` の file 名は path の `/` を `__` にする。
 
 ## Related
 
