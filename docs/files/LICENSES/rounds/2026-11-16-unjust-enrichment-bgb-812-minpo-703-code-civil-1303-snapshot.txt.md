@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+許された利用の利益を保持した人への請求と、無関係な誤送金の返還を同じものとして扱わない。各法域の利得・法律上の原因の規定を読み、請求を基礎づける事実が §2.5(d) の二つの理由のいずれに当たるかを検討する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-unjust-enrichment-bgb-812-minpo-703-code-civil-1303-snapshot.txt#L19-L33)。草案で対照する箇所は [1.5草案 §2.5](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L176-L194) ／ [1.5草案 §5.4](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L272-L285)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
