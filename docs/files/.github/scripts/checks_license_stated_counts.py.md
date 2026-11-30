@@ -19,6 +19,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。数の綴り語は `checks_license_self_reporting._NUM_WORDS` を使う。
 
+Check 498(h2)はゲート6cと共通の `reading_inventory_problems()` を使う。候補・読了の両分冊の存在と構文、重複・年の置き違い、候補の非空性、指紋の欠落・重複・古さを確認し、10個の合成対照も実行する。
+
 ## Constraints
 
 - **文が読めないことも RED にする**: 言い換えると何も比べずに緑になる形を残さない

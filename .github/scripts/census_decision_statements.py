@@ -397,6 +397,80 @@ def _list_rows(path):
     return rows
 
 
+def reading_inventory_problems(licenses=None):
+    """未読の差集合を数える前に、母数と読了の入力が揃い、現行定義で読めるか確認する。"""
+    base, bad = licenses or (REPO / "LICENSES"), []
+    for stem in ("THREAD-CANDIDATES", "READ-THREADS"):
+        required = {split_file_for(stem, start, base) for start in ("0000", READ_THREADS_SPLIT)}
+        files = set(split_files(stem, base)) | required
+        seen = set()
+        for path in sorted(files):
+            if not path.is_file():
+                bad.append(f"{path.name}: 必須の一覧が無い")
+                continue
+            try:
+                lines = path.read_text(encoding="utf-8").splitlines()
+            except (OSError, UnicodeError) as exc:
+                bad.append(f"{path.name}: 一覧を読めない ({exc})")
+                continue
+            if stem == "THREAD-CANDIDATES":
+                stamps = [line[len(FP_LINE):].split() for line in lines if line.startswith(FP_LINE)]
+                if len(stamps) != 1 or not stamps[0] or stamps[0][0] != definition_fingerprint():
+                    bad.append(f"{path.name}: census の定義の指紋が欠ける・重複する・現行と違う。threads --pin で再作成する")
+            for number, line in enumerate(lines, 1):
+                if not line.strip() or line.startswith("#"):
+                    continue
+                date, sep, title = line.partition("\t")
+                try:
+                    valid_date = datetime.date.fromisoformat(date).isoformat() == date
+                except ValueError:
+                    valid_date = False
+                key = title_key(title)
+                if not sep or not valid_date or len(key) < 6:
+                    bad.append(f"{path.name}:{number}: 日付と件名の行を読めない")
+                    continue
+                if split_file_for(stem, date, base) != path:
+                    bad.append(f"{path.name}:{number}: 会話の始まりの年と分冊が違う")
+                if (key, date) in seen:
+                    bad.append(f"{path.name}:{number}: 同じ会話が重複している")
+                seen.add((key, date))
+        if stem == "THREAD-CANDIDATES" and not seen:
+            bad.append("THREAD-CANDIDATES: 候補の母数を1件も読めない (未読0とは判断できない)")
+    return bad
+
+
+def inventory_selftest_errors():
+    """一覧の消失・古い定義・壊れた行を未読0に見せないための対照。"""
+    import tempfile
+    failures = []
+    for case in ("valid", "missing", "empty", "stale", "blank-stamp", "duplicate-stamp", "bad-date", "bad-row", "wrong-shard", "duplicate-row"):
+        with tempfile.TemporaryDirectory() as td:
+            base = pathlib.Path(td)
+            for stem in ("THREAD-CANDIDATES", "READ-THREADS"):
+                for date in ("2009-01-01", "2011-01-01"):
+                    head = f"{FP_LINE}{definition_fingerprint()}\n" if stem == "THREAD-CANDIDATES" else "# read\n"
+                    split_file_for(stem, date, base).write_text(head + f"{date}\tExample conversation\n", encoding="utf-8")
+            path = split_file_for("THREAD-CANDIDATES", "2009", base)
+            content = path.read_text(encoding="utf-8")
+            if case == "missing":
+                path.unlink()
+            elif case == "empty":
+                for p in split_files("THREAD-CANDIDATES", base):
+                    p.write_text(f"{FP_LINE}{definition_fingerprint()}\n", encoding="utf-8")
+            elif case != "valid":
+                changes = {"stale": content.replace(definition_fingerprint(), "old"),
+                           "blank-stamp": f"{FP_LINE}\n2009-01-01\tExample conversation\n",
+                           "duplicate-stamp": content + f"{FP_LINE}{definition_fingerprint()}\n",
+                           "bad-date": content.replace("2009-01-01", "2009-02-30"),
+                           "bad-row": content + "not a row\n",
+                           "wrong-shard": content.replace("2009-01-01", "2012-01-01"),
+                           "duplicate-row": content + "2009-01-01\tExample conversation\n"}
+                path.write_text(changes[case], encoding="utf-8")
+            if bool(reading_inventory_problems(base)) != (case != "valid"):
+                failures.append(f"inventory self-test: {case}")
+    return failures
+
+
 def conversations():
     """件名 key ごとに通を時刻順に並べ、通と通の間が GAP_DAYS を越えるところで会話に切る (2026-11-11・portfolio-00 と
     決めた)。件名だけでまとめると、年をまたいで同じ件名の別の会話が 1 本になり、1 つを読むと別の会話まで読了に数えて
