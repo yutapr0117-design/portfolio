@@ -187,11 +187,15 @@ writing that identifies the Work can help where the law asks for one signature:
   of contract or estoppel (s.87(4)). Moral rights themselves cannot be assigned (s.94), and for a
   computer program the rights to be identified and to object to derogatory treatment do not apply
   at all (s.79(2)(a), s.81(2)).
-- **Recording.** In the United States you may record a signed statement of abandonment with the
-  Copyright Office (Compendium of U.S. Copyright Office Practices, 3rd ed., §2311; the chapter 2300
-  PDF was fetched on 2026-11-29 but its text could not be extracted, so Muse checked the wording of §2311
-  against the Wikisource text of the Compendium instead, which is not the Office's own copy; no copy is kept in `rounds/`). The Office
-  records it and makes a public record, but gives no opinion on its legal effect; it is evidence
+- **Recording.** In the United States, [Copyright Office Compendium §2311](https://www.copyright.gov/comp3/chap2300/ch2300-recordation.pdf)
+  permits recordation of abandonment documents. The document should identify the rights and works,
+  name the signatory and state their ownership and abandonment. It needs the required signatures
+  and the filing fee. Section 2311 calls for the registered claimant(s), or all current owners or
+  co-owners of the specified rights if transferred to an unlisted owner or unregistered; their
+  authorized agents may sign. Merely dating a licence file does not supply these elements. [17 U.S.C. §205(a)](https://uscode.house.gov/us/usc/t17/s205/) requires an actual signature
+  or a sworn or official certification of a true copy of the signed original. Check the Office’s
+  current submission instructions for the chosen medium. Section 2311 was read in the Office’s
+  own PDF on 2026-11-30. The Office records the document without deciding its legal effect; it is evidence
   of intent and of an overt act, not a guarantee that the surrender is effective. It may not bind
   heirs, successors or joint owners, and under §205(c) a record is constructive notice only for a
   registered work identified in the document or its attachments so that a reasonable search by
