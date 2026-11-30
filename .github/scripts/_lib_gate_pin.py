@@ -3,7 +3,7 @@
 LICENSES/ACD-<版>-GATE.md が持つもの: 門の文 (GATE-TEXT の間)・読み手へ渡す指示文 (GATE-PROMPT の間)・固定の印 (GATE-PIN)・
 結果 (GATE-RESULT)。CI の Check 504 は、作業中の草案の版の GATE.md について、印の 4 つの sha がいまの草案の本文・CHANGES・門の文・
 指示文と一致することと、結果が高々 1 つで、結果の後に数え直していないことを見る。確定の道具は、日数・結果・git の履歴 (印の since より
-後に本文か一覧が動いていないか。CI は浅い履歴なので確定の側で見る) を見る。印を書き直す道具は `moved_clauses.py --pin`。
+後に本文・一覧・門の文・指示文が動いていないか。CI は浅い履歴なので確定の側で見る) を見る。印を書き直す道具は `moved_clauses.py --pin`。
 """
 from __future__ import annotations
 
@@ -130,15 +130,67 @@ def _historical_text(commit: str, rel: str) -> str | None:
 
 
 
+def _gate_material_sha(text: str) -> str:
+    """門の文と指示文だけ。結果・固定印・説明の追記を固定内容の変更と数えない。"""
+    return _sha(_block(text, "GATE-TEXT") or "") + _sha(_block(text, "GATE-PROMPT") or "")
+
+def fixed_material_history_selftest_errors() -> list[str]:
+    """一時gitで4つの固定対象を照合し、結果/説明だけの追記と区別する。"""
+    import os
+    import sys
+    import tempfile
+    from unittest.mock import patch
+    bad = []
+    for case in ("unchanged", "gate-text", "prompt", "outside-note"):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            lic = root / "LICENSES"
+            lic.mkdir()
+            (lic / "ACD-9.9-DRAFT.txt").write_text("header\n" + "-" * 80 + "\n  1.1 Fixture.\n", encoding="utf-8")
+            (lic / "CHANGES-ACD-9.9.txt").write_text("Fixture changes.\n", encoding="utf-8")
+            gate = lic / "ACD-9.9-GATE.md"
+            original = ("<!-- GATE-TEXT -->\nFixed gate.\n<!-- /GATE-TEXT -->\n"
+                        "<!-- GATE-PROMPT -->\nFixed instructions.\n<!-- /GATE-PROMPT -->\n"
+                        "<!-- GATE-RESULT: none -->\n")
+            gate.write_text(original, encoding="utf-8")
+
+            def git(*args: str, day: str = "1999-12-31"):
+                env = dict(os.environ, GIT_AUTHOR_DATE=day + "T00:00:00Z", GIT_COMMITTER_DATE=day + "T00:00:00Z")
+                return subprocess.run(["git", "-c", "user.name=Offline fixture", "-c", "user.email=fixture@example.invalid",
+                                       "-c", "commit.gpgsign=false", *args], cwd=root, check=True, capture_output=True, env=env)
+
+            git("init", "--quiet")
+            git("add", ".")
+            git("commit", "--quiet", "-m", "initial synthetic materials")
+            if case != "unchanged":
+                changed = original + "\nResult explanation only.\n" if case == "outside-note" else original.replace(
+                    "Fixed gate." if case == "gate-text" else "Fixed instructions.", "Changed fixed material.")
+                gate.write_text(changed, encoding="utf-8")
+                git("add", ".")
+                git("commit", "--quiet", "-m", "synthetic change", day="2000-01-03")
+                if case != "outside-note":
+                    gate.write_text(original, encoding="utf-8")
+                    git("add", ".")
+                    git("commit", "--quiet", "-m", "restore synthetic material", day="2000-01-04")
+            with patch.object(sys.modules[__name__], "ROOT", root):
+                found = _moved_after("9.9", "2000-01-01")
+            if bool(found) != (case in ("gate-text", "prompt")):
+                bad.append(f"fixed material history self-test {case}: {found}")
+    return bad
+
+
 def _moved_after(v: str, since: str) -> list[str]:
-    """印の since (UTC の日) より後の採用履歴で、本文か一覧の中身が動いていればその file。
+    """印の since (UTC の日) より後の採用履歴で、本文・一覧・門の文・指示文の中身が動いていればその file。
 
     main に入った日を first-parent の committer 日で見る。古い author 日を保つ cherry-pick や branch の後日の merge も
     採用時点で照合し、merge 前に戻した branch 内の試作では固定期間を数え直さない。fast-forward の ref 更新日時は
     commit 履歴だけでは復元できず、commit 日自体を偽った履歴も検出できない。
     """
     out = []
-    for rel, sha in ((f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha)):
+    files = [(f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha)]
+    if gate_file(v).exists():
+        files.append((f"LICENSES/ACD-{v}-GATE.md", _gate_material_sha))
+    for rel, sha in files:
         log = _git("log", "--first-parent", "--full-history", "--format=%H %cI", "--", rel).splitlines()
         if not log:
             raise ValueError(f"{rel} の履歴が無い (固定期間を確認できない)")
