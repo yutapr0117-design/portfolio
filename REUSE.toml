@@ -22,7 +22,8 @@
 #   and the conforming filename would be `LICENSES/LicenseRef-ACD-1.4.txt`. **This repository has
 #   promised not to move the frozen texts, `LICENSES/ACD-1.0.txt` through `LICENSES/ACD-1.4.txt`** (they
 #   are the URLs the submission packet gives a reviewer, and Check 453 pins them). That naming bind is recorded as `against.md` #108 and
-#   dissolves on SPDX registration. **It is not the only non-conformance** — measured with
+#   can dissolve if SPDX registers the same short identifier and the annotations adopt it.
+#   **It is not the only non-conformance** — measured with
 #   `reuse lint` 6.2.0 on 2026-09-24: the linter stops with a CRITICAL error, because REUSE reads
 #   every file in `LICENSES/` as a licence text and that directory also holds the review dossier;
 #   and prose that quotes the SPDX identifier tag itself is read as invalid tags. Neither
