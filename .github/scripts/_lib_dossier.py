@@ -37,7 +37,7 @@ def is_against(name: str) -> bool:
 #   行を読む所はすべて errata_text を読む。冒頭の件数の文 ("N items are recorded" ほか) は親 (1 つ目) に残し、分冊は表の行だけを持つ
 #   (つないだ本文の先頭が親の冒頭になる)。冒頭の文を書き戻す道具 (sync_stated_counts・確定の道具・_lib_dossier の length の site) は親だけを読む。
 #   分けた日は ERRATA_FILES に 2 つ目の file 名を足す
-ERRATA_FILES = ("ACD-1.0.errata.md",)
+ERRATA_FILES = ("ACD-1.0.errata.md", "ACD-1.0.errata-2.md")
 
 
 def errata_paths(licenses_dir: Path) -> list[Path]:
