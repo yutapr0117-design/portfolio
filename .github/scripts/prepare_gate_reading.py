@@ -26,6 +26,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lib_dossier import submission_target_version  # noqa: E402
+import _lib_gate_pin as gate_pin  # noqa: E402
 from _lib_gate_pin import PIN, RESULT, _block, _sha, gate_file, pin_problems  # noqa: E402
 from moved_clauses import RULE, ROOT, working_draft  # noqa: E402
 
@@ -33,6 +35,18 @@ from moved_clauses import RULE, ROOT, working_draft  # noqa: E402
 def below_rule(text: str) -> str:
     """区切り線 (80 個の -) の後の本文 (区切り線が無ければ全文)。印の body-sha256 と同じ切り方。"""
     return text.split("\n" + RULE + "\n", 1)[-1]
+
+
+def reading_history_problems(v: str, since: str) -> list[str]:
+    """読みを始める前にも、確定時と同じ履歴の証拠を使う。既に一度読んだ結果は消しても再利用できない。"""
+    try:
+        bad = gate_pin._moved_after(v, since)
+        past = gate_pin._results_in_history(v)
+    except (OSError, RuntimeError) as exc:
+        return [f"読みの前に履歴を確かめられない: {exc}"]
+    if past:
+        bad.append(f"読みの結果が git の履歴に {len(past)} 通り在る。現行の結果を消しても、もう一度の読み資料は作らない")
+    return bad
 
 
 def problems(v: str, today: datetime.date) -> tuple[list[str], dict | None]:
@@ -44,11 +58,15 @@ def problems(v: str, today: datetime.date) -> tuple[list[str], dict | None]:
     bad = list(pin_problems(v) or [])
     if not p:
         return bad + ["固定の印 (GATE-PIN) が無い"], None
+    if bad:
+        return bad, None
     if r and r["date"]:
         bad.append(f"読みの結果が既に在る (date={r['date']})。読みは 1 回だけなので、もう一度は作らない")
     left = (datetime.date.fromisoformat(p["since"]) + datetime.timedelta(days=int(p["days"])) - today).days
     if left > 0:
         bad.append(f"固定 ({p['since']}) から {p['days']} 日のうち、あと {left} 日残っている (UTC の日付で数える)")
+    if not bad:
+        bad += reading_history_problems(v, p["since"])
     return bad, {"pin": p, "text": t}
 
 
@@ -125,6 +143,68 @@ def previous_selftest_errors() -> list[str]:
                 if name != "valid" or got != ("1.4", below_rule(original)):
                     errors.append(f"{name}: 誤った比較元を通した")
     return errors
+
+
+def reading_history_selftest_errors() -> list[str]:
+    """実git履歴で、未使用・結果の削除・変更して戻した本文・履歴取得失敗を比べる。読み手は起動しない。"""
+    import os
+    import subprocess
+    import tempfile
+    from unittest.mock import patch
+    bad = []
+    version, since = "9.9", "2000-01-01"
+    for case in ("unused", "removed-result", "restored-body", "unavailable"):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            lic = root / "LICENSES"
+            lic.mkdir()
+            draft = lic / f"ACD-{version}-DRAFT.txt"
+            draft.write_text("fixture\n" + RULE + "\n  1.1 Synthetic clause.\n", encoding="utf-8")
+            (lic / f"CHANGES-ACD-{version}.txt").write_text("Synthetic changes.\n", encoding="utf-8")
+            gate = lic / f"ACD-{version}-GATE.md"
+            text = ("<!-- GATE-TEXT -->\n" + "\n".join(gate_pin.MUST_SAY) + "\n<!-- /GATE-TEXT -->\n"
+                    "<!-- GATE-PROMPT -->\n### A\nSynthetic A.\n### B\nSynthetic B.\n<!-- /GATE-PROMPT -->\n")
+            with patch.object(gate_pin, "ROOT", root):
+                hashes = gate_pin.current(version, text)
+            text += (f"<!-- GATE-PIN: version={version} since={since} days=7 body-sha256={hashes['body']} "
+                     f"changes-sha256={hashes['changes']} text-sha256={hashes['text']} prompt-sha256={hashes['prompt']} -->\n"
+                     "<!-- GATE-RESULT: none -->\n")
+            gate.write_text(text, encoding="utf-8")
+
+            def git(*args, day="1999-12-31"):
+                env = {**os.environ, "GIT_AUTHOR_DATE": day + "T00:00:00Z", "GIT_COMMITTER_DATE": day + "T00:00:00Z"}
+                return subprocess.run(["git", *args], cwd=root, text=True, capture_output=True, check=True, env=env)
+
+            git("init", "--quiet")
+            git("config", "user.name", "Offline fixture")
+            git("config", "user.email", "fixture@example.invalid")
+            git("add", "--", str(draft), str(gate), str(lic / f"CHANGES-ACD-{version}.txt"))
+            git("commit", "--quiet", "-m", "initial fixture")
+            if case == "removed-result":
+                gate.write_text(text.replace("<!-- GATE-RESULT: none -->", "<!-- GATE-RESULT: date=2000-01-08 unlisted-high=0 partly-high=0 "
+                                             "listed-high=0 listed-high-agreed=0 models=A,B reports=reports.txt -->"), encoding="utf-8")
+                git("add", "--", str(gate))
+                git("commit", "--quiet", "-m", "record fixture result", day="2000-01-08")
+                gate.write_text(text, encoding="utf-8")
+                git("add", "--", str(gate))
+                git("commit", "--quiet", "-m", "remove fixture result", day="2000-01-09")
+            elif case == "restored-body":
+                body = draft.read_text(encoding="utf-8")
+                draft.write_text(body.replace("Synthetic clause", "Changed synthetic clause"), encoding="utf-8")
+                git("add", "--", str(draft))
+                git("commit", "--quiet", "-m", "change fixture body", day="2000-01-03")
+                draft.write_text(body, encoding="utf-8")
+                git("add", "--", str(draft))
+                git("commit", "--quiet", "-m", "restore fixture body", day="2000-01-04")
+            with patch.object(gate_pin, "ROOT", root):
+                if case == "unavailable":
+                    with patch.object(gate_pin, "_results_in_history", side_effect=RuntimeError("synthetic history failure")):
+                        found, _ = problems(version, datetime.date(2000, 1, 10))
+                else:
+                    found, _ = problems(version, datetime.date(2000, 1, 10))
+            if bool(found) != (case != "unused"):
+                bad.append(f"reading history self-test {case}: {found}")
+    return bad
 
 
 def main(argv: list[str]) -> int:
