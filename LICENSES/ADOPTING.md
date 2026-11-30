@@ -22,7 +22,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   lets a gift not made in writing be cancelled except for what has already been delivered; we read the
   published text as a writing ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Either
   way it reaches that recipient only, and no lawyer has checked how it applies here.
-- **You give up credit.** Nobody has to keep your name or any notice (§10.2).
+- **Recipients may omit your credit.** Section 10.2 imposes no attribution or notice-retention requirement. You may request credit (§10.3), and §11.3 leaves a false claim of authorship or endorsement outside the Dedication’s reach.
 - **You may also give up claims for uses that happened before you applied it.** §3.2 makes the surrender in §3.1, and any waiver under §3.3, for the full term, and has it include
   *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*, and nothing in it
   limits that to uses after you apply ACD (errata [E96](ACD-1.0.errata-2.md)). Whether a claim that has already arisen
