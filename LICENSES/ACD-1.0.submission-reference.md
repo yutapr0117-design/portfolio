@@ -137,8 +137,7 @@ a modification notice. ACD-1.4 has no patent retaliation (§8.2), where OpenMDW 
 termination as a feature.
 And ModelGo **excludes** models derived by distillation or synthetic data generation from its
 Derivative Materials, where ACD-1.4 §8.4 grants toward "any model, parameter set, weight,
-embedding, output, or other data" resulting from Computational Use of the Work. That last axis is where the three are genuinely in
-tension rather than merely adjacent.
+embedding, output, or other data" resulting from Computational Use of the Work. These clauses answer different questions. For a distilled model, first test whether the relevant ModelGo definition includes it. Separately identify the Dedicator’s patent claim, act and infringing feature for the §8.4 test. Classification under one instrument supplies no answer to the other test.
 
 **The proliferation question this raises.** Not "is ACD-1.0 different from OpenMDW and ModelGo"
 — it is, in subject matter and in conditions. It is whether the adjacent question is worth a
