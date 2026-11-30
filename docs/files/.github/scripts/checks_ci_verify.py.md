@@ -151,6 +151,7 @@ Check 489 は `measure_legal_uncertainty.py --self-test-trials` で、試作の�
 
 ## Change impact
 
+- Check 489 は条番号移行の同一ファイル重複指定を9条件で照合する。別名でも一度だけ変換し、別ファイルの処理・dry-run・manyの保留は維持する。
 - 新規 split module ゆえ Check 108 が本 doc を BLOCKING で要求。
 - monolith 行数: 6,965 → 6,840（−125・Phase 30）。
 
