@@ -667,7 +667,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >   share-alike condition.
 > - **PDDL-1.0** is a dedication for data and is the closest data-side analogue, but like CC0
 >   it does not grant patents and says nothing about reservation.
-> - **CC-BY-SA-4.0** conditions on attribution and share-alike.
+> - **CC-BY-SA-4.0 §3(a)** specifies attribution requirements when licensed material is shared. Section 3(b) adds requirements when Adapted Material is shared, including an adapter’s licence with the same licence elements (this version or later) or a BY-SA Compatible License. ([text](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en))
 >
 > Section 7 exists precisely because the sui generis database right is a *different* right
 > with its own vocabulary (extraction, re-utilisation). A licence that covers copyright and
