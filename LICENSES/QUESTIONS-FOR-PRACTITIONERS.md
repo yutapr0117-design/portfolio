@@ -91,7 +91,7 @@ content? If not, does the second half (*"teaches or embodies"*) do the work on i
 
 §6.2 says that *"no notice, marking, metadata, protocol element, header, robots directive, or
 other signal associated with the Work is to be read as a Reservation"*, so far as the Dedicator's
-rights are concerned, and §6.3 withdraws one the Dedicator made.
+rights are concerned. Section 6.3 addresses reservations whoever made them, limits withdrawal to the Dedicator’s power and disclaims reliance in every case. For a host-supplied header, record who set the signal and whose rights it represents; the header alone does not answer either question.
 
 **The question:** which signals do your systems actually read (robots.txt and its AI-specific
 user agents, `ai.txt`, TDMRep, licence fields in a model card or dataset card, C2PA assertions,
