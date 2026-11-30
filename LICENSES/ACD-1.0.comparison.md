@@ -695,7 +695,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >    on it are decided by the pledge, not by the licence, and they differ between arrangements.
 >    A user evaluating risk has to read and reconcile two documents written by different
 >    people for different purposes.
-> 3. **Neither reaches models and outputs.** Section 8.4 exists because Covered Rights exclude
+> 3. **Coverage of models and outputs depends on the pledge.** CC0 §4(a) excludes the affirmer’s patent rights from its waiver and licence. For a combined arrangement, identify the pledge and check which claims, acts and beneficiaries its own terms cover. ([text](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en)) Section 8.4 exists because Covered Rights exclude
 >    patents (Section 1.5), so a copyright-side permission for computational use leaves a
 >    patent-shaped hole over models, weights and outputs. A general patent pledge aimed at
 >    software implementations does not obviously close that hole, and I did not want to rely
