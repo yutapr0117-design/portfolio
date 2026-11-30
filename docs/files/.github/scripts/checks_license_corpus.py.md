@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_corpus.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-24
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / LICENSES/ACD-1.0.gap-census.md (数の権威) / docs/architecture/check-repository-consistency-map.md (476)
 ---
 
@@ -42,3 +42,9 @@ gap-census を作り直すと 476c〜476e が入口・材料の数と照らす�
 
 - `.github/scripts/checks_license_dossier.py`（切り出し元）
 - `.github/scripts/checks_license_stated_counts.py`（自己申告の文の 2 つ目の数）
+
+## 実測した版と本数の対応
+
+Check 476 は、一つの実測済み SPDX 版だけを名指した行について、その版に登録した本数と照合する。他の版では正しい値でも、その行の根拠には流用しない。例えば 3.28.0 の行で 3.29.0 の 154 本を名乗ると停止する。引用の除外、母集団の全件と非 deprecated の両方を認める扱いは維持する。
+
+同じ行が複数の版を比較する場合や版を名指さない場合は、従来の登録済み実測値全体との照合を続ける。歴史的な比較の各数値へ版を推測して割り当てる機能ではない。CI から13対照を実行し、誤った版への値の転用を拒否するとともに、過去の測定・複数版の比較・通常の申告を保持する。
