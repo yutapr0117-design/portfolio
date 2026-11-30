@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/list_open_items.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-27
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.against-2.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-OSI-BOTTLENECKS.md / .github/scripts/prepare_version_freeze.py
 ---
 
@@ -23,6 +23,9 @@ ACD の OSI 承認に向けて「開いている項目」をドシエ全体か�
 どれも現物から導く（件数を宣言しない）。register の状態は Check 474 と同じトークン、errata は prepare_version_freeze.errata_closures、
 ゲートは同じ道具の gate_6b / gate_6c を呼ぶ。
 
+一覧を作る前に、`AGAINST_FILES` / `ERRATA_FILES` に宣言された分冊と、直接読む B・AS-OF・合成・オーナーの行為・法律家と実務家への問いの文書が読めること、空でないことを確認する。
+欠落・空・読取失敗は文書名を stderr に出して exit 2 とし、部分的な件数表を出さない。`--help` は資料が無くても読める。
+
 ## Constraints
 
 - **載るのはドシエが自分で「開いている」と書いた項目と道具が数えられる欠けだけ**で、誰も書いていない欠陥は載らない。洗い出しの残りは、
@@ -31,6 +34,7 @@ ACD の OSI 承認に向けて「開いている項目」をドシエ全体か�
 ## Change impact
 
 - register の状態の語彙（Check 474）や B の表の列を変えたら、ここの読み方も合わせる。
+- 宣言された分冊を削除しただけで項目が「閉じた」ように減る形を止める。文書の存在・非空の確認は、本文の網羅性や個々の判断の正しさを保証しない。
 
 ## Audience-specific notes
 
