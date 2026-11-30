@@ -57,6 +57,8 @@ Check 489 は引用 drift の走査先に `FAQ.md` と `SUBMISSION-MATERIALS.md`
 
 - Check 489 は `moved_clauses.py --effect-stamp-self-test` も実行する。EFFECT-DIFF の重複・不完全な印を正常な印で代用しないことと、従来の条参照抽出を doctest で照らす。
 
+Check 489c は `measure_patent_reach.py` の両モードを、条件あり・条件なしに加えて、範囲の空欄・未知の許諾分類・許諾と範囲の不整合でも回す。本文とハッシュが揃っていても、分類の未完了を比較対象 0 として主張を再現したことにしない。
+
 ## Constraints
 
 Check 489 は `find_quote_retractions.py --self-test-sources` の一時mbox11対照も実行する。引用元が複数あるときに最古の1通だけへ縮め、別の会話の撤回を失う退行を止める。
