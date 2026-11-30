@@ -74,7 +74,8 @@ operates not as a rescission but as a breach"*, that *"Such an act cannot rescin
 contract previously granted"*, and that *"the counterparty retains the rights it has received under
 the agreement"*; the opinion uses the definition that a contract is executory if *"performance remains
 due to some extent on both sides"* (`rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt`,
-read through a fetch tool and not a byte copy). For rejection, two steps remain: whether a licence
+read through a fetch tool and not a byte copy; its 2026-11-30 provenance correction distinguishes
+the Syllabus extract from the Court's opinion). For rejection, two steps remain: whether a licence
 that puts no obligation on the licensee is executory at all (our reading is that it is not; the Court
 did not decide a case like this), and which rights would survive breach under applicable
 non-bankruptcy law. The opinion's pp.9–10 expressly leave room for special contract terms or state
