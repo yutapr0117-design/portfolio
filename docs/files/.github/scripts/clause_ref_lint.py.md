@@ -16,6 +16,7 @@ canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 / LICENSES/CLAUSE-MAP-1.4-1.
 - `§` と英語の `Section` / `Sections` を同じ候補として読む。列の後方と範囲の中間も、既存の `referenced_clauses` が返す番号から取り出す。同じ行で同じ番号を繰り返しても候補は1件。小数部・英字接尾を途中まで読まず、裸の版番号や比率は参照としない。
 - 同じ段落か同じ表の行に版の名乗り（1.0 / ACD-1.4 / 1.4 草案 / 1.4 draft など）があれば、名乗ったとみなす。`§1.3` や `Sections 1.3, 1.4` 自体は版の名乗りに数えない。文末の `§15.3.` も候補に含める。
 - 版 token の直前の所有者を見る。MPL 1.1 や Upstream Compatibility License 1.0 を同じ段落に引いても、ACD の版を名乗った扱いにはしない。他版に直接続く条番号列はその文書の参照として除外し、ACD へ主語が移った参照は残す。
+- 同じ段落か同じ表の行に版の名乗り（1.0 / ACD-1.4 / 1.4 草案 / 1.4 draft など）があれば、名乗ったとみなす。`§1.3` や `Sections 1.2 and 1.3` の条番号列は先に外し、参照した番号そのものを版の名乗りには数えない。数字の途中にある `1.4` も名乗りには数えない。
 - 各件に、その番号の 1.0 の条の頭と、いまの草案の条の頭を並べる。
 
 ## Why
@@ -32,6 +33,7 @@ python3 .github/scripts/clause_ref_lint.py --since HEAD~3
 python3 -m doctest .github/scripts/clause_ref_lint.py
 python3 .github/scripts/clause_ref_lint.py --reference-self-test
 python3 .github/scripts/clause_ref_lint.py --self-test-version-owner
+python3 -m doctest .github/scripts/clause_ref_lint.py        # 条番号列と明示した版の陽性・陰性対照
 ```
 
 ## Constraints
