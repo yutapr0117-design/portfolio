@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_ci_verify.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-04
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
 
@@ -29,6 +29,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
+- **Check 489 の草案引用**: `_lib_dossier.py --self-test-draft-quotes` の93対照を回す。468w/468a の読取り関数に凍結原文・作業中の草案それぞれの合成入力を渡し、全引用断片・順序・単語境界・原文の欠落・本文の外を根拠にしないことを確認する。468x は実CI入口で After の短い否定語・逆順・空引用を検出し、後続 Before・再改の印・削除側の正常な例を保つ13対照を含む。
 
 ## Change impact
 

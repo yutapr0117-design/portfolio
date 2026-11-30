@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_dossier.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md (不利な事実の register) / docs/architecture/file-size-budget.md (Check 495 のバイトの予算)
 ---
 
@@ -34,6 +34,8 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 
 分けた日は `AGAINST_FILES` に 2 つ目の file 名を足す（番号の範囲は file の順）。
 
+`python3 .github/scripts/_lib_dossier.py --self-test-draft-quotes` は、468w/468a の読取り関数へ合成資料を渡す80対照と、468x の実CI入口へ読み取り時だけ合成本文・主表を渡す13対照（計93）。Check 489 が実行する。
+
 ## Constraints
 
 - 一覧の順は #N の順と同じにする（#N の参照の解決は番号で行う）。
@@ -57,4 +59,8 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 
 register の中身や判断には関わらない。どの file を register として読むかだけを決める。
 
-**草案の逐語の照合（2026-11-12）**: `errata_draft_quote_misses`（Check 468w・`checks_license_draft.py` から移した）と `dossier_draft_quote_misses`（Check 468a・ドシエが「N.M 草案 / draft」として引く逐語がいまの草案に在るか）を置く。どちらも "…" で切った断片を当てる。
+**草案の逐語の照合（2026-11-12）**: `errata_draft_quote_misses`（Check 468w・`checks_license_draft.py` から移した）と `dossier_draft_quote_misses`（Check 468a・ドシエが「N.M 草案 / draft」として引く逐語がいまの草案に在るか）を置く。
+
+両方とも "…" / "..." で切った全断片を、同じ版の本文に同じ順序・単語境界で当てる。短い否定語を捨てず、一つの出現を複数断片へ使い回さない。空の断片一覧を成功にしない。冒頭の状態の注記と END OF TERMS 後の記録は引用元から外し、必要な凍結原文が無いときは未照合の引用として報告する。採用日・過去形を明示した説明を現在形の引用と分ける既存の除外は保つ。
+
+468x の主表 After もこの module の照合を共有する。全断片・順序を照らし、欠けた断片を後続 Before が引く場合や明示された再改の印は保つ。削除側の短語や他条への残存を禁じる範囲は広げない。
