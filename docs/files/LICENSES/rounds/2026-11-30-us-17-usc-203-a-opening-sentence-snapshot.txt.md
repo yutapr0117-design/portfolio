@@ -17,6 +17,8 @@ jurisdictions §5a が引く §203(a) の文のうち、2026-11-19 の写しが 
 
 ## How
 
+17 USC §203(a) 冒頭の職務著作の除外、著作者自身による生前の設定、1978年1月1日以後という条件を先に確認する。非独占の無償許諾であっても、対象に入るかはこれらの事実を特定してから論じられる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-30-us-17-usc-203-a-opening-sentence-snapshot.txt#L13-L18)。草案で対照する箇所は [1.5草案 §2.4](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L170-L174) ／ [1.5草案 §7.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L331-L335)。 [発行元の資料](https://www.copyright.gov/title17/92chap2.html)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
