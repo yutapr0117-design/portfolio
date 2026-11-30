@@ -162,6 +162,8 @@ def reference_numbers(match: re.Match, known: dict[str, str]) -> list[str]:
     >>> known = {f"4.{i}": "clause" for i in range(1, 7)}
     >>> reference_numbers(REF.search("Sections 4.1 to 4.6"), known)
     ['4.1', '4.2', '4.3', '4.4', '4.5', '4.6']
+    >>> reference_numbers(REF.search("Sections 4.1, 4.2, and 4.3"), known)
+    ['4.1', '4.2', '4.3']
     >>> reference_numbers(REF.search("§4.1、4.6"), known)
     ['4.1', '4.6']
     >>> reference_numbers(REF.search("§4.1〜4.6"), known)
