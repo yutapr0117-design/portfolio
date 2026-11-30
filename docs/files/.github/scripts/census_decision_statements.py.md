@@ -33,6 +33,8 @@ OSI の 2 つのリストのアーカイブ全数から、決める側の発言�
 
 ## Change impact
 
+`noreview` はレビュー不在を述べた可能性のある文の候補で、未レビューの確認済み件数ではない。作者が弁護士でないことや弁護士が起草していないことだけを不在の代わりに数えない。旧パターンの200件中13件は当時の候補数として保持し、修正後の全母集団の数は推測しない。`python3 -m doctest .github/scripts/census_decision_statements.py` で、職業/起草者だけの4対照と明示の不在2対照を確認する。
+
 `LICENSES/ACD-1.0.reviewer-positions.md` §1.140 と `LICENSES/AS-OF.md` の数はこの道具の出力である。差出人や正規表現を変えると数が動く。
 
 「rounds に在るが READ-THREADS に無い」の照合は、`rounds/` の `Subject:` を折り返し（次の行が空白で始まる）ごとつないで鍵にする（2026-11-12）。1 行目だけを読んでいた間は、折り返した件名（rounds の 100 file・408 件）の会話がこの照合から外れていた。直した日に main で 1 件（2026-09-05 の "Weak copyleft license with network use requirement?"）が新たに出た。読了の数（READ-THREADS の行から数える）はこの照合を使わないので動かない。
