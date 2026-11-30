@@ -19,8 +19,9 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   If the law treats the act as a gift, Germany lets a donor revoke it against a recipient guilty of
   gross ingratitude, a right that cannot be waived in advance; France allows revocation only in three
   serious cases its civil code lists, and requires a gift to be notarised (§3 of the same file). Japan
-  lets a gift not made in writing be cancelled except for what has already been delivered; we read the
-  published text as a writing ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Either
+  allows cancellation of a gift not made in writing except for the part already performed. Whether
+  a public ACD notice is that writing, and which rights have been granted through completed
+  performance, remain unsettled; receipt of a copy alone does not answer those questions ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Either
   way it reaches that recipient only, and no lawyer has checked how it applies here.
 - **You give up credit.** Nobody has to keep your name or any notice (§10.2).
 - **You may also give up claims for uses that happened before you applied it.** §3.2 makes the surrender in §3.1, and any waiver under §3.3, for the full term, and has it include
