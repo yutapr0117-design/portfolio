@@ -261,9 +261,7 @@ fixed and not applied.
 There is nothing to register, and you do not need to tell us.
 
 **If you use it or plan to, and are willing to say so publicly,
-[this form](https://github.com/yutapr0117-design/portfolio/issues/new?template=acd-use.yml) helps.** Use by a project is the
-one thing the steward cannot supply. OSI's committee has said of another licence that one project
-using it or expressing interest would lift a hold. Say so only if it is true.
+[this form](https://github.com/yutapr0117-design/portfolio/issues/new?template=acd-use.yml) helps.** For actual use, name the project, the ACD version and a public notice identifying the material. For planned use, describe the intended release and mark it as planned. This gives reviewers evidence they can check without counting interest as adoption.
 
 **This page is not legal advice.** It was written by an AI model (Claude, an Anthropic model)
 working under the steward's delegation. The licence text was drafted the same way, to a goal the steward set, and he read
