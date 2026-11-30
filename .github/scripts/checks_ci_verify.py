@@ -673,6 +673,7 @@ def run(ctx):
         (["_lib_dossier.py", "--self-test-register"], r"dated addition self-test: 21 passed / 21"),
         (["pdf_text.py", "--self-test"], r"pdf text self-test: [1-9]\d* passed"),
         (["_lib_draft_counts.py", "--self-test"], r"changelist cost self-test: [1-9]\d* passed"),
+        (["_lib_quotation_faces.py", "--self-test"], r"self-test: 30 / 30 case-source boundary checks passed"),
     )
     _bad489 = [f"measure_quote_drift.py: 外向きの走査先に {_face489} が無い"
                for _face489 in ("FAQ.md", "SUBMISSION-MATERIALS.md") if _face489 not in _mqd489.FACES]
