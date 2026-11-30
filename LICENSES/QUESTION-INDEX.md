@@ -57,7 +57,7 @@ If your question is not here, that is our omission and worth saying on the list.
 |---|---|
 | Is there any condition anywhere in this instrument? | **One, and the text names it itself.** §16.5 conditions *distributing a translation of the licence text* on identifying it as a translation — and says in terms that this is not a condition on any use of the Work (§10.5). `clause-reference.md` |
 | Why is the same protection expressed three different ways? | Deliberate layering: surrender (§3), licence (§4), covenant (§5) — and §8.6 gives patents the second footing, §12.2 does the same for moral rights. `clause-reference.md` |
-| What does each of the 82 clauses do? | `clause-reference.md` — one row per clause, checked against the text (82/82) |
+| Where is the explanation for each clause of the submission candidate? | The [ACD-1.4 clause reference](ACD-1.4.clause-reference.md) covers all 80 clauses of the frozen candidate. The [82-clause commentary](ACD-1.0.clause-reference.md) uses the numbering of the earlier discussion text. |
 | Didn't you say the text was finished? | **We said "zero findings" and were wrong to put it that way.** `READY-TO-SUBMIT.md` now records what the word meant and what the standard for submitting actually was. `against.md` #52 |
 | Are there known defects? | **Yes — the count is the one `errata.md` states** (Check 460 compares it). `errata.md` — with severity, what the successor does (1.1 frozen 2026-09-17; later fixes in the 1.2 draft), and why none is fixed in 1.0 |
 | §16.1 tells adopters to write an unregistered SPDX identifier | **Correct, and it is the highest-severity item.** `errata.md` E1; `review-responses-boilerplate.md` §15/§16 |
