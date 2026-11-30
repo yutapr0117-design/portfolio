@@ -17,6 +17,8 @@ jurisdictions §6a と 1.4 の逐条 §3.2 が「私的複製の補償金は別�
 
 ## How
 
+情報社会指令5条2項(a)と(b)で対象行為と公正な補償の条件を読み分ける。利用者が受けるロイヤルティ不要の許諾と、国内の補償制度で別の者に生じる権利・支払義務を区別して検討する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-30-eu-directive-2001-29-art-5-2-fair-compensation-snapshot.txt#L13-L17)。草案で対照する箇所は [1.5草案 §2.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L39-L54) ／ [1.5草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L141-L148)。 [発行元の資料](https://eur-lex.europa.eu/eli/dir/2001/29/oj)。
+
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
