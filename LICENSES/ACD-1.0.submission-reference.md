@@ -411,10 +411,7 @@ Whether integration warrants another approved licence remains the reviewer’s q
 **The best-known express patent licence: Apache-2.0.** *(Corrected 2026-09-27: this heading called Apache-2.0 "closest" on this axis. It is not — UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent, below, pair an express patent grant with one condition, and Apache-2.0 carries several. It stays here because it is the comparison most reviewers will make first.)* Apache-2.0 conditions its grant on
 notice retention, change notices and NOTICE propagation; ACD-1.0 imposes no condition
 (4.3, 10.1). Apache-2.0 terminates the patent licence on patent litigation; ACD-1.0
-contains no retaliation provision and says so expressly (8.2). Apache-2.0's patent grant
-reaches "the Work and Derivative Works"; whether a *trained model* is either is unresolved,
-and Section 8.4 is written precisely to close that — as an independent grant, so that it
-does not fall with the reading of Section 8.1 it was written to survive.
+contains no retaliation provision and says so expressly (8.2). [Apache-2.0 §3](https://www.apache.org/licenses/LICENSE-2.0) limits the grant to licensable claims necessarily infringed by a contributor’s contribution alone or combined with the Work to which it was submitted. For a trained model, identifying a derivative work would not by itself establish patent coverage. ACD §8.4 supplies a separate test for Computational Use and resulting artefacts.
 
 **Closest on "reaches beyond copyright": CAL-1.0.** This is the comparison a reviewer who knows
 the approved list will reach for, and it is the one that most narrows the claim above.
