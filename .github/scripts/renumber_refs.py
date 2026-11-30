@@ -29,7 +29,16 @@ if sys.version_info < (3, 10):
     sys.exit(1)
 
 ROOT = Path(__file__).resolve().parents[2]
-REF = re.compile(r"(?P<head>§\s?|[Ss]ections?\s)(?P<num>\d{1,2}\.\d{1,2})(?P<sub>\([a-z]\))?(?P<more>\s*(?:,|、|・|and|to|〜|/)\s*§?\s?\d{1,2}\.\d{1,2})?")
+NUMBER = r"\d{1,2}\.\d{1,2}(?![\d.A-Za-z])"
+REF = re.compile(r"(?P<head>§\s?|[Ss]ections?\s)(?P<num>" + NUMBER + r")(?P<sub>\([a-z]\))?"
+                 r"(?P<more>(?:\s*(?:[,、・/]\s*(?:and|or)?|and|or|to|through|[〜～–—-])\s*"
+                 r"(?:(?:§|[Ss]ections?)\s*)?" + NUMBER + r"(?:\([a-z]\))?)+)?")
+FILE_BEFORE = re.compile(r"\.md(?:#[^\s`)]*)?`?\]?\)?\s*$")
+OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
+                   r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)"
+                   r"(?:[- ]v?\d+(?:\.\d+)*)?[^§.。|]{0,12}$")
+FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}|\bs\.\s?\d+\w*(?:\(\d+\))?|\d+\s*条(?:\s*\d+\s*項)?)\s*$")
+SELF = re.compile(r"^[^.。]{0,6}(?:above|below|of this (?:file|document|page)|上記|前述|後述|以下|この文書|本書)")
 # 版の名乗り: ACD-1.4 / 1.0 の / 1.0 §… / 1.0's / in 1.3 / ACD-1.0 to ACD-1.4。文の切れ目 (。 . ; | と改行) までしか効かない
 VERSION = re.compile(r"(?:ACD-1\.\d|(?<![\d.§])1\.\d(?=\s*(?:の|は|で|から|まで|§|'s|'s|草案|draft|\)|,| §| to| and| Section)))")
 BREAK = re.compile(r"[。;|]|(?<=[a-z)])\.\s")
@@ -61,11 +70,40 @@ def spans_to_skip(line: str) -> list[tuple[int, int]]:
     return [m.span() for m in re.finditer(r'\*"[^"]*"\*|`[^`]*`|"[^"]{20,}"|“[^”]*”', line)]
 
 
+def external_reference(line: str, match: re.Match) -> bool:
+    """ACD の対応表を別のライセンス・法令・文書の番号へ適用しない。
+
+    >>> text = "Apache-2.0 §4.2 requires preservation."
+    >>> external_reference(text, REF.search(text))
+    True
+    >>> text = "MPL-2.0 Section 2.1 grants rights."
+    >>> external_reference(text, REF.search(text))
+    True
+    >>> text = "`review-readings.md` §1.3 explains this."
+    >>> external_reference(text, REF.search(text))
+    True
+    >>> text = "§1.3 defines You."
+    >>> external_reference(text, REF.search(text))
+    False
+    >>> REF.search("§1.3a or §1.300") is None
+    True
+    >>> REF.search("Sections 1.2–1.4").group("more")
+    '–1.4'
+    >>> REF.search("§1.2, §1.3, and §1.4").group("more")
+    ', §1.3, and §1.4'
+    """
+    before = line[max(0, match.start() - 80):match.start()]
+    after = line[match.end():match.end() + 40]
+    return bool(FILE_BEFORE.search(before) or OTHER.search(before) or FOREIGN.search(before) or SELF.search(after))
+
+
 def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tuple[int, int]]) -> tuple[str, list[str]]:
     key = m.group("num") + (m.group("sub") or "")
-    to = cmap.get(key) or cmap.get(m.group("num"))
+    to = cmap[key] if key in cmap else cmap.get(m.group("num"))
     if to is None:
         return "other", []          # 対応表に無い番号 (ドシエの節 §1.206 など) は条の引用ではない
+    if external_reference(line, m):
+        return "other", []
     if any(a <= m.start() < b for a, b in skip):
         return "quoted", []
     start = max([x.end() for x in BREAK.finditer(line[:m.start()])] + [0])
