@@ -37,6 +37,7 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/record_read.py
 - census を回すので、アーカイブの写しが要る（Mac の `~/osi-archive-cache`）。
 - READ-THREADS の既存の行は並べ直さない。全体を並べ直すと同じ日付の行の順が動き、試しの差分が 31 行になった。
 - AS-OF のセルの形（「（直近の 1 件: …）。 **それより前の」）が変わったら止まる。
+- census は件数を出していても終了コードが0でなければ採用しない。行数表の更新にも成功を必要とする。これらの失敗では、読了・候補・AS-OF・LOG・行数表を保存前へ戻し、censusが新設した候補の分冊も取り除く。道具を起動できない場合も成功とは表示しない。
 
 ## Change impact
 

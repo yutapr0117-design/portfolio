@@ -78,28 +78,36 @@ def main(argv: list[str]) -> int:
         if at is None:
             at = max(i for i, ln in enumerate(lines) if ln) + 1
         rtt = "\n".join(lines[:at] + [row] + lines[at:])
-    # (2) census を一時的な写しの上で回す (--pin は THREAD-CANDIDATES.txt を書くので、dry-run でも本物を汚さない)
+    # (2) census の JSON は一時領域へ出す。dry-run は --pin を付けず、追記前の件数を読む。
     out = Path(tempfile.mkdtemp()) / "threads.json"
     # 後の段で STOP したら書いた file を元に戻す (2026-11-16・9b が踏んだ: AS-OF のセルを読めずに STOP し、READ-THREADS に
     #   14 行と --pin の THREAD-CANDIDATES だけが残った)。census は READ-THREADS を読むので、書いてから回すしかない
     from census_decision_statements import split_files
-    backup = {f: f.read_text(encoding="utf-8") for f in [rt] + split_files("THREAD-CANDIDATES", L)}
+    candidate_before = set(split_files("THREAD-CANDIDATES", L))
+    backup = {f: f.read_bytes() for f in [rt, L / "AS-OF.md", L / "READ-THREADS-LOG.md",
+                                        ROOT / "docs/architecture/file-size-budget.md", *candidate_before]}
 
     def stop(msg: str) -> int:
         if not o.dry_run:
-            for f, txt in backup.items():
-                f.write_text(txt, encoding="utf-8")
-        print(msg + (" (READ-THREADS と THREAD-CANDIDATES は元に戻した)" if not o.dry_run else ""))
+            for f in set(split_files("THREAD-CANDIDATES", L)) - candidate_before:
+                f.unlink()
+            for f, content in backup.items():
+                f.write_bytes(content)
+        print(msg + (" (読了・候補・AS-OF・LOG・行数表は元に戻した)" if not o.dry_run else ""))
         return 1
-    if not o.dry_run:
-        rt.write_text(rtt, encoding="utf-8")
     pin = [] if o.dry_run else ["--pin"]
-    r = subprocess.run([sys.executable, str(ROOT / ".github/scripts/census_decision_statements.py"), "threads", str(out)] + pin,
-                       cwd=ROOT, text=True, capture_output=True, env=dict(os.environ))
+    try:
+        if not o.dry_run:
+            rt.write_text(rtt, encoding="utf-8")
+        r = subprocess.run([sys.executable, str(ROOT / ".github/scripts/census_decision_statements.py"), "threads", str(out)] + pin,
+                           cwd=ROOT, text=True, capture_output=True, env=dict(os.environ))
+    except OSError as e:
+        return stop(f"STOP: census の起動・読了の書込みに失敗した: {e}")
+    if r.returncode != 0:
+        return stop(f"STOP: census が失敗した (終了コード {r.returncode})\n{r.stdout[-500:]}{r.stderr[-500:]}")
     m = re.search(r"AS-OF: 候補 (\d+) 本のうち (\d+) 本を読んだ。(\d+) 本は読んでいない", r.stdout)
     if not m:
         return stop(f"STOP: census の出力から件数を読めない (アーカイブの写しが要る: DOSSIER_ARCHIVE_CACHE)\n{r.stdout[-500:]}{r.stderr[-500:]}")
-        return 1
     n, read, unread = m.groups()
     # (3) AS-OF のセル
     af = L / "AS-OF.md"
@@ -140,11 +148,17 @@ def main(argv: list[str]) -> int:
     if o.dry_run:
         print("dry-run: 何も書かない")
         return 0
-    af.write_text(at2, encoding="utf-8")
-    lg.write_text(lt2, encoding="utf-8")
     # READ-THREADS と LOG の行数が予算表 (Check 424) とずれるので、行数の表も直す (2026-11-16・50 の依頼: 読了を足す PR が
     #   424 で赤になり、5 人とも sync-sizes を回し忘れうる)
-    subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_size_table.py")], cwd=ROOT, capture_output=True)
+    try:
+        af.write_text(at2, encoding="utf-8")
+        lg.write_text(lt2, encoding="utf-8")
+        sync = subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_size_table.py")],
+                              cwd=ROOT, capture_output=True, text=True)
+    except OSError as e:
+        return stop(f"STOP: AS-OF・LOG・行数表の更新に失敗した: {e}")
+    if sync.returncode != 0:
+        return stop(f"STOP: 行数表の更新が失敗した (終了コード {sync.returncode})\n{sync.stdout[-500:]}{sync.stderr[-500:]}")
     print("書いた (行数の表も直した)。verify で Check 498 (h) を確かめる")
     return 0
 
