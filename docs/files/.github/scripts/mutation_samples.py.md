@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/mutation_samples.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-07-04
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/mutation_probe.py (runner) / check_repository_consistency.py (gate)
 ---
 
@@ -22,6 +22,8 @@ canonical-ref: .github/scripts/mutation_probe.py (runner) / check_repository_con
 本ファイルは直接実行しない。`mutation_probe.py` が `from mutation_samples import MUTATIONS, E2E_MUTATIONS` で取り込む。`python3 .github/scripts/mutation_probe.py` 実行時、Python は script のディレクトリ (`.github/scripts/`) を `sys.path[0]` に追加するため cwd に依らず import が解決する。
 
 各 mutation の意味・非 vacuous 保証 (find-anchor 存在 assert)・try/finally 復元・2 モード (consistency / e2e) の実行機構は `mutation_probe.py` の docstring を参照。
+
+Check 476f の対照は、全数表の `AAL` を既存の `0BSD` へ変える。行数を維持した重複が、全数表の構造検証自身の失敗として検出されることを確かめる。
 
 ## Constraints
 
