@@ -45,7 +45,7 @@ python3 .github/scripts/paraphrase_sheet.py --map 1.4-1.5 --out <dir>  # 1.4 の
 
 ## Touch points
 
-`LICENSES/ACD-<版>.txt`（無ければ `-DRAFT.txt`）と外向きの文書を読むだけで、書き換えない。外向きの文書の一覧は Check 470b の `_OUTWARD470B` に ADOPTING と register を足したもの。**公開面**（`LICENSE`・`llms-full.txt`・`llms.txt`・`llms_well-known.txt`・`.well-known/llms.txt`・`README.md`・`index.html`）と設計根拠（`docs/architecture/acd-license-rationale.md`）・`LICENSES/OSI-APPROVAL-PLAN.md`・`LICENSES/README.md` も既定で読む。**設計根拠は ACD-1.0 の起草の記録で 1.0 の番号で書かれているので、`OWN_VERSION` の表で 1.0 の本文に当てる**（`--version` か `--map` を付けたときはその指定に従う）（2026-11-30・PR 4497 で LICENSE と llms-full.txt の、PR 4498 で設計根拠の言い換えのずれが見つかった・読むだけで AIO 層を書き換えない）。小文字の `section 6.4` も拾う（`section N.M` の形だけ —— 章だけの「section 2 of the Copyright Act」は拾わない）。`--out` の file 名は path の `/` を `__` にする。
+`LICENSES/ACD-<版>.txt`（無ければ `-DRAFT.txt`）と外向きの文書を読むだけで、書き換えない。外向きの文書の一覧は Check 470b の `_OUTWARD470B` に ADOPTING と register を足したもの。**公開面**（`LICENSE`・`llms-full.txt`・`llms.txt`・`llms_well-known.txt`・`.well-known/llms.txt`・`README.md`・`index.html`）と設計根拠（`docs/architecture/acd-license-rationale.md`）・`LICENSES/OSI-APPROVAL-PLAN.md`・`LICENSES/README.md` も既定で読む。**冊が自分の版の番号で書かれているものは `OWN_VERSION` の表（file → 版）で当てる**（72 の仕分け・2026-11-30）: 設計根拠・1.0 の逐条リファレンス・review-responses の総論 / 条項別 / meta は 1.0。1.0 と 1.4 が混ざる冊（comparison・jurisdictions・against・against-2）は `both` —— 同じ番号の 1.0 と提出対象の本文を並べ、片方の版でだけ食い違う文を「版を名乗っていない」候補として読む。表に無い冊は提出対象で当てる。`--version` か `--map` を付けたときはその指定に従う（2026-11-30・PR 4497 で LICENSE と llms-full.txt の、PR 4498 で設計根拠の言い換えのずれが見つかった・読むだけで AIO 層を書き換えない）。小文字の `section 6.4` も拾う（`section N.M` の形だけ —— 章だけの「section 2 of the Copyright Act」は拾わない）。`--out` の file 名は path の `/` を `__` にする。
 
 ## Related
 
