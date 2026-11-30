@@ -626,7 +626,7 @@ else would plausibly reach for it.
 | No project, author, domain or URL appears in the licence body | `grep -icE "yokoi\|portfolio\|github\|https?://" LICENSES/ACD-1.4.txt` | **0** (the same in ACD-1.0, measured 2026-11-30) |
 | No placeholder or replaceable text in the operative clauses (`<year>`, `[name]`, templates) | `grep -cE "<[^>]+>\|\[year\]\|\[name\]\|YYYY" LICENSES/ACD-1.4.txt` | **1** (the same in ACD-1.0, measured 2026-11-30) — the only hit is §16.1's recommended-notice template *"Full text: &lt;location of this file&gt;"*, a blank the adopter fills in **their own notice**, not in the licence; the licence text itself is never edited. *(Corrected 2026-09-24: this row used `<[a-z]+>`, which cannot match a multi-word placeholder, and reported **0**. Our own `spdx.xml` marks that blank as an `<alt>` variable.)* |
 | Defined terms are generic role names, not identities | every term defined in the form `"…" means`, including a lower-case *the* (`grep -oE '"[A-Za-z][A-Za-z -]*" means' LICENSES/ACD-1.4.txt \| sort -u`) | **11** in ACD-1.4 — Computational Use, Contribution, Covered Rights, Dedication, Dedicator, Machine-Generated Material, Moral Rights, Reservation, Work, You, and *the Steward* (§16.5, a role defined for §16.4); 10 in ACD-1.0, which has no Steward. None names a person or project. *(Corrected 2026-11-30: this row listed 7, counting "Your" — which is construed, not defined — and leaving out Covered Rights, Moral Rights, Computational Use and Machine-Generated Material.)* |
-| The application declaration is a separate file | `LICENSE` carries `SPDX-License-Identifier: ACD-1.4` and the path `LICENSES/ACD-1.4.txt`, the generic instrument | Applied **by reference**, never by editing |
+| The application declaration is a separate file | `LICENSE` carries `SPDX-License-Identifier: ACD-1.4`, followed by `(LicenseRef-ACD-1.4 while not on the SPDX License List)`, and the path `LICENSES/ACD-1.4.txt`. For an actual SPDX field while unlisted, use `LicenseRef-ACD-1.4` (FAQ A10) | Applied **by reference**, never by editing |
 
 The practical consequence: adopting ACD-1.4 requires **no edit to the licence text at all**. That
 is a stronger form of reusability than licences that must be filled in with a name and a year,
@@ -645,8 +645,8 @@ and it is why the text is byte-identical for every adopter.
 None of these depend on anything about my project. Each is a gap that exists for the adopter
 regardless of who drafted the instrument.
 
-**A falsifiable test.** Copy `LICENSES/ACD-1.0.txt` into any unrelated repository, add a
-`LICENSE` file containing `SPDX-License-Identifier: ACD-1.0` and a pointer to the text, and the
+**A falsifiable test.** Copy `LICENSES/ACD-1.4.txt` into any unrelated repository, add a
+`LICENSE` file containing `SPDX-License-Identifier: LicenseRef-ACD-1.4` and a pointer to the text, and the
 adoption is complete. If any step required editing the licence body, the claim in this section
 would be false. It does not.
 
