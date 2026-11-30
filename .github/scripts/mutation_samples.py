@@ -436,8 +436,8 @@ _MUTATIONS_TAIL.append({
     "name": "Check 489: paraphrase_sheet の範囲の展開を両端だけに戻す —— 「Sections 4.1 to 4.6」が 4.1 と 4.6 だけになり、言い換えの表から中間の条が"
             "黙って落ちる (2026-11-30 まで 88 件・36 冊・中間の条 228・#4993 / #5005)。--self-test (doctest) が Check 489 の道具の一覧で毎回回る (#5001 の案)",
     "file": ROOT / ".github" / "scripts" / "paraphrase_sheet.py",
-    "find": 'lower <= tuple(map(int, k.split("."))) <= upper',
-    "replace": 'tuple(map(int, k.split("."))) in (lower, upper)',
+    "find": 'candidates = [k for k in known if a <= numeric(k) <= b]',
+    "replace": 'candidates = [k for k in known if numeric(k) in (a, b)]',
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
@@ -570,6 +570,20 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / ".github" / "scripts" / "checks_canon_config.py",
     "find": '        "Claude2Claude.md",\n',
     "replace": '        "Claude2Claude-renamed.md",\n',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 472: 条番号移行が小項目の空の行き先を親条で置き換える退行",
+    "file": ROOT / ".github/scripts/renumber_refs.py",
+    "find": "to = cmap[key] if key in cmap else cmap.get(m.group(\"num\"))",
+    "replace": "to = cmap.get(key) or cmap.get(m.group(\"num\"))",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 470: 読み合わせの小項目別の写像を条全体へ広げる — §5.2(a) に別の約束が混ざる退行",
+    "file": ROOT / ".github/scripts/paraphrase_sheet.py",
+    "find": "values = mapping[key] if key in mapping else mapping.get(key.split(\"(\")[0], [])",
+    "replace": "values = mapping.get(key.split(\"(\")[0], [])",
     "check": CHECK,
 })
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL

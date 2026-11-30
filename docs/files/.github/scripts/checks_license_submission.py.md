@@ -7,6 +7,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / doc
 
 # .github/scripts/checks_license_submission.py
 
+Check 472 は `renumber_refs.rewrite_regressions()` も呼び、版を名乗る参照、複合参照、文書内の節、引用を自動移行で壊さないことを検査する。正常な単独参照の変換も対照に含む。
+
 ## What
 
 **LICENSES/ のうち「審査者が直接受け取る面」だけを検査する consistency Check module。**
