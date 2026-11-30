@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -54,3 +54,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 ### For third parties / auditors
 
 本書は**結論を書いていない**。各節に「確立していないこと」があり、末尾に 4 点の限界（法的レビュー未了 / 問いの所在であって結論ではない / 法は動く / 訂正を歓迎）が明示されている。監査上は、この姿勢が `READY-TO-SUBMIT.md`「残る弱点」1 および想定問答 §4-A1 と一貫していることを見ればよい。
+
+## 2026-11-30 のドイツ約款規制の適用範囲
+
+BGB 310 条の適用区分を「309 条は消費者だけ」と縮めず、消費者が条項を導入した場合の提示の擬制の例外を復元した。counsel と法域の説明を揃え、当事者の立場と条項の導入者を確かめる問いに戻す。既存の写しにある要件と例外を再利用する。

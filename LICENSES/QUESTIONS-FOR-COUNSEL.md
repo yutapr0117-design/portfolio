@@ -818,12 +818,17 @@ conspicuousness asked of a disclaimer of warranty, which §13 answers by its cap
 
 ACD-1.4 (trials T82 and T102) now opens §14.1 with *"EXCEPT FOR ANY LIABILITY FOR WILFUL MISCONDUCT,
 GROSS NEGLIGENCE, DEATH, OR PERSONAL INJURY, IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE
-EXCLUDED, WHICH NOTHING IN SECTION 14 LIMITS,"*, following EUPL-1.2 §8. Our reading is that this keeps the exclusion standing in Germany
-if the Dedication is standard terms, because the excepted categories match those that German civil code
-section 309 no. 7 protects. Section 309 reaches only a recipient who is a consumer: section 310(1) says
-that section 309 does not apply to standard terms *"die gegenüber einem Unternehmer, einer juristischen
-Person des öffentlichen Rechts"* are used (`rounds/2026-11-16-bgb-305-310-gesetze-im-internet-snapshot.txt`),
-so against a business recipient only section 307 applies. Two points we cannot settle. Does tying the exception to what "applicable law does
+EXCLUDED, WHICH NOTHING IN SECTION 14 LIMITS,"*, following EUPL-1.2 §8. These excepted categories
+address those protected by German civil code section 309 no. 7 if that provision applies; they do not
+establish the validity of the remaining exclusion. Section 310(1) removes the direct application of
+section 309 to standard terms used against a business, a legal person under public law or a special
+fund under public law. This is not a statement that section 309 protects only consumers. Assessment
+under section 307 is a separate question. Section 310(3)(1)'s presumption that the business supplied
+the terms applies to business–consumer contracts and excepts terms introduced by the consumer.
+The relevant categories and exception are in `rounds/2026-11-16-bgb-305-310-gesetze-im-internet-snapshot.txt`
+and were rechecked against the [current section 310](https://www.gesetze-im-internet.de/bgb/__310.html)
+on 2026-11-30. Which party introduced ACD and in what capacity must therefore be established.
+Two points we cannot settle. Does tying the exception to what "applicable law does
 not permit" meet the transparency requirement of section 307(1), second sentence? And does EUPL's unconditional
 form, which leaves the licensor liable for these categories even where the law would let them be excluded,
 stand better, at the cost of more liability for adopters elsewhere? The texts we rely on are in
