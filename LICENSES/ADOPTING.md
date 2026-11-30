@@ -28,7 +28,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   limits that to uses after you apply ACD (errata [E96](ACD-1.0.errata-2.md)). Whether a claim that has already arisen
   can be given up this way is for the law where you would bring it; no lawyer has checked it. If you have a claim
   against someone who used the work before, take advice before you apply the text.
-- **You give up more patent rights than most licences ask.** The patent licence has no condition
+- **Check the claims and acts covered by your patent grant.** Section 8.1 addresses infringement caused by subject matter in the Work as you made it available. Section 8.4 separately addresses Computational Use and resulting data. The patent licence has no condition
   and you cannot terminate it under the Dedication (§8.2), and it reaches models and outputs that result from Computational Use of the
   work where the infringing feature results, in whole or in part, from the content of the work (§8.4). If you hold a patent on a method your work explains, read
   [FAQ A32](FAQ.md) before you apply it. Under ACD's wording, a claim you own is granted even if you have already
