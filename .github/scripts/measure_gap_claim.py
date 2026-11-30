@@ -129,14 +129,32 @@ _SELF_TEST = [
 
 
 def self_test() -> int:
+    import contextlib
+    import io
+    from unittest.mock import patch
     bad = []
     for text, family, want in _SELF_TEST:
         got = list(directions(text).get(family, {"(no sentence)": []}))
         if len(got) != 1 or not got[0].startswith(want):
             bad.append(f"{family}: expected '{want}…', got {got} for {text[:60]!r}")
+    corpus_cases = [([], None), ([("empty", " \n ")], None),
+                    ([("same", "first text"), ("same", "second text")], None),
+                    ([("wrapped", "machine\nlearning; text and\ndata mining")], {"machine learning": 1, "text and data mining": 1}),
+                    ([("hyphenated", "machine-\ngenerated material; this grant is not a fall-\nback.")], {"machine-generated": 1, "fallback": 1}),
+                    ([("no-match", "Ordinary permission for use.")], {"machine learning": 0, "machine-generated": 0})]
+    for rows, expected in corpus_cases:
+        with patch.object(sys, "argv", ["measure_gap_claim.py"]), \
+                patch.dict(main.__globals__, _corpus=lambda _argv: ("test corpus", rows)), \
+                contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
+            code = main()
+        if ((code == 0) != (expected is not None) or
+                any(not re.search(r"^  " + re.escape(term) + rf"\s+{count}\b", out.getvalue(), re.M)
+                    for term, count in (expected or {}).items())):
+            bad.append(f"corpus measurement: expected {expected}, got rc={code} for {rows!r}")
     for b in bad:
         print("FAIL:", b)
-    print(f"self-test: {len(_SELF_TEST) - len(bad)} / {len(_SELF_TEST)} sentences sorted as expected")
+    total = len(_SELF_TEST) + len(corpus_cases)
+    print(f"self-test: {total - len(bad)} / {total} direction and corpus checks passed")
     return 1 if bad else 0
 
 
@@ -181,6 +199,10 @@ def main() -> int:
     verbose = "--verbose" in sys.argv
     label, rows = _corpus(sys.argv)
     print(label)
+    ids = [lid for lid, _raw in rows]
+    if not rows or len(ids) != len(set(ids)):
+        print("ERROR: corpus is empty or contains duplicate identifiers; no measurement was made.", file=sys.stderr)
+        return 2
 
     hits: dict[str, list[str]] = {t: [] for t in TERMS}
     near_patent_output: list[str] = []
