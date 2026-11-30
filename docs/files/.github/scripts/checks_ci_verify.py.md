@@ -128,6 +128,7 @@ Check 489 は `_lib_draft_markers.py --self-test` の18対照も実行する。�
 
 - Check 489 は `sync_stated_counts.py --self-test-inputs` の19対照で、候補・読了・不利な事実・errataの必須入力が欠けたときにAS-OFや他の件数を書き換えず、正常な0読了・0未読や分冊の合計は同期することを毎回確かめる。
 Check 489 は `generate_gap_census.py --self-test` で12対照も回す。SPDX の索引と本文を同じ commit から取ること、取得元を確定できない場合に可変 URL へ戻らないことを、実ネットワークや実在の証拠キャッシュを使わずに確認する。
+Check489はgap比較の手読本文hashの対照も実行する。同じIDの本文変更、集合の追加・欠落、file欠落、不正な固定値を拒否し、同一本文は通す。外部取得や実censusの書換えは行わない。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
