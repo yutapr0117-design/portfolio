@@ -28,6 +28,7 @@ canonical-ref: LICENSES/ACD-1.5-GATE.md / .github/scripts/_lib_gate_pin.py
 
 ## Change impact
 
+- 比較元の全文は `submission_gate.frozen_text_problems` で `FROZEN.md` の FREEZE-DATA の一意の行と SHA-256 を照合してから切り出す。候補だけが正しくても、比較元が書き換わっていれば `--check` / `--out` とも止まる。
 - 印の sha の計算（`_lib_gate_pin._sha`）を変えたら、この道具の照合も同じ関数を使っているので一緒に変わる。
 
 ## Audience-specific notes

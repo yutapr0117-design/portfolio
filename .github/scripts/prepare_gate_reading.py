@@ -76,6 +76,12 @@ def main(argv: list[str]) -> int:
         return 1
     prev_v = submission_target_version(ROOT / "LICENSES")
     prev = ROOT / "LICENSES" / f"ACD-{prev_v}.txt"
+    # previous も読みの結論を決める入力である。候補の印だけでは、凍結した比較元の書き換わりは見えない。
+    from submission_gate import frozen_text_problems
+    baseline_bad = frozen_text_problems(f"ACD-{prev_v}", (ROOT / "LICENSES" / "FROZEN.md").read_text(encoding="utf-8"))
+    if baseline_bad:
+        print("STOP: 比較元の凍結本文を確認できない:\n  " + "\n  ".join(baseline_bad))
+        return 1
     changes = ROOT / "LICENSES" / f"CHANGES-ACD-{v}.txt"
     files = {"previous.txt": below_rule(prev.read_text(encoding="utf-8")),
              "candidate.txt": below_rule(d.read_text(encoding="utf-8")),
@@ -90,7 +96,7 @@ def main(argv: list[str]) -> int:
         return 1
     if "--check" in argv:
         print(f"OK: ACD-{v} の門はいま読める (previous = ACD-{prev_v} の区切り線より下・candidate = {d.name} の区切り線より下・"
-              f"listed-changes = {changes.name}・印と一致)。--out <空の dir> で書く")
+              f"listed-changes = {changes.name}・印と一致・比較元の全文は FREEZE-DATA と一致)。--out <空の dir> で書く")
         return 0
     if "--out" not in argv or argv.index("--out") + 1 >= len(argv):
         print("STOP: --out <空の dir> が要る")
