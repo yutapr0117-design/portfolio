@@ -457,6 +457,8 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 倒れるのではなく、その責任だけが法の認める範囲に戻る。これは §15 の可分性（severability）と
 同じ考え方で、**一部が効かない法域でも instrument 全体は生き残る**ように組んである。
 
+**Application (ACD-1.4).** The Dedicator asserts a covered patent contrary to §8.6 and invokes the general limitation of liability. Does §14 answer every damages question in its favour? Section 14.2 excludes liability for assertion or exercise in breach of specified covenants from the limitation, expressly listing §8.6. The carve-out removes that contractual limit. It does not determine breach, loss or the remedy available in a jurisdiction. [§14.2](ACD-1.4.txt#L594-L599)
+
 ### A25. 研究・教育で使いたい。引用は要るのか、論文やデータセットに含めてよいか
 
 **ライセンス上は何も要らない。ただし学術の作法は別の体系である。** ここを混ぜると誤る。
