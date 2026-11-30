@@ -115,8 +115,7 @@ narrow band where those assumptions fail together.
 
 1. **Check that you hold the rights.** Your employer may hold them ([FAQ A20](FAQ.md)).
    If other people contributed, read [FAQ A13](FAQ.md).
-2. **Copy the text unchanged.** Use the version named in this repository's root
-   [`LICENSE`](../LICENSE), which is the latest fixed version we apply ourselves. The header above
+2. **Copy the text unchanged.** For the version used here, copy the [frozen ACD-1.4 text](ACD-1.4.txt). Record that version in your notice. The [root declaration](../LICENSE) identifies what this repository uses and may change for later releases. The header above
    the dividing line describes this repository's file and is not part of the Dedication (§1.1), so
    your copy may leave it out.
 3. **Add the notice** from §16.1 of that text, with the location of your copy. If you only place the licence
