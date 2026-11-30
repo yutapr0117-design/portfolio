@@ -64,8 +64,11 @@ def load() -> list[dict]:
             head, _, body = raw.partition("\n\n")
             try:
                 when = email.utils.parsedate_to_datetime(header(head, "Date"))
-                when = when.replace(tzinfo=None) if when else None
-            except (TypeError, ValueError):
+                if when:
+                    if when.tzinfo is None:
+                        when = when.replace(tzinfo=datetime.timezone.utc)
+                    when = when.astimezone(datetime.timezone.utc)
+            except (TypeError, ValueError, IndexError, OverflowError):
                 when = None
             own = "\n".join(l for l in body.splitlines() if not l.lstrip().startswith(">"))
             messages.append({"sender": header(head, "From").split("(")[0].strip().lower(),
@@ -77,6 +80,8 @@ def load() -> list[dict]:
 
 
 def main() -> int:
+    if sys.argv[1:] == ["--self-test"]:
+        return self_test()
     messages = load()
     if not messages:
         print(f"No archive messages in {CACHE}. Set DOSSIER_ARCHIVE_CACHE.")
@@ -103,7 +108,7 @@ def main() -> int:
             unresolved += 1
             continue
         resolved += 1
-        m0 = min(src, key=lambda m: m["when"] or datetime.datetime.max)
+        m0 = min(src, key=lambda m: m["when"] or datetime.datetime.max.replace(tzinfo=datetime.timezone.utc))
         for later in by_thread.get(m0["thread"], []):
             if later is m0 or later["sender"] != m0["sender"] or not later["when"] or not m0["when"]:
                 continue
@@ -117,12 +122,46 @@ def main() -> int:
                 seen.add(key)
                 hits += 1
                 ctx = " ".join(later["own"][max(0, r.start() - 160):r.end() + 160].split())
-                print(f"\n## {m0['name']} / {later['when']:%Y-%m-%d %H:%M} / {m0['subject'][:70]}")
+                print(f"\n## {m0['name']} / {later['when']:%Y-%m-%d %H:%M} UTC / {m0['subject'][:70]}")
                 print(f"- quoted in: {where}")
                 print(f"- quoted text: {q[:150]}")
                 print(f"- later ({days:.1f} days): ...{ctx}...")
     print(f"\n# quotes resolved to a message: {resolved} / not resolved: {unresolved} / candidates: {hits}")
     print("# A candidate is for a person to read. No candidate is not proof of no retraction.")
+    return 0
+
+
+def self_test() -> int:
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    quote = "The original claim contains enough words to locate reliably"
+    def message(date, body):
+        return ("From author at example.org Mon Nov 30 00:00:00 2026\n"
+                "From: author at example.org (Author)\nDate: " + date +
+                "\nSubject: Example review\n\n" + body + "\n\n")
+    cases = [
+        ("later instant", "Mon, 30 Nov 2026 13:00:00 +0900", "Mon, 30 Nov 2026 06:00:00 +0000", 1),
+        ("earlier instant", "Mon, 30 Nov 2026 04:00:00 +0000", "Mon, 30 Nov 2026 12:00:00 +0900", 0),
+        ("45 days inclusive", "Thu, 15 Oct 2026 13:00:00 +0900", "Sun, 29 Nov 2026 04:00:00 +0000", 1),
+        ("outside 45 days", "Thu, 15 Oct 2026 13:00:00 +0900", "Sun, 29 Nov 2026 04:00:01 +0000", 0),
+        ("missing timezone", "Mon, 30 Nov 2026 04:00:00", "Mon, 30 Nov 2026 05:00:00 +0000", 1),
+        ("unreadable date", "unknown", "Mon, 30 Nov 2026 05:00:00 +0000", 0),
+    ]
+    for label, first, later, expected in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            Path(directory, "license-review-2026-November.txt").write_text(
+                message(first, quote) + message(later, "I stand corrected."), encoding="utf-8")
+            with patch.dict(main.__globals__, CACHE=directory, collect_quotes=lambda root: {quote: {"LICENSES/against.md:1"}}), \
+                    patch.object(sys, "argv", ["find_quote_retractions.py"]), \
+                    contextlib.redirect_stdout(io.StringIO()) as output:
+                main()
+            if f"/ candidates: {expected}\n" not in output.getvalue():
+                raise SystemExit(f"self-test failed: {label}")
+            if expected and " UTC /" not in output.getvalue():
+                raise SystemExit("self-test failed: output does not identify the UTC timestamp")
+    print(f"self-test: {len(cases)} passed")
     return 0
 
 
