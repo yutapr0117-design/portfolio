@@ -28,6 +28,8 @@ sha256・当てる ACD の版と条を書く。
 
 ## Constraints
 
+写し・mirror・在庫表を書いた後の `git add` または `sync_stated_counts.py --apply` が失敗したら終了コード 1 で止め、完了とは表示しない。途中の成果物は削除せず、そのパスと、stage や派生値の変更が残りうることを表示する。`git diff` と `git diff --cached` を確認して失敗した後処理を直し、verify を回す。Check 489 が成功・同期失敗・stage 失敗・dry-run の4対照を実行する。
+
 WebFetch 経路はモデルを通した逐語の片、PDF 経路は手元で取り出したテキスト層を保存する。どちらもバイト単位の原資料の写しではないので、選んだ経路をヘッダの Form と mirror に記し、sha256 は写しの本文の hash で原文の hash ではないと明記する。1,000 行を越える写しは止まる（Check 365）。
 
 ## Change impact
