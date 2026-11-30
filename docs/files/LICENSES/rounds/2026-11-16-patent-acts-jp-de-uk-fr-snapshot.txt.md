@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+同じ物を製造・輸入する事例で、各国の法令がどの行為を捉えるかを先に比較する。次に、その行為で侵害される請求項を Dedicator が許諾できるか、§2.3(a)・(b) のどちらが届くかを調べる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-patent-acts-jp-de-uk-fr-snapshot.txt#L18-L47)。草案で対照する箇所は [1.5草案 §1.7](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L92-L96) ／ [1.5草案 §2.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L150-L168)。 [発行元の資料](https://www.gesetze-im-internet.de/patg/__9.html)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
