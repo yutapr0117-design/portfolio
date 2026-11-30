@@ -438,11 +438,18 @@ though it names no right beyond that list; a full-text scan of the 141 approved 
 [`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md).) Two differences remain, and they are the ones
 that matter here. First, CAL-1.0 §3.1 opens *"Conditioned on compliance with section 4"*, and
 §4 carries attribution, source-availability and Recipient-Data obligations; ACD-1.0 imposes no
-condition of any kind (4.3, 10.1). Second, CAL-1.0 §3.2(a) states that the Licensor *"does not
-grant any patent license for claims that are only infringed due to … the combination of the
-Work as provided by Licensor, directly or indirectly, with any other component"* — a trained
-model is such a combination, so the patent grant stops before the artefact ACD-1.0 Section 8.4
-is written to reach.
+condition of any kind (4.3, 10.1). Second, [CAL-1.0 §3.1(b)](https://opensource.org/license/CAL-1.0)
+limits its patent permission to licensable claims embodied in the Work as distributed by the
+Licensor, and §3.2(a) excludes claims infringed only because of modification or combination with
+another component. **That is a claim-specific limit, not an exclusion of every trained model.**
+Calling a result a model does not establish that the alleged claim is infringed only because of
+such a modification or combination. Nor does passing that limit by itself establish coverage:
+the grant's own scope and the Work/Modified Work definition (§2.1) still have to be applied.
+For the submission candidate, ACD-1.4 §8.4 expressly names computational results but also limits
+each claim to an infringing feature resulting, in whole or in part, from the Work's content.
+The comparison therefore turns on the particular claim and acts, not on a categorical assertion
+that CAL's patent grant stops before models. CAL's Section 4 conditions remain a separate
+stated difference.
 
 **Closest on "a patent grant that reaches things made from the work": CERN-OHL-P-2.0**
 (and its S and W variants, which share the definition). **This is the comparison that most

@@ -35,7 +35,7 @@ machine learning が **0 件**）。**その caveat は我々自身が同じ節�
 | **Apache-2.0 §2** | *"**copyright license** to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work"* | **明示的に copyright license である** |
 | **Apache-2.0 §3** | *"patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer **the Work**"*、かつ *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with **the Work**"* | **Work に限定。** 訓練で生じたモデル・出力には届かない |
 | **CAL-1.0 §3.1(a)** | *"Take any action with the Work that would infringe the **non-patent intellectual property laws of any jurisdiction**"* | **非特許 IP 全般に及ぶ** ——**database 権にも届く。ただし §3.1 は「§4 の遵守を条件とする」** |
-| **CAL-1.0 §3.1(b)/§3.2(a)** | claims *"embodied in the Work as distributed by Licensor"*、かつ **combination で初めて侵害されるクレームは明示的に除外** | **モデル（＝他要素との結合）には届かない** |
+| **CAL-1.0 §3.1(b)/§3.2(a)** | claims *"embodied in the Work as distributed by Licensor"*、かつ **変更・他要素との結合だけで初めて侵害される請求項は除外** | **モデルという分類だけでは全請求項が外れるとは言えない**。§3.1(b) の付与と §3.2(a) の除外を請求項・行為ごとに当てる（2026-11-30 訂正・[公式本文](https://opensource.org/license/CAL-1.0)） |
 
 ### そこから出る gap —— 1 文で述べられる
 
@@ -46,7 +46,7 @@ machine learning が **0 件**）。**その caveat は我々自身が同じ節�
 **3 つのうち 2 つまでは存在する。**
 
 - **条件ゼロで広い**（0BSD / MIT-0 / Unlicense）——しかし **grant は著作権の語彙で書かれ、特許が無い。**
-- **非著作権の権利に届く**（CAL-1.0）——しかし **条件が重く**、**特許は結合を明示的に除外する。**
+- **非著作権の権利に届く**（CAL-1.0）——しかし **条件が重く**、**特許は変更・他要素との結合だけで初めて侵害される請求項を除く**。モデル全体を一律に除外する条文ではない。
 - **特許がある**（Apache-2.0）——しかし **copyright license と自称し**、**特許は Work に限定される。**
 
 **ACD はこの 3 つを同時に満たす**（§1.5 が Covered Rights に sui generis database 権を含め、
