@@ -295,6 +295,13 @@ def run(ctx):
         _target_version_470c(ROOT, check)
         from _lib_quotation_faces import declared_faces_470d  # 本体は _lib_quotation_faces (2026-11-30 に移した)
         declared_faces_470d(ROOT, check, _OUTWARD470B)
+        # 読み合わせの道具が範囲の中間条を落とし、小項目を条全体へ広げていた。
+        # 内容の正しさは判定せず、読む材料を欠かさない抽出・写像だけを回帰検査する。
+        from paraphrase_sheet import reference_regressions
+        _ref470 = reference_regressions()
+        check(not _ref470,
+              "Check 470: 読み合わせの条番号は範囲の中間条と小項目別の行き先を保持する",
+              f"Check 470: 読み合わせの参照抽出・写像の回帰: {_ref470}", blocking=True)
     else:
         # 対象が無いのに黙って skip しない (2026-11-02): 改名・移動を正しく済ませると他の Check は全部緑のまま、
         # ここだけが OK も ERROR も出さずに消える (460 / 469 で踏んだ形)。

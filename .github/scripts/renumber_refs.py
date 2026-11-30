@@ -29,11 +29,16 @@ if sys.version_info < (3, 10):
     sys.exit(1)
 
 ROOT = Path(__file__).resolve().parents[2]
-NUMBER = r"\d{1,2}\.\d{1,2}(?![\dA-Za-z]|\.\d)"
-REF = re.compile(r"(?P<head>§\s?|[Ss]ections?\s)(?P<num>" + NUMBER + r")(?P<sub>\([a-z]\))?"
-                 r"(?P<more>(?:\s*(?:[,、・/]\s*(?:and|or)?|and|or|to|through|[〜～–—-])\s*"
-                 r"(?:(?:§|[Ss]ections?)\s*)?" + NUMBER + r"(?:\([a-z]\))?)+)?")
+TOKEN = r"\d{1,2}\.\d{1,2}(?:\([a-z]\))?(?![0-9A-Za-z]|\.\d|\()"
+ATOM = r"(?:" + TOKEN + r"|\([a-z]\)(?![0-9A-Za-z(]))"
+REF = re.compile(r"(?P<head>§\s*|[Ss]ections?\s+)(?P<num>\d{1,2}\.\d{1,2})(?P<sub>\([a-z]\))?"
+                 r"(?![0-9A-Za-z]|\.\d|\()(?P<more>(?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|to\b|through\b|〜|～|–|—|-|/)"
+                 r"\s*(?:§\s*|[Ss]ections?\s+)?" + ATOM + r")+)?")
 FILE_BEFORE = re.compile(r"\.md(?:#[^\s`)]*)?`?\]?\)?\s*$")
+DOC_TOKEN = r"\d+(?:\.\d+)*(?:\([a-z]\))?(?![0-9A-Za-z]|\.\d|\()"
+DOC_REFS = re.compile(r"\.md(?:#[^\s`)]*)?`?\]?\)?\s*(?:§{1,2}\s*|[Ss]ections?\s+)" + DOC_TOKEN
+                      + r"(?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|to\b|through\b|〜|～|–|—|-|/)"
+                      r"\s*(?:§{1,2}\s*|[Ss]ections?\s+)?(?:" + DOC_TOKEN + r"|\([a-z]\)(?![0-9A-Za-z(])))*")
 OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
                    r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)"
                    r"(?:[- ]v?\d+(?:\.\d+)*)?[^§.。|]{0,12}$")
@@ -41,7 +46,7 @@ FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}
 SELF = re.compile(r"^[^.。]{0,6}(?:above|below|of this (?:file|document|page)|上記|前述|後述|以下|この文書|本書)")
 # 版の名乗り: ACD-1.4 / 1.0 の / 1.0 §… / 1.0's / in 1.3 / ACD-1.0 to ACD-1.4。文の切れ目 (。 . ; | と改行) までしか効かない
 VERSION = re.compile(r"(?:ACD-1\.\d|(?<![\d.§])1\.\d(?=\s*(?:の|は|で|から|まで|§|'s|'s|草案|draft|\)|,| §| to| and| Section)))")
-BREAK = re.compile(r"[。;|]|(?<=[a-z)])\.\s")
+BREAK = re.compile(r"[。;|]|(?<=[a-z)])\.\s|\n[ \t]*\n|\n(?=[ \t]*(?:#{1,6}\s|[-*+]\s|\d+[.)]\s))")
 
 
 def load_map(prev: str, cur: str) -> dict[str, list[str]]:
@@ -67,7 +72,33 @@ def load_map(prev: str, cur: str) -> dict[str, list[str]]:
 
 
 def spans_to_skip(line: str) -> list[tuple[int, int]]:
-    return [m.span() for m in re.finditer(r'\*"[^"]*"\*|`[^`]*`|"[^"]{20,}"|“[^”]*”', line)]
+    """先に fence 全体を取る。長い閉じ fence と、未閉じの EOF までを含む。"""
+    fences, opened, offset = [], None, 0
+    for raw in line.splitlines(keepends=True):
+        content = raw.rstrip("\r\n")
+        if opened:
+            start, fence = opened
+            if re.fullmatch(r"[ \t]*" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}[ \t]*", content):
+                fences.append((start, offset + len(raw)))
+                opened = None
+        else:
+            m = re.match(r"[ \t]*(`{3,}|~{3,})(.*)$", content)
+            if m and (m[1][0] == "~" or "`" not in m[2]):
+                opened = (offset, m[1])
+        offset += len(raw)
+    if opened:
+        fences.append((opened[0], len(line)))
+    spans, start = list(fences), 0
+    inline = re.compile(r'\*"[^"]*"\*|(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|"[^"]{20,}"|“[^”]*”')
+    for a, b in [*fences, (len(line), len(line))]:
+        spans.extend((start + m.start(), start + m.end()) for m in inline.finditer(line[start:a]))
+        start = b
+    return sorted(spans)
+
+
+def document_reference(line: str, match: re.Match) -> bool:
+    """文書の参照列では、先頭が長い節番号でも後続の条番号を ACD へ移さない。"""
+    return any(m.start() <= match.start() < m.end() for m in DOC_REFS.finditer(line))
 
 
 def external_reference(line: str, match: re.Match) -> bool:
@@ -98,7 +129,8 @@ def external_reference(line: str, match: re.Match) -> bool:
     """
     before = line[max(0, match.start() - 80):match.start()]
     after = line[match.end():match.end() + 40]
-    return bool(FILE_BEFORE.search(before) or OTHER.search(before) or FOREIGN.search(before) or SELF.search(after))
+    return bool(document_reference(line, match) or FILE_BEFORE.search(before)
+                or OTHER.search(before) or FOREIGN.search(before) or SELF.search(after))
 
 
 def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tuple[int, int]]) -> tuple[str, list[str]]:
@@ -121,23 +153,50 @@ def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tupl
     return ("one", uniq) if len(uniq) == 1 else ("many", uniq)
 
 
+def rewrite(text: str, cmap: dict[str, list[str]]) -> tuple[str, Counter, list[tuple[int, str, str]]]:
+    """折り返しを文脈の境界にせず、引用・版つき参照・複合参照をまとめて保護する。"""
+    n, edits, unresolved = Counter(), [], []
+    skip = spans_to_skip(text)
+    for m in REF.finditer(text):
+        kind, to = classify(text, m, cmap, skip)
+        n[kind] += 1
+        if kind == "one":
+            edits.append((m.start("num"), m.end("sub") if m.group("sub") else m.end("num"), to[0]))
+        if kind in ("many", "gone"):
+            unresolved.append((text.count("\n", 0, m.start()) + 1, kind, m.group(0)))
+    for a, b, replacement in reversed(edits):
+        text = text[:a] + replacement + text[b:]
+    return text, n, unresolved
+
+
+def rewrite_regressions() -> list[str]:
+    """安全に自動変更できる単独参照と、保護すべき実際の文脈を対で検査する。"""
+    cmap = {"2.7": ["6.1"], "8.2": ["4.1"], "8.4": ["2.3(b)"], "5.2": ["5.1"], "5.2(c)": []}
+    protected = ["§2.71", "§2.7(a)(ii)", "§8.2–8.4", "§8.2 or §8.4", "Sections 8.2 and\n8.4",
+                 "§5.2(a)–(c)", "§5.2(a), (b), and (c)", "See [memo](memo.md#section) §2.7",
+                 "ACD-1.0\n§8.4", "See `other.md` §2.7", "OSD §2.7", "~~~text\n§8.4\n~~~", "§5.2(c)",
+                 "```markdown\n`§2.7`\n```", "~~~text\n§2.7\n~~~~", "~~~text\n§2.7",
+                 "````text\n§2.7\n```\n§8.4", "```text\n§2.7", "`` `§2.7` ``",
+                 "See [memo](memo.md) §1.206 and §2.7.", "See `memo.md#part` Sections 1.206 to §2.7.",
+                 "See memo.md §1.206, §1.207, and\n§2.7."]
+    bad = [s for s in protected if rewrite(s, cmap)[0] != s]
+    for text, expected in [("§2.7 applies.", "§6.1 applies."),
+                           ("ACD-1.0 §8.4.\n\n§2.7 applies.", "ACD-1.0 §8.4.\n\n§6.1 applies."),
+                           ("```text\n§2.7\n````\n§2.7 applies.", "```text\n§2.7\n````\n§6.1 applies."),
+                           ("See [memo](memo.md) §1.206. §2.7 applies.", "See [memo](memo.md) §1.206. §6.1 applies.")]:
+        if rewrite(text, cmap)[0] != expected:
+            bad.append(text)
+    if rewrite("§5.2(c)", cmap)[1]["gone"] != 1:
+        bad.append("empty subclause mapping must remain gone")
+    return bad
+
+
 def run(path: Path, cmap: dict[str, list[str]], apply: bool) -> Counter:
-    n, out = Counter(), []
-    for i, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
-        skip, edits = spans_to_skip(line), []
-        for m in REF.finditer(line):
-            kind, to = classify(line, m, cmap, skip)
-            n[kind] += 1
-            if kind == "one":
-                edits.append((m.start("num"), m.end("sub") if m.group("sub") else m.end("num"), to[0]))
-            if kind in ("many", "gone"):
-                print(f"  {path.name}:{i} [{kind}] §{m.group('num')}{m.group('sub') or ''} → {' / '.join('§' + t for t in to) or '—'}  "
-                      f"…{line[max(0, m.start() - 40):m.end() + 30].strip()}…")
-        for a, b, t in reversed(edits):
-            line = line[:a] + t + line[b:]
-        out.append(line)
+    out, n, unresolved = rewrite(path.read_text(encoding="utf-8"), cmap)
+    for line, kind, ref in unresolved:
+        print(f"  {path.name}:{line} [{kind}] {ref} (対応表と文の両方を読んで決める)")
     if apply and n["one"]:
-        path.write_text("\n".join(out), encoding="utf-8")
+        path.write_text(out, encoding="utf-8")
     print(f"{path.name}: one {n['one']}{' (書き換えた)' if apply and n['one'] else ''}・many {n['many']}・gone {n['gone']}・"
           f"versioned {n['versioned']}・quoted {n['quoted']}")
     return n
