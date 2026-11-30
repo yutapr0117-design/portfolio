@@ -16,7 +16,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from verify_dossier_quotations import (  # noqa: E402
-    CACHE, load_sources, norm, paragraph_quotes, paragraph_text, present, quote_occurrences)
+    CACHE, decoded_mail_body, load_sources, norm, paragraph_quotes, paragraph_text, present, quote_occurrences)
 
 
 def _history(root, *args):
@@ -289,7 +289,7 @@ def attribution(root="."):
     # 通の id と返信の連なり (2026-12-01・cb の案): 「先に別の差出人の通に在る」の判定で、Date のずれで順が入れ替わる組を落とすため
     def _ids(v):
         return set(re.findall(r"<[^<>\s]+>", v or ""))
-    msgs = [(who(cds.field(h, "From")), cds._when(cds.field(h, "Date")), norm(own_plus(b)),
+    msgs = [(who(cds.field(h, "From")), cds._when(cds.field(h, "Date")), norm(own_plus(decoded_mail_body(h, b))),
              cds.field(h, "Message-ID").strip(), _ids(cds.field(h, "In-Reply-To")) | _ids(cds.field(h, "References")))
             for _p, h, b in cds.messages()]
     print(f"通 {len(msgs)} 件 (cache {CACHE})")

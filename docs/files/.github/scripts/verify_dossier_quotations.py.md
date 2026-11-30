@@ -80,6 +80,7 @@ python3 .github/scripts/verify_dossier_quotations.py --fetch   # 不足月を導
 `--rounds` の保存済み通も `_lib_mbox_envelope.ENVELOPE` で分け、通常アドレス・Mailman形式・時差・水平空白・CRLFの違いで複数通を一通へ畳まない。一致した範囲の直後も同じ封筒の形で確かめる。引用元の真正性・完全性や取得範囲の全数を、この形から証明しない。
 - `paragraph_quotes(..., positions=True)` は引用の開始位置を保持する。履歴の帰属を照合する側は、同文の最初の出現を `find` して日付・版を取り違えない。
 - `rounds/README.md` と INVENTORY の内部説明は外部の引用元に含めない。`--self-test-sources` を Check 489 で実行し、在庫の説明・引用そのもの・実資料・自分の地の文を分ける。
+比較用の正規化は、plain textの`=XX`を消したり軟改行と推測して語を結合したりしない。引用文・凍結本文にも同じ関数を使うため、符号化した否定語の削除やliteralの読み替えは偽の一致を作る。取得元の通にMIME宣言がある場合だけtext/plain本文を復号してから照合する。宣言の無い取得断片は推測で復号せず、確認できない引用として残す。不正なbase64や不一致のcharsetは停止する。本文や既存の確認manifestは書き換えない。
 
 - **CI に入れない（意図的）。** 検証に外部アーカイブの取得が要り、CLAUDE.md §7 が
   「自動監視は CI に入れない（外部フォーラムの定期取得は壊れやすい）」と定めている。
