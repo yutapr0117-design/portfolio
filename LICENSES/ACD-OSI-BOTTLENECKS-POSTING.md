@@ -194,7 +194,7 @@ and very legalese, **is appropriate**"*。**境界は「補助か、代筆か」
    根拠は steward 自身の 2026-09-14 の手紙（**2026-09-15 から `rounds/` に逐語で在った**）:
    *"**I then told the AI that I wanted my own license to aim for external approval** … I did not
    begin by writing a detailed legal specification myself … **I gave the goal, and the AI generated
-   and developed the license**"*。**「人間は存在を後から知った」の対象は 3 段目**（`against.md` #216 で訂正済み。名称 `ACD-1.0`・
+   and developed the license**"*（太字は我々）。**「人間は存在を後から知った」の対象は 3 段目**（`against.md` #216 で訂正済み。名称 `ACD-1.0`・
    一般化された成果物・提出パケット・レビュー基盤）**であって、ライセンスを持つという判断ではない。**
    **B14 の記述・提出パケット・入口ページはこの切り分けで統一してある**（オーナー明示・2026-09-23）。
    **⚠ この行は 2026-09-22 まで、解消済みの齟齬を現在形で述べていた。**

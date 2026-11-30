@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-meta.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -21,7 +21,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 ### Q10. これは LLM に書かせたライセンスではないのか
 
-**この指摘はほぼ確実に来る。しかも実態は指摘より踏み込んでいる。** リポジトリが公然と「AI が実装し、人間は制御と監査のみ」と述べているとおり、**本文は AI が主体となって起草した**。**人間は条文を書いておらず、法的構造の具体化も AI が担った。****ただし、ライセンスを持つという判断と、その上位の方向づけは人間のものである** —— steward 本人の言葉（2026-09-14・`rounds/2026-09-15-offlist-nick-vidal-round3.txt`）: *"Another AI told me about custom licenses and the possibility of creating one. **I then told the AI that I wanted my own license to aim for external approval.** I did not begin by writing a detailed legal specification myself. I did not provide a large list of initial legal requirements. **I gave the goal, and the AI generated and developed the license** inside the same delegated operating model used by the repository."* **したがって順序は 3 段である** —— **人間発の目的・上位設計 → AI による具体的な法的設計と起草 → 委任下の自走による発展・一般化。****`ACD-1.0` という名称・一般化された成果物・提出パケット・レビュー基盤は 3 段目で形になったもので、人間がその具体的な状態を後から認識したのはそちらである**（`against.md` #216）。**人間はリポジトリを見ていない**（自走運用ゆえ、届くのは要約であってファイルではない）。**ただしライセンスは例外で、送付前に全文を読んで理解している。** 人間がしたのは —— **自分の作品に適用されていることを受け入れ、残すと決め、読み、助言に従って出し、責任を引き受けた**ことである。**読んでいないものを出したのではなく、書いていないものを出した。****隠す選択肢は存在しない**（隠して発覚した時点で、議論はテキストの是非を離れる）。
+**この指摘はほぼ確実に来る。しかも実態は指摘より踏み込んでいる。** リポジトリが公然と「AI が実装し、人間は制御と監査のみ」と述べているとおり、**本文は AI が主体となって起草した**。**人間は条文を書いておらず、法的構造の具体化も AI が担った。****ただし、ライセンスを持つという判断と、その上位の方向づけは人間のものである** —— steward 本人の言葉（2026-09-14・`rounds/2026-09-15-offlist-nick-vidal-round3.txt`）: *"Another AI told me about custom licenses and the possibility of creating one. **I then told the AI that I wanted my own license to aim for external approval.** I did not begin by writing a detailed legal specification myself. I did not provide a large list of initial legal requirements. **I gave the goal, and the AI generated and developed the license** inside the same delegated operating model used by the repository."*（太字は我々） **したがって順序は 3 段である** —— **人間発の目的・上位設計 → AI による具体的な法的設計と起草 → 委任下の自走による発展・一般化。****`ACD-1.0` という名称・一般化された成果物・提出パケット・レビュー基盤は 3 段目で形になったもので、人間がその具体的な状態を後から認識したのはそちらである**（`against.md` #216）。**人間はリポジトリを見ていない**（自走運用ゆえ、届くのは要約であってファイルではない）。**ただしライセンスは例外で、送付前に全文を読んで理解している。** 人間がしたのは —— **自分の作品に適用されていることを受け入れ、残すと決め、読み、助言に従って出し、責任を引き受けた**ことである。**読んでいないものを出したのではなく、書いていないものを出した。****隠す選択肢は存在しない**（隠して発覚した時点で、議論はテキストの是非を離れる）。
 
 > **English:**
 >
@@ -549,7 +549,7 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 - **🔴 そしてその訂正も足りていなかった（2026-09-23・`against.md` #216）。** 2026-09-14 の
   steward の手紙 —— **2026-09-15 から `rounds/` に逐語で在った** —— は
   *"I then told the AI that I wanted my own license to aim for external approval … **I gave the
-  goal, and the AI generated and developed the license**"* と述べており、**我々が公開していた
+  goal, and the AI generated and developed the license**"*（太字は我々） と述べており、**我々が公開していた
   「『ライセンスを作る』という判断自体、人間は出していない」「人間は存在を後から知った」は（**訂正済みの旧文・#216**）
   誤りだった。** **一次資料を 8 日間持ったまま、それと矛盾する文を提出パケットに載せていた。**
   現行は 3 段（**人間発の目的・上位設計 → AI による具体的な法的設計と起草 → 委任下の自走に
