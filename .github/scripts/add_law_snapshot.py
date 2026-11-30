@@ -114,6 +114,43 @@ def article_in_heading(article: str, heading: str) -> bool:
     pattern = r"(?<![" + number_chars + r"の.\-])" + spaced(identifier) + tail
     return re.search(pattern, haystack) is not None
 
+
+def verbatim_line_count(part: str) -> int:
+    r"""注記以外の、閉じた非空の引用が含む行数。引用符だけを逐語の片と数えない。
+
+    >>> verbatim_line_count('"A complete quotation."')
+    1
+    >>> verbatim_line_count('""')
+    0
+    >>> verbatim_line_count('"')
+    0
+    >>> verbatim_line_count('「」')
+    0
+    >>> verbatim_line_count('“Quoted words.”')
+    1
+    >>> verbatim_line_count('「引用した言葉」')
+    1
+    >>> verbatim_line_count('"first line\nsecond line"')
+    2
+    >>> verbatim_line_count('(Note) "Explanation only."')
+    0
+    >>> verbatim_line_count('「  」')
+    0
+    >>> verbatim_line_count('"First."\n「Second.」')
+    2
+    """
+    text = "\n".join("" if re.match(r"^\s*(?:（注）|\(Note\))", line) else line for line in part.split("\n"))
+    lines = set()
+    for pattern in (r'"([^"]*)"', r"「([^」]*)」", r"“([^”]*)”"):
+        for match in re.finditer(pattern, text):
+            quote = match.group(1)
+            if not any(char.isalnum() for char in quote):
+                continue
+            first = text.count("\n", 0, match.start(1))
+            lines.update(first + i for i, line in enumerate(quote.split("\n")) if line.strip())
+    return len(lines)
+
+
 def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
@@ -159,12 +196,12 @@ def main(argv: list[str]) -> int:
         return 1
     NOTE = re.compile(r"^\s*(?:（注）|\(Note\))")
     parts = DIV.split(body)[2::2]
-    verb_lines = sum(1 for part in parts for ln in part.split("\n") if re.search(r"「|\"|“", ln) and not NOTE.match(ln))
+    quote_lines = [verbatim_line_count(part) for part in parts]
+    verb_lines = sum(quote_lines)
     note_lines = sum(1 for part in parts for ln in part.split("\n") if NOTE.match(ln))
-    empty = [h for h, part in zip(heads, parts)
-             if not any(re.search(r"「|\"|“", ln) and not NOTE.match(ln) for ln in part.split("\n"))]
+    empty = [h for h, count in zip(heads, quote_lines) if not count]
     if empty:
-        print(f"STOP: 逐語の片 (「」か \"…\") が無い区切り: {empty} —— 道具が要約した条は置かず、外したと Form に書く")
+        print(f"STOP: 閉じた非空の逐語の片 (「…」か \"…\") が無い区切り: {empty} —— 道具が要約した条は置かず、外したと Form に書く")
         return 1
     clauses = sorted(set(o.clauses), key=lambda x: tuple(map(int, re.findall(r"\d+", x))))
     # 凍結した版の草案 (1 行目に HAS BEEN FROZEN) は外し、作業中の版を使う (初版は 1.2 の草案を拾った)
