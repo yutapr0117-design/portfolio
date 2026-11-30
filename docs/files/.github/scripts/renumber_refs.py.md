@@ -17,12 +17,16 @@ canonical-ref: LICENSES/CLAUSE-MAP-1.4-1.5.tsv (条の対応) / LICENSES/ACD-1.5
 
 ## How (usage)
 
+- 入力は device/inode で同一性を照合し、最初に指定された名前で一度だけ処理する。繰返し指定・相対名・symlink・hardlink の別名を通じて、移行済みの番号へ対応表をもう一度当てない。別ファイルは内容が同じでも独立に処理する。
+- 処理前に全入力の存在と通常ファイルであることを確かめる。途中のI/O障害や同時編集の巻戻しを保証する仕組みではない。
+- `--self-test-inputs` は一時文書を実mainへ渡す9対照。Check489で二重適用の防止、通常の複数文書、dry-run、manyの保留を確認する。
+
 ```bash
 python3 .github/scripts/renumber_refs.py 1.4 1.5 LICENSES/ADOPTING.md
 python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 ```
 
-終了コード: many か gone が残れば 1、無ければ 0、対応表を読めなければ 2。
+終了コード: many か gone が残れば 1、無ければ 0、対応表又は入力集合を確認できなければ 2。
 
 ## Constraints
 
@@ -43,7 +47,7 @@ python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 
 - **新卒**: 一覧の [many] と [gone] の行だけを人が決める。
 - **監査人**: 書き換えは対応表の 1 対 1 の行だけで、対応表そのものは両向きの被覆を Check 468n が BLOCKING で見る。
-- **エンジニア**: CI では回さない。
+- **エンジニア**: 実資料への書換えは CI では回さない。自己検証は一時資料を用いて Check 489 で実行する。
 
 ## Touch points
 

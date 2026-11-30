@@ -416,6 +416,7 @@ def run(ctx):
         (["measure_clause_clarity.py"], r"ACD-\S+ draft +[1-9]"),
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
+        (["renumber_refs.py", "--self-test-inputs"], r"input-identity self-test: 9 passed / 9"),
     )
     _bad489 = []
     from checks_license_self_reporting import URL_REFERENCE
