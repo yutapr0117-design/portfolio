@@ -33,6 +33,9 @@
 """
 import argparse
 import collections
+from email import policy
+from email.errors import ObsoleteHeaderDefect
+from email.parser import HeaderParser
 import os
 import re
 import statistics
@@ -45,8 +48,41 @@ CACHE = os.environ.get("LIST_CACHE", "/tmp/arc2")
 LISTS = ("license-review", "license-discuss")
 DEFAULT_MONTHS = ("2026-July", "2026-August", "2026-September")
 URL = "https://lists.opensource.org/pipermail/{}_lists.opensource.org/{}.txt"
-# steward の From 行。pipermail は日本語表示名を RFC 2047 で符号化するので両方を見る。
-OURS = re.compile(r"yuta\.yokoi|5qiq5Lq")
+# rounds/ の送信記録で確かめられる mailbox。表示名や符号化した名前は同一性の根拠にしない。
+OUR_MAILBOXES = {"yuta.yokoi.r@gmail.com"}
+
+
+def sender_mailbox(value):
+    r"""pipermail の at 表記 / RFC の From を 1 つの mailbox にする。local-part は保存する。
+
+    >>> sender_mailbox('yuta.yokoi.r at gmail.com (=?UTF-8?B?5qiq5LqV6ZuE5aSq?=)') in OUR_MAILBOXES
+    True
+    >>> sender_mailbox('Yuta Yokoi <yuta.yokoi.r@GMAIL.COM>')
+    'yuta.yokoi.r@gmail.com'
+    >>> sender_mailbox('Reviewer <not-yuta.yokoi.r@example.test>') in OUR_MAILBOXES
+    False
+    >>> sender_mailbox('yuta.yokoi <reviewer@example.test>') in OUR_MAILBOXES
+    False
+    >>> sender_mailbox('=?UTF-8?B?5qiq5LqV6ZuE5aSq?= <reviewer@example.test>') in OUR_MAILBOXES
+    False
+    >>> sender_mailbox('Reviewer\n <reviewer@EXAMPLE.TEST>') == sender_mailbox('Renamed <reviewer@example.test>')
+    True
+    >>> sender_mailbox('one@example.test, two@example.test')
+    Traceback (most recent call last):
+        ...
+    ValueError: From does not identify exactly one mailbox
+    """
+    value = re.sub(r"\n[ \t]+", " ", value).strip()
+    pipermail = re.fullmatch(r"([^\s()<>@]+) at ([^\s()<>@]+)(?:\s+\(.*\))?", value)
+    if pipermail:
+        value = f"{pipermail[1]}@{pipermail[2]}"
+    header = HeaderParser(policy=policy.default).parsestr(f"From: {value}\n\n")["From"]
+    if any(not isinstance(d, ObsoleteHeaderDefect) for d in header.defects) or len(header.addresses) != 1:
+        raise ValueError("From does not identify exactly one mailbox")
+    address = header.addresses[0]
+    if not address.username or not address.domain:
+        raise ValueError("From does not identify exactly one mailbox")
+    return f"{address.username}@{address.domain.lower()}"
 
 
 def fetch(months):
@@ -128,10 +164,11 @@ def measure(months):
                 raise ValueError(f"{path}: mbox メッセージを読めない（空・不正な取得物）")
             messages = 0
             for msg in re.split(r"(?m)^From ", blob)[1:]:
-                frm = re.search(r"^From: ([^\n]+)", msg.split("\n\n", 1)[0], re.M)
+                frm = re.search(r"^From:[ \t]*([^\n]*(?:\n[ \t]+[^\n]*)*)", msg.split("\n\n", 1)[0], re.M | re.I)
                 if not frm:
                     continue
                 messages += 1
+                mailbox = sender_mailbox(frm.group(1))
                 delivered, prose, inbox, attached = split_parts(msg)
                 if len(prose.split()) < 5 and delivered < 20:
                     continue
@@ -139,13 +176,13 @@ def measure(months):
                 paras = [p for p in re.split(r"\n\s*\n", prose) if p.strip()]
                 words = len(prose.split())
                 rows.append(dict(
-                    list=lst, frm=frm.group(1), delivered=delivered, inbox=inbox,
+                    list=lst, frm=frm.group(1), mailbox=mailbox, delivered=delivered, inbox=inbox,
                     attached=attached, prose=words,
                     date=(re.search(r"^Date: ([^\n]+)", msg, re.M).group(1)
                           if re.search(r"^Date: ([^\n]+)", msg, re.M) else ""),
                     wps=(words / len(sents) if sents else 0),
                     wpp=(words / len(paras) if paras else 0),
-                    ours=bool(OURS.search(frm.group(1)))))
+                    ours=mailbox in OUR_MAILBOXES))
             if not messages:
                 raise ValueError(f"{path}: 差出人を持つ mbox メッセージがない")
     return rows
@@ -155,7 +192,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--months", default=",".join(DEFAULT_MONTHS))
+    ap.add_argument("--self-test", action="store_true", help="差出人の合成対照だけを実行する（取得しない）")
     args = ap.parse_args()
+    if args.self_test:
+        import doctest
+        result = doctest.testmod()
+        print(f"self-test: {result.attempted - result.failed} passed")
+        return 1 if result.failed else 0
     months = tuple(m.strip() for m in args.months.split(",") if m.strip())
     if not months or len(set(months)) != len(months):
         print("STOP: --months には重複しない月を1つ以上指定する", file=sys.stderr)
@@ -192,7 +235,7 @@ def main():
     tot = collections.Counter()
     cnt = collections.Counter()
     for r in rows:
-        key = "OURS" if r["ours"] else re.sub(r"\s*\(.*", "", r["frm"])
+        key = "OURS" if r["ours"] else r["mailbox"]
         tot[key] += r["prose"]
         cnt[key] += 1
     rank = sorted(tot.items(), key=lambda x: -x[1])
