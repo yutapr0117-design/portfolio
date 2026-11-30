@@ -23,6 +23,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        451d: 1.0 以外の版の記述子 (`ACD-<ver>.machine.json`) も、それぞれの版の本文と整合すること (2026-10-17)。
        451e: 1.3 より後の版の記述子は、gap を担う §6 / §8 / §9 をすべて引くこと (2026-11-01)。
        451f: 記述子の散文 (note など) が引く section と引用が、その版の本文に在ること (2026-11-08)。
+       451g: 次版への生成で本文の再頒布の条件、確定日、説明の参照先を古い版のまま持ち越さないこと。
        ACD-1.0 §6.5 は「自動化されたシステムが判定できない許諾は、学習されるための著作物に
        とっては許諾ではない」と述べる。そう述べるライセンス自身が機械から判定できないのは
        自己矛盾なので、採用者がそのままコピーできる非 operative の記述子を置いている。
@@ -158,6 +159,51 @@ def descriptor_notice_failures(root):
     if not descriptor_notice_problem("", "ACD-1.4", "1.4"):
         failures.append("本文の通知例が無い")
     return failures
+
+
+def descriptor_generation_failures(root):
+    """451g の生成回帰。両 schema と前版承認済みの対照を読み、凍結ファイルには書かない。
+
+    記述子の生成は prepare_version_freeze.descriptor (L の前版の記述子を読む)。一時の LICENSES へ差し替えて呼ぶ。
+    """
+    import json
+    import tempfile
+    from pathlib import Path
+    from unittest.mock import patch
+    import prepare_version_freeze as freeze
+
+    licenses = root / "LICENSES"
+    text_path = licenses / "ACD-1.5.txt"
+    if not text_path.exists():
+        text_path = licenses / "ACD-1.5-DRAFT.txt"
+    body = text_path.read_text(encoding="utf-8").split("-" * 80, 1)[1]
+    date = "2099-12-31"  # 入力日の一致を調べる対照値。確定や書き込みはしない。
+    bad = []
+    with tempfile.TemporaryDirectory() as scratch:
+        fixture = Path(scratch)
+        for prev in ("1.3", "1.4"):
+            source = json.loads((licenses / f"ACD-{prev}.machine.json").read_text(encoding="utf-8"))
+            if prev == "1.4":
+                source["statusAtFixing"].update(osiApproved=True, spdxListed=True, legalReview=True)
+            (fixture / f"ACD-{prev}.machine.json").write_text(json.dumps(source), encoding="utf-8")
+            try:
+                with patch.object(freeze, "L", fixture):
+                    generated = json.loads(freeze.descriptor("1.5", prev, body, date))
+            except (KeyError, ValueError, SystemExit) as exc:
+                bad.append(f"{prev} → 1.5: 生成できない ({exc})")
+                continue
+            status = generated.get("statusAtFixing", {})
+            if (generated.get("schemaVersion") != 2 or status.get("date") != date
+                    or any(status.get(k) is not False for k in ("osiApproved", "spdxListed", "legalReview"))):
+                bad.append(f"{prev} → 1.5: 新版の確定日・状態が前版から独立していない")
+            comment = generated.get("$comment", "")
+            if ("LICENSES/ACD-1.5.txt" not in comment or "ACD-1.4" in comment or "ACD-1.3" in comment
+                    or "section 15.4" in comment or "section 6.5" in comment):
+                bad.append(f"{prev} → 1.5: 説明が 1.5 本文を指さないか、前版の条 (§15.4・旧 §6.5) を引く")
+            note = generated.get("reservationsAndLimits", {}).get("textRedistribution", {}).get("note", "")
+            if "Differences of line breaking, indentation, or markup are not modifications" not in note:
+                bad.append(f"{prev} → 1.5: 再頒布注が 1.5 §10.5 の改行・字下げ・markup の例外を落としている")
+    return bad
 
 
 def run(ctx):
@@ -327,7 +373,7 @@ def run(ctx):
     # 3 面を BLOCKING で縛る:
     #   451a: 記述子が引く clause 番号がすべて本文に実在する (引用先の捏造/番号ずれを防ぐ)
     #   451b: 記述子の notice が §16.1 の通知文と一致する (通知の二重管理を防ぐ)
-    #   451g: 確定の道具が次版の記述子に書く textRedistribution の注が、草案の §16.4 の鍵の語を落とさない (2026-11-16)
+    #   451g: 次版の記述子の再頒布注・確定日・説明の参照先を生成前に検証する
     #   451c: 公開 manifest の license ブロックと boolean が食い違わない
     #         (`ai_training_permitted` / `tdm_reservation` / `attribution_required`)
     _md451 = ROOT / "LICENSES" / "ACD-1.0.machine.json"
@@ -531,10 +577,11 @@ def run(ctx):
     _n451g, _b451g = clause_by_lead(_d451g.read_text(encoding="utf-8"), TEXT_RULE_LEADS) if _d451g else (None, "")
     _c451g = " ".join(_b451g.split())
     _miss451g = [w for w in _pvf451g.TEXT_REDISTRIBUTION_TERMS if w in _c451g and w not in _pvf451g.TEXT_REDISTRIBUTION_NOTE]
-    check(bool(_c451g) and not _miss451g,
-          f"Check 451g: 確定の道具の textRedistribution の注が、草案 ({_d451g.name if _d451g else '?'}) の §{_n451g} の鍵の語を落としていない",
-          (f"Check 451g: 草案の §{_n451g} に在る語 {_miss451g or '(本文の再頒布の条を読めない)'} が、次版の記述子に書く注 "
-           "(prepare_version_freeze.TEXT_REDISTRIBUTION_NOTE) に無い。確定すると記述子が本文と違うことを言う (errata E10 の型)"),
+    _generation451g = descriptor_generation_failures(ROOT)
+    check(bool(_c451g) and not _miss451g and not _generation451g,
+          f"Check 451g: 記述子の再頒布注が草案 ({_d451g.name if _d451g else '?'}) の §{_n451g} と合い、生成時の確定日・説明が新版を指す",
+          (f"Check 451g: 再頒布注の不足語 {_miss451g} (草案の §{_n451g} の読取={bool(_c451g)})、"
+           f"生成の不整合 {_generation451g}。prepare_version_freeze.descriptor と次版の本文を照合する (errata E10 の型)"),
           blocking=True)
 
     # ── 452. 提出準備マーカーが実態と一致すること (BLOCKING) ─────────────────────────

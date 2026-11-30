@@ -92,6 +92,7 @@ cacheの判定日は、明示 `today` が無ければ取得側 `fetch_osi_watch.
 ## Change impact
 
 §0.13 の型を変えたら `frozen_header` を合わせる。記述子の形を変えたら `descriptor` を合わせる。schema 2 から作る次版も `statusAtFixing.date` を今回の確定日にし、旧版の条番号を含む説明文を持ち越さない。外部の承認・掲載・法的レビューの状態は次版へ推定して引き継がず、前版で真になっていれば状態の確認を求めて止まる。
+`TEXT_REDISTRIBUTION_NOTE` は 1.5 §10.5 の「改行・字下げ・markup の違いは改変でない」を持ち、`TEXT_REDISTRIBUTION_TERMS` もその句を照らす（#5268 から。同じ PR の `_lib_descriptor.py` への移設と説明の条の引き方は、`descriptor` の状態・説明の直しが先に入っていたので採らなかった）。
 
 ## Audience-specific notes
 

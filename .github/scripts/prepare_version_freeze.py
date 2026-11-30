@@ -286,7 +286,8 @@ TEXT_REDISTRIBUTION_NOTE = (
     "Anyone may copy and distribute the text of this Dedication verbatim. A modified text may not be distributed under a name "
     "that contains \"Autonomous Commons Dedication\" or an identifier that contains \"ACD-\" followed by a digit, in either case "
     "regardless of case. Making a modified text is not restricted, and one may be distributed under any other name and "
-    "identifier. Not modified texts: a translation that is identified as one and states that the English text prevails; a "
+    "identifier. Differences of line breaking, indentation, or markup are not modifications. "
+    "Not modified texts: a translation that is identified as one and states that the English text prevails; a "
     "re-encoding that is identified as one and leaves the words unchanged; and a new version that the Steward publishes under "
     "a version number and identifier that no earlier text published by the Steward or a former Steward, other than a draft identified as such, has "
     "borne. This restriction concerns the text of this Dedication as a document; it is not a term of the Work (section 10.7).")
@@ -295,7 +296,7 @@ TEXT_REDISTRIBUTION_NOTE = (
 #   (mutation で実測・2026-11-16)
 TEXT_REDISTRIBUTION_TERMS = ("name that contains", "identifier that contains", "regardless of case", "any other name and identifier",
                              "version number and identifier", "a former Steward", "translation", "re-encoding",
-                             "draft identified as such")
+                             "draft identified as such", "Differences of line breaking, indentation, or markup are not modifications")
 
 
 # 1.5 の書き直し (2026-11-24・議題 15) の条の番号。記述子の key ごとに 1.5 の条を置く (1 つの旧条が複数の新条へ分かれるので、
