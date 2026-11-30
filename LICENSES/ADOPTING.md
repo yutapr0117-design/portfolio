@@ -23,7 +23,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   published text as a writing ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Either
   way it reaches that recipient only, and no lawyer has checked how it applies here.
 - **You give up credit.** Nobody has to keep your name or any notice (§10.2).
-- **You may also give up claims for uses that happened before you applied it.** §3.2 surrenders, for the full term,
+- **You may also give up claims for uses that happened before you applied it.** §3.2 makes the surrender in §3.1, and any waiver under §3.3, for the full term, and has it include
   *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*, and nothing in it
   limits that to uses after you apply ACD (errata [E96](ACD-1.0.errata-2.md)). Whether a claim that has already arisen
   can be given up this way is for the law where you would bring it; no lawyer has checked it. If you have a claim
@@ -196,9 +196,9 @@ waivers (H.R. Rep. No. 514, 101st Cong., 2d Sess. 18–19 (1990)), and courts ha
 waivers strictly as to the uses and the person in whose favour they are made (Martin v. City of
 Indianapolis, 982 F. Supp. 625, 636 (S.D. Ind. 1997), aff'd, 192 F.3d 608 (7th Cir. 1999);
 Fields v. Baseline Props., LLC, No. CIV-19-864-D (W.D. Okla. June 23, 2021); all three cited by
-Muse, not checked by us). The waiver in Section 12.1 covers every use by every person, so if the House Report says what
+Muse, not checked by us). The waiver in Section 12.1 names no use and no person and is given to the fullest extent each jurisdiction's law permits, so if the House Report says what
 Muse quotes it as saying, it is the kind of waiver the Report describes. Section 12.2 is a different form — a covenant not
-to exercise Moral Rights, and a consent — but whether VARA requires the same specificity of a
+to exercise Moral Rights against You or anyone who receives the Work from You, and a consent — but whether VARA requires the same specificity of a
 covenant and a consent has not been decided, so it may fail for the same reason; and whether a
 signed git commit counts as a signed writing has
 not been checked. A GitHub "Verified" badge shows only that the signature verifies

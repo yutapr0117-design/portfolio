@@ -70,7 +70,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 > **English:** Yes. Because the licence imposes no condition, the Work and any adaptation or
 > collection containing it may be distributed under any terms, including a copyleft licence
-> (§4.5); nothing flows back from this instrument to constrain the combined work. Recipients
+> (§4.5); nothing flows back from this instrument to constrain the combined work (a Dedicator may not use §4.5 to impose what Section 5 forbids on its own dedicated material — §4.5's last sentence). Recipients
 > keep the Dedicator's grant (§4.6), and the licence on third-party code still governs that
 > code (§2.7). For example, GPLv3 §5 lets independent programs share a distribution medium
 > in an aggregate. If instead you convey a modified GPLv3-covered program incorporating ACD
@@ -88,7 +88,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > the content of the Work. Section 8.3 says nothing reserves a claim those Sections reach. If You
 > are not willing to do that, this is the wrong instrument.
 
-**特許を許諾するかは適用者側の判断である。** 利用者から見れば §8.5 のとおり「Dedicator が所有または支配する請求項にしか及ばない」ので、第三者特許の risk は別に残る（§13.2 が非侵害を保証しないと明言）。**支配**は §8.5 が定義する（義務に反さず支払いも生まずに許諾できる請求項だけ）。**所有する請求項にはこの条件が掛からない**ので、すでに独占実施許諾がある場面でも、ACD の文面上は所有する請求項が射程に入る。受領者が先行する権利者にどこまで対抗できるかは、先行契約がどの権利を誰に与えたかと適用法による（errata E91・**A32**・[採用ガイド](ADOPTING.md)）。寄与者の請求項のうち、寄与と元のプロジェクトの組み合わせで初めて侵害するものに届くかは読みが割れる（errata E95）。
+**特許を許諾するかは適用者側の判断である。** 利用者から見れば §8.5 のとおり「Dedicator が所有または支配する請求項にしか及ばない」ので、第三者特許の risk は別に残る（§13.2 が非侵害を保証しないと明言）。**支配**は §8.5 が定義する（その時点で、義務に反さず支払いも生まずに許諾できる請求項だけ）。**所有する請求項にはこの条件が掛からない**ので、すでに独占実施許諾がある場面でも、ACD の文面上は所有する請求項が射程に入る。受領者が先行する権利者にどこまで対抗できるかは、先行契約がどの権利を誰に与えたかと適用法による（errata E91・**A32**・[採用ガイド](ADOPTING.md)）。寄与者の請求項のうち、寄与と元のプロジェクトの組み合わせで初めて侵害するものに届くかは読みが割れる（errata E95）。
 
 *前の版*: 1.0 の §8.4 は因果の限定を持たず、モデル・出力に関わる請求項に広く届いた（1.1〜1.3 は 2 通りに読める・`against.md` #282）。「支配」の定義は 1.4 から（errata E39）。
 
@@ -178,7 +178,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 >   old licence stay under it. Recipients keep what they were given.
 > - **Applying this is irrevocable** (Section 2.2), and Section 2.5 says the Dedicator will
 >   not argue that, for want of consideration or formality, it is revocable or ineffective. If you are not certain, do not apply it yet.
-> - **Applying this may also give up claims for earlier uses.** Section 3.2 surrenders, for the full term,
+> - **Applying this may also give up claims for earlier uses.** Section 3.2 makes the surrender in Section 3.1, and any waiver under Section 3.3, for the full term, and has it include
 >   *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*, and nothing in it
 >   limits that to uses after you apply it (errata E96). Whether a claim that has already arisen can be given up this
 >   way is for the law to decide, and no lawyer has checked it. If someone used the project without permission
@@ -269,7 +269,7 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 *前の版*: 1.0〜1.3 の §16.4 は、その版の名と識別子だけを守り、Steward の定義（§16.5）が無かった。
 
-**Application (ACD-1.4).** A new repository administrator publishes a changed licence document using the ACD name. Does gaining repository permissions confer stewardship? Section 16.5 identifies the original publisher and any last assignee appointed by the then holder. Repository access alone does not establish such an assignment. A valid steward must also meet the version-number rule in §16.4. [§16.5](ACD-1.4.txt#L691-L694) [§16.4](ACD-1.4.txt#L669-L689)
+**Application (ACD-1.4).** A new repository administrator publishes a changed licence document using the ACD name. Does gaining repository permissions confer stewardship? Section 16.5 identifies the original publisher and any last assignee appointed by the then holder. Repository access alone does not establish such an assignment. Even the Steward's exception reaches only a new version under a version number and identifier that no earlier text has borne, drafts identified as such aside (§16.4). [§16.5](ACD-1.4.txt#L691-L694) [§16.4](ACD-1.4.txt#L669-L689)
 
 ### A19. ACD の版を「廃止」できるのか
 
@@ -551,7 +551,7 @@ ACD は前者を放棄しているだけで、後者には触れていないし�
 持っていたか」で、それは §2.7（保有する権利にのみ及ぶ）と §13.2（無保証）の話であり、
 承継とは別の論点である。
 
-**Application (ACD-1.4).** A reseller receives a copy through two intermediaries and wants to rely on a covenant. Must it show a direct transfer from the Dedicator? Section 5.3 names direct and indirect recipients and identifies the covenants covered. Reliance as an intended beneficiary depends on the effect local law gives it. Sections 3 and 4 operate independently. [§5.3](ACD-1.4.txt#L324-L329)
+**Application (ACD-1.4).** A reseller receives a copy through two intermediaries and wants to rely on a covenant. Must it show a direct transfer from the Dedicator? Section 5.3 names direct and indirect recipients and identifies the covenants covered. Reliance as an intended beneficiary depends on the effect local law gives it. Sections 3 and 4 operate in the recipient's favour independently of Section 5.3. [§5.3](ACD-1.4.txt#L324-L329)
 
 ### A28. 個人データを含む作品に適用したい／そういう作品を学習に使いたい。何を確かめればよいか
 
