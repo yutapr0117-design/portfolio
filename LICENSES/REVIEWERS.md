@@ -365,10 +365,11 @@ pinned file rather than against anything this repository asserts about itself. T
 the part of `ACD-1.4.txt` below the line of 80 hyphens: the lines above it describe the file, and
 the file itself says they are not part of the Dedication and that a copy may leave them out
 (decision 4 of the five, `ACD-1.0.submission.md` §A, Canonical text). So it has its own digest,
-derived from the pinned file:
+derived from the pinned file. Save the attachment without changing its contents and set
+`ACD_ATTACHMENT` to the actual path of that saved file before running these commands:
 
 ```sh
-shasum -a 256 <the attachment>
+shasum -a 256 "$ACD_ATTACHMENT"
 # expect ce76f3ab337c367741a6a1cea237657d371a3a193b43aa9fd2d34fdcfa8b962f
 curl -s https://yutapr0117-design.github.io/portfolio/LICENSES/FROZEN.md \
   | grep -E '^[0-9a-f]{64}  LICENSES/ACD-1\.4\.txt$'
