@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.5-CHANGELIST.md
 audience: OSI license-discuss / license-review participants, licence reviewers, a future drafter
-last-updated: 2026-11-27
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5-DRAFT.txt (草案) / LICENSES/ACD-1.4.txt (直前の確定テキスト)
 ---
 
@@ -203,7 +203,7 @@ ACD-1.4 は 2026-11-23 に確定・凍結した。草案 `ACD-1.5-DRAFT.txt` は
 
 ## 記述子の候補（1.5 の確定の日に `ACD-1.5.machine.json` へ入れるかを決める）
 
-- `permissions.circumventionOfDedicatorMeasures`: `true`・§5.2・`note`: *"Only measures applied by or on behalf of the Dedicator to a copy of the Work, where the circumvention is effected in a use this Dedication permits or purports to permit; to the fullest extent the law permits."*。T124（1.4）が §5.2 に足した回避の授権は課すものでなく与えるもので、§6.5 の線（自動の仕組みが判定できない許しは許しでない）では `permissions` に置く読みが立つ。1.4 の記述子は持たない（確定を遅らせないため 1.4 では足さなかった・fc と 5e・2026-11-23）。**逆側**: 回避の法の授権は裁判所が読む事実で、機械が行動を変える値ではない。足すなら Check 451a の `clause` の照合に §5.2 が増える
+- `permissions.circumventionOfDedicatorMeasures`: `true`・§5.2・`note`: *"Only measures applied, at any time, by or on behalf of the Dedicator to a copy of the Work that has been made available, for the purpose of any use this Dedication permits or purports to permit; subject to Sections 5.5 and 5.6, and to the fullest extent the law permits."*。1.5 §5.2 と `CHANGES-ACD-1.5.txt` の 11 に合わせ、提供された写しという範囲と、使用のための回避という目的を記述する（2026-11-30 訂正: 旧候補は 1.4 の *effected in a use* を残し、提供済みという限定を落としていた）。T124（1.4）が 1.4 §5.2 に足した回避の授権は課すものでなく与えるもので、1.4 §6.5 の線（自動の仕組みが判定できない許しは許しでない）では `permissions` に置く読みが立つ。1.4 の記述子は持たない（確定を遅らせないため 1.4 では足さなかった・fc と 5e・2026-11-23）。**逆側**: 回避の法の授権は裁判所が読む事実で、機械が行動を変える値ではない。足すなら Check 451a の `clause` の照合に §5.2 が増える
 
 ## OSD 1〜10 を 1.5 草案に当てた（2026-11-24・portfolio-59・固定 37・提出対象は 1.4 のまま）
 
