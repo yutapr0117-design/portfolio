@@ -102,8 +102,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > Its practical work is elsewhere. It gives a downstream user something to point
 > at when a successor argues for a narrow reading, and Section 5.2(c) makes that
 > concrete by covenanting that the Dedicator will not assert that a permission is
-> narrower than Section 15.1 requires it to be read. A covenant is enforceable
-> whatever a court thinks of a construction clause.
+> narrower than Section 15.1 requires it to be read. Section 5.3 identifies who may rely on that covenant and qualifies reliance by applicable law. A dispute still turns on what the Dedicator asserted, the reading §15.1 supports, and the legal effect of the covenant.
 >
 > If the criticism is that a construction clause adds nothing a court would not
 > do anyway for a gratuitous grant, I would not fight that. It costs three
