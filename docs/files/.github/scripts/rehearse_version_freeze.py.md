@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/rehearse_version_freeze.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/prepare_version_freeze.py (予行する道具) / .github/workflows/mutation-probe.yml (週次の実行)
 ---
 
@@ -30,7 +30,7 @@ consistency は最後の成功・失敗集計まで出たことを確認する�
 - 上の doctest は Check 504b からも毎回実行する。
 
 - HEAD を見る。commit していない変更は予行に入らない。
-- `EXPECTED` は確定の直後に残って正しい RED の一覧である。一覧の外の RED は、確定の日に止まる場所が増えたことを意味する。
+- `EXPECTED` は確定の直後に残って正しい RED の一覧である。一覧の外の RED は、確定の日に止まる場所が増えたことを意味する。Check 460 は内訳まで読み、長さの face (x) だけを許す。凍結件数・FAQ 件数など別の面が混じる場合や内訳が読めない場合は予行失敗にする。上の doctest は単独の (x)、他の面、両者の混在、空・不正な内訳を対照する。
 - Check 362 は番号が同じまま別の mutation の anchor でも RED になる。orphan の件数を確定の道具が出す退役候補の一覧と照合する。2026-11-08 の予行で、草案の版で CHANGELIST を引いていた Check 496 の mutation が 362 に加わっていたのに、番号だけでは見えなかった。
 - 道具を壊して試した。`FROZEN TEXT` を別の語にすると Check 490 が一覧の外に出て失敗した（2026-11-07）。
 
