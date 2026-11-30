@@ -23,6 +23,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
+- Check 489 はメール密度の合成 mbox 6 対照も実行する。短い文の語を分子に入れたまま、文数から落とす退行を止める。外部アーカイブの取得・再測定は行わない。
 
 ## Constraints
 
