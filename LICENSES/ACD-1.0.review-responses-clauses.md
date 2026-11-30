@@ -233,11 +233,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > Section 8.3 rejects the reading that anything is reserved, so an instrument
 > that left that hole would contradict itself.
 >
-> The scope limit is Section 8.5: like every other grant here, it reaches only
-> claims the Dedicator can license (Section 2.7). It is not a warranty of
-> non-infringement — Section 13.2 states in terms that the Dedicator does not
-> warrant "that use of the Work does not infringe the rights of any other
-> person".
+> In ACD-1.4, Section 8.5 limits the grant to patent claims the Dedicator owns or controls, now or in future, within the acts and scope stated in Sections 8.1 and 8.4. The definition of control requires the right to grant the licences without breaching an obligation to, or incurring a payment to, another person. That definition does not qualify the separate word "owns": a previously exclusive-licensed claim the Dedicator still owns raises the issue recorded as E91. Section 13.2 supplies no warranty of non-infringement or of the Dedicator's rights.
 
 **Q. §8.4 は §8.1 の「作品に含まれる主題に起因する場合」という但し書きを意図的に外している。つまり作品と無関係なクレームまで及ぶのではないか。**
 
