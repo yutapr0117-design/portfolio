@@ -27,6 +27,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 番号が違うので、その旨と対応表の所在を冒頭に書いた。各問の根拠はドシエの既存の分析
 （`jurisdictions.md`・`against.md`・errata）を指し、新しい法的主張はしていない。
 
+問 5 の学習済みモデルの例は、Computational Use の定義だけで全請求を §5 の約束に入れない。§5.2 末段に従い、Dedicator 自身の Work 以外の素材と、その中に含まれる Work の写しを区別する（2026-11-30 訂正）。特定のモデルに権利が生じるか・写しが含まれるかの結論は足さず、§8 の特許許諾とも分ける。
+
 ## Constraints
 
 - **法的助言ではなく、OSD 適合の判断を求めるものでもない**（それは OSI の問い）。
