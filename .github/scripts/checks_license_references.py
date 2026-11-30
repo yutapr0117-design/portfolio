@@ -470,7 +470,9 @@ def run(ctx):
         # 読む日の位置ではない。2026-09-24 に `ACD-1.2-CHANGELIST.md` の確定手順の表が
         # `submission-reference.md` を 11 箇所行番号で指しており、**9 箇所が既に別の行を指していた**
         # （確定の日に表どおり置換すると別の文を書き換える）。件数か導出コマンドで書く。
-        _lnref471 = re.compile(r"`[\w./-]+\.(?:md|txt|py)`[^|\n]{0,8}\bL\d{2,4}\b")
+        # 法令の条番号 (フランス知的財産法典の L122-8 など・後ろに「-」が続く) は行番号ではない (2026-11-30・72 の観測: jurisdictions に
+        #   「`rounds/…snapshot.txt`）**: L122-8 は」と書いて RED になり、語の順を変えて逃げた)。L\d+ の直後の「-」で外す
+        _lnref471 = re.compile(r"`[\w./-]+\.(?:md|txt|py)`[^|\n]{0,8}\bL\d{2,4}\b(?!-)")
         for _lf471 in sorted(_lic471.glob("*.md")):
             for _li471, _ll471 in enumerate(_lf471.read_text(encoding="utf-8").split("\n"), 1):
                 if _lnref471.search(_ll471):
