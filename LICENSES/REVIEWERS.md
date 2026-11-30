@@ -128,9 +128,12 @@ licence that deems outputs derivative and puts its terms on them (TRPL, `license
 permissions/exceptions or guidance cannot achieve the same goals"*. For the patent grant, the
 honest answer is that they could: an additional permission can grant a patent licence of any
 reach, §8.4's included, and 0BSD plus a few hundred words would carry the first row of the table
-above. What that would not remove: an identifier such as *0BSD WITH* an exception is read by
-scanners only once the exception is on SPDX's list, so the cost of a new name stays; and the
-exception would itself be new, unreviewed legal text. The approved precedent went the other way:
+above. The machine-readable form need not wait for exception-list registration: [SPDX 2.3.1,
+Annex D.4.4](https://spdx.github.io/spdx-spec/v2.3.1/SPDX-license-expressions/#d44-exception-with-operator)
+uses a listed exception with `WITH`, and directs an unlisted exception to a single `LicenseRef`
+representing the combined terms. That still leaves a custom set of terms to identify and explain,
+and the additional permission would itself be new, unreviewed legal text. Registration and a
+particular scanner's recognition are separate questions; neither is guaranteed here. The approved precedent went the other way:
 BSD-2-Clause-Patent was submitted as *"a simple permissive license that is compatible with the
 GNU General Public License (GPL), version 2, but which also has an express patent grant
 included"* and approved in 2017 as a licence of its own; we found no post in that thread asking
