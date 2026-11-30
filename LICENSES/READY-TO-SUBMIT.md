@@ -160,8 +160,13 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.aga
    （項目数は Check 463 自身の OK 行が述べる —— ここへ書き写すと、要求が増えたときに古くなる）。
 2. **本文を plain text で添付する。** OSI の process は「attachment in simple text format」を
    求めており、2026-07 の実例では審査者の最初の返信が
-   「**動的に変わらない版が評価には要る**」だった。添付が公開コピーと同一であることは
-   `grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c` で審査者自身が確かめられる。
+   「**動的に変わらない版が評価には要る**」だった。**公開ファイルの凍結と、実際の添付の一致は別々に確かめる。**
+   `grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c` はリポジトリ内の凍結ファイルを
+   確かめるが、メールの添付は読まない。1.4 の添付は公開ファイルの説明ヘッダーを除いた本文なので、
+   `sed '1,/^-\{80\}$/d' LICENSES/ACD-1.4.txt | shasum -a 256` で本文の値を得る。保存した実際の添付ファイルの
+   パスをシェル変数 `ACD_ATTACHMENT` に設定し、`shasum -a 256 "$ACD_ATTACHMENT"` で測った値と比較する。
+   **一致して初めて、その添付が凍結本文と同じ byte だと確認できる。** 公開コピーを取得して照合する
+   手順と期待値は `REVIEWERS.md` の "Checking the claims yourself" にある。
    **この形は 2026-08-26 の `license-discuss` 投稿で既に取れている**（2026-09-07 にアーカイブの
    MIME 構造を実測: text/plain の送り状 + その text/html 代替 + **本文を載せた第 2 の text/plain
    パート**。送り状の 2 つの代替は語単位で一致し、本文はそれとは別のパートに在る）。
