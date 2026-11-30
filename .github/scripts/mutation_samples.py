@@ -220,7 +220,9 @@ _MUTATIONS_TAIL.append({
     "name": "Check 468y: 1.5 の試作の T135 の見出しを「§11.4 は変えない」にする —— 逐条の §11.4 の行は T135 に触れていないので RED に"
             "なるはず。1.4 の確定の後、468y は名で決め打ちした SECOND / THIRD しか読まず、1.5 の試作を 1 つも読まなかった (2026-11-23)",
     # 作業中の版から導く (2026-11-24・479e): 1.5 を確定した日に anchor が消え、362 と確定の道具の退役の一覧に出る
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-CLARITY-TRIAL.md",
+    # 2026-11-30 (d7): §1〜§12 (T135〜T146) は 72 が EARLY の冊へ 1 字も変えずに移した。468y は `ACD-{版}-*CLARITY-TRIAL.md` の
+    #   glob で両方の冊を読むので、mutation はいまの在りかの EARLY を打つ (親の指しは § 前置で 468y に節として読まれない)
+    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-EARLY-CLARITY-TRIAL.md",
     "find": "## 1. T135 —— §11.4 第 2 文の",
     "replace": "## 1. T135 —— §11.4 は変えない。第 2 文の",
 })
