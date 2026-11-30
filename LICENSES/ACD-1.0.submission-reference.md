@@ -31,9 +31,7 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る
 
 ### 1. Why a new licence is necessary
 
-ACD-1.0 is written for works that are *meant to be learned from* by machines. Three
-questions decide whether such a work is safe to build on, and the licences in common use
-answer none of them:
+ACD-1.0 is written for works that are *meant to be learned from* by machines. The comparison asks three narrower questions about training permission, patent coverage and machine-generated material. Its unit of comparison is the combination of those features. A downstream user must also establish which material the notice covers and what rights the Dedicator holds.
 
 1. **Machine learning and text-and-data mining.** Permissive licences are silent: no OSI-approved
    licence names it (0 matches for machine learning or TDM in all 141 texts, `ACD-1.0.dig-2026-09.md`
