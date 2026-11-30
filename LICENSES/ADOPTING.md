@@ -146,11 +146,15 @@ writing that identifies the Work can help where the law asks for one signature:
   notice of it. The licence itself need not be recorded, and dating a public notice does not, by
   itself, establish when a particular recipient obtained the licence. A signed application is
   therefore the route by which the §4.1 licence can prevail over a later transferee under that
-  statute. The signed-writing requirement was not in the 1965 bill; the committee added it in 1967
-  at the proposal of producers of audiovisual materials, having concluded that requiring recordation
-  of non-exclusive licences would burden transferees more than it would help them (H.R. Rep. No. 90-83,
-  at 96 (1967), quoted in Eric Priest, Copyright and the Harvard Open Access Mandate, 10 Nw. J. Tech.
-  & Intell. Prop. 377, n.264 (2012)). Whether a signed notice that incorporates the Dedication text by reference counts
+  statute. On the history Muse reports (we have not read the sources), the signed-writing requirement
+  was not in the 1965 bill: in 1967 the House committee, while recognising that transferees have
+  practical problems with outstanding non-exclusive licences, concluded that the burdens of any
+  requirement to record them would outweigh the limited advantages, and accepted a proposal of
+  producers of audiovisual materials that such a licence be in writing and signed by the copyright
+  owner before it could prevail over a conflicting transfer (H.R. Rep. No. 90-83, at 96 (1967), as
+  quoted in Eric Priest, Copyright and the Harvard Open Access Mandate, 10 Nw. J. Tech. & Intell.
+  Prop. 377, n.264 (2012); Muse also cites the HathiTrust scan of the report. The article's PDF
+  refused our fetch on 2026-11-30, and we hold no copy in `rounds/`.) Whether a signed notice that incorporates the Dedication text by reference counts
   as a 'written instrument' evidencing the licence under §205(e) has not been decided. The
   nearest authority found is a §204(a) case — so it applies here only by analogy — in which the
   Ninth Circuit was 'reluctant to somehow deem [other writings] incorporated' where the signed
