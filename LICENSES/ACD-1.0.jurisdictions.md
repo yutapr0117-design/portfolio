@@ -564,15 +564,14 @@ Material"* と述べているのは、この状況に対してである** ——
 **ACD は何も狭めていないので衝突しない**が、**この条が示しているのは「英国は例外を契約より優先させる」
 という政策**であって、**我々の許諾が優越することの根拠ではない。**
 
-### 7d. 人格権 —— 放棄には署名が要る。だが**同意には要らない**
+### 7d. 人格権 —— 署名書面による放棄と同意を分ける
 
 > **s.87(1)** *"It is not an infringement of any of the rights conferred by this Chapter to do any
 > act to which the person entitled to the right has **consented**."*
 > **s.87(2)** *"Any of those rights may be **waived by instrument in writing signed by the person**
 > giving up the right."*
 
-**§12.1 を「waiver」として読むと s.87(2) の署名要件に当たる** ——リポジトリに置かれた file は
-署名された instrument ではない。**しかし s.87(1) は「consent」を形式要件なしで認めている。**
+**§12.1 を s.87(2) の放棄として扱うには、権利を放棄する本人が署名した書面を要する。** 署名のない file を公開しただけでは、その方式を満たさない。ただし、公開された文書だから署名された instrument になり得ない、ということではない。`ADOPTING.md` は任意の署名を案内しており、Dedication を参照する個別の署名通知が要件を満たすかは、実際の文書と署名に当てて確認する必要がある（未確立）。**s.87(1) の consent と、s.87(4) が残す informal waiver 等への契約・禁反言の作用は別の経路である。** 公開と無署名を同一視していた旧説明を訂正した（2026-11-30、[公式 s.87(1)〜(4)](https://www.legislation.gov.uk/ukpga/1988/48/section/87) を再確認）。
 
 **§12.2 が発動する根拠は s.94 である**（*"The rights conferred by Chapter IV (moral rights) are
 **not assignable**."*・2026-11-01 に原典で確認）—— 英国の人格権は署名書面で放棄できるので
