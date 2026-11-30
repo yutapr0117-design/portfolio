@@ -662,8 +662,10 @@ MUTATIONS_ARCHIVE2 = [
         "replace": "@media (forced-colors: BROKEN) {",
     },
     {
-        "name": "Check 385 (checks_*.py ctx.warnings/errors unpack): checks_aio_config.py の `warnings = ctx.warnings` unpack 行を除去 → bare warnings.append を持つのに unpack が無くなり Check 385 が検出。error-path NameError crash の latent bug (dependabot.yml 削除で Check 68 が NameError 化した実バグ) を封じた回帰防止 (Check 385 は checks_maintainability.py・本 mutation target は checks_aio_config.py ゆえ self-reference trap 無し)",
-        "file": ROOT / ".github" / "scripts" / "checks_aio_config.py",
+        "name": "Check 385 (checks_*.py ctx.warnings/errors unpack): checks_tooling.py の `warnings = ctx.warnings` unpack 行を除去 → bare warnings.append を持つのに unpack が無くなり Check 385 が検出。error-path NameError crash の latent bug (dependabot.yml 削除で Check 68 が NameError 化した実バグ) を封じた回帰防止 (Check 385 は checks_maintainability.py・本 mutation target は checks_aio_config.py ゆえ self-reference trap 無し)",
+        # [FIX 2026-12-01・d7] 旧対象の checks_aio_config.py は、議題 45 (#4678) で bare の warnings.append を 3 つとも check(False, …) へ
+        #   直したので、unpack を消しても害が無く 385 も鳴らない (手元の全 4 shard で SURVIVED)。bare の warnings.append を持つ module へ移した
+        "file": ROOT / ".github" / "scripts" / "checks_tooling.py",
         "find": "    warnings = ctx.warnings",
         "replace": "    _warnings_unpack_removed = None",
     },
