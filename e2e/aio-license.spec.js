@@ -115,6 +115,9 @@ test('HTML 標準の license リンクが全ルートで解決可能な形で存
   for (const route of ['/', '/#/projects', '/#/quiz']) {
     await page.goto(route);
     await page.waitForLoadState('domcontentloaded');
+    // 先に在ることを expect で確かめる (2026-11-30・d7): getAttribute は要素が現れるまで test 全体の timeout (30 秒) を待つので、
+    //   link が消えると下の「rel=license の link が無い」の文は出ず、test-timeout で落ちていた (e2e の probe の捕捉の種類で見えた)
+    await expect(page.locator('link[rel="license"]'), `${route}: rel=license の link が無い`).toHaveCount(1);
     const href = await page.locator('link[rel="license"]').getAttribute('href');
     expect(href, `${route}: rel=license の link が無い`).toBeTruthy();
     expect(href, `${route}: license リンクが全文を指していない`).toContain(`LICENSES/${APPLIED_ID}.txt`);
