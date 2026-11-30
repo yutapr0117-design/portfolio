@@ -640,7 +640,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > licence" sometimes pulls them into the conversation.
 >
 > **BUSL-1.1** restricts production use until a change date, after which the work converts to
-> an open licence. **SSPL** requires the source of the entire service stack. **Elastic
+> an open licence. **SSPL §13** applies when the program’s functionality is offered to third parties as a service. Its defined Service Source Code includes the programs used to provide that service and must be offered to everyone for download without charge under SSPL. ([text](https://www.mongodb.com/legal/licensing/server-side-public-license)) **Elastic
 > License 2.0** forbids providing the work as a managed service. **PolyForm** is a family of
 > deliberately non-open licences.
 >
