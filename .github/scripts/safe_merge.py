@@ -61,6 +61,52 @@ def run(cmd: list[str], cwd: Path = ROOT, check: bool = True) -> subprocess.Comp
     return r
 
 
+def validation_passed(result, *, rehearsal=False):
+    """成功コードだけでなく、検証の最後まで届いた印を要求する。
+
+    >>> from types import SimpleNamespace as R
+    >>> validation_passed(R(returncode=0, stdout='', stderr=''))
+    False
+    >>> validation_passed(R(returncode=0, stdout='Repository consistency check passed — all invariants hold.\\n', stderr=''))
+    True
+    >>> validation_passed(R(returncode=1, stdout='Repository consistency check passed — all invariants hold.\\n', stderr='crashed'))
+    False
+    >>> validation_passed(R(returncode=0, stdout='Repository consistency check passed — all invariants hold.', stderr='ERROR: failed child\\n'))
+    False
+    """
+    output = result.stdout + "\n" + result.stderr
+    marker = (r"OK: 確定の道具は確定まで届き、残る RED は人が読む一覧の中に収まった" if rehearsal else
+              r"Repository consistency check passed (?:— all invariants hold\.|with \d+ warning\(s\)\.)")
+    return result.returncode == 0 and not re.search(r"^ERROR[: ]", output, re.M) and bool(re.search("^" + marker + "$", result.stdout, re.M))
+
+
+def same_rehearsal_failure(result, baseline):
+    """空の ERROR 集合・traceback・実行失敗を『既存の赤』と同一視しない。
+
+    >>> from types import SimpleNamespace as R
+    >>> same_rehearsal_failure(R(returncode=1, stdout='', stderr='Traceback'), R(returncode=0, stdout='', stderr=''))
+    False
+    >>> same_rehearsal_failure(R(returncode=1, stdout='ERROR: known\\n', stderr=''), R(returncode=1, stdout='ERROR: known\\n', stderr=''))
+    True
+    >>> same_rehearsal_failure(R(returncode=1, stdout='ERROR: known\\n', stderr='Traceback'), R(returncode=1, stdout='ERROR: known\\n', stderr=''))
+    False
+    """
+    errors = []
+    for r in (result, baseline):
+        if r.returncode != 1 or r.stderr.strip():
+            return False
+        lines = {ln for ln in r.stdout.splitlines() if ln.startswith("ERROR: ")}
+        if not lines or "Traceback (most recent call last)" in r.stdout:
+            return False
+        errors.append(lines)
+    return errors[0] <= errors[1]
+
+
+def validation_diagnostic(result):
+    """Check に届く前の失敗も診断へ残す。"""
+    return f"exit={result.returncode}\n" + "\n".join((result.stdout + "\n" + result.stderr).splitlines()[-12:])[:3000]
+
+
 def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
     """一時的な worktree を base に作り head を merge して consistency を回す。worktree は必ず消す。"""
     tmp = Path(tempfile.mkdtemp(prefix=f"safe-merge-{pr}-"))
@@ -74,9 +120,9 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
                            f"{m.stdout}{m.stderr}")
         c = run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=wt, check=False)
         errors = [ln[:300] for ln in c.stdout.splitlines() if ln.startswith("ERROR:")]
-        if c.returncode or errors:
+        if not validation_passed(c):
             return False, (f"STOP: #{pr} をいまの main ({base[:8]}) に重ねると consistency が赤 ({len(errors)} 件):\n"
-                           + "\n".join(errors))
+                           + ("\n".join(errors) if errors else validation_diagnostic(c)))
         # ADVISORY を知らせる (2026-11-30・d7): consistency は warning だけなら rc=0 なので、PR が新しい ADVISORY を足しても緑のまま
         #   merge されていた (#4770 が e2e の spec を 901 行にして Check 52 の advisory を鳴らし、main で 72 と 7e が見つけた)。
         #   merge は止めない (止める規則は合議の対象) —— 統合が読めるよう、重ねた形の warning を OK の文に添える。main は ADVISORY 0 の運用
@@ -102,10 +148,13 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
         # 確定の道具と、確定の直後に効く面を触る PR は、確定の予行も重ねた形で回す (2026-11-24・fc): 予行は週次 (mutation-probe.yml)
         #   でしか回らず、#3922 (道具が空の「## 記述子の候補」を置く) と #3932 (468z がその節を読む) は、それぞれ緑で入ったのに
         #   組み合わせで次の確定を止めていた (#4000 で直した)。予行は 30 秒ほどかかるので、触った file で絞る
-        changed = [f for f in run(["git", "diff", "-z", "--name-only", f"{base}...{head}"], check=False).stdout.split("\0") if f]
+        diff = run(["git", "diff", "-z", "--name-only", f"{base}...{head}"], check=False)
+        if diff.returncode:
+            return False, "STOP: 変更 file の取得に失敗し、確定の予行の要否を判定できない:\n" + validation_diagnostic(diff)
+        changed = [f for f in diff.stdout.split("\0") if f]
         if any(REHEARSE_TRIGGER.search(f) for f in changed):
             r = run([sys.executable, ".github/scripts/rehearse_version_freeze.py"], cwd=wt, check=False)
-            if r.returncode:
+            if not validation_passed(r, rehearsal=True):
                 errs = {ln for ln in (r.stdout + r.stderr).splitlines() if ln.startswith("ERROR")}
                 # main だけでも同じ赤か (2026-11-26・59 の条件・議題 36): 既に main に在る赤で、無関係な PR を止め続けない。
                 #   PR が新しい赤を足していなければ止めず、帰属を main と書く
@@ -116,12 +165,12 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
                 finally:
                     run(["git", "worktree", "remove", "--force", str(bwt)], check=False)
                 base_errs = {ln for ln in (rb.stdout + rb.stderr).splitlines() if ln.startswith("ERROR")} if rb.returncode else set()
-                if errs <= base_errs:
+                if same_rehearsal_failure(r, rb):
                     return True, (f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑。確定の予行は赤だが、"
                                   f"同じ赤が main だけでも出る (帰属は main・この PR は足していない):\n" + "\n".join(sorted(errs)[:4]) + warn_note)
                 new = sorted(errs - base_errs)
                 return False, (f"STOP: #{pr} をいまの main ({base[:8]}) に重ねると、確定の予行が一覧の外で止まる (次の確定を止める・"
-                               f"main だけでは出ない赤 {len(new)} 件):\n" + "\n".join(new[:4]))
+                               f"main だけでは出ない赤 {len(new)} 件、または未完了の実行):\n" + ("\n".join(new[:4]) if new else validation_diagnostic(r)))
             return True, f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑・確定の予行も通る" + warn_note
         return True, f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑" + warn_note
     finally:
@@ -314,8 +363,8 @@ def reland(pr: str, info: dict) -> int:
                 if h and item not in lt:
                     log.write_text(lt[:h.end()] + item + lt[h.end():], encoding="utf-8")
                     run(["git", "add", str(log)], cwd=wt)
-            run([sys.executable, ".github/scripts/sync_stated_counts.py", "--apply"], cwd=wt, check=False)
-            run([sys.executable, ".github/scripts/sync_size_table.py"], cwd=wt, check=False)  # 予算表の実測の行数
+            run([sys.executable, ".github/scripts/sync_stated_counts.py", "--apply"], cwd=wt)
+            run([sys.executable, ".github/scripts/sync_size_table.py"], cwd=wt)  # 予算表の実測の行数
             run(["git", "add", "-u"], cwd=wt)
             if run(["git", "diff", "--cached", "--quiet"], cwd=wt, check=False).returncode == 0:
                 # 件数だけの commit は、main 側を採って sync で導き直すと変更が残らない。--continue は "nothing to commit" で
@@ -323,18 +372,19 @@ def reland(pr: str, info: dict) -> int:
                 run(["git", "cherry-pick", "--skip"], cwd=wt)
                 continue
             run(["git", "-c", "core.editor=true", "cherry-pick", "--continue"], cwd=wt)
-        run([sys.executable, ".github/scripts/sync_stated_counts.py", "--apply"], cwd=wt, check=False)
+        run([sys.executable, ".github/scripts/sync_stated_counts.py", "--apply"], cwd=wt)
         # 予算表の行数も最後に揃える (2026-11-19 #3683: 衝突の無い載せ直しでは上のループの sync_size_table が走らず、PR と main の両方が
         #   UNIQUE-READING に行を足すと Check 424 の表の行数だけがずれて STOP した)。どちらの sync が書き換えたかは diff で見る
-        run([sys.executable, ".github/scripts/sync_size_table.py"], cwd=wt, check=False)
+        run([sys.executable, ".github/scripts/sync_size_table.py"], cwd=wt)
         run(["git", "add", "-u"], cwd=wt)
         if run(["git", "diff", "--cached", "--quiet"], cwd=wt, check=False).returncode != 0:
             run(["git", "commit", "-q", "-m", "chore: 載せ直しの後に、実測から導ける数と予算表の行数を sync_stated_counts.py --apply と "
                  "sync_size_table.py で書き直す"], cwd=wt)
         c = run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=wt, check=False)
         errors = [ln[:200] for ln in c.stdout.splitlines() if ln.startswith("ERROR:")]
-        if errors:
-            print("STOP: 載せ直した形で consistency が赤。手で直す:\n" + "\n".join(errors))
+        if not validation_passed(c):
+            print("STOP: 載せ直した形で consistency が赤または未完了。手で直す:\n" +
+                  ("\n".join(errors) if errors else validation_diagnostic(c)))
             return 1
         run(["git", "push", "-q", "-u", "origin", new], cwd=wt)
         title = json.loads(run(["gh", "pr", "view", pr, "--json", "title"]).stdout)["title"]
@@ -450,6 +500,8 @@ def main(argv: list[str]) -> int:
         return 1
     bad_ci = [f'{c.get("name")}={c.get("conclusion") or c.get("status") or c.get("state")}' for c in info["statusCheckRollup"]
               if (c.get("conclusion") or c.get("state")) not in ("SUCCESS", "SKIPPED", "NEUTRAL")]
+    bad_ci += [f'validate-level-constraints={c.get("conclusion") or c.get("state")}' for c in info["statusCheckRollup"]
+               if c.get("name") == "validate-level-constraints" and (c.get("conclusion") or c.get("state")) != "SUCCESS"]
     # Architecture のパイプライン (validate-level-constraints) が起動しないことがある (trigger の取りこぼし・2026-11-15 に
     #   4 回)。CodeQL 系だけが緑だと「CI 緑」に見えるので、検査の本体が checks に無ければ止まる (50 の提案)
     if not any(c.get("name") == "validate-level-constraints" for c in info["statusCheckRollup"]):
