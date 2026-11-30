@@ -26,6 +26,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
+Check 489は凍結後のmutation分類の合成対照も実行する。次版の資料・既知の修復対象・無関係のLICENSE・別版・別Check・別anchorを分け、無関係の破損が正常な退役候補と混在しても停止することを確かめる。実際の版確定はこの自己対照では行わない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。

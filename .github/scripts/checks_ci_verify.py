@@ -417,7 +417,8 @@ def run(ctx):
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
     )
-    _bad489 = []
+    from rehearse_version_freeze import freeze_orphan_selftest_errors
+    _bad489 = freeze_orphan_selftest_errors()
     for _args, _want in _tools489:
         try:
             _r = subprocess.run([sys.executable, str(_sc489 / _args[0]), *_args[1:]], cwd=ROOT, text=True,
