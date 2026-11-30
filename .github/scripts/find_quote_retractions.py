@@ -76,7 +76,56 @@ def load() -> list[dict]:
     return messages
 
 
+def source_match_selftest_errors() -> list[str]:
+    """複数の引用元を一時mboxで対照する。出すのは後続の候補で、撤回の認定ではない。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    quote = "The original claim contains enough words to locate reliably"
+    a = ("alice", "2026-11-01", "Earlier discussion", quote)
+    b = ("bob", "2026-11-02", "Current review", quote)
+    rb = ("bob", "2026-11-03", "Re: Current review", "I withdraw my earlier statement.")
+    cases = (
+        ("single source", [b, rb], False, 1),
+        ("other author's earlier match", [a, b, rb], False, 1),
+        ("same author in another thread", [("bob", *a[1:]), b, rb], False, 1),
+        ("repeated source one withdrawal", [b, ("bob", "2026-11-02", "Current review", quote + ". Again."), rb], False, 1),
+        ("same time distinct later messages", [b, rb, ("bob", rb[1], rb[2], "I withdraw a separate statement.")], False, 2),
+        ("older match outside window", [("bob", "2026-09-01", "Current review", quote), b, rb], False, 1),
+        ("two sources with two withdrawals", [a, ("alice", "2026-11-02", "Re: Earlier discussion", "I withdraw my statement."), b, rb], False, 2),
+        ("different sender is not a withdrawal", [b, ("alice", *rb[1:])], False, 0),
+        ("different thread is not a withdrawal", [b, ("bob", rb[1], "Unrelated", rb[3])], False, 0),
+        ("earlier statement is not later", [b, ("bob", "2026-11-01", rb[2], rb[3])], False, 0),
+        ("concession after nonfirst source", [a, b, ("bob", rb[1], rb[2], "I agree. Good point.")], True, 2),
+    )
+    problems = []
+    for label, rows, concessions, expected in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            messages = []
+            for sender, date, subject, body in rows:
+                when = datetime.datetime.fromisoformat(date).replace(tzinfo=datetime.timezone.utc)
+                messages.append(f"From {sender} at example.org {when:%a %b %d %H:%M:%S %Y}\n"
+                                f"From: {sender} at example.org ({sender.title()})\n"
+                                f"Date: {email.utils.format_datetime(when)}\nSubject: {subject}\n\n{body}\n\n")
+            Path(directory, "license-review-2026-November.txt").write_text("".join(messages), encoding="utf-8")
+            args = ["find_quote_retractions.py"] + (["--concessions"] if concessions else [])
+            with patch.dict(main.__globals__, CACHE=directory, collect_quotes=lambda _root: {quote: {"ACD-1.0.against.md:1"}}), \
+                    patch.object(sys, "argv", args), contextlib.redirect_stdout(io.StringIO()) as output:
+                rc = main()
+            if rc != 0 or f"/ candidates: {expected}\n" not in output.getvalue():
+                problems.append(label)
+    return problems
+
+
 def main() -> int:
+    if sys.argv[1:] == ["--self-test-sources"]:
+        errors = source_match_selftest_errors()
+        if errors:
+            print(f"source-self-test failed: {errors}")
+            return 1
+        print("source-self-test: 11 passed")
+        return 0
     messages = load()
     if not messages:
         print(f"No archive messages in {CACHE}. Set DOSSIER_ARCHIVE_CACHE.")
@@ -103,24 +152,26 @@ def main() -> int:
             unresolved += 1
             continue
         resolved += 1
-        m0 = min(src, key=lambda m: m["when"] or datetime.datetime.max)
-        for later in by_thread.get(m0["thread"], []):
-            if later is m0 or later["sender"] != m0["sender"] or not later["when"] or not m0["when"]:
-                continue
-            days = (later["when"] - m0["when"]).total_seconds() / 86400
-            if not 0 <= days <= WINDOW_DAYS:
-                continue
-            for r in pattern.finditer(later["own"]):
-                key = (m0["file"], m0["sender"], later["when"], r.group(0).lower())
-                if key in seen:
+        # 同じ引用が複数の通に在れば、最古の一致だけを唯一の出典と決めない。
+        # 各一致の同じ送り手・同じ会話の後続を読む。撤回の通は二重に数えない。
+        for m0 in src:
+            for later in by_thread.get(m0["thread"], []):
+                if later is m0 or later["sender"] != m0["sender"] or not later["when"] or not m0["when"]:
                     continue
-                seen.add(key)
-                hits += 1
-                ctx = " ".join(later["own"][max(0, r.start() - 160):r.end() + 160].split())
-                print(f"\n## {m0['name']} / {later['when']:%Y-%m-%d %H:%M} / {m0['subject'][:70]}")
-                print(f"- quoted in: {where}")
-                print(f"- quoted text: {q[:150]}")
-                print(f"- later ({days:.1f} days): ...{ctx}...")
+                days = (later["when"] - m0["when"]).total_seconds() / 86400
+                if not 0 <= days <= WINDOW_DAYS:
+                    continue
+                for r in pattern.finditer(later["own"]):
+                    key = (later["file"], later["sender"], later["when"], later["thread"], later["own"], r.group(0).lower())
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    hits += 1
+                    ctx = " ".join(later["own"][max(0, r.start() - 160):r.end() + 160].split())
+                    print(f"\n## {m0['name']} / {later['when']:%Y-%m-%d %H:%M} / {m0['subject'][:70]}")
+                    print(f"- quoted in: {where}")
+                    print(f"- quoted text: {q[:150]}")
+                    print(f"- later ({days:.1f} days): ...{ctx}...")
     print(f"\n# quotes resolved to a message: {resolved} / not resolved: {unresolved} / candidates: {hits}")
     print("# A candidate is for a person to read. No candidate is not proof of no retraction.")
     return 0
