@@ -109,6 +109,22 @@ def fragments(text: str):
 
 
 def main() -> int:
+    if sys.argv[1:] == ["--self-test"]:
+        quote = "The Work is provided under this License without any warranty whatsoever"
+        text = f'ACD-1.0: "{quote}"\n\nCurrent terms: "{quote}"\n\nSmart quotes: “{quote}”\n'
+        if list(fragments(text)) != [(1, quote), (3, quote), (5, quote)]:
+            raise SystemExit("self-test failed: a later or typographic quotation was hidden")
+        if list(fragments(f'"{quote}" and "{quote}"')) != [(1, quote)]:
+            raise SystemExit("self-test failed: duplicate fragments on the same line")
+        wrapped = quote.replace("under this", "under\n> this")
+        if list(fragments(f'“{wrapped}”')) != [(1, quote)]:
+            raise SystemExit("self-test failed: multiline quote normalization or line number")
+        import doctest
+        result = doctest.testmod()
+        if result.failed:
+            return 1
+        print(f"self-test: {3 + result.attempted} passed")
+        return 0
     if any(a in ("-h", "--help") for a in sys.argv[1:]):
         print(__doc__)
         return 0
