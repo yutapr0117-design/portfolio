@@ -54,6 +54,8 @@ advisory (800) を越えた。**圧縮で誤魔化さず、いま触っている
 
 - face (u) は分類の集計だけでなく、仕分け表の ID と見出しの範囲の対応を `_lib_dossier.triage_identity_misses` で検査する。同じ件数を保った ID の重複・欠落や別分類への誤配置を、網羅したことにしない。
 
+- face (g) の REVIEWERS の worked entries・adverse facts・imprecisions と、READY-TO-SUBMIT の不利な事実・errata は、同じ形の申告を全出現で照合する。先頭だけ合う状態では、後の矛盾した申告を成功にしない。
+
 - face (k) は HTTP(S) URL の path・query・fragment を `#N` / `E<n>` の名前空間から除く。法令の `#205` アンカーを PR 番号と誤認して出典リンクを拒まないため。Markdown のリンク表示ラベルと URL の外の参照は検査し続け、Check 489 の正負例で両側を確認する。
 - **面を足したら docstring inventory と `# ── 460.` の説明の両方を更新する**（Check 45）
 - **`re` / `json` は本 module が自分で import する。** 切り出し時にこれを忘れて `NameError` を出し、
