@@ -266,7 +266,8 @@ def self_test() -> int:
             if code or staged != (set() if dry else expected):
                 raise SystemExit(f"self-test failed: staged evidence is incomplete or unrelated changes were staged: {staged}")
             if dry:
-                if (rounds / name).exists() or inventory.read_text(encoding="utf-8") != HEADER:
+                if ((rounds / name).exists() or (root / f"docs/files/LICENSES/rounds/{name}.md").exists()
+                        or inventory.read_text(encoding="utf-8") != HEADER):
                     raise SystemExit("self-test failed: dry-run wrote evidence")
             elif name not in git("show", ":LICENSES/rounds/INVENTORY-2020-onward.md"):
                 raise SystemExit("self-test failed: inventory row is absent from the git index")
