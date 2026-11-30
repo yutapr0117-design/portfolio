@@ -81,7 +81,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 6 (No discrimination against fields of endeavour).** The same sentence of §4.3 excludes
   conditioning "on field of use." §6 goes further in one direction only — it names machine
   learning and text-and-data-mining expressly in order to **permit** them, not to single them out
-  for a condition.
+  for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
 - **OSD 7 (Distribution of licence).** Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
