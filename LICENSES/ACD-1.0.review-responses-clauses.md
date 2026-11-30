@@ -87,11 +87,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > Only "to the fullest extent the law permits" — Section 12.4 uses the same
 > formula, adding in ACD-1.0 "the Dedicator to bind them". The clause is doing two things. It states
 > the Dedicator's intent, which matters for construction under Section 15.1, and
-> it puts a successor on notice, which is what makes an estoppel argument
-> available to a user who relied. It is not an assertion that a bankruptcy
-> trustee is bound in every system. Section 2.9's stated concern with insolvency
-> is there because that is the most common route by which rights reach someone
-> who never made the promise.
+> it identifies the successors and transfers within §2.8. The text alone cannot show when a transferee learned of the dedication or whether a recipient relied on it. Section 2.9 addresses insolvency; ordinary assignments are separately covered by §2.8.
 
 **2026-11-28 追記 — 米国の譲受人に対する優先は、署名のある書面が要る（`QUESTIONS-FOR-COUNSEL.md` 問 1 (j) の材料）**: 17 U.S.C. §205(e)（別の AI Muse は uscode.house.gov で文言を確かめたと書く。写しは `rounds/` に無く、我々は照合していない）は、非独占の許諾が後の著作権の譲渡に優先するのは、その許諾が *“a written instrument signed by the owner of the rights licensed”* で示され、かつ譲渡の前に取られたか、譲渡の記録の前に善意で通知なく取られた場合に限ると定める。ACD-1.4 §16.1・§16.2 の通知だけの適用（署名なし）はこの形式を満たさない。したがって §2.8 の *“to the fullest extent the law permits”* は、この点では §205(e) の要件を当該書面・事実で示せない。譲受人に対する他の抗弁、承継人の約束、禁反言の可否は別問題である。
 
