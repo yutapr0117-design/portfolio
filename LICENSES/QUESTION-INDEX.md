@@ -91,7 +91,7 @@ If your question is not here, that is our omission and worth saying on the list.
 
 | Question | Where |
 |---|---|
-| What happens where abandonment is ineffective? | `jurisdictions.md` — questions, not conclusions, by jurisdiction |
+| What happens where abandonment is ineffective? | If surrender is unavailable but waiver is possible, §3.3 supplies a waiver. The §4.1 licence is already granted independently of that inquiry, and §4.4 says the recipient need not settle it. Local-law conclusions remain in the [jurisdiction notes](ACD-1.0.jurisdictions.md). [§3.3](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L216-L217) [§4.1](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L222-L224) [§4.4](https://github.com/yutapr0117-design/portfolio/blob/2256510d2bb315aa8b069505b679758d055b3d36/LICENSES/ACD-1.4.txt#L242-L246) |
 | **Has a lawyer looked at it, and what would you ask one?** | **No legal review yet.** `QUESTIONS-FOR-COUNSEL.md` — ten questions on which a lawyer's reading would most change the text, ranked by consequence, each answerable on its own |
 | Germany specifically? | `jurisdictions.md` §3 — including that §15.2's reformation and severance may not work there as written, and why the outcome is meant to hold anyway: §4.4 grants the licence independently of §3, so a surrender that fails there does not take the licence with it. Their local effect is a question for counsel (`QUESTIONS-FOR-COUNSEL.md`) |
 | Moral rights in France? | `jurisdictions.md` §4; §12.1/§12.2 are a two-step, not a single waiver |
