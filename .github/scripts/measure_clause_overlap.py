@@ -386,10 +386,21 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
             continue
         for ln, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             hit = None
-            for g in _gram_list(line, k):
-                for sec, strong in grams.get(g, []):
-                    if strong or re.search(r"(?<![\d.])" + re.escape(sec) + r"(?![\d])", line):
-                        hit = (g, sec, strong)
+            # 試作の出力を動かさない選び方 (2026-12-01・#5310 の上に): 1 巡目は従来の規則 (句の消えた最後の条で、
+            #   strong か、行がその条を名指す) で探し、従来拾った行は同じ句・同じ条・同じ段のまま出す (先の条を示すと、
+            #   行が名指す §8.4 を §8.1 と出し、strong の句より先に弱い句を出した)。何も当たらない行だけ 2 巡目で、
+            #   句の消えた先の条を行が名指すかを見る —— 最後の条だけを照らすと、先の条を名指す依拠を落とした
+            for any_named in (False, True):
+                for g in _gram_list(line, k):
+                    cands = grams.get(g, [])
+                    if not cands:
+                        continue
+                    named = [c for c in cands
+                             if re.search(r"(?<![\d.])" + re.escape(c[0]) + r"(?![\d])", line)]
+                    pick = cands[-1] if cands[-1][1] or cands[-1] in named else (
+                        named[-1] if any_named and named else None)
+                    if pick:
+                        hit = (g, pick[0], pick[1])
                         break
                 if hit:
                     break
