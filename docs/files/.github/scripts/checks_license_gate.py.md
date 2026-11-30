@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_gate.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 29 / 31) / docs/architecture/check-repository-consistency-map.md (504)
 ---
 
@@ -31,6 +31,8 @@ Check 504bは一時git履歴の6ケースも検証する。正常な完全履歴
 確定ツールが呼ぶ consistency についても、合成の子 process 結果で失敗の伝播を確かめる。予定された RED は許し、未完了の出力は成功にしない。
 
 Check 504b は確定CLIの実 `main()` へ11種類の日付を渡し、不正な入力がrepository処理へ到達する前に終了2となること、有効な通常日・閏日がその処理へ届くことも確かめる。正式な門や版の確定は実行しない。
+
+Check 504b は、予行の呼出元とコピー先で草案版・適用版が異なる合成treeも通す。確定後の付録と適用履歴の検証は、確定前のコピー先から読んだ版を使う。実際の草案や固定の読みは扱わない。
 
 Check 504b は確定の予行の doctest も実行する。終了コードと最終集計が食い違う状態や途中終了を成功と扱わないことを、毎回のCIで確認する（#5033 の回帰導線を #5078 の実装へ統合）。
 
