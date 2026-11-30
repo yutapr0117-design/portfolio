@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-28
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -112,45 +112,47 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 > **English:**
 >
-> Yes, and that is not an oversight. Section 15.1 resolves ambiguity toward the reading that
-> grants more to You. Applied to Section 8.4, whose reach is deliberately wide and whose
-> causal boundary I conceded was not defined in 1.0 to 1.3 (1.4 states a test: the feature must result, in whole or in part, from the content of the Work), it means the uncertainty does not sit
-> evenly: **it resolves outward.** A Dedicator with a patent portfolio should assume the wider
-> reading of Section 8.4, not the narrower one.
+> Yes, that is the direction Section 15.1 specifies. In respect of the Work, it favours
+> the reading that grants more to You, within what the words allow. Applied to Section
+> 8.4, that is a reason for a Dedicator with a patent portfolio to assess the wider
+> reading, not to assume the narrowest possible grant. Sections 1.7 and 8 still define
+> which claims are within the Dedicator's grant.
 >
-> I would rather state that than have it found. It is the same cost Section 8.4 already carries
-> — an organisation that wants to keep its patents should not use this instrument — and
-> Section 15.1 sharpens it rather than creating it.
+> This is a cost to the Dedicator, not a reason to describe the patent permission as
+> harmless. An organisation unwilling to grant Section 8's patent permissions should
+> not apply this instrument. Section 15.1 makes the intended direction of construction
+> explicit; it does not expand the grant beyond what the text allows.
 >
-> **Why the clause stays anyway.** Two reasons, and the second matters more for this review.
-> First, an instrument whose whole claim is that it imposes no condition cannot also have its
-> ambiguities resolved against the recipient; that would defeat the thing it exists to do.
-> Second, **a construction rule that fixes the direction is how ambiguity is kept from having
-> substantive effect.** The approval standard asks that ambiguities not have a significant
-> effect on what the licence does. Without Section 15.1 an ambiguous clause could be argued to
-> narrow a permission; with it, the text says the wider reading prevails in respect of the Work, and §5.2(c) bars the Dedicator from asserting the narrower one. Removing the rule would make the text look simpler
-> and make its permissions less certain.
+> **Why the clause stays anyway.** It states a recipient-favouring direction, and
+> Section 5.2(c) adds the Dedicator's promise not to assert a narrower permission than
+> Section 15.1 requires. As Q22 explains, the legal effect of that promise remains a
+> separate question. Neither provision demonstrates that every ambiguity lacks a
+> material effect, as approval standard 3 requires. The dossier records a counterexample:
+> the competing readings of Section 8.4 affected the grant and called for a text change
+> in 1.4 despite Section 15.1 (`ACD-1.0.gap-measurements.md` §1.136, standard 3).
 >
-> **What I am not claiming.** Section 15.1 does not make an unclear clause clear. It decides who
-> wins if it stays unclear. Those are different, and the criticism that Section 8.4's test is
-> unclear at its edges is untouched by it.
+> **What I am not claiming.** Section 15.1 neither makes an unclear clause clear nor
+> determines who wins a dispute. A reviewer still has to identify the competing readings,
+> their effect on the permission, and whether the text resolves the difference. The
+> unresolved edges of Section 8.4's causal test remain open.
 
 **なぜこの問答を足すか**: **Q22 は §15.1 を扱っているが、扱っているのは*執行可能性*である**
-（当事者が裁判所に読み方を指示できるのか / §5.2(c) の covenant がそれを実効化する）。
+（当事者が裁判所に読み方を指示できるのか / §5.2(c) の covenant にどのような法的効果があるのか）。
 **「どちら向きに効くか」は扱っていなかった** —— 外部レビュー（2026-09-14）が
 「利用者保護には有利だが、ライセンサーの特許許諾範囲なども広がり得る」と指摘して初めて出た角度である。
 
-**これは我々に不利な方向の事実なので、先に述べる。** §8.4 の因果の境界が未定義であることは
-既に認めており（直前の問答）、**§15.1 はその未定義を「どちらに転ぶか分からない」ではなく
-「広い方に転ぶ」に変える。** 特許を持つ採用者にとっての費用は、**§8.4 単独で見るより重い。**
+**これは Dedicator に不利になり得る方向なので、先に述べる。** 1.4 の §8.4 は因果の試験を置いたが、
+その境界の読みはなお開いている。§15.1 は本文の語が許す範囲で、Work に関して受領者へ広く許諾する読みを
+優先する。特許を持つ採用者は、§1.7 と §8 の範囲内で広い読みを検討する必要がある。
 
-**そのうえで条項は残す**。理由は 2 つで、**2 つ目が審査では効く** ——
-**解釈規則は、曖昧さが実質的効果を持つのを防ぐ機構である。** 承認基準の 1 つが
-「曖昧さが重大な効果を持たないこと」なので、**§15.1 を外すと、曖昧な条項が許諾を*狭める*方向に
-主張されうるようになる。** **外せばテキストは簡単に見え、許諾は不確かになる。**
+**そのうえで条項は残す。** 受領者に有利な解釈の方向と §5.2(c) の約束を本文に置くことには意味がある。
+ただし、**方向の指定だけでは、曖昧さに重大な効果が無いという承認基準 3 を満たしたことにならない。**
+`ACD-1.0.gap-measurements.md` §1.136 の基準 3 行は、§15.1 があっても §8.4 の読みの分岐が許諾の効果を
+左右し、1.4 の本文で直す必要があった例を記録している。
 
-**主張しないこと**: §15.1 は不明確な条項を明確にしない。**不明確なままだったとき誰が勝つかを決めるだけ**で、
-**「§8.4 の判定基準が未定義だ」という批判には何も答えていない。**
+**2026-11-30 訂正**: 旧答えは「曖昧さが実質的効果を持つのを防ぐ」「不明確なら誰が勝つかを決める」と
+断定していた。§15.1 は不明確な語を明確にせず、裁判の結果も保証しない。読みの分岐・各々の効果・本文が
+その差を解消しているかは、引き続き審査で問われる。§8.4 の因果の試験に残る問いも消えない。
 
 ### Q23. §15.6（1.0 の §15.3・contra proferentem を排除する）——排除できるのか
 
