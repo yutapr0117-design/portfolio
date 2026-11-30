@@ -18,6 +18,10 @@ merge された main は赤になりうる。同じ日に実際に起きた: rou
     python3 .github/scripts/safe_merge.py 3060 --dry-run  # 確かめるだけ
     python3 .github/scripts/safe_merge.py 3060 --reland   # 衝突したら、数の行だけなら新しい branch へ載せ直して新しい PR を出す
     python3 .github/scripts/safe_merge.py 3060 --allow-revert  # main の最近の commit を巻き戻す PR を、意図した revert として通す
+    python3 .github/scripts/safe_merge.py --resolve <file> …   # 手元の rebase / cherry-pick の衝突を、--reland と同じ規則で解く
+        (2026-12-01・72 の観測: 同じ日に法令の写しを 6 本置き、在庫表の行の衝突を毎回手で解いた。--reland は統合が回すときだけ解くので、
+        自分の branch を載せ直す作者にも同じ解き方を渡す。解けた file は書き換えて名を出し、解けない塊が残れば file を変えずに頭を出す。
+        git add はしない —— 解いた形を読んでから add する)
 
 **終了コード**: 0 = merge した (または dry-run で止まった)、1 = 止まった、2 = 引数の誤り、**3 = --reland で新しい PR を出した**
 (最後の行 `RELANDED <旧> <新>`・新しい PR は列に入っていないので、列の末尾に足す・2026-11-29)。
@@ -380,6 +384,28 @@ def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
+    if "--resolve" in argv and "-h" not in argv and "--help" not in argv:
+        files = [a for a in argv if not a.startswith("--")]
+        if not files:
+            print("使い方: safe_merge.py --resolve <衝突した file> …")
+            return 2
+        rc = 0
+        for fn in files:
+            p = Path(fn)
+            text = p.read_text(encoding="utf-8")
+            if not _HUNK.search(text):
+                print(f"skip: {fn} に衝突の塊が無い")
+                continue
+            fixed, bad = resolve_numbers_only(text)
+            if fixed is None:
+                rc = 1
+                print(f"STOP: {fn} は解けない塊を持つ (file は変えていない): " + " / ".join(b[:80] for b in bad[:3]))
+                continue
+            p.write_text(fixed, encoding="utf-8")
+            print(f"解いた: {fn} (数の行は main 側・足しただけの表の行は両方を main → 自分の順で残した) —— 読んでから git add する")
+        if MOVED_RECENT:
+            print("注意: AS-OF の「直近の 1 件」で main 側を採った。自分の側の 1 件は LOG へ移す: " + " / ".join(MOVED_RECENT))
+        return rc
     args = [a for a in argv if not a.startswith("--")]
     if len(args) != 1 or not args[0].isdigit() or "-h" in argv or "--help" in argv:
         print(__doc__)
