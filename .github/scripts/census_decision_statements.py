@@ -27,15 +27,16 @@
 「ranked.tsv の 1〜N 位」と書けば、次の人が同じ通を引き直せる。
 
 `noreview`: `license-review` の提出 (件名が For Approval / Approval / Submission の
-スレッドの最初の通) のうち、提出者が本文で法的レビューの不在を自分で述べたものを数える。
-`review-rules.md` §1.141 の「少なくとも 23 件」を再現するための面。**語で探すので下限で
-ある**: 不在を別の言い回しで書いた提出、後続の通でだけ述べた提出、件名に提出の語を
-持たない提出は数えない。逆に「弁護士ではない」は起草のレビューの不在を言っていない
-ことがあるので、出力は文ごとに人が読む。2026-11-08 の実測: 提出 200 件のうち 13 件。§1.141 の
-23 件は手で読んだ数で、返信で不在を述べた提出 (Public Software) と、この語の幅の外の言い回しを
-含む。**道具が再現するのは 13 件までで、23 件の再現には手読みが要る。**
+スレッドの最初の通) から、法的レビューの不在を述べた可能性のある文を抽出する。
+作者が「弁護士ではない」「IANAL」と述べたことや、弁護士が起草していないことだけでは、
+他の人によるレビューの不在を導けない。その形を不在の代わりには数えない。
+2026-11-08 の旧パターンは提出200件から13件を拾ったが、作者の職業・起草者の形も含んでいた。
+これは当時の候補数で、レビュー不在の確認済みの下限ではない。現在のパターンで全アーカイブを
+再測定した数ではない。`review-rules.md` §1.141 の手読みの記録は別の測定である。
+不在を別の言い回しで書いた提出、後続の通でだけ述べた提出、件名に提出の語を持たない提出は
+拾わない。語が一致しても引用・否定・時点の文脈を人が確かめる。自動出力は確認済み件数ではない。
 
-**どちらも下限である。** 正規表現なので言い回しが違う文は取りこぼす。差出人の名前は
+**候補は網羅ではない。** 正規表現なので言い回しが違う文は取りこぼす。差出人の名前は
 議事録の出席者と主な審査者から手で選んだ。
 """
 import collections
@@ -375,12 +376,30 @@ NO_REVIEW = re.compile(r"""(
  \bno\ (?:formal\ |professional\ |external\ )?legal\ (?:reviews?|advice|counsel|analys[ie]s)\b
  |\b(?:has|have)(?:\ not|n't)\ (?:yet\ )?been\ (?:any\ |a\ )?(?:formal\ |external\ |professional\ )?legal\ (?:reviews?|analys[ie]s)\b
  |\b(?:has|have)(?:\ not|n't)\ (?:yet\ )?(?:had|undergone|received)\ (?:a\ |any\ )?(?:formal\ |external\ )?legal\ (?:reviews?|analys[ie]s)\b
- |\bnot\ (?:been\ |yet\ been\ )?(?:legally\ )?(?:reviewed|drafted|vetted|checked|written)\ by\ (?:a\ |an\ |any\ )?(?:lawyer|attorney|counsel|legal)
+ |\bnot\ (?:been\ |yet\ been\ )?(?:legally\ )?(?:reviewed|vetted|checked)\ by\ (?:a\ |an\ |any\ )?(?:lawyer|attorney|counsel|legal)
  |\bnot\ (?:been\ |yet\ been\ )?legally\ (?:reviewed|vetted)\b
  |\bwithout\ (?:any\ )?(?:legal|lawyer|attorney)\ (?:review|input|advice|help)\b
- |\bno\ lawyer\b|\bnot\ a\ lawyer\b|\bI\ am\ not\ an?\ (?:lawyer|attorney)\b|\bI'm\ not\ an?\ (?:lawyer|attorney)\b|\bIANAL\b
- |\bdrafted\ by\ (?:a\ )?lawyer\s*[:?]?\s*no\b|\blegal\ review\s*:\s*(?:none|no)\b
+ |\blegal\ review\s*:\s*(?:none|no)\b
 )""", re.I | re.X)
+
+
+def no_review_sentences(text: str) -> list[str]:
+    """レビュー不在の明示を探す。作者の職業や起草者だけから不在を導かない。
+
+    >>> no_review_sentences('I am not a lawyer. This licence has been reviewed by counsel.')
+    []
+    >>> no_review_sentences('IANAL. External legal review was performed.')
+    []
+    >>> no_review_sentences('Drafted by lawyer: no. Reviewed by lawyer: yes.')
+    []
+    >>> no_review_sentences('This licence was not drafted by a lawyer, but counsel reviewed it.')
+    []
+    >>> no_review_sentences('Legal review: none.')
+    ['Legal review: none.']
+    >>> no_review_sentences('This licence has not been reviewed by a lawyer.')
+    ['This licence has not been reviewed by a lawyer.']
+    """
+    return [x for x in re.split(r"(?<=[.?!])\s+", text) if NO_REVIEW.search(x)]
 
 
 def noreview(out):
@@ -394,12 +413,12 @@ def noreview(out):
             continue
         first[key] = True
         flat = re.sub(r"\s+", " ", own_text(body))
-        hits = [x for x in re.split(r"(?<=[.?!])\s+", flat) if NO_REVIEW.search(x)]
+        hits = no_review_sentences(flat)
         if hits:
             found.append({"date": field(head, "Date"), "from": field(head, "From"), "subject": title,
                           "file": name, "sentences": [h[:300] for h in hits[:3]]})
     json.dump(found, open(out, "w"), ensure_ascii=False, indent=0)
-    print(f"submissions (first messages) {len(first)}; stating no legal review in their own words {len(found)} (a floor)")
+    print(f"submissions (first messages) {len(first)}; possible statements of no legal review {len(found)} (candidates; read the context)")
 
 
 GAP_DAYS = 90
