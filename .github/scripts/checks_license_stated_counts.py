@@ -79,7 +79,7 @@ def run(ctx):
 
     # (b) comparison §1.35: 460 (j) は総数の語だけを見て、"Four" と "the remaining N" は読んでいなかった
     ct = text(L / "ACD-1.0.comparison.md")
-    h1, h2 = ct.find("### Differences an amendment closes"), ct.find("### Differences an amendment does not close")
+    h1, h2 = ct.find("### Differences an amendment closes"), ct.find("### Differences a limited AI amendment may leave open")
     if h1 < 0 or h2 < 0:
         bad.append("(b) comparison.md §1.35: 2 つの見出しが見つからない")
     else:
