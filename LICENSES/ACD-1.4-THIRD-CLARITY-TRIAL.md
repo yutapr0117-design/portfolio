@@ -711,7 +711,7 @@ Perens 氏の文は 1999〜2024 年にわたり、ドシエの中で最も多く
 | §9.2 第 3 文 *"Where a right … is later held to subsist, this Dedication applies to it"* | 後に認められる権利（新しい権利・未知の利用の種類）に、いまの付与が及ぶ | 独では未知の利用の種類についての契約は書面を要し撤回できる（UrhG 31a 条 1 項）が、**誰にでも無償で単純な利用権を与える場合は書面を要しない**（同条 1 項 2 文・いわゆる Linux 条項）—— ACD の §4 はこの形に当たると読む。日本・英米に同種の制限は見つからない（我々の読み） | ①（出典を 30 へ: UrhG 31a 条 1 項 2 文の条文） |
 | §9.1・§9.3・§9.4 | 事実の言明と、受け手に判定を求めないことの宣言 | 法の命題でない | ① |
 | §10.1〜§10.3 | 文書が受け手に条件を課さないことの言明 | 文書の中身についての言明で、どの法域でも真 | ① |
-| §10.2 *"reproduce any notice"* | 表示（権利管理情報）を外しても、法の権利管理情報の保護に触れない | 米国 17 U.S.C. §1202(b) は *"without the authority of the copyright owner or the law"* に外す行為を、EU 指令 2001/29 7 条 1 項は *"knowingly performing without authority"* の除去を禁じる（rounds/2026-11-19-us-17-usc-1202-1203-snapshot.txt・rounds/2026-11-19-eu-infosoc-2001-29-art-6-7-snapshot.txt・2026-11-20・50）。§10.2 が表示を残さなくてよいと述べることは、Dedicator の表示について Dedicator の権限（authority）を与えたと読める。Dedicator 以外が付けた表示は §2.7 の外で、その人の権限の問い | ①（Dedicator の表示について）。他人の表示は法の側で、§2.7 が届く範囲を閉じる |
+| §10.2 *"reproduce any notice"* | Dedicator が権限を持つ Work の表示の省略について、権限のない除去という要件に当たらない読みが立つ | 米国 17 U.S.C. §1202(b) は *"without the authority of the copyright owner or the law"* に外す行為を、EU 指令 2001/29 7 条 1 項は *"knowingly performing without authority"* の除去を禁じる（rounds/2026-11-19-us-17-usc-1202-1203-snapshot.txt・rounds/2026-11-19-eu-infosoc-2001-29-art-6-7-snapshot.txt・2026-11-20・50）。§10.2 は、Dedicator が権限を持つ Work の表示を省く授権と読める。権限の範囲は、誰が表示を置いたかだけでは決まらず、Dedicator が持たない他者の権利には §2.7 により届かない。ライセンス文書（§10.5・§16.4）や偽の CMI（米国 §1202(a)）の成否は別の問い（2026-11-30 訂正・`jurisdictions-sources.md` §9a(5)） | ①（権利者の授権がある範囲の表示省略）。CMI 全般の請求が無いとの結論ではない |
 | §10.4 第 1 文（T81 の後）・第 2 文 | 文書の中に終了と復活の条項が無い | 文書の中身についての言明 | ① |
 | §10.5 | §16 は文書についての条で Work についてではない | 同上 | ① |
 
