@@ -1,0 +1,17 @@
+Source: https://www.legislation.gov.uk/eudr/2001/29/pdfs/eudr_20010029_adopted_en.pdf
+Law: Directive 2001/29/EC of the European Parliament and of the Council of 22 May 2001 on the harmonisation of certain aspects of copyright and related rights in the information society (as adopted; legislation.gov.uk PDF)
+Articles: Article 5(2) (1 sections below; 3 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-11-30 08:55 UTC by portfolio-72, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: b639c8a4fb61b8b212b5949b1b61cbb7cda9ba8bd9260e87a69d6269b3bf625c (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 3.2 (ACD-1.5 draft Sections 2.1)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Directive 2001/29/EC Article 5(2) (Exceptions and limitations) =====
+"2. Member States may provide for exceptions or limitations to the reproduction right provided for in Article 2 in the following cases:"
+"(a) in respect of reproductions on paper or any similar medium, effected by the use of any kind of photographic technique or by some other process having similar effects, with the exception of sheet music, provided that the rightholders receive fair compensation;"
+"(b) in respect of reproductions on any medium made by a natural person for private use and for ends that are neither directly nor indirectly commercial, on condition that the rightholders receive fair compensation which takes account of the application or non-application of technological measures referred to in Article 6 to the work or subject-matter concerned;"
+(Note) Taken from the "Original (As adopted by EU)" PDF that legislation.gov.uk publishes (eudr_20010029_adopted_en.pdf, sha256 816306eede9c9051…), extracted locally with .github/scripts/pdf_text.py and compared after NFKC normalisation and whitespace removal; hyphenation at line ends in the PDF is removed (the hyphen in "subject-matter" is the text's own). Points (c) to (e) are not reproduced. The text says nothing on whether fair compensation can be waived.
