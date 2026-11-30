@@ -23,6 +23,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
+- Check 489 は署名と本文の `--` の違いを一時 mbox 6 条件で照らす。実表示と prose 測定が審査上の条件を署名として落とす退行を止める。
 
 ## Constraints
 

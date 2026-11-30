@@ -87,7 +87,7 @@ def split_parts(msg):
         s = line.rstrip()
         if s.startswith(">"):
             continue
-        if s.startswith("-- ") or s.startswith("_______"):
+        if s == "--" or s.startswith("_______"):
             break
         if s.strip().startswith("----- "):
             break

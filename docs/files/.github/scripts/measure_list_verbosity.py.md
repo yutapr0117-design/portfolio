@@ -47,6 +47,8 @@ python3 .github/scripts/measure_list_verbosity.py --months 2026-June,2026-July
 
 ## Constraints
 
+- 署名の区切りは末尾の空白を除いた行全体が `--` のとき。`-- except patent rights` のような本文の続きは prose に残す。読み手の表示と同じ6対照を `read_thread.py --self-test-signature` で回す。非標準の1行署名は残り得るため、この切分けだけで全署名を識別したとはしない。
+
 - **CI には入れない（意図的）。** 公開アーカイブの取得が要り、CLAUDE.md §7 が「自動監視は CI に
   入れない」と定めている。`verify_dossier_quotations.py` / `measure_clause_clarity.py` と同じ扱い。
 - **窓を変えたら結果も変わる。** 既定は 2026-07〜09 で、§1.85 の数はその窓のものである。
