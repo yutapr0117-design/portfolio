@@ -33,7 +33,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _lib_dossier import errata_text  # noqa: E402  errata の file の一覧は 1 か所
+from _lib_dossier import ERRATA_FILES, errata_text  # noqa: E402  errata の file の一覧は 1 か所
 
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
@@ -46,9 +46,16 @@ KEYS = ("Q", "P", "J", "E", "R", "R①", "R②", "R③", "狭まった", "J出�
 def sections(text: str) -> set[int]:
     """§ の参照を節番号の集合に畳む。"§12.1 to §12.5" と "Sections 3 to 8" は範囲として広げる。"""
     out = set()
-    for a, b in re.findall(r"§\s?(\d+)(?:\.\d+)?(?:\([a-z]\))?\s*(?:to|〜|–|-)\s*§?\s?(\d+)", text):
-        out |= set(range(int(a), int(b) + 1))
-    out |= {int(n) for n in re.findall(r"§\s?(\d+)", text)}
+    part = r"\d+(?:\.\d+)?(?:\([a-z]\))?"
+    for match in re.finditer(r"(?:§\s*|\bSections?\s+)(" + part + r"(?:\s*(?:,|、|・|and|or|to|〜|–|-)\s*§?\s*" + part + r")*)", text, re.I):
+        group = match.group(1)
+        refs = list(re.finditer(part, group))
+        for i, ref in enumerate(refs):
+            n = int(re.match(r"\d+", ref.group(0)).group(0))
+            out.add(n)
+            if i and re.search(r"\bto\b|[〜–-]", group[refs[i - 1].end():ref.start()], re.I):
+                a = int(re.match(r"\d+", refs[i - 1].group(0)).group(0))
+                out.update(range(a, n + 1))
     return {n for n in out if 1 <= n <= 16}
 
 
@@ -79,7 +86,7 @@ def open_items(read) -> set[tuple[str, int, str]]:
                 k = f"{jf.replace('ACD-1.0.', '')} {head} #{nth}"
                 SNIP[k] = " ".join(p.split("**確立していないこと**", 1)[1].split())[:50]
                 items |= {("J", n, k) for n in (sections(p) or sections(last_fix))}
-    for line in errata_text(L).splitlines():
+    for line in "\n".join(read(name) for name in ERRATA_FILES).splitlines():
         m = re.match(r"\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|([^|]*)\|", line)
         if m and not re.search(r"\d+\.\d+ 草案で閉じた", line):
             items |= {("E", n, m.group(1)) for n in sections(m.group(2))}
@@ -90,6 +97,10 @@ def baseline_items() -> tuple[str, set] | tuple[None, set]:
     """基準線を置いた commit (LEGAL-UNCERTAINTY.md を足した commit) の時点の開いている問い。浅い clone では None。"""
     import subprocess
     try:
+        shallow = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--is-shallow-repository"],
+                                 capture_output=True, text=True, check=True).stdout.strip()
+        if shallow != "false":
+            return None, set()
         h = subprocess.run(["git", "-C", str(ROOT), "log", "--diff-filter=A", "--format=%h", "--",
                             "LICENSES/LEGAL-UNCERTAINTY.md"], capture_output=True, text=True, check=True).stdout.split()
         if not h:
@@ -202,7 +213,14 @@ def scan_uncovered() -> tuple[int, list[str]]:
     0 を保つ型なので、出たら必ず受けていない側に数える。返り値: (候補の数, 受けていない候補の list)。
     """
     import subprocess
-    out = subprocess.run([sys.executable, str(ROOT / ".github/scripts/scan_draft_ambiguity.py")], capture_output=True, text=True).stdout
+    try:
+        result = subprocess.run([sys.executable, str(ROOT / ".github/scripts/scan_draft_ambiguity.py")],
+                                capture_output=True, text=True, timeout=60)
+    except subprocess.SubprocessError as exc:
+        raise RuntimeError(f"scan_draft_ambiguity failed: {exc}") from exc
+    if result.returncode or not re.search(r"^## \(a\) ", result.stdout, re.M):
+        raise RuntimeError(f"scan_draft_ambiguity failed or returned no report (rc={result.returncode}): {result.stderr.strip()[:160]}")
+    out = result.stdout
     u = next(iter(sorted(L.glob("ACD-1.*-UNIQUE-READING.md"))[-1:]), None)
     rows = [(set(re.findall(r"(\d+\.\d+)", m.group(1))), m.group(0).lower())
             for m in re.finditer(r"^- (§[^|]+?) \|(.*)$", u.read_text(encoding="utf-8") if u else "", re.M)]
@@ -292,6 +310,37 @@ def baseline() -> dict[int, dict[str, int]]:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        import subprocess
+        from unittest.mock import patch
+        cases = [("Sections 3 to 8", set(range(3, 9))), ("§12.1 to §12.5", {12}),
+                 ("Sections 8.1 and 12.1", {8, 12}), ("§8.1・12.1", {8, 12}), ("§18", set())]
+        for text, expected in cases:
+            if sections(text) != expected:
+                raise SystemExit(f"self-test failed: section references {text!r}")
+        read = lambda name: "| E999 | §8.1 | open |" if name == ERRATA_FILES[0] else ""
+        if open_items(read) != {("E", 8, "E999")}:
+            raise SystemExit("self-test failed: historical errata came from the working tree")
+        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, "true\n", "")):
+            if baseline_items() != (None, set()):
+                raise SystemExit("self-test failed: shallow history treated as an original baseline")
+        for code, output in [(2, ""), (0, "")]:
+            with patch("subprocess.run", return_value=subprocess.CompletedProcess([], code, output, "scanner error")):
+                try:
+                    scan_uncovered()
+                except RuntimeError:
+                    pass
+                else:
+                    raise SystemExit("self-test failed: unavailable scan reported as zero candidates")
+        with patch("subprocess.run", side_effect=subprocess.TimeoutExpired("scanner", 60)):
+            try:
+                scan_uncovered()
+            except RuntimeError:
+                pass
+            else:
+                raise SystemExit("self-test failed: scanner timeout was not reported as unavailable")
+        print(f"self-test: {len(cases) + 5} passed")
+        return 0
     if argv and argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0
@@ -324,6 +373,8 @@ def main(argv: list[str]) -> int:
             print(f"#   + {x[0]} §{x[1]} {x[2][:50]} {SNIP.get(x[2], '')[:40]}")
         for x in gone:
             print(f"#   − {x[0]} §{x[1]} {x[2][:50]} {SNIP.get(x[2], '')[:40]}")
+    else:
+        print("# 基準線の commit の履歴を確認できないため、問いの追加・消失の比較は未測定")
     print(f"# ③ の行で行き先（問い N / jurisdictions / 法律家）を書いていない行: {len(NO_DEST)}"
           "（語では消せない不確実性が第 18 節にだけ在り、台帳の Q / J に数えられない）")
     for x in NO_DEST:
@@ -339,7 +390,11 @@ def main(argv: list[str]) -> int:
     for x in bad19:
         print(f"#   ⚠ {x}")
     print(f"# §19 に行の無い条: {len(MISSING19)} / {c19['条']}（全条を見たと言うには 0）: " + ", ".join("§" + x for x in MISSING19))
-    n_scan, un_scan = scan_uncovered()
+    try:
+        n_scan, un_scan = scan_uncovered()
+    except (RuntimeError, OSError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     print(f"# scan_draft_ambiguity の候補のうち §19 の行が語で受けていないもの: {len(un_scan)} / {n_scan}（[帯の人]・候補を見たと言うには 0）: " + ", ".join(un_scan))
     for e in errs:
         print(f"# ⚠ {e}")

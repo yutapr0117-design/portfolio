@@ -21,6 +21,7 @@ canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 
 ## Constraints
 
+- 過去と現在の問いを比較するときは errata も渡された版の本文から読む。浅い git 履歴は基準線の初回 commit と見なさず未測定と表示する。下位の曖昧さ scanner が失敗・時間切れになったり報告を返さなかった場合、候補ゼロとは報告せず ERROR と終了コード 2 を返す。英語の Section(s) と範囲・列も節へ畳み、Check 489 の `--self-test` で再現する。
 「出典あり」の行の法源の file が無ければ ⚠ を出して終了コード 1。数が減ることは不確実性が減ったことの必要条件で、十分条件ではない（台帳の「establish しないこと」）。
 
 ## Change impact
