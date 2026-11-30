@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVISION-PROTOCOL.md
 audience: 次のセッションの実装者（一次読者） / OSI license-discuss・license-review の参加者（§0 の英文）
-last-updated: 2026-11-23
+last-updated: 2026-11-30
 canonical-ref: LICENSES/FROZEN.md (凍結と venue の単一ソース) / LICENSES/ACD-1.0.discussion-log.md (指摘の記録) / LICENSES/ACD-1.0.errata.md (既知の欠陥)
 ---
 
@@ -104,6 +104,7 @@ courtesy — a discussion whose subject changes underneath it is not a review of
   するので、1.0 の行を残したまま新版の行が増える形になる（**2026-09-28 訂正**: 旧文は「1.1 の 3 行」と書いていたが、実際に増えたのは `ACD-1.1.txt` と `ACD-1.1.machine.json` の 2 行 —— spdx.xml は SPDX 提出時に作る物で 1.1 には無い）。
 - `LICENSE`（適用宣言）と AIO 層の宣言は、**このリポジトリが適用する版を切り替えるときに**新版を指すように更新する（**2026-09-28 訂正**: 旧文は凍結と同時に更新するように読めた。**凍結は本文の byte の約束であって、どの版を適用するかの約束ではない** —— 1.1 は凍結したが適用は 1.0 のままで、切り替えは提出版の確定手順 (5) で行う）。ここは Check 444 が
   cross-surface の一致を強制するので、片側だけ直すと落ちる。
+- 同じ切り替えの日に、その版の逐条の下書き（`ACD-<版>-CLAUSE-REFERENCE-DRAFT.md`）を `ACD-<版>.clause-reference.md` へ改名する（2026-11-30 追記）。Check 464b は適用中の版（`LICENSE` の SPDX-License-Identifier から導く）の逐条をこの名で読み、無ければ「逐条が見つからない」と鳴る。確定の道具は改名しない（1.4 は 2026-11-23 の合議の小議題 3a で手で行い、現在形の参照を一括で直した）。
 
 **版に紐づく文書と、紐づかない文書。**
 

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.5-CLAUSE-REFERENCE-DRAFT.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-24
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4.clause-reference.md / LICENSES/CLAUSE-MAP-1.4-1.5.tsv
 ---
 
@@ -27,6 +27,7 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4.clause-reference.md
 ## Change impact
 
 - 草案の条文を変える commit では、その条の行を同じ commit で直す。
+- 1.5 を確定してこのリポジトリに適用する日に、この file を `ACD-1.5.clause-reference.md` へ改名する —— Check 464b は適用中の版の逐条を `ACD-<版>.clause-reference*.md` の名で読み、無ければ「逐条が見つからない」と鳴る。確定の道具（prepare_version_freeze.py）は逐条を改名しない（1.4 は 2026-11-23 の合議の小議題 3a で手で行った）。
 
 ## Audience-specific notes
 
