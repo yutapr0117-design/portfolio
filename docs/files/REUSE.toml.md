@@ -1,8 +1,8 @@
 ---
 file: REUSE.toml
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-23
-canonical-ref: LICENSE (許諾の権威) / LICENSES/ACD-1.0.txt (本文) / LICENSES/ACD-1.0.against.md #106 / LICENSES/ACD-1.0.against.md #108
+last-updated: 2026-11-30
+canonical-ref: LICENSE (適用版と許諾の権威) / LICENSES/ACD-1.4.txt (現在の適用本文) / LICENSES/ACD-1.0.against.md #106 / LICENSES/ACD-1.0.against.md #108 / LICENSES/MACHINE-SURFACES-AUDIT.md (M2 の測定記録)
 ---
 
 # REUSE.toml
@@ -10,7 +10,8 @@ canonical-ref: LICENSE (許諾の権威) / LICENSES/ACD-1.0.txt (本文) / LICEN
 ## What
 
 **file 単位のライセンス情報**（REUSE Specification 3.3）。リポジトリ全体に
-`LicenseRef-ACD-1.0` を、`LICENSES/rounds/**` には `NOASSERTION` を割り当てる。
+`LicenseRef-ACD-1.4` を、`LICENSES/rounds/**` には `NOASSERTION` を割り当てる。
+注釈の存在は REUSE 適合の証明ではなく、適用版は root `LICENSE` と Check 444n で照合する。
 
 ## Why
 
@@ -45,18 +46,30 @@ REUSE 3.3 は comment header を **RECOMMENDED** と述べるだけで required 
   **その bind は `against.md` #108 に別途記録してあり、承認されれば解消する。**
 - **著作権行は出自の記録**であって、権利の存在の保証でも、すべての権利が消えたという判定でもない。
   適用本文の §3 は法が許す範囲で Covered Rights を放棄し、§4.4 はその効力と独立に許諾する。root `LICENSE` と同じ区別である。
+- **⚠ これは REUSE 適合の主張ではない。** [REUSE Specification 3.3 の License Files](https://reuse.software/spec-3.3/#license-files) は
+  licence file の名を SPDX 識別子に合わせ、`LICENSES/` にその他のファイルを置かないことを求める。
+  未登録の 1.4 なら名は `LICENSES/LicenseRef-ACD-1.4.txt` だが、このリポジトリは凍結した本文の path を動かさない。
+- **命名だけが lint の失敗理由ではない。** 2026-09-24 の `reuse lint` 6.2.0 の測定では、同じ `LICENSES/` に置く審査資料から
+  重複識別子が作られ、本文評価前に CRITICAL で停止した。資料を移した scratch コピーでは、散文・コード内の tag の文字列に由来する
+  invalid expression も残った。根拠は `MACHINE-SURFACES-AUDIT.md` M2 と `against.md` #108。
+  これはその日の測定記録であり、当時の件数を現在の再測定結果とは扱わない。
+- **OSI の承認と SPDX 登録と REUSE 適合は別。** SPDX が同じ短縮識別子を登録し、注釈も登録後の識別子に合わせた場合には命名の問題が解消し得る。
+  審査資料を含むディレクトリ構成や散文中の tag の問題は、登録だけでは解消しない。
+- **著作権行は「歴史的事実としての著作」であって存続する主張ではない**
+  ——ACD-1.0 §3 が Covered Rights を放棄している。root `LICENSE` の
+  *"Authorship remains a historical fact; the rights do not"* と同じ区別である。
 - **`LICENSES/rounds/**` は他人の言葉**なので `NOASSERTION` にしてある。
   **保存しているのは記録であって、我々が権利を主張する対象ではない。**
 
 ## Change impact
 
 - 識別子を変えるときは `LICENSE` / `machine.json` / Check 444 の 6 面と**同時に**。
-- **SPDX へ登録されたら** `LicenseRef-ACD-1.0` → `ACD-1.0` へ、
-  併せて #108 の命名 bind も解消する。
+- **SPDX へ登録されたら** 実際に登録された版と識別子を確認して、注釈・本文の path・適用面を揃える。
+  その後に `reuse lint` を再実行し、登録を根拠に全適合を推定しない。
 
 ## Audience-specific notes
 
 - **AI（実装者）**: **仕様を読まずに「できない」と書かない** —— この file が存在するのは、
   そう書いた disposition を原典で反証したからである。
 - **監査人**: **適合していない点をこの file 自身が冒頭で述べている。**
-- **第三者**: 許諾の権威は `LICENSE` と `LICENSES/ACD-1.0.txt` である。
+- **第三者**: 許諾の権威は `LICENSE` と、そこが名指す版の本文である。
