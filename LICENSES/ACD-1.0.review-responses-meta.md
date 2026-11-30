@@ -165,16 +165,19 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > That combination is a reasonable thing to do and I considered it. Three things
 > made me stop.
 >
-> First, it produces a document set whose interaction the user has to work out.
-> CC0 Section 4(a) says patents are *not* affected; Apache-2.0 Section 3 grants
-> patents but terminates that grant on litigation. A recipient of both has to
-> decide which sentence governs their situation, and that is a worse position
-> than either alone.
+> First, the two instruments must be applied with their respective scopes clear.
+> CC0 Section 4(a) leaves patents unaffected by CC0; it does not prohibit the
+> same rightsholder from separately granting a patent licence under Apache-2.0.
+> Those two provisions are not inherently contradictory.
 >
-> Second, Apache-2.0 imposes conditions — notice retention, the NOTICE file,
-> marking changes. Combining it with CC0 does not make those conditions go away;
-> it makes it ambiguous whether they apply. The property I wanted is
-> *no conditions*, stated once, unambiguously (Section 10.1).
+> Second, a recipient may be able to rely on CC0 for copyright permissions while
+> looking to Apache-2.0 for patent permission. That does not make Apache's patent
+> grant unconditional: its Section 3 is subject to the licence terms, covers
+> specified claims necessarily infringed by contributions, and terminates on
+> the litigation it describes. The application notice and the acts for which
+> Apache permission is relied on must be examined; we should not assume every
+> Apache redistribution condition automatically governs a use independently
+> permitted by CC0, or that CC0 removes conditions from Apache's patent grant.
 >
 > Third, neither instrument says anything about reservation for TDM, and the
 > combination still says nothing.
@@ -183,7 +186,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > is preferable to a new text, that is exactly the kind of answer this review is
 > for.
 
-**なぜこう答えるか**: 「既存の組み合わせで足りる」は proliferation 指摘の**最も強い形**であり、Q1 の一般論では答えきれない。**具体的に矛盾する条文（CC0 §4(a) と Apache §3）を突き合わせて示す**のが有効。
+**なぜこう答えるか**: 「既存の組み合わせで足りる」は proliferation 指摘の**最も強い形**であり、Q1 の一般論では答えきれない。[CC0 §4(a)](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) が自身の射程から特許を外すことと、[Apache §3](https://www.apache.org/licenses/LICENSE-2.0) が別に特許を許諾することは矛盾しない。組合せでも残る特許許諾の条件・範囲を具体的に比べる（原文照合: 2026-11-30）。
 
 ### Q14. 名称の "Autonomous" は誤解を招かないか
 
