@@ -111,6 +111,36 @@ def _line_span_regressions471l():
             if _line_span471l(text, first, last) != (count, span)]
 
 
+def _duplicate_heads471j(text):
+    """H2 の同一文言、または同じ節番号の別名を重複として返す。日付・番号の範囲は節 ID にしない。"""
+    seen, duplicates = set(), set()
+    for line in text.splitlines():
+        if not line.startswith("## "):
+            continue
+        number = re.match(r"^## +\** *§? *((?:\d+|[A-Z]\.\d+)(?:\.\d+)*[a-z]{0,2}|[A-Z](?=\.))(?:\.(?![0-9.])|[ \t．　])", line)
+        key = "§" + number.group(1) if number else line.rstrip()
+        if key in seen:
+            duplicates.add(key)
+        seen.add(key)
+    return sorted(duplicates)
+
+
+def _head_regressions471j():
+    """文言が異なる同じ番号と、正当な別番号・日付・定型小見出しを対照する。"""
+    cases = [("## 9. France\n## 9. Germany", ["§9"]),
+             ("## 2.3 First\n## 2.3 Second", ["§2.3"]),
+             ("## A. First\n## A. Second", ["§A"]),
+             ("## B.1 First\n## B.1 Second", ["§B.1"]),
+             ("## **9. First**\n## §9. Second", ["§9"]),
+             ("## Status\n## Status  ", ["## Status"]),
+             ("## 9. First\n## 10. Second\n### Repeated\n### Repeated", []),
+             ("## 2026-09-25 First\n## 2026-10-25 Second", []),
+             ("## 1. First\n## 1.45〜1.50 moved\n## 1.450 Separate", []),
+             ("## The first\n## The second\n## A first look\n## A second look", [])]
+    return [f"見出し対照 {i}" for i, (text, expected) in enumerate(cases, 1)
+            if _duplicate_heads471j(text) != expected]
+
+
 def run(ctx):
     """Run the reference-resolution Checks. ctx carries shared check()/ROOT by reference."""
     ROOT = ctx.ROOT
@@ -514,11 +544,11 @@ def run(ctx):
         #   (f) は §番号の衝突を見るが、番号の無い見出しや同一ファイル内の重複は射程外だった。
         #   `### ` は定型の小見出し（「この節が establish しないこと」等）が正当に繰り返されるので対象外
         #   （含めると 8 file を誤検出した・実測）。
+        for _error471j in _head_regressions471j():
+            _bad471.append(_error471j)
         for _hf471 in sorted(_lic471.glob("*.md")):
-            _hs471 = [_l.rstrip() for _l in _hf471.read_text(encoding="utf-8").split("\n") if _l.startswith("## ")]
-            _dup471 = sorted({_h for _h in _hs471 if _hs471.count(_h) > 1})
-            for _h in _dup471:
-                _bad471.append(f"{_hf471.name}: 見出し「{_h[:60]}」が 2 回以上ある (§ 参照の着地点が決まらない)")
+            for _h in _duplicate_heads471j(_hf471.read_text(encoding="utf-8")):
+                _bad471.append(f"{_hf471.name}: 見出しまたは節番号「{_h[:60]}」が 2 回以上ある (§ 参照の着地点が決まらない)")
 
         check(
             not _bad471,
