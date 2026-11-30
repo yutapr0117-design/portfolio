@@ -190,8 +190,10 @@ def main() -> int:
         if raw is None or not raw.strip():
             failures.append(lid)
             continue
-        text = raw.lower()
-        for fam, by in directions(raw).items():
+        # 折返しやタブは語の不在ではない。行末の実在するハイフンも保ったまま、分割された複合語をつなぐ。
+        flat = " ".join(re.sub(r"(?<=\w)-\s*\n\s*(?=\w)", "-", raw).split())
+        text = flat.lower()
+        for fam, by in directions(flat).items():
             for d, ss in by.items():
                 directed.setdefault(fam, {}).setdefault(d, []).append((lid, ss[0]))
         for term in TERMS:
