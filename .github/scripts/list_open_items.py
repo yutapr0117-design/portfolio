@@ -242,9 +242,15 @@ def _self_audit_items(st: str) -> list[tuple[str, str, str, str]]:
 
 def _trial_items() -> list[tuple[str, str, str, str]]:
     out = []
-    for p in sorted(L.glob("ACD-1.4-*TRIAL.md")):
+    # 全版の試作の冊を読む (2026-11-30・d7): 旧版は `ACD-1.4-*TRIAL.md` の名で決め打ちし、1.4 の確定の後に作った
+    #   ACD-1.5-CLARITY-TRIAL.md を 1 つも読まなかった。1.5 の冊は答えを待つ試作を「**先に登録する反例」の段落でなく
+    #   見出しの「**反例待ち**」で名乗るので、その形も読む (§10 T143 が一覧に出ていなかった)
+    for p in sorted(L.glob("ACD-1.*-*TRIAL.md")):
         lines = p.read_text(encoding="utf-8").splitlines()
         for i, ln in enumerate(lines):
+            if re.match(r"^#{2,3} ", ln) and "**反例待ち**" in ln:
+                out.append((f"{p.name}:{i + 1}", "反例待ち", re.sub(r"\*\*", "", ln.lstrip("# "))[:110], "反例 / 本文"))
+                continue
             if ln.startswith("**先に登録する反例"):
                 rest = []
                 for nx in lines[i + 1:]:
