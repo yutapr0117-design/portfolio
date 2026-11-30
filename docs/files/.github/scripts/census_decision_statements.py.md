@@ -33,6 +33,8 @@ OSI の 2 つのリストのアーカイブ全数から、決める側の発言�
 
 ## Change impact
 
+候補の通数と語数を数えるとき、同じ Message-ID の転載を1通にまとめる。同じ差出人・同じ日時でも別の Message-ID なら別通である。Message-ID が無いときだけ、差出人・時差を考慮した時刻・本文の組で重複を近似する。同じ日時というだけでは本文の異なる通を捨てない。`python3 -m doctest .github/scripts/census_decision_statements.py` で、同時刻の別通・別リストへ届いた同一ID・ID欠落時の本文対照を照らす。実際の全アーカイブの新しい件数は再集計するまで確定しない。
+
 `LICENSES/ACD-1.0.reviewer-positions.md` §1.140 と `LICENSES/AS-OF.md` の数はこの道具の出力である。差出人や正規表現を変えると数が動く。
 
 「rounds に在るが READ-THREADS に無い」の照合は、`rounds/` の `Subject:` を折り返し（次の行が空白で始まる）ごとつないで鍵にする（2026-11-12）。1 行目だけを読んでいた間は、折り返した件名（rounds の 100 file・408 件）の会話がこの照合から外れていた。直した日に main で 1 件（2026-09-05 の "Weak copyleft license with network use requirement?"）が新たに出た。読了の数（READ-THREADS の行から数える）はこの照合を使わないので動かない。
