@@ -103,8 +103,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 >
 > We agree with the premise. Where someone other than the Steward applies the Dedication under
 > Section 16.3, our dossier is a non-party's statement. In ACD-1.4 the Steward appears only
-> in Sections 16.4 and 16.5, which Section 16.6 says "bind no one in respect of the Work", so
-> the only readings that reach such a dispute are those each Dedicator adopts with the text: the
+> in Sections 16.4 and 16.5, which Section 16.6 says "bind no one in respect of the Work", so the dossier alone cannot settle how another Dedicator’s grant will be construed. A reader can check these interpretive provisions in the instrument itself: the
 > reason sentences in Sections 6.5 and 8.2 to 8.4, and the construction rules in Sections 15.1
 > and 15.6. For the split between Sections 8.1 and 8.4, the text itself says the Section 8.1
 > proviso is "deliberately absent" from Section 8.4, that "Section 8.1 alone governs a feature
