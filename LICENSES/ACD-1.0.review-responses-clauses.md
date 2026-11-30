@@ -673,8 +673,8 @@ of copyright** or words of the same purport **that such person knows to be false
 > **English (ACD-1.4):**
 >
 > The draft is written so as not to assert either premise. The Preamble says "silence is not
-> refusal"; Section 6.5 says Section 6 "states expressly what Sections 3 to 5 and 8 would in any
-> event permit"; Section 6.4 says whether a right subsists in a model or output "is not decided
+> refusal"; Section 6.5 says Section 6 "operates on its own footing (Section 2.4) and also states
+> expressly what Sections 3 to 5 and 8 would in any event permit"; Section 6.4 says whether a right subsists in a model or output "is not decided
 > here and does not need to be"; and Section 9.2 "makes no representation that any right
 > subsists" and "asserts no right in Machine-Generated Material". What the text cannot control
 > is how express statements are read in aggregate: whether courts would treat many express
