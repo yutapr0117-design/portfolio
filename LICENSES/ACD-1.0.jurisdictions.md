@@ -297,7 +297,7 @@ L121-4 の *cessionnaire* に当たるか。L121-4 の本文は、取得の道�
 
 ### 5a. 法定の終了権（17 U.S.C. §203）—— 「irrevocable」は、米国の §4 については statute に負ける
 
-**2026-09-19 に原典で確認した**（`https://www.law.cornell.edu/uscode/text/17/203`。下の (a)・(a)(5)・(b) の文の頭は、2026-11-19 の写し `rounds/2026-11-19-us-17-usc-203-1201-snapshot.txt` に在る —— 道具が 125 字で切ったので、文の後半は写しに無い）。
+**2026-09-19 に原典で確認した**（`https://www.law.cornell.edu/uscode/text/17/203`）。写しとの境目は引用ごとに違う: (a) の引用は、頭の文の全文を 125 字以内の片で継いだ 2026-11-30 の写し `rounds/2026-11-30-us-17-usc-203-a-opening-sentence-snapshot.txt` に全部在る（2026-11-19 の写し `rounds/2026-11-19-us-17-usc-203-1201-snapshot.txt` は *"grant of a transfer"* で切れていて、下の帰結が依拠する *"or license"* を持たなかった）。(a)(5) の引用は 2026-11-19 の写しの片 *"Termination of the grant may be effected notwithstanding any agreement to the contrary"* の中に収まり、その後の語は引いていない。下で引く (b) の *"all rights … that were covered by the terminated grants"* も、同じ写しの片の中に収まる。
 条文はこう定める:
 
 > *"the exclusive or nonexclusive **grant of a transfer or license** of copyright or of any right
