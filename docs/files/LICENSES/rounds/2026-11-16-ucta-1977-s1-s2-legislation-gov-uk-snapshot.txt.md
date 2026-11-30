@@ -17,6 +17,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+まず s.1(3) で事業上の責任の範囲を特定する。対象になる場合に、s.2 の死亡・人身損害とその他の損害を区別し、草案の免責にどの限界が関わるかを確認する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-ucta-1977-s1-s2-legislation-gov-uk-snapshot.txt#L15-L28)。草案で対照する箇所は [1.5草案 §8.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L371-L382)。 [発行元の資料](https://www.legislation.gov.uk/ukpga/1977/50/section/2)。
+
 WebFetch で取得し、先頭に取得の方法と限界を書いた。
 
 ## Constraints
