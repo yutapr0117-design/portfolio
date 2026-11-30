@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/rehearse_version_freeze.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/prepare_version_freeze.py (予行する道具) / .github/workflows/mutation-probe.yml (週次の実行)
 ---
 
@@ -27,7 +27,7 @@ consistency は最後の成功・失敗集計まで出たことを確認する�
 
 ## Constraints
 
-- 上の doctest は Check 504b からも毎回実行する。
+- 上の doctest は Check 504b からも毎回実行する。`freeze_process_selftest_errors()` は確定の道具が呼ぶ consistency の結果も、完了した成功・予定された RED・途中終了・空出力・シグナル停止で対照する。
 
 - HEAD を見る。commit していない変更は予行に入らない。
 - `EXPECTED` は確定の直後に残って正しい RED の一覧である。一覧の外の RED は、確定の日に止まる場所が増えたことを意味する。
