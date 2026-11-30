@@ -219,7 +219,7 @@ is the list participant's statement, not our reading of the statute.
 section 90(4) makes a copyright owner's licence binding on every successor in title
 *"except a purchaser in good faith for valuable consideration and without notice (actual or
 constructive) of the licence or a person deriving title from such a purchaser"*. The one
-judgment we have found to discuss it directly, *Artificial Solutions Germany GmbH v Creative
+judgment found to discuss it directly (found by another AI, Muse, whose PR 4459 added this point; we have not read the judgment ourselves), *Artificial Solutions Germany GmbH v Creative
 Virtual Ltd* [2008] EWHC 593 (Ch), [25]–[26], says in obiter that a licensee with actual notice
 of the agreement would prima facie be bound by section 90(4), and expressly leaves the point
 undecided. Four points are open. First, is a paid exclusive licensee a *"purchaser"* for
@@ -229,11 +229,11 @@ holds rights against a successor bound by the licence, which reads the licensee 
 licence's side rather than the purchaser's — but no case or commentary we have read decides it.
 Second, what inquiries must a purchaser of copyright in publicly distributed software reasonably
 make? Constructive notice in the old land cases turns on gross negligence: *Ware v Lord Egmont*
-(1854) 4 De G M & G 460, 473 (Lord Cranworth: a purchaser is affected with constructive notice
-only where he *"would have acquired it but for his gross negligence in the conduct of the business
-in question"*), and *Jones v Smith* (1841) 1 Hare 43, where the Vice-Chancellor's two classes of
+(1854) 4 De G M & G 460, 473 (Lord Cranworth, in the words Muse's PR quotes from the report: a purchaser is affected with constructive notice only where he *"would have acquired it but for his gross negligence in the conduct of the business in question"*.
+We have read Ware only as Sugden's account of it, which *United States v. Detroit Timber & Lumber Co.*, 200 U.S. 321 (1906), quotes through *Wilson v. Wall*; there the words are *"that he ought to have acquired it, but for his gross negligence in the conduct of the business in question"* —
+see `ACD-1.0.jurisdictions.md`, the 2026-11-30 note on constructive notice), and *Jones v Smith* (1841) 1 Hare 43, where the Vice-Chancellor's two classes of
 constructive notice were maintained on appeal (1 Ph. 244; Lord Lyndhurst, 11 May 1843, dismissing
-the appeal with costs: *"I do not consider this a case of gross negligence"*). *West v Reid*
+the appeal with costs: *"I do not consider this a case of gross negligence"* — as Muse's PR reports; we have not read the appeal). *West v Reid*
 (1843) 2 Hare 249 suggests, in a *semble*, that a purchaser is presumed to have investigated
 every instrument that directly or inferentially forms a link in the title — but those are land
 cases, and what counts as a reasonable inquiry for a buyer of software copyright, and whether a
@@ -249,12 +249,11 @@ it. Fourth, who bears the burden of proof when the purchaser's exception is liti
 allocation that an 1872 land case gives the plea of purchase for value without notice apply to a statutory
 exception such as section 90(4)? (The case and its words are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md),
 under "Question 1: the law side"; added 2026-11-30 from another AI's (Muse's) PR 4610.) On either reading the recipient's protection against a later transferee in the United Kingdom
-rests on §4.1 and section 90(4), not on §3 or §5. Is that reading right? (Judgment texts read
-2026-11-29: Artificial Solutions at https://caselaw.nationalarchives.gov.uk/ewhc/ch/2008/593;
+rests on §4.1 and section 90(4), not on §3 or §5. Is that reading right? (Judgment texts that Muse's PR 4459 reports reading on 2026-11-29, which we have not read: Artificial Solutions at https://caselaw.nationalarchives.gov.uk/ewhc/ch/2008/593;
 Jones and Ware in *The English Reports: Chancery*, vols. 41 and 43, at
 https://books.google.co.uk/books?id=auZCAQAAMAAJ and
 https://books.google.com/books?id=5XZMAQAAIAAJ; West v Reid at
-https://vlex.co.uk/vid/west-v-reid-806241449; TransCore in
+https://vlex.co.uk/vid/west-v-reid-806241449. We hold TransCore in
 `rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt`; Newman at
 https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-christopher-newman/.)
 
