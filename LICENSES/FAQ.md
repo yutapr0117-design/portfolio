@@ -257,14 +257,17 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 ### A17. fork / vendoring / ミラーは自由か
 
-> **English:** Yes, and nothing is required. Section 4.5 permits distribution of the Work and
+> **English:** Yes. In Your capacity as a recipient, Section 4.5 permits distribution of the Work and
 > any adaptation under any terms You choose; Section 10.2 says You need not retain this file,
 > reproduce any notice, or state that the Work was modified. Vendoring into a monorepo,
-> mirroring, and forking are all ordinary uses.
+> mirroring, and forking are all ordinary uses. If You are also a Dedicator of material in that
+> distribution, Section 4.5's last sentence does not permit You to impose on that material
+> anything Section 5 forbids. Section 10.1 likewise excepts Your capacity as a Dedicator.
 
 **ただし §4.6** —— あなたが付けた条件は「あなたが与えるもの」を規律するだけで、
 **受領者と本 Dedication の関係を切らない**。fork を閉じた条件で配っても、元の Work に
 ついては受領者が自分の権利として §1.6 の "You" になる。
+自分がその素材の Dedicator でもある場合の約束と、§5.2(b)・同条末段の例外は A3・A30 を参照。
 
 **Application (ACD-1.4).** A utility is separable from a larger dedicated source archive. Must the recipient redistribute the rest of the archive to use the utility? Section 2.1 extends the Dedication to each separable part. This does not establish that a separately licensed vendored file was dedicated in the first place. Determine its notice and ownership before applying the separability rule. [§2.1](ACD-1.4.txt#L140-L141) [§16.2](ACD-1.4.txt#L648-L661)
 
@@ -416,9 +419,11 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 
 ### A23. 派生物に別のライセンスを付けてよいか。逆に、他人の貢献はどう扱われるか
 
-**付けてよい。制限は無い。** ACD は権利を留保しないので、派生物へ GPL でも Apache-2.0 でも
-プロプライエタリでも、好きな条件を付けられる。copyleft のような「同じ条件で配れ」という
-要求は存在しない（§10 / §11 が「条件ではない」と繰り返すのはこのため）。
+**受領者として、別の条件で配ってよい。** §4.5 は、Work とそれを含む翻案物・集合物を、
+ACD と両立しないものを含む任意の条件で頒布することを許す。copyleft のような「同じ条件で配れ」という
+要求は存在しない（§10.2）。
+
+**あなた自身が、その頒布物のある素材の Dedicator でもある場合は、その立場の約束も読む。** §4.5 の末文は、その素材について §5 が禁じることまで課すことを許さない。§10.1 の「条件を課さない」にも Dedicator としての立場の例外がある。寄与を出す人については、§1.9 の Contribution に当たり §2.6 の既定が働くかを確認する（後段）。商標・名や、写し・使用の許しでないサービスの代金として合意した支払い、および自己の Work 以外の素材等に関する §5.2 の例外は A30 を参照。
 
 ただし正確に言うと、**あなたが付けた条件は、あなたが与えるものを規律するが、Work について Dedicator が既に与えたものは狭めない**（§4.6・あなたが与えるものに ACD の部分の写しも入る、と我々は読む）。
 あなたから受け取った人も、許しを行使すれば自分の権利で You になる —— あなたが派生物に条件を付けても、
