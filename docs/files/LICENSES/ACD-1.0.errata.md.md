@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.errata.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-30
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/FROZEN.md / LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.submission.md
 ---
 
@@ -48,3 +48,7 @@ discussion-log にどの指摘がどの変更を導いたか記録）を固定�
   ない、と本文に書いてある。
 - **監査人**: 「直せない期間に見つけた欠陥をどう扱うか」の実例。隠す・こっそり直す・
   公開して残す、の 3 択で 3 番目を取っている。
+
+## 2026-11-30 — Qimonda の判決射程
+
+E30 の修復理由で、§2.8 の接続が実際に効くと断定していた箇所を修正した。歴史上の本文変更と閉じた状態は残し、Qimonda がその機構の効力を判示したわけではないと明確にした。

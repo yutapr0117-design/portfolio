@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-sources.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (元の文書)
 ---
 
@@ -30,3 +30,7 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (元の文書)
 ## Audience-specific notes
 
 - **監査人**: 移す前の本文は、この文書を足した commit の親の `ACD-1.0.jurisdictions.md` に在る。
+
+## 2026-11-30 — Qimonda の判決射程
+
+Qimonda の §1522(a) による個別衡量と、破産裁判所の §1506 の別の理由を分けた。ACD の放棄や承継人条項が有効だという根拠へ飛躍していた説明を、設計上の推論と未確立事項へ戻した。
