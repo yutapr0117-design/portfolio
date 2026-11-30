@@ -24,7 +24,7 @@ def main() -> int:
     pointer = ('ACD-1.9-DRAFT -- THIS DRAFT HAS BEEN FROZEN. THIS FILE IS A POINTER.\n'
                + 'Old explanatory notes. ' * 200)
     two = {'ACD-1.9-DRAFT.txt': valid + 'Old notes. ' * 100, 'ACD-1.10-DRAFT.txt': valid}
-    # name, input files, explicit path (None means default), selected filename, real candidate expected
+    # name, input files, explicit path(s) (None means default), selected filename, real candidate expected
     cases = [
         ('none', {}, None, None, False),
         ('only-pointer', {'ACD-1.9-DRAFT.txt': pointer}, None, None, False),
@@ -39,6 +39,7 @@ def main() -> int:
                                        'ACD-1.10-DRAFT.txt': valid + 'New notes. ' * 200}, None, None, False),
         ('explicit-older', two, 'ACD-1.9-DRAFT.txt', 'ACD-1.9-DRAFT.txt', True),
         ('explicit-newer', two, 'ACD-1.10-DRAFT.txt', 'ACD-1.10-DRAFT.txt', True),
+        ('explicit-two', two, ('ACD-1.9-DRAFT.txt', 'ACD-1.10-DRAFT.txt'), None, False),
         ('explicit-release', {'ACD-1.4.txt': valid}, 'ACD-1.4.txt', 'ACD-1.4.txt', True),
         ('explicit-missing', {'ACD-1.10-DRAFT.txt': valid}, 'missing.txt', None, False),
         ('explicit-empty', {'ACD-1.10-DRAFT.txt': valid, 'empty.txt': ''}, 'empty.txt', None, False),
@@ -68,11 +69,13 @@ def main() -> int:
             for name, flags, needle in modes:
                 args = [sys.executable, str(scripts / name), *flags]
                 if explicit is not None:
-                    args.append(str(lic / explicit))
+                    paths = [explicit] if isinstance(explicit, str) else explicit
+                    args.extend(str(lic / path) for path in paths)
                 result = subprocess.run(args, cwd=root, capture_output=True, text=True, timeout=10)
                 count += 1
                 if selected is None:
-                    ok = result.returncode != 0 and not result.stdout.strip() and bool(result.stderr.strip())
+                    ok = (result.returncode != 0 and not result.stdout.strip()
+                          and bool(result.stderr.strip()) and 'Traceback' not in result.stderr)
                 else:
                     ok = result.returncode == 0 and result.stdout.startswith('# ' + selected + ': ')
                     if has_candidate:

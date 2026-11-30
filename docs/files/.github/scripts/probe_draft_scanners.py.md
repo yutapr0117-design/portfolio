@@ -17,7 +17,7 @@ terms は辞書順の最初の未凍結草案、ambiguity は凍結 pointer も�
 
 ## How
 
-`python3 .github/scripts/probe_draft_scanners.py`。Check 489 からも実行する。scanner と共通 parser のコードだけを一時ディレクトリへコピーし、合成した LICENSES を入力にする。通常・`--law`・`--split` の全経路で、終了コード・標準出力・選択したファイル名・既知の候補が残ることを確認する。18入力×4経路の72対照。
+`python3 .github/scripts/probe_draft_scanners.py`。Check 489 からも実行する。scanner と共通 parser のコードだけを一時ディレクトリへコピーし、合成した LICENSES を入力にする。通常・`--law`・`--split` の全経路で、終了コード・標準出力・選択したファイル名・既知の候補が残ることを確認する。19入力×4経路の76対照。複数パスの明示を拒否し、入力の読込失敗が traceback ではなく診断になることも対照する。
 
 ## Constraints
 
