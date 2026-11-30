@@ -807,8 +807,9 @@ def main() -> int:
           f"凍結した ACD-{v}.txt で測る)。{nxt} 草案の長さの行は、{nxt} 草案が変わるまで作らない。"
           f"(2) Check 444m —— 入口の FAQ・準備した答え・submission-osd・submission-reference が「適用している」と述べる版を、"
           f"ACD-{v} を適用した事実に合わせる (道具は機械の面だけを直す)。"
-          "(3) Check 362 —— 下の mutation を退役させる。(4) Check 311 は --date が UTC の今日より先だと sitemap の lastmod で鳴る (JST の 0:00〜9:00 の確定では、UTC の日付が追いつくまで赤い。その後に rerun する)。")
-    orphan_mutations()
+          "(3) Check 362 —— 下の既知の退役候補と手動修復候補を区別して扱う。(4) Check 311 は --date が UTC の今日より先だと sitemap の lastmod で鳴る (JST の 0:00〜9:00 の確定では、UTC の日付が追いつくまで赤い。その後に rerun する)。")
+    if not orphan_mutations():
+        return 1
     print(PROBE_LINE)
     return 0
 
@@ -823,27 +824,18 @@ PROBE_LINE = ("確定の PR を merge する前に `python3 .github/scripts/muta
               "付け替えるか退役させる)。")
 
 
-def orphan_mutations() -> None:
-    """確定したあと、anchor が見つからなくなった mutation の名前を出す (退役させる候補・2026-11-15 の試走から)。
-
-    作業中の CHANGELIST の中身を打つ mutation (468x・498 (j) など) は、新しい CHANGELIST が空なので的を外す。確定した版の
-    CHANGELIST を読む Check は無いので、付け替えずに退役させる。mutation_samples は別の process で読み直す (この process は
-    確定の前の CURRENT_DRAFT を import していないが、念のため子 process で数える)。
-    """
-    # 当て方は Check 362 と同じ find_spans (2026-11-25: 362 だけを折り返しに依らない当て方にした日に、この一覧が逐語のままで
-    #   折り返しをまたぐ anchor を「無い」と数え、予行が「362 の orphan と一覧の数が合わない」で止まった)
-    code = ("import mutation_samples as m\n"
-            "from mutation_samples_common import find_spans\n"
-            "for x in m.MUTATIONS + m.E2E_MUTATIONS:\n"
-            "    t = x['file'].read_text(encoding='utf-8') if x['file'].exists() else ''\n"
-            "    print(x['name'][:100]) if not find_spans(x, t) else None\n")
+def orphan_mutations() -> bool:
+    """版の切替で的を失う既知の mutation だけを退役・修復候補として出す。"""
+    # 確定後の CURRENT_DRAFT / APPLIED_ID と find_spans を、同じ新しい process で読む。
+    code = ("import sys\nimport mutation_samples as m\n"
+            "from rehearse_version_freeze import report_freeze_orphans\n"
+            "sys.exit(report_freeze_orphans(m.MUTATIONS + m.E2E_MUTATIONS, m.ROOT, m.CURRENT_DRAFT, m.APPLIED_ID))\n")
     r = subprocess.run([sys.executable, "-c", code], cwd=Path(__file__).resolve().parent, text=True, capture_output=True)
-    names = [ln for ln in r.stdout.splitlines() if ln.strip()]
-    if names:
-        print(f"anchor が見つからなくなった mutation {len(names)} 件 (退役させる候補・Check 362 が RED にする)。"
-              "退役させた Check の面に mutation が残るか (Check 479c / 479d) も確かめる:")
-        for n in names:
-            print(f"  - {n}")
+    if r.stdout:
+        print(r.stdout.rstrip())
+    if r.stderr:
+        print(r.stderr.rstrip(), file=sys.stderr)
+    return r.returncode == 0
 
 
 

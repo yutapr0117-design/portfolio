@@ -37,6 +37,99 @@ EXPECTED = {"362", "444m", "460"}
 #   2026-11-08 の予行で、Check 496 の mutation が空の次版 CHANGELIST を指して 362 に加わっていたが、番号では見えなかった。
 
 
+def freeze_orphan_groups(mutations: list[dict], root: Path, draft: Path, applied: str) -> dict[str, list[str]]:
+    """退役は次版へ切り替わる文書とCheckの組に限り、外向きの修復とは分ける。"""
+    from mutation_samples_common import find_spans
+    match = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", draft.name)
+    version = match.group(1) if match else "UNRESOLVED"
+    retired = {
+        f"LICENSES/ACD-{version}-CHANGELIST.md": {"468x", "468z"},
+        f"LICENSES/CHANGES-ACD-{version}.txt": {"468b", "504"},
+        f"LICENSES/ACD-{version}-EARLY-CLARITY-TRIAL.md": {"468y"},
+        f"LICENSES/ACD-{version}-GATE.md": {"504"},
+        f"LICENSES/ACD-{version}-CLAUSE-REFERENCE-DRAFT.md": {"468y"},
+    }
+    groups = {kind: [] for kind in ("retire", "repair", "unexpected")}
+    for mutation in mutations:
+        path = mutation["file"]
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+        if find_spans(mutation, text):
+            continue
+        try:
+            rel = path.relative_to(root).as_posix()
+        except ValueError:
+            rel = str(path)
+        check = re.match(r"Check (\d+[a-z]*(?: \([a-z]\))?):", mutation["name"])
+        code = check.group(1) if check else ""
+        repair = ((code, rel, mutation["find"]) in {
+            ("444m", "LICENSES/REVIEWERS.md", f"({applied} is the one this repository applies)"),
+            ("460 (x)", "LICENSES/ACD-OSI-BOTTLENECKS.md", f"（**確定した {applied} は題名から "),
+        } or (code == "464b" and rel == f"LICENSES/{applied}.clause-reference.md" and not path.exists()))
+        kind = "retire" if code in retired.get(rel, set()) else "repair" if repair else "unexpected"
+        groups[kind].append(mutation["name"])
+    return groups
+
+
+def report_freeze_orphans(mutations: list[dict], root: Path, draft: Path, applied: str) -> int:
+    groups = freeze_orphan_groups(mutations, root, draft, applied)
+    for kind, explanation in (("retire", "次版の空の文書を打つ退役候補"),
+                              ("repair", "適用版の説明を手で直す修復候補 (退役しない)")):
+        if groups[kind]:
+            print(f"anchor が無い mutation {len(groups[kind])} 件: {explanation}。Check 362 と各面の被覆を確認する:")
+            for name in groups[kind]:
+                print(f"  - {name[:100]}")
+    if groups["unexpected"]:
+        print("STOP: 既知の版切替と関係のない mutation の anchor が壊れた。退役扱いにせず、原因を直す:")
+        for name in groups["unexpected"]:
+            print(f"  ! {name[:100]}")
+    return 1 if groups["unexpected"] else 0
+
+
+def freeze_orphan_selftest_errors() -> list[str]:
+    """既知の版切替と無関係の anchor 消失が、同じ退役一覧へ入らない対照。"""
+    import contextlib
+    import io
+    cases = [
+        ("next-list", "468x", "LICENSES/ACD-1.6-CHANGELIST.md", "missing", "", "retire"),
+        ("next-changes", "468b", "LICENSES/CHANGES-ACD-1.6.txt", "missing", "", "retire"),
+        ("next-trial", "468y", "LICENSES/ACD-1.6-EARLY-CLARITY-TRIAL.md", "missing", None, "retire"),
+        ("next-gate", "504", "LICENSES/ACD-1.6-GATE.md", "missing", None, "retire"),
+        ("next-reference", "468y", "LICENSES/ACD-1.6-CLAUSE-REFERENCE-DRAFT.md", "missing", None, "retire"),
+        ("reviewers", "444m", "LICENSES/REVIEWERS.md", "(ACD-1.5 is the one this repository applies)", "", "repair"),
+        ("b3", "460 (x)", "LICENSES/ACD-OSI-BOTTLENECKS.md", "（**確定した ACD-1.5 は題名から ", "", "repair"),
+        ("applied-reference", "464b", "LICENSES/ACD-1.5.clause-reference.md", "missing", None, "repair"),
+        ("unrelated-license", "444", "LICENSE", "missing", "Present licence.", "unexpected"),
+        ("older-list", "468x", "LICENSES/ACD-1.5-CHANGELIST.md", "missing", "", "unexpected"),
+        ("other-check", "999", "LICENSES/ACD-1.6-CHANGELIST.md", "missing", "", "unexpected"),
+        ("other-anchor", "444m", "LICENSES/REVIEWERS.md", "other missing anchor", "", "unexpected"),
+        ("existing-reference", "464b", "LICENSES/ACD-1.5.clause-reference.md", "missing", "Present explanation.", "unexpected"),
+        ("valid", "444", "LICENSE", "Present licence.", "Present licence.", None),
+    ]
+    problems = []
+    for label, code, rel, anchor, text, expected in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / rel
+            if text is not None:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8")
+            mutation = {"name": f"Check {code}: synthetic {label}", "file": path, "find": anchor, "replace": "changed"}
+            args = ([mutation], root, root / "LICENSES/ACD-1.6-DRAFT.txt", "ACD-1.5")
+            groups = freeze_orphan_groups(*args)
+            actual = [kind for kind, names in groups.items() if names]
+            with contextlib.redirect_stdout(io.StringIO()):
+                status = report_freeze_orphans(*args)
+            if actual != ([] if expected is None else [expected]) or status != int(expected == "unexpected"):
+                problems.append(f"freeze orphan self-test {label}: {groups}, rc={status}")
+            if expected == "unexpected":
+                known = {**mutation, "name": "Check 468x: synthetic known", "file": root / "LICENSES/ACD-1.6-CHANGELIST.md"}
+                with contextlib.redirect_stdout(io.StringIO()):
+                    mixed = report_freeze_orphans([known, mutation], *args[1:])
+                if mixed != 1:
+                    problems.append(f"freeze orphan self-test mixed-{label}: rc={mixed}")
+    return problems
+
+
 def git(*args: str, cwd: Path = ROOT) -> str:
     return subprocess.run(["git", *args], cwd=cwd, check=True, text=True, capture_output=True).stdout
 
@@ -285,10 +378,10 @@ def rehearse(tree: Path) -> list[str]:
         # 362 の文は先頭の 5 件しか名指さないので、全件は確定の道具が出す一覧 (orphan_mutations の "  - <名>") から読む (2026-11-20)
         names = [ln[4:] for ln in tool.stdout.splitlines() if ln.startswith("  - Check ")]
         # 作業中の版のファイル (CHANGELIST・CHANGES・逐条の下書き・記述子の下書き) を打つ mutation は、確定で次版の空のファイルに
-        #   替わるので的を外す (道具が退役の候補として名を出す)。予行が見るのは、362 の orphan がすべて道具の一覧に在ること
+        #   替わるので的を外す (道具がCheck/pathの組で退役候補を限定する)。適用版の説明の既知の修復候補は別に出す。予行が見るのは、362 の orphan がすべて道具の一覧に在ること
         #   (一覧の外の orphan = 道具が知らずに壊した anchor)。2026-11-20 に 18 件 (468n・468y・468z・471 (d)・460 (x)・444・498 …)
         if len(names) != int(m362.group(1)):
-            problems.append(f"Check 362 の orphan {m362.group(1)} 件と、確定の道具が退役の候補に出した一覧 {len(names)} 件が合わない "
+            problems.append(f"Check 362 の orphan {m362.group(1)} 件と、確定の道具が既知の退役・修復候補に出した一覧 {len(names)} 件が合わない "
                             "(道具の一覧の外で anchor が壊れた)")
     return problems
 

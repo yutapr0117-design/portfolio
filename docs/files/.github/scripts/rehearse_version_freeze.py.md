@@ -40,6 +40,7 @@ consistency は最後の成功・失敗集計まで出たことを確認する�
 
 - consistency の終了コードと末尾の結果を照合する。正常完了は exit 0 と passed の行、RED の完了は exit 1 と FAILED の件数に一致する全 `::error::` 行が必要である。強制終了、空の出力、途中までの結果は「許容外の RED が無い」と扱わず失敗にする。RED の一覧は最終の `::error::` から読み、`errors.append()` で直接記録された失敗も含める。
 - Check 362 は番号が同じまま別の mutation の anchor でも RED になる。`EXPECTED_ORPHANS` は 362 が名指してよい mutation で、その外を名指すと失敗にする。2026-11-08 の予行で、草案の版で CHANGELIST を引いていた Check 496 の mutation が 362 に加わっていたのに、番号だけでは見えなかった。
+- Check 362 は番号が同じまま別のmutationのanchorでもREDになる。確定道具は次版の空の資料を指すCheck/pathと、既知の適用版説明の修復対象だけを列挙する。それ以外のanchor消失は道具の非ゼロ終了として予行を止める。既知の一覧と362の件数も照合する。退役候補と手動修復候補を混同しない。
 - 道具を壊して試した。`FROZEN TEXT` を別の語にすると Check 490 が一覧の外に出て失敗した（2026-11-07）。
 
 ## Change impact
