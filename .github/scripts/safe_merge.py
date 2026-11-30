@@ -551,15 +551,113 @@ def revert_selftest_errors() -> list[str]:
     return errors
 
 
+def command_mode_errors():
+    """Exercise actual main with isolated GitHub/Git calls and temporary conflict files."""
+    import contextlib
+    import io
+    from unittest.mock import patch
+    import _lib_git_guard
+    # args, overlay result, pipeline present, rc, effects, local file changed, no operations
+    cases = (
+        (["123", "--dryrun"], True, True, 2, [], False, True),
+        (["123", "--dry-r"], True, True, 2, [], False, True),
+        (["123", "--relandd"], True, True, 2, [], False, True),
+        (["123", "--allow-revertx"], True, True, 2, [], False, True),
+        (["123", "--dry-run", "--reland"], False, True, 2, [], False, True),
+        (["123", "--dry-run", "--reland"], True, False, 2, [], False, True),
+        (["--resolve", "FILE", "--dry-run"], True, True, 2, [], False, True),
+        (["--resolve", "FILE", "--reland"], True, True, 2, [], False, True),
+        (["--resolve", "FILE", "--allow-revert"], True, True, 2, [], False, True),
+        (["0"], True, True, 2, [], False, True),
+        (["123", "456"], True, True, 2, [], False, True),
+        ([], True, True, 2, [], False, True),
+        (["--resolve"], True, True, 2, [], False, True),
+        (["--help"], True, True, 0, [], False, True),
+        (["123", "--dry-run"], True, True, 0, [], False, False),
+        (["123", "--dry-run", "--allow-revert"], True, True, 0, [], False, False),
+        (["123"], True, True, 0, ["merge"], False, False),
+        (["123", "--reland"], False, True, 3, ["reland"], False, False),
+        (["123", "--reland"], True, False, 3, ["reland"], False, False),
+        (["--resolve", "FILE"], True, True, 0, [], True, False),
+    )
+    bad = []
+    # 予算表の数だけの衝突は予算表の path でしか解かない (2026-12-03 の束 3)。一時 file でも解ける「両側の独立した追加」を使う
+    original = "<<<<<<< HEAD\n| `x.py` | 10 | 900 |\n||||||| base\n=======\n| `y.py` | 11 | 900 |\n>>>>>>> branch\n"
+    for args, overlay_ok, ci_present, expected_rc, expected_effects, changed, no_ops in cases:
+        calls, effects = [], []
+        head, base = "a" * 40, "b" * 40
+        info = {"state": "OPEN", "headRefName": "fixture", "headRefOid": head,
+                "statusCheckRollup": [{"name": "validate-level-constraints", "conclusion": "SUCCESS"}] if ci_present else []}
+
+        def fake_run(cmd, **kwargs):
+            calls.append(cmd)
+            output, code = "", 0
+            if cmd[:3] == ["gh", "pr", "view"]:
+                output = json.dumps({"state": "MERGED"} if cmd[-1] == "state" else info)
+            elif cmd[:3] == ["gh", "pr", "merge"]:
+                effects.append("merge")
+            elif cmd[:2] == ["git", "ls-remote"]:
+                output = head + "\trefs/heads/fixture\n"
+            elif cmd[:2] == ["git", "rev-parse"]:
+                output = base + "\n"
+            elif cmd[:2] == ["git", "merge-tree"]:
+                code, output = 1, "tree\nfixture.md\n"
+            return subprocess.CompletedProcess(cmd, code, output, "")
+
+        def fake_overlay(*unused):
+            calls.append(["overlay"])
+            return overlay_ok, "fixture overlay"
+
+        def fake_reland(*unused):
+            effects.append("reland")
+            return 3
+
+        with tempfile.TemporaryDirectory(prefix="acd-merge-mode-") as directory:
+            path = Path(directory) / "conflict.md"
+            path.write_text(original, encoding="utf-8")
+            actual_args = [str(path) if arg == "FILE" else arg for arg in args]
+            with patch.dict(globals(), run=fake_run, overlay_check=fake_overlay,
+                            reland=fake_reland, revert_check=lambda *unused: []), \
+                    patch.object(_lib_git_guard, "require_unambiguous_origin", side_effect=lambda: calls.append(["guard"])), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                try:
+                    rc = main(actual_args)
+                except SystemExit as exc:
+                    rc = exc.code
+            file_changed = path.read_text(encoding="utf-8") != original
+            if (rc, effects, file_changed) != (expected_rc, expected_effects, changed) or (no_ops and calls):
+                bad.append(f"{args}: rc={rc}, effects={effects}, file_changed={file_changed}, calls={len(calls)}")
+    return bad
+
+
+def parse_options(argv: list[str]):
+    """Resolve the requested mode before any repository access or write."""
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0], allow_abbrev=False)
+    parser.add_argument("targets", nargs="*", metavar="PR-or-file")
+    parser.add_argument("--resolve", action="store_true", help="resolve local conflict files only")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--dry-run", action="store_true", help="check without merging or publishing")
+    modes.add_argument("--reland", action="store_true", help="publish a replacement PR if necessary")
+    parser.add_argument("--allow-revert", action="store_true", help="permit an intentional revert")
+    options = parser.parse_args(argv)
+    if options.resolve:
+        if options.dry_run or options.reland or options.allow_revert:
+            parser.error("--resolve cannot be combined with PR options")
+        if not options.targets:
+            parser.error("--resolve requires one or more conflict files")
+    elif len(options.targets) != 1 or not re.fullmatch(r"[1-9][0-9]*", options.targets[0]):
+        parser.error("exactly one positive PR number is required")
+    return options
+
+
 def main(argv: list[str]) -> int:
+    options = parse_options(argv)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
-    if "--resolve" in argv and "-h" not in argv and "--help" not in argv:
-        files = [a for a in argv if not a.startswith("--")]
-        if not files:
-            print("使い方: safe_merge.py --resolve <衝突した file> …")
-            return 2
+    if options.resolve:
+        files = options.targets
         rc = 0
         for fn in files:
             p = Path(fn)
@@ -581,11 +679,7 @@ def main(argv: list[str]) -> int:
         if MOVED_RECENT:
             print("注意: AS-OF の「直近の 1 件」で main 側を採った。自分の側の 1 件は LOG へ移す: " + " / ".join(MOVED_RECENT))
         return rc
-    args = [a for a in argv if not a.startswith("--")]
-    if len(args) != 1 or not args[0].isdigit() or "-h" in argv or "--help" in argv:
-        print(__doc__)
-        return 0 if ("-h" in argv or "--help" in argv) else 2
-    pr, dry = args[0], "--dry-run" in argv
+    pr, dry = options.targets[0], options.dry_run
     info = json.loads(run(["gh", "pr", "view", pr, "--json", "state,headRefName,headRefOid,statusCheckRollup"]).stdout)
     if info["state"] != "OPEN":
         print(f"STOP: #{pr} は {info['state']}")
@@ -606,7 +700,7 @@ def main(argv: list[str]) -> int:
             files = [ln for ln in mt.stdout.splitlines()[1:] if ln and not ln.startswith(("Auto-merging", "CONFLICT"))]
             print(f"#{pr} は Architecture pipeline が起動していない —— いまの main と衝突している ({', '.join(files[:4])})。"
                   "GitHub は衝突する PR の workflow を起動しない")
-            if "--reland" in argv:
+            if options.reland:
                 return reland(pr, info)
             print("STOP: --reland を付けて回すと、新しい branch へ載せ直す")
             return 1
@@ -629,7 +723,7 @@ def main(argv: list[str]) -> int:
         base = run(["git", "rev-parse", "origin/main"]).stdout.strip()
         ok, msg = overlay_check(pr, head, base)
         print(msg)
-        if not ok and "--reland" in argv:
+        if not ok and options.reland:
             # 数の行だけの衝突なら、新しい branch へ載せ直して新しい PR を出す (merge はしない・50 の依頼)。
             #   衝突しなくても、重ねた形が数の行で赤のこともある (AS-OF の件数が main 側のまま 498 (h) で赤・#3222・2f の依頼)。
             #   reland は載せ直した後に sync_stated_counts --apply を回し、consistency が赤のままなら止まるので、どちらも渡す
@@ -647,7 +741,7 @@ def main(argv: list[str]) -> int:
         print("STOP: main が 3 回続けて動いた。少し待ってから回す")
         return 1
     reverted = revert_check(head, base)
-    if reverted and "--allow-revert" not in argv:
+    if reverted and not options.allow_revert:
         print(f"STOP: #{pr} は main の最近の commit を巻き戻している (古い file の写しを commit した形・2026-11-23 の #3905):\n  "
               + "\n  ".join(reverted[:6]) + "\n意図した revert なら --allow-revert を付けて回す。そうでなければ、その file を "
               "いまの main から取り直して自分の変更だけを当て直す")
