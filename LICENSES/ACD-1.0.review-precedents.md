@@ -114,11 +114,12 @@ OSI の対象範囲外としている（`ACD-1.0.review-outcomes.md` §1.108）�
 
 ---
 
-## 1.46 我々の類型が実際に審査された唯一の近例 —— PBZC v2.0（2024-12 提出 → 2025-01 撤回）
+## 1.46 公有化の献呈の新規提出が実際に審査された近例 —— PBZC v2.0（2024-12 提出 → 2025-01 撤回）
 
 **Public Benefit Zero Copyright License v2.0**（Wayne Thornton 氏）は、**公有化の献呈**として
-`license-review` に出され、17 通・約 5 週間の審査を経て**撤回**された。**我々の類型が実際に
-審査された、直近で唯一の例である**（2026-09-07 にアーカイブで読了）。
+`license-review` に出され、17 通・約 5 週間の審査を経て**撤回**された（2026-09-07 にアーカイブで読了）。
+**類型全体で唯一の審査という意味ではない。** Unlicense は 2020 年に legacy として審査・承認されている（本書 §1.57・
+[OSI の記録](https://opensource.org/license/unlicense)）。新規提出と legacy の経路を分けて読む。旧見出しの「唯一」は過大だった（2026-11-30 訂正）。
 
 **なぜ #87 の一覧に無かったか**: #87 はトラッカーの**名称検索**で類型を数えた。PBZC は名称に
 public domain / dedication / waiver / CC0 / Unlicense / 0BSD のいずれも含まない。#87 は
@@ -130,14 +131,14 @@ public domain / dedication / waiver / CC0 / Unlicense / 0BSD のいずれも含�
 | 指摘（発言者・日付は原文どおり） | ACD-1.0 |
 |---|---|
 | **Carlo Piana（2024-12-18）**: 献呈と**コピーレフト**が同居しており *"one cannot really calculate the effect of the license in different jurisdictions"* | **当たらない。** ACD-1.0 にコピーレフトは無く、§10.1 が条件を一切課さない |
-| **Piana（同日 18:29・上の続き）**: *"I have nothing against using a **PD dedication and a license by way of backstop** where PD does not really exists [sic] in the fullest… **I actually advise to use both**"* | **これは指摘ではなく支持である。** §3（献呈）と §4（許諾）の対は、この審査者が**自ら勧める**構造そのもの。「dedication *taken alone* は承認されない」という 2020 年の勧告に対する我々の答え（§4.4）と同じ向き |
-| **McCoy Smith（のちの委員長・2026-01〜）（2024-12-18）**: 対を持つこと自体は *"not necessarily fatal"*。ただし CC0 は「PD が可能な法域では完全な献呈、それ以外では制限のない極めて寛容な許諾」と**明確に**書いており、PBZC はそうなっていない | **§4.4 がまさにその明確さを書いている** —— §4 は §3 とは独立に付与され、**§3 が無効であることに依存しない**。受領者はどちらが作用したかを判断しなくてよい |
+| **Piana（同日 18:29・上の続き）**: *"I have nothing against using a **PD dedication and a license by way of backstop** where PD does not really exists [sic] in the fullest… **I actually advise to use both**"* | **献呈と許諾の対を勧める発言である。** ACD も両方を持つが、§4.4 の許諾は献呈の成否と独立し、発言の *backstop* と同じ発動条件ではない。対を置くことへの支持と、ACD の文言への支持を分ける |
+| **McCoy Smith（のちの委員長・2026-01〜）（2024-12-18）**: 対を持つこと自体は *"not necessarily fatal"*。ただし CC0 は「PD が可能な法域では完全な献呈、それ以外では制限のない極めて寛容な許諾」と**明確に**書いており、PBZC はそうなっていない | **対を持つことだけでは致命的でない、という見解である。** 例示した CC0 は献呈が効かないときの許諾で、ACD §4.4 は §3 と独立に与える許諾である。ACD は自身の作用を明示するが、この発言はその文言を審査・支持したものではない |
 | **McCoy（同）**: PD 法域では公有・それ以外ではコピーレフト、という構造は *"likely violates OSD 5 as it discriminates against people in non-public domain dedication jurisdictions"* | **当たらない、が答えを書いておく必要がある**（`against.md` #100）。**PBZC は実体的な結果が法域で変わる**（公有 vs コピーレフト）。ACD-1.0 で法域により変わるのは §12 の**機構**（放棄が可能な法域では放棄・不能な法域では本著作物に限定した不行使の合意）だけで、**受領者が得るものは §4 により同一**である。§10.4 により何も終了せず、§4.4 により §3 の有効性を判断する必要も無い |
 | **McCoy（12:52）**: *"public domain is a concept that exists as part of international copyright law… **You can't just rewrite in a way you like**"* | **当たらない。** ACD-1.0 は公有の定義を書き換えない。§3 は放棄の意思表示であり、§9.2 は機械生成物に著作権が生じるか否かについて**何も表明しない**（表明しないことが要点） |
 | **McCoy（同日 19:48）**: *"The problem is that if it is public domain it must be unrestricted. There is no such thing as public domain but with restrictions"* | **当たらない（有利な向き）。** ACD-1.4 の §10.1 は *"This Dedication imposes no condition, obligation, restriction, or"* … と献呈に条件を付けず、§4.3 と §8.2 も許諾を無条件にする。逆側: 同じスレッドの *"A public domain dedication is not a license"*（Kevin Fleming 氏・決める側ではない）の読みでは、ACD を「ライセンス」として審査に出すこと自体が問われうる（`board-decisions.md` §2f の OSI の 2017 年の記事は放棄と許諾の 2 部構成を解決策と述べる）。2026-11-27 に足した（採掘・`license-review` 2024-12 の写しで本文を確かめた） |
 | **Lukas Atkinson（2024-12-18）**: Unlicense を模した条文への批判。*"The Unlicense is not a particularly well-drafted license or PD dedication, and should not serve as a model… **That it was eventually OSI-approved has more to do with its widespread use in some circles**"* | **当たらない（我々は Unlicense の条文を模していない）。しかも #87 の独立した裏付けである** —— Unlicense の承認が普及によるものだ、というのは我々自身が不利な事実として書いていることで、それが**リストの常連から 2024 年に独立に述べられている** |
 | **Atkinson（同）**: *"I would be very happy if new licenses/dedications/devices in the 'PD dedication' or 'PD equivalent' category **make use of this wealth of prior discussions (well over a decade)** and avoid running into the same problems"* | **これは我々への要求そのものであり、既に満たしている。** 2012-01〜04 と 2020-03〜06 の議論を原典で読み、`submission-reference.md` §1b と本書 §1.4 に反映してある（`PEER-REVIEW-WATCH.md` §3.9） |
-| **Piana**: *"it seems to deliver a grant only for copyright and not under every right that encumbers the free use of the software"* | **当たらない。** §2.2 の Covered Rights は著作権と隣接権を含み、§7 が sui generis データベース権、§8 が特許、§12 が人格権を個別に扱う |
+| **Piana**: *"it seems to deliver a grant only for copyright and not under every right that encumbers the free use of the software"* | **当たらない。** §1.5 の Covered Rights は著作権と隣接権を含み、§7 が sui generis データベース権、§8 が特許、§12 が人格権を個別に扱う |
 
 ### この 1 件から取れる最も重要な事実
 
