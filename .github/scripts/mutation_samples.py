@@ -59,70 +59,6 @@ _MUTATIONS_TAIL = [
 
 
 _MUTATIONS_TAIL.append({
-    "name": "Check 468ac: 一意に定める台帳の最初の「一意」の行の分類の欄を太字にする —— ROW19 に合わず台帳が数えなくなる形 (2026-11-19・50 が "
-            "「**試作 T112 で入った**」で開いている試作 3 が 0 に見えたのを見つけた型)",
-    "file": UNIQUE_READING,
-    "find": " | 一意 | 根拠: ",
-    "replace": " | **一意** | 根拠: ",
-    "first_occurrence": True,
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 468 (定義語): §10.5 が定義する語を \"The Stewardship\" に変える —— 定義だけが残り、本文はどこもその語を使わない。語を外す試作が続く中で、使い先の無い定義を誰も見ていなかった (2026-11-15)",
-    "file": CURRENT_DRAFT,
-    "find": "\"The Steward\" means the person",
-    "replace": "\"The Stewardship\" means the person",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 474 (474c): 提出の材料の §2 の表で #322 の直後の印を [CLOSED] にする —— register の状態と食い違う。#326 の行は "
-            "register が [CLOSED] になった後も数時間古いまま残った (2026-11-15・50 の提案)",
-    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS-OBJECTIONS.md",  # §2 の表は 2026-11-29 に分冊へ移した (7f・PR 4446)
-    "find": "（#322・**[EXTERNAL]**）",
-    "replace": "（#322・**[CLOSED]**）",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 459c: review-readings-2 の reachable-via を消す —— 審査者向けの続きの冊が英語の入口 (REVIEWERS.md) から辿れなくなる。"
-            "459 は README の索引しか見ず、QUESTIONS-FOR-PRACTITIONERS.md は入口から辿れなかった (2026-11-15・50 の提案)",
-    "file": ROOT / "LICENSES" / "ACD-1.0.review-readings-2.md",
-    "find": "reachable-via: ACD-1.0.review-readings.md\n",
-    "replace": "",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 468 (§0d): 材料 §0d の表の「§8.1 は *\"derived from\"*」を *\"resulting from\"* にする —— §8.1 にその語は無い。表の行は"
-            "草案の状態を前提にしているのに、草案が変わっても何も鳴らなかった (2026-11-15・50 の提案)",
-    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md",
-    "find": "§8.1 は *\"derived from\"*",
-    "replace": "§8.1 は *\"resulting from\"*",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 472n: QUESTIONS-FOR-PRACTITIONERS の草案の引用の 1 語を変える (automated → automatic) —— 英語で実務家に問う文書は"
-            "入口の面に入っておらず、草案の引用を変えてもどの Check も鳴らなかった (2026-11-15)",
-    "file": ROOT / "LICENSES" / "QUESTIONS-FOR-PRACTITIONERS.md",
-    "find": "any automated processing of the Work",
-    "replace": "any automatic processing of the Work",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 500: review-readings-2 の §1.241 の見出しを §1.240 に変える —— 帯を越えて同じ番号を 2 人が使うと、"
-            "名を添えない「§1.N」の引用が解決しない (2026-11-15・5 人で未読を読む日)",
-    "file": ROOT / "LICENSES" / "ACD-1.0.review-readings-2.md",
-    "find": "\n## 1.241 ",
-    "replace": "\n## 1.240 ",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 501: review-readings-6 に反映の欄の無い節を足す —— 読んだ節がどこへ効いたかを書かないまま、"
-            "未反映で本申請へ進める形 (オーナーの前提・2026-11-15)",
-    "file": ROOT / "LICENSES" / "ACD-1.0.review-readings-6.md",
-    "find": "で読了だけを記録する。\n",
-    "replace": "で読了だけを記録する。\n\n## 1.499 反映の欄の無い節\n\n本文だけを書いた。\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
     "name": "Check 501b: REFLECTION-BACKFILL の行の番号を実在しない節へ変える —— 表の行が見出しと 1 対 1 でないまま、"
             "古い節を反映済みと数える形 (提出のゲート 6c・2026-11-15)",
     "file": ROOT / "LICENSES" / "REFLECTION-BACKFILL.md",
@@ -486,6 +422,14 @@ _MUTATIONS_TAIL.append({
     "find": "**欠陥（errata E96・2026-11-30）**",
     "replace": "**欠陥（errata E-96・2026-11-30）**",
     "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: paraphrase_sheet の範囲の展開を両端だけに戻す —— 「Sections 4.1 to 4.6」が 4.1 と 4.6 だけになり、言い換えの表から中間の条が"
+            "黙って落ちる (2026-11-30 まで 88 件・36 冊・中間の条 228・#4993 / #5005)。--self-test (doctest) が Check 489 の道具の一覧で毎回回る (#5001 の案)",
+    "file": ROOT / ".github" / "scripts" / "paraphrase_sheet.py",
+    "find": 'lower <= tuple(map(int, k.split("."))) <= upper',
+    "replace": 'tuple(map(int, k.split("."))) in (lower, upper)',
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({

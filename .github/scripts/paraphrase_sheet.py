@@ -52,7 +52,7 @@ OWN_VERSION = {"docs/architecture/acd-license-rationale.md": "1.0",
                "LICENSES/ACD-1.0.against.md": "both", "LICENSES/ACD-1.0.against-2.md": "both"}
 # 番号の直後に数字か英字が続くもの (§1.134 の 1.13・`§1.x` の 1) は条でない
 NUM = r"\d{1,2}(?:\.\d{1,2})?(?!\.?[0-9A-Za-z])"
-REF = re.compile(r"(?:§\s?|\bSections?\s|\bsections?\s(?=\d{1,2}\.\d))(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|〜|–)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
+REF = re.compile(r"(?:§\s?|\bSections?\s|\bsections?\s(?=\d{1,2}\.\d))(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|through|〜|～|–|—|-)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
 STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md\)|`[^`]*\.md`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
 FILE_BEFORE = re.compile(r"\.md`?\]?\)?\s*$")
 OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
@@ -103,6 +103,50 @@ def sentences(text: str) -> list[tuple[int, str]]:
     return out
 
 
+def reference_numbers(match: re.Match, known: dict[str, str]) -> list[str]:
+    """列と範囲の全条。範囲は本文に在る番号で埋め、単なる列は埋めない。
+
+    >>> known = {f"4.{i}": "" for i in range(1, 7)}
+    >>> reference_numbers(REF.search("Sections 4.1 to 4.6"), known)
+    ['4.1', '4.2', '4.3', '4.4', '4.5', '4.6']
+    >>> reference_numbers(REF.search("§4.1、4.6"), known)
+    ['4.1', '4.6']
+    >>> reference_numbers(REF.search("§4.1〜4.6"), known)
+    ['4.1', '4.2', '4.3', '4.4', '4.5', '4.6']
+    >>> reference_numbers(REF.search("§5.2(a) and 5.2(b)"), {"5.2": "text"})
+    ['5.2(a)', '5.2(b)']
+    >>> reference_numbers(REF.search("§5.2(a) to 5.2(d)"), {"5.2": "text"})
+    ['5.2(a)', '5.2(b)', '5.2(c)', '5.2(d)']
+    """
+    text = match.group(0)
+    tokens = list(re.finditer(NUM + r"(?:\([a-z]\))?", text))
+    out = []
+    for i, token in enumerate(tokens):
+        number = token.group(0)
+        base = number.split("(", 1)[0]
+        values = [number] if "." in base else [k for k in known if k.split(".")[0] == base]
+        if i and re.search(r"(?:\bto\b|\bthrough\b|[〜～–—-])", text[tokens[i - 1].end():token.start()]):
+            previous = tokens[i - 1].group(0).split("(", 1)[0]
+            lower = tuple(map(int, previous.split(".")))
+            upper = tuple(map(int, base.split(".")))
+            # 章を終点とする範囲は、その章の末条まで含む。本文の既知の条だけを列挙する。
+            if len(lower) == 1:
+                lower += (0,)
+            if len(upper) == 1:
+                upper += (float("inf"),)
+            previous_sub = re.search(r"\(([a-z])\)$", tokens[i - 1].group(0))
+            current_sub = re.search(r"\(([a-z])\)$", number)
+            if lower == upper and previous_sub and current_sub:
+                values = [f"{base}({chr(letter)})" for letter in range(ord(previous_sub[1]), ord(current_sub[1]) + 1)]
+            else:
+                values = sorted((k for k in known if lower <= tuple(map(int, k.split("."))) <= upper),
+                                key=lambda k: tuple(map(int, k.split(".")))) + values
+        for value in values:
+            if value.split("(", 1)[0] in known and value not in out:
+                out.append(value)
+    return out
+
+
 def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str, str], dict[str, list[str]]] | None" = None,
           both: "tuple[str, dict[str, str], dict] | None" = None) -> tuple[list[str], int, int]:
     """to = (写す先の版, その版の条, CLAUSE-MAP の対応)。在れば、文書の番号 (version) の条を写す先の版の条へ写して、その本文を並べる。"""
@@ -116,12 +160,10 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
             post = s[m.end():m.end() + 30]
             if FILE_BEFORE.search(pre) or OTHER.search(pre) or FOREIGN.search(pre) or SELF.search(post):
                 continue
-            for x in [m.group(1)] + re.findall(NUM, m.group(2) or ""):
-                # 章 (§8) はその章の条をすべて当てる
-                _known = {**(both[1] if both else {}), **cl}  # 混ざった冊は両方の版の番号を拾う
-                for y in ([x] if "." in x else [k for k in _known if k.split(".")[0] == x]):
-                    if y in _known and y not in refs:
-                        refs.append(y)
+            _known = {**(both[1] if both else {}), **cl}  # 混ざった冊は両方の版の番号を拾う
+            for y in reference_numbers(m, _known):
+                if y not in refs:
+                    refs.append(y)
         if not refs:
             continue
         n += 1
@@ -134,7 +176,9 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
             v2, cl2, mp = to
             parts, seen = [], set()
             for x in refs:
-                ys = list(dict.fromkeys(re.sub(r"\(.*", "", y) for y in mp.get(x, [])))
+                # 小項目の専用行を優先し、専用行が無いときだけ条全体へ戻る。空の専用行は「削除」を意味する。
+                destinations = mp[x] if x in mp else mp.get(x.split("(", 1)[0], [])
+                ys = list(dict.fromkeys(re.sub(r"\(.*", "", y) for y in destinations))
                 ys = [y for y in ys if y in cl2]
                 # 複数の条が同じ条へ写る (1.4 §9.1〜9.3 → 1.5 §3.2) ときは、本文を 1 度だけ並べる
                 parts += ([f"**§{x}（{version}）→ §{y}（{v2}）** " + ("（上と同じ条）" if y in seen or seen.add(y) else cl2[y]) for y in ys]
@@ -142,11 +186,11 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
             body = "<br>".join(parts).replace("|", "\\|")
         elif both:
             v2, cl2, _ = both
-            body = "<br>".join((f"**§{x}（{version}）** {cl[x]}" if x in cl else f"**§{x}（{version}）** —— 無い")
-                               + (f"<br>**§{x}（{v2}）** {cl2[x]}" if x in cl2 else f"<br>**§{x}（{v2}）** —— 無い")
+            body = "<br>".join((f"**§{x}（{version}）** {cl[x.split('(', 1)[0]]}" if x.split("(", 1)[0] in cl else f"**§{x}（{version}）** —— 無い")
+                               + (f"<br>**§{x}（{v2}）** {cl2[x.split('(', 1)[0]]}" if x.split("(", 1)[0] in cl2 else f"<br>**§{x}（{v2}）** —— 無い")
                                for x in refs).replace("|", "\\|")
         else:
-            body = "<br>".join(f"**§{x}** {cl[x]}" for x in refs).replace("|", "\\|")
+            body = "<br>".join(f"**§{x}** {cl[x.split('(', 1)[0]]}" for x in refs).replace("|", "\\|")
         rows.append(f"| {ln} | {mark}{raw.replace('|', '¦')} | {body} |")
     return rows, n, nv
 
@@ -154,6 +198,16 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
 def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
+        return 0
+    if "--self-test" in argv:
+        # 範囲・列・小項の展開 (reference_numbers の doctest) を回す (2026-12-01・#5001 の案を d7 が取り込んだ)。Check 489 が CI で毎回回し、
+        #   「両端だけに縮める」退行 (2026-11-30 まで 88 件・36 冊・中間の条 228 を落としていた・#4993 / #5005) を止める
+        import doctest
+        res = doctest.testmod(sys.modules[__name__], verbose=False)
+        if res.failed or not res.attempted:
+            print(f"self-test failed: {res.failed} / {res.attempted}")
+            return 1
+        print(f"self-test: {res.attempted} passed")
         return 0
     version = argv[argv.index("--version") + 1] if "--version" in argv else submission_target_version(L)
     to_v = None
@@ -199,7 +253,8 @@ def main(argv: list[str]) -> int:
         total += n
         print(f"{_shown}: 条を名指す文 {n}（うち版を名乗る {nv}）" + ("（1.0 と提出対象の両方の本文を並べた）" if _both
                                                                  else f"（この冊は ACD-{_fv} の番号で当てた）" if _fv != version else ""))
-        if out and rows:
+        # 0 行になった file も書き直す。前回の表を残すと、今回読んだ文書に無い条を読み手へ渡してしまう。
+        if out:
             head = (f"# {_shown} の読み合わせの表（ACD-{_fv}・{_fsrc.name} の区切り線より下"
                     + (f" —— 文書の {version} の番号を {to[0]} の条へ写して並べる" if to else "") + "）\n\n"
                     f"条を名指す文 **{n}**（うち版を名乗る **{nv}** —— その版の本文で読む）。判定はしない。各行を条の本文に当て、"
