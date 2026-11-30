@@ -627,9 +627,7 @@ else would plausibly reach for it.
 | Defined terms are generic role names, not identities | every term defined in the form `"…" means`, including a lower-case *the* (`grep -oE '"[A-Za-z][A-Za-z -]*" means' LICENSES/ACD-1.4.txt \| sort -u`) | **11** in ACD-1.4 — Computational Use, Contribution, Covered Rights, Dedication, Dedicator, Machine-Generated Material, Moral Rights, Reservation, Work, You, and *the Steward* (§16.5, a role defined for §16.4); 10 in ACD-1.0, which has no Steward. None names a person or project. *(Corrected 2026-11-30: this row listed 7, counting "Your" — which is construed, not defined — and leaving out Covered Rights, Moral Rights, Computational Use and Machine-Generated Material.)* |
 | The application declaration is a separate file | `LICENSE` carries `SPDX-License-Identifier: ACD-1.4`, followed by `(LicenseRef-ACD-1.4 while not on the SPDX License List)`, and the path `LICENSES/ACD-1.4.txt`. For an actual SPDX field while unlisted, use `LicenseRef-ACD-1.4` (FAQ A10) | Applied **by reference**, never by editing |
 
-The practical consequence: adopting ACD-1.4 requires **no edit to the licence text at all**. That
-is a stronger form of reusability than licences that must be filled in with a name and a year,
-and it is why the text is byte-identical for every adopter.
+The practical consequence: adopting ACD-1.4 requires **no edit to the licence text at all**. This repository demonstrates application by reference. Section 16.4 also permits identified translations and machine-readable re-encodings on its stated terms, so identical bytes across all adopters are unnecessary.
 
 **Who else might value its express wording, and where an effect beyond approved licences is shown.**
 
