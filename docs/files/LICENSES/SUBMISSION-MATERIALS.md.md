@@ -32,6 +32,9 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 ACD の受領者に条件が無いことと、Dedicator を保護する免責・責任制限があることを両立させ、
 承認を求める理由はオーナーが自分の言葉で述べる。
 
+提案タグは利用可能な一覧に照らす項目で、proliferation category や提出区分と混同しない。採用件数による
+提案資格の制限を作らず、OSI の License Tagging 節の現況を提出日に確認する。英語の §A と同じ区別を保つ。
+
 ## Constraints
 
 - Kneschke の機械可読性は、2021 年後半の利用時点と主張・立証の限定を保つ。2026-12-01 の AI の照合は第三者掲載の判決文によるもので、本人・弁護士の既読や自然言語の留保の一般的な無効を意味しない。
