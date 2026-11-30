@@ -46,6 +46,10 @@ Check 504b は `prepare_gate_reading.reading_history_selftest_errors()` も実�
 Check 504b は `prepare_gate_reading.reading_history_selftest_errors()` も実行する。未使用の正常な門は通り、結果を履歴に残して削除した門、固定後に本文を変えて戻した門、履歴関数が取得失敗した門は資料作成前に止まることを、一時gitリポジトリで確認する。実際のdepth=1 cloneと、Gitの実行失敗・履歴値の不正も含む7対照で、完全な履歴を確認できない状態を未使用としない。
 
 Check 504b は `_lib_gate_output_probe.output_location_selftest()` の18対照も実行する。実 Git の一時 repository・linked worktree・bare repository と、合成本文の実出力を使い、別 checkout 内を外部の資料置場として許さない。正常な外部出力では3ファイルと比較元の bytes を保持する。
+境界11対照はGATE-TEXT / GATE-PROMPTの開閉を検査と再固定へ渡す。完成した1組に続く未閉鎖の別組を無視せず、異常な境界では固定印を書き換えない。実在の門・結果・正式な読みは変更しない。
+
+- Check 504b は high の対応に加え、架空の固定印13対照と一時 git の履歴11対照、門/指示4対照を実行する。古い branch の後日の採用、merge 前に戻した本文、見出しだけの変更も比べる。門の文/指示文を変更して戻した採用履歴は拒否し、固定内容が不変の履歴と区切りの外の説明追記だけは許容する。固定対象を使う正式な独立読みではない。
+逐語の付録を事前の草案ヘッダの全文と照らす対照も実行する。箇条が一つでも残れば成功する旧判定を使わず、変更の脱落・語の変更・字下げの変化・付録の重複を検出する。
 
 - 門の文は 8 つの句（結果を見た後に選んだ門・落ちたら・1.4 のまま・3 つ目の門は作らない・1 回だけ・PARTLY LISTED・全員一致・別の agent）を持つ。
 - 印（GATE-PIN）と結果（GATE-RESULT）は 1 個ずつ。結果が在れば数え直せない。
