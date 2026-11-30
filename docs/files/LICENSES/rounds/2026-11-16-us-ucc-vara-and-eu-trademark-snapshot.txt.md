@@ -20,6 +20,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+ソフトウェアの有償提供が物品売買となる事例を仮定し、§2-316 の商品性等の保証と §2-312 の権原に関する保証を分ける。「AS IS」の表示だけで双方に同じ結論が出るという前提を置かずに草案の免責を読める。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-us-ucc-vara-and-eu-trademark-snapshot.txt#L19-L30)。草案で対照する箇所は [1.5草案 §8.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L362-L369)。
+
 各項目を 1 度ずつ WebFetch で取得した。UCC は州ごとに制定されるモデル法で、ここの文はモデルの文。
 
 ## Constraints
