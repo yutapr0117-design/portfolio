@@ -47,7 +47,12 @@ ACD-1.0 is written for works that are *meant to be learned from* by machines. Th
 questions decide whether such a work is safe to build on, and the licences in common use
 answer none of them:
 
-1. **Machine learning and text-and-data mining.** Permissive licences are silent.
+1. **Machine learning and text-and-data mining.** Permissive licences are silent: no OSI-approved
+   licence names it (0 matches for machine learning or TDM in all 141 texts, `ACD-1.0.dig-2026-09.md`
+   §1.95; the absence of a word is not the absence of an effect, as `ACD-1.0.gap-measurements.md` says).
+   The exception we know of in common use is a data agreement OSI has not approved:
+   CDLA-Permissive-2.0 frees Results, which it defines to include machine learning models
+   (its sections 3.1 and 5.4), and says nothing about reservation (`ACD-1.0.errata-2.md` E88).
    Silence is not refusal — Article 4(3) of Directive (EU) 2019/790 requires an *express*
    reservation — but silence is not something an automated consumer can rely on either.
    The question is unsettled in most jurisdictions, and where a reservation mechanism
