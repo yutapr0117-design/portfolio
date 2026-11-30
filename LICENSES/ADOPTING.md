@@ -26,8 +26,11 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 - **You give up more patent rights than most licences ask.** The patent licence has no condition
   and you cannot terminate it under the Dedication (§8.2), and it reaches models and outputs that result from Computational Use of the
   work where the infringing feature results, in whole or in part, from the content of the work (§8.4). If you hold a patent on a method your work explains, read
-  [FAQ A32](FAQ.md) before you apply it. A claim you own is granted even if you have already
-  licensed it exclusively to someone else, so check that first (errata [E91](ACD-1.0.errata.md)).
+  [FAQ A32](FAQ.md) before you apply it. For claims you own, the grant does not contain the
+  permission-to-license test that §8.5 applies to claims you control. If you previously granted
+  exclusivity, check the acts, territory and term it covers and any right you kept to license
+  others. ACD's wording alone cannot establish what rights a recipient can enforce against
+  the earlier licensee or whether a further grant breaches your agreement. See [E91](ACD-1.0.errata.md).
 - **You give up some claims that are not about copyright.** In 1.2 to 1.4, §5.1 also promises not to
   assert claims that treat a permitted use as wrongful, with listed exceptions. Read literally that reaches
   a claim against someone who attacks you with a tool you released
