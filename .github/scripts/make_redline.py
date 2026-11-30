@@ -54,13 +54,17 @@ def parts(text: str) -> dict[str, str]:
     end = body.find("END OF TERMS")
     body = body[:end] if end >= 0 else body
     out: dict[str, str] = {}
+    def add(key: str, value: str):
+        if key in out:
+            raise ValueError(f"duplicate part identifier {key!r}; no comparison was measured")
+        out[key] = " ".join(value.split())
     pre = re.search(r"^PREAMBLE.*?$(.*?)(?=^1\.\s)", body, re.M | re.S)
     if pre:
-        out["preamble"] = " ".join(pre.group(1).split())
+        add("preamble", pre.group(1))
     for m in HEAD.finditer(body):
-        out[f"head {m.group(1)}"] = " ".join(m.group(2).split())
+        add(f"head {m.group(1)}", m.group(2))
     for m in CLAUSE.finditer(body):
-        out[m.group(1)] = " ".join(m.group(2).split())
+        add(m.group(1), m.group(2))
     return out
 
 
@@ -322,6 +326,10 @@ def redline_regressions() -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test-duplicates"]:
+        count, failed = duplicate_parts_selftest()
+        print(f"self-test: {count - len(failed)}/{count} duplicate part checks passed" + (f" {failed}" if failed else ""))
+        return 1 if failed else 0
     if "--coverage" in argv:
         args = [a for a in argv if not a.startswith("--")]
         if len(args) != 2:
@@ -330,7 +338,11 @@ def main(argv: list[str]) -> int:
         pa, pb = Path(args[0]), Path(args[1])
         ta, tb = pa.read_text(encoding="utf-8"), pb.read_text(encoding="utf-8")
         va, vb = version_of(pa, ta), version_of(pb, tb)
-        A, B = parts(ta), parts(tb)
+        try:
+            A, B = parts(ta), parts(tb)
+        except ValueError as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 2
         if problem := comparison_problem(va, vb, pa, pb, coverage_mode=True) or empty_parts_problem(pa, A, pb, B):
             print(problem, file=sys.stderr)
             return 2
@@ -357,7 +369,11 @@ def main(argv: list[str]) -> int:
     pa, pb = Path(args[0]), Path(args[1])
     ta, tb = pa.read_text(encoding="utf-8"), pb.read_text(encoding="utf-8")
     va, vb = version_of(pa, ta), version_of(pb, tb)
-    A, B = parts(ta), parts(tb)
+    try:
+        A, B = parts(ta), parts(tb)
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
     if problem := comparison_problem(va, vb, pa, pb) or empty_parts_problem(pa, A, pb, B):
         print(problem, file=sys.stderr)
         return 2
@@ -420,6 +436,39 @@ def main(argv: list[str]) -> int:
                + (f" (of the removed, {counts['moved into another section']} moved into another section)"
                   if counts.get("moved into another section") else "") + ".", indent=""))
     return 0
+
+
+def duplicate_parts_selftest():
+    """重複で失われる禁止・許可を合成入力で再現し、通常差分と被覆の両入口を当てる。"""
+    from contextlib import redirect_stderr, redirect_stdout
+    from io import StringIO
+    from tempfile import TemporaryDirectory
+
+    valid = "1. TERMS\n  1.1 You may copy the Work.\nEND OF TERMS\n"
+    cases = [
+        ("unique labels", valid, True),
+        ("conflicting duplicate clause", valid.replace("  1.1", "  1.1 You may not copy the Work.\n  1.1", 1), False),
+        ("identical duplicate clause", valid.replace("  1.1", "  1.1 You may copy the Work.\n  1.1", 1), False),
+        ("conflicting duplicate heading", valid.replace("1. TERMS", "1. ANOTHER HEADING\n1. TERMS"), False),
+        ("identical duplicate heading", valid.replace("1. TERMS", "1. TERMS\n1. TERMS"), False),
+        ("duplicates outside terms", valid + valid, True),
+    ]
+    failed, count = [], 0
+    with TemporaryDirectory(prefix="acd-redline-duplicates-") as directory:
+        paths = [Path(directory) / f"ACD-{version}.txt" for version in ("1.3", "1.4")]
+        for label, body, good in cases:
+            for side in (0, 1):
+                for i, (path, version) in enumerate(zip(paths, ("1.3", "1.4"))):
+                    header = f'Short identifier: ACD-{version}\nChanges in this draft\n    * Section 1.1 retains "You may copy the Work".\n'
+                    path.write_text(header + RULE + "\n" + (body if i == side else valid), encoding="utf-8")
+                for mode in ([], ["--coverage"]):
+                    count += 1
+                    output, error = StringIO(), StringIO()
+                    with redirect_stdout(output), redirect_stderr(error):
+                        code = main([*mode, *map(str, paths)])
+                    if code != (0 if good else 2) or (not good and (output.getvalue() or "duplicate part identifier" not in error.getvalue())):
+                        failed.append(f"{label}, side {side}, mode {mode}")
+    return count, failed
 
 
 if __name__ == "__main__":

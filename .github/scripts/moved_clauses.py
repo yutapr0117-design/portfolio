@@ -67,12 +67,52 @@ def load(spec: str | None) -> str:
 
 def clauses(text: str) -> dict[str, str]:
     body = text.split("\n" + RULE + "\n", 1)[-1]
-    out = {k: " ".join(v.split()) for k, v in
-           re.findall(r"(?ms)^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\. [A-Z]|^END OF TERMS|\Z)", body)}
+    pairs = re.findall(r"(?ms)^  (\d+\.\d+)(?:[^\S\n]+|$)(.*?)"
+                       r"(?=^  \d+\.\d+(?:[^\S\n]|$)|^\d+\. [A-Z]|^END OF TERMS|\Z)", body)
+    keys = [key for key, _text in pairs]
+    duplicates = sorted({key for key in keys if keys.count(key) > 1})
+    empty = [key for key, value in pairs if not value.strip()]
+    if duplicates or empty:
+        print(f"条を一意に読めない (重複番号: {duplicates} / 空の条: {empty})", file=sys.stderr)
+        sys.exit(2)
+    out = {key: " ".join(value.split()) for key, value in pairs}
     if not out:
         print("条を 1 つも読めない (本文の形が変わったなら直す)", file=sys.stderr)
         sys.exit(2)
     return out
+
+
+def clause_input_selftest_errors() -> list[str]:
+    """実 CLI へ合成本文を渡し、上書きされた条を『変化なし』としないことを対照する。"""
+    import tempfile
+    first = '1. TERMS\n  1.1 You may reproduce the Work.\nEND OF TERMS\n'
+    duplicate = first.replace('  1.1 ', '  1.1 You must not reproduce the Work.\n  1.1 ')
+    same_duplicate = first.replace('  1.1 You may reproduce the Work.\n', '  1.1 You may reproduce the Work.\n' * 2)
+    empty = first.replace('  1.1 ', '  1.0\n  1.1 ')
+    blank = first.replace('  1.1 ', '  1.0  \n  1.1 ')
+    folded = first.replace('may reproduce', 'may\n      reproduce')
+    changed = first.replace('may reproduce', 'must not reproduce')
+    cases = [('same', first, first, 0), ('whitespace', first, folded, 0), ('change', first, changed, 1)]
+    for name, text in (('duplicate', duplicate), ('same-duplicate', same_duplicate), ('empty', empty), ('blank', blank)):
+        cases += [(name + '-before', text, first, 2), (name + '-after', first, text, 2)]
+    errors = []
+    with tempfile.TemporaryDirectory(prefix='acd-clause-input-') as directory:
+        before, after = Path(directory) / 'before.txt', Path(directory) / 'after.txt'
+        for name, a, b, expected in cases:
+            before.write_text(a, encoding='utf-8')
+            after.write_text(b, encoding='utf-8')
+            result = subprocess.run([sys.executable, str(Path(__file__).resolve()), str(before), str(after)],
+                                    capture_output=True, text=True, timeout=10)
+            good = result.returncode == expected
+            if expected == 2:
+                good = good and not result.stdout.strip() and bool(result.stderr.strip()) and 'Traceback' not in result.stderr
+            elif expected == 0:
+                good = good and '動いた条 0:' in result.stdout and '新しい条 0:' in result.stdout and '消えた条 0:' in result.stdout
+            else:
+                good = good and '動いた条 1: §1.1' in result.stdout
+            if not good:
+                errors.append(f'{name}: rc={result.returncode}, output={(result.stderr or result.stdout)[:160]!r}')
+    return errors
 
 
 def moved(a: dict[str, str], b: dict[str, str]) -> tuple[list[str], list[str], list[str]]:
@@ -213,6 +253,10 @@ def referenced_clauses(text: str, known: set[str]) -> set[str]:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        errors = clause_input_selftest_errors()
+        print("\n".join(errors) if errors else "self-test: 11 passed (clause identity and nonempty bodies)")
+        return 1 if errors else 0
     if "-h" in argv or "--help" in argv or not argv:
         print(__doc__)
         return 0 if argv else 2
