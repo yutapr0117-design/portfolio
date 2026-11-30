@@ -86,6 +86,31 @@ def _checknums471(m):
     return nums
 
 
+def _line_span471l(text, first, last):
+    """実在する 1-based の行範囲と前後 1 行。終端改行は余分な行を作らない。"""
+    lines = [line.removesuffix("\r") for line in text.split("\n")]
+    if lines[-1] == "":
+        lines.pop()
+    if not 1 <= first <= last <= len(lines):
+        return len(lines), None
+    return len(lines), lines[max(0, first - 2):last + 1]
+
+
+def _line_span_regressions471l():
+    """最初・最後・空行・末尾改行・CRLF の正負対照を実際の範囲読取へ渡す。"""
+    cases = [("one\ntwo\n", 0, 1, 2, None), ("one\ntwo\n", 1, 3, 2, None),
+             ("one\ntwo\n", 3, 3, 2, None), ("one\ntwo\n", 2, 1, 2, None),
+             ("", 1, 1, 0, None), ("one\ntwo\n", 1, 1, 2, ["one", "two"]),
+             ("one\ntwo", 2, 2, 2, ["one", "two"]),
+             ("one\n\n", 2, 2, 2, ["one", ""]),
+             ("one\r\ntwo\r\n", 2, 2, 2, ["one", "two"]),
+             ("one\ftwo\n", 2, 2, 1, None),
+             ("one\u2028two\n", 2, 2, 1, None),
+             ("one\ntwo\nthree\nfour\nfive\n", 3, 3, 5, ["two", "three", "four"])]
+    return [f"行範囲対照 {i}" for i, (text, first, last, count, span) in enumerate(cases, 1)
+            if _line_span471l(text, first, last) != (count, span)]
+
+
 def run(ctx):
     """Run the reference-resolution Checks. ctx carries shared check()/ROOT by reference."""
     ROOT = ctx.ROOT
@@ -510,25 +535,26 @@ def run(ctx):
 
         def _n471l(x):
             return re.sub(r"\s+", " ", _ud471l.normalize("NFKC", x)).strip().lower()
-        _cache471l, _links471l, _pairs471l, _bad471l = {}, 0, 0, []
+        _cache471l, _links471l, _pairs471l, _bad471l = {}, 0, 0, _line_span_regressions471l()
         for _lf471l in sorted(_lic471.glob("*.md")):
             for _li471l, _ln471l in enumerate(_lf471l.read_text(encoding="utf-8").split("\n"), 1):
                 for _m471l in re.finditer(r"\]\(([^)\s#]+\.(?:txt|md))#L(\d+)(?:-L(\d+))?\)", _ln471l):
                     _t471l = (_lf471l.parent / _m471l.group(1)).resolve()
                     _links471l += 1
                     if _t471l not in _cache471l:
-                        _cache471l[_t471l] = _t471l.read_text(encoding="utf-8", errors="replace").split("\n") if _t471l.is_file() else None
+                        _cache471l[_t471l] = _t471l.read_text(encoding="utf-8", errors="replace") if _t471l.is_file() else None
                     _L471l = _cache471l[_t471l]
                     _a471l, _b471l = int(_m471l.group(2)), int(_m471l.group(3) or _m471l.group(2))
                     _where471l = f"{_lf471l.name}:{_li471l} の {_m471l.group(1).split('/')[-1]}#L{_a471l}"
-                    if _L471l is None or _b471l > len(_L471l) or _a471l > _b471l:
-                        _bad471l.append(f"{_where471l}: 行の範囲が無い ({'file が無い' if _L471l is None else f'{len(_L471l)} 行'})")
+                    _count471l, _span471l = _line_span471l(_L471l, _a471l, _b471l) if _L471l is not None else (0, None)
+                    if _span471l is None:
+                        _bad471l.append(f"{_where471l}: 行の範囲が無い ({'file が無い' if _L471l is None else f'{_count471l} 行'})")
                         continue
                     _q471l = [q for q in re.finditer(r'\*"([^"]{12,})"\*', _ln471l) if q.end() <= _m471l.start()]
                     if _q471l and _m471l.group(1).endswith(".txt"):
                         _pairs471l += 1
                         _k471l = _n471l(_q471l[-1].group(1))[:40].rstrip(".…")
-                        if _k471l not in _n471l(" ".join(_L471l[max(0, _a471l - 2):_b471l + 1])):
+                        if _k471l not in _n471l(" ".join(_span471l)):
                             _bad471l.append(f"{_where471l}: 直前の引用の頭「{_q471l[-1].group(1)[:30]}…」がその行 (±1) に無い")
         check(
             not _bad471l,
