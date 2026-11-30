@@ -1,7 +1,7 @@
 ---
 file: LICENSES/CLAUSE-MAP-1.4-1.5.tsv
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-24
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5-DRAFT.txt (草案の本文) / LICENSES/ACD-1.5-CHANGELIST.md (各変更の理由・日本語)
 ---
 
@@ -20,11 +20,11 @@ ACD-1.4 の条（§5.2 の項と番号の無い段を含む）が、1.5 草案�
 ## How
 
 行を足すときは、1.4 の条を 1 列目に 1 度だけ書く。意味が動く所は `ACD-1.5-CHANGELIST.md` の「T146 で意味が動く所」の節が持つので、
-ここの注は短く書く。
+ここの注は短く書く。現在の効果の差は `CHANGES-ACD-1.5.txt` の項番号も添えて照合し、対応先があることを効果が同じことと取り違えない。
 
 ## Constraints
 
-2 列目の番号は 1.5 草案に実在すること。
+2 列目の番号は 1.5 草案に実在すること。番号の実在・被覆を検査する Check 468n は意味の一致を証明しない。各行の移行先の本文と、公開の変更一覧を読み合わせる。
 
 ## Change impact
 
