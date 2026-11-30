@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4-CHANGELIST.md
 ---
 
@@ -16,6 +16,8 @@ canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARI
 2 冊目が 2026-11-15 に 1,002 行で Check 365（1,000 行の BLOCKING）に当たった（1c の報告・9b が分けた）。ドシエが「SECOND-CLARITY-TRIAL.md §14.N」で引いているので、既存の節は移さず、新しい試作をこの file に書く。
 
 ## How (usage)
+
+- §18.5 の解釈規則は、指令 93/13 第 5 条の第 7 条 2 項手続への不適用を保つ。個別契約での有利解釈と、一般利用条項の集団的な差止めを分け、§15.1 の方向だけで両手続の結果を同じとしない（2026-11-30 訂正）。
 
 新しい試作は「### 15.N T番号: …」の形で足す。「変えない」「退けた」を見出しに持つ節は、Check 468y が逐条の下書きの行と照らす。
 
