@@ -94,13 +94,13 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > there is no ACD notice-retention step in either direction. Comparing components, checking which
 > rights were dedicated, and documenting third-party terms can still take work, and this
 > comparison has not measured that cost. **That is the honest answer to "why another one": not that
-> it is better in the category, but that the category's cost of admitting an entry is unusually
-> low**, and the three subjects above are absent from the incumbent. *(2026-11-30: this said the two
+> it is better in the category, but that no ACD notice-retention step is added**. That does
+> not measure the cost of admitting another licence or resolve the substantive comparison above. *(2026-11-30: this said the two
 > costs a new licence usually imposes, compatibility analysis and notice bookkeeping, were near zero;
 > only the notice step is shown by the text.)*
 >
-> **It cuts against us as well, and the same sentence carries both edges.** If combining is free
-> and nothing must be carried, then an author who wants ACD-1.0's four properties for *their own*
+> **The absence of a notice requirement cuts both ways.** If no ACD notice must be carried
+> when combining material, then an author who wants ACD-1.0's four properties for *their own*
 > work is well served, but a *downstream* project gains little from the licence's presence in the
 > world that it could not obtain by asking that author directly. Fungibility lowers the cost of
 > another entry; it does not by itself create a benefit. Low lock-in does not work the same way for
@@ -111,18 +111,18 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > anyone who later regrets choosing ACD can relicense outward freely, which made adopting it cheap to
 > reverse; that was wrong as to the copies already released.)*
 >
-> **Corrected 2026-09-15 after reading the list.** The sentence above says the category's cost of
-> admitting an entry is low. **It is low, and on the process as it stood in September 2026 it cannot
-> be taken back.** Richard Fontana,
+> **The lasting cost of an approval decision (discussion recorded 2026-09-15).** The absence
+> of a notice-retention step does not establish that admitting an entry costs little. The
+> discussion below adds a different consideration: removing an approved entry. Richard Fontana,
 > `license-review` 2026-09-11: *"The OSI does not currently have a process for de-listing
 > licenses ... there are actually worse licenses on the OSI-approved list."* Carlo Piana, the
 > following day, declining to open the question: the committee *"discussed internally many times
 > and for the time being ... defaulted to not take any action, even though revising ALL the
 > approved licenses (which we have done recently)."* **A list that cannot remove entries and has
 > just finished re-reading itself has a reason to be slower at the door.** So the honest answer
-> to "why another one" is not *"the cost of admitting an entry is low"* but ***"the cost is low
-> and permanent"*** — a worse answer than the one we had, and the true one on the process as its
-> participants described it. The discussion does not establish what a future board will do, nor
+> to "why another one" must account for the lasting effect of admission as well as its
+> unmeasured review cost. The participants' account supports the difficulty of removal at that
+> time; it does not establish that admitting this licence would be inexpensive. The discussion does not establish what a future board will do, nor
 > what reviewing ACD would cost. Neither speaker was
 > addressing ACD-1.0 (`review-outcomes.md` §1.88, `against.md` #146).
 >
@@ -335,10 +335,11 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 後者は §1.35 が扱っている（**7 つのうち 4 つは既存が改訂すれば閉じる**）。**1 参加者の
 rule of thumb であって規則でもない。**
 
-**(2) 「新しい *条件* を作ると compliance の摩擦が増える」。** こちらは**この instrument には
-当たらない** —— ACD-1.0 は条件を 1 つも課さない（§10.1 / §4.3）。氏が懸念しているのは
-「条項を増やすと確認作業が増える」ことで、**確認すべきことがゼロの instrument は、
-その懸念の対象外**である。
+**(2) 「新しい *条件* を作ると compliance の摩擦が増える」。** ACD-1.0 は Work の受領者に
+通知保存や共有の条件を課さない（§10.1 / §4.3）ので、その種の履行作業は増やさない。
+ただし、適用された素材、Dedicator の権利、許諾の射程、第三者の条件、特許の扱いは確認を要する。
+**条件ゼロは確認作業ゼロではなく、新しい本文を審査する費用が低いとも、この記録では測定していない。**
+この区別により、条件の新設への反論に答えても、proliferation 全体の負担への答えを済ませたことにはしない。
 
 **逆に、この経験則が我々に突きつけるものもある。** 氏の最初の問いは
 「**hundreds of already existing MIT-style licenses に比べて、何の欠点を治すのか**」だった。
