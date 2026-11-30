@@ -94,7 +94,8 @@ def previous_selftest_errors() -> list[str]:
     with tempfile.TemporaryDirectory() as td:
         lic = Path(td)
         for name in ("valid", "missing target", "duplicate target", "different target", "different candidate",
-                     "tampered previous", "missing freeze row", "duplicate freeze row", "missing separator"):
+                     "tampered previous", "missing freeze row", "duplicate freeze row", "missing separator",
+                     "duplicate freeze table", "conflicting freeze table", "unclosed freeze marker", "changed header"):
             body = original if name != "missing separator" else "Synthetic fixture without separator.\n"
             sha = hashlib.sha256(body.encode()).hexdigest()
             row = f"{sha}  LICENSES/ACD-1.4.txt\n"
@@ -102,10 +103,19 @@ def previous_selftest_errors() -> list[str]:
             (lic / "ACD-1.0.submission.md").write_text(
                 "" if name == "missing target" else target + "\n" + target if name == "duplicate target"
                 else target.replace("1.4", "1.0") if name == "different target" else target, encoding="utf-8")
-            (lic / "FROZEN.md").write_text("<!-- FREEZE-DATA: fixture -->\n```\n" +
-                ("" if name == "missing freeze row" else row + row if name == "duplicate freeze row" else row) + "```\n", encoding="utf-8")
+            freeze = "<!-- FREEZE-DATA: fixture -->\n```\n" + (
+                "" if name == "missing freeze row" else row + row if name == "duplicate freeze row" else row) + "```\n"
+            if name == "duplicate freeze table":
+                freeze += freeze
+            elif name == "conflicting freeze table":
+                freeze += freeze.replace(sha, "0" * 64)
+            elif name == "unclosed freeze marker":
+                freeze += "<!-- FREEZE-DATA: unfinished"
+            (lic / "FROZEN.md").write_text(freeze, encoding="utf-8")
             if name == "tampered previous":
                 (lic / "ACD-1.4.txt").write_text(original + "Changed.\n", encoding="utf-8")
+            elif name == "changed header":
+                (lic / "ACD-1.4.txt").write_text(original.replace("fixture header", "changed header"), encoding="utf-8")
             try:
                 got = checked_previous("1.5", changes.replace("ACD-1.5", "ACD-1.6") if name == "different candidate" else changes, lic)
             except (OSError, ValueError):

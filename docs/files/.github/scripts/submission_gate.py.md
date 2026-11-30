@@ -31,7 +31,7 @@ python3 .github/scripts/submission_gate.py ACD-1.4
 
 marker の形を変えたら `POSTED` / `REJECTED` の正規表現と Check 453c を同じ commit で直す。
 
-`frozen_text_problems` の全文検証は、読み合わせ資料の `previous.txt` を準備する道具からも使う。提出用の本文と同じく、一意の FREEZE-DATA 行と実物の bytes を照らしてから比較元を渡す。
+`frozen_text_problems` の全文検証は、読み合わせ資料の `previous.txt` を準備する道具からも使う。提出用の本文と同じく、一意の完了した FREEZE-DATA 表・その表の一意の行と実物の bytes を照らしてから比較元を渡す。二重の表や未閉じの追記を無視して先頭の表だけを採用しない。正常・二重表・未閉じ表・重複行・説明だけの pin・本文変更を doctest で対照する。
 
 ## Audience-specific notes
 
