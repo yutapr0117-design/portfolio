@@ -29,6 +29,9 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/find_quote_ret
 
 月次アーカイブが要る。無ければ `verify_dossier_quotations.py --fetch` で同じ場所へ取る。
 
+件名の MIME 符号化を復号してから、返信の接頭辞とメーリングリストのタグを除いて束ねる。日付は時差を捨てず UTC へ換算し、前後関係と 45 日の窓を同じ時刻基準で照らす。出力の時刻も UTC。時差の無い Date は census と同じ UTC 扱いで、読めない日付は候補の前後関係に使わない。
+`python3 -m doctest .github/scripts/find_quote_retractions.py` で Base64・Q 符号化の件名、返信、正負の時差、時差無し、不正日付を対照できる。
+
 ## Constraints
 
 同じ逐語が複数の通に在る場合は、最古の一致を唯一の出典と決めず、各一致の同じ差出人・同じ会話の後続を探す。同じ後続の通と同じ候補語は重ねて数えない。古い別の会話が一致しても、新しい会話の撤回・譲歩を探索対象から落とさない。どの一致が実際の引用元か、後続が本当に撤回かは人が確認する。
