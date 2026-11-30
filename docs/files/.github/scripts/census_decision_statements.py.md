@@ -32,9 +32,11 @@ OSI の 2 つのリストのアーカイブ全数から、決める側の発言�
 
 `python3 -m doctest .github/scripts/census_decision_statements.py` で、MIME件名・平文の対照と、日付不明通を含む会話の時刻を確認できる。取得済みアーカイブ全体の件数はこの修正だけでは更新せず、実際の写しで `threads --pin` を回して当て直す。
 
-本人の本文は `>` / `|` の引用行、`wrote:` の帰属行と添付を除く。`Original Message` の区切りに加え、連続した `From`・`Sent / Date`・`To`・`Subject` の引用ヘッダ以後も除く。区切り名のない Outlook 返信でも、引いた他人の規則文を外側の送り手の発言にしない。`From:` だけの本文は切らず、通常の行間返信とその後の署名は残す。
+本人の本文は `>` / `|` の引用行、`wrote:` の帰属行と添付を除く。`Original Message` / `Forwarded message` / `Begin forwarded message` の明示的な区切り（To欄のない転送も含む）に加え、連続した `From`・`Sent / Date`・`To`・`Subject` の引用ヘッダ以後も除く。区切り名のない Outlook 返信でも、引いた他人の規則文を外側の送り手の発言にしない。`From:` だけの本文は切らず、通常の行間返信とその後の署名は残す。
 
 `python3 -m doctest .github/scripts/census_decision_statements.py`
+
+`python3 .github/scripts/census_board_self_identification.py --self-test` の28対照中8対照は、一時cacheの `rules()` を実行し、本人の規則文と行間返信を保持し、明示的転送・引用ヘッダ列・引用行だけの規則文を出力しないことを確かめる。未知の引用書式や文脈の意味まで自動判断せず、出力は引き続き人が読む候補である。
 
 - **`first` は全体で最も早い通の日付（2026-11-11）**: 月の file は list ごとに時系列で読む（license-discuss の全期間のあとに license-review）ので、先に読んだ通を first にすると、2 つの list にまたがるスレッドで後の list の早い通（提出・"[PROPOSAL]" の起こし）を取り逃した（候補 778 本のうち 46 本・1 日以上ずれたのは 15 本で、うち 12 本は 2 つの list にまたがる）。Date 欄をタイムゾーンつきの時刻にして最も早いものを取る。`--pin` は一覧（THREAD-CANDIDATES.txt）の既存の行の日付もこの first に合わせ、出力に「一覧の日付が最初の通の日付と違う N 行」を出す。（同日に下の会話単位へ改めたので、この限界は閉じた）
 
