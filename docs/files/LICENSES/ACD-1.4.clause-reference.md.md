@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-08
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.clause-reference.md / LICENSES/ACD-1.4-CHANGELIST.md
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.clause-reference.md / LIC
 
 ## What
 
-1.4 草案の逐条リファレンスの下書き。草案の各条について「何を定めるか」と「なぜ必要か / 無いとどうなるか」を 1 行ずつ書き、1.0 と番号が違う条には 1.0 の番号を添える。
+確定した ACD-1.4（2026-11-23 に凍結・このリポジトリに適用している版）の逐条リファレンスの前半（§0 と §1〜§8）。各条について「何を定めるか」と「なぜ必要か / 無いとどうなるか」を 1 行ずつ書き、1.0 と番号が違う条には 1.0 の番号を添える。§9〜§16 は 2026-11-30 に `ACD-1.4.clause-reference-2.md` へ 1 字も変えずに移した（byte の advisory を越えたため）。草案の段階で書き、確定の日に名前から -DRAFT を外した。
 
 ## Why
 
@@ -27,8 +27,9 @@ canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.clause-reference.md / LIC
 
 ## Change impact
 
-- 草案の条文を変える commit では、その条の行を同じ commit で直す。
-- 提出の版を 1.4 に切り替える日に、入口（submission.md・REVIEWERS.md・README.md・QUESTION-INDEX.md）の逐条への案内をこの file（確定後の名前）へ向ける（`ACD-1.4-CHANGELIST.md` の切り替えの日の表）。
+- 1.4 の本文は凍結されているので、行を直すのは読みの誤りを見つけたときと、後から見つかった errata を条の行に足すとき（範囲が 1.4 を含む errata は「欠陥（errata EN）」と次版の草案での扱いを足す・Check 464b・2026-11-30 から）。写すときは errata の題・記述・重さ・逆側の 4 つを当てる。
+- 入口（submission.md・REVIEWERS.md・README.md・QUESTION-INDEX.md）は 2026-11-23（PR 3959）からこの file を指す。§9〜§16 の行を名指す参照は `-2.md` を指す。
+- 1.5 を確定してこのリポジトリに適用する日には、464b が読む版も 1.5 の逐条へ移る（APPLIED_ID から導く）。
 
 ## Audience-specific notes
 
