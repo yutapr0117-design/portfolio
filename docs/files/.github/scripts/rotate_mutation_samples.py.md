@@ -94,3 +94,7 @@ rotate 後は **`file-size-budget.md` §2 の実測行数を同期する**（Che
 **引数は厳しく読む（2026-11-12）**: 知らない引数と、値の無い（または正の整数でない）`--count` は、何かを書き換える前に exit 2 で断る。`--help` / `-h` は使い方を出して終わる。旧版は `sys.argv` を「在るか」でしか見ず、`--help` を黙って無視して advisory 超過の hot log を rotate した（実際に踏んだ）。
 
 **新しい archive の予算登録（2026-11-01）**: rotate が archive を新しく起こしたとき、§2 表と §4 BUDGET-DATA に行が無かった（以前は「手動で追加せよ」と print するだけ）。同じ chain の 1 つ前の archive の行の直後へ、同じ予算・種別で自動で足す。前の行が見つからなければ推測で表を壊さず、従来どおり知らせる。
+
+## Python の構文と退避範囲
+
+list と dict の境界は AST と tokenize から取り、コメント・文字列・関数内の append を実行される mutation と取り違えない。三重引用符、非 ASCII の列位置、同じ行の複数要素、archive 末尾のコメント内の `]` を合成資料で検証する。`--self-test` は実際の mutation ファイルを書き換えず、Check 489 から実行する。

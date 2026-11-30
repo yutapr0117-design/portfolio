@@ -13,7 +13,7 @@ brace-aware な分割スクリプトを書き起こしていた」こと —— 
 【なぜ brace-aware か】
 素朴に `s.index('\\n]')` で配列末尾を探すと、**entry の文字列リテラル内の `]`** に当たって
 ファイルを壊す (実際に 982 → 197 行まで削った事故がある)。文字列の内外を追いながら
-bracket depth を数えるのが唯一安全な方法。
+Python の構文として読み、実際の list と dict の境界を取る。
 
 【不変条件】
 - rotate 前後で `E2E_MUTATIONS` / `MUTATIONS` の総数が変わらない (importlib で検証する)
@@ -24,6 +24,7 @@ bracket depth を数えるのが唯一安全な方法。
     python3 .github/scripts/rotate_mutation_samples.py            # 必要なら自動で rotate
     python3 .github/scripts/rotate_mutation_samples.py --count 8  # 件数を指定
     python3 .github/scripts/rotate_mutation_samples.py --check    # 判定のみ (rotate しない)
+    python3 .github/scripts/rotate_mutation_samples.py --self-test  # 合成資料だけで境界を確認
     python3 .github/scripts/rotate_mutation_samples.py --force --count 8  # advisory の手前でも回す (まとめて足す前に)
 """
 import sys
@@ -33,7 +34,10 @@ if sys.version_info < (3, 10):
     print("ERROR: rotate_mutation_samples.py requires Python 3.10+ (got %d.%d)" % sys.version_info[:2])
     sys.exit(1)
 
+import ast
 import importlib.util
+import io
+import tokenize
 import re
 from pathlib import Path
 
@@ -136,135 +140,114 @@ def _totals() -> tuple[int, int]:
     return len(mod.E2E_MUTATIONS), len(mod.MUTATIONS)
 
 
-def _list_span(src: str, name: str) -> tuple[int, int]:
-    """`name = [` の中身の (start, end) を bracket depth で返す。
+def _node_span(src: str, node: ast.AST) -> tuple[int, int]:
+    """AST の UTF-8 byte column を Python 文字列の offset へ戻す。"""
+    lines = src.splitlines(keepends=True)
+    def offset(line, column):
+        return sum(map(len, lines[:line - 1])) + len(lines[line - 1].encode("utf-8")[:column].decode("utf-8"))
+    return offset(node.lineno, node.col_offset), offset(node.end_lineno, node.end_col_offset)
 
-    文字列リテラル内の括弧を数えないことが要点 (素朴な検索はファイルを壊す)。
-    """
-    start = src.index(f"{name} = [") + len(f"{name} = [")
-    depth, i, in_str, quote, esc = 1, start, False, "", False
-    while i < len(src):
-        ch = src[i]
-        if in_str:
-            if esc:
-                esc = False
-            elif ch == "\\":
-                esc = True
-            elif ch == quote:
-                in_str = False
-        elif ch == "#":
-            # `#` コメント内の括弧は数えない (WHY コメントに `{` だけが現れると depth が戻らない・
-            # 2026-11-01 に 3 走査器すべてで実測)
-            nl = src.find("\n", i)
-            i = len(src) if nl == -1 else nl
-            continue
-        else:
-            if ch in "\"'":
-                in_str, quote = True, ch
-            elif ch in "[{":
-                depth += 1
-            elif ch in "]}":
-                depth -= 1
-                if depth == 0:
-                    return start, i
-        i += 1
-    raise SystemExit(f"ERROR: {name} の閉じ括弧が見つからない")
+
+def _named_list(src: str, name: str) -> ast.List:
+    """module 直下の list 代入だけを読む。注釈・文字列中の見かけの代入は対象外。"""
+    found = []
+    for stmt in ast.parse(src).body:
+        targets = stmt.targets if isinstance(stmt, ast.Assign) else ([stmt.target] if isinstance(stmt, ast.AnnAssign) else [])
+        if any(isinstance(t, ast.Name) and t.id == name for t in targets) and isinstance(stmt.value, ast.List):
+            found.append(stmt.value)
+    if len(found) != 1:
+        raise SystemExit(f"ERROR: {name} の module 直下の list 代入が一意でない ({len(found)} 件)")
+    return found[0]
+
+
+def _list_span(src: str, name: str) -> tuple[int, int]:
+    """list 本体の境界。三重引用符・f-string・コメント中の括弧で位置を変えない。"""
+    a, b = _node_span(src, _named_list(src, name))
+    return a + 1, b - 1
 
 
 def _split_entries(body: str) -> list[str]:
-    """トップレベルの `{...}` 単位で分割する (同じく文字列内を無視)。"""
-    entries, depth, cur, in_str, quote, esc = [], 0, "", False, "", False
-    in_comment = False
-    for ch in body:
-        cur += ch
-        if in_comment:
-            in_comment = ch != "\n"
+    """実際の dict 要素のみを抽出する。要素間のコメントは移動先へ持ち込まない。"""
+    wrapped = "[" + body + "]"
+    nodes = ast.parse(wrapped, mode="eval").body.elts
+    if any(not isinstance(node, ast.Dict) for node in nodes):
+        raise SystemExit("ERROR: rotate 対象の list に dict 以外の要素がある")
+    return [ast.get_source_segment(wrapped, node) for node in nodes]
+
+
+def _literal_units(src: str, node: ast.List) -> list[tuple[int, int, str]]:
+    """要素を区切る comma までを消す範囲に含め、同じ行の次の要素を壊さない。"""
+    start, end = _node_span(src, node)
+    literal = src[start:end]
+    lines = literal.splitlines(keepends=True)
+    def offset(pos):
+        return start + sum(map(len, lines[:pos[0] - 1])) + pos[1]
+    cuts, depth = [start + 1], 0
+    for tok in tokenize.generate_tokens(io.StringIO(literal).readline):
+        if tok.type != tokenize.OP:
             continue
-        if not in_str and ch == "#":
-            in_comment = True
-            continue
-        if in_str:
-            if esc:
-                esc = False
-            elif ch == "\\":
-                esc = True
-            elif ch == quote:
-                in_str = False
-            continue
-        if ch in "\"'":
-            in_str, quote = True, ch
-        elif ch == "{":
+        if tok.string in "([{":
             depth += 1
-        elif ch == "}":
+        elif tok.string in ")]}":
             depth -= 1
-            if depth == 0:
-                entries.append(cur.strip("\n ,"))
-                cur = ""
-    return entries
-
-
-
-# ── rotate 単位の抽出 ───────────────────────────────────────────────────────────
-# [FIX 2026-08-23] 従来 rotate は `NAME = [ ... ]` の **literal だけ**を排出対象にしていた。
-#   ところが新しい mutation は必ず `NAME.append({...})` で足す規約 (本 file の docstring と
-#   mutation_samples.py の docstring が両方そう述べている) なので、**成長は append 経由・
-#   排出は literal のみ**という非対称があった。literal が枯れると
-#   「ERROR: tail に N 件しかない — rotate すると空になる」で止まり、**append で溜まった
-#   entry には逃げ道が一つも無い**。実際 2026-08-23 に literal 6 件 / append 87 件の状態で
-#   advisory を超え、ツールからは詰みになった。literal と append を同じ「rotate 単位」として
-#   扱い、ファイル上の出現順 (= 時系列順) で古いものから排出する。
-def _rotatable_units(src: str, name: str) -> list[tuple[int, int, str]]:
-    """`name` の rotate 単位を (start, end, dict 本文) で、ファイル上の出現順に返す。
-
-    単位は 2 種類:
-      - `name = [ ... ]` の中のトップレベル `{...}`
-      - `name.append({ ... })` ブロック全体 (削除時は行ごと消す)
-    """
-    units: list[tuple[int, int, str]] = []
-    ls, le = _list_span(src, name)
-    off = ls
-    for e in _split_entries(src[ls:le]):
-        i = src.index(e, off)
-        off = i + len(e)
-        # `_split_entries` は entry 直前のコメント行を巻き込む。**コメントは hot log 固有の
-        # 注記** (例: 「この curated meta-mutation は敢えて…」) なので archive へ運ばない。
-        brace = e.index("{")
-        units.append((i + brace, i + len(e), e[brace:]))
-    # append ブロックは brace 走査で閉じ位置を求める (文字列内の括弧は数えない)
-    marker = f"{name}.append("
-    pos = 0
-    while True:
-        i = src.find(marker, pos)
-        if i == -1:
-            break
-        j = src.index("{", i)
-        depth, k, in_str, quote, esc = 0, j, False, "", False
-        while k < len(src):
-            ch = src[k]
-            if in_str:
-                if esc: esc = False
-                elif ch == "\\": esc = True
-                elif ch == quote: in_str = False
-            elif ch == "#":
-                nl = src.find("\n", k)
-                k = len(src) if nl == -1 else nl
-                continue
-            else:
-                if ch in "\"'": in_str, quote = True, ch
-                elif ch in "[{": depth += 1
-                elif ch in "]}":
-                    depth -= 1
-                    if depth == 0:
-                        break
-            k += 1
-        entry = src[j:k + 1]
-        # 行頭から `)` の次の改行までを 1 ブロックとして消す
-        blk_start = src.rindex("\n", 0, i) + 1
-        blk_end = src.index("\n", src.index(")", k)) + 1
-        units.append((blk_start, blk_end, entry))
-        pos = blk_end
-    units.sort(key=lambda u: u[0])
+        elif tok.string == "," and depth == 1:
+            cuts.append(offset(tok.end))
+    cuts.append(end - 1)
+    units = []
+    for entry in node.elts:
+        if not isinstance(entry, ast.Dict):
+            raise SystemExit("ERROR: rotate 対象の list に dict 以外の要素がある")
+        a, b = _node_span(src, entry)
+        region = next(((lo, hi) for lo, hi in zip(cuts, cuts[1:]) if lo <= a and b <= hi), None)
+        if region is None:
+            raise SystemExit("ERROR: dict 要素の境界を解決できない")
+        units.append((*region, src[a:b]))
     return units
+
+
+def _rotatable_units(src: str, name: str) -> list[tuple[int, int, str]]:
+    """module 直下の list 要素と実行される append 文を、出現順に返す。
+
+    コメント・文字列・関数内の append は mutation ではない。文を substring で探すと
+    それらまで実行される dict へ変えてしまうため、Python の構文木で位置を取る。
+    """
+    units = _literal_units(src, _named_list(src, name))
+    for stmt in ast.parse(src).body:
+        if not isinstance(stmt, ast.Expr) or not isinstance(stmt.value, ast.Call):
+            continue
+        call = stmt.value
+        if not (isinstance(call.func, ast.Attribute) and call.func.attr == "append"
+                and isinstance(call.func.value, ast.Name) and call.func.value.id == name):
+            continue
+        if len(call.args) != 1 or call.keywords or not isinstance(call.args[0], ast.Dict):
+            raise SystemExit(f"ERROR: {name}.append は単一 dict の形でなければ移せない")
+        a, b = _node_span(src, stmt)
+        line_start = src.rfind("\n", 0, a) + 1
+        newline = src.find("\n", b)
+        line_end = len(src) if newline < 0 else newline + 1
+        if src[line_start:a].strip() or src[b:line_end].strip().split("#", 1)[0].strip():
+            raise SystemExit(f"ERROR: {name}.append と同じ行に他の文があるため移せない")
+        entry_start, entry_end = _node_span(src, call.args[0])
+        units.append((line_start, line_end, src[entry_start:entry_end]))
+    return sorted(units, key=lambda unit: unit[0])
+
+
+def _append_entries(src: str, name: str, entries: list[str]) -> str:
+    """実際の list の末尾へ足す。末尾の comma が省略されていても意味を保つ。"""
+    node = _named_list(src, name)
+    a, b = _node_span(src, node)
+    significant = [tok for tok in tokenize.generate_tokens(io.StringIO(src[a:b]).readline)
+                   if tok.type not in (tokenize.COMMENT, tokenize.NL, tokenize.NEWLINE, tokenize.ENDMARKER)]
+    separator = ",\n" if node.elts and significant[-2].string != "," else ""
+    body = "\n".join("    " + entry.lstrip() + "," for entry in entries)
+    return src[:b - 1] + "\n" + separator + body + "\n" + src[b - 1:]
+
+
+def _remove_units(src: str, units: list[tuple[int, int, str]]) -> str:
+    """境界を確定した部分だけを消す。文字列中の comma 行などは清掃しない。"""
+    for start, end, _ in reversed(units):
+        src = src[:start] + src[end:]
+    return src
 
 
 # ── archive の再配分 (rebalance) ─────────────────────────────────────────────────
@@ -408,6 +391,45 @@ def _sync_budget_rows() -> None:
         print("  §2 実測行数を同期: " + " / ".join(changed))
 
 
+def self_test() -> int:
+    """実リポジトリを変更せず、合法な Python の境界と移動後の意味を照合する。"""
+    quoted = '{"name": """quote " and } ] are text""", "find": "許諾"}'
+    examples = [
+        'ITEMS = [{"name": "first"}, {"name": "second"}]\n',
+        'ITEMS = [{"name": "first"}, {"name": "second", "find": """before\n,\nafter"""}]\n',
+        'ITEMS = [(' + quoted + '), {"name": "second"}]\n',
+        'ITEMS = [{"name": "first"},\n# comment { ]\n{"name": "second"}]\n',
+        'ITEMS = [{"name": "first"}, {"name": "second"}]\n# ITEMS.append({"name": "not a mutation"})\n',
+        'ITEMS = [{"name": "first"}, {"name": "second"}]\nnote = "ITEMS.append({})"\n',
+        'ITEMS = [{"name": "first"}, {"name": "second"}]\ndef later():\n    ITEMS.append({"name": "not executed"})\n',
+        'ITEMS: list = [{"name": "first"}, {"name": "second"}]\n',
+        'ITEMS = [{"name": "first"}]\nITEMS . append ({"name": "second"}) # retained entry\n',
+        'ITEMS = [{"name": "first"}]\nITEMS.append({"name": "second"})',
+    ]
+    for src in examples:
+        before = {}
+        exec(src, before)
+        units = _rotatable_units(src, "ITEMS")
+        assert len(units) == 2, src
+        for index, (start, end, entry) in enumerate(units):
+            after = {}
+            exec(_remove_units(src, [(start, end, entry)]), after)
+            assert after["ITEMS"] == before["ITEMS"][:index] + before["ITEMS"][index + 1:], src
+            assert ast.literal_eval(entry) == before["ITEMS"][index], src
+    archive = 'ITEMS = [{"name": "許諾"}]\n# a trailing ] is not the list boundary\n'
+    a, b = _list_span(archive, "ITEMS")
+    assert archive[b] == "]" and b < archive.index("#")
+    assert ast.literal_eval(_split_entries(archive[a:b])[0]) == {"name": "許諾"}
+    assert _split_entries('\n' + quoted + ',\n') == [quoted]
+    for body in ('', '{"name": "old"}', '{"name": "old"},', '{"name": "old"} # ] is text\n'):
+        src = "ITEMS = [" + body + "]\n# trailing ]\n"
+        old = ast.literal_eval(_named_list(src, "ITEMS"))
+        result = _append_entries(src, "ITEMS", ['{"name": "new"}'])
+        assert ast.literal_eval(_named_list(result, "ITEMS")) == old + [{"name": "new"}]
+    print(f"self-test: {len(examples) + 6} passed")
+    return 0
+
+
 def _bad_args(argv: list[str]) -> str:
     """知らない引数・値の無い --count を、何かを書き換える前に断る (2026-11-12)。
 
@@ -429,6 +451,8 @@ def main() -> int:
     if any(a in ("-h", "--help") for a in sys.argv[1:]):
         print("使い方:" + __doc__.split("使い方:", 1)[1].rstrip())
         return 0
+    if sys.argv[1:] == ["--self-test"]:
+        return self_test()
     bad = _bad_args(sys.argv[1:])
     if bad:
         print(f"ERROR: {bad}。何も書き換えていない。使い方は --help")
@@ -486,18 +510,13 @@ def main() -> int:
     units = _rotatable_units(src, tail_name)
     move = [u[2] for u in units[:count]]
     # 後ろから削ると前方の offset がずれない
-    out = src
-    for st, en, _ in reversed(units[:count]):
-        out = out[:st] + out[en:]
-    # literal から抜いた跡に残る空の `,` 行を掃除する (append ブロックは行ごと消えている)
-    out = re.sub(r"\n\s*,(?=\n)", "", out)
+    out = _remove_units(src, units[:count])
     TAIL.write_text(out, encoding="utf-8")
 
     archive = _pick_archive(stem, list_base)
     arc = archive.read_text(encoding="utf-8")
-    k = arc.rindex("]")
     archive.write_text(
-        arc[:k] + "\n".join("    " + e.lstrip() + "," for e in move) + "\n" + arc[k:],
+        _append_entries(arc, _list_name_for(archive.name, list_base), move),
         encoding="utf-8",
     )
 
