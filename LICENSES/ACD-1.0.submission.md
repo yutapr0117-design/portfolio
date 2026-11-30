@@ -272,13 +272,17 @@ in §B.0.
    the board minutes record two submissions withdrawn for *"lack of communication with their
    submitters"* alone, with the committee holding delegated authority since 2026-05-22 to
    reject an unresponsive submitter without a board vote (`ACD-1.0.board-decisions.md` §4).
-   **A submission that is not delivered is worse than one not sent**: the clock runs and the
-   silence is attributed to us.
-6. **Decision timing: read the rule, not the folklore.** The published rule is 60 days from
+   **An undelivered initial submission does not establish that review has begun.** If a
+   review is already under way, a reply lost in moderation may look like non-response while
+   that review continues. Confirm delivery in both cases; do not infer a running review clock
+   from the sent folder alone. (Corrected 2026-11-30: this paragraph said the clock runs even
+   when the submission is not delivered.)
+6. **Decision timing.** The published rule normally sets the Decision Date at 60 days from
    first submission, or 30 days from a revised version but never earlier than 60 days from the
-   original; the Licensing Committee has separately described *"two months from your final
-   submission"*. **These do not say the same thing** and we cannot tell which governs
-   (`review-rules.md` §1.82). **Measured time-to-decision, where a decision was reached at
+   original, and permits extensions. It is not a guaranteed date for the Board's decision.
+   The Licensing Committee's dated description of *"two months from your final submission"*
+   is also recorded (`review-rules.md` §1.82); it does not establish a general rule that every
+   revision restarts 60 days. **Measured time-to-decision, where a decision was reached at
    all, has a median of 101 days** (§1.72) — and *"not approved"* without a decision is a
    status the board has said it may leave a licence in (`board-decisions.md` §2).
 7. **Fold in the license-discuss summary** (section 3 of `LICENSES/ACD-1.0.discussion-log.md`).
