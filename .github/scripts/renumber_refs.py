@@ -139,6 +139,12 @@ def external_reference(line: str, match: re.Match) -> bool:
 
 
 def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tuple[int, int]]) -> tuple[str, list[str]]:
+    """単独で安全に移し替えられる引用かを判定する。
+
+    >>> line = "§14.1(a)"
+    >>> classify(line, REF.search(line), {"14.1": ["8.2(a)"]}, [])[0]
+    'many'
+    """
     key = m.group("num") + (m.group("sub") or "")
     to = cmap[key] if key in cmap else cmap.get(m.group("num"))
     if to is None:
@@ -153,6 +159,8 @@ def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tupl
     uniq = list(dict.fromkeys(to))
     if not uniq:
         return "gone", []
+    if m.group("sub") and key not in cmap:
+        return "many", uniq  # 親の行だけでは、この段が行き先のどこに移ったか判断できない
     if m.group("more"):
         return "many", uniq         # 列 (Sections 5.1 and 5.2) は、番号の間の語ごと組み替わりうる
     return ("one", uniq) if len(uniq) == 1 else ("many", uniq)
