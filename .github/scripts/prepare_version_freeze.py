@@ -590,13 +590,27 @@ def gate_6b(today: "datetime.date | None" = None) -> list[str]:
     today = today or datetime.date.today()
     from _lib_draft_counts import with_changes
     head = with_changes(working_draft()).split(RULE, 1)[0]
-    m = re.search(r"Changes since the version posted on (\d{4}-\d{2}-\d{2})", head)
-    if not m:
+    anchor = "Changes since the version posted on "
+    records = list(re.finditer(re.escape(anchor) + r"(\d{4}-\d{2}-\d{2})(?=:|\s|$)", head))
+    if head.count(anchor) != len(records):
+        return ["段 6b: 投稿の記録に YYYY-MM-DD の日付が無いものがある —— 古い記録で代用しない"]
+    if not records:
         return ["段 6b: 出す版を license-discuss に出した記録が草案の冒頭に無い (\"Changes since the version posted on <日付>\")"
                 " —— 30 日の窓が始まっていない。投稿はオーナーが自分の言葉で書く (B14)"]
+    for record in records:
+        try:
+            datetime.date.fromisoformat(record.group(1))
+        except ValueError:
+            return [f"段 6b: 投稿の日 {record.group(1)} が実在しない —— 古い記録で代用しない"]
+    latest = max(record.group(1) for record in records)
+    selected = [record for record in records if record.group(1) == latest]
+    if len(selected) != 1:
+        return [f"段 6b: 最新の投稿の日 {latest} の記録が複数あり、根拠の節を一意に選べない"]
+    m = selected[0]
     # 日付は投稿が公開アーカイブに届いた日で、同じ節にその通の URL を置く (50 の提案・2026-11-16): moderation で拒否された投稿は
     #   届いていないので、日付だけでは窓を数えられない。照らすのは URL の形と月の一致だけで、届いたことはゲート 10 で人が確かめる
-    sec = head[m.start():]
+    end = min((record.start() for record in records if record.start() > m.start()), default=len(head))
+    sec = head[m.start():end]  # 後ろの別の投稿の URL や拒否記録を借りない
     nxt = re.search(r"\n\s*\n\s*[*-] |\n\S", sec[1:])
     sec = sec[: nxt.start() + 1] if nxt else sec
     d = datetime.date.fromisoformat(m.group(1))
