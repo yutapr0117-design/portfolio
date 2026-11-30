@@ -33,7 +33,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _lib_dossier import errata_text  # noqa: E402  errata の file の一覧は 1 か所
+from _lib_dossier import ERRATA_FILES, errata_text  # noqa: E402  errata の file の一覧は 1 か所
 
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
@@ -79,7 +79,8 @@ def open_items(read) -> set[tuple[str, int, str]]:
                 k = f"{jf.replace('ACD-1.0.', '')} {head} #{nth}"
                 SNIP[k] = " ".join(p.split("**確立していないこと**", 1)[1].split())[:50]
                 items |= {("J", n, k) for n in (sections(p) or sections(last_fix))}
-    for line in errata_text(L).splitlines():
+    # read は比較する版の読み手。現在の errata を混ぜると、過去の問いまで今日の修正で消えてしまう。
+    for line in "\n".join(read(name) for name in ERRATA_FILES).splitlines():
         m = re.match(r"\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|([^|]*)\|", line)
         if m and not re.search(r"\d+\.\d+ 草案で閉じた", line):
             items |= {("E", n, m.group(1)) for n in sections(m.group(2))}
