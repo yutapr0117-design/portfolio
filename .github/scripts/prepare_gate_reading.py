@@ -76,9 +76,33 @@ def problems(v: str, today: datetime.date) -> tuple[list[str], dict | None]:
 
 
 def prompts(gate_text: str, out: str) -> dict[str, str]:
-    """GATE-PROMPT の ### A と ### B の文を、<DIR> を置き換えて返す。"""
-    blk = _block(gate_text, "GATE-PROMPT") or ""
-    parts = re.split(r"(?m)^### ([AB])\s*$", blk)
+    r"""A / B 各 1 つの指示文を、<DIR> を置き換えて返す。不備は書込み前に止める。
+
+    >>> gate = '<!-- GATE-PROMPT -->\n### A\nRead <DIR>.\n### B\nCheck <DIR>.\n<!-- /GATE-PROMPT -->'
+    >>> prompts(gate, '/tmp/reading')
+    {'A': 'Read /tmp/reading.', 'B': 'Check /tmp/reading.'}
+    >>> prompts(gate.replace('### B', '### A'), '/tmp/reading')
+    Traceback (most recent call last):
+    ...
+    ValueError: 指示文は A / B が各 1 つ必要
+    >>> prompts(gate.replace('Check <DIR>.', ''), '/tmp/reading')
+    Traceback (most recent call last):
+    ...
+    ValueError: 指示文 B が空か <DIR> を持たない
+    >>> prompts(gate.replace('Check <DIR>.', 'Check another directory.'), '/tmp/reading')
+    Traceback (most recent call last):
+    ...
+    ValueError: 指示文 B が空か <DIR> を持たない
+    """
+    blk = _block(gate_text, "GATE-PROMPT")
+    if blk is None:
+        raise ValueError("GATE-PROMPT の区切りが 1 組でない")
+    parts = re.split(r"(?m)^### ([A-Z])\s*$", blk)
+    if sorted(parts[1::2]) != ["A", "B"]:
+        raise ValueError("指示文は A / B が各 1 つ必要")
+    for i in range(1, len(parts) - 1, 2):
+        if not parts[i + 1].strip() or "<DIR>" not in parts[i + 1]:
+            raise ValueError(f"指示文 {parts[i]} が空か <DIR> を持たない")
     return {parts[i]: parts[i + 1].strip().replace("<DIR>", out) for i in range(1, len(parts) - 1, 2)}
 
 
@@ -236,6 +260,11 @@ def main(argv: list[str]) -> int:
     if bad:
         print("STOP: いまは読めない:\n  " + "\n  ".join(bad))
         return 1
+    try:
+        seat_prompts = prompts(ctx["text"], "<DIR>")
+    except ValueError as exc:
+        print(f"STOP: 読み手へ渡す指示文が不完全: {exc}")
+        return 1
     changes = ROOT / "LICENSES" / f"CHANGES-ACD-{v}.txt"
     files = {"candidate.txt": below_rule(d.read_text(encoding="utf-8")),
              "listed-changes.txt": changes.read_text(encoding="utf-8")}
@@ -270,7 +299,8 @@ def main(argv: list[str]) -> int:
     for name, body in files.items():
         (out / name).write_text(body, encoding="utf-8")
         print(f"書いた: {out / name}  sha256 {hashlib.sha256(body.encode()).hexdigest()}")
-    for seat, text in prompts(ctx["text"], str(out)).items():
+    for seat, text in seat_prompts.items():
+        text = text.replace("<DIR>", str(out))
         print(f"\n===== 指示文 {seat}（<DIR> を置き換えた・この文だけを渡す） =====\n{text}")
     print("\n読みを始める前に、始める時刻を 4 人へ送る (GATE.md の手順)。結果は GATE-RESULT に 1 度で書く。")
     return 0
