@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -33,6 +33,8 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイ
 当たったことである。**圧縮せず、いま触っているクラスタを切り出した**（house pattern）。
 
 ## How
+
+§1.103 は、process の個人資格と送信ドメインの条件、フッタの別の慣習、各通の代理・役職表示を分けて照合する。条件文の逆を推論せず、フッタの有無から公式資格や corpus 全体の唯一性を断定しない。
 
 **節番号は動かしていない。** §1.70 は §1.70 のまま本 file にある ——**既存の参照をすべて
 有効に保つため**。名指しの参照（`` `review-rules.md` §1.81 ``）は **Check 471 face (d) が
