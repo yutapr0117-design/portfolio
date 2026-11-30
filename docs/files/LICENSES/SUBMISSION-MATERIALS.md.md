@@ -31,6 +31,8 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 承認の価値の欄は、OSI の共通の判断と一覧掲載を、個別素材の権利調査や本文の確認の代わりにしない。
 ACD の受領者に条件が無いことと、Dedicator を保護する免責・責任制限があることを両立させ、
 承認を求める理由はオーナーが自分の言葉で述べる。
+提案タグは利用可能な一覧に照らす項目で、proliferation category や提出区分と混同しない。採用件数による
+提案資格の制限を作らず、OSI の License Tagging 節の現況を提出日に確認する。英語の §A と同じ区別を保つ。
 
 提案タグは利用可能な一覧に照らす項目で、proliferation category や提出区分と混同しない。採用件数による
 提案資格の制限を作らず、OSI の License Tagging 節の現況を提出日に確認する。英語の §A と同じ区別を保つ。
