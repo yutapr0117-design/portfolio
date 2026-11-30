@@ -107,9 +107,9 @@ Third-party Endorsement:        None (no Debian, FSF or Fedora review)
 Proposed Tags:                  None
 ```
 
-**Two of those lines are the ones a reviewer will stop on**, and they are stated without
-softening: no lawyer drafted or reviewed it (#1), and the only project using it is the
-submitter's own (#4).
+**Two limitations are disclosed in that block:** no lawyer drafted or reviewed the licence,
+and the only project using it is the submitter's own. They are reasons to prepare substantive
+answers, not a prediction that reviewers will focus on those two lines or overlook other issues.
 
 ### A.1 Affirmation of OSD compliance — the owner's to make
 

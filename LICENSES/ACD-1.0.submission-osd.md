@@ -137,10 +137,11 @@ is currently being argued is answering a question nobody is asking.
 |---|---|---|
 | **OSD 10** Technology-neutral | §2.3 makes click-through unnecessary (no act of acceptance is needed) *(2026-11-27: matched to the ACD-1.4 text.)*, but §6 is written around a particular technology | §2.3 is the operative provision for OSD 10 and it removes the acceptance ritual entirely. §6's subject matter is technological; its **effect** is a grant with no technological predicate. Removing the ritual is what OSD 10 asks for; whether a warranty disclaimer binds a recipient who never assented is a separate question, and OSD 10 does not answer it (`ACD-1.0.against.md` #321). On the lists, the OSD 10 question put to an AI licence by a participant who is not on the Committee concerned a condition triggered by training: Shuji Sado, chairman of Open Source Group Japan, `license-review` 2026-03-14, [*"AIAL-1.0 at least raises a substantial question under OSD #10, because its Transparency clause is triggered not only by redistribution, but also by use as input for further AI training."*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-5of6.txt#L546-L549) (`ACD-1.0.review-readings-6.md` §1.473; it carries the weight of a participant, not of the Committee, whose one such record we found is on another point). §6 permits training (a Computational Use, §1.7) and names it only to permit it, and §10.1 attaches no condition to it. Against that: OSD 10 says *"No provision of the license"*, not "no condition", so a reviewer may still ask whether a clause that names a technology at all is predicated on it |
 
-**The one that would actually be litigated on the list is OSD 7**, and not because the criterion
-fails — it does not — but because ACD-1.0 goes further than most approved licences in releasing
-the recipient from any obligation to carry the notice forward. That choice is deliberate (§10.2),
-it has approved precedent, and its cost is stated as an adverse fact rather than defended.
+**OSD 7 is a specific objection for which we have prepared an answer.** Section 10.2 permits
+recipients to omit the notice, and the direct-grant provisions above explain why we consider the
+criterion met. MIT-0 and 0BSD supply examples of approved texts without notice-retention duties;
+the resulting evidentiary cost remains recorded as an adverse fact. This does not predict which
+criterion a reviewer will question, or displace the other open issues in the bottleneck register.
 
 #### 3b-i. The wide reading of OSD 5, applied
 
