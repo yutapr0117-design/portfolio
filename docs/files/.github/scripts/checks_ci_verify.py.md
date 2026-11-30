@@ -76,6 +76,7 @@ Check 489 は `record_read.py --self-test` も回す。読了の更新計画が�
 
 Check 489 は outOfScope の条番号移行について、24通りの配列順序と9種類の不正入力を検証する。除外の識別内容と条番号の対応を配列の位置に依存させない。
 
+- Check 489 は `measure_clause_overlap.py --self-test` も実行する。重複句の族を単語列の境界でまとめ、別の語の途中から一致する句を削らない対照を含む。
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
