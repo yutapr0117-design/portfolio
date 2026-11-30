@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -322,6 +323,34 @@ def publication_selftest() -> int:
     return 0
 
 
+def output_location_problem(out: Path, root: Path) -> str | None:
+    """解決済みの出力先が空で、他の checkout を含む Git 管理領域の外にあること。"""
+    try:
+        if out.exists() and not out.is_dir():
+            return f"{out} はディレクトリでない"
+        if out.exists() and any(out.iterdir()):
+            return f"{out} が空でない (読み手の dir には 3 つの file だけを置く)"
+        if root in out.parents or out == root:
+            return f"{out} はリポジトリの中 (読み手が他の file を開ける)"
+        parent = out
+        while not parent.exists():
+            parent = parent.parent
+        # 呼出元の GIT_DIR / GIT_WORK_TREE / discovery 上限で別の場所を判定しない。
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        env.update(LC_ALL="C", GIT_DISCOVERY_ACROSS_FILESYSTEM="1")
+        result = subprocess.run(["git", "-C", str(parent), "rev-parse", "--absolute-git-dir"],
+                                text=True, capture_output=True, env=env)
+    except OSError as exc:
+        return f"{out} の出力先を確認できない: {exc}"
+    if result.returncode == 0:
+        return f"{out} は Git のリポジトリ・worktree・管理領域の中 ({result.stdout.strip()})"
+    # 壊れた .git、所有者の拒否、Git 自体の障害を「リポジトリ外」と扱わない。
+    no_repository = "fatal: not a git repository (or any of the parent directories): .git"
+    if result.returncode == 128 and result.stderr.strip() == no_repository:
+        return None
+    return f"{out} がリポジトリ外か確認できない (git exit {result.returncode}): {result.stderr.strip()[:200]}"
+
+
 def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv or not argv:
         print(__doc__)
@@ -367,11 +396,9 @@ def main(argv: list[str]) -> int:
         print("STOP: --out <空の dir> が要る")
         return 2
     out = Path(argv[argv.index("--out") + 1]).expanduser().resolve()
-    if out.exists() and (not out.is_dir() or any(out.iterdir())):
-        print(f"STOP: {out} が空でない (読み手の dir には 3 つの file だけを置く)")
-        return 1
-    if ROOT in out.parents or out == ROOT:
-        print(f"STOP: {out} はリポジトリの中 (読み手が他の file を開ける)")
+    location_problem = output_location_problem(out, ROOT)
+    if location_problem:
+        print(f"STOP: {location_problem}")
         return 1
     try:
         publish_reading_directory(out, files)
