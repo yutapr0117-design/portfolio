@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-02
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.jurisdictions.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---
 
@@ -12,6 +12,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 **ACD を読む弁護士に尋ねたい 10 問を、帰結の大きい順に並べた英語の 1 枚（2026-10-24 作成・2026-11-02 に第 9 問 §14.1 × 約束を追加）。**
 各問に、条文・その条が狙うこと・我々の読み・その読みを疑う理由・答えが何を変えるかを置き、
 1 問だけ読んでも答えられる形にしてある。
+
+**各問の法の材料（判例・法令の段）は 2026-11-30 から `QUESTIONS-FOR-COUNSEL-LAW.md` の「Question N: the law side」に在り**、本体は問いと行き先を持つ（本体が advisory 900 行の際に来たため分けた）。
 
 ## Why
 

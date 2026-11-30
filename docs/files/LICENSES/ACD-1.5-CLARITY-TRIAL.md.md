@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.5-CLARITY-TRIAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-23
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md / LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md / LICENSES/ACD-1.5-DRAFT.txt / LIC
 
 ## What
 
-1.5 草案に入れる変更の試作。試作ごとに Before / After、欠陥、逆側、測定（`--compare`・文長）、反例、採否を書く。試作の番号は 1.4 の T134 に続けて T135 から、節番号はこの file の中で §1 から。
+1.5 草案に入れる変更の試作。試作ごとに Before / After、欠陥、逆側、測定（`--compare`・文長）、反例、採否を書く。試作の番号は 1.4 の T134 に続けて T135 から。節 §1〜§12（T135〜T146 と n8 の前の点検）は 2026-11-30 に `ACD-1.5-EARLY-CLARITY-TRIAL.md` へ 1 字も変えずに移した（byte の advisory を越えたため）ので、この file は §13 から（§1〜§12 の位置には行き先の見出しだけが在る）。
 
 ## Why
 
