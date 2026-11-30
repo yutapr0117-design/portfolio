@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-11-29
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
 
@@ -24,7 +24,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 
 **なぜ承認上の問題か（事実）**: §4.4 第 2 文は
 *"Where Section 3 is effective, this Section is redundant but not void, and it remains available to
-be relied upon by You."* と述べる。**献呈が成功した場合を正しく描写しているかについて、
+be relied upon by You."*（1.0 の語） と述べる。**献呈が成功した場合を正しく描写しているかについて、
 読みが 2 つ立つ。**
 
 | 読み | 内容 |
@@ -443,7 +443,7 @@ obvious faults that a legal professional would know to avoid."*
 
 1. **測れないことは「多義性が多い」ことを意味しない。** 量は両方向に不明で、**この節を「本文は曖昧だと認めた記録」として読んではならない。**
 2. **手作業が弱いのは精度ではなく再現性である。** 別の読み手なら別の 3 件が出る ——**それは §1.52 の「提出が、条文を弁護士が論評する場に置く」（#274 で狭めた言い方）と同じ方を向いている。**
-3. **見つかった 3 件は直っている**（errata E27・語順のみ・全体 +1 語）。**うち 1 件は §2.2 ——この instrument の中心的な約束の文**で、末尾の限定が「撤回してはならない」にも掛かると読め、**同じ条の第 1 文 *"This Dedication is irrevocable."* と正面から食い違っていた。**
+3. **見つかった 3 件は直っている**（errata E27・語順のみ・全体 +1 語）。**うち 1 件は §2.2 ——この instrument の中心的な約束の文**で、末尾の限定が「撤回してはならない」にも掛かると読め、**同じ条の第 1 文 *"This Dedication is irrevocable."*（1.0〜1.3 の語） と正面から食い違っていた。**
 
 **この 2 分割が B1 の欄に対して持つ意味は 1 つ**: **「解釈のばらつきを減らす」と書くときは、どちらの半分の話かを名指しする。** (i) は我々の作業で、(ii) は提出の産物である。
 
