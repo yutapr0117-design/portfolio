@@ -237,3 +237,5 @@ Check 489 は `add_round.py --sender-self-test` も実行する。Q / B / 異な
 - Check 489 は `add_round.py --selector-self-test` で、空/空白の選択条件の拒否と、非空の値を変更しないことを対照する。
 
 Check 489 は probe_scope の doctest も回し、実在する全 Check module の指定を受け、存在しない指定とパスを拒む対照を保持する。
+
+Check 489 は mutation 退避ツールの `--self-test` も実行し、コメントを実行される mutation と誤認したり、合法な文字列・要素の境界で保全を壊す退行を止める。
