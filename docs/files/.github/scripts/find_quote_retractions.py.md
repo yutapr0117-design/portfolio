@@ -27,6 +27,10 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/find_quote_ret
 
 ## Constraints
 
+- 元の引用を発言へ解決するときも、後の撤回を探すときも、census と同じ `own_text` で本人の本文を取り出す。
+  `>`・`|` の引用行、Outlook の `Original Message` 以降、MIME の次パートに含まれる別人の発言を本人の撤回と数えない。
+  `--self-test-voice` の 7 条件は Check 489 がネットワーク無しで実行する。
+
 - **Check ではない。** アーカイブの取得が要るので CI に入れない。
 - **出すのは候補である。** 撤回かどうかは人が読んで決める（"correct me if I am wrong" のような言い回しも拾う）。
 - **出なかったことは撤回が無かった証拠ではない。** 解決できない引用（アーカイブ以外の出典や省略の多い引用）、別のスレッドでの訂正、語の一覧に無い言い方は見ていない。解決できなかった件数を必ず出す。

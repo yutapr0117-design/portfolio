@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib_dossier import is_against  # noqa: E402
+from census_decision_statements import own_text  # noqa: E402
 from verify_dossier_quotations import collect_quotes, norm  # noqa: E402
 
 if sys.version_info < (3, 10):
@@ -67,7 +68,7 @@ def load() -> list[dict]:
                 when = when.replace(tzinfo=None) if when else None
             except (TypeError, ValueError):
                 when = None
-            own = "\n".join(l for l in body.splitlines() if not l.lstrip().startswith(">"))
+            own = own_text(body)
             messages.append({"sender": header(head, "From").split("(")[0].strip().lower(),
                              "name": (re.search(r"\((.*)\)", header(head, "From")) or [None, "?"])[1],
                              "when": when, "thread": thread(header(head, "Subject")),
@@ -77,6 +78,8 @@ def load() -> list[dict]:
 
 
 def main() -> int:
+    if "--self-test-voice" in sys.argv:
+        return self_test_voice()
     messages = load()
     if not messages:
         print(f"No archive messages in {CACHE}. Set DOSSIER_ARCHIVE_CACHE.")
@@ -123,6 +126,40 @@ def main() -> int:
                 print(f"- later ({days:.1f} days): ...{ctx}...")
     print(f"\n# quotes resolved to a message: {resolved} / not resolved: {unresolved} / candidates: {hits}")
     print("# A candidate is for a person to read. No candidate is not proof of no retraction.")
+    return 0
+
+
+def self_test_voice() -> int:
+    """引用や添付内の撤回を転送した本人の発言として数えないことを実経路で検証する。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+
+    quote = "This license cannot be approved under any circumstances"
+    cases = [
+        (quote, "I stand corrected.", 1, 1),
+        (quote, "> I stand corrected.", 0, 1),
+        (quote, "My response.\n-----Original Message-----\nI stand corrected.", 0, 1),
+        (quote, "My response.\n-------------- next part --------------\nI stand corrected.", 0, 1),
+        (quote, " | I stand corrected.", 0, 1),
+        (quote, "I stand corrected.\n-----Original Message-----\nQuoted text.", 1, 1),
+        ("Forwarded message:\n-----Original Message-----\n" + quote, "I stand corrected.", 0, 0),
+    ]
+    def message(day, body):
+        return ("From reviewer at example.org  Mon Jan  1 00:00:00 2001\n"
+                "From: reviewer at example.org (Reviewer)\n" + f"Date: {day} Jan 2001 00:00:00 +0000\nSubject: review\n\n{body}\n\n")
+    with tempfile.TemporaryDirectory() as directory, patch.object(sys.modules[__name__], "CACHE", directory), \
+            patch.object(sys.modules[__name__], "collect_quotes", return_value={quote: ["source.md:1"]}), \
+            patch.object(sys, "argv", ["find_quote_retractions.py"]):
+        for source_body, later_body, expected, resolved in cases:
+            Path(directory, "archive.txt").write_text(message(1, source_body) + message(2, later_body), encoding="utf-8")
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                assert main() == 0
+            assert f"# quotes resolved to a message: {resolved} " in output.getvalue(), output.getvalue()
+            assert f"/ candidates: {expected}\n" in output.getvalue(), output.getvalue()
+    print(f"self-test-voice: {len(cases)} passed")
     return 0
 
 
