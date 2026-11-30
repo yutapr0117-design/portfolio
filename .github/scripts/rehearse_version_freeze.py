@@ -90,6 +90,14 @@ def rehearse(tree: Path) -> list[str]:
         return [f"consistency が traceback で止まった: {out[-300:]}"]
     red = {m.group(1) for m in re.finditer(r"^ERROR: Check (\S+?):", out, re.M)}
     print(f"確定の直後の RED: {sorted(red)}")
+    # 確定の直後に鳴る ADVISORY も、人が読むものとして先に出す (2026-11-30・7e の依頼): 予行は RED だけで成否を決めるので、確定の日に
+    #   初めて鳴る warning (例: 464b は適用した版の逐条を `ACD-<版>.clause-reference*.md` の名で探し、1.5 の逐条がまだ
+    #   `-CLAUSE-REFERENCE-DRAFT` の名なら「見つからない」と鳴る) は、確定の日まで誰も見ない。成否は変えない
+    _warns = [ln.strip()[len("::warning::"):][:220] for ln in out.splitlines() if ln.strip().startswith("::warning::")]
+    if _warns:
+        print(f"確定の直後の ADVISORY ({len(_warns)} 件・人が読む・予行の成否は変えない):")
+        for _w in _warns[:8]:
+            print(f"  - {_w}")
     # どの face で止まったかを 1 行で添える (2026-11-26・3f の条件・議題 36): 「一覧の外の RED: Check 468」だけでは帰属に二分探索が要った
     first = {n: next((ln[len(f"ERROR: Check {n}: "):][:260] for ln in out.splitlines() if ln.startswith(f"ERROR: Check {n}:")), "")
              for n in red}
