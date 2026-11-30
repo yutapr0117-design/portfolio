@@ -249,7 +249,18 @@ def _trial_items() -> list[tuple[str, str, str, str]]:
         lines = p.read_text(encoding="utf-8").splitlines()
         for i, ln in enumerate(lines):
             if re.match(r"^#{2,3} ", ln) and "**反例待ち**" in ln:
-                out.append((f"{p.name}:{i + 1}", "反例待ち", re.sub(r"\*\*", "", ln.lstrip("# "))[:110], "反例 / 本文"))
+                # 節の中に反例の段 (「**反例（…）**」) が既に在れば、答えは来ていて見出しの印だけが古い (2026-11-30・7e の照合:
+                #   T143 は 59 の「反例: なし」を持ったまま見出しが「反例待ち」だった)。開いた反例としては数えず、印の直しとして出す
+                body = []
+                for nx in lines[i + 1:]:
+                    if re.match(r"^#{2,3} ", nx):
+                        break
+                    body.append(nx)
+                head = re.sub(r"\*\*", "", ln.lstrip("# "))[:110]
+                if any(b.startswith("**反例（") or b.startswith("**反例の") for b in body):
+                    out.append((f"{p.name}:{i + 1}", "印が古い", "節に反例の段が在るのに見出しが「反例待ち」: " + head, "本文"))
+                else:
+                    out.append((f"{p.name}:{i + 1}", "反例待ち", head, "反例 / 本文"))
                 continue
             if ln.startswith("**先に登録する反例"):
                 rest = []
