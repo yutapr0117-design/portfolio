@@ -716,9 +716,11 @@ MUTATIONS_ARCHIVE3 = [
             " mutation_samples.py の自己参照 trap に当たらない)",
     "file": ROOT / ".github" / "scripts" / "checks_mutation_integrity.py",
     # [FIX 2026-11-01] 旧 anchor は先頭の "6,7,10," で、凍結リストを縮めるたびに orphan になった。
-    # 構造上 mutation を付けられない 477 (対象が rounds/ と凍結テキスト) は永久にリストに残るので、そこを外す。
-    "find": '430,477")',
-    "replace": '430")',
+    # [FIX 2026-11-30・d7] 2026-11-01 の anchor は「構造上 mutation を付けられない 477 は永久にリストに残る」として末尾の 477 を外していた。
+    #   477 は送信控え (rounds/*-sent.txt) の 1 語を変える mutation で caught になり (登録して外した)、その前提が崩れた。いまの末尾の 430 は
+    #   mutation の登録そのものを読む自己参照の Check (Check 430 の数え) で、名指す mutation を構造的に持てない —— そこを外す
+    "find": '397,430")',
+    "replace": '397")',
     "check": CHECK,
 },
     {

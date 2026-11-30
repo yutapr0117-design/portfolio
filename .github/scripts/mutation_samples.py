@@ -471,6 +471,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 477: 2026-08-26 に license-discuss へ送った控えの中の 1.0 の本文の 1 語を変える (ambiguous → unclear) —— 送った本文と凍結した正本が"
+            "食い違う。2026-11-30 に名指す mutation の無い 28 件を当てて回ったとき、477 は試しで caught だった (登録だけが無かった)",
+    "file": ROOT / "LICENSES" / "rounds" / "2026-08-26-license-discuss-sent.txt",
+    "find": "       proved ambiguous in practice, and because a permission that an automated",
+    "replace": "       proved unclear in practice, and because a permission that an automated",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 16: screenshot の test から baseline-skip guard の if を消す —— baseline の無い run で常に落ちる。旧版は関数の定義 "
             "(function baselineExists) で満たされ SURVIVED だった (2026-11-30・名指す mutation の無い 29 件の 1 つ)",
     "file": ROOT / "e2e" / "portfolio.spec.js",
