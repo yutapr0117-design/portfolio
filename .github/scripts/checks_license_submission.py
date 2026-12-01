@@ -115,6 +115,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        雛形の 1 欄 `<location of this file>` の存在を同じ文で限定していること。§4c は数え方を直して
        期待値 1 にしたが、**同じ主張を無限定で繰り返す面が 5 つ残っていた**（REVIEWERS.md に 2 つ、
        submission-reference §3、review-rules、mirror doc）。記録である `against.md` は対象外。
+       **(472q・2026-12-01)** 提出対象の版の一意性台帳も行の語法・根拠の記載形式を検証する。
+       最新草案の計測が成功していても、提出版の台帳の欠落・空欄・形式違反を代わりに確認したとはしない。
        **(472f・2026-09-26)** 提出パケットの**版に紐づく欄**（識別子・Version・版付き URL・件名・
        SPDX 依頼の Full name）が `SUBMISSION-TARGET` の版と一致すること。確定手順 (3) は「Check 444 が
        一致を強制する」と書いていたが **444 は `submission.md` を読んでいなかった**（存在しない強制の主張）。
@@ -462,10 +464,15 @@ def run(ctx):
                     _cn472q = re.search(r"(?m)^clause-numbers:\s*(\S+)\s*$", _fm472q.group(1)) if _fm472q else None
                     if not _cn472q or _cn472q.group(1) != _ver472:
                         _bad472q.append(f"{_rel}: {_cn472q.group(1) if _cn472q else '無い'}")
+                # 1.5 草案が在っても、申請する 1.4 の行を検証対象から外さない。
+                # 草案の計測は 468ac / section19 のまま、ここでは SUBMISSION-TARGET の版を読む。
+                from measure_legal_uncertainty import submission_reading
+                _reading472q, _reading_bad472q = submission_reading(_ver472, ROOT / "LICENSES")
+                _bad472q.extend(_reading_bad472q)
                 check(
                     bool(_qf472q) and not _bad472q,
-                    f"Check 472q: 提出側 {len(_qf472q)} 面の frontmatter が、条番号の版 (clause-numbers) を提出対象 {_ver472} と名乗る",
-                    (f"Check 472q: 条番号の版 (frontmatter の clause-numbers) が提出対象 {_ver472} と違うか無い: {_bad472q}。"
+                    f"Check 472q: 提出側 {len(_qf472q)} 面の条番号の版と、一意性台帳 {_reading472q['行']} 行の語法・根拠の記載形式を提出対象 {_ver472} で確認",
+                    (f"Check 472q: 提出対象 {_ver472} の条番号の版又は一意性台帳を確認できない: {_bad472q}。"
                      "472 は対象に無い条だけを止め、番号が在って中身が別の条を見ない。renumber_refs.py で書き換え、many / gone の行を読み終えた"
                      "file だけ値を替えよ (行だけ替えると、審査者を別の条へ送ったまま緑になる)"),
                     blocking=True,
