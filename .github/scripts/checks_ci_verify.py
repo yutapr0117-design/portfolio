@@ -421,6 +421,8 @@ def run(ctx):
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
     )
     _bad489 = []
+    from _lib_freeze_scope import selftest_errors as _scope_selftest489
+    _bad489 += _scope_selftest489()
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),
