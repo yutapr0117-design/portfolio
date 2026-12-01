@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-license-rationale.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-23
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSE
 ---
 
@@ -40,6 +40,7 @@ definitive requirement に置く。したがって**根拠文書が無いライ�
 - **Check 436** の走査対象に入るため、承認ゲート型の defer 理由を書けない（**承認ゲートではない**運用のため）。
   本書が「提出は人間しか行えない」と書くのは*作業主体*の記述であって、待ちの状態を作るものではない。
 - 出典 URL は §9 に集約する。主張の根拠が辿れない状態にしない。
+- §5 の XML 方針は、SPDX の照合と改変本文の頒布許可を区別する。`optional` / `alt` を本文に置かない実装方針から、照合規則そのものが §16.4 と矛盾するとは結論しない。
 
 ## Change impact
 
