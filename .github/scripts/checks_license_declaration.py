@@ -581,6 +581,8 @@ def run(ctx):
             #   名前付きの group を持つ bot は `*` の group を読まないので、Allow の和集合では見えない
             #   (GPTBot の group で LICENSES/ を拒否しても `*` の Allow が満たしていた・2026-11-08)。
             from _lib_io import parse_robots_groups as _groups444d
+            from _lib_robots import robots_group_errors
+            _bad444.extend(f"444d: {error}" for error in robots_group_errors())
             _grp444d = [g for g in _groups444d((ROOT / "robots.txt").read_text(encoding="utf-8")) if g[0]]
 
             def _allowed444d(_agent, _path):
