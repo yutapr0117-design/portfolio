@@ -13,7 +13,7 @@
 (「ACD-1.0 …」「1.0 to 1.3 …」・試作の番号 T○○・「1.5 draft」など・72 の条件 —— その文は、名乗る版の本文で読む。当てる版だけを名乗る文には付けない)。
 条の本文は、その条の全文 (項・後の文を含む・`moved_clauses.clauses` の切り出し)。
 
-使い方 (CI では回さない):
+使い方 (本文の読み合わせは手で回す。自己対照だけ Check 489 で実行する):
     python3 .github/scripts/paraphrase_sheet.py [--version 1.4|1.5] [--out <dir>] [LICENSES/<file>.md …]
   既定の版は提出対象 (SUBMISSION-TARGET)。1.5 は作業中の草案の区切り線より下。**--version は文書の条番号をその版の番号として読む**
   —— 1.5 は条を付け替えたので、1.4 の番号のままの文書に --version 1.5 を当てると別の条が並ぶ (文書を renumber_refs.py で 1.5 の番号へ直してから当てる)。
@@ -84,29 +84,81 @@ def named_versions(s: str) -> set[str]:
 
 
 ITEM = re.compile(r"^\s*(?:[-*+]\s|\d+[.)]\s|#{1,6}\s|>\s)")
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+
+
+def quote_line(line: str) -> tuple[int, str]:
+    """明示された Markdown 引用の深さと中身。本文のインデントは残す。"""
+    depth = 0
+    while match := re.match(r"^ {0,3}>[ \t]?(.*)$", line):
+        depth += 1
+        line = match.group(1)
+    return depth, line
 
 
 def sentences(text: str) -> list[tuple[int, str]]:
-    """(行番号, 文)。表の行は 1 行を 1 文。それ以外は段落 (箇条・見出し・引用の行で切る) をつないで文に切り、文ごとに始まりの行を返す。
+    r"""(行番号, 文)。引用の同じ深さの折返しもつなぎ、限定句を行の途中で落とさない。
 
+    空の引用行・箇条・見出し・表・fence・引用の深さの変更は境界として保つ。
+    引用内の fenced code は従来どおり行ごとに扱い、散文の継続へ混ぜない。
+    >>> sentences('> Section 6.2 concerns only\n> the Dedicator rights.\n')
+    [(1, 'Section 6.2 concerns only the Dedicator rights.')]
+    >>> sentences('> Section 6.2 applies.\n> Section 6.3 differs.')
+    [(1, 'Section 6.2 applies.'), (2, 'Section 6.3 differs.')]
+    >>> sentences('> Section 6.2 applies\n>\n> only to this example.')
+    [(1, 'Section 6.2 applies'), (3, 'only to this example.')]
+    >>> sentences('> - Section 6.2 applies\n>   to the rights.\n> - Section 6.3 differs.')
+    [(1, '- Section 6.2 applies to the rights.'), (3, '- Section 6.3 differs.')]
+    >>> sentences('> ## Heading\n> Section 6.2 applies.')
+    [(1, '## Heading'), (2, 'Section 6.2 applies.')]
+    >>> sentences('> Section 6.2 applies\n>> only in another quote.\n> Section 6.3 differs.')
+    [(1, 'Section 6.2 applies'), (2, 'only in another quote.'), (3, 'Section 6.3 differs.')]
+    >>> sentences('> | Field | Value |\n> | Section 6.2 | One |\n> | Section 6.3 | Two |')
+    [(1, '| Field | Value |'), (2, '| Section 6.2 | One |'), (3, '| Section 6.3 | Two |')]
+    >>> sentences('Section 6.2 applies\nonly to the rights.\n\nSection 6.3 differs.')
+    [(1, 'Section 6.2 applies only to the rights.'), (4, 'Section 6.3 differs.')]
+    >>> sentences('> > Section 6.2 applies\n> > only to the rights.')
+    [(1, 'Section 6.2 applies only to the rights.')]
+    >>> sentences('> Section 6.2 applies\nUnquoted text is separate.')
+    [(1, 'Section 6.2 applies'), (2, 'Unquoted text is separate.')]
+    >>> sentences('> Section 6.2 applies\n> ```text\n> other words\n> across lines\n> ```\n> Section 6.3 differs.')
+    [(1, 'Section 6.2 applies'), (2, '```text'), (3, 'other words'), (4, 'across lines'), (5, '```'), (6, 'Section 6.3 differs.')]
+    >>> sentences('> ~~~\n> Section 6.2 applies\n> only to an example.\n> ~~~')
+    [(1, '~~~'), (2, 'Section 6.2 applies'), (3, 'only to an example.'), (4, '~~~')]
     >>> [n for n, text in sentences("See §4.1." + chr(10) + "See §4.1.")]
     [1, 2]
     """
     out = []
-    lines = text.split("\n")
+    lines = [quote_line(line) for line in text.split("\n")]
     i = 0
+    quote_fence = None
     while i < len(lines):
-        if not lines[i].strip():
+        depth, line = lines[i]
+        if quote_fence and depth < quote_fence[2]:
+            quote_fence = None
+        marker = FENCE.match(line)
+        opens_fence = marker and (marker[1][0] != "`" or "`" not in marker[2])
+        single = bool(depth and (quote_fence or opens_fence))
+        if single:
+            if quote_fence:
+                if (marker and depth == quote_fence[2] and marker[1][0] == quote_fence[0]
+                        and len(marker[1]) >= quote_fence[1] and not marker[2].strip()):
+                    quote_fence = None
+            else:
+                quote_fence = (marker[1][0], len(marker[1]), depth)
+        if not line.strip():
             i += 1
             continue
-        if lines[i].lstrip().startswith("|"):
-            out.append((i + 1, lines[i]))
+        if line.lstrip().startswith("|") or (depth and re.match(r"^\s*#{1,6}\s", line)):
+            out.append((i + 1, line))
             i += 1
             continue
         starts, buf = [], []
-        while i < len(lines) and lines[i].strip() and not lines[i].lstrip().startswith("|") and (not buf or not ITEM.match(lines[i])):
+        while (i < len(lines) and lines[i][0] == depth and lines[i][1].strip()
+               and not lines[i][1].lstrip().startswith("|")
+               and (not buf or (not single and not ITEM.match(lines[i][1]) and not (depth and FENCE.match(lines[i][1]))))):
             starts.append((sum(len(x) + 1 for x in buf), i + 1))
-            buf.append(lines[i].strip())
+            buf.append(lines[i][1].strip())
             i += 1
         para, pos = " ".join(buf), 0
         for s in re.split(r"(?<=[.!?])\s+(?=[A-Z*(\[§])|(?<=。)", para):
