@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+配布製品からライブラリだけを取り出し、別名の製品で再配布した場合を考える。受け手に届く許諾は§2.4、再配布条件は§4.3で調べる。元製品への同梱やStewardとの関係を必要とするかは、OSD第8項の問いとして独立に確認できる。
+
+[ACD-1.5 草案 §2.4](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L172-L176) ／ [ACD-1.5 草案 §4.3](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L49-L56) ／ [ACD-1.5 草案 §10.3](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L436-L438) ／ [OSD 8](https://opensource.org/osd#8)
+
 公開アーカイブのローカルの写しから 2026-11-23 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
 
 ## Constraints
