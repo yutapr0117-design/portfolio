@@ -887,7 +887,7 @@ Article 8(3), or must §14.1 except gross negligence without the condition, as E
 (`jurisdictions.md`, the paragraph on §14.1 and the Consumer Contract Act)?
 
 **An answer would change** the wording of the T82 exception, if it fails the German transparency requirement,
-the United Kingdom's reasonableness test, or Article 8(3) of Japan's Consumer Contract Act. Whether §14 should say that it does not limit the covenants
+the applicable UK liability rules identified above, or Article 8(3) of Japan's Consumer Contract Act. Whether §14 should say that it does not limit the covenants
 is settled in ACD-1.4 by T83. An answer to (b) would change whether §14.1 needs its own subject.
 
 
