@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/scan_draft_terms.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md / .github/scripts/measure_clause_overlap.py
 ---
 
@@ -24,9 +24,16 @@ THIRD の §15.11・§15.12 は語の揺れを人の目で見つけ、T74〜T76 
 条は measure_clause_overlap.clauses() で読む。列挙は「x, y, and z」の形、借りる語は「… Section N reaches / names / binds / governs」
 と「to the extent Section N」。
 
+(d) は完全な単語として登録した語形の出現を数え、対の両側に出現がある場合だけ候補にする。一つの語形は同じ対の両側には入らない。
+`programme` を `program` 側にも数えたり、`analysis`・`organism`・`laboratory`・`characteristic` を語幹の一致だけで数えたりしない。
+`--self-test-spelling` の 16 対照を Check 489 が実行する。単独の形、本当に二つの形がある場合、出現数、共通語、大小文字、所有格、単語境界を確認する。
+
 ## Constraints
 
 - **候補であって欠陥の証拠ではない。** 語が違っても同じ働きのことがあり（単数と複数）、同じ語でも働きが違うことがある。効果は人が読む。
+- (d) は登録語形だけを調べる候補抽出で、完全な辞書や地域・正誤の判定ではない。`programming`・`programmed` と、名詞にもなる
+  `practice`・`practices`・`analyses` は候補から外す。`program` は英国の computing 文脈でも使われるため、二つの形があっても誤用とは限らない
+  （[英国 ONS の語の使い分け](https://service-manual.ons.gov.uk/content/language/words-to-watch)、2026-12-01 確認）。
 
 ## Change impact
 
@@ -36,4 +43,5 @@ THIRD の §15.11・§15.12 は語の揺れを人の目で見つけ、T74〜T76 
 
 - **AI / 後任**: 試作の前後で回して差を見る（新しく出た候補が、その試作が持ち込んだ揺れ）。
 
-- **(d) 英米の綴りの混在（2026-11-16）**: 綴りの対（wilful / willful・authorise / authorize・endeavour / endeavor など 16 組）のうち、草案に両方がある語を出す。草案と 1.0・1.3 は英国綴りで揃っていて 0 件。いまの草案の authorise を 1 か所だけ authorize に変えた写しで ⚠ が出ることを確かめた。license / licence は名詞（licence）と動詞（license）を分けられないので数えない。
+- **(d) 綴りの対の併用**: wilful / willful・authorise / authorize・endeavour / endeavor など 16 組を読む候補として出す。
+  license / licence は名詞と動詞を分けられないので数えない。0 件という結果は、登録した二つの語形が併存しなかったことだけを示す。
