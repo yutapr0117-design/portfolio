@@ -284,6 +284,90 @@ def license_link_errors() -> list[str]:
     return [name for name, source, expected in cases
             if (bool(found := license_link_urls(source, page)) and all(dest == url for _href, dest in found)) != expected]
 
+def readme_license_problems(text, identifier, relative):
+    """Check the live English/Japanese declarations and links in README format."""
+    visible, fence, comment = [], None, False
+    for raw in text.splitlines():
+        line = re.sub(r"^(?: {0,3}>[ \t]?)+", "", raw)
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+            visible.append("")
+            continue
+        if not comment and marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            fence = (marker[1][0], len(marker[1]))
+            visible.append("")
+            continue
+        clean, pos = "", 0
+        while pos < len(line):
+            mark = line.find("-->" if comment else "<!--", pos)
+            if mark < 0:
+                clean += " " * (len(line) - pos) if comment else line[pos:]
+                break
+            end = mark + (3 if comment else 4)
+            clean += " " * (end - pos) if comment else line[pos:mark] + " " * 4
+            pos, comment = end, not comment
+        visible.append("" if re.match(r"^(?: {4}|\t)", clean) else clean)
+    live = "\n".join(visible)
+    plain = " ".join(live.replace("*", "").replace("`", "").split())
+    version = r"(ACD-\d+\.\d+)(?![A-Za-z0-9_]|\.\d)"
+    declarations = {
+        "英語": re.findall(r"this repository applies (?:its )?(?:frozen )?(?:successor )?" + version, plain),
+        "日本語": re.findall(r"このリポジトリのライセンス[（(]" + version, plain),
+    }
+    problems = []
+    for language, values in declarations.items():
+        if not values or set(values) != {identifier}:
+            problems.append(f"README の {language} の宣言が {values or '読めない'} / 適用版 {identifier}")
+    links = re.findall(r'(?<![!\\])\[[^\]\n]+\]\(([^\s)]+)\)', live)
+    links = [link.removeprefix("./") for link in links]
+    if relative not in links:
+        problems.append(f"README に適用版の本文 {relative} への表示されるリンクが無い")
+    stale = sorted({m[1] for link in links if (m := re.fullmatch(r"LICENSES/(ACD-\d+\.\d+)\.txt", link))
+                    and m[1] != identifier})
+    if stale:
+        problems.append(f"README が適用していない版の本文を案内している: {stale}")
+    return problems
+
+
+def readme_license_selftest_errors():
+    """One language, comments or examples cannot substitute for the other."""
+    english = "> this repository applies its\n> frozen successor ACD-1.4\n"
+    japanese = "> このリポジトリのライセンス（ACD-1.4）は公開されています。\n"
+    link = "> [`LICENSES/ACD-1.4.txt`](LICENSES/ACD-1.4.txt)\n"
+    valid = english + japanese + link
+    cases = [
+        ("normal", valid, True),
+        ("bold", valid.replace("ACD-1.4", "**ACD-1.4**", 2), True),
+        ("repeat-english", valid + english, True),
+        ("repeat-japanese", valid + japanese, True),
+        ("relative-dot", valid.replace("](LICENSES/", "](./LICENSES/"), True),
+        ("missing-english", japanese + link, False),
+        ("missing-japanese", english + link, False),
+        ("two-english", english + english + link, False),
+        ("two-japanese", japanese + japanese + link, False),
+        ("stale-english", valid.replace("ACD-1.4", "ACD-1.3", 1), False),
+        ("stale-after", valid + english.replace("1.4", "1.3"), False),
+        ("stale-japanese", english + japanese.replace("1.4", "1.3") + link, False),
+        ("stale-link", valid + link.replace("1.4", "1.3"), False),
+        ("comment-only", "<!--\n" + valid + "-->\n", False),
+        ("comment-japanese", english + "<!--\n" + japanese + "-->\n" + link, False),
+        ("fenced-english", "```text\n" + english + "```\n" + japanese + link, False),
+        ("quoted-fence", "> ~~~\n" + valid + "> ~~~\n", False),
+        ("comment-link", english + japanese + "<!-- " + link + " -->", False),
+        ("inert-stale-comment", valid + "<!--\n" + valid.replace("1.4", "1.3") + "-->", True),
+        ("inert-stale-fence", valid + "\n~~~\n" + valid.replace("1.4", "1.3") + "~~~\n", True),
+        ("only-url-text", english + japanese + "LICENSES/ACD-1.4.txt\n", False),
+        ("escaped-link", english + japanese + link.replace("[", "\\[", 1), False),
+    ]
+    failures = []
+    for name, text, expected in cases:
+        found = readme_license_problems(text, "ACD-1.4", "LICENSES/ACD-1.4.txt")
+        if (not found) != expected:
+            failures.append(f"README の合成対照 {name}: {found}")
+    return failures
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -498,16 +582,8 @@ def run(ctx):
             # 444k — 人が読む面が適用する版を指すこと。README と画面のフッターは機械可読面ではないので
             #   444a〜444h の外にあり、適用する版を上げる日に戻しても無音だった (2026-11-06 の予行)。
             _rd444k = (ROOT / "README.md").read_text(encoding="utf-8")
-            if f"]({_rel444})" not in _rd444k:
-                _bad444.append(f"444k: README.md が適用する版の全文 {_rel444} へリンクしていない")
-            # ACD-1.0 を常に許していたので、英語節のリンクを 1.0 へ戻しても日本語節が満たした (2026-11-08 の監査)
-            _stale444k = sorted({_v for _v in re.findall(r"LICENSES/(ACD-\d+\.\d+)\.txt", _rd444k)} - {_spdx444})
-            if _stale444k:
-                _bad444.append(f"444k: README.md が適用していない版の本文を案内している: {_stale444k}")
-            _says444k = re.findall(r"this repository applies (?:its )?(?:frozen )?(?:successor )?(ACD-\d+\.\d+)|このリポジトリのライセンス（(ACD-\d+\.\d+)",
-                                  " ".join(re.sub(r"(?m)^>\s?", "", _rd444k).split()))  # 引用の折り返しをまたいで読む
-            if len(_says444k) < 2 or any((_a or _b) != _spdx444 for _a, _b in _says444k):
-                _bad444.append(f"444k: README.md の英日 2 つの宣言の文が適用する版 {_spdx444} を述べていない: {[_a or _b for _a, _b in _says444k]}")
+            _bad444.extend(f"444k: {problem}" for problem in readme_license_problems(_rd444k, _spdx444, _rel444))
+            _bad444.extend(f"444k: {problem}" for problem in readme_license_selftest_errors())
             # コメントを除いてから見る。フッターをリンクごとコメントにすると画面から消えるのに、
             #   素の `in` ではコメントの中の URL で通っていた (2026-11-08 の監査で実測)。
             from _lib_io import strip_js_comments as _strip444k
