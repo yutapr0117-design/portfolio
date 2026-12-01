@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """決める側の発言から、規則の形の文と未読のスレッドを全期間で取り出す。
 
-**CI には入れない** —— 手で走らせる道具で、入力は公開アーカイブの写しである。
+**全期間の実集計は CI には入れない** —— 手で走らせる道具で、入力は公開アーカイブの写しである。
+CI では保存済みの公開 3 通と一時的な合成文脈で、話題と決定の語の折返しを実際の `threads` 出力に当てる。
 キャッシュ先は `archive_census.py` と同じ形（`<list>-<YYYY>-<Month>.txt` を並べた
 ディレクトリ）。
 
@@ -23,6 +24,7 @@
 動かさない。ドシエが一部だけ引いた大きな会話 (ModelGo 約 120 通) の残りの通が、どの一覧にも出なかった穴を埋める。
 各通は [日付, 差出人, 語数, 写しの file 名, Message-ID, 点, 当たった B] (file 名と Message-ID は 2026-11-16・2f の依頼: 件名を
 書き換えた通を写しから引く。点と B は 2026-11-23・d7 の依頼)。**点 = B_TOPICS の語に当たった回数** (読む順の目安)。
+段落内の折返しと空白を畳んで数え、空段落・除いた引用行・通の境界は越えない。
 隣に `<out>.unquoted-decider.ranked.tsv` (通ごとの順位表・点の降順・日付・Message-ID で決定的) も出す。読んだ節は
 「ranked.tsv の 1〜N 位」と書けば、次の人が同じ通を引き直せる。
 
@@ -347,7 +349,7 @@ def field(head, name):
     return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
 
 
-def own_text(body):
+def own_text(body, *, preserve_gaps=False):
     kept = []
     for line in body.split("\n"):
         # Outlook の形 ("-----Original Message-----" の後に ">" の無い引用) は、引いた別人の文を本人の文として拾う
@@ -356,6 +358,9 @@ def own_text(body):
             break
         if not re.match(r"\s*(>|\|)", line) and not re.match(r".*wrote:\s*$", line):
             kept.append(line)
+        elif preserve_gaps:
+            # 複語を探すとき、除いた引用・導入行の前後を隣り合う語へ変えない。
+            kept.append("")
     return "\n".join(kept)
 
 
@@ -385,6 +390,21 @@ def strip_subject_history(subject):
     "was Re:" / "was Fwd:" も印として外す。文頭の "was about …" は英文なので切らない (旧 regex はこれを空にして会話を落としていた)。
     """
     return re.sub(r"\s*(?:[\[(]\s*was\b|\bwas\s*:|,\s*was\s+(?:re|fwd?|aw)\s*:).*$", "", subject, flags=re.I).strip()
+
+
+def own_paragraphs(body):
+    """読む順の語を探す本人の段落。折返しは畳み、引用・空段落を越えない。"""
+    text = own_text(body, preserve_gaps=True)
+    return [" ".join(p.split()) for p in re.split(r"\n[ \t]*\n", text.replace("\r\n", "\n")) if p.strip()]
+
+
+def b_topic_counts(body):
+    """本人本文の段落ごとに、読む順の目安となる語の回数を数える。
+
+    段落や別々の通の末尾と先頭をつないで複語を作らない。
+    """
+    paragraphs = own_paragraphs(body)
+    return {b: sum(len(re.findall(rx, p, re.I)) for p in paragraphs) for b, rx in B_TOPICS.items()}
 
 
 def subject_key(subject):
@@ -816,17 +836,20 @@ def threads(out):
                     if own_hits == 0 and len(text.split()) >= UNQUOTED_MIN:
                         # 論点の点 (2026-11-23・d7 の依頼): B_TOPICS の語に当たった回数と、当たった B。§1.257 / §1.458 は
                         #   「論点の語で点数づけし上位から読んだ」と書いたが点の付け方が無く、上位 100 を再現できなかった
-                        _bh = {b: len(re.findall(rx, text, re.I)) for b, rx in B_TOPICS.items()}
+                        _bh = b_topic_counts(body)
                         unquoted.append((_iso(date), decode_sender(sender).split("<")[0].strip().strip('"'), len(text.split()), fname, msgid,
                                          sum(_bh.values()), sorted(b for b, n in _bh.items() if n)))
-            dec_text = " ".join(own_text(x[4]) for x in g if is_decider(x[2]))
-            row_b = sorted(b for b, rx in B_TOPICS.items() if re.search(rx, dec_text, re.I))
+            # 通ごとの語の当たりの和集合。別の通どうしの境界で複語を作らない。
+            row_b = sorted({b for x in g if is_decider(x[2])
+                            for b, count in b_topic_counts(x[4]).items() if count})
             row = {"b_topics": row_b, "title": g[0][3], "first": g[0][1], "start": start, "key": key,
                    "messages": n, "decider_words": words, "dossier_hits": hits, "topic_hits": topic,
-                   "decision_form": bool(g and is_decider(g[0][2]) and DECISION.search(own_text(g[0][4]))),
+                   "decision_form": bool(g and is_decider(g[0][2])
+                                         and any(DECISION.search(p) for p in own_paragraphs(g[0][4]))),
                    # 途中の通に決める側の文がある会話 (portfolio-00 の報告・11-12: 2013 の "License drafting quality and
                    #   process" の Berkus 氏、2005 の OSL 3.0 / AFL 3.0 の Nelson 氏。最初の通は提出者だった)
-                   "decision_inside": any(is_decider(x[2]) and DECISION_EVENT.search(own_text(x[4])) for x in g[1:]),
+                   "decision_inside": any(is_decider(x[2])
+                                          and any(DECISION_EVENT.search(p) for p in own_paragraphs(x[4])) for x in g[1:]),
                    "unquoted_decider": unquoted}
             if n >= CANDIDATE_MIN[0] and words >= CANDIDATE_MIN[1]:
                 rows.append(row)
