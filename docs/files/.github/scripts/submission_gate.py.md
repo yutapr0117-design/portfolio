@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/submission_gate.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-23
+last-updated: 2026-12-01
 canonical-ref: LICENSES/REVISION-PROTOCOL.md (§3.6 の 6b・6c) / LICENSES/FROZEN.md (POSTED-VERSION marker) / .github/scripts/prepare_version_freeze.py (gate_6b・gate_6c)
 ---
 
@@ -16,6 +16,8 @@ canonical-ref: LICENSES/REVISION-PROTOCOL.md (§3.6 の 6b・6c) / LICENSES/FROZ
 1.4 は list に出す前に `--not-for-submission` で確定したので、1.4 そのものを出す日には確定の道具 (gate_6b) が回らず、6b を見る機械が無かった (2026-11-23・6d の指摘)。
 
 ## How (usage)
+
+引数全体が `ACD-N.M` の版 1 個であることを、origin や投稿条件を見る前に検証する。不明なオプション、余分な値、不完全な版番号を捨てて別の版の結果へ変換せず、終了 2 と使い方を返す。
 
 ```sh
 python3 .github/scripts/submission_gate.py ACD-1.4

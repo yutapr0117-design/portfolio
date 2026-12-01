@@ -218,18 +218,18 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    if len(argv) != 1 or not re.fullmatch(r"ACD-\d+\.\d+", argv[0]):
+        print("ERROR: ACD-N.M の形の版を 1 つ指定する。余分な引数は使えない。", file=sys.stderr)
+        print(__doc__.split("使い方:")[1].strip(), file=sys.stderr)
+        return 2
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
-    vers = [a for a in argv if re.fullmatch(r"ACD-\d+\.\d+", a)]
-    if len(vers) != 1:
-        print(__doc__.split("使い方:")[1].strip())
-        return 2
-    problems = gate(vers[0])
+    problems = gate(argv[0])
     for p in problems:
         print(f"STOP: {p}")
     if not problems:
-        print(f"OK: {vers[0]} は段 6b (30 日の窓または拒否の道) と 6c (未読 0・反映・写しの鮮度) を満たす。提出の文面はオーナーが書く (B14)")
+        print(f"OK: {argv[0]} は段 6b (30 日の窓または拒否の道) と 6c (未読 0・反映・写しの鮮度) を満たす。提出の文面はオーナーが書く (B14)")
     return 1 if problems else 0
 
 
