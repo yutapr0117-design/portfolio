@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+手元にあるプログラムを動かすだけの例と、実行のため複製・改変が必要な例を分ける。権利行使が必要な行為なら§1.6と§2.2に戻る。法律がもともと自由にした行為まで、この許諾によって初めて可能になると説明しない。
+
+[ACD-1.5 草案 §1.6](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L85-L92) ／ [ACD-1.5 草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L143-L150) ／ [ACD-1.5 草案 §6.1](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L306-L309) ／ [Open Source Definition](https://opensource.org/osd)
+
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
 
 ## Constraints
