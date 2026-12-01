@@ -76,16 +76,16 @@ courtesy — a discussion whose subject changes underneath it is not a review of
 > would like to change the language of the license, **the current version of the license should be
 > withdrawn from review and an updated version submitted**"* と書いている
 > （`https://opensource.org/licenses/review-process`・逐語と含意は `ACD-1.0.review-rules.md` §1.82）。
-> **つまり凍結は steward の礼儀ではなく、公表された手続きが要求していることである。**
+> **この規定は正式審査中の本文の差し替えを禁じるもの。公開版を永久に凍結するこちらの方針は、その期間を超える独自の版管理である**（2026-12-01 訂正）。凍結・固定の指定は `FROZEN.md` と `ACD-1.5-GATE.md` に従う。
 >
 > **ここから、この文書に書かれていなかった一手が出る** ——**`license-review` に出したあとで
 > 版を替えるなら、「送り直す」のではなく「取り下げてから更新版を提出する」。**
 > **下の手順は取り下げを含んでいなかった**ので、分岐 B（次版を出す）の実行時に必ず参照すること。
 >
-> **同じ段落が、オーナーの方針をそのまま推奨してもいる** ——
+> **同じ段落は、採用したい変更を一度にまとめることを推奨する** ——
 > *"wait and **collect all the desired changes in a single new submission** rather than withdrawing
 > and resubmitting the same license several times"*。
-> **「全部取り込んだ改善版を 1 回で出す」は、我々が選んだ流儀ではなく OSI の明文の推奨である。**
+> **対象は採用したい変更（desired changes）であり、届いた提案を全て採用する義務ではない。** 同じ節は変更提案に従う義務は無いとも述べる。全ての意見を検討して答えるこちらの方針と、採用する変更をまとめて提出する推奨を分ける。
 
 > **実体化した（2026-09-10）。** オーナーが「現行は保持、次版を作って改善し続けるのは問題ない」と
 > 述べたので **`LICENSES/ACD-1.1-DRAFT.txt`** を置いた（**2026-09-28 訂正**: 当時の file 名は `ACD-1.1-DRAFT.txt`。2026-09-17 の確定で `ACD-1.1.txt` へ改名し 1 行目は FROZEN TEXT になった。確定時の一括置換がこの文の file 名まで書き換え、「`ACD-1.1.txt` を置いた。まだ `ACD-1.1.txt` ではない」という自己矛盾を残していた）。**まだ `ACD-1.1.txt` ではない** ——
