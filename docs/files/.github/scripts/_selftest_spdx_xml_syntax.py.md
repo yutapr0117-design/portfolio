@@ -23,7 +23,7 @@ canonical-ref: .github/scripts/generate_spdx_license_xml.py / .github/scripts/ch
 
 - 引用符、二種類の引用符、山括弧、ampersand、実体参照に似た文字列、非 Latin 文字、tab を持つ名称を一時 9.9 本文へ入れ、生成物を XML parser で読み直して同一の名称か調べる。
 - 構文上不正な文字が名称・本文に在る場合、生成と `--check` の両方で非ゼロ終了し、未作成・既存の出力を保つ。byte が一致する不正 XML も同期成功にしない。
-- 一時資料で正常生成・再生成・同期・不一致を確認する。実際の凍結 1.0〜1.4 は `build()` の返す bytes を既存 XML と比較するだけで保存しない。
+- 一時資料で正常生成・再生成・同期・不一致を確認する。実際の凍結 1.0〜1.4 は `build()` だけを呼び、XML として読めることと識別子、本文 bytes の不変を照合する。既存 XML のある 1.0・1.4 は全 bytes 一致を確認し、1.1〜1.3 の XML は保存しない。
 - XML 構文の対照であり、SPDX schema、申請受理、法的効果は認定しない。
 
 ## Change impact
