@@ -419,8 +419,7 @@ The result line reads `# Patent grant reaching beyond the work with no condition
 tool exits 0. If the condition patterns find no match in a licence classified as reaching beyond the work, the tool prints `REVIEW REQUIRED` and exits 1. Read the licence before calling it a counterexample. Exit 2 indicates missing or inconsistent source evidence. The
 tool quotes the condition or termination in each licence it counts; **which licences reach beyond
 the work is the census's reading, not something the tool verifies**
-([`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md)). If the SPDX list has moved since the census was
-made, the tool stops rather than report a partial count, and the census has to be rebuilt first.
+([`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md)). On exit 2, inspect the reported identifiers and checksums. Retry an incomplete download before changing the census. If a complete fetch confirms a change to the selected population or text, preserve the original result and identify the new source version before regenerating the comparison.
 
 The repository's own CI enforces the rest: that the licence is declared identically across every
 published surface, that the counts these documents quote match reality, and that the frozen files
