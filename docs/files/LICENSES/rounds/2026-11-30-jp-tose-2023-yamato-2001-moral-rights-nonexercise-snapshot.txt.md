@@ -9,7 +9,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## What
 
-Japanese court judgments on clauses that waive or promise not to exercise moral rights (courts.go.jp) の 令和3年（ワ）第13311号, 令和5年（ネ）第10073号, 平成11年（ワ）第17262号 を 2026-11-30 に WebFetch で取得した結果（portfolio-72）。バイト単位の写しではない。
+Japanese court judgments on clauses that waive or promise not to exercise moral rights (courts.go.jp) の 令和3年（ワ）第13311号, 令和5年（ネ）第10073号, 平成11年（ワ）第17262号 を 2026-11-30 に a local Python reader for the PDFs' compressed streams and ToUnicode CMaps (zlib and re only; written 2026-11-30 by portfolio-72) で PDF から手元で抽出した結果（portfolio-72）。バイト単位の写しではない。
 
 ## Why
 
@@ -17,7 +17,7 @@ Japanese court judgments on clauses that waive or promise not to exercise moral 
 
 ## How
 
-各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
+PDF のテキスト層を a local Python reader for the PDFs' compressed streams and ToUnicode CMaps (zlib and re only; written 2026-11-30 by portfolio-72) で手元で取り出し、改行・柱・頁番号を整理した。モデルを通していない。写しの登録は `add_law_snapshot.py`。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
 

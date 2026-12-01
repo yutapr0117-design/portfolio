@@ -41,10 +41,12 @@ ACD-1.5 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
   applied -- open; trial T174 is to be taken up after the reading of the gate).
 
   Closed here without being named in the list of changes: E88 (the preamble of
-  ACD-1.0 to ACD-1.4, which this draft does not have) and E95 (a contributor's
+  ACD-1.0 to ACD-1.4, which this draft does not have), E95 (a contributor's
   patent claim infringed only by the combination with the material it was
   submitted for inclusion in; item 5 of the list closes it under errata E89's
-  name). Both remain open in those texts.
+  name), and E97 (the second sentence of Section 4.5 of ACD-1.0 to ACD-1.4,
+  which says that nothing there limits the terms a distributor chooses; Section
+  4.3 of this draft has no such sentence). All three remain open in those texts.
 
 --------------------------------------------------------------------------------
 

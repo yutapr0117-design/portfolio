@@ -6,8 +6,8 @@
 (against #221 の型)。ドシエ全体を照らすと 856 か所が出て、大半は文書全体が 1 つの版を前提にしているので Check に
 できない (30 と合意して見送った)。そこで、その PR で足した行だけを見る。
 
-**曖昧な番号**: `ACD-1.1-CHANGELIST.md` §0.5 の対応表 (make_redline.py と同じ読み方) で、1.0 の番号が別の番号へ動いたか
-消えたもの、と、後の版でその番号に別の条が入ったもの。**版の名乗り**: 同じ段落か同じ表の行に「1.0」「ACD-1.4」
+**曖昧な番号**: `ACD-1.1-CHANGELIST.md` §0.5 の対応表 (make_redline.py と同じ読み方) と、いまの草案への CLAUSE-MAP で、
+番号が別の番号へ動いたか消えたもの、と、その番号に別の条が入ったもの。**版の名乗り**: 同じ段落か同じ表の行に「1.0」「ACD-1.4」
 「1.4 草案」「1.4 draft」などの版の語があれば名乗ったとみなす (register の行は 1 行が長く、名乗りが前の方にある)。
 
 出すもの: file:行・番号・その番号の 1.0 の条の頭と、いまの草案の条の頭 (取り違えかを、その場で決められるように)。
@@ -30,14 +30,61 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_redline import map_from_10, parts  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-VER = re.compile(r"(?:ACD-)?1\.\d+(?:\s*(?:草案|draft))?(?=\s|§|の|$|[）),、。])|version 1\.\d", re.I)
+VER = re.compile(r"(?<![\w.§-])(?:(?:ACD-|version\s+)\d+\.\d+|1\.\d+)(?![\dA-Za-z]|\.\d)", re.I)
+NUMBER = r"\d+\.\d+(?:\([a-z]\))?(?![\dA-Za-z]|\.\d)"
+REFERENCES = re.compile(rf"(?:§{{1,2}}|\bSections?)\s*{NUMBER}"
+                        rf"(?:\s*(?:[,、/・&–—~〜-]|\b(?:and|or|to)\b)\s*(?:§{{1,2}}\s*)?"
+                        rf"{NUMBER}(?!\s*(?:草案|draft\b)))*", re.I)
 
 
-def ambiguous() -> set[str]:
+def ambiguous(draft_version: str | None) -> set[str]:
     m = map_from_10()
     amb = {k for k, v in m.items() if v != k}
     amb |= {v for k, v in m.items() if v and v != k}
+    if draft_version:
+        for path in (ROOT / "LICENSES").glob(f"CLAUSE-MAP-*-{draft_version}.tsv"):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                cells = line.split("\t")
+                if len(cells) < 2 or cells[0].startswith("#"):
+                    continue
+                old = re.fullmatch(r"\d+\.\d+", cells[0])
+                targets = set(re.findall(r"\d+\.\d+", cells[1]))
+                if old and targets != {old.group(0)}:
+                    amb.add(old.group(0))
+                    amb.update(targets)
+                elif cells[0] in ("—", "-"):
+                    amb.update(targets)
     return amb
+
+
+def declares_version(text: str) -> bool:
+    """条番号を版名と取り違えない。番号の列・範囲はまとめて照合から外す。
+
+    >>> declares_version('See §1.3 and §15.3.')
+    False
+    >>> declares_version('See § 1.3, 1.4 and 1.6.')
+    False
+    >>> declares_version('See Section 1.3 and §15.3.')
+    False
+    >>> declares_version('ACD-1.4.txt: see §1.3.')
+    True
+    >>> declares_version('1.4 草案の §1.3')
+    True
+    >>> declares_version('See §1.3, 1.4 draft uses another number.')
+    True
+    >>> declares_version('See §1.3.1 and document 11.4.')
+    False
+    """
+    return bool(VER.search(REFERENCES.sub(" ", text)))
+
+
+def reference_pattern(amb: set[str]):
+    """小数部や英字接尾は部分一致させず、文末の句点は許す。
+
+    >>> reference_pattern({'1.3', '15.3'}).findall('§1.3. §15.3. §1.30 §15.3.1 §1.3a')
+    ['1.3', '15.3']
+    """
+    return re.compile(r"§\s*(%s)(?![\dA-Za-z]|\.\d)" % "|".join(re.escape(a) for a in sorted(amb, key=len, reverse=True)))
 
 
 def heads(ver_text: str) -> dict[str, str]:
@@ -79,13 +126,13 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 0
     since = argv[argv.index("--since") + 1] if "--since" in argv else "origin/main"
-    amb = ambiguous()
     h10 = heads((ROOT / "LICENSES" / "ACD-1.0.txt").read_text(encoding="utf-8"))
     drafts = [p for p in sorted((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt"))
               if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
     hd = heads(drafts[0].read_text(encoding="utf-8")) if drafts else {}
     dv = drafts[0].name.split("-")[1] if drafts else "?"
-    rx = re.compile(r"§(%s)(?![\d.])" % "|".join(re.escape(a) for a in sorted(amb, key=len, reverse=True)))
+    amb = ambiguous(dv if drafts else None)
+    rx = reference_pattern(amb)
     hits = 0
     cache: dict[str, list[str]] = {}
     declared = re.compile(r"Clause numbers are those of|条番号は\s*(?:ACD-)?\d")
@@ -96,7 +143,7 @@ def main(argv: list[str]) -> int:
         if any(declared.search(x) for x in lines[:40]):
             continue
         line = lines[ln - 1]
-        if not rx.search(line) or VER.search(block(lines, ln - 1)):
+        if not rx.search(line) or declares_version(block(lines, ln - 1)):
             continue
         for m in rx.finditer(line):
             hits += 1
