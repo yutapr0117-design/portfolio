@@ -70,7 +70,7 @@ decide what is worth translating, and gives you the commands to check the claims
   member has held, with other faults, against another licence. None is repaired here. The first two are not published
   criteria: the chair called legal review *"not a blocker"*, and a Committee rationale (2020) calls
   non-use *"not a basis for rejection that the OSI has applied in the past"*.
-- **Anyone can adopt it.** It names no project and needs no editing.
+- **Anyone can adopt it for material in which they hold or may hold rights of their own** (§16.3). The licence text needs no editing. If a contributor includes someone else’s code, the contributor’s notice cannot convey that other person’s rights (§2.7).
 - **If you read one more thing**, read [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md).
 
 ## The new language, next to the nearest approved text
