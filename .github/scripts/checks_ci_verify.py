@@ -557,6 +557,7 @@ def run(ctx):
         (["find_quote_retractions.py", "--self-test-subject"], r"subject self-test: [1-9]\d* passed"),
         (["_selftest_cache_freshness.py"], r"cache-name self-test: 8 / 8 passed"),
         (["add_round.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["clause_ref_lint.py", "--self-test-declaration"], r"declaration self-test: [1-9]\d* passed"),
         (["measure_descriptor_carryover.py"], r"が引く条 [1-9]\d* 件"),
         (["_selftest_private_input_encoding.py"], r"private input encoding self-test: 22 / 22 passed"),
         (["check_submission_links_selftest.py"], r"submission link self-test: [1-9]\d* / [1-9]\d* passed"),
