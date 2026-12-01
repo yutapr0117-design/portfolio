@@ -81,6 +81,7 @@ Check 489c は `measure_patent_reach.py` の両モードを16対照で回す。�
   外部ライセンスのキャッシュが無い CI でも測定を完了させ、比較相手を欠いた既定の比較表を成功扱いしない。
 - Check 489 は `_lib_spdx_population.py` の 28 対照も実行する。両 gap 道具の実 CLI に固定した索引・本文応答を渡し、
   JSON フラグが不正なときに件数表や取得完了を出さず、既存キャッシュを保つことを確認する。外部取得は行わない。
+- Check 489 は `renumber_refs.py --read-inputs-self-test` で全入力読取りの 13 対照も実行する。後方の入力を読めないとき、前方の文書を部分更新しないことを一時文書で確かめる。
 
 ## Constraints
 
