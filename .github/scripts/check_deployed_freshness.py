@@ -665,9 +665,9 @@ def _check_dossier_reachable(base):
         out = [p for p in subprocess.run(["git", "ls-files", "-z", "LICENSES"], cwd=ROOT,
                              capture_output=True, text=True, check=True).stdout.split("\0") if p]
     except Exception as e:  # noqa: BLE001
-        print(f"::warning::ドシエの一覧を git から取得できない ({type(e).__name__}) — 到達性検査を skip",
+        print(f"::error::ドシエの一覧を git から取得できない ({type(e).__name__}) — 到達性は未検証",
               flush=True)
-        return 0
+        return 1
     if not out:
         print("::error::LICENSES/ に追跡ファイルが無い — 導出が壊れている (ハードコードしない代償)",
               flush=True)
@@ -696,10 +696,61 @@ def _check_dossier_reachable(base):
     return 0
 
 
+def dossier_reachability_selftest():
+    """Synthetic inventory/HTTP controls; no live network or archive is read."""
+    import contextlib
+    import io
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+
+    base = "https://example.invalid/portfolio/"
+    one = "LICENSES/README.md"
+    two = "LICENSES/rounds/試読.txt"
+    missing = urllib.error.HTTPError(base + one, 404, "missing", {}, None)
+    cases = [
+        ("git absent", FileNotFoundError("git"), b"ok", 1, []),
+        ("git failed", subprocess.CalledProcessError(128, ["git"]), b"ok", 1, []),
+        ("git partial output", subprocess.CalledProcessError(128, ["git"], output=one + "\0"), b"ok", 1, []),
+        ("git permission", PermissionError("git"), b"ok", 1, []),
+        ("empty inventory", "", b"ok", 1, []),
+        ("one reachable", one + "\0", b"ok", 0, [base + one]),
+        ("Unicode path", one + "\0" + two + "\0", b"ok", 0, [base + one, base + quote(two)]),
+        ("unreachable", one + "\0", missing, 1, [base + one]),
+        ("later unreachable", one + "\0" + two + "\0", [b"ok", missing], 1, [base + one, base + quote(two)]),
+    ]
+    failures = []
+    with TemporaryDirectory(prefix="acd-dossier-reachability-") as temporary:
+        fixture_root = Path(temporary)
+        for relative in (one, two):
+            target = fixture_root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(b"ok")
+        for name, inventory, fetched, expected, urls in cases:
+            git_args = ({"side_effect": inventory} if isinstance(inventory, Exception) else
+                        {"return_value": subprocess.CompletedProcess(["git"], 0, inventory, "")})
+            fetch_args = ({"side_effect": fetched} if isinstance(fetched, (Exception, list)) else {"return_value": fetched})
+            output = io.StringIO()
+            with patch.object(subprocess, "run", **git_args), patch(__name__ + "._fetch_bytes", **fetch_args) as fetch, \
+                    patch(__name__ + ".ROOT", fixture_root), contextlib.redirect_stdout(output):
+                actual = _check_dossier_reachable(base)
+            if actual != expected or [call.args[0] for call in fetch.call_args_list] != urls:
+                failures.append(name)
+            elif expected and "::error::" not in output.getvalue():
+                failures.append(name + " diagnostic")
+        if any((fixture_root / relative).read_bytes() != b"ok" for relative in (one, two)):
+            failures.append("fixture changed")
+    for name in failures:
+        print(f"dossier reachability self-test failed: {name}", file=sys.stderr)
+    print(f"dossier reachability self-test: {len(cases) - len(failures)} passed / {len(cases)}")
+    return int(bool(failures))
+
+
 if __name__ == "__main__":
     # --help は本処理を走らせずに docstring を出して終わる (2026-11-30・d7: 25 本の道具が --help で本処理を走らせていた —— 書き込む道具も含む)
     import sys as _sys_help
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
         print(__doc__ or 'check_deployed_freshness.py (docstring なし)')
         _sys_help.exit(0)
+    if sys.argv[1:] == ["--dossier-self-test"]:
+        sys.exit(dossier_reachability_selftest())
     sys.exit(main())
