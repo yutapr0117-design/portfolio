@@ -167,6 +167,8 @@ Status        : 本 increment で新設。Check 52 が本ファイルの BUDGET-
 | `.github/scripts/measure_clause_overlap.py` | 865 | 950 | `advisory` | ACD の草案と試作文の条どうしの重複句・外した句へのドシエの依拠・語数を測る道具（`--compare` / `--guard` / `--uses`）。**2026-12-01 に measure-1 の束（#5204〜#5914・#5686）で self-test 3 本（`--self-test` / `--min-self-test` / `--input-self-test`）と読めない本文・空の語列の停止を足して 800 行を越え、Check 454 が登録を求めた**。次に伸びるのは self-test と対照なので、1,000 行の手前で self-test を `_selftest_clause_overlap.py` へ分けることを考える |
 | `.github/scripts/mutation_samples_common.py` | 97 | 110 | `advisory` | mutation_samples*.py が共有する値と anchor の当て方: パスの定数 (ROOT / CHECK・循環回避)・版から導く値 (草案・提出対象・次の Check 番号ほか —— 版を替えた日に mutation が的を外さないため)・find_spans / apply_mutation (Check 362・420・probe・確定の道具が共有)。**2026-11-29: 60 行は定数だけの頃の予算で、版の導出と当て方を足した後は advisory が鳴り続けていた (93 行) —— 役に合わせて 110 にした**（いまの 1 割強の余裕・教訓 (8) どおり早く鳴らす・7e の指摘で 150 から下げた）。110 を越えたら、anchor の当て方 (find_spans / apply_mutation) を別の module へ出す |
 | `.github/scripts/_lib_io.py` | 445 | 450 | `advisory` | 純 I/O helper sibling module (read / read_bytes / extract / csp_sri_hash + 日付 helper + JS コメントの字句 helper + robots.txt の RFC 9309 グループ parser)。Check 74/95/481 で API 契約を BLOCKING 保護。2026-11-01 に `strip_js_comments` (約 125 行・字句解析の本体で WHY は docstring 1 段落のみ) を足したので 250 → 400 |
+| `.github/scripts/_lib_dossier.py` | 947 | 975 | `advisory` | register (against) / errata / 仕分け表 / 件数の申告を読む helper。2026-12-01 の束ね（#5749・#5766・#5771・#5957・#6026 の 5 本が各自の self-test と doctest をこの file に足した）で 585 → 947 行になり、Check 454 の危険域（>800）へ入ったので登録した。**予算は BLOCKING (1,000) の手前の 975**: 次に鳴ったら予算を上げず、self-test 群（`*_selftest_errors` / `*_selftest`）を別 helper へ移す（本体の読取り関数と対照は drift の起き方が違う）。#6020 は同じ束ねで Check 460 (s) が #5775/#6019/#5488 と両立しなかったので外した。 |
+| `.github/scripts/_lib_draft_counts.py` | 821 | 850 | `advisory` | Check 468n / 468s / 460 (x) の本体（語数・束・費用・件数同期）。2026-12-01 の束ね（#5404・#5405・#5785・#5799・#5929・#5995）で 560 → 821 行になり Check 454 の危険域へ入ったので登録した。次に鳴ったら予算を上げず、`*_selftest*` を別 helper へ移す。 |
 | `index.html` | 1364 | — | `protected` | CSP / JSON-LD / AI meta / AIO anchor の中核。整理する場合は C6 の 3 不変条件 (真実性 / 全公開面での整合 / digest 再生成) を満たすこと |
 | `llms-full.txt` | 1071 | — | `protected` | AIO 正本（ground truth）。削らない |
 | `AI2AI.md` | 915 | — | `protected` | AIO 正本（canonical）。削らない |
@@ -738,6 +740,8 @@ docs/session-records/AI2AI-archive-old.md | 900 | advisory
 .github/scripts/mutation_samples_e2e_archive3.py | 950 | advisory
 .github/scripts/mutation_samples_common.py | 110 | advisory
 .github/scripts/_lib_io.py | 450 | advisory
+.github/scripts/_lib_dossier.py | 975 | advisory
+.github/scripts/_lib_draft_counts.py | 850 | advisory
 .github/scripts/census_decision_statements.py | 950 | advisory
 index.html | - | protected
 llms-full.txt | - | protected
