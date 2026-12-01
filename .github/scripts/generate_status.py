@@ -27,6 +27,7 @@ Run: `npm run status` (regenerates STATUS.md). CI/Check 121 fails if it is stale
 """
 import json
 import re
+from _lib_applied_license import applied_acd_match
 from _lib_dossier import against_text, errata_text
 from _lib_errata_closure import closure_matches
 import sys
@@ -207,7 +208,7 @@ def build_status() -> str:
         # 適用版はルートの LICENSE の SPDX 行、凍結済みは FREEZE-DATA の本文の file 名、作業場は冒頭に
         # "HAS BEEN FROZEN" を持たない草案 (rehearse_version_freeze.py と同じ規則) から導く。
         lic_txt = _read("LICENSE")
-        m_app = re.search(r"(?m)^SPDX-License-Identifier: (\S+)$", lic_txt or "")
+        m_app = applied_acd_match(lic_txt or "")
         frozen_vers = sorted(set(re.findall(r"(?m)^[0-9a-f]{64}  LICENSES/ACD-(\d+\.\d+)\.txt$", frozen_txt)),
                              key=lambda v: tuple(int(x) for x in v.split(".")))
         # 版の数で並べる (file 名の辞書順だと 1.10 が 1.9 より前に来る)

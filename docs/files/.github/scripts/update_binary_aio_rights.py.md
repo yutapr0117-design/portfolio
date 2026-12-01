@@ -59,6 +59,13 @@ python3 .github/scripts/update_aio_digests.py
 - 日付フィールドは C6 の A1 派生値例外に従い `_lib_io` の helper で同期する（Check 91）。共通構造 reader と日付 writer は #6018 の同内容再利用で、その既済の改善を本件の新規根には数えない。日付追加時の tag 容量規則は同 helper に従う。
 - `main()` 全体を transaction にはしていない。後段が失敗すると、前段の COMM 修復や WebP 編集が残り得る。
 - Check 489 が `--self-test` を実行する。36 対照を実装: 両 field の欠落・旧値・既存一致、重複・容量不足時の write 呼出ゼロ、非対象 frame / 音声の保全、9 種の実 CLI fixture を各 2 回、COMM / 旧 TCOP / WebP の既存移行と別適用版、公開 MP3 の一時コピーを含む。検証は一時ファイルだけを書き、公開 binary は変更しない。
+- root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
+
+- **frame を parse して tag を組み直してはならない。** この file には malformed frame があり、
+  組み直すとデータを落とすか、さらに破損させる。本 tool の MP3 側 2 編集はいずれも
+  **byte 長を変えない in-place 編集**で、file size もすべての frame の offset も変わらない。
+- **TCOP の新文言は必ず 52 bytes**。長さが変わる場合、tool は書き込まずに中断する。
+- 日付フィールドは C6 の A1 派生値例外に従い `_lib_io` の helper で同期する（Check 91）。
 
 ## Change impact
 

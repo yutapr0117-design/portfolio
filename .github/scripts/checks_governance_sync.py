@@ -45,7 +45,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
                **利用者への義務語が本文に無い**こと。ACD-1.0 §10.1 は「利用者に一切の条件を
                課さない」と宣言しており、義務語の混入は**宣言と本文の自己矛盾**になる
                (このライセンスの中核主張がまさにそこなので、他のどの drift より重い)。
-         441e: `LICENSE` が `SPDX-License-Identifier: ACD-1.0` を宣言し、全文ファイルの
+         441e: `LICENSE` が `SPDX-License-Identifier: LicenseRef-ACD-<版>` を宣言し、全文ファイルの
                path を実際に参照していること (**存在 ≠ 配線** —— 全文があっても LICENSE が
                指していなければ、受領者はどの条項に従うのか判定できない)。
        441f = 本文が**純 ASCII** であること (あらゆる符号化のファイルへ埋め込まれる資産なので、非 ASCII 1 文字で latin-1 系の環境が mojibake になり byte 比較にも正規化の議論が要る)。441g = 本文に**プロジェクト固有の要素が無い**こと —— §16.3 が条文で「いかなるプロジェクトにも固有ではない」と主張し、SPDX の inclusion principles も同じことを要件にするので、主張と実態が乖離すれば提出はその一点で崩れる。
@@ -89,6 +89,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        Measured across 573 tracked text files: zero false positives. (BLOCKING)
 """
 import re
+from _lib_applied_license import applied_acd_match, applied_tag_regressions
 import json
 import subprocess
 import datetime as _dt461
@@ -620,12 +621,13 @@ def run(ctx):
         # 2026-10-25: 適用する版を ACD-1.3 へ切り替えた。**1.0 決め打ちをやめ、LICENSE が宣言する
         # 識別子と `Full text:` の path が同じ版を指し、その全文が存在し凍結されていること**を見る
         # (版を切り替えるたびに Check を書き換える形だと、切り替えの日に配線の検査が黙って古い版を見る)。
-        _mid441 = re.search(r"SPDX-License-Identifier:\s*(ACD-\d+\.\d+)\b", _psrc441)
+        _mid441 = applied_acd_match(_psrc441)
         _mft441 = re.search(r"^Full text:\s*LICENSES/(ACD-\d+\.\d+)\.txt\s*$", _psrc441, re.M)
         _frz441 = (ROOT / "LICENSES" / "FROZEN.md")
         _frz_t441 = _frz441.read_text(encoding="utf-8") if _frz441.exists() else ""
         _wired441 = {
-            "SPDX identifier": bool(_mid441),
+            "一意で適合する SPDX tag": bool(_mid441),
+            "SPDX tag reader の正負対照": not applied_tag_regressions(),
             "full-text path": bool(_mft441) and (ROOT / "LICENSES" / f"{_mft441.group(1)}.txt").exists(),
             "identifier と path が同じ版": bool(_mid441 and _mft441 and _mid441.group(1) == _mft441.group(1)),
             "適用する版が凍結されている": bool(_mft441) and f"  LICENSES/{_mft441.group(1)}.txt" in _frz_t441,

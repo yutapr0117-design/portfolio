@@ -55,3 +55,5 @@ mutation は append-only で増え続けるため、hot log は放置すると C
 自動生成物であり、内容は既存 entry の移動のみ（新規の意味的追加はない）。移動の前後で mutation 総数が変わらないことを rotate ツールが `importlib` で検証しており、その不変条件が破れれば ツールが `SystemExit` で止まる。
 
 **2026-11-04 新設**: archive4 が受け皿の余裕を失ったので rotate ツールが自動で起こした 5 つ目の退避先（きっかけは上の Why）。（2026-11-12 訂正: この行は archive4 の新設の記録の写しで、日付・番号とも archive4 のものだった）
+
+適用版を古くする対照は root `LICENSE` の有効な `LicenseRef-ACD-N.M` tag を保ったまま版だけを替える。識別表記の拒否と、binary と適用版の食い違い (Check 442d) を混同しない。

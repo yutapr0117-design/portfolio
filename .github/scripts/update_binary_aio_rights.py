@@ -80,6 +80,7 @@ manifest は同日に本文どおりへ直したので、binary 2 面も揃え�
 from __future__ import annotations
 
 import re
+from _lib_applied_license import applied_acd_match
 import struct
 import sys
 from pathlib import Path
@@ -119,9 +120,9 @@ WCOP_V2 = "https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.0.txt"
 # この tool をまた手で書き直すことになり、書き直しを忘れても Check は鳴らなかった (Check 442d を足した)。
 def applied_id() -> str:
     """LICENSE が宣言する適用中の版 (例: ACD-1.3)。"""
-    m = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M)
+    m = applied_acd_match((ROOT / "LICENSE").read_text(encoding="utf-8"))
     if not m:
-        raise RuntimeError("LICENSE に SPDX-License-Identifier: ACD-<版> が無い")
+        raise RuntimeError("LICENSE に 一意な SPDX-License-Identifier: LicenseRef-ACD-<版> が無い")
     return m.group(1)
 
 

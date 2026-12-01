@@ -55,6 +55,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 import re
 import json
 from urllib.parse import urljoin
+from _lib_applied_license import applied_acd_match
 
 
 def _id3_synchsafe(data):
@@ -412,8 +413,7 @@ def run(ctx):
     #   名乗ったまま全部緑だった (2026-11-06 の 1.4 確定の予行で発見・#2 の面の抜けと同じ形)。
     _lic442 = ROOT / "LICENSE"
     _license_text442 = _lic442.read_text(encoding="utf-8") if _lic442.exists() else ""
-    _m442 = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$",
-                      _license_text442, re.M)
+    _m442 = applied_acd_match(_license_text442)
     _full442 = re.search(r"^Full text:\s*(\S+)$", _license_text442, re.M)
     _id442 = _m442.group(1) if _m442 else "?"
     _bad442d = [f"{_k}: {sorted(set(re.findall(r'ACD-[0-9.]*[0-9]', _v))) or '版の表示が無い'}"

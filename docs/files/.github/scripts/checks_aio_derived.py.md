@@ -36,6 +36,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 10**）。91-95 は「C
 - Check 442c は `_lib_webp_rights.py` で RIFF の chunk 境界と XMP 宣言を確認し、Dublin Core の正式な rights property の値だけを取り出す。別 chunk 内の文字列、XML コメント、異なる名前空間は権利表示に含めない。MP3 の読取りとは独立した WebP の経路である。
 - XMP は単一 packet の top-level Description にある、無修飾の rights language alternative を対象とする限定 reader。複数 packet は一意に読めないため失敗する。全画像データや全 RDF 表現の適合性は検証しない。
 
+- root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **module-global 結合なし**: 入力 root と check は `ctx` 経由。module import は標準ライブラリの `re`/`json`/`urllib.parse.urljoin`。`exec` 不使用。
 - **READ-ONLY**: AIO/binary ファイルを読むが編集しない。C6 semantic 編集ではないため本 module 変更に aio-guardian 承認は不要。
