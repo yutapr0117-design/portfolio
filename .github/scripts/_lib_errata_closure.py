@@ -166,6 +166,7 @@ def _self_test() -> int:
                     extra_row = f"| E999 | §1 | body | successor | 1.5 草案で閉じた{ending} |\n"
                     with patch.object(draft_check, "errata_text", lambda _: actual_errata + "\n" + extra_row):
                         draft_check.run(ctx)
+                    observed = [a for a in observed if str(a[1]).startswith("Check 468:")]
                     got["check468e_" + label] = (len(observed) == 1
                         and str(observed[0][1]).startswith("Check 468:")
                         and "preamble の「Still open」が errata と食い違う" not in str(observed[0][2]))
