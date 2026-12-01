@@ -54,7 +54,7 @@ OWN_VERSION = {"docs/architecture/acd-license-rationale.md": "1.0",
 NUM = r"\d{1,2}(?:\.\d{1,2})?(?:\([a-z]\))?(?!\.?[0-9A-Za-z]|\([A-Za-z0-9])"
 LABEL = r"(?:§{1,2}\s*|\bSections?\s+|\bsections?\s+(?=\d{1,2}\.\d))"
 ATOM = r"(?:" + NUM + r"|\([a-z]\)(?![0-9A-Za-z(]))"
-REF = re.compile(LABEL + r"(" + NUM + r")((?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|/|to\b|through\b|〜|～|–|—|-)\s*(?:" + LABEL + r")?" + ATOM + r")*)")
+REF = re.compile(LABEL + r"(" + NUM + r")((?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|/|to\b|through\b|〜|～|–|—|−|-)\s*(?:" + LABEL + r")?" + ATOM + r")*)")
 STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md(?:#[^)]*)?\)|`[^`]*\.md(?:#[^`]*)?`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
 FILE_BEFORE = re.compile(r"\.md`?\]?\)?\s*$")
 FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}|\bs\.\s?\d+\w*(?:\(\d+\))?|\d+\s*条(?:\s*\d+\s*項)?)\s*$")
@@ -194,7 +194,7 @@ def reference_keys(match: re.Match, known: dict[str, str]) -> list[str]:
         if x.startswith("(") and previous:
             x = previous.split("(")[0] + x
         between = match.group(0)[tokens[i - 1].end():token.start()] if i else ""
-        if previous and re.search(r"\b(?:to|through)\b|[〜～–—-]", between):
+        if previous and re.search(r"\b(?:to|through)\b|[〜～–—−-]", between):
             if "(" in previous or "(" in x:
                 units = [f"{p}({letter})" for p, body in known.items() for letter in subclause_labels(body)]
                 units += [p for p, body in known.items() if not subclause_labels(body)]
