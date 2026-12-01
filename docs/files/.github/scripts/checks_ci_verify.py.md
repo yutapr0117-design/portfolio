@@ -178,6 +178,7 @@ Check 489 は `add_round.py --selection-self-test` で、保存する通の件�
 
 Check 489 は `measure_legal_uncertainty.py --self-test-trials` で、試作の分類欄の確定形と、根拠にある他の試作の言及・否定を区別する12条件を照合する。
 - **Check 489 / rights writer**: `update_binary_aio_rights.py --self-test` を毎回実行する。TCOP / WCOP が両方揃うこと、重複・容量不足時の未書込、非対象 frame / 音声、実 CLI の旧移行・欠落補完・冪等性を一時コピーで検証する。公開 binary は書込先にしない。
+- **Check 489 / 提出材料の版**: `checks_license_entry.py --self-test` が、部分語を履歴と誤認しない既済12対照、明示された予定表現の17対照、SHA固定の旧 consumer と現 consumer の各8対照を実行する。両 `run(ctx)` の472l/m/n/o/pを実資料で検査し、提出資料の読取値だけを差し替える。公開資料は書き換えない。
 
 ## Change impact
 

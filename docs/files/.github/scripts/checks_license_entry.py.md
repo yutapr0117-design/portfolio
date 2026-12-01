@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_entry.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/checks_license_submission.py (Check 472 の本体) / docs/architecture/check-repository-consistency-map.md (472)
 ---
 
@@ -19,6 +19,7 @@ canonical-ref: .github/scripts/checks_license_submission.py (Check 472 の本体
 
 ```bash
 python3 .github/scripts/check_repository_consistency.py
+python3 .github/scripts/checks_license_entry.py --self-test
 ```
 
 ## Constraints
@@ -27,6 +28,11 @@ Check 472p は `submission_gate.canonical_attachment_row` で欄の一意性と�
 
 - 472o の履歴の免除は `sent`・`posted`・`record` などを単語全体として照合し、大小文字を区別しない。`present`・`represents`・`unsent`・`unrecorded` の一部で別の版への現在の主張を免除しない。履歴の語があることは記述の意味の正しさを証明せず、同じ文の読みは人が確かめる。
 - `message_version_claims` が材料の版を読み、`message_version_selftest_errors()` の12対照を Check 489 が実行する。正式な提出材料は書き換えない。
+
+- 472o の履歴の免除は `sent`・`posted`・`record` などを単語全体として照合し、大小文字を区別しない。`present`・`represents`・`unsent`・`unrecorded` の一部で別の版への現在の主張を免除しない。履歴の語があることは記述の意味の正しさを証明せず、同じ文の読みは人が確かめる。
+- `message_version_claims` が材料の版を読む。#5949 の単語境界修正は既済の依存として保持し、別の根である「予定を過去の実績として免除する」判定を追加する。版名の直後の肯定形 `will/would/shall be`・`will/would/shall have been`・`am/is/are going to be`・`am/is/are to be` が `sent/posted/drafted/recorded` に繋がる場合は、履歴の語があっても提出対象と照合する。任意の否定・倒置・離れた句を解析する自然言語処理ではない。既存の履歴語による方法が他の文を正しく分類するとの保証も加えない。
+- 根拠は 472o の「別の版は出来事の文脈の文だけに在ってよい」という実装上の契約と、提出材料 §B.0 の過去投稿 (`was posted` / `sent on 日付`) と現在の提出対象の区別である。予定だけでは投稿済みの実績を示さない。
+- Check 489 が `--self-test` を実行する。既済の単語境界12対照、今回の限定した時制17対照、旧新 consumer 各8対照の計45。旧 consumer は #5949 の固定 commit の実 module をテキスト fixture として保存し、Git blob SHA を確認してから読込む。`run(ctx)` の472l/m/n/o/p全部へ実資料を渡し、対象資料を読む値へ合成1文を足す。正式な提出資料そのものは書き換えない。
 
 - 番号の inventory は Check 472 の本体（`checks_license_submission.py`）が持つ。ここは下位部だけ。
 - 472p は digest の先頭値だけでなく、shell の終了コード・stderr・stdin の digest 1 行を照合する。期待する hash を出してから失敗した実行は、添付の確認済みとして扱わない。
