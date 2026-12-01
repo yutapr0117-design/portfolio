@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 ---
 
@@ -25,7 +25,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 - UrhG §60d の留保によらない利用は、科学研究目的・適法アクセス・受益者資格等の法定要件を満たす範囲に限る。研究目的という語だけで許容されるとしない。
 
-- 本文は切り出しの前と 1 字も変えていない。
+- 移転時は本文を変えていない。2026-11-30 に H1-a と G1 の BlueOak の終了条件を訂正し、書面通知と是正措置による許諾の保持を区別した。
 
 - ドイツの研究 TDM の留保不要という説明をプログラム自体の分析へ広げない。UrhG 69d 条 6 項の 60d 条からの除外と、4 項・44b 条の別経路を区別する（2026-12-01・AI による公式本文の直接照合）。
 
@@ -48,4 +48,4 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ### For third parties / auditors
 
-内容は分ける前と同じで、置き場所だけが変わった。
+移転時は置き場所だけを変更した。その後の BlueOak の比較の訂正は、公式本文の Excuse に基づく。
