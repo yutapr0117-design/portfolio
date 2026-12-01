@@ -549,14 +549,14 @@ have discussion you want to take to license-discuss."*
 委員長が反対者に求めているものと同じ土俵に在る。**
 **⚠ ただし #263 の天井は消えない** ——**土俵に乗ることと勝つことは別である。**
 
-### late objection は再開理由にならない
+### CAL で理事会が後発のメールをどう評価したか
 
 承認の告知 —— *"The Board discussed the additional emails sent **after the License Committee made
 its recommendation** to the Board and **found that they did not raise issues not previously
 considered**."*
-**勧告後に届いた反対は、新しい論点でなければ再開を生まない。**
-**§1.116（Open Logistics）で見た「改訂は取り下げと再提出として扱う」と合わせると、
-時計の進め方が読める。**
+**この案件では理事会が追加メールも検討し、新たな論点は無いと判断した。**
+これは勧告後の反対で結論が変わる条件や、再開しない一般規則を定めた文ではない。
+ACD の運用は公表手順とその時点の指示に従い、追加の問いにも対応する。
 
 ### 弁護士 + 長期、の 3 例目
 
@@ -596,10 +596,10 @@ straw poll の実数、周知の手段、そして**曖昧さへの答え**。�
 | 勧告 | *"approved for the **Uncategorized Licenses** category"* |
 | 理事会 | **2020-02-14・賛成 8 / 反対 0 / 棄権 1 / 欠席 2** |
 
-**理事会の一文が、終盤の作法を決めている** —— *"The Board discussed the additional emails sent
+**理事会は、この案件の勧告後に届いたメールについても判断を記録した** —— *"The Board discussed the additional emails sent
 after the License Committee made its recommendation to the Board and found that they **did not
-raise issues not previously considered**."* ——**勧告後に足された議論は、新しい論点でなければ
-結論を動かさない。**
+raise issues not previously considered**."* —— **この 1 件から、後発の異議が結論を
+動かせる条件を一般化しない。**
 
 ### 理由書は 8 つの批判に 1 つずつ答えており、答えの**形**が再利用できる
 
