@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_declaration.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-08
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース)
 ---
 
@@ -18,6 +18,10 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 ## How (usage)
 
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。
+
+444d の robots 規則は `_lib_robots.robots_rules_allow()` で URI の percent-encoding を正規化してから比較する。
+グループが正しく選ばれていても `%41CD` の拒否を `ACD` への拒否として読めない旧経路を塞ぎ、
+規則の同値性・一致長・Allow 優先・予約文字を扱う対照を通常の Check 444 に接続している。
 
 ## Constraints
 

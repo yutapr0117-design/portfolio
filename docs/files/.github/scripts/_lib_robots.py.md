@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_robots.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/_lib_io.py (切り出し元・名前を export し直す) / robots.txt
 ---
 
@@ -13,6 +13,7 @@ robots.txt を RFC 9309 のグループの意味で読む helper を置く小さ
 
 - `parse_robots_groups(src)` —— `[(user-agent のリスト, [(rule 名, 値), …]), …]` を返す。行のどこからでも `#` はコメントを始め、連続する `User-agent:` 行は 1 つのグループを成す。
 - `robots_full_site_disallow(value)` —— `Disallow:` の値が全サイトを拒否するか（`/` / `/*` / `/*$` / `/portfolio/` / `*`）。
+- `robots_uri_octets(value)` / `robots_rules_allow(rules, path)` —— 未予約 ASCII の percent-encoding を復号して比較し、同じ URL の綴りの差で許諾先への拒否を見失わない。予約文字の percent-encoding は保持し、UTF-8 を符号化する。一致長は正規化後に比べ、同長なら Allow を優先する。
 
 Check 161・342・444 が使う。
 
@@ -29,7 +30,9 @@ from _lib_robots import parse_robots_groups                         # 直接で�
 
 ## Constraints
 
-- 関数の振る舞いは移す前と同じ（Check 161 / 342 / 444 の OK 行が同じ）。
+- グループの選択と、そのグループの規則の URI 比較は別の処理。Check 444 は全文と記述子のパスに規則を照合する。
+- [RFC 9309 §2.2.2–2.2.3](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.2) に従い、未予約文字と予約文字を区別する。たとえば `%41` と `A` は同じに扱い、`%2F` とパス区切り `/` は同じにしない。
+- 対照は ACD の現在の ASCII パスと percent-encoding の同値性に焦点を置く。任意の URI に対する RFC matcher の完全実装ではなく、たとえば規則中の `%2A` / `%24` と URI 中の literal `*` / `$` の同値照合は対象外。
 
 ## Change impact
 
@@ -47,4 +50,4 @@ from _lib_robots import parse_robots_groups                         # 直接で�
 
 ### For third parties / auditors
 
-検査の中身は移す前と同じで、置き場所だけが変わった。
+Check 444 から `robots_matching_errors()` の正負対照を実行する。比較対象はローカルの robots 規則であり、HTTP 配信の成功や実際の crawler の動作は測らない。
