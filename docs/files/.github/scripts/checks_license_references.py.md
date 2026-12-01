@@ -84,3 +84,5 @@ face (b) の参照先は `_lib_bottleneck_targets.bottleneck_targets()` が cano
   本日 3 度、注記が自分の Check に引っかかった（450 / 436b / 本 Check）。**引用をやめて記述で指す。**
 - **監査人**: 除外は 4 つだけで、すべて docstring に理由つきで書いてある。
 - **第三者**: 「参照が解決する」は「参照先の内容が正しい」を意味しない。**矢印の先に何かが在る、だけ。**
+
+Check 493 のフォーム検査は `_lib_issue_form_schema.issue_form_problems()` へ委譲し、YAML を parse して必須文字列・body配列・入力欄の基本構造を検証する。鍵の字面だけでは、全値null・空body・壊れたYAML・markdownだけのフォームが成功していた。30対照を同じCheckへ接続する。URLの選択・復号はこのhelperの範囲ではない。
