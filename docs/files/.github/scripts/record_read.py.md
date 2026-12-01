@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/record_read.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/READ-THREADS.txt (census の「読んだ」の唯一の源) / LICENSES/AS-OF.md (「未読スレッドの残り」) / LICENSES/READ-THREADS-LOG.md (読了の記録)
 ---
 
@@ -33,6 +33,10 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/record_read.py
 ```
 
 ## Constraints
+
+- `--entry` は、AS-OF の一セルと LOG の一項目へそのまま書ける一行を渡す。空欄、改行、tab、ASCII 制御文字は読了一覧や候補を書き換える前に停止する。AS-OF へ入れる `|` は code span 内も `\|` として渡す。直前の backslash が偶数なら表区切りとして停止する。`--log-only` は AS-OF の entry を置き換えないため、LOG の普通の `|` を許す。
+- 本文を黙って連結・切断・escape せず、入力の修正を求める。内容の真実性や実際に読んだ事実はこの形式検査では認定しない。表の規則は [GFM §4.10](https://github.github.com/gfm/#tables-extension-) を参照する。
+- `_selftest_record_read_entry.py` は一時資料上の実 record/census/sync CLI を使い、受理・拒否、元の bytes と index の保持を対照する。正式な記録を作らない。
 
 - census を回すので、アーカイブの写しが要る（Mac の `~/osi-archive-cache`）。
 - READ-THREADS の既存の行は並べ直さない。全体を並べ直すと同じ日付の行の順が動き、試しの差分が 31 行になった。
