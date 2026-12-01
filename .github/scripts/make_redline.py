@@ -75,6 +75,13 @@ def version_of(path: Path, text: str) -> str:
     return m.group(1)
 
 
+def read_input(path: Path) -> tuple[str, str]:
+    """照合する原本の bytes から hash を取り、解析用の文だけ従来どおり改行をそろえる。"""
+    raw = path.read_bytes()
+    text = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    return text, hashlib.sha256(raw).hexdigest()
+
+
 def map_from_10() -> dict[str, str | None]:
     """1.0 の条番号 → 1.1 以降の条番号 (削除は None)。表に無い番号は同じ番号。"""
     text = MAP_TABLE.read_text(encoding="utf-8")
@@ -330,6 +337,10 @@ def main(argv: list[str]) -> int:
         count, failed = duplicate_parts_selftest()
         print(f"self-test: {count - len(failed)}/{count} duplicate part checks passed" + (f" {failed}" if failed else ""))
         return 1 if failed else 0
+    if argv == ["--input-hash-self-test"]:
+        count, failed = input_hash_selftest()
+        print(f"input-hash-self-test: {count - len(failed)}/{count} passed" + (f" {failed}" if failed else ""))
+        return 1 if failed else 0
     if "--coverage" in argv:
         args = [a for a in argv if not a.startswith("--")]
         if len(args) != 2:
@@ -367,7 +378,7 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 0 if ("-h" in argv or "--help" in argv) else 2
     pa, pb = Path(args[0]), Path(args[1])
-    ta, tb = pa.read_text(encoding="utf-8"), pb.read_text(encoding="utf-8")
+    (ta, ha), (tb, hb) = read_input(pa), read_input(pb)
     va, vb = version_of(pa, ta), version_of(pb, tb)
     try:
         A, B = parts(ta), parts(tb)
@@ -385,8 +396,8 @@ def main(argv: list[str]) -> int:
     wa = len((ta.split(RULE, 1)[1] if RULE in ta else ta).split())
     wb = len((tb.split(RULE, 1)[1] if RULE in tb else tb).split())
     print(f"Redline: ACD-{va} -> ACD-{vb}, clause by clause, in the order of ACD-{vb}.")
-    print(f"  Old: {pa.name}  sha256 {hashlib.sha256(ta.encode()).hexdigest()[:16]}  {wa} words")
-    print(f"  New: {pb.name}  sha256 {hashlib.sha256(tb.encode()).hexdigest()[:16]}  {wb} words")
+    print(f"  Old: {pa.name}  sha256 {ha[:16]}  {wa} words")
+    print(f"  New: {pb.name}  sha256 {hb[:16]}  {wb} words")
     print("  [-words-] are in the old text only; {+words+} are in the new text only.")
     if m10:
         print(f"  Clause numbers of ACD-1.0 are matched to ACD-{vb} by the table in")
@@ -468,6 +479,42 @@ def duplicate_parts_selftest():
                         code = main([*mode, *map(str, paths)])
                     if code != (0 if good else 2) or (not good and (output.getvalue() or "duplicate part identifier" not in error.getvalue())):
                         failed.append(f"{label}, side {side}, mode {mode}")
+    return count, failed
+
+
+def input_hash_selftest() -> tuple[int, list[str]]:
+    """実入口の表示を原本の bytes と照合し、改行だけの差を本文の変更にはしない。"""
+    from contextlib import redirect_stdout
+    from io import StringIO
+    from tempfile import TemporaryDirectory
+
+    failed, count = [], 0
+    body = "1. TERMS\n  1.1 You may copy the Work.\nEND OF TERMS\n"
+    formats = (("LF", "\n", True), ("CRLF", "\r\n", True), ("CR", "\r", True),
+               ("mixed", None, True), ("no final newline", "\n", False))
+    with TemporaryDirectory(prefix="acd-redline-input-hash-") as directory:
+        paths = [Path(directory) / f"ACD-{version}.txt" for version in ("1.3", "1.4")]
+        for label, ending, final in formats:
+            for side in (0, 1):
+                for i, (path, version) in enumerate(zip(paths, ("1.3", "1.4"))):
+                    text = f"Short identifier: ACD-{version}\n" + RULE + "\n" + body
+                    if i == side:
+                        text = text.replace("\n", ending) if ending is not None else text.replace("\n", "\r\n", 1)
+                        if not final:
+                            text = text.rstrip("\r\n")
+                    path.write_bytes(text.encode("utf-8"))
+                originals = [path.read_bytes() for path in paths]
+                for mode in ([], ["--changed-only"]):
+                    count += 1
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        code = main([*mode, *map(str, paths)])
+                    shown = re.findall(r"^  (?:Old|New): .*?  sha256 ([0-9a-f]+) ", output.getvalue(), re.M)
+                    expected = [hashlib.sha256(raw).hexdigest()[:16] for raw in originals]
+                    if code or shown != expected or "2 unchanged, 0 changed, 0 new, 0 removed." not in output.getvalue():
+                        failed.append(f"{label}, side {side}, mode {mode}")
+                    if [path.read_bytes() for path in paths] != originals:
+                        failed.append(f"input changed: {label}, side {side}")
     return count, failed
 
 
