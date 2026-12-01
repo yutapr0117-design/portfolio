@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (1.1 からの全変更・確定�
 
 ## What
 
-**ACD-1.2 の確定テキスト（2026-10-17 凍結）。** 冒頭に **FROZEN TEXT / NOT SUBMITTED FOR APPROVAL / NOT APPLIED TO THIS REPOSITORY** と自分で述べ、`FROZEN.md` が sha256 で pin する（Check 453）。**次版の作業場は（当時）`ACD-1.3-DRAFT.txt`。** このリポジトリを覆っていたのは当時 1.0 で、**2026-10-25 から 1.3**（冒頭の「still ACD-1.0」はその日から偽だが、凍結テキストなので直せない）。
+**ACD-1.2 の確定テキスト（2026-10-17 凍結）。** 冒頭に **FROZEN TEXT / NOT SUBMITTED FOR APPROVAL / NOT APPLIED TO THIS REPOSITORY** と自分で述べ、`FROZEN.md` が sha256 で pin する（Check 453）。**次版の作業場は（当時）`ACD-1.3-DRAFT.txt`。** このリポジトリを覆っていたのは当時 1.0 で、適用版は **2026-10-25 に 1.3、2026-11-23 に 1.4** へ移った（冒頭の「still ACD-1.0」はその日から偽だが、凍結テキストなので直せない）。
 
 ## Why
 
@@ -31,5 +31,5 @@ canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (1.1 からの全変更・確定�
 
 ## Audience-specific notes
 
-- **審査者向け**: 議論の対象は依然 `FROZEN.md` の SUBMISSION-TARGET が名指す版である。
+- **審査者向け**: 本申請の候補は [申請資料の SUBMISSION-TARGET](../../../LICENSES/ACD-1.0.submission.md) が示し、`FROZEN.md` の `FREEZE-DATA` は凍結した各ファイルのハッシュを示す。
 - **ScanCode 向け**: 全文ルールの申請対象（1.0 / 1.1 / 1.2）。
