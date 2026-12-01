@@ -23,6 +23,7 @@ canonical-ref: .github/scripts/measure_legal_uncertainty.py / LICENSES/ACD-1.4-T
 
 ## Constraints
 
+- 2026-12-01: 複数の Dedicator の独立（§1.4）と、一人が Dedicator / You を兼ねる場面（§§10.1・15.1）を区別する。前者だけで後者の解釈を一意とせず、問 5 の役と約束の問いへ結ぶ。
 末尾に足さない（衝突の元）。行の形を変えるときは section19() の ROW19 と同じ PR で。
 
 §8.4 が追加された特徴を §8.1 へ送ることと、その特徴が特許許諾から外れることを分ける。§8.1 の侵害原因の基準を当てる個別の射程は、法律家への問い 2(h) に残る。

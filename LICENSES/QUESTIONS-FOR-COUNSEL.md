@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4.txt (the latest fixed text, applied to this repository) / LICENSES/ACD-1.5-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
 ---
 
@@ -621,6 +621,8 @@ image generator, a false image of the Dedicator made with it is a *"use of the W
 tied to a likeness the Work contains, as CC0's waiver is (*"depicted in a Work"*). Both are recorded as
 defects of 1.2 to 1.4 (`ACD-1.1-SELF-AUDIT.md` §3zf and §3zh, in Japanese); the 1.5 draft limits both to
 a claim made by reason of the use being a use, or of what the Work contains (Section 2.5(d) of the draft). It is not fixed.
+
+**A further question about the two capacities (2026-12-01).** A contributor may exercise permissions as You while being the Dedicator of its Contribution (§§1.6, 2.6). Section 1.4 makes different Dedicators' acts independent; it does not divide one person's capacities. Section 10.1 excepts the Dedicator capacity from its absence of obligations, and §4.5 prevents that person from reimposing what §5 forbids on its own material. How does §15.1's direction to impose the least obligation upon You that the words allow then apply to that contributor's covenants? Do those specific limits also settle how the general construction rule treats both capacities, and how the widest-permission and least-obligation directions interact for that person? The earlier conclusion in `ACD-1.4-UNIQUE-READING.md` relied on the wrong scope of §1.4; neither narrowing nor immunity from narrowing has been established.
 
 **An answer would change** whether §5.1's *"treats as wrongful, or as without legal basis"* is the right wording,
 and whether data protection needs its own exception. An answer to the seventh would change whether adopters who
