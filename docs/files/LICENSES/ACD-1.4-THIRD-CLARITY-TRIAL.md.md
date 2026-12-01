@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4-CHANGELIST.md
 ---
 
@@ -18,6 +18,8 @@ canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARI
 ## How (usage)
 
 新しい試作は「### 15.N T番号: …」の形で足す。「変えない」「退けた」を見出しに持つ節は、Check 468y が逐条の下書きの行と照らす。
+
+§18.4 の §13.2 は、UCC §2-312(2) が対象とする権原等の保証と、(3) の merchant の非侵害保証を分ける。2026-12-01 に Missouri と Pennsylvania の公式州法を照合し、後者の別段の合意・売主の要件・買主の仕様に関する別扱いを記録した。保存済みの写しは (2) の片であり、(3) まで保存したとは述べない。州法・取引・合意の当てはまりや ACD の免責の効力は、この照合だけでは確定しない。
 
 ## Constraints
 
