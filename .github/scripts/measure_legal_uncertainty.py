@@ -271,11 +271,17 @@ def scan_uncovered() -> tuple[int, list[str]]:
     return len(seen), miss
 
 
+def trial_closed(status: str) -> bool:
+    """分類欄に確定形で書いた採用・却下だけを閉鎖とする。根拠の引用や否定は含めない。"""
+    return bool(re.fullmatch(r"\s*(?:T\d+\s*(?:で入った|(?:は|を)?\s*退けた)|退けた(?:\s*T\d+)?)"
+                             r"\s*(?:[（(][^）)]*[）)])?\s*", status))
+
+
 def section19() -> tuple[Counter, list[str]]:
     """§19 (ACD-1.4-UNIQUE-READING.md・本文の語が 2 通り以上に読める所・2026-11-18 のオーナーの依頼「法的解釈が一意に定まるように」) の行を数える。
     行の形 (2f の案で 5 人が決めた): `- §x.y | 別の読み: … | 一意 / 試作 Tnn / 法の側 | 根拠: …`。
       一意   —— 他の条か文の構造が一方に閉じている。根拠に閉じている条 (§N.M)・本文の引用・文の構造のどれかを書く
-      試作   —— 語を変えれば定まる。T 番号を書き、本文に入ったら「Tnn で入った」、退けたら「退けた」と書く (開いている ② に当たる)
+      試作   —— 語を変えれば定まる。T 番号を書き、分類欄に、本文に入ったら「Tnn で入った」、退けたら「Tnn を退けた」と書く (開いている ② に当たる)
       法の側 —— 語では定まらず法が決める。根拠に問い N か §18 の行か jurisdictions を名指す
     返り値: (数, 直すべき行)。"""
     # 2026-11-18 に THIRD から ACD-1.4-UNIQUE-READING.md へ移した (5 人が同じ末尾に足して衝突が続いたため)。草案の版が上がれば
@@ -312,7 +318,7 @@ def section19() -> tuple[Counter, list[str]]:
         if kind == "試作":
             if not re.search(r"T\d+", rest + why):
                 bad.append(f"§{m.group(1)}: 試作 だが T 番号が無い")
-            if re.search(r"で入った|退けた", rest + why):
+            if trial_closed(rest):
                 c["試作で閉じた"] += 1
             else:
                 c["試作で開いている"] += 1
@@ -385,7 +391,43 @@ def measurement_self_test() -> tuple[int, list[str]]:
     return len(cases), bad
 
 
+def trial_state_errors() -> list[str]:
+    """分類欄と根拠の両方を持つ台帳の行を、実際の集計へ渡す。"""
+    import tempfile
+    from unittest.mock import patch
+    cases = [
+        ("T174", "§2.1 の時点は未決。", False),
+        ("T174 で入った", "§2.1 の本文に採用した。", True),
+        ("T174 を退けた", "§2.1 の案を採らないと決めた。", True),
+        ("T174 は退けた", "§2.1 の案は採らない。", True),
+        ("退けた T174", "§2.1 の案は採らない。", True),
+        ("T174 で入った（2026-11-20）", "§2.1 の本文へ採用した。", True),
+        ("T174", "別の部分は T165 で入ったが、この時点の問いは未決。", False),
+        ("T174", "先の案 T165 は退けた。T174 は反例待ち。", False),
+        ("T174", "本文で入ったとはいえず、反例を待つ。", False),
+        ("T174 で入ったとはいえない", "§2.1 は未決。", False),
+        ("T174 を退けたか未定", "§2.1 は未決。", False),
+        ("T174（T165 で入った部分とは別）", "§2.1 は未決。", False),
+    ]
+    bad = []
+    with tempfile.TemporaryDirectory() as directory:
+        lic = Path(directory)
+        (lic / "ACD-1.5-DRAFT.txt").write_text("fixture\n" + "-" * 80 + "\n  2.1 Synthetic clause.\n", encoding="utf-8")
+        ledger = lic / "ACD-1.5-UNIQUE-READING.md"
+        for status, reason, closed in cases:
+            ledger.write_text("## 19. Synthetic readings\n- §2.1 | 別の読み: 時点が不明 | 試作 " + status + " | 根拠: " + reason + "\n", encoding="utf-8")
+            with patch.dict(section19.__globals__, L=lic):
+                counts, errors = section19()
+            if errors or counts["試作"] != 1 or counts["試作で閉じた"] != int(closed) or counts["試作で開いている"] != int(not closed):
+                bad.append(f"{status!r} / {reason!r}: {dict(counts)} / {errors}")
+    return bad
+
+
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test-trials"]:
+        bad = trial_state_errors()
+        print("trial-state-controls: " + ("failed " + repr(bad) if bad else "12/12 passed"))
+        return bool(bad)
     if argv == ["--self-test"]:
         from unittest.mock import patch
         cases = [("Sections 3 to 8", set(range(3, 9))), ("§12.1 to §12.5", {12}),

@@ -140,6 +140,8 @@ Check489はgap比較の手読本文hashの対照も実行する。同じIDの本
 
 - **Check 489 の表の形**: `_lib_license_tables.py --self-test` の14対照で、実際のCheck 494/496を一時的な資料へ当てる。見出しと区切り行の列数の不一致、空・不正な区切りセル、正常な省略形とエスケープ、既存の列数超過を確認する。
 
+Check 489 は `measure_legal_uncertainty.py --self-test-trials` で、試作の分類欄の確定形と、根拠にある他の試作の言及・否定を区別する12条件を照合する。
+
 ## Change impact
 
 - 新規 split module ゆえ Check 108 が本 doc を BLOCKING で要求。
