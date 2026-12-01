@@ -46,6 +46,8 @@ python3 .github/scripts/verify_dossier_quotations.py --fetch   # 不足月を導
 
 ## Constraints
 
+`--fetch` は月次の HTTP 応答を `_lib_archive_format.require_mbox` へ通してから保存する。HTML・空・不正な通を非空の取得済みcacheとして残さず、次回の正常な応答を取りに行けるようにする。保存済みcacheの全面検証や、原文の真正性・完全性の保証ではない。
+
 - `paragraph_quotes(..., positions=True)` は引用の開始位置を保持する。履歴の帰属を照合する側は、同文の最初の出現を `find` して日付・版を取り違えない。
 
 - **CI に入れない（意図的）。** 検証に外部アーカイブの取得が要り、CLAUDE.md §7 が

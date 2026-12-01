@@ -26,6 +26,8 @@ python3 .github/scripts/fetch_osi_watch.py <保存先>
 
 ## Constraints
 
+月次リストの応答は、日次写し・`--to-cache` の写し・baseline の更新前に `_lib_archive_format.require_mbox` で形式を検査する。HTTP 200 でも HTML・空・ヘッダ/本文の境界を欠く通は取得失敗へ送り、既存の正常な写しと値を保つ。web記事の意味や取得済みcache全体を検証したことにはしない。
+
 - **CI に入れない**（`PEER-REVIEW-WATCH.md` §5）。Mac で動くセッションが手で回す。
 - **opensource.org は 1 並列・8 秒間隔で、URL を足さない。** 一括取得で Cloudflare に遮断された実害がある。403 が出たらその日は再試行しない。
 - 今月のページの 404 は、月の最初の投稿が来るまでの正常な状態である。ただし 404 は「投稿が無い」の証拠ではなく、取得できなかったという事実である。

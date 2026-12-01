@@ -47,6 +47,8 @@ python3 .github/scripts/measure_list_verbosity.py --months 2026-June,2026-July
 
 ## Constraints
 
+`--fetch` はHTTP応答を保存前に `_lib_archive_format.require_mbox` で検査する。HTML・空・ヘッダ/本文の境界を欠く通を取得済みcacheに残さない。検査の失敗は既存のネットワーク例外と同じく実行を止め、次回に正常な応答を取得できる。従来のUTF-8への置換復号と、保存後の比較方法は変更しない。
+
 - **CI には入れない（意図的）。** 公開アーカイブの取得が要り、CLAUDE.md §7 が「自動監視は CI に
   入れない」と定めている。`verify_dossier_quotations.py` / `measure_clause_clarity.py` と同じ扱い。
 - **窓を変えたら結果も変わる。** 既定は 2026-07〜09 で、§1.85 の数はその窓のものである。

@@ -70,6 +70,8 @@ import subprocess
 import sys
 import urllib.request
 
+from _lib_archive_format import require_mbox
+
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 MONTHS = ["January", "February", "March", "April", "May", "June",
@@ -431,6 +433,7 @@ def fetch(months, limit=200):
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": UA})
                 data = urllib.request.urlopen(req, timeout=60).read()   # 取得に成功してから書く
+                require_mbox(data, url)  # HTTP 200 のエラー文を取得済み月として残さない
                 open(dest, "wb").write(data)
                 got += 1
             except Exception:      # noqa: BLE001 — 存在しない月は普通に起きる
