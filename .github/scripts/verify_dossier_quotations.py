@@ -527,7 +527,8 @@ def stale_months():
 
 def entry_quotes(root="."):
     """審査者と採用者が最初に読む面の斜体の引用を {引用: 最初の場所} で返す。話者名の条件は付けない。"""
-    from measure_citation_drift import FACES, FIRST_READ
+    from measure_citation_drift import FIRST_READ
+    from measure_quote_drift import outward_faces
 
     found = {}
     # register の英語の索引も、入口と同じく審査者が英語で最初に読む面 (portfolio-00 の提案・2026-11-08)
@@ -535,7 +536,7 @@ def entry_quotes(root="."):
     #   変えても、どの Check も鳴らなかった (QUESTIONS-FOR-PRACTITIONERS は 1.4 草案の番号で書かれている)
     # register は分冊の家族 (ACD-OSI-BOTTLENECKS*.md) ごと読む (2026-11-29・d7): 名で 1 冊だけを持っていたので、B10・EXTERNAL の分冊の
     #   引用は 472n の外で、B3・B8 を分ける模擬では 806 → 776 と 30 件が黙って外れた
-    faces = ([f for f in FACES if FIRST_READ.search(f)]
+    faces = ([f for f in outward_faces(root) if FIRST_READ.search(f)]
              + sorted(os.path.basename(p) for p in glob.glob(f"{root}/LICENSES/ACD-OSI-BOTTLENECKS*.md"))
              + ["QUESTIONS-FOR-PRACTITIONERS.md"])
     for face in faces:
