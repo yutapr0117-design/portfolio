@@ -1,7 +1,7 @@
 ---
 file: LICENSES/AS-OF.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-02
 canonical-ref: LICENSES/FROZEN.md / LICENSES/PEER-REVIEW-WATCH.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -37,6 +37,7 @@ as-of ではなく digest 照合で確かめるべきものである。両者を
 
 ## Constraints
 
+- OSI の正式審査中の差し替え禁止と、プロジェクトの永久凍結を区別する。再提出へまとめるのは採用したい変更であり、提案全ての採用義務ではない。
 - **ライセンス本文は凍結中**（Check 453）。本書は本文に触れない。
 - venue の記述は `FROZEN.md` の VENUE-DATA が単一ソース（Check 458）。本書はそれを参照する側。
 - 索引掲載は Check 459 が BLOCKING で強制。
