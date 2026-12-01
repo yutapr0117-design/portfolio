@@ -148,4 +148,5 @@ def tools489(draft_version: str) -> tuple:
         (["checks_license_register_structure.py", "--self-test-objection-progress"], r"objection-progress self-test: [1-9]\d* passed"),
         (["find_quote_retractions.py", "--self-test-voices"], r"self-test-voices: 10/10 passed"),
         (["measure_list_verbosity.py", "--self-test-voices"], r"self-test-voices: 9/9 passed"),
+        (["prepare_gate_reading.py", "--argument-self-test"], r"argument-self-test: 28/28 passed"),
     )
