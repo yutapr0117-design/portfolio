@@ -175,6 +175,9 @@ def ledger(path: Path) -> int:
         print(f"  {path.name}:{i} §{k} —— 本文 {r} の後に動いた")
     for i, problem in invalid:
         print(f"  {path.name}:{i} —— 照合不能: {problem}")
+    if not rows:
+        print(f"{path.name}: no clause review rows found", file=sys.stderr)
+        return 2
     return 2 if invalid else 1 if stale else 0
 
 
