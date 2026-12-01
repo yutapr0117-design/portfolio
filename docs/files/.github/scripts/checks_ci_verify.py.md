@@ -84,6 +84,7 @@ Check 489 は `make_redline.py --self-test-duplicates` の24対照で、重複�
 Check 489 は `make_redline.py --input-hash-self-test` で、通常の差分と `--changed-only` の入力hashが原本のbytesに一致することを20対照で確かめる。LF・CRLF・CR・混在・末尾改行なしを旧・新それぞれに当て、改行だけの差を本文の変更としないことも見る。
 Check 489 は `clause_ref_lint.py --reference-self-test` で、§とSection/Sectionsの列・範囲が警告候補になること、明示した版や数字の部分一致を候補と混同しないことを確かめる。文書そのもののadvisoryはblockingに変えない。
 
+- Check 489 は `clause_ref_lint.py --self-test-version-owner` を実行し、比較相手の版で ACD の曖昧な参照を隠さないこと、直接に他版を指す参照と従来の ACD 版宣言を保持することを対照する。
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
