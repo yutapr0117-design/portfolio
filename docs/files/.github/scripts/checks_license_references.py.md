@@ -101,3 +101,5 @@ Check 493 のフォーム検査は `_lib_issue_form_schema.issue_form_problems()
 20 条件を CI へ接続し、実 Check の隔離対照は旧 10/18 → 新 18/18、現行資料に対する module の
 7 判定はすべて同一だった。現在の README と ADOPTING の 2 URL は正常な通常形である。
 ここで確認するのは query の指定値・ファイル・鍵の対応であり、GitHub UI の到達性や受付動作は実測していない。
+
+Check 494 / 496 / 496b は `_lib_markdown_fences.visible_fence_lines()` で fenced code の例示だけを空行へ置き換えてから既存の表判定を行う。backtick / tilde、開始時の文字数、正しい閉じ方を保ち、元の行番号で報告する。Check 494 は19の正負対照を実行する。表の列数・見出し・区切りの判定条件はこの変更では変えない。
