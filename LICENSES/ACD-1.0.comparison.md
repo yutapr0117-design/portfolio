@@ -592,32 +592,27 @@ rule of thumb であって規則でもない。**
 > **Whether that broader Work definition and the different terms warrant a separate instrument remains
 > the proliferation question.** §1 of this document argues for a narrow band, not every non-model artefact.
 
-## 1.7 承認済みライセンスは、これより**強い**「留保」を持っている（2026-09-09・一次資料で確認）
+## 1.7 承認済みライセンスの条件・不許諾と、ACD の留保を対象ごとに比べる
 
-**答える対象**: *"Which is it, a dedication to the public domain or a license?
-**You can't have it both ways.** … The document is internally contradictory."*
-（Pamela Chestek・`license-discuss` 2025-10-16・#110）。**この批判の実体は並置そのものではなく、
-「全部渡すと言いながら個別に留保する」ことである**（挙げられた 4 つの留保は
-`objection-map.md` と `ACD-OSI-BOTTLENECKS.md` B4）。**なら、承認済みライセンスが同じ位置に
-何を置いているかを測ればよい。**
+**答える対象**: Pamela Chestek 氏の `license-discuss` 2025-10-16 の PUWL への発言（[保存した一通の原文](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt)、against #110）。発言は、公有への献呈なのか許諾なのかを問い、そのうえで、全権利を手放すとの宣言と個別の留保の食い違いを指摘している。**並置の問いを、個別留保だけの問いへ置き換えない。** ACD の §§3・4・4.4 の構造と、§§11・12 に残す利益は別々に説明する必要がある（`objection-map.md`、`ACD-OSI-BOTTLENECKS.md` B4）。以下は後者の比較であり、前者をこの比較だけで答えたとは扱わない。比較では、留保という呼び名だけでなく、対象の行為・権利と条文の働きを揃える。
 
-**測定（SPDX License List の機械可読テキストから取得。同じ応答の `isOsiApproved` が `true`）**
+**条文の比較（2026-12-01）**: [BSD-3-Clause の OSI 掲載本文](https://opensource.org/license/bsd-3-clause) の第 3 条と [Apache-2.0 の発行元本文](https://www.apache.org/licenses/LICENSE-2.0.html) の §6 を、提出対象の `ACD-1.4.txt` §§11.1〜11.3・12.5 に当てる。1.0 との違いは下に残す。
 
-| instrument | 当該箇所（逐語）| 種別 |
+| instrument | 対象となる行為・権利 | 条文の働き |
 |---|---|---|
-| **BSD-3-Clause**（OSI 承認）| *"Neither the name of the copyright holder nor the names of its contributors **may be used to endorse or promote** products derived from this software **without specific prior written permission**."* | **受領者に課された条件**（違反は許諾違反）|
-| **Apache-2.0**（OSI 承認）| *"6. Trademarks. **This License does not grant permission** to use the trade names, trademarks, service marks, or product names of the Licensor…"* | **reach の限界**（条件ではない）|
-| **ACD-1.0 §11.3** | *"…is outside what this Dedication reaches, because it was never the Dedicator's to permit. **This Section states a limit of the Dedication's reach; it is not a condition upon You**, and Section 10.1 is unaffected by it."* | **reach の限界** |
-| **ACD-1.0 §12.5** | *"The covenant in Section 12.2 does not extend to conduct falling within Section 11.3."* | **実際に残す利益。ただし §12.2 の法域に限る** |
+| **BSD-3-Clause 第 3 条**（OSI 承認）| 著作権者・貢献者の名前を、派生製品の推奨・宣伝に使うこと。虚偽の表示だけに限定されていない | 特定の事前の書面による許可なくその名前を使わないという**許諾の条件** |
+| **Apache-2.0 §6**（OSI 承認）| Licensor の商号・商標・サービスマーク・製品名の使用。ただし、Work の出所を説明し NOTICE の内容を再現するために必要な合理的・慣習的な使用を除く | その許可を**与えないという範囲の限定** |
+| **ACD-1.4 §11.3** | Dedicator が著作・推奨・承認・後援した、または関係があるとの**虚偽の表示**。Work に伴う通知の維持はその表示に当たらない | Dedication の reach の限界であり、受領者への条件ではない。§11.1 の名前・商標等の不許諾、§11.2 の真実の出所等への言及は別の条 |
+| **ACD-1.4 §12.5** | §11.3 に当たる行為について人格権が保護する利益 | §12.1 の放棄と §12.2 の約束・同意からその行為を外す。**法が与えていない人格権を新設する条ではない** |
 
-**強さの順**: BSD-3-Clause の第 3 条（**条件**）＞ ACD-1.0 §12.5（**残す利益・条件ではない**）
-＞ Apache-2.0 §6 ＝ ACD-1.0 §11.3（**reach の限界**）。
-**最も強い形が承認されている。**
+**この表から一列の「強さの順」は導けない。** BSD の名前の使用条件には、表示が虚偽かどうかと独立した書面許可の要件がある。一方、ACD の虚偽の著作者表示には、派生製品の推奨・宣伝を伴わない行為も文言上入りうる。Apache §6 は商標等の許可の範囲を扱うので、それだけで ACD の人格権の例外と同じ範囲だとはいえない。**「条件」「利益を残す」「許可しない」は条文の働きの違いであり、対象の異なる条項の包含関係や法的な強弱の証明ではない。**
+
+承認済みの本文に名前の使用条件や商標等の不許諾があることは、比較できる事実である。そこから ACD の各留保の妥当性を説明するには、当該行為と権利に即して検討し、残る利益を明示する必要がある。
 
 ### §12.5 について、正確に述べる
 
 **§12.5 は「reach の限界」ではない。実際に利益を残す。** そう書くのが正しい
-（`clause-reference.md` は最初からそう書いていた）。**ACD-1.4 では、その利益は法域を問わず残る** ——
+（`clause-reference.md` は最初からそう書いていた）。**ACD-1.4 では、条文上の例外は法域を問わず置かれている** ——
 ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し、§12.2 は不行使を約束して同意する。その約束と同意は
 *"given for every jurisdiction, whether or not Section 12.1 has effect there"*（T101）。§12.5 は、
 §11.3 に当たる行為（Dedicator が著作し、推奨し、承認し、後援し、または関係があるとの偽りの表示・2026-11-29 に本文の列に揃えた）へ §12.1 の放棄も §12.2 の約束と同意も及ばないと定め、
@@ -631,7 +626,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 ### この節が establish しないこと
 
 - **B4 は解決しない。** 献呈と許諾を並置してよいかは OSI の判断であり（class 10）、
-  承認済みライセンスがより強い条項を持つことは **ACD-1.4 が OSD に適合する証明にはならない**。
+  承認済みライセンスに名前の使用条件や商標等の不許諾があることは **ACD-1.4 が OSD に適合する証明にはならない**。
   適合はライセンスごとに判断される。
 - **1.0 には不利な読みが在った。** 虚偽の帰属に対抗する人格権が、パリでは残りカリフォルニアでは
   放棄される —— **法域による非対称は、審査者が「一貫していない」と読みうる。**
