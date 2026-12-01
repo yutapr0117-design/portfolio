@@ -824,6 +824,7 @@ def run(ctx):
         (["_selftest_ledger_revision.py"], r"ledger revision self-test: [1-9]\d* / [1-9]\d* passed"),
         (["_selftest_sheet_outputs.py"], r"sheet output self-test: [1-9]\d* / [1-9]\d* passed"),
         (["measure_clause_overlap.py", "--self-test-references"], r"clause reference controls: (\d+) / \1\b"),
+        (["measure_patent_reach.py", "--self-test-sources"], r"source self-test: [1-9]\d* passed"),
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
         (["_lib_dossier.py", "--self-test-register"], r"dated addition self-test: 21 passed / 21"),
