@@ -694,7 +694,7 @@ challenge to the license's status**."*
 
 一次資料は `rounds/2004-09-license-discuss-allegro-giftware-observed-1of1.txt`（11 通）。
 **Allegro ライブラリの "giftware" ライセンス** ——zlib ライセンスから 3 つの制限を全部外し、
-*"the source is completely free to use for whatever you want"* と作者自身が述べる、
+[*"the source is completely free to use for whatever you want"*](rounds/2004-09-license-discuss-allegro-giftware-observed-1of1.txt#L30-L31)（Pschernig 氏が zlib との差として例示したのは、出所への参照を残さず部分を再利用し、元の名でも改変版を配布できることだった。同氏の発言はその許諾意図を確かめる材料になる） と作者自身が述べる、
 **条件をほぼ持たない一枚もの**である。
 
 ### 「極端に寛容であること」は proliferation への抗弁にならない
