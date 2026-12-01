@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_draft_counts.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/checks_license_draft.py (Check 468n / 468s / 定義語) / .github/scripts/checks_license_self_reporting.py (Check 460 (x))
 ---
 
@@ -17,7 +17,7 @@ canonical-ref: .github/scripts/checks_license_draft.py (Check 468n / 468s / 定�
 - `draft_length_claims(licenses_dir, skip)` —— 460 (x)。`length_sites(..., "outward")` の場所のうち、実測と違うものを誤りの文にする。
 - `materials_0d_mismatches(materials, clauses)` —— 468（§0d）。提出の材料 §0d の表が前提にする草案の状態（外した語が無い・足した語が在る）を、草案の本文と照らす（2026-11-15）。
 - `errata_list_mismatch(pre, ver, errata)` —— 468i の両向き。errata が「この草案で閉じた」とする番号が冒頭の一覧に在ること（順向き）と、変更の箇条が名乗る番号がこの草案で閉じた印を持つこと（逆向き・2026-11-15）。
-- `defined_term_uses(clauses)` —— 468（定義語）。定義した語が、定義した条の外で 1 回以上使われているか。
+- `defined_term_uses(clauses)` —— 468（定義語）。一般定義は定義した条の外、`In Section N.M` の局所定義は指定した条の内で 1 回以上使われているか。
 
 ## Why
 
@@ -36,6 +36,9 @@ uses, bad = defined_term_uses(cur_clauses)
 - 読めないもの（区間・申告・GPL-3.0 の行・定義）は 0 にせず誤りの文にする。無いと黙る gate にしない。
 - 460 (x) は英語の "N words from the title to *END OF TERMS*" を読まない。それは 498 (j) が CHANGELIST では ADVISORY と決めた「1.0 から何が変わったか」の下書きである。
 - 468n は箇条が「変更」ごとに語を数える前提に立つ。条ごとの 1 対 1 照合はしない。
+- 定義使用の計測は、局所定義の範囲を他の条へ広げない。指定した条が定義を置く条と同じなら定義の文だけを除き、その前後の実使用を数える。定義が意味を説明する文の中の自己参照は使用にしない。
+- 同じ語を異なる範囲で定義した場合も個々に数え、辞書の上書きで一方の未使用を消さない。返す件数のキーは、語が重なるときに限り定義条と範囲を付ける。これは語の出現の検査で、定義の法的な解釈の判定ではない。
+- `python3 -m doctest .github/scripts/_lib_draft_counts.py` で、範囲外の同名語、同条内の実使用、定義の自己参照、異なる局所定義を対照にできる（2026-12-01（JST））。
 
 ## Change impact
 
