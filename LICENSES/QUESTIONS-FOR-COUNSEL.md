@@ -459,7 +459,7 @@ inviting the reading that the covenant alone was not meant to suffice? ACD-1.4 a
 
 ## 4. Does a contribution fall under the Dedication by default? (§2.6, §1.9)
 
-**The clause.** *"A Contribution is submitted under this Dedication, and the person making it
+**The clause.** §2.6 states *"A Contribution is submitted under this Dedication, and the person making it
 becomes a Dedicator as to that Contribution, unless they state otherwise at the time of
 submission."* A Contribution is a work of authorship *"intentionally"* submitted to the Dedicator or to a repository or forum, in either case offering the Work with a notice of this Dedication to the public or to those invited to contribute, for inclusion in the Work (§1.9).
 
@@ -535,7 +535,7 @@ misrepresentation §11.3 excludes (`ACD-1.3-CHANGELIST.md`). That reading does n
 words: §5.2(d) uses the same *"use of the Work that this Dedication permits"* for rights §11.4 does
 not grant, and a fork that keeps the name and logo need not represent anything. A Dedicator with a
 mark could then be said to have licensed it without control, so ACD-1.4 says it in words.
-The words now draw the line we describe; how a court reads *"treats as wrongful, or as without legal
+The words now draw the line we describe; how a court reads §5.1's *"treats as wrongful, or as without legal
 basis"*, which no approved licence uses, we have not tested. The exception does not name data
 protection, because §5.2(d) was written to stop a Dedicator's own personal rights from defeating a
 permitted use (errata E31).
