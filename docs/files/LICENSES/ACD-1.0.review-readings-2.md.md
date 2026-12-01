@@ -29,6 +29,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSE
 
 `ACD-1.0.against.md`・`ACD-OSI-BOTTLENECKS.md`・`REVIEWERS.md` がこの文書の節を引くことがある。
 
+§1.261 は、受諾行為を要しないという設計だけで契約成立と対価の道を排除せず、実際の成立事実を法律家へ問う（2026-12-01 訂正）。
+
 ## Audience-specific notes
 
 - **審査者**: ここは読みの記録で、提出文ではない。

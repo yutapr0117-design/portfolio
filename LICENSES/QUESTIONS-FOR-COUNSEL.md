@@ -112,7 +112,7 @@ which §2.2 alone would do nothing, and §2.5 and §3.1 are what the text adds t
 In the United States the authorities we have read narrow (i) to one line. Rosen wrote in 2005 that
 licences *"are not contracts until the formalities of contract formation"* are completed, *"Until then
 they are bare licenses."* (`rounds/2005-08-license-discuss-bare-licenses-rosen-assent-observed.txt`);
-§2.3 asks for no acceptance, so on that view the Dedication is a bare licence there. The Ninth Circuit
+Section 2.3 does not require an act of acceptance for the Dedication to take effect. That does not establish whether assent, consideration, or a contract exists on the facts. The statutory and contractual classification needs to be examined before treating the Dedication as a bare licence (correction, 2026-12-01; `review-readings-2.md` §1.261). The Ninth Circuit
 tied irrevocability to payment: *"because AMS paid consid-eration, this license is irrevocable"*
 (*Asset Marketing Systems v. Gagnon*, 2008, as the copy hyphenates it;
 `rounds/2026-11-16-us-asset-marketing-v-gagnon-consideration-snapshot.txt`). That leaves promissory
