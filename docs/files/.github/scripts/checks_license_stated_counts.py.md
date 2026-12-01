@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_stated_counts.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / .github/scripts/checks_license_self_reporting.py (Check 460)
 ---
 
@@ -21,11 +21,22 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。数の綴り語は `checks_license_self_reporting._NUM_WORDS` を使う。
 
+Check 498(l) は `Counted on` で redline を名指す集計について、条数だけでなく比較の版も照合する。
+主張の比較先・変更の比較元・削除された条の所属版を、参照した redline 冒頭の比較元・比較先へ結び付ける。
+標準の `REDLINE-N.M-TO-N.M.txt` という file 名に版が書かれている場合も一致を求める。別名の file は
+冒頭の比較で同定する。新設・削除の見出しが述べる版も同じ比較に属することを確かめる。
+既存 Check の中で合成資料の 19 対照を実行し、保存済みの redline やドシエ本文は書き換えない。
+
 ## Constraints
 
 - **文が読めないことも RED にする**: 言い換えると何も比べずに緑になる形を残さない
 - 「答えていない問い」の件は portfolio-00 が決めた形（「**Qn** 届いた日・発言者・`rounds/<file>`・§N・未回答｜YYYY-MM-DD にオーナーが回答」を「；」で区切る）で読む。件は「；」で終わること（最後の件が行の説明文まで伸びないように）。私信の stub（本文に "THE TEXT HAS BEEN WITHDRAWN" を持つ file）を指す件は、私信の中身を出さないよう § を書かず「—」にする（§ を書けば RED。同じ問いが後でリストに出たら、その通を逐語で置いた別の件にする・portfolio-00）。形を変えたらこの module を同じ commit で直す
 - 「構造的拒否候補」は分類の列に凡例の `12`（構造的に両立不能の可能性）を持つ行の数として数える（portfolio-00 の定義）
+- `Counted on` と redline の file 名を持つ開始位置を先に集め、各主張を次の開始位置までに限定して読む。
+  比較の版や件数が未対応の形でも黙って読み飛ばさず、参照先が無い・冒頭の比較を読めない・並び順の版が
+  食い違う場合も拒否する。通常の説明文を一般に解析するものではない。
+- redline の見出しに基づく件数の照合であり、原本から差分を生成し直す検査でも、語の差から法的効果の差を
+  判定する検査でもない。比較元・比較先の文字列を捨てて、同じ数を別の版の比較へ流用しないための確認である。
 
 ## Change impact
 
