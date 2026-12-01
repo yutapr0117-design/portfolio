@@ -38,6 +38,7 @@ Check 489 は審査写しの照合を 6 対照で毎回実行し、囲みの無�
 - Check 489 は `list_open_items.py --self-test-trials` も実行する。試作の依頼だけを回答と誤分類しないこと、
   実際の回答・同じ行への追記・節の境界・従来の先行登録を一時ファイルで対照する。
 - Check 489 は `list_open_items.py --self-test-legal-sources` で、法源の欠落が計測器から残作業一覧へ届き、出典の復元で解消することを対照する。
+- Check 489 は `scan_draft_terms.py --self-test-spelling` も実行し、接頭辞が同じだけの語や共通語形を綴りの併用に数えない 16 対照を検証する。
 
 ## Constraints
 
