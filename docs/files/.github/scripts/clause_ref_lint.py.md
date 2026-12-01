@@ -1,8 +1,8 @@
 ---
 file: .github/scripts/clause_ref_lint.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
-canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 (1.0 → 1.1 の条番号対応・曖昧な番号の出所) / .github/scripts/make_redline.py (対応表の読み方)
+last-updated: 2026-11-30
+canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 / LICENSES/CLAUSE-MAP-1.4-1.5.tsv (条番号対応・曖昧な番号の出所) / .github/scripts/make_redline.py (旧対応表の読み方)
 ---
 
 # .github/scripts/clause_ref_lint.py
@@ -11,9 +11,9 @@ canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 (1.0 → 1.1 の条番号対
 
 新しく書いた行のうち、版を名乗らずに曖昧な条番号を引く箇所を出す手回しの道具（ADVISORY・exit は常に 0）。
 
-- 曖昧な番号とは、1.0 と 1.1 以降で中身が違う番号のことである。`ACD-1.1-CHANGELIST.md` §0.5 の表から導く（いまは 1.2, 1.3, 1.4, 1.6, 15.2〜15.8, 16.5 の 12 個）。
+- 曖昧な番号とは、版をまたいで別の条を指す番号のことである。`ACD-1.1-CHANGELIST.md` §0.5 と、いまの草案を行き先に持つ `CLAUSE-MAP-*-<草案の版>.tsv` から、移動・分割・削除・追加された番号を導く。1.5 の総替えも含め、過去の 12 個に固定しない。
 - 読むのは `--since`（既定 origin/main）からの差分で足した行だけ。
-- 同じ段落か同じ表の行に版の名乗り（1.0 / ACD-1.4 / 1.4 草案 / 1.4 draft など）があれば、名乗ったとみなす。
+- 同じ段落か同じ表の行に版の名乗り（1.0 / ACD-1.4 / 1.4 草案 / 1.4 draft など）があれば、名乗ったとみなす。`§1.3` や `Sections 1.3, 1.4` 自体は版の名乗りに数えない。文末の `§15.3.` も候補に含める。
 - 各件に、その番号の 1.0 の条の頭と、いまの草案の条の頭を並べる。
 
 ## Why
@@ -25,6 +25,7 @@ canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 (1.0 → 1.1 の条番号対
 ```bash
 python3 .github/scripts/clause_ref_lint.py                  # origin/main から足した行
 python3 .github/scripts/clause_ref_lint.py --since HEAD~3
+python3 -m doctest .github/scripts/clause_ref_lint.py
 ```
 
 ## Constraints
@@ -35,7 +36,7 @@ python3 .github/scripts/clause_ref_lint.py --since HEAD~3
 
 ## Change impact
 
-- 新しい版で条番号を並べ替えたら、対応表を足し、`ambiguous()` の読み先を広げる。
+- 新しい版で条番号を並べ替えたら、その草案への `CLAUSE-MAP` を置く。対応先が同番号1個だけの行は追加の曖昧番号にせず、変更した番号だけを候補にする。
 
 ## Audience-specific notes
 

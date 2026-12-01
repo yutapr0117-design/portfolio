@@ -44,7 +44,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 |---|---|
 | 出したもの | OSI **`license-discuss`** への投稿（一般的な議論リスト・意見を聞くこと） |
 | 出していないもの | **`license-review`（承認申請の窓口）** / SPDX License List への収録申請。**承認の手続きはまだ何も始めていない** |
-| SPDX を見送った理由 | SPDX は「相当程度の実使用」を求める。現在の使用実績は本リポジトリ 1 件で、その条件を満たしていない。**満たしていないものを出さない**のが誠実である |
+| SPDX を見送った理由 | [SPDX の収録指針（2026 年 10 月版）](https://github.com/spdx/license-list-XML/blob/main/DOCS/license-inclusion-principles.md) は、1 件又は少数でも重要なプロジェクトでの利用を評価する一方、起草者だけの利用（*only by the license drafter*）は substantial use に当たらないと明記する（`rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt` 54〜56 行・meta Q32c-2・`against.md` #296）。現在の実績は起草者である自分の本リポジトリだけで、この基準を満たしていない。**満たしていないものを出さない**のが誠実である（議題 52 で原則は変えないと決めた）。件数が 1 であること自体は失格の基準ではない |
 | いま欲しいもの | 起草では解消できない論点（dedication 型の是非・§12 の各国法での効き方・§8.4 の射程）について、**第三者の目による判断** |
 
 **この区別は最初の投稿で明示したほうがよい。** 「approval を求めているのか discussion を求めているのか」はリストで頻繁に確認される点であり、先に述べておくと以後のやり取りが噛み合う。
@@ -55,8 +55,9 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > I have posted here on license-discuss rather than submitting to license-review,
 > because I would rather find out whether this instrument should exist at all
 > before asking anyone to approve it. I have deliberately not submitted this to the SPDX
-> License List, because SPDX asks for substantial real-world use and this text
-> currently has exactly one user — my own project. I would rather be told that
+> License List. Its October 2026 guidelines exclude drafter-only use from substantial use,
+> and this text currently has only my own project as a user. One significant project can
+> otherwise qualify, so the count alone is not the reason. I would rather be told that
 > the instrument is unnecessary, or that a particular section does not work,
 > than have it listed on the strength of nobody having read it closely.
 
@@ -272,10 +273,12 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **English:**
 >
 > One project uses this: mine. I have not sought adopters, and I would rather
-> say that plainly than present a single repository as an ecosystem. This is
-> also why I have not gone to SPDX, which asks for substantial use. If the
-> committee's view is that a licence with one user should not be reviewed at
-> all until that changes, that is a reasonable position and I will accept it.
+> say that plainly than present a single repository as an ecosystem. SPDX's
+> October 2026 guidelines distinguish one significant project from use confined
+> to the drafter; the latter does not demonstrate substantial use. That is the
+> basis for deferring a separate SPDX request. If the committee's view is that
+> a licence with one user should not be reviewed at all until that changes,
+> that is a reasonable position and I will accept it.
 
 ### A3. 長い
 
@@ -416,7 +419,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 2. **一度に全部貼らない。** 本ドシエは長いが、リストに投げるのは**その回に問われた項目だけ**にする。全文投下は読まれない。
 3. **「その指摘は正しい」を惜しまない。** §4 の 4 項目はいつでも認めてよい。認めても失うものが無いように書いてある。
 4. **本文を審査中に直さない。** 妥当な指摘は「次版でこうする」と述べて記録する（1.0〜1.4 は凍結済み。現在の次版草案は `LICENSES/README.md` の「次版の草案」行で確かめる。2026-11-30 訂正: ここには「次版は 1.2」が残っていた）。直したくなったら `FROZEN.md` を消したくなるが、それは**審査側が見ているテキストとの乖離**を作る行為である（Check 453 が機械的に止める）。
-5. **沈黙も返答である。** 数日で反応が無いのは普通で、催促しない。**決定までの時間は「初回投稿から 60 日」ではなく、最終提出から 2 か月の審査サイクル + 理事会の会合日程**である（**2026-09-10 補足**: 公開規則は Decision Date を「初回提出から 60 日、改訂版は提出から 30 日・ただし初回から 60 日を下回らない」と定める。**改訂は全部やり直しではない。** 実務の説明（McCoy 氏）と公開規則の両方を記録している ——`AS-OF.md`）（McCoy Smith 氏・2026-08-28・`AS-OF.md`）。**改訂のたびに時計が戻る。**
+5. **数日の沈黙で結論を出さない。** 公開規則の通常の Decision Date は、初回提出から 60 日、改訂版は提出から 30 日かつ初回から 60 日以上で、延長されうる。委員会の合意形成と理事会の決定は別であり、その日付での承認を保証しない（`AS-OF.md`・`READY-TO-SUBMIT.md` 手順 7）。**2026-11-30 訂正:** 旧文の「最終提出から 2 か月」「改訂のたびに時計が戻る」は、同じ文に追記済みの 60/30 日の規則と食い違っていた。McCoy Smith 氏の 2026-08-28 の説明（委員会の実務: 最終提出から 2 か月の審査サイクル＋理事会の会合日程）と公開規則の両方を記録し、選ばない（`AS-OF.md`・議題 53）。「延長されうる」は公開規則の *"circumstances may require us to extend the Decision Date further"*（`rounds/2026-09-14-osi-normative-pages-snapshot.txt`）。数日の無応答だけで催促せず、長期の停止をどう確認するかは `SUBMISSION-MATERIALS.md` 手順 7 に従う。
 6. **敵対的な読みに感謝する。** 本ドシエの想定問答の多くは、起草時に「敵対的承継人 / 被告側弁護士 / 翻訳者 / 機械」のレンズで自分に対して行った攻撃の再演であり、外部から同じことをしてもらえるのは得である。
 
 ---
