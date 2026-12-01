@@ -817,13 +817,19 @@ limitation falls away entirely, or a gift whose donor is liable only for intent 
 neither (`jurisdictions.md` §3)?
 
 If it is a gift, the same characterisation brings a donor's revocation for gross ingratitude, which in
-Germany cannot be waived in advance (German civil code sections 530 and 533). France allows revocation
-only in the three cases of article 955 of its civil code (an attempt on the donor's life, serious
-cruelty, offences or insults, or refusal of maintenance), and article 931 requires a gift to be made
-before a notary on pain of nullity, so an un-notarised dedication is unlikely to be a gift there; whether
-French law bars an advance waiver we have not checked. Our reading narrows it further: revocation would
+Germany cannot be waived in advance (German civil code sections 530 and 533). France's article 953
+lists failure of conditions, ingratitude and the birth of children as grounds, with further requirements.
+Article 955's three cases (an attempt on the donor's life, serious cruelty, offences or insults, or refusal
+of maintenance) limit **ingratitude**, not all revocation. Article 960 requires the deed to provide for
+revocation on the birth of a child. The existing Code civil snapshot records these distinctions.
+Article 931's notarial form also has limits: the Cour de cassation upheld a later private instrument
+waiving an annuity clause as an indirect gift outside that formality (20 February 2007, no. 04-16.817;
+`rounds/2026-11-30-fr-indirect-gift-931-exception-snapshot.txt`). That is not a copyright holding.
+Does ACD fall within a form requiring notarisation, an indirect gift, or neither? Absence of notarisation
+alone does not answer it. Whether French law bars an advance waiver remains unchecked. On the
+ingratitude ground, our reading is that revocation would
 reach only the recipient guilty of the ingratitude, not other recipients, and enforcing one's own patent
-in court is not in itself a serious wrong (`jurisdictions.md` §3). In Japan, civil code article 550 lets
+in court is not in itself a serious wrong (`jurisdictions.md` §§3–4). In Japan, civil code article 550 lets
 either party cancel a gift not made in writing, *"ただし、履行の終わった部分については、この限りでない。"*
 (except for the part already performed;
 `rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt`); our reading is that a published text

@@ -2,6 +2,8 @@
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
 last-updated: 2026-12-01
+
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -100,3 +102,7 @@ CDPA s.90(4) の例外に、保護される買主から権原を得る人を戻�
 ## 2026-11-30 のカナダ法の射程
 
 省略していた登録順序・集合著作物・定期刊行物の例外を戻し、最高裁が決めた非独占許諾の方式と、個別の許諾の成立・射程を区別した。公開を actual notice の成立と同一視しない。追加の一次資料の範囲は本文 §8a に示す。
+
+## 2026-11-30 のフランス贈与の射程
+
+法域 §4で撤回事由全体（953 条）と忘恩の類型（955 条）を分け、公証が無いことだけから贈与性を推論しない。間接贈与の一次判例と、ACD の未確認の分類を区別する。
