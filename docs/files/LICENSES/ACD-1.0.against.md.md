@@ -43,6 +43,7 @@ review-responses-boilerplate Q26、jurisdictions.md）を指す。
 - **ライセンス本文は凍結中**（Check 453）。本書は本文に触れず、欠陥を見つけても報告のみ。
 - 不利な事実を後から**減らさない**。反論できるようになっても行は消さず、status を動かす。
 - 索引（`LICENSES/README.md`）掲載は Check 459 が BLOCKING で強制。
+- #153 の英国の人格権の説明は s.87 の各経路を区別する。経路の存在を ACD の有効性や米国との優劣の根拠にしない。
 
 ## Change impact
 

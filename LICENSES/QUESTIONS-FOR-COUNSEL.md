@@ -422,13 +422,15 @@ consent in the licence text to acts that would otherwise infringe them (modifica
 the author's name) operate separately from a covenant not to exercise them? In Japan the integrity
 right is infringed by alteration "against the author's will" (Article 20(1)), which reads as if
 consent removes the infringement rather than the remedy; the United Kingdom provides that the rights
-are not infringed by an act to which the person entitled has consented (CDPA s.87(1)). A waiver there
-must be an instrument in writing signed by the person giving up the right (s.87(2)), which a published
-dedication is not, but s.87(4) keeps *"the general law of contract or estoppel"* for *"an informal
-waiver"* (`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`), so §12.1 and §12.2 rest
-in the United Kingdom on consent, contract or estoppel rather than on a statutory waiver. If that is
-right, consent reaches what a covenant may not: persons who are not party to the covenant, and the
-protection after death (Japan, Article 60). If it is wrong, or if courts refuse a consent given in
+are not infringed by an act to which the person entitled has consented (CDPA s.87(1)). A waiver under
+s.87(2) requires an instrument in writing signed by the person giving up the right. An unsigned
+publication alone does not establish that requirement, but a signed adoption notice, as discussed in
+`ADOPTING.md`, may supply a route that needs examination of the actual instrument. Separately, s.87(4)
+preserves contract and estoppel in relation to informal waivers and other moral-rights transactions
+(`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`); it does not itself establish that
+ACD satisfies the requirements of that general law. Which route applies to §12.1 and §12.2, and on
+what facts? If consent is effective, can it reach what a covenant may not: persons who are not party
+to the covenant, and protection after death (Japan, Article 60)? If courts refuse a consent given in
 advance to unspecified acts (and Article 113(11), on acts prejudicial to honour or reputation, is
 not a right that consent obviously reaches), does adding consent words do harm, for instance by
 inviting the reading that the covenant alone was not meant to suffice? ACD-1.4 adds such a consent

@@ -578,22 +578,20 @@ levy, or royalty** arising from any use of the Work."*
 
 **逆側**: s.29A(5) は、この条により非侵害となる複製を契約で妨げ又は制限する条項を執行できないとする。この保護を ACD の許諾が優越する根拠にはしない。§11.1 は既存の例外を狭めず、許諾を利用できるかと法定例外を利用できるかはそれぞれの要件で確認する。
 
-### 7d. 人格権 —— 放棄には署名が要る。だが**同意には要らない**
+### 7d. 人格権 —— 署名書面の放棄・informal waiver・同意を区別する
 
 > **s.87(1)** *"It is not an infringement of any of the rights conferred by this Chapter to do any
 > act to which the person entitled to the right has **consented**."*
 > **s.87(2)** *"Any of those rights may be **waived by instrument in writing signed by the person**
 > giving up the right."*
 
-**§12.1 を「waiver」として読むと s.87(2) の署名要件に当たる** ——リポジトリに置かれた file は
-署名された instrument ではない。**しかし s.87(1) は「consent」を形式要件なしで認めている。**
+**s.87(2) による waiver には、権利を手放す本人が署名した書面が要る。** 無署名の file を公表しただけではその要件を満たしたとはいえないが、リポジトリでの適用が常に無署名とは限らない。`ADOPTING.md` の任意の署名通知を用いる場合は、実際の署名と取り込まれた放棄の文言を確認する必要がある。**s.87(4) は informal waiver 等に関する契約・禁反言の一般法を排除しない。** したがって s.87(2) を満たさないことだけから、あらゆる放棄が効かないとは結論できない。別に、s.87(1) は権利者が同意した行為を侵害から外し、同項には署名書面の要件がない。
 
 **§12.2 が発動する根拠は s.94 である**（*"The rights conferred by Chapter IV (moral rights) are
 **not assignable**."*・2026-11-01 に原典で確認）—— 英国の人格権は署名書面で放棄できるので
 1.0〜1.3 の §12.2 の *"incapable of waiver"* には当たらず、当たるのは *"inalienable"* である（§5b の米国と同じ形。1.0〜1.3 の §12.2 の引き金の話で、1.4 の §12.2 は T101 で引き金を持たず全法域で働く）。
 
-**§12.2 の不行使の約束は、この consent の形に写る。**
-**米国（VARA）と同じ構図だが、英国のほうが着地が良い** ——**明文の consent 経路がある。**
+**§12.2 の同意として評価される部分には s.87(1)、informal waiver その他の人格権の取引として契約・禁反言が問題となる部分には s.87(4) という別の検討経路がある。** 不行使の約束があるだけで同意も成立するとは扱わず、明文の経路があることから他法域より有効だという優劣も結論しない。
 
 **⚠ 確立しないこと**: §12.1 / §12.2 が英国法上 consent と評価されるかは**我々の読みであって
 助言ではない**（register B1）。s.87(3) は waiver が *"subject to revocation"* とされうるとも定めており、
