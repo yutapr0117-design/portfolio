@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-2.md` §1.242 の一次資料として置く。§2.2（取り消せない）の逆側。
 
+Cowan 氏が拘束力を疑ったのは、自分に対して公言しただけの約束である。ACD については、誰に向けた約束か、受け手が依拠する意思を起草者がどこに示したかを条文から確認できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2003-05-license-discuss-language-question-cowan-promise-observed.txt#L21-L23) · [ACD-1.4 §2.5](../../../../LICENSES/ACD-1.4.txt#L160)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
