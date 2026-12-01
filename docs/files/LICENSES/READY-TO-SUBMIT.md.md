@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READY-TO-SUBMIT.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / docs/architecture/acd-license-rationale.md §5.2
 ---
 
@@ -22,6 +22,9 @@ ACD-1.0 が「**レビュー結果を見たいと思える水準に達した**�
 オーナーは時折リポジトリを見る。`LICENSES/` を開いた時点で状態が分かる場所に置いてある。
 
 ## How
+
+現在の提出対象については、手元へ書き出した EML を `verify_submission_message.py --eml` で照合できる。
+公開 checkout の本文 hash と実 MIME 添付の bytes・宣言を比べるだけで、過去の投稿の検証済み記録や配信の証明にはしない。
 
 判断は勘ではなく、**レンズを変えて読み、発見がゼロになるまで繰り返す**手順で下した。
 発見数の推移（4 → 2 → 1 → 2 → 0）を本文に記録している。使ったレンズの一覧は
