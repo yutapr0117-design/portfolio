@@ -30,8 +30,13 @@ from measure_clause_overlap import _OUTWARD, _XDOC_SKIP, clauses as input_clause
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 # 走査先は外向きの定義から導出する。5 面の決め打ちだった間は、申請日の 1 枚 SUBMISSION-MATERIALS.md も
 # 想定問答も見ておらず、1.3 → 1.4 の 12 件中 11 件が報告に出なかった (2026-11-04 実測)。
-FACES = sorted(p.name for p in (ROOT / "LICENSES").glob("*.md")
-               if _OUTWARD.search(p.name) and not _XDOC_SKIP.search(p.name))
+def outward_faces(root: str | pathlib.Path = ROOT) -> list[str]:
+    """指定した repository の外向きの面。別 root の入口も実行元の一覧で代用しない。"""
+    return sorted(p.name for p in (pathlib.Path(root) / "LICENSES").glob("*.md")
+                  if _OUTWARD.search(p.name) and not _XDOC_SKIP.search(p.name))
+
+
+FACES = outward_faces()
 MIN_LEN = 40
 
 
