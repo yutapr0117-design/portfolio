@@ -21,7 +21,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        行を `|` の見える段落として描く。`against.md` の 325 行のうち表になっていたのは 57 行だった。
   493. **採用者の受け口のリンクが template へ解決すること** (BLOCKING・2026-11-07): `issues/new?template=X` は
        X が無いと GitHub が黙って空の issue 画面へ落とす。委員会が保留の解除に挙げた「使う・関心を示す」の
-       唯一の受け口なので、読み手に見えない形で壊さない。form の必須の鍵も見る。
+       唯一の受け口なので、読み手に見えない形で壊さない。form の必須値と入力欄の基礎構造も見る。
   492. **私信の語の連なりが tree へ戻っていないこと** (BLOCKING・2026-11-07): 第三者との private off-list
        correspondence は本文を公開しない。手の掃引は mirror doc を直して元の script を見落とした。
        本文を持たず hash の一覧だけで、8 語の連なりを見る。
@@ -226,6 +226,7 @@ def run(ctx):
     )
 
     # ── 493. 採用者の受け口のリンクが template へ解決すること (BLOCKING) ───────────────────
+    from _lib_issue_form_schema import issue_form_problems, issue_form_regressions
     _forms493 = ROOT / ".github" / "ISSUE_TEMPLATE"
     _links493 = []
     for _p493 in [ROOT / "README.md", *sorted((ROOT / "LICENSES").glob("*.md"))]:
@@ -233,7 +234,8 @@ def run(ctx):
     _bad493 = [f"{_f} → {_t}" for _f, _t in _links493 if not (_forms493 / _t).is_file()]
     for _t in {_t for _, _t in _links493 if (_forms493 / _t).is_file()}:
         _body493 = (_forms493 / _t).read_text(encoding="utf-8")
-        _bad493 += [f"{_t}: 鍵 {_k} が無い" for _k in ("name", "description", "body") if not re.search(rf"(?m)^{_k}:", _body493)]
+        _bad493 += [f"{_t}: {_why}" for _why in issue_form_problems(_body493)]
+    _bad493 += issue_form_regressions()
     check(
         len(_links493) >= 2 and not _bad493,
         f"Check 493: 採用者の受け口のリンク {len(_links493)} 件が template へ解決する",
