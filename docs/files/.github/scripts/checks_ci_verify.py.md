@@ -26,7 +26,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
-- Check 489 は `_selftest_spdx_xml_syntax.py` で、SPDX XML 名称の属性値、不正構文時の保存前停止、同期判定、凍結 1.0〜1.4 の生成 bytes を照合する。一時入力以外へ保存しない。
+- Check 489 は `_selftest_spdx_xml_syntax.py` で、SPDX XML 名称の属性値、不正構文時の保存前停止、同期判定、凍結5版からの読取生成と既存 XML 2本の bytes を照合する。一時入力以外へ保存しない。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
