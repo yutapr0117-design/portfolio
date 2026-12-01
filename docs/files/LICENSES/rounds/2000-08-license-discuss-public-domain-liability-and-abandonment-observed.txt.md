@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 公有化した作品の免責が作品について行かないこと（`ACD-1.0.against.md` #41）の、読んだ中で最も古い記録と、登録の無い宣言による公有化への法律家の肩書きの文（ACD の §3 と §4.4・B5）である。読みは `ACD-1.0.review-readings.md` §1.191。
 
+この公開メールが提起したのは、二次配布者が免責表示を外し、その後にソフトウェアが故障した場合への懸念である。ACD で通知を残す義務がないことと、通知を受け取らなかった下流者に対する保証免責の効力は、別々に検討する必要がある。 [公開記録の該当発言](../../../../LICENSES/rounds/2000-08-license-discuss-public-domain-liability-and-abandonment-observed.txt#L16-L18) · [ACD-1.4 §13.1](../../../../LICENSES/ACD-1.4.txt#L569)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-12 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。Rod Dixon 氏の通は末尾の引用の始まりで切り、ヘッダにそう書いた。
