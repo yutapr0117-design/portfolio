@@ -20,7 +20,7 @@
 **決められるのは「この結論は、方法を書いた指標では支持されない」ということだけ。**
 
 **比較対象の外部取得は CI で行わない。** Check 489 では既存の起動確認と、外部取得を要しない
-長文差分の自己対照を行う。比較の原文を取得して行う再測定とは区別する。
+長文差分の自己対照と、合成応答を使う取得元の識別子の対照を行う。比較の原文を取得して行う再測定とは区別する。
 
 定義（**この 3 つが、記録が欠いていたもの**）:
   * 文の切れ目 = `[.;:]` の後に空白を挟んで大文字・引用符・開き括弧・`数字.数字`・`数字. ` が来る位置。
@@ -124,6 +124,11 @@ def fetch_peers():
         req = urllib.request.Request(SPDX.format(lid), headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.load(r)
+        # 要求した URL だけでは応答の帰属を確かめたことにならない。
+        # 別 ID の本文を正しい名前のキャッシュへ保存すると、後の比較も誤った名前で続く。
+        if not isinstance(data, dict) or data.get("licenseId") != lid:
+            found = data.get("licenseId") if isinstance(data, dict) else None
+            raise ValueError(f"{lid}: SPDX response identifies {found!r}, not the requested licence")
         if not isinstance(data, dict) or not isinstance(data.get("licenseText"), str) or not data["licenseText"].strip():
             raise ValueError(f"{lid}: SPDX 応答に本文が無い")
         with open(path, "w", encoding="utf-8") as fh:
@@ -155,6 +160,63 @@ def long_sentence_changes(before, after):
     b = Counter(s for s in sentences(after) if len(s.split()) > 45)
     key = lambda item: (-len(item[0].split()), item[0])
     return sorted((a - b).items(), key=key), sorted((b - a).items(), key=key)
+
+
+def source_selftest():
+    """実 --fetch の入出力で、別名の本文が比較表とキャッシュへ入らないことを確かめる。"""
+    import contextlib
+    import io
+    import json
+    import tempfile
+    from unittest.mock import patch
+    cases = (("correct", "correct"), ("different licence", "MIT"), ("missing ID", "missing"),
+             ("null ID", None), ("numeric ID", 2), ("empty ID", ""), ("list ID", ["Apache-2.0"]),
+             ("second wrong", "second"), ("cached", "cached"))
+    failures = []
+    for label, value in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            cache = pathlib.Path(directory)
+            expected = {lid: f"The comparison text for {lid} contains this distinct sentence." for lid in PEERS}
+            if value == "cached":
+                for lid, text in expected.items():
+                    (cache / (lid + ".txt")).write_text(text, encoding="utf-8")
+            calls = []
+
+            def fetch(request, **_kwargs):
+                lid = next(lid for lid in PEERS if request.full_url == SPDX.format(lid))
+                calls.append(lid)
+                data = {"licenseId": lid, "licenseText": expected[lid]}
+                bad_lid = PEERS[1] if value == "second" else PEERS[0]
+                if lid == bad_lid and value not in ("correct", "cached"):
+                    if value == "missing":
+                        del data["licenseId"]
+                    else:
+                        data["licenseId"] = "MIT" if value == "second" else value
+                return io.BytesIO(json.dumps(data).encode("utf-8"))
+
+            out, err, code = io.StringIO(), io.StringIO(), 0
+            with (patch.dict(globals(), CACHE=directory), patch.object(urllib.request, "urlopen", fetch),
+                  patch.object(sys, "argv", [__file__, "--fetch"]),
+                  contextlib.redirect_stdout(out), contextlib.redirect_stderr(err)):
+                try:
+                    main()
+                except SystemExit as exc:
+                    code = exc.code
+            table = "licence" in out.getvalue() and "sents" in out.getvalue()
+            if value in ("correct", "cached"):
+                good = code == 0 and table and all((cache / (lid + ".txt")).read_text(encoding="utf-8") == text
+                                                   for lid, text in expected.items())
+                if value == "cached":
+                    good = good and not calls
+            else:
+                bad_lid = PEERS[1] if value == "second" else PEERS[0]
+                good = code == 2 and not table and not (cache / (bad_lid + ".txt")).exists()
+            if not good:
+                failures.append(label)
+    print(f"SPDX identity controls: {len(cases) - len(failures)}/{len(cases)} passed")
+    if failures:
+        print(failures, file=sys.stderr)
+    return 1 if failures else 0
 
 
 def diff(here):
@@ -190,7 +252,12 @@ def run():
     ap.add_argument("--diff", action="store_true",
                     help="作業中の草案と直前の確定版の差だけを出す (外部 fetch なし)")
     ap.add_argument("--self-test", action="store_true", help="長文差分の対照だけを外部取得なしで実行する")
+    ap.add_argument("--self-test-source", action="store_true", help="取得応答の識別子の対照だけを外部取得なしで実行する")
     args = ap.parse_args()
+    if args.self_test_source:
+        if args.fetch or args.diff:
+            ap.error("--self-test-source cannot be combined with --fetch or --diff")
+        raise SystemExit(source_selftest())
     if args.self_test:
         import doctest
         result = doctest.testmod()
@@ -202,7 +269,10 @@ def run():
         diff(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
         return 0
     if args.fetch:
-        fetch_peers()
+        try:
+            fetch_peers()
+        except ValueError as exc:
+            ap.error(str(exc))
     here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     rows = []
     # 投稿した 1.0、最新の凍結版、作業中の草案を測る。出す版は申請の日に確定する最新版なので、版を決め打ちすると
