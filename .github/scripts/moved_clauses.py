@@ -67,6 +67,10 @@ def load(spec: str | None) -> str:
 
 def clauses(text: str) -> dict[str, str]:
     body = text.split("\n" + RULE + "\n", 1)[-1]
+    numbers = re.findall(r"^  (\d+\.\d+)(?=\s|$)", body, re.M)
+    if len(numbers) != len(set(numbers)):
+        print("Duplicate clause number; cannot compare revisions", file=sys.stderr)
+        sys.exit(2)
     out = {k: " ".join(v.split()) for k, v in
            re.findall(r"(?ms)^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\. [A-Z]|^END OF TERMS|\Z)", body)}
     if not out:
