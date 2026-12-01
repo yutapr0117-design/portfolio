@@ -188,8 +188,7 @@ analysis in this directory, much of which was written against 1.0; this page cit
   is restored word for word at 1.2's §15.6** (errata E25); 1.0's §16.5 (translations) was
   absorbed into 1.2's §16.4, and **1.2's §16.5 is a different clause — the definition of the
   Steward**.
-  **A citation to §1, §15 or §16 has to name the version.** The full map, citation by citation,
-  is in [`ACD-1.2-CHANGELIST.md`](ACD-1.2-CHANGELIST.md).
+  **A citation to §1, §15 or §16 has to name the version.** For a citation carried from the posted 1.0 text into the proposed 1.4 text, use the 1.0 → 1.4 clause table in [`ACD-1.4-CHANGELIST.md`](ACD-1.4-CHANGELIST.md). The [1.2 changelist](ACD-1.2-CHANGELIST.md) records the intermediate numbering.
 
 ## Status
 
