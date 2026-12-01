@@ -81,9 +81,9 @@ processing in your work that is neither data nor an output?
 §8.4 reaches a patent claim *"only where the feature that infringes it results, in whole or in
 part, from the content of the Work; a feature that the Work teaches or embodies is taken so to
 result"*, and says *"That is a question of causation and not of quantity: no threshold of how much of
-the Work was used is imposed."* (ACD-1.3 gave the reason *"because such a threshold would be a condition and Section 10.1 permits none"*; the 1.4 draft replaced it with `since You could not determine whether one had been crossed` and then dropped the reason in trial T80.)
+the Work was used is imposed."* (ACD-1.3 gave the reason *"because such a threshold would be a condition and Section 10.1 permits none"*; the 1.4 draft replaced it with `since You could not determine whether one had been crossed` and then dropped the reason (the §8.4 row of `ACD-1.4-CHANGELIST.md`, trial T80).)
 
-**Why we doubt it.** The clause uses a causal test without a quantity threshold. A builder may know how much of the Work was supplied to its own training run; a downstream user may lack that information. T80 removed the claim that users cannot determine a quantity threshold, so that claim is not a reason to prefer this test. Knowing the input quantity still does not, by itself, establish whether the particular infringing feature results from that input. **The question:** in your experience, can a model
+**Why we doubt it.** The clause uses a causal test without a quantity threshold. A builder may know how much of the Work was supplied to its own training run; a downstream user may lack that information. That change removed the claim that users cannot determine a quantity threshold, so that claim is not a reason to prefer this test. Knowing the input quantity still does not, by itself, establish whether the particular infringing feature results from that input. **The question:** in your experience, can a model
 builder, or a court with expert help, decide that a feature results from particular training
 content? If not, does the second half (*"teaches or embodies"*) do the work on its own?
 
