@@ -62,6 +62,8 @@ python3 .github/scripts/measure_list_verbosity.py --self-test
 - **公開アーカイブの取得・実測は CI には入れない（意図的）。** 公開アーカイブの取得が要り、CLAUDE.md §7 が「自動監視は CI に
   入れない」と定めている。`verify_dossier_quotations.py` / `measure_clause_clarity.py` と同じ扱い。
 - 差出人の合成対照 `--self-test` は外部取得をせず、Check 489 で毎回実行する。紛らわしい別アドレス、同じ表示名、符号化表示名、折り返し、表示名の変更、複数アドレスを含む。
+- **実アーカイブの計測は CI には入れない（意図的）。** 公開アーカイブの取得が要り、CLAUDE.md §7 が「自動監視は CI に
+  入れない」と定めている。`verify_dossier_quotations.py` / `measure_clause_clarity.py` と同じ扱い。引用除外の合成対照だけを Check 489 で回す。
 - **窓を変えたら結果も変わる。** 既定は 2026-07〜09 で、§1.85 の数はその窓のものである。
   **別の窓の数を §1.85 の数として引かないこと。**
 - 署名の `-- ` 区切りは末尾の空白を落とす前に判定する。`next part` が本文の先頭にある通は inbox と prose が0となり、展開された量は attached に残る。通常の本文中のハイフンを区切りとはしない。
@@ -84,3 +86,5 @@ python3 .github/scripts/measure_list_verbosity.py --self-test
   片方だけを出すのは、この道具が防ぐために在る失敗そのものである。
 - **監査人**: 再現できる。取得元は pipermail の月次 mbox、切り分けは docstring の表のとおり。
 - **第三者**: アーカイブは公開されている。同じコマンドで同じ数が出る。
+
+prose の引用除外は `census_decision_statements.own_text()` と共有する。パイプ引用、長い `wrote:` 帰属行、Outlook の引用ブロックを本人の散文へ数えず、行間の本人返信と行中のパイプは保持する。delivered と inbox は引用込みの見える量なので、この除外を適用しない。`--self-test-voices` は一時mboxの9条件を実計測し、Check 489 が CI で実行する。実アーカイブの再測定や過去の表の更新は行わない。

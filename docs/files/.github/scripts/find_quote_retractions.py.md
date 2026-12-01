@@ -28,6 +28,8 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/find_quote_ret
 `--concessions` は鏡像で、`against.md` が引く発言のあとに同じ人が述べた支持や譲歩を出す。不利な側だけ後続を読むと、有利な記録を落とす向きに偏るためである。語が一般的なので誤検出は多い。
 
 月次アーカイブが要る。無ければ `verify_dossier_quotations.py --fetch` で同じ場所へ取る。
+原発言の照合と後続の候補語の検索は、共通の `census_decision_statements.own_text()` が残す本人の文で行う。
+`>`・`|` の引用行、Outlook の Original Message 以降、添付にある別人の撤回・譲歩を外側の送り手へ付けない。
 
 件名の MIME 符号化を復号してから、返信の接頭辞とメーリングリストのタグを除いて束ねる。日付は時差を捨てず UTC へ換算し、前後関係と 45 日の窓を同じ時刻基準で照らす。出力の時刻も UTC。時差の無い Date は census と同じ UTC 扱いで、読めない日付は候補の前後関係に使わない。
 `python3 -m doctest .github/scripts/find_quote_retractions.py` で Base64・Q 符号化の件名、返信、正負の時差、時差無し、不正日付を対照できる。
@@ -40,6 +42,7 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/find_quote_ret
 - `--self-test` は件名・日時の doctest と、一時 mbox を使う時差逆転・45 日境界・不明日付の 6 対照を取得なしで実行する。Check 489 に接続し、日時の表現範囲を越える Date も未解決として扱う。
 
 - **Check ではない。** アーカイブの取得が要るので CI に入れない。
+- 実取得を伴う探索はCIに入れず、`--self-test-voices` の一時mbox10対照を Check 489 から実行する。本人の撤回・譲歩と行間返信を保持し、引用だけの原発言は未解決に残す。
 - **出すのは候補である。** 撤回かどうかは人が読んで決める（"correct me if I am wrong" のような言い回しも拾う）。
 - **出なかったことは撤回が無かった証拠ではない。** 解決できない引用（アーカイブ以外の出典や省略の多い引用）、別のスレッドでの訂正、語の一覧に無い言い方は見ていない。解決できなかった件数を必ず出す。
 

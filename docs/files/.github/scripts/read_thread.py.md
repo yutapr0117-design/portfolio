@@ -9,8 +9,9 @@ canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/AS-OF.md
 
 ## What
 
-census の会話 1 本（`--start` は会話の始まりの日付、`--subject` は件名）を、引用（`>` の行と Outlook の
-"-----Original Message-----" 以降）と署名を除いて時刻順に出す。決める側の差出人には ★ を付ける。
+census の会話 1 本（`--start` は会話の始まりの日付、`--subject` は件名）を、引用と署名を除いて時刻順に出す。
+引用の境界は共通の `census_decision_statements.own_text()` に従い、`>`・`|` の行、帰属の `wrote:` 行、
+Outlook の Original Message 以降、添付を除く。決める側の差出人には ★ を付ける。
 `--deciders-only` は決める側の通と最初の通だけ、`--max-words` は 1 通の語数の上限。
 末尾には選ばれた会話の完全な件名と、実際に表示した本文の語数を出す。`--max-words` は1以上を必要とする。
 
@@ -27,6 +28,8 @@ census の会話 1 本（`--start` は会話の始まりの日付、`--subject` 
 複数候補や照合語の無い件名では STOP し、先に見つかった別の会話を黙って表示しない。
 アーカイブの写しは `DOSSIER_ARCHIVE_CACHE`。実アーカイブを読む処理は CI に入れない（入力は手元の写し）。
 会話の選択は、完全一致・一意の省略・同日複数候補・別の日・空の照合語の対照を Check 498 で毎回検査する。
+本人の本文の表示も同じ Check 498 で10対照を検査する。パイプ引用や長い帰属行を残さず、行間の本人返信、
+通常本文と行中のパイプを保持し、表示用の署名・`writes:` 行の除外を保つ。
 
 ## Constraints
 
