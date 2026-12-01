@@ -447,11 +447,16 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 
 > **English:**
 >
-> Section 8.1 does not travel down a chain. It is granted by the Dedicator
-> directly to "You", and Section 1.4 (Section 1.6 in ACD-1.4) defines "You" as any person exercising
-> permissions under the Dedication; no recipient holds the patent licence
-> through a predecessor's licence, so no link in a chain can fail and take the
-> grant with it.
+> Section 8.1 gives a direct grant from the Dedicator to "You", defined in Section
+> 1.4 (Section 1.6 in ACD-1.4). A recipient relying on that grant need not derive it
+> from each intermediary's licence. That does not exclude other routes: Section
+> 8.1 expressly makes the licence sublicensable and transferable, and Section
+> 8.4 grants on its terms. A recipient relying on a sublicense or transfer must
+> identify the grantor's authority and the scope of that instrument. Those facts
+> are distinct from the existence and scope of the Dedicator's direct ACD grant.
+> Section 4.6 preserves what this Dedication gives a recipient even where an
+> intermediary distributes under its own terms; it does not prove that any
+> separate sublicense or transfer was authorised.
 >
 > What a recipient does have to show, if challenged, is a fact: that the
 > infringement alleged is "caused by subject matter contained in the Work as
@@ -465,6 +470,29 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > state truthfully where the Work came from.
 >
 > Mr Landley's description — that a patent grant with no attribution is close to abandoning the patent as against anyone practising the Work — is, as to effect, accurate for the claims and acts that §§8.1 and 8.4 reach, and it is the intended effect. ACD-1.4 §8.3 limits coverage to the acts those sections describe; the same patent can contain a claim, or cover an act, outside those grants, so the comparison to abandonment holds only within that boundary. He offers it as a reason not to want the combination; that is a judgement I do not ask anyone to share.
+
+**Q. 特許を許すには、まずプロジェクトへ差分を提出する必要があるのではないか。寄与者と Dedicator は別なのか。**
+
+> **English (ACD-1.4; the distinction also matters to the 1.0 record):**
+>
+> "Dedicator" and "contributor" are not mutually exclusive roles. Under Section
+> 2.6, the person making a qualifying Contribution becomes a Dedicator as to it,
+> unless that person states otherwise at submission. Sections 1.4, 2.7 and 8.5
+> still limit what that person can give; accepting a patch is not evidence that
+> its submitter owns every patent the combined project might practise.
+>
+> A contribution is not the only route. A rightsholder can apply the Dedication
+> to material of its own under Section 16.3 without first submitting a patch to
+> someone else's project. Conversely, merely receiving or using a Work does not
+> make the recipient a Dedicator or cause its own patents to be licensed. For
+> each asserted grant, identify who applied the text, to what material, in what
+> capacity, and which claims and acts Sections 8.1 and 8.4 actually reach.
+>
+> ACD-1.0 Section 2.6 also makes a contributor a Dedicator as to the Contribution.
+> Its text therefore never supported dismissing this question on the ground
+> that Section 8.1 grants patents "by the Dedicator, not by contributors".
+
+**2026-12-01 訂正**: `against-2.md` #276 (c) の二分と、この問答の「どの受領者も前の者の許諾を通じて特許許諾を持たない」という断定を改めた。直接の許諾が中間の許諾の鎖を要しないこと、サブライセンス・移転も許されること、寄与者もその寄与の Dedicator になりうることを分ける。いずれの経路も、特定の請求項への許諾や権限の立証を省く理由にはならない。寄与と元のプロジェクトの組合せの請求項が届くかという既存の問い（errata E95）も残る。
 
 **Q. 特許の gap なら、0BSD に別個の特許許諾を足せば済む。新しいライセンスは要らないのではないか。**
 
