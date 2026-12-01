@@ -260,6 +260,73 @@ def attribution_range_selftest_errors() -> list[str]:
     return problems
 
 
+def comparison_argument_errors(root):
+    """両 drift CLI が指定した比較元を保ち、余分・不正な引数で測定結果を出さない。"""
+    cases = (("default", [], 0, "1.0"), ("one source", ["1.4"], 0, "1.4"),
+             ("same version", ["1.4", "1.4"], 0, "1.4"),
+             ("ignored third", ["1.4", "1.4", "1.0"], 2, None),
+             ("unknown option", ["--unknown"], 2, None),
+             ("unknown target", ["1.4", "--unknown"], 2, None),
+             ("partial version", ["1.4suffix"], 2, None),
+             ("empty argument", [""], 2, None), ("help", ["--help"], 0, None))
+    bad = []
+    for name in ("measure_quote_drift.py", "measure_citation_drift.py"):
+        for label, arguments, expected, source in cases:
+            result = subprocess.run([sys.executable, str(root / ".github" / "scripts" / name), *arguments],
+                                    cwd=root, text=True, capture_output=True, timeout=30,
+                                    env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+            first = (result.stdout.splitlines() or [""])[0]
+            good = result.returncode == expected
+            if source:
+                good &= bool(re.search(r"^外向きの .*ACD-" + re.escape(source) + r" の", first))
+            elif expected:
+                good &= not result.stdout and bool(result.stderr)
+            if label == "same version":
+                good &= ("そのうち ACD-1.4 の本文に無いもの: 0" in result.stdout if name == "measure_quote_drift.py"
+                         else "番号は在るが本文が変わっている : 0 件" in result.stdout)
+            if not good:
+                bad.append(f"{name}: {label} (exit {result.returncode})")
+    return bad
+
+
+def submission_argument_errors():
+    """実 main の入力解釈だけを検査する。合成 gate は正式な投稿・読了の代わりにしない。"""
+    import contextlib
+    import io
+    from unittest.mock import patch
+    import submission_gate
+    import _lib_git_guard
+    cases = (("valid", ["ACD-1.4"], [], 0), ("valid blocked", ["ACD-1.4"], ["fixture pending"], 1),
+             ("empty", [], [], 2), ("unknown", ["--unknown"], [], 2),
+             ("trailing flag", ["ACD-1.4", "--unknown"], [], 2),
+             ("leading flag", ["--unknown", "ACD-1.4"], [], 2),
+             ("second malformed version", ["ACD-1.4", "ACD-1.5x"], [], 2),
+             ("trailing word", ["ACD-1.4", "comment"], [], 2),
+             ("second valid version", ["ACD-1.4", "ACD-1.5"], [], 2),
+             ("malformed only", ["ACD-1.4x"], [], 2))
+    bad = []
+    for label, arguments, problems, expected in cases:
+        calls, guards = [], []
+        output, error = io.StringIO(), io.StringIO()
+
+        def gate(version):
+            calls.append(version)
+            return problems
+
+        with (patch.object(submission_gate, "gate", gate),
+              patch.object(_lib_git_guard, "require_unambiguous_origin", lambda: guards.append(True)),
+              contextlib.redirect_stdout(output), contextlib.redirect_stderr(error)):
+            result = submission_gate.main(arguments)
+        good = result == expected
+        if expected == 2:
+            good &= not calls and not guards and not output.getvalue() and bool(error.getvalue())
+        else:
+            good &= calls == ["ACD-1.4"] and guards == [True]
+        if not good:
+            bad.append(f"submission arguments: {label} (exit {result})")
+    return bad
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -682,7 +749,8 @@ def run(ctx):
         (["_lib_draft_counts.py", "--self-test"], r"changelist cost self-test: [1-9]\d* passed"),
         (["_lib_quotation_faces.py", "--self-test"], r"self-test: 30 / 30 case-source boundary checks passed"),
     )
-    _bad489 = [f"measure_quote_drift.py: 外向きの走査先に {_face489} が無い"
+    _bad489 = comparison_argument_errors(ROOT) + submission_argument_errors()
+    _bad489 += [f"measure_quote_drift.py: 外向きの走査先に {_face489} が無い"
                for _face489 in ("FAQ.md", "SUBMISSION-MATERIALS.md") if _face489 not in _mqd489.FACES]
     from _lib_quotation_faces import declaration_boundary_selftest_errors
     _bad489.extend(declaration_boundary_selftest_errors())

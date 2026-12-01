@@ -14,6 +14,7 @@
 
 使い方:
     python3 .github/scripts/measure_citation_drift.py            # 1.0 → 現行草案
+    python3 .github/scripts/measure_citation_drift.py 1.4        # 比較元 1.4 → 現行草案
     python3 .github/scripts/measure_citation_drift.py 1.0 1.1    # 版を指定
 
 条を引く行の一覧は `prepare_version_freeze.py --report` が `cited_lines()` を使って出す。
@@ -26,7 +27,7 @@ import pathlib
 import re
 import sys
 
-from measure_quote_drift import FACES, _current_draft_version, names_version
+from measure_quote_drift import FACES, comparison_versions, names_version
 from measure_section4c import internal_references
 from moved_clauses import clauses as split_clauses
 
@@ -152,7 +153,11 @@ def main() -> int:
         result = doctest.testmod()
         print(f"self-test: {result.attempted - result.failed} passed")
         return 1 if result.failed else 0
-    a_ver, b_ver = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else ("1.0", _current_draft_version())
+    try:
+        a_ver, b_ver = comparison_versions(sys.argv[1:])
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     a, b = clauses(a_ver), clauses(b_ver)
     cited: dict[str, set[str]] = collections.defaultdict(set)
     for f in FACES:
