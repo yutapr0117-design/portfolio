@@ -2,7 +2,6 @@
 file: LICENSES/ACD-1.0.against.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
 last-updated: 2026-12-01
-
 last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/READY-TO-SUBMIT.md / LICENSES/REVIEWERS.md
 ---
@@ -55,3 +54,7 @@ review-responses-boilerplate Q26、jurisdictions.md）を指す。
 - **審査者**: ここに無い不利な事実を見つけたら、それは我々の網羅の失敗なので指摘してほしい。
 - **監査人**: 自分に不利な事実を先に、しかも反論を付けずに並べるという方針が、実際の文書
   構造としてどう見えるかの実例。
+
+## 2026-11-30 — Qimonda の判決射程
+
+Qimonda が ACD の放棄と管財人の拘束を裏づけるという #178 の説明を修正した。E5/E30 の文言の修復という CLOSED の範囲を保ち、法的効力まで解決済みとは扱わない。
