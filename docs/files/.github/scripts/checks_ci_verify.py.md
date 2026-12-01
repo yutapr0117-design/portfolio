@@ -141,6 +141,7 @@ Check489はgap比較の手読本文hashの対照も実行する。同じIDの本
 Check 489 は `measure_law_coverage.law_withdrawal_selftest_errors()` で、取り下げ済みの法源を対応済みに数えないこと、理由中に有効とする条は残すこと、別版の取り下げを同じ番号だけで当てないことを確認する。
 
 - Check 489 は `measure_clause_clarity.py --self-test` の10例を外部取得なしで実行する。長文の同文重複の追加・削除、同数維持、長文同士の変更、短文、表示順を確かめ、集合化による差分の脱落を防ぐ。
+- Check 489 は `measure_clause_clarity.py --self-test-source` の9対照を実行し、SPDX 応答の別 ID を要求したライセンス名の本文として保存・比較しないことを確かめる。ネットワーク取得はしない。
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
