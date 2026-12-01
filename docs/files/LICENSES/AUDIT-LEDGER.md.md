@@ -1,7 +1,7 @@
 ---
 file: LICENSES/AUDIT-LEDGER.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-03
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/BLIND-SPOTS.md / .github/scripts/verify_dossier_quotations.py
 ---
 
@@ -28,6 +28,7 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/BLIND-SPOTS.md / .github/s
 
 ## Constraints
 
+- OSI の正式審査中の差し替え禁止と、プロジェクトの永久凍結を区別する。再提出へまとめるのは採用したい変更であり、提案全ての採用義務ではない。
 - **「未確認」は「誤り」ではない。** 我々自身の文の強調と、未取得の月が混じる。**分類してから数える。**
 - **アーカイブ全月を `rounds/` へ入れない。** 無改変保存の場所を「読んだものの置き場」に変えると、
   **「相手が我々に何を言ったか」の記録という性質が壊れる**（Check 465 の在庫申告も無意味になる）。

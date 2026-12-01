@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVISION-PROTOCOL.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-04
+last-updated: 2026-12-01
 canonical-ref: LICENSES/FROZEN.md / LICENSES/ACD-1.0.discussion-log.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -36,6 +36,7 @@ OSI 承認までを**複数ラウンドの長期戦**として回すための手
 
 ## Constraints
 
+- OSI の正式審査中の差し替え禁止と、プロジェクトの永久凍結を区別する。再提出へまとめるのは採用したい変更であり、提案全ての採用義務ではない。
 - **凍結中の file は `FROZEN.md` の FREEZE-DATA が列挙する**（Check 453）。本書は手順を定めるだけで本文に触れない。
 - 受領文の保存先は `LICENSES/rounds/`（2026-08-26 の送信文を置いた日から存在する。在庫は `rounds/README.md` が持ち、Check 465 が実 file と照合する）。旧文は「まだ存在しない」と述べたまま残っていた（2026-11-04 訂正）。
 - venue の記述は `FROZEN.md` の VENUE-DATA が単一ソース（Check 458）。

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -47,6 +47,7 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイ
 
 ## Constraints
 
+- OSI の正式審査中の差し替え禁止と、プロジェクトの永久凍結を区別する。再提出へまとめるのは採用したい変更であり、提案全ての採用義務ではない。
 - **`§1.xx` は 4 → 5 file に分かれた共有採番である。** 新しい節を足すときは
   **その番号がどの file にも無いことを導出して確かめる**（**Check 471 face (f)** が新しい衝突を
   BLOCKING で禁じる。既存の §1.67 / §1.68 / §1.69 は grandfather）。
