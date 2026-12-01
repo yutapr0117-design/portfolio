@@ -28,9 +28,9 @@ ACD の草案と試作文について、条の重複と「効果を運ぶ語」�
 ## How
 
 ```
-python3 .github/scripts/measure_clause_overlap.py LICENSES/ACD-1.4-DRAFT.txt
-python3 .github/scripts/measure_clause_overlap.py --min 8 LICENSES/ACD-1.4-DRAFT.txt
-python3 .github/scripts/measure_clause_overlap.py --compare LICENSES/ACD-1.4-DRAFT.txt <試作>
+python3 .github/scripts/measure_clause_overlap.py LICENSES/ACD-1.5-DRAFT.txt
+python3 .github/scripts/measure_clause_overlap.py --min 8 LICENSES/ACD-1.5-DRAFT.txt
+python3 .github/scripts/measure_clause_overlap.py --compare LICENSES/ACD-1.5-DRAFT.txt <試作>
 python3 .github/scripts/measure_clause_overlap.py --guard <試作>          # 468u の目印（効果を運ぶ句）が残っているか・468r の状態の語が無いか
 python3 .github/scripts/measure_clause_overlap.py --uses <草案> Work "Computational Use"   # 定義語を使う条と回数
 python3 -m doctest .github/scripts/measure_clause_overlap.py   # 節見出し・後書き・実際の条文変更の対照
@@ -81,3 +81,5 @@ python3 -m doctest .github/scripts/measure_clause_overlap.py   # 節見出し・
 **`--it-subject` と言い換えの段の機能語（2026-11-12・portfolio-aa の T60）**: `--it-subject DRAFT` は、主語が条や文書（Section N / This Section / This Dedication / Nothing in …）の文の中の *it / its* を全数出す（文の主語と違うもの —— Dedicator や Work —— を指す *it* の型）。1.4 草案で 14 件（T60 を当てると 11 件）。代名詞を解いた言い換えの段は、代名詞の直前が機能語（*which / that / with* など）のとき当てない（T60 の *through which it* で 25 件の雑音が出た。T56 の 2 件は残る）。
 
 **2026-12-01・最小一致語数:** `--min N` は1以上の整数だけを受理する（既定6）。0以下・非整数・値の欠落は本文を読む前にexit 2で停止する。0語の空列を全ての条に共通する句として扱い、無関係な条に重複を作る経路を閉じる。正の整数表記（`1`・`06`・`+8`）と既定の出力を保ち、`--min-self-test` を Check 489 から実行する。
+
+**使用例の入力（2026-12-01）:** 上の例は現在の作業草案1.5を測る。確定版1.4を測る場合は `LICENSES/ACD-1.4.txt` を渡す。`ACD-1.4-DRAFT.txt` は本文ではなく、凍結後の案内だけを置くpointerである。`<試作>` は実際の試作本文のパスへ置き換え、同じ版の本文を比較する。0条の案内を入力して得た0件を、重複や変更がない証拠にしない。
