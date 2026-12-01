@@ -18,6 +18,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 
 ## How
 
+§1.472 の英語の理由要約の不足は、観測日を残した追記で REVIEWERS の対照表へ接続する。要約の作成と外部への投稿・審査の完了を区別する。
+
 節の形は `review-readings-2.md` と同じ。読了は `record_read.py`（論点の無い会話は `--log-only`・`--start` は census の
 会話の始まりの日付で、違えば道具が止まる）。register・against・errata に効く点は読んだ人が自分で書く（against の新しい行は
 `against-2.md` の末尾へ）。本文への種は 1c へ送る。
