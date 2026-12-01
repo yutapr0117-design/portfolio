@@ -364,14 +364,59 @@ def _self_test_trials() -> None:
     print(f"trial self-test: {len(cases)} passed")
 
 
+def advisory_warning(line: str) -> tuple[str, str] | None:
+    """完了済み報告の annotation を、ラベルの文字種で落とさずに読む。
+
+    区切りは producer の最初の ': '。ラベル内の中黒等は内容であり、区切りではない。
+
+    >>> advisory_warning('  ::warning::Check 503 (日付つきの追記・ADVISORY): 英語の行に §1.70 が無い')
+    ('Check 503 (日付つきの追記・ADVISORY)', '英語の行に §1.70 が無い')
+    >>> advisory_warning('  ::warning::Check 470d (ADVISORY・逆側): missing reverse reference')
+    ('Check 470d (ADVISORY・逆側)', 'missing reverse reference')
+    >>> advisory_warning('::warning::Check 470 (問いの引用・ADVISORY): 引用を読む')
+    ('Check 470 (問いの引用・ADVISORY)', '引用を読む')
+    >>> advisory_warning('::warning::Check 499 (ADVISORY): review needed')
+    ('Check 499', 'review needed')
+    >>> advisory_warning('::warning::Check 470d: missing: §1.70: source')
+    ('Check 470d', 'missing: §1.70: source')
+    >>> advisory_warning('::warning::Check 503 (日付/引用—候補): [B1] | §1.70')
+    ('Check 503 (日付/引用—候補)', '[B1] | §1.70')
+    >>> advisory_warning('::warning::Check 499: review needed')
+    ('Check 499', 'review needed')
+    >>> advisory_warning('WARNING: Check 503: intermediate output') is None
+    True
+    >>> advisory_warning('  ::error::Check 503: blocking error') is None
+    True
+    >>> advisory_warning('Repository consistency check passed — all invariants hold.') is None
+    True
+    >>> advisory_warning('  ::warning::Check 503 missing delimiter')
+    Traceback (most recent call last):
+        ...
+    RuntimeError: consistency の warning annotation を読めない: Check 503 missing delimiter
+    >>> advisory_warning('  ::warning::Check 503: ')
+    Traceback (most recent call last):
+        ...
+    RuntimeError: consistency の warning annotation を読めない: Check 503:
+    """
+    line = line.lstrip()
+    if not line.startswith('::warning::'):
+        return None
+    annotation = line[len('::warning::'):]
+    label, delimiter, message = annotation.partition(': ')
+    if not delimiter or not label.startswith('Check ') or not message.strip():
+        raise RuntimeError(f"consistency の warning annotation を読めない: {annotation.rstrip()}")
+    return label.removesuffix(' (ADVISORY)'), message
+
+
 def advisory_items() -> list[tuple[str, str, str, str]]:
     output = checked_output('check_repository_consistency.py', report=True)
     seen, out = set(), []
     for ln in output.splitlines():
-        m = re.match(r"\s*::warning::(Check [\w ()]+?)(?: \(ADVISORY\))?: (.*)$", ln)
-        if m and m.group(2) not in seen:
-            seen.add(m.group(2))
-            out.append((m.group(1), "ADVISORY", m.group(2)[:110], "9b"))
+        warning = advisory_warning(ln)
+        if warning and warning[1] not in seen:
+            label, message = warning
+            seen.add(message)
+            out.append((label, "ADVISORY", message[:110], "9b"))
     return out
 
 
@@ -398,6 +443,11 @@ def table(title: str, rows: list[tuple[str, str, str, str]]) -> None:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ['--self-test-advisory']:
+        import doctest
+        result = doctest.testmod()
+        print(f"self-test: {result.attempted - result.failed} passed; {result.failed} failed")
+        return 1 if result.failed else 0
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
