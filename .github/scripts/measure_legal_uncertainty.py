@@ -277,31 +277,11 @@ def trial_closed(status: str) -> bool:
                              r"\s*(?:[（(][^）)]*[）)])?\s*", status))
 
 
-def section19() -> tuple[Counter, list[str]]:
-    """§19 (ACD-1.4-UNIQUE-READING.md・本文の語が 2 通り以上に読める所・2026-11-18 のオーナーの依頼「法的解釈が一意に定まるように」) の行を数える。
-    行の形 (2f の案で 5 人が決めた): `- §x.y | 別の読み: … | 一意 / 試作 Tnn / 法の側 | 根拠: …`。
-      一意   —— 他の条か文の構造が一方に閉じている。根拠に閉じている条 (§N.M)・本文の引用・文の構造のどれかを書く
-      試作   —— 語を変えれば定まる。T 番号を書き、分類欄に、本文に入ったら「Tnn で入った」、退けたら「Tnn を退けた」と書く (開いている ② に当たる)
-      法の側 —— 語では定まらず法が決める。根拠に問い N か §18 の行か jurisdictions を名指す
-    返り値: (数, 直すべき行)。"""
-    # 2026-11-18 に THIRD から ACD-1.4-UNIQUE-READING.md へ移した (5 人が同じ末尾に足して衝突が続いたため)。草案の版が上がれば
-    #   ACD-N.M-UNIQUE-READING.md を読む
-    f19 = sorted(L.glob("ACD-1.*-UNIQUE-READING.md"))
-    t = f19[-1].read_text(encoding="utf-8") if f19 else ""
-    s19 = re.search(r"^## (?:§)?19[ .].*?(?=^## (?:§)?\d+[ .]|\Z)", t, re.M | re.S)
+def reading_rows(text: str) -> tuple[Counter, list[str]]:
+    """一つの版の §19 を同じ行の語法・根拠の記載形式で読む。版の選択や草案の計測はしない。"""
+    section = re.search(r"^## (?:§)?19[ .].*?(?=^## (?:§)?\d+[ .]|\Z)", text, re.M | re.S)
+    body19 = section.group(0) if section else ""
     c, bad = Counter(), []
-    body19 = s19.group(0) if s19 else ""
-    # 行の無い条 (2026-11-19・2f の依頼): 草案の条のうち §19 のどの行も名指さないもの。「全条を見た」を数で言うため。行の頭の §x.y と、
-    #   行の頭で並べた条 (「§16.3・§16.6」) を数える
-    seen = set()
-    for hm in re.finditer(r"^- (§[^|]+?) \|", body19, re.M):
-        seen |= set(re.findall(r"(\d+\.\d+)", re.sub(r"（[^）]*）|\([^)]*\)", "", hm.group(1))))  # 「（1.0 では §1.2）」は数えない
-    drafts = [p for p in sorted(L.glob("ACD-1.*-DRAFT.txt")) if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
-    if drafts:
-        dbody = drafts[0].read_text(encoding="utf-8").split("-" * 80, 1)[-1]
-        allc = sorted(set(re.findall(r"^  (\d+\.\d+) ", dbody, re.M)), key=lambda x: tuple(map(int, x.split("."))))
-        MISSING19[:] = [x for x in allc if x not in seen]
-        c["条"] = len(allc)
     # 行の形に合わない "- §" の行は黙って落とさず直すべき行に出す (2026-11-19・50: 分類の欄の太字 "**試作 T112 で入った**"、
     #   "別の読み（…）:"・"根拠（…）:" の行 6 つが数えられず、開いている試作 3 が 0 に見えて合格の線が偽に満たされていた)
     for line in re.findall(r"^- §.*$", body19, re.M):
@@ -324,6 +304,47 @@ def section19() -> tuple[Counter, list[str]]:
                 c["試作で開いている"] += 1
         if kind == "法の側" and not re.search(r"問い ?\d+|§18|jurisdictions|法律家", why):
             bad.append(f"§{m.group(1)}: 法の側 だが行き先 (問い N / §18 / jurisdictions) が無い")
+    return c, bad
+
+
+def submission_reading(version: str, lic: Path) -> tuple[Counter, list[str]]:
+    """提出対象の版の台帳を検証する。新しい草案の台帳で代用しない。"""
+    path = lic / f"{version}-UNIQUE-READING.md"
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        return Counter(), [f"{path.name}: 読めない ({exc})"]
+    counts, bad = reading_rows(text)
+    if not counts["行"]:
+        bad.append("§19 の行を読めない。台帳・見出し・行の語法を確かめる")
+    return counts, [f"{path.name}: {item}" for item in bad]
+
+
+def section19() -> tuple[Counter, list[str]]:
+    """§19 (ACD-1.4-UNIQUE-READING.md・本文の語が 2 通り以上に読める所・2026-11-18 のオーナーの依頼「法的解釈が一意に定まるように」) の行を数える。
+    行の形 (2f の案で 5 人が決めた): `- §x.y | 別の読み: … | 一意 / 試作 Tnn / 法の側 | 根拠: …`。
+      一意   —— 他の条か文の構造が一方に閉じている。根拠に閉じている条 (§N.M)・本文の引用・文の構造のどれかを書く
+      試作   —— 語を変えれば定まる。T 番号を書き、分類欄に、本文に入ったら「Tnn で入った」、退けたら「Tnn を退けた」と書く (開いている ② に当たる)
+      法の側 —— 語では定まらず法が決める。根拠に問い N か §18 の行か jurisdictions を名指す
+    返り値: (数, 直すべき行)。"""
+    # 2026-11-18 に THIRD から ACD-1.4-UNIQUE-READING.md へ移した (5 人が同じ末尾に足して衝突が続いたため)。草案の版が上がれば
+    #   ACD-N.M-UNIQUE-READING.md を読む
+    f19 = sorted(L.glob("ACD-1.*-UNIQUE-READING.md"))
+    t = f19[-1].read_text(encoding="utf-8") if f19 else ""
+    s19 = re.search(r"^## (?:§)?19[ .].*?(?=^## (?:§)?\d+[ .]|\Z)", t, re.M | re.S)
+    c, bad = reading_rows(t)
+    body19 = s19.group(0) if s19 else ""
+    # 行の無い条 (2026-11-19・2f の依頼): 草案の条のうち §19 のどの行も名指さないもの。「全条を見た」を数で言うため。行の頭の §x.y と、
+    #   行の頭で並べた条 (「§16.3・§16.6」) を数える
+    seen = set()
+    for hm in re.finditer(r"^- (§[^|]+?) \|", body19, re.M):
+        seen |= set(re.findall(r"(\d+\.\d+)", re.sub(r"（[^）]*）|\([^)]*\)", "", hm.group(1))))  # 「（1.0 では §1.2）」は数えない
+    drafts = [p for p in sorted(L.glob("ACD-1.*-DRAFT.txt")) if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
+    if drafts:
+        dbody = drafts[0].read_text(encoding="utf-8").split("-" * 80, 1)[-1]
+        allc = sorted(set(re.findall(r"^  (\d+\.\d+) ", dbody, re.M)), key=lambda x: tuple(map(int, x.split("."))))
+        MISSING19[:] = [x for x in allc if x not in seen]
+        c["条"] = len(allc)
     return c, bad
 
 
@@ -423,7 +444,64 @@ def trial_state_errors() -> list[str]:
     return bad
 
 
+def submission_reading_self_test() -> tuple[int, list[str]]:
+    """実際の提出 Check に壊れた現申請版と正しい草案を同時に見せる対照。"""
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    import checks_license_submission as checks
+
+    marker = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->",
+                       (L / "ACD-1.0.submission.md").read_text(encoding="utf-8"))
+    if not marker:
+        return 0, ["self-test: 提出対象がない"]
+    target = L / f"{marker.group(1)}-UNIQUE-READING.md"
+    other = next((p for p in sorted(L.glob("ACD-1.*-UNIQUE-READING.md")) if p != target), None)
+    if other is None:
+        return 0, ["self-test: 版の取り違えを検査する別の台帳がない"]
+    row = "- §1.1 | 別の読み: 試験の読み | 一意 | 根拠: §1.1 の語。\n"
+    heading = "## 19. Synthetic reading\n"
+    cases = [
+        ("current", target, None, True),
+        ("reason-delimiter", target, heading + row.replace("| 根拠:", "| 根拠（訂正）:"), False),
+        ("missing-heading", target, row, False),
+        ("empty", target, heading, False),
+        ("missing-file", target, FileNotFoundError("synthetic missing ledger"), False),
+        ("unknown-class", target, heading + row.replace("| 一意 |", "| 未判定 |"), False),
+        ("missing-destination", target, heading + row.replace("| 一意 |", "| 法の側 |"), False),
+        ("open-trial", target, heading + "- §1.1 | 別の読み: 未決 | 試作 T999 | 根拠: §1.1 は未決。\n", True),
+        ("other-version", other, heading + row.replace("| 根拠:", "| 根拠（訂正）:"), True),
+    ]
+    original_read = Path.read_text
+    bad = []
+    class Checked(Exception):
+        pass
+    for name, watched, value, expected in cases:
+        observed = []
+        def read(path, *args, **kwargs):
+            if path == watched and value is not None:
+                if isinstance(value, OSError):
+                    raise value
+                return value
+            return original_read(path, *args, **kwargs)
+        def check(condition, ok_message, error_message, **kwargs):
+            if ok_message.startswith("Check 472q:"):
+                observed.append(bool(condition))
+                raise Checked
+        with patch.object(Path, "read_text", read):
+            try:
+                checks.run(SimpleNamespace(ROOT=ROOT, check=check))
+            except Checked:
+                pass
+        if observed != [expected]:
+            bad.append(f"{name}: Check 472q returned {observed}, expected {[expected]}")
+    return len(cases), bad
+
+
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test-submission"]:
+        total, bad = submission_reading_self_test()  # 局所名 count は module の count() を隠し通常経路を UnboundLocalError にする (#5967 の直し)
+        print("submission-reading-controls: " + ("failed " + repr(bad) if bad else f"{total}/{total} passed"))
+        return bool(bad)
     if argv == ["--self-test-trials"]:
         bad = trial_state_errors()
         print("trial-state-controls: " + ("failed " + repr(bad) if bad else "12/12 passed"))
