@@ -21,6 +21,8 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/REVIEWERS.md
 
 ## How
 
+#335 の法律家不在の論点は、§1.491 の残る起草上の該当や未検査を消す根拠にしない。個人の 4 通と対象となった 3 案件も区別する。
+
 register の file の一覧は `.github/scripts/_lib_dossier.py` の `AGAINST_FILES` だけが持つ。数える側（460 (e)/(f)/(g)・
 474・491・`sync_stated_counts.py`）は `against_text()` で 2 冊を合わせて読む。分ける日の予行と作業の一覧は同じ file の
 docstring に在る。
