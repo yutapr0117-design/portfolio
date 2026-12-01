@@ -222,6 +222,8 @@ Check 489 は `_lib_archive_format.py --self-test` の36対照を実行する。
 - 489 は `read_archive_message_selftest.py` の実 CLI 対照も走らせる。原文 bytes と所在 metadata、ヘッダと本文の境界、
   曖昧な ID の停止、元 file の不変を合成の公開月次写しで確認し、実際の読了や全数取得とは数えない。
 
+- Check 489 は `_selftest_round_boundary.py` の実 CLI 15 条件を実行し、複数月の通の区切りと原本 byte 列、拒否時の出力・index 不変を確認する。同期は一時 repo の成功 stub で、正式な受領文は作らない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 489 の役の自己申告 census**: 架空の通の `--count-self-test` で、同じ通の行の反復を通数へ加算しないこと、全文で役名の行を区別すること、初回・最終月を保つことを確認する。実 corpus や在任の判断は CI に持ち込まない。
