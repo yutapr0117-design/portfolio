@@ -135,26 +135,26 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > - Section 4 grants a licence, **independently** of Section 3 and without
 >   waiting for Section 3 to fail (Section 4.4). It is not a fallback that has
 >   to be triggered.
-> - Section 5 is a covenant not to assert, which operates even if both of the
->   above are held ineffective somewhere.
+> - Section 5 states a separate covenant not to assert; the text does not make it
+>   conditional on the success or failure of either of the above.
 >
 > Section 2.4 states that Sections 3, 4, 5 and 6 are independent of one another.
-> So whatever a given jurisdiction thinks of abandonment of copyright — and
-> Germany and much of the civil-law world think very little of it — there is an
-> operative licence grant on the page that a court can enforce on ordinary
-> licence principles.
+> The page therefore contains a licence grant for separate evaluation. That
+> independence does not itself establish the grant's validity or enforceability
+> in a jurisdiction where surrender fails, nor the enforceability of the covenant.
+> Those questions remain to be examined under that jurisdiction's law.
 >
 > If the committee's view is that OSI should evaluate only the Section 4 licence
 > and disregard Sections 3 and 5, that is a reading the text can bear, and I
 > would accept it.
 
-**なぜこう答えるか**: 「dedication は各国法で効かないことがある」は**正しい指摘**であり、否定してはならない。答えは「**§3 の成否に関わらず**、独立に作動するライセンス条項が同じページにある」であり、これは実際にそう起草されている（§2.4 / §4.4）。最後の譲歩（§4 だけ見てくれてよい）は、審査の焦点を**確実に評価可能な部分**へ寄せる実利がある。
+**なぜこう答えるか**: 「dedication は各国法で効かないことがある」は**正しい指摘**であり、否定してはならない。答えは「**§3 の成否を条件とせずに許諾を与える**と本文に書いてある」であり、これは実際にそう起草されている（§2.4 / §4.4）。独立して書くことと、法域で有効な許諾・約束が成立することは別である。§4 を別に評価するという譲歩も、その効力を先に保証するものではない。
 
-**2026-11-28 に足した**: 献呈に法定の手続がない法域が、2026-11-28 の調査（別の AI「Muse」の PR 4324）でさらに 3 つ増えた。英国・中国・韓国である。いずれでも、上の答えは変わらない——§3 の成否に関わらず §4・§5 が作動する。
+**2026-11-28 に足した**: 献呈に法定の手続がない法域が、2026-11-28 の調査（別の AI「Muse」の PR 4324）でさらに 3 つ増えた。英国・中国・韓国である。本文は §4・§5 を §3 から独立して置くが、それぞれの法域で許諾・約束が有効に成立するかは別の確認を要する。
 
-- **英国**: CDPA 1988 s.90(1) は著作権の移転を *"by assignment, by testamentary disposition or by operation of law, as personal or moveable property"* と列挙するだけで、「放棄」は無い。英国法は著作権の放棄の手続を定めておらず、米国の Compendium §2311 のような記録の仕組みも無い。§3.1 の surrender が assignment と読まれれば s.90(3)（*"An assignment of copyright is not effective unless it is in writing signed by or on behalf of the assignor."*）が署名のある書面を求めるが、譲受人のいない譲渡が assignment かは未検証である。いずれにせよ §3 の有効性は英国では確立していない。受け手を守るのは §4.1 の許諾と §5 の誓約である。s.92(1) は *"exclusive licence"* を *"a licence in writing signed by or on behalf of the copyright owner authorising the licensee to the exclusion of all other persons"* と定義する条で、書面＋署名は独占的許諾の定義の一部である。非独占の許諾には方式を要しない。s.90(4) は許諾を承継人に拘束するが、許諾の現実または擬制の notice なく善意で有償で買い受けた買主と、その買主から権原を得た者を除く。問われるのは買主が許諾を知っていたかで、許諾取得者の notice ではない（17 U.S.C. §205(e)(2) の譲渡についての notice とは向きが逆である）。署名のある適用通知（`ADOPTING.md` が案内する任意の手順）は、§3.1 が譲渡と読まれた場合の s.90(3) と、人格権の放棄の s.87(2) にも届きうる。
-- **中国**: 著作権の放棄を認める法定の手続はない（Greenleaf & Li, *China's Copyright Public Domain: A Comparison with Australia* (2017) 27(3) AIPJ 147, §2.6——ただし事実上生じうるとされる。Muse の PR 4324 が引く論文で、我々は読んでいない）。§3 が効かなくても §4・§5 が残る構造は同じである。
-- **韓国**: 財産権の消滅は 49 条の 2 場面（相続人がいない著作者の死後に民法等の規定により国庫に帰属した場合と、法人等の解散後に国庫に帰属した場合）に限られ、一方的な表示による放棄の経路は条文にない。135 条の「寄贈」（財産権等の権利者はその権利を文化体育観光部長官に寄贈できる）は別経路で、相手が長官で指定団体の管理が入るため、公衆への献呈の代替にはならない。さらに 135 条 (3) は、指定団体が寄贈された著作物等を営利目的で、または権利者の意思に反して利用してはならないと定める（Korea Copyright Commission の英訳・公式の本文ではない・`rounds/2026-11-30-kr-copyright-act-135-donation-snapshot.txt`）。寄贈が ACD の無償・無条件の献呈とは別物であることは、(3) の限定からも分かる。§3 が効かなくても §4・§5 が残る。
+- **英国**: CDPA 1988 s.90(1) は著作権の移転を *"by assignment, by testamentary disposition or by operation of law, as personal or moveable property"* と列挙するだけで、「放棄」は無い。英国法は著作権の放棄の手続を定めておらず、米国の Compendium §2311 のような記録の仕組みも無い。§3.1 の surrender が assignment と読まれれば s.90(3)（*"An assignment of copyright is not effective unless it is in writing signed by or on behalf of the assignor."*）が署名のある書面を求めるが、譲受人のいない譲渡が assignment かは未検証である。いずれにせよ §3 の有効性は英国では確立していない。本文は受け手への §4.1 の許諾と §5 の誓約を置くが、それらの成立・効力は個別に確かめる必要がある。s.92(1) は *"exclusive licence"* を *"a licence in writing signed by or on behalf of the copyright owner authorising the licensee to the exclusion of all other persons"* と定義する条で、書面＋署名は独占的許諾の定義の一部である。非独占の許諾には方式を要しない。s.90(4) は許諾を承継人に拘束するが、許諾の現実または擬制の notice なく善意で有償で買い受けた買主と、その買主から権原を得た者を除く。問われるのは買主が許諾を知っていたかで、許諾取得者の notice ではない（17 U.S.C. §205(e)(2) の譲渡についての notice とは向きが逆である）。署名のある適用通知（`ADOPTING.md` が案内する任意の手順）は、§3.1 が譲渡と読まれた場合の s.90(3) と、人格権の放棄の s.87(2) にも届きうる。
+- **中国**: 著作権の放棄を認める法定の手続はない（Greenleaf & Li, *China's Copyright Public Domain: A Comparison with Australia* (2017) 27(3) AIPJ 147, §2.6——ただし事実上生じうるとされる。Muse の PR 4324 が引く論文で、我々は読んでいない）。§4・§5 は本文上 §3 から独立だが、この法域で実際に効くかを確認したものではない。
+- **韓国**: 財産権の消滅は 49 条の 2 場面（相続人がいない著作者の死後に民法等の規定により国庫に帰属した場合と、法人等の解散後に国庫に帰属した場合）に限られ、一方的な表示による放棄の経路は条文にない。135 条の「寄贈」（財産権等の権利者はその権利を文化体育観光部長官に寄贈できる）は別経路で、相手が長官で指定団体の管理が入るため、公衆への献呈の代替にはならない。さらに 135 条 (3) は、指定団体が寄贈された著作物等を営利目的で、または権利者の意思に反して利用してはならないと定める（Korea Copyright Commission の英訳・公式の本文ではない・`rounds/2026-11-30-kr-copyright-act-135-donation-snapshot.txt`）。寄贈が ACD の無償・無条件の献呈とは別物であることは、(3) の限定からも分かる。§4・§5 の本文上の独立性だけから、この法域での効力を保証することはできない。
 
 限界も正直に書く——韓国の 49 条は、Muse の PR 4324 が 2017 年版の英訳テキスト（WIPO Lex）で読んだもので（我々は読んでいない）、2024 年・2026 年の改正で条番号が変わっている可能性がある。135 条は 2026-11-30 に Korea Copyright Commission の英訳で読み直した（訳の時点の記載は無い）。別の AI（Muse）の PR 4746 は、現行法（Act No. 21336 of February 10, 2026、2026年8月11日施行）の韓国語原文（WIPO Lex KR348）で 49 条・135 条の条番号と文言が変わっていないことを確かめたと書くが、我々はその原文を読んでいない。中国の根拠は同じ PR が引く 2017 年の論文で（我々は読んでいない）、根拠法は 2010 年改正の著作権法である。韓国で一方的な公衆への放棄の表示を裁判所がどう扱うか、判例は未確認である。1.5 草案では §3→§2.1、§4→§2.2、§5→§2.5 に当たる。
 

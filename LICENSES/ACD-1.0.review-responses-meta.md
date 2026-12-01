@@ -250,30 +250,30 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > Take Germany, where copyright is not alienable and an outright abandonment of
 > it is generally regarded as ineffective. In that jurisdiction:
 >
-> - Section 3 does not achieve a surrender. Section 3.3 anticipates this, and
->   Section 15.4 reforms it to the minimum extent necessary or, failing that, severs it as
->   to that jurisdiction only (Section 15.2 in ACD-1.4).
-> - **Section 4 is unaffected.** It is granted independently of Section 3 and does
->   not wait for Section 3 to fail (Section 4.4), so what the user has is an
->   ordinary irrevocable, royalty-free, condition-free licence — the same thing a
->   permissive licence would have given them.
+> - If Section 3 does not achieve a surrender, Section 3.3 addresses that possibility.
+>   Section 15.4 calls for reform or, failing that, severance in that jurisdiction
+>   (Section 15.2 in ACD-1.4). That direction does not establish that German law gives
+>   either mechanism the stated effect; the standard-terms question remains open.
+> - **Section 4 is granted independently of Section 3.** It does not wait for
+>   Section 3 to fail (Section 4.4). This describes the terms of the grant, not a
+>   finding that the licence is valid, irrevocable or otherwise unaffected under German law.
 >   Like any licence of a German work, it remains subject to the author's
 >   statutory recall for changed conviction (section 42 of the UrhG), which cannot be waived in
 >   advance and takes effect only once the holder is compensated; a permissive
 >   licence is in the same position.
-> - Section 5 sits underneath both as a covenant not to assert, enforceable on
->   ordinary principles even where a grant is attacked.
-> - Section 12.1 (waiver of moral rights) will not operate there either. Section
->   12.2's covenant not to exercise those rights applies there, because the law makes
->   them incapable of waiver. (ACD-1.4 gives the covenant, and a consent, for every
->   jurisdiction whether or not Section 12.1 has effect.)
+> - Section 5 states a separate covenant not to assert. Its independence in the text
+>   does not establish its enforceability if another grant fails.
+> - Section 12.2 states a covenant not to exercise moral rights where Section 12.1
+>   cannot effect a waiver. ACD-1.4 gives the covenant, and a consent, for every
+>   jurisdiction whether or not Section 12.1 has effect. Their validity and scope
+>   still need to be assessed under the applicable law.
 >
-> The user's position in Germany is therefore materially the same as under a
-> permissive licence, which is the point of the layering. This is also the answer
-> to the question of what a court should do with the whole instrument if it
-> dislikes dedications: read Section 4.
+> These are separate textual responses to the objection, not a conclusion that the
+> user's position is necessarily the same as under an effective permissive licence.
+> Section 4 must be read on its own terms, and its formation and effect assessed
+> alongside the unresolved questions in `ACD-1.0.jurisdictions.md` §3.
 
-**なぜこう答えるか**: 抽象論（「多層だから大丈夫」）ではなく**具体的な法域で条文を順に辿って見せる**と、設計が実際に機能することが伝わる。ドイツを選ぶのは、公有化否定の代表例として議論で必ず引かれるからである。
+**なぜこう答えるか**: 具体的な法域で条文を辿り、**本文が何を与えると述べ、どの効力の確認が残るか**を分けて示す。独立した層を置いたという設計だけから、ドイツで実際に機能するという結論は出せない。残る問いは `ACD-1.0.jurisdictions.md` §3 と揃える。
 
 **2026-11-28 追記（ドイツの答えの裏づけを深める）**: 上の答えで述べた UrhG 42 条 の撤回について、2026-11-28 の調査で次の 2 点が分かった。（42 条の写し: `rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt` —— 1 項と 2 項の逐語。下で引く 3 項（補償と担保）の文は別の写し `rounds/2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt` で逐語に照合した。2026-11-29 に portfolio-7f が足し、同日 cb が 3 項の写しを足した。）
 
