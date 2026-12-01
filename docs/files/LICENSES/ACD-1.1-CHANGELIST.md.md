@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.0.errata.md / LICENSES/REVISION-PROTOCOL.md (§1 �
 
 ## What
 
-**ACD-1.1 の変更記録（1.1 は 2026-09-17 に凍結済み・この文書は閉じている）。** 起草中は 1.1 に反映する候補を集める**単一の集約点**だった。**いまの集約点は `ACD-1.2-CHANGELIST.md`**。errata・他文書に散っていた候補・
+**ACD-1.1 の変更記録（1.1 は 2026-09-17 に凍結済み・この文書は閉じている）。** 起草中は 1.1 に反映する候補を集める**単一の集約点**だった。1.1 を閉じた直後は `ACD-1.2-CHANGELIST.md` が後継の記録だった。errata・他文書に散っていた候補・
 届いた指摘の 3 系統を 1 つの表に集める。**内容は複製せず `E<n>` を引く**。
 
 ## Why
@@ -30,8 +30,7 @@ canonical-ref: LICENSES/ACD-1.0.errata.md / LICENSES/REVISION-PROTOCOL.md (§1 �
 - **errata が一次記録、この文書は索引。** 複製は drift するので `E<n>` だけを引く
 - **Check 464 (BLOCKING)** が errata の全件の出現を強制する ——
   **落とすことを機械的に不可能にするのが、この文書の唯一の実効部分**
-- 届いた指摘は `rounds/` へ無改変保存 → `discussion-log.md` で分解 → 帰結が「1.1 候補」に
-  なったものを §3 へ
+- 1.1 の作業時は、受領した指摘を `rounds/` に保存し、`discussion-log.md` で「1.1 候補」としたものを §3 に集めた。
 - **2026-09-28 注**: 1.1 は 2026-09-17 に閉じた。Check 464 はいま全版の `ACD-*-CHANGELIST.md` を横断して見るので、
   新しい `E<n>` と `次版候補`（旧 `1.1 候補`）の行き先は、いまの作業場の `ACD-<版>-CHANGELIST.md` である（作業場は `LICENSES/README.md` の「次版の草案」行が名指す。2026-11-03 訂正: 旧文は「`ACD-1.2-CHANGELIST.md`」で、1.2・1.3 の確定後も残っていた）
 
@@ -43,7 +42,7 @@ canonical-ref: LICENSES/ACD-1.0.errata.md / LICENSES/REVISION-PROTOCOL.md (§1 �
 
 ## Change impact
 
-`errata.md` に entry を足したら同じ `E<n>` をいずれかの版の変更リストに足す（どこにも無いと Check 464 が RED。1.1 が閉じたいまの行き先は `ACD-1.2-CHANGELIST.md`）。
+`errata.md` に entry を足したら同じ `E<n>` をいずれかの版の変更リストに足す（どこにも無いと Check 464 が RED。対応する版は [LICENSES の索引](../../../LICENSES/README.md) で確認する。凍結した 1.2 の記録への追記を指示するものではない）。
 
 ## Audience-specific notes
 
