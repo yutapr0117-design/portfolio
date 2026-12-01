@@ -298,6 +298,8 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 ### A18. 名称や識別子は商標登録されているのか
 
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `reservationsAndLimits.trademarkGrant.value` を読むとき、false は ACD が商標権を許諾しないこと（§11.1）を表す。作品の出所を事実どおりに記載する行為まで禁止と判定しない。名称への言及は §11.2、虚偽の推奨・関与の表示は §11.3 で扱う。
+
 **本 FAQ は、名称について商標権を主張しないという立場を述べる。登録・使用標章の調査が完了したという意味ではない。** [法律家への問い 10](QUESTIONS-FOR-COUNSEL.md) が記録するのは SPDX 識別子との衝突確認までで、登録商標や使用中の標章との衝突を確認したことではない（B6）。§11.1 は商標・サービスマーク・商号・ロゴ・氏名の権利を与えない条項であり、第三者の商標権が存在しないことを示すものではない。§13.2 も非侵害を保証しない。
 
 > **English:** This FAQ states that no trademark right is claimed in the name. That is
