@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_meta_validity.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-07-05
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
 
@@ -26,7 +26,9 @@ owner 合意 C-first の check.py 段階分割（**Phase 31**）。341-343 は�
 
 ## Constraints
 
-- **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
+- JSON の構文判定は `_lib_json_numbers.loads_json` を使う。Python 標準復号器が拡張として受ける `NaN` / `Infinity` / `-Infinity` を拒み、ACD の権利宣言を含む文書を標準 JSON として読めないまま成功と報告しない。文字列内の同じ綴りは有効であり、正しい指数表記や数値変換は従来どおり。数値の精度や各 schema の意味を保証する検査ではない。
+
+- **module-global 結合なし**: 依存は全て `ctx` 経由。標準ライブラリと純粋な JSON 復号 helper を使う。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  341.`〜`  343.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
 
