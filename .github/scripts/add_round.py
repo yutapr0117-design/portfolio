@@ -246,6 +246,25 @@ def duplicate_months(months: list[str]) -> list[str]:
     return [month for month, count in Counter(months).items() if count > 1]
 
 
+def selector_value(value: str) -> str:
+    r"""Reject an empty condition without changing the meaning of a nonempty one.
+
+    >>> [selector_value(value) for value in ('BSD + Patent', '.*', 'two  spaces')]
+    ['BSD + Patent', '.*', 'two  spaces']
+    >>> for value in ('', ' ', '\t\n'):
+    ...     try:
+    ...         selector_value(value)
+    ...     except argparse.ArgumentTypeError:
+    ...         print('rejected')
+    rejected
+    rejected
+    rejected
+    """
+    if not value.strip():
+        raise argparse.ArgumentTypeError("selection value must not be blank")
+    return value
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         return self_test()
@@ -266,13 +285,13 @@ def main(argv: list[str]) -> int:
     for a in ("list", "slug", "position", "what", "why", "row"):
         ap.add_argument(f"--{a}", required=True)
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--subject", help="件名の一部 (文字どおり・空白の違いは無視)。'BSD + Patent' や 'C++' もそのまま書く")
-    g.add_argument("--subject-regex", help="件名の正規表現 (要るときだけ)")
+    g.add_argument("--subject", type=selector_value, help="件名の一部 (文字どおり・空白の違いは無視)。'BSD + Patent' や 'C++' もそのまま書く")
+    g.add_argument("--subject-regex", type=selector_value, help="件名の正規表現 (要るときだけ)")
     ap.add_argument("--count", type=int, help="選ばれる通の数。違えば止まる (同じ人・同じ日に複数の通がある会話で取り違えない)")
     ap.add_argument("--month", action="append", required=True, help="2024-March の形。会話が月をまたぐなら複数 (2f の落とし穴 (6))")
-    ap.add_argument("--sender", action="append", default=[])
+    ap.add_argument("--sender", action="append", type=selector_value, default=[])
     ap.add_argument("--date", action="append", default=[])
-    ap.add_argument("--needle", action="append", default=[], help="本文の決め手 (引用行を除いた本文の部分一致)")
+    ap.add_argument("--needle", action="append", type=selector_value, default=[], help="本文の決め手 (引用行を除いた本文の部分一致)")
     ap.add_argument("--dry-run", action="store_true")
     o = ap.parse_args(argv)
     if repeated := duplicate_months(o.month):
@@ -437,5 +456,10 @@ if __name__ == "__main__":
         import doctest
         result = doctest.testmod()
         print(f"month self-test: {result.attempted - result.failed} passed")
+        sys.exit(1 if result.failed else 0)
+    if sys.argv[1:] == ["--selector-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"round selector self-test: {result.attempted - result.failed} passed")
         sys.exit(1 if result.failed else 0)
     sys.exit(main(sys.argv[1:]))

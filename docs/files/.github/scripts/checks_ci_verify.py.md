@@ -224,3 +224,5 @@ Check 489 は `add_round.py --sender-self-test` も実行する。Q / B / 異な
 アドレス、別人、選択条件なしの対照で、符号化された差出人の取り落としを防ぐ。実際の保存は行わない。
 
 - Check 489 は `add_round.py --month-self-test` で、同じ月の入力の反復を一意な受領通数に見せず、保存前に拒否する境界を照合する。
+
+- Check 489 は `add_round.py --selector-self-test` で、空/空白の選択条件の拒否と、非空の値を変更しないことを対照する。
