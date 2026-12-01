@@ -32,7 +32,7 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
        冒頭 20 行に英語ブロックが 1 つあることだけを縛る。(BLOCKING)
 
   459. **`LICENSES/*.md` が索引から到達できること** (BLOCKING): `LICENSES/README.md` を
-       入口とし、同ディレクトリの `*.md` がすべてそこに現れることを強制する。
+       入口とし、同ディレクトリの `*.md` がすべて実際のリンク宛先であることを強制する。
        **到達できない文書は無いのと同じ**である —— ライセンス周辺文書は「疑問がリポジトリを
        見れば潰せる」ことを目的に増えており、**入口に載らない文書はその目的を果たさない**。
        実測 (2026-08-27) では orphan は 0 件だったが、**入口が存在しないため将来 orphan が
@@ -205,19 +205,22 @@ def run(ctx):
     # 到達できない文書は無いのと同じ。周辺文書は「疑問がリポジトリを見れば潰せる」ために
     # 増えており、入口に載らなければその目的を果たさない。
     import subprocess as _sp459
+    from _lib_dossier_navigation import document_references as _refs459, navigation_selftest_errors as _probe459
     _idx459 = ROOT / "LICENSES" / "README.md"
     if not _idx459.exists():
         check(False, "", "Check 459: LICENSES/README.md (索引) が無い — "
                          "周辺文書への入口が失われている", blocking=True)
     else:
         _txt459 = _idx459.read_text(encoding="utf-8")
+        _targets459, _ = _refs459(_txt459, _idx459)
         try:
             _ls459 = _sp459.run(["git", "ls-files", "-z", "LICENSES"], cwd=str(ROOT),
                                 capture_output=True, text=True, check=True)
             _docs459 = [ln for ln in _ls459.stdout.split("\0")
                         if ln.endswith(".md")]
             _miss459 = [d for d in _docs459
-                        if d != "LICENSES/README.md" and d.split("/")[-1] not in _txt459]
+                        if d != "LICENSES/README.md" and (ROOT / d).resolve() not in _targets459]
+            _miss459 += [f"索引参照の自己対照: {label}" for label in _probe459()]
             check(
                 not _miss459,
                 f"Check 459: LICENSES/*.md {len(_docs459) - 1} 件がすべて索引 (README.md) から到達できる",
@@ -239,8 +242,9 @@ def run(ctx):
     # 直したのに、**審査者が実際に着地するページは誰も見ていなかった**。全訳はしない方針なので、
     # 冒頭に英語の 1 ブロックだけを要求する。
     _hd459 = "\n".join(_txt459.splitlines()[:20]) if _idx459.exists() else ""
+    _head_targets459, _ = _refs459(_hd459, _idx459)
     check(
-        ("REVIEWERS.md" in _hd459) and ("English" in _hd459),
+        ((ROOT / "LICENSES/REVIEWERS.md").resolve() in _head_targets459) and ("English" in _hd459),
         "Check 459b: 索引の冒頭 20 行に英語の入口案内がある",
         ("Check 459b: LICENSES/README.md の冒頭 20 行に、英語で REVIEWERS.md を指す案内が無い。"
          "**このファイルはディレクトリを開いた審査者が最初に見る自動描画ページ**であり、"

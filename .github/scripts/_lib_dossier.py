@@ -420,9 +420,13 @@ def reviewer_map_misses(licenses_dir: Path, include_wip: bool = False) -> tuple[
     親を宣言する (続きの冊・切り出した節)。50 の提案: Check 459 は LICENSES/README の索引への到達しか見ず、英語で
     審査者向けに書かれた QUESTIONS-FOR-PRACTITIONERS.md が入口 (REVIEWERS.md) から辿れなかった (#3149 で手で足した)。
     返り値: (照らした文書の数, 誤りの文の list)。
+    裸の file 名を参照として認める従来の契約は保つ。リンクの表示名だけは根拠にせず、実宛先を読む。
     """
+    from _lib_dossier_navigation import document_references
     rv = licenses_dir / "REVIEWERS.md"
     rvt = rv.read_text(encoding="utf-8") if rv.exists() else ""
+    linked, named = document_references(rvt, rv)
+    references = linked | named
     n, bad = 0, []
     # 作業中の草案の版の文書 (ACD-<草案の版>-…) はまだ提出していないので対象外 (確定の日に新しい CHANGELIST が
     #   1 つ前の audience を写して RED になった・2026-11-15 の試走)
@@ -436,15 +440,19 @@ def reviewer_map_misses(licenses_dir: Path, include_wip: bool = False) -> tuple[
         if not aud or not _REVIEWER_AUDIENCE.search(aud.group(1)):
             continue
         n += 1
-        if p.name in rvt:
+        if p.resolve() in references:
             continue
         via = re.search(r"^reachable-via:\s*(\S+)", head, re.M)
         parent = licenses_dir / via.group(1) if via else None
         if not via:
             bad.append(f"459c: {p.name} は審査者向け (audience) なのに REVIEWERS.md に名前が無い。"
                        "地図の表に行を足すか、frontmatter に `reachable-via: <親の file>` を書く")
-        elif not parent.exists() or parent.name not in rvt or p.name not in parent.read_text(encoding="utf-8"):
-            bad.append(f"459c: {p.name} の reachable-via: {via.group(1)} が、REVIEWERS.md に名前を持ちこの文書を名指す親になっていない")
+        elif not parent.is_file() or parent.resolve() not in references:
+            bad.append(f"459c: {p.name} の reachable-via: {via.group(1)} が、REVIEWERS.md から参照された実在の親になっていない")
+        else:
+            linked, named = document_references(parent.read_text(encoding="utf-8"), parent)
+            if p.resolve() not in linked | named:
+                bad.append(f"459c: {p.name} の reachable-via: {via.group(1)} が、この文書を参照していない")
     return n, bad
 
 
