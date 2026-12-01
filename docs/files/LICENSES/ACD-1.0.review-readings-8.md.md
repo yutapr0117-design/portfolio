@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-8.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 ---
 
@@ -22,6 +22,8 @@ readings-7 が 800 行（Check 454 の危険域）に届き、byte でも readin
 `against-2.md` の末尾へ）。本文への種は 1c へ送る。
 
 ## Constraints
+
+- §1.511 の「起草者の意図を外す」は条項の効果を量る立場として読む。起草・レビューの開示や投稿の AI 利用の扱いを免除する根拠にはしない。
 
 - 節番号は readings-7 の続き（節 1.511 から）。他の文書と重なると Check 500 が RED にする。
 - 逐語の引用は `rounds/` か入口の manifest で解決できる形で置く（Check 472n / 476）。
