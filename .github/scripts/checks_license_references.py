@@ -218,13 +218,18 @@ def run(ctx):
     #   当たった file を出す。誤りの文に本文を出さない (ログも公開される)。
     import build_private_phrase_hashes as _pp492
     from _lib_private_scan_probe import private_scan_selftest_errors
-    _probe492 = private_scan_selftest_errors()
-    _keys492 = _pp492.read_hashes(ROOT)
-    _hits492 = _pp492.tree_hits(ROOT, _keys492)
+    _keys492, _hits492, _error492 = set(), {}, ""
+    try:
+        _keys492 = _pp492.read_hashes(ROOT)
+        _hits492 = _pp492.tree_hits(ROOT, _keys492)
+    except (OSError, UnicodeError, ValueError) as _exc492:
+        # UnicodeDecodeError 等の本文には入力の byte が含まれ得るので、型名だけを出す。
+        _error492 = type(_exc492).__name__
+    _probe492 = list(_pp492.inventory_selftest()) + list(private_scan_selftest_errors())
     check(
-        len(_keys492) >= 100 and not _hits492 and not _probe492,
+        not _error492 and not _probe492 and len(_keys492) >= 100 and not _hits492,
         f"Check 492: 私信の語の連なり {len(_keys492)} 件が走査対象の file に無い",
-        (f"Check 492: 私信の語の連なりの検査: {_hits492 or _probe492 or '一覧が読めない'}。"
+        (f"Check 492: 私信の検査を確認できない: {_error492 or _probe492 or _hits492 or '有効な hash が100件未満'}。"
          "逐語を要約へ置き換えよ。steward 本人の文や公開の文に当たったのなら build_private_phrase_hashes.py の除外を確かめる"),
         blocking=True,
     )
