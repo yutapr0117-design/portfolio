@@ -79,6 +79,7 @@ Check 489 は outOfScope の条番号移行について、24通りの配列順�
 - Check 489 は `measure_clause_overlap.py --self-test` も実行する。重複句の族を単語列の境界でまとめ、別の語の途中から一致する句を削らない対照を含む。
 Check 489 は `make_redline.py --self-test-duplicates` の24対照で、重複した条・節見出しを辞書の上書きで失い、差なしと報告する退行を止める。通常の redline と coverage の両方を、旧・新それぞれの入力で確認する。
 同じ検査は `moved_clauses.py --self-test` の11対照も回し、変更条の比較が重複番号や空の条を「変化なし」にしないこと、正常な変更と折返しを引き続き区別できることを実 CLI で確認する。
+Check 489 は `make_redline.py --input-hash-self-test` で、通常の差分と `--changed-only` の入力hashが原本のbytesに一致することを20対照で確かめる。LF・CRLF・CR・混在・末尾改行なしを旧・新それぞれに当て、改行だけの差を本文の変更としないことも見る。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
