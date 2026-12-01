@@ -18,6 +18,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 
 ## How
 
+§1.404 の起草品質の比較では、個人の OSD 評価と後年の委員会の却下を、制度が変化した証拠にしない。現行の公表基準と各記録の役割・時点を区別する。
+
 節の形は `review-readings-2.md` と同じ。読了は `record_read.py`（論点の無い会話は `--log-only`・`--start` は census の
 会話の始まりの日付で、違えば道具が止まる）。register・against・errata に効く点は読んだ人が自分で書く（against の新しい行は
 `against-2.md` の末尾へ）。本文への種は 1c へ送る。
