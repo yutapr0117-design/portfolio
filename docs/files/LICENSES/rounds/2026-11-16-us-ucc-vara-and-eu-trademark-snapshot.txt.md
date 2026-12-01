@@ -1,7 +1,7 @@
 ---
 file: LICENSES/rounds/2026-11-16-us-ucc-vara-and-eu-trademark-snapshot.txt
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 ---
 
@@ -13,7 +13,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## Why
 
-2026-11-17 に UCC §2-719(3)（結果的損害の制限は非良心的でない限り許される・消費者の物品で人身の損害の制限は一応非良心的・商業上の損失の制限はそうでない）を [8] として足した。法律家への問い 9 と T82（§14.1 が法の除外を許さない死亡・人身の損害を先に外す）の米国の側に当たる。
+2026-11-17 に UCC §2-719(3) を [8] として足した。対象は結果損害（consequential damages）の排除・制限で、非良心的でない限り認められる。消費財の人身傷害についての結果損害の制限には一応の非良心性が推定され、商業損失にはその推定がない。後者も非良心性の審査から外れるわけではない。法律家への問い 9 と T82 の米国側の資料だが、全ての人身損害・責任の制限についての一般則としては使わない。2026-12-01 に AI（ChatGPT）が [Missouri RSMo 400.2-719(3)](https://revisor.mo.gov/main/OneSection.aspx?section=400.2-719) と [Pennsylvania 13 Pa.C.S. 2719(c)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/13/02.027.019.000..HTM) の公式本文を照合して、この説明の射程を訂正した。保存済みの [8] の文は変更していない。
 
 
 `ACD-1.4-THIRD-CLARITY-TRIAL.md` §18.4（§11〜§13 の法の命題を 5 法域で当てる）の米国と EU の法源。オーナーの依頼（2026-11-16）の portfolio-2f の受け持ち。

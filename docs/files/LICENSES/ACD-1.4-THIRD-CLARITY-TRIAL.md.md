@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4-CHANGELIST.md
 ---
 
@@ -18,6 +18,8 @@ canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARI
 ## How (usage)
 
 新しい試作は「### 15.N T番号: …」の形で足す。「変えない」「退けた」を見出しに持つ節は、Check 468y が逐条の下書きの行と照らす。
+
+§18.5 の §14.1 行は、UCC §2-719(3) の対象を結果損害（consequential damages）の排除・制限に限定する。2026-12-01 に AI（ChatGPT）が Missouri と Pennsylvania の公式州法を照合し、消費財の人身傷害についての結果損害にかかる一応の非良心性の推定と、商業損失にも残る非良心性の審査を区別した。全責任への一般化や、ACD への適用・免責の効力の確定はしない。保存済みの [8] は変更していない。
 
 ## Constraints
 
