@@ -351,6 +351,10 @@ def main(argv: list[str]) -> int:
     if unknown:
         print(f"Unknown option: {unknown[0]}", file=sys.stderr)
         return 2
+    for i, arg in enumerate(argv):
+        if arg in {"--version", "--map", "--out"} and (i + 1 == len(argv) or argv[i + 1].startswith("--")):
+            print(f"Missing value for {arg}", file=sys.stderr)
+            return 2
     version = argv[argv.index("--version") + 1] if "--version" in argv else submission_target_version(L)
     to_v = None
     if "--map" in argv:
