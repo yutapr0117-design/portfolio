@@ -94,6 +94,74 @@ def licence_reading_cost(reviewers, read_text):
     return words, [] if claimed == words else [f"{filename}: 表は {claimed} 語 / 実測 {words} 語"]
 
 
+def _planned_version_event_472o(after_version):
+    """Recognize only listed affirmative prospective/conditional passive forms.
+
+    The phrase must immediately follow this version (allowing inline Markdown).
+    This is a bounded guard, not a tense parser for arbitrary English.
+    """
+    text = re.sub(r"[\x60*_]", "", after_version).lstrip()
+    return bool(re.match(
+        r"(?:(?:will|would|shall)\s+(?:be|have\s+been)|"
+        r"(?:am|is|are)\s+(?:going\s+to|to)\s+be)"
+        r"\s+(?:(?:formally|publicly|officially)\s+)?(?:sent|posted|drafted|recorded)\b",
+        text, re.I))
+
+
+def message_version_claims(submission):
+    """送る材料の版名と、出来事として限定されていない別の版を返す。"""
+    text = re.sub(r"<!--\s*SUPERSEDED-LETTER:[^>]*-->.*?<!--\s*/SUPERSEDED-LETTER\s*-->", " ", submission, flags=re.S)
+    target_match = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", text)
+    target = target_match.group(1) if target_match else None
+    # 2026-11-23 (議題3b): §B.0 は送る手紙から、オーナーが自分の言葉で書くための事実と表になった。
+    # 別の版の名は出来事の文脈を持つ文だけに在ってよい。file 名 (ACD-1.0.gap-measurements.md など) は版の主張に数えない。
+    start = text.find("### B.0 Facts for the owner's message")
+    end = text.find("### B.1 ", start + 1) if start >= 0 else -1
+    material = text[start:end] if 0 <= start < end else ""
+    # sent を present/represents/unsent、record を unrecorded の一部として拾うと、
+    # 現在形で別の版を提出すると述べても、過去の出来事として照合から外れてしまう。
+    historical = re.compile(r"\b(?:post(?:ed|ings?)|sent|drafted|record(?:ed|s|ing)?|history|was rejected)\b|→", re.I)
+    ids, bad = [], set()
+    for match in re.finditer(r"(?<![\w-])(ACD-\d+\.\d+)(?!\.[A-Za-z])", material):
+        version = match.group(1)
+        ids.append(version)
+        sentence_end = min(x for x in (material.find(". ", match.end()), material.find("\n", match.end()), len(material)) if x >= 0)
+        sentence = material[max(material.rfind(". ", 0, match.start()), material.rfind("\n", 0, match.start()), 0):sentence_end]
+        # A whole word such as sent can still describe a plan, not a past event.
+        # Bind the listed prospective form to this version, so another version's
+        # future clause does not invalidate an actual earlier posting.
+        planned = _planned_version_event_472o(material[match.end():sentence_end])
+        if target and version != target and (planned or not historical.search(sentence)):
+            bad.add(version)
+    return target, ids, sorted(bad)
+
+
+def message_version_selftest_errors():
+    """現在の主張に似た部分語を、実際の 472o の読取へ渡して履歴の免除と区別する。"""
+    head = ("<!-- SUBMISSION-TARGET: ACD-1.4 -->\n### B.0 Facts for the owner's message\n"
+            "ACD-1.4 is the target. ACD-1.4 is attached. ACD-1.4 is under review.\n")
+    cases = (
+        ("The submission presents ACD-1.4 for approval.", False),
+        ("The submission presents ACD-1.0 for approval.", True),
+        ("ACD-1.0 represents the submitted text.", True),
+        ("The unrecorded target is ACD-1.0.", True),
+        ("The unsent target is ACD-1.0.", True),
+        ("ACD-1.0 is the text for approval.", True),
+        ("ACD-1.0 was sent to the list in August.", False),
+        ("ACD-1.0 WAS POSTED on 2026-08-26.", False),
+        ("ACD-1.0 appears here as a record.", False),
+        ("ACD-1.0 was recorded on 2026-08-26.", False),
+        ("The earlier postings concerned ACD-1.0.", False),
+        ("ACD-1.0 → ACD-1.4 is the historical comparison.", False),
+    )
+    problems = []
+    for sentence, wanted in cases:
+        target, ids, bad = message_version_claims(head + sentence + "\n### B.1 Reference material\n")
+        if target != "ACD-1.4" or ids.count(target) < 3 or bool(bad) != wanted:
+            problems.append(f"472o version context: {sentence}")
+    return problems
+
+
 def run(ctx):
     """Run the entry-face sub-checks of 472. ctx carries shared check()/ROOT by reference."""
     ROOT = ctx.ROOT
@@ -264,3 +332,121 @@ def run(ctx):
     check(not _bad472p,
           f"Check 472p: 添付の本文の欄の行数・語数・SHA-256 が、再現のコマンドの出力と一致 (空でない)",
           f"Check 472p: {_bad472p}。添付は審査者が最初に読む本文なので、欄の値は再現のコマンドの出力そのものにする", blocking=True)
+
+
+def _self_test() -> int:
+    """Run this consumer and the pinned pre-fix consumer on the same read-only tree."""
+    import hashlib
+    import importlib.machinery
+    import importlib.util
+    import json
+    from pathlib import Path
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    failures = message_version_selftest_errors()  # #5949 word-boundary controls.
+    if failures:
+        raise AssertionError(f"existing word-boundary controls: {failures}")
+    count = 12
+    head = ("<!-- SUBMISSION-TARGET: ACD-1.4 -->\n### B.0 Facts for the owner's message\n"
+            "ACD-1.4 is the target. ACD-1.4 is attached. ACD-1.4 is under review.\n")
+    cases = (
+        ("ACD-1.0 will be sent for approval.", True),
+        ("ACD-1.0 would be sent for approval.", True),
+        ("ACD-1.0 is going to be sent for approval.", True),
+        ("ACD-1.0 is to be posted for approval.", True),
+        ("ACD-1.0 will have been sent for approval.", True),
+        ("ACD-1.0 shall be posted for approval.", True),
+        ("ACD-1.0 will be drafted for approval.", True),
+        ("ACD-1.0 will be recorded as the submitted text.", True),
+        ("ACD-1.0 WILL BE SENT for approval.", True),
+        ("\x60ACD-1.0\x60 will be officially sent for approval.", True),
+        ("**ACD-1.0** would be publicly posted for approval.", True),
+        ("ACD-1.4 will be sent for approval.", False),
+        ("ACD-1.0 was sent to the list in August.", False),
+        ("ACD-1.0, sent on 2026-08-26, is the earlier text.", False),
+        ("ACD-1.0 was recorded on 2026-08-26.", False),
+        ("ACD-1.0 was sent in August; ACD-1.4 will be sent for approval.", False),
+        ("ACD-1.0 is the text for approval.", True),
+    )
+    for sentence, expected in cases:
+        target, ids, bad = message_version_claims(head + sentence + "\n### B.1 Reference material\n")
+        if target != "ACD-1.4" or ids.count(target) < 3 or bool(bad) != expected:
+            raise AssertionError(f"prospective context: {sentence}")
+        count += 1
+
+    root = Path(__file__).resolve().parents[2]
+    fixture = Path(__file__).parent / "fixtures" / "checks_license_entry_before_472o.txt"
+    raw = fixture.read_bytes()
+    blob = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+    if blob != "37d2aadd4abee3cdd50778274cfecaf706c123fb":
+        raise AssertionError("pre-fix #5949 consumer fixture has changed")
+    loader = importlib.machinery.SourceFileLoader("_entry472o_before", str(fixture))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    before = importlib.util.module_from_spec(spec)
+    loader.exec_module(before)
+
+    submission_path = root / "LICENSES" / "ACD-1.0.submission.md"
+    read_text = Path.read_text
+    original = read_text(submission_path, encoding="utf-8")
+    target_match = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", original)
+    marker = "### B.1 "
+    if not target_match or original.count(marker) != 1:
+        raise AssertionError("real submission fixture target/boundary is missing or ambiguous")
+    target = target_match.group(1)
+    other = "ACD-1.0" if target != "ACD-1.0" else "ACD-0.9"
+    # Real run(ctx), all five blocking sub-checks, only the submission read altered.
+    consumer_cases = (
+        ("unchanged", "", True, True),
+        ("future-will", f"{other} will be sent for approval.", True, False),
+        ("future-would", f"{other} would be sent for approval.", True, False),
+        ("future-going", f"{other} is going to be sent for approval.", True, False),
+        ("past-was", f"{other} was sent on 2026-08-26.", True, True),
+        ("past-dated", f"{other}, sent on 2026-08-26, is the earlier text.", True, True),
+        ("current-future", f"{target} will be sent for approval.", True, True),
+        ("plain-wrong-version", f"{other} is the text for approval.", False, False),
+    )
+    evidence = []
+    for name, sentence, expected_before, expected_after in consumer_cases:
+        changed = original.replace(marker, sentence + "\n\n" + marker, 1) if sentence else original
+
+        def substituted_read(path, *args, **kwargs):
+            if path == submission_path:
+                return changed
+            return read_text(path, *args, **kwargs)
+
+        for mode, consumer, expected in (("before", before.run, expected_before), ("after", run, expected_after)):
+            outcomes = {}
+
+            def check(condition, success, failure, blocking=True):
+                if blocking:
+                    label = success.split(":", 1)[0]
+                    if label in outcomes:
+                        raise AssertionError(f"duplicate consumer check: {label}")
+                    outcomes[label] = bool(condition)
+
+            with patch.object(Path, "read_text", substituted_read):
+                consumer(SimpleNamespace(ROOT=root, check=check))
+            required = {f"Check 472{letter}" for letter in "lmnop"}
+            if set(outcomes) != required:
+                raise AssertionError(f"{mode}/{name}: consumer checks missing: {outcomes}")
+            if outcomes["Check 472o"] != expected or not all(
+                    value for key, value in outcomes.items() if key != "Check 472o"):
+                raise AssertionError(f"{mode}/{name}: unexpected consumer results: {outcomes}")
+            evidence.append({"case": name, "mode": mode, "version_check": outcomes["Check 472o"],
+                             "other_blocking_checks": True})
+            count += 1
+    if read_text(submission_path, encoding="utf-8") != original:
+        raise AssertionError("self-test modified the repository submission")
+    print(json.dumps({"consumer_controls": evidence}, ensure_ascii=False))
+    print(f"self-test: {count} passed (8 actual consumer cases, before and after)")
+    return 0
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Check 472o の限定した時制判定と実 consumer の自己対照")
+    parser.add_argument("--self-test", action="store_true", required=True)
+    parser.parse_args()
+    raise SystemExit(_self_test())
