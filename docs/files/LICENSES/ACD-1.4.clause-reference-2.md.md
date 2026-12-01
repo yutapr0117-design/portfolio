@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4.clause-reference.md / LICENSES/ACD-1.4.txt / LICENSES/README.md
 ---
 
@@ -25,6 +25,7 @@ canonical-ref: LICENSES/ACD-1.4.clause-reference.md / LICENSES/ACD-1.4.txt / LIC
 
 §16.5 の承認済み先例は、CPL の IBM と EPL の Eclipse Foundation を区別し、両本文の譲受人の要件を ACD の役割の定義と比較する。役割を譲れるという共通点だけで同じ制度と扱わない。
 
+- §10.2 の FSF の引用は保存された番号付き断片41・42を別々に示す。この取得記録はモデルを介した断片で、元ページのバイト写しではない。断片同士の連続性を確認した記録にはせず、厳密な逐語が必要な場合の再取得という原資料の限界を保つ（2026-12-01）。
 名は `ACD-1.4.clause-reference` で始まる（470 の版の帰属は `ACD-(1\.[1-9])[.-]` で決まるので、この冊も 1.4 の地図で受ける・d7 の数え）。470b・468y・464b は同じ版の逐条の冊を全部読む形へ d7 が付け替える。
 
 ## Change impact
