@@ -149,80 +149,71 @@ def update_webp_xmp_dates(path: Path, iso_now: str) -> bool:
     return True
 
 
-def update_mp3_metadata_date(path: Path, iso_now: str) -> bool:
-    """MP3 ID3v2.4 tag に TXXX `AIO:MetadataLastModified` frame を追加 or 更新する。
+def id3v24_frames(data: bytes) -> tuple[int, list[bytes]]:
+    """Return (tag size, complete frames), excluding only structural padding.
 
-    既存 frame があれば in-place 更新、無ければ tag 末尾に append。tag_size の
-    synchsafe encoding を厳密に維持する。冪等。返り値: 変更があったか。
+    Writers support the leading ID3v2.4.0 tag with zero tag/frame flags used by
+    this repository. Unsupported forms or broken boundaries fail before a write;
+    this does not validate every frame's fields or the audio after the tag.
+    """
+    def size(raw: bytes) -> int:
+        if len(raw) != 4 or any(b & 0x80 for b in raw):
+            raise RuntimeError("invalid ID3v2.4 synchsafe size")
+        return sum(b << shift for b, shift in zip(raw, (21, 14, 7, 0)))
+
+    if len(data) < 10 or data[:6] != b"ID3\x04\x00\x00":
+        raise RuntimeError("unsupported ID3 tag: require v2.4.0 with zero flags")
+    tag_size = size(data[6:10])
+    if 10 + tag_size > len(data):
+        raise RuntimeError("ID3 tag extends past end of file")
+    body, pos, frames = data[10:10 + tag_size], 0, []
+    while pos < len(body) and body[pos] != 0:
+        header = body[pos:pos + 10]
+        if len(header) != 10 or not re.fullmatch(rb"[A-Z0-9]{4}", header[:4]):
+            raise RuntimeError(f"invalid ID3 frame header at {pos}")
+        length = size(header[4:8])
+        end = pos + 10 + length
+        if length == 0 or end > len(body):
+            raise RuntimeError(f"ID3 frame exceeds tag or is empty at {pos}")
+        if header[8:10] != b"\x00\x00":
+            raise RuntimeError(f"unsupported ID3 frame flags at {pos}")
+        frames.append(body[pos:end])
+        pos = end
+    if not frames or any(body[pos:]):
+        raise RuntimeError("ID3 tag requires frames followed only by zero padding")
+    return tag_size, frames
+
+
+def update_mp3_metadata_date(path: Path, iso_now: str) -> bool:
+    """Add/update the generated UTF-8 AIO date without trimming frame payloads.
+
+    Existing Latin-1/UTF-8 TXXX descriptions are matched only at a real frame
+    boundary. Other frames remain byte-identical; this is not a general ID3 editor.
     """
     data = path.read_bytes()
-    if data[:3] != b"ID3" or data[3] != 4:
-        raise RuntimeError(f"{path}: not an ID3v2.4 file")
-    tag_size = ((data[6] & 0x7F) << 21) | ((data[7] & 0x7F) << 14) | ((data[8] & 0x7F) << 7) | (data[9] & 0x7F)
-    body = data[10 : 10 + tag_size]
-
-    new_value = iso_now.encode("utf-8")
-    desc = b"AIO:MetadataLastModified"
-    encoding = b"\x03"  # UTF-8
-    new_body_frame = encoding + desc + b"\x00" + new_value
-
-    # 既存 frame を探す
-    needle = b"AIO:MetadataLastModified\x00"
-    idx = body.find(needle)
-    if idx >= 0:
-        # frame header は 10 bytes 前にある: "TXXX" + size(4) + flags(2)
-        frame_header_pos = idx - 1 - 10  # encoding byte 分も戻す
-        # frame header の TXXX を確認
-        if body[frame_header_pos : frame_header_pos + 4] == b"TXXX":
-            # 既存 frame size を読む
-            old_size_bytes = body[frame_header_pos + 4 : frame_header_pos + 8]
-            old_size = (
-                ((old_size_bytes[0] & 0x7F) << 21)
-                | ((old_size_bytes[1] & 0x7F) << 14)
-                | ((old_size_bytes[2] & 0x7F) << 7)
-                | (old_size_bytes[3] & 0x7F)
-            )
-            old_frame_total = 10 + old_size
-            # 新しい frame 構築
-            new_size = len(new_body_frame)
-            new_size_bytes = bytes(
-                [(new_size >> 21) & 0x7F, (new_size >> 14) & 0x7F, (new_size >> 7) & 0x7F, new_size & 0x7F]
-            )
-            new_frame = b"TXXX" + new_size_bytes + b"\x00\x00" + new_body_frame
-            old_frame_data = body[frame_header_pos + 10 : frame_header_pos + 10 + old_size]
-            if old_frame_data == new_body_frame:
-                return False
-            new_body = body[:frame_header_pos] + new_frame + body[frame_header_pos + old_frame_total :]
-        else:
+    tag_size, frames = id3v24_frames(data)
+    description = b"AIO:MetadataLastModified\x00"
+    payload = b"\x03" + description + iso_now.encode("utf-8")
+    new_size = len(payload)
+    frame = b"TXXX" + bytes((new_size >> shift) & 0x7F for shift in (21, 14, 7, 0)) + b"\x00\x00" + payload
+    matches = [i for i, old in enumerate(frames)
+               if old[:4] == b"TXXX" and old[10:11] in (b"\x00", b"\x03")
+               and old[11:].startswith(description)]
+    if len(matches) > 1:
+        raise RuntimeError("duplicate AIO:MetadataLastModified frames")
+    if matches:
+        if frames[matches[0]] == frame:
             return False
+        frames[matches[0]] = frame
     else:
-        # 末尾 padding (NUL) を除去して append
-        stripped = body.rstrip(b"\x00")
-        new_size = len(new_body_frame)
-        new_size_bytes = bytes(
-            [(new_size >> 21) & 0x7F, (new_size >> 14) & 0x7F, (new_size >> 7) & 0x7F, new_size & 0x7F]
-        )
-        new_frame = b"TXXX" + new_size_bytes + b"\x00\x00" + new_body_frame
-        new_body = stripped + new_frame
-
-    # tag_size を維持しつつ padding 調整。
-    # [FIX 2026-08-23] 旧実装は `max(tag_size, len(new_body) + 64)` で、**本文長が変わらない
-    #   in-place 更新でも必ず tag_size + 64 になった**。日付は binary の semantic 編集のたびに
-    #   更新される設計 (C6 A1 派生値) なので、**編集のたびに公開バイナリが 64 bytes ずつ
-    #   単調増加**していた (実測: 同一 tool を 2 回走らせただけで tag 11,645 -> 11,773)。
-    #   本文が既存 tag に収まるなら tag_size を据え置き、収まらない時だけ +64 の slack を取る
-    #   (slack の意図は「毎回 audio を再配置しないで済むように余白を持つ」ことなので、
-    #    収まっている時に足す理由は無い)。
-    if len(new_body) <= tag_size:
-        target_size = tag_size
-    else:
-        target_size = len(new_body) + 64
-    new_body = new_body + b"\x00" * (target_size - len(new_body))
-    new_size_synchsafe = bytes(
-        [(target_size >> 21) & 0x7F, (target_size >> 14) & 0x7F, (target_size >> 7) & 0x7F, target_size & 0x7F]
-    )
-    new_header = data[:6] + new_size_synchsafe
-    new_data = new_header + new_body + data[10 + tag_size :]
+        frames.append(frame)
+    body = b"".join(frames)
+    # Reuse real padding; a same-size date update must not grow the tag (#1265).
+    target_size = tag_size if len(body) <= tag_size else len(body) + 64
+    if target_size >= 1 << 28:
+        raise RuntimeError("updated ID3 tag exceeds the synchsafe size limit")
+    size_bytes = bytes((target_size >> shift) & 0x7F for shift in (21, 14, 7, 0))
+    new_data = data[:6] + size_bytes + body + b"\x00" * (target_size - len(body)) + data[10 + tag_size:]
     path.write_bytes(new_data)
     return True
 

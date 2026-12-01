@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_ci_verify.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-04
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
 
@@ -29,6 +29,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
+- **Check 489 / rights writer**: `update_binary_aio_rights.py --self-test` を毎回実行する。TCOP / WCOP が両方揃うこと、重複・容量不足時の未書込、非対象 frame / 音声、実 CLI の旧移行・欠落補完・冪等性を一時コピーで検証する。公開 binary は書込先にしない。
 
 ## Change impact
 
