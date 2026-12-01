@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.errata.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-30
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/FROZEN.md / LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.submission.md
 ---
 
@@ -24,10 +24,11 @@ E1（§16.1 が未登録の SPDX 識別子を書けと指示している）は**
 
 ## How
 
-各行に「何が不正確か / 1.1 で何をするか / severity」を書く。凍結の検証コマンド
+各行に「何が不正確か / 後の版で何をするか / severity と状態」を書く。凍結の検証コマンド
 （`shasum -a 256 -c`）を冒頭に置き、**信用ではなく実行で確かめられる**ようにする。
-末尾に凍結解除時の手順（E1 を最初に / §4c の全性質を再測定 / digest 再生成 /
-discussion-log にどの指摘がどの変更を導いたか記録）を固定した。
+末尾は `REVISION-PROTOCOL.md` に従う次版の手順を示す。各行の状態を読み、固定対象外の資料で
+指摘を検証・記録する。草案という名前だけで本文を変えず、その版の門が許す手順に従う。
+§4c の性質は実際の候補版で再測定し、discussion-log に指摘と変更の対応を記録する。
 
 ## Constraints
 
@@ -38,9 +39,12 @@ discussion-log にどの指摘がどの変更を導いたか記録）を固定�
 
 ## Change impact
 
-凍結が解けたら本書の手順に従い、E1 から順に適用して `FROZEN.md` の digest を再生成する。
-その際 `submission-reference.md` §4c の測定値も再測定する（一度検証した性質は、そのまま真であり
-続ける性質ではない）。
+議論の結果が伝えられても、1.0 を編集したり既存の digest を置き換えたりしない。
+新しい指摘は固定対象外の資料で検証・記録する。本文の変更はその版の門と `REVISION-PROTOCOL.md` が
+許す手順に従う。現行の 1.5 草案も `ACD-1.5-GATE.md` で固定中であり、ここは解除の指示ではない。
+既存のゲートを通って新しい版を確定するとき、その版のファイルと digest を追記する。
+`submission-reference.md` §4c の測定値も候補版で再測定する
+（一度検証した性質は、そのまま真であり続ける性質ではない）。
 
 ## Audience-specific notes
 

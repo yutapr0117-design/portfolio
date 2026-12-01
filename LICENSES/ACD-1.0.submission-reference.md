@@ -11,8 +11,8 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る
 **2026-09-09 に `ACD-1.0.submission.md` から切り出した。** 節番号は変えていない
 （`§1`〜`§5`）ので、既存の `submission.md §4c` 等の参照は**本書の同じ節へ解決する**。
 
-**なぜ分けたか。** `submission.md` は「**何を送るか**」（§A の要求情報・§B.0 の本文・
-§C の SPDX 用文面・§D の送信前チェック・§E の追加開示）で、読み手は**送る人**である。
+**なぜ分けたか。** `submission.md` は「**書くために何を確かめるか**」（§A の要求情報・§B.0 の事実・
+§C の SPDX 依頼の欄・§D の送信前チェック・§E の来歴の記録）で、読み手は**送る人**である。送る文面は持たない。
 本書は「**送ったあとに、審査者が具体的な質問をしたときに指し示す先**」で、読み手は**審査者**で
 ある。**同じ文書に置くと、送る人が貼ってはいけないものを貼る危険が残る** ——
 `submission.md` §B.0 は 3 度にわたり「§1〜§5 を貼るな」と書いていたが、
@@ -23,21 +23,9 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る
 
 ---
 
-### B.1a 送り状の代替形（短い header 版・参考）
+### B.1a 送り状の項目を確認する場所
 
-**Subject:** For Approval: Autonomous Commons Dedication 1.0 (ACD-1.0)
-
-Dear License Review Committee,
-
-I am submitting the **Autonomous Commons Dedication 1.0 (ACD-1.0)** for approval.
-
-**Text:** https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.0.txt
-**Steward:** Yuta Yokoi
-**In use by:** https://github.com/yutapr0117-design/portfolio (the entire repository,
-including source, documentation, data and media assets)
-**Proposed proliferation category:** I do not ask for a "popular / widely used"
-designation. I submit it as a new licence and accept whatever category the committee
-considers appropriate on the evidence of use.
+2026-11-23 の材料化に合わせ、ここに残っていた ACD-1.0 向けの完成メールを外した。現在の提出対象、本文の添付方法、steward、実使用、識別子は [`ACD-1.0.submission.md`](ACD-1.0.submission.md) §A・§A.0・§B.0 に集めてある。これらは事実の材料で、送信する語はオーナーが書く（`REVISION-PROTOCOL.md` ゲート 0）。旧メールは本ファイルの git 履歴に記録として残り、送信文の候補にはしない。
 
 ---
 
@@ -113,8 +101,8 @@ on this," which was never true and is not claimed.
 University of Singapore) are in review. Both are drafted for machine learning model materials:
 OpenMDW's subject matter is "one or more machine learning models (including architecture and
 parameters); and all related artifacts (including associated data, documentation and software)";
-ModelGo's is the Model plus Complementary Materials, with pretraining datasets expressly outside
-scope.
+ModelGo’s is the Model plus Complementary Materials, excluding datasets used for
+pretraining, training, adapting or evaluation (the [9 December 2025 resubmission](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html)).
 
 **They answer a different question, and for their question they are better.** Theirs is *how do
 I license a model?* If that is the question, OpenMDW is the better instrument today — it names
@@ -135,10 +123,10 @@ where OpenMDW requires the agreement and notices to be retained and MG-BY requir
 a modification notice. ACD-1.4 has no patent retaliation (§8.2), where OpenMDW and MG-BY terminate on suit — the absence follows from the structure
 (§8.2: a retaliation provision would be a condition, and §10.1 admits none), but many reviewers regard defensive
 termination as a feature.
-And ModelGo **excludes** models derived by distillation or synthetic data generation from its
-Derivative Materials, where ACD-1.4 §8.4 grants toward "any model, parameter set, weight,
-embedding, output, or other data" resulting from Computational Use of the Work. That last axis is where the three are genuinely in
-tension rather than merely adjacent.
+ModelGo’s definition excludes models developed by transferring patterns from Output.
+That exclusion is not a use prohibition. ACD-1.4 §8.4’s express patent permissions for
+computational results must be compared to ModelGo’s grants by the rights and acts they
+cover; the definitions alone do not establish which instrument is more permissive.
 
 **The proliferation question this raises.** Not "is ACD-1.0 different from OpenMDW and ModelGo"
 — it is, in subject matter and in conditions. It is whether the adjacent question is worth a
@@ -200,11 +188,13 @@ line than one that does. §1.3 (§1.2 in 1.0) places source code in a list where
 reviewer inclined to draw the line strictly has the text on their side, and I am not going to
 argue that "any Work" quietly means "software".
 
-**Read the other way, it is what makes the instrument coherent.** A licence that says "software"
-in its grants has to be stretched to cover a dataset, a set of weights, or a documentation
-corpus — and stretching is where the ambiguities that this whole review process exists to catch
-come from. §1.7's "Computational Use" is defined over the Work, not over programs, so §6.1 and
-§8.4 apply identically to code and to a corpus with no clause doing double duty.
+**Read the other way, the Work definition states the intended breadth.** The label
+“software” alone does not establish another licence’s limits: [UPL-1.0](https://opensource.org/license/upl-1.0)
+defines Software to include associated documentation and data, and
+[GPL-3.0 §0](https://opensource.org/license/gpl-3.0) defines Program over copyrightable works.
+Those definitions must be read before claiming that a dataset or documentation corpus needs
+an extension. ACD §1.7 defines Computational Use over its broad Work definition; that is an
+express drafting choice, not proof that incumbent licences cannot cover non-code material.
 
 **What this does not resolve.** Whether the OSD, written for software, is the right instrument
 to judge this by. That question is live in another review as this is written (§1a), and it will
@@ -385,38 +375,45 @@ systems that cannot litigate an implication — an express grant and an implied 
 same thing. That is a design argument, not a legal opinion, and no legal opinion has been
 obtained (§5).
 
-**Closest on "zero conditions": 0BSD.** 0BSD grants permission to *use, copy, modify and
-distribute this software*. ACD-1.0 shares that zero-condition character and differs in
-seven respects, each of which is operative rather than stylistic:
+**Closest on "zero conditions": 0BSD.** [0BSD](https://opensource.org/license/0bsd) grants permission to use, copy, modify and distribute software for any purpose. The comparison below uses **ACD-1.4, the submission target**. ACD-1.0 remains available as the historical text; its different numbering and mechanisms are not the current comparison. These are express textual provisions, not a finding that every silent comparator lacks the corresponding legal effect.
 
-| | 0BSD | ACD-1.0 |
+| | 0BSD | ACD-1.4 |
 |---|---|---|
-| Subject matter | "software" | any Work: source, object, documentation, **data, metadata, audiovisual material**, and compilations (1.2) |
-| Patents | silent | 8.1–8.5, with 8.4 granting separately over Computational Use and its outputs |
-| ML / TDM | silent | 6.1–6.5 |
-| Sui generis database right | silent | 7.1–7.2 (extraction and re-utilisation of a substantial part, repeatedly and systematically) |
-| Moral rights | silent | 12.1–12.6: waiver, and in jurisdictions where moral rights cannot be waived, a covenant not to exercise them **limited to the Work** and binding successors |
-| Machine-generated material | silent | 9.1–9.4 |
-| Irrevocability / successors | silent | 2.2, 2.5 (reliance and estoppel), 2.8 (Sections 3, 4, 6 and 8 bind successors and transferees; *2026-11-02: the list omits §7.2 and §2.5, errata E46 and E49, and the 1.4 draft binds them to the whole Dedication as it concerns the Work*), 2.9 (not executory; unaffected by insolvency and by the acts of a trustee) |
+| Subject matter | software | Work includes source code, object code, documentation, data, metadata, audiovisual material and collections (§1.3) |
+| Patents | no express patent term | §§8.1–8.5 provide licences with their stated claim and causal limits; §8.6 adds a covenant without waiting for either licence to be held ineffective |
+| ML / TDM | not named | §§6.1–6.5 state permissions and treatment of reservations; §§2.7 and 6.2–6.3 preserve other rightsholders’ rights |
+| Sui generis database right | not named | §§7.1–7.2 address extraction and re-utilisation, to the extent of the Dedicator’s Covered Rights |
+| Moral rights | not named | §12.1 waives to the extent each jurisdiction permits; §12.2 gives a covenant and consent for every jurisdiction, whether or not the waiver has effect. §§12.3–12.6 provide their limits, including false attribution and the extent the law permits binding successors |
+| Machine-generated material | not named | §§9.1–9.4 address uncertainty about subsistence and origin without creating rights where none exist |
+| Irrevocability / successors | no express provisions on these matters | §§2.2 and 2.5 address withdrawal and reliance; §2.8 binds successors in respect of the Work to the extent the law permits; §2.9 creates no insolvency trigger under the Dedication’s terms. Unlike 1.0, 1.4 does not declare the arrangement non-executory or settle how insolvency law treats it |
 
 **On the moral-rights row, against us**: 0BSD is silent, but the approved EUPL-1.1 and 1.2 are
 not — *"In the countries where moral rights apply, the Licensor waives his right to exercise his
-moral right to the extent allowed by law"*. The structure of Section 12 (waive where possible,
-do not exercise where not) therefore has an approved precedent; what Section 12 adds is naming
-whom the covenant protects (12.2) and binding successors (12.4). EUPL — two of the 141
+moral right to the extent allowed by law"*. That is a precedent for addressing moral rights expressly, not a determination that
+ACD-1.4’s distinct waiver, covenant and consent will work in every jurisdiction. Section 12.2
+gives the covenant and consent for every jurisdiction; Section 12.4 states whom they bind,
+to the extent the law permits. EUPL — two of the 141
 approved texts, its versions 1.1 and 1.2 — is the only approved licence that mentions moral rights
 ([`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md); re-measured 2026-09-28 with German, Italian,
 Spanish and Quebec-French terms as well: no other text refers to them).
 
-The enumerated acts also differ: 0BSD's four verbs do not cover sublicensing, communication
-to the public, public performance or display, rental, or adaptation, which ACD-1.0 Section
-4.2 lists expressly for civil-law jurisdictions where those are distinct exploitation
-rights.
+The enumerated acts differ: [0BSD](https://opensource.org/license/0bsd) uses the broad
+verbs use, copy, modify and distribute, for any purpose. ACD-1.4 §4.2 additionally names
+sublicensing, communication to the public, public performance and display, rental and adaptation.
+That is a difference in express wording. In particular, 0BSD already permits modification;
+the absence of the word adaptation, or of the other listed verbs, does not by itself prove
+that the corresponding act falls outside its grant. The broader legal-effect claim would
+need a jurisdiction-specific analysis.
 
-*Would 0BSD plus a separate patent grant do?* No. A separate instrument does not travel
-with the work, and a downstream recipient has no assurance it exists. The point of Section
-6.5 — that a permission an automated system cannot determine is, for a work meant to be
-learned from, no permission at all — applies to patents as much as to training.
+*Would 0BSD plus a separate patent grant do?* A sufficiently broad additional grant
+can provide the same patent permissions; that alternative is acknowledged in
+[`REVIEWERS.md`](REVIEWERS.md), “Why not an approved licence plus an additional permission?”,
+and [`ACD-OSI-BOTTLENECKS-B10.md`](ACD-OSI-BOTTLENECKS-B10.md). A separate grant can also be
+published with the work and made directly available to downstream recipients. ACD puts its
+terms in one instrument, which may make them easier to identify, but that is not proof that
+the alternative cannot achieve the same legal effect. Neither arrangement guarantees that
+a downstream copy retains its notice: ACD-1.4 §10.2 itself requires no notice retention.
+Whether integration warrants another approved licence remains the reviewer’s question.
 
 **The best-known express patent licence: Apache-2.0.** *(Corrected 2026-09-27: this heading called Apache-2.0 "closest" on this axis. It is not — UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent, below, pair an express patent grant with one condition, and Apache-2.0 carries several. It stays here because it is the comparison most reviewers will make first.)* Apache-2.0 conditions its grant on
 notice retention, change notices and NOTICE propagation; ACD-1.0 imposes no condition
@@ -438,11 +435,13 @@ though it names no right beyond that list; a full-text scan of the 141 approved 
 [`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md).) Two differences remain, and they are the ones
 that matter here. First, CAL-1.0 §3.1 opens *"Conditioned on compliance with section 4"*, and
 §4 carries attribution, source-availability and Recipient-Data obligations; ACD-1.0 imposes no
-condition of any kind (4.3, 10.1). Second, CAL-1.0 §3.2(a) states that the Licensor *"does not
-grant any patent license for claims that are only infringed due to … the combination of the
-Work as provided by Licensor, directly or indirectly, with any other component"* — a trained
-model is such a combination, so the patent grant stops before the artefact ACD-1.0 Section 8.4
-is written to reach.
+condition of any kind (4.3, 10.1). Second, [CAL-1.0](https://opensource.org/license/CAL-1.0) §3.1(b) limits the patent
+permission to claims embodied in the Work as distributed, and §3.2(a) excludes claims infringed
+only because of modification or combination with another component. A trained model is not
+automatically an excluded combination: one must identify the relevant Work, modification or
+combination, and patent claim. Those limitations may exclude a claim that ACD-1.4 §8.4 reaches,
+but the comparison must establish that result for the particular case. CAL’s conditions and
+ACD’s absence of recipient conditions remain a separate textual difference.
 
 **Closest on "a patent grant that reaches things made from the work": CERN-OHL-P-2.0**
 (and its S and W variants, which share the definition). **This is the comparison that most
@@ -497,9 +496,12 @@ the act of training itself BlueOak can reach more: it has no causal limit, and A
 Section 8.4 reaches a claim only where the infringing feature *"results, in whole or in part, from the content of the Work"*, a feature the Work teaches or embodies being taken so to result *(2026-11-27: matched to the ACD-1.4 text.)* (`gap-measurements.md`
 §1.135).
 (ii) **UPL already names data as licensed material and already lets a licensor extend the patent
-grant to named downstream works** — a licensor could list a model in `lrgrwrks.txt`. The
-difference is that UPL makes that the licensor's per-work act, where Section 8.4 makes it the
-default for every recipient. (iii) **The remaining difference on every row is the condition.**
+grant to designated downstream works** — a licensor could list a model in `lrgrwrks.txt`,
+or use a designation covering future versions or a group of projects, as the
+[official UPL FAQ](https://oss.oracle.com/licenses/upl/) explains. It need not be a separate act
+for every future work. The difference is the need for that designation; Section 8.4 states its
+own scope for Computational Use results. Neither text grants patents beyond its stated limits.
+(iii) **The remaining difference on every row is the condition.**
 ACD-1.0 has none (4.3, 10.1), and that is the whole of the case against these three — not the
 patent grant, which they already have. **A reviewer who thinks a single notice condition is not
 a burden worth a new licence has answered the question against us, and that is a fair answer**
@@ -547,18 +549,25 @@ disclosed**, and this list is the wrong place to argue.
   circulation. Section 4.3 says expressly that the licence is not conditioned on them, and §5.2(b) is the Dedicator's promise not to impose, by contract or any other collateral means, an obligation in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment You agreed to make for providing a copy or for a service that is not permission to use the Work (OSD 6) *(2026-11-27: matched to the ACD-1.4 text.)*. **Cost:** a Dedicator who later
   objects to a particular use has no recourse under this instrument, and adopters who want
   such limits cannot get them here. **OSD 6 requires this; the cost is still real.**
-- **No choice of law or forum.** Section 15.3 (15.7 in 1.0). Naming one jurisdiction would disadvantage
-  recipients everywhere else. **Cost:** a plaintiff chooses the venue, and neither party can
-  predict which law governs before a dispute begins. An adversarial reading of 2026-09-20
-  called this the instrument's greatest systemic defect; **the dossier answers it
-  (`review-responses-clauses.md`) but the text does not.**
-- **No anti-DRM condition on the licensee.** A licence that imposes nothing cannot impose
-  this either. The same protection is achieved from the other side: Section 5.2(a) is a
-  covenant by the *licensor* not to assert rights in respect of technological measures that restrict access to or use of the Work, or to invoke
-  anti-circumvention law against You, and §5.2 authorises circumvention of a measure applied by or on behalf of the Dedicator to a copy *(2026-11-27: matched to the ACD-1.4 text.)* (ACD-1.0 to 1.3 promised not to *apply* such measures). **Cost:** downstream is unconstrained — a recipient may
-  wrap the Work in access controls, and a measure a distribution platform applies on its own account (not on behalf of the Dedicator) is
-  outside the authorisation (`against.md` #171). **The Work stays free; copies of it need
-  not.**
+- **No choice of law or forum.** Section 15.3 (15.7 in 1.0) supplies no agreed governing
+  law or forum. **Cost:** the parties must assess the relevant jurisdiction, venue and
+  conflict-of-laws rules for the dispute; this document does not settle the result. Silence
+  does not give a plaintiff unrestricted choice or make the governing law unknowable in
+  every case. For example, [28 U.S.C. §1391](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title28-section1391&num=0&edition=prelim)
+  limits venue for US federal civil actions, subject to other applicable provisions.
+  The exposure is discussed in `review-responses-clauses.md`; §15.3 leaves those external
+  rules in place rather than choosing one jurisdiction for all recipients.
+- **No anti-DRM condition on the licensee.** Section 5.2 gives a different and
+  narrower protection: in (a) the Dedicator promises not to assert the specified rights in
+  technological measures or invoke anti-circumvention law against You, and its closing
+  paragraph authorises circumvention, in a use the Dedication permits, of measures applied
+  by or on its behalf to a copy of the Work. ACD-1.0 to 1.3 instead promised not to apply such measures.
+  **Cost:** this is not a prohibition on access controls imposed by every downstream
+  recipient. A recipient may add controls, and a platform’s measure applied on its own
+  account falls outside that authorisation (`against.md` #171). Section 2.7 also limits
+  what the Dedicator can grant. The continuing permissions under ACD-1.4 therefore do not
+  guarantee practical access to every copy or permission to defeat every third-party measure.
+
 - **No barrier to translation.** Section 16.4 fixes the text that the name denotes, but
   Section 16.4 (16.5 in 1.0) makes a translation an express exception: it may carry the name and the
   identifier so long as it is identified as a translation and states that the English text
@@ -567,11 +576,13 @@ disclosed**, and this list is the wrong place to argue.
   **Cost:** a translation may drift in meaning while carrying the same name and identifier.
   Section 15.4 makes English authoritative, but **a reader who relies on the translation is
   misled in fact even where the text is right in law.**
-- **No trademark licence.** Section 11.1. Trademarks identify origin, and an unconditional
-  grant would mislead. Section 11.2 preserves truthful nominative reference. **Cost:** an
-  adopter cannot use the Dedicator's marks to signal what they have adopted, and the notice
-  in Section 16.1 named this carve-out while passing over the wider one in Section 11.4 until
-  errata E29 (`against.md` #173).
+- **No trademark licence.** Section 11.1 grants no general right in the Dedicator’s
+  marks or name. Section 11.2 nevertheless leaves truthful nominative reference unrestricted,
+  including identifying the Work, its origin and its maker. **Cost:** adopting the Work does
+  not itself confer a separate branding right, and §11.3 does not authorise a false claim of
+  endorsement or association. It is therefore too broad to say an adopter cannot identify
+  what it adopted. The historical notice also named the trademark carve-out while omitting
+  the wider limits in Section 11.4 until errata E29 (`against.md` #173).
 - **No provenance or disclosure requirement for AI output.** Section 6.4 says that, to the fullest extent the law permits, no enforceable claim arises against You, under this Dedication or under any Covered Right of the Dedicator, in respect of a model, output or other data resulting from Computational Use of the Work *(2026-11-29: matched to the ACD-1.4 text.)*; requiring their labelling would contradict the licence's central purpose.
   **Cost:** it sits against the direction transparency regulation is moving, and a reviewer
   may read it as the licence declining a duty the law is about to impose. **The answer is that
@@ -626,27 +637,31 @@ else would plausibly reach for it.
 | No project, author, domain or URL appears in the licence body | `grep -icE "yokoi\|portfolio\|github\|https?://" LICENSES/ACD-1.4.txt` | **0** (the same in ACD-1.0, measured 2026-11-30) |
 | No placeholder or replaceable text in the operative clauses (`<year>`, `[name]`, templates) | `grep -cE "<[^>]+>\|\[year\]\|\[name\]\|YYYY" LICENSES/ACD-1.4.txt` | **1** (the same in ACD-1.0, measured 2026-11-30) — the only hit is §16.1's recommended-notice template *"Full text: &lt;location of this file&gt;"*, a blank the adopter fills in **their own notice**, not in the licence; the licence text itself is never edited. *(Corrected 2026-09-24: this row used `<[a-z]+>`, which cannot match a multi-word placeholder, and reported **0**. Our own `spdx.xml` marks that blank as an `<alt>` variable.)* |
 | Defined terms are generic role names, not identities | every term defined in the form `"…" means`, including a lower-case *the* (`grep -oE '"[A-Za-z][A-Za-z -]*" means' LICENSES/ACD-1.4.txt \| sort -u`) | **11** in ACD-1.4 — Computational Use, Contribution, Covered Rights, Dedication, Dedicator, Machine-Generated Material, Moral Rights, Reservation, Work, You, and *the Steward* (§16.5, a role defined for §16.4); 10 in ACD-1.0, which has no Steward. None names a person or project. *(Corrected 2026-11-30: this row listed 7, counting "Your" — which is construed, not defined — and leaving out Covered Rights, Moral Rights, Computational Use and Machine-Generated Material.)* |
-| The application declaration is a separate file | `LICENSE` carries `SPDX-License-Identifier: ACD-1.4` and the path `LICENSES/ACD-1.4.txt`, the generic instrument | Applied **by reference**, never by editing |
+| The application declaration is a separate file | `LICENSE` carries `SPDX-License-Identifier: ACD-1.4`, followed by `(LicenseRef-ACD-1.4 while not on the SPDX License List)`, and the path `LICENSES/ACD-1.4.txt`. For an actual SPDX field while unlisted, use `LicenseRef-ACD-1.4` (FAQ A10) | Applied **by reference**, never by editing |
 
 The practical consequence: adopting ACD-1.4 requires **no edit to the licence text at all**. That
 is a stronger form of reusability than licences that must be filled in with a name and a year,
 and it is why the text is byte-identical for every adopter.
 
-**Who else would reach for it, and why the nearest approved licences do not fit.**
+**Who else might value its express wording, and where an effect beyond approved licences is shown.**
 
-| Adopter | Why not the nearest OSI-approved option |
+| Possible adopter | What the comparison establishes, and what it does not |
 |---|---|
-| A research group publishing a corpus intended to be trained on | MIT-0 / 0BSD / Unlicense are silent on text-and-data-mining and on the EU sui generis database right. Silence is not permission where an opt-out regime exists; ACD-1.4 §6 affirmatively permits and makes no reservation, so far as the Dedicator's own rights are concerned (§2.7; a reservation by another rightsholder is not defeated, §6.2) |
+| A research group publishing a corpus intended to be trained on | The nearest unconditional licences do not expressly name text-and-data-mining or the EU sui generis database right. That does not establish that their broad permission fails to cover the activity: [0BSD](https://opensource.org/license/0bsd) permits use for any purpose, and `gap-measurements.md` §1.134 excludes §6.1 from the effect-based gap. ACD-1.4 states permission expressly and adds the Dedicator’s treatment of Reservations (§6.2–§6.3); that additional effect matters in the limited reservation cases identified there, and does not defeat another rightsholder’s rights (§2.7) |
 | A standards body publishing a reference implementation | The public-domain-like effect is wanted **together with** a patent grant. CC0's exclusion of patents is precisely what stopped it at OSI; ACD-1.4 §8 grants, and §8.4 reaches models and outputs resulting from Computational Use of the Work |
-| A publisher of machine-generated artefacts | MIT/BSD assume a copyright exists to license. Where authorship may not subsist at all, that assumption is the problem; ACD-1.4 §9 applies the Dedication to any right that subsists or is later held to subsist, adds nothing and takes nothing where none does (§9.2), and makes no permission depend on which parts are machine-generated (§9.3) |
+| A publisher of machine-generated artefacts | MIT/BSD do not expressly discuss machine generation; their silence does not establish a requirement that copyright exist. The [MIT grant](https://opensource.org/license/mit) is broad, and where a particular right does not exist there is no need to license that right. ACD-1.4 §9 expressly addresses both cases (§9.2) and does not make permission depend on identifying machine-generated parts (§9.3). This is explicit treatment, not an effect-based uniqueness claim (`gap-measurements.md` §1.134) |
 | A public-sector or civic-data publisher in a jurisdiction where waiver is ineffective | A bare dedication can fail outright in such jurisdictions. Under ACD-1.4, §3.3 waives where the law does not permit surrender but permits waiver, and §4 grants the same rights independently of §3 and not as a fallback for it (§4.4), so a recipient does not depend on the surrender working (2026-11-30: this row said "§3 falls back rather than failing") |
 | Anyone shipping assets with embedded metadata (images, audio, models) | The status of embedded metadata is usually left unstated. ACD-1.4 §1.3 (§1.2 in 1.0) includes data, metadata and audiovisual material in the defined Work |
 
-None of these depend on anything about my project. Each is a gap that exists for the adopter
-regardless of who drafted the instrument.
+These examples do not depend on the identity of this project, but they do not prove that every
+approved alternative is insufficient. The effect-based gap claim is the patent combination in
+`gap-measurements.md` §1.133; §1.134 distinguishes that from the explicit wording of §6.1 and §9.
+**Corrected 2026-11-30:** this table had treated silence on training and machine-generated material
+as absence of permission and a requirement that copyright exist, and then called every example a gap.
+Those claims exceeded the comparison. None of the examples is evidence of actual third-party adoption.
 
-**A falsifiable test.** Copy `LICENSES/ACD-1.0.txt` into any unrelated repository, add a
-`LICENSE` file containing `SPDX-License-Identifier: ACD-1.0` and a pointer to the text, and the
+**A falsifiable test.** Copy `LICENSES/ACD-1.4.txt` into any unrelated repository, add a
+`LICENSE` file containing `SPDX-License-Identifier: LicenseRef-ACD-1.4` and a pointer to the text, and the
 adoption is complete. If any step required editing the licence body, the claim in this section
 would be false. It does not.
 
@@ -667,7 +682,7 @@ reusable licence should not do (2019-02-11). Measured against them:
 | *"hard code a specific person/company as being the licensor and the code base being licensed"* | **Clear** — §16.3; the first grep above returns 0 and the second finds only the adopter's own notice blank in §16.1 |
 | *"hard code the licensor being in an **unreasonably privileged position**"* | **Clear in ACD-1.0, at the cost of errata E14; not clear from 1.1 on. See below** |
 | *"required significant changes or modifications to the license text to be used by others"* | **Clear** — adoption requires no edit at all |
-| *"if only the company sponsoring the license is capable of **complying**"* | **Clear, and this is the strongest of the four** — §10.1 imposes no condition, so there is no one who can fail to comply |
+| *"if only the company sponsoring the license is capable of **complying**"* | §10.1 imposes no condition on a recipient in that capacity. The Dedicator’s promises in §§5 and 12 are not limited to a named company; they still call for compliance by whoever undertakes them. **Corrected 2026-11-30:** this row said no one could fail to comply, which erased those promises. This answers the identity restriction in the question; it does not prove their legal enforceability |
 
 **Why ACD-1.0 clears it, and what that costs — stated here rather than left to be found.**
 ACD-1.0's §16.4 forbids distributing a *modified text* under the name "Autonomous Commons
@@ -708,8 +723,8 @@ question.
 No lawyer has read this. That is stated plainly in §5 and it is the weakest point of the
 submission. It cannot be repaired by asserting confidence, so what follows is the opposite: the
 narrow set of properties that **can** be established without counsel, each with the command that
-establishes it. None of these substitute for legal review. They only mean that the failures a
-machine can find are not present.
+establishes it. None of these substitute for legal review. They report the results of the listed checks on the stated inputs.
+They do not establish that every mechanically detectable defect is absent.
 
 | Property | Command | Result |
 |---|---|---|
@@ -727,7 +742,7 @@ machine can find are not present.
 | The authoritative language is stated in the text itself | `grep -n "authoritative language" LICENSES/ACD-1.4.txt` | §15.4 — English governs; translations are convenience only (§15.8 in ACD-1.0) |
 | No project-specific or replaceable text | see §4b | 0, and 1 in the notice template only (§16.1) |
 | **The warranty disclaimer and liability limitation are conspicuous** | `grep -n '^ *1[34]\.' LICENSES/ACD-1.4.txt` and read the case of the text | **§13.1, §13.2 and §14.1 are entirely upper-case.** This follows the convention McCoy Smith described on this list (2025-05-28): MPL-2.0 highlights those paragraphs in yellow to meet the US UCC requirement that such disclaimers be *conspicuous*, and plain-text renderings substitute capitals or rules of asterisks. §13.3 (no duty to maintain) and §14.2 are not capitalised, although §14.2's first sentence is itself a limitation: subject to §14.1, a liability the law does not allow to be excluded is limited to the greatest extent that law permits *(2026-11-29: matched to the ACD-1.4 text.)*. Measured 2026-09-08 |
-| **No clause text is borrowed from an existing licence** | word-normalise both texts (lower-case, strip punctuation) and intersect their 8-word runs | **Re-run on 2026-09-14 against all 149 OSI-approved licence texts, fetched from the SPDX License List rather than from web pages.** **ACD-1.0 shares seven distinct 8-word runs in total**, and every one of them is a standard formula rather than clause text: *"even if advised of the possibility of such"* and two neighbouring windows of the same liability sentence (37 licences), *"(be) reformed to the minimum extent necessary to make"* (8), *"grants you a worldwide royalty free non exclusive"* (6). **With MIT, MIT-0, 0BSD, Apache-2.0 and the Unlicense the intersection is empty**, and the longest shared run with any of them is seven words — *"for any purpose commercial or non commercial"*, once, with the Unlicense. **Control**: MIT ∩ MIT-0 = 124 runs, MIT ∩ Unlicense = 59, so the method detects borrowing where borrowing exists. **The earlier measurement (2026-09-07) reported the same zero and the same seven-word run, but a control of 555 and 485** — it used the six licences' published web pages, and **its own caveat predicted that page furniture inflates the control and cannot deflate the zero. Re-running from clean texts confirms the caveat in both direction and magnitude.** CC0-1.0 is absent from this run because **it is not on the OSI-approved list**; it remains a relevant comparator and was tested in the 2026-09-07 measurement |
+| **Observed overlap of eight-word sequences with the comparator texts** | word-normalise both texts (lower-case, strip punctuation) and intersect their 8-word runs | **Re-run on 2026-09-14 against all 149 OSI-approved licence texts, fetched from the SPDX License List rather than from web pages.** **ACD-1.0 shares seven distinct 8-word runs in total**, and every one of them is a standard formula rather than clause text: *"even if advised of the possibility of such"* and two neighbouring windows of the same liability sentence (37 licences), *"(be) reformed to the minimum extent necessary to make"* (8), *"grants you a worldwide royalty free non exclusive"* (6). **With MIT, MIT-0, 0BSD, Apache-2.0 and the Unlicense the intersection is empty**, and the longest shared run with any of them is seven words — *"for any purpose commercial or non commercial"*, once, with the Unlicense. **Control**: MIT ∩ MIT-0 = 124 runs, MIT ∩ Unlicense = 59, so the method detects those known shared sequences. That control tests sequence matching, not the drafting history of ACD. **The earlier measurement (2026-09-07) reported the same zero and the same seven-word run, but a control of 555 and 485** — it used the six licences' published web pages, and **its own caveat predicted that page furniture inflates the control and cannot deflate the zero. Re-running from clean texts confirms the caveat in both direction and magnitude.** CC0-1.0 is absent from this run because **it is not on the OSI-approved list**; it remains a relevant comparator and was tested in the 2026-09-07 measurement. **2026-11-30 correction:** the earlier heading, "No clause text is borrowed", was not established by this measurement. An eight-word threshold does not rule out shorter shared wording or paraphrase, and agreement or non-agreement of wording does not establish where the drafter obtained it |
 | **The definition graph has no vicious circularity, and its forward references are named** | build the dependency graph of the ten §1 definitions (each definition against every other defined term) and look for cycles and for references to terms defined later | **In ACD-1.4: two mutual pairs and two forward references, all stated rather than denied** (measured 2026-11-23 with the method below, which reproduces the three forward references recorded for ACD-1.0). The pairs are **"Work" ⇄ "Dedicator"** — §1.3 defines the Work as *"the material to which **the Dedicator** has applied this Dedication"* and §1.4 defines the Dedicator as *"each person or entity **applying this Dedication to the Work**"* — and **"Covered Rights" ⇄ "Dedicator"** (§1.5 is *"every right that **the Dedicator** holds or may come to hold in the Work"*; §1.4 limits the Dedicator to one who *"holds or may hold **Covered Rights**"*). **Neither is vicious**, because both are anchored to an act outside the definitions — the placing of the notice under §16.1 — so the terms are fixed by something a reader can observe rather than by the definitions alone. **This is the ordinary shape**; MIT and Apache-2.0 tie their "Work" and licensor terms the same way. **The two forward references are §1.3→§1.4 and §1.4→§1.5**, and two is the fewest any order of §1 allows, because both pairs share the Dedicator. ACD-1.0 had three (§1.2→§1.3, §1.3→§1.5, §1.5→§1.6); ACD-1.1 reordered §1 (errata E13). **This row used to say "one mutual pair" for ACD-1.0: the same method finds the second pair in ACD-1.0 as well, so that count was low** |
 | **The drafting constructions this list has objected to are absent** | **read by hand with grep**, 2026-09-09: probe the text for each construction a `license-review` or `license-discuss` participant has raised against a submission | **`shall` 0 · `must` 0** (Bruce Perens, 2024-10: *"The word 'SHALL' must not be used in a license"* — though McCoy Smith disagreed on the same thread, so this is not settled practice); **`and/or` 0** (Pamela Chestek raised the *"collectively" vs "and/or"* ambiguity on ModelGo, 2025-03); **`hereby`/`herein`/`hereof` 0**; **`notwithstanding` 0**; **`deemed` 0**; **no "best efforts" or "reasonable efforts"**, and **no use of "reasonable" as a standard at all**; **no "including but not limited to"**; **no governing-law or venue clause** (§15.3 says so expressly; §15.7 in ACD-1.0 — McCoy Smith calls such clauses *"indirectly discriminatory"*, Josh Berkus says a licence breakable by a national embargo fails OSD 5); **no capitalised term used as if defined but missing from §1** (all ten are defined and all ten are used — Check 441c enforces the converse). Apart from §1.10, which names Article 4(3) of Directive (EU) 2019/790 to define a term, the only reference to an external legal source is §15.5's interpretation rule *(2026-11-27: matched to the ACD-1.4 text.)* — *"a reference to a law includes that law as amended, replaced, or re-enacted"* — which makes the text **more** durable rather than dependent on a moving document. **Caveat, the same one that governs every enumeration here: this catches the constructions it lists.** It is a floor, not a proof, and the list was assembled from what reviewers have actually objected to, not from a drafting manual |
 | Every clause pointer in the machine-readable descriptor **resolves** | Check 451a parses `ACD-1.4.machine.json` and requires each `clause` value to name a clause that exists in the text | **41 / 41**, machine-checked on every pull request and every push to `main` (33 / 33 for `ACD-1.0.machine.json`) |
@@ -736,7 +751,7 @@ machine can find are not present.
 | Each row's description was read against its clause | manual pass over all 82 rows of `ACD-1.0.clause-reference.md`, 2026-09-04 (the 1.4 rows were rewritten trial by trial and have not had one such pass) | **3 mismatches found and corrected** (against.md #34–#36) |
 | The adverse list is numbered without gaps or duplicates, and every cross-reference between the dossier documents resolves | count `#N` entries; check each `#N` and `EN` citation against the lists | **337 entries, 1–337, no gaps; all citations resolve** |
 | Every defect called a "1.1 candidate" anywhere has an entry in the errata to point at | cross-check declarations against `errata.md` | **one was missing and has been added (E7)** |
-| Every negative self-claim the text makes about itself is true | extract each "contains no / imposes no / grants no / reaches nothing / specifies no" statement and search the whole text for the thing denied | **ACD-1.4: 8 claims, 8 true** (§4.5, §8.2, §10.1, §10.4, §11.1, §11.4 twice, §15.3). The denied words occur elsewhere only as a cross-reference back to the denying clause (§5.1 and §5.2 name trademark rights and §11.1) or in another sense ("forum" as a place of submission in §1.9, "revival" of a term in §3.2, a request that "neither … terminates" in §10.3). ACD-1.0 had 9, each denied term appearing only inside the clause doing the denying |
+| Inventory and scope of the text's negative self-claims | extract each "contains no / imposes no / grants no / reaches nothing / specifies no" statement, then read its scope and exceptions against the whole text; a word search alone cannot establish its truth | **ACD-1.4: 8 identified statements, not 8 established truths** (§4.5, §8.2, §10.1, §10.4, §11.1, §11.4 twice, §15.3). **2026-11-30 correction:** the former "8 claims, 8 true" conclusion omitted the known defect in `ACD-1.1-SELF-AUDIT.md` §3zd. Section 5.2's circumvention authorisation and waiver are not covenants, so they do not fall within Section 11.4's express covenant exception. Whether the relevant powers are Covered Rights is unresolved; if they are not, the sentence "It reaches nothing else" does not state the instrument's whole reach accurately. Sections 11.1 and 15.1 support preserving what the recipient receives, but do not make that exhaustive description accurate. **This defect remains uncorrected in frozen ACD-1.4.** The historical ACD-1.0 inventory contained 9 statements under the listed phrase forms; a count and a search for denied words do not prove every statement's meaning or legal effect |
 | Subordination claims are consistent: every "is subject to / bounded by Section N" points at a clause that exists and is a general principle | read the full text and follow each cross-reference | **ACD-1.4: 4 found** — §6.2 and §8.5 point at §2.7, the general limitation clause, §2.6 makes the identification undertaking subject to §14, the limitation of liability (trial T116), and §14.2 opens *"Subject to Section 14.1"*, the liabilities Section 14 does not limit *(2026-11-29: matched to the ACD-1.4 text.)*. ACD-1.0 had the first 2 |
 | The clauses disclaiming condition-status cross-reference into one mesh centred on §10.1 | trace §5.2(b), §8.2, §10.5, §11.3 and §11.4 (each names §10.1), §16.6 (through §10.5) and §10.3 (*"a request and not a condition"*, naming no section) | consistent in ACD-1.4; until 2026-11-29 this row listed six, including §4.6, which neither disclaims condition-status nor names §10.1, and left out §5.2(b) and §8.2; documented in `clause-reference.md` |
 | **How long the text is, in the unit a reviewer uses** | `wc -w LICENSES/ACD-1.4.txt` (and `LICENSES/ACD-1.0.txt`), and the same over GPL-3.0 from gnu.org, counting the operative text of each | **4,896 words in full; 4,574 in the operative text** (clause 1 to the end). **GPL-3.0 is 5,644 and 4,617** by the same method (operative = `TERMS AND CONDITIONS` to `END OF TERMS AND CONDITIONS`). So ACD-1.0 is **43 words shorter than GPLv3's operative text and 748 shorter overall**; **the 1.4 draft, the version we will submit, is not: 5,658 words in full and 5,320 from clause 1, longer than GPL-3.0 on both counts (2026-11-11, `against.md` #6)**; **on 2026-11-12, after T54 removed 105 words of reasons from §8.4 (closing errata E78), it is 5,553 in full, 91 shorter than GPL-3.0, and 5,215 from clause 1, 598 longer: shorter overall, still longer in the operative text**; **as frozen on 2026-11-23, after the later trials restored qualifiers, ACD-1.4 is 5,879 words in full and 5,542 from clause 1, 235 and 925 longer than GPL-3.0** (where the words went: `ACD-1.4-CHANGELIST.md`, the breakdown of the word count); for scale, Apache-2.0 is 1,581 and MPL-2.0 2,435. **This row exists because length has been given on this list as a reason not to approve a licence**, and until 2026-09-09 we had described this text only in sections, clauses and lines. **It answers the number and not the whole argument**: the objection as stated was *wordy and proscriptive, therefore no one else will use it*, and only the first half is measurable. ACD-1.0 imposes no conditions (§10.1), but its adoption is one repository |
@@ -747,15 +762,16 @@ machine can find are not present.
 | **The successor draft passes the same mechanical audit as the text under discussion** | run the checks in the rows above against `LICENSES/ACD-1.2.txt` (the successor, frozen 2026-10-17) as well | **clean, 2026-09-28** (measured on the draft that became `ACD-1.2.txt`): ten defined terms, none unused; sixteen sections numbered 1–16 with no gap; zero non-ASCII bytes; all forty-three internal cross-references resolve to a clause that exists; an authoritative-language clause is present; and the operative text contains no `shall` and no `must`. **This row exists because §4c asserted these properties of the text under discussion and never of the version this submission would actually become.** **⚠ Two caveats, both about the measurement.** `must` appears twice in the draft's own status block — *"Citations to 1.0 **must** keep …"* — which is the draft describing itself, not a term of the licence; the claim is about the operative text and the count is stated with its scope. And **the clause count is deliberately not given here**: an ad-hoc pattern counted 47 and 82 on the same file and both were wrong. **The authority for that number is the draft's own declaration, which `Check 468` compares against the text on every build** **Re-run 2026-11-01 against `LICENSES/ACD-1.4-DRAFT.txt`** — the working draft from which the version to be submitted will be finalized on the day of submission, so the row now covers the text a reviewer would actually receive: **clean** — ten defined terms, none unused; sixteen sections numbered 1–16; zero non-ASCII bytes; every internal reference resolves to a clause or section that exists (65 references to 31 clauses); the authoritative-language clause is present (§15.4); `shall` 0 and `must` 0 in the operative text (`must` appears three times in the draft's own status block, as above). **The finalized text must be re-measured on the day it is finalized**; this result does not carry over. **The whole row is reproduced by one command**, `python3 .github/scripts/measure_section4c.py <version>` (added 2026-11-01; it also reproduces the values this table records for ACD-1.0) |
 | The machine-readable layer does not overstate its status | `grep -o 'isOsiApproved="[a-z]*"' LICENSES/ACD-1.0.spdx.xml` and the `osiApproved` / `spdxListed` fields | all **false** |
 
-**Re-derived again on 2026-09-10: the five mechanically derivable rows all reproduce (10 terms, 82 clauses, 16 contiguous sections, 0 non-ASCII bytes, 33 / 33 clause pointers), and **Check 460 (n) now compares them with the artefacts on every pull request**, so this table can no longer drift silently. The hand-read rows are deliberately left outside that check — a machine must not certify what it cannot read. **Every row above was re-derived from the artefacts on 2026-09-06, and three were wrong.** The
+**Re-derived again on 2026-09-10: the five mechanically derivable rows all reproduce (10 terms, 82 clauses, 16 contiguous sections, 0 non-ASCII bytes, 33 / 33 clause pointers), and **Check 460 (n) compares the five enumerated values with the artefacts on every pull request**. This does not cover every row or establish the truth of the hand-read claims. The hand-read rows are deliberately left outside that check — a machine must not certify what it cannot read. **Every row above was re-derived from the artefacts on 2026-09-06, and three were wrong.** The
 entry count was stale; the clause-pointer count and the defined-term minimum were wrong when
 written, since both of their inputs are frozen and could not have drifted. They are corrected
 here and are now checked on every CI run against the artefacts themselves rather than against a
 remembered number. A fourth was nearly reported in error: counting the negative self-claims with
 a looser pattern than the one this table names gives 10 or 11 rather than 9, because "contains
-nothing" contains the string "contains no". **Under the five phrase forms this row actually
-lists, the count is 9 and the row is correct** — which is the reason the counting rule is now
-stated in each row rather than left to the reader.
+nothing" contains the string "contains no". **Under the five phrase forms listed in that historical ACD-1.0 inventory, the count was 9.**
+That counting result did not establish the truth of every denial. The ACD-1.4 row above now
+separates its inventory from the known semantic defect; the counting rule must be stated
+without turning a count into proof of meaning.
 
 **Why this is worth stating rather than skipping.** Drafting defects that reviewers routinely
 catch in new licences are disproportionately of the mechanical kind: a term used but never
@@ -792,24 +808,22 @@ verified once is not a property that stays true.
   repository runs on. **The name ACD-1.0, the generalised instrument, the submission packet and
   the review apparatus took shape during that delegated work, and I came to know their concrete
   state afterwards.** It is applied to **my** work. **I do not review the repository**; what
-  reaches me is a summary, not the files. **The licence is the exception: I read it in full and
-  understood it before sending.** I am the Dedicator and the steward and I answer for it;
+  reaches me is a summary, not the files. **The recorded full reading concerns ACD-1.0 before its posting on 2026-08-26.
+  Whether the owner has read and understood ACD-1.4 is for the owner to state separately,
+  as §B.0 records; the earlier reading does not establish that fact for the current target.** I am the Dedicator and the steward and I answer for it;
   **I did not write its clauses.** The text cites exactly one external instrument
   (Article 4(3) of Directive (EU) 2019/790, in Section 1.10), deliberately, because invented or
-  misattributed authority is the characteristic failure of machine-drafted legal text. Its
-  internal consistency — contiguous numbering, resolution of every cross-reference, use of all
-  ten defined terms, no obligation-imposing word directed at the user, nothing specific to my
-  project — is enforced in continuous integration, so those are conditions the repository cannot
-  be in violation of rather than assertions of care. **What none of that establishes is that the
-  reasoning is sound**, which is what I am here to find out. A fuller statement is in section E.1.
+  misattributed authority is the characteristic failure of machine-drafted legal text. CI checks enumerated structural properties: numbering, reference targets, use of
+  defined terms, and listed obligation-imposing and project-specific constructions.
+  The measurements in §4c state their versions and scope. Passing these checks does not
+  establish the absence of every possible obligation, project dependency, or drafting defect.
+  **It does not establish that the reasoning is sound**, which remains a question for review. A fuller statement is in section E.1.
 - **Form.** The instrument is styled a *dedication* and contains a public-domain dedication
   (Section 3). I am aware of the committee's history with dedication-shaped instruments.
   Section 4 is a licence granted **independently** of Section 3 and expressly does not
   depend on Section 3 being ineffective (2.4, 4.4). Section 4 is granted *"whether or not Section 3 is effective"* (ACD-1.4 §4.4; the words "redundant but not void" were in 1.0 and were removed in 1.1) *(2026-11-27: matched to the ACD-1.4 text.)*. The licence is therefore
   a licence in its own right, and is what I ask the committee to review.
 
-Thank you for your time.
-
-Yuta Yokoi
+以上は審査者向けの参考資料であり、送信するメールではない。
 
 ---

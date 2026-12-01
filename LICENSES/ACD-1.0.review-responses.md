@@ -44,7 +44,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 |---|---|
 | 出したもの | OSI **`license-discuss`** への投稿（一般的な議論リスト・意見を聞くこと） |
 | 出していないもの | **`license-review`（承認申請の窓口）** / SPDX License List への収録申請。**承認の手続きはまだ何も始めていない** |
-| SPDX を見送った理由 | SPDX は「相当程度の実使用」を求める。現在の使用実績は本リポジトリ 1 件で、その条件を満たしていない。**満たしていないものを出さない**のが誠実である |
+| SPDX を見送った理由 | [SPDX の収録指針（2026 年 10 月版）](https://github.com/spdx/license-list-XML/blob/main/DOCS/license-inclusion-principles.md) は、1 件又は少数でも重要なプロジェクトでの利用を評価する一方、起草者だけの利用（*only by the license drafter*）は substantial use に当たらないと明記する（`rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt` 54〜56 行・meta Q32c-2・`against.md` #296）。現在の実績は起草者である自分の本リポジトリだけで、この基準を満たしていない。**満たしていないものを出さない**のが誠実である（議題 52 で原則は変えないと決めた）。件数が 1 であること自体は失格の基準ではない |
 | いま欲しいもの | 起草では解消できない論点（dedication 型の是非・§12 の各国法での効き方・§8.4 の射程）について、**第三者の目による判断** |
 
 **この区別は最初の投稿で明示したほうがよい。** 「approval を求めているのか discussion を求めているのか」はリストで頻繁に確認される点であり、先に述べておくと以後のやり取りが噛み合う。
@@ -55,8 +55,9 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > I have posted here on license-discuss rather than submitting to license-review,
 > because I would rather find out whether this instrument should exist at all
 > before asking anyone to approve it. I have deliberately not submitted this to the SPDX
-> License List, because SPDX asks for substantial real-world use and this text
-> currently has exactly one user — my own project. I would rather be told that
+> License List. Its October 2026 guidelines exclude drafter-only use from substantial use,
+> and this text currently has only my own project as a user. One significant project can
+> otherwise qualify, so the count alone is not the reason. I would rather be told that
 > the instrument is unnecessary, or that a particular section does not work,
 > than have it listed on the strength of nobody having read it closely.
 
@@ -211,9 +212,10 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **8. Licence must not be specific to a product.** The text speaks only of
 > "the Work", "the Dedicator" and "You". Section 16.3 states that it may be
 > applied by anyone, to any work. My own project's application of it is a
-> separate file (`LICENSE`), not part of the text. This separation is enforced
-> mechanically in my repository, so that the text cannot acquire
-> project-specific content by accident.
+> separate file (`LICENSE`), not part of the text. Check 441g scans the licence
+> for a listed set of project names, identifiers, URLs and placeholder patterns.
+> A pass supports that limited check; it does not prove that no other
+> project-specific wording could enter the text. Reusability still needs reading.
 >
 > **9. Licence must not restrict other software.** Section 4.3 attaches no condition of any kind to the
 > licence and Section 10.1 imposes none upon You in respect of the Work, so there is nothing that could reach other software.
@@ -227,7 +229,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > interface or medium. Section 2.3 requires no click-through or other act of
 > assent.
 
-**なぜこう答えるか**: OSD 6 が最大の誤読ポイントである。近年この種のリストに来る「AI を扱うライセンス」の大半は**制限**（学習禁止・用途制限）であり、レビュアはその前提で読み始める。**「§6 は許諾であって制限ではない」を OSD 6 の項で先に言う**のが最も効く。OSD 8 については「本文とプロジェクトへの適用宣言が別ファイルであり、それが機械強制されている」という事実が強い（Check 441 の「プロジェクト固有要素ゼロ」）。
+**なぜこう答えるか**: OSD 6 が最大の誤読ポイントである。近年この種のリストに来る「AI を扱うライセンス」の大半は**制限**（学習禁止・用途制限）であり、レビュアはその前提で読み始める。**「§6 は許諾であって制限ではない」を OSD 6 の項で先に言う**のが最も効く。OSD 8 については、本文とプロジェクトへの適用宣言が別ファイルであることと、Check 441g が列挙したプロジェクト名等のパターンを検査することを示す。**2026-11-30 訂正**: 旧文の「偶然にプロジェクト固有の内容が入ることはできない」は保証が広すぎた。列挙外の名称や固有の条件まで不在と証明する検査ではない。
 
 ---
 
@@ -271,10 +273,12 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **English:**
 >
 > One project uses this: mine. I have not sought adopters, and I would rather
-> say that plainly than present a single repository as an ecosystem. This is
-> also why I have not gone to SPDX, which asks for substantial use. If the
-> committee's view is that a licence with one user should not be reviewed at
-> all until that changes, that is a reasonable position and I will accept it.
+> say that plainly than present a single repository as an ecosystem. SPDX's
+> October 2026 guidelines distinguish one significant project from use confined
+> to the drafter; the latter does not demonstrate substantial use. That is the
+> basis for deferring a separate SPDX request. If the committee's view is that
+> a licence with one user should not be reviewed at all until that changes,
+> that is a reasonable position and I will accept it.
 
 ### A3. 長い
 
@@ -295,7 +299,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **English:**
 >
 > Partly, yes, and Section 6.5 says so on its face: it states expressly what
-> Sections 3 to 5 would in any event achieve. I kept it for two reasons that I
+> Sections 3 to 5 would in any event permit. I kept it for two reasons that I
 > think survive the redundancy objection, but I acknowledge it is a judgement
 > call.
 >
@@ -375,7 +379,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > | Unlicense | Not addressed | No | No | No | None |
 > | 0BSD / MIT-0 | Not addressed | No | No | No | None |
 > | MIT / BSD-2 | Not addressed | No | No | No | Notice |
-> | Apache-2.0 | Yes, limited to the Work and Derivative Works | No | No | No | Notice, NOTICE file, change marking |
+> | Apache-2.0 | Yes — §3 covers claims licensable by the Contributor and necessarily infringed by its Contribution alone or combined with the Work to which it was submitted; the listed acts concern the Work | No | No | No | Licence copy, change notices, retained notices and applicable NOTICE attribution (§4); the patent-termination trigger in §3 concerns litigation alleging infringement by the Work or an incorporated Contribution |
 > | BSD-2-Clause-Patent | Yes, to Contributions alone or in the combination they were added to | No | No | No | Notice |
 > | BlueOak-1.0.0 | Yes, *"everything with this software"* | No | No | No | Licence text or link (30-day cure) |
 > | UPL-1.0 | Yes, to the Software and listed Larger Works | No (but names *data* as licensed material) | No | No | Notice |
@@ -397,12 +401,12 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 | 想定される指摘 | 短答（英文で述べる要点） |
 |---|---|
-| GPL 互換か | Condition-free なので GPLv2/v3 いずれにも取り込める。ACD-1.0 の側から何も要求しないため互換性の問題が生じる余地がない |
+| GPL 互換か | ACD-1.0 §4.5 は Work の改変物・集合物を別の条件で配ることを許し、受領者に ACD の通知維持などを求めないので、ACD が対象にする素材を GPL の下へ取り込む方向を妨げる条件は見当たらない。ただし、特定の結合物については GPL の版、第三者の素材と権利、Work とライセンス本文（§16）の区別を確認する。全面的な互換性の法的評価を済ませたとは述べない |
 | 誰が steward か | **Dedicator（適用者）本人**。テキストを書いたのは AI だが、適用し・提出し・責任を負うのは人間である。1.0 のテキストは動かない ——**担保しているのは 1 つではない**: 識別子が 1 つの固定テキストを指し続けるのは §16.4 の目的条項、我々が改訂しないのは `FROZEN.md` と **Check 453** の sha256 pin（**条文の効果ではない**）。改訂は 1.1 以降の別バージョンとして行う。**後継識別子は §16.4 が名指ししていない**ため文言上は守られていない（**E14**） |
 | どのカテゴリでの承認を求めるか | カテゴリの割当は委員会の判断に委ねる。特定のカテゴリを主張しない |
-| 機械可読記述子（JSON）の位置づけ | 非規範。本文が唯一の権威。記述子が本文と食い違えば本文が勝ち、CI（Check 451）が食い違いを BLOCKING で検出する |
+| 機械可読記述子（JSON）の位置づけ | 非規範。本文が唯一の権威。記述子が本文と食い違えば本文が勝つ。CI（Check 451）は参照先の実在・通知や状態値の同期など、実装が列挙した性質を検査する。記述子のすべての意味の食い違いを検出するわけではなく、各記述が引用条項に支えられるかは読解が要る（`submission-reference.md` §4c・2026-11-30 訂正） |
 | なぜ ASCII 限定か | 転記・メール・古いツールでの毀損を避けるため。CI（Check 441）が純 ASCII を強制する |
-| 名称の由来 | Autonomous（本リポジトリの運用モデル）/ Commons（条件ゼロで共有領域に置く）/ Dedication（許諾ではなく献呈という法的形式）。2026-08-23 時点で SPDX License List・OSI 承認一覧のいずれにも同名・類似識別子が無いことを確認済み（`acd-license-rationale.md` §6） |
+| 名称の由来 | Autonomous（本リポジトリの運用モデル）/ Commons（条件ゼロで共有領域に置く）/ Dedication（§3 の献呈を表す名称。法的構造はそれだけでなく、§4 の独立した許諾と §5 の約束も並ぶ）。2026-08-23 時点で SPDX License List・OSI 承認一覧のいずれにも同名・類似識別子が無いことを確認済み（`acd-license-rationale.md` §6） |
 | 実装（コード）は誰が書いたか | 本リポジトリは AI が実装し人間が設計・監査する体制で運用している。ライセンス本文もその過程で起草された。**この事実を隠さない**（§9 の存在理由と直結する） |
 | 撤回する用意はあるか | ある。Q1 の最後の一文がその表明である |
 | 前文の「献呈は特許を明示に留保するか沈黙する」には反例がある（errata E88・2026-11-23） | 認めて errata を指す。英文の要点: *"The preamble's first paragraph is about the legal tools in common use, as its second sentence says. Lifted out of that paragraph, the sentence about dedications is untrue: a modified CC0 that addresses patents was mentioned on license-discuss in 2013, and ACD is itself a dedication that grants a patent licence. Errata E88 records this. The preamble is not operative (Sections 1 to 16 are, and nothing in the preamble qualifies them), so nothing anyone may do turns on it."* 直さない理由（1 文だけを限ると、限っていない隣の文が全称に見える）は errata の E88 の行に在る。同じ段落の「許容型は学習について沈黙する」は、承認済みの 141 本については `ACD-1.0.dig-2026-09.md` §1.95 の表（機械学習・学習の語が 141 本で 0 件・2026-11-30 に `gap-measurements.md` §1.97 から直した —— あちらは義務の語の全数を数えた節）が支える（合議の議題 1・d7 の条件） |
@@ -414,8 +418,8 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 1. **聞かれたことに答える。** この種のリストで最も嫌われるのは、指摘に答えず別の長所を語ることである。
 2. **一度に全部貼らない。** 本ドシエは長いが、リストに投げるのは**その回に問われた項目だけ**にする。全文投下は読まれない。
 3. **「その指摘は正しい」を惜しまない。** §4 の 4 項目はいつでも認めてよい。認めても失うものが無いように書いてある。
-4. **本文を審査中に直さない。** 妥当な指摘は「次版でこうする」と述べて記録する（1.1 は凍結済み・次版は 1.2）。直したくなったら `FROZEN.md` を消したくなるが、それは**審査側が見ているテキストとの乖離**を作る行為である（Check 453 が機械的に止める）。
-5. **数日の沈黙で結論を出さない。** 公開規則の通常の Decision Date は、初回提出から 60 日、改訂版は提出から 30 日かつ初回から 60 日以上で、延長されうる。委員会の合意形成と理事会の決定は別であり、その日付での承認を保証しない（`AS-OF.md`・`READY-TO-SUBMIT.md` 手順 7）。**2026-11-30 訂正:** 旧文の「最終提出から 2 か月」「改訂のたびに時計が戻る」は、同じ文に追記済みの 60/30 日の規則と食い違っていた。McCoy 氏の 2026-08-28 の説明は、その時の実務の記録として読む。数日の無応答だけで催促せず、長期の停止をどう確認するかは `SUBMISSION-MATERIALS.md` 手順 7 に従う。
+4. **本文を審査中に直さない。** 妥当な指摘は「次版でこうする」と述べて記録する（1.0〜1.4 は凍結済み。現在の次版草案は `LICENSES/README.md` の「次版の草案」行で確かめる。2026-11-30 訂正: ここには「次版は 1.2」が残っていた）。直したくなったら `FROZEN.md` を消したくなるが、それは**審査側が見ているテキストとの乖離**を作る行為である（Check 453 が機械的に止める）。
+5. **数日の沈黙で結論を出さない。** 公開規則の通常の Decision Date は、初回提出から 60 日、改訂版は提出から 30 日かつ初回から 60 日以上で、延長されうる。委員会の合意形成と理事会の決定は別であり、その日付での承認を保証しない（`AS-OF.md`・`READY-TO-SUBMIT.md` 手順 7）。**2026-11-30 訂正:** 旧文の「最終提出から 2 か月」「改訂のたびに時計が戻る」は、同じ文に追記済みの 60/30 日の規則と食い違っていた。McCoy Smith 氏の 2026-08-28 の説明（委員会の実務: 最終提出から 2 か月の審査サイクル＋理事会の会合日程）は、その時の実務の記録として公開規則と併記する（`AS-OF.md`・議題 53）。「延長されうる」は公開規則の *"circumstances may require us to extend the Decision Date further"*（`rounds/2026-09-14-osi-normative-pages-snapshot.txt`）。数日の無応答だけで催促せず、長期の停止をどう確認するかは `SUBMISSION-MATERIALS.md` 手順 7 に従う。
 6. **敵対的な読みに感謝する。** 本ドシエの想定問答の多くは、起草時に「敵対的承継人 / 被告側弁護士 / 翻訳者 / 機械」のレンズで自分に対して行った攻撃の再演であり、外部から同じことをしてもらえるのは得である。
 
 ---

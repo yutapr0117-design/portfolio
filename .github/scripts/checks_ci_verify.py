@@ -407,6 +407,8 @@ def run(ctx):
     _sc489 = ROOT / ".github" / "scripts"
     _draft489 = f"LICENSES/ACD-{_mqd489._current_draft_version()}-DRAFT.txt"
     _tools489 = (
+        # 言い換えの表の範囲・列・小項の展開 (2026-12-01・#5001 の案): 範囲を両端だけに縮める退行は表の行数が少し減るだけで黙る
+        (["paraphrase_sheet.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),
@@ -416,6 +418,11 @@ def run(ctx):
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
     )
     _bad489 = []
+    from checks_license_self_reporting import URL_REFERENCE
+    _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
+                ("[#999](https://example.org/law#E999)", "[#999]()"),
+                ("<https://example.org/#205> #999 PR#999 E999", "<> #999 PR#999 E999")]
+    _bad489.extend(f"dossier URL/reference namespaces: {a!r}" for a, b in _urls489 if URL_REFERENCE.sub("", a) != b)
     for _args, _want in _tools489:
         try:
             _r = subprocess.run([sys.executable, str(_sc489 / _args[0]), *_args[1:]], cwd=ROOT, text=True,
