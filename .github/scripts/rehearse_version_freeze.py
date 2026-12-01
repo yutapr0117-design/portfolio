@@ -192,16 +192,17 @@ def rehearsal_tree_selftest_errors() -> list[str]:
     from unittest.mock import patch
 
     errors = []
+    header = "Synthetic draft\n  Changes in this draft\n    * Synthetic change\n\n"
     for caller_version, caller_applied in (("9.9", "ACD-9.8"), ("8.1", "ACD-8.0")):
         with tempfile.TemporaryDirectory() as directory:
             parent = Path(directory)
             caller, target = parent / "caller", parent / "target"
             for root, version, applied in ((caller, caller_version, caller_applied), (target, "9.9", "ACD-9.8")):
                 (root / "LICENSES").mkdir(parents=True)
-                (root / "LICENSES" / f"ACD-{version}-DRAFT.txt").write_text("Synthetic draft\n", encoding="utf-8")
+                (root / "LICENSES" / f"ACD-{version}-DRAFT.txt").write_text(header + "-" * 80 + "\nSynthetic body\n", encoding="utf-8")
                 (root / "LICENSE").write_text(f"SPDX-License-Identifier: {applied}\n", encoding="utf-8")
             (target / "LICENSES/ACD-9.9-CHANGELIST.md").write_text(
-                "## 付録: 確定時点の草案ヘッダ（逐語）\nChanges in this draft\n    * Synthetic change\n", encoding="utf-8")
+                "## 付録: 確定時点の草案ヘッダ（逐語）\n\n```\n" + header.rstrip() + "\n```\n", encoding="utf-8")
             (target / "LICENSES/CHANGES-ACD-9.10.txt").write_text("Synthetic next list\n", encoding="utf-8")
 
             def fake_run(command, **kwargs):
