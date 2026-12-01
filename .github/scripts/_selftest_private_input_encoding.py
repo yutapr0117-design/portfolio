@@ -149,7 +149,9 @@ def main() -> int:
                       case.get("source_phrase_registered", "n/a"))
     if passed != len(cases) and not args.json:
         first = cases[0]
-        print(f"encoding evidence: UTF16 rc={first.get('rc')} expected_hash={first.get('source_phrase_registered')}")
+        print(f"encoding evidence: UTF16 rc={first.get('rc')} expected_hash={first.get('source_phrase_registered')}; "
+              f"normal={sum(row['passed'] for row in cases[16:])}/6 "
+              f"rejected={sum(row['passed'] for row in cases[:16])}/16")
     return int(passed != len(cases))
 
 
