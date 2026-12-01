@@ -18,7 +18,7 @@ canonical-ref: .github/scripts/checks_license_draft.py (Check 468n / 468s / 定�
 - `draft_length_claims(licenses_dir, skip)` —— 460 (x)。`length_sites(..., "outward")` の場所のうち、実測と違うものを誤りの文にする。
 - `materials_0d_mismatches(materials, clauses)` —— 468（§0d）。提出の材料 §0d の表が前提にする草案の状態（外した語が無い・足した語が在る）を、草案の本文と照らす（2026-11-15）。
 - `errata_list_mismatch(pre, ver, errata)` —— 468i の両向き。errata が「この草案で閉じた」とする番号が冒頭の一覧に在ること（順向き）と、変更の箇条が名乗る番号がこの草案で閉じた印を持つこと（逆向き・2026-11-15）。
-- `defined_term_uses(clauses)` —— 468（定義語）。定義した語が、定義した条の外で 1 回以上使われているか。
+- `defined_term_uses(clauses)` —— 468（定義語）。一般定義は定義した条の外、`In Section N.M` の局所定義は指定した条の内で 1 回以上使われているか。
 
 ## Why
 
@@ -46,6 +46,10 @@ uses, bad = defined_term_uses(cur_clauses)
 
 - 語数内訳の束名が重複した表、曖昧または未存在の束名、同じ行を二度名指す列挙からは和を作らない。`length_sites(..., "all")` は診断を返すため、`sync_stated_counts.py --apply` は書込み前に止まる。束の分類そのものの適否や、語数が効果を表すかは判定しない。
 - Check 498 は12対照を実行し、同名行の値が同じ場合・異なる場合、無名行と、一意な省略・曖昧な省略・別名で同じ行を二度選ぶ場合を照合する。Check 467d も同じ表の読取りを使う。
+
+- 定義使用の計測は、局所定義の範囲を他の条へ広げない。指定した条が定義を置く条と同じなら定義の文だけを除き、その前後の実使用を数える。定義が意味を説明する文の中の自己参照は使用にしない。
+- 同じ語を異なる範囲で定義した場合も個々に数え、辞書の上書きで一方の未使用を消さない。返す件数のキーは、語が重なるときに限り定義条と範囲を付ける。これは語の出現の検査で、定義の法的な解釈の判定ではない。
+- `python3 -m doctest .github/scripts/_lib_draft_counts.py` で、範囲外の同名語、同条内の実使用、定義の自己参照、異なる局所定義を対照にできる（2026-12-01（JST））。
 
 ## Change impact
 
