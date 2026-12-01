@@ -298,6 +298,8 @@ def _get(url: str) -> str:
 
 def _corpus(argv: list[str]):
     """(母集団の説明, [(id, 本文 or None)])。None は取得の失敗 (0 として数えない)。"""
+    if "--texts" in argv and "--wp-json" in argv:
+        raise SystemExit("Select one corpus: --texts DIR or --wp-json FILE...")
     if "--texts" in argv:
         d = Path(argv[argv.index("--texts") + 1])
         files = sorted(d.glob("*.txt"))
