@@ -31,6 +31,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        **ヘッダは対象外** ——実測で草案の `must` 2 件は条文ではなく草案についての注記で、
        **file 全体で数えるとヘッダの散文が条文の性質として報告される。**
        463b: 申請日に実際に使う `LICENSES/SUBMISSION-MATERIALS.md` の要件表が、各要件の行（事実の列が空でない）を持つこと (2026-11-01)。
+       両表で必須項目の行は一意とする。複数の答えを `any` / 辞書の先勝ちで一つの回答済みに畳まない。
   477. **審査者へ実際に送った本文が、凍結されている canonical テキストと一致すること**
        (BLOCKING): `LICENSES/rounds/*-sent.txt` はリストへ送った文面を逐語で保存した file で、
        そのうち本文を貼り付けたものは **審査者が実際に読んだテキスト**である。Check 453 は
@@ -211,6 +212,34 @@ def submission_fact_failures() -> list[str]:
             if submission_fact_matches(value, pattern) != expected]
 
 
+def duplicate_requirement_rows(rows, requirements, *, flags=0):
+    """Count matching rows before any answer or dictionary can hide a duplicate."""
+    counts = [(name, sum(len(row) >= 2 and re.search(pattern, row[0], flags) is not None
+                         for row in rows)) for name, pattern in requirements]
+    return [(name, count) for name, count in counts if count > 1]
+
+
+def requirement_row_failures():
+    cases = [
+        ("single", [["Review", "None"]], [("review", r"^Review$")], 0, []),
+        ("same answer twice", [["Review", "None"], ["Review", "None"]],
+         [("review", r"^Review$")], 0, [("review", 2)]),
+        ("empty answer still duplicates", [["Review", "None"], ["Review", ""]],
+         [("review", r"^Review$")], 0, [("review", 2)]),
+        ("case-insensitive English", [["Review", "None"], ["REVIEW", "Counsel"]],
+         [("review", r"^Review$")], re.I, [("review", 2)]),
+        ("same Japanese requirement", [["法的レビュー", "無し"], ["法的レビュー（追加）", "有り"]],
+         [("法的レビュー", r"^法的レビュー")], 0, [("法的レビュー", 2)]),
+        ("different supporting rows", [["gap（既存）", "Fact"], ["gap (a)", "Detail"],
+                                      ["gap (b)", "Detail"]], [("gap（", r"^gap（")], 0, []),
+        ("unrelated rows", [["Review", "None"], ["Source", "URL"]],
+         [("review", r"^Review$")], 0, []),
+        ("missing stays with the presence check", [], [("review", r"^Review$")], 0, []),
+    ]
+    return [name for name, rows, requirements, flags, expected in cases
+            if duplicate_requirement_rows(rows, requirements, flags=flags) != expected]
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -265,6 +294,7 @@ def run(ctx):
             if bool(re.search(_legal463, _value)) != _want:
                 _bad463.append("legal-review 開示の正負対照が失敗 (不在を必須にせず、空欄は認めない)")
         _bad463.extend(f"要件表の出所対照: {_case}" for _case in requirement_source_failures())
+        _bad463.extend(f"材料行の一意性の対照が失敗: {_case}" for _case in requirement_row_failures())
         if _i463 < 0 or _j463 < 0:
             _bad463.append("§B.0 (Facts for the owner's message) / §B.1 の見出しが見つからない (材料と参考資料の境界が失われている)")
         else:
@@ -278,6 +308,9 @@ def run(ctx):
                     _miss463.append(_n)
             if _miss463:
                 _bad463.append(f"§B.0 の材料の表に OSI 要求項目の行が無いか、事実の列が空: {_miss463}")
+            _dup463 = duplicate_requirement_rows(_rows463, [(_n, _left) for _n, _left, _fact in _req463], flags=re.I)
+            if _dup463:
+                _bad463.append(f"§B.0 の材料の表で同じ必須項目に複数の行がある (答えを一つに整理する): {_dup463}")
         # ── 463b: 申請日の 1 枚 (SUBMISSION-MATERIALS.md) の要件表が、各要件の行を持つこと ──
         #   §B.0 は 1.0 向けの文面で、申請の日に実際に使うと宣言されているのは
         #   `SUBMISSION-MATERIALS.md` の要件表 (「申請の日に使うのはこの 1 枚」)。そちらはどれかの行が
@@ -298,27 +331,30 @@ def run(ctx):
             #   旧版は空文字列だけを空とし、事実を「—」にした行を事実ありと数えた (監査 #37)
             _ls463b = requirement_source(_sm463.read_text(encoding="utf-8")).splitlines()
             _h463b = next((_k for _k, _ln in enumerate(_ls463b) if re.match(r"^\|\s*項目\s*\|\s*事実", _ln)), None)
-            _tbl463b = {}
+            _tbl463b = []
             for _ln in (_ls463b[_h463b + 2:] if _h463b is not None else []):
                 if not _ln.lstrip().startswith("|"):
                     break
                 _cells = [_c.strip().strip("\u3000").strip() for _c in _ln.strip().strip("|").split("|")]
                 if len(_cells) >= 2:
-                    _tbl463b.setdefault(_cells[0], _cells[1])
+                    _tbl463b.append(_cells[:2])
             _lack463b = [_r for _r in _rows463b
                          if not any(_k.startswith(_r) and re.search(r"[0-9A-Za-z\u3040-\u30ff\u4e00-\u9fff]", _v)
-                                    for _k, _v in _tbl463b.items())]
+                                    for _k, _v in _tbl463b)]
             if _h463b is None:
                 _bad463.append("463b: SUBMISSION-MATERIALS.md に要件表の見出し (| 項目 | 事実…) が無い (読めないまま黙らせない)")
             elif _lack463b:
                 _bad463.append(f"463b: SUBMISSION-MATERIALS.md の要件表に行が無い (または事実が空): {_lack463b}")
+            _dup463b = duplicate_requirement_rows(_tbl463b, [(_r, '^' + re.escape(_r)) for _r in _rows463b])
+            if _dup463b:
+                _bad463.append(f"463b: SUBMISSION-MATERIALS.md の要件表で同じ必須項目に複数の行がある: {_dup463b}")
         check(
             not _bad463,
             # **件数は導出する（2026-09-13 是正）。** ここは長らく「11 項目」とリテラルで書かれており、
             # **項目を足しても OK メッセージは 11 のままだった** —— Check 460 が他所で禁じている
             # 「自己申告の件数が実測とずれる」を、**Check 自身の成功メッセージでやっていた。**
             # 成功メッセージは読み手が最も信用する場所なので、ここでの drift は最も悪い。
-            f"Check 463: 材料 (§B.0) の表が OSI の要求 {len(_req463)} 項目の行をすべて持ち、申請日の 1 枚 (SUBMISSION-MATERIALS.md) も {len(_rows463b)} 行すべてを持つ",
+            f"Check 463: 材料 (§B.0) の表が OSI の要求 {len(_req463)} 項目の一意の行を持ち、申請日の 1 枚 (SUBMISSION-MATERIALS.md) も {len(_rows463b)} 項目の一意の行を持つ",
             (f"Check 463: {_bad463}。要件の単一ソースは "
              "https://opensource.org/licenses/review-process。**§B.0 は実際にメールへ貼られる文面**で、"
              "§B.1 以降は貼らない参考資料である。#77 で 3 件の欠落を埋めたが、文面は増分のたび"
