@@ -290,7 +290,7 @@ def wdiff(a: str, b: str, context: int | None = None) -> str:
                 out.append("...")
             elif context is not None and len(run) > 2 * context + 1:
                 head = run[:context] if n > 0 else []
-                tail = run[-context:] if n < len(ops) - 1 else []
+                tail = run[-context:] if context and n < len(ops) - 1 else []
                 out.extend(head + ["..."] + tail)
             else:
                 out.extend(run)
