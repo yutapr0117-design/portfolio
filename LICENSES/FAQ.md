@@ -122,6 +122,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A8. 学習に使ってよいか。学習して作ったモデルや出力は自由か
 
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.modelAndOutputUnencumbered.value` を読むとき、true は、計算利用から生じた出力などについて §6.4 が定める範囲を要約する。個別の出力がパブリックドメインに属するという判定にも、第三者の素材を含まないという保証にも使えない。
+
 > **English:** Yes to both, as far as the Dedicator's rights go. Section 6.1 permits Computational
 > Use for any purpose; Section 6.2 says the Dedicator makes no Reservation; Section 6.4 says that,
 > to the fullest extent the law permits, no enforceable claim arises against You, under this
