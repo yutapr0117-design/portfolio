@@ -23,6 +23,8 @@ canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 
 どれも候補で、欠陥の証拠ではない。(k) は責任を外す条だけを数える（保証と依拠の否認は約束の違反の責任を外さないので、初版の 26 件の雑音を除いた）。
 
+(r) の否定条件は `cannot` も読む（2026-12-01）。登録済みの草案 §9.2 mutation が戻す `If it cannot be reformed or enforced` を、`Check 468ab` 自身が拾う。`cannot` だけで `or / nor` が無い条件や、否定の無い列挙は、この型の候補に増やさない。probe は複数文字の下位番号まで帰属させるので、語数や幅の error をこの捕捉の代わりには数えない。
+
 ## Change impact
 
 候補は 1c（試作）、30（反例）、50（法律家への問い）、2f（先例）へ回す。
