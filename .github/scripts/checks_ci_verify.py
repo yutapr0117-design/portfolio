@@ -86,6 +86,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
   489. 版確定日に手で回す道具が今の tree で動く: 確定手順 (ACD-1.1-CHANGELIST.md §0.13) が頼る道具は
        CI のどこからも実行されず、版の命名や本文の書式が変わって壊れても確定当日まで分からない。実際に
        実行し、終了コードと「何かを測った」ことを示す出力 (件数が 0 でない等) を見る。
+       record_read の entry が表・ログの構造を壊す前に停止することを一時資料の実 CLI で照合する。
        .github/scripts/*.py 全件の構文も見る。(BLOCKING)
 
 """
@@ -413,6 +414,7 @@ def run(ctx):
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),
         (["measure_descriptor_carryover.py"], r"が引く条 [1-9]\d* 件"),
+        (["_selftest_record_read_entry.py"], r"record entry self-test: [1-9]\d* / [1-9]\d* passed"),
         (["measure_clause_clarity.py"], r"ACD-\S+ draft +[1-9]"),
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),

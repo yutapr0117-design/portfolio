@@ -21,6 +21,8 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 ## Constraints
 
+- Check 489 の読了メモ対照は `_selftest_record_read_entry.py` を実行し、一時 Git/mbox 上の実 CLI で入力拒否と記録の保全を見る。正式な読了や候補一覧は書き換えない。
+
 - 行の形は本体の表と同じ（`| # | 検査内容（要約） | 級 | 所在 |`）。
 - 同じ番号の行を本体とこの冊の両方に置かない（64 が止める）。
 
