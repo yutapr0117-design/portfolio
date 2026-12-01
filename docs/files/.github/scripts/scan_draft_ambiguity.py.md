@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/scan_draft_ambiguity.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 ---
 
@@ -22,6 +22,12 @@ canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 ## Constraints
 
 どれも候補で、欠陥の証拠ではない。(k) は責任を外す条だけを数える（保証と依拠の否認は約束の違反の責任を外さないので、初版の 26 件の雑音を除いた）。
+
+2026-12-01（JST）の (k) 訂正: 同じ節に約束の条番号が現れるだけでは、免責の例外として数えない。
+免責自身の節・項を主語にした `does not limit` の文から、違反の責任について挙げた条番号を読む。§14.2 の連続した文と §8.2 の列挙の両方を扱う。
+約束の側も、その undertaking / covenant / promise が免責に `is subject to` と明示する場合だけ扱いが決まったと数える。
+単なる案内、別の節の例外、免責を約束の違反へ広げる文では候補が残る。既知の構文を拾う検査であり、法的効力や未知の言い回しを判定しない。
+`limiter_gaps` は Check 468ab も使う。`python3 -m doctest .github/scripts/scan_draft_ambiguity.py` で、参照だけを足した場合と例外の否定を消した場合が候補を消さないことを再現できる。
 
 ## Change impact
 
