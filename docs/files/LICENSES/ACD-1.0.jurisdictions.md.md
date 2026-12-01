@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -54,3 +54,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 ### For third parties / auditors
 
 本書は**結論を書いていない**。各節に「確立していないこと」があり、末尾に 4 点の限界（法的レビュー未了 / 問いの所在であって結論ではない / 法は動く / 訂正を歓迎）が明示されている。監査上は、この姿勢が `READY-TO-SUBMIT.md`「残る弱点」1 および想定問答 §4-A1 と一貫していることを見ればよい。
+
+
+## 2026-12-01 の補足
+
+§5d の2000年の放棄に関する見通しを、その後の第9巡回区の判断へ照合した。2020年の費用の判断、2019年の非先例の本案判断と、ACDへの未解決の適用を分ける。

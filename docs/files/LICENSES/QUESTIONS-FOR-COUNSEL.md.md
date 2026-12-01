@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.jurisdictions.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---
 
@@ -47,3 +47,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 - **AI（次のセッション）**: 問いを足すときは「帰結の大きさ」の順を崩さない。答えの出た問いは消さずに所在を足す。
 - **監査人**: 各問の「Why we doubt it」が、我々の読みが誤りうる理由を先に述べている。
 - **第三者（弁護士）**: どの 1 問から答えてもよい。短い答え 1 つが最も役に立つ。
+
+
+## 2026-12-01 の補足
+
+問い1(b)を、放棄の法理の存続とACDの個別の献呈の効果を区別する形へ更新した。法域別説明§5dの後続判例の確認に接続する。

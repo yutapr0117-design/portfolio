@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/FROZEN.md / LICENSES/ACD-1.0.submission.md / README.md
 ---
 
@@ -47,3 +47,8 @@ UPL との比較は公式 FAQ の Larger Works の指定方法も読む。将来
 
 - **審査者**: 弱点を探す必要はない。`READY-TO-SUBMIT.md` に自分から書いてある。
 - **監査人**: 「日本語だから読まれない」という実務上の障壁を、全訳ではなく地図で解いた例。
+
+
+## 2026-12-01 の補足
+
+放棄に関する2000年の発言を、後の裁判例未照合のまま現在の不利な根拠として使わない。ACDの献呈の効果が未確定であることは維持する。
