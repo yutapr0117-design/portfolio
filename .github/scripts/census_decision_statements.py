@@ -278,8 +278,17 @@ def strip_subject_history(subject):
     'New subject'
     >>> strip_subject_history('OSI mark. was[Re: Backlog assistance?]')
     'OSI mark. was[Re: Backlog assistance?]'
+    >>> strip_subject_history('MS-PL/GPL compatibility, was Re: For Approval: Microsoft Permissive License')
+    'MS-PL/GPL compatibility'
+    >>> strip_subject_history('was about Server-Side license but is about copyleft')
+    'was about Server-Side license but is about copyleft'
+
+    2026-12-01 (ec91d6・別の AI の PR 5411 を直して採る): 元の PR は「(was …」「[was …」「was: …」だけを旧件名の印と
+    読んだが、2007-08-21 の "MS-PL/GPL compatibility, was Re: For Approval: …" のように「, was Re:」で件名を替える通が
+    アーカイブに在り、PR のままだと旧い一覧で 1 本だった会話が 2 本に割れて「未読」が 1 増えた。コンマの後の
+    "was Re:" / "was Fwd:" も印として外す。文頭の "was about …" は英文なので切らない (旧 regex はこれを空にして会話を落としていた)。
     """
-    return re.sub(r"\s*(?:[\[(]\s*was\b|\bwas\s*:).*$", "", subject, flags=re.I).strip()
+    return re.sub(r"\s*(?:[\[(]\s*was\b|\bwas\s*:|,\s*was\s+(?:re|fwd?|aw)\s*:).*$", "", subject, flags=re.I).strip()
 
 
 def subject_key(subject):
