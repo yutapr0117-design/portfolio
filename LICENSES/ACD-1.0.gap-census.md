@@ -290,7 +290,11 @@ gap は**許諾の不在**ではなく**明示の不在**であり、4 条の文
 
 - `sui generis` / `database right(s)` / `96/9`（EU データベース指令）を含む本: **0**
 - `database(s)` の語を含む本: **3**（`OLFL-1.3`、`PostgreSQL`、`WordNet`）——**データベース権を名指しする本は無い**。`OLFL-1.3` は作品を *"use it in databases, data networks and online services"* する利用態様の列挙、`PostgreSQL` は製品名。**ただし `WordNet` は *"Permission to use, copy, modify and distribute this software and database"* とデータベースそのものを許諾対象に含む** ——権利の種類は名指さないが、**承認済みライセンスが既にデータベースを対象としている**ことは我々に不利な事実として記録する。
-- 種類を名指さずに非著作権の権利へ届く文言を持つ本: **2**（`CAL-1.0`、`CAL-1.0-Combined-Work-Exception`・*"non-patent intellectual property laws of any jurisdiction"*）——`submission-reference.md` §2 が「この点で最も近い」として既に論じている当の本で、**全数で当てても他に無かった**。
+- `non-patent intellectual property` という英語表現を含む本: **2**（`CAL-1.0`、`CAL-1.0-Combined-Work-Exception`）。これはその表現の一致数であり、**著作権以外の権利を許諾するライセンスの総数ではない**。旧文の「全数で当てても他に無かった」という範囲の断定は、この検索では支えられない。
+
+**別の表現による明示許諾の例。** [MPL-2.0 §2.1(a)](https://www.mozilla.org/en-US/MPL/2.0/#grants) は、Contributor が許諾できる、特許と商標を除く知的財産権について、当該 Contributor の Contributions の利用・複製等を許す。対象はその Contributions であり、§2.7 は §3.1〜§3.4 を許諾の条件としている。[CDDL-1.0 §2.1(a)・§2.2(a)](https://opensource.org/license/CDDL-1.0) も同じ種類の権利を掲げるが、Initial Developer の許諾は Original Software、各 Contributor の許諾はその Contributor の Modifications を対象とする。それぞれ §3.1 の遵守を条件とし、第三者の知的財産権の請求にも留保がある。
+
+これらは、CAL の 2 識別子だけが著作権以外の権利を明示的に扱うという結論への反例である。各条の対象・許諾できる権利・行為・条件を確認する必要があり、任意のデータベース全体の無条件の許諾や、公有化を意味しない。**同じ英語表現の不在から、別の表現による許諾の不在を推定しない。**
 
 **逆側**: 0 は「及ばない」ではない。*deal in the Software without restriction*（MIT-0）のような無限定の文言がデータベース権に及ぶ読みは成り立つ。主張できるのは**名指しの不在**だけである。
 
