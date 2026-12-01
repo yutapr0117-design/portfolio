@@ -179,6 +179,10 @@ if __name__ == "__main__":
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
         print(__doc__ or 'measure_patent_reach.py (docstring なし)')
         _sys_help.exit(0)
+    unknown = [arg for arg in sys.argv[1:] if arg != "--express"]
+    if unknown:
+        print(f"Unknown argument: {unknown[0]}. Use --help for usage.", file=sys.stderr)
+        sys.exit(2)
     if sys.version_info < (3, 10):
         sys.exit("Python 3.10 or later is required")
     sys.exit(main())
