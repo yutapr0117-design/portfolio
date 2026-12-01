@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 `ACD-1.0.review-readings.md` §1.211 の一次資料として置く。B15（ソフトウェアでないものを名指す作品の定義）と `against.md` #46（反訴による終了を持たないこと）に当たる。
 
+Piana 氏はソフトウェアが訴訟の対象なら終了の効果をその対象に限れないかと尋ねた。ACD の例では、受け手が別製品をめぐって訴えを起こした場合に、すでに得た当該作品の許諾が終わる条項があるかを確認できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt#L176-L176) · [ACD-1.4 §10.4](../../../../LICENSES/ACD-1.4.txt#L487)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。3 通とも引用を含めて全文を置いた。
