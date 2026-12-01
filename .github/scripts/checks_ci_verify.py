@@ -789,6 +789,7 @@ def run(ctx):
         (["measure_citation_drift.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["add_law_snapshot.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["measure_citation_drift.py", "--self-test-classification"], r"classification self-test: [1-9]\d* passed"),
+        (["add_round.py", "--month-self-test"], r"month self-test: [1-9]\d* passed"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),
         (["_selftest_counsel_packet.py"], r"counsel packet self-test: 33 / 33 passed"),
         (["census_license_review_archive.py", "--self-test-corpus"], r"self-test: [1-9]\d* passed"),
