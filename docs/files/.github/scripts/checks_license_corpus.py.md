@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_corpus.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / LICENSES/ACD-1.0.gap-census.md (数の権威) / docs/architecture/check-repository-consistency-map.md (476)
 ---
 
@@ -16,6 +16,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 「OSI 承認済みライセンスは N 本」は、審査者が自分で数え直せる数である。2026-09-19 に、偶然同じ値だった別の件数の一括更新が、この本数まで押し上げた。元の module は 843 行で advisory（800）を越えていた。
 
 ## How (usage)
+
+Check 476 は第三者の斜体引用を段落内の折り返しも含めて除外する。空行・表の別行を越えて引用を作らず、引用前後の自己申告は検査し、元の行番号で報告する。`quotation_count_errors()` は実 Check を本文と mirror の一時ファイルへ適用する 24 対照である。
 
 `check_repository_consistency.py` が import し、`checks_license_dossier.run(_ctx)` の直後に `run(_ctx)` を呼ぶ。
 
