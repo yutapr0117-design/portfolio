@@ -131,6 +131,78 @@ def body_sha(text: str) -> str:
     return hashlib.sha256(" ".join(text.split("\n" + RULE + "\n", 1)[-1].split()).encode()).hexdigest()
 
 
+def effect_diff_stamp(text: str) -> re.Match | None:
+    """効果差の印を一意に読む。不完全な印を捨てて別の正常な印で代用しない。
+
+    >>> digest = 'a' * 64
+    >>> stamp = (f'<!-- EFFECT-DIFF: base=ACD-9.8 commit=abcdef0 body-sha256={digest} '
+    ...          f'readers=2 read-sha256={digest} reapplied=none high=0 unsorted=0 -->')
+    >>> effect_diff_stamp(stamp)['readers']
+    '2'
+    >>> effect_diff_stamp('Synthetic note.\\n' + stamp + '\\n')['base']
+    '9.8'
+    >>> effect_diff_stamp('No recorded reading.') is None
+    True
+    >>> effect_diff_stamp('<!-- EFFECT-DIFF-NOTE: explanation -->\\n' + stamp)['high']
+    '0'
+    >>> effect_diff_stamp(stamp + '\\n' + stamp)
+    Traceback (most recent call last):
+    ...
+    ValueError: EFFECT-DIFF の印は完全な1個でなければならない (印2個・完全な印2個)
+    >>> effect_diff_stamp(stamp + '\\n' + stamp.replace('unsorted=0', 'unsorted=1'))
+    Traceback (most recent call last):
+    ...
+    ValueError: EFFECT-DIFF の印は完全な1個でなければならない (印2個・完全な印2個)
+    >>> effect_diff_stamp(stamp + '\\n<!-- EFFECT-DIFF: pending -->')
+    Traceback (most recent call last):
+    ...
+    ValueError: EFFECT-DIFF の印は完全な1個でなければならない (印2個・完全な印1個)
+    >>> effect_diff_stamp('<!-- EFFECT-DIFF: pending -->\\n' + stamp)
+    Traceback (most recent call last):
+    ...
+    ValueError: EFFECT-DIFF の印は完全な1個でなければならない (印2個・完全な印1個)
+    >>> effect_diff_stamp(stamp + '\\n<!-- EFFECT-DIFF pending -->')
+    Traceback (most recent call last):
+    ...
+    ValueError: EFFECT-DIFF の印は完全な1個でなければならない (印2個・完全な印1個)
+    >>> effect_diff_stamp(stamp + '\\n<!--EFFECT-DIFF: unclosed')
+    Traceback (most recent call last):
+    ...
+    ValueError: EFFECT-DIFF の印は完全な1個でなければならない (印2個・完全な印1個)
+    >>> effect_diff_stamp(stamp.replace('readers=2', 'readers=two'))
+    Traceback (most recent call last):
+    ...
+    ValueError: EFFECT-DIFF の印は完全な1個でなければならない (印1個・完全な印0個)
+    >>> effect_diff_stamp(stamp + '\\n<!-- EFFECT-DIFF')
+    Traceback (most recent call last):
+    ...
+    ValueError: EFFECT-DIFF の印は完全な1個でなければならない (印2個・完全な印1個)
+    >>> effect_diff_stamp(stamp + '\\n<!-- EFFECT-DIFF>')
+    Traceback (most recent call last):
+    ...
+    ValueError: EFFECT-DIFF の印は完全な1個でなければならない (印2個・完全な印1個)
+    >>> effect_diff_stamp(stamp + '\\n<!-- EFFECT-DIFF; pending -->')
+    Traceback (most recent call last):
+    ...
+    ValueError: EFFECT-DIFF の印は完全な1個でなければならない (印2個・完全な印1個)
+    >>> effect_diff_stamp('<!-- EFFECT-DIFF2: other -->\\n' + stamp)['high']
+    '0'
+    >>> effect_diff_stamp('<!-- EFFECT-DIFF_notes: other -->\\n' + stamp)['high']
+    '0'
+    >>> effect_diff_stamp('<!-- EFFECT-DIFF')
+    Traceback (most recent call last):
+    ...
+    ValueError: EFFECT-DIFF の印は完全な1個でなければならない (印1個・完全な印0個)
+    """
+    marks = re.findall(r"<!--\s*EFFECT-DIFF(?![A-Za-z0-9_-])", text)
+    complete = list(STAMP.finditer(text))
+    if not marks and not complete:
+        return None
+    if len(marks) != 1 or len(complete) != 1:
+        raise ValueError(f"EFFECT-DIFF の印は完全な1個でなければならない (印{len(marks)}個・完全な印{len(complete)}個)")
+    return complete[0]
+
+
 def effect_diff_gate(v: str, prev: str, draft: str) -> list[str]:
     """凍結の門「効果の差の読み」(2026-11-24・6c と 3f の提案): ACD-<v>-EFFECT-DIFF.md の印が、いまの候補についてのものか。
 
@@ -143,7 +215,10 @@ def effect_diff_gate(v: str, prev: str, draft: str) -> list[str]:
     p = ROOT / "LICENSES" / f"ACD-{v}-EFFECT-DIFF.md"
     if not p.exists():
         return [f"{p.name} が無い (候補と ACD-{prev} の 2 本だけを、ドシエを持たない読み手に読ませ、差を 1 件ずつ仕分けた記録)"]
-    m = STAMP.search(p.read_text(encoding="utf-8"))
+    try:
+        m = effect_diff_stamp(p.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        return [f"{p.name}: {exc}"]
     if not m:
         return [f"{p.name} に印 (<!-- EFFECT-DIFF: base=ACD-x.y commit=… body-sha256=… readers=N read-sha256=… reapplied=none|2.3,… "
                 "high=N unsorted=N -->) が無い"]
@@ -405,4 +480,9 @@ if __name__ == "__main__":
         count, bad = command_selftest()
         print(f"command-self-test: {count - len(bad)}/{count} passed" + (f" {bad}" if bad else ""))
         sys.exit(1 if bad else 0)
+    if sys.argv[1:] == ["--effect-stamp-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"effect-stamp self-test: {result.attempted - result.failed} passed / {result.attempted}")
+        sys.exit(bool(result.failed))
     sys.exit(main(sys.argv[1:]))
