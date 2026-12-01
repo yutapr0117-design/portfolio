@@ -483,7 +483,7 @@ levy, or royalty** arising from any use of the Work."*
 - **§4.2 は *lend, rent* を明示的に許諾している。**
 - **§3.2 は報酬請求権を surrender の対象として名指ししている。**
 
-### それでも利用者の立場は変わらない —— 3 つの理由
+### ACD の無条件性と法定報酬を分けて読む
 
 1. **§3.2 は §3.1 の射程を述べる文であり、§3.1 は *"to the fullest extent permitted by the law of
    each jurisdiction"* を持つ。** 放棄できない法域では**その分だけ縮む。本文は不可能を主張していない。**
