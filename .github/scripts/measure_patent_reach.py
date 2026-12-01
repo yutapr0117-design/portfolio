@@ -101,6 +101,9 @@ def verify_sources(meta: dict, rows: list[str]) -> dict[str, str] | None:
         if len(c) != 13:
             issues.append(f"{c[1]}: the census row does not have all 11 columns")
             continue
+        if len(c) <= 5 or c[5] not in {"—", "S1", "S2", "S3"}:
+            issues.append(f"{c[1]}: missing or unrecognised patent scope classification")
+            continue
         lid, recorded = c[1], c[2]
         grant, scope = c[4], c[5]
         express_grants = {"明示", "明示（不行使）"}
