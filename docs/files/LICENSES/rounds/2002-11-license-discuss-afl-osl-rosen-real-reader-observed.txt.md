@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-6.md` §1.456 の一次資料として置く（全文での当て直し・2026-11-16）。
 
+Rosen 氏は、派生物を作る行為について prepare と create が必ずしも同義でないことを例にした。ACD の許諾を平易に説明するときは、説明で選んだ動詞が、本文の改変・翻案・派生物の配布のどこまでを指すかを照合できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2002-11-license-discuss-afl-osl-rosen-real-reader-observed.txt#L37-L39) · [ACD-1.4 §4.2](../../../../LICENSES/ACD-1.4.txt#L226)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-16 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
