@@ -793,7 +793,7 @@ but rather are proprietary by default**"*（Berne 以降、著作権は創作と
 
 **ACD に最も近い先例の本体を、ドシエは読んでいなかった。** 2012 年の 4 本である ——
 *"Submitting CC0 for OSI approval"*（103 通）/ *"CC withdrawl of CC0 from OSI process"*（44 通）/
-*"Request for consultation with CC on patent issue"*（30 通）/ *"Non-binding straw poll: Do you think CC0 should be approved?"*（25 通）。
+[*"Request for consultation with CC on patent issue"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L191-L191)（この照会への言及で Fogel 氏が報告した進捗は、Creative Commons が回答を起草中というものだった。勧告を出す判断は未解決の問いが残っていると明記した）（30 通）/ *"Non-binding straw poll: Do you think CC0 should be approved?"*（25 通）。
 1 本目から引いていたのは Perens 氏の 1 か所だけだった（8 語連鎖で照合した。他の一致は CC0 の条文と法律の文面である）。引用が 1 行でもあるスレッドは未読の集計に出ないので、
 #233 の測定はこれを拾わなかった。原文は `rounds/2012-01-to-04-license-review-cc0-cited-observed-*`
 （引用した 27 通）と `rounds/2012-03-license-review-cc0-straw-poll-observed-*`（意向調査の全 25 通）に置いた。
