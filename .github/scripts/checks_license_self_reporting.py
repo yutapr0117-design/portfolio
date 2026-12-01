@@ -143,7 +143,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 
 import json
 import re
-from _lib_dossier import against_text, counsel_question_count_misses, errata_text, is_against, triage_identity_misses, counted_claim_misses  # register (against) の file の一覧は 1 か所
+from _lib_dossier import against_text, counsel_question_count_misses, errata_text, is_against, triage_identity_misses, counted_claim_misses, submission_requirement_count, submission_requirement_selftest_errors  # register (against) の file の一覧は 1 か所
 from _lib_draft_counts import draft_length_claims  # face (x) の本体
 import sys
 from types import SimpleNamespace  # noqa: F401  (ctx の型を読者に示すためだけの import)
@@ -815,15 +815,14 @@ def run(ctx):
         #   **導出元が見つからないこと自体を error にする**ことで、同じ形の沈黙を封じる。
         _src463 = ROOT / ".github/scripts/checks_license_submission.py"
         _n463s = 0
+        _req_bad463 = submission_requirement_selftest_errors()
         if _src463.exists():
-            _m463s = re.search(r"_req463\s*=\s*\[(.*?)\n\s*\]", _src463.read_text(encoding="utf-8"), re.S)
-            if not _m463s:
-                _bad460.append("(s) Check 463 の要求項目リスト `_req463` を実装から取り出せない "
-                               "(導出できないなら照合は沈黙する —— 形が変わったら本 face を直すこと)")
-            else:
-                _n463s = len(re.findall(r"(?m)^\s*\(\"", _m463s.group(1)))
-                if not _n463s:
-                    _bad460.append("(s) `_req463` から項目を 1 件も数えられない (抽出の形が合っていない)")
+            _n463s, _read_bad463 = submission_requirement_count(_src463.read_text(encoding="utf-8"))
+            _req_bad463.extend(_read_bad463)
+        else:
+            _req_bad463.append("Check 463 の実装ファイルが無い")
+        for _msg463 in _req_bad463:
+            _bad460.append(f"(s) {_msg463}")
         # docs/architecture/ と mirror も読み、英語の "N items" も数える (2026-11-12・監査 #136): face (r) は 09-27 に
         #   docs/architecture/ へ広げたが (s) は LICENSES/ だけで、file-size-budget.md の「10 項目」(実装 16) が残っていた。
         #   その時点の記録である against.md は (w) と同じく対象外
