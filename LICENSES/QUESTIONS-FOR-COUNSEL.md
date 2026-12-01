@@ -299,8 +299,7 @@ acts (making, selling, importing) that §8.1 and §8.4 license (errata E45).
 **Meant to do.** Close the gap on which CC0 stopped at OSI (patent rights expressly withheld), and
 reach trained models and outputs, which no approved licence names (`gap-census.md`).
 
-**Our reading.** "Controlled" has the meaning §8.5 gives it (the right to grant these licences without breaching an obligation to, or incurring a payment to, another person), and the causation
-limit is definite enough to apply.
+**Our reading.** "Controlled" has the meaning §8.5 gives it (the right to grant these licences without breaching an obligation to, or incurring a payment to, another person), and §8.4 supplies a separate causation test. To test the causation limit, consider a model with one feature resulting from the Work’s content and another supplied entirely by the implementer. For each feature, which claim and act fall within §8.4, and when does §8.1 alone govern?
 
 **Why we doubt it.** (a) "Controlled" is undefined in ACD-1.3; GPL-3.0 and MPL-2.0 define their
 equivalents. ACD-1.4 now defines it in §8.5 (a claim the Dedicator can license, at the time
