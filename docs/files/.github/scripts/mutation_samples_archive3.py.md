@@ -27,6 +27,8 @@ mutation は append-only で増え続けるため、hot log は放置すると C
 
 ## Constraints
 
+- Check 473b の索引への注入は、現在のリンク付き行を find/replace の共通 anchor にする。追加する否定済みの起草主体の文と失敗を期待する Check は変えない。
+
 - **編集は rotate 時のみ。** 手で entry を足さない。
 - advisory 予算は hard ceiling（1,000）未満に保つ（Check 443）。危険域（>800 行）に入ったら BUDGET-DATA への登録が必須（Check 454）。
 - `Check 430` が「連結式より後の append は死ぬ」を守るので、連結式との前後関係を崩さない。
