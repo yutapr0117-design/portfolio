@@ -26,6 +26,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
+Check 489 は `prepare_gate_reading.py --argument-self-test` の28対照を呼ぶ。資料生成と条番号更新の実 CLI を合成資料で実行し、未知の安全確認オプションを無視して書き込む退行を防ぐ。正常な3ファイル出力と1対1の条番号更新も確認する。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。

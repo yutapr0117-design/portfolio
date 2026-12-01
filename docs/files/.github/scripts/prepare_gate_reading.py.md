@@ -23,6 +23,9 @@ canonical-ref: LICENSES/ACD-1.5-GATE.md / .github/scripts/_lib_gate_pin.py
 
 ## Constraints
 
+- `--check` と `--out` は択一。未知のオプション・余分な位置引数・引数不足・不正な `--as-of` を、資料の読込みや書込みより前に exit 2 で拒否する。`--dry-run` は対応するオプションではなく、書込まない確認には `--check` を使う。
+- `--argument-self-test` はこのコマンドと `renumber_refs` の実 CLI 28対照を合成9.8/9.9資料だけで行う。正式な読み手・固定本文・読了記録には触れない。
+
 - 読み手（agent）を起動しない。予行の読みは作らない。結果（GATE-RESULT）を書かない。
 - 止まる: GATE.md が無い・結果が既に在る・印が崩れている（Check 504）・固定から days 日たっていない（UTC の日付）・書く物の sha が印と違う（印と同じ空白を畳む sha で照らす）・dir が空でない・dir がリポジトリの中。
 

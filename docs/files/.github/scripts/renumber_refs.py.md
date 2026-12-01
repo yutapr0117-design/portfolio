@@ -26,6 +26,9 @@ python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 
 ## Constraints
 
+- 全引数を解釈してから対応表と対象文書を開く。未対応の `--dry-run`・`--check` や `--apply` の誤記を黙って無視せず exit 2 で拒否する。分類と下書きだけなら `--apply` を付けない。`--apply` は版や対象ファイルの前後に置ける。
+- `prepare_gate_reading --argument-self-test` の28対照に、実際の条番号更新と拒否時の入力byte不変も含める。
+
 - 外部ライセンス・法令・Markdown 文書・文書内の節を指す番号は除外する。ACD の条と同じ番号でも書き換えない。
 - 範囲（`to`・`through`・`〜`・`–`・`-` 等）や複数条の列はまとめて `many` として残し、片端や途中の条だけを自動更新しない。`§1.3a` や長い節番号の一部も条番号として扱わない。
 - 小項目に行き先の無い専用行がある場合は `gone` を維持し、親条の対応へ戻さない。
