@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/check-repository-consistency-map.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-06-13
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py / Check 64
 ---
 
@@ -18,6 +18,7 @@ check_repository_consistency.py (約 3,600 行・Check 1〜99) の **構造地�
 ## Constraints
 
 - **Check 64**: Check 番号がカテゴリ間で一意
+- **Check 385 の記述**: bare append の字句上の束縛を AST / symtable で調べる範囲と、実行順・型・共有一覧への記録を保証しない限界を併記する。
 
 ## How (usage)
 
