@@ -26,6 +26,8 @@ canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/
 
 ## How
 
+第29・117項の PSF-2.0 の例は公開の無返信を示す。容量・審査の難易度・停止理由をこの例から認定せず、別に提出済みとする原通も読む。
+
 「答えられるか」ではなく「**審査者が持ち出しうるか**」を採用基準にする。分類は
 `Unanswerable by us` / `Unresolved` / `Accepted cost` / `Answered` の 4 つで、
 各行は対応する詳細文書（submission §1b/§4a/§4b/§4c、review-responses-meta Q12/Q17/Q33、
