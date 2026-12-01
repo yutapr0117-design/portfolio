@@ -98,7 +98,9 @@ def load(spec: str | None) -> str:
 
 def clauses(text: str) -> dict[str, str]:
     """番号から条文を引く。重複があれば前の条を上書きせず入力エラーとする。"""
+    """本文終端より後の番号付き例示を条へ混ぜない。"""
     body = text.split("\n" + RULE + "\n", 1)[-1]
+    body = re.split(r"^END OF TERMS[ \t]*$", body, maxsplit=1, flags=re.M)[0]
     pairs = re.findall(r"(?ms)^  (\d+\.\d+)(?:[^\S\n]+|$)(.*?)"
                        r"(?=^  \d+\.\d+(?:[^\S\n]|$)|^\d+\. [A-Z]|^END OF TERMS|\Z)", body)
     keys = [key for key, _text in pairs]
@@ -145,6 +147,31 @@ def clause_input_selftest_errors() -> list[str]:
             if not good:
                 errors.append(f'{name}: rc={result.returncode}, output={(result.stderr or result.stdout)[:160]!r}')
     return errors
+
+
+def clause_boundary_errors() -> list[str]:
+    """後書きへの本文の置換や、例示による条の追加を検出する。"""
+    import contextlib
+    import io
+    good = "  1.1  Grant the right.\nEND OF TERMS\n"
+    cases = [
+        (good, {"1.1": "Grant the right."}),
+        ("  1.1  Old sample.\n" + RULE + "\n" + good, {"1.1": "Grant the right."}),
+        (good + "  1.1  Appendix sample.\n", {"1.1": "Grant the right."}),
+        (good + "  9.9  Appendix sample.\n", {"1.1": "Grant the right."}),
+        ("  1.1  The phrase END OF TERMS is quoted.\nEND OF TERMS\n", {"1.1": "The phrase END OF TERMS is quoted."}),
+        ("  1.1  Grant the\n    right.\n  1.2  No fee.\nEND OF TERMS\n", {"1.1": "Grant the right.", "1.2": "No fee."}),
+    ]
+    bad = []
+    for i, (text, expected) in enumerate(cases, 1):
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                got = clauses(text)
+        except SystemExit as exc:
+            got = None if exc.code == 2 else ("exit", exc.code)
+        if got != expected:
+            bad.append(f"case {i}: {got!r} != {expected!r}")
+    return bad
 
 
 def moved(a: dict[str, str], b: dict[str, str]) -> tuple[list[str], list[str], list[str]]:
