@@ -841,7 +841,7 @@ Fontana 氏は 2019 年に経緯を語った（`rounds/2019-05-license-discuss-c
 ### 「dedication」という名前について
 
 Fogel 氏 2012-01-02（提出の前）: *"The fact that one is called a "license" and the other is called a "dedication" does not lessen their essential similarity: they are promises that certain monopoly powers will not be enforced.  Those sorts of promises are what the OSI evaluates and sometimes approves."*
-続けて *"We could decide, for other reasons, not to evaluate any PD dedications.  I just don't think we should decide that on the basis of nominalism."* と述べる。
+続けて [*"We could decide, for other reasons, not to evaluate any PD dedications.  I just don't think we should decide that on the basis of nominalism."*](rounds/2012-01-to-04-license-review-cc0-cited-observed-1of2.txt#L147-L148)（Fogel 氏が取り上げたのは、文書が含む約束を審査できるかという問いだった。名称以外の理由で公有化文書を扱わない可能性は明示的に残している） と述べる。
 **B6（名称）と #112 への、決める側に近い発言である。**
 
 ### 同じ審査が、ACD の形へ向けた問い
