@@ -1,0 +1,25 @@
+Source: https://www.judiciary.uk/wp-content/uploads/2024/07/Pfizer-Inc-and-another-v-Modernatx-Inc-02.07.24-1.pdf
+Law: Pfizer Inc and BioNTech SE v ModernaTX Inc [2024] EWHC 1648 (Pat) (Richards J, 2 July 2024), approved judgment as published by the Judiciary of England and Wales
+Articles: paragraphs 183-192 and 197 and Annex 1 (1 sections below; 11 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-12-01 03:41 UTC by portfolio-657c, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 14ea475883c8f8097bb4534080ad3aaa273c4292d194b1533aefc394b05332b6 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.2, 2.5, 5.1, 8.6 (ACD-1.5 draft Sections 2.5, 2.7, 5.3, 5.4, 7.1)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Pfizer Inc and BioNTech SE v ModernaTX Inc [2024] EWHC 1648 (Pat), Richards J, paragraphs 183-192 and 197 and Annex 1 (the Pledge of 8 October 2020; consent under s.60 Patents Act 1977; revocation) =====
+"I quite accept that there are situations in which there is a difference between a forbearance to sue and 'consent'. If A says to B that A will not sue in the civil courts if B uses A's car to drive to the supermarket, A might not be consenting to the use of the car in this way."
+"Therefore, when a patentee says to another person that it will not 'enforce' a patent, the fair interpretation of such a statement is that the other may exploit the patent without consequence since the monopoly rights that are the essence of the patent are not being asserted. Viewed objectively, I see no real difference between such a statement and a statement that a patentee 'consents' to the exploitation of the patent."
+"Moderna's statement that it would not enforce its COVID-19 patents did not need to refer to the UK or to the Patents Act to amount to consent."
+"In their skeleton argument, Pfizer/BioNTech argued that any consent conferred by the Pledge was irrevocable even if there was no unilateral contract under Massachusetts law and even if there was no Federal Law Waiver. That argument was not pursued in closing and I would have rejected it in any event. As a matter of ordinary English, 'consent' is perfectly capable of being given and then withdrawn. I see no reason why it should be treated as having a different sense in s60 of the Patents Act."
+"Accordingly, in my judgment, on every day after the Pledge was published on which (i) the Pledge had not expired in accordance with its terms and (ii) Moderna had not yet revoked the Pledge, Pfizer/BioNTech had consent to what would otherwise be infringing acts under s60 of the Patents Act."
+"The Pledge did not expire in accordance with its terms before the March 2022 Statement (see my conclusion in paragraph 44 above). However, given my conclusions in paragraph 65, the consent given by the Pledge was revoked by the March 2022 Statement."
+"That conclusion is not inconsistent with the proposition that simple, non-contractual, consent is sufficient to provide a defence to acts which would otherwise be infringing."
+"It follows that there is no contract conferring 'consent' in this case and, accordingly, no contractual requirement on Moderna to give Pfizer/BioNTech any kind of notice of revocation of the Pledge."
+"My conclusion on this topic is that Pfizer/BioNTech had non-contractual consent to perform acts that would otherwise infringe the Patents between 8 October 2020 and 7 March 2022."
+"If there were a Unilateral Contract, it would be open to Pfizer/BioNTech to argue that the 'consent' they had pursuant to that contract was irrevocable, at least until the contract expired in accordance with its terms."
+"Accordingly, while the pandemic continues, Moderna will not enforce our COVID-19-related patents against those making vaccines intended to combat the pandemic. Further, to eliminate any perceived IP barriers to vaccine development during the pandemic period, we are also willing to license our intellectual property for COVID-19 vaccines to others for the post-pandemic period."
+(Note) Lines 1-2 are paragraph 183; line 3 paragraph 184; line 4 paragraph 186; line 5 paragraph 187; line 6 paragraph 188; line 7 paragraph 189; line 8 paragraph 191; line 9 paragraph 192; line 10 paragraph 197; line 11 is from Annex 1 ("FULL TEXT OF THE PLEDGE", Statement by Moderna on Intellectual Property Matters during the COVID-19 Pandemic). Extracted locally from the judiciary.uk PDF with pdf_text.py (repo); typographic quotation marks were normalised to straight apostrophes and stray intra-word spaces joined. Paragraphs 1-56 were read earlier from Find Case Law (see the 2026-11-30 snapshot); paragraphs 57-182 and 193-196 were not read for this file.
