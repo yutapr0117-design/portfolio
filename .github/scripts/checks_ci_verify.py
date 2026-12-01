@@ -421,6 +421,7 @@ def run(ctx):
         (["verify_dossier_quotations.py", "--self-test-fetch-scope"], r"fetch-scope self-test: 8 passed / 8"),
         (["verify_dossier_quotations.py", "--self-test-rounds"], r"self-test-rounds: [1-9]\d* passed"),
         (["list_open_items.py", "--self-test-trials"], r"trial self-test: [1-9]\d* passed"),
+        (["list_open_items.py", "--self-test-legal-sources"], r"legal source self-test: 7 passed"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["_selftest_signed_quotes.py"], r"signed quotes self-test: 17 / 17 passed"),
         (["_selftest_private_hash_compat.py"], r"private hash compatibility self-test: 18 / 18 passed"),
