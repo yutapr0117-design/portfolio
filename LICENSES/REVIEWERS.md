@@ -190,7 +190,7 @@ analysis in this directory, much of which was written against 1.0; this page cit
 
 ## Status
 
-**Posted to `license-discuss` and received. No responses in the archive when last read, 2026-12-01 03:33 UTC.** (The November archives held seven messages on `license-discuss` and one on `license-review`, all on other licences — the newest four, 2026-11-28 to 11-30, discuss two other proposals; no December archive existed yet — see `OSI-EVENTS-2026-10.md`.) That list is for general
+**Posted to `license-discuss` and received. No responses in the archive when last read, 2026-12-01 03:33 UTC.** (The November archives held seven messages on `license-discuss` and one on `license-review`, all on other licences — the newest four, 2026-11-28 to 11-30, discuss two other proposals; no December archive existed yet — see `OSI-EVENTS-2026-12.md`.) That list is for general
 discussion — it is **not** the approval venue. Nothing has been submitted to `license-review`,
 and nothing has been submitted to SPDX. SPDX asks for substantial real-world use, this work has
 one adopter, and we are not submitting something that does not meet the stated bar.
