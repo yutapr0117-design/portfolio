@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-venue.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 reachable-via: ACD-1.0.reviewer-positions.md
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの審査者の立場) / LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-1.0.against.md
 ---
@@ -262,14 +262,14 @@ Endeavor clause. **I wrote that clause.**"* ——ACD-1.0 §4.3 / §10.1 は利�
 
 ### なぜこれが使える材料なのか、そして使えない部分
 
-**使える**: **これは我々のドシエの中の主張ではなく、`license-review` 上で OSI の参加者に当てられ、
-受け止められ、引き継がれた推論である** ——佐渡氏が発展させ、Gay 氏と Chestek 氏が引いた。
-**「我々がそう書いた」と「公開の場で当てて誰も倒さなかった」は別の強さを持つ。**
+**使える**: 公開の `license-review` で、steward が佐渡氏の論点を受けて発展させ、
+その段落を Gay 氏と Chestek 氏が引用したという議論の経緯である。**引用されたことは
+同意や独立した正しさの検証とは限らず、反駁を見つけていないことも支持の証拠にはしない。**
 
 **⚠ 使えない**: **これは B1 を治さない。** 弁護士のレビューではないし、
 **他人の instrument について正しく論じられることは、自分の instrument が正しい証拠ではない。**
 **そして自分の分析を自分の支持として引くのは循環に近い** ——だから
-**引くのは結論ではなく、その推論が公開で当てられたという事実だけにする。**
+**提出に引く場合は発言者・日付・対象案件と実際の応答を示し、ACD への支持や法的レビューとして数えない。**
 
 **⚠ さらに**: 上の 3 件が効くのは**「ACD が終了を持たないのは設計である」の説明**であって、
 **終了を持たないこと自体の正当化ではない**（それは #46 が費用込みで記録している）。
