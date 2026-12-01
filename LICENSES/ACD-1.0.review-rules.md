@@ -560,7 +560,7 @@ and updating it **requires approval from the project manager**"* として**も�
 
 **言えないこと。** 外した理由の文は見つかっていない。議事録 2007-12-12 は *"the new approval process"* と書くだけで、分析の要件に触れていない。要件がどこまで守られていたかも分からない。Prabhakar 氏は 2004-10 に *"there's not strict requirement for prior legal review -- though it is strongly suggested for various reasons."* と述べ、同じ時期に提出者は step 3 を守ろうとしていた。2012-01 にも John Cowan 氏は [*"you can reasonably ask for the outside legal review to be waived, given the simplicity of your license."*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-1of5.txt#L304-L305) と述べており、手順が変わったあとも要件のように読まれていた。
 
-**逆側。** 手順の語が緩んでも、審査の実際は緩んでいない。Bruce Perens 氏 2008-03: *"I would think that legal review is a reasonable prerequisite before you submit a license here these days"*。Josh Berkus 氏 2013-05-30: *"Personally, I don't have a problem with making legal review a de facto requirement of submitting a new license."*。McCoy Smith 氏 2021-02: *"ought to be a requirement of submission to license-review"*。どれも個人の意見で手順の語にはなっていないが、審査をするのはこの人たちである。
+**逆側。** 手順の語が緩んでも、審査の実際は緩んでいない。Bruce Perens 氏 2008-03: [*"I would think that legal review is a reasonable prerequisite before you submit a license here these days"*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-4of5.txt#L718-L719)（Perens 氏が直前に挙げたのは、意図が文から伝わらない可能性と、伝えたい意図自体が OSD に合わない可能性だった。ACD の問いでも、文案と許諾の目的を別々に確かめられる）。Josh Berkus 氏 2013-05-30: *"Personally, I don't have a problem with making legal review a de facto requirement of submitting a new license."*。McCoy Smith 氏 2021-02: *"ought to be a requirement of submission to license-review"*。どれも個人の意見で手順の語にはなっていないが、審査をするのはこの人たちである。
 
 ### レビューが無いと自分で述べた新規の提出は、少なくとも 24 件で、一覧に在るのは 1 件
 
