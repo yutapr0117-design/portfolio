@@ -42,6 +42,10 @@ canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 約束の側も、その undertaking / covenant / promise が免責に `is subject to` と明示する場合だけ扱いが決まったと数える。
 単なる案内、別の節の例外、免責を約束の違反へ広げる文では候補が残る。既知の構文を拾う検査であり、法的効力や未知の言い回しを判定しない。
 `limiter_gaps` は Check 468ab も使う。`python3 -m doctest .github/scripts/scan_draft_ambiguity.py` で、参照だけを足した場合と例外の否定を消した場合が候補を消さないことを再現できる。
+2026-12-01（JST）の (r) 訂正: 否定と `or` / `nor` を含む条件句は、`Section 14.1` の点で切らず、文の区切りまで読む。
+160 字を超える条件句と全大文字の条も同じ対象にする。条件句の後の主文にしか否定がない場合や `whether or not` は数えない。
+`negated_condition_hits` は Check 468ab も使うため、表記だけを変えて候補が 0 になる抜け道を閉じる。
+`python3 -m doctest .github/scripts/scan_draft_ambiguity.py` で、条番号・長い条件・全大文字と、対象外の主文の否定を対照にできる。
 
 ## Change impact
 
