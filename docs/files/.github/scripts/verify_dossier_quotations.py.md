@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_dossier_quotations.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/AUDIT-LEDGER.md (結果の台帳) / LICENSES/rounds/README.md (一次資料の保存規約)
 ---
 
@@ -46,6 +46,7 @@ python3 .github/scripts/verify_dossier_quotations.py --fetch   # 不足月を導
 
 ## Constraints
 
+- `entry_quotes(root)` と `--record-entry --root <dir>` は、照合対象rootから入口の一覧を導出する。実行元のcheckoutに無い入口分冊も対象へ含める。未確認の引用が1つでもあればmanifestを更新しないという既存の条件を維持する。
 - `paragraph_quotes(..., positions=True)` は引用の開始位置を保持する。履歴の帰属を照合する側は、同文の最初の出現を `find` して日付・版を取り違えない。
 
 - **CI に入れない（意図的）。** 検証に外部アーカイブの取得が要り、CLAUDE.md §7 が
