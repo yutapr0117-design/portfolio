@@ -39,9 +39,9 @@ corpus は**メーリングリストのアーカイブ全体を測った記録**
 | 3 | *"To the extent that any terms are **ambiguous, the ambiguity must not have a material effect** on the application of the license"* | **§15.1**（最も広い許諾を与えるように解釈する）と **§15.3**（起草者不利の解釈準則を排除しない —— 排除**しない**と明記）が、まさにこの基準に向けて書かれている |
 | 4 | *"The license must be **grammatically and syntactically clear** to a speaker of the language of the license"* | **我々の生きたリスク。** 非母語話者が起草し弁護士のレビューが無く、4,896 語ある（B3 / #116）。**否決された「起草が粗い」3 件はいずれも我々より短い**（§1.69）|
 | 5 | *"**Every possible variation** of the application of the license must meet the OSD"* | **本文を編集せず選択肢を持たないことだけでは、この基準を確認したことにならない。** 1.0 にも献呈の成否（§4.4）、再配布時に加わる条件（§4.6）、法域で条項が無効とされる場合（§15.4）という適用の分岐がある。それぞれの下で OSD の自由が保たれるかを問う。提出対象 1.4 の対応は `REVIEWERS.md` の同じ基準の行と `submission-osd.md` に置き、強行法や修正・切離しの効果まで自己証明済みとしない（2026-12-01 補完）|
-| 6 | *"It must be **possible to comply with the license on submission**"*（例として SSPL が挙がっている） | **義務が 1 つも無いので、遵守は自明に可能である。** この基準は ACD にとって最も安全な 1 行 |
+| 6 | *"It must be **possible to comply with the license on submission**"*（例として SSPL が挙がっている） | 受領者として Work を使う条件は無いが、Dedicator の不行使の約束（§5・§12）等は存在する。役割を分けて遵守可能性を説明する。**2026-11-30 訂正**: 旧文は「義務が 1 つも無いので、遵守は自明」と述べ、同じ表の基準 2 が挙げた Dedicator の義務を落としていた |
 | 7 | *"The license must **fill a gap that currently existing licenses do not fill**"* | **gap の主張は任意ではなく要件だった。** B10 がこれに当たる。1 文の形は §B.0 と入口ページに置いた |
-| 8 | *"The text must be the **complete license**; overlays like Commons Clause and exceptions like ClassPath will not be approved in isolation"* | **通る。外部参照 0 件・付属文書なし**（§1.67 R2 と同じ測定）|
+| 8 | *"The text must be the **complete license**; overlays like Commons Clause and exceptions like ClassPath will not be approved in isolation"* | 別のライセンスに重ねる条件や例外だけではなく、本文一式を持つ。§1.10 は EU 指令を参照するので、旧「外部参照 0 件」は正しくない。別文書の条項を取り込むことと、法律を定義の中で参照することを区別する（2026-11-30 訂正。原典の基準 8 と引用は変わっていない）|
 
 **同じ節に、基準の外側から効く 2 文がある。どちらも我々に不利な向きである。**
 

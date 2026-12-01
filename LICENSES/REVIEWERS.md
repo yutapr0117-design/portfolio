@@ -44,9 +44,10 @@ decide what is worth translating, and gives you the commands to check the claims
   short: it is *"still not a license"*, and CC0's *"most serious"* concern was its patent exclusion.
   An article on OSI's site named the fix in 2017: *"disclaim ownership for the jurisdictions where
   that is possible, and then grant a copyright license"*. ACD has both parts (§3, §4), with a licence that
-  applies everywhere, and grants patents (§8). It imposes no condition (§10.1), so a condition, a
-  field-of-use limit or discrimination — one of the two grounds on which submissions fail — has nothing
-  to attach to. Each published criterion has an answer below.
+  is granted worldwide, and grants patents (§8). Absence of recipient conditions
+  (§10.1) does not establish OSD compliance: grant scope and legal effect still
+  require assessment. Sections 4.1–4.3 provide broad permissions. Each published
+  criterion is addressed below.
 - **The gap it claims, in one sentence.** **No OSI-approved instrument grants all three of these
   at once**: (i) a **patent licence that survives the transformation of the work into a model** and
   its outputs; (ii) **no condition on you at all**; and (iii) a grant that expressly reaches
@@ -88,6 +89,8 @@ quotes the nearest OSI-approved text we found.
 | §10.1 of ACD-1.4: *"This Dedication imposes no condition, obligation, restriction, or requirement upon You in respect of the Work, other than in Your capacity as a Dedicator."* The closing words keep the promises a person makes as a Dedicator (§5, and for a Dedicator who includes excluded material, §2.6's undertaking to identify it); none of them is a condition on using the Work | 0BSD: *"Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted."* | **Nothing, in this sentence alone** — 0BSD is as unconditional. What is new is the pairing with the patent grant above: none of the three approved licences without a condition contains the word *patent* (§1.97) |
 | §7.2: *"You may extract and re-utilise the whole or any substantial part of the contents of the Work, repeatedly and systematically, without limit and without condition"* | **None that we found** names this right. CC0 1.0, which is **not** OSI-approved, lists *"database rights (such as those arising under Directive 96/9/EC"* among the rights it waives | A difference in what is **stated**, not necessarily in effect: an unrestricted permission may already reach this right. ACD-1.4 uses the Directive's own verbs. The right exists in the EU and the UK; Japan and the United States protect a database only as a creative compilation, so there §7 has nothing to reach and copyright in the compilation falls to §§3–6 |
 
+The UPL designation point follows [Oracle’s UPL FAQ](https://opensource.oracle.com/licenses/upl/index.html), read on 2026-11-30: its guidance permits naming a project so that future versions are included.
+
 **The defined terms.** *Work*, *You* and *Contribution* are Apache-2.0's words; *Moral Rights* is
 one of CC0's listed rights; *the Steward* follows EPL's *Agreement Steward*; *Reservation* is tied to Article 4(3) of
 Directive (EU) 2019/790. *Dedicator* plays the part of CC0's *Affirmer*: it surrenders rights (§3) and also licenses
@@ -127,9 +130,12 @@ licence that deems outputs derivative and puts its terms on them (TRPL, `license
 permissions/exceptions or guidance cannot achieve the same goals"*. For the patent grant, the
 honest answer is that they could: an additional permission can grant a patent licence of any
 reach, §8.4's included, and 0BSD plus a few hundred words would carry the first row of the table
-above. What that would not remove: an identifier such as *0BSD WITH* an exception is read by
-scanners only once the exception is on SPDX's list, so the cost of a new name stays; and the
-exception would itself be new, unreviewed legal text. The approved precedent went the other way:
+above. The machine-readable form need not wait for exception-list registration: [SPDX 2.3.1,
+Annex D.4.4](https://spdx.github.io/spdx-spec/v2.3.1/SPDX-license-expressions/#d44-exception-with-operator)
+uses a listed exception with `WITH`, and directs an unlisted exception to a single `LicenseRef`
+representing the combined terms. That still leaves a custom set of terms to identify and explain,
+and the additional permission would itself be new, unreviewed legal text. Registration and a
+particular scanner's recognition are separate questions; neither is guaranteed here. The approved precedent went the other way:
 BSD-2-Clause-Patent was submitted as *"a simple permissive license that is compatible with the
 GNU General Public License (GPL), version 2, but which also has an express patent grant
 included"* and approved in 2017 as a licence of its own; we found no post in that thread asking
@@ -303,7 +309,7 @@ reading: a second pass found new ones. That a reading does not stand is our judg
 | **Which facts have gone stale** | [`AS-OF.md`](AS-OF.md) | Every claim about the outside world, with the date it was last verified |
 | **What we would ask a lawyer** | [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) | ACD has had no legal review. Ten questions on which a lawyer's reading would most change the text, ranked by consequence, each answerable on its own |
 | **What we would ask someone who builds ML systems** | [`QUESTIONS-FOR-PRACTITIONERS.md`](QUESTIONS-FOR-PRACTITIONERS.md) | The review record asks for this reader by name. Five questions on whether the machine-learning clauses (§1.7, §6.2, §6.3, §6.4, §8.4, §2.6) match a real pipeline, each answerable on its own |
-| **Known defects in the text** | [`ACD-1.0.errata.md`](ACD-1.0.errata.md); for defects that a successor introduced, [`ACD-1.1-SELF-AUDIT.md`](ACD-1.1-SELF-AUDIT.md) (Japanese) | A frozen text is not repaired either: a defect in a sentence that 1.0 also has is recorded in the errata, one that a successor introduced is recorded in the self-audit, and a later version repairs both. The first defect recorded in the frozen ACD-1.4 is self-audit §3zd (2026-11-23): §11.4's second sentence says the Dedication reaches nothing beyond the Covered Rights, the §8 patent claims and Moral Rights, save for the covenants in Section 5, but the authorisation and waiver as to technological measures that 1.4 added to §5.2 are not covenants. §11.1 (second sentence) and §15.1 keep that sentence from narrowing anything a recipient has. Low; the self-audit entry records how a later version closes it. Nine more, in sentences 1.0 also has, were recorded after it and stand in ACD-1.4 unrepaired, each with its reasons: errata E87 to E95 (§5.2(b), the preamble, §8.1, §16.2, §8.1 and §8.4, §1.2, §1.4, §4.2, and §8.1 with §2.6). Why the sentence is there at all, and the case against it: `ACD-1.0.review-responses-clauses.md` §10 / §11. 95 known imprecisions, all unrepaired in 1.0 while the freeze holds, with what the successor does (the Status column is authoritative) |
+| **Known defects in the text** | [`ACD-1.0.errata.md`](ACD-1.0.errata.md); for defects that a successor introduced, [`ACD-1.1-SELF-AUDIT.md`](ACD-1.1-SELF-AUDIT.md) (Japanese) | A frozen text is not repaired either: a defect in a sentence that 1.0 also has is recorded in the errata, one that a successor introduced is recorded in the self-audit, and a later version repairs both. The first defect recorded in the frozen ACD-1.4 is self-audit §3zd (2026-11-23): §11.4's second sentence says the Dedication reaches nothing beyond the Covered Rights, the §8 patent claims and Moral Rights, save for the covenants in Section 5, but the authorisation and waiver as to technological measures that 1.4 added to §5.2 are not covenants. §11.1 (second sentence) and §15.1 keep that sentence from narrowing anything a recipient has. Low; the self-audit entry records how a later version closes it. Nine more, in sentences 1.0 also has, were recorded after it and stand in ACD-1.4 unrepaired, each with its reasons: errata E87 to E95 (§5.2(b), the preamble, §8.1, §16.2, §8.1 and §8.4, §1.2, §1.4, §4.2, and §8.1 with §2.6). Why the sentence is there at all, and the case against it: `ACD-1.0.review-responses-clauses.md` §10 / §11. 96 known imprecisions, all unrepaired in 1.0 while the freeze holds, with what the successor does (the Status column is authoritative) |
 | Known weaknesses, longer form | [`READY-TO-SUBMIT.md`](READY-TO-SUBMIT.md) | **Mostly Japanese.** Stated by us, before you have to find them |
 
 ## Disclosures you should not have to dig for
