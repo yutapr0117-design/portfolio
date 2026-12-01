@@ -55,6 +55,8 @@ Check 489 は審査写しの照合を 6 対照で毎回実行し、囲みの無�
 
 Check 489 は引用 drift の走査先に `FAQ.md` と `SUBMISSION-MATERIALS.md` が含まれることも確かめる。FAQ の改名で共有の外向き定義から漏れても、別の文書に引用が残るだけで道具の実行検査を通さない。
 
+- Check 489 は `moved_clauses.py --effect-stamp-self-test` も実行する。EFFECT-DIFF の重複・不完全な印を正常な印で代用しないことと、従来の条参照抽出を doctest で照らす。
+
 ## Constraints
 
 Check 489 は `find_quote_retractions.py --self-test-sources` の一時mbox11対照も実行する。引用元が複数あるときに最古の1通だけへ縮め、別の会話の撤回を失う退行を止める。
