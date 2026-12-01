@@ -65,7 +65,7 @@ def parts(text: str) -> dict[str, str]:
 
 
 def version_of(path: Path, text: str) -> str:
-    m = re.search(r"Short identifier: ACD-(\d+\.\d+)", text)
+    m = re.search(r"^Short identifier:[ \t]+ACD-(\d+\.\d+)[ \t]*\r?$", text, re.M)
     if not m:
         raise SystemExit(f"ERROR: {path} に Short identifier が無い")
     return m.group(1)
