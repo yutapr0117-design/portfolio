@@ -373,10 +373,15 @@ shasum -a 256 <the attachment>
 curl -s https://yutapr0117-design.github.io/portfolio/LICENSES/FROZEN.md \
   | grep -E '^[0-9a-f]{64}  LICENSES/ACD-1\.4\.txt$'
 # the pinned digest of the whole file: 6792e804486e59082b84fce663d2bc24c22d72720c6d1bab8af43a90c9e3b615
-curl -s https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt | shasum -a 256
-# must equal the pinned digest above
-curl -s https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt \
-  | sed '1,/^-\{80\}$/d' | shasum -a 256
+# Download once in a fresh temporary directory. Stop on a download or checksum error.
+(
+  set -e
+  check_dir=$(mktemp -d)
+  cd "$check_dir"
+  curl -fsSL -o ACD-1.4.txt https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt
+  echo '6792e804486e59082b84fce663d2bc24c22d72720c6d1bab8af43a90c9e3b615  ACD-1.4.txt' | shasum -a 256 -c
+  sed '1,/^-\{80\}$/d' ACD-1.4.txt | shasum -a 256
+)
 # must equal the digest of the attachment (as of 2026-11-24, both values computed from the pinned file)
 ```
 
