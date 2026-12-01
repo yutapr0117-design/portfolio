@@ -23,7 +23,7 @@ CI scripts 共通の純 I/O helper module。`read()` / `read_bytes()` / `extract
 
 `check_repository_consistency.py` の肥大化 (3,500+ 行) を抑え、Plan C で「番号体系の外」にある純関数 helper をここに集約。Phase 2 の C6 derived-value 例外条項の binary 日付同期 helper もここに統合 (6 案 helper 統一)。
 
-`id3v24_frames()` は宣言された tag/frame 長で実 frame と末尾 padding を分ける。日付追加と Organization 追加が共有し、payload 末尾の NUL を `rstrip()` で削らない。既存の Latin-1/UTF-8 の日付記述子は TXXX の実境界だけで探し、他の frame と音声 tail はそのまま残す。
+`id3v24_frames()` は宣言された tag/frame 長で実 frame と末尾 padding を分ける。日付更新と権利更新が共有し、payload 末尾の NUL を `rstrip()` で削らない。既存の Latin-1/UTF-8 の日付記述子は TXXX の実境界だけで探し、他の frame と音声 tail はそのまま残す。構造 reader と日付 writer の本体は #6018 の同内容を再利用しており、同 PR の Organization 更新への接続は別の差分として保持する。
 
 ## How (usage)
 
@@ -43,12 +43,12 @@ sibling import なので sys.path 操作不要 (`.github/scripts/` 配下に同�
 - **Check 481**: JS を走査する Check は `strip_js_comments` を使う (2 段の正規表現 0 件) + helper の fixture 一致
 
 - **ID3 書込範囲**: 先頭の ID3v2.4.0、tag/frame flags がゼロの形式。未対応の版・flags、tag/frame の範囲違反、padding 後の非ゼロを MP3 書込前に停止する。全 frame の意味、後置 tag、音声を検証する汎用 ID3 実装ではない。UTF-16 の AIO 記述子の更新は対応範囲外。
-- **Check 489**: Organization 道具の `--self-test` が一時ファイル上で両 writer と実 CLI を回し、NUL payload・音声の保全、冪等性、既存日付更新、不正境界での未書込を検査する。
+- **Check 489**: 権利更新道具の `--self-test` が一時ファイル上で TCOP / WCOP の欠落補完から日付追加まで実 CLI を回し、NUL payload・音声の保全と冪等性を検査する。#6018 の Organization 道具の自己対照は同 PR の配線に属する。
 - 一次仕様: [ID3v2.4 structure §§3.3–4](https://id3.org/id3v2.4.0-structure) の padding/長さ、[frames §§4.3・4.27](https://id3.org/id3v2.4.0-frames) の URL 終端/PRIV の binary payload。
 
 ## Change impact
 
-- helper API 変更 → check_repository_consistency.py / update_aio_digests.py / update_binary_aio_organization.py の caller 全部に影響
+- helper API 変更 → check_repository_consistency.py / update_aio_digests.py / update_binary_aio_organization.py / update_binary_aio_rights.py の caller 全部に影響
 - 日付 helper の挙動変更 → C6 derived-value 例外の運用契約に影響 (Check 91)
 
 ## Audience-specific notes
