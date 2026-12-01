@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+同じライブラリを静的リンクした版と動的ロードする版を考える。どちらも最初にDedicatorが持つ権利と外部作者の権利を区別し、§2.2・§4.3で与えられる許諾と再配布の自由を当てる。ビルド方法だけで第三者のコードの条件は決まらない。
+
+[ACD-1.5 草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L143-L150) ／ [ACD-1.5 草案 §4.3](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L49-L56) ／ [ACD-1.5 草案 §6.1](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L306-L309) ／ [MPL 2.0 本文](https://www.mozilla.org/en-US/MPL/2.0/)
+
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
 
 ## Constraints
