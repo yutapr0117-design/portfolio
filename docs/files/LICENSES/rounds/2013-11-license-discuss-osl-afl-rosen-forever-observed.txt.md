@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-2.md` §1.240 の一次資料として置く。§2.2（取り消せない）に当たる。
 
+Rosen 氏が非推奨としたのは新しいソフトウェアへの選択で、既に配ったソフトウェアの許諾変更や掲載ページの削除を意図していなかった。ACD の新しい版を採ったとき、旧版で受領したコピーの扱いを説明するための比較になる。 [公開記録の該当発言](../../../../LICENSES/rounds/2013-11-license-discuss-osl-afl-rosen-forever-observed.txt#L25-L28) · [ACD-1.4 §2.2](../../../../LICENSES/ACD-1.4.txt#L143)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
