@@ -254,21 +254,23 @@ def run(ctx):
                         if "." not in _r470:  # \u00a715 は \u00a715.2 を覆う
                             _c |= {_k for _k in _m if _k.startswith(_r470 + ".")}
                     return _c
-                for _n470, _l470 in _blk470:
-                    for _qm470 in _q470.finditer(_l470):
-                        _quote470 = re.sub(r"\*\*|\\", "", next(_g for _g in _qm470.groups() if _g))
-                        if len(_quote470.split()) < 5 or not re.search(r"[A-Za-z]{3}", _quote470):
-                            continue
-                        _nq470 = re.sub(r"[.,;:]+$", "", _norm470(_quote470)).strip()
-                        _owns470 = [({_k for _k, _v in _m.items() if _nq470 in _v}, _cov_of470(_m)) for _m in _accept470]
-                        _own470 = next((_o for _o, _c in _owns470[:len(_maps470)] if _o), set())
-                        if not _own470:
-                            continue  # \u30e9\u30a4\u30bb\u30f3\u30b9\u672c\u6587\u3067\u306a\u3044\u3082\u306e\u306f\u6bcd\u6570\u5916
-                        _pop470 += 1
-                        if not any(_o & _c for _o, _c in _owns470):
-                            _bad470.append(
-                                f"{_f470.name}:{_n470} \u5f15\u7528\u306f \u00a7{sorted(_own470)[0]} \u306e\u8a9e\u3060\u304c\u3001"
-                                f"\u6bb5\u843d\u304c\u6319\u3052\u308b\u306e\u306f \u00a7{sorted(_refs470)[:4]}: \"{_quote470[:70]}\"")
+                # 帰属先も引用も同じ段落から取る。引用だけを物理行で探すと、折り返しで
+                # 誤った帰属が母数から消える。報告の行番号は引用の開始位置から戻す。
+                for _qm470 in _q470.finditer(_txt470):
+                    _n470 = _blk470[0][0] + _txt470.count("\n", 0, _qm470.start())
+                    _quote470 = re.sub(r"\*\*|\\", "", next(_g for _g in _qm470.groups() if _g))
+                    if len(_quote470.split()) < 5 or not re.search(r"[A-Za-z]{3}", _quote470):
+                        continue
+                    _nq470 = re.sub(r"[.,;:]+$", "", _norm470(_quote470)).strip()
+                    _owns470 = [({_k for _k, _v in _m.items() if _nq470 in _v}, _cov_of470(_m)) for _m in _accept470]
+                    _own470 = next((_o for _o, _c in _owns470[:len(_maps470)] if _o), set())
+                    if not _own470:
+                        continue  # \u30e9\u30a4\u30bb\u30f3\u30b9\u672c\u6587\u3067\u306a\u3044\u3082\u306e\u306f\u6bcd\u6570\u5916
+                    _pop470 += 1
+                    if not any(_o & _c for _o, _c in _owns470):
+                        _bad470.append(
+                            f"{_f470.name}:{_n470} \u5f15\u7528\u306f \u00a7{sorted(_own470)[0]} \u306e\u8a9e\u3060\u304c\u3001"
+                            f"\u6bb5\u843d\u304c\u6319\u3052\u308b\u306e\u306f \u00a7{sorted(_refs470)[:4]}: \"{_quote470[:70]}\"")
         check(
             not _bad470,
             f"Check 470: \u672c\u6587\u306e\u8a9e\u3092\u5f15\u3044\u305f {_pop470} \u4ef6\u304c\u3001\u305d\u308c\u304c\u5b9f\u5728\u3059\u308b\u6761\u9805\u3092\u6319\u3052\u3066\u3044\u308b",

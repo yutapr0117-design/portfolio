@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_quotation.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-14
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / .github/scripts/verify_dossier_quotations.py (外部 source 側の道具) / LICENSES/AUDIT-LEDGER.md
 ---
 
@@ -43,6 +43,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 **どれも E14 と同じ形である** —— 条項を指す矢印が、指した先に無いものを述べる。
 
 ## How
+
+- Check 470 は引用も条番号の文脈と同じ段落から抽出する。物理行の折り返しで引用を母数から落とさず、開始行番号は段落内のオフセットから計算する。Check 489 側の `attribution_wrap_selftest_errors()` は実 Check の正しい帰属・誤帰属・対象外引用を検査する。
 
 1. `LICENSES/ACD-1.0.txt` から条項本文を切り出す。**境界は行頭 2 空白**で決まる（本文は 7 空白
    の字下げなので、折り返し行が `8.3 rejects…` で始まっても条項見出しには見えない）。
