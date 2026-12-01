@@ -349,7 +349,15 @@ def main(argv: list[str]) -> int:
                 print(f"  [{lv}] {label(key)}: {show}  <-  {hit or '-'}")
         return 1 if n["none"] else 0
     changed_only = "--changed-only" in argv
-    context = int(argv[argv.index("--context") + 1]) if "--context" in argv else None
+    context = None
+    if "--context" in argv:
+        try:
+            context = int(argv[argv.index("--context") + 1])
+            if context < 0:
+                raise ValueError
+        except (IndexError, ValueError):
+            print("ERROR: --context requires a non-negative integer", file=sys.stderr)
+            return 2
     args = [a for a in argv if not a.startswith("--") and not (context is not None and a == str(context))]
     if len(args) != 2 or "-h" in argv or "--help" in argv:
         print(__doc__)
