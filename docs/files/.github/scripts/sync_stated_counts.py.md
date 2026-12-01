@@ -31,6 +31,7 @@ canonical-ref: .github/scripts/_lib_draft_counts.py (length_sites・場所の一
 ```bash
 python3 .github/scripts/sync_stated_counts.py          # 違う場所を出す
 python3 .github/scripts/sync_stated_counts.py --apply  # 書き換える
+python3 .github/scripts/sync_stated_counts.py --self-test-asof  # 一時資料で計数入力と書込み境界を対照
 ```
 
 試作を採る commit で、草案を直したあとに `--apply` を回す。その後に Check 468 / 498 (k) でも照らし、判断の数（箇条の語数・束の表・CHANGELIST の主表）や長短の向きなど、自動では書き換えない箇所を確認する。
@@ -38,6 +39,9 @@ python3 .github/scripts/sync_stated_counts.py --apply  # 書き換える
 ## Constraints
 
 - CHANGELIST の語数内訳に同名の束がある場合や、文の束名が一意に対応しない場合は `length_sites` の診断で exit 2 とし、`--apply` でも書き込まない。完全一致を優先し、一意な省略は引き続き使える。表の分類を自動で決め直すものではない。
+
+- AS-OF の件数を導出する前に、候補・読了の各2分冊が通常のfileとして揃うことを確かめる。欠落・読取不能・候補母数0・計数欄不明なら exit 2 とし、`--apply` も他の件数を含めて何も書かない。空の読了一覧は有効で、未読を候補の全数として数える。日付・件名の構文やcensus定義の指紋の検査、読んだという判断は別の検証である。
+- Check 489 から12対照を実行する。候補2本の一部読了・未読のみ・全読了は正しく同期し、必須4分冊それぞれの欠落・空の母数・通常file以外・不正UTF-8・AS-OF欠落・計数欄不明では一時資料の全bytesを保つ。実資料の読了日・件数は変更しない。
 - 判断の数は書き換えない。束の表の各行と、草案冒頭の箇条の (+N words.) がそれに当たる。どの変更に何語かは人が決め、Check 468n が照らす。
 - 外向きの行は「N.M 草案は」から、最初の日付つきの追記の手前までを読む。後ろは当時の記録なので書き換えない。「条文では N 語長いまま」だけは現在形の主張なので、行のどこでも書き換える。
 - 数の書き方（3 桁区切り・符号・全角のマイナス）は元の書き方を保つ。
