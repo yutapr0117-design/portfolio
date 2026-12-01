@@ -25,6 +25,8 @@ canonical-ref: .github/scripts/measure_legal_uncertainty.py / LICENSES/ACD-1.4-T
 
 末尾に足さない（衝突の元）。行の形を変えるときは section19() の ROW19 と同じ PR で。
 
+§8.4 が追加された特徴を §8.1 へ送ることと、その特徴が特許許諾から外れることを分ける。§8.1 の侵害原因の基準を当てる個別の射程は、法律家への問い 2(h) に残る。
+
 ## Change impact
 
 草案の版が上がれば `ACD-N.M-UNIQUE-READING.md` を作る（道具は glob で最新の版を読む）。
