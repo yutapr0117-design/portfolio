@@ -743,12 +743,13 @@ domain**, at least in the U.S., except by operation of law (that is, the passage
 **Actual public-domain code, like that written by U.S. government employees, actually is Open
 Source**, though."*
 Rick Moen 氏 —— *"works without explicit licence indications are **not (any more) public domain,
-but rather are proprietary by default**"*（Berne 以降、著作権は創作と同時に自動発生する）。
+but rather are proprietary by default**"*（ライセンス表示がないことだけで、保護対象の著作物が public domain になるわけではない、という趣旨として読む）。
 
 **前半は Engelfriet 氏 2004-02 の人格権論（`review-precedents.md` 既収）と同じ問題**で、
-**後半は §3 が「何もしない」ことと違う理由**である ——
-**黙っていれば public domain になるのではなく、黙っていれば proprietary になる。**
-**§3 が在ることの必要性は、この一文が最も短く説明している。**
+**後半は、著作権保護の要件を満たす著作物について、§3 が「何もしない」ことと違う理由**を示す。
+**表示を付けないことだけで、保護される著作物が public domain になるとは限らない。一方、沈黙だけで、あらゆる素材が著作権で保護されるとも決まらない。**
+
+**無方式主義と保護要件を分ける（2026-12-01、AI（ChatGPT）による一次資料照合）**: [ベルヌ条約](https://www.wipo.int/wipolex/en/text/283698) 5(1)・(2) は、本国以外の同盟国で条約に基づき保護される著作物の権利の享有・行使に方式を求めず、5(3) は本国での保護を国内法に委ねる。2(2) は、固定を保護の条件とする国内法を許す。例えば [17 U.S.C. §102(a)・(b)](https://uscode.house.gov/us/usc/119-118/t17/s102/) は、独創的な著作物が有形の表現媒体に固定されることを定め、アイデア・手続・方法等には著作権の保護を及ぼさない。米条文は 2026-10-07 までの法律を含む公式掲載版を確認した。この引用だけで、ACD の対象物すべてに著作権が成立し、§3 による放棄が必須だとはいえない。個別素材の保護対象性・他の権利の有無は別に確かめる。この条文照合は著者本人・弁護士の検討完了を意味しない。
 
 
 ## 1.131 単独の起草者・寛容型・翻訳の提出が「決まらないまま」消えた —— Russian Permissive Free Software Licence（2014）と、2015 年の未決定 11 件（2026-11-01）
