@@ -17,8 +17,10 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   the licence in §4.1, and what you have given stays given (§2.2). In the United States, 17 U.S.C.
   §203 may still reach the licence ([`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §5a).
   If the law treats the act as a gift, Germany lets a donor revoke it against a recipient guilty of
-  gross ingratitude, a right that cannot be waived in advance; France allows revocation only in three
-  serious cases its civil code lists, and requires a gift to be notarised (§3 of the same file). Japan
+  gross ingratitude, a right that cannot be waived in advance. France distinguishes failure of a gift's
+  conditions, ingratitude and the birth of children, subject to further requirements (Civil Code
+  articles 953–960). Notarisation is the rule in article 931, but indirect gifts can fall outside that
+  formality; whether ACD is such a gift is unverified (§4 of the same file). Japan
   lets a gift not made in writing be cancelled except for what has already been delivered; we read the
   published text as a writing ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Either
   way it reaches that recipient only, and no lawyer has checked how it applies here.

@@ -30,6 +30,8 @@ canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-O
 
 `README.md` の「使いたい人」の案内と `LICENSES/README.md` の表がこの file を指す。
 
+2026-11-30: 英国 CDPA s.90(4) の例外を買主だけに縮めず、その買主から権原を得る人も含めた。公開と現実・擬制 notice の成立を区別し、土地判例の基準が著作権にも確立したように案内しない。
+
 ## Audience-specific notes
 
 - AI: 条文の読みを足すときは `FAQ.md` に書き、ここには指し先だけを置く
@@ -37,3 +39,7 @@ canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-O
 ## 2026-11-30 のマサチューセッツ州法の放棄要件
 
 §85S(g) の署名放棄の説明に、同項が明示している (h)(1) の建物美術の放棄擬制例外を戻した。建物所有者の権利留保と記録を、ACD の通知への署名とは別の手続として示す。読めた原典と取得限界は本文の写しに置く。
+
+## 2026-11-30 のフランス贈与の射程
+
+採用案内で撤回事由全体（953 条）と忘恩の類型（955 条）を分け、公証が無いことだけから贈与性を推論しない。間接贈与の一次判例と、ACD の未確認の分類を区別する。

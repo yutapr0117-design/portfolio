@@ -17,6 +17,8 @@ canonical-ref: .github/scripts/measure_legal_uncertainty.py / LICENSES/ACD-1.4-T
 
 ## How
 
+- 報道出版者の権利の分類は、DSM 15 条が対象外とする利用や保護期間満了後にまで許諾を必要とする判断ではない。条文全体の限定は jurisdictions の対応段と照合する。
+
 各帯の人は自分の小節の中に行を足す。`measure_legal_uncertainty.py` の section19() が行を数え（一意 / 試作 / 法の側）、合格の線（開いている試作 0、一意の行がすべて閉じている条を名指す）を出す。開いている試作は `list_open_items.py` にも出る。
 
 2026-12-01 の §19.2 の訂正は、EU のプログラム特則と複合ゲームの区別を戻す。英国 CDPA 296ZF もプログラムを除くので 296 条と分け、一般の手段の定義を全ての Work へ広げない。

@@ -1,0 +1,17 @@
+Source: https://www.ca4.uscourts.gov/Opinions/Published/121802.P.pdf
+Law: Jaffe v. Samsung Electronics Co., No. 12-1802 (4th Cir. 2013)
+Articles: p.42 (1 sections below; 1 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-11-30 by legal-review, with search_service web open of the official court PDF; pp. 6-7, 42 and 45 inspected.
+Form: NOT A BYTE COPY. One short verbatim passage from p.42, plus explicitly marked paraphrases
+        of pp.6-7, 42 and 45. The web tool returned extracted text; this is not the full opinion.
+Body-SHA256: 26354e3079123665f60f7fa270d93403f7d591b5df1263137a9a612e2fbcb43a (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.9 (ACD-1.5 draft Sections 7.2, 7.3)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Jaffe v. Samsung Electronics Co. p.42 (ground sufficient for affirmance) =====
+(Note) Pages 6-7, paraphrase from the court's published PDF: the bankruptcy court relied on both section 1522(a)'s sufficient-protection requirement and section 1506's public-policy exception. The Fourth Circuit affirmed on the particular facts and record, finding the section 1522(a) balancing and the resulting protection of the U.S. patent licensees reasonable. This note is not a verbatim extract.
+"In this case, it is sufficient for us to affirm the bankruptcy court, based on its application of § 1522(a)."
+(Note) The following discussion says that this affirmance also indirectly furthers the public policy underlying section 365(n). It does not make section 1506 a necessary independent ground of the appellate result. This note is a paraphrase.
+(Note) Page 45, paraphrase: Judge Wynn concurred in the judgment and in the Parts I-III analysis of section 1522 discretion, but did not join Part IV, describing it as unnecessary dictum. This note is not a verbatim extract.
