@@ -57,6 +57,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 """
 
 import re
+from _lib_markdown_fences import visible_fence_lines, fence_regressions
 import sys
 
 from _lib_license_tables import table_cells as _table_cells, delimiter_matches as _table_delimiter_matches
@@ -149,18 +150,15 @@ def run(ctx):
     check = ctx.check
     # ── 494. 表の行が表の中にあること (BLOCKING) ───────────────────────────────────────────
     #   どの Check も本文の文字列を読むので、描画が崩れても緑のままだった。審査者は描画された形を読む。
-    _orphans494 = []
+    _orphans494 = fence_regressions()
     for _p494 in [*sorted((ROOT / "LICENSES").glob("*.md")), ROOT / "README.md"]:
-        _l494 = _p494.read_text(encoding="utf-8").split("\n")
-        _fence494 = False
+        _l494 = visible_fence_lines(_p494.read_text(encoding="utf-8"))
         for _i494, _r494 in enumerate(_l494):
-            if _r494.lstrip().startswith("```"):
-                _fence494 = not _fence494
             _next494 = _l494[_i494 + 1] if _i494 + 1 < len(_l494) else ""
             _prev494 = _l494[_i494 - 1] if _i494 else ""
             _after_header494 = (_i494 > 1 and _l494[_i494 - 2].startswith("|")
                                 and _table_delimiter_matches(_l494[_i494 - 2], _prev494))
-            if (not _fence494 and _r494.startswith("|") and _r494.rstrip().endswith("|")
+            if (_r494.startswith("|") and _r494.rstrip().endswith("|")
                     and not (_prev494.startswith("|") or _after_header494)
                     and not _table_delimiter_matches(_r494, _next494)):
                 _orphans494.append(f"{_p494.name}:{_i494 + 1}")
@@ -179,7 +177,7 @@ def run(ctx):
     _wide496, _rows496, _code496 = [], 0, []
     for _p496 in [*sorted((ROOT / "LICENSES").glob("*.md")), *sorted((ROOT / "docs" / "architecture").glob("*.md")),
                   ROOT / "README.md", ROOT / "CLAUDE.md", ROOT / "AI2AI.md"]:
-        _l496 = _p496.read_text(encoding="utf-8").split("\n")
+        _l496 = visible_fence_lines(_p496.read_text(encoding="utf-8"))
         _i496 = 0
         while _i496 < len(_l496):
             if (_l496[_i496].startswith("|") and _i496 + 1 < len(_l496)
