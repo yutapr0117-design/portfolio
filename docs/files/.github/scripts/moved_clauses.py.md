@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/moved_clauses.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 16) / .github/scripts/make_redline.py (凍結した版どうしの語の差)
 ---
 
@@ -33,6 +33,7 @@ python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READIN
 
 ## Constraints
 
+- 裸の `<rev>`（commit・tag・branch）は最初に commit へ解決し、その tree の `LICENSES/ACD-N.M-DRAFT.txt` を調べる。先頭行に `HAS BEEN FROZEN` を持たない草案が唯一の場合だけ読み、0本・複数本なら本文比較を出さず exit 2。現在の作業ツリーの草案名・未commit変更・草案の有無を過去の選択へ混ぜない。明示 `<rev>:<path>`・file の入力と、AFTER 省略時に現在の作業中草案を読む規則はそのまま。条番号を版の間で自動対応させる機能はなく、出力は番号ごとの文の比較である。
 - 台帳の行は `- §N.M … | …` の形で、行のどこかに `本文 <commit 7 桁以上>` を持つこと。持たない行は「名乗らない行」として数だけ出す。
 - `--refs` は変更・新設・削除された条について、変更されていない条からの参照を出す。`Sections 2.2 and 2.3` の後方の条や、列・範囲・小項目を含む参照も対象。小数点で走査を止めない。`python3 -m doctest .github/scripts/moved_clauses.py` で抽出の回帰例を実行できる。
 - `--ledger` は行頭の列・範囲の各条を比較する。判定時と現在のどちらにも存在しない条を、二つの欠落値が等しいため「変化なし」とは扱わず、照合不能 (exit 2) とする。番号の部分一致と逆向きの範囲も拒否する。本文欄の引用は、その行が判定対象として名指す条の列へ混ぜない。
@@ -40,13 +41,13 @@ python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READIN
 
 ## Change impact
 
-読むだけの道具なので、変えても本文・台帳・CI は動かない。抜き出しの形（行頭 `^  N.M `・区切り線）を変えると、全部の条が「動いた」か「読めない」になる（読めないときは終了コード 2）。
+読むだけの道具なので、本文・台帳を書き換えない。CI は一時 Git の実 CLI 対照を回す。抜き出しの形（行頭 `^  N.M `・区切り線）を変えると、全部の条が「動いた」か「読めない」になる（読めないときは終了コード 2）。
 
 ## Audience-specific notes
 
 - **新卒**: 「この行の判定は、いまの文についての判定か」を確かめる道具。
 - **監査人**: 台帳の行が古い本文についてのものでないことを、行ごとに再現できる。
-- **エンジニア**: CI では回さない。
+- **エンジニア**: Check 489 は `_selftest_revision_draft.py` の一時 Git と実 CLI の23条件を回す。実際の台帳や正式な読みを実行・更新する対照ではない。
 
 ## Touch points
 
