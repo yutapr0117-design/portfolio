@@ -27,6 +27,8 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.errata.md / LICENS
 
 ## How
 
+B6 の GPL 文書の例では、本文の改変許諾の有無を名称の制限と置き換えない。現 FSF FAQ と ACD §16.4 の相違は submission-osd §3b-i に接続する。
+
 - **2026-09-09 に現物と一次資料から再構築した**（既存の一覧を鵜呑みにしない）
 - **B3 は測定で解消経路を出した** —— 本体 4,574 語のうち gap 部は 23%、machinery 部が 44%。
   **削減候補 ≈529 語はすべて machinery 側**で、gap には 1 語も触れない
