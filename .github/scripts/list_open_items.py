@@ -29,6 +29,7 @@
 使い方:
     python3 .github/scripts/list_open_items.py              # 一覧 (markdown)
     python3 .github/scripts/list_open_items.py --advisory   # ADVISORY の警告も足す
+    python3 .github/scripts/list_open_items.py --self-test-trials  # 依頼と回答の分類を対照
 """
 from __future__ import annotations
 
@@ -258,7 +259,7 @@ def _trial_items() -> list[tuple[str, str, str, str]]:
                         break
                     body.append(nx)
                 head = re.sub(r"\*\*", "", ln.lstrip("# "))[:110]
-                if any(b.startswith("**反例（") or b.startswith("**反例の") for b in body):
+                if any(_trial_response(b) for b in body):
                     out.append((f"{p.name}:{i + 1}", "印が古い", "節に反例の段が在るのに見出しが「反例待ち」: " + head, "本文"))
                 else:
                     out.append((f"{p.name}:{i + 1}", "反例待ち", head, "反例 / 本文"))
@@ -272,6 +273,47 @@ def _trial_items() -> list[tuple[str, str, str, str]]:
                 if "**反例の結果**" not in "\n".join([ln] + rest):  # 同じ行の末尾に足した印も読む (1c・SECOND は行を増やせない)
                     out.append((f"{p.name}:{i + 1}", "答えの記録なし", re.sub(r"\*\*", "", ln)[:110], "30 (反例) / 1c"))
     return out
+
+
+def _trial_response(line: str) -> bool:
+    """回答を名乗るラベルだけを読む。依頼・種は回答でなく、回答の成否は人が読む。"""
+    pattern = r"反例(?:（[^*]*）|の結果(?:（[^*]*）)?|の\s*[1-9]\d*\s*巡目（[^*]*）[^*]*)"
+    return any(re.fullmatch(pattern, label) for label in re.findall(r"\*\*([^*\n]+)\*\*", line))
+
+
+def _self_test_trials() -> None:
+    """実資料のラベルを一時の冊へ置き、実際の一覧の状態・担当・節の境界を照らす。"""
+    import tempfile
+    from unittest.mock import patch
+    waiting, stale = ("反例待ち", "反例 / 本文"), ("印が古い", "本文")
+    head = "## 1. T199 試作 **反例待ち**\n"
+    request = "**反例の担当へ（30・50・9b）**: 読みが残るか。"
+    answer = "**反例（portfolio-cd・2026-11-23）**: 反例なし。"
+    cases = [
+        (head, [waiting]),
+        (head + request, [waiting]),  # THIRD-CLARITY-TRIAL の T127 で使う依頼ラベル
+        (head + "**反例の担当に当ててほしい点**（7f・cb）: 確認を頼む。", [waiting]),
+        (head + "**反例の種**: 探す場面。", [waiting]),
+        (head + "**反例の結果を教えてください**: 依頼。", [waiting]),
+        (head + answer, [stale]),
+        (head + "**反例の結果**: 反例あり。未解決。", [stale]),
+        (head + "**反例の結果（30・50）**: 反例なし。", [stale]),
+        (head + "**反例の 2 巡目（portfolio-cd・2026-11-23）—— 採らない理由が 2 つ増えた**: 反例あり。", [stale]),
+        (head + request + "\n" + answer, [stale]),
+        (head + request + " **反例の結果**: 反例なし。", [stale]),
+        (head + request + "\n## 2. 別の試作\n" + answer, [waiting]),
+        ("## 0. 前の試作\n" + answer + "\n" + head + request, [waiting]),
+        (head + request + "\n### 2. 別の試作 **反例待ち**\n" + answer, [waiting, stale]),
+        ("**先に登録する反例**: 読みが残るか。 **反例の結果**: 無い。", []),
+    ]
+    with tempfile.TemporaryDirectory() as directory, patch.object(sys.modules[__name__], "L", Path(directory)):
+        fixture = L / "ACD-1.9-CLARITY-TRIAL.md"
+        for index, (text, want) in enumerate(cases, 1):
+            fixture.write_text(text + "\n", encoding="utf-8")
+            got = [(row[1], row[3]) for row in _trial_items()]
+            if got != want:
+                raise AssertionError(f"trial case {index}: {got!r} != {want!r}")
+    print(f"trial self-test: {len(cases)} passed")
 
 
 def advisory_items() -> list[tuple[str, str, str, str]]:
@@ -310,6 +352,9 @@ def table(title: str, rows: list[tuple[str, str, str, str]]) -> None:
 def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
+        return 0
+    if "--self-test-trials" in argv:
+        _self_test_trials()
         return 0
     advisory = None
     if '--advisory' in argv:

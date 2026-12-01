@@ -26,6 +26,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
 - Check 489 は読了の対象照合を一時 mbox 7 条件で検査する。存在しない会話の件名・開始日から読了記録を書き始める退行を止める。実際の読了は追加しない。
 - Check 489 は `pdf_text.py --self-test` の標準ライブラリだけの対照も回す。同じ code に異なる Unicode がある PDF の本文を成功出力しないことと、正常な map、既存の文字列・escape・符号幅の挙動を一緒に照らす。実際の法源 PDF は CI の入力にしない。
+- Check 489 は `list_open_items.py --self-test-trials` も実行する。試作の依頼だけを回答と誤分類しないこと、
+  実際の回答・同じ行への追記・節の境界・従来の先行登録を一時ファイルで対照する。
 
 ## Constraints
 
