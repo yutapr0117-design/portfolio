@@ -41,6 +41,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / doc
 
 ## Constraints
 
+Check 472q は frontmatter の版とともに、`SUBMISSION-TARGET` が指す版の `UNIQUE-READING` の行の語法・根拠の記載形式を検証する。新しい草案がある場合も現申請版の台帳を読み、欠落・空の §19・必須の `根拠:` の欠損・分類ごとの根拠の記載不足を止める。法的根拠の意味や正しさの判定、草案の計測件数や未解決項目の変更をする処理ではない。
+
 - **`# ── N.` の section header と docstring inventory の bijection は Check 45 が強制する。**
   片方だけ動かすと RED
 - **番号は動かさない。** 他文書が `Check 463` のように番号で参照しており、

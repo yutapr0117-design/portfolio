@@ -21,6 +21,8 @@ canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 
 ## Constraints
 
+`reading_rows()` は一つの版の §19 の行の語法・根拠の記載形式を読む共通処理。`section19()` の既定の計測対象は草案のまま。提出側は `submission_reading()` に `SUBMISSION-TARGET` の版を渡し、その版の台帳の欠落・空欄・形式違反を別に確認する。`--self-test-submission` は実際の Check 472q に現申請版の破損を渡す9対照で、新しい草案が正しくても現申請版の行が消えれば失敗する。未解決の試作が在ることだけでは形式違反にしない。法的根拠の意味や正しさを判定する処理ではない。
+
 「出典あり」の行の法源の file が無ければ ⚠ を出して終了コード 1。数が減ることは不確実性が減ったことの必要条件で、十分条件ではない（台帳の「establish しないこと」）。
 
 ## Change impact
