@@ -680,12 +680,7 @@ of copyright** or words of the same purport **that such person knows to be false
 
 > **English:**
 >
-> **The asymmetry is real and I state it first.** Sections 13 and 14 protect the Dedicator and
-> nobody else. Every other asymmetry in this text runs the other way — Section 3 gives up rights,
-> Section 4 grants them unconditionally and independently of Section 3, Section 8 grants patent
-> rights, Section 12 gives up the enforcement of moral rights, and Sections 10.1 and 10.4 mean
-> the recipient is asked for nothing and can lose nothing. **The disclaimers are the one place
-> where the instrument keeps something for the person applying it.**
+> **The asymmetry is real and I state it first.** Section 13 disclaims specified warranties and duties. Section 14 limits liability subject to applicable law, and §14.2 expressly preserves liability for asserting a claim or exercising a right in breach of the covenants it lists. A reviewer assessing the allocation of risk should read that exception alongside the disclaimer.
 >
 > **Why I do not think the requirement reaches them.** The requirement, as the Committee has
 > actually applied it, is about the **allocation of the rights the licence deals in**. The
