@@ -8,7 +8,7 @@ canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FA
 # Before you apply ACD to your own work
 
 **Read this first. It is short, and you should treat the decision as final.** ACD is written so that anyone
-can apply it without asking the steward to material in which they hold or may hold rights of their own (§16.3). If a release contains other people’s work, identify those parts and their terms before writing a package-wide notice. For most projects an approved licence is the better
+can apply it, without asking the steward, to material in which they hold or may hold rights of their own (§16.3). If a release contains other people’s work, identify those parts and their terms before writing a package-wide notice. For most projects an approved licence is the better
 choice. Section numbers below are the same in every version from ACD-1.0 to ACD-1.4 unless the page says otherwise.
 
 ## What you cannot get back
@@ -22,13 +22,13 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   lets a gift not made in writing be cancelled except for what has already been delivered; we read the
   published text as a writing ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Either
   way it reaches that recipient only, and no lawyer has checked how it applies here.
-- **Recipients may omit your credit.** Section 10.2 imposes no attribution or notice-retention requirement. You may request credit (§10.3), and §11.3 leaves a false claim of authorship or endorsement outside the Dedication’s reach.
+- **You give up credit.** Nobody has to keep your name or any notice (§10.2). You may ask for credit, but a request creates no obligation (Section 10.3 of ACD-1.4; earlier versions say the same under another number); §11.3 leaves a false claim of authorship or endorsement outside the Dedication’s reach.
 - **You may also give up claims for uses that happened before you applied it.** §3.2 makes the surrender in §3.1, and any waiver under §3.3, for the full term, and has it include
   *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*, and nothing in it
   limits that to uses after you apply ACD (errata [E96](ACD-1.0.errata-2.md)). Whether a claim that has already arisen
   can be given up this way is for the law where you would bring it; no lawyer has checked it. If you have a claim
   against someone who used the work before, take advice before you apply the text.
-- **Check the claims and acts covered by your patent grant.** Section 8.1 addresses infringement caused by subject matter in the Work as you made it available. Section 8.4 separately addresses Computational Use and resulting data. The patent licence has no condition
+- **You give up more patent rights than most licences ask.** Section 8.1 reaches infringement caused by subject matter in the Work as you made it available; Section 8.4 separately reaches Computational Use and resulting data — check which claims and acts each covers. The patent licence has no condition
   and you cannot terminate it under the Dedication (§8.2), and it reaches models and outputs that result from Computational Use of the
   work where the infringing feature results, in whole or in part, from the content of the work (§8.4). If you hold a patent on a method your work explains, read
   [FAQ A32](FAQ.md) before you apply it. Under ACD's wording, a claim you own is granted even if you have already
@@ -41,9 +41,9 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   assert claims that treat a permitted use as wrongful, with listed exceptions. Read literally that reaches
   a claim against someone who attacks you with a tool you released
   ([`ACD-1.1-SELF-AUDIT.md`](ACD-1.1-SELF-AUDIT.md) §3zf, in Japanese). Many laws do not let a promise
-  made in advance cover deliberate harm; no lawyer has checked how far this one goes. The 1.5 draft proposes to limit that promise. It is not a final or applied version: its text and change list are pinned for the independent reading under [the 1.5 gate](ACD-1.5-GATE.md).
+  made in advance cover deliberate harm; no lawyer has checked how far this one goes. The 1.5 draft proposes to limit that promise; it is not final and not applied.
 - **You cannot answer a patent suit by ending the suer's rights.** Retaliation clauses are absent,
-  and under §8.2, a recipient’s participation in patent litigation leaves its existing §8.1 and §8.4 permissions in place. For any disputed implementation, check that the claim and act were covered in the first place (`ACD-1.0.against.md` #174).
+  and a competitor can take the work and still sue you: under §8.2, a recipient’s participation in patent litigation leaves its existing §8.1 and §8.4 permissions in place. For any disputed implementation, check that the claim and act were covered in the first place (`ACD-1.0.against.md` #174).
 - **If you serve copies from your own server, read §5.2 first.** In 1.0 to 1.3 you covenant not to
   *apply* any technological measure that restricts access to the work. Read on its words, that reaches a
   rate limit, a proof-of-work check or a crawler block on your own download server (errata
@@ -115,12 +115,18 @@ narrow band where those assumptions fail together.
 
 1. **Check that you hold the rights.** Your employer may hold them ([FAQ A20](FAQ.md)).
    If other people contributed, read [FAQ A13](FAQ.md).
-2. **Copy the text unchanged.** For the version used here, copy the [frozen ACD-1.4 text](ACD-1.4.txt). Record that version in your notice. The [root declaration](../LICENSE) identifies what this repository uses and may change for later releases. The header above
+2. **Copy the text unchanged.** Use the version named in this repository's root
+   [`LICENSE`](../LICENSE), which is the latest fixed version we apply ourselves (at present ACD-1.4:
+   [`ACD-1.4.txt`](ACD-1.4.txt)). Record that version in your notice. The header above
    the dividing line describes this repository's file and is not part of the Dedication (§1.1), so
    your copy may leave it out.
 3. **Add the notice** from §16.1 of that text, with the location of your copy. If you only place the licence
    text in a `LICENSE` file, put the notice, or at least the line `SPDX-License-Identifier: LicenseRef-ACD-1.4`,
-   at its head: the text speaks of applying the Dedication by a notice (§16.1). For a whole-repository dedication, a prominent root notice helps later readers find it. If you dedicate only one file or a marked portion, §16.2 permits a notice identifying that narrower material. A root index can point to the file and specify its scope. In the United Kingdom a licence
+   at its head: the text speaks of applying the Dedication by a notice (§16.1). Put the notice where a
+   later buyer of the copyright would see it — the head of the `LICENSE` file in the root of the
+   repository, not a marker buried in one file of a large codebase. If you dedicate only one file or a
+   marked portion, Section 16.2 of ACD-1.4 lets the notice identify that narrower material; keep a root index pointing to
+   it so a buyer still sees it. In the United Kingdom a licence
    binds a later owner except a purchaser in good faith for value without notice of it (CDPA 1988
    s.90(4)), and a buyer who never saw the notice is the case the statute leaves to the law; whether a
    buyer who skipped the ordinary inquiries is fixed with constructive notice turns on gross negligence,
@@ -250,7 +256,11 @@ ACD to that work; that is our reading, and no lawyer has checked it.
 does not say that keeping or recording another person's notice leaves your own material outside it
 (errata [E90](ACD-1.0.errata-2.md)); we read it that way ([FAQ A33](FAQ.md)). **If your project is
 under another licence and includes an ACD file, state your terms for patches.** In 1.4 a patch to that file,
-qualifies under §§1.9 and 2.6 when intentionally submitted for inclusion to a repository offering the Work with the ACD notice and meeting the definition. Check any different contribution terms, a discussion-only submission, and any exclusion stated by the author or submitter at submission (`ACD-1.1-SELF-AUDIT.md` §3zg). **If you accept contributions and count on contributors'
+is by default a Contribution under ACD, and its author a Dedicator as to it, unless the author says
+otherwise (§§1.9, 2.6): §1.9 reaches material intentionally submitted, to the public or to those invited
+to contribute, for inclusion in a Work offered with the ACD notice, and excludes material sent for
+discussion only or marked as not a Contribution; §2.6 lets the person state otherwise at the time of
+submission (`ACD-1.1-SELF-AUDIT.md` §3zg). **If you accept contributions and count on contributors'
 patent licences, know where they stop.** In 1.0 to 1.4 a contributor is a Dedicator as to the contribution unless they say otherwise when submitting it, and
 §8.1 reaches infringement caused by subject matter contained in the Work as made available by the Dedicator; a claim that the project infringes only
 once the contribution is merged into it can be read to fall outside the contributor's licence (errata
@@ -260,7 +270,12 @@ lawyer has checked which reading a court would take. The 1.5 draft proposes chan
 There is nothing to register, and you do not need to tell us.
 
 **If you use it or plan to, and are willing to say so publicly,
-[this form](https://github.com/yutapr0117-design/portfolio/issues/new?template=acd-use.yml) helps.** For actual use, name the project, the ACD version and a public notice identifying the material. For planned use, describe the intended release and mark it as planned. This gives reviewers evidence they can check without counting interest as adoption.
+[this form](https://github.com/yutapr0117-design/portfolio/issues/new?template=acd-use.yml) helps.** Use by a project is the
+one thing the steward cannot supply. OSI's committee has said of another licence that one project
+using it or expressing interest would lift a hold. Say so only if it is true. For actual use, name the
+project, the ACD version and a public notice identifying the material; for planned use, describe the
+intended release and mark it as planned, so reviewers have evidence they can check without counting
+interest as adoption.
 
 **This page is not legal advice.** It was written by an AI model (Claude, an Anthropic model)
 working under the steward's delegation. The licence text was drafted the same way, to a goal the steward set, and he read
