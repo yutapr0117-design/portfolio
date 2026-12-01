@@ -69,10 +69,42 @@ def parts(text: str) -> dict[str, str]:
 
 
 def version_of(path: Path, text: str) -> str:
-    m = re.search(r"Short identifier: ACD-(\d+\.\d+)", text)
-    if not m:
-        raise SystemExit(f"ERROR: {path} に Short identifier が無い")
-    return m.group(1)
+    r"""Read one complete identity from the terms' title, never from editorial notes.
+
+    >>> sample = "Version 1.4\nShort identifier: ACD-1.4\n1. DEFINITIONS\n  1.1 words\n"
+    >>> version_of(Path("trial.txt"), sample)
+    '1.4'
+    >>> version_of(Path("trial.txt"), "Short identifier: ACD-1.0\n" + RULE + "\n" + sample)
+    '1.4'
+    >>> for bad in (sample.replace("ACD-1.4", "ACD-1.4.1"),
+    ...             sample.replace("ACD-1.4", "ACD-1.4 (note)"),
+    ...             sample.replace("Version 1.4", "Version 1.3"),
+    ...             "Short identifier: ACD-1.4\n" + sample,
+    ...             "Short identifier: ACD-1.4\n" + RULE + "\n1. DEFINITIONS\n  1.1 words",
+    ...             "1. DEFINITIONS\n  1.1 Short identifier: ACD-1.4\n"):
+    ...     try:
+    ...         version_of(Path("trial.txt"), bad)
+    ...     except ValueError:
+    ...         print("rejected")
+    rejected
+    rejected
+    rejected
+    rejected
+    rejected
+    rejected
+    """
+    body = text.split(RULE, 1)[1] if RULE in text else text
+    title = re.split(r"(?m)^(?:PREAMBLE\b|[0-9]+\.[ \t]|  [0-9]+\.[0-9]+\b|END OF TERMS\b)", body, maxsplit=1)[0]
+    lines = [line.strip() for line in title.splitlines()]
+    identifiers = [line for line in lines if line.startswith("Short identifier")]
+    match = re.fullmatch(r"Short identifier: ACD-([0-9]+\.[0-9]+)", identifiers[0]) if len(identifiers) == 1 else None
+    if not match:
+        raise ValueError(f"{path}: the terms' title must contain one complete Short identifier")
+    version = match[1]
+    versions = [line for line in lines if re.match(r"Version\b", line)]
+    if versions and versions != [f"Version {version}"]:
+        raise ValueError(f"{path}: Version and Short identifier in the terms' title disagree or repeat")
+    return version
 
 
 def read_input(path: Path) -> tuple[str, str]:
@@ -375,7 +407,7 @@ def redline_regressions() -> list[str]:
             bad.append("an added or removed clause disappeared")
     if coverage(same, same, []) or coverage(same, extra, ['Section 1.2 adds "new clause words".'])[0][2] != "quote":
         bad.append("unchanged or quoted addition control")
-    header = "Short identifier: ACD-{version}\nChanges in this draft\n    * Section 1.1 retains \"valid words\".\n" + RULE + "\n"
+    header = "Changes in this draft\n    * Section 1.1 retains \"valid words\".\n" + RULE + "\nShort identifier: ACD-{version}\n"
     valid = "1. HEADING\n\n  1.1 valid words\nEND OF TERMS\n"
     unreadable = ["", "1. HEADING\n", "1. HEADING\n\n  1.1 \nEND OF TERMS\n",
                   "1. HEADING\n\n  1.1\n\n  1.2 words\nEND OF TERMS\n"]
@@ -416,7 +448,11 @@ def main(argv: list[str]) -> int:
             return 2
         pa, pb = Path(args[0]), Path(args[1])
         ta, tb = pa.read_text(encoding="utf-8"), pb.read_text(encoding="utf-8")
-        va, vb = version_of(pa, ta), version_of(pb, tb)
+        try:
+            va, vb = version_of(pa, ta), version_of(pb, tb)
+        except ValueError as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 2
         try:
             A, B = parts(ta), parts(tb)
         except ValueError as error:
@@ -447,7 +483,11 @@ def main(argv: list[str]) -> int:
         return 0 if ("-h" in argv or "--help" in argv) else 2
     pa, pb = Path(args[0]), Path(args[1])
     (ta, ha), (tb, hb) = read_input(pa), read_input(pb)
-    va, vb = version_of(pa, ta), version_of(pb, tb)
+    try:
+        va, vb = version_of(pa, ta), version_of(pb, tb)
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
     try:
         A, B = parts(ta), parts(tb)
     except ValueError as error:
@@ -538,8 +578,8 @@ def duplicate_parts_selftest():
         for label, body, good in cases:
             for side in (0, 1):
                 for i, (path, version) in enumerate(zip(paths, ("1.3", "1.4"))):
-                    header = f'Short identifier: ACD-{version}\nChanges in this draft\n    * Section 1.1 retains "You may copy the Work".\n'
-                    path.write_text(header + RULE + "\n" + (body if i == side else valid), encoding="utf-8")
+                    header = f'Changes in this draft\n    * Section 1.1 retains "You may copy the Work".\n{RULE}\nShort identifier: ACD-{version}\n'
+                    path.write_text(header + (body if i == side else valid), encoding="utf-8")
                 for mode in ([], ["--coverage"]):
                     count += 1
                     output, error = StringIO(), StringIO()
@@ -565,7 +605,7 @@ def input_hash_selftest() -> tuple[int, list[str]]:
         for label, ending, final in formats:
             for side in (0, 1):
                 for i, (path, version) in enumerate(zip(paths, ("1.3", "1.4"))):
-                    text = f"Short identifier: ACD-{version}\n" + RULE + "\n" + body
+                    text = RULE + "\n" + f"Short identifier: ACD-{version}\n" + body
                     if i == side:
                         text = text.replace("\n", ending) if ending is not None else text.replace("\n", "\r\n", 1)
                         if not final:
@@ -587,4 +627,9 @@ def input_hash_selftest() -> tuple[int, list[str]]:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--identity-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"redline identity self-test: {result.attempted - result.failed} passed")
+        sys.exit(1 if result.failed else 0)
     sys.exit(main(sys.argv[1:]))

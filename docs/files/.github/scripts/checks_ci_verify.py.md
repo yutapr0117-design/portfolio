@@ -114,3 +114,5 @@ Check 489 から `add_law_snapshot.py --retrieval-self-test` を実行する。�
 - Check 489 は `measure_clause_overlap.py --input-self-test` で、計測対象の本文が空/未抽出のときに正常0件を出さない対照を実行する。
 
 - Check 489 は `make_redline.py --map-self-test` も実行し、1.0 → 1.1 の Markdown 対応表の部分不正・重複を正常な条の対応へ変えない対照を保つ。
+
+- Check 489 は `make_redline.py --identity-self-test` で、本文の版と先行する注記を区別し、欠落・重複・不完全な識別子を拒否する対照を実行する。
