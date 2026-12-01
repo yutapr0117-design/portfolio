@@ -77,6 +77,9 @@ def verify_sources(meta: dict, rows: list[str]) -> dict[str, str] | None:
     if any(len(c) != 13 for c in cells):
         print("ERROR: the comparison is incomplete: malformed census row (expected 11 columns).", file=sys.stderr)
         return None
+    if any(len(c) < 7 for c in cells):
+        print("Incomplete census row: identifier, checksum, patent count, grant and scope are required", file=sys.stderr)
+        return False
     ids = [c[1] for c in cells]
     issues, sources = [], {}
     if not isinstance(meta, dict):
