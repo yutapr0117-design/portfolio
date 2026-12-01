@@ -583,19 +583,13 @@ def run(ctx):
             from _lib_io import parse_robots_groups as _groups444d
             from _lib_robots import robots_group_errors
             _bad444.extend(f"444d: {error}" for error in robots_group_errors())
+            from _lib_robots import robots_matching_errors, robots_rules_allow
             _grp444d = [g for g in _groups444d((ROOT / "robots.txt").read_text(encoding="utf-8")) if g[0]]
+            _bad444.extend(robots_matching_errors())
 
             def _allowed444d(_agent, _path):
                 _mine = [r for a_, r in _grp444d if _agent in a_] or [r for a_, r in _grp444d if "*" in a_]
-                _best = (-1, True)
-                for _rules in _mine:
-                    for _k, _v in _rules:
-                        if not _v:
-                            continue
-                        _rx = "^" + re.escape(_v).replace(r"\*", ".*").replace(r"\$", "$")
-                        if re.match(_rx, _path) and (len(_v), _k == "allow") > _best:
-                            _best = (len(_v), _k == "allow")
-                return _best[1]
+                return robots_rules_allow([rule for rules in _mine for rule in rules], _path)
             for _ag444d in sorted({a_ for ag, _ in _grp444d for a_ in ag}):
                 for _p444d in (f"/portfolio/{_rel444}", f"/portfolio/{_rel444[:-4]}.machine.json"):
                     if not _allowed444d(_ag444d, _p444d):
