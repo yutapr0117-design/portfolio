@@ -181,7 +181,7 @@ Check 489は `census_decision_statements.py --self-test-noreview` の一時mbox1
 - Check 489 の `_selftest_topic_wrapping.py` は実際の `census_decision_statements.py threads` を一時 Git 内で呼び、話題/決定の複語の折返し・空段落・引用・通の境界を JSON と順位表の 36 対照で確かめる。実資料は保存済み公開 3 通のみで、正式な候補・読了・AS-OF は書き換えない。
 - Check 489 は `check_archive_groups.py` の8対照で、件名群の通数を外部の返信率と表示しないことも照らす。実アーカイブの取得は追加しない。
 - Check 489 は `census_board_self_identification.py --self-test-inputs` で、空・不正なアーカイブ入力を正常な該当0件として返さず、実際に通を読んだ0件は受理することを毎回確かめる。実アーカイブの役職数は合否の条件にしない。
-Check 489 は `_selftest_mbox_envelopes.py` の56対照で、同じ合成mboxを規則・会話・読取・撤回・役の集計・受領文選択へ渡す。8種類の封筒表記で通数と差出人、切り出す原文bytes、一時入力と正式記録の不変を確認する。実アーカイブの読了や役の件数は認定しない。
+Check 489 は `_selftest_mbox_envelopes.py` の64対照で、同じ合成mboxを規則・会話・読取・撤回・役の集計・受領文選択へ渡す。8種類の封筒表記で通数と差出人、切り出す原文bytes、一時入力と正式記録の不変を確認する。実アーカイブの読了や役の件数は認定しない。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
