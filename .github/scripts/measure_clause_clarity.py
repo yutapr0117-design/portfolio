@@ -19,8 +19,8 @@
 **どちらが正しいかは決められない ——記録された方法が無いからである。**
 **決められるのは「この結論は、方法を書いた指標では支持されない」ということだけ。**
 
-**CI には入れない（意図的）。** 比較対象の本文取得に外部 fetch が要る。
-`verify_dossier_quotations.py` と同じ扱いで、**手で回す道具であって Check ではない。**
+**比較対象の外部取得は CI で行わない。** Check 489 では既存の起動確認と、外部取得を要しない
+長文差分の自己対照を行う。比較の原文を取得して行う再測定とは区別する。
 
 定義（**この 3 つが、記録が欠いていたもの**）:
   * 文の切れ目 = `[.;:]` の後に空白を挟んで大文字・引用符・開き括弧・`数字.数字`・`数字. ` が来る位置。
@@ -44,6 +44,7 @@
 環境変数 `CLARITY_CACHE`（既定 /tmp/lic）に比較対象の本文を置く。
 """
 import argparse
+from collections import Counter
 import os
 import pathlib
 import re
@@ -130,6 +131,32 @@ def fetch_peers():
         print("fetched", lid, file=sys.stderr)
 
 
+def long_sentence_changes(before, after):
+    r"""長文の出現回数を保った差分。文の対応付けや、閾値を跨いだことの判定ではない。
+
+    >>> long = " ".join(["word"] * 46) + "."
+    >>> long_sentence_changes(long + "\n\n" + long, long) == ([(long, 1)], [])
+    True
+    >>> long_sentence_changes(long, long + "\n\n" + long) == ([], [(long, 1)])
+    True
+    >>> long_sentence_changes(long, long)
+    ([], [])
+    >>> long_sentence_changes("A short sentence.", "Another short sentence.")
+    ([], [])
+    >>> revised = long.replace("word", "term", 1)
+    >>> gone, added = long_sentence_changes(long, revised)
+    >>> gone == [(long, 1)] and added == [(revised, 1)]
+    True
+    >>> a, b = " ".join(["alpha"] * 46), " ".join(["beta"] * 46)
+    >>> long_sentence_changes(b + "\n\n" + a, "")[0] == [(a, 1), (b, 1)]
+    True
+    """
+    a = Counter(s for s in sentences(before) if len(s.split()) > 45)
+    b = Counter(s for s in sentences(after) if len(s.split()) > 45)
+    key = lambda item: (-len(item[0].split()), item[0])
+    return sorted((a - b).items(), key=key), sorted((b - a).items(), key=key)
+
+
 def diff(here):
     """作業中の草案と直前の確定版の差 (--diff)。返り値は表示した行の数 (テスト用)。"""
     _v, prev, _fixed = versions(here)
@@ -145,13 +172,13 @@ def diff(here):
     for r, w in ((ra, wa), (rb, wb)):
         print(f"{r[0]:16}{w:>7}{r[1]:>7}{r[2]:>7}{r[5]:>7}{r[7]:>7}")
     print(f"{'diff':16}{wb - wa:>+7}{rb[1] - ra[1]:>+7}{round(rb[2] - ra[2], 1):>+7}{round(rb[5] - ra[5], 1):>+7}{round(rb[7] - ra[7], 1):>+7}")
-    long_a = {s for s in sentences(a) if len(s.split()) > 45}
-    long_b = {s for s in sentences(b) if len(s.split()) > 45}
+    removed, added = long_sentence_changes(a, b)
     shown = 3
-    for label, only in (("45 語超になった文 (草案にだけ在る)", long_b - long_a), ("45 語超でなくなった文 (確定版にだけ在る)", long_a - long_b)):
-        print(f"\n{label}: {len(only)}")
-        for s in sorted(only, key=lambda x: -len(x.split())):
-            print(f"  [{len(s.split())}] {' '.join(s.split()[:14])} …")
+    print("長文の出現回数の差。変更前後の文を対応付けた結果ではなく、閾値を跨いだかは判定しない")
+    for label, only in (("追加された 45 語超の文", added), ("削除された 45 語超の文", removed)):
+        print(f"\n{label}: {sum(count for _, count in only)}")
+        for s, count in only:
+            print(f"  [{len(s.split())} words × {count}] {' '.join(s.split()[:14])} …")
             shown += 1
     return shown
 
@@ -162,7 +189,15 @@ def run():
                     help="比較対象の本文を SPDX から取得してキャッシュする")
     ap.add_argument("--diff", action="store_true",
                     help="作業中の草案と直前の確定版の差だけを出す (外部 fetch なし)")
+    ap.add_argument("--self-test", action="store_true", help="長文差分の対照だけを外部取得なしで実行する")
     args = ap.parse_args()
+    if args.self_test:
+        import doctest
+        result = doctest.testmod()
+        print(f"clarity delta self-test: {result.attempted - result.failed} / {result.attempted}")
+        if result.failed or not result.attempted:
+            raise SystemExit(1)
+        return
     if args.diff:
         diff(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
         return 0
