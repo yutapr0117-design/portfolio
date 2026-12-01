@@ -777,8 +777,12 @@ perform (InsO section 103) is limited to a mutual contract (*"Ist ein gegenseiti
 nothing of the recipient, so we read it as not reaching the Dedication. The other tool is avoidance of a
 gratuitous performance: *"Anfechtbar ist eine unentgeltliche Leistung des Schuldners, es sei denn, sie ist
 früher als vier Jahre"* *"vor dem Antrag auf Eröffnung des Insolvenzverfahrens vorgenommen worden."*
-(section 134(1)). Avoidance requires prejudice to creditors (section 129(1)), and a recipient in good faith
-returns only what still enriches it (section 143(2)). Is applying ACD a gratuitous performance that an
+(section 134(1)). Avoidance requires prejudice to creditors (section 129(1)). A gratuitous recipient's
+return obligation is limited to its remaining enrichment, but that limit ceases once it knows, or under
+the circumstances must know, that the gratuitous act prejudices creditors (section 143(2), both sentences;
+[official text](https://www.gesetze-im-internet.de/inso/__143.html), checked 2026-11-30). Lack of actual knowledge
+alone is therefore insufficient; this return rule does not itself decide whether the grant can be avoided.
+Is applying ACD a gratuitous performance that an
 administrator can avoid if the Dedicator becomes insolvent within four years? If so, does avoidance reach the
 permissions of recipients who already hold copies, or only future use? §2.9 cannot prevent this, because the
 statute gives the administrator the power (`jurisdictions.md` §3; the statutory text is in
