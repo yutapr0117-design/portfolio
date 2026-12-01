@@ -114,8 +114,20 @@ FP_LINE = "# census-definition: "
 def definition_fingerprint() -> str:
     """候補の定義 (決める側・会話の切り方・閾値) の指紋。THREAD-CANDIDATES の見出しに書き、定義を変えたのに一覧を作り直して
     いない形を Check 498 (h2) が止める (2026-11-23・6d: 古い一覧を読んで「未読 0」を返す gate は「無いと黙る」と同じ形)。"""
-    src = "\n".join([DECIDERS.pattern, DECIDER_ADDRS.pattern, str(GAP_DAYS), str(CANDIDATE_MIN), str(UNQUOTED_MIN)])
-    return hashlib.sha256(src.encode("utf-8")).hexdigest()[:16]
+    parts = [DECIDERS.pattern, DECIDER_ADDRS.pattern, SPLIT.pattern, str(GAP_DAYS), str(CANDIDATE_MIN), str(UNQUOTED_MIN)]
+    # 2026-12-01 (ec91d6): 定数だけの指紋は、件名の正規化 (strip_subject_history / subject_key / title_key)・通の切り出し
+    # (messages / own_text)・会話の切り方 (conversations / _iso)・候補の選び方 (candidate_rows) の code を変えても動かなかった。
+    # 別の AI の PR 5411 (件名の "was …" の畳み込みを絞る) で候補が 848 → 850 に動いたのに指紋は同じで、Check 498 (h2) は
+    # 黙っていた。関数の AST (docstring と注釈を除く) を指紋に含める —— 動きを変えない注釈の編集では変わらず、
+    # 動きを変える編集では変わる。変えたら `threads --pin` で一覧の見出しを書き直す。
+    import ast, inspect
+    for fn in (messages, own_text, strip_subject_history, subject_key, title_key, _iso, conversations, candidate_rows):
+        tree = ast.parse(inspect.getsource(fn))
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Module)) and ast.get_docstring(node):
+                node.body = node.body[1:] or [ast.Pass()]
+        parts.append(ast.dump(tree, annotate_fields=False))
+    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
 RULE = re.compile(r"""(
