@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -28,6 +28,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 - 結論ではなく**問いの所在**を書く。英文の締めも「法がどうだと書き下すより、問いを地図にしたと示されるほうがよい」と述べる
 
 ## Constraints
+
+- カナダの私的複製（80 条）は複製者本人の私的使用と用途制限に従い、音声記録媒体を対象とする。報酬（81 条）のブランク媒体と混同せず、頒布は商業目的の有無を問わず 80 条の例外から除く（79〜81 条、2026-12-01・AI による公式条文照合）。
 
 - **非規範。** 法的助言ではない。
 - **弁護士の確認を経ていない**（`READY-TO-SUBMIT.md`「残る弱点」1 と一貫）。
