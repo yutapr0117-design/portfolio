@@ -682,8 +682,7 @@ of copyright** or words of the same purport **that such person knows to be false
 >
 > **The asymmetry is real and I state it first.** Section 13 disclaims specified warranties and duties. Section 14 limits liability subject to applicable law, and §14.2 expressly preserves liability for asserting a claim or exercising a right in breach of the covenants it lists. A reviewer assessing the allocation of risk should read that exception alongside the disclaimer.
 >
-> **Why I do not think the requirement reaches them.** The requirement, as the Committee has
-> actually applied it, is about the **allocation of the rights the licence deals in**. The
+> **Why I do not think the requirement reaches them.** The cited exchange raises a question about how the parties’ rights are allocated. It illustrates one objection a reviewer might raise; it cannot establish the full scope of the Committee’s criterion. The
 > application I have read (ModelGo Attribution 2.0, 2026-09-22) concerned a termination that
 > fired on claims against the Licensor but not on claims against a licensee, so one class of
 > participant could be sued without consequence and another could not. **ACD-1.0 has no class
