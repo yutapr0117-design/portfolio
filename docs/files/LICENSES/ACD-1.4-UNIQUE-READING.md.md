@@ -29,6 +29,8 @@ canonical-ref: .github/scripts/measure_legal_uncertainty.py / LICENSES/ACD-1.4-T
 
 §2.6 の識別約束を誰が承継するかと、§5.3 によって誰が約束を援用できるかは別の問い。§2.8 の承継人の全類型を確認し、権利の譲受人だけから義務・責任の不承継を導かない。
 
+本文の作者、適用対象の Dedicator、名称・識別子を管理する Steward は別の役割として読む。兼務や役の譲渡の事実は条文の語だけから推定しない。
+
 ## Change impact
 
 草案の版が上がれば `ACD-N.M-UNIQUE-READING.md` を作る（道具は glob で最新の版を読む）。
