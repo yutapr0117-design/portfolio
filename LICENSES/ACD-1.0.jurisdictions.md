@@ -196,9 +196,7 @@ surrender はドイツでも少なくとも §4 と同じ作用（条件の無�
 Inhaber zurückrufen, wenn das Werk seiner Überzeugung nicht mehr entspricht und ihm deshalb die Verwertung
 des Werkes nicht mehr zugemutet werden kann."*、2 項は *„Auf das Rückrufsrecht kann im voraus nicht
 verzichtet werden. Seine Ausübung kann nicht ausgeschlossen werden."* と定め、3 項は、著作者が利用権者の支出を補償するか担保を立てて初めて撤回が効くとする
-（*„Der Rückruf wird erst wirksam, wenn der Urheber die Aufwendungen ersetzt oder Sicherheit dafür geleistet hat."*）が、利用権者が撤回の宣言から 3 か月以内に支出を知らせなければ、撤回は補償や担保を待たずに期間の満了で効く（*„kommt er dieser Pflicht nicht nach, so wird der Rückruf bereits mit Ablauf dieser Frist wirksam."*・`rounds/2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt`・2026-11-29 に 3 項の写しに当てて直した —— 旧文は「補償を払うまで効かない」とだけ書き、4 文目を落としていた）。**§2.2 の irrevocable（1.0〜1.3 の語）は、この撤回を事前に排除できない。** 1.4 の §2.2 は *"This Dedication is made irrevocably. Nothing in this Dedication permits the Dedicator to withdraw it"* と文書の言明にした（T109・T110）ので字面では衝突しないが、法の撤回が効くことは変わらない。 42 条は
-どの Nutzungsrecht にも掛かるので、permissive なライセンスで出した作品も同じ立場にある。41 条（不行使
-による撤回）は *„Inhaber eines ausschließlichen Nutzungsrechts"* に限られ、§4 の非独占の許諾には及ばない。
+（*„Der Rückruf wird erst wirksam, wenn der Urheber die Aufwendungen ersetzt oder Sicherheit dafür geleistet hat."*）が、利用権者が撤回の宣言から 3 か月以内に支出を知らせなければ、撤回は補償や担保を待たずに期間の満了で効く（*„kommt er dieser Pflicht nicht nach, so wird der Rückruf bereits mit Ablauf dieser Frist wirksam."*・`rounds/2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt`・2026-11-29 に 3 項の写しに当てて直した —— 旧文は「補償を払うまで効かない」とだけ書き、4 文目を落としていた）。**§2.2 の irrevocable（1.0〜1.3 の語）は、この撤回を事前に排除できない。** 1.4 の §2.2 は *"This Dedication is made irrevocably. Nothing in this Dedication permits the Dedicator to withdraw it"* と文書の言明にした（T109・T110）ので字面では衝突しないが、法の撤回が効くことは変わらない。 42 条は非独占の利用権を一律に除外していないが、**どの Nutzungsrecht にも掛かるわけではない**（2026-11-30 訂正）。90 条 1 項は、88 条 1 項・89 条 1 項が名指す映画化・映画利用の権利について、41 条と 42 条の撤回規定を適用しない。ただし撮影開始前の映画化権には、その適用除外を当てない。これらの条の対象となる権利かを確かめる必要があり、映画というだけで ACD の許諾全体を除外できるわけでもない（`rounds/2026-11-30-de-film-recall-scope-snapshot.txt`）。permissive なライセンスも、適用される法定要件と例外に従う。41 条（不行使による撤回）は *„Inhaber eines ausschließlichen Nutzungsrechts"* に限られ、§4 の非独占の許諾には及ばない。
 **有利な面**: UrhG は *„unentgeltlich ein einfaches Nutzungsrecht für jedermann"*（誰にでも無償で単純な
 利用権を与えること）を 4 か所で明文の例外にしている（31a 条 1 項 2 文・32 条 3 項 3 文・32a 条 3 項
 3 文・32c 条 3 項 2 文）。§4 はこの形で、法はこの形を予定している。**確立していないこと**: 42 条の撤回が
@@ -212,8 +210,11 @@ verzichtet werden. Seine Ausübung kann nicht ausgeschlossen werden."* と定め
 > wait for Section 3 to fail (Section 4.4) — so what the user has is an ordinary irrevocable,
 > royalty-free, condition-free licence: the same thing a permissive licence would give them.
 > Like any licence of a German work, it remains subject to the author's statutory recall for
-> changed conviction (section 42 of the UrhG), which cannot be waived in advance and takes effect once the
-> holder is compensated or, if the holder does not reply to the author's notice in time, when that period ends (see the German paragraph above); a permissive licence is in the same position.
+> changed conviction where section 42 of the UrhG applies. Section 90(1) excludes the specified
+> film-related rights in sections 88(1) and 89(1), with a qualification for the right to make a film
+> before shooting begins. Where section 42 applies, recall cannot be waived in advance and its
+> effect is governed by section 42(3), including security and the holder's three-month notice of
+> expenses (see the German paragraph above). A permissive licence is subject to the same statutory scope.
 > Section 5 sits underneath as a covenant. Section 2.5 addresses the "no consideration, no
 > formality" attack directly by stating that reliance is the purpose, not a side effect.
 

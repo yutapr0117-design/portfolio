@@ -257,10 +257,11 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 >   not wait for Section 3 to fail (Section 4.4), so what the user has is an
 >   ordinary irrevocable, royalty-free, condition-free licence — the same thing a
 >   permissive licence would have given them.
->   Like any licence of a German work, it remains subject to the author's
->   statutory recall for changed conviction (section 42 of the UrhG), which cannot be waived in
->   advance and takes effect only once the holder is compensated; a permissive
->   licence is in the same position.
+>   A licence is subject to recall for changed conviction where UrhG section 42 applies;
+>   section 90(1) excludes specified film-related rights, with a qualification before shooting begins.
+>   Where recall applies, section 42(3) governs when it takes effect, including security and the
+>   holder's three-month notice of expenses. See `ACD-1.0.jurisdictions.md` §3 for the scope and conditions;
+>   a permissive licence is subject to the same statutory rules.
 > - Section 5 sits underneath both as a covenant not to assert, enforceable on
 >   ordinary principles even where a grant is attacked.
 > - Section 12.1 (waiver of moral rights) will not operate there either. Section

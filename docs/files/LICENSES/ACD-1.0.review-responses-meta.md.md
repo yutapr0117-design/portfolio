@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-meta.md
 audience: ai, human (提出者), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-02
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.review-responses-clauses.md (条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -76,3 +76,7 @@ Q10 の回答は 3 要素で構成してある。
 ### For third parties / auditors
 
 本書は提出者に有利な材料だけを集めたものではない。Q12 は steward が個人 1 名であることを弱点として認め、Q14 は名称を譲る用意を述べ、Q17 は長さを認め、**Q20 は自分が撤回すべき条件を先に列挙している**。監査上は、これらと `READY-TO-SUBMIT.md`「残る弱点」・`acd-license-rationale.md` §7 が矛盾しないことを見ればよい。
+
+## 2026-11-30 — ドイツの法定撤回の射程
+
+UrhG 42 条をあらゆる利用権へ当てていた説明を、90 条 1 項の映画に関わる権利の除外と、その撮影開始前の限定に合わせた。個別の ACD の権利が除外されるとは判断しない。Q16 の効力発生時期の説明も既存の 42 条 3 項の解説へ揃えた。

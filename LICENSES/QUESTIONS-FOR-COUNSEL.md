@@ -75,7 +75,11 @@ alone? (h) Some statutes let an author take a grant back whatever the grant says
 for the United States. In Germany UrhG section 42(1) provides *"Der Urheber kann ein Nutzungsrecht
 gegenüber dem Inhaber zurückrufen"* where the work no longer reflects the author's convictions;
 section 42(2) says *"Auf das Rückrufsrecht kann im voraus nicht verzichtet werden."*; section 42(3) requires
-the author to compensate the holder, at least for its expenses. UrhG
+the author to compensate the holder, at least for its expenses. Section 90(1), however, excludes the
+specified rights in sections 88(1) and 89(1) from recall under section 42, with a qualification for the
+right to make a film before shooting begins. The nature of the right and the statutory scope therefore
+matter; the exception does not establish that an ACD licence for any audiovisual Work is exempt
+(`rounds/2026-11-30-de-film-recall-scope-snapshot.txt`). UrhG
 section 31a(1) lets the author revoke a grant of rights for types of use unknown when it was made, which
 §4.2's *"by any means now known or later devised"* is; the same paragraph excuses from written form
 a grant made *"unentgeltlich ein einfaches Nutzungsrecht für jedermann"* (free, non-exclusive, to
@@ -85,8 +89,9 @@ cessionnaire"* against prior indemnity, but by L121-7 the author of software, *"
 contraire plus favorable à l'auteur d'un logiciel"*, cannot *"Exercer son droit de repentir ou de
 retrait."* In Japan the Copyright Act's recall for a change of conviction (Article 84(3)) ends a
 出版権, an exclusive right to publish, and its words do not reach a non-exclusive licence. Our
-reading: these statutes reach every OSI-approved licence alike, §2.2 cannot contract out of them,
-and §15.2 confines their effect to the jurisdiction concerned. We do not know whether section 42 reaches a
+reading: OSI approval does not exempt a licence from an otherwise applicable statutory recall;
+its scope and exceptions must be considered, and §2.2 cannot contract out of a non-waivable recall.
+Section 15.2 confines the text's treatment of invalidity to the jurisdiction concerned. We do not know whether section 42 reaches a
 free non-exclusive licence offered to everyone; whether section 31a(1)'s revocation right reaches a grant
 that its second sentence excuses from written form; whether a recipient under ACD is a
 *cessionnaire* for L121-4; whether the documentation and data that §1.3 includes in the Work are
