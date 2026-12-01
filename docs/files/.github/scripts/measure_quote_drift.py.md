@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_quote_drift.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定手順) / .github/scripts/measure_citation_drift.py (条番号の意味の drift を測る姉妹の道具)
 ---
 
@@ -40,6 +40,8 @@ python3 .github/scripts/measure_quote_drift.py 1.0 1.4    # 版を指定
 - 曲がった引用符も ASCII の引用符と同じ境界として読み、引用内の対になった強調・code 記号を表示上の文に戻してから照合する。単独の記号は削除しない。
 - 同じ断片でも別の行の出現を残す。最初の行が旧版を明示していても、別の行の古い引用まで確認済みとして落とさない。同じ行・同じ断片だけを重複除去する。
 - `python3 -m doctest .github/scripts/measure_quote_drift.py` で、強調・code・曲がった引用符、短い引用が先行する場合、同文の別行への出現を対照する。
+- 旧版と新版の両方に読める条本文があることを、引用の走査前に確認する。空・空白・凍結後の案内・本文の無いヘッダ・`END OF TERMS` 後に例だけがある入力は、終了 2 と対象パスの診断で止め、結果の件数を出さない。空の旧本文を「旧版の引用0件」、空の新本文を「全部消えた」として扱わない。読取りや UTF-8 復号の失敗も終了 2 と診断で返す。
+- `measured_body()` の検査は入力の有無を確かめるもので、条文全体の構造や引用の法的な適切さを保証しない。正常な入力の本文・引用の抽出・正規化・照合範囲は変えない。`--input-self-test` は合成入力だけを使い、既存 Check 489 が終了値と正の実行件数を確認する。
 
 ## Change impact
 
