@@ -776,24 +776,32 @@ def run(ctx):
 
         _rows472i = _t472d.split("## What to open first", 1)[-1].split("\n## ", 1)[0].split("\n")
         _map472i = _t472d.split("## Map of the supporting documents", 1)[-1].split("\n## ", 1)[0].split("\n")
-        _bad472i, _seen472i = [], 0
-        for _row in _rows472i:
-            _m = re.search(r"\]\(([^)#\s]+)(?:#[^)\s]*)?\)", _row)  # [2026-11-08] #節 付きのリンクも読む
-            if _row.startswith("|") and _m and (ROOT / "LICENSES" / _m.group(1)).exists():
-                _seen472i += 1
-                if _jp472i(_m.group(1)) >= 0.30 and "Japanese" not in _row:
-                    _bad472i.append(f"{_m.group(1)} は日本語 {_jp472i(_m.group(1)):.0%} なのに行が Japanese と述べない")
-        for _row in _map472i:
-            _m = re.match(r"\| \[`[^`]+`\]\(([^)#\s]+)(?:#[^)\s]*)?\) \| \**([A-Za-z]+)\b", _row)
-            if _m and (ROOT / "LICENSES" / _m.group(1)).exists():
-                _seen472i += 1
-                if _m.group(2) not in ("English", "Japanese", "Mixed"):  # [2026-11-08] 他の表示は黙って照合から外れていた
-                    _bad472i.append(f"{_m.group(1)} の言語の表示 {_m.group(2)!r} を読めない (English / Japanese / Mixed)")
-                elif _m.group(2) == "Mixed":
-                    if not 0.10 <= _jp472i(_m.group(1)) <= 0.90:
-                        _bad472i.append(f"{_m.group(1)} は Mixed と述べるが日本語 {_jp472i(_m.group(1)):.0%}")
-                elif (_jp472i(_m.group(1)) >= 0.30) != (_m.group(2) == "Japanese"):
-                    _bad472i.append(f"{_m.group(1)} は {_m.group(2)} と述べるが日本語 {_jp472i(_m.group(1)):.0%}")
+        from _lib_reviewer_languages import file_entries, file_entry_failures
+        _first472i, _bad472i = file_entries(_rows472i, 1)
+        _mapped472i, _parse472i = file_entries(_map472i, 0)
+        _bad472i += _parse472i + file_entry_failures()
+        _seen472i = len(_first472i) + len(_mapped472i)
+        for _row, _refs, _cells in _first472i:
+            for _rel in _refs:
+                if not (ROOT / "LICENSES" / _rel).is_file():
+                    _bad472i.append(f"File 欄の {_rel} が無いか file でない")
+                elif _jp472i(_rel) >= 0.30 and "Japanese" not in _row:
+                    _bad472i.append(f"{_rel} は日本語 {_jp472i(_rel):.0%} なのに行が Japanese と述べない")
+        for _row, _refs, _cells in _mapped472i:
+            _label = re.match(r"\**([A-Za-z]+)\b", _cells[1])
+            _lang = _label.group(1) if _label else ""
+            if _lang not in ("English", "Japanese", "Mixed"):
+                _bad472i.append(f"{_refs} の言語の表示 {_cells[1]!r} を読めない (English / Japanese / Mixed)")
+            for _rel in _refs:
+                if not (ROOT / "LICENSES" / _rel).is_file():
+                    _bad472i.append(f"File 欄の {_rel} が無いか file でない")
+                    continue
+                _ratio = _jp472i(_rel)
+                if _lang == "Mixed":
+                    if not 0.10 <= _ratio <= 0.90:
+                        _bad472i.append(f"{_rel} は Mixed と述べるが日本語 {_ratio:.0%}")
+                elif _lang in ("English", "Japanese") and (_ratio >= 0.30) != (_lang == "Japanese"):
+                    _bad472i.append(f"{_rel} は {_lang} と述べるが日本語 {_ratio:.0%}")
         check(
             _seen472i >= 20 and not _bad472i,
             f"Check 472i: 入口の 2 つの表の {_seen472i} 行が、指す文書の言語を実測どおり述べる",
