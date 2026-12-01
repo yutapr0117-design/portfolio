@@ -664,17 +664,26 @@ instrument で、`LICENSE` が「この作品に適用する」という宣言�
 
 ### Q37. 増殖の分類は古くなっている。どの分類にも置けないなら、増殖でないことをどう示すのか
 
-> **English (ACD-1.4 draft):** We claim no category, because none is maintained; Simon Phipps said so in 2020. We set ACD against its nearest approved licences instead, which is how duplication is judged in practice. Against the public-domain equivalents (the Unlicense, MIT-0, 0BSD) and the permissive licences with an express patent grant (UPL-1.0, BlueOak-1.0.0, BSD-2-Clause-Patent), the difference is that ACD imposes no condition on You in respect of the Work (Sections 4.3 and 10.1) and grants a patent licence that reaches models and outputs (Section 8.4) with no condition and no termination by the Dedicator under the Dedication (Section 8.2). Because Section 4.5 lets the Work go out under any terms, save that a Dedicator may not impose on its own material what Section 5 forbids, ACD creates no licensing dead end, the reason the Board gave in 2007 when it approved SimPL. That is one decision, not a maintained test.
+> **English (ACD-1.4):** We do not claim an assigned category for an unapproved licence.
+> Phipps's 2020 criticism of the old categories does not establish their present administration.
+> The [current approved-license directory](https://opensource.org/licenses) still displays
+> categories, including Special Purpose and Redundant with more popular. Their presence does
+> not establish how regularly OSI re-evaluates them. The separate License Tagging section of
+> the [review process](https://opensource.org/licenses/review-process) says its planned tag
+> list is not yet available. Neither point removes the distinction between the new-license
+> and legacy-license review routes. For ACD's proposed new-license submission, we compare
+> its terms with the nearest approved licences and explain the gap; a directory category
+> does not decide that question. Against the public-domain equivalents (the Unlicense, MIT-0, 0BSD) and the permissive licences with an express patent grant (UPL-1.0, BlueOak-1.0.0, BSD-2-Clause-Patent), the difference is that ACD imposes no condition on You in respect of the Work (Sections 4.3 and 10.1) and grants a patent licence that reaches models and outputs (Section 8.4) with no condition and no termination by the Dedicator under the Dedication (Section 8.2). Because Section 4.5 lets the Work go out under any terms, save that a Dedicator may not impose on its own material what Section 5 forbids, ACD creates no licensing dead end, the reason the Board gave in 2007 when it approved SimPL. That is one decision, not a maintained test.
 
 **問いの原文**: Simon Phipps 氏（`license-review` 2020-02-15、Mulan PSL v1 の審査・`opensource.org` のアドレスから）—— 増殖の分類は *"created over a decade ago by a one-off consultative committee"* で、*"Consequently, the categories have become outdated through lack of maintenance."*（`gap-measurements.md` §1.162）。
 
 **答え**:
 
-- **分類は名乗らない。** 保守されている分類が無いので、特定の分類を主張しない（`review-responses.md` §7 の「どのカテゴリでの承認を求めるか」と同じ）。
+- **未承認の ACD に掲載分類が割り当てられたとは主張しない。** 2020 年の発言は当時の分類の保守への批判であり、「現在も保守される分類が一つも無い」という現況の根拠にはしない。2026-12-01 に [OSI の承認一覧](https://opensource.org/licenses) を直接開くと、分類の絞込みと各ライセンスの分類が表示されている。一方、[審査手順](https://opensource.org/licenses/review-process) の License Tagging は、予定する属性タグの一覧がまだ無いと述べる。掲載分類、予定中のタグ、新規・既存の審査経路を別のものとして扱う（`review-responses.md` §7）。この確認で分類の更新頻度や割当基準まで分かったわけではない。
 - **近い承認済みと条文で比べる。** 公有化に当たる Unlicense・MIT-0・0BSD とは、特許の許諾（§8）で違う。特許を明示に許諾する UPL-1.0・BlueOak-1.0.0・BSD-2-Clause-Patent とは、条件の有無で違う（これらは通知の条件を 1 つ持つ・§4.3、§10.1）。承認済み 141 本のうち、作品を超えて届く特許の許諾を、条件も終了も無しに持つものは 0 本である（`gap-census.md`・register の B10）。
 - **行き止まりを作らない。** §4.5 は Work をどんな条件ででも出せるとする（Dedicator が自分の素材に §5 の禁じることを課すのは除く）。理事会は 2007 年に SimPL を、再ライセンスを許すので *"it does not create a licensing dead-end"* として承認した（`board-decisions.md`）。
 
-**逆側**: SimPL の理由は 1 回の決定で、保守された試験ではない。ACD の家族は 1.0〜1.3 が凍結した別の識別子として在り、1.4 は草案である。後の版を出すとき、前の識別子が増殖と数えられるか、どれかを退かせるかは、記録の上で開いている（Q33 の追記）。差を条文で示しても、足りるかは審査する側の判断である（`review-readings.md` §1.170）。
+**逆側**: SimPL の理由は 1 回の決定で、保守された試験ではない。ACD の 1.0〜1.4 は別の識別子で凍結済みで、現在適用する 1.4 は 2026-11-23 に確定した（`FROZEN.md`・root `LICENSE`）。この答えの旧文は 1.4 を草案と呼んでいたが、分類の現況の照合とともに訂正した（2026-12-01）。後の版を出すとき、前の識別子が増殖と数えられるか、どれかを退かせるかは、記録の上で開いている（Q33 の追記）。差を条文で示しても、足りるかは審査する側の判断である（`review-readings.md` §1.170）。
 
 ---
 
