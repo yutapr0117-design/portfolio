@@ -608,11 +608,11 @@ def run(ctx):
             try:
                 _render444k = _sub444k.run(
                     ["node", str(ROOT / ".github/scripts/_lib_sidebar_license.mjs")],
-                    input=_json444.dumps({
+                    input=json.dumps({
                         "source": (ROOT / "js/components.js").read_text(encoding="utf-8"),
                         "base": _site444, "href": _url444, "label": f"License: {_spdx444}"}),
                     cwd=ROOT, capture_output=True, text=True, timeout=20)
-                _out444k = _json444.loads(_render444k.stdout)
+                _out444k = json.loads(_render444k.stdout)
                 if (not isinstance(_out444k, dict) or not isinstance(_out444k.get("errors"), list)
                         or not all(isinstance(_e, str) for _e in _out444k["errors"])
                         or type(_out444k.get("controls")) is not int or _out444k["controls"] < 1):
