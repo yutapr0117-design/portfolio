@@ -2,7 +2,6 @@
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
 last-updated: 2026-12-01
-
 last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
@@ -106,3 +105,7 @@ CDPA s.90(4) の例外に、保護される買主から権原を得る人を戻�
 ## 2026-11-30 のフランス贈与の射程
 
 法域 §4で撤回事由全体（953 条）と忘恩の類型（955 条）を分け、公証が無いことだけから贈与性を推論しない。間接贈与の一次判例と、ACD の未確認の分類を区別する。
+
+## 2026-11-30 の deed の方式の射程
+
+通常の公開ファイルだけでは方式の充足が確認できないことと、追加の作成・交付が法的に不可能であることを区別した。LP(MP)A 1989 の対象法域と、deed の意図の明示方法を条文に合わせ、他の作成方法や効力は未確認の問いとする。counsel と Fisher 段の参照も同じ範囲に揃え、England and Wales の分析を英国全域の結論としない。 §7d の §2.5 / Harvey 段も同じ法域に限定し、Scotland の方式・約束の法理と ACD の効力を未評価のまま残す。

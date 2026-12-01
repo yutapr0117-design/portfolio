@@ -129,12 +129,16 @@ saying that the doctrine operates as a shield and not as a sword)"* (*Harvey v D
 case on a guarantee; `rounds/2026-11-17-harvey-v-dunbar-2017-ewca-civ-60-promissory-estoppel-snapshot.txt`).
 §2.5 needs only the shield: a recipient sued by a Dedicator who says that, for want of consideration or formality, the Dedication is revocable answers
 with the estoppel, to the extent the law of the jurisdiction gives that principle effect. Whether an English court applies it to a promise made to the public, and on what
-reliance, is the open part there. Nor, on our reading, can the Dedication bind as a deed in England and Wales: the Law of
-Property (Miscellaneous Provisions) Act 1989, section 1(2), requires that an instrument *"makes it clear on
-its face that it is intended to be a deed"* and *"is validly executed as a deed"*, which for an individual
-means a signature attested by a witness and delivery (`rounds/2026-11-19-uk-lpmpa-1989-s1-deeds-snapshot.txt`).
-A published dedication is neither, so a gratuitous promise in it is enforced there, if at all, as a contract
-where the recipient gives something in return, or through the estoppel above. That a promise needs
+reliance, is the open part there. Ordinary publication does not establish that ACD has been executed as a deed in England and Wales.
+Section 1(2) of the Law of Property (Miscellaneous Provisions) Act 1989 requires clear intent on the face
+of the instrument and valid execution; subsection (3) specifies the individual signing, witnessing and
+delivery requirements (`rounds/2026-11-19-uk-lpmpa-1989-s1-deeds-snapshot.txt`). Subsection (2)(a)
+does not limit the expression of that intent to the word "deed" in the title. We have no evidence that
+the repository's publication alone satisfies these requirements. That does not establish that an
+adopter could never execute an appropriate instrument as a deed. What additional instrument or formalities
+would be needed, and which promises could then bind whom, remains a question for advice. Without a deed
+or another established basis, consideration and the estoppel discussed above remain relevant questions.
+That a promise needs
 consideration to bind as a contract is stated by the Court of Appeal in *Collier v P & MJ Wright (Holdings)*
 (2007): *"To be binding, Mr Collier had to provide consideration for Wrights’ promise."* (Arden LJ, paragraph
 27; `rounds/2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt`). It is a case on
