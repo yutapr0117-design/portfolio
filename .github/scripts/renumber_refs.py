@@ -21,6 +21,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from collections import Counter
@@ -363,19 +364,25 @@ def run(path: Path, cmap: dict[str, list[str]], apply: bool, text: str | None = 
 def main(argv: list[str]) -> int:
     if argv == ["--self-test-fences"]:
         return fences_selftest()
-    args = [a for a in argv if not a.startswith("--")]
-    if "-h" in argv or "--help" in argv or len(args) < 3:
-        print(__doc__)
-        return 0 if ("-h" in argv or "--help" in argv) else 2
-    cmap, total = load_map(args[0], args[1]), Counter()
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("previous", help="対応表の変更前の版")
+    parser.add_argument("current", help="対応表の変更後の版")
+    parser.add_argument("files", nargs="+", help="分類又は書換えの対象文書")
+    parser.add_argument("--apply", action="store_true", help="one に分類した参照を書き換える")
     try:
-        paths = distinct_input_paths(args[2:])
+        options = parser.parse_intermixed_args(argv)
+    except SystemExit as exc:
+        return int(exc.code)
+    cmap, total = load_map(options.previous, options.current), Counter()
+    try:
+        paths = distinct_input_paths(options.files)
         inputs = [(path, path.read_text(encoding="utf-8")) for path in paths]  # 全入力を読んでから書き換える (#5963)
     except (OSError, ValueError, UnicodeError) as exc:
         print(f"STOP: 入力ファイルの集合を確かめられない／入力文書をすべて読めないため書換えを開始しない: {exc}", file=sys.stderr)
         return 2
     for path, text in inputs:
-        total += run(path, cmap, "--apply" in argv, text)
+        total += run(path, cmap, options.apply, text)
     print(f"合計: one {total['one']}・many {total['many']}・gone {total['gone']}・versioned {total['versioned']}・quoted {total['quoted']}")
     return 1 if total["many"] or total["gone"] else 0
 
