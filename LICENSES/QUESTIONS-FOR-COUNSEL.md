@@ -368,11 +368,13 @@ waiver, the covenant and the consent. *(2026-11-29: matched to the ACD-1.4 text.
 
 **Meant to do.** Remove the integrity right as an obstacle to modifying the Work, in the form that
 Japanese practice already uses (a covenant not to exercise rights that Article 59 of the Copyright
-Act makes inalienable), without reaching other works. The treaty floor is narrower than §12: Berne
-Article 6bis(1) gives the right *"to claim authorship of the work and to object to any distortion,"*
-*"mutilation or other modification of, or other derogatory action in relation to, the said work,"* only
-where it *"would be prejudicial to his honor or reputation"* (`rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`); several
-national laws reach further, which is why §12 does not rest on the treaty's limit.
+Act makes inalienable), without reaching other works. Berne Article 6bis(1) protects two distinct
+interests: the author's right to claim authorship, and the right to object to distortion, mutilation,
+other modification or other derogatory action in relation to the work where that treatment
+*"would be prejudicial to his honor or reputation"*. The harm requirement qualifies the objection
+to treatment of the work, not the claim to authorship (`rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`;
+checked again against the WIPO Lex text on 2026-11-30). National laws may reach further, so the reach
+of §12's waiver, consent and covenant must be assessed for attribution and integrity separately.
 
 **Why we doubt it.** (a) Whether a covenant given to the public at large, rather than to a known
 counterparty, is enforceable in Japan, Germany or France. For Germany, Till Kreutzer wrote of CC0 that
