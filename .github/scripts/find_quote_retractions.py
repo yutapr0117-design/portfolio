@@ -14,6 +14,9 @@
 from __future__ import annotations
 
 import datetime
+from email import policy
+from email.errors import ObsoleteHeaderDefect
+from email.parser import HeaderParser
 import email.utils
 import glob
 import os
@@ -44,8 +47,25 @@ SPLIT = re.compile(r"^From \S+ at \S+\s+\w{3} \w{3}\s+\d+ [\d:]+ \d{4}$", re.M)
 
 
 def header(raw: str, name: str) -> str:
-    m = re.search(rf"^{name}: (.*(?:\n[ \t].*)*)", raw, re.M)
-    return " ".join(m.group(1).split()) if m else ""
+    values = re.findall(rf"^{re.escape(name)}:[ \t]*([^\n]*(?:\n[ \t]+[^\n]*)*)", raw, re.M | re.I)
+    if len(values) > 1:
+        raise ValueError(f"duplicate {name} header")
+    return " ".join(values[0].split()) if values else ""
+
+
+def sender_mailbox(value: str) -> str:
+    """表示名から同一人物と推測せず、一意な mailbox を読む。domain だけ大小を畳む。"""
+    pipermail = re.fullmatch(r"([^\s()<>@]+) at ([^\s()<>@]+)(?:\s+\(.*\))?", value)
+    if pipermail:
+        value = f"{pipermail[1]}@{pipermail[2]}"
+    field = HeaderParser(policy=policy.default).parsestr(f"From: {value}\n\n")["From"]
+    if (any(not isinstance(d, ObsoleteHeaderDefect) for d in field.defects)
+            or len(field.addresses) != 1):
+        raise ValueError("From does not identify exactly one mailbox")
+    address = field.addresses[0]
+    if not address.username or not address.domain:
+        raise ValueError("From does not identify exactly one mailbox")
+    return f"{address.username}@{address.domain.lower()}"
 
 
 def thread(subject: str) -> str:
@@ -71,7 +91,11 @@ def load() -> list[dict]:
             except (TypeError, ValueError):
                 when = None
             own = "\n".join(l for l in body.splitlines() if not l.lstrip().startswith(">"))
-            messages.append({"sender": header(head, "From").split("(")[0].strip().lower(),
+            try:
+                sender = sender_mailbox(header(head, "From"))
+            except ValueError as exc:
+                raise ValueError(f"{os.path.basename(path)} at offset {a}: {exc}") from exc
+            messages.append({"sender": sender,
                              "name": (re.search(r"\((.*)\)", header(head, "From")) or [None, "?"])[1],
                              "when": when, "thread": thread(header(head, "Subject")),
                              "subject": header(head, "Subject"), "file": os.path.basename(path),
@@ -129,7 +153,11 @@ def main() -> int:
             return 1
         print("source-self-test: 11 passed")
         return 0
-    messages = load()
+    try:
+        messages = load()
+    except (OSError, ValueError) as exc:
+        print(f"STOP: cannot identify archive senders: {exc}", file=sys.stderr)
+        return 2
     if not messages:
         print(f"No archive messages in {CACHE}. Set DOSSIER_ARCHIVE_CACHE.")
         return 2
@@ -220,9 +248,56 @@ def subject_selftest() -> int:
     return 1 if bad else 0
 
 
+def sender_selftest() -> int:
+    """実 main の両モードで同じ mailbox と別人・壊れたヘッダを一時 mbox から照合する。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    quote = "The original claim contains enough words to locate reliably"
+    cases = (("pipermail names", "From: author at example.org (Old)", "From: author at example.org (New)", 0, 1),
+             ("display names", "From: Old Name <author@example.org>", "From: New Name <author@example.org>", 0, 1),
+             ("formats", "From: author at example.org (Author)", "From: Author <author@example.org>", 0, 1),
+             ("lowercase", "from: author@example.org", "from: other@example.org", 0, 0),
+             ("no space", "From:author@example.org", "From:other@example.org", 0, 0),
+             ("comment names", 'From: "Alex (Author)" <author@example.org>', 'From: "Alex (Other)" <other@example.org>', 0, 0),
+             ("folded", "From:\n author@example.org", "From:\n other@example.org", 0, 0),
+             ("different mailbox", "From: Author <author@example.org>", "From: Author <other@example.org>", 0, 0),
+             ("domain case", "From: Author <author@EXAMPLE.ORG>", "From: Author <author@example.org>", 0, 1),
+             ("local case", "From: Author <Author@example.org>", "From: Author <author@example.org>", 0, 0),
+             ("missing", "", "", 2, None),
+             ("duplicate", "From: author@example.org\nFrom: other@example.org", "From: author@example.org", 2, None),
+             ("no mailbox", "From: Author", "From: Author", 2, None))
+    bad = []
+
+    def message(day, sender, body):
+        return (f"From author at example.org Mon Nov 30 00:00:00 2026\n{sender}\n"
+                f"Date: {day} Nov 2026 12:00:00 +0000\nSubject: Example review\n\n{body}\n\n")
+
+    for label, first, later, wanted, candidates in cases:
+        for concessions in (False, True):
+            with tempfile.TemporaryDirectory() as directory:
+                reply = "I agree." if concessions else "I withdraw my earlier statement."
+                Path(directory, "license-review-2026-November.txt").write_text(
+                    message("29", first, quote) + message("30", later, reply), encoding="utf-8")
+                out, err = io.StringIO(), io.StringIO()
+                with (patch.dict(globals(), CACHE=directory, collect_quotes=lambda _root: {quote: {"ACD-1.0.against.md:1"}}),
+                      patch.object(sys, "argv", [__file__, *(["--concessions"] if concessions else [])]),
+                      contextlib.redirect_stdout(out), contextlib.redirect_stderr(err)):
+                    code = main()
+                good = (f"/ candidates: {candidates}\n" in out.getvalue() if candidates is not None
+                        else "/ candidates:" not in out.getvalue() and "cannot identify archive senders" in err.getvalue())
+                if code != wanted or not good:
+                    bad.append(f"{label} ({'concessions' if concessions else 'retractions'}): {code}")
+    print(f"sender self-test: {2 * len(cases) - len(bad)} passed" + (f"; failures: {bad}" if bad else ""))
+    return 1 if bad else 0
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test-subject"]:
         raise SystemExit(subject_selftest())
+    if sys.argv[1:] == ["--self-test-sender"]:
+        raise SystemExit(sender_selftest())
     # --help は本処理を走らせずに docstring を出して終わる (2026-11-30・d7: 25 本の道具が --help で本処理を走らせていた —— 書き込む道具も含む)
     import sys as _sys_help
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):

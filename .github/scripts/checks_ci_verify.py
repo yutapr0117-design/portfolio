@@ -805,6 +805,7 @@ def run(ctx):
         (["generate_gap_census.py", "--self-test"], r"self-test: 12 passed"),
         (["measure_law_coverage.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["_selftest_counsel_packet.py"], r"counsel packet self-test: 33 / 33 passed"),
+        (["find_quote_retractions.py", "--self-test-sender"], r"sender self-test: [1-9]\d* passed"),
         (["measure_descriptor_carryover.py"], r"が引く条 [1-9]\d* 件"),
         (["add_law_snapshot.py", "--source-url-self-test"], r"snapshot source URL doctest: [1-9]\d* / [1-9]\d* passed"),
         (["_selftest_private_input_encoding.py"], r"private input encoding self-test: 22 / 22 passed"),
