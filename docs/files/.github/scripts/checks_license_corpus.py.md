@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_corpus.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-24
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / LICENSES/ACD-1.0.gap-census.md (数の権威) / docs/architecture/check-repository-consistency-map.md (476)
 ---
 
@@ -19,10 +19,17 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 `check_repository_consistency.py` が import し、`checks_license_dossier.run(_ctx)` の直後に `run(_ctx)` を呼ぶ。
 
+476b は §1.133 の「組・本数・欠くもの・原文の根拠」の分割表を一つに特定してから、
+P0〜P3 の各分類を一度ずつ読む。同じ分類の行を辞書で上書きせず、未知の分類、欠損列、
+読めない本数を照合失敗にする。別の節やコードフェンス内の例で、立証表の欠落や誤った数を埋めない。
+26 の合成対照を既存の Check 476b 内で毎回実行する。
+
 ## Constraints
 
 - 新しい版の SPDX を測ったら `_SPDX476` に版と値を足す。足さずに新しい数を書くと RED になるのは意図どおり。
 - Check の番号・docstring の項・`# ── N.` の見出しは 1 対 1（Check 45）。
+
+- 分割表の検査は分類の一意性・形と本数の一致まで。権利範囲の分類や比較の法的結論が正しいことを認定しない。
 
 ## Change impact
 
