@@ -140,6 +140,9 @@ def main() -> int:
             if not row["passed"]:
                 print(f"FAIL: {row['case']} rc={row['returncode']} unchanged={row['unchanged']} "
                       f"AS-OF lines={row['asof_lines']} changes={','.join(row['changed_paths'])}")
+    for accept, label in ((True, "accepted"), (False, "rejected")):
+        group = [row for row in results if row["expected_accept"] == accept]
+        print(f"entry {label}: {sum(row['passed'] for row in group)} / {len(group)} passed")
     print(f"record entry self-test: {passed} / {len(results)} passed")
     return int(passed != len(results))
 
