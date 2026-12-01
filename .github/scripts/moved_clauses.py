@@ -534,6 +534,9 @@ def main(argv: list[str]) -> int:
     if options.ledger is not None:
         return ledger(Path(options.ledger))
     args = options.inputs
+    if len(args) not in (1, 2) or any(a.startswith('--') and a != '--refs' for a in argv):
+        print("Expected BEFORE [AFTER] [--refs]", file=sys.stderr)
+        return 2
     a, b = clauses(load(args[0])), clauses(load(args[1] if len(args) > 1 else None))
     ch, new, gone = moved(a, b)
     print(f"動いた条 {len(ch)}: {' '.join('§' + k for k in ch) or 'なし'}")
