@@ -339,11 +339,10 @@ deleted, because how the omission was found and closed is itself part of the rec
 
 ### E.0 Which list this is on
 
-If the thread is on `license-discuss`, say so plainly, and say what you want from it:
-
-> I have posted this to license-discuss rather than license-review on purpose. I am not
-> asking for approval yet. I would like to know whether this instrument is necessary at
-> all, and where it is wrong, before taking anyone's time with a formal request.
+The owner should identify the actual venue and purpose from the current records. A
+`license-discuss` thread is preliminary discussion, not an approval request on
+`license-review`. `FROZEN.md` records the venue; §D and `SUBMISSION-MATERIALS.md` §0 set out
+the checks before a formal submission. No completed first-person paragraph is supplied here.
 
 ### E.1 Provenance of the drafting
 

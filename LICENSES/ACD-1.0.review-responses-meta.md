@@ -356,69 +356,31 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 **撤回しない条件**（指摘は受けるが設計として維持する）: 特許報復条項の不在（§4 の A で述べたとおり —— 「意図的」と書いたのは 1.0・1.1 の §8.2 の語で、1.2 以降の §8.2 は不在を、条件を認めない構造（§10.1）から従うものとし、*"rather than from a policy preference expressed here"* と意図の選びでないことを明言する）、長さ（対処は済んでいる）、名称（1.1 で変えられるので撤回理由にならない）。
 
-### Q21. 最初の投稿に使う文面 → **既に `ACD-1.0.submission.md` §B にある**
+### Q21. 最初の投稿を自分の言葉で書くための材料はどこにある？
 
-**当初ここに下書きを書いたが、撤回した。** `LICENSES/ACD-1.0.submission.md` §B が既に
-ready-to-send の投稿文であり、同 §5 に honest disclosures が 3 件（法的レビュー未了 /
-実使用 1 件 / dedication 形式であること）置かれていた。**同じ役割の文書を 2 つ置くと必ず
-drift する** —— このリポジトリが繰り返し踏んできた class であり、ライセンス面で作るのは
-最悪である。**権威は `ACD-1.0.submission.md` §B。**
+**現在の入口は `ACD-1.0.submission.md` §B.0 であり、送信文面ではない。**
+2026-11-23 の議題 3b で、完成した AI 起草メールを取り除き、事実と出典の材料へ変えた。
+オーナーが内容を理解して自分の言葉で書くという B14 の対応は、Q21 から辿った場合にも同じである。
+以下の所在から事実を確かめ、本文の表現と、現在の版について自分がしたことはオーナー自身が述べる。
 
-本書が持つべきは差分だけなので、以下の 2 点を「§B に無い追記事項」として置く。
+| 確かめる事実 | 現在の所在・限界 |
+|---|---|
+| 人間発の目的・上位の方向づけと、AI による具体的な法的設計・起草 | `ACD-1.0.submission.md` §B.0 の 1、§E.1、および本書 Q10。両者の役割を一方だけに言い換えない |
+| オーナーによる全文読了 | 記録があるのは 2026-08-26 の投稿前の **ACD-1.0**。**ACD-1.4** の読了・理解はオーナーが別途述べる事項で、旧版の記録から推定しない |
+| CI が確かめる性質 | `ACD-1.0.submission-reference.md` §4c。列挙した入力・構文の検査であり、すべての義務や欠陥の不在を保証しない |
+| 撤回条件 | 本書 Q20 と `ACD-1.0.submission.md` §E.2。gap の根拠は同 §B.0 の 4 へ戻り、未確認の同等性を断定しない |
+| 投稿先・提出の状態 | `FROZEN.md` の venue 記録と `SUBMISSION-MATERIALS.md` §0。材料の存在や過去の discuss 投稿から、正式提出済み・送信可能とは判断しない |
 
-#### 追記 1 —— LLM 起草の開示（**2026-09-06 に §B §5 へ折り込み済み**）
+**経緯。** 当初はここにも初回投稿の下書きがあり、当時の §B と重複していたため撤回した。
+その照合で、Q10 が必要とした AI 起草の開示が §B に無いことを発見し、§E.1 に記録した。
+未送信であることを確認して 2026-09-06 に当時の §B §5 にも折り込んだ（`against.md` #66・#71）。
+その後 §B 自体が材料へ変わったのに、Q21 には「ready-to-send」「§5 に短縮版がある」という
+古い指示と英文の重複が残っていた。**2026-11-30 に現行の所在へ直し、重複した英文を除いた。**
 
-Q10 は「隠す選択肢は存在しない」と述べているのに、**実際に送る文面にはその開示が無かった**。
-本書と §B が食い違っている状態だったので、「送信済みなら follow-up で、未送信なら §5 に足す」と
-書いてあった。
-
-**§B は送信されておらず（`license-discuss` へ出したのは別物で、`license-review` へは未提出。
-Check 458 が単一ソースと各 file の一致を強制する）、条件は「未送信」で確定していた。
-2026-09-06 に §5 へ折り込んだ**（`against.md` #66）。以下の英文は、折り込んだ文の
-**より長い版**として残す —— 短縮版が §5 に、全文が `submission.md` §E.1 にある。
-
-**この節自体が、同じ class の 2 例目だった。** §E の但し書きを直したとき、**同じ指示を出している
-本書を掃引しなかった**ので、片方を直したあともう片方が「送る文面にその開示が無い」と主張し
-続けていた（#71）。**状態を条件にした指示は、条件が解けた瞬間に全部まとめて更新する。**
-
-> **English (add to the disclosures):**
->
-> - **Provenance of the drafting.** Another AI told me that creating a custom licence was
->   possible; **I then said that I wanted a licence of my own and that it should aim at external
->   approval.** I did not write a legal specification and I did not supply a list of legal
->   requirements: **I gave the goal and the top-level direction**, and the AI generated the
->   concrete legal design and the text and developed it further under my standing delegation.
->   **The name ACD-1.0, the generalised instrument and the submission material took shape during
->   that delegated work, and I came to know their concrete state afterwards.** **I do not
->   review the repository**, but **the licence is the exception: I read it in full before
->   sending.** I am the Dedicator and the steward and I answer for it. The text
->   cites exactly one external instrument (Article 4(3) of Directive (EU)
->   2019/790, in Section 1.10), deliberately, because invented or misattributed
->   authority is the characteristic failure of machine-drafted legal text. Its
->   internal consistency — contiguous clause numbering, resolution of all 82
->   cross-references, use of all 10 defined terms, absence of any
->   obligation-imposing word directed at the user, and absence of anything
->   specific to my project — is enforced in continuous integration, so those are
->   conditions the repository cannot be in violation of rather than assertions of
->   care. What none of that establishes is that the reasoning is sound, which is
->   what I am here to find out.
-
-#### 追記 2 —— 撤回条件（§B には無い）
-
-§B は「なぜ必要か」を述べるが、**どうなったら引き下がるか**を述べていない。Q20 に条件を
-書いてあるので、その要旨を投稿に含めると、これが主張ではなく問い合わせであることが
-構造で伝わる。
-
-> **English (one sentence, at the end):**
->
-> If someone shows me an existing approved licence that provides all three of the
-> properties in section 1, I will use it and withdraw this submission.
-
-**なぜ下書きを消したのか（この判断自体の記録）**: 「沢山置いてほしい」という依頼に対し、
-**既にあるものを書き直して量を増やすのは padding であり、しかも drift を生む**。量を増やす
-なら、既存に無いものを足すべきである。実際、照合して初めて「§B に LLM 起草の開示が無い」
-という**実害のある不整合**が見つかった —— 重複を書かなければ気付かなかった、とは言えるが、
-気付いた時点で重複を残す理由は無い。
+旧コピーには、読了した版を限定しない記述と、CI が「全 82 参照」「義務語の不在」を保証する
+過大な記述も残っていた。現在の §E.1 の限定をもう一度複製せず、ここから同じ材料へ戻る。
+当時の文面と是正の経緯は履歴で確認できる。**素材の所在を一つにするだけでなく、参照側の
+説明が素材の現在の役割と一致するかも確かめる。**
 
 ---
 
