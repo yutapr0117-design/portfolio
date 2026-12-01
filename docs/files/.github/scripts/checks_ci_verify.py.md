@@ -23,6 +23,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 Check 345 は検証名の文字列出現ではなく、実際の `verify` script を `&&` の各段へ分割して、それぞれが単独の `npm run NAME` であること、4つの必須層が指定順でちょうど1回ずつ含まれることを検査する。追加の `npm run` 層は AND 結合に限り許可する。`||`・`;`・pipe・echo・コメント・逆順・重複は通さない。正常系と反例13件を同じ Check 345 が毎回 self-test する。
 
 
+Check 347 も同じく YAML の実際の `run` から Playwright の正しい `--grep-invert 'screenshot regression'` を確認する。ステップの後ろに置いた `continue-on-error: true` や `if` による無効化、echo/pipe/OR/セミコロンによる検査結果の隠蔽を除外する。14件の正負対照をCheck 347自身で確認する。
+
 Check 346 は YAML の `jobs[*].steps[*].run` を解析して実コマンドが `python3 .github/scripts/check_repository_consistency.py` と一致することを確認する。単なる文字列検索では、echo・ステップ名・コメント・条件で無効化した実行・`|| true` 等を見誤る。条件付き job/step、continue-on-error、追加の失敗隠蔽コマンドを拒否する。両向きの自己テスト13件を同じ Check 346 に置く。
 
 
