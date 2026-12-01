@@ -624,11 +624,54 @@ def summaries(root="."):
         for i, line in enumerate(open(path, encoding="utf-8").read().splitlines(), 1):
             for m in SUMMARY_LABEL.finditer(line):
                 found.append((f"{os.path.basename(path)}:{i}", m.group(1).strip(), present(m.group(1).strip(), blob)))
+    # 逐語が無いという観測だけでは、言い換えの意味や帰属が正しいとはいえない。
     verbatim = [f for f in found if f[2]]
     print(f"要約と書いた語句: {len(found)}   うち原文に逐語で在るもの: {len(verbatim)}")
     for loc, phrase, hit in found:
-        print(f"  {'逐語 (要約ではない)' if hit else '要約として整合'}  [{loc}] {phrase[:90]}")
+        print(f"  {'逐語 (要約ではない)' if hit else '逐語未確認 (要約の正確性は未判定)'}  [{loc}] {phrase[:90]}")
     return 0
+
+
+def summary_report_selftest() -> tuple[int, list[str]]:
+    """一時資料の実 CLI で、不一致を要約の正確性に読み替えないことを確かめる。"""
+    import tempfile
+    from pathlib import Path
+    repo = Path(__file__).resolve().parents[2]
+    examples = [
+        ('opposite-meaning', 'Permission to distribute is required', 'Permission to distribute is not required.', False),
+        ('unrelated-source', 'Anyone may sell the work', 'The committee next met on Tuesday.', False),
+        ('missing-source', 'One instrument should carry one right', None, False),
+        ('valid-paraphrase', 'Distribution requires permission', 'Permission to distribute is required.', False),
+        ('verbatim-control', 'Permission to distribute is required', 'Permission to distribute is required.', True),
+    ]
+    rows = []
+    for label, phrase, original, present in examples:
+        with tempfile.TemporaryDirectory(prefix='summary-report-control-') as td:
+            root = Path(td)
+            (root / 'LICENSES/rounds').mkdir(parents=True)
+            (root / 'cache').mkdir()
+            (root / 'LICENSES/study.md').write_text(f'**{phrase}** (a summary, not a quotation)\n', encoding='utf-8')
+            if original is not None:
+                (root / 'LICENSES/rounds/source.txt').write_text(original + '\n', encoding='utf-8')
+
+            def hashes():
+                return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in root.rglob('*') if p.is_file()}
+
+            before = hashes()
+            process = subprocess.run([sys.executable, str(repo / '.github/scripts/verify_dossier_quotations.py'),
+                                      '--root', str(root), '--summaries'], cwd=root,
+                                     env={**os.environ, 'DOSSIER_ARCHIVE_CACHE': str(root / 'cache'), 'DOSSIER_EXTRA_SOURCES': ''},
+                                     text=True, capture_output=True, timeout=30)
+            after = hashes()
+            header = f'要約と書いた語句: 1   うち原文に逐語で在るもの: {int(present)}'
+            status = '逐語 (要約ではない)' if present else '逐語未確認 (要約の正確性は未判定)'
+            correct = (process.returncode == 0 and header in process.stdout and status in process.stdout
+                       and '要約として整合' not in process.stdout and before == after)
+            rows.append({'case': label, 'original': original, 'summary': phrase, 'expected_verbatim': present,
+                         'exit': process.returncode, 'stdout': process.stdout, 'stderr': process.stderr,
+                         'input_sha256_before': before, 'input_sha256_after': after, 'correct': correct})
+    return len(rows), [row["case"] for row in rows if not row["correct"]]
 
 
 def rounds(root=".", files=()):
@@ -802,6 +845,10 @@ def main():
                 raise SystemExit("self-test failed: ordinary source or self-authored prose disappeared")
         print("self-test: 4 passed")
         return 0
+    if sys.argv[1:] == ["--self-test-summaries"]:
+        count, bad = summary_report_selftest()
+        print(f"summary-report self-test: {count - len(bad)}/{count} passed" + (f" {bad}" if bad else ""))
+        return 1 if bad else 0
     ap = argparse.ArgumentParser()
     ap.add_argument("--rounds", nargs="*", metavar="FILE",
                     help="rounds の各通がアーカイブに逐語で在るかを当てる (FILE を省くと rounds/*.txt の全部)")
