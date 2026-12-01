@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-OBJECTIONS.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-12-01
 canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.against.md / LICENSES/ACD-OSI-BOTTLENECKS.md
 ---
 
@@ -21,6 +21,7 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.against.md / 
 
 ## Constraints
 
+- Tiwaz の近い変種への保留は、逐語の不一致では除外しない。語の比較と許諾・条件・効果の差を分け、gap の実質を審査へ示す。
 - 貼れる英文を置かない（親と同じ・B14）。
 - 各法域の献呈経路は、条番号と法令の版を公式掲載に照らす。ある条に手続が無いことを、法域全体の経路不存在へ広げない。中国の未明示権利の準則は2020年改正法の29条である。
 - 表が引く #N の状態の印は Check 474c が照らす（家族の §2 の #N を合計し 0 件なら RED）。
