@@ -409,8 +409,10 @@ from the complete repository file. The local check prints `OK` for all twelve fi
 **The strongest claim can be checked too, and this one needs a network** and Python 3.10 or later:
 
 ```sh
-python3 .github/scripts/generate_gap_census.py --fetch   # the texts of the approved licences
-python3 .github/scripts/measure_patent_reach.py          # the conditions and terminations, quoted
+# Use a fresh source cache for both commands; stop if the fetch fails.
+export GAP_CENSUS_CACHE="$(mktemp -d)"
+python3 .github/scripts/generate_gap_census.py --fetch &&
+  python3 .github/scripts/measure_patent_reach.py
 ```
 
 The result line reads `# Patent grant reaching beyond the work with no condition found: 0 []`, and the
