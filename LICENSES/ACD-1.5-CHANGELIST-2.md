@@ -99,3 +99,72 @@ canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 56 の�
 | 6066 | `2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt` | 免責が一部認められない法域で、それによって権利者自身の不行使約束まで消えるかを問う。 | §2.5（1.4 に対応なし・1.5 のみ）・§2.7→1.4 §2.4/4.4/8.6・§8.2（1.4 に対応なし・1.5 のみ） |
 | 6067 | `2001-02-license-discuss-osd-wording-cowan-may-not-must-not-observed.txt` | 改変したライセンス文書を元の識別子のまま配る場合と、識別子を変更して配る場合を置き、§10.5の各条件に照らす。 | §10.5→1.4 §16.4・§9.1→1.4 §5.2(c)/15.1/15.6 |
 | 6068 | `2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt` | ACDの通知を付けた版には存在しなかった機能を、再配布者が次の版で追加した例を置く。 | §1.2→1.4 §1.3/2.1・§10.2→1.4 §16.2・§2.3→1.4 §4.1/6.1 |
+
+## 議題 58 の付表 —— 別の AI の rounds の mirror doc 62 本（2 波目・1.4 の条を指す）の文（2026-12-01・統合 501364）
+
+議題 58（5 / 0 / 0・乙）の条件 (i)。別の AI の 62 本（PR 6163〜6234 のうちの 62 本・番号は表）は `docs/files/LICENSES/rounds/<写し>.md` の末尾に 1 行（写しの行と `ACD-1.4.txt` の条への link つき）を足していた。mirror doc には入れず、文と引く条だけをここに残す。引く条は別の AI が link で指した 1.4 の条（1.4 は凍結本文なので行番号も安定するが、ここでは条だけ写す）。文は別の AI の写しであり、我々の判断ではない —— 「決める側の発言を条の根拠にできない」型の限りが多く、ドシエ・採掘が後で対象の冊に拾う。元の 62 本は、この表の行を理由に閉じた。
+
+| PR | rounds の写し | 文 | 引く条（1.4） |
+| :-- | :-- | :-- | :-- |
+| 6163 | `2021-01-09-license-review-cern-ohl-committee-rationale-observed.txt` | 委員会報告が挙げた理由は、主な用途がハードウェアでも条文をソフトウェアに適用できることだった。ACD でも、コードとモデルを同梱した場合に、どの素材を Work として指定したかを示すと同じ問いに答えられる。 | §1.3 |
+| 6164 | `2019-03-license-discuss-per-se-license-constructor-observed.txt` | Perens 氏は、元になった各文言の起草者が法律家だったとしても、組み合わせた文面が法廷でどう働くかは別の問いだとした。ACD の献呈・許諾・不行使を個別に比較した後も、併存させた効果を確かめる必要がある。 | §2.4 |
+| 6165 | `2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt` | Chestek 氏の異議は、出力の定義が派生物の範囲を越える点にあった。ACD の出力については、元素材の保護される表現を含む場合と含まない場合を置き、誰が何について請求できる文面かを読み比べられる。 | §6.4 |
+| 6166 | `2025-10-license-discuss-puwl-moral-rights-observed.txt` | Sado 氏の提案では、放棄できない場合に不行使の約束と同意を置き、虚偽の著作者表示を留保する。ACD を比較するときは、この三点を別々に確かめると、帰属表示を省く自由と他人を著作者と表示する行為を区別できる。 | §12.2 |
+| 6167 | `2014-to-2018-license-review-third-party-beneficiary-privity-observed.txt` | Rosen 氏が疑問を呈した相手は、許諾の存在自体を知らず、上流で侵害があったという仮定の下流者だった。ACD についても、下流者に届く直接の許諾と、不行使の約束をその人自身が執行する根拠を別々に読める。 | §5.3 |
+| 6168 | `2016-01-license-review-bsd-plus-patent-approval-observed-7of10.txt` | Rosen 氏は、再配布者を許諾者にしなくても原権利者から受け手へ直接許諾できると説明した。ACD で中間配布者が別条件を付けたケースでは、次の受け手が誰からどの権利を得るかを追うための比較になる。 | §4.6 |
+| 6169 | `2024-08-license-discuss-gplv2-spdx-fontana-observed.txt` | Fontana 氏は個人見解と断り、一つの識別子の範囲と審査した本文の範囲が常に一致するかにも留保を付けた。ACD の適用通知を示すときは、短い識別子から特定版の全文を照合できるかが確認点になる。 | §16.1 |
+| 6170 | `2025-12-license-discuss-contributor-clauses-chestek-express-observed.txt` | 「PR がそのライセンスになるとは本文で強制できない」は Chestek 氏が紹介した Berkus 氏の発言で、直後に本人は異論を述べる。ACD の寄与条項の根拠として読む際は、寄与を作った時点と、採用を求めて提出した時点を区別できる。 | §2.6 |
+| 6171 | `2025-12-license-discuss-contributor-clauses-smith-nonreciprocal-observed.txt` | Smith 氏の例では、外向きのライセンスに帰属やソース提供を求めながら、受け入れた保守者には寄与を無条件で渡す非対称が問題になる。ACD でも、受け入れた寄与を保守者と第三者がそれぞれどの条件で使えるかを検算できる。 | §2.6 |
+| 6172 | `2015-10-13-license-review-fontana-committee-report-fpl-observed.txt` | Fontana 氏は、仮想の利用を出発点にした例に SimPL、承認前の利用がなかった例に UPL を挙げ、現在なら同じ判断かには留保を付けた。ACD 自体の利用意向の裏付けは、この二例とは別に示す必要がある。 | §16.3 |
+| 6173 | `2008-to-2012-license-lists-committee-reports-observed.txt` | 報告で OSD 第10項との関係を指摘されたのは、修正を元の許諾者へ直接送る条件だった。勧告は討議の継続である。ACD の改変配布に届け出先や特定の送付手段が必要かを試す事例として使える。 | §10.2 |
+| 6174 | `2008-05-license-review-iwl-nelson-not-one-word-observed.txt` | Nelson 氏は、スチュワード公表の正本を OSI が改変する権限と、OSI 側のコピーをひな型にする案を分け、後者を理事会に提起すると書いた。ACD の本文を複製した場合と、改稿したものを同名で示す場合を照合できる。 | §16.4 |
+| 6175 | `2013-11-license-discuss-osl-afl-rosen-forever-observed.txt` | Rosen 氏が非推奨としたのは新しいソフトウェアへの選択で、既に配ったソフトウェアの許諾変更や掲載ページの削除を意図していなかった。ACD の新しい版を採ったとき、旧版で受領したコピーの扱いを説明するための比較になる。 | §2.2 |
+| 6176 | `2003-05-license-discuss-language-question-cowan-promise-observed.txt` | Cowan 氏が拘束力を疑ったのは、自分に対して公言しただけの約束である。ACD については、誰に向けた約束か、受け手が依拠する意思を起草者がどこに示したかを条文から確認できる。 | §2.5 |
+| 6177 | `2003-05-license-discuss-language-question-cowan-corporation-observed.txt` | Cowan 氏の仮定には、著作権を法人に移し、その定款で権限を制約するという二つの前提がある。ACD の本文の管理者が交代するだけの場面と、作品の権利自体が承継される場面を混同しないための比較になる。 | §2.8 |
+| 6180 | `2020-12-license-review-viratrace-phipps-why-approval-observed.txt` | Phipps 氏は、提出者の利益を守るための条件と OSI 承認を両立できるかを問うた。ACD の必要性を説明するときも、提出者に留保したい利益があるかを、受け手に条件を課す箇所の有無と突き合わせられる。 | §10.1 |
+| 6183 | `2013-11-license-review-sfsl-berkus-burden-three-observed.txt` | Berkus 氏が並べたのは、オープンソース性、法的有効性、必要性の三つで、多数の類似ライセンスを生む問題はまだ議論していないと続く。計算利用を明記した理由を示す実例が、三つのどの問いに答えるかを切り分けられる。 | §6.1 |
+| 6185 | `2017-11-license-discuss-cc0-request-morrison-patent-observed.txt` | Morrison 氏は、特許に関する一文を削る案と、寄与者から特許許諾を得る案を別々に挙げた。ACD との比較では、特許に沈黙する場合と、誰のどの請求項を明示的に許諾するかを分けて説明できる。 | §8.1 |
+| 6187 | `2022-12-license-discuss-retro-disapprove-smith-drafting-observed.txt` | Smith 氏は、文言の曖昧さと、特許などの権利を明示的に外すことを異なる懸念として挙げた。ACD の第三者特許については、権利者から許諾を得たかという問いと、献呈者自身が許諾できる権利を意図的に除外したかを区別できる。 | §8.5 |
+| 6190 | `2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt` | Chestek 氏が示した例は、故意に身体に危害を与えた場合まで事前に免責しようとする条項だった。ACD の免責を説明する際も、故意、身体損害、法が制限を禁じる責任を本文がどう扱うかを確認できる。 | §14.1 |
+| 6192 | `2005-08-license-discuss-bare-licenses-rosen-assent-observed.txt` | Rosen 氏の説明では、単独の許諾があることと、同意の成立によって契約として追加の救済を求められることは別である。ACD では同意ボタンを押さなかった受け手にも何が効くかを本文から説明できる。 | §2.3 |
+| 6194 | `2007-08-license-discuss-copyleft-blow-engelfriet-civil-law-observed.txt` | Engelfriet 氏は、日常的な申込みと承諾だけでも契約が成立するという大陸法側からの例を示した。ACD の許諾が受諾行為を要しないという文と、当事者の別のやり取りを各法域がどう評価するかを区別して検討できる。 | §2.3 |
+| 6195 | `2019-12-license-review-mulan-psl-piana-one-authoritative-version-observed.txt` | Piana 氏が懸念したのは同格の二正文の選択で、非コピーレフトであることは影響を弱めるとも書いた。ACD の英語本文と翻訳が異なるとき、どちらを参照するかを考える比較例になる。 | §15.4 |
+| 6196 | `2026-09-14-license-review-openmdw-thread-observed.txt` | canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.review-outcomes.md §1.88 / LICENSES/ACD-1.0.against.md #146 / LICENSES/ACD-1.0.comparison.md §1 | （1.4 の条の link なし） |
+| 6197 | `2012-06-license-discuss-licensing-pages-proposal-observed.txt` | OSI のライセンスのページの見せ方を変える提案（`license-discuss`・2012-06）から、ドシエが引いた 4 通の逐語。スレッドの全部ではない。 | （1.4 の条の link なし） |
+| 6198 | `2024-09-01-license-review-maffulli-ai-terms-observed.txt` | Maffulli 氏は、データセット、文書、モデルのパラメーターに及ぶ条件の審査と、個々の AI システムの適合判定を区別した。ACD についても、コードと重みを含む作品の許諾条項を示すことと、特定のモデルの開放性を立証することを別々に説明できる。 | §1.3 |
+| 6199 | `2025-10-license-review-orivex-licensor-contributor-observed.txt` | Piana 氏は Licensor が全ての著作権者を指すのか、原著作物の権利者を指すのかを問い直した。ACD では二人が別々に持つコードを一緒に配る場合を例に、それぞれが何に対する Dedicator で、どこまで許諾できるかを示せる。 | §1.4 |
+| 6200 | `2026-01-license-discuss-project-tick-attorney-observed.txt` | Perens 氏は、提出案の選択肢によって実質的に三種類のライセンスになり、名称から権利を判定できないと指摘した。ACD の献呈・許諾・不行使については、受け手がどれかを選ばない場合にもどれが働くのかを本文に照らして答えられる。 | §2.4 |
+| 6201 | `2025-12-license-discuss-trpl-functional-output-observed.txt` | TRPL の議論では、別ライセンスにする予定の入力を処理できなければ、独占的な出力だけでなく他のオープンソースの出力も作れないと指摘された。ACD では、異なる条件の入力を扱う場合に、モデルや出力に新たな義務が生じるかを確かめられる。 | §6.4 |
+| 6202 | `2019-08-license-discuss-libre-source-license-observed.txt` | Smith 氏は、草案の前文と許諾条項の特許に関する内容が食い違うと指摘した。ACD の前文を説明に使う際は、そこから受ける印象を、具体的に特許請求項と許される行為を定める本文で検算できる。 | §8.1 |
+| 6203 | `2002-to-2005-license-discuss-standalone-patent-licences-observed.txt` | Rosen 氏は、著作権の対象となる素材を伴わず特許だけを提供する場合を、通常の著作権・特許の一体許諾と分けた。ACD では、素材に著作権が成立しなくても、献呈者が許諾できる特許請求項があるケースを試せる。 | §8.5 |
+| 6204 | `2025-07-to-10-license-review-pppl-same-license-new-name-observed.txt` | Piana 氏は、BSD の既存の名入れ欄を使えばよい場合に同じライセンスへ別名を付けると、識別の負担が増すと指摘した。ACD についても、作品の適用通知に権利者名を記すことと、ライセンス本文を改稿して別名にすることは区別できる。 | §16.4 |
+| 6205 | `2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt` | Chestek 氏は、特許許諾の明示的な留保がソフトウェアを実行する自由を損なうとの見解を示した。ACD の特許許諾を比較するときは、権利者自身の不可避な特許請求項に当たる実行と、第三者が保有する請求項を分けて例示できる。 | §8.1 |
+| 6206 | `2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt` | Smith 氏は、その提出案がソースコードに触れておらず OSD 第2項との関係に疑問があると述べた。ACD については、ソースを複製・改変・配布する権利の有無と、特定の配布物に現にソースを同梱したかを別々に示せる。 | §4.2 |
+| 6207 | `2007-12-license-discuss-nelson-warranty-contract-observed.txt` | Nelson 氏が利用者の同意を問題にした具体的場面は保証免責だった。単にプログラムを実行できるかと、故障したときに提供者がどこまで免責されるかは、ACD の別々の条項で答えを確かめられる。 | §13.1 |
+| 6208 | `2002-01-license-discuss-advertising-rosen-praise-observed.txt` | Rosen 氏は、派生物の著作者に簡単な謝辞を求めてはどうかと問い掛けた。ACD による表示義務の有無を尋ねられたら、望ましいと考える謝辞を自発的に添える場合と、許諾の条件として求める場合を区別して答えられる。 | §10.2 |
+| 6209 | `2002-08-license-discuss-click-through-behlendorf-ignore-observed.txt` | Behlendorf 氏は、改変して再配布する人に加え、使うだけの人にまでライセンスを意識させる負担を問題にした。ACD では、初回起動で同意画面を閉じた利用者を例に、許諾がその操作に依存するかを読める。 | §2.3 |
+| 6210 | `2002-10-license-discuss-moral-rights-rosen-question-observed.txt` | Rosen 氏が取り上げたのは、作っていない作品の著作者として自分の名を使われる場面である。ACD でも、元の著作者名を省くことと、その人が別の改変版を書いたと表示することを二つの例として比較できる。 | §11.3 |
+| 6211 | `2002-11-license-discuss-afl-osl-rosen-country-neutral-observed.txt` | Rosen 氏は、パリの利用者と現地で営業する米国企業を例にしており、現行文が意図を満たさなければ変更案を求めていた。ACD の準拠法と裁判地の条項も、誰がどこで訴えられるかを一律に保証すると読まれないかを確認できる。 | §15.3 |
+| 6212 | `2002-11-license-discuss-afl-osl-rosen-real-reader-observed.txt` | Rosen 氏は、派生物を作る行為について prepare と create が必ずしも同義でないことを例にした。ACD の許諾を平易に説明するときは、説明で選んだ動詞が、本文の改変・翻案・派生物の配布のどこまでを指すかを照合できる。 | §4.2 |
+| 6213 | `2003-01-license-discuss-derivative-work-rosen-interpretive-observed.txt` | Rosen 氏は、契約ではないと述べながら各国で著作権法だけから同じ解釈を導く場合、契約上の解釈準則を使える根拠はどこかと尋ねた。ACD でも起草者に不利に解する準則を扱う一文について、適用法が許す範囲を確認できる。 | §15.6 |
+| 6214 | `2001-03-license-discuss-subscription-fees-taylor-run-observed.txt` | Taylor 氏は、自分の理解に不確かさがあるため受領者がプログラムを実行できると明記してほしいと述べた。ACD では、コードを受け取った人が再配布せずに実行する場面を、本文が許す行為と照合できる。 | §4.2 |
+| 6215 | `2008-01-license-discuss-committee-report-nelson-boost-observed.txt` | Nelson 氏の比較が MIT との差として挙げたのは、バイナリに著作権表示を含めなくてよい点だった。ACD の表示義務を比べるときも、ソースとバイナリそれぞれを配る場合に分けると、例外の範囲を取り違えずに済む。 | §10.2 |
+| 6216 | `2008-03-license-review-eupl-perens-no-choice-of-law-observed.txt` | Perens 氏が述べたのは、国ごとの法律の評価を OSI が実務上引き受けにくいので、準拠法を指定しない形がよいという提案だった。ACD に指定がないことと、利用者に適用される法律が存在することは両立する。 | §15.3 |
+| 6217 | `2004-11-license-discuss-gfsl-nelson-native-english-lawyer-observed.txt` | Nelson 氏は、原法がプログラムの使用と複製のどちらを制限するのかを問い、英語の exclusive right to use for the Program にも曖昧さを指摘した。ACD の説明を訳す際も、実行する行為とコピーを作る行為を同じ語でまとめていないか点検できる。 | §4.2 |
+| 6218 | `2015-09-license-review-toppers-fontana-official-japanese-counterpart-observed.txt` | Fontana 氏が懸念したのは、公式の英語版が審査されても日本語版に実質的な差があり得る場合だった。ACD の日本語資料を渡すときは、意味の照合に使う英語正文と、参照のための説明がどれかを示せる。 | §15.4 |
+| 6219 | `2008-05-license-review-iggy-perens-not-specific-to-product-observed.txt` | Perens 氏は、元の DB ライブラリの use を別の文案で indirect use に広げると、同じ先例では扱えなくなると指摘した。ACD の再利用可能性は、元のリポジトリや特定製品と無関係なプログラムに適用して試せる。 | §16.3 |
+| 6220 | `2017-09-license-review-license-zero-reciprocal-observed-12of22.txt` | Berkus 氏が最初のプロジェクトを尋ねた理由は、使い方を具体的に理解することと、利用を確認できることだった。ACD でも、特定の作品に対する適用通知を示す証拠と、その利用者が実際にどの許諾を必要とするかを示す説明を分けて提示できる。 | §16.1 |
+| 6221 | `2026-03-license-review-ai-mit-chestek-not-responsive-observed.txt` | Chestek 氏が問題にしたのは、OSI が制御できない SPDX へのタグ追加を改訂案が前提にしていた点だった。ACD の適用例では、SPDX 掲載前でも使える識別方法と、版の本文への参照を実際の通知で確認できる。 | §16.1 |
+| 6222 | `2000-11-license-discuss-osd7-perens-automatic-no-signature-observed.txt` | Perens 氏が紹介した解説は、再配布先で追加署名を求めないことと、二人目から三人目への経路について当時示せる米国の裁判例が十分かを区別していた。ACD でも、受け手が配布者と別契約を結ばずに得る権利を追える。 | §4.6 |
+| 6223 | `2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt` | Piana 氏はソフトウェアが訴訟の対象なら終了の効果をその対象に限れないかと尋ねた。ACD の例では、受け手が別製品をめぐって訴えを起こした場合に、すでに得た当該作品の許諾が終わる条項があるかを確認できる。 | §10.4 |
+| 6224 | `2009-09-to-11-license-review-committee-report-and-falcon-observed.txt` | この報告には複数の案件があり、Perens 氏の質問が未回答で LGPL を案内したという記述は 36OSL の欄にある。別案件の結論を借りずに、ACD でも既存ライセンスで解けるという反論に対する回答を確認できる。 | §4.2 |
+| 6225 | `2002-08-license-discuss-osd-use-clause-observed.txt` | Nelson 氏には「第11項」を追加して使用制限の例外を列挙する提案があり、その中に特許訴訟時の使用権停止があった。ACD の不終了条項を説明するときは、当時の提案と当該ライセンスに実在する条件を分けて示せる。 | §10.4 |
+| 6226 | `2015-05-and-08-license-discuss-apache-third-party-policy-observed.txt` | Jagielski 氏は、法的にできることと、自分のプロジェクトがあえて受け入れることを区別した。ACD が別条件の製品への組込みを許すという文を、配布先の組織が実際に採用を認めた証拠として数えないための比較になる。 | §4.5 |
+| 6227 | `2017-01-and-02-license-review-committee-report-observed.txt` | 委員会報告では、申請要件を満たさなかったことと、バッジ表示をめぐる実体的な議論は別々に記録された。ACD が表示を要求するかという問いは本文で確かめ、提出物の完備は申請資料で確かめるという二つの検証に使える。 | §10.2 |
+| 6228 | `2019-02-license-review-twente-license-observed.txt` | Perens 氏は、目的の達成後も残った反アパルトヘイト条件が無関係な人に及ぶ例を挙げ、OSD 第6項との関係に言及した。ACD の計算利用について、利用者の分野や目的が変わっても同じ権利を得るかを試せる。 | §6.1 |
+| 6229 | `2000-08-license-discuss-public-domain-liability-and-abandonment-observed.txt` | この公開メールが提起したのは、二次配布者が免責表示を外し、その後にソフトウェアが故障した場合への懸念である。ACD で通知を残す義務がないことと、通知を受け取らなかった下流者に対する保証免責の効力は、別々に検討する必要がある。 | §13.1 |
+| 6230 | `2005-12-to-2007-10-license-discuss-ms-cl-and-ms-rl-observed.txt` | この問いは、複数のライセンスのファイルを同じ ZIP に入れただけで全体に MS-CL が及ぶのかに向けられた。ACD でも、一部のファイルに適用した通知が第三者の同梱物に及ぶかを、その通知が指定した Work に沿って確かめられる。 | §2.1 |
+| 6231 | `2018-06-license-review-board-change-requests-and-unique-value-observed.txt` | この発言は、本文が要件に反する場合と、二通りに読めて適合性を判断できない場合を、理事会が変更を求める別の理由として挙げた。ACD でも、境界事例で Covered Rights の範囲が一意に読めるかを試すと後者を検証できる。 | §1.5 |
+| 6232 | `2013-08-license-discuss-incompatibility-statutory-terms-last-resort-observed.txt` | Kuhn 氏は、法定用語の意味を著作権ライセンスで独自に決めるべきかと問い、GPL の例を示した。ACD では、機械生成物にそもそも権利が生じるかという問いと、権利が実際に生じた場合に何を許諾するかを切り分けて読める。 | §9.2 |
+| 6233 | `2011-05-license-discuss-nasa-us-only-public-domain-observed.txt` | Cowan 氏は米国の連邦政府コードの域外での扱いについて述べたうえ、政府が他者から著作権を譲り受けた場合も挙げた。ACD では権利の由来や域内での公有性が違う場合にも、許諾が献呈の成否に依存するかを確かめられる。 | §4.4 |
+| 6234 | `2015-08-to-09-license-review-fpl-license-stripping-observed.txt` | Berkus 氏は、下流でライセンスを外せる二件を受けて、より広い場で検討し、必要なら OSD を改めてはどうかと問い掛けた。ACD で通知を省ける理由を説明する際、この問いを採択済みの改定や特定の結論の根拠にはできない。 | §10.2 |
