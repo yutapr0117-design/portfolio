@@ -148,6 +148,7 @@ def spans_to_skip(line: str) -> list[tuple[int, int]]:
     if opened:
         fences.append((opened[0], len(line)))
     spans, start = list(fences), 0
+    spans.extend(m.span() for m in re.finditer(r"(?:\A|\n[ \t]*\n)(?:(?: {4}|\t)[^\n]*(?:\n|$))+", line))
     spans.extend(m.span(1) for m in re.finditer(r"\]\(([^()\s]+)\)", line))
     inline = re.compile(r'\*"[^"]*"\*|(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|"[^"]*"|“[^”]*”')
     for a, b in [*fences, (len(line), len(line))]:
@@ -272,6 +273,7 @@ def rewrite_regressions() -> list[str]:
     protected.append("§2.7及び8.4")
     protected.append("See §2.7 of ACD-1.0.")
     protected.append("§2.7(b)")
+    protected.append("Example:\n\n    §2.7")
     bad = [s for s in protected if rewrite(s, cmap)[0] != s]
     for text, expected in [("§2.7 applies.", "§6.1 applies."),
                            ("ACD-1.0 §8.4.\n\n§2.7 applies.", "ACD-1.0 §8.4.\n\n§6.1 applies."),
