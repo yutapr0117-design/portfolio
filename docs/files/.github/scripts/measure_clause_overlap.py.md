@@ -70,3 +70,5 @@ python3 .github/scripts/measure_clause_overlap.py --uses <草案> Work "Computat
 **`--compare` の比較・照応の句と許可の声（2026-11-12・portfolio-00 の報告）**: 変わった文の中の比較・照応の句（*the same / such / similar / likewise / equally / to the same extent / thereof* など）を挙げ、相手が書かれているかを読ませる（T59 の *to the same extent* は相手が書かれず 2 通りに読めた）。条ごとの許可の声（*is permitted / is allowed / is entitled / is authorised / may*）の数が増えた条に印を付ける（T57 の *Such distribution by the Steward is permitted* は制限の例外から許可の付与へ声が変わった）。T57〜T59 の写しに当てると両方を挙げる。
 
 **`--it-subject` と言い換えの段の機能語（2026-11-12・portfolio-aa の T60）**: `--it-subject DRAFT` は、主語が条や文書（Section N / This Section / This Dedication / Nothing in …）の文の中の *it / its* を全数出す（文の主語と違うもの —— Dedicator や Work —— を指す *it* の型）。1.4 草案で 14 件（T60 を当てると 11 件）。代名詞を解いた言い換えの段は、代名詞の直前が機能語（*which / that / with* など）のとき当てない（T60 の *through which it* で 25 件の雑音が出た。T56 の 2 件は残る）。
+
+**2026-12-01・計測できない入力:** report/compare/guard/uses/sentences/sync/it-subjectは、対象から条を一つも読めないとき、結果を表示する前に入力名つきの診断・exit 2で止まる。空file、空白、本文でないpointerを0条・変更0件として扱わない。正常な1条以上の本文と、同一本文を比べた正常な差0は保持する。計測用の入口で検証し、他のscannerがimportする低水準の `clauses()` の契約は変えない。`--input-self-test` を Check 489 から実行する。
