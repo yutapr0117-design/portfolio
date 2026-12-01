@@ -23,6 +23,8 @@ canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARI
 
 §18.4 の §13.2 は、UCC §2-312(2) が対象とする権原等の保証と、(3) の merchant の非侵害保証を分ける。2026-12-01 に Missouri と Pennsylvania の公式州法を照合し、後者の別段の合意・売主の要件・買主の仕様に関する別扱いを記録した。保存済みの写しは (2) の片であり、(3) まで保存したとは述べない。州法・取引・合意の当てはまりや ACD の免責の効力は、この照合だけでは確定しない。
 
+§18.5 の §14.1 行は、UCC §2-719(3) の対象を結果損害（consequential damages）の排除・制限に限定する。2026-12-01 に AI（ChatGPT）が Missouri と Pennsylvania の公式州法を照合し、消費財の人身傷害についての結果損害にかかる一応の非良心性の推定と、商業損失にも残る非良心性の審査を区別した。全責任への一般化や、ACD への適用・免責の効力の確定はしない。保存済みの [8] は変更していない。
+
 ## Constraints
 
 - 規則は 1 冊目（`ACD-1.4-CLARITY-TRIAL.md`）の冒頭に従う。
