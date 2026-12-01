@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/check-repository-consistency-map-2.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-12-01
 canonical-ref: docs/architecture/check-repository-consistency-map.md (地図の本体) / .github/scripts/_lib_check_map.py (CHECK_MAP_FILES)
 ---
 
@@ -20,6 +20,8 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 行を読む Check —— 64（番号の一意）・105（地図と実装の一対一）・478（所在の列）—— は `.github/scripts/_lib_check_map.py` の `CHECK_MAP_FILES` で本体とこの冊を順に読む。496（表のセルの数）は `docs/architecture/*.md` の glob で読む。
 
 ## Constraints
+
+- 489 の `add_law_snapshot.py --source-url-self-test` は取得元 URL の構文と既存の条番号/逐語/草案選択の doctest を照合する。実際の取得・保存や正式読みの記録を作らない。
 
 - 行の形は本体の表と同じ（`| # | 検査内容（要約） | 級 | 所在 |`）。
 - 同じ番号の行を本体とこの冊の両方に置かない（64 が止める）。
