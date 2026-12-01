@@ -37,6 +37,7 @@ Status        : Active runbook
 ### 0.3 実行環境
 - ローカルの git clone、または GitHub からダウンロードした zipball（`git archive` 相当 = 追跡ファイルのみ）で実行できる。
 - 必要ツール: `node`（v20+ / CI は '20' pin・ローカル検証は v22 系で確認）、`npm`（10 系）、`python3`（3.12 系）。
+- Python 3.10 を使う場合は、Check 444n の REUSE.toml 読取用に `tomli==2.2.1` を Layer 1 のコマンドで導入する。3.11 以降は標準 `tomllib` を使うため追加不要。3.12 の既定検証環境への追加依存が無いことと、配信サイトがこの開発依存を使わないことは別の性質である。parser が無い場合、444n は導入方法を示して BLOCKING となる。
 - 検証で生成される `node_modules/` と `__pycache__/` は **未追跡の一時物**。掃除は任意（§1.3 の教訓を参照）。
 
 ---
@@ -97,6 +98,12 @@ done
 node -v && npm -v && python3 --version   # node v20+/v22系, npm 10系, python 3.12系
 npm ci                                    # lockfile から厳密再現。手元の node_modules を破棄して入れ直す
 # 期待: "found 0 vulnerabilities"
+```
+
+Python 3.10 を選ぶ場合は、検証に使う Python 環境へ次を導入する（3.11 以降では marker により不要）。[Tomli 2.2.1 の公式互換層](https://pypi.org/project/tomli/2.2.1/)を使い、TOML の字面を正規表現で代用しない。
+
+```bash
+python3 -m pip install 'tomli==2.2.1; python_version < "3.11"'
 ```
 - `npm ci`（`npm install` ではない）で lockfile 通りに再現。`package-lock.json` が無いと失敗する＝ Phase 2-A の前提が壊れている合図。
 

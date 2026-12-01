@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/check-repository-consistency-map-2.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-12-01
 canonical-ref: docs/architecture/check-repository-consistency-map.md (地図の本体) / .github/scripts/_lib_check_map.py (CHECK_MAP_FILES)
 ---
 
@@ -18,6 +18,8 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 ## How (usage)
 
 行を読む Check —— 64（番号の一意）・105（地図と実装の一対一）・478（所在の列）—— は `.github/scripts/_lib_check_map.py` の `CHECK_MAP_FILES` で本体とこの冊を順に読む。496（表のセルの数）は `docs/architecture/*.md` の glob で読む。
+
+444n の行は root REUSE.toml の実 annotation と最後の一致による適用版照合、受領文書の NOASSERTION override の保持を説明する。これは root 宣言の整合性であり、REUSE 全適合の認証ではない。
 
 ## Constraints
 
