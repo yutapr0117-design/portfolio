@@ -73,6 +73,83 @@ def law_snapshot_selftest_errors() -> list[str]:
     return problems
 
 
+def correction_units(text: str) -> list[str]:
+    """折り返した散文を一単位にし、別の行・項目から訂正の印を借りない。"""
+    units, paragraph = [], []
+    quote_depth = None
+
+    def flush():
+        if paragraph:
+            units.append("\n".join(paragraph))
+            paragraph.clear()
+
+    for raw in text.splitlines():
+        quote = re.match(r"^[ \t]*(?:>[ \t]*)+", raw)
+        depth = quote.group().count(">") if quote else 0
+        line = raw[quote.end():] if quote else raw
+        if not line.strip():
+            flush()
+            quote_depth = None
+            continue
+        # register の表は一行ずつ。見出し・罫線・fence は隣の散文の根拠にならない。
+        separate = (line.lstrip().startswith("|")
+                    or re.match(r"^ {0,3}(?:#{1,6}(?:\s|$)|`{3,}|~{3,}|(?:[-*_]\s*){3,}$)", line))
+        item = re.match(r"^\s*(?:[-+*]|\d+[.)])\s+", line)
+        if depth != quote_depth or separate or item:
+            flush()
+        if separate:
+            units.append(line)
+        else:
+            paragraph.append(line)
+        quote_depth = depth
+    flush()
+    return units
+
+
+def correction_unit_selftest_errors() -> list[str]:
+    """実 Check 473b を一時 corpus へ適用し、是正史と未訂正の言明を両向きに見る。"""
+    import tempfile
+    from pathlib import Path
+    from types import SimpleNamespace
+    phrase = "I did not commission it."
+    cases = (
+        ("same line", f"#216 corrected: {phrase}", True),
+        ("marker before", f"#216 records the correction.\n{phrase}", True),
+        ("marker after", f"{phrase}\nThis was corrected in #216.", True),
+        ("quoted paragraph", f"> #216 records the correction.\n> {phrase}", True),
+        ("nested quote", f"> > #216 records the correction.\n> > {phrase}", True),
+        ("list continuation", f"- #216 records the correction.\n  {phrase}", True),
+        ("unmarked", phrase, False),
+        ("different paragraph", f"#216 records the correction.\n\n{phrase}", False),
+        ("different table row", f"| Current | {phrase} |\n| History | #216 |", False),
+        ("different list item", f"- {phrase}\n- #216 records the correction.", False),
+        ("heading marker", f"## #216 correction\n{phrase}", False),
+        ("other blockquote", f"{phrase}\n> #216 records the correction.", False),
+        ("blank quote paragraph", f"> #216 records the correction.\n>\n> {phrase}", False),
+        ("code fence boundary", f"#216 records the correction.\n```text\n{phrase}\n```", False),
+        ("separate uncorrected copy", f"#216 corrected: {phrase}\n\n{phrase}", False),
+    )
+    problems = []
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "LICENSES").mkdir()
+        for name in ("LICENSE", "LICENSES/REVIEWERS.md", "LICENSES/ACD-1.0.submission.md",
+                     "LICENSES/ACD-1.0.submission-reference.md"):
+            (root / name).write_text("The owner wanted the license to aim for external approval.\n", encoding="utf-8")
+        for label, body, wanted in cases:
+            (root / "LICENSES" / "probe.md").write_text(body + "\n", encoding="utf-8")
+            observed = []
+
+            def capture(ok, good, bad, **kwargs):
+                if good.startswith("Check 473b:"):
+                    observed.append(bool(ok))
+
+            run(SimpleNamespace(ROOT=root, check=capture))
+            if observed != [wanted]:
+                problems.append(f"{label}: {observed}, expected {[wanted]}")
+    return problems
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -182,10 +259,9 @@ def run(ctx):
             continue
         # **粒度が本体である。** 初版は正規化後の ±300 字の窓で見て、
         # **`against.md` の 1 行 3,000 字の entry 内に在る訂正印に届かなかった。**
-        # 単位は「その句を含む*行*」または「その句を含む*段落*」——どちらかに印が在れば可。
-        # 行は register の 1 entry に、段落は折り返された散文に対応する。
-        _paras473b = _raw473b.split("\n\n")
-        _units473b = _raw473b.splitlines() + _paras473b
+        # 同じ散文段落に訂正の印があれば可。行と段落の両方を検査すると、折り返した正しい
+        # 是正史の一行だけを先に否定してしまう。表の行・別項目・見出し・引用の境界は越えない。
+        _units473b = correction_units(_raw473b)
         # 単位の正規化は句に依存しないので file ごとに 1 回だけ (2026-09-29: 旧実装は句 × 単位で
         # 毎回 re.sub し、1 回の gate で約 18 万回・gate 全体の約 2 割を使っていた)。
         # [2026-11-08] 473 と同じく引用マーカーを外し、大文字小文字と licence / license を区別しない
