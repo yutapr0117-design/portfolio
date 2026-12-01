@@ -108,8 +108,7 @@ def allowed_url(value: str) -> tuple[str | None, str | None]:
         return None, 'credentials-or-query-not-requested'
     if part.hostname not in PUBLIC_PATHS:
         return None, 'host-not-in-public-scope'
-    if re.search(r"[^A-Za-z0-9._~!    decoded = unquote(part.path)
-'()*+,;=:@/%-]", part.path):
+    if re.search(r"[^A-Za-z0-9._~!$&'()*+,;=:@/%-]", part.path):
         return None, 'unsupported-path-character'
     decoded = unquote(part.path)
     if '\\' in decoded or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in decoded):
