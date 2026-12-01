@@ -55,6 +55,8 @@ Sitemap 等の拡張行が User-agent の間にあっても共有 rule の所属
 グループが正しく選ばれていても `%41CD` の拒否を `ACD` への拒否として読めない旧経路を塞ぎ、
 規則の同値性・一致長・Allow 優先・予約文字を扱う対照を通常の Check 444 に接続している。
 
+444n は `_lib_reuse_annotations.py` で root REUSE.toml の実 annotation をパースし、共有の `_member_paths` に対する最後の一致を読む。全域の適用版と `LICENSES/rounds/` の NOASSERTION override を照合し、同じ helper の正負対照も実行する。
+
 ## Constraints
 
 - 444k の README は英語と日本語の宣言を別々に照合する。一方の宣言を二度書いても他方の欠落を満たさない。既存形式の引用ブロックは読み、HTML コメント・コードフェンス・字下げコードに置いた見本は宣言やリンクの根拠にしない。表示される相対リンクが適用版の本文を指すことも検査する。リンク全体を inline code に入れた見本はリンクとして数えず、リンクのラベルだけに backtick を使う既存の形は読む。
@@ -69,6 +71,8 @@ Sitemap 等の拡張行が User-agent の間にあっても共有 rule の所属
 
 - 444o の2つの skill 名と説明の形式は、このリポジトリの公開 index の契約であり、Agent Skills の外部仕様ではない。全 description の自然言語や許諾の法的効果を判定するものでもない。
 - 合成した index の実 Check 444 対照では、旧版の宣言が `ACD-1.\u0030` と書かれると見逃され、旧実装の全 `npm run verify` も終了0だった。公開中の index に旧版があるとの主張ではない。実 index 2冊の byte は変更しない。
+
+- **444n の射程**: root annotation の整合性だけを守る。REUSE の無視対象分類・file header・子 REUSE.toml 等を含む全適合判定ではない。Python 3.10 では runbook に記した tomli 2.2.1 が必要で、欠落は導入案内付きの BLOCKING とする。
 
 ## Change impact
 
