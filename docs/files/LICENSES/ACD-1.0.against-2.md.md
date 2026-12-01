@@ -40,6 +40,8 @@ docstring に在る。
 
 ## Change impact
 
+- #253 の Moen 氏の引用は、保存原文の重複語 `not be not be` と綴り `compatiblity` を保持する。400 字の抽出上限で照合から外れていた引用を原文へ当て、黙った清書を戻した。反対意見の意味・状態は変えず、他の長文引用をすべて確認したという記録にはしない。
+
 - 行を足すと 460 (e)/(g)・474・491 の数が動く。総括の数は `sync_stated_counts.py --apply` が 2 冊を合わせて書き直す。
 - この file を別の名へ動かすときは `AGAINST_FILES` と、この file に anchor を持つ mutation（474 の 2 件）の "file" も直す。
 
