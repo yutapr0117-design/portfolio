@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVISION-PROTOCOL.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-02
 canonical-ref: LICENSES/FROZEN.md / LICENSES/ACD-1.0.discussion-log.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -27,9 +27,10 @@ OSI 承認までを**複数ラウンドの長期戦**として回すための手
 
 ## How
 
-版に紐づく文書と紐づかない文書を表で分ける。`against.md` と `discussion-log.md` は**全ラウンド
-通し**にする —— 版を変えるたびに不利な事実が短くなるなら、それは改善ではなく記録の消去だから。
-解決した項目は行を残して status を動かす。
+本文・機械可読成果物・逐条を版ごとに保存し、`submission.md` は現在の提出材料として、
+`errata.md`・`against.md`・`discussion-log.md` は**版を跨ぐ台帳**として更新する。送受信した実物は
+日付つき `rounds/` 記録で保持する。版が変わっても既知の欠陥や不利な事実の行を消さず、
+解決した項目の status と対象版を更新する。
 
 `FROZEN.md` の FREEZE-DATA は**行を足す**運用（置き換えない）。Check 453 が表を単一ソースに
 するので、1.0 の 3 行（本文・SPDX XML・記述子）を残したまま、確定した版ごとに行が増える形で自然に動く（実際に足されたのは 1.1〜1.3 の各 2 行 —— 本文と記述子。SPDX XML は 1.0 にしか無い）。
