@@ -799,6 +799,8 @@ def run(ctx):
         (["generate_gap_census.py", "--self-test-reviewed"], r"self-test: [1-9]\d* passed"),
         (["measure_legal_uncertainty.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["measure_clause_clarity.py", "--self-test"], r"clarity delta self-test: 10 / 10"),
+        (["measure_clause_clarity.py"], r"ACD-\S+ draft +[1-9]"),
+        (["measure_clause_overlap.py", "--self-test-references"], r"clause reference controls: 17 / 17"),
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
         (["_lib_dossier.py", "--self-test-register"], r"dated addition self-test: 21 passed / 21"),
