@@ -69,6 +69,8 @@ Check 489c は `measure_patent_reach.py` の両モードを16対照で回す。�
 - Check 489 は `_lib_draft_counts.py --self-test` も回す。一時主表の 28 対照で費用列の整数・桁区切り・括弧注記を読み、不正な数値の先頭だけを足して合計が一致する退行を止める。実際の草案・CHANGES・CHANGELIST は対照に使わない。
 - Check 489 は `_lib_draft_counts.length_claim_scope_selftest()` の 20 条件で、同じ行の語数を各版へ対応させ、同期が別版の正しい数を壊さないことを実 reader / writer で確認する。
 
+- Check 489 は `prepare_gate_reading.py --self-test-publication` を実行し、合成3文字列だけで読み資料の完成前の非公開と、書込み・配置の失敗後に部分資料を残さないことを確認する。実際のゲート本文も一回限りの読みも使わない。
+
 ## Constraints
 
 Check 489 は `find_quote_retractions.py --self-test-sources` の一時mbox11対照も実行する。引用元が複数あるときに最古の1通だけへ縮め、別の会話の撤回を失う退行を止める。
