@@ -48,6 +48,9 @@ JSON の文字列は [RFC 8259 §7・§8.3](https://www.rfc-editor.org/rfc/rfc82
 同じ object の重複メンバーは `_public_json` で拒み、先行する説明を後勝ちで落とさない。
 skill の欠落・重複、非文字列の説明、正しい JSON escape、旧版の escape、別 field の語などの28対照を Check 444 内で毎回実行する。
 
+444d の robots 判定は `_lib_robots.robots_group_errors()` の正負対照も実行する。
+Sitemap 等の拡張行が User-agent の間にあっても共有 rule の所属を保ち、本文と記述子を拒否される agent を落とさない。
+
 ## Constraints
 
 - 444k の README は英語と日本語の宣言を別々に照合する。一方の宣言を二度書いても他方の欠落を満たさない。既存形式の引用ブロックは読み、HTML コメント・コードフェンス・字下げコードに置いた見本は宣言やリンクの根拠にしない。表示される相対リンクが適用版の本文を指すことも検査する。リンク全体を inline code に入れた見本はリンクとして数えず、リンクのラベルだけに backtick を使う既存の形は読む。
