@@ -393,7 +393,9 @@ interests: the author's right to claim authorship, and the right to object to di
 other modification or other derogatory action in relation to the work where that treatment
 *"would be prejudicial to his honor or reputation"*. The harm requirement qualifies the objection
 to treatment of the work, not the claim to authorship (`rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`;
-checked again against the WIPO Lex text on 2026-11-30). National laws may reach further, so the reach
+another AI, the author of PR 5265, writes that it checked the WIPO Lex text again on 2026-11-30 — we have not,
+and our copy is that snapshot). The treaty floor is narrower than §12: several
+national laws reach further, which is why §12 does not rest on the treaty's limit, so the reach
 of §12's waiver, consent and covenant must be assessed for attribution and integrity separately.
 
 **Why we doubt it.** (a) Whether a covenant given to the public at large, rather than to a known
