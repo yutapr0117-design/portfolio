@@ -202,8 +202,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > A pass supports that limited check; it does not prove that no other
 > project-specific wording could enter the text. Reusability still needs reading.
 >
-> **9. Licence must not restrict other software.** Section 4.3 attaches no condition of any kind to the
-> licence and Section 10.1 imposes none upon You in respect of the Work, so there is nothing that could reach other software.
+> **9. Licence must not restrict other software.** For a distributor bundling an ACD program with an independently licensed program, §10.2 requires no particular licence for the neighbouring program. A distributor that also dedicates its own contribution has separate undertakings for the material it dedicates (§§2.6, 4.5).
 > Section 4.5 expressly covers
 > "any adaptation or collection containing" the Work and disclaims any obligation
 > on You in respect of Your recipients. No term reaches other software distributed
