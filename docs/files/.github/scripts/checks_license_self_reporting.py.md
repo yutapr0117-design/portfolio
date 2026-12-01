@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_self_reporting.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-09
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / LICENSES/BLIND-SPOTS.md
 ---
 
@@ -55,6 +55,8 @@ advisory (800) を越えた。**圧縮で誤魔化さず、いま触っている
 - face (u) は分類の集計だけでなく、仕分け表の ID と見出しの範囲の対応を `_lib_dossier.triage_identity_misses` で検査する。同じ件数を保った ID の重複・欠落や別分類への誤配置を、網羅したことにしない。
 
 - face (g) の REVIEWERS の worked entries・adverse facts・imprecisions と、READY-TO-SUBMIT の不利な事実・errata は、同じ形の申告を全出現で照合する。先頭だけ合う状態では、後の矛盾した申告を成功にしない。
+
+- face (s) は Check 463 の実際の要件一覧を構文木から数える。単一引用符の項目や同じ行の複数項目を落とさず、説明文の見本を数えない。導出不能・実装欠落も失敗とし、22 の合成対照を実行する。機械検査の項目数を照合するもので、OSI 要件の網羅性や回答内容の適切さを認定しない。
 
 - face (k) は HTTP(S) URL の path・query・fragment を `#N` / `E<n>` の名前空間から除く。法令の `#205` アンカーを PR 番号と誤認して出典リンクを拒まないため。Markdown のリンク表示ラベルと URL の外の参照は検査し続け、Check 489 の正負例で両側を確認する。
 - **面を足したら docstring inventory と `# ── 460.` の説明の両方を更新する**（Check 45）
