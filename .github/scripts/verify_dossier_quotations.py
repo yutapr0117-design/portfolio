@@ -450,6 +450,19 @@ def present(quote, blob):
     return False
 
 
+def source_date_context(lines, line_number):
+    """所属する節と親の導入から年月候補を取る。逐語の本文内の年月は出典日付としない。"""
+    from _lib_quote_context import context
+    text = paragraph_text(context(lines, line_number))
+    kept = []
+    for line in text.split("\n"):
+        characters = list(line)
+        for match in quote_occurrences(line, minlen=0, maxlen=100000):
+            characters[match.start():match.end()] = " " * (match.end() - match.start())
+        kept.append("".join(characters))
+    return " ".join(kept)
+
+
 def needed_months(missing, root="."):
     """未確認の引用の近傍にある日付から、取得すべき月を導出する。
 
@@ -469,14 +482,7 @@ def needed_months(missing, root="."):
                 lines = open(f"{root}/LICENSES/{fname}", encoding="utf-8").read().split("\n")
             except OSError:
                 continue
-            i = int(ln)
-            # 直上の見出しまで遡る（節の中の日付は、その節の引用すべてに効く）。
-            start = 0
-            for j in range(min(i, len(lines)) - 1, -1, -1):
-                if lines[j].startswith("#"):
-                    start = j
-                    break
-            ctx = " ".join(lines[start:i + 3])
+            ctx = source_date_context(lines, int(ln))
             for y, mm in re.findall(r"(?<!\d)((?:19|20)\d\d)-(\d\d)(?!\d)", ctx):
                 if 1 <= int(mm) <= 12:
                     need[(y, MONTHS[int(mm) - 1])] += 1
@@ -487,7 +493,7 @@ def needed_years(missing, root="."):
     """年しか書かれていない引用のために、その年の全月を候補にする。
 
     **月が導出できないのは引用の欠陥ではなく、我々の書き方の性質である。**
-    節に `YYYY` しか無ければ、その年の 12 か月を候補に入れる。
+    所属する節と親節の導入に `YYYY` しか無ければ、その年の 12 か月を候補に入れる。
     """
     need = collections.Counter()
     for locs in missing.values():
@@ -497,13 +503,7 @@ def needed_years(missing, root="."):
                 lines = open(f"{root}/LICENSES/{fname}", encoding="utf-8").read().split("\n")
             except OSError:
                 continue
-            i = int(ln)
-            start = 0
-            for j in range(min(i, len(lines)) - 1, -1, -1):
-                if lines[j].startswith("#"):
-                    start = j
-                    break
-            ctx = " ".join(lines[start:i + 3])
+            ctx = source_date_context(lines, int(ln))
             for y in set(re.findall(r"\b((?:19|20)\d\d)\b", ctx)):
                 for m in MONTHS:
                     need[(y, m)] += 1
