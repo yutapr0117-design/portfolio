@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-license-rationale.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSE
 ---
 
@@ -37,6 +37,7 @@ definitive requirement に置く。したがって**根拠文書が無いライ�
 
 ## Constraints
 
+- §5.1 の管理団体の説明では、報酬を放棄する範囲・承継拘束と、適用時に誰が権利を持つかを分ける。JASRAC の信託と管理除外の根拠は §9 の公式約款へ結び、単独著作者というだけで信託済みの権利も処理できるとはしない。
 - **Check 436** の走査対象に入るため、承認ゲート型の defer 理由を書けない（**承認ゲートではない**運用のため）。
   本書が「提出は人間しか行えない」と書くのは*作業主体*の記述であって、待ちの状態を作るものではない。
 - 出典 URL は §9 に集約する。主張の根拠が辿れない状態にしない。
