@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.3-CHANGELIST.md (1.2 からの全変更・確定�
 
 ## What
 
-**ACD-1.3 の確定テキスト（2026-10-25 凍結）で、このリポジトリに適用している版。** 冒頭は FROZEN TEXT / NOT SUBMITTED FOR APPROVAL と述べ、`FROZEN.md` が sha256 で pin する（Check 453）。**次版の作業場は `ACD-1.4-DRAFT.txt`。**
+**ACD-1.3 は 2026-10-25 に凍結・適用された版。** 凍結した本文のハッシュは [FROZEN.md](../../../LICENSES/FROZEN.md) で確認できる。現在の適用宣言は [ルートの LICENSE](../../../LICENSE) にあり、2026-11-23 に ACD-1.4 へ切り替わった。
 
 ## Why
 
@@ -21,7 +21,7 @@ canonical-ref: LICENSES/ACD-1.3-CHANGELIST.md (1.2 からの全変更・確定�
 
 ## Constraints
 
-- **本文は 1 byte も変えない**（Check 453）。欠陥は `ACD-1.4-DRAFT.txt` で直し、errata に記録する。
+- **本文は 1 byte も変えない**（Check 453）。欠陥は errata に版と条番号を記録する。後継草案とその変更条件は [1.5 の審査手順](../../../LICENSES/ACD-1.5-GATE.md) にある。
 - 純 ASCII。
 
 ## Change impact
@@ -31,4 +31,4 @@ canonical-ref: LICENSES/ACD-1.3-CHANGELIST.md (1.2 からの全変更・確定�
 
 ## Audience-specific notes
 
-- **審査者向け**: `license-discuss` で議論の対象として投稿したのは 1.0（凍結のまま）。このリポジトリが適用しているのは 1.3。
+- **審査者向け**: `license-discuss` で議論の対象として投稿したのは 1.0（凍結のまま）。本申請の候補版は [申請資料の SUBMISSION-TARGET](../../../LICENSES/ACD-1.0.submission.md) に記録されている。
