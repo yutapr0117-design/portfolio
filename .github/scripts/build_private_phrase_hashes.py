@@ -21,6 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from _lib_rounds_inventory import is_inventory
 from verify_dossier_quotations import load_sources
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,7 +60,10 @@ def scanned_files(root: Path) -> list[str]:
     tracked = subprocess.run(["git", "ls-files", "-z"], cwd=root, check=True, text=True, capture_output=True).stdout.split("\0")
     selected = []
     for f in tracked:
-        if not f or f == HASHES or (f.startswith("LICENSES/rounds/") and "offlist" not in f):
+        if not f or f == HASHES:
+            continue
+        # 在庫表は我々の記録で、公開リストの原文ではない。そこへ戻った私信も見る。
+        if f.startswith("LICENSES/rounds/") and "offlist" not in f and not is_inventory(f.removeprefix("LICENSES/rounds/")):
             continue
         if not f.endswith(TEXT):
             # 拡張子だけで mjs/CSS/XML/無拡張子等の公開テキストを落とさない。

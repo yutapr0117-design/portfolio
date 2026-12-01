@@ -12,7 +12,7 @@ import build_private_phrase_hashes as scan
 
 
 def private_scan_selftest_errors() -> list[str]:
-    """28対象 + 3登録対照。実hash一覧・私信・公開アーカイブを読まない。"""
+    """32対象 + 3登録対照。実hash一覧・私信・公開アーカイブを読まない。"""
     phrase = "cedar orchard amber lantern cobalt pebble meadow falcon"
     key = scan.phrase_key(phrase.split())
     data = phrase.encode("utf-8")
@@ -26,6 +26,10 @@ def private_scan_selftest_errors() -> list[str]:
         ("LICENSES/rounds/public.futureformat", data, False),
         ("LICENSES/rounds/offlist-stub.md", data, True),
         ("LICENSES/rounds/offlist-stub.futureformat", data, True),
+        ("LICENSES/rounds/README.md", data, True),
+        ("LICENSES/rounds/INVENTORY-1999-2012.md", data, True),
+        ("LICENSES/rounds/INVENTORY-2013-2019.md", data, True),
+        ("LICENSES/rounds/INVENTORY-2020-onward.md", data, True),
         (scan.HASHES, data, False), ("untracked.md", data, False),
         ("nul.binary", b"\0\n" + data, False), ("invalid.binary", b"\xff\n" + data, False),
         ("legacy-invalid.md", b"\xff\n" + data, True), ("legacy-nul.md", b"\0\n" + data, True),

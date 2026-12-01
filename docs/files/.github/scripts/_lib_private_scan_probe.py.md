@@ -1,13 +1,13 @@
 ---
 file: .github/scripts/_lib_private_scan_probe.py
 audience: ai, human, 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/build_private_phrase_hashes.py / .github/scripts/checks_license_references.py
 ---
 
 ## What
 
-`private_scan_selftest_errors()` は、Check 492 の対象選択と登録時の除外を28対象・3登録対照で確かめる。
+`private_scan_selftest_errors()` は、Check 492 の対象選択と登録時の除外を32対象・3登録対照で確かめる。
 
 ## Why
 
@@ -15,7 +15,7 @@ canonical-ref: .github/scripts/build_private_phrase_hashes.py / .github/scripts/
 
 ## How
 
-架空の8語からhashを作り、一時Gitに既知7形式、追加9形式、未知のUTF-8、public/offlist、一覧自身、未追跡、NUL・不正byteを配置する。登録側も一時一覧だけを使い、既存treeと公開原文の除外、新しい語句の登録を確かめる。
+架空の8語からhashを作り、一時Gitに既知7形式、追加9形式、未知のUTF-8、public/offlist、在庫のREADMEと3分冊、一覧自身、未追跡、NUL・不正byteを配置する。登録側も一時一覧だけを使い、既存treeと公開原文の除外、新しい語句の登録を確かめる。
 
 ## Constraints
 
