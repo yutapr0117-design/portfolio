@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVISION-PROTOCOL.md
 audience: 次のセッションの実装者（一次読者） / OSI license-discuss・license-review の参加者（§0 の英文）
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/FROZEN.md (凍結と venue の単一ソース) / LICENSES/ACD-1.0.discussion-log.md (指摘の記録) / LICENSES/ACD-1.0.errata.md (既知の欠陥)
 ---
 
@@ -138,8 +138,11 @@ courtesy — a discussion whose subject changes underneath it is not a review of
 （`rounds/2026-09-15-offlist-nick-vidal-round3-sent.txt`）。**したがって (a) の中身は、
 答えが来る前に決まっていなければならない。これは「待ち」ではなく、いま手を動かせる作業である。**
 
-**素直な読みの下で守るべき境界は 1 つ**: *"an AI has been responsible for **all or most of a
-message**"* に当たらないこと ——**つまり、リストへ送る文面の*語*を、人間が書く。**
+**通知は 2 つの条件を述べる。** 著者が慎重にレビューしていない AI 生成投稿を認めず、
+*"an AI has been responsible for **all or most of a
+message**"* と疑われる投稿は拒否するとしている。**人間が送信・確認したことだけで、
+大半が AI 生成の投稿を許容するとは読まない。** このリポジトリでは、リストへ送る文面の*語*を
+人間が書く運用を保つ。下の資料の形態によって通知の適用を免れるとは前提にしない。
 
 | 面 | 素直な読みの下で許される | 許されない | 根拠 |
 |---|---|---|---|
@@ -147,11 +150,13 @@ message**"* に当たらないこと ——**つまり、リストへ送る文�
 | **外国語としての推敲・翻訳** | **許される** | — | **通知が *"appropriate"* と明示**（2026-09-09） |
 | **legalese の読解・論点の整理** | **許される** | — | 同上（*"organize one's thoughts"*） |
 | **測定・数値の算出とその提示の整理** | **許される**（2026-09-15 の返信が実際にこの形で、最終段落で開示している）| 測定を口実に文面ごと起草すること | 通知の区別（*assisting* 対 *independently generating*）|
-| **ライセンス本文そのもの** | **既に開示済みで、これは "message" ではない** | 開示を薄めること | §E.1 / B14 の禁止 1 |
-| **添付する資料（比較・逐条・測定）** | **message ではない**（process ページは本文でなく添付を求めている）| 添付を口実に本文を長くすること | process ページ |
+| **ライセンス本文そのもの** | 公式手順に従い単純テキストを添付し、起草経緯の開示を保つ。**添付だから AI 投稿方針の外にあるとは確認されていない** | 開示を薄めること、添付形式だけで免除と判断すること | process ページのライセンス写しの要件 / AI 通知 / §E.1 |
+| **添付する資料（比較・逐条・測定）** | 必要な比較・根拠を提示する。**process ページはこれら全てを添付にするとは指定せず、AI 通知にも添付物一般の免除は無い** | AI が書いた投稿を添付へ移して方針を満たしたと扱うこと | process ページの追加情報・比較要件 / AI 通知 |
 
-**⚠ 検証可能性が唯一の弱点である。**「自分で書いた」は外から確かめられない。
-**唯一の安価な形は、1 通ごとに何を AI にさせたかを本文で述べること** ——
+**2026-12-01 訂正: 添付形式と起草経緯の開示は、投稿方針への適合や受付を確約しない。**
+[通知](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2026-September/006256.html)は、自律参加とライセンス起草の実証にも言及している。
+「自分で書いた」という自己申告だけでも、対象範囲の未確認は解消しない。
+**1 通ごとに何を AI にさせたかを本文で述べる**という開示は続ける ——
 **2026-09-15 の返信が実際にそうしている**（*"I used AI to organize the measurement data that forms
 the basis of this response, I wrote everything else myself"*）。**これを毎回やる。**
 
