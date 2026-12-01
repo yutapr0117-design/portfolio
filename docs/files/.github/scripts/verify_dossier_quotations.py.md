@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_dossier_quotations.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/AUDIT-LEDGER.md (結果の台帳) / LICENSES/rounds/README.md (一次資料の保存規約)
 ---
 
@@ -31,7 +31,7 @@ python3 .github/scripts/verify_dossier_quotations.py --fetch   # 不足月を導
 取得先は `$DOSSIER_ARCHIVE_CACHE`（既定 `/tmp/arc`）。**不足月は、未確認の引用の近傍にある
 日付から導出する** —— 全月を取りに行かない。
 
-未確認の引用のうち、断片の先頭か末尾の 5 語以上が原文に在るものは別の一覧に出る（`near_misses()`）。語を落とした誤引用はここに現れ、話者名の分類に頼らない。cache に欠けがあると実行の冒頭に警告が出る（月の途中で取った file と、最新の file より後の終わった月）。
+未確認の引用のうち、断片の先頭か末尾の 5 語以上が原文に在るものは別の一覧に出る（`near_misses()`）。語を落とした誤引用はここに現れ、話者名の分類に頼らない。通常の引用照合では、月末前の mtime を持つ写しと、最新の写しより後の終わった月を冒頭の警告に出す。英語の月名と 2 桁の月を同じ年月として読み、`review` / `license-review`、`discuss` / `license-discuss` はそれぞれ同じリストとして最新月を求める。任意名や不正な年月の `.txt` も引用の照合には使うが、ファイル名から年月を読めないものは「鮮度未評価」と出す。本文の日付から取得範囲を推定せず、mtime だけで全通の取得を証明しない。
 
 `DOSSIER_EXTRA_SOURCES` に `:` 区切りの dir を渡すと、OSI のサイトやイベント頁の取得物も照合先になる。HTML のタグを落として読む。
 
@@ -45,6 +45,8 @@ python3 .github/scripts/verify_dossier_quotations.py --fetch   # 不足月を導
 - **`--rounds [FILE ...]`（2026-11-11）**: `LICENSES/rounds/` の各通（mbox の From 行で分けた 1 通ずつ）が、アーカイブの写しに逐語で在るかを当てる。通ごとに「全文 / 切った / 一致しない」を数え、切った通のうち直後のアーカイブが引用の始まり（`On … wrote` / `X wrote:` / `-----Original Message-----` / `>` / Outlook の区切り）でないものは、ヘッダが述べる切り方かを人が読めるよう、続きの 45 字を出す。私信の stub とサイトの取得物は当てない。新しい rounds を足した PR は、その file を引数に渡せば数秒で当たる（2026-11-11 の全数: 520 通・全文 456・切った 64・一致しない 0）
 
 ## Constraints
+
+- Check 489 の `_selftest_cache_freshness.py` は、同一の保存済み Maffulli 氏の本文を一時 cache へ写し、名前と合成 mtime だけを変えた 8 対照を実 CLI まで通す。英語月・数字月・別名混在・任意名・不正月で警告が適切に出ること、引用 1 件の一致と入力 bytes / mtime の不変を確かめる。正式な取得・読了・全月の再照合を実施したという意味ではない。
 
 - `paragraph_quotes(..., positions=True)` は引用の開始位置を保持する。履歴の帰属を照合する側は、同文の最初の出現を `find` して日付・版を取り違えない。
 
