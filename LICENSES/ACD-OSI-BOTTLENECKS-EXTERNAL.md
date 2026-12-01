@@ -339,7 +339,7 @@ are not present."* **この 1 文を落としてはならない。**
 
 **2026-11-15 に足した（6 つ目）—— 2003 年の委員長は、沈黙を賛否のどちらにも読まず、明示の言葉を求めた（`review-readings-3.md` §1.307）。** Russell Nelson 氏 2003-09-26 *"Maybe it's because it's obviously open source, but as committee members, I'd like to hear it explicitly from your mouths (or keyboards rather) to report back to the board."* その後の 1 通の賛成で承認を勧めた。**逆側**: 短い修正 BSD 型の提出で、委員長が自ら中身を説明していた。長く新しい形の ACD に同じ運びは期待できない（上の Chestek 氏 2020）。
 
-**2026-11-15 に足した（7 つ目）—— 「承認されたら使う」という表明を並べた提出も、使用を制限する条件で止まった（`review-readings.md` §1.174・portfolio-2f）。** Educational Community License の提出文（2004-06-07）は *"Other universities and projects have indicated their interest in using the license if it receives OSI certification."* と書いたが、当時の委員長 Russell Nelson 氏は 2004-08-30 に *"We don't approve licenses that put restrictions on use."* と返し、止めた（承認は 2007 年）。ACD には関心の表明そのものが無い（窓口は `.github/ISSUE_TEMPLATE/acd-use.yml`）。**逆側**: 表明は承認の十分条件ではなかった、という記録でもある。ECL を止めたのは使用の制限で、ACD はそれを持たない（§10.1）。
+**2026-11-15 に足した（7 つ目）—— 「承認されたら使う」という表明を並べた提出も、使用を制限する条件で止まった（`review-readings.md` §1.174・portfolio-2f）。** Educational Community License の提出文（2004-06-07）は [*"Other universities and projects have indicated their interest in using the license if it receives OSI certification."*](rounds/2004-to-2009-license-lists-ecl-and-committee-report-december-2009-observed.txt#L109-L111)（提出者は必要なら機関からの書簡やメールを示せると申し出た。このメールは Sakai と OSPI を代表する提出者の説明で、関心を示した各機関から直接届いた表明ではない） と書いたが、当時の委員長 Russell Nelson 氏は 2004-08-30 に *"We don't approve licenses that put restrictions on use."* と返し、止めた（承認は 2007 年）。ACD には関心の表明そのものが無い（窓口は `.github/ISSUE_TEMPLATE/acd-use.yml`）。**逆側**: 表明は承認の十分条件ではなかった、という記録でもある。ECL を止めたのは使用の制限で、ACD はそれを持たない（§10.1）。
 
 ### 🔴 2026-09-13 追記 —— 理事会は B2 に、否決ではない帰結を用意している
 
