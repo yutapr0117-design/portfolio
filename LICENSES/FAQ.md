@@ -23,6 +23,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A1. 自分の作品に使ってよいか
 
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `reusableByAnyone.value` を読むとき、true は誰でもこの文書を採用できるという意味である。社内のファイルにこの値があっても、従業員が会社の著作権を処分できるという証拠にはならない。§16.3 は適用者が自ら権利を持つ、または持つ可能性のある素材を対象とする。
+
 > **English:** Yes, without asking, if you hold rights in it. Section 16.3 says that the
 > Dedication may be applied by anyone, *"to any material in which they hold or may hold rights
 > of their own"*, without permission from, notice to, or any relationship with its authors.
