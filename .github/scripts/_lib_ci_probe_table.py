@@ -149,4 +149,5 @@ def tools489(draft_version: str) -> tuple:
         (["find_quote_retractions.py", "--self-test-voices"], r"self-test-voices: 10/10 passed"),
         (["measure_list_verbosity.py", "--self-test-voices"], r"self-test-voices: 9/9 passed"),
         (["prepare_gate_reading.py", "--argument-self-test"], r"argument-self-test: 28/28 passed"),
+        (["_selftest_writer_arguments.py", "--self-test"], r"writer argument self-test: 64 / 64 passed"),
     )

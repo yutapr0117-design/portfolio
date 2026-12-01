@@ -23,6 +23,8 @@ errata の件数 (against・REVIEWERS・READY-TO-SUBMIT・errata 冒頭の英語
 """
 from __future__ import annotations
 
+import argparse
+
 import datetime
 import re
 import subprocess
@@ -160,12 +162,16 @@ def defects_sites() -> list[dict]:
 
 
 def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--apply", action="store_true", help="実測から導ける件数を書き換える")
+    try:
+        options = parser.parse_args(argv)
+    except SystemExit as exc:
+        return int(exc.code)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
-    if "-h" in argv or "--help" in argv:
-        print(__doc__)
-        return 0
     try:
         # 宣言済み分冊の欠落を helper が空として読む前に、writer の必須入力を確かめる。
         from _lib_dossier import AGAINST_FILES, ERRATA_FILES
@@ -193,7 +199,7 @@ def main(argv: list[str]) -> int:
         print(f"手で足す: errata 冒頭が閉じていない {e} を一覧の後で名指していない (Check 460 (v)・状態の句は人が書く)")
     for s in diff:
         print(f"{s['path'].relative_to(ROOT)}:{s['line']}  {s['what']}: {s['old']} -> {s['new']}")
-    if "--apply" in argv and diff:
+    if options.apply and diff:
         print(f"書き換えた: {apply_sites(diff)} か所 (照らした {len(sites)} か所)。STATUS.md も件数を写すので "
               "`npm run status` を回し、最後に verify で Check 460 / 468 / 498 を確かめる")
         return 0

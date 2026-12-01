@@ -40,6 +40,8 @@ SPDX の照合用タグは、別の表記を同じライセンスと識別する
 from __future__ import annotations
 
 import hashlib
+import argparse
+
 import re
 import sys
 from pathlib import Path
@@ -57,16 +59,13 @@ ROOT = Path(__file__).resolve().parents[2]
 # **版は引数で選ぶ (2026-11-01・portfolio-25 の依頼)**: `--version 1.3` で LICENSES/ACD-1.3.txt から
 # LICENSES/ACD-1.3.spdx.xml を作る。既定は 1.0 (凍結された提出物・Check 453 が pin) で、
 # 1.0 の出力は 1 byte も変わらないこと (Check 445a / 453) を保ったまま、出す版の XML を作れるようにする。
-def _version_from_argv() -> str:
-    if "--version" in sys.argv:
-        v = sys.argv[sys.argv.index("--version") + 1]
-        if not re.fullmatch(r"\d+\.\d+", v):
-            raise SystemExit(f"ERROR: --version は N.M の形で渡す (got {v!r})")
-        return v
-    return "1.0"
+def version_number(value: str) -> str:
+    if not re.fullmatch(r"\d+\.\d+", value):
+        raise argparse.ArgumentTypeError("--version は N.M の形で指定する")
+    return value
 
 
-VERSION = _version_from_argv()
+VERSION = "1.0"
 SRC = ROOT / "LICENSES" / f"ACD-{VERSION}.txt"
 OUT = ROOT / "LICENSES" / f"ACD-{VERSION}.spdx.xml"
 LICENSE_DECL = ROOT / "LICENSE"
@@ -382,6 +381,19 @@ def frozen_output_problems(xml: str) -> list[str]:
 
 
 def main() -> int:
+    global VERSION, SRC, OUT
+    argv = sys.argv[1:]
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--version", type=version_number, default="1.0", help="生成又は照合する版")
+    parser.add_argument("--check", action="store_true", help="書き換えず同期を照合する")
+    try:
+        options = parser.parse_args(argv)
+    except SystemExit as exc:
+        return int(exc.code)
+    VERSION = options.version
+    SRC = ROOT / "LICENSES" / f"ACD-{VERSION}.txt"
+    OUT = ROOT / "LICENSES" / f"ACD-{VERSION}.spdx.xml"
     if "--identity-self-test" in sys.argv:
         import doctest
         result = doctest.testmod()
@@ -397,7 +409,7 @@ def main() -> int:
         print("STOP: " + "; ".join(bad))
         return 1
     changed = not OUT.exists() or OUT.read_bytes() != xml.encode("utf-8")
-    if "--check" in sys.argv:
+    if options.check:
         if changed:
             print(f"ERROR: {OUT.relative_to(ROOT)} が本文と同期していない — "
                   f"`python3 .github/scripts/generate_spdx_license_xml.py --version {VERSION}`")

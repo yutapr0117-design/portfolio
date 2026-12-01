@@ -11,6 +11,8 @@ opensource.org は一括取得で Cloudflare に遮断された実害がある�
 """
 from __future__ import annotations
 
+import argparse
+
 import datetime
 import hashlib
 from html.parser import HTMLParser
@@ -156,8 +158,16 @@ def expected_missing_archive(name: str, status: int, now: datetime.datetime, pre
 
 
 def main() -> int:
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    root = pathlib.Path(args[0]) if args else pathlib.Path.home() / "osi-fetch" / "watch"
+    argv = sys.argv[1:]
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("destination", nargs="?", type=pathlib.Path, help="取得した写しの保存先")
+    parser.add_argument("--to-cache", action="store_true", help="月次原文をcensusの写しにも置く")
+    try:
+        options = parser.parse_args(argv)
+    except SystemExit as exc:
+        return int(exc.code)
+    root = options.destination if options.destination is not None else pathlib.Path.home() / "osi-fetch" / "watch"
     now = datetime.datetime.now(JST)
     day = root / now.strftime("%Y-%m-%d")
     day.mkdir(parents=True, exist_ok=True)
@@ -196,7 +206,7 @@ def main() -> int:
     if pending:
         print("今月のアーカイブは未取得 (最初の投稿前の404の可能性・投稿が無い証拠にはしない):", pending)
     (day / "summary.json").write_text(json.dumps(current, ensure_ascii=False, indent=1), encoding="utf-8")
-    if "--to-cache" in sys.argv:
+    if options.to_cache:
         # census の写し (DOSSIER_ARCHIVE_CACHE・既定 ~/osi-archive-cache) へ、今月と先月の両リストを写しの名前で置く
         #   (2026-11-16・提出のゲート 6c の「写しを提出の日に取り直す」: 未読 0 は写しの上の数で、写しは 10 月までだった)
         import os
