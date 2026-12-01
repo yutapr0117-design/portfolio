@@ -1,7 +1,7 @@
 ---
 file: LICENSES/rounds/2026-11-16-us-ucc-vara-and-eu-trademark-snapshot.txt
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 ---
 
@@ -24,7 +24,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## Constraints
 
-写しは道具を通ったもので、片と片の間に語が無いとは保証しない。UCC は物品の売買の法で、無償の公のライセンスにそもそも当たるかは決まっていない（当たる場合に ACD の §13 が要件を満たす、という読みに使う）。どの法源も ACD を扱っていない。
+写しは道具を通ったもので、片と片の間に語が無いとは保証しない。UCC は物品の売買の法で、無償の公のライセンスにそもそも当たるかは決まっていない。モデル法に対応する語があることだけで、適用州法が ACD の保証排除を認めるとは結論しない（消費者取引の強行的な保証保護は FAQ A24・THIRD §18.4 参照）。どの法源も ACD を扱っていない。
 
 ## Change impact
 
