@@ -549,6 +549,7 @@ def run(ctx):
         (["measure_list_verbosity.py", "--self-test-density"], r"density self-test: 6 passed / 6"),
         (["_lib_sentence_occurrences.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["_lib_dossier.py", "--self-test-draft-quotes"], r"self-test: 119/119 draft quote checks passed"),
+        (["checks_license_corpus.py", "--self-test-public-equivalent"], r"public-equivalent self-test: [1-9]\d* passed"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["_selftest_signed_quotes.py"], r"signed quotes self-test: 17 / 17 passed"),
         (["_selftest_private_hash_compat.py"], r"private hash compatibility self-test: 18 / 18 passed"),
