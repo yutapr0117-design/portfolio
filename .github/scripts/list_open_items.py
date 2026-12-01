@@ -41,6 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib_dossier import against_text, errata_text  # noqa: E402
+from _lib_errata_closure import closure_matches
 from errata_faces import checked_output  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -283,7 +284,7 @@ def _self_audit_items(st: str) -> list[tuple[str, str, str, str]]:
     for i, h in enumerate(heads):
         end = re.search(r"^#{2,3} (?!⚠)", st[h.end():], re.M)
         body = st[h.end(): h.end() + end.start()] if end else st[h.end():]
-        if re.search(r"\*\*\d+\.\d+ 草案で閉じた（", body):  # どの版で閉じた印も (errata・prepare_version_freeze と同じ形・1c)
+        if closure_matches(r"\*\*\d+\.\d+ 草案で閉じた（", body):  # どの版で閉じた印も (errata・prepare_version_freeze と同じ形・1c)
             continue
         state = "起草の外" if "**起草では閉じない**" in body else "未閉"
         out.append(("SELF-AUDIT 🔴", state, h.group(1)[:110], "1c"))

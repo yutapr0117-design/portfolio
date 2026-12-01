@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_self_reporting.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-09
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / LICENSES/BLIND-SPOTS.md
 ---
 
@@ -55,6 +55,8 @@ advisory (800) を越えた。**圧縮で誤魔化さず、いま触っている
 - face (u) は分類の集計だけでなく、仕分け表の ID と見出しの範囲の対応を `_lib_dossier.triage_identity_misses` で検査する。同じ件数を保った ID の重複・欠落や別分類への誤配置を、網羅したことにしない。
 
 - face (g) の REVIEWERS の worked entries・adverse facts・imprecisions と、READY-TO-SUBMIT の不利な事実・errata は、同じ形の申告を全出現で照合する。先頭だけ合う状態では、後の矛盾した申告を成功にしない。
+
+460(v) の閉鎖済み E-ID は `_lib_errata_closure.closure_matches` で導く。既存の第 4・第 5 列と日英の印の形式を保ち、`not closed in 1.5` や「草案で閉じたとは言えない」を肯定の閉鎖根拠にしない。ヘッダーの件数・ID と未閉鎖 ID の照合は続ける。通常の整合検査の Check 489 は、一時資料を実際の 460(v) に渡す旧判定／修正後判定の対照も実行する。
 
 - face (k) は HTTP(S) URL の path・query・fragment を `#N` / `E<n>` の名前空間から除く。法令の `#205` アンカーを PR 番号と誤認して出典リンクを拒まないため。Markdown のリンク表示ラベルと URL の外の参照は検査し続け、Check 489 の正負例で両側を確認する。
 - **面を足したら docstring inventory と `# ── 460.` の説明の両方を更新する**（Check 45）

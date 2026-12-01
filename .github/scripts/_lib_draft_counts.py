@@ -8,6 +8,7 @@
 """
 import re
 from pathlib import Path
+from _lib_errata_closure import closure_matches
 
 from _lib_clause_map import read_clause_map
 
@@ -672,7 +673,7 @@ def errata_list_mismatch(pre: str, ver: str, errata: Path) -> list[str]:
     from _lib_dossier import errata_text
     for ln in errata_text(errata.parent).splitlines():
         m = re.match(r"\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|", ln)
-        if m and (ver + " 草案で閉じた") in ln:
+        if m and closure_matches(re.escape(ver + " 草案で閉じた"), ln):
             closed.add(m.group(1))
     bad = []
     miss = sorted(closed - listed, key=lambda e: int(e[1:]))
