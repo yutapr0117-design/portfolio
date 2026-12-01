@@ -555,8 +555,7 @@ def main(argv: list[str]) -> int:
         rows = coverage(A, B, bullets)
         n = {lv: sum(1 for r in rows if r[2] == lv) for lv in ("quote", "named", "none")}
         print(f"Coverage: {len(rows)} hunks in added, removed or changed parts of {pb.name} against {pa.name}: {n['quote']} covered by a quote in a "
-              f"bullet that names the clause, {n['named']} in a clause a bullet names but not by its quotes (described in other "
-              f"words), {n['none']} in a clause no bullet names.")
+              f"bullet that names the clause, {n['named']} in a clause a bullet names without a matching quote (check whether the bullet describes this hunk), {n['none']} in a clause no bullet names.")
         for key, show, lv, hit in rows:
             if lv != "quote" or "--all" in argv:
                 print(f"  [{lv}] {label(key)}: {show}  <-  {hit or '-'}")
