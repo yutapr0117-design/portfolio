@@ -350,7 +350,11 @@ def main(argv: list[str]) -> int:
         return 1 if n["none"] else 0
     changed_only = "--changed-only" in argv
     context = int(argv[argv.index("--context") + 1]) if "--context" in argv else None
-    args = [a for a in argv if not a.startswith("--") and not (context is not None and a == str(context))]
+    positional = list(argv)
+    if context is not None:
+        i = positional.index("--context")
+        del positional[i:i + 2]
+    args = [a for a in positional if not a.startswith("--")]
     if len(args) != 2 or "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0 if ("-h" in argv or "--help" in argv) else 2
