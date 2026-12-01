@@ -218,12 +218,12 @@ def partition_selftest_errors_476b():
         ("fenced-only", "~~~\n" + valid + "~~~\n", None),
         ("borrow-next-section", heading + "\n## 1.134 別の節\n" + header + "".join(rows), None),
     ]
-    errors = []
+    failures = []
     for name, text, expected in cases:
         counts, problems = partition_counts_476b(text)
         if (expected is None and not problems) or (expected is not None and (problems or counts != expected)):
-            errors.append(f"分割表の合成対照 {name}: {counts}, {problems}")
-    return errors
+            failures.append(f"分割表の合成対照 {name}: {counts}, {problems}")
+    return failures
 
 def run(ctx):
     ROOT = ctx.ROOT
