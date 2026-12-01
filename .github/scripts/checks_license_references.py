@@ -246,7 +246,6 @@ def run(ctx):
     _probe_n493, _probe_bad493 = issue_template_examples()
     if _probe_bad493:
         _bad493.append(f"template query の自己対照 {_probe_n493} 条件が壊れた: {_probe_bad493}")
-    # (束ねで合流: 5850) 解決した template の form schema も読む。URL 解決 (5468) と schema (5850) は別の欠陥。
     for _t in sorted(_forms493.glob("*.yml")):
         _bad493 += [f"{_t.name}: {_why}" for _why in issue_form_problems(_t.read_text(encoding="utf-8"))]
     _bad493 += issue_form_regressions()
