@@ -34,7 +34,7 @@ Check inventory (kept in sync with the `# \u2500\u2500 N.` sections in run() bel
        the class cannot be silently reintroduced. (BLOCKING)
   385. checks_*.py bare warnings/errors append bindings: inspect each call with AST and
        Python's compiler symbol tables. A local list or parameter in a helper is not a missing
-       ctx unpack in run(ctx); a sibling function's unpack or a docstring example cannot bind
+       ctx unpack in run(ctx); a sibling function's local unpack or a docstring example cannot bind
        the name used by run(ctx). Global/imported names and closures follow lexical scope.
        This prevents scope-related false results in ACD checks while retaining the missing-name
        guard introduced after Check 68 crashed on its error path. Source is never executed.
@@ -135,6 +135,18 @@ def list_binding_errors_385(source, filename="<checks-module>"):
     except (SyntaxError, ValueError, RecursionError) as exc:
         return [f"parse: cannot inspect lexical bindings: {exc}"]
 
+    tables, pending = [], [module]
+    while pending:
+        table = pending.pop()
+        tables.append(table)
+        pending.extend(table.get_children())
+    global_bindings = {
+        symbol.get_name()
+        for table in tables for symbol in table.get_symbols()
+        if (table is module or symbol.is_global())
+        and (symbol.is_assigned() or symbol.is_imported() or symbol.is_namespace())
+    }
+
     def has_binding(table, name):
         try:
             symbol = table.lookup(name)
@@ -143,19 +155,12 @@ def list_binding_errors_385(source, filename="<checks-module>"):
         if (symbol.is_local() or symbol.is_parameter() or symbol.is_imported()
                 or symbol.is_assigned() or symbol.is_namespace() or symbol.is_free()):
             return True
-        # A global reference cannot borrow a local from a sibling function.
-        try:
-            global_symbol = module.lookup(name)
-        except KeyError:
-            return False
-        return (global_symbol.is_assigned() or global_symbol.is_imported()
-                or global_symbol.is_namespace())
+        # Explicit global writes bind the module namespace; sibling locals do not.
+        # Whether a global-writing function has run is a control-flow question.
+        return name in global_bindings
 
     failures = []
-    pending = [module]
-    while pending:
-        table = pending.pop()
-        pending.extend(table.get_children())
+    for table in tables:
         for marker in sorted(set(table.get_identifiers()) & probes.keys()):
             if not table.lookup(marker).is_referenced():
                 continue
@@ -186,6 +191,8 @@ def list_binding_selftest_failures_385():
         ("explicit-global", "errors = []\ndef run(ctx):\n global errors\n errors.append('e')\n", []),
         ("global-missing", "def run(ctx):\n global errors\n errors.append('e')\n", ["errors"]),
         ("global-assignment", "def run(ctx):\n global errors\n errors = []\n errors.append('e')\n", []),
+        ("sibling-global-assignment", "def setup():\n global errors\n errors = []\ndef run(ctx):\n errors.append('e')\n", []),
+        ("sibling-global-declaration", "def setup():\n global errors\ndef run(ctx):\n errors.append('e')\n", ["errors"]),
         ("global-import", "from fixture_sink import errors\ndef run(ctx):\n errors.append('e')\n", []),
         ("local-import", "def run(ctx):\n from fixture_sink import warnings\n warnings.append('w')\n", []),
         ("closure-local", "def outer():\n errors = []\n def inner():\n  errors.append('e')\n return inner\n", []),
