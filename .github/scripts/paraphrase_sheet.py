@@ -100,7 +100,7 @@ def sentences(text: str) -> list[tuple[int, str]]:
         for s in re.split(r"(?<=[.!?])\s+(?=[A-Z*(\[§])|(?<=。)", para):
             if s.strip():
                 at = para.find(s, pos)
-                pos = max(pos, at)
+                pos = at + len(s)
                 out.append((max(ln for off, ln in starts if off <= max(at, 0)), s.strip()))
     return out
 
