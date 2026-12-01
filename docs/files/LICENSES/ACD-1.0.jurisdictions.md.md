@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -31,6 +31,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 
 - **非規範。** 法的助言ではない。
 - **弁護士の確認を経ていない**（`READY-TO-SUBMIT.md`「残る弱点」1 と一貫）。
+- フランスの死後の行使者は、L121-1 の尊重を求める権利の承継と、L121-2 の遺作の公表権の行使順位を区別する。公表権では指定遺言執行者、次いで著作者の別段の意思がない限り条文所定の順位を確認し、「相続人か遺言指定者」の二分類だけで人格権全体を扱わない。行使者の特定は、生前の約束・包括的同意による拘束の有効性の確認とは別である。
 - 本書を根拠に `ACD-1.0.txt` を編集してはならない（Check 453）。
 
 ## Change impact
