@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_aio_derived.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-07-05
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
 
@@ -29,6 +29,9 @@ owner 合意 C-first の check.py 段階分割（**Phase 10**）。91-95 は「C
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断し docstring inventory + `# ── N.` section を集約。
 
 ## Constraints
+
+- Check 442c は `_lib_webp_rights.py` で RIFF の chunk 境界と XMP 宣言を確認し、Dublin Core の正式な rights property の値だけを取り出す。別 chunk 内の文字列、XML コメント、異なる名前空間は権利表示に含めない。MP3 の読取りとは独立した WebP の経路である。
+- XMP は単一 packet の top-level Description にある、無修飾の rights language alternative を対象とする限定 reader。複数 packet は一意に読めないため失敗する。全画像データや全 RDF 表現の適合性は検証しない。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **READ-ONLY**: AIO/binary ファイルを読むが編集しない。C6 semantic 編集ではないため本 module 変更に aio-guardian 承認は不要。
