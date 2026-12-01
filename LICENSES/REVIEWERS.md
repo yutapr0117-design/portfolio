@@ -388,8 +388,8 @@ grep -icE "yokoi|portfolio|github|https?://" LICENSES/ACD-1.4.txt
 # their own notice — the licence text itself needs no editing            → expect 1
 grep -cE "<[^>]+>|\[year\]|\[name\]|YYYY" LICENSES/ACD-1.4.txt
 
-# Section count                                                       → expect 16
-grep -cE "^[0-9]+\. [A-Z]" LICENSES/ACD-1.4.txt
+# Expect the sequence 1 through 16; duplicates or skipped numbers fail the check.
+awk '/^[0-9]+\. [A-Z]/ { print $1; if ($1 != ++n ".") bad=1 } END { exit (bad || n != 16) }' LICENSES/ACD-1.4.txt
 
 # Verify that the text you are reading is the text that is pinned      → 12× OK
 grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c
@@ -398,7 +398,7 @@ grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c
 The last one is the important one. `LICENSES/FROZEN.md` records the digests in the same format
 `shasum` emits, so the check is a single pipe with no trust in anything this repository says
 about itself: if the licence text had been altered since the discussion began, that line would
-print `FAILED` instead of `OK`. It currently prints `OK` for all twelve files (re-run 2026-11-23, together with the three counts above: 0, 1 and 16).
+print `FAILED` instead of `OK`. It currently prints `OK` for all twelve files (re-run 2026-11-23, together with the structural checks above: zero name/URL matches, one placeholder match and headings numbered 1 through 16).
 
 **The strongest claim can be checked too, and this one needs a network** and Python 3.10 or later:
 
