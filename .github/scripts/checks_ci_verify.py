@@ -86,6 +86,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
   489. 版確定日に手で回す道具が今の tree で動く: 確定手順 (ACD-1.1-CHANGELIST.md §0.13) が頼る道具は
        CI のどこからも実行されず、版の命名や本文の書式が変わって壊れても確定当日まで分からない。実際に
        実行し、終了コードと「何かを測った」ことを示す出力 (件数が 0 でない等) を見る。
+       添付生成器も合成入力で、版・全文pin・添付宣言の一致と保存結果を照合する。
        役の自己申告 census の通数は、架空の通で行の反復・役名の全文・月の範囲を照合する。実際の在任は判定しない。
        ドシエの公開到達性の検査が、一覧取得失敗を成功扱いしないことも合成資料で照合する。
        FAQ.md / SUBMISSION-MATERIALS.md が走査先に在ることと、.github/scripts/*.py 全件の構文も見る。(BLOCKING)
@@ -742,6 +743,7 @@ def run(ctx):
         (["add_round.py", "--sender-self-test"], r"sender self-test: [1-9]\d* passed / 0 failed"),
         (["add_round.py", "--output-self-test"], r"output self-test: [1-9]\d* passed / 0 failed"),
         (["add_round.py", "--selector-self-test"], r"round selector self-test: [1-9]\d* passed"),
+        (["prepare_submission_attachment.py", "--self-test"], r"attachment-self-test: 30/30 passed"),
         # 言い換えの表の範囲・列・小項の展開 (2026-12-01・#5001 の案): 範囲を両端だけに縮める退行は表の行数が少し減るだけで黙る
         (["paraphrase_sheet.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["record_read.py", "--self-test-target"], r"target self-test: 7 passed / 7"),

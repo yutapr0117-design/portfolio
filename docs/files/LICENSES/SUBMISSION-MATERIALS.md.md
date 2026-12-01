@@ -45,6 +45,8 @@ ACD の受領者に条件が無いことと、Dedicator を保護する免責・
 
 - ドイツの研究 TDM の留保不要という説明をプログラム自体の分析へ広げない。UrhG 69d 条 6 項の 60d 条からの除外と、4 項・44b 条の別経路を区別する（2026-12-01・AI による公式本文の直接照合）。
 
+§0 の添付作成は prepare_submission_attachment.py を使い、SUBMISSION-TARGET と全文pinと Canonical text の宣言に合う bytes を保存する。生成の成功を提出日ゲートの通過や送信済みの印にしない。
+
 - 貼れる英文を置かない（識別子と URL を除く）。
 - 要件の権威は OSI の process ページ。提出の直前に原典を読み直す。
 
