@@ -106,6 +106,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A7. データセットやモデルに使えるか
 
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.databaseExtraction.value` を読むとき、true は §7.2 に基づく抽出・再利用の許諾を表す。レコードに外部提供者の写真が含まれる場合、抽出できるという値だけで写真の再配布を許可済みと判定できない。§2.7 と写真の権利表示を確認する。
+
 > **English:** Yes. Section 1.3 defines the Work as the material to which the Dedicator has
 > applied the Dedication, in any medium and in any form, including data and metadata as well as
 > source and object code. Section 7 addresses the sui generis database right, and Section 7.2
