@@ -150,7 +150,7 @@ def express(rows: list[str], sources: dict[str, str]) -> int:
         print(f"{lid}: {m.group(0) if m else '(none found)'}")
         if not m:
             missing.append(lid)
-    print(f"\n# Of {len(ids)} licences with an express patent grant, no obligation sentence found in: {len(missing)} {missing}")
+    print(f"\n# Of {len(ids)} licences classified as having an express patent grant, no obligation pattern matched in: {len(missing)} {missing}")
     if missing:
         print("# REVIEW REQUIRED: the conjunction in gap-measurements.md §1.133 is not reproduced. "
               "Read the full text of each licence listed above before relying on it.")
