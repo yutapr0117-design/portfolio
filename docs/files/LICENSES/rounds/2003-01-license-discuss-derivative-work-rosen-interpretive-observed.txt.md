@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-6.md` §1.456 の一次資料として置く（全文での当て直し・2026-11-16）。
 
+Rosen 氏は、契約ではないと述べながら各国で著作権法だけから同じ解釈を導く場合、契約上の解釈準則を使える根拠はどこかと尋ねた。ACD でも起草者に不利に解する準則を扱う一文について、適用法が許す範囲を確認できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2003-01-license-discuss-derivative-work-rosen-interpretive-observed.txt#L26-L28) · [ACD-1.4 §15.6](../../../../LICENSES/ACD-1.4.txt#L628)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-16 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
