@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+改変したライセンス文書を元の識別子のまま配る場合と、識別子を変更して配る場合を置き、§10.5の各条件に照らす。解釈規則§9.1を理由に、許可の対象と禁止の対象を入れ替えない。判定する文書の版も併記する。
+
+[ACD-1.5 草案 §9.1](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L388-L393) ／ [ACD-1.5 草案 §10.5](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L452-L469) ／ [Open Source Definition](https://opensource.org/osd)
+
 公開アーカイブのローカルの写しから 2026-11-18 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
 
 ## Constraints
