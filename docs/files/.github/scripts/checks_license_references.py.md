@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_references.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-25
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / LICENSES/AUDIT-LEDGER.md §7 (出自)
 ---
 
@@ -58,6 +58,7 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 ## Constraints
 
+- Check 492 は私信の hash 一覧を12桁の16進数として全件検証し、英大文字を正規化する。不正・重複・読取失敗の一覧を、逐語が見つからなかった成功として扱わない。100件の下限は形式検証に代わらない。合成値15対照を実行し、失敗の出力へ入力項目や私信の本文を含めない。
 - **`_allnum471`（全 file の見出し番号の和集合）は意図的に緩い。** ドシエは file を跨いで
   節番号を引き合うので、厳密に「その file の節」だけに絞ると**正当な相互参照を大量に RED にする**。
   **緩さの代償は、番号が偶然どこかに在れば通ってしまうこと**で、それは受け入れている。

@@ -37,9 +37,57 @@ def keys_of(text: str) -> set[str]:
     return {phrase_key(words[i:i + WIDTH]) for i in range(len(words) - WIDTH + 1)}
 
 
+def parse_hashes(text: str) -> set[str]:
+    """6-byte digest の一覧を全件検証する。不正な token の本文は誤りにも出さない。"""
+    hashes = set()
+    for number, line in enumerate(text.splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        for token in line.split():
+            if not re.fullmatch(r"[0-9a-fA-F]{12}", token):
+                raise ValueError(f"hash inventory line {number}: expected 12 hexadecimal characters")
+            key = token.lower()
+            if key in hashes:
+                raise ValueError(f"hash inventory line {number}: duplicate digest")
+            hashes.add(key)
+    return hashes
+
+
 def read_hashes(root: Path) -> set[str]:
-    lines = (root / HASHES).read_text(encoding="utf-8").splitlines()
-    return {h for line in lines if not line.startswith("#") for h in line.split()}
+    return parse_hashes((root / HASHES).read_text(encoding="utf-8"))
+
+
+def inventory_selftest() -> list[str]:
+    """登録済みの hash や私信を使わず、一覧を読む契約の正負対照を返す。"""
+    first, second = "012345abcdef", "fedcba543210"
+    cases = [
+        ("single", first, {first}),
+        ("uppercase", first.upper(), {first}),
+        ("rows", f"{first}\t{second}\r\n", {first, second}),
+        ("comments", f"  # synthetic\n\n{first}\n# ignored\n", {first}),
+        ("empty", "# synthetic\n", set()),
+        ("short", first[:-1], None),
+        ("long", first + "0", None),
+        ("nonhex", "g" + first[1:], None),
+        ("prefix", "0x" + first, None),
+        ("punctuation", first + ",", None),
+        ("nonascii", "０" + first[1:], None),
+        ("inline-comment", first + " # synthetic", None),
+        ("duplicate", first + "\n" + first, None),
+        ("case-duplicate", first + " " + first.upper(), None),
+        ("bad-later", first + "\n" + second[:-1], None),
+    ]
+    failures = []
+    for label, text, expected in cases:
+        try:
+            actual = parse_hashes(text)
+        except ValueError as exc:
+            actual = None
+            if text.strip() and text.strip() in str(exc):
+                failures.append(label + ": input disclosed")
+        if actual != expected:
+            failures.append(label)
+    return failures
 
 
 def scanned_files(root: Path) -> list[str]:
@@ -60,15 +108,16 @@ def tree_hits(root: Path, hashes: set[str]) -> dict[str, int]:
 
 
 def main() -> int:
-    sources = [Path(p).read_text(encoding="utf-8", errors="replace") for p in sys.argv[1:]]
-    if not sources:
+    if not sys.argv[1:]:
         sys.exit(__doc__)
+    existing = read_hashes(ROOT)
+    sources = [Path(p).read_text(encoding="utf-8", errors="replace") for p in sys.argv[1:]]
     new = set().union(*(keys_of(t) for t in sources))
     public = keys_of(load_sources(str(ROOT)))
     for f in scanned_files(ROOT):
         public |= keys_of((ROOT / f).read_text(encoding="utf-8", errors="replace"))
-    merged = sorted(read_hashes(ROOT) | (new - public))
-    head = [ln for ln in (ROOT / HASHES).read_text(encoding="utf-8").splitlines() if ln.startswith("#")]
+    merged = sorted(existing | (new - public))
+    head = [ln for ln in (ROOT / HASHES).read_text(encoding="utf-8").splitlines() if ln.lstrip().startswith("#")]
     rows = [" ".join(merged[i:i + 8]) for i in range(0, len(merged), 8)]
     (ROOT / HASHES).write_text("\n".join(head + rows) + "\n", encoding="utf-8")
     print(f"連なり {len(new)} 件のうち公開か tree に在る {len(new & public)} 件を除き、一覧は {len(merged)} 件になった")
