@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-venue.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 reachable-via: ACD-1.0.reviewer-positions.md
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの審査者の立場) / LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-1.0.against.md
 ---
@@ -366,10 +366,11 @@ engage しなかった記録（#116）と同じ論理**である。**#116 は行
 **B3（本文 4,896 語）へ流用してはならない。** 括ると片方の測定が他方の弁護に使われる
 （#116 が記録した誤りと同じ形）。
 
-**当たるのは `review-corpus.md` §1.80 の軸**（提出メールの長さ・我々は測定時の 1,272 語で 94 パーセンタイル。**§B.0 はその後さらに伸びており（上限 2,029 語の corpus 内）、現在の位置はそれ以上**である —— 現在値は §B.0 の見出しが単一ソース）である。
-**§1.80 は「長さは engagement を予測しない（corr = −0.02）」と測った。この 1 通はそれを覆さない**
-——相関が無いことと、規範が存在することは両立する。**変わるのは、短くする理由が
-「返信が増えるから」ではなく「list が明示的にそう求めているから」になる**ことである。
+**当たるのは `review-corpus.md` §1.80 の軸**（提出メールの長さ）である。測定時の
+1,272 語は 94 パーセンタイルだった。現在値は §B.0 の見出しで確認し、現在の順位は同じ抽出法と比較群で再計測する。
+**§1.80 が記録したのは語数と返信数の小さい標本相関（−0.02）で、予測力や読了の測定ではない。**
+Villa 氏のこの 1 通は記録値を変えず、相関の大きさは CoC の要求を評価する尺度でもない。
+**list が明示的に簡潔さを求めることは、それ自体が短くする理由になる。**
 
 ### この節が establish しないこと
 
