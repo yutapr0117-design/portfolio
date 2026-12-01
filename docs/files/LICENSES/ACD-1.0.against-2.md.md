@@ -20,6 +20,8 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/REVIEWERS.md
 
 ## How
 
+第238項の§8の評価は、特許除外の適合上の問いと gap の問いを分ける。明示の条項の有無だけで適合や十分性を認定しない。
+
 register の file の一覧は `.github/scripts/_lib_dossier.py` の `AGAINST_FILES` だけが持つ。数える側（460 (e)/(f)/(g)・
 474・491・`sync_stated_counts.py`）は `against_text()` で 2 冊を合わせて読む。分ける日の予行と作業の一覧は同じ file の
 docstring に在る。
