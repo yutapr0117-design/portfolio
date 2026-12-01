@@ -429,7 +429,7 @@ def needed_months(missing, root="."):
                     start = j
                     break
             ctx = " ".join(lines[start:i + 3])
-            for y, mm in re.findall(r"(20\d\d)-(\d\d)", ctx):
+            for y, mm in re.findall(r"(?<!\d)((?:19|20)\d\d)-(\d\d)(?!\d)", ctx):
                 if 1 <= int(mm) <= 12:
                     need[(y, MONTHS[int(mm) - 1])] += 1
     return need
@@ -456,7 +456,7 @@ def needed_years(missing, root="."):
                     start = j
                     break
             ctx = " ".join(lines[start:i + 3])
-            for y in set(re.findall(r"\b(20[12]\d)\b", ctx)):
+            for y in set(re.findall(r"\b((?:19|20)\d\d)\b", ctx)):
                 for m in MONTHS:
                     need[(y, m)] += 1
     return need
@@ -691,6 +691,48 @@ def attribution(root="."):
     return _attribution(root)
 
 
+def source_dates_selftest():
+    """不足年の導出から --fetch の再照合まで。実アーカイブを取らず、モック応答を一時 cache へ保存する。"""
+    import contextlib
+    import io
+    from pathlib import Path
+    import tempfile
+    from unittest.mock import patch
+    quote = "This quotation requires the complete source before review."
+    cases = (("1999-04", 2), ("1999", 24), ("2000-09", 2),
+             ("2001", 24), ("2009", 24), ("2019", 24), ("11999", 0))
+    bad = []
+    for stamp, count in cases:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "LICENSES").mkdir()
+            (root / "LICENSES/source.md").write_text(
+                f'## Statement {stamp}\n\nPerens 氏 *"{quote}"*\n', encoding="utf-8")
+            called = []
+            def response(request, **_kwargs):
+                called.append(request.full_url)
+                return io.BytesIO(("From source at example.invalid  Mon Apr 19 00:00:00 1999\n"
+                                   "From: source at example.invalid (Source)\n"
+                                   "Date: Mon, 19 Apr 1999 00:00:00 +0000\n"
+                                   "Subject: Source date control\n\n" + quote + "\n").encode())
+            output = io.StringIO()
+            with patch.dict(os.environ, {"DOSSIER_EXTRA_SOURCES": ""}), \
+                    patch.object(sys.modules[__name__], "CACHE", str(root / "cache")), \
+                    patch.object(urllib.request, "urlopen", side_effect=response), \
+                    patch.object(sys, "argv", [__file__, "--root", str(root), "--fetch"]), \
+                    contextlib.redirect_stdout(output):
+                code = main()
+            expected_missing = 0 if count else 1
+            if code or len(called) != count or f"出典に当たれていない引用: {expected_missing}" not in output.getvalue():
+                bad.append(f"{stamp}: rc={code}, requests={len(called)}, expected={count}")
+            if count and any(f"/{stamp[:4]}-" not in url for url in called):
+                bad.append(f"{stamp}: wrong source year")
+    print(f"source-dates self-test: {len(cases) - len(bad)} passed / {len(cases)}")
+    for problem in bad:
+        print(problem, file=sys.stderr)
+    return 1 if bad else 0
+
+
 def main():
     if sys.argv[1:] == ["--self-test-sources"]:
         import pathlib
@@ -717,12 +759,15 @@ def main():
                     help="rounds の各通がアーカイブに逐語で在るかを当てる (FILE を省くと rounds/*.txt の全部)")
     ap.add_argument("--fetch", action="store_true", help="不足月をアーカイブから取得する")
     ap.add_argument("--root", default=".")
+    ap.add_argument("--self-test-source-dates", action="store_true")
     ap.add_argument("--record-entry", action="store_true", help="入口の引用を全 corpus に当てて manifest を更新する")
     ap.add_argument("--all-italics", action="store_true", help="人名の近傍に限らず、斜体の引用をすべて当てる")
     ap.add_argument("--summaries", action="store_true", help="「要約」と書いた語句が原文に逐語で在るかを当てる")
     ap.add_argument("--attribution", action="store_true", help="逐語を含む通の差出人と年を、ドシエが帰属させた人名と年に当てる")
     ap.add_argument("--drafts", action="store_true", help="「N.M draft as adopted on <日付>」の印つきの引用を、その日付の草案に当てる (履歴のある clone)")
     args = ap.parse_args()
+    if args.self_test_source_dates:
+        return source_dates_selftest()
     if args.drafts:
         return drafts(args.root)
     if args.attribution:

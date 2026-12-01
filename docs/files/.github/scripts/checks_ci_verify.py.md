@@ -27,6 +27,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
 - Check 489 は読了の対象照合を一時 mbox 7 条件で検査する。存在しない会話の件名・開始日から読了記録を書き始める退行を止める。実際の読了は追加しない。
 - Check 489 は `_lib_dossier.py --self-test-register` の21対照を実行する。英語索引が日本語の追記の節番号を同じ B の行に持つか、番号の接頭辞だけで成功させないことを確認する。実資料の追記欠けを ADVISORY とする Check 503 の運用は変えない。
+- Check 489 は不足アーカイブの年の導出を 7 条件で検査する。--fetch の実呼出経路を一時資料とモック応答で照らし、実アーカイブの取得は行わない。
 
 ## Constraints
 
