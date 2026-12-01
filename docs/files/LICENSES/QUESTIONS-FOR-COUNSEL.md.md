@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.jurisdictions.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---
 
@@ -30,6 +30,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 
 ## Constraints
 
+- 2026-12-01: 複数の Dedicator の独立（§1.4）と、一人が Dedicator / You を兼ねる場面（§§10.1・15.1）を区別する。前者だけで後者の解釈を一意とせず、問 5 の役と約束の問いへ結ぶ。
 - **法的助言ではなく、OSD 適合の判断を求めるものでもない**（それは OSI の問い）。
 - **AI が起草したことを冒頭で開示する。** 薄めない（`REVISION-PROTOCOL.md` ゲート 0 と同じ規律）。
 - 公開の回答は `rounds/` に逐語で、私信は日付・向き・指し先だけの stub で記録する（`rounds/README.md`）。
