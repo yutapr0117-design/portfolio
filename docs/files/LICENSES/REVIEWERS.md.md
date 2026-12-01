@@ -42,6 +42,7 @@ UPL との比較は公式 FAQ の Larger Works の指定方法も読む。将来
 - 現況（どの list に出したか）の単一ソースは `FROZEN.md`。本ページはそれを参照する側で、
   食い違ったら FROZEN.md が正。
 - 索引（`LICENSES/README.md`）への掲載は Check 459 が BLOCKING で強制する。
+- 地図から同じディレクトリの `README.md` へ実リンクを置く。`rounds/README.md` は別の索引であり、続きの文書の `reachable-via: README.md` を満たさない。
 
 ## Change impact
 
