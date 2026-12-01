@@ -100,6 +100,10 @@ def clauses(text: str) -> dict[str, str]:
     """番号から条文を引く。重複があれば前の条を上書きせず入力エラーとする。"""
     """本文終端より後の番号付き例示を条へ混ぜない。"""
     body = text.split("\n" + RULE + "\n", 1)[-1]
+    numbers = re.findall(r"^  (\d+\.\d+)(?=\s|$)", body, re.M)
+    if len(numbers) != len(set(numbers)):
+        print("Duplicate clause number; cannot compare revisions", file=sys.stderr)
+        sys.exit(2)
     body = re.split(r"^END OF TERMS[ \t]*$", body, maxsplit=1, flags=re.M)[0]
     pairs = re.findall(r"(?ms)^  (\d+\.\d+)(?:[^\S\n]+|$)(.*?)"
                        r"(?=^  \d+\.\d+(?:[^\S\n]|$)|^\d+\. [A-Z]|^END OF TERMS|\Z)", body)
