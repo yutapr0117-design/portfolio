@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目) / LICENSES/ACD-1.0.gap-measurements.md
 ---
@@ -209,8 +209,7 @@ Reservation と読まないと述べている）。
 **「沈黙が未解決に残すもの」は仮定ではない**、という 1 段だけ強くなる。
 
 **⚠ そして同じ判決が、同じ本数だけ弱める。** 控訴審は **UrhG 60d 条**（学術研究・`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`）でも
-正当化されるとしており、**その法域では研究目的の TDM は留保の有無に関係なく通る**。
-**決着した事件がある唯一の法域で、§6 の追加価値は研究機関に対しては小さい。**
+本件の写真の利用を正当化するとした。**この判断から、研究機関のあらゆる分析対象について §6 の追加価値が小さいとはいえない。** [UrhG 69d 条](https://www.gesetze-im-internet.de/urhg/__69d.html) 6 項はコンピュータプログラムを 60d 条から除き、4 項は 44b 条の TDM に翻訳・翻案等の行為を認める別経路を置く。プログラム自体を分析対象にする場合には、44b 条の留保等の条件を別に確認する（`jurisdictions-sources.md` §9a (8)・2026-12-01、AI〔ChatGPT〕が公式条文を直接照合）。TDM の道具としてプログラムを使うだけの場合とは区別する。
 **さらに確定していない**（BGH への Revision 許可）——**審査中に覆りうる holding を引くことになる。**
 **そして我々が読んだのは判決ではなく裁判所の press release である**（全文は請求可能・未請求）。
 

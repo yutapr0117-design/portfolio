@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 ---
 
@@ -21,7 +21,9 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ## Constraints
 
-- 本文は切り出しの前と 1 字も変えていない。
+- ドイツの研究 TDM の留保不要という説明をプログラム自体の分析へ広げない。UrhG 69d 条 6 項の 60d 条からの除外と、4 項・44b 条の別経路を区別する（2026-12-01・AI による公式本文の直接照合）。
+
+- 切り出し時は本文を変更せず移した。その後の訂正は本文とこの説明に反映する。
 - 指し先の段は見出しにしない（parser が番号の所有者と読むため）。
 
 ## Change impact
