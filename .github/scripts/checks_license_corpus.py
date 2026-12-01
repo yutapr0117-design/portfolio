@@ -225,6 +225,38 @@ def partition_selftest_errors_476b():
             failures.append(f"分割表の合成対照 {name}: {counts}, {problems}")
     return failures
 
+
+
+def public_equivalent_count(census, rows):
+    """Declared count and distinct IDs must describe the same census subset.
+
+    This validates the generated claim's count and identity, not whether a
+    licence is legally equivalent to public domain or has no conditions.
+    """
+    claims = re.findall(r"公有等価の (\d+) 本（([^）]+)）", census)
+    if not claims:
+        return -1, ["census の公有等価の件数・ID一覧を読めない"]
+    known = {r[1].strip().strip(chr(96)) for r in rows if len(r) > 1}
+    groups, problems = [], []
+    for stated, enumeration in claims:
+        ids = [s.strip() for s in re.findall(r"\x60([^\x60]+)\x60", enumeration)]
+        rest = re.sub(r"\x60[^\x60]+\x60", "", enumeration)
+        if re.search(r"[^、,\s]", rest) or not ids or any(not item for item in ids):
+            problems.append("census の公有等価のID一覧を全て読めない")
+        if int(stated) != len(ids):
+            problems.append(f"census の公有等価の宣言 {stated} 本 / 列挙 {len(ids)} 本")
+        distinct = set(ids)
+        if len(ids) != len(distinct):
+            problems.append("census の公有等価のID一覧に重複がある")
+        unknown = sorted(distinct - known)
+        if unknown:
+            problems.append(f"census の公有等価のIDが全数表に無い: {unknown}")
+        groups.append(distinct)
+    if any(group != groups[0] for group in groups[1:]):
+        problems.append("census の公有等価の複数の宣言が異なるID集合を挙げる")
+    return len(groups[0]), problems
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -284,15 +316,14 @@ def run(ctx):
         _rows476c = [_l.split("|") for _l in _ct476c.split("\n") if _l.startswith("| `")]
         _n476c = len(_rows476c)
         _b476c = sum(_r[5].strip() in ("S2", "S3") for _r in _rows476c if len(_r) > 5)
-        _m476c = re.search(r"公有等価の (\d+) 本（([^）]+)）", _ct476c)
-        _z476c = len(re.findall(r"`[^`]+`", _m476c.group(2))) if _m476c else -1
+        _z476c, _pd476c = public_equivalent_count(_ct476c, _rows476c)
         _w476c = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
         _rt476c = " ".join(_rv476c.read_text(encoding="utf-8").split())
         _st476c = " ".join(" ".join(_p.read_text(encoding="utf-8") for _p in _sms476c).split())
         # 語の列 (tdm / ml) は「0 は空欄」。0 でない行の数を数える
         _col476c = lambda _k: sum(1 for _r in _rows476c if len(_r) > _k and _r[_k].strip() not in ("", "0"))
         _tdm476c, _ml476c = _col476c(6), _col476c(7)
-        _bad476c = []
+        _bad476c = list(_pd476c)
         # 「名指す本は 0」は census の結論文に依る。結論文の数が列と一致し、ml の誤命中を判定した行が在ること
         #   (portfolio-aa・2026-11-11): 生成器はこの文を固定の形で書くので、列が動いても文は 0 のまま残りうる
         _cc476c = re.search(r"\*\*(\d+) 本のうち、TDM・データマイニング・機械学習・AI を名指しする本は (\d+) 本\*\*"
@@ -427,3 +458,139 @@ def run(ctx):
          "集合が変わったら本文を読み直し、結論文・判定の文・READ_MISHITS を同じ commit で直せ"),
         blocking=True,
     )
+
+
+def _self_test_public_equivalent():
+    """Contrast the old count projection and the revised real run(ctx)."""
+    import importlib
+    import json
+    from pathlib import Path
+    import tempfile
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    tick = chr(96)
+
+    def claim(n, ids):
+        return f"公有等価の {n} 本（" + "、".join(tick + i + tick for i in ids) + "）"
+
+    rows = [["", tick + i + tick] for i in ("A", "B", "C", "D")]
+    three = claim(3, ["A", "B", "C"])
+    cases = [
+        (three, 3, True),
+        (claim(99, ["A", "B", "C"]), 3, False),
+        (claim(2, ["A", "B", "C"]), 3, False),
+        (claim(3, ["A", "C"]), 2, False),
+        (claim(3, ["A", "B", "C", "D"]), 4, False),
+        (claim(4, ["A", "B", "C", "D"]), 4, True),
+        (claim(3, ["A", "A", "C"]), 2, False),
+        (claim(3, ["A", "X", "C"]), 3, False),
+        (claim(3, ["C", "B", "A"]), 3, True),
+        (three + "\n" + claim(3, ["C", "B", "A"]), 3, True),
+        (three + "\n" + claim(2, ["A", "C"]), 3, False),
+        (three.replace(tick + "B" + tick, "B"), 2, False),
+        (three.replace("、", ",\n"), 3, True),
+        ("公有等価の 3 本（）", -1, False),
+        ("公有等価の three 本（" + tick + "A" + tick + "）", -1, False),
+        ("no claim", -1, False),
+    ]
+    failures = []
+    for n, (text, count, valid) in enumerate(cases, 1):
+        got, problems = public_equivalent_count(text, rows)
+        if (got, not problems) != (count, valid):
+            failures.append(f"claim {n}: {(got, not problems)!r} != {(count, valid)!r}")
+
+    root = Path(__file__).resolve().parents[2]
+    names = ("ACD-1.0.gap-census.md", "ACD-1.0.gap-measurements.md", "REVIEWERS.md")
+    originals = {name: (root / "LICENSES" / name).read_text(encoding="utf-8") for name in names}
+    originals.update({p.name: p.read_text(encoding="utf-8")
+                      for p in (root / "LICENSES").glob("SUBMISSION-MATERIALS*.md")})
+    census = originals[names[0]]
+    found = re.search(r"公有等価の (\d+) 本（([^）]+)）", census)
+    if not found:
+        raise AssertionError("the repository fixture lacks the public-equivalent claim")
+    ids = re.findall(r"\x60([^\x60]+)\x60", found.group(2))
+    if len(ids) < 2:
+        raise AssertionError("the consumer contrasts need at least two recorded IDs")
+    stated = int(found.group(1))
+    corpus = re.findall(r"^\| \x60([^\x60]+)\x60 \|", census, re.M)
+    extra_id = next(i for i in corpus if i not in ids)
+    unknown = "Example-Public-Equivalent-Not-In-Census"
+    if unknown in corpus:
+        raise AssertionError("synthetic unknown ID must be outside the census")
+
+    def replacement(n, members):
+        return census[:found.start()] + claim(n, members) + census[found.end():]
+
+    actual_cases = [
+        ("normal", {}, True, True),
+        ("declared-too-large", {names[0]: replacement(stated + 96, ids)}, True, False),
+        ("declared-too-small", {names[0]: replacement(stated - 1, ids)}, True, False),
+        ("missing-id", {names[0]: replacement(stated, ids[1:])}, False, False),
+        ("extra-id", {names[0]: replacement(stated, ids + [extra_id])}, False, False),
+        ("duplicate-id", {names[0]: replacement(stated, [ids[0], ids[0], *ids[2:]])}, True, False),
+        ("unknown-id", {names[0]: replacement(stated, [ids[0], unknown, *ids[2:]])}, True, False),
+        ("reordered", {names[0]: replacement(stated, list(reversed(ids)))}, True, True),
+        ("second-contradictory-claim", {names[0]: census + "\n" + claim(stated - 1, ids[1:])}, True, False),
+        ("reviewer-wrong-count", {"REVIEWERS.md": re.sub(
+            r"exactly \w+ impose no condition", "exactly " + ("two" if stated != 2 else "one") + " impose no condition",
+            originals["REVIEWERS.md"], count=1)}, False, False),
+        ("materials-wrong-count", {"SUBMISSION-MATERIALS.md": re.sub(
+            r"条件ゼロの承認済み \d+ 本", f"条件ゼロの承認済み {stated + 1} 本",
+            originals["SUBMISSION-MATERIALS.md"], count=1)}, False, False),
+    ]
+
+    def legacy(text, _rows):
+        m = re.search(r"公有等価の (\d+) 本（([^）]+)）", text)
+        return (len(re.findall(r"\x60[^\x60]+\x60", m.group(2))) if m else -1), []
+
+    module = importlib.import_module("checks_license_corpus")
+    expected_labels = {"Check 476", "Check 476b", "Check 476c", "Check 476d", "Check 476e"}
+    evidence = []
+    with tempfile.TemporaryDirectory() as tmp:
+        tree = Path(tmp)
+        licenses = tree / "LICENSES"
+        scripts = tree / ".github" / "scripts"
+        licenses.mkdir()
+        scripts.mkdir(parents=True)
+        # 476d's self-test and 476e's static constant read use the unchanged
+        # repository scripts. resolve() keeps their own source roots intact.
+        for name in ("measure_gap_claim.py", "generate_gap_census.py"):
+            (scripts / name).symlink_to(root / ".github" / "scripts" / name)
+        for label, replacements, old, new in actual_cases:
+            if label != "normal" and not any(text != originals[name] for name, text in replacements.items()):
+                raise AssertionError(f"{label}: fixture replacement had no effect")
+            for name, text in originals.items():
+                (licenses / name).write_text(replacements.get(name, text), encoding="utf-8")
+            for mode, helper, expected in (("legacy", legacy, old), ("revised", public_equivalent_count, new)):
+                observations = []
+
+                def observe(ok, good, bad, **_kwargs):
+                    observations.append((good.split(":", 1)[0], bool(ok)))
+
+                ctx = SimpleNamespace(ROOT=tree, check=observe)
+                with patch.object(module, "public_equivalent_count", helper):
+                    module.run(ctx)
+                by_label = dict(observations)
+                others = all(ok for name, ok in observations if name != "Check 476c")
+                good_shape = len(observations) == len(by_label) and expected_labels <= set(by_label)
+                actual = by_label.get("Check 476c")
+                if not good_shape or actual != expected or not others:
+                    failures.append(f"{label}/{mode}: {observations!r}, want 476c={expected}, all other 476 checks=True")
+                evidence.append({"case": label, "mode": mode, "476c": actual, "other_476": others})
+    if failures:
+        print("\n".join(failures))
+        return 1
+    print(json.dumps(evidence, ensure_ascii=False, sort_keys=True))
+    print(f"public-equivalent self-test: {len(cases) + len(evidence)} passed")
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["--self-test-public-equivalent"]:
+        sys.exit(_self_test_public_equivalent())
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        print("checks_license_corpus.py --self-test-public-equivalent")
+    else:
+        sys.exit("usage: checks_license_corpus.py --self-test-public-equivalent")
