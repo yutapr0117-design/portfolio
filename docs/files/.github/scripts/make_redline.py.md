@@ -32,6 +32,8 @@ python3 .github/scripts/make_redline.py --changed-only LICENSES/ACD-1.3.txt LICE
 
 実資料の出力は投稿の日・申請の日に作る。どの commit の本文から作ったかは、冒頭の sha256 で確かめられる。
 `python3 .github/scripts/make_redline.py --self-test-duplicates` は合成本文の24対照で、通常の redline と coverage の双方を確認する。Check 489 はこの対照だけを CI で回す。
+実資料の出力は投稿の日・申請の日に作る。冒頭の sha256 は入力ファイルの bytes の digest の先頭16桁で、改行を正規化した文の hash ではない。原本と同じ bytes を1回読み、hash と解析用の文を分ける。CRLF / CR の入力も sha256sum などで照合でき、語の差の比較は従来どおり改行を正規化する。
+`python3 .github/scripts/make_redline.py --input-hash-self-test` は合成入力の20対照を実行する。Check 489 はこの対照だけを CI で回す。
 
 `--coverage <前版> <草案>`（2026-11-20・50 の依頼）: 条ごとの語の差の塊（hunk）それぞれを、変更の一覧（`CHANGES-ACD-N.M.txt`、無ければ草案の
 冒頭）の箇条に当てる。quote = その条（N.M・前文は Preamble・節の見出しは "heading of Section N"）を名指す箇条の引用が塊の語の 3 語の
