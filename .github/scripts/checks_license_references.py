@@ -264,11 +264,9 @@ def run(ctx):
     if _rounds471.is_dir():
         _have471 = {_p.name for _p in _rounds471.iterdir() if _p.is_file()}
         _reg471 = _lic471 / "ACD-OSI-BOTTLENECKS.md"
-        _ids471 = set()
-        if _reg471.exists():
-            _rt471 = _reg471.read_text(encoding="utf-8")
-            _ids471 = (set(re.findall(r"\*\*(B\d{1,2})\*\*", _rt471))
-                       | set(re.findall(r"^\| (B\d{1,2}) \|", _rt471, re.M)))
+        from _lib_bottleneck_targets import bottleneck_targets, bottleneck_target_selftest_errors
+        _ids471, _regbad471 = bottleneck_targets(_reg471.read_text(encoding="utf-8") if _reg471.is_file() else '')
+        _regbad471 += bottleneck_target_selftest_errors()
         # 最大 Check 番号は**実装から導出する**（決め打ちは Check を足すたび stale になる）。
         _max471 = 0
         _scripts471 = ROOT / ".github" / "scripts"
@@ -344,7 +342,7 @@ def run(ctx):
             r"\u00a7\s?([0-9]+(?:\.[0-9]+)*[a-z]{0,2}|[A-Z](?:\.[0-9]+)*[a-z]{0,2})(?![0-9a-zA-Z.])")
         _named471 = re.compile(r"`[A-Za-z0-9._\-]+\.md`\s*(?:\u306e)?\s*$")
 
-        _bad471 = _FaceTagged471()
+        _bad471 = _FaceTagged471(f"(b) {problem}" for problem in _regbad471)
         _files471 = sorted(_lic471.glob("*.md")) + sorted((ROOT / "docs" / "files" / "LICENSES").glob("*.md"))
         # [2026-09-29] 系列の節番号集合はファイルにも行にも依存しないので、行ループの外で 1 回だけ作る。
         # 旧実装は行ごとに glob + sorted を回しており、1 回の gate で glob が約 69 万回呼ばれて
