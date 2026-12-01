@@ -137,7 +137,12 @@ def main() -> int:
         print(f"SPDX sources not found in {CACHE}. Run first: python3 .github/scripts/generate_gap_census.py --fetch")
         return 2
     meta = json.loads((CACHE / "_meta.json").read_text(encoding="utf-8"))
-    rows = [ln for ln in CENSUS.read_text(encoding="utf-8").splitlines() if ln.startswith("| `")]
+    try:
+        census_text = CENSUS.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as error:
+        print(f"Cannot read census at {CENSUS}: {error}", file=sys.stderr)
+        return 2
+    rows = [ln for ln in census_text.splitlines() if ln.startswith("| `")]
     if not verify_sources(meta, rows):
         return 2
     if "--express" in sys.argv:
