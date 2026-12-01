@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-outcomes.md
 audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出そのものの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会議事録の分析) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -615,12 +615,13 @@ raise issues not previously considered**."* —— **この 1 件から、後発
 **⚠ そしてここが本節の核心である。** `board-decisions.md` は **Project Tick GPL** が
 *"**ambiguities in drafting make it impossible to determine whether or not it complies with the
 OSD**"* として**否決された**ことを記録している。**同じ委員会が、曖昧さを一方では容れ、
-他方では否決の理由にしている。****違いは曖昧さの有無ではない** ——
-**CAL の曖昧さは 585 通の議論の中で説明され、委員会が「論点は十分に議論された」と言える
-状態になっていた**（理由書は *"occasionally asking for additional information or clarification
-to ensure that the point was discussed fully"* と自ら述べる）。
+他方では否決の理由にしている。** CAL では、個別の事実が分かった時に範囲を具体化する語が
+使われるという説明をしている。議論も十分に行ったとしているが（*"occasionally asking for additional information or clarification
+to ensure that the point was discussed fully"*）、**議論の量や説明の有無だけが 2 件の結末を
+分けたとは示していない**。曖昧さの内容と、その条の適用への影響が異なる。
 
-**帰結は我々にとって重い。****曖昧さそれ自体は致命ではない。議論で解けない曖昧さが致命である。**
+**現行の新規基準 3 は、曖昧さが適用に重大な影響を与えないことを求める。**
+ACD でもこの影響を検討し、議論で説明すれば必ず許容されるという一般則にはしない。
 そして**議論で解くには、議論の場に居る必要がある** —— **B14（moderation による拒否・発信状態は `FROZEN.md` の POSTING-STATUS）が奪っているのは
 まさにそれである。** 本文をどれだけ磨いても、**この経路だけは本文では代替できない。**
 
