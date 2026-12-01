@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""measure_citation_drift.py — 提出側の文書が引く条が、版をまたいで**意味を変えていないか**を測る。
+"""measure_citation_drift.py — 提出側の文書が引く条の、版をまたいだ本文の変更を測る。
 
 **なぜ在るか。** Check 472 は「引いた条が提出対象の版に**存在するか**」を見る。
 **存在するのに意味が違う場合を、それは捕まえられない。**
@@ -167,7 +167,9 @@ def main() -> int:
             gone.append(n)
             continue
         ratio = difflib.SequenceMatcher(None, a[n], b[n]).ratio()
-        (same if ratio > 0.97 else changed).append((n, ratio))
+        # 一語の否定や条件の追加でも意味は変わりうる。高い一致度で変更一覧から落とさない。
+        # clauses() が空白を正規化した本文の完全一致だけを「同じ」とし、一致度は再読の目安に留める。
+        (same if a[n] == b[n] else changed).append((n, ratio))
 
     # 定義の写像は**語で**引く。番号で推測すると並べ替えの向きを間違える。
     terms_b = {defined_term(v): k for k, v in b.items() if defined_term(v)}
@@ -180,7 +182,8 @@ def main() -> int:
     for n, r in sorted(changed, key=lambda x: x[1]):
         mark = "  ← **別の条**" if r < OTHER_CLAUSE else ""
         print(f"       §{n:<5} 一致度 {r:.2f}{mark}   引用元 {sorted(cited[n])}")
-    print(f"  🟢 実質同一                        : {len(same)} 件")
+    print(f"  🟢 空白正規化後の本文が同一        : {len(same)} 件")
+    print("  一致度は文字列の近さであり、法的効果の同一性は判定しない。")
     print("\n定義の番号の写像 (語で照合):")
     for n in sorted(remap, key=lambda s: int(s.split(".")[1])):
         dst = remap[n] or "?"
@@ -189,7 +192,50 @@ def main() -> int:
     return 0
 
 
+def classification_selftest() -> int:
+    """実 CLI の集計で、短い否定・条件・句読点の変更も残し、空白だけの差を除く。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    source = clauses("1.4")["7.2"]
+    cases = (
+        ("同一", source, source, 0),
+        ("否定の追加", source, source.replace("You may", "You may not", 1), 1),
+        ("否定の除去", source.replace("You may", "You may not", 1), source, 1),
+        ("条件の変更", source, source.replace("without condition", "with condition", 1), 1),
+        ("句読点", source, source[:-1] + ";", 1),
+        ("空白だけ", source, source.replace(" ", "  "), 0),
+        ("折返しだけ", source, source.replace(" ", "\n       "), 0),
+        ("大きな変更", source, "The recipient must pay a fee before copying the Work.", 1),
+    )
+    bad = []
+    with tempfile.TemporaryDirectory() as directory:
+        root = pathlib.Path(directory)
+        lic = root / "LICENSES"
+        lic.mkdir()
+        (lic / "fixture.md").write_text("See §1.1.\n", encoding="utf-8")
+        for name, before, after, expected in cases:
+            for version, text in (("8.1", before), ("8.2", after)):
+                (lic / f"ACD-{version}.txt").write_text(
+                    f"1. DEFINITIONS\n  1.1 {text}\n\nEND OF TERMS\n", encoding="utf-8")
+            output = io.StringIO()
+            with (patch.dict(globals(), ROOT=root, FACES=["fixture.md"]),
+                  patch.object(sys, "argv", [__file__, "8.1", "8.2"]),
+                  contextlib.redirect_stdout(output)):
+                result = main()
+            text = output.getvalue()
+            if (result != 0 or f"本文が変わっている : {expected} 件" not in text
+                    or f"空白正規化後の本文が同一        : {1 - expected} 件" not in text
+                    or (expected and "§1.1" not in text) or "実質同一" in text):
+                bad.append(name)
+    print(f"classification self-test: {len(cases) - len(bad)} passed" + (f"; failed: {bad}" if bad else ""))
+    return 1 if bad else 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test-classification"]:
+        raise SystemExit(classification_selftest())
     # --help は本処理を走らせずに docstring を出して終わる (2026-11-30・d7: 25 本の道具が --help で本処理を走らせていた —— 書き込む道具も含む)
     import sys as _sys_help
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
