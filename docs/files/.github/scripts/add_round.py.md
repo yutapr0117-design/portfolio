@@ -97,3 +97,5 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 ### For third parties / auditors
 
 `----- begin verbatim -----` より下は、元のアーカイブの月の写しの通と同じ byte 列である。
+
+**2026-12-01・月の入力の一意性:** 同じ `--month` を複数回渡すと、同一キャッシュの通が重複して保存され、件名一致の母数と選択通数も膨らむため、キャッシュの読取り・保存の前に exit 2 で拒否する。`--count` や `--dry-run` の有無に依らず同じ規則で、異なる月の指定順と原文bytesは保つ。異なる月にある同じ本文や Message-ID の通を、この検査で一つにまとめることはしない。`--month-self-test` を Check 489 から実行する。
