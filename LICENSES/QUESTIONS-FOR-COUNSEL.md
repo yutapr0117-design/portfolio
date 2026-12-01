@@ -161,20 +161,23 @@ general statement in paragraph 34(2). On our reading, formation is the smaller q
 express licence that calls itself irrevocable. Does an English court treat an express gratuitous licence to
 the public as irrevocable on its words, or, as with the presumed licence, as revocable unless an estoppel
 (which §2.5 invites) stops it?
-(j) A transfer after the Dedication. The statutory priority rule in
-[17 U.S.C. section 205(e)](https://www.copyright.gov/title17/92chap2.html) requires a nonexclusive
-licence evidenced by a written instrument signed by the owner of the rights licensed or that owner's
-duly authorised agent, and taken either before the transfer was executed or in good faith before the
-transfer was recorded and without notice of it. The second alternative can cover a licence taken after
-execution of the transfer. (Text: `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt`, verbatim pieces
-taken from the Copyright Office's page on 2026-11-30; read earlier, on 2026-11-12, at the Legal
-Information Institute. We have not read a case that applies it to a public licence.) Nobody
-signs the Dedication for each recipient, and §2.8 says that, in respect of the Work, it binds any person to whom a Covered Right, or a patent claim that Section 8 reaches,
+(j) A conflicting transfer and the Dedication. Under [17 U.S.C. section 205(e)](https://www.copyright.gov/title17/92chap2.html), a nonexclusive licence has priority over a
+conflicting transfer of copyright ownership under that subsection if it is evidenced by a written instrument signed by
+the owner of the rights licensed or the owner's duly authorised agent, and was taken before the transfer was executed,
+or in good faith before the transfer was recorded and without notice of it. The latter alternative can
+reach an earlier unrecorded transfer. The current official provision and its reproduced House Report
+were checked on 2026-11-30 (`rounds/2026-11-30-us-205-nonexclusive-priority-snapshot.txt`). The separate
+Copyright Office text was checked that day in `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt`.
+We have not read a case applying it to a public licence. ACD requires no signed application notice;
+a qualifying signed instrument and evidence of when the recipient took the licence are separate
+questions, and the statute does not expressly require a separate signature for each recipient.
+Section 2.8 says that, in respect of the Work, it binds any person to whom a Covered Right, or a patent claim that Section 8 reaches,
 is transferred, *"to the fullest extent the law permits"*. Its second sentence said, without that limit,
 that a transferee takes subject to it; since 2026-11-12 ACD-1.4 says *"A transferee takes subject
 to it to that extent, Section 6 included."*, so that the text claims no more than the statute may allow
 (`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.32, T59; errata E79). In the United States, does a recipient's
-licence under §4 prevail over a later assignee of the copyright, and does it matter whether §3 has
+licence under §4 prevail over a conflicting assignee of the copyright, including an earlier unrecorded
+transfer within §205(e)(2), and does it matter whether §3 has
 already taken effect, leaving nothing to transfer?
 In Japan the statute answers for a licence. Copyright Act Article 63-2 reads:
 *"利用権は、当該利用権に係る著作物の著作権を取得した者その他の第三者に対抗することができる。"*
