@@ -687,8 +687,9 @@ the EPL, recalled lawyers who *"found the EPL-1.0 USA-centric because of its cho
 and avoided it (`rounds/2022-04-license-review-open-logistics-license-observed-10of15.txt` and `-12of15.txt`,
 the second as Lawrence Rosen quoted it). Rosen answered by asking whether omitting the clause sends the
 licence to the licensee's law at all. In the European Union the paragraph in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md) ("Question 7: the law side") answers in two parts:
-infringement follows the country for which protection is claimed, and the contract side, if any, the
-Dedicator's.
+infringement and contract obligations have different rules. For a contract within Rome I, treating
+the Dedicator’s grant as the characteristic performance can point to that party’s habitual residence,
+subject to the Regulation’s applicable special rules and closer-connection provisions.
 
 *The paragraph on what the law already settles in the European Union for this question (added 2026-11-16 or later) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 7: the law side" (moved unchanged on 2026-11-30).*
 
@@ -696,8 +697,9 @@ Dedicator's.
 about conflict of laws that a forum need not follow, and the law quoted in `QUESTIONS-FOR-COUNSEL-LAW.md` ("Question 7: the law side") shows it did no work on the
 infringement side, so ACD-1.4 removed it. One consequence follows: that sentence was the only words
 that could be read as an implied choice of each place of use, so without it, on the contract side,
-Rome I Article 4(2) points to the Dedicator's habitual residence. Is that a cost to a recipient sued
-abroad, or does it make the contract side easier to predict?
+Rome I Article 4(2) may point to the Dedicator’s habitual residence if its conditions are met;
+Article 4(3) can displace that result. Which connecting rule would govern ACD, and what cost or
+predictability would that produce for a recipient sued abroad?
 
 **The phrase "the law" in other clauses (added 2026-11-23).** Five places limit an effect *"to the fullest
 extent the law permits"* (§2.8, the paragraph of §5.2 after (d), §5.3, §6.4, §12.4); two say *"permitted by the law of each
