@@ -80,25 +80,88 @@ def read_input(path: Path) -> tuple[str, str]:
     raw = path.read_bytes()
     text = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
     return text, hashlib.sha256(raw).hexdigest()
+def parse_10_map(text: str) -> dict[str, str | None]:
+    r"""§0.5 の表を全行読めたときだけ返す。空欄や部分番号を削除・先頭番号へ縮めない。
+
+    >>> table = "## 0.5 mapping\n\n| 1.0 | 1.1 (frozen) | reason |\n|---|---|---|\n"
+    >>> rows = "| 1.2 Work | **1.3** | moved |\n| **15.2 / 15.3** | — | removed |\n| — | **16.5** | new |\n"
+    >>> parse_10_map(table + rows)
+    {'1.2': '1.3', '15.2': None, '15.3': None}
+    >>> parse_10_map(table + rows + "\n## 0.6 next\n| not | a map | here |\n")
+    {'1.2': '1.3', '15.2': None, '15.3': None}
+    >>> parse_10_map(table + "| 1.2 Work | 1.3 | escaped \\| remark |\n")
+    {'1.2': '1.3'}
+    >>> bad = ["| 1.2 | 1.4 | duplicate |", "| 1.2 | 1.3 | same duplicate |",
+    ...        "| 1.4 | 1.3 | duplicate destination |", "| 1.8 | | empty |",
+    ...        "| 1.8 | unreadable | not a deletion |", "| 1.8 | 1.2 / 1.4 | two destinations |",
+    ...        "| 1.8 / 1.9 | 1.2 | many to one |", "| 1.8x | 1.2 | partial source |",
+    ...        "| 1.8 | 1.2.3 | partial destination |", "| 1.8 | 1.2x | partial destination |",
+    ...        "| | 1.2 | empty source |", "| — | — | no mapping |", "| 1.8 | 1.2 | extra | cell |",
+    ...        "| 1.8 / bad | 1.2 | partial list |", "| 1.8 / 1.9x | — | partial list |"]
+    >>> for row in bad:
+    ...     try:
+    ...         parse_10_map(table + rows + row + "\n")
+    ...     except ValueError:
+    ...         pass
+    ...     else:
+    ...         raise AssertionError(row)
+    >>> for unreadable in (table, "## 0.5 empty\n", table + rows + table + rows):
+    ...     try:
+    ...         parse_10_map(unreadable)
+    ...     except ValueError:
+    ...         pass
+    ...     else:
+    ...         raise AssertionError(unreadable)
+    """
+    sections = list(re.finditer(r"(?m)^## 0\.5(?:[ \t]|$)", text))
+    if len(sections) != 1:
+        raise ValueError("§0.5 の見出しが一つに定まらない")
+    section = text[sections[0].end():].split("\n## ", 1)[0]
+    rows = [line.strip() for line in section.splitlines() if line.lstrip().startswith("|")]
+    cells = []
+    for row in rows:
+        # escaped | は説明欄に残す。区切りは直前の backslash が偶数個のときだけ。
+        edges = [i for i, c in enumerate(row) if c == "|"
+                 and (i - len(row[:i].rstrip("\\"))) % 2 == 0]
+        if len(edges) != 4 or edges[0] != 0 or edges[-1] != len(row) - 1:
+            raise ValueError(f"3 列として読めない行: {row}")
+        cells.append([row[a + 1:b].strip().replace("**", "") for a, b in zip(edges, edges[1:])])
+    if len(cells) < 3 or cells[0][0] != "1.0" or not re.match(r"1\.1(?:\s|\(|（|$)", cells[0][1]):
+        raise ValueError("1.0 → 1.1 の表の見出しとデータ行が無い")
+    if not all(re.fullmatch(r":?-+:?", cell) for cell in cells[1]):
+        raise ValueError("表の区切り行を読めない")
+    result: dict[str, str | None] = {}
+    destinations: set[str] = set()
+    for old, new, _why in cells[2:]:
+        source = re.fullmatch(r"(\d+\.\d+(?:\s*/\s*\d+\.\d+)*)(?:\s+[^\d/].*)?", old)
+        if old != "—" and not source:
+            raise ValueError(f"旧番号を全体として読めない: {old!r}")
+        if new != "—" and not re.fullmatch(r"\d+\.\d+", new):
+            raise ValueError(f"新番号は単一番号か明示の削除 — が要る: {new!r}")
+        old_numbers = re.findall(r"\d+\.\d+", source[1]) if source else []
+        target = None if new == "—" else new
+        if (not old_numbers and target is None) or (len(old_numbers) > 1 and target is not None):
+            raise ValueError(f"対応を一意に読めない: {old!r} → {new!r}")
+        if target is not None and target in destinations:
+            raise ValueError(f"新番号が重複する: {target}")
+        if target is not None:
+            destinations.add(target)
+        for old_number in old_numbers:
+            if old_number in result:
+                raise ValueError(f"旧番号が重複する: {old_number}")
+            result[old_number] = target
+    if not result:
+        raise ValueError("旧番号を一つも読めない")
+    return result
 
 
 def map_from_10() -> dict[str, str | None]:
-    """1.0 の条番号 → 1.1 以降の条番号 (削除は None)。表に無い番号は同じ番号。"""
-    text = MAP_TABLE.read_text(encoding="utf-8")
-    sec = text.split("## 0.5 ", 1)[1].split("\n## ", 1)[0] if "## 0.5 " in text else ""
-    rows = [r for r in sec.split("\n") if r.startswith("|") and not r.startswith(("|---", "| 1.0 |"))]
-    if not rows:
-        raise SystemExit(f"ERROR: {MAP_TABLE.name} §0.5 の対応表を読めない (黙って同じ番号を当てない)")
-    m: dict[str, str | None] = {}
-    for r in rows:
-        cells = [c.strip().strip("*").strip() for c in r.strip().strip("|").split("|")]
-        old = re.findall(r"\d+\.\d+", cells[0])
-        new = re.findall(r"\d+\.\d+", cells[1])
-        if not old:
-            continue  # 新設 (1.0 に無い)
-        for o in old:
-            m[o] = new[0] if new and len(old) == 1 else None
-    return m
+    """1.0 → 1.1 の部分表を読む。記載が無い番号だけ同じ番号へ対応させる。"""
+    try:
+        return parse_10_map(MAP_TABLE.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        print(f"ERROR: {MAP_TABLE.name} §0.5 の対応表を読めない: {error}", file=sys.stderr)
+        raise SystemExit(2) from error
 
 
 TEXT_MATCH_MIN = 0.5
@@ -341,6 +404,11 @@ def main(argv: list[str]) -> int:
         count, failed = input_hash_selftest()
         print(f"input-hash-self-test: {count - len(failed)}/{count} passed" + (f" {failed}" if failed else ""))
         return 1 if failed else 0
+    if "--map-self-test" in argv:
+        import doctest
+        result = doctest.testmod()
+        print(f"map self-test: {result.attempted - result.failed} passed")
+        return 1 if result.failed else 0
     if "--coverage" in argv:
         args = [a for a in argv if not a.startswith("--")]
         if len(args) != 2:

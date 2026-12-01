@@ -112,3 +112,5 @@ Check 489 から `add_law_snapshot.py --retrieval-self-test` を実行する。�
 - Check 489 は `measure_clause_overlap.py --min-self-test` で、最小一致語数が正であることを照合し、空の語列から重複を作る退行を防ぐ。
 
 - Check 489 は `measure_clause_overlap.py --input-self-test` で、計測対象の本文が空/未抽出のときに正常0件を出さない対照を実行する。
+
+- Check 489 は `make_redline.py --map-self-test` も実行し、1.0 → 1.1 の Markdown 対応表の部分不正・重複を正常な条の対応へ変えない対照を保つ。
