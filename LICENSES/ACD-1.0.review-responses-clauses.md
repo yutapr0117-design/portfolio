@@ -761,7 +761,7 @@ of copyright** or words of the same purport **that such person knows to be false
 > says that the patent licences are not terminable by the Dedicator on any ground, and adds that "its absence is deliberate."
 >
 > The design cost is real and is stated elsewhere: **no defensive termination** means a recipient
-> who sues the Dedicator keeps everything, and many reviewers regard defensive termination as a
+> who sues the Dedicator retains the permissions ACD already granted. The recipient must still establish that the relevant act and claim fall within §§8.1 or 8.4. Some reviewers regard defensive termination as a
 > feature (`against.md` #16 and the comparison in §1.5 of `comparison.md`). What the structure
 > buys is that the set-A/set-B question cannot arise here — there is no second set to explain.
 
