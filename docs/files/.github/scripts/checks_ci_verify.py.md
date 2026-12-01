@@ -217,6 +217,8 @@ Check 489 は `prepare_gate_reading.py --argument-self-test` の28対照を呼�
 
 Check 489 は `_lib_archive_format.py --self-test` の36対照を実行する。HTTP応答だけを差し替えて引用取得/再照合・監視・投稿量比較の実CLI処理を通し、非mboxで正常なcacheとbaselineを置換しないこと、失敗後の再取得、通常/CRLF/各ヘッダ形式の保存を照らす。
 
+- 489 は `verify_submission_message.py --self-test` も実行する。合成 EML により、正確な添付 bytes と filename/attachment の宣言、別版・重複・本文との区別、MIME 不備の拒否、入力ファイルの不変を照合する。私信は CI に渡さない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 489 の役の自己申告 census**: 架空の通の `--count-self-test` で、同じ通の行の反復を通数へ加算しないこと、全文で役名の行を区別すること、初回・最終月を保つことを確認する。実 corpus や在任の判断は CI に持ち込まない。

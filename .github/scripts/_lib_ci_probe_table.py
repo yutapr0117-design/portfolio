@@ -151,4 +151,5 @@ def tools489(draft_version: str) -> tuple:
         (["prepare_gate_reading.py", "--argument-self-test"], r"argument-self-test: 28/28 passed"),
         (["_selftest_writer_arguments.py", "--self-test"], r"writer argument self-test: 64 / 64 passed"),
         (["_lib_archive_format.py", "--self-test"], r"archive-input self-test: 36/36 passed"),
+        (["verify_submission_message.py", "--self-test"], r"self-test: [1-9]\d* passed"),
     )

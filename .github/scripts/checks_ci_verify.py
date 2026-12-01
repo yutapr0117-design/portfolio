@@ -90,6 +90,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        添付生成器も合成入力で、版・全文pin・添付宣言の一致と保存結果を照合する。
        役の自己申告 census の通数は、架空の通で行の反復・役名の全文・月の範囲を照合する。実際の在任は判定しない。
        ドシエの公開到達性の検査が、一覧取得失敗を成功扱いしないことも合成資料で照合する。
+       提出用 EML の添付照合は合成 MIME の自己対照を走らせ、添付と本文・別版・符号化の不備を区別し、検査で入力を書かないことを確かめる。
        FAQ.md / SUBMISSION-MATERIALS.md が走査先に在ることと、.github/scripts/*.py 全件の構文も見る。(BLOCKING)
 
 """

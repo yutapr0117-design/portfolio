@@ -25,6 +25,9 @@ ACD-1.0 が「**レビュー結果を見たいと思える水準に達した**�
 
 承認申請の投稿先は公式 listinfo の `license-review@lists.opensource.org`。購読を確認しても到着済みとはせず、`submission.md` §D の手順 5 で公開アーカイブを確かめる。
 
+現在の提出対象については、手元へ書き出した EML を `verify_submission_message.py --eml` で照合できる。
+公開 checkout の本文 hash と実 MIME 添付の bytes・宣言を比べるだけで、過去の投稿の検証済み記録や配信の証明にはしない。
+
 判断は勘ではなく、**レンズを変えて読み、発見がゼロになるまで繰り返す**手順で下した。
 発見数の推移（4 → 2 → 1 → 2 → 0）を本文に記録している。使ったレンズの一覧は
 `acd-license-rationale.md` §5.2。
