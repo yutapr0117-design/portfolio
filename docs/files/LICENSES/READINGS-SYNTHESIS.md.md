@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READINGS-SYNTHESIS.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/REFLECTION-BACKFILL.md / LICENSES/REVISION-PROTOCOL.md
 ---
 
@@ -17,7 +17,7 @@ canonical-ref: LICENSES/REFLECTION-BACKFILL.md / LICENSES/REVISION-PROTOCOL.md
 
 ## How
 
-節の末尾の「反映:」の行（無ければ `REFLECTION-BACKFILL.md` の行）を集め、行き先の文の語で条文・register・入口に分けて数えた。B ごとの頻度は `count_b_topics.py` の出力を写した。
+節の末尾の「反映:」の行（無ければ `REFLECTION-BACKFILL.md` の行）を集め、行き先の文の語で条文・register・入口に分けて数えた。B ごとの頻度は `count_b_topics.py` の 2026-11-16 の出力を写した。決める側と分類された行を一つ以上持つ節を B ごとに数えた列も節数で、行数や発言者数ではない。
 
 ## Constraints
 
