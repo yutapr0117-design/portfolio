@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4-CHANGELIST.md
 ---
 
@@ -18,6 +18,8 @@ canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARI
 ## How (usage)
 
 新しい試作は「### 15.N T番号: …」の形で足す。「変えない」「退けた」を見出しに持つ節は、Check 468y が逐条の下書きの行と照らす。
+
+§15.22 T82 の逆側 (4) は、保存した BGB 524 条 1 項の詐欺的隠蔽についての片と、条全体を区別する。2026-12-01 に AI（ChatGPT）が公式の全項を照合し、2 項の種類物・将来取得の約束、取得時の認識又は重過失に基づく代替給付と、詐欺的隠蔽の場合の不履行の損害賠償の経路を記録した。§13 を変えなかった過去の判断は残すが、贈与なら欠陥責任が隠蔽の場合だけという理由は訂正する。ACD の具体的な付与への適用や免責の効力までは確定しない。保存した条文の片は変更していない。
 
 ## Constraints
 
