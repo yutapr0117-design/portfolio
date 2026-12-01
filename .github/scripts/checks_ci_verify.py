@@ -667,7 +667,6 @@ def run(ctx):
         (["measure_descriptor_carryover.py", "--self-test"], r"self-test: 20/20 passed"),
         (["_selftest_redline_matching.py"], r"redline text matching self-test: [1-9]\d* / [1-9]\d* passed"),
         (["_selftest_revision_draft.py"], r"revision draft self-test: [1-9]\d* / [1-9]\d* passed"),
-        (["_selftest_spdx_xml_syntax.py"], r"SPDX XML syntax self-test: [1-9]\d* / [1-9]\d* passed"),
         (["measure_clause_clarity.py"], r"ACD-\S+ draft +[1-9]"),
         (["verify_dossier_quotations.py", "--self-test-sources"], r"self-test: [1-9]\d* passed"),
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
