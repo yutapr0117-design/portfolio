@@ -46,3 +46,5 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ### For third parties / auditors
 - 各 PR で `npm run verify` exit 0・自己整合 Check 45/70/105 が monolith + 27 split module 横断で緑（Phase 30 で 6,965→6,840）。抽出前後の全 check 出力 diff で byte-equivalence を実証。
+
+- Check 489 は `make_redline.py --identity-self-test` で、本文の版と先行する注記を区別し、欠落・重複・不完全な識別子を拒否する対照を実行する。
