@@ -26,6 +26,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
+- Check 489 は `_selftest_rule_length.py` の12対照を実行する。実 rules CLI の419/420/421/1600字、通常候補・非対象・引用・重複と、保存済み Randal 氏の429字の候補を一時mboxから照らす。正式なアーカイブの取得や読了は行わない。
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。

@@ -229,7 +229,7 @@ def rules(out):
             when = "?"
         flat = re.sub(r"\s+", " ", own_text(body))
         for sentence in re.split(r"(?<=[.?!])\s+(?=[A-Z\"'(*])", flat):
-            if 25 < len(sentence) < 420 and RULE.search(sentence):
+            if 25 < len(sentence) and RULE.search(sentence):
                 key = re.sub(r"\W+", "", sentence.lower())[:90]
                 if key not in seen:
                     seen.add(key)
