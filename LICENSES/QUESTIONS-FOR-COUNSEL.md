@@ -702,6 +702,8 @@ the rule altogether?
 
 *The paragraph on what the law already settles in the European Union for this question (added 2026-11-16 or later) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 6: the law side" (moved unchanged on 2026-11-30).*
 
+Consider a host that emits a reservation header by default. If the host also controls rights in one component of the dataset, which rights and materials does the signal concern? Please distinguish the host’s authority from the Dedicator’s ability to withdraw a reservation under §6.3.
+
 **An answer would change** whether §6.2 and §6.3 can stay as statements of the Dedicator's own
 position, and whether the §16.2 rule does what it is meant to do or should be dropped; an answer to the second
 would say whether §6 is needed in Germany or only stated.
