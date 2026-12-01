@@ -187,7 +187,7 @@ def main() -> int:
     failures: list[str] = []
     directed: dict[str, dict[str, list[tuple[str, str]]]] = {}
     for lid, raw in rows:
-        if raw is None:
+        if raw is None or not raw.strip():
             failures.append(lid)
             continue
         text = raw.lower()
