@@ -30,6 +30,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
 
+Check 489 は `measure_legal_uncertainty.py --self-test-trials` で、試作の分類欄の確定形と、根拠にある他の試作の言及・否定を区別する12条件を照合する。
+
 ## Change impact
 
 - 新規 split module ゆえ Check 108 が本 doc を BLOCKING で要求。

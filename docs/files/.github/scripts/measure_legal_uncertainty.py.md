@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_legal_uncertainty.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 ---
 
@@ -20,6 +20,8 @@ canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 `python3 .github/scripts/measure_legal_uncertainty.py`（表）・`--pin`（今日の数を基準線にする）。2026-11-16 の基準線: Q 16・P 7・J 21・E 1、計 45（節ごとに数えるので、2 つの節を名指す問いは 2）。第 18 節の記録の行は `- §N.M | 命題: … | ①/②/③ | 状態: … | 法源: rounds/…` の形だけを読む。
 
 ## Constraints
+
+§19 の試作の閉鎖は分類欄の確定形（`試作 T174 で入った` / `試作 T174 を退けた`）から読む。根拠の文章にある別の試作の採用・却下や、否定・未定の文を現在の試作の閉鎖にしない。分類欄が未決のままなら開いた試作として残す。`--self-test-trials` は12条件を実際の台帳集計へ渡し、Check 489 でも照合する。
 
 「出典あり」の行の法源の file が無ければ ⚠ を出して終了コード 1。数が減ることは不確実性が減ったことの必要条件で、十分条件ではない（台帳の「establish しないこと」）。
 
