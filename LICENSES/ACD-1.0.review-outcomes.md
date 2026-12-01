@@ -348,8 +348,8 @@ Fontana 氏は BSD-3 の条に近い読みを示した。**後の承認を「BSD
 
 ### 手続きの再確認
 
-*"Decision date: due no later than the first Board meeting after October 23, 2023"*
-（2023-08-23 提出の 60 日後）——**§1.116 で見た運用と同じ。**
+[*"Decision date: due no later than the first Board meeting after October 23, 2023"*](rounds/2017-11-license-review-unicode-data-files-observed-2of3.txt#L188-L189)
+（2023-08-23 提出の 2 暦月後・61 日後）——**§1.116 で見た運用と同じ。**
 
 ## 1.120 英語としての不可解さは、実際に書かれた否決理由である —— そして「弁護士を雇え」の最も鋭い形が記録に在る（2026-09-27）
 
