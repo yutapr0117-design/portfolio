@@ -207,7 +207,8 @@ def external_reference(line: str, match: re.Match) -> bool:
     before = line[max(0, match.start() - 80):match.start()]
     after = line[match.end():match.end() + 40]
     return bool(document_reference(line, match) or FILE_BEFORE.search(before)
-                or other_instrument_reference(before) or FOREIGN.search(before) or SELF.search(after))
+                or other_instrument_reference(before) or FOREIGN.search(before) or SELF.search(after)
+                or re.match(r"\s+of\s+(?:the\s+)?(?:Apache|GPL|MPL|EPL|AGPL|LGPL|UPL)\b", after, re.I))
 
 
 def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tuple[int, int]]) -> tuple[str, list[str]]:
@@ -278,6 +279,7 @@ def rewrite_regressions() -> list[str]:
     protected.append("He wrote \"§2.7\".")
     protected.append("引用「§2.7」。")
     protected.append("§2.7−8.4")
+    protected.append("Section 2.7 of Apache-2.0 applies.")
     bad = [s for s in protected if rewrite(s, cmap)[0] != s]
     for text, expected in [("§2.7 applies.", "§6.1 applies."),
                            ("ACD-1.0 §8.4.\n\n§2.7 applies.", "ACD-1.0 §8.4.\n\n§6.1 applies."),
