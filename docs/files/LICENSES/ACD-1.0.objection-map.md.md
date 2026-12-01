@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.objection-map.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md / LICENSES/ACD-1.0.against.md / LICENSES/REVIEWERS.md
 ---
 
@@ -27,6 +27,7 @@ canonical-ref: LICENSES/ACD-1.0.review-precedents.md / LICENSES/ACD-1.0.against.
 
 ## Constraints
 
+- Tiwaz の近い変種への保留は、逐語の不一致では除外しない。語の比較と許諾・条件・効果の差を分け、gap の実質を審査へ示す。
 - **「当たらない」は我々の読みであって審査者の判断ではない**、と文書自身が明記している
 - **反論は組み合わさる**（長い + 採用 1 件 + 弁護士が読んでいない）。表は個別にしか答えない
 - 網羅ではない。読んだ窓は `PEER-REVIEW-WATCH.md` にある
