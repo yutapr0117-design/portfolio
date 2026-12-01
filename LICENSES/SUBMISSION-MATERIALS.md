@@ -101,7 +101,7 @@ SUBMISSION-TARGET が示す ACD-1.4 である。1.0 向けの旧文面は同フ�
 |---|---|---|
 | §9.2 の第 3 文から列挙 *"Sections 3 to 8 and Section 12"* と *"in full"* を外し、*"a right that this Dedication reaches"* を足した | 一部しか当たらなくなった・新しい限定が入った | 列挙の外の条（§13・§14・§2・§10・§15・§16 など）まで、Dedication 全体が当たる形にした —— 狭めたのではなく広げた。*in full* は §11.4・§12 の限りを越えて読まれうるので外した。足した語は §11.4（*"It reaches nothing else"*）がもともと置いている限りを §9.2 に書いただけで、範囲は変わらない（E72・1c の点検） |
 | §8.4 の閾値の理由を替えた | 閾値を課すようになった | 閾値を課さないことは変わらない。1.4 の §8.4 は理由を述べない（*"That is a question of causation and not of quantity: no threshold of how much of the Work was used is imposed."*・T80 で「越えたかを判定できない（§6.5）」の句も外した。2026-11-29 訂正: この欄は理由を替えたと書いていた） |
-| 理由・説明の文を外した（§2.8・§8.4・§8.6・§11.4・§12.4・−240 語） | 作用が減った | 作用の文は残し、理由だけを外した（Chestek 氏の *"I question whether they belong in the agreement at all."*・#295） |
+| 理由・説明の文を外した（§2.8・§8.4・§8.6・§11.4・§12.4・−240 語） | 作用が減った | 作用の文は残し、理由だけを外した（Chestek 氏の [*"I question whether they belong in the agreement at all."*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-5of6.txt#L127-L128)（Chestek 氏は、必要な説明なら番号を付けて議論中に指せるようにする案も示した。理由を削ることだけを勧めた発言ではない）・#295） |
 | §8.1 は *"derived from"*、§8.4・§6.4 は *"resulting from"* | 語の違いで §8.1 が狭まった | 2 つの許諾の対象の違い（§8.1 は Work とそこから派生したもの、§8.4 は計算的利用の結果）で、意図したもの。§8.4 は *"a grant in its own right"* |
 | §5.2(a) から *"apply"* を外した | Dedicator が DRM を掛けてよくなった | 掛けることは許すが、その手段について権利を主張せず、回避の法を向けない（T64・E82）。許された使い方で行う回避は授権し、禁じる力も放棄する（T124・GPL-3.0 §3 第 2 段の型） |
 
