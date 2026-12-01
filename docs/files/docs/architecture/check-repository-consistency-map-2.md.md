@@ -19,6 +19,8 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 行を読む Check —— 64（番号の一意）・105（地図と実装の一対一）・478（所在の列）—— は `.github/scripts/_lib_check_map.py` の `CHECK_MAP_FILES` で本体とこの冊を順に読む。496（表のセルの数）は `docs/architecture/*.md` の glob で読む。
 
+444n の行は root REUSE.toml の実 annotation と最後の一致による適用版照合、受領文書の NOASSERTION override の保持を説明する。これは root 宣言の整合性であり、REUSE 全適合の認証ではない。
+
 ## Constraints
 
 - Check 489 の私信hash互換18条件は、合成した旧キーを実 tree scan と builder CLI で対照する。実私信を読む検査や正式一覧を作り直す処理ではない。
