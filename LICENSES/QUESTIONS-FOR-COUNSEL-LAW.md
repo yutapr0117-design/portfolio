@@ -73,16 +73,23 @@ Those questions require their own applicable conflict rules.
 
 ## Question 8: the law side
 
-**What the law already settles in the United States (added 2026-11-16).** The Supreme Court held in
+**What the law settles about rejection in the United States (added 2026-11-16; scope corrected 2026-11-30).** The Supreme Court held in
 *Mission Product Holdings v. Tempnology* (2019) that *"Rejection of a contract—any contract—in bankruptcy
 operates not as a rescission but as a breach"*, that *"Such an act cannot rescind rights that the
 contract previously granted"*, and that *"the counterparty retains the rights it has received under
 the agreement"*; the opinion uses the definition that a contract is executory if *"performance remains
 due to some extent on both sides"* (`rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt`,
-read through a fetch tool and not a byte copy). So in the United States the question narrows to two
-steps: whether a licence that puts no obligation on the licensee is executory at all (our reading is
-that it is not; the Court did not decide a case like this), and, if it is, rejection still leaves the
-rights already granted, without relying on §365(n). The same reasoning reaches the covenants if they
-are "any contract", which narrows the second question (question 8 in [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md)) to jurisdictions other than the United
-States. Whether the surviving rights include a particular ACD covenant remains a question for counsel (the opinion and the statutory extracts are in the snapshot cited above). What remains open is the law of those jurisdictions (Germany is being read under §103 of the
-Insolvency Code) and the cross-border balancing of *Jaffé v. Samsung*.
+read through a fetch tool and not a byte copy; its 2026-11-30 provenance correction distinguishes
+the Syllabus extract from the Court's opinion). For rejection, two steps remain: whether a licence
+that puts no obligation on the licensee is executory at all (our reading is that it is not; the Court
+did not decide a case like this), and which rights would survive breach under applicable
+non-bankruptcy law. The opinion's pp.9–10 expressly leave room for special contract terms or state
+law. Calling a covenant "any contract" does not establish which rights it confers or which survive
+breach; that question remains for counsel in the United States too.
+
+The opinion's pp.11–12 also distinguish rejection from statutory avoidance powers under §§544–553,
+including §548(a). Those powers require their own conditions; the rejection holding does not make
+an ACD grant immune from them. Whether a particular grant falls within those provisions and satisfies
+their conditions remains unestablished. The official opinion and §548(a)(1) were rechecked in
+`rounds/2026-11-30-us-tempnology-rejection-avoidance-snapshot.txt`. These domestic questions remain
+alongside other jurisdictions' law and the Chapter 15 balancing in *Jaffé v. Samsung*.

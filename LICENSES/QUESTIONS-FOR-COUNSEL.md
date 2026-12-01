@@ -745,7 +745,7 @@ and it noted that §103 of the German Insolvency Code, unlike §365, *"does not 
 intellectual property licenses"* (`rounds/2026-11-19-us-jaffe-v-samsung-4th-cir-2013-snapshot.txt`, text extracted from the court's PDF; the
 case was about patent licences under Chapter 15 and was decided before *Tempnology*). The protection §365(n) gives reaches the licence of copyright as well as of patents: 11 U.S.C. §101(35A) defines *"intellectual property"* to include *"(E) work of authorship protected under title 17"* and *"(B) invention, process, design, or plant protected under title 35"*, and not trademarks (`rounds/2026-11-19-us-11-usc-101-35a-intellectual-property-snapshot.txt`). So the core of the question is whether §2.9's statement that nothing in the
 Dedication is, *"under its terms"*, *"suspended by, or revived by"* such a proceeding or an officer's act would be read
-the same way under another jurisdiction's insolvency law.
+the same way under the applicable insolvency law, including United States rules beyond rejection.
 
 A second question is about the covenants. §365(n) protects a licensee; ACD's §5 covenants (and the
 patent covenant of §8.6) are promises not to sue, not licences. A drafting precedent exists for
@@ -761,9 +761,11 @@ E79)? ACD-1.4 does not add such a sentence, for that second reason
 For patents in the United States the gap narrows: the Federal Circuit held that *"a non-exclusive
 patent license is equivalent to a covenant not to sue"* (*TransCore v. Electronic Transaction
 Consultants*, 2009; `rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt`), so the patent
-covenant of §8.6 and the licences of §8.1 and §8.4 should fare alike there, and after *Tempnology* (`QUESTIONS-FOR-COUNSEL-LAW.md`, "Question 8: the law side")
-rejection leaves either in place. The case is about patent exhaustion; whether the same line reaches the
-copyright covenants of §5 we have not found.
+covenant of §8.6 has a reason to be examined alongside the licences of §8.1 and §8.4.
+*TransCore* decided patent exhaustion, not the covenant's classification under §365(n).
+After *Tempnology*, the further question is which rights survive breach under non-bankruptcy law,
+with avoidance considered separately (`QUESTIONS-FOR-COUNSEL-LAW.md`, "Question 8: the law side").
+This remains open for both patent and copyright covenants; their labels do not decide it.
 
 A third question is German. German insolvency law gives the administrator two tools. The election not to
 perform (InsO section 103) is limited to a mutual contract (*"Ist ein gegenseitiger Vertrag"*), and ACD asks

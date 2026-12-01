@@ -364,7 +364,7 @@ After（§14.2 の末）: *"Section 14 does not limit the Dedicator's liability 
 
 After: *"Nothing in this Dedication is, under its terms, conditioned on, suspended by, or revived by an insolvency …"*
 
-**消える／狭まる不確実性**: ドイツで旧文が偽になる読み（§18.1 の §2.9 の行）。否認されうるかは法の側に残り、問 8 が持つ。米国では Tempnology（2019）で拒絶は解除ではなく既に与えた権利は残る（2f）ので、旧文は米国ではほぼ真だった。
+**消える／狭まる不確実性**: ドイツで旧文が偽になる読み（§18.1 の §2.9 の行）。否認されうるかは法の側に残り、問 8 が持つ。**2026-11-30 訂正**: Tempnology（2019）は拒絶そのものの効果を述べ、別の要件を持つ否認権を区別している。「旧文は米国ではほぼ真だった」という当初の評価は広すぎた。米国の否認権への当たり方も法の側に残る（`jurisdictions.md` §5・`rounds/2026-11-30-us-tempnology-rejection-avoidance-snapshot.txt`）。
 
 **⚠ 逆側**: (1) *under its terms* は、法による停止・否認が在ることを本文が自分で示す。(2) 第 2 文（管財人を §2.8 の譲受人として扱う）は変えないので、管財人が §2.8 の拘束を受けるかは法が決める（問 8）。
 
@@ -666,7 +666,7 @@ Perens 氏の文は 1999〜2024 年にわたり、ドシエの中で最も多く
 | §2.6 第 4 文 | *"No separate instrument, assignment, or agreement is needed to place a Contribution under this Dedication."* —— 書面や別の合意は法的に要らない | 受け身の *is needed* が法の命題として読め、書面や権利ごとの明示を要する法域（フランス CPI L131-2・L131-3 は著作者の権利の移転に書面と権利ごとの明示を求める）では偽になりうる。ACD は権利を移転しないので当たりにくいが、提出者の権利を Work へ献呈させる形は移転に近く読まれうる | **②** → **T84 で入った（2026-11-16）**: *"This Dedication requires no separate instrument, assignment, or agreement to place a Contribution under it."*（0 語）—— 文書自身の要求の言明になり、法が別に書面を求めるかは言わない |
 | §2.7 | Dedicator の持つ権利だけに届く | 範囲を限る起草の言明 | ① |
 | §2.8 | 承継人・譲受人を拘束する | *"to the fullest extent the law permits"* と法に条件づけた形。拘束の範囲の法域差は起草では閉じない（SELF-AUDIT の E）| ①（範囲の差は ③）|
-| §2.9 | 倒産の手続は献呈に影響せず、管財人は譲受人として扱う | 米国: Tempnology（2019）は拒絶を解除でなく違反とし、既に与えた権利は残るとした。executory は *"performance remains due to some extent on both sides"* で、受け手に義務の無い ACD の licence は当たりにくい（2f が法源を rounds に置く）。ドイツ InsO 103 条の選択権が及ぶかは問 8 | 米国は ①（法源つき）。ドイツは **②** → **T89**（*"under its terms"* で文書の中の効果に絞る・管財人の否認 InsO 134 条は法の側に残る・`rounds/2026-11-16-inso-103-129-134-143-gesetze-im-internet-snapshot.txt`）|
+| §2.9 | 倒産の手続は献呈に影響せず、管財人は譲受人として扱う | 米国: Tempnology（2019）は拒絶を解除でなく違反とし、既に与えた権利は残るとした。executory は *"performance remains due to some extent on both sides"* で、受け手に義務の無い ACD の licence は当たりにくい（2f が法源を rounds に置く）。ドイツ InsO 103 条の選択権が及ぶかは問 8 | 米国の拒絶そのものの効果は ①。否認権への当たり方は米国でも ③（2026-11-30 訂正・`jurisdictions.md` §5）。ドイツは **②** → **T89**（*"under its terms"* で文書の中の効果に絞る・管財人の否認 InsO 134 条は法の側に残る・`rounds/2026-11-16-inso-103-129-134-143-gesetze-im-internet-snapshot.txt`）|
 | §3.1・§3.3 | 放棄・waiver | *"to the fullest extent permitted by the law of each jurisdiction"*・*"where the law … permits it to be waived"* と法に条件づけた形 | ① |
 | §3.2 | 放棄は報酬請求権（補償・報酬・徴収・使用料）を含む | §3.1 の「法の許す限り」の下に入る。ドイツの法定報酬請求権（UrhG 63a 条など）は事前に放棄できないが、条件づけた形なので文は偽にならない | ①（法の限りで空になる部分がある）|
 | §4.1 | 譲渡可能・再許諾可能 | ドイツ UrhG 34 条・35 条は譲渡・再許諾に著作者の同意を要するが、許諾の語自体がその同意になる | ① 。*irrevocable, perpetual* の米国での効力は §2.2 の行の Gagnon（2008）と同じ根。17 U.S.C. §101 は非独占の許諾を「著作権の移転」から外し（*"but not including a nonexclusive license"*）、§204(a) の署名した書面の要件はこの licence に掛からない（`rounds/2026-11-19-us-title-17-35-and-dsm-2-3-7-snapshot.txt`・2f・2026-11-19。逆側の §205(e) と VARA は署名を要する） |
