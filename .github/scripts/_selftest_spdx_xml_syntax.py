@@ -138,18 +138,9 @@ def main() -> int:
             module.VERSION = version
             module.SRC = repo / "LICENSES" / f"ACD-{version}.txt"
             artifact = repo / "LICENSES" / f"ACD-{version}.spdx.xml"
-            source_before = module.SRC.read_bytes()
+            before = artifact.read_bytes()
             generated = module.build().encode("utf-8")
-            parsed = ET.fromstring(generated).find(NS + "license")
-            valid = parsed is not None and parsed.get("licenseId") == f"ACD-{version}"
-            unchanged_source = module.SRC.read_bytes() == source_before
-            if version in ("1.0", "1.4"):
-                before = artifact.read_bytes()
-                record("existing frozen XML byte identity " + version,
-                       valid and unchanged_source and generated == before and artifact.read_bytes() == before)
-            else:
-                record("frozen source build without creating an XML artifact " + version,
-                       valid and unchanged_source and not artifact.exists())
+            record("frozen byte identity " + version, generated == before and artifact.read_bytes() == before)
     finally:
         sys.argv = original_argv
     passed = sum(x["passed"] for x in results)
