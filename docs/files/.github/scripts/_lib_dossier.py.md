@@ -46,8 +46,6 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 
 `counted_claim_misses` は数値を述べる文の全出現を実測に当てる。先頭が正しくても後の異なる申告を検出し、同じ正しい申告の繰り返しを認める。複数の数を持つ文も組として照合し、申告が一つも読めない場合は失敗を返す。Check 460(g) の入口の件数に使用し、組込みの doctest で正負・順序の両側を対照する。
 
-`submission_requirement_count()` は Check 463 の `run()` 内の `_req463` を Python の構文木から導出する。引用符・改行・コメントや説明文字列で件数を変えず、空・重複名・読めない定義を失敗とする。単一のリテラル一覧が対象で、動的な定義を実行して推測しない。22 の合成対照を Check 460(s) が毎回実行する。
-
 - 一覧の順は #N の順と同じにする（#N の参照の解決は番号で行う）。
 - `startswith("ACD-1.0.against")` で名前を見ている所（472e の除外・`find_quote_retractions.py`）は、2 つ目の file 名がその接頭辞を持つ限りそのまま働く。
 
