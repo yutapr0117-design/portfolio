@@ -90,6 +90,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A6. 特許を持っている。適用してよいか
 
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.patentUseForTraining.value` を読むとき、true は §8.4 の許諾が存在することを示す。ある学習システムについては、適用者が所有・支配する請求項か（§8.5）、侵害を生じる特徴が全部または一部でも作品の内容に由来するか（§8.4）を個別に照合する。
+
 > **English:** Only if You are willing to license them. Section 8.1 grants a licence under every
 > patent claim You own or control that acts in respect of the Work or anything derived from it
 > would infringe, where the infringement is caused by subject matter contained in the Work as
