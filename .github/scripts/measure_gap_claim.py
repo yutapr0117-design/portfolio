@@ -344,6 +344,11 @@ def main() -> int:
         print("No licence texts selected; no comparison can be reported.", file=sys.stderr)
         return 1
 
+    identifiers = [lid for lid, _ in rows]
+    if len(set(identifiers)) != len(identifiers):
+        print("Duplicate licence identifiers in the comparison population; check for overlapping pages.", file=sys.stderr)
+        return 1
+
     hits: dict[str, list[str]] = {t: [] for t in TERMS}
     near_patent_output: list[str] = []
     failures: list[str] = []
