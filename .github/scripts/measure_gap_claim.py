@@ -310,7 +310,9 @@ def _corpus(argv: list[str]):
             raw = Path(f).read_bytes()
             digests.append(f"{Path(f).name} sha256 {hashlib.sha256(raw).hexdigest()[:12]}")
             pages += json.loads(raw.decode("utf-8"))
-        rows = [(p.get("slug", "?"), html.unescape(re.sub(r"<[^>]+>", " ", (p.get("content") or {}).get("rendered", ""))))
+        if any(not isinstance(p.get("slug"), str) or not p["slug"].strip() for p in pages):
+            raise SystemExit("A WordPress licence page has no slug; cannot attribute its evidence.")
+        rows = [(p["slug"], html.unescape(re.sub(r"<[^>]+>", " ", (p.get("content") or {}).get("rendered", ""))))
                 for p in pages]
         return (f"opensource.org WP API license pages: {len(rows)} ({'; '.join(digests)})\n"
                 f"  source: {WP_LICENSE_API.format('1, 2, …')}"), rows
