@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-28
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -202,21 +202,31 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 この段は根拠の記録で、英文の答えに足す文面ではない。どう言うかは送る人が決める（`REVISION-PROTOCOL.md` ゲート 0）。
 
-### Q24. §2.2 の末文（1.0 の §15.5・不行使を放棄と読むな）——やりすぎではないか
+### Q24. §2.2 の末文（1.0 の §15.5・沈黙や不行使から与えたものを狭めるな）——やりすぎではないか
 
-> **English:**
+> **English (ACD-1.4):**
 >
-> The last sentence of Section 2.2 runs in one direction only: silence, delay or
-> non-enforcement by the Dedicator does not *revive, reserve, or narrow* anything
-> given away. It
-> cannot be used by the Dedicator to claw anything back — it is the opposite of
-> the usual no-waiver clause, which preserves the drafter's rights.
+> The last sentence of Section 2.2 addresses what this Dedication gives away.
+> Silence, delay or non-enforcement by the Dedicator does not revive, reserve
+> or narrow that subject matter. It is not a provision preserving the
+> Dedicator's rights against an inference of waiver. The former question
+> heading, "do not read non-enforcement as waiver", described the wrong direction.
 >
-> The failure mode it guards against is specific. In a normal licence, the rule
-> that non-enforcement does not waive a right protects the licensor. Here that
-> same rule would work backwards: a successor could argue that because the
-> Dedicator never enforced, nothing was ever intended to be given up. Section
-> 2.2 says that argument is not available.
+> For example, the Dedicator's later silence is not, under this sentence, a
+> basis for narrowing a permission already granted. The sentence does not
+> create a grant over rights that the Dedicator did not hold or give away
+> (Sections 2.7 and 11). Nor does it by itself establish that a successor is
+> bound: Section 2.8 states the intended succession rule and its legal limit.
+> The scope of each grant, the binding of a particular successor, and any
+> mandatory rule of law still need their own analysis.
+
+**2026-12-01・版と作用方向の訂正:** 旧見出しは「不行使を放棄と読むな」とし、本文が与えたものを
+沈黙等で取り戻させない方向と逆に読めた。1.0 の §15.5 は、列挙した放棄・許諾・約束の対象を
+Dedicator の行為等で復活・留保・縮小させない文に続けて、通常の不行使と放棄の準則を、与えたものを
+Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 の末文へまとめられている。
+旧英文の「通常のライセンスなら」「承継人は意思が無かったと主張できる」という一般化を、
+この末文だけで成立する法的推論として使わない。原文は [1.0 §15.5](ACD-1.0.txt) と
+[1.4 §§2.2・2.7・2.8・11](ACD-1.4.txt) で照合し、対象と法的効力を分ける。
 
 ### Q25. §2.9（1.0 の「fully performed / not executory」）——米国倒産法を意識しているのか
 
