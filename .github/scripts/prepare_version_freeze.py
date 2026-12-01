@@ -736,10 +736,21 @@ def freeze_date(value: str) -> str:
     return parsed
 
 
+def freeze_date(value: str) -> str:
+    """実在する暦日を YYYY-MM-DD の形で受け取り、書込み前に誤記を止める。"""
+    import datetime
+    try:
+        parsed = datetime.date.fromisoformat(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("確定日は実在する YYYY-MM-DD の日付で指定する") from exc
+    if parsed.isoformat() != value:
+        raise argparse.ArgumentTypeError("確定日は YYYY-MM-DD の形で指定する")
+    return value
+
+
 def main() -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
-    require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", type=freeze_date, help="確定の日 (YYYY-MM-DD)")
     ap.add_argument("--not-for-submission", action="store_true",
@@ -747,6 +758,7 @@ def main() -> int:
     ap.add_argument("--rehearsal", action="store_true", help="予行 (rehearse_version_freeze.py が使う): 効果の差の読みの門を知らせるだけで止めない")
     ap.add_argument("--report", metavar="VERSION", help="提出対象を切り替える日に読む行を出す (確定はしない)")
     args = ap.parse_args()
+    require_unambiguous_origin()  # 日付の入力検査を終えてから repository を読む
     if args.report:
         return report(args.report)
     if not args.date:

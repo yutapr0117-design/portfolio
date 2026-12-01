@@ -15,6 +15,39 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
 """
 
 
+def freeze_date_selftest_errors() -> list[str]:
+    """実 main の入力を対照する。版の確定・読み手の起動・正式記録の変更は行わない。"""
+    import contextlib
+    import io
+    import sys
+    from unittest.mock import patch
+    import _lib_git_guard
+    import prepare_version_freeze as freeze
+
+    class ReachedRepository(Exception):
+        pass
+
+    failures = []
+    cases = [(day, False) for day in ("2026-02-30", "2025-02-29", "2026-13-01", "0000-01-01",
+                                      "20260228", "2026-W01-1", "2026-2-1", "tomorrow")]
+    cases += [(day, True) for day in ("2026-02-28", "2024-02-29", "2026-12-01")]
+    for day, valid in cases:
+        argv = ["prepare_version_freeze.py", "--date", day, "--not-for-submission", "--rehearsal"]
+        with patch.object(sys, "argv", argv), contextlib.redirect_stderr(io.StringIO()), \
+                patch.object(_lib_git_guard, "require_unambiguous_origin", side_effect=ReachedRepository):
+            try:
+                freeze.main()
+            except ReachedRepository:
+                if not valid:
+                    failures.append(f"不正な確定日 {day} で repository の処理へ進んだ")
+            except SystemExit as exc:
+                if valid or exc.code != 2:
+                    failures.append(f"確定日 {day}: 期待しない終了 {exc.code}")
+            else:
+                failures.append(f"確定日 {day}: 入力検査の到達先を確認できない")
+    return failures
+
+
 def run(ctx):
     check = ctx.check
 
@@ -44,6 +77,7 @@ def run(ctx):
     _bad504b += history_selftest_errors()
     from rehearse_version_freeze import freeze_process_selftest_errors
     _bad504b += freeze_process_selftest_errors()
+    _bad504b += freeze_date_selftest_errors()
     import doctest
     import rehearse_version_freeze
     if doctest.testmod(rehearse_version_freeze).failed:
