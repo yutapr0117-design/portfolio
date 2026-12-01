@@ -100,6 +100,9 @@ def clauses(text: str) -> dict[str, str]:
     """番号から条文を引く。重複があれば前の条を上書きせず入力エラーとする。"""
     """本文終端より後の番号付き例示を条へ混ぜない。"""
     body = text.split("\n" + RULE + "\n", 1)[-1]
+    if re.search(r"^  \d+\.\d+[ \t]*\n(?:[ \t]*\n)*(?=  \d+\.\d+\s|\d+\. |END OF TERMS|\Z)", body, re.M):
+        print("Empty clause in comparison input", file=sys.stderr)
+        sys.exit(2)
     numbers = re.findall(r"^  (\d+\.\d+)(?=\s|$)", body, re.M)
     if len(numbers) != len(set(numbers)):
         print("Duplicate clause number; cannot compare revisions", file=sys.stderr)
