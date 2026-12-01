@@ -380,6 +380,39 @@ def reference_context_errors(root):
     return bad
 
 
+def attribution_annotation_errors(root):
+    """実 --attribution CLI に一時 mbox を渡し、注記の回収で引用境界を越えないことを測る。"""
+    quote = "The original legal statement includes enough words to identify its author"
+    cases = (("ordinary own", quote, True), ("own annotation", ">>" + quote + "<<", True),
+             ("indented own", " >>" + quote + "<<", True),
+             ("wrapped own", ">>The original legal statement includes\n> enough words to identify its author<<", True),
+             ("reply quotation", "> >>" + quote + "<<", False), ("deep quotation", ">>>" + quote + "<<", False),
+             ("nested quotation", ">> >>" + quote + "<<", False),
+             ("forwarded", "My reply.\n-----Original Message-----\n>>" + quote + "<<", False),
+             ("attachment", "My reply.\n-------------- next part --------------\n>>" + quote + "<<", False),
+             ("own before forward", ">>" + quote + "<<\n-----Original Message-----\nOther words.", True))
+    bad = []
+    for label, body, expected in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            (target / "LICENSES").mkdir()
+            cache = target / "cache"
+            cache.mkdir()
+            (target / "LICENSES" / "probe.md").write_text('Reader 氏 2026: *"' + quote + '"*\n', encoding="utf-8")
+            (cache / "license-review-2026-November.txt").write_text(
+                "From reader at example.invalid  Mon Nov 30 00:00:00 2026\n"
+                "From: reader at example.invalid (Alex Reader)\nDate: Mon, 30 Nov 2026 00:00:00 +0000\n"
+                "Subject: Legal interpretation\nMessage-ID: <fixture@example.invalid>\n\n" + body + "\n", encoding="utf-8")
+            result = subprocess.run([sys.executable, str(root / ".github" / "scripts" / "verify_dossier_quotations.py"),
+                                     "--attribution", "--root", str(target)], cwd=root, text=True,
+                                    capture_output=True, timeout=30,
+                                    env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "DOSSIER_ARCHIVE_CACHE": str(cache),
+                                         "DOSSIER_EXTRA_SOURCES": ""})
+            if result.returncode or ("帰属の照合: 一致 1" in result.stdout) != expected or "通 1 件" not in result.stdout:
+                bad.append(f"annotation attribution: {label} (exit {result.returncode})")
+    return bad
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -723,7 +756,7 @@ def run(ctx):
     # 表は _lib_ci_probe_table.py（2026-12-02 に分けた・行を足すのはそちら）
     from _lib_ci_probe_table import tools489 as _tools489_of
     _tools489 = _tools489_of(_mqd489._current_draft_version())
-    _bad489 = comparison_argument_errors(ROOT) + submission_argument_errors() + reference_context_errors(ROOT)
+    _bad489 = comparison_argument_errors(ROOT) + submission_argument_errors() + reference_context_errors(ROOT) + attribution_annotation_errors(ROOT)
     _bad489 += [f"measure_quote_drift.py: 外向きの走査先に {_face489} が無い"
                for _face489 in ("FAQ.md", "SUBMISSION-MATERIALS.md") if _face489 not in _mqd489.FACES]
     from _lib_quotation_faces import declaration_boundary_selftest_errors
