@@ -72,7 +72,7 @@ there a word that would cover them without reaching things that are not artefact
 
 **The 1.4 draft answers this part (trial T95).** The list in §1.7, §6.4 and §8.4 now ends *"output, or
 other data"*, so every artefact above that is data is named, while a physical product made from an
-output is left out on purpose, because §8.4 would otherwise grant a patent licence to manufacture it.
+output is left out on purpose, to avoid suggesting that manufacture is licensed merely because the design came from an output. The particular claim, the infringing feature and the Dedicator’s ownership or control must still be assessed (§§8.4–8.5).
 *"artefact"* was tried first and dropped for that reason. **What remains:** is there an artefact of
 processing in your work that is neither data nor an output?
 
