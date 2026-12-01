@@ -127,7 +127,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 >
 > **Three qualifications belong in the same answer.** The decision is **not
 > final**: the Senat admitted a Revision to the Bundesgerichtshof. The original
-> record relied on the **court's press release**. The subsequent AI examination used a third-party reproduction of the judgment, not a retrieved official full text, and does not establish that the submitter or counsel has reviewed the judgment. And the
+> record relied on the **court's press release** — the release says an
+> anonymised full text can be requested, and I have not requested it. The subsequent examination by another AI (ChatGPT, the author of PR 5885) used a third-party reproduction of the judgment, not a retrieved official full text, and does not establish that the submitter or counsel has reviewed the judgment. And the
 > same court held that the dataset's creation was **independently justified as
 > scientific research** under UrhG 60d 条, notwithstanding that commercial
 > providers could use the dataset; where that limitation applies, a reservation
