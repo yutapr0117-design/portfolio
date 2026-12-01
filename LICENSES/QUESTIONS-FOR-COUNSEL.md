@@ -199,9 +199,15 @@ software copyright remain the questions in 1(l); §2.8's limit leaves them to th
 answers outright: PatG section 15(3), *"Ein Rechtsübergang oder die Erteilung einer Lizenz berührt nicht
 Lizenzen, die Dritten vorher erteilt worden sind."* (a transfer or a licence does not affect licences
 granted to third parties before it; `rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`), so §8's licences bind a later owner of
-the patent there. In the United States, 35 U.S.C. section 261 voids an unrecorded *"assignment, grant or
-conveyance"* against a later purchaser without notice; whether a non-exclusive licence given to the
-public is such an interest we have not read a case on. A signed statement of abandonment may also
+the patent there. In the United States, [35 U.S.C. section 261](https://uscode.house.gov/us/usc/119-120/t35/s261/)
+makes an interest constituting an assignment, grant or conveyance ineffective against a subsequent
+purchaser or mortgagee who gives valuable consideration without notice, unless it is recorded in the
+Patent and Trademark Office within three months of its date or before the subsequent purchase or
+mortgage. Thus lack of recording alone does not establish that every later owner takes free of the
+interest: a gratuitous successor is outside that purchaser/mortgagee rule, and timely recording is an
+express exception. These conditions are also in `rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`
+and were checked against the House's text on 2026-11-30. Whether a non-exclusive licence given to the
+public is such an interest remains a separate question; we have not read a case on it. A signed statement of abandonment may also
 be recorded with the Copyright Office (Compendium of U.S. Copyright Office Practices, 3rd ed.,
 §2311), which makes a public record of it but gives no opinion on its legal effect, and may not
 bind heirs, successors or joint owners; and under 17 U.S.C. §205(c) a record is constructive
