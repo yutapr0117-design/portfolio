@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 `ACD-1.0.review-readings.md` §1.195 の一次資料として置く。曖昧さが承認を止める条件（§1.193 の MS-RL と対になる）と、独自の価値（B10）の両方に当たる。
 
+この発言は、本文が要件に反する場合と、二通りに読めて適合性を判断できない場合を、理事会が変更を求める別の理由として挙げた。ACD でも、境界事例で Covered Rights の範囲が一意に読めるかを試すと後者を検証できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2018-06-license-review-board-change-requests-and-unique-value-observed.txt#L27-L33) · [ACD-1.4 §1.5](../../../../LICENSES/ACD-1.4.txt#L91)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-12 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。引用で終わる通は引用の始まりで切り、ヘッダにそう書いた。
