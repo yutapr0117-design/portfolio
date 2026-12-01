@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.gap-census.md
 audience: licence reviewers, OSI license-discuss / license-review participants, 後任 AI
-last-updated: 2026-11-04
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.gap-measurements.md §1.97 (条件の有無を同じ 141 本で数えた census) / LICENSES/ACD-OSI-BOTTLENECKS.md (gap の扱い)
 ---
 
