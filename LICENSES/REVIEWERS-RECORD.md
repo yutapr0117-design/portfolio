@@ -10,8 +10,7 @@ canonical-ref: LICENSES/REVIEWERS.md (the entry point; this page was part of it 
 
 This page holds two parts of [`REVIEWERS.md`](REVIEWERS.md), moved here on 2026-11-24 so that the
 entry point is shorter. No sentence was changed in the move. The weaknesses, the disclosures and the
-strongest thing against each part of the case stay on the entry point; the complete adverse record is
-[`ACD-1.0.against.md`](ACD-1.0.against.md).
+strongest thing against each part of the case stay on the entry point; the adverse record continues across [the first volume](ACD-1.0.against.md) and [the second](ACD-1.0.against-2.md).
 
 ## What the record already says in its favour
 
