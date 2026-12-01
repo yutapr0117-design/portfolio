@@ -91,21 +91,21 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録・�
 測っていない** ——`ACD-1.1-SELF-AUDIT.md` §3k が相互参照の密度を測ったが、
 **解釈のばらつきそのものを測る方法を我々は持っていない。**
 
-## 1.99 2 つ目の label ——「vanity」は、このリストでは定義を持っている（2026-09-19）
+## 1.99 2 つ目の label ——「vanity」と再利用できないライセンスの分類（2026-09-19）
 
 **§1.98 の最後で Van Lindberg 氏が *"the vanity licenses, the crayon licenses, etc."* と
 2 つを並べていた。** **crayon は §1.98 で追った。ここは vanity を追う。**
 **同じ掘り方**（第三者レポートが運んできた語を corpus 全体に当てる）で、
 **`license-discuss` / `license-review` の 145 か月分に 10 ファイル・26 箇所**あった。
 
-**結論を先に置く**: **crayon が「誰が書いたか」の label であるのに対し、vanity は
-「誰のためのテキストか」の label で、しかも OSI 自身の文書に定義がある。**
-**そして定義に当てるかぎり ACD は当たらない。当たるのは定義ではなく、
-その周りで述べられている 2 つの派生**である。
+**OSI の報告書は、再利用できないライセンスと vanity の関係を説明している。**
+ただし「前者の多くは後者である」という説明は必要十分な定義ではなく、
+**ACD が再利用できることから vanity に当たらないとは逆算できない**。以下では再利用性、
+名称、必要性への異論をそれぞれの根拠で読む。
 
 **2026-11-07 追記。** いまの基準を作った作業部会は、この考えを規則にしなかった。委員長: *"There are some "unwritten rules" that we discussed but didn't adopt, like the "no vanity license" philosophy."*（2023-01-27・`reviewer-positions.md` §1.142）。不文律として在ったことを認めた文でもあり、語は 2026 年も使われている。
 
-### 定義 —— OSI の License Proliferation Report のカテゴリ 5
+### 分類の説明 —— OSI の License Proliferation Report
 
 **同じ 2 文が、2020 年に 3 人から独立に引用されている**（Richard Fontana 氏 2020-03-31 /
 McCoy Smith 氏 2020-04-01 / Lawrence Rosen 氏 2020-04-01・いずれも `license-discuss`
@@ -115,11 +115,11 @@ McCoy Smith 氏 2020-04-01 / Lawrence Rosen 氏 2020-04-01・いずれも `licen
 > cannot be reused by others**. Many, but not all, of these licenses fall into the category of
 > **vanity licenses**."*
 
-**⚠ 出典の扱い**: **我々が確かめたのは「リスト上で 3 人が同じ文を引用している」ことであって、
-`opensource.org/proliferation-report` の現行ページの文言ではない**（本増分の時点で当たっていない）。
-**引用の一致は強い証拠だが、現行ページの証拠ではない。**
+**出典の扱い（2026-12-01 確認）**: 当初は 3 人の引用の一致だけを確認していたが、
+[OSI の現行掲載ページ](https://opensource.org/proliferation-report)にも同じ分類説明がある。
+**再利用できないことは vanity の必要十分な条件だとは書かれていない。**
 
-### その定義を条ごとに当てる —— Marc Jones 氏の 4 段テスト（`license-discuss` 2019-02-11）
+### 再利用性に関する見解を条ごとに当てる —— Marc Jones 氏の 4 段テスト（`license-discuss` 2019-02-11）
 
 **この vein で最も使える 1 通。** *"the requirement that a license be **reusable** would
 significantly reduce the risk of a return to vanity license proliferation"* と述べ、
@@ -170,7 +170,7 @@ person, organisation, jurisdiction, or field of endeavour."* だが、
 by a single organization"* と述べている** ——**名前についての異議は、名前を変えれば消える種類の
 ものだと、同じスレッドが示している。**
 
-### 派生 2 —— label を外す唯一の手（Kuhn 氏・`license-review` 2023-01-18・OLL v1.3 宛）
+### 派生 2 —— gap の説明を求める異論（Kuhn 氏・`license-review` 2023-01-18・OLL v1.3 宛）
 
 **Josh Berkus 氏の問い** *"why/when someone would need to use this license instead of the APL2"*
 **に答えが無いことを理由に**、Kuhn 氏はこう締めている:
@@ -178,10 +178,10 @@ by a single organization"* と述べている** ——**名前についての異
 > *"absent that explanation, this **really does still look like a vanity license to me at the
 > moment**."*
 
-**つまり vanity は、テキストの純度ではなく *gap の説明* で外れる label である。**
+**これは gap の説明が無いことへの異論であり、説明すれば必ず label が外れるという約束ではない。**
 **これは `against.md` #84（「なぜもう一つ？」）と、承認基準 7（gap は要件）と、同じ 1 点を指している。**
 **我々はその説明を持っている**（`submission-reference.md` §1b / §4a、`comparison.md` §1）
-**——持っていなかったのは、その説明が *この label に対する答えでもある* という接続だけである。**
+**その説明が問いに答えているか、既存ライセンスで足りないかは、提出者の自己評価と分けて検討する。**
 
 ### ⚠ この節が establish しないこと、そして最も不利な 1 通
 
