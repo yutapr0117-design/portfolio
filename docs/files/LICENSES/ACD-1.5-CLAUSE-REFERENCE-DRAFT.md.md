@@ -26,6 +26,7 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4.clause-reference.md
 
 ## Change impact
 
+- §10.5(c) の新版の番号・識別子の確認では、現在または過去の Steward が公表した本文を比較対象にする。現・旧 Steward の公表でない第三者の改変本文まで数える説明に広げない。
 - 草案の条文を変える commit では、その条の行を同じ commit で直す。
 - 1.5 を確定してこのリポジトリに適用する日に、この file を `ACD-1.5.clause-reference.md` へ改名する —— Check 464b は適用中の版の逐条を `ACD-<版>.clause-reference*.md` の名で読み、無ければ「逐条が見つからない」と鳴る。確定の道具（prepare_version_freeze.py）は逐条を改名しない（1.4 は 2026-11-23 の合議の小議題 3a で手で行った）。
 
