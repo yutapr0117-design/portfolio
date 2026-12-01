@@ -424,6 +424,7 @@ def run(ctx):
         (["find_quote_retractions.py", "--self-test-sources"], r"source-self-test: [1-9]\d* passed"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),
         (["census_license_review_archive.py", "--self-test-corpus"], r"self-test: [1-9]\d* passed"),
+        (["find_quote_retractions.py", "--self-test-subject"], r"subject self-test: [1-9]\d* passed"),
         (["measure_descriptor_carryover.py"], r"が引く条 [1-9]\d* 件"),
         (["_selftest_private_input_encoding.py"], r"private input encoding self-test: 22 / 22 passed"),
         (["check_submission_links_selftest.py"], r"submission link self-test: [1-9]\d* / [1-9]\d* passed"),
