@@ -601,12 +601,27 @@ def run(ctx):
             _rd444k = (ROOT / "README.md").read_text(encoding="utf-8")
             _bad444.extend(f"444k: {problem}" for problem in readme_license_problems(_rd444k, _spdx444, _rel444))
             _bad444.extend(f"444k: {problem}" for problem in readme_license_selftest_errors())
-            # コメントを除いてから見る。フッターをリンクごとコメントにすると画面から消えるのに、
-            #   素の `in` ではコメントの中の URL で通っていた (2026-11-08 の監査で実測)。
-            from _lib_io import strip_js_comments as _strip444k
-            _cp444k = _strip444k((ROOT / "js" / "components.js").read_text(encoding="utf-8"))
-            if f"/portfolio/{_rel444}" not in _cp444k or f"License: {_spdx444}" not in _cp444k:
-                _bad444.append(f"444k: 画面のフッター (js/components.js) が適用する版 {_spdx444} を指していない")
+            # 444k の画面側: 全文中の文字列ではなく Sidebar(false/true) が返す anchor を照合する。
+            #   未使用の文字列・返さない h()・別々の要素に置いた URL と文言では満たさない。
+            #   h は生成する木を記録する最小実装。CSS の可視性やイベントを検証するものではない。
+            import subprocess as _sub444k
+            try:
+                _render444k = _sub444k.run(
+                    ["node", str(ROOT / ".github/scripts/_lib_sidebar_license.mjs")],
+                    input=_json444.dumps({
+                        "source": (ROOT / "js/components.js").read_text(encoding="utf-8"),
+                        "href": f"/portfolio/{_rel444}", "label": f"License: {_spdx444}"}),
+                    cwd=ROOT, capture_output=True, text=True, timeout=20)
+                _out444k = _json444.loads(_render444k.stdout)
+                if (not isinstance(_out444k, dict) or not isinstance(_out444k.get("errors"), list)
+                        or not all(isinstance(_e, str) for _e in _out444k["errors"])
+                        or type(_out444k.get("controls")) is not int or _out444k["controls"] < 1):
+                    raise ValueError("Node helper の結果が不正")
+                _bad444 += [f"444k: 生成されたライセンス案内: {_e}" for _e in _out444k["errors"]]
+                if _render444k.returncode and not _out444k["errors"]:
+                    _bad444.append(f"444k: Node helper が終了 {_render444k.returncode}: {_render444k.stderr[:300]}")
+            except (OSError, ValueError, _sub444k.TimeoutExpired) as _err444k:
+                _bad444.append(f"444k: 画面のライセンス案内を検証できない: {_err444k}")
 
             # 444o — 版を述べるのに、どの面にも読まれていなかった 3 面 (2026-11-09・Check の監査 #159): index.html の
             #   RAG 抽出用の `Licence:` の行と、.well-known の 2 つの index.json の skill の description
