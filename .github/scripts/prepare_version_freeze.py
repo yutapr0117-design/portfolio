@@ -315,7 +315,6 @@ CLAUSES_1_5 = {
     "rightAssertedByDedicator": "3.2", "recipientMustDetermineWhichParts": "3.2",
     "warranty": "8.1", "liability": "8.2",
 }
-OUT_OF_SCOPE_1_5 = ("6.2", "6.4", "6.1", "2.6")
 
 
 def recite_1_5(d: dict) -> None:
@@ -328,10 +327,8 @@ def recite_1_5(d: dict) -> None:
                 x["clause"] = CLAUSES_1_5[k]
                 if k != "textRedistribution" and "Section 5.2" in x.get("note", ""):
                     del x["note"]
-    if len(d["outOfScope"]) != len(OUT_OF_SCOPE_1_5):
-        raise SystemExit("記述子の outOfScope の件数が OUT_OF_SCOPE_1_5 と違う")
-    for x, c in zip(d["outOfScope"], OUT_OF_SCOPE_1_5):
-        x["clause"] = c
+    from _lib_freeze_scope import recite_out_of_scope
+    recite_out_of_scope(d["outOfScope"])
 
 
 def descriptor(v: str, prev: str, body: str, date: str) -> str:
