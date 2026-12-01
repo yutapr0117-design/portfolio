@@ -85,7 +85,7 @@ registration requirement, or any other collateral means"* 義務を課さない�
 >
 > **Article 3 (1).** *A contractual term which has not been individually negotiated …*
 
-**消費者に最も有利な解釈の規則には、まず 2 つの当事者要件がある。** **ただし、それだけで全手続への適用が決まるわけではない**
+**contra proferentem は確かに強行規定として在る。** **消費者に最も有利な解釈の規則には、まず 2 つの当事者要件がある。** **ただし、それだけで全手続への適用が決まるわけではない**
 ——**事業として行為する提供者**と**事業の外で行為する自然人**の間の契約である。
 
 **したがってレビューの「§15.6 は実効性を失う」は、無条件には成り立たない。**
