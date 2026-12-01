@@ -464,8 +464,10 @@ def run(ctx):
     # ── 503. register の英語の索引の行が、日本語の行の逆側を "Other side: …" の句で持つこと (BLOCKING) ─────────
     #   2026-11-23 の議題 7 (5/0/0・cd の報告・6d の転送)。条件は 5 人の合議 (句は 5 語以上・決まり文句でない・同じ文でない・
     #   日本語の逆側の固有名か年が英語の句にも在る)。句の向きは中身の規則で cd が守る
-    from _lib_dossier import register_other_side_misses
+    from _lib_dossier import register_other_side_misses, register_visibility_selftest
     _tg503, _bad503 = register_other_side_misses(L)
+    _display503, _display_n503 = register_visibility_selftest()
+    _bad503.extend(_display503)
     check(not _bad503, f"Check 503: register の英語の索引の行が、日本語の行の逆側を \"Other side:\" の句で持つ (対象 {len(_tg503)} 本: {', '.join(_tg503)})",
           f"Check 503: {_bad503}。英語の行は審査者が読む要約なので、日本語の行に逆側を足したら英語の行にも同じ側を 1 句で置く",
           blocking=True)
