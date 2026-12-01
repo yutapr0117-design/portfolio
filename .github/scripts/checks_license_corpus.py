@@ -67,6 +67,63 @@ def corpus_count_scope_errors():
     return [line for line, count, expected in cases if (count in corpus_count_scope(line, measured)[0]) != expected]
 
 
+def mask_corpus_quotations(text):
+    """第三者の斜体引用だけを空白にする。段落内の改行と報告位置は保存する。"""
+    from verify_dossier_quotations import paragraph_text
+    flat = paragraph_text(text)
+    masked = list(text)
+    for match in re.finditer(r'\*"[^"\n]*?"\*|\*“[^”\n]*?”\*', flat):
+        for at in range(match.start(), match.end()):
+            if masked[at] != "\n":
+                masked[at] = " "
+    return "".join(masked)
+
+
+def quotation_count_errors():
+    """実 Check 476 の引用除外と自己申告の検出を一時ファイルで確かめる。"""
+    from pathlib import Path
+    from types import SimpleNamespace
+    import tempfile
+    cases = (("one-line", '*"review the over 200 approved licenses already in the OSI catalog"*', True),
+             ("wrapped", '*"review the over 200 approved licenses\nalready in the OSI catalog"*', True),
+             ("later line", '*"review the over\n200 approved licenses already in the OSI catalog"*', True),
+             ("curly", '*“review the over 200 approved licenses\nalready in the OSI catalog”*', True),
+             ("Japanese", '*"承認済みライセンス 200 本を\n調べた"*', True),
+             ("wrong own count", 'Our corpus contains 200 approved licenses.', False),
+             ("correct own count", 'Our corpus contains 141 approved licenses.', True),
+             ("own after", '*"review the over 200 approved licenses\nalready in the OSI catalog"*\nOur corpus contains 200 approved licenses.', False),
+             ("own before", 'Our corpus contains 200 approved licenses.\n*"A separately quoted\nsource observation"*', False),
+             ("unclosed", '*"review the over 200 approved licenses\nalready in the OSI catalog', False),
+             ("paragraph boundary", '*"a source observation\n\nOur corpus contains 200 approved licenses."*', False),
+             ("table boundary", '| *"a source observation |\n| 200 approved licenses."* |', False))
+    bad = []
+
+    class Done(Exception):
+        pass
+
+    for folder in ("LICENSES", "docs/files/LICENSES"):
+        for label, text, expected in cases:
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / folder).mkdir(parents=True)
+                (root / folder / "probe.md").write_text(text, encoding="utf-8")
+                observed = []
+
+                def record(ok, success, failure, **_options):
+                    observed.append((ok, success if ok else failure))
+                    raise Done
+
+                try:
+                    run(SimpleNamespace(ROOT=root, check=record))
+                except Done:
+                    pass
+                if len(observed) != 1 or observed[0][0] != expected:
+                    bad.append(f"{folder}: {label}")
+                elif label == "own after" and f"{folder}/probe.md:3 200" not in observed[0][1]:
+                    bad.append(f"{folder}: report line changed")
+    return bad
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -91,12 +148,13 @@ def run(ctx):
     _bad476 = [f"版と本数の対応の対照が失敗: {case}" for case in corpus_count_scope_errors()]
     _files476 = sorted((ROOT / "LICENSES").glob("*.md")) + sorted((ROOT / "docs" / "files" / "LICENSES").glob("*.md"))
     for _f476 in _files476:
-        for _i476, _l476 in enumerate(_f476.read_text(encoding="utf-8").split("\n"), 1):
+        _text476 = mask_corpus_quotations(_f476.read_text(encoding="utf-8"))
+        for _i476, _l476 in enumerate(_text476.split("\n"), 1):
             # 第三者の逐語 (*"…"* の italic 引用) の中の数は我々の申告ではないので読まない (2026-11-15・2f の報告):
             #   Berkus 氏の *"review the over 200 approved licenses already in the OSI catalog"* を 200 本の申告と読み、
             #   逐語を省略記号で削らせていた。逐語は改変しないのが規律で、Check が引用を書き換えさせてはならない。
             #   我々自身の英文 (> の下書き・本文) は *"…"* で囲わないので、照合は残る
-            _l476 = re.sub(r'\*"[^"\n]*?"\*|\*“[^”\n]*?”\*', lambda _q: " " * len(_q.group(0)), _l476)
+            #   mask_corpus_quotations は同じ段落の折り返しも除き、行番号は保存する。
             _allowed476, _versions476 = corpus_count_scope(_l476, _SPDX476)
             for _p476 in _pats476:
                 for _m476 in _p476.finditer(_l476):
