@@ -411,6 +411,7 @@ def run(ctx):
         (["paraphrase_sheet.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["record_read.py", "--self-test-target"], r"target self-test: 7 passed / 7"),
         (["list_open_items.py", "--self-test-trials"], r"trial self-test: [1-9]\d* passed"),
+        (["list_open_items.py", "--self-test-legal-sources"], r"legal source self-test: 7 passed"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),
