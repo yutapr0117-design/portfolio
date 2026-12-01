@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-2.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -18,6 +18,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSE
 ## How
 
 各節は原文の引用・発言者・日付・ACD への当たり方・逆側・「この節が establish しないこと」を持つ。原文は `rounds/` に置く。§1.xx は `ACD-1.0.*.md` の共有の採番で、Check 471 (f) が衝突を見る。
+
+2026-12-01 の §1.269 の訂正は、EU 情報社会指令の適用対象とプログラムの特則を区別する。Nintendo 判決の複合ゲームの扱い、2009/24 と判決の公式 HTML 本文、2001/29 の公式検索索引と判決中の引用による照合の来歴も記録する。
 
 ## Constraints
 
