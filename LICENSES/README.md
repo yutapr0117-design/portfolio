@@ -129,7 +129,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 「**法的効果を保ったまま、言い直しと読みの分岐を減らせるか**」 | [`ACD-1.4-CLARITY-TRIAL.md`](ACD-1.4-CLARITY-TRIAL.md) —— 1.4 草案の B3 / B13（明瞭性・解釈の負荷）の試作。草案を上書きせず、候補・試作・効果の対照・反例を置き、**反例が出ず効果の保存を条ごとに説明できたものだけ**を草案へ反映する。§10 からは [`ACD-1.4-SECOND-CLARITY-TRIAL.md`](ACD-1.4-SECOND-CLARITY-TRIAL.md)、§15 からは [`ACD-1.4-THIRD-CLARITY-TRIAL.md`](ACD-1.4-THIRD-CLARITY-TRIAL.md) に続く。1.4 の確定（2026-11-23）の後、1.5 の試作は [`ACD-1.5-CLARITY-TRIAL.md`](ACD-1.5-CLARITY-TRIAL.md)（§13 から・採否は `ACD-1.5-CHANGELIST.md` の「方針」）。n8 の前の §1〜§12（T135〜T146）は 2026-11-30 から [`ACD-1.5-EARLY-CLARITY-TRIAL.md`](ACD-1.5-EARLY-CLARITY-TRIAL.md) に在る（byte の advisory で分けた・同じ番号）|
 | 「**機械可読な面（記述子・spdx.xml・LICENSE・REUSE.toml・manifest）が述べていることは、いま真か**」 | [`MACHINE-SURFACES-AUDIT.md`](MACHINE-SURFACES-AUDIT.md) —— 2026-09-24 の検証報告。**欠陥は直さず候補として列挙**してある |
 | 「**OSI 承認までに必要なものは何で、いまどこにいるのか**」 | [`OSI-APPROVAL-PLAN.md`](OSI-APPROVAL-PLAN.md) —— OSD 10 条・新規ライセンスの基準 8 条・提出要件 12 項目・却下理由 5 型・手続きを全部並べた計画と、「いま出したら通るか」の自問自答。**オーナーの裁可を要するものは無い（2026-10-24）。越えない線は 1 本 —— 外へ送る文面はオーナーが自分の言葉で書いて送る（B14）** |
-| 「**10 月の OSI イベントから何を取り込んだか（取れなかったものも）**」 | [`OSI-EVENTS-2026-10.md`](OSI-EVENTS-2026-10.md) —— イベントごとの日付と根拠の種類（一次 / 検索結果のみ）、日付順の取り込みログ。**方針は `PEER-REVIEW-WATCH.md` の同名の節** |
+| 「**10 月の OSI イベントから何を取り込んだか（取れなかったものも）**」 | [`OSI-EVENTS-2026-10.md`](OSI-EVENTS-2026-10.md) —— イベントごとの日付と根拠の種類（一次 / 検索結果のみ）、日付順の取り込みログ（2026-10-04〜11-30）。2026-12-01 からの取得の行は [`OSI-EVENTS-2026-12.md`](OSI-EVENTS-2026-12.md)。**方針は `PEER-REVIEW-WATCH.md` の同名の節** |
 
 設計根拠と申請ドシエは、このディレクトリの外にある
 —— [`docs/architecture/acd-license-rationale.md`](../docs/architecture/acd-license-rationale.md)。
