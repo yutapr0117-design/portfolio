@@ -458,12 +458,9 @@ copy. Section 5.3’s list of intended-beneficiary covenants does not itself dec
 A third question is about form. Lawrence Rosen wrote in 2005, of a licence that took an assignment of
 copyright from contributors, *"Nobody should rely on an unsigned copyright assignment, especially one
 that's buried in an unsigned open source license."* (`review-readings-4.md` §1.353). §2.6 makes a
-contributor a Dedicator as to the Contribution, unless they state otherwise at the time of submission, without a signature, and §3 surrenders rights without one. Under 17 U.S.C.
-section 204(a) a transfer of copyright ownership needs a signed writing; a non-exclusive licence does not.
-Is a surrender under §3, or a contributor's dedication under §2.6, a "transfer" for that purpose, or for
-the equivalent rule in other jurisdictions? Our reading is that a surrender transfers nothing to anyone
-and that §4 in any case needs no writing, but Rosen's remark was about a transfer to a project, which
-ACD does not take, and we have not found a case on an unsigned surrender.
+contributor a Dedicator as to the Contribution, unless they state otherwise at the time of submission, without a signature, and §3 surrenders rights without one. Under [17 U.S.C. section 204(a)](https://www.copyright.gov/title17/92chap2.html), a transfer of copyright ownership, other than by operation of law, needs a signed writing; [section 101](https://www.copyright.gov/title17/92chap1.html) excludes a nonexclusive licence from that defined transfer.
+The narrow conclusion is that §204(a)'s signed-writing rule does not apply to §4.1's non-exclusive copyright licence. It does not establish that §4 needs no writing in every jurisdiction, that all of its grants satisfy applicable formalities, or that an unsigned licence has priority over a conflicting transfer. The separate U.S. priority rule in §205(e) is the question in 1(j); the French formality question remains open in 1(m).
+Is a surrender under §3, or a contributor's dedication under §2.6, a "transfer" for §204(a), or for an equivalent rule in another jurisdiction? Our reading is that a surrender transfers nothing to anyone, but that is a proposed legal classification, not a result established by §101's exception for nonexclusive licences. Rosen's remark was about a transfer to a project, which ACD does not take, and we have not found a case on an unsigned surrender.
 
 A fourth question is what a notice does when the person who carries it did not mean to apply it. §16.2 of
 1.0 to 1.3 says that where a work *"is accompanied by the identifier"* the terms apply in full; ACD-1.4
