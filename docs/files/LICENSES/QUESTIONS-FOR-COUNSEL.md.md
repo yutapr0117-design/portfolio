@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.jurisdictions.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---
 
@@ -27,6 +27,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 引用と問いの前提は 1.4 の本文に当てる。リストへ投稿された 1.0 は §1 と §15 以降の
 番号が違うので、その旨と対応表の所在を冒頭に書いた。各問の根拠はドシエの既存の分析
 （`jurisdictions.md`・`against.md`・errata）を指し、新しい法的主張はしていない。
+
+問い 1(o) は、UrhG 35 条の独占的利用権の規則を、非独占の ACD の再許諾権限の根拠として扱ってよいかを確認する。§4.6 の各受け手への直接付与と分ける（2026-12-01）。
 
 ## Constraints
 

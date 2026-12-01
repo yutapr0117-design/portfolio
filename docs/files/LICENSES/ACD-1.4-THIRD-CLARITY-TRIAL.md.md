@@ -19,6 +19,8 @@ canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARI
 
 新しい試作は「### 15.N T番号: …」の形で足す。「変えない」「退けた」を見出しに持つ節は、Check 468y が逐条の下書きの行と照らす。
 
+§18.1 のドイツ法の再許諾は、UrhG 35 条の独占的利用権という前提を明示し、非独占の §4.1 に直ちに当てはめない。未解決の授権と §4.6 の直接付与を問い 1(o) に接続する（2026-12-01）。
+
 ## Constraints
 
 - 規則は 1 冊目（`ACD-1.4-CLARITY-TRIAL.md`）の冒頭に従う。
