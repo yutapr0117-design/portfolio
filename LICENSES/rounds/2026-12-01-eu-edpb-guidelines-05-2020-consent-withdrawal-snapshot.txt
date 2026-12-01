@@ -1,0 +1,24 @@
+Source: https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_202005_consent_en.pdf
+Law: European Data Protection Board, Guidelines 05/2020 on consent under Regulation 2016/679, Version 1.1 (adopted 4 May 2020)
+Articles: paragraphs 2, 3, 8, 107, 113, 117, 118, 121, 122, 123 (1 sections below; 10 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-12-01 03:41 UTC by portfolio-657c, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: b2cf58becc441556ab2502cd2bf2233fc6ee81a174b02818bc4f412d2676c8a9 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 5.2, 11.4 (ACD-1.5 draft Sections 2.5, 5.1, 5.2, 5.4, 5.5, 5.6, 6.1, 6.4, 6.5, 9.1)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== EDPB Guidelines 05/2020 on consent under Regulation 2016/679, Version 1.1 (adopted 4 May 2020), paragraphs 2, 3, 8, 107, 113, 117, 118, 121, 122, 123 =====
+"Consent remains one of six lawful bases to process personal data, as listed in Article 6 of the GDPR."
+"Generally, consent can only be an appropriate lawful basis if a data subject is offered control and is offered a genuine choice with regard to accepting or declining the terms offered or declining them without detriment."
+"Article 4(11) of the GDPR defines consent as: any freely given, specific, informed and unambiguous indication of the data subject's wishes by which he or she, by a statement or by a clear affirmative action, signifies agreement to the processing of personal data relating to him or her."
+"It is up to the controller to prove that valid consent was obtained from the data subject."
+"Article 7(3) of the GDPR prescribes that the controller must ensure that consent can be withdrawn by the data subject as easy as giving consent and at any given time."
+"As a general rule, if consent is withdrawn, all data processing operations that were based on consent and took place before the withdrawal of consent - and in accordance with the GDPR - remain lawful, however, the controller must stop the processing actions concerned. If there is no other lawful basis justifying the processing (e.g. further storage) of the data, they should be deleted by the controller."
+"Often companies need personal data for several purposes, and the processing is based on more than one lawful basis, e.g. customer data may be based on contract and consent."
+"Article 6 sets the conditions for a lawful personal data processing and describes six lawful bases on which a controller can rely. The application of one of these six bases must be established prior to the processing activity and in relation to a specific purpose."
+"It is important to note here that if a controller chooses to rely on consent for any part of the processing, they must be prepared to respect that choice and stop that part of the processing if an individual withdraws consent."
+"In other words, the controller cannot swap from consent to other lawful bases."
+(Note) Lines are, in order, paragraphs 2, 3, 8, 107, 113, 117, 118 (second sentence), 121, 122 (first sentence), 123 (first sentence). Extracted locally from the EDPB PDF with pdf_text.py (repo); the extraction inserted NUL bytes and stray intra-word spaces, which were removed. Not a legal source: the EDPB guidelines interpret the GDPR and are not themselves law.
