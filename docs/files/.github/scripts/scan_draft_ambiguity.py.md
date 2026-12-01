@@ -35,6 +35,7 @@ canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 (j) は認識できた明示の主語・参照・接続句から作る候補のグラフで、法的な優先関係を確定しない。
 条件付きの文や、主語を省略した小項目の関係は原文を読む。小項目の参照を親条へ丸めないので、
 親条が小項目を指すだけで自己循環にはしない。逆向きなど展開できない範囲は表の前に STOP (exit 2)。
+(r) の否定条件は `cannot` も読む（2026-12-01）。登録済みの草案 §9.2 mutation が戻す `If it cannot be reformed or enforced` を、`Check 468ab` 自身が拾う。`cannot` だけで `or / nor` が無い条件や、否定の無い列挙は、この型の候補に増やさない。probe は複数文字の下位番号まで帰属させるので、語数や幅の error をこの捕捉の代わりには数えない。
 
 ## Change impact
 

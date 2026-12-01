@@ -45,6 +45,7 @@ npm run mutation-probe  →  python3 .github/scripts/mutation_probe.py
 
 - **Python 3.10+ guard** 必須 (Check 104。npm から呼ばれる .github/scripts/*.py の規律)
 - **非 vacuous**: 各 mutation は適用前に find-anchor 存在を assert (no-op で偽 "caught" を防ぐ)
+- **複数文字の下位 Check にも帰属する**（2026-12-01）。`Check 468ab` を名指す mutation を「名指し無し」と扱わない。登録済みの草案 §9.2 の mutation は、旧実装では語数・幅の error だけで caught になった。`468ab` の代わりに別の Check だけが発火したら MISATTRIBUTED とし、ADVISORY の番号解析も同じ粒度にする。
 - **安全性**: try/finally で必ず復元 + 全実行後の gate GREEN 確認
 - **baseline・復元確認・全体への fallback は全 Check を走らせる**（2026-12-01）。親の `CHECK_ONLY_MODULE` を子へ持ち越さず、module を絞るのは `run_gate(only)` が明示された呼出しだけとする。別の面に在る実行前からの ACD の不整合を、内部の高速化用の環境変数で検査から外さない。
 - **Check 10**: py 構文妥当 / **Check 108**: docs/files mirror bijection (本ファイルがその mirror)
