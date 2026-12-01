@@ -16,6 +16,7 @@ Prabhakar 氏の 6 通は "-- Ernie P." だけで、前後の月は "OSI Board O
 使い方:
     DOSSIER_ARCHIVE_CACHE=<dir> python3 .github/scripts/census_board_self_identification.py [<名の正規表現>]
     python3 .github/scripts/census_board_self_identification.py --count-self-test
+    python3 .github/scripts/census_board_self_identification.py --self-test-inputs
 
 <dir> は `census_decision_statements.py` と同じ写し（`<list>-<YYYY>-<Month>.txt`）。既定は ~/osi-archive-cache。
 出力は人ごと、役を述べた行ごとに「最初の月..最後の月 (通数) 行 [最初の写しの file]」。sig = 本文の末尾 12 行（署名の帯）、
@@ -24,6 +25,7 @@ Prabhakar 氏の 6 通は "-- Ernie P." だけで、前後の月は "OSI Board O
 body = それ以外。**body の行の多くは理事会への言及で、自己申告ではない**（"the OSI Board shares that belief"）。根拠に使うのは
 sig の役の名乗りと、body のうち本人が役を述べた文（"in my capacity as a Board member"）だけで、読んで選ぶ。
 引用（`>` で始まる行）と、"-----Original Message" より後は、他人の文なので数えない。
+対象月が無い・取得物が空やHTML・通の境界が読めない場合は終了2で止める。正常な通に役の行が無い場合とは分ける。
 """
 from __future__ import annotations
 
@@ -43,7 +45,21 @@ ROLE = re.compile(
     # (2004〜2010) を初版は 1 通も拾わず、ドシエの「会長」の誤りの訂正 (#4264) で 7e が止めるまで見えなかった (2026-11-27)
     r"|\b(chair|chairman|chairperson)\b[^\n]{0,20}\b(licen[cs]e|licensing)\b[^\n]{0,25}\b[Cc]ommittee\b"
     r"|\b(licen[cs]e|licensing)\b[^\n]{0,25}\b[Cc]ommittee\b[^\n]{0,6}\b[Cc]hair")
-MSG = re.compile(r"\n(?=From \S+ at \S+ +\w{3} \w{3} +\d+ )")
+MSG = re.compile(r"^From \S+ at \S+ +\w{3} \w{3} +\d+ ", re.M)
+
+
+def archive_messages(path: Path) -> list[str]:
+    """読めない取得物を、役の行が0件だった月として扱わない。"""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    starts = [m.start() for m in MSG.finditer(text)]
+    if not starts or text[:starts[0]].strip():
+        raise ValueError(f"{path.name}: mboxの開始を読めない (空・HTMLなどの取得物)")
+    # 旧MSG.splitは次のFromの直前の改行を区切りとして除いた。末尾12行の署名帯も同じに保つ。
+    messages = [text[a:(b - 1 if b < len(text) else b)] for a, b in zip(starts, starts[1:] + [len(text)])]
+    for number, message in enumerate(messages, 1):
+        if "\n\n" not in message:
+            raise ValueError(f"{path.name}: {number}通目のヘッダと本文の境界を読めない")
+    return messages
 
 
 def own_lines(msg: str) -> list[str]:
@@ -63,12 +79,16 @@ def own_lines(msg: str) -> list[str]:
 def census(cache: Path) -> dict[str, list[tuple[str, str, str, str]]]:
     """{送り手: [(YYYY-MM, 写しの file 名, sig|body, 行の全文)]}。同じ通内の同じ帯・行は 1 度だけ。"""
     rows: dict[str, list[tuple[str, str, str, str]]] = collections.defaultdict(list)
+    months = []
     for f in sorted(cache.glob("license-*-*.txt")):
         m = re.match(r"license-\w+-(\d{4})-(\w+)\.txt$", f.name)
         if not m or m.group(2) not in MON:
             continue
-        month = f"{m.group(1)}-{MON[m.group(2)]:02d}"
-        for msg in MSG.split(f.read_text(encoding="utf-8", errors="replace")):
+        months.append((f, f"{m.group(1)}-{MON[m.group(2)]:02d}"))
+    if not months:
+        raise ValueError(f"{cache}: 対象の月次アーカイブが1件も無い (license-<list>-YYYY-Month.txt)")
+    for f, month in months:
+        for msg in archive_messages(f):
             fm = re.search(r"^From: .*?\((.*?)\)\s*$", msg, re.M)
             who = fm.group(1).strip() if fm else "?"
             lines = own_lines(msg)
@@ -139,18 +159,72 @@ def message_count_selftest() -> int:
     return 1 if failures else 0
 
 
+def input_self_test() -> int:
+    """実CLIで入力失敗と正常な0件を対照する。実在のcacheは読まない。"""
+    import subprocess
+    import tempfile
+    sample = ("From sender at example.invalid  Mon Nov 30 00:00:00 2026\n"
+              "From: sender at example.invalid (Example Sender)\n"
+              "Date: Mon, 30 Nov 2026 00:00:00 +0000\nSubject: Synthetic control\n\n")
+    cases = ("role", "no-role", "filter", "no-cache", "no-month", "empty-month", "html", "truncated",
+             "truncated-second", "unknown-month", "directory", "one-bad-month")
+    failures = []
+    for case in cases:
+        with tempfile.TemporaryDirectory() as td:
+            cache = Path(td) / "cache"
+            cache.mkdir()
+            path = cache / "license-review-2026-November.txt"
+            path.write_text(sample + ("No role is stated here.\n" if case == "no-role" else "OSI Board Member\n"), encoding="utf-8")
+            if case in ("no-cache", "no-month"):
+                path.unlink()
+                if case == "no-cache":
+                    cache.rmdir()
+            elif case == "empty-month":
+                path.write_text("", encoding="utf-8")
+            elif case == "html":
+                path.write_text("<html>Archive retrieval failed.</html>\n", encoding="utf-8")
+            elif case in ("truncated", "truncated-second"):
+                prefix = path.read_text(encoding="utf-8") if case == "truncated-second" else ""
+                path.write_text(prefix + sample.split("\n\n", 1)[0] + "\n", encoding="utf-8")
+            elif case == "unknown-month":
+                path.rename(cache / "license-review-2026-Unknown.txt")
+            elif case == "directory":
+                path.unlink()
+                path.mkdir()
+            elif case == "one-bad-month":
+                (cache / "license-review-2026-October.txt").write_text("<html>Unavailable</html>\n", encoding="utf-8")
+            args = [sys.executable, str(Path(__file__).resolve())] + (["No matching sender"] if case == "filter" else [])
+            result = subprocess.run(args, capture_output=True, text=True, env={**os.environ, "DOSSIER_ARCHIVE_CACHE": str(cache)})
+            if case in ("role", "no-role", "filter"):
+                passed = result.returncode == 0 and not result.stderr and (("## Example Sender" in result.stdout) == (case == "role"))
+            else:
+                passed = result.returncode == 2 and not result.stdout and bool(result.stderr.strip())
+            if not passed:
+                failures.append(f"{case}: exit={result.returncode}, stdout={result.stdout[:100]!r}, stderr={result.stderr[:160]!r}")
+    for failure in failures:
+        print(failure, file=sys.stderr)
+    print(f"archive-input self-test: {len(cases) - len(failures)} passed / {len(cases)}")
+    return 1 if failures else 0
+
+
 def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
     if argv == ["--count-self-test"]:
         return message_count_selftest()
+    if argv == ["--self-test-inputs"]:
+        return input_self_test()
     cache = Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", Path.home() / "osi-archive-cache"))
     if not cache.is_dir():
         print(f"写しが無い: {cache}", file=sys.stderr)
         return 2
     name = re.compile(argv[0]) if argv else None
-    rows = census(cache)
+    try:
+        rows = census(cache)
+    except (OSError, ValueError) as exc:
+        print(f"STOP: 役の自己申告を集計できない: {exc}", file=sys.stderr)
+        return 2
     for who in sorted(rows, key=lambda w: (-len(rows[w]), w)):
         if name and not name.search(who):
             continue
