@@ -2,6 +2,8 @@
 file: LICENSES/ACD-1.0.review-readings-7.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
 last-updated: 2026-11-30
+
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 ---
 
@@ -10,6 +12,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 ## What
 
 採掘の記録の続き（節 1.476 から）。書き手は採掘の役（portfolio-d7）。`ACD-1.0.review-readings-6.md` の続き。
+
+§1.508 の Katz 氏の発言への当ては、ACD §9 が権利の存否を表明しないことと、同節の不主張・適用・非依存の規定を区別する。本文の語に働きがないことを理由に警戒の対象外とした判定は保留し、法的効果の確認と特定の提案への発言の読みを分ける（2026-12-01（JST）訂正）。
 
 ## Why
 
