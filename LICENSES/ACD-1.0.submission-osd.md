@@ -124,12 +124,11 @@ example: *"I don't think it's much of a stretch to think of **defensive terminat
 'restrictions'**"*, anchoring that in the history where Apache-2.0's patent-termination clause was
 treated as a source of GPLv2 incompatibility, and in OSD 9's role in the SSPL discussion.
 
-**Two things follow, and only the first is ours to claim.** ACD-1.0 has no termination of any kind
-(§10.4) and no patent retaliation (§8.2, expressly), so **whatever that reading decides, this
+**Two things follow, and only the first is ours to claim.** Under ACD-1.4, permissions do not terminate under the Dedication (§10.4), and patent litigation does not terminate the patent licences (§8.2), so **whatever that reading decides, this
 instrument has nothing in the class being argued about**. That is not a virtue claimed after the
 fact —— it is the same design choice recorded as a **cost** in `against.md` #46, where a recipient
 who sues the Dedicator keeps every permission. The second thing is what we must not say: **this
-does not establish that ACD-1.0 satisfies OSD 9.** Our OSD 9 exposure, if any, is elsewhere ——
+does not establish that ACD-1.4 satisfies OSD 9.** Our OSD 9 exposure, if any, is elsewhere ——
 §5.2's covenants and §16.4's restriction on distributing a modified licence text under the ACD name or identifier —— and it is argued in
 the row above on its own terms. **The reading quoted here is one participant's position in a live
 thread, not a settled rule**, and it is recorded because a submission that ignores how the criterion
