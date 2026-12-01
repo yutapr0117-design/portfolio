@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-2.md` §1.261 の一次資料として置く。§2.3（受諾を要しない）と §2.5 に当たる。
 
+Rosen 氏の説明では、単独の許諾があることと、同意の成立によって契約として追加の救済を求められることは別である。ACD では同意ボタンを押さなかった受け手にも何が効くかを本文から説明できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2005-08-license-discuss-bare-licenses-rosen-assent-observed.txt#L20-L27) · [ACD-1.4 §2.3](../../../../LICENSES/ACD-1.4.txt#L149)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-16 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
