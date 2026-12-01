@@ -153,4 +153,5 @@ def tools489(draft_version: str) -> tuple:
         (["_lib_archive_format.py", "--self-test"], r"archive-input self-test: 36/36 passed"),
         (["verify_submission_message.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["read_archive_message_selftest.py"], r"self-test: [1-9]\d* passed"),
+        (["_selftest_round_boundary.py"], r"round-boundary self-test: 15 passed / 15; original unchanged=True"),
     )
