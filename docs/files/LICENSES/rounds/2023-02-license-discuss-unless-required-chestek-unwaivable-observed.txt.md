@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+免責が一部認められない法域で、それによって権利者自身の不行使約束まで消えるかを問う。§8.2の責任例外と§2.7の独立性を読み、どの責任を制限できないのかと、§2.5のどの約束が引き続き問題になるのかを別々に示す。
+
+[ACD-1.5 草案 §2.5](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L178-L196) ／ [ACD-1.5 草案 §2.7](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L204-L209) ／ [ACD-1.5 草案 §8.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L373-L384) ／ [OSI の審査手続](https://opensource.org/licenses/review-process)
+
 公開アーカイブのローカルの写しから 2026-11-16 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
 
 ## Constraints
