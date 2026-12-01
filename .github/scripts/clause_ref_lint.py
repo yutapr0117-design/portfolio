@@ -8,16 +8,18 @@
 
 **曖昧な番号**: `ACD-1.1-CHANGELIST.md` §0.5 の対応表 (make_redline.py と同じ読み方) と、いまの草案への CLAUSE-MAP で、
 番号が別の番号へ動いたか消えたもの、と、その番号に別の条が入ったもの。**版の名乗り**: 同じ段落か同じ表の行に「1.0」「ACD-1.4」
-「1.4 草案」「1.4 draft」などの版の語があれば名乗ったとみなす (register の行は 1 行が長く、名乗りが前の方にある)。
+「1.4 草案」「1.4 draft」などの ACD の版の語があれば名乗ったとみなす。他のライセンスが明示的に所有する版は借りない。
+他版へ直接続く条番号列はそのライセンスの参照として除くが、比較の後で ACD へ主語が移った参照は読む。
 
 出すもの: file:行・番号・その番号の 1.0 の条の頭と、いまの草案の条の頭 (取り違えかを、その場で決められるように)。
-exit は常に 0 (ADVISORY)。版を名に持つ文書 (`ACD-1.4-CHANGELIST.md`・`ACD-1.4-…-TRIAL.md` など、`ACD-N.M-` で始まる file) は
+通常の exit は常に 0 (ADVISORY)。--self-test-version-owner は回帰があれば 1。版を名に持つ文書 (`ACD-1.4-CHANGELIST.md`・`ACD-1.4-…-TRIAL.md` など、`ACD-N.M-` で始まる file) は
 文書全体がその版の番号なので読まない。冒頭 40 行で "Clause numbers are those of …" / 「条番号は ACD-N.M」と文書全体の版を
 宣言している文書 (QUESTIONS-FOR-COUNSEL・objection-map など) も読まない。読むのは 1.0 のドシエ (`ACD-1.0.*.md`) と入口の文書 (REVIEWERS など)。
 
 使い方:
     python3 .github/scripts/clause_ref_lint.py                     # origin/main からの差分で足した行
     python3 .github/scripts/clause_ref_lint.py --since HEAD~3      # 比べる元を変える
+    python3 .github/scripts/clause_ref_lint.py --self-test-version-owner  # 版の所有者を実 main で対照
 """
 from __future__ import annotations
 
@@ -28,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_redline import map_from_10, parts  # noqa: E402
+from renumber_refs import FILE_BEFORE, OTHER  # noqa: E402 — 別文書名の既存の語彙を共有する
 
 ROOT = Path(__file__).resolve().parents[2]
 VER = re.compile(r"(?<![\w.§-])(?:(?:ACD-|version\s+)\d+\.\d+|1\.\d+)(?![\dA-Za-z]|\.\d)", re.I)
@@ -57,6 +60,61 @@ def ambiguous(draft_version: str | None) -> set[str]:
     return amb
 
 
+def other_name(name: str, acronym: bool = True) -> bool:
+    """既存の名前パターンに付いた任意の文脈を、名前の一部にはしない。"""
+    for end in range(1, len(name) + 1):
+        if OTHER.fullmatch(name[:end]):
+            return bool(re.fullmatch(r"(?:[-+][A-Za-z0-9.]+)*", name[end:]))
+    return acronym and bool(re.fullmatch(r"[A-Z]{2,}[A-Z0-9.+/-]*", name))
+
+
+def foreign_version_spans(text: str) -> list[tuple[int, int]]:
+    """版 token の直前の所有者を読む。他の文書名を段落全体へ持ち越さない。"""
+    spans, previous = [], None
+    for match in VER.finditer(text):
+        if match[0].lower().startswith("acd-"):
+            previous = None
+            continue
+        before = text[:match.start()].replace("**", "").replace(chr(96), "")
+        before = re.sub(r"\b(?:version|v\.?)\s*$", "", before, flags=re.I).rstrip()
+        owner_text = re.sub(r"\s+licen[cs]e\s*$", "", before, flags=re.I)
+        owner = re.search(r"([A-Za-z][A-Za-z0-9.+/-]*)\s*$", owner_text)
+        name = owner[1] if owner else ""
+        if name.upper() == "ACD":
+            previous = None
+            continue
+        # OTHER は § の直前の短い文脈も許す。その検索範囲を借りず、直前の名前一語だけを照合する。
+        # 正式名は License/Licence で終わる名前として読み、UCL 一件だけの文字列例外にしない。
+        named = bool(name and other_name(name))
+        named |= bool(re.search(r"\b(?:[A-Z][A-Za-z0-9-]*\s+)+Licen[cs]e\s*$", before))
+        linked = previous is not None and re.fullmatch(r"\s*(?:[,/&]|and|or|to|〜|–|-)\s*", text[previous:match.start()], re.I)
+        if named or linked:
+            spans.append(match.span())
+            previous = match.end()
+        else:
+            previous = None
+    return spans
+
+
+def foreign_reference(text: str, position: int) -> bool:
+    """他版による免除を外しても、直接に他文書を指す参照を ACD の候補へ混ぜない。"""
+    spans = foreign_version_spans(text)
+    if not spans:
+        return False
+    before = text[:position]
+    if FILE_BEFORE.search(before):
+        return True
+    before = re.sub(r"(?:\([^()\n]*\)|（[^（）\n]*）)\s*$", "", before).rstrip()
+    owner = re.search(r"([A-Za-z][A-Za-z0-9.+/-]*)\s*$", before)
+    if owner and owner[1] != "ACD" and other_name(owner[1], acronym=False):
+        return True
+    for _, end in spans:
+        attached = re.match(r"\s*(?:\|\s*|['’]s\s*|の\s*)?(" + REFERENCES.pattern + ")", text[end:], re.I)
+        if attached and end + attached.start(1) <= position < end + attached.end(1):
+            return True
+    return False
+
+
 def declares_version(text: str) -> bool:
     """条番号を版名と取り違えない。番号の列・範囲はまとめて照合から外す。
 
@@ -75,7 +133,9 @@ def declares_version(text: str) -> bool:
     >>> declares_version('See §1.3.1 and document 11.4.')
     False
     """
-    return bool(VER.search(REFERENCES.sub(" ", text)))
+    text = REFERENCES.sub(" ", text)
+    foreign = foreign_version_spans(text)
+    return any(match.span() not in foreign for match in VER.finditer(text))
 
 
 def references(text: str, amb: set[str]) -> list[str]:
@@ -129,17 +189,77 @@ def added_lines(since: str) -> list[tuple[str, int]]:
     return res
 
 
-def block(lines: list[str], i: int) -> str:
-    """表の行ならその行、そうでなければ空行で区切った段落。"""
+def block_context(lines: list[str], i: int) -> tuple[str, int]:
+    """表の行か段落と、その中の対象行の開始位置。"""
     if lines[i].startswith("|"):
-        return lines[i]
+        return lines[i], 0
     a = i
     while a > 0 and lines[a - 1].strip():
         a -= 1
     b = i
     while b + 1 < len(lines) and lines[b + 1].strip():
         b += 1
-    return "\n".join(lines[a:b + 1])
+    return "\n".join(lines[a:b + 1]), sum(len(line) + 1 for line in lines[a:i])
+
+
+def block(lines: list[str], i: int) -> str:
+    return block_context(lines, i)[0]
+
+
+def version_owner_selftest() -> int:
+    """同じ main に追加行を渡し、所有者と版の組を入れ替えて比較する。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    cases = (
+        ("unversioned", "ACD の §15.6 を読む。", 1),
+        ("foreign after reference", "ACD の §15.6 は MPL 1.1 と比較する。", 1),
+        ("formal foreign name", "Upstream Compatibility License 1.0 と ACD の §15.6 を比較する。", 1),
+        ("foreign version marker", "MPL version 1.1 と ACD の §15.6 を比較する。", 1),
+        ("foreign short marker", "MPL v. 1.1 と ACD の §15.6 を比較する。", 1),
+        ("foreign named licence", "MPL licence version 1.1 と ACD の §15.6 を比較する。", 1),
+        ("two foreign versions", "MPL 1.1 / 1.0 と ACD の §15.6 を比較する。", 1),
+        ("draft in foreign list", "MPL 1.1 / 1.4 草案と ACD の §15.6 を比較する。", 1),
+        ("explicit ACD after foreign", "MPL 1.1 と ACD-1.4 §15.6 を比較する。", 0),
+        ("explicit ACD before foreign", "ACD 1.4 §15.6 を MPL 1.1 と比較する。", 0),
+        ("explicit ACD named licence", "ACD License version 1.4 §15.6 を MPL 1.1 と比較する。", 0),
+        ("standalone draft", "1.4 草案の §15.6 を読む。", 0),
+        ("standalone version", "version 1.4 の §15.6 を読む。", 0),
+        ("standalone bare", "1.4 の §15.6 を読む。", 0),
+        ("new sentence", "MPL 1.1 との比較。1.4 草案の §15.6 を読む。", 0),
+        ("ACD acronym boundary", "MPL 1.1 と ACD の §15.6 を比較する。", 1),
+        ("foreign only", "MPL 1.1 §15.6 を読む。", 0),
+        ("foreign list", "MPL 1.1 §15.6 / §15.7 を読む。", 0),
+        ("foreign table", "| 否決 | Accountable Resolver License 1.0 | §15.6 の制限 |", 0),
+        ("foreign then ACD", "MPL 1.1 §15.6 と ACD の §15.6 を比較する。", 1),
+        ("annotated foreign identifier", "NOSA 1.3 と CERN-OHL-2（2021 承認）§15.6 を読む。", 0),
+        ("other document", "MGB 1.0 の記録は " + chr(96) + "board-decisions.md" + chr(96) + " §15.6 を読む。", 0),
+        ("contrast is not ownership", "MPL と違い ACD の §15.6 を読む。", 1),
+        ("wrapped foreign", "MPL 1.1\n§15.6 を読む。", 0),
+        ("clause number", "§1.3 and §15.6 を読む。", 2),
+        ("date", "2026-01-01 に ACD の §15.6 を読む。", 1),
+    )
+    source, bad = ROOT, []
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "LICENSES").mkdir()
+        for original in (source / "LICENSES").glob("ACD-*.txt"):
+            if original.name == "ACD-1.0.txt" or ("-DRAFT.txt" in original.name and
+                    "HAS BEEN FROZEN" not in original.read_text(encoding="utf-8").split("\n", 1)[0]):
+                (root / "LICENSES" / original.name).write_bytes(original.read_bytes())
+        for label, sentence, wanted in cases:
+            path = root / "LICENSES/probe.md"
+            path.write_text(sentence + "\n", encoding="utf-8")
+            points = [("LICENSES/probe.md", i + 1) for i, line in enumerate(sentence.splitlines()) if "§" in line]
+            output = io.StringIO()
+            with (patch.dict(globals(), ROOT=root, added_lines=lambda _since: points),
+                  contextlib.redirect_stdout(output)):
+                code = main(["--since", "HEAD"])
+            if code != 0 or f"曖昧な条番号 {wanted} 件" not in output.getvalue():
+                bad.append((label, output.getvalue()))
+    print(f"version-owner self-test: {len(cases) - len(bad)} passed" + (f"; failures: {bad}" if bad else ""))
+    return 1 if bad else 0
 
 
 def declares_document_version(lines: list[str]) -> bool:
@@ -223,6 +343,8 @@ def main(argv: list[str]) -> int:
         return 1 if tested.failed else 0
     if argv == ["--self-test-declaration"]:
         return declaration_selftest()
+    if argv == ["--self-test-version-owner"]:
+        return version_owner_selftest()
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
@@ -242,10 +364,23 @@ def main(argv: list[str]) -> int:
         if declares_document_version(lines):
             continue
         line = lines[ln - 1]
+        context, offset = block_context(lines, ln - 1)
         found = references(line, amb)
-        if not found or declares_version(block(lines, ln - 1)):
+        if not found or declares_version(context):
             continue
         for k in found:
+            # 5847 の列・範囲の読み (references) と 6064 の他版の所有者の除外 (foreign_reference) を合わせる:
+            #   番号の字面ごとに、その参照の先頭 (§ / Section。間に番号と区切りしか無いもの) の位置で他版の所有を判定し、
+            #   他版に属さない字面が 1 つでも在れば 1 行につき 1 件と数える。範囲の展開で字面に無い番号は最初の参照の先頭で判定する
+            _marks = [x.start() for x in re.finditer(r"§+|\bsections?\b", line, re.I)]
+            _positions = []
+            for _m in re.finditer(r"(?<![\d.])" + re.escape(k) + r"(?![\d.])", line):
+                _lead = [p for p in _marks if p < _m.start() and re.fullmatch(r"(?:§+|sections?)[\s\d.,、・/&~〜～()]*(?:(?:and|to)[\s\d.,、・/&()]*)*", line[p:_m.start()], re.I)]
+                _positions.append(_lead[-1] if _lead else _m.start())
+            if not _positions:
+                _positions = [_marks[0] if _marks else 0]
+            if all(foreign_reference(context, offset + _pos) for _pos in _positions):
+                continue
             hits += 1
             print(f"{f}:{ln}  §{k} (同じ段落・表の行に版の名乗りが無い)")
             print(f"    1.0 §{k}: {h10.get(k, '(1.0 に無い)')}")
