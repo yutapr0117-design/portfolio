@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_declaration.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-08
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース)
 ---
 
@@ -18,6 +18,10 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 ## How (usage)
 
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。
+
+444k の画面側は Node helper `_lib_sidebar_license.mjs` に実際の `components.js` と LICENSE 由来の URL・表示文を渡し、`Sidebar(false)` と `Sidebar(true)` の返す木を照合する。文字列を残したまま anchor が返らなくなった場合や、href・rel・表示文を別の要素へ分離した場合も止める。16 対照を毎回走らせ、旧全文部分一致が通す 11 個の欠落・矛盾と、計算した href / 分割した文字列を区別する。Node 不在・例外・不正な結果・20 秒超過を成功にはしない。
+
+`h` は要素と子を記録する注入実装で、ブラウザの CSS 可視性、実 `h` の DOM 変換、イベントの動作はこの検査の範囲外。Sidebar の home / light 状態の 2 モードを確認する。
 
 ## Constraints
 
