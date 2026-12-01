@@ -260,7 +260,7 @@ enough is yours to judge.
 | *"grammatically and syntactically clear"* | Yours to judge. It was not drafted by a lawyer |
 | *"Every possible variation"* of its application must meet the OSD | An adopter edits no term and chooses no option; only the form of the notice varies (§10.1, §16.1) |
 | *"possible to comply with the license on submission"* | There is nothing to comply with as a recipient (§10.1; a contributor who becomes a Dedicator is bound by the covenants, and a Dedicator who includes material a contributor excluded gives the one undertaking of §2.6, to identify it) *(2026-11-27: matched to the ACD-1.4 text.)* |
-| *"fill a gap that currently existing licenses do not fill"* | §8.4 and §8.2: see "In one screen" above |
+| *"fill a gap that currently existing licenses do not fill"* | Compare the scope of the model and output patent grant (§§8.4–8.5), recipient conditions (§10.1), and express database extraction and re-utilisation (§7.2) together against the same approved licence. Section 8.2 separately addresses patent termination. The comparison corpus and nearest alternatives are identified above |
 | *"complete license"* | One file, no outside terms incorporated, no overlay (§1.10 names Article 4(3) of Directive (EU) 2019/790 only to define a term) *(2026-11-27: matched to the ACD-1.4 text.)* |
 
 **The complete adverse record** is [`ACD-1.0.against.md`](ACD-1.0.against.md); the objections that land
