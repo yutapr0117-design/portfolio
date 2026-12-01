@@ -286,57 +286,52 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 （特許を持つ採用者）を名指しする。そのうえで**答えを持たない部分**（出力にまで及ぶ必要が
 本当にあるか）は 1.1 候補として残し、ここで弁護しない。
 
-**Q. 「Work の使用に起因する」という因果の限定は、具体的な場面で何を答えるのか。判定基準が定義されていない。**
+**Q. ACD-1.4 §8.4 の因果の限定は、具体的な場面で何を答えるのか。判定基準が定義されていない。**
 
-> **English:**
+> **English (ACD-1.4):**
 >
-> The criticism is right that the text states a test and does not define it, and the honest
-> answer is case by case. Six situations, worked. **Where the answer differs between 1.0 and the
-> 1.1 draft I say so, because 1.0 does not contain the causation sentence at all.**
+> Section 8.4 asks whether the feature that infringes the claim results, in whole or in part,
+> from the **content** of the Work; it treats a feature the Work teaches or embodies as so
+> resulting. Merely using the Work somewhere in a process does not establish that connection.
+> All six cases below also require a claim within Section 8.5 and an act within the relevant
+> grant. These are readings of the grant's scope, not findings that a particular patent is
+> valid, infringed or effectively licensed under the applicable law.
 >
-> - **A model trained on the Work, then run for inference.** Covered. The model is one
->   "resulting from that use", and Section 8.4 licenses claims infringed by the "use" of such a
->   model, not only by its transfer.
-> - **Operating a service rather than distributing anything.** Covered, and by the same word.
->   The enumerated acts are "making, having made, **use**, offering for sale, sale, importation,
->   or other transfer". A hosted service uses the model. Nothing turns on distribution.
-> - **The use of the Work is not a necessary condition of the infringement.** Not covered under
->   1.1, which reaches "only claims whose infringement **depends upon** the use of the Work".
->   **Under 1.0 this is unresolved**: the only limiter there is "resulting from that use", which
->   reads as factual causation and does not ask whether the infringement depended on it.
-> - **An identical model obtainable without the Work at all.** **This is where 1.0 and 1.1 give
->   different answers, and it is the sharpest example of what the 1.1 sentence does.** Under 1.1
->   the claim does not depend on the Work, so it is outside. Under 1.0 the model in fact resulted
->   from the use, so on the words it is inside even though the Work was dispensable.
-> - **The Work's use supplies one element of a claim.** Covered on the natural reading:
->   infringement is of the claim as a whole, and if the Work's use supplies an element the
->   infringement depends on it. I am not aware of an argument the other way that the text supports.
-> - **An embedding derived from the Work, used as input to a second model.** **Unresolved, and I
->   will not pretend otherwise.** The embedding results from the use; whether the second model
->   does is a question about how far down a chain "resulting from" runs, and neither version
->   answers it. This is the weakest point in the section and it is recorded rather than argued.
+> - **A model trained on the Work, then run for inference.** The listed acts include use of a
+>   model resulting from Computational Use. That answers whether inference is an excluded
+>   type of act; it does not license every claim that the model might infringe. Identify the
+>   infringing feature and its connection to the content of the Work.
+> - **Operating a service rather than distributing anything.** Distribution is not required:
+>   operating the model can be a use. The same feature-and-content test still applies. A service
+>   operator's separate patent exposure is not covered merely because the service uses the Work.
+> - **The Work was not necessary to produce the feature.** Necessity is not the wording of 1.4.
+>   A feature may result in part from the content even if another source could have supplied it.
+>   Conversely, inclusion of the Work in a training corpus does not by itself establish that the
+>   feature resulted from its content.
+> - **An identical model could have been obtained without the Work.** A hypothetical alternative
+>   route does not establish how this model and its infringing feature arose. Check the actual
+>   connection to the content. A model actually produced independently of the Work does not
+>   become a Section 8.4 result merely because it is identical; Section 8.1 has its own scope.
+> - **Using the Work supplies one element of a patent claim.** That fact alone does not answer
+>   Section 8.4's different question about the infringing feature and the Work's content. For
+>   example, using a dataset as an input does not by itself show that a separately developed
+>   processing feature results from the dataset's content. A feature the Work teaches or
+>   embodies has the express treatment stated above. If the feature was added to the Work,
+>   Section 8.4 expressly says that **Section 8.1 alone governs it**, by whatever means added;
+>   the subject-matter limit in that section must then be checked.
+> - **An embedding derived from the Work is input to a second model.** There is no stated hop
+>   count. Whether that second model results from Computational Use of the Work, and whether
+>   the infringing feature results from the Work's content, still need an answer. The word
+>   "embedding" does not answer either question for every later model. The text does not
+>   supply a test that resolves all such chains, so this remains a question for legal review.
 >
-> *(Version note, 2026-11-04: the answers above describe 1.0 and 1.1 to 1.3. In the 1.4 draft, and in ACD-1.4 as fixed on 2026-11-23 (checked again 2026-11-24), the first covers only features that result from the content of the Work; the third asks whether the use contributed, not whether it was necessary; in the fourth, a model that in fact used the Work is inside as to such a feature, and an independently made model is outside. The fifth and sixth stand.)*
->
-> **What this shows about the design.** Five of the six turn on words already in the section —
-> "use", "resulting from", "depends upon" — and the sixth is a genuine gap. **The section is
-> broad by intent and the boundary is doing real work in at least two of these cases**, which is
-> the answer to the charge that the reach is unlimited. It is not the answer to the charge that
-> the test is undefined, and I do not claim it is.
+> The examples separate the acts the text names from the causal facts its scope requires.
+> They do not establish that five cases have unconditional yes-or-no answers. The sentence
+> imposing no quantity threshold does not dispense with the connection to the content.
 
-**なぜこの問答を足すか**: **§8.4 の「広さ」は既に 2 問で扱っているが、境界の作例が 1 つも無かった。**
-外部レビュー（2026-09-14・`ACD-1.0.discussion-log.md` ラウンド 0 #3）が 6 つの場面を挙げ、
-**「因果と量の区別は述べているが、因果の判定基準自体は定義していない」**と指摘した。
-**指摘は正しい。定義できないなら、せめて当てて見せる。**
+**2026-12-01 訂正**: 旧回答は 1.0 と 1.1〜1.3 の作例に、1.4 の注を足し、「第 5・第 6 例はそのまま」としていた。第 5 例の「Work の使用が請求項の一要素を供給するので Covered」という答えは、1.4 が加えた**侵害する特徴と Work の内容の因果**を確かめていない。ここでは提出対象 1.4 の 6 作例を同じ射程の判定に揃え、「6 件中 5 件は語だけで答えが出る」という結論も取り下げた。1.1〜1.3 の *"depends upon the use of the Work"* と、1.4 の内容に結び付いた特徴の文は異なるので、古い版の結論をそのまま転用しない。
 
-**作ってみて分かったことが 2 つある。** **(1) 6 件中 5 件は条文の語（"use" / "resulting from" /
-"depends upon"）で答えが出る** ——**「射程は無限」という読みへの反論は、抽象論ではなく作例で示せる。**
-**(2) 4 件目（Work 無しでも同一のモデルに到達できる場合）で 1.0 と 1.1 の答えが割れる** ——
-**1.0 には因果の文が無く、"resulting from that use" は事実的因果として読める**ので、
-**Work が不可欠でなくても射程に入る。** E15 で 1.1 に足した 1 文が、**実際に何をしているか**が
-この 1 件で目に見える。**提出するのが 1.0 なら、この差は先に述べておくほうがよい。**
-
-**6 件目は答えを持っていない**（連鎖の深さ）。**持っていないと書く。**
+**残る問い**: 条文は個別の特徴がどの内容から生じたかの立証方法を定めない。多段の計算のどこまでが Work の Computational Use の結果かも、作例だけでは確定しない。外部レビュー（`ACD-1.0.discussion-log.md` ラウンド 0 #3）が求めた境界の説明は、現行本文の §§8.1・8.4・8.5 と、具体的な事実に当てて行う。許諾の射程を示すことと、特定の実装について法律家が結論を出すことを分ける。
 
 **Q. §8.2 は「Dedicator によって終了させられない」と限定するのに、§10.4 は「いかなる理由でも終了しない」と限定していない。どちらが本当なのか。**
 
