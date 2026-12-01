@@ -181,11 +181,12 @@ In Japan the statute answers for a licence. Copyright Act Article 63-2 reads:
 A right of use may be asserted against a person who later acquires the copyright, with no registration
 (`rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt`), so §2.8 states what Japanese law already does if §4 is a grant of a right of use
 under Article 63. Whether it is one is the question of §1 above.
-In the United Kingdom, CDPA section 90(4) makes a copyright owner's licence binding on every successor in
-title *"except a purchaser in good faith for valuable consideration and without notice (actual or
-constructive) of the licence"* (`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`).
-A Dedication published with the Work makes notice likely, but a purchaser who never saw it is the case
-§2.8's *"to the fullest extent the law permits"* leaves to the law. For patents in Germany the statute
+In the United Kingdom, CDPA section 90(4) normally binds successors to a copyright owner's licence,
+but excepts a good-faith purchaser for value without actual or constructive notice, and a person deriving
+title from such a purchaser (`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`,
+rechecked against the official provision on 2026-11-30). Publishing the Dedication alone does not decide
+notice, and not seeing it alone does not decide the exception. The notice standard and its proof for
+software copyright remain the questions in 1(l); §2.8's limit leaves them to the law. For patents in Germany the statute
 answers outright: PatG section 15(3), *"Ein Rechtsübergang oder die Erteilung einer Lizenz berührt nicht
 Lizenzen, die Dritten vorher erteilt worden sind."* (a transfer or a licence does not affect licences
 granted to third parties before it; `rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`), so §8's licences bind a later owner of
