@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""OSI 両リストのアーカイブ全数から、スレッド単位の基準率を出す。
+"""OSI 両リストのアーカイブから、正規化した件名群ごとの通数を出す。
+
+同じ件名の通を全期間で束ね、1 通だけの群の割合を測る。差出人、返信先、時間の隔たりは
+集計に使わないため、自己再投稿や後年の別会話を区別せず、外部の返信の有無は測定しない。
 
 **外部取得・実アーカイブ測定は CI に入れない** —— 定期取得は壊れやすい (CLAUDE.md §7)。
 CI は隔離した合成2通の件名読取だけを対照にする。
@@ -97,14 +100,15 @@ def main():
         control = run("license-discuss", 2024, 2026)
         res = {lst: run(lst) for lst in ("license-review", "license-discuss")}
     except (OSError, ValueError) as exc:
-        print(f"STOP: 返信ゼロ率を測定できない: {exc}", file=sys.stderr)
+        print(f"STOP: 1通だけの件名群の割合を測定できない: {exc}", file=sys.stderr)
         return 2
-    print("=== 対照: #109 の窓に当てる（#109 は 30 か月 / 439 通 / 68 スレッド / 22%）===")
+    print("定義: 正規化した件名群の通数。1通だけの群の割合であり、外部の返信の有無は測定しない。自己再投稿・同件名の別会話を区別しない。")
+    print("=== 対照: #109 の窓に当てる（#109 の旧ラベル: 30 か月 / 439 通 / 68 スレッド / 22%）===")
     print("  license-discuss 2024-2026:", control)
     print("\n=== 全数 ===")
     for lst, (mo, ms, t, z, rate) in res.items():
-        shown = f"{rate}%" if rate is not None else "算出不可 (対象スレッド0)"
-        print(f"  {lst:16} {mo} か月 / {ms} 通 / {t} スレッド / 返信ゼロ {z} = {shown}")
+        shown = f"{rate}%" if rate is not None else "算出不可 (対象の件名群0)"
+        print(f"  {lst:16} {mo} か月 / {ms} 通 / {t} 件名群 / 1通だけ {z} = {shown}")
     print(json.dumps(res, ensure_ascii=False))
     return 0
 

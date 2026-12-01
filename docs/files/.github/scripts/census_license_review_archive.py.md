@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/census_license_review_archive.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.87 (測定結果) / LICENSES/ACD-1.0.against.md #84 / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md B2
 ---
 
@@ -12,7 +12,11 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.87 (測定結果) / LICENSE
 **`license-review` の公開アーカイブを**全期間**取得し、提出スレッドの分布と、
 我々の類型（公有化の献呈 / PD 等価）の出現を数える道具。** **Check ではない**（外部取得が要る）。
 
-実測レンジ: **2007-12 → 2026-09 / 199 か月 / 6,272 通 / 652 スレッド。**
+過去の実測記録（当時のラベル）: **2007-12 → 2026-09 / 199 か月 / 6,272 通 / 652 スレッド。**
+
+現在の出力は **件名群** と **1通だけの群** と呼ぶ。差出人・返信先・時間の隔たりを集計しないので、
+自己再投稿2通も外部返信のある2通も同じ値になり、何年も離れた同件名の別会話も束ねる。
+この数から外部応答率・閲覧の有無・読者数は求められない。過去の数は再測定せず保持する。
 
 ## Why
 
@@ -38,7 +42,8 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.87 (測定結果) / LICENSE
   提出スレッドを **105 → 99**、返信ゼロを **12 → 10** と過少に数えた。
   **同じ欠陥が `license-discuss` 側では「PUWL への返信が別スレッドに落ちて返信ゼロに見える」
   という形で出て、我々に有利な誤報を作りかけた**（`review-corpus.md` §1.90）。
-- スレッドは件名を正規化（`Re:` / `Fwd:` / `[License-review]` を落とす）してまとめる。
+- 件名群は件名を正規化（`Re:` / `Fwd:` / `[License-review]` を落とす）してまとめる。
+  件名群の通数だけを測り、返信の親子関係・投稿者の同一性・会話の時期は測らない。
 - **提出の判定は「件名が承認依頼の形で*始まる*」と厳しく取る。** 緩い判定
   （件名のどこかに `submission` 等）は *"recent submissions merit no action"* のような
   議論スレッドを拾い、**返信ゼロ率を 16.5% へ押し上げる**（実測）。厳しい判定では **10.1%**。
@@ -54,6 +59,7 @@ python3 .github/scripts/census_license_review_archive.py --fetch
 - **⚠ これは `license-review` の数である。** 我々の 2026-08-26 の投稿は **`license-discuss`** に
   在るので、**この基準率を我々の沈黙に直接当ててはならない。** 別のリストの別の母集団。
 - **CI には入れない（意図的）。** 199 か月分の取得が要る。
+- 実取得はCIに入れず、Check 489 の一時mbox対照で単独投稿・外部返信・自己再投稿・別年の同件名の集計とラベルを照らす。
 - **取得した月次 mbox は `rounds/` に置かない。** `rounds/` は「何と言われたか / 何と言ったか」の
   記録であって、**読んだものの置き場ではない**（`rounds/README.md`）。
   **証拠を持つのではなく、到達手順を持つ。**
