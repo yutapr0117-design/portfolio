@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-2.md` §1.261 の一次資料として置く。§2.3・§2.5 の大陸法の側に当たる。
 
+Engelfriet 氏は、日常的な申込みと承諾だけでも契約が成立するという大陸法側からの例を示した。ACD の許諾が受諾行為を要しないという文と、当事者の別のやり取りを各法域がどう評価するかを区別して検討できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2007-08-license-discuss-copyleft-blow-engelfriet-civil-law-observed.txt#L40-L41) · [ACD-1.4 §2.3](../../../../LICENSES/ACD-1.4.txt#L149)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-16 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
