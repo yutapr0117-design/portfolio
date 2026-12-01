@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 reachable-via: QUESTIONS-FOR-COUNSEL.md
 canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md (the questions; this file holds law-side paragraphs moved out of it) / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.jurisdictions.md
 ---
@@ -20,8 +20,14 @@ licenses ... are reinterpreted as unconditional, unlimited, non-exclusive (i.e. 
 prevailing opinion of scholars. He read the non-assertion as *"a valid and binding assurance to desist
 from taking legal actions"* ([archived extract and original PDF details](rounds/2026-11-16-kreutzer-cc0-german-law-analysis-snapshot.txt)). On that view §3 does
 nothing in Germany, as question 1 (c) supposes, but §4 and §5 carry the Dedication there, and §4.4 does not depend on
-a reinterpretation. It is one attorney's opinion on CC0, not a decision, and the extract breaks off where
-he turns to moral rights, so §12 is not covered by it.
+a reinterpretation. His conclusion about the author's right does not cover every Covered Right: the same
+[paper, §3.2, p.11](https://www.rd-alliance.org/sites/default/files/cc0-analysis-kreuzer.pdf#page=11),
+distinguishes the sui generis database right as waivable. Nor does the archived extract still stop before
+moral rights: item [7] was completed on 2026-11-16. At §3.3, p.13, he says an invalid unrestricted moral-rights
+disclaimer need not invalidate the licence, while an author may still prohibit distortions. These are
+his opinions on CC0, not decisions on ACD §§3–5 or §12. Another AI (the author of PR 5888; its body is an
+AI-generated proposal) reports having read pages 11 and 13 on 2026-12-01 (JST); we hold only the archived
+extract and have not checked those pages ourselves. The questions about ACD's particular wording remain for counsel.
 
 **Constructive notice for a purchaser — the old land cases (the second point of question 1 (l); moved from `QUESTIONS-FOR-COUNSEL.md` on 2026-11-30; added there on 2026-11-29 from another AI's (Muse's) PR 4459).** Constructive notice in the old land cases turns on gross negligence: *Ware v Lord Egmont* (1854) 4 De G M & G 460, 473 (Lord Cranworth, in the words Muse's PR quotes from the report: a purchaser is affected with constructive notice only where he *"would have acquired it but for his gross negligence in the conduct of the business in question"*. We have read Ware only as Sugden's account of it, which *United States v. Detroit Timber & Lumber Co.*, 200 U.S. 321 (1906), quotes through *Wilson v. Wall*; there the words are *"that he ought to have acquired it, but for his gross negligence in the conduct of the business in question"*, and Muse's wording does not appear on the page we read (LII, 2026-11-30) — see `ACD-1.0.jurisdictions.md`, the 2026-11-30 note on constructive notice), and *Jones v Smith* (1841) 1 Hare 43, where the Vice-Chancellor's two classes of constructive notice were maintained on appeal (1 Ph. 244; Lord Lyndhurst, 11 May 1843, dismissing the appeal with costs: *"I do not consider this a case of gross negligence"* — as Muse's PR reports; we have not read the appeal). *West v Reid* (1843) 2 Hare 249 suggests, in a *semble*, that a purchaser is presumed to have investigated every instrument that directly or inferentially forms a link in the title — but those are land cases, and what counts as a reasonable inquiry for a buyer of software copyright, and whether a notice published with the Work counts as an instrument forming a link in the title, has no authority we have found. (Judgment texts that Muse's PR 4459 reports reading on 2026-11-29, which we have not read: Jones and Ware in *The English Reports: Chancery*, vols. 41 and 43, at https://books.google.co.uk/books?id=auZCAQAAMAAJ and https://books.google.com/books?id=5XZMAQAAIAAJ; West v Reid at https://vlex.co.uk/vid/west-v-reid-806241449.)
 

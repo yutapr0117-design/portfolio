@@ -121,14 +121,14 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > Rechtsinhaber zugerechnet werden"* must — it is attributed to the rightsholder.
 > It then held that the reservation nonetheless failed because it did not have
 > *"die gesetzlich vorgesehene Form (Maschinenlesbarkeit)"*, the form the statute
-> requires. Section 6.2 addresses both: it declines to read a signal attached to
+> requires. The AI examination of a third-party reproduction of the judgment on 1 December 2026 adds a material limit: machine readability was not substantiated for the downloads in the second half of 2021. The court treated the requirement as technology-neutral; the later ChatGPT experiment did not establish the earlier capability (PDF pp. 18–21; reproduced paragraphs 112–125). This does not establish that natural-language reservations are invalid now or in future (`jurisdictions-sources.md` §9a(9)). Section 6.2 addresses both: it declines to read a signal attached to
 > the Work as a Reservation whoever placed it, so far as the Dedicator's own rights are concerned, and it does so whether or not the
 > signal is machine-readable. [UrhG section 44b(3)](https://www.gesetze-im-internet.de/urhg/__44b.html) (`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`, which quotes Absatz 2 Satz 1 and Absatz 3 in full) makes the absence of a rightsholder reservation a prerequisite for the uses in section 44b(2), first sentence, and its second sentence requires a reservation to be machine-readable for works available online. That form requirement is not stated for every work. ACD-1.4 §6.2 states the Dedicator's position irrespective of a signal's form; the comparison must retain the statute's online-work qualification.
 >
 > **Three qualifications belong in the same answer.** The decision is **not
-> final**: the Senat admitted a Revision to the Bundesgerichtshof. What I have
-> read is the **court's press release, not the judgment** — the release says an
-> anonymised full text can be requested, and I have not requested it. And the
+> final**: the Senat admitted a Revision to the Bundesgerichtshof. The original
+> record relied on the **court's press release** — the release says an
+> anonymised full text can be requested, and I have not requested it. The subsequent examination by another AI (ChatGPT, the author of PR 5885) used a third-party reproduction of the judgment, not a retrieved official full text, and does not establish that the submitter or counsel has reviewed the judgment. And the
 > same court held that the dataset's creation was **independently justified as
 > scientific research** under UrhG 60d 条, notwithstanding that commercial
 > providers could use the dataset; where that limitation applies, a reservation
