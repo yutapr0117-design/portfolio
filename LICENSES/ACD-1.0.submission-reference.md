@@ -106,7 +106,9 @@ effect was itself questioned in OpenMDW's review, so the point is contested, not
 
 **Where ours differs.** ACD-1.4 imposes no condition upon a recipient in respect of the Work, other than in a recipient's capacity as a Dedicator (§10.1),
 where OpenMDW requires the agreement and notices to be retained and MG-BY requires attribution and
-a modification notice. ACD-1.4 has no patent retaliation (§8.2), where OpenMDW and MG-BY terminate on suit — the absence follows from the structure
+a modification notice. ACD-1.4 has no patent retaliation (§8.2). OpenMDW-1.1 covers specified patent/copyright litigation with a response exception;
+MG-BY-2.0 §5 addresses specified patent actions against the Licensor. The triggers and primary texts are set out in
+[`ACD-1.0.comparison.md` §1.5](ACD-1.0.comparison.md). For ACD-1.4, the absence follows from the structure
 (§8.2: a retaliation provision would be a condition, and §10.1 admits none), but many reviewers regard defensive
 termination as a feature.
 ModelGo’s definition excludes models developed by transferring patterns from Output.
@@ -221,7 +223,12 @@ about the grant's own reach.
 **What would make this answer wrong.** If any section could be lifted out and applied to a
 different work, or to no work, without changing what the others do, then it is a separate purpose
 and belongs in a separate document. I do not think any of them can be, but that is the test, and
-it is the reviewer's to apply rather than mine to assert.
+it is the reviewer's to apply rather than mine to assert. On that test Section 16 is the case the
+text itself concedes: Sections 16.4 and 16.5 govern the licence text as a document, and a person
+can copy or modify that document without applying it to any Work (Sections 10.5 and 16.6). What
+keeps the grants in one file is Section 2.4, which gives each of them an independent footing over
+the same Work; the distinct subject matter of the document rules, and the possibility of
+separating them, remain costs of that choice.
 
 **⚠ Two objections in this family pull in opposite directions, and I cannot satisfy both.** Rob
 Landley has argued on this list that one instrument should carry one kind of right, which would

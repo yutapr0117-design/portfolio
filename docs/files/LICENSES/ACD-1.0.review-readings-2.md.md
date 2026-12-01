@@ -23,6 +23,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSE
 
 ## Constraints
 
+- §15.6 の読みで MPL の先例を引用するときは、2026-12-01 の Q23 訂正へ結び付ける。MPL の Contributor と受領者を互いに排他的な主体と決めず、準則の種類とその適用先を分ける。
 既存の節を動かさない（他の文書の `§1.1xx` の参照を壊さないため）。引用は逐語で、`verify_dossier_quotations.py` が原文に当てる。
 
 ## Change impact

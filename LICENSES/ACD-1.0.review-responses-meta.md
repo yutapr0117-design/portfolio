@@ -250,30 +250,34 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > Take Germany, where copyright is not alienable and an outright abandonment of
 > it is generally regarded as ineffective. In that jurisdiction:
 >
-> - Section 3 does not achieve a surrender. Section 3.3 anticipates this, and
->   Section 15.4 reforms it to the minimum extent necessary or, failing that, severs it as
->   to that jurisdiction only (Section 15.2 in ACD-1.4).
-> - **Section 4 is unaffected.** It is granted independently of Section 3 and does
->   not wait for Section 3 to fail (Section 4.4), so what the user has is an
->   ordinary irrevocable, royalty-free, condition-free licence — the same thing a
->   permissive licence would have given them.
+> - If Section 3 does not achieve a surrender, Section 3.3 addresses that possibility.
+>   Section 15.4 calls for reform or, failing that, severance in that jurisdiction
+>   (Section 15.2 in ACD-1.4). That direction does not establish that German law gives
+>   either mechanism the stated effect; the standard-terms question remains open.
+> - **Section 4 is granted independently of Section 3.** It does not wait for
+>   Section 3 to fail (Section 4.4). This describes the terms of the grant, not a
+>   finding that the licence is valid, irrevocable or otherwise unaffected under German law.
 >   Like any licence of a German work, it remains subject to the author's
 >   statutory recall for changed conviction (section 42 of the UrhG), which cannot be waived in
->   advance and takes effect only once the holder is compensated; a permissive
->   licence is in the same position.
-> - Section 5 sits underneath both as a covenant not to assert, enforceable on
->   ordinary principles even where a grant is attacked.
-> - Section 12.1 (waiver of moral rights) will not operate there either. Section
->   12.2's covenant not to exercise those rights applies there, because the law makes
->   them incapable of waiver. (ACD-1.4 gives the covenant, and a consent, for every
->   jurisdiction whether or not Section 12.1 has effect.)
+>   advance and takes effect once the holder is compensated or, if the holder of the
+>   right of use does not notify the author of its expenses within three months of the
+>   declaration of recall, when that period expires (section 42(3); see the dated note
+>   below); a permissive licence is in the same position.
+> - Section 5 states a separate covenant not to assert. Its independence in the text
+>   does not establish its enforceability if another grant fails.
+> - Section 12.2 states a covenant not to exercise moral rights where Section 12.1
+>   cannot effect a waiver. ACD-1.4 gives the covenant, and a consent, for every
+>   jurisdiction whether or not Section 12.1 has effect. Their validity and scope
+>   still need to be assessed under the applicable law.
 >
-> The user's position in Germany is therefore materially the same as under a
-> permissive licence, which is the point of the layering. This is also the answer
-> to the question of what a court should do with the whole instrument if it
-> dislikes dedications: read Section 4.
+> These are separate textual responses to the objection, not a conclusion that the
+> user's position is necessarily the same as under an effective permissive licence.
+> Section 4 must be read on its own terms, and its formation and effect assessed
+> alongside the unresolved questions in `ACD-1.0.jurisdictions.md` §3. This is also
+> the answer to the question of what a court should do with the whole instrument if
+> it dislikes dedications: read Section 4.
 
-**なぜこう答えるか**: 抽象論（「多層だから大丈夫」）ではなく**具体的な法域で条文を順に辿って見せる**と、設計が実際に機能することが伝わる。ドイツを選ぶのは、公有化否定の代表例として議論で必ず引かれるからである。
+**なぜこう答えるか**: 具体的な法域で条文を辿り、**本文が何を与えると述べ、どの効力の確認が残るか**を分けて示す。独立した層を置いたという設計だけから、ドイツで実際に機能するという結論は出せない。残る問いは `ACD-1.0.jurisdictions.md` §3 と揃える。
 
 **2026-11-28 追記（ドイツの答えの裏づけを深める）**: 上の答えで述べた UrhG 42 条 の撤回について、2026-11-28 の調査で次の 2 点が分かった。（42 条の写し: `rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt` —— 1 項と 2 項の逐語。下で引く 3 項（補償と担保）の文は別の写し `rounds/2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt` で逐語に照合した。2026-11-29 に portfolio-7f が足し、同日 cb が 3 項の写しを足した。）
 
@@ -284,10 +288,25 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> The operative core is small: Sections 3, 4, 5, 8 and 10 are the instrument.
-> Most of the rest is either a limit of reach (Sections 2.7, 11.1, 11.3, 11.4), an
-> anticipation of a specific failure (Sections 3.3, 8.6, 15.4), or stated
-> reasoning (Sections 8.3, 9.4, 12.4).
+> The surrender, licence and covenant in Sections 3 to 5 are central, but the
+> operative provisions do not stop there. Section 7 addresses database rights,
+> Section 8 patents, and Section 12 moral rights. In ACD-1.4, Sections 12.1 and
+> 12.2 supply a waiver, a covenant and a consent; Section 12.4 states whom the
+> covenant and consent bind, to the extent the law permits. Those are provisions
+> to review, not just reasons for other provisions.
+>
+> ACD-1.0 sometimes put a rule and its explanation in the same clause: Section
+> 8.3 stated a patent non-reservation rule before explaining it, and Section
+> 12.4 stated the covenant's reach before explaining the risk after death.
+> ACD-1.4 removed those explanations. Section 12.4 kept its operative rule;
+> Section 8.3 also narrowed its rule to the acts Sections 8.1 and 8.4 describe
+> ("Nothing in this Dedication, as to those acts, reserves, preserves, or leaves
+> unaffected any patent claim they reach"), so the change there was not only
+> the loss of an explanation. Sections 2, 10,
+> 11 and 15 also set scope or construction, while Section 16 governs adoption
+> and, separately, the licence text as a document (Sections 10.5 and 16.6).
+> The length defence must account for those functions and distinguish an
+> explanation within a clause from the operative rule that clause also carries.
 >
 > I accept that this is more surface than a five-line licence and therefore more
 > places for an inconsistency to hide. My answer to that risk was to make
@@ -338,76 +357,49 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 | 撤回すべき条件 | なぜ |
 |---|---|
-| 既存の承認済みライセンス 1 本で 3 つの gap がすべて埋まると示された | Q1 の主張が崩れる。撤回すると宣言してある |
+| 既存の承認済みライセンス 1 本が、現在の提出対象について `ACD-1.0.submission.md` §B.0 の 4 が主張する組合せを、同じ射程・限界で満たすと示された | 現在の gap の根拠が崩れるので、既存を使い撤回するという事前方針に当たる。旧 Q1 の 3 つの説明をそれぞれ独立した gap として要求しない。§6・§7・§9 は現在の資料では独自性の根拠に数えていない |
 | dedication 形式そのものを OSI が扱わないと committee が述べた | テキストをどう直しても通らない。1.1 を作る意味も無い |
 | §4 が独立の許諾として機能しないと指摘され、反論できなかった | 多層構成の土台が崩れ、公有化否定の法域で利用者が無防備になる |
 | 実使用 1 件では審査対象外だと述べられた | 反論すべきでない。実績を作ってから出し直す |
 
+**この表の位置付け。** これは提出者側の事前方針の記録であって、OSI の公表する却下要件の一覧ではない。
+採用数についての行も、OSI が「1 件なら審査対象外」という一般要件を定めたことを意味しない。
+[OSI の手続](https://opensource.org/licenses/review-process)は合意形成による審査で、理事を含む個人に
+承認・却下・変更要求を決定する権限は無いとしている（*"no one person, including a Board member, has the authority to approve or reject a license nor require a change, no matter how strongly they may state their position."*・`rounds/2026-09-14-osi-normative-pages-snapshot.txt`。別の AI（PR 5793 の作者）は現行の頁で読んだと書くが、我々の写しは 2026-09-14 の取得）。Committee の構成員の個人的見解、
+Committee が権限に基づいて行う対応・勧告、Board の正式決定を区別する。
+通常の最終決定は勧告を受けた Board の採決だが、[2026-05-22 の議決](https://opensource.org/meeting-minutes/2026-05-22)は、
+情報要求に答えない場合や建設的な指摘への対応を説明しない場合の却下権限を Committee に委任している
+（`ACD-1.0.board-decisions.md` §4・§4a）。自主的に撤回する方針は維持するが、
+その判断の記録には発言の主体・根拠・手続上の位置付けも残し、個人の異議を OSI の決定と呼ばない。
+
 **撤回しない条件**（指摘は受けるが設計として維持する）: 特許報復条項の不在（§4 の A で述べたとおり —— 「意図的」と書いたのは 1.0・1.1 の §8.2 の語で、1.2 以降の §8.2 は不在を、条件を認めない構造（§10.1）から従うものとし、*"rather than from a policy preference expressed here"* と意図の選びでないことを明言する）、長さ（対処は済んでいる）、名称（1.1 で変えられるので撤回理由にならない）。
 
-### Q21. 最初の投稿に使う文面 → **既に `ACD-1.0.submission.md` §B にある**
+### Q21. 最初の投稿を自分の言葉で書くための材料はどこにある？
 
-**当初ここに下書きを書いたが、撤回した。** `LICENSES/ACD-1.0.submission.md` §B が既に
-ready-to-send の投稿文であり、同 §5 に honest disclosures が 3 件（法的レビュー未了 /
-実使用 1 件 / dedication 形式であること）置かれていた。**同じ役割の文書を 2 つ置くと必ず
-drift する** —— このリポジトリが繰り返し踏んできた class であり、ライセンス面で作るのは
-最悪である。**権威は `ACD-1.0.submission.md` §B。**
+**現在の入口は `ACD-1.0.submission.md` §B.0 であり、送信文面ではない。**
+2026-11-23 の議題 3b で、完成した AI 起草メールを取り除き、事実と出典の材料へ変えた。
+オーナーが内容を理解して自分の言葉で書くという B14 の対応は、Q21 から辿った場合にも同じである。
+以下の所在から事実を確かめ、本文の表現と、現在の版について自分がしたことはオーナー自身が述べる。
 
-本書が持つべきは差分だけなので、以下の 2 点を「§B に無い追記事項」として置く。
+| 確かめる事実 | 現在の所在・限界 |
+|---|---|
+| 人間発の目的・上位の方向づけと、AI による具体的な法的設計・起草 | `ACD-1.0.submission.md` §B.0 の 1、§E.1、および本書 Q10。両者の役割を一方だけに言い換えない |
+| オーナーによる全文読了 | 記録があるのは 2026-08-26 の投稿前の **ACD-1.0**。**ACD-1.4** の読了・理解はオーナーが別途述べる事項で、旧版の記録から推定しない |
+| CI が確かめる性質 | `ACD-1.0.submission-reference.md` §4c。列挙した入力・構文の検査であり、すべての義務や欠陥の不在を保証しない |
+| 撤回条件 | 本書 Q20 と `ACD-1.0.submission.md` §E.2。gap の根拠は同 §B.0 の 4 へ戻り、未確認の同等性を断定しない |
+| 投稿先・提出の状態 | `FROZEN.md` の venue 記録と `SUBMISSION-MATERIALS.md` §0。材料の存在や過去の discuss 投稿から、正式提出済み・送信可能とは判断しない |
 
-#### 追記 1 —— LLM 起草の開示（**2026-09-06 に §B §5 へ折り込み済み**）
+**経緯。** 当初はここにも初回投稿の下書きがあり、当時の §B と重複していたため撤回した。
+その照合で、Q10 が必要とした AI 起草の開示が §B に無いことを発見し、§E.1 に記録した。
+未送信であることを確認して 2026-09-06 に当時の §B §5 にも折り込んだ（`against.md` #66・#71）。
+その後 §B 自体が材料へ変わったのに、Q21 には「ready-to-send」「§5 に短縮版がある」という
+古い指示と英文の重複が残っていた。**状態を条件にした指示は、条件が解けた瞬間に全部まとめて更新する。**
+**2026-12-01 に現行の所在へ直し、重複した英文を除いた。**
 
-Q10 は「隠す選択肢は存在しない」と述べているのに、**実際に送る文面にはその開示が無かった**。
-本書と §B が食い違っている状態だったので、「送信済みなら follow-up で、未送信なら §5 に足す」と
-書いてあった。
-
-**§B は送信されておらず（`license-discuss` へ出したのは別物で、`license-review` へは未提出。
-Check 458 が単一ソースと各 file の一致を強制する）、条件は「未送信」で確定していた。
-2026-09-06 に §5 へ折り込んだ**（`against.md` #66）。以下の英文は、折り込んだ文の
-**より長い版**として残す —— 短縮版が §5 に、全文が `submission.md` §E.1 にある。
-
-**この節自体が、同じ class の 2 例目だった。** §E の但し書きを直したとき、**同じ指示を出している
-本書を掃引しなかった**ので、片方を直したあともう片方が「送る文面にその開示が無い」と主張し
-続けていた（#71）。**状態を条件にした指示は、条件が解けた瞬間に全部まとめて更新する。**
-
-> **English (add to the disclosures):**
->
-> - **Provenance of the drafting.** Another AI told me that creating a custom licence was
->   possible; **I then said that I wanted a licence of my own and that it should aim at external
->   approval.** I did not write a legal specification and I did not supply a list of legal
->   requirements: **I gave the goal and the top-level direction**, and the AI generated the
->   concrete legal design and the text and developed it further under my standing delegation.
->   **The name ACD-1.0, the generalised instrument and the submission material took shape during
->   that delegated work, and I came to know their concrete state afterwards.** **I do not
->   review the repository**, but **the licence is the exception: I read it in full before
->   sending.** I am the Dedicator and the steward and I answer for it. The text
->   cites exactly one external instrument (Article 4(3) of Directive (EU)
->   2019/790, in Section 1.10), deliberately, because invented or misattributed
->   authority is the characteristic failure of machine-drafted legal text. Its
->   internal consistency — contiguous clause numbering, resolution of all 82
->   cross-references, use of all 10 defined terms, absence of any
->   obligation-imposing word directed at the user, and absence of anything
->   specific to my project — is enforced in continuous integration, so those are
->   conditions the repository cannot be in violation of rather than assertions of
->   care. What none of that establishes is that the reasoning is sound, which is
->   what I am here to find out.
-
-#### 追記 2 —— 撤回条件（§B には無い）
-
-§B は「なぜ必要か」を述べるが、**どうなったら引き下がるか**を述べていない。Q20 に条件を
-書いてあるので、その要旨を投稿に含めると、これが主張ではなく問い合わせであることが
-構造で伝わる。
-
-> **English (one sentence, at the end):**
->
-> If someone shows me an existing approved licence that provides all three of the
-> properties in section 1, I will use it and withdraw this submission.
-
-**なぜ下書きを消したのか（この判断自体の記録）**: 「沢山置いてほしい」という依頼に対し、
-**既にあるものを書き直して量を増やすのは padding であり、しかも drift を生む**。量を増やす
-なら、既存に無いものを足すべきである。実際、照合して初めて「§B に LLM 起草の開示が無い」
-という**実害のある不整合**が見つかった —— 重複を書かなければ気付かなかった、とは言えるが、
-気付いた時点で重複を残す理由は無い。
+旧コピーには、読了した版を限定しない記述と、CI が「全 82 参照」「義務語の不在」を保証する
+過大な記述も残っていた。現在の §E.1 の限定をもう一度複製せず、ここから同じ材料へ戻る。
+当時の文面と是正の経緯は履歴で確認できる。**素材の所在を一つにするだけでなく、参照側の
+説明が素材の現在の役割と一致するかも確かめる。**
 
 ---
 
@@ -474,7 +466,9 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
 
 ### Q32c-2. SPDX の収録基準を原典で読むと、我々が述べていた理由は厳しすぎた
 
-**⚠ 2026-11-07 に足した。SPDX は 2026-10-27 に基準を書き直した（PR 3078）。この節の読みは前の版についてのもので、いまは当たらない。** 現行は *"Substantial use would NOT include licenses used: only in personal projects or projects not likely to be encountered in the software supply chain; only by the license drafter; or for projects that do not (yet) have significant usage."* と述べ、*definitive plans* の文は無い。「実際より狭い基準を自分に適用していた」は前の版についてのみ成り立つ。現行では、新しいライセンスが SPDX へ入る道は、OSI の承認か、Fedora / Debian が受け入れて配布に含まれることである（`against.md` #296）。原文は両版とも `rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt`。以下の引用はその前の版の語へ直した。
+**⚠ 2026-11-07 に足した。SPDX は 2026-10-27 に基準を書き直した（PR 3078）。この節の読みは前の版についてのもので、いまは当たらない。** 現行は *"Substantial use would NOT include licenses used: only in personal projects or projects not likely to be encountered in the software supply chain; only by the license drafter; or for projects that do not (yet) have significant usage."* と述べ、*definitive plans* の文は無い。「実際より狭い基準を自分に適用していた」は前の版についてのみ成り立つ。原文は両版とも `rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt`。以下の引用はその前の版の語へ直した。
+
+**2026-11-30 訂正 — 通常審査の経路は残っている。** 旧注は、新しいライセンスが入る道を OSI 承認か Fedora / Debian の受け入れだけに限っていた。これらは *Fast-track inclusion* の経路であり、前提を満たした対象を *Key Factors* と *Other factors* の追加審査なしで収録する扱いである。対象外のライセンスにも、公開・確定済みで既存の収録ライセンスと一致しないという前提の下、オープンな定義への適合や実質的な使用などを全体として評価する通常審査がある。現行の原典も、実質的な使用を多数のプロジェクトだけでなく、1 件または少数の重要なプロジェクトで示し得るとしている（[現行の SPDX License Inclusion Guidelines](https://github.com/spdx/license-list-XML/blob/main/DOCS/license-inclusion-principles.md)・別の AI（PR 5251 の作者）が現行の原典と照合したと書く。我々は写しの 43〜56 行で確認。`against.md` #296 の同じ文はこの束では直していない）。**ACD の現状の判断は変わらない**: 独立した採用や重要なプロジェクトでの実使用は示せておらず、個人のプロジェクトだけの使用等を実質的な使用に含めないという限定に当たる。通常審査が在ることは、ACD がその基準を満たすことでも、収録される保証でもない。SPDX へいま提出しないという判断と、fast-track 以外の経路が無いという説明は区別する。
 
 **2026-09-06 に SPDX の inclusion principles を一次資料で読んだ。** これまでドシエは
 「SPDX は**相当程度の実使用**を求める。実績はこのリポジトリ 1 件なので条件を満たさない」と
@@ -593,14 +587,19 @@ MPL 系で、いずれも **steward（FSF / Mozilla）が組織として継続�
 
 | 問い | 答え |
 |---|---|
-| 1.1 が出たら 1.0 で受け取った許諾は変わるか | **変わらない。** 1.0 で受けた許諾は 1.0 のまま存続する（§2.9 が「完全に履行済みで未履行債務が無い」と述べる帰結） |
+| 1.1 が出たら 1.0 で受け取った許諾は変わるか | **新版の公開だけでは、旧版本文の定めとして変わらない。** 1.0 §2.2 は撤回と公開済みの写しへの追加条件を禁じ、§4.1 は撤回不能の許諾、§8.2 は特許許諾の終了が無いこと、§10.4 は許諾を終了させる条が無いことを述べる。新版の公開を終了・置換の引き金とする規定もない。適用法による終了等まで否定する答えではない |
 | 1.1 が出たら 1.0 は使えなくなるか | **ならない。** 新版の公開は旧版の撤回ではない |
 | 「ACD-1.0 or later」と書いてよいか | **推奨しない。** 本文がその読みを与えていないため、意味が不確定になる。適用者が将来版も許すつもりなら、そのときに改めて適用宣言を書き換えるのが確実 |
 | 1.1 で条項が厳しくなる可能性は | 目的（権利を留保しない）と矛盾するので想定していないが、**約束はできない**。だからこそ 1.0 の許諾が 1.0 のまま残る設計にしてある |
 
 **次版で足すかもしれない候補**（ここに書いて先に晒しておく・**1.1 には入らず 1.2 の候補へ持ち越し**＝`ACD-1.2-CHANGELIST.md`）: 「新版の公開は旧版で与えた
-許諾に影響しない」という趣旨の 1 文。現状は §2.9 から導けるが、**導けることと書いてあることは
-別**であり、明示されていないと受領者は読み解く手間を負う。ただしこれは**本文の欠陥ではない**
+許諾に影響しない」という趣旨の 1 文。**2026-11-30・根拠の訂正**: 当初この説明は §2.9 から導いたが、
+同条の第 1 文（*"This Dedication is fully performed when it is applied."*）と第 2 文の "not executory" は献呈の
+性質の一般の記述で、倒産の文はその後に続く。第 1 文は補助的な根拠として残るが、新版が旧版を置き換えるかを
+定める規則ではない。旧版の許諾を保つ本文上の根拠は、上の表が挙げる撤回・追加条件・終了の条である。
+新版の単なる公開と、権利者がその新版を別途適用することも分ける（移行の権限は FAQ A13・A14）。
+この 1 文を検討した経緯は残すが、倒産の分類を確定しなければ旧版の許諾が残らないという説明にはしない。
+**導けることと書いてあることは別**であり、明示されていないと受領者は読み解く手間を負う。ただしこれは**本文の欠陥ではない**
 ので、審査中の差し替えはしない（審査側が見ているテキストとの乖離を作らないため）。
 
 **2026-11-11 追記（版の変種は 1 つの承認に包まれるか）**: Simon Phipps 氏は 2026-03-10 に、GPL の `-only` と `-or-later` について [*"The -only and -or-later variants are all deployment options for the GPL licenses and do not reflect the licenses that OSI has actually approved, which embrace both variants."*](rounds/2026-03-10-license-discuss-osi-spdx-url-adoption-observed.txt#L191-L193) と書いた（個人の立場・`against.md` #210）。OSI の承認は 1 つのライセンスが版の変種を包む、という見方である。ACD はこの形に合わない。1.4 の §16.4（2026-11-23 に確定・この追記を書いた時は草案）は家族のどの名前と識別子も 1 つの固定した本文を指すとし、改変した本文をその名前と識別子で配れるのは Steward だけ（§16.5）で、その新しい版も、Steward か前の Steward が出した前の本文（草案と示したものを除く）が使った番号と識別子は使わない（2026-11-29 に 1.4 の本文に当てて直した）。この条文は配布する本文の名称と識別子を扱い、OSI の承認の範囲を決めるものではない。[OSI の手順](https://opensource.org/licenses/review-process) はライセンス族の各ライセンスを別々に提出することと、審査中の改変時には取り下げ・再提出することを求める（族の規則は `rounds/2026-09-14-osi-normative-pages-snapshot.txt` の *"If it is a family of licenses, each license must be submitted separately."*、取り下げと再提出は `ACD-1.0.review-rules.md` §1.82）。承認の範囲は実際の提出物と OSI の決定で確認する。どの版を出すかは `REVIEWERS.md` が述べ（1.0 ではなく後の版）、1.0〜1.3 を出すか、承認の無いまま残すかは決めていない。**逆側**: §16.4 が止めるのは、変えた本文をその名前と識別子で配ることだけで、§16.6 は §16.4・§16.5 を文書としての本文に限る。OSI や SPDX が識別子や URL を別名にし、付け替え、転送することは、文言の上では縛らない。そうなれば「1 つの固定した本文」は本文の中では保たれても、登録簿の上では保たれない。#210 はこの緊張を記録したまま、解いていない。
@@ -624,16 +623,27 @@ instrument で、`LICENSE` が「この作品に適用する」という宣言�
 （識別子で参照し、本文は不変のまま置く）と一致しており、**特定プロジェクト固有の記述が本文に
 混ざらない**という SPDX 提出要件（Q18）にもそのまま効く。
 
-**それでも残る限界を先に述べる。** SPDX に未登録である以上、スキャナのデータベースには
-一致するエントリが無く、多くのツールは `LicenseRef-` 付きの未知ライセンス、あるいは
+**それでも残る限界を先に述べる。** SPDX に未登録である以上、現在のスキャナの多くは ACD を
+収録していない可能性が高く、多くのツールは `LicenseRef-` 付きの未知ライセンス、あるいは
 `NOASSERTION` として報告する。これは**テキストの品質の問題ではなく登録状態の問題**であり、
 利用者側の実務上の扱いは `FAQ.md` の A 系（SBOM 表記・スキャナ）に書いてある。
+
+**登録簿と検出規則を分ける。** SPDX License List に未登録でも、個々のスキャナが独自に
+ライセンスを収録することはある。[ScanCode の登録手順](https://scancode-toolkit.readthedocs.io/en/stable/how-to-guides/how-to-add-new-license.html) は、SPDX 識別子の無いライセンスに
+`LicenseRef-scancode-<key>` を用いる（別の AI（PR 5694 の作者）がその資料を読んだと書く。我々は読んでいない）。したがって、未登録という事実だけから、全スキャナに
+一致するエントリが無い、または一定の未知ライセンス表記になるとは結論できない。
+上の固定本文・適用宣言の分離は照合の入力に関する観察であり、ACD-1.0 や現行 ACD-1.4 の
+全文が特定のツールで正しく認識されることの実測ではない。ツールと規則の版、対象本文を
+固定して、全文認識と断片一致を区別して確認する。未知という結果や組織内の分類の扱いは
+`FAQ.md` A10・A11 を参照する。
 登録の順番と、いま SPDX へ出していない理由は Q18 と `READY-TO-SUBMIT.md` を参照。
 
 
 ### Q35. 承認されたら、AI の会社が訴訟で「OSI が認めた」と引くのではないか
 
-> **English:** The question was put to OpenMDW, whose licence ends if the licensee sues to enforce copyright; Rob Landley asked whether an approval would later be cited in court as the OSI's *"endorsement of copyright termination in response to copyright enforcement"*. ACD has no termination provision of any kind (Section 10.4) and reaches only rights the Dedicator holds (Section 2.7). Approval would concern the submitted licence under OSI's review standards. It would not adjudicate ownership, the validity of each grant in every jurisdiction, or the legality of a particular training use. ACD itself reaches only the Dedicator's relevant rights; approval would not enlarge that scope. We disclose that the text was drafted by an AI model (Claude, made by Anthropic), and we ask reviewers to read §6, §6.4 and §8.4 with that in mind.
+> **English:** The question was put to OpenMDW. OpenMDW-1.1 ties termination to specified infringement lawsuits concerning Model Materials and excepts responsive litigation; the full trigger, including patent and copyright claims, is described in [`comparison.md` §1.5](ACD-1.0.comparison.md). Rob Landley asked whether an approval would later be cited in court as the OSI's *"endorsement of copyright termination in response to copyright enforcement"*. ACD has no termination provision of any kind (Section 10.4) and reaches only rights the Dedicator holds (Section 2.7). Approval would concern the submitted licence under OSI's review standards. It would not adjudicate ownership, the validity of each grant in every jurisdiction, or the legality of a particular training use. ACD itself reaches only the Dedicator's relevant rights; approval would not enlarge that scope. We disclose that the text was drafted by an AI model (Claude, made by Anthropic), and we ask reviewers to read §6, §6.4 and §8.4 with that in mind.
+
+**比較対象の限定（2026-12-01）**: OpenMDW-1.1 の終了事由は Model Materials の特許・著作権侵害を主張する所定の訴訟で、先に起こされた対応訴訟への応訴には例外がある。「著作権を行使すれば終了する」と一般化せず、以下の問いの表現と条文の範囲を分ける（[`comparison.md` §1.5](ACD-1.0.comparison.md) の一次資料と比較）。
 
 **問いの原文**: Rob Landley 氏が OpenMDW の審査で（`license-review` 2026-08-28）—— *"If this OpenMDW license becomes OSI approved, do you believe future models from Antropic and OpenAI won't include similar termination language in their models' licenses, and next time they're in court point to the Open Source Initiative's endorsement of copyright termination in response to copyright enforcement as a reason to uphold its enforceability?"*（`rounds/2026-03-and-08-license-review-ai-drafting-and-endorsement-observed.txt`）。
 
@@ -664,17 +674,28 @@ instrument で、`LICENSE` が「この作品に適用する」という宣言�
 
 ### Q37. 増殖の分類は古くなっている。どの分類にも置けないなら、増殖でないことをどう示すのか
 
-> **English (ACD-1.4 draft):** We claim no category, because none is maintained; Simon Phipps said so in 2020. We set ACD against its nearest approved licences instead, which is how duplication is judged in practice. Against the public-domain equivalents (the Unlicense, MIT-0, 0BSD) and the permissive licences with an express patent grant (UPL-1.0, BlueOak-1.0.0, BSD-2-Clause-Patent), the difference is that ACD imposes no condition on You in respect of the Work (Sections 4.3 and 10.1) and grants a patent licence that reaches models and outputs (Section 8.4) with no condition and no termination by the Dedicator under the Dedication (Section 8.2). Because Section 4.5 lets the Work go out under any terms, save that a Dedicator may not impose on its own material what Section 5 forbids, ACD creates no licensing dead end, the reason the Board gave in 2007 when it approved SimPL. That is one decision, not a maintained test.
+> **English (ACD-1.4):** We do not claim an assigned category for an unapproved licence.
+> Phipps's 2020 criticism of the old categories does not establish their present administration.
+> Another AI (the author of PR 5887) reported on 2026-12-01 that the
+> [current approved-license directory](https://opensource.org/licenses) still displays
+> categories, including Special Purpose and Redundant with more popular, and that the
+> separate License Tagging section of the
+> [review process](https://opensource.org/licenses/review-process) says its planned tag
+> list is not yet available; we have not fetched those pages ourselves and hold no copy
+> in `rounds/`. If so, their presence does not establish how regularly OSI re-evaluates them. Neither point removes the distinction between the new-license
+> and legacy-license review routes. For ACD's proposed new-license submission, we compare
+> its terms with the nearest approved licences and explain the gap; a directory category
+> does not decide that question. Against the public-domain equivalents (the Unlicense, MIT-0, 0BSD) and the permissive licences with an express patent grant (UPL-1.0, BlueOak-1.0.0, BSD-2-Clause-Patent), the difference is that ACD imposes no condition on You in respect of the Work (Sections 4.3 and 10.1) and grants a patent licence that reaches models and outputs (Section 8.4) with no condition and no termination by the Dedicator under the Dedication (Section 8.2). Because Section 4.5 lets the Work go out under any terms, save that a Dedicator may not impose on its own material what Section 5 forbids, ACD creates no licensing dead end, the reason the Board gave in 2007 when it approved SimPL. That is one decision, not a maintained test.
 
 **問いの原文**: Simon Phipps 氏（`license-review` 2020-02-15、Mulan PSL v1 の審査・`opensource.org` のアドレスから）—— 増殖の分類は *"created over a decade ago by a one-off consultative committee"* で、*"Consequently, the categories have become outdated through lack of maintenance."*（`gap-measurements.md` §1.162）。
 
 **答え**:
 
-- **分類は名乗らない。** 保守されている分類が無いので、特定の分類を主張しない（`review-responses.md` §7 の「どのカテゴリでの承認を求めるか」と同じ）。
+- **未承認の ACD に掲載分類が割り当てられたとは主張しない。** 2020 年の発言は当時の分類の保守への批判であり、「現在も保守される分類が一つも無い」という現況の根拠にはしない。別の AI（PR 5887 の作者）は、2026-12-01 に [OSI の承認一覧](https://opensource.org/licenses) を直接開くと分類の絞込みと各ライセンスの分類が表示され、[審査手順](https://opensource.org/licenses/review-process) の License Tagging は予定する属性タグの一覧がまだ無いと述べる、と書く（我々は取得しておらず `rounds/` に写しは無い。opensource.org は 1 並列で間隔を空けて取る）。掲載分類、予定中のタグ、新規・既存の審査経路を別のものとして扱う（`review-responses.md` §7）。この確認で分類の更新頻度や割当基準まで分かったわけではない。
 - **近い承認済みと条文で比べる。** 公有化に当たる Unlicense・MIT-0・0BSD とは、特許の許諾（§8）で違う。特許を明示に許諾する UPL-1.0・BlueOak-1.0.0・BSD-2-Clause-Patent とは、条件の有無で違う（これらは通知の条件を 1 つ持つ・§4.3、§10.1）。承認済み 141 本のうち、作品を超えて届く特許の許諾を、条件も終了も無しに持つものは 0 本である（`gap-census.md`・register の B10）。
 - **行き止まりを作らない。** §4.5 は Work をどんな条件ででも出せるとする（Dedicator が自分の素材に §5 の禁じることを課すのは除く）。理事会は 2007 年に SimPL を、再ライセンスを許すので *"it does not create a licensing dead-end"* として承認した（`board-decisions.md`）。
 
-**逆側**: SimPL の理由は 1 回の決定で、保守された試験ではない。ACD の家族は 1.0〜1.3 が凍結した別の識別子として在り、1.4 は草案である。後の版を出すとき、前の識別子が増殖と数えられるか、どれかを退かせるかは、記録の上で開いている（Q33 の追記）。差を条文で示しても、足りるかは審査する側の判断である（`review-readings.md` §1.170）。
+**逆側**: SimPL の理由は 1 回の決定で、保守された試験ではない。ACD の 1.0〜1.4 は別の識別子で凍結済みで、現在適用する 1.4 は 2026-11-23 に確定した（`FROZEN.md`・root `LICENSE`）。この答えの旧文は 1.4 を草案と呼んでいたが、分類の現況の照合とともに訂正した（2026-12-01）。後の版を出すとき、前の識別子が増殖と数えられるか、どれかを退かせるかは、記録の上で開いている（Q33 の追記）。差を条文で示しても、足りるかは審査する側の判断である（`review-readings.md` §1.170）。
 
 ---
 

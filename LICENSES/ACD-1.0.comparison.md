@@ -300,7 +300,7 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 >
 > - **No conditions means no attribution and no notice retention** — which some publishers want,
 >   and which makes the warranty disclaimer weaker in practice (`against.md` #41).
-> - **No patent retaliation** (§8.2, expressly) — OpenMDW and MG-BY both terminate on suit, and
+> - **No patent retaliation** (§8.2, expressly) — OpenMDW-1.1 and MG-BY-2.0 have the scoped litigation triggers described in §1.5, and
 >   many reviewers regard defensive termination as a feature.
 > - **The patent permission is a cost to a patent holder.** Section 8.1 grants a non-exclusive
 >   licence, not ownership of a patent. A Dedicator can retain its patents, but cannot withhold
@@ -539,9 +539,16 @@ rule of thumb であって規則でもない。**
 > | Database rights | yes | yes | yes | §7 (sui generis + unfair extraction) |
 > | **Trade secret** | **yes, expressly** | not named | not named | **not expressly named** — §1.5 opens with every right held in the Work and an illustrative list, including "any right of similar effect"; whether it reaches a trade-secret right is unsettled (`against.md` #31) |
 > | Conditions on You | **retain agreement + notices** | trademark/publicity consent | **attribution + modification notice + retained notices**; trademark/publicity consent | none (§10.1) |
-> | Patent retaliation | **terminates on suit** | — | **terminates on suit** | **none, expressly** (§8.2) |
+> | Litigation-based termination | **specified patent/copyright litigation; response exception** | — | **specified patent action against Licensor (§5)** | **none, expressly** (§8.2) |
 > | Outputs | no restrictions or obligations | disclaimed | disclaimed | §6.4 unencumbered; §8.4 patent grant follows outputs |
 > | Models developed by transferring patterns from Output | not addressed | **excluded from Derivative Materials** | same exclusion | not carved out; §8.4 reaches "any model, parameter set, weight, embedding, or output" |
+>
+> **The litigation triggers differ.** [OpenMDW-1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1)
+> ends all grants for starting, continuing or voluntarily joining litigation alleging direct or indirect
+> patent or copyright infringement by Model Materials, except a response to a corresponding suit first brought against You.
+> MG-BY-2.0 §5 (the December 2025 text linked above) ends the licence for a patent-infringement action
+> You initiate against the Licensor over Licensed Materials or Derivative Materials; material breach is a separate trigger.
+> Neither comparison should be shortened to termination for any lawsuit.
 >
 > *(The ACD column quotes ACD-1.0. In ACD-1.4: §1.5 also excludes data-protection, privacy,
 > publicity and personality rights (§11.4); §10.1 excepts Your capacity as a Dedicator; §6.4 says
@@ -570,7 +577,7 @@ rule of thumb であって規則でもない。**
 > 1. **ACD-1.0 imposes no condition at all.** OpenMDW requires the agreement and notices to be
 >    retained; MG-BY requires attribution and a modification notice. Whether "no condition" is
 >    better depends on the adopter, not on the instrument.
-> 2. **ACD-1.0 has no patent retaliation.** OpenMDW and MG-BY terminate on suit. ACD-1.0 §8.2
+> 2. **ACD-1.0 has no patent retaliation.** OpenMDW and MG-BY have the scoped triggers above. ACD-1.0 §8.2
 >    declines that expressly. This is a deliberate difference — a termination trigger is a
 >    condition — but many reviewers regard defensive termination as a feature. *(2026-11-30, for the version to be submitted: ACD-1.4 §8.2 does not call the absence deliberate — it says *"the absence follows from the structure of this Dedication rather than from a policy preference expressed here"*, because a retaliation provision would be a condition and §10.1 admits none.)*
 > 3. **ModelGo excludes models developed by transferring patterns from Output from its

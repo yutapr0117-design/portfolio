@@ -297,11 +297,13 @@ in §B.0.
    Record delivery of the initial request and delivery of later replies separately. The
    [published process](https://opensource.org/licenses/review-process) starts its normal
    Decision Date calculation from submission to the license-review list and permits extensions.
-6. **Decision timing: read the rule, not the folklore.** The published rule is 60 days from
+6. **Decision timing.** The published rule normally sets the Decision Date at 60 days from
    first submission, or 30 days from a revised version but never earlier than 60 days from the
-   original; the Licensing Committee has separately described *"two months from your final
+   original, and permits extensions. It is not a guaranteed date for the Board's decision.
+   The Licensing Committee has separately described *"two months from your final
    submission"*. **These do not say the same thing** and we cannot tell which governs
-   (`review-rules.md` §1.82). **Measured time-to-decision, where a decision was reached at
+   (`review-rules.md` §1.82); both are recorded, and neither establishes a general rule that
+   every revision restarts 60 days. **Measured time-to-decision, where a decision was reached at
    all, has a median of 101 days** (§1.72) — and *"not approved"* without a decision is a
    status the board has said it may leave a licence in (`board-decisions.md` §2).
 7. **Fold in the license-discuss summary** (section 3 of `LICENSES/ACD-1.0.discussion-log.md`).
@@ -351,11 +353,10 @@ deleted, because how the omission was found and closed is itself part of the rec
 
 ### E.0 Which list this is on
 
-If the thread is on `license-discuss`, say so plainly, and say what you want from it:
-
-> I have posted this to license-discuss rather than license-review on purpose. I am not
-> asking for approval yet. I would like to know whether this instrument is necessary at
-> all, and where it is wrong, before taking anyone's time with a formal request.
+The owner should identify the actual venue and purpose from the current records. A
+`license-discuss` thread is preliminary discussion, not an approval request on
+`license-review`. `FROZEN.md` records the venue; §D and `SUBMISSION-MATERIALS.md` §0 set out
+the checks before a formal submission. No completed first-person paragraph is supplied here.
 
 ### E.1 Provenance of the drafting
 
@@ -390,14 +391,20 @@ If the thread is on `license-discuss`, say so plainly, and say what you want fro
 
 ### E.2 What would cause the submission to be withdrawn
 
-Section B explains why the licence is necessary but does not say what would end the
-matter. Stating it makes clear that this is an enquiry rather than an advocacy exercise.
+The recorded withdrawal criterion is that an existing approved licence is shown to provide
+the same combination, with the same scope and limits, claimed for the submission target in
+**§B.0 item 4**. That would remove the stated gap; the recorded response is to use the existing
+licence and withdraw. Stating that criterion makes clear that the submission is an enquiry
+rather than an advocacy exercise. Compare the actual texts and effects before treating a candidate as
+equivalent. The former reference to "all three properties in section 1" came from the older
+Q1 argument; §6, §7 and §9 are no longer grounds of uniqueness in the current submission material.
 
-- If someone shows me an existing approved licence that provides all three of the
-  properties in section 1, I will use it and withdraw this submission.
-
-The fuller set of withdrawal criteria — decided in advance, so that the decision is not
-made in the heat of a thread — is in `LICENSES/ACD-1.0.review-responses-meta.md`.
+The fuller set of withdrawal criteria is in `ACD-1.0.review-responses-meta.md` **Q20**.
+Those are the submitter's advance policies, not a list of OSI eligibility requirements.
+The source and procedural status of an objection matter: distinguish an individual's comment,
+Committee action within its authority or recommendation, and a formal Board decision.
+These are materials for the owner's decision
+and wording, not a first-person sentence to append to a submission.
 
 ---
 
