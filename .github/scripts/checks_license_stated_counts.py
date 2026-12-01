@@ -54,6 +54,78 @@ import re
 from checks_license_self_reporting import _NUM_WORDS
 
 
+_REDLINE_START = re.compile(r"Counted on `(REDLINE-[\w.-]+\.txt)`:")
+_REDLINE_COUNT = re.compile(
+    r"Counted on `(?P<file>REDLINE-[\w.-]+\.txt)`: of ACD-(?P<new>[\d.]+)'s (?P<total>\w+) clauses, "
+    r"(?P<changed>\w+) changed from (?P<old>[\d.]+), (?P<added>\w+) (?:is|are) new"
+    r"[^;]*? and (?P<unchanged>\w+) (?:is|are) unchanged; (?P<removed>\w+) clauses? of "
+    r"(?P<removed_from>[\d.]+) no longer stands?\b")
+
+
+def redline_count_problems(claim, redline):
+    """Count only a claim about the comparison actually named by the referenced redline."""
+    match = _REDLINE_COUNT.match(" ".join(claim.split()))
+    if not match:
+        return ["Counted on の比較元・比較先・削除元の版と件数を読めない"]
+    first = redline.splitlines()[0] if redline else ""
+    header = re.fullmatch(r"Redline: ACD-(\d+\.\d+) -> ACD-(\d+\.\d+), clause by clause, "
+                          r"in the order of ACD-(\d+\.\d+)\.", first)
+    if not header or header[2] != header[3]:
+        return ["redline 冒頭の比較元・比較先・並び順の版が読めないか一致しない"]
+    old, new = header[1], header[2]
+    problems = []
+    named = re.fullmatch(r"REDLINE-(\d+\.\d+)-TO-(\d+\.\d+)\.txt", match['file'])
+    if named and named.groups() != (old, new):
+        problems.append(f"file 名の比較 {named.groups()} / redline 冒頭 {(old, new)}")
+    for key, expected in (("old", old), ("new", new), ("removed_from", old)):
+        if match[key] != expected:
+            problems.append(f"比較の版 {key}={match[key]} / redline の {expected}")
+    changed = len(re.findall(r"^Section \d+\.\d+(?: \[[^\]]*\])?: changed$", redline, re.M))
+    unchanged = len(re.findall(r"^Section \d+\.\d+(?: \[[^\]]*\])?: unchanged$", redline, re.M))
+    added = re.findall(r"^Section \d+\.\d+(?: \[[^\]]*\])?: not in ACD-([^\s()]+)", redline, re.M)
+    removed = re.findall(r"^Section \d+\.\d+ of ACD-([^\s:]+): not in ACD-([^\s()]+)", redline, re.M)
+    if any(version != old for version in added) or any(pair != (old, new) for pair in removed):
+        problems.append("新設・削除の見出しの版が redline 冒頭の比較と一致しない")
+    number = lambda s: int(s) if s.isdigit() else _NUM_WORDS.get(s.lower())
+    said = tuple(number(match[key]) for key in ("total", "changed", "added", "unchanged", "removed"))
+    actual = (changed + unchanged + len(added), changed, len(added), unchanged, len(removed))
+    if said != actual:
+        problems.append(f"条 / 変わった / 新設 / 変わらない / 前の版にだけ: 申告 {said} / 見出し {actual}")
+    return problems
+
+
+def redline_count_selftest_errors():
+    """Synthetic comparison identities; never change a saved redline or dossier."""
+    claim = ("Counted on `REDLINE-8.0-TO-8.1.txt`: of ACD-8.1's 3 clauses, 1 changed from 8.0, "
+             "1 is new (Section 1.3) and 1 is unchanged; one clause of 8.0 no longer stands")
+    source = ("Redline: ACD-8.0 -> ACD-8.1, clause by clause, in the order of ACD-8.1.\n"
+              "Section 1.1: changed\nSection 1.2: unchanged\nSection 1.3: not in ACD-8.0\n"
+              "Section 1.4 of ACD-8.0: not in ACD-8.1\n")
+    cases = [("valid", claim, source, False),
+             ("wrapped", claim.replace(", ", ",\n"), source, False),
+             ("alias", claim.replace("REDLINE-8.0-TO-8.1", "REDLINE-comparison"), source, False),
+             ("same numbers, other versions", claim.replace("8.0", "7.0").replace("8.1", "7.1"),
+              source.replace("8.0", "7.0").replace("8.1", "7.1"), False)]
+    for name, before, after in (("target", "of ACD-8.1's", "of ACD-8.0's"),
+                                ("source", "changed from 8.0", "changed from 8.2"),
+                                ("removed source", "clause of 8.0", "clause of 8.2"),
+                                ("filename", "REDLINE-8.0-TO-8.1", "REDLINE-8.2-TO-8.1"),
+                                ("invalid version", "changed from 8.0", "changed from 8..0"),
+                                ("unsupported version", "changed from 8.0", "changed from unknown"),
+                                ("count", "1 changed", "2 changed")):
+        cases.append((name, claim.replace(before, after), source, True))
+    for name, before, after in (("header source", "ACD-8.0 ->", "ACD-8.2 ->"),
+                                ("header target", "-> ACD-8.1,", "-> ACD-8.2,"),
+                                ("header order", "order of ACD-8.1.", "order of ACD-8.2."),
+                                ("added source", "1.3: not in ACD-8.0", "1.3: not in ACD-8.2"),
+                                ("removed source row", "1.4 of ACD-8.0", "1.4 of ACD-8.2"),
+                                ("removed target row", "1.4 of ACD-8.0: not in ACD-8.1", "1.4 of ACD-8.0: not in ACD-8.2")):
+        cases.append((name, claim, source.replace(before, after), True))
+    cases += [("empty source", claim, "", True), ("missing header", claim, source.split("\n", 1)[1], True)]
+    return [f"redline count self-test {name}" for name, text, redline, want_bad in cases
+            if bool(redline_count_problems(text, redline)) != want_bad]
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -347,24 +419,19 @@ def run(ctx):
     # (l) redline を数えたと述べる文 ("Counted on `REDLINE-…`: of ACD-x.y's N clauses, A changed …, B is new … and C are unchanged;
     #   D clauses of 1.0 no longer stand") の数が、その redline の条ごとの見出しから数えた値と一致すること (2026-11-23・cd の依頼)。
     #   redline は凍結どうしの出力だが、make_redline を直して作り直すと数が動く (#3952 で一度作り直した)。against #331 がこの形
-    from checks_license_self_reporting import _NUM_WORDS as _nw_l
-    _num_l = lambda s: int(s.replace(",", "")) if s.replace(",", "").isdigit() else _nw_l.get(s.lower())
+    bad += [f"(l) {problem}" for problem in redline_count_selftest_errors()]
     for _f_l in sorted(L.glob("*.md")):
-        for _m_l in re.finditer(r"Counted on `(REDLINE-[\w.-]+\.txt)`: of ACD-[\d.]+'s (\w+) clauses, (\w+) changed from [\d.]+, (\w+) (?:is|are) new"
-                                 r"[^;]*? and (\w+) (?:is|are) unchanged; (\w+) clauses? of [\d.]+ no longer stand", text(_f_l)):
+        _body_l = text(_f_l)
+        _starts_l = list(_REDLINE_START.finditer(_body_l))
+        for _i_l, _m_l in enumerate(_starts_l):
             _rl = L / _m_l.group(1)
             if not _rl.exists():
                 bad.append(f"(l) {_f_l.name}: {_m_l.group(1)} が無い")
                 continue
-            _rt = text(_rl)
-            _ch = len(re.findall(r"^Section \d+\.\d+(?: \[[^\]]*\])?: changed$", _rt, re.M))
-            _un = len(re.findall(r"^Section \d+\.\d+(?: \[[^\]]*\])?: unchanged$", _rt, re.M))
-            _nw = len(re.findall(r"^Section \d+\.\d+(?: \[[^\]]*\])?: not in ACD-", _rt, re.M))
-            _rm = len(re.findall(r"^Section \d+\.\d+ of ACD-[\d.]+: not in ACD-", _rt, re.M))
-            _said = tuple(_num_l(_m_l.group(_g)) for _g in (2, 3, 4, 5, 6))
-            if _said != (_ch + _un + _nw, _ch, _nw, _un, _rm):
-                bad.append(f"(l) {_f_l.name}: {_m_l.group(1)} を数えた文 (条 / 変わった / 新設 / 変わらない / 前の版にだけ) {_said} / "
-                           f"redline の見出し {(_ch + _un + _nw, _ch, _nw, _un, _rm)}")
+            _end_l = _starts_l[_i_l + 1].start() if _i_l + 1 < len(_starts_l) else len(_body_l)
+            _claim_l = _body_l[_m_l.start():_end_l]
+            bad += [f"(l) {_f_l.name}: {_m_l.group(1)}: {problem}"
+                    for problem in redline_count_problems(_claim_l, text(_rl))]
 
     check(not soft_j, "Check 498 (ADVISORY): 「1.0 から何が変わったか」の下書きの語数と条の数が草案と一致",
           f"Check 498 (ADVISORY): {soft_j}。下書きの語数は切り替えの日に prepare_version_freeze.py --report の値へ直す", blocking=False)
