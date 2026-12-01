@@ -219,6 +219,47 @@ def attribution_wrap_selftest_errors() -> list[str]:
     return problems
 
 
+def attribution_range_selftest_errors() -> list[str]:
+    """実 Check 470 で範囲・列を照合し、未定義参照や列の間を勝手に埋めないことも見る。"""
+    from checks_license_quotation import run as check_attribution
+    import tempfile
+    from pathlib import Path
+    from types import SimpleNamespace
+    quote = "No rule of construction that resolves ambiguity against the drafter applies to this Dedication"
+    cases = (("Sections 15.2 to 15.4", True), ("Sections 15.2 through 15.4", True),
+             ("§15.2–15.4", True), ("§15.2、15.3", True), ("Sections 15.2, 15.3 and 15.4", True),
+             ("Sections 15.2, 15.4", False), ("Sections 15.2 and 15.4", False),
+             ("Sections 15.4 to 15.2", False), ("Sections 14 to 16", True), ("§15", True),
+             ("Section 99.1", False), ("Sections 15.4 to 15.6", False),
+             ('Section 16.1 describes "Sections 15.2 to 15.4" and', False))
+    problems = []
+
+    class Captured(Exception):
+        pass
+
+    source = Path(__file__).resolve().parents[2] / "LICENSES" / "ACD-1.0.txt"
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "LICENSES").mkdir()
+        (root / "LICENSES" / source.name).write_bytes(source.read_bytes())
+        for reference, wanted in cases:
+            (root / "LICENSES" / "probe.md").write_text(f'{reference} provide "{quote}".\n', encoding="utf-8")
+            observed = []
+
+            def capture(ok, good, bad, **kwargs):
+                if good.startswith("Check 470:"):
+                    observed.append((bool(ok), "1 件" in good))
+                    raise Captured()
+
+            try:
+                check_attribution(SimpleNamespace(ROOT=root, check=capture))
+            except Captured:
+                pass
+            if observed != [(wanted, True)]:
+                problems.append(f"{reference}: {observed}, expected {(wanted, True)}")
+    return problems
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -650,6 +691,7 @@ def run(ctx):
     from checks_license_entry import message_version_selftest_errors
     _bad489.extend(message_version_selftest_errors())
     _bad489.extend(f"quotation attribution wrapping: {e}" for e in attribution_wrap_selftest_errors())
+    _bad489.extend(f"quotation reference ranges: {e}" for e in attribution_range_selftest_errors())
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),
