@@ -17,6 +17,8 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / .github/scripts/measure_legal_uncert
 
 ### 19.1 §1（portfolio-6c・2026-11-24）
 
+**2026-12-01（JST）の説明監査**: §1.5 の公表を支配する権利の分類について、違う足場でも効き目が同じとした根拠を再点検し、当該行を「一意」から「法の側」へ訂正した。本文の変更や、正式なゲートの再判定・通過を表すものではない。
+
 - §1.1 | 別の読み: *"Sections 1 to 10 of this document"* に 10.1 の例の notice が入るので、例の中の *"No rights in this work are reserved"* が条文として働く | 一意 | 根拠: 10.1 *"for example:"* が例として引く枠で、主語のある規定の文ではない。条文の中身と食い違わないので、読みが割れても効果は同じ
 - §1.2 第 1 文 | 別の読み: *"including software, documentation, data, and media"* が直前の *"every separable part of it"* だけに掛かる | 一意 | 根拠: どちらに掛かっても例示（1.12）で、Work の範囲は *"the material to which the Dedicator has applied this Dedication"* が決める
 - §1.2 第 1 文（時点） | 別の読み: *"has applied"* が最初の適用の時点に固定され、後の版は Work に入らない | 一意 | 根拠: 現在完了で、後の版に置かれた（または伴う）notice が新しい適用になる（10.2 *"applies this Dedication to the material it identifies"*）。1.3 第 2 文も Dedicator ごとに同じ
@@ -27,7 +29,7 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / .github/scripts/measure_legal_uncert
 - §1.3 第 3 文 | 別の読み: *"operates severally"* により、共同の著作の 1 人の適用では他の持ち分に触れず、受け手は残りの共有者の許しが要る | 一意 | 根拠: 意図した読み。他人の権利に触れないことは 6.1 *"affects no right held by a person other than the Dedicator"*
 - §1.4 第 1 文 | 別の読み: *"exercising a permission"* なので、受け取っただけの人や、行使の前に訴えられた人は You でなく、2.5 の約束の相手にならない | 一意 | 根拠: 2.4 *"Everyone who receives the Work, anything derived from it, or a Result, from anyone, holds them directly"* が受け取った人を名指し、7.4 が 2.4 の挙げる人にも、法の許す限り約束の援用を認める。行使が争われる使用そのものは行使に当たる
 - §1.4 第 2 文 | 別の読み: 委託者と運用者は許しを「与えられる」だけで You ではなく、2.5 の約束は及ばない | 一意 | 根拠: 自分の許しを自動化システムで行使する人は、その行使について *"exercising a permission"* に当たる。7.4 も受領者として法の許す限り覆う
-- §1.5 | 別の読み: *"to control first publication"* が、米国で著作権の一部とされる最初の公表の支配まで Moral Right に入れ、1.6 の除外で 2.1・2.2 から落とす | 一意 | 根拠: *"any other right of a personal character"* の *other* が、列挙の 3 つも人格的な権利として読ませる（1.4 の §1.2 の行と同じ）。落ちても 2.6 の放棄と同意が受ける
+- §1.5 | 別の読み: *"to control first publication"* が、米国で著作権の一部とされる最初の公表の支配まで Moral Right に入れ、1.6 の除外で 2.1・2.2 から落とす | 法の側 | 根拠: *"any other right of a personal character"* の other から列挙の三つも人格的な権利と読むのが起草側の読みだが、1.4 の逐条 §1.2 は、一般語を限定する解釈規則だけでは列挙された公表の支配を限定し切れない別の読みも記録している。Covered Rights と読めば 2.1・2.2・2.5(a)、Moral Rights と読めば 2.5(c)・2.6 が扱う。後者が存在するだけで、放棄・許諾・同意の法的効果が前者と同じとは確定しない。権利の分類と各手段の効力は法律家への問い 1・3 に残す
 - §1.6 第 1 文 | 別の読み: *"every right in the Work"* に有体物の所有権が入り、2.1 で放棄される。同じ文に営業秘密・契約上の権利が入る | 法の側（T153・T154 は起こさない・`ACD-1.5-CLARITY-TRIAL.md` §15・§18） | 根拠: 行き先は jurisdictions（どの権利が Work に在るかは法域の分類）。0d の列（除外に有体物の所有権・弱い）。第 1 文は開いた類で、*"include"* の列は例示（1.12）、*"any similar right"* の同類の限定は列の最後の項にしか掛からない（7f・2026-11-27）—— 営業秘密と契約上の権利は第 1 文の内と読む側がむしろ強い。有体物は、Work が素材（1.2）で写しの媒体でないので外と読む側が強いが、1.2 の *"and media"* を媒体と読めば内に入る読みが立つ（弱い）。どの権利が「Work に在る」かは法域の権利の分類が決めるので、本文の語では閉じない。1.4 §1.5 *"every right … in the Work … however arising, including …"* も同じ
 - §1.6 第 2 文 | 別の読み: *"any similar right"* が列挙のどれに似るかが決まらず、意匠権・トポグラフィの権利が入るかが割れる | 一意 | 根拠: 第 1 文 *"every right in the Work"* が列挙に依らず全部を取り、第 3 文の除外だけが外す。登録意匠は特許でも商標でもないので Covered Rights の側
 - §1.7 第 1 文 | 別の読み: *"claims of patents"* が、米国の意匠特許の請求項を含まない。実用新案は 1.12 *""patent" includes a utility model"* が含む | 一意 | 根拠: 意匠特許も patent の claim を持つ。入らないと読めば、1.6 は patent rights を Covered Rights から外すので、どちらにも入らない（2026-11-29 訂正: 「1.6 が受ける」と書いていた）。その読みでも 1.4 の §8.1 の *"patent claim"* と同じ語で、1.4 との差ではない
