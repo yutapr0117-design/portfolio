@@ -61,6 +61,15 @@ def run(cmd: list[str], cwd: Path = ROOT, check: bool = True) -> subprocess.Comp
     return r
 
 
+def rehearsal_failures(result: subprocess.CompletedProcess) -> set[str] | None:
+    """既知の失敗として比較できる診断だけを返す。異常終了や空集合は根拠にしない。"""
+    output = result.stdout + "\n" + result.stderr
+    if result.returncode != 1 or "Traceback (most recent call last):" in output:
+        return None
+    errors = {line for line in output.splitlines() if line.startswith("ERROR: ")}
+    return errors or None
+
+
 def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
     """一時的な worktree を base に作り head を merge して consistency を回す。worktree は必ず消す。"""
     tmp = Path(tempfile.mkdtemp(prefix=f"safe-merge-{pr}-"))
@@ -106,7 +115,10 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
         if any(REHEARSE_TRIGGER.search(f) for f in changed):
             r = run([sys.executable, ".github/scripts/rehearse_version_freeze.py"], cwd=wt, check=False)
             if r.returncode:
-                errs = {ln for ln in (r.stdout + r.stderr).splitlines() if ln.startswith("ERROR")}
+                errs = rehearsal_failures(r)
+                if errs is None:
+                    return False, (f"STOP: #{pr} の確定の予行が既知の RED として比較できない終了 "
+                                   f"({r.returncode})。main の失敗で代用しない:\n" + (r.stdout + r.stderr)[-600:])
                 # main だけでも同じ赤か (2026-11-26・59 の条件・議題 36): 既に main に在る赤で、無関係な PR を止め続けない。
                 #   PR が新しい赤を足していなければ止めず、帰属を main と書く
                 bwt = tmp / "base"
@@ -115,7 +127,10 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
                     rb = run([sys.executable, ".github/scripts/rehearse_version_freeze.py"], cwd=bwt, check=False)
                 finally:
                     run(["git", "worktree", "remove", "--force", str(bwt)], check=False)
-                base_errs = {ln for ln in (rb.stdout + rb.stderr).splitlines() if ln.startswith("ERROR")} if rb.returncode else set()
+                base_errs = rehearsal_failures(rb) if rb.returncode else set()
+                if base_errs is None:
+                    return False, (f"STOP: #{pr} の確定の予行は赤だが、main 側の予行が既知の RED として比較できない終了 "
+                                   f"({rb.returncode})。帰属を確定できない:\n" + (rb.stdout + rb.stderr)[-600:])
                 if errs <= base_errs:
                     return True, (f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑。確定の予行は赤だが、"
                                   f"同じ赤が main だけでも出る (帰属は main・この PR は足していない):\n" + "\n".join(sorted(errs)[:4]) + warn_note)
