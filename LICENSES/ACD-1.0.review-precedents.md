@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-precedents.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較はこちら) / LICENSES/PEER-REVIEW-WATCH.md (手続きの観測) / LICENSES/AS-OF.md (日付つきの外部事実)
 ---
 
@@ -204,7 +204,7 @@ License**"*・逐語は `rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-
 決定の記録ではない**（`ACD-1.0.board-decisions.md`）。
 
 **なお「取り下げ」は「否決」ではない。** 同じ議事録は NIST Software License を取り下げたと述べ、
-**その NIST は 2026-02-20 に承認されている** ——**取り下げは終端ではなく、経路である。**
+**その NIST は 2026-02-20 に承認されている**。ただし、同一の版・申請の継続か再提出等を挟んだかは、この記録だけでは分からない（`board-decisions.md` §2b）。
 
 **承認されていない**（2026-09-13 時点の公開記録で）。
 だが**この提出が失敗した理由は撤回不能性ではない** —— McCoy 氏と Chestek 氏の指摘は
