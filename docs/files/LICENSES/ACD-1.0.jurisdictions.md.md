@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -50,6 +50,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 ### For human engineers（新卒レベル）
 
 法律は国ごとに違う。「この国では権利を放棄できるが、あの国ではできない」ということが実際に起きる。このライセンスは**放棄が駄目でもライセンスが残り、ライセンスも駄目なら約束が残る**という多層構造になっていて、この文書は「どの国でどの層が働くか」を地図にしたもの。**答えを断定していないのは、確認していないから。**
+
+§8a の王室著作権は、政府職員による作成に限定せず、s. 12 の作成・公表の各経路、著作者との合意、公表過程への十分な管理を区別する。Keatley の民間作成の測量図の例を使い、ACD を適用する権限の確認へ結ぶ。2026-12-01 に確認した公式条文・判決 PDF の検索索引・裁判所の公式要旨と、直接取得できなかった判決全文の範囲を区別して記録した。
 
 ### For third parties / auditors
 
