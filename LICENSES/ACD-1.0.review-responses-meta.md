@@ -143,11 +143,15 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > "ACD-2.0", and Section 11.1 only withholds trademark rights; it asserts none. That gap is recorded as
 > E14 in the errata and is one of the things registration would close.
 >
-> Second, Section 10.4 means there is nothing to enforce: the instrument contains
-> no condition and no termination provision, so there is no scenario in which a
-> user needs the steward to act, forbear, or be reachable.
+> Second, Section 10.1 places no condition on You in respect of the Work, and
+> Section 10.4 contains no termination or revival provision. A recipient
+> does not need the steward to approve a use or renew the permission. **That does
+> not mean there is nothing to enforce:** the Dedicator makes promises in
+> Sections 5 and 12, whose performance and enforcement remain subject to law.
+> Steward and Dedicator are different capacities even when I occupy both.
+> Freezing a document does not guarantee performance of those promises.
 >
-> The thing a dormant steward would actually cost is future versions — if a
+> A clear cost of a dormant steward is the loss of future versions — if a
 > jurisdiction changes and 1.0 needs a successor, someone has to write it. I
 > cannot promise to be there. What I can say is that nothing about 1.0 stops
 > anyone else from writing that successor, because Section 16.3 lets anyone apply
@@ -158,7 +162,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 **⚠ 2026-11-07 追記 —— 答えに足せる記録。** リストが恐れてきたのは人数ではなく支配である。Kuhn 氏 2018-11-22 *"OSI really does need to trust the license steward when an upgrade clause is in play"*、Rosen 氏 2012-10-03 の回想 *"Nobody trusted that I personally (or my heirs) would forever have the good of the community at heart"* と、その解き方である AFL / OSL の §16。ACD に upgrade 条項は無く、§16.4 は同じ構造である。逆側（Kuhn 氏 *"who the license steward is"*・Landley 氏 *"walling that option off"*）も含めて register B12 に在る。
 
-**なぜこう答えるか**: 個人 steward は率直に弱点である。だが**「維持を必要としない設計になっている」**ことは実際に条文上そうなっており（§16.4 が名前と識別子を 1 つの本文に結ぶこと・§10.4 の非条件性。2026-11-29 訂正: 「§16.4 の不変性」と書いていたが、上の ⚠ のとおり §16.4 は改変を禁じない）、これは言い訳ではなく設計の帰結である。**「将来版が必要になったときだけ困る」と限定して認める**のが正確。
+**なぜこう答えるか**: 個人 steward は率直に弱点である。条文と凍結 pin が支えるのは、**利用の許諾に steward の継続した承認や更新を要件にしていないこと**（§10.4）と、参照する本文を固定する運用である。§16.4 は改変そのものを禁じない（上の ⚠ のとおり）。**2026-11-30 訂正:** 旧回答の「何も enforce するものがない」「将来版が必要なときだけ困る」は広すぎた。§5・§12 の約束をする Dedicator と、文書を維持する steward の地位を分ける必要があり、本文の固定は約束の履行や法的有効性の証明ではない。
 
 ### Q13. CC0 と Apache-2.0 を両方適用すればよいのでは
 
@@ -312,10 +316,13 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> Not me. Section 10.4 leaves nothing I could enforce, Section 15.5 (Section 2.2 in ACD-1.4) stops
-> non-enforcement from being read as reserving anything, and Sections 2.8 and
-> 12.4 aim the same restrictions at my successors, who are the people most likely
-> to want the rights back.
+> The main intended beneficiary is the recipient. Section 10.4 removes any
+> condition or termination mechanism triggered by the recipient's conduct;
+> Section 15.5 (Section 2.2 in ACD-1.4) stops non-enforcement from being read as
+> reserving rights, and Sections 2.8 and 12.4 address successors.
+> That is not a claim that I have no protection or that nothing is enforceable:
+> Sections 13 and 14 protect the Dedicator through disclaimers and limitations
+> to the extent law permits, while the promises I make can constrain me.
 >
 > The intended beneficiary is a downstream user — increasingly an automated one —
 > who needs to determine, without legal advice and without contacting me, whether
@@ -323,7 +330,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > be reachable by reading, in one pass, and should not change depending on who I
 > become or who inherits from me.
 
-**なぜこう答えるか**: 「このライセンスは誰の利益のためか」は、公有化型に対して必ず向けられる懐疑である。**「自分は守られない」と条項番号で示せる**ことが最良の返答になる。
+**なぜこう答えるか**: 「このライセンスは誰の利益のためか」には、受領者へ条件を付けないことと、Dedicator がする約束を示す。**2026-11-30 訂正:** 旧回答の「自分は守られない」「nothing I could enforce」は、§13・§14 の Dedicator 側の保護や、許諾の射程外に残る権利を消していた。受領者を主な受益者とする設計は、Dedicator に一切の保護が無いという意味ではない。
 
 ### Q20. どうなったら撤回するのか（先に決めておく）
 
@@ -406,20 +413,17 @@ Check 458 が単一ソースと各 file の一致を強制する）、条件は�
 
 ### Q32b. 提出に際して求められる実務的な要件を満たしているか（他の提出で実際に問われたもの）
 
-2026 年の license-review で、ある提出者が満たすよう求められた項目がある。ACD-1.0 が
-それぞれについてどうなのかを、満たしていないものを先に書く。
+2026 年の license-review で、ある提出者が満たすよう求められた項目がある。ACD-1.0 がそれぞれについてどうなのかを、満たしていないものを先に書く。ただし、個別の問いと、[OSI の現行の提出要件](https://opensource.org/licenses/review-process)は分ける（公開規則の文は `rounds/2026-09-14-osi-normative-pages-snapshot.txt`）。新規ライセンスの提出は、legacy の提出情報に gap・最近似との比較・法的レビューの説明を加える形であり、legacy の採用年数や件数を新規ライセンスに移すものではない。
 
-| 求められたもの | ACD-1.0 |
+| 項目 | 公開規則での位置づけと、本件の状態 |
 |---|---|
-| **既にそれを使っているプロジェクト** | **1 件のみ**（このリポジトリ）。§5 と `against.md` #4 に記載済み。**満たしていない**、というのが正確な答えである |
-| **SPDX 識別子** | **未登録**。SPDX は相当程度の実使用を求めるので、上と同じ理由で条件を満たさない。**満たしていないものを出さない**という判断であり、順序の都合ではない |
-| **外部からの承認・支持** | **無い**。institutional steward も無い（`against.md` #10） |
-| 提出形式（gap の説明・最近似の承認済みライセンスとの比較・法的レビューの有無） | 満たしている。`submission-reference.md` §1 / §2 / §5 |
-| **義務が受領者を拘束する仕組みの説明** | 該当しない。ACD-1.0 は受領者に義務を課さない（§10.1）ので、拘束の仕組みを説明する必要が生じない |
+| **既にそれを使っているプロジェクト** | 使用するプロジェクトを示すことは必要。本件は **このリポジトリ 1 件のみ**と示せる。新規ライセンスについて最低件数を定める要件ではないが、採用実績の薄さは残る（`against.md` #4・B2） |
+| **SPDX 等の識別子** | 存在する場合に示す項目（*if any exist*）。**SPDX 未登録**はそのまま開示するが、未登録だけで OSI の提出要件を満たさないとは言えない。SPDX 側の収録基準は別で、Q32c-2 に現在の読みがある |
+| **外部からの承認・支持** | 他団体の承認は、役立つ追加情報の例として挙げられている。**本件には無く、institutional steward も無い**（`against.md` #10）。これは信用や採用の弱点であって、公開規則が必須とする endorsement の欠落ではない |
+| **gap・最近似との比較・法的レビューの説明** | 新規ライセンスの提出に必要。`submission-reference.md` §1 / §2 / §5 に材料があり、法的レビューは **無い**と説明する。その説明を用意したことは、gap の十分性や法的健全性が認められたことを意味しない |
+| **義務が受領者を拘束する仕組みの説明** | 個別の審査で論点になりうる。ACD は受領者の利用に条件を課さないが、Dedicator の約束が法の下で効くかは別に残る。「受領者への義務が無い」だけで法的な仕組み全体の説明が不要になるわけではない（`QUESTIONS-FOR-COUNSEL.md`） |
 
-**3 つ満たしていない。** そのうち 2 つ（採用実績・SPDX 登録）は**同じ根**を持ち、時間と
-第三者の判断でしか変わらない。ここで言えるのは、それらを満たしているふりをしないことと、
-**再利用可能性は採用実績とは別の性質**であり、そちらは構造的に示せている（§4b）ことだけである。
+**他の提出で求められた形では 3 つ満たしていない**（採用 1 件・SPDX 未登録・外部の支持なし）。公開規則の必須項目の欠落ではないが、そう言い換えて弱めない（議題 54）。**2026-11-30 訂正:** 旧表は上の 3 つの不利な事実を「提出要件を 3 つ満たしていない」と数えていた。必要な情報を示すこと、任意の補強資料が無いこと、審査で弱点になりうることは別である。採用が 1 件、SPDX 未登録、外部の支持が無いという事実は変わらず、再利用可能性を示しても採用実績の代わりにはならない。実際に提出できるかの手順とゲートは `SUBMISSION-MATERIALS.md` に従う。
 
 ### Q32c. 名称について（"Autonomous Commons" は誤解を招かないか）
 
@@ -564,7 +568,7 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 - **🔴 そしてその訂正も足りていなかった（2026-09-23・`against.md` #216）。** 2026-09-14 の
   steward の手紙 —— **2026-09-15 から `rounds/` に逐語で在った** —— は
   *"I then told the AI that I wanted my own license to aim for external approval … **I gave the
-  goal, and the AI generated and developed the license**"*（太字は我々） と述べており、**我々が公開していた
+  goal, and the AI generated and developed the license**"*<!-- not-verbatim: steward 自身が 2026-09-14 に送った文。rounds/2026-09-15-offlist-nick-vidal-round3.txt は私信を含むので本文を取り下げた stub で、逐語は取り下げる前の 376d847de の 283〜289 行に在る（24 行の引用と同じ通）。省略記号は 2 文を飛ばす -->（太字は我々） と述べており、**我々が公開していた
   「『ライセンスを作る』という判断自体、人間は出していない」「人間は存在を後から知った」は（**訂正済みの旧文・#216**）
   誤りだった。** **一次資料を 8 日間持ったまま、それと矛盾する文を提出パケットに載せていた。**
   現行は 3 段（**人間発の目的・上位設計 → AI による具体的な法的設計と起草 → 委任下の自走に
