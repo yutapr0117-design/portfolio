@@ -816,9 +816,11 @@ the same way in some countries and would instead be ignored altogether, leading 
 everything"*. §14.1 and §14.2 both rely on being cut down (*"TO THE FULLEST EXTENT PERMITTED"*, *"limited
 to the greatest extent that law permits"*). In the same message she noted that *"in some countries there
 are different standards of liability for gifts versus an exchange"*; German civil code section 521 limits a
-donor's liability to intent and gross negligence. Is a dedication like this one standard terms whose
-limitation falls away entirely, or a gift whose donor is liable only for intent and gross negligence, or
-neither (`jurisdictions.md` §3)?
+donor's statutory liability to intent and gross negligence. The gift classification and standard-terms
+controls can overlap: section 521 does not establish that a disclaimer escapes sections 305 to 310.
+Could ACD be a gift governed by section 521 and also contain standard terms whose attempted exclusion
+of that liability fails? Which classifications and controls apply remains open (`jurisdictions.md` §3;
+clarified 2026-11-30).
 
 If it is a gift, the same characterisation brings a donor's revocation for gross ingratitude, which in
 Germany cannot be waived in advance (German civil code sections 530 and 533). France's article 953
