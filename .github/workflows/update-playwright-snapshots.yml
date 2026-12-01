@@ -124,7 +124,7 @@ jobs:
         #     with the CWE-094 fix in the instructions step.
         #   - The action is pinned to a major version and uses the workflow's scoped
         #     token (contents: write + pull-requests: write declared above, nothing more).
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
         with:
           # Only the generated baseline PNGs should ride in this PR — nothing else
           # in the tree is expected to change during a baseline-generation run.
