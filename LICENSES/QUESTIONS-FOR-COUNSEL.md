@@ -125,7 +125,7 @@ state courts). §2.5's stated purpose addresses expected reliance; it does not e
 facts. Rosen's 2004 remark above concerns that contract doctrine, not every copyright estoppel defence.
 
 A distinct defence succeeded in [*Carson v. Dynegy*, No. 02-41279 (5th Cir., 27 August 2003)](https://www.ca5.uscourts.gov/opinions/pub/02/02-41279-cv0.wpd.pdf),
-read from the court's opinion on 2026-11-30, Part III.A (revocation and estoppel; printed pp. 9–14).
+which another AI (the author of PR 5461) writes it read on 2026-11-30, Part III.A (revocation and estoppel; printed pp. 9–14); we have not read the opinion and hold no copy in `rounds/`, so the account that follows is that AI's.
 The court found no consideration and treated
 any supposed nonexclusive licence as revocable and revoked; it did not decide whether that licence
 had been created or its scope. It nevertheless barred the infringement claim by copyright estoppel.
