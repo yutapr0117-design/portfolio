@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/list_open_items.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.against-2.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-OSI-BOTTLENECKS.md / .github/scripts/prepare_version_freeze.py
 ---
 
@@ -23,6 +23,10 @@ ACD の OSI 承認に向けて「開いている項目」をドシエ全体か�
 どれも現物から導く（件数を宣言しない）。register の状態は Check 474 と同じトークン、errata は prepare_version_freeze.errata_closures、
 ゲートは同じ道具の gate_6b / gate_6c を呼ぶ。
 
+合否の専用一覧は、日付つきの「合否の状態」が `無い` / `まだ` / `満たしていない` / `未審査` と書き出す行を拾う。
+後二つは独立したラベルとして句読点・括弧・空白・末尾が続く形を読み、`未審査ではない` や `満たした。以前は未審査` は採らない。
+旧来の `まだ返答が無い` などの候補も保つ。`--self-test-pass-fail` の 16 対照を Check 489 が実行する。
+
 `--advisory` は一覧を出す前に consistency の完了を確認する。`errata_faces.checked_output()` と共通の
 終了コード・合否報告・申告件数と末尾 annotation の照合を使い、起動失敗や途中終了を「ADVISORY なし」にしない。
 確認できなければ stderr に STOP を出して exit 2、一覧も出さない。正常に完了した不合格の検査からも、
@@ -32,6 +36,8 @@ ACD の OSI 承認に向けて「開いている項目」をドシエ全体か�
 
 - **載るのはドシエが自分で「開いている」と書いた項目と道具が数えられる欠けだけ**で、誰も書いていない欠陥は載らない。洗い出しの残りは、
   読み・反例・模擬委員会が見つける。担当の候補は目安。担当の候補は役の名（本文・ドシエ・統合・採掘・機械層）で出す。内部の記録はセッションの名で書かれているので、表に出す所で担当の欄だけを読み替える（セッションの名はセッションが替わるたびに古くなる・2026-11-27）。
+- 合否の一覧は明示された書き出しの抽出で、散文全体・任意の否定・履歴全体の現在状態を意味解析しない。未審査を不合格と認定せず、
+  外部の合否も判断しない。register の一般区分と合否の一覧は別の入口で、同じ行が両方に載ることがある。
 
 ## Change impact
 
