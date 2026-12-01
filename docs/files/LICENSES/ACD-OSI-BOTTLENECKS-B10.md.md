@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 ---
 
@@ -20,6 +20,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 新しい追記はこの file に書く。切り出し元の file には、ここを指す 1 段だけが残っている。
 
 ## Constraints
+
+- Kneschke の機械可読性は、2021 年後半の利用時点と主張・立証の限定を保つ。2026-12-01 の AI の照合は第三者掲載の判決文によるもので、本人・弁護士の既読や自然言語の留保の一般的な無効を意味しない。
 
 - 本文は切り出しの前と 1 字も変えていない。
 - 指し先の段は見出しにしない（parser が番号の所有者と読むため）。

@@ -109,9 +109,12 @@ serious concern: a dedication that withholds patents (§8). The development is t
 and the reservations made against it: in December 2025 the Hamburg Higher Regional Court held,
 according to its press release, that an image agency's reservation against text and data mining
 could be attributed to the rightsholder but failed for want of a machine-readable form (*Kneschke
-v. LAION*), which is the question §6.2 settles for the Dedicator (`ACD-1.0.jurisdictions.md`
-§9a). Against this: the reservation itself comes from legislation, not case law, and we have read
-the court's press release, not the judgment; §10.1 alone duplicates 0BSD in effect; and the same
+v. LAION*). An AI examination of a third-party reproduction of the judgment on 1 December 2026
+qualifies this: machine readability was not substantiated for the use in the second half of 2021,
+and the requirement was technology-neutral. It does not establish that natural-language
+reservations are invalid now or in future. It remains the question §6.2 settles for the Dedicator
+(`ACD-1.0.jurisdictions-sources.md` §9a(9)). Against this: the reservation itself comes from legislation, not case law. The original
+record relied on the court's press release; the later AI examination does not establish that the submitter or counsel has read the judgment. §10.1 alone duplicates 0BSD in effect; and the same
 message says *"If you have not made use of an attorney in drafting your license, you are very
 unlikely to understand how the courts would actually execute your license."* No lawyer drafted
 this one.

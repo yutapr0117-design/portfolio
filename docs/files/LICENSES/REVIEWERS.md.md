@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/FROZEN.md / LICENSES/ACD-1.0.submission.md / README.md
 ---
 
@@ -32,6 +32,8 @@ UPL との比較は公式 FAQ の Larger Works の指定方法も読む。将来
 後からできるモデルを時間の前後だけで対象外としない。ACD §8.4 との差は指定の要否と各本文の範囲で示す。
 
 ## Constraints
+
+- Kneschke の機械可読性は、2021 年後半の利用時点と主張・立証の限定を保つ。2026-12-01 の AI の照合は第三者掲載の判決文によるもので、本人・弁護士の既読や自然言語の留保の一般的な無効を意味しない。
 
 - **ライセンス本文は凍結中**（Check 453）。本ページは本文に触れない。
 - 現況（どの list に出したか）の単一ソースは `FROZEN.md`。本ページはそれを参照する側で、
