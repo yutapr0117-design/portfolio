@@ -1,7 +1,7 @@
 ---
 file: LICENSES/AUDIT-LEDGER.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-11-07
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.against.md (不利な事実の本体) / LICENSES/BLIND-SPOTS.md (探索の次元) / .github/scripts/verify_dossier_quotations.py (引用照合の道具)
 ---
 
@@ -506,7 +506,7 @@ Check 460 は 16 面 (a)〜(p)、Check 469 は 2 面。**18 面を 1 つずつ�
 **そして §1.82 は書いた** —— process ページが課している手続き（*"a license cannot be changed
 while it is being considered"* / *"withdrawn from review and an updated version submitted"* /
 *"collect all the desired changes in a single new submission"*）。
-**凍結は我々の礼儀ではなく向こうの規則であり、分岐 B には「取り下げ」という一手が要る。**
+**2026-12-01 訂正:** OSI の規定は正式審査中の本文を更新版へ替える際の取り下げを求めるもの。こちらの永久凍結は独自の方針である。推奨がまとめるのは採用したい変更で、提案を全て採る義務ではない（`review-rules.md` §1.82）。
 
 ### 追記 2（2026-09-15）—— 「機械で判定できない」と 2 度書いて、2 度とも形が単一ではなかった
 
