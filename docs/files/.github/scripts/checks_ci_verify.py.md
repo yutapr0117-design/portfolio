@@ -46,3 +46,5 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ### For third parties / auditors
 - 各 PR で `npm run verify` exit 0・自己整合 Check 45/70/105 が monolith + 27 split module 横断で緑（Phase 30 で 6,965→6,840）。抽出前後の全 check 出力 diff で byte-equivalence を実証。
+
+- Check 489 は `add_round.py --month-self-test` で、同じ月の入力の反復を一意な受領通数に見せず、保存前に拒否する境界を照合する。

@@ -112,6 +112,26 @@ def own(msg: str) -> str:
     return " ".join(own_text(body).split())
 
 
+def duplicate_months(months: list[str]) -> list[str]:
+    """同じ月の入力を二度読んで通数と保存本文を二重化しない。
+
+    >>> duplicate_months([])
+    []
+    >>> duplicate_months(["2026-November"])
+    []
+    >>> duplicate_months(["2026-November", "2026-December"])
+    []
+    >>> duplicate_months(["2026-November", "2026-November"])
+    ['2026-November']
+    >>> duplicate_months(["2026-November", "2026-December", "2026-November"])
+    ['2026-November']
+    >>> duplicate_months(["2026-December", "2026-November", "2026-December", "2026-November"])
+    ['2026-December', '2026-November']
+    """
+    from collections import Counter
+    return [month for month, count in Counter(months).items() if count > 1]
+
+
 def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
@@ -129,6 +149,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--needle", action="append", default=[], help="本文の決め手 (引用行を除いた本文の部分一致)")
     ap.add_argument("--dry-run", action="store_true")
     o = ap.parse_args(argv)
+    if repeated := duplicate_months(o.month):
+        print(f"STOP: --month が重複している: {repeated}。同じ月の写しを二度数えないよう、各月を一度だけ指定する")
+        return 2
     cache = Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", Path.home() / "osi-archive-cache"))
     srcs = [cache / f"{o.list}-{m}.txt" for m in o.month]
     missing = [str(s) for s in srcs if not s.exists()]
@@ -220,4 +243,9 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--month-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"month self-test: {result.attempted - result.failed} passed")
+        sys.exit(1 if result.failed else 0)
     sys.exit(main(sys.argv[1:]))
