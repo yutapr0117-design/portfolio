@@ -26,6 +26,7 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4.clause-reference.md
 
 ## Change impact
 
+- §6.3 は Dedicator に関する虚偽表示を特定し、元の通知の保持等を虚偽としない本文内の規則を、表示内容の真実性や外部の法的請求の不存在の保証にしない。§2.2 が除外されないことも、その許諾の対象範囲と分けて説明する。
 - 草案の条文を変える commit では、その条の行を同じ commit で直す。
 - 1.5 を確定してこのリポジトリに適用する日に、この file を `ACD-1.5.clause-reference.md` へ改名する —— Check 464b は適用中の版の逐条を `ACD-<版>.clause-reference*.md` の名で読み、無ければ「逐条が見つからない」と鳴る。確定の道具（prepare_version_freeze.py）は逐条を改名しない（1.4 は 2026-11-23 の合議の小議題 3a で手で行った）。
 
