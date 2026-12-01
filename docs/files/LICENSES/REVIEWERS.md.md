@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/FROZEN.md / LICENSES/ACD-1.0.submission.md / README.md
 ---
 
@@ -33,6 +33,7 @@ UPL との比較は公式 FAQ の Larger Works の指定方法も読む。将来
 
 ## Constraints
 
+反論地図の先例評価を訂正した際は読む費用の表と合計を実測から更新する。2026-12-01の訂正では地図 6,065→6,079 語、入口の合計 ≈ 12,174 語（本文や他の表の範囲は変更しない）。
 - **ライセンス本文は凍結中**（Check 453）。本ページは本文に触れない。
 - 現況（どの list に出したか）の単一ソースは `FROZEN.md`。本ページはそれを参照する側で、
   食い違ったら FROZEN.md が正。

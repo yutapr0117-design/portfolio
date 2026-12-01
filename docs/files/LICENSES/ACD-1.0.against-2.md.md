@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.against-2.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/REVIEWERS.md
 ---
 
@@ -26,6 +26,7 @@ docstring に在る。
 
 ## Constraints
 
+Tiemann氏の2007年の二条件は、合否の必要十分条件や他の承認基準の免除として使わない。B1の法的レビュー未実施とB2の採用の実態を併記し、原投稿の射程と現在の審査基準を分ける（2026-12-01・説明訂正）。
 - 行の番号は変えない。語も変えない（分けた commit は行を動かしただけ）。
 - 不利な事実を後から**減らさない**。反論できるようになっても行は消さず、status を動かす（1 冊目と同じ）。
 

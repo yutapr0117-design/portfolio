@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-OBJECTIONS.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-12-01
 canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.against.md / LICENSES/ACD-OSI-BOTTLENECKS.md
 ---
 
@@ -21,6 +21,7 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.against.md / 
 
 ## Constraints
 
+Tiemann氏の2007年の二条件は、合否の必要十分条件や他の承認基準の免除として使わない。B1の法的レビュー未実施とB2の採用の実態を併記し、原投稿の射程と現在の審査基準を分ける（2026-12-01・説明訂正）。
 - 貼れる英文を置かない（親と同じ・B14）。
 - 各法域の献呈経路は、条番号と法令の版を公式掲載に照らす。ある条に手続が無いことを、法域全体の経路不存在へ広げない。中国の未明示権利の準則は2020年改正法の29条である。
 - 表が引く #N の状態の印は Check 474c が照らす（家族の §2 の #N を合計し 0 件なら RED）。
