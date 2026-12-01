@@ -17,6 +17,8 @@ readings-7 が 800 行（Check 454 の危険域）に届き、byte でも readin
 
 ## How
 
+§1.513 は委員の要約と OSI の公表した特許除外の扱いを分ける。OSD の字面に特許の語が無いことを、特許が審査対象外である根拠にしない。
+
 節の形は `review-readings-2.md` と同じ。読了は `record_read.py`（論点の無い会話は `--log-only`・`--start` は census の
 会話の始まりの日付で、違えば道具が止まる）。register・against・errata に効く点は読んだ人が自分で書く（against の新しい行は
 `against-2.md` の末尾へ）。本文への種は 1c へ送る。

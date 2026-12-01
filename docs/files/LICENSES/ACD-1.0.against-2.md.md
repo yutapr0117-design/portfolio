@@ -22,6 +22,7 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/REVIEWERS.md
 
 #321 の逆側は、OSD 10 の技術中立を同意手順一般の禁止としない。受諾不要は ACD 自身の設計とし、免責の効力を外部判断に残す状態と引用を保持する。
 #237・#261 の Mulan の日付と日数は、勧告文記載の提出日と公開投稿の日時を区別する。207 日と 217 日の起点を明示し、どちらかを唯一の正式期間としない（2026-11-30、review-outcomes §1.108 の原典照合）。
+第238項の§8の評価は、特許除外の適合上の問いと gap の問いを分ける。明示の条項の有無だけで適合や十分性を認定しない。
 
 register の file の一覧は `.github/scripts/_lib_dossier.py` の `AGAINST_FILES` だけが持つ。数える側（460 (e)/(f)/(g)・
 474・491・`sync_stated_counts.py`）は `against_text()` で 2 冊を合わせて読む。分ける日の予行と作業の一覧は同じ file の
