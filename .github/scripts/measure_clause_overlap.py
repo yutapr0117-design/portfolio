@@ -45,6 +45,7 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+from _lib_english_section_refs import SECTION_REFERENCE as _REF, referenced_clauses
 
 from moved_clauses import clauses as split_clauses
 
@@ -301,21 +302,37 @@ def pronoun_shift(cb: dict[str, str], ca: dict[str, str]) -> list[tuple[str, str
     return out
 
 
-# 条の参照。"Section 6.5" / "Sections 5.3 and 12.4" / "(Section 6.5)" の条番号を拾う。
-_REF = re.compile(r"\bSections? (\d+\.\d+)((?:(?:,| and| or|,? and|,? or) \d+\.\d+)*)")
 # 参照先の**内容を述べる**形 (参照先に意味のある文が残っているかを読む必要がある)。単なる指し先 "(Section 6.5)" と区別する。
 _DESCRIPTIVE = re.compile(r"\b(purpose|reason|rule|principle|limit|result|question|test|meaning|definition|"
                           r"stated in|states|given in|described in|set out in|explains?|says|why|as .{0,30}provides?)\b", re.I)
 
 
 def refs_to(cl: dict[str, str], target: str) -> list[tuple[str, str, bool]]:
-    """target 条を参照している箇所: (参照する条, 前後の文脈, 内容を述べる形か)。"""
+    """target 条を参照している箇所: (参照する条, 前後の文脈, 内容を述べる形か)。
+
+    >>> cl = {'8.1': 'Grant.', '8.2': 'Term.', '8.3': 'Other.', '8.4': 'Result.',
+    ...       '8.5': 'Sections 8.1 to 8.4 are subject to Section 2.7.'}
+    >>> [item[0] for item in refs_to(cl, '8.3')]
+    ['8.5']
+    >>> cl = {'3.1': 'Grant.', '4.1': 'Grant.', '5.1': 'Promise.', '6.1': 'Other.',
+    ...       '6.5': 'Sections 3 to 5 and 8 would in any event permit.'}
+    >>> [item[0] for item in refs_to(cl, '4.1')]
+    ['6.5']
+    >>> refs_to(cl, '6.1')
+    []
+    >>> refs_to({'8.1': 'Term.', '2.1': 'Section 8.12 states a rule.'}, '8.1')
+    []
+    >>> refs_to({'2.1': 'Section 2.1 states a rule.'}, '2.1')
+    []
+    >>> refs_to({'2.1': 'Section 8.1 states why it matters.', '8.1': 'Term.'}, '8.1')[0][2]
+    True
+    """
     out = []
     for k, v in cl.items():
         if k == target:
             continue
         for m in _REF.finditer(v):
-            nums = [m.group(1)] + re.findall(r"\d+\.\d+", m.group(2) or "")
+            nums = referenced_clauses(m.group(1), cl)
             if target in nums:
                 ctx = v[max(0, m.start() - 70):m.end() + 25]
                 # 内容を述べる語は参照の前にも後ろにも来る ("the purpose stated in Section 6.5" /
@@ -818,6 +835,13 @@ def main(argv: list[str]) -> int:
         result = doctest.testmod()
         print(f"minimum words self-test: {result.attempted - result.failed} passed")
         return 1 if result.failed else 0
+    if argv == ["--self-test-references"]:
+        import doctest
+        import _lib_english_section_refs
+        results = (doctest.testmod(), doctest.testmod(_lib_english_section_refs))
+        failed, attempted = sum(r.failed for r in results), sum(r.attempted for r in results)
+        print(f"clause reference controls: {attempted - failed} / {attempted}")
+        return int(failed > 0 or attempted == 0)
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0 if argv else 2

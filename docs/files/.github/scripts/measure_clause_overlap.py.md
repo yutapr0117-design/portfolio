@@ -46,6 +46,8 @@ python3 -m doctest .github/scripts/measure_clause_overlap.py   # 節見出し・
 
 ## Constraints
 
+- `refs_to` は `Sections 8.1 to 8.4` の途中の条、`Sections 3 to 5 and 8` の節全体も読む。実在する条の集合へ展開し、表示する文脈は範囲全体を含める。`--self-test-references` の17例は Check 489 から外部取得なしで実行する。
+
 - **測っていないもの: 法的効果。** 語の一致は同じ働きの証拠ではなく、語の消失は効果の消失の証拠ではない。出すのは「人が読んで確かめるべき箇所の一覧」まで。
 - 効果を運ぶ語の語彙は網羅ではない。ここに無い語の消失は拾わない。
 - 品詞は見ない。許諾の動詞の語が名詞として使われる形（直前が the / these / those / its / any / every / each / a）は数えないが、それ以外の名詞用法は数えてしまう（2026-11-04 に §2.8 の試算で「the grants themselves」を動詞と数えた誤検出から足した）。
