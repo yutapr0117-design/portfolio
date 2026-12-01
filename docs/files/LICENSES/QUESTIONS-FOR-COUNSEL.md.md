@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.jurisdictions.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---
 
@@ -22,6 +22,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 依頼はオーナーにしかできない行為なので、AI にできるのは**依頼 1 回の費用を下げる材料**を作ることである。
 
 ## How
+
+問い 4 の Contribution の引用には §2.6、問い 5 の `treats as wrongful` の引用には §5.1 を同じ段落で添える。見出しや前の段落から切り出しても根拠の条が分かる。
 
 条番号は本体の「Which text」が示す **ACD-1.4（2026-11-23 確定）** による。1.2・1.3 は同じ番号を使うが、
 引用と問いの前提は 1.4 の本文に当てる。リストへ投稿された 1.0 は §1 と §15 以降の
