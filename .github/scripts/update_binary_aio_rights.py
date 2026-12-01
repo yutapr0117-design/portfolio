@@ -2,10 +2,11 @@
 """
 update_binary_aio_rights.py — one-shot tool
 
-binary AIO layer (WebP XMP / MP3 ID3v2.4) の**権利表示**を ACD-1.0 へ揃え、あわせて
+binary AIO layer (WebP XMP / MP3 ID3v2.4) の**権利表示**を LICENSE の適用版へ揃え、あわせて
 MP3 の malformed な COMM frame を修復する。
 
 実行: python3 .github/scripts/update_binary_aio_rights.py
+検証: python3 .github/scripts/update_binary_aio_rights.py --self-test (一時コピーのみ)
 
 ## なぜ必要か
 
@@ -32,7 +33,7 @@ MP3 の malformed な COMM frame を修復する。
    その field は誰にも読めない位置にあった —— #929 (WebMCP の幻セレクタ) / #930 (route 追従
    JSON-LD) と同じ「**宣言はあるが実態が伴わない**」class の binary 面。
 
-## 設計 — オフセットを動かさない
+## 初回移行の設計 — オフセットを動かさない (現在の経路は下の追補参照)
 
 malformed な frame があるので、**frame を parse して tag を組み直す方式は使わない**
 (組み直すと壊れた COMM のデータを落とすか、さらに破損させる)。本 tool の 2 つの編集は
@@ -62,6 +63,14 @@ manifest は同日に本文どおりへ直したので、binary 2 面も揃え�
 「壊れた frame を組み直すと悪化する」という前回の制約はもう無い。**tag の総サイズは変えない**
 （padding 2,364 bytes から差分を吸収する）ので、音声データの offset も file size も不変。
 
+## 2026-12-01 追補 — 両方の権利 field を到達点にする
+
+現在は COMM 修復後、TCOP / WCOP を適用版へ一度で更新する。旧 52-byte TCOP 移行を
+先に走らせる必要はなく、TCOP 欠落時にそれが中断して新設処理へ届かない経路も除く。
+両 field を各 1 本に揃え、欠落は padding 内で追加、重複・容量不足は当該関数の書込前に停止。
+他の frame と音声は保存し、権利更新自体は tag/file 長を変えない。main 全体の transaction
+ではなく、後続の日付更新は _lib_io の既存規則に従う。ID3 の構造読取と日付更新は #6018 と共通。
+
 ## 冪等
 
 いずれも「既に適用済みなら何もしない」。日付フィールドは C6 の A1 派生値例外に従い
@@ -78,7 +87,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from _lib_io import now_iso8601, update_webp_xmp_dates, update_mp3_metadata_date  # noqa: E402
+from _lib_io import id3v24_frames, now_iso8601, update_webp_xmp_dates, update_mp3_metadata_date  # noqa: E402
 
 WEBP = ROOT / "yuta-yokoi-ai-pm-orchestration-system.webp"
 MP3 = ROOT / "yuta-yokoi-sakura-swing-ai-generated-portfolio-bgm.mp3"
@@ -289,42 +298,47 @@ def update_webp_rights_v2(path: Path) -> bool:
 
 
 def update_mp3_rights_v2(path: Path, tcop_text: str = TCOP_V2, wcop_url: str = WCOP_V2) -> bool:
-    """TCOP / WCOP を組み直す。tag の総サイズは padding で吸収して変えない。"""
+    """Ensure one TCOP and one WCOP; preserve other frames and the audio offset.
+
+    Missing fields are added within existing padding. Duplicate rights frames,
+    unsupported structure, or insufficient space fail before this function writes.
+    Requiring both fields is this repository's publication contract, not a rule
+    that every ID3 tag must contain copyright information.
+    """
     data = path.read_bytes()
-    if data[:3] != b"ID3" or data[3] != 4 or data[5] != 0:
-        raise RuntimeError("MP3: ID3v2.4・flag 無しを前提にしている (前提が崩れたので中断)")
-    tag_size = _read_synchsafe(data[6:10])
-    end = 10 + tag_size
-    pos, frames = 10, []
-    while pos + 10 <= end and data[pos:pos + 1] != b"\x00":
-        fid = data[pos:pos + 4]
-        if not all(48 <= c <= 57 or 65 <= c <= 90 for c in fid):
-            raise RuntimeError(f"MP3: {pos} で walk が破綻 —— 組み直しは安全でないので中断")
-        fs = _read_synchsafe(data[pos + 4:pos + 8])
-        frames.append([fid, data[pos + 8:pos + 10], data[pos + 10:pos + 10 + fs]])
-        pos += 10 + fs
-    tcop = b"\x03" + tcop_text.encode("utf-8") + b"\x00"
-    wcop = wcop_url.encode("latin-1") + b"\x00"
-    changed = False
-    for f in frames:
-        if f[0] == b"TCOP" and f[2] != tcop:
-            f[2], changed = tcop, True
-        if f[0] == b"WCOP" and f[2] != wcop:
-            f[2], changed = wcop, True
-    if not changed:
-        print("MP3 v2: 既に適用済み — skip")
+    tag_size, original = id3v24_frames(data)
+    if not tcop_text or not wcop_url or "\x00" in tcop_text or "\x00" in wcop_url:
+        raise RuntimeError("MP3: 権利表示と URL は空でない単一の文字列で指定する")
+    required = {
+        b"TCOP": b"\x03" + tcop_text.encode("utf-8") + b"\x00",
+        b"WCOP": wcop_url.encode("latin-1") + b"\x00",
+    }
+    frames = list(original)
+    added = 0
+    for fid, payload in required.items():
+        matches = [i for i, frame in enumerate(frames) if frame[:4] == fid]
+        if len(matches) > 1:
+            raise RuntimeError(f"MP3: {fid.decode()} が複数ある —— どれを正すか曖昧なので中断")
+        frame = fid + _synchsafe(len(payload)) + b"\x00\x00" + payload
+        if matches:
+            frames[matches[0]] = frame
+        else:
+            frames.append(frame)
+            added += 1
+    if frames == original:
+        print("MP3 v2: TCOP / WCOP は両方適用済み — skip")
         return False
-    body = b"".join(fid + _synchsafe(len(d)) + flags + d for fid, flags, d in frames)
+    body = b"".join(frames)
     if len(body) > tag_size:
         raise RuntimeError("MP3: padding が足りない —— tag を広げると音声の offset が動くので中断")
-    before = readable_frame_count(data)
+    end = 10 + tag_size
     out = data[:10] + body + b"\x00" * (tag_size - len(body)) + data[end:]
-    assert len(out) == len(data), "file size が変わった"
-    after = readable_frame_count(out)
-    if after != before:
-        raise RuntimeError(f"MP3: 読める frame 数が変わった ({before} -> {after}) —— 中断")
+    after_size, after_frames = id3v24_frames(out)
+    if len(out) != len(data) or after_size != tag_size or after_frames != frames:
+        raise RuntimeError("MP3: 組み直した tag の照合に失敗 —— 書き込まず中断")
     path.write_bytes(out)
-    print(f"MP3 v2: TCOP / WCOP を組み直した (frame {after} 本・file size 不変・padding {tag_size - len(body)})")
+    print(f"MP3 v2: TCOP / WCOP を揃えた (frame {len(frames)} 本・追加 {added} 本・"
+          f"file size 不変・padding {tag_size - len(body)})")
     return True
 
 
@@ -356,7 +370,7 @@ def update_webp_rights_applied(path: Path, acd: str) -> bool:
 def main() -> int:
     changed = False
     changed |= repair_malformed_frame(MP3)
-    changed |= update_mp3_tcop(MP3)
+    # The modern frame writer handles old TCOP values and absent TCOP/WCOP together.
     changed |= update_webp_rights(WEBP)
     changed |= update_webp_rights_v2(WEBP)
     # 到達点は LICENSE が宣言する版。
@@ -376,7 +390,265 @@ def main() -> int:
     return 0
 
 
+def _self_test() -> int:
+    """Exercise the actual rights function and CLI on synthetic/temporary files."""
+    import contextlib
+    import io
+    import shutil
+    import subprocess
+    import tempfile
+
+    def encoded(n):
+        return bytes((n // 128 ** i) % 128 for i in (3, 2, 1, 0))
+
+    def size(raw):
+        if len(raw) != 4 or any(x > 127 for x in raw):
+            raise AssertionError("invalid test size")
+        return sum(x * 128 ** (3 - i) for i, x in enumerate(raw))
+
+    def frame(kind, payload):
+        return kind + encoded(len(payload)) + b"\0\0" + payload
+
+    def tag(frames, padding=1024):
+        body = b"".join(frames) + b"\0" * padding
+        return b"ID3\x04\0\0" + encoded(len(body)) + body + audio
+
+    def walk(data):
+        if len(data) < 10 or data[:6] != b"ID3\x04\0\0":
+            raise AssertionError("invalid output tag")
+        end, pos, found = 10 + size(data[6:10]), 10, []
+        if end > len(data):
+            raise AssertionError("output tag exceeds file")
+        while pos < end and data[pos]:
+            if pos + 10 > end or not re.fullmatch(b"[A-Z0-9]{4}", data[pos:pos + 4]):
+                raise AssertionError("invalid output frame")
+            following = pos + 10 + size(data[pos + 4:pos + 8])
+            if following <= pos + 10 or following > end or data[pos + 8:pos + 10] != b"\0\0":
+                raise AssertionError("invalid output frame boundary")
+            found.append(data[pos:following])
+            pos = following
+        if not found or any(data[pos:end]):
+            raise AssertionError("invalid output padding")
+        return found, data[end:]
+
+    class TrackedPath:
+        def __init__(self, data):
+            self.data, self.writes = data, 0
+
+        def read_bytes(self):
+            return self.data
+
+        def write_bytes(self, data):
+            self.data, self.writes = data, self.writes + 1
+            return len(data)
+
+    acd = "ACD-1.4"
+    wanted_text, wanted_url = tcop_text(acd), wcop_url(acd)
+    tcop = frame(b"TCOP", b"\x03" + wanted_text.encode() + b"\0")
+    wcop = frame(b"WCOP", wanted_url.encode("latin-1") + b"\0")
+    old_tcop = frame(b"TCOP", b"\x03" + OLD_TCOP.encode() + b"\0")
+    old_wcop = frame(b"WCOP", b"https://example.test/old-terms\0")
+    opaque = frame(b"PRIV", b"https://example.test/contact\0" + tcop + wcop + b"\0\0")
+    title = frame(b"TIT2", b"\x03fixture")
+    audio = b"\xff\xfbfixture-audio\0TCOP-WCOP\0TAG-tail"
+    date_prefix = b"\x03AIO:MetadataLastModified\0"
+    date_frame = frame(b"TXXX", date_prefix + b"2026-11-30T00:00:00Z")
+    count = 0
+
+    def rights(found, version=acd):
+        expected_frames = (
+            frame(b"TCOP", b"\x03" + tcop_text(version).encode() + b"\0"),
+            frame(b"WCOP", wcop_url(version).encode("latin-1") + b"\0"),
+        )
+        for expected in expected_frames:
+            matches = [f for f in found if f[:4] == expected[:4]]
+            if matches != [expected]:
+                raise AssertionError(f"required rights field absent/ambiguous: {expected[:4]!r}")
+
+    def unrelated(found, include_date=True):
+        return [f for f in found if f[:4] not in (b"TCOP", b"WCOP")
+                and (include_date or not (f[:4] == b"TXXX" and f[10:].startswith(date_prefix)))]
+
+    # Presence and value are separate conditions; only both correct may skip.
+    successful = (
+        ("neither", [title, opaque], True),
+        ("only-current-tcop", [title, tcop, opaque], True),
+        ("only-current-wcop", [title, wcop, opaque], True),
+        ("only-old-tcop", [title, old_tcop, opaque], True),
+        ("only-old-wcop", [title, old_wcop, opaque], True),
+        ("both-old", [old_tcop, opaque, old_wcop], True),
+        ("old-tcop-current-wcop", [old_tcop, opaque, wcop], True),
+        ("current-tcop-old-wcop", [tcop, opaque, old_wcop], True),
+        ("both-current", [tcop, opaque, wcop], False),
+        ("reversed-current", [wcop, opaque, tcop], False),
+        ("old-v2-text", [frame(b"TCOP", b"\x03" + TCOP_V2.encode() + b"\0"), wcop], True),
+    )
+    for name, source_frames, changed in successful:
+        before = tag(source_frames)
+        path = TrackedPath(before)
+        with contextlib.redirect_stdout(io.StringIO()):
+            result = update_mp3_rights_v2(path, wanted_text, wanted_url)
+        found, tail = walk(path.data)
+        rights(found)
+        if result != changed or path.writes != int(changed):
+            raise AssertionError(f"{name}: incorrect change/write result")
+        if unrelated(found) != unrelated(source_frames) or tail != audio or path.data[:10] != before[:10]:
+            raise AssertionError(f"{name}: unrelated frame, audio, or tag size changed")
+        if len(path.data) != len(before):
+            raise AssertionError(f"{name}: file size changed")
+        first, writes = path.data, path.writes
+        with contextlib.redirect_stdout(io.StringIO()):
+            if update_mp3_rights_v2(path, wanted_text, wanted_url):
+                raise AssertionError(f"{name}: second update was not a no-op")
+        if path.data != first or path.writes != writes:
+            raise AssertionError(f"{name}: second update wrote bytes")
+        count += 1
+
+    # An exact fit is valid; a single missing byte must reject without writing.
+    for space, accepted in ((len(tcop) + len(wcop), True), (len(tcop) + len(wcop) - 1, False)):
+        source = tag([opaque], space)
+        path = TrackedPath(source)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                update_mp3_rights_v2(path, wanted_text, wanted_url)
+        except RuntimeError:
+            if accepted or path.writes or path.data != source:
+                raise AssertionError("capacity rejection wrote or rejected an exact fit")
+        else:
+            if not accepted or path.writes != 1:
+                raise AssertionError("insufficient capacity was accepted")
+            found, tail = walk(path.data)
+            rights(found)
+            if unrelated(found) != [opaque] or tail != audio or len(path.data) != len(source):
+                raise AssertionError("exact-fit update changed protected bytes")
+        count += 1
+
+    invalid = [
+        tag([tcop, tcop, wcop]),
+        tag([old_tcop, tcop, wcop]),
+        tag([tcop, wcop, wcop]),
+        tag([old_tcop, old_wcop, wcop]),
+        tag([old_tcop, old_wcop], 0),
+        b"ID3",
+    ]
+    valid = tag([opaque])
+    invalid.extend((valid[:5] + b"\x40" + valid[6:],
+                    valid[:14] + encoded(len(valid)) + valid[18:],
+                    tag([opaque, b"\0nonzero-after-padding"])))
+    for source in invalid:
+        path = TrackedPath(source)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                update_mp3_rights_v2(path, wanted_text, wanted_url)
+        except RuntimeError:
+            if path.writes or path.data != source:
+                raise AssertionError("rejection wrote partial rights data")
+        else:
+            raise AssertionError("duplicate/unsupported/insufficient tag was accepted")
+        count += 1
+    for text, url in (("", wanted_url), (wanted_text, ""), ("text\0hidden", wanted_url),
+                      (wanted_text, wanted_url + "\0hidden")):
+        path = TrackedPath(valid)
+        try:
+            update_mp3_rights_v2(path, text, url)
+        except RuntimeError:
+            if path.writes or path.data != valid:
+                raise AssertionError("invalid target was written")
+        else:
+            raise AssertionError("empty or multi-value rights target accepted")
+        count += 1
+
+    public_mp3, public_webp = MP3.read_bytes(), WEBP.read_bytes()
+    with tempfile.TemporaryDirectory(prefix="id3-rights-") as temporary:
+        fixture = Path(temporary)
+        scripts = fixture / ".github" / "scripts"
+        scripts.mkdir(parents=True)
+        for name in ("_lib_io.py", "_lib_robots.py", Path(__file__).name):
+            shutil.copy2(Path(__file__).parent / name, scripts / name)
+        (fixture / "LICENSE").write_text(f"SPDX-License-Identifier: {acd}\n", encoding="utf-8")
+        mp3, webp = fixture / MP3.name, fixture / WEBP.name
+
+        # Keep the historical COMM repair before the strict modern writer.
+        comm = frame(b"COMM", b"\x03eng\0\0comment")
+        malformed_comm = comm[:4] + encoded(len(comm) - 10 + 3) + comm[8:]
+        # Exercise the unchanged WebP migrations as well as their normal no-op.
+        xmp_pos = public_webp.find(b"XMP ")
+        if xmp_pos < 0:
+            raise AssertionError("public WebP lacks XMP fixture source")
+        xmp_size = struct.unpack("<I", public_webp[xmp_pos + 4:xmp_pos + 8])[0]
+        xml = ("<x:xmpmeta xmlns:x='adobe:ns:meta/'>"
+               "<rdf:RDF xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#'>"
+               "<rdf:Description xmlns:dc='http://purl.org/dc/elements/1.1/' "
+               "xmlns:xmpRights='http://ns.adobe.com/xap/1.0/rights/' "
+               "xmlns:xmp='http://ns.adobe.com/xap/1.0/'>\n"
+               "<dc:rights><rdf:Alt><rdf:li xml:lang='x-default'>" + OLD_RIGHTS_WEBP
+               + "</rdf:li></rdf:Alt></dc:rights>\n" + MARKED_LINE
+               + "<xmp:ModifyDate>2026-11-30T00:00:00Z</xmp:ModifyDate>"
+               "</rdf:Description></rdf:RDF></x:xmpmeta>").encode()
+        chunk = b"XMP " + struct.pack("<I", len(xml)) + xml + (b"\0" if len(xml) % 2 else b"")
+        legacy_webp = public_webp[:xmp_pos] + chunk + public_webp[xmp_pos + 8 + xmp_size + xmp_size % 2:]
+        legacy_webp = b"RIFF" + struct.pack("<I", len(legacy_webp) - 8) + legacy_webp[8:]
+        cli_cases = (
+            ("missing-url", tag([title, tcop, opaque, date_frame]), [title, opaque]),
+            ("missing-text", tag([title, wcop, opaque, date_frame]), [title, opaque]),
+            ("missing-both-and-date", tag([title, opaque]), [title, opaque]),
+            ("legacy-tcop", tag([old_tcop, opaque, old_wcop]), [opaque]),
+            ("old-v2-tcop", tag([frame(b"TCOP", b"\x03" + TCOP_V2.encode() + b"\0"), old_wcop, opaque]), [opaque]),
+            ("current", tag([wcop, title, tcop, opaque, date_frame]), [title, opaque]),
+            ("malformed-comm", tag([malformed_comm, opaque, tcop]), [comm, opaque]),
+            ("different-applied-version", tag([tcop, opaque, wcop]), [opaque]),
+            ("legacy-webp", tag([old_tcop, opaque, old_wcop]), [opaque]),
+        )
+        for name, source, protected in cli_cases:
+            target_version = "ACD-2.7" if name == "different-applied-version" else acd
+            (fixture / "LICENSE").write_text(f"SPDX-License-Identifier: {target_version}\n", encoding="utf-8")
+            mp3.write_bytes(source)
+            webp.write_bytes(legacy_webp if name == "legacy-webp" else public_webp)
+            for attempt in (1, 2):
+                result = subprocess.run([sys.executable, str(scripts / Path(__file__).name)],
+                                        cwd=fixture, capture_output=True, text=True, timeout=15)
+                if result.returncode:
+                    raise AssertionError(f"{name}: CLI failed: {result.stderr[-240:]}")
+                found, tail = walk(mp3.read_bytes())
+                rights(found, target_version)
+                if unrelated(found, include_date=False) != protected or tail != audio:
+                    raise AssertionError(f"{name}: CLI changed protected frames or audio")
+                if len(mp3.read_bytes()) != len(source) or mp3.read_bytes()[:10] != source[:10]:
+                    raise AssertionError(f"{name}: fixture with sufficient padding grew")
+                webp_data = webp.read_bytes()
+                where = webp_data.find(b"XMP ")
+                length = struct.unpack("<I", webp_data[where + 4:where + 8])[0]
+                final_xml = webp_data[where + 8:where + 8 + length].decode()
+                if rights_webp(target_version) not in final_xml or "xmpRights:Marked" in final_xml:
+                    raise AssertionError(f"{name}: WebP migration did not reach the applied version")
+                if attempt == 1:
+                    first = (mp3.read_bytes(), webp.read_bytes())
+                elif first != (mp3.read_bytes(), webp.read_bytes()) or "変更なし" not in result.stdout:
+                    raise AssertionError(f"{name}: CLI is not byte-idempotent")
+            count += 1
+
+        # Public-file copy verifies the real migration input, never the original.
+        mp3.write_bytes(public_mp3)
+        before_frames, before_audio = walk(public_mp3)
+        target = applied_id()
+        with contextlib.redirect_stdout(io.StringIO()):
+            update_mp3_rights_v2(mp3, tcop_text(target), wcop_url(target))
+            first = mp3.read_bytes()
+            if update_mp3_rights_v2(mp3, tcop_text(target), wcop_url(target)):
+                raise AssertionError("public-copy update is not idempotent")
+        found, tail = walk(mp3.read_bytes())
+        if unrelated(found) != unrelated(before_frames) or tail != before_audio or mp3.read_bytes() != first:
+            raise AssertionError("public-copy update changed protected data")
+        count += 1
+    if MP3.read_bytes() != public_mp3 or WEBP.read_bytes() != public_webp:
+        raise AssertionError("self-test modified a repository binary")
+    print(f"self-test: {count} passed (9 actual CLI fixtures, twice each; temporary copies only)")
+    return 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test"]:
+        raise SystemExit(_self_test())
     # --help は本処理を走らせずに docstring を出して終わる (2026-11-30・d7: 25 本の道具が --help で本処理を走らせていた —— 書き込む道具も含む)
     import sys as _sys_help
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
