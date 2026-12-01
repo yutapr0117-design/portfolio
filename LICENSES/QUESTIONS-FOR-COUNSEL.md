@@ -280,6 +280,8 @@ non-exclusive licence given to the public? And second, if it does, does §4.1's 
 draft 2.2) count as a delimitation of its destination, or is answering a requirement to delimit with "without
 limit" no delimitation at all?
 
+A related scope question (added 2026-12-01) concerns L131-6, which addresses forms not foreseeable **or not anticipated at the contract date** (the official text is discussed in the LAW companion). If it applies to this public licence, does §4.2's *"by any means now known or later devised"* meet its express-clause requirement, and how does its profit-participation requirement interact with §4.1's royalty-free grant?
+
 (n) Claims for earlier uses (added 2026-11-30; errata E96). §3.2 makes the surrender include *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*,
 with no limit to uses after the Dedication is applied. Can a claim that has already arisen against an earlier infringer be given up this way, or is it a right separate from the copyright that a surrender does not reach?
 
