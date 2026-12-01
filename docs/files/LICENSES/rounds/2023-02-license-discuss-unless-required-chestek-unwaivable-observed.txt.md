@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-2.md` §1.258 の一次資料として置く。§14（責任の制限）・B8（法域）・法律家への問い 9 に当たる。
 
+Chestek 氏が示した例は、故意に身体に危害を与えた場合まで事前に免責しようとする条項だった。ACD の免責を説明する際も、故意、身体損害、法が制限を禁じる責任を本文がどう扱うかを確認できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt#L42-L42) · [ACD-1.4 §14.1](../../../../LICENSES/ACD-1.4.txt#L585)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-16 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
