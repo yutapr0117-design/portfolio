@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+from html.parser import HTMLParser
 import json
 import pathlib
 import re
@@ -24,6 +25,78 @@ import urllib.request
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"
 LIST = "https://lists.opensource.org/pipermail/license-{}_lists.opensource.org/{}.txt"
 JST = datetime.timezone(datetime.timedelta(hours=9))
+
+
+class _PolicyContent(HTMLParser):
+    """本文の文字とリンクを採り、生成時の script・style・属性値の揺れを外す。"""
+    _VOID = set("area base br col embed hr img input link meta param source track wbr".split())
+    _BREAK = set("br div h1 h2 h3 h4 h5 h6 hr li ol p pre section table td th tr ul".split())
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.all_text, self.main_text = [], []
+        self.all_links, self.main_links = [], []
+        self.has_main = False
+
+    def _visible(self):
+        return not any(tag in ("head", "script", "style", "template") for tag in self.stack)
+
+    def _text(self, value):
+        if self._visible():
+            self.all_text.append(value)
+            if "main" in self.stack:
+                self.main_text.append(value)
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self._VOID:
+            self.stack.append(tag)
+        if tag == "main":
+            self.has_main = True
+        if tag in self._BREAK:
+            self._text(" ")
+        attrs = dict(attrs)
+        if tag == "img":
+            self._text(attrs.get("alt") or "")
+        if tag == "a" and attrs.get("href") and self._visible():
+            link = attrs["href"]
+            # Cloudflare のメール保護は同じ宛先でも XOR key が変わる。宛先の変更だけを検出する。
+            if "/cdn-cgi/l/email-protection#" in link:
+                try:
+                    encoded = bytes.fromhex(link.rsplit("#", 1)[1])
+                    address = bytes(c ^ encoded[0] for c in encoded[1:]).decode("utf-8")
+                    if "@" in address:
+                        link = "mailto:" + address
+                except (ValueError, IndexError, UnicodeDecodeError):
+                    pass  # 読めない値を捨てず、その表記の差を残す
+            self.all_links.append(link)
+            if "main" in self.stack:
+                self.main_links.append(link)
+
+    def handle_endtag(self, tag):
+        if tag in self._BREAK:
+            self._text(" ")
+        if tag in self.stack:
+            del self.stack[len(self.stack) - 1 - self.stack[::-1].index(tag):]
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in self._VOID:
+            self.handle_endtag(tag)
+
+    def handle_data(self, data):
+        self._text(data)
+
+
+def policy_content_digest(text: str) -> str:
+    """main があればその文字とリンク、無ければページ全体の文字とリンクの指紋。"""
+    parser = _PolicyContent()
+    parser.feed(text)
+    parser.close()
+    content = parser.main_text if parser.has_main else parser.all_text
+    links = parser.main_links if parser.has_main else parser.all_links
+    normalized = json.dumps([" ".join("".join(content).split()), links], ensure_ascii=False)
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
 
 def targets(now: datetime.datetime) -> list[tuple[str, str]]:
@@ -46,9 +119,10 @@ def summarize(name: str, data: bytes) -> str:
     text = data.decode("utf-8", "replace")
     if "conduct" in name or name == "oso_faq.html":
         found = re.findall(r"Last modified on [A-Za-z]+ \d+, \d+", text)
-        if not found:
-            raise SummaryUnavailable("Last modified が無い")
-        return found[0]
+        # 日付が無くても本文の hash で変化を出す (#5958)。一定の文字列だけを要約にして「変化なし」に見せない、という
+        #   c5f277b4d の狙いは hash が満たすので、ここでは止めない (2026-12-03・束 3 の 3 本目で両方を合わせた)
+        date = found[0] if found else "Last modified が無い"
+        return f"{date} | content-sha256 {policy_content_digest(text)}"
     if name == "oso_minutes.html":
         found = re.findall(r"meeting-minutes/(\d{4}-\d{2}-\d{2})", text)
         if not found:
@@ -139,10 +213,73 @@ def main() -> int:
     return 1 if failed else 0
 
 
+def summary_selftest_errors():
+    """更新日が据え置きでも本文差を拾い、外側の生成ノイズは差にしない。通信なし。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    page = ('<html><head><style>.x {color:red}</style></head><body><nav>Menu A</nav>'
+            '<main><h4>Last modified on November 2, 2023</h4>'
+            '<p>You may use the list.</p><a href="/terms">Terms &amp; help</a></main>'
+            '<footer>Token A</footer><script>const token="A";</script></body></html>')
+
+    def protected(address, key):
+        return "/cdn-cgi/l/email-protection#" + bytes([key] + [c ^ key for c in address.encode()]).hex()
+
+    email_a = page.replace("/terms", protected("review@example.test", 0x12))
+    cases = (
+        ("same", page, page, False),
+        ("negation with same date", page, page.replace("may use", "may not use"), True),
+        ("changed contact link", page, page.replace("/terms", "/new-terms"), True),
+        ("footer token", page, page.replace("Token A", "Token B"), False),
+        ("script token", page, page.replace('token="A"', 'token="B"'), False),
+        ("style", page, page.replace("color:red", "color:blue"), False),
+        ("menu", page, page.replace("Menu A", "Menu B"), False),
+        ("comment and attribute", page, page.replace('<p>', '<!-- nonce B --><p id="random">'), False),
+        ("formatting", page, page.replace("may use", "<strong>may</strong>  use"), False),
+        ("entity spelling", page, page.replace("&amp;", "&#38;"), False),
+        ("email key", email_a, page.replace("/terms", protected("review@example.test", 0x44)), False),
+        ("email address", email_a, page.replace("/terms", protected("other@example.test", 0x12)), True),
+        ("no main element", "<p>Allow use.</p>", "<p>Do not allow use.</p>", True),
+        ("no displayed date", "<main><p>Allow use.</p></main>", "<main><p>Deny use.</p></main>", True),
+    )
+    bad = []
+    for label, before, after, changed in cases:
+        for name in ("oso_codeofconduct.html", "oso_code-of-conduct.html", "oso_faq.html"):
+            observed = summarize(name, before.encode()) != summarize(name, after.encode())
+            if observed != changed:
+                bad.append(f"{name}: {label}")
+    # 実際の main が保存する summary と差分表示まで見る。対象・通信・待機だけを置き換える。
+    with tempfile.TemporaryDirectory() as directory:
+        root = pathlib.Path(directory)
+        name = "oso_faq.html"
+        for index, content in enumerate((page, page.replace("may use", "may not use"))):
+            output = io.StringIO()
+            with patch.object(sys, "argv", [__file__, directory]), \
+                 patch(__name__ + ".targets", return_value=[(name, "https://example.test/faq")]), \
+                 patch.object(urllib.request, "urlopen", return_value=io.BytesIO(content.encode())), \
+                 patch.object(time, "sleep"), contextlib.redirect_stdout(output):
+                code = main()
+            saved = json.loads((root / "baseline.json").read_text(encoding="utf-8"))
+            if code != 0 or saved.get(name) != summarize(name, content.encode()):
+                bad.append(f"main baseline: {index}")
+            if index and '変化: {"oso_faq.html":' not in output.getvalue():
+                bad.append("main did not report unchanged-date body edit")
+    return bad
+
+
 if __name__ == "__main__":
     # --help は本処理を走らせずに docstring を出して終わる (2026-11-30・d7: 25 本の道具が --help で本処理を走らせていた —— 書き込む道具も含む)
     import sys as _sys_help
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
         print(__doc__ or 'fetch_osi_watch.py (docstring なし)')
         _sys_help.exit(0)
+    if "--self-test-summary" in _sys_help.argv[1:]:
+        if _sys_help.argv[1:] != ["--self-test-summary"]:
+            print("--self-test-summary は単独で指定してください", file=sys.stderr)
+            _sys_help.exit(2)
+        _bad = summary_selftest_errors()
+        print("policy summaries: 14 cases passed" if not _bad else _bad)
+        _sys_help.exit(bool(_bad))
     raise SystemExit(main())

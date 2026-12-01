@@ -7,6 +7,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 # .github/scripts/checks_ci_verify.py
 
+2026-12-01: Check 489 は fetch_osi_watch の通信しない要約対照も実行し、同じ更新日で本文が変わった場合の検出と、生成ノイズを差にしないことを確かめる。
+
 ## What
 
 `check_repository_consistency.py` 分割トラックの 27 個目の split module。CI 検証チェーンの配線を守る Check **345 / 346 / 347 / 437 / 486 / 487 / 488 / 489** を内包し（当初は連続クラスタ 345-347。437 / 486 / 487 / 488 は同じテーマで後から加わった）、`run(ctx)` で monolith から呼ばれる。
