@@ -41,6 +41,7 @@ npm run spdx-xml -- --version 1.4
 
 ## Change impact
 
+- **手で作らない理由**: 提出は一度きりではなく本文は改善され続けるので、提出物が本文に追従しない設計だといつか嘘を提出する。本文から**導出**し、Check 445 が BLOCKING で守る（STATUS.md に対する Check 121 と同じ regenerate-compare 設計）: **445a** 再生成して一致するか（手編集と本文 drift を捕捉）／**445b** well-formed かつ `licenseId` が出典の本文と一致（生成器の欠陥を捕捉）／**445c** 本文の全条項が XML に現れる（段落分割の欠陥を捕捉）。445b / 445c は生成器を壊して独立に RED を実測済み。
 - 再生成結果のほかに、次の内容を元の本文と突き合わせられる。
   - XML の名前空間と `licenseId`。
   - `crossRef` が参照する本文の版。
