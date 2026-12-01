@@ -291,7 +291,7 @@ PROVENANCE: dict = {}      # (引用, 場所, 文字位置) → (file, sha)
 NOT_VERBATIM: dict = {}    # (引用, 場所, 文字位置) → 場所。逐語として当てない
 
 
-def quote_occurrences(line, minlen=25, maxlen=400):
+def quote_occurrences(line, minlen=25, maxlen=100000):
     """同じ語の再引用を残し、2 つの構文が拾う同じ出現だけを一度にする。"""
     matches = {}
     for rx in (_ITALIC_PLAIN, _ITALIC_INNER):
@@ -733,6 +733,54 @@ def source_dates_selftest():
     return 1 if bad else 0
 
 
+def long_quotes_selftest():
+    """400 字境界と長い引用の抽出を実 collect_quotes/main で照らす。外部取得や記録更新はしない。"""
+    import contextlib
+    import io
+    from pathlib import Path
+    import tempfile
+    from unittest.mock import patch
+    long = ("This source sentence preserves every relevant qualification. " * 10).strip()
+    wrapped = long.replace(". ", ".\n", 1)
+    short = "A separate quotation must remain a separate source claim."
+    cases = (("short", f'Perens 氏 *"{short}"*', {short}),
+             ("400", f'Perens 氏 *"{long[:400]}"*', {long[:400].strip()}),
+             ("401", f'Perens 氏 *"{long[:401]}"*', {long[:401].strip()}),
+             ("long", f'Perens 氏 *"{long}"*', {long}),
+             ("wrapped", f'Perens 氏 *"{wrapped}"*', {long}),
+             ("neighbors", f'Perens 氏 *"{long}"* and *"{short}"*', {long, short}),
+             ("duplicate", f'Perens 氏 *"{long}"*\n\nPerens 氏 *"{long}"*', {long}),
+             ("plain emphasis", f'Perens 氏 *{long}*', set()),
+             ("broken paragraph", f'Perens 氏 *"{long}\n\n{short}"*', set()))
+    bad = []
+    for label, text, expected in cases:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "LICENSES/rounds").mkdir(parents=True)
+            (root / "LICENSES/source.md").write_text(text + "\n", encoding="utf-8")
+            (root / "LICENSES/rounds/source.txt").write_text(long + "\n" + short + "\n", encoding="utf-8")
+            found = collect_quotes(td)
+            if set(found) != expected:
+                bad.append(f"{label}: extracted quotations differ")
+                continue
+            if label == "duplicate" and len(found[long]) != 2:
+                bad.append("duplicate: distinct locations disappeared")
+                continue
+            if label == "long":
+                output = io.StringIO()
+                with patch.dict(os.environ, {"DOSSIER_EXTRA_SOURCES": ""}), \
+                        patch.object(sys.modules[__name__], "CACHE", str(root / "cache")), \
+                        patch.object(sys, "argv", [__file__, "--root", td]), \
+                        contextlib.redirect_stdout(output):
+                    code = main()
+                if code or "帰属つき英語の逐語引用: 1" not in output.getvalue() or "確認できた: 1   確認できない: 0" not in output.getvalue():
+                    bad.append("long: real CLI path did not verify the full quotation")
+    print(f"long-quotes self-test: {len(cases) - len(bad)} passed / {len(cases)}")
+    for problem in bad:
+        print(problem, file=sys.stderr)
+    return 1 if bad else 0
+
+
 def main():
     if sys.argv[1:] == ["--self-test-sources"]:
         import pathlib
@@ -760,6 +808,7 @@ def main():
     ap.add_argument("--fetch", action="store_true", help="不足月をアーカイブから取得する")
     ap.add_argument("--root", default=".")
     ap.add_argument("--self-test-source-dates", action="store_true")
+    ap.add_argument("--self-test-long-quotes", action="store_true")
     ap.add_argument("--record-entry", action="store_true", help="入口の引用を全 corpus に当てて manifest を更新する")
     ap.add_argument("--all-italics", action="store_true", help="人名の近傍に限らず、斜体の引用をすべて当てる")
     ap.add_argument("--summaries", action="store_true", help="「要約」と書いた語句が原文に逐語で在るかを当てる")
@@ -768,6 +817,8 @@ def main():
     args = ap.parse_args()
     if args.self_test_source_dates:
         return source_dates_selftest()
+    if args.self_test_long_quotes:
+        return long_quotes_selftest()
     if args.drafts:
         return drafts(args.root)
     if args.attribution:
