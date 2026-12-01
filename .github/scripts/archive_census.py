@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""OSI 両リストのアーカイブ全数から、スレッド単位の基準率を出す。
+"""OSI 両リストのアーカイブから、正規化した件名群ごとの通数を出す。
+
+同じ件名の通を全期間で束ね、1 通だけの群の割合を測る。差出人、返信先、時間の隔たりは
+集計に使わないため、自己再投稿や後年の別会話を区別せず、外部の返信の有無は測定しない。
 
 **CI には入れない** —— 外部フォーラムの定期取得は壊れやすい (CLAUDE.md §7)。
 手で走らせる道具で、キャッシュ先は `DOSSIER_ARCHIVE_CACHE` と同じ形の
@@ -78,12 +81,13 @@ def run(lst, lo=0, hi=9999):
     z = sum(1 for v in th.values() if v == 1)
     return months, msgs, len(th), z, (round(z/len(th)*100, 1) if th else 0)
 
-print("=== 対照: #109 の窓に当てる（#109 は 30 か月 / 439 通 / 68 スレッド / 22%）===")
+print("定義: 正規化した件名群の通数。1通だけの群の割合であり、外部の返信の有無は測定しない。自己再投稿・同件名の別会話を区別しない。")
+print("=== 対照: #109 の窓に当てる（#109 の旧ラベル: 30 か月 / 439 通 / 68 スレッド / 22%）===")
 print("  license-discuss 2024-2026:", run("license-discuss", 2024, 2026))
 print("\n=== 全数 ===")
 res = {}
 for lst in ("license-review", "license-discuss"):
     res[lst] = run(lst)
     mo, ms, t, z, r = res[lst]
-    print(f"  {lst:16} {mo} か月 / {ms} 通 / {t} スレッド / 返信ゼロ {z} = {r}%")
+    print(f"  {lst:16} {mo} か月 / {ms} 通 / {t} 件名群 / 1通だけ {z} = {r}%")
 print(json.dumps(res, ensure_ascii=False))
