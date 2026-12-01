@@ -184,7 +184,7 @@ cd が `submission-osd.md` の早見表の OSD 3 の行に「The second limb …
 | 用語の組 | *"What does it mean for a license to be "non-transferable and sublicensable"?"*（Berkus 氏 2025-02・MG-BY-OS） | 当たらない（ACD は *sublicensable, and transferable*） |
 | 慣用の前置き | *"the phrase "for the avoidance of doubt" is awkward and not really necessary"*（Berkus 氏 2025-07・MG-BY） | 当たらない（本文に無い） |
 | 読み方 | *"we should be confronted with the actual text and not with the intentions of the drafter, even if they might transpare"*（Piana 氏 2025-02・MGB） | 起草の意図の文（§2.5 の *"intending that others rely on it"* は法の要素なので別）を説明として残す理由にならない —— 縮約の側を支える |
-| 精確な語 | *"it is imperative that freedom of expression recedes in front of strict conditions or covenants (?) that can be parsed and described in an algorithm"*（Piana 氏 2025-12・CingXaero） | 条件を 1 つも持たないことは、この要求の極端な形である |
+| 精確な語 | *"it is imperative that freedom of expression recedes in front of strict conditions or covenants (?) that can be parsed and described in an algorithm"*（Piana 氏 2025-12・CingXaero） | 受領者に条件を課さないことだけでは、この要求を満たしたとは言えない。同氏は covenants も名指す。ACD-1.4 は §5・§8.6・§12.2 の約束を持ち、誰が何について約束するか、例外と許諾の範囲はなお精確に読める必要がある。無条件という設計と、本文の解析可能性は別に当てる |
 | 品質を見る権限 | *"use of appropriate and precise wording is a quality issue that can be taken into account"*（Piana 氏 2025-12） | B3・B13 の起草の質の側 |
 
 **読み。** 縮約の 4 つの型（§1.481）を崩す発言は無い。前文を外す判断は「OSD に反するから」ではなく「同じことを二度言うから」と述べるのが 4 人の発言に合う。貢献の条（10.4）は委員の中で割れており、短く持つ今の形を変える根拠は無い。
