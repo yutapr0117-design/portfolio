@@ -144,4 +144,5 @@ def tools489(draft_version: str) -> tuple:
         (["record_read.py", "--self-test-population"], r"population self-test: 5/5 passed"),
         (["record_read.py", "--self-test-dates"], r"date self-test: 13/13 passed"),
         (["_selftest_record_read_entry.py"], r"record entry self-test: [1-9]\d* / [1-9]\d* passed"),
+        (["_lib_quote_context.py", "--self-test"], r"quote context self-test: 12 / 12 passed"),
     )
