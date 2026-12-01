@@ -870,13 +870,7 @@ form, which leaves the licensor liable for these categories even where the law w
 stand better, at the cost of more liability for adopters elsewhere? The texts we rely on are in
 `rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt`.
 
-In the United Kingdom the question narrows. Sections 2 to 7 of the Unfair Contract Terms Act 1977 apply
-*"only to business liability"* (section 1(3)), so a Dedicator who applies ACD outside a business is
-not reached by them. Where a business applies it, section 2(1) forbids excluding liability *"for death or
-personal injury resulting from negligence"*, which the T82 exception already leaves standing, and section
-2(2) lets other negligence be excluded only *"in so far as the term or notice satisfies the requirement of
-reasonableness"* (`rounds/2026-11-16-ucta-1977-s1-s2-legislation-gov-uk-snapshot.txt`). Whether §14.1 is
-reasonable for a gratuitous grant is the open part.
+For England, Wales and Northern Ireland, the UCTA analysis must start with scope. Part I generally concerns business liability, but [Schedule 1 paragraph 1(c)](https://www.legislation.gov.uk/ukpga/1977/50/schedule/1) excludes contracts to the extent they concern creation, transfer or termination of intellectual-property rights or interests. Does that cover ACD’s grants, and which liabilities or other parts of a mixed transaction remain outside the exception? Only after that classification should section 2’s negligence restrictions be applied. Scotland has a separate Part II. For consumer contracts and notices, [section 2(4)](https://www.legislation.gov.uk/ukpga/1977/50/section/2) instead points to the Consumer Rights Act 2015: [section 61](https://www.legislation.gov.uk/ukpga/2015/15/section/61) includes qualifying notices, [section 62](https://www.legislation.gov.uk/ukpga/2015/15/section/62) tests fairness, and [section 65](https://www.legislation.gov.uk/ukpga/2015/15/section/65) restricts negligence exclusions. A public notice can therefore require review even without deciding that the public grant forms a contract. Is §14 effective under the regime that actually applies?
 
 In Japan the Consumer Contract Act reaches only a contract between a consumer and a business (Article
 2(3)), so an individual who applies ACD outside a business is not reached by it either. Where a business
