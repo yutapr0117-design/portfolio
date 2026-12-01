@@ -28,14 +28,16 @@
 人 (と、最終的には弁護士と審査者) が判断する。
 
 使い方:
-    python3 .github/scripts/measure_clause_overlap.py LICENSES/ACD-1.4-DRAFT.txt
-    python3 .github/scripts/measure_clause_overlap.py --min 8 LICENSES/ACD-1.4-DRAFT.txt
+    python3 .github/scripts/measure_clause_overlap.py LICENSES/ACD-1.5-DRAFT.txt
+    python3 .github/scripts/measure_clause_overlap.py --min 8 LICENSES/ACD-1.5-DRAFT.txt
     python3 .github/scripts/measure_clause_overlap.py --compare BEFORE.txt AFTER.txt
     python3 .github/scripts/measure_clause_overlap.py --guard TRIAL.txt   # 468u の目印が残っているか
     python3 .github/scripts/measure_clause_overlap.py --sentences DRAFT.txt [N]   # 作用の条の長い文 (上位 N)
     python3 .github/scripts/measure_clause_overlap.py --sync BEFORE.txt AFTER.txt   # 採る commit で直す場所
     python3 .github/scripts/measure_clause_overlap.py --it-subject DRAFT.txt   # 主語が条・文書の文の中の it / its
     python3 .github/scripts/measure_clause_overlap.py --uses DRAFT.txt Work "Computational Use"   # 定義語を使う条
+
+例の 1.5 は現在の作業草案。凍結後の -DRAFT.txt は本文への案内なので、確定版を測るなら ACD-1.4.txt を渡す。
 """
 from __future__ import annotations
 
