@@ -98,7 +98,10 @@ def effect_diff_gate(v: str, prev: str, draft: str) -> list[str]:
     p = ROOT / "LICENSES" / f"ACD-{v}-EFFECT-DIFF.md"
     if not p.exists():
         return [f"{p.name} が無い (候補と ACD-{prev} の 2 本だけを、ドシエを持たない読み手に読ませ、差を 1 件ずつ仕分けた記録)"]
-    m = STAMP.search(p.read_text(encoding="utf-8"))
+    stamps = list(STAMP.finditer(p.read_text(encoding="utf-8")))
+    if len(stamps) > 1:
+        return [f"{p.name}: multiple EFFECT-DIFF stamps; cannot identify the reviewed candidate"]
+    m = stamps[0] if stamps else None
     if not m:
         return [f"{p.name} に印 (<!-- EFFECT-DIFF: base=ACD-x.y commit=… body-sha256=… readers=N read-sha256=… reapplied=none|2.3,… "
                 "high=N unsorted=N -->) が無い"]
