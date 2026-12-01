@@ -61,7 +61,7 @@ OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0
                    r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)[^§.。|]{0,12}$")
 FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}|\bs\.\s?\d+\w*(?:\(\d+\))?|\d+\s*条(?:\s*\d+\s*項)?)\s*$")
 SELF = re.compile(r"^[^.。]{0,6}(?:above|below|of this (?:file|document|page)|上記|前述|後述|以下|この文書|本書)")
-VER = re.compile(r"ACD-1\.(\d)(?![\d.]\d)|(?<![\d.§\w-])1\.(\d)(?:\s*(?:to|〜|–|-|から)\s*1\.(\d))?(?=\s*(?:の|は|で|から|まで|では|draft|草案|'s|\)|,|、|・))")
+VER = re.compile(r"ACD-1\.(\d+)(?![\d.]?\d)|(?<![\d.§\w-])1\.(\d)(?:\s*(?:to|〜|–|-|から)\s*1\.(\d))?(?=\s*(?:の|は|で|から|まで|では|draft|草案|'s|\)|,|、|・))")
 TRIAL = re.compile(r"\bT\d{1,3}\b|earlier version|as adopted on|草案では|the draft|1\.5 draft")
 
 
