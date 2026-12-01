@@ -53,8 +53,8 @@ def messages(form: str) -> list[bytes]:
         if n == 1:
             body += ("\n>From quoted@example.invalid  Wed Jan  1 00:00:00 2020"
                      "\n From indented@example.invalid  Wed Jan  1 00:00:00 2020"
-                     "\nFrom unicode@example.invalid  Wed Jan  ١ 00:00:00 2020"
-                     "\nFrom unicode@example.invalid  ſun Jan  1 00:00:00 2020"
+                     "\nFrom unicode@example.invalid  Wed Jan  \u0661 00:00:00 2020"
+                     "\nFrom unicode@example.invalid  \u017fun Jan  1 00:00:00 2020"
                      "\nFrom this ordinary prose no message begins here.\nBODY-MARKER-ONE")
         text = (envelope + f"\nFrom: {local} at {domain} ({name})\n"
                 + f"Date: Wed, {n} Jan 2020 00:00:00 +0000\nSubject: {SUBJECT}\n"
@@ -96,13 +96,15 @@ def main() -> int:
             (licenses / "rounds/INVENTORY-2020-onward.md").write_text(
                 "| 日付 | venue | 相手 / 向き | 中身 |\n|---|---|---|---|\n", encoding="utf-8")
             (licenses / "ACD-1.0.against.md").write_text(
-                '# Synthetic fixture\n\nRosen 2020: *"' + QUOTE + '"*\n', encoding="utf-8")
+                '# Synthetic fixture\n\nRosen 氏 2020: *"' + QUOTE + '"*\n', encoding="utf-8")
             for stem in ("READ-THREADS", "THREAD-CANDIDATES"):
                 for suffix in ("", "-2010"):
                     (licenses / f"{stem}{suffix}.txt").write_text("# synthetic fixture\n", encoding="utf-8")
             parts = messages(form)
             archive = cache / "license-review-2020-January.txt"
             archive.write_bytes(b"".join(parts))
+            observed = licenses / "rounds/synthetic-observed.txt"
+            observed.write_bytes(b"Source: synthetic fixture\n\n----- begin verbatim -----\n" + b"".join(parts))
             subprocess.run(["git", "init", "-q", str(root)], check=True, capture_output=True)
             subprocess.run(["git", "add", "LICENSES"], cwd=root, check=True, capture_output=True)
             index_before = (root / ".git/index").read_bytes()
@@ -168,6 +170,11 @@ def main() -> int:
             got = json.loads(completed.stdout) if completed.returncode == 0 else []
             add("round-raw-bytes", completed, completed.returncode == 0
                 and got == [base64.b64encode(p).decode("ascii") for p in parts])
+
+            completed = run([str(scripts / "verify_dossier_quotations.py"), "--rounds", str(observed)])
+            add("saved-rounds", completed, completed.returncode == 0
+                and "rounds の通 3 件: 全文 3 / 切った 0" in completed.stdout
+                and "/ 一致しない 0" in completed.stdout)
     real_unchanged = real_before == protected(repo)
     passed = sum(row["passed"] for row in results)
     if args.json:
@@ -179,6 +186,10 @@ def main() -> int:
     for form in FORMS:
         group = [r for r in results if r["form"] == form]
         print(f"envelope {form}: {sum(r['passed'] for r in group)}/{len(group)} passed")
+    groups = [[r for r in results if r["form"] == form] for form in FORMS]
+    summary = ["M=" + "".join("1" if r["passed"] else "0" for r in groups[0])]
+    summary += [f"{label}={sum(r['passed'] for r in group)}" for label, group in zip("OXZSTCH", groups[1:])]
+    print("envelope groups: " + " ".join(summary))
     print(f"mbox envelope self-test: {passed}/{len(results)} passed; protected unchanged={real_unchanged}")
     return int(passed != len(results) or not real_unchanged)
 
