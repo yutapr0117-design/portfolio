@@ -815,7 +815,7 @@ to it, and the claim fails. Damages for the breach are secondary: §14.2 says th
 
 **Why we doubt it.** Read literally, "ARISING OUT OF THIS DEDICATION" includes a breach of the
 Dedication's own promises, so a recipient put to the cost of defending a suit the Dedicator
-promised not to bring may have no claim for that cost. GPL-3.0 §16 refers to liability for damages and introduces harms arising from use or inability to use the program with *"INCLUDING"*. It does not expressly carve out a licensor's own breach. The absence of ACD's phrase about this Dedication is a wording difference, not proof that GPL excludes every such breach from its limitation or that ACD always excludes more liability. That application remains a question for counsel ([FSF-published GPL text](https://gcc.gnu.org/onlinedocs/gcc-10.4.0/gccgo.pdf#page=14), section 16, printed page 11; checked 2026-11-30). Apache-2.0 §8 uses wording like ACD's on this point (*"arising as a result
+promised not to bring may have no claim for that cost. GPL-3.0 §16 refers to liability for damages and introduces harms arising from use or inability to use the program with *"INCLUDING"*. It does not expressly carve out a licensor's own breach. The absence of ACD's phrase about this Dedication is a wording difference, not proof that GPL excludes every such breach from its limitation or that ACD always excludes more liability. That application remains a question for counsel ([GPL-3.0, section 16, on gnu.org](https://www.gnu.org/licenses/gpl-3.0.txt); the comparison is another AI's, the author of PR 5218, which writes that it read the text on 2026-11-30; we hold the licence's header in `rounds/2026-11-18-gpl-3-0-header-spdx-snapshot.txt`, not section 16). Apache-2.0 §8 uses wording like ACD's on this point (*"arising as a result
 of this License or out of the use or inability to use the Work"*), so the wording has an approved
 precedent, but Apache-2.0 gives no covenant for it to reach, and it excepts what applicable law
 requires, naming *"deliberate and grossly negligent acts"*. We found this by setting §14.1 beside
@@ -824,7 +824,10 @@ the covenants, which share no term with it (`ACD-1.4-CHANGELIST.md`, the pre-fin
 **ACD-1.4 answers this part (trials T83 and T88).** §14.2 now ends *"Section 14 does not limit the
 Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in Section 2.5,
 5, 8.6, or 12.2"*. For a recipient put to the cost of a suit the Dedicator promised not to bring, §14 no longer takes
-that claim away; whether the claim exists is for the law (and for a later recipient, §5.3 applies only to the extent a jurisdiction gives effect to such reliance). The exception is framed around asserting a claim or exercising a right in breach of a listed covenant; it does not require a lawsuit. Merely presenting terms and later asserting or exercising them are different acts. Whether a particular demand or other step falls within that wording, and what remedy follows, remains a question for counsel. What stays open also includes (b) below and the questions about the T82 exception.
+that claim away; whether the claim exists is for the law (and for a later recipient, §5.3 applies only to the extent a jurisdiction gives effect to such reliance). The exception asks whether the Dedicator asserted a claim or exercised a right in breach of a listed
+covenant; it does not name filing a suit as a requirement. For terms imposed under §5.2(b), whether a demand
+or another act outside court satisfies that test, and whether any liability arises, remain questions under
+the covenant and the applicable law. The questions in (b) below and about the T82 exception also remain open.
 
 (b) A second question about the same clause concerns whom it protects. §1.4 defines the Dedicator
 *"to the extent that person or entity holds or may hold Covered Rights, Moral Rights, or patent claims
