@@ -808,7 +808,7 @@ but rather are proprietary by default**"*（Berne 以降、著作権は創作と
 |---|---|---|
 | −1 | **13** | Perens / Ingo / Piana / Sherrill / Swiger（*"for now"*）/ Fontana / Wielaard / Evans / Berkus / DiBona / Markham / Zumbrunn / Scott |
 | +1 | **8** | Cowan / Tzeng / Glaser / Rosen / Perrin / Wilson / Terekhov / Boettiger |
-| 条件つき | **1** | Nelson（*"+1 or -1 if we also deprecate any license without an explicit patent grant"*）|
+| 条件つき | **1** | Nelson（[*"+1 or -1 if we also deprecate any license without an explicit patent grant"*](rounds/2012-03-license-review-cc0-straw-poll-observed-1of2.txt#L232-L234)（Nelson 氏の反対票には、明示の特許許諾を欠く他のライセンスも廃止予定扱いにするなら、という条件が付く。CC0 単独への無条件の反対票には算入できない））|
 
 残る 3 通は Fogel 氏の 2 通と Swiger 氏の返信で、票ではない。
 
