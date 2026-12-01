@@ -368,7 +368,8 @@ the file itself says they are not part of the Dedication and that a copy may lea
 derived from the pinned file:
 
 ```sh
-shasum -a 256 <the attachment>
+# Save the attachment as ACD-1.4-attachment.txt, preserving its original bytes.
+shasum -a 256 ./ACD-1.4-attachment.txt
 # expect ce76f3ab337c367741a6a1cea237657d371a3a193b43aa9fd2d34fdcfa8b962f
 curl -s https://yutapr0117-design.github.io/portfolio/LICENSES/FROZEN.md \
   | grep -E '^[0-9a-f]{64}  LICENSES/ACD-1\.4\.txt$'
