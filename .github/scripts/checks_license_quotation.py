@@ -196,6 +196,11 @@ def run(ctx):
         #   書いた表を 1.1 の地図で照らして誤検出した (AUDIT-LEDGER の表・2026-11-16)
         _verrx470 = re.compile(r"(?<![\d.§])(?:ACD-1\.([1-9])(?![\d\-])|1\.([1-9])\s*(?:草案|draft)|version 1\.([1-9])(?!\d))")
 
+        # 読み合わせ表と同じ列・範囲の文法で、中間の条と § 表記の列も文脈へ含める。
+        # import は run 内: paraphrase_sheet はこの module の公開面一覧を使う。
+        from paraphrase_sheet import REF as _range470, reference_numbers as _numbers470
+        _known470 = {k: "" for cm in _vers470.values() for k in cm}
+
         _sec470 = re.compile(r"\u00a7\s?(\d{1,2}(?:\.\d{1,2})?)(?![0-9a-zA-Z.])")
         # 英語の綴り「Section 4.3」「Sections 4.3 and 6.5」も段落が挙げる条番号に数える (2026-12-01・7f の観測): § の形しか数えないと、
         #   "Section 4.3 excludes …" と §4.3 の語を引いた段落は候補 0 で黙って通り、別の主張の「§6.5」を 1 つ書くとそれだけが候補になって
@@ -223,6 +228,10 @@ def run(ctx):
                 #   *"…"* は中に "the Work" のような二重引用符を持つので、_q470 ([^"]) では外れない —— *"…"* の塊ごと外す
                 _noq470 = _q470.sub(" ", re.sub(r'\*".*?"\*', " ", _txt470, flags=re.S))
                 _refs470 |= {_n for _m in _secw470.finditer(_noq470) for _n in re.findall(r"\d{1,2}(?:\.\d{1,2})?", _m.group(1))}
+                # 既存の未定義参照は残す。範囲の既知条だけで置き換えると Section 99.1 が
+                # 候補 0 に消え、誤帰属を検査しなくなる。小項は従来どおり親条で帰属を見る。
+                _refs470 |= {n.split("(", 1)[0] for m in _range470.finditer(_noq470)
+                             for n in _numbers470(m, _known470)}
                 if not _refs470:
                     continue
                 # 版を名に持つ作業の文書 (ACD-1.4-…-TRIAL・CHANGELIST など) は自分の節にも § を振る (§14.22) ので、条の番号と

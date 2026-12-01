@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_quotation.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-14
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / .github/scripts/verify_dossier_quotations.py (外部 source 側の道具) / LICENSES/AUDIT-LEDGER.md
 ---
 
@@ -41,6 +41,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 **どれも E14 と同じ形である** —— 条項を指す矢印が、指した先に無いものを述べる。
 
 ## How
+
+Check 470 は `paraphrase_sheet` と同じ参照文法で範囲の中間条と列の各項を文脈へ含める。引用中の参照は拡張せず、未定義参照も候補から消さない。Check 489 側の `attribution_range_selftest_errors()` は実 Check の範囲・列・誤帰属を検査する。
 
 1. `LICENSES/ACD-1.0.txt` から条項本文を切り出す。**境界は行頭 2 空白**で決まる（本文は 7 空白
    の字下げなので、折り返し行が `8.3 rejects…` で始まっても条項見出しには見えない）。
