@@ -37,7 +37,7 @@ if sys.version_info < (3, 10):
 ROOT = Path(__file__).resolve().parents[2]
 RULE = "-" * 80
 STAMP = re.compile(r"<!-- EFFECT-DIFF: base=ACD-(?P<base>\d+\.\d+) commit=(?P<commit>[0-9a-f]{7,40}) body-sha256=(?P<body>[0-9a-f]{64}) "
-                   r"readers=(?P<readers>\d+) read-sha256=(?P<read>[0-9a-f]{64}) reapplied=(?P<re>none|[\d.,]+) high=(?P<high>\d+) "
+                   r"readers=(?P<readers>\d+) read-sha256=(?P<read>[0-9a-f]{64}) reapplied=(?P<re>none|\d+\.\d+(?:,\d+\.\d+)*) high=(?P<high>\d+) "
                    r"unsorted=(?P<unsorted>\d+) -->")
 REV_IN_ROW = re.compile(r"本文 `?([0-9a-f]{7,40})`?")
 
