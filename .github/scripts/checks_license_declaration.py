@@ -320,7 +320,24 @@ def readme_license_problems(text, identifier, relative):
     for language, values in declarations.items():
         if not values or set(values) != {identifier}:
             problems.append(f"README の {language} の宣言が {values or '読めない'} / 適用版 {identifier}")
-    links = re.findall(r'(?<![!\\])\[[^\]\n]+\]\(([^\s)]+)\)', live)
+    spans, offset = [], 0
+    for part in re.split(r"(\n[ \t]*\n)", live):
+        ticks, i = list(re.finditer(r"`+", part)), 0
+        while i < len(ticks):
+            opening = ticks[i]
+            before = part[:opening.start()]
+            if (len(before) - len(before.rstrip("\\"))) % 2:
+                i += 1
+                continue
+            end = next((j for j in range(i + 1, len(ticks)) if len(ticks[j][0]) == len(opening[0])), None)
+            if end is None:
+                i += 1
+            else:
+                spans.append((offset + opening.start(), offset + ticks[end].end()))
+                i = end + 1
+        offset += len(part)
+    matches = re.finditer(r'(?<![!\\])\[[^\]\n]+\]\(([^\s)]+)\)', live)
+    links = [match[1] for match in matches if not any(start <= match.start() < end for start, end in spans)]
     links = [link.removeprefix("./") for link in links]
     if relative not in links:
         problems.append(f"README に適用版の本文 {relative} への表示されるリンクが無い")
@@ -359,6 +376,9 @@ def readme_license_selftest_errors():
         ("inert-stale-comment", valid + "<!--\n" + valid.replace("1.4", "1.3") + "-->", True),
         ("inert-stale-fence", valid + "\n~~~\n" + valid.replace("1.4", "1.3") + "~~~\n", True),
         ("only-url-text", english + japanese + "LICENSES/ACD-1.4.txt\n", False),
+        ("inline-code-link", english + japanese + "`[text](LICENSES/ACD-1.4.txt)`\n", False),
+        ("double-code-link", english + japanese + "``[te`xt](LICENSES/ACD-1.4.txt)``\n", False),
+        ("escaped-backtick", english + japanese + "\\` literal marker\n" + link, True),
         ("escaped-link", english + japanese + link.replace("[", "\\[", 1), False),
     ]
     failures = []
