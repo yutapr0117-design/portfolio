@@ -1,0 +1,20 @@
+Source: https://www.cafc.uscourts.gov/opinions-orders/08-1430.pdf
+Law: TransCore, LP v. Electronic Transaction Consultants Corp., 563 F.3d 1271 (Fed. Cir. 2009), No. 2008-1430
+Articles: pp. 2, 6-9 (1 sections below; 6 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-12-01 03:41 UTC by portfolio-657c, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 6b8e24e08b9718ecf233c9d8e6128814b8583920ec4f422771bfad0d406ad621 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.2, 8.1, 8.4, 8.6 (ACD-1.5 draft Sections 2.3, 2.4, 2.5, 2.7, 7.1)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== TransCore, LP v. Electronic Transaction Consultants Corp., 563 F.3d 1271 (Fed. Cir. 2009), No. 2008-1430, slip opinion pp. 2, 6-9 (covenant not to sue; authorization; exhaustion) =====
+"Because we agree with the district court and find that Mark IV's sales were authorized and exhausted TransCore's patent rights, thus barring TransCore's claims against ETC, we affirm."
+"The question for this court is whether an unconditional covenant not to sue authorizes sales by the covenantee for purposes of patent exhaustion. We hold that it does."
+"a non-exclusive patent license is equivalent to a covenant not to sue"
+"As a threshold matter, a patent license agreement is in essence nothing more than a promise by the licensor not to sue the licensee."
+"The real question, then, is not whether an agreement is framed in terms of a 'covenant not to sue' or a 'license.' That difference is only one of form, not substance—both are properly viewed as 'authorizations.' Rather, the pertinent question here is not whether but what the TransCore–Mark IV settlement agreement authorizes."
+"As a result, the district court correctly found that Mark IV's sales to ISTHA were authorized and that TransCore's patent rights are exhausted."
+(Note) Extracted locally from the court's PDF with pdf_text.py (repo); the extraction splits some words with stray spaces (e.g. "pr oducts"), which were joined here. Page numbers are those of the slip opinion. The passage "a non-exclusive patent license is equivalent to a covenant not to sue" is the court's own paraphrase, immediately followed by a block quotation from Spindelfabrik Suessen-Schurr v. Schubert & Salzer, 829 F.2d 1075 (Fed. Cir. 1987), of which the second verbatim line above is the first sentence.
