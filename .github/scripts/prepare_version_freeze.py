@@ -589,169 +589,6 @@ def report(version: str) -> int:
     return 0
 
 
-def _month_404_recently(lst: str, d, today) -> bool:
-    """日次の取得 (fetch_osi_watch.py・~/osi-fetch/watch/<日付>/summary.json) が 3 日以内に、そのリストの今月を HTTP 404 と
-    記録したか。pipermail は月の最初の投稿が来るまで月のページを作らない (2026-11-16: 両リストとも 11 月は 16 日間 404)。"""
-    import datetime
-    import json
-    root = Path.home() / "osi-fetch" / "watch"
-    for k in range(4):
-        s = root / (today - datetime.timedelta(days=k)).isoformat() / "summary.json"
-        if s.exists():
-            observed = json.loads(s.read_text(encoding="utf-8")).get(f"license-{lst}_{d.strftime('%Y-%B')}.txt")
-            if observed == "HTTP 404":
-                return True
-            # fetch_osi_watch.summarize は取得成功した月次本文をsha256の先頭8桁で記録する。
-            # より新しい本文が在るなら、それ以前の404を「今月は投稿なし」の根拠に使わない。
-            if isinstance(observed, str) and re.fullmatch(r"[0-9a-f]{8}", observed):
-                return False
-    return False
-
-
-def month404_history_selftest_errors() -> list[str]:
-    """新しい取得成功が古い404を失効させること。取得自体は行わない。"""
-    import datetime
-    import tempfile
-    from unittest.mock import patch
-    today = datetime.date(2026, 11, 30)
-    cases = (("missing", [], False), ("recent-404", [(0, "HTTP 404")], True),
-             ("success-after-404", [(0, "a1b2c3d4"), (1, "HTTP 404")], False),
-             ("404-after-success", [(0, "HTTP 404"), (1, "a1b2c3d4")], True),
-             ("unknown-after-404", [(0, "取得失敗 OSError"), (1, "HTTP 404")], True),
-             ("expired-404", [(4, "HTTP 404")], False))
-    bad = []
-    for name, observations, expected in cases:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            for days_ago, value in observations:
-                summary = root / "osi-fetch/watch" / (today - datetime.timedelta(days=days_ago)).isoformat() / "summary.json"
-                summary.parent.mkdir(parents=True)
-                summary.write_text(json.dumps({"license-review_2026-November.txt": value,
-                                               "license-discuss_2026-November.txt": "HTTP 404"}), encoding="utf-8")
-            with patch.object(Path, "home", return_value=root):
-                got = _month_404_recently("review", today, today)
-            if got != expected:
-                bad.append(f"month404 history self-test {name}: {got} != {expected}")
-    return bad
-
-
-def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
-    """census の写しが提出の日に新しいか (6c の逆側「未読 0 は写しの上の数」を手順でなく止めにする・2026-11-16)。
-
-    先月の両リストは月が終わった後に取ったもの、今月の両リストは 3 日以内に取ったものが写しに在ること。今月の初め 3 日は、
-    投稿が無いと月の file が無い (404) ので今月を求めない。それより後でも、日次の取得が 3 日以内に今月を 404 と記録して
-    いれば、投稿が無いとして満たす (_month_404_recently)。写しが無い機械では「写しが無い」と止まる。
-    """
-    import datetime
-    import os
-    from fetch_osi_watch import JST
-    # 取得側が月と summary.json の日別 dir を JST で作る。同じ暦で取得日も照らす。
-    today = today or datetime.datetime.now(JST).date()
-    cache = Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", Path.home() / "osi-archive-cache"))
-    if not cache.is_dir():
-        return [f"census の写し {cache} が無い (未読 0 を確かめられない)"]
-    first = today.replace(day=1)
-    prev = first - datetime.timedelta(days=1)
-    out = []
-    for lst in ("review", "discuss"):
-        for d, need_after in ((prev, first), (today, today - datetime.timedelta(days=3))):
-            if d is today and today.day <= 3:
-                continue
-            f = cache / f"license-{lst}-{d.strftime('%Y-%B')}.txt"
-            got = datetime.datetime.fromtimestamp(f.stat().st_mtime, JST).date() if f.exists() else None
-            if got is None and d is today and _month_404_recently(lst, d, today):
-                continue  # 今月はまだ投稿が無い (日次の取得が 3 日以内に 404 と記録した)。置く物が無いのは古さではない
-            if got is None or got < need_after:
-                out.append(f"写しの {f.name} が{'無い' if got is None else f' {got} の取得で古い'} —— "
-                           "fetch_osi_watch.py --to-cache で取り直し、census を --pin で回し直して未読を確かめる")
-    return out
-
-
-def gate_6b(today: "datetime.date | None" = None) -> list[str]:
-    """段 6b (OSI-APPROVAL-PLAN.md §4・SUBMISSION-MATERIALS §0 の 0b): 出す版を license-discuss に少なくとも 30 日置いてから確定する。
-
-    投稿の日は、草案の冒頭の節 "Changes since the version posted on <YYYY-MM-DD>" が記録する (50 と 1c の合意・2026-11-15)。
-    日付は公開アーカイブに届いた日で、同じ節にその通の URL (license-discuss の pipermail・日付と同じ月) が要る (2026-11-16)。
-    拒否の道: 同じ節に "Posting rejected by moderation on <日付>" と rounds/ の stub の path が在れば、stub の実在と在庫、
-    FROZEN.md の <!-- STAGE-6B-DECISION: <日付> proceed … --> (拒否より後) を見て通す (段 6b の (3)・50 の提案)。
-    その節が無ければ、窓はまだ始まっていない。根拠は Chestek 氏 2026-01-23 の "at least 30 days for feedback on
-    license-discuss before submitting to license-review"。**逆側** (段 6b の行と同じ): 規則ではなく 1 人の助言で、30 日置いても
-    議論が来る保証は無い。届いたかは公開アーカイブで確かめる (ゲート 10) —— この関数は日付しか見ない。
-    """
-    import datetime
-    today = today or datetime.date.today()
-    from _lib_draft_counts import with_changes
-    head = with_changes(working_draft()).split(RULE, 1)[0]
-    anchor = "Changes since the version posted on "
-    records = list(re.finditer(re.escape(anchor) + r"(\d{4}-\d{2}-\d{2})(?=:|\s|$)", head))
-    if head.count(anchor) != len(records):
-        return ["段 6b: 投稿の記録に YYYY-MM-DD の日付が無いものがある —— 古い記録で代用しない"]
-    if not records:
-        return ["段 6b: 出す版を license-discuss に出した記録が草案の冒頭に無い (\"Changes since the version posted on <日付>\")"
-                " —— 30 日の窓が始まっていない。投稿はオーナーが自分の言葉で書く (B14)"]
-    for record in records:
-        try:
-            datetime.date.fromisoformat(record.group(1))
-        except ValueError:
-            return [f"段 6b: 投稿の日 {record.group(1)} が実在しない —— 古い記録で代用しない"]
-    latest = max(record.group(1) for record in records)
-    selected = [record for record in records if record.group(1) == latest]
-    if len(selected) != 1:
-        return [f"段 6b: 最新の投稿の日 {latest} の記録が複数あり、根拠の節を一意に選べない"]
-    m = selected[0]
-    # 日付は投稿が公開アーカイブに届いた日で、同じ節にその通の URL を置く (50 の提案・2026-11-16): moderation で拒否された投稿は
-    #   届いていないので、日付だけでは窓を数えられない。照らすのは URL の形と月の一致だけで、届いたことはゲート 10 で人が確かめる
-    end = min((record.start() for record in records if record.start() > m.start()), default=len(head))
-    sec = head[m.start():end]  # 後ろの別の投稿の URL や拒否記録を借りない
-    nxt = re.search(r"\n\s*\n\s*[*-] |\n\S", sec[1:])
-    sec = sec[: nxt.start() + 1] if nxt else sec
-    d = datetime.date.fromisoformat(m.group(1))
-    rej = re.search(r"Posting rejected by moderation on (\d{4}-\d{2}-\d{2})", sec)
-    if rej:
-        # 拒否の道 (段 6b の (3)・50 の提案・2026-11-16): 拒否された投稿は届いていないので 30 日は数えない。拒否の stub
-        #   (B14 の off-list の stub と同じ形・本文を置かない) が rounds/ に実在して在庫に載り、FROZEN.md の
-        #   STAGE-6B-DECISION marker が拒否の日より後に「proceed」と決めていれば通す。判断が記録に残ることが条件
-        from submission_gate import rejection_problems
-        stub = re.search(r"(LICENSES/rounds/[\w.\-]+\.txt)", sec)
-        bad = rejection_problems(rej.group(1), stub.group(1) if stub else None,
-                                 (L / "FROZEN.md").read_text(encoding="utf-8"), today)
-        return [f"段 6b (拒否の道): {x}" for x in bad]
-    u = re.search(r"https://lists\.opensource\.org/pipermail/license-discuss_lists\.opensource\.org/(\d{4}-[A-Z][a-z]+)/\d+\.html", sec)
-    if not u:
-        return [f"段 6b: {m.group(1)} の投稿の公開アーカイブの URL が同じ節に無い (届いた記録が無い・ゲート 10) —— 窓は始まらない"]
-    if u.group(1) != d.strftime("%Y-%B"):
-        return [f"段 6b: 投稿の日 {m.group(1)} と公開アーカイブの URL の月 {u.group(1)} が合わない"]
-    left = (d + datetime.timedelta(days=30) - today).days
-    return [f"段 6b: {m.group(1)} に届いた版の 30 日の窓が、あと {left} 日残っている"] if left > 0 else []
-
-
-def gate_6c() -> list[str]:
-    """提出のゲート 6c (REVISION-PROTOCOL.md §3.6・SUBMISSION-MATERIALS §0 の 0a): 未読が 0 で、読んだ節がすべて反映されている。
-
-    オーナーの前提 (2026-11-15)「OSI スレッドに未読が有り、未反映で本申請なんて出せないでしょ。全て読んで反映してこそ、
-    出せるクオリティになるはずです。」。確定 (この道具) は提出する版を作る手順なので、満たさなければ止まる。数え方は
-    Check 498 (h) と Check 501 / 501b と同じ関数。**逆側** (6c の行と同じ): census の候補の外は未読 0 に入らない。
-    """
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from _lib_dossier import BACKFILL_PENDING, backfill_table_misses, reflect_field_misses
-    from census_decision_statements import candidate_rows, read_rows, reading_inventory_problems
-    out = reading_inventory_problems(L)
-    if out:
-        return [f"ゲート 6c の一覧を検証できない: {problem}" for problem in out]
-    cand = {(k, d) for k, d, _t in candidate_rows(L)}
-    read = {(k, d) for k, d, _t in read_rows(L)} & cand
-    if len(cand) - len(read):
-        out.append(f"未読のスレッドが {len(cand) - len(read)} 本ある (候補 {len(cand)} 本のうち {len(read)} 本を読んだ)")
-    _n, bad, pending = reflect_field_misses(L)
-    if bad or pending:
-        out.append(f"§1.242 以降の節の反映の欄が欠けるか未定: {len(bad)} 件・未定 {len(pending)} 件")
-    out += archive_cache_staleness()
-    _n, bad_b, missing = backfill_table_misses(L)
-    if bad_b or missing or BACKFILL_PENDING:
-        out.append(f"古い節の反映: 表の誤り {len(bad_b)} 件・反映の無い節 {len(missing)} 件・未定の行 {len(BACKFILL_PENDING)} 件")
-    return out
-
-
 def freeze_date(value: str) -> str:
     """凍結記録へ書く日付を、実在する YYYY-MM-DD に限る。
 
@@ -1005,6 +842,34 @@ def orphan_mutations() -> None:
               "退役させた Check の面に mutation が残るか (Check 479c / 479d) も確かめる:")
         for n in names:
             print(f"  - {n}")
+
+
+
+# 門と写しの鮮度は _lib_freeze_gates.py に分けた（2026-12-01・Check 365 の 1,000 行）。この file の名を使うので、
+# 定義を全部終えたここで import して再 export する（上で import すると循環する）。
+# 名の再 export は薄い包み紙で行う —— `from _lib_freeze_gates import gate_6c` の形だと、_lib_freeze_gates を先に import した
+# とき (それが本体を import し、本体の末尾がまだ名の無い _lib_freeze_gates から import する) に循環で落ちる (12-01 実測)。
+import _lib_freeze_gates as _gates  # noqa: E402
+
+
+def _month_404_recently(*args, **kwargs):
+    return _gates._month_404_recently(*args, **kwargs)
+
+
+def month404_history_selftest_errors(*args, **kwargs):
+    return _gates.month404_history_selftest_errors(*args, **kwargs)
+
+
+def archive_cache_staleness(*args, **kwargs):
+    return _gates.archive_cache_staleness(*args, **kwargs)
+
+
+def gate_6b(*args, **kwargs):
+    return _gates.gate_6b(*args, **kwargs)
+
+
+def gate_6c(*args, **kwargs):
+    return _gates.gate_6c(*args, **kwargs)
 
 
 
