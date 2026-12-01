@@ -378,6 +378,8 @@ workflow は 1 件ずつ 1 文足す案（計 +56 語）を出したが、§16.2
 
 **T32 §16.2（+9 語）**: Hugging Face の一覧に ACD は無く、*license: other* と *license_name* で書く（`gap-measurements.md` §1.151）。慣行どおり小文字の *acd-1.4* と書くと、*the identifier "ACD-1.4"* に当たるかが決まらない。*"The identifiers named above match without regard to case."* SPDX も識別子の照合で大小を区別しない。*"Section 16 matches identifiers …"* として §16.4 まで効かせると、*contains "ACD-"* が無関係な識別子の一部（*LicenseRef-Abacd-3* の *acd-3*）まで縛るので（bb の反例）、§16.2 が名指す識別子に限った。
 
+**2026-11-30 の根拠訂正（T32 の採用記録は保持）**: 上の「SPDX も識別子の照合で大小を区別しない」は、`LicenseRef-` の接頭辞まで一律に読めるため不正確である。[SPDX 3.0.1 Annex B](https://spdx.github.io/spdx-spec/v3.0.1/annexes/spdx-license-expressions/#case-sensitivity) は接頭辞を区別し、後半のみ大小非区別とする。ACD §16.2 の通知の読みと、特定の SPDX 仕様に従う式の構文とは分ける。現在の逐条 §16.2 に有効・無効な例と、全体を大小非区別とする 3.1-dev との版の違いを示した。この訂正は T32 の採用や凍結本文を変更しない。
+
 **T33 §6.4（+3 語）**: §6.4 の後半 *"You owe nothing in respect of any of them"* には範囲の語が無いので、§5 の外に出しても、Dedicator 自身の推論 API の出力（重みを動かした結果なので *output resulting from Computational Use of the Work*）に付けた条件に *You owe nothing* が立つと読めた（bb の指摘）。前半の *under this Dedication* と同じ範囲にそろえ、*"You owe nothing under this Dedication in respect of any of them"* にした。最初の読み（§14 の 1 回目）で、*You owe nothing* の範囲の無さは「§8.4 の文と §6.5 で閉じる」として退いていたが、それは特許と合意した料金についての反証で、別に置いた契約の条件の場面は見ていなかった。
 
 **逆側**: T30 で、Dedicator 自身のサービスが出す出力に Dedicator が課す条件は §5 の外に出る。Dedicator が別に出す素材と同じ扱いである。bb は、API の AUP の出力条項を Dedicator が強制できない方が「Work の使用に条件を付けない」の筋に合うと考えたが、25 は、公開した重み（Work）の使用が無条件のまま残り、サービスは Work とは別の提供なので、強制できる側を採った。本文の上でこれを通すには T33 の §6.4 の範囲が要る。法律家に確かめる点として、問 5 の範囲に関わる。§8.4 の特許の許諾は Dedicator 自身の M にも及ぶ（*"any model … resulting from Computational Use"*）が、M の著作権が残れば複製は止められるので害は小さい。

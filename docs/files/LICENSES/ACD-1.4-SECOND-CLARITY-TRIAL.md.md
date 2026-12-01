@@ -26,6 +26,7 @@ canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4.txt / LICENS
 
 - 凍結版（1.0〜1.3）には触れない。この file は草案を上書きしない。
 - 語数の削減・CI の成功・文書の追加を、承認の見込みが上がったことと扱わない。
+- §14.13 の T32 採用記録は保持し、SPDX の大小規則の一般化には後日付の根拠訂正を添える。ACD の通知の効力と SPDX 式の構文を同一視しない。
 
 ## Change impact
 
