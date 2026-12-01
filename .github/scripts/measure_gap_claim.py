@@ -208,7 +208,7 @@ def main() -> int:
         print(f"  {term:22} {len(found):3d}  {why}" + (f"  {found}" if verbose and found else ""))
     print(f"  {'output near patent':22} {len(near_patent_output):3d}  §8.4 (a patent grant reaching models or outputs)"
           + (f"  {near_patent_output}" if verbose and near_patent_output else ""))
-    print("\nWords that approved texts also use, sorted by direction (machine-sorted candidates; read the sentences with --verbose):")
+    print("\nWords in the selected corpus, sorted by direction (machine-sorted candidates; read the sentences with --verbose):")
     for fam, _rx, clause, dirs in DIRECTED:
         by = directed.get(fam, {})
         ids = {lid for v in by.values() for lid, _s in v}
