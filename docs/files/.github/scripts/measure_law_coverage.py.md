@@ -21,9 +21,11 @@ canonical-ref: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md §18 (頼っている法�
 
 写しが当たる条は、ヘッダの `Applied to: … Sections …`（add_law_snapshot.py の形）か、§18 の行と jurisdictions*.md の段がその写しの名を
 引く所の §x.y から取る。法令・判例の写しは Source の URL の出所（gesetze-im-internet・legislation.gov.uk・e-Gov・Legifrance・Cornell LII・
-EUR-Lex・WIPO・判例の公開元）で見分け、OSI の頁などは「当たっていない写し」に数えない。
+EUR-Lex・WIPO・オーストラリア連邦法令サイト・日本の裁判所・米国連邦裁判所など）で見分け、OSI の頁などは「当たっていない写し」に数えない。
 
 ## Constraints
+
+URL の一致は法源候補の分類であり、法的権威や写しの正確さを認定するものではない。`python3 -m doctest .github/scripts/measure_law_coverage.py` で判定の対照を再実行できる。
 
 「未取得」の句は、取った写しで行を直したかを語で見るだけで、行が名指す法令と写しの中身の一致は見ない。読み（その法源が命題を支えるか）は人が書く。
 
