@@ -410,7 +410,7 @@
 2007-08-10	For Approval: Microsoft Community License
 2007-08-10	For Approval: Microsoft Permissive License
 2007-08-16	Question about the GPL v3
-2007-08-21	MS-PL/GPL compatibility,
+2007-08-21	MS-PL/GPL compatibility
 2007-08-22	Groklaw's OSI item
 2007-08-24	(OT) - Major Blow to Copyleft Theory
 2007-09-03	Noise filter,
