@@ -298,6 +298,10 @@ def main(argv: list[str]) -> int:
         to = (to_v, clauses(src2.read_text(encoding="utf-8")), load_map(version, to_v))
     files = named or (sorted({p for g in (*_OUTWARD470B, "ADOPTING.md", "ACD-OSI-BOTTLENECKS*.md") for p in L.glob(g)})
                       + [ROOT / x for x in PUBLIC if (ROOT / x).exists()])
+    for path in files:
+        if not path.is_file():
+            print(f"Input document is missing or not a file: {path}", file=sys.stderr)
+            return 2
     if out:
         out.mkdir(parents=True, exist_ok=True)
     total = 0
