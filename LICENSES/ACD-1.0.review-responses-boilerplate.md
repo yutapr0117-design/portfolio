@@ -350,10 +350,16 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 > my position and its limits rather than assert an answer.
 >
 > **Can copyright be abandoned in Japan?** The Copyright Act does not provide an
-> abandonment procedure, and the position is not settled in the way that, say,
-> the US position on dedication is. This is precisely why Section 4 does not wait
-> for Section 3 to fail: if abandonment is ineffective here, an ordinary licence
-> grant is still on the page.
+> abandonment procedure, and this dossier has not established the effectiveness
+> of Section 3 there. We have not established that ACD's surrender is effective
+> in the United States either. The US Copyright Office does record documents
+> purporting to abandon copyright, but [Compendium §2311](https://www.copyright.gov/comp3/docs/compendium.pdf)
+> says it offers no opinion on their legal effect. Recordation is therefore not
+> proof of effective abandonment. The contrary views and limits of the record
+> we hold are in `ACD-1.0.jurisdictions.md` §5d; they do not settle US law in
+> either direction. Section 4 does not wait for Section 3 to fail: if abandonment
+> is ineffective, an independent licence grant is still on the page. Whether
+> that grant is effective also requires its own legal analysis.
 >
 > **Moral rights.** Article 59 makes them personal to the author and not
 > transferable, and the prevailing view is that they cannot be waived outright.
