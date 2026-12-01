@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_submission.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-26
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / docs/architecture/check-repository-consistency-map.md (全 Check の一覧) / docs/architecture/total-check-runbook.md §9 (総数の権威)
 ---
 
@@ -40,6 +40,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / doc
 - 移動は**逐語**で、条文ロジックは 1 バイトも変えていない
 
 ## Constraints
+
+- Check 472i は `_lib_reviewer_languages.file_entries` で入口の 2 表の File 欄を読み、複数リンクの末尾も言語の照合へ含める。説明欄のリンクは追加対象にせず、見出し・区切り・コード例は数えない。空の言語欄や参照先の欠落を、他の行が下限を満たすことで見逃さない。English / Japanese の 30% と Mixed の 10〜90% の閾値は維持する。File 欄の 10 対照を同じ Check で実行する。
 
 - **`# ── N.` の section header と docstring inventory の bijection は Check 45 が強制する。**
   片方だけ動かすと RED
