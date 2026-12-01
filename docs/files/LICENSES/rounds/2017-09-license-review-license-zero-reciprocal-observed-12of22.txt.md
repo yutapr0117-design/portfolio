@@ -26,6 +26,8 @@ Luis Villa 氏（元理事）*"**OSI approval is a political game, not an actual
 John Cowan 氏 *"The OSI approves OSD-conforming licenses **only if it believes that they further
 the goals of OSI**."*（#248）
 
+Berkus 氏が最初のプロジェクトを尋ねた理由は、使い方を具体的に理解することと、利用を確認できることだった。ACD でも、特定の作品に対する適用通知を示す証拠と、その利用者が実際にどの許諾を必要とするかを示す説明を分けて提示できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2017-09-license-review-license-zero-reciprocal-observed-12of22.txt#L23-L27) · [ACD-1.4 §16.1](../../../../LICENSES/ACD-1.4.txt#L635)
+
 ## How
 
 `https://lists.opensource.org/pipermail/license-{review,discuss}_lists.opensource.org/`
