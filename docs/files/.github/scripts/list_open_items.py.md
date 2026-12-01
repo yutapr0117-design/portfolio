@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/list_open_items.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.against-2.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-OSI-BOTTLENECKS.md / .github/scripts/prepare_version_freeze.py
 ---
 
@@ -22,6 +22,11 @@ ACD の OSI 承認に向けて「開いている項目」をドシエ全体か�
 
 どれも現物から導く（件数を宣言しない）。register の状態は Check 474 と同じトークン、errata は prepare_version_freeze.errata_closures、
 ゲートは同じ道具の gate_6b / gate_6c を呼ぶ。
+
+法的解釈の台帳では `measure_legal_uncertainty.count()` が返す法源の欠落も「法源の記録が不整合」として一覧へ載せる。
+「出典あり」と書いた行でも、参照先を読めない状態を残作業なしへ落とさない。計測器の条番号とファイル名を省略せず示す。
+これは記録を直すための項目であり、法の命題や試作の採否を再判定しない。出典が戻ればその項目は消える。
+`--self-test-legal-sources` は一時資料の表・箇条、複数法源の一部欠落、法源名の空欄、復元を実際の一覧と表示まで通し、Check 489 が実行する。
 
 `--advisory` は一覧を出す前に consistency の完了を確認する。`errata_faces.checked_output()` と共通の
 終了コード・合否報告・申告件数と末尾 annotation の照合を使い、起動失敗や途中終了を「ADVISORY なし」にしない。
