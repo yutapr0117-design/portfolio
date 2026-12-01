@@ -17,6 +17,10 @@ Orivex Syscall Note License の審査から Chestek 氏の 1 通を無改変で�
 
 ## How
 
+ACDの通知を付けた版には存在しなかった機能を、再配布者が次の版で追加した例を置く。§10.2で通知が指す素材を確定し、§1.2で各DedicatorのWorkを定めてから§2.3の請求項を照合する。「配られたもの」を最新の配布物全体と読むと結論が変わる。
+
+[ACD-1.5 草案 §1.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L62-L65) ／ [ACD-1.5 草案 §2.3](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L152-L170) ／ [ACD-1.5 草案 §10.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L422-L434) ／ [OSI の審査手続](https://opensource.org/licenses/review-process)
+
 公開アーカイブのローカルの写しから 2026-11-24 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
 
 ## Constraints
