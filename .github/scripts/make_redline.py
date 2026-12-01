@@ -60,7 +60,7 @@ def parts(text: str) -> dict[str, str]:
         if key in out:
             raise ValueError(f"duplicate part identifier {key!r}; no comparison was measured")
         out[key] = " ".join(value.split())
-    pre = re.search(r"^PREAMBLE.*?$(.*?)(?=^1\.\s)", body, re.M | re.S)
+    pre = re.search(r"^PREAMBLE\b(.*?)(?=^1\.\s)", body, re.M | re.S)
     if pre:
         add("preamble", pre.group(1))
     for m in HEAD.finditer(body):
