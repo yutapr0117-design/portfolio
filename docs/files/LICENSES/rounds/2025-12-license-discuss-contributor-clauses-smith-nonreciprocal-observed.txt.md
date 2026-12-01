@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-2.md` §1.232 の一次資料として置く。1.4 草案の §2.6（1.0 でも §2.6・貢献の条項）と `against.md` #286 に当たる。
 
+Smith 氏の例では、外向きのライセンスに帰属やソース提供を求めながら、受け入れた保守者には寄与を無条件で渡す非対称が問題になる。ACD でも、受け入れた寄与を保守者と第三者がそれぞれどの条件で使えるかを検算できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2025-12-license-discuss-contributor-clauses-smith-nonreciprocal-observed.txt#L27-L28) · [ACD-1.4 §2.6](../../../../LICENSES/ACD-1.4.txt#L168)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
