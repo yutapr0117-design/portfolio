@@ -763,11 +763,35 @@ def sync(before: Path, after: Path) -> int:
     return 0
 
 
+def minimum_words(value: str) -> int:
+    """一致する語の最小数は正の整数。0 語の一致で条の重複を作らない。
+
+    >>> minimum_words("1"), minimum_words("+8"), minimum_words("06")
+    (1, 8, 6)
+    >>> for value in ("0", "-1", "bad", "1.5", ""):
+    ...     try:
+    ...         minimum_words(value)
+    ...     except ValueError:
+    ...         pass
+    ...     else:
+    ...         raise AssertionError(value)
+    """
+    count = int(value)
+    if count < 1:
+        raise ValueError("--min は 1 以上の整数が要る")
+    return count
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         import doctest
         result = doctest.testmod(optionflags=doctest.ELLIPSIS)
         print(f"self-test: {result.attempted - result.failed} passed")
+        return 1 if result.failed else 0
+    if argv == ["--min-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"minimum words self-test: {result.attempted - result.failed} passed")
         return 1 if result.failed else 0
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
@@ -785,7 +809,11 @@ def main(argv: list[str]) -> int:
     n = 6
     if "--min" in argv:
         i = argv.index("--min")
-        n = int(argv[i + 1])
+        try:
+            n = minimum_words(argv[i + 1])
+        except (IndexError, ValueError) as error:
+            print(f"ERROR: --min は 1 以上の整数が要る: {error}", file=sys.stderr)
+            return 2
         del argv[i:i + 2]
     if argv and argv[0] == "--compare" and len(argv) == 3:
         compare(Path(argv[1]), Path(argv[2]), n)
