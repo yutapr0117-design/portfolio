@@ -2,7 +2,6 @@
 file: LICENSES/ACD-1.0.jurisdictions-sources.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
 last-updated: 2026-11-30
-
 last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (元の文書)
 ---
@@ -24,6 +23,8 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (元の文書)
 ## Constraints
 
 - Kneschke の機械可読性は、2021 年後半の利用時点と主張・立証の限定を保つ。2026-12-01 の AI の照合は第三者掲載の判決文によるもので、本人・弁護士の既読や自然言語の留保の一般的な無効を意味しない。
+
+- UrhG §60d の留保によらない利用は、科学研究目的・適法アクセス・受益者資格等の法定要件を満たす範囲に限る。研究目的という語だけで許容されるとしない。
 
 法的助言ではない。元の文書の §10（この文書の限界）がこの文書にも当たる。
 

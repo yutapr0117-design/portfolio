@@ -194,7 +194,7 @@ directive, or other signal … is to be read as a Reservation"*）**は、まさ
 名前のある制度に対応している**（§12.4 と 60 条の関係と同じ形）。
 
 **⚠ 逆側**: **UrhG 60d 条（`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`）（学術研究のための TDM）には `vorbehalten` の語が無い** ——**opt-out が無い。**
-**したがってドイツにおける §6 の追加価値は、研究機関に対しては小さく、商用の TDM に対して大きい。**
+**ただし、科学研究目的というだけでは同条に入らない（2026-12-01・AI による条文照合）。** [UrhG 60d 条](https://www.gesetze-im-internet.de/urhg/__60d.html) (1) は後続要件に従う許容で、参照する [UrhG 44b 条](https://www.gesetze-im-internet.de/urhg/__44b.html) (2) 第 1 文の適法アクセスも要る。(2) の研究組織は、非商業目的・利益の全額研究再投資・国が認める公益任務のいずれかに該当し、協働する私企業が支配的な影響と研究成果への優先アクセスの両方を持つ組織は除外される。(3) は公開の図書館・博物館などの文化遺産機関と、非商業目的の個人研究者も対象にする。提供・保管等には (4)〜(6) の条件も残る。留保で排除されないことは、これらの要件を不要にしない。**§6 の追加価値が小さくなるのは、その法定の許容範囲に入る利用についてで、研究機関の利用全体でも、研究を名乗る TDM 全体でもない。**
 **日本の 30 条の 4 について出した結論と同じ形である** ——**主張を弱い方へ言い直す。**
 
 **⚠ 判決本文（PDF / 全文）は取れていない** ——openjur は人間確認を要求し、
@@ -233,7 +233,7 @@ ki-und-urheberrecht-hanseatisches-oberlandesgericht-weist-berufung-zurueck-11265
    *"so dass die streitgegenständliche Vervielfältigung zulässig gewesen sei"*（UrhG 44b 条 3 項 2 文）。
 4. **UrhG 60d 条（学術研究）でも正当化される** ——データセットの作成自体が応用研究にあたり、
    *"Auch der Umstand, dass ebenso kommerzielle Anbieter den Datensatz nutzen könnten, führe zu
-   keinem anderen Ergebnis"*（私企業の決定的影響が無い限り・60d 条 2 項 3 文）。
+   keinem anderen Ergebnis"*（本件では私企業の決定的影響が無いという、発表が伝える事実認定。60d 条 2 項 3 文の一般の除外要件は、支配的影響と優先アクセスの両方である。上の (8)）。
 
 **⚠ 確定していない。** *"Die Entscheidung ist nicht rechtskräftig. Der Senat hat die Revision
 zugelassen"* ——**連邦通常裁判所（BGH）の判断が残っている。**
@@ -246,8 +246,7 @@ signal を Reservation と読まない」という §6.2 の一文は、**(2) �
 ——**機械可読な signal であっても Dedicator の側では Reservation と読まないと述べている。**
 **§12.4 と 60 条の関係と同じく、名前のある制度に対応している。**
 
-**不利**: **(4) により、ドイツでは研究目的の TDM は留保に関係なく通る。**
-**したがってドイツにおける §6 の追加価値は、研究機関に対しては小さい。**
+**不利**: **(4) は、この事件の利用が UrhG 60d 条の要件を満たしたという判断である。** 一般にも、同条の科学研究目的・適法アクセス・受益者資格などの条件を満たす利用は、留保の有無に左右されない。**研究目的だけを十分条件にはできず、§6 の追加価値が小さくなる範囲もその法定の許容内に限る**（上の (8)）。
 **さらに (3) は「留保が形式を欠いていた」から勝った事件であり、
 *形式を満たした留保なら結論が変わりうる*ことを含意する** ——
 **§6.2 の価値はそこで上がるが、同時に「他人の留保は §2.7 により我々の手に負えない」ことも変わらない。**
