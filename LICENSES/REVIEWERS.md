@@ -234,8 +234,7 @@ Freezing a text is a promise about its bytes, not a statement about which versio
 *"will reject posts where we suspect that an AI has been responsible for all or most of a
 message"* and that the lists *"are being used as a proof-of-concept to demonstrate that an AI
 system can autonomously engage and even draft an open source license for review"*. No name is
-given. **Two days earlier a moderator had put the same question to us directly and by name, in
-five questions, and the steward answered all five the same day**; the correspondence continued
+given. **The steward reports that two days earlier a moderator contacted him directly with five questions and that he answered all five that day**; the correspondence continued
 off-list. A third party's private mail does not belong in a public repository, so `rounds/`
 records those exchanges as dated stubs only (`rounds/README.md`, exception section; `against.md`
 #217). **We do not assert that the notice is about us alone**, but the description fits this
