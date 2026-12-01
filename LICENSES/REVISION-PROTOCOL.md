@@ -106,20 +106,25 @@ courtesy — a discussion whose subject changes underneath it is not a review of
   cross-surface の一致を強制するので、片側だけ直すと落ちる。
 - 同じ切り替えの日に、その版の逐条の下書き（`ACD-<版>-CLAUSE-REFERENCE-DRAFT.md`）を `ACD-<版>.clause-reference.md` へ改名する（2026-11-30 追記）。Check 464b は適用中の版（`LICENSE` の SPDX-License-Identifier から導く）の逐条をこの名で読み、無ければ「逐条が見つからない」と鳴る。確定の道具は改名しない（1.4 は 2026-11-23 の合議の小議題 3a で手で行い、現在形の参照を一括で直した）。
 
-**版に紐づく文書と、紐づかない文書。**
+**版ごとの成果物と、版を跨いで更新する資料（2026-12-01 訂正）。**
 
-| 版に紐づく（版ごとに持つ） | 版に紐づかない（通しで 1 つ） |
+| 版ごとに保存する成果物 | 版を跨いで更新する台帳・資料 |
 |---|---|
-| `ACD-<v>.txt` / `.spdx.xml` / `.machine.json` | `comparison.md`（他ライセンスとの比較） |
-| `ACD-<v>.submission.md`（その版で出した文面） | `jurisdictions.md`（法域の地図） |
-| `ACD-<v>.errata.md`（その版に残る欠陥） | `REVIEWERS.md`（入口・現況は更新する） |
-| `ACD-<v>.clause-reference.md` | `REVISION-PROTOCOL.md`（この文書） |
-| — | `ACD-1.0.discussion-log.md` → **全ラウンド通し**で 1 本。ラウンド列を足す |
-| — | `ACD-1.0.against.md` → **全ラウンド通し**。版を跨いで不利な事実を蓄積する |
+| `ACD-<v>.txt` / `.machine.json` / 作成した版の `.spdx.xml` | `comparison.md`（他ライセンスとの比較） |
+| `ACD-<v>.clause-reference.md`（適用版の逐条） | `jurisdictions.md`（法域の地図） |
+| 次版の `ACD-<v>-CHANGELIST.md` と逐条の下書き | `REVIEWERS.md`（入口・現況） / `REVISION-PROTOCOL.md`（この文書） |
+| — | `ACD-1.0.submission.md`（現在の提出対象の事実と根拠。送信文そのものではない） |
+| — | `ACD-1.0.errata.md`（欠陥が存在する版と、後続版での修復状況を記録） |
+| — | `ACD-1.0.discussion-log.md`（全ラウンド通し。ラウンド列を足す） |
+| — | `ACD-1.0.against.md`（全ラウンド通し。不利な事実を蓄積） |
 
-`against.md` と `discussion-log.md` を通しにするのは意図的である。**版を変えるたびに不利な
-事実の一覧が短くなるなら、それは改善ではなく記録の消去**だからで、解決した項目は行を残した
-まま status を動かす。
+**`ACD-1.0` を含むファイル名だけで、内容が 1.0 に限定されると判断しない。**
+提出対象は `submission.md` の `SUBMISSION-TARGET`、欠陥の対象版は errata の各行で確認する。
+過去に送受信した実物は `rounds/` の日付つき記録に保存し、更新される提出材料を
+「その版で出した文面」の代わりにしない。private off-list correspondence は同 README の例外に従う。
+
+台帳を通しにするのは意図的である。**版を変えるたびに不利な事実や欠陥の一覧が短くなるなら、
+それは改善ではなく記録の消去**だからで、解決した項目は行を残したまま status と対象版を更新する。
 
 ## 3. 再提出の前に通すゲート
 
