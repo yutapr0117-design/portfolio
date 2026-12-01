@@ -33,6 +33,8 @@ import sys
 import urllib.parse
 import urllib.request
 
+from _lib_spdx_population import approved_spdx_rows
+
 parser = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter,
                                  allow_abbrev=False)
@@ -68,7 +70,11 @@ def fetch():
         idx = json.loads(index_bytes)
         if not isinstance(idx, dict) or not isinstance(idx.get("licenses"), list):
             raise ValueError("SPDX の索引に licenses 一覧が無い")
-        approved = [l for l in idx["licenses"] if isinstance(l, dict) and l.get("isOsiApproved")]
+        try:
+            approved = approved_spdx_rows(idx["licenses"])  # 承認・deprecated の flag を真偽値として検証する (#5851)
+        except ValueError as exc:
+            print(f"STOP: {exc}; no census sources were written", file=sys.stderr)
+            return 2
         all_ids = [l.get("licenseId") for l in approved]
         if (any(not isinstance(lid, str) or not lid or "/" in lid or "\\" in lid for lid in all_ids)
                 or len(set(all_ids)) != len(all_ids)):

@@ -763,6 +763,7 @@ def run(ctx):
         (["renumber_refs.py", "--self-test-fences"], r"fenced-block self-test: 14 passed / 14"),
         (["_lib_clause_similarity.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["_lib_errata_closure.py", "--self-test"], r"errata closure self-test: [1-9]\d* passed"),
+        (["_lib_spdx_population.py"], r"SPDX population self-test: 28 / 28 passed"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["_selftest_signed_quotes.py"], r"signed quotes self-test: 17 / 17 passed"),
         (["_selftest_private_hash_compat.py"], r"private hash compatibility self-test: 18 / 18 passed"),
