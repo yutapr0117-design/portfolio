@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.gap-measurements.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-25
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-1.0.gap-census.md
 ---
 
@@ -29,6 +29,7 @@ ACD-1.0 の gap の主張（「既存の承認済みライセンスは X を持�
 
 - Check 459 が索引（`LICENSES/README.md`）からの到達性を、Check 461c が `last-updated` を強制
 - 外部の本文はリポジトリに無い。再現は各節の方法の記述で行う
+- BlueOak の Notices はソフトウェアの複製を他者へ渡す場面の条件であり、Acceptance が許諾を受けるために求める規則への合意とは分ける。非配布の学習で通知条件が発動しないことを、全ての条件・前提の不在や、ACD との差が特許範囲の読みだけになることへ一般化しない。合意の成立・効力や文言差の実益は未確定である。
 
 ## Change impact
 
