@@ -31,6 +31,59 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 import re
 import sys
 import json
+import xml.etree.ElementTree as ET
+
+
+def sitemap_license_values(source: str) -> tuple[set[str], list[str]]:
+    """Read sitemap locations and image licence values by expanded XML names.
+
+    Only actual elements in their sitemap/image parents count. Prefix spelling,
+    character references and CDATA text do not change an element's meaning.
+    """
+    sm = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    image = "{http://www.google.com/schemas/sitemap-image/1.1}"
+    try:
+        root = ET.fromstring(source)
+    except ET.ParseError as error:
+        raise ValueError(f"sitemap.xml を XML として読めない: {error}") from error
+    if root.tag != sm + "urlset":
+        raise ValueError("sitemap.xml の root が sitemap namespace の urlset でない")
+    locations = root.findall(f"{sm}url/{sm}loc")
+    licences = root.findall(f"{sm}url/{image}image/{image}license")
+    if any(len(node) for node in locations + licences):
+        raise ValueError("sitemap.xml の loc / image:license は子要素を持たない URL の値であること")
+    return ({(node.text or "").strip() for node in locations},
+            [(node.text or "").strip() for node in licences])
+
+
+def sitemap_license_errors() -> list[str]:
+    """Control cases for XML identity, inactive text, and URL text decoding."""
+    start = ('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+             'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url>')
+    def doc(content):
+        return start + content + '</url></urlset>'
+    cases = [
+        ("normal", doc('<loc>x</loc><image:image><image:license>y</image:license></image:image>'), ({"x"}, ["y"])),
+        ("comment", doc('<loc>x</loc><image:image><!-- <image:license>y</image:license> --></image:image>'), ({"x"}, [])),
+        ("CDATA markup", doc('<loc>x</loc><image:image><![CDATA[<image:license>y</image:license>]]></image:image>'), ({"x"}, [])),
+        ("CDATA value", doc('<loc><![CDATA[x]]></loc><image:image><image:license><![CDATA[y]]></image:license></image:image>'), ({"x"}, ["y"])),
+        ("entities", doc('<loc>&#120;</loc><image:image><image:license>&#121;</image:license></image:image>'), ({"x"}, ["y"])),
+        ("prefix", doc('<image:image><alt:license xmlns:alt="http://www.google.com/schemas/sitemap-image/1.1" xml:lang="en">y</alt:license></image:image>'), (set(), ["y"])),
+        ("foreign namespace", doc('<image:image xmlns:image="https://other.invalid"><image:license>y</image:license></image:image>'), (set(), [])),
+        ("wrong parent", doc('<image:license>y</image:license>'), (set(), [])),
+        ("nested value", doc('<image:image><image:license>y<span /></image:license></image:image>'), None),
+        ("bad XML", doc('<image:image>'), None),
+        ("wrong root", '<urlset />', None),
+    ]
+    failures = []
+    for name, source, expected in cases:
+        try:
+            actual = sitemap_license_values(source)
+        except ValueError:
+            actual = None
+        if actual != expected:
+            failures.append(f"444d/444h: sitemap XML self-test {name}")
+    return failures
 
 
 
@@ -253,8 +306,12 @@ def run(ctx):
             # 部分文字列で見ており、全文の <url> を丸ごと消しても、画像の
             # `<image:license>` (444h が同じ URL であることを要求する) と説明コメントが同じ URL を
             # 持つので緑のままだった (Check 132 と同じ class)。
-            _locs444 = set(re.findall(
-                r"<loc>\s*([^<\s]+)\s*</loc>", re.sub(r"<!--.*?-->", "", _sm444, flags=re.S)))
+            _bad444.extend(sitemap_license_errors())
+            try:
+                _locs444, _ils444 = sitemap_license_values(_sm444)
+            except ValueError as _error444:
+                _locs444, _ils444 = set(), []
+                _bad444.append(f"444d/444h: {_error444}")
             if _url444 not in _locs444:
                 _bad444.append(f"sitemap.xml に {_rel444} の <loc> が無い (crawler が到達できない)")
 
@@ -262,12 +319,9 @@ def run(ctx):
             # 444d は「在ること」しか見ておらず、同じ画像について XMP と JSON-LD が ACD-1.0 を
             # 述べる横で `<image:license>` が CC BY-NC-ND 4.0 を宣言し続けていた (2026-09-24 発見)。
             # **存在の検査は、矛盾する宣言の共存を検出しない。**
-            # 値の取り方は `[^<\s]+` ではなく `(.*?)` + re.S + strip にしてある。
-            # **差は実測した** (2026-09-24): 折り返した URL は前者でも拾える (周囲の `\s*` が吸う) が、
-            # **空白を含む値 `CC BY-NC-ND 4.0` と空要素は一致 0 件になり、黙って通る** ——
-            # 人間が手で書けばライセンス*名*を書く方が自然なので、これは現実に起こる形である。
-            # **一致が 0 件であることは「違反が無い」と区別がつかない。**
-            _ils444 = re.findall(r"<image:license>\s*(.*?)\s*</image:license>", _sm444, re.S)
+            # XML の展開名と親子関係で読む。コメント / CDATA 内の見本タグは宣言でなく、
+            # 正しい namespace の別 prefix や属性付きの要素も同じ宣言である。
+            # 空白を含むライセンス名や空要素も値として採用し、canonical URL との差を検出する。
             if not _ils444:  # 0 件は「違反が無い」と区別がつかない (2026-11-08 まで else が無かった)
                 _bad444.append("444h: sitemap.xml に <image:license> が 1 件も無い (画像のライセンス宣言が消えた)")
             for _il444 in _ils444:
