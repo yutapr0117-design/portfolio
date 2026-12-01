@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_dossier_attribution.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/verify_dossier_quotations.py (入口 —— --attribution / --drafts はこちらから呼ぶ)
 ---
 
@@ -16,6 +16,8 @@ canonical-ref: .github/scripts/verify_dossier_quotations.py (入口 —— --att
 `verify_dossier_quotations.py` が 936 行で行の advisory（900・Check 52）を越えた（2026-11-30）。今日伸びたのはこの 2 つの枝なので、本文を 1 字も変えずにここへ移した。分ける前と後で、2 つの枝の出力は 1 byte も違わない（手元で両方を回して比べた）。
 
 ## How (usage)
+
+独立行の `>>…<<` にある本人の注記は、共通の `own_text()` が転送・添付で止まる前のものだけ回収する。`> >>…<<` や三重の引用符は返信者の注記として復活させない。段落内の折り返しと注記の後の転送は区別する。
 
 ```bash
 DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/verify_dossier_quotations.py --attribution
