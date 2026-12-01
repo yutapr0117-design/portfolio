@@ -8,6 +8,7 @@
 **使い方** (CI では回さない):
     python3 .github/scripts/moved_clauses.py BEFORE [AFTER]
         # BEFORE / AFTER は file の path か、git の版 (<rev> なら <rev> の作業中の草案・<rev>:<path> ならその path)。
+        # 裸の <rev> は、その commit の非 pointer 草案が1本のときだけ読む。現在の草案名を過去へ流用しない。
         # AFTER を省くと作業中の草案。動いた条・新しい条・消えた条を出す
     python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READING.md
         # 台帳の行（"- §x.y … ｜ 本文 <rev>" の <rev> を判定した本文とする）のうち、その条が判定の後に動いたものを出す
@@ -54,6 +55,31 @@ def working_draft() -> Path:
     return d[0]
 
 
+def revision_draft(spec: str) -> str:
+    """裸の revision は、その commit に在った唯一の作業中草案から読む。"""
+    def git(*args: str) -> str:
+        r = subprocess.run(["git", *args], cwd=ROOT, text=True, capture_output=True)
+        if r.returncode:
+            print(f"読めない: {spec} ({r.stderr.strip()[:160]})", file=sys.stderr)
+            raise SystemExit(2)
+        return r.stdout
+
+    # branch / tag も先に commit へ確定し、一覧と本文を同じ tree から読む。
+    commit = git("rev-parse", "--verify", "--end-of-options", f"{spec}^{{commit}}").strip()
+    paths = [p for p in git("ls-tree", "-r", "--name-only", "-z", commit, "--", "LICENSES/").split("\0")
+             if re.fullmatch(r"LICENSES/ACD-\d+\.\d+-DRAFT\.txt", p)]
+    drafts = {}
+    for path in paths:
+        body = git("show", f"{commit}:{path}")
+        if "HAS BEEN FROZEN" not in body.split("\n", 1)[0]:
+            drafts[path] = body
+    if len(drafts) != 1:
+        print(f"読めない: {spec} の作業中の草案が 1 つに定まらない: {sorted(drafts)}。"
+              "版を指定する場合は <rev>:<path> を使う", file=sys.stderr)
+        raise SystemExit(2)
+    return next(iter(drafts.values()))
+
+
 def load(spec: str | None) -> str:
     """spec の本文。path・<rev>・<rev>:<path> のどれか。読めなければ終了コード 2 (空の本文を「全部動いた」と読まない)。"""
     if spec is None:
@@ -61,7 +87,7 @@ def load(spec: str | None) -> str:
     if Path(spec).exists():
         return Path(spec).read_text(encoding="utf-8")
     if ":" not in spec:
-        spec = f"{spec}:{working_draft().relative_to(ROOT).as_posix()}"
+        return revision_draft(spec)
     r = subprocess.run(["git", "show", spec], cwd=ROOT, text=True, capture_output=True)
     if r.returncode != 0:
         print(f"読めない: {spec} ({r.stderr.strip()[:120]})", file=sys.stderr)
