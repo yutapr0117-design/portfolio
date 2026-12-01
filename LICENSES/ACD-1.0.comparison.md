@@ -594,7 +594,7 @@ rule of thumb であって規則でもない。**
 
 ## 1.7 承認済みライセンスの条件・不許諾と、ACD の留保を対象ごとに比べる
 
-**答える対象**: Pamela Chestek 氏の `license-discuss` 2025-10-16 の PUWL への発言（[保存した一通の原文](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt)、against #110）。発言は、公有への献呈なのか許諾なのかを問い、そのうえで、全権利を手放すとの宣言と個別の留保の食い違いを指摘している。**並置の問いを、個別留保だけの問いへ置き換えない。** ACD の §§3・4・4.4 の構造と、§§11・12 に残す利益は別々に説明する必要がある（`objection-map.md`、`ACD-OSI-BOTTLENECKS.md` B4）。以下は後者の比較であり、前者をこの比較だけで答えたとは扱わない。比較では、留保という呼び名だけでなく、対象の行為・権利と条文の働きを揃える。
+**答える対象**: Pamela Chestek 氏の `license-discuss` 2025-10-16 の PUWL への発言（[保存した一通の原文](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt)、against #110）—— 逐語: *"Which is it, a dedication to the public domain or a license? You can't have it both ways."* … *"The document is internally contradictory."*。発言は、公有への献呈なのか許諾なのかを問い、そのうえで、全権利を手放すとの宣言と個別の留保の食い違いを指摘している。**並置の問いを、個別留保だけの問いへ置き換えない。** ACD の §§3・4・4.4 の構造と、§§11・12 に残す利益は別々に説明する必要がある（`objection-map.md`、`ACD-OSI-BOTTLENECKS.md` B4）。以下は後者の比較であり、前者をこの比較だけで答えたとは扱わない。比較では、留保という呼び名だけでなく、対象の行為・権利と条文の働きを揃える。
 
 **条文の比較（2026-12-01）**: [BSD-3-Clause の OSI 掲載本文](https://opensource.org/license/bsd-3-clause) の第 3 条と [Apache-2.0 の発行元本文](https://www.apache.org/licenses/LICENSE-2.0.html) の §6 を、提出対象の `ACD-1.4.txt` §§11.1〜11.3・12.5 に当てる。1.0 との違いは下に残す。
 
