@@ -285,12 +285,14 @@ A related scope question (added 2026-12-01) concerns L131-6, which addresses for
 (n) Claims for earlier uses (added 2026-11-30; errata E96). §3.2 makes the surrender include *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*,
 with no limit to uses after the Dedication is applied. Can a claim that has already arisen against an earlier infringer be given up this way, or is it a right separate from the copyright that a surrender does not reach?
 
+(o) Sublicensing from a non-exclusive grant in Germany (added 2026-12-01). Section 4.1 calls the licence both *non-exclusive* and *sublicensable*. UrhG section 35(1), discussed with sections 31 and 34 in the LAW companion, addresses further grants by the holder of an exclusive right. Does §4.1 separately authorize a non-exclusive recipient to grant rights on the Dedicator's behalf or through another valid mechanism? How does that authority differ from each downstream recipient's direct grant under §4.6, especially if a purported sublicense has different terms?
+
 **An answer would change** whether the text keeps three footings (register B4) and how §4.4 says
 "independent". An answer to (b) or (h) would change what the dossier says rather than the text: no
 wording contracts out of a statute that forbids it. An answer to (i) would change whether §2.5 needs
 anything beyond §4.1 and §5, or whether the dossier must say that it has no answer. An answer to (j) would change whether
 the guidance for adopters should suggest a signed statement, which nothing in the text asks for. An answer to (k)
-would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open. An answer to (n) would change whether the guidance for adopters ("What you cannot get back") can say more than "take advice", and whether trial T174 (a time limit, after the gate reading) is needed at all.
+would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open. An answer to (n) would change whether the guidance for adopters ("What you cannot get back") can say more than "take advice", and whether trial T174 (a time limit, after the gate reading) is needed at all. An answer to (o) would change whether the dossier can treat German sublicensing authority as established, and how it explains that authority alongside the direct downstream grant.
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
