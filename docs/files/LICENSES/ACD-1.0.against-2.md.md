@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.against-2.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/REVIEWERS.md
 ---
 
@@ -26,6 +26,7 @@ docstring に在る。
 
 ## Constraints
 
+- #287 の Berkus 氏2015年の引用は、保存した Fontana 氏の返信内で別々に引かれている2箇所として表示する。発言者と日付は維持し、Fontana 氏の間の応答を消した連続引用とは示さない（2026-12-01）。
 - 行の番号は変えない。語も変えない（分けた commit は行を動かしただけ）。
 - 不利な事実を後から**減らさない**。反論できるようになっても行は消さず、status を動かす（1 冊目と同じ）。
 - #330 の EUPL 比較では Article 2 の特許の段落も当てる。著作権だけという旧理由を訂正しても、期間の問いと [EXTERNAL] は残す。

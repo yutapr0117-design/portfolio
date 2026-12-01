@@ -2,6 +2,8 @@
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
 last-updated: 2026-12-01
+
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定版・答えはこの本文に当てる) / LICENSES/ACD-1.4.clause-reference.md (逐条) / LICENSES/ACD-1.0.comparison.md (族比較) / LICENSES/ACD-1.0.jurisdictions.md (法域) / LICENSES/FROZEN.md (投稿先の単一ソース)
 ---
 
@@ -78,7 +80,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ## Constraints
 
-- **非規範。** 法的助言ではない。齟齬があれば本文が勝つ。
+- **非規範。** 法的助言ではない。齟齬があれば本文が勝つ。B4 の改変したライセンス本文の頒布では、§16.4 の名称と識別子の両方の制約を説明し、Work の利用条件とは分ける。
 - **B1（現在の段階）は `FROZEN.md` の `VENUE-DATA` を単一ソースとして参照する**。ここに venue を直書きすると Check 458 が守っている整合が壊れる。
 - 本書を根拠に `ACD-1.0.txt` を編集してはならない（Check 453）。
 - A31 は、他者が持つ権利を §2.7 が触れないことと、Dedicator 自身の請求が §5.1 に入るかを分ける。被請求者を「第三者」と呼んでも、その者が You に当たらない根拠にはならない。取得行為と使用への請求、時点、権利者を区別し、過去の請求の存続を一律に断定しない。

@@ -35,6 +35,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 ## Change impact
 
 - 節を引く文書は、この file 名で引く。
+- H1-d は、モデルを Work / Contribution から一律に外す比較を撤回した。対象素材と請求項の必要侵害の要件を、原文で確認できる通知条件・終了の差と区別する。
 
 ## Audience-specific notes
 
@@ -48,4 +49,4 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ### For third parties / auditors
 
-内容は分ける前と同じで、置き場所だけが変わった。
+切り出し時の移動と、その後の比較の訂正は別である。現在の判断は各行の原文・条件・判定を合わせて検証する。
