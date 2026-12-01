@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_ci_verify.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-04
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
 
@@ -26,6 +26,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
+- Check 489 は `clause_ref_lint.py --self-test-version-owner` を実行し、比較相手の版で ACD の曖昧な参照を隠さないこと、直接に他版を指す参照と従来の ACD 版宣言を保持することを対照する。
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。

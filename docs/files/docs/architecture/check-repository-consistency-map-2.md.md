@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/check-repository-consistency-map-2.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-12-01
 canonical-ref: docs/architecture/check-repository-consistency-map.md (地図の本体) / .github/scripts/_lib_check_map.py (CHECK_MAP_FILES)
 ---
 
@@ -21,6 +21,7 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 ## Constraints
 
+- Check 489 の版所有者の対照も地図へ記す。これは条文の法的意味を判定するものではなく、比較対象の版名で ACD 参照の注意が消える回帰を見つける。
 - 行の形は本体の表と同じ（`| # | 検査内容（要約） | 級 | 所在 |`）。
 - 同じ番号の行を本体とこの冊の両方に置かない（64 が止める）。
 
