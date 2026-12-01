@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/prepare_gate_reading.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.5-GATE.md / .github/scripts/_lib_gate_pin.py
 ---
 
@@ -20,6 +20,9 @@ canonical-ref: LICENSES/ACD-1.5-GATE.md / .github/scripts/_lib_gate_pin.py
 - `--check`: 何も書かず、いま読めるかだけを言う。
 - `--out <空の dir>`: 3 つの file を書き、指示文を出す。
 - `--out <空の dir> --as-of YYYY-MM-DD`: 書く部分だけの確かめ（書いた dir は読み手に渡さない）。
+- `--self-test-publication`: 実際のゲートの内容を開かず、合成3文字列で資料の配置と失敗時の保持を確かめる。Check 489 もこの対照を実行する。
+
+3つの資料を出力先と同じ filesystem の一時 dir に書き、全部が完成してから dir 全体を指定先へ置く。完了の表示・sha256・A/Bの指示文は、その配置の成功後にだけ出す。2番目や3番目の書込みが失敗しても、指定先に1つ目だけを残さない。存在しなかった指定先は存在しないまま、元から空だった dir は空のままにし、一時 dir は片付ける。
 
 ## Constraints
 
@@ -28,6 +31,8 @@ canonical-ref: LICENSES/ACD-1.5-GATE.md / .github/scripts/_lib_gate_pin.py
 - 読み手（agent）を起動しない。予行の読みは作らない。結果（GATE-RESULT）を書かない。
 - 指示文は A / B 各 1 つで、空でなく、それぞれ `<DIR>` を持つ必要がある。欠落・重複・別の席・置換先の欠落は、`--check` でも資料の書込み前でも停止する。固定の SHA が一致しても、指示文の構造が正しいとは限らない。
 - 止まる: GATE.md が無い・結果が既に在る・印が崩れている（Check 504）・固定から days 日たっていない（UTC の日付）・書く物の sha が印と違う（印と同じ空白を畳む sha で照らす）・dir が空でない・dir がリポジトリの中。
+- 一時 dir の書込みや指定先への配置に失敗した場合も STOP / exit 1 とし、完了の指示文を出さない。並行して非空になった指定先は置き換えない。
+- 配置は標準ライブラリの [Path.replace](https://docs.python.org/3/library/pathlib.html#pathlib.Path.replace) / [os.replace](https://docs.python.org/3/library/os.html#os.replace) による同一 filesystem の dir 置換を使う。Linux/POSIX 上で検証する。電源断への永続化、成功後の変更、他プロセスによる親ディレクトリ自体の変更を保証するものではない。
 
 ## Change impact
 
