@@ -84,7 +84,7 @@ section 31a(1) lets the author revoke a grant of rights for types of use unknown
 §4.2's *"by any means now known or later devised"* is; the same paragraph excuses from written form
 a grant made *"unentgeltlich ein einfaches Nutzungsrecht für jedermann"* (free, non-exclusive, to
 everyone), which is ACD's form, and its words do not say whether the revocation right reaches such
-a grant. In France CPI L121-4 gives the author a *"droit de repentir ou de retrait vis-à-vis du
+a grant. The right is also subject to [section 31a(1)-(3)](https://www.gesetze-im-internet.de/urhg/__31a.html): the three-month period runs from dispatch of the intended-use notice to the author at the last known address, not receipt; the remuneration agreements specified in subsection (2) remove it, and it expires at death. Subsection (3) restricts exercise contrary to good faith for works combined so that the new use reasonably requires them all; it does not extinguish the right for every combination. These limits do not answer whether a public gratis licence is within the provision in the first place (checked 2026-11-30; the existing section 31a snapshot records the same conditions). In France CPI L121-4 gives the author a *"droit de repentir ou de retrait vis-à-vis du
 cessionnaire"* against prior indemnity, but by L121-7 the author of software, *"Sauf stipulation
 contraire plus favorable à l'auteur d'un logiciel"*, cannot *"Exercer son droit de repentir ou de
 retrait."* In Japan the Copyright Act's recall for a change of conviction (Article 84(3)) ends a

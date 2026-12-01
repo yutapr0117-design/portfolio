@@ -44,6 +44,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 
 ## Change impact
 
+- 問 1 の未知利用の撤回権は UrhG 31a の条件と消滅事由を併記する。通知の受領を 3 か月の起算点とせず、公衆向け無償許諾への適用の問いと分ける。
+
 1.4 は確定済みで、回答によって凍結本文を書き換えない。新たな問題は固定対象外の資料で検証・記録し、
 本文の変更はその版の門と `REVISION-PROTOCOL.md` が許す手順に従う。`README.md` が示す現行の
 1.5 草案も `ACD-1.5-GATE.md` で固定中であり、草案という名前は変更の許可ではない。質問の対象版を変えるときは、
