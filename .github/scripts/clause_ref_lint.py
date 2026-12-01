@@ -142,12 +142,87 @@ def block(lines: list[str], i: int) -> str:
     return "\n".join(lines[a:b + 1])
 
 
+def declares_document_version(lines: list[str]) -> bool:
+    """冒頭の完全な肯定の宣言だけを読む。空欄・否定・コード例は文書全体の版にならない。"""
+    text = re.sub(r"<!--.*?-->", "", "\n".join(lines[:40]), flags=re.S)
+    kept, fence = [], None
+    for line in text.splitlines():
+        if fence:
+            if re.fullmatch(r" {0,3}" + re.escape(fence[0]) + "{" + str(fence[1]) + r",}\s*", line):
+                fence = None
+            continue
+        opening = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if opening:
+            fence = (opening[1][0], len(opening[1]))
+            kept.append("")
+            continue
+        kept.append("" if line.startswith(("    ", "\t")) else line)
+    text = "\n".join(kept)
+    # 文の見本を引用符や inline code に置いても、その文書の宣言へ昇格させない。
+    quoted = r"`[^`\n]*`|\"[^\"]*\"|“[^”]*”|「[^」]*」|'[^'\n]*'"
+    text = re.sub(quoted, lambda m: "" if re.search(r"Clause numbers|条番号", m[0], re.I) else m[0], text)
+    text = re.sub(r"(?m)^[ \t]*(?:>[ \t]*)+", "", text).replace("**", "").replace("`", "")
+    version = r"(?:ACD-|version\s+)?\d+\.\d+(?:-DRAFT)?(?:\.txt)?(?:\s*(?:draft|草案))?(?![\dA-Za-z]|\.\d)"
+    english = re.compile(r"(?:^|[.!?]\s+)Clause numbers are those of\s+" + version + r"(?=\s*(?:$|[,.(;]))", re.I)
+    japanese = re.compile(r"条番号は\s*" + version + r"\s*(?:のもの(?:です|である)?|による|に従う|の番号として読む)(?=$|[。．,、（(;；])")
+    return any(english.search(p) or japanese.search(p) for p in
+               (" ".join(part.split()) for part in re.split(r"\n\s*\n", text)))
+
+
+def declaration_selftest() -> int:
+    """実 main の文書全体の免除を、一時 corpus の追加行に対して確かめる。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    cases = (("complete English", "Clause numbers are those of ACD-1.4.", 0),
+             ("existing style", "**Which text.** Clause numbers are those of **ACD-1.4** (`ACD-1.4.txt`, fixed on 2026-11-23).", 0),
+             ("wrapped English", "Clause numbers are those of\nACD-1.4.", 0),
+             ("Japanese", "条番号は ACD-1.4 のもの。", 0),
+             ("Japanese current note", "版を名乗らない条番号は 1.4 の番号として読む。", 0),
+             ("missing version", "Clause numbers are those of the version to be chosen.", 1),
+             ("unfinished", "Clause numbers are those of", 1),
+             ("negated", "It is not true that Clause numbers are those of ACD-1.4.", 1),
+             ("quoted example", 'The example says "Clause numbers are those of ACD-1.4."', 1),
+             ("code", "```text\nClause numbers are those of ACD-1.4.\n```", 1),
+             ("comment", "<!-- Clause numbers are those of ACD-1.4. -->", 1),
+             ("Japanese denial", "条番号は ACD-1.4 のものではない。", 1),
+             ("different numbering", "条番号は 1.4 と違う。", 1),
+             ("ordinary prose", "Ordinary introductory text.", 1),
+             ("outside opening", "\n" * 40 + "Clause numbers are those of ACD-1.4.", 1))
+    source = ROOT
+    bad = []
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "LICENSES").mkdir()
+        draft = next(p for p in sorted((source / "LICENSES").glob("ACD-*-DRAFT.txt"))
+                     if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0])
+        for original in (source / "LICENSES" / "ACD-1.0.txt", draft):
+            (root / "LICENSES" / original.name).write_bytes(original.read_bytes())
+        for label, intro, wanted in cases:
+            text = intro + "\n\nSee §15.3.\n"
+            (root / "LICENSES" / "probe.md").write_text(text, encoding="utf-8")
+            output = io.StringIO()
+            with (patch.dict(globals(), ROOT=root, added_lines=lambda _since: [("LICENSES/probe.md", len(text.splitlines()))]),
+                  contextlib.redirect_stdout(output)):
+                code = main(["--since", "HEAD"])
+            if code != 0 or f"曖昧な条番号 {wanted} 件" not in output.getvalue():
+                bad.append(label)
+    for name in ("QUESTIONS-FOR-COUNSEL.md", "ACD-1.0.objection-map.md", "ACD-1.0.review-responses-boilerplate.md"):
+        if not declares_document_version((source / "LICENSES" / name).read_text(encoding="utf-8").splitlines()):
+            bad.append(name)
+    print(f"declaration self-test: {len(cases) + 3 - len(bad)} passed" + (f"; failures: {bad}" if bad else ""))
+    return 1 if bad else 0
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--reference-self-test"]:
         import doctest
         tested = doctest.testmod()
         print(f"reference-self-test: {tested.attempted - tested.failed} passed, {tested.failed} failed")
         return 1 if tested.failed else 0
+    if argv == ["--self-test-declaration"]:
+        return declaration_selftest()
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
@@ -160,12 +235,11 @@ def main(argv: list[str]) -> int:
     amb = ambiguous(dv if drafts else None)
     hits = 0
     cache: dict[str, list[str]] = {}
-    declared = re.compile(r"Clause numbers are those of|条番号は\s*(?:ACD-)?\d")
     for f, ln in added_lines(since):
         lines = cache.setdefault(f, (ROOT / f).read_text(encoding="utf-8").split("\n"))
         # 冒頭で文書全体の版を宣言している文書は、その版の番号で書かれている (QUESTIONS-FOR-COUNSEL は ACD-1.3、
         #   objection-map は ACD-1.0・30 の提案 2026-11-15)。版を名に持つ文書と同じく読まない
-        if any(declared.search(x) for x in lines[:40]):
+        if declares_document_version(lines):
             continue
         line = lines[ln - 1]
         found = references(line, amb)
