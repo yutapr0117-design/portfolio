@@ -9,7 +9,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 ## What
 
-OSI のライセンスのページの見せ方を変える提案（`license-discuss`・2012-06）から、ドシエが引いた 3 通の逐語。スレッドの全部ではない。
+OSI のライセンスのページの見せ方を変える提案（`license-discuss`・2012-06）から、ドシエが引いた 4 通の逐語。スレッドの全部ではない。
 
 ## Why
 
