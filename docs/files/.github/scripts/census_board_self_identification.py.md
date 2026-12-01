@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/census_board_self_identification.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-27
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt
 ---
 
@@ -10,6 +10,7 @@ canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2
 ## What
 
 公開アーカイブの写し（`~/osi-archive-cache`）から、送り手自身が OSI の理事・役員であると述べた行を、送り手×月で数える手で回す道具。
+役名の行ごとの通数を示す。同じ通の同じ帯に同じ行が何度出ても 1 通と数え、異なる通は別々に数える。行は空白を揃えた全文で区別して表示し、同じ 120 字の書き出しで別の行を束ねない。
 
 ## Why
 
@@ -19,15 +20,19 @@ canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2
 
 `DOSSIER_ARCHIVE_CACHE=<dir> python3 .github/scripts/census_board_self_identification.py [<名の正規表現>]`
 
+`python3 .github/scripts/census_board_self_identification.py --count-self-test` は架空の通だけで計算を照合する（Check 489）。
+
 ## Constraints
 
 - **在任の下限の根拠だけ。否定の根拠にしない**（名乗らない月も在任でありうる）。署名は自己申告で正式な記録ではない。
 - body の行の多くは理事会への言及で、自己申告ではない。読んで選ぶ。
-- CI に入れない・Check にしない（否定の根拠にできないので RED の基準にならない）。
+- 実アーカイブの集計や役の在否は CI の判定に使わない（否定の根拠にできない）。CI で見るのは、合成資料による通数・行の同一性・月の範囲の計算だけ。
+- 一つの通が複数の役名行や帯に現れることがある。出力行の通数の和は総通数ではなく、再収録された同一メールを識別する集計でもない。
 
 ## Change impact
 
 - 出力は判断の材料。ドシエの役の文を直すのは、その file の担当（readings は採掘、register はドシエ）。
+- この計算の対照は実 corpus の過大集計を立証しない。既存資料の在任範囲や通数は再測定せず変更しない。
 
 ## Audience-specific notes
 
