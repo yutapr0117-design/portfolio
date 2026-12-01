@@ -359,9 +359,7 @@ build or a network beyond that:
 git clone --depth 1 https://github.com/yutapr0117-design/portfolio && cd portfolio
 ```
 
-**If you only have the attachment from the mailing list, use this instead** — it needs no clone,
-and it is the check that matters, because it compares *the bytes you were sent* against the
-pinned file rather than against anything this repository asserts about itself. The attachment is
+**Checking a proposed ACD-1.4 attachment without a clone.** First identify the version being reviewed. The August 2026 discussion concerned ACD-1.0; the digests below are for ACD-1.4 only. For the proposed 1.4 packet, the attachment is
 the part of `ACD-1.4.txt` below the line of 80 hyphens: the lines above it describe the file, and
 the file itself says they are not part of the Dedication and that a copy may leave them out
 (decision 4 of the five, `ACD-1.0.submission.md` §A, Canonical text). So it has its own digest,
