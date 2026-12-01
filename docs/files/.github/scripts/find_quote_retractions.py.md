@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/find_quote_retractions.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/verify_dossier_quotations.py (引用の集め方と正規化を共有する) / LICENSES/AUDIT-LEDGER.md (手で回す道具の結果の置き場)
 ---
 
@@ -16,6 +16,8 @@ canonical-ref: .github/scripts/verify_dossier_quotations.py (引用の集め方�
 2026-11-06 に、不利な事実として 2 か月数えていた Piana 氏の発言を本人が同じ日に撤回していたと分かった。掃引は発言の語で探していたので、撤回の文を拾えなかった。引用は発言した時点の記録で、その後の取り消しは引用の側から見えない。
 
 ## How
+
+同じ差出人は表示名でなく一意な mailbox で照合する。pipermail の `at` 形式と通常の From を同じアドレスへ揃え、domain の大小だけを畳む。ヘッダの大小・空白・折り返しを読めるが、From の重複や差出人を一意に読めない通は結果を出さず終了 2 とする。`--self-test-sender` は両モードの実 main を一時 mbox で検査する。
 
 ```sh
 DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/find_quote_retractions.py
