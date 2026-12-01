@@ -15,6 +15,8 @@ Richard Fontana 氏が 2015-10-13 に `license-review` へ送った委員会報�
 
 ACD に最も近い先例（個人・非弁護士・未使用・条件なし）の審議の一次資料である。不利な事実 #287 もこの 1 通に在る。
 
+Fontana 氏は、仮想の利用を出発点にした例に SimPL、承認前の利用がなかった例に UPL を挙げ、現在なら同じ判断かには留保を付けた。ACD 自体の利用意向の裏付けは、この二例とは別に示す必要がある。 [公開記録の該当発言](../../../../LICENSES/rounds/2015-10-13-license-review-fontana-committee-report-fpl-observed.txt#L99-L101) · [ACD-1.4 §16.3](../../../../LICENSES/ACD-1.4.txt#L663)
+
 ## How
 
 公開アーカイブ `2015-October.txt` から 2026-11-07 に取得し、該当の 1 通だけを切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
