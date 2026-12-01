@@ -7,7 +7,7 @@ Retrieved: 2026-12-01 00:50 UTC by ChatGPT-legal-review, through search_service:
 Form: NOT A BYTE COPY. Short verbatim phrases are copied from official indexed text.
         The explicitly marked Notes are our paraphrases, not statutory wording. Re-open the sources before relying on exact text.
 Body-SHA256: 0cbb229328dc1322b5b88c0a48f0bcd17e8bfa4a7da7f41d48cc39ca6a33fe90 (of this file's text below the rule, not of the official source)
-Applied to: ACD-1.4 Sections 13.3 (ACD-1.5 draft Sections 8.1)
+Applied to: ACD-1.4 Section 13.3
 
 WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
 
