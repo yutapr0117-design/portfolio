@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/total-check-runbook.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-06-13
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py / Check 70
 ---
 
@@ -18,6 +18,8 @@ CI 各層 (check / lint:css / lint / lint:js) の期待値と現状実測値を�
 ## How (usage)
 
 session 復帰時に §9 を読んで現在 Check 総数を把握。新 Check 追加時に §9 を同期。
+
+§0.3 / Layer 1 に Check 444n 用 TOML parser の環境条件を記載する。Python 3.11 以降は標準 tomllib、3.10 のみ `tomli==2.2.1` を環境 marker 付きコマンドで導入する。欠落は案内付き BLOCKING。既定の 3.12 検証環境には追加依存がなく、配信サイトはこの開発依存を使わない。
 
 ## Constraints
 
