@@ -224,12 +224,31 @@ def negated_condition_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
     []
     >>> negated_condition_hits({'9.2': 'If it can be reformed or enforced, it is retained.'})
     []
+    
+
+    >>> condition = 'Where Section 14.1 does not permit the exclusion or limitation of a liability'
+    >>> negated_condition_hits({'14.2': condition + ', it is limited.'})
+    [('14.2', 'Where Section 14.1 does not permit the exclusion or limitation of a liability')]
+    >>> negated_condition_hits({'14.2': condition.upper() + ', IT IS LIMITED.'})[0][1] == condition.upper()
+    True
+    >>> long_condition = 'If ' + 'an applicable provision ' * 9 + 'does not permit exclusion or limitation'
+    >>> negated_condition_hits({'8.2': long_condition + ', the rest applies.'})[0][1] == long_condition
+    True
+    >>> negated_condition_hits({'14.2': 'Where Section 14.1 permits exclusion or limitation, it is not effective.'})
+    []
+    >>> negated_condition_hits({'14.2': 'Whether or not Section 14.1 applies, the right survives.'})
+    []
+    >>> negated_condition_hits({'8.2': 'IF neither exclusion nor limitation is permitted; the rest applies.'})
+    [('8.2', 'IF neither exclusion nor limitation is permitted')]
     """
     out = []
     for k, v in flat.items():
-        for m in re.finditer(r"(?:^|[.;:]\s+|,\s+|\(\w\)\s+)((?:[Ww]here|[Ii]f|[Uu]nless|[Tt]o the extent(?: that)?|[Ss]o far as)\b[^,.;]{0,160}?)(?=,|\.|;)", v):
+        # 条番号・数値の点は条件の終端ではない。160 字で黙って落とさず、大小文字を含めて条件全体を読む。
+        for m in re.finditer(r"(?:^|[.;:]\s+|,\s+|\(\w\)\s+)"
+                             r"((?:Where|If|Unless|To the extent(?: that)?|So far as)\b"
+                             r"(?:[^,.;]|(?<=\d)\.(?=\d))*)(?=,|[.;](?!\d)|$)", v, re.I):
             c = m.group(1)
-            if re.search(r"\b(?:not|no|neither|never|without|cannot)\b", c) and re.search(r"\b(?:or|nor)\b", c):
+            if re.search(r"\b(?:not|no|neither|never|without|cannot)\b", c, re.I) and re.search(r"\b(?:or|nor)\b", c, re.I):
                 out.append((k, c))
     return out
 
