@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_quotation_faces.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/checks_license_quotation.py (docstring の 470d・506 と `# ── 506.` の区間)
 ---
 
@@ -22,6 +22,8 @@ canonical-ref: .github/scripts/checks_license_quotation.py (docstring の 470d�
 ## Constraints
 
 - 470d の作業記録の名の型（`_RECORD470D`）と理由つきの表（`_NOT_OUTWARD470D`）はここに在る。外向きの冊を増やすときは `checks_license_quotation._OUTWARD470B`、記録を外すときはここの表を直す。
+- 470d の front matter は独立した `---` 行の間だけを読む。description・コメント・複数行の値の中の `---` は終端ではない。宣言がその後ろにあっても、未掲載の面を引用照合から外さない。本文の見本や `----` という横線は front matter とみなさない。
+- `declaration_boundary_selftest_errors()` は一時資料に実際の 470d を当てる10対照。引用符・コメント・複数行の値・改行形式と、本文だけの宣言・宣言なしを区別し、Check 489 が毎回実行する。正式な文書や面の一覧を書き換えない。
 
 ## Change impact
 
