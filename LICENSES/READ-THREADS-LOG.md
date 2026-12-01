@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READ-THREADS-LOG.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の唯一の「読んだ」の源) / LICENSES/AS-OF.md (「未読スレッドの残り」の件数と直近の 1 件)
 ---
 
