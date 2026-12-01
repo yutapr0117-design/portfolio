@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/census_board_self_identification.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-27
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt
 ---
 
@@ -19,11 +19,14 @@ canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2
 
 `DOSSIER_ARCHIVE_CACHE=<dir> python3 .github/scripts/census_board_self_identification.py [<名の正規表現>]`
 
+`python3 .github/scripts/census_board_self_identification.py --self-test-inputs` は、一時cacheと実CLIで正常な抽出・役の行0件・名前の不一致と入力の欠落・不正を12条件で対照する。実在のcacheや役職の記録を変更しない。
+
 ## Constraints
 
 - **在任の下限の根拠だけ。否定の根拠にしない**（名乗らない月も在任でありうる）。署名は自己申告で正式な記録ではない。
 - body の行の多くは理事会への言及で、自己申告ではない。読んで選ぶ。
-- CI に入れない・Check にしない（否定の根拠にできないので RED の基準にならない）。
+- 対象月が1件も無い場合、月次取得物にmboxの開始が無い場合、通にヘッダと本文の境界が無い場合は、一覧を出す前に終了2で止める。空・HTML・ヘッダと本文の境界を失った通を正常な0件にしない。通が読めて役の行が無い場合や名前のフィルタに当たらない場合は正常な終了0のまま。
+- 実アーカイブの役の件数はCIのCheckにしない（否定の根拠にできないので RED の基準にならない）。Check 489 には入力と終了状態の合成対照だけを接続する。取得物の完全性や役の名乗りの真偽を証明する検査ではない。
 
 ## Change impact
 
