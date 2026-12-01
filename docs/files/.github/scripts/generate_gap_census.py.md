@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/generate_gap_census.py
 audience: ai, human (新卒), 監査人, OSI license-review participants, 第三者全般
-last-updated: 2026-11-11
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.gap-census.md (この script の生成物) / .github/scripts/measure_gap_claim.py (同じ母集団で送る本文の主張を測る script)
 ---
 
@@ -23,6 +23,9 @@ census は「承認済み N 本の全数に当てた」と主張する文書で�
 
 ## How
 
+- 取得前の索引選択は `_lib_spdx_population.approved_spdx_rows()` を使い、承認・deprecated の明示値を JSON の真偽値として検証する。
+  承認が不明な欠落値や、文字列・数値・null では、本文の取得とキャッシュ書換えに進まず STOP / exit 2 を返す。
+  deprecated の省略時だけ false を保ち、承認済みから非 deprecated と deprecated を分ける。
 - **本文中の件数はすべて表を数えて出す**。手で書いた数は無い（Check 460 / 476 の教訓: 手で書いた数は他の更新に巻き込まれて drift する）
 - **手で判定したもの**（特許許諾の分類 `明示` / `M-免責` / `M-方針` … と範囲 `S1` / `S2` / `S3`）は script 内の定数に**データとして**置いてある。判定の根拠は census 本文の「判定基準」節
 - **`READ_PATENT`** は 2026-09-25 に本文を読んで分類した `patent` を含む本の全集合（3.29.0・82 本）。新しい版でここに無い本が `patent` を含んでいたら**生成を止める** —— 読まずに既定値 `明示` / `S1` に落ちるのを防ぐため
@@ -33,7 +36,8 @@ census は「承認済み N 本の全数に当てた」と主張する文書で�
 
 ## Constraints
 
-- **CI では走らせない** —— 外部取得は壊れやすい（`CLAUDE.md` §7）。`spdx.org` は一部の環境から 403 になるため、GitHub 上の同一データ（`raw.githubusercontent.com/spdx/license-list-data`）を使う
+- **外部取得は CI では走らせない** —— 外部取得は壊れやすい（`CLAUDE.md` §7）。`spdx.org` は一部の環境から 403 になるため、GitHub 上の同一データ（`raw.githubusercontent.com/spdx/license-list-data`）を使う。
+  Check 489 は `_lib_spdx_population.py` から固定応答を渡す実 CLI の正常・不正対照を行う。
 - 取得に失敗した本は 0 件として数えず `failed` に記録し、exit 1 を返す
 
 ## Change impact

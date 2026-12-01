@@ -30,6 +30,8 @@ import sys
 import urllib.parse
 import urllib.request
 
+from _lib_spdx_population import approved_spdx_rows
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUTFILE = ROOT / "LICENSES" / "ACD-1.0.gap-census.md"
 CACHE = pathlib.Path(os.environ.get("GAP_CENSUS_CACHE", "/tmp/gap-census-cache"))
@@ -44,12 +46,15 @@ def _get(url):
 
 def fetch():
     """isOsiApproved かつ非 deprecated の本文を取得し、sha256 と取得時刻を記録する."""
-    CACHE.mkdir(parents=True, exist_ok=True)
     idx = json.loads(_get(BASE + "json/licenses.json"))
-    ok = sorted(l["licenseId"] for l in idx["licenses"]
-                if l.get("isOsiApproved") and not l.get("isDeprecatedLicenseId"))
-    dep = sorted(l["licenseId"] for l in idx["licenses"]
-                 if l.get("isOsiApproved") and l.get("isDeprecatedLicenseId"))
+    try:
+        approved = approved_spdx_rows(idx["licenses"])
+    except ValueError as exc:
+        print(f"STOP: {exc}; no census sources were written", file=sys.stderr)
+        return 2
+    ok = sorted(l["licenseId"] for l in approved if not l.get("isDeprecatedLicenseId", False))
+    dep = sorted(l["licenseId"] for l in approved if l.get("isDeprecatedLicenseId", False))
+    CACHE.mkdir(parents=True, exist_ok=True)
     sha, failed = {}, []
     for lid in ok:
         try:

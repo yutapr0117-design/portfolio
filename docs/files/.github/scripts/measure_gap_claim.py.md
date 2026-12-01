@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_gap_claim.py
 audience: ai, human (新卒), 監査人, OSI license-review participants, 第三者全般
-last-updated: 2026-11-11
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.submission.md §B.0 (この script を「the command is in the repository」と述べている面) / LICENSES/AS-OF.md (測定結果と検証日) / LICENSES/ACD-OSI-BOTTLENECKS.md B10
 ---
 
@@ -32,6 +32,9 @@ repository."* と述べる。** その約束は**実際に走るものが在っ�
 ## How
 
 - SPDX の公開 JSON（index + 各ライセンス詳細）を取得し、`licenseText` を小文字化して部分文字列で検索
+- 索引は `_lib_spdx_population.approved_spdx_rows()` で承認・deprecated の明示値を JSON 真偽値として検証する。
+  承認が不明な欠落値や、文字列・数値・null なら、本文取得と件数表示に進まず STOP / exit 2 を返す。
+  deprecated の省略は false とし、この道具が測る承認済み全件には deprecated の行も従来どおり含める。
 - **正規表現ではなく素の部分文字列**にしてある ——**検出器が凝るほど、外れたときに気付きにくい**
   （2026-09-10 に pipermail の折り返しヘッダで実証した）
 - `--verbose` で該当 `licenseId` も出す
@@ -43,7 +46,8 @@ repository."* と述べる。** その約束は**実際に走るものが在っ�
 
 ## Constraints
 
-- **ネットワークが要る。CI では走らせない** ——外部サービスへの定期取得は壊れやすい（`CLAUDE.md` §7）
+- **外部取得は CI では走らせない** ——外部サービスへの定期取得は壊れやすい（`CLAUDE.md` §7）。
+  Check 489 は `_lib_spdx_population.py` から固定応答を渡し、実 CLI が正常な母集団を保ち、不正なフラグでは止まることを照らす。
 - **測っているのは語の有無であって効果ではない。** permissive ライセンスは「すべての利用」を
   許すことで機械学習を暗黙に許している ——**script の出力自身がその但し書きを印字する**
 - 結果を引用するときは **SPDX List の版と取得日を併記する**（`AS-OF.md` の規律）

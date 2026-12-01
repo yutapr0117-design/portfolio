@@ -40,6 +40,8 @@ import json
 import re
 import sys
 import urllib.request
+
+from _lib_spdx_population import approved_spdx_rows
 from pathlib import Path
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -165,7 +167,7 @@ def _corpus(argv: list[str]):
                 f"  source: {WP_LICENSE_API.format('1, 2, …')}"), rows
 
     index = json.loads(_get(INDEX))
-    osi = [l["licenseId"] for l in index["licenses"] if l.get("isOsiApproved")]
+    osi = [l["licenseId"] for l in approved_spdx_rows(index["licenses"])]
     rows = []
     for lid in osi:
         try:
@@ -179,7 +181,11 @@ def main() -> int:
     if "--self-test" in sys.argv:
         return self_test()
     verbose = "--verbose" in sys.argv
-    label, rows = _corpus(sys.argv)
+    try:
+        label, rows = _corpus(sys.argv)
+    except ValueError as exc:
+        print(f"STOP: {exc}; no complete measurement was calculated", file=sys.stderr)
+        return 2
     print(label)
 
     hits: dict[str, list[str]] = {t: [] for t in TERMS}
