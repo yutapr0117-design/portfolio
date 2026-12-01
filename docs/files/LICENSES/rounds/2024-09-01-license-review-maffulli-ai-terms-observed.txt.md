@@ -15,6 +15,8 @@ Stefano Maffulli 氏（OSI Executive Director）が 2024-09-01 に `license-revi
 
 B15 と B4 に効く一次資料で、スレッド *Adapting the license-review process to AI* はドシエに無かった。依拠する原文をリポジトリに置く。
 
+Maffulli 氏は、データセット、文書、モデルのパラメーターに及ぶ条件の審査と、個々の AI システムの適合判定を区別した。ACD についても、コードと重みを含む作品の許諾条項を示すことと、特定のモデルの開放性を立証することを別々に説明できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2024-09-01-license-review-maffulli-ai-terms-observed.txt#L19-L20) · [ACD-1.4 §1.3](../../../../LICENSES/ACD-1.4.txt#L79)
+
 ## How
 
 公開アーカイブ `2024-September.txt` から 2026-11-07 に取得し、該当の 1 通だけを切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
