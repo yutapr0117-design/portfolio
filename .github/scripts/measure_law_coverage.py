@@ -31,7 +31,29 @@ L = ROOT / "LICENSES"
 SNAP = re.compile(r"(?<![A-Za-z0-9._-])(\d{4}-\d{2}-\d{2}-[A-Za-z0-9][A-Za-z0-9._-]*-snapshot\.txt)(?![A-Za-z0-9._-])")
 # 法令・判例の出所 (OSI の頁や FAQ の写しは法源でないので、当たっていない写しの数に入れない)
 LAW_HOST = re.compile(r"https?://[^/\s]*(?:gesetze-im-internet|legislation\.gov\.uk|e-gov\.go\.jp|legifrance|law\.cornell|uscode\.house|"
-                      r"govinfo|eur-lex|wipo\.int|caselaw\.|courtlistener|lexaris|gesetze\.co/urteile|laws-lois\.justice|copyright\.or\.kr|chinadaily\.com\.cn/npc)")
+                      r"govinfo|eur-lex|wipo\.int|caselaw\.|courtlistener|lexaris|gesetze\.co/urteile|laws-lois\.justice|copyright\.or\.kr|chinadaily\.com\.cn/npc)"
+                      r"|https?://(?:[a-z0-9-]+\.)*(?:legislation\.gov\.au|courts\.go\.jp|uscourts\.gov)(?=[:/?#\s]|$)")
+
+
+def is_law_snapshot(text: str) -> bool:
+    """URL-based inventory hint, not a certification of the source's legal authority.
+
+    >>> is_law_snapshot("Source: https://www.legislation.gov.au/C1968A00063/")
+    True
+    >>> is_law_snapshot("Source: https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92503.pdf")
+    True
+    >>> is_law_snapshot("Source: https://www.ca4.uscourts.gov/Opinions/Published/121802.P.pdf")
+    True
+    >>> is_law_snapshot("Source: https://www.gesetze-im-internet.de/bgb/__151.html")
+    True
+    >>> is_law_snapshot("Source: https://opensource.org/blog/")
+    False
+    >>> is_law_snapshot("Source: https://courts.go.jp.example.org/x")
+    False
+    >>> is_law_snapshot("Source: https://notuscourts.gov/x")
+    False
+    """
+    return LAW_HOST.search(text[:1500]) is not None
 
 
 def snapshot_names(text: str) -> list[str]:
@@ -324,7 +346,7 @@ def main(argv: list[str]) -> int:
     for s, cs in snaps.items():
         for c in cs:
             by_clause[c]["snaps"].add(s)
-    law = {s for s in snaps if LAW_HOST.search((L / "rounds" / s).read_text(encoding="utf-8")[:1500])}
+    law = {s for s in snaps if is_law_snapshot((L / "rounds" / s).read_text(encoding="utf-8"))}
     orphan = [s for s, cs in snaps.items() if not cs and s in law]
     unf = [(c, u) for c in sorted(by_clause, key=ckey) for u in by_clause[c]["unfetched"]]
     with_snap = [c for c in clauses if by_clause[c]["snaps"]]
