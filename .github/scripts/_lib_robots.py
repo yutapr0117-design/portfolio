@@ -77,3 +77,72 @@ def robots_group_errors() -> list[str]:
         cases.append((extension, f"User-agent: A\n{extension}\nUser-agent: B\nDisallow: /LICENSES/", both))
     return [f"robots group self-test: {name}" for name, text, expected in cases
             if parse_robots_groups(text) != expected]
+
+
+
+
+def robots_uri_octets(value: str) -> str:
+    """Normalize URI octet spellings for robots path comparison (RFC 9309 §2.2.2).
+
+    Decode percent-encoded unreserved ASCII only. Encoded reserved characters
+    stay distinct from delimiters; normalize their hex case and encode UTF-8.
+    The caller still interprets literal '*' and '$' in a rule as pattern syntax.
+
+    >>> robots_uri_octets('/%70ortfolio/LICENSES/%41CD%2d1%2e4.txt')
+    '/portfolio/LICENSES/ACD-1.4.txt'
+    >>> robots_uri_octets('/a%2fb/%7e/%e3%83%84')
+    '/a%2Fb/~/%E3%83%84'
+    >>> robots_uri_octets('/ツ')
+    '/%E3%83%84'
+    >>> robots_uri_octets('/a%2A%24%23')
+    '/a%2A%24%23'
+    >>> robots_uri_octets('/a%2541')
+    '/a%2541'
+    """
+    def decode(match):
+        octet = int(match[0][1:], 16)
+        char = chr(octet)
+        if 65 <= octet <= 90 or 97 <= octet <= 122 or 48 <= octet <= 57 or char in '-._~':
+            return char
+        return f'%{octet:02X}'
+
+    normalized = re.sub(r'%[0-9A-Fa-f]{2}', decode, value)
+    return ''.join(char if ord(char) < 128 else ''.join(f'%{byte:02X}' for byte in char.encode('utf-8'))
+                   for char in normalized)
+
+
+def robots_rules_allow(rules: list[tuple[str, str]], path: str) -> bool:
+    """Compare normalized rule octets; the longest match wins, with Allow ties."""
+    path = robots_uri_octets(path)
+    best = (-1, True)
+    for kind, value in rules:
+        if not value:
+            continue
+        value = robots_uri_octets(value)
+        pattern = '^' + re.escape(value).replace(r'\*', '.*').replace(r'\$', '$')
+        choice = (len(value), kind == 'allow')
+        if re.match(pattern, path) and choice > best:
+            best = choice
+    return best[1]
+
+
+def robots_matching_errors() -> list[str]:
+    """Regression controls for rule equivalence, specificity and reserved bytes."""
+    cases = [
+        ('encoded unreserved', [('disallow', '/%41CD')], '/ACD', False),
+        ('encoded URI', [('disallow', '/ACD')], '/%41CD', False),
+        ('encoded Allow tie', [('disallow', '/ACD'), ('allow', '/%41CD')], '/ACD', True),
+        ('encoded Disallow tie', [('allow', '/ACD'), ('disallow', '/%41CD')], '/ACD', True),
+        ('specificity after normalization', [('allow', '/%41%43%44'), ('disallow', '/ACD/file')], '/ACD/file', False),
+        ('specific encoded deny', [('allow', '/ACD'), ('disallow', '/%41CD/file')], '/ACD/file', False),
+        ('reserved slash', [('disallow', '/a%2Fb')], '/a/b', True),
+        ('hex case', [('disallow', '/a%2fb')], '/a%2Fb', False),
+        ('case sensitive', [('disallow', '/acd')], '/ACD', True),
+        ('UTF-8', [('disallow', '/ツ')], '/%E3%83%84', False),
+        ('encoded star is literal', [('disallow', '/a%2Ab')], '/axyzb', True),
+        ('wildcard', [('disallow', '/a*b$')], '/axyzb', False),
+        ('end marker', [('disallow', '/a*b$')], '/axyzb/extra', True),
+        ('empty rule', [('disallow', '')], '/ACD', True),
+    ]
+    return [f'444d: robots URI matching self-test {name}' for name, rules, path, expected in cases
+            if robots_rules_allow(rules, path) != expected]
