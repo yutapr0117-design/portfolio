@@ -17,7 +17,7 @@ canonical-ref: .github/scripts/_lib_mbox_envelope.py / .github/scripts/checks_ci
 
 ## How
 
-`python3 .github/scripts/_selftest_mbox_envelopes.py [checkout] [--json]`。一時Gitにscriptと合成資料を置き、8形式×7経路を別プロセスで走らせる。rules / threads / read_thread / retractions / board / add_round dry-run と、実read_messagesの各通bytesを照らす。
+`python3 .github/scripts/_selftest_mbox_envelopes.py [checkout] [--json]`。一時Gitにscriptと合成資料を置き、8形式×8経路を別プロセスで走らせる。rules / threads / read_thread / retractions / board / add_round dry-run と、実read_messagesの各通bytes・保存済みroundsの通数と原文照合を照らす。
 
 ## Constraints
 
@@ -29,7 +29,7 @@ canonical-ref: .github/scripts/_lib_mbox_envelope.py / .github/scripts/checks_ci
 
 ## Change impact
 
-Check 489 は56条件と保護対象不変の成功を要求する。旧consumerの失敗と修正後の成功は同一の対照で比較する。
+Check 489 は64条件と保護対象不変の成功を要求する。旧consumerの失敗と修正後の成功は同一の対照で比較する。
 
 ## Audience-specific notes
 
