@@ -41,7 +41,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   assert claims that treat a permitted use as wrongful, with listed exceptions. Read literally that reaches
   a claim against someone who attacks you with a tool you released
   ([`ACD-1.1-SELF-AUDIT.md`](ACD-1.1-SELF-AUDIT.md) §3zf, in Japanese). Many laws do not let a promise
-  made in advance cover deliberate harm; no lawyer has checked how far this one goes. The 1.5 draft limits it, and is not fixed and not applied.
+  made in advance cover deliberate harm; no lawyer has checked how far this one goes. The 1.5 draft proposes to limit that promise. It is not a final or applied version: its text and change list are pinned for the independent reading under [the 1.5 gate](ACD-1.5-GATE.md).
 - **You cannot answer a patent suit by ending the suer's rights.** Retaliation clauses are absent,
   and a competitor can take the work and still sue you (`ACD-1.0.against.md` #174).
 - **If you serve copies from your own server, read §5.2 first.** In 1.0 to 1.3 you covenant not to
@@ -259,8 +259,7 @@ patent licences, know where they stop.** In 1.0 to 1.4 a contributor is a Dedica
 §8.1 reaches infringement caused by subject matter contained in the Work as made available by the Dedicator; a claim that the project infringes only
 once the contribution is merged into it can be read to fall outside the contributor's licence (errata
 [E95](ACD-1.0.errata-2.md)). Apache-2.0 names that case and ACD-1.4 does not; ACD-1.4's Section 15.1 takes the wider reading, and no
-lawyer has checked which reading a court would take. These three are repaired in the 1.5 draft, which is not
-fixed and not applied.
+lawyer has checked which reading a court would take. The 1.5 draft proposes changes addressing these three points; their effect has not yet passed the pinned independent-reading gate. The draft is not final or applied. Do not rely on it as a substitute for the version identified in the root `LICENSE`.
 
 There is nothing to register, and you do not need to tell us.
 
