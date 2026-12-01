@@ -86,6 +86,10 @@ def verify_sources(meta: dict, rows: list[str]) -> dict[str, str] | None:
         meta = {}
         issues.append("the source manifest is not an object")
     digests = meta.get("sha256")
+    grant_labels = {"0", "M-免責", "M-方針", "M-留保", "明示", "明示（不行使）", "選択式"}
+    if any(len(c) <= 4 or c[4] not in grant_labels for c in cells):
+        print("Unrecognised patent-grant classification in census", file=sys.stderr)
+        return False
     if not ids or len(set(ids)) != len(ids):
         issues.append("the census is empty or has duplicate identifiers")
     if meta.get("approved_nondeprecated") != len(ids):
