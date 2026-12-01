@@ -2,6 +2,7 @@
 """Exercise Check 506 local source locations with temporary files and the public dossier."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -33,6 +34,7 @@ def fingerprint(root):
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__, allow_abbrev=False).parse_args()
     records = []
     with tempfile.TemporaryDirectory(prefix="acd-case-local-source-") as temporary:
         workspace = Path(temporary)
