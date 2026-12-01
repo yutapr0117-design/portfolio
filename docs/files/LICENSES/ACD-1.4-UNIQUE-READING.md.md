@@ -32,6 +32,8 @@ canonical-ref: .github/scripts/measure_legal_uncertainty.py / LICENSES/ACD-1.4-T
 
 本文の作者、適用対象の Dedicator、名称・識別子を管理する Steward は別の役割として読む。兼務や役の譲渡の事実は条文の語だけから推定しない。
 
+法律の特定の権利の例外を章全体の除外と読み替えない。英国の computer-generated の法定定義は、ACD の Machine-Generated Material の定義と別に照合する。
+
 ## Change impact
 
 草案の版が上がれば `ACD-N.M-UNIQUE-READING.md` を作る（道具は glob で最新の版を読む）。

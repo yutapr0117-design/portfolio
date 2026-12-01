@@ -2,6 +2,8 @@
 file: LICENSES/ACD-1.0.against.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
 last-updated: 2026-12-01
+
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/READY-TO-SUBMIT.md / LICENSES/REVIEWERS.md
 ---
 
@@ -25,6 +27,8 @@ canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/
 体裁を変えた弁護になる。
 
 ## How
+
+- 156 の EU 報酬の説明は、第 5 条の賃貸の放棄不能と、第 6 条の公貸の制度を分ける。6 条 3 項が加盟国に認める特定カテゴリーの施設への支払免除を落とさず、個別の支払義務を ACD の適用だけから決めない。
 
 「答えられるか」ではなく「**審査者が持ち出しうるか**」を採用基準にする。分類は
 `Unanswerable by us` / `Unresolved` / `Accepted cost` / `Answered` の 4 つで、

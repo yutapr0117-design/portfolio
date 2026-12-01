@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.clause-reference.md / LICENSES/ACD-1.4-CHANGELIST.md
 ---
 
@@ -20,6 +20,8 @@ canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.clause-reference.md / LIC
 節ごとに書き手と、1.4 の本文に当てる照合役を置いた workflow で作り、そのあと portfolio-00 が挙げた「1.0 の表から引き継ぐと誤る説明」を該当する節に当てた。引用は草案の本文に逐語で在ることを機械で確かめた。
 
 ## Constraints
+
+- §3.2 は Luksan 判決の私的複製補償に関する射程を参照する（2026-12-01・別の AI の読みで、我々は未読）。放棄不能の説明を全報酬へ広げず、本人・弁護士のレビュー済みとはしない。
 
 - 本文が勝つ。齟齬があれば本文に合わせてこの file を直す。
 - 法的効果を確立したものとして書かない。記録が開いた問いとするものは開いたまま書く。
