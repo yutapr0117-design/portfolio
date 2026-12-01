@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_seo_meta.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-07-06
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
 
@@ -25,6 +25,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 38・重大マイルス
 
 ## Constraints
 
+- Check 159 は静的 JSON-LD の入れ子の `@context` も構造で読む。`license` の URL が正しくても、局所 context がその語を無効化・別の語彙へ割り当てると許諾の宣言として読めない。リポジトリ既存の literal `https://schema.org` の規約を全深度で守り、`_lib_io.noncanonical_jsonld_contexts` の正負対照も同じ Check で走らせる（2026-12-01）。
+- 根拠は [JSON-LD 1.1 §4.1](https://www.w3.org/TR/json-ld11/#advanced-context-usage)。object / array / null の context 自体が仕様違反だとはしない。この検査群が語のキーをそのまま読むためのリポジトリの規約であり、JSON-LD 全体の展開器ではない。
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。

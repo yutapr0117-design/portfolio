@@ -387,6 +387,41 @@ def html_attributes(src: str) -> list[tuple[str, str, str | None, str]]:
     return out
 
 
+def noncanonical_jsonld_contexts(value, path="$") -> list[str]:
+    """Find local contexts outside this repository's literal Schema.org profile.
+
+    JSON-LD allows nested contexts to reset or redefine `license`; reading only
+    the root context cannot establish what the nested property means. This is a
+    profile guard, not a JSON-LD expander. The caller also requires a root context.
+
+    >>> noncanonical_jsonld_contexts({'@context': 'https://schema.org', '@graph': [{'license': 'ACD'}]})
+    []
+    >>> noncanonical_jsonld_contexts({'nested': {'@context': 'https://schema.org'}})
+    []
+    >>> noncanonical_jsonld_contexts({'nested': {'@context': None, 'license': 'ACD'}})
+    ['$/nested/@context']
+    >>> all(noncanonical_jsonld_contexts({'@graph': [{'@context': c}]}) for c in (
+    ...     {'license': None}, {'license': {'@id': None}}, {'license': 'https://example.invalid/other'},
+    ...     {'@vocab': 'https://example.invalid/'}, ['https://schema.org', {'license': None}], False))
+    True
+    >>> noncanonical_jsonld_contexts({'description': '@context: null'})
+    []
+    """
+    out = []
+    if isinstance(value, dict):
+        for key, child in value.items():
+            child_path = f"{path}/{key}"
+            if key == "@context":
+                if child != "https://schema.org":
+                    out.append(child_path)
+            else:
+                out.extend(noncanonical_jsonld_contexts(child, child_path))
+    elif isinstance(value, list):
+        for i, child in enumerate(value):
+            out.extend(noncanonical_jsonld_contexts(child, f"{path}[{i}]"))
+    return out
+
+
 def html_tags(src: str, inert: tuple[str, ...] = ("template",)) -> list[tuple[str, dict[str, str | None]]]:
     """開始タグを ``(要素名 (小文字), {属性名 (小文字): 値})`` で列挙する。属性の順・引用符の種類を問わない。
 

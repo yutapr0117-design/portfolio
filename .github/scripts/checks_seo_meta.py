@@ -553,6 +553,10 @@ def run(ctx):
         import json as _json159
         _blocks159 = re.findall(r'<script type="application/ld\+json">(.*?)</script>', _idx159.read_text(encoding="utf-8"), re.S)
         _noctx159 = []
+        import doctest as _doctest159
+        import _lib_io as _io159
+        if _doctest159.testmod(_io159).failed:
+            _noctx159.append("入れ子の context の対照が失敗")
         for _i159, _b159 in enumerate(_blocks159):
             try:
                 _d159 = _json159.loads(_b159)
@@ -561,6 +565,8 @@ def run(ctx):
                 continue
             if not (isinstance(_d159, dict) and _d159.get("@context") == _expected159):
                 _noctx159.append(f"block {_i159}: @context = {(_d159.get('@context') if isinstance(_d159, dict) else type(_d159).__name__)!r}")
+            _noctx159 += [f"block {_i159}: {p} は canonical の文字列でない"
+                          for p in _io159.noncanonical_jsonld_contexts(_d159)]
         _ok159 = _count159 > 0 and _ctx159 == {_expected159} and bool(_blocks159) and not _noctx159
         check(
             _ok159,
