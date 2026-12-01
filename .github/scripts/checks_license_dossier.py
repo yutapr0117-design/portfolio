@@ -113,6 +113,41 @@ import subprocess
 import datetime as _dt461
 
 
+def _submission_claim458(window: str) -> bool:
+    """投稿先の直後40字にある既知の投稿済み表現を読む。曖昧な文の真偽は推定しない。"""
+    # 別の文・別の投稿先の提出済みを、この投稿先の状態へ結び付けない。
+    window = re.split(r"[。！？]|[.!?](?=\s|$)|license-(?:discuss|review)", window, maxsplit=1, flags=re.I)[0]
+    claim = re.search(r"投稿済み|提出済み?|submitted", window, re.I)
+    if not claim:
+        return False
+    # 「へは」は話題を示す助詞で、否定ではない。not は submitted の直前の場合だけ読む。
+    negative = re.search(r"まだ|出していない|未実施|未投稿|ではない|でもない|not sent|not yet|has not|nothing"
+                         r"|\b(?:not|never)\s*$", window[:claim.start()], re.I)
+    # 「提出済みではない」のように、既知の語の直後に付いた明示の否定も保持する。
+    after = re.match(r"\s*(?:ではない|ではありません|でない|じゃない)", window[claim.end():])
+    return not (negative or after)
+
+
+def _submission_regressions458() -> list[str]:
+    cases = [
+        ("へは提出済み。", True), ("へ提出済み。", True), ("に投稿済み。", True),
+        (": submitted on this date.", True), (": Submitted on this date.", True), (": SUBMITTED.", True),
+        (": not submitted.", False), (": NOT SUBMITTED.", False), (": Not Submitted.", False),
+        (": not yet submitted.", False), (": has not been submitted.", False), (": never submitted.", False),
+        ("へはまだ出していない。", False), ("へは未投稿。", False), ("へはまだ提出済みではない。", False),
+        ("へは提出済みではない。", False), ("へは提出済みではありません。", False),
+        (" is the future venue.", False), ("", False),
+        ("へは未提出。license-discuss へ提出済み。", False), ("へは未提出。補足資料は提出済み。", False),
+        ("へは提出済み。license-discuss へ未提出。", True), ("へは提出済み。別件は未提出。", True),
+        ("へは未提出、license-discuss へ提出済み。", False), ("へは提出済み、license-discuss へ未提出。", True),
+        (": pending. Notes submitted.", False), (": Submitted. Notes not submitted.", True),
+        (": pending! Notes submitted.", False), (": pending? Notes submitted.", False),
+        (" 1.4 was submitted.", True), (" 1.4 was not submitted.", False),
+    ]
+    return [f"投稿済み表現の対照 {i} が不一致" for i, (text, expected) in enumerate(cases, 1)
+            if _submission_claim458(text) != expected]
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -151,7 +186,7 @@ def run(ctx):
                 # 最も読まれるページなので、状態を述べる面として縛る。
                 "README.md",
             ]
-            _missing458, _false458 = [], []
+            _missing458, _false458 = [], _submission_regressions458()
             _others458 = {"license-discuss", "license-review"} - {_venue458}
             for _rel458 in _status458:
                 _p458 = ROOT / _rel458
@@ -169,16 +204,10 @@ def run(ctx):
                 #   書いた行に、無関係な否定語 (別の節の「でもない」) が同居していたため抑止された。
                 #   行という単位が粗すぎたのが原因なので、**近接** (venue の直後 40 字以内) で見る。
                 #   間に否定語が挟まる `license-review へはまだ出していない` は違反にしない。
-                _neg458 = re.compile(r"まだ|出していない|未実施|未投稿|ではない|でもない"
-                                     r"|not sent|not yet|has not|Not sent|へは|nothing")
-                _claim458 = re.compile(r"投稿済み|提出済|submitted")
                 for _o458 in _others458:
                     for _mo458 in re.finditer(re.escape(_o458), _t458):
                         _win458 = _t458[_mo458.end():_mo458.end() + 40]
-                        _mc458 = _claim458.search(_win458)
-                        if not _mc458:
-                            continue
-                        if _neg458.search(_win458[:_mc458.start()]):
+                        if not _submission_claim458(_win458):
                             continue
                         _ctx458 = _t458[max(0, _mo458.start() - 20):_mo458.end() + 40]
                         _false458.append(f"{_rel458}: …{_ctx458.strip()[:70]}…")
