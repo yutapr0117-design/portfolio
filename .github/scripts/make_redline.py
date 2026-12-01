@@ -191,7 +191,7 @@ def coverage(A: dict[str, str], B: dict[str, str], bullets: list[str]) -> list[t
     for b in bullets:
         keys = referenced_clauses(b, known) | ({"preamble"} if re.search(r"\bPreamble\b", b) else set())
         keys |= {f"head {n}" for n in re.findall(r"[Hh]eading of Section (\d+)\b", b)}  # 節の見出し ("The heading of Section 11 …")
-        quotes = " | ".join(" ".join(_words(q)) for q in re.findall(r'"([^"]+)"', b))
+        quotes = " | ".join(" ".join(_words(q)) for q in (m.group(1) or m.group(2) for m in re.finditer(r'"([^"]+)"|“([^”]+)”', b)))
         named.append((keys, quotes, b))
     out = []
     # Added and removed clauses, headings, and preamble text are changes too.
