@@ -135,7 +135,7 @@ may be withdrawal rather than a patch; `ACD-1.0.submission.md` §E.2 and
 **Historical discovery note:** the earlier summary reported two findings from a third party's
 adversarial reading and three from a citation audit, and invited a "sixth". That described an
 earlier set, not the present ledger or a provenance audit of every entry. **A further finding
-is a limitation of our review, not a fault in the person reporting it.** Record the source,
+is a failure of our review, not a fault in the person reporting it.** Record the source,
 affected version, and evidence for each new finding rather than treating this earlier count as
 a claim of completeness.
 
