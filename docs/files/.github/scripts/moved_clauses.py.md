@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/moved_clauses.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 16) / .github/scripts/make_redline.py (凍結した版どうしの語の差)
 ---
 
@@ -20,6 +20,10 @@ canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 16) / .g
 `<!-- EFFECT-DIFF: base=ACD-1.4 commit=<候補の commit> body-sha256=<候補> readers=2 read-sha256=<読んだ固定> reapplied=none|2.3,5.6 high=0 unsorted=0 -->`
 
 独立の読み手が 2 体以上・HIGH 0（`ACD-N.M-GATE.md` に合格の結果が在る版では、結果の listed-high と同じ実数）・仕分けの無い差 0・候補の本文の sha が草案と一致。読んだ固定が候補と違うなら、動いた条を当て直した列（reapplied）が要り、10 条を超えれば読み直し（議題 24）。
+
+記録の印は完全な1個だけを受け付ける。同じ印の再掲も、矛盾する2個目も、不完全な印と正常な印の混在も拒否する。
+`EFFECT-DIFF` のコメントの先頭と、構文を満たす印を別々に数え、不完全な印を読み飛ばして正常な1個へ進まない。
+この一意性確認は、記録された読みの妥当性・独立性を認定せず、印や正式な読みの記録を書き換えない。
 
 ## How (usage)
 
@@ -46,7 +50,7 @@ python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READIN
 
 - **新卒**: 「この行の判定は、いまの文についての判定か」を確かめる道具。
 - **監査人**: 台帳の行が古い本文についてのものでないことを、行ごとに再現できる。
-- **エンジニア**: CI では回さない。
+- **エンジニア**: 実記録を使う読みは手動のまま。印の一意性と従来の条参照抽出の合成対照は `--effect-stamp-self-test` として Check 489 から実行する。
 
 ## Touch points
 
