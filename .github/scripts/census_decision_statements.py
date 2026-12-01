@@ -417,7 +417,7 @@ def rules(out):
             when = "?"
         flat = re.sub(r"\s+", " ", own_text(body))
         for sentence in re.split(r"(?<=[.?!])\s+(?=[A-Z\"'(*])", flat):
-            if 25 < len(sentence) < 420 and RULE.search(sentence):
+            if 25 < len(sentence) and RULE.search(sentence):
                 # 末尾の条件・否定や条番号の句読点も規則文の一部。先頭90字だけで同じ文にしない。
                 key = " ".join(sentence.split()).casefold()
                 if key not in seen:
