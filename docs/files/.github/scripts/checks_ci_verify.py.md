@@ -164,6 +164,8 @@ Check 489 は `_lib_errata_closure.py --self-test` を実行し、終了コー�
 - Check 489 は `_selftest_dossier_delivery.py` の16条件で、実Git一覧と127.0.0.1のHTTP応答を使い、公開資料の照合が古い内容やHTMLの200応答を通さないことを検査する。実サイト・ネットワークの可用性はPRの合否に使わない。
 - Check 489 は `add_law_snapshot.py --source-url-self-test` を呼び、取得元 URL の空欄・改行・絶対 HTTP(S) の基本形と、既存の条番号/逐語/草案選択の doctest の成功を確認する。正常な query・fragment の文字列を保持し、保存・取得・正式読みは行わない。
 
+Check 489 は `add_round.py --selection-self-test` で、保存する通の件名と実際の選択条件がヘッダに残ることを確かめる。件名条件の先頭一致を、差出人等で絞った後の1件名の会話として表示する退行を止める。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。

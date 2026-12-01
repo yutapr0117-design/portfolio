@@ -27,6 +27,7 @@ import argparse
 import datetime
 import email.header
 import email.utils
+import json
 import os
 import re
 import subprocess
@@ -203,6 +204,28 @@ def new_output_problem(out: Path, mirror: Path) -> str | None:
     return None
 
 
+def selection_header(thread: list[str], picked: list[str], query: str, regex: bool) -> str:
+    r"""選択の来歴を名乗る。件名の部分一致を、先頭の1件名の会話だとは言い切らない。
+
+    >>> first = 'Subject: Proposal accepted\n\nFirst body.\n'
+    >>> second = 'Subject: Proposal rejected\n\nSecond body.\n'
+    >>> note = selection_header([first, second], [second], 'Proposal', False)
+    >>> note.splitlines()
+    ['Messages: 1 selected from 2 subject-filter matches.', 'Subject-filter: literal "Proposal"', 'Selected-subjects: ["Proposal rejected"]']
+    >>> selection_header([first, second], [first, second], 'Proposal.*', True).splitlines()[1:]
+    ['Subject-filter: regex "Proposal.*"', 'Selected-subjects: ["Proposal accepted", "Proposal rejected"]']
+    >>> reply = 'Subject: Re: [License-review] Proposal accepted\n\nReply.\n'
+    >>> selection_header([first, reply], [first, reply], 'Proposal', False).splitlines()[-1]
+    'Selected-subjects: ["Proposal accepted"]'
+    >>> json.loads(selection_header([first], [first], 'a "quote"\ncontinued', False).splitlines()[1].split(': literal ', 1)[1])
+    'a "quote"\ncontinued'
+    """
+    titles = list(dict.fromkeys(subject_core(header(message, "Subject")) for message in picked))
+    return (f"Messages: {len(picked)} selected from {len(thread)} subject-filter matches.\n"
+            f"Subject-filter: {'regex' if regex else 'literal'} {json.dumps(query)}\n"
+            f"Selected-subjects: {json.dumps(titles)}\n")
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         return self_test()
@@ -276,7 +299,6 @@ def main(argv: list[str]) -> int:
         for m in picked:
             print(f"  {header(m, 'Date')} | {header(m, 'From')} | {own(m)[:80]}")
         return 1
-    first = email.utils.parsedate_to_datetime(header(thread[0], "Date")).date().isoformat()
     senders = []
     for m in picked:
         name = re.sub(r"^.*\((.*)\)\s*$", r"\1", header(m, "From"))
@@ -284,12 +306,13 @@ def main(argv: list[str]) -> int:
             senders.append(name)
     retrieved, source_dates = source_copy_dates(srcs)
     today = datetime.date.today().isoformat()
-    title = subject_core(header(thread[0], "Subject"))
     body = "".join(picked)
     text = (f"Source: OSI {o.list} public archive, {', '.join(m + '.txt' for m in o.month)}\n"
             f"Retrieved: {retrieved} (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read {today})\n"
             f"Source-copy-mtimes-UTC: {source_dates}\n"
-            f"Messages: {len(picked)} of {len(thread)} in \"{title}\" ({first})\n"
+            + selection_header(thread, picked, o.subject_regex if o.subject_regex is not None else o.subject,
+                               o.subject_regex is not None)
+            +
             f"Senders: {', '.join(senders)}\n"
             f"Position: {o.position}\n\n----- begin verbatim -----\n" + body)
     lines = text.count("\n") + int(not text.endswith("\n"))
@@ -382,4 +405,9 @@ def self_test() -> int:
 if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test-source-dates"]:
         sys.exit(source_dates_selftest())
+    if sys.argv[1:] == ["--selection-self-test"]:
+        import doctest
+        tested = doctest.testmod()
+        print(f"selection-self-test: {tested.attempted - tested.failed} passed, {tested.failed} failed")
+        sys.exit(1 if tested.failed else 0)
     sys.exit(main(sys.argv[1:]))
