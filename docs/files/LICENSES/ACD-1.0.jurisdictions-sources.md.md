@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-sources.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (元の文書)
 ---
 
@@ -20,6 +20,8 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (元の文書)
 本文は移す前と同じで、見出しの番号（9・9a と (1)〜(11)）もこの文書が持つ。元の文書には、§ を前に置いた指しだけを残した（見出しが番号を名乗らないように）。他の文書の、元の文書の §9a (N) を指していた参照は、同じ PR でこの文書を指すよう書き換えた。
 
 ## Constraints
+
+- Kneschke の機械可読性は、2021 年後半の利用時点と主張・立証の限定を保つ。2026-12-01 の AI の照合は第三者掲載の判決文によるもので、本人・弁護士の既読や自然言語の留保の一般的な無効を意味しない。
 
 法的助言ではない。元の文書の §10（この文書の限界）がこの文書にも当たる。
 
