@@ -57,6 +57,10 @@ Sitemap 等の拡張行が User-agent の間にあっても共有 rule の所属
 
 444n は `_lib_reuse_annotations.py` で root REUSE.toml の実 annotation をパースし、共有の `_member_paths` に対する最後の一致を読む。全域の適用版と `LICENSES/rounds/` の NOASSERTION override を照合し、同じ helper の正負対照も実行する。
 
+444k の画面側は Node helper `_lib_sidebar_license.mjs` に実際の `components.js` と LICENSE 由来の URL・表示文を渡し、`Sidebar(false)` と `Sidebar(true)` の返す木を照合する。文字列を残したまま anchor が返らなくなった場合や、href・rel・表示文を別の要素へ分離した場合も止める。16 対照を毎回走らせ、旧全文部分一致が通す 11 個の欠落・矛盾と、計算した href / 分割した文字列を区別する。Node 不在・例外・不正な結果・20 秒超過を成功にはしない。
+
+`h` は要素と子を記録する注入実装で、ブラウザの CSS 可視性、実 `h` の DOM 変換、イベントの動作はこの検査の範囲外。Sidebar の home / light 状態の 2 モードを確認する。
+
 ## Constraints
 
 - 444k の README は英語と日本語の宣言を別々に照合する。一方の宣言を二度書いても他方の欠落を満たさない。既存形式の引用ブロックは読み、HTML コメント・コードフェンス・字下げコードに置いた見本は宣言やリンクの根拠にしない。表示される相対リンクが適用版の本文を指すことも検査する。リンク全体を inline code に入れた見本はリンクとして数えず、リンクのラベルだけに backtick を使う既存の形は読む。
