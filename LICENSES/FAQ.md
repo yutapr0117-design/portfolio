@@ -37,6 +37,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A2. 通知や帰属表示を残す必要はあるか
 
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `requirements.noticeRetention.value` を読むとき、false は受領者に通知の保存を求めない §10.2 を示す。一方、別条件の素材を作品に含めた適用者が対象外部分を識別できるようにする約束は §2.6 にある。同じ配布物でも、ミラーとして再配布する人と素材を組み込んだ適用者を区別する。
+
 > **English:** No. Section 10.2 says in terms that You need not give attribution, reproduce any
 > notice, state that the Work was modified, make source available, license anything under this
 > Dedication or any other terms, **retain this file**, or inform anyone of anything.
