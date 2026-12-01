@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+公有化だけを書いた宣言を過去にどう評価したかと、本草案が与える許諾の評価を分ける。§2.1の効力を未確定と仮定し、§2.2に独立した許諾の主体・対象・行為が書かれているか、§2.7が他の手段の無効をどう扱うかを確認する。
+
+[ACD-1.5 草案 §2.1](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L39-L48) ／ [ACD-1.5 草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L143-L150) ／ [ACD-1.5 草案 §2.7](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L204-L209) ／ [OSI の FAQ](https://opensource.org/faq)
+
 公開アーカイブのローカルの写しから 2026-11-23 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
 
 ## Constraints
