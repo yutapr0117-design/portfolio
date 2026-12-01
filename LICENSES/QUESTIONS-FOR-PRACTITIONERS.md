@@ -85,7 +85,7 @@ the Work was used is imposed."* (ACD-1.3 gave the reason *"because such a thresh
 
 **Why we doubt it.** The clause uses a causal test without a quantity threshold. A builder may know how much of the Work was supplied to its own training run; a downstream user may lack that information. That change removed the claim that users cannot determine a quantity threshold, so that claim is not a reason to prefer this test. Knowing the input quantity still does not, by itself, establish whether the particular infringing feature results from that input. **The question:** in your experience, can a model
 builder, or a court with expert help, decide that a feature results from particular training
-content? If not, does the second half (*"teaches or embodies"*) do the work on its own?
+content? Consider a feature present in the base checkpoint before fine-tuning on the Work. Which comparison would distinguish its prior existence from a change attributable to the Work? State which checkpoints or run records were actually available. If the causal question remains unresolved, does the second half (*"teaches or embodies"*) do the work on its own?
 
 ## 4. Which signals would your crawler or loader read as an opt-out? (§6.2, §6.3)
 
