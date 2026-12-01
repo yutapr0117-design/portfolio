@@ -610,7 +610,7 @@ def run(ctx):
                     ["node", str(ROOT / ".github/scripts/_lib_sidebar_license.mjs")],
                     input=_json444.dumps({
                         "source": (ROOT / "js/components.js").read_text(encoding="utf-8"),
-                        "href": f"/portfolio/{_rel444}", "label": f"License: {_spdx444}"}),
+                        "base": _site444, "href": _url444, "label": f"License: {_spdx444}"}),
                     cwd=ROOT, capture_output=True, text=True, timeout=20)
                 _out444k = _json444.loads(_render444k.stdout)
                 if (not isinstance(_out444k, dict) or not isinstance(_out444k.get("errors"), list)
