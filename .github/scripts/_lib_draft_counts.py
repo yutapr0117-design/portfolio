@@ -339,12 +339,14 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
         if skip(p.name) or "CLARITY-TRIAL" in p.name:
             continue
         for ln, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
-            for label, (_lt, lops), rxs in labels:
-                if label not in line:
-                    continue
-                a = line.index(label)
-                cut = re.search(r"\*\*20\d\d-\d\d-\d\d|（20\d\d-\d\d-\d\d", line[a:])
-                b = a + cut.start() if cut else len(line)
+            # 版の定義順で最初の名乗りを選ぶと、別版の数までその版で上書きする。
+            # 各出現から次の名乗りまでを読む。同じ版の繰返しも別の範囲にする。
+            claims = sorted((m.start(), label, values, rxs) for label, values, rxs in labels
+                            for m in re.finditer(re.escape(label), line))
+            for ci, (a, label, (_lt, lops), rxs) in enumerate(claims):
+                end = claims[ci + 1][0] if ci + 1 < len(claims) else len(line)
+                cut = re.search(r"\*\*20\d\d-\d\d-\d\d|（20\d\d-\d\d-\d\d", line[a:end])
+                b = a + cut.start() if cut else end
                 spans = []
                 for rx, vals, what in rxs:
                     for m in re.compile(rx).finditer(line, a, b):
@@ -358,9 +360,10 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
                     if not any(x <= s0 + len(d.group(0)) - 1 and s0 < y for x, y in spans) \
                             and not re.search(r"（T\d+ の(?:後|前)[^）]*）", line[a + d.end():a + d.end() + 20]):
                         errs.append(f"{p.name}:{ln} の「{label}」の後の差「{d.group(0)}」が、どの言い方にも読まれない（数が照らされない）")
-                for m in re.finditer(r"条文では ?([\d,]+) ?語長いまま", line):
+                # 日付の後でも現在形の「長いまま」は読むが、別版の名乗りを越えない。
+                # 最初の名乗りより前の修飾句は、従来どおりその最初の版に当てる。
+                for m in re.compile(r"条文では ?([\d,]+) ?語長いまま").finditer(line, a if ci else 0, end):
                     add(p, ln, line, m, [lops - g_ops], "条文の GPL-3.0 との差 (長いまま)")
-                break
     if scope == "all":
         prev = None
         # 要約の行は 2026-11-20 から草案の外の一覧 (CHANGES-ACD-N.M.txt) に在る。行の番号で書き換えるので、在るファイルそのものを読む
@@ -510,6 +513,61 @@ def apply_sites_selftest_errors() -> list[str]:
                 if second.exists() and second.read_text(encoding="utf-8") != "Count: 8\n":
                     errors.append(f"count update changed the invalid target: {case}")
     return errors
+
+
+def length_claim_scope_selftest() -> tuple[list[str], int]:
+    """合成の 3 本文と実 reader / writer で、同じ行の各版に数が帰属することを確認する。"""
+    from tempfile import TemporaryDirectory
+
+    a = "確定した ACD-1.0 は題名から 10 語"
+    b = "確定した ACD-1.4 は題名から 14 語"
+    d = "1.5 草案は題名から 12 語"
+    cases = [
+        ("single", a, a, 1),
+        ("ordered", a + "、" + b, a + "、" + b, 2),
+        ("reversed", b + "、" + a, b + "、" + a, 2),
+        ("wrong later", a + "、" + b.replace("14", "10"), a + "、" + b, 2),
+        ("wrong earlier", a.replace("10 語", "14 語") + "、" + b, a + "、" + b, 2),
+        ("wrong reversed earlier", b.replace("14", "10") + "、" + a, b + "、" + a, 2),
+        ("wrong reversed later", b + "、" + a.replace("10 語", "14 語"), b + "、" + a, 2),
+        ("three claims", a + "、" + b + "、" + a, a + "、" + b + "、" + a, 3),
+        ("repeated version", a + "、" + a.replace("10 語", "99 語"), a + "、" + a, 2),
+        ("draft first", d + "、" + b, d + "、" + b, 2),
+        ("draft last", b + "、" + d, b + "、" + d, 2),
+        ("wrong frozen before draft", b.replace("14", "99") + "、" + d, b + "、" + d, 2),
+        ("wrong draft after frozen", b + "、" + d.replace("12", "99"), b + "、" + d, 2),
+        ("English", "ACD-1.0 has 10 words; ACD-1.4 has 14 words", "ACD-1.0 has 10 words; ACD-1.4 has 14 words", 2),
+        ("English reversed wrong", "ACD-1.4 has 99 words; ACD-1.0 has 10 words", "ACD-1.4 has 14 words; ACD-1.0 has 10 words", 2),
+        ("mixed language", a + "; ACD-1.4 has 99 words", a + "; ACD-1.4 has 14 words", 2),
+        ("dated history", a + " **2026-11-01** 当時は題名から 99 語", a + " **2026-11-01** 当時は題名から 99 語", 1),
+        ("current after date", b + " **2026-11-01** 記録。条文では 5 語長いまま", b + " **2026-11-01** 記録。条文では 5 語長いまま", 2),
+        ("two current tails", b + "で条文では 5 語長いまま、" + a + "で条文では 1 語長いまま", b + "で条文では 5 語長いまま、" + a + "で条文では 1 語長いまま", 4),
+        ("leading current modifier", "条文では 5 語長いままの" + b, "条文では 5 語長いままの" + b, 2),
+    ]
+    errors = []
+    with TemporaryDirectory(prefix="acd-length-claims-") as directory:
+        lic = Path(directory) / "LICENSES"
+        lic.mkdir()
+        # 題名から 10 / 14 / 12 語、条文は 4 / 8 / 6 語。GPL の条文 3 語との差も独立に固定する。
+        for name, clause in (("ACD-1.0.txt", "Copy."), ("ACD-1.4.txt", "Copy and modify this work."),
+                             ("ACD-1.5-DRAFT.txt", "Read this draft.")):
+            ver = name.split("-")[1].removesuffix(".txt")
+            (lic / name).write_text(f"Title\nVersion {ver}\n1. DEFINITIONS\n  1.1 {clause}\nEND OF TERMS\n", encoding="utf-8")
+        (lic / "ACD-1.0.reviewer-positions.md").write_text("| GPL-3.0 | **20** | **3** |\n", encoding="utf-8")
+        path = lic / "fixture.md"
+        skip = lambda name: name != path.name
+        for name, before, after, expected_count in cases:
+            path.write_text(before + "\n", encoding="utf-8")
+            sites, bad = length_sites(lic, skip)
+            count, claims_bad = draft_length_claims(lic, skip)
+            if bad or len(sites) != expected_count or count != expected_count or bool(claims_bad) != (before != after):
+                errors.append(f"{name}: reader count={count}/{expected_count}, errors={bad or claims_bad}")
+            apply_sites(sites)
+            if path.read_text(encoding="utf-8") != after + "\n":
+                errors.append(f"{name}: writer changed another version or missed a claim")
+            if draft_length_claims(lic, skip)[1]:
+                errors.append(f"{name}: repaired claims still fail")
+    return errors, len(cases)
 
 
 def draft_length_claims(lic: Path, skip) -> tuple[int, list[str]]:
