@@ -682,7 +682,7 @@ releasing all rights whatsoever… **The document is internally contradictory.**
 
 Fontana 氏 2014-06-30（委員会の報告のスレッド）: *"We should not be quick to approve new licenses that seem to have problematically-drafted provisions even if the problems are not mentioned in the OSD (e.g., excessive vagueness, problems of comprehensibility, inconsistency across provisions)."* 続けて *"If this were an entirely new provision in a new license submitted by a non-lawyer with no affiliation with a prestigious institution, I am sure it would be criticized."*（#293）。
 
-Chestek 氏: *"The license may last to perpetuity, so it needs to be really well written."*（2020）、*"the open source license can't be sloppy; it has to be as perfect as possible."*（2025）、*"Because of the unintended complexity of this license, I do not believe that it should be approved."*（2024）。**1.4 草案が閉じ続けている欠陥の型は、この 3 つの語（曖昧・理解・条の間の不整合）に当たる。**
+Chestek 氏: *"The license may last to perpetuity, so it needs to be really well written."*（2020）、[*"the open source license can't be sloppy; it has to be as perfect as possible."*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-2of6.txt#L520-L521)（Chestek 氏が問題にしたのは、後のソフトウェアには別の版を使えても、既存の配布を含むライセンス移行には何年もかかり得ることだった）（2025）、*"Because of the unintended complexity of this license, I do not believe that it should be approved."*（2024）。**1.4 草案が閉じ続けている欠陥の型は、この 3 つの語（曖昧・理解・条の間の不整合）に当たる。**
 
 ### 未使用（B2）
 
