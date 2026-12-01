@@ -25,6 +25,8 @@ canonical-ref: LICENSES/ACD-1.2-CHANGELIST.md (条項の対応表) / LICENSES/AC
 
 ## How
 
+比較元・比較先は `N.M` の形で 0〜2 個指定する。1 個ならその版から現行草案へ比較し、指定した版を既定の 1.0 へ戻さない。余分な引数・不明なオプション・不完全な版番号は、本文を読む前に終了 2 とする。
+
 - 対象は外向きの文書（`measure_clause_overlap.py` の `_OUTWARD` から導出・`measure_quote_drift.py` と同じ走査先）。4 面の決め打ちだった間は想定問答と申請日の 1 枚が引く条を見ていなかった。引数なしは 1.0 → 現行草案
 - 本文は `moved_clauses.clauses` で条だけを切り出し、空白正規化後の完全一致で変更の有無を分ける。一致度が 0.97 を超えても、短い否定・条件・句読点の変更は変更一覧へ残す。`difflib` の一致度は再読の目安であり、法的効果の同一性を判定しない。条番号・次章の見出し・終端の語は比較に含めない。1.3 → 1.4 で §11 の見出しが変わっても、本文が同一の §10.5 を変更扱いにしない。`python3 -m doctest .github/scripts/measure_citation_drift.py` でこの凍結本文の対照を実行できる。
 - 条番号は識別子全体を読む。ドシエの `§1.104` の先頭を ACD `§1.10` として数えず、英字の接尾辞や追加の小数部も途中で切らない。小文字の `section N.M` と小項目つきの `§N.M(a)`、文末の `See §1.10.` は読める。`python3 -m doctest .github/scripts/measure_citation_drift.py` で境界例を確認できる。

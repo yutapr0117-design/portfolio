@@ -17,6 +17,7 @@
 
 使い方:
     python3 .github/scripts/measure_quote_drift.py            # 1.0 → 現行草案
+    python3 .github/scripts/measure_quote_drift.py 1.4        # 比較元 1.4 → 現行草案
     python3 .github/scripts/measure_quote_drift.py 1.0 1.4    # 版を指定
 """
 from __future__ import annotations
@@ -52,6 +53,14 @@ def _current_draft_version() -> str:
             if m:
                 return m.group(1)
     raise SystemExit("ERROR: 作業中の草案 (pointer でない ACD-*-DRAFT.txt) が見つからない")
+
+
+def comparison_versions(arguments: list[str]) -> tuple[str, str]:
+    """0〜2 個の版指定を読み、指定した値を黙って捨てない。1 個なら比較元を指定する。"""
+    if len(arguments) > 2 or any(not re.fullmatch(r"\d+\.\d+", value) for value in arguments):
+        raise ValueError("版は N.M の形で 2 つまで指定する: [比較元 [比較先]]")
+    return (arguments[0] if arguments else "1.0",
+            arguments[1] if len(arguments) == 2 else _current_draft_version())
 
 
 def norm(s: str) -> str:
@@ -175,8 +184,11 @@ def main() -> int:
     if any(a in ("-h", "--help") for a in sys.argv[1:]):
         print(__doc__)
         return 0
-    old = sys.argv[1] if len(sys.argv) > 1 else "1.0"
-    new = sys.argv[2] if len(sys.argv) > 2 else _current_draft_version()
+    try:
+        old, new = comparison_versions(sys.argv[1:])
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     try:
         b_old, b_new = body(old), body(new)
     except (OSError, ValueError) as exc:
