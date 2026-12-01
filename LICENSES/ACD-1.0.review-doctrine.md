@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-doctrine.md
 audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
-last-updated: 2026-11-28
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (他の提出に何が起きたかの記録) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -727,15 +727,15 @@ unserved"*）で、前半に我々は答えられない**（#255）。**本節�
 **(2)** 2007 年の理事会であり、Kuhn 氏の定式は後年のものである ——**新しいほうが後で述べられた**。
 **(3)** Ms-PL の背後には Microsoft があり、**再利用可能性だけが通した要因ではない。**
 
-### 🟡 そして #268 の機構が、別の年・別の議長で再現している
+### 🟡 名称への異議と、条文の法的曖昧さへの判断を分ける
 
 Nelson 氏は名称への異議にこう答えている ——
 *"Will the name mislead anybody? **Not after this discussion, it won't.**"*
 
-**#268 は CAL（曖昧さを容れて承認）と Project Tick GPL（曖昧さを理由に否決）の対から、
-「曖昧さ自体ではなく、議論で解けないことが致命である」を引き出した。**
-**本節はその機構の、2007 年・別の議長による独立した 2 例目である** ——
-**異議は議論を通ることで無害化される、と述べているのは我々ではなく決める側である。**
+**これは Nelson 氏が Ms-PL の名称について述べた判断である。** CAL と Project Tick GPL の
+条文の曖昧さとは争点が異なり、同じ機構の独立した再現とは数えない（#268 の限定は
+`review-outcomes.md` §1.126）。**議論が判断を助けることと、議論を通せば異議が無害化する
+一般則があることは別である。**
 **そして議論を通るには、議論の場に居なければならない（B14）。**
 
 ### この節が establish しないこと
@@ -790,8 +790,9 @@ Unlicense"* と述べている。****有力な反対が残ったまま承認は�
 the document would most likely be interpreted as a license and that the license met the OSD"*
 と述べる。**B1（法的レビュー不在）に対する最も鋭い形がここにある** ——
 **我々が依拠する先例は、まさに我々が欠いているものによって線を越えた。**
-そして**その一致はリスト上の議論で生まれた**ので、**#268 の機構の 3 例目**でもある
-（CAL 2020 / Ms-PL 2007 に続く）——**議論の場に居られないこと（B14）の費用がまた 1 段上がる。**
+**これはリスト上の法的な検討の重要性を示すが、CAL や Ms-PL と同じ因果機構の 3 例目とは数えない。**
+法的解釈への見解、名称への異議、各条の曖昧さは別々に評価する。**B14 により議論の場へ
+参加できない費用は残るが、参加すれば同じ結末になるとは言えない。**
 
 **(4) category は提出者の希望どおりにならなかった** —— 提出者は
 *"Popular and Widely-Used or With Strong Communities"* を求めたが、委員会は
