@@ -2,7 +2,7 @@
 file: LICENSES/rounds/2026-09-14-license-review-openmdw-thread-observed.txt
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-09-15
-canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.review-corpus.md §1.82 / LICENSES/ACD-1.0.against.md #146 / LICENSES/ACD-1.0.comparison.md §1
+canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.review-outcomes.md §1.88 / LICENSES/ACD-1.0.against.md #146 / LICENSES/ACD-1.0.comparison.md §1
 ---
 
 # LICENSES/rounds/2026-09-14-license-review-openmdw-thread-observed.txt
