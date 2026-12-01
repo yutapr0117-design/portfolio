@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.board-decisions.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-13
+last-updated: 2026-12-01
 canonical-ref: LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt (逐語) / LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-OSI-BOTTLENECKS.md (B2 / B10)
 ---
 
@@ -30,8 +30,9 @@ by a project**"*（2025-07-18）。**duplicative（#84）と not-used（B2）の
 `https://opensource.org/minutes` の索引から全 12 回（2025-06-20〜2026-06-29）を
 ブラウザ相当の UA で取得し、逐語を `rounds/` へ保存した上で分析した。
 
-**節を足すときの行き先**: その文が**議論**なら `review-corpus.md`（アーカイブ全体の測定）か
-`review-precedents.md`（個別スレッドの読み）、**決定**ならここ。
+**節を足すときの行き先**: アーカイブの測定は `review-corpus.md`、個別スレッドの読みは
+`review-precedents.md`、議事録の分析はここ。リスト上の決定通知も照合し、議論・勧告と区別する。
+対象版・決議日・通知日・発信者の資格を記録し、どちらか一方を帰結の全数とは扱わない。
 
 ## Constraints
 

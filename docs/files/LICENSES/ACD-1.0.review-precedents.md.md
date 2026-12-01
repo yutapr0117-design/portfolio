@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-precedents.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-08
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較) / LICENSES/PEER-REVIEW-WATCH.md (手続きの観測) / LICENSES/AS-OF.md
 ---
 
@@ -25,6 +25,8 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較) / LICEN
 **分割で参照を壊さない最も安い方法は、番号を動かさないことである。**
 
 ## How
+
+決定を確認する資料の案内では、リスト上の議論・勧告・委員長の決定通知と理事会議事録を区別する。通知と議事録を突き合わせ、一方だけを帰結の全数とは扱わない。
 
 - 原文を引き、**発言者と日付を書く**。提出者による後の要約で代用しない
 - **その読みが establish しないこと**を同じ場所に書く（個人資格の発言は OSI の裁定ではない）

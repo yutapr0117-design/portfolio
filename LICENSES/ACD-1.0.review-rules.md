@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -12,7 +12,7 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定
 corpus は**メーリングリストのアーカイブ全体を測った記録**、`review-precedents.md` は
 **個別スレッドの読み**、`board-decisions.md` は**理事会という別の発話主体の記録**である。
 
-**同じ出来事について、公表ページは規則を、リストは議論を、理事会は決定を残す。**
+**資料の種類を分ける。公表ページの規則、リスト上の議論・勧告・決定通知、理事会議事録を区別し、決定の通知と議事録は突き合わせる。**
 **1 つの file に置くと「誰が言ったか」が節の位置から読めなくなる。**
 
 **節番号は動かしていない。** §1.70 は §1.70 のまま、この file にある ——
@@ -372,8 +372,9 @@ via an API」が 2025-06 に閉じられた**（`#N` はこのドシエでは不
 
 各 entry に `submission_date` / `approval_date` / `submission_url`（アーカイブの当の 1 通）/
 `board_minutes`（決めた回の議事録）/ `keywords`（増殖カテゴリ）/ `stewards` が在る。
-**これは #139 が「我々に無い」と述べた当のもの** ——**リストは議論の記録であって決定の記録ではない**が、
-**この API は決定の側から、議論の当の 1 通へリンクを張っている。**
+**これは #139 が「我々に無い」と述べた、議論と帰結を結ぶ記録である。**
+リストにも委員長の決定通知は在るが、告知だけで帰結を網羅したとは言えない（`board-decisions.md` 冒頭）。
+**この API は承認日の記録から、提出の当の 1 通と議事録へリンクを張っている。**
 
 ### 測ったこと（2026-09-20 取得・126 件）
 
