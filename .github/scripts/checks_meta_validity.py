@@ -39,13 +39,14 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        gets no parse coverage until someone writes a bespoke check. A JSON
        syntax error in any discovery file silently breaks agentic
        discovery for the AI agents that consume it. This Check auto-covers
-       every current and future `.well-known` JSON. Sibling of Check 32
+       every current and future `.well-known` JSON, rejecting Python's NaN and
+       Infinity token extensions (RFC 8259 section 6). Sibling of Check 32
        (index.html JSON-LD parses) / Check 79 (.mcp.json parses) for the
        discovery-layer JSON-parse-integrity axis. (BLOCKING)
 
 """
 import re
-import json
+from _lib_json_numbers import loads_json, numeric_syntax_selftest_errors
 
 
 def run(ctx):
@@ -131,11 +132,11 @@ def run(ctx):
     _wk_dir343 = ROOT / ".well-known"
     if _wk_dir343.is_dir():
         _wk_jsons343 = sorted(_wk_dir343.rglob("*.json"))
-        _bad_json343: list[str] = []
+        _bad_json343: list[str] = numeric_syntax_selftest_errors()
         for _jf in _wk_jsons343:
             try:
-                json.loads(_jf.read_text(encoding="utf-8"))
-            except (json.JSONDecodeError, UnicodeDecodeError) as _e:
+                loads_json(_jf.read_text(encoding="utf-8"))
+            except ValueError as _e:  # includes JSONDecodeError and UnicodeDecodeError
                 _bad_json343.append(f"{_jf.relative_to(ROOT)}: {str(_e)[:50]}")
         _ok343 = (not _bad_json343) and len(_wk_jsons343) > 0
         check(
