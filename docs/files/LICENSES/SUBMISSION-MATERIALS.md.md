@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---
 
@@ -20,6 +20,8 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 提出対象は `ACD-1.0.submission.md` の SUBMISSION-TARGET を参照し、条番号と値をその版に当てる（現在は確定した 1.4）。変わる数を測り直すコマンドは §0 にある。§B.0 の語数は材料の量で、送るメールの目安にはしない。
 
 ## Constraints
+
+- UrhG §60d の留保によらない利用は、科学研究目的・適法アクセス・受益者資格等の法定要件を満たす範囲に限る。研究目的という語だけで許容されるとしない。
 
 - 貼れる英文を置かない（識別子と URL を除く）。
 - 要件の権威は OSI の process ページ。提出の直前に原典を読み直す。

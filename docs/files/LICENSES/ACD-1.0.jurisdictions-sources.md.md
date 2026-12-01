@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-sources.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (元の文書)
 ---
 
@@ -20,6 +20,8 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (元の文書)
 本文は移す前と同じで、見出しの番号（9・9a と (1)〜(11)）もこの文書が持つ。元の文書には、§ を前に置いた指しだけを残した（見出しが番号を名乗らないように）。他の文書の、元の文書の §9a (N) を指していた参照は、同じ PR でこの文書を指すよう書き換えた。
 
 ## Constraints
+
+- UrhG §60d の留保によらない利用は、科学研究目的・適法アクセス・受益者資格等の法定要件を満たす範囲に限る。研究目的という語だけで許容されるとしない。
 
 法的助言ではない。元の文書の §10（この文書の限界）がこの文書にも当たる。
 

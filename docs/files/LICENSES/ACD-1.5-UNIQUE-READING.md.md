@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.5-UNIQUE-READING.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-24
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4-UNIQUE-READING.md
 ---
 
@@ -23,6 +23,8 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4-UNIQUE-READING.md
 CHANGELIST との対応を照らす）。5 人が小節を分けて書く。
 
 ## Constraints
+
+- UrhG §60d の留保によらない利用は、科学研究目的・適法アクセス・受益者資格等の法定要件を満たす範囲に限る。研究目的という語だけで許容されるとしない。
 
 - 1.4 の台帳は 1.4 の条の記録として動かさない。条の対応は `CLAUSE-MAP-1.4-1.5.tsv`。
 - 1.4 の条を引くときは版を名乗る。
