@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 ## How
 
+署名も連絡もせずコードを複製した人について、まず誰のどの権利を行使する許諾があるかを§2.2で特定する。次に、権利者の不行使約束を請求の根拠にできるかを§2.5・§5.3で検討する。一つの契約の成立だけで両方の結論を出さない。
+
+[ACD-1.5 草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L143-L150) ／ [ACD-1.5 草案 §2.5](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L178-L196) ／ [ACD-1.5 草案 §5.3](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L270-L272) ／ [OSD 7](https://opensource.org/osd#7)
+
 公開アーカイブのローカルの写しから 2026-11-12 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。Dixon 氏の通は転送された写しの始まりで切り、ヘッダにそう書いた。
 
 ## Constraints
