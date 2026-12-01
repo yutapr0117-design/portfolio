@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4-CHANGELIST.md
 ---
 
@@ -23,6 +23,8 @@ canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARI
 
 - 規則は 1 冊目（`ACD-1.4-CLARITY-TRIAL.md`）の冒頭に従う。
 - 節番号は 2 冊目の続きで、重ならない。
+
+2026-12-01 に AI（ChatGPT）が EU 官報原文を照合し、§18.1 の逆コンパイルの説明で落としていた「表現が」の限定を戻した。2009/24/EC 6 条 2 項 (c) を、機能・原理の類似一般の禁止へ広げない。相互運用等の法定例外の要件と、権利者の明示許諾に頼る経路の区別は維持する。これは条文の要約の訂正で、個別の利用の適法性や法律家の検討完了を示すものではない。
 
 ## Change impact
 
