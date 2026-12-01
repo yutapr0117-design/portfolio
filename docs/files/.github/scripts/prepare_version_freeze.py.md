@@ -49,6 +49,8 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 
 ## Constraints
 
+- `--date` は実在する暦日の `YYYY-MM-DD` だけを受け取り、入力が違えば repository の読取りや最初の書込みより前に終了コード2で止まる。非閏年の2月29日、存在しない月日、基本形式や週日形式も受け付けない。有効な日付がUTCの今日より先の場合の既存NOTEは維持する。
+
 - **判断はしない。** 文を読む書き換え（Check 444m）と、`measure_descriptor_carryover.py` が出す条の読み直しは人が行う。
 - **作業ツリーを書き換える。** LICENSE と llms 系は版を置換し、版を述べる行の適用の日付も直す（Check 444l が照合する）。過去の経緯を述べる文まで変わることがある。commit の前に差分を読み、`ACD-1.1-CHANGELIST.md` §0.13「改名は一括置換しない」に従って直す。
 - AIO 層の編集は `aio-guardian` を通し、`update_aio_digests.py` を回す。
