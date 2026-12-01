@@ -185,6 +185,31 @@ def paragraphs_506(text):
     return [(off, piece) for off, piece, _ in paras]
 
 
+def existing_local_sources_506(root, paragraph):
+    """Mask missing local sources without changing remote tokens or locations.
+
+    A local path must name a file inside LICENSES/rounds. This does not read
+    its contents or establish that it supports the case cited in the paragraph.
+    """
+    def keep(match):
+        value = match.group(0)
+        if not value.startswith("rounds/"):
+            return value
+        # A full HTTP(S) token is consumed by _SRC506 before any rounds/ path
+        # inside it. Sentence punctuation is not part of a snapshot filename.
+        local = value.rstrip(".")
+        try:
+            directory = (root / "LICENSES" / "rounds").resolve()
+            path = (root / "LICENSES" / local).resolve(strict=True)
+            if path.is_relative_to(directory) and path.is_file():
+                return value
+        except (OSError, ValueError, RuntimeError):
+            pass
+        return " " * len(value)
+
+    return _SRC506.sub(keep, paragraph)
+
+
 def case_sources_506(ROOT, _FACES506):
     """506 の本体。返り値: [(緑か, OK の文, ERROR の文, BLOCKING か), …] —— check の呼び出しは checks_license_quotation の 506 の区間に残す
     (Check 105 は区間の中に自分の番号を名指す check 呼び出しを求める)。文の頭の「Check 506」は呼ぶ側が付ける。"""
@@ -200,17 +225,18 @@ def case_sources_506(ROOT, _FACES506):
         # 空行が無くても ATX 見出しで区切り、別節の URL / 未読の印を根拠として借りない。
         for off, para in paragraphs_506(text):
             if para.strip():
+                sources = existing_local_sources_506(ROOT, para)
                 ms = list(_CASE506.finditer(para))
                 if ms:
                     n += len(ms)
                     if not re.search(r"rounds/", para) and re.search(r"https?://", para) and not _DEPTH506.search(para):
                         shallow += 1
-                    if not has_source_506(para):
+                    if not has_source_506(sources):
                         if _UNREAD506.search(para):
                             unread += 1
                         else:
                             bad.append(f"{f.name}:{text.count(chr(10), 0, off + ms[0].start()) + 1} 「{ms[0].group(0)[:50]}」")
-                elif _STATUTE506.search(para) and not has_source_506(para):
+                elif _STATUTE506.search(para) and not has_source_506(sources):
                     statute_nosrc += 1
     bad += [f"型 {g!r} に当たる文書が無い (改名・移動したなら _FACES506 を直す)" for g in empty]
     return [(bool(files) and n >= 8 and not bad,
