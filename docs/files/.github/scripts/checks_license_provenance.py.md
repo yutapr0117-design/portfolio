@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_provenance.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSES/ACD-1.0.submission.md §E.1
 ---
 
@@ -16,6 +16,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 2026-11-08 の Check の監査で 473 / 473b を強めた結果、元の `checks_license_submission.py` が 914 行になり、Check 52 の advisory 900 を超えた。来歴の開示は他の Check と変数を共有しない塊なので切り出した。
 
 ## How (usage)
+
+Check 473b は、折り返した散文を一つの段落として訂正の印を照合する。行単位の判定を先に失敗させない。表の別行・リストの別項目・見出し・引用の境界を越えて印を借りない。`correction_unit_selftest_errors()` は実 Check を一時 corpus へ適用し、Check 489 から正常な是正史と未訂正の言明の両方を検査する。
 
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。
 
