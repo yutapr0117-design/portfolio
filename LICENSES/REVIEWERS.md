@@ -381,7 +381,8 @@ curl -s https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt \
 ```
 
 ```sh
-# No project, author, domain or URL appears in the licence body      → expect 0
+# Count lines matching the listed names or HTTP(S) URL prefixes in the file.
+# Expected output: 0 (grep exits 1 for zero matches). Other names require inspection.
 grep -icE "yokoi|portfolio|github|https?://" LICENSES/ACD-1.4.txt
 
 # Placeholders: only §16.1's notice template, which the adopter fills in
