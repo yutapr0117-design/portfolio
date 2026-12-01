@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-10-26
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---
 
@@ -27,6 +27,8 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 ## Change impact
 
 出す版の条番号が変われば表の条番号も当て直す。
+
+2026-12-01: OSAID の行は、Code の承認済みライセンス要件と Data Information / Parameters の terms を区別する。過去の調査記録の一律の結論を現行の判断として使わず、実際の提供条件・資料一式・配布時の自由の表明を確かめる。
 
 ## Audience-specific notes
 
