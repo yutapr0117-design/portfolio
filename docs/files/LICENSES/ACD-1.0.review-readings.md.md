@@ -2,6 +2,7 @@
 file: LICENSES/ACD-1.0.review-readings.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
 last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.gap-measurements.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -23,6 +24,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.gap-mea
 
 ## Constraints
 
+- Blue Oak の2019年の公開と2024年の承認を分け、少数採用という参加者の評価を無採用の実測にしない。提出文の使用実例と比較理由も併記する。
 既存の節を動かさない（他の文書の `§1.1xx` の参照を壊さないため）。引用は逐語で、`verify_dossier_quotations.py` が原文に当てる。
 
 ## Change impact

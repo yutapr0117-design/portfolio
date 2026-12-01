@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / LICENSES/ACD-1.0.gap-measurements.md (差の測定) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -969,18 +969,20 @@ Project Tick General Public License の `license-review` 側の会話（v1 の�
 
 **この節が establish しないこと。** 2015 年のもう 1 つの提出（NCCL）の中身は読んでいない。理事会がこの問いを議事録で扱ったかは確かめていない（`board-decisions.md` の 2015-10-14 の行は承認の理由を持つ）。
 
-## 1.217 優れた法律家の新しい permissive も採用されず、承認済みの数を増やしただけだった —— Blue Oak についての Perens 氏（2024）（2026-11-15）
+## 1.217 Blue Oak の採用についての Perens 氏の評価と、公開・承認・実使用の記録（2024）（2026-11-15・2026-12-01 訂正）
 
-"Blue OakModel License and the license reinvention dilemma"（`license-discuss` 2024-03・2 通・`rounds/2024-03-license-discuss-blue-oak-reinvention-observed.txt` に Perens 氏の 1 通）。2024〜2026 年の `license-discuss` の決める側の通のうち、ドシエと 8 語連鎖が重ならなかった通の 1 つ。Blue Oak Model License は 2019 年に承認された、法律家 3 人が起草した新しい permissive である。
+"Blue OakModel License and the license reinvention dilemma"（`license-discuss` 2024-03・2 通・`rounds/2024-03-license-discuss-blue-oak-reinvention-observed.txt` に Perens 氏の 1 通）。2024〜2026 年の `license-discuss` の決める側の通のうち、ドシエと 8 語連鎖が重ならなかった通の 1 つ。Blue Oak Model License は法律家が起草した permissive で、[2019-03-06 は公開の告知](https://blueoakcouncil.org/2019/03/06/model.html)、[OSI の承認は 2024-01-19](https://opensource.org/meeting-minutes/2024-01-19) である。Perens 氏の評は承認の約 2 か月後であり、旧文の「承認の 5 年後」ではない（[OSI の掲載](https://opensource.org/license/blueoak-1.0.0)とも一致）。
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"This, IMO, reoccurred with the Blue Oak Model License, intended to replace the gift-style licenses currently approved by OSI, BSD/MIT in particular. It seems that very few people cared enough to adopt it"*、*"its main effect was to increase the number of OSI-approved licenses and the combinatorial problem, rather than increase the quality of licenses that actually had significant use."* | Bruce Perens 氏 2024-03-15 | **不利な面（B2・B10・重い）。** BSD や MIT を置き換えるつもりの新しい permissive が、法律家が書いても採用されず、承認済みの数と組み合わせの問題を増やしただけだった、という評価である。ACD も permissive の側（条件を置かない）の新しいライセンスで、同じ評価を当てられうる |
-| *"This is something that I think OSI should keep in mind regarding the license approval process. Even the submitters we could grade as most competent have licenses fall flat, and fail to achieve the community benefit they desire."* | Perens 氏 2024-03-15 | **不利な面（B2）。** 採用の見込みは委員会の基準ではない（`REVIEWERS.md` の "Use" の行・§1.201）が、決める側の 1 人は承認の過程で「採用されずに終わる」ことを考慮すべきだと書いている。ACD の使用はこのリポジトリ 1 件である |
+| *"This, IMO, reoccurred with the Blue Oak Model License, intended to replace the gift-style licenses currently approved by OSI, BSD/MIT in particular. It seems that very few people cared enough to adopt it"*、*"its main effect was to increase the number of OSI-approved licenses and the combinatorial problem, rather than increase the quality of licenses that actually had significant use."* | Bruce Perens 氏 2024-03-15 | **不利な面（B2・B10・重い）。** BSD や MIT を置き換えるつもりの新しい permissive について、採用は少なく、主な影響は承認済みの数と組み合わせの問題を増やすことだった、とする氏の評価である。原文は少数の採用があるように見えると述べ、採用ゼロを測ったものではない。ACD の採用の薄さを考える材料になるが、同じ帰結になるという測定ではない |
+| *"This is something that I think OSI should keep in mind regarding the license approval process. Even the submitters we could grade as most competent have licenses fall flat, and fail to achieve the community benefit they desire."* | Perens 氏 2024-03-15 | **不利な面（B2）。** 同氏は望んだ共同体の利益を実現できない可能性を承認過程で考慮すべきだと提案している。これは参加者の提案で、委員会が基準を変更した記録ではない。ACD の使用がこのリポジトリ 1 件であるという弱点は残る |
 
-**読み。** 2024 年の Perens 氏は、Blue Oak の承認を「数を増やしただけ」の例とし、承認の過程で採用の見込みを考えるべきだと書いた。規則（採用は基準でない）と、決める側の 1 人の考え（採用されないライセンスは数を増やすだけ）が食い違う場所で、ACD は後者に当たる。
+**読み。** 2024 年の Perens 氏は、承認の過程で採用の見込みと共同体の利益を考えるべきだと書いた。ACD への当てはめも、少ない使用と見込む利益を説明する問いとして扱う。一人の評価を、承認後の長期の採用実績を測った結果や ACD の予測にはしない。
 
-**逆側。** Blue Oak は BSD・MIT と同じ効果を別の文で書いたライセンスで、承認済みのものに無い効果を持たなかった（Perens 氏の言う「質」の改善だけ）。ACD は承認済みのどれにも無い効果（`REVIEWERS.md` の "In one screen" の 3 つ）を主張しており、同じ「置き換え」の型ではない。また、Perens 氏の評価は承認の 5 年後の振り返りで、承認の時点の基準ではない。それでも、ACD の差が審査者にとって「承認済みのものに無い効果」として読まれなければ、Blue Oak と同じ型に見える（B10）。
+**逆側。** [2023 年の提出文](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2024-January/005454.html) は path-scurry と jackspeak の使用と、利用側の方針に OSI 承認が必要だったことを挙げている（保存済みの `rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` にも在る）。少数だという評価と、採用が無いという事実は別であり、承認前の使用と承認後の普及も分ける。
+
+同じ提出文は平易な文、特許許諾、通知違反の是正規定を比較の理由にしている。Perens 氏の評から「BSD・MIT と同じ効果を別の語で書いただけ」とは判断できない。ACD の gap（B10）も、Blue Oak を効果の差が無い例として除外するのでなく、許諾と条件の具体的な比較で示す。
 
 **この節が establish しないこと。** Blue Oak の実際の採用の数は測っていない。Perens 氏の文は 1 人の参加者のもので、委員会の基準ではない。
 
