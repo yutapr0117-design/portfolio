@@ -25,7 +25,7 @@ import pathlib
 import re
 import sys
 
-from measure_clause_overlap import _OUTWARD, _XDOC_SKIP
+from measure_clause_overlap import _OUTWARD, _XDOC_SKIP, clauses as input_clauses
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 # 走査先は外向きの定義から導出する。5 面の決め打ちだった間は、申請日の 1 枚 SUBMISSION-MATERIALS.md も
@@ -53,11 +53,42 @@ def norm(s: str) -> str:
     return " ".join(s.replace("’", "'").replace("“", '"').replace("”", '"').split())
 
 
+def measured_body(text: str, label: str = "input") -> str:
+    r"""読める条本文が無ければ、旧版の引用0件や新版からの全引用消失を計測結果にしない。
+
+    >>> measured_body('  1.1 You may copy.\n')
+    '1.1 You may copy.'
+    >>> measured_body('Status\n' + '-' * 80 + '\n  1.1 You may copy.\n')
+    '1.1 You may copy.'
+    >>> measured_body('  1.1 You may copy.\nEND OF TERMS\n')
+    '1.1 You may copy. END OF TERMS'
+    >>> for text in ('', ' \n\t', 'THIS FILE HAS BEEN FROZEN; use the text file.',
+    ...              'Status\n' + '-' * 80 + '\n', '  1.1 \nEND OF TERMS\n',
+    ...              'END OF TERMS\n  1.1 An example outside the terms.\n'):
+    ...     try:
+    ...         measured_body(text)
+    ...     except ValueError:
+    ...         pass
+    ...     else:
+    ...         raise AssertionError(text)
+    """
+    sep = "\n" + "-" * 80 + "\n"
+    text_body = text.split(sep, 1)[1] if sep in text else text
+    # これは入力有無の検査だけ。引用照合に返す本文とその正規化は従来のままにする。
+    terms = re.split(r"(?m)^END OF TERMS[ \t]*$", text_body, maxsplit=1)[0]
+    try:
+        parts = input_clauses(terms)
+    except SystemExit:  # moved_clauses.clauses は読めない本文で exit 2 する (5204/5684)。ここでは ValueError に揃える (5981)
+        parts = {}
+    if not any(part.strip() for part in parts.values()):
+        raise ValueError(f"{label}: 本文を測定できない (読める条本文が無い)。空の入力や本文への案内を引用0件として扱わない")
+    return norm(text_body)
+
+
 def body(ver: str) -> str:
     """区切り線 (`-` × 80) の後の本文。区切り線が無い版 (1.0) は全文。"""
-    t = _path(ver).read_text(encoding="utf-8")
-    sep = "\n" + "-" * 80 + "\n"
-    return norm(t.split(sep, 1)[1] if sep in t else t)
+    path = _path(ver)
+    return measured_body(path.read_text(encoding="utf-8"), str(path))
 
 
 def plain_fragment(text: str) -> str:
@@ -131,7 +162,11 @@ def main() -> int:
         return 0
     old = sys.argv[1] if len(sys.argv) > 1 else "1.0"
     new = sys.argv[2] if len(sys.argv) > 2 else _current_draft_version()
-    b_old, b_new = body(old), body(new)
+    try:
+        b_old, b_new = body(old), body(new)
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     lost, total = [], 0
     if "SUBMISSION-MATERIALS.md" not in FACES:
         raise SystemExit("ERROR: 走査先に SUBMISSION-MATERIALS.md が無い (導出が壊れている)")
@@ -160,4 +195,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--input-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"input self-test: {result.attempted - result.failed} passed / {result.attempted}")
+        raise SystemExit(bool(result.failed))
     raise SystemExit(main())
