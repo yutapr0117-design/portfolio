@@ -28,6 +28,7 @@ Run: `npm run status` (regenerates STATUS.md). CI/Check 121 fails if it is stale
 import json
 import re
 from _lib_dossier import against_text, errata_text
+from _lib_errata_closure import closure_matches
 import sys
 from pathlib import Path
 
@@ -285,7 +286,7 @@ def build_status() -> str:
     # 「閉じた」の判定は Check 468e と同じ規則 (行に「N.N 草案で閉じた」) —— 規則を 2 つにしない。
     n_err_closed = sum(1 for ln in errata.splitlines()
                        if re.match(r"\|\s*\*{0,2}E\d+\*{0,2}\s*\|", ln)
-                       and re.search(r"\d+\.\d+ 草案で閉じた", ln))
+                       and closure_matches(r"\d+\.\d+ 草案で閉じた", ln))
     if n_adv or n_err:
         lic_lines.append(f"- **自分で書いた不利な事実**: {n_adv} 件（`LICENSES/ACD-1.0.against.md`・"
                          f"不利なものを先に並べる）／**既知の欠陥**: {n_err} 件（`ACD-1.0.errata.md`）—— "

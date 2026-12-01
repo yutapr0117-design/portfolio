@@ -95,6 +95,7 @@ import re
 from _lib_draft_markers import EFFECT_MARKERS_468U, TEXT_RULE_LEADS, clause_by_lead, state_hits  # 一覧は _lib_draft_markers.py (measure_clause_overlap.py --guard と共有)
 from _lib_dossier import (errata_draft_quote_misses, dossier_draft_quote_misses, errata_text,
                           _draft_quote_present, _quote_body, _parts)  # 草案の逐語 (468w / 468a / 468x)
+from _lib_errata_closure import closure_matches
 from _lib_draft_counts import with_changes, bullet_components, changelist_table_total, clause_map, clause_map_bad, defined_term_uses, errata_list_mismatch, materials_0d_mismatches, draft_has_changes  # 468n / 468s / 定義語 / 468i / §0d
 from _lib_clause_map import clause_map_self_test
 
@@ -361,7 +362,7 @@ def run(ctx):
                     # 初版はこれを closed 扱いにし、**本 face が導入直後に自分の誤りを指摘した。**
                     # **版番号を決め打ちしない。** 1.1 を確定させた時点で作業場は 1.2 へ移り、
                     # **1.2 で閉じた entry が「まだ open」と読まれた**（2026-09-18 に実際に発火）。
-                    if re.search(r"\d+\.\d+ 草案で閉じた", _ln468):
+                    if closure_matches(r"\d+\.\d+ 草案で閉じた", _ln468):
                         continue
                     _openset468.add(_m468.group(1))
                 if _declared468 != _openset468:

@@ -35,6 +35,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib_dossier import ERRATA_FILES, errata_text  # noqa: E402  errata の file の一覧は 1 か所
+from _lib_errata_closure import closure_matches
 
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
@@ -94,7 +95,7 @@ def open_items(read) -> set[tuple[str, int, str]]:
     # read は比較する版の読み手。現在の errata を混ぜると、過去の問いまで今日の修正で消えてしまう。
     for line in "\n".join(read(name) for name in ERRATA_FILES).splitlines():
         m = re.match(r"\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|([^|]*)\|", line)
-        if m and not re.search(r"\d+\.\d+ 草案で閉じた", line):
+        if m and not closure_matches(r"\d+\.\d+ 草案で閉じた", line):
             items |= {("E", n, m.group(1)) for n in sections(m.group(2))}
     return items
 
@@ -154,7 +155,7 @@ def count() -> tuple[dict[int, Counter], list[str]]:
                     by[n]["J出典"] += 1
     for line in errata_text(L).splitlines():
         m = re.match(r"\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|([^|]*)\|", line)
-        if m and not re.search(r"\d+\.\d+ 草案で閉じた", line):
+        if m and not closure_matches(r"\d+\.\d+ 草案で閉じた", line):
             for n in sections(m.group(2)):
                 by[n]["E"] += 1
     third = L / "ACD-1.4-THIRD-CLARITY-TRIAL.md"
