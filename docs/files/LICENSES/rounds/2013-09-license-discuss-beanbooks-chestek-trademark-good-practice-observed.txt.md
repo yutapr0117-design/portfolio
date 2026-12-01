@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+パッケージからロゴを除く場合と、原作者名を使って由来だけ説明する場合を比べる。§6.2の商標権の範囲と指示的参照、§6.3の虚偽の関係表示を個別に確認する。商標の扱いがコードの再配布条件になるかも別に調べる。
+
+[ACD-1.5 草案 §6.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L311-L314) ／ [ACD-1.5 草案 §6.3](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L316-L320) ／ [Apache License 2.0 本文](https://www.apache.org/licenses/LICENSE-2.0)
+
 公開アーカイブのローカルの写しから 2026-11-23 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
 
 ## Constraints
