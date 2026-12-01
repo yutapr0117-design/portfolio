@@ -181,6 +181,12 @@ def main(argv: list[str]) -> int:
     retrieved = datetime.date.fromtimestamp(src.stat().st_mtime).isoformat()
     today = datetime.date.today().isoformat()
     title = subject_core(header(thread[0], "Subject"))
+    # 原本は無改変で連ねる。途中の通に LF が無いと、次の From 区切りが本文に連結される。
+    for number, message in enumerate(picked[:-1], 1):
+        if not message.endswith("\n"):
+            print(f"STOP: 選択した通 {number} ({header(message, 'Date')}) に終端の LF が無い。"
+                  "次の通の区切りを保てないため保存しない。原本へ改行を足さず、通を別ファイルへ分ける")
+            return 1
     body = "".join(picked)
     text = (f"Source: OSI {o.list} public archive, {', '.join(m + '.txt' for m in o.month)}\n"
             f"Retrieved: {retrieved} (local copy of the public archive; read {today})\n"
