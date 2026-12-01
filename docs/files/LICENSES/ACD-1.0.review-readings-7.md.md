@@ -17,6 +17,8 @@ readings-6 が BYTE-BUDGET の上限（200,000 B）の手前（180,647 B・2026-
 
 ## How
 
+§1.479 の OSD 2 の当てはめは、source form という句の有無を試験にしない。個人の提出への批判、公式の求める効果、本文全体の許諾を分けて読む。
+
 節の形は `review-readings-2.md` と同じ。読了は `record_read.py`（論点の無い会話は `--log-only`・`--start` は census の
 会話の始まりの日付で、違えば道具が止まる）。register・against・errata に効く点は読んだ人が自分で書く（against の新しい行は
 `against-2.md` の末尾へ）。本文への種は 1c へ送る。
