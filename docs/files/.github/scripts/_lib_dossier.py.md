@@ -70,10 +70,12 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 
 register の中身や判断には関わらない。どの file を register として読むかだけを決める。
 
-**草案の逐語の照合（2026-11-12）**: `errata_draft_quote_misses`（Check 468w・`checks_license_draft.py` から移した）と `dossier_draft_quote_misses`（Check 468a・ドシエが「N.M 草案 / draft」として引く逐語がいまの草案に在るか）を置く。
+**草案の逐語の照合（2026-11-12）**: `errata_draft_quote_misses`（Check 468w・`checks_license_draft.py` から移した）と `dossier_draft_quote_misses`（Check 468a・ドシエが「N.M 草案 / draft」として引く逐語がいまの草案に在るか）を置く。どちらも "…" で切った断片を当てる。
 
 両方とも "…" / "..." で切った全断片を、同じ版の本文に同じ順序・単語境界で当てる。短い否定語を捨てず、一つの出現を複数断片へ使い回さない。空の断片一覧を成功にしない。冒頭の状態の注記と END OF TERMS 後の記録は引用元から外し、必要な凍結原文が無いときは未照合の引用として報告する。採用日・過去形を明示した説明を現在形の引用と分ける既存の除外は保つ。
 
 日付・commit を明示した履歴引用も、`verify_dossier_attribution` が正規化と省略の境界を保って同じ照合へ渡す。短い条件を捨てる `all([])` の成功を、現在形だけでなく履歴にも残さない。
 
 468x の主表 After もこの module の照合を共有する。全断片・順序を照らし、欠けた断片を後続 Before が引く場合や明示された再改の印は保つ。削除側の短語や他条への残存を禁じる範囲は広げない。
+
+**索引の表示と Check 503（2026-12-01）**: `register_display_text` は HTML コメントと fenced example を空白にし、`register_other_side_misses` と `register_dated_addition_misses` が同じ表示対象を読むようにする。隠れた反対の見方・固有名・語数・節参照では、英語の索引の記載を満たせない。code span 内のコメント記号と escape した記号は残す。`register_visibility_selftest` は一時ファイルの 30 対照を両 consumer に通す。索引の本文・翻訳の意味・重大度は変更しない。完全な Markdown renderer や表の構造検査を置き換えるものではない。

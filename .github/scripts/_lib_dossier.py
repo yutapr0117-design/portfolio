@@ -647,6 +647,50 @@ def submission_target_version(licenses_dir: Path) -> str:
 _OTHER_BANNED = re.compile(r"^(?:none|n/?a|—|-|tbd|see (?:the )?japanese.*)$", re.I)
 
 
+def register_display_text(text: str) -> str:
+    """索引の実際の行を読む前に、HTML コメントと fenced example を空白にする。
+
+    行と列の境界を残し、別々の語を結合しない。code span 内や escape された
+    comment delimiter は表示される文字なので残す。完全な Markdown renderer ではない。
+    """
+    output, fence, comment = [], None, False
+    for line in text.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+            output.append("")
+            continue
+        if not comment and marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            fence = (marker[1][0], len(marker[1]))
+            output.append("")
+            continue
+        visible, pos = [], 0
+        while pos < len(line):
+            if comment:
+                end = line.find("-->", pos)
+                stop = len(line) if end < 0 else end + 3
+                visible.append(" " * (stop - pos))
+                pos, comment = stop, end < 0
+            elif line[pos] == "\\":
+                visible.append(line[pos:pos + 2])
+                pos += 2
+            elif line[pos] == "`":
+                run = re.match(r"`+", line[pos:])[0]
+                end = re.search(r"(?<!`)" + re.escape(run) + r"(?!`)", line[pos + len(run):])
+                stop = pos + len(run) + end.end() if end else pos + len(run)
+                visible.append(line[pos:stop])
+                pos = stop
+            elif line.startswith("<!--", pos):
+                visible.append(" " * 4)
+                pos, comment = pos + 4, True
+            else:
+                visible.append(line[pos])
+                pos += 1
+        output.append("".join(visible))
+    return "\n".join(output)
+
+
 def register_dated_addition_misses(lic: Path) -> tuple[int, list[str]]:
     """register の日本語の行の日付つきの追記「**YYYY-MM-DD（§1.NNN」のうち、同じ B の英語の行がその §1.NNN を持たないもの (2026-11-29・7e と 7f)。
 
@@ -654,7 +698,7 @@ def register_dated_addition_misses(lic: Path) -> tuple[int, list[str]]:
     うち中身は英語に在るが番号を引かないだけ 6・英語に中身が無い 11)。返り値: (追記の数, 英語の行に無い追記)。ADVISORY で数える
     (英語の行に §番号を書く運用はまだ決まっていない・BLOCKING に上げるなら議題にする)。
     """
-    t = (lic / "ACD-OSI-BOTTLENECKS.md").read_text(encoding="utf-8")
+    t = register_display_text((lic / "ACD-OSI-BOTTLENECKS.md").read_text(encoding="utf-8"))
     ja = {m.group(1): m.group(0) for m in re.finditer(r"^\| \*\*(B\d+)\*\* \|.*$", t, re.M)}
     en = {m.group(1): m.group(0) for m in re.finditer(r"^\| (B\d+) \|.*$", t, re.M)}
     n, miss = 0, []
@@ -734,7 +778,7 @@ def register_other_side_misses(licenses_dir: Path) -> tuple[list[str], list[str]
     (その行の結論と反対の側) は中身の規則で、機械は判定しない。英語の行は日本語の行の要約で、日本語の行に逆側を足しても
     英語の行は片側のまま黙ってずれた (B1・cd の報告)。語の印 (against・however …) で照らす形は 15 本中 8 本が誤検出だった。
     """
-    t = (licenses_dir / "ACD-OSI-BOTTLENECKS.md").read_text(encoding="utf-8")
+    t = register_display_text((licenses_dir / "ACD-OSI-BOTTLENECKS.md").read_text(encoding="utf-8"))
     en = {m.group(1): m.group(0) for m in re.finditer(r"^\| (B\d+) \|.*$", t, re.M)}
     ja = {m.group(1): m.group(0) for m in re.finditer(r"^\| \*\*(B\d+)\*\* \|.*$", t, re.M)}
     targets = sorted((b for b, row in ja.items() if "逆側" in row), key=lambda b: int(b[1:]))
@@ -756,6 +800,60 @@ def register_other_side_misses(licenses_dir: Path) -> tuple[list[str], list[str]
         if anchors and not any(re.search(r"\b" + re.escape(a) + r"\b", phrase) for a in anchors):
             bad.append(f"{b}: \"Other side:\" の句が、日本語の逆側の固有名か年 ({sorted(anchors)[:4]}) のどれも持たない")
     return targets, bad
+
+
+def register_visibility_selftest() -> tuple[list[str], int]:
+    """同じ 503 の二つの実 consumer を一時資料で検証する。正式な索引は変更しない。"""
+    from tempfile import TemporaryDirectory
+
+    ja = "| **B1** | **逆側** Fontana 2024. **2026-11-23（§1.459）** Added |\n"
+    phrase = "Other side: Fontana 2024 described a different situation."
+    en = f"| B1 | {phrase} See §1.459 |\n"
+    normal = ja + en
+    # expected: (逆側の対象数, 逆側の誤り, 日付つき追記数, 日付つき追記の誤り)
+    ok = (1, False, 1, False)
+    cases = [("visible", normal, ok),
+             ("hidden phrase", normal.replace(phrase, "<!-- " + phrase + " -->"), (1, True, 1, False)),
+             ("hidden label", normal.replace("Other side:", "<!-- Other side: -->"), (1, True, 1, False)),
+             ("hidden anchor", ja + en.replace(phrase, "Other side: The opposing view remains relevant here. <!-- Fontana 2024 -->"),
+              (1, True, 1, False)),
+             ("hidden padding", ja + en.replace(phrase, "Other side: Fontana <!-- only padded words are in here -->"),
+              (1, True, 1, False)),
+             ("hidden reference", ja + en.replace("§1.459", "<!-- §1.459 -->"), (1, False, 1, True)),
+             ("hidden Japanese side", ja.replace("逆側", "<!-- 逆側 -->") + en, (0, False, 1, False)),
+             ("hidden Japanese addition", ja.replace("**2026-11-23（§1.459）**", "<!-- **2026-11-23（§1.459）** -->") + en,
+              (1, False, 0, False)),
+             ("commented English row", ja + "<!--\n" + en + "-->\n", (1, True, 1, True)),
+             ("commented Japanese row", "<!--\n" + ja + "-->\n" + en, (0, False, 0, False)),
+             ("commented stale row", normal + "<!--\n" + en.replace(phrase, "Other side: none") + "-->\n", ok),
+             ("commented replacement", ja + en.replace(phrase, "Missing") + "<!--\n" + en + "-->\n", (1, True, 1, False)),
+             ("unclosed comment", ja + "<!--\n" + en, (1, True, 1, True)),
+             ("separate visible words", normal.replace("Fontana 2024", "Fontana<!-- memo --> 2024"), ok),
+             ("one line comment", normal.replace("See", "<!-- draft note --> See"), ok),
+             ("literal comment in code span", normal.replace("See", "`<!-- example -->` See"), ok),
+             ("unclosed literal comment in code span", normal.replace("See", "`<!--` See"), ok),
+             ("two backtick span", normal.replace("See", "``<!-- ` example -->`` See"), ok),
+             ("escaped comment delimiter", normal.replace("See", r"\<!-- example --> See"), ok),
+             ("comment contains fence", normal + "<!--\n```\n" + en.replace(phrase, "Missing") + "-->\n", ok)]
+    for opening, closing in (("```md", "```"), ("~~~md", "~~~~"), ("  ````", "   `````")):
+        cases.append(("fenced stale row " + opening, normal + opening + "\n" + en.replace(phrase, "Missing") + closing + "\n", ok))
+        cases.append(("fenced replacement " + opening, ja + en.replace(phrase, "Missing") + opening + "\n" + en + closing + "\n",
+                      (1, True, 1, False)))
+    cases += [("short fence does not close", normal + "````\n```\n" + en.replace(phrase, "Missing") + "````\n", ok),
+              ("fence contains comment", "```html\n<!--\n```\n" + normal, ok),
+              ("comment does not join label", normal.replace("Other side:", "Other<!-- memo -->side:"), (1, True, 1, False)),
+              ("visible after multiline comment", "<!--\ntext\n-->\n" + normal, ok)]
+    failures = []
+    with TemporaryDirectory(prefix="acd-register-display-") as directory:
+        lic = Path(directory)
+        for name, text, expected in cases:
+            (lic / "ACD-OSI-BOTTLENECKS.md").write_text(text, encoding="utf-8")
+            targets, other = register_other_side_misses(lic)
+            additions, dated = register_dated_addition_misses(lic)
+            result = len(targets), bool(other), additions, bool(dated)
+            if result != expected:
+                failures.append(f"503 visible register {name}: {result} != {expected}")
+    return failures, len(cases)
 
 
 # License Committee の委員長の在任 (YYYY-MM・両端を含む)。根拠 (2026-11-25 に引き直した):
