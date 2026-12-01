@@ -204,7 +204,7 @@ python3 .github/scripts/check_deployed_freshness.py
 
 ## Constraints
 
-- **ドシエ一覧が取れない場合**: `git ls-files -z LICENSES` が失敗したら、到達性を検証できていないため exit 1 と `::error::` を返す。部分 stdout から検査を続けない。空の一覧も失敗のまま。`--dossier-self-test` は一覧取得と HTTP を合成した正負対照であり、実際の配信到達性を証明するものではない（Check 489）。
+- **ドシエ一覧が取れない場合**: `git ls-files -z LICENSES` が失敗したら、到達性を検証できていないため exit 1 と `::error::` を返す。部分 stdout から検査を続けない。到達性対照は一時ROOTに置いた合成bytesと同じHTTP応答を使う。ローカルとの内容照合を組み合わせても正常なfixtureは一致し、実資料を読み書きしない。空の一覧も失敗のまま。`--dossier-self-test` は一覧取得と HTTP を合成した正負対照であり、実際の配信到達性を証明するものではない（Check 489）。
 
 - **Check 423（BLOCKING）**: 本スクリプトが `aio-monitoring.yml` から呼ばれていること。
   script が存在するだけでは走らないため、「存在 ≠ 配線」の穴（Check 133 / 134 / 135 と同 class）を塞ぐ。

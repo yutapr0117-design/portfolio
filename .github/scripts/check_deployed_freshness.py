@@ -700,6 +700,7 @@ def dossier_reachability_selftest():
     """Synthetic inventory/HTTP controls; no live network or archive is read."""
     import contextlib
     import io
+    from tempfile import TemporaryDirectory
     from unittest.mock import patch
 
     base = "https://example.invalid/portfolio/"
@@ -718,18 +719,26 @@ def dossier_reachability_selftest():
         ("later unreachable", one + "\0" + two + "\0", [b"ok", missing], 1, [base + one, base + quote(two)]),
     ]
     failures = []
-    for name, inventory, fetched, expected, urls in cases:
-        git_args = ({"side_effect": inventory} if isinstance(inventory, Exception) else
-                    {"return_value": subprocess.CompletedProcess(["git"], 0, inventory, "")})
-        fetch_args = ({"side_effect": fetched} if isinstance(fetched, (Exception, list)) else {"return_value": fetched})
-        output = io.StringIO()
-        with patch.object(subprocess, "run", **git_args), patch(__name__ + "._fetch_bytes", **fetch_args) as fetch, \
-                contextlib.redirect_stdout(output):
-            actual = _check_dossier_reachable(base)
-        if actual != expected or [call.args[0] for call in fetch.call_args_list] != urls:
-            failures.append(name)
-        elif expected and "::error::" not in output.getvalue():
-            failures.append(name + " diagnostic")
+    with TemporaryDirectory(prefix="acd-dossier-reachability-") as temporary:
+        fixture_root = Path(temporary)
+        for relative in (one, two):
+            target = fixture_root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(b"ok")
+        for name, inventory, fetched, expected, urls in cases:
+            git_args = ({"side_effect": inventory} if isinstance(inventory, Exception) else
+                        {"return_value": subprocess.CompletedProcess(["git"], 0, inventory, "")})
+            fetch_args = ({"side_effect": fetched} if isinstance(fetched, (Exception, list)) else {"return_value": fetched})
+            output = io.StringIO()
+            with patch.object(subprocess, "run", **git_args), patch(__name__ + "._fetch_bytes", **fetch_args) as fetch, \
+                    patch(__name__ + ".ROOT", fixture_root), contextlib.redirect_stdout(output):
+                actual = _check_dossier_reachable(base)
+            if actual != expected or [call.args[0] for call in fetch.call_args_list] != urls:
+                failures.append(name)
+            elif expected and "::error::" not in output.getvalue():
+                failures.append(name + " diagnostic")
+        if any((fixture_root / relative).read_bytes() != b"ok" for relative in (one, two)):
+            failures.append("fixture changed")
     for name in failures:
         print(f"dossier reachability self-test failed: {name}", file=sys.stderr)
     print(f"dossier reachability self-test: {len(cases) - len(failures)} passed / {len(cases)}")
