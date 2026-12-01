@@ -30,6 +30,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSE
 
 `ACD-1.0.against.md`・`ACD-OSI-BOTTLENECKS.md`・`REVIEWERS.md` がこの文書の節を引くことがある。
 
+§1.231・§1.232・§1.236 は、同じ §2.6 の番号でも、識別の約束と追加の寄与文書の扱いが 1.0 と後の版で異なることを明示する（2026-12-01 訂正）。
+
 ## Audience-specific notes
 
 - **審査者**: ここは読みの記録で、提出文ではない。
