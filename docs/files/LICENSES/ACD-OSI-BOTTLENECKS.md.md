@@ -27,6 +27,8 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.errata.md / LICENS
 
 ## How
 
+提出者について、現行 OSI 手順の自然人必須・steward 推奨と、ACD のオーナーが投稿するゲート 0 を区別する。2020 年の個人の読みを現在の必須資格として扱わない。
+
 - **2026-09-09 に現物と一次資料から再構築した**（既存の一覧を鵜呑みにしない）
 - **B3 は測定で解消経路を出した** —— 本体 4,574 語のうち gap 部は 23%、machinery 部が 44%。
   **削減候補 ≈529 語はすべて machinery 側**で、gap には 1 語も触れない
