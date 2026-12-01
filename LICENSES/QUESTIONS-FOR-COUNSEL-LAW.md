@@ -68,7 +68,13 @@ for every ACD right or dispute worldwide. On the contract side, if the Dedicatio
 points to the law of the country *"where the party required to effect the characteristic performance of
 the contract has his habitual residence"*; for a grant, that is the Dedicator
 (`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`). Whether it is a contract is not settled by
-these texts. For works and rights within the [Berne Convention, Article 5(1)–(3)](https://www.wipo.int/wipolex/en/text/283698),
+these texts. Article 4(2) applies only where Article 4(1) does not determine the law; Article 4(3) displaces
+it where the contract is manifestly more closely connected with another country; Article 4(4) applies the
+closest connection where paragraphs 1 and 2 do not determine the law; and Articles 5–8 and the overriding
+mandatory provisions of Article 9 also have to be considered, so the Regulation does not establish that every
+ACD contract follows the Dedicator's law (the [full Regulation](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=celex%3A32008R0593)
+was read by another AI, the author of PR 5133, on 2026-11-30; we have read only the snapshot's extract of
+Article 4(2), and this description of Articles 4(3), 4(4), 5–9 is that AI's, not checked by us). For works and rights within the [Berne Convention, Article 5(1)–(3)](https://www.wipo.int/wipolex/en/text/283698),
 Article 5(2) addresses the extent of protection and remedies in the country where protection is
 claimed, subject to the Convention; Article 5(3) separately addresses the country of origin. This
 is a copyright rule within the Convention’s scope, not a worldwide rule for every ACD right. It
