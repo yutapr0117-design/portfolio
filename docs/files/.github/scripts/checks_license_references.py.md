@@ -76,3 +76,5 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
   本日 3 度、注記が自分の Check に引っかかった（450 / 436b / 本 Check）。**引用をやめて記述で指す。**
 - **監査人**: 除外は 4 つだけで、すべて docstring に理由つきで書いてある。
 - **第三者**: 「参照が解決する」は「参照先の内容が正しい」を意味しない。**矢印の先に何かが在る、だけ。**
+
+Check 494 / 496 / 496b は `_lib_markdown_fences.visible_fence_lines()` で fenced code の例示だけを空行へ置き換えてから既存の表判定を行う。backtick / tilde、開始時の文字数、正しい閉じ方を保ち、元の行番号で報告する。Check 494 は19の正負対照を実行する。表の列数・見出し・区切りの判定条件はこの変更では変えない。
