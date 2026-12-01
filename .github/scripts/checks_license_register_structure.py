@@ -14,6 +14,7 @@
         項目を足すと片方だけ増える形なので、ID の集合と重大度の一致を見る。
         あわせて objection-map が against.md の最大番号に追いついているかを ADVISORY で出す。読んで
         「足す反論は無い」と判断して数を上げるだけの増分も正当なので、止めない。
+        ただし追随の申告は実在する同一の ID を指す必要があり、未存在・矛盾・読めない番号は BLOCKING。
 """
 
 import ast
@@ -27,6 +28,36 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+
+def objection_map_progress(text, register_ids):
+    """Validate the claimed progress ID; age remains an advisory question.
+
+    The literal status marker names an existing register entry. Repeated
+    declarations may agree, but conflicting or unreadable declarations do not
+    establish one progress position. This does not prove that anyone read it.
+    """
+    known = set(register_ids)
+    markers = list(re.finditer(r"last caught up at\b", text))
+    problems, values = [], []
+    if not markers:
+        problems.append("objection-map に last caught up at #N の申告が無い")
+    for marker in markers:
+        found = re.match(r"\s+#([1-9][0-9]*)(?=$|[\s,;:)\]\x60]|[.!?](?:$|\s))",
+                         text[marker.end():])
+        if not found:
+            problems.append("objection-map の追随番号を正の整数として読めない")
+        else:
+            values.append(int(found.group(1)))
+    if len(set(values)) > 1:
+        problems.append(f"objection-map の追随番号が矛盾する: {sorted(set(values))}")
+    if not known:
+        problems.append("不利な事実の register の番号を読めない")
+    unknown = sorted(set(values) - known)
+    if unknown:
+        problems.append(f"objection-map が実在しない不利な事実まで追随済みと述べる: {unknown}")
+    return (values[0] if values and not problems else None), problems
 
 
 def run(ctx):
@@ -437,16 +468,177 @@ def run(ctx):
         blocking=True,
     )
     _om491 = _L460 / "ACD-1.0.objection-map.md"
-    _mc491 = re.search(r"last caught up at #(\d+)", _om491.read_text(encoding="utf-8") if _om491.exists() else "")
     _ag491 = _L460 / "ACD-1.0.against.md"
-    _top491 = max((int(_n) for _n in re.findall(r"^\| (\d+) \|", against_text(_L460), re.M)), default=0) if _ag491.exists() else 0
-    check(bool(_mc491), "Check 491: objection-map が追いついた番号を述べる",
-          "Check 491: objection-map から \"last caught up at #N\" の文が消えた (鮮度を見られなくなる)", blocking=True)
-    if _mc491:
+    _ids491 = {int(_n) for _n in re.findall(r"^\| (\d+) \|", against_text(_L460), re.M)} if _ag491.exists() else set()
+    _top491 = max(_ids491, default=0)
+    _mc491, _bad491 = objection_map_progress(_om491.read_text(encoding="utf-8") if _om491.exists() else "", _ids491)
+    check(not _bad491, "Check 491: objection-map が実在する不利な事実の追随番号を一意に述べる",
+          f"Check 491: objection-map の追随番号が確定しない: {_bad491}", blocking=True)
+    if _mc491 is not None:
         check(
-            int(_mc491.group(1)) >= _top491,
+            _mc491 >= _top491,
             f"Check 491 (ADVISORY): objection-map は against.md の最新 #{_top491} まで追いついている",
-            (f"Check 491 (ADVISORY): objection-map は #{_mc491.group(1)} までで、against.md は #{_top491} まで在る。"
+            (f"Check 491 (ADVISORY): objection-map は #{_mc491} までで、against.md は #{_top491} まで在る。"
              "読んで反論を足すか、足すものが無いと判断したなら数を上げよ (この表は 2 度古くなった)"),
             blocking=False,
         )
+
+
+def _self_test_objection_progress():
+    """Run the real consumers with read-only in-memory progress fixtures."""
+    import hashlib
+    import importlib
+    import json
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    cases = [
+        ("current", "last caught up at #3", {1, 2, 3}, 3, True),
+        ("old-real-id", "last caught up at #2", {1, 2, 3}, 2, True),
+        ("future-id", "last caught up at #4", {1, 2, 3}, None, False),
+        ("large-future-id", "last caught up at #99999", {1, 2, 3}, None, False),
+        ("gap", "last caught up at #2", {1, 3}, None, False),
+        ("same-again", "last caught up at #3; last caught up at #3", {1, 2, 3}, 3, True),
+        ("conflict", "last caught up at #3; last caught up at #2", {1, 2, 3}, None, False),
+        ("unknown-second", "last caught up at #3; last caught up at #99999", {1, 2, 3}, None, False),
+        ("no-marker", "no progress record", {1, 2, 3}, None, False),
+        ("no-number", "last caught up at", {1, 2, 3}, None, False),
+        ("no-hash", "last caught up at 3", {1, 2, 3}, None, False),
+        ("zero", "last caught up at #0", {1, 2, 3}, None, False),
+        ("negative", "last caught up at #-1", {1, 2, 3}, None, False),
+        ("leading-zero", "last caught up at #03", {1, 2, 3}, None, False),
+        ("fraction", "last caught up at #3.1", {1, 2, 3}, None, False),
+        ("suffix", "last caught up at #3a", {1, 2, 3}, None, False),
+        ("unread", "last caught up at #unread", {1, 2, 3}, None, False),
+        ("no-register", "last caught up at #3", set(), None, False),
+        ("full-stop", "last caught up at #3. Next.", {1, 2, 3}, 3, True),
+        ("parentheses", "(last caught up at #3)", {1, 2, 3}, 3, True),
+        ("line-wrap", "last caught up at\n#3", {1, 2, 3}, 3, True),
+        ("bad-second", "last caught up at #3; last caught up at #no", {1, 2, 3}, None, False),
+    ]
+    failures = []
+    for label, text, ids, expected, valid in cases:
+        value, problems = objection_map_progress(text, ids)
+        if (value, not problems) != (expected, valid):
+            failures.append(f"{label}: {(value, not problems)!r} != {(expected, valid)!r}")
+
+    root = Path(__file__).resolve().parents[2]
+    target = root / "LICENSES" / "ACD-1.0.objection-map.md"
+    original = target.read_text(encoding="utf-8")
+    digest = hashlib.sha256(target.read_bytes()).hexdigest()
+    ids = {int(n) for n in re.findall(r"^\| (\d+) \|", against_text(root / "LICENSES"), re.M)}
+    current, problems = objection_map_progress(original, ids)
+    if problems or len(ids) < 2:
+        raise AssertionError("current fixture needs a valid progress marker and at least two register IDs")
+    latest = max(ids)
+    stale = max(i for i in ids if i < latest)
+    future = max(99999, latest + 1)
+    source_marker = re.search(r"last caught up at #\d+", original)
+    if not source_marker:
+        raise AssertionError("repository fixture lacks the documented marker form")
+
+    def replace(value):
+        return original[:source_marker.start()] + f"last caught up at #{value}" + original[source_marker.end():]
+
+    future_text = replace(future)
+    if len(future_text.split()) != len(original.split()):
+        raise AssertionError("the future-ID counterexample must preserve the word count")
+    conflict_text = replace(latest).replace(
+        f"last caught up at #{latest}", f"last caught up at #{latest}; last caught up at #{stale}", 1)
+    repeated_text = original[:source_marker.end()] + "; " + source_marker.group(0) + original[source_marker.end():]
+    absent_text = original[:source_marker.start()] + "progress not recorded" + original[source_marker.end():]
+    actual_cases = [
+        ("current", original, True, current >= latest, True, current >= latest),
+        ("old-real-id", replace(stale), True, False, True, False),
+        ("future-id", future_text, True, True, False, None),
+        ("conflict", conflict_text, True, True, False, None),
+        ("same-again", repeated_text, True, current >= latest, True, current >= latest),
+        ("absent", absent_text, False, None, False, None),
+    ]
+
+    def legacy(text, _ids):
+        match = re.search(r"last caught up at #(\d+)", text)
+        return (int(match.group(1)), []) if match else (None, ["missing progress marker"])
+
+    structure = importlib.import_module("checks_license_register_structure")
+    self_reporting = importlib.import_module("checks_license_self_reporting")
+    entry = importlib.import_module("checks_license_entry")
+    read_text = Path.read_text
+    read_cache = {}
+
+    def invoke(module, text, helper):
+        observations = []
+
+        def observe(ok, good, bad, blocking=True, **_kwargs):
+            label = good.split(":", 1)[0]
+            if good.startswith("Check 491: objection-map"):
+                label = "progress-valid"
+            elif good.startswith("Check 491 (ADVISORY): objection-map"):
+                label = "progress-current"
+            observations.append((label, bool(ok), bool(blocking)))
+
+        def fixture_read(path, *args, **kwargs):
+            if path == target:
+                return text
+            key = (path, args, tuple(sorted(kwargs.items())))
+            if key not in read_cache:
+                read_cache[key] = read_text(path, *args, **kwargs)
+            return read_cache[key]
+
+        ctx = SimpleNamespace(ROOT=root, check=observe, errors=[], warnings=[])
+        with patch.object(Path, "read_text", fixture_read), patch.object(structure, "objection_map_progress", helper):
+            module.run(ctx)
+        return observations, ctx.errors, ctx.warnings
+
+    baseline, base_errors, base_warnings = invoke(structure, original, objection_map_progress)
+    base_others = [x for x in baseline if not x[0].startswith("progress-")]
+    if base_errors or any(not ok and blocking for _, ok, blocking in base_others):
+        raise AssertionError("unmodified register checks must succeed")
+    evidence = []
+    for label, text, old_valid, old_current, new_valid, new_current in actual_cases:
+        for mode, helper, valid, fresh in (
+                ("legacy", legacy, old_valid, old_current),
+                ("revised", objection_map_progress, new_valid, new_current)):
+            observed, errors, warnings = invoke(structure, text, helper)
+            validity = [ok for name, ok, blocking in observed if name == "progress-valid" and blocking]
+            freshness = [ok for name, ok, blocking in observed if name == "progress-current" and not blocking]
+            others = [x for x in observed if not x[0].startswith("progress-")]
+            expected_freshness = [] if fresh is None else [fresh]
+            if (validity != [valid] or freshness != expected_freshness or others != base_others
+                    or errors != base_errors or warnings != base_warnings):
+                failures.append(f"{label}/{mode}: {observed!r}; want valid={valid}, current={fresh}")
+            evidence.append({"case": label, "mode": mode, "valid": validity, "current": freshness,
+                             "other_register_checks_unchanged": others == base_others})
+
+    # Check 460(k)'s reference rule and the entry's word-count/quotation checks
+    # are actual consumers too. A five-digit future ID keeps every word count
+    # unchanged and must not be mistaken for an already-blocked counterexample.
+    other_observations = []
+    for module in (self_reporting, entry):
+        before = invoke(module, original, objection_map_progress)
+        after = invoke(module, future_text, objection_map_progress)
+        for label, observed in (("current", before), ("future-id", after)):
+            observations, errors, _warnings = observed
+            if errors or not observations or any(not ok and blocking for _, ok, blocking in observations):
+                failures.append(f"{module.__name__}/{label}: unexpected blocking failure {observations!r}")
+            other_observations.append({"module": module.__name__, "case": label, "checks": observations})
+        if before != after:
+            failures.append(f"{module.__name__}: the future-ID fixture changed another check result")
+    if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+        failures.append("the source objection-map changed on disk")
+    if failures:
+        print("\n".join(failures))
+        return 1
+    print(json.dumps({"progress": evidence, "other_consumers": other_observations}, ensure_ascii=False, sort_keys=True))
+    print(f"objection-progress self-test: {len(cases) + len(evidence) + len(other_observations)} passed")
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["--self-test-objection-progress"]:
+        sys.exit(_self_test_objection_progress())
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        print("checks_license_register_structure.py --self-test-objection-progress")
+    else:
+        sys.exit("usage: checks_license_register_structure.py --self-test-objection-progress")
