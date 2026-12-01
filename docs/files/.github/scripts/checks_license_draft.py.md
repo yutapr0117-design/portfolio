@@ -36,6 +36,8 @@ Check **468**（草案が NOT IN FORCE / NOT SUBMITTED / NOT APPLIED を述べ�
 
 ## Constraints
 
+- root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
+
 - `# ── N.` と docstring inventory の bijection は Check 45 が強制する
 - 番号 468 は動かさない（他文書が番号で参照している）
 

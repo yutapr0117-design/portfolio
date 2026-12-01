@@ -41,6 +41,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / doc
 
 ## Constraints
 
+- root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
+
 - **`# ── N.` の section header と docstring inventory の bijection は Check 45 が強制する。**
   片方だけ動かすと RED
 - **番号は動かさない。** 他文書が `Check 463` のように番号で参照しており、

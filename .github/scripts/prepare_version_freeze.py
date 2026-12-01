@@ -31,6 +31,7 @@ import argparse
 import hashlib
 import json
 import re
+from _lib_applied_license import applied_acd_match
 import subprocess
 import sys
 import textwrap
@@ -776,7 +777,7 @@ def main() -> int:
                       encoding="utf-8")
     (L / f"ACD-{v}.machine.json").write_text(descriptor(v, prev, body, args.date), encoding="utf-8")
 
-    old = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M).group(1)
+    old = applied_acd_match((ROOT / "LICENSE").read_text(encoding="utf-8")).group(1)
     old_date = re.search(r"frozen on (\d{4}-\d{2}-\d{2})", " ".join((L / f"{old}-DRAFT.txt").read_text(encoding="utf-8").split())).group(1)
     for f in APPLY_FILES:
         p = ROOT / f

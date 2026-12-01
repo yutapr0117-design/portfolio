@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import datetime
 import re
+from _lib_applied_license import applied_acd_match
 import subprocess
 import sys
 import tempfile
@@ -99,7 +100,7 @@ def rehearse(tree: Path) -> list[str]:
     major, minor = ver.split(".")
     if not (tree / "LICENSES" / f"CHANGES-ACD-{major}.{int(minor) + 1}.txt").exists():
         return [f"次版の変更の一覧 CHANGES-ACD-{major}.{int(minor) + 1}.txt が作られていない"]
-    applied = re.search(r"^SPDX-License-Identifier: (\S+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M).group(1)
+    applied = applied_acd_match((ROOT / "LICENSE").read_text(encoding="utf-8")).group(1)
     for name in ("LICENSE", "llms-full.txt"):
         if not re.search(rf"this\s+repository\s+applied\s+{re.escape(applied)}\b", (tree / name).read_text(encoding="utf-8")):
             return [f"{name} の適用の履歴が前の版 {applied} を述べていない"]

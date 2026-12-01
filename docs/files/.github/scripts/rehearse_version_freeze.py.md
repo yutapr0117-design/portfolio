@@ -27,6 +27,8 @@ consistency は最後の成功・失敗集計まで出たことを確認する�
 
 ## Constraints
 
+- root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
+
 - 上の doctest は Check 504b からも毎回実行する。
 
 - HEAD を見る。commit していない変更は予行に入らない。

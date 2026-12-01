@@ -51,6 +51,8 @@ python3 .github/scripts/update_aio_digests.py
 
 ## Constraints
 
+- root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
+
 - **frame を parse して tag を組み直してはならない。** この file には malformed frame があり、
   組み直すとデータを落とすか、さらに破損させる。本 tool の MP3 側 2 編集はいずれも
   **byte 長を変えない in-place 編集**で、file size もすべての frame の offset も変わらない。

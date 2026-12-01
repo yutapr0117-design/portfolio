@@ -90,6 +90,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 """
 import json
 import re
+from _lib_applied_license import applied_acd_match
 
 
 from _lib_draft_markers import EFFECT_MARKERS_468U, TEXT_RULE_LEADS, clause_by_lead, state_hits  # 一覧は _lib_draft_markers.py (measure_clause_overlap.py --guard と共有)
@@ -763,7 +764,7 @@ def run(ctx):
         _fz468v = sorted(((int(_m.group(1)), int(_m.group(2))) for _m in
                           (re.match(r"ACD-(\d+)\.(\d+)\.txt$", _p.name) for _p in (ROOT / "LICENSES").glob("ACD-*.txt")) if _m))
         _fzs468v = [f"ACD-{_a}.{_b}" for _a, _b in _fz468v]
-        _ml468v = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M)
+        _ml468v = applied_acd_match((ROOT / "LICENSE").read_text(encoding="utf-8"))
         _ms468v = re.search(r"The latest frozen text is (ACD-\d+\.\d+) \(LICENSES/(ACD-\d+\.\d+)\.txt\), "
                             r"and the licence that covers this repository is (ACD-\d+\.\d+)\.", _h468v)
         _mp468v = re.search(r"((?:ACD-\d+\.\d+(?:, | and ))+ACD-\d+\.\d+) are pinned", _h468v)

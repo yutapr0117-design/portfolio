@@ -530,8 +530,8 @@ MUTATIONS_ARCHIVE5 = [
     {
     "name": "Check 442d: LICENSE の適用する版だけを別の版へ変える —— binary は元の版を名乗ったままなので食い違う。binary は probe が読めないので LICENSE 側を動かす",
     "file": ROOT / "LICENSE",
-    "find": f"SPDX-License-Identifier: {APPLIED_ID}\n",
-    "replace": "SPDX-License-Identifier: ACD-1.0\n",
+    "find": f"SPDX-License-Identifier: LicenseRef-{APPLIED_ID}\n",
+    "replace": "SPDX-License-Identifier: LicenseRef-ACD-1.0\n",
     "check": CHECK,
 },
     {

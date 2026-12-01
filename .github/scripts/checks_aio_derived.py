@@ -50,6 +50,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
       `update_mp3_metadata_date` の 3 public helper が存在することを機械強制 (6 案)。(BLOCKING)
 """
 import re
+from _lib_applied_license import applied_acd_match
 import json
 
 
@@ -276,8 +277,7 @@ def run(ctx):
     #   適用する版を上げる日に `update_binary_aio_rights.py` を回し忘れても、公開バイナリだけ前の版を
     #   名乗ったまま全部緑だった (2026-11-06 の 1.4 確定の予行で発見・#2 の面の抜けと同じ形)。
     _lic442 = ROOT / "LICENSE"
-    _m442 = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$",
-                      _lic442.read_text(encoding="utf-8") if _lic442.exists() else "", re.M)
+    _m442 = applied_acd_match(_lic442.read_text(encoding="utf-8") if _lic442.exists() else "")
     _id442 = _m442.group(1) if _m442 else "?"
     _bad442d = [f"{_k}: {sorted(set(re.findall(r'ACD-[0-9.]*[0-9]', _v))) or '版の表示が無い'}"
                 for _k, _v in sorted(_rights442.items())

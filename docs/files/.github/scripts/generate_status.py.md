@@ -61,6 +61,8 @@ Check 415        →  **生成器と独立に** workflow を直接 parse し、P
 
 ## Constraints
 
+- root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
+
 - **Python 3.10+ guard** 必須（Check 104。npm から呼ばれる .github/scripts/*.py の規律）
 - **決定論的**であること（timestamp 等の volatile 値を出力に含めない＝Check 121 が安定）
 - **Check 10**: py 構文妥当 / **Check 108**: docs/files mirror bijection（本ファイルがその mirror）
