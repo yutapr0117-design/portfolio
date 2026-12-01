@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/update_binary_aio_organization.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-06-13
+last-updated: 2026-12-01
 canonical-ref: WebP XMP / MP3 ID3 / Check 81/82/91
 ---
 
@@ -17,6 +17,8 @@ B2 案 (binary 編集 tool に日付更新責務) として、Organization 注�
 
 binary は手動編集が事実上不可能 (バイナリエディタを使うとしても XMP/ID3 仕様の synchsafe encoding 等を間違えやすい)。Python で安全に編集する tool を提供。冪等 (既存 field が同じなら no-op)。
 
+MP3 の末尾 NUL を一律に padding とすると、WCOP の URL 終端や PRIV の有効データまで削り、新 frame が古い payload を上書きする。共通の `id3v24_frames()` で宣言長を歩き、frame 全体を保った後ろへ追加する。Organization の有無も実 TXXX 記述子で判定する。
+
 ## How (usage)
 
 ```
@@ -28,9 +30,12 @@ binary は手動編集が事実上不可能 (バイナリエディタを使う�
        └─ 次に `update_aio_digests.py` で sha256 連鎖更新
 ```
 
+`python3 .github/scripts/update_binary_aio_organization.py --self-test` は Check489 から実行する。実 CLI の 8 合成条件（2 writer × NUL/複数 NUL/余白なし/通常）を含む 29 対照。公開 WebP と MP3 の音声 tail は一時ディレクトリへコピーして使い、公開ファイルは変更しない。生成結果は別の frame walk と byte 比較で確認する。
+
 ## Constraints
 
 - **Check 10**: Python 構文 valid
+- **ID3 書込範囲**: 共通 helper が先頭 ID3v2.4.0 のゼロ flags の形式を検査する。未対応形式・壊れた境界は MP3 を書く前に停止し、全 ID3 形式への対応を主張しない。AIO の更新対象は生成した Latin-1/UTF-8 記述子。padding に収まれば tag size を保ち、不足時だけ拡張する。
 - **Check 94**: `_lib_io` 日付 helper を import
 - **C6 範疇**: 実行は binary の semantic 編集を伴う増分でのみ。`aio-guardian` を通し、日付・digest を同じ commit で同期する（Check 91・承認ゲートではない）
 
