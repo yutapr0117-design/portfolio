@@ -21,6 +21,8 @@ readings-6 が BYTE-BUDGET の上限（200,000 B）の手前（180,647 B・2026-
 
 ## How
 
+Blue Oak の提出者が示した比較理由と法律家の関与を、理事会の承認条件と混同しない。既存本文に特許許諾を追加したという改訂履歴も、比較元のない引用から作らない。
+
 節の形は `review-readings-2.md` と同じ。読了は `record_read.py`（論点の無い会話は `--log-only`・`--start` は census の
 会話の始まりの日付で、違えば道具が止まる）。register・against・errata に効く点は読んだ人が自分で書く（against の新しい行は
 `against-2.md` の末尾へ）。本文への種は 1c へ送る。
