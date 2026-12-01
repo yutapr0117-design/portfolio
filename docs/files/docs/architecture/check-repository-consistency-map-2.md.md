@@ -26,6 +26,8 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 ## Change impact
 
+Check 489 の行は、受領文を複数月から連結するときの通の区切り・原本 byte 列・拒否時の出力不変を検査する 15 条件の自己対照も記載する。
+
 この冊の行を消すと 105 が「地図に無い Check」で止める。冊ごと消すと、`CHECK_MAP_FILES` の 2 つ目が無くなり、105 が 108 行分の欠けで止める。
 
 ## Audience-specific notes
