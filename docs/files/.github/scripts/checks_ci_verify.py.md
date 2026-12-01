@@ -106,3 +106,5 @@ Check 489 から `add_law_snapshot.py --retrieval-self-test` を実行する。�
 **Check 489 の census ヘッダ対照（2026-12-01）**: `census_decision_statements.field` の8 doctestを実行し、From / Date / Subject / Message-ID の合法な表記違いで規則・会話の入力を落とす退行を検出する。外部アーカイブは使わない。
 
 - Check 489 は `measure_clause_overlap.py --min-self-test` で、最小一致語数が正であることを照合し、空の語列から重複を作る退行を防ぐ。
+
+- Check 489 は `measure_clause_overlap.py --input-self-test` で、計測対象の本文が空/未抽出のときに正常0件を出さない対照を実行する。
