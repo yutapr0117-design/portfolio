@@ -17,6 +17,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSE
 
 ## How
 
+§1.239 の AAL の作者の属性と、承認時の法的レビューの有無を分ける。非法律家が作者であることだけでは、レビュー不在で承認された例にしない。
+
 各節は原文の引用・発言者・日付・ACD への当たり方・逆側・「この節が establish しないこと」を持つ。原文は `rounds/` に置く。§1.xx は `ACD-1.0.*.md` の共有の採番で、Check 471 (f) が衝突を見る。
 
 ## Constraints
