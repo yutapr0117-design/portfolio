@@ -821,6 +821,9 @@ if __name__ == "__main__":
         count, failed = draft_quote_selftest()
         extra_count, extra_failed = changelist_after_selftest()
         count, failed = count + extra_count, failed + extra_failed
+        from verify_dossier_attribution import historical_draft_quote_selftest
+        history_count, history_failed = historical_draft_quote_selftest()
+        count, failed = count + history_count, failed + history_failed
         print(f"self-test: {count - len(failed)}/{count} draft quote checks passed" + (f" {failed}" if failed else ""))
         raise SystemExit(1 if failed else 0)
     print(__doc__)
