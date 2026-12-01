@@ -23,6 +23,8 @@
 """
 from __future__ import annotations
 
+import argparse
+
 import re
 import sys
 from pathlib import Path
@@ -331,10 +333,21 @@ def sheet_filename(shown: str) -> str:
 
 
 def main(argv: list[str]) -> int:
-    if "-h" in argv or "--help" in argv:
-        print(__doc__)
-        return 0
-    if "--self-test" in argv:
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--version", help="照合する本文の版")
+    source.add_argument("--map", help="変更前-変更後の版")
+    parser.add_argument("--out", type=Path, help="読み合わせの表の保存先")
+    parser.add_argument("--self-test", action="store_true", help="参照番号の自己対照だけを実行")
+    parser.add_argument("files", nargs="*", help="読み合わせの対象文書")
+    try:
+        options = parser.parse_intermixed_args(argv)
+        if options.self_test and (options.version is not None or options.map is not None or options.out is not None or options.files):
+            parser.error("--self-test は単独で指定する")
+    except SystemExit as exc:
+        return int(exc.code)
+    if options.self_test:
         # 範囲・列・小項の展開 (reference_numbers の doctest) を回す (2026-12-01・#5001 の案を d7 が取り込んだ)。Check 489 が CI で毎回回し、
         #   「両端だけに縮める」退行 (2026-11-30 まで 88 件・36 冊・中間の条 228 を落としていた・#4993 / #5005) を止める
         import doctest
@@ -355,17 +368,16 @@ def main(argv: list[str]) -> int:
         if arg in {"--version", "--map", "--out"} and (i + 1 == len(argv) or argv[i + 1].startswith("--")):
             print(f"Missing value for {arg}", file=sys.stderr)
             return 2
-    version = argv[argv.index("--version") + 1] if "--version" in argv else submission_target_version(L)
+    version = options.version if options.version is not None else submission_target_version(L)
     to_v = None
-    if "--map" in argv:
-        m = re.fullmatch(r"(1\.\d+)-(1\.\d+)", argv[argv.index("--map") + 1])
-        if not m or "--version" in argv:
+    if options.map is not None:
+        m = re.fullmatch(r"(1\.\d+)-(1\.\d+)", options.map)
+        if not m:
             print("--map は 1.4-1.5 の形で、--version と一緒には使わない")
             return 2
         version, to_v = m.group(1), m.group(2)
-    out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else None
-    skip = {argv.index(o) + 1 for o in ("--version", "--out", "--map") if o in argv}
-    named = [Path(a).resolve() for i, a in enumerate(argv) if not a.startswith("--") and i not in skip]
+    out = options.out
+    named = [Path(a).resolve() for a in options.files]
     src = L / (f"ACD-{version}.txt" if (L / f"ACD-{version}.txt").exists() else f"ACD-{version}-DRAFT.txt")
     if not src.exists():
         print(f"ACD-{version} の本文が無い")
@@ -403,7 +415,7 @@ def main(argv: list[str]) -> int:
         _shown = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else str(f)
         _fv, _fcl, _fsrc = version, cl, src
         _both = None
-        if _shown in OWN_VERSION and not to and "--version" not in argv:
+        if _shown in OWN_VERSION and not to and options.version is None:
             _fv = OWN_VERSION[_shown]
             if _fv == "both":
                 # 番号は 1.0 で拾い (1.0 の条の集合の方が大きい)、各番号の 1.0 と提出対象の本文を並べる

@@ -30,6 +30,8 @@ from __future__ import annotations
 
 import json
 import os
+import argparse
+
 import re
 import subprocess
 import sys
@@ -645,9 +647,13 @@ def main(argv: list[str]) -> int:
             raise SystemExit("\n".join(bad))
         print(f"self-test: {len(cases) + 5 + measured} passed")
         return 0
-    if argv and argv[0] in ("-h", "--help"):
-        print(__doc__)
-        return 0
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--pin", action="store_true", help="今日の数を基準線へ書く")
+    try:
+        options = parser.parse_args(argv)
+    except SystemExit as exc:
+        return int(exc.code)
     try:
         ledger_text = LEDGER.read_text(encoding="utf-8") if LEDGER.exists() else ""
         match = baseline_block(ledger_text, required="--pin" in argv)
@@ -718,7 +724,7 @@ def main(argv: list[str]) -> int:
         print(f"# scan_draft_ambiguity の候補のうち §19 の行が語で受けていないもの: {len(un_scan)} / {n_scan}（[帯の人]・候補を見たと言うには 0）: " + ", ".join(un_scan))
     for e in errs:
         print(f"# ⚠ {e}")
-    if "--pin" in argv:
+    if options.pin:
         if errs or not items_match_counts(after, by):
             print("# ⚠ 入力エラーまたは問いのキーと件数の不一致があるため、基準線を書き込まない")
             return 1

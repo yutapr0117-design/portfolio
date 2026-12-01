@@ -24,6 +24,8 @@ python3 .github/scripts/errata_faces.py E88 --apply-counts
 
 ## Constraints
 
+- E番号一つと任意の --apply-counts だけを受ける。未知オプション・余分な位置引数を、同期やconsistencyの子プロセスを起動する前に exit 2 で拒否する。
+
 errata の行 (`ACD-1.0.errata.md` の表) は先に人が書く。処置の文 (草案冒頭の Still open・errata 冒頭の英文・確定した版の CHANGELIST の英文) は判断なので、場所と形だけを示す。面の印は誤りの文の語に依るので、Check の文言を変えたら FACES を直す (当たらない誤りは `[?]` として全文を出す)。
 
 件数同期が失敗した場合は consistency へ進まず STOP (exit 2)。consistency は exit 0 の合格報告、または exit 1 の不合格報告を完了した場合だけ読む。報告の申告件数と末尾の `::error::` / `::warning::` の件数も照合し、末尾だけに載る診断も対象を抽出する。起動失敗・異常終了・報告の欠落を「求められる面なし」に変えず、診断を表示して停止する。正常に完了した検査で別の E 番号の問題だけがある場合は、この E 番号の面はないと返す。

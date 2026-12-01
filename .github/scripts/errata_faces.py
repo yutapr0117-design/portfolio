@@ -16,6 +16,8 @@ errata の行そのもの (`ACD-1.0.errata.md` の表) は先に人が書く。�
 """
 from __future__ import annotations
 
+import argparse
+
 import re
 import subprocess
 import sys
@@ -66,21 +68,28 @@ def checked_output(script: str, *args: str, report: bool = False) -> str:
 
 
 def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("erratum", help="確認するE番号")
+    parser.add_argument("--apply-counts", action="store_true", help="先に件数を同期する")
+    try:
+        options = parser.parse_args(argv)
+    except SystemExit as exc:
+        return int(exc.code)
+    if not re.fullmatch(r"E\d+", options.erratum):
+        print("STOP: E番号は E と数字で指定する")
+        return 2
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
-    ids = [a for a in argv if re.fullmatch(r"E\d+", a)]
-    if len(ids) != 1:
-        print(__doc__.split("使い方:")[1].split("errata の行そのもの")[0])
-        return 2
-    eid = ids[0]
+    eid = options.erratum
     from _lib_dossier import errata_text
     errata = errata_text(ROOT / "LICENSES")
     if not re.search(rf"^\| {eid} \|", errata, re.M):
         print(f"STOP: {eid} の行が ACD-1.0.errata.md の表に無い。先に行を足す (| {eid} | **§N.M (1.0 to 1.x) —— 見出し** | 本文 | 直す版 | 状態 |)")
         return 1
     try:
-        if "--apply-counts" in argv:
+        if options.apply_counts:
             checked_output("sync_stated_counts.py", "--apply")
         out = checked_output("check_repository_consistency.py", report=True)
     except (OSError, RuntimeError) as exc:
@@ -108,7 +117,7 @@ def main(argv: list[str]) -> int:
             print(f"  - [{face[3]}] {face[1]}: {face[2]}")
         else:
             print(f"  - [?] {ln[:200]}")
-    if any(f[3] == "道具" for f in FACES if f[1] in seen) and "--apply-counts" not in argv:
+    if any(f[3] == "道具" for f in FACES if f[1] in seen) and not options.apply_counts:
         print("件数の面は --apply-counts を付けて回すと消える")
     return 1
 

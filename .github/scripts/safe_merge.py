@@ -35,6 +35,8 @@ cherry-pick し、衝突の塊は片側だけの変更、予算表の実測行�
 """
 from __future__ import annotations
 
+import argparse
+
 import json
 import re
 import shutil

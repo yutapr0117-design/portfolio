@@ -209,6 +209,8 @@ Check 489 は `record_read.py --self-test-dates` の13対照を実行する。�
 
 - Check 489 は `find_quote_retractions.py --self-test-voices` の10対照も回し、引用中の原発言・撤回・譲歩を外側の差出人へ帰属させないことを照らす。
 
+- Check 489 は書込道具7本の引数64対照も実行する。HTTP・remote・子プロセスの外部効果を代替し、正式資料へ触れず、未知の確認指定で一時資料を更新しないことと正常動作を確かめる。
+
 Check 489 は `prepare_gate_reading.py --argument-self-test` の28対照を呼ぶ。資料生成と条番号更新の実 CLI を合成資料で実行し、未知の安全確認オプションを無視して書き込む退行を防ぐ。正常な3ファイル出力と1対1の条番号更新も確認する。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
