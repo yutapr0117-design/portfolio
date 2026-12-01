@@ -17,6 +17,10 @@ ACD の §15.1（受領者に多く与える読みが勝つ）と同じ向きの
 
 ## How
 
+明示された許諾に二つの合理的な読みがある場合と、商標等について許諾自体がない場合を分ける。§9.1の広い読みは条文の語が許す範囲にあり、§6.1の黙示の付加をしない規定と併読する。都合のよい読みに無条件で決まるという説明を避けられる。
+
+[ACD-1.5 草案 §6.1](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L306-L309) ／ [ACD-1.5 草案 §9.1](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L388-L393) ／ [EUPL 1.2 本文](https://eur-lex.europa.eu/eli/dec_impl/2017/863/oj/eng)
+
 公開アーカイブのローカルの写しから 2026-11-12 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。2 通とも引用を含めて全文を置いた。
 
 ## Constraints
