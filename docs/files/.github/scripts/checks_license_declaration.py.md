@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_declaration.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-08
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース)
 ---
 
@@ -41,3 +41,12 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 ### For third parties (監査 / 採用 / 研究)
 - ライセンスの宣言が全ての機械可読面で食い違わないことの機械強制
+
+**2026-12-01・444a の HTML 解釈**: 既存 `html_tags` でコメント・script/style・template を外し、タグ/属性の大小文字・引用符の有無を読む。
+`rel` は文字参照を戻した ASCII 空白区切りのトークンとして照合する。href を文書の URL と最初の `base href` から解決して
+適用版の URL と比較し、正しいリンクが先にあっても別版の宣言を見逃さない。href 属性のない link はリンクとして数えず、
+base が全文を指していても存在を誤認しない。26 対照を同じ Check へ接続する。
+
+構文の根拠: [HTML Standard §4.6.8](https://html.spec.whatwg.org/multipage/links.html#linkTypes) と
+[§4.2.3](https://html.spec.whatwg.org/multipage/semantics.html#the-base-element)。これは既存の静的 HTML 読取範囲と
+標準ライブラリの URL 解決による検査で、JavaScript 実行後の DOM、全ての HTML エラー回復や WHATWG URL の完全な実装を保証しない。
