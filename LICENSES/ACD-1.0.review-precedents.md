@@ -534,7 +534,7 @@ rough consensus… Abstain."*）。手続きの記録として: **Simon Phipps �
 | **採用実績 3 プロジェクト**（Jython / cx_Freeze / PDFeXpress）| **既存で埋まらない gap** |
 | 既承認ライセンス（Python-2.0.1）との関係 | **最近似の承認済ライセンスとの比較** |
 
-そして *"I hope to have provided **all required information**"* と書いている。
+そして [*"I hope to have provided all required information"*](rounds/2026-09-09-license-review-psf-submission-observed.txt#L45-L45)（このメールの差出人は Max Mehl 氏で、財団自身による完備確認ではない。同氏は財団側に手続を進める余力がなく、自分が進めることを歓迎された経緯を説明している） と書いている。
 
 ### 我々にとっての意味 —— 2 通りに読めて、両方書く
 
