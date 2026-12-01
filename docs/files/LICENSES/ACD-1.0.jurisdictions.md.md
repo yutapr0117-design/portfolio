@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -26,6 +26,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 - 各法域に **「確立していないこと」の節を必ず置く**
 - 書き始め（2026-08-27）は、条文番号を EU DSM 指令 4 条 3 項だけに限った。2026-09-19 以降は原典で読んだ条文を番号と逐語で引き、逐語は `rounds/` の写し（取得の日と方法つき）に置く。番号を挙げた分だけ正確さの保証が要るので、引く前に写しで確かめる
 - 結論ではなく**問いの所在**を書く。英文の締めも「法がどうだと書き下すより、問いを地図にしたと示されるほうがよい」と述べる
+
+§6 は EU CRA について、製品と商業的な供給の入口、FOSS のソース公開、メーカーと法的 steward の違い、2026 年の報告義務と 2027 年の原則適用を分けて記録する。ACD-1.4 §13.3 の保守義務不設定だけから、法定義務の不存在を結論しない。
 
 ## Constraints
 
