@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -28,6 +28,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 - 結論ではなく**問いの所在**を書く。英文の締めも「法がどうだと書き下すより、問いを地図にしたと示されるほうがよい」と述べる
 
 ## Constraints
+
+- 日本特許法 94 条 1 項では、通常実施権を実施事業とともに移す経路・所要権利者の承諾による経路・一般承継を区別する。承諾による経路を使うとき、専用実施権についての通常実施権では特許権者と専用実施権者の両方の承諾を要し、献呈者一人の表示が他者の承諾まで代替するとしない（2026-12-01・AI による e-Gov 検索収録本文との照合）。
 
 - **非規範。** 法的助言ではない。
 - **弁護士の確認を経ていない**（`READY-TO-SUBMIT.md`「残る弱点」1 と一貫）。
