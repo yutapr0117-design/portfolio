@@ -284,10 +284,21 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> The operative core is small: Sections 3, 4, 5, 8 and 10 are the instrument.
-> Most of the rest is either a limit of reach (Sections 2.7, 11.1, 11.3, 11.4), an
-> anticipation of a specific failure (Sections 3.3, 8.6, 15.4), or stated
-> reasoning (Sections 8.3, 9.4, 12.4).
+> The surrender, licence and covenant in Sections 3 to 5 are central, but the
+> operative provisions do not stop there. Section 7 addresses database rights,
+> Section 8 patents, and Section 12 moral rights. In ACD-1.4, Sections 12.1 and
+> 12.2 supply a waiver, a covenant and a consent; Section 12.4 states whom the
+> covenant and consent bind, to the extent the law permits. Those are provisions
+> to review, not just reasons for other provisions.
+>
+> ACD-1.0 sometimes put a rule and its explanation in the same clause: Section
+> 8.3 stated a patent non-reservation rule before explaining it, and Section
+> 12.4 stated the covenant's reach before explaining the risk after death.
+> ACD-1.4 removed those explanations, not the operative rules. Sections 2, 10,
+> 11 and 15 also set scope or construction, while Section 16 governs adoption
+> and, separately, the licence text as a document (Sections 10.5 and 16.6).
+> The length defence must account for those functions and distinguish an
+> explanation within a clause from the operative rule that clause also carries.
 >
 > I accept that this is more surface than a five-line licence and therefore more
 > places for an inconsistency to hide. My answer to that risk was to make
