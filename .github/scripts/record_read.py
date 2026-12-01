@@ -170,6 +170,28 @@ def staged_record(o: argparse.Namespace) -> int:
     return 0
 
 
+def reading_date_problem(o: argparse.Namespace, today: datetime.date) -> str | None:
+    """読了日を証拠へ書く前に、暦日と会話の開始日との順序を確かめる。"""
+    try:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", o.date):
+            raise ValueError
+        day = datetime.date.fromisoformat(o.date)
+    except ValueError:
+        return f"--date {o.date!r} は実在する YYYY-MM-DD の日付でない"
+    if day > today:
+        return f"--date {o.date} は実行日 {today} より後の読了を述べている"
+    if not o.no_thread:
+        try:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", o.start):
+                raise ValueError
+            start = datetime.date.fromisoformat(o.start)
+        except ValueError:
+            return f"--start {o.start!r} は実在する YYYY-MM-DD の日付でない"
+        if start > day:
+            return f"--date {o.date} は会話の開始日 {o.start} より前"
+    return None
+
+
 def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
@@ -181,7 +203,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--no-thread", action="store_true", help="会話を読んだのではない (READ-THREADS に足さない)")
     ap.add_argument("--log-only", action="store_true",
                     help="AS-OF の直近の 1 件は動かさず、LOG にだけ 1 項目を足す (新しい論点の無い会話をまとめた項目など・件数は直す)")
-    ap.add_argument("--date", default=datetime.date.today().isoformat())
+    today = datetime.date.today()
+    ap.add_argument("--date", default=today.isoformat(), help="読了日 (YYYY-MM-DD・実行日以前)")
     ap.add_argument("--dry-run", action="store_true")
     o = ap.parse_args(argv)
     if not o.no_thread and not (o.start and o.subject):
@@ -203,6 +226,10 @@ def main(argv: list[str]) -> int:
 def record_in_tree(o: argparse.Namespace, root: Path, env: dict[str, str]) -> int:
     """元のツリーには書かず、検証済みの更新を一時ツリーで作る。"""
     ROOT, L = root, root / "LICENSES"
+    problem = reading_date_problem(o, today)
+    if problem:
+        print(f"STOP: {problem}")
+        return 2
     from census_decision_statements import read_rows, read_threads_file_for
     # 書く file は会話の始まりの年で選ぶ (2026-11-16 に 2 つに分けた)。--no-thread は行を足さない
     rt = read_threads_file_for(o.start or "0000", L)
@@ -444,6 +471,90 @@ def population_selftest() -> tuple[int, list[str]]:
     return len(rows),bad
 
 
+def date_selftest() -> tuple[int, list[str]]:
+    """一時資料で実 record/census を実行し、不正日付が記録されないことを確かめる。"""
+    import hashlib
+    import shutil
+    repo = Path(__file__).resolve().parents[2]
+    today = datetime.date.today().isoformat()
+    cases = [
+        ('invalid-calendar', '2026-02-30', False, False, False, False),
+        ('invalid-format', 'tomorrow', False, False, False, False),
+        ('compact-format', '20261130', False, False, False, False),
+        ('future-read', '9999-12-31', True, False, False, False),
+        ('future-no-thread', '9999-12-31', False, False, False, False),
+        ('future-log-only', '9999-12-31', False, True, False, False),
+        ('invalid-dry-run', '2026-02-30', False, False, True, False),
+        ('before-thread', '2026-10-31', True, False, False, False),
+        ('valid-historical-read', '2026-11-30', True, False, False, True),
+        ('valid-historical-log', '2026-11-30', False, True, False, True),
+        ('valid-leap-day', '2000-02-29', False, False, False, True),
+        ('valid-default-date', None, False, False, False, True),
+        ('valid-dry-run', today, False, False, True, True),
+    ]
+    results = []
+    for label, day, add_thread, log_only, dry_run, accepted in cases:
+        with tempfile.TemporaryDirectory(prefix='record-date-control-') as td:
+            root = Path(td)
+            (root / 'LICENSES').mkdir()
+            shutil.copytree(repo / '.github/scripts', root / '.github/scripts',
+                            ignore=shutil.ignore_patterns('__pycache__'))
+            (root / 'docs/architecture').mkdir(parents=True)
+            shutil.copyfile(repo / 'docs/architecture/file-size-budget.md',
+                            root / 'docs/architecture/file-size-budget.md')
+            for stem in ('READ-THREADS', 'THREAD-CANDIDATES'):
+                for suffix in ('', '-2010'):
+                    (root / 'LICENSES' / f'{stem}{suffix}.txt').write_text('# synthetic fixture\n', encoding='utf-8')
+            (root / 'LICENSES/THREAD-CANDIDATES-2010.txt').write_text(
+                '# synthetic fixture\n2026-11-01\tSynthetic date review\n', encoding='utf-8')
+            (root / 'LICENSES/AS-OF.md').write_text(
+                '| **未読スレッドの残り** | **2026-11-29 · fixture** | **候補 1 本のうち 0 本を読んだ。1 本は読んでいない**'
+                '（直近の 1 件: 前の記録）。 **それより前の記録** |\n', encoding='utf-8')
+            (root / 'LICENSES/READ-THREADS-LOG.md').write_text('# LOG\n\n', encoding='utf-8')
+            cache = root / 'cache'
+            cache.mkdir()
+            text = ''
+            for offset in (1, 2, 3):
+                text += (f'From bruce at perens.com  Sun Nov  {offset} 00:00:00 2026\n'
+                         'From: bruce at perens.com (Bruce Perens)\n'
+                         f'Date: Sun, {offset:02d} Nov 2026 00:00:00 +0000\n'
+                         'Subject: Synthetic date review\n\n' + 'grant patent legal review words ' * 30 + '\n\n')
+            (cache / 'license-review-2026-November.txt').write_text(text, encoding='utf-8')
+            subprocess.run(['git', 'init', '-q', td], check=True, capture_output=True)
+            subprocess.run(['git', 'add', 'LICENSES'], cwd=root, check=True, capture_output=True)
+
+            def hashes():
+                return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                        for folder in ('LICENSES', 'docs', 'cache') for p in (root / folder).rglob('*') if p.is_file()}
+
+            before = hashes()
+            command = [sys.executable, str(root / '.github/scripts/record_read.py'), '--entry', 'Synthetic date control']
+            if day is not None:
+                command += ['--date', day]
+            command += ['--start', '2026-11-01', '--subject', 'Synthetic date review'] if add_thread else ['--no-thread']
+            if log_only:
+                command.append('--log-only')
+            if dry_run:
+                command.append('--dry-run')
+            process = subprocess.run(command, cwd=root, env={**os.environ, 'DOSSIER_ARCHIVE_CACHE': str(cache)},
+                                     text=True, capture_output=True, timeout=30)
+            after = hashes()
+            asof = (root / 'LICENSES/AS-OF.md').read_text(encoding='utf-8')
+            log = (root / 'LICENSES/READ-THREADS-LOG.md').read_text(encoding='utf-8')
+            wanted_read = int(add_thread and not dry_run)
+            count = f'AS-OF: 候補 1 本のうち {wanted_read} 本を読んだ。{1-wanted_read} 本は読んでいない'
+            if accepted:
+                correct = process.returncode == 0 and count in process.stdout
+                correct = correct and (before == after if dry_run else (day or today) in asof and (day or today) in log)
+            else:
+                correct = process.returncode == 2 and before == after and 'STOP:' in process.stdout
+            results.append({'case': label, 'accepted': accepted, 'date': day, 'exit': process.returncode,
+                            'stdout': process.stdout, 'stderr': process.stderr, 'asof': asof, 'log': log,
+                            'before_sha256': before, 'after_sha256': after, 'all_bytes_unchanged': before == after,
+                            'correct': correct})
+    return len(results), [row["case"] for row in results if not row["correct"]]
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test-target"]:
         sys.exit(target_selftest())
@@ -454,5 +565,9 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test-population"]:
         count, bad = population_selftest()
         print(f"population self-test: {count - len(bad)}/{count} passed" + (f" {bad}" if bad else ""))
+        sys.exit(1 if bad else 0)
+    if sys.argv[1:] == ["--self-test-dates"]:
+        count, bad = date_selftest()
+        print(f"date self-test: {count - len(bad)}/{count} passed" + (f" {bad}" if bad else ""))
         sys.exit(1 if bad else 0)
     sys.exit(main(sys.argv[1:]))
