@@ -29,7 +29,7 @@ owner との 2026-07-05 議論タイムで合意した「残存肥大化の解�
 
 ### Check 385: list の名前をそのスコープで読む
 
-`list_binding_errors_385` は実際の bare append を AST で見つけ、各式に一意の参照を入れた一時 AST から `symtable` を作る。ソースは実行しない。Python 自身の記号表で呼出しのスコープを同定し、局所 list・引数・import・module の束縛・closure・nonlocal を区別する。別関数の `ctx` 代入や docstring の見本を束縛に流用せず、同じ行の条件分岐や式内の呼出しも調べる。38 の合成対照を既存の Check 385 に含める。
+`list_binding_errors_385` は実際の bare append を AST で見つけ、各式に一意の参照を入れた一時 AST から `symtable` を作る。ソースは実行しない。Python 自身の記号表で呼出しのスコープを同定し、局所 list・引数・import・module の束縛・closure・nonlocal を区別する。別関数の局所代入や docstring の見本を束縛に流用せず、同じ行の条件分岐や式内の呼出しも調べる。40 の合成対照を既存の Check 385 に含める。
 
 ## Constraints
 
