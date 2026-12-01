@@ -9,7 +9,7 @@
   - 対象の節: LICENSES/*.md の `## 1.N` (comparison・REVISION-PROTOCOL・CHANGELIST・REFLECTION-BACKFILL を除く。Check 501b と同じ)。
   - 節の B#: 節の表の「ACD への当たり方」の列 (表の最後の列) と、節の末尾の「**反映**:」の行に出る B1〜B15。§1.242 より前の節は
     REFLECTION-BACKFILL の行の反映のセルの B# も足す。1 つの節で同じ B# は 1 回だけ数える (節ごとの有無)。
-  - 決める側: 節の表の行の「誰が」の列 (2 列目) が census の DECIDERS に当たる行の B# を、別の列「決める側の行」で数える。
+  - 決める側: 節の表の行の「誰が」の列 (2 列目) が census の DECIDERS に当たる行の B# を、別の列「決める側の行がある節」で数える。同じ節の同じ B# は該当行が複数あっても 1 回。
   - 年代: 見出しから記録日・編集注を除いた最初の年。無ければ「誰が」等の出所の列の年、次いで受領文の
     rounds/YYYY-MM-license-review/discuss 参照の年。帰属できなければ「不明」。背景の年や取得日を会話の年にしない。
 
@@ -17,7 +17,7 @@
 読む順と選び方 (census の候補) の偏りがそのまま入る。出力は「我々の記録の中での頻度」であって、審査の頻度ではない。
 
 使い方:
-    python3 .github/scripts/count_b_topics.py              # B × 年代 (5 年ごと) の表と、B ごとの合計・決める側の行の数
+    python3 .github/scripts/count_b_topics.py              # B × 年代 (5 年ごと) の表と、B ごとの合計・決める側の行がある節の数
     python3 .github/scripts/count_b_topics.py --by-year    # 年ごと
     python3 .github/scripts/count_b_topics.py --sections B10   # その B に当たった節の一覧 (番号・文書・年)
     python3 .github/scripts/count_b_topics.py --destinations   # 反映の行き先 (条文・register・入口・なし) × B の節の数 (2f の合成の表)
@@ -181,7 +181,7 @@ def main(argv: list[str]) -> int:
     if "--sections" in argv:
         b = argv[argv.index("--sections") + 1]
         for s in sorted((s for s in secs if b in s["B"]), key=lambda s: (s["year"] or 0, s["num"])):
-            print(f"§1.{s['num']}\t{s['file']}\t{s['year'] or '不明'}\t{'決める側の行' if b in s['dec'] else ''}")
+            print(f"§1.{s['num']}\t{s['file']}\t{s['year'] or '不明'}\t{'決める側の行あり' if b in s['dec'] else ''}")
         return 0
     if "--destinations" in argv:
         names = [n for n, _ in DEST]
@@ -207,7 +207,7 @@ def main(argv: list[str]) -> int:
     order = sorted(tot, key=lambda b: (-tot[b], int(b[1:])))
     print(f"# 節 {len(secs)} (B# を持つ節 {sum(1 for s in secs if s['B'])}・年代の読めない節 {sum(1 for s in secs if s['year'] is None)})"
           " —— 我々の記録の中での頻度であって、審査の問いの頻度ではない")
-    print("| B | 合計 | 決める側の行 | " + " | ".join(cols) + " |")
+    print("| B | 合計（節） | うち決める側の行がある節 | " + " | ".join(cols) + " |")
     print("| :-- | --: | --: | " + " | ".join("--:" for _ in cols) + " |")
     for b in order:
         print(f"| {b} | {tot[b]} | {dec[b]} | " + " | ".join(str(tab[b][c] or "") for c in cols) + " |")

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READINGS-SYNTHESIS.md
 audience: 監査人, ai, OSI license-review / license-discuss participants
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 reachable-via: README.md
 canonical-ref: LICENSES/REFLECTION-BACKFILL.md / LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md (16 節・模擬委員会) / LICENSES/REVISION-PROTOCOL.md (3.6 節の 6c)
 ---
@@ -50,7 +50,7 @@ canonical-ref: LICENSES/REFLECTION-BACKFILL.md / LICENSES/ACD-1.4-THIRD-CLARITY-
 
 `count_b_topics.py` の出力（2026-11-16・main）。**数は我々が読んだ会話の記録の中での頻度で、審査で問われる頻度ではない**（道具の注記のとおり）。
 
-| B | 節の数 | うち決める側の行 | 何の問いか |
+| B | 節の数 | うち決める側の行がある節 | 何の問いか |
 | :-- | --: | --: | :-- |
 | B10 | 73 | 51 | 既存の承認済みに無い効果が残るか（新しいライセンスが要るか） |
 | B1 | 53 | 40 | 法的レビューが無い |
@@ -65,7 +65,7 @@ canonical-ref: LICENSES/REFLECTION-BACKFILL.md / LICENSES/ACD-1.4-THIRD-CLARITY-
 
 **読み。** 上位の 3 つ（B10・B1・B2）は、模擬委員会の 4 人がそろって「本文の外で突く所」に挙げたものと一致する。どれも 1.4 草案の語を変えても閉じられず、B10 は効果の差を示す文書（`ACD-OSI-BOTTLENECKS-B10.md` の G1）、B1 は法律家への問い（`QUESTIONS-FOR-COUNSEL.md`）、B2 は関心の表明（`.github/ISSUE_TEMPLATE/acd-use.yml`・オーナーの線）が答えの場所である。
 
-**逆側。** 頻度の順は、我々がどの会話を読んだか（census の選び方）に依る。決める側の行の数も、我々が「決める側」とした人の一覧に依る。審査者が最初に何を問うかの順として、そのまま入口の並びに使うには、この偏りを併記する必要がある。
+**逆側。** 頻度の順は、我々がどの会話を読んだか（census の選び方）に依る。第 3 列も行数ではなく節数である。同じ節に同じ B# の該当行が何行あっても 1 と数え、我々が「決める側」とした人の一覧に依る。発言者数・発言数・その時点での役職・審査機関の見解を測ったものではない。この訂正は 2026-11-16 の記録値の単位を明らかにするもので、再測定ではない。審査者が最初に何を問うかの順として、そのまま入口の並びに使うには、この偏りを併記する必要がある。
 
 ## 5. 入口 —— 最初の版の 107 節の行き先（今は 115 節）
 
