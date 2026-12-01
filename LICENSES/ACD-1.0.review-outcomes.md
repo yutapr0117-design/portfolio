@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-outcomes.md
 audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
-last-updated: 2026-11-27
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出そのものの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会議事録の分析) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -642,8 +642,9 @@ pertinent to the substance of the license**."*
 **B2 はゼロではなかった。**「新規 ∧ 係争 ⇒ 承認されうる」は言えるが、
 **「新規 ∧ 係争 ∧ 採用ゼロ ⇒ 承認されうる」は言えない。**
 
-**(2) "Uncategorized" は「推奨」ではない。** 承認の category そのものが、
-**広く使われる候補として推されてはいない**ことを表している。
+**(2) "Uncategorized" は分類の記録であり、採用の推奨・非推奨をそれだけで確定しない。**
+[OSI の分類報告](https://opensource.org/proliferation-report)も、推奨・非推奨という規範的な
+区分から記述的なカテゴリへ切り替えたと説明している。承認、分類、採用の推奨は別に確認する。
 
 **(3) 11 か月・4 版は、いまの規則の下では更に遅くなりうる** ——
 **改訂のたびに時計が戻る**（`review-rules.md`・`board-decisions.md`）。
