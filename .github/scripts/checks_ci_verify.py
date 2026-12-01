@@ -603,6 +603,8 @@ def run(ctx):
     _bad489.extend(f"corpus quotation scope: {item}" for item in quotation_count_errors())
     from checks_license_provenance import correction_unit_selftest_errors
     _bad489.extend(f"provenance correction paragraphs: {e}" for e in correction_unit_selftest_errors())
+    from checks_license_entry import message_version_selftest_errors
+    _bad489.extend(message_version_selftest_errors())
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),
