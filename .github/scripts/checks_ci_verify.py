@@ -161,7 +161,7 @@ def _workflow_executes_behavior347(source):
             if not isinstance(step, dict) or "if" in step or step.get("continue-on-error") not in (None, False):
                 continue
             cmd = step.get("run")
-            if not isinstance(cmd, str) or any(char in cmd for char in "\\n;|&><`$#"):
+            if not isinstance(cmd, str) or any(char in cmd for char in "\n;|&><`$#"):
                 continue
             try:
                 parts = shlex.split(cmd)
