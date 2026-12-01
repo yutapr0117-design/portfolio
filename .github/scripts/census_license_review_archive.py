@@ -7,10 +7,13 @@
 
 **この道具が答える 2 つの問い。**
 
-1. **提出はどれくらい engagement を得るのか**（返信ゼロの基準率・通数の中央値）。
-   **我々の沈黙を読むには、率ではなく基準率が要る**（`against.md` #109）。
+1. **承認依頼の形の件名群は何通から成るか**（1通だけの群の割合・通数の中央値）。
+   沈黙を検討するために集めた比較材料だが、外部応答の有無を直接測るものではない（`against.md` #109）。
 2. **我々の類型（公有化の献呈 / PD 等価）は、19 年で何回出たのか。**
    **#84（なぜもう一つ）と B2（採用 1 件）が依拠している参照クラスそのものである。**
+
+集計単位は正規化した件名群で、通数が 1 の群を数える。差出人・返信先・時間の隔たりは使わず、
+自己再投稿や同件名の別会話を区別しない。外部の返信の有無は測定しない。
 
 **⚠ これは `license-review` の数である。** 我々の 2026-08-26 の投稿は **`license-discuss`** に
 在るので、**この基準率を我々の沈黙に直接当ててはならない。** 別のリストの別の母集団である。
@@ -158,17 +161,18 @@ def main():
         th[k] += 1
         first.setdefault(k, mon)
     span = sorted({m for m, _ in rows}, key=_chrono)
-    print(f"span {span[0]} → {span[-1]}   months {len(span)}   messages {len(rows)}   threads {len(th)}")
+    print("定義: 正規化した件名群の通数。1通だけの群の割合であり、外部の返信の有無は測定しない。自己再投稿・同件名の別会話を区別しない。")
+    print(f"span {span[0]} → {span[-1]}   months {len(span)}   messages {len(rows)}   subject_groups {len(th)}")
 
     sub = [(k, th[k], first[k]) for k in th if STRICT.match(k)]
     zero = [s for s in sub if s[1] == 1]
     counts = [s[1] for s in sub]
-    print(f"\n提出スレッド {len(sub)}   返信ゼロ {len(zero)} ({100*len(zero)/len(sub):.1f}%)"
+    print(f"\n承認依頼形の件名群 {len(sub)}   1通だけ {len(zero)} ({100*len(zero)/len(sub):.1f}%)"
           f"   中央値 {statistics.median(counts):.0f} 通   最大 {max(counts)}")
-    print("  ⚠ これは license-review の数である。我々の 2026-08-26 の投稿は license-discuss に在る。")
+    print("  ⚠ これは license-review の件名群の数である。我々の 2026-08-26 の投稿は license-discuss に在る。")
 
     pd = [s for s in th.items() if PD.search(s[0])]
-    print(f"\n我々の類型に見えるスレッド（名称一致・**下限**）: {len(pd)}")
+    print(f"\n我々の類型に見える件名群（名称一致・**下限**）: {len(pd)}")
     for k, v in sorted(pd, key=lambda x: first[x[0]]):
         print(f"  {first[k]:16} {v:4} 通  {k[:88]}")
     return 0
