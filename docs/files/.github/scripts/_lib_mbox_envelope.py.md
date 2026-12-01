@@ -29,7 +29,7 @@ canonical-ref: .github/scripts/census_decision_statements.py / .github/scripts/f
 
 ## Change impact
 
-4つの読取入口が同じ封筒式を使う。censusから呼ばれる会話読取や帰属照合も同じ境界を受け取る。正式な一覧・読了・過去の測定結果は更新しない。
+5つの読取入口が同じ封筒式を使う。保存されたroundsの通の照合も含む。censusから呼ばれる会話読取や帰属照合も同じ境界を受け取る。正式な一覧・読了・過去の測定結果は更新しない。
 
 ## Audience-specific notes
 

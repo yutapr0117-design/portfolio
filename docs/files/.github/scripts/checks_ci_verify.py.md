@@ -26,7 +26,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
-Check 489 は `_selftest_mbox_envelopes.py` の56対照で、同じ合成mboxを規則・会話・読取・撤回・役の集計・受領文選択へ渡す。8種類の封筒表記で通数と差出人、切り出す原文bytes、一時入力と正式記録の不変を確認する。実アーカイブの読了や役の件数は認定しない。
+Check 489 は `_selftest_mbox_envelopes.py` の64対照で、同じ合成mboxを規則・会話・読取・撤回・役の集計・受領文選択へ渡す。8種類の封筒表記で通数と差出人、切り出す原文bytes、一時入力と正式記録の不変を確認する。実アーカイブの読了や役の件数は認定しない。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
