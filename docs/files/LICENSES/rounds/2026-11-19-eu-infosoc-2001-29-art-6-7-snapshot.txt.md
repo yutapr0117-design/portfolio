@@ -1,7 +1,7 @@
 ---
 file: LICENSES/rounds/2026-11-19-eu-infosoc-2001-29-art-6-7-snapshot.txt
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-19
+last-updated: 2026-12-01
 canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 ---
 
@@ -13,7 +13,7 @@ Directive 2001/29/EC (InfoSoc Directive), UK-retained revised text as published 
 
 ## Why
 
-T124（§5.2(a)）の EU の側。6 条 3 項は技術的手段を *acts … which are not authorised by the rightholder* を妨げるものと定義し、授権を手段の定義の側に置く（米国 §1201 は回避の定義の側）。7 条は権利管理情報の除去。読みは review-readings-2.md §1.269。（当てる 1.4 草案の条: §5.2, §10.2）
+T124（§5.2(a)）のうち EU 情報社会指令の対象を読むための片。6 条 3 項は技術的手段を *acts … which are not authorised by the rightholder* を妨げるものと定義し、授権を手段の定義の側に置く（米国 §1201 は回避の定義の側）。7 条は権利管理情報の除去。読みは review-readings-2.md §1.269。2026-12-01 の同節の補正では、プログラムに関する技術的手段の特則（2009/24）と、創作的な画像・音を含むゲームを区別し、この保存片だけで全ての Work の扱いを決めない。保存した原文は変更していない。（当てる 1.4 草案の条: §5.2, §10.2）
 
 ## How
 

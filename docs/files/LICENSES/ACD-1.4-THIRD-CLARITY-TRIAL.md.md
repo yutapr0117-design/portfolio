@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4-CHANGELIST.md
 ---
 
@@ -18,6 +18,8 @@ canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARI
 ## How (usage)
 
 新しい試作は「### 15.N T番号: …」の形で足す。「変えない」「退けた」を見出しに持つ節は、Check 468y が逐条の下書きの行と照らす。
+
+T124 を米国の回避の授権へ対応させた過去の判断は保存し、2026-12-01 の追補で EU 情報社会指令 6 条の対象とプログラムの特則を区別する。法源の射程の訂正で、採否や凍結本文は変えない。
 
 ## Constraints
 
