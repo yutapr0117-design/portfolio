@@ -217,6 +217,9 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 0 if argv else 2
     if argv[0] == "--pin":
+        if len(argv) != 1:
+            print("--pin takes no other arguments", file=sys.stderr)
+            return 2
         from _lib_gate_pin import repin
         print(repin())
         return 0
