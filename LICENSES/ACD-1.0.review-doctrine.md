@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-doctrine.md
 audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (他の提出に何が起きたかの記録) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -742,14 +742,14 @@ Nelson 氏は名称への異議にこう答えている ——
 その時点で既に広い）。**本節が establish するのは 2 つの*規則の言い方*だけ**で、
 **どちらも、当てはめた結果を保証しない。**
 
-## 1.128 依拠している先例に逆らった側を読んだ —— 反対は「テキストが通るか落ちるかの試験」の形で述べられており、ACD-1.0 はそれに通る（2026-09-27）
+## 1.128 依拠している先例に逆らった側を読んだ —— 明示的な許諾意思への異論を ACD の条文と比べる（2026-09-27）
 
 **Unlicense は本ドシエが依拠している唯一の「献呈 + 許諾」型の承認先例**である。
 **その理由書は `AS-OF.md` が逐語で持っていたが、逆らった側の議論は持っていなかった**
 （`veto against Unlicense`・2020-05-16〜06-03・全 17 通を
 `rounds/2020-05-license-review-unlicense-veto-observed.txt` に保存）。
 
-### 反対は試験の形で述べられている
+### 反対者が重視した起草上の点
 
 Stuart Langley 氏（実務弁護士・自らそう名乗っている）:
 
@@ -760,7 +760,8 @@ Stuart Langley 氏（実務弁護士・自らそう名乗っている）:
 > *"I would never advise a client to sign a commercial license that did not have
 > **conventional, well-trodden language of license such as 'Licensor grants X rights....'**"*
 
-**これは意見ではなく、当てれば答えが出る試験である。** 当てた結果:
+**これは Langley 氏の法的な読みと助言の方針であり、機械的な合否試験ではない。**
+比較材料として、ACD にある明示的な許諾文を確認する:
 
 | | |
 | :-- | :-- |
@@ -768,11 +769,11 @@ Stuart Langley 氏（実務弁護士・自らそう名乗っている）:
 | **§8.1 / §8.4**（特許）| 同じ動詞 —— *"The Dedicator grants You …"* / *"The Dedicator further grants You …"* |
 | 本文中の `grant` 系の語 | **12 箇所**（実測） |
 
-**Unlicense が落ちたと言われた当の点で、ACD-1.0 は落ちない。**
-しかも **§4.4 は許諾が §3 の有効性に依存しないと明言する**ので、
-**「献呈の意思の記述」と読まれる余地は、Unlicense より構造的に狭い。**
+**ACD には明示的な grant 文があり、§4.4 は許諾が §3 の有効性に依存しないと述べる。**
+これは単なる献呈の説明ではないと説明する材料になる。ただし、`grant` の回数では
+許諾意思や法的効力を証明できず、Langley 氏が ACD を同じように評価するかも未確認である。
 
-### ⚠ 逆側 4 つ —— この試験に通ることは、承認の予測ではない
+### ⚠ 逆側 4 つ —— 明示的な許諾文があることは、承認の予測ではない
 
 **(1) 同じ反対者が、別の要素も挙げている** —— *"risk perception is relative and **wide use
 without any problems is a big factor** in getting comfortable with any particular wording"*。
@@ -783,11 +784,11 @@ without any problems is a big factor** in getting comfortable with any particula
 Unlicense"* と述べている。****有力な反対が残ったまま承認は通る**（有利）が、
 **同じことは「我々に有利な意見が残っても否決は通る」を意味する**（不利）。
 
-**(3) 承認を運んだのは弁護士たちの一致であって、テキストの形だけではない** ——
+**(3) 委員会は弁護士たちの一致を理由書で重視している** ——
 委員会の理由書は *"**The lawyers who opined on the issue, both US and non-US, agreed** that
 the document would most likely be interpreted as a license and that the license met the OSD"*
 と述べる。**B1（法的レビュー不在）に対する最も鋭い形がここにある** ——
-**我々が依拠する先例は、まさに我々が欠いているものによって線を越えた。**
+**我々が依拠する先例には、我々がまだ得ていない法的な検討があった。** それを唯一の承認原因とは確定しない。
 **これはリスト上の法的な検討の重要性を示すが、CAL や Ms-PL と同じ因果機構の 3 例目とは数えない。**
 法的解釈への見解、名称への異議、各条の曖昧さは別々に評価する。**B14 により議論の場へ
 参加できない費用は残るが、参加すれば同じ結末になるとは言えない。**
@@ -800,8 +801,8 @@ in the '**Special Purpose**' category"* と勧告した。**献呈という性�
 
 ### この節が establish しないこと
 
-**「試験に通る」は「承認される」ではない。** Langley 氏の試験は**彼の**試験であり、
-委員会の基準ではない。**確立するのは 1 点だけ** —— **Unlicense に向けられた最も具体的な
-起草上の異議は、ACD-1.0 の条文には当たらない。**
+**Langley 氏の見解は委員会の基準ではなく、ACD への評価でもない。** 確認したのは
+ACD に明示的な許諾文があることまでであり、異論が全く当たらないことや法的効力、
+承認の見込みは確定しない。
 
 この文書は 806 行で、行の予算（800・Check 52 の advisory）を越えた（2026-11-29）。**新しい節は `ACD-1.0.review-readings-8.md` に置き**、ここには既存の節の中の短い訂正だけを足す。この文書の既存の節は動かしていない。
