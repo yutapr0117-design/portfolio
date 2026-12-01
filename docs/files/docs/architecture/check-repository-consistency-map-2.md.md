@@ -22,6 +22,8 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 ## Constraints
 
 - Check 489 の私信hash互換18条件は、合成した旧キーを実 tree scan と builder CLI で対照する。実私信を読む検査や正式一覧を作り直す処理ではない。
+- Check 489 の提出 URL 診断は、合成 HTTP と実 CLI の自己対照を実行する。外部 URL の現在の到達性や送信可否を CI が認定するものではない。
+
 - 行の形は本体の表と同じ（`| # | 検査内容（要約） | 級 | 所在 |`）。
 - 同じ番号の行を本体とこの冊の両方に置かない（64 が止める）。
 
