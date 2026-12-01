@@ -554,6 +554,7 @@ def run(ctx):
         (["add_law_snapshot.py", "--note-self-test"], r"note self-test: [1-9]\d* passed"),
         (["measure_quote_drift.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["measure_quote_drift.py", "--input-self-test"], r"input self-test: [1-9]\d* passed"),
+        (["_selftest_entry_roots.py"], r"entry roots self-test: 12 / 12 passed"),
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["find_quote_retractions.py", "--self-test-sources"], r"source-self-test: [1-9]\d* passed"),
         (["measure_clause_overlap.py", "--min-self-test"], r"minimum words self-test: [1-9]\d* passed"),
