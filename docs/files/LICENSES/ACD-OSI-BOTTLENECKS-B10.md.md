@@ -35,7 +35,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 ## Change impact
 
 - 節を引く文書は、この file 名で引く。
-- H1-d は、モデルを Work / Contribution から一律に外す比較を撤回した。対象素材と請求項の必要侵害の要件を、原文で確認できる通知条件・終了の差と区別する。
+- H1-d の反証（学習で得たモデルは Contribution でも Work でもない）は一般の場面で残し、Work 自体がモデルの場合はこの反証が届かない（問 2(h)）を逆側に持つ。通知条件・終了の差は H1-d の問いの対象外で、行に書かない。
 
 ## Audience-specific notes
 
