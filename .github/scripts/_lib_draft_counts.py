@@ -533,28 +533,66 @@ def draft_length_claims(lic: Path, skip) -> tuple[int, list[str]]:
 
 
 def defined_term_uses(clauses: dict) -> tuple[dict, list[str]]:
-    """468 (定義語): 定義した語が、定義した条の外で 1 回以上使われること。
+    """468 (定義語): 一般定義は定義した条の外、局所定義は指定した条で 1 回以上使われること。
 
     1c の試作は語を外す方向 (T54 の −105 語、T64 の apply) が続き、定義だけが残って使い先の無い語ができうる。
     使われない定義は「何のために在るか」を審査者に問わせ、残った定義が別の読みを生む。定義の形は §1 の
     `"X" means / includes / has the meaning / refers to` と、`In this Dedication, "X"` / `In Section N.M, "X"`。
-    数え方は 1.0 の §4c と同じ (定義した条を除いた本文での出現・複数形の s を含む)。
-    返り値: ({語: 使われた回数}, 誤りの文の list)。定義が 1 つも読めなければ誤り。
+    一般定義の数え方は 1.0 の §4c と同じ (定義した条を除く・複数形の s を含む)。
+    In Section N.M の局所定義は N.M だけを読み、定義が同じ条にあるときは定義の文だけを除く。
+    返り値: ({語: 使われた回数}, 誤りの文の list)。同じ語の複数定義はキーに定義条と範囲を付ける。
+    定義が 1 つも読めなければ誤り。
+
+    >>> cs = {'3.2': 'In Section 3.1, "the Manager" means the publisher.',
+    ...       '3.1': 'The Manager may publish.', '4.1': 'Another Manager is mentioned.'}
+    >>> defined_term_uses(cs)
+    ({'the Manager': 1}, [])
+    >>> cs['3.1'] = 'The publisher may publish.'
+    >>> counts, bad = defined_term_uses(cs)
+    >>> counts, len(bad)
+    ({'the Manager': 0}, 1)
+    >>> local = {'3.1': 'In Section 3.1, "Manager" means the holder. The Manager may publish.'}
+    >>> defined_term_uses(local)
+    ({'Manager': 1}, [])
+    >>> local['3.1'] = 'In Section 3.1, "Manager" means a Manager appointed for this purpose.'
+    >>> counts, bad = defined_term_uses(local)
+    >>> counts, len(bad)
+    ({'Manager': 0}, 1)
+    >>> local['4.1'] = 'In Section 4.1, "Manager" means the publisher. The Manager may publish.'
+    >>> counts, bad = defined_term_uses(local)
+    >>> sorted(counts.values()), len(bad), '§3.1' in bad[0]
+    ([0, 1], 1, True)
+    >>> defined_term_uses({'1.1': '"Work" means the material.', '2.1': 'You may copy the Work.'})
+    ({'Work': 1}, [])
     """
     defs = []
     for k, v in clauses.items():
-        for m in re.finditer(r'"([A-Z][A-Za-z\-]+(?: [A-Z][A-Za-z\-]+)*)"\s+(?:means|includes|has the meaning|refers to)', v):
-            defs.append((m.group(1), k))
-        for m in re.finditer(r'(?:In this Dedication|In Section \d+\.\d+), "([^"]+)"', v):
-            defs.append((m.group(1), k))
-    uses = {}
-    for term, k in defs:
-        rest = " ".join(v for kk, v in clauses.items() if kk != k)
-        # §1 の外で定義する語 (1.5 の §10.5 "The Steward") は、同じ条の、定義の文の手前までの使用も数える (2026-11-24)
-        if not k.startswith("1."):
-            rest += " " + clauses[k].split(f'"{term}"', 1)[0]
-        uses[term] = len(re.findall(r"\b" + re.escape(re.sub(r"^[Tt]he ", "", term)) + r"s?\b", rest))
-    bad = [f"468 (定義語): §{k} が定義する \"{t}\" が、定義の外で 1 回も使われていない" for t, k in defs if not uses[t]]
+        for m in re.finditer(r'(?:(In this Dedication|In Section (\d+\.\d+)),\s*)?'
+                             r'"([^"]+)"\s+(?:means|includes|has the meaning|refers to)\b', v):
+            if not m[1] and not re.fullmatch(r"[A-Z][A-Za-z\-]+(?: [A-Z][A-Za-z\-]+)*", m[3]):
+                continue
+            # 1 つの局所定義を一般定義としても二重登録しない。条番号の点は定義の文を終えない。
+            end = re.search(r"\.(?!\d)(?:\s+|$)", v[m.end():])
+            defs.append((m[3], k, m[2], m.start(), m.end() + end.end() if end else len(v)))
+    uses, bad = {}, []
+    for term, k, scope, start, end in defs:
+        if scope:
+            rest = clauses.get(scope, "")
+            if scope == k:
+                rest = rest[:start] + " " + rest[end:]
+        else:
+            rest = " ".join(v for kk, v in clauses.items() if kk != k)
+            # 一般定義を §1 の外へ置く既存形では、同じ条の定義より前の使用も数える。
+            if not k.startswith("1."):
+                rest += " " + clauses[k][:start]
+        count = len(re.findall(r"\b" + re.escape(re.sub(r"^[Tt]he ", "", term)) + r"s?\b", rest))
+        key = term if sum(t == term for t, *_ in defs) == 1 else f"{term} (§{k}; {scope or 'Dedication'})"
+        uses[key] = count
+        if scope and scope not in clauses:
+            bad.append(f"468 (定義語): §{k} が定義する \"{term}\" の適用範囲 §{scope} が本文に無い")
+        elif not count:
+            where = f"適用範囲の §{scope} (定義の文を除く)" if scope else "定義の外"
+            bad.append(f"468 (定義語): §{k} が定義する \"{term}\" が、{where}で 1 回も使われていない")
     if not defs:
         bad.append("468 (定義語): 草案から定義を 1 つも読めない (定義の形が変わったなら関数を直すこと)")
     return uses, bad
