@@ -53,18 +53,23 @@ the exception alone, for example where the licence is held ineffective.
 
 ## Question 7: the law side
 
-**What the law already settles in the European Union (added 2026-11-16).** For infringement, the law is
-that of the country for which protection is claimed: Rome II, Article 8(1), *"shall be the law of the
-country for which protection is claimed"*, and Article 8(3), *"may not be derogated from by an
-agreement pursuant to Article 14"*. Naming no governing law therefore gives up nothing on the
-infringement side. On the contract side, if the Dedication is a contract at all, Rome I, Article 4(2)
+**What the law already settles in the European Union (added 2026-11-16; scope clarified 2026-11-30).**
+For non-contractual obligations from intellectual-property infringement within [Rome II's
+scope](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32007R0864), Article 8(1) generally
+selects the law of the country for which protection is claimed. Article 8(2) separately addresses
+unitary Community intellectual-property rights and matters not governed by their relevant instrument.
+Article 8(3) bars derogation by an agreement under Article 14. For obligations governed by Article 8,
+naming no law therefore does not forgo a choice that Article 14 permits; this does not settle the law
+for every ACD right or dispute worldwide. On the contract side, if the Dedication is a contract at all, Rome I, Article 4(2)
 points to the law of the country *"where the party required to effect the characteristic performance of
 the contract has his habitual residence"*; for a grant, that is the Dedicator
 (`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`). Whether it is a contract is not settled by
-these texts. Outside the European Union the same rule for protection comes from the Berne Convention,
-Article 5(2): *"the extent of protection, as well as the means of redress afforded to the author to
-protect his rights, shall be governed exclusively by the laws of the country where protection is
-claimed."* ([Berne Convention extract and WIPO text, Article 5(2)](rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt)).
+these texts. For works and rights within the [Berne Convention, Article 5(1)–(3)](https://www.wipo.int/wipolex/en/text/283698),
+Article 5(2) addresses the extent of protection and remedies in the country where protection is
+claimed, subject to the Convention; Article 5(3) separately addresses the country of origin. This
+is a copyright rule within the Convention’s scope, not a worldwide rule for every ACD right. It
+does not by itself select the law for patents, sui generis database rights or contractual obligations.
+Those questions require their own applicable conflict rules.
 
 ## Question 8: the law side
 
