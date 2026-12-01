@@ -55,8 +55,7 @@ decide what is worth translating, and gives you the commands to check the claims
   *extraction* and *re-utilisation*.
   **(i) and (ii) differ in effect; (iii) differs in what is stated, not in what an
   unrestricted permission may already reach.**
-- **Measured over the whole approved list.** Of the **141 licences
-  SPDX marks OSI-approved and not deprecated, exactly three impose no condition on the licensee** —
+- **Comparison corpus.** The census recorded on 2026-09-19 (§1.97) selected **141 SPDX entries marked OSI-approved and non-deprecated. The project classified three as imposing no condition on the licensee** —
   **0BSD, MIT-0 and the Unlicense** — and **none of those three contains the word** *patent*. Seven extend a patent grant beyond the work itself, and **all seven carry a condition**
   ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.97, §1.133).
 - **What this does not claim:** that existing licences forbid training. MIT's *"deal in the
