@@ -76,6 +76,7 @@ python3 .github/scripts/verify_dossier_quotations.py --fetch   # 不足月を導
 
 - Check 489 の `_selftest_cache_freshness.py` は、同一の保存済み Maffulli 氏の本文を一時 cache へ写し、名前と合成 mtime だけを変えた 8 対照を実 CLI まで通す。英語月・数字月・別名混在・任意名・不正月で警告が適切に出ること、引用 1 件の一致と入力 bytes / mtime の不変を確かめる。正式な取得・読了・全月の再照合を実施したという意味ではない。
 
+- `entry_quotes(root)` と `--record-entry --root <dir>` は、照合対象rootから入口の一覧を導出する。実行元のcheckoutに無い入口分冊も対象へ含める。未確認の引用が1つでもあればmanifestを更新しないという既存の条件を維持する。
 - `paragraph_quotes(..., positions=True)` は引用の開始位置を保持する。履歴の帰属を照合する側は、同文の最初の出現を `find` して日付・版を取り違えない。
 - `rounds/README.md` と INVENTORY の内部説明は外部の引用元に含めない。`--self-test-sources` を Check 489 で実行し、在庫の説明・引用そのもの・実資料・自分の地の文を分ける。
 
