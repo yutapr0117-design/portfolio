@@ -844,7 +844,7 @@ Luis Villa 氏が、2012〜13 年に自分が調べた結果を理事会の何�
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"I am the standards chair of OSI. We are indeed concerned with patents in standards, and we spend a lot of time and money on the issue. We assert that the OSD terms apply to patents as well as copyright."* | Bruce Perens 氏 2018-11-09 | §8.3 の *"A dedication that gives away copyright while withholding patent rights leaves the recipient exposed"* と同じ向き。CC0 の 4(a) が問われた理由の、OSI 側の言い方である |
+| [*"I am the standards chair of OSI. We are indeed concerned with patents in standards, and we spend a lot of time and money on the issue. We assert that the OSD terms apply to patents as well as copyright."*](rounds/2018-11-license-discuss-osd-and-patents-observed.txt#L18-L20)（Perens 氏は規格に関わる特許を担当する立場から発言した。ソフトウェアの学習で得た出力にまで許諾を広げるべきかについての判断は、このメールにはない） | Bruce Perens 氏 2018-11-09 | §8.3 の *"A dedication that gives away copyright while withholding patent rights leaves the recipient exposed"* と同じ向き。CC0 の 4(a) が問われた理由の、OSI 側の言い方である |
 | *"Freedom is not just about copyright, and any time someone seems to imply that OSI or the OSD is just about copyright, I'll push back"* | Bruce Perens 氏 2018-11-10 | 同上 |
 | 定義の案として [*"software actually distributed under terms that grant a copyright and patent license from all contributors to the software for every licensee"*](rounds/2018-11-license-discuss-osd-and-patents-observed.txt#L85-L87)（*"This is a DRAFT, open for your editing and changes."* と添えて） | Lawrence Rosen 氏 2018-11-13 | 著作権と特許の両方の許諾を開いたソフトウェアの定義に入れる案。§2.6 で寄与者を Dedicator にし、§8 で特許を許諾する ACD の形と同じ向き |
 
