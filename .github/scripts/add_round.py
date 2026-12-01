@@ -35,10 +35,11 @@ import sys
 from pathlib import Path
 
 from census_decision_statements import own_text
+from _lib_mbox_envelope import ENVELOPE
 
 ROOT = Path(__file__).resolve().parents[2]
 ROUNDS = ROOT / "LICENSES" / "rounds"
-SEP = re.compile(r"^From \S+ at \S+\s+\w{3} \w{3}\s+\d+ \d\d:\d\d:\d\d \d{4}\s*$", re.M)
+SEP = ENVELOPE
 MONTHS = "January February March April May June July August September October November December".split()
 
 

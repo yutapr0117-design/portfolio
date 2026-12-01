@@ -91,7 +91,9 @@ def main() -> int:
             scripts = root / ".github/scripts"
             shutil.copytree(repo / ".github/scripts", scripts, ignore=shutil.ignore_patterns("__pycache__"))
             licenses, cache, out = root / "LICENSES", root / "cache", root / "out"
-            for folder in (licenses / "rounds", cache, out):
+            # add_round は dry-run でも受領文の mirror の親 (docs/files/LICENSES/rounds) が在るかを書込み前に確かめる
+            #   (--output-self-test の停止条件) ので、一時 repo にも同じ形の空の dir を置く
+            for folder in (licenses / "rounds", cache, out, root / "docs/files/LICENSES/rounds"):
                 folder.mkdir(parents=True)
             (licenses / "rounds/INVENTORY-2020-onward.md").write_text(
                 "| 日付 | venue | 相手 / 向き | 中身 |\n|---|---|---|---|\n", encoding="utf-8")
