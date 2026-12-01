@@ -399,7 +399,7 @@ Tom Callaway 氏（当時 Fedora の法務窓口）は、Red Hat Legal との検
 
 **それは設計どおりである** ——§12.2 が *"Where the law of a jurisdiction provides that Moral Rights
 are personal to the author, **inalienable**, or incapable of waiver, Section 12.1 does not apply …
-and instead the Dedicator covenants not to exercise"* と述べており、**covenant には形式要件が無い。**
+and instead the Dedicator covenants not to exercise"* と述べる。ただし [17 U.S.C. §106A(e)(1)](https://www.copyright.gov/title17/92chap1.html#106a) が waiver に要求する署名・作品・用途の特定を、covenant という呼称だけで避けられるとは確認していない。
 
 **⚠ 当たっているのは 3 つの語のうち *inalienable* である（2026-11-01 訂正）。** 旧版はここで
 *"incapable of waiver"* を引いていたが、**VARA の権利は署名書面があれば放棄できる**ので、
@@ -416,8 +416,8 @@ and instead the Dedicator covenants not to exercise"* と述べており、**cov
 **この節は「米国には人格権の問題がある」ではなく、「あるとしても §12.2 が受け止める形になっている」
 ことを示すためにある。**
 
-**⚠ そして §12.2 自体の有効性は別問題である。** 形式要件が無いことと、
-**covenant が裁判所で執行されることは同じではない。** ここは外部の法律意見が要る（register B1）。
+**⚠ そして §12.2 自体の有効性は別問題である。** covenant に waiver の方式・特定性要件が及ぶかと、
+**その約束が裁判所で執行されるかは、どちらも未確認である。** ここは外部の法律意見が要る（register B1、`ADOPTING.md` の署名の限界）。
 
 ---
 
