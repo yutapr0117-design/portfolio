@@ -321,6 +321,49 @@ def coverage(A: dict[str, str], B: dict[str, str], bullets: list[str]) -> list[t
     return out
 
 
+def change_items(listing: str) -> list[str]:
+    r"""Keep each change item's references and quotes together, excluding later notes.
+
+    >>> change_items('    * Section 1.1 says "alpha\n      beta gamma".\n    * A word count.\n\n  Still open: Section 1.2 "other words".\n')
+    ['Section 1.1 says "alpha beta gamma".', 'A word count.']
+    >>> listing = '    * A word count.\n\n  What we know to differ in effect (readers have\n  found omissions):\n\n    1. Section 1.1 changes without a quotation.\n    2. Section 1.2 says "beta gamma delta".\n'
+    >>> items = change_items(listing)
+    >>> len(items)
+    3
+    >>> coverage({'1.1': 'old words'}, {'1.1': 'beta gamma delta'}, items)[0][2]
+    'named'
+    >>> change_items('    1. First item\n       continued.\n   10. Tenth item.\n\n  Still open:\n    1. This is not a change item.\n')
+    ['First item continued.', 'Tenth item.']
+    """
+    items, current = [], []
+    continuation = 0
+    effect_heading = False
+    for line in listing.splitlines():
+        item = re.match(r"^ {3,4}(?:\*|[0-9]+\.)[ \t]+(?P<body>\S.*)$", line)
+        if item:
+            if current:
+                items.append(" ".join(current))
+            current = [" ".join(item["body"].split())]
+            continuation = item.start("body")
+            effect_heading = False
+        elif not line.strip():
+            effect_heading = False
+        elif line.startswith("  What we know to differ in effect"):
+            if current:
+                items.append(" ".join(current))
+                current = []
+            effect_heading = True
+        elif effect_heading and line.startswith("  "):
+            continue
+        elif current and line.startswith(" " * continuation):
+            current.append(" ".join(line.split()))
+        else:
+            break  # A later paragraph is not part of the last change item.
+    if current:
+        items.append(" ".join(current))
+    return items
+
+
 def change_bullets(path: Path, text: str) -> list[str]:
     """現行の変更一覧、または凍結時に逐語保存された付録から変更の箇条を読む。
 
@@ -340,8 +383,8 @@ def change_bullets(path: Path, text: str) -> list[str]:
         source = block[1]
     if "Changes in this draft" not in source:
         raise ValueError(f"{path.name}: cannot locate the change list; coverage was not measured")
-    listing = source.split("Changes in this draft", 1)[1]
-    bullets = [" ".join(item.split()) for item in re.split(r"\n    \* ", listing)[1:]]
+    listing = source.split("Changes in this draft", 1)[1].partition("\n")[2]
+    bullets = change_items(listing)
     if not bullets:
         raise ValueError(f"{path.name}: no change bullets were read; coverage was not measured")
     return bullets
@@ -631,5 +674,10 @@ if __name__ == "__main__":
         import doctest
         result = doctest.testmod()
         print(f"redline identity self-test: {result.attempted - result.failed} passed")
+        sys.exit(1 if result.failed else 0)
+    if sys.argv[1:] == ["--change-items-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"redline change items self-test: {result.attempted - result.failed} passed")
         sys.exit(1 if result.failed else 0)
     sys.exit(main(sys.argv[1:]))

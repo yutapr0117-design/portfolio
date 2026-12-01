@@ -116,3 +116,5 @@ Check 489 から `add_law_snapshot.py --retrieval-self-test` を実行する。�
 - Check 489 は `make_redline.py --map-self-test` も実行し、1.0 → 1.1 の Markdown 対応表の部分不正・重複を正常な条の対応へ変えない対照を保つ。
 
 - Check 489 は `make_redline.py --identity-self-test` で、本文の版と先行する注記を区別し、欠落・重複・不完全な識別子を拒否する対照を実行する。
+
+- Check 489 は `make_redline.py --change-items-self-test` で、変更一覧の番号付き項目と箇条の境界、後続する注記の除外を対照する。
