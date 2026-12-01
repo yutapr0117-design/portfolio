@@ -338,9 +338,7 @@ reading: a second pass found new ones. That a reading does not stand is our judg
   participate in the past and it doesn't go well."* By that measure the answer to who wrote it is
   unusual here: he commissioned the text, publishes it and answers for it as its steward, but did
   not write the clauses, so he answers from the record rather than from having drafted it. Her word
-  was *ideally*; it is not a requirement. What he answers from is the public record of
-  every drafting decision, each with its reasons and the case against it (the change list, the
-  trial drafts, the errata and `ACD-1.0.against.md`), and he decides what changes in answer to a
+  was *ideally*; it is not a requirement. What he answers from is the documented decisions in the change list, trial drafts, errata and adverse record. A reviewer can ask which entry explains a particular choice; where there is no entry, the steward can identify that gap, and he decides what changes in answer to a
   question. We state this here so that you can weigh it before the first question, not after.
 - **One adopter: this repository.** That is the only real-world use. The repository calls itself a public
   experiment in AI orchestration; the licence is not a text written for discussion but the terms
