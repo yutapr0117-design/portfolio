@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_clause_overlap.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt (測る対象) / LICENSES/ACD-OSI-BOTTLENECKS.md (B3 / B13)
 ---
 
@@ -61,6 +61,7 @@ python3 -m doctest .github/scripts/measure_clause_overlap.py   # 節見出し・
 - 残存を調べる本文も、状態ブロックの後から `END OF TERMS` の前までに限る。変更一覧や末尾の注記が旧文を引用していても、本文に残るとは数えない。同じ句を複数の条から外したときは、全ての元の条番号を保持して行の依拠先と照合する。
 - `ACD-1.4.clause-reference-2.md` のような番号付き分冊も外向きの逐条説明として扱う。分冊だから過去の記録へ分類されることはない。
 - 5 語の連なりは文の中だけで作る。文をまたぐと、文末に語を足しただけの試作 i（§2.7）で "holds. Where" の連なりが「外した」と数えられ、語を足す案の対照が誤検出になった。
+- 通常段落と同じ深さの blockquote では、soft wrap を越える5語一致も追加する（`_lib_reliance_wrap.py`）。空行・見出し・表・list・code・hard breakの境界は越えず、最初の語の元行を報告する。単一行の結果は保持し、同じ開始行を重ねない。`--self-test-reliance-wrap` の34対照を Check 489 で実行する。
 - ドシエの条番号は 1.0 の番号で書かれていることがある（1.0 §1.2 = 1.4 §1.3 など）。番号の形の一致は「版の条番号に注意」として出す。
 - 外向きの定義には、旧名の `ACD-1.0.faq.md` と改名後の `FAQ.md` の両方を含める。大小文字の変更で FAQ を記録扱いにしたり、この定義を借りる引用・条番号の drift 測定の走査先から外したりしない。
 
