@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -194,9 +194,9 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 と読まれうる**。**この読みは、条項の射程が §16（＝この文書）に寄っているほど弱くなるが、
 条文は Work についても排除している**ので、完全には消えない。
 
-**承認済みの本文に同じ除外が在る（2026-11-12 に全アーカイブを走査・portfolio-aa の依頼）。** 上の逆側（「起草者が保護規則から逃げている」と読まれる）に対し、除外そのものは承認済みのライセンスの定型である。MPL 1.1 系の *"Any law or regulation which provides that the language of a contract shall be construed against the drafter shall not apply to this License."* を、CPAL（提出 2007-06）、CUA Office Public License（2004-03）、CDDL（2004-12）の提出文が持つ。どれも OSI の一覧の API（2026-10-27 取得）に在り、承認後の本文（OSI のライセンスの頁・2026-10-17 取得の `page_cddl-1-0.html`・`page_cpal-1-0.html`・`page_cua-opl-1-0.html`）にも同じ文が残っている（portfolio-aa が HTML を文に戻して当て、portfolio-00 が同じ取得物で確かめた。SPDX の本文ではない）。
+**起草者に不利な解釈の準則を外す先例（2026-11-12 に全アーカイブを走査・portfolio-aa の依頼）。** 上の逆側（「起草者が保護規則から逃げている」と読まれる）に対し、除外そのものは承認済みのライセンスの定型である。MPL 1.1 系の *"Any law or regulation which provides that the language of a contract shall be construed against the drafter shall not apply to this License."* を、CPAL（提出 2007-06）、CUA Office Public License（2004-03）、CDDL（2004-12）の提出文が持つ。どれも OSI の一覧の API（2026-10-27 取得）に在り、承認後の本文（OSI のライセンスの頁・2026-10-17 取得の `page_cddl-1-0.html`・`page_cpal-1-0.html`・`page_cua-opl-1-0.html`）にも同じ文が残っている（portfolio-aa が HTML を文に戻して当て、portfolio-00 が同じ取得物で確かめた。SPDX の本文ではない）。
 
-- **逆側 1**: MPL 2.0 は同じ文を片側へ狭めた —— *"… shall not be used to construe this License against a Contributor."*（`license-review` 2011-08 の RC1、2011-12 の提出。API の承認日は 20120109）。寄与者に不利に読む規則だけを外し、受領者の側では残した形である。ACD §15.6 の両方を外す形は MPL 1.1 側の形で、新しい側の形ではない。
+- **逆側 1 — 準則の種類と保護する相手を分ける（2026-12-01 訂正）**: [MPL 1.1 §11](https://www.mozilla.org/en-US/MPL/1.1/) が外すのは、契約の語を起草者に不利に読む法・規則である。[MPL 2.0 §9](https://www.mozilla.org/en-US/MPL/2.0/) は同じ種類の規則を、このライセンスを Contributor に不利に読むためには用いないと定める。MPL 2.0 の Contributor は §1.1 の定義で判定し、受領者と常に別の人だとは決めない。**どちらの文も、grant を grantee に不利に狭く読む別の準則を明示して外すものではない。** ACD-1.4 §15.6 は、起草者に不利な解釈と、受領者に不利な許諾の狭い解釈の二つを別々に外す。したがって MPL の二つの文は前半の準則についての比較資料であり、ACD の二つをまとめた構成が MPL 1.1 と同じ、という旧説明の根拠にはならない。これは各文が名指す準則の比較で、裁判所が各条項に与える効力や OSI の判断を確定するものではない（Mozilla の公式本文を2026-12-01に再照合）。
 - **逆側 2**: 除外に気づいて問題として挙げた審査者もいる。Jason White 氏 2005-02-07 *"I note that unlike the OSL and MPL, the CDDL stands alone in excluding the contra proferentem principle of interpretation."*（MPL 1.1 も同じ除外を持つので、事実の部分は正確でない）。
 - **有利な側の別の記録**: 受領者に有利に読む規則を審査者が他の提出に求めたことがある（EUPL・`against.md` #19 の 2026-11-12 の追記）。ただし言語の版についての提案で、承認の要件にはならなかった。
 

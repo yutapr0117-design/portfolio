@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-02
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -25,6 +25,7 @@ ACD-1.0 想定問答の**第 2 層** —— **Q22〜Q33**。条項別分冊（�
 
 ## Constraints
 
+- Q23 の比較では、起草者不利の解釈と、受領者不利の許諾の狭い解釈を別の準則として読む。MPL 1.1 §11 / MPL 2.0 §9 の先例は前者についてのもので、ACD-1.4 §15.6 の両方を外す構成全体の先例にはしない。
 - **非規範。** ここに書いた回答が ACD-1.0 の意味を変えることはない。
 - **本文の引用は実文と照合してから書く。**
 - Q26 は GPL-3.0 §3 の回避に関する放棄を一般的な DRM 禁止と呼ばない。ACD との違いは、義務を負う人・扱う手段・許された行為の範囲から比べる。ACD の受領者と Dedicator、§2.8・§5.3 が扱う承継人の役を区別する。
