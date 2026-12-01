@@ -867,7 +867,7 @@ if the Dedication is standard terms, because the excepted categories match those
 section 309 no. 7 protects. Section 309 reaches only a recipient who is a consumer: section 310(1) says
 that section 309 does not apply to standard terms *"die gegenüber einem Unternehmer, einer juristischen
 Person des öffentlichen Rechts"* are used (`rounds/2026-11-16-bgb-305-310-gesetze-im-internet-snapshot.txt`),
-so against a business recipient only section 307 applies. Two points we cannot settle. Does tying the exception to what "applicable law does
+so section 309 does not apply directly against a business recipient. [Section 310(1)](https://www.gesetze-im-internet.de/bgb/__310.html) nevertheless preserves section 307 review, including of terms described in section 309, and does not exclude the other general rules such as sections 305b, 305c and 306. Business recipients therefore do not face a section-307-only regime. Two points we cannot settle. Does tying the exception to what "applicable law does
 not permit" meet the transparency requirement of section 307(1), second sentence? And does EUPL's unconditional
 form, which leaves the licensor liable for these categories even where the law would let them be excluded,
 stand better, at the cost of more liability for adopters elsewhere? The texts we rely on are in
