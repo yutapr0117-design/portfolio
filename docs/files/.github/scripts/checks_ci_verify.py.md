@@ -19,6 +19,9 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## How
 
+Check 346 は YAML の `jobs[*].steps[*].run` を解析して実コマンドが `python3 .github/scripts/check_repository_consistency.py` と一致することを確認する。単なる文字列検索では、echo・ステップ名・コメント・条件で無効化した実行・`|| true` 等を見誤る。条件付き job/step、continue-on-error、追加の失敗隠蔽コマンドを拒否する。両向きの自己テスト13件を同じ Check 346 に置く。
+
+
 - monolith が `_ctx = SimpleNamespace(...)` を組み、**元の実行位置（Check 344 の後・348 の前）**で `checks_ci_verify.run(_ctx)` を呼ぶ（順序保存・連続ブロックゆえ reorder なし）。
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
