@@ -49,8 +49,11 @@ def header(raw: str, name: str) -> str:
 
 
 def thread(subject: str) -> str:
-    s = re.sub(r"\[[^\]]*\]", " ", subject)
-    s = re.sub(r"(?i)\b(re|fwd?):", " ", s)
+    """既知の先頭ラベルと返信接頭辞だけを外し、件名の版・ライセンス名を保つ。"""
+    s = subject.strip()
+    prefix = re.compile(r"^(?:\[(?:license-(?:review|discuss)|external)\]\s*|(?:re|fwd?)\s*:\s*)", re.I)
+    while match := prefix.match(s):
+        s = s[match.end():].lstrip()
     return " ".join(s.lower().split())
 
 
@@ -177,7 +180,49 @@ def main() -> int:
     return 0
 
 
+def subject_selftest() -> int:
+    """実 main と一時 mbox で、別の題の撤回・譲歩を同じ会話の後続へ混ぜないことを見る。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    quote = "The original claim contains enough words to locate reliably"
+    cases = (("same subject", "Review [License A]", "Re: Review [License A]", 1),
+             ("different license", "Review [License A]", "Re: Review [License B]", 0),
+             ("different version", "Review [1.4]", "Re: Review [1.5]", 0),
+             ("leading title", "[License A] approval", "Re: [License B] approval", 0),
+             ("mail prefixes", "[license-review] Review [License A]", "Re: [license-review] Fwd: Review [License A]", 1),
+             ("internal re", "Discussion re: patent", "Re: Discussion patent", 0),
+             ("internal list name", "Rules for [license-review]", "Re: Rules for [license-discuss]", 0),
+             ("case and whitespace", "Review [License A]", "  re:   review [license a]  ", 1),
+             ("plain unrelated", "Review A", "Re: Review B", 0))
+    bad = []
+
+    def message(day, subject, body):
+        return (f"From author at example.org Mon Nov 30 00:00:00 2026\n"
+                f"From: author at example.org (Author)\nDate: {day} Nov 2026 12:00:00 +0000\n"
+                f"Subject: {subject}\n\n{body}\n\n")
+
+    for label, first, later, wanted in cases:
+        for concessions in (False, True):
+            with tempfile.TemporaryDirectory() as directory:
+                later_text = "I agree." if concessions else "I withdraw my earlier statement."
+                Path(directory, "license-review-2026-November.txt").write_text(
+                    message("29", first, quote) + message("30", later, later_text), encoding="utf-8")
+                out = io.StringIO()
+                with (patch.dict(globals(), CACHE=directory, collect_quotes=lambda _root: {quote: {"ACD-1.0.against.md:1"}}),
+                      patch.object(sys, "argv", [__file__, *(["--concessions"] if concessions else [])]),
+                      contextlib.redirect_stdout(out)):
+                    code = main()
+                if code != 0 or f"/ candidates: {wanted}\n" not in out.getvalue():
+                    bad.append(f"{label} ({'concessions' if concessions else 'retractions'})")
+    print(f"subject self-test: {2 * len(cases) - len(bad)} passed" + (f"; failures: {bad}" if bad else ""))
+    return 1 if bad else 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test-subject"]:
+        raise SystemExit(subject_selftest())
     # --help は本処理を走らせずに docstring を出して終わる (2026-11-30・d7: 25 本の道具が --help で本処理を走らせていた —— 書き込む道具も含む)
     import sys as _sys_help
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):

@@ -20,6 +20,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 ## How
 
 - Check 489 は `archive_census.py` を隔離した合成2通のcacheで11回実行する。Subjectの大小文字・コロン前後の空白・折り返しで返信を落として率を膨らませないことと、`X-Subject`/本文の件名を拾わないことを確認する。実アーカイブの取得・測定は実行しない。
+Check 489 は `find_quote_retractions.py --self-test-subject` で、既知の返信接頭辞を持つ同じ会話を束ねつつ、別のライセンス・版・意味のある件名を混ぜないことを両モードで検査する。
+
 - monolith が `_ctx = SimpleNamespace(...)` を組み、**元の実行位置（Check 344 の後・348 の前）**で `checks_ci_verify.run(_ctx)` を呼ぶ（順序保存・連続ブロックゆえ reorder なし）。
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
