@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib_dossier import is_against  # noqa: E402
+from census_decision_statements import own_text  # noqa: E402
 from verify_dossier_quotations import collect_quotes, norm  # noqa: E402
 
 if sys.version_info < (3, 10):
@@ -67,7 +68,7 @@ def load() -> list[dict]:
                 when = when.replace(tzinfo=None) if when else None
             except (TypeError, ValueError):
                 when = None
-            own = "\n".join(l for l in body.splitlines() if not l.lstrip().startswith(">"))
+            own = own_text(body)
             messages.append({"sender": header(head, "From").split("(")[0].strip().lower(),
                              "name": (re.search(r"\((.*)\)", header(head, "From")) or [None, "?"])[1],
                              "when": when, "thread": thread(header(head, "Subject")),
@@ -76,7 +77,51 @@ def load() -> list[dict]:
     return messages
 
 
+def voice_selftest_errors() -> list[str]:
+    """引用だけにある原発言・撤回・譲歩を外側の送り手へ帰属させない。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    quote = "The original claim contains enough words to locate reliably."
+    cases = [
+        ("own withdrawal", quote, "I retract this position.", False, 1, 1),
+        ("angle quotation", quote, "> I retract this position.", False, 1, 0),
+        ("pipe quotation", quote, "| I retract this position.", False, 1, 0),
+        ("indented pipe", quote, "  | I retract this position.", False, 1, 0),
+        ("Outlook quotation", quote, "-----Original Message-----\nI retract this position.", False, 1, 0),
+        ("attachment", quote, "-------------- next part --------------\nI retract this position.", False, 1, 0),
+        ("own reply after quote", quote, "| Other person's words.\nI retract this position.", False, 1, 1),
+        ("quoted original", "| " + quote, "I retract this position.", False, 0, 0),
+        ("own concession", quote, "I agree with this position.", True, 1, 1),
+        ("quoted concession", quote, "| I agree with this position.", True, 1, 0),
+    ]
+    bad = []
+    for label, first, second, concessions, resolved, wanted in cases:
+        with tempfile.TemporaryDirectory() as td:
+            rows = []
+            for day, body in ((1, first), (2, second)):
+                rows.append(f"From author at example.test  Mon Jan  {day} 00:00:00 2024\n"
+                            f"From: author at example.test (Author)\nDate: {day} Jan 2024 00:00:00 +0000\n"
+                            f"Subject: Example approval\n\n{body}\n\n")
+            Path(td, "license-review-2024-January.txt").write_text("".join(rows), encoding="utf-8")
+            argv = ["find_quote_retractions.py"] + (["--concessions"] if concessions else [])
+            with patch.dict(main.__globals__, CACHE=td, collect_quotes=lambda _root: {quote: {"ACD-1.0.against.md:1"}}), \
+                    patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()) as out:
+                rc = main()
+            want = f"# quotes resolved to a message: {resolved} / not resolved: {1 - resolved} / candidates: {wanted}\n"
+            if rc != 0 or want not in out.getvalue():
+                bad.append(label)
+    return bad
+
+
 def main() -> int:
+    if "--self-test-voices" in sys.argv:
+        issues = voice_selftest_errors()
+        for issue in issues:
+            print("FAIL:", issue)
+        print(f"self-test-voices: {10 - len(issues)}/10 passed")
+        return bool(issues)
     messages = load()
     if not messages:
         print(f"No archive messages in {CACHE}. Set DOSSIER_ARCHIVE_CACHE.")

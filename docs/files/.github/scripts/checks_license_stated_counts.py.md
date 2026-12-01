@@ -41,3 +41,6 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 ### For third parties (監査 / 採用 / 研究)
 - 審査者が読む面の数が、繰り返しの箇所まで実測と一致していることの機械強制
+
+Check 498 (h) は、読む会話の選択に加え `read_thread.cleaning_errors()` の10対照で表示する本人の文も照らす。
+共通の引用抽出を迂回してパイプ引用・帰属行を表示する退行を検出し、本人の行間返信と署名の除外を確認する。

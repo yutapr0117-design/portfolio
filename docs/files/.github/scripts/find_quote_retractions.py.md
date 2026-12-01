@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/find_quote_retractions.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/verify_dossier_quotations.py (引用の集め方と正規化を共有する) / LICENSES/AUDIT-LEDGER.md (手で回す道具の結果の置き場)
 ---
 
@@ -24,10 +24,13 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/find_quote_ret
 `--concessions` は鏡像で、`against.md` が引く発言のあとに同じ人が述べた支持や譲歩を出す。不利な側だけ後続を読むと、有利な記録を落とす向きに偏るためである。語が一般的なので誤検出は多い。
 
 月次アーカイブが要る。無ければ `verify_dossier_quotations.py --fetch` で同じ場所へ取る。
+原発言の照合と後続の候補語の検索は、共通の `census_decision_statements.own_text()` が残す本人の文で行う。
+`>`・`|` の引用行、Outlook の Original Message 以降、添付にある別人の撤回・譲歩を外側の送り手へ付けない。
 
 ## Constraints
 
 - **Check ではない。** アーカイブの取得が要るので CI に入れない。
+- 実取得を伴う探索はCIに入れず、`--self-test-voices` の一時mbox10対照を Check 489 から実行する。本人の撤回・譲歩と行間返信を保持し、引用だけの原発言は未解決に残す。
 - **出すのは候補である。** 撤回かどうかは人が読んで決める（"correct me if I am wrong" のような言い回しも拾う）。
 - **出なかったことは撤回が無かった証拠ではない。** 解決できない引用（アーカイブ以外の出典や省略の多い引用）、別のスレッドでの訂正、語の一覧に無い言い方は見ていない。解決できなかった件数を必ず出す。
 

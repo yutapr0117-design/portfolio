@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_list_verbosity.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.85 (測定結果) / LICENSES/rounds/2026-09-15-offlist-nick-vidal-round3.txt (問いの出所) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md B14
 ---
 
@@ -47,8 +47,8 @@ python3 .github/scripts/measure_list_verbosity.py --months 2026-June,2026-July
 
 ## Constraints
 
-- **CI には入れない（意図的）。** 公開アーカイブの取得が要り、CLAUDE.md §7 が「自動監視は CI に
-  入れない」と定めている。`verify_dossier_quotations.py` / `measure_clause_clarity.py` と同じ扱い。
+- **実アーカイブの計測は CI には入れない（意図的）。** 公開アーカイブの取得が要り、CLAUDE.md §7 が「自動監視は CI に
+  入れない」と定めている。`verify_dossier_quotations.py` / `measure_clause_clarity.py` と同じ扱い。引用除外の合成対照だけを Check 489 で回す。
 - **窓を変えたら結果も変わる。** 既定は 2026-07〜09 で、§1.85 の数はその窓のものである。
   **別の窓の数を §1.85 の数として引かないこと。**
 - **比較は弁明ではない。** 「他にも長い人がいる」は、我々が短くする理由を消さない
@@ -66,3 +66,5 @@ python3 .github/scripts/measure_list_verbosity.py --months 2026-June,2026-July
   片方だけを出すのは、この道具が防ぐために在る失敗そのものである。
 - **監査人**: 再現できる。取得元は pipermail の月次 mbox、切り分けは docstring の表のとおり。
 - **第三者**: アーカイブは公開されている。同じコマンドで同じ数が出る。
+
+prose の引用除外は `census_decision_statements.own_text()` と共有する。パイプ引用、長い `wrote:` 帰属行、Outlook の引用ブロックを本人の散文へ数えず、行間の本人返信と行中のパイプは保持する。delivered と inbox は引用込みの見える量なので、この除外を適用しない。`--self-test-voices` は一時mboxの9条件を実計測し、Check 489 が CI で実行する。実アーカイブの再測定や過去の表の更新は行わない。
