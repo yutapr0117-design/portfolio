@@ -100,6 +100,23 @@ import tempfile
 from pathlib import Path
 
 
+_REQUIRED_LAYERS345 = ("check", "lint:css", "lint", "lint:js")
+
+
+def _verify_chain_is_blocking345(command):
+    """Accept only shell AND-chained npm stages; never count an echoed or skipped stage."""
+    if not isinstance(command, str):
+        return False
+    found = []
+    for part in command.split("&&"):
+        match = re.fullmatch(r"\s*npm\s+run\s+([\w:-]+)\s*", part)
+        if match is None:
+            return False
+        if match.group(1) in _REQUIRED_LAYERS345:
+            found.append(match.group(1))
+    return found == list(_REQUIRED_LAYERS345)
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -112,21 +129,33 @@ def run(ctx):
         except json.JSONDecodeError:
             _pj345 = None
         if _pj345 is not None:
-            _verify345 = str(_pj345.get("scripts", {}).get("verify", ""))
-            _required_layers345 = ("check", "lint:css", "lint", "lint:js")
-            _missing345: list[str] = []
-            for _layer in _required_layers345:
-                # `npm run <layer>` を単語境界で厳密検出 (lint と lint:css/lint:js の誤検出を防ぐ)
-                if not re.search(rf"npm run {re.escape(_layer)}(?![:\w])", _verify345):
-                    _missing345.append(_layer)
-            _ok345 = not _missing345
+            _verify345 = _pj345.get("scripts", {}).get("verify", "")
+            _good345 = "npm run check && npm run lint:css && npm run lint && npm run lint:js"
+            _suffix345 = "npm run lint:css && npm run lint && npm run lint:js"
+            _cases345 = (
+                ("current", _good345, True),
+                ("extra AND stage", _good345 + " && npm run test:e2e", True),
+                ("linebreak around AND", _good345.replace(" && ", " &&\\n "), True),
+                ("OR masks failure", "npm run check || true && " + _suffix345, False),
+                ("semicolon masks failure", "npm run check; true && " + _suffix345, False),
+                ("pipe masks failure", "npm run check | cat && " + _suffix345, False),
+                ("echo masquerades as stage", "echo 'npm run check' && " + _suffix345, False),
+                ("reordered stages", "npm run lint:css && npm run check && npm run lint && npm run lint:js", False),
+                ("duplicate stage", _good345 + " && npm run check", False),
+                ("missing stage", "npm run check && npm run lint:css && npm run lint:js", False),
+                ("substring impostor", "npm run checklist && " + _suffix345, False),
+                ("commented stage", "npm run check # ignored && " + _suffix345, False),
+                ("empty command", "", False),
+            )
+            _bad_cases345 = [label for label, command, expected in _cases345
+                             if _verify_chain_is_blocking345(command) != expected]
+            _ok345 = _verify_chain_is_blocking345(_verify345) and not _bad_cases345
             check(
                 _ok345,
-                f"Check 345: package.json verify が全 4 検証層を連結 ({_verify345!r})",
-                (f"Check 345: verify チェーンに欠落: {_missing345!r} — "
-                 "verify は delivery 前の主要 gate。1 link 欠落で該当検証層が "
-                 "npm run verify で silent に skip される vacuous-gate drift。"
-                 "`&& npm run <layer>` を復元せよ"),
+                "Check 345: verify が4層を指定順に AND 結合し、失敗を伝播する",
+                (f"Check 345: verify={_verify345!r}; self-test failures={_bad_cases345!r}。"
+                 "コマンド名の単純な出現ではなく、各 npm run を && で直接結ぶこと。"
+                 "|| true、;、pipe、echo、コメント、逆順、重複での免除を禁止する"),
                 blocking=True,
             )
         else:
