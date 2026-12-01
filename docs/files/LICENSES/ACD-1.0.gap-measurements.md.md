@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.gap-measurements.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-25
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-1.0.gap-census.md
 ---
 
@@ -21,6 +21,7 @@ ACD-1.0 の gap の主張（「既存の承認済みライセンスは X を持�
 
 ## How
 
+- BlueOak の終了を、書面の違反通知とその後 30 日以内の実行可能なすべての遵守措置に即して比較する。§1.133 の設例はこの事実を定めていないため、配布時の違反だけで終了を断定しない（2026-11-30 訂正）。
 - 節番号は `§1.xx` の共有採番のまま動かしていない（Check 471(f) がファイルをまたいだ重複を禁じる）
 - 切り出し元には番号で始まらない案内の節を残した（案内が見出し番号を持つと 471(f) の重複になる）
 - 文書を名指した参照（`comparison.md` §1.97 等 9 箇所）はこのファイルへ張り替えた

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 ---
 
@@ -21,7 +21,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ## Constraints
 
-- 本文は切り出しの前と 1 字も変えていない。
+- 移転時は本文を変えていない。2026-11-30 に H1-a と G1 の BlueOak の終了条件を訂正し、書面通知と是正措置による許諾の保持を区別した。
 - 指し先の段は見出しにしない（parser が番号の所有者と読むため）。
 
 ## Change impact
@@ -40,4 +40,4 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ### For third parties / auditors
 
-内容は分ける前と同じで、置き場所だけが変わった。
+移転時は置き場所だけを変更した。その後の BlueOak の比較の訂正は、公式本文の Excuse に基づく。
