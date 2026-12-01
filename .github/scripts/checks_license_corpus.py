@@ -549,18 +549,14 @@ def run(ctx):
     #   誤命中の判定の文は、生成器が固定の文で書く。生成器は命中の集合が READ_MISHITS と違えば止まるが、それは
     #   取得し直した日にしか走らない。ここでは census の表の列 (0 でない行)・判定の行の列挙・READ_MISHITS の
     #   3 つが同じ集合であることを CI で見る (art4 は表の列が無いので、判定の行と READ_MISHITS の 2 つ)
-    import ast as _ast476e
+    from _lib_census_constants import read_mishits, read_mishits_failures
     _cs476e = ROOT / "LICENSES" / "ACD-1.0.gap-census.md"
     _gn476e = ROOT / ".github" / "scripts" / "generate_gap_census.py"
-    _bad476e, _read476e = [], {}
+    _bad476e, _read476e = read_mishits_failures(), {}
     try:
-        for _nd in _ast476e.walk(_ast476e.parse(_gn476e.read_text(encoding="utf-8"))):
-            if isinstance(_nd, _ast476e.Assign) and any(getattr(_t, "id", "") == "READ_MISHITS" for _t in _nd.targets):
-                for _k, _v in zip(_nd.value.keys, _nd.value.values):
-                    _read476e[_ast476e.literal_eval(_k)] = (set() if isinstance(_v, _ast476e.Call)
-                                                            else set(_ast476e.literal_eval(_v)))
-    except (OSError, SyntaxError, ValueError, AttributeError) as _e:
-        _bad476e.append(f"生成器の READ_MISHITS が読めない ({type(_e).__name__})")
+        _read476e = read_mishits(_gn476e.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError, ValueError) as _e:
+        _bad476e.append(f"生成器の READ_MISHITS が読めない ({type(_e).__name__}: {_e})")
     _ct476e, _rows476e = _text476, _rows476
     _col476e = {"tdm": 6, "ml": 7, "train": 8, "model": 9, "param": 10}
     for _k in ("tdm", "ml", "train", "model", "param", "art4"):
