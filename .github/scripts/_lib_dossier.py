@@ -899,7 +899,14 @@ def submission_requirement_count(source: str) -> tuple[int, list[str]]:
         runs = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "run"]
         if len(runs) != 1:
             raise ValueError("run() が一意でない")
-        nodes = list(ast.walk(runs[0]))
+        nodes, parents, pending = [], {}, [(n, runs[0]) for n in runs[0].body]
+        while pending:
+            node, parent = pending.pop()
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+                continue
+            nodes.append(node)
+            parents[node] = parent
+            pending.extend((child, node) for child in ast.iter_child_nodes(node))
         assignments = [n for n in nodes if isinstance(n, ast.Assign) and any(named(t) for t in n.targets)]
         assignments += [n for n in nodes if isinstance(n, ast.AnnAssign) and named(n.target)]
         writes = [n for n in nodes if named(n) and isinstance(n.ctx, (ast.Store, ast.Del))]
@@ -915,6 +922,14 @@ def submission_requirement_count(source: str) -> tuple[int, list[str]]:
                 raise ValueError("_req463 の method/属性による変更は静的に数えない")
             if isinstance(node, ast.Subscript) and named(node.value) and isinstance(node.ctx, (ast.Store, ast.Del)):
                 raise ValueError("_req463 の要素を定義後に書き換えている")
+        for node in nodes:
+            if named(node) and isinstance(node.ctx, ast.Load):
+                parent = parents[node]
+                iteration = isinstance(parent, (ast.For, ast.AsyncFor)) and parent.iter is node
+                length = (isinstance(parent, ast.Call) and isinstance(parent.func, ast.Name)
+                          and parent.func.id == "len" and parent.args == [node] and not parent.keywords)
+                if not (iteration or length):
+                    raise ValueError("_req463 が列挙・len 以外へ渡されている")
         rows = ast.literal_eval(assignment.value)
         if not rows or any(not isinstance(row, (list, tuple)) or len(row) != 3
                            or any(not isinstance(value, str) or not value.strip() for value in row) for row in rows):
@@ -941,6 +956,10 @@ def submission_requirement_selftest_errors() -> list[str]:
         ("comment-decoy", "# _req463 = [(\"fake\", \"x\", \"y\")]\n" + single, 2),
         ("string-decoy", "\"\"\"_req463 = [\n(\"fake\", \"x\", \"y\"),\n]\n\"\"\"\n" + single, 2),
         ("other-function", "def example():\n    _req463 = [(\"fake\", \"x\", \"y\")]\n" + single, 2),
+        ("nested-example", single + "    def example():\n        _req463 = [(\"fake\", \"x\", \"y\")]\n", 2),
+        ("nested-only", "def run(ctx):\n    def example():\n        _req463 = [(\"fake\", \"x\", \"y\")]\n", 0),
+        ("alias", single + "    alias = _req463\n    alias.append((\"third\", \"x\", \"y\"))\n", 0),
+        ("argument-escape", single + "    mutate(_req463)\n", 0),
         ("empty", head + "[]\n", 0),
         ("missing", "def run(ctx):\n    pass\n", 0),
         ("missing-run", single.replace("def run", "def example"), 0),
