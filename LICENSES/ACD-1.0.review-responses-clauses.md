@@ -594,12 +594,7 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 
 > **English:**
 >
-> Again "to the fullest extent the law permits the Dedicator to bind them". Many
-> systems let relatives or a public authority enforce moral rights after death,
-> so a covenant binding only the living author would leave the longest-lived risk
-> open — Section 12.4 says exactly that as its reason. Whether it binds is a
-> question of each jurisdiction's succession law, and the clause does not pretend
-> otherwise. Its reliable effect is notice and construction, not conquest.
+> ACD-1.4 §12.4 covers both the covenant and the consent in §12.2. It names the persons in §2.8 and anyone entitled to exercise or enforce Moral Rights in the Work after the Dedicator’s death, to the extent permitted by law. For a particular executor or relative, identify the succession role or enforcement entitlement before assessing the effect of §12.4.
 
 **Q. AI 生成物の法的地位が定まっていないのに、それを前提にしたライセンスを作るのは時期尚早ではないか。存在しない権利をライセンスすると、偽の IP 規範を作ることにならないか。**
 
