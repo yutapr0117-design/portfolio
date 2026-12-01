@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 `ACD-1.0.review-readings-2.md` §1.219 の一次資料として置く。ACD の §5.3（受け手を約束の受益者にする）と §2.3（知らなくても許諾を持つ）に当たる。
 
+Rosen 氏が疑問を呈した相手は、許諾の存在自体を知らず、上流で侵害があったという仮定の下流者だった。ACD についても、下流者に届く直接の許諾と、不行使の約束をその人自身が執行する根拠を別々に読める。 [公開記録の該当発言](../../../../LICENSES/rounds/2014-to-2018-license-review-third-party-beneficiary-privity-observed.txt#L94-L97) · [ACD-1.4 §5.3](../../../../LICENSES/ACD-1.4.txt#L324)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。引用を含めて全文を置いた。
