@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-2.md` §1.263 の一次資料として置く。§15.4（英語を正本とする）に当たる。
 
+Piana 氏が懸念したのは同格の二正文の選択で、非コピーレフトであることは影響を弱めるとも書いた。ACD の英語本文と翻訳が異なるとき、どちらを参照するかを考える比較例になる。 [公開記録の該当発言](../../../../LICENSES/rounds/2019-12-license-review-mulan-psl-piana-one-authoritative-version-observed.txt#L44-L45) · [ACD-1.4 §15.4](../../../../LICENSES/ACD-1.4.txt#L618)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-18 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
