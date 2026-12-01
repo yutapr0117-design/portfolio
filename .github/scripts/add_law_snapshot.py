@@ -45,6 +45,150 @@ def norm(s: str) -> str:
     return re.sub(r"[\s§第条]", "", s).lower()
 
 
+def article_in_heading(article: str, heading: str) -> bool:
+    """条の表示を当て、法典の編番号や法律の制定年をその条と数えない。
+
+    >>> article_in_heading("§17", "17 U.S.C. §203 (Termination)")
+    False
+    >>> article_in_heading("17", "17 U.S.C. §203 (Termination)")
+    False
+    >>> article_in_heading("§1988", "Copyright, Designs and Patents Act 1988 section 87")
+    False
+    >>> article_in_heading("第17条", "平成17年 法律第108号 第30条")
+    False
+    >>> article_in_heading("§203", "17 U.S.C. §203 (Termination)")
+    True
+    >>> article_in_heading("203", "17 U.S.C. §203 (Termination)")
+    True
+    >>> article_in_heading("第2条", "法律 第2条（定義）")
+    True
+    >>> article_in_heading("195AM", "Copyright Act 1968 section 195AM(2) (duration)")
+    True
+    >>> article_in_heading("§20", "17 U.S.C. §203 (Termination)")
+    False
+    >>> article_in_heading("第2条", "著作権法 第20条（同一性保持権）")
+    False
+    >>> article_in_heading("§305", "BGB §305c (Clauses)")
+    False
+    >>> article_in_heading("第2条", "法律 第2条の2（枝番号）")
+    False
+    >>> article_in_heading("section 195AM", "section 195AM(2) (duration)")
+    True
+    >>> article_in_heading("§20", "Regulation §20.3 (Requirements)")
+    False
+    >>> article_in_heading("§20", "Regulation §20-3 (Requirements)")
+    False
+    >>> article_in_heading("§20", "Regulation §20(1) (Requirements)")
+    True
+    >>> article_in_heading("§20", "Regulation §20. Requirements")
+    True
+    >>> article_in_heading("XII ZR 29/15", "BGH XII ZR 29/15 (Judgment)")
+    True
+    >>> article_in_heading("14 and 24", "Pfizer v Moderna paragraphs 10, 14 and 24")
+    True
+    >>> article_in_heading("", "Act section 20")
+    False
+    """
+    identifier = norm(article)
+    if not identifier:
+        return False
+    number_chars = "0-9a-z一二三四五六七八九十百千万億〇零"
+    tail = r"(?![" + number_chars + r"]|\s*(?:の|[.\-])\s*[0-9一二三四五六七八九十])"
+    spaced = lambda s: r"\s*".join(map(re.escape, s))
+    jp = re.fullmatch(r"第\s*(.+?)\s*条(?:\s*の\s*(.+))?", article.strip())
+    if jp:
+        pattern = r"第\s*" + spaced(norm(jp.group(1))) + r"\s*条"
+        if jp.group(2):
+            pattern += r"\s*の\s*" + spaced(norm(jp.group(2)))
+        else:
+            pattern += r"(?!\s*の\s*[0-9一二三四五六七八九十])"
+        return re.search(pattern + tail, heading.lower()) is not None
+    # §付き、または裸の番号は条を示す接頭辞の直後で照合する。数字を全見出しから探すと Title 17 や Act 1988 に当たる。
+    bare_number = re.fullmatch(r"\d[\da-z]*(?:[.\-]\d[\da-z]*)*(?:\([\da-z]+\))*", article.strip().lower())
+    if article.lstrip().startswith("§") or bare_number:
+        prefix = r"(?:§\s*|\b(?:sections?|articles?)\s+|\b(?:s|art)\.\s*)"
+        pattern = prefix + spaced(identifier) + tail
+        return re.search(pattern, heading.lower()) is not None
+    # 法令名を含む条名、判決番号、paragraph 等の完全な指定は、従来どおり指定された語全体を当てる。
+    haystack = re.sub(r"[§第条]", " ", heading).lower()
+    pattern = r"(?<![" + number_chars + r"の.\-])" + spaced(identifier) + tail
+    return re.search(pattern, haystack) is not None
+
+
+def verbatim_line_count(part: str) -> int:
+    r"""注記以外の、閉じた非空の引用が含む行数。引用符だけを逐語の片と数えない。
+
+    >>> verbatim_line_count('"A complete quotation."')
+    1
+    >>> verbatim_line_count('""')
+    0
+    >>> verbatim_line_count('"')
+    0
+    >>> verbatim_line_count('「」')
+    0
+    >>> verbatim_line_count('“Quoted words.”')
+    1
+    >>> verbatim_line_count('「引用した言葉」')
+    1
+    >>> verbatim_line_count('"first line\nsecond line"')
+    2
+    >>> verbatim_line_count('(Note) "Explanation only."')
+    0
+    >>> verbatim_line_count('「  」')
+    0
+    >>> verbatim_line_count('"First."\n「Second.」')
+    2
+    """
+    text = "\n".join("" if re.match(r"^\s*(?:（注）|\(Note\))", line) else line for line in part.split("\n"))
+    lines = set()
+    for pattern in (r'"([^"]*)"', r"「([^」]*)」", r"“([^”]*)”"):
+        for match in re.finditer(pattern, text):
+            quote = match.group(1)
+            if not any(char.isalnum() for char in quote):
+                continue
+            first = text.count("\n", 0, match.start(1))
+            lines.update(first + i for i, line in enumerate(quote.split("\n")) if line.strip())
+    return len(lines)
+
+
+def snapshot_draft(licenses: Path) -> Path:
+    """Applied to に名乗る草案を一意に定める。版の1桁目で候補を落とさない。
+
+    >>> import tempfile
+    >>> with tempfile.TemporaryDirectory() as directory:
+    ...     root = Path(directory)
+    ...     first = root / 'ACD-1.5-DRAFT.txt'
+    ...     second = root / 'ACD-1.6-DRAFT.txt'
+    ...     _ = first.write_text('Active draft')
+    ...     print(snapshot_draft(root).name)
+    ...     _ = second.write_text('Another active draft')
+    ...     try:
+    ...         snapshot_draft(root)
+    ...     except ValueError:
+    ...         print('ambiguous rejected')
+    ...     _ = first.write_text('HAS BEEN FROZEN')
+    ...     print(snapshot_draft(root).name)
+    ...     _ = second.rename(root / 'ACD-2.0-DRAFT.txt')
+    ...     print(snapshot_draft(root).name)
+    ...     (root / 'ACD-2.0-DRAFT.txt').unlink()
+    ...     try:
+    ...         snapshot_draft(root)
+    ...     except ValueError:
+    ...         print('missing rejected')
+    ACD-1.5-DRAFT.txt
+    ambiguous rejected
+    ACD-1.6-DRAFT.txt
+    ACD-2.0-DRAFT.txt
+    missing rejected
+    """
+    candidates = [path for path in sorted(licenses.glob("ACD-*-DRAFT.txt"))
+                  if re.fullmatch(r"ACD-\d+\.\d+-DRAFT\.txt", path.name)
+                  and "HAS BEEN FROZEN" not in path.read_text(encoding="utf-8").split("\n", 1)[0]]
+    if len(candidates) != 1:
+        raise ValueError(f"作業中の草案が1つに定まらない: {[path.name for path in candidates]}")
+    return candidates[0]
+
+
 def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
@@ -68,6 +212,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--who", required=True, help="rounds/README の在庫表の 2 列目 (出所の種類)")
     ap.add_argument("--dry-run", action="store_true")
     o = ap.parse_args(argv)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", o.slug):
+        print("STOP: --slug は英数字で始まるファイル名の部品にする (英数字・.・_・- のみ)")
+        return 1
     # --why と --row は mirror と在庫表にそのまま入る。`#N` は不利な事実 (against) の番号として読まれ、PR 番号を書くと Check 460 (k) が
     #   RED になる (2026-11-29・#4369 で踏んだ)。書く前に止める
     hashed = [x for x in re.findall(r"(?<![\w&])#\d+", f"{o.why} {o.row}")]
@@ -80,24 +227,28 @@ def main(argv: list[str]) -> int:
     if not heads:
         print("STOP: 本文に `===== <法令の名> <条> (<見出し>) =====` の区切りが無い")
         return 1
-    missing = [a for a in o.articles if not any(norm(a) in norm(h) for h in heads)]
-    extra = [h for h in heads if not any(norm(a) in norm(h) for a in o.articles)]
+    missing = [a for a in o.articles if not any(article_in_heading(a, h) for h in heads)]
+    extra = [h for h in heads if not any(article_in_heading(a, h) for a in o.articles)]
     if missing or extra:
         print(f"STOP: --articles と本文の区切りが合わない —— 挙げたのに区切りが無い: {missing} / 区切りが在るのに挙げていない: {extra}")
         return 1
     NOTE = re.compile(r"^\s*(?:（注）|\(Note\))")
     parts = DIV.split(body)[2::2]
-    verb_lines = sum(1 for part in parts for ln in part.split("\n") if re.search(r"「|\"|“", ln) and not NOTE.match(ln))
+    quote_lines = [verbatim_line_count(part) for part in parts]
+    verb_lines = sum(quote_lines)
     note_lines = sum(1 for part in parts for ln in part.split("\n") if NOTE.match(ln))
-    empty = [h for h, part in zip(heads, parts)
-             if not any(re.search(r"「|\"|“", ln) and not NOTE.match(ln) for ln in part.split("\n"))]
+    empty = [h for h, count in zip(heads, quote_lines) if not count]
     if empty:
-        print(f"STOP: 逐語の片 (「」か \"…\") が無い区切り: {empty} —— 道具が要約した条は置かず、外したと Form に書く")
+        print(f"STOP: 閉じた非空の逐語の片 (「…」か \"…\") が無い区切り: {empty} —— 道具が要約した条は置かず、外したと Form に書く")
         return 1
     clauses = sorted(set(o.clauses), key=lambda x: tuple(map(int, re.findall(r"\d+", x))))
-    # 凍結した版の草案 (1 行目に HAS BEEN FROZEN) は外し、作業中の版を使う (初版は 1.2 の草案を拾った)
-    draft = next(p for p in sorted((ROOT / "LICENSES").glob("ACD-1.*-DRAFT.txt"))
-                 if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0])
+    # 凍結した版の草案 (1 行目に HAS BEEN FROZEN) は外し、作業中の版を使う (初版は 1.2 の草案を拾った)。
+    #   曖昧な草案から先頭を選ぶと Applied to の版を誤って固定するので、書く前に止める。
+    try:
+        draft = snapshot_draft(ROOT / "LICENSES")
+    except (OSError, ValueError) as exc:
+        print(f"STOP: {exc}")
+        return 1
     dver = draft.name.split("-")[1]
     src = draft if o.clauses_of == "draft" else ROOT / "LICENSES" / f"ACD-{o.clauses_of}.txt"
     if not src.exists():
@@ -123,7 +274,7 @@ def main(argv: list[str]) -> int:
     now = datetime.datetime.now(datetime.timezone.utc)
     today = now.strftime("%Y-%m-%d")
     out = ROUNDS / f"{today}-{o.slug}-snapshot.txt"
-    if out.exists():
+    if out.exists() or out.is_symlink():
         print(f"STOP: {out.name} は既に在る (同じ日に同じ slug)")
         return 1
     digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
@@ -149,11 +300,20 @@ def main(argv: list[str]) -> int:
         return 1
     rel = out.relative_to(ROOT)
     mirror = ROOT / "docs" / "files" / f"{rel}.md"
+    if mirror.exists() or mirror.is_symlink():
+        print(f"STOP: {mirror.relative_to(ROOT)} は既に在る (既存の裏面を上書きしない)")
+        return 1
+    if not out.parent.is_dir() or not mirror.parent.is_dir():
+        print("STOP: 写しと裏面の出力ディレクトリが両方そろっていない")
+        return 1
+    acquisition = f"PDF を {o.pdf_tool} で手元抽出した結果" if o.pdf_tool else "WebFetch で取得した結果"
+    method = (f"PDF のテキスト層を {o.pdf_tool} で手元抽出し、モデルを通さずに片を置いた" if o.pdf_tool else
+              "各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた")
     doc = (f"---\nfile: {rel}\naudience: ai, human (新卒), 監査人, 第三者全般\nlast-updated: {today}\n"
            f"canonical-ref: LICENSES/rounds/README.md (置き方の規約)\n---\n\n# {rel}\n\n## What\n\n"
-           f"{o.law} の {', '.join(o.articles)} を {today} に WebFetch で取得した結果（{o.by}）。バイト単位の写しではない。\n\n"
+           f"{o.law} の {', '.join(o.articles)} を {today} に {acquisition}（{o.by}）。バイト単位の写しではない。\n\n"
            f"## Why\n\n{o.why}（当てる条: {applied}）\n\n"
-           "## How\n\n各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・"
+           f"## How\n\n{method}（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・"
            "取得した条・本文の sha256 を書いてある。\n\n## Constraints\n\n写しは道具を通ったもので、片と片の間に語が無いとは保証しない。"
            "法源は ACD を扱っていない。本文を直さない（`rounds/README.md`）。\n\n## Change impact\n\nこの写しを引く節（§18 の行・jurisdictions）"
            "を直すときは、引用が本文に在るかを確かめる。版が改められたら取り直して新しい日付の写しを置く。\n\n"
@@ -169,16 +329,20 @@ def main(argv: list[str]) -> int:
         print(text.split("----- begin fetched passages -----", 1)[0].rstrip())
         print("dry-run: 何も書かない")
         return 0
-    out.write_text(text, encoding="utf-8")
-    mirror.write_text(doc, encoding="utf-8")
-    inv, _ = insert_row(ROUNDS, today, row)
-    # 在庫表の分冊も add する (2026-11-29・d7): 写しと mirror だけを add していたので、在庫表の行が commit から漏れた
-    #   (#4348 は在庫表の 3 行を含まずに push し、作業木で回した consistency は緑だった)
-    subprocess.run(["git", "add", str(out), str(mirror), str(inv)], cwd=ROOT, check=True)
-    subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_stated_counts.py"), "--apply"], cwd=ROOT)
-    # sync_stated_counts が書き換えた file は add しない (他の作業の変更と混ざりうる)。未 stage のまま残ったものを名指す
-    left = [p for p in subprocess.run(["git", "diff", "--name-only", "-z"], cwd=ROOT, text=True,
-                                      capture_output=True).stdout.split("\0") if p]
+    try:
+        out.write_text(text, encoding="utf-8")
+        mirror.write_text(doc, encoding="utf-8")
+        inv, _ = insert_row(ROUNDS, today, row)
+        # 在庫表の分冊も add する (2026-11-29・d7): 写しと mirror だけを add していたので、在庫表の行が commit から漏れた
+        #   (#4348 は在庫表の 3 行を含まずに push し、作業木で回した consistency は緑だった)
+        subprocess.run(["git", "add", str(out), str(mirror), str(inv)], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_stated_counts.py"), "--apply"], cwd=ROOT, check=True)
+        # 同期が書き換えた file は add しない (他の作業と混ざりうる)。未 stage のものを名指す
+        left = [p for p in subprocess.run(["git", "diff", "--name-only", "-z"], cwd=ROOT, text=True,
+                                          capture_output=True, check=True).stdout.split("\0") if p]
+    except (OSError, subprocess.CalledProcessError) as exc:
+        print(f"STOP: 写しの作成・stage・件数同期を完了できない: {exc}。途中のファイルと index を確認してから再開する")
+        return 1
     if left:
         print(f"未 stage の変更が残っている (sync_stated_counts の書き換えか、前からの変更): {left} —— 確かめて add してから commit する")
     print("書いた。§18 の行・jurisdictions の段に写しの名を書き、verify を回す")

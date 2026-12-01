@@ -189,8 +189,8 @@ def frozen_header(v: str, prev: str, nxt: str, date: str, pw: int, pc: int, w: i
             bullet(f"On the date this text was fixed ({date}), it had had no legal review, it had not been submitted to OSI "
                    "license-review, and it was not on the SPDX License List. A frozen text cannot be updated, so this line "
                    "describes that date only; LICENSES/FROZEN.md records what has happened since."),
-            bullet(f"Clause numbers follow ACD-{prev}, not ACD-1.0. Citations to an earlier version must keep using that "
-                   "version's text."),
+            bullet(f"Clause references in this file are to ACD-{v}. Citations to an earlier version must keep using that "
+                   "version's text; matching numbers across versions do not establish matching provisions."),
             bullet(f"Every change from ACD-{prev}, with what it closes and what it cost in words, is recorded in "
                    f"LICENSES/ACD-{v}-CHANGELIST.md. That record is in Japanese; its appendix keeps, word for word and in "
                    "English, the change list this file carried while it was a draft."),
@@ -354,6 +354,18 @@ def descriptor(v: str, prev: str, body: str, date: str) -> str:
     if v == "1.5":
         recite_1_5(d)
         d["reservationsAndLimits"]["textRedistribution"]["note"] = TEXT_REDISTRIBUTION_NOTE
+    # Schema 2 already exists in 1.4. Its dated record and explanatory clause
+    # numbers are not facts about the successor and must not be inherited.
+    status = d.get("statusAtFixing")
+    if not isinstance(status, dict) or any(status.get(k) is not False for k in ("osiApproved", "spdxListed", "legalReview")):
+        raise SystemExit("前版の外部状態を次版へ引き継げない。出す版の承認・掲載・法的レビューの状態を確定手順で確認する")
+    status["date"] = date
+    d["$comment"] = (
+        f"NON-OPERATIVE. The operative terms are LICENSES/ACD-{v}.txt; where this file and the text differ, the text governs. "
+        "Every entry with a clause key cites a clause in that version. A blocking CI check verifies the existence of "
+        "cited clauses, not the legal accuracy of each summary. name, version, text, and steward identify this file; "
+        "statusAtFixing records outside facts on the date this file was fixed and is not drawn from any clause. "
+        f"Any adopter of ACD-{v} may copy this file verbatim.")
     return json.dumps(d, ensure_ascii=False, indent=2) + "\n"
 
 

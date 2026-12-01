@@ -199,6 +199,16 @@ def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
+    if "--self-test" in argv:
+        # 範囲・列・小項の展開 (reference_numbers の doctest) を回す (2026-12-01・#5001 の案を d7 が取り込んだ)。Check 489 が CI で毎回回し、
+        #   「両端だけに縮める」退行 (2026-11-30 まで 88 件・36 冊・中間の条 228 を落としていた・#4993 / #5005) を止める
+        import doctest
+        res = doctest.testmod(sys.modules[__name__], verbose=False)
+        if res.failed or not res.attempted:
+            print(f"self-test failed: {res.failed} / {res.attempted}")
+            return 1
+        print(f"self-test: {res.attempted} passed")
+        return 0
     version = argv[argv.index("--version") + 1] if "--version" in argv else submission_target_version(L)
     to_v = None
     if "--map" in argv:
@@ -243,7 +253,8 @@ def main(argv: list[str]) -> int:
         total += n
         print(f"{_shown}: 条を名指す文 {n}（うち版を名乗る {nv}）" + ("（1.0 と提出対象の両方の本文を並べた）" if _both
                                                                  else f"（この冊は ACD-{_fv} の番号で当てた）" if _fv != version else ""))
-        if out and rows:
+        # 0 行になった file も書き直す。前回の表を残すと、今回読んだ文書に無い条を読み手へ渡してしまう。
+        if out:
             head = (f"# {_shown} の読み合わせの表（ACD-{_fv}・{_fsrc.name} の区切り線より下"
                     + (f" —— 文書の {version} の番号を {to[0]} の条へ写して並べる" if to else "") + "）\n\n"
                     f"条を名指す文 **{n}**（うち版を名乗る **{nv}** —— その版の本文で読む）。判定はしない。各行を条の本文に当て、"

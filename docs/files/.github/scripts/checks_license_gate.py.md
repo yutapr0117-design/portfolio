@@ -22,7 +22,11 @@ python3 .github/scripts/moved_clauses.py --pin          # 動かしたら印を�
 python3 .github/scripts/check_repository_consistency.py # Check 504
 ```
 
+Check 504bは一時git履歴の6ケースも検証する。正常な完全履歴、author日付の逆転、削除された過去の結果、git失敗、記録のない本文、浅いcloneを区別し、履歴を取れない状態を固定期間の検証成功にしない。
+
 ## Constraints
+
+Check 504b は確定の予行の doctest も実行する。終了コードと最終集計が食い違う状態や途中終了を成功と扱わないことを、毎回のCIで確認する（#5033 の回帰導線を #5078 の実装へ統合）。
 
 - 門の文は 8 つの句（結果を見た後に選んだ門・落ちたら・1.4 のまま・3 つ目の門は作らない・1 回だけ・PARTLY LISTED・全員一致・別の agent）を持つ。
 - 印（GATE-PIN）と結果（GATE-RESULT）は 1 個ずつ。結果が在れば数え直せない。

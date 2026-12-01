@@ -131,26 +131,85 @@ def effect_diff_gate(v: str, prev: str, draft: str) -> list[str]:
 
 
 def ledger(path: Path) -> int:
-    now, cache, stale, unread, rows = clauses(load(None)), {}, [], 0, 0
+    now, cache, stale, invalid, unread, rows = clauses(load(None)), {}, [], [], 0, 0
+    ref = re.compile(r"§(\d+\.\d+)(?:\([a-z]\))?(?![\dA-Za-z_(]|\.\d)")
     for i, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
-        m = re.match(r"- §(\d+\.\d+)", line)
-        if not m:
+        if not re.match(r"- §\d+\.\d+", line):
             continue
         rows += 1
+        head = line.split("|", 1)[0]
+        matches = list(ref.finditer(head))
+        if {m.start() for m in re.finditer("§", head)} != {m.start() for m in matches}:
+            invalid.append((i, "条番号の一部だけを読んだ、または条番号を読めない"))
+            continue
         rev = REV_IN_ROW.search(line)
         if not rev:
             unread += 1
             continue
         if rev.group(1) not in cache:
             cache[rev.group(1)] = clauses(load(rev.group(1)))
-        # 行が名指す条は先頭の 1 つとは限らない ("- §2.8・§5.3・§12.4") —— 最初の " | " までの § を全部見る
-        for k in re.findall(r"§(\d+\.\d+)", line.split(" | ", 1)[0]):
-            if cache[rev.group(1)].get(k) != now.get(k):
+        before = cache[rev.group(1)]
+        # 明示した端点は存在確認のため残す。範囲は両時点の実在する中間の条を含める。
+        possible = set(re.findall(r"\d+\.\d+", head)) | set(before) | set(now)
+        normalized = head.replace("§", "Section ").replace("・", ", ").replace("、", ", ")
+        normalized = normalized.replace("〜", " to ").replace("～", " to ")
+        token = r"\d[\dA-Za-z_.()]*"
+        groups = re.finditer(r"\bSections?\s+(" + token + r"(?:\s*(?:,\s*(?:and|or)?|and|or|to|through|[–—-])"
+                             r"\s*(?:Sections?\s+)?" + token + r")*)", normalized)
+        candidates = [x.rstrip('.') for group in groups for x in re.findall(token, group[1])]
+        if any(not re.fullmatch(r"\d+\.\d+(?:\([a-z]\))?", x) for x in candidates):
+            invalid.append((i, "列・範囲に完全な条番号でない参照がある"))
+            continue
+        ranges = re.finditer(r"(\d+\.\d+)(?:\([a-z]\))?\s*(?:to|through|[–—-])\s*"
+                             r"(?:Sections?\s+)?(\d+\.\d+)(?![\dA-Za-z]|\.\d)", normalized)
+        if any(tuple(map(int, m[1].split('.'))) > tuple(map(int, m[2].split('.'))) for m in ranges):
+            invalid.append((i, "条番号の範囲の始点が終点より後にある"))
+            continue
+        for k in sorted(referenced_clauses(normalized, possible)):
+            if k not in before and k not in now:
+                invalid.append((i, f"§{k} は判定時・現在のどちらの本文にも無い"))
+            elif before.get(k) != now.get(k):
                 stale.append((i, k, rev.group(1)))
-    print(f"{path.name}: 行 {rows}・判定した本文を名乗らない行 {unread}・当て直しの要る (行, 条) {len(stale)}")
+    print(f"{path.name}: 行 {rows}・判定した本文を名乗らない行 {unread}・当て直しの要る (行, 条) {len(stale)}・照合不能 {len(invalid)}")
     for i, k, r in stale:
         print(f"  {path.name}:{i} §{k} —— 本文 {r} の後に動いた")
-    return 1 if stale else 0
+    for i, problem in invalid:
+        print(f"  {path.name}:{i} —— 照合不能: {problem}")
+    return 2 if invalid else 1 if stale else 0
+
+
+def referenced_clauses(text: str, known: set[str]) -> set[str]:
+    """Sections の後の列・範囲を読む。条番号の小数点は文の終わりではない。
+
+    >>> sorted(referenced_clauses("Sections 2.2 and 2.3 are unconditional.", {"2.2", "2.3"}))
+    ['2.2', '2.3']
+    >>> sorted(referenced_clauses("Sections 2.5(d), 5.1, and 5.2 do not reach:", {"2.5", "5.1", "5.2"}))
+    ['2.5', '5.1', '5.2']
+    >>> sorted(referenced_clauses("Sections 4.1 to 4.3 apply.", {"4.1", "4.2", "4.3"}))
+    ['4.1', '4.2', '4.3']
+    >>> referenced_clauses("Section 2.2 applies. The ratio is 2.3.", {"2.2", "2.3"})
+    {'2.2'}
+    >>> sorted(referenced_clauses("See Sections 2.2 and 2.3.", {"2.2", "2.3"}))
+    ['2.2', '2.3']
+    >>> referenced_clauses("Section 2.3.1 applies.", {"2.3"})
+    set()
+    """
+    number = r"\d+\.\d+(?![\dA-Za-z]|\.\d)"
+    item = number + r"(?:\([a-z]\))?"
+    group = re.compile(r"\bSections?\s+(" + item + r"(?:\s*(?:,\s*(?:and|or)?|and|or|to|through|[–—-])\s*"
+                       r"(?:Sections?\s+)?" + item + r")*)")
+    out = set()
+    for match in group.finditer(text):
+        tokens = list(re.finditer(item, match.group(1)))
+        for i, token in enumerate(tokens):
+            key = token.group(0).split("(", 1)[0]
+            if key in known:
+                out.add(key)
+            if i and re.search(r"\b(?:to|through)\b|[–—-]", match.group(1)[tokens[i - 1].end():token.start()]):
+                first = tokens[i - 1].group(0).split("(", 1)[0]
+                lower, upper = tuple(map(int, first.split("."))), tuple(map(int, key.split(".")))
+                out.update(k for k in known if lower <= tuple(map(int, k.split("."))) <= upper)
+    return out
 
 
 def main(argv: list[str]) -> int:
@@ -179,7 +238,9 @@ def main(argv: list[str]) -> int:
     print(f"新しい条 {len(new)}: {' '.join('§' + k for k in new) or 'なし'}")
     print(f"消えた条 {len(gone)}: {' '.join('§' + k for k in gone) or 'なし'}")
     if "--refs" in argv:
-        refs = {k: sorted({c for c in b if c not in ch and re.search(rf"Sections? [^.;]*?\b{re.escape(k)}\b", b[c])}) for k in ch}
+        changed = set(ch + new + gone)
+        dependencies = {c: referenced_clauses(body, set(a) | set(b)) for c, body in b.items() if c not in changed}
+        refs = {k: sorted(c for c, targets in dependencies.items() if k in targets) for k in ch + new + gone}
         for k, v in refs.items():
             if v:
                 print(f"  §{k} を参照する条 (本文は動いていない): {' '.join('§' + x for x in v)}")

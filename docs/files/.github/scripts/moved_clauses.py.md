@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/moved_clauses.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-24
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 16) / .github/scripts/make_redline.py (凍結した版どうしの語の差)
 ---
 
@@ -34,6 +34,8 @@ python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READIN
 ## Constraints
 
 - 台帳の行は `- §N.M … | …` の形で、行のどこかに `本文 <commit 7 桁以上>` を持つこと。持たない行は「名乗らない行」として数だけ出す。
+- `--refs` は変更・新設・削除された条について、変更されていない条からの参照を出す。`Sections 2.2 and 2.3` の後方の条や、列・範囲・小項目を含む参照も対象。小数点で走査を止めない。`python3 -m doctest .github/scripts/moved_clauses.py` で抽出の回帰例を実行できる。
+- `--ledger` は行頭の列・範囲の各条を比較する。判定時と現在のどちらにも存在しない条を、二つの欠落値が等しいため「変化なし」とは扱わず、照合不能 (exit 2) とする。番号の部分一致と逆向きの範囲も拒否する。本文欄の引用は、その行が判定対象として名指す条の列へ混ぜない。
 - 条の中の段 (a)〜(e) は条に含めて比べる。折り返しだけの差は動いたと数えない。
 
 ## Change impact

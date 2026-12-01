@@ -52,13 +52,13 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 - **判断はしない。** 文を読む書き換え（Check 444m）と、`measure_descriptor_carryover.py` が出す条の読み直しは人が行う。
 - **作業ツリーを書き換える。** LICENSE と llms 系は版を置換し、版を述べる行の適用の日付も直す（Check 444l が照合する）。過去の経緯を述べる文まで変わることがある。commit の前に差分を読み、`ACD-1.1-CHANGELIST.md` §0.13「改名は一括置換しない」に従って直す。
 - AIO 層の編集は `aio-guardian` を通し、`update_aio_digests.py` を回す。
-- 凍結本文の 1 行目と状態の文は §0.13 の型に従う。Check 490 が照合する。
+- 凍結本文の 1 行目と状態の文は §0.13 の型に従う。Check 490 が照合する。生成するヘッダの条番号はその確定版を指す。1.5 のように番号を組み替えた版でも、前版と同じ条番号体系だとは宣言しない。
 
 `rehearse_version_freeze.py` が週次でこの道具を確定まで回す。残る RED の一覧を変えたら、同じ file の `EXPECTED` も合わせる。
 
 ## Change impact
 
-§0.13 の型を変えたら `frozen_header` を合わせる。記述子の形を変えたら `descriptor` を合わせる。
+§0.13 の型を変えたら `frozen_header` を合わせる。記述子の形を変えたら `descriptor` を合わせる。schema 2 から作る次版も `statusAtFixing.date` を今回の確定日にし、旧版の条番号を含む説明文を持ち越さない。外部の承認・掲載・法的レビューの状態は次版へ推定して引き継がず、前版で真になっていれば状態の確認を求めて止まる。
 
 ## Audience-specific notes
 
