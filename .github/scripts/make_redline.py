@@ -54,7 +54,7 @@ def parts(text: str) -> dict[str, str]:
     end = body.find("END OF TERMS")
     body = body[:end] if end >= 0 else body
     out: dict[str, str] = {}
-    pre = re.search(r"^PREAMBLE.*?$(.*?)(?=^1\.\s)", body, re.M | re.S)
+    pre = re.search(r"^PREAMBLE\b(.*?)(?=^1\.\s)", body, re.M | re.S)
     if pre:
         out["preamble"] = " ".join(pre.group(1).split())
     for m in HEAD.finditer(body):
