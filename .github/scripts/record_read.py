@@ -13,6 +13,7 @@ Check 498 (h) は AS-OF の件数を READ-THREADS と THREAD-CANDIDATES から�
         --start 2018-06-04 --subject "Some notes for license submitters" \\
         --entry '"Some notes for license submitters"（`license-review` 2018-06）を `review-readings-2.md` §1.224 へ（…）'
     --entry は単一引用符で渡す (二重引用符だと zsh が `…` を command substitution として評価し、消える・2f が踏んだ)。
+    --entry は空欄・改行・制御文字を含まない一行とする。AS-OF へ書くときの | は \\| として渡す。
     --no-thread を付けると (1) を飛ばす (会話を読んだのではなく、通だけを引いたとき・件数は動かない)。--dry-run は書かない。
     --log-only は AS-OF の直近の 1 件を動かさず、LOG にだけ 1 項目を足す (読んだが新しい論点の無い会話をまとめた項目など・
     件数は直す)。候補の数が変わったら、項目の末尾に「候補は X → Y・今回の census による再集計」を書き足す。
@@ -197,6 +198,21 @@ def reading_date_problem(o: argparse.Namespace, today: datetime.date) -> str | N
     return None
 
 
+def entry_problem(entry: str, *, in_table: bool) -> str:
+    """AS-OF の一セルと LOG の一項目へ、そのまま書ける入力だけを受け付ける。"""
+    if not entry.strip():
+        return "--entry は空欄にせず、記録する内容を一段落で指定する"
+    if any(ord(char) < 32 or ord(char) == 127 for char in entry):
+        return "--entry に改行・tab・制御文字は使えない。一段落を一行で指定する"
+    if in_table:
+        backslashes = 0
+        for char in entry:
+            if char == "|" and backslashes % 2 == 0:
+                return r"--entry の表区切り | は \| として渡す（code span の中も同じ）"
+            backslashes = backslashes + 1 if char == "\\" else 0
+    return ""
+
+
 def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
@@ -234,6 +250,10 @@ def record_in_tree(o: argparse.Namespace, root: Path, env: dict[str, str]) -> in
     ROOT, L = root, root / "LICENSES"
     outside_read = False
     problem = reading_date_problem(o, utc_today())
+    if problem:
+        print(f"STOP: {problem}")
+        return 2
+    problem = entry_problem(o.entry, in_table=not o.log_only)
     if problem:
         print(f"STOP: {problem}")
         return 2
