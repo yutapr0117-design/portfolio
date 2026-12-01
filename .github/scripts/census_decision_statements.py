@@ -120,13 +120,20 @@ def definition_fingerprint() -> str:
     # 別の AI の PR 5411 (件名の "was …" の畳み込みを絞る) で候補が 848 → 850 に動いたのに指紋は同じで、Check 498 (h2) は
     # 黙っていた。関数の AST (docstring と注釈を除く) を指紋に含める —— 動きを変えない注釈の編集では変わらず、
     # 動きを変える編集では変わる。変えたら `threads --pin` で一覧の見出しを書き直す。
+    # 関数の AST の dump は Python の版で文字列が変わる (3.9 と 3.12 で別の指紋になり、CI の 498 (h2) が赤くなった・12-01)。
+    # 版に依らないよう、docstring と注釈だけの行を除いた source の文字列を hash する。
     import ast, inspect
     for fn in (messages, own_text, strip_subject_history, subject_key, title_key, _iso, conversations, candidate_rows):
-        tree = ast.parse(inspect.getsource(fn))
+        lines = inspect.getsource(fn).splitlines()
+        tree = ast.parse("\n".join(lines))
+        drop = set()
         for node in ast.walk(tree):
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Module)) and ast.get_docstring(node):
-                node.body = node.body[1:] or [ast.Pass()]
-        parts.append(ast.dump(tree, annotate_fields=False))
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body:
+                first = node.body[0]
+                if isinstance(first, ast.Expr) and isinstance(getattr(first, "value", None), ast.Constant) and isinstance(first.value.value, str):
+                    drop.update(range(first.lineno - 1, first.end_lineno))
+        kept = [ln.rstrip() for i, ln in enumerate(lines) if i not in drop and ln.strip() and not ln.lstrip().startswith("#")]
+        parts.append("\n".join(kept))
     return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
