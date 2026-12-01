@@ -21,6 +21,8 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 ## Constraints
 
+- Check 489 の行は、台帳の本文セルの選択を一時 Git の実 CLI で確かめる `_selftest_ledger_revision.py` も名指す。正式な読みの台帳や固定の印は更新しない。
+
 - 行の形は本体の表と同じ（`| # | 検査内容（要約） | 級 | 所在 |`）。
 - 同じ番号の行を本体とこの冊の両方に置かない（64 が止める）。
 

@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/moved_clauses.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 16) / .github/scripts/make_redline.py (凍結した版どうしの語の差)
 ---
 
@@ -33,7 +33,8 @@ python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READIN
 
 ## Constraints
 
-- 台帳の行は `- §N.M … | …` の形で、行のどこかに `本文 <commit 7 桁以上>` を持つこと。持たない行は「名乗らない行」として数だけ出す。
+- 台帳の行は `- §N.M … | … | 本文 <commit>` の形で、判定時点を独立した本文セルで名乗る。commit は小文字hexの7〜40桁で、backtickで囲むなら対にする。本文セルが無い行は「名乗らない行」として数だけ出す。根拠欄の「以前の本文 HASH」などへの言及は、判定時点の代わりに使わない。
+- 本文セルが複数ある場合や完全なhashを読めない場合は照合不能 (exit 2)。pipeの直前のbackslashが奇数ならそのpipeは文字として扱い、セルを分けない。既存の台帳・判定・固定本文は書き換えない。
 - `--refs` は変更・新設・削除された条について、変更されていない条からの参照を出す。`Sections 2.2 and 2.3` の後方の条や、列・範囲・小項目を含む参照も対象。小数点で走査を止めない。`python3 -m doctest .github/scripts/moved_clauses.py` で抽出の回帰例を実行できる。
 - `--ledger` は行頭の列・範囲の各条を比較する。判定時と現在のどちらにも存在しない条を、二つの欠落値が等しいため「変化なし」とは扱わず、照合不能 (exit 2) とする。番号の部分一致と逆向きの範囲も拒否する。本文欄の引用は、その行が判定対象として名指す条の列へ混ぜない。
 - 条の中の段 (a)〜(e) は条に含めて比べる。折り返しだけの差は動いたと数えない。
@@ -46,7 +47,7 @@ python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READIN
 
 - **新卒**: 「この行の判定は、いまの文についての判定か」を確かめる道具。
 - **監査人**: 台帳の行が古い本文についてのものでないことを、行ごとに再現できる。
-- **エンジニア**: CI では回さない。
+- **エンジニア**: 実台帳の照合は手で回す。Check 489 は `_selftest_ledger_revision.py` で、一時 Git と合成の台帳だけを使って本文セルの選択を確かめる。
 
 ## Touch points
 
