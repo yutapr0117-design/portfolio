@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/clause_ref_lint.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 / LICENSES/CLAUSE-MAP-1.4-1.5.tsv (条番号対応・曖昧な番号の出所) / .github/scripts/make_redline.py (旧対応表の読み方)
 ---
 
@@ -22,6 +22,8 @@ canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 / LICENSES/CLAUSE-MAP-1.4-1.
 2f の §1.210 は §15.7 と §15.3 を取り違えかけた（against #221 の型・30 の依頼・2026-11-15）。ドシエ全体を照らすと 856 か所が出た。その大半は文書全体が 1 つの版を前提にしているので、Check にはできない（30 と合意して見送った）。新しく書いた行だけを見れば、書いた当日に人が決められる。導入の日に直近 8 時間の差分を回すと、`ACD-1.0.review-readings.md` の §1.208 の「直接の許諾（§1.6・§4.6）」が出た。1.4 の §1.6（You の定義）を指しているが、1.0 の文書の中で版を名乗っておらず、1.0 の §1.6 は Moral Rights である。
 
 ## How (usage)
+
+文書全体の版の免除は、冒頭 40 行に完全な肯定の宣言がある場合だけ適用する。`Clause numbers are those of ACD-1.4` と既存の日本語の宣言を読み、版が空欄・未定・否定の場合や引用・コード・コメント中の見本では、新規の曖昧な参照を引き続き表示する。`--self-test-declaration` は実 main の合成 corpus と現在の 3 文書の宣言を検査する。
 
 ```bash
 python3 .github/scripts/clause_ref_lint.py                  # origin/main から足した行
