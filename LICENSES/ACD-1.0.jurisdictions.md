@@ -260,7 +260,7 @@ verzichtet werden. Seine Ausübung kann nicht ausgeschlossen werden."* と定め
 **本文の手当て**: §12.1 →（譲渡不能・放棄不能なら）§12.2 の不行使の約束 / §12.3（Work 限定）/
 §12.4（死後に行使しうる者まで）/ §12.5（**虚偽の帰属に対抗する利益は残す**）/ §12.6（可分）。
 
-**確立していないこと**: 不行使の約束が人格権について有効かは争いがありうる。**§12.5 で 虚偽帰属への対抗利益を残しているのは、全部を捨てさせない設計だが、それで足りるかは 助言を得ていない。** 条文で言える所（2026-11-16・portfolio-30）: 知的財産法典の第 L121-1 条は *"L'auteur jouit du droit au respect de son nom, de sa qualité et de son oeuvre."* —— 名前の尊重は権利の 3 つの柱の 1 つとして名指されており、§12.5 が残す偽の帰属への対抗は、その柱の 1 つにそのまま当たる。残る 2 つ（qualité と oeuvre）は §12.2 の約束と同意の下に在り、ソフトウェアでは L121-7 が法の側で狭める（下の段）。条文の写しは `rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt`。
+**確立していないこと**: 不行使の約束が人格権について有効かは争いがありうる。**§12.5 で 虚偽帰属への対抗利益を残しているのは、全部を捨てさせない設計だが、それで足りるかは 助言を得ていない。** 条文で言える所（2026-11-16・portfolio-30）: 知的財産法典の第 L121-1 条は *"L'auteur jouit du droit au respect de son nom, de sa qualité et de son oeuvre."* —— [L121-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278891/2026-11-09) の名前の尊重と、§12.5 が留保する虚偽帰属への対抗は重なるが同じ範囲ではない。§12.5 は §11.3 に当たる虚偽表示を放棄・約束・同意の外に置くもので、氏名表示権全体を保存するとは書かない。§10.2 はクレジットを要求しないので、虚偽表示を伴わない氏名の省略についても §12.1・§12.2 がどこまで効くかを検討する必要がある。「名前の柱は全て残り、qualité と oeuvre だけが約束の下」とは整理できない。ソフトウェアの L121-7 による制限は別に下で扱う。条文の写しは `rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt`。
 
 **撤回の条文（2026-11-08 追記・Légifrance で原典）**: フランスには人格権としての撤回権がある。
 L121-4 は *« Nonobstant la cession de son droit d'exploitation, l'auteur, même postérieurement à la
@@ -268,9 +268,7 @@ publication de son oeuvre, jouit d'un droit de repentir ou de retrait vis-à-vis
 定め、行使には相手方への事前の補償を要する。**ソフトウェアは外れる**: L121-7 は *« Sauf stipulation
 contraire plus favorable à l'auteur d'un logiciel, celui-ci ne peut : »* と始まり、その 2° が
 *« Exercer son droit de repentir ou de retrait. »* である。**データセットや文書の Work には L121-4 が
-残る**ので、§2.2 の irrevocable（1.0〜1.3 の語・1.4 は文書の言明・T109）はそこで無条件には立たない。**有利な面**: L122-7-1（2006 年創設）は
-*« L'auteur est libre de mettre ses oeuvres gratuitement à la disposition du public »* と、無償で公衆に
-提供する自由を明文で認める。**確立していないこと**: 無償・非独占で誰にでも与えた許諾の受領者が
+残る**ので、§2.2 の irrevocable（1.0〜1.3 の語・1.4 は文書の言明・T109）はそこで無条件には立たない。**有利な面と同じ条の限界**: [CPI L122-7-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278923/)（2006 年創設・2026-11-30 に公式本文の全文を再照合）は、著作者が作品を無償で公衆に提供する自由を認める一方、共著者・第三者の権利と、著作者が締結した契約を守ることを明示する。ACD-1.4 §2.7 の権利者限定と合わせて読む必要があり、この条だけで共同権利や既存契約の制約まで消えるとは言えない。従来の引用は自由を認める前半だけを取り、同じ文の留保を省いていた。**確立していないこと**: 無償・非独占で誰にでも与えた許諾の受領者が
 L121-4 の *cessionnaire* に当たるか。L121-4 の本文は、取得の道具が断片で返したものを繋いだもので、
 1 か所の句読点が欠けている（25 が 2026-11-08 に取得）。
 
