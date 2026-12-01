@@ -1,0 +1,30 @@
+Source: https://laws-lois.justice.gc.ca/eng/acts/C-42/section-13.html
+        https://laws-lois.justice.gc.ca/eng/acts/C-42/section-14.html
+        https://laws-lois.justice.gc.ca/eng/acts/C-42/section-57.html
+        https://scc-csc.lexum.com/scc-csc/scc-csc/en/2317/1/document.do
+Law: Copyright Act (Canada) and Robertson v. Thomson Corp., 2006 SCC 43
+Articles: section 13(3), section 14(2), section 57(3), paragraphs 56-58 and 62-63 (4 sections below; 4 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-11-30 14:57 UTC by ChatGPT-legal-review, with the search_service web open/find tool, reading the cited provisions and judgment paragraphs.
+Form: NOT A BYTE COPY. Short verbatim passages were transcribed from tool output; explicitly marked notes are our paraphrases.
+        This is not a complete judgment or statutory extract. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: dc2f25a21cdfbe0dfcd8f91a4f3c0b3da57a8fca5da69e9c41c87bda4d2b9dfb (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.7, 2.8, 3.1, 4.1 (ACD-1.5 draft Sections 2.1, 2.2, 2.3, 2.4, 6.1, 7.2)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright Act section 13(3) (employee periodical contributions) =====
+"a right to restrain the publication of the work"
+(Note) Justice Laws, current to 2026-11-12, was checked on 2026-11-30. The subsection's second half reserves to an employee author, absent contrary agreement, a right to restrain publication of a newspaper, magazine or similar-periodical contribution outside that category. Employer ownership does not remove that express reservation. This is a paraphrase; the earlier 2026-11-30 snapshot omitted this half of subsection (3).
+
+===== Copyright Act section 14(2) (collective-work exceptions) =====
+"or a licence to publish a work or part of a work as part of a collective work"
+(Note) The subsection has two alternatives: assignment of copyright in a collective work, and a licence to publish a work or part of it within a collective work. The latter is not limited to copyright in the collective work itself. The official subsection was checked on 2026-11-30; this note paraphrases it.
+
+===== Copyright Act section 57(3) (priority and registration order) =====
+"before the registering of the instrument"
+(Note) For the assignments and licences granting an interest covered by this provision, a later assignee or licensee for value without actual notice defeats the earlier instrument unless that earlier assignment or licence is registered before the instrument relied on by the later acquirer. Public availability of a notice is not stated to substitute for actual notice. Subsections (1) and (3) were checked on 2026-11-30; this is a paraphrase, not the full provision or an ACD-specific holding.
+
+===== Robertson v. Thomson Corp., 2006 SCC 43 paragraphs 56-58 and 62-63 (formalities and retained rights) =====
+"only an exclusive licence must be in writing"
+(Note) The official Supreme Court Reports PDF, pp. 384-386, was read through the search_service tool's cached copy on 2026-11-30 after a fresh URL fetch returned 403. Paragraph 56 distinguishes a property-interest grant from nonexclusive permission under section 13; paragraphs 57-58 leave the alleged licence's content and existence for determination. Paragraph 62 explains the employee author's retained publication-restraint right and the absence of an exercised restraint in this case; paragraph 63 does not finally decide the databases' periodical status. These are paraphrases and do not establish ACD formation, irrevocability or section 14/57 effects.
