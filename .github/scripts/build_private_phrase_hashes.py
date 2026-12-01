@@ -71,7 +71,14 @@ def tree_hits(root: Path, hashes: set[str]) -> dict[str, int]:
 
 
 def main() -> int:
-    sources = [Path(p).read_text(encoding="utf-8", errors="replace") for p in sys.argv[1:]]
+    sources = []
+    for index, path in enumerate(sys.argv[1:], 1):
+        try:
+            sources.append(Path(path).read_text(encoding="utf-8"))
+        except (OSError, UnicodeError):
+            # 私信の値や復号に失敗した bytes は診断にも出さない。
+            print(f"ERROR: input {index} could not be read as UTF-8; no hashes written", file=sys.stderr)
+            return 2
     if not sources:
         sys.exit(__doc__)
     new = set().union(*(keys_of(t) for t in sources))
