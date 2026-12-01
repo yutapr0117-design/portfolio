@@ -27,6 +27,49 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 import re
 
 
+def has_external_goal(text):
+    """既存の目的の定型句を、直前で明示的に否定していない場合だけ数える。
+
+    not / never / no longer / n't が aim の直前にある形だけを扱う。
+    他の節の否定や not only を伝播させず、自然言語全体の意味は判定しない。
+    """
+    flat = " ".join(re.sub(r"[*_`]", "", text).split())
+    for match in re.finditer(r"\baim\s+(?:at|for)\s+external\s+approval\b", flat, re.I):
+        if not re.search(r"(?:\bnot|\bnever|\bno longer|n['’]t)\s*$", flat[:match.start()], re.I):
+            return True
+    return False
+
+
+def _external_goal_selftest_errors():
+    """合成の文で、明示否定と肯定を同じ predicate に当てる。"""
+    cases = [
+        ("We aim at external approval.", True),
+        ("We aim for external approval.", True),
+        ("We do not aim at external approval.", False),
+        ("We never aim for external approval.", False),
+        ("We no longer aim at external approval.", False),
+        ("We don't aim at external approval.", False),
+        ("We shouldn’t aim for external approval.", False),
+        ("We did **not** aim at external approval.", False),
+        ("We did _not_ aim at external approval.", False),
+        ("We should `not` aim at external approval.", False),
+        ("We do NOT\nAIM AT EXTERNAL APPROVAL.", False),
+        ("We aim\nfor external approval.", True),
+        ("We not only aim at external approval but also publish the work.", True),
+        ("Not the AI but the owner said it should aim at external approval.", True),
+        ("We did not draft the text. We aim at external approval.", True),
+        ("We did not draft the text; we aim at external approval.", True),
+        ("We do not aim at external approval. We aim for external approval.", True),
+        ("We aim at external approval; others do not aim for external approval.", True),
+        ("We aim at external rejection.", False),
+        ("The claim at external approval is incomplete.", False),
+        ("We aim at external approvalish outcomes.", False),
+        ("", False),
+    ]
+    return [f"目的の肯否の合成対照 {index} が期待と違う" for index, (text, expected) in enumerate(cases, 1)
+            if has_external_goal(text) != expected]
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -52,7 +95,7 @@ def run(ctx):
         # [2026-11-08] 素の「方向づけ」は、方向を AI に帰す文でも満たされた (監査で実測)。人が方向を
         #   決めたことを述べる形に限る
         r"|(本人|人間|オーナー|steward|私)[^。|]{0,25}方向|方向[^。|]{0,15}(本人|人間|オーナー|steward)"
-        r"|外部承認を目指|aim (at|for) external approval)", re.I)
+        r"|外部承認を目指)", re.I)
     # この欠陥そのものを記録している段落は対象外。記録を禁じると、
     # **欠陥の記録が Check に消される**という逆向きの害が出る (#977 と同じ線引き)。
     # [2026-11-08] 免除は「この欠陥の記録」に限る。訂正 / corrected / 初版 / 旧文 は、来歴と無関係な日付つきの
@@ -93,7 +136,7 @@ def run(ctx):
                 continue
             if _META473.search(_p473):
                 continue
-            if _DIR473.search(_p473):
+            if _DIR473.search(_p473) or has_external_goal(_p473):
                 continue
             _bad473.append(f"{_f473.split('portfolio/')[-1]}: {_p473.strip()[:90]}")
 
@@ -163,13 +206,14 @@ def run(ctx):
             _bad473b.append(f"{_rel473b}: 存在しない (射程が drift したら Check を直せ)")
             continue
         _t473b = re.sub(r"\s+", " ", re.sub(r"(?m)^\s*>+\s?", "", _p473b.read_text(encoding="utf-8")))
-        if "aim at external approval" not in _t473b and "aim for external approval" not in _t473b:
+        if not has_external_goal(_t473b):
             _bad473b.append(f"{_rel473b}: 目的の出所（人間が外部承認を目指すと述べたこと）が無い")
         # [2026-11-08] 来歴の段落 (**Provenance.**) が複数あるなら、その全てが目的の出所を持つこと。
         #   submission.md は送る §B.0 と注の §E.1 に 1 つずつ持ち、送る方だけを変えても file 全体の照合は通った
         for _pv473b in re.findall(r"\*\*Provenance\.\*\*(.{0,1200})", _t473b):
-            if "aim at external approval" not in _pv473b and "aim for external approval" not in _pv473b:
+            if not has_external_goal(_pv473b):
                 _bad473b.append(f"{_rel473b}: Provenance の段落の 1 つが目的の出所を持たない")
+    _bad473b.extend(_external_goal_selftest_errors())
     # ── 473c: `rounds/` の運用規約と、実際の file の状態が食い違わないこと ────────────────
     # **`against.md` #219。** 2026-09-23 に off-list 私信 5 件を stub 化したが、
     # **`rounds/README.md` / `REVISION-PROTOCOL.md` / `CLAUDE.md` は「無改変で本文そのものを

@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_provenance.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-08
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSES/ACD-1.0.submission.md §E.1
 ---
 
@@ -19,10 +19,16 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。
 
+英語の目的の定型句 `aim at/for external approval` は、473 の肯定側と 473b の主要面・来歴段落で
+共通の `has_external_goal()` に当てる。直前の `not` / `never` / `no longer` / `n't`（曲がった引用符も）
+による明示否定を、目的が肯定されている証拠にしない。改行と強調記法を畳んでから読む。
+`not only aim …` や、別の文・節の否定は目的の否定へ伝播させない。22 の合成対照を Check 473b 内で毎回実行する。
+
 ## Constraints
 
 - **肯定の半分を同じ段落に置く**: 「人間は起草を指示していない」だけを書くと、人間の関与を実際より小さく述べる。方向を人が決めたことを同じ段落に書く
 - **免除は欠陥の記録に限る**: 訂正の注一般は免除しない
+- **局所的な定型句の照合**: 上記の直前の否定だけを扱う。一般の英語・日本語の意味、矛盾する複数の主張のどちらが真か、来歴そのものの真偽は認定しない。段落の範囲や訂正印の規則とは別の検査である。
 
 ## Change impact
 
