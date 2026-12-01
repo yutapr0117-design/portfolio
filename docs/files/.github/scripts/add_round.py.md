@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/add_round.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/sync_stated_counts.py (runbook §9 の数を書き直す)
 ---
 
@@ -69,6 +69,7 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 受領文と mirror の両方が新規作成できることを、最初の書込み前に確認する。既存の mirror だけが残る場合も上書きしない。切れた symlink、ディレクトリを出力ファイルに使う形、親ディレクトリの欠落でも止まる。既存の注記と在庫を保持したまま、出力先を確認してから再実行する。`--output-self-test` はこれらの出力状態を一時ディレクトリで対照し、Check 489 から毎回実行する。
 
 - 件名が途中で変わった同一会話もあるので、異なる件名を理由に通を除外しない。選ぶ条件・順序・母数は維持し、複数件名を1件名の会話と名乗らない。各通の日付・件名・References等は保存する原文のヘッダで確認する。`--selection-self-test` はこの来歴表示の合成対照を実行する。
+通の封筒行は `_lib_mbox_envelope.ENVELOPE` で照らし、通常アドレスと Mailman の `at` 形式、混在・時差・水平空白・CRLFで選択対象が欠けないようにする。これは境界を見つけるだけで、選ぶ件名・差出人・日付・本文の条件や保存bytesを正規化しない。`read_messages` が返す各通は元のbyte列と照合する。
 - 通は丸ごと置く（`kept whole`）。引用も末尾の空白も切り詰めない。選んだ通の byte 列をそのまま連ねて保存する。既存の受領文は書き換えない（2026-11-15 の時点で、既存 61 件の約半数は末尾の長い引用を切り詰めて置いていた。道具が置く通と形が違うのはそのため）。
 - `--self-test` は一時gitで写し・mirror・在庫行が同じindexに入り、無関係な変更をstageせず、dry-runが保存しないことを確認する。外部取得なしで Check 489 でも実行する。
 - `--self-test` は一時gitで写し・mirror・在庫行が同じindexに入り、他ファイルの無関係な変更をstageせず、dry-runが保存しないことを確認する。外部取得なしで Check 489 でも実行する。

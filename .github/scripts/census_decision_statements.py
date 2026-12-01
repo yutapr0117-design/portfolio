@@ -58,10 +58,11 @@ import pathlib
 import re
 import subprocess
 import sys
+from _lib_mbox_envelope import ENVELOPE
 
 CACHE = pathlib.Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", "archive-cache"))
 REPO = pathlib.Path(__file__).resolve().parents[2]
-SPLIT = re.compile(r"^From \S+ at \S+  \w{3} \w{3} [ \d]\d \d\d:\d\d:\d\d \d{4}\s*$", re.M)
+SPLIT = ENVELOPE
 # 名前は語の境で照らす (2026-11-23・d7 の報告・fc): 部分一致だったので "Randal" (Allison Randal 氏) が Randall Burns 氏
 #   (randall_burns at yahoo.com・2002 の RPL) を、"Rosen" が Jon Rosenberg 氏・Dave Rosenberg 氏を、"Villa" が Villan 氏を決める側に
 #   数えていた (全 508 か月で 3 人・計 31 通)。"Mallet" は Steve Mallett 氏の綴りの誤りで、部分一致で当たっていた (**2026-11-24 訂正**: 旧文は Mallett 氏を「理事」と書いたが根拠は無かった。
