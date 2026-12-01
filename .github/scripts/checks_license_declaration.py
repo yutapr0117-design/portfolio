@@ -15,6 +15,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        **444k (2026-11-06)** 人が読む 2 面 (README の案内と画面のフッター) が、適用する版の全文を指す。
        **444n (2026-11-08)** REUSE.toml の全 file への宣言 (`path = "**"`) が適用する版であること。
        どの Check も読まず、LICENSE が 1.3 へ進んだあとも 1.0 のままだった。
+       **444o** discovery index は復号した skills の name と description を対応付ける。
+       既存2 skill の欠落を別の宣言で満たさず、JSON escape の有無で版の判定を変えない。
        **444l / 444m (2026-11-07)** 適用する版の隣の日付がその版を確定した日である / 外向きの文書の
        「適用している版」の主張が実際の版である。確定の道具は版を置換するので、どちらも無音で偽になっていた。
        適用する版を上げる日に面を 1 つずつ戻す予行で、この 2 面だけ戻しても無音だった。
@@ -77,6 +79,103 @@ def _public_json_selftest_errors():
         if not good:
             failed.append(f"444: 公開 JSON の復号対照 {index} が期待と異なる")
     return failed
+
+
+_LICENSE_SKILLS444O = ("read-aio-context", "ai2ai-pipeline-handoff")
+
+
+def _skill_license_problems(text, applied):
+    """復号した skill の description だけから、適用版の説明を照らす。
+
+    2つの既存 skill は個別に宣言を持つ。他の skill も宣言するなら同じ版を
+    述べる。無関係な field の語はどの skill の説明にも代用しない。
+    Agent Skills 仕様ではなく、この公開 index のリポジトリ内の契約。
+    """
+    try:
+        doc = _public_json(text)
+    except ValueError as exc:
+        return [f"JSON を復号できない: {exc}"]
+    if not isinstance(doc, dict) or not isinstance(doc.get("skills"), list):
+        return ["top-level object の skills が array でない"]
+    bad, seen = [], set()
+    for index, item in enumerate(doc["skills"]):
+        if not isinstance(item, dict):
+            bad.append(f"skills[{index}] が object でない")
+            continue
+        name = item.get("name")
+        if not isinstance(name, str) or not name.strip():
+            bad.append(f"skills[{index}] の name が非空の文字列でない")
+            continue
+        if name in seen:
+            bad.append(f"skill {name!r} が複数あり、説明の帰属が一意でない")
+        seen.add(name)
+        description = item.get("description")
+        if not isinstance(description, str) or not description.strip():
+            bad.append(f"skill {name!r} の description が非空の文字列でない")
+            continue
+        starts = list(re.finditer(r"\b(?i:licensing)\s*\(", description))
+        if name in _LICENSE_SKILLS444O and not starts:
+            bad.append(f"skill {name!r} の description に licensing の宣言が無い")
+        for start in starts:
+            declaration = re.match(r"\s*(ACD-[0-9]+\.[0-9]+)\s*:", description[start.end():])
+            if declaration is None:
+                bad.append(f"skill {name!r} の licensing 宣言から版を一意に読めない")
+            elif declaration.group(1) != applied:
+                bad.append(f"skill {name!r} の licensing は {declaration.group(1)} / 適用する版 {applied}")
+    for name in _LICENSE_SKILLS444O:
+        if name not in seen:
+            bad.append(f"許諾を説明する skill {name!r} が無い")
+    return bad
+
+
+def _skill_license_selftest_errors():
+    """実 index・公開資料を変えず、宣言の帰属・復号・一意性を対照する。"""
+    from copy import deepcopy
+
+    base = {"skills": [{"name": name, "description": "Licensing (ACD-1.4: current)."}
+                       for name in _LICENSE_SKILLS444O]}
+
+    def raw(change=None):
+        doc = deepcopy(base)
+        if change:
+            change(doc)
+        return json.dumps(doc)
+
+    def first(field, value):
+        return raw(lambda doc: doc["skills"][0].update({field: value}))
+
+    cases = [
+        ("current", raw(), True),
+        ("all identifiers escaped", raw().replace("ACD-", r"\u0041CD-"), True),
+        ("declaration word escaped", raw().replace("Licensing", r"Licens\u0069ng"), True),
+        ("field names escaped", raw().replace('"description"', r'"descript\u0069on"'), True),
+        ("skill name escaped", raw().replace("read-aio-context", r"read-aio-conte\u0078t"), True),
+        ("old decoded declaration", first("description", "Licensing (ACD-1.0: old)."), False),
+        ("escaped old with current peer", first("description", "Licensing (ACD-1.0: old).").replace("ACD-1.0", r"ACD-1.\u0030"), False),
+        ("missing declaration with current peer", first("description", "Context only."), False),
+        ("wrong field", raw(lambda doc: doc["skills"][0].update(notes=doc["skills"][0].pop("description"))), False),
+        ("missing skill", raw(lambda doc: doc["skills"].pop(0)), False),
+        ("renamed required skill", first("name", "another-skill"), False),
+        ("duplicate skill", raw(lambda doc: doc["skills"].append(deepcopy(doc["skills"][0]))), False),
+        ("unknown field not a declaration", raw(lambda doc: doc.update(note="Licensing (ACD-1.0: historical).")), True),
+        ("nested description is not text", first("description", {"note": "Licensing (ACD-1.4: current)."}), False),
+        ("blank description", first("description", " "), False),
+        ("non-string name", first("name", ["read-aio-context"]), False),
+        ("wrong top-level type", json.dumps(base["skills"]), False),
+        ("wrong skills type", '{"skills":{}}', False),
+        ("non-object skill", raw(lambda doc: doc["skills"].append("Licensing (ACD-1.4: current).")), False),
+        ("invalid JSON", raw()[:-1], False),
+        ("extra skill without declaration", raw(lambda doc: doc["skills"].append({"name":"other", "description":"Context only."})), True),
+        ("extra skill current declaration", raw(lambda doc: doc["skills"].append({"name":"other", "description":"Licensing (ACD-1.4: current)."})), True),
+        ("extra skill old declaration", raw(lambda doc: doc["skills"].append({"name":"other", "description":"Licensing (ACD-1.0: old)."})), False),
+        ("conflicting declarations", first("description", "Licensing (ACD-1.4: current). Licensing (ACD-1.0: old)."), False),
+        ("same declaration repeated", first("description", "Licensing (ACD-1.4: current). Licensing (ACD-1.4: same)."), True),
+        ("different license", first("description", "Licensing (MIT: different)."), False),
+        ("decoded whitespace", first("description", "Licensing\n( ACD-1.4 : current)."), True),
+        ("parentheses in explanatory prose", first("description", "Licensing (ACD-1.4: no notice (optional credit))."), True),
+    ]
+    return [f"444o: skill 宣言の対照 {name} が期待と違う" for name, text, expected in cases
+            if (not _skill_license_problems(text, "ACD-1.4")) != expected]
 
 
 def sitemap_license_values(source: str) -> tuple[set[str], list[str]]:
@@ -418,14 +517,20 @@ def run(ctx):
 
             # 444o — 版を述べるのに、どの面にも読まれていなかった 3 面 (2026-11-09・Check の監査 #159): index.html の
             #   RAG 抽出用の `Licence:` の行と、.well-known の 2 つの index.json の skill の description
-            #   (`licensing (ACD-x.y: …)`)。どちらも 1.0 へ戻しても緑だった。確定の道具は版を置換する
+            #   (`licensing (ACD-x.y: …)`)。どちらも 1.0 へ戻しても緑だった。確定の道具は版を置換する。
+            #   index は JSON として復号し、2つの既存 skill の description を個別に見る。
+            #   別 skill・note の語で欠落を埋めず、Unicode escape も実際の文字列へ戻して照合する。
             _ft444o = re.findall(r"Licence:\s*\S*/LICENSES/(ACD-\d+\.\d+)\.txt", (ROOT / "index.html").read_text(encoding="utf-8"))
             if not _ft444o or set(_ft444o) != {_spdx444}:
                 _bad444.append(f"444o: index.html の RAG 用の Licence: 行が {_ft444o or '読めない'} を指し、適用する版 {_spdx444} と違う")
             for _ix444o in (".well-known/index.json", ".well-known/agent-skills/index.json"):
-                _v444o = re.findall(r"[Ll]icensing \((ACD-\d+\.\d+):", (ROOT / _ix444o).read_text(encoding="utf-8"))
-                if not _v444o or set(_v444o) != {_spdx444}:
-                    _bad444.append(f"444o: {_ix444o} の skill の licensing が {_v444o or '読めない'} と述べ、適用する版 {_spdx444} と違う")
+                try:
+                    _raw444o = (ROOT / _ix444o).read_text(encoding="utf-8")
+                    _bad444.extend(f"444o: {_ix444o}: {_problem}" for _problem in
+                                   _skill_license_problems(_raw444o, _spdx444))
+                except (OSError, UnicodeError) as _exc444o:
+                    _bad444.append(f"444o: {_ix444o} を読めない: {_exc444o}")
+            _bad444.extend(_skill_license_selftest_errors())
 
             # 444n — REUSE.toml の全 file への宣言が、適用する版であること。REUSE を読む道具はここだけを見る。
             #   どの Check も読んでいなかったので、LICENSE が 1.3 へ進んだあとも 1.0 のままだった

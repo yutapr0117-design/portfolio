@@ -32,6 +32,8 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 - 行の形は本体の表と同じ（`| # | 検査内容（要約） | 級 | 所在 |`）。
 - 同じ番号の行を本体とこの冊の両方に置かない（64 が止める）。
 
+444o の discovery index は、復号した各 skill の description と適用版を照合する。既存2 skill の宣言を個別に求め、別 field の語で代用しない。28組込対照を実 Check 内で実行する。
+
 ## Change impact
 
 この冊の行を消すと 105 が「地図に無い Check」で止める。冊ごと消すと、`CHECK_MAP_FILES` の 2 つ目が無くなり、105 が 108 行分の欠けで止める。
