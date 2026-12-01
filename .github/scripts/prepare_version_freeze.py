@@ -36,6 +36,7 @@ import subprocess
 import sys
 import textwrap
 from pathlib import Path
+from _lib_errata_closure import closure_matches
 
 from _lib_draft_markers import NOTICE_LEAD, clause_by_lead
 
@@ -165,9 +166,9 @@ def errata_closures(only: set[str] | None = None) -> tuple[int, dict[str, list[s
         eid = c[1].strip().strip("*")
         if only is not None and eid not in only:
             continue
-        m = re.search(r"(\d+\.\d+) 草案で閉じた", c[-2])
+        m = closure_matches(r"(\d+\.\d+) 草案で閉じた", c[-2])
         if m:
-            closed.setdefault(m.group(1), []).append(eid)
+            closed.setdefault(m[0].group(1), []).append(eid)
         else:
             unmarked.append(eid)
         sec = re.search(r"§(\d+)", c[2])

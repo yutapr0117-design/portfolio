@@ -14,6 +14,7 @@ against.md はバイトの予算 (Check 495) に近づいており、BLOCKING �
 """
 import re
 from pathlib import Path
+from _lib_errata_closure import closure_matches
 
 AGAINST_FILES = ("ACD-1.0.against.md", "ACD-1.0.against-2.md")
 
@@ -350,7 +351,7 @@ def dossier_counts(licenses_dir: Path) -> dict:
     for line in er.split("\n"):
         if re.match(r"^\|\s*\*{0,2}E\d+", line):
             c = re.split(r"(?<!\\)\|", line)
-            if re.search(r"\d+\.\d+ 草案で閉じた", c[-2]):
+            if closure_matches(r"\d+\.\d+ 草案で閉じた", c[-2]):
                 closed.append(c[1].strip().strip("*"))
     return {"against": len(re.findall(r"^\| \d+ \|", ag, re.M)),
             "errata": len(re.findall(r"^\| E\d+ \|", er, re.M)),
