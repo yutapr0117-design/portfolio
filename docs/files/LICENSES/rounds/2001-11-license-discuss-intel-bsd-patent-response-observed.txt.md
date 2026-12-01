@@ -18,6 +18,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 ## How
 
+変更前のコードを単独で動かす場合と、投稿したパッチが組み合わさって初めて侵害する場合を分ける。草案では請求項を誰が支配するかを§1.7、どの組合せに許諾が届くかを§2.3、約束の対象を§2.5(b)で確認する。特許に言及する語数では比較できない。
+
+[ACD-1.5 草案 §1.7](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L94-L98) ／ [ACD-1.5 草案 §2.3](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L152-L170) ／ [ACD-1.5 草案 §2.5](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L178-L196) ／ [Apache License 2.0 本文](https://www.apache.org/licenses/LICENSE-2.0)
+
 `https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/` から
 **ブラウザ相当の UA** で取得し、**折り返しを畳んだ `Subject:` で厳密に抽出**した
 （本文中の語で拾うと別スレッドが混入する —— #235 で実際に踏んだ）。
