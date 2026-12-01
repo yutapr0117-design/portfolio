@@ -135,7 +135,7 @@ def run(ctx):
             _cases345 = (
                 ("current", _good345, True),
                 ("extra AND stage", _good345 + " && npm run test:e2e", True),
-                ("linebreak around AND", _good345.replace(" && ", " &&\\n "), True),
+                ("linebreak around AND", _good345.replace(" && ", " &&\n "), True),
                 ("OR masks failure", "npm run check || true && " + _suffix345, False),
                 ("semicolon masks failure", "npm run check; true && " + _suffix345, False),
                 ("pipe masks failure", "npm run check | cat && " + _suffix345, False),
