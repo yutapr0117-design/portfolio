@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 `ACD-1.0.review-readings.md` §1.180 の 2002 年の追記の前段の一次資料として置く。ACD は最も狭い案の下でも当たらないことの記録である。
 
+Nelson 氏には「第11項」を追加して使用制限の例外を列挙する提案があり、その中に特許訴訟時の使用権停止があった。ACD の不終了条項を説明するときは、当時の提案と当該ライセンスに実在する条件を分けて示せる。 [公開記録の該当発言](../../../../LICENSES/rounds/2002-08-license-discuss-osd-use-clause-observed.txt#L18-L22) · [ACD-1.4 §10.4](../../../../LICENSES/ACD-1.4.txt#L487)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-12 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。どの通も引用を含めて全文を置いた。
