@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 `ACD-1.0.review-readings.md` §1.205 の一次資料として置く。法律家のレビュー（B1）と、新しい文を示す費用（B13）に当たる。
 
+Perens 氏は、提出案の選択肢によって実質的に三種類のライセンスになり、名称から権利を判定できないと指摘した。ACD の献呈・許諾・不行使については、受け手がどれかを選ばない場合にもどれが働くのかを本文に照らして答えられる。 [公開記録の該当発言](../../../../LICENSES/rounds/2026-01-license-discuss-project-tick-attorney-observed.txt#L29-L29) · [ACD-1.4 §2.4](../../../../LICENSES/ACD-1.4.txt#L154)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。引用を含めて全文を置いた。
