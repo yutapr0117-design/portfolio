@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 ---
 
@@ -18,6 +18,8 @@ canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 ## How (usage)
 
 本体の各問いの、移した段の位置に 1 行の指しが在る。見出しは「Question N: the law side」で、番号の後に点を付けない（`_lib_dossier` が本体の「## N.」を問いの数として数えるため）。引用と判例の照合（470b・470c・506）は `QUESTIONS-FOR-COUNSEL*.md` の家族として読む（d7 の PR 4496）。
+
+問い 1 の法の材料に L131-6 の公式条文の全文照合を記録した（2026-12-01）。新技術に限る説明を避け、非独占の公衆向け許諾への適用は問い 1(m) に残す。
 
 ## Constraints
 

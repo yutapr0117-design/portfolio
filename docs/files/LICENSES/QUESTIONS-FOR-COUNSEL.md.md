@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.jurisdictions.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---
 
@@ -27,6 +27,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 引用と問いの前提は 1.4 の本文に当てる。リストへ投稿された 1.0 は §1 と §15 以降の
 番号が違うので、その旨と対応表の所在を冒頭に書いた。各問の根拠はドシエの既存の分析
 （`jurisdictions.md`・`against.md`・errata）を指し、新しい法的主張はしていない。
+
+問い 1(m) は、L131-2・L131-3 の方式に加えて、L131-6 の未予見・未予定の利用形態の範囲を問う。§4.2 の包括的な語と明示要件、無償許諾と利益参加の関係を分け、法源の本文は LAW 分冊に置く（2026-12-01）。
 
 ## Constraints
 
