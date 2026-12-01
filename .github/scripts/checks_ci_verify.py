@@ -544,6 +544,7 @@ def run(ctx):
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["find_quote_retractions.py", "--self-test-sources"], r"source-self-test: [1-9]\d* passed"),
         (["measure_clause_overlap.py", "--min-self-test"], r"minimum words self-test: [1-9]\d* passed"),
+        (["measure_clause_overlap.py", "--input-self-test"], r"overlap input self-test: [1-9]\d* passed"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),
         (["census_license_review_archive.py", "--self-test-corpus"], r"self-test: [1-9]\d* passed"),
         (["find_quote_retractions.py", "--self-test-subject"], r"subject self-test: [1-9]\d* passed"),
