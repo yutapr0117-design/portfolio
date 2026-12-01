@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_draft_counts.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/checks_license_draft.py (Check 468n / 468s / 定義語) / .github/scripts/checks_license_self_reporting.py (Check 460 (x))
 ---
 
@@ -33,6 +33,8 @@ uses, bad = defined_term_uses(cur_clauses)
 
 ## Constraints
 
+- 外向きの語数は、登録された「N.M 草案は」「確定した ACD-N.M は」「ACD-N.M has」の各出現を位置順に読み、次の名乗りを越えない。同じ行の別版の語数を借りず、同じ版が再登場しても個別に照合する。
+- 各範囲では最初の日付つき追記より後の通常の数を歴史として除く。「条文では N 語長いまま」は現在形のため、その版の範囲では日付の後も読む。最初の名乗りより前の修飾句は従来どおり最初の版へ当てる。任意の散文の指示関係や、未登録の名乗りを解釈するものではない。
 - 読めないもの（区間・申告・GPL-3.0 の行・定義）は 0 にせず誤りの文にする。無いと黙る gate にしない。
 - 460 (x) は英語の "N words from the title to *END OF TERMS*" を読まない。それは 498 (j) が CHANGELIST では ADVISORY と決めた「1.0 から何が変わったか」の下書きである。
 - 468n は箇条が「変更」ごとに語を数える前提に立つ。条ごとの 1 対 1 照合はしない。
@@ -41,6 +43,7 @@ uses, bad = defined_term_uses(cur_clauses)
 
 - 関数の誤りの文の頭（`468n (箇条ごと)`・`468s`・`(x)`・`468 (定義語)`）は mutation の帰属に使われる。変えるなら mutation の名前と合わせる。
 - 460 (x) の誤りは呼び出し側で `# (x)` の直後に append する。Check 469 (a) と 479c はその組を数える。
+- Check 489 は `length_claim_scope_selftest()` の 20 条件を実行する。合成の 3 本文に対し、同一行の版の順序・反復・日本語と英語・草案と凍結版・日付の境界・「長いまま」を実 reader / writer で照合する。
 
 ## Audience-specific notes
 
