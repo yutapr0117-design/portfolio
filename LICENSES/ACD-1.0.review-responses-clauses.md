@@ -618,8 +618,7 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 >   Dedicator's patent claims, and §5.2 still has the Dedicator forgo technological measures (in 1.4,
 >   forgo asserting them) and collateral terms (in 1.4 with the exceptions §5.2(b) names), where no copyright subsists — errata E37; the 1.3 text reads "adds nothing to
 >   Your existing freedom as to that right".)*
-> - **Where a right subsists, or is later held to subsist**, Sections 3 to 8 and Section 12 apply
->   to it in full.
+> - **Where a right subsists, or is later held to subsist**, §9.2 applies the Dedication if the right falls within its reach. Identify the right and its holder under §2.7, then use the provision that addresses it. Later recognition of a third party’s right does not supply the Dedicator with authority to grant it.
 > - **§9.3** removes the question from the user's path entirely: You "are not required to
 >   determine which parts of the Work are Machine-Generated Material", and no permission depends
 >   on that question "or on how any jurisdiction answers it, or on whether the answer changes."
