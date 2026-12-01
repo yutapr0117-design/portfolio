@@ -646,7 +646,7 @@ def _check_frozen_licence(base):
 
 
 def _check_dossier_reachable(base):
-    """**審査者が実際に辿る 40 数ファイルが、公開面から取得できるか。**
+    """**審査者が実際に辿る資料が、作業ツリーと同じbytesで配信されているか。**
 
     `LICENSES/README.md` は索引であり、Check 459 が「`LICENSES/*.md` がすべてそこから到達できる」
     ことを BLOCKING で強制している。**ただし Check 459 が見ているのはリポジトリ内の相対リンク
@@ -660,6 +660,10 @@ def _check_dossier_reachable(base):
 
     対象は `git ls-files LICENSES` から**導出**する。ハードコードすると、
     2026-09-09 に 3 ファイル増えたときのように、追加のたびに黙って射程から外れる。
+
+    2026-12-01: 到達性だけでは、訂正前の資料・HTMLのエラー画面・空の200応答も成功した。
+    既に取得しているbytesをローカルと照合する。凍結正文は前段でFREEZE-DATAとも照合する。
+    不一致は配信の観測結果であり、ローカルの正本を古い公開内容へ戻す根拠にしない。
     """
     try:
         out = [p for p in subprocess.run(["git", "ls-files", "-z", "LICENSES"], cwd=ROOT,
@@ -678,7 +682,10 @@ def _check_dossier_reachable(base):
         try:
             # 非 ASCII のパス (rounds/ の日本語名 3 件) は percent-encode しないと urllib が
             # UnicodeEncodeError を投げる。`-z` で正しい名前を得た後の、もう一段の落とし穴。
-            _fetch_bytes(base + quote(rel))
+            expected = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+            actual = hashlib.sha256(_fetch_bytes(base + quote(rel))).hexdigest()
+            if actual != expected:
+                bad.append(f"{rel} (sha256 不一致: repository={expected[:16]}… served={actual[:16]}…)")
         except Exception as e:  # noqa: BLE001
             # HTTP ステータスを残す: 2026-09-21 の赤では型名 (HTTPError) しか出ず、
             # 404 (配信されていない) と 429/5xx (一過性) を区別できなかった。
@@ -686,13 +693,12 @@ def _check_dossier_reachable(base):
 
     if bad:
         for b in bad:
-            print(f"::error::ドシエのファイルが公開面から取得できない — {b}", flush=True)
-        print("::error::`LICENSES/README.md` は審査者向けの索引であり、Check 459 は"
-              "**リポジトリ内の**到達性しか見ない。公開面で 404 になると、"
-              "審査者にとっては存在しないのと同じである", flush=True)
+            print(f"::error::ドシエの配信をリポジトリと照合できない — {b}", flush=True)
+        print("::error::審査者が読む公開資料には、到達性に加えて内容の一致が必要。"
+              "配信やキャッシュを確認し、ローカルの正本を古い公開内容へ戻さない", flush=True)
         return 1
 
-    print(f"OK: ドシエ {len(out)} ファイルが公開面から取得できる")
+    print(f"OK: ドシエ {len(out)} ファイルが公開面でリポジトリのbytesと一致している")
     return 0
 
 
