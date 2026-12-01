@@ -259,7 +259,7 @@ enough is yours to judge.
 | Ambiguity *"must not have a material effect"* | As to the Work, §15.1 sends a doubtful provision to the reading that grants more to You |
 | *"grammatically and syntactically clear"* | Yours to judge. It was not drafted by a lawyer |
 | *"Every possible variation"* of its application must meet the OSD | An adopter edits no term and chooses no option; only the form of the notice varies (§10.1, §16.1) |
-| *"possible to comply with the license on submission"* | There is nothing to comply with as a recipient (§10.1; a contributor who becomes a Dedicator is bound by the covenants, and a Dedicator who includes material a contributor excluded gives the one undertaking of §2.6, to identify it) *(2026-11-27: matched to the ACD-1.4 text.)* |
+| *"possible to comply with the license on submission"* | There is nothing to comply with as a recipient (§10.1; a contributor who becomes a Dedicator is bound by the covenants, and a Dedicator who includes or causes inclusion of material submitted on other terms or excluded by §1.9 undertakes under §2.6 to identify it in a form accompanying the Work) *(2026-11-27: matched to the ACD-1.4 text.)* |
 | *"fill a gap that currently existing licenses do not fill"* | §8.4 and §8.2: see "In one screen" above |
 | *"complete license"* | One file, no outside terms incorporated, no overlay (§1.10 names Article 4(3) of Directive (EU) 2019/790 only to define a term) *(2026-11-27: matched to the ACD-1.4 text.)* |
 
