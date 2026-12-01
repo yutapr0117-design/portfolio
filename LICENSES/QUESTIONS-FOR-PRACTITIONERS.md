@@ -71,7 +71,7 @@ be one of the five. **The question:** which artefacts would you put outside all 
 there a word that would cover them without reaching things that are not artefacts of processing?
 
 **The 1.4 draft answers this part (trial T95).** The list in §1.7, §6.4 and §8.4 now ends *"output, or
-other data"*, so every artefact above that is data is named, while a physical product made from an
+other data"*, so a practitioner can ask which data resulted from Computational Use of the Work. For example, a checkpoint bundle may also carry a pre-existing configuration copied from another project. Identify which component was generated in the run and which was merely packaged alongside it. A physical product made from an
 output is left out on purpose, because §8.4 would otherwise grant a patent licence to manufacture it.
 *"artefact"* was tried first and dropped for that reason. **What remains:** is there an artefact of
 processing in your work that is neither data nor an output?
