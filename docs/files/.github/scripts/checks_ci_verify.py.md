@@ -29,7 +29,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
-- **Check 489 の草案引用**: `_lib_dossier.py --self-test-draft-quotes` の93対照を回す。468w/468a の読取り関数に凍結原文・作業中の草案それぞれの合成入力を渡し、全引用断片・順序・単語境界・原文の欠落・本文の外を根拠にしないことを確認する。468x は実CI入口で After の短い否定語・逆順・空引用を検出し、後続 Before・再改の印・削除側の正常な例を保つ13対照を含む。
+- **Check 489 の草案引用**: `_lib_dossier.py --self-test-draft-quotes` の119対照を回す。履歴側も一時 git の日付・commit 指定を実 consumer へ渡す26対照で短い条件と空の断片を確認する。468w/468a の読取り関数に凍結原文・作業中の草案それぞれの合成入力を渡し、全引用断片・順序・単語境界・原文の欠落・本文の外を根拠にしないことを確認する。468x は実CI入口で After の短い否定語・逆順・空引用を検出し、後続 Before・再改の印・削除側の正常な例を保つ13対照を含む。
 
 ## Change impact
 
