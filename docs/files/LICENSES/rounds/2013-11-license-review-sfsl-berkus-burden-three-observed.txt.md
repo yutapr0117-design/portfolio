@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-2.md` §1.253 の一次資料として置く（「論点なし」とした会話を全文で当て直して拾った）。
 
+Berkus 氏が並べたのは、オープンソース性、法的有効性、必要性の三つで、多数の類似ライセンスを生む問題はまだ議論していないと続く。計算利用を明記した理由を示す実例が、三つのどの問いに答えるかを切り分けられる。 [公開記録の該当発言](../../../../LICENSES/rounds/2013-11-license-review-sfsl-berkus-burden-three-observed.txt#L33-L39) · [ACD-1.4 §6.1](../../../../LICENSES/ACD-1.4.txt#L333)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-16 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
