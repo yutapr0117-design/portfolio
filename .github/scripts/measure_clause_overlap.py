@@ -36,6 +36,7 @@
     python3 .github/scripts/measure_clause_overlap.py --sync BEFORE.txt AFTER.txt   # 採る commit で直す場所
     python3 .github/scripts/measure_clause_overlap.py --it-subject DRAFT.txt   # 主語が条・文書の文の中の it / its
     python3 .github/scripts/measure_clause_overlap.py --uses DRAFT.txt Work "Computational Use"   # 定義語を使う条
+    python3 .github/scripts/measure_clause_overlap.py --self-test-reliance-wrap   # 段落内の折り返しの対照
 """
 from __future__ import annotations
 
@@ -43,6 +44,7 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+from _lib_reliance_wrap import wrapped_reliance
 
 SEP = "-" * 80
 CLAUSE_RX = re.compile(r"^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\.\s|\Z)", re.M | re.S)
@@ -383,7 +385,8 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
         rel = f.relative_to(_ROOT).as_posix()
         if _XDOC_SKIP.search(rel):
             continue
-        for ln, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        text = f.read_text(encoding="utf-8")
+        for ln, line in enumerate(text.splitlines(), 1):
             hit = None
             for g in _gram_list(line, k):
                 if g in grams:
@@ -406,6 +409,9 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
                     if m:
                         out.append((rel, ln, f"§{sec} 外した「{g}」の代名詞を解いた言い換え: 「{m.group(0)}」", line.strip()[:140]))
                         break
+        # 既存の行単位の結果は保持し、同一段落の soft wrap を越える引用だけを補う。
+        out.extend((rel, ln, kind, context) for ln, kind, context in
+                   wrapped_reliance(text, grams, k, _toks, (ln for path, ln, *_ in out if path == rel)))
     return out
 
 
@@ -734,6 +740,9 @@ def sync(before: Path, after: Path) -> int:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test-reliance-wrap"]:
+        from _lib_reliance_wrap import self_test
+        return self_test(sys.modules[__name__])
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0 if argv else 2
