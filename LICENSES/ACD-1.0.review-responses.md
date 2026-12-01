@@ -279,9 +279,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 > **English:**
 >
-> At roughly 600 lines this is long for what it does, and length is a real cost:
-> it is read less carefully, and every extra sentence is a place for an
-> inconsistency to hide. My reason for the length is that most of it is not
+> Counting complete frozen files, including their headers and blank lines, gives 597 lines for ACD-1.0 and 701 for ACD-1.4 (`wc -l LICENSES/ACD-1.0.txt LICENSES/ACD-1.4.txt`). Length increases the amount a reviewer must read; these counts do not measure comprehension. My reason for the length is that most of it is not
 > operative text but *stated reasoning* — Sections 8.3, 9.4, 11.4 and 12.4 each
 > explain why they exist, because the failure mode I was drafting against is a
 > future reader (including an automated one) drawing the wrong inference from
