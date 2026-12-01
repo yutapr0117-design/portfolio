@@ -144,6 +144,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 import json
 import re
 from _lib_dossier import against_text, counsel_question_count_misses, errata_text, is_against, triage_identity_misses, counted_claim_misses  # register (against) の file の一覧は 1 か所
+from _lib_errata_closure import closure_matches
 from _lib_draft_counts import draft_length_claims  # face (x) の本体
 import sys
 from types import SimpleNamespace  # noqa: F401  (ctx の型を読者に示すためだけの import)
@@ -588,7 +589,7 @@ def run(ctx):
                     if _mr460v:
                         # 状態は第 4 列 (後継版が何をしたか) と第 5 列 (重大度) に書かれる
                         _st460v = " ".join(c for c in _ln460v.strip().strip("|").split("|")[3:])
-                        if re.search(r"で閉じた|[Cc]losed in (?:the )?(?:frozen )?1\.\d", _st460v):
+                        if closure_matches(r"で閉じた|[Cc]losed in (?:the )?(?:frozen )?1\.\d", _st460v):
                             _cls460v.add(_mr460v.group(1))
                 if len(_lst460v) != len(set(_lst460v)):
                     _bad460.append("(v) errata.md 冒頭の閉じた番号一覧に重複がある")

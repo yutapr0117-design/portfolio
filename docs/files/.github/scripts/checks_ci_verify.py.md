@@ -145,6 +145,8 @@ Check 489 は `measure_law_coverage.law_withdrawal_selftest_errors()` で、取�
 道具の自己検査には `measure_legal_uncertainty.py --self-test-submission` を含む。現在の提出版の台帳だけを壊した対照で Check 472q が拒否し、他版の破損と未解決の試作を対象の取り違えで拒否しないことを確認する。
 
 - Check 489 は `_lib_clause_similarity.py --self-test` で、実際の凍結条本文の小変更と大変更・同一・閾値の対照を実行する。
+Check 489 は `_lib_errata_closure.py --self-test` を実行し、終了コード 0 と専用の成功表示を要求する。印の否定・肯定・別文の否定・複数版の順序、実集計・STATUS・SELF-AUDIT・数値同期・Check 460(v)／468e／468i の旧判定対照を含む。旧版の checkout を実行する試験ではなく、修正版 consumer に旧来の `re.finditer` 判定を注入して比べる。一時資料への書き込みだけを行い、現行の正文・台帳・凍結状態を変更しない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
