@@ -29,6 +29,8 @@ Check 472p は `submission_gate.canonical_attachment_row` で欄の一意性と�
 - `message_version_claims` が材料の版を読み、`message_version_selftest_errors()` の12対照を Check 489 が実行する。正式な提出材料は書き換えない。
 
 - 番号の inventory は Check 472 の本体（`checks_license_submission.py`）が持つ。ここは下位部だけ。
+- 472p は digest の先頭値だけでなく、shell の終了コード・stderr・stdin の digest 1 行を照合する。期待する hash を出してから失敗した実行は、添付の確認済みとして扱わない。
+- 完了状態の判定は 472c と `_lib_review_commands.py` を共有し、同じ Check から doctest を実行する。欄の対象選択と、利用可能な hash 道具への従来の代替は維持する。
 
 ## Change impact
 
