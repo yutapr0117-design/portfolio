@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4-CHANGELIST.md
 ---
 
@@ -23,6 +23,8 @@ canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARI
 
 - 規則は 1 冊目（`ACD-1.4-CLARITY-TRIAL.md`）の冒頭に従う。
 - 節番号は 2 冊目の続きで、重ならない。
+
+2026-12-01 に AI（ChatGPT）が BGB 276 条 3 項・278 条・309 条 7 号の公式原文を照合し、T82（§15.22）と §18.5 の免責の説明を訂正した。276 条 3 項の事前免除禁止を債務者自身の故意と、278 条が同項を適用しない第三者の帰責に分ける。約款の規制は別に残り、法人の機関の帰属や ACD の免責が有効かは認定しない。過去の試作の採択を変更するものでも、オーナー・弁護士による確認の記録でもない。
 
 ## Change impact
 

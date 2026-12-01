@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -32,6 +32,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 - **非規範。** 法的助言ではない。
 - **弁護士の確認を経ていない**（`READY-TO-SUBMIT.md`「残る弱点」1 と一貫）。
 - 本書を根拠に `ACD-1.0.txt` を編集してはならない（Check 453）。
+
+2026-12-01 に AI（ChatGPT）が BGB 276 条 3 項・278 条・309 条 7 号の公式原文を照合し、§3 の「故意」を行為者によらず一括していた説明を訂正した。債務者自身の故意に関する事前免除禁止と、278 条がその規定を適用しない第三者の帰責を分ける。約款の規制・法人の機関などの帰属・ACD の具体的な免責の効力は別の問いで、278 条から免責の一般的な有効性を導かない。これは AI による条文照合で、オーナーまたは弁護士の検討完了を意味しない。
 
 ## Change impact
 
