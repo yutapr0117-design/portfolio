@@ -83,6 +83,8 @@ cacheの判定日は、明示 `today` が無ければ取得側 `fetch_osi_watch.
 裏面は旧版の散文をfile名だけ替えて複製せず、_lib_freeze_companionsが確定版・前版・次版・日付から役割別に作る。確定本文・記述子・XMLと次版の3資料に加え、pointerへ変わった旧草案・旧英文一覧と確定した変更記録の説明も合わせる。旧英文一覧が無ければその裏面は作らない。
 段6cの写しの鮮度は、取得日の下限だけでなく判定日以下であることも要求する。未来のmtimeを持つ写しは取得環境の時計を確認して取り直すよう診断し、古い写しが将来の日付で長く通り続けることを防ぐ。今月の3日窓・先月の月末後の取得・月初の猶予は維持する。`archive_cache_date_selftest_errors` は合成cacheの7条件を既存 Check 498(h2) から対照し、実際の取得や資料の変更は行わない。
 
+- root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
+
 - **判断はしない。** 文を読む書き換え（Check 444m）と、`measure_descriptor_carryover.py` が出す条の読み直しは人が行う。
 - 新版は既存の凍結版より新しく、本文・記述子・XML・次版の草案・変更一覧・mirror の出力先が未使用である必要がある。実ファイルが消えていても FREEZE-DATA に固定済みの出力は拒否する。既存の出力、ディレクトリ、壊れた symlink も上書きしない。
 - FREEZE-DATA は閉じた表が1つで、空でなく、行の形式・パスの一意性・既存ファイルの全文 SHA が一致する必要がある。新版の pin は確認した表の中へ追記する。

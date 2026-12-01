@@ -18,6 +18,7 @@ Check 479e (作業中の版の名を mutation に直書きしない) が持つ�
     python3 .github/scripts/rehearse_version_freeze.py
 """
 from __future__ import annotations
+from _lib_applied_license import applied_acd_match
 
 import ast
 import datetime
@@ -210,7 +211,7 @@ def rehearsal_clock_selftest_errors() -> list[str]:
         (tree / "LICENSES").mkdir()
         header = "Synthetic draft\n  Changes in this draft\n    * Synthetic change\n\n"
         (tree / "LICENSES/ACD-9.9-DRAFT.txt").write_text(header + "-" * 80 + "\nSynthetic body\n", encoding="utf-8")
-        (tree / "LICENSE").write_text("SPDX-License-Identifier: ACD-9.8\nthis repository applied ACD-9.8\n", encoding="utf-8")
+        (tree / "LICENSE").write_text("SPDX-License-Identifier: LicenseRef-ACD-9.8\nthis repository applied ACD-9.8\n", encoding="utf-8")
         (tree / "llms-full.txt").write_text("this repository applied ACD-9.8\n", encoding="utf-8")
         (tree / "LICENSES/ACD-9.9-CHANGELIST.md").write_text(
             "## 付録: 確定時点の草案ヘッダ（逐語）\n\n```\n" + header.rstrip() + "\n```\n", encoding="utf-8")
@@ -331,7 +332,7 @@ def rehearse(tree: Path) -> list[str]:
     if len(drafts) != 1:
         return [f"予行の tree の作業中の草案が 1 つに定まらない: {[p.name for p in drafts]}"]
     version = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", drafts[0].name)
-    applied_match = re.search(r"^SPDX-License-Identifier: (\S+)$", (tree / "LICENSE").read_text(encoding="utf-8"), re.M)
+    applied_match = applied_acd_match((tree / "LICENSE").read_text(encoding="utf-8"))
     if not version or not applied_match:
         return ["予行の tree から確定前の草案版または適用版を読めない"]
     ver, applied = version.group(1), applied_match.group(1)
@@ -434,7 +435,7 @@ def rehearsal_tree_selftest_errors() -> list[str]:
             for root, version, applied in ((caller, caller_version, caller_applied), (target, "9.9", "ACD-9.8")):
                 (root / "LICENSES").mkdir(parents=True)
                 (root / "LICENSES" / f"ACD-{version}-DRAFT.txt").write_text(header + "-" * 80 + "\nSynthetic body\n", encoding="utf-8")
-                (root / "LICENSE").write_text(f"SPDX-License-Identifier: {applied}\n", encoding="utf-8")
+                (root / "LICENSE").write_text(f"SPDX-License-Identifier: LicenseRef-{applied}\n", encoding="utf-8")
             (target / "LICENSES/ACD-9.9-CHANGELIST.md").write_text(
                 "## 付録: 確定時点の草案ヘッダ（逐語）\n\n```\n" + header.rstrip() + "\n```\n", encoding="utf-8")
             (target / "LICENSES/CHANGES-ACD-9.10.txt").write_text("Synthetic next list\n", encoding="utf-8")
@@ -451,7 +452,7 @@ def rehearsal_tree_selftest_errors() -> list[str]:
                 result = rehearse(target)
             if result:
                 errors.append(f"rehearsal copied tree {caller_version}: {result}")
-            if (caller / "LICENSE").read_text(encoding="utf-8") != f"SPDX-License-Identifier: {caller_applied}\n":
+            if (caller / "LICENSE").read_text(encoding="utf-8") != f"SPDX-License-Identifier: LicenseRef-{caller_applied}\n":
                 errors.append("rehearsal changed the caller")
     return errors
 

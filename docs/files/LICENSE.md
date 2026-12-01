@@ -39,7 +39,7 @@ Reserved を宣言していた。今回の変更はこの齟齬を自由の側�
 ## How (usage)
 
 GitHub の UI、npm 等の license metadata scanner、および AI クローラが読む。
-冒頭の `SPDX-License-Identifier:` 行が機械可読の入口。
+冒頭の `SPDX-License-Identifier:` 行が機械可読の入口。未登録版は `LicenseRef-ACD-N.M` とし、現在の1.4は `LicenseRef-ACD-1.4` と書く。`ACD-N.M` は本文の版・ファイル名のキーであり、SPDX License List の掲載済み短縮IDだとは扱わない。
 
 利用者側の要約: **Dedicator が与えられる権利の範囲で、Work の利用に承諾や帰属表示を要しない**。学習も許される。
 Dedicator 自身の約束と、ライセンス本文という文書の頒布規則は、受領者の許諾に付く条件とは分ける。
@@ -49,7 +49,7 @@ Dedicator 自身の約束と、ライセンス本文という文書の頒布規�
 - **Check 88 (BLOCKING)**: Copyright + entity name + canonical URL + Organization を含むこと。
   **出自の記録と権利の法的状態は別**なので "Origin" 節に記載する。献呈が効かない法域でも許諾は独立して与えられるため、権利がすべて消えたと断定しない。
 - **Check 441e (BLOCKING)**: 適用する版の識別子と全文ファイルの path を実際に参照し、
-  その版が凍結済みであること（**存在 ≠ 配線**）。
+  その版が凍結済みであること（**存在 ≠ 配線**）。一意な完全形の `LicenseRef-ACD-N.M` tag から版を読む。
 - **Check 441a–d (BLOCKING)**: 全文の側の構造整合。
 
 ## Change impact

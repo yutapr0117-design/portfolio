@@ -53,6 +53,11 @@ Check 472b の過去版の明示は、`§ 1.3` や `Sections 1.2 and 1.3` の条
 
 Check 472q は frontmatter の版とともに、`SUBMISSION-TARGET` が指す版の `UNIQUE-READING` の行の語法・根拠の記載形式を検証する。新しい草案がある場合も現申請版の台帳を読み、欠落・空の §19・必須の `根拠:` の欠損・分類ごとの根拠の記載不足を止める。法的根拠の意味や正しさの判定、草案の計測件数や未解決項目の変更をする処理ではない。
 
+- Check 463 / 463b の材料表では、必須項目に対応する行を一つにする。同じ答えを含む重複も、空欄を含む重複も、読み手にどの行を使わせるか曖昧になるので停止する。和文の行は辞書へ畳まずに保持し、既存の項目の照合条件で数える。任意の別項目や gap (a)/(b)/(c) の補足行を一律に禁止しない。
+- `requirement_row_failures()` の8対照を毎回実行する。既存の行の有無・事実欄の条件と分けて一意性を確かめ、事実の正しさや法的レビューの質を認定しない。
+
+- root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
+
 - **`# ── N.` の section header と docstring inventory の bijection は Check 45 が強制する。**
   片方だけ動かすと RED
 - **番号は動かさない。** 他文書が `Check 463` のように番号で参照しており、

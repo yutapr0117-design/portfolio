@@ -68,6 +68,8 @@ Check 415        →  **生成器と独立に** workflow を直接 parse し、P
 
 次版の草案で閉じた errata の数は、既存の行形式と閉鎖印を `_lib_errata_closure.closure_matches` で照合して導く。定型の否定が直接付いた印を閉鎖件数へ加えない。STATUS の生成試験は一時ツリーだけを入力にして、閉鎖 3 件という旧判定が肯定 1 件・未閉鎖 2 件へ戻ることを照合する。任意の文章の時制や再開状態までは判断しない。
 
+- root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
+
 - **Python 3.10+ guard** 必須（Check 104。npm から呼ばれる .github/scripts/*.py の規律）
 - **決定論的**であること（timestamp 等の volatile 値を出力に含めない＝Check 121 が安定）
 - **Check 10**: py 構文妥当 / **Check 108**: docs/files mirror bijection（本ファイルがその mirror）

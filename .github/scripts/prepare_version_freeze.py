@@ -26,6 +26,7 @@ mutation が残るか (Check 479c / 479d) も確かめる。
 aio-guardian を通し、`update_aio_digests.py` を回す。
 """
 from __future__ import annotations
+from _lib_applied_license import applied_acd_match
 
 import argparse
 import datetime
@@ -707,7 +708,7 @@ def main() -> int:
     changelist = L / f"ACD-{v}-CHANGELIST.md"
     head = changelist.read_text(encoding="utf-8").rstrip("\n")
     new_descriptor = descriptor(v, prev, body, args.date)
-    old = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M).group(1)
+    old = applied_acd_match((ROOT / "LICENSE").read_text(encoding="utf-8")).group(1)
     old_date = re.search(r"frozen on (\d{4}-\d{2}-\d{2})", " ".join((L / f"{old}-DRAFT.txt").read_text(encoding="utf-8").split())).group(1)
     # 裏面は旧版の散文を複写せず、版・役割・確定日から作る (#5432)。書込みの前に作っておく (途中で止まる半端な状態を残さない)
     from _lib_freeze_companions import freeze_companions

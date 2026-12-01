@@ -124,6 +124,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 """
 import hashlib
 import re
+from _lib_applied_license import applied_acd_match
 
 from clause_ref_lint import without_clause_numbers
 
@@ -818,7 +819,7 @@ def run(ctx):
         if f"**Numbers.** Clause numbers are those of {_tg472h}," not in _om472h.read_text(encoding="utf-8"):
             _bad472h.append(f"objection-map の \"Numbers\" の基準が提出対象 {_tg472h} でない")
         _qc472h = ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL.md"
-        _lc472h = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M)
+        _lc472h = applied_acd_match((ROOT / "LICENSE").read_text(encoding="utf-8"))
         if _lc472h and f"Clause numbers are those of **{_lc472h.group(1)}**" not in _qc472h.read_text(encoding="utf-8"):
             _bad472h.append(f"QUESTIONS-FOR-COUNSEL の基準の版が適用する版 {_lc472h.group(1)} でない")
         check(

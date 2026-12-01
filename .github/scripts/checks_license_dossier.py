@@ -107,6 +107,7 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
 
 """
 import re
+from _lib_applied_license import applied_acd_match
 from _lib_dossier import AGAINST_FILES, errata_text  # register (against) の file の一覧は 1 か所
 import json
 import subprocess
@@ -420,9 +421,9 @@ def run(ctx):
                 blocking=True,
             )
         # 464b: 適用中の版を範囲に含む errata が、その版の逐条に引かれていること (ADVISORY・docstring の 464b)
-        _lm464b = re.search(r"^SPDX-License-Identifier: ACD-(\d+)\.(\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M)
-        _v464b = int(_lm464b.group(2)) if _lm464b else None
-        _cr464b = ROOT / "LICENSES" / (f"ACD-{_lm464b.group(1)}.{_lm464b.group(2)}.clause-reference.md" if _lm464b else "ACD-UNRESOLVED")
+        _lm464b = applied_acd_match((ROOT / "LICENSE").read_text(encoding="utf-8"))
+        _v464b = int(_lm464b.group(3)) if _lm464b else None
+        _cr464b = ROOT / "LICENSES" / (f"{_lm464b.group(1)}.clause-reference.md" if _lm464b else "ACD-UNRESOLVED")
 
         def _covers464b(head, v):
             if re.search(r"all versions", head, re.I) or re.search(rf"in part 1\.{v}\b", head):
@@ -435,7 +436,7 @@ def run(ctx):
             return bool(_mf and int(_mf.group(1)) <= v)
         if _v464b is None or not _cr464b.exists():
             # 適用した日に逐条の下書きが改名されていない形を名指す (2026-11-30・7e): 確定の道具は逐条を改名しない (1.4 は 2026-11-23 に手で改名した)
-            _dr464b = ROOT / "LICENSES" / (f"ACD-{_lm464b.group(1)}.{_lm464b.group(2)}-CLAUSE-REFERENCE-DRAFT.md" if _lm464b else "ACD-UNRESOLVED")
+            _dr464b = ROOT / "LICENSES" / (f"{_lm464b.group(1)}-CLAUSE-REFERENCE-DRAFT.md" if _lm464b else "ACD-UNRESOLVED")
             check(False, "", f"Check 464b (ADVISORY): 適用中の版の逐条 {_cr464b.name} が見つからない (LICENSE の SPDX-License-Identifier から導いた)"
                   + (f" —— 下書き {_dr464b.name} が在る。適用の日に {_cr464b.name} へ改名する (1.4 は 2026-11-23 に改名した)" if _dr464b.exists()
                      else " —— 確定・改名したなら導き方を直す (黙って skip しない)"), blocking=False)
