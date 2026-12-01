@@ -13,6 +13,7 @@ canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 / LICENSES/CLAUSE-MAP-1.4-1.
 
 - 曖昧な番号とは、版をまたいで別の条を指す番号のことである。`ACD-1.1-CHANGELIST.md` §0.5 と、いまの草案を行き先に持つ `CLAUSE-MAP-*-<草案の版>.tsv` から、移動・分割・削除・追加された番号を導く。1.5 の総替えも含め、過去の 12 個に固定しない。
 - 読むのは `--since`（既定 origin/main）からの差分で足した行だけ。
+- `§` と英語の `Section` / `Sections` を同じ候補として読む。列の後方と範囲の中間も、既存の `referenced_clauses` が返す番号から取り出す。同じ行で同じ番号を繰り返しても候補は1件。小数部・英字接尾を途中まで読まず、裸の版番号や比率は参照としない。
 - 同じ段落か同じ表の行に版の名乗り（1.0 / ACD-1.4 / 1.4 草案 / 1.4 draft など）があれば、名乗ったとみなす。`§1.3` や `Sections 1.3, 1.4` 自体は版の名乗りに数えない。文末の `§15.3.` も候補に含める。
 - 各件に、その番号の 1.0 の条の頭と、いまの草案の条の頭を並べる。
 
@@ -26,10 +27,12 @@ canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md §0.5 / LICENSES/CLAUSE-MAP-1.4-1.
 python3 .github/scripts/clause_ref_lint.py                  # origin/main から足した行
 python3 .github/scripts/clause_ref_lint.py --since HEAD~3
 python3 -m doctest .github/scripts/clause_ref_lint.py
+python3 .github/scripts/clause_ref_lint.py --reference-self-test
 ```
 
 ## Constraints
 
+- `--reference-self-test` は参照表記と版名判定の合成対照を実行し、失敗時は終了コード1。Check 489 はこの対照だけを回す。実際の文書に対する候補の出力は引き続きADVISORYで、法的な取り違えや外部法源の誤りを判定しない。
 - 版を名に持つ文書（`ACD-N.M-` で始まる file。CHANGELIST・試作・逐条の下書き）は、文書全体がその版の番号なので読まない。
 - rounds/ は逐語なので読まない。
 - 冒頭 40 行で「Clause numbers are those of …」/「条番号は ACD-N.M」と文書全体の版を宣言している文書（QUESTIONS-FOR-COUNSEL・QUESTIONS-FOR-PRACTITIONERS・objection-map）も読まない（30 の提案・2026-11-15。今日の差分で 10 件 → 8 件）。

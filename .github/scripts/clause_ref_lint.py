@@ -78,13 +78,34 @@ def declares_version(text: str) -> bool:
     return bool(VER.search(REFERENCES.sub(" ", text)))
 
 
-def reference_pattern(amb: set[str]):
-    """小数部や英字接尾は部分一致させず、文末の句点は許す。
+def references(text: str, amb: set[str]) -> list[str]:
+    """§ と Section の列・範囲から、曖昧な番号を1行につき各1件読む。
 
-    >>> reference_pattern({'1.3', '15.3'}).findall('§1.3. §15.3. §1.30 §15.3.1 §1.3a')
+    >>> references('§1.3. §15.3. §1.30 §15.3.1 §1.3a', {'1.3', '15.3'})
     ['1.3', '15.3']
+    >>> references('Section 1.3 applies.', {'1.3'})
+    ['1.3']
+    >>> references('Sections 1.2 and 1.3 apply.', {'1.3'})
+    ['1.3']
+    >>> references('Sections 1.2 to 1.6 apply.', {'1.3', '1.4'})
+    ['1.3', '1.4']
+    >>> references('§§1.2・1.3・1.6 apply.', {'1.3', '1.6'})
+    ['1.3', '1.6']
+    >>> references('§1.2〜1.6 apply.', {'1.3', '1.4'})
+    ['1.3', '1.4']
+    >>> references('section 1.3(a) and section 15.3 apply.', {'1.3', '15.3'})
+    ['1.3', '15.3']
+    >>> references('Section 1.30 / Section 1.3.1 / Section 1.3a', {'1.3'})
+    []
+    >>> references('Version 1.3. The ratio is 15.3.', {'1.3', '15.3'})
+    []
     """
-    return re.compile(r"§\s*(%s)(?![\dA-Za-z]|\.\d)" % "|".join(re.escape(a) for a in sorted(amb, key=len, reverse=True)))
+    from moved_clauses import referenced_clauses
+    normalized = re.sub(r"\bsections?\b", "Sections", text, flags=re.I)
+    normalized = re.sub(r"§+", "Sections ", normalized)
+    normalized = re.sub(r"[、・/]", ", ", normalized).replace("&", " and ")
+    normalized = re.sub(r"[~〜～]", " to ", normalized)
+    return sorted(referenced_clauses(normalized, amb), key=lambda x: tuple(map(int, x.split('.'))))
 
 
 def heads(ver_text: str) -> dict[str, str]:
@@ -122,6 +143,11 @@ def block(lines: list[str], i: int) -> str:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--reference-self-test"]:
+        import doctest
+        tested = doctest.testmod()
+        print(f"reference-self-test: {tested.attempted - tested.failed} passed, {tested.failed} failed")
+        return 1 if tested.failed else 0
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
@@ -132,7 +158,6 @@ def main(argv: list[str]) -> int:
     hd = heads(drafts[0].read_text(encoding="utf-8")) if drafts else {}
     dv = drafts[0].name.split("-")[1] if drafts else "?"
     amb = ambiguous(dv if drafts else None)
-    rx = reference_pattern(amb)
     hits = 0
     cache: dict[str, list[str]] = {}
     declared = re.compile(r"Clause numbers are those of|条番号は\s*(?:ACD-)?\d")
@@ -143,11 +168,11 @@ def main(argv: list[str]) -> int:
         if any(declared.search(x) for x in lines[:40]):
             continue
         line = lines[ln - 1]
-        if not rx.search(line) or declares_version(block(lines, ln - 1)):
+        found = references(line, amb)
+        if not found or declares_version(block(lines, ln - 1)):
             continue
-        for m in rx.finditer(line):
+        for k in found:
             hits += 1
-            k = m.group(1)
             print(f"{f}:{ln}  §{k} (同じ段落・表の行に版の名乗りが無い)")
             print(f"    1.0 §{k}: {h10.get(k, '(1.0 に無い)')}")
             print(f"    {dv} §{k}: {hd.get(k, f'({dv} に無い)')}")
