@@ -454,6 +454,8 @@ are unchanged. Those are Checks 444, 460 and 453 respectively; `npm run verify` 
 
 ## Map of the supporting documents, and which language each is actually in
 
+The complete file index, including continuation documents, is [`README.md`](README.md).
+
 **Measured, not assumed** (2026-09-05, by counting Japanese vs Latin characters). The earlier
 version of this page called all of these "the Japanese documents", which was wrong for four of
 them and would have sent a reviewer away from material they can read.
