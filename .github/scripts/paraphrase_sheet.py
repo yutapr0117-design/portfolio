@@ -54,7 +54,7 @@ OWN_VERSION = {"docs/architecture/acd-license-rationale.md": "1.0",
 NUM = r"\d{1,2}(?:\.\d{1,2})?(?:\([a-z]\))?(?!\.?[0-9A-Za-z]|\([A-Za-z0-9])"
 LABEL = r"(?:§{1,2}\s*|\bSections?\s+|\bsections?\s+(?=\d{1,2}\.\d))"
 ATOM = r"(?:" + NUM + r"|\([a-z]\)(?![0-9A-Za-z(]))"
-REF = re.compile(LABEL + r"(" + NUM + r")((?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|/|to\b|through\b|〜|～|–|—|−|-)\s*(?:" + LABEL + r")?" + ATOM + r")*)")
+REF = re.compile(LABEL + r"(" + NUM + r")((?:\s*(?:,\s*(?:and|or)?|、|・|及び|および|and\b|or\b|/|to\b|through\b|〜|～|–|—|−|-)\s*(?:" + LABEL + r")?" + ATOM + r")*)")
 STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md(?:#[^)]*)?\)|`[^`]*\.md(?:#[^`]*)?`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
 FILE_BEFORE = re.compile(r"\.md`?\]?\)?\s*$")
 FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}|\bs\.\s?\d+\w*(?:\(\d+\))?|\d+\s*条(?:\s*\d+\s*項)?)\s*$")
