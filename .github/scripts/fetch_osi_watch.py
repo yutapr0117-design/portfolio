@@ -24,6 +24,8 @@ import time
 import urllib.error
 import urllib.request
 
+from _lib_archive_format import require_mbox
+
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"
 LIST = "https://lists.opensource.org/pipermail/license-{}_lists.opensource.org/{}.txt"
 JST = datetime.timezone(datetime.timedelta(hours=9))
@@ -181,6 +183,8 @@ def main() -> int:
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
                 data = r.read()
+            if re.fullmatch(r"license-(?:review|discuss)_\d{4}-[A-Za-z]+\.txt", name):
+                require_mbox(data, url)  # 日次写し・census cache・baseline の置換より先
             (day / name).write_bytes(data)
             current[name] = summarize(name, data)
             fetched.add(name)

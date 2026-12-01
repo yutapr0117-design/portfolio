@@ -73,6 +73,8 @@ import tempfile
 import urllib.request
 from _lib_mbox_envelope import ENVELOPE
 
+from _lib_archive_format import require_mbox
+
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 MONTHS = ["January", "February", "March", "April", "May", "June",
@@ -546,6 +548,7 @@ def fetch(months, limit=None):
                     data = response.read()
                 if not data.strip():
                     continue  # 空の応答で、既存の不完全な cache さえ消さない
+                require_mbox(data, url)  # HTTP 200 のエラー文を取得済み月として残さない
                 with tempfile.NamedTemporaryFile(dir=CACHE, delete=False) as target:
                     staged = target.name
                     target.write(data)

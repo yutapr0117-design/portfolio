@@ -150,4 +150,5 @@ def tools489(draft_version: str) -> tuple:
         (["measure_list_verbosity.py", "--self-test-voices"], r"self-test-voices: 9/9 passed"),
         (["prepare_gate_reading.py", "--argument-self-test"], r"argument-self-test: 28/28 passed"),
         (["_selftest_writer_arguments.py", "--self-test"], r"writer argument self-test: 64 / 64 passed"),
+        (["_lib_archive_format.py", "--self-test"], r"archive-input self-test: 36/36 passed"),
     )

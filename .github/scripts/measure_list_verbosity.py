@@ -47,6 +47,8 @@ import urllib.request
 
 from census_decision_statements import own_text
 
+from _lib_archive_format import require_mbox
+
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 CACHE = os.environ.get("LIST_CACHE", "/tmp/arc2")
@@ -99,7 +101,9 @@ def fetch(months):
                 continue
             req = urllib.request.Request(URL.format(lst, mon), headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=60) as r:
-                blob = r.read().decode("utf-8", "replace")
+                data = r.read()
+                require_mbox(data, URL.format(lst, mon))
+                blob = data.decode("utf-8", "replace")
             with open(path, "w", encoding="utf-8") as out:
                 out.write(blob)
             print("fetched", lst, mon, file=sys.stderr)
