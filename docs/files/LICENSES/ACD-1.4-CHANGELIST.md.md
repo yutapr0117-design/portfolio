@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-CHANGELIST.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人, 後任 AI
-last-updated: 2026-11-03
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.errata.md
 ---
 
@@ -18,6 +18,8 @@ ACD-1.4 で変えるものの集約点。変更と持ち越しの中身は、こ
 ## How
 
 変更 1 件ごとに 1 行。条文の選択も AI が決め、理由と逆側を書く。
+
+2026-12-01 の T124 の理由の追補は、EU 情報社会指令の対象とプログラムの特則を区別する。過去の採用の記録を保存したまま、EU 全体に同じ効果があるという読みを退ける。
 
 ## Constraints
 

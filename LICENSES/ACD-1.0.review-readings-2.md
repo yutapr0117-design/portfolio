@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-2.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.against.md
 ---
@@ -892,24 +892,28 @@ census の unquoted-decider（候補の外の会話の、ドシエが 1 文も�
 
 **反映**: 50・1c（§8.4 の feature —— §1.267 の種に §271(a) の根を足す・UNIQUE-READING §19.3）、30（`jurisdictions.md` の §203 の表の §4 の行に §203(b)(1) の残るもの、§204(a) の書面の要件が掛からないこと）。
 
-## 1.269 回避と管理情報の法の授権の置き場所 —— 米国は回避の定義（17 U.S.C. §1201(a)(3)(A)）に、EU は技術的手段の定義（指令 2001/29/EC 6 条 3 項）に置く。T124 の範囲の句が下流の頒布者の手段を外しても、EU では手段の地位を 6 条 3 項が決める（2026-11-19）
+## 1.269 回避と管理情報の法の授権の置き場所 —— 米国と EU 情報社会指令の比較。プログラムの特則を分けて読む（2026-11-19・2026-12-01 適用範囲を訂正）
 
 オーナーの提案（2026-11-19・関連法令の一次資料を 5 人で分担して読む）の portfolio-2f の受け持ち（米国と EU）。T124（§5.2(a) に回避の授権と力の放棄を足す試作・§19.2 の行）の法源として、17 U.S.C. §1202・§1203 と指令 2001/29/EC 6 条・7 条を取った（`rounds/2026-11-19-us-17-usc-1202-1203-snapshot.txt`・`rounds/2026-11-19-eu-infosoc-2001-29-art-6-7-snapshot.txt`。EU の文は legislation.gov.uk の英国保持版で、EU の採択時の文は道具が読めなかった。6 条の 3 つの文字列は 2 度目の取得で確かめた）。§1201 は portfolio-9b の写し（`rounds/2026-11-19-us-17-usc-203-1201-snapshot.txt`）。
 
 | 法源 | 授権がどこに在るか | T124 と 1.4 草案への当て |
 | :-- | :-- | :-- |
 | 17 U.S.C. §1201(a)(3)(A) *"without the authority of the copyright owner"*、(a)(3)(B) *"with the authority of the copyright owner"* | **回避の定義**と、手段が「実効的に管理する」ことの定義の両方 | 受け手 B が §4.1 の licence（*"for any purpose whatsoever"*）の下で Work に掛けた手段は、(a)(3)(B) の *with the authority of the copyright owner* を満たしうるので保護される手段になりうる。そのうえで C の回避が「権限なし」かは Dedicator の授権で決まる —— **米国では T124 の範囲の句（50 の案: Dedicator が掛けた手段か、Dedicator のために掛けられた手段）が B の手段の扱いを実際に決める** |
-| 指令 2001/29/EC 6 条 3 項 *"designed to prevent or restrict acts, in respect of works or other subject-matter, which are not authorised by the rightholder"* | **手段の定義** | §4.1 は Covered Rights の全ての行為を誰にでも許すので、Work の写しに掛けた手段が妨げる行為は、Dedicator の権利については *not authorised* ではない —— その手段は、Dedicator の権利について 6 条 3 項の *technological measures* に当たらないと読める。**EU では T124 の範囲の句が B の手段を外しても、B の手段の保護は 6 条 3 項の定義の側で決まり、T124 はそれを変えない**。逆に読み (i)（§3 が効かない場合に第三者の前で回避が権限なしのまま）は、EU では §4.1 だけで既に狭い |
+| 指令 2001/29/EC 6 条 3 項（適用対象の区別は下記）*"designed to prevent or restrict acts, in respect of works or other subject-matter, which are not authorised by the rightholder"* | **手段の定義** | §4.1 は Covered Rights の全ての行為を誰にでも許すので、Work の写しに掛けた手段が妨げる行為は、Dedicator の権利については *not authorised* ではない —— その手段は、Dedicator の権利について 6 条 3 項の *technological measures* に当たらないと読める。**同項の適用対象では、T124 の範囲の句が B の手段を外しても、§4.1 の許しは 6 条 3 項の定義を読む際に関係する**。読み (i)（§3 が効かない場合に第三者の前で回避が権限なしのまま）を狭めるという推論も、この適用対象と Dedicator の権利の範囲での読みであり、EU のプログラム全般には広げない |
 | 17 U.S.C. §1202(b) *"without the authority of the copyright owner or the law"*・末尾 *"knowing … that it will induce, enable, facilitate, or conceal an infringement"*、指令 7 条 1 項 *"knowingly performing without authority"* | 管理情報の除去・改変の禁止 | `jurisdictions-sources.md` (5) の読み（§10.2 *"You need not give attribution, reproduce any notice"* が授権を与える）と整合。加えて §1202(b) は侵害を招く・隠すことの知を要し、§4.1 が全ての利用を許すので隠す侵害が無い。**新しい割れは無い**。作者の名を偽る改変は §11.3（偽の言明）の側 |
 | 17 U.S.C. §1203(a) *"Any person injured by a violation of section 1201 or 1202 may bring a civil action"* | 原告の範囲 | §19.2 の T124 の行が引く *any person injured* の出典（行の出典の欠けを埋めた） |
 
-**読み。** 授権の置き場所が米国と EU で違う。米国では「誰の手段か」と「回避が授権されたか」を T124 の語が決め、EU では §4.1 の許しが手段の定義の側に効く。T124 の範囲の句の効き目は、米国に向けた設計として説明できる。
+**2026-12-01 の適用範囲の訂正（AI（ChatGPT）による一次資料照合）**: 上の EU の行は、情報社会指令 2001/29 の 6 条が適用される対象に限る。[同指令の 1 条 2 項 (a) と前文 50](https://eur-lex.europa.eu/eli/dir/2001/29/oj?locale=en) は、コンピュータプログラムの保護の特則を維持し、プログラムに関する技術的手段の保護はソフトウェア指令が専ら扱うとする。91/250 を法典化・置換した [2009/24 の 7 条 1 項 (c)・10 条](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32009L0024) では、プログラムを保護する技術的装置の無許諾の除去・回避を容易にすることを唯一の意図した目的とする手段について、流通させる行為又は商業目的の保有への救済を加盟国に求める。6 条 3 項の定義だけから、プログラム自体に掛けられた手段の地位や回避の授権の効果は決められない。
 
-**逆側。** (1) B が Work の上に自分の権利（自分の改変の著作権、データベース権）を持つとき、その権利についての行為は B が許していないので、EU でも B の手段はその範囲で 6 条 3 項の手段に当たる。(2) 6 条 3 項の読み（許された行為を妨げる手段はその権利について手段でない）は我々の文言の読みで、EU 司法裁判所の判断（技術的手段の比例性を論じた判決）を取っていない。(3) 写しは英国保持版で、EU の採択時の文と一致するとは確かめていない。
+**複合した作品は別に読む**: [Nintendo v PC Box（C-355/12、2014-01-23）第 21〜23 段落](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62012CJ0355) は、2009/24 を特則としつつ、問題となったゲームにはプログラムだけでなく独自の創作的価値を持つ画像・音があり、その独創性を担う部分が作品全体とともに 2001/29 の制度で保護されると述べる。したがって「プログラムを含む Work は全部 6 条の外」という逆の一般化もしない。2009/24 と Nintendo 判決は EUR-Lex の HTML 本文を取得して照合した。2001/29 の ELI ページの直接取得は JavaScript の検証画面だったため、同指令 1 条 2 項 (a)・前文 50 は公式検索索引の本文と、Nintendo 判決第 4・5 段落に掲げられた文を照合した。新しい全文の写しは作っておらず、11-19 の英国保持版の保存片も変更しない。これは適用法制の区別の補正であり、各国の実装や ACD の個別の効力を確定したものではない。
 
-**この節が establish しないこと。** §4.1 の licence が米国の §1201(a)(3)(B) の *with the authority of the copyright owner* を B に与えると裁判所が読むか。EU で許された行為を妨げる手段が保護されないという読みが判例で採られているか。
+**読み。** 米国の §1201 と、適用対象に限った EU の 2001/29・6 条では授権の置き場所が違う。T124 の範囲の句を米国への対応として設計した経緯は残るが、そのことから EU の全ての Work では回避への授権が関係しないとは推論しない。
 
-**反映**: 1c・50（T124 の行の根拠に「範囲の句は米国に向けた設計、EU では 6 条 3 項が決める」を足す・`ACD-1.4-UNIQUE-READING.md` §19.2）、THIRD §18 の §5.2 の行（写しの名を結んだ）。
+**逆側。** (1) B が Work の上に自分の権利（自分の改変の著作権、データベース権）を持つとき、その権利についての行為は B が許していないので、6 条が適用される対象では B の手段がその範囲で保護されうる。(2) 6 条 3 項から ACD の許諾の効果を導くのは我々の読みである。Nintendo の第 23 段落は適用法制を区別する根拠であって、ACD の許諾の効果を判断したものではない。(3) 11-19 の写しは英国保持版で、今回の EU の法文・判決との照合も、その保存片全体の逐語の一致を検証したものではない。
+
+**この節が establish しないこと。** §4.1 の licence が米国の §1201(a)(3)(B) の *with the authority of the copyright owner* を B に与えると裁判所が読むか。EU で ACD の許諾により個別の手段が保護の対象から外れるか。
+
+**反映**: 11-19 に 1c・50 が T124 の理由へ米国と EU の比較を足した。2026-12-01 に、その比較を全てのプログラムへ広げない限定を `ACD-1.4-UNIQUE-READING.md` §19.2、THIRD の §5.2 の行と T124 の理由、1.4 CHANGELIST と保存片の説明へ反映した。T124 の採否や凍結本文は変えていない。
 
 ## 1.270 職務著作を §2.6・§1.9・§2.2 に当てた —— 米国では雇用者が著作者なので、貢献を献呈の下に入れるのは「誰の提出か」、終了権は職務著作に無い（2026-11-20）
 
