@@ -52,7 +52,7 @@ THIRD（`ACD-1.4-THIRD-CLARITY-TRIAL.md`）にあった第 19 節を 2026-11-18 
 - §3.2 | 別の読み: *"include any right to compensation, remuneration, levy, or royalty"*（T117 の前は *includes*）が、法が放棄を許さない報酬請求権（例: 集中管理の分配）まで放棄すると言い切る | 一意 | 根拠: §3.1 *"to the fullest extent permitted by the law of each jurisdiction"* が §3.2 の放棄にも掛かる（§3.2 は §3.1 の *surrender* の範囲を言う）。法が放棄を許さない分は §5.1 の約束も届かない —— 何が残るかは法の側
 - §3.3 | 別の読み: 放棄も譲渡もできない法域では、§3 が何もしないので許しが無くなる | 一意 | 根拠: §4.4 *"it is granted whether or not Section 3 is effective"*
 - §4.1 | 別の読み: *"transferable"* が、You が licence を譲ると You が許しを失う、と読ませる | 一意 | 根拠: §4.1 —— *non-exclusive* の licence は Dedicator が §1.6 の *You* の各人に与えるので、譲っても各人はそれぞれ §4.1 の下に在る（§2.3 *"To hold a permission granted here"*）
-- §4.1(b) | 別の読み: *"to exercise all Covered Rights"* が、第三者を訴える力（執行の地位）まで受け手に与える（portfolio-30） | 一意 | 根拠: §4.1 の licence は *non-exclusive* である（§4.2 の列挙は *without limitation* で §4.1 を狭めないので、この根拠にはならない）。非独占の許諾が執行の地位を与えないことは我々の読みで、法の側の問いとしては残りうる
+- §4.1(b) | 別の読み: *"to exercise all Covered Rights"* が、第三者を訴える力（執行の地位）まで受け手に与える（portfolio-30） | 法の側 | 根拠: 行き先は jurisdictions（許諾を受けた者の訴権）。§4.1 が *non-exclusive* であることだけでは、どの法域でも訴権がないと決まらない。たとえば[英国 CDPA 1988 s.101A(1)](https://www.legislation.gov.uk/ukpga/1988/48/section/101A)は、侵害行為と被許諾者の先行する許諾行為との直接の関連、権利者側が署名した書面、同条の訴権の明示付与を要件として、非独占の被許諾者にも侵害訴訟を認める。ACD の一般的な許諾文がその明示要件を満たすか、適用の方式や事実がほかの要件を満たすかは確認していない。§4.2 の列挙は *without limitation* なのでこの問いを閉じる限定にもならず、非独占という語から一意とは判定しない（2026-11-30・公式条文と照合）
 - §4.3 第 2 文 | 別の読み: *"In particular"* の後の列挙が、条件の無いことを列挙した種類に限る | 一意 | 根拠: §4.3 第 1 文 *"subject to no condition of any kind"*
 - §4.4 第 2 文 | 別の読み: *"no permission granted here"* の *here* が §4.4 だけを指す | 一意 | 根拠: §4.4 第 1 文が §4.1 の licence を受け、*here* はその licence を含む Dedication の許し —— §9.3・§12.2 の同じ型の文と揃う
 
