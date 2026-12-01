@@ -83,9 +83,7 @@ part, from the content of the Work; a feature that the Work teaches or embodies 
 result"*, and says *"That is a question of causation and not of quantity: no threshold of how much of
 the Work was used is imposed."* (ACD-1.3 gave the reason *"because such a threshold would be a condition and Section 10.1 permits none"*; the 1.4 draft replaced it with `since You could not determine whether one had been crossed` and then dropped the reason in trial T80.)
 
-**Why we doubt it.** The clause drops a quantity test, which a user cannot measure, and uses a causal
-test instead. Whether a capability of a trained model results from one document in its
-training data may be no easier to establish. **The question:** in your experience, can a model
+**Why we doubt it.** The clause uses a causal test without a quantity threshold. A builder may know how much of the Work was supplied to its own training run; a downstream user may lack that information. T80 removed the claim that users cannot determine a quantity threshold, so that claim is not a reason to prefer this test. Knowing the input quantity still does not, by itself, establish whether the particular infringing feature results from that input. **The question:** in your experience, can a model
 builder, or a court with expert help, decide that a feature results from particular training
 content? If not, does the second half (*"teaches or embodies"*) do the work on its own?
 
