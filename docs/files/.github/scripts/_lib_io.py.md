@@ -1,11 +1,17 @@
 ---
 file: .github/scripts/_lib_io.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: docs/architecture/check-repository-consistency-map.md §1
 ---
 
 # .github/scripts/_lib_io.py
+
+**2026-12-01・静的 JSON-LD の context**: `noncanonical_jsonld_contexts` は辞書・配列を辿り、
+literal `https://schema.org` 以外の局所 `@context` の位置を返す。ACD の `license` 宣言が
+入れ子の設定で無効化・再定義されるのを、語の文字列だけでは検知できないために用いる。
+Check 159 が根の context 必須条件と合わせて呼び、doctest の正負対照も実行する。
+これはリポジトリの対応形式を検査する関数で、一般の JSON-LD の妥当性判定や語彙の展開は行わない。
 
 ## What
 
