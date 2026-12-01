@@ -23,6 +23,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 with the GNU General Public License (GPL), version 2, but which also has an express patent
 grant included"*。**これは我々の理由とは違う**（我々のは公有化型 + AI/TDM）。
 
+Rosen 氏は、再配布者を許諾者にしなくても原権利者から受け手へ直接許諾できると説明した。ACD で中間配布者が別条件を付けたケースでは、次の受け手が誰からどの権利を得るかを追うための比較になる。 [公開記録の該当発言](../../../../LICENSES/rounds/2016-01-license-review-bsd-plus-patent-approval-observed-7of10.txt#L559-L559) · [ACD-1.4 §4.6](../../../../LICENSES/ACD-1.4.txt#L257)
+
 ## How
 
 `https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2016-January.txt`
