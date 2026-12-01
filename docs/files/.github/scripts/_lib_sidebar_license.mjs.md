@@ -17,9 +17,9 @@ Check 444k が使う Node の補助処理。サイトの `createComponents` を�
 
 ## How (usage)
 
-444k から標準入力で `source / href / label` の JSON を受ける。出力も JSON で、`errors` と `controls` を返す。URL と版は LICENSE から呼び出し側が導出する。単独の使い方は `node .github/scripts/_lib_sidebar_license.mjs --help`。
+444k から標準入力で `source / base / href / label` の JSON を受ける。出力も JSON で、`errors` と `controls` を返す。URL と版は LICENSE から呼び出し側が導出する。単独の使い方は `node .github/scripts/_lib_sidebar_license.mjs --help`。
 
-各モードで返された木を歩き、`a` の `rel` の独立した `license` トークン、完全一致する `href`、空白を正規化した表示文を同じ要素で確かめる。複数の license anchor がある場合は全てを照合する。16 個の固定したソース対照で旧全文部分一致と新しい実行結果を比較する。
+各モードで返された木を歩き、`a` の `rel` のASCII 大文字小文字を区別しない独立した `license` トークン、ページの基準 URL で解決して同じ正規 URL になる `href`、空白を正規化した表示文を同じ要素で確かめる。複数の license anchor がある場合は全てを照合する。21 個の固定したソース対照で旧全文部分一致と新しい実行結果を比較する。
 
 ## Constraints
 

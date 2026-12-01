@@ -1,6 +1,6 @@
 /**
  * Check 444k: inspect the trees returned by the shipped Sidebar factory.
- * stdin: {"source": "...", "href": "...", "label": "..."}; stdout: JSON.
+ * stdin: {"source": "...", "base": "...", "href": "...", "label": "..."}; stdout: JSON.
  * h records the factory's element calls. This is not a browser/CSS visibility test.
  * No network, packages, filesystem writes, or event callbacks are used.
  */
@@ -17,7 +17,8 @@ function nodes(tree) {
     if (!tree || typeof tree !== 'object') { return []; }
     return [tree, ...(tree.children ?? []).flatMap(nodes)];
 }
-async function inspect(source, href, label) {
+async function inspect(source, base, href, label) {
+    const expectedURL = new URL(href, base).href;
     const { createComponents } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
     if (typeof createComponents !== 'function') { throw new Error('createComponents export is missing'); }
     const { Sidebar } = createComponents({
@@ -31,11 +32,14 @@ async function inspect(source, href, label) {
     const problems = [];
     for (const drawer of [false, true]) {
         const surface = drawer ? 'drawer' : 'sidebar';
-        const links = nodes(Sidebar(drawer)).filter(node => node.tag === 'a' &&
-            String(node.props?.rel ?? '').split(/[\t\n\f\r ]+/).includes('license'));
+        const links = nodes(Sidebar(drawer)).filter(node => typeof node.tag === 'string' && node.tag.toLowerCase() === 'a' &&
+            String(node.props?.rel ?? '').split(/[\t\n\f\r ]+/).some(token =>
+                token.replace(/[A-Z]/g, char => char.toLowerCase()) === 'license'));
         if (!links.length) { problems.push(surface + ': no returned a[rel~=license]'); }
         for (const link of links) {
-            if (link.props?.href !== href) { problems.push(surface + ': license href differs: ' + JSON.stringify(link.props?.href)); }
+            let actualURL;
+            try { actualURL = new URL(link.props?.href, base).href; } catch { actualURL = null; }
+            if (actualURL !== expectedURL) { problems.push(surface + ': license href differs: ' + JSON.stringify(link.props?.href)); }
             const text = textOf(link).replace(/\s+/g, ' ').trim();
             if (text !== label) { problems.push(surface + ': license label differs: ' + JSON.stringify(text)); }
         }
@@ -43,7 +47,8 @@ async function inspect(source, href, label) {
     return problems;
 }
 async function controls() {
-    const href = '/portfolio/LICENSES/ACD-9.7.txt';
+    const base = 'https://example.invalid/portfolio/';
+    const href = new URL('LICENSES/ACD-9.7.txt', base).href;
     const label = 'License: ACD-9.7';
     const url = JSON.stringify(href), caption = JSON.stringify(label);
     const link = "h('a', {href: " + url + ", rel: 'license noopener noreferrer'}, " + caption + ")";
@@ -51,7 +56,12 @@ async function controls() {
     const bait = 'const unused = [' + url + ', ' + caption + '];\n';
     const cases = [
         ['current link', make('return ' + link), true, true],
+        ['uppercase anchor', make('return ' + link.replace("h('a'", "h('A'")), true, true],
+        ['root-relative href', make('return ' + link.replace(href, '/portfolio/LICENSES/ACD-9.7.txt')), true, true],
+        ['page-relative href', make('return ' + link.replace(href, 'LICENSES/ACD-9.7.txt')), false, true],
         ['rel token order', make('return ' + link.replace('license noopener noreferrer', 'noreferrer license noopener')), true, true],
+        ['uppercase rel keyword', make('return ' + link.replace('license noopener noreferrer', 'LICENSE noopener noreferrer')), true, true],
+        ['mixed-case rel keyword', make('return ' + link.replace('license noopener noreferrer', 'LiCeNsE noopener noreferrer')), true, true],
         ['text property', make("return h('a', {href: " + url + ", rel: 'license', text: " + caption + "})"), true, true],
         ['split text', make("return h('a', {href: " + url + ", rel: 'license'}, 'License: ', 'ACD-9.7')"), false, true],
         ['computed href', make("return h('a', {href: '/portfolio/' + 'LICENSES/ACD-9.7.txt', rel: 'license'}, " + caption + ")"), false, true],
@@ -70,24 +80,24 @@ async function controls() {
     const failures = [];
     for (const [name, source, oldExpected, expected] of cases) {
         // The removed 444k predicate, after comment stripping: both literals anywhere.
-        const old = source.includes(href) && source.includes(label);
+        const old = source.includes(new URL(href).pathname) && source.includes(label);
         if (old !== oldExpected) { failures.push(name + ': old predicate contrast changed'); }
-        const actual = (await inspect(source, href, label)).length === 0;
+        const actual = (await inspect(source, base, href, label)).length === 0;
         if (actual !== expected) { failures.push(name + ': returned-tree contrast failed'); }
     }
     return { count: cases.length, failures };
 }
 try {
     if (process.argv.includes('--help')) {
-        console.log('Check 444k factory output helper. Read source, href and label as one JSON object from stdin.');
+        console.log('Check 444k factory output helper. Read source, base, href and label as one JSON object from stdin.');
     } else {
         if (process.argv.length !== 2) { throw new Error('unexpected arguments'); }
         const input = JSON.parse(readFileSync(0, 'utf8'));
-        if (!input || ['source', 'href', 'label'].some(key => typeof input[key] !== 'string' || !input[key])) {
-            throw new Error('source, href and label must be nonempty strings');
+        if (!input || ['source', 'base', 'href', 'label'].some(key => typeof input[key] !== 'string' || !input[key])) {
+            throw new Error('source, base, href and label must be nonempty strings');
         }
         const tests = await controls();
-        const errors = [...tests.failures.map(f => 'self-test: ' + f), ...await inspect(input.source, input.href, input.label)];
+        const errors = [...tests.failures.map(f => 'self-test: ' + f), ...await inspect(input.source, input.base, input.href, input.label)];
         console.log(JSON.stringify({ errors, controls: tests.count }));
         process.exitCode = errors.length ? 1 : 0;
     }
