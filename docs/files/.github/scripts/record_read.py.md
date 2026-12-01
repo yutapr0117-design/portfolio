@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/record_read.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/READ-THREADS.txt (census の「読んだ」の唯一の源) / LICENSES/AS-OF.md (「未読スレッドの残り」) / LICENSES/READ-THREADS-LOG.md (読了の記録)
 ---
 
@@ -33,6 +33,11 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/record_read.py
 ```
 
 ## Constraints
+
+- census と行数同期の終了コードを確認する。正常な件数が出た後でも子処理が非0なら完了と扱わない。
+- 検出した子処理・後段I/Oの失敗では、読了一覧・候補一覧・AS-OF・LOG・行数表を元のbytesへ戻す。今回の処理で初めて作った分冊も除く。復元に失敗したpathはSTOPとして表示する。
+- これは実行中に検出した失敗への復元であり、プロセスの強制終了や同じファイルへの並行更新を保証しない。
+- `--self-test` は合成の記録と子処理で、正常、途中の失敗、dry-run、no-thread、log-onlyの10条件を検査する。実際の読了・固定・審査記録は触らない。
 
 - census を回すので、アーカイブの写しが要る（Mac の `~/osi-archive-cache`）。
 - READ-THREADS の既存の行は並べ直さない。全体を並べ直すと同じ日付の行の順が動き、試しの差分が 31 行になった。
