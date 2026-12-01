@@ -30,6 +30,7 @@
     python3 .github/scripts/list_open_items.py              # 一覧 (markdown)
     python3 .github/scripts/list_open_items.py --advisory   # ADVISORY の警告も足す
     python3 .github/scripts/list_open_items.py --self-test-trials  # 依頼と回答の分類を対照
+    python3 .github/scripts/list_open_items.py --self-test-legal-sources  # 法源の欠落が一覧へ届くか
 """
 from __future__ import annotations
 
@@ -150,12 +151,14 @@ def question_items() -> list[tuple[str, str, str, str]]:
 
 def legal_uncertainty_items() -> list[tuple[str, str, str, str]]:
     """法的解釈の不確実性の台帳から、手を打てる行 (2026-11-16・オーナーの依頼の 9b の持ち分・50 の「list_open_items の拡張」):
-    ② (語で消せる) のうち試作でまだ閉じていない第 18 節の行と、③ なのに行き先 (問い / jurisdictions / 法律家) の無い行。"""
+    ② (語で消せる) のうち試作でまだ閉じていない第 18 節の行と、③ なのに行き先 (問い / jurisdictions / 法律家) の無い行。
+    「出典あり」の法源が欠けるなど、計測器が見つけた記録の不整合も残作業へ運ぶ。"""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import measure_legal_uncertainty as mlu
-    mlu.count()
+    _counts, source_errors = mlu.count()
     out = [(x.split("（")[0], "③ の行き先なし", "問い N / jurisdictions / 法律家 のどこへ運ぶかを分類の欄に書く", "その帯の人")
            for x in mlu.NO_DEST]
+    out.extend(("§18", "法源の記録が不整合", message, "その帯の人") for message in source_errors)
     third = L / "ACD-1.4-THIRD-CLARITY-TRIAL.md"
     t = third.read_text(encoding="utf-8") if third.exists() else ""
     s18 = re.search(r"^## (?:§)?18[ .].*?(?=^## (?:§)?\d+[ .]|\Z)", t, re.M | re.S)
@@ -356,6 +359,9 @@ def main(argv: list[str]) -> int:
     if "--self-test-trials" in argv:
         _self_test_trials()
         return 0
+    if argv == ["--self-test-legal-sources"]:
+        _self_test_legal_sources()
+        return 0
     advisory = None
     if '--advisory' in argv:
         try:
@@ -370,7 +376,7 @@ def main(argv: list[str]) -> int:
               ("合成の文書 §6 の残り（読みの側）", synthesis_items()),
               ("合否の基準を書いて、まだ満たしていない register の行", pass_fail_items()),
               ("オーナーにしかできない行為", owner_items()), ("法律家と実務家への問い（未回答）", question_items()),
-              ("法的解釈の台帳で手を打てる行（§18 の ② の未着手・③ の行き先なし、§19 の開いている試作）", legal_uncertainty_items()),
+              ("法的解釈の台帳で手を打てる行（§18 の法源・② の未着手・③ の行き先なし、§19 の開いている試作）", legal_uncertainty_items()),
               ("閉じた印の無い SELF-AUDIT の 🔴 と、答えの記録の無い先に登録した反例", candidate_items())]
     if advisory is not None:
         groups.append(("ADVISORY の警告", advisory))
@@ -380,6 +386,59 @@ def main(argv: list[str]) -> int:
     for t, r in groups:
         table(t, r)
     return 0
+
+
+def _self_test_legal_sources() -> None:
+    """実 count→一覧→表を通し、参照先の欠落と正常な出典を一時資料で対照する。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    import measure_legal_uncertainty as mlu
+    import measure_law_coverage as mlc
+    from _lib_dossier import AGAINST_FILES, ERRATA_FILES
+    a, b = (f"2026-01-01-law-{x}-snapshot.txt" for x in ("a", "b"))
+    table_row = f"| §8.1 | Synthetic proposition | rounds/{a} | ② |\n"
+    line_row = f"- §8.1 | 命題: Synthetic proposition | ③ | 状態: 出典あり | 法源: rounds/{a}\n"
+    cases = [
+        ("table complete", table_row, [a], []),
+        ("table missing", table_row, [], [a]),
+        ("table partial", table_row.replace(f"rounds/{a}", f"rounds/{a}・rounds/{b}"), [a], [b]),
+        ("line complete", line_row, [a], []),
+        ("line missing", line_row, [], [a]),
+        ("line unnamed", line_row.split(" | 法源:")[0] + "\n", [], ["(空)"]),
+        ("restored", table_row, [a], []),
+    ]
+    # 無関係な一覧の供給元だけを空の対照にする。法源の読取り・検査・一覧・表示は実関数を通す。
+    empty_groups = {name: (lambda: []) for name in (
+        "errata_items", "b_items", "gate_items", "asof_items", "synthesis_items", "pass_fail_items",
+        "owner_items", "question_items", "candidate_items")}
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        lic = root / "LICENSES"
+        (lic / "rounds").mkdir(parents=True)
+        for name in (*AGAINST_FILES, *ERRATA_FILES, "ACD-OSI-BOTTLENECKS.md", "AS-OF.md",
+                     "READINGS-SYNTHESIS.md", "OSI-APPROVAL-PLAN.md", "QUESTIONS-FOR-COUNSEL.md",
+                     "QUESTIONS-FOR-PRACTITIONERS.md"):
+            (lic / name).write_text("# Synthetic record\n", encoding="utf-8")
+        (lic / "ACD-1.0.submission.md").write_text("<!-- SUBMISSION-TARGET: ACD-1.4 -->\n", encoding="utf-8")
+        with patch.multiple(sys.modules[__name__], ROOT=root, L=lic, register_items=lambda: ([], []), **empty_groups), \
+                patch.multiple(mlu, ROOT=root, L=lic), patch.multiple(mlc, ROOT=root, L=lic):
+            for label, row, existing, missing in cases:
+                for p in (lic / "rounds").iterdir():
+                    p.unlink()
+                for name in existing:
+                    (lic / "rounds" / name).write_text("Synthetic source.\n", encoding="utf-8")
+                (lic / "ACD-1.4-THIRD-CLARITY-TRIAL.md").write_text("## 18. Synthetic sources\n" + row, encoding="utf-8")
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    code = main([])
+                shown = [line for line in output.getvalue().splitlines() if "| 法源の記録が不整合 |" in line]
+                if code or len(shown) != len(missing) or any(not any(name in line for line in shown) for name in missing):
+                    raise AssertionError(f"legal source case {label}: rc={code}, rows={shown!r}, missing={missing!r}")
+                if label.startswith("line") and "| ③ の行き先なし |" not in output.getvalue():
+                    raise AssertionError(f"legal source case {label}: existing unresolved destination disappeared")
+    print(f"legal source self-test: {len(cases)} passed")
 
 
 if __name__ == "__main__":
