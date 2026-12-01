@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-corpus.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-OSI-BOTTLENECKS.md (canonical なボトルネック一覧)
 ---
 
@@ -35,6 +35,8 @@ canonical-ref: LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読�
 **対処は圧縮ではなくテーマ分割**、という規約どおりに処理した。
 
 ## How
+
+決定を確認する資料の案内では、リスト上の議論・勧告・委員長の決定通知と理事会議事録を区別する。通知と議事録を突き合わせ、一方だけを帰結の全数とは扱わない。
 
 **節番号は動かしていない。** §1.67 は §1.67 のまま本 file にある ——
 **既存の参照をすべて有効に保つため**で、`comparison.md` → `review-precedents.md` の分割と同じ規約。
