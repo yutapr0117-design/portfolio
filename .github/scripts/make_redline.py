@@ -15,6 +15,7 @@ license-discuss へ出す。差を手で作ると、条の対応を取り違え 
 比較を止める。1.0 を旧にした通常の redline は表を、
 それ以外は同じ番号を当てる。表の行が読めなければ止まる (黙って同じ番号を当てない)。
 表が結ばなかった条は、同じ節の結ばれていない条のうち語の並びが最も近いもの (比 0.5 以上) へ結ぶ (2026-11-23・`match_leftovers`)。
+残る最高比率で同じ旧条・新条に複数候補がある場合は、番号の辞書順で選ばず、候補を診断して終了2にする。
 
 **測っていないもの**: 法的効果。語の差は効果の差の証拠ではない。版番号と識別子の差も、そのまま差として出す。
 
@@ -236,9 +237,24 @@ def match_leftovers(A: dict[str, str], B: dict[str, str], to_new: dict[str, str 
                     for o in old_left for n in new_left if o.split(".")[0] == n.split(".")[0]), reverse=True)
     out: dict[str, tuple[str, float]] = {}
     taken: set[str] = set()
-    for r, o, n in pairs:
-        if r >= TEXT_MATCH_MIN and o not in out and n not in taken:
-            out[o] = (n, r)
+    while pairs:
+        # 表や、より高い比率で確定した組が使う端点は次の判断へ残さない。
+        pairs = [(r, o, n) for r, o, n in pairs
+                 if r >= TEXT_MATCH_MIN and o not in out and n not in taken]
+        if not pairs:
+            break
+        score = pairs[0][0]
+        best = [(o, n) for r, o, n in pairs if r == score]
+        old_counts = {o: sum(a == o for a, _ in best) for o, _ in best}
+        new_counts = {n: sum(b == n for _, b in best) for _, n in best}
+        ambiguous = [(o, n) for o, n in best if old_counts[o] > 1 or new_counts[n] > 1]
+        if ambiguous:
+            candidates = ", ".join(f"{o}->{n}" for o, n in sorted(ambiguous))
+            raise ValueError(f"ambiguous clause text matches at similarity {score:.6f}: {candidates}; "
+                             "clause numbers cannot break a similarity tie")
+        # 同率でも端点を共有しない組は独立。番号の並びで一方を優先しない。
+        for o, n in best:
+            out[o] = (n, score)
             taken.add(n)
     return out
 
@@ -541,7 +557,11 @@ def main(argv: list[str]) -> int:
         return 2
     m10 = map_from_10() if va == "1.0" and vb != "1.0" else {}
     to_new = {k: (m10.get(k, k) if re.fullmatch(r"\d+\.\d+", k) else k) for k in A}
-    by_text = match_leftovers(A, B, to_new) if m10 else {}
+    try:
+        by_text = match_leftovers(A, B, to_new) if m10 else {}
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
     to_new.update({o: nk for o, (nk, _r) in by_text.items()})
     from_old = {v: k for k, v in to_new.items() if v}
     wa = len((ta.split(RULE, 1)[1] if RULE in ta else ta).split())
