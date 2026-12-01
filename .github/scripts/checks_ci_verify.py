@@ -412,6 +412,7 @@ def run(ctx):
         (["paraphrase_sheet.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["record_read.py", "--self-test-target"], r"target self-test: 7 passed / 7"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
+        (["_selftest_signed_quotes.py"], r"signed quotes self-test: 17 / 17 passed"),
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["find_quote_retractions.py", "--self-test-sources"], r"source-self-test: [1-9]\d* passed"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),

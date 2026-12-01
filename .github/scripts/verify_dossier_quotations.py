@@ -89,6 +89,7 @@ def norm(text):
     **空白**: 行またぎで折り返された引用を「不一致」と誤報告した実例が 2026-09-09 にある。
     **quoted-printable**: pipermail は `=\n` の軟改行と `=E2=80=99` 形式の escape を含む。
     **約物**: 丸い引用符・ダッシュ・省略記号が、我々の側と source 側で食い違う。
+    ただし独立した数値の符号は残す。賛否の +1 と -1 を同じ語へ畳まない。
 
     **2026-09-14 の実測**: 空白だけを畳む版で 156/251、ここまで畳んで **193/257**。
     **37 件は「引用が違う」のではなく「読み方が硬すぎた」だけだった。**
@@ -101,7 +102,9 @@ def norm(text):
     # 割られて一致しない**。落とすのは `<scheme://…>` の形だけにする ——素の URL まで消すと、
     # **URL そのものについての引用**（"the URL was as the specification says" 等）を照合できなくなる。
     text = re.sub(r"<[a-z][a-z0-9+.-]*://[^>]*>", " ", text)
-    return " ".join(re.sub(r"[^A-Za-z0-9]+", " ", text.lower()).split())
+    # 語・数値の内部のハイフン（ACD-1.4 / YYYY-MM-DD）と、数値直前の符号を区別する。
+    words = re.findall(r"(?<![A-Za-z0-9+\-−])[+\-−][0-9][A-Za-z0-9]*|[A-Za-z0-9]+", text.lower())
+    return " ".join(word.replace("−", "-") for word in words)
 
 
 _ITALIC_PLAIN = re.compile(r'\*"([^"\n]+)"\*')
