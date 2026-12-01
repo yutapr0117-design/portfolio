@@ -57,7 +57,7 @@ ATOM = r"(?:" + NUM + r"|\([a-z]\)(?![0-9A-Za-z(]))"
 REF = re.compile(LABEL + r"(" + NUM + r")((?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|/|to\b|through\b|〜|～|–|—|-)\s*(?:" + LABEL + r")?" + ATOM + r")*)")
 STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md(?:#[^)]*)?\)|`[^`]*\.md(?:#[^`]*)?`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
 FILE_BEFORE = re.compile(r"\.md`?\]?\)?\s*$")
-OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
+OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d|-\d+\.\d+(?:-only|-or-later)?)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
                    r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)[^§.。|]{0,12}$")
 FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}|\bs\.\s?\d+\w*(?:\(\d+\))?|\d+\s*条(?:\s*\d+\s*項)?)\s*$")
 SELF = re.compile(r"^[^.。]{0,6}(?:above|below|of this (?:file|document|page)|上記|前述|後述|以下|この文書|本書)")
