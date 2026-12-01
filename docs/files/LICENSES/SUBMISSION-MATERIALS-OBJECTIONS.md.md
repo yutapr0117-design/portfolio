@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-OBJECTIONS.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-12-01
 canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.against.md / LICENSES/ACD-OSI-BOTTLENECKS.md
 ---
 
@@ -22,6 +22,7 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.against.md / 
 ## Constraints
 
 - 貼れる英文を置かない（親と同じ・B14）。
+- Fogel 氏の 2011 年の投稿は、既知の標準と新しい未検証のライセンスの比較として読む。同じ新規本文の明晰化・短縮が無効だという実測や規則にはせず、入口・逐条説明の費用への効果も未測定とする。
 - 各法域の献呈経路は、条番号と法令の版を公式掲載に照らす。ある条に手続が無いことを、法域全体の経路不存在へ広げない。中国の未明示権利の準則は2020年改正法の29条である。
 - 表が引く #N の状態の印は Check 474c が照らす（家族の §2 の #N を合計し 0 件なら RED）。
 - インドの法定放棄は s.21 と Rules 4–5 の通知方法・必要事項、Form I の経路を区別する。ACD の例示通知と法定通知を同じものとせず、通知の条番号は提出対象1.4の §16.1 を使う。
