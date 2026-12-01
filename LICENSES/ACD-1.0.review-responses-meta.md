@@ -474,7 +474,9 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
 
 ### Q32c-2. SPDX の収録基準を原典で読むと、我々が述べていた理由は厳しすぎた
 
-**⚠ 2026-11-07 に足した。SPDX は 2026-10-27 に基準を書き直した（PR 3078）。この節の読みは前の版についてのもので、いまは当たらない。** 現行は *"Substantial use would NOT include licenses used: only in personal projects or projects not likely to be encountered in the software supply chain; only by the license drafter; or for projects that do not (yet) have significant usage."* と述べ、*definitive plans* の文は無い。「実際より狭い基準を自分に適用していた」は前の版についてのみ成り立つ。現行では、新しいライセンスが SPDX へ入る道は、OSI の承認か、Fedora / Debian が受け入れて配布に含まれることである（`against.md` #296）。原文は両版とも `rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt`。以下の引用はその前の版の語へ直した。
+**⚠ 2026-11-07 に足した。SPDX は 2026-10-27 に基準を書き直した（PR 3078）。この節の読みは前の版についてのもので、いまは当たらない。** 現行は *"Substantial use would NOT include licenses used: only in personal projects or projects not likely to be encountered in the software supply chain; only by the license drafter; or for projects that do not (yet) have significant usage."* と述べ、*definitive plans* の文は無い。「実際より狭い基準を自分に適用していた」は前の版についてのみ成り立つ。原文は両版とも `rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt`。以下の引用はその前の版の語へ直した。
+
+**2026-11-30 訂正 — 通常審査の経路は残っている。** 旧注は、新しいライセンスが入る道を OSI 承認か Fedora / Debian の受け入れだけに限っていた。これらは *Fast-track inclusion* の経路であり、前提を満たした対象を *Key Factors* と *Other factors* の追加審査なしで収録する扱いである。対象外のライセンスにも、公開・確定済みで既存の収録ライセンスと一致しないという前提の下、オープンな定義への適合や実質的な使用などを全体として評価する通常審査がある。現行の原典も、実質的な使用を多数のプロジェクトだけでなく、1 件または少数の重要なプロジェクトで示し得るとしている（[現行の SPDX License Inclusion Guidelines](https://github.com/spdx/license-list-XML/blob/main/DOCS/license-inclusion-principles.md)、2026-11-30 に上の保存資料と照合）。**ACD の現状の判断は変わらない**: 独立した採用や重要なプロジェクトでの実使用は示せておらず、個人のプロジェクトだけの使用等を実質的な使用に含めないという限定に当たる。通常審査が在ることは、ACD がその基準を満たすことでも、収録される保証でもない。SPDX へいま提出しないという判断と、fast-track 以外の経路が無いという説明は区別する。
 
 **2026-09-06 に SPDX の inclusion principles を一次資料で読んだ。** これまでドシエは
 「SPDX は**相当程度の実使用**を求める。実績はこのリポジトリ 1 件なので条件を満たさない」と
