@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_register_structure.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-27
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/checks_license_self_reporting.py (自己申告した「数」を守る側) / docs/architecture/check-repository-consistency-map.md
 ---
 
@@ -9,11 +9,12 @@ canonical-ref: .github/scripts/checks_license_self_reporting.py (自己申告し
 
 ## What
 
-ライセンス register の**構造**が機械可読で在り続けることを守る 3 Check。
+ライセンス register の**構造**が機械可読で在り続けることを守る 4 Check。
 
 - **469** 自己申告の「列挙」が、消化した項目で古くならないこと
 - **474** 不利な事実の register が、潰すための backlog として機械可読であること（state token）
 - **475** 反証表の全行が日付つきの状態を宣言していること
+- **491** 日英索引の ID・重大度が一致し、反論一覧の追随番号が実在する項目を一意に指すこと
 
 ## Why
 
@@ -35,6 +36,10 @@ canonical-ref: .github/scripts/checks_license_self_reporting.py (自己申告し
 **移した本文を書き換えないため**（書き換えると差分が「移動」ではなく「改変」になり、
 何が動いて何が変わったのか読めなくなる）。
 
+Check 491 の `objection-map_progress` は、反論一覧の `last caught up at #N` をすべて読み、同じ実在する register の項目を指すかを照合する。欠落・読めない番号・未存在の番号・相矛盾する宣言は BLOCKING。同一の宣言の反復は許す。古い実在 ID の記録は有効な記録として残し、最新番号に届いていないことだけを従来の ADVISORY で知らせる。番号や資料を自動更新しない。
+
+`python3 .github/scripts/checks_license_register_structure.py --self-test-objection-progress` は、22 個の純粋な対照、実 `run(ctx)` の 6 条件 × 旧 predicate / 修正版の 12 対照、自己申告と入口の実 module の 4 対照を実行する。旧判定対照は修正版 consumer に従来の件数抽出 predicate を注入するもの。新旧 checkout 全体の比較ではない。原本の読み取りをメモリ上で差し替え、将来の番号の反例が Check 460(k) や入口の語数検査でも止まらないことを確かめる。正常な原本は書き換えず、元ファイルの SHA-256 も保持する。Check 489 がこの CLI を実行する。
+
 ## Constraints
 
 - **`warnings = ctx.warnings` を明示的に束縛する**（Check 385 が bare append を禁じる）。
@@ -48,5 +53,5 @@ canonical-ref: .github/scripts/checks_license_self_reporting.py (自己申告し
 
 ## Audience-specific notes
 
-- **監査人**: 3 Check とも BLOCKING。落ちた場合、メッセージが「宣言のみ / 実装のみ」の形で差分を出す。
+- **監査人**: 構造の不一致と不正な追随番号は BLOCKING。491 の古い実在番号だけは ADVISORY として区別する。実在項目への申告があることは、人が実際に読んだことや反論を十分に反映したことの証明ではない。
 - **第三者**: ここは内部の品質機構で、ライセンスの法的意味には関与しない。
