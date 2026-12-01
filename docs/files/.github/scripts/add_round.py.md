@@ -99,3 +99,5 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 `----- begin verbatim -----` より下は、元のアーカイブの月の写しの通と同じ byte 列である。
 
 **2026-12-01・月の入力の一意性:** 同じ `--month` を複数回渡すと、同一キャッシュの通が重複して保存され、件名一致の母数と選択通数も膨らむため、キャッシュの読取り・保存の前に exit 2 で拒否する。`--count` や `--dry-run` の有無に依らず同じ規則で、異なる月の指定順と原文bytesは保つ。異なる月にある同じ本文や Message-ID の通を、この検査で一つにまとめることはしない。`--month-self-test` を Check 489 から実行する。
+
+**2026-12-01・空の選択条件:** `--subject` / `--subject-regex` / `--sender` / `--needle` に空文字または空白だけの値を渡すと、引数解析で終了2となり、写しの読取りや保存へ進まない。空条件を常に一致する条件として扱わず、有効な sender/needle に空の追加条件を混ぜて全通へ広がる形も止める。省略した任意条件は従来どおりで、非空の値は書き換えない。全件を件名の正規表現で明示する `--subject-regex ".*"` も保持する。`--selector-self-test` を Check 489 から実行する。
