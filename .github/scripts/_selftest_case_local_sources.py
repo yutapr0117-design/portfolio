@@ -2,6 +2,7 @@
 """Exercise Check 506 local source locations with temporary files and the public dossier."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -33,6 +34,7 @@ def fingerprint(root):
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__, allow_abbrev=False).parse_args()
     records = []
     with tempfile.TemporaryDirectory(prefix="acd-case-local-source-") as temporary:
         workspace = Path(temporary)
@@ -111,6 +113,11 @@ def main():
         # Private-phrase access is stubbed because it is outside this boundary.
         for name in ("README.md", "CLAUDE.md", "AI2AI.md"):
             (root / name).write_text("Synthetic fixture.\n", encoding="utf-8")
+        # Check 471 は register の索引 (一意の「## 索引」と所定の ID 列の表) から B 番号を読む (main の _lib_bottleneck_targets)。
+        #   索引が無いと 471 自体が赤くなり、ここで測る rounds/ の判定と区別できない。最小の索引を置く (2026-12-03)
+        (root / "LICENSES" / "ACD-OSI-BOTTLENECKS.md").write_text(
+            "## 索引\n\n| ID | 問題 | 重大度 | 分類 | status | 人間 | 弁護士 | OSI |\n"
+            "|---|---|---|---|---|---|---|---|\n| B1 | Synthetic | low | fixture | open | - | - | - |\n", encoding="utf-8")
         for name, location, expected in (
                 ("471 missing undated is not covered", "rounds/missing-source.txt", True),
                 ("471 missing dated is covered", "rounds/2026-01-01-missing.txt", False),
@@ -121,7 +128,7 @@ def main():
             context = SimpleNamespace(ROOT=root, check=lambda ok, good, bad, **kw:
                                       checks.append((bool(ok), good, bad)))
             with patch.object(private_hashes, "read_hashes", return_value=set()), \
-                    patch.object(private_hashes, "tree_hits", return_value=[]):
+                    patch.object(private_hashes, "tree_hits", return_value={}):
                 reference_checks.run(context)
             result = [row for row in checks if row[1].startswith("Check 471:")]
             records.append({"case": name, "passed": len(result) == 1
