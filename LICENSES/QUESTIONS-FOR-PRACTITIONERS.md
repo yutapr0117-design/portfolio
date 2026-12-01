@@ -113,7 +113,7 @@ the text name one, or is naming none the right choice because the formats change
 
 ## How to answer
 
-Any of the five, in any length. Public answers on `license-discuss` are recorded verbatim in
+A reply to one question is enough. Identify the ACD version, the pipeline stage or tool tested and the observed result. Where possible, provide a minimal example another practitioner can run, with the expected and actual behaviour. Label hypothetical examples so the dossier can distinguish them from observations. Public answers on `license-discuss` are recorded verbatim in
 `rounds/`; a private answer is recorded only as a dated stub (`rounds/README.md`), and nothing
 from it is quoted. An answer that a clause does not match practice is recorded and tested against
 the current successor draft named in `README.md`, with the answer as its source. Record that
