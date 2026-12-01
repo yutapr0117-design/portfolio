@@ -12,7 +12,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 公開アーカイブの月の写しから通を切り出し、`LICENSES/rounds/` に受領文を 1 ファイル置く一式を 1 回で行う手回しの道具。
 
 1. 月の写し（`DOSSIER_ARCHIVE_CACHE`、既定 `~/osi-archive-cache`）を pipermail の区切り行で通に分ける。件名・差出人・Date・本文の決め手（`--needle`・引用と添付を除いた本文の部分一致）で通を選ぶ。
-2. ヘッダ（Source / Retrieved / Messages / Senders / Position）と `----- begin verbatim -----` を書き、選んだ通をそのまま続ける。Retrieved の日付は月の写しの更新日時。
+2. ヘッダ（Source / Retrieved / Messages / Subject-filter / Selected-subjects / Senders / Position）と `----- begin verbatim -----` を書き、選んだ通をそのまま続ける。Messagesは件名条件に一致した通の母数と選んだ通の数、Subject-filterはliteral/regexと条件、Selected-subjectsは選んだ通の件名一覧（いずれもJSONの文字列/配列）を記録する。部分一致の先頭の題名と日付を、後で絞った通すべての会話の来歴として転記しない。Retrieved の日付は月の写しの更新日時。
 3. 1,000 行を越えるなら止め、800 行を越えるなら警告する。
 4. `docs/files/` の mirror の雛形を `--what` / `--why` で書く。
 5. `rounds/INVENTORY-*.md` の年の帯に合う在庫表へ、日付の位置で 1 行差し込む。
@@ -54,6 +54,7 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 
 ## Constraints
 
+- 件名が途中で変わった同一会話もあるので、異なる件名を理由に通を除外しない。選ぶ条件・順序・母数は維持し、複数件名を1件名の会話と名乗らない。各通の日付・件名・References等は保存する原文のヘッダで確認する。`--selection-self-test` はこの来歴表示の合成対照を実行する。
 - 通は丸ごと置く（`kept whole`）。引用も末尾の空白も切り詰めない。選んだ通の byte 列をそのまま連ねて保存する。既存の受領文は書き換えない（2026-11-15 の時点で、既存 61 件の約半数は末尾の長い引用を切り詰めて置いていた。道具が置く通と形が違うのはそのため）。
 - 置く先が既に在れば止まる。上書きしない。
 - 引用の印が無い文の帰属までは機械では決めない。選んだ通と前後の文脈を読んで出典にする。
