@@ -239,36 +239,23 @@ def run(ctx):
     else:
         check(False, "", "Check 442: canonical MP3 が存在しない", blocking=True)
 
-    # 442c — WebP の RIFF chunk walk が EOF ちょうどで完走すること
-    # 本 increment で XMP chunk を resize したので、chunk size / RIFF size の再計算ミスを対で守る。
+    # 442c — 正式な RIFF chunk と XMP property から権利表示を読む。
+    # byte 検索では別 chunk の中の偽 header、XML comment、別 namespace も表示として通った。
+    import _lib_webp_rights as _webp442
     if _webp_442.exists():
-        _w442 = _webp_442.read_bytes()
         _bad442 = None
-        if _w442[:4] != b"RIFF" or _w442[8:12] != b"WEBP":
-            _bad442 = "RIFF/WEBP magic が不正"
-        else:
-            _declared442 = int.from_bytes(_w442[4:8], "little")
-            if _declared442 != len(_w442) - 8:
-                _bad442 = f"RIFF size 宣言 {_declared442} != 実体 {len(_w442) - 8}"
-            else:
-                _p442 = 12
-                while _p442 + 8 <= len(_w442):
-                    _csz442 = int.from_bytes(_w442[_p442 + 4:_p442 + 8], "little")
-                    _p442 += 8 + _csz442 + (_csz442 % 2)
-                if _p442 != len(_w442):
-                    _bad442 = f"chunk walk が EOF で終わらない (pos={_p442} len={len(_w442)})"
+        try:
+            _rights442["WebP dc:rights"] = _webp442.webp_rights(_webp_442.read_bytes())
+        except ValueError as _error442:
+            _bad442 = str(_error442)
+        _controls442 = _webp442.selftest()
         check(
-            _bad442 is None,
-            "Check 442c: WebP の RIFF chunk walk が EOF ちょうどで完走",
-            (f"Check 442c: WebP の RIFF 構造が壊れている — {_bad442}。XMP chunk を resize したら "
-             f"chunk size (4 bytes LE) と RIFF top-level size の両方を再計算し、odd-size の padding も "
-             f"考慮せよ (`update_binary_aio_rights.py` / `update_binary_aio_organization.py` が実装例)"),
+            _bad442 is None and not _controls442,
+            "Check 442c: WebP の RIFF 境界と正式な XMP rights を検証し、合成対照も一致",
+            f"Check 442c: WebP の権利表示を検証できない: {_bad442 or _controls442}。"
+            "unsupported は限定 reader の未対応形式であり、XMP 全般の仕様違反との断定ではない",
             blocking=True,
         )
-        _xp442 = _w442.find(b"XMP ")
-        _xn442 = int.from_bytes(_w442[_xp442 + 4:_xp442 + 8], "little") if _xp442 >= 0 else 0
-        _xmp442 = _w442[_xp442 + 8:_xp442 + 8 + _xn442].decode("utf-8", "replace") if _xp442 >= 0 else ""
-        _rights442["WebP dc:rights"] = "".join(re.findall(r"<dc:rights>.*?</dc:rights>", _xmp442, re.S))
     else:
         check(False, "", "Check 442c: canonical WebP が存在しない", blocking=True)
 
