@@ -667,7 +667,7 @@ releasing all rights whatsoever… **The document is internally contradictory.**
 | 2013-05-30 | Berkus 氏 | *"I don't have a problem with making legal review a de facto requirement of submitting a new license."*、*"every single license I've seen submitted to this list without prior legal help over the last 2 years was a complete waste of time"*。Piana 氏 *"I like your reasoning"* |
 | 2013-06-05 | Berkus 氏 | [*"We should not be approving licenses which no lawyer has ever taken a hard look at.  So either the legal review happens before submission, or it happens afterwards."*](rounds/2013-license-review-drafting-quality-cited-observed-2of2.txt#L483-L485) |
 | 2017-10-19 | Perens 氏 | *"We should not today approve licenses that were developed without the assistance of a lawyer"* |
-| 2018-09-27 | Perens 氏 | *"OSI should not accept licenses written by non-attorneys any longer."* |
+| 2018-09-27 | Perens 氏 | [*"OSI should not accept licenses written by non-attorneys any longer."*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-1of6.txt#L264-L265)（Perens 氏は旧 Artistic License が下級審で意図と違って読まれ、控訴への対応を要した経験を理由に挙げた。ここで示したのは同氏の政策提案である） |
 | 2025-10-26 | McCoy Smith 氏 | *"this license really needs to go through a legal review before submission/resubmission."* |
 | 2026-01-24 | Chestek 氏 | *"The OSI does not approve licenses that are poorly drafted"*、*"problems that a lawyer skilled in drafting would avoid."* |
 | 2026-02-14 | Berkus 氏（委員会の結果の告知）| *"or to obtain help from an attorney to draft an improved version of this license."* |
