@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 ## How
 
+Aが配布し、Bがコピーを受けた後にAが著作権をCへ譲った事例で読む。草案ではBへの直接許諾は§2.4、既に提供したコピーへの追加制限は§7.1、Cの地位は§7.2で確かめる。配布サイトを閉じた日をBの許諾終了日として扱うと三つの問いが混ざる。
+
+[ACD-1.5 草案 §2.4](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L172-L176) ／ [ACD-1.5 草案 §7.1](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L333-L337) ／ [ACD-1.5 草案 §7.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L339-L352) ／ [GPLv3 本文](https://www.gnu.org/licenses/gpl-3.0.html)
+
 公開アーカイブのローカルの写しから 2026-11-12 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。どの通も切っていない。
 
 ## Constraints
