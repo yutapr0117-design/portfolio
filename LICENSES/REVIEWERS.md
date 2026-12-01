@@ -49,7 +49,7 @@ decide what is worth translating, and gives you the commands to check the claims
   require assessment. Sections 4.1–4.3 provide broad permissions. Each published
   criterion is addressed below.
 - **The gap it claims, in one sentence.** **No OSI-approved instrument grants all three of these
-  at once**: (i) an express patent licence covering computational use and resulting models and outputs where the infringing feature results at least in part from the Work’s content, within the Dedicator’s owned or controlled claims (§§8.4–8.5); (ii) **no condition on you at all**; and (iii) a grant that expressly reaches
+  at once**: (i) an express patent licence covering computational use and resulting models and outputs where the infringing feature results at least in part from the Work’s content, within the Dedicator’s owned or controlled claims (§§8.4–8.5); (ii) **no condition on You in respect of the Work when acting as a recipient** (§10.1 preserves commitments made as a Dedicator); and (iii) a grant that expressly reaches
   **non-copyright rights in data** — the EU sui generis database right and its own verbs,
   *extraction* and *re-utilisation*.
   **(i) and (ii) differ in effect; (iii) differs in what is stated, not in what an
