@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/generate_spdx_license_xml.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.spdx.xml / .github/scripts/generate_status.py
 ---
 
@@ -37,9 +37,10 @@ Check 444 と同じ単一ソースなので、path を変えても生成器と C
 
 ## Constraints
 
-- **`<optional>` / `<alt>` によるマッチング緩和は使わない。** ACD-1.0 §16.4 が
-  「識別子は一つの固定テキストを指す」と定めており、変異を許す表現はその設計と矛盾する。
-- **preamble を落とさない。** informative だが SPDX のテキスト一致は file 全体で行われる。
+- **現行生成器は本文に `<optional>` / `<alt>` を置かない。** 本文をそのまま再符号化する実装方針であり、
+  SPDX の照合規則を §16.4 が禁じるという意味ではない。照合用タグは表記の識別を定め、改変本文の頒布を許可しない。
+  Work に添える通知の Full text URL には `<alt>` を使う。公式根拠は `docs/architecture/acd-license-rationale.md` §9。
+- **preamble を落とさない。** 現行生成器はこれも含めて保存する。SPDX の照合は定められた非実質的な差を扱い、ファイル全体の byte 一致を求めるものではない。
 - Python 3.10+ 専用 (PEP 604)。Check 104 が version guard を強制する。
 
 ## Change impact
