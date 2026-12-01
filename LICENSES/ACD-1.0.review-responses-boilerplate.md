@@ -287,10 +287,29 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 
 > **English:**
 >
-> It restricts the Dedicator, not You. Section 5.2 is a covenant by the
-> Dedicator. In versions 1.0–1.3 the promise also covered applying a technological measure; frozen ACD-1.4 dropped "apply, or". Frozen ACD-1.4 §5.2(a) addresses asserting rights in a restrictive measure or invoking anti-circumvention law against You. A distributor can also be a Dedicator for material it dedicates. Section 4.5 expressly preserves the §5 limits for that material; identify the actor and the material before answering a downstream DRM question. The shape is that of GPL-3.0 §3, which forbids no DRM but waives the legal power to stop circumvention. A recipient who is not a Dedicator of the material may apply whatever measures it likes to its own copy or distribution — §4.5 permits distribution "under any terms You choose" — so, unlike a copyleft term that forbids DRM, the instrument does not reach that downstream conduct.
+> Section 5.2 states covenants by the Dedicator. In versions 1.0–1.3 the promise
+> also covered applying a technological measure; frozen ACD-1.4 dropped "apply, or".
+> Its §5.2(a) addresses asserting rights in a restrictive measure or invoking
+> anti-circumvention law against You. A distributor may also dedicate its own material;
+> §4.5 preserves the §5 limits for that material. Sections 2.8 and 5.3 separately address
+> successors and transferees, to the fullest extent the law permits. Receiving a copy
+> and acquiring the Dedicator's rights are different roles.
+>
+> The comparison with [GPL-3.0 §3](https://www.gnu.org/licenses/gpl-3.0.en.html#section3)
+> concerns who gives the anti-circumvention undertaking and its scope. GPL's second
+> paragraph applies when a person conveys a covered work: that person waives the legal
+> power to forbid circumvention to the extent it exercises rights under GPL, and disclaims
+> the specified enforcement intention. It does not generally forbid adding DRM features.
+> GPL's separate §6 Installation Information requirements must be assessed on their own
+> terms; they are not a general DRM ban in §3.
+>
+> ACD's covenant is not imposed on an ordinary recipient merely because it redistributes
+> the Work. Section 4.5 permits that recipient to choose distribution terms; §5.2 also
+> separately authorises specified circumvention of measures applied by or on behalf of
+> the Dedicator. Compare these actors and measures before treating either licence as a
+> prohibition on applying DRM.
 
-**なぜこう答えるか**: この誤読は**高確率で起きる**。「anti-DRM 条項」という語から copyleft 型の下流制限（GPLv3 §3 のような）を連想されるためである。**「Dedicator を縛る covenant であって You を縛る条件ではない」**を一文目で言い切る。
+**なぜこう答えるか**: DRM を掛ける行為、回避を禁じる法的な力の放棄、インストールに必要な情報を渡す義務は別の問いである。GPLv3 §3 を一般的な DRM 禁止の例にすると、同条の回避に関する手当てと、ACD の Dedicator による約束との比較を誤る。ACD でも、単なる受領者・自分の素材を献呈する配布者・権利の承継人を分けて読む。
 
 ### Q27. §5.2(b) は、利用者が追加条件を課すのを禁じているのか
 
