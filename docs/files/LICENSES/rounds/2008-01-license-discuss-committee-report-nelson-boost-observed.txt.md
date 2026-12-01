@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 §1.458（ACD-1.0.review-readings-6.md）の一次資料。census の unquoted-decider（ドシエが 1 文も引いていない決める側の通）の 1999〜2016 年分を 9b が点数づけし、全文で読んで置いた。
 
+Nelson 氏の比較が MIT との差として挙げたのは、バイナリに著作権表示を含めなくてよい点だった。ACD の表示義務を比べるときも、ソースとバイナリそれぞれを配る場合に分けると、例外の範囲を取り違えずに済む。 [公開記録の該当発言](../../../../LICENSES/rounds/2008-01-license-discuss-committee-report-nelson-boost-observed.txt#L71-L72) · [ACD-1.4 §10.2](../../../../LICENSES/ACD-1.4.txt#L475)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-16 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
