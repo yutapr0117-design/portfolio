@@ -13,7 +13,9 @@ def declared_faces_470d(ROOT, check, _OUTWARD470B):
     declared = []
     for p in sorted(L.glob("*.md")):
         t = p.read_text(encoding="utf-8")
-        fm = t.split("---", 2)[1] if t.startswith("---") else ""
+        # 区切りは独立した行だけ。description やコメント中の --- で後ろの宣言を落とさない。
+        header = re.match(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", t, re.S)
+        fm = header.group(1) if header else ""
         if re.search(r"^clause-numbers:", fm, re.M):
             declared.append(p.name)
     miss = [n for n in declared if n not in faces]
@@ -37,6 +39,44 @@ def declared_faces_470d(ROOT, check, _OUTWARD470B):
           (f"Check 470d (ADVISORY・逆側): §N.M を 10 以上引くのに clause-numbers の宣言も _OUTWARD470B への載りも無い冊: {cands}。"
            "審査者に条の番号で読ませる文書なら冒頭に clause-numbers を書いて面へ、作業記録なら _NOT_OUTWARD470D に理由を書いて外す"),
           blocking=False)
+
+
+def declaration_boundary_selftest_errors():
+    """実際の 470d を一時資料に当て、メタデータ内の区切り文字で面が消えないことを見る。"""
+    from pathlib import Path
+    import tempfile
+    base = "---\nclause-numbers: ACD-1.4\n---\n"
+    cases = (
+        ("宣言した未掲載の面", base, False),
+        ("引用符内の区切り", '---\ndescription: "Text --- qualification"\nclause-numbers: ACD-1.4\n---\n', False),
+        ("コメント中の区切り", "---\n# text --- detail\nclause-numbers: ACD-1.4\n---\n", False),
+        ("複数行の値の区切り", "---\ndescription: |\n  Text --- detail\nclause-numbers: ACD-1.4\n---\n", False),
+        ("区切り行の空白", base.replace("---\n", "--- \t\n"), False),
+        ("CRLF", base.replace("\n", "\r\n"), False),
+        ("本文中の宣言", "---\ntitle: Example\n---\nclause-numbers: ACD-1.4\n", True),
+        ("宣言の無いヘッダ", "---\ntitle: Example\n---\n", True),
+        ("区切りでない長い横線", "----\nclause-numbers: ACD-1.4\n----\n", True),
+        ("ヘッダ無し", "No metadata here.\n", True),
+    )
+    bad = []
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        licenses = root / "LICENSES"
+        licenses.mkdir()
+        (licenses / "known.md").write_text(base, encoding="utf-8")
+        for label, text, wanted in cases:
+            (licenses / "unlisted.md").write_text(text, encoding="utf-8")
+            observed = []
+
+            def record(ok, good, error, blocking=True):
+                if blocking:
+                    observed.append((bool(ok), error))
+
+            declared_faces_470d(root, record, ["known.md"])
+            if (len(observed) != 1 or observed[0][0] != wanted
+                    or (not wanted and "unlisted.md" not in observed[0][1])):
+                bad.append(f"470d front matter: {label}")
+    return bad
 
 
 # 470d の逆側が外す作業記録の名の型 (採掘・審査の記録・起草の記録・register と errata・運用の記録)。導入の日に 72 の基準 (§N.M が 10 以上・宣言なし・
