@@ -36,6 +36,7 @@
     python3 .github/scripts/measure_clause_overlap.py --sync BEFORE.txt AFTER.txt   # 採る commit で直す場所
     python3 .github/scripts/measure_clause_overlap.py --it-subject DRAFT.txt   # 主語が条・文書の文の中の it / its
     python3 .github/scripts/measure_clause_overlap.py --uses DRAFT.txt Work "Computational Use"   # 定義語を使う条
+    python3 .github/scripts/measure_clause_overlap.py --self-test-reliance-wrap   # 段落内の折り返しの対照
 
 例の 1.5 は現在の作業草案。凍結後の -DRAFT.txt は本文への案内なので、確定版を測るなら ACD-1.4.txt を渡す。
 """
@@ -48,6 +49,7 @@ from pathlib import Path
 from _lib_english_section_refs import SECTION_REFERENCE as _REF, referenced_clauses
 
 from moved_clauses import clauses as split_clauses
+from _lib_reliance_wrap import wrapped_reliance
 
 SEP = "-" * 80
 
@@ -454,7 +456,8 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
         rel = f.relative_to(_ROOT).as_posix()
         if _XDOC_SKIP.search(rel):
             continue
-        for ln, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        text = f.read_text(encoding="utf-8")
+        for ln, line in enumerate(text.splitlines(), 1):
             hit = None
             for g in _gram_list(line, k):
                 for sec, strong in grams.get(g, ()):
@@ -478,6 +481,9 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
                     if m:
                         out.append((rel, ln, f"§{sec} 外した「{g}」の代名詞を解いた言い換え: 「{m.group(0)}」", line.strip()[:140]))
                         break
+        # 既存の行単位の結果は保持し、同一段落の soft wrap を越える引用だけを補う。
+        out.extend((rel, ln, kind, context) for ln, kind, context in
+                   wrapped_reliance(text, grams, k, _toks, (ln for path, ln, *_ in out if path == rel)))
     return out
 
 
@@ -842,6 +848,9 @@ def main(argv: list[str]) -> int:
         failed, attempted = sum(r.failed for r in results), sum(r.attempted for r in results)
         print(f"clause reference controls: {attempted - failed} / {attempted}")
         return int(failed > 0 or attempted == 0)
+    if argv == ["--self-test-reliance-wrap"]:
+        from _lib_reliance_wrap import self_test
+        return self_test(sys.modules[__name__])
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0 if argv else 2
