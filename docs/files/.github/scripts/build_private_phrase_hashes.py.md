@@ -23,6 +23,11 @@ DOSSIER_ARCHIVE_CACHE=<cache> python3 .github/scripts/build_private_phrase_hashe
 
 公開の一次資料と今の tree に在る連なりは足さない。steward 本人の文と公開の通知の文を止めないためである。
 
+公開の除外は原文ごとに8語のhashを作ってから合わせる。別々の原文の末尾と先頭を継いだ連なりを、
+公開済みの逐語として扱わない。無改変保存の分冊は `load_sources()` が一つの原文へ戻すので、正当な分冊境界は跨げる。
+`--self-test-sources` は合成資料の一時gitとcacheで登録を実行し、その後に全文をtreeへ戻して、Check 492 が使う
+`read_hashes()` / `tree_hits()` で検出する。単一原文の公開文・既存treeの除外、複数原文とcacheの境界、既存hashの保持も対照する。
+
 ## Constraints
 
 - 保管済みhashの語分割は `_private_norm` に固定する。逐語引用の比較で数値の符号を保持する変更を、私信hashの入力へ持ち込まない。`+2` / `-2` / `2` の約物の折畳みと、従来の軟改行・`=XX`・挿入URLの扱いは既存キーの互換形式であり、一般の本文の復号規則ではない。作成と Check 492 の `tree_hits` は同じ `keys_of` を使う。

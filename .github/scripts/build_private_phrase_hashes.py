@@ -11,6 +11,7 @@ tree へ戻ると RED にする。一覧から本文は読めない。
 
 使い方 (本文は repo の外に置く):
     DOSSIER_ARCHIVE_CACHE=<cache> python3 .github/scripts/build_private_phrase_hashes.py <file> [...]
+    python3 .github/scripts/build_private_phrase_hashes.py --self-test-sources
 """
 from __future__ import annotations
 
@@ -82,7 +83,8 @@ def main() -> int:
     if not sources:
         sys.exit(__doc__)
     new = set().union(*(keys_of(t) for t in sources))
-    public = keys_of(load_sources(str(ROOT)))
+    # 原文の区切りを norm() で消す前に分ける。別々の原文の端を継いだ8語は公開の逐語でない。
+    public = {key for source in load_sources(str(ROOT)).split(" || ") for key in keys_of(source)}
     for f in scanned_files(ROOT):
         public |= keys_of((ROOT / f).read_text(encoding="utf-8", errors="replace"))
     merged = sorted(read_hashes(ROOT) | (new - public))
@@ -93,6 +95,67 @@ def main() -> int:
     return 0
 
 
+def _self_test_sources() -> None:
+    """合成資料だけで登録→Check 492 の読取りを通し、原文を跨ぐ誤除外を検出する。"""
+    import contextlib
+    import io
+    import os
+    import tempfile
+    from unittest.mock import patch
+    import verify_dossier_quotations as quotations
+    phrase = "willow compass glacier copper orchard violet quartz lantern"
+    left, right = " ".join(phrase.split()[:4]), " ".join(phrase.split()[4:])
+    key, seeds = phrase_key(phrase.split()), {f"{n:012x}" for n in range(100)}
+    cases = [
+        ("separate sources", {"LICENSES/ACD-1.0.txt": left, "LICENSES/ACD-1.1.txt": right}, {}, True),
+        ("one public source", {"LICENSES/ACD-1.0.txt": phrase}, {}, False),
+        ("later whole source", {"LICENSES/ACD-1.0.txt": left, "LICENSES/ACD-1.1.txt": right,
+                                 "LICENSES/ACD-1.2.txt": phrase}, {}, False),
+        ("separate archives", {}, {"a.txt": left, "b.txt": right}, True),
+        ("archive and source", {"LICENSES/ACD-1.0.txt": right}, {"a.txt": left}, True),
+        ("split one source", {"LICENSES/rounds/source-1of2.txt": left + "\n",
+                              "LICENSES/rounds/source-2of2.txt": right}, {}, False),
+        ("already in tree", {"README.md": phrase}, {}, False),
+        ("not public", {}, {}, True),
+    ]
+    # 実cache・追加取得物・私信・hash一覧は使わない。外側のgit設定で別のtreeを読ませない。
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env["DOSSIER_EXTRA_SOURCES"] = ""
+    with patch.dict(os.environ, env, clear=True), tempfile.TemporaryDirectory() as directory:
+        base = Path(directory)
+        private = base / "synthetic-private.txt"
+        private.write_text(phrase, encoding="utf-8")
+        for index, (label, sources, archives, protected) in enumerate(cases):
+            root, cache = base / f"repo-{index}", base / f"cache-{index}"
+            root.mkdir()
+            cache.mkdir()
+            for name, text in sources.items():
+                p = root / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+            for name, text in archives.items():
+                (cache / name).write_text(text, encoding="utf-8")
+            hashes = root / HASHES
+            hashes.parent.mkdir(parents=True, exist_ok=True)
+            hashes.write_text("# Synthetic hashes\n" + "\n".join(sorted(seeds)) + "\n", encoding="utf-8")
+            subprocess.run(["git", "init", "-q", str(root)], capture_output=True, check=True)
+            subprocess.run(["git", "add", "."], cwd=root, capture_output=True, check=True)
+            output = io.StringIO()
+            with patch.object(sys.modules[__name__], "ROOT", root), patch.object(quotations, "CACHE", str(cache)), \
+                    patch.object(sys, "argv", ["build_private_phrase_hashes.py", str(private)]), contextlib.redirect_stdout(output):
+                result = main()
+            expected = seeds | {key} if protected else seeds
+            # 登録後に逐語を戻した場合、Check 492 が同じ manifest を読み発見できるか。
+            (root / "new-analysis.md").write_text(phrase, encoding="utf-8")
+            subprocess.run(["git", "add", "new-analysis.md"], cwd=root, capture_output=True, check=True)
+            hits = tree_hits(root, read_hashes(root))
+            if result or read_hashes(root) != expected or hits != ({"new-analysis.md": 1} if protected else {}):
+                raise AssertionError(f"private source self-test: {label}")
+            if phrase in hashes.read_text(encoding="utf-8") + output.getvalue() + repr(hits):
+                raise AssertionError(f"private source self-test printed body: {label}")
+    print(f"private source self-test: {len(cases)} passed")
+
+
 if __name__ == "__main__":
     # --help は本処理を走らせずに docstring を出して終わる (2026-11-30・d7: 25 本の道具が --help で本処理を走らせていた —— 書き込む道具も含む)
     import sys as _sys_help
@@ -101,4 +164,7 @@ if __name__ == "__main__":
         _sys_help.exit(0)
     if sys.version_info < (3, 10):
         sys.exit("Python 3.10 or later is required")
+    if sys.argv[1:] == ["--self-test-sources"]:
+        _self_test_sources()
+        sys.exit(0)
     sys.exit(main())
