@@ -83,7 +83,7 @@ def moved(a: dict[str, str], b: dict[str, str]) -> tuple[list[str], list[str], l
 
 def body_sha(text: str) -> str:
     """区切り線の後の本文の sha256 (空白を畳む —— 折り返しの直しは候補を替えない)。"""
-    return hashlib.sha256(" ".join(text.split("\n" + RULE + "\n", 1)[-1].split()).encode()).hexdigest()
+    return hashlib.sha256(" ".join(text.replace("\r\n", "\n").split("\n" + RULE + "\n", 1)[-1].split()).encode()).hexdigest()
 
 
 def effect_diff_gate(v: str, prev: str, draft: str) -> list[str]:
