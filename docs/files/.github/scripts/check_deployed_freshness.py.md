@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/check_deployed_freshness.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-26
+last-updated: 2026-12-01
 canonical-ref: .github/workflows/aio-monitoring.yml / .github/scripts/generate_status.py / docs/architecture/check-repository-consistency-map.md
 ---
 
@@ -206,6 +206,8 @@ python3 .github/scripts/check_deployed_freshness.py
 
 - **ドシエ一覧が取れない場合**: `git ls-files -z LICENSES` が失敗したら、到達性を検証できていないため exit 1 と `::error::` を返す。部分 stdout から検査を続けない。到達性対照は一時ROOTに置いた合成bytesと同じHTTP応答を使う。ローカルとの内容照合を組み合わせても正常なfixtureは一致し、実資料を読み書きしない。空の一覧も失敗のまま。`--dossier-self-test` は一覧取得と HTTP を合成した正負対照であり、実際の配信到達性を証明するものではない（Check 489）。
 
+- **ドシエの内容（2026-12-01）**: `git ls-files -z LICENSES` が返す各fileについて、従来から取得していたbytesを作業ツリーのSHA-256と照合する。取得回数は増やさず、旧内容・HTMLのエラー画面・空/途中までの200応答も不一致にする。凍結正文は前段でFREEZE-DATAのpinとも照合する。ローカルのfileを読めない場合は照合未完了として終了1。
+- この結果は、実行したcheckoutとその時の配信を比べた観測であり、ライブのmain全体の最新版を証明しない。デプロイ途中やキャッシュ差による不一致もありうるため、配信を確認し、作業ツリーを古い公開内容へ戻さない。公開資料・凍結正文を書き換えたりHTTPをPR検査の必須条件にしたりしない。CIは外部サイトへ接続しないローカルHTTPの16条件を実行する。
 - **Check 423（BLOCKING）**: 本スクリプトが `aio-monitoring.yml` から呼ばれていること。
   script が存在するだけでは走らないため、「存在 ≠ 配線」の穴（Check 133 / 134 / 135 と同 class）を塞ぐ。
 - **Check 108**: 本 mirror doc の存在。
