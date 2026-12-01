@@ -190,9 +190,17 @@ def named_check_fired(name: str, out: str) -> bool:
     区別できない。2026-09-29 の全件帰属掃引で 3 件 (464 / 119b / 402) が、狙った Check を一度も
     発火させずに「caught」と数えられていた —— 464 は別の 2 Check が、119b / 402 は mutation が
     変えた行数に反応する Check 424 だけが拾っていた。**安全網の自己検証が、検証対象そのものを
-    検証していなかった**。比較は整数部で行う (468i の失敗は "Check 468:" の見出しで出る)。
+    検証していなかった**。整数部で Check を選び、下位部を名指す場合はその名も照合する
+    (468i の失敗は "Check 468:" の見出しで出る)。下位部は 468ab のような複数文字を含む。
+
+    >>> named_check_fired("Check 468ab: §9.2", "::error::Check 468: 468n: word count")
+    False
+    >>> named_check_fired("Check 468ab: §9.2", "::error::Check 468ac: malformed row")
+    False
+    >>> named_check_fired("Check 468ab: §9.2", "::error::Check 468ab: negated condition")
+    True
     """
-    m = re.search(r"Check (\d+)([a-z])?\b(?: \(([a-z])\))?", name)
+    m = re.search(r"Check (\d+)([a-z]+)?\b(?: \(([a-z])\))?", name)
     if not m:
         return True
     fired = set(re.findall(r"::error::Check (\d+)", out))
@@ -221,7 +229,7 @@ def named_warning_fired(name: str, out: str, base_out: str) -> bool:
     warning が鳴らなくなる退行 (条件を常に偽にする・対象を読み違える) は一度も測られていなかった。比較は前の gate と
     行の差で行うので、もともと鳴っている warning では捕捉と数えない。
     """
-    m = re.search(r"Check (\d+)([a-z])?\b", name)
+    m = re.search(r"Check (\d+)([a-z]+)?\b", name)
     if not m:
         return False
     pat = re.compile(r"::warning::Check " + m.group(1) + (m.group(2) or "") + r"(?![\da-z])")
