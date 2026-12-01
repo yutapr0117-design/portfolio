@@ -842,7 +842,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 
 > **English:**
 >
-> If you are deciding whether ACD-1.0 is the right choice, three questions settle it:
+> If you are deciding whether ACD-1.0 is the right choice, first check three reasons not to choose it:
 >
 > 1. **Do you want anything back?** If yes — attribution, source, share-alike — do not use
 >    this. Use a permissive licence with a notice condition, or a copyleft licence. ACD-1.0
@@ -851,8 +851,12 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >    managed service — do not use this. Sections 4.1–4.3 grant broad permissions and
 >    do not reserve those uses. The scope of a grant and conditions on exercising it are
 >    separate questions; ACD’s text answers both in favour of the recipient.
-> 3. **Do you hold patents that read on the work?** If yes and you are not willing to license
->    them, do not use this. Section 8.3 says that, as to the acts Sections 8.1 and 8.4 describe, nothing in the Dedication reserves or preserves a claim they reach. *(2026-11-29: matched to the ACD-1.4 text.)*
+> 3. **Are you unwilling to make the patent grants in Sections 8.1 and 8.4?** If yes,
+>    do not use this. Those grants reach claims you own or control now or in future,
+>    within their stated scopes. Holding such patents is not itself a reason to reject
+>    ACD if you are willing to grant those permissions. Section 8.3 says that, as to
+>    the acts Sections 8.1 and 8.4 describe, nothing in the Dedication reserves or
+>    preserves a claim they reach. *(2026-12-01: matched to the ACD-1.4 text.)*
 >
 > If all three answers are "no", the remaining question is whether an existing unconditional
 > licence already covers your case. If your work is software only, and you do not care about
