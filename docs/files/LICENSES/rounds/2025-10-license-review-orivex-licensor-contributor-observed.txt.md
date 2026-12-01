@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 `ACD-1.0.review-readings.md` §1.215 の一次資料として置く。ACD の §1.4（Dedicator）・§2.6（貢献者）・§15.3・§4.2 に当たる。
 
+Piana 氏は Licensor が全ての著作権者を指すのか、原著作物の権利者を指すのかを問い直した。ACD では二人が別々に持つコードを一緒に配る場合を例に、それぞれが何に対する Dedicator で、どこまで許諾できるかを示せる。 [公開記録の該当発言](../../../../LICENSES/rounds/2025-10-license-review-orivex-licensor-contributor-observed.txt#L23-L23) · [ACD-1.4 §1.4](../../../../LICENSES/ACD-1.4.txt#L84)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。引用を含めて全文を置いた。
