@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 `ACD-1.0.review-readings.md` §1.202 の一次資料として置く。ACD の §6.4（モデルと出力に権利が在るかを決めない）、§1.7 の定義、§10（条件が無い）に当たる。
 
+TRPL の議論では、別ライセンスにする予定の入力を処理できなければ、独占的な出力だけでなく他のオープンソースの出力も作れないと指摘された。ACD では、異なる条件の入力を扱う場合に、モデルや出力に新たな義務が生じるかを確かめられる。 [公開記録の該当発言](../../../../LICENSES/rounds/2025-12-license-discuss-trpl-functional-output-observed.txt#L54-L56) · [ACD-1.4 §6.4](../../../../LICENSES/ACD-1.4.txt#L357)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。3 通とも引用を含めて全文を置いた。
