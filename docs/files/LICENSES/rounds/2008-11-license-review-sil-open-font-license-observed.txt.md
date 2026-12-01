@@ -17,6 +17,10 @@ SIL Open Font License 1.1 の審査（`license-review`・2008-11・全 51 通）
 
 ## How
 
+フォントのデザインを変えた場合に製品名を使えるかと、ライセンス本文を改変して同じ識別子で配れるかを分ける。OFLのReserved Font Nameがかかる対象と、ACD §10.5が扱う文書を同じものとして比較しない。
+
+[ACD-1.5 草案 §4.3](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L49-L56) ／ [ACD-1.5 草案 §6.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L311-L314) ／ [ACD-1.5 草案 §10.5](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L452-L469) ／ [SIL Open Font License](https://openfontlicense.org/open-font-license-official-text/)
+
 公開アーカイブのローカルの写しから 2026-11-11 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。引用で終わる通は引用の始まりで切り、ヘッダにそう書いた。
 
 ## Constraints
