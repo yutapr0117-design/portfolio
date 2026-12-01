@@ -60,6 +60,13 @@ def drafts(root="."):
         return 2
 
 
+def _historical_quote_present(quote: str, source: str) -> bool:
+    """履歴も省略前後の全断片を照らす。比較用の正規化後も省略の境界を保つ。"""
+    from _lib_dossier import _draft_quote_present
+    parts = [norm(piece) for piece in re.split(r"\.{3}|…", re.sub(r"[*`]", "", quote))]
+    return _draft_quote_present(" … ".join(piece for piece in parts if piece), norm(source))
+
+
 def _drafts(root="."):
     """「N.M draft as adopted on <日付>」を添えた引用が、その日付の草案の本文に逐語で在るか (議題 43 の例外 (1)・2026-11-30・(A))。
 
@@ -119,8 +126,7 @@ def _drafts(root="."):
                 cache[(ver, day)] = (f"{len(bodies)} 版", bodies)
             c, bodies = cache[(ver, day)]
             n += 1
-            parts = [x for x in (norm(y) for y in re.split(r"\.{3}|…", re.sub(r"[*`]", "", raw))) if len(x.split()) >= 3]
-            ok = any(all(x in b for x in parts) for b in bodies)
+            ok = any(_historical_quote_present(raw, b) for b in bodies)
             print(f"  [{'在る' if ok else '無い'}] {os.path.relpath(f, root)} {ver} draft {day} (その日の草案 {c}) ← {norm(raw)[:80]!r}")
             if not ok:
                 miss.append(raw)
@@ -135,14 +141,66 @@ def _drafts(root="."):
             if not m:
                 continue
             body = _historical_file(root, m.group(2), f"LICENSES/{m.group(1)}")
-            parts = [x for x in (norm(y) for y in re.split(r"\.{3}|…", re.sub(r"[*`]", "", raw))) if len(x.split()) >= 3]
-            ok = bool(body) and all(x in norm(body) for x in parts)
+            ok = bool(body) and _historical_quote_present(raw, body)
             pn += 1
             print(f"  [{'在る' if ok else '無い'}] {os.path.relpath(f, root)} {m.group(1)}@{m.group(2)} ← {norm(raw)[:80]!r}")
             if not ok:
                 pmiss.append(raw)
     print(f"草案の file を commit で名指す印つきの引用 {pn} 件: その commit の file に逐語で在る {pn - len(pmiss)} / 無い {len(pmiss)}")
     return 1 if (miss or pmiss) else 0
+
+
+def historical_draft_quote_selftest() -> tuple[int, list[str]]:
+    """一時 git の日付指定と commit 指定を、実 drafts consumer で照合する。"""
+    import contextlib
+    import io
+    import subprocess
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    cases = [
+        ("absent two words", "Mandatory royalties", False),
+        ("present two words", "No restrictions", True),
+        ("absent one word", "Unprecedented", False),
+        ("lost short condition", "No restrictions apply to this example … mandatory royalties", False),
+        ("empty fragments", "… … … … … … …", False),
+        ("ASCII empty fragments", "... ... ... ...", False),
+        ("trailing ellipsis", "No restrictions …", True),
+        ("leading ellipsis", "… No restrictions", True),
+        ("ordered fragments", "First synthetic fragment … Last synthetic fragment", True),
+        ("reversed fragments", "Last synthetic fragment … First synthetic fragment", False),
+        ("reused occurrence", "First synthetic fragment … First synthetic fragment", False),
+        ("inside word", "restrictions apply to this", True),
+        ("word suffix", "strictions apply to this", False),
+    ]
+    failed, count = [], 0
+    with TemporaryDirectory(prefix="acd-historical-quote-") as temporary:
+        root = Path(temporary)
+        (root / "LICENSES").mkdir()
+        source = root / "LICENSES/ACD-9.9-DRAFT.txt"
+        source.write_text("Synthetic header.\n" + "-" * 80 + "\nNo restrictions apply to this example.\n"
+                          "First synthetic fragment. Last synthetic fragment.\n", encoding="utf-8")
+        def git(*args):
+            environment = {**os.environ, "GIT_AUTHOR_NAME": "Synthetic fixture", "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
+                           "GIT_COMMITTER_NAME": "Synthetic fixture", "GIT_COMMITTER_EMAIL": "fixture@example.invalid",
+                           "GIT_AUTHOR_DATE": "2020-01-01T12:00:00+0000", "GIT_COMMITTER_DATE": "2020-01-01T12:00:00+0000"}
+            return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True,
+                                  check=True, env=environment).stdout.strip()
+        git("init", "-q")
+        git("add", "LICENSES/ACD-9.9-DRAFT.txt")
+        git("commit", "-qm", "Synthetic fixture")
+        commit = git("rev-parse", "HEAD")
+        for mode in ("day", "commit"):
+            prefix = "9.9 draft as adopted on 2020-01-01" if mode == "day" else f"`LICENSES/ACD-9.9-DRAFT.txt@{commit}`"
+            for label, quote, expected in cases:
+                (root / "LICENSES/fixture.md").write_text(f'{prefix} *"{quote}"*\n', encoding="utf-8")
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    status = drafts(str(root))
+                count += 1
+                if status != (0 if expected else 1) or output.getvalue().count("[在る]" if expected else "[無い]") != 1:
+                    failed.append(f"{mode} {label}: exit={status}, {output.getvalue()!r}")
+    return count, failed
 
 
 _ROLE_SUBJ = re.compile(r"(?:steward|委員長|委員会|理事会|起草者|事務局長)\s?(?:は|が)(?!ら)"
