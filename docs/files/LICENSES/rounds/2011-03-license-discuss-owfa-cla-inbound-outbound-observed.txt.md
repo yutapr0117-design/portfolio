@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 ## How
 
+プロジェクトが投稿を受理する条件に署名を求める場合、未署名でも既に受け取ったコードを利用できるかを先に確認する。§1.11・§10.4の投稿の定義と、§5.4(d)が認める条件にWork・Resultの使用を縛る例外がないかを引き分ける。
+
+[ACD-1.5 草案 §1.11](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L119-L126) ／ [ACD-1.5 草案 §5.4](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L274-L287) ／ [ACD-1.5 草案 §10.4](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L440-L450) ／ [Apache License 2.0 本文](https://www.apache.org/licenses/LICENSE-2.0)
+
 公開アーカイブのローカルの写しから 2026-11-12 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。どの通も引用を含めて全文を置いた。
 
 ## Constraints
