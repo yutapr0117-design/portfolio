@@ -222,3 +222,5 @@ Check 489 から `generate_spdx_license_xml.py --identity-self-test` を実行�
 
 Check 489 は `add_round.py --sender-self-test` も実行する。Q / B / 異なるcharsetの表示名、平文名、
 アドレス、別人、選択条件なしの対照で、符号化された差出人の取り落としを防ぐ。実際の保存は行わない。
+
+- Check 489 は `add_round.py --month-self-test` で、同じ月の入力の反復を一意な受領通数に見せず、保存前に拒否する境界を照合する。
