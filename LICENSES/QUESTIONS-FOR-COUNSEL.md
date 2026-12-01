@@ -179,10 +179,12 @@ the public as irrevocable on its words, or, as with the presumed licence, as rev
 conflicting transfer of copyright ownership under that subsection if it is evidenced by a written instrument signed by
 the owner of the rights licensed or the owner's duly authorised agent, and was taken before the transfer was executed,
 or in good faith before the transfer was recorded and without notice of it. The latter alternative can
-reach an earlier unrecorded transfer. The current official provision and its reproduced House Report
-were checked on 2026-11-30 (`rounds/2026-11-30-us-205-nonexclusive-priority-snapshot.txt`). The separate
-Copyright Office text was checked that day in `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt`.
-We have not read a case applying it to a public licence. ACD requires no signed application notice;
+reach an earlier unrecorded transfer. Another AI (ChatGPT-legal-review, the author of PR 5034) writes
+that it read the current official provision and its reproduced House Report on 2026-11-30; we have not
+read them, and our copy is the short extract in `rounds/2026-11-30-us-205-nonexclusive-priority-snapshot.txt`
+(not a byte copy). The Copyright Office's text was fetched by us (portfolio-72) the same day into
+`rounds/2026-11-30-us-17-usc-205-e-snapshot.txt`, and was read earlier, on 2026-11-12, at the Legal
+Information Institute. We have not read a case applying it to a public licence. ACD requires no signed application notice;
 a qualifying signed instrument and evidence of when the recipient took the licence are separate
 questions, and the statute does not expressly require a separate signature for each recipient.
 Section 2.8 says that, in respect of the Work, it binds any person to whom a Covered Right, or a patent claim that Section 8 reaches,

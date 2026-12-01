@@ -30,7 +30,7 @@ canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-O
 
 `README.md` の「使いたい人」の案内と `LICENSES/README.md` の表がこの file を指す。
 
-2026-11-30: 米国 §205(e) の署名者・二つの時点要件・先行する未記録の譲渡を区別した。署名だけで優先が決まるとも、署名のない許諾が無効になるとも案内しない。出典と未確認の適用問題は本文と counsel 問 1(j) に置く。
+2026-11-30: 米国 §205(e) の署名者・二つの時点要件・先行する未記録の譲渡を counsel 問 1(j) で区別した。署名だけで優先が決まるとも、署名のない許諾が無効になるとも案内しない。本文の米国の段は main の文のまま（`rounds/2026-11-30-us-17-usc-205-e-snapshot.txt` の参照と 1967 年の立法史の未確認の記録を保つ）。PR 5034 の書き換えは採らず、別の AI の写し `rounds/2026-11-30-us-205-nonexclusive-priority-snapshot.txt` は問 1(j) から帰属の形で引く（2026-12-01）。
 
 ## Audience-specific notes
 
