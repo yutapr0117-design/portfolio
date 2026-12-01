@@ -40,6 +40,8 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 ## Change impact
 
+Check489 の行は受領本文の版を分類前に特定する52条件の実CLI対照も含む。凍結版の全文とヘッダ除去本文を照合し、草案の正規化pinはraw照合に含めない。
+
 この冊の行を消すと 105 が「地図に無い Check」で止める。冊ごと消すと、`CHECK_MAP_FILES` の 2 つ目が無くなり、105 が 108 行分の欠けで止める。
 
 ## Audience-specific notes
