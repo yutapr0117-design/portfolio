@@ -273,6 +273,10 @@ def main(argv: list[str]) -> int:
             return 1
         print(f"self-test: {res.attempted} passed")
         return 0
+    unknown = [arg for arg in argv if arg.startswith('--') and arg not in {'--version', '--map', '--out'}]
+    if unknown:
+        print(f"Unknown option: {unknown[0]}", file=sys.stderr)
+        return 2
     version = argv[argv.index("--version") + 1] if "--version" in argv else submission_target_version(L)
     to_v = None
     if "--map" in argv:
