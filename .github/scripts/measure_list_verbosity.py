@@ -25,8 +25,9 @@
 略語などを自然言語として解析するものではない。過去の数値は修正後の再測定値として使わない。**短い文・短い段落は
 読みやすさの側**なので、「長い」と「密である」は別に測る。
 
-**CI には入れない（意図的）。** 公開アーカイブの取得が要る。
+**実アーカイブの計測は CI には入れない（意図的）。** 公開アーカイブの取得が要る。
 `verify_dossier_quotations.py` / `measure_clause_clarity.py` と同じく、手で回す道具である。
+本人の文を切り分ける合成対照だけは `--self-test-voices` で Check 489 が実行する。
 
 使い方:
     python3 .github/scripts/measure_list_verbosity.py --fetch       # 既定の 3 か月を取得して測る
@@ -43,6 +44,8 @@ import re
 import statistics
 import sys
 import urllib.request
+
+from census_decision_statements import own_text
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
@@ -137,7 +140,7 @@ def split_parts(msg):
     cut = body.find("-------------- next part")
     head = body[:cut] if cut >= 0 else body
     kept = []
-    for line in head.split("\n"):
+    for line in own_text(head).split("\n"):
         s = line.rstrip()
         if s.lstrip().startswith(">"):
             continue
@@ -226,7 +229,49 @@ def density_selftest():
     return 1 if errors else 0
 
 
+def voice_selftest_errors():
+    """実mboxを計測し、引用を prose に入れず delivered / inbox は保つ。"""
+    from pathlib import Path
+    import tempfile
+    from unittest.mock import patch
+    own = "Own five words are here."
+    cases = [
+        ("normal", own, own),
+        ("pipe", own + "\n| Quoted words are not mine.", own),
+        ("indented pipe", own + "\n  | Quoted words are not mine.", own),
+        ("angle", own + "\n> Quoted words are not mine.", own),
+        ("long attribution", own + "\nOn " + "a long date " * 15 + "wrote:", own),
+        ("Outlook", own + "\n-----Original Message-----\nQuoted words are not mine.", own),
+        ("interleaved", own + "\n| Quoted words.\nI also wrote these words.", own + "\nI also wrote these words."),
+        ("inline pipe", own + "\nI compare alpha | beta.", own + "\nI compare alpha | beta."),
+        ("attachment", own + "\n-------------- next part --------------\nAttached words are not prose.", own),
+    ]
+    bad = []
+    for label, body, expected in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            for lst, sender, text in [(LISTS[0], "yuta.yokoi at example.test", body),
+                                      (LISTS[1], "someone at example.test", own)]:
+                msg = ("From author at example.test  Mon Jan  1 00:00:00 2024\n"
+                       f"From: {sender} (Author)\nDate: 1 Jan 2024 00:00:00 +0000\n\n{text}\n")
+                Path(directory, f"{lst}-2024-January.txt").write_text(msg, encoding="utf-8")
+            with patch.dict(measure.__globals__, CACHE=directory):
+                rows = measure(("2024-January",))
+            row = next((r for r in rows if r["ours"]), {})
+            inbox = len(body.split("-------------- next part", 1)[0].split())
+            delivered = len(body.split())
+            if (row.get("prose"), row.get("inbox"), row.get("delivered"), row.get("attached")) != (
+                    len(expected.split()), inbox, delivered, delivered - inbox):
+                bad.append(label)
+    return bad
+
+
 def main():
+    if "--self-test-voices" in sys.argv:
+        issues = voice_selftest_errors()
+        for issue in issues:
+            print("FAIL:", issue)
+        print(f"self-test-voices: {9 - len(issues)}/9 passed")
+        return bool(issues)
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--self-test-density", action="store_true")

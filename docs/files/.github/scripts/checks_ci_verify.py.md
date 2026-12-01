@@ -205,6 +205,10 @@ Check 489 は `record_read.py --self-test-dates` の13対照を実行する。�
 
 - Check 489 は引用の取得年月の文脈12対照を実consumerへ通す。親節の出典が小見出しで落ちず、兄弟節や逐語の中の無関係な年月を候補へ入れないことを、一時資料とHTTP代替応答で確かめる。
 
+- Check 489 は `measure_list_verbosity.py --self-test-voices` の9対照も実行し、本人の prose だけから引用を除いて delivered / inbox の指標を保持する。
+
+- Check 489 は `find_quote_retractions.py --self-test-voices` の10対照も回し、引用中の原発言・撤回・譲歩を外側の差出人へ帰属させないことを照らす。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 489 の役の自己申告 census**: 架空の通の `--count-self-test` で、同じ通の行の反復を通数へ加算しないこと、全文で役名の行を区別すること、初回・最終月を保つことを確認する。実 corpus や在任の判断は CI に持ち込まない。

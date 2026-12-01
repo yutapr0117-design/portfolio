@@ -281,8 +281,9 @@ def run(ctx):
     #   (件名の key と日付の組・key は道具と同じ title_key) で、アーカイブ無しに再現できる (11-15 に 800 / 486 で一致)。
     #   読了の行を足して AS-OF を直し忘れる形と、日付が会話の始まりでない行 (道具は会話に当て直すが、ここでは
     #   外れる) の両方を RED にする。読了の 519 行のうち 33 行は候補の外の会話で、M に入らないのが正しい
-    from read_thread import selection_errors
+    from read_thread import cleaning_errors, selection_errors
     bad.extend(f"(h) 読む会話の選択: {issue}" for issue in selection_errors())
+    bad.extend(f"(h) 読む本人の文: {issue}" for issue in cleaning_errors())
     m = re.search(r"候補 (\d+) 本のうち (\d+) 本を読んだ。(\d+) 本は読んでいない", text(L / "AS-OF.md"))
     if not m:
         bad.append("(h) AS-OF.md: 「候補 N 本のうち M 本を読んだ。K 本は読んでいない」が読めない")

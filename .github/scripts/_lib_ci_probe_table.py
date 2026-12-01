@@ -146,4 +146,6 @@ def tools489(draft_version: str) -> tuple:
         (["_selftest_record_read_entry.py"], r"record entry self-test: [1-9]\d* / [1-9]\d* passed"),
         (["_lib_quote_context.py", "--self-test"], r"quote context self-test: 12 / 12 passed"),
         (["checks_license_register_structure.py", "--self-test-objection-progress"], r"objection-progress self-test: [1-9]\d* passed"),
+        (["find_quote_retractions.py", "--self-test-voices"], r"self-test-voices: 10/10 passed"),
+        (["measure_list_verbosity.py", "--self-test-voices"], r"self-test-voices: 9/9 passed"),
     )

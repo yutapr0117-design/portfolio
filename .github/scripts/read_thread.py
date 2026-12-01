@@ -2,14 +2,14 @@
 """read_thread.py — census の会話 1 本を、引用行を除いて時刻順に出す (未読を読むための道具・2026-11-15・9b)。
 
 **なぜ在るか**: オーナーの依頼「未読の OSI スレッドを 5 人で無くして、反映して」(2026-11-15)。census は会話を数えるが
-本文を出さないので、各自がアーカイブの月の file から通を手で拾っていた。引用 (`>` と Outlook の Original Message) を
+本文を出さないので、各自がアーカイブの月の file から通を手で拾っていた。共通の own_text で引用 (`>`・`|`・Outlook の Original Message 等) を
 除くので、別人の文を発言者の文として引く誤り (1c が 11-15 に踏んだ) も減る。当て直しの輪番 (2f の提案 (B)) にも使う。
 
 使い方 (repo の root で・DOSSIER_ARCHIVE_CACHE にアーカイブの写し):
     python3 read_thread.py --start 2002-03-13 --subject "OSD modification regarding what license can require of user"
     python3 read_thread.py ... --deciders-only     # 決める側の通と最初の通だけ
     python3 read_thread.py ... --max-words 400     # 1 通の語数の上限 (既定 600)
-出すもの: 通ごとに [番号] 日付・差出人 (決める側には ★)・本文 (`>` で始まる引用行と署名の後を除く)。
+出すもの: 通ごとに [番号] 日付・差出人 (決める側には ★)・本文 (集計と同じ引用の境界と、署名の後を除く)。
 最後に、通の数・決める側の通の数・語数。会話の切り方は census_decision_statements.conversations() と同じ。
 """
 import argparse
@@ -22,8 +22,9 @@ import census_decision_statements as c  # noqa: E402
 
 
 def clean(body: str) -> str:
+    """集計と同じ本人の文から、読取表示では署名と writes: の導入行も除く。"""
     out = []
-    for ln in body.split("\n"):
+    for ln in c.own_text(body).split("\n"):
         if ln.strip() in ("--", "-------------- next part --------------") \
                 or re.match(r"\s*-{3,}\s*Original Message\s*-{3,}", ln, re.I):
             break  # 署名・添付・Outlook の形の引用 (">" の無い別人の文) から先は本人の文ではない
@@ -31,6 +32,24 @@ def clean(body: str) -> str:
             continue
         out.append(ln)
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+
+
+def cleaning_errors() -> list[str]:
+    """共通の引用境界を表示だけが外し、他人の文を本人の文として出さない。"""
+    cases = [
+        ("Own words.", "Own words."),
+        ("Own words.\n| Other person's decision.", "Own words."),
+        ("Own words.\n  | Other person's decision.", "Own words."),
+        ("> Other words.\nOwn response.\n | More quoted words.\nOwn conclusion.", "Own response.\nOwn conclusion."),
+        ("On " + "a long attribution " * 8 + "wrote:\n> Other words.\nOwn response.", "Own response."),
+        ("Someone wrote:\n> Other words.\nOwn response.", "Own response."),
+        ("Own words.\n-- \nSignature", "Own words."),
+        ("Own words.\n-----Original Message-----\nOther person's words.", "Own words."),
+        ("Own words.\n-------------- next part --------------\nAttachment", "Own words."),
+        ("Someone writes:\n> Other words.\nOwn response with an inline | character.", "Own response with an inline | character."),
+    ]
+    return [f"case {i}: {clean(body)!r} != {expected!r}" for i, (body, expected) in enumerate(cases, 1)
+            if clean(body) != expected]
 
 
 def select_conversation(convs: dict, start: str, subject: str) -> list:
