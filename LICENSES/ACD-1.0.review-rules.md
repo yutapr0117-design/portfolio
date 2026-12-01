@@ -41,14 +41,13 @@ corpus は**メーリングリストのアーカイブ全体を測った記録**
 | 5 | *"**Every possible variation** of the application of the license must meet the OSD"* | **条件が無いので変化の幅が小さい** —— 適用者は本文を編集せず、選択肢も持たない（§10.1 / §4b）|
 | 6 | *"It must be **possible to comply with the license on submission**"*（例として SSPL が挙がっている） | 受領者として Work を使う条件は無いが、Dedicator の不行使の約束（§5・§12）等は存在する。役割を分けて遵守可能性を説明する。**2026-11-30 訂正**: 旧文は「義務が 1 つも無いので、遵守は自明」と述べ、同じ表の基準 2 が挙げた Dedicator の義務を落としていた |
 | 7 | *"The license must **fill a gap that currently existing licenses do not fill**"* | **gap の主張は任意ではなく要件だった。** B10 がこれに当たる。1 文の形は §B.0 と入口ページに置いた |
-| 8 | *"The text must be the **complete license**; overlays like Commons Clause and exceptions like ClassPath will not be approved in isolation"* | 別のライセンスに重ねる条件や例外だけではなく、本文一式を持つ。§1.10 は EU 指令を参照するので、旧「外部参照 0 件」は正しくない。別文書の条項を取り込むことと、法律を定義の中で参照することを区別する（2026-11-30 訂正。原典の基準 8 と引用は変わっていない）|
+| 8 | *"The text must be the **complete license**; overlays like Commons Clause and exceptions like ClassPath will not be approved in isolation"* | 別のライセンスに重ねる条件や例外だけではなく、本文一式を持つ。§1.10 は EU 指令を参照するので、旧「外部参照 0 件」は正しくない。別文書の条項を取り込むことと、法律を定義の中で参照することを区別する（2026-11-30 訂正）。**2026-12-01 補足:** 指定語の不在は補助的な測定である（§1.67 R2）。完全なライセンスであるかは、許諾・条件・適用方法が本文で完結し、他の文書へ追加条件を委ねないかを読んで確認する。原典の基準 8 と引用は変わっていない |
 
 **同じ節に、基準の外側から効く 2 文がある。どちらも我々に不利な向きである。**
 
 1. *"**Approval of a license with the same or similar terms in the past does not bind the OSI**
    to approval of a newly submitted license."* ——**§1.69 で見つけた「MIT-CMU は *redundant* と
-   名指しされて承認された」を、そのままは押せない。** 既存本文の承認は、新規提出で
-   重複が障害にならないことを示さず、基準 7 の gap の説明も免除しない。
+   名指しされて承認された」を、そのままは押せない。** 重複が障害でないことは示すが、
    **過去の承認は次の承認を拘束しない**と明文で述べられている。
 2. *"Members of the license-review list are highly skilled … **Their consensus that a license does
    not ensure software freedom may, in some cases, be the justification for rejecting a license
