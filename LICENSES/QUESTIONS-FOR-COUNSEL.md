@@ -667,9 +667,12 @@ one"*, and no signal associated with the Work is to be read as a Reservation *"s
 Covered Rights and patent claims of the Dedicator are concerned"*. §6.3: the Dedicator withdraws
 a Reservation made in respect of the Work *"to the fullest extent the Dedicator is able"*, and disclaims reliance on it; where the Reservation is another rightsholder's, *"the Dedicator has no power to withdraw it and Section 6.3 does not purport to give one; the disclaimer of reliance is given in every case"*. *(2026-11-29: matched to the ACD-1.4 text.)*
 
-**Why we doubt it.** Whether a rightsholder can bind itself in advance never to make a
+**Why we doubt it.** Under Article 4(3) of Directive (EU) 2019/790 a reservation is the
+rightsholder's statutory act. Whether a rightsholder can bind itself in advance never to make a
 reservation remains a question for counsel. The related Hamburg decision does not, on the source
 we have read, answer that question. In its [announcement of 10 December 2025](https://justiz.hamburg.de/gerichte/oberlandesgericht/gerichtspressestelle/ki-und-urheberrecht-hanseatisches-oberlandesgericht-weist-berufung-zurueck-1126528)
+(the path as another AI, the author of PR 5276, read it on 2026-11-30; the path we read on 2026-09-20 was 404 by
+2026-10-10, and the court's own PDF version, with its sha256, is recorded in `jurisdictions-sources.md` §9a(9))
 on 5 U 104/24, the court reports attributing an agency's reservation to the photographer because
 he used the agency to exploit his photographs; it also reports that the reservation lacked the
 required machine-readable form. Those findings concern attribution and form in that relationship,
