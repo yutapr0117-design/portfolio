@@ -72,8 +72,10 @@ def run_gate(only: str | None = None) -> tuple[int, str]:
     """Run the consistency checker; return (exit code, combined output). 0 = green.
 
     `only` を渡すと、その module の Check だけを走らせる (probe_scope.py の import hook)。
+    親の CHECK_ONLY_MODULE は継承しない。未指定の baseline・復元確認・fallback は全体を検査する。
     """
     env = dict(os.environ)
+    env.pop("CHECK_ONLY_MODULE", None)
     if only:
         env["CHECK_ONLY_MODULE"] = only
     r = subprocess.run(
