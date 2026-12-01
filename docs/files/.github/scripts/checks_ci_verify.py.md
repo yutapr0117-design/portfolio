@@ -40,6 +40,8 @@ Check 489 は Check 476 の引用除外を実行する 24 対照も持つ。第�
 
 Check 489 は `attribution_range_selftest_errors()` で実 Check 470 の範囲と列を検査する。範囲の中間条を含める正常系と、単なる列・範囲外・未知の条・引用内の番号を誤って受け入れない対照を持つ。
 
+Check 489 は引用 drift 2 道具の実 CLI を 18 対照で検査する。submission gate の実 main も合成の通過・停止条件を用いた 10 対照で検査し、不正な引数では origin・gate の判定を始めないことを確かめる。引数なし・比較元だけ・同じ版同士・help を保持し、余分な引数や不正な版指定から測定結果を作らないことを確かめる。
+
 - monolith が `_ctx = SimpleNamespace(...)` を組み、**元の実行位置（Check 344 の後・348 の前）**で `checks_ci_verify.run(_ctx)` を呼ぶ（順序保存・連続ブロックゆえ reorder なし）。
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
