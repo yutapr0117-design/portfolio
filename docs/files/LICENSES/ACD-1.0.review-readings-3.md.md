@@ -18,6 +18,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 
 ## How
 
+§1.302 はライセンス文書を改変する許諾と、その改変物の名称の制限を別々に読む。2001 年の GPL の文書についての発言を、改名だけを求める規則へ狭めない。
+
 節の形は `review-readings-2.md` と同じ。読了は `record_read.py`（論点の無い会話は `--log-only`・`--start` は census の
 会話の始まりの日付で、違えば道具が止まる）。register・against・errata に効く点は読んだ人が自分で書く（against の新しい行は
 `against-2.md` の末尾へ）。本文への種は 1c へ送る。
