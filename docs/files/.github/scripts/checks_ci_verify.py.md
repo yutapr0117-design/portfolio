@@ -105,6 +105,7 @@ Check489は `moved_clauses --command-self-test` の26条件で、動作の混在
 - Check 489 は `_selftest_entry_roots.py` の実CLI12条件を実行する。別rootにしか無い入口の未確認引用でmanifest更新を止め、対象内本文・cacheだけに在る正常引用と既存の対象外資料の扱いを対照する。正式な資料・manifestやHTTPには触れない。
 
 - Check 489 は `_selftest_redline_matching.py` で、本文類似の同率を番号で裁定しないことを実 CLI と関数の合成対照で確かめる。既存凍結版との出力同一性は変更時に別途照合する。
+- Check 489 は `_selftest_revision_draft.py` の23条件を実行する。一時 Git の過去/現在の草案、tag/branch、曖昧な過去、明示path、台帳のrevisionを実CLIで比べ、現在の草案名を過去の入力に混ぜる退行を止める。実際の読みや台帳の更新は行わない。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
