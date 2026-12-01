@@ -637,12 +637,15 @@ one"*, and no signal associated with the Work is to be read as a Reservation *"s
 Covered Rights and patent claims of the Dedicator are concerned"*. §6.3: the Dedicator withdraws
 a Reservation made in respect of the Work *"to the fullest extent the Dedicator is able"*, and disclaims reliance on it; where the Reservation is another rightsholder's, *"the Dedicator has no power to withdraw it and Section 6.3 does not purport to give one; the disclaimer of reliance is given in every case"*. *(2026-11-29: matched to the ACD-1.4 text.)*
 
-**Why we doubt it.** Under Article 4(3) of Directive (EU) 2019/790 a reservation is the
-rightsholder's statutory act. Whether a rightsholder can bind itself in advance never to make one,
-and whether a reservation placed by a host or platform (not a rightsholder) has any effect for the
-purpose of the exception, are questions on which a German appellate court has ruled in a case
-about the same exception (HansOLG 5 U 104/24; `jurisdictions-sources.md` §9a(9)) — we have read the
-court's own announcement, not the judgment.
+**Why we doubt it.** Whether a rightsholder can bind itself in advance never to make a
+reservation remains a question for counsel. The related Hamburg decision does not, on the source
+we have read, answer that question. In its [announcement of 10 December 2025](https://justiz.hamburg.de/gerichte/oberlandesgericht/gerichtspressestelle/ki-und-urheberrecht-hanseatisches-oberlandesgericht-weist-berufung-zurueck-1126528)
+on 5 U 104/24, the court reports attributing an agency's reservation to the photographer because
+he used the agency to exploit his photographs; it also reports that the reservation lacked the
+required machine-readable form. Those findings concern attribution and form in that relationship,
+not an advance promise never to reserve or every host's independent signal. We have read the
+court's announcement, not the judgment (`jurisdictions-sources.md` §9a(9)). Whether ACD's promise
+is effective, and when a host's reservation is attributable to its rightsholder, need separate answers.
 
 ACD-1.4 adds a rule on the Dedicator's own notices (§16.2, 2026-11-10): *"a notice that is
 only a Reservation assigns nothing to other terms (Section 6.2)"*. It is meant to stop an opt-out
