@@ -1,7 +1,6 @@
 ---
 file: .github/scripts/checks_ci_verify.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-30
 last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
@@ -29,6 +28,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - Check 489 は `_lib_dossier.py --self-test-register` の21対照を実行する。英語索引が日本語の追記の節番号を同じ B の行に持つか、番号の接頭辞だけで成功させないことを確認する。実資料の追記欠けを ADVISORY とする Check 503 の運用は変えない。
 - Check 489 は不足アーカイブの年の導出を 7 条件で検査する。--fetch の実呼出経路を一時資料とモック応答で照らし、実アーカイブの取得は行わない。
 - Check 489 は逐語引用の 400 字境界と長文の抽出を一時資料の 9 条件で照らす。外部取得をせず実mainの照合経路も確認する。
+- Check 489 は `build_private_phrase_hashes.py --self-test-sources` で、別々の公開原文を継いだ8語を除外せず、登録したhashがCheck 492の読取りへ届くことを対照する。
 
 ## Constraints
 
