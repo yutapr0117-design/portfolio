@@ -25,6 +25,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.gap-mea
 ## Constraints
 
 - Blue Oak の2019年の公開と2024年の承認を分け、少数採用という参加者の評価を無採用の実測にしない。提出文の使用実例と比較理由も併記する。
+Tiemann氏の2007年の二条件は、合否の必要十分条件や他の承認基準の免除として使わない。B1の法的レビュー未実施とB2の採用の実態を併記し、原投稿の射程と現在の審査基準を分ける（2026-12-01・説明訂正）。
 既存の節を動かさない（他の文書の `§1.1xx` の参照を壊さないため）。引用は逐語で、`verify_dossier_quotations.py` が原文に当てる。
 
 ## Change impact
