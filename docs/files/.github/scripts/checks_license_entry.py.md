@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_entry.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-26
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/checks_license_submission.py (Check 472 の本体) / docs/architecture/check-repository-consistency-map.md (472)
 ---
 
@@ -24,6 +24,9 @@ python3 .github/scripts/check_repository_consistency.py
 ## Constraints
 
 Check 472p は `submission_gate.canonical_attachment_row` で欄の一意性と先頭の source path を確認し、同moduleの10対照も毎回実行する。再現コマンドの出力が正しくても、審査者へ示す主sourceが違う欄は通さない。
+
+- 472o の履歴の免除は `sent`・`posted`・`record` などを単語全体として照合し、大小文字を区別しない。`present`・`represents`・`unsent`・`unrecorded` の一部で別の版への現在の主張を免除しない。履歴の語があることは記述の意味の正しさを証明せず、同じ文の読みは人が確かめる。
+- `message_version_claims` が材料の版を読み、`message_version_selftest_errors()` の12対照を Check 489 が実行する。正式な提出材料は書き換えない。
 
 - 番号の inventory は Check 472 の本体（`checks_license_submission.py`）が持つ。ここは下位部だけ。
 
