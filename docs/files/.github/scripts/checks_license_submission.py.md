@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_submission.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / docs/architecture/check-repository-consistency-map.md (全 Check の一覧) / docs/architecture/total-check-runbook.md §9 (総数の権威)
 ---
 
@@ -46,6 +46,9 @@ Check 477 は貼り付け本文の Version 行で正本を選び、凍結ファ�
 ## Constraints
 
 - Check 463 の legal-review 行は、レビューの有無について文字を含む開示を求め、答えを `None` に固定しない。現在の不在の開示、具体的なレビューの開示、空欄・空白・記号だけの欄の6対照を、表へ適用する同じ条件で毎回実行する。開示の事実性・品質をこの条件で認定するものではなく、現存する「弁護士のレビューは無い」という資料は変更しない。
+
+- Check 463 / 463b の材料表では、必須項目に対応する行を一つにする。同じ答えを含む重複も、空欄を含む重複も、読み手にどの行を使わせるか曖昧になるので停止する。和文の行は辞書へ畳まずに保持し、既存の項目の照合条件で数える。任意の別項目や gap (a)/(b)/(c) の補足行を一律に禁止しない。
+- `requirement_row_failures()` の8対照を毎回実行する。既存の行の有無・事実欄の条件と分けて一意性を確かめ、事実の正しさや法的レビューの質を認定しない。
 
 - **`# ── N.` の section header と docstring inventory の bijection は Check 45 が強制する。**
   片方だけ動かすと RED
