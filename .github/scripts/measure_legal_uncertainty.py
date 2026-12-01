@@ -27,6 +27,8 @@
 """
 from __future__ import annotations
 
+import argparse
+
 import re
 import sys
 from collections import Counter, defaultdict
@@ -292,9 +294,13 @@ def baseline() -> dict[int, dict[str, int]]:
 
 
 def main(argv: list[str]) -> int:
-    if argv and argv[0] in ("-h", "--help"):
-        print(__doc__)
-        return 0
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--pin", action="store_true", help="今日の数を基準線へ書く")
+    try:
+        options = parser.parse_args(argv)
+    except SystemExit as exc:
+        return int(exc.code)
     by, errs = count()
     base = baseline()
     print("| 節 | " + " | ".join(KEYS) + " | 基準線からの増減 (Q+P+J+E) |")
@@ -343,7 +349,7 @@ def main(argv: list[str]) -> int:
     print(f"# scan_draft_ambiguity の候補のうち §19 の行が語で受けていないもの: {len(un_scan)} / {n_scan}（[帯の人]・候補を見たと言うには 0）: " + ", ".join(un_scan))
     for e in errs:
         print(f"# ⚠ {e}")
-    if "--pin" in argv:
+    if options.pin:
         block = "\n".join(f"{n} " + " ".join(str(by.get(n, Counter())[k]) for k in KEYS) for n in range(1, 17))
         text = LEDGER.read_text(encoding="utf-8")
         new = re.sub(r"<!-- BASELINE-DATA\n.*?-->", lambda _m: f"<!-- BASELINE-DATA\n{block}\n-->", text, flags=re.S)

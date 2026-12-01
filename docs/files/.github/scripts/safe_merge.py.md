@@ -47,6 +47,8 @@ python3 .github/scripts/safe_merge.py 3060 --dry-run  # 確かめるだけ
 
 ## Constraints
 
+- 未知オプションをGit/ghや衝突fileへ触れる前に exit 2 で拒否する。--resolve / --dry-run / --reland は択一で、--resolveには対象fileだけを渡す。確認指定と書込モードの混在を黙って優先しない。
+
 - **`--reland` で新しい PR を出したら終了コードは 3**（最後の行 `RELANDED <旧> <新>`）。新しい PR は列に入っていないので、列を回す人が末尾に足す（2026-11-29・#4348 の載せ直しの #4360 が列から落ちた）。
 - 回すのは consistency だけで、verify の全段（lint・e2e）は回さない。並行の merge で壊れるのは、数と参照の照合だからである。e2e は PR の CI が見る。
 - force-push、rebase した branch の push、auto merge はしない。衝突したら、新しい branch へ cherry-pick して出し直す（PR branch へ main を merge しない規律と同じ）。

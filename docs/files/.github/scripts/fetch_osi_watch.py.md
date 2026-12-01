@@ -26,6 +26,8 @@ python3 .github/scripts/fetch_osi_watch.py <保存先>
 
 ## Constraints
 
+- 取得より前に全引数を解釈する。保存先は一つ、対応する変更指定は --to-cache。未対応の --dry-run / --check、略記、余分な保存先は exit 2 で拒否し、HTTP取得・日次写し・baseline・cacheを変更しない。
+
 - **CI に入れない**（`PEER-REVIEW-WATCH.md` §5）。Mac で動くセッションが手で回す。
 - **opensource.org は 1 並列・8 秒間隔で、URL を足さない。** 一括取得で Cloudflare に遮断された実害がある。403 が出たらその日は再試行しない。
 - 今月のページの 404 は、月の最初の投稿が来るまでの正常な状態である。ただし 404 は「投稿が無い」の証拠ではなく、取得できなかったという事実である。

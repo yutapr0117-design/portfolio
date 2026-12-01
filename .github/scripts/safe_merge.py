@@ -35,6 +35,8 @@ cherry-pick し、衝突の塊を次の 2 つに限って解く: 数だけが違
 """
 from __future__ import annotations
 
+import argparse
+
 import json
 import re
 import shutil
@@ -381,14 +383,28 @@ def revert_check(head: str, base: str, days: int = 4) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("targets", nargs="*", help="PR番号又は衝突したfile")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--resolve", action="store_true", help="手元の衝突だけを解く")
+    mode.add_argument("--dry-run", action="store_true", help="mergeせず確かめる")
+    mode.add_argument("--reland", action="store_true", help="必要なら新しいbranchへ載せ直す")
+    parser.add_argument("--allow-revert", action="store_true", help="意図したrevertを許す")
+    try:
+        options = parser.parse_intermixed_args(argv)
+        if options.resolve:
+            if not options.targets or options.allow_revert:
+                parser.error("--resolve にはfileだけを指定する")
+        elif len(options.targets) != 1 or not options.targets[0].isdigit():
+            parser.error("PR番号を一つ指定する")
+    except SystemExit as exc:
+        return int(exc.code)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
-    if "--resolve" in argv and "-h" not in argv and "--help" not in argv:
-        files = [a for a in argv if not a.startswith("--")]
-        if not files:
-            print("使い方: safe_merge.py --resolve <衝突した file> …")
-            return 2
+    if options.resolve:
+        files = options.targets
         rc = 0
         for fn in files:
             p = Path(fn)
@@ -406,11 +422,7 @@ def main(argv: list[str]) -> int:
         if MOVED_RECENT:
             print("注意: AS-OF の「直近の 1 件」で main 側を採った。自分の側の 1 件は LOG へ移す: " + " / ".join(MOVED_RECENT))
         return rc
-    args = [a for a in argv if not a.startswith("--")]
-    if len(args) != 1 or not args[0].isdigit() or "-h" in argv or "--help" in argv:
-        print(__doc__)
-        return 0 if ("-h" in argv or "--help" in argv) else 2
-    pr, dry = args[0], "--dry-run" in argv
+    pr, dry = options.targets[0], options.dry_run
     info = json.loads(run(["gh", "pr", "view", pr, "--json", "state,headRefName,headRefOid,statusCheckRollup"]).stdout)
     if info["state"] != "OPEN":
         print(f"STOP: #{pr} は {info['state']}")
@@ -429,7 +441,7 @@ def main(argv: list[str]) -> int:
             files = [ln for ln in mt.stdout.splitlines()[1:] if ln and not ln.startswith(("Auto-merging", "CONFLICT"))]
             print(f"#{pr} は Architecture pipeline が起動していない —— いまの main と衝突している ({', '.join(files[:4])})。"
                   "GitHub は衝突する PR の workflow を起動しない")
-            if "--reland" in argv:
+            if options.reland:
                 return reland(pr, info)
             print("STOP: --reland を付けて回すと、新しい branch へ載せ直す")
             return 1
@@ -452,7 +464,7 @@ def main(argv: list[str]) -> int:
         base = run(["git", "rev-parse", "origin/main"]).stdout.strip()
         ok, msg = overlay_check(pr, head, base)
         print(msg)
-        if not ok and "--reland" in argv:
+        if not ok and options.reland:
             # 数の行だけの衝突なら、新しい branch へ載せ直して新しい PR を出す (merge はしない・50 の依頼)。
             #   衝突しなくても、重ねた形が数の行で赤のこともある (AS-OF の件数が main 側のまま 498 (h) で赤・#3222・2f の依頼)。
             #   reland は載せ直した後に sync_stated_counts --apply を回し、consistency が赤のままなら止まるので、どちらも渡す
@@ -470,7 +482,7 @@ def main(argv: list[str]) -> int:
         print("STOP: main が 3 回続けて動いた。少し待ってから回す")
         return 1
     reverted = revert_check(head, base)
-    if reverted and "--allow-revert" not in argv:
+    if reverted and not options.allow_revert:
         print(f"STOP: #{pr} は main の最近の commit を巻き戻している (古い file の写しを commit した形・2026-11-23 の #3905):\n  "
               + "\n  ".join(reverted[:6]) + "\n意図した revert なら --allow-revert を付けて回す。そうでなければ、その file を "
               "いまの main から取り直して自分の変更だけを当て直す")

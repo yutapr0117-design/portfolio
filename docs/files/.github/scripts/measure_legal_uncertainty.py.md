@@ -21,6 +21,8 @@ canonical-ref: LICENSES/LEGAL-UNCERTAINTY.md
 
 ## Constraints
 
+- 基準線の変更指定は --pin。未知の --dry-run、略記、余分な位置引数を計数前に exit 2 で拒否し、基準線を書かない。--help は位置によらず説明だけで終える。
+
 「出典あり」の行の法源の file が無ければ ⚠ を出して終了コード 1。数が減ることは不確実性が減ったことの必要条件で、十分条件ではない（台帳の「establish しないこと」）。
 
 ## Change impact
