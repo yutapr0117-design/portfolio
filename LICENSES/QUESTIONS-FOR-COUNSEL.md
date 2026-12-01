@@ -497,8 +497,14 @@ the words. The covenant keeps the claims that attack the use itself: those that 
 such as unfair competition, and those that treat it as without legal basis, such as unjust enrichment
 (German civil code section 812, Japan's civil code article 703). It leaves out a claim that only
 accompanies a use, such as an injury
-caused by a machine You run. A claim against selling a trained model stays in, because §1.7 makes
-that sale a Computational Use and so a use of the Work.
+caused by a machine You run. A claim treating the sale of a trained model as wrongful use of the Work
+can fall within §5.1, because §1.7 includes the making, distribution and use of models resulting from
+that processing. But Computational Use alone does not put every claim about the model within the
+covenant. Section 5.2's last paragraph excludes the Dedicator's rights in other material that it makes
+or makes available, and terms or measures it applies to that material, even where its use is a
+Computational Use of the Work. A model the Dedicator makes without applying ACD to it must be assessed
+on that footing. If it contains a copy of the Work or part of it, that copy remains the Work or that
+part, and Section 5 reaches terms to the extent they restrict what may be done with that copy.
 
 **Why we doubt it.** In 1.3 we read trademark claims as surviving because the conduct is the
 misrepresentation §11.3 excludes (`ACD-1.3-CHANGELIST.md`). That reading does not hold on the
