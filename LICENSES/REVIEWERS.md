@@ -386,9 +386,9 @@ curl -s https://yutapr0117-design.github.io/portfolio/LICENSES/FROZEN.md \
 # Expected output: 0 (grep exits 1 for zero matches). Other names require inspection.
 grep -icE "yokoi|portfolio|github|https?://" LICENSES/ACD-1.4.txt
 
-# Placeholders: only §16.1's notice template, which the adopter fills in
-# their own notice — the licence text itself needs no editing            → expect 1
-grep -cE "<[^>]+>|\[year\]|\[name\]|YYYY" LICENSES/ACD-1.4.txt
+# Inspect the matching line: expect the Full text field inside §16.1's sample notice.
+# This locates the listed placeholder patterns; review the match in context.
+grep -nE "<[^>]+>|\[year\]|\[name\]|YYYY" LICENSES/ACD-1.4.txt
 
 # Section count                                                       → expect 16
 grep -cE "^[0-9]+\. [A-Z]" LICENSES/ACD-1.4.txt
