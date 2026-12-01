@@ -340,6 +340,9 @@ def main() -> int:
     if not rows or len(ids) != len(set(ids)):
         print("ERROR: corpus is empty or contains duplicate identifiers; no measurement was made.", file=sys.stderr)
         return 2
+    if not rows:
+        print("No licence texts selected; no comparison can be reported.", file=sys.stderr)
+        return 1
 
     hits: dict[str, list[str]] = {t: [] for t in TERMS}
     near_patent_output: list[str] = []
