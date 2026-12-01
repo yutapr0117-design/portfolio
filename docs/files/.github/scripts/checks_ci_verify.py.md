@@ -168,6 +168,7 @@ Check 489 は `add_round.py --selection-self-test` で、保存する通の件�
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
+- **Check 489 の役の自己申告 census**: 架空の通の `--count-self-test` で、同じ通の行の反復を通数へ加算しないこと、全文で役名の行を区別すること、初回・最終月を保つことを確認する。実 corpus や在任の判断は CI に持ち込まない。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
 - **Check 489 の帰属照合**: `verify_dossier_attribution.py --self-test-attribution` の41対照で、人名と年の組・名前の境界・差出人の表示名・役職などの注記・正常な帰属を実際の照合入口へ当てる。外部のアーカイブを読んだり書き換えたりせず、合成の通と一時文書だけを使う。
 - **Check 489 の草案引用**: `_lib_dossier.py --self-test-draft-quotes` の93対照を回す。468w/468a の読取り関数に凍結原文・作業中の草案それぞれの合成入力を渡し、全引用断片・順序・単語境界・原文の欠落・本文の外を根拠にしないことを確認する。468x は実CI入口で After の短い否定語・逆順・空引用を検出し、後続 Before・再改の印・削除側の正常な例を保つ13対照を含む。
