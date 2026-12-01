@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/prepare_version_freeze.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定の手順) / LICENSES/SUBMISSION-MATERIALS.md (§0 申請の日の手順) / LICENSES/ACD-1.4-CHANGELIST.md (記述子の下書き)
 ---
 
@@ -48,6 +48,8 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 `--report` の「{版} 草案は … と述べる」の段（2026-11-16）は、その版だけを名乗る文が、その版の本文に無い語（試作で外した語）を引いている行を出す。errata・against と、版を名に持つ作業の文書、ほかの版も名乗る文は除く。測った値: main で 1 件（clause-reference の経緯の文・正しい）、T77 の枝で +2 件（§1.453 と submission-osd の OSD 5 の行・本物）。Check にしなかった理由は `check-repository-consistency-map.md` §2.9。
 
 ## Constraints
+
+`errata_closures` は `_lib_errata_closure.closure_matches` で定型の否定を除いた印を順に読み、最初に残った印の版へ数える。複数版の肯定印を持つ E24 のような行の既存の割当ては保つ。否定印だけの行は未閉鎖に残す。この集計を使う凍結説明・Check 498(j)・同期・未閉鎖一覧にも同じ判定が届く。自己検査による資料の生成・数値同期は一時ディレクトリだけで行う。
 
 - **判断はしない。** 文を読む書き換え（Check 444m）と、`measure_descriptor_carryover.py` が出す条の読み直しは人が行う。
 - **作業ツリーを書き換える。** LICENSE と llms 系は版を置換し、版を述べる行の適用の日付も直す（Check 444l が照合する）。過去の経緯を述べる文まで変わることがある。commit の前に差分を読み、`ACD-1.1-CHANGELIST.md` §0.13「改名は一括置換しない」に従って直す。

@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_dossier.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.against.md (不利な事実の register) / docs/architecture/file-size-budget.md (Check 495 のバイトの予算)
 ---
 
@@ -35,6 +35,8 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 分けた日は `AGAINST_FILES` に 2 つ目の file 名を足す（番号の範囲は file の順）。
 
 ## Constraints
+
+`dossier_counts` と `count_sites` の閉鎖集計は `_lib_errata_closure.closure_matches` を使う。既存の最後の状態セルと閉鎖印の形式は保ち、「1.5 草案で閉じたとは言えない」など、印に直接付く定型の否定を閉鎖済み件数・番号へ加えない。対応する否定形と限界は helper の mirror に列挙する。
 
 - 一覧の順は #N の順と同じにする（#N の参照の解決は番号で行う）。
 - `startswith("ACD-1.0.against")` で名前を見ている所（472e の除外・`find_quote_retractions.py`）は、2 つ目の file 名がその接頭辞を持つ限りそのまま働く。

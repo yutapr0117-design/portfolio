@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_draft_counts.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/checks_license_draft.py (Check 468n / 468s / 定義語) / .github/scripts/checks_license_self_reporting.py (Check 460 (x))
 ---
 
@@ -32,6 +32,8 @@ uses, bad = defined_term_uses(cur_clauses)
 ```
 
 ## Constraints
+
+`errata_list_mismatch`（468i）は、指定版の閉鎖印を `_lib_errata_closure.closure_matches` で読む。否定された印を、草案の変更一覧がその errata を閉じたと名乗る根拠にしない。順向き・逆向きとも同じ集合を使い、否定の対象外の印と版指定は従来どおり照合する。
 
 - 読めないもの（区間・申告・GPL-3.0 の行・定義）は 0 にせず誤りの文にする。無いと黙る gate にしない。
 - 460 (x) は英語の "N words from the title to *END OF TERMS*" を読まない。それは 498 (j) が CHANGELIST では ADVISORY と決めた「1.0 から何が変わったか」の下書きである。
