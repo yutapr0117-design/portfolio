@@ -76,3 +76,5 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 ### For third parties / auditors
 
 `----- begin verbatim -----` より下は、元のアーカイブの月の写しの通と同じ byte 列である。
+
+**2026-12-01・空の選択条件:** `--subject` / `--subject-regex` / `--sender` / `--needle` に空文字または空白だけの値を渡すと、引数解析で終了2となり、写しの読取りや保存へ進まない。空条件を常に一致する条件として扱わず、有効な sender/needle に空の追加条件を混ぜて全通へ広がる形も止める。省略した任意条件は従来どおりで、非空の値は書き換えない。全件を件名の正規表現で明示する `--subject-regex ".*"` も保持する。`--selector-self-test` を Check 489 から実行する。
