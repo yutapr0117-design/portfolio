@@ -13,8 +13,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        top-level `license` の spdx_id と url が整合する / 444d sitemap に全文の `<loc>` がある /
        444e llms.txt と llms-full.txt が SPDX 識別子に言及する。
        **444k (2026-11-06)** 人が読む 2 面 (README の案内と画面のフッター) が、適用する版の全文を指す。
-       **444n (2026-11-08)** REUSE.toml の全 file への宣言 (`path = "**"`) が適用する版であること。
-       どの Check も読まず、LICENSE が 1.3 へ進んだあとも 1.0 のままだった。
+       **444n (2026-11-08)** root REUSE.toml を TOML として読み、全域の実 annotation と各 repository
+       path の最後に一致する annotation が適用する版を述べること。rounds は NOASSERTION override
+       を保つ。この repo の宣言の整合性を検査し、REUSE 適合全般を認証するものではない。
        **444o** discovery index は復号した skills の name と description を対応付ける。
        既存2 skill の欠落を別の宣言で満たさず、JSON escape の有無で版の判定を変えない。
        **444l / 444m (2026-11-07)** 適用する版の隣の日付がその版を確定した日である / 外向きの文書の
@@ -624,14 +625,17 @@ def run(ctx):
                     _bad444.append(f"444o: {_ix444o} を読めない: {_exc444o}")
             _bad444.extend(_skill_license_selftest_errors())
 
-            # 444n — REUSE.toml の全 file への宣言が、適用する版であること。REUSE を読む道具はここだけを見る。
-            #   どの Check も読んでいなかったので、LICENSE が 1.3 へ進んだあとも 1.0 のままだった
-            #   (2026-09-23〜2026-11-08。2026-11-08 の監査で発見)。
-            _ru444n = re.search(r'path = "\*\*"[^\[]*?SPDX-License-Identifier = "([^"]+)"',
-                                (ROOT / "REUSE.toml").read_text(encoding="utf-8"), re.S)
-            if not _ru444n or _ru444n.group(1) != f"LicenseRef-{_spdx444}":
-                _bad444.append(f"444n: REUSE.toml の path = \"**\" が {_ru444n.group(1) if _ru444n else '読めない'} "
-                               f"と宣言し、適用する版 LicenseRef-{_spdx444} と食い違う")
+            # 444n — コメント/文字列中の見本を実 annotation に数えず、同じ root REUSE.toml 内では
+            #   最後に一致する table を読む。受領した第三者の文書への NOASSERTION override も保つ。
+            #   file header / companion / 子階層の REUSE.toml を含む REUSE 適合全般の検査ではない。
+            from _lib_reuse_annotations import root_annotation_problems, self_test as _reuse_test444n
+            try:
+                _reuse444n = (ROOT / "REUSE.toml").read_text(encoding="utf-8")
+                _bad444.extend(f"444n: {_problem}" for _problem in root_annotation_problems(
+                    _reuse444n, f"LicenseRef-{_spdx444}", getattr(ctx, "_member_paths", [])))
+            except (OSError, UnicodeError) as _exc444n:
+                _bad444.append(f"444n: REUSE.toml を読めない: {_exc444n}")
+            _bad444.extend(f"444n: {_problem}" for _problem in _reuse_test444n())
 
             # 444l — 適用する版の隣の日付が、その版を確定した日であること。版を置換しても日付は残るので、
             #   "ACD-1.4 (ACD-1.0 until 2026-10-25)" のように公開面が偽を述べても無音だった (2026-11-07 の予行)。
