@@ -25,6 +25,8 @@ canonical-ref: .github/scripts/measure_legal_uncertainty.py / LICENSES/ACD-1.4-T
 
 末尾に足さない（衝突の元）。行の形を変えるときは section19() の ROW19 と同じ PR で。
 
+法律の特定の権利の例外を章全体の除外と読み替えない。英国の computer-generated の法定定義は、ACD の Machine-Generated Material の定義と別に照合する。
+
 ## Change impact
 
 草案の版が上がれば `ACD-N.M-UNIQUE-READING.md` を作る（道具は glob で最新の版を読む）。
