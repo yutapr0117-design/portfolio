@@ -23,6 +23,8 @@ canonical-ref: LICENSES/ACD-1.4.clause-reference.md / LICENSES/ACD-1.4.txt / LIC
 
 §16.2 の大小非区別は ACD の適用通知の規則として説明する。SPDX 3.0.1 の `LicenseRef-` 接頭辞の構文と同一視せず、3.1-dev の変更予定とも区別する（2026-11-30 訂正）。
 
+§16.5 の承認済み先例は、CPL の IBM と EPL の Eclipse Foundation を区別し、両本文の譲受人の要件を ACD の役割の定義と比較する。役割を譲れるという共通点だけで同じ制度と扱わない。
+
 名は `ACD-1.4.clause-reference` で始まる（470 の版の帰属は `ACD-(1\.[1-9])[.-]` で決まるので、この冊も 1.4 の地図で受ける・d7 の数え）。470b・468y・464b は同じ版の逐条の冊を全部読む形へ d7 が付け替える。
 
 ## Change impact
