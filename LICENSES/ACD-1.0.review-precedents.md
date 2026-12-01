@@ -830,7 +830,7 @@ DiBona 氏 [*"I don't think that any new licenses should be approved unless they
 *"a competently written and valid permissive licence"* と呼んだ Moen 氏である。
 Fontana 氏の最初の問いも *"I'm not suggesting that CC0 does not meet the OSI definition"* から始まる。
 Fogel 氏は撤回のあと [*"I too thought it was basically an open and shut case"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L528-L528) と振り返り、
-*"the discussion has *not* revealed with certainty that CC0 is not approvable."* と書いた。
+[*"the discussion has *not* revealed with certainty that CC0 is not approvable."*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L543-L544)（Fogel 氏は 4(a) がどの程度問題かを調べるよう求めていた。「承認不能と確定していない」という時点の発言を承認勧告には算入できない） と書いた。
 Phipps 氏は *"I would rather see CC0 as it stands now approved so that OSI's list includes a public domain dedication."* と述べている。
 
 Fontana 氏は 2019 年に経緯を語った（`rounds/2019-05-license-discuss-cc0-retrospective-observed.txt`）。
