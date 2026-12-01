@@ -195,6 +195,8 @@ Check 489は凍結後のmutation分類の合成対照も実行する。次版の
 Check 489は凍結時の裏面テンプレートの対照も実行する。合成版で確定物・次版・pointerの役割、参照版、日付、XMLの--versionが合い、存在しない旧一覧の裏面を作らないことを確認する。
 Check489は引用正規化の実入力対照も実行する。MIME本文の符号化した否定語を消した引用は拒否し、正しい復号結果は確認する。MIME宣言の無いliteralと等号末尾の行は勝手に復号・結合しない。
 
+Check 489 は `record_read.py --self-test-dates` の13対照を実行する。実 CLI と実 census を一時資料で通し、不正な読了日を拒否したときの記録・候補・cache・行数表のbyte不変と、正常な日付の更新を照合する。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 489 の役の自己申告 census**: 架空の通の `--count-self-test` で、同じ通の行の反復を通数へ加算しないこと、全文で役名の行を区別すること、初回・最終月を保つことを確認する。実 corpus や在任の判断は CI に持ち込まない。

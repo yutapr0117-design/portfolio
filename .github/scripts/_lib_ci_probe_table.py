@@ -142,4 +142,5 @@ def tools489(draft_version: str) -> tuple:
         (["renumber_refs.py", "--self-test-inputs"], r"input-identity self-test: 9 passed / 9"),
         (["pdf_text.py", "--stream-self-test"], r"stream-self-test: [1-9]\d* passed"),
         (["record_read.py", "--self-test-population"], r"population self-test: 5/5 passed"),
+        (["record_read.py", "--self-test-dates"], r"date self-test: 13/13 passed"),
     )
