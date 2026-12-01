@@ -15,6 +15,8 @@ license-discuss 2000-11 の "The OSD section 7 and the PHP/Zend licenses" から
 
 `ACD-1.0.review-readings-7.md` §1.478 の一次資料として置く（OSD 7 の行の支え）。
 
+Perens 氏が紹介した解説は、再配布先で追加署名を求めないことと、二人目から三人目への経路について当時示せる米国の裁判例が十分かを区別していた。ACD でも、受け手が配布者と別契約を結ばずに得る権利を追える。 [公開記録の該当発言](../../../../LICENSES/rounds/2000-11-license-discuss-osd7-perens-automatic-no-signature-observed.txt#L23-L31) · [ACD-1.4 §4.6](../../../../LICENSES/ACD-1.4.txt#L257)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-24 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
