@@ -21,6 +21,9 @@ canonical-ref: .github/scripts/checks_license_quotation.py (docstring の 470d�
 
 ## Constraints
 
+- 506 は `rounds/` の参照をローカルの写しとして数える前に、`LICENSES/rounds` 内の実在するファイルへ解決するかを見る。欠落・ディレクトリ・範囲外へのリンクは出典として数えない。別に URL / CELEX / 未読の明示があればその経路を保つ。本文の内容や判例との対応、遠隔 URL の到達性を認定する検査ではない。
+- `_selftest_case_local_sources.py` を Check 489 から実行し、実 consumer の正負、既存 Check 471 の射程、および現在の公開資料の全結果を照合する。一時 fixture と公開資料の読み取りだけを使う。
+
 - 470d の作業記録の名の型（`_RECORD470D`）と理由つきの表（`_NOT_OUTWARD470D`）はここに在る。外向きの冊を増やすときは `checks_license_quotation._OUTWARD470B`、記録を外すときはここの表を直す。
 
 ## Change impact

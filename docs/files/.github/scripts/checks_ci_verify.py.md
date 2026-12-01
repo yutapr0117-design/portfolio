@@ -26,6 +26,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
+- Check 489 は `_selftest_case_local_sources.py` の38条件で、判例出典に挙げたローカル写しの実在と範囲、遠隔出典・未読の代替、Check 471 の射程、現在の公開資料の互換性を照合する。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
