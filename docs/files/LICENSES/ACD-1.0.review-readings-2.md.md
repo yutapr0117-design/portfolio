@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-2.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -26,6 +26,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSE
 ## Change impact
 
 `ACD-1.0.against.md`・`ACD-OSI-BOTTLENECKS.md`・`REVIEWERS.md` がこの文書の節を引くことがある。
+
+§1.261 は、受諾行為を要しないという設計だけで契約成立と対価の道を排除せず、実際の成立事実を法律家へ問う（2026-12-01 訂正）。
 
 ## Audience-specific notes
 
