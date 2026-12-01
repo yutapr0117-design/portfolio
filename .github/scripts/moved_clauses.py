@@ -11,7 +11,8 @@
         # 裸の <rev> は、その commit の非 pointer 草案が1本のときだけ読む。現在の草案名を過去へ流用しない。
         # AFTER を省くと作業中の草案。動いた条・新しい条・消えた条を出す
     python3 .github/scripts/moved_clauses.py --ledger LICENSES/ACD-1.5-UNIQUE-READING.md
-        # 台帳の行（"- §x.y … ｜ 本文 <rev>" の <rev> を判定した本文とする）のうち、その条が判定の後に動いたものを出す
+        # 台帳の行（"- §x.y … | 本文 <rev>" の独立セルを判定した本文とする）のうち、その条が判定の後に動いたものを出す
+        # 根拠欄の履歴への言及は使わない。本文セルの重複・壊れた hash は照合不能として止める
 
     python3 .github/scripts/moved_clauses.py --effect-diff
         # 凍結の門「効果の差の読み」の記録 (ACD-N.M-EFFECT-DIFF.md の印) が、いまの候補についてのものかを見る。印に書く sha256 も出す
@@ -44,7 +45,7 @@ RULE = "-" * 80
 STAMP = re.compile(r"<!-- EFFECT-DIFF: base=ACD-(?P<base>\d+\.\d+) commit=(?P<commit>[0-9a-f]{7,40}) body-sha256=(?P<body>[0-9a-f]{64}) "
                    r"readers=(?P<readers>\d+) read-sha256=(?P<read>[0-9a-f]{64}) reapplied=(?P<re>none|[\d.,]+) high=(?P<high>\d+) "
                    r"unsorted=(?P<unsorted>\d+) -->")
-REV_IN_ROW = re.compile(r"本文 `?([0-9a-f]{7,40})`?")
+REV_IN_ROW = re.compile(r"本文[ \t]+(?P<quote>`?)(?P<revision>[0-9a-f]{7,40})(?P=quote)")
 
 
 def working_draft() -> Path:
@@ -344,6 +345,27 @@ def effect_diff_source_selftest_errors() -> list[str]:
     return problems
 
 
+def revision_in_row(line: str) -> str | None:
+    """独立した本文セルだけを読む。根拠中の「以前の本文 HASH」は判定時点ではない。"""
+    cells, start = [], 0
+    for separator in re.finditer(r"(\\*)\|", line):
+        if len(separator[1]) % 2:  # escaped pipe はセルを分けない
+            continue
+        cells.append(line[start:separator.end() - 1])
+        start = separator.end()
+    cells.append(line[start:])
+    fields = [cell.strip() for cell in cells[1:]
+              if re.match(r"本文(?:[ \t]|$)", cell.strip())]
+    if not fields:
+        return None
+    if len(fields) != 1:
+        raise ValueError("判定した本文のセルが複数ある")
+    match = REV_IN_ROW.fullmatch(fields[0])
+    if match is None:
+        raise ValueError("本文セルの完全な commit hash を読めない (7〜40桁の小文字hex・backtickは対で囲む)")
+    return match["revision"]
+
+
 def ledger(path: Path) -> int:
     now, cache, stale, invalid, unread, rows = clauses(load(None)), {}, [], [], 0, 0
     ref = re.compile(r"§(\d+\.\d+)(?:\([a-z]\))?(?![\dA-Za-z_(]|\.\d)")
@@ -356,13 +378,17 @@ def ledger(path: Path) -> int:
         if {m.start() for m in re.finditer("§", head)} != {m.start() for m in matches}:
             invalid.append((i, "条番号の一部だけを読んだ、または条番号を読めない"))
             continue
-        rev = REV_IN_ROW.search(line)
+        try:
+            rev = revision_in_row(line)
+        except ValueError as error:
+            invalid.append((i, str(error)))
+            continue
         if not rev:
             unread += 1
             continue
-        if rev.group(1) not in cache:
-            cache[rev.group(1)] = clauses(load(rev.group(1)))
-        before = cache[rev.group(1)]
+        if rev not in cache:
+            cache[rev] = clauses(load(rev))
+        before = cache[rev]
         # 明示した端点は存在確認のため残す。範囲は両時点の実在する中間の条を含める。
         possible = set(re.findall(r"\d+\.\d+", head)) | set(before) | set(now)
         normalized = head.replace("§", "Section ").replace("・", ", ").replace("、", ", ")
@@ -383,7 +409,7 @@ def ledger(path: Path) -> int:
             if k not in before and k not in now:
                 invalid.append((i, f"§{k} は判定時・現在のどちらの本文にも無い"))
             elif before.get(k) != now.get(k):
-                stale.append((i, k, rev.group(1)))
+                stale.append((i, k, rev))
     print(f"{path.name}: 行 {rows}・判定した本文を名乗らない行 {unread}・当て直しの要る (行, 条) {len(stale)}・照合不能 {len(invalid)}")
     for i, k, r in stale:
         print(f"  {path.name}:{i} §{k} —— 本文 {r} の後に動いた")
