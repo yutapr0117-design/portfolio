@@ -325,6 +325,11 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
     return rows, n, nv
 
 
+def sheet_filename(shown: str) -> str:
+    """既存の出力名を保つ。衝突は呼出側が全入力について書込み前に確認する。"""
+    return re.sub(r"^\.", "_", shown.replace("/", "__")) + ".sheet.md"
+
+
 def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
@@ -365,6 +370,17 @@ def main(argv: list[str]) -> int:
     files = named or (sorted({p for g in (*_OUTWARD470B, "ADOPTING.md", "ACD-OSI-BOTTLENECKS*.md") for p in L.glob(g)})
                       + [ROOT / x for x in PUBLIC if (ROOT / x).exists()])
     if out:
+        # '/' と '__'、先頭の '.' と '_' は同じ出力名になり得る。
+        # 後の文書が先の表を消してから「全冊成功」と言わないよう先に全件を見る。
+        planned: dict[str, Path] = {}
+        for f in files:
+            shown = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else str(f)
+            name = sheet_filename(shown)
+            if name in planned:
+                print(f"ERROR: sheet output collision: {planned[name]} and {f} -> {name}. "
+                      "Use separate output directories or distinct source paths.", file=sys.stderr)
+                return 2
+            planned[name] = f
         out.mkdir(parents=True, exist_ok=True)
     total = 0
     _own_cl: dict[str, dict[str, str]] = {}
@@ -389,8 +405,7 @@ def main(argv: list[str]) -> int:
                     + (f" —— 文書の {version} の番号を {to[0]} の条へ写して並べる" if to else "") + "）\n\n"
                     f"条を名指す文 **{n}**（うち版を名乗る **{nv}** —— その版の本文で読む）。判定はしない。各行を条の本文に当て、"
                     "落ちた但し書き・強めた語・消えた文を探す。\n\n| 行 | 文 | 条の本文 |\n| --: | :-- | :-- |\n")
-            _rel = re.sub(r"^\.", "_", _shown.replace("/", "__"))  # .well-known は隠し file にしない
-            (out / f"{_rel}.sheet.md").write_text(head + "\n".join(rows) + "\n", encoding="utf-8")
+            (out / sheet_filename(_shown)).write_text(head + "\n".join(rows) + "\n", encoding="utf-8")
     print(f"合計 {total} 文（{len(files)} 冊・ACD-{version}" + (f" → {to[0]}" if to else "") + "）")
     return 0
 
