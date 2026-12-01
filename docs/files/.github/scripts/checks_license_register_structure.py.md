@@ -45,7 +45,7 @@ Check 491 は `_lib_bottleneck_indexes` で、列見出しから日英の索引�
 **移した本文を書き換えないため**（書き換えると差分が「移動」ではなく「改変」になり、
 何が動いて何が変わったのか読めなくなる）。
 
-Check 491 の `objection-map_progress` は、反論一覧の `last caught up at #N` をすべて読み、同じ実在する register の項目を指すかを照合する。欠落・読めない番号・未存在の番号・相矛盾する宣言は BLOCKING。同一の宣言の反復は許す。古い実在 ID の記録は有効な記録として残し、最新番号に届いていないことだけを従来の ADVISORY で知らせる。番号や資料を自動更新しない。
+Check 491 の `objection_map_progress` は、反論一覧の `last caught up at #N` をすべて読み、同じ実在する register の項目を指すかを照合する。欠落・読めない番号・未存在の番号・相矛盾する宣言は BLOCKING。同一の宣言の反復は許す。古い実在 ID の記録は有効な記録として残し、最新番号に届いていないことだけを従来の ADVISORY で知らせる。番号や資料を自動更新しない。
 
 `python3 .github/scripts/checks_license_register_structure.py --self-test-objection-progress` は、22 個の純粋な対照、実 `run(ctx)` の 6 条件 × 旧 predicate / 修正版の 12 対照、自己申告と入口の実 module の 4 対照を実行する。旧判定対照は修正版 consumer に従来の件数抽出 predicate を注入するもの。新旧 checkout 全体の比較ではない。原本の読み取りをメモリ上で差し替え、将来の番号の反例が Check 460(k) や入口の語数検査でも止まらないことを確かめる。正常な原本は書き換えず、元ファイルの SHA-256 も保持する。Check 489 がこの CLI を実行する。
 
