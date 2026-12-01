@@ -35,6 +35,8 @@ Check 489 は `find_quote_retractions.py --self-test-sources` の一時mbox11対
 - Check 489 は 470d の front matter 境界を一時資料の10対照で検査する。メタデータの `---` によって、条番号の版を宣言した文書が引用の照合対象から消えないことを確かめる。
 - `_selftest_private_hash_compat.py` の18条件は、合成した既存形式のhashを一時Gitで `read_hashes` → `tree_hits` へ渡し、builder CLIのキーと公開資料除外も対照する。引用比較での符号保持によって既存の私信検出キーを失わない。実私信を読んだり復元したりする検査ではない。
 - Check 489 は `_selftest_signed_quotes.py` で実 CLI 17 条件を対照する。保存済み2012-03の条件つき賛否の正例と符号逆転・欠落、合成した数値・小数・括弧、通常の単語/版番号/日付を検査する。実資料のコピーと空cacheは一時rootだけに置き、原本・正式manifestは更新しない。
+- Check 489 は `_selftest_private_input_encoding.py` の22条件で、私信hash登録の明示入力を復号できない場合の事前停止と、正常UTF-8の固定キー互換性を一時Gitと合成資料だけで照合する。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
