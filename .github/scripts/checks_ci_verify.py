@@ -86,6 +86,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
   489. 版確定日に手で回す道具が今の tree で動く: 確定手順 (ACD-1.1-CHANGELIST.md §0.13) が頼る道具は
        CI のどこからも実行されず、版の命名や本文の書式が変わって壊れても確定当日まで分からない。実際に
        実行し、終了コードと「何かを測った」ことを示す出力 (件数が 0 でない等) を見る。
+       ドシエの公開到達性の検査が、一覧取得失敗を成功扱いしないことも合成資料で照合する。
        .github/scripts/*.py 全件の構文も見る。(BLOCKING)
 
 """
@@ -410,6 +411,7 @@ def run(ctx):
         (["add_law_snapshot.py", "--retrieval-self-test"], r"retrieval self-test: [1-9]\d* passed / 0 failed"),
         (["verify_dossier_quotations.py", "--self-test-summaries"], r"summary-report self-test: 5/5 passed"),
         (["record_read.py", "--self-test"], r"self-test: 10 passed"),
+        (["check_deployed_freshness.py", "--dossier-self-test"], r"dossier reachability self-test: [1-9]\d* passed"),
         # 言い換えの表の範囲・列・小項の展開 (2026-12-01・#5001 の案): 範囲を両端だけに縮める退行は表の行数が少し減るだけで黙る
         (["paraphrase_sheet.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["record_read.py", "--self-test-target"], r"target self-test: 7 passed / 7"),
