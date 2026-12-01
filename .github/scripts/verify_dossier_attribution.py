@@ -136,6 +136,22 @@ _ROLE_SUBJ = re.compile(r"(?:steward|委員長|委員会|理事会|起草者|事
 _REPORTED = re.compile(r"と(?:述べ|書|言|答|返|記|勧告|指摘)")
 
 
+def own_with_inline_annotations(body):
+    """本人が独立行の >>…<< に記した注記を、転送・添付・再引用の外からだけ回収する。"""
+    import census_decision_statements as cds
+    marker = "ACDInlineAnnotationTail"
+    while marker in body:
+        marker += "X"
+    annotations = []
+    pattern = r"(?m)^[ \t]*>>(?![ \t]*>)((?:[^\n]|\n(?![ \t]*\n))+?)<<"
+    for match in re.finditer(pattern, body):
+        # own_text が転送・添付で止まった後の注記は回収しない。同じ境界判定を再利用する。
+        prefix = body[:match.end()] + "\n" + marker
+        if cds.own_text(prefix).endswith(marker):
+            annotations.append(re.sub(r"(?m)^[ \t]*>+[ \t]?", " ", match.group(1)))
+    return cds.own_text(body) + " " + " ".join(annotations)
+
+
 def attribution(root="."):
     """逐語を含む通の差出人と年を、ドシエの同じ文が帰属させている人名 (「X 氏」) と年に当てる (2026-11-12)。
 
@@ -154,15 +170,10 @@ def attribution(root="."):
             return str(email.header.make_header(email.header.decode_header(raw)))
         except Exception:
             return raw
-    def own_plus(body):
-        """引用を除いた本文に、相手の文の中へ ">>…<<" の形で書き込んだ自分の文を足す (portfolio-00 の型 (b)・2026-11-12:
-        McCoy Smith 氏は 2017-04-14 に ">>Have you confirmed … ?<<" と書き、> で始まる行として落ちていた)"""
-        ins = [re.sub(r"(?m)^\s*>+\s?", " ", x) for x in re.findall(r">>(.+?)<<", body, re.S)]
-        return cds.own_text(body) + " " + " ".join(ins)
     # 通の id と返信の連なり (2026-12-01・cb の案): 「先に別の差出人の通に在る」の判定で、Date のずれで順が入れ替わる組を落とすため
     def _ids(v):
         return set(re.findall(r"<[^<>\s]+>", v or ""))
-    msgs = [(who(cds.field(h, "From")), cds._when(cds.field(h, "Date")), norm(own_plus(b)),
+    msgs = [(who(cds.field(h, "From")), cds._when(cds.field(h, "Date")), norm(own_with_inline_annotations(b)),
              cds.field(h, "Message-ID").strip(), _ids(cds.field(h, "In-Reply-To")) | _ids(cds.field(h, "References")))
             for _p, h, b in cds.messages()]
     print(f"通 {len(msgs)} 件 (cache {CACHE})")

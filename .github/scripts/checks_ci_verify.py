@@ -99,6 +99,39 @@ import tempfile
 from pathlib import Path
 
 
+def attribution_annotation_errors(root):
+    """実 --attribution CLI に一時 mbox を渡し、注記の回収で引用境界を越えないことを測る。"""
+    quote = "The original legal statement includes enough words to identify its author"
+    cases = (("ordinary own", quote, True), ("own annotation", ">>" + quote + "<<", True),
+             ("indented own", " >>" + quote + "<<", True),
+             ("wrapped own", ">>The original legal statement includes\n> enough words to identify its author<<", True),
+             ("reply quotation", "> >>" + quote + "<<", False), ("deep quotation", ">>>" + quote + "<<", False),
+             ("nested quotation", ">> >>" + quote + "<<", False),
+             ("forwarded", "My reply.\n-----Original Message-----\n>>" + quote + "<<", False),
+             ("attachment", "My reply.\n-------------- next part --------------\n>>" + quote + "<<", False),
+             ("own before forward", ">>" + quote + "<<\n-----Original Message-----\nOther words.", True))
+    bad = []
+    for label, body, expected in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            (target / "LICENSES").mkdir()
+            cache = target / "cache"
+            cache.mkdir()
+            (target / "LICENSES" / "probe.md").write_text('Reader 氏 2026: *"' + quote + '"*\n', encoding="utf-8")
+            (cache / "license-review-2026-November.txt").write_text(
+                "From reader at example.invalid  Mon Nov 30 00:00:00 2026\n"
+                "From: reader at example.invalid (Alex Reader)\nDate: Mon, 30 Nov 2026 00:00:00 +0000\n"
+                "Subject: Legal interpretation\nMessage-ID: <fixture@example.invalid>\n\n" + body + "\n", encoding="utf-8")
+            result = subprocess.run([sys.executable, str(root / ".github" / "scripts" / "verify_dossier_quotations.py"),
+                                     "--attribution", "--root", str(target)], cwd=root, text=True,
+                                    capture_output=True, timeout=30,
+                                    env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "DOSSIER_ARCHIVE_CACHE": str(cache),
+                                         "DOSSIER_EXTRA_SOURCES": ""})
+            if result.returncode or ("帰属の照合: 一致 1" in result.stdout) != expected or "通 1 件" not in result.stdout:
+                bad.append(f"annotation attribution: {label} (exit {result.returncode})")
+    return bad
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -417,7 +450,7 @@ def run(ctx):
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
     )
-    _bad489 = []
+    _bad489 = attribution_annotation_errors(ROOT)
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),
