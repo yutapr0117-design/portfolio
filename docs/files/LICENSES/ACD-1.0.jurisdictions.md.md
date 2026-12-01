@@ -2,7 +2,6 @@
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
 last-updated: 2026-11-30
-
 last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
@@ -35,6 +34,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 ## Constraints
 
 - §6a の私的複製補償は、2026-12-01 に AI が Luksan 判決の公式全文を照合した記録を持つ。映画の主たる監督に係る 5 条 2 項 (b) の補償に射程を限り、提出者本人や弁護士の検討完了とは扱わない。
+
+- カナダの私的複製（80 条）は複製者本人の私的使用と用途制限に従い、音声記録媒体を対象とする。報酬（81 条）のブランク媒体と混同せず、頒布は商業目的の有無を問わず 80 条の例外から除く（79〜81 条、2026-12-01・AI による公式条文照合）。
 
 - **非規範。** 法的助言ではない。
 - **弁護士の確認を経ていない**（`READY-TO-SUBMIT.md`「残る弱点」1 と一貫）。
