@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -91,6 +91,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > it identifies the successors and transfers within §2.8. The text alone cannot show when a transferee learned of the dedication or whether a recipient relied on it. Section 2.9 addresses insolvency; ordinary assignments are separately covered by §2.8.
 
 **2026-11-28 追記 — 米国の譲受人に対する優先は、署名のある書面が要る（`QUESTIONS-FOR-COUNSEL.md` 問 1 (j) の材料）**: [17 U.S.C. §205(e)](https://www.copyright.gov/title17/92chap2.html)（2026-11-30 に著作権局の掲載から逐語の片で取った写し `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt` に当てた。それまでは別の AI Muse が uscode.house.gov で確かめたと書くだけで、我々は照合していなかった）は、非独占の許諾と競合する著作権の譲渡との優先を定める。その法定の要件は、許諾が *“a written instrument signed by the owner of the rights licensed or such owner’s duly authorized agent”* で示され、かつ譲渡の実行前に取得したか、譲渡の記録前に善意で譲渡を知らずに取得したこと。後者は語の上で、許諾を取得した時点で既に実行されていた譲渡にも当たる（前者が実行の前の許諾を扱うので）。条文は *“prevails … if”* と書き、優先の十分な条件を述べる（それ以前のこの段の「限る」は条文より強かった）。条文の照合は ACD への適用を確立するものではない。ACD-1.4 §16.1・§16.2 の通知だけの適用（署名なし）はこの形式を満たさない。したがって §2.8 の *“to the fullest extent the law permits”* は、この点では §205(e) の要件を当該書面・事実で示せない。譲受人に対する他の抗弁、承継人の約束、禁反言の可否は別問題である。
+
+**2026-12-01 追記 — §205(e) を巡回区レベルで適用した判断は無く、学説の正面の扱いも無い（問 1 (j) の材料の続き）**: 最も新しく §205(e) に触れた巡回区意見 *Great Bowery Inc. v. Consequence Sound LLC*, 174 F.4th 1336 (11th Cir. 2026) でも、§205(e) への言及は 174 F.4th 1348 の 2 件だけである——脚注 4（その場面が *“specifically contemplated by 17 U.S.C. § 205(e)(1)”* だとする補強）と、本文 III.C.3 の仮設例（A が B に非独占ライセンスを与えた後に C に独占ライセンスを与えた場合）の末尾の *“See generally § 205(e)(1); 3 Nimmer § 10.07[B]”* という裏づけ引用で、本件の判断（§501(b) のスタンディングと §106 の権利の分割可能性）には §205(e) の解釈も本件事実への適用も含まれない（判決本文を 2026-12-01 に直接に読んだ）。したがって Great Bowery を §205(e) の「適用例」として書くのは誤りで、直接の適用は地裁レベルの判断に限られる、という従来の整理はこの意見でも変わらない。学説の側でも、公の許諾の終了問題を正面から論じる代表的文献（Armstrong, *Shrinking the Commons*, 47 Harv. J. on Legis. 2 (2010) の全文・Loren (2007)・Reese (2008/2009)）は §203・§304(c) の終了権だけを扱い、§205(e) の記録優先には触れていない（Armstrong は全文で確認）。§205(e) と公の許諾を直接に結びつける議論の一次記録は、判例・学説ではなく `license-discuss` の 2000 年・2004 年のスレッドである。**逆側**: 空白が確定したことは ACD に有利ではない。公の許諾への §205(e) の当てはめを支える巡回区の権威も学説の裏づけも存在しないので、この点は引き続き法律家の問い（問 1 (j)）のままである。
 
 米国著作権局は、放棄をうたう宣誓供述書・宣言・陳述・その他文書を記録する（Compendium of U.S. Copyright Office Practices, 3rd ed., §2311 *“Abandonment”*。2026-11-29 に portfolio-7e が chapter 2300 の PDF を取ると本文を抽出できず、Muse は Wikisource の Compendium 全文（第3版・著作権局の掲載ではない）で文言を確かめたと書く —— 写しは `rounds/` に無く、下の要件と引用は我々は照合していない）。要件は、放棄の対象の特定（著者・題名・登録番号が望ましい）、署名者の氏名、現在の権利者である旨の陳述、放棄した旨の陳述、現在の権利者（ら）の実際の署名、手数料である。記録された文書は公開記録になり、記録の証明書が返される。ただし著作権局は *“without offering any opinion as to the legal effect of the document”* と述べ、記録が放棄を有効にするとは言わない。
 
