@@ -26,6 +26,8 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4.clause-reference.md
 
 ## Change impact
 
+- §2.5 の説明では現行の (a)〜(d) を使う。(a) の Covered Rights の除外、(d) の請求の要件、§6.4 の許可を与えない規則を区別し、旧草案の二つの肢を現在の構造として説明しない。
+
 - 草案の条文を変える commit では、その条の行を同じ commit で直す。
 - 1.5 を確定してこのリポジトリに適用する日に、この file を `ACD-1.5.clause-reference.md` へ改名する —— Check 464b は適用中の版の逐条を `ACD-<版>.clause-reference*.md` の名で読み、無ければ「逐条が見つからない」と鳴る。確定の道具（prepare_version_freeze.py）は逐条を改名しない（1.4 は 2026-11-23 の合議の小議題 3a で手で行った）。
 
