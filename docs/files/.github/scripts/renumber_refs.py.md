@@ -36,6 +36,7 @@ python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 ```
 
 終了コード: many か gone が残れば 1、無ければ 0、対応表又は入力集合を確認できなければ 2。
+終了コード: many か gone が残れば 1、無ければ 0、対応表又は入力文書を読めなければ 2。
 
 ## Constraints
 
@@ -49,6 +50,8 @@ python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 - 小項目に行き先の無い専用行がある場合は `gone` を維持し、親条の対応へ戻さない。
 - `python3 -m doctest .github/scripts/renumber_refs.py` で除外対象・数字の境界・列と範囲の取り込みを再現できる。
 - 番号しか見ない。条の中身が変わった文（言い換え）が新しい条についても真かは、人が読む。
+- 全入力文書を UTF-8 として読み終えてから分類と保存を始める。後の文書が不正 UTF-8・欠落・directory なら、先の文書だけを更新することはない。正常に読めた内容を分類へ渡し、保存直前に再読して別の入力に替えない。
+- この事前読取りは、保存時の障害や同時編集まで含む transaction を保証するものではない。保存は従来どおり順番に行う。
 - 版の名乗りは同じ文の手前だけを見る（。 ; | で切る）。名乗りが前の文に在る引用は one に数えるので、下書きを読んでから `--apply` する。
 
 - 提出対象を替える日に、読み終えた file だけ frontmatter の `clause-numbers` を新しい版にする（Check 472q が、提出側の面の名乗りを SUBMISSION-TARGET と照らす）。書き換えた file に当て直すと 2 度写すので、残りの many / gone は書き換える前の版に当てて数える（`git show <直前>:LICENSES/…`）。
@@ -63,6 +66,7 @@ python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 - **監査人**: 書き換えは対応表の 1 対 1 の行だけで、対応表そのものは両向きの被覆を Check 468n が BLOCKING で見る。
 - **エンジニア**: 実資料への書換えは CI で回さない。Check 468 の合成対照だけが、一時ディレクトリの架空の9.8→9.9で CLI の停止と正常な書換えを確かめる。
 - **エンジニア**: 実資料への書換えは CI では回さない。自己検証は一時資料を用いて Check 489 で実行する。
+- **エンジニア**: 実資料の番号移行は CI では回さない。`--read-inputs-self-test` は一時文書だけを使い、Check 489 から全入力読取りの 13 対照を実行する。
 
 ## Touch points
 

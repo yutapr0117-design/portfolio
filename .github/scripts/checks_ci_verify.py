@@ -734,6 +734,7 @@ def run(ctx):
         (["measure_legal_uncertainty.py", "--self-test-trials"], r"trial-state-controls: 12/12 passed"),
         (["measure_clause_clarity.py", "--self-test-source"], r"SPDX identity controls: 9/9 passed"),
         (["measure_legal_uncertainty.py", "--self-test-submission"], r"submission-reading-controls: 9/9 passed"),
+        (["renumber_refs.py", "--read-inputs-self-test"], r"read-inputs self-test: 13 passed / 13"),
         # 言い換えの表の範囲・列・小項の展開 (2026-12-01・#5001 の案): 範囲を両端だけに縮める退行は表の行数が少し減るだけで黙る
         (["paraphrase_sheet.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["record_read.py", "--self-test-target"], r"target self-test: 7 passed / 7"),

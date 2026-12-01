@@ -17,6 +17,7 @@
     python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md …  # one だけを書き換える
 同一ファイルはパス表記・symlink・hardlink が異なっても一度だけ処理する。別のファイルなら同じ内容でも両方を処理する。
 終了コード: many か gone が残れば 1、無ければ 0、対応表又は入力集合を確認できなければ 2。
+全入力文書を UTF-8 として読んでから分類・保存する。後の文書を読めないときは、前の文書も書き換えない。
 """
 from __future__ import annotations
 
@@ -328,8 +329,10 @@ def fences_selftest() -> int:
     return int(bool(bad))
 
 
-def run(path: Path, cmap: dict[str, list[str]], apply: bool) -> Counter:
-    out, n, unresolved = rewrite(path.read_text(encoding="utf-8"), cmap)
+def run(path: Path, cmap: dict[str, list[str]], apply: bool, text: str | None = None) -> Counter:
+    if text is None:
+        text = path.read_text(encoding="utf-8")
+    out, n, unresolved = rewrite(text, cmap)
     for line, kind, ref in unresolved:
         print(f"  {path.name}:{line} [{kind}] {ref} (対応表と文の両方を読んで決める)")
     if apply and n["one"]:
@@ -349,11 +352,12 @@ def main(argv: list[str]) -> int:
     cmap, total = load_map(args[0], args[1]), Counter()
     try:
         paths = distinct_input_paths(args[2:])
-    except (OSError, ValueError) as exc:
-        print(f"STOP: 入力ファイルの集合を確かめられない: {exc}", file=sys.stderr)
+        inputs = [(path, path.read_text(encoding="utf-8")) for path in paths]  # 全入力を読んでから書き換える (#5963)
+    except (OSError, ValueError, UnicodeError) as exc:
+        print(f"STOP: 入力ファイルの集合を確かめられない／入力文書をすべて読めないため書換えを開始しない: {exc}", file=sys.stderr)
         return 2
-    for path in paths:
-        total += run(path, cmap, "--apply" in argv)
+    for path, text in inputs:
+        total += run(path, cmap, "--apply" in argv, text)
     print(f"合計: one {total['one']}・many {total['many']}・gone {total['gone']}・versioned {total['versioned']}・quoted {total['quoted']}")
     return 1 if total["many"] or total["gone"] else 0
 
@@ -361,4 +365,7 @@ def main(argv: list[str]) -> int:
 if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test-inputs"]:
         sys.exit(inputs_selftest())
+    if sys.argv[1:] == ["--read-inputs-self-test"]:
+        from _selftest_renumber_inputs import main as input_self_test
+        sys.exit(input_self_test())
     sys.exit(main(sys.argv[1:]))
