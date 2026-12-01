@@ -50,7 +50,7 @@ decide what is worth translating, and gives you the commands to check the claims
   criterion is addressed below.
 - **The gap it claims, in one sentence.** **No OSI-approved instrument grants all three of these
   at once**: (i) a **patent licence that survives the transformation of the work into a model** and
-  its outputs; (ii) **no condition on you at all**; and (iii) a grant that expressly reaches
+  its outputs; (ii) **no condition on You in respect of the Work when acting as a recipient** (§10.1 preserves commitments made as a Dedicator); and (iii) a grant that expressly reaches
   **non-copyright rights in data** — the EU sui generis database right and its own verbs,
   *extraction* and *re-utilisation*.
   **(i) and (ii) differ in effect; (iii) differs in what is stated, not in what an
