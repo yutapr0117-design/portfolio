@@ -124,6 +124,107 @@ def quotation_count_errors():
     return bad
 
 
+def partition_counts_476b(text):
+    """§1.133 の立証表を読む。各分類を一度だけ数え、別の表で上書きしない。"""
+    visible, fence = [], None
+    for line in text.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+            visible.append("")
+        elif marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            fence = (marker[1][0], len(marker[1]))
+            visible.append("")
+        else:
+            visible.append(line)
+    headings = [i for i, line in enumerate(visible) if re.match(r"^ {0,3}## 1\.133(?:[ \t]|$)", line)]
+    if len(headings) != 1:
+        return {}, [f"§1.133 の見出しが一意でない ({len(headings)})"]
+    start = headings[0] + 1
+    end = next((i for i in range(start, len(visible)) if re.match(r"^ {0,3}#{1,2} ", visible[i])), len(visible))
+    lines = visible[start:end]
+
+    def cells(line):
+        value = line.strip()
+        if not value.startswith("|") or not value.endswith("|") or value.endswith("\\|"):
+            return []
+        return [part.strip() for part in re.split(r"(?<!\\)\|", value[1:-1])]
+
+    columns = ["組", "本数", "欠くもの", "原文の根拠"]
+    starts = [i for i, line in enumerate(lines) if cells(line) == columns]
+    if len(starts) != 1:
+        return {}, [f"§1.133 の分割表が一意でない ({len(starts)})"]
+    start = starts[0] + 1
+    separator = cells(lines[start]) if start < len(lines) else []
+    if len(separator) != 4 or any(not re.fullmatch(r":?-+:?", part) for part in separator):
+        return {}, ["§1.133 の分割表の区切り行が読めない"]
+    counts, problems = {}, []
+    for line in lines[start + 1:]:
+        if not line.strip() or not line.lstrip().startswith("|"):
+            break
+        row = cells(line)
+        if len(row) != 4:
+            problems.append("分割表の行が4列でない")
+            continue
+        identity = re.fullmatch(r"(P[0-3])(?:\s+\S.*)?", row[0])
+        if not identity:
+            problems.append(f"分割表の未知または読めない分類: {row[0]!r}")
+            continue
+        key = identity[1]
+        if key in counts:
+            problems.append(f"分割表で {key} が重複している")
+        if not re.fullmatch(r"0|[1-9][0-9]*", row[1]):
+            problems.append(f"分割表の {key} の本数が非負整数でない: {row[1]!r}")
+            continue
+        counts.setdefault(key, int(row[1]))
+    if set(counts) != {"P0", "P1", "P2", "P3"}:
+        problems.append(f"分割表の分類が P0〜P3 と一致しない: {sorted(counts)}")
+    return ({}, problems) if problems else (counts, [])
+
+
+def partition_selftest_errors_476b():
+    """同じ分類の二重計上と、表の外からの数の借用を合成資料で再現する。"""
+    heading = "## 1.133 比較の立証\n\n"
+    header = "| 組 | 本数 | 欠くもの | 原文の根拠 |\n|---|---:|---|---|\n"
+    rows = [f"| P{i} 説明 | {n} | 範囲 | 根拠 |\n" for i, n in enumerate((76, 58, 3, 4))]
+    valid = heading + header + "".join(rows)
+    want = dict(zip(("P0", "P1", "P2", "P3"), (76, 58, 3, 4)))
+    cases = [
+        ("normal", valid, want),
+        ("reordered", heading + header + "".join(reversed(rows)), want),
+        ("indent", "\n".join("  " + line for line in valid.splitlines()), want),
+        ("escaped-pipe", valid.replace("| 範囲 | 根拠 |", r"| 範囲 | 根拠 \| 注 |"), want),
+        ("other-section", valid + "\n## 1.134 別の節\n" + rows[0].replace("76", "999"), want),
+        ("fenced-example-before", "```\n" + valid + "```\n\n" + valid, want),
+        ("fenced-example-after", valid + "\n```\n" + rows[0].replace("76", "999") + "```\n", want),
+        ("duplicate-same", valid + rows[0], None),
+        ("duplicate-wrong-first", heading + header + rows[0].replace("76", "999") + "".join(rows), None),
+        ("duplicate-wrong-last", valid + rows[0].replace("76", "999"), None),
+        ("missing-group", valid.replace(rows[2], ""), None),
+        ("unknown-group", valid + rows[0].replace("P0", "P4"), None),
+        ("partial-id", valid + rows[0].replace("P0", "P0x"), None),
+        ("missing-cell", valid + "| P0 別の行 | 76 | 根拠 |\n", None),
+        ("extra-cell", valid + "| P0 別の行 | 76 | 範囲 | 根拠 | 余分 |\n", None),
+        ("unread-count", valid.replace("| 76 |", "| unknown |"), None),
+        ("negative-count", valid.replace("| 76 |", "| -76 |"), None),
+        ("fraction-count", valid.replace("| 76 |", "| 76.5 |"), None),
+        ("missing-heading", valid.replace("1.133", "1.134"), None),
+        ("duplicate-heading", valid + "\n" + valid, None),
+        ("duplicate-table", valid + "\n" + header + "".join(rows), None),
+        ("wrong-column", valid.replace("| 本数 |", "| 数量 |"), None),
+        ("missing-separator", valid.replace("|---|---:|---|---|\n", ""), None),
+        ("empty-table", heading + header, None),
+        ("fenced-only", "~~~\n" + valid + "~~~\n", None),
+        ("borrow-next-section", heading + "\n## 1.134 別の節\n" + header + "".join(rows), None),
+    ]
+    errors = []
+    for name, text, expected in cases:
+        counts, problems = partition_counts_476b(text)
+        if (expected is None and not problems) or (expected is not None and (problems or counts != expected)):
+            errors.append(f"分割表の合成対照 {name}: {counts}, {problems}")
+    return errors
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -241,12 +342,13 @@ def run(ctx):
         _want476b = {"P0": len(_rows476b) - sum(_x in ("S1", "S2", "S3") for _x in _sc476b),
                      "P1": _sc476b.count("S1"), "P2": _sc476b.count("S2"), "P3": _sc476b.count("S3")}
         _gt476b = _gm476b.read_text(encoding="utf-8")
-        _sec476b = _gt476b[_gt476b.find("## 1.133"):]
-        _got476b = {m.group(1): int(m.group(2)) for m in re.finditer(r"^\| (P[0-3]) [^|]*\| (\d+) \|", _sec476b, re.M)}
+        _got476b, _bad476b = partition_counts_476b(_gt476b)
+        _bad476b.extend(partition_selftest_errors_476b())
         check(
-            _got476b == _want476b,
+            not _bad476b and _got476b == _want476b,
             f"Check 476b: §1.133 の分割の内訳 {_got476b} が census の表と一致",
             (f"Check 476b: §1.133 の分割の内訳 {_got476b} が census の表から導いた {_want476b} と一致しない "
+             f"/ 分割表の形: {_bad476b} "
              "(census を生成し直して分類が動いたか、§1.133 の表を手で書き換えた)。立証の根拠の数なので、"
              "census の分類を確かめてから §1.133 を合わせよ"),
             blocking=True,
