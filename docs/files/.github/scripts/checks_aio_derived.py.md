@@ -16,6 +16,7 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 - **Check 93**: aio-manifest.json last_metadata_update field present（ISO-8601）。
 - **Check 94**: update_aio_digests.py / update_binary_aio_organization.py tool integrity（日付 sync helper 参照）。
 - **Check 95**: _lib_io.py date helpers（now_iso8601 / update_webp_xmp_dates / update_mp3_metadata_date）。
+- **Check 442**: binary metadata の構造と権利表示。MP3 は先頭の ID3v2.4 tag をサイズ境界内で歩き、TCOP の文字コードと WCOP の URL 終端を読む。WebP の RIFF 境界、適用版、MP3 の全文 URL も照合する。同じ reader の合成対照を consistency 実行ごとに走らせる。
 
 ## Why
 
@@ -27,6 +28,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 10**）。91-95 は「C
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`（warnings/read/extract は本クラスタ未使用・read_bytes は Path メソッド）。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → 合否・BLOCKING 伝播が byte-equivalent。
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断し docstring inventory + `# ── N.` section を集約。
+- 442 の `_id3_license_fields` は tag/frame の長さ、synchsafe size、全ゼロ padding、TCOP/WCOP の一意性を確認する。TCOP/TXXX は encoding byte の 0（Latin-1）/1（BOM つき UTF-16）/2（UTF-16BE）/3（UTF-8）を厳密に復号する。WCOP は Latin-1 の URL として最初の NUL までを読む。根拠は [ID3v2.4 structure §§3–4](https://id3.org/id3v2.4.0-structure) と [frames §§4.2–4.3](https://id3.org/id3v2.4.0-frames)。
+- WCOP が LICENSE の `Full text:` を指す要件はこのリポジトリの公開ライセンスの整合契約であり、ID3 全般の要件ではない。相対 URL は公開 MP3 のあるサイト root を基準に解決する。同じ版名を含むだけの別 URL は一致にしない。
 
 ## Constraints
 
@@ -34,7 +37,9 @@ owner 合意 C-first の check.py 段階分割（**Phase 10**）。91-95 は「C
 - XMP は単一 packet の top-level Description にある、無修飾の rights language alternative を対象とする限定 reader。複数 packet は一意に読めないため失敗する。全画像データや全 RDF 表現の適合性は検証しない。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
+- **module-global 結合なし**: 入力 root と check は `ctx` 経由。module import は標準ライブラリの `re`/`json`/`urllib.parse.urljoin`。`exec` 不使用。
 - **READ-ONLY**: AIO/binary ファイルを読むが編集しない。C6 semantic 編集ではないため本 module 変更に aio-guardian 承認は不要。
+- **ID3 の射程**: flags がゼロの v2.4 tag/frame を対象にする限定 reader。未対応の版・flags は検証不能として BLOCKING にし、形式一般の仕様違反とは断定しない。無関係な frame 本文の意味、音声データ、後置 tag、全 ID3 形式の適合性は検証しない。
 - **自己整合（Check 45/70/105）**: 本 module の docstring inventory（`  91.`〜`  95.`）と `# ── N.` section は 1 対 1、monolith と合わせて 1..N 連番・map・runbook §9 と bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
 

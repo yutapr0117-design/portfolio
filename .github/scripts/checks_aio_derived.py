@@ -43,7 +43,10 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        誰にも読めない位置にあった**。Check 91 は raw byte 検索なので walk の破綻を見抜けず、
        **「宣言はあるが実態が伴わない」class (#929 / #930) の binary 面**として素通りしていた。
        442c は本 increment で WebP の XMP chunk を resize したので、その構造健全性を対で守る。
-       442d: WebP の `dc:rights` と MP3 の TCOP / WCOP が名乗る版が、LICENSE の適用する版と一致する
+       442d: WebP の `dc:rights` と MP3 の TCOP が名乗る版が、LICENSE の適用する版と一致し、
+       WCOP の実 URL が LICENSE の `Full text:` を指す。TCOP は encoding byte を読み、WCOP は
+       最初の NUL で終わる。重複 TCOP/WCOP、tag/frame の境界違反を拒否する。未対応の版・flags は
+       検証不能として失敗し、ID3 一般の不正とは断定しない。同じ reader の正負対照も毎回実行する。
        (2026-11-06・版確定の予行で発見。Check 444 の面にバイナリが無く、適用する版を上げる日に更新を
        忘れても公開バイナリだけ前の版を名乗ったまま緑だった)。
   95. _lib_io.py date helpers: `_lib_io.py` に `now_iso8601` / `update_webp_xmp_dates` /
@@ -51,6 +54,161 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 """
 import re
 import json
+from urllib.parse import urljoin
+
+
+def _id3_synchsafe(data):
+    """An ID3v2.4 size is four 7-bit bytes, not a masked arbitrary integer."""
+    if len(data) != 4 or any(byte & 0x80 for byte in data):
+        raise ValueError("invalid ID3v2.4 synchsafe size")
+    return sum(byte << shift for byte, shift in zip(data, (21, 14, 7, 0)))
+
+
+def _id3_text(body):
+    """Decode the encoding byte of TCOP/TXXX without replacement characters."""
+    if not body or body[0] not in range(4):
+        raise ValueError("unknown or missing ID3 text encoding")
+    encoding, text = body[0], body[1:]
+    if encoding == 1 and text[:2] not in (b"\xff\xfe", b"\xfe\xff"):
+        raise ValueError("UTF-16 ID3 text requires a BOM")
+    return text.decode(("latin1", "utf-16", "utf-16-be", "utf-8")[encoding])
+
+
+def _id3_license_fields(data):
+    """Read the leading, unflagged v2.4 tag used by this repository.
+
+    This is a bounded reader for TCOP/WCOP and TXXX descriptions, not a general
+    ID3 validator. Other versions, tag flags and frame flags are unsupported and
+    fail verification explicitly. Unrelated frame bodies are skipped by size.
+    Sources: https://id3.org/id3v2.4.0-structure §§3–4 and
+    https://id3.org/id3v2.4.0-frames §§4.2–4.3.
+    """
+    if len(data) < 10 or data[:3] != b"ID3":
+        raise ValueError("missing or truncated ID3 header")
+    if data[3] != 4 or data[4] == 0xff:
+        raise ValueError(f"unsupported ID3 version {data[3]}.{data[4]}")
+    if data[5]:
+        raise ValueError(f"unsupported ID3 tag flags 0x{data[5]:02x}")
+    end = 10 + _id3_synchsafe(data[6:10])
+    if end > len(data):
+        raise ValueError(f"ID3 tag end {end} exceeds file size {len(data)}")
+    pos, count, fields, descriptions = 10, 0, {}, set()
+    while pos < end:
+        if data[pos] == 0:
+            if any(data[pos:end]):
+                raise ValueError(f"nonzero ID3 padding at offset {pos}")
+            break
+        if pos + 10 > end:
+            raise ValueError(f"truncated ID3 frame header at offset {pos}")
+        frame_id = data[pos:pos + 4]
+        if not re.fullmatch(rb"[A-Z0-9]{4}", frame_id):
+            raise ValueError(f"invalid ID3 frame id {frame_id!r} at offset {pos}")
+        size = _id3_synchsafe(data[pos + 4:pos + 8])
+        frame_end = pos + 10 + size
+        if size == 0 or frame_end > end:
+            raise ValueError(f"invalid ID3 frame size {size} at offset {pos} (tag end {end})")
+        flags = data[pos + 8:pos + 10]
+        if flags != b"\0\0":
+            raise ValueError(f"unsupported ID3 frame flags {flags.hex()} at offset {pos}")
+        body = data[pos + 10:frame_end]
+        if frame_id in (b"TCOP", b"WCOP"):
+            name = frame_id.decode("ascii")
+            if name in fields:
+                raise ValueError(f"duplicate ID3 {name} frame at offset {pos}")
+            # URL-link frames have no encoding byte. Bytes after their first
+            # terminator are ignored, unlike the multiple strings in TCOP.
+            fields[name] = (_id3_text(body).rstrip("\0") if name == "TCOP"
+                            else body.split(b"\0", 1)[0].decode("latin1"))
+        elif frame_id == b"TXXX":
+            description, terminator, _value = _id3_text(body).partition("\0")
+            if not terminator:
+                raise ValueError(f"unterminated ID3 TXXX description at offset {pos}")
+            descriptions.add(description)
+        count += 1
+        pos = frame_end
+    if count == 0:
+        raise ValueError("ID3 tag has no frames")
+    return fields, descriptions, count
+
+
+def _id3_license_url_matches(value, full_text):
+    """Resolve a WCOP URL at the published root MP3, then compare its target."""
+    # Same public base as Check 444; the license path comes from LICENSE.
+    site = "https://yutapr0117-design.github.io/portfolio/"
+    if not value or not full_text or any(ord(char) < 0x20 for char in value):
+        return False
+    try:
+        return urljoin(site, value) == urljoin(site, full_text)
+    except ValueError:
+        return False
+
+
+def _id3_license_selftest():
+    """Positive/negative field-reading controls; no published bytes are edited."""
+    def size(value):
+        return bytes((value >> shift) & 127 for shift in (21, 14, 7, 0))
+
+    def frame(name, body, flags=b"\0\0", declared=None):
+        return name + size(len(body) if declared is None else declared) + flags + body
+
+    def tag(frames, padding=b"", flags=0, version=4, declared=None):
+        body = b"".join(frames) + padding
+        return b"ID3" + bytes((version, 0, flags)) + size(len(body) if declared is None else declared) + body
+
+    path = "LICENSES/ACD-9.9.txt"  # Synthetic version, independent of the applied version.
+    url = ("https://yutapr0117-design.github.io/portfolio/" + path).encode()
+    text = "2000 Example. ACD-9.9"
+    date = frame(b"TXXX", b"\x03AIO:MetadataLastModified\x00" + b"2000-01-01")
+    tcop = frame(b"TCOP", b"\x03" + text.encode())
+    wcop = frame(b"WCOP", url)
+    base = [date, tcop, wcop]
+    cases = [
+        ("plain", tag(base), True, url.decode()),
+        ("short padding", tag(base, b"\0\0"), True, url.decode()),
+        ("URL terminator", tag([date, tcop, frame(b"WCOP", url + b"\0ACD-0.0")]), True, url.decode()),
+        ("hidden URL", tag([date, tcop, frame(b"WCOP", b"https://example.invalid/\0" + url)]), True, "https://example.invalid/"),
+        ("duplicate WCOP", tag(base + [wcop]), False, ""),
+        ("duplicate TCOP", tag(base + [tcop]), False, ""),
+        ("unknown encoding", tag([date, frame(b"TCOP", b"\x04" + text.encode()), wcop]), False, ""),
+        ("bad UTF-8", tag([date, frame(b"TCOP", b"\x03" + text.encode() + b"\xff"), wcop]), False, ""),
+        ("no UTF-16 BOM", tag([date, frame(b"TCOP", b"\x01" + text.encode("utf-16-le")), wcop]), False, ""),
+        ("frame beyond tag", tag([date, tcop, frame(b"WCOP", url, declared=len(url) + 4)]) + b"tail", False, ""),
+        ("frame beyond file", tag([date, tcop, frame(b"WCOP", url, declared=len(url) + 4)]), False, ""),
+        ("tag beyond file", tag(base, b"\0", declared=sum(map(len, base)) + 100), False, ""),
+        ("zero frame size", tag(base + [frame(b"TIT2", b"")]), False, ""),
+        ("nonzero padding", tag(base, b"\0not padding"), False, ""),
+        ("short frame header", tag(base, b"TIT2\0"), False, ""),
+        ("tag flags", tag(base, flags=128), False, ""),
+        ("frame flags", tag([date, tcop, frame(b"WCOP", url, flags=b"\0\x08")]), False, ""),
+        ("version", tag(base, version=3), False, ""),
+        ("truncated tag header", b"ID3\x04", False, ""),
+    ]
+    for name, encoding, encoded in (
+        ("Latin1", 0, text.encode("latin1")),
+        ("UTF16 LE", 1, b"\xff\xfe" + text.encode("utf-16-le")),
+        ("UTF16 BE", 1, b"\xfe\xff" + text.encode("utf-16-be")),
+        ("UTF16BE", 2, text.encode("utf-16-be")),
+    ):
+        cases.append((name, tag([date, frame(b"TCOP", bytes((encoding,)) + encoded), wcop]), True, url.decode()))
+    for name, offset in (("tag size MSB", 6), ("frame size MSB", 14)):
+        data = bytearray(tag(base))
+        data[offset] |= 128
+        cases.append((name, bytes(data), False, ""))
+    failures = []
+    for name, data, expected, expected_url in cases:
+        try:
+            fields, descriptions, count = _id3_license_fields(data)
+            if not expected or fields != {"TCOP": text, "WCOP": expected_url} or count != 3 or descriptions != {"AIO:MetadataLastModified"}:
+                failures.append(name)
+        except ValueError:
+            if expected:
+                failures.append(name)
+    url_cases = [(url.decode(), True), (path, True), ("https://example.invalid/" + path, False),
+                 (url.decode().replace("9.9", "9.8"), False), ("\t" + url.decode(), False)]
+    for value, expected in url_cases:
+        if _id3_license_url_matches(value, path) != expected:
+            failures.append(f"URL target {value!r}")
+    return len(cases) + len(url_cases), failures
 
 
 def run(ctx):
@@ -189,53 +347,26 @@ def run(ctx):
 
     if _mp3_442.exists():
         _d442 = _mp3_442.read_bytes()
-        if _d442[:3] != b"ID3":
-            check(False, "", "Check 442a: MP3 に ID3 tag が無い", blocking=True)
-        else:
-            def _ss442(_b):
-                return ((_b[0] & 0x7F) << 21) | ((_b[1] & 0x7F) << 14) | ((_b[2] & 0x7F) << 7) | (_b[3] & 0x7F)
-
-            _end442 = 10 + _ss442(_d442[6:10])
-            _pos442, _n442, _stop442, _reach442 = 10, 0, None, {}
-            _rights442["MP3 TCOP"], _rights442["MP3 WCOP"] = "", ""
-            while _pos442 + 10 <= _end442:
-                _fid442 = _d442[_pos442:_pos442 + 4]
-                if _fid442[:1] == b"\x00":
-                    break  # padding
-                if not all(48 <= _c <= 57 or 65 <= _c <= 90 for _c in _fid442):
-                    _stop442 = (_pos442, repr(_fid442))
-                    break
-                _sz442 = _ss442(_d442[_pos442 + 4:_pos442 + 8])
-                _body442 = _d442[_pos442 + 10:_pos442 + 10 + _sz442]
-                if _fid442 == b"TXXX" and _body442[:1] == b"\x03":
-                    _reach442[_body442[1:].split(b"\x00")[0].decode("utf-8", "replace")] = True
-                if _fid442 in (b"TCOP", b"WCOP"):
-                    _rights442[f"MP3 {_fid442.decode()}"] = _body442.decode("utf-8", "replace")
-                _n442 += 1
-                _pos442 += 10 + _sz442
-
-            # 442a — walk が破綻しないこと
-            check(
-                _stop442 is None,
-                f"Check 442a: MP3 の ID3 frame walk が完走 ({_n442} frames readable)",
-                (f"Check 442a: MP3 の ID3 frame walk が offset {_stop442[0] if _stop442 else '?'} で破綻している "
-                 f"(不正な frame id {_stop442[1] if _stop442 else '?'})。**これ以降の frame は標準リーダーから "
-                 f"一切読めない** —— 書き込みが成功していても届いていない。原因は直前 frame の size 欄が実データと "
-                 f"ずれていること。`update_binary_aio_rights.py` の repair_malformed_frame が同型の修復を行う "
-                 f"(2026-08-23 実測: COMM@6540 の size が 3 バイト過大で 5 frame が到達不能だった)"),
-                blocking=True,
-            )
-
-            # 442b — Check 91 が要求する field が到達可能であること
-            _need442 = "AIO:MetadataLastModified"
-            check(
-                _need442 in _reach442,
-                f"Check 442b: Check 91 が同期を要求する {_need442} が walk で到達可能",
-                (f"Check 442b: {_need442} が MP3 に存在しても **walk で到達できない位置にある**。"
-                 f"Check 91 は raw byte 検索なので存在は緑になるが、標準リーダーは読めない —— "
-                 f"「宣言はあるが実態が伴わない」状態。まず 442a の破綻を解消せよ"),
-                blocking=True,
-            )
+        _reach442, _n442, _parse442 = set(), 0, None
+        try:
+            _fields442, _reach442, _n442 = _id3_license_fields(_d442)
+            _rights442.update({f"MP3 {_key}": _value for _key, _value in _fields442.items()})
+        except ValueError as _error442:
+            _parse442 = str(_error442)
+        check(
+            _parse442 is None,
+            f"Check 442a: MP3 の ID3 frame 境界と権利 field を検証 ({_n442} frames walked)",
+            f"Check 442a: MP3 の ID3 を検証できない: {_parse442}。境界・文字コード・重複を確認せよ。"
+            "unsupported はこの reader の未対応形式であり、ID3 仕様違反との断定ではない",
+            blocking=True,
+        )
+        _need442 = "AIO:MetadataLastModified"
+        check(
+            _need442 in _reach442,
+            f"Check 442b: Check 91 が同期を要求する {_need442} が walk で到達可能",
+            f"Check 442b: {_need442} への到達を確認できない。まず 442a の検証結果を確認せよ",
+            blocking=True,
+        )
     else:
         check(False, "", "Check 442: canonical MP3 が存在しない", blocking=True)
 
@@ -263,17 +394,30 @@ def run(ctx):
     #   適用する版を上げる日に `update_binary_aio_rights.py` を回し忘れても、公開バイナリだけ前の版を
     #   名乗ったまま全部緑だった (2026-11-06 の 1.4 確定の予行で発見・#2 の面の抜けと同じ形)。
     _lic442 = ROOT / "LICENSE"
+    _license_text442 = _lic442.read_text(encoding="utf-8") if _lic442.exists() else ""
     _m442 = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$",
-                      _lic442.read_text(encoding="utf-8") if _lic442.exists() else "", re.M)
+                      _license_text442, re.M)
+    _full442 = re.search(r"^Full text:\s*(\S+)$", _license_text442, re.M)
     _id442 = _m442.group(1) if _m442 else "?"
     _bad442d = [f"{_k}: {sorted(set(re.findall(r'ACD-[0-9.]*[0-9]', _v))) or '版の表示が無い'}"
                 for _k, _v in sorted(_rights442.items())
-                if set(re.findall(r"ACD-[0-9.]*[0-9]", _v)) != {_id442}]
+                if _k != "MP3 WCOP" and set(re.findall(r"ACD-[0-9.]*[0-9]", _v)) != {_id442}]
+    # The precise target is this repository's licensing contract, not a rule
+    # requiring every ID3 WCOP frame to point at a particular license.
+    if not _full442 or not _id3_license_url_matches(_rights442.get("MP3 WCOP", ""), _full442.group(1)):
+        _bad442d.append(f"MP3 WCOP の URL {_rights442.get('MP3 WCOP')!r} が LICENSE の Full text を指さない")
     check(
         bool(_m442) and len(_rights442) == 3 and not _bad442d,
-        f"Check 442d: WebP dc:rights と MP3 TCOP / WCOP が LICENSE の適用する版 {_id442} を名乗る",
+        f"Check 442d: WebP dc:rights / MP3 TCOP の版と WCOP の全文 URL が LICENSE の {_id442} と一致",
         (f"Check 442d: binary の権利表示が LICENSE の適用する版 {_id442} と違う: {_bad442d or sorted(_rights442)}。"
          "`python3 .github/scripts/update_binary_aio_rights.py` のあと `update_aio_digests.py` を回せ。"
          "**XMP / ID3 を読む機械は公開層から矛盾した権利情報を受け取る** (C6)"),
+        blocking=True,
+    )
+    _cases442, _failures442 = _id3_license_selftest()
+    check(
+        not _failures442,
+        f"Check 442 (reader self-test): ID3 field reader の正負対照 {_cases442} 件が期待どおり",
+        f"Check 442 (reader self-test): ID3 field reader の回帰: {_failures442}",
         blocking=True,
     )
