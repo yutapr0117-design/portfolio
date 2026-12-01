@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-2.md` §1.232 の一次資料として置く。1.4 草案の §2.6（1.0 でも §2.6・貢献の条項）と `against.md` #286 に当たる。
 
+「PR がそのライセンスになるとは本文で強制できない」は Chestek 氏が紹介した Berkus 氏の発言で、直後に本人は異論を述べる。ACD の寄与条項の根拠として読む際は、寄与を作った時点と、採用を求めて提出した時点を区別できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2025-12-license-discuss-contributor-clauses-chestek-express-observed.txt#L35-L36) · [ACD-1.4 §2.6](../../../../LICENSES/ACD-1.4.txt#L168)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
