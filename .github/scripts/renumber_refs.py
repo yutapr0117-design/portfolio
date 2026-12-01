@@ -36,12 +36,12 @@ ROOT = Path(__file__).resolve().parents[2]
 TOKEN = r"\d{1,2}\.\d{1,2}(?:\([a-z]\))?(?![0-9A-Za-z]|\.\d|\()"
 ATOM = r"(?:" + TOKEN + r"|\([a-z]\)(?![0-9A-Za-z(]))"
 REF = re.compile(r"(?P<head>§\s*|\b[Ss]ections?\s+)(?P<num>\d{1,2}\.\d{1,2})(?P<sub>\([a-z]\))?"
-                 r"(?![0-9A-Za-z]|\.\d|\()(?P<more>(?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|to\b|through\b|〜|～|–|—|及び|および|-|/)"
+                 r"(?![0-9A-Za-z]|\.\d|\()(?P<more>(?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|to\b|through\b|〜|～|–|—|−|及び|および|-|/)"
                  r"\s*(?:§\s*|[Ss]ections?\s+)?" + ATOM + r")+)?")
 FILE_BEFORE = re.compile(r"\.md(?:#[^\s`)]*)?`?\]?\)?\s*$")
 DOC_TOKEN = r"\d+(?:\.\d+)*(?:\([a-z]\))?(?![0-9A-Za-z]|\.\d|\()"
 DOC_REFS = re.compile(r"\.md(?:#[^\s`)]*)?`?\]?\)?\s*(?:§{1,2}\s*|[Ss]ections?\s+)" + DOC_TOKEN
-                      + r"(?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|to\b|through\b|〜|～|–|—|及び|および|-|/)"
+                      + r"(?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|to\b|through\b|〜|～|–|—|−|及び|および|-|/)"
                       r"\s*(?:§{1,2}\s*|[Ss]ections?\s+)?(?:" + DOC_TOKEN + r"|\([a-z]\)(?![0-9A-Za-z(])))*")
 OTHER = re.compile(r"(?<![A-Za-z0-9])(?P<instrument>Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
                    r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)"
@@ -277,6 +277,7 @@ def rewrite_regressions() -> list[str]:
     protected.append("See subsections 2.7 in the appendix.")
     protected.append("He wrote \"§2.7\".")
     protected.append("引用「§2.7」。")
+    protected.append("§2.7−8.4")
     bad = [s for s in protected if rewrite(s, cmap)[0] != s]
     for text, expected in [("§2.7 applies.", "§6.1 applies."),
                            ("ACD-1.0 §8.4.\n\n§2.7 applies.", "ACD-1.0 §8.4.\n\n§6.1 applies."),
