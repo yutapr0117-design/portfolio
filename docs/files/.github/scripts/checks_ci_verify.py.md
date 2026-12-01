@@ -98,6 +98,8 @@ Check 489 は `_lib_descriptor_json_probe.py --self-test` も実行し、raw JSO
 
 Check 489 は引用アーカイブ取得の 5 対照を毎回実行し、月途中の cache を更新できることと、取得・空応答・置換の失敗で既存の証拠を失わないことをネットワーク無しで確認する。
 
+Check 489 は `checks_license_register_structure.py --self-test-objection-progress` も実行する。反論一覧の追随番号について、純粋な形式・所属の対照と、実 register / 自己申告 / 入口の読み取り対照を通す。正式資料を書き換えず、未存在の将来番号を追随済みとする退行、相矛盾する宣言の読捨て、古い実在番号まで BLOCKING にする退行を区別する。
+
 ## Constraints
 
 Check 489 は `find_quote_retractions.py --self-test-sources` の一時mbox11対照も実行する。引用元が複数あるときに最古の1通だけへ縮め、別の会話の撤回を失う退行を止める。
