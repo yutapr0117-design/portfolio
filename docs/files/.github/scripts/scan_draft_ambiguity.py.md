@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/scan_draft_ambiguity.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 ---
 
@@ -36,6 +36,12 @@ canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 条件付きの文や、主語を省略した小項目の関係は原文を読む。小項目の参照を親条へ丸めないので、
 親条が小項目を指すだけで自己循環にはしない。逆向きなど展開できない範囲は表の前に STOP (exit 2)。
 (r) の否定条件は `cannot` も読む（2026-12-01）。登録済みの草案 §9.2 mutation が戻す `If it cannot be reformed or enforced` を、`Check 468ab` 自身が拾う。`cannot` だけで `or / nor` が無い条件や、否定の無い列挙は、この型の候補に増やさない。probe は複数文字の下位番号まで帰属させるので、語数や幅の error をこの捕捉の代わりには数えない。
+
+2026-12-01（JST）の (k) 訂正: 同じ節に約束の条番号が現れるだけでは、免責の例外として数えない。
+免責自身の節・項を主語にした `does not limit` の文から、違反の責任について挙げた条番号を読む。§14.2 の連続した文と §8.2 の列挙の両方を扱う。
+約束の側も、その undertaking / covenant / promise が免責に `is subject to` と明示する場合だけ扱いが決まったと数える。
+単なる案内、別の節の例外、免責を約束の違反へ広げる文では候補が残る。既知の構文を拾う検査であり、法的効力や未知の言い回しを判定しない。
+`limiter_gaps` は Check 468ab も使う。`python3 -m doctest .github/scripts/scan_draft_ambiguity.py` で、参照だけを足した場合と例外の否定を消した場合が候補を消さないことを再現できる。
 
 ## Change impact
 

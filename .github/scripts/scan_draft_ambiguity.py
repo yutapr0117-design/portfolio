@@ -236,7 +236,44 @@ def negated_condition_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
 
 def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     """(k) 責任を外す条が、同じ節のどの条も例外として名指していない Dedicator の約束の条 (問い 9 (a) の型)。
-    Check 468ab が 0 を保つ (T83・T88 で 0 にした)。"""
+    Check 468ab が 0 を保つ (T83・T88 で 0 にした)。参照だけでは例外・優先関係を証明しない。
+
+    >>> promise = {'5.1': 'The Dedicator covenants not to sue You.'}
+    >>> limit = 'THE DEDICATOR IS NOT LIABLE FOR DAMAGE ARISING OUT OF THIS DEDICATION.'
+    >>> def gaps(extra='', covenant=promise['5.1']):
+    ...     return [row[2] for row in limiter_gaps({'5.1': covenant, '14.1': limit + extra})]
+    >>> gaps(' See Section 5.1.')
+    [['5.1']]
+    >>> gaps(' Section 14 excludes liability for a breach of Section 5.1.')
+    [['5.1']]
+    >>> gaps(' Section 14 does not limit liability for breach of Section 5.1.')
+    []
+    >>> gaps(' Section 14 does limit liability for breach of Section 5.1.')
+    [['5.1']]
+    >>> gaps(' Section 13 does not limit liability for breach of Section 5.1.')
+    [['5.1']]
+    >>> gaps(' Section 14 does not limit liability for misconduct. See Section 5.1.')
+    [['5.1']]
+    >>> gaps(covenant=promise['5.1'] + ' See Section 14.')
+    [['5.1']]
+    >>> gaps(covenant=promise['5.1'] + ' This covenant is subject to Section 14.')
+    []
+    >>> gaps(covenant=promise['5.1'] + ' This covenant is not subject to Section 14.')
+    [['5.1']]
+    >>> cases = {**promise, '2.5': promise['5.1'], '8.6': promise['5.1'], '14.1': limit,
+    ...          '14.2': "Section 14 does not limit the Dedicator's liability for asserting a claim, "
+    ...                  'or exercising a right, in breach of a covenant in Section 2.5, 5, or 8.6.'}
+    >>> limiter_gaps(cases)
+    []
+    >>> cases['14.2'] = ('Section 14.1 does not limit: (a) liability for misconduct; or '
+    ...                 '(b) liability for asserting a claim, or exercising a right, '
+    ...                 'in breach of Section 2.5, 5.1, or 8.6.')
+    >>> limiter_gaps(cases)
+    []
+    >>> cases['14.2'] = cases['14.2'].replace('does not limit:', 'does limit:')
+    >>> limiter_gaps(cases)[0][2]
+    ['5.1', '2.5', '8.6']
+    """
     out = []
     # 責任を外す条だけ (保証の否認と依拠の否認は約束の違反の責任を外さないので数えない・初版は §6.3 と §13.2 で 26 件の雑音)
     limiters = [k for k, v in flat.items() if re.search(r"NOT LIABLE|is not liable", v) and re.search(r"this dedication", v, re.I)]
@@ -246,15 +283,31 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
                 # 名詞の「undertaking」で Dedicator を縛る条も約束 (2026-11-19・2f: §2.6 "This undertaking binds that Dedicator" を見落とした)
                 or re.search(r"\b(?:undertaking|covenant|promise) binds (?:only )?(?:that|the) Dedicator\b", v)]
     for lk in limiters:
-        # 同じ節の他の条が置く例外も数える (T83 は §14.1 の免責の例外を §14.2 に置いた)。"Section 5, 8.6, or 12.2" も読む
+        # 同じ節の他の条が置く例外も数える (T83 は §14.1 の免責の例外を §14.2 に置いた)。
         sib = " ".join(v for c, v in flat.items() if c.split(".")[0] == lk.split(".")[0])
-        named = set()
-        for grp in re.findall(r"(?:Section|SECTION)S? (\d+(?:\.\d+)?(?:(?:, | or | and |, or |, and )\d+(?:\.\d+)?)*)", sib):
-            named |= set(re.findall(r"\d+(?:\.\d+)?", grp))
-        # 約束の条の側が免責の節を名指して扱いを決めていれば、割れは閉じている (「This undertaking is subject to Section 14」など)
         top = lk.split(".")[0]
+        target = r"(?:" + re.escape(lk) + "|" + re.escape(top) + r")(?=\s|[,.;]|$)(?!\.\d)"
+        named = set()
+        # 条番号の点では文を切らない。明示の「does not limit」の文の、違反の責任の対象だけを読む。
+        # 単なる See / excludes / 別の節の免責 / 次の文の参照は、例外として扱わない。
+        for sentence in re.split(r"\.(?!\d)(?:\s+|$)", sib):
+            carveout = re.search(r"\bSection " + target + r" does not limit\s*", sentence, re.I)
+            if not carveout:
+                continue
+            tail = sentence[carveout.end():]
+            for part in re.split(r";\s*(?:or\s+)?", tail.lstrip(": "), flags=re.I):
+                liability = re.match(r"(?:\([a-z]\)\s*)?(?:the Dedicator's )?liability\b(.*)", part, re.I)
+                if not liability:
+                    continue
+                for grp in re.findall(r"\b(?:in|for) breach of(?: a covenant in)? Sections? "
+                                      r"(\d+(?:\.\d+)?(?:(?:, | or | and |, or |, and )\d+(?:\.\d+)?)*)",
+                                      liability.group(1), re.I):
+                    named.update(re.findall(r"\d+(?:\.\d+)?", grp))
+        # 約束の側は、その約束を主語に免責への従属を明示した場合だけ閉じる。名指しだけでは足りない。
+        treatment = (r"\b(?:This|That|The) (?:undertaking|covenant|promise) "
+                     r"(?:binds (?:only )?(?:that|the) Dedicator, )?is subject to Section " + target)
         open_ = [pk for pk in promises if pk != lk and pk not in named and pk.split(".")[0] not in named
-                 and not re.search(r"\bSections? " + re.escape(top) + r"(?:\.\d+)?\b", flat[pk])]
+                 and not re.search(treatment, flat[pk], re.I)]
         if open_:
             m = re.search(r"arising out of this dedication[^,.]*|this dedication", flat[lk], re.I)
             out.append((lk, m.group(0)[:60], open_))
