@@ -21,6 +21,8 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 
 ## Constraints
 
+§0 の添付作成は prepare_submission_attachment.py を使い、SUBMISSION-TARGET と全文pinと Canonical text の宣言に合う bytes を保存する。生成の成功を提出日ゲートの通過や送信済みの印にしない。
+
 - 貼れる英文を置かない（識別子と URL を除く）。
 - 要件の権威は OSI の process ページ。提出の直前に原典を読み直す。
 
