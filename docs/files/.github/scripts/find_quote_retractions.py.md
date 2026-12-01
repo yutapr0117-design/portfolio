@@ -19,6 +19,8 @@ canonical-ref: .github/scripts/verify_dossier_quotations.py (引用の集め方�
 
 件名は先頭の既知のメーリングリスト名・EXTERNAL ラベル・返信接頭辞だけを外して比較する。ライセンス名や版を含む角括弧、件名の途中の `re:` は保持し、別の話題の撤回や譲歩を混ぜない。`--self-test-subject` は実 main の両モードを一時 mbox で検査し、Check 489 から実行する。
 
+同じ差出人は表示名でなく一意な mailbox で照合する。pipermail の `at` 形式と通常の From を同じアドレスへ揃え、domain の大小だけを畳む。ヘッダの大小・空白・折り返しを読めるが、From の重複や差出人を一意に読めない通は結果を出さず終了 2 とする。`--self-test-sender` は両モードの実 main を一時 mbox で検査する。
+
 ```sh
 DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/find_quote_retractions.py
 ```
