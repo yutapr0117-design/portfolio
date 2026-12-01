@@ -723,7 +723,7 @@ Nelson 氏 2001-10: *"If we're to reject a license, it MUST be for something in 
 
 ### 当たらないと確かめたもの
 
-Chestek 氏 2026-04-18 *"it is also better practice not to define the the grant by enumerating specific rights"*: §4.1 は全 Covered Rights を与え、§4.2 は例示である。同 2026-01-16 *"every possible variation of the license must meet the OSD"*: §16.1 の埋める欄は所在だけで、条件を足す欄が無い。Chestek 氏 2024-02 *"A "contribution" is not defined"*: §1.9 が定義する。
+Chestek 氏 2026-04-18 [*"it is also better practice not to define the the grant by enumerating specific rights"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-6of6.txt#L100-L101)（元の指摘は、公の実演・展示が SaaS で問題になり得るのに列挙から落ちる例を挙げる。ACD では列挙外の行為を包括する語が何かが比較点になる）: §4.1 は全 Covered Rights を与え、§4.2 は例示である。同 2026-01-16 *"every possible variation of the license must meet the OSD"*: §16.1 の埋める欄は所在だけで、条件を足す欄が無い。Chestek 氏 2024-02 *"A "contribution" is not defined"*: §1.9 が定義する。
 
 **この節が establish しないこと。** どれも他の提出についての発言で、OSI の決定ではない。文の選択は我々の読みである。
 
