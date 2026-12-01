@@ -339,7 +339,10 @@ def main(argv: list[str]) -> int:
         #   「両端だけに縮める」退行 (2026-11-30 まで 88 件・36 冊・中間の条 228 を落としていた・#4993 / #5005) を止める
         import doctest
         res = doctest.testmod(sys.modules[__name__], verbose=False)
-        if res.failed or not res.attempted:
+        regressions = reference_regressions()
+        for case in regressions:
+            print(f"reference regression failed: {case}")
+        if res.failed or not res.attempted or regressions:
             print(f"self-test failed: {res.failed} / {res.attempted}")
             return 1
         print(f"self-test: {res.attempted} passed")
