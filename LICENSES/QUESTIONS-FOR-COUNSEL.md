@@ -19,8 +19,7 @@ Open Source Definition conformance, which is OSI's question rather than a lawyer
 summary of the dossier. Any one question can be answered without reading the others.
 
 **Which text.** Clause numbers are those of **ACD-1.4** (`ACD-1.4.txt`, fixed on 2026-11-23, 80 clauses), which is the version this repository applies. ACD-1.2 and ACD-1.3 use the same numbers. **ACD-1.0, the version posted to license-discuss, numbers some clauses
-differently** (the definitions were reordered and Section 15 shifted); the mapping is in
-`ACD-1.2-CHANGELIST.md`.
+differently** (the definitions were reordered and Section 15 shifted); use the 1.0 → 1.4 concordance in [the frozen target’s changelist](ACD-1.4-CHANGELIST.md) when reporting an issue against 1.4.
 
 **Who wrote this page.** An AI model (Claude), working in this repository under the steward's
 delegation, from the repository's own analysis. The licence text was drafted the same way; the
