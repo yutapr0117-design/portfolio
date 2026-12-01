@@ -322,6 +322,10 @@ def redline_regressions() -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    unknown = [arg for arg in argv if arg.startswith('--') and arg not in {'--help', '--changed-only', '--coverage', '--context', '--all'}]
+    if unknown:
+        print(f"ERROR: unknown option {unknown[0]}", file=sys.stderr)
+        return 2
     if "--coverage" in argv:
         args = [a for a in argv if not a.startswith("--")]
         if len(args) != 2:
