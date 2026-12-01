@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_declaration.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-08
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース)
 ---
 
@@ -20,6 +20,9 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。
 
 ## Constraints
+
+- 444k の README は英語と日本語の宣言を別々に照合する。一方の宣言を二度書いても他方の欠落を満たさない。既存形式の引用ブロックは読み、HTML コメント・コードフェンス・字下げコードに置いた見本は宣言やリンクの根拠にしない。表示される相対リンクが適用版の本文を指すことも検査する。
+- 22 の合成対照を実 Check 444k で実行する。これは既存 README の表記を対象とする検査で、Markdown の全構文や自然言語一般の意味を解析するものではない。
 
 - **面の記号をエラー文に付ける**: 誤りは `444a:` のように面の記号で始まる。週次 mutation-probe はこの記号で、狙った面が発火したかを判定する
 - **版を値で書かない**: 適用する版は `LICENSE` の 2 行から導く。mutation も `APPLIED_ID` から当て先を作る
