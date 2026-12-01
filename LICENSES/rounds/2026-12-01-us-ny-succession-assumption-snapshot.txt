@@ -1,0 +1,66 @@
+Source: (1) Sillman v. Twentieth Century-Fox Film Corp., 3 NY2d 395 (1957), opinion of the
+        Court of Appeals of New York as published by the New York State Unified Court System,
+        https://www.nycourts.gov/REPORTER/archives/sillman_twentieth_century.htm
+        (2) Amalgamated Transit Union Local 1181, AFL-CIO v. City of New York, 45 AD3d 788
+        (2d Dept. 2007), as published by Justia,
+        https://law.justia.com/cases/new-york/appellate-division-second-department/2007/2007-09349.html
+        (3) New York EPTL sections 11-3.1 and 11-3.2, as published by the New York State Senate,
+        https://www.nysenate.gov/legislation/laws/EPT/11-3.1 and
+        https://www.nysenate.gov/legislation/laws/EPT/11-3.2
+Retrieved: 2026-12-01 by Muse, with a fetch tool and a live browser reading of the same pages.
+Form: NOT A BYTE COPY. The fetch tool converts each page to text and returns it in segments.
+        Each extract below was read in the page text itself, in full sentences, on 2026-12-01.
+        Re-fetch and compare before relying on the exact wording in a submission.
+
+WHY THIS FILE EXISTS. The succession question in QUESTIONS-FOR-COUNSEL.md (question 4: whether
+an existing duty passes to the persons ACD-1.4 section 2.8 / ACD-1.5 section 7.2 names) was
+recorded there as unverified: "we have not verified the effect of succession law". The dossier
+held no New York primary text on either route -- assignment in life, or death. These are the
+three primary texts the law-side paragraph on that question rests on. They do not settle the
+question: Sillman and Amalgamated are about transfers and business succession in life, and
+the EPTL sections give the survival of a claim against a personal representative, not a rule
+that an heir personally takes on the decedent's promises.
+
+---- (1) Sillman, at 402 ----
+
+"it is well settled in this State that the assignee of rights under a bilateral contract does
+not become bound to perform the duties under that contract unless he expressly assumes to do
+so (Langel v. Betz, 250 N. Y. 159, 164; ...)"
+
+In the case itself, National had "expressly assumed" Swarttz's obligations, which is why it
+stood on the bound side. Sillman's "expressly" is that court's summary of Langel; Langel's
+own text at 250 NY 164 was not separately retrieved for this snapshot, and nothing here
+states the whole of New York law on assumption by implication.
+
+---- (2) Amalgamated Transit Union, 45 AD3d 788 ----
+
+The 1975 agreement provided that it would be "binding upon the successors and assigns of the
+parties hereto", and that any person or agency undertaking operation of the transit system
+"shall agree to be bound by the terms of this agreement". The court held:
+
+"Although the agreement purported to bind successors and assigns of the parties to the
+agreement, an assignee or successor will not be bound to the terms of a contract absent an
+affirmative assumption of the duties under the contract (see Sillman v Twentieth
+Century-Fox Film Corp., 3 NY2d 395, 402 [1957]; ...)"
+
+"Having failed to allege such an affirmative assumption, the plaintiffs failed to state a
+cause of action against the MTA for specific performance of the agreement."
+
+---- (3) EPTL sections 11-3.1 and 11-3.2 ----
+
+Section 11-3.1 (headed "Actions"):
+
+"Any action, other than an action for injury to person or property, may be maintained by and
+against a personal representative in all cases and in such manner as such action might have
+been maintained by or against his decedent."
+
+Section 11-3.2(a)(1):
+
+"No cause of action for injury to person or property is lost because of the death of the
+person liable for the injury. For any injury, an action may be brought or continued against
+the personal representative of the decedent, but punitive damages shall not be awarded nor
+penalties adjudged in any such action brought to recover damages for personal injury."
+
+So a claim on a contract is routed through section 11-3.1, and section 11-3.2 is confined to
+injury to person or property. Neither section says that an heir, in the heir's own right,
+takes on the decedent's promises.
