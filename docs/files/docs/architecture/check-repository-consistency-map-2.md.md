@@ -21,6 +21,8 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 ## Constraints
 
+- 489 の原文抽出 CLI は、file/Message-ID の一意性と byte/範囲/hash を合成資料で確認する。正式な読了を作る検査ではない。
+
 - 行の形は本体の表と同じ（`| # | 検査内容（要約） | 級 | 所在 |`）。
 - 同じ番号の行を本体とこの冊の両方に置かない（64 が止める）。
 

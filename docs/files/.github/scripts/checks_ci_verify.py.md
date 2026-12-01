@@ -26,6 +26,9 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
+- 489 は `read_archive_message_selftest.py` の実 CLI 対照も走らせる。原文 bytes と所在 metadata、ヘッダと本文の境界、
+  曖昧な ID の停止、元 file の不変を合成の公開月次写しで確認し、実際の読了や全数取得とは数えない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
