@@ -158,7 +158,10 @@ def _corpus(argv: list[str]):
                 break
             raw = Path(f).read_bytes()
             digests.append(f"{Path(f).name} sha256 {hashlib.sha256(raw).hexdigest()[:12]}")
-            pages += json.loads(raw.decode("utf-8"))
+            batch = json.loads(raw.decode("utf-8"))
+            if not isinstance(batch, list) or not all(isinstance(page, dict) for page in batch):
+                raise SystemExit(f"{f}: expected a WordPress array of licence pages")
+            pages.extend(batch)
         rows = [(p.get("slug", "?"), html.unescape(re.sub(r"<[^>]+>", " ", (p.get("content") or {}).get("rendered", ""))))
                 for p in pages]
         return (f"opensource.org WP API license pages: {len(rows)} ({'; '.join(digests)})\n"
