@@ -414,8 +414,8 @@ grep -icE "yokoi|portfolio|github|https?://" LICENSES/ACD-1.4.txt
 # This locates the listed placeholder patterns; review the match in context.
 grep -nE "<[^>]+>|\[year\]|\[name\]|YYYY" LICENSES/ACD-1.4.txt
 
-# Section count                                                       → expect 16
-grep -cE "^[0-9]+\. [A-Z]" LICENSES/ACD-1.4.txt
+# Expect the sequence 1 through 16; duplicates or skipped numbers fail the check.
+awk '/^[0-9]+\. [A-Z]/ { print $1; if ($1 != ++n ".") bad=1 } END { exit (bad || n != 16) }' LICENSES/ACD-1.4.txt
 
 # Verify that the text you are reading is the text that is pinned      → 12× OK
 grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c
