@@ -57,7 +57,7 @@ and has no §15.5. ACD-1.2 §15.5 restored the rule for "including", and ACD-1.3
 is exhaustive: read that version's grant and definition. **The question:** which acts in your pipelines would you not recognise
 in these words, and would you rely on the general words for them?
 
-## 2. Do the five nouns name every artefact you produce? (§1.7, §6.4, §8.4)
+## 2. Which pipeline artefacts fall within ACD-1.4’s list ending in “other data”? (§1.7, §6.4, §8.4)
 
 In ACD-1.3 three clauses use the same closed list: *"model, parameter set, weight, embedding, or
 output"*.
