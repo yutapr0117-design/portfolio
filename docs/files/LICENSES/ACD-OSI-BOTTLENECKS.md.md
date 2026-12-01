@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-09
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.errata.md / LICENSES/AS-OF.md / LICENSES/ACD-1.0.objection-map.md
 ---
 
@@ -35,6 +35,7 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.errata.md / LICENS
 
 ## Constraints
 
+- Blue Oak の2019年の公開と2024年の承認を分け、少数採用という参加者の評価を無採用の実測にしない。提出文の使用実例と比較理由も併記する。
 - **本文は凍結中。** ここに書かれた解消方法は **successor candidate** であって、
   1.0 へ適用しない
 - **class 12 と断定するには**、一次情報・論理経路・代替設計・縮小案・削除案・構造変更案まで
