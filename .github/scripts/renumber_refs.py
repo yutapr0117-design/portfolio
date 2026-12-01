@@ -143,6 +143,9 @@ def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tupl
     if any(a <= m.start() < b for a, b in skip):
         return "quoted", []
     start = max([x.end() for x in BREAK.finditer(line[:m.start()])] + [0])
+    suffix = line[m.end():]
+    if re.match(r"\s*(?:of\s+ACD-|[（(]\s*ACD-)1\.\d+\b", suffix, re.I):
+        return "versioned", []
     if VERSION.search(line[start:m.start()]):
         return "versioned", []
     uniq = list(dict.fromkeys(to))
@@ -179,6 +182,7 @@ def rewrite_regressions() -> list[str]:
                  "````text\n§2.7\n```\n§8.4", "```text\n§2.7", "`` `§2.7` ``",
                  "See [memo](memo.md) §1.206 and §2.7.", "See `memo.md#part` Sections 1.206 to §2.7.",
                  "See memo.md §1.206, §1.207, and\n§2.7."]
+    protected.append("See §2.7 of ACD-1.0.")
     bad = [s for s in protected if rewrite(s, cmap)[0] != s]
     for text, expected in [("§2.7 applies.", "§6.1 applies."),
                            ("ACD-1.0 §8.4.\n\n§2.7 applies.", "ACD-1.0 §8.4.\n\n§6.1 applies."),
