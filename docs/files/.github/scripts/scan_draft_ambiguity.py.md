@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/scan_draft_ambiguity.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 ---
 
@@ -22,6 +22,11 @@ canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 ## Constraints
 
 どれも候補で、欠陥の証拠ではない。(k) は責任を外す条だけを数える（保証と依拠の否認は約束の違反の責任を外さないので、初版の 26 件の雑音を除いた）。
+
+2026-12-01（JST）の (r) 訂正: 否定と `or` / `nor` を含む条件句は、`Section 14.1` の点で切らず、文の区切りまで読む。
+160 字を超える条件句と全大文字の条も同じ対象にする。条件句の後の主文にしか否定がない場合や `whether or not` は数えない。
+`negated_condition_hits` は Check 468ab も使うため、表記だけを変えて候補が 0 になる抜け道を閉じる。
+`python3 -m doctest .github/scripts/scan_draft_ambiguity.py` で、条番号・長い条件・全大文字と、対象外の主文の否定を対照にできる。
 
 ## Change impact
 
