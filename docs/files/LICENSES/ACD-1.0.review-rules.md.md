@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -51,6 +51,7 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイ
 
 基準 2 は、受領者の無条件性だけで充足としない。Dedicator の義務と保護、Steward の文書の版管理を区別し、役割ごとの説明と未解決の評価を残す。
 改訂版の Decision Date は「初回 +60 日」と「改訂版 +30 日」の遅い方から始まり、延長されうる。初回の日に 30 日を足す式や、改訂ごとに 60 日へ戻る規則と取り違えない。
+基準 5 の適用の分岐を、本文の選択欄だけへ縮めない。献呈の成否・再配布時の条件・役割・法域での効力を、評価する版の本文と OSD に照らす。
 
 ## Constraints
 
