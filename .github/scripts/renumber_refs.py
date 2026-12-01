@@ -15,7 +15,8 @@
 使い方 (CI では回さない):
     python3 .github/scripts/renumber_refs.py 1.4 1.5 LICENSES/ADOPTING.md …          # 分類と下書き
     python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md …  # one だけを書き換える
-終了コード: many か gone が残れば 1、無ければ 0、対応表を読めなければ 2。
+終了コード: many か gone が残れば 1、無ければ 0、対応表又は入力文書を読めなければ 2。
+全入力文書を UTF-8 として読んでから分類・保存する。後の文書を読めないときは、前の文書も書き換えない。
 """
 from __future__ import annotations
 
@@ -121,9 +122,11 @@ def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tupl
     return ("one", uniq) if len(uniq) == 1 else ("many", uniq)
 
 
-def run(path: Path, cmap: dict[str, list[str]], apply: bool) -> Counter:
+def run(path: Path, cmap: dict[str, list[str]], apply: bool, text: str | None = None) -> Counter:
     n, out = Counter(), []
-    for i, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+    if text is None:
+        text = path.read_text(encoding="utf-8")
+    for i, line in enumerate(text.split("\n"), 1):
         skip, edits = spans_to_skip(line), []
         for m in REF.finditer(line):
             kind, to = classify(line, m, cmap, skip)
@@ -149,11 +152,19 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 0 if ("-h" in argv or "--help" in argv) else 2
     cmap, total = load_map(args[0], args[1]), Counter()
-    for f in args[2:]:
-        total += run(Path(f), cmap, "--apply" in argv)
+    try:
+        inputs = [(Path(f), Path(f).read_text(encoding="utf-8")) for f in args[2:]]
+    except (OSError, UnicodeError) as exc:
+        print(f"STOP: 入力文書をすべて読めないため書換えを開始しない: {exc}", file=sys.stderr)
+        return 2
+    for path, text in inputs:
+        total += run(path, cmap, "--apply" in argv, text)
     print(f"合計: one {total['one']}・many {total['many']}・gone {total['gone']}・versioned {total['versioned']}・quoted {total['quoted']}")
     return 1 if total["many"] or total["gone"] else 0
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--read-inputs-self-test"]:
+        from _selftest_renumber_inputs import main as input_self_test
+        sys.exit(input_self_test())
     sys.exit(main(sys.argv[1:]))
