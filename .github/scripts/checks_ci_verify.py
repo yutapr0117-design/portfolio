@@ -745,6 +745,7 @@ def run(ctx):
         (["add_round.py", "--selector-self-test"], r"round selector self-test: [1-9]\d* passed"),
         (["prepare_submission_attachment.py", "--self-test"], r"attachment-self-test: 30/30 passed"),
         (["rotate_mutation_samples.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["_selftest_rule_length.py"], r"rule length self-test: 12 / 12 passed"),
         # 言い換えの表の範囲・列・小項の展開 (2026-12-01・#5001 の案): 範囲を両端だけに縮める退行は表の行数が少し減るだけで黙る
         (["paraphrase_sheet.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["record_read.py", "--self-test-target"], r"target self-test: 7 passed / 7"),
