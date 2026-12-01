@@ -31,6 +31,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 Check 489 は `find_quote_retractions.py --self-test-sources` の一時mbox11対照も実行する。引用元が複数あるときに最古の1通だけへ縮め、別の会話の撤回を失う退行を止める。
 
+- Check 489 は 470d の front matter 境界を一時資料の10対照で検査する。メタデータの `---` によって、条番号の版を宣言した文書が引用の照合対象から消えないことを確かめる。
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
