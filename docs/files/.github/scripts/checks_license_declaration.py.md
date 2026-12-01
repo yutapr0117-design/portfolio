@@ -26,12 +26,25 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 別 prefix・属性付きの要素・文字参照・CDATA の URL 値を同じ意味で扱い、名前空間の再束縛や異なる親の要素で
 必要な宣言を満たさない。`sitemap_license_errors()` の正負対照を通常の Check 444 でも実行する。
 
+444b / 444c は公開 JSON の復号時に同じ object の重複メンバーを拒む。`license`・`@graph`・
+その内側の値を後勝ちで捨ててから一致と判定しない。Unicode escape を戻して名前を比較し、
+同値の重複も拒む。別 object の同名キー、大小の異なる名前、文字列内の引用は衝突にしない。
+壊れた JSON-LD block がほかの正常な block と並んでも、失敗を記録して全体を止める。
+444g の記述子への導線も、444c で復号した同じ manifest を使う。
+
+根拠は [RFC 8259 §4](https://www.rfc-editor.org/rfc/rfc8259#section-4) と
+[Python json の重複名の扱い](https://docs.python.org/3/library/json.html#repeated-names-within-an-object)。
+名前の一意性は RFC の SHOULD であり、受け手間で宣言を一致させるため本リポジトリでは必須にする。
+JSON 全仕様や JSON-LD の意味全体を検証する実装ではない。
+
 ## Constraints
 
 - **面の記号をエラー文に付ける**: 誤りは `444a:` のように面の記号で始まる。週次 mutation-probe はこの記号で、狙った面が発火したかを判定する
 - **版を値で書かない**: 適用する版は `LICENSE` の 2 行から導く。mutation も `APPLIED_ID` から当て先を作る
 - sitemap 全体の XSD 適合性や検索サービスによるタグの利用を保証しない。このリポジトリが維持するライセンス宣言の整合を確認する。
 - XML の要素名は prefix の綴りでなく名前空間 URI と local name で決まる（[W3C Namespaces in XML](https://www.w3.org/TR/REC-xml-names/#ns-qualnames)）。
+
+- raw JSON 13 対照を Check 444 内で毎回実行する。公開 manifest と index の読取りだけを差し替えた実チェック 23 対照では、旧実装の見落とし 17 件を検出した。矛盾する先行 `license` を追加した旧実装の `npm run verify` は終了 0 だった。対照は作り物で、公開済みデータに衝突が実在したとの主張ではない。
 
 ## Change impact
 

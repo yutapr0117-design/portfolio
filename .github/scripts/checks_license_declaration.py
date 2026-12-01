@@ -28,10 +28,55 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        `Full text:` 行から**導出**する (決め打ちすると path を変えたとき Check だけが古い場所を
        指す)。
 """
+import json
 import re
 import sys
-import json
 import xml.etree.ElementTree as ET
+
+
+def _public_json(text):
+    """公開ライセンス資料の同一 object のメンバーを、後勝ちで捨てずに読む。
+
+    RFC 8259 §4 は名前の一意性を SHOULD とする。受け手によって異なる宣言に
+    ならないよう、このリポジトリでは同じ値の重複も拒む。別 object は独立。
+    """
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"同じ JSON object にメンバー名 {key!r} が重複している")
+            result[key] = value
+        return result
+    return json.loads(text, object_pairs_hook=unique)
+
+
+def _public_json_selftest_errors():
+    """raw JSON の衝突と、別 object・文字列・大文字小文字の正常対照。取得・書込みなし。"""
+    cases = (
+        ('{"license":"current"}', True),
+        ('{"license":"old","license":"current"}', False),
+        ('{"license":"current","license":"old"}', False),
+        ('{"license":"current","license":"current"}', False),
+        (r'{"license":"old","li\u0063ense":"current"}', False),
+        ('{"license":{"url":"old","url":"current"}}', False),
+        ('{"@graph":[{"license":"old","license":"current"}]}', False),
+        ('{"":"old","":"current"}', False),
+        ('{"@graph":[{"license":"current"},{"license":"current"}]}', True),
+        ('{"license":"current","License":"different key"}', True),
+        (r'{"note":"\"license\":\"old\", \"license\":\"current\""}', True),
+        (r'{"li\u0063ense":"current"}', True),
+        ('{"license":', False),
+    )
+    failed = []
+    for index, (raw, expected) in enumerate(cases, 1):
+        try:
+            actual = _public_json(raw)
+            good = expected and actual == json.loads(raw)
+        except ValueError:
+            good = not expected
+        if not good:
+            failed.append(f"444: 公開 JSON の復号対照 {index} が期待と異なる")
+    return failed
 
 
 def sitemap_license_values(source: str) -> tuple[set[str], list[str]]:
@@ -153,7 +198,6 @@ def run(ctx):
     # 本文が発見できない状態は**ライセンスが自分の主張を満たしていない**ことを意味する。
     # canonical URL は LICENSE の `Full text:` 行から導出する (決め打ちは path 変更時に
     # Check だけが古い場所を指す — Check 124/411/434b と同じ scope-drift)。
-    import json as _json444
     _lic_decl444 = ROOT / "LICENSE"
     if not _lic_decl444.exists():
         check(False, "", "Check 444: root LICENSE が無い", blocking=True)
@@ -169,7 +213,7 @@ def run(ctx):
             _spdx444 = _m_spdx444.group(1)
             _full444 = ROOT / _rel444
             _url444 = f"https://yutapr0117-design.github.io/portfolio/{_rel444}"
-            _bad444 = []
+            _bad444 = _public_json_selftest_errors()
 
             if not _full444.exists():
                 _bad444.append(f"LICENSE が指す全文 {_rel444} が存在しない")
@@ -225,11 +269,12 @@ def run(ctx):
                     if _k != "license":
                         _walk444(_v, False)
 
-            for _blk444 in re.findall(
-                    r'<script type="application/ld\+json">(.*?)</script>', _html444, re.S):
+            for _bi444, _blk444 in enumerate(re.findall(
+                    r'<script type="application/ld\+json">(.*?)</script>', _html444, re.S), 1):
                 try:
-                    _doc444 = _json444.loads(_blk444)
-                except Exception:
+                    _doc444 = _public_json(_blk444)
+                except ValueError as _e444:
+                    _bad444.append(f"444b: JSON-LD block {_bi444} を一意に読めない ({_e444})")
                     continue
                 for _n444 in (_doc444.get("@graph") or [_doc444]):
                     _walk444(_n444, True)
@@ -281,8 +326,9 @@ def run(ctx):
             # 444c — aio-manifest の license 宣言
             _mf444 = ROOT / ".well-known" / "aio-manifest.json"
             try:
-                _mj444 = _json444.loads(_mf444.read_text(encoding="utf-8"))
-            except Exception:
+                _mj444 = _public_json(_mf444.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as _e444:
+                _bad444.append(f"444c: aio-manifest.json を一意に読めない ({_e444})")
                 _mj444 = {}
             _lo444 = _mj444.get("license")
             if not isinstance(_lo444, dict):
@@ -438,12 +484,8 @@ def run(ctx):
                 }
                 if not ({_mrel444, "portfolio/" + _mrel444} & _allow444):
                     _bad444.append(f"robots.txt が {_mrel444} を Allow していない")
-                try:
-                    _mlic444 = _json444.loads(
-                        (ROOT / ".well-known" / "aio-manifest.json").read_text(encoding="utf-8")
-                    ).get("license", {})
-                except ValueError:
-                    _mlic444 = {}
+                # 444c で一意に復号した同じ資料を使う。到達性だけ後勝ちで読み直さない。
+                _mlic444 = _mj444.get("license", {})
                 if _mlic444.get("machine_readable") != _murl444:
                     _bad444.append(
                         "aio-manifest の license.machine_readable が記述子を指していない "
