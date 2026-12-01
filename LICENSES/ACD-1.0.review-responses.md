@@ -128,8 +128,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 > **English:**
 >
-> ACD-1.0 is deliberately built as three independent footings for the same
-> outcome, not as a dedication with a licence bolted on:
+> ACD-1.0 states three independent routes intended to support the same permission:
 >
 > - Section 3 surrenders the Covered Rights (Section 1.5), where surrender is possible.
 > - Section 4 grants a licence, **independently** of Section 3 and without
