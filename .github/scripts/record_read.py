@@ -23,6 +23,7 @@ import argparse
 import datetime
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -92,6 +93,82 @@ def target_selftest() -> int:
     return 1 if bad else 0
 
 
+def atomic_write(path: Path, data: bytes) -> None:
+    """1つのfileは同じdirの一時fileから置き換え、途中のbytesを見せない。"""
+    mode = path.stat().st_mode & 0o777 if path.exists() else 0o644
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
+            temporary = Path(out.name)
+            out.write(data)
+        temporary.chmod(mode)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def commit_updates(changes: dict[Path, bytes], before: dict[Path, bytes | None]) -> None:
+    """計画中に変わったfileには書かず、書込途中の例外は書いたfileを戻して伝える。"""
+    for path, original in before.items():
+        current = path.read_bytes() if path.exists() else None
+        if current != original:
+            raise RuntimeError(f"計画中に {path.name} が変わった。新しい状態でやり直す")
+    written = []
+    try:
+        for path, data in changes.items():
+            atomic_write(path, data)
+            written.append(path)
+    except BaseException as exc:
+        failed = []
+        for path in reversed(written):
+            try:
+                if before[path] is None:
+                    path.unlink(missing_ok=True)
+                else:
+                    atomic_write(path, before[path])
+            except OSError as restore:
+                failed.append(f"{path}: {restore}")
+        if failed:
+            raise RuntimeError(f"書込失敗後の復旧にも失敗: {failed}") from exc
+        raise
+
+
+def staged_record(o: argparse.Namespace) -> int:
+    """census・AS-OF・LOG・行数表の更新を全部一時ツリーで完了してから反映する。"""
+    from census_decision_statements import read_threads_file_for, split_files, READ_THREADS_SPLIT
+    rt = read_threads_file_for(o.start or "0000", ROOT / "LICENSES")
+    targets = {rt, ROOT / "LICENSES/AS-OF.md", ROOT / "LICENSES/READ-THREADS-LOG.md",
+               ROOT / "docs/architecture/file-size-budget.md",
+               ROOT / "LICENSES/THREAD-CANDIDATES.txt", ROOT / f"LICENSES/THREAD-CANDIDATES-{READ_THREADS_SPLIT}.txt"}
+    targets.update(split_files("THREAD-CANDIDATES", ROOT / "LICENSES"))
+    before = {p: p.read_bytes() if p.exists() else None for p in targets}
+    cache = Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", "archive-cache")).expanduser()
+    env = {**os.environ, "DOSSIER_ARCHIVE_CACHE": str(cache.resolve() if cache.is_absolute() else (ROOT / cache).resolve())}
+    with tempfile.TemporaryDirectory(prefix="record-read-") as temporary:
+        stage = Path(temporary)
+        shutil.copytree(ROOT / "LICENSES", stage / "LICENSES")
+        shutil.copytree(ROOT / ".github/scripts", stage / ".github/scripts", ignore=shutil.ignore_patterns("__pycache__"))
+        (stage / "docs/architecture").mkdir(parents=True)
+        shutil.copyfile(ROOT / "docs/architecture/file-size-budget.md", stage / "docs/architecture/file-size-budget.md")
+        # censusは追跡された分析文書だけを読む。元のindexと同じLICENSESの集合を一時indexへ入れる。
+        tracked = subprocess.run(["git", "ls-files", "-z", "LICENSES"], cwd=ROOT, capture_output=True, check=True).stdout
+        subprocess.run(["git", "init", "-q", str(stage)], capture_output=True, check=True)
+        subprocess.run(["git", "add", "--pathspec-from-file=-", "--pathspec-file-nul"], cwd=stage,
+                       input=tracked, capture_output=True, check=True)
+        code = record_in_tree(o, stage, env)
+        if code:
+            return code
+        changes = {p: (stage / p.relative_to(ROOT)).read_bytes() for p in sorted(targets)
+                   if (stage / p.relative_to(ROOT)).read_bytes() != before[p]}
+        if o.dry_run:
+            print("dry-run: 追加後の件数と更新を一時ツリーで確かめた。元のfileには何も書かない")
+            return 0
+        commit_updates(changes, before)
+    print("書いた (行数の表も直した)。verify で Check 498 (h) を確かめる")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
@@ -115,8 +192,18 @@ def main(argv: list[str]) -> int:
         except ValueError as exc:
             print(f"STOP: {exc}")
             return 2
+    try:
+        return staged_record(o)
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        print(f"STOP: 読了の更新を完了できない: {exc}")
+        return 1
+
+
+def record_in_tree(o: argparse.Namespace, root: Path, env: dict[str, str]) -> int:
+    """元のツリーには書かず、検証済みの更新を一時ツリーで作る。"""
+    ROOT, L = root, root / "LICENSES"
     from census_decision_statements import read_rows, read_threads_file_for
-    # 書く file は会話の始まりの年で選ぶ (2026-11-16 に 2 つに分けた)。--no-thread は書かないが、戻すために 1 つ持つ
+    # 書く file は会話の始まりの年で選ぶ (2026-11-16 に 2 つに分けた)。--no-thread は行を足さない
     rt = read_threads_file_for(o.start or "0000", L)
     rtt = rt.read_text(encoding="utf-8")
     if not o.no_thread:
@@ -124,7 +211,7 @@ def main(argv: list[str]) -> int:
         #   (件名の key, 日付) の組で照らす)。最初の通の日付 (アーカイブの月の境で別の日になる) を渡すと、候補の外の
         #   会話を読んだと数えられ、件数が合わない (2f が 2026-11-15 に 10-04 と 10-06 で 1 度踏んだ・5 人で読む日の依頼)。
         #   同じ件名の候補が在って日付が違えば止まる。件名が候補に無いのは「候補の外」を読んだときで、正当なので知らせるだけ
-        from census_decision_statements import _list_rows, title_key
+        from census_decision_statements import title_key
         from census_decision_statements import candidate_rows
         same = [d for k, d, _t in candidate_rows(L) if k == title_key(o.subject)]
         if same and o.start not in same:
@@ -144,29 +231,19 @@ def main(argv: list[str]) -> int:
         if at is None:
             at = max(i for i, ln in enumerate(lines) if ln) + 1
         rtt = "\n".join(lines[:at] + [row] + lines[at:])
-    # (2) census を一時的な写しの上で回す (--pin は THREAD-CANDIDATES.txt を書くので、dry-run でも本物を汚さない)
-    out = Path(tempfile.mkdtemp()) / "threads.json"
-    # 後の段で STOP したら書いた file を元に戻す (2026-11-16・9b が踏んだ: AS-OF のセルを読めずに STOP し、READ-THREADS に
-    #   14 行と --pin の THREAD-CANDIDATES だけが残った)。census は READ-THREADS を読むので、書いてから回すしかない
-    from census_decision_statements import split_files
-    backup = {f: f.read_text(encoding="utf-8") for f in [rt] + split_files("THREAD-CANDIDATES", L)}
-
-    def stop(msg: str) -> int:
-        if not o.dry_run:
-            for f, txt in backup.items():
-                f.write_text(txt, encoding="utf-8")
-        print(msg + (" (READ-THREADS と THREAD-CANDIDATES は元に戻した)" if not o.dry_run else ""))
+    # (2) 追加した読了を含む一時ツリーでcensusを回し、--pinの候補もここだけへ書く。
+    out = ROOT / "threads.json"
+    rt.write_text(rtt, encoding="utf-8")
+    r = subprocess.run([sys.executable, str(ROOT / ".github/scripts/census_decision_statements.py"), "threads", str(out), "--pin"],
+                       cwd=ROOT, text=True, capture_output=True, env=env)
+    matches = re.findall(r"^AS-OF: 候補 (\d+) 本のうち (\d+) 本を読んだ。(\d+) 本は読んでいない$", r.stdout, re.M)
+    if r.returncode != 0 or len(matches) != 1:
+        print(f"STOP: census が正常に完了しないか件数が一意でない (終了コード {r.returncode})\n{r.stdout[-500:]}{r.stderr[-500:]}")
         return 1
-    if not o.dry_run:
-        rt.write_text(rtt, encoding="utf-8")
-    pin = [] if o.dry_run else ["--pin"]
-    r = subprocess.run([sys.executable, str(ROOT / ".github/scripts/census_decision_statements.py"), "threads", str(out)] + pin,
-                       cwd=ROOT, text=True, capture_output=True, env=dict(os.environ))
-    m = re.search(r"AS-OF: 候補 (\d+) 本のうち (\d+) 本を読んだ。(\d+) 本は読んでいない", r.stdout)
-    if not m:
-        return stop(f"STOP: census の出力から件数を読めない (アーカイブの写しが要る: DOSSIER_ARCHIVE_CACHE)\n{r.stdout[-500:]}{r.stderr[-500:]}")
+    n, read, unread = matches[0]
+    if int(n) != int(read) + int(unread):
+        print("STOP: census の候補・読了・未読の和が合わない")
         return 1
-    n, read, unread = m.groups()
     # (3) AS-OF のセル
     af = L / "AS-OF.md"
     at = af.read_text(encoding="utf-8")
@@ -175,7 +252,8 @@ def main(argv: list[str]) -> int:
     # 閉じ方は「）。」と「。）」の両方を読む (2026-11-16・2f の報告: 手で追記したセルが「…無い。）」で終わり、道具が STOP した)。
     #   書くときは「）。」に揃える (下の new_cell)
     if not cell:
-        return stop("STOP: AS-OF.md の「未読スレッドの残り」のセルの形を読めない (形が変わったなら道具を直す)")
+        print("STOP: AS-OF.md の「未読スレッドの残り」のセルの形を読めない (形が変わったなら道具を直す)")
+        return 1
     old_recent = cell.group(3)
     old_n = int(re.search(r"\*\*候補 (\d+) 本", cell.group(0)).group(1))
     entry = o.entry
@@ -203,19 +281,95 @@ def main(argv: list[str]) -> int:
     print(f"READ-THREADS: {'足さない (--no-thread)' if o.no_thread else row}")
     print(f"AS-OF: 候補 {n} 本のうち {read} 本を読んだ。{unread} 本は読んでいない")
     print(f"LOG の先頭へ: {item[2:102]}…" + ("" if o.log_only else " (前の直近の 1 件を下ろす)"))
-    if o.dry_run:
-        print("dry-run: 何も書かない")
-        return 0
     af.write_text(at2, encoding="utf-8")
     lg.write_text(lt2, encoding="utf-8")
     # READ-THREADS と LOG の行数が予算表 (Check 424) とずれるので、行数の表も直す (2026-11-16・50 の依頼: 読了を足す PR が
     #   424 で赤になり、5 人とも sync-sizes を回し忘れうる)
-    subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_size_table.py")], cwd=ROOT, capture_output=True)
-    print("書いた (行数の表も直した)。verify で Check 498 (h) を確かめる")
+    subprocess.run([sys.executable, str(ROOT / ".github/scripts/sync_size_table.py")], cwd=ROOT, capture_output=True, check=True)
     return 0
+
+
+def selftest_errors() -> list[str]:
+    """一時fixtureで成功・予行・子プロセス失敗・部分書込・同時編集を確かめる。"""
+    import contextlib
+    import io
+    from unittest.mock import patch
+    failures = []
+    cases = ("success", "dry-run", "census-failed", "counts", "asof", "log", "sync", "write", "concurrent", "no-thread")
+    for case in cases:
+        with tempfile.TemporaryDirectory(prefix="record-read-test-") as temporary:
+            root = Path(temporary)
+            cell = "| **未読スレッドの残り** | **2026-11-29 · fixture** | **候補 1 本のうち 0 本を読んだ。1 本は読んでいない**（直近の 1 件: 前の記録）。 **それより前の記録** |\n"
+            files = {"LICENSES/READ-THREADS.txt": "# old shard\n", "LICENSES/READ-THREADS-2010.txt": "# current shard\n",
+                     "LICENSES/THREAD-CANDIDATES.txt": "# old candidates\n",
+                     "LICENSES/THREAD-CANDIDATES-2010.txt": "# candidates\n2026-11-28\tExpected thread study\n",
+                     "LICENSES/AS-OF.md": cell, "LICENSES/READ-THREADS-LOG.md": "# LOG\n\n",
+                     "docs/architecture/file-size-budget.md": "original table\n"}
+            for rel, content in files.items():
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding="utf-8")
+            if case in ("asof", "log"):
+                (root / ("LICENSES/AS-OF.md" if case == "asof" else "LICENSES/READ-THREADS-LOG.md")).unlink()
+            scripts = root / ".github/scripts"
+            scripts.mkdir(parents=True)
+            census = ("from pathlib import Path\nimport sys\n"
+                      "read = int('2026-11-28' in Path('LICENSES/READ-THREADS-2010.txt').read_text())\n"
+                      "Path('LICENSES/THREAD-CANDIDATES.txt').write_text('# refreshed candidates\\n')\n"
+                      "print(f'AS-OF: 候補 1 本のうち {read} 本を読んだ。{1-read} 本は読んでいない')\n")
+            if case == "census-failed":
+                census += "sys.exit(2)\n"
+            if case == "counts":
+                census = census.replace("{1-read}", "9")
+            (scripts / "census_decision_statements.py").write_text(census, encoding="utf-8")
+            sync = "from pathlib import Path\nPath('docs/architecture/file-size-budget.md').write_text('updated table\\n')\n"
+            if case == "sync":
+                sync += "raise SystemExit(2)\n"
+            (scripts / "sync_size_table.py").write_text(sync, encoding="utf-8")
+            subprocess.run(["git", "init", "-q", str(root)], check=True, capture_output=True)
+            subprocess.run(["git", "add", "LICENSES"], cwd=root, check=True, capture_output=True)
+            before = {rel: (root / rel).read_bytes() if (root / rel).exists() else None for rel in files}
+            args = ["--entry", "新しい記録", "--date", "2026-11-30", "--start", "2026-11-28", "--subject", "Expected thread study"]
+            if case == "dry-run":
+                args.append("--dry-run")
+            if case == "no-thread":
+                args += ["--no-thread", "--log-only"]
+            original_write, original_record = atomic_write, record_in_tree
+            def fail_once(path, data):
+                if path == root / "LICENSES/READ-THREADS-2010.txt":
+                    raise OSError("injected write failure")
+                original_write(path, data)
+            def concurrent(o, stage, env):
+                result = original_record(o, stage, env)
+                (root / "LICENSES/READ-THREADS-LOG.md").write_text("concurrent edit\n", encoding="utf-8")
+                return result
+            output = io.StringIO()
+            with patch.dict(main.__globals__, ROOT=root), contextlib.redirect_stdout(output), \
+                    patch.dict(main.__globals__, atomic_write=fail_once if case == "write" else original_write,
+                               record_in_tree=concurrent if case == "concurrent" else original_record):
+                code = main(args)
+            after = {rel: (root / rel).read_bytes() if (root / rel).exists() else None for rel in files}
+            if case in ("success", "no-thread"):
+                valid = code == 0 and after["docs/architecture/file-size-budget.md"] != before["docs/architecture/file-size-budget.md"]
+                valid = valid and ((b'2026-11-28' in after["LICENSES/READ-THREADS-2010.txt"]) == (case == "success"))
+                valid = valid and ("0 本は読んでいない" if case == "success" else "1 本は読んでいない").encode() in after["LICENSES/AS-OF.md"]
+            elif case == "dry-run":
+                valid = code == 0 and before == after and "1 本を読んだ。0 本は読んでいない" in output.getvalue()
+            elif case == "concurrent":
+                expected = {**before, "LICENSES/READ-THREADS-LOG.md": b"concurrent edit\n"}
+                valid = code != 0 and after == expected
+            else:
+                valid = code != 0 and before == after
+            if not valid:
+                failures.append(f"{case}: rc={code}, {output.getvalue()[-300:]}")
+    return failures
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test-target"]:
         sys.exit(target_selftest())
+    if sys.argv[1:] == ["--self-test"]:
+        errors = selftest_errors()
+        print(f"self-test: {10 - len(errors)} passed" + (f"; {errors}" if errors else ""))
+        sys.exit(1 if errors else 0)
     sys.exit(main(sys.argv[1:]))
