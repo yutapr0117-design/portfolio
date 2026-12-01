@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_surfaces.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース) / LICENSES/FROZEN.md
 ---
 
@@ -18,6 +18,11 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 ## How
 
 `run(ctx)` が共有の `check()` / `ROOT` などを参照で受け取る（check.py 分割の型・exec 不使用）。各 Check は自前で対象 file を読み、`checks_aio_config.py` の 62-69 と変数を共有しない。
+
+Check 451c は公開 manifest の `ai_training_permitted` / `tdm_reservation` / `attribution_required` /
+`spdx_listed` / `osi_approved` と記述子側の対応値について、両方が JSON boolean で同じ真偽値であることを求める。
+Python では `0 == False` / `1 == True` となるが、JSON の数値と boolean は別の型なので数値を代用として受け入れない。
+文字列・null・逆の真偽値も一致と扱わない。これは公開している機械可読な主張の整合検査で、承認確率の測定ではない。
 
 ## Constraints
 
