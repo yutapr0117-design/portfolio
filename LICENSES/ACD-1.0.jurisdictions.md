@@ -662,7 +662,7 @@ levy, or royalty** arising from any use of the Work."*
 - Smart Biggar, "The Copyright Ownership Boomerang: Automatic Reversionary Interests in Canada"（復帰権の2判決の整理。https://www.smartbiggar.ca/insights/publication/the-copyright-ownership-boomerang--automatic-reversionary-interests-in-canada、2026-11-30 に読んだ）。
 - Teresa Scassa, "Table Scraps or a Full Course Meal? The Public Domain in Canadian Copyright Law", Meredith Lectures (2007)。
 - カナダの大学図書館のガイダンス（Mount Royal 大学・Lethbridge 大学・Niagara College）—— CC0 を公有への献呈の有効な手段として扱う。
-- 追及権の未制定と 2025・2026 予算での意向表明（Legal500・CARFAC・Hugh Stephens の整理）。
+- 追及権の立法提案は [Budget 2026 Annex 3](https://budget.canada.ca/2026/report-rapport/anx3-en.html)、Canada Creative Credit の予定は [同 Chapter 4](https://budget.canada.ca/2026/report-rapport/chap4-en.html) の別施策（2026-11-30 に公式掲載を照合）。
 
 ### 献呈
 
