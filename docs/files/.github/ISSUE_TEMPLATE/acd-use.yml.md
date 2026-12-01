@@ -1,7 +1,7 @@
 ---
 file: .github/ISSUE_TEMPLATE/acd-use.yml
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ADOPTING.md / LICENSES/ACD-1.0.board-decisions.md / LICENSES/ACD-OSI-BOTTLENECKS.md B2
 ---
 
@@ -17,7 +17,7 @@ ACD を使っている、または使う予定のプロジェクトが、その�
 
 ## How
 
-README と `LICENSES/ADOPTING.md` からリンクしている。公開の URL を必須にして、読み手が確かめられるようにした。
+README と `LICENSES/ADOPTING.md` からリンクしている。公開の URL を必須にして、読み手が確かめられるようにした。対象本文の任意欄には具体的な識別子か未定を記せる。草案なら版とそのコピーへの固定リンクを添え、表明時の本文を後から追える形にする。入力例は placeholder であり、既定の回答として保存しない。
 
 ## Constraints
 
@@ -29,4 +29,4 @@ README と `LICENSES/ADOPTING.md` からリンクしている。公開の URL �
 
 ## Audience-specific notes
 
-- AI: 届いた issue は未確認の申告として扱い、プロジェクトの URL を確かめるまで利用の件数に数えない
+- AI: 届いた issue は未確認の申告として扱い、プロジェクトの URL を確かめるまで利用の件数に数えない。対象本文の空欄・未定・旧欄の相対的な回答は版未確認として残し、現在の適用版や提出対象に読み替えない。具体的な版の記入だけで適用の事実が確認済みになるわけでもない。
