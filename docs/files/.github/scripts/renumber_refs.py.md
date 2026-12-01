@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/renumber_refs.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/CLAUSE-MAP-1.4-1.5.tsv (条の対応) / LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 20)
 ---
 
@@ -24,6 +24,8 @@ Check 472 は `rewrite_regressions()` で、この保護と、単独の移行可
 1.5 は番号を総替えした。提出対象を 1.4 から 1.5 へ替えると、入口・材料・想定問答の約 2,000 の条番号が別の条を指す。手で直すと、1 対 1 の行で写し間違え、1 対 n の行で判断を落とす。
 
 ## How (usage)
+
+別ライセンスの名は単語の境界で読む。OSD の基準から ACD の条への対応や、ACD が主語となる比較文には、その前の他ライセンス名を掛けない。共通判定を読み合わせ表も使う。実際の Apache・MPL・MIT 等の参照、別文書の節、逐語引用は移行対象にしない。
 
 ```bash
 python3 .github/scripts/renumber_refs.py 1.4 1.5 LICENSES/ADOPTING.md
