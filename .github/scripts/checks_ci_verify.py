@@ -99,6 +99,73 @@ import tempfile
 from pathlib import Path
 
 
+def comparison_argument_errors(root):
+    """両 drift CLI が指定した比較元を保ち、余分・不正な引数で測定結果を出さない。"""
+    cases = (("default", [], 0, "1.0"), ("one source", ["1.4"], 0, "1.4"),
+             ("same version", ["1.4", "1.4"], 0, "1.4"),
+             ("ignored third", ["1.4", "1.4", "1.0"], 2, None),
+             ("unknown option", ["--unknown"], 2, None),
+             ("unknown target", ["1.4", "--unknown"], 2, None),
+             ("partial version", ["1.4suffix"], 2, None),
+             ("empty argument", [""], 2, None), ("help", ["--help"], 0, None))
+    bad = []
+    for name in ("measure_quote_drift.py", "measure_citation_drift.py"):
+        for label, arguments, expected, source in cases:
+            result = subprocess.run([sys.executable, str(root / ".github" / "scripts" / name), *arguments],
+                                    cwd=root, text=True, capture_output=True, timeout=30,
+                                    env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+            first = (result.stdout.splitlines() or [""])[0]
+            good = result.returncode == expected
+            if source:
+                good &= bool(re.search(r"^外向きの .*ACD-" + re.escape(source) + r" の", first))
+            elif expected:
+                good &= not result.stdout and bool(result.stderr)
+            if label == "same version":
+                good &= ("そのうち ACD-1.4 の本文に無いもの: 0" in result.stdout if name == "measure_quote_drift.py"
+                         else "番号は在るが本文が変わっている : 0 件" in result.stdout)
+            if not good:
+                bad.append(f"{name}: {label} (exit {result.returncode})")
+    return bad
+
+
+def submission_argument_errors():
+    """実 main の入力解釈だけを検査する。合成 gate は正式な投稿・読了の代わりにしない。"""
+    import contextlib
+    import io
+    from unittest.mock import patch
+    import submission_gate
+    import _lib_git_guard
+    cases = (("valid", ["ACD-1.4"], [], 0), ("valid blocked", ["ACD-1.4"], ["fixture pending"], 1),
+             ("empty", [], [], 2), ("unknown", ["--unknown"], [], 2),
+             ("trailing flag", ["ACD-1.4", "--unknown"], [], 2),
+             ("leading flag", ["--unknown", "ACD-1.4"], [], 2),
+             ("second malformed version", ["ACD-1.4", "ACD-1.5x"], [], 2),
+             ("trailing word", ["ACD-1.4", "comment"], [], 2),
+             ("second valid version", ["ACD-1.4", "ACD-1.5"], [], 2),
+             ("malformed only", ["ACD-1.4x"], [], 2))
+    bad = []
+    for label, arguments, problems, expected in cases:
+        calls, guards = [], []
+        output, error = io.StringIO(), io.StringIO()
+
+        def gate(version):
+            calls.append(version)
+            return problems
+
+        with (patch.object(submission_gate, "gate", gate),
+              patch.object(_lib_git_guard, "require_unambiguous_origin", lambda: guards.append(True)),
+              contextlib.redirect_stdout(output), contextlib.redirect_stderr(error)):
+            result = submission_gate.main(arguments)
+        good = result == expected
+        if expected == 2:
+            good &= not calls and not guards and not output.getvalue() and bool(error.getvalue())
+        else:
+            good &= calls == ["ACD-1.4"] and guards == [True]
+        if not good:
+            bad.append(f"submission arguments: {label} (exit {result})")
+    return bad
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -417,7 +484,7 @@ def run(ctx):
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
     )
-    _bad489 = []
+    _bad489 = comparison_argument_errors(ROOT) + submission_argument_errors()
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),
