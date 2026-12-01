@@ -395,7 +395,7 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 **しかも我々の想定問答は前者の側で答えている** —— `ACD-1.0.review-responses-clauses.md` は *"An identical model obtainable without the Work at all"* を *"Under 1.1 the claim does not depend on the Work, so it is outside"* とし、同じ問答の 1 件目は *"A model trained on the Work, then run for inference. Covered."* と限定なしで述べる。請求項単位なら、普通の製品請求項は Work を外しても侵害されるので 1 件目はほとんど当たらず、§8.4 が取り除くと述べる露出（*"restore the exposure this Section exists to remove"*）が残る。
 **同じ文の前半と後半も割れる**: Work が技法 X を教え、Work を外すと M が X を持たない請求項 K は、前半の *"depends upon the use of the Work"* には当たる（5a）が、X を別の経路で持つモデルが在りうるので後半の請求項単位の読みでは外れる。
 
-**②′ 「無条件」の実益も読みに依存する（5a）。** 条件の多くは頒布のときに発動する。Work を配らず学習してモデルを売るだけの受領者には BlueOak の条件は発動せず、BlueOak に特許の報復条項も無い。**その受領者について BlueOak と ACD の差は *"with this software"* の範囲の読みだけになる。** 上の場面は (2) を置くことで条件を発動させている。CERN-OHL-P には §6.2 と、モデルが Product なら §4 が残る。
+**②′ 「無条件」の実益は、条件の種類と利用態様を分けて読む（2026-12-01 訂正・AI（ChatGPT））。** 当該ソフトウェアのどの部分の複製も他者へ渡さずに学習する受領者には、BlueOak の Notices による通知条件は発動せず、BlueOak に特許の報復条項も無い。**しかし Acceptance は、許諾を受けるために規則への合意を求めている**（[BlueOak-1.0.0 公式本文の Acceptance / Notices](https://blueoakcouncil.org/license/1.0.0) を同日に照合）。通知条件が発動しないことから、合意の要件まで無いとはいえない。したがって、その受領者について ACD との差が特許許諾の範囲の読みだけになるという旧説明は広すぎた。ACD-1.4 §2.3 の、許しを持つために文書を知る必要がないという記述と、BlueOak の合意要件は文言として区別する。合意がどの行為で成立するか、各法域でこの要件がどう効くか、文言の差が実益になるかはここでは確定しない。上の場面は (2) を置くことで Notices の条件を発動させている。CERN-OHL-P には §6.2 と、モデルが Product なら §4 が残る。
 
 **③ 既存ライセンスの組み合わせで同じ効果が出るか —— 出ない。ただしライセンスの外では出る。**
 
@@ -473,7 +473,7 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 
 ### 反例の探索と残り
 
-- **既存ライセンスで同等の効果が成立するか**: §6.1・§7・§9 は成立するので除外した。§8.4 + §8.2 は 141 本で不成立（`measure_patent_reach.py --express`）。ただし学習だけで Work を配らない受領者には、BlueOak の条件は発動しない（§1.133）。
+- **既存ライセンスで同等の効果が成立するか**: §6.1・§7・§9 は成立するので除外した。§8.4 + §8.2 は 141 本で不成立（`measure_patent_reach.py --express`）。ただし学習だけで Work のどの部分の複製も配らない受領者には、BlueOak の Notices による通知条件は発動しない。Acceptance の合意要件とは区別する（§1.133）。
 - **B15**: 新しい証拠は無い。**未解消**で、判断は OSI に残る。訂正を 1 件した —— 「*audiovisual material* を落とすと gap の対象が定義から外れる」は誤りで、列挙は例示（§15.5）なので範囲は変わらない（`ACD-1.4-CLARITY-TRIAL.md` の A1）。範囲が縮むのはソフトウェアに限る案（A2）だけで、そのときも §8.4 + §8.2 の組み合わせはソフトウェアの Work について残る。A1 を採らない理由（疑義を見えにくくするだけ）は変わらない。
 
 ### Before / After
@@ -506,7 +506,7 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 
 **分かったこと**:
 
-1. **類型 A では ACD に差が無く、請求項の範囲は BlueOak の方が広い場面がある。** BlueOak の許諾は *"any patent claims they can license or become able to license"* で因果の限定が無い。R が複製を配らず学習するだけなら通知の条件も発火しない。1.4 草案の ACD は P1 に及ばない。**§1.133 の組み合わせは「作品を超える対象」で立つので結論は変わらないが、学習の実行そのものを差として言ってはならない。**
+1. **類型 A の学習行為を特許許諾が覆うことだけでは ACD の優位を示せず、請求項の範囲は BlueOak の方が広い場面がある。** BlueOak の許諾は *"any patent claims they can license or become able to license"* で因果の限定が無い。R が複製を配らず学習するだけなら Notices の通知条件は発動しないが、Acceptance の合意要件は別に読む（§1.133 の ②′）。1.4 草案の ACD は P1 に及ばない。**§1.133 の組み合わせは「作品を超える対象」で立つので結論は変わらないが、学習の実行そのものを差として言ってはならない。**
 2. **効果の差が立つのは類型 C と D である。** モデルの販売と出力の利用について、ACD と CERN-OHL-P は許諾が届く読みを持ち、CERN-OHL-P は §4 の条件と §6.2 の終了を持つ。モデルを Larger Works として指定する UPL の構成も、後掲 §1.136 の R6 のとおり排除できないが、通知条件は残る（2026-11-30 訂正）。
 3. **買い手の位置**: ACD の買い手は §1.6 の You として §8.4 の *using* の許諾を直接受ける。R からの再許諾を要しない。CERN-OHL-P も §2.2 で Licensor から直接許諾されるが、同じ条件が付く。
 4. **別個の誓約は 4 類型すべてで同じ効果を出せる**（0BSD + 無条件の特許の不行使の誓約・§1.133 の ⑥・`against.md` #276 (e)）。差は審査済みの 1 本の本文かどうかで、効果の差ではない。
@@ -547,7 +547,7 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 
 **R4 CERN-OHL-P との条件差は、通知 1 種だけではない。** §4 の通知と §6 の終了に加え、§5.2 末尾が受領者に課す約束も比較する（§1.133 の補足）。ACD-1.4 の §13・§14 も無保証と責任制限を置くが、§10.1 の受領者に同じ約束を課す文ではない。同時に Dedicator となる立場で負う ACD の約束は別に残る。**2026-11-30 訂正**: 旧「差は通知 1 種と終了」は、比較表の抜粋を負担の全体と取り違えていた。請求項の範囲の差は主張しない（§1.133）。追加の約束を挙げるだけでは ACD の必要性や法的効果の優位は証明できず、差が小さいと読まれれば、Berkus 氏の *"It's not the goal of the OSI to have licenses for every possible combination of conditions"* に当たる。
 
-**R5 類型によっては差が消える（5a の原文の読み）。** 学習の実行だけなら、BlueOak-1.0.0 の *"do everything with this software"* に因果の限定は無く、再頒布しない受領者に条件は発動しない。**この類型では BlueOak は 1.4 の §8.4 より広い可能性がある。** モデル販売が必ず許諾外になるとは言えず、Software と販売対象の関係を個別に検討する。通知条件が発動する配布では、その条件の有無が差になる。CERN-OHL-P の Product は機器を含むので、モデルを組み込んだ機器については ACD より広い。
+**R5 通知条件の差が現れない類型もある（5a の原文の読み・2026-12-01 に Acceptance と区別）。** 学習の実行だけなら、BlueOak-1.0.0 の *"do everything with this software"* に因果の限定は無く、ソフトウェアのどの部分の複製も渡さない受領者には Notices の通知条件は発動しない。ただし Acceptance の合意要件は残るので、全ての条件や前提が無いという意味ではない（§1.133 の ②′）。**この類型では BlueOak は 1.4 の §8.4 より広い可能性がある。** モデル販売が必ず許諾外になるとは言えず、Software と販売対象の関係を個別に検討する。通知条件が発動する配布では、その条件の有無が差になる。CERN-OHL-P の Product は機器を含むので、モデルを組み込んだ機器については ACD より広い。
 
 **R6 UPL の採用者は lrgrwrks.txt にモデルを書ける（5a）。** 承認済みの本文のままモデルへ届かせる構成が考えられる。*"listed"* と *"to which the Software is contributed"* が、学習で後から生じるモデルに当たるかは読みである。当たるとしても UPL の条件は残る。**2026-11-30 一次資料との照合**: [OSI が掲載する UPL-1.0](https://opensource.org/license/upl-1.0) の Larger Works の定義と、[Oracle の公式 FAQ](https://opensource.oracle.com/licenses/upl/index.html) の Larger Works file の説明を読んだ。FAQ は版を限らずプロジェクトを指定する例と、その後の版への適用を説明している。したがって「将来生じるので列挙できない」とは言えない。一方、任意の学習結果が指定された software / hardware と Software の寄与の要件に当たることを、この FAQ が保証するわけではない。§1.133 の UPL 行と結論、§1.135 の結論、`REVIEWERS.md` の同じ断定をこの範囲に訂正した。
 
