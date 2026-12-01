@@ -278,6 +278,9 @@ def record_in_tree(o: argparse.Namespace, root: Path, env: dict[str, str]) -> in
         first = re.search(r"^## \d{4}-\d{2}-\d{2} の読了", lt, re.M)
         at_ = first.start() if first else len(lt)
         lt2 = lt[:at_] + heading + "\n\n" + item + lt[at_:]
+    # LOG の frontmatter の last-updated を書いた日に合わせる (2026-12-01・統合の観測: 項目を足しても日付が 11-15 のままで
+    #   Check 461b の ADVISORY「申告 11-15 / 実際 12-01」が出た。読む側に「更新されていない文書」と見せない)
+    lt2 = re.sub(r"(?m)^last-updated: \d{4}-\d{2}-\d{2}$", f"last-updated: {o.date}", lt2, count=1)
     print(f"READ-THREADS: {'足さない (--no-thread)' if o.no_thread else row}")
     print(f"AS-OF: 候補 {n} 本のうち {read} 本を読んだ。{unread} 本は読んでいない")
     print(f"LOG の先頭へ: {item[2:102]}…" + ("" if o.log_only else " (前の直近の 1 件を下ろす)"))
@@ -344,7 +347,13 @@ def selftest_errors() -> list[str]:
                 (root / "LICENSES/READ-THREADS-LOG.md").write_text("concurrent edit\n", encoding="utf-8")
                 return result
             output = io.StringIO()
+            # 2026-12-01 (ec91d6): PR 5707 の require_read_target は実アーカイブの会話を照らすので、写しの無い CI では
+            #   census の messages() が STOP する (Check 489 が RED になった)。自己検査は一時 fixture で動く対照なので、
+            #   会話の表だけを差し替える (実アーカイブは読まない・STOP の経路は会話が無い case で別に確かめている)。
+            import census_decision_statements as _cds
+            fake_conversations = lambda: {_cds.title_key("Expected thread study"): [("2026-11-28", None, ["fixture"])]}
             with patch.dict(main.__globals__, ROOT=root), contextlib.redirect_stdout(output), \
+                    patch.object(_cds, "conversations", fake_conversations), \
                     patch.dict(main.__globals__, atomic_write=fail_once if case == "write" else original_write,
                                record_in_tree=concurrent if case == "concurrent" else original_record):
                 code = main(args)
