@@ -34,6 +34,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from _lib_mbox_envelope import ENVELOPE
 
 MON = {m: i for i, m in enumerate("January February March April May June July August September October November December".split(), 1)}
 ROLE = re.compile(
@@ -45,7 +46,7 @@ ROLE = re.compile(
     # (2004〜2010) を初版は 1 通も拾わず、ドシエの「会長」の誤りの訂正 (#4264) で 7e が止めるまで見えなかった (2026-11-27)
     r"|\b(chair|chairman|chairperson)\b[^\n]{0,20}\b(licen[cs]e|licensing)\b[^\n]{0,25}\b[Cc]ommittee\b"
     r"|\b(licen[cs]e|licensing)\b[^\n]{0,25}\b[Cc]ommittee\b[^\n]{0,6}\b[Cc]hair")
-MSG = re.compile(r"^From \S+ at \S+ +\w{3} \w{3} +\d+ ", re.M)
+MSG = ENVELOPE  # 封筒の行全体 (通常アドレスと Mailman の at 形式・時差・水平空白・CRLF)。境界の読めない取得物は archive_messages が止める
 
 
 def archive_messages(path: Path) -> list[str]:

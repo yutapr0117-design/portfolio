@@ -26,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib_dossier import is_against  # noqa: E402
+from _lib_mbox_envelope import ENVELOPE
 from verify_dossier_quotations import collect_quotes, norm  # noqa: E402
 
 if sys.version_info < (3, 10):
@@ -43,7 +44,7 @@ RETRACT = re.compile(
 CONCEDE = re.compile(
     r"\bi agree\b|you(?:'re| are) right|fair point|good point|no objection|^\s*\+1\s*$|\+1 (?:from me|to)\b|works for me|"
     r"i(?:'m| am) (?:fine|ok|okay|happy) with|i support\b|sounds good|addresses my|i(?:'m| am) satisfied", re.I | re.M)
-SPLIT = re.compile(r"^From \S+ at \S+\s+\w{3} \w{3}\s+\d+ [\d:]+ \d{4}$", re.M)
+SPLIT = ENVELOPE
 
 
 def header(raw: str, name: str) -> str:

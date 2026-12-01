@@ -70,6 +70,7 @@ import re
 import subprocess
 import sys
 import urllib.request
+from _lib_mbox_envelope import ENVELOPE
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
@@ -712,8 +713,8 @@ def rounds(root=".", files=()):
         print(f"rounds の入力を読めない: {exc}")
         return 2
     for f, body in snapshots:
-        for m in re.split(r"(?m)^(?=From \S+ at \S+  \w{3} \w{3} )", body):
-            if not m.startswith("From "):
+        for m in re.split("(?=" + ENVELOPE.pattern + ")", body, flags=ENVELOPE.flags):
+            if not ENVELOPE.match(m):
                 continue
             n += 1
             k, head = m.rstrip("\n"), m.split("\n", 1)[0]
@@ -726,7 +727,7 @@ def rounds(root=".", files=()):
                 bad.append(f"{os.path.basename(f)}: {head[:60]} —— 先頭 {lo} / {len(k)} 字までしか一致しない。次の字 {k[lo:lo + 40]!r}")
                 continue
             nxt = blob[i + len(k):i + len(k) + 300]
-            if not nxt.strip() or nxt.lstrip("\n").startswith("From "):
+            if not nxt.strip() or ENVELOPE.match(nxt.lstrip("\n")):
                 whole += 1
                 continue
             cut += 1
