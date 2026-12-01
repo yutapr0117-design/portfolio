@@ -99,6 +99,28 @@ def clauses(text: str) -> dict[str, str]:
     return split_clauses(text)
 
 
+def measured_clauses(text: str, label: str = "input") -> dict[str, str]:
+    r"""本文を読めない状態を、計測した0条へ変えない。
+
+    >>> measured_clauses("  1.1 You may copy.\n")
+    {'1.1': 'You may copy.'}
+    >>> for text in ("", " \n", "THIS FILE IS A POINTER, NOT A LICENCE TEXT."):
+    ...     try:
+    ...         measured_clauses(text)
+    ...     except ValueError:
+    ...         pass
+    ...     else:
+    ...         raise AssertionError(text)
+    """
+    try:
+        result = clauses(text)
+    except SystemExit:  # moved_clauses.clauses は読めない本文で exit 2 する (5204)。ここでは ValueError に揃える (5914)
+        result = {}
+    if not result:
+        raise ValueError(f"{label}: 条文を一つも読めない。空の入力や本文への案内を、計測結果0件として扱わない")
+    return result
+
+
 def preamble(text: str) -> str:
     """本文の区切り線の後、最初の節の見出し (`1. DEFINITIONS`) の前 —— 題名と前文 (空白を 1 つに)。"""
     b = body(text)
@@ -442,7 +464,7 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
 
 
 def report(path: Path, n: int) -> None:
-    cl = clauses(path.read_text(encoding="utf-8"))
+    cl = measured_clauses(path.read_text(encoding="utf-8"), str(path))
     tot = sum(len(words(v)) for v in cl.values())
     ov = overlaps(cl, n)
     fam = families(ov)
@@ -556,7 +578,7 @@ def universal_mark(w: str, named: list[str], exc: bool) -> tuple[str, str]:
 
 
 def compare(before: Path, after: Path, n: int) -> None:
-    cb, ca = clauses(before.read_text(encoding="utf-8")), clauses(after.read_text(encoding="utf-8"))
+    cb, ca = measured_clauses(before.read_text(encoding="utf-8"), str(before)), measured_clauses(after.read_text(encoding="utf-8"), str(after))
     tb, ta = sum(len(words(v)) for v in cb.values()), sum(len(words(v)) for v in ca.values())
     ob, oa = overlaps(cb, n), overlaps(ca, n)
     print(f"# Before {before.name}: {len(cb)} 条 / {tb} 語 / 重複 {len(ob)} 箇所 / 族 {len(phrase_families(ob))}")
@@ -649,7 +671,7 @@ def guard(path: Path) -> int:
     from _lib_draft_markers import EFFECT_MARKERS_468U, gap_losses, state_hits
     from _lib_draft_counts import with_changes
     _txt = with_changes(path)  # 外へ出した変更の一覧も冒頭として読む (2026-11-20・案 A の準備)
-    cl = clauses(_txt)
+    cl = measured_clauses(_txt, str(path))
     lack = [(s, mk) for s, mk in EFFECT_MARKERS_468U if mk not in cl.get(s, "")]
     print(f"# {path.name}: 468u の目印 {len(EFFECT_MARKERS_468U)} 件のうち欠けているもの {len(lack)} 件")
     for s, mk in lack:
@@ -685,7 +707,7 @@ def uses(path: Path, terms: list[str]) -> int:
 
     定義を狭める試作 (例: §1.3 の "Work") の前に、到達範囲が変わりうる条を一覧にするため (2026-11-04・B15)。
     """
-    cl = clauses(path.read_text(encoding="utf-8"))
+    cl = measured_clauses(path.read_text(encoding="utf-8"), str(path))
     key = lambda c: tuple(int(x) for x in c.split("."))
     for t in terms:
         rx = re.compile(r"(?<![A-Za-z-])" + re.escape(t) + r"(?![A-Za-z-])")
@@ -698,7 +720,7 @@ def uses(path: Path, terms: list[str]) -> int:
 def sentences(path: Path, top: int = 15) -> int:
     """作用の条の文を語数の多い順に出す (2026-11-12・portfolio-aa の依頼: 長文を分ける試作の起点)。"""
     rows = []
-    for c, v in clauses(path.read_text(encoding="utf-8")).items():
+    for c, v in measured_clauses(path.read_text(encoding="utf-8"), str(path)).items():
         for sent in _SENT.split(" ".join(v.split())):
             rows.append((len(sent.split()), c, sent))
     rows.sort(key=lambda r: -r[0])
@@ -713,7 +735,7 @@ def it_subject(path: Path) -> int:
     (2026-11-12・portfolio-aa の T60 の型: 文の主語と違うもの —— Dedicator や Work —— を指す it)。先行詞は読む人が決める。"""
     rows = []
     subj = re.compile(r"^(?:Sections? \d|This Section|This Dedication|Nothing in (?:this|Section)|Section \d)")
-    for c, v in clauses(path.read_text(encoding="utf-8")).items():
+    for c, v in measured_clauses(path.read_text(encoding="utf-8"), str(path)).items():
         for sent in _SENT.split(" ".join(v.split())):
             if subj.match(sent):
                 rows += [(c, m.group(0), sent[max(0, m.start() - 50):m.end() + 30]) for m in re.finditer(r"\b(?:it|its)\b", sent)]
@@ -730,7 +752,7 @@ def sync(before: Path, after: Path) -> int:
     出すのは場所で、直すかどうか (記録として残す行もある) は読む人が決める。
     """
     tb, ta = before.read_text(encoding="utf-8"), after.read_text(encoding="utf-8")
-    cb, ca = clauses(tb), clauses(ta)
+    cb, ca = measured_clauses(tb, str(before)), measured_clauses(ta, str(after))
     chg = [c for c in sorted(set(cb) | set(ca), key=lambda c: tuple(int(x) for x in c.split("."))) if cb.get(c) != ca.get(c)]
     sep = "-" * 80
     wb, wa = (len((t.split(sep, 1)[1] if sep in t else t).split()) for t in (tb, ta))
@@ -828,6 +850,15 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--input-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"overlap input self-test: {result.attempted - result.failed} passed")
+        sys.exit(1 if result.failed else 0)
     if sys.version_info < (3, 10):
         sys.exit("python 3.10+ が要る")
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        sys.exit(2)
