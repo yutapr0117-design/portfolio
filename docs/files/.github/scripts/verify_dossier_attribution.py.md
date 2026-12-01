@@ -41,6 +41,9 @@ python3 .github/scripts/verify_dossier_attribution.py --self-test-attribution  #
 ## Change impact
 
 帰属と日付の草案の照合の判定が変わる。実資料の帰属照合は CI では回さず、Check 489 は合成入力41対照だけを回す（--drafts は確定の予行の --report の末で回る）。
+帰属と日付の草案の照合の判定が変わる。実履歴の --drafts は確定の予行の --report の末で回る。Check 489 の `_lib_dossier.py --self-test-draft-quotes` は、一時 git の草案を日付・commit で名指す26対照も同じ `drafts` consumer へ通す。正式な読み・取得・資料の検証実績とは数えない。
+
+履歴の引用も `_lib_dossier._draft_quote_present` へ正規化した全断片を渡す。1語・2語の条件を捨てず、空の断片一覧を成功にしない。順序と各出現を保持し、日付指定で状態ヘッダを除く範囲と、commit 指定でファイル全体を引用できる範囲は従来のまま。
 
 ## Audience-specific notes
 
