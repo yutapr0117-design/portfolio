@@ -18,7 +18,7 @@ canonical-ref: LICENSES/READ-THREADS.txt (census の「読んだ」の唯一の�
 
 更新は一時ツリーで先に作る。読了を足した状態でcensusを `--pin` まで回し、正常終了と件数の和を確かめ、AS-OF・LOG・行数表をすべて更新できてから原本へ反映する。途中の失敗で読了だけ、候補だけを原本に残さない。`--dry-run` も同じ計画を実行し、追加後の件数を示すが原本には何も書かない。
 
-`--log-only`（2026-11-15・2f の依頼）は、AS-OF の直近の 1 件を動かさず、LOG の今日の見出しの下に 1 項目を足す。読んだが新しい論点の無い会話を、まとめて 1 項目にする場合などに使う。件数は直す。候補の数が変わったとき（候補の外の会話を読んだとき）は、項目の末尾に「（候補は X → Y・読んだので母数に入った）」を書き足す。
+`--log-only`（2026-11-15・2f の依頼）は、AS-OF の直近の 1 件を動かさず、LOG の今日の見出しの下に 1 項目を足す。読んだが新しい論点の無い会話を、まとめて 1 項目にする場合などに使う。件数は直す。候補の数が変わったときは、項目の末尾に「（候補は X → Y・今回の census による再集計）」を書き足す。写しの更新だけでも候補は増えるため、差の全てを今回の読了による増加とは説明しない。候補・読了・未読の数そのものは census の出力を保持する。
 
 ## Why
 
@@ -31,6 +31,8 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/record_read.py
   --start 2018-06-04 --subject "Some notes for license submitters" \
   --entry '"Some notes for license submitters"（`license-review` 2018-06）を `review-readings-2.md` §1.224 へ（…）'
 ```
+
+`--self-test-population` は、一時 mbox と実 census / record の実行を使う5対照。未読の新候補が増えた場合の `--no-thread`・通常読了・`--log-only` と、母数不変を照合し、Check 489 が実行する。正式な読了・AS-OF・候補の記録や過去の説明は書き換えない。
 
 ## Constraints
 

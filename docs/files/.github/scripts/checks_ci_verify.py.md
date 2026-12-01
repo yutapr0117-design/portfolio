@@ -209,6 +209,8 @@ Check 489 は `measure_legal_uncertainty.py --self-test-trials` で、試作の�
 - **Check 489 / rights writer**: `update_binary_aio_rights.py --self-test` を毎回実行する。TCOP / WCOP が両方揃うこと、重複・容量不足時の未書込、非対象 frame / 音声、実 CLI の旧移行・欠落補完・冪等性を一時コピーで検証する。公開 binary は書込先にしない。
 - **Check 489 / 提出材料の版**: `checks_license_entry.py --self-test` が、部分語を履歴と誤認しない既済12対照、明示された予定表現の17対照、SHA固定の旧 consumer と現 consumer の各8対照を実行する。両 `run(ctx)` の472l/m/n/o/pを実資料で検査し、提出資料の読取値だけを差し替える。公開資料は書き換えない。
 
+Check 489 は `record_read --self-test-population` の5対照で、写しの増分を読了したから候補が増えたと誤記録しないことも確認する。一時資料の実 consumer を使い、正式な読了記録は操作しない。
+
 ## Change impact
 
 - Check 489 は条番号移行の同一ファイル重複指定を9条件で照合する。別名でも一度だけ変換し、別ファイルの処理・dry-run・manyの保留は維持する。
