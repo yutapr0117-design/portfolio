@@ -143,6 +143,38 @@ def _workflow_executes_guard346(source):
     return False
 
 
+
+def _workflow_executes_behavior347(source):
+    """Require a real, unconditional, unmasked Playwright behavior command in a YAML step."""
+    try:
+        import shlex
+        import yaml
+        workflow = yaml.safe_load(source)
+    except Exception:
+        return False
+    if not isinstance(workflow, dict) or not isinstance(workflow.get("jobs"), dict):
+        return False
+    for job in workflow["jobs"].values():
+        if not isinstance(job, dict) or "if" in job or job.get("continue-on-error") not in (None, False):
+            continue
+        for step in job.get("steps", []):
+            if not isinstance(step, dict) or "if" in step or step.get("continue-on-error") not in (None, False):
+                continue
+            cmd = step.get("run")
+            if not isinstance(cmd, str) or any(char in cmd for char in "\\n;|&><`$#"):
+                continue
+            try:
+                parts = shlex.split(cmd)
+            except ValueError:
+                continue
+            if parts[:3] != ["npx", "playwright", "test"] or parts.count("--grep-invert") != 1:
+                continue
+            index = parts.index("--grep-invert")
+            if index + 1 < len(parts) and parts[index + 1] == "screenshot regression":
+                return True
+    return False
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -240,27 +272,33 @@ def run(ctx):
     # でない (= BLOCKING) ことを守る。Check 346 の consistency-gate 版に対する双子。
     _pwf347 = ROOT / ".github" / "workflows" / "playwright-regression.yml"
     if _pwf347.is_file():
-        _lines347 = _pwf347.read_text(encoding="utf-8").splitlines()
-        _behavior_run_idx347 = -1
-        for _i, _ln in enumerate(_lines347):
-            if _ln.lstrip().startswith("#"):
-                continue
-            if ("playwright test" in _ln
-                    and 'grep-invert "screenshot regression"' in _ln):
-                _behavior_run_idx347 = _i
-                break
-        _problems347: list[str] = []
-        if _behavior_run_idx347 < 0:
-            _problems347.append("behavior e2e invocation (grep-invert screenshot regression) が無い")
-        else:
-            # behavior run 行から step 先頭 (- name:) まで遡り、その間に
-            # continue-on-error: true が無いことを確認 (= BLOCKING step)。
-            _j = _behavior_run_idx347
-            while _j >= 0 and "- name:" not in _lines347[_j]:
-                if re.search(r"continue-on-error:\s*true", _lines347[_j]):
-                    _problems347.append("behavior step が continue-on-error: true (advisory 化)")
-                _j -= 1
-        _ok347 = not _problems347
+        _src347 = _pwf347.read_text(encoding="utf-8")
+        _good347 = """jobs:
+  v:
+    steps:
+      - name: Behavior
+        run: npx playwright test --config=playwright.config.cjs --grep-invert "screenshot regression" --reporter=list,json
+"""
+        _cases347 = (
+            ("current", _good347, True),
+            ("single-quoted grep", _good347.replace('"screenshot regression"', "'screenshot regression'"), True),
+            ("echo spoof", _good347.replace("run: npx", "run: echo npx"), False),
+            ("OR true", _good347.replace("--reporter=list,json", "--reporter=list,json || true"), False),
+            ("pipe", _good347.replace("--reporter=list,json", "--reporter=list,json | cat"), False),
+            ("semicolon", _good347.replace("--reporter=list,json", "--reporter=list,json; exit 0"), False),
+            ("conditional job", _good347.replace("    steps:", "    if: false\\n    steps:"), False),
+            ("conditional step", _good347.replace("run: npx", "if: false\\n        run: npx"), False),
+            ("advisory before run", _good347.replace("run: npx", "continue-on-error: true\\n        run: npx"), False),
+            ("advisory after run", _good347.replace("--reporter=list,json", "--reporter=list,json\\n        continue-on-error: true"), False),
+            ("comment spoof", _good347.replace("run: npx", "run: echo hi # npx"), False),
+            ("wrong grep mode", _good347.replace("--grep-invert", "--grep"), False),
+            ("no run", _good347.replace("run: npx", "note: npx"), False),
+            ("malformed YAML", "jobs: [", False),
+        )
+        _badcases347 = [label for label, text, expected in _cases347
+                        if _workflow_executes_behavior347(text) != expected]
+        _ok347 = _workflow_executes_behavior347(_src347) and not _badcases347
+        _problems347 = [] if _ok347 else [f"actual behavior command missing or self-test: {_badcases347}"]
         check(
             _ok347,
             "Check 347: playwright-regression.yml が behavior e2e を BLOCKING gate として実行",
