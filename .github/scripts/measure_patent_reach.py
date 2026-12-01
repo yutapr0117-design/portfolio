@@ -172,6 +172,9 @@ def main() -> int:
     except (OSError, ValueError) as exc:
         print(f"ERROR: the census or source manifest cannot be read: {exc}", file=sys.stderr)
         return 2
+    if not isinstance(meta, dict):
+        print("Expected a JSON object in the SPDX source manifest", file=sys.stderr)
+        return 2
     sources = verify_sources(meta, rows)
     if sources is None:
         return 2
