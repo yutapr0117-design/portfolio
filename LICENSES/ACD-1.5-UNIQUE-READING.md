@@ -19,7 +19,7 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / .github/scripts/measure_legal_uncert
 
 - §1.1 | 別の読み: *"Sections 1 to 10 of this document"* に 10.1 の例の notice が入るので、例の中の *"No rights in this work are reserved"* が条文として働く | 一意 | 根拠: 10.1 *"for example:"* が例として引く枠で、主語のある規定の文ではない。条文の中身と食い違わないので、読みが割れても効果は同じ
 - §1.2 第 1 文 | 別の読み: *"including software, documentation, data, and media"* が直前の *"every separable part of it"* だけに掛かる | 一意 | 根拠: どちらに掛かっても例示（1.12）で、Work の範囲は *"the material to which the Dedicator has applied this Dedication"* が決める
-- §1.2 第 1 文（時点） | 別の読み: *"has applied"* が最初の適用の時点に固定され、後の版は Work に入らない | 一意 | 根拠: 現在完了で、後の版に置かれた（または伴う）notice が新しい適用になる（10.2 *"applies this Dedication to the material it identifies"*）。1.3 第 2 文も Dedicator ごとに同じ
+- §1.2 第 1 文（時点） | 別の読み: *"has applied"* が最初の適用の時点に固定され、後の版は Work に入らない | 一意 | 根拠: 現在完了は最初の適用に時点を固定しないが、後の版に notice が伴うだけで、新しい素材への適用が成立するとは限らない。10.2 第 2 文は、他人の notice をそれが適用される素材とともに渡すこと・記録することと、単なる言及を、*"unless done to apply it"* で区別する。後の版についても、誰が適用するために置いた notice で、どの素材を名指すかを確かめる（10.2 *"applies this Dedication to the material it identifies"*）。1.3 第 2 文により、各 Dedicator が適用した素材を個別に決める
 - §1.2 第 2 文 | 別の読み: *"the text of this Dedication"* を除くので、ライセンス集を献呈した人の集の中の ACD の写しだけが集の許しから欠ける | 一意 | 根拠: 写しの頒布は 10.5 第 1 文が誰にでも許し、集のほかの部分は *"every separable part"* として残る
 - §1.3 第 1 文 | 別の読み: 権利を 1 つも持たない人も「適用した」ので Dedicator になり、持たない権利まで与えたことになる | 一意 | 根拠: Dedicator になるのは *"each person who applies this Dedication to the Work"* だけで、与える範囲は 1.6 *"that the Dedicator holds"*・1.7 *"owns or controls"* が絞る（E35・E93 の閉じ方。「持つ範囲で」の句は m1 までに外した）
 - §1.3 第 1 文（循環） | 別の読み: 1.2 の Work は Dedicator の適用で、1.3 の Dedicator は Work への適用で決まるので、どちらも決まらない | 一意 | 根拠: 2 つとも 10.1 の *"place with the material a notice"* という 1 つの行為から同時に決まる（1.4 でも相互の定義だった）
