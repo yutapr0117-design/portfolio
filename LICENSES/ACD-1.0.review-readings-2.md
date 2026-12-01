@@ -229,7 +229,7 @@ portfolio-1c の依頼（1.4 草案の §16.4 の名前と識別子の規律、�
 
 ## 1.231 本文で機械可読の形式を名指すこと —— 承認された本文は SPDX の札を名指した、本文の URL は古びた、告知の形を固定すると REUSE と衝突した、OSI は識別子ではなくライセンスを承認する（2026-11-15）
 
-portfolio-1c の T69（1.4 草案の §2.6 に、除外する素材を示す形の例として "such as an SPDX expression or a REUSE file" を書く案・1.0 でも §2.6）への当て。測り方: 写しの全月（2010 年以降）の、引用行を除いた本文に `SPDX-License-Identifier|reuse.software|REUSE (spec|file)|本文の中の SPDX` を正規表現で当てた。会話を 1 本ずつ通読したのではないので、「見つからない」は弱い不在である。新しく置いた 3 通は `rounds/2024-03-license-discuss-ecl-stale-link-ombredanne-observed.txt`・`rounds/2021-09-license-discuss-afl-reuse-crane-observed.txt`・`rounds/2024-08-license-discuss-gplv2-spdx-fontana-observed.txt`。
+portfolio-1c の T69（1.4 草案の §2.6 に、除外する素材を示す形の例として "such as an SPDX expression or a REUSE file" を書く案）への当て。**2026-12-01 訂正:** 同じ条番号でも、凍結 1.0 の §2.6 にはその識別の約束が無い。T69 の検討を 1.0 の保護の説明には使わない。測り方: 写しの全月（2010 年以降）の、引用行を除いた本文に `SPDX-License-Identifier|reuse.software|REUSE (spec|file)|本文の中の SPDX` を正規表現で当てた。会話を 1 本ずつ通読したのではないので、「見つからない」は弱い不在である。新しく置いた 3 通は `rounds/2024-03-license-discuss-ecl-stale-link-ombredanne-observed.txt`・`rounds/2021-09-license-discuss-afl-reuse-crane-observed.txt`・`rounds/2024-08-license-discuss-gplv2-spdx-fontana-observed.txt`。
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
@@ -251,7 +251,7 @@ portfolio-1c の T69（1.4 草案の §2.6 に、除外する素材を示す形�
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"1. Unless enforced by some other mechanism (CLA, repository TOS, etc.), it is not automatically true that contributions are under the license in the first place;"* / *"2. A license cannot reasonably contain the full multiple-page-long set of the various things that a contributor should comply with, leaving us with a very arbitrary selection."* | Josh Berkus 氏 2025-12-08（会話の最初の通） | **2 つ目には §2.6 が答えている。** §2.6（1.0 でも §2.6）は貢献者に求める「それ以外のこと」を *"a matter of project governance and is not addressed here"* として本文の外に置く。恣意的な選び方を本文に持ち込まない。1 つ目は下の Chestek 氏と Smith 氏の往復が扱う |
+| *"1. Unless enforced by some other mechanism (CLA, repository TOS, etc.), it is not automatically true that contributions are under the license in the first place;"* / *"2. A license cannot reasonably contain the full multiple-page-long set of the various things that a contributor should comply with, leaving us with a very arbitrary selection."* | Josh Berkus 氏 2025-12-08（会話の最初の通） | **2 つ目との比較対象は 1.4 の §2.6 である。** 貢献者に求める「それ以外のこと」を *"a matter of project governance and is not addressed here"* として本文の外に置く。**2026-12-01 訂正:** 旧説明の「1.0 でも」は誤りで、1.0・1.1 は別の文書等を寄与の受け入れ条件として要求できないと定めていた。1.2 でその禁止を外し、project governance の説明になった（E22）。後の版の説明で、1.0 の同じ条番号まで答えたことにはしない。1 つ目は下の Chestek 氏と Smith 氏の往復が扱う |
 | *"It doesn't violate the OSD, no.  But it also has zero effect.  It's a no-op."* / *"No text contained within the license can enforce that my PR is under that license."* | Josh Berkus 氏 2025-12-08 | **異議の芯。** 効果が無いという異議で、OSD の問題ではない。同じ人が翌日 *"In neither case is there an OSD violation *unless* the contributor clauses specifically create an asymmetry."* と書いた |
 | *"The bigger problem with these combined outbound license+inbound cla documents is they often attempt to impose non-reciprocal conditions"* / *"That makes the license discriminatory."* | McCoy Smith 氏 2025-12-08 | **有利な面。** 問題は非相互の形である。§2.6 の貢献者は全員に同じものを与え、維持者に特別な権利は残らない（#286 の判断と同じ） |
 | *"I am in favor of an express statement in the license and agree that the statement should be inbound=outbound."* / *"Since I accepted the project license, I therefore agreed to the terms for my contribution and the CLA within the license is enforceable against me as a contributor."* / *"If an express grant isn't enforceable against a contributor, then the implied grant is even less likely to be enforceable against them."* | Pamela Chestek 氏 2025-12-08（黙示の許諾は狭く解され、米国第 9 巡回区の判例も揺れる、と同じ通で） | **有利な面と、ACD に移らない根拠。** 明示の inbound=outbound に賛成する理由（黙示より確か）は ACD にも当たる。しかし執行の根拠として挙げたのは「貢献者は外向きのライセンスを受諾した」ことである。ACD の §2.3（1.0 でも §2.3）は *"This Dedication takes effect without any act of acceptance by You."* と書き、利用者に受諾を求めない。受諾が無ければ、Chestek 氏の経路は ACD には通らない |
@@ -322,7 +322,7 @@ portfolio-1c の T69（1.4 草案の §2.6 に、除外する素材を示す形�
 
 **読み。** netX は改変を特定のサイトへ上げることを条件にして、OSD に合わないとされた。理由は、特定の相手やサイトに依る条件は、相手が消えると許諾を使えなくするからである。ACD は利用者に何も課さず、本文の場所が消えても条件の効力が変わらない形に書いてある。
 
-**逆側。** ACD の §2.6（1.0 でも §2.6）は、別段を述べた素材を示すことを Dedicator に約束させる。利用者に課すものではないが、「誰かが何かをしなければならない」文が本文にあることは、netX の型を探す審査者の目に留まりうる（§2.6 は *"imposes nothing upon You"* と書いて答えている）。Perens 氏の「承認済みのものを使え」は、効果の差（G1）が読まれなければ、そのまま ACD に当たる。
+**逆側。** ACD-1.4 の §2.6 は、別段の表示があるか §1.9 で Contribution から外れる素材を Work と共に含める、又は含めさせる Dedicator に、その素材の識別を約束させる。**2026-12-01 訂正:** 同じ番号でも 1.0 の §2.6 にこの識別の約束は無く、1.4 の手当てを 1.0 にあるものとして数えない。利用者に課すものではないが、「誰かが何かをしなければならない」文が本文にあることは、netX の型を探す審査者の目に留まりうる（§2.6 は *"imposes nothing upon You"* と書いて答えている）。Perens 氏の「承認済みのものを使え」は、効果の差（G1）が読まれなければ、そのまま ACD に当たる。
 
 **この節が establish しないこと。** netX の審査の帰結（却下か取り下げか）は、この会話の中では確かめていない。
 
