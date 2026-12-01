@@ -950,9 +950,7 @@ acronym before voting to approve it."* (`review-readings-2.md` §1.254). He spok
 non-lawyer, and that clash was in the same field; whether a mark held by a company outside open
 source licensing matters is what we cannot judge.
 
-**An answer would change** whether the identifier should change before the version to be submitted
-is fixed. Changing it later costs every notice, the SPDX request and the documents; changing it
-before the version is fixed costs only the draft and the dossier.
+**An answer would change** whether the steward should retain the identifier for a future submission or prepare a separately identified successor. ACD-1.4 is already frozen. Please distinguish evidence about the full name from evidence about the short identifier and identify the jurisdiction and use that create the concern.
 
 ---
 
