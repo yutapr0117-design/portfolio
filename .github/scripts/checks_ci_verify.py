@@ -117,6 +117,32 @@ def _verify_chain_is_blocking345(command):
     return found == list(_REQUIRED_LAYERS345)
 
 
+
+def _workflow_executes_guard346(source):
+    """Do not treat text in YAML metadata, echo, skipped steps, or masked commands as execution."""
+    try:
+        import yaml
+        workflow = yaml.safe_load(source)
+    except (ImportError, ValueError):
+        return False
+    except Exception:  # Malformed YAML is a failure, not a pass.
+        return False
+    if not isinstance(workflow, dict) or not isinstance(workflow.get("jobs"), dict):
+        return False
+    for job in workflow["jobs"].values():
+        if not isinstance(job, dict) or "if" in job or job.get("continue-on-error") not in (None, False):
+            continue
+        for step in job.get("steps", []):
+            if not isinstance(step, dict) or "if" in step or step.get("continue-on-error") not in (None, False):
+                continue
+            command = step.get("run")
+            if isinstance(command, str) and re.fullmatch(
+                r"\s*python3?\s+\.github/scripts/check_repository_consistency\.py\s*", command
+            ):
+                return True
+    return False
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -171,16 +197,32 @@ def run(ctx):
     _wf346 = ROOT / ".github" / "workflows" / "architecture-validation.yml"
     if _wf346.is_file():
         _wsrc346 = _wf346.read_text(encoding="utf-8")
-        # コメント行 (# で始まる) を除外して実 run: step の invocation を探す
-        _run_lines346 = [
-            _ln for _ln in _wsrc346.splitlines()
-            if "check_repository_consistency.py" in _ln
-            and not _ln.lstrip().startswith("#")
-        ]
-        _invokes346 = any(
-            re.search(r"python3?\s+\.github/scripts/check_repository_consistency\.py", _ln)
-            for _ln in _run_lines346
+        # A substring can appear in a name, environment variable, echo, or disabled step.
+        _good346 = ("jobs:\\n  v:\\n    steps:\\n"
+                    "      - name: Gate\\n"
+                    "        run: python3 .github/scripts/check_repository_consistency.py\\n")
+        _cases346 = (
+            ("valid run", _good346, True),
+            ("multiline run", "jobs:\\n  v:\\n    steps:\\n      - run: |\\n"
+             "          python3 .github/scripts/check_repository_consistency.py\\n", True),
+            ("echo", _good346.replace("run: python3", "run: echo python3"), False),
+            ("name spoof", _good346.replace("name: Gate", "name: python3 .github/scripts/check_repository_consistency.py")
+             .replace("run: python3 .github/scripts/check_repository_consistency.py", "run: echo done"), False),
+            ("comment", _good346.replace("run: python3", "run: echo done # python3"), False),
+            ("conditional step", _good346.replace("run: python3", "if: false\\n        run: python3"), False),
+            ("conditional job", _good346.replace("    steps:", "    if: false\\n    steps:"), False),
+            ("continue on error", _good346.replace("run: python3", "continue-on-error: true\\n        run: python3"), False),
+            ("OR true", _good346.replace("consistency.py\\n", "consistency.py || true\\n"), False),
+            ("semicolon", _good346.replace("consistency.py\\n", "consistency.py; exit 0\\n"), False),
+            ("extra exit", "jobs:\\n  v:\\n    steps:\\n      - run: |\\n"
+             "          python3 .github/scripts/check_repository_consistency.py\\n"
+             "          exit 0\\n", False),
+            ("malformed YAML", "jobs: [", False),
+            ("no jobs", "name: empty", False),
         )
+        _badcases346 = [label for label, text, expected in _cases346
+                        if _workflow_executes_guard346(text) != expected]
+        _invokes346 = _workflow_executes_guard346(_wsrc346) and not _badcases346
         check(
             _invokes346,
             "Check 346: architecture-validation.yml が check_repository_consistency.py を実行",
