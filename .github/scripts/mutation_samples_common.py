@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import re
+from _lib_applied_license import applied_acd_match
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,7 +39,7 @@ FROZEN_PREVIOUS = ROOT / "LICENSES" / f"ACD-{PREVIOUS_VER}.txt"
 UNIQUE_READING = sorted((ROOT / "LICENSES").glob("ACD-1.*-UNIQUE-READING.md"))[-1]
 
 # LICENSE が宣言する適用中の版。適用する版を上げる日に mutation が的を外さないよう導出する。
-_ml = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M)
+_ml = applied_acd_match((ROOT / "LICENSE").read_text(encoding="utf-8"))
 APPLIED_ID = _ml.group(1) if _ml else "ACD-UNRESOLVED"
 _pd = ROOT / "LICENSES" / f"{APPLIED_ID}-DRAFT.txt"
 _mp = re.search(r"frozen on (\d{4}-\d{2}-\d{2})", " ".join(_pd.read_text(encoding="utf-8").split())) if _pd.exists() else None

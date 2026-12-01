@@ -25,6 +25,9 @@ owner 合意 C-first の check.py 段階分割（**Phase 39**）。21-27 は「A
 
 ## Constraints
 
+- root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
+- Check 441e は reader の19の正負対照も実行する。裸の短縮ID・重複・不正な接尾辞を拒否し、全文 path と凍結済みであることの既存検査を維持する。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。

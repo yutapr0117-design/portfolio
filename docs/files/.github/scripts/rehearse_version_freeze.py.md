@@ -32,6 +32,8 @@ CHANGELIST の逐語の付録は、確定直前に予行の tree から読んだ
 - 上の doctest は Check 504b からも毎回実行する。`freeze_process_selftest_errors()` は確定の道具が呼ぶ consistency の結果も、完了した成功・予定された RED・途中終了・空出力・シグナル停止で対照する。
 確定へ渡す日付と日付付き記録の比較は、開始時の UTC の日付を 1 回だけ取得して使う。子の確定処理と整合性検査にも、元の環境設定を保って `TZ=UTC` を渡す。開始後の日境界で履歴の比較日が変わることを防ぎ、UTC より遅い現地の日付を使う子が確定日を未来と扱わないようにする。Check 504b は最小の合成 tree を使い、日付が前後する 2 条件・UTC の対照・UTC の日境界をまたぐ時計を、子プロセスへの引数と履歴の検出結果で確認する。
 
+- root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
+
 - 上の doctest は Check 504b からも毎回実行する。
 
 - HEAD を見る。commit していない変更は予行に入らない。

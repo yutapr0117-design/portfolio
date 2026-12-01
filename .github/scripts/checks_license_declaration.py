@@ -33,6 +33,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 """
 import json
 import re
+from _lib_applied_license import applied_acd_match
 import sys
 import xml.etree.ElementTree as ET
 
@@ -408,7 +409,7 @@ def run(ctx):
     else:
         _ld444 = _lic_decl444.read_text(encoding="utf-8")
         _m_path444 = re.search(r"^Full text:\s*(\S+)$", _ld444, re.M)
-        _m_spdx444 = re.search(r"SPDX-License-Identifier:\s*(\S+)", _ld444)
+        _m_spdx444 = applied_acd_match(_ld444)
         if not (_m_path444 and _m_spdx444):
             check(False, "", "Check 444: LICENSE から `Full text:` / SPDX 識別子を導出できない "
                              "(この 2 行は全 Check の単一ソースなので形式を保つこと)", blocking=True)
@@ -721,7 +722,7 @@ def run(ctx):
 
     # 444m — 外向きの文書の「適用している版」の主張が、実際に適用している版であること。確定の道具が書き換えるのは
     #   機械可読面だけなので、REVIEWERS.md の "ACD-1.3 is the one this repository applies" は版を上げても残る。
-    _lic444m = re.search(r"^SPDX-License-Identifier:\s*(\S+)", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M)
+    _lic444m = applied_acd_match((ROOT / "LICENSE").read_text(encoding="utf-8"))
     if _lic444m:
         from measure_citation_drift import FACES as _faces444m
         # "this repository has applied ACD-1.3 since …" (現在完了) も現在の主張として読む (2026-11-23・cd の報告: QUESTION-INDEX の
