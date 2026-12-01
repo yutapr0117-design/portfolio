@@ -51,6 +51,8 @@ Check 472b の過去版の明示は、`§ 1.3` や `Sections 1.2 and 1.3` の条
 
 - Check 472i は `_lib_reviewer_languages.file_entries` で入口の 2 表の File 欄を読み、複数リンクの末尾も言語の照合へ含める。説明欄のリンクは追加対象にせず、見出し・区切り・コード例は数えない。空の言語欄や参照先の欠落を、他の行が下限を満たすことで見逃さない。English / Japanese の 30% と Mixed の 10〜90% の閾値は維持する。File 欄の 10 対照を同じ Check で実行する。
 
+Check 472q は frontmatter の版とともに、`SUBMISSION-TARGET` が指す版の `UNIQUE-READING` の行の語法・根拠の記載形式を検証する。新しい草案がある場合も現申請版の台帳を読み、欠落・空の §19・必須の `根拠:` の欠損・分類ごとの根拠の記載不足を止める。法的根拠の意味や正しさの判定、草案の計測件数や未解決項目の変更をする処理ではない。
+
 - **`# ── N.` の section header と docstring inventory の bijection は Check 45 が強制する。**
   片方だけ動かすと RED
 - **番号は動かさない。** 他文書が `Check 463` のように番号で参照しており、
