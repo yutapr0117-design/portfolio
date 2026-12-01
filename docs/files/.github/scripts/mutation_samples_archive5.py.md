@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/mutation_samples_archive5.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-12
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/mutation_samples.py (hot log・新規はここへ足す) / .github/scripts/rotate_mutation_samples.py (rotate ツール) / docs/architecture/file-size-budget.md (行数予算)
 ---
 
@@ -20,6 +20,8 @@ mutation は append-only で増え続けるため、hot log は放置すると C
 **きっかけ**: 同日、Check 460 / 469 の face と Check の下位部を名指す mutation を大量に足した（Check 479c / 479d）。粒度を 1 段細かくして「名指した層が赤くなったか」で数えると、mutation の数は面・下位部の数に比例して増える。
 
 ## How
+
+- `measure_patent_reach.py` の全数検査は照合済み本文を返すため、Check 489b の既存 mutation は `sources is None` の停止分岐を外すアンカーを使う。欠落原文への拒否を同じ Check で守る。
 
 - 構造は最小限（docstring + `from mutation_samples_common import ROOT` + list）。
 - `mutation_samples.py` 側に `from mutation_samples_archive5 import MUTATIONS_ARCHIVE5` と連結式への追加が**同時に**行われる（片方だけだと総数が減り、rotate の不変条件チェックが落ちる）。

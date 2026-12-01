@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_patent_reach.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.gap-measurements.md (§1.133・B10 の立証) / LICENSES/ACD-1.0.gap-census.md (範囲の分類) / .github/scripts/generate_gap_census.py (原文の取得)
 ---
 
@@ -31,6 +31,9 @@ python3 .github/scripts/measure_patent_reach.py
 
 ## Constraints
 
+- 全数の本文を UTF-8 として厳密に読み、空・空白だけ・復号不能なら、hash が一致していても exit 2 で止める。特許の比較に選ばれない行の本文も同じ入力条件を満たす必要がある。
+- hash を照合した bytes から得た文字列を両モードの計測に渡す。照合後にキャッシュのファイルを読み直さないため、別プロセスの更新が途中にあっても、記録した hash と別の本文で結論を出さない。
+- `--self-test-sources` は実 `main()` と一時資料を使う18対照。空・復号不能・hash 不一致、正常な Unicode、条件あり・なし、および照合した読みの直後のキャッシュ置換を両モードで確かめる。Check 489 が実行し、正式な比較表や判定は変更しない。
 - **分類（S1 / S2 / S3）は census の読みの判定で、この道具は検証しない。** S1 の本が実はモデルに届くと読めるなら、結論は変わりうる（§1.133「確立しないこと 2」）。
 - 条件・終了の検出は正規表現で、見つけた文を示すまで。見つからないことは「無い」の証明ではない。条件は notice 等の具体的な義務を優先して探す（汎用の "you must" を先にすると BlueOak の受諾の文を拾った）。
 - 法的な効果も、OSI の判断も測らない。
