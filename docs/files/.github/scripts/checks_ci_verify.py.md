@@ -168,6 +168,7 @@ Check 489 は `_lib_errata_closure.py --self-test` を実行し、終了コー�
 - **Check 489 の表の形**: `_lib_license_tables.py --self-test` の14対照で、実際のCheck 494/496を一時的な資料へ当てる。見出しと区切り行の列数の不一致、空・不正な区切りセル、正常な省略形とエスケープ、既存の列数超過を確認する。
 
 Check 489 は `measure_legal_uncertainty.py --self-test-trials` で、試作の分類欄の確定形と、根拠にある他の試作の言及・否定を区別する12条件を照合する。
+- **Check 489 / rights writer**: `update_binary_aio_rights.py --self-test` を毎回実行する。TCOP / WCOP が両方揃うこと、重複・容量不足時の未書込、非対象 frame / 音声、実 CLI の旧移行・欠落補完・冪等性を一時コピーで検証する。公開 binary は書込先にしない。
 
 ## Change impact
 
