@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_references.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-25
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / LICENSES/AUDIT-LEDGER.md §7 (出自)
 ---
 
@@ -45,6 +45,11 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 判定できない形と判定できる形が、同じ記法の下に混ざっていた。**
 
 ## How
+
+face (b) の参照先は `_lib_bottleneck_targets.bottleneck_targets()` が canonical register の
+`## 索引` 節の所定の表から読む。最初のセルの平文・太字 ID だけが定義であり、本文の言及、
+別のセル、分析の見出し、コメントやコードフェンスの例の番号は参照先にならない。読取対象の欠落・曖昧さ・
+空の表・不正 ID・重複 ID は、参照を照合できない問題として Check 471(b) を停止させる。
 
 除外は 4 つだけで、**どれも「参照ではないもの」を外すためにある**:
 
