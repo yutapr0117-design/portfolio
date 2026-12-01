@@ -28,6 +28,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
+- **Check 489 の役の自己申告 census**: 架空の通の `--count-self-test` で、同じ通の行の反復を通数へ加算しないこと、全文で役名の行を区別すること、初回・最終月を保つことを確認する。実 corpus や在任の判断は CI に持ち込まない。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
 
 ## Change impact

@@ -86,6 +86,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
   489. 版確定日に手で回す道具が今の tree で動く: 確定手順 (ACD-1.1-CHANGELIST.md §0.13) が頼る道具は
        CI のどこからも実行されず、版の命名や本文の書式が変わって壊れても確定当日まで分からない。実際に
        実行し、終了コードと「何かを測った」ことを示す出力 (件数が 0 でない等) を見る。
+       役の自己申告 census の通数は、架空の通で行の反復・役名の全文・月の範囲を照合する。実際の在任は判定しない。
        .github/scripts/*.py 全件の構文も見る。(BLOCKING)
 
 """
@@ -409,6 +410,7 @@ def run(ctx):
     _tools489 = (
         # 言い換えの表の範囲・列・小項の展開 (2026-12-01・#5001 の案): 範囲を両端だけに縮める退行は表の行数が少し減るだけで黙る
         (["paraphrase_sheet.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["census_board_self_identification.py", "--count-self-test"], r"message count self-test: [1-9]\d* passed"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),

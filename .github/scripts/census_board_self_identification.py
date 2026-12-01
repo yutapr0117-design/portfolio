@@ -4,8 +4,9 @@
 **在任の下限の根拠だけに使う。在任の否定の根拠にはしない。** 署名の帯の役は本人の自己申告で、役の正式な記録
 （理事会の議事録の名簿・理事会ページ）ではない。名乗っていない月が在任でなかったことにはならない（2008-07 の
 Prabhakar 氏の 6 通は "-- Ernie P." だけで、前後の月は "OSI Board Observer" と署名していた）。
-**CI には入れない・Check も作らない** —— 支えが出るのはドシエの窓の外の役の文 71 件のうち少数で、否定の根拠に
+**実アーカイブの集計は CI には入れない・役の在否を Check にしない** —— 支えが出るのはドシエの窓の外の役の文 71 件のうち少数で、否定の根拠に
 できないものは RED の基準にならない（2026-11-27・d7 が数え、7e が判断した）。
+通数の計算だけは、架空の通の対照を Check 489 で回す。
 
 なぜ在るか: ドシエの「当時の理事」「当時の会長」の根拠は、repo では議事録の名簿（2025-06〜2026-06・
 `rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt`）だけで、それより前の文は根拠を持てなかった。
@@ -14,9 +15,12 @@ Prabhakar 氏の 6 通は "-- Ernie P." だけで、前後の月は "OSI Board O
 
 使い方:
     DOSSIER_ARCHIVE_CACHE=<dir> python3 .github/scripts/census_board_self_identification.py [<名の正規表現>]
+    python3 .github/scripts/census_board_self_identification.py --count-self-test
 
 <dir> は `census_decision_statements.py` と同じ写し（`<list>-<YYYY>-<Month>.txt`）。既定は ~/osi-archive-cache。
 出力は人ごと、役を述べた行ごとに「最初の月..最後の月 (通数) 行 [最初の写しの file]」。sig = 本文の末尾 12 行（署名の帯）、
+通数は、同じ帯・同じ行を持つアーカイブ内の通の数。同じ通で同じ行が繰り返されても 1 通である。行は空白を揃えた全文で
+区別し、120 字までの同じ書き出しで別の行を束ねない。複数の役名の行を持つ通は、各行に 1 通ずつ数えるので、行間の和は総通数ではない。
 body = それ以外。**body の行の多くは理事会への言及で、自己申告ではない**（"the OSI Board shares that belief"）。根拠に使うのは
 sig の役の名乗りと、body のうち本人が役を述べた文（"in my capacity as a Board member"）だけで、読んで選ぶ。
 引用（`>` で始まる行）と、"-----Original Message" より後は、他人の文なので数えない。
@@ -57,7 +61,7 @@ def own_lines(msg: str) -> list[str]:
 
 
 def census(cache: Path) -> dict[str, list[tuple[str, str, str, str]]]:
-    """{送り手: [(YYYY-MM, 写しの file 名, sig|body, 行)]}。"""
+    """{送り手: [(YYYY-MM, 写しの file 名, sig|body, 行の全文)]}。同じ通内の同じ帯・行は 1 度だけ。"""
     rows: dict[str, list[tuple[str, str, str, str]]] = collections.defaultdict(list)
     for f in sorted(cache.glob("license-*-*.txt")):
         m = re.match(r"license-\w+-(\d{4})-(\w+)\.txt$", f.name)
@@ -68,16 +72,79 @@ def census(cache: Path) -> dict[str, list[tuple[str, str, str, str]]]:
             fm = re.search(r"^From: .*?\((.*?)\)\s*$", msg, re.M)
             who = fm.group(1).strip() if fm else "?"
             lines = own_lines(msg)
+            seen = set()
             for i, ln in enumerate(lines):
                 if ROLE.search(ln):
-                    rows[who].append((month, f.name, "sig" if i >= len(lines) - 12 else "body", " ".join(ln.split())[:120]))
+                    kind = "sig" if i >= len(lines) - 12 else "body"
+                    line = " ".join(ln.split())
+                    if (kind, line) not in seen:
+                        rows[who].append((month, f.name, kind, line))
+                        seen.add((kind, line))
     return rows
+
+
+def message_count_selftest() -> int:
+    """実 corpus を読まず、通と行の単位・全文の同一性・月の範囲を実 main 出力で照らす。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+
+    def message(body, identity="one", who="Ann Example"):
+        return (f"From ann at example.invalid  Mon Nov 30 00:00:00 2026\n"
+                f"From: ann at example.invalid ({who})\n"
+                f"Message-ID: <{identity}@example.invalid>\n\n{body}\n")
+
+    role = "OSI Board Member"
+    long_a = role + " " + "x" * 130 + " first role statement"
+    long_b = role + " " + "x" * 130 + " second role statement"
+    november = "license-review-2026-November.txt"
+
+    def row(line, count=1, first="2026-11", last="2026-11", fname=november, kind="sig"):
+        return f"   {kind:4} {first}..{last} ({count}) {line}  [{fname}]"
+
+    cases = (
+        ("one line", {november: message(role)}, ["## Ann Example", row(role)]),
+        ("repeated line in one message", {november: message(role + "\n" + role)}, ["## Ann Example", row(role)]),
+        ("same line with different spacing", {november: message(role + "\nOSI  Board Member")}, ["## Ann Example", row(role)]),
+        ("two messages", {november: message(role) + message(role, "two")}, ["## Ann Example", row(role, 2)]),
+        ("two messages with repetitions", {november: message(role + "\n" + role) + message(role + "\n" + role, "two")},
+         ["## Ann Example", row(role, 2)]),
+        ("two role lines in one message", {november: message(role + "\nOSI Treasurer")},
+         ["## Ann Example", row(role), row("OSI Treasurer")]),
+        ("same first 120 characters", {november: message(long_a + "\n" + long_b)},
+         ["## Ann Example", row(long_a), row(long_b)]),
+        ("first and last month", {november: message(role + "\n" + role),
+                                  "license-review-2026-July.txt": message(role + "\n" + role, "earlier")},
+         ["## Ann Example", row(role, 2, first="2026-07", fname="license-review-2026-July.txt")]),
+        ("separate senders", {november: message(role) + message(role, "two", "Bea Example")},
+         ["## Ann Example", row(role), "## Bea Example", row(role)]),
+        ("body and signature groups", {november: message(role + "\n" + "ordinary line\n" * 13 + role)},
+         ["## Ann Example", row(role, kind="body"), row(role)]),
+        ("no role line", {november: message("An unrelated discussion.")}, []),
+    )
+    failures = []
+    for label, files, expected in cases:
+        with tempfile.TemporaryDirectory(prefix="acd-board-count-") as directory:
+            for fname, text in files.items():
+                (Path(directory) / fname).write_text(text, encoding="utf-8")
+            output = io.StringIO()
+            with patch.dict(os.environ, {"DOSSIER_ARCHIVE_CACHE": directory}), contextlib.redirect_stdout(output):
+                code = main([])
+            if code != 0 or output.getvalue().splitlines() != expected:
+                failures.append(label)
+    for label in failures:
+        print(f"message count self-test failed: {label}", file=sys.stderr)
+    print(f"message count self-test: {len(cases) - len(failures)} passed / {len(cases)}")
+    return 1 if failures else 0
 
 
 def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
+    if argv == ["--count-self-test"]:
+        return message_count_selftest()
     cache = Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", Path.home() / "osi-archive-cache"))
     if not cache.is_dir():
         print(f"写しが無い: {cache}", file=sys.stderr)
