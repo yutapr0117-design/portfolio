@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 `ACD-1.0.review-readings-2.md` §1.218 の一次資料として置く。ACD の §12（人格権）・§8（特許）と B8・B10 に当たる。
 
+Sado 氏の提案では、放棄できない場合に不行使の約束と同意を置き、虚偽の著作者表示を留保する。ACD を比較するときは、この三点を別々に確かめると、帰属表示を省く自由と他人を著作者と表示する行為を区別できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2025-10-license-discuss-puwl-moral-rights-observed.txt#L271-L278) · [ACD-1.4 §12.2](../../../../LICENSES/ACD-1.4.txt#L538)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。引用を含めて全文を置いた。
