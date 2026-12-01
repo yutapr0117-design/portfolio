@@ -13,6 +13,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/REFLECTION-BACKFILL.md
 （ACD への当たり方）・末尾の反映の欄・REFLECTION-BACKFILL の行の B# を節ごとに集め、表の「誰が」の列が決める側
 （census の DECIDERS）の行の B# を別に数える。この列の単位も節であり、同じ B# に当たる行が一つ以上あれば 1 節として数える。`--by-year`・`--sections B10`。`--destinations` は反映の行き先（条文 = 1c・THIRD・1.4 の文書 / register = against・errata・B / 入口 = SUBMISSION-MATERIALS・REVIEWERS など / なし）× B の節の数で、2f の合成の 3 つの表を道具から作り直すための口（2026-11-16）。行き先は語で分けるので近似である（反映のセルに B# が在れば register に数える）。
 （census の DECIDERS）の行の B# を別に数える。`--by-year`・`--sections B10`。`--destinations` は反映の行き先（条文 = 1c・THIRD・各版の ACD-N.M- 文書 / register = against・errata・B / 入口 = SUBMISSION-MATERIALS・REVIEWERS など / なし）× B の節の数で、2f の合成の 3 つの表を道具から作り直すための口（2026-11-16）。行き先は語で分けるので近似である（反映のセルに B# が在れば register に数える）。
+（census の DECIDERS）の行の B# を別に数える。この列の単位も節であり、同じ B# に当たる行が一つ以上あれば 1 節として数える。`--by-year`・`--sections B10`。`--destinations` は反映の行き先（条文 = 1c・THIRD・各版の ACD-N.M- 文書 / register = against・errata・B / 入口 = SUBMISSION-MATERIALS・REVIEWERS など / なし）× B の節の数で、2f の合成の 3 つの表を道具から作り直すための口（2026-11-16）。行き先は語で分けるので近似である（反映のセルに B# が在れば register に数える）。
 
 ## Why
 
