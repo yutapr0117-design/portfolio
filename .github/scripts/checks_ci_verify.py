@@ -198,25 +198,25 @@ def run(ctx):
     if _wf346.is_file():
         _wsrc346 = _wf346.read_text(encoding="utf-8")
         # A substring can appear in a name, environment variable, echo, or disabled step.
-        _good346 = ("jobs:\\n  v:\\n    steps:\\n"
-                    "      - name: Gate\\n"
-                    "        run: python3 .github/scripts/check_repository_consistency.py\\n")
+        _good346 = ("jobs:\n  v:\n    steps:\n"
+                    "      - name: Gate\n"
+                    "        run: python3 .github/scripts/check_repository_consistency.py\n")
         _cases346 = (
             ("valid run", _good346, True),
-            ("multiline run", "jobs:\\n  v:\\n    steps:\\n      - run: |\\n"
-             "          python3 .github/scripts/check_repository_consistency.py\\n", True),
+            ("multiline run", "jobs:\n  v:\n    steps:\n      - run: |\n"
+             "          python3 .github/scripts/check_repository_consistency.py\n", True),
             ("echo", _good346.replace("run: python3", "run: echo python3"), False),
             ("name spoof", _good346.replace("name: Gate", "name: python3 .github/scripts/check_repository_consistency.py")
              .replace("run: python3 .github/scripts/check_repository_consistency.py", "run: echo done"), False),
             ("comment", _good346.replace("run: python3", "run: echo done # python3"), False),
-            ("conditional step", _good346.replace("run: python3", "if: false\\n        run: python3"), False),
-            ("conditional job", _good346.replace("    steps:", "    if: false\\n    steps:"), False),
-            ("continue on error", _good346.replace("run: python3", "continue-on-error: true\\n        run: python3"), False),
-            ("OR true", _good346.replace("consistency.py\\n", "consistency.py || true\\n"), False),
-            ("semicolon", _good346.replace("consistency.py\\n", "consistency.py; exit 0\\n"), False),
-            ("extra exit", "jobs:\\n  v:\\n    steps:\\n      - run: |\\n"
-             "          python3 .github/scripts/check_repository_consistency.py\\n"
-             "          exit 0\\n", False),
+            ("conditional step", _good346.replace("run: python3", "if: false\n        run: python3"), False),
+            ("conditional job", _good346.replace("    steps:", "    if: false\n    steps:"), False),
+            ("continue on error", _good346.replace("run: python3", "continue-on-error: true\n        run: python3"), False),
+            ("OR true", _good346.replace("consistency.py\n", "consistency.py || true\n"), False),
+            ("semicolon", _good346.replace("consistency.py\n", "consistency.py; exit 0\n"), False),
+            ("extra exit", "jobs:\n  v:\n    steps:\n      - run: |\n"
+             "          python3 .github/scripts/check_repository_consistency.py\n"
+             "          exit 0\n", False),
             ("malformed YAML", "jobs: [", False),
             ("no jobs", "name: empty", False),
         )
