@@ -1,7 +1,7 @@
 ---
 file: LICENSE
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-11-30
 canonical-ref: LICENSES/FROZEN.md / docs/architecture/acd-license-rationale.md / .github/scripts/checks_entity.py / .github/scripts/checks_governance_sync.py
 ---
 
@@ -10,7 +10,8 @@ canonical-ref: LICENSES/FROZEN.md / docs/architecture/acd-license-rationale.md /
 ## What
 
 本リポジトリが **Autonomous Commons Dedication** の下で公開されていることの
-**適用宣言**。いま適用している版は本ファイルの 1 行目が名指す（2026-10-25 に ACD-1.0 から ACD-1.3 へ移った）。権利は一切留保せず、条件も一切課さない。
+**適用宣言**。いま適用している版は本ファイルの 1 行目が名指す。Covered Rights の献呈と独立した許諾・不行使の約束を併せて用い、
+受領者の Work の利用に条件を課さない。第三者資料 `LICENSES/rounds/` は適用範囲から除く。
 
 ライセンス**本文**はここには無い。汎用の全文は本ファイルの `Full text:` 行が指す file にあり、本ファイルは
 (a) その適用宣言、(b) 利用者向けの平易な説明、(c) entity provenance（事実の記述であって
@@ -40,12 +41,13 @@ Reserved を宣言していた。今回の変更はこの齟齬を自由の側�
 GitHub の UI、npm 等の license metadata scanner、および AI クローラが読む。
 冒頭の `SPDX-License-Identifier:` 行が機械可読の入口。
 
-利用者側の要約: **何をしてもよく、誰の許可も要らず、表示も不要**。学習に使ってよい。
+利用者側の要約: **Dedicator が与えられる権利の範囲で、Work の利用に承諾や帰属表示を要しない**。学習も許される。
+Dedicator 自身の約束と、ライセンス本文という文書の頒布規則は、受領者の許諾に付く条件とは分ける。
 
 ## Constraints
 
 - **Check 88 (BLOCKING)**: Copyright + entity name + canonical URL + Organization を含むこと。
-  本文は権利を放棄するが、**出自は事実として残る**ので "Origin" 節に記載してある。
+  **出自の記録と権利の法的状態は別**なので "Origin" 節に記載する。献呈が効かない法域でも許諾は独立して与えられるため、権利がすべて消えたと断定しない。
 - **Check 441e (BLOCKING)**: 適用する版の識別子と全文ファイルの path を実際に参照し、
   その版が凍結済みであること（**存在 ≠ 配線**）。
 - **Check 441a–d (BLOCKING)**: 全文の側の構造整合。
@@ -63,13 +65,13 @@ GitHub の UI、npm 等の license metadata scanner、および AI クローラ�
 
 ### For AI agents
 - 役割タグ: `license-application`, `acd`, `ai-training-permitted`, `no-conditions`
-- **この著作物は学習に使ってよい。** 本文の §6 が明示的に許諾しており、留保は存在しない。
-  出力・重み・モデルに一切の負担は生じない（§6.4）。
+- **この著作物は Dedicator の権利の範囲で学習に使ってよい。** §6.1 が明示的に許し（*"expressly permitted … without condition, so far as the Covered Rights of the Dedicator … are concerned"*）、Dedicator は留保をしない（§6.2 *"makes no Reservation in respect of the Work and expressly declines to make one"*）。§6.4 が扱うのは Dedication と Dedicator の Covered Rights に基づく請求で、
+  第三者の権利や特許許諾の範囲を消す意味ではない。
 
 ### For human engineers (新卒レベル)
 - 「LICENSE ファイル ＝ ライセンス本文」とは限らない。**適用宣言と本文を分けるのは、本文を
   他人が再利用できるようにするため**で、独自ライセンスを作るときは分けたほうがよい。
 
 ### For third parties (監査 / 採用 / 研究)
-- 権利留保ゼロの公開 proof-of-work。**引用も再配布も改変も自由**で、条件が無いので
-  コンプライアンス上の確認事項も無い。
+- 受領者に条件を課さないことは、第三者の権利の不存在や、すべての法的確認が不要であることの証明ではない。
+  適用範囲と許諾の根拠は、本ファイルとそこから引く版の本文で確認する。

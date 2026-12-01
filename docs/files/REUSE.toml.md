@@ -43,9 +43,8 @@ REUSE 3.3 は comment header を **RECOMMENDED** と述べるだけで required 
   **`LICENSES/ACD-1.0.txt` は動かさないと公表している**（提出パケットが指す URL であり
   Check 453 が pin している）。**linter は命名の非適合を報告し続ける。**
   **その bind は `against.md` #108 に別途記録してあり、承認されれば解消する。**
-- **著作権行は「歴史的事実としての著作」であって存続する主張ではない**
-  ——ACD-1.0 §3 が Covered Rights を放棄している。root `LICENSE` の
-  *"Authorship remains a historical fact; the rights do not"* と同じ区別である。
+- **著作権行は出自の記録**であって、権利の存在の保証でも、すべての権利が消えたという判定でもない。
+  適用本文の §3 は法が許す範囲で Covered Rights を放棄し、§4.4 はその効力と独立に許諾する。root `LICENSE` と同じ区別である。
 - **`LICENSES/rounds/**` は他人の言葉**なので `NOASSERTION` にしてある。
   **保存しているのは記録であって、我々が権利を主張する対象ではない。**
 

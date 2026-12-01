@@ -33,9 +33,10 @@ canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) /
 > gap analysis, the clause-level comparison with the closest OSI-approved licences, and
 > the honest weaknesses are in `docs/architecture/acd-license-rationale.md` (Japanese).
 >
-> **Do not send anything from this file until `LICENSES/READY-TO-SUBMIT.md` exists.**
-> Its absence means the text is still being improved and is not yet at a standard where
-> a review verdict would be worth having.
+> **Read `LICENSES/READY-TO-SUBMIT.md` together with the current submission gates.**
+> That file records a historical readiness assessment; its existence does not establish
+> that the current target can be submitted today. For `license-review`, complete §D below
+> and `SUBMISSION-MATERIALS.md` §0, including the target version’s submission gate.
 
 ---
 
@@ -259,7 +260,13 @@ in §B.0.
 
 ## D. Before sending — checklist for the human
 
-1. `LICENSES/READY-TO-SUBMIT.md` exists (it is written only when the text is judged ready).
+1. Read the scope and date of the assessment in `LICENSES/READY-TO-SUBMIT.md`. For
+   `license-review`, run `python3 .github/scripts/submission_gate.py ACD-1.4` for the current
+   `SUBMISSION-TARGET` and require exit 0; if the target changes, use that version. The gate
+   checks the frozen text, attachment measurements, the recorded discussion period, and
+   unread/reflection state with archive freshness. Also complete `SUBMISSION-MATERIALS.md`
+   §0 for the posting and policy prerequisites outside those mechanical checks. File
+   existence or a passing `npm run verify` alone is not the submission-day gate.
 2. The published copies resolve:
    `curl -sI https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`
 3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
@@ -274,8 +281,12 @@ in §B.0.
    the board minutes record two submissions withdrawn for *"lack of communication with their
    submitters"* alone, with the committee holding delegated authority since 2026-05-22 to
    reject an unresponsive submitter without a board vote (`ACD-1.0.board-decisions.md` §4).
-   **A submission that is not delivered is worse than one not sent**: the clock runs and the
-   silence is attributed to us.
+   An initial request that never reaches the list does not establish that review has begun;
+   do not calculate a Decision Date from the sent-folder timestamp alone. Once a review is
+   underway, a reply lost in moderation can instead leave the submitter appearing unresponsive.
+   Record delivery of the initial request and delivery of later replies separately. The
+   [published process](https://opensource.org/licenses/review-process) starts its normal
+   Decision Date calculation from submission to the license-review list and permits extensions.
 6. **Decision timing: read the rule, not the folklore.** The published rule is 60 days from
    first submission, or 30 days from a revised version but never earlier than 60 days from the
    original; the Licensing Committee has separately described *"two months from your final
@@ -343,18 +354,19 @@ If the thread is on `license-discuss`, say so plainly, and say what you want fro
   repository runs on. **The name ACD-1.0, the generalised instrument, the submission packet and
   the review apparatus took shape during that delegated work, and I came to know their concrete
   state afterwards.** It is applied to **my** work. **I do not review the repository**; what
-  reaches me is a summary, not the files. **The licence is the exception: I read it in full and
-  understood it before sending.** I am the Dedicator and the steward and I answer for it;
+  reaches me is a summary, not the files. **The recorded full reading concerns ACD-1.0 before its posting on 2026-08-26.
+  Whether the owner has read and understood ACD-1.4 is for the owner to state separately,
+  as §B.0 records; the earlier reading does not establish that fact for the current target.** I am the Dedicator and the steward and I answer for it;
   **I did not write its clauses.** The project states publicly that it
   operates this way — the human role is direction and audit, not implementation. The text cites exactly one external
   instrument (Article 4(3) of Directive (EU) 2019/790, in Section 1.10), deliberately,
   because invented or misattributed authority is the characteristic failure of
-  machine-drafted legal text. Its internal consistency — contiguous clause numbering,
-  resolution of all 82 cross-references, use of all 10 defined terms, absence of any
-  obligation-imposing word directed at the user, and absence of anything specific to my
-  project — is enforced in continuous integration, so those are conditions the repository
-  cannot be in violation of rather than assertions of care. What none of that establishes
-  is that the reasoning is sound, which is what I am here to find out.
+  machine-drafted legal text. CI checks enumerated structural properties, including numbering, reference targets,
+  use of defined terms, and listed obligation-imposing and project-specific constructions.
+  A passing result establishes those checks for their stated inputs; it does not establish
+  the absence of every possible obligation, project dependency, or drafting defect.
+  The version-specific measurements and their limits are in
+  `ACD-1.0.submission-reference.md` §4c. Whether the reasoning is sound remains a question for review.
 
 > **送る文ではない注記（2026-11-11）。** 起草に使ったモデルの名前（Anthropic の Claude。
 > Claude Code で動かした）と、名前を出す理由（モデルの作り手はモデルを訓練し、§6.4 と §8.4

@@ -40,6 +40,31 @@ FACES = [
 ]
 
 
+def checked_output(script: str, *args: str, report: bool = False) -> str:
+    """子プロセスが完了していないとき、空の出力を「対象なし」に変えない。"""
+    result = subprocess.run([sys.executable, f".github/scripts/{script}", *args], cwd=ROOT,
+                            capture_output=True, text=True)
+    if report:
+        passed = re.findall(r"^Repository consistency check passed(?: with (\d+) warning\(s\)\.| — all invariants hold\.)$",
+                            result.stdout, re.M)
+        failed = re.findall(r"^REPOSITORY CONSISTENCY CHECK FAILED — (\d+) error\(s\):$", result.stdout, re.M)
+        warnings = re.findall(r"^(\d+) warning\(s\):$", result.stdout, re.M)
+        n_errors = len(re.findall(r"^  ::error::", result.stdout, re.M))
+        n_warnings = len(re.findall(r"^  ::warning::", result.stdout, re.M))
+        warnings_complete = ((not warnings and n_warnings == 0)
+                             or (len(warnings) == 1 and int(warnings[0]) == n_warnings > 0))
+        complete = warnings_complete and (
+            (result.returncode == 0 and len(passed) == 1 and not failed and n_errors == 0
+             and int(passed[0] or 0) == n_warnings)
+            or (result.returncode == 1 and len(failed) == 1 and not passed and int(failed[0]) == n_errors > 0))
+    else:
+        complete = result.returncode == 0
+    if not complete:
+        detail = (result.stderr.strip() or result.stdout.strip() or "診断出力なし")[-1200:]
+        raise RuntimeError(f"{script} の実行を確認できない (exit {result.returncode}): {detail}")
+    return result.stdout
+
+
 def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
@@ -54,12 +79,19 @@ def main(argv: list[str]) -> int:
     if not re.search(rf"^\| {eid} \|", errata, re.M):
         print(f"STOP: {eid} の行が ACD-1.0.errata.md の表に無い。先に行を足す (| {eid} | **§N.M (1.0 to 1.x) —— 見出し** | 本文 | 直す版 | 状態 |)")
         return 1
-    if "--apply-counts" in argv:
-        subprocess.run([sys.executable, ".github/scripts/sync_stated_counts.py", "--apply"], cwd=ROOT, check=False,
-                       stdout=subprocess.DEVNULL)
-    out = subprocess.run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=ROOT,
-                         capture_output=True, text=True).stdout
-    errs = [ln for ln in out.splitlines() if ln.startswith(("ERROR:", "WARNING:"))]
+    try:
+        if "--apply-counts" in argv:
+            checked_output("sync_stated_counts.py", "--apply")
+        out = checked_output("check_repository_consistency.py", report=True)
+    except (OSError, RuntimeError) as exc:
+        print(f"STOP: {exc}")
+        return 2
+    errs = []
+    for line in out.splitlines():
+        line = re.sub(r"^  ::error::", "ERROR: ", line)
+        line = re.sub(r"^  ::warning::", "WARNING: ", line)
+        if line.startswith(("ERROR:", "WARNING:")) and line not in errs:
+            errs.append(line)
     mine = [ln for ln in errs if re.search(rf"\b{eid}\b", ln) or (re.search(r"errata", ln, re.I) and re.search(r"\d+ / \d+|申告|unrepaired", ln))]
     if not mine:
         print(f"OK: {eid} について求められている面は無い (consistency の誤りに {eid} も errata の件数も出ない)")

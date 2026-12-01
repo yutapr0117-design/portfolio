@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-09-09
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
 
@@ -35,6 +35,8 @@ OSI 自身の却下理由リスト（§3c）／意図的な不在（§4）／ど
 - `checks_license_self_reporting.py` の Check 460 は §4c の自己申告 3 種（不利な事実の件数 /
   clause pointer / 定義語の最小使用回数）を読むので、**読む先の path も同じ commit で変えた** ——
   message だけ直して path を残すと、Check は存在しない節を探して黙る
+- UPL の指定は作品ごとの個別列挙に限られない。§2 は公式 FAQ の将来版・作品群の例を踏まえ、
+  指定の要否を ACD との相違として述べる（2026-11-30 訂正）。
 
 ## Constraints
 

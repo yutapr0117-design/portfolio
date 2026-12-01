@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-27
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/FROZEN.md / LICENSES/ACD-1.0.submission.md / README.md
 ---
 
@@ -27,6 +27,9 @@ root README の license バッジが `Public Experiment` のまま提出中の�
 
 主張は**すべて 1 コマンドで検証できる形**で書く（固有名詞 0 件 / 条項の置換テキスト 0 件（§16.1 の notice 雛形 1 欄を除く）/ 節数 16 /
 凍結 digest）。検証を CI に任せている部分は Check 番号で示す（444 / 460 / 453）。
+
+UPL との比較は公式 FAQ の Larger Works の指定方法も読む。将来版・作品群を指定できるため、
+後からできるモデルを時間の前後だけで対象外としない。ACD §8.4 との差は指定の要否と各本文の範囲で示す。
 
 ## Constraints
 

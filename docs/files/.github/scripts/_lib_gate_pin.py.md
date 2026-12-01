@@ -22,6 +22,8 @@ python3 .github/scripts/moved_clauses.py --pin          # 動かしたら印を�
 python3 .github/scripts/check_repository_consistency.py # Check 504
 ```
 
+履歴の検証はgitコマンドの成功を確認し、浅いcloneでは固定期間・過去の結果を検証済みとしない。author日付は履歴順と一致しないため、古い日付のcommitで走査を打ち切らない。各commitと親の本文を比較し、GATEファイルを削除したcommitでも過去の結果は残して読む。Check 504bが実際の一時gitリポジトリ6ケースを試し、本物の門や結果は変更しない。
+
 ## Constraints
 
 - 門の文は 8 つの句（結果を見た後に選んだ門・落ちたら・1.4 のまま・3 つ目の門は作らない・1 回だけ・PARTLY LISTED・全員一致・別の agent）を持つ。

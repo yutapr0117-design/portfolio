@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-09-04
+last-updated: 2026-11-30
 canonical-ref: LICENSES/REVIEWERS.md / LICENSES/ACD-1.0.against.md / LICENSES/README.md
 ---
 
@@ -35,6 +35,7 @@ canonical-ref: LICENSES/REVIEWERS.md / LICENSES/ACD-1.0.against.md / LICENSES/RE
 
 ## Constraints
 
+- 手続きの案内では、公開規則の通常の期日と個別スレッドで観測した待ち時間を分ける。承認に必要な理事会の議決を、委任による却下にも必須と一般化しない。
 - **ライセンス本文は凍結中**（Check 453）。本書は所在を示すだけで本文に触れない。
 - 索引掲載は Check 459 が BLOCKING で強制。
 - ドシエに項目が増えたら本書にも行を足す。**指す先が無い行を残さない**（`against.md` の

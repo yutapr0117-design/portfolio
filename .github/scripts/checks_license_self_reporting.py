@@ -147,6 +147,7 @@ from _lib_dossier import against_text, counsel_question_count_misses, errata_tex
 from _lib_draft_counts import draft_length_claims  # face (x) の本体
 import sys
 from types import SimpleNamespace  # noqa: F401  (ctx の型を読者に示すためだけの import)
+URL_REFERENCE = re.compile(r"https?://[^\s<>()\[\]`]+")  # path/query/fragment はドシエの参照番号でない
 
 # 件数の語の表。版を確定するたびに凍結件数が増えるので、ここに無い語で照合が止まる日を作らない
 # (2026-11-07 の予行で、1.4 確定後の 12 件を "twelve" と書くと 460 (q) が読めなかった)。
@@ -535,6 +536,7 @@ def run(ctx):
                 (ROOT / "docs" / "files" / "LICENSES").rglob("*.md"))
             for _fk in _scope_k:
                 for _n, _ln in enumerate(_fk.read_text(encoding="utf-8").splitlines(), 1):
+                    _ln = URL_REFERENCE.sub("", _ln)
                     for _m in re.finditer(r"(?<![/&])(?<![\w/])#(\d{1,4})\b|(?<=[A-Za-z])#(\d{1,4})\b", _ln):
                         if _m.group(2):  # [2026-11-08] PR#2040 の形 (face が禁じる当の形) も読む
                             _bad460.append(f"{_fk.name}:{_n}: `#{_m.group(2)}` を語に続けて書いている (PR 番号など別の採番)")

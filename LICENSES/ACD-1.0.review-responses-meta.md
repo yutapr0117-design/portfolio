@@ -48,8 +48,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > would be misrepresenting it if I let you think otherwise.
 >
 > If the provenance makes you weigh the text more sceptically, that is the correct
-> response, and it is why everything in it that can be checked without trusting anyone is
-> checked mechanically.
+> response. Mechanical checks make some structural claims reproducible; their
+> scope is stated below, and they do not verify every claim in the text.
 >
 > The project says publicly that it operates this way — implementation runs without
 > human intervention and the human role is direction and audit — so this is not a
@@ -73,14 +73,16 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > more of the weight than they would otherwise. They are not a substitute for the
 > reasoning being sound; they are what can be verified without taking my word.
 >
-> - **Every structural property that can be checked mechanically, is.** Clause
->   numbering is contiguous and non-duplicated; all 82 internal cross-references
->   resolve to clauses that exist; all 10 defined terms are actually used; the
->   text contains no obligation-imposing word directed at the user (which is what
->   Section 10.1 claims); the text is pure ASCII; and it contains nothing
->   specific to my project. These run in CI and fail the build, so the claims in
->   this paragraph are not assertions of diligence — they are conditions the
->   repository cannot be in violation of.
+> - **CI enforces specified structural checks, with a stated scope.** Check 441
+>   tests clause-number continuity, resolves the internal references its parser
+>   recognises, checks use of the Section 1 defined terms (ten in ACD-1.0), and
+>   scans for non-ASCII bytes. Its recipient-obligation check searches seven
+>   listed constructions; its project-specific-content check also searches a
+>   listed set of patterns. A passing result establishes those tests, not the
+>   absence of every possible obligation or project-specific statement. It also
+>   does not show that a reference supports the proposition citing it. The scope
+>   and manual checks are set out in `submission-reference.md` Section 4c and
+>   `READY-TO-SUBMIT.md`.
 > - **The text was read adversarially, on purpose, from positions that want it to
 >   fail**: a hostile successor looking for a way back in, a translator looking
 >   for ambiguity, defence counsel looking for a hole, a machine consuming the
@@ -92,7 +94,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > conclusion of this review is that the text reads well and does not work, that
 > is a useful result and I will take it.
 
-**なぜこう答えるか**: 3 つの要素で構成してある。**(1) 即座に認める**（言い繕う余地を残すと、そこが攻撃点になる）。**(2) 一般論ではなく検証可能な事実を出す** —— 「気をつけました」は無価値だが「引用は 1 件で、それは正確である」「82 の相互参照が解決することを CI が強制している」は相手が確かめられる。**(3) 判断を相手に委ねる** —— 「読めるが機能しない、という結論なら受け入れる」は、この提出の目的（承認ではなくレビュー結果）と完全に整合する。
+**なぜこう答えるか**: 3 つの要素で構成してある。**(1) 即座に認める**（言い繕う余地を残すと、そこが攻撃点になる）。**(2) 一般論ではなく検証可能な事実を出す** —— 「気をつけました」は無価値だが「引用は 1 件で、それは正確である」「Check 441 が認識する参照の実在を検査する」は、原文や実装へ戻って確かめられる。**2026-11-30 訂正:** 旧回答の「82 の相互参照すべて」「機械で検査できる全構造」「義務語の不在」は保証の射程を広げすぎていた。82 は改行をまたがない旧パターンの件数で、取りこぼしは `against.md` #151 に記録済みだった。列挙した構文の検査は、あらゆる義務や意味の矛盾の不在を証明しない。**(3) 判断を相手に委ねる** —— 「読めるが機能しない、という結論なら受け入れる」は、この提出の目的（承認ではなくレビュー結果）と完全に整合する。
 
 ### Q11. 「AI に学習させてよい」と積極的に述べるのは倫理的にどうなのか
 
@@ -141,11 +143,15 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > "ACD-2.0", and Section 11.1 only withholds trademark rights; it asserts none. That gap is recorded as
 > E14 in the errata and is one of the things registration would close.
 >
-> Second, Section 10.4 means there is nothing to enforce: the instrument contains
-> no condition and no termination provision, so there is no scenario in which a
-> user needs the steward to act, forbear, or be reachable.
+> Second, Section 10.1 places no condition on You in respect of the Work, and
+> Section 10.4 contains no termination or revival provision. A recipient
+> does not need the steward to approve a use or renew the permission. **That does
+> not mean there is nothing to enforce:** the Dedicator makes promises in
+> Sections 5 and 12, whose performance and enforcement remain subject to law.
+> Steward and Dedicator are different capacities even when I occupy both.
+> Freezing a document does not guarantee performance of those promises.
 >
-> The thing a dormant steward would actually cost is future versions — if a
+> A clear cost of a dormant steward is the loss of future versions — if a
 > jurisdiction changes and 1.0 needs a successor, someone has to write it. I
 > cannot promise to be there. What I can say is that nothing about 1.0 stops
 > anyone else from writing that successor, because Section 16.3 lets anyone apply
@@ -156,34 +162,40 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 **⚠ 2026-11-07 追記 —— 答えに足せる記録。** リストが恐れてきたのは人数ではなく支配である。Kuhn 氏 2018-11-22 *"OSI really does need to trust the license steward when an upgrade clause is in play"*、Rosen 氏 2012-10-03 の回想 *"Nobody trusted that I personally (or my heirs) would forever have the good of the community at heart"* と、その解き方である AFL / OSL の §16。ACD に upgrade 条項は無く、§16.4 は同じ構造である。逆側（Kuhn 氏 *"who the license steward is"*・Landley 氏 *"walling that option off"*）も含めて register B12 に在る。
 
-**なぜこう答えるか**: 個人 steward は率直に弱点である。だが**「維持を必要としない設計になっている」**ことは実際に条文上そうなっており（§16.4 が名前と識別子を 1 つの本文に結ぶこと・§10.4 の非条件性。2026-11-29 訂正: 「§16.4 の不変性」と書いていたが、上の ⚠ のとおり §16.4 は改変を禁じない）、これは言い訳ではなく設計の帰結である。**「将来版が必要になったときだけ困る」と限定して認める**のが正確。
+**なぜこう答えるか**: 個人 steward は率直に弱点である。条文と凍結 pin が支えるのは、**利用の許諾に steward の継続した承認や更新を要件にしていないこと**（§10.4）と、参照する本文を固定する運用である。§16.4 は改変そのものを禁じない（上の ⚠ のとおり）。**2026-11-30 訂正:** 旧回答の「何も enforce するものがない」「将来版が必要なときだけ困る」は広すぎた。§5・§12 の約束をする Dedicator と、文書を維持する steward の地位を分ける必要があり、本文の固定は約束の履行や法的有効性の証明ではない。
 
 ### Q13. CC0 と Apache-2.0 を両方適用すればよいのでは
 
 > **English:**
 >
-> That combination is a reasonable thing to do and I considered it. Three things
-> made me stop.
+> That combination can be a reasonable choice. Its effect depends on how the
+> rights holder offers the two instruments; their patent clauses do not contradict
+> each other merely because one excludes patents and the other grants them.
 >
-> First, it produces a document set whose interaction the user has to work out.
-> CC0 Section 4(a) says patents are *not* affected; Apache-2.0 Section 3 grants
-> patents but terminates that grant on litigation. A recipient of both has to
-> decide which sentence governs their situation, and that is a worse position
-> than either alone.
+> [CC0 Section 4(a)](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en)
+> says patent rights are not affected **by CC0**. It does not prohibit a separate
+> grant. [Apache-2.0 Section 3](https://www.apache.org/licenses/LICENSE-2.0) supplies
+> a defined patent licence, subject to its terms, including the stated litigation
+> termination rule.
 >
-> Second, Apache-2.0 imposes conditions — notice retention, the NOTICE file,
-> marking changes. Combining it with CC0 does not make those conditions go away;
-> it makes it ambiguous whether they apply. The property I wanted is
-> *no conditions*, stated once, unambiguously (Section 10.1).
+> If the instruments are offered as alternatives (OR), choosing CC0 supplies no
+> express patent licence; choosing Apache supplies its patent licence with its
+> terms, including Section 4's redistribution requirements where applicable. If
+> both are offered together (AND), adding CC0 does not delete the terms governing
+> Apache's patent grant. The offer and the rights held still need to be identified;
+> attaching two files is not a complete description of that arrangement.
 >
-> Third, neither instrument says anything about reservation for TDM, and the
-> combination still says nothing.
+> The difference relevant to ACD's gap claim is therefore an express patent grant
+> without those conditions or termination, including the defined computational-use
+> reach — not an inherent contradiction in the combination. This follows the
+> OR/AND distinction in `gap-measurements.md` Section 1.133. Neither text expressly
+> addresses TDM Reservations, but silence alone does not prove an absence of
+> permission. An approved licence plus an additional patent permission remains
+> another alternative (`ACD-OSI-BOTTLENECKS-B10.md`, H1-g).
 >
-> If the committee's view is that the ambiguity is tolerable and the combination
-> is preferable to a new text, that is exactly the kind of answer this review is
-> for.
+> Whether these differences justify another licence is for the reviewers to decide.
 
-**なぜこう答えるか**: 「既存の組み合わせで足りる」は proliferation 指摘の**最も強い形**であり、Q1 の一般論では答えきれない。**具体的に矛盾する条文（CC0 §4(a) と Apache §3）を突き合わせて示す**のが有効。
+**なぜこう答えるか**: 「既存の組み合わせで足りる」は、適用の形と残る条件を区別して答える必要がある。**2026-11-30 訂正:** 旧回答は CC0 §4(a) と Apache §3 を「具体的に矛盾する条文」と呼び、組み合わせれば条件が曖昧になると断定した。CC0 自身が特許に及ばないことと、別の文書が特許を許すことは両立する。OR / AND のどちらか、どの権利を誰が与えるかを示し、その特許許諾の条件が残ることを gap の比較へ戻す。（別の AI の PR 5156 は 2026-11-30 に公式本文と照合したと書く。我々は照合し直していない。CC0 §4(a)・Apache §3 の性質は 2026-09-06 に原典で確かめてある —— `AS-OF.md` の Clause citations to other licences）。この説明は、特定の二重ライセンスの法的効果や ACD の承認を保証しない。
 
 ### Q14. 名称の "Autonomous" は誤解を招かないか
 
@@ -205,24 +217,31 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> They operate on different rights and both are limits on reach, not grants.
+> In the current submission target, ACD-1.4, these clauses answer different
+> questions. Section 6.4 concerns things resulting from Computational Use of the
+> Work. To the extent law permits, it excludes enforceable claims under this
+> Dedication or the Dedicator's Covered Rights in respect of those things, and
+> imposes no licensing, disclosure or attribution requirement on them. It is not
+> a grant of every right needed to make or use an output: patents are excluded
+> from Covered Rights (§1.5), and the patent permissions are in Section 8.
 >
-> Section 6.4 says that this instrument does not attach anything to a model or an
-> output derived from the Work. It removes a hook; it does not create permission.
+> Section 11.4 states the rights for which the Dedication grants no permission,
+> including data-protection, privacy, publicity and personality rights and rights
+> held by another person. Where the person depicted or described is the Dedicator,
+> Section 5.2(d) gives a separate, limited promise about the Dedicator's own
+> conduct, with an exception for a false statement or representation. It is not a
+> grant and does not change Section 11.4 or another person's rights.
 >
-> Section 11.4 says that where the Work contains personal data, or a person's
-> likeness, voice or performance, the permissions that data-protection, privacy,
-> publicity and personality law require are not mine to give. It also removes a
-> hook — from the other direction.
->
-> So a user who trains on the Work is free of *me*, in both copyright and patent
-> (Sections 6.4 and 8.4), and is not thereby free of *third parties* whose rights
-> the Work may touch (Sections 2.7 and 11.4). I state both because a work meant
-> to be learned from is frequently data about people, and a reader is entitled to
-> know exactly where the instrument stops. Section 13.2 disclaims the
-> corresponding warranty.
+> The user therefore receives the permissions and promises within their defined
+> reach, not freedom from every claim by me. In particular, Section 8.4 reaches
+> patent claims I own or control, now or in future, only for the acts it describes and where the
+> infringing feature results, in whole or in part, from the content of the Work (a
+> feature the Work teaches or embodies is taken so to result), as that clause states
+> (§8.5 defines control). Section 6.4 does not remove those boundaries. Neither
+> clause clears third-party rights, and Section 13.2 disclaims the corresponding
+> warranty.
 
-**なぜこう答えるか**: この 2 条は**同じ「reach の限界」の両方向**であり、矛盾ではなく対称である。そう説明できることが、起草が場当たりでない証拠になる。
+**なぜこう答えるか**: 出力に ACD 上の義務を付けないこと、Covered Rights に基づく請求を排すること、特許許諾の射程、第三者の権利の不許諾を分ける。**2026-11-30 訂正:** 旧回答の「私の copyright と patent から自由」は、§8 の射程を越えていた。また「本人の権利も Dedicator が与えることはできない」という 1.0 の §11.4 の理由は E43 で欠陥として記録され、1.4 では第三者に限られた。現在の回答は 1.4 §§1.5・5.2(d)・6.4・8.3–8.5・11.4 の境界に沿う。1.0 の本文は凍結のままであり、この説明で変えない。
 
 ### Q16. §3 が無効とされる国では、実際に何が起きるのか
 
@@ -297,10 +316,13 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> Not me. Section 10.4 leaves nothing I could enforce, Section 15.5 (Section 2.2 in ACD-1.4) stops
-> non-enforcement from being read as reserving anything, and Sections 2.8 and
-> 12.4 aim the same restrictions at my successors, who are the people most likely
-> to want the rights back.
+> The main intended beneficiary is the recipient. Section 10.4 removes any
+> condition or termination mechanism triggered by the recipient's conduct;
+> Section 15.5 (Section 2.2 in ACD-1.4) stops non-enforcement from being read as
+> reserving rights, and Sections 2.8 and 12.4 address successors.
+> That is not a claim that I have no protection or that nothing is enforceable:
+> Sections 13 and 14 protect the Dedicator through disclaimers and limitations
+> to the extent law permits, while the promises I make can constrain me.
 >
 > The intended beneficiary is a downstream user — increasingly an automated one —
 > who needs to determine, without legal advice and without contacting me, whether
@@ -308,7 +330,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > be reachable by reading, in one pass, and should not change depending on who I
 > become or who inherits from me.
 
-**なぜこう答えるか**: 「このライセンスは誰の利益のためか」は、公有化型に対して必ず向けられる懐疑である。**「自分は守られない」と条項番号で示せる**ことが最良の返答になる。
+**なぜこう答えるか**: 「このライセンスは誰の利益のためか」には、受領者へ条件を付けないことと、Dedicator がする約束を示す。**2026-11-30 訂正:** 旧回答の「自分は守られない」「nothing I could enforce」は、§13・§14 の Dedicator 側の保護や、許諾の射程外に残る権利を消していた。受領者を主な受益者とする設計は、Dedicator に一切の保護が無いという意味ではない。
 
 ### Q20. どうなったら撤回するのか（先に決めておく）
 
@@ -391,20 +413,17 @@ Check 458 が単一ソースと各 file の一致を強制する）、条件は�
 
 ### Q32b. 提出に際して求められる実務的な要件を満たしているか（他の提出で実際に問われたもの）
 
-2026 年の license-review で、ある提出者が満たすよう求められた項目がある。ACD-1.0 が
-それぞれについてどうなのかを、満たしていないものを先に書く。
+2026 年の license-review で、ある提出者が満たすよう求められた項目がある。ACD-1.0 がそれぞれについてどうなのかを、満たしていないものを先に書く。ただし、個別の問いと、[OSI の現行の提出要件](https://opensource.org/licenses/review-process)は分ける（公開規則の文は `rounds/2026-09-14-osi-normative-pages-snapshot.txt`）。新規ライセンスの提出は、legacy の提出情報に gap・最近似との比較・法的レビューの説明を加える形であり、legacy の採用年数や件数を新規ライセンスに移すものではない。
 
-| 求められたもの | ACD-1.0 |
+| 項目 | 公開規則での位置づけと、本件の状態 |
 |---|---|
-| **既にそれを使っているプロジェクト** | **1 件のみ**（このリポジトリ）。§5 と `against.md` #4 に記載済み。**満たしていない**、というのが正確な答えである |
-| **SPDX 識別子** | **未登録**。SPDX は相当程度の実使用を求めるので、上と同じ理由で条件を満たさない。**満たしていないものを出さない**という判断であり、順序の都合ではない |
-| **外部からの承認・支持** | **無い**。institutional steward も無い（`against.md` #10） |
-| 提出形式（gap の説明・最近似の承認済みライセンスとの比較・法的レビューの有無） | 満たしている。`submission-reference.md` §1 / §2 / §5 |
-| **義務が受領者を拘束する仕組みの説明** | 該当しない。ACD-1.0 は受領者に義務を課さない（§10.1）ので、拘束の仕組みを説明する必要が生じない |
+| **既にそれを使っているプロジェクト** | 使用するプロジェクトを示すことは必要。本件は **このリポジトリ 1 件のみ**と示せる。新規ライセンスについて最低件数を定める要件ではないが、採用実績の薄さは残る（`against.md` #4・B2） |
+| **SPDX 等の識別子** | 存在する場合に示す項目（*if any exist*）。**SPDX 未登録**はそのまま開示するが、未登録だけで OSI の提出要件を満たさないとは言えない。SPDX 側の収録基準は別で、Q32c-2 に現在の読みがある |
+| **外部からの承認・支持** | 他団体の承認は、役立つ追加情報の例として挙げられている。**本件には無く、institutional steward も無い**（`against.md` #10）。これは信用や採用の弱点であって、公開規則が必須とする endorsement の欠落ではない |
+| **gap・最近似との比較・法的レビューの説明** | 新規ライセンスの提出に必要。`submission-reference.md` §1 / §2 / §5 に材料があり、法的レビューは **無い**と説明する。その説明を用意したことは、gap の十分性や法的健全性が認められたことを意味しない |
+| **義務が受領者を拘束する仕組みの説明** | 個別の審査で論点になりうる。ACD は受領者の利用に条件を課さないが、Dedicator の約束が法の下で効くかは別に残る。「受領者への義務が無い」だけで法的な仕組み全体の説明が不要になるわけではない（`QUESTIONS-FOR-COUNSEL.md`） |
 
-**3 つ満たしていない。** そのうち 2 つ（採用実績・SPDX 登録）は**同じ根**を持ち、時間と
-第三者の判断でしか変わらない。ここで言えるのは、それらを満たしているふりをしないことと、
-**再利用可能性は採用実績とは別の性質**であり、そちらは構造的に示せている（§4b）ことだけである。
+**他の提出で求められた形では 3 つ満たしていない**（採用 1 件・SPDX 未登録・外部の支持なし）。公開規則の必須項目の欠落ではないが、そう言い換えて弱めない（議題 54）。**2026-11-30 訂正:** 旧表は上の 3 つの不利な事実を「提出要件を 3 つ満たしていない」と数えていた。必要な情報を示すこと、任意の補強資料が無いこと、審査で弱点になりうることは別である。採用が 1 件、SPDX 未登録、外部の支持が無いという事実は変わらず、再利用可能性を示しても採用実績の代わりにはならない。実際に提出できるかの手順とゲートは `SUBMISSION-MATERIALS.md` に従う。
 
 ### Q32c. 名称について（"Autonomous Commons" は誤解を招かないか）
 
@@ -549,7 +568,7 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 - **🔴 そしてその訂正も足りていなかった（2026-09-23・`against.md` #216）。** 2026-09-14 の
   steward の手紙 —— **2026-09-15 から `rounds/` に逐語で在った** —— は
   *"I then told the AI that I wanted my own license to aim for external approval … **I gave the
-  goal, and the AI generated and developed the license**"*（太字は我々） と述べており、**我々が公開していた
+  goal, and the AI generated and developed the license**"*<!-- not-verbatim: steward 自身が 2026-09-14 に送った文。rounds/2026-09-15-offlist-nick-vidal-round3.txt は私信を含むので本文を取り下げた stub で、逐語は取り下げる前の 376d847de の 283〜289 行に在る（24 行の引用と同じ通）。省略記号は 2 文を飛ばす -->（太字は我々） と述べており、**我々が公開していた
   「『ライセンスを作る』という判断自体、人間は出していない」「人間は存在を後から知った」は（**訂正済みの旧文・#216**）
   誤りだった。** **一次資料を 8 日間持ったまま、それと矛盾する文を提出パケットに載せていた。**
   現行は 3 段（**人間発の目的・上位設計 → AI による具体的な法的設計と起草 → 委任下の自走に
@@ -584,7 +603,7 @@ MPL 系で、いずれも **steward（FSF / Mozilla）が組織として継続�
 別**であり、明示されていないと受領者は読み解く手間を負う。ただしこれは**本文の欠陥ではない**
 ので、審査中の差し替えはしない（審査側が見ているテキストとの乖離を作らないため）。
 
-**2026-11-11 追記（版の変種は 1 つの承認に包まれるか）**: Simon Phipps 氏は 2026-03-10 に、GPL の `-only` と `-or-later` について [*"The -only and -or-later variants are all deployment options for the GPL licenses and do not reflect the licenses that OSI has actually approved, which embrace both variants."*](rounds/2026-03-10-license-discuss-osi-spdx-url-adoption-observed.txt#L191-L193) と書いた（個人の立場・`against.md` #210）。OSI の承認は 1 つのライセンスが版の変種を包む、という見方である。ACD はこの形に合わない。1.4 の §16.4（2026-11-23 に確定・この追記を書いた時は草案）は家族のどの名前と識別子も 1 つの固定した本文を指すとし、改変した本文をその名前と識別子で配れるのは Steward だけ（§16.5）で、その新しい版も、Steward か前の Steward が出した前の本文（草案と示したものを除く）が使った番号と識別子は使わない（2026-11-29 に 1.4 の本文に当てて直した）。だから承認は、実際に出した 1 つの版に付く。どの版を出すかは `REVIEWERS.md` が述べ（1.0 ではなく後の版）、1.0〜1.3 を出すか、承認の無いまま残すかは決めていない。**逆側**: §16.4 が止めるのは、変えた本文をその名前と識別子で配ることだけで、§16.6 は §16.4・§16.5 を文書としての本文に限る。OSI や SPDX が識別子や URL を別名にし、付け替え、転送することは、文言の上では縛らない。そうなれば「1 つの固定した本文」は本文の中では保たれても、登録簿の上では保たれない。#210 はこの緊張を記録したまま、解いていない。
+**2026-11-11 追記（版の変種は 1 つの承認に包まれるか）**: Simon Phipps 氏は 2026-03-10 に、GPL の `-only` と `-or-later` について [*"The -only and -or-later variants are all deployment options for the GPL licenses and do not reflect the licenses that OSI has actually approved, which embrace both variants."*](rounds/2026-03-10-license-discuss-osi-spdx-url-adoption-observed.txt#L191-L193) と書いた（個人の立場・`against.md` #210）。OSI の承認は 1 つのライセンスが版の変種を包む、という見方である。ACD はこの形に合わない。1.4 の §16.4（2026-11-23 に確定・この追記を書いた時は草案）は家族のどの名前と識別子も 1 つの固定した本文を指すとし、改変した本文をその名前と識別子で配れるのは Steward だけ（§16.5）で、その新しい版も、Steward か前の Steward が出した前の本文（草案と示したものを除く）が使った番号と識別子は使わない（2026-11-29 に 1.4 の本文に当てて直した）。この条文は配布する本文の名称と識別子を扱い、OSI の承認の範囲を決めるものではない。[OSI の手順](https://opensource.org/licenses/review-process) はライセンス族の各ライセンスを別々に提出することと、審査中の改変時には取り下げ・再提出することを求める（族の規則は `rounds/2026-09-14-osi-normative-pages-snapshot.txt` の *"If it is a family of licenses, each license must be submitted separately."*、取り下げと再提出は `ACD-1.0.review-rules.md` §1.82）。承認の範囲は実際の提出物と OSI の決定で確認する。どの版を出すかは `REVIEWERS.md` が述べ（1.0 ではなく後の版）、1.0〜1.3 を出すか、承認の無いまま残すかは決めていない。**逆側**: §16.4 が止めるのは、変えた本文をその名前と識別子で配ることだけで、§16.6 は §16.4・§16.5 を文書としての本文に限る。OSI や SPDX が識別子や URL を別名にし、付け替え、転送することは、文言の上では縛らない。そうなれば「1 つの固定した本文」は本文の中では保たれても、登録簿の上では保たれない。#210 はこの緊張を記録したまま、解いていない。
 
 ### Q34. ライセンススキャナが検出できるテキストなのか（SPDX matching guidelines）
 
@@ -614,14 +633,14 @@ instrument で、`LICENSE` が「この作品に適用する」という宣言�
 
 ### Q35. 承認されたら、AI の会社が訴訟で「OSI が認めた」と引くのではないか
 
-> **English:** The question was put to OpenMDW, whose licence ends if the licensee sues to enforce copyright; Rob Landley asked whether an approval would later be cited in court as the OSI's *"endorsement of copyright termination in response to copyright enforcement"*. ACD has no termination provision of any kind (Section 10.4) and reaches only rights the Dedicator holds (Section 2.7). An approval of ACD says that a rightsholder may give its own work away for training. It says nothing about anyone else's work. We disclose that the text was drafted by an AI model (Claude, made by Anthropic), and we ask reviewers to read §6, §6.4 and §8.4 with that in mind.
+> **English:** The question was put to OpenMDW, whose licence ends if the licensee sues to enforce copyright; Rob Landley asked whether an approval would later be cited in court as the OSI's *"endorsement of copyright termination in response to copyright enforcement"*. ACD has no termination provision of any kind (Section 10.4) and reaches only rights the Dedicator holds (Section 2.7). Approval would concern the submitted licence under OSI's review standards. It would not adjudicate ownership, the validity of each grant in every jurisdiction, or the legality of a particular training use. ACD itself reaches only the Dedicator's relevant rights; approval would not enlarge that scope. We disclose that the text was drafted by an AI model (Claude, made by Anthropic), and we ask reviewers to read §6, §6.4 and §8.4 with that in mind.
 
 **問いの原文**: Rob Landley 氏が OpenMDW の審査で（`license-review` 2026-08-28）—— *"If this OpenMDW license becomes OSI approved, do you believe future models from Antropic and OpenAI won't include similar termination language in their models' licenses, and next time they're in court point to the Open Source Initiative's endorsement of copyright termination in response to copyright enforcement as a reason to uphold its enforceability?"*（`rounds/2026-03-and-08-license-review-ai-drafting-and-endorsement-observed.txt`）。
 
 **答え（ACD に当てると）**:
 
 - **問いの形そのものは当たらない。** 同氏が問うたのは、権利の行使に対して許諾を終わらせる条項への「お墨付き」である。ACD-1.0 は §10.4 で *"This Dedication contains no termination provision and no revival provision"* と述べ、受領者が訴えたら許諾が消える、という仕組みを持たない。提出対象の 1.4 の §10.4 も同じ文を `in respect of the Work` を挟んで持ち、その前に `No permission granted by this Dedication terminates under it, for any reason.` を置く（2026-11-29 に 1.4 の本文に当てて足した）。
-- **他人の作品には届かない。** §2.7 は Dedicator が持つ権利にしか届かないと述べ、§6.2 は他の権利者の留保を退けると称さない。1.4 の §6.3（2026-11-23 に確定・この答えを書いた時は草案）は、他の権利者が自分の権利の行使として置いた留保を撤回する力が Dedicator に無いと書き、依拠の否認はどの留保についても与える（*"the disclaimer of reliance is given in every case"*・2026-11-29 に本文に当てて直した）。ACD が承認されても、言えるのは「権利者は自分の作品を学習に差し出してよい」ということだけである。これは CC0 などで既に行われていることで、他人の作品を学習に使う正当化にはならない。
+- **他人の作品には届かない。** §2.7 は Dedicator が持つ権利にしか届かないと述べ、§6.2 は他の権利者の留保を退けると称さない。1.4 の §6.3（2026-11-23 に確定・この答えを書いた時は草案）は、他の権利者が自分の権利の行使として置いた留保を撤回する力が Dedicator に無いと書き、依拠の否認はどの留保についても与える（*"the disclaimer of reliance is given in every case"*・2026-11-29 に本文に当てて直した）。ACD が承認された場合も、対象は提出したライセンスについての [OSI の審査基準](https://opensource.org/licenses/review-process) 上の判断である。個別作品の権利帰属、各法域での許諾の有効性、特定の学習行為の適法性を認定するものとは述べない。承認は本文の射程を拡張せず、他人の権利の許諾を作らず、他人の作品を学習に使う正当化にはならない。
 - **起草者の開示**: 本文は AI（Claude、Anthropic 製）が起草し、方向と責任はオーナーが持つ。同氏の通は同じ会社の著作権訴訟の和解に触れている（*"One example, from this year, for billion dollars, is ad absurdum?"*）。審査者がこの関係に気づいてから疑うより、こちらから述べて、モデルを作る側に有利に働く条（§6、§6.4、§8.4）を疑って読むよう求めるほうがよい（#319）。
 
 **逆側**: §6.1 の *"expressly permitted"* と §6.5 の理由の文は、文脈を外して「オープンソースは学習を認める」という言い方に引かれうる。ACD はそれを防ぐ手段を持たない。

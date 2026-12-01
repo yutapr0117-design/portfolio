@@ -425,6 +425,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 504b: 門の固定の後の履歴の照らし (history_problems) を空にする —— 日付の逆転・消した結果・git の失敗・浅い履歴を見逃す形 (2026-12-01・"
+            "別の AI の #5064 を d7 が採った)。504b の自己検査 (一時の完全な git の 6 例) が名指しで捕まえる",
+    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
+    "find": "def history_problems(v: str, since: str, result: re.Match) -> list[str]:\n",
+    "replace": "def history_problems(v: str, since: str, result: re.Match) -> list[str]:\n    return []\n",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 489: paraphrase_sheet の範囲の展開を両端だけに戻す —— 「Sections 4.1 to 4.6」が 4.1 と 4.6 だけになり、言い換えの表から中間の条が"
             "黙って落ちる (2026-11-30 まで 88 件・36 冊・中間の条 228・#4993 / #5005)。--self-test (doctest) が Check 489 の道具の一覧で毎回回る (#5001 の案)",
     "file": ROOT / ".github" / "scripts" / "paraphrase_sheet.py",
