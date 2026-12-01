@@ -309,7 +309,10 @@ def _corpus(argv: list[str]):
                 break
             raw = Path(f).read_bytes()
             digests.append(f"{Path(f).name} sha256 {hashlib.sha256(raw).hexdigest()[:12]}")
-            pages += json.loads(raw.decode("utf-8"))
+            batch = json.loads(raw.decode("utf-8"))
+            if not isinstance(batch, list) or not all(isinstance(page, dict) for page in batch):
+                raise SystemExit(f"{f}: expected a WordPress array of licence pages")
+            pages.extend(batch)
         if any(not isinstance(p.get("slug"), str) or not p["slug"].strip() for p in pages):
             raise SystemExit("A WordPress licence page has no slug; cannot attribute its evidence.")
         rows = [(p["slug"], html.unescape(re.sub(r"<[^>]+>", " ", (p.get("content") or {}).get("rendered", ""))))
