@@ -342,8 +342,7 @@ reading: a second pass found new ones. That a reading does not stand is our judg
   question. We state this here so that you can weigh it before the first question, not after.
 - **One adopter: this repository.** That is the only real-world use. The repository calls itself a public
   experiment in AI orchestration; the licence is not a text written for discussion but the terms
-  the repository's contents are released under today (ACD-1.4, applied 2026-11-23), and it is
-  written so that anyone can apply it unchanged.
+  the repository applies to its own material (ACD-1.4, applied 2026-11-23). The [root notice](../LICENSE) excludes `LICENSES/rounds/`, which contains third-party records. Anyone can apply the same text to material covered by §16.3.
 - These are stated at length in `ACD-1.0.submission-reference.md` §5 and `ACD-1.0.submission.md` §E.1, not buried.
 
 ## Checking the claims yourself
