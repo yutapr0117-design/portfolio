@@ -36,7 +36,7 @@ SPDX への収録が受理されると提出者は **XML とテストテキス�
 
 ## Constraints
 
-- 名称と識別子は `quoteattr` で XML 属性値として符号化し、`build()` は生成した全文を XML parser で読み直す。構文が不正なら生成・`--check` とも終了2で、既存出力を変更しない。これは XML の整形式性の確認であり、SPDX schema や法的効果の判定ではない。凍結 1.0〜1.4 の生成 bytes は変えない。根拠: [Python SAX utilities](https://docs.python.org/3/library/xml.sax.utils.html#xml.sax.saxutils.quoteattr) / [XML 1.0 §2.3](https://www.w3.org/TR/xml/#sec-common-syn)。
+- 名称と識別子は `quoteattr` で XML 属性値として符号化し、`build()` は生成した全文を XML parser で読み直す。構文が不正なら生成・`--check` とも終了2で、既存出力を変更しない。これは XML の整形式性の確認であり、SPDX schema や法的効果の判定ではない。既存 XML のある凍結 1.0・1.4 の生成 bytes は変えず、1.1〜1.3 は保存を伴わない生成で構文と識別子を照合する。根拠: [Python SAX utilities](https://docs.python.org/3/library/xml.sax.utils.html#xml.sax.saxutils.quoteattr) / [XML 1.0 §2.3](https://www.w3.org/TR/xml/#sec-common-syn)。
 
 - **現行生成器は本文に `<optional>` / `<alt>` を置かない。** 本文をそのまま再符号化する実装方針であり、
   SPDX の照合規則を §16.4 が禁じるという意味ではない。照合用タグは表記の識別を定め、改変本文の頒布を許可しない。
