@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
 
@@ -35,6 +35,7 @@ B7（§8.4 の特許射程）/ B10（gap が残っているか）/ B11（SPDX �
 
 ## Constraints
 
+- 2011年の公有化の文書についての見立てを、現在のgapの立証に使わない。特定文書を審査へ出すという発想と、既存手段との現在の比較を分ける。
 - **項目を足すときは、必ず register 側の索引にも行を足す。**
   **Check 460 face (m)** が索引の表から集計行を導出して照合するので、**索引に無い項目は集計に現れない。**
 - **ここは分析であって一覧ではない。** 「何が詰まっているか」を数える読者は register を見る。
