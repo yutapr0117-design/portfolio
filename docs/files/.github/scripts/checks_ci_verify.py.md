@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_ci_verify.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-04
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
 
@@ -23,6 +23,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
 - `_aggregate_check_numbers()` が `CHECK_SOURCE_FILES`（本ファイル含む）を横断集約。
+- Check 489 は `prepare_gate_reading.py --self-test-publication` を実行し、合成3文字列だけで読み資料の完成前の非公開と、書込み・配置の失敗後に部分資料を残さないことを確認する。実際のゲート本文も一回限りの読みも使わない。
 
 ## Constraints
 
