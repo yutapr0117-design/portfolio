@@ -80,6 +80,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **旧い草案の file 名（案内のみ・本文ではない）** | [`ACD-1.4-DRAFT.txt`](ACD-1.4-DRAFT.txt) —— 凍結済みの 1.3 が名指すので残した |
 | **次版の草案（作業場）** | [`ACD-1.5-DRAFT.txt`](ACD-1.5-DRAFT.txt) |
 | **次版に反映するものの集約点（1.5）** | [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) |
+| 合議の付表（1.5・議題 56 から） | [`ACD-1.5-CHANGELIST-2.md`](ACD-1.5-CHANGELIST-2.md) —— CHANGELIST が byte の advisory を越えたので、議題ごとの突き合わせの表はこちら |
 | 1.4 の変更の記録の分冊（外部レビューと確定前検証の前倒し） | [`ACD-1.4-CHANGELIST-REVIEWS.md`](ACD-1.4-CHANGELIST-REVIEWS.md) |
 | 1.4 の変更の記録の分冊（確定前検証（段 7）・2026-11-06） | [`ACD-1.4-CHANGELIST-VERIFICATION.md`](ACD-1.4-CHANGELIST-VERIFICATION.md) |
 | **93 か月の掘削と仮説の検定** | [`ACD-1.0.dig-2026-09.md`](ACD-1.0.dig-2026-09.md) |
