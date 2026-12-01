@@ -37,6 +37,7 @@ Check 489 は審査写しの照合を 6 対照で毎回実行し、囲みの無�
 - Check 489 は `pdf_text.py --self-test` の標準ライブラリだけの対照も回す。同じ code に異なる Unicode がある PDF の本文を成功出力しないことと、正常な map、既存の文字列・escape・符号幅の挙動を一緒に照らす。実際の法源 PDF は CI の入力にしない。
 - Check 489 は `list_open_items.py --self-test-trials` も実行する。試作の依頼だけを回答と誤分類しないこと、
   実際の回答・同じ行への追記・節の境界・従来の先行登録を一時ファイルで対照する。
+- Check 489 は `list_open_items.py --self-test-legal-sources` で、法源の欠落が計測器から残作業一覧へ届き、出典の復元で解消することを対照する。
 
 ## Constraints
 
