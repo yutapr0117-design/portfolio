@@ -25,6 +25,8 @@ DOSSIER_ARCHIVE_CACHE=<cache> python3 .github/scripts/build_private_phrase_hashe
 
 ## Constraints
 
+- 明示した私信の入力は UTF-8 として全件読める場合だけ登録する。読取不能・復号不能なら入力の番号だけを stderr へ示し終了2、既存 hash 一覧を変更しない。UTF-16 等は手元で内容と文字コードを確認してから UTF-8 へ変換する。公開資料や tree 走査の置換復号は維持し、既存 hash の互換性は変えない。
+
 - 本文は repo の外に置く。一覧と誤りの文に本文を出さない。
 - 新しい私信が届いたら stub を置くときに回す。
 - 語を入れ替えた要約は当たらない。見るのは 8 語が同じ順で続く逐語だけである。
