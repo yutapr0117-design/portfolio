@@ -305,21 +305,25 @@ would in any event permit"*）。**答えは no-condition mesh**（§10.1 / §10
 **⚠ そして「他の広く使われる OSS ライセンスは notice / attribution / copyleft を超える負担を課さない」
 という後段は、ACD には**有利**に当たる** ——**ACD はそのいずれも課さない**（§10.2）。
 
-### (B) 提出者側の設計論 —— estoppel に委ねるか、条文に書くか
+### (B) 提出者側の設計論 —— 誰のどの行為を事前に条文化するか
 
 > *"a party should not be able to exploit a work while maintaining that the work is unlawful.
 > OpenMDW-1.1 **writes that expectation into the license prospectively and neutrally, for everyone
 > equally, instead of leaving it to after-the-fact estoppel and waiver arguments**."*
 > —— Michael Dolan 氏（OpenMDW steward）・2026-08-24
 
-**ACD-1.0 は反対の側を選んでいる。** §2.5 は **estoppel** そのものである ——
+**ACD-1.0 §2.5 も、Dedicator の行為について事前に約束を書いている。**
 *"The Dedicator will not assert that this Dedication is revocable … and **is estopped from doing so**"*。
+`will not assert` という明文の約束と、法が認める限度での estoppel を併記しているので、
+「条文に書く OpenMDW と、事後の禁反言だけに委ねる ACD」という対比にはならない。
 
-**⚠ 向きが違うので直接の対立ではない。** Dolan 氏が条文化したのは**受領者**に対する期待
-（訴えながら使い続けるな）で、**ACD の §2.5 は Dedicator 自身を縛る**。
-**ACD は受領者に何も課さないので、条文化すべき期待がそもそも無い。**
-**だが「estoppel に委ねるのは弱い」という彼の論は、§2.5 の強さについての問いとして残る**
-——そして **#135（Perens 氏「献呈として読まれ、grantor をどれだけ拘束するか疑問」）と同じ根**である。
+**違いは向きと対象である。** Dolan 氏が条文化したと説明するのは**受領者**に対する期待
+（訴えながら使い続けるな）で、**ACD の §2.5 は Dedicator 自身による撤回等の主張**を対象とする。
+ACD が受領者に同じ期待を条文化していないことから、Dedicator 側の約束まで存在しないとは言えない。
+
+**約束を明記してあることだけで、具体的な法域・事案での拘束力や禁反言の成立は決まらない。**
+Dolan 氏の発言は ACD の §2.5 の法的評価ではなく、#135 の grantor の拘束力への疑問も残る。
+明文の約束と法的な効果を分けて検討する。
 
 ### この節が establish しないこと
 
