@@ -181,6 +181,9 @@ def main() -> int:
     verbose = "--verbose" in sys.argv
     label, rows = _corpus(sys.argv)
     print(label)
+    if not rows:
+        print("No licence texts selected; no comparison can be reported.", file=sys.stderr)
+        return 1
 
     hits: dict[str, list[str]] = {t: [] for t in TERMS}
     near_patent_output: list[str] = []
