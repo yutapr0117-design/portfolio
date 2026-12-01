@@ -13,6 +13,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 - 345(package.json verify が全 4 検証層を連結) / 346(CI workflow が consistency guard 自体を実行) / 347(CI behavior e2e gate が実行され BLOCKING・347b で ADVISORY screenshot の失敗を表に出す) / 437(install の step timeout が単一ソースで mirror doc と一致) / 486(CI の presence 型 advisory `grep -q X F || echo ::warning` がいまの tree で一致する ―― 対象が移ると毎回鳴り続ける形で壊れるため) / 487(bot が commit するファイルを STATUS 生成器が読むなら、その bot が STATUS.md を同じ commit で再生成する) / 488(すべての workflow job が timeout-minutes を持つ)。 / 489(版確定日に手で回す道具が今の tree で動く・`.github/scripts/*.py` 全件の構文)
 
+Check489 は `update_binary_aio_organization.py --self-test` も実行する。MP3 の日付・Organization writer の 29 対照（実 CLI 8 条件を含む）を一時コピーのみで回し、NUL payload を padding として消す退行、音声の変化、境界不明の入力への書込みを検出する。
+
 ## Why
 
 owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は「CI verification-chain wiring」テーマの **連続 self-contained クラスタ**。各 Check は package.json / CI workflow YAML を自前で読み global content 依存なし。annotation+def-aware free-var 分析で外部依存ゼロ確認。global→nonlocal 変換 0 箇所。**NOTE: 隣接の 344（style.css @layer・style glob）/ 348（`_has_pr_main_trigger348` gap）は残置。**

@@ -7,6 +7,7 @@ WebP XMP と MP3 ID3v2.4 に「株式会社日本経営」Organization 情報を
 散在欠落していた所属組織情報を補完する。
 
 実行: python3 .github/scripts/update_binary_aio_organization.py
+検証: python3 .github/scripts/update_binary_aio_organization.py --self-test (一時コピーのみ)
 
 設計:
 - WebP: 既存 RIFF 構造を保持しつつ 'XMP ' chunk の payload を rewrite。
@@ -106,10 +107,6 @@ def _synchsafe(n: int) -> bytes:
     return bytes([(n >> 21) & 0x7F, (n >> 14) & 0x7F, (n >> 7) & 0x7F, n & 0x7F])
 
 
-def _read_synchsafe(b: bytes) -> int:
-    return ((b[0] & 0x7F) << 21) | ((b[1] & 0x7F) << 14) | ((b[2] & 0x7F) << 7) | (b[3] & 0x7F)
-
-
 def _txxx_frame(description: str, value: str) -> bytes:
     """ID3v2.4 TXXX frame: 1-byte encoding + description \\x00 + value."""
     encoding = b"\x03"  # UTF-8
@@ -119,15 +116,15 @@ def _txxx_frame(description: str, value: str) -> bytes:
 
 
 def update_mp3(path: Path) -> bool:
+    from _lib_io import id3v24_frames
+
     data = path.read_bytes()
-    assert data[:3] == b"ID3" and data[3] == 4, "not an ID3v2.4 file"
+    tag_size, frames = id3v24_frames(data)
+    tag_end = 10 + tag_size
 
-    tag_size = _read_synchsafe(data[6:10])
-    tag_end = 10 + tag_size  # exclusive
-    body = data[10:tag_end]
-
-    # 冪等チェック (TXXX:AIO:Organization が既に存在するか)
-    if b"AIO:Organization" in body:
+    # Only a real generated TXXX description is an Organization marker.
+    if any(frame[:4] == b"TXXX" and frame[10:11] in (b"\x00", b"\x03")
+           and frame[11:].startswith(b"AIO:Organization\x00") for frame in frames):
         print("MP3 ID3: AIO:Organization TXXX already present — skipping")
         return False
 
@@ -137,19 +134,13 @@ def update_mp3(path: Path) -> bool:
         + _txxx_frame("AIO:OrganizationRole", ORG_ROLE)
         + _txxx_frame("AIO:OrganizationStartDate", ORG_START)
     )
-
-    # 既存 body の末尾 padding (NUL bytes) を取り除いてから新 frame を append、
-    # その後、適切な padding を確保する。
-    stripped = body.rstrip(b"\x00")
-    new_body = stripped + new_frames
-    # ID3v2.4 tag size は frame total。padding は任意。元と同サイズ以上に維持し
-    # MPEG frame の位置をずらさないため、既存 tag_size + 追加分でサイズ拡張する。
-    target_size = max(tag_size, len(new_body) + 256)  # 256 byte 余裕
-    new_body = new_body + b"\x00" * (target_size - len(new_body))
-
-    new_header = data[:6] + _synchsafe(target_size)
-    new_data = new_header + new_body + data[tag_end:]
-
+    # Payload-ending NULs belong to their frame; padding starts after its size.
+    new_body = b"".join(frames) + new_frames
+    target_size = tag_size if len(new_body) <= tag_size else len(new_body) + 256
+    if target_size >= 1 << 28:
+        raise RuntimeError("updated ID3 tag exceeds the synchsafe size limit")
+    new_body += b"\x00" * (target_size - len(new_body))
+    new_data = data[:6] + _synchsafe(target_size) + new_body + data[tag_end:]
     path.write_bytes(new_data)
     print(f"MP3 ID3: updated — tag_size {tag_size} -> {target_size}, file {len(data)} -> {len(new_data)} bytes")
     return True
@@ -176,7 +167,179 @@ def update_timestamps(iso_now: str) -> None:
         print("MP3 ID3 AIO:MetadataLastModified already current")
 
 
+def _self_test() -> int:
+    """Exercise both real writers and the actual CLI only on temporary copies."""
+    import contextlib
+    import io
+    import re
+    import shutil
+    import subprocess
+    import sys
+    import tempfile
+    from _lib_io import update_mp3_metadata_date
+
+    def size(raw):
+        if len(raw) != 4 or any(x > 127 for x in raw):
+            raise ValueError("bad test size")
+        return sum(x * 128 ** (3 - i) for i, x in enumerate(raw))
+
+    def encoded(n):
+        return bytes((n // 128 ** i) % 128 for i in (3, 2, 1, 0))
+
+    def frame(name, payload):
+        return name + encoded(len(payload)) + b"\0\0" + payload
+
+    def txxx(description, value):
+        return frame(b"TXXX", b"\x03" + description + b"\0" + value)
+
+    def tag(frames, padding=0, audio=b"\xff\xfbfixture-audio"):
+        body = b"".join(frames) + b"\0" * padding
+        return b"ID3\x04\0\0" + encoded(len(body)) + body + audio
+
+    def walk(data):
+        if len(data) < 10 or data[:6] != b"ID3\x04\0\0":
+            raise ValueError("bad test header")
+        end, pos, found = 10 + size(data[6:10]), 10, []
+        if end > len(data):
+            raise ValueError("test tag exceeds file")
+        while pos < end and data[pos]:
+            if pos + 10 > end or not re.fullmatch(b"[A-Z0-9]{4}", data[pos:pos + 4]):
+                raise ValueError("bad test frame")
+            length = size(data[pos + 4:pos + 8])
+            following = pos + 10 + length
+            if not length or following > end or data[pos + 8:pos + 10] != b"\0\0":
+                raise ValueError("bad test frame size or flags")
+            found.append(data[pos:following])
+            pos = following
+        if not found or any(data[pos:end]):
+            raise ValueError("bad test padding")
+        return found, data[end:]
+
+    date, org = b"AIO:MetadataLastModified", b"AIO:Organization"
+    stamp = "2026-12-01T00:00:00Z"
+    public_mp3, public_webp = MP3.read_bytes(), WEBP.read_bytes()
+    _, audio = walk(public_mp3)
+    count = 0
+    with tempfile.TemporaryDirectory(prefix="id3-writer-") as temporary:
+        fixture = Path(temporary)
+        scripts = fixture / ".github" / "scripts"
+        scripts.mkdir(parents=True)
+        for name in ("_lib_io.py", "_lib_robots.py", Path(__file__).name):
+            shutil.copy2(Path(__file__).parent / name, scripts / name)
+        mp3 = fixture / MP3.name
+        # WCOP terminator / opaque PRIV payload / no padding / non-NUL control:
+        # independently walk the output and compare the entire protected frame.
+        for mode in ("date", "organization"):
+            for name, kind, payload, padding in (
+                ("url-nul", b"WCOP", b"https://example.test/ACD-1.4.txt\0", 512),
+                ("private-nuls", b"PRIV", b"https://example.test/contact\0payload\0\0\0", 512),
+                ("no-padding", b"WCOP", b"https://example.test/ACD-1.4.txt\0", 0),
+                ("normal", b"WCOP", b"https://example.test/ACD-1.4.txt", 512),
+            ):
+                marker = txxx(org, b"existing") if mode == "date" else txxx(date, b"2026-11-30T00:00:00Z")
+                protected = frame(kind, payload)
+                mp3.write_bytes(tag([marker, protected], padding, audio))
+                (fixture / WEBP.name).write_bytes(public_webp)
+                result = subprocess.run([sys.executable, str(scripts / Path(__file__).name)],
+                                        cwd=fixture, capture_output=True, text=True, timeout=15)
+                if result.returncode:
+                    raise AssertionError(f"{mode}/{name}: CLI failed: {result.stderr[-240:]}")
+                found, tail = walk(mp3.read_bytes())
+                if protected not in found or tail != audio:
+                    raise AssertionError(f"{mode}/{name}: changed frame payload or audio")
+                for description in (date, org):
+                    if sum(f[:4] == b"TXXX" and f[10:].startswith(b"\x03" + description + b"\0") for f in found) != 1:
+                        raise AssertionError(f"{mode}/{name}: missing/duplicate {description!r}")
+                count += 1
+
+        protected = frame(b"PRIV", b"https://example.test/contact\0payload\0\0")
+        for writer in (lambda p: update_mp3_metadata_date(p, stamp), update_mp3):
+            mp3.write_bytes(tag([protected], 512))
+            with contextlib.redirect_stdout(io.StringIO()):
+                if not writer(mp3):
+                    raise AssertionError("first update was skipped")
+                first = mp3.read_bytes()
+                if writer(mp3) or mp3.read_bytes() != first:
+                    raise AssertionError("same update is not byte-idempotent")
+            count += 1
+
+        # Marker-like bytes inside an opaque frame do not become TXXX headers.
+        for description, writer in ((date, lambda p: update_mp3_metadata_date(p, stamp)), (org, update_mp3)):
+            opaque = frame(b"PRIV", b"https://example.test/contact\0" + description + b"\0value\0")
+            mp3.write_bytes(tag([opaque], 512))
+            with contextlib.redirect_stdout(io.StringIO()):
+                if not writer(mp3):
+                    raise AssertionError("opaque payload was mistaken for a target frame")
+            found, _ = walk(mp3.read_bytes())
+            if opaque not in found or not any(f[:4] == b"TXXX" and f[11:].startswith(description + b"\0") for f in found):
+                raise AssertionError("target frame absent or opaque payload damaged")
+            count += 1
+
+        # Existing date update must retain later NUL-ending frames and tag size.
+        mp3.write_bytes(tag([txxx(date, b"2026-11-30T00:00:00Z"), protected], 512))
+        old_size = size(mp3.read_bytes()[6:10])
+        update_mp3_metadata_date(mp3, stamp)
+        found, tail = walk(mp3.read_bytes())
+        if found != [txxx(date, stamp.encode()), protected] or size(mp3.read_bytes()[6:10]) != old_size:
+            raise AssertionError("existing date update changed another frame or grew the tag")
+        count += 1
+
+        # Rebuilding is unsafe when the frame/padding boundary is indeterminate.
+        valid = tag([protected], 64)
+        bad = (
+            b"ID3",
+            valid[:5] + b"\x40" + valid[6:],
+            valid[:6] + b"\x80" + valid[7:],
+            valid[:6] + encoded(len(valid)) + valid[10:],
+            valid[:14] + encoded(len(valid)) + valid[18:],
+            valid[:18] + b"\0\x02" + valid[20:],
+            tag([protected, b"\0broken"]),
+        )
+        for source in bad:
+            for writer in (lambda p: update_mp3_metadata_date(p, stamp), update_mp3):
+                mp3.write_bytes(source)
+                try:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        writer(mp3)
+                except RuntimeError:
+                    if mp3.read_bytes() != source:
+                        raise AssertionError("invalid input was modified before rejection")
+                else:
+                    raise AssertionError("unsupported or malformed tag was rewritten")
+                count += 1
+        duplicate = tag([txxx(date, stamp.encode()), txxx(date, b"2026-11-30T00:00:00Z")])
+        mp3.write_bytes(duplicate)
+        try:
+            update_mp3_metadata_date(mp3, stamp)
+        except RuntimeError:
+            if mp3.read_bytes() != duplicate:
+                raise AssertionError("duplicate date was changed before rejection")
+        else:
+            raise AssertionError("ambiguous duplicate dates were rewritten")
+        count += 1
+        # Normal public-file copy: Organization is already present; date changes
+        # only its generated frame. The repository files are never write targets.
+        mp3.write_bytes(public_mp3)
+        with contextlib.redirect_stdout(io.StringIO()):
+            if update_mp3(mp3) or mp3.read_bytes() != public_mp3:
+                raise AssertionError("public Organization no-op changed the file")
+        old_frames, old_audio = walk(public_mp3)
+        update_mp3_metadata_date(mp3, stamp)
+        new_frames, new_audio = walk(mp3.read_bytes())
+        non_date = lambda fs: [f for f in fs if not (f[:4] == b"TXXX" and f[11:].startswith(date + b"\0"))]
+        if non_date(old_frames) != non_date(new_frames) or old_audio != new_audio:
+            raise AssertionError("public-file copy lost an unrelated frame or audio")
+        count += 1
+    if MP3.read_bytes() != public_mp3 or WEBP.read_bytes() != public_webp:
+        raise AssertionError("self-test modified a repository binary")
+    print(f"self-test: {count} passed (8 actual CLI fixtures; temporary copies only)")
+    return 0
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["--self-test"]:
+        raise SystemExit(_self_test())
     # --help は本処理を走らせずに docstring を出して終わる (2026-11-30・d7: 25 本の道具が --help で本処理を走らせていた —— 書き込む道具も含む)
     import sys as _sys_help
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
