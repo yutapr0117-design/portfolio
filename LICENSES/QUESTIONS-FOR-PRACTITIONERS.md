@@ -100,6 +100,8 @@ see the Dedication at all? If it would not, the clause speaks to a court but not
 it is written for (§6.5: *"a permission that an automated system cannot determine is … no
 permission at all"*).
 
+Compare a live response carrying a header with an offline copy of the same file. Which signals survive in each copy, and can the loader distinguish a missing header from an affirmative statement by the Dedicator? This tests what the tool can observe at each point in distribution.
+
 ## 5. What form would let a loader find the material this Dedication does not cover? (§2.6)
 
 §2.6 asks a Dedicator who includes excluded material to identify it *"so that a person or an
