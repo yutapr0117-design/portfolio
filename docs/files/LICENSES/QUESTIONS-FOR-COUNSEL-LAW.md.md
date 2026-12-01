@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 ---
 
@@ -30,3 +30,7 @@ canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 ## Audience-specific notes
 
 法律家は本体から読み、法の材料が要る問いだけこちらを開く。AI の実装者は、本体の「## N.」の数（問いの数）を数える道具がこの file を数えないことを確かめてから見出しを変える。
+
+## 2026-12-01 の補足
+
+Question 1 にフランス民法典1210〜1212条と破毀院商事部2022-09-21・20-16.994の読んだ範囲を追加した。株主間契約の判断を公衆向けライセンスの判例とは扱わず、問い1(k)の法定の前提を示す。
