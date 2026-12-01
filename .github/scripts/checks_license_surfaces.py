@@ -347,9 +347,9 @@ def run(ctx):
                 for _mk451, _path451, _ in _pairs451:
                     _mv451 = _lic_blk451.get(_mk451)
                     _dv451 = (_d451.get(_path451[0], {}) or {}).get(_path451[1], {}).get("value")
-                    # 欠けた答えも不一致として数える (2026-11-08: 鍵の改名・削除・null で答えが manifest から
-                    #   消えても OK のままだった。同じ節の spdx_listed / osi_approved と揃えた)
-                    if _mv451 is None or _dv451 is None or _mv451 != _dv451:
+                    # 欠落も不一致として扱い、JSON boolean 同士を比較する (2026-11-08 の欠落検査を維持)。
+                    # Python では 0 == False / 1 == True なので数値型は別に拒否する。
+                    if type(_mv451) is not bool or type(_dv451) is not bool or _mv451 is not _dv451:
                         _mis451.append(f"{_mk451}: manifest={_mv451} / 記述子={_dv451}")
                 # 登録状態 (記述子では top-level の真偽値)。manifest がそれを名乗るなら一致させる
                 # (2026-09-24: manifest の license ブロックだけが未登録であることを言っていなかった)
@@ -359,7 +359,7 @@ def run(ctx):
                     if _mv451 is None:
                         _mis451.append(f"{_mk451}: manifest に無い (記述子={_dv451}) —— 未登録の識別子を"
                                        "spdx_id として名乗る面が、登録状態を言わない")
-                    elif _mv451 != _dv451:
+                    elif type(_mv451) is not bool or type(_dv451) is not bool or _mv451 is not _dv451:
                         _mis451.append(f"{_mk451}: manifest={_mv451} / 記述子={_dv451}")
             check(
                 not _mis451,
