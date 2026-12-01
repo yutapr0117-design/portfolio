@@ -478,10 +478,14 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > For the patent gap taken alone, that route is available, and nothing in this
 > Dedication argues against using it. A project could write a rider or reuse one already published and reviewed. Identify its version, who grants which claims, whether computational results fall within scope, and what triggers termination. A bespoke rider adds drafting and review work; the cost of reusing a common rider is an empirical question. It is also an answer to one of the three gaps this Dedication is
 > submitted for, not to the others. I do not claim that the patent part alone
-> would justify a new licence, and I have recorded elsewhere that this
-> Dedication is interchangeable with existing public-domain-equivalent licences
-> for the purpose of combining works: nothing needs to be tracked in either
-> direction.
+> would justify a new licence. For combining works, this Dedication adds no
+> attribution or notice-retention condition to pass downstream. That does not
+> make the underlying grants interchangeable or remove the need for evidence:
+> a recipient relying on Section 8 may still need to identify the Work, the
+> Dedicator and the facts connecting the alleged infringement to the grant.
+> Records can help establish that even though ACD does not require keeping them,
+> as the chain-of-custody answer above explains. A separate patent rider also
+> has to be read on its own terms.
 
 **Q. AI 供給網では帰属が失われることが問題だとされている。帰属を条件にしない §10.2 は、その害に加担するのではないか。**
 
@@ -713,11 +717,14 @@ of copyright** or words of the same purport **that such person knows to be false
 >
 > **The honest answer has two halves, and the second is a cost we accept.**
 >
-> **On the permissions**, nothing is weakened. §1.4 (§1.6 in ACD-1.4) defines You as any person exercising
-> permissions, §4.1 grants to that person directly, and §2.3 makes the grant effective without
-> any act of acceptance. A recipient who never sees the text still holds the grant, because it
-> does not travel through a chain of assent. This is the same structure that MIT-0 and 0BSD
-> rely on, both approved.
+> **On the permissions**, retaining a notice is not a condition in the text. §1.4
+> (§1.6 in ACD-1.4) defines You, §4.1 grants directly to that person, and §2.3
+> states that knowledge or acceptance is not required. Losing the notice does
+> not create a new condition under the Dedication. It can, however, deprive a
+> recipient of evidence identifying the Work, its Dedicator and the grant.
+> The chain-of-custody answer above accepts the same cost for §8.1: the recipient
+> may need to show the connection to subject matter the Dedicator made available.
+> Stating an unconditional grant does not supply that missing provenance.
 >
 > **On the disclaimer**, the objection lands. A disclaimer of warranty generally works better
 > when the person it is asserted against has seen it — and in the United States, conspicuousness
@@ -728,20 +735,22 @@ of copyright** or words of the same purport **that such person knows to be false
 > **Why the trade was made this way.** A condition requiring notice retention is a condition, and
 > §10.1 exists precisely to have none. The choice is between a disclaimer that is easier to
 > assert and an instrument that asks nothing of its users, and this text takes the second. The
-> risk of the choice falls on the **Dedicator**, not on the recipient: an unenforced disclaimer
-> exposes the person who gave the work away, not the person who received it. That asymmetry is
-> what makes the trade defensible under the OSD, and it is why the point belongs in the
-> disclosures rather than in the conformance argument.
+> risk of an unenforced disclaimer falls on the **Dedicator**. That particular
+> risk must not be confused with the full cost of notice loss: missing provenance
+> can also disadvantage the recipient trying to establish permission. Both costs
+> belong in the disclosures; this answer does not establish that notice removal
+> is harmless to recipients or that it settles the OSD assessment.
 
 **なぜこう答えるか**: この反論は Unlicense の審査で実際に出たもので、**ACD にはより強く
 当たる** —— Unlicense と違い ACD は §10.2 で「保持しなくてよい」と**明示的に述べている**
 からである。
 
-答えの構造は「**許諾の側は無傷、免責の側は本当に弱くなる**」であり、後者を認めることが
-要点になる。ここで「§16.2 があるから大丈夫」と言うのは誤り —— 識別子すら伝わらない場合を
-救わない。**そのうえで、弱くなることの損は Dedicator が被る**（免責が効かなければ困るのは
-渡した側であって受け取った側ではない）。**利用者に不利にならない形の欠陥**なので OSD 適合
-の議論ではなく開示に属する、という切り分けを明示する。
+**2026-11-30 訂正**: 旧答えの「許諾の側は無傷」「利用者に不利にならない」は、本文の条件と
+依拠するための証拠を混同していた。通知を失っても本文上の保持条件は生まれないが、受領者が Work・
+Dedicator・許諾の来歴を示せなくなる費用は残る。同じ文書の chain-of-custody 問答は、§8.1 の許諾を
+支える事実を写しから示しにくくなることを既に認めている。§16.2 は識別子が伝わらない場合の来歴を
+補わない。免責が効かないという特定のリスクは Dedicator にあるが、通知を失う選択の費用全体が
+Dedicator だけに掛かるわけではない。両方を開示し、受領者の不利益が無いという OSD 適合の根拠にしない。
 
 **Q. 許諾の射程と、終了トリガーの射程が食い違っていないか。複数の権利を許諾しておいて、
 そのうち一部の権利についてだけ効果が生じるのはなぜか。**
