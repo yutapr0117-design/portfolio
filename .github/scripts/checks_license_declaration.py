@@ -33,6 +33,60 @@ import sys
 import json
 
 
+
+def license_link_urls(source: str, document_url: str) -> list[tuple[str, str]]:
+    """Read static link tokens and resolve their href, including the first document base."""
+    import html
+    from urllib.parse import urljoin
+    from _lib_io import html_tags
+    tags = html_tags(source)
+    base = next((html.unescape(attrs.get("href") or "") for tag, attrs in tags
+                 if tag == "base" and "href" in attrs), document_url)
+    base = urljoin(document_url, base.strip(" \t\r\n\f"))
+    out = []
+    for tag, attrs in tags:
+        tokens = re.split(r"[ \t\r\n\f]+", html.unescape(attrs.get("rel") or "").lower())
+        if tag == "link" and "license" in tokens and "href" in attrs:
+            href = html.unescape(attrs.get("href") or "").strip(" \t\r\n\f")
+            out.append((href, urljoin(base, href)))
+    return out
+
+
+def license_link_errors() -> list[str]:
+    """Normal HTML variants and inconsistent second declarations use the same reader."""
+    page = "https://example.invalid/portfolio/"
+    url = page + "LICENSES/ACD-1.4.txt"
+    good = '<link rel="license" href="/portfolio/LICENSES/ACD-1.4.txt">'
+    bad = '<link rel="license" href="/portfolio/LICENSES/ACD-1.0.txt">'
+    cases = (("normal", good, True),
+             ("uppercase", good.upper().replace("/PORTFOLIO/LICENSES/ACD-1.4.TXT", "/portfolio/LICENSES/ACD-1.4.txt"), True),
+             ("unquoted", '<link rel=license href=/portfolio/LICENSES/ACD-1.4.txt>', True),
+             ("several tokens", good.replace('rel="license"', 'rel="author LICENSE"'), True),
+             ("ASCII whitespace", good.replace('rel="license"', 'rel="author\t\nLICENSE"'), True),
+             ("character references", good.replace('rel="license"', 'rel="lic&#101;nse"'), True),
+             ("relative", good.replace('/portfolio/LICENSES/', 'LICENSES/'), True),
+             ("absolute", good.replace('/portfolio/LICENSES/ACD-1.4.txt', url), True),
+             ("extra uppercase wrong", good + bad.replace('<link', '<LINK'), False),
+             ("extra unquoted wrong", good + bad.replace('"', ''), False),
+             ("extra token wrong", good + bad.replace('rel="license"', 'rel="author license"'), False),
+             ("other host", good.replace('/portfolio/', '//portfolio/'), False),
+             ("missing project", good.replace('/portfolio/', '/'), False),
+             ("double project", good.replace('/portfolio/', 'portfolio/'), False),
+             ("correct base", '<base href="/portfolio/">' + good, True),
+             ("other origin base", '<base href="https://other.invalid/">' + good, False),
+             ("first base", '<base href="/portfolio/"><base href="https://other.invalid/">' + good, True),
+             ("comment", '<!-- ' + bad + ' -->' + good, True),
+             ("script text", '<script>const text = ' + repr(bad) + ';</script>' + good, True),
+             ("template", '<template>' + bad + '</template>' + good, True),
+             ("inert only", '<template>' + good + '</template>', False),
+             ("missing href", '<link rel="license">', False),
+             ("missing href with canonical base", '<base href="' + url + '"><link rel="license">', False),
+             ("different token", good.replace('rel="license"', 'rel="license-old"'), False),
+             ("non-ASCII separator", good.replace('rel="license"', 'rel="author\u00a0license"'), False),
+             ("first duplicate attribute", bad.replace('rel="license"', 'rel="license" rel="other"'), False))
+    return [name for name, source, expected in cases
+            if (bool(found := license_link_urls(source, page)) and all(dest == url for _href, dest in found)) != expected]
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -72,14 +126,13 @@ def run(ctx):
             # [FIX 2026-11-08] 全ての rel=license を属性の順序に依らず読み、href が適用する版を指すことを
             #   見る。旧版は先頭の 1 本が実 file へ解決するかだけを見ていたので、1.0 を指す link を
             #   先頭に置いても通った (1.0 の全文も実在するため)。
-            _links444 = [_t for _t in re.findall(r"<link\b[^>]*>", re.sub(r"<!--.*?-->", "", _html444, flags=re.S))
-                         if re.search(r'\brel\s*=\s*["\']license["\']', _t)]
-            _hrefs444 = [(re.search(r'\bhref\s*=\s*["\']([^"\']+)["\']', _t) or [None, ""])[1] for _t in _links444]
+            _hrefs444 = license_link_urls(_html444, "https://yutapr0117-design.github.io/portfolio/")
+            _bad444 += [f"444a: link の対照が失敗: {name}" for name in license_link_errors()]
             if not _hrefs444:
                 _bad444.append("444a: index.html に rel=license の link が無い")
-            for _h444 in _hrefs444:
-                if _h444.lstrip("/").replace("portfolio/", "", 1) != _rel444:
-                    _bad444.append(f"444a: rel=license の href {_h444!r} が適用する版の全文 /portfolio/{_rel444} を指さない")
+            for _h444, _resolved444 in _hrefs444:
+                if _resolved444 != _url444:
+                    _bad444.append(f"444a: rel=license の href {_h444!r} は {_resolved444!r} へ解決し、適用する版 {_url444!r} と違う")
 
             # 444b — JSON-LD: **CreativeWork 系ノードはすべて** license を持ち、値が canonical と一致すること。
             #   旧版は「存在する license 値が canonical と一致するか」しか見ておらず、
