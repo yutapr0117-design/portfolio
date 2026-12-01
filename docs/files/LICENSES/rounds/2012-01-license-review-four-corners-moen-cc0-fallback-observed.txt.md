@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## How
 
+同じ国で放棄の有効性を誰も争っていない段階を置く。CC0のPublic License Fallbackの冒頭と、ACD §2.7の各手段の独立性を読み、§2.2をいつ使えるかを各文書の条件から答える。先に裁判で放棄の無効が確定する必要があると決めつけない。
+
+[ACD-1.5 草案 §2.1](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L39-L48) ／ [ACD-1.5 草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L143-L150) ／ [ACD-1.5 草案 §2.7](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L204-L209) ／ [CC0 1.0 法的条項](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en)
+
 公開アーカイブのローカルの写しから 2026-11-23 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
 
 ## Constraints
