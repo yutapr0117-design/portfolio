@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/build_private_phrase_hashes.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-12-01
 canonical-ref: LICENSES/rounds/README.md (例外節) / .github/scripts/private_phrase_hashes.txt (一覧) / .github/scripts/checks_license_references.py (Check 492)
 ---
 
@@ -25,6 +25,8 @@ DOSSIER_ARCHIVE_CACHE=<cache> python3 .github/scripts/build_private_phrase_hashe
 
 ## Constraints
 
+- 保管済みhashの語分割は `_private_norm` に固定する。逐語引用の比較で数値の符号を保持する変更を、私信hashの入力へ持ち込まない。`+2` / `-2` / `2` の約物の折畳みと、従来の軟改行・`=XX`・挿入URLの扱いは既存キーの互換形式であり、一般の本文の復号規則ではない。作成と Check 492 の `tree_hits` は同じ `keys_of` を使う。
+- 合成した旧キーを使う実 tree scan と builder CLI の18条件を Check 489 から検査する。正式なhash一覧や実私信は移行・再構成せず、実一覧の内容に符号つきの句があると主張しない。
 - 本文は repo の外に置く。一覧と誤りの文に本文を出さない。
 - 新しい私信が届いたら stub を置くときに回す。
 - 語を入れ替えた要約は当たらない。見るのは 8 語が同じ順で続く逐語だけである。

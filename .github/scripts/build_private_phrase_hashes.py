@@ -20,7 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from verify_dossier_quotations import load_sources, norm
+from verify_dossier_quotations import load_sources
 
 ROOT = Path(__file__).resolve().parents[2]
 HASHES = ".github/scripts/private_phrase_hashes.txt"
@@ -32,8 +32,19 @@ def phrase_key(words: list[str]) -> str:
     return hashlib.blake2b(" ".join(words).encode("utf-8"), digest_size=6).hexdigest()
 
 
+def _private_norm(text: str) -> str:
+    """保管済み hash の語分割を維持する。引用照合の正規化の変更を持ち込まない。
+
+    =XX / 軟改行も既存キーの形式として残す。一般の本文を復号する規則ではない。
+    """
+    text = text.replace("=\n", "")
+    text = re.sub(r"=[0-9A-F]{2}", " ", text)
+    text = re.sub(r"<[a-z][a-z0-9+.-]*://[^>]*>", " ", text)
+    return " ".join(re.sub(r"[^A-Za-z0-9]+", " ", text.lower()).split())
+
+
 def keys_of(text: str) -> set[str]:
-    words = norm(text).split()
+    words = _private_norm(text).split()
     return {phrase_key(words[i:i + WIDTH]) for i in range(len(words) - WIDTH + 1)}
 
 
