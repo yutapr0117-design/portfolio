@@ -67,20 +67,22 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録・�
 | **動かせない** | 弁護士が読んだという事実そのもの（B1） |
 | **動かせる** | **解釈のばらつきを減らすこと** ——E19 / E20 / E21 / E23 / E24 はすべてこれをやっていた。**名前が付いていなかっただけである** |
 
-**そして「クレヨン」の label は致命傷ではない。**
+**呼び名と、審査対象の害と、承認の結末は区別する。**
 
 - **CAL はこの発言の後に承認された**（2019-06 の時点では *"the reasons that the license has not been
-  approved"* と書かれている）。
+  approved"* と書かれている）。ただし引用は CAL を明示的に crayon ではないとしており、
+  その label が付いた提出でも通るという証明にはならない。
 - **`license-discuss` の投稿者が Unlicense を *"the Unlicense are crayon"* と書いている**（2024-04-05）
   ——**承認済みのライセンスにも付く label である。**
 - **Perens 氏は SIL Open Font License を deprecate 候補に挙げている**（2022-12-13）——同じく承認済みである。
 
-### 記録されている唯一の防ぎ方 —— Van Lindberg 氏（`license-discuss` 2020-01-05・CAL 審査中）
+### 提出者が明示的に区別した例 —— Van Lindberg 氏（`license-discuss` 2020-01-05・CAL 審査中）
 
 > *"You bring up the vanity licenses, the crayon licenses, etc. **The CAL is none of those.**"*
 
-**黙殺ではなく、明示的に区別する。** **我々の入口ページは既に弱点を先に述べているが、
-「この類型ではない」と正面から言ってはいない。**
+**これは Lindberg 氏が label に反論した記録であり、その表明が承認を生んだことや、
+唯一の有効な対策であることは示していない。** ACD についても類型の否定だけでは足りず、
+引用が指摘した解釈のばらつきや、現行基準の明瞭性・重大な曖昧さに各条で答える必要がある。
 
 ### ⚠ この節が establish しないこと
 
