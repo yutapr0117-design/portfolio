@@ -20,6 +20,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 
 §1.459・§1.460 は、過去の人間の起草者に対する言語の助言を ACD の AI による条文起草と区別する。人間の目標・全体方針は来歴として保ち、AI に母語を帰属させない。独立したレビューの不在ではなく、記録で確認できないという限界を書く。
 §1.458 の Nelson 氏の説明は個人の発言として読む。WTFPL の理事会最終動議の理由は `board-decisions.md` §8.1 へ当て、委員会の推奨へ戻さない。
+§1.472 の英語の理由要約の不足は、観測日を残した追記で REVIEWERS の対照表へ接続する。要約の作成と外部への投稿・審査の完了を区別する。
 
 節の形は `review-readings-2.md` と同じ。読了は `record_read.py`（論点の無い会話は `--log-only`・`--start` は census の
 会話の始まりの日付で、違えば道具が止まる）。register・against・errata に効く点は読んだ人が自分で書く（against の新しい行は
