@@ -31,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib_dossier import submission_target_version  # noqa: E402
 from checks_license_quotation import _OUTWARD470B  # noqa: E402
 from moved_clauses import ROOT, clauses  # noqa: E402
-from renumber_refs import load_map  # noqa: E402
+from renumber_refs import load_map, other_instrument_reference  # noqa: E402
 
 L = ROOT / "LICENSES"
 # 公開面 (2026-11-30): リポジトリの外の読み手 (採用者・AI のクローラ) が最初に読む file。PR 4497 で LICENSE と llms-full.txt の §3・§6.4・
@@ -55,8 +55,6 @@ NUM = r"\d{1,2}(?:\.\d{1,2})?(?!\.?[0-9A-Za-z])"
 REF = re.compile(r"(?:§\s?|\bSections?\s|\bsections?\s(?=\d{1,2}\.\d))(" + NUM + r")(?:\([a-z]\))?((?:\s*(?:,|、|・|and|or|/|to|through|〜|～|–|—|-)\s*(?:§\s?|Sections?\s)?" + NUM + r"(?:\([a-z]\))?)*)")
 STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md\)|`[^`]*\.md`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
 FILE_BEFORE = re.compile(r"\.md`?\]?\)?\s*$")
-OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
-                   r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)[^§.。|]{0,12}$")
 FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}|\bs\.\s?\d+\w*(?:\(\d+\))?|\d+\s*条(?:\s*\d+\s*項)?)\s*$")
 SELF = re.compile(r"^[^.。]{0,6}(?:above|below|of this (?:file|document|page)|上記|前述|後述|以下|この文書|本書)")
 VER = re.compile(r"ACD-1\.(\d)(?![\d.]\d)|(?<![\d.§\w-])1\.(\d)(?:\s*(?:to|〜|–|-|から)\s*1\.(\d))?(?=\s*(?:の|は|で|から|まで|では|draft|草案|'s|\)|,|、|・))")
@@ -158,7 +156,7 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
         for m in REF.finditer(s):
             pre = s[max(0, m.start() - 40):m.start()]
             post = s[m.end():m.end() + 30]
-            if FILE_BEFORE.search(pre) or OTHER.search(pre) or FOREIGN.search(pre) or SELF.search(post):
+            if FILE_BEFORE.search(pre) or other_instrument_reference(pre) or FOREIGN.search(pre) or SELF.search(post):
                 continue
             _known = {**(both[1] if both else {}), **cl}  # 混ざった冊は両方の版の番号を拾う
             for y in reference_numbers(m, _known):

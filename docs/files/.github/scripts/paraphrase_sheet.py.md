@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/paraphrase_sheet.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-12-01
 canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md (2026-11-29 の言い換えの照合) / .github/scripts/moved_clauses.py (条の切り出し)
 ---
 
@@ -16,6 +16,8 @@ canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md (2026-11-29 の言い換えの�
 引用（*"…"*）は Check 470b / 470c / 472b が本文と照らすが、引用の外の言い換え（「§8.2 makes both unconditional」「§5.3 lets You … rely on them」）は誰も照らさない。2026-11-29 に 72（本文）が QUESTIONS-FOR-COUNSEL の言い換えを 1.4 の本文に当てて 15 か所を直した（PR 4413: 消えた草案の文・但し書きの落ち・強め）。そのときは文書を丸ごと読み手に渡していて、読み残しが見えなかった。言い換えを RED にする検査は精度が出ない（「だけ / 禁じ」の全数で 61 文中 35 件・本物 0）ので、漏れなく当てるための表を出す。表があれば「全文に当てた」と言え、提出対象を替える日に全部を新しい版で当て直すのにも使える。
 
 ## How (usage)
+
+別ライセンスの参照判定は `renumber_refs.other_instrument_reference()` と共用する。OSD の基準から ACD の条への対応行、比較後に ACD が主語となる文、LIMITS 内の MIT を理由に ACD の行を落とさない。MPL-2.0・EUPL-1.2 のような版付きの他ライセンスはその本文へ読み替えず、従来どおり照合対象から外す。
 
 ```bash
 python3 .github/scripts/paraphrase_sheet.py                      # 外向きの文書の全部の件数（既定は提出対象の版）

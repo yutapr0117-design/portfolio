@@ -99,6 +99,56 @@ import tempfile
 from pathlib import Path
 
 
+def reference_context_errors(root):
+    """実 CLI の読み合わせ表と移行下書きで、別文書の名が ACD 参照を奪わないことを測る。"""
+    cases = (("plain", "§4.2 grants rights.", "4.2", "one", "2.2"),
+             ("OSD colon", "OSD 3: §4.2 grants adaptation.", "4.2", "one", "2.2"),
+             ("OSD criteria", "OSD 5 and 6: §4.2 states the grant.", "4.2", "one", "2.2"),
+             ("OSD equality", "OSD 9 = §10.1 imposes no condition.", "10.1", "one", "4.1"),
+             ("OSD Japanese", "OSD 9 に §10.1 を挙げる。", "10.1", "one", "4.1"),
+             ("explicit ACD", "Unlicense と違い ACD は §10.2 で保持不要と述べる。", "10.2", "one", "4.2"),
+             ("embedded name", '*"WHICH NOTHING IN SECTION 14 LIMITS"* が §14.2 による制限を閉じる。', "14.2", "many", ""),
+             ("English contrast", "Unlike MIT, §4.2 grants adaptation.", "4.2", "one", "2.2"),
+             ("Japanese contrast", "MIT と違い、§4.2 は改変を名指す。", "4.2", "one", "2.2"),
+             ("Apache", "Apache-2.0 §4.2 requires preservation.", "4.2", "other", ""),
+             ("MPL version", "MPL-2.0 Section 2.1 grants rights.", "2.1", "other", ""),
+             ("EUPL version", "EUPL-1.2 §8 states liability.", "8", "other", ""),
+             ("MIT", "MIT §4.2 is foreign.", "4.2", "other", ""),
+             ("MIT possessive", "MIT's §4.2 is foreign.", "4.2", "other", ""),
+             ("CERN", "CERN-OHL-2 §4.2 is foreign.", "4.2", "other", ""),
+             ("OSD direct", "OSD §4.2 is foreign.", "4.2", "other", ""),
+             ("OSD internal", "OSD の節（§4.2）を読む。", "4.2", "other", ""),
+             ("CC0 parenthesis", "CC0 が在り（特許を §4.2 で留保）。", "4.2", "other", ""),
+             ("MD file", "`notes.md` §4.2 records it.", "4.2", "other", ""),
+             ("self", "§4.2 above records it.", "4.2", "other", ""))
+    bad = []
+    for label, sentence, ref, kind, destination in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            doc, output = target / "probe.md", target / "sheets"
+            original = sentence + "\n"
+            doc.write_text(original, encoding="utf-8")
+            args = [sys.executable, str(root / ".github" / "scripts" / "paraphrase_sheet.py"),
+                    "--version", "1.4", "--out", str(output), str(doc)]
+            result = subprocess.run(args, cwd=root, text=True, capture_output=True, timeout=30)
+            sheets = list(output.glob("*.md"))
+            needle = "**§" + (ref if "." in ref else ref + ".1") + "**"
+            found = len(sheets) == 1 and needle in sheets[0].read_text(encoding="utf-8")
+            if result.returncode or len(sheets) != 1 or found != (kind != "other"):
+                bad.append(f"sheet instrument context: {label}")
+            if "." not in ref:
+                continue
+            args = [sys.executable, str(root / ".github" / "scripts" / "renumber_refs.py"),
+                    "1.4", "1.5", "--apply", str(doc)]
+            result = subprocess.run(args, cwd=root, text=True, capture_output=True, timeout=30)
+            expected = original.replace("§" + ref, "§" + destination) if kind == "one" else original
+            counters = [f"{kind} 1"] if kind != "other" else [f"{k} 0" for k in ("one", "many", "gone", "versioned", "quoted")]
+            if (result.returncode != (1 if kind == "many" else 0) or doc.read_text(encoding="utf-8") != expected
+                    or not all(c in result.stdout for c in counters)):
+                bad.append(f"renumber instrument context: {label}")
+    return bad
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -417,7 +467,7 @@ def run(ctx):
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
     )
-    _bad489 = []
+    _bad489 = reference_context_errors(ROOT)
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),
