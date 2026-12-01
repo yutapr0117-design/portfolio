@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 `ACD-1.0.review-readings.md` §1.203 の一次資料として置く。新しいライセンスに値する違いが在るか（B10）、識別子の費用（B11）、名と steward（B6・B12）に当たる。
 
+Piana 氏は、BSD の既存の名入れ欄を使えばよい場合に同じライセンスへ別名を付けると、識別の負担が増すと指摘した。ACD についても、作品の適用通知に権利者名を記すことと、ライセンス本文を改稿して別名にすることは区別できる。 [公開記録の該当発言](../../../../LICENSES/rounds/2025-07-to-10-license-review-pppl-same-license-new-name-observed.txt#L24-L24) · [ACD-1.4 §16.4](../../../../LICENSES/ACD-1.4.txt#L669)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。4 通とも引用を含めて全文を置いた。
