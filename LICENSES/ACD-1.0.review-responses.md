@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -153,6 +153,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 **2026-11-28 に足した**: 献呈に法定の手続がない法域が、2026-11-28 の調査（別の AI「Muse」の PR 4324）でさらに 3 つ増えた。英国・中国・韓国である。いずれでも、上の答えは変わらない——§3 の成否に関わらず §4・§5 が作動する。
 
 - **英国**: CDPA 1988 s.90(1) は著作権の移転を *"by assignment, by testamentary disposition or by operation of law, as personal or moveable property"* と列挙するだけで、「放棄」は無い。英国法は著作権の放棄の手続を定めておらず、米国の Compendium §2311 のような記録の仕組みも無い。§3.1 の surrender が assignment と読まれれば s.90(3)（*"An assignment of copyright is not effective unless it is in writing signed by or on behalf of the assignor."*）が署名のある書面を求めるが、譲受人のいない譲渡が assignment かは未検証である。いずれにせよ §3 の有効性は英国では確立していない。受け手を守るのは §4.1 の許諾と §5 の誓約である。s.92(1) は *"exclusive licence"* を *"a licence in writing signed by or on behalf of the copyright owner authorising the licensee to the exclusion of all other persons"* と定義する条で、書面＋署名は独占的許諾の定義の一部である。非独占の許諾には方式を要しない。s.90(4) は許諾を承継人に拘束するが、許諾の現実または擬制の notice なく善意で有償で買い受けた買主と、その買主から権原を得た者を除く。問われるのは買主が許諾を知っていたかで、許諾取得者の notice ではない（17 U.S.C. §205(e)(2) の譲渡についての notice とは向きが逆である）。署名のある適用通知（`ADOPTING.md` が案内する任意の手順）は、§3.1 が譲渡と読まれた場合の s.90(3) と、人格権の放棄の s.87(2) にも届きうる。
+- **英国（s.90(4) の擬制通知の範囲・2026-12-01 追記）**: 上の s.90(4) の「擬制の notice」は、公開しただけでは生じない。英国には著作権の登録制度が無い（gov.uk の IPO 案内: *“There is not a register of copyright works in the UK.”*）ので、登録簿を調べれば分かったという型の擬制通知の経路は存在せず、擬制通知は衡平法の一般法理——その取引で合理的にすべき調査・検査をしていれば知り得たこと——で判断される。土地の事案 *Hunt v Luck* [1902] 1 Ch 428 のヘッドノートは、占有は占有者本人の権利についてのみ擬制通知を与え、貸主の権原・権利には及ばないとし、照会義務も占有者自身の占有と利益に限る（なお擬制通知の定義として引かれる Farwell J の文言の出典は控訴院判決ではなく一審 [1901] 1 Ch 45 である）。したがって ACD の表示が買主に擬制通知を与えるかは、表示が著作物・配布物に伴い、買主の通常の検査で行き当たるかが事実上の分かれ目になる。**確立していないこと**: s.90(4) の下で公開されたライセンス表示と擬制通知の関係を判断した英国の判例は見つかっていない。*Hunt v Luck* は土地の事案で、無体財産への類推の強さには議論の余地がある。「公開した＝擬制通知がある」とは書かない。
 - **中国**: 著作権の放棄を認める法定の手続はない（Greenleaf & Li, *China's Copyright Public Domain: A Comparison with Australia* (2017) 27(3) AIPJ 147, §2.6——ただし事実上生じうるとされる。Muse の PR 4324 が引く論文で、我々は読んでいない）。§3 が効かなくても §4・§5 が残る構造は同じである。
 - **韓国**: 財産権の消滅は 49 条の 2 場面（相続人がいない著作者の死後に民法等の規定により国庫に帰属した場合と、法人等の解散後に国庫に帰属した場合）に限られ、一方的な表示による放棄の経路は条文にない。135 条の「寄贈」（財産権等の権利者はその権利を文化体育観光部長官に寄贈できる）は別経路で、相手が長官で指定団体の管理が入るため、公衆への献呈の代替にはならない。さらに 135 条 (3) は、指定団体が寄贈された著作物等を営利目的で、または権利者の意思に反して利用してはならないと定める（Korea Copyright Commission の英訳・公式の本文ではない・`rounds/2026-11-30-kr-copyright-act-135-donation-snapshot.txt`）。寄贈が ACD の無償・無条件の献呈とは別物であることは、(3) の限定からも分かる。§3 が効かなくても §4・§5 が残る。
 
