@@ -69,8 +69,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 > **English:**
 >
-> The short answer is that three properties I needed are not available together
-> in any approved licence, and two of them are not available at all.
+> The three properties below are the design goals. The dossier’s [comparison corpus](ACD-1.0.gap-measurements.md) covers 141 non-deprecated OSI-approved texts on SPDX License List 3.29.0. An omitted instrument or a different reading of a comparator could change the conclusion.
 >
 > 1. **An affirmative permission for machine learning and TDM, coupled with an
 >    express statement that no reservation is made.** Several jurisdictions now
