@@ -49,6 +49,8 @@ Check 489 は `add_law_snapshot.py --note-self-test` の終了 0 と正の実行
 
 Check 489 は `record_read.py --self-test` も回す。読了の更新計画が失敗したときの原本不変、成功とdry-runの件数、部分書込の復旧を一時fixtureで確認する。
 
+- Check 489 は `_lib_quotation_faces.py --self-test-source-urls` の終了コードと専用成功表示を照合する。30条件×旧新の実506の60対照と、現行資料の結果一致を検査する。出典のホスト欠落を止め、通常のURL・IPv6・Markdownの表記とローカル写し・CELEX・未読の明示を保つ。検査は通信せず、実資料を書き換えない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。

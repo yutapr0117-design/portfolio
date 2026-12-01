@@ -114,6 +114,36 @@ _STATUTE506 = re.compile(r"(?:Civil Code|Civ\. Code|Copyright Act(?: \d{4})?|Cop
                          r"\s*(?:§|s\.|ss\.|section|第|art\.|Art\.)?\s*\d+")
 
 
+def has_source_506(paragraph):
+    """Require a nonempty HTTP(S) host, or keep the local/CELEX alternatives.
+
+    This checks a location's structure only, not DNS, reachability, provenance,
+    correspondence to a case, or the truth of a legal conclusion.
+    """
+    from urllib.parse import urlsplit
+
+    # A whole URL token is consumed once: an invalid URL containing rounds/
+    # must not provide a second, apparently local, source from inside itself.
+    for match in _SRC506.finditer(paragraph):
+        value = match.group(0)
+        if not value.startswith(("http://", "https://")):
+            return True
+        value = value.rstrip(".,;!?*" + chr(96) + "'\"<>")
+        # Strip surrounding prose/Markdown closers, preserving balanced path
+        # parentheses and IPv6 brackets in the URI itself.
+        pairs = {")": "(", "]": "[", "}": "{", "）": "（", "」": "「", "』": "『", "】": "【"}
+        while value and value[-1] in pairs and value.count(value[-1]) > value.count(pairs[value[-1]]):
+            value = value[:-1].rstrip(".,;!?*" + chr(96) + "'\"<>")
+        try:
+            parsed = urlsplit(value)
+            if parsed.scheme in ("http", "https") and parsed.hostname:
+                parsed.port  # A malformed port is not a usable HTTP authority.
+                return True
+        except ValueError:
+            continue
+    return False
+
+
 def case_sources_506(ROOT, _FACES506):
     """506 の本体。返り値: [(緑か, OK の文, ERROR の文, BLOCKING か), …] —— check の呼び出しは checks_license_quotation の 506 の区間に残す
     (Check 105 は区間の中に自分の番号を名指す check 呼び出しを求める)。文の頭の「Check 506」は呼ぶ側が付ける。"""
@@ -143,12 +173,12 @@ def case_sources_506(ROOT, _FACES506):
                     n += len(ms)
                     if not re.search(r"rounds/", para) and re.search(r"https?://", para) and not _DEPTH506.search(para):
                         shallow += 1
-                    if not _SRC506.search(para):
+                    if not has_source_506(para):
                         if _UNREAD506.search(para):
                             unread += 1
                         else:
                             bad.append(f"{f.name}:{text.count(chr(10), 0, off + ms[0].start()) + 1} 「{ms[0].group(0)[:50]}」")
-                elif _STATUTE506.search(para) and not _SRC506.search(para):
+                elif _STATUTE506.search(para) and not has_source_506(para):
                     statute_nosrc += 1
     bad += [f"型 {g!r} に当たる文書が無い (改名・移動したなら _FACES506 を直す)" for g in empty]
     return [(bool(files) and n >= 8 and not bad,
@@ -163,3 +193,93 @@ def case_sources_506(ROOT, _FACES506):
              f"判例の段落 {shallow} 件・条文を引くのに写しも URL も無い段落 {statute_nosrc} 件"
              "（増えたら、逃げ道として使われていないか・条文の写しを置くべきかを読む）",
              "", False)]
+
+
+
+def source_url_self_test():
+    """Run the real case-source consumer with old/new location predicates."""
+    import json
+    from pathlib import Path
+    import sys
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+
+    cases = (
+        ("https host", "https://example.invalid/judgment", True, True),
+        ("http host", "http://example.invalid/judgment", True, True),
+        ("query and fragment", "https://example.invalid/?case=1#paragraph-2", True, True),
+        ("explicit port", "https://example.invalid:443/judgment", True, True),
+        ("empty default port", "https://example.invalid:/judgment", True, True),
+        ("IPv6 host", "https://[2001:db8::1]/judgment", True, True),
+        ("bare IPv6 host", "https://[2001:db8::1]", True, True),
+        ("Markdown link port", "[source](https://example.invalid:443)", True, True),
+        ("balanced path", "[source](https://example.invalid/case_(2024))", True, True),
+        ("quoted URL", '"https://example.invalid:443"', True, True),
+        ("angle URL", "<https://example.invalid/judgment>", True, True),
+        ("local snapshot", "rounds/synthetic.txt", True, True),
+        ("CELEX", "CELEX: 62013CJ0030", True, True),
+        ("missing host path", "https:///judgment", True, False),
+        ("missing HTTP host", "http:///judgment", True, False),
+        ("missing host query", "https://?case=123", True, False),
+        ("missing host fragment", "https://#case", True, False),
+        ("port without host", "https://:443/judgment", True, False),
+        ("userinfo without host", "https://user@/judgment", True, False),
+        ("empty IPv6 host", "https://[]/judgment", True, False),
+        ("invalid IPv6 host", "https://[not-ipv6]/judgment", True, False),
+        ("nonnumeric port", "https://example.invalid:abc/judgment", True, False),
+        ("out-of-range port", "https://example.invalid:70000/judgment", True, False),
+        ("URL containing local-looking path", "https:///rounds/synthetic.txt", True, False),
+        ("URL containing CELEX-looking query", "https://?CELEX:62013CJ0030", True, False),
+        ("later real host", "https:///missing https://example.invalid/judgment", True, True),
+        ("separate local source", "https:///missing rounds/synthetic.txt", True, True),
+        ("separate CELEX", "https:///missing CELEX: 62013CJ0030", True, True),
+        ("explicit unread", "https:///missing not read", True, True),
+        ("source absent", "source omitted", False, False),
+    )
+    prefix = "\n\n".join(
+        f"[2020] FCA {n} — synthetic fixture. https://example.invalid/{n} full text"
+        for n in range(1, 9)) + "\n\n"
+    module = sys.modules[__name__]
+    revised = has_source_506
+    legacy = lambda paragraph: bool(_SRC506.search(paragraph))
+    failures, evidence = [], []
+    with TemporaryDirectory(prefix="acd-case-source-uri-") as temporary:
+        root = Path(temporary)
+        (root / "LICENSES").mkdir()
+        face = root / "LICENSES/fixture.md"
+        for name, location, old_expected, new_expected in cases:
+            face.write_text(prefix + "Alpha v. Beta (2024): " + location + "\n", encoding="utf-8")
+            for mode, predicate, expected in (
+                    ("legacy", legacy, old_expected), ("revised", revised, new_expected)):
+                with patch.object(module, "has_source_506", predicate):
+                    result = case_sources_506(root, ("fixture.md",))[0]
+                if bool(result[0]) != expected or "引用 9 件" not in result[1]:
+                    failures.append(f"{name}/{mode}: {result!r}, expected {expected}")
+                if not expected and "fixture.md:17 " not in result[2]:
+                    failures.append(f"{name}/{mode}: missing source location")
+                evidence.append({"case": name, "mode": mode, "valid": bool(result[0])})
+
+    # The shipped documents are read only. Verify the entire result, including
+    # advisory counters, so current ordinary URL notation remains compatible.
+    from checks_license_quotation import _FACES506
+    repository = Path(__file__).resolve().parents[2]
+    with patch.object(module, "has_source_506", legacy):
+        old_result = case_sources_506(repository, _FACES506)
+    new_result = case_sources_506(repository, _FACES506)
+    if old_result != new_result or not all(item[0] for item in new_result if item[3]):
+        failures.append("current dossier results changed or are not valid")
+    if failures:
+        print("\n".join(failures))
+        return 1
+    print(json.dumps(evidence, ensure_ascii=False, sort_keys=True))
+    print(f"source-URI self-test: {len(evidence) + 1} passed")
+    return 0
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Check 506 HTTP(S) source location controls")
+    parser.add_argument("--self-test-source-urls", action="store_true", required=True)
+    parser.parse_args()
+    raise SystemExit(source_url_self_test())

@@ -17,7 +17,9 @@ canonical-ref: .github/scripts/checks_license_quotation.py (docstring の 470d�
 
 ## How (usage)
 
-直接は回さない。`check_repository_consistency.py` が `checks_license_quotation.run` を呼び、その中で `declared_faces_470d(ROOT, check, _OUTWARD470B)` と `case_sources_506(ROOT, _FACES506)` を呼ぶ。面の一覧は呼ぶ側が渡す（循環 import を避ける）。
+通常は直接回さない。`check_repository_consistency.py` が `checks_license_quotation.run` を呼び、その中で `declared_faces_470d(ROOT, check, _OUTWARD470B)` と `case_sources_506(ROOT, _FACES506)` を呼ぶ。面の一覧は呼ぶ側が渡す（循環 import を避ける）。
+
+`python3 .github/scripts/_lib_quotation_faces.py --self-test-source-urls` は30条件を実 `case_sources_506` の旧・新の出典判定で各1回検査し、現行資料の結果も照合する（計61対照）。Check 489 から自動実行する。旧判定対照は同じ consumer に従来の `_SRC506.search` を注入したもので、旧 checkout の実行とは区別する。
 
 ## Constraints
 
@@ -25,9 +27,13 @@ canonical-ref: .github/scripts/checks_license_quotation.py (docstring の 470d�
 - 470d の front matter は独立した `---` 行の間だけを読む。description・コメント・複数行の値の中の `---` は終端ではない。宣言がその後ろにあっても、未掲載の面を引用照合から外さない。本文の見本や `----` という横線は front matter とみなさない。
 - `declaration_boundary_selftest_errors()` は一時資料に実際の 470d を当てる10対照。引用符・コメント・複数行の値・改行形式と、本文だけの宣言・宣言なしを区別し、Check 489 が毎回実行する。正式な文書や面の一覧を書き換えない。
 
+- HTTP(S) の出典は `urlsplit` で空でない host と解析できる port を要求する。`https:///judgment`、host のない query / fragment / port / userinfo、壊れた IPv6・port を出典として数えない。根拠は [RFC 9110 §4.2.1–4.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-4.2.1)。
+- URL は1つの token として消費し、その内部の `rounds/…` や `CELEX:…` を別の出典として拾い直さない。同じ段落の独立した有効な出典、明示された未読の扱いは保持する。
+- これは HTTP authority の最低条件の照合で、完全なURI構文、DNS、到達性、判決との対応、資料の真偽や法的結論は検証しない。写しと CELEX の既存判定や段落の範囲は変更しない。
+
 ## Change impact
 
-470d・506 の判定が変わる。分けた前と後で、470d・470d (ADVISORY)・506・506 (ADVISORY) の出力の行は 1 字も変わらない（2026-11-30 に比べた）。
+切り出した時点では、470d・506 の出力は前後で同一だった。今回の変更は、出典の文字列を発見しても HTTP(S) のホストが無い場合などを成功扱いしない。自己対照は現行資料の結果（ADVISORYを含む）を旧判定と比較し、実資料には書き込まない。
 
 ## Audience-specific notes
 
