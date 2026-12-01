@@ -218,6 +218,8 @@ def run(ctx):
     _rc460 = _read460("ACD-1.0.review-responses-clauses.md")
     _rm460 = _read460("ACD-1.0.review-responses-meta.md")
     _fq460 = _read460("FAQ.md")
+    _fq2_460 = _read460("FAQ-2.md")  # [2026-12-01] A22〜A35 を分けた 2 冊目。項番の数 (b)(d) と配置 (t) は 2 冊を連結して数える
+    _fq460 = _fq460 + "\n" + _fq2_460 if _fq460 is not None and _fq2_460 is not None else _fq460
     _sb460 = _read460("ACD-1.0.submission.md")
     _cr460 = _read460("ACD-1.0.clause-reference.md")
     _tx460 = _read460("ACD-1.0.txt")

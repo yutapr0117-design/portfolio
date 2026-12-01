@@ -31,7 +31,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 - **You give up more patent rights than most licences ask.** Section 8.1 reaches infringement caused by subject matter in the Work as you made it available; Section 8.4 separately reaches Computational Use and resulting data — check which claims and acts each covers. The patent licence has no condition
   and you cannot terminate it under the Dedication (§8.2), and it reaches models and outputs that result from Computational Use of the
   work where the infringing feature results, in whole or in part, from the content of the work (§8.4). If you hold a patent on a method your work explains, read
-  [FAQ A32](FAQ.md) before you apply it. Under ACD's wording, a claim you own is granted even if you have already
+  [FAQ A32](FAQ-2.md) before you apply it. Under ACD's wording, a claim you own is granted even if you have already
   licensed it exclusively to someone else: §8.5's permission-to-license test applies only to
   claims you control. If you previously granted
   exclusivity, check the acts, territory and term it covers and any right you kept to license
@@ -254,7 +254,7 @@ ACD to that work; that is our reading, and no lawyer has checked it.
 
 **If you pass on a file that carries someone else's ACD notice, say whose it is.** The text of 1.0 to 1.4
 does not say that keeping or recording another person's notice leaves your own material outside it
-(errata [E90](ACD-1.0.errata-2.md)); we read it that way ([FAQ A33](FAQ.md)). **If your project is
+(errata [E90](ACD-1.0.errata-2.md)); we read it that way ([FAQ A33](FAQ-2.md)). **If your project is
 under another licence and includes an ACD file, state your terms for patches.** In 1.4 a patch to that file,
 is by default a Contribution under ACD, and its author a Dedicator as to it, unless the author says
 otherwise (§§1.9, 2.6): §1.9 reaches material intentionally submitted, to the public or to those invited
