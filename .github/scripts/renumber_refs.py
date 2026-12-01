@@ -41,9 +41,9 @@ DOC_TOKEN = r"\d+(?:\.\d+)*(?:\([a-z]\))?(?![0-9A-Za-z]|\.\d|\()"
 DOC_REFS = re.compile(r"\.md(?:#[^\s`)]*)?`?\]?\)?\s*(?:§{1,2}\s*|[Ss]ections?\s+)" + DOC_TOKEN
                       + r"(?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|to\b|through\b|〜|～|–|—|-|/)"
                       r"\s*(?:§{1,2}\s*|[Ss]ections?\s+)?(?:" + DOC_TOKEN + r"|\([a-z]\)(?![0-9A-Za-z(])))*")
-OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
+OTHER = re.compile(r"(?<![A-Za-z0-9])(?P<instrument>Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
                    r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)"
-                   r"(?:[- ]v?\d+(?:\.\d+)*)?[^§.。|]{0,12}$")
+                   r"(?![A-Za-z0-9])(?P<version>[- ]v?\d+(?:\.\d+)*)?(?P<context>[^§.。|]{0,12})$")
 FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}|\bs\.\s?\d+\w*(?:\(\d+\))?|\d+\s*条(?:\s*\d+\s*項)?)\s*$")
 SELF = re.compile(r"^[^.。]{0,6}(?:above|below|of this (?:file|document|page)|上記|前述|後述|以下|この文書|本書)")
 # 版の名乗り: ACD-1.4 / 1.0 の / 1.0 §… / 1.0's / in 1.3 / ACD-1.0 to ACD-1.4。文の切れ目 (。 . ; | と改行) までしか効かない
@@ -90,6 +90,22 @@ def document_reference(line: str, match: re.Match) -> bool:
     return any(m.start() <= match.start() < m.end() for m in DOC_REFS.finditer(line))
 
 
+def other_instrument_reference(before: str) -> bool:
+    """別文書の名は単語で照合し、ACD の主語や OSD の対応付けへ移った後には掛けない。"""
+    match = OTHER.search(before)
+    if not match:
+        return False
+    tail = (match["version"] or "") + match["context"]
+    if re.search(r"\bACD\b|と(?:は)?(?:違い|異なり)", tail):
+        return False
+    if re.search(r"\b(?:Unlike|Compared (?:with|to))\s+$", before[:match.start()], re.I):
+        return False
+    if match["instrument"] == "OSD" and re.match(
+            r"\s+\d+(?:\s*(?:and|or|[・,、/-])\s*\d+)*\s*(?::|=|に|と)", tail):
+        return False
+    return True
+
+
 def external_reference(line: str, match: re.Match) -> bool:
     """ACD の対応表を別のライセンス・法令・文書の番号へ適用しない。
 
@@ -119,7 +135,7 @@ def external_reference(line: str, match: re.Match) -> bool:
     before = line[max(0, match.start() - 80):match.start()]
     after = line[match.end():match.end() + 40]
     return bool(document_reference(line, match) or FILE_BEFORE.search(before)
-                or OTHER.search(before) or FOREIGN.search(before) or SELF.search(after))
+                or other_instrument_reference(before) or FOREIGN.search(before) or SELF.search(after))
 
 
 def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tuple[int, int]]) -> tuple[str, list[str]]:
