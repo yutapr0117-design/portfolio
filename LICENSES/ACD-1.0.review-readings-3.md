@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-3.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-2.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -147,7 +147,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | :-- | :-- | :-- |
 | *"Because of the very confusion that is reflected in the discussion you referred to, my two new licenses (the Open Software License and the Academic Free License) make "perpetual" grants. I believe in being explicit."* | Lawrence Rosen 氏 2003-01-25 | **有利な面（§4.1・§2.2）。** 撤回の不安に、許諾を perpetual と明示して答えた。ACD の §4.1 は *irrevocable, perpetual* と書き、§2.2 は撤回できないと述べる |
 | *"Note that, for public policy reasons, under the Copyright Act all licenses are terminable "at any time during a period of five years beginning at the end of thirty-five years from the date of execution of the grant...." 17 U.S.C. 203(a)(3). This is true even if the license states that it is "perpetual.""* | Rosen 氏 2003-01-25 | **不利な面（#152）。** 本文の *perpetual* は、米国の終了権を越えられない、とリストの上で法律家が述べた記録 |
-| *"I think licenses should be written so as to be subject to both copyright law and contract law. Fuzziness in licenses is bad."* | Rosen 氏 2003-01-26 | **不利な面（#321）。** 著作権法と契約法の両方に服するように書け、とした。ACD は受諾を求めず、契約を作らない（§2.3） |
+| *"I think licenses should be written so as to be subject to both copyright law and contract law. Fuzziness in licenses is bad."* | Rosen 氏 2003-01-26 | **不利な面（#321）。** 著作権法と契約法の両方に服するように書け、とした。ACD の §2.3 は本文の効力に受諾行為を要しないと述べるが、契約が成立するかの法的分類をこの条だけでは決めない（`review-readings-2.md` §1.261・2026-12-01 訂正） |
 
 **読み。** 撤回の可否について、2003 年の法律家は「明示する」ことと「法定の終了権は越えられない」ことを同じ通で述べた。ACD の §2.2・§4.1 は前者の形で、後者は `against.md` #152 と `jurisdictions.md` が扱う。
 
