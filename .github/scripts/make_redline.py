@@ -51,8 +51,9 @@ MAP_TABLE = ROOT / "LICENSES" / "ACD-1.1-CHANGELIST.md"
 def parts(text: str) -> dict[str, str]:
     """{key: 空白を正規化した本文}。key は "preamble" / "head N" / "N.M"。区切り線より上 (草案の注記) は読まない。"""
     body = text.split(RULE, 1)[1] if RULE in text else text
-    end = body.find("END OF TERMS")
-    body = body[:end] if end >= 0 else body
+    end = re.search(r"^END OF TERMS[ \t]*\r?$", body, re.M)
+    if end:
+        body = body[:end.start()]
     out: dict[str, str] = {}
     pre = re.search(r"^PREAMBLE.*?$(.*?)(?=^1\.\s)", body, re.M | re.S)
     if pre:
