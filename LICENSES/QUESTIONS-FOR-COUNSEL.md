@@ -297,7 +297,7 @@ resulting from Computational Use of it", and in a patent covenant "use" may name
 acts (making, selling, importing) that §8.1 and §8.4 license (errata E45).
 
 **Meant to do.** Close the gap on which CC0 stopped at OSI (patent rights expressly withheld), and
-reach trained models and outputs, which no approved licence names (`gap-census.md`).
+expressly address trained models and outputs. The [comparison census](ACD-1.0.gap-census.md) reports its population and search terms. An alternative grant could reach the same use with different wording; identifying such a grant would bear directly on this question.
 
 **Our reading.** "Controlled" has the meaning §8.5 gives it (the right to grant these licences without breaching an obligation to, or incurring a payment to, another person), and the causation
 limit is definite enough to apply.
