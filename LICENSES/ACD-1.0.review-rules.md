@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-23
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -38,7 +38,7 @@ corpus は**メーリングリストのアーカイブ全体を測った記録**
 | 2 | *"The license does not have terms that **structurally put the licensor in a more favored position** than any licensee"* | **当たらない方向に作ってある。** 受領者に条件は一切なく（§10.1）、Dedicator の側に義務がある（§5 の不行使の約束・§12・§2.6 の特定義務）。**licensor にだけ有利な留保は §11 の商標のみ**で、これは承認済みライセンスに広くある。**⚠ この基準は生きている（2026-09-24 追記）** —— Pamela Chestek 氏（委員・元委員長）が 2026-09-22 に ModelGo の特許終了条項（Licensor を訴えたときだけ終了）へ当て、[*"This does put the licensor in a more favored position than a licensee"*](rounds/2026-09-24-license-review-modelgo-final-call-observed-1of3.txt#L727-L728) と述べた。提出者は翌日、誰を訴えても終了する形へ改めた（`license-review` 2026-09 アーカイブ）。**ACD-1.0 には終了条項が無い**（§10.4）ので当たらない。**ただし次版には 1 つ licensor 側の留保がある** —— 1.1 / 1.2 草案の §16.4 は、改変テキストを同じ名前・識別子で頒布することを **Steward にだけ**許す。これは §16.6 が「本著作物の条件ではなく、受領者を拘束しない」と定める**文書の版管理**についての留保で、利用者の権利を狭めない。**それでもこの基準の文言に対して読まれうる箇所として、提出前に説明を用意しておく**（`against.md` #221）|
 | 3 | *"To the extent that any terms are **ambiguous, the ambiguity must not have a material effect** on the application of the license"* | **§15.1**（最も広い許諾を与えるように解釈する）と **§15.3**（起草者不利の解釈準則を排除しない —— 排除**しない**と明記）が、まさにこの基準に向けて書かれている |
 | 4 | *"The license must be **grammatically and syntactically clear** to a speaker of the language of the license"* | **我々の生きたリスク。** 非母語話者が起草し弁護士のレビューが無く、4,896 語ある（B3 / #116）。**否決された「起草が粗い」3 件はいずれも我々より短い**（§1.69）|
-| 5 | *"**Every possible variation** of the application of the license must meet the OSD"* | **条件が無いので変化の幅が小さい** —— 適用者は本文を編集せず、選択肢も持たない（§10.1 / §4b）|
+| 5 | *"**Every possible variation** of the application of the license must meet the OSD"* | **本文を編集せず選択肢を持たないことだけでは、この基準を確認したことにならない。** 1.0 にも献呈の成否（§4.4）、再配布時に加わる条件（§4.6）、法域で条項が無効とされる場合（§15.4）という適用の分岐がある。それぞれの下で OSD の自由が保たれるかを問う。提出対象 1.4 の対応は `REVIEWERS.md` の同じ基準の行と `submission-osd.md` に置き、強行法や修正・切離しの効果まで自己証明済みとしない（2026-12-01 補完）|
 | 6 | *"It must be **possible to comply with the license on submission**"*（例として SSPL が挙がっている） | **義務が 1 つも無いので、遵守は自明に可能である。** この基準は ACD にとって最も安全な 1 行 |
 | 7 | *"The license must **fill a gap that currently existing licenses do not fill**"* | **gap の主張は任意ではなく要件だった。** B10 がこれに当たる。1 文の形は §B.0 と入口ページに置いた |
 | 8 | *"The text must be the **complete license**; overlays like Commons Clause and exceptions like ClassPath will not be approved in isolation"* | **通る。外部参照 0 件・付属文書なし**（§1.67 R2 と同じ測定）|

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/OSI-APPROVAL-PLAN.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/FROZEN.md / LICENSES/REVISION-PROTOCOL.md
 ---
 
@@ -24,6 +24,8 @@ OSD 10 条・新規ライセンスの基準 8 条・提出要件 12 項目・よ
 状態（発信の可否・凍結・投稿先）は書き写さず `FROZEN.md` の marker を指す。
 ボトルネックの一覧は `ACD-OSI-BOTTLENECKS.md` が canonical で、ここは担当区分と順序だけを持つ。
 週次の定期実行で §5 の手順に従って更新する。
+
+基準 5 の適用の分岐を、本文の選択欄だけへ縮めない。献呈の成否・再配布時の条件・役割・法域での効力を、評価する版の本文と OSD に照らす。
 
 ## Constraints
 
