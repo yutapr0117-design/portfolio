@@ -72,6 +72,8 @@ Check 489 は `record_read.py --self-test` も回す。読了の更新計画が�
 - Check 489 は `_selftest_cache_freshness.py` の 8 対照を実行する。同一保存原文を使う引用 CLI の警告と、引用一致数・入力 bytes / mtime の不変を確認し、外部取得や正式な読了記録の更新は行わない。
 - **Check 489 のドシエ到達性対照**: `check_deployed_freshness.py --dossier-self-test` で、git の一覧取得失敗・空一覧・正常到達・到達失敗をネットワークなしで照合する。公開監視の未完了を成功扱いさせない。一時ROOTに合成bytesを置き、到達成功の応答を同じbytesにすることで、内容照合との統合でも既存9条件を維持する。
 
+Check 489 は outOfScope の条番号移行について、24通りの配列順序と9種類の不正入力を検証する。除外の識別内容と条番号の対応を配列の位置に依存させない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
