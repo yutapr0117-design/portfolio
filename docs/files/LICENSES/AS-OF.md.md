@@ -1,7 +1,7 @@
 ---
 file: LICENSES/AS-OF.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-09-05
+last-updated: 2026-11-30
 canonical-ref: LICENSES/FROZEN.md / LICENSES/PEER-REVIEW-WATCH.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -34,6 +34,9 @@ as-of ではなく digest 照合で確かめるべきものである。両者を
 読ませてしまう。
 
 **予測も入れない**（審査期間・承認可能性・現職の次の動き）。
+
+反証条件の gap 行は、旧 3 点とその当時の観測を残し、2026-11-30 の注で現在の提出材料 §B.0 の 4 の組合せへ接続する。
+過去の「未充足」を、新しい判定条件を再確認した結果に数えない。撤回条件 Q20・§E.2 と同じ射程に当てる。
 
 ## Constraints
 
