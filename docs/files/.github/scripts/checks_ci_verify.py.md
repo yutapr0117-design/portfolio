@@ -34,6 +34,8 @@ Check 489 は `clause_ref_lint.py --self-test-declaration` で、版の宣言の
 
 Check 489 は Check 476 の引用除外を実行する 24 対照も持つ。第三者引用の折り返しを除外しつつ、引用外の誤った本数を元の行番号で検出することを本文と mirror の両方で確かめる。
 
+- Check 489 は `correction_unit_selftest_errors()` で実 Check 473b の段落境界を検査し、折り返した是正史を受け入れつつ、別項目の訂正印で現在の言明を通さないことを守る。
+
 - monolith が `_ctx = SimpleNamespace(...)` を組み、**元の実行位置（Check 344 の後・348 の前）**で `checks_ci_verify.run(_ctx)` を呼ぶ（順序保存・連続ブロックゆえ reorder なし）。
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
