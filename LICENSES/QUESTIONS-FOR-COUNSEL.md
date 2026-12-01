@@ -595,10 +595,15 @@ meant to be learned from) is then kept only if copies remain obtainable by other
 does not require that they do. Trial T124 sharpens the line without answering it: §5.2 now also says
 that, *"To the fullest extent the law permits"*, the Dedicator *"authorises the circumvention of any technological measure that is applied at any time
 by or on behalf of the Dedicator to a copy of the Work and restricts access to or use of that copy"*, where the circumvention is effected in a use of the Work that this Dedication permits or purports to permit, and waives any power under a law
-concerning such circumvention to forbid it. A measure on the Dedicator's own server is not applied to a copy,
-so neither the authorisation nor the waiver reaches it, and the question above stays where it was for those
-measures; for a measure applied to a copy, the authorisation is the Dedicator's own act and does not depend on
-how a court reads *"any law concerning the circumvention"* (it is itself given only to the fullest extent the law permits).
+concerning such circumvention to forbid it. A restriction only on access to a server need not be a measure
+applied to a copy. Server involvement alone, however, does not exclude a measure: DRM on a distributed copy
+may contact a server before allowing that copy to run. The second reading of T124 expressly retained that
+overlap (`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.40). The test is whether the measure is applied by or on behalf of
+the Dedicator to a copy and restricts access to or use of that copy, with the stated limit on the use in which
+the circumvention is effected and the final paragraph of §5.2's exclusions. Where those conditions hold,
+the separate authorisation and waiver must be considered as well as §5.2(a)'s covenant; they are given only
+to the fullest extent the law permits. The computer-misuse question remains open for access restrictions
+outside that authorisation and for server access involved in circumventing a measure on a copy.
 
 A sixth question was what *"a use of the Work that this Dedication permits"* means where the permission
 fails. In a jurisdiction where §4 does not take effect, is the use still one the Dedication permits, so
