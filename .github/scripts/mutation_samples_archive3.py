@@ -698,8 +698,8 @@ MUTATIONS_ARCHIVE3 = [
             "手紙で覆った「ライセンスは頼まれていない」型の記述が、現在形の面に再び現れる形。2026-09-29 まで"
             "この Check を狙う mutation は 0 件だった (全件帰属掃引で判明)",
     "file": ROOT / "LICENSES" / "QUESTION-INDEX.md",
-    "find": "`review-responses-meta.md` Q32d; `against.md` #62 |",
-    "replace": "`review-responses-meta.md` Q32d; `against.md` #62 |\n\nThe owner did not commission it.",
+    "find": "[`review-responses-meta.md`](ACD-1.0.review-responses-meta.md) Q32d; [`against.md`](ACD-1.0.against.md) #62 |",
+    "replace": "[`review-responses-meta.md`](ACD-1.0.review-responses-meta.md) Q32d; [`against.md`](ACD-1.0.against.md) #62 |\n\nThe owner did not commission it.",
     "check": CHECK,
 },
     {
