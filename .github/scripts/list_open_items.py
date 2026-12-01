@@ -15,7 +15,8 @@
   6. 合成の文書 (READINGS-SYNTHESIS.md) の §6「本申請の前に残っていること」の番号つきの項目 (2f の合成・読みの側の残り)。
   7. オーナーにしかできない行為の表 (OSI-APPROVAL-PLAN.md・30 の依頼)。
   8. 法律家と実務家への問い (QUESTIONS-FOR-COUNSEL / -PRACTITIONERS の `## N.` の節・どれも未回答)。
-  9. register の行のうち「**合否の状態（日付）**: 無い / まだ」と書いた行 (合否の基準を書いて、まだ満たしていない・30 の依頼)。
+  9. register の「**合否の状態（日付）**」が、無い / まだ / 満たしていない / 未審査と書き出す行。
+     明示された未充足・未審査の一覧で、散文全体の意味や外部の合否を判定しない。
   10. SELF-AUDIT の 🔴 の項で「**1.4 草案で閉じた（…）**」の印の無いもの (「**起草では閉じない**」は起草の外として別の状態)、
      試作の文書の「先に登録する反例」で「**反例の結果**」の段の無いもの (印の語は 1c が決めた・2026-11-16)。
   11. --advisory を付けると、consistency を回して ADVISORY の警告を足す (重い・約 2 分)。
@@ -207,13 +208,57 @@ def legal_uncertainty_items() -> list[tuple[str, str, str, str]]:
     return out
 
 
+def pending_pass_fail_state(value: str) -> bool:
+    """合否欄の明示的な書き出しだけを読む。後ろにある過去の未充足から現在の状態を借りない。
+
+    >>> pending_pass_fail_state('満たしていない（オーナーの段）。')
+    True
+    >>> pending_pass_fail_state('満たしていない。')
+    True
+    >>> pending_pass_fail_state('未審査。')
+    True
+    >>> pending_pass_fail_state(' 未審査')
+    True
+    >>> pending_pass_fail_state('無い。')
+    True
+    >>> pending_pass_fail_state('まだ返答が無い。')
+    True
+    >>> pending_pass_fail_state('まだ満たしていない。')
+    True
+    >>> pending_pass_fail_state('満たした。以前は未審査だった。')
+    False
+    >>> pending_pass_fail_state('在る。以前は無いと記録した。')
+    False
+    >>> pending_pass_fail_state('未審査ではない。')
+    False
+    >>> pending_pass_fail_state('満たしていないわけではない。')
+    False
+    >>> pending_pass_fail_state('無いとは言えない。')
+    False
+    >>> pending_pass_fail_state('まだではない。')
+    False
+    >>> pending_pass_fail_state('過去の記録: 未審査。')
+    False
+    >>> pending_pass_fail_state('未審査の資料もあったが、合否は確認済み。')
+    False
+    >>> pending_pass_fail_state('')
+    False
+    """
+    value = value.lstrip()
+    if re.match(r"(?:満たしていない|未審査)(?=$|[\s。．.、,;；:：（(])", value):
+        return True
+    # 既存の「まだ返答が無い」等は候補に残す。直後に打消しを続けた形は明示ラベルにしない。
+    old = re.match(r"(無い|まだ)(.*)", value, re.S)
+    return bool(old and not re.match(r"(?:わけ|訳|というわけ)?(?:では|じゃ|とは|とも)|ことは", old[2].lstrip()))
+
+
 def pass_fail_items() -> list[tuple[str, str, str, str]]:
     out = []
     for line in against_text(L).splitlines():
         m = re.match(r"^\| (\d+) \|", line)
         if m:
             for d, rest in re.findall(r"\*\*合否の状態（([^）]+)）\*\*[:：]\s*([^|]{0,90})", line):
-                if re.match(r"\s*(無い|まだ)", rest):
+                if pending_pass_fail_state(rest):
                     out.append((f"against #{m.group(1)}", f"合否 {d}", rest.strip()[:110], "30"))
     return out
 
@@ -362,6 +407,11 @@ def main(argv: list[str]) -> int:
     if argv == ["--self-test-legal-sources"]:
         _self_test_legal_sources()
         return 0
+    if argv == ["--self-test-pass-fail"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"self-test: {result.attempted - result.failed} passed; {result.failed} failed")
+        return 1 if result.failed else 0
     advisory = None
     if '--advisory' in argv:
         try:
@@ -374,7 +424,7 @@ def main(argv: list[str]) -> int:
               ("閉じていない errata", errata_items()), ("決着していない B", b_items()),
               ("確定のゲートの満たしていない条件", gate_items()), ("答えていない問い", asof_items()),
               ("合成の文書 §6 の残り（読みの側）", synthesis_items()),
-              ("合否の基準を書いて、まだ満たしていない register の行", pass_fail_items()),
+              ("合否の未充足・未審査が明示された register の行", pass_fail_items()),
               ("オーナーにしかできない行為", owner_items()), ("法律家と実務家への問い（未回答）", question_items()),
               ("法的解釈の台帳で手を打てる行（§18 の法源・② の未着手・③ の行き先なし、§19 の開いている試作）", legal_uncertainty_items()),
               ("閉じた印の無い SELF-AUDIT の 🔴 と、答えの記録の無い先に登録した反例", candidate_items())]
