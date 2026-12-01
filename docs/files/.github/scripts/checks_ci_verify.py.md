@@ -213,6 +213,8 @@ Check 489 は `record_read.py --self-test-dates` の13対照を実行する。�
 
 Check 489 は `prepare_gate_reading.py --argument-self-test` の28対照を呼ぶ。資料生成と条番号更新の実 CLI を合成資料で実行し、未知の安全確認オプションを無視して書き込む退行を防ぐ。正常な3ファイル出力と1対1の条番号更新も確認する。
 
+Check 489 は `_lib_archive_format.py --self-test` の36対照を実行する。HTTP応答だけを差し替えて引用取得/再照合・監視・投稿量比較の実CLI処理を通し、非mboxで正常なcacheとbaselineを置換しないこと、失敗後の再取得、通常/CRLF/各ヘッダ形式の保存を照らす。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 489 の役の自己申告 census**: 架空の通の `--count-self-test` で、同じ通の行の反復を通数へ加算しないこと、全文で役名の行を区別すること、初回・最終月を保つことを確認する。実 corpus や在任の判断は CI に持ち込まない。
