@@ -33,8 +33,9 @@ CLAUDE.md §7 が *「自動監視は CI に入れない（外部フォーラム
     # OSI のサイトの取得物も照合先にする:
     DOSSIER_EXTRA_SOURCES=~/osi-fetch/fetch DOSSIER_ARCHIVE_CACHE=<同上> python3 ...
 
-**cache は古くなる。** 2026-11-07 に cache が 9 月までで、10-14 の発言 2 件が未確認に落ちた。月の途中で取った
-file と、最新の file より後の終わった月は、実行の冒頭に警告で出る。
+**cache は古くなる。** 2026-11-07 に cache が 9 月までで、10-14 の発言 2 件が未確認に落ちた。月の途中の mtime を持つ
+file と、最新の file より後の終わった月は、実行の冒頭に警告で出る。英語の月名と 2 桁の月を同じ年月として読む。
+年月をファイル名から読めない写しも引用には使うが、その鮮度は未評価と明示する。mtime だけでは月の全通の取得を証明しない。
 
 **corpus の置き場所の規約**: 月次アーカイブは `<cache>/*.txt` であれば名前は問わない
 （`discuss-2024-10.txt` でも `license-discuss-2024-October.txt` でもよい）。
@@ -57,7 +58,6 @@ file と、最新の file より後の終わった月は、実行の冒頭に警
 **母数が大きすぎるときは、母数の作り方が間違っている。**
 """
 import argparse
-import calendar
 import collections
 import datetime
 import functools
@@ -490,22 +490,39 @@ def fetch(months, limit=None):
     return got
 
 
+def cache_month(name):
+    """照合が受け付ける名前の年月を読む。任意名・不正な暦日は鮮度未評価のまま残す。"""
+    match = re.fullmatch(r"([a-z-]+?)[-_](\d{4})-(\d{2}|[A-Z][a-z]+)\.txt", name)
+    if not match:
+        return None
+    try:
+        year = int(match[2])
+        month = int(match[3]) if match[3].isdigit() else MONTHS.index(match[3]) + 1
+        datetime.date(year, month, 1)
+        end = datetime.date(year + month // 12, month % 12 + 1, 1)
+    except ValueError:
+        return None
+    group = {'review': 'license-review', 'discuss': 'license-discuss'}.get(match[1], match[1])
+    return group, year, month, end
+
+
 def stale_months():
-    """cache の欠けを返す: その月が終わる前に取得した file と、最新の file より後の終わった月。"""
-    months = {m: i for i, m in enumerate(calendar.month_name) if m}
+    """月末前の mtime・最新の月の遅れ・年月を読めない写しを返す。完全な取得の認定ではない。"""
     today = datetime.date.today()
-    partial, newest = [], {}
+    issues, newest = [], {}
     for path in glob.glob(f"{CACHE}/*.txt"):
-        m = re.search(r"([a-z-]+?)[-_](\d{4})-([A-Z][a-z]+)\.txt$", os.path.basename(path))
-        if m and m.group(3) in months:
-            year, month = int(m.group(2)), months[m.group(3)]
-            end = datetime.date(year + month // 12, month % 12 + 1, 1)
-            if datetime.date.fromtimestamp(os.path.getmtime(path)) < end <= today:
-                partial.append(os.path.basename(path))
-            newest[m.group(1)] = max(newest.get(m.group(1), (0, 0)), (year, month))
+        name = os.path.basename(path)
+        period = cache_month(name)
+        if period is None:
+            issues.append(f"{name} はファイル名から年月を判定できない（鮮度未評価）")
+            continue
+        group, year, month, end = period
+        if datetime.date.fromtimestamp(os.path.getmtime(path)) < end <= today:
+            issues.append(f"{name} は月の終了前の mtime")
+        newest[group] = max(newest.get(group, (0, 0)), (year, month))
     behind = [f"{lst} は {y}-{mo:02d} まで" for lst, (y, mo) in sorted(newest.items())
               if (y, mo) < ((today.year, today.month - 1) if today.month > 1 else (today.year - 1, 12))]
-    return sorted(partial) + behind
+    return sorted(issues) + behind
 
 
 def entry_quotes(root="."):
@@ -1034,8 +1051,9 @@ def main():
     if args.record_entry:
         return record_entry(args.root)
 
-    if stale_months():
-        print(f"⚠ cache に欠けがある: {stale_months()}。その月の発言が未確認に落ちるので足す")
+    freshness = stale_months()
+    if freshness:
+        print(f"⚠ cache の鮮度に確認事項: {freshness}。月と取得時期を確認する")
     quotes = collect_quotes(args.root, named=not args.all_italics, separate_provenance=True)
     blob = load_sources(args.root)
     # 同じ逐語でも出所の版は出現ごとに照らす。別の出現の正常な印で誤った印を隠さない。

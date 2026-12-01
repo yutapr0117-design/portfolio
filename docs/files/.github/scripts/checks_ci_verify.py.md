@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_ci_verify.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
 
@@ -53,6 +53,8 @@ Check 489 は `add_law_snapshot.py --note-self-test` の終了 0 と正の実行
 Check 489 は `record_read.py --self-test` も回す。読了の更新計画が失敗したときの原本不変、成功とdry-runの件数、部分書込の復旧を一時fixtureで確認する。
 
 - Check 489 は `_lib_quotation_faces.py --self-test-source-urls` の終了コードと専用成功表示を照合する。30条件×旧新の実506の60対照と、現行資料の結果一致を検査する。出典のホスト欠落を止め、通常のURL・IPv6・Markdownの表記とローカル写し・CELEX・未読の明示を保つ。検査は通信せず、実資料を書き換えない。
+
+- Check 489 は `_selftest_cache_freshness.py` の 8 対照を実行する。同一保存原文を使う引用 CLI の警告と、引用一致数・入力 bytes / mtime の不変を確認し、外部取得や正式な読了記録の更新は行わない。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
