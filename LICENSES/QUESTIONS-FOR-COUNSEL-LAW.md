@@ -89,8 +89,9 @@ operates not as a rescission but as a breach"*, that *"Such an act cannot rescin
 contract previously granted"*, and that *"the counterparty retains the rights it has received under
 the agreement"*; the opinion uses the definition that a contract is executory if *"performance remains
 due to some extent on both sides"* (`rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt`,
-read through a fetch tool and not a byte copy; its 2026-11-30 provenance correction distinguishes
-the Syllabus extract from the Court's opinion). For rejection, two steps remain: whether a licence
+read through a fetch tool and not a byte copy; another AI, legal-review, the author of PR 5348, notes that
+excerpt [2] of that snapshot — *"Such an act cannot rescind rights that the contract previously granted"* — is in the Syllabus, p. 1, not in the Court's opinion; the snapshot
+is left as received, so that note stands here and not in `rounds/`). For rejection, two steps remain: whether a licence
 that puts no obligation on the licensee is executory at all (our reading is that it is not; the Court
 did not decide a case like this), and which rights would survive breach under applicable
 non-bankruptcy law. The opinion's pp.9–10 expressly leave room for special contract terms or state
@@ -100,6 +101,7 @@ breach; that question remains for counsel in the United States too.
 The opinion's pp.11–12 also distinguish rejection from statutory avoidance powers under §§544–553,
 including §548(a). Those powers require their own conditions; the rejection holding does not make
 an ACD grant immune from them. Whether a particular grant falls within those provisions and satisfies
-their conditions remains unestablished. The official opinion and §548(a)(1) were rechecked in
+their conditions remains unestablished. That AI (legal-review) writes that it read the official opinion,
+pp. 9–12, and §548(a)(1) on 2026-11-30; we have not, and its short extracts are in
 `rounds/2026-11-30-us-tempnology-rejection-avoidance-snapshot.txt`. These domestic questions remain
 alongside other jurisdictions' law and the Chapter 15 balancing in *Jaffé v. Samsung*.

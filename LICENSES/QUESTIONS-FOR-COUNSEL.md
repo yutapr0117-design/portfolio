@@ -790,7 +790,8 @@ E79)? ACD-1.4 does not add such a sentence, for that second reason
 For patents in the United States the gap narrows: the Federal Circuit held that *"a non-exclusive
 patent license is equivalent to a covenant not to sue"* (*TransCore v. Electronic Transaction
 Consultants*, 2009; `rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt`), so the patent
-covenant of §8.6 has a reason to be examined alongside the licences of §8.1 and §8.4.
+covenant of §8.6 has a reason to be examined alongside the licences of §8.1 and §8.4. The case is about patent exhaustion; whether the same line reaches the
+copyright covenants of §5 we have not found.
 *TransCore* decided patent exhaustion, not the covenant's classification under §365(n).
 After *Tempnology*, the further question is which rights survive breach under non-bankruptcy law,
 with avoidance considered separately (`QUESTIONS-FOR-COUNSEL-LAW.md`, "Question 8: the law side").
