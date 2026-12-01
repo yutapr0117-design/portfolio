@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 ## How
 
+特許権だけを保有する提出者と、著作権も保有する提出者を置く。§2.2によるプログラムの複製・再配布と§2.3による特許実施を別々にたどり、どちらの権利が実際に与えられるかを特定する。特許許諾の有用性だけではソフトウェアの配布条件は判断できない。
+
+[ACD-1.5 草案 §1.7](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L94-L98) ／ [ACD-1.5 草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L143-L150) ／ [ACD-1.5 草案 §2.3](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L152-L170) ／ [Open Source Definition](https://opensource.org/osd)
+
 公開アーカイブのローカルの写しから 2026-11-09 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
 
 ## Constraints
