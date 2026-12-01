@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.against.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-28
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / LICENSES/READY-TO-SUBMIT.md / LICENSES/REVIEWERS.md
 ---
 
@@ -36,6 +36,7 @@ review-responses-boilerplate Q26、jurisdictions.md）を指す。
 
 ## Constraints
 
+- #162 の承継の残余は、Covered Rights の放棄が無効な場合だけではない。§1.5 がその範囲から外す特許・人格権と、その承継又は死後行使への約束を区別して本文へ当てる。
 - **ライセンス本文は凍結中**（Check 453）。本書は本文に触れず、欠陥を見つけても報告のみ。
 - 不利な事実を後から**減らさない**。反論できるようになっても行は消さず、status を動かす。
 - 索引（`LICENSES/README.md`）掲載は Check 459 が BLOCKING で強制。

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.1-SELF-AUDIT-2.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-27
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.1-SELF-AUDIT.md / LICENSES/README.md
 ---
 
@@ -21,6 +21,7 @@ canonical-ref: LICENSES/ACD-1.1-SELF-AUDIT.md / LICENSES/README.md
 
 ## Constraints
 
+- §3l の2026-12-01訂正は元の読みを残して、§3 の放棄を特許・人格権へ広げた推論を退ける。移転時点の無改変という事実と、後日の訂正注記を区別する。
 - 本文は切り出しの前と 1 字も変えていない。節番号も動かしていない。
 - 1 冊目に残した移転先の見出しが §3e〜§3m を名乗るので、他の文書の `ACD-1.1-SELF-AUDIT.md` §3x の参照は書き換えずに解決する（Check 471・前例は `ACD-1.1-CHANGELIST.md` の 3e / 3f の見出し）。
 - 移した節の中の `ACD-1.1-SELF-AUDIT.md` は、切り出す前の同じ file を指す。
