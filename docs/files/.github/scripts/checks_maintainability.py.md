@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_maintainability.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-07-23
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol)
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 ## What
 
-`check_repository_consistency.py`（元 15,913 行の中央 registry）から切り出した最初の split module。file-size / maintainability / test-health / check-infra 系の Check を内包し、`run(ctx)` で monolith から呼ばれる。**現在の全 Check（15 個・番号の権威は `# ── N.` section と Check 45）**: 16 / 28 / 29 / 30 / 42 / 52 / 71 / 361 / 362 / 363 / 364 / 365 / 379 / 380 / 385。下記の Phase 履歴は分割トラックでの抽出経緯であり、365（全非 A テキスト ≤1,000 capstone）/ 379-380（mutation-integrity mesh）/ 385（checks_*.py ctx.warnings/errors unpack）は分割後に別 increment で追加した。
+`check_repository_consistency.py`（元 15,913 行の中央 registry）から切り出した最初の split module。file-size / maintainability / test-health / check-infra 系の Check を内包し、`run(ctx)` で monolith から呼ばれる。**現在の全 Check（15 個・番号の権威は `# ── N.` section と Check 45）**: 16 / 28 / 29 / 30 / 42 / 52 / 71 / 361 / 362 / 363 / 364 / 365 / 379 / 380 / 385。下記の Phase 履歴は分割トラックでの抽出経緯であり、365（全非 A テキスト ≤1,000 capstone）/ 379-380（mutation-integrity mesh）/ 385（bare warnings/errors append の字句上の束縛）は分割後に別 increment で追加した。
 
 - **Phase 1（#577）**: Check 361-364（js-leaf BUDGET-DATA 登録 / mutation anchor 解決 / js-leaf 1,000 行上限 / store.js ingestion array-op 安全）。
 - **Phase 2（#579）**: Check 52（file-size budget advisory）+ 71（BUDGET-DATA path existence）を追加（file-size governance cluster を集約）。**非連番 Check の抽出 + 既存 module への join パターン**を確立。
@@ -27,13 +27,18 @@ owner との 2026-07-05 議論タイムで合意した「残存肥大化の解�
 - `_aggregate_check_numbers()`（monolith）が `CHECK_SOURCE_FILES`（本ファイルを含む）を横断し、本 module の docstring inventory（`  361.`..`  364.`）と body の `# ── N.` section header を集約。よって自己整合 Check 45/70/105 の bijection は本ファイルも跨ぐ。
 - section header は `run(ctx)` 内で 4-space インデントされるため、monolith の `_sec_re` を `^\s*#\s*──` へ緩和（leading whitespace 許容）した。
 
+### Check 385: list の名前をそのスコープで読む
+
+`list_binding_errors_385` は実際の bare append を AST で見つけ、各式に一意の参照を入れた一時 AST から `symtable` を作る。ソースは実行しない。Python 自身の記号表で呼出しのスコープを同定し、局所 list・引数・import・module の束縛・closure・nonlocal を区別する。別関数の `ctx` 代入や docstring の見本を束縛に流用せず、同じ行の条件分岐や式内の呼出しも調べる。38 の合成対照を既存の Check 385 に含める。
+
 ## Constraints
 
-- **葉契約に相当（module-global 結合なし）**: 依存は全て `ctx` 経由。`re` のみ module import。`exec` 不使用。
+- **葉契約に相当（module-global 結合なし）**: 依存は全て `ctx` 経由。標準ライブラリの `ast` / `re` / `symtable` を module import。検査対象の `exec` / import は行わない。
 - **自己整合（Check 45/70/105）**: 本 module の docstring inventory と `# ── N.` section は 1 対 1、かつ monolith の docstring/section と合わせて 1..N 連番・check-map・runbook §9 と bijection。
 - **behavior-identical**: 抽出 Check の合否・errors/warnings への寄与は抽出前と同一（同一 list 参照）。
 - **Check 108**: 本 mirror doc（`docs/files/.github/scripts/checks_maintainability.py.md`）が tracked-file bijection を満たす。
 - **Check 10**: `.github/scripts/*.py` syntax 検証対象。
+- **385 の射程**: 名前に字句上の束縛があることまで。制御フロー上その時点で必ず代入済みか、オブジェクトが list か、共有一覧への記録が正しいかは証明しない。
 
 ## Change impact
 
