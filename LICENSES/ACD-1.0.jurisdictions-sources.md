@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-sources.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域ごとの読み・この文書の元) / LICENSES/ACD-1.0.against.md (#170 外から届いた法源)
 ---
 
@@ -196,6 +196,8 @@ directive, or other signal … is to be read as a Reservation"*）**は、まさ
 **⚠ 逆側**: **UrhG 60d 条（`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`）（学術研究のための TDM）には `vorbehalten` の語が無い** ——**opt-out が無い。**
 **ただし、科学研究目的というだけでは同条に入らない（2026-12-01・AI による条文照合）。** [UrhG 60d 条](https://www.gesetze-im-internet.de/urhg/__60d.html) (1) は後続要件に従う許容で、参照する [UrhG 44b 条](https://www.gesetze-im-internet.de/urhg/__44b.html) (2) 第 1 文の適法アクセスも要る。(2) の研究組織は、非商業目的・利益の全額研究再投資・国が認める公益任務のいずれかに該当し、協働する私企業が支配的な影響と研究成果への優先アクセスの両方を持つ組織は除外される。(3) は公開の図書館・博物館などの文化遺産機関と、非商業目的の個人研究者も対象にする。提供・保管等には (4)〜(6) の条件も残る。留保で排除されないことは、これらの要件を不要にしない。**§6 の追加価値が小さくなるのは、その法定の許容範囲に入る利用についてで、研究機関の利用全体でも、研究を名乗る TDM 全体でもない。**
 **日本の 30 条の 4 について出した結論と同じ形である** ——**主張を弱い方へ言い直す。**
+
+**対象著作物の境界（2026-12-01・AI〔ChatGPT〕による一次条文との照合）**: [UrhG 69d 条](https://www.gesetze-im-internet.de/urhg/__69d.html) 6 項は、コンピュータプログラムに 60d 条を適用しないと明示する。4 項は別に、44b 条の TDM について [69c 条](https://www.gesetze-im-internet.de/urhg/__69c.html) 2 号の翻訳・翻案等の行為も認める。[44b 条](https://www.gesetze-im-internet.de/urhg/__44b.html)の適法アクセス・不要になった複製の削除・権利者の留保の条件が消えるわけではない。これは**分析対象がプログラム自体である場合**の区別で、TDM の道具としてプログラムを使うだけの場面を 60d 条から外すという意味ではない。各条の公式掲載本文を直接取得して照合した。研究者の資格の確認とは別の要件であり、ACD の §4・§6 の許諾が有効に働く範囲と、法定例外への依拠も分ける。著者本人や弁護士による追加検討の完了を意味しない。
 
 **⚠ 判決本文（PDF / 全文）は取れていない** ——openjur は人間確認を要求し、
 OLG の press release は *"Eine anonymisierte Volltextfassung der Entscheidung kann angefragt werden"*

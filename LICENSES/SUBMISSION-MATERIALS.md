@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS.md
 audience: オーナー（license-review への提出メールを自分の言葉で書く人）/ 次のセッションの実装者
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.submission.md (提出対象の単一ソース・英語の事実と欄の材料) / LICENSES/ACD-1.0.review-rules.md §1.70・§1.76 (OSI の要件の原典読み) / LICENSES/OSI-APPROVAL-PLAN.md §4 (段取り)
 ---
 
