@@ -109,20 +109,34 @@ notice of that. John Cowan (not a lawyer, by his own account) wrote in the same 
 itself irrevocable: *"All that is, is a promise to yourself, and it's not binding, any more than your
 publishing a promise never to tell a lie is."* (`review-readings-2.md` §1.242). That is the view under
 which §2.2 alone would do nothing, and §2.5 and §3.1 are what the text adds to it.
-In the United States the authorities we have read narrow (i) to one line. Rosen wrote in 2005 that
-licences *"are not contracts until the formalities of contract formation"* are completed, *"Until then
-they are bare licenses."* (`rounds/2005-08-license-discuss-bare-licenses-rosen-assent-observed.txt`);
-§2.3 asks for no acceptance, so on that view the Dedication is a bare licence there. The Ninth Circuit
-tied irrevocability to payment: *"because AMS paid consid-eration, this license is irrevocable"*
+In the United States, revocability of a licence and an estoppel defence to an infringement claim
+are separate questions. Rosen wrote in 2005 that licences *"are not contracts until the formalities of
+contract formation"* are completed, *"Until then they are bare licenses."*
+(`rounds/2005-08-license-discuss-bare-licenses-rosen-assent-observed.txt`); §2.3 asks for no acceptance,
+so on that view the Dedication is a bare licence there. The Ninth Circuit tied irrevocability to
+payment: *"because AMS paid consid-eration, this license is irrevocable"*
 (*Asset Marketing Systems v. Gagnon*, 2008, as the copy hyphenates it;
-`rounds/2026-11-16-us-asset-marketing-v-gagnon-consideration-snapshot.txt`). That leaves promissory
-estoppel, which section 90(1) of the Restatement (Second) of Contracts states as *"A promise which the promisor should
-reasonably expect to induce action or forbearance on the part of the"* promisee or a third person, and
-which does so, binding *"if injustice can be avoided"* only by enforcement
-(`rounds/2026-11-16-us-restatement-90-promissory-estoppel-snapshot.txt`, as quoted by state courts).
-§2.5's *"intending that others rely on it"* speaks to the first element on the face of the text; actual
-reliance and injustice are facts of each case, and Rosen's 2004 view above denies that the doctrine
-reaches a bare licence at all. So the open part is whether section 90 reaches a bare licence, and the facts.
+`rounds/2026-11-16-us-asset-marketing-v-gagnon-consideration-snapshot.txt`).
+
+Promissory estoppel under section 90(1) of the Restatement (Second) of Contracts is one possible
+route: the expected reliance, actual action or forbearance and need to avoid injustice must be
+established (`rounds/2026-11-16-us-restatement-90-promissory-estoppel-snapshot.txt`, as quoted by
+state courts). §2.5's stated purpose addresses expected reliance; it does not establish the other
+facts. Rosen's 2004 remark above concerns that contract doctrine, not every copyright estoppel defence.
+
+A distinct defence succeeded in [*Carson v. Dynegy*, No. 02-41279 (5th Cir., 27 August 2003)](https://www.ca5.uscourts.gov/opinions/pub/02/02-41279-cv0.wpd.pdf),
+read from the court's opinion on 2026-11-30, Part III.A (revocation and estoppel; printed pp. 9–14).
+The court found no consideration and treated
+any supposed nonexclusive licence as revocable and revoked; it did not decide whether that licence
+had been created or its scope. It nevertheless barred the infringement claim by copyright estoppel.
+Its four-part test required the claimant's knowledge of the conduct, intended or reasonably invited
+reliance on the claimant's conduct, the defendant's ignorance of the true facts, and detrimental
+reliance. The result rested on the parties' conduct during an employment relationship, including
+reliance that matured before the owner's objection. It did not make a licence irrevocable, enforce
+an ACD-type promise to the public, or establish protection for a later recipient who had not relied.
+The question for counsel is therefore which estoppel doctrine could protect which ACD recipient,
+on what facts, and with what scope after a purported revocation. It is not exhausted by whether
+Restatement section 90 reaches a bare licence.
 In England and Wales the doctrine is narrower and, on our reading, fits what §2.5 asks of it. The Court of Appeal said
 that promissory estoppel *"cannot alone confer positive rights on the promisee"*, *"(often expressed by
 saying that the doctrine operates as a shield and not as a sword)"* (*Harvey v Dunbar Assets*, 2017, a
