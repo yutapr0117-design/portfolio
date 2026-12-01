@@ -206,7 +206,7 @@ def main() -> int:
     for term, why in TERMS.items():
         found = hits[term]
         print(f"  {term:22} {len(found):3d}  {why}" + (f"  {found}" if verbose and found else ""))
-    print(f"  {'output near patent':22} {len(near_patent_output):3d}  §8.4 (a patent grant reaching models or outputs)"
+    print(f"  {'output near patent':22} {len(near_patent_output):3d}  §8.4 search candidate (output/outputs near the string 'patent'; inspect the grant)"
           + (f"  {near_patent_output}" if verbose and near_patent_output else ""))
     print("\nWords that approved texts also use, sorted by direction (machine-sorted candidates; read the sentences with --verbose):")
     for fam, _rx, clause, dirs in DIRECTED:
