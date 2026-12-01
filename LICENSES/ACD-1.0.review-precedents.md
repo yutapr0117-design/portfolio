@@ -442,11 +442,13 @@ Chestek 氏の擁護は明示的に **US の裁判所**についてのものだ�
 
 ---
 
-## 1.63 名前そのものが審査対象である —— 0BSD の改名スレッド（2018-10・54 通）
+## 1.63 名前そのものも審査対象である —— 0BSD の 2015 年の承認と 2018 年の改名
 
-**我々は「なぜもう 1 つ作るのか」（#84）を 0BSD との比較で何度も論じてきたが、
-0BSD が OSI で経験した唯一の審査は承認ではなく「改名」だった。** そして、その 54 通は
-**ライセンスの名前が実際に議論の対象になる**ことを示している。
+**0BSD には、Free Public License 1.0.0 としての承認審査と、承認後の改名の議論がある。**
+[2015-10-14 の理事会議事録](https://opensource.org/meeting-minutes/minutes20151014)は、本文の審議と
+8 対 0 の承認を記録する（`board-decisions.md` §8.6）。[現在の OSI 掲載ページ](https://opensource.org/license/0bsd)も
+旧名とこの承認日を示す。ここで読んだ 2018 年の改名スレッドの 54 通は、
+**ライセンスの名前も議論の対象になる**ことを示すもので、本文の承認審査が無かったことを意味しない。
 
 ### 何が起きたか
 
@@ -470,9 +472,14 @@ OSI-approved license, post-approval."*）。
 > textually based on any version of the BSD license** — rather, it is an alteration of the ISC
 > license… **I do not think it's OSI's job to help with adoption of particular licenses.**
 
-最終的に rough consensus で改名され、Berkus 氏は棄権した（*"Not going to stand in the way of
-rough consensus… Abstain."*）。手続きの記録として: **Simon Phipps 氏（当時 OSI President）**
-*"the Board will vote on it when consensus emerges and the discussion quiesces."*
+リスト上で Berkus 氏は棄権を表明し（*"Not going to stand in the way of
+rough consensus… Abstain."*）、**Simon Phipps 氏（当時 OSI President）**は
+*"the Board will vote on it when consensus emerges and the discussion quiesces."* と見通しを述べた。
+**最終判断はこの見通しと分ける。** [2018 年秋の理事会議事録](https://opensource.org/meeting-minutes/minutes2018fallf2f)は
+Zero-Clause BSD への改名を 9 対 0、棄権 0 で可決したと記録する。
+[Fontana 氏の 2018-11-14 の結果報告](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2018-November/003831.html)は、
+リストで合意が無かったにもかかわらず理事会が改名したと明記する。
+リスト上の棄権を理事会の棄権や、rough consensus による決定と取り違えない。
 
 ### ACD-1.0 に効く 3 点
 
@@ -486,7 +493,8 @@ rough consensus… Abstain."*）。手続きの記録として: **Simon Phipps �
 
 **(3) 名前を変える余地が構造的に無い。** §16.4 が名前と識別子を「1 つの固定テキストを指す」
 ものとして本文の側から縛り、Check 453 がその本文を pin する。**改名は別の instrument を作ること
-と同じ**である。0BSD は承認**後**に改名できたが、それは前例が無く rough consensus を要した。
+と同じ**である。0BSD は承認**後**に改名できたが、記録された決定主体は理事会であり、
+リストの合意を必須にした例ではない。この事例だけで ACD の本文の名称規定や凍結が変更されるわけではない。
 
 ### 「Commons」と「Dedication」—— 主張ではなく実測（SPDX License List 3.28.0・2026-09-09）
 
