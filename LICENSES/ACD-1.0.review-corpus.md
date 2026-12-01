@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-corpus.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-11-27
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み・§1.45〜§1.66) / LICENSES/ACD-OSI-BOTTLENECKS.md (canonical なボトルネック一覧) / LICENSES/AS-OF.md (外部事実と検証日)
 ---
 
@@ -137,11 +137,11 @@ Accountable Resolver）。**題名の誤認**（Berkeley Artistic）が 1 件。
 
 **そして、この掘削でいちばん効く 1 件が出た。** **"Redundant with More Popular" は承認の
 category である** —— MIT-CMU は *"redundant"* と名指しされたうえで **2024 年に承認されている**。
-**つまり、既存と重複していることは承認の障害ではなく、棚の名前である。**
-これは **#84（Rob Landley 氏「PD 等価は代替可能な唯一の類型で 0BSD がある。なぜもう一つ？」）に
-対する、我々の推論ではない答え**である —— **リスト自身の運用が、重複を理由に落としていない。**
-（**過大に読まない**: 重複が障害でないことと、承認されることは別である。MIT-CMU は
-**既に広く使われている実テキスト**であり、我々は採用 1 件である。）
+**ただし、分類名が存在することは、新規提出に重複の審査が無いことを意味しない。**
+MIT-CMU は既に広く使われていた実テキストであり、ACD の新規提出とは前提が異なる。
+[現行手順](https://opensource.org/licenses/review-process)は新規ライセンスに未充足の gap を求める。
+#84（Rob Landley 氏「PD 等価は代替可能な唯一の類型で 0BSD がある。なぜもう一つ？」）への答えは、
+この分類名で代用せず、ACD 自身の必要性と既存本文との比較で示す。
 
 **同じ Rationale から、手続きについて 2 つ。** **(1)** Berkeley Artistic の理由には
 *"the license submitter **agreed that a revision was advisable** … however, the license submitter

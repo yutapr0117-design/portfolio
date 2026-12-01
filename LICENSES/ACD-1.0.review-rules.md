@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-23
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -47,7 +47,8 @@ corpus は**メーリングリストのアーカイブ全体を測った記録**
 
 1. *"**Approval of a license with the same or similar terms in the past does not bind the OSI**
    to approval of a newly submitted license."* ——**§1.69 で見つけた「MIT-CMU は *redundant* と
-   名指しされて承認された」を、そのままは押せない。** 重複が障害でないことは示すが、
+   名指しされて承認された」を、そのままは押せない。** 既存本文の承認は、新規提出で
+   重複が障害にならないことを示さず、基準 7 の gap の説明も免除しない。
    **過去の承認は次の承認を拘束しない**と明文で述べられている。
 2. *"Members of the license-review list are highly skilled … **Their consensus that a license does
    not ensure software freedom may, in some cases, be the justification for rejecting a license
