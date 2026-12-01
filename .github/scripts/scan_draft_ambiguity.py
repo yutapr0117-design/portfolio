@@ -215,12 +215,21 @@ def this_section_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
 
 def negated_condition_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
     """(r) 条件の句 (Where / If / Unless / To the extent / So far as) の中に否定と or / nor が在るもの。Check 468ab が 0 を保つ
-    (T126 で §14.2 を 0 にした・2026-11-20)。"whether or not" は条件の句に数えない。"""
+    (T126 で §14.2 を 0 にした・2026-11-20)。"whether or not" は条件の句に数えない。
+    cannot も否定として読む。登録済みの §9.2 mutation がこの形を戻す (2026-12-01)。
+
+    >>> negated_condition_hits({'9.2': 'If it cannot be reformed or enforced, it is severed.'})
+    [('9.2', 'If it cannot be reformed or enforced')]
+    >>> negated_condition_hits({'9.2': 'If it cannot be reformed, it is severed.'})
+    []
+    >>> negated_condition_hits({'9.2': 'If it can be reformed or enforced, it is retained.'})
+    []
+    """
     out = []
     for k, v in flat.items():
         for m in re.finditer(r"(?:^|[.;:]\s+|,\s+|\(\w\)\s+)((?:[Ww]here|[Ii]f|[Uu]nless|[Tt]o the extent(?: that)?|[Ss]o far as)\b[^,.;]{0,160}?)(?=,|\.|;)", v):
             c = m.group(1)
-            if re.search(r"\b(?:not|no|neither|never|without)\b", c) and re.search(r"\b(?:or|nor)\b", c):
+            if re.search(r"\b(?:not|no|neither|never|without|cannot)\b", c) and re.search(r"\b(?:or|nor)\b", c):
                 out.append((k, c))
     return out
 
