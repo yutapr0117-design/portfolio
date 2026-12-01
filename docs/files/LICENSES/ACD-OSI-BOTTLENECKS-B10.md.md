@@ -21,6 +21,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ## Constraints
 
+EUPL の人格権を行使する権利の放棄と、ACD の別立ての誓約（1.4 では同意も含む）を同一視しない。人格権への明文の対処という先例は保持し、文言の違いだけで効力差や独自 gap を立証しない。census は ACD-1.0 の比較と測定時点を保持する（2026-12-01・PR 5039 の同根補完）。
+
 - 本文は切り出しの前と 1 字も変えていない。
 - 指し先の段は見出しにしない（parser が番号の所有者と読むため）。
 
