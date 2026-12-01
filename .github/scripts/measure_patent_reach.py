@@ -73,6 +73,9 @@ def verify_sources(meta: dict, rows: list[str]) -> bool:
     指摘・オーナーが渡した)。census の sha256 も照合するので、census と取得物が別の時点のものなら止まる。
     """
     cells = [[c.strip().strip("`") for c in ln.split("|")] for ln in rows]
+    if any(len(c) < 7 for c in cells):
+        print("Incomplete census row: identifier, checksum, patent count, grant and scope are required", file=sys.stderr)
+        return False
     ids = [c[1] for c in cells]
     digests = meta.get("sha256")
     issues = []
