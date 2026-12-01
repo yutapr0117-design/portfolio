@@ -26,6 +26,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 
 ## Constraints
 
+- Check 489 は `measure_quote_drift.py --input-self-test` の終了 0 と正の実行件数も確かめる。空の本文や凍結後の案内を引用0件の結果に変えず、条本文がある正常入力の正規化を保つ対照を実行する。実際の条文・提出物を書き換えない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
