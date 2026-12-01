@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 ---
 
@@ -21,7 +21,7 @@ canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 
 ## Constraints
 
-段は本体から 1 字も変えずに移した。問いを含む段はここへ移さない（本体だけで 10 問が読めることを保つ）。法令と判例は `rounds/` の写しか URL と読んだ深さを同じ段に書く（議題 39・Check 506）。
+段は本体から 1 字も変えずに移した。問いを含む段はここへ移さない（本体だけで 10 問が読めることを保つ）。法令と判例は `rounds/` の写しか URL と読んだ深さを同じ段に書く（議題 39・Check 506）。Kreutzer の段の p.11・p.13 は別の AI が読んだと書く記録で、我々は rounds の抜粋だけを持つ。§4・§5 が献呈を運び §4.4 が読み替えに依らないという比較は残す。
 
 ## Change impact
 
