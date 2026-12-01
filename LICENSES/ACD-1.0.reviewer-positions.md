@@ -695,7 +695,7 @@ Berkus 氏 2020-04-23（MIT-0）: *"if there's nobody using it, we shouldn't app
 | 文 | §8 |
 |---|---|
 | Chestek 氏 2025-02-09 *"a license is granted for any potential infringement, no matter what the theory."* | §8.1 は *"would be infringed by"* で測る。一致 |
-| 同 *"The patent grant in a FOSS license must be for all possible uses of the code."* | §8.1 は作る・使う・売る等の全部を挙げる。一致 |
+| 同 [*"The patent grant in a FOSS license must be for all possible uses of the code."*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-2of6.txt#L183-L184)（問題にされた文言は作成と派生物の作成を扱いながら、ソフトウェアを実行するための許諾が読み取れなかった。ACD でも配布と実行を別々に確認できる） | §8.1 は作る・使う・売る等の全部を挙げる。一致 |
 | Chestek 氏 2025-09-19 *"New infringement is the only kind of patent claims that can be excluded in an open source license."* | §8.1 が外すのは Work の内容に原因が無い侵害だけで、これに当たる。ただし読みの確認が要る |
 | 同 *"withholds the patent license the moment a change is made to the software"* は *"unacceptable"* | §8.1 は派生物へ及ぶ。当たらない |
 | Chestek 氏 2026-02-20 *"The OSI has long disapproved licensees that don't, at least implicitly, grant a patent license"*。譲受人が許諾者のとき問題になると述べる | §1.4 は特許の保有者を含む Dedicator が与える。当たらない |
