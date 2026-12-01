@@ -40,6 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ROUNDS = ROOT / "LICENSES" / "rounds"
 DIV = re.compile(r"^===== (.+?) =====$", re.M)
+NOTE = re.compile(r"^\s*(?:（注）|\(Note\))")
 
 
 def norm(s: str) -> str:
@@ -116,6 +117,23 @@ def article_in_heading(article: str, heading: str) -> bool:
     return re.search(pattern, haystack) is not None
 
 
+def note_line_count(body: str) -> int:
+    r"""最初の条見出しより前も含め、保存する本文全体の明示注記行を数える。
+
+    >>> note_line_count('（注）判決全文ではなく要旨。\n===== Example =====\n"Quoted words."\n')
+    1
+    >>> note_line_count('(Note) Scope.\n（注）取得方法。\n===== Example =====\n"Quoted words."\n')
+    2
+    >>> note_line_count('===== Example =====\n"Quoted words."\n  (Note) Limit.\n')
+    1
+    >>> note_line_count('(Note) Before.\n===== First =====\n（注）内部。\n===== Second =====\n(Note) After.\n')
+    3
+    >>> note_line_count('===== Example =====\n"A quotation mentions (Note) in its sentence."\n')
+    0
+    """
+    return sum(1 for line in body.split("\n") if NOTE.match(line))
+
+
 def verbatim_line_count(part: str) -> int:
     r"""注記以外の、閉じた非空の引用が含む行数。引用符だけを逐語の片と数えない。
 
@@ -140,7 +158,7 @@ def verbatim_line_count(part: str) -> int:
     >>> verbatim_line_count('"First."\n「Second.」')
     2
     """
-    text = "\n".join("" if re.match(r"^\s*(?:（注）|\(Note\))", line) else line for line in part.split("\n"))
+    text = "\n".join("" if NOTE.match(line) else line for line in part.split("\n"))
     lines = set()
     for pattern in (r'"([^"]*)"', r"「([^」]*)」", r"“([^”]*)”"):
         for match in re.finditer(pattern, text):
@@ -275,11 +293,10 @@ def main(argv: list[str]) -> int:
     if missing or extra:
         print(f"STOP: --articles と本文の区切りが合わない —— 挙げたのに区切りが無い: {missing} / 区切りが在るのに挙げていない: {extra}")
         return 1
-    NOTE = re.compile(r"^\s*(?:（注）|\(Note\))")
     parts = DIV.split(body)[2::2]
     quote_lines = [verbatim_line_count(part) for part in parts]
     verb_lines = sum(quote_lines)
-    note_lines = sum(1 for part in parts for ln in part.split("\n") if NOTE.match(ln))
+    note_lines = note_line_count(body)
     empty = [h for h, count in zip(heads, quote_lines) if not count]
     if empty:
         print(f"STOP: 閉じた非空の逐語の片 (「…」か \"…\") が無い区切り: {empty} —— 道具が要約した条は置かず、外したと Form に書く")
@@ -394,4 +411,9 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--note-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"note self-test: {result.attempted - result.failed} passed / {result.attempted}")
+        sys.exit(bool(result.failed))
     sys.exit(main(sys.argv[1:]))

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/rounds/2026-11-19-uk-noel-redding-v-sony-2026-fisher-v-brooker-hl-snapshot.txt
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-19
+last-updated: 2026-12-01
 canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 ---
 
@@ -20,6 +20,8 @@ Noel Redding Estate Ltd v Sony Music Entertainment UK Ltd [2026] EWHC 983 (Ch) �
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
+
+2026-12-01 計数の補足: 原本ヘッダの `0 note lines` は、生成時に最初の条見出しより前を数えなかった値である。保存した本文の冒頭には `（注）` が1行あり、写しの取得方法・範囲を読むときはこの注記も確認する。取得当時のヘッダと本文はそのまま残す。
 
 写しは道具を通ったもので、片と片の間に語が無いとは保証しない。法源は ACD を扱っていない。本文を直さない（`rounds/README.md`）。
 

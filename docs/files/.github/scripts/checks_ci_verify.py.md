@@ -41,6 +41,8 @@ Check 489 は `find_quote_retractions.py --self-test-sources` の一時mbox11対
 
 Check 489 は `verify_dossier_quotations.py --self-test-summaries` の実 CLI 5対照も実行し、逐語不一致を「正しい要約」と報告しないことを確認する。
 
+Check 489 は `add_law_snapshot.py --note-self-test` の終了 0 と正の実行件数も確認する。法源の本文の冒頭・条内の注記を同じ行の規則で数え、注記でない引用を増やさない対照を実行する。実際の法源や取得記録は変更しない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
