@@ -35,7 +35,7 @@ if sys.version_info < (3, 10):
 ROOT = Path(__file__).resolve().parents[2]
 TOKEN = r"\d{1,2}\.\d{1,2}(?:\([a-z]\))?(?![0-9A-Za-z]|\.\d|\()"
 ATOM = r"(?:" + TOKEN + r"|\([a-z]\)(?![0-9A-Za-z(]))"
-REF = re.compile(r"(?P<head>§\s*|[Ss]ections?\s+)(?P<num>\d{1,2}\.\d{1,2})(?P<sub>\([a-z]\))?"
+REF = re.compile(r"(?P<head>§\s*|\b[Ss]ections?\s+)(?P<num>\d{1,2}\.\d{1,2})(?P<sub>\([a-z]\))?"
                  r"(?![0-9A-Za-z]|\.\d|\()(?P<more>(?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|to\b|through\b|〜|～|–|—|及び|および|-|/)"
                  r"\s*(?:§\s*|[Ss]ections?\s+)?" + ATOM + r")+)?")
 FILE_BEFORE = re.compile(r"\.md(?:#[^\s`)]*)?`?\]?\)?\s*$")
@@ -274,6 +274,7 @@ def rewrite_regressions() -> list[str]:
     protected.append("See §2.7 of ACD-1.0.")
     protected.append("§2.7(b)")
     protected.append("Example:\n\n    §2.7")
+    protected.append("See subsections 2.7 in the appendix.")
     bad = [s for s in protected if rewrite(s, cmap)[0] != s]
     for text, expected in [("§2.7 applies.", "§6.1 applies."),
                            ("ACD-1.0 §8.4.\n\n§2.7 applies.", "ACD-1.0 §8.4.\n\n§6.1 applies."),
