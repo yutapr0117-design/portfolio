@@ -141,6 +141,8 @@ def main() -> int:
     if not verify_sources(meta, rows):
         return 2
     if "--express" in sys.argv:
+        print(f"# SPDX licenseListVersion {meta.get('licenseListVersion')} / releaseDate {meta.get('releaseDate')} / "
+              f"fetched {meta.get('fetched_at')} / OSI-approved and not deprecated: {len(rows)}")
         return express(rows)
     beyond = []
     for ln in rows:
