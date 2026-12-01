@@ -303,7 +303,7 @@ are not present."* **この 1 文を落としてはならない。**
 
 **2026-11-15 に足した —— OSD そのものも法律家の手を経ていない（`review-readings-3.md` §1.304）。** 当時の理事 Russell Nelson 氏 2001-09 *"Of course, a big problem with the OSD is that it talks about legal requirements, and yet was not touched by a lawyer before being cast into stone."* **逆側（同じ通）**: 同氏は続けて、大きく書き直すなら法律の経験のある人がすべきだと書いた。法律家の関与が無くてよい、の材料にはならない —— むしろ B1 の不利な側を補う。
 
-**2026-11-15 に足した —— 承認は条項の有効性の意見ではない（`review-readings-6.md` §1.451・portfolio-9b）。** Lawrence Rosen 氏 2002-01-20 *"The OSI board of directors approves licenses if they are consistent with the OSD. The board renders no opinion about the validity or enforceability of specific clauses in specific licenses."* **両面**: B1（法律家の審査が無い）は承認の基準そのものではない、という読みを支える。同時に、承認されても §3 や §4 が各国で有効だとは誰も言わないので、有効性の問いは採用者の法律家に残る（B2 の費用）。
+**2026-11-15 に足した —— 承認は条項の有効性の意見ではない（`review-readings-6.md` §1.451・portfolio-9b）。** Lawrence Rosen 氏 2002-01-20 [*"The OSI board of directors approves licenses if they are consistent with the OSD. The board renders no opinion about the validity or enforceability of specific clauses in specific licenses."*](rounds/2002-01-license-discuss-ncsa-rosen-no-opinion-observed.txt#L39-L41)（メールの件名は NCSA だが、Rosen 氏が冒頭で特定した質問は AbiSource の商標条項についてだった。件名だけで NCSA の商標条項への個別判断とは帰属できない） **両面**: B1（法律家の審査が無い）は承認の基準そのものではない、という読みを支える。同時に、承認されても §3 や §4 が各国で有効だとは誰も言わないので、有効性の問いは採用者の法律家に残る（B2 の費用）。
 
 **2026-11-15 に足した —— 2013 年の承認の規則の 4 項目めに、ACD は出せるものが無い（`review-readings-2.md` §1.246・portfolio-2f）。** Luis Villa 氏が挙げた規則 *"4. Provide results of any legal analysis available"*（"Akshar License 1.0 Final Draft"・2013-05）。ACD に法律家の分析は無い。**逆側**: 規則は「available なら」と書き、無い場合を不承認の理由にはしていない。ただし 2024 年以後の決める側は法律家の目の形跡を探している（上の段）。
 
