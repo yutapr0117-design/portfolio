@@ -120,6 +120,8 @@ Check489は `moved_clauses --command-self-test` の26条件で、動作の混在
 
 - Check 489 は `apply_sites_selftest_errors()` で、件数の同期が全対象の検証を終える前に文書を書き換えないことを、正常・不一致・欠損・範囲外の行で確かめる。
 
+- Check 489 は `_selftest_spdx_xml_syntax.py` で、SPDX XML 名称の属性値、不正構文時の保存前停止、同期判定、凍結5版からの読取生成と既存 XML 2本の bytes を照合する。一時入力以外へ保存しない。
+
 Check 489 は `checks_license_corpus.py --self-test-public-equivalent` の終了コード 0 と専用の成功表示を要求する。16 の宣言／列挙の対照と、現行資料を複写した一時ツリーでの旧判定／修正後の実 476 群 22 対照を実行し、公有等価の宣言数を読み捨てる退行を検出する。元の census・入口・材料・凍結資料には書き込まない。
 
 - Check 489 は提出材料の版の読取りを12対照で検査する。過去の送信・投稿と、現在の主張の `present` などに含まれる部分語を区別する。
