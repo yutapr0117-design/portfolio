@@ -497,6 +497,8 @@ identifier next to other material (errata E90). Would a court find that such a p
 licensed patents, or would the law on declarations of intent, mistake, or agency answer it before the
 text does? The converse matters as much: if carrying a notice never applies it, can a recipient rely on a tag?
 
+For the same patch, consider a submission made by its individual author and one made by an employee whose employer holds the relevant rights. Which record would establish intent to submit, and which would establish authority to dedicate the contribution? Please identify which fact changes the answer under the applicable law.
+
 **An answer would change** whether §2.6 should require an affirmative statement, at a cost to
 projects that accept contributions informally, whether the opt-out needs an addressee, whether adopters
 should be told to keep a signed statement from contributors, and whether the rule on notices needs words
