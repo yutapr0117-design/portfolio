@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-outcomes.md
 audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出そのものの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会議事録の分析) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -481,15 +481,15 @@ Russ Nelson 氏（当時 OSI の license approval committee の委員長）2009-
 （`submission-osd.md` の 10 条逐条と、§3b の反対側）。
 **この一文は、その中心が十分条件ではないことを、理由つきで述べている。**
 
-**我々が答えられるのは「効果を達成するか」の側だけである** ——
-**§10.1 は条件を 1 つも持たないので、「形式的には適合するが効果を達成しない」という
-構造を取りようがない。** **抜け道は条件の中にしか作れず、条件が無いからである。**
+**我々が答える必要があるのは、許諾が実際の自由を支えるかという問いである。**
+§10.1 の無条件性は受領者に追加の負担を課さない根拠にはなるが、許諾する権利や
+Dedicator の権限、ソースの入手、法的効力を代わりに確かめるものではない。
 
 **⚠ だが Nelson 氏が挙げた例は条件の抜け道ではない** ——
 [*"a license which permitted distribution of all the source code you didn't get"*](rounds/2008-12-license-review-tgppl-trademark-rule-observed-4of8.txt#L142-L143) は
 **許諾の形をした空洞**で、**条件ゼロでも作りうる**。
-**ACD-1.0 が空洞でないことは、§4.2 が改変と派生物を許し、§10.1 が条件を付けないことから
-言えるが、それは我々の読みである。**
+**§4.2 の改変・派生物の許諾はこの問いへの根拠だが、それだけで全ての実効性は示せない。**
+§2.7 の権限の限界や OSD 2 のソースに関する問いを含めて評価し、無条件性から結論を先取りしない。
 
 ### そして、ここでも限定状態が語られている
 
