@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-8.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-29
+last-updated: 2026-12-01
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-7.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -81,3 +81,21 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** OSI が提出者に FAQ を求めること。ACD の `FAQ.md` が審査で読まれること。
 
 **反映**: against #124（逆側に Phipps 氏 2015-10-12 —— 本文を変えるに値しない明確化の受け皿としての FAQ・本文の欠陥を直すこととは別、の限りつき —— ドシエ役へ）/ B13（3 人の勧めは 1 つの受け皿で量ではない —— 議題 47 の乙の材料）/ B2（Kuhn 氏 2022-12-23「提出者が FAQ を出さないなら OSI が承認の文書の一部として書くべき」—— 広い共同体に仕えるかの問い）/ errata なし。
+
+## 1.515 新しい提案に理事が最初に当てた物差し ——「派生物が何かは起草者が決められない。決められるのは copyleft の射程」「名前の制限はライセンスに属するか。商標の許諾を含まないとは言える。残りは商標法から従う」「提出の前に FOSS ライセンスの専門家の法的レビューを。我々は法的に健全に使える状態のライセンスだけを受け入れる」（Piana 氏 2026-11-30・個人の資格と明記）（B1・§5.1・§11.1・2026-12-01）
+
+**方法**: 統合の 2026-12-01 03:33 UTC の取得で `license-discuss` の 11 月に新着 4 通が入り、census（`census_decision_statements.py threads`）が未読 1 本（2026-11-28 "[DISCUSS] FL-Copyleft License v1.0 - lightweight copyleft proposal"）を出した。提案（163.com の個人・11-28）、Piana 氏の返信（11-30）、Landley 氏の返信（11-30・決める側ではない）の 3 通を全文で読んだ。Piana 氏の通は `rounds/2026-11-license-discuss-fl-copyleft-piana-personal-capacity-observed.txt` に無改変で置いた。提案者の本文は添付（scrubbed）で、リストには説明だけが載った。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| [*"You cannot decide what a derivative is, you can control if the copyleft scope of the license extends to all or some of them."*](rounds/2026-11-license-discuss-fl-copyleft-piana-personal-capacity-observed.txt#L35-L35) | Carlo Piana 氏 2026-11-30（理事・`license-discuss`・末尾に *"in his personal capacity"* と明記・提案の説明だけに当て、本文は見ていないと断る） | ACD には当たらない向き。ACD は copyleft の射程を持たず、§4.2 は derivative works を**許す**だけで、何が派生物かを定めない |
+| [*"Does this belong in a license? You can surely say that the license does not encompass any express or implicit license over trademarks and the very name of the license. The rest follows from TM laws."*](rounds/2026-11-license-discuss-fl-copyleft-piana-personal-capacity-observed.txt#L56-L56) | 同上 | 有利な向き。ACD-1.4 §5.1 は約束の除外に *"under trademark rights or rights in a name (Section 11.1)"* を置き、§11.1 は商標と名前の権利を献呈の外に置く —— Piana 氏が「言える」とした形。FL-Copyleft の「書面の同意なしに元の名前を使えない」という**条件**の形は取っていない |
+| [*"Maybe some legal review from a FOSS licensing expert would be beneficial at some point, before submission. We only accept licenses that are ready to be used in a legally sound way."*](rounds/2026-11-license-discuss-fl-copyleft-piana-personal-capacity-observed.txt#L91-L91) | 同上 | 不利な向き（B1）。提案者の *"No formal legal counsel review has been performed yet."* への応答。「要件」とは書かず *"Maybe … beneficial"* で、受け入れの条件は *"legally sound"* である |
+
+**ACD への当て。** (1) **B1**: 2026 年の決める側の文で、法的レビューを提出の前に勧めた最も新しいものになる（それまでの最新は B1 の Smith 氏 2026-03-17）。形は勧め（*"Maybe"*）で、B1 が既に持つ Chestek 氏 2024-12-18 *"we do not require review by a lawyer, only recommend it"*（`REVIEWERS-RECORD.md`）と同じ線にある。新しいのは受け入れの条件の言い方 —— *"ready to be used in a legally sound way"* —— で、法律家の有無ではなく本文の状態を物差しにしている。ACD はこの物差しに、errata の全数と `ACD-1.0.against.md` の不利な事実で答えるほかなく、法律家の目が無いこと（B1）はそのまま残る。(2) **§5.1・§11.1**: 名前の制限をライセンスの条件にせず「許諾に含まない」と言う形を、理事が自分から勧めた。ACD-1.4 の形はこれと同じで、§11.1 が商標と名前を献呈の外に置き、§5.1 の約束の除外がそれを受ける。1.5 草案でもこの形は動いていない（CHANGES に §5.1・§11.1 の項は無い）。(3) **派生物の範囲**: ACD は copyleft を持たないので当たらない。ただし「起草者が派生物を定義できない」という物差しは、§1.3 の Work の定義（*"any collection or compilation of these"*）を審査者が読むときにも効きうる —— ACD は Work の**範囲**を定義しているのであって、法の上の派生物を定義してはいない、と答える材料になる。
+
+**逆側。** (1) Piana 氏は末尾に *"in his personal capacity"* と書き、理事会の声ではない。提案の本文も見ていない。(2) 「法的レビュー」の文は提案者の自認（レビュー未実施）への応答で、一般の要件を述べたものではない。*"We only accept"* の主語は OSI だが、そのすぐ前の文は *"Maybe"* で始まる。(3) 商標の文は「ライセンスに属するか？」という問いの形で、FL-Copyleft の条件の形を退けたと確定して読むことはできない。(4) この通は 2026-11-30 の 1 通で、他の決める側（Chestek 氏・Smith 氏・Fontana 氏）はこのスレッドに書いていない（11-30 16:43 の Landley 氏の返信まで）。
+
+**この節が establish しないこと。** OSI が提出の前の法的レビューを要件にしていること。ACD の §5.1・§11.1 の形が審査で有利に働くこと。
+
+**反映**: B1（Piana 氏 2026-11-30「提出の前に FOSS ライセンスの専門家の法的レビューを」「法的に健全に使える状態のライセンスだけを受け入れる」—— 個人の資格・勧めの形・受け入れの条件は本文の状態 —— ドシエ役へ）/ §5.1・§11.1（名前の制限をライセンスの条件にせず許諾に含まないと言う形を理事が勧めた —— 本文役へ・1.5 で動かす理由は無い）/ errata なし。
