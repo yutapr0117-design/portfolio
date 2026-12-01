@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目) / LICENSES/ACD-1.0.gap-measurements.md
 ---
@@ -209,10 +209,10 @@ Reservation と読まないと述べている）。
 **「沈黙が未解決に残すもの」は仮定ではない**、という 1 段だけ強くなる。
 
 **⚠ そして同じ判決が、同じ本数だけ弱める。** 控訴審は **UrhG 60d 条**（学術研究・`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`）でも
-正当化されるとしており、**その法域では研究目的の TDM は留保の有無に関係なく通る**。
-**決着した事件がある唯一の法域で、§6 の追加価値は研究機関に対しては小さい。**
+正当化されるとしている。ただし **科学研究目的だけでは足りず、同条の適法アクセス・受益者資格等の要件を満たす利用が、留保の有無に左右されない**。
+**§6 の追加価値が小さくなるのも、その法定の許容内の利用についてである。** 研究組織の全利用や商用の研究全般へ広げない（2026-12-01・AI の条文照合。適格組織・個人研究者・私企業の影響と優先アクセスの条件は `jurisdictions-sources.md` §9a (8)）。
 **さらに確定していない**（BGH への Revision 許可）——**審査中に覆りうる holding を引くことになる。**
-**そして我々が読んだのは判決ではなく裁判所の press release である**（全文は請求可能・未請求）。
+**当時読んだのは裁判所の press release である**（全文は請求すれば得られると書かれているが、我々は請求していない —— 第三者掲載を読んだこととは別の限界）。2026-12-01 に別の AI（ChatGPT・PR 5885 の作者）が第三者掲載の判決文を読んだと書くところでは、機械可読性は **2021 年後半の利用時点について主張・立証されなかった**という理由で、方式自体は技術を限定していない（PDF 18〜21 頁、再掲 112〜125 段落。出所と本人・弁護士の未確認は `jurisdictions-sources.md` §9a (9)）。自然言語の留保が現在も将来も一律に無効だという根拠には用いない。
 
 ---
 
