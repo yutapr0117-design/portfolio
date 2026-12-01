@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/list_open_items.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.against-2.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-OSI-BOTTLENECKS.md / .github/scripts/prepare_version_freeze.py
 ---
 
@@ -27,6 +27,12 @@ ACD の OSI 承認に向けて「開いている項目」をドシエ全体か�
 終了コード・合否報告・申告件数と末尾 annotation の照合を使い、起動失敗や途中終了を「ADVISORY なし」にしない。
 確認できなければ stderr に STOP を出して exit 2、一覧も出さない。正常に完了した不合格の検査からも、
 末尾の `::warning::` を拾う。`--advisory` を付けなければ検査を起動しない。
+
+warning は `::warning::` の後の最初の `: ` で Check のラベルと本文を分ける。Check 503 の
+`(日付つきの追記・ADVISORY)` や Check 470 の `(問いの引用・ADVISORY)` の中黒を理由に捨てない。
+本文の後続のコロンとラベルの補足を保ち、従来どおり末尾だけの ` (ADVISORY)` は表示から省く。
+完了した報告でも warning の形を読めなければ STOP / exit 2 とし、無警告とは表示しない。
+`--self-test-advisory` の 12 対照を Check 489 が実行する。
 
 ## Constraints
 
