@@ -36,7 +36,7 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 
 ## Constraints
 
-`submission_requirement_count()` は Check 463 の `run()` 内の `_req463` を Python の構文木から導出する。引用符・改行・コメントや説明文字列で件数を変えず、空・重複名・読めない定義を失敗とする。単一のリテラル一覧が対象で、動的な定義を実行して推測しない。22 の合成対照を Check 460(s) が毎回実行する。
+`submission_requirement_count()` は Check 463 の `run()` 内の `_req463` を Python の構文木から導出する。引用符・改行・コメントや説明文字列で件数を変えず、空・重複名・読めない定義を失敗とする。`run()` の単一のリテラル一覧が対象で、入れ子の関数・class の見本を数えない。列挙・`len` 以外への参照の持出しを未対応として拒否し、動的な定義を実行して推測しない。26 の合成対照を Check 460(s) が毎回実行する。
 
 - 一覧の順は #N の順と同じにする（#N の参照の解決は番号で行う）。
 - `startswith("ACD-1.0.against")` で名前を見ている所（472e の除外・`find_quote_retractions.py`）は、2 つ目の file 名がその接頭辞を持つ限りそのまま働く。
