@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
 
@@ -29,6 +29,8 @@ B7（§8.4 の特許射程）/ B10（gap が残っているか）/ B11（SPDX �
 **見積もりは、現物を測るまで自分に都合よく外れる** —— **分割線も例外ではない。**
 
 ## How
+
+B1 の Unlicense 先例は、特定の法的な反対論に専門家の裏付けを求めた発言として読む。非法律家の分析を一律に排除する OSI の基準とは扱わず、ACD の自己分析と独立した法的レビューを区別する。
 
 `## B<n>` の節単位で分割し、**節の順序と中身は動かしていない**（差分を読む人が内容変更と
 取り違えないため）。register 側には分離の事実と分離先へのリンクを置いた。

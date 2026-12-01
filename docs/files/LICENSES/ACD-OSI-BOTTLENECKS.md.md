@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-09
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.errata.md / LICENSES/AS-OF.md / LICENSES/ACD-1.0.objection-map.md
 ---
 
@@ -26,6 +26,8 @@ canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.errata.md / LICENS
 片方だけが更新されて drift する（このリポジトリが繰り返し記録してきた失敗）。
 
 ## How
+
+B1 の Unlicense 先例は、特定の法的な反対論に専門家の裏付けを求めた発言として読む。非法律家の分析を一律に排除する OSI の基準とは扱わず、ACD の自己分析と独立した法的レビューを区別する。
 
 - **2026-09-09 に現物と一次資料から再構築した**（既存の一覧を鵜呑みにしない）
 - **B3 は測定で解消経路を出した** —— 本体 4,574 語のうち gap 部は 23%、machinery 部が 44%。
