@@ -15,7 +15,8 @@ Check 498 (h) は AS-OF の件数を READ-THREADS と THREAD-CANDIDATES から�
     --entry は単一引用符で渡す (二重引用符だと zsh が `…` を command substitution として評価し、消える・2f が踏んだ)。
     --no-thread を付けると (1) を飛ばす (会話を読んだのではなく、通だけを引いたとき・件数は動かない)。--dry-run は書かない。
     --log-only は AS-OF の直近の 1 件を動かさず、LOG にだけ 1 項目を足す (読んだが新しい論点の無い会話をまとめた項目など・
-    件数は直す)。候補の数が変わったら (候補の外の会話を読んだとき)、項目の末尾に「候補は X → Y」を書き足す (2f の依頼)。
+    件数は直す)。候補の数が変わったら、項目の末尾に「候補は X → Y・今回の census による再集計」を書き足す。
+    候補の増減には写しの更新も含まれるので、件数差だけから読了による増加とは決めない。
 """
 from __future__ import annotations
 
@@ -258,9 +259,9 @@ def record_in_tree(o: argparse.Namespace, root: Path, env: dict[str, str]) -> in
     old_n = int(re.search(r"\*\*候補 (\d+) 本", cell.group(0)).group(1))
     entry = o.entry
     if int(n) != old_n:
-        # 候補の外の会話を読むと census は読んだ会話を母数に入れ、N と M が同じだけ増える (K は動かない)。
-        #   2f はそれを直近の文に手で書き足していた (2026-11-15 の依頼) ので、道具が書く
-        entry += f"（候補は {old_n} → {n}・読んだので母数に入った）"
+        # 再取得などによる候補の増減もここへ来る。--no-thread でも変わりうるので、
+        # 件数差だけから、読んだことが母数を増やしたとは推定しない。
+        entry += f"（候補は {old_n} → {n}・今回の census による再集計）"
     recent = old_recent if o.log_only else f"{o.date} に {entry}"
     new_cell = (f"| **未読スレッドの残り** | **{o.date} · {cell.group(2)}** | **候補 {n} 本のうち {read} 本を読んだ。"
                 f"{unread} 本は読んでいない**（直近の 1 件: {recent}）。 **それより前の")
@@ -374,6 +375,75 @@ def selftest_errors() -> list[str]:
     return failures
 
 
+def population_selftest() -> tuple[int, list[str]]:
+    """一時 mbox と実 census/record の経路で、件数差を読了の根拠にしないことを検査する。"""
+    import hashlib
+    import json
+    import os
+    from pathlib import Path
+    import shutil
+    import subprocess
+    import sys
+    import tempfile
+
+    repo=Path(__file__).resolve().parents[2]
+    rows=[]
+    for label,add_thread,log_only,more_candidates in (
+     ('new archive candidate without read',False,False,True),
+     ('new archive candidate log only',False,True,True),
+     ('one read and another new candidate',True,False,True),
+     ('one read and another candidate log only',True,True,True),
+     ('unchanged candidate count',False,True,False),
+    ):
+     with tempfile.TemporaryDirectory(prefix='record-count-cause-') as td:
+      root=Path(td);(root/'LICENSES').mkdir()
+      shutil.copytree(repo/'.github/scripts',root/'.github/scripts',ignore=shutil.ignore_patterns('__pycache__'))
+      (root/'docs/architecture').mkdir(parents=True)
+      shutil.copyfile(repo/'docs/architecture/file-size-budget.md',root/'docs/architecture/file-size-budget.md')
+      for stem in ('READ-THREADS','THREAD-CANDIDATES'):
+       for suffix in ('','-2010'):
+        (root/'LICENSES'/f'{stem}{suffix}.txt').write_text('# synthetic fixture\n')
+      (root/'LICENSES/THREAD-CANDIDATES-2010.txt').write_text('# synthetic fixture\n2026-11-01\tFirst synthetic review\n')
+      cell='| **未読スレッドの残り** | **2026-11-29 · fixture** | **候補 1 本のうち 0 本を読んだ。1 本は読んでいない**（直近の 1 件: 前の記録）。 **それより前の記録** |\n'
+      (root/'LICENSES/AS-OF.md').write_text(cell)
+      (root/'LICENSES/READ-THREADS-LOG.md').write_text('# LOG\n\n')
+      cache=root/'cache';cache.mkdir()
+      text=''
+      for index,subject in enumerate(['First synthetic review']+(['Second synthetic review'] if more_candidates else [])):
+       for offset in (1,2,3):
+        day=index*3+offset
+        text+=(f'From bruce at perens.com  Sun Nov  {day} 00:00:00 2026\n'
+               'From: bruce at perens.com (Bruce Perens)\n'
+               f'Date: Sun, {day:02d} Nov 2026 00:00:00 +0000\n'
+               f'Subject: {subject}\n\n'+'grant patent legal review words '*30+'\n\n')
+      (cache/'license-review-2026-November.txt').write_text(text)
+      subprocess.run(['git','init','-q',td],check=True,capture_output=True)
+      subprocess.run(['git','add','LICENSES'],cwd=root,check=True,capture_output=True)
+      reads=[root/'LICENSES/READ-THREADS.txt',root/'LICENSES/READ-THREADS-2010.txt']
+      before={p.name:p.read_bytes() for p in reads}
+      cmd=[sys.executable,str(root/'.github/scripts/record_read.py'),'--entry','Synthetic scope control','--date','2026-11-30']
+      if add_thread:cmd+=['--start','2026-11-01','--subject','First synthetic review']
+      else:cmd+=['--no-thread']
+      if log_only:cmd+=['--log-only']
+      p=subprocess.run(cmd,cwd=root,env={**os.environ,'DOSSIER_ARCHIVE_CACHE':str(cache)},capture_output=True,text=True,timeout=30)
+      files={name:(root/'LICENSES'/name).read_text() for name in ['AS-OF.md','READ-THREADS-LOG.md']}
+      result={'case':label,'exit':p.returncode,'stdout':p.stdout,'stderr':p.stderr,'files':files,
+              'read_ledger_unchanged':all(path.read_bytes()==before[path.name] for path in reads),
+              'unsupported_cause':any('読んだので母数に入った' in t for t in files.values())}
+      rows.append(result)
+    bad=[]
+    for row in rows:
+     expected_n=1 if row['case']=='unchanged candidate count' else 2
+     expected_read=1 if row['case'].startswith('one read') else 0
+     count_line=f"AS-OF: 候補 {expected_n} 本のうち {expected_read} 本を読んだ。{expected_n-expected_read} 本は読んでいない"
+     text="\n".join(row['files'].values())
+     has_delta=f"候補は 1 → {expected_n}・今回の census による再集計" in text
+     if (row['exit']!=0 or row['unsupported_cause'] or count_line not in row['stdout']
+         or row['read_ledger_unchanged']!=(expected_read==0) or has_delta!=(expected_n!=1)):
+      bad.append(row['case'])
+    return len(rows),bad
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test-target"]:
         sys.exit(target_selftest())
@@ -381,4 +451,8 @@ if __name__ == "__main__":
         errors = selftest_errors()
         print(f"self-test: {10 - len(errors)} passed" + (f"; {errors}" if errors else ""))
         sys.exit(1 if errors else 0)
+    if sys.argv[1:] == ["--self-test-population"]:
+        count, bad = population_selftest()
+        print(f"population self-test: {count - len(bad)}/{count} passed" + (f" {bad}" if bad else ""))
+        sys.exit(1 if bad else 0)
     sys.exit(main(sys.argv[1:]))
