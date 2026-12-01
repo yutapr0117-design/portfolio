@@ -148,6 +148,8 @@ def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tupl
     uniq = list(dict.fromkeys(to))
     if not uniq:
         return "gone", []
+    if m.group("sub") and key not in cmap:
+        return "many", uniq  # The parent mapping does not establish where this paragraph moved.
     if m.group("more"):
         return "many", uniq         # 列 (Sections 5.1 and 5.2) は、番号の間の語ごと組み替わりうる
     return ("one", uniq) if len(uniq) == 1 else ("many", uniq)
@@ -179,6 +181,7 @@ def rewrite_regressions() -> list[str]:
                  "````text\n§2.7\n```\n§8.4", "```text\n§2.7", "`` `§2.7` ``",
                  "See [memo](memo.md) §1.206 and §2.7.", "See `memo.md#part` Sections 1.206 to §2.7.",
                  "See memo.md §1.206, §1.207, and\n§2.7."]
+    protected.append("§2.7(b)")
     bad = [s for s in protected if rewrite(s, cmap)[0] != s]
     for text, expected in [("§2.7 applies.", "§6.1 applies."),
                            ("ACD-1.0 §8.4.\n\n§2.7 applies.", "ACD-1.0 §8.4.\n\n§6.1 applies."),
