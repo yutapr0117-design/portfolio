@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.gap-census.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-25
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-OSI-BOTTLENECKS.md
 ---
 
@@ -24,6 +24,7 @@ gap 論は「既存は X を持たない」という全称の主張で、**比�
 
 - SPDX `license-list-data` の `licenses.json`（版数は本文に記載）で集合を決め、各 text を取得して sha256 を記録
 - 語の出現を正規表現で数え、**0 でない命中はすべて文脈を読んで判定**（誤命中は本文の節に列挙）
+- 補助のデータベース権の節は `non-patent intellectual property` の一致数を**その表現の本数**に限定する。MPL-2.0 §2.1(a) と CDDL-1.0 §2.1(a)・§2.2(a) は別表現の明示許諾の例であり、CAL だけが著作権以外の権利へ届くという全称の結論には使わない。対象・条件はそれぞれの条文で確認する。
 - 特許許諾の有無と範囲は**人が読んで分類**した（判定基準は本文）
 - **本文中の件数は全て表を数えて生成**しており、手で書いていない
 
