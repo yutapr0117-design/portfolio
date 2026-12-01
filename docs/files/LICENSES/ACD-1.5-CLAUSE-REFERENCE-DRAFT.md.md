@@ -21,6 +21,8 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4.clause-reference.md
 
 ## Constraints
 
+§2.3(b) の比較は、学習の有無だけでなく teaches or embodies と extracted の肢にも当てる。1.4 より狭いとする場面をこの要件で特定する。
+
 - 本文が勝つ。齟齬があれば本文に合わせてこの file を直す。
 - 法的効果を確立したものとして書かない。
 
