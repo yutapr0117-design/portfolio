@@ -76,15 +76,22 @@ def asof_sites() -> list[dict]:
     N = THREAD-CANDIDATES の会話の数、M = READ-THREADS の行のうち候補に在る会話 (件名の key と日付の組)、K = N - M。
     safe_merge --reland が AS-OF の行の衝突で main 側を採った後、件数をここで実測へ戻す。アーカイブ無しに再現できる。
     """
-    from census_decision_statements import _list_rows
+    from census_decision_statements import READ_THREADS_SPLIT, candidate_rows, read_rows, split_file_for
+    licenses = ROOT / "LICENSES"
+    for stem in ("THREAD-CANDIDATES", "READ-THREADS"):
+        for start in ("0000", READ_THREADS_SPLIT):
+            path = split_file_for(stem, start, licenses)
+            if not path.is_file():
+                raise ValueError(f"{path.name}: 必須の一覧が無いか通常のfileでない。件数を0とみなして書き換えない")
     asof = ROOT / "LICENSES" / "AS-OF.md"
     text = asof.read_text(encoding="utf-8")
     m = re.search(r"候補 (\d+) 本のうち (\d+) 本を読んだ。(\d+) 本は読んでいない", text)
     if not m:
-        return []
-    from census_decision_statements import candidate_rows, read_rows
-    cand = {(k, d) for k, d, _t in candidate_rows(ROOT / "LICENSES")}
-    read = {(k, d) for k, d, _t in read_rows(ROOT / "LICENSES")} & cand
+        raise ValueError("AS-OF.md: 候補・読了・未読の計数欄を読めない")
+    cand = {(k, d) for k, d, _t in candidate_rows(licenses)}
+    if not cand:
+        raise ValueError("THREAD-CANDIDATES: 候補の母数を1件も読めない。未読0とは判断できない")
+    read = {(k, d) for k, d, _t in read_rows(licenses)} & cand
     vals = (len(cand), len(read), len(cand) - len(read))
     line = text[:m.start()].count("\n") + 1
     return [{"path": asof, "line": line, "abs": True, "start": m.start(i + 1), "end": m.end(i + 1), "old": m.group(i + 1),
@@ -159,8 +166,13 @@ def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
+    try:
+        asof = asof_sites()
+    except (OSError, UnicodeError, ValueError) as exc:
+        print(f"STOP: AS-OF の件数を導出できない: {exc}")
+        return 2
     sites, bad = length_sites(ROOT / "LICENSES", is_against, "all")
-    sites += count_sites(ROOT / "LICENSES") + defects_sites() + reviewers_size_sites() + asof_sites()
+    sites += count_sites(ROOT / "LICENSES") + defects_sites() + reviewers_size_sites() + asof
     if bad:
         print("\n".join(f"ERROR: {b}" for b in bad))
         return 2
@@ -183,5 +195,74 @@ def main(argv: list[str]) -> int:
     return 1 if diff else 0
 
 
+def asof_selftest() -> int:
+    """実 main の計数・書換えを一時資料へ通し、欠落を0として保存しないことを確かめる。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    cases = ("one-unread", "none-read", "all-read", "missing-candidates-old", "missing-candidates-new",
+             "missing-read-old", "missing-read-new", "empty-candidates", "directory", "bad-utf8", "missing-asof", "bad-asof")
+    failures = []
+    for case in cases:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            licenses = root / "LICENSES"
+            licenses.mkdir()
+            files = {"THREAD-CANDIDATES.txt": "2009-01-01\tOlder review subject\n",
+                     "THREAD-CANDIDATES-2010.txt": "2011-01-01\tNewer review subject\n",
+                     "READ-THREADS.txt": "2009-01-01\tOlder review subject\n",
+                     "READ-THREADS-2010.txt": "# no later reading yet\n",
+                     "AS-OF.md": "候補 9 本のうち 9 本を読んだ。0 本は読んでいない\n",
+                     "ACD-1.0.errata.md": "# no unmarked defects in this fixture\n",
+                     "other-count.md": "9\n"}
+            if case == "none-read":
+                files["READ-THREADS.txt"] = "# no earlier reading yet\n"
+            elif case == "all-read":
+                files["READ-THREADS-2010.txt"] = files["THREAD-CANDIDATES-2010.txt"]
+            elif case.startswith("missing-"):
+                del files[{"missing-candidates-old": "THREAD-CANDIDATES.txt",
+                           "missing-candidates-new": "THREAD-CANDIDATES-2010.txt",
+                           "missing-read-old": "READ-THREADS.txt", "missing-read-new": "READ-THREADS-2010.txt",
+                           "missing-asof": "AS-OF.md"}[case]]
+            elif case == "empty-candidates":
+                files["THREAD-CANDIDATES.txt"] = files["THREAD-CANDIDATES-2010.txt"] = "# no candidate rows\n"
+            elif case == "bad-asof":
+                files["AS-OF.md"] = "# count field absent\n"
+            for name, content in files.items():
+                (licenses / name).write_text(content, encoding="utf-8")
+            target = licenses / "THREAD-CANDIDATES-2010.txt"
+            if case == "directory":
+                target.unlink()
+                target.mkdir()
+            elif case == "bad-utf8":
+                target.write_bytes(b"\xff\n")
+            before = {p.name: p.read_bytes() for p in licenses.iterdir() if p.is_file()}
+            # 他の計数だけを小さい対照に置き換える。AS-OF、censusの行取得、apply_sitesは実物を実行する。
+            other = {"path": licenses / "other-count.md", "line": 1, "start": 0, "end": 1, "old": "9", "new": "2", "what": "fixture"}
+            output = io.StringIO()
+            with patch.dict(main.__globals__, ROOT=root, length_sites=lambda *_: ([other], []), count_sites=lambda *_: [],
+                            defects_sites=lambda: [], reviewers_size_sites=lambda: []), \
+                    patch("prepare_version_freeze.errata_closures", return_value=(0, {}, [], {})), contextlib.redirect_stdout(output):
+                code = main(["--apply"])
+            after = {p.name: p.read_bytes() for p in licenses.iterdir() if p.is_file()}
+            valid = case in ("one-unread", "none-read", "all-read")
+            if valid:
+                read = {"one-unread": 1, "none-read": 0, "all-read": 2}[case]
+                expected = {**before, "AS-OF.md": f"候補 2 本のうち {read} 本を読んだ。{2-read} 本は読んでいない\n".encode(),
+                            "other-count.md": b"2\n"}
+                passed = code == 0 and after == expected
+            else:
+                passed = code == 2 and before == after and "STOP:" in output.getvalue()
+            if not passed:
+                failures.append(f"{case}: exit={code}, {output.getvalue()[-200:]}")
+    print(f"AS-OF self-test: {len(cases) - len(failures)} passed / {len(cases)}")
+    for failure in failures:
+        print(failure, file=sys.stderr)
+    return 1 if failures else 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test-asof"]:
+        sys.exit(asof_selftest())
     sys.exit(main(sys.argv[1:]))
