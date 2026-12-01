@@ -88,6 +88,9 @@ def verify_sources(meta: dict, rows: list[str]) -> bool:
     if set(digests) != set(ids):
         issues.append("the census identifiers and the source checksum manifest differ")
     for c in cells:
+        if len(c) <= 5 or c[5] not in {"—", "S1", "S2", "S3"}:
+            issues.append(f"{c[1]}: missing or unrecognised patent scope classification")
+            continue
         lid, recorded = c[1], c[2]
         source = CACHE / f"{lid}.txt"
         if not source.is_file():
