@@ -21,6 +21,8 @@ canonical-ref: LICENSES/ACD-1.0.submission-reference.md / LICENSES/ACD-1.0.submi
 
 ## How
 
+OSD 2 の説明では、source / object の形での頒布を許す効果と、そのための特定の表現を分ける。Smith 氏の個別の懸念を、source form の句を必ず残す公式要件にしない。
+
 - 節番号は動かしていない
 - 切り出し元の同じ位置に**案内見出し**（`### 3b. … → submission-osd.md`）を残したので、
   他文書からの `submission-reference.md §3b` 等の参照は張り替えずに解決する
