@@ -130,7 +130,7 @@ Check 489 は `_lib_draft_markers.py --self-test` の18対照も実行する。�
 
 - Check 489 は `_selftest_spdx_xml_syntax.py` で、SPDX XML 名称の属性値、不正構文時の保存前停止、同期判定、凍結 1.0〜1.4 の生成 bytes を照合する。一時入力以外へ保存しない。
 
-- Check 489 は `sync_stated_counts.py --self-test-asof` で、候補・読了の必須入力が欠けたときにAS-OFや他の件数を0へ書き換えず、正常な0読了・0未読は同期することを毎回確かめる。
+- Check 489 は `sync_stated_counts.py --self-test-inputs` の19対照で、候補・読了・不利な事実・errataの必須入力が欠けたときにAS-OFや他の件数を書き換えず、正常な0読了・0未読や分冊の合計は同期することを毎回確かめる。
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
