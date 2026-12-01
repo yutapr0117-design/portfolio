@@ -516,6 +516,9 @@ def main(argv: list[str]) -> int:
         return 1 if errors else 0
     options = command_arguments(argv)
     if options.pin:
+        if len(argv) != 1:
+            print("--pin takes no other arguments", file=sys.stderr)
+            return 2
         from _lib_gate_pin import repin
         print(repin())
         return 0
