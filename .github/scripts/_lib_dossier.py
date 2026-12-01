@@ -886,6 +886,84 @@ def counted_claim_misses(text: str, pattern: str, expected: int | tuple[int, ...
     return [f"{label}: 申告 {' / '.join(match.groups())} / 実測 {' / '.join(map(str, wanted))}"
             for match in claims if tuple(map(int, match.groups())) != wanted]
 
+
+def submission_requirement_count(source: str) -> tuple[int, list[str]]:
+    """Read the literal requirement registry in run(), without executing source."""
+    import ast
+
+    def named(node):
+        return isinstance(node, ast.Name) and node.id == "_req463"
+
+    try:
+        tree = ast.parse(source)
+        runs = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "run"]
+        if len(runs) != 1:
+            raise ValueError("run() が一意でない")
+        nodes = list(ast.walk(runs[0]))
+        assignments = [n for n in nodes if isinstance(n, ast.Assign) and any(named(t) for t in n.targets)]
+        assignments += [n for n in nodes if isinstance(n, ast.AnnAssign) and named(n.target)]
+        writes = [n for n in nodes if named(n) and isinstance(n.ctx, (ast.Store, ast.Del))]
+        if len(assignments) != 1 or len(writes) != 1:
+            raise ValueError("_req463 の定義が一意でない")
+        assignment = assignments[0]
+        if isinstance(assignment, ast.Assign) and len(assignment.targets) != 1:
+            raise ValueError("_req463 に別名を同時代入している")
+        if not isinstance(assignment.value, ast.List):
+            raise ValueError("_req463 がリテラルの list でない")
+        for node in nodes:
+            if isinstance(node, ast.Attribute) and named(node.value):
+                raise ValueError("_req463 の method/属性による変更は静的に数えない")
+            if isinstance(node, ast.Subscript) and named(node.value) and isinstance(node.ctx, (ast.Store, ast.Del)):
+                raise ValueError("_req463 の要素を定義後に書き換えている")
+        rows = ast.literal_eval(assignment.value)
+        if not rows or any(not isinstance(row, (list, tuple)) or len(row) != 3
+                           or any(not isinstance(value, str) or not value.strip() for value in row) for row in rows):
+            raise ValueError("_req463 は空でない3文字列の項目を一つ以上必要とする")
+        if len({row[0] for row in rows}) != len(rows):
+            raise ValueError("_req463 の項目名が重複している")
+    except (SyntaxError, ValueError, TypeError) as exc:
+        return 0, [f"Check 463 の要求項目を導出できない: {exc}"]
+    return len(rows), []
+
+
+def submission_requirement_selftest_errors() -> list[str]:
+    """Quote style and inert examples cannot change the declared item count."""
+    rows = [("first", "left", "right"), ("second", "left", "right")]
+    head = "def run(ctx):\n    _req463 = "
+    single = head + repr(rows) + "\n"
+    double = single.replace("\x27", "\x22")
+    cases = [
+        ("single-quotes", single, 2),
+        ("double-quotes", double, 2),
+        ("multiline-items", head + "[\n        " + repr(rows[0]) + ",\n        " + repr(rows[1]) + ",\n    ]\n", 2),
+        ("compact-items", double.replace("), (", "),("), 2),
+        ("annotated", single.replace("_req463 =", "_req463: list ="), 2),
+        ("comment-decoy", "# _req463 = [(\"fake\", \"x\", \"y\")]\n" + single, 2),
+        ("string-decoy", "\"\"\"_req463 = [\n(\"fake\", \"x\", \"y\"),\n]\n\"\"\"\n" + single, 2),
+        ("other-function", "def example():\n    _req463 = [(\"fake\", \"x\", \"y\")]\n" + single, 2),
+        ("empty", head + "[]\n", 0),
+        ("missing", "def run(ctx):\n    pass\n", 0),
+        ("missing-run", single.replace("def run", "def example"), 0),
+        ("duplicate-definition", single + "    _req463 = []\n", 0),
+        ("dynamic", head + "build_requirements()\n", 0),
+        ("comprehension", head + "[x for x in rows]\n", 0),
+        ("wrong-arity", head + repr([("first", "left")]) + "\n", 0),
+        ("wrong-type", head + repr([("first", "left", True)]) + "\n", 0),
+        ("blank", head + repr([("first", "left", " ")]) + "\n", 0),
+        ("duplicate-label", head + repr([rows[0], rows[0]]) + "\n", 0),
+        ("augmented", single + "    _req463 += []\n", 0),
+        ("method-mutation", single + "    _req463.append((\"third\", \"x\", \"y\"))\n", 0),
+        ("subscript-mutation", single + "    _req463[0] = (\"third\", \"x\", \"y\")\n", 0),
+        ("syntax", "def run(:\n", 0),
+    ]
+    bad = []
+    for name, text, expected in cases:
+        count, problems = submission_requirement_count(text)
+        if count != expected or bool(problems) != (expected == 0):
+            bad.append(f"要求項目の合成対照 {name}: {count}, {problems}")
+    return bad
+
+
 if __name__ == "__main__":
     import argparse
 
