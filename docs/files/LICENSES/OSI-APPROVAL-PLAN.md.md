@@ -1,7 +1,7 @@
 ---
 file: LICENSES/OSI-APPROVAL-PLAN.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/FROZEN.md / LICENSES/REVISION-PROTOCOL.md
 ---
 
@@ -35,6 +35,8 @@ OSD 10 条・新規ライセンスの基準 8 条・提出要件 12 項目・よ
 
 計画が古くなると、次のセッションが既に済んだ項目を再導出する。
 ボトルネックの状態が変わったら canonical 側を直し、この計画は指す先だけを保つ。
+
+2026-12-01: B1 の依頼と提出の順序は、実施者・対象版・範囲・結果を確認した法的レビューと、リストで論評を得る可能性を分ける。提出だけで B1 が解消するとは扱わず、レビューが無い場合の開示と既存の提出ゲートを維持する。
 
 ## Audience-specific notes
 
