@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-29
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / LICENSES/ACD-1.0.gap-measurements.md (差の測定) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -332,7 +332,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"we do our best to reject licenses that (1) have obvious legal problems, and (2) do not have such an overwhelming community of use that the community itself becomes a legal force."* | Michael Tiemann 氏 2007-04-24（理事会の判断を "we" で述べた） | B1 と B2 が 1 つの文で働く形。却下されるのは、明らかな法的な問題を持ち、かつ使う共同体がそれを補うほど大きくないライセンスである。ACD は (2) を必ず満たす（採用者 1）ので、却下されるかは (1) だけで決まり、(1) を誰も法律家として確かめていない（B1）。#323 として記録した。**逆側**: 「明らかな」問題に限った文で、法的なレビューが無いことそのものを理由にしてはいない。2007 年の一人の発言で、規則の文ではない。翌年の MirOS は、共同体の大きさを問われず OSD への適合で承認へ勧められた（§1.167） |
+| *"we do our best to reject licenses that (1) have obvious legal problems, and (2) do not have such an overwhelming community of use that the community itself becomes a legal force."* | Michael Tiemann 氏 2007-04-24（理事会の判断を "we" で述べた） | B1 と B2 を併記する理由になる。**2026-12-01・説明訂正**: 同氏は二条件が重なる対象を却下する努力を述べ、合否の必要十分条件を列挙していない。ACD で確認している採用は 1 件（B2）で、この共同体の効果を示す証拠は無い。しかし「法的な健全さだけで合否が決まる」ことは、この発言から導けない。法律家のレビューが無い事実（B1）と併記し、他の審査基準の免除には使わない（#323）。[原投稿](https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2007-April/012741.html)と[現行の審査手続](https://opensource.org/licenses/review-process)の承認基準は別に読む。**逆側**: 「明らかな」問題に限った文で、法的なレビューが無いことそのものを理由にしてはいない。2007 年の一人の発言で、規則の文ではない。翌年の MirOS は、共同体の大きさを問われず OSD への適合で承認へ勧められた（§1.167） |
 | *"At one point it was proposed that we really should try to winnow the field to 3-4 licenses, tops--reciprocal, liberal, and one or two others. We did not take such a drastic approach after looking in more detail at the wide range of licenses and communities using those licenses."* | Michael Tiemann 氏 2007-04-24 | 有利な面。理事会は承認済みのライセンスを数本へ絞る案を検討し、採らなかった。Andrew C. Oliver 氏は同じスレッドで、承認の手続きそのものを閉じ、承認済みのものだけをオープンソースと宣言する案を出した。手続きは閉じられず、承認はその後も続いた |
 | *"They want a license that solves a particular legal problem, and for them, I would advise that they follow their attorney's advice, not the advice of the OSI, which has more to do with policy, economics, advocacy, and the like."* | Michael Tiemann 氏 2007-04-24 | 有利な面。人気が判断の軸でない利用者が居ることを、理事会の側が認めた。ACD の gap（B10）は、特定の問題を解くライセンスとして論じる形と合う。**逆側**: 同じ文は、その利用者は自分の弁護士に従え、とも言っている。ACD を選ぶ利用者には弁護士の読みが要り、ACD はそれを持たない（B1） |
 | *"If he can get the numbers up on his license, then we will certainly consider moving his license(s)s to the "Strong Communities" category."* | Russ Nelson 氏 2007-04-22 | 分類は使われ方に従って動く、という約束。承認された後に低い分類に置かれても、そこに固定されない。同じ通で *"We did not consider it practical to recommend licences that are rarely used, however sound their legal drafting may be."* とも書いた。法的な起草の良さは推薦の理由にならない |

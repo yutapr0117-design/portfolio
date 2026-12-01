@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.objection-map.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md / LICENSES/ACD-1.0.against.md / LICENSES/REVIEWERS.md
 ---
 
@@ -27,6 +27,7 @@ canonical-ref: LICENSES/ACD-1.0.review-precedents.md / LICENSES/ACD-1.0.against.
 
 ## Constraints
 
+Tiemann氏の2007年の二条件は、合否の必要十分条件や他の承認基準の免除として使わない。B1の法的レビュー未実施とB2の採用の実態を併記し、原投稿の射程と現在の審査基準を分ける（2026-12-01・説明訂正）。
 - **「当たらない」は我々の読みであって審査者の判断ではない**、と文書自身が明記している
 - **反論は組み合わさる**（長い + 採用 1 件 + 弁護士が読んでいない）。表は個別にしか答えない
 - 網羅ではない。読んだ窓は `PEER-REVIEW-WATCH.md` にある
