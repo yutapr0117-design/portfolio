@@ -151,11 +151,47 @@ def self_test() -> int:
                 any(not re.search(r"^  " + re.escape(term) + rf"\s+{count}\b", out.getvalue(), re.M)
                     for term, count in (expected or {}).items())):
             bad.append(f"corpus measurement: expected {expected}, got rc={code} for {rows!r}")
+    bad.extend(report_regressions())
     for b in bad:
         print("FAIL:", b)
     total = len(_SELF_TEST) + len(corpus_cases)
     print(f"self-test: {total - len(bad)} / {total} direction and corpus checks passed")
     return 1 if bad else 0
+
+
+def report_regressions() -> list[str]:
+    """実ファイルと main() で、再読用の文を先頭1件や200字に縮めないことを確かめる。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    first = "The recipient disclaims reliance on preliminary notes."
+    second = ("The recipient disclaims reliance on "
+              + "the example wording and its repeated explanation " * 6
+              + "except for the final written assurance.")
+    other = "The author intends reliance on the final written assurance."
+    texts = [first, second, other]
+    rendered = {}
+    with tempfile.TemporaryDirectory(prefix="gap-output-controls-") as tmp:
+        (Path(tmp) / "Synthetic.txt").write_text("\n".join(texts), encoding="utf-8")
+        for verbose in (False, True):
+            argv = ["measure_gap_claim.py", "--texts", tmp] + (["--verbose"] if verbose else [])
+            with patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()) as output:
+                code = main()
+            rendered[verbose] = (code, output.getvalue())
+    bad = []
+    detail = rendered[True][1]
+    if not all(text in detail for text in texts):
+        bad.append("verbose output omitted a matching sentence or truncated its qualifier")
+    elif detail.index(first) >= detail.index(second):
+        bad.append("verbose output changed sentence order within one direction")
+    for verbose, (code, output) in rendered.items():
+        if code or not re.search(r"^  rely / reliance\s+1\b", output, re.M) or not re.search(
+                r"^\s+1  disclaims reliance(?:  \[|$)", output, re.M):
+            bad.append(f"verbose={verbose}: sentence count replaced distinct licence count")
+    if any(text in rendered[False][1] for text in texts):
+        bad.append("summary output unexpectedly includes the verbose sentences")
+    return bad
 
 
 def _get(url: str) -> str:
@@ -217,7 +253,7 @@ def main() -> int:
         text = flat.lower()
         for fam, by in directions(flat).items():
             for d, ss in by.items():
-                directed.setdefault(fam, {}).setdefault(d, []).append((lid, ss[0]))
+                directed.setdefault(fam, {}).setdefault(d, []).extend((lid, sent) for sent in ss)
         for term in TERMS:
             if term in text:
                 hits[term].append(lid)
@@ -242,7 +278,7 @@ def main() -> int:
             print(f"      {len({lid for lid, _s in v}):3d}  {d}" + (f"  {sorted({lid for lid, _s in v})}" if verbose and v else ""))
             if verbose:
                 for lid, sent in v:
-                    print(f"           {lid}: {sent[:200]}")
+                    print(f"           {lid}: {sent}")
     if failures:
         print(f"  WARNING: {len(failures)} source failure(s) (unavailable or empty text). A failure is not counted as zero: {failures}")
 
