@@ -1,0 +1,113 @@
+Source: OSI license-discuss public archive, 2026-November.txt
+Retrieved: 2026-12-01 (local copy of the public archive; read 2026-12-01)
+Messages: 1 of 3 in "[DISCUSS] FL-Copyleft License v1.0 - lightweight copyleft proposal" (2026-11-28)
+Senders: Carlo Piana
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From osi-review at piana.eu  Mon Nov 30 15:56:39 2026
+From: osi-review at piana.eu (Carlo Piana)
+Date: Mon, 30 Nov 2026 16:56:39 +0100 (CET)
+Subject: [License-discuss] [DISCUSS] FL-Copyleft License v1.0 -
+ lightweight copyleft proposal
+In-Reply-To: <328efa3c.30c.1a2216503ac.Coremail.13384975337@163.com>
+References: <328efa3c.30c.1a2216503ac.Coremail.13384975337@163.com>
+Message-ID: <114776870.15132254.1796054199197.JavaMail.zimbra@piana.eu>
+
+> Da: "13384975337" <13384975337 at 163.com>
+> A: "license-discuss at lists.opensource.org" <license-discuss at lists.opensource.org>
+> Inviato: Sabato, 28 novembre 2026 10:03:17
+> Oggetto: [License-discuss] [DISCUSS] FL-Copyleft License v1.0 - lightweight
+> copyleft proposal
+
+> Subject: [DISCUSS] FL-Copyleft License v1.0 - lightweight copyleft proposal
+
+[...] 
+
+Not commenting on the license itself (attachments are scrubbed anyway). Just flagging some points that do sound weird from your description alone. 
+
+> This license is not a trivial GPLv3 rebrand. The key differences from GPLv3:
+> 1. Removed anti-tivoization / hardware restriction clauses.
+> 2. Simplified patent provisions; removed patent retaliation clauses.
+> 3. Explicitly clarifies boundary: independent calling/linking software is not
+> derivative,
+
+You mean it is not within the scope of the licensing conditions? You cannot decide what a derivative is, you can control if the copyleft scope of the license extends to all or some of them. 
+
+> adopting a lightweight LGPL-style boundary without the full LGPL library split
+> model.
+> 4. Added cure period: license rights may be reinstated if non-compliance is
+> fixed within 30 days
+> after notice, unlike GPLv3 where violation causes permanent termination.
+
+But GPLv3, unlike v2, has a curation period for first time infringers in Section 8. I think Till Jaeger contributed it. 
+
+> Moreover, your license from a particular copyright holder is reinstated permanently if the copyright holder notifies you of the violation by some reasonable means, this is the first time you have received notice of violation of this License (for any work) from that copyright holder, and you cure the violation prior to 30 days after your receipt of the notice. 
+
+> 5. Explicit source definition: only preferred buildable source qualifies;
+> decompiled/disassembled binaries are rejected.
+
+Not sure I understand what you mean here. Can you please explain? 
+
+> 6. Explicitly permits patch-only distribution alongside original software.
+> 7. Added clear rule: modified versions may not use the original project name
+> without written consent.
+
+Does this belong in a license? You can surely say that the license does not encompass any express or implicit license over trademarks and the very name of the license. The rest follows from TM laws. 
+
+> 8. Added compatibility statement: this license is intentionally incompatible
+> with GPL,
+> to preserve its simplified copyleft rules and lightweight derivative boundary.
+> 9. Removed compatibility clauses for older GPL versions and many legacy edge
+> cases,
+> keeping the text concise.
+
+> Compatibility note:
+> FL-Copyleft v1.0 is NOT compatible with GPLv2 or GPLv3.
+> Code licensed under GPL may not be merged into a FL-Copyleft work.
+> Code under FL-Copyleft may not be relicensed under GPL.
+> Permissively licensed code (MIT, BSD, Apache-2.0) may be incorporated into
+> FL-Copyleft works, provided the permissive copyright notices are preserved.
+
+> Attached:
+> - FL-Copyleft-v1.0.txt
+> - OSD-Checklist.txt
+
+> I affirm this license complies with the Open Source Definition, including OSD 3,
+> 5, 6, 9.
+> The intended gap: existing copyleft licenses (GPL/LGPL) are either heavy with
+> legacy clauses,
+
+Can you please clarify what you mean? The GPL's are incompatible and you can only do GPLv2->v3 if "Or any later version" is on. The reverse is not possible. Maybe I misunderstand bits. 
+
+> or LGPL has complex library/object-code splitting rules. This license provides a
+> simple,
+> tooling-focused copyleft with clear linking boundary and a cure-for-violation
+> window.
+> This license is general-purpose, not limited only to my own compiler project;
+> any software project may adopt it.
+> No formal legal counsel review has been performed yet.
+
+Maybe some legal review from a FOSS licensing expert would be beneficial at some point, before submission. We only accept licenses that are ready to be used in a legally sound way. For instance, you seem to conflate re-licensing and being inbound-outbound compatible as if they were the same thing? 
+
+> I would appreciate feedback on any wording ambiguity, OSD compliance issues,
+> or practical edge cases.
+
+Again, please provide the text which has been scrubbed, so to receive more substantial feedback. 
+
+All the best, 
+
+Carlo (in his personal capacity) 
+
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily
+> those of the Open Source Initiative. Official statements by the Open Source
+> Initiative will be sent from an opensource.org email address.
+
+> License-discuss mailing list
+> License-discuss at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20261130/bf5a931b/attachment.htm>
+
