@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md (§1〜§9・規則はそちらに従う) / LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md (§10〜§14) / LICENSES/ACD-1.4.txt (試作の対象・この file は草案を上書きしない) / LICENSES/ACD-1.4-CHANGELIST.md (採用した変更の記録先)
 ---
 
@@ -552,6 +552,13 @@ Perens 氏の文は 1999〜2024 年にわたり、ドシエの中で最も多く
 | 標準の団体が API の実装を禁じうる条項は承認しないよう強く勧める（2019-01・`review-readings-2.md` §1.249） | 無し | ACD は使用や実装に条件を置かない（§10.1） | 無し |
 | CC0 に特許と商標の許諾を足した「True Zero License」（2024）に、特許の許諾は *"necessarily practiced in the work as issued by the grantor"* に限るべきだとし、*"It is probably going to be parsed in court as a dedication to the public domain rather than a contract. There is thus some question of how binding the terms could be on the grantor."*（2024-04-06・`ACD-1.0.review-corpus.md` §1.79） | §8.1・§8.4・§3〜§5・§2.5 | §8.1 は *"caused by subject matter contained in the Work as made available by the Dedicator"* で同じ種類の限定を持つ（§8.4 はモデルのために意図して外す・#305）。拘束の疑いには、献呈（§3）・許諾（§4・§8）・不行使の約束（§5）の 3 つの足場と §2.5 の禁反言で答える（review-corpus §1.79 の読み） | ACD の型に最も近い先例で、同じ人の目では「献呈の中の約束は許諾者を拘束するか」がまず突かれる。答えが効くかは法律家への問い（`QUESTIONS-FOR-COUNSEL.md` の問 (i)）のまま |
 | *"As far as I am aware, where the previous OSI board has worst "screwed up" has been in accepting crayon licenses that can be harmful to the community"*、*"The OSD would not, on its own, have stopped this regardless of the literal-ness of the reading."*（2018-12-13・`rounds/2018-12-license-discuss-decision-process-perens-crayon-ofl-observed.txt`） | 全体（B1） | 入口が法律家の不在を先に言い切る | Perens 氏にとって法律家の手を経ない文書は、OSD の適合と別に承認の失敗の種類で、B1 は OSD の逐条では答えられない |
+
+**2026-12-01 の説明注（上の True Zero の行）**: この歴史的な表が §8.1 を「同じ種類の限定」とした読みを訂正する。
+*caused by subject matter contained in the Work* は侵害と Work 内の主題との因果を問う語で、
+*necessarily practiced* と同じ範囲の限定を置いたことにはならない。作品外の要素との組合せや
+§8.4 の対象は別に検討する必要がある（`ACD-1.0.review-corpus.md` §1.79 の 2026-11-08 訂正）。
+したがって、Perens 氏の受入れ条件に合致したという根拠にこの同一視を使わない。
+表と以下の結果は当時の試作の記録として残し、この注を新たな読みの合否や本文の修正の記録とはしない。
 
 **結果**: 条を変える指摘は 0 件。Perens 氏の目で突かれるのは、本文の語ではなく、B1（法律家の不在）と B10（既存と重複しないか）と B2（採用）で、どれも register の側の問いである。本文に向く基準（使う人の負担、著作権の拡張、サイトに依らない効力、本文の不変、特許の除外）は、1.4 草案がそれぞれ §2.3・§10.1、§2.7・§6.4、§16.2、§16.4、§8 で既に満たしている。
 
