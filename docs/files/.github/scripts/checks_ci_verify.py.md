@@ -109,6 +109,8 @@ Check489は `moved_clauses --command-self-test` の26条件で、動作の混在
 - Check 489 は `_selftest_revision_draft.py` の23条件を実行する。一時 Git の過去/現在の草案、tag/branch、曖昧な過去、明示path、台帳のrevisionを実CLIで比べ、現在の草案名を過去の入力に混ぜる退行を止める。実際の読みや台帳の更新は行わない。
 
 - Check 489 は `apply_sites_selftest_errors()` で、件数の同期が全対象の検証を終える前に文書を書き換えないことを、正常・不一致・欠損・範囲外の行で確かめる。
+
+Check 489 は `checks_license_corpus.py --self-test-public-equivalent` の終了コード 0 と専用の成功表示を要求する。16 の宣言／列挙の対照と、現行資料を複写した一時ツリーでの旧判定／修正後の実 476 群 22 対照を実行し、公有等価の宣言数を読み捨てる退行を検出する。元の census・入口・材料・凍結資料には書き込まない。
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
