@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-16
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -20,6 +20,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 **手当てがあることと、それが有効であることは別**であり、本書は前者しか主張しない。
 
 ## How ―― 断定しないための設計
+
+- §6a の公貸権は Directive 2006/115/EC 第 6 条 1・2 項の報酬と、3 項の特定カテゴリーの施設への支払免除を一緒に示す。第 5 条の賃貸報酬の放棄不能を公貸へそのまま移さず、ACD の適用と国内法の施設免除を分ける（2026-11-30 照合）。
 
 **この文書は最も捏造の危険が高い。** `review-responses-meta.md` Q10 は「confidently invented doctrine（自信ありげに捏造された法理）」を機械起草の特徴的失敗として挙げており、法域別の議論はまさにその温床である。そこで:
 
