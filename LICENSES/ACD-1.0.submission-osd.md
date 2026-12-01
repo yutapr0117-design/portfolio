@@ -249,7 +249,7 @@ definition.
 10 August 2023: *"the OSI is not in the practice of approving licenses that are not
 software-specific. ... Sometimes an OSI license will **cross over into data or hardware when tied
 to software**, but not a license altogether unrelated to software."* Carlo Piana, 5 July 2023:
-*"In general, all the licenses should be rejected for not being (Open Source) software licenses."*
+[*"In general, all the licenses should be rejected for not being (Open Source) software licenses."*](rounds/2023-02-license-review-mulanowl-open-works-observed-2of11.txt#L698-L698)（Piana 氏は結論を暫定的と断り、特許除外への指摘は BY と BY-SA の二版に、ソフトウェア向けかという指摘は全版に向けた）
 Josh Berkus, 1 March 2023: *"OSI has not previously approved content licenses ... it would be an
 organizational policy change and therefore not a routine license approval."*
 
