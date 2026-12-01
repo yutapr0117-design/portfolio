@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-2.md` §1.242 の一次資料として置く。§2.2 と B12（Steward・承継）に当たる。
 
+Cowan 氏の仮定には、著作権を法人に移し、その定款で権限を制約するという二つの前提がある。ACD の本文の管理者が交代するだけの場面と、作品の権利自体が承継される場面を混同しないための比較になる。 [公開記録の該当発言](../../../../LICENSES/rounds/2003-05-license-discuss-language-question-cowan-corporation-observed.txt#L29-L31) · [ACD-1.4 §2.8](../../../../LICENSES/ACD-1.4.txt#L190)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-15 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
