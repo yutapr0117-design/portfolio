@@ -77,3 +77,6 @@ EFFECT-DIFFの `commit` は当該版の `LICENSES/ACD-N.M-DRAFT.txt` を読み�
 
 - `.github/scripts/make_redline.py`（凍結した版どうしの語の差。述べ直した版をまたぐ差は止まる）
 - `LICENSES/CLAUSE-MAP-1.4-1.5.tsv`（条がどこへ動いたか）
+
+条は単独行の `END OF TERMS` より前だけから切り出す。後書きに同じ番号や新しい番号の例があっても本文の変更には数えない。
+Check 489 が6つの境界対照を回し、条中の終端語・折返し・通常の複数条を保持する。

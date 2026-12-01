@@ -856,6 +856,8 @@ def run(ctx):
     import probe_scope as _scope489
     if _doctest489.testmod(_scope489).failed:
         _bad489.append("probe_scope: 実在 module と無効な絞込みの対照が失敗")
+    from moved_clauses import clause_boundary_errors
+    _bad489.extend("clause boundaries: " + _e for _e in clause_boundary_errors())
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),
