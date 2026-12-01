@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/census_board_self_identification.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-27
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt
 ---
 
@@ -20,6 +20,8 @@ canonical-ref: .github/scripts/census_decision_statements.py / LICENSES/rounds/2
 `DOSSIER_ARCHIVE_CACHE=<dir> python3 .github/scripts/census_board_self_identification.py [<名の正規表現>]`
 
 ## Constraints
+
+月次の通の境界は `_lib_mbox_envelope.ENVELOPE` の形を使う。通常アドレスと Mailman の `at` 形式が混在しても、後続の通の役の文を先行する差出人へまとめない。従来の区切り直前のLFを除く動作を保ち、末尾12行の署名帯の分け方は変えない。CIで照らすのは合成の通の境界で、実在の役の件数や在任を判定する検査ではない。
 
 - **在任の下限の根拠だけ。否定の根拠にしない**（名乗らない月も在任でありうる）。署名は自己申告で正式な記録ではない。
 - body の行の多くは理事会への言及で、自己申告ではない。読んで選ぶ。

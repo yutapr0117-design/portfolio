@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/add_round.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/sync_stated_counts.py (ドシエの語数・件数を書き直す)
 ---
 
@@ -53,6 +53,8 @@ python3 .github/scripts/add_round.py --list license-review --month 2025-February
 ```
 
 ## Constraints
+
+通の封筒行は `_lib_mbox_envelope.ENVELOPE` で照らし、通常アドレスと Mailman の `at` 形式、混在・時差・水平空白・CRLFで選択対象が欠けないようにする。これは境界を見つけるだけで、選ぶ件名・差出人・日付・本文の条件や保存bytesを正規化しない。`read_messages` が返す各通は元のbyte列と照合する。
 
 - 通は丸ごと置く（`kept whole`）。引用も末尾の空白も切り詰めない。選んだ通の byte 列をそのまま連ねて保存する。既存の受領文は書き換えない（2026-11-15 の時点で、既存 61 件の約半数は末尾の長い引用を切り詰めて置いていた。道具が置く通と形が違うのはそのため）。
 - 置く先が既に在れば止まる。上書きしない。

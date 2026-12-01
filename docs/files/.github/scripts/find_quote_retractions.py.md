@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/find_quote_retractions.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-06
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/verify_dossier_quotations.py (引用の集め方と正規化を共有する) / LICENSES/AUDIT-LEDGER.md (手で回す道具の結果の置き場)
 ---
 
@@ -26,6 +26,8 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/find_quote_ret
 月次アーカイブが要る。無ければ `verify_dossier_quotations.py --fetch` で同じ場所へ取る。
 
 ## Constraints
+
+月次の通の境界は `_lib_mbox_envelope.ENVELOPE` を使う。通常アドレスと Mailman の `at` 形式、時差・水平空白・CRLFの違いで、引用元の通や後続の撤回候補を落とさない。語による候補抽出・差出人と期間の判定は従来のままで、撤回の有無を証明するものではない。
 
 - **Check ではない。** アーカイブの取得が要るので CI に入れない。
 - **出すのは候補である。** 撤回かどうかは人が読んで決める（"correct me if I am wrong" のような言い回しも拾う）。

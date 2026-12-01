@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_dossier_quotations.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/AUDIT-LEDGER.md (結果の台帳) / LICENSES/rounds/README.md (一次資料の保存規約)
 ---
 
@@ -45,6 +45,8 @@ python3 .github/scripts/verify_dossier_quotations.py --fetch   # 不足月を導
 - **`--rounds [FILE ...]`（2026-11-11）**: `LICENSES/rounds/` の各通（mbox の From 行で分けた 1 通ずつ）が、アーカイブの写しに逐語で在るかを当てる。通ごとに「全文 / 切った / 一致しない」を数え、切った通のうち直後のアーカイブが引用の始まり（`On … wrote` / `X wrote:` / `-----Original Message-----` / `>` / Outlook の区切り）でないものは、ヘッダが述べる切り方かを人が読めるよう、続きの 45 字を出す。私信の stub とサイトの取得物は当てない。新しい rounds を足した PR は、その file を引数に渡せば数秒で当たる（2026-11-11 の全数: 520 通・全文 456・切った 64・一致しない 0）
 
 ## Constraints
+
+`--rounds` の保存済み通も `_lib_mbox_envelope.ENVELOPE` で分け、通常アドレス・Mailman形式・時差・水平空白・CRLFの違いで複数通を一通へ畳まない。一致した範囲の直後も同じ封筒の形で確かめる。引用元の真正性・完全性や取得範囲の全数を、この形から証明しない。
 
 - `paragraph_quotes(..., positions=True)` は引用の開始位置を保持する。履歴の帰属を照合する側は、同文の最初の出現を `find` して日付・版を取り違えない。
 
