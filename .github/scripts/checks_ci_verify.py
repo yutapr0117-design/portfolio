@@ -542,6 +542,7 @@ def run(ctx):
         (["make_redline.py", "--self-test-duplicates"], r"self-test: 24/24 duplicate part checks passed"),
         (["moved_clauses.py", "--self-test"], r"self-test: 11 passed"),
         (["make_redline.py", "--input-hash-self-test"], r"input-hash-self-test: 20/20 passed"),
+        (["clause_ref_lint.py", "--reference-self-test"], r"reference-self-test: [1-9]\d* passed, 0 failed"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["_selftest_signed_quotes.py"], r"signed quotes self-test: 17 / 17 passed"),
         (["_selftest_private_hash_compat.py"], r"private hash compatibility self-test: 18 / 18 passed"),
