@@ -689,12 +689,7 @@ of copyright** or words of the same purport **that such person knows to be false
 > structure of that kind**: there is no condition (§10.1) and no termination (§10.4), so there
 > is no position for anyone to hold that another does not.
 >
-> **What I will not offer as an argument.** That every approved licence carries the same
-> disclaimers is true and I do not rely on it. "Everyone does it" is the form of argument this
-> dossier refuses elsewhere, and a reviewer is entitled to ask whether a licence that gives up
-> everything else should also give up the warranty disclaimer. **My answer is that a disclaimer
-> of warranty is not an allocation of the rights being granted; it is a statement that nothing is
-> promised about them, and a recipient who is promised nothing has lost nothing they were given.**
+> **What I will not offer as an argument.** Section 13.2 disclaims warranties about title, third-party infringement and effectiveness. Those matters can affect the recipient’s practical risk even where the grant is broad. This comparison therefore turns on the particular assurance disclaimed and the protection the recipient would otherwise have.
 > If the Committee reads the requirement more widely, I would rather be told than guess.
 
 **日本語（要旨）**: **非対称は実在し、それを先に自分で言う。** §13 / §14 は Dedicator の側にしか
