@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/FAQ.md / LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B2)
 ---
 

@@ -627,7 +627,8 @@ overlap (`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.40). The test is whether the meas
 the Dedicator to a copy and restricts access to or use of that copy, with the stated limit on the use in which
 the circumvention is effected and the final paragraph of §5.2's exclusions. Where those conditions hold,
 the separate authorisation and waiver must be considered as well as §5.2(a)'s covenant; they are given only
-to the fullest extent the law permits. The computer-misuse question remains open for access restrictions
+to the fullest extent the law permits, and for a measure applied to a copy, the authorisation is the Dedicator's own act and does not depend on
+how a court reads *"any law concerning the circumvention"* (it is itself given only to the fullest extent the law permits). The computer-misuse question remains open for access restrictions
 outside that authorisation and for server access involved in circumventing a measure on a copy.
 
 A sixth question was what *"a use of the Work that this Dedication permits"* means where the permission
