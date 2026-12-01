@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-6.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 ---
 
@@ -33,6 +33,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md
 ## Change impact
 
 - 節を足しても他の文書の数は動かない。読了の数（AS-OF・READ-THREADS）は `record_read.py` が直す。
+- §1.455 は、同じ通にある FAQ 計画と前文への懸念を併読する。前文を避ける見解から、外部解説一般を避けたとは導かない（2026-12-01 訂正）。
 
 ## Audience-specific notes
 
