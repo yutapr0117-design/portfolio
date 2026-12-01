@@ -548,7 +548,7 @@ and updating it **requires approval from the project manager**"* として**も�
 
 | 時期 | 手順の語 | 誰の文か |
 | :-- | :-- | :-- |
-| 2004-02 | *"the analysis required in step three of the license approval process"* | 提出を考えていた Ann W. Harrison 氏 |
+| 2004-02 | [*"the analysis required in step three of the license approval process"*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-1of5.txt#L259-L260)（Harrison 氏は法律家に分析を頼む前に、同等の承認済みライセンスがあるかを尋ねた。ここでの依頼予定は提出を検討した当人の計画である） | 提出を考えていた Ann W. Harrison 氏 |
 | 2007-07 | *"Create a legal analysis of the license as it complies with the terms of the Open Source Definition. Each paragraph of the license should be followed by an explanation of how the paragraph interacts with each numbered term of the Open Source Definition. The analysis should come from a licensed practitioner of the law in your country."* | Jean-Marc Lienher 氏が `opensource.org/approval` から引いた。同じ月に Luis Villa 氏は、2 つの手順ページが *"radically different documents"* だと尋ねている |
 | 2007-10 | *"the legal analysis required by step 3"* | Donovan Hawkins 氏 |
 | 2007-12-12 | *"the license approval process has been dramatically revised"* | Ernest Prabhakar 氏（OSI Board Observer） |
