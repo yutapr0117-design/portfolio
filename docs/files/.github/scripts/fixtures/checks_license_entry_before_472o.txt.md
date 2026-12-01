@@ -26,3 +26,8 @@ Check 472o の時制判定を比較するための旧 consumer。#5949 commit `e
 ## Change impact
 
 旧 consumer の履歴はそのまま保つ。別の旧版を比較したい場合は出典 commit と blob SHA、対照の期待値を明示して見直す。現在の root 修正は `checks_license_entry.py` 側へ行う。
+
+## Audience-specific notes
+
+- **実装者**: 固定した旧 fixture を現行の Check 登録へ加えない。機能の修正は現行 module に行う。
+- **監査者**: 出典 commit と Git blob SHA、旧新の対照結果、正式な提出資料へ書き込まないことを確認する。
