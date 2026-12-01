@@ -47,17 +47,17 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"For better or worse, the GPL is a document copyrighted by the Free Software Foundation and they have not granted permission to make derivative works."*、*"Please either use the GPL as written, adopt another approved license, or write your own license (which we will be glad to consider for approval)."* | Russell Nelson 氏 2001-11-07（"CMGPL licence"） | **有利な面（§16.4）。** ライセンスの本文を著作物として扱い、改変して同じ名で出すことを退けた。ACD の §16.4 はこの規律を本文に書いている |
+| *"For better or worse, the GPL is a document copyrighted by the Free Software Foundation and they have not granted permission to make derivative works."*、*"Please either use the GPL as written, adopt another approved license, or write your own license (which we will be glad to consider for approval)."* | Russell Nelson 氏 2001-11-07（["CMGPL licence"](https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2001-November/004377.html)） | **本文の改変許諾の問題（§16.4 との相違）。** この通は GPL 文書の派生物を作る許諾が無いと述べており、「同じ名で出すことだけ」を退けたものではない。ACD §16.4 の名称・識別子の制限と同じ条件だとは読めない |
 | *"take the major licenses (GPL, Artistic, BSD, MPL, APSL) and genericize them - abstract all the project-specific or company-specific information into the equivalent of a header file, and allow that header file to be tweaked per-project while the licenses themselves would be entirely static and devoid of any branding."* | Brian Behlendorf 氏 1999-04-14（当時の理事・"Get ready...."） | **有利な面（B6・§16.3）。** 名前と固有名詞を抜いた不変の型板を求めた。ACD は本文に固有名詞を持たず、§16.3 で誰でも 1 語も変えずに当てられる |
 | *"We've already said that changing names on a license doesn't affect OSD conformance"*、*"Patches provided in "diff" format against other OSI-approved licenses are always appreciated."* | Behlendorf 氏 2000-09-11（"License List -- as of 9-11-00"） | **手順の材料。** 承認済みとの差分での提出を歓迎した —— 2026 年の Sado 氏の「redline か innovations only の抜粋」（`against.md` #325）の 26 年前の形 |
 
-**読み。** 本文を名前の付いた不変の文書として扱い、改変は別の名前で出す、という規律（§16.4）と、名前を抜いた型板（§16.3）は、どちらも最初の数年の決める側の言葉に在った。
+**読み。** GPL 本文を改変する許諾の有無と、他のプロジェクトにも適用できる型板への整理は、別の問いとして最初の数年に論じられた。Nelson 氏の通から「改名すれば足りる」という規則は出ない。現在の [FSF の FAQ](https://www.gnu.org/licenses/gpl-faq.html#ModifyGPL)も、GPL の語を別のライセンスで使う際に別名、前文の除外、末尾の使用手順の書換えを求め、前文を使うなら別途許可を求めている。ACD §16.4 との比較は `submission-osd.md` §3b-i のとおり、同一の条件の先例ではなく相違を持つ類例として行う。
 
 **逆側。** Behlendorf 氏の型板の提案は承認済みのライセンスを整理する案で、新しいライセンスの承認の基準ではない。Nelson 氏の文は FSF との関係で述べたもので、名前の保護一般の規則としては述べていない。
 
 **この節が establish しないこと。** 型板の提案がその後に実行されたかは扱わない。
 
-**反映**: B6（`ACD-OSI-BOTTLENECKS.md` の B6 の節・名前を持つ本文の規律と型板・差分での提出）。
+**反映**: B6（`ACD-OSI-BOTTLENECKS.md` の B6 の節・本文の改変許諾と名称の制限の区別、型板と差分での提出）。
 
 ## 1.303 帰属を外せることは、当時の理事にとって「悪いこと」だった（§10.2 の費用）（2026-11-15）
 
