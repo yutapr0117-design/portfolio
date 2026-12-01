@@ -150,7 +150,7 @@ def spans_to_skip(line: str) -> list[tuple[int, int]]:
     spans, start = list(fences), 0
     spans.extend(m.span() for m in re.finditer(r"(?:\A|\n[ \t]*\n)(?:(?: {4}|\t)[^\n]*(?:\n|$))+", line))
     spans.extend(m.span(1) for m in re.finditer(r"\]\(([^()\s]+)\)", line))
-    inline = re.compile(r'\*"[^"]*"\*|(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|"[^"]*"|“[^”]*”')
+    inline = re.compile(r'\*"[^"]*"\*|(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|"[^"]*"|“[^”]*”|「[^」]*」|『[^』]*』')
     for a, b in [*fences, (len(line), len(line))]:
         spans.extend((start + m.start(), start + m.end()) for m in inline.finditer(line[start:a]))
         start = b
@@ -276,6 +276,7 @@ def rewrite_regressions() -> list[str]:
     protected.append("Example:\n\n    §2.7")
     protected.append("See subsections 2.7 in the appendix.")
     protected.append("He wrote \"§2.7\".")
+    protected.append("引用「§2.7」。")
     bad = [s for s in protected if rewrite(s, cmap)[0] != s]
     for text, expected in [("§2.7 applies.", "§6.1 applies."),
                            ("ACD-1.0 §8.4.\n\n§2.7 applies.", "ACD-1.0 §8.4.\n\n§6.1 applies."),
