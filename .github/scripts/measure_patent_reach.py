@@ -156,7 +156,8 @@ def main() -> int:
         p = CACHE / f"{lid}.txt"
         t = " ".join(p.read_text(encoding="utf-8", errors="replace").split())
         c = next((m for m in (rx.search(t) for rx in COND) if m), None)
-        e = TERM.search(t)
+        e = next((match for match in TERM.finditer(t)
+                  if not re.search(r"(?:never|not)\s+$", t[:match.start()], re.I)), None)
         print(f"## {lid}")
         print(f"- condition: {('> ' + c.group(0)) if c else '(none found)'}")
         print(f"- termination: {('> ' + e.group(0)) if e else '(none found)'}")
