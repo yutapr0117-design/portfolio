@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `ACD-1.0.review-readings-6.md` §1.460 の一次資料として置く。census の unquoted-decider の 1999〜2016 年分のうち、論点の語に当たらなかった通を語の幅を広げて当て直し、全文で読んだ中の 1 通。
 
+Fontana 氏が懸念したのは、公式の英語版が審査されても日本語版に実質的な差があり得る場合だった。ACD の日本語資料を渡すときは、意味の照合に使う英語正文と、参照のための説明がどれかを示せる。 [公開記録の該当発言](../../../../LICENSES/rounds/2015-09-license-review-toppers-fontana-official-japanese-counterpart-observed.txt#L40-L45) · [ACD-1.4 §15.4](../../../../LICENSES/ACD-1.4.txt#L618)
+
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-23 に切り出した（`add_round.py`）。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。
