@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_draft.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / LICENSES/ACD-1.3-DRAFT.txt (検査対象) / docs/architecture/check-repository-consistency-map.md (全 Check の一覧)
 ---
 
@@ -39,6 +39,8 @@ Check **468**（草案が NOT IN FORCE / NOT SUBMITTED / NOT APPLIED を述べ�
 ## Constraints
 
 - CLAUSE-MAP は共通の読み手で全行を検証する。対応表が無い版と、不正な表が在る版を区別し、後者を468nの誤りに残す。`_lib_clause_map.clause_map_self_test` の32条件も同じCheckに接続し、実資料を使わず構文とCLIの書込み前の停止を保つ。
+468e の未閉鎖集合と、468i が呼ぶ `_lib_draft_counts.errata_list_mismatch` は `_lib_errata_closure.closure_matches` を共有する。印の直近にある定型否定を閉鎖根拠にせず、未閉鎖の欠陥を「Still open」から消さない。Check 489 の自己検査は、実 468e へメモリ上の追加行を渡して否定印と肯定印を照合する。本文や草案の実ファイルを書き換える試験ではない。
+
 - `# ── N.` と docstring inventory の bijection は Check 45 が強制する
 - 番号 468 は動かさない（他文書が番号で参照している）
 

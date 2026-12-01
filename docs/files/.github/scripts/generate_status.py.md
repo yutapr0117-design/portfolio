@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/generate_status.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: STATUS.md (output) / Check 121 (freshness enforcement)
 ---
 
@@ -65,6 +65,8 @@ Check 415        →  **生成器と独立に** workflow を直接 parse し、P
 記録があることとゲートを通ることは別で、公開アーカイブ到達・30日・6cの判定は各ゲートに委ねる。
 
 ## Constraints
+
+次版の草案で閉じた errata の数は、既存の行形式と閉鎖印を `_lib_errata_closure.closure_matches` で照合して導く。定型の否定が直接付いた印を閉鎖件数へ加えない。STATUS の生成試験は一時ツリーだけを入力にして、閉鎖 3 件という旧判定が肯定 1 件・未閉鎖 2 件へ戻ることを照合する。任意の文章の時制や再開状態までは判断しない。
 
 - **Python 3.10+ guard** 必須（Check 104。npm から呼ばれる .github/scripts/*.py の規律）
 - **決定論的**であること（timestamp 等の volatile 値を出力に含めない＝Check 121 が安定）
