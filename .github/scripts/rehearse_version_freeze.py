@@ -20,6 +20,7 @@ Check 479e (作業中の版の名を mutation に直書きしない) が持つ�
 from __future__ import annotations
 
 import datetime
+import os
 import re
 import subprocess
 import sys
@@ -98,6 +99,69 @@ def freeze_process_selftest_errors() -> list[str]:
     return errors
 
 
+def rehearsal_clock_selftest_errors() -> list[str]:
+    """日境界でも、確定の子プロセスと履歴の比較が同じ UTC 日を使う。"""
+    import contextlib
+    import io
+    from unittest.mock import patch
+    problems = []
+    real_date = datetime.date
+    instants = [(datetime.datetime.fromisoformat(value), expected) for value, expected in (
+        ("2001-01-02T00:30:00+09:00", "2001-01-01"),
+        ("2001-01-01T23:30:00-08:00", "2001-01-02"),
+        ("2001-01-02T12:00:00+00:00", "2001-01-02"),
+        ("2001-01-01T23:59:59+00:00", "2001-01-01"))]
+    with tempfile.TemporaryDirectory() as directory:
+        tree = Path(directory)
+        (tree / "LICENSES").mkdir()
+        header = "Synthetic draft\n  Changes in this draft\n    * Synthetic change\n\n"
+        (tree / "LICENSES/ACD-9.9-DRAFT.txt").write_text(header + "-" * 80 + "\nSynthetic body\n", encoding="utf-8")
+        (tree / "LICENSE").write_text("SPDX-License-Identifier: ACD-9.8\nthis repository applied ACD-9.8\n", encoding="utf-8")
+        (tree / "llms-full.txt").write_text("this repository applied ACD-9.8\n", encoding="utf-8")
+        (tree / "LICENSES/ACD-9.9-CHANGELIST.md").write_text(
+            "## 付録: 確定時点の草案ヘッダ（逐語）\n\n```\n" + header.rstrip() + "\n```\n", encoding="utf-8")
+        (tree / "LICENSES/CHANGES-ACD-9.10.txt").write_text("Synthetic next list\n", encoding="utf-8")
+        (tree / "LICENSES/history.md").write_text("**2001-01-01 追記**: ACD-9.10-DRAFT.txt\n", encoding="utf-8")
+        def fake_git(*args, **kwargs):
+            return "LICENSES/history.md" if args[:1] == ("diff",) else ""
+        def fake_run(command, **kwargs):
+            output = ("gh workflow run mutation-probe.yml\n" if command[1].endswith("prepare_version_freeze.py")
+                      else "Repository consistency check passed — all invariants hold.\n")
+            return subprocess.CompletedProcess(command, 0, output, "")
+        for instant, expected in instants:
+            class Clock:
+                calls = 0
+                @classmethod
+                def now(cls, zone=None):
+                    current = instant + datetime.timedelta(seconds=2 if cls.calls else 0)
+                    cls.calls += 1
+                    return current.astimezone(zone) if zone else current.replace(tzinfo=None)
+            class LocalDate(real_date):
+                @classmethod
+                def today(cls):
+                    return Clock.now().date()
+            with patch.dict(os.environ, {"ACD_CLOCK_TEST_ENV": "retained"}), \
+                    patch.dict(globals(), {"ROOT": tree, "git": fake_git}), \
+                    patch.object(datetime, "datetime", Clock), patch.object(datetime, "date", LocalDate), \
+                    patch.object(subprocess, "run", side_effect=fake_run) as run, contextlib.redirect_stdout(io.StringIO()):
+                result = rehearse(tree)
+            if any(call.kwargs.get("env", {}).get("TZ") != "UTC"
+                   or call.kwargs.get("env", {}).get("ACD_CLOCK_TEST_ENV") != "retained" for call in run.call_args_list):
+                problems.append(f"child environment for {instant.isoformat()}: UTC or inherited configuration missing")
+            commands = [call.args[0] for call in run.call_args_list if call.args[0][1].endswith("prepare_version_freeze.py")]
+            if len(commands) != 1 or "--date" not in commands[0]:
+                problems.append(f"freeze command for {instant.isoformat()}: {commands}, result={result}")
+                continue
+            actual = commands[0][commands[0].index("--date") + 1]
+            if actual != expected:
+                problems.append(f"freeze day for {instant.isoformat()}: {actual}, expected {expected}")
+            wanted_history = "2001-01-01" < expected
+            history_error = any("日付つきの追記" in problem for problem in result)
+            if history_error != wanted_history or (result and not history_error):
+                problems.append(f"history day for {instant.isoformat()}: {result}, earlier record={wanted_history}")
+    return problems
+
+
 def rehearse(tree: Path) -> list[str]:
     # 調べるのはコピー先の HEAD。呼出元の未commit変更を期待値へ混ぜない。
     drafts = [p for p in sorted((tree / "LICENSES").glob("ACD-*-DRAFT.txt"))
@@ -111,9 +175,12 @@ def rehearse(tree: Path) -> list[str]:
     ver, applied = version.group(1), applied_match.group(1)
     # 予行は確定の仕組みが届くかを見るので、提出の前提 (段 6b の 30 日・ゲート 6c) は外す (2026-11-20: 前提の止めが入った後、
     #   予行は毎週ここで止まり、仕組みの壊れを見ていなかった)。前提の止めそのものは prepare_version_freeze の gate が持つ
-    tool = subprocess.run([sys.executable, ".github/scripts/prepare_version_freeze.py", "--date", datetime.date.today().isoformat(),
+    # CI の UTC を予行の基準に採り、date.today() を使う子の検査も同じ日付に揃える。
+    freeze_day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    rehearsal_env = dict(os.environ, TZ="UTC")
+    tool = subprocess.run([sys.executable, ".github/scripts/prepare_version_freeze.py", "--date", freeze_day,
                            "--not-for-submission", "--rehearsal"],
-                          cwd=tree, text=True, capture_output=True)
+                          cwd=tree, text=True, capture_output=True, env=rehearsal_env)
     if tool.returncode != 0:
         return [f"確定の道具が止まった: {(tool.stderr or tool.stdout)[-300:]}"]
     # 確定の日の probe の一行 (2026-11-24): 規則が出力から消えると、確定の日に probe を回す手掛かりが無くなる
@@ -136,7 +203,7 @@ def rehearse(tree: Path) -> list[str]:
     # 日付つきの追記・訂正の中の歴史を書き換えていないか (2026-11-23・cd が見つけた: 道具が「**2026-10-29 追記**: … いまの作業場は
     #   `ACD-1.4-DRAFT.txt`」を 1.5 へ置換していた)。次版の草案は確定の日に生まれるので、それより前の日付の印に続く同じ行の中で
     #   次版の草案を名指すのは書き換えられた歴史である。468k は行の最後の名前しか見ないので、consistency では見えない
-    today = datetime.date.today().isoformat()
+    today = freeze_day
     nxt_draft = f"ACD-{major}.{int(minor) + 1}-DRAFT.txt"
     rewritten = []
     for path in git("diff", "--name-only", "HEAD", cwd=tree).split():
@@ -150,7 +217,7 @@ def rehearse(tree: Path) -> list[str]:
     if rewritten:
         return [f"確定の道具が日付つきの追記の中の作業場の名前を {nxt_draft} へ書き換えた: {rewritten[:5]}"]
     git("add", "--", *git("ls-files", "--others", "--exclude-standard", cwd=tree).split(), cwd=tree)
-    check = subprocess.run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=tree, text=True, capture_output=True)
+    check = subprocess.run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=tree, text=True, capture_output=True, env=rehearsal_env)
     out = check.stdout + check.stderr
     if "Traceback" in out:
         return [f"consistency が traceback で止まった: {out[-300:]}"]
