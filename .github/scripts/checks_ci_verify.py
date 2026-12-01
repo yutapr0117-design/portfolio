@@ -613,6 +613,7 @@ def run(ctx):
         (["make_redline.py", "--change-items-self-test"], r"redline change items self-test: [1-9]\d* passed"),
         (["moved_clauses.py", "--effect-stamp-self-test"], r"effect-stamp self-test: [1-9]\d* passed"),
         (["generate_spdx_license_xml.py", "--identity-self-test"], r"identity self-test: [1-9]\d* passed / 0 failed"),
+        (["prepare_gate_reading.py", "--self-test-publication"], r"self-test: [1-9]\d* passed; 0 failed"),
         # 言い換えの表の範囲・列・小項の展開 (2026-12-01・#5001 の案): 範囲を両端だけに縮める退行は表の行数が少し減るだけで黙る
         (["paraphrase_sheet.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["record_read.py", "--self-test-target"], r"target self-test: 7 passed / 7"),

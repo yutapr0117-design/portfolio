@@ -24,6 +24,7 @@ import hashlib
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -246,10 +247,87 @@ def reading_history_selftest_errors() -> list[str]:
     return bad
 
 
+READING_FILES = ("previous.txt", "candidate.txt", "listed-changes.txt")
+
+
+def publish_reading_directory(out: Path, files: dict[str, str]) -> None:
+    """同じ filesystem の一時 dir で3点を完成させ、最後に dir 全体を指定先へ置く。
+
+    書込み/rename が失敗したら指定先には一部だけの資料を残さない。空でない
+    指定先は置換しない。成功後の変更や電源断に対する永続化は保証しない。
+    """
+    if set(files) != set(READING_FILES):
+        raise ValueError("読み資料は previous / candidate / listed-changes の3点が必要")
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        raise FileExistsError(f"{out} が空の dir ではない")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=f".{out.name}-preparing-", dir=out.parent) as temporary:
+        stage = Path(temporary) / "ready"
+        stage.mkdir()
+        for name in READING_FILES:
+            (stage / name).write_text(files[name], encoding="utf-8")
+        # os.replace と同じ保証。非空 dir への競合は失敗し、相手の file を消さない。
+        stage.replace(out)
+
+
+def publication_selftest() -> int:
+    """実ゲートの内容を使わず、合成3文字列で成功と途中失敗を検証する。"""
+    from unittest.mock import patch
+    files = dict(zip(READING_FILES, ("old\n", "new\n", "delta\n")))
+    write_text = Path.write_text
+    passed = 0
+    for existing in (False, True):
+        for failure in (None, *READING_FILES, "rename"):
+            with tempfile.TemporaryDirectory() as temporary:
+                out = Path(temporary) / "reading"
+                if existing:
+                    out.mkdir()
+                observations = []
+
+                def write(path, text, *args, **kwargs):
+                    observations.append(sorted(p.name for p in out.iterdir()) if out.exists() else [])
+                    if path.name == failure:
+                        raise OSError("synthetic write failure")
+                    return write_text(path, text, *args, **kwargs)
+
+                try:
+                    with patch.object(Path, "write_text", write):
+                        if failure == "rename":
+                            with patch.object(Path, "replace", side_effect=OSError("synthetic rename failure")):
+                                publish_reading_directory(out, files)
+                        else:
+                            publish_reading_directory(out, files)
+                    assert failure is None
+                except OSError:
+                    assert failure is not None
+                assert all(not seen for seen in observations), "partial output became visible"
+                if failure is None:
+                    assert {p.name: p.read_text(encoding="utf-8") for p in out.iterdir()} == files
+                else:
+                    assert out.exists() == existing and (not existing or not any(out.iterdir()))
+                assert sorted(p.name for p in Path(temporary).iterdir()) == (["reading"] if out.exists() else [])
+                passed += 1
+    with tempfile.TemporaryDirectory() as temporary:
+        out = Path(temporary) / "reading"
+        out.mkdir()
+        (out / "keep.txt").write_text("keep", encoding="utf-8")
+        try:
+            publish_reading_directory(out, files)
+        except FileExistsError:
+            assert {p.name: p.read_text() for p in out.iterdir()} == {"keep.txt": "keep"}
+        else:
+            raise AssertionError("nonempty output was replaced")
+        passed += 1
+    print(f"self-test: {passed} passed; 0 failed")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv or not argv:
         print(__doc__)
         return 0 if argv else 2
+    if argv == ["--self-test-publication"]:
+        return publication_selftest()
     d = working_draft()
     v = re.match(r"ACD-(\d+\.\d+)-DRAFT", d.name).group(1)
     today = datetime.datetime.now(datetime.timezone.utc).date()
@@ -289,15 +367,18 @@ def main(argv: list[str]) -> int:
         print("STOP: --out <空の dir> が要る")
         return 2
     out = Path(argv[argv.index("--out") + 1]).expanduser().resolve()
-    if out.exists() and any(out.iterdir()):
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
         print(f"STOP: {out} が空でない (読み手の dir には 3 つの file だけを置く)")
         return 1
     if ROOT in out.parents or out == ROOT:
         print(f"STOP: {out} はリポジトリの中 (読み手が他の file を開ける)")
         return 1
-    out.mkdir(parents=True, exist_ok=True)
+    try:
+        publish_reading_directory(out, files)
+    except (OSError, ValueError) as exc:
+        print(f"STOP: 読み資料を完成した dir として置けない: {exc}", file=sys.stderr)
+        return 1
     for name, body in files.items():
-        (out / name).write_text(body, encoding="utf-8")
         print(f"書いた: {out / name}  sha256 {hashlib.sha256(body.encode()).hexdigest()}")
     for seat, text in seat_prompts.items():
         text = text.replace("<DIR>", str(out))
