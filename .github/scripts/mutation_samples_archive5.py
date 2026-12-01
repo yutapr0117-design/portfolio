@@ -736,7 +736,7 @@ MUTATIONS_ARCHIVE5 = [
     {
     "name": "Check 489b: measure_patent_reach.py の全数の検査を外す —— 欠けた本を飛ばしたまま 0 を出す 2026-11-06 以前の形",
     "file": ROOT / ".github" / "scripts" / "measure_patent_reach.py",
-    "find": "    if not verify_sources(meta, rows):\n        return 2\n",
+    "find": "    if sources is None:\n        return 2\n",
     "replace": "",
     "check": CHECK,
 },

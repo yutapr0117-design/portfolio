@@ -66,8 +66,8 @@ EXPRESS_COND = [re.compile(p + r"[^.]{0,150}", re.I) for p in (
 )]
 
 
-def verify_sources(meta: dict, rows: list[str]) -> bool:
-    """全数が揃っていなければ結論を出さない。
+def verify_sources(meta: dict, rows: list[str]) -> dict[str, str] | None:
+    """全数が揃っていなければ結論を出さない。照合した bytes の本文を返し、計測でも同じものを使う。
 
     2026-11-06 まで、原文が欠けた本は黙って飛ばされ、最後の "0" は欠けたまま完全に見えた (別の AI の patch の
     指摘・オーナーが渡した)。census の sha256 も照合するので、census と取得物が別の時点のものなら止まる。
@@ -76,9 +76,9 @@ def verify_sources(meta: dict, rows: list[str]) -> bool:
     # 列の欠落・増加で分類の位置が変わった表を、完全な比較と扱わない。
     if any(len(c) != 13 for c in cells):
         print("ERROR: the comparison is incomplete: malformed census row (expected 11 columns).", file=sys.stderr)
-        return False
+        return None
     ids = [c[1] for c in cells]
-    issues = []
+    issues, sources = [], {}
     if not isinstance(meta, dict):
         meta = {}
         issues.append("the source manifest is not an object")
@@ -110,7 +110,16 @@ def verify_sources(meta: dict, rows: list[str]) -> bool:
         if not source.is_file():
             issues.append(f"{lid}: the SPDX source is missing")
             continue
-        actual = hashlib.sha256(source.read_bytes()).hexdigest()
+        try:
+            data = source.read_bytes()
+            text = data.decode("utf-8")
+        except (OSError, UnicodeError) as exc:
+            issues.append(f"{lid}: the SPDX source cannot be read as UTF-8 ({exc})")
+            continue
+        if not text.strip():
+            issues.append(f"{lid}: the SPDX source is empty")
+        sources[lid] = text
+        actual = hashlib.sha256(data).hexdigest()
         if lid in digests and actual != digests[lid]:
             issues.append(f"{lid}: the SPDX source differs from the fetched checksum")
         if actual[:12] != recorded:
@@ -120,11 +129,11 @@ def verify_sources(meta: dict, rows: list[str]) -> bool:
             print(f"ERROR: the comparison is incomplete: {issue}", file=sys.stderr)
         print(f"ERROR: {len(issues)} problem(s). No full-population result is given. If the SPDX list has moved since the "
               "census was made, run: python3 .github/scripts/generate_gap_census.py", file=sys.stderr)
-        return False
-    return True
+        return None
+    return sources
 
 
-def express(rows: list[str]) -> int:
+def express(rows: list[str], sources: dict[str, str]) -> int:
     ids = []
     for ln in rows:
         cells = [c.strip().strip("`") for c in ln.split("|")]
@@ -136,7 +145,7 @@ def express(rows: list[str]) -> int:
         return 2
     missing = []
     for lid in sorted(ids):
-        t = " ".join((CACHE / f"{lid}.txt").read_text(encoding="utf-8", errors="replace").split())
+        t = " ".join(sources[lid].split())
         m = next((m for m in (rx.search(t) for rx in EXPRESS_COND) if m), None)
         print(f"{lid}: {m.group(0) if m else '(none found)'}")
         if not m:
@@ -163,10 +172,11 @@ def main() -> int:
     except (OSError, ValueError) as exc:
         print(f"ERROR: the census or source manifest cannot be read: {exc}", file=sys.stderr)
         return 2
-    if not verify_sources(meta, rows):
+    sources = verify_sources(meta, rows)
+    if sources is None:
         return 2
     if "--express" in sys.argv:
-        return express(rows)
+        return express(rows, sources)
     beyond = []
     for ln in rows:
         cells = [c.strip().strip("`") for c in ln.split("|")]
@@ -178,8 +188,7 @@ def main() -> int:
     print()
     unconditional = []
     for lid in beyond:
-        p = CACHE / f"{lid}.txt"
-        t = " ".join(p.read_text(encoding="utf-8", errors="replace").split())
+        t = " ".join(sources[lid].split())
         c = next((m for m in (rx.search(t) for rx in COND) if m), None)
         e = TERM.search(t)
         print(f"## {lid}")
@@ -198,7 +207,68 @@ def main() -> int:
     return 0
 
 
+def source_selftest() -> int:
+    """実 main へ一時的な全数表と本文を渡す。正式な比較資料・取得記録・判定は変更しない。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    normal = b"You must retain this notice."
+    other = b"Redistribution is permitted without charge."
+    cases = (
+        ("valid", normal, other, 0, None),
+        ("empty unselected", normal, b"", 2, None),
+        ("whitespace unselected", normal, b" \n\t", 2, None),
+        ("invalid UTF-8 unselected", normal, b"\xffOrdinary text.", 2, None),
+        ("invalid UTF-8 selected", normal + b"\xff", other, 2, None),
+        ("counterexample", b"Redistribution is unrestricted.", other, 1, None),
+        ("valid Unicode", normal, "Les droits sont accordés.".encode(), 0, None),
+        ("wrong hash", normal, other, 2, "wrong hash"),
+        ("cache replaced after verified read", normal, other, 0, "replace"),
+    )
+    bad, total = [], 0
+    read_bytes = Path.read_bytes
+    for label, selected, rest, wanted, alteration in cases:
+        for mode in ([], ["--express"]):
+            total += 1
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                data = {"Selected": selected, "Other": rest}
+                sha = {lid: hashlib.sha256(raw).hexdigest() for lid, raw in data.items()}
+                for lid, raw in data.items():
+                    (root / f"{lid}.txt").write_bytes(raw)
+                if alteration == "wrong hash":
+                    sha["Other"] = "0" * 64
+                (root / "_meta.json").write_text(json.dumps({
+                    "approved_nondeprecated": 2, "fetched": 2, "failed": [], "sha256": sha}), encoding="utf-8")
+                census = root / "census.md"
+                census.write_text(f"| `Selected` | `{sha['Selected'][:12]}` | 1 | 明示 | S3 | | | | | | |\n"
+                                  f"| `Other` | `{sha['Other'][:12]}` | 0 | 0 | — | | | | | | |\n", encoding="utf-8")
+
+                def read(path):
+                    raw = read_bytes(path)
+                    if alteration == "replace" and path == root / "Selected.txt":
+                        path.write_bytes(b"Redistribution is unrestricted.")
+                    return raw
+
+                output, error = io.StringIO(), io.StringIO()
+                with (patch.dict(globals(), CACHE=root, CENSUS=census),
+                      patch.object(sys, "argv", [__file__, *mode]), patch.object(Path, "read_bytes", read),
+                      contextlib.redirect_stdout(output), contextlib.redirect_stderr(error)):
+                    result = main()
+                text = output.getvalue()
+                if (result != wanted or (wanted == 2 and ("comparison is incomplete" not in error.getvalue()
+                                                          or "This reproduces" in text or "REVIEW REQUIRED" in text))
+                        or (wanted == 0 and "This reproduces" not in text)
+                        or (wanted == 1 and "REVIEW REQUIRED" not in text)):
+                    bad.append(f"{label} ({mode or 'default'}): exit {result}, expected {wanted}")
+    print(f"source self-test: {total - len(bad)} passed" + (f"; failures: {bad}" if bad else ""))
+    return 1 if bad else 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test-sources"]:
+        raise SystemExit(source_selftest())
     # --help は本処理を走らせずに docstring を出して終わる (2026-11-30・d7: 25 本の道具が --help で本処理を走らせていた —— 書き込む道具も含む)
     import sys as _sys_help
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
