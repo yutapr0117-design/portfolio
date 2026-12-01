@@ -287,11 +287,12 @@ in §B.0.
    Record delivery of the initial request and delivery of later replies separately. The
    [published process](https://opensource.org/licenses/review-process) starts its normal
    Decision Date calculation from submission to the license-review list and permits extensions.
-6. **Decision timing: read the rule, not the folklore.** The published rule is 60 days from
+6. **Decision timing.** The published rule normally sets the Decision Date at 60 days from
    first submission, or 30 days from a revised version but never earlier than 60 days from the
-   original; the Licensing Committee has separately described *"two months from your final
-   submission"*. **These do not say the same thing** and we cannot tell which governs
-   (`review-rules.md` §1.82). **Measured time-to-decision, where a decision was reached at
+   original, and permits extensions. It is not a guaranteed date for the Board's decision.
+   The Licensing Committee's dated description of *"two months from your final submission"*
+   is also recorded (`review-rules.md` §1.82); it does not establish a general rule that every
+   revision restarts 60 days. **Measured time-to-decision, where a decision was reached at
    all, has a median of 101 days** (§1.72) — and *"not approved"* without a decision is a
    status the board has said it may leave a licence in (`board-decisions.md` §2).
 7. **Fold in the license-discuss summary** (section 3 of `LICENSES/ACD-1.0.discussion-log.md`).

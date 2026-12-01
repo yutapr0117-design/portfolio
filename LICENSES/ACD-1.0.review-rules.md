@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -292,9 +292,9 @@ OSI が明文で推奨している出し方だった。** 分岐 B（沈黙の�
 （*"(a) 60 days after a license is initially submitted … or (b) 30 days after submission of a revised
 version … provided that date is no earlier than 60 days after the original"*）は
 **`review-responses.md` §5 の 2026-09-10 補足に既に記録されている。** 本節は再導出で確認しただけである。
-**なお、この公表規則と McCoy Smith 氏の *"two months from your final submission"*（2026-08-28）は
-同じことを述べていない** ——規則では改訂は時計を初回起点のまま +30 日にするだけで、**2 か月へ戻さない。**
-**どちらが実務を支配するかは我々には決められない**ので、両方を並べて置く。
+**改訂版の通常の Decision Date は、初回提出日 +60 日と改訂版提出日 +30 日のうち遅い日である。**
+[公表規則](https://opensource.org/licenses/review-process)は、その日付を延長できるとも述べる（2026-12-01 確認）。旧文の「初回起点のまま +30 日」は、改訂版の起算点を取り違えていた。
+McCoy Smith 氏の *"two months from your final submission"*（2026-08-28）は当時の実務の説明として残すが、改訂ごとに新たな 60 日を要求する一般則をここから導かない。Decision Date は承認の保証日でも理事会の決定日でもない。
 
 **Code of Conduct は、予告されたが 2026-09-13 15:00 JST 時点でまだ更新されていない。**
 ページの自己申告は **"Last modified on November 2, 2023"** のままで、

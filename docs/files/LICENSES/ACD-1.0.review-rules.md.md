@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-15
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -44,6 +44,8 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイ
 - **アーカイブ全体の測定** → `review-corpus.md`
 - **個別スレッドの読み** → `review-precedents.md`
 - **理事会の決定** → `board-decisions.md`
+
+改訂版の Decision Date は「初回 +60 日」と「改訂版 +30 日」の遅い方から始まり、延長されうる。初回の日に 30 日を足す式や、改訂ごとに 60 日へ戻る規則と取り違えない。
 
 ## Constraints
 
