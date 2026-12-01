@@ -43,7 +43,8 @@ import hashlib
 import re
 import sys
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
+from xml.etree import ElementTree as ET
 
 from _lib_draft_markers import NOTICE_LEAD, clause_by_lead
 
@@ -302,7 +303,7 @@ def build() -> str:
     )
     header = _standard_header(src)
 
-    return f"""<?xml version="1.0" encoding="UTF-8"?>
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <!--
   自動生成 — 手で編集しないこと。
   単一ソース: {_rel}
@@ -310,7 +311,7 @@ def build() -> str:
   同期強制  : Check 445 (BLOCKING) が「再生成して一致するか」を検証する
 -->
 <SPDXLicenseCollection xmlns="http://www.spdx.org/license">
-  <license isOsiApproved="false" licenseId="{escape(spdx_id)}" name="{escape(full_name)}">
+  <license isOsiApproved="false" licenseId={quoteattr(spdx_id)} name={quoteattr(full_name)}>
     <crossRefs>
       <crossRef>{escape(url)}</crossRef>
     </crossRefs>
@@ -330,6 +331,12 @@ def build() -> str:
   </license>
 </SPDXLicenseCollection>
 """
+    # byte 一致は XML の構文を保証しない。保存と --check の前、build の呼出側にも同じ条件を課す。
+    try:
+        ET.fromstring(xml)
+    except ET.ParseError as error:
+        raise ValueError(f"生成した SPDX XML の構文が不正: {error}") from error
+    return xml
 
 
 def frozen_output_problems(xml: str) -> list[str]:
