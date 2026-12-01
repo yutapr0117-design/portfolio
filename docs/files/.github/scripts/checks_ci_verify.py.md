@@ -32,6 +32,8 @@ Check 346 は YAML の `jobs[*].steps[*].run` を解析して実コマンドが 
 
 Check 489 は `clause_ref_lint.py --self-test-declaration` で、版の宣言の空欄や否定・コード例が文書全体の照合を免除しないことと、既存の完全な宣言が免除されることを検査する。
 
+Check 489 は Check 476 の引用除外を実行する 24 対照も持つ。第三者引用の折り返しを除外しつつ、引用外の誤った本数を元の行番号で検出することを本文と mirror の両方で確かめる。
+
 - monolith が `_ctx = SimpleNamespace(...)` を組み、**元の実行位置（Check 344 の後・348 の前）**で `checks_ci_verify.run(_ctx)` を呼ぶ（順序保存・連続ブロックゆえ reorder なし）。
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
