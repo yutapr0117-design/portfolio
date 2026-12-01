@@ -158,6 +158,8 @@ Check 489 は `_lib_errata_closure.py --self-test` を実行し、終了コー�
 
 - Check489 は `_selftest_reviewed_identity.py` の実CLI52条件を実行する。凍結全pinの健全性、版と本文範囲の一意なbyte一致、一致なし／複数一致、受領現物と公開原本の不変を確認する。
 
+- Check 489 は `_selftest_counsel_packet.py` の33条件で、質問の選択・必要な法側節・版と凍結hash・同一commit・既存出力の保護を実CLIで確認する。正式な回答や読了を生成しない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
