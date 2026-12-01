@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/FROZEN.md / LICENSES/ACD-1.0.submission.md / README.md
 ---
 
@@ -24,6 +24,8 @@ root README の license バッジが `Public Experiment` のまま提出中の�
 だったため。
 
 ## How
+
+決定を確認する資料の案内では、リスト上の議論・勧告・委員長の決定通知と理事会議事録を区別する。通知と議事録を突き合わせ、一方だけを帰結の全数とは扱わない。
 
 主張は**すべて 1 コマンドで検証できる形**で書く（固有名詞 0 件 / 条項の置換テキスト 0 件（§16.1 の notice 雛形 1 欄を除く）/ 節数 16 /
 凍結 digest）。検証を CI に任せている部分は Check 番号で示す（444 / 460 / 453）。

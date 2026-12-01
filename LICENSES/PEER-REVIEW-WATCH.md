@@ -1,7 +1,7 @@
 ---
 file: LICENSES/PEER-REVIEW-WATCH.md
 audience: 次のセッションの実装者（一次読者）
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.comparison.md §1.5 (比較の本体) / LICENSES/ACD-1.0.against.md #28-#31 (不利な材料) / LICENSES/REVISION-PROTOCOL.md (改訂サイクル)
 ---
 
@@ -608,8 +608,9 @@ https://lists.opensource.org/pipermail/license-review_lists.opensource.org/<YYYY
 
 ### 3.9a 2026-09-20 に足した 2 本目の口 —— **決定の側から取る**
 
-アーカイブは議論を残し、**理事会は決定を残す**（`board-decisions.md`）。
-**決定の側からは、こう取る。**
+アーカイブには議論・勧告のほかに委員長の決定通知も在るが、それだけで帰結を網羅したとは扱わない。
+**議事録と承認記録を併せて確認する**（`board-decisions.md` 冒頭）。議論が止まったことと、決定の不在を区別する。
+**議事録と承認記録の側からは、こう取る。**
 
 ```
 https://opensource.org/api/licenses                  # 126 件。提出日 / 承認日 / 提出メール URL /

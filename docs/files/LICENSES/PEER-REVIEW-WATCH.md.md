@@ -1,7 +1,7 @@
 ---
 file: LICENSES/PEER-REVIEW-WATCH.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-1.0.against.md / LICENSES/REVISION-PROTOCOL.md
 ---
 
@@ -27,6 +27,8 @@ MG-BY-2.0）の経過観察の手順と、**2026-09-04 時点のベースライ�
 ## How
 
 単独提出 12 件の返信集計は、2026-09-08 に記録した `license-review` の対象集合についての観測として読む。0/12 からすべての提出への返信を保証せず、別の `license-discuss` の沈黙原因を除外しない（2026-11-30 訂正）。対象・時期・中央値と、そこから導けない推論を同じ節に置く。
+
+決定を確認する資料の案内では、リスト上の議論・勧告・委員長の決定通知と理事会議事録を区別する。通知と議事録を突き合わせ、一方だけを帰結の全数とは扱わない。
 
 観測は手作業。**CI へ自動監視を入れない**（外部フォーラムの定期取得は壊れやすく、
 `aio-monitoring.yml` の目的とも違う）。見たらこの文書のベースラインを更新する。

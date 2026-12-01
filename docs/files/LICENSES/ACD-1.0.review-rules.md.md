@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -25,9 +25,9 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイ
 | `ACD-1.0.review-precedents.md` | **個別スレッド**の読み |
 | `ACD-1.0.board-decisions.md` | **理事会**という別の発話主体の**決定** |
 
-**公表ページは規則を、リストは議論を、理事会は決定を残す。** 1 つの file に置くと
-**「誰が言ったか」が節の位置から読めなくなる**（#139 は、この区別を持たずに測ったせいで
-「決定の記録を議論の記録から読んでいた」という構造的な穴を作った）。
+**公表ページの規則、リスト上の議論・勧告・決定通知、理事会議事録を区別する。**
+掲載媒体だけで発話主体や決定の有無を決めず、通知と議事録を突き合わせる。
+#139 の問題は、リストに決定通知が無いことではなく、告知だけで帰結を網羅したと扱ったことである。
 
 切り出しの直接の引き金は、2026-09-15 に corpus が **1,000 行の BLOCKING（Check 365）**に
 当たったことである。**圧縮せず、いま触っているクラスタを切り出した**（house pattern）。

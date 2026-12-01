@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-corpus.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-11-27
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み・§1.45〜§1.66) / LICENSES/ACD-OSI-BOTTLENECKS.md (canonical なボトルネック一覧) / LICENSES/AS-OF.md (外部事実と検証日)
 ---
 
@@ -613,8 +613,9 @@ B3 を緩めるものではない。** ——**2 つを同じ「長さ」で括�
 
 **分ける基準は「資料の種類」である。** 本 file はメーリングリストのアーカイブ**全体**を測る場所、
 `review-precedents.md` は**個別スレッド**の読み、そして `board-decisions.md` は
-**理事会という別の発話主体**の記録である。**同じ出来事について、リストは議論を、理事会は決定を残す。**
-**両者を 1 つの file に置くと、「誰が言ったか」が節の位置から読めなくなる。**
+**理事会議事録**の記録である。リストにも議論・勧告のほかに委員長の決定通知が載るので、
+**掲載媒体だけで発話主体や決定の有無を決めない。** 決定を確認するときは通知と議事録を突き合わせる
+（`board-decisions.md` 冒頭）。分けるのは資料の種類であり、一方を帰結の全数とは扱わない。
 
 **そこに在る最も重いもの**: **第 3 の帰結 —— `reject` ではなく `not approved`**
 （*"a license could stay in a status where it is not approved if it is **duplicative and not used by
