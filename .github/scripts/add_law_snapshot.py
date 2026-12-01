@@ -9,6 +9,7 @@ rounds/README の在庫表の 1 行・runbook §9 の数を毎回手で揃えて
 返った逐語の片を本文ファイルに書いてから、この道具で置く。だから写しは **バイト単位の写しではない** (道具がモデルを通して返す)。
 ヘッダの Form にそう書き、本文の sha256 は「この写しの本文」の hash (原文の hash ではない) と明記する。
 取得日時は --retrieved-at にタイムゾーンつきで渡す。保存した現在時刻を取得日時に読み替えない。
+--url は空白・改行を含まない絶対 HTTP(S) URL に限り、複数の出所は --url を繰り返す。到達性や公式性は取得時に確かめる。
 PDF から手元で取り出したときは --pdf-tool でその道具を名指し、Form をモデルを通さない取り出しとして書く。--clauses は既定で作業中の
 草案の番号で、凍結した版の番号なら --clauses-of <版> (2026-11-30・7f)。--dry-run は書く前にヘッダを出す。
 
@@ -22,7 +23,7 @@ PDF から手元で取り出したときは --pdf-tool でその道具を名指�
 
 使い方:
     python3 .github/scripts/add_law_snapshot.py --slug us-17-usc-203-1201 --law "17 U.S.C. (United States Code, Title 17)" \\
-        --url "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section203" --url "…section1201" \\
+        --url "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section203" --url "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title17-section1201" \\
         --articles "§203" "§1201" --by portfolio-9b --body /path/to/body.txt --retrieved-at 2026-11-20T09:30:00Z \\
         --why "§2.2・§4.1 の irrevocable と §5.2(a) の技術的手段が当たる米国の法源。" --clauses "2.2" "4.1" "5.2" \\
         --row "**観測（17 U.S.C. §203・§1201・WebFetch の逐語の片で、バイト単位の写しではない）**" --who "米国法典" [--dry-run]
@@ -36,11 +37,48 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 ROUNDS = ROOT / "LICENSES" / "rounds"
 DIV = re.compile(r"^===== (.+?) =====$", re.M)
 NOTE = re.compile(r"^\s*(?:（注）|\(Note\))")
+
+
+def source_url(value: str) -> str:
+    r"""Source の 1 行へ、そのまま保存できる絶対 HTTP(S) URL だけを受け取る。
+
+    到達性や公式サイトかどうかは検査しない。取得はこの道具の外で行う。
+
+    >>> source_url('https://uscode.house.gov/view.xhtml?req=section203#text')
+    'https://uscode.house.gov/view.xhtml?req=section203#text'
+    >>> source_url('HTTP://example.invalid/legal%20text')
+    'HTTP://example.invalid/legal%20text'
+    >>> invalid = ['', '  ', '\t', '\n', 'https://example.invalid/\nLaw: other',
+    ...            'https://example.invalid/\rSource: other', 'https://example.invalid/a\tb',
+    ...            'https://example.invalid/two words', ' https://example.invalid/a',
+    ...            'https://example.invalid/a ', 'sources/law.html', '//example.invalid/law',
+    ...            'file:///tmp/law.txt', 'https://', 'https:example.invalid/a',
+    ...            'https://[::1/law', 'https://example.invalid:bad/law', 'https://example.invalid/\x7f']
+    >>> rejected = 0
+    >>> for value in invalid:
+    ...     try:
+    ...         _ = source_url(value)
+    ...     except argparse.ArgumentTypeError:
+    ...         rejected += 1
+    >>> rejected == len(invalid)
+    True
+    """
+    if not value or any(char.isspace() or ord(char) < 32 or ord(char) == 127 for char in value):
+        raise argparse.ArgumentTypeError("取得元の URL は空欄にせず、空白・改行・制御文字を含めない")
+    try:
+        parts = urlsplit(value)
+        if parts.scheme not in ("http", "https") or not parts.hostname:
+            raise ValueError("absolute HTTP(S) source required")
+        _ = parts.port  # 数でない port や壊れた IPv6 の authority も保存しない。
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("取得元にはホストを持つ絶対 HTTP(S) URL を指定する") from exc
+    return value  # strip や URL の組み直しで取得元の綴りを変えない。
 
 
 def norm(s: str) -> str:
@@ -294,7 +332,8 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--slug", required=True)
     ap.add_argument("--law", required=True, help="法令の名 (公式の名と番号)")
-    ap.add_argument("--url", action="append", required=True)
+    ap.add_argument("--url", action="append", type=source_url, required=True,
+                    help="取得元の絶対 HTTP(S) URL (空白や改行を含めず、複数の出所は --url を繰り返す)")
     ap.add_argument("--articles", nargs="+", required=True, help="取得した条 (本文の区切りの見出しに在ること)")
     ap.add_argument("--by", required=True, help="取得したセッション (portfolio-30 など)")
     ap.add_argument("--body", required=True, help="条ごとに ===== 見出し ===== で区切った逐語の片のファイル")
@@ -455,4 +494,9 @@ if __name__ == "__main__":
         result = doctest.testmod()
         print(f"note self-test: {result.attempted - result.failed} passed / {result.attempted}")
         sys.exit(bool(result.failed))
+    if sys.argv[1:] == ["--source-url-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"snapshot source URL doctest: {result.attempted - result.failed} / {result.attempted} passed")
+        sys.exit(bool(result.failed) or result.attempted == 0)
     sys.exit(main(sys.argv[1:]))
