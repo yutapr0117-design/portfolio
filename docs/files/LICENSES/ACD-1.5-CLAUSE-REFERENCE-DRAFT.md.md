@@ -26,6 +26,7 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.4.clause-reference.md
 
 ## Change impact
 
+- §5.1 の N1 の説明は、Result について義務を課す理由の限定であって、秘密保持や hosting の契約を種類ごと除外する規則ではない。Work の枝、Result の枝、§5.4・§5.5 の例外を分けて照合する。
 - 草案の条文を変える commit では、その条の行を同じ commit で直す。
 - 1.5 を確定してこのリポジトリに適用する日に、この file を `ACD-1.5.clause-reference.md` へ改名する —— Check 464b は適用中の版の逐条を `ACD-<版>.clause-reference*.md` の名で読み、無ければ「逐条が見つからない」と鳴る。確定の道具（prepare_version_freeze.py）は逐条を改名しない（1.4 は 2026-11-23 の合議の小議題 3a で手で行った）。
 
