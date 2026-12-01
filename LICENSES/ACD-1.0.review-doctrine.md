@@ -110,7 +110,8 @@ and/or Derivative Materials infringe any patent worldwide"* と書いている�
 > the license. This puts Licensors & Licensees in different positions vis a vis patent
 > assertions, and therefore arguably violates OSD 5
 
-**そして 4 つの既承認ライセンスを並べ、引き金が*当事者*ではなく*著作物*に向いていることを示した**
+**そして 4 つの既承認ライセンスを並べ、訴えの相手を Licensor だけに限らないことと、
+侵害主張の対象を Work 等に結び付けることを示した。これらは別の限定である**
 ——Apache-2.0 *"against any entity … alleging that the Work or a Contribution … constitutes direct or
 contributory patent infringement"* / MPL-2.0 *"against any entity by asserting a patent infringement
 claim … alleging that a Contributor Version directly or indirectly infringes any patent"* /
@@ -559,8 +560,9 @@ and/or Derivative Materials infringe any patent worldwide"* と書く。氏は�
 権利者だけを指すので、**Licensee に対する特許主張では終了しない**」と読み、
 *"This puts Licensors & Licensees in **different positions** vis a vis patent assertions, and
 therefore **arguably violates OSD 5**"* と述べた。**対照として、Apache-2.0 / MPL-2.0 / EPL-2.0 /
-GPL-3.0 はいずれも引き金を *"any entity"*（＝当事者ではなく**対象著作物**）に置いていることを
-逐語で並べている。**
+GPL-3.0 の条文を並べている。** *"any entity"* は訴えの相手を Licensor に限定しない語で、
+**対象著作物を指す語ではない**。Work や Contributor Version への侵害主張という限定は、
+それとは別に各条の文言から読む。
 
 **(2) steward は「Licensor は役割であって人ではない」と答え、現行文言の維持を求めた。**
 
