@@ -681,17 +681,17 @@ ACD は確定した版の本文をバイトで動かさず（`FROZEN.md`・Check
 
 | 発言 | 誰が（その時の役） | 向き |
 | :-- | :-- | :-- |
-| *"Lawyers fortunately do not have a monopoly on the ability to make OSI license approval submissions."* / *"https://opensource.org/approval implies that the submitter of a normal (non-legacy) license approval request should be the license steward, while submissions for legacy approval can be by an "interested licensee"."* | Richard Fontana 氏 2020-04-22（`license-discuss`「Certifying MIT-0」・2020 年の役はドシエで確かめていない） | 第 1 文は有利（B1 —— 提出そのものは法律家でなくてよい）。第 2 文は B14 に当たる —— 新しいライセンスの提出者は steward で、ACD では `ACD-1.4.txt` の §16.5 の Steward（このリポジトリのオーナー）になる |
+| *"Lawyers fortunately do not have a monopoly on the ability to make OSI license approval submissions."* / *"https://opensource.org/approval implies that the submitter of a normal (non-legacy) license approval request should be the license steward, while submissions for legacy approval can be by an "interested licensee"."* | Richard Fontana 氏 2020-04-22（`license-discuss`「Certifying MIT-0」・2020 年の役はドシエで確かめていない） | 第 1 文は有利（B1 —— 提出そのものは法律家でなくてよい）。第 2 文は B14 に当たる —— 2020 年当時の手順について steward を通常の提出者とする個人の読み。現行の公表手順は steward を推奨するが、提出者を steward に限定していない（下記） |
 | *"In the normal "For Approval" case, it's the license steward who has appropriate standing."* | Fontana 氏 2020-05-15（`license-discuss`「What does "appropriate standing" in the review process mean?」） | B14 に当たる。手続きの「適切な資格」は steward に在る、という読み |
 | *"The OSI approves licenses one by one, not as a family. So any new version of the GPL is not automatically approved, it goes through the approval process."* | Pamela Chestek 氏 2021-11-11（委員長・`license-discuss`「OSI as guarantor for "or later" *GPL clauses」） | 提出対象の版に当たる。承認は版ごとで、新しい版は承認を引き継がない |
 
-**ACD への当て。** (1) **提出者**: Fontana 氏の読みでは、新しいライセンスの提出者は steward である。ACD の Steward はこのリポジトリのオーナーで、REVISION-PROTOCOL のゲート 0（提出はオーナーが自分の言葉で書いて送る・B14）は、手続きの資格の側からも同じ人に行き着く —— AI が代わりに出す経路は、moderator の通知（B14）とは別に、資格の読みでも開いていない。(2) **法律家**: 同じ人が、提出そのものは法律家の独占ではないと書いた。B1 の有利な側（提出の要件ではない）の、決める側に近い人の文である。(3) **版**: 承認が版ごとなら、ACD-1.4 が承認されても 1.5 は承認を引き継がない。`ACD-1.0.submission.md` の SUBMISSION-TARGET が提出対象を「適用している確定版」に置くこと（いまは 1.4）と、FROZEN.md の版ごとの凍結は、この読みに合う。1.5 を後で出すなら、もう 1 度の審査になる。
+**ACD への当て。** (1) **提出者**: [現行の公表手順](https://opensource.org/licenses/review-process)（新規ライセンスの提出資格・2026-12-01 確認）は誰でも提出できるとし、steward を推奨しつつ、提出者が自然人であることを必須とする。steward が組織ならその代理であることが望ましいという形で、steward 本人だけの資格ではない。ACD はプロジェクトのゲート 0 によりオーナーが自分の言葉で書いて送る。この運用を一般の OSI 資格要件と混同しない。AI が自律的に提出することは自然人の要件に合わず、投稿の文面には別に B14 の moderator の通知が適用される。(2) **法律家**: 同じ人が、提出そのものは法律家の独占ではないと書いた。B1 の有利な側（提出の要件ではない）の、決める側に近い人の文である。(3) **版**: 承認が版ごとなら、ACD-1.4 が承認されても 1.5 は承認を引き継がない。`ACD-1.0.submission.md` の SUBMISSION-TARGET が提出対象を「適用している確定版」に置くこと（いまは 1.4）と、FROZEN.md の版ごとの凍結は、この読みに合う。1.5 を後で出すなら、もう 1 度の審査になる。
 
-**逆側。** (1) Fontana 氏の 2 通は手続きの頁の読みを述べた個人の文で、「法律家の独占ではない」は提出の資格の話であって、法律家の目の無い本文が承認されうるという文ではない（§1.501 の Smith 氏 2021-02、§1.494 の 2025-12 の文は残る）。(2) Fontana 氏自身が、steward 以外の提出の例（GPLv3 系）を *"special cases"* として挙げており、規則は絶対ではない。(3) Chestek 氏の文は GPL の *"or later"* の条についてで、ACD は upgrade の条を持たない（§16 は新しい版を出す者を決めるが、受領者を新しい版へ移さない）—— 版ごとの承認は ACD にとって不利な制約ではなく、版を重ねるたびに審査が要るという費用である。(4) 2020 年の Fontana 氏の役は確かめていない（「決める側」と数えない）。
+**逆側。** (1) Fontana 氏の 2 通は手続きの頁の読みを述べた個人の文で、「法律家の独占ではない」は提出の資格の話であって、法律家の目の無い本文が承認されうるという文ではない（§1.501 の Smith 氏 2021-02、§1.494 の 2025-12 の文は残る）。(2) Fontana 氏自身も、steward 以外の提出の例（GPLv3 系）を *"special cases"* として挙げていた。現行手順が誰でも提出できると明示する点は、例外を推測する必要がない。(3) Chestek 氏の文は GPL の *"or later"* の条についてで、ACD は upgrade の条を持たない（§16 は新しい版を出す者を決めるが、受領者を新しい版へ移さない）—— 版ごとの承認は ACD にとって不利な制約ではなく、版を重ねるたびに審査が要るという費用である。(4) 2020 年の Fontana 氏の役は確かめていない（「決める側」と数えない）。
 
 **この節が establish しないこと。** 提出が steward 以外から出されたら受け付けられないこと。1.4 の承認が 1.5 の審査を軽くしないこと（審査で前の版をどう扱うかは、この文からは分からない）。
 
-**反映**: B14（Fontana 氏 2020-04-22・05-15 —— 提出者は steward・ゲート 0 と同じ人へ）/ B1（Fontana 氏「法律家の独占ではない」・限りつき）/ B12（Chestek 氏 2021-11-11 —— 承認は版ごと）/ errata なし。
+**反映**: B14（Fontana 氏の 2020 年の読みと、現行手順の steward 推奨・自然人必須を区別。ACD のゲート 0 は別の運用）/ B1（Fontana 氏「法律家の独占ではない」・限りつき）/ B12（Chestek 氏 2021-11-11 —— 承認は版ごと）/ errata なし。
 
 ## 1.506 「献呈の部分ではなく許諾の部分だけを評価する」と言っても、受け取られ方は「公有は open source」になる —— CC0 を招く前の会話（Fogel 氏 2012-01-03）と、「OSI は個々のライセンスを評価し、外の条件を評価しない」（Villa 氏 2012-01-02）（B4 の材料・2026-11-27）
 
@@ -757,7 +757,7 @@ ACD は確定した版の本文をバイトで動かさず（`FROZEN.md`・Check
 | 発言 | 誰が（その時の役） | 向き |
 | :-- | :-- | :-- |
 | *"There has not been any feedback on the license submission of PSF-2.0 so far, see the post below."* / *"Is there anything the community can do to facilitate the process?"* | Max Mehl 氏 2026-11-20（提出者・DB Systel の署名・決める側ではない・`license-review`） | 両側。§1.66 が「道 B（既に使われていること）」と呼んだ型の提出 —— 数十年使われ、既承認の Python-2.0.1 の構成要素で、採用 3 件を挙げる —— でも、72 日のあいだ決める側の返事が無かった |
-| *"PSF currently lacks the resources to go through this process and would be happy if I would do this"*（2026-09-09 の提出の文） | Mehl 氏 2026-09-09 | §1.505 に当たる。steward（PSF）でない人が steward の了解を得て出した提出 —— Fontana 氏 2020 の「通常の提出者は steward」の読みの例外の形 |
+| *"PSF currently lacks the resources to go through this process and would be happy if I would do this"*（2026-09-09 の提出の文） | Mehl 氏 2026-09-09 | §1.505 に当たる。steward（PSF）でない自然人が steward の了解を得て出した提出。現行手順は誰でも提出でき、steward を推奨するとしている |
 
 **ACD への当て。** (1) **沈黙の読み（against #117）**: #117 は「我々の下位類型では沈黙の基準率が慰めにならない」と書いた。PSF-2.0 は我々と正反対の下位類型（採用・先例・経験のある提出者）で、それでも `license-review` で 72 日返事が無い。沈黙は ACD の弱点だけに特有のものではない、と読める側の材料である。(2) **審査の容量（against #29）**: この記録が直接示すのは、採用実績と既承認の組合せ本文への採用歴がある提出でも、公開の返信をすぐ得られるとは限らないことだけである。人手不足、審査の容易さ、承認への近さはこの 1 件からは測れない。ACD の長さ（B3）や新しさ（B10）の負担は別に説明し、この無返信をその原因や容量の証明にしない。(3) **B2**: 採用実績があっても早い返信は保証されなかった。
 
