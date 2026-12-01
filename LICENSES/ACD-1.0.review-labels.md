@@ -81,7 +81,8 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録・�
 > *"You bring up the vanity licenses, the crayon licenses, etc. **The CAL is none of those.**"*
 
 **これは Lindberg 氏が label に反論した記録であり、その表明が承認を生んだことや、
-唯一の有効な対策であることは示していない。** ACD についても類型の否定だけでは足りず、
+唯一の有効な対策であることは示していない。** **我々の入口ページは既に弱点を先に述べているが、
+「この類型ではない」と正面から言ってはいない。** ACD についても類型の否定だけでは足りず、
 引用が指摘した解釈のばらつきや、現行基準の明瞭性・重大な曖昧さに各条で答える必要がある。
 
 ### ⚠ この節が establish しないこと
@@ -115,8 +116,8 @@ McCoy Smith 氏 2020-04-01 / Lawrence Rosen 氏 2020-04-01・いずれも `licen
 > cannot be reused by others**. Many, but not all, of these licenses fall into the category of
 > **vanity licenses**."*
 
-**出典の扱い（2026-12-01 確認）**: 当初は 3 人の引用の一致だけを確認していたが、
-[OSI の現行掲載ページ](https://opensource.org/proliferation-report)にも同じ分類説明がある。
+**出典の扱い**: **我々が確かめたのは「リスト上で 3 人が同じ文を引用している」ことであって、
+`opensource.org/proliferation-report` の現行ページの文言ではない**（当たっていない）。2026-10-28 に別の AI が報告書を全文読んだと `ACD-1.4-RESEARCH-RECORDS.md` に書き、2026-12-01 の別の AI の PR も [現行掲載ページ](https://opensource.org/proliferation-report) に同じ分類説明があると書く —— 我々は写しを持たない。
 **再利用できないことは vanity の必要十分な条件だとは書かれていない。**
 
 ### 再利用性に関する見解を条ごとに当てる —— Marc Jones 氏の 4 段テスト（`license-discuss` 2019-02-11）
@@ -147,7 +148,7 @@ significantly reduce the risk of a return to vanity license proliferation"* と�
 **⚠ 逆側を同じ重さで**: **steward を本文に置く承認済みライセンスもある。**
 [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/) §10.1 は Mozilla Foundation を steward とし、
 新版の公表権限を定める。§10.3 は改名等を条件に他者の改変版も許す。**ACD との比較は、
-本文内か外かではなく、誰がどの名称で何を公表できるかに当てる**（2026-12-01 照合）。
+本文内か外かではなく、誰がどの名称で何を公表できるかに当てる**（2026-12-01 に別の AI が mozilla.org の本文を読んだと書く・我々は写しを持たない。同旨は `ACD-1.1-SELF-AUDIT-2.md` の表）。
 **MIT / 0BSD / Unlicense は steward を本文に持たない。** そして**書いた理由は E14**
 ——識別子が固定テキストを指し続けることを、登録簿が引き受けるまでのあいだ本文で保つためで、
 `ACD-1.1-CHANGELIST.md` §2.6 はそれを「**登録されるまでの橋**」と呼んでいる。
