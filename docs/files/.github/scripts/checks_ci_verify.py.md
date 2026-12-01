@@ -90,6 +90,7 @@ Check 489 は `clause_ref_lint.py --reference-self-test` で、§とSection/Sect
 - Check 489 は `clause_ref_lint.py --self-test-version-owner` を実行し、比較相手の版で ACD の曖昧な参照を隠さないこと、直接に他版を指す参照と従来の ACD 版宣言を保持することを対照する。
 - Check 489 は `measure_list_verbosity.py --self-test` で mailbox 同定の合成対照も実行する。公開アーカイブは取得しない。
 Check489は `moved_clauses --command-self-test` の26条件で、動作の混在や余分な引数が固定の書込みを起こさないことを検査する。正常動作も合成の一時repoで実行し、実際の草案や門には触れない。
+- Check 489 は `measure_quote_drift.py --input-self-test` の終了 0 と正の実行件数も確かめる。空の本文や凍結後の案内を引用0件の結果に変えず、条本文がある正常入力の正規化を保つ対照を実行する。実際の条文・提出物を書き換えない。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
