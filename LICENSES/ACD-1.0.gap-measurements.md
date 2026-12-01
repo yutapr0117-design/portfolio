@@ -730,13 +730,15 @@ David A. Wheeler 氏が「Public Domain」を OSI のライセンスの一覧に
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"So, perhaps, OSI's main business has been certifying particular legal documents, and there simply is no standard one in the sphere that's been considered (justifiably or not) "public domain". There is CC-0, which I believe meets the OSD. I suppose, say, the SQLite project could offer their own legal notice as the equivalent of a license for certification, and then OSI would have to face the issue."* | Richard Fontana 氏 2011-09-07（当時 Red Hat）| 審査の対象は特定の文書で、公有化の分野には標準の文書が無かった、という見立て。ACD は名前と版を持つ固定した文書（§16.4）で、その欠けていたものに当たる。同じ文で CC0 は OSD に適合すると述べている |
+| *"So, perhaps, OSI's main business has been certifying particular legal documents, and there simply is no standard one in the sphere that's been considered (justifiably or not) "public domain". There is CC-0, which I believe meets the OSD. I suppose, say, the SQLite project could offer their own legal notice as the equivalent of a license for certification, and then OSI would have to face the issue."* | Richard Fontana 氏 2011-09-07（当時 Red Hat）| 公有という状態の代わりに特定の法的文書を審査へ出す、という 2011 年の見立て。同じ通は CC0 の存在と、OSD を満たすとの氏の見解も述べる。ACD が名前と版を持つ固定した文書（§16.4）であることは、この発想と整合するが、現在も埋まらない gap があることまでは示さない |
 | *"once it is established that something is in the public domain, that thing is open source."* | Karl Fogel 氏 2011-09 | 公有の状態そのものは open source と読む立場 |
 | *"The issue is not whether PD works are open source, but whether they exist -- that is, whether merely saying so can make a work public domain."* | John Cowan 氏 2011-09 | 問題は宣言で公有になるかどうかだ、という指摘。§4.4 は §3 が効くかどうかに依らずに許諾を立てるので、この問いに答えを預けない |
 
 **逆側。** Cowan 氏は同じスレッドで、公有の作品を改変すると改変分は改変者の著作物になると述べ、*"That's what makes public-domain notices really bad."* と書いた。ACD では寄与は §2.6 で同じ条件に入るが、寄与として出されない改変は改変者の条件で配られる（§4.5）。これは許容型と同じ性質で、ACD が直すものではない。
 
 **この節が establish しないこと。** 個人の発言で、OSI の決定ではない。Fontana 氏の文は「審査することになる」という見立てで、承認するとは述べていない。
+
+**2026-12-01 訂正:** 旧文は ACD が「その欠けていたものに当たる」と述べたが、[2011 年の見立て](https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2011-September/017329.html) を現在の不足の根拠にはできない。後年には、献呈と許諾の文言を持つ [Unlicense が 2020-06-12 に承認されている](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-June/004890.html)。これは全法域での効力や ACD の承認を決めるものではないが、「審査対象になる文書が無い」という説明を現在へ持ち越すことはできない。いまの gap は、CC0・Unlicense を含む既存の手段と何が違い、その差がなぜ必要かを B10 の実質的な比較で示す。
 
 ## 1.149 明示の特許許諾、すぐ退けられる類型、共同体への必要性の説明 —— 審査の手順をめぐる 2018〜19 年の議論（2026-11-08）
 
