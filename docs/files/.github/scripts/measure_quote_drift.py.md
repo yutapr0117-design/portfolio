@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_quote_drift.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定手順) / .github/scripts/measure_citation_drift.py (条番号の意味の drift を測る姉妹の道具)
 ---
 
@@ -21,6 +21,8 @@ canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定手順) / .github/sc
 2026-11-01 に道具化）。
 
 ## How
+
+比較元・比較先は `N.M` の形で 0〜2 個指定する。1 個ならその版から現行草案へ比較する。余分な引数・不明なオプション・不完全な版番号は、本文を読む前に終了 2 とし、測定結果を出さない。`comparison_versions()` を条番号 drift と共有する。
 
 ```sh
 python3 .github/scripts/measure_quote_drift.py            # 1.0 → 現行草案（導出）
