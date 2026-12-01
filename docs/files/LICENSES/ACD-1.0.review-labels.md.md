@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-labels.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人, 後任 AI
-last-updated: 2026-09-19
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (ここから切り出した) / LICENSES/ACD-1.0.against.md (#157 / #158 / #160 / #161) / LICENSES/ACD-OSI-BOTTLENECKS.md (B1 / B2)
 ---
 
@@ -26,6 +26,8 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (ここから切り出し�
 この 2 節は「**我々の類型が、その人たちの語彙ではどう呼ばれるか**」である。
 
 ## How
+
+§1.98 は提出と実際の法的レビューの取得を区別する。提出だけで B1 が解消したとは扱わず、レビューした者・対象版・範囲・結果の記録を確かめる。
 
 - **掘り方は 2 節とも同じ**: **第三者が使った語を、アーカイブ 145 か月分の corpus 全体に当てる。**
   **crayon は 15 ファイル、vanity は 10 ファイル**で実在した。

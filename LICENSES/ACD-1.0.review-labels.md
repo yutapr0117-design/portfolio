@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-labels.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-27
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録・ここから切り出した) / LICENSES/ACD-1.0.against.md (#157 / #160 / #161) / LICENSES/ACD-OSI-BOTTLENECKS.md (B1 / B2)
 ---
 
@@ -59,8 +59,10 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録・�
 
 ### だからこの発見は、B1 を作り直す
 
-**register B1（弁護士レビュー不在）は class 1 で「提出することが弁護士の目を通す経路」と記録されている
-——それは今も真である。** **だが Chestek 氏の 1 文は、B1 の下に *AI で動かせる* 部分があることを示す。**
+**register B1（弁護士レビュー不在）は、提出しただけでは解消しない。** 提出は審査を求める行為であり、
+弁護士が実際に読むことも、特定の範囲をレビューすることも保証しない（`ACD-OSI-BOTTLENECKS-EXTERNAL.md` B1）。
+レビューを受けたかどうかは、読んだ者・対象版・範囲・結果の記録で別に確かめる。
+**一方、Chestek 氏の 1 文は、B1 の下に *AI で動かせる* 部分があることを示す。**
 
 | | |
 | :-- | :-- |
