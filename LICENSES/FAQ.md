@@ -244,6 +244,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A15. 公共調達・組織のポリシーで「OSI 承認済み」が要件になっている
 
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `statusAtFixing.osiApproved` の記録日は同じオブジェクトの date にある。固定日の記録を現在の認定状況として取り込むと、後日の変更を検出できない。調達要件を判定するときは、対象版と照会日を照合し、OSI の一覧で確認した結果を別に記録する。
+
 **その場合は使えない。** ACD は**どの版も OSI 承認を受けていない**（1.0 を `license-discuss` へ投稿した段階で、承認申請の窓口である `license-review` へは未提出）。
 
 > **English:** If your policy requires an OSI-approved licence, ACD does not qualify today, and
