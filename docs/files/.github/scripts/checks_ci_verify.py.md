@@ -178,6 +178,7 @@ Check 489 は添付生成器の30合成条件を実行する。正常出力のby
 Check 489は `census_decision_statements.py --self-test-noreview` の一時mbox12対照を実行する。同件名の後年の提出を落とさないこと、継続中の会話の返信を先頭へ繰り上げないこと、日付不明では出力前に止まることを守る。全アーカイブの再集計や法的レビューの認定は行わない。
 - Check 489 は `measure_quote_drift.py --self-test` も実行し、引用・条番号・提出監査・参照lintの既定対象を複数草案から黙って選ぶ退行を止める。実際の草案や凍結本文は変更せず、一時ディレクトリで候補なし・単独・複数・凍結案内の対照を作る。
 - Check 489 は `_selftest_rule_length.py` の12対照を実行する。実 rules CLI の419/420/421/1600字、通常候補・非対象・引用・重複と、保存済み Randal 氏の429字の候補を一時mboxから照らす。正式なアーカイブの取得や読了は行わない。
+- Check 489 の `_selftest_topic_wrapping.py` は実際の `census_decision_statements.py threads` を一時 Git 内で呼び、話題/決定の複語の折返し・空段落・引用・通の境界を JSON と順位表の 36 対照で確かめる。実資料は保存済み公開 3 通のみで、正式な候補・読了・AS-OF は書き換えない。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
