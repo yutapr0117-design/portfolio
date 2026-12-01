@@ -29,7 +29,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > Section 16.1 gives a notice form, and Section 16.2 says that the identifier, an SPDX tag, or a
 > reference by name and version is sufficient notice.
 
-**先に確認すること**: **あなたがその作品の権利を持っているか**。職務著作や譲渡で雇用主が権利を持つ場合、あなたは適用できる立場にない（**A20** 参照）。共同で作ったものなら **A26** も見ること。
+**先に確認すること**: **あなたがその作品のどの権利を持ち、誰のために適用する権限があるか**。職務著作や譲渡で雇用主が持つ権利は、あなた自身の適用だけでは与えられない（§2.7）。雇用主のために適用するなら、その権限を確かめる。一方、法域や契約によりあなたに人格権等が残る場合は、その権利の限りで適用しうる（§1.4・**A20** 参照）。共同で作ったものなら **A26** も見ること。
 
 **適用の仕方**: §16.1 の書式の通知を作品に添える。全文の同梱は不要で、§16.2 のとおり、識別子 `ACD-1.4`、`SPDX-License-Identifier: ACD-1.4` か `LicenseRef-ACD-1.4` の tag、または**名前と版**による言及で通知として足りる。**名前だけでは足りない**。ここは ACD 本文が十分な通知として扱う形の説明で、SPDX の登録を意味しない。**実際に SPDX 欄へ書くときは、未収録の間は `SPDX-License-Identifier: LicenseRef-ACD-1.4` を使う**（A10・`ADOPTING.md`）。
 
@@ -337,9 +337,12 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 > Dedication **"to the extent that person or entity holds or may hold Covered Rights, Moral
 > Rights, or patent claims in it"**, and Section 16.3 lets anyone apply it to material in which
 > they hold or may hold rights of their own.
-> If your employer holds the rights — through a work-for-hire rule, an employment agreement,
-> or an assignment — then you are not the person who can apply this, and applying it does not
-> transfer anything you do not have (Section 2.7).
+> If your employer holds economic rights — through a work-for-hire rule, an employment
+> agreement, or an assignment — your own dedication cannot grant those employer-held rights
+> (Section 2.7). Check whether you are authorized to act on the employer’s behalf. Employment
+> or assignment does not necessarily remove all rights of your own: moral rights may remain
+> with you under applicable law, and your dedication reaches only rights you hold
+> (Sections 1.4 and 2.7).
 >
 > The instrument does not warn you about this and cannot: Section 13.2 disclaims any warranty
 > that the Dedicator holds any right in the Work. **Check before you apply it, not after.**
