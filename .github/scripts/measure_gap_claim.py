@@ -18,7 +18,8 @@ ACD-1.0 §6 / §8.4 / §9 が扱う主題の語が現れるか。
 述べ、約因の欠けで無効を主張しない）の語は、承認済みの本文にも現れるが**逆の向きで**現れる ——
 *estoppel* は「黙示の許諾を生まない」の列挙に、*consideration* は「条件の対価」に。語の有無を数えると
 「在る」と出て誤る。ゆえに文ごとに向きを機械で仕分けて出す。**仕分けは候補であって判定ではない**
-（--verbose で文を出すので、人が読む）。
+（--verbose で文を出すので、人が読む）。対応する肯定表現を確認できない候補や、明示的な否定・
+競合を検出した候補は other に残す。一般の自然言語の否定範囲や法的効果を解釈するものではない。
 
 使い方:
     python3 .github/scripts/measure_gap_claim.py                 # SPDX の承認済み全件（ネットワーク）
@@ -62,7 +63,7 @@ TERMS = {
 }
 
 # 向きつきの語族: (表示名, 文を拾う正規表現, ACD の条, [(向きの名, その向きと読む正規表現)])。
-#   向きは上から順に当て、どれにも当たらない文は "other"。ACD の向きの名は "ACD's direction" で始める。
+#   向きの競合・未対応の言い回しは "other"。ACD の向きの名は "ACD's direction" で始める。
 DIRECTED = [
     ("independent(ly) of", r"\bindependent(?:ly)? of\b", "§2.4 / §4.4", [
         ("ACD's direction: a grant stands independently of another",
@@ -84,17 +85,68 @@ DIRECTED = [
 ]
 
 
+# 語があるだけでは肯定の命題にならない。以下は対応する限定的な言い回しであり、
+# 自然言語の意味や法的効果を証明しない。否定語を文全体で一律に除外すると、別の
+# 文節の「通知は不要」まで独立した肯定を消すため、対象の述語に結び付ける。
+_NONASSERT = r"\b(?:(?:will|shall) not assert|covenants? not to assert)\b"
+_ASSERTED = {
+    "independent(ly) of": (
+        r"\b(?:is(?: granted)?|are|stands?|operates?(?: in (?:their|its) favou?r)?) "
+        r"independent(?:ly)? of\b"),
+    "fallback": r"\bnot (?:as )?(?:a )?fall-?back\b|\bnone is (?:a )?fall-?back\b",
+    "estoppel / estopped": (
+        r"\b(?:is|are|shall be|will be) estopped from (?:denying|challenging)\b[^.;]{0,80}"
+        r"\b(?:grant|licen[cs]e|dedication)\b|" + _NONASSERT
+        + r"[^.;]{0,250}\bestopped from doing so\b"),
+    "consideration": (
+        _NONASSERT + r"(?=[^.;]{0,250}\b(?:revocable|ineffective|invalid)\b)"
+        r"(?=[^.;]{0,250}\b(?:want|lack|absence|failure) of consideration\b)|"
+        r"\b(?:will|shall|does|do|must) not fail (?:for (?:want|lack|absence|failure) of|without) consideration\b"),
+    "rely / reliance": (
+        r"\breliance is (?:the|a|an) purpose\b|\bpurpose (?:of [^,;]{1,60} )?is reliance\b|"
+        r"\b(?:intends? that|intending that|is intended to (?:induce|enable|support))\b"
+        r"[^,;]{0,80}\brel(?:y|ies|ied|ying|iance)\b"),
+}
+_OPPOSED = {
+    "independent(ly) of": (
+        r"\b(?:not|never|no longer) (?:granted )?independent(?:ly)? of\b|"
+        r"\b(?:no|none of (?:the|these|those)) (?:patent |copyright )?"
+        r"(?:licen[cs]es?|grants?|permissions?|covenants?|waivers?|dedications?) "
+        r"(?:is|are)(?: granted)? independent(?:ly)? of\b"),
+    "fallback": r"\b(?:this|the|a|an) (?:grant|licen[cs]e|permission|covenant) is (?:a )?fall-?back\b",
+    "estoppel / estopped": (
+        r"\b(?:not|never) (?:be )?estopped\b|"
+        r"\b(?:no|neither) (?:dedicator|grantor|licensor|contributor) is estopped\b"),
+    "consideration": r"(?<!not )\bfail(?:s|ed)? for (?:want|lack|absence|failure) of consideration\b",
+    "rely / reliance": r"\breliance is not (?:the|a|an) purpose\b|\bpurpose (?:of [^,;]{1,60} )?is not reliance\b",
+}
+
+
+def _direction(sentence: str, family: str, dirs: list[tuple[str, str]]) -> str:
+    """Supported assertion candidates only; competing cues stay available for human review."""
+    labels = {d for d, rx in dirs if re.search(rx, sentence, re.I)}
+    if len(labels) != 1:
+        return "other"
+    label = labels.pop()
+    if label.startswith("ACD's direction") and (
+        not re.search(_ASSERTED[family], sentence, re.I)
+        or re.search(_OPPOSED[family], sentence, re.I)
+    ):
+        return "other"
+    return label
+
+
 def sentences(text: str) -> list[str]:
     return re.split(r"(?<=[.;])\s+", " ".join(text.split()))
 
 
 def directions(text: str) -> dict[str, dict[str, list[str]]]:
-    """{語族: {向き: [文]}}。語族の語を持つ文ごとに、最初に当たった向きへ入れる。"""
+    """{語族: {向き: [文]}}。肯定・否定・競合を限定的に確認し、未対応は other に残す。"""
     out: dict[str, dict[str, list[str]]] = {}
     for name, rx, _cl, dirs in DIRECTED:
         for s in sentences(text):
             if re.search(rx, s, re.I):
-                label = next((d for d, drx in dirs if re.search(drx, s, re.I)), "other")
+                label = _direction(s, name, dirs)
                 out.setdefault(name, {}).setdefault(label, []).append(s)
     return out
 
@@ -128,12 +180,55 @@ _SELF_TEST = [
 ]
 
 
+# 人工の対照。実在するライセンスの引用や法的評価として扱わない。
+_DIRECTION_CONTROLS = [
+    ("No licence is granted independently of another licence.", "independent(ly) of", "other"),
+    ("The licence is not granted independently of another licence.", "independent(ly) of", "other"),
+    ("None of these grants are independent of another grant.", "independent(ly) of", "other"),
+    ("The Dedicator is not estopped from denying the grant.", "estoppel / estopped", "other"),
+    ("No grantor is estopped from denying the grant.", "estoppel / estopped", "other"),
+    ("This grant fails for want of consideration.", "consideration", "other"),
+    ("This grant is offered without consideration.", "consideration", "other"),
+    ("The purpose of this licence is to disclaim reliance.", "rely / reliance", "other"),
+    ("Reliance is not the purpose of this licence.", "rely / reliance", "other"),
+    ("The purpose of this licence is to prohibit reliance.", "rely / reliance", "other"),
+    ("No fee is due when this grant is a fallback for another.", "fallback", "other"),
+    ("The grant is not only a fallback for another.", "fallback", "other"),
+    ("This grant is not a fallback for another.", "fallback", "ACD's direction"),
+    ("Each grant has its own terms, none is a fallback for another.", "fallback", "ACD's direction"),
+    ("This grant shall not fail for want of consideration.", "consideration", "ACD's direction"),
+    ("The Dedicator is estopped from denying the grant.", "estoppel / estopped", "ACD's direction"),
+    ("The Dedicator intends that others rely on this Dedication.", "rely / reliance", "ACD's direction"),
+    ("The licence is not revocable, and this grant stands independently of another grant.",
+     "independent(ly) of", "ACD's direction"),
+    ("No fees are due, and the Dedicator is estopped from denying the grant.",
+     "estoppel / estopped", "ACD's direction"),
+    ("No reporting duty is imposed, and the grant shall not fail for want of consideration.",
+     "consideration", "ACD's direction"),
+    ("Notices are not required, and reliance is the purpose of this Dedication.",
+     "rely / reliance", "ACD's direction"),
+    ("No fee is charged, and this grant is not a fallback for another.", "fallback", "ACD's direction"),
+    ("This grant is independent of another grant, but this grant is not independent of that grant.",
+     "independent(ly) of", "other"),
+    ("The Dedicator is estopped from denying the grant, but no grantor is estopped from denying the grant.",
+     "estoppel / estopped", "other"),
+    ("This grant shall not fail for want of consideration, but this grant fails for want of consideration.",
+     "consideration", "other"),
+    ("Reliance is the purpose of this licence, but reliance is not the purpose of this licence.",
+     "rely / reliance", "other"),
+    ("This grant is not a fallback for another, but this grant is a fallback for another.",
+     "fallback", "other"),
+    ("This licence disclaims reliance.", "rely / reliance", "disclaims reliance"),
+]
+
+
 def self_test() -> int:
     import contextlib
     import io
     from unittest.mock import patch
     bad = []
-    for text, family, want in _SELF_TEST:
+    cases = _SELF_TEST + _DIRECTION_CONTROLS
+    for text, family, want in cases:
         got = list(directions(text).get(family, {"(no sentence)": []}))
         if len(got) != 1 or not got[0].startswith(want):
             bad.append(f"{family}: expected '{want}…', got {got} for {text[:60]!r}")
@@ -154,7 +249,7 @@ def self_test() -> int:
     bad.extend(report_regressions())
     for b in bad:
         print("FAIL:", b)
-    total = len(_SELF_TEST) + len(corpus_cases)
+    total = len(cases) + len(corpus_cases)
     print(f"self-test: {total - len(bad)} / {total} direction and corpus checks passed")
     return 1 if bad else 0
 
