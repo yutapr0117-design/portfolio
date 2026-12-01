@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/rehearse_version_freeze.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/prepare_version_freeze.py (予行する道具) / .github/workflows/mutation-probe.yml (週次の実行)
 ---
 
@@ -26,6 +26,8 @@ HEAD を別の worktree に取り出して確定の道具を走らせ、新し�
 consistency は最後の成功・失敗集計まで出たことを確認する。終了コード 0 は成功集計、終了コード 1 は件数の合う失敗集計を必要とし、シグナル停止・起動エラー・途中までの出力は予行失敗になる。最終集計にだけ出たエラーも `EXPECTED` と照合する。`python3 -m doctest .github/scripts/rehearse_version_freeze.py` で、異常終了・途中終了・完了した成功・想定内の失敗を対照できる。
 
 ## Constraints
+
+確定へ渡す日付と日付付き記録の比較は、開始時の UTC の日付を 1 回だけ取得して使う。子の確定処理と整合性検査にも、元の環境設定を保って `TZ=UTC` を渡す。開始後の日境界で履歴の比較日が変わることを防ぎ、UTC より遅い現地の日付を使う子が確定日を未来と扱わないようにする。Check 504b は最小の合成 tree を使い、日付が前後する 2 条件・UTC の対照・UTC の日境界をまたぐ時計を、子プロセスへの引数と履歴の検出結果で確認する。
 
 - 上の doctest は Check 504b からも毎回実行する。
 
