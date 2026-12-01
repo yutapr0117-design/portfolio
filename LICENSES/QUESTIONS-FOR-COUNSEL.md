@@ -261,11 +261,7 @@ https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-ch
 
 *The paragraph on what a German attorney has written about the closest instrument for this question (added 2026-11-16 or later) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side" (moved unchanged on 2026-11-30).*
 
-(m) A non-exclusive licence in France (added 2026-11-30 from Muse's PR 4610). CPI article L131-3 is not among
-our snapshots; Muse's PR describes it as requiring that each right assigned be mentioned distinctly and that the
-field of exploitation be delimited as to scope, purpose, place and duration. The Cour de cassation limited it in
-2006 to the contracts L131-2 names (read 2026-11-30 at https://www.legifrance.gouv.fr/juri/id/JURITEXT000007505716); another AI's (Muse's) PR 4610 reports, which we have not checked, that the 2016 'Création' law widened the words of L131-2 (the decisions are in
-[`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side"). We ask, first, after the 2016 wording, does L131-3's requirement reach every contract of the author, including a
+(m) A non-exclusive licence in France (checked 2026-11-30). [CPI L131-3](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278958) requires distinct mention of assigned rights and delimitation of their exploitation by scope, purpose, place and duration. The 2016 amendment of L131-2 and the 2024 *Chris Music* judgment are now checked in their official texts: the judgment distinguishes the author’s contracts from an assignee’s contracts with downstream exploiters. See [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side". We ask, first, after the 2016 wording, does L131-3's requirement reach every contract of the author, including a
 non-exclusive licence given to the public? And second, if it does, does §4.1's *"for any purpose whatsoever"* (1.5
 draft 2.2) count as a delimitation of its destination, or is answering a requirement to delimit with "without
 limit" no delimitation at all?
