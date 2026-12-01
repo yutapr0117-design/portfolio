@@ -9,12 +9,8 @@ canonical-ref: LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2
 
 **この文書の対象は「理事会が何を決めたか」である。** メーリングリスト上の議論は
 `ACD-1.0.review-corpus.md`（アーカイブ全体の測定）と `ACD-1.0.review-precedents.md`
-（個別スレッドの読み）が扱う。**リストには議論だけでなく、委員長による決定の通知も載る。**
-[公式手続の Issuing the final decision](https://opensource.org/licenses/review-process) は、委員長が理事会の決定をリストへ報告すると定める。
-実例は [Unlicense の承認通知（2020-06-16）](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-June/004890.html) と
-[Setup Tool License 1.3 の不承認通知（2024-09-08）](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2024-September/005524.html) で、どちらも引用した過去の勧告と、決定を報告する本文を区別できる。
-**節を足すときは、掲載媒体だけでなく、その文が「議論」「勧告」「決定の通知」「議事録」のどれかを確かめる。**
-対象版・決議日・通知日・発信者の資格を分け、決定の通知と議事録を突き合わせる。一方だけで帰結を網羅したとは扱わない。
+（個別スレッドの読み）が扱う。**リストには議論だけでなく、委員長による決定の通知も載る。** [公式手続の Issuing the final decision](https://opensource.org/licenses/review-process) は、委員長が理事会の決定をリストへ報告すると定める。実例は [Unlicense の承認通知（2020-06-16）](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-June/004890.html) と [Setup Tool License 1.3 の不承認通知（2024-09-08）](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2024-September/005524.html) で、どちらも引用した過去の勧告と、決定を報告する本文を区別できる。
+**節を足すときは、掲載媒体だけでなく、その文が「議論」「勧告」「決定の通知」「議事録」のどれかを確かめる。** 対象版・決議日・通知日・発信者の資格を分け、決定の通知と議事録を突き合わせる。一方だけで帰結を網羅したとは扱わない。
 
 **一次資料は `rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt` に無改変で在る。**
 ここに書くのは分析であり、逐語の権威はあちらである。
