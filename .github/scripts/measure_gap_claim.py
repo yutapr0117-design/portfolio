@@ -218,7 +218,7 @@ def main() -> int:
             print(f"      {len({lid for lid, _s in v}):3d}  {d}" + (f"  {sorted({lid for lid, _s in v})}" if verbose and v else ""))
             if verbose:
                 for lid, sent in v:
-                    print(f"           {lid}: {sent[:200]}")
+                    print(f"           {lid}: {sent}")
     if failures:
         print(f"  WARNING: {len(failures)} fetch failure(s). A failure is not counted as zero: {failures}")
 
