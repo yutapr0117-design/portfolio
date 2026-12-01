@@ -181,11 +181,15 @@ def run(ctx):
     #   d7 の注意: 題の行に当たらない sed は 0 行を出し、shasum は空の値 (e3b0c442…) を返すので、「一致」だけを見ると空の値で緑に
     #   なる。行数と語数 (length_sites の「題名から」と同じ数え方) も照らし、空なら RED にする
     import hashlib as _h472p
+    import doctest as _dt472p
+    import _lib_review_commands as _commands472p
     _sub472p = (ROOT / "LICENSES" / "ACD-1.0.submission.md").read_text(encoding="utf-8")
     from submission_gate import canonical_attachment_row, attachment_selftest_errors
     _tg472p = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", _sub472p)
     _row472p, _bad472p = canonical_attachment_row(_sub472p, _tg472p.group(1) if _tg472p else "(提出対象不明)")
     _bad472p.extend(f"添付の自己対照: {_case}" for _case in attachment_selftest_errors())
+    if _dt472p.testmod(_commands472p, verbose=False).failed:
+        _bad472p.append("検証コマンドの完了状態の自己検査が失敗")
     _vals472p = re.search(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", _row472p)
     # 再現のコマンドは shasum -a 256 (mac) と sha256sum (Linux) のどちらの形も読む。欄に両方を併記すれば両方を照らす
     #   (2026-11-24・d7 の候補・6d の依頼: Linux の審査者は sha256sum を使うことが多い)
@@ -215,10 +219,10 @@ def run(ctx):
                 _tool472p = "sha256sum" if _sh472p.which("sha256sum") else "shasum -a 256"
             _cmd_shell472p = _c472p.group(0).strip("`").replace("\\|", "|").replace(_c472p.group(2), _tool472p)
             _run472p = subprocess.run(_cmd_shell472p, shell=True, cwd=ROOT, capture_output=True, text=True)
-            _shell_sha472p = (_run472p.stdout.split() or [""])[0]
-            if _shell_sha472p != _sha472p:
-                _bad472p.append(f"欄のコマンド ({_c472p.group(2)}) を shell で実行した SHA-256 {_shell_sha472p[:12] or '(出力なし)'}… が、"
-                                f"切り出しの {_sha472p[:12]}… と違う (この環境の sed が欄の形を同じに読まない)")
+            _problem472p = _commands472p.sha256_result_problem(
+                _run472p.returncode, _run472p.stdout, _run472p.stderr, _sha472p)
+            if _problem472p:
+                _bad472p.append(f"欄のコマンド ({_c472p.group(2)}) の実行: {_problem472p}")
         if not _n_lines472p or not _n_words472p:
             _bad472p.append(f"再現のコマンドの出力が空 ({_src472p.name} に区切り線が無いか、その下が空)")
         _want472p = (int(_vals472p.group(1).replace(",", "")), int(_vals472p.group(2).replace(",", "")), _vals472p.group(3))
