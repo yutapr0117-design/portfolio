@@ -21,6 +21,8 @@ def parse_robots_groups(src: str) -> list[tuple[list[str], list[tuple[str, str]]
     - ``#`` は**行のどこからでも**コメントを始める (``Disallow: / # tmp`` の値は ``/``)。
     - 連続する ``User-agent:`` 行は 1 つのグループを成す。rule の後に来た
       ``User-agent:`` が次のグループを始める。空行とコメント行はグループを終えない。
+    - ``Sitemap`` / ``Crawl-delay`` 等の拡張行は Allow / Disallow の rule と数えず、
+      グループ境界を変えない (RFC 9309 §2.2.4)。
     - 最初の ``User-agent:`` より前の rule は agent 空のグループに入れて返す
       (RFC は無視せよと言うが、検査側が見落とさないように残す)。
 
@@ -46,8 +48,7 @@ def parse_robots_groups(src: str) -> list[tuple[list[str], list[tuple[str, str]]
         elif key in ("allow", "disallow"):
             rules.append((key, value))
             seen_rule = True
-        else:
-            seen_rule = seen_rule or bool(agents)
+        # Other records must not interfere with standard group parsing (RFC 9309 §2.2.4).
     if agents or rules:
         groups.append((agents, rules))
     return groups
@@ -56,3 +57,23 @@ def parse_robots_groups(src: str) -> list[tuple[list[str], list[tuple[str, str]]
 def robots_full_site_disallow(value: str) -> bool:
     """``Disallow:`` の値が全サイトを拒否するか (``/`` / ``/*`` / ``/*$``)。"""
     return bool(_ROBOTS_FULL_SITE.match(value.strip()))
+
+
+def robots_group_errors() -> list[str]:
+    """Extensions between user-agent lines cannot detach a shared crawl rule."""
+    both = [(["a", "b"], [("disallow", "/LICENSES/")])]
+    cases = [
+        ("plain agents", "User-agent: A\nUser-agent: B\nDisallow: /LICENSES/", both),
+        ("comments", "User-agent: A\n\n# comment\nUser-agent: B\nDisallow: /LICENSES/ # end", both),
+        ("rule boundary", "User-agent: A\nAllow: /\nSitemap: https://example.invalid/map.xml\nUser-agent: B\nDisallow: /LICENSES/",
+         [(["a"], [("allow", "/")]), (["b"], [("disallow", "/LICENSES/")])]),
+        ("empty rule boundary", "User-agent: A\nDisallow:\nCrawl-delay: 5\nUser-agent: B\nAllow: /",
+         [(["a"], [("disallow", "")]), (["b"], [("allow", "/")])]),
+        ("last empty", "User-agent: A\nSitemap: https://example.invalid/map.xml", [(["a"], [])]),
+        ("before agent", "Sitemap: https://example.invalid/map.xml\nDisallow: /outside\nUser-agent: A\nAllow: /",
+         [([], [("disallow", "/outside")]), (["a"], [("allow", "/")])]),
+    ]
+    for extension in ("Sitemap: https://example.invalid/map.xml", "Crawl-delay: 5", "X-Policy: example"):
+        cases.append((extension, f"User-agent: A\n{extension}\nUser-agent: B\nDisallow: /LICENSES/", both))
+    return [f"robots group self-test: {name}" for name, text, expected in cases
+            if parse_robots_groups(text) != expected]

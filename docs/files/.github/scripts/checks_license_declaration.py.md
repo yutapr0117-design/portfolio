@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_declaration.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-08
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース)
 ---
 
@@ -18,6 +18,9 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 ## How (usage)
 
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。
+
+444d の robots 判定は `_lib_robots.robots_group_errors()` の正負対照も実行する。
+Sitemap 等の拡張行が User-agent の間にあっても共有 rule の所属を保ち、本文と記述子を拒否される agent を落とさない。
 
 ## Constraints
 
