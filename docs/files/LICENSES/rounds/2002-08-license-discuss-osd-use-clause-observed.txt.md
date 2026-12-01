@@ -17,6 +17,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 ## How
 
+大学と広告会社が同じデータを同じ方法で解析する場合を並べる。§2.2の許諾対象と§4.2の目的・分野・利用者の扱いを照合し、どちらかの用途だけが条件付きにならないかを確かめる。法令上必要な第三者の許可はこの比較と分ける。
+
+[ACD-1.5 草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L143-L150) ／ [ACD-1.5 草案 §4.2](https://github.com/yutapr0117-design/portfolio/blob/273994e058e5ae9bd55ae204e2d72de6838e69c6/LICENSES/ACD-1.5-DRAFT.txt#L236-L240) ／ [OSD 5](https://opensource.org/osd#5) ／ [OSD 6](https://opensource.org/osd#6)
+
 公開アーカイブのローカルの写しから 2026-11-12 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。どの通も引用を含めて全文を置いた。
 
 ## Constraints
