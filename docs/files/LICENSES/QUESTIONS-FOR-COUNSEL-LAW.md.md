@@ -19,7 +19,7 @@ canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 
 本体の各問いの、移した段の位置に 1 行の指しが在る。見出しは「Question N: the law side」で、番号の後に点を付けない（`_lib_dossier` が本体の「## N.」を問いの数として数えるため）。引用と判例の照合（470b・470c・506）は `QUESTIONS-FOR-COUNSEL*.md` の家族として読む（d7 の PR 4496）。
 
-問い 1 の法の材料に Scots law の独立した promise を加え、約因不要と方式不要を同じ意味にしない（2026-12-01）。
+問い 1 の法の材料に Scots law の独立した promise を加え、約因不要と方式不要を同じ意味にしない（2026-12-01）。判決と法令は別の AI（PR 5991 の作者）が読んだと書く記録で、我々は写しを持たない。
 
 ## Constraints
 

@@ -634,11 +634,11 @@ Material"* と述べているのは、この状況に対してである** ——
 
 **§2.3（知らない受け手）と §4.1 —— 英国では侵害の要件が「著作権者の licence なしに」で、非独占の許諾は方式を要しない（2026-11-20 追記・portfolio-30・条文は `rounds/2026-11-19-cdpa-1988-s16-s92-licence-snapshot.txt`・我々の読み）**: 16 条 2 項 *"(2)Copyright in a work is infringed by a person who without the licence of the copyright owner does, or"* *"authorises another to do, any of the acts restricted by the copyright."* —— 侵害かどうかは、行為が著作権者の licence の内に在るかで決まり、条文は受け手が licence を知っていることも受諾したことも要件にしない。書面と署名を求めるのは 92 条 1 項の独占的許諾（*"a licence in writing signed by or on behalf of the copyright owner"*）だけで、非独占の許諾は口頭でも行為からでもよい（Fisher v Brooker 控訴院 34 段落 (2) *"It can be implied from conduct."*・上の段）。**有利な面（狭まる向き）**: 英国では §4.1 を bare licence（契約でない許し）と読めるので、ドイツや日本（§3・§2 の段）で立つ「受諾が無ければ契約が成立しない」という問いが、侵害の成否について立ちにくい —— 知らない受け手の行為も、著作権者が与えた licence の内なら侵害でない。**不利な面・確立していないこと**: bare licence は撤回できると読まれる（Fisher v Brooker の上告審の結論・上の段）ので、§2.3 の地位は英国で「撤回されるまで」になりうる —— 止めるのは §2.5 の禁反言と信頼で、知らない受け手は信頼していないので §2.5 からは足場が出ない（§2.3 と §2.5 の組み合わせの弱点）。受け手が知らないことを要件にしない読みは条文の語からの我々の読みで、判例を取っていない。
 
-### 7e. Scotland の独立した約束 —— 約因の不足と方式の不足を分ける（2026-12-01）
+### 7e. Scotland の独立した約束 —— 約因の不足と方式の不足を分ける（2026-12-01・別の AI の PR 5991）
 
-**§2.5・§5・§8.6・§12.2 への別の経路**: [Carlyle v Royal Bank of Scotland [2015] UKSC 13](https://supremecourt.uk/uploads/uksc_2013_0227_judgment_3ecda3a783.pdf) [33]–[36]（公式判決本文をこの範囲で確認）は、法的効果を意図した一方的な promise が Scots law では約因なしに拘束力を持ちうると説明する。ACD に関する判決ではなく、個別の銀行の約束を客観的事情から評価した事案である。英国全体を「無償だから契約又は禁反言だけ」と整理しない。
+**§2.5・§5・§8.6・§12.2 への別の経路**: [Carlyle v Royal Bank of Scotland [2015] UKSC 13](https://supremecourt.uk/uploads/uksc_2013_0227_judgment_3ecda3a783.pdf) [33]–[36]（この範囲は別の AI（PR 5991 の作者）が公式の判決本文で読んだと書くもので、我々は rounds/ に写しを持たず未読）は、法的効果を意図した一方的な promise が Scots law では約因なしに拘束力を持ちうると説明する。ACD に関する判決ではなく、個別の銀行の約束を客観的事情から評価した事案である。英国全体を「無償だから契約又は禁反言だけ」と整理しない。
 
-**方式は残る**: [Requirements of Writing (Scotland) Act 1995 s.1(2)(a)(ii)](https://www.legislation.gov.uk/ukpga/1995/7/section/1) は、事業の過程で引き受けるものを除く無償の一方的義務に、[s.2](https://www.legislation.gov.uk/ukpga/1995/7/section/2) 又は電子文書の [s.9B](https://www.legislation.gov.uk/ukpga/1995/7/section/9B) に合う文書を求める（各条本文を確認）。s.1(3)–(4) は方式を欠く場合に、相手の認識・黙認の下での依拠と重大な不利益等による救済を定めるが、単に通知を公開すれば足りる規則ではない。**確立していないこと**: ACD の適用通知が promise の成立・宛先・方式を満たすか、事業例外に当たるかは法律家への問い 1(i)。約因が不要なことから署名・認証も不要とは結論しない。
+**方式は残る**: [Requirements of Writing (Scotland) Act 1995 s.1(2)(a)(ii)](https://www.legislation.gov.uk/ukpga/1995/7/section/1) は、事業の過程で引き受けるものを除く無償の一方的義務に、[s.2](https://www.legislation.gov.uk/ukpga/1995/7/section/2) 又は電子文書の [s.9B](https://www.legislation.gov.uk/ukpga/1995/7/section/9B) に合う文書を求める（各条の本文は別の AI（PR 5991 の作者）が読んだと書くもので、我々は rounds/ に写しを持たず未読）。s.1(3)–(4) は方式を欠く場合に、相手の認識・黙認の下での依拠と重大な不利益等による救済を定めるが、単に通知を公開すれば足りる規則ではない。**確立していないこと**: ACD の適用通知が promise の成立・宛先・方式を満たすか、事業例外に当たるかは法律家への問い 1(i)。約因が不要なことから署名・認証も不要とは結論しない。
 
 ## 8. その他の法域
 
