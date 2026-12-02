@@ -118,6 +118,20 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-30 | e-Gov 法令 API v2（現行施行版） | 著作権法20条2項の柱書き・3号・4号（同一性保持権の例外） | `2026-11-30-jp-integrity-exceptions-snapshot.txt` |
 | 2026-11-30 | 一次資料（OLRC の合衆国法典） | CMI の除去・偽情報・定義の区別（Work の表示省略からの過剰な結論を修正） | `2026-11-30-us-cmi-scope-snapshot.txt` |
 | 2026-11-30 | 一次資料（米国法典 OLRC） | VARA の放棄の署名書面と作品・用途の具体的特定（17 USC 106A(e)(1)） | `2026-11-30-us-vara-formality-scope-snapshot.txt` |
+
+| 2026-11-30 | 豪州法令登録簿・連邦裁判所 | **観測（豪州の同意要件と判決の射程・公式HTMLの短い逐語片と明示した要約）** | `2026-11-30-au-moral-rights-consent-scope-snapshot.txt` |
+| 2026-11-30 | Justice Laws・カナダ最高裁 | **観測（カナダ法・射程）** 非独占許諾の書面要件と成立の区別、登録順序、集合著作物・従業員の留保。短い逐語片と要約。 | `2026-11-30-ca-copyright-licence-scope-and-exceptions-snapshot.txt` |
+| 2026-11-30 | Justice Laws・カナダ著作権法 | **観測（カナダ・私的複製の課金の支払者）** ss. 81–82 の負担者と例外への参照。短い逐語片と明示した要約。 | `2026-11-30-ca-private-copying-levy-payer-snapshot.txt` |
+| 2026-11-30 | Cour de cassation・Légifrance（検索索引） | **観測（仏法・贈与方式）** 2007-02-20 破毀院判決の931条例外。既存の953/955条写しと合わせて撤回事由と方式を区別。 | `2026-11-30-fr-indirect-gift-931-exception-snapshot.txt` |
+| 2026-11-30 | 一次資料（OLRC の合衆国法典） | §203 の反対合意と他法上の権利への不影響（jurisdictions / against の過剰断定を修正） | `2026-11-30-us-section203-boundaries-snapshot.txt` |
+| 2026-11-30 | 英国公式法令と政府報告（短い逐語片・明示した要約） | 英国の機械生成物: originality・資格要件と政府報告が示す解釈の不確実性。擬制の存在と個別の権利成立を区別。 | `2026-11-30-uk-cgw-protection-uncertainty-snapshot.txt` |
+| 2026-11-30 | Gesetze im Internet・EUR-Lex | **観測（独EU・FOSSと責任）** 個人データ提供型契約、非商業活動の除外、2024/2853の訂正後の対象時期。公式本文・検索索引。 | `2026-11-30-eu-de-foss-scope-and-transition-snapshot.txt` |
+| 2026-11-30 | 独連邦司法省・UrhG | **観測（ドイツ・死後の権利行使）** UrhG 28 条 2 項の遺言執行者への行使の付託。短い逐語片と明示した要約。 | `2026-11-30-de-urhg-28-postmortem-exercise-snapshot.txt` |
+| 2026-11-30 | 一次資料（ドイツ法令公式頁の検索索引） | 映画に関わる権利の法定撤回の除外と撮影開始前の限定（UrhG88・89・90） | `2026-11-30-de-film-recall-scope-snapshot.txt` |
+| 2026-11-30 | 英国公式法令（現行条文・短い逐語片と明示した要約） | UCTA Part I の法域・知財契約の関連部分の除外・消費者契約と通知の別経路。ACD の分類や効力は結論しない。 | `2026-11-30-uk-ucta-ip-contract-scope-snapshot.txt` |
+| 2026-11-30 | フランス破毀院・Legifrance | **観測（破毀院05-15.472の氏名省略の判断。公式索引の判決全文から短い逐語と明示した要約。直接openは取得不可）** | `2026-11-30-fr-cass-05-15472-name-omission-snapshot.txt` |
+| 2026-11-30 | OLRC・米国法典 | **観測（米国・財団財産の所在地）** §541(a)(1) の財産上の利益と例外。短い逐語片と明示した要約。 | `2026-11-30-us-541-estate-location-snapshot.txt` |
+| 2026-11-30 | 米国第4巡回区控訴裁判所 | **観測（Qimonda控訴審の判断根拠。公式PDFの短い逐語と明示した要約。全文の写しではない）** | `2026-11-30-us-qimonda-appellate-holding-snapshot.txt` |
 | 2026-12-01 | EUR-Lex・European Commission | **観測（CRA 規則 2024/2847 の対象主体・保守・報告・適用時期。別の AI（ChatGPT）が公式本文の検索索引と欧州委員会の説明を読んだと書く逐語の片で、バイト単位の写しではない）** | `2026-12-01-eu-cra-support-and-reporting-snapshot.txt` |
 | 2026-11-30 | OLRC・現行法と法案報告 | **観測（米国法・優先）** §205(e) の非独占許諾と抵触譲渡の優先要件。短い逐語片と明示した要約（別の AI＝ChatGPT-legal-review が読んだ・我々は未読）。 | `2026-11-30-us-205-nonexclusive-priority-snapshot.txt` |
 | 2026-11-30 | 米国最高裁・米国法典OLRC | **観測（Tempnology の拒絶と否認の区別・11 USC 548(a)(1)。公式原典の短い逐語と明示した要約・別の AI＝legal-review が読んだ・我々は未読）** | `2026-11-30-us-tempnology-rejection-avoidance-snapshot.txt` |

@@ -1,0 +1,19 @@
+Source: https://uscode.house.gov/us/usc/119-136/t17/s203/
+Law: 17 U.S.C. §203 (Office of the Law Revision Counsel)
+Articles: §203(a)(5), §203(b)(5) (2 sections below; 2 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-11-30 16:38 UTC by legal-review, using search_service web open on the official OLRC section page.
+Form: Selected statutory passages from the web tool's rendered official text, not a byte copy.
+        The clauses were read in context; notes are our own and are separate from the quotations.
+Body-SHA256: 58e1d573d07b43f28e5e4541f58b171c8a35d87c6f957c8a9deaa219428ef9de (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 4.1, 5.1, 8.1 (ACD-1.5 draft Sections 2.2, 2.3, 2.4, 2.5, 5.4)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §203(a)(5) =====
+"Termination of the grant may be effected notwithstanding any agreement to the contrary, including an agreement to make a will or to make any future grant."
+(Note) The statutory text is reproduced; it does not decide whether ACD Section 5 is an agreement to the contrary.
+
+===== 17 U.S.C. §203(b)(5) =====
+"Termination of a grant under this section affects only those rights covered by the grants that arise under this title, and in no way affects rights arising under any other Federal, State, or foreign laws."
+(Note) Title 17 concerns copyright. Subsection (a)'s opening separately limits the provision to specified author-executed copyright grants. This snapshot does not assess the validity or duration of a patent licence.

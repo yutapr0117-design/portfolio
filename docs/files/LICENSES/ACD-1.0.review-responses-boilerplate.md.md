@@ -2,7 +2,6 @@
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 学術研究者, 第三者全般
 last-updated: 2026-12-01
-
 last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
@@ -60,3 +59,6 @@ ACD-1.0 想定問答の**第 2 層** —— **Q22〜Q33**。条項別分冊（�
 ## 2026-11-30 — 米国倒産の拒絶と否認
 
 Tempnology の拒絶の効果を、米国で既存の付与があらゆる倒産上の手段に耐えるという結論へ広げていた説明を修正した。破産外の違反後に存続する権利と、別の法定要件を持つ否認を分け、個別の ACD の付与や covenant の効力を解決済みと扱わない。凍結したライセンス本文は変えない。
+
+## 2026-11-30 — Qimonda の判決射程
+Q25 で、Qimonda が示した個別のライセンス保護と ACD への設計上の推論を分けた。§3 の放棄や §2.8 による管財人の拘束を同判決が判断したとは述べない。

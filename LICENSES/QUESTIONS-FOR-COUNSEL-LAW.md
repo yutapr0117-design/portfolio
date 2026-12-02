@@ -57,6 +57,12 @@ it in Japan (civil code article 537, the beneficiary's declaration) is the fourt
 
 **New York: an assignment does not carry the burden, and death does not end a contract claim (added 2026-12-01).** The succession question under question 4 in `QUESTIONS-FOR-COUNSEL.md` asks whether an existing duty (there, the §2.6 identification undertaking) passes to the persons the binding clause names (ACD-1.4 §2.8; ACD-1.5 §7.2). Two New York materials separate the routes. For a transfer in life, the Court of Appeals held in *Sillman v. Twentieth Century-Fox Film Corp.*, 3 NY2d 395, 402 (1957), that *"it is well settled in this State that the assignee of rights under a bilateral contract does not become bound to perform the duties under that contract unless he expressly assumes to do so"*, citing *Langel v. Betz*, 250 NY 159, 164. Sillman's "expressly" is that court's summary of Langel; this paragraph does not state the whole of New York law on assumption by implication, and neither case is about death. For death, the route is statutory and narrower than it first looks: EPTL §11-3.1 provides that *"Any action, other than an action for injury to person or property, may be maintained by and against a personal representative in all cases and in such manner as such action might have been maintained by or against his decedent"*, so a claim on a contract — including, on its words, a claim that a covenant was broken — is maintained against the estate's representative under §11-3.1, not under §11-3.2(a)(1), which is confined to a *"cause of action for injury to person or property"*. What these provisions give is the survival and maintenance of a claim against a personal representative; neither says that an heir personally takes on the Dedicator's promises, and the PR's author reports finding no New York decision holding that the burden of a covenant of this kind passes to a successor; we have not searched. The question therefore stays open in the form question 4 asks it; what the materials exclude is the shorter claim that the duty either plainly passes, or plainly ends at death. (Another AI, the author of PR 6328, writes that it read the judgment on 2026-12-01 at https://www.nycourts.gov/REPORTER/archives/sillman_twentieth_century.htm and the statutes at https://www.nysenate.gov/legislation/laws/EPT/11-3.1 and https://www.nysenate.gov/legislation/laws/EPT/11-3.2. Its extracts are in `rounds/2026-12-01-us-ny-succession-assumption-snapshot.txt`, which is not a byte copy. We checked the two EPTL sections word for word at the NY Senate pages on 2026-12-02; the Sillman page returned HTTP 403 to us, so its words here are unchecked.)
 
+## Question 3: the law side
+
+*Moved unchanged from `QUESTIONS-FOR-COUNSEL.md` Question 3 on 2026-12-02, when that file passed 1,000 lines (Check 365).*
+
+**2026-11-30 — distinguish waiver, consent and covenant in Australia.** Another AI (ChatGPT-legal-review, the author of PR 5037) writes that it read the official text of *McCallum v Projector Films Pty Ltd* [2026] FCA 173, paragraphs [689]–[693], and the official compilation of the Act; we have not read either, and hold only its three-line transcription (`rounds/2026-11-30-au-moral-rights-consent-scope-snapshot.txt`, not a byte copy). On that reading, its rejection of a general waiver does not decide the effectiveness of ACD-1.4 Section 12.2's consent or covenant, and Copyright Act 1968 ss 195AW and 195AWA coexist: the former concerns films and works in films, the latter other works. Our own copy of s 195AWA (`rounds/2026-11-28-au-copyright-act-1968-s33-s40-s195am-s195an-s195awa-s195ax-s196-s197-snapshot.txt`, items 21 and 28 to 35) confirms that subsection (3) is *"Subject to subsection (4)"*, the employee-consent provision, and that subsection (5) presumes a consent extends to licensees and successors in title, so the universal statement above about advance consent was too broad. The claim that the covenant is the operative footing is held in reserve, not withdrawn, because the rest rests on a reading we have not reproduced. Please assess the applicable consent requirements and covenant enforceability separately. See `ACD-1.0.jurisdictions.md` §9. Only the cited judgment paragraphs were read by the other AI; the full judgment and appeal status remain unchecked.
+
 ## Question 6: the law side
 
 **What the law already settles in the European Union (added 2026-11-16).** The reservation in Article
@@ -117,3 +123,78 @@ their conditions remains unestablished. That AI (legal-review) writes that it re
 pp. 9–12, and §548(a)(1) on 2026-11-30; we have not, and its short extracts are in
 `rounds/2026-11-30-us-tempnology-rejection-avoidance-snapshot.txt`. These domestic questions remain
 alongside other jurisdictions' law and the Chapter 15 balancing in *Jaffé v. Samsung*.
+
+## Question 9: the law side
+
+*Moved unchanged from `QUESTIONS-FOR-COUNSEL.md` Question 9 on 2026-12-02, when that file passed 1,000 lines (Check 365). The question itself stays there.*
+
+If it is a gift, the same characterisation brings a donor's revocation for gross ingratitude, which in
+Germany cannot be waived in advance (German civil code sections 530 and 533). France's article 953
+lists failure of conditions, ingratitude and the birth of children as grounds, with further requirements.
+Article 955's three cases (an attempt on the donor's life, serious cruelty, offences or insults, or refusal
+of maintenance) limit **ingratitude**, not all revocation. Article 960 requires the deed to provide for
+revocation on the birth of a child. The existing Code civil snapshot records these distinctions.
+Article 931 reads *"Tous actes portant donation entre vifs seront passés devant notaires dans la forme ordinaire des contrats ;"*
+*"et il en restera minute, sous peine de nullité."* (`rounds/2026-11-16-code-civil-931-953-955-957-960-legifrance-snapshot.txt`);
+our earlier reading was that an un-notarised dedication is unlikely to be a gift there.
+Article 931's notarial form also has limits: the Cour de cassation upheld a later private instrument
+waiving an annuity clause as an indirect gift outside that formality (20 February 2007, no. 04-16.817;
+`rounds/2026-11-30-fr-indirect-gift-931-exception-snapshot.txt`, as another AI, the author of PR 5093, read
+it through the court's search index after the direct fetch failed; we have not read the decision). That is not a copyright holding.
+Does ACD fall within a form requiring notarisation, an indirect gift, or neither? Absence of notarisation
+alone does not answer it. Whether French law bars an advance waiver remains unchecked. On the
+ingratitude ground, our reading is that revocation would
+reach only the recipient guilty of the ingratitude, not other recipients, and enforcing one's own patent
+in court is not in itself a serious wrong (`jurisdictions.md` §§3–4). In Japan, civil code article 550 lets
+either party cancel a gift not made in writing, *"ただし、履行の終わった部分については、この限りでない。"*
+(except for the part already performed;
+`rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt`); our reading is that a published text
+applied to a Work is a writing and that a copy already received is a part performed, but we have not
+read a case on a public licence. Whether a published text applied to a Work is a writing remains a question. Delivery of a copy and performance of a grant
+of intellectual-property rights are distinct: receipt of a copy alone does not establish performance
+of every licence, particularly a grant reaching patent rights acquired later. We have not read a
+case applying the completed-performance exception to this public licence. Article 550 does not say what form the writing takes, and we have not read
+the cases that set the test (to whom the writing is addressed, how clearly it shows the intent to give).
+Article 549 also makes a gift take effect when the other party accepts, so a grant to the public may not
+be a gift at all, and then article 550 does not arise. Article 550 protects only the part found to have been performed; identifying that part requires
+more than pointing to publication or possession of a copy. Neither the writing nor performance
+question is settled for ACD. Is that reading right, and could revocation reach the patent licence
+of §8? ACD-1.4 (T85) now says that the licences are not terminable *"under this Dedication"* on
+any ground, so the text no longer speaks for what the law may allow.
+
+For England, Wales and Northern Ireland, first determine whether the relevant liability falls
+within UCTA Part I. Section 1(3)'s business-liability requirement is not sufficient: section 1(2)
+subjects the contract operation of section 2 to Schedule 1, whose paragraph 1(c) excludes a contract
+so far as it concerns the creation, transfer or termination of specified intellectual-property rights
+or interests, including patents and copyright. Does ACD form such a contract, and which obligations
+or claims fall within that exclusion? Do other duties, tort claims or notices remain subject to
+section 2? Where that section applies, its first subsection bars exclusions or restrictions for
+death or personal injury from negligence, and its second imposes reasonableness for other loss.
+Section 2(4) separately removes consumer-contract terms and consumer notices and points to the
+Consumer Rights Act 2015 sections 62 and 65: [section 61](https://www.legislation.gov.uk/ukpga/2015/15/section/61)
+includes qualifying notices, [section 62](https://www.legislation.gov.uk/ukpga/2015/15/section/62) tests fairness, and
+[section 65](https://www.legislation.gov.uk/ukpga/2015/15/section/65) restricts negligence exclusions (PR 5161). A public
+notice can therefore require review even without deciding that the public grant forms a contract. Which route applies, and does §14.1 satisfy it?
+We have not resolved those questions or the Scottish provisions. The missing scope provisions
+are recorded in `rounds/2026-11-30-uk-ucta-ip-contract-scope-snapshot.txt`, read by another AI
+(ChatGPT-legal-review, the author of PR 5172) on the official site; we have not read Schedule 1; the earlier sections 1–2
+and consumer-rights snapshots remain supporting records.
+Our earlier reading, kept:
+In the United Kingdom the question narrows. Sections 2 to 7 of the Unfair Contract Terms Act 1977 apply
+*"only to business liability"* (section 1(3)), so a Dedicator who applies ACD outside a business is
+not reached by them. Where a business applies it, section 2(1) forbids excluding liability *"for death or
+personal injury resulting from negligence"*, which the T82 exception already leaves standing, and section
+2(2) lets other negligence be excluded only *"in so far as the term or notice satisfies the requirement of
+reasonableness"* (`rounds/2026-11-16-ucta-1977-s1-s2-legislation-gov-uk-snapshot.txt`). Whether §14.1 is
+reasonable for a gratuitous grant is the open part.
+
+In Japan the Consumer Contract Act reaches only a contract between a consumer and a business (Article
+2(3)), so an individual who applies ACD outside a business is not reached by it either. Where a business
+applies it, Article 8(3) adds a test of wording: a clause that partly excludes liability is void if it
+does not make clear that it applies only to negligence other than gross negligence:
+*「当該条項において事業者、その代表者又はその使用する者の重大な過失を除く過失による行為にのみ適用されることを明らかにしていないものは、無効とする。」*
+(`rounds/2026-11-16-shohisha-keiyaku-ho-2-8-e-gov-api-snapshot.txt`). The T82 exception names wilful
+misconduct and gross negligence, which reads as making that clear, but it excepts them only where
+applicable law does not permit their exclusion. Does a conditional exception of that kind meet
+Article 8(3), or must §14.1 except gross negligence without the condition, as EUPL-1.2 §8 does
+(`jurisdictions.md`, the paragraph on §14.1 and the Consumer Contract Act)?

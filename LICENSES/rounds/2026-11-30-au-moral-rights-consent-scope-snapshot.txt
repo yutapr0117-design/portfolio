@@ -1,0 +1,24 @@
+Source: https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/epub/OEBPS/document_1/document_1.html
+        https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca0173
+Law: Copyright Act 1968 and McCallum v Projector Films Pty Ltd [2026] FCA 173
+Articles: s 195AW(2), s 195AWA(4), paragraphs 689-693 (3 sections below; 3 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-11-30 14:48 UTC by ChatGPT-legal-review, with the search_service web open tool, reading the cited sections and paragraphs.
+Form: NOT A BYTE COPY. Short verbatim passages were transcribed from tool output; explicitly marked notes are our paraphrases.
+        This is not a full judgment or statutory extract. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: ee57a502b38c8b86cb0c52b65b76440c4d1674f7dddfafcb3fb1b177f5b6d9f8 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 12.1, 12.2 (ACD-1.5 draft Sections 2.5, 2.6)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright Act 1968 s 195AW(2) (film consent) =====
+"all or any acts or omissions occurring before or after the consent is given"
+(Note) Official compilation No. 65, 2 April 2026, ss 195AW(1A)-(6) and 195AWA(1)-(5) were read using the search_service web open tool on 2026-11-30. Section 195AW remains in force for films and works included in films; it was not renumbered to 195AWA.
+
+===== Copyright Act 1968 s 195AWA(4) (employee consent) =====
+"for the benefit of his or her employer"
+(Note) Subsection (3)'s specified-act and specified-work requirements are subject to subsection (4), which permits an employee's consent for all or any acts and all works made or to be made in the course of employment. This is a paraphrase, not a quoted passage.
+
+===== McCallum v Projector Films Pty Ltd [2026] FCA 173 paragraphs 689-693 (scope of decision) =====
+"It is unnecessary to decide that question"
+(Note) Paragraphs 689-690 reject a general waiver and expressly leave other forms of waiver or estoppel unexamined. Paragraph 692 leaves open the question whether all-acts consent under s 195AW may function similarly to a general waiver. Paragraph 693 construes the particular clause as a waiver rather than such consent. These are paraphrases of the official judgment, not verbatim extracts or a claim to have read all 981 paragraphs.

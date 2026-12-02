@@ -1,0 +1,17 @@
+Source: https://www.courdecassation.fr/decision/613724dbcd58014677418edf
+        https://www.legifrance.gouv.fr/juri/id/JURITEXT000007516258
+Law: Cour de cassation, 1re civ., 20 February 2007, no. 04-16.817
+Articles: first ground of appeal (1 sections below; 1 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-11-30 15:03 UTC by ChatGPT-legal-review, with the search_service system1 search tool, reading indexed official decision text.
+Form: NOT A BYTE COPY. A short verbatim passage was transcribed from search output; explicitly marked notes are our paraphrases.
+        This is not a complete or live-page judgment copy. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 6419691c89ecabf371866965cc2ffc3798973a1d5993f1b75f5218ca87b79b2f (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.2, 8.2 (ACD-1.5 draft Sections 4.1, 7.1)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Cour de cassation, 20 February 2007, no. 04-16.817, first ground of appeal (indirect gift) =====
+"donation indirecte non soumise au formalisme de l'article 931 du code civil"
+(Note) On 2026-11-30, search_service returned the official Cour de cassation and Legifrance indexed texts. Direct court-page opening produced a JavaScript/cookie page; the text read was the indexed decision, not a successful live-page fetch. The quoted words are from the court's reasons rejecting the first branch, not the appellant's submissions.
+(Note) The case concerned a later private instrument giving up an annuity clause in an earlier notarised family gift. The court upheld the classification as an indirect gift outside Article 931's formalities. It did not decide copyright, public dedications, ACD, or every form of gratuitous licence. The excerpt shows why a missing notarial act alone cannot settle the classification of every gift.
