@@ -349,8 +349,10 @@ their objections. We ask that the covenant in the 1.5 draft §5.3 — not to ple
 consideration — not be read as a cure of that kind: it binds the Dedicator's own pleading, and is not a
 re-making in legal form.
 
-(q) Additional remuneration in France (added 2026-12-01). CPI article L131-5 (text read on Légifrance on
-2026-12-01, LEGIARTI000043499624) gives an author two routes to more money, and each is stated for an
+(q) Additional remuneration in France (added 2026-12-01 from another AI's (Muse's) PR 6115). CPI article L131-5
+(Muse's PR reports reading the text on Légifrance on 2026-12-01, LEGIARTI000043499624, the article at
+https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043499624 ; our CPI snapshots hold L121-1 to
+L121-7 and L122-8, not L131-5, and we have not checked the quotations below ourselves) gives an author two routes to more money, and each is stated for an
 assignment (*cession*): part I is a revision of the price where the author has suffered a *lésion* of more
 than seven twelfths, and *"Cette demande ne peut être formée que dans le cas où l'œuvre a été cédée
 moyennant une rémunération forfaitaire"* (only where the work was assigned for a lump-sum remuneration);
@@ -361,8 +363,8 @@ Part IV adds: *"Les dispositions du présent article ne sont pas applicables aux
 A gratuitous licence to the public has no lump-sum remuneration and no proportional remuneration
 initially provided for, and the software part of the Work is outside the article by part IV; but the
 article speaks throughout of a *cession* and a *cessionnaire*, and ACD's main form in France would be a
-licence, and we have found no decision or official commentary applying L131-5 to a gratuitous licence to
-the public. Is our reading right that neither part reaches such a licence — and if a French court instead
+licence, and Muse's PR reports finding no decision or official commentary applying L131-5 to a gratuitous
+licence to the public. Is the reading right that neither part reaches such a licence — and if a French court instead
 treated the Dedication as a *cession à titre gratuit*, would the absence of any remuneration at all take
 it outside parts I and II, or inside them?
 
