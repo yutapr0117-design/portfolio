@@ -98,7 +98,7 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.aga
 
 1. **法的レビューを受けていない。** 弁護士の確認を経ていない。とくに §12（人格権）は日本法の
    学説状況に依存する。提出パケットの「Honest disclosures」節でこれを**先に自分から述べて**いる。
-2. **実使用が薄い。** 本リポジトリ 1 件のみ。SPDX は「相当程度の実使用」を求める。
+2. **実使用が薄い。** 本リポジトリ 1 件のみ。SPDX は「相当程度の実使用」を求め、2026-10-27 に改めた収録指針は、起草者だけ・個人のプロジェクトだけの利用をそれに含めないと明記した（`rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt`・`against-2.md` #296）。
 3. **dedication 型への委員会の慎重論。** CC0 の経緯があるので、形式そのものが論点になりうる。
    §2.4（§3・§4・§5・§6 は互いに独立）/ §4.4 / §4.6 がこれへの直接の対処で、前文（informative・条文ではない）が §3・§4・§5 を同じ権利への 3 つの footing と述べる（2026-11-29 に本文に当てて直した）。
 
@@ -140,6 +140,9 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.aga
 **SPDX を見送ったのは意図的である。** SPDX は「相当程度の実使用」を求めるが、現在の使用実績は
 本リポジトリ 1 件で、その条件を満たしていない。**満たしていないものを出さない**という判断で
 あって、順序の都合ではない。上の「残る弱点」2 と同じ事実を、提出側の行動として反映した形。
+
+**2026-10-27 の改定で分かったこと**（spdx/license-list-XML PR 3078・写しは `rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt` の Part 1 と Part 2）:
+*"Substantial use would NOT include licenses used: only in personal projects or projects not likely to be encountered in the software supply chain; only by the license drafter; or for projects that do not (yet) have significant usage."* —— ACD の今の位置そのものである。旧文の *"definitive plans for the license to be used in one or a few significant projects"*（新しいライセンスの道・`against.md` #78 が頼った）は消えた。ただし *"one or a few significant projects"* での利用は今も実使用に数えられるので、件数だけの条件ではない。前提に *"The license has been finalized and will not be revised any further"* が足され、版を出し続ける ACD には別の論点になる（#296）。**逆側（有利）**: OSI が承認したライセンスは、この指針の審査を経ずに収録される fast-track の道に在る（*"If a license is submitted to and approved by the OSI, then SPDX does not need to review it"*）。SPDX へ別に出す前に OSI の承認が先に来れば、実使用の条件は問われない。
 
 レビューで受けるであろう指摘への想定問答は `LICENSES/ACD-1.0.review-responses.md` にある
 （弱点を先に自分から述べる 4 項目・OSD 逐条・条項別の想定問答・次版で直す候補 —— §9 は 1.1 凍結前の棚卸しで、各行の結末は errata の状態欄）。
