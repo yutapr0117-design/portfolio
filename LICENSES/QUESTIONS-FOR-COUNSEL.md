@@ -491,6 +491,8 @@ For a concrete answer, identify the particular right, the act at issue (a modifi
 
 ## 4. Does a contribution fall under the Dedication by default? (§2.6, §1.9)
 
+Distinguish material sent for discussion under [§1.9](ACD-1.4.txt#L121-L128) from an intentional contribution submitted with a contrary statement under [§2.6](ACD-1.4.txt#L168-L182). What evidence would establish each case?
+
 **The clause.** §2.6 states *"A Contribution is submitted under this Dedication, and the person making it
 becomes a Dedicator as to that Contribution, unless they state otherwise at the time of
 submission."* A Contribution is a work of authorship *"intentionally"* submitted to the Dedicator or to a repository or forum, in either case offering the Work with a notice of this Dedication to the public or to those invited to contribute, for inclusion in the Work (§1.9).
