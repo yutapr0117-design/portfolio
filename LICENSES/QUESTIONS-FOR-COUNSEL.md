@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.4.txt (the latest fixed text, applied to this repository) / LICENSES/ACD-1.5-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
 ---
 
@@ -233,9 +233,9 @@ section 90(4) makes a copyright owner's licence binding on every successor in ti
 *"except a purchaser in good faith for valuable consideration and without notice (actual or
 constructive) of the licence or a person deriving title from such a purchaser"*. The one
 judgment found to discuss it directly (found by another AI, Muse, whose PR 4459 added this point; we have not read the judgment ourselves), *Artificial Solutions Germany GmbH v Creative
-Virtual Ltd* [2008] EWHC 593 (Ch), [25]–[26], says in obiter that a licensee with actual notice
-of the agreement would prima facie be bound by section 90(4), and expressly leaves the point
-undecided. Four points are open. First, is a paid exclusive licensee a *"purchaser"* for
+Virtual Ltd* [2008] EWHC 593 (Ch), [25]–[26], says in obiter that a successor in title (there, the purchaser of the copyright under an asset
+purchase) who had actual notice of the agreement would prima facie be bound by the licence it
+contained by virtue of section 90(4), and expressly leaves the point undecided. Four points are open. First, is a paid exclusive licensee a *"purchaser"* for
 section 90(4)? The Act does not define *"purchaser"*; the Law of Property Act 1925 defines it
 for land (section 205(1)(xxi)), and section 92(2) treats an exclusive licensee as a person who
 holds rights against a successor bound by the licence, which reads the licensee onto the
