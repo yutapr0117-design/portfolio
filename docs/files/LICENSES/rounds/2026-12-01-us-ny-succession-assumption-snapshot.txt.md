@@ -18,6 +18,8 @@ QUESTIONS-FOR-COUNSEL.md 問4の承継の問い（既存の義務が ACD-1.4 §2
 ## How
 
 NY Courts 公式の判決本文、Justia の判決本文、NY Senate 公式条文を fetch ツールとライブブラウザで読み、文単位で確認した片を置いた。Langel v. Betz, 250 NY 159, 164 の本文そのものは未取得で、Sillman 経由の引用としてのみ扱う。
+**照合の状態（2026-12-02・採掘）**: web-fetch の agent で原文に当てた。EPTL 11-3.1（*"Any action, other than an action for injury to person or property, …"*）と 11-3.2(a)(1) の 2 文は NY Senate の頁（2014-09-22 改正版の表示）で逐語の一致を確かめた。**nycourts.gov（Sillman）と Justia（Amalgamated）は HTTP 403 で取得できず、その片（402 頁の引受の規則・successors 条項・*"Having failed to allege such an affirmative assumption"*）は照合していない** —— 引く段は「Muse の読み・未照合」として扱い、提出に使う前に取り直す。
+
 ## Constraints
 
 写しは道具を通ったもので、片と片の間に語が無いとは保証しない。法源は ACD を扱っていない。本文を直さない（`rounds/README.md`）。
