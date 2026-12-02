@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.5-CHANGELIST-2.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md / LICENSES/CLAUSE-MAP-1.4-1.5.tsv / LICENSES/README.md
 ---
 
@@ -25,7 +25,7 @@ canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md / LICENSES/CLAUSE-MAP-1.4-1.5.tsv 
 
 ## Change impact
 
-元の冊の議題 56 の行がこの冊を指す。`LICENSES/README.md` の索引に 1 行。議題 47 の付表は元の冊に残したままで動かしていない。
+元の冊の議題 56 の行がこの冊を指す。`LICENSES/README.md` の索引に 1 行。議題 47 の付表も 2026-12-02 に元の冊から無改変で移した（元の冊は見出しだけを残してここを指す）。
 
 ## Audience-specific notes
 
