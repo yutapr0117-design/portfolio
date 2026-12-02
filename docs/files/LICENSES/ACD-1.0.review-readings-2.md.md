@@ -30,6 +30,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSE
 - §15.6 の読みで MPL の先例を引用するときは、2026-12-01 の Q23 訂正へ結び付ける。MPL の Contributor と受領者を互いに排他的な主体と決めず、準則の種類とその適用先を分ける。
 既存の節を動かさない（他の文書の `§1.1xx` の参照を壊さないため）。引用は逐語で、`verify_dossier_quotations.py` が原文に当てる。
 
+§1.226 の Steward 比較は、CPL と EPL で名指す主体を分け、両方の譲受人の要件も当てる。名称保護だけが ACD との差という旧評価を、過去の引用と読了を残して訂正する。
+
 ## Change impact
 
 `ACD-1.0.against.md`・`ACD-OSI-BOTTLENECKS.md`・`REVIEWERS.md` がこの文書の節を引くことがある。
