@@ -115,6 +115,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-30 | 中国法（国家版权局） | **観測（2020 年改正著作権法 10 条の該当部分・22 条の公式中国語を web open で確認した抜粋。HTML のバイト単位の写しではない）** | `2026-11-30-cn-copyright-law-10-22-ncac-snapshot.txt` |
 | 2026-11-30 | 豪州法令登録簿・連邦裁判所 | **観測（豪州の同意要件と判決の射程・公式HTMLの短い逐語片と明示した要約）** | `2026-11-30-au-moral-rights-consent-scope-snapshot.txt` |
 | 2026-11-30 | Justice Laws・カナダ最高裁 | **観測（カナダ法・射程）** 非独占許諾の書面要件と成立の区別、登録順序、集合著作物・従業員の留保。短い逐語片と要約。 | `2026-11-30-ca-copyright-licence-scope-and-exceptions-snapshot.txt` |
+| 2026-11-30 | Justice Laws・カナダ著作権法 | **観測（カナダ・私的複製の課金の支払者）** ss. 81–82 の負担者と例外への参照。短い逐語片と明示した要約。 | `2026-11-30-ca-private-copying-levy-payer-snapshot.txt` |
 | 2026-12-01 | EUR-Lex・European Commission | **観測（CRA 規則 2024/2847 の対象主体・保守・報告・適用時期。別の AI（ChatGPT）が公式本文の検索索引と欧州委員会の説明を読んだと書く逐語の片で、バイト単位の写しではない）** | `2026-12-01-eu-cra-support-and-reporting-snapshot.txt` |
 | 2026-11-29 | 判決（ドイツ連邦通常裁判所）の転載 | **観測（BGH I ZR 179/22 の Leitsatz と Rn. 22・37 の逐語の片・WebFetch・バイト単位の写しではない・Betriebs-Berater の転載）** | `2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt` |
 | 2026-11-29 | 英国 控訴院 | **観測（Collier v P & MJ Wright [2007] EWCA Civ 1329・Find Case Law の判決の頁を WebFetch で全文を 2 度に分けて読んだ逐語の片で、バイト単位の写しではない）** | `2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt` |
