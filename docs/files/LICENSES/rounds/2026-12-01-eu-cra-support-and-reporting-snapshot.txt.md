@@ -15,9 +15,11 @@ Regulation (EU) 2024/2847 (Cyber Resilience Act) の 2, 3, 13, 14, 24, 69, 71 �
 
 本文の保守義務の不在と、製造者・法的stewardの法定義務の適用範囲・開始時期を分ける。（当てる条: ACD-1.4 Sections 13.3 (ACD-1.5 draft Sections 8.1)）
 
+保存資料は全般の適用日と、第14条の報告義務が先に適用される日を分け、スチュワードについては別の適用時期を注記する。ACD §13.3 の保守義務を尋ねられたときは、製造者、規則上のスチュワード、単なる献呈者のどれに関する記述かを特定できる。 [保存した該当箇所](../../../../LICENSES/rounds/2026-12-01-eu-cra-support-and-reporting-snapshot.txt#L35-L42)・[ACD-1.4 §13.3](../../../../LICENSES/ACD-1.4.txt#L579)
+
 ## How
 
-各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
+各条の短い逐語片と、出所を示した日本語の要約が別々に保存されている（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
 
 ## Constraints
 
