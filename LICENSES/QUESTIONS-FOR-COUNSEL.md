@@ -320,9 +320,9 @@ resulting from Computational Use of it", and in a patent covenant "use" may name
 acts (making, selling, importing) that §8.1 and §8.4 license (errata E45).
 
 **Meant to do.** Close the gap on which CC0 stopped at OSI (patent rights expressly withheld), and
-expressly address trained models and outputs. The [comparison census](ACD-1.0.gap-census.md) reports its population and search terms. An alternative grant could reach the same use with different wording; identifying such a grant would bear directly on this question.
+expressly address trained models and outputs, which none of the 141 approved licences in the [comparison census](ACD-1.0.gap-census.md) names (SPDX isOsiApproved, 2026-11-04; the eight listed only on OSI's page were checked by hand, `ACD-1.0.gap-measurements.md` §1.133). The census reports its population and search terms. An alternative grant could reach the same use with different wording; identifying such a grant would bear directly on this question.
 
-**Our reading.** "Controlled" has the meaning §8.5 gives it (the right to grant these licences without breaching an obligation to, or incurring a payment to, another person), and §8.4 supplies a separate causation test. To test the causation limit, consider a model with one feature resulting from the Work’s content and another supplied entirely by the implementer. For each feature, which claim and act fall within §8.4, and when does §8.1 alone govern?
+**Our reading.** "Controlled" has the meaning §8.5 gives it (the right to grant these licences without breaching an obligation to, or incurring a payment to, another person), and the causation limit is definite enough to apply; §8.4 supplies a separate causation test.
 
 **Why we doubt it.** (a) "Controlled" is undefined in ACD-1.3; GPL-3.0 and MPL-2.0 define their
 equivalents. ACD-1.4 now defines it in §8.5 (a claim the Dedicator can license, at the time
@@ -367,6 +367,7 @@ within the list of acts; the claim itself is reached only where the infringing f
 means."* Does it hold the line between a feature added to the Work and a feature of a model or
 output, including where the Work is itself a model?
 (h2) *(added 2026-11-24, from a counterexample by portfolio-5e)* §8.4 says the limit is *"a question of causation and not of quantity"*. Where causation is tested by asking whether the result would have occurred without the cause, a Dedicator could argue that a feature of a model, produced both by the Work and, sufficiently, by other training data, would have arisen without the Work and so does not *"result … from the content of the Work"*. That would bring back, case by case, the question *"would this have happened without the Work?"* that ACD-1.1 to 1.3 asked in words. We read *"in whole or in part"* as making a partial contribution enough, and the words *"a feature that the Work teaches or embodies is taken so to result"* as shutting the question out for a feature the Work teaches or embodies; what remains is a feature the Work neither teaches nor embodies but contributed to, where other data would also have produced it. Is that how a court applying a but-for test would read the clause, and does any jurisdiction treat a contribution "in part" differently?
+(h3) *(added 2026-12-02, from another AI's PR 6381)* To test the causation limit, consider a model with one feature resulting from the Work’s content and another supplied entirely by the implementer. For each feature, which claim and act fall within §8.4, and when does §8.1 alone govern? Our reading: a feature only the implementer added falls under neither §8.4 (it does not result from the content of the Work) nor §8.1 (it is not subject matter the Work contains).
 (i) §8.1 reaches claims *"owned or controlled by the Dedicator"*, and §8.5 defines *controlled* as the
 Dedicator having, at the time in question, the right to grant these licences under the claim without breaching an obligation to, or incurring a payment to, another person. A claim held by the Dedicator's affiliate is not reached. Apache-2.0
 reaches it, because its *"Legal Entity"* includes entities under common control; UPL-1.0, BlueOak-1.0.0
@@ -952,7 +953,7 @@ acronym before voting to approve it."* (`review-readings-2.md` §1.254). He spok
 non-lawyer, and that clash was in the same field; whether a mark held by a company outside open
 source licensing matters is what we cannot judge.
 
-**An answer would change** whether the steward should retain the identifier for a future submission or prepare a separately identified successor. ACD-1.4 is already frozen. Please distinguish evidence about the full name from evidence about the short identifier and identify the jurisdiction and use that create the concern.
+**An answer would change** whether the identifier should change before the version to be submitted is fixed. Changing it later costs every notice, the SPDX request and the documents; changing it before the version is fixed costs only the draft and the dossier. ACD-1.4, the current submission target, is already frozen, so for 1.4 a change would mean a separately identified successor; the version submitted can still change only through `ACD-1.5-GATE.md`. Please distinguish evidence about the full name from evidence about the short identifier and identify the jurisdiction and use that create the concern.
 
 ---
 
@@ -960,6 +961,6 @@ source licensing matters is what we cannot judge.
 
 In any form, on a list or privately. **Public answers are recorded word for word** in
 `LICENSES/rounds/`. **Private correspondence is not published**: only its date, its direction and a
-pointer to where the analysis uses it are recorded (`rounds/README.md`). Please identify the licence version, clause, jurisdiction and factual assumptions your answer covers. We can then attribute a correction or agreement to that precise question and record separately whether a lawyer reviewed the instrument as a whole.
+pointer to where the analysis uses it are recorded (`rounds/README.md`). Correction of any reading on this page is the most useful answer; agreement is the next most useful, because it moves B1. Please identify the licence version, clause, jurisdiction and factual assumptions your answer covers. We can then attribute a correction or agreement to that precise question and record separately whether a lawyer reviewed the instrument as a whole.
 Nothing here asks a reader to take on any obligation, and a short answer to one question is worth
 more to us than a long one to all ten.
