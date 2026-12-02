@@ -15,6 +15,8 @@ Directive 2001/84/EC of the European Parliament and of the Council of 27 Septemb
 
 jurisdictions §6a のフランスの追及権の段で、L122-8 の inaliénable が報酬の事前の放棄も封じるかを、L122-8 が実装する EU 指令の 1 条 1 項の語で確かめるために取った。（当てる条: ACD-1.4 Sections 3.2 (ACD-1.5 draft Sections 2.1)）
 
+資料の第1項は原作品の再販売について著作者の権利と事前放棄を扱い、第4項は売主等の支払責任を扱う。権利者が事前に放棄できるかと、取引に関与した誰が報酬を支払うかは別の問いである。第2項・第3項はこの抜粋には収録されていない。 [保存した該当箇所](../../../../LICENSES/rounds/2026-11-30-eu-directive-2001-84-resale-right-art-1-snapshot.txt#L13-L16)・[ACD-1.4 §3.2](../../../../LICENSES/ACD-1.4.txt#L210)
+
 ## How
 
 PDF のテキスト層を pdf_text.py (repo) で手元で取り出し、改行・柱・頁番号を整理した。モデルを通していない。写しの登録は `add_law_snapshot.py`。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
