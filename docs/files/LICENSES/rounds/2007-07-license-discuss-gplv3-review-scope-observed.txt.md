@@ -13,7 +13,9 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 ## Why
 
-`ACD-1.0.against.md` #248（OSD を満たすことは必要条件であって十分条件ではない）の追記に、「OSD だけを見よ」という主張が採用と検討の済んだ本文を前提にしていたことの記録として置く。
+`ACD-1.0.against-2.md` #248（OSD を満たすことは必要条件であって十分条件ではない）の追記に、「OSD だけを見よ」という主張が採用と検討の済んだ本文を前提にしていたことの記録として置く。
+
+この束が保存したのは84通中の2通で、審査の範囲を絞る議論ではGPLv3が既に他の承認済みライセンスより広く採用されているとの主張が出ている。新規のACDで同じ扱いを求める際の公式な手続要件として、この発言を引用することはできない。 [発言の該当箇所](../../../../LICENSES/rounds/2007-07-license-discuss-gplv3-review-scope-observed.txt#L19-L37)・[反対論の記録 #248](../../../../LICENSES/ACD-1.0.against-2.md#L43)。
 
 ## How
 
@@ -25,7 +27,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 ## Change impact
 
-`ACD-1.0.against.md` #248 の追記がこのファイルの通を引く。
+`ACD-1.0.against-2.md` #248 の追記がこのファイルの通を引く。
 
 ## Audience-specific notes
 
