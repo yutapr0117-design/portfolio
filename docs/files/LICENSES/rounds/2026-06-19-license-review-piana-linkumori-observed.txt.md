@@ -2,7 +2,7 @@
 file: LICENSES/rounds/2026-06-19-license-review-piana-linkumori-observed.txt
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-11-07
-canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.against.md #285 / LICENSES/ACD-1.0.board-decisions.md
+canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.against-2.md #285 / LICENSES/ACD-1.0.board-decisions.md
 ---
 
 # LICENSES/rounds/2026-06-19-license-review-piana-linkumori-observed.txt
@@ -14,6 +14,8 @@ Carlo Piana 氏が 2026-06-19 に `license-review` へ送った 1 通の逐語�
 ## Why
 
 提出者自身の利用が足りるとは限らないことを示す、逆側の一次資料である。有利な読みと同じ場所に置く。
+
+この1通で確認できるのは、活動中のプロジェクトの切迫した需要が見えず、草案が広く討議され安定してからにしたいという個人の提案である。委員会が保留を採決した事例と同じ件数に数えるには別の決定記録が必要になる。 [発言の該当箇所](../../../../LICENSES/rounds/2026-06-19-license-review-piana-linkumori-observed.txt#L46-L51)・[反対論の記録 #285](../../../../LICENSES/ACD-1.0.against-2.md#L80)。
 
 ## How
 
