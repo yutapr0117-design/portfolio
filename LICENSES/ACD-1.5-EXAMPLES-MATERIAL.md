@@ -126,3 +126,9 @@ Texts compared: [1.4 §16.6](ACD-1.4.txt#L696) · 1.5 draft §1.2.
 A customer commissions an automated pipeline operated by a contractor. Identify the operator and the principal before asking who receives a permission. Both definitions expressly address these roles. The draft uses “person” and defines it to include an entity in §1.12; 1.4 explicitly uses “person or entity” in its automation sentence. A change in terminology alone is insufficient evidence that companies lost access.
 
 Texts compared: [1.4 §1.6](ACD-1.4.txt#L102) · 1.5 draft §1.4.
+
+### A second processing step transforms an embedding
+
+An ACD text is processed into embeddings, which are then aggregated into another dataset. The draft definition expressly includes data resulting directly or indirectly from automated processing. Document the input and output of each step. In 1.4 the definition instead speaks of data that results from that processing. Under either wording, classification alone does not establish that an asserted patent claim falls within the grant.
+
+Texts compared: [1.4 §1.7](ACD-1.4.txt#L109) · 1.5 draft §1.8.
