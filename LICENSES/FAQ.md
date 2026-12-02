@@ -167,12 +167,13 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A11. 依存関係スキャナが「未知のライセンス」と言う
 
-想定内である。未登録の識別子はスキャナのデータベースに無い。実務的には次のいずれかになる。
+想定内である。未登録ゆえ、現在のスキャナの多くは ACD を収録していない可能性が高く、「未知」という結果はテキストの品質ではなく登録状態の問題である。ただし **SPDX License List の登録と、各スキャナのデータベースへの収録は別**である。たとえば [ScanCode の登録手順](https://scancode-toolkit.readthedocs.io/en/stable/how-to-guides/how-to-add-new-license.html) は、SPDX の識別子が無いライセンスにも `LicenseRef-scancode-<key>` を用意する。[LicenseDB の定義](https://scancode-licensedb.aboutcode.org/help.html) もこの区別を明記している（いずれも別の AI（PR 5694 の作者）が読んだと書く。我々は読んでいない）。SPDX 未登録だけを理由に、すべてのスキャナにルールが無いとは言えない。これは **ACD-1.4 が現在のどのツールで認識されるかを実測した結果ではない**。
 
-1. `LicenseRef-ACD-1.4` として手動登録し、全文を添える（A10）
-2. 組織のポリシー上「無条件・特許許諾あり」に相当する分類（例: public domain / permissive
-   with patent grant）へ手動でマップする
-3. **判断できないなら使わない** —— それは正当な選択であり、こちらから止める理由は無い
+最初に、スキャナの名前・版、ルールの版、対象の ACD 本文とその版を記録し、結果が全文の識別なのか、既知ライセンスの断片との一致なのかを確認する。未知の識別子と、別のライセンスだという検出結果も同じ扱いにしない。そのうえで、組織の手順に従って次から選ぶ。
+
+1. ツールが対応する方法で、対象本文を持つ独自ライセンスとして登録・確認する。SPDX ドキュメントでは `LicenseRef-ACD-1.4` と全文を関連づける（A10）。ツール内の識別子と SPDX の参照名は、必要なら別々に記録する。
+2. 組織の法務・ライセンス審査で本文を確認し、その承認記録と条件に基づいてポリシー分類を付ける。「permissive with patent grant」のような分類は、ACD という本文の識別や、OSI・SPDX での状態を置き換えない。
+3. **判断できないなら使わない**。組織がリスト掲載を要件にしている場合、手動の分類だけでその要件を満たしたことにはならない。
 
 > **English:** If your tooling cannot classify it and your policy requires a listed licence,
 > the correct answer is to wait. Declining is better than adopting something your process

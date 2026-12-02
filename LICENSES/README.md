@@ -92,7 +92,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **盲点の探し方（どの次元をまだ測っていないか）** | [`BLIND-SPOTS.md`](BLIND-SPOTS.md) |
 | **その適用の日次ログ（いつ何を使い、何が出たか）** | [`BLIND-SPOTS-LOG.md`](BLIND-SPOTS-LOG.md) |
 | **同時代 instrument の経過観察（OpenMDW / ModelGo）** | [`PEER-REVIEW-WATCH.md`](PEER-REVIEW-WATCH.md) |
-| 提出用の英文一式（**送るだけ**） | [`ACD-1.0.submission.md`](ACD-1.0.submission.md) |
+| 提出を自分の言葉で書くための事実と欄の材料 | [`ACD-1.0.submission.md`](ACD-1.0.submission.md) |
 | 提出文の背後にある参考資料（**貼らない**・§1〜§5） | [`ACD-1.0.submission-reference.md`](ACD-1.0.submission-reference.md) |
 | その参考資料のうち OSD の節（§3〜§3d・**貼らない**） | [`ACD-1.0.submission-osd.md`](ACD-1.0.submission-osd.md) |
 | **承認阻害ボトルネックの一覧（canonical）** | [`ACD-OSI-BOTTLENECKS.md`](ACD-OSI-BOTTLENECKS.md) —— B3（長さ）と B8（§12 人格権）の深掘りの節は 2026-11-30 から [`ACD-OSI-BOTTLENECKS-B3.md`](ACD-OSI-BOTTLENECKS-B3.md) と [`ACD-OSI-BOTTLENECKS-B8.md`](ACD-OSI-BOTTLENECKS-B8.md) に在る（byte の advisory を越えたため・本文は無改変・索引と英語の索引は親に残る）。 |
