@@ -2,6 +2,8 @@
 file: LICENSES/ACD-1.4-CHANGELIST.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人, 後任 AI
 last-updated: 2026-12-01
+
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.errata.md
 ---
 
@@ -26,6 +28,8 @@ ACD-1.4 で変えるものの集約点。変更と持ち越しの中身は、こ
 Check 464 / 469(b): errata の E 番号はいずれかの版の変更リストに現れ、状態が矛盾しないこと。
 
 ## Change impact
+
+E39 の逆側は、controlled の定義と独立した owned の肢を分けて読む。説明の補正を、凍結した 1.4 の変更内容の追加や E91 の解消とは扱わない。
 
 草案冒頭の一覧と同じ commit で揃える。Check 468n が冒頭を、Check 468s がこの file の変更表の語数列を、それぞれ本文の差分と照合する。
 

@@ -2,6 +2,8 @@
 file: LICENSES/ACD-1.0.review-readings-2.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
 last-updated: 2026-12-01
+
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -24,6 +26,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSE
 ## Constraints
 
 既存の節を動かさない（他の文書の `§1.1xx` の参照を壊さないため）。引用は逐語で、`verify_dossier_quotations.py` が原文に当てる。
+
+§1.226 の Steward 比較は、CPL と EPL で名指す主体を分け、両方の譲受人の要件も当てる。名称保護だけが ACD との差という旧評価を、過去の引用と読了を残して訂正する。
 
 ## Change impact
 

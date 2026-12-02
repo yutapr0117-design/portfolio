@@ -469,8 +469,10 @@ Nevertheless, we won't approve it as it restricts the use.**'"*
 
 2001 年の qmail スレッド。Behlendorf 氏 *"Every license has a list of conditions attached to those
 rights they grant, even the BSD/MIT licenses."* に対し、John Cowan 氏 ——
-*"a claim that 'X must allow Y' is satisfied by a statement by X that 'Y is allowed under
+*"a claim that 'X must allow Y' is satisfied by a statemen [sic] by X that 'Y is allowed under
 conditions Z' **can't be true in general, since the conditions Z can be arbitrarily restrictive**."*
+
+（2026-12-01・逐語の訂正: [保存原文](rounds/2001-06-license-discuss-qmail-osd4-observed-1of2.txt) の綴りは `statemen`。旧引用で `statement` に清書していた箇所を原文へ戻し、`[sic]` は引用者の注記として添えた。）
 
 **ACD-1.0 §10.1 は条件を 1 つも持たないので、この議論の対象にならない。**
 **これは「強い」からではなく「議論の前提である条件が存在しない」からである** ——
