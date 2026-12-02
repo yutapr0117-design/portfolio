@@ -7,7 +7,7 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt (the successor draft) / LICENSES/ACD-1
 
 # Questions for machine-learning practitioners
 
-In the [ModelGo review](rounds/2025-02-license-review-modelgo-berkus-practitioner-review-observed.txt#L19-L45), Josh Berkus identified himself as a software developer and AI/ML user. He asked an AI/ML system developer to assess two definitions in that submission, *Complementary Materials* and *Derivative Materials*. ACD poses its own questions about training, outputs and downstream processing. The five practitioner roles in `ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.13 were simulated by the model that drafted ACD. An independent practitioner's assessment of those questions is still sought.
+In the [ModelGo review](rounds/2025-02-license-review-modelgo-berkus-practitioner-review-observed.txt#L19-L45), Josh Berkus wrote: *"while I am an AI/ML user I am not an AI/ML system developer, and we probably need some feedback from someone with that expertise"*, and asked such a developer to assess two definitions in that submission, *Complementary Materials* and *Derivative Materials*. ACD poses its own questions about training, outputs and downstream processing. The five practitioner roles in `ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.13 were simulated by the model that drafted ACD. No practitioner has assessed them yet; a simulation is not that review.
 
 This page lists five questions, each answerable on its own, about whether the words match what
 practitioners actually do. It does not ask whether ACD is a good licence, or whether it conforms
@@ -16,15 +16,15 @@ these systems would recognise their own acts in the words.
 
 **Which text.** Clause numbers and quotations are ACD-1.4's (fixed on 2026-11-23; "the 1.4 draft" below
 is that text before it was fixed, and the quotations were checked against the fixed text on 2026-11-24).
-The five questions also apply to the 1.5 draft. The table identifies changes in wording and scope as well as the new clause numbers.
+The five questions are put on the 1.4 text. The 1.5 draft (not in force, not submitted) also changes wording and scope; the table says where.
 
 | Question | ACD-1.4 | 1.5 draft | What changed |
 | :-- | :-- | :-- | :-- |
-| 1 | §1.7, §15.5 | 1.9, 1.12 | Both versions define computational use broadly enough to ask about an automated pipeline. Extraction and normalisation are express examples in 1.4 and omitted from the list in 1.5. Given a pipeline that only normalises records, would you recognise that step under the general words in 1.5? |
+| 1 | §1.7, §15.5 | 1.9, 1.12 | Both versions define computational use broadly enough to ask about an automated pipeline. Extraction and normalisation are express examples in 1.4 and omitted from the list in 1.5. Given a pipeline that only normalises records, would you recognise that step under the general words (1.4 lists it; the 1.5 draft, which is not fixed or applied, does not)? |
 | 2 | §1.7, §6.4, §8.4 | 1.5 §1.8 | One definition, *Result*, with *"directly or indirectly"*; 1.5 §1.8 expressly includes compiled object code in the copy exclusion. If a model package contains a copy, identify the copy and the surrounding artefact separately. The embedded copy is excluded as such; its presence alone does not classify the whole package. |
 | 3 | §8.4 | 1.5 §2.3 (b) | The causal inquiry changes. Suppose the Work only supplied a benchmark that selected an already-trained model. What evidence would connect the particular infringing feature to the benchmark's content, beyond the fact that the benchmark selected the model? Under 1.5 §2.3(b) the licence reaches a feature the Work teaches or embodies, that is extracted from its content, or that is learned from it, alone or together with other material, *"however much or little of the Work was used"*. The 1.5 draft also has, in 1.5 §2.3(b), a sentence added in the bundle of agenda 22 and 23 (2026-11-24, the day this page was written; noted here on 2026-11-30 from another AI's (Muse's) PR 4889): *"That the Work was processed, or was the starting point for what was made, does not by itself show that a feature was learned or extracted from it."* That answers the first part of the question — mere processing or selection is not by itself the evidence — but the bolded question, whether 'learned from' is easier or harder to judge than 'results from', stays open. **Would you find it easier or harder to say whether a feature was learned from a dataset than whether it results from it?** |
 | 4 | §6.2, §6.3 | 1.5 §3.1 | The list of signals is shorter: *"notice, metadata, protocol element, header, robots directive, or other signal"*. It no longer names markings. **Would you read those as outside it?** |
-| 5 | §2.6 | 1.11, 10.4 | In 1.5, clause 10.4 still puts identification on the Dedicator who includes or causes the inclusion of excluded material. Its cross-reference is to clause 1.11 for what is excluded. A loader needs identifiers that travel with the Work; no particular data format is prescribed. |
+| 5 | §2.6 | 1.11, 10.4 | In the 1.5 draft (not in force), clause 10.4 still puts identification on the Dedicator who includes or causes the inclusion of excluded material, with a cross-reference to clause 1.11 for what is excluded; the §16.2 pointer is gone and no format is prescribed in either version. A loader needs identifiers that travel with the Work. |
 
 **Who wrote this page.** An AI model (Claude), working in this repository under the steward's
 delegation. The licence text was drafted the same way.
