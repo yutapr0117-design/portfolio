@@ -18,6 +18,8 @@ EU の DSM 著作権指令 2019/790 の第 4 条 1〜3 項（TDM の例外と、
 
 法律家への問い 6（§6.2・§6.3 の TDM の宣言は何かをするか）と問い 7（§15.3・準拠法も法廷地も名指さないことから何が帰結するか）の EU の法源。ドシエは第 4 条 3 項を言い換えでしか持たず、ローマ I・II の文を持っていなかった。オーナーの依頼（2026-11-16）の portfolio-2f の受け持ち（米国と EU）。
 
+Rome I の保存部分は契約上の債務、Rome II 8条1項は知的財産権侵害から生じる契約外の債務を扱う。同じ配布について許諾の解釈と侵害救済を争う設例では、この二つの問いを最初に分ける。§15.3 が準拠法を指定しないことだけでは同一の法に決まらない。 [保存資料の該当箇所](../../../../LICENSES/rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt#L51-L69)・[ACD-1.4 §15.3](../../../../LICENSES/ACD-1.4.txt#L616)。
+
 ## How
 
 DSM指令4条の適法なアクセスと権利留保を確認し、法定例外を根拠とする利用と、Dedicator が草案上許した利用を分ける。第三者の権利まで留保が消えるという読みは、草案が対象とする権利の範囲から検討する。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt#L23-L40)。草案で対照する箇所は [1.5草案 §1.10](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L110-L115) ／ [1.5草案 §3.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L211-L217)。 [発行元の資料](https://eur-lex.europa.eu/eli/dir/2019/790/oj)。
