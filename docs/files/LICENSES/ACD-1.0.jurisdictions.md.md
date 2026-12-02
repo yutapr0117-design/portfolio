@@ -2,6 +2,8 @@
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
 last-updated: 2026-12-01
+
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -89,3 +91,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 カナダ §8a の最初の公表の分類は、別の AI が Justice Laws の s. 14.1(1)・s. 3(1) を読んだと書く記録で、足場（Covered Rights か Moral Rights か）は法律家への問い 1・3 に残す。逆側の「献呈した Work は普通公表済みで §12.1 が放棄するので結果はほぼ同じ」も同じ段に残す。
 
 §5d の2000年の放棄に関する見通しを、その後の第9巡回区の判断へ照合した。2020年の費用の判断、2019年の非先例の本案判断と、ACDへの未解決の適用を分ける。
+
+## 2026-11-30 — 米国倒産の拒絶と否認
+
+Tempnology の拒絶の効果を、米国で既存の付与があらゆる倒産上の手段に耐えるという結論へ広げていた説明を修正した。破産外の違反後に存続する権利と、別の法定要件を持つ否認を分け、個別の ACD の付与や covenant の効力を解決済みと扱わない。凍結したライセンス本文は変えない。
