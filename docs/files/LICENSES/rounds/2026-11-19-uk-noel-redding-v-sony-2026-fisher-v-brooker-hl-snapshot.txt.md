@@ -15,6 +15,8 @@ Noel Redding Estate Ltd v Sony Music Entertainment UK Ltd [2026] EWHC 983 (Ch) �
 
 §18 の §2.2 の行の「上告審 [2009] UKHL 41 の判決文は未取得」を狭めるため。上告審の本文は取れないので、上告審の結論と Lord Hope・Lord Neuberger の文を引く後の判決（Find Case Law の検索 "Fisher v Brooker" "House of Lords" licence）を取った。（当てる 1.4 草案の条: §2.2, §2.5）
 
+ここに保存したのは Noel Redding 事件の裁判所が Fisher 事件の上告審を説明・引用した文章である。沈黙があれば許諾されたとする読みに対して、この資料が示すのは後の裁判所の整理であり、上告審の全文を直接照合した記録とは分けて扱う。 [保存した該当箇所](../../../../LICENSES/rounds/2026-11-19-uk-noel-redding-v-sony-2026-fisher-v-brooker-hl-snapshot.txt#L13-L25)・[ACD-1.4 §2.3](../../../../LICENSES/ACD-1.4.txt#L149)
+
 ## How
 
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
