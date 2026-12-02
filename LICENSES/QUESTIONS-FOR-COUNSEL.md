@@ -330,15 +330,18 @@ with no limit to uses after the Dedication is applied. Can a claim that has alre
 (o) Sublicensing from a non-exclusive grant in Germany (added 2026-12-01). Section 4.1 calls the licence both *non-exclusive* and *sublicensable*. UrhG section 35(1), discussed with sections 31 and 34 in the LAW companion, addresses further grants by the holder of an exclusive right. Does §4.1 separately authorize a non-exclusive recipient to grant rights on the Dedicator's behalf or through another valid mechanism? How does that authority differ from each downstream recipient's direct grant under §4.6, especially if a purported sublicense has different terms?
 
 (p) A gift in France needs an accepting donee, and a gift defective in form cannot be cured by
-confirmation (added 2026-12-02). Article 894 of the civil code defines a gift between living persons as an
+confirmation (added 2026-12-02 from another AI's (Muse's) PR 6684). Article 894 of the civil code defines a gift between living persons as an
 act by which the donor strips himself, presently and irrevocably, of the thing given, in favour of a donee
 *"qui l'accepte"*; article 932 adds that such a gift *"n'engagera le donateur, et ne produira aucun effet,
 que du jour qu'elle aura été acceptée en termes exprès"* — it does not bind the donor, and produces no
-effect, until it has been expressly accepted (articles 893 and 894 read 2026-12-02 at
-https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006136539, the page marked *"Version en vigueur au 10
-janvier 2026"*; articles 931, 931-1 and 932 read the same day at
+effect, until it has been expressly accepted (another AI, Muse, the author of PR 6684, writes that it read
+articles 893 and 894 on 2026-12-02 at https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006136539, the page
+marked *"Version en vigueur au 10 janvier 2026"*, and articles 931, 931-1 and 932 the same day at
 https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070721/LEGISCTA000006150545/2025-04-05, marked
-*"Version en vigueur au 05 avril 2025"*). The Dedication runs the other way: a recipient need not know of or
+*"Version en vigueur au 05 avril 2025"*; our mining role (7ffc) checked the words of articles 931-1 and 932
+quoted here, and article 931, against the current version of the same Légifrance section on 2026-12-02 and
+found them word for word; articles 893 and 894 were not checked by us, and we hold no `rounds/` copy of any
+of these articles). The Dedication runs the other way: a recipient need not know of or
 accept it (§2.3; 1.5 draft §4.2). We ask, first, whether that want of an accepting donee is itself a reason
 the gift analysis cannot reach the licence and covenant layers. We do not ask it of the surrender in §2.1,
 which has no donee at all; whether the absence of acceptance, or the absence of a donee, is the right way to
