@@ -793,6 +793,8 @@ the Dedicator's law. It would also change whether the five clauses should say *"
 
 ## 8. Does the Dedication survive the Dedicator's insolvency? (§2.9)
 
+Identify the rights transferred under [§2.8](ACD-1.4.txt#L190-L194) and the effect that [§2.9](ACD-1.4.txt#L196-L201) assigns to the proceeding under the instrument’s own terms before assessing any statutory override.
+
 **The clause.** Nothing in the Dedication is, *"under its terms"*, conditioned on, suspended by, or revived by an
 insolvency proceeding, and an insolvency officer is a transferee bound under §2.8. What the officer
 is bound to differs by version: in ACD-1.3, §2.8 binds Sections 3, 4, 6 and 8, so the covenants in
