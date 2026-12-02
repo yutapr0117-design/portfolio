@@ -23,13 +23,13 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A1. 自分の作品に使ってよいか
 
-[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `reusableByAnyone.value` を読むとき、true は誰でもこの文書を採用できるという意味である。社内のファイルにこの値があっても、従業員が会社の著作権を処分できるという証拠にはならない。§16.3 は適用者が自ら権利を持つ、または持つ可能性のある素材を対象とする。
-
 > **English:** Yes, without asking, if you hold rights in it. Section 16.3 says that the
 > Dedication may be applied by anyone, *"to any material in which they hold or may hold rights
 > of their own"*, without permission from, notice to, or any relationship with its authors.
 > Section 16.1 gives a notice form, and Section 16.2 says that the identifier, an SPDX tag, or a
 > reference by name and version is sufficient notice.
+
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `reusableByAnyone.value` を読むとき、true は誰でもこの文書を採用できるという意味である。社内のファイルにこの値があっても、従業員が会社の著作権を処分できるという証拠にはならない。§16.3 は適用者が自ら権利を持つ、または持つ可能性のある素材を対象とする（職務著作は **A20**）。
 
 **先に確認すること**: **あなたがその作品のどの権利を持ち、誰のために適用する権限があるか**。職務著作や譲渡で雇用主が持つ権利は、あなた自身の適用だけでは与えられない（§2.7）。雇用主のために適用するなら、その権限を確かめる。一方、法域や契約によりあなたに人格権等が残る場合は、その権利の限りで適用しうる（§1.4・**A20** 参照）。共同で作ったものなら **A26** も見ること。
 
@@ -39,11 +39,11 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A2. 通知や帰属表示を残す必要はあるか
 
-[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `requirements.noticeRetention.value` を読むとき、false は受領者に通知の保存を求めない §10.2 を示す。一方、別条件の素材を作品に含めた適用者が対象外部分を識別できるようにする約束は §2.6 にある。同じ配布物でも、ミラーとして再配布する人と素材を組み込んだ適用者を区別する。
-
 > **English:** No. Section 10.2 says in terms that You need not give attribution, reproduce any
 > notice, state that the Work was modified, make source available, license anything under this
 > Dedication or any other terms, **retain this file**, or inform anyone of anything.
+
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `requirements.noticeRetention.value` を読むとき、false は受領者に通知の保存を求めない §10.2 を示す。一方、提出時に別段を述べた寄与や Contribution から除かれた素材（§1.9）を作品に含めた適用者が対象外部分を識別できるようにする約束は §2.6 にある。同じ配布物でも、ミラーとして再配布する人と素材を組み込んだ適用者を区別する。
 
 **README に「引用してください」と書いてあった場合も同じ**である。§10.3 が、本 Dedication の下では、Work について Dedicator が述べた依頼・希望は、どこでどう述べられても依頼であって条件ではなく、義務を作らず、従わなくても違反でなく、どの許諾も限らず終わらせない、と述べている。
 
@@ -92,8 +92,6 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A6. 特許を持っている。適用してよいか
 
-[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.patentUseForTraining.value` を読むとき、true は §8.4 の許諾が存在することを示す。ある学習システムについては、適用者が所有・支配する請求項か（§8.5）、侵害を生じる特徴が全部または一部でも作品の内容に由来するか（§8.4）を個別に照合する。
-
 > **English:** Only if You are willing to license them. Section 8.1 grants a licence under every
 > patent claim You own or control that acts in respect of the Work or anything derived from it
 > would infringe, where the infringement is caused by subject matter contained in the Work as
@@ -101,6 +99,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > outputs, reaching a claim only where the infringing feature results, in whole or in part, from
 > the content of the Work. Section 8.3 says that, as to those acts, nothing reserves a claim those Sections reach. If You
 > are not willing to do that, this is the wrong instrument.
+
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.patentUseForTraining.value` を読むとき、true は §8.4 の許諾が存在することを示す。ある学習システムについては、適用者が所有・支配する請求項か（§8.5）、侵害を生じる特徴が全部または一部でも作品の内容に由来するか（§8.4）を個別に照合する。
 
 **特許を許諾するかは適用者側の判断である。** 利用者から見れば §8.5 のとおり「Dedicator が所有または支配する請求項にしか及ばない」ので、第三者特許の risk は別に残る（§13.2 が非侵害を保証しないと明言）。**支配**は §8.5 が定義する（その時点で、義務に反さず支払いも生まずに許諾できる請求項だけ）。**所有する請求項にはこの条件が掛からない**ので、すでに独占実施許諾がある場面でも、ACD の文面上は所有する請求項が射程に入る。受領者が先行する権利者にどこまで対抗できるかは、先行契約がどの権利を誰に与えたかと適用法による（errata E91・**A32**・[採用ガイド](ADOPTING.md)）。寄与者の請求項のうち、寄与と元のプロジェクトの組み合わせで初めて侵害するものに届くかは読みが割れる（errata E95）。
 
@@ -112,13 +112,13 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A7. データセットやモデルに使えるか
 
-[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.databaseExtraction.value` を読むとき、true は §7.2 に基づく抽出・再利用の許諾を表す。レコードに外部提供者の写真が含まれる場合、抽出できるという値だけで写真の再配布を許可済みと判定できない。§2.7 と写真の権利表示を確認する。
-
 > **English:** Yes. Section 1.3 defines the Work as the material to which the Dedicator has
 > applied the Dedication, in any medium and in any form, including data and metadata as well as
 > source and object code. Section 7 addresses the sui generis database right, and Section 7.2
 > permits repeated and systematic extraction and re-utilisation of the whole or any substantial
 > part of the contents, so far as the Dedicator's Covered Rights are concerned.
+
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.databaseExtraction.value` を読むとき、true は §7.2 に基づく抽出・再利用の許諾（適用者の権利の限りで）を表す。レコードに外部提供者の写真が含まれる場合、抽出できるという値だけで写真の再配布を許可済みと判定できない。§2.7 と写真の権利表示を確認する。
 
 **gated（ログインや条件への同意を求める）形で公開するなら**、`ADOPTING.md` の「Check your site's terms of service」の項を先に読む —— 自分で入れた門は、§5.2(b) が名指す手段（*"access condition, click-through, registration requirement"*）に当たると読める（我々の読み・法律家は確かめていない）。
 
@@ -128,8 +128,6 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A8. 学習に使ってよいか。学習して作ったモデルや出力は自由か
 
-[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.modelAndOutputUnencumbered.value` を読むとき、true は、計算利用から生じた出力などについて §6.4 が定める範囲を要約する。個別の出力がパブリックドメインに属するという判定にも、第三者の素材を含まないという保証にも使えない。
-
 > **English:** Yes to both, as far as the Dedicator's rights go. Section 6.1 permits Computational
 > Use for any purpose; Section 6.2 says the Dedicator makes no Reservation; Section 6.4 says that,
 > to the fullest extent the law permits, no enforceable claim arises against You, under this
@@ -138,6 +136,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > You owe nothing under this Dedication in respect of any of them. Section 8.4 grants the
 > corresponding patent licence, reaching a claim where the infringing feature results, in whole
 > or in part, from the content of the Work.
+
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.modelAndOutputUnencumbered.value` を読むとき、true は、計算利用から生じた出力などについて §6.4 が定める範囲（適用者の Covered Rights について、法が許す限り）を要約する。個別の出力がパブリックドメインに属するという判定にも、第三者の素材を含まないという保証にも使えない。
 
 **届かないもの**: 他の権利者の権利（§2.7）、個人データ・肖像の法の下の許諾（§11.4・**A28**。Dedicator 自身のその種の請求には §5.2(d) の約束が及ぶ）、他の権利者が自分の権利について置いた opt-out（§6.2 の末・**A29**）。
 
@@ -246,14 +246,14 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 ### A15. 公共調達・組織のポリシーで「OSI 承認済み」が要件になっている
 
-[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `statusAtFixing.osiApproved` の記録日は同じオブジェクトの date にある。固定日の記録を現在の認定状況として取り込むと、後日の変更を検出できない。調達要件を判定するときは、対象版と照会日を照合し、OSI の一覧で確認した結果を別に記録する。
-
 **その場合は使えない。** ACD は**どの版も OSI 承認を受けていない**（1.0 を `license-discuss` へ投稿した段階で、承認申請の窓口である `license-review` へは未提出）。
 
 > **English:** If your policy requires an OSI-approved licence, ACD does not qualify today, and
 > nobody should argue otherwise on its behalf. The current status is recorded in
 > `LICENSES/FROZEN.md`. Waiting, or using an approved licence, is better than spending your own
 > credibility on an unapproved one.
+
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `statusAtFixing.osiApproved` の記録日は同じオブジェクトの date にある。固定日の記録を現在の認定状況として取り込むと、後日の変更を検出できない。調達要件を判定するときは、対象版と照会日を照合し、OSI の一覧で確認した結果を別に記録する。
 
 **これは採用者を減らす記述であり、意図的である。** 承認されていないものを「実質的に同等だ」と言わせるのは、こちらの都合で相手の信用を使わせることになる。
 
@@ -302,8 +302,6 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 ### A18. 名称や識別子は商標登録されているのか
 
-[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `reservationsAndLimits.trademarkGrant.value` を読むとき、false は ACD が商標権を許諾しないこと（§11.1）を表す。作品の出所を事実どおりに記載する行為まで禁止と判定しない。名称への言及は §11.2、虚偽の推奨・関与の表示は §11.3 で扱う。
-
 **本 FAQ は、名称について商標権を主張しないという立場を述べる。登録・使用標章の調査が完了したという意味ではない。** [法律家への問い 10](QUESTIONS-FOR-COUNSEL.md) が記録するのは SPDX 識別子との衝突確認までで、登録商標や使用中の標章との衝突を確認したことではない（B6）。§11.1 は商標・サービスマーク・商号・ロゴ・氏名の権利を与えない条項であり、第三者の商標権が存在しないことを示すものではない。§13.2 も非侵害を保証しない。
 
 > **English:** This FAQ states that no trademark right is claimed in the name. That is
@@ -317,6 +315,8 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 > text the Steward or a former Steward has published (drafts identified as such aside) has borne. A modified
 > text may circulate freely — under a different name. Section 16.6 says these rules govern the
 > text as a document and bind no one in respect of the Work.
+
+[ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `reservationsAndLimits.trademarkGrant.value` を読むとき、false は ACD が商標権を許諾しないこと（§11.1）を表す。作品の出所を事実どおりに記載する行為まで禁止と判定しない。名称への言及は §11.2、虚偽の推奨・関与の表示は §11.3 で扱う。
 
 **§16.4 が扱うもの。** 改変本文をどの名・識別子で頒布できるかという、ライセンス文書の複製許諾の規則である。第三者の商標との衝突がないという結論を与える規則ではない。§13.3 の Work の保守義務と、Steward が名称についてどの権利を持ち、どう管理するかも別の問題である。識別子を本申請前に変更すべき衝突があるかは、問い 10 の調査・法的レビューに残る。
 
