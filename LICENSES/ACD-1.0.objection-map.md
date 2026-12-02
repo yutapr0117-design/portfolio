@@ -111,7 +111,7 @@ Older, or not from the lists, but each one goes to whether ACD can be approved.
 
 | Objection | Source | Why it does not land |
 |---|---|---|
-| *"OSI doesn't approve **partial licenses or add-ons to existing licenses**"* | McCoy Smith, `license-discuss` 2026-08-03 | ACD is a complete, free-standing document (`ACD-1.0.txt` alone: 16 sections, 82 clauses) |
+| *"OSI doesn't approve **partial licenses or add-ons to existing licenses**"* | McCoy Smith, `license-discuss` 2026-08-03 | The [ACD-1.4 submission text](ACD-1.4.txt) stands alone and contains 16 sections, 80 clauses |
 | Clauses that treat commercial and non-commercial use differently | Henrik Ingo, same list 2026-08-05, and others. Bruce Perens explained OSD 6's origin there on 2026-08-06 (the Berkeley SPICE clause on South African police) | **§4.3**: the licence is granted subject to no condition, and in particular not on field of use or on the identity, revenue or purpose of the user |
 | **Giving up trademarks too** | subham mahesh, same list 2026-08-07 | **§1.5** excludes trademarks from Covered Rights and **§11.1** grants no trademark right |
 | **Automatic termination on a patent suit** (OSD 5, an over-broad trigger) | Pamela Chestek 2025-10-16; McCoy Smith 2026-09-07 (Q3, Q4) | **§8.2**: *"This Dedication contains no patent retaliation provision."* (1.0 added that the absence was deliberate; 1.2 replaced that with the structural reason). McCoy Smith's article on OSI's blog (2025-12-04) speaks of express grants *"with or without defensive termination provisions"*. This has a cost; see the note below |
