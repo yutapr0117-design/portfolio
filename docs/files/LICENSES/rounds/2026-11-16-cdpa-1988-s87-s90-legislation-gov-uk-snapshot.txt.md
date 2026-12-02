@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 1.4 草案の §2.8（譲受人を拘束する）、§12.2（同意と約束）、§2.5（禁反言）を、英国の条文に当てるため。
 
+90条4項は既存の許諾が承継人を拘束するとの文に、善意、有償及び実際又は擬制の通知がない取得者と、そこから権原を取得した人の例外を続けている。§2.8 の具体例では、譲受人がいつ何を知っていたか、誰から取得したかが必要になる。 [保存資料の該当箇所](../../../../LICENSES/rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt#L27-L34)・[ACD-1.4 §2.8](../../../../LICENSES/ACD-1.4.txt#L190)。
+
 ## How
 
 英国で改変版を再配布する例では、CDPA s.87 の同意と署名付き放棄、s.90 の譲渡の方式と既存の許諾の扱いが別の問いになる。ある行為についての同意から、著作権の譲渡まで推定しない。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt#L14-L34)。草案で対照する箇所は [1.5草案 §2.6](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L196-L200) ／ [1.5草案 §7.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L337-L350)。 [発行元の資料](https://www.legislation.gov.uk/ukpga/1988/48/section/87)。
