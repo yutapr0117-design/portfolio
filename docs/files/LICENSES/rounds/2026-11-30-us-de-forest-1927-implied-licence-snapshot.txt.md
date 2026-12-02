@@ -15,6 +15,8 @@ De Forest Radio Telephone & Telegraph Co. v. United States, 273 U.S. 236 (1927) 
 
 FAQ A35（別の AI Muse の PR 4887）が引く、方式の要らない許諾の成立と、無償か有償かは事情によるという判示を写しに当てるために取った。（当てる条: ACD-1.4 Sections 2.5, 5.1 (ACD-1.5 draft Sections 2.5, 5.3, 5.4, 7.1)）
 
+保存文では、権利者の言動から相手が同意を適切に推認でき、その推認に基づいて行動したことが問題となる。報酬の有無は後の解決に残された。これを ACD に当てるときは、明示の特許許諾があるケースと、言動だけから許諾を推認するケースを区別できる。 [保存した該当箇所](../../../../LICENSES/rounds/2026-11-30-us-de-forest-1927-implied-licence-snapshot.txt#L14-L23)・[ACD-1.4 §8.1](../../../../LICENSES/ACD-1.4.txt#L388)
+
 ## How
 
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
