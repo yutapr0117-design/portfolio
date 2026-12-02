@@ -147,7 +147,9 @@ an ACD-type promise to the public, or establish protection for a later recipient
 The question for counsel is therefore which estoppel doctrine could protect which ACD recipient,
 on what facts, and with what scope after a purported revocation. It is not exhausted by whether
 Restatement section 90 reaches a bare licence.
-*The England and Wales paragraphs for (i) — estoppel as a shield (*Harvey v Dunbar Assets*), deeds (Law of Property (Miscellaneous Provisions) Act 1989 section 1), consideration (*Collier v P & MJ Wright*) and the revocation of a gratuitous licence (*Fisher v Brooker*, CDPA sections 16(2) and 92(1)) — were moved unchanged on 2026-12-02, when this file passed 1,000 lines; they are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side".*
+
+*The England and Wales paragraphs for (i) — estoppel as a shield (Harvey v Dunbar Assets), deeds (Law of Property (Miscellaneous Provisions) Act 1989 section 1), consideration (Collier v P & MJ Wright) and the revocation of a gratuitous licence (Fisher v Brooker, CDPA sections 16(2) and 92(1)) — were moved unchanged on 2026-12-02, when this file passed 1,000 lines; they are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side".*
+
 The Dedication is an
 express licence that calls itself irrevocable. Does an English court treat an express gratuitous licence to
 the public as irrevocable on its words, or, as with the presumed licence, as revocable unless an estoppel
