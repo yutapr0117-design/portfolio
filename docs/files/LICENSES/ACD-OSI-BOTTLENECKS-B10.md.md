@@ -35,6 +35,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 ## Change impact
 
 - 節を引く文書は、この file 名で引く。
+- H1-d の反証（学習で得たモデルは Contribution でも Work でもない）は一般の場面で残し、Work 自体がモデルの場合はこの反証が届かない（問 2(h)）を逆側に持つ。通知条件・終了の差は H1-d の問いの対象外で、行に書かない。
 
 ## Audience-specific notes
 
@@ -49,3 +50,5 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 ### For third parties / auditors
 
 移転時は置き場所だけを変更した。その後の BlueOak の比較の訂正は、公式本文の Excuse に基づく。
+
+切り出し時の移動と、その後の比較の訂正は別である。現在の判断は各行の原文・条件・判定を合わせて検証する。

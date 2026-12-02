@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-ADVERSARIAL-TRIAGE.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-01
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.against.md (#279) / LICENSES/ACD-1.4-CHANGELIST.md
 ---
 
@@ -31,6 +31,8 @@ canonical-ref: LICENSES/ACD-1.0.against.md (#279) / LICENSES/ACD-1.4-CHANGELIST.
 - 凍結版（1.0〜1.3）の本文は変えない。
 
 ## Change impact
+
+E-10 は支払条件が controlled の定義にだけ掛かることを日付付きで補正した。所有する請求項の E91 と、GPL-3.0 の実際の定義を区別し、有償契約という名前だけで請求項全体を除外しない。
 
 行を「新規→修正」にしたら、`ACD-1.4-CHANGELIST.md` と（1.0 からの欠陥なら）errata を同じ PR で揃える。
 
