@@ -17,10 +17,16 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   the licence in §4.1, and what you have given stays given (§2.2). In the United States, 17 U.S.C.
   §203 may still reach the licence ([`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §5a).
   If the law treats the act as a gift, Germany lets a donor revoke it against a recipient guilty of
-  gross ingratitude, a right that cannot be waived in advance; France allows revocation only in three
-  serious cases its civil code lists, and requires a gift to be notarised (§3 of the same file). Japan
+  gross ingratitude, a right that cannot be waived in advance. France distinguishes failure of a gift's
+  conditions, ingratitude and the birth of children, subject to further requirements (Civil Code
+  articles 953–960). Notarisation is the rule in article 931, but indirect gifts can fall outside that
+  formality (a 2007 Cour de cassation decision that another AI read through a search index; we have
+  not read it); whether ACD is such a gift is unverified (§4 of the same file). Japan
   lets a gift not made in writing be cancelled except for what has already been delivered; we read the
-  published text as a writing ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Either
+  published text as a writing ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Whether
+  a public ACD notice is that writing, and which rights have been granted through completed
+  performance (in particular a licence of patent claims acquired later, §8.1), remain unsettled;
+  receipt of a copy alone does not answer those questions. Either
   way it reaches that recipient only, and no lawyer has checked how it applies here.
 - **You give up credit.** Nobody has to keep your name or any notice (§10.2). You may ask for credit, but a request creates no obligation (Section 10.3 of ACD-1.4; earlier versions say the same under another number); §11.3 leaves a false claim of authorship or endorsement outside the Dedication’s reach.
 - **You may also give up claims for uses that happened before you applied it.** §3.2 makes the surrender in §3.1, and any waiver under §3.3, for the full term, and has it include
@@ -135,10 +141,11 @@ narrow band where those assumptions fail together.
    repository, not a marker buried in one file of a large codebase. If you dedicate only one file or a
    marked portion, Section 16.2 of ACD-1.4 lets the notice identify that narrower material; keep a root index pointing to
    it so a buyer still sees it. In the United Kingdom a licence
-   binds a later owner except a purchaser in good faith for value without notice of it (CDPA 1988
-   s.90(4)), and a buyer who never saw the notice is the case the statute leaves to the law; whether a
-   buyer who skipped the ordinary inquiries is fixed with constructive notice turns on gross negligence,
-   which no copyright case we have read decides ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 1(l)).
+   binds a later owner except a purchaser in good faith for value without notice of it, or a person
+   deriving title from such a purchaser (CDPA 1988 s.90(4)), and a buyer who never saw the notice is
+   the case the statute leaves to the law; whether a buyer who skipped the ordinary inquiries is fixed
+   with constructive notice turns, in the land cases, on gross negligence — a test not verified for
+   copyright, which no copyright case we have read decides ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 1(l)).
 4. **Mark anything the Dedication does not cover.** If your work includes material under other
    terms, mark it in a form that travels with the work (§2.6 asks this of a Dedicator for material a contributor said, when submitting it, is not under the Dedication, or that §1.9 excludes; doing the same for any other material is good practice), so that a person or a
    program can tell what is excluded. The text names no standard; forms that say *which* material

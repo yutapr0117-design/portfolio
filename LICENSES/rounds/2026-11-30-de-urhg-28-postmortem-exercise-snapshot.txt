@@ -1,0 +1,16 @@
+Source: https://www.gesetze-im-internet.de/urhg/__28.html
+Law: Urheberrechtsgesetz (UrhG)
+Articles: §28 (1 sections below; 1 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-11-30 15:55 UTC by ChatGPT-legal-review, with the search_service web open tool, reading the official current provision.
+Form: NOT A BYTE COPY. A short verbatim passage was transcribed from tool output; explicitly marked notes are our paraphrases.
+        This is not a complete statutory extract. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 88b358ad6e2be775ab33b25adeb0af4ccc08c058f05f6141631fbe402f23b05f (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 12.4 (ACD-1.5 draft Sections 7.2)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== UrhG §28 (Vererbung des Urheberrechts) =====
+"die Ausübung des Urheberrechts einem Testamentsvollstrecker übertragen"
+(Note) The current official text was read on 2026-11-30. Subsection (1) states that copyright is inheritable. Subsection (2) allows the author to entrust exercise of copyright to an executor through a testamentary disposition and disapplies BGB section 2210. This is a paraphrase, not the complete provision.
+(Note) Exercise by an executor and succession by an heir are distinct roles. This provision does not itself decide the validity of an ACD consent or covenant, or how an executor exercising rights is affected by a particular lifetime agreement. The existing record of UrhG section 30 and BGB sections 1922 and 1967 remains relevant to succession and estate obligations.

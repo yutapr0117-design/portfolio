@@ -275,8 +275,10 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 > effective, Section 3 is a completed surrender, and the licence in Section 4 is granted alongside it
 > whether or not Section 3 is effective (Section 4.4: not as a fallback),
 > and Section 2.9's second
-> sentence puts the officer inside Section 2.8 rather than outside it. In the
-> United States the question has also narrowed since 1.0: *Mission Product
+> sentence treats the officer as a transferee for Section 2.8 under the
+> instrument. Whether that treatment binds the officer is for applicable
+> insolvency law. In the United States the question has also narrowed since
+> 1.0: *Mission Product
 > Holdings v. Tempnology* (2019) held that rejection of a contract *"operates not
 > as a rescission but as a breach"* and *"cannot rescind rights that the contract
 > previously granted"*. Even if the Dedication were treated as executory,
@@ -296,11 +298,11 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 **⚠ 2026-11-01 注（2026-11-28 に更新）**: 旧版の答えは *"Sections 3, 4, 6 and 8"* と列挙していたが、それは 1.0 の §2.8 の列挙どおりで、1.0 の記述としては
 正確である。ただしその列挙は §7.2（データベース権の独立した許可）と §2 自身（§2.5 の禁反言）を
 落としていた —— errata **E46** / **E49**。1.4 草案は列挙をやめ *"This Dedication, in respect of the
-Work, binds …"* としたので、上の答えも列挙をやめた。倒産管財人が §2.8 の譲受人に当たるという本答えの論点は変わらない。
+Work, binds …"* としたので、上の答えも列挙をやめた。本文が倒産管財人を §2.8 の譲受人として扱う機構は変わらない。その扱いの法的な効力を保証する説明ではない。
 
 >
-> A reviewer raised *In re Qimonda* against this clause, and reading the
-> judgment strengthens the design rather than the objection. In *Jaffé v.
+> A reviewer raised *In re Qimonda* against this clause. The judgment shows
+> a route that protected those licensees, with a limit relevant here. In *Jaffé v.
 > Samsung Electronics Co.* (4th Cir., No. 12-1802, 3 Dec 2013), a German
 > insolvency administrator sought discretionary relief under Chapter 15 that
 > would have let him cancel licences to the debtor's U.S. patents. The
@@ -312,8 +314,11 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 > that applying § 365(n) *"was necessary to ensure the licensees under
 > Qimonda's U.S. patents were sufficiently protected"*. The licensees kept what
 > they had been given — **but only as the outcome of a discretionary balance.**
-> That is the reason this instrument does not rest on § 365(n) alone. **The
-> honest limit is the same one stated above, now with a case attached**: a
+> This helps explain our choice not to rest on § 365(n) alone, but it does
+> not establish that ACD's other mechanisms work. The court did not decide
+> whether a public dedication completes a surrender or binds an insolvency
+> officer through a successor clause. **The honest limit is the same one
+> stated above, now with a case attached**: a
 > forum decides these questions on its own facts, and the
 > sentence of Section 2.9 beginning "No insolvency", as 1.0 and 1.1 wrote it, stated a result rather than producing it
 > (errata E30; rewritten in 1.2). That is recorded against

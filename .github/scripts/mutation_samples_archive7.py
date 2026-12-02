@@ -401,13 +401,13 @@ MUTATIONS_ARCHIVE7 = [
     "check": CHECK,
 },
     {
-    "name": "Check 468a: ドシエが「1.4 草案」として引く逐語を草案に無い語へ変える (for convenience only → for convenience alone) —— 旧版は"
+    "name": "Check 468a: ドシエが草案として引く逐語を草案に無い語へ変える (any similar right → any different right) —— 旧版は"
             " errata の「N.M draft」しか見ず、ドシエの他の面の注記が後の試作で古くなっても黙っていた (2026-11-12・portfolio-00 の提案)。"
             "2026-11-26: FAQ の書き直しで anchor の文が過去形 (「だった」) の段に入り、468a の過去の形の除外に掛かって SURVIVED になったので、"
-            "過去形の印の無い引用 (jurisdictions の 1.4 草案の訳文の条) へ移した",
+            "過去形の印の無い引用 (jurisdictions の 1.4 草案の訳文の条) へ移した。2026-11-30: 同段を現行法に即して言い換えたため、同じ文書の草案の「any similar right」の引用へ移した (草案として名指す引用の照合という対象は同じ)",
     "file": ROOT / "LICENSES" / "ACD-1.0.jurisdictions.md",
-    "find": "*\"A translation is for convenience only",
-    "replace": "*\"A translation is for convenience alone",
+    "find": "*\"any similar right\"*",
+    "replace": "*\"any different right\"*",
     "check": CHECK,
 },
     {

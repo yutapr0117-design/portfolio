@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 ---
 
@@ -28,6 +28,8 @@ canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 段は本体から 1 字も変えずに移した。問いを含む段はここへ移さない（本体だけで 10 問が読めることを保つ）。法令と判例は `rounds/` の写しか URL と読んだ深さを同じ段に書く（議題 39・Check 506）。Kreutzer の段の p.11・p.13 は別の AI が読んだと書く記録で、我々は rounds の抜粋だけを持つ。§4・§5 が献呈を運び §4.4 が読み替えに依らないという比較は残す。
 
 ## Change impact
+
+- 2026-12-02: `QUESTIONS-FOR-COUNSEL.md` が jurisdictions の束の後に 1,032 行になり Check 365（1,000 行の BLOCKING）に当たったので、問い 9 の贈与の撤回（独 530・533 条・仏 931・953・955・960 条・日 549・550 条）、英国（UCTA Part I・Schedule 1・Consumer Rights Act 2015）、日本（消費者契約法 8 条 3 項）の法の材料の段を「Question 9: the law side」へ、問い 3 のオーストラリアの段（PR 5037）を「Question 3: the law side」へ無改変で移した。問いの文は本体に 1 段ずつ残した。
 
 本体の指しの 1 行と、ここの見出し「Question N: the law side」が対になる。段を足すときは、本体の問いの番号と見出しの番号を合わせる。引用と判例の Check（470b・470c・506）は家族として読むので、ここへ移しても照合から外れない。mutation の anchor がここの段に在るものは `QUESTIONS-FOR-COUNSEL-LAW.md` を指す。
 

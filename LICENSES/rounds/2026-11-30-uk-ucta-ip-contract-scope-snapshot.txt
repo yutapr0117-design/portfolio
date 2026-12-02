@@ -1,0 +1,25 @@
+Source: https://www.legislation.gov.uk/ukpga/1977/50/section/1
+        https://www.legislation.gov.uk/ukpga/1977/50/schedule/1
+        https://www.legislation.gov.uk/ukpga/1977/50/section/2
+Law: Unfair Contract Terms Act 1977
+Articles: section 1(2), Schedule 1 paragraph 1(c), section 2(4) (3 sections below; 3 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-11-30 15:12 UTC by ChatGPT-legal-review, with search_service web open of the official revised legislation.
+Form: NOT A BYTE COPY. Short verbatim passages were transcribed from tool output; explicitly marked notes are our paraphrases.
+        This is not a complete statutory copy. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 75980d5aba4982a1276ce6761a0209715876eefe67fa14e07363d21e1fb22569 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 13.1, 14.1 (ACD-1.5 draft Sections 8.1, 8.2)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Unfair Contract Terms Act 1977 section 1(2) (contract exceptions and territory) =====
+"in relation to contracts"
+(Note) The official revised section was read on 2026-11-30. It subjects the contract operation of sections 2, 3 and 7 to Schedule 1. Part I and the cited provisions are marked England, Wales and Northern Ireland; they are not a complete account of Scottish law. Section 1(3)'s business-liability requirement is not the only scope condition.
+
+===== Unfair Contract Terms Act 1977 Schedule 1 paragraph 1(c) (intellectual-property contracts) =====
+"the creation or transfer of a right or interest"
+(Note) Paragraph 1 excludes sections 2 and 3 for a contract so far as it relates to creating, transferring or terminating the listed intellectual-property rights or interests, including patents and copyright. This is a paraphrase of the official text. The territorial label is E+W+N.I. The phrase limiting the exclusion to the relevant part of the contract must be retained; the provision does not decide whether every ACD-related obligation, claim or notice is excluded.
+
+===== Unfair Contract Terms Act 1977 section 2(4) (consumer contracts and notices) =====
+"a term in a consumer contract"
+(Note) The official revised subsection was read on the same date. It excludes consumer-contract terms and consumer notices from section 2 and directs readers to Consumer Rights Act 2015 sections 62 and 65. This is separate from the intellectual-property contract exception and does not validate ACD's disclaimer.
