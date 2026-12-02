@@ -47,12 +47,18 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 - **If you serve copies from your own server, read §5.2 first.** In 1.0 to 1.3 you covenant not to
   *apply* any technological measure that restricts access to the work. Read on its words, that reaches a
   rate limit, a proof-of-work check or a crawler block on your own download server (errata
-  [E82](ACD-1.0.errata-2.md)). ACD-1.4, fixed on 2026-11-23, drops *apply*: you may put such measures on
-  your server and promise only not to assert rights in them or use anti-circumvention law against
-  people who get round them. To the fullest extent the law permits, it also authorises anyone to get round a measure that you apply to a copy
-  of the work, in a use the Dedication permits, and waives any power such a law gives you to forbid that
-  (§5.2, the paragraph after (d)). A measure on your server can slow people down, but as far as your own
-  rights go it cannot stop them. If you apply 1.0 to 1.3, the safer course is still to let a host you do
+  [E82](ACD-1.0.errata-2.md)). ACD-1.4, fixed on 2026-11-23, drops *apply* from §5.2(a), while retaining
+  the covenant not to assert rights in measures that restrict access to or use of the work, or invoke
+  against a recipient a law concerning their circumvention. The final paragraph of §5.2 limits the
+  reach of Section 5 for other material and services that provide no copy, as described below.
+  To the fullest extent the law permits, the paragraph after (d) also authorises circumvention of a
+  measure applied at any time by you or on your behalf to a copy of the work, restricting access to or
+  use of that copy, where the circumvention is effected in a use the Dedication permits or purports to
+  permit, and waives any power under a law concerning that circumvention to forbid it. Server
+  involvement alone does not decide whether this authorisation applies: a restriction only on access
+  to a server need not be a measure applied to a copy, while DRM on a distributed copy may contact a
+  server before allowing it to run. The copy, use and final-paragraph limits still have to be met
+  ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 5). If you apply 1.0 to 1.3, the safer course is still to let a host you do
   not operate serve the copies (`ACD-1.0.against.md` #171 reads a host's own measures as outside the covenant). In
   every version the covenant reaches *"any law concerning the circumvention of such measures"*;
   whether that includes the law against unauthorised access to a computer, if someone gets round
