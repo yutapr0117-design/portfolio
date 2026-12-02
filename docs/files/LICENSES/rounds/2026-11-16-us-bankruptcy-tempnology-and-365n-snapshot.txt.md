@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 `QUESTIONS-FOR-COUNSEL.md` の問い 8（§2.9・Dedicator の倒産）の米国の半分に当たる一次の法源。ドシエは Jaffé v. Samsung（2013）と §365(n) を引いていたが、拒絶が何をするかについての 2019 年の最高裁の判断を持っていなかった。オーナーの依頼（2026-11-16「法的解釈の不確実性を 5 人で減らし続けて」）の、portfolio-2f の受け持ち（米国と EU の法源）。
 
+この11月16日の記録では §365(n) の冒頭のみが逐語で、§101(35A) は未取得だった。その後、列挙された権利の定義を別資料に保存している。§2.9 の検討では、選択権の条件の引用と、どの権利が定義に入るかの引用を各資料から示せる。 [保存資料の該当箇所](../../../../LICENSES/rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt#L34-L42)・[ACD-1.4 §2.9](../../../../LICENSES/ACD-1.4.txt#L196)・[後日取得した法定定義](../../../../LICENSES/rounds/2026-11-19-us-11-usc-101-35a-intellectual-property-snapshot.txt#L13-L19)。
+
 ## How
 
 Tempnology の契約拒絶の効果を述べる判決の抜粋と、倒産法 §365(n) の選択権を別々に検討する。商標の扱いを、法律上の intellectual property の定義に含まれる権利の扱いへそのまま移さない。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt#L24-L41)。草案で対照する箇所は [1.5草案 §7.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L337-L350) ／ [1.5草案 §7.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L352-L354)。 [発行元の資料](https://www.supremecourt.gov/opinions/18pdf/17-1657_4f15.pdf)。
