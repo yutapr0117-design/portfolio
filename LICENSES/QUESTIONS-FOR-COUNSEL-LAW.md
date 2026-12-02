@@ -53,6 +53,32 @@ extract and have not checked those pages ourselves. The questions about ACD's pa
 
 The same AI reports reading [Com., 21 September 2022, no.20-16.994](https://www.legifrance.gouv.fr/juri/id/JURITEXT000046330470), [1]–[6], in the official judgment on 2026-12-01 (not read by us). In its account, in a shareholders' pact dispute concerning an agreement predating the reform, the court rejected nullity as the sanction for a perpetual commitment and stated the notice-based termination rule. This is not a public copyright or patent licence decision. Whether ACD's grants are contractual and fall within the relevant duration category, and how a term linked to the rights would be classified, remain question 1(k); the Italian law premise is still separate.
 
+**What Chapter 3 of the DSM Directive settles, and what it leaves open (the remuneration and revocation points of question 1, (k) and (n); added 2026-12-01 from another AI's (Muse's) PR 6114 under Question 6, moved here on 2026-12-02).** Chapter 3 of
+Directive (EU) 2019/790 (CELEX:32019L0790; fair remuneration in exploitation contracts; Muse's PR 6114 reports reading the text on
+EUR-Lex on 2026-12-01 — our snapshots of the Directive do not include Chapter 3 or the recitals quoted below, and we have not checked
+them ourselves)
+is drawn around an author who licenses or transfers rights to a counterparty for remuneration, and most of
+it does not reach a licence given to the public for free. Article 18(1) applies only *"where authors and
+performers license or transfer their exclusive rights for the exploitation of their works"*; §4's licence
+is non-exclusive. Article 22(1) (revocation for lack of exploitation) applies only where the author *"has
+licensed or transferred his or her rights in a work or other protected subject matter on an exclusive
+basis"*, so it does not reach §4 either; recital 80 gives the same reason (the author *"cannot turn to
+another partner"*). Recital 82 states the premise directly: *"Nothing in this Directive should be
+interpreted as preventing holders of exclusive rights under Union copyright law from authorising the use
+of their works or other subject matter for free, including through non-exclusive free licences for the
+benefit of any users"*, and recital 74 says the need for exploitation information *"does not arise where
+... the author or performer has granted a licence to the general public without remuneration"*. What is
+not settled is Article 20: the contract-adjustment claim is not limited to exclusive grants — it lies
+against *"the party with whom they entered into a contract for the exploitation of their rights"* where
+*"the remuneration originally agreed turns out to be disproportionately low"* — and Article 23(1) makes
+any contractual provision that prevents compliance with Articles 19, 20 and 21 *"unenforceable in
+relation to authors and performers"*. ACD has no such party (§4.2 in the 1.5 draft: a recipient need not
+know of or accept the Dedication) and no remuneration originally agreed, and Article 23(2) takes authors
+of a computer program out of Articles 18 to 22 altogether; but Muse's PR reports finding no decision or official
+commentary applying an Article 20-type claim, as implemented in a Member State, to a gratuitous licence
+to the public, so we do not say the point is decided. The German implementation is narrower still and is
+recorded in `ACD-1.0.review-responses-meta.md` at Q16 (UrhG sections 32(3) and 32a(3), likewise as Muse reports them).
+
 **France: L121-4 and licences — practitioner commentary reads *cession* broadly, and limits the counterparty (added 2026-12-01).** Question 1 (h) in `QUESTIONS-FOR-COUNSEL.md` asks whether a recipient under ACD is a *cessionnaire* for CPI L121-4, a text that speaks of a *cession* and a *cessionnaire*. Two practitioner accounts read on 2026-12-01 state the broad reading expressly. Deshoulières Avocats (dossier *Droit moral de l'auteur*; https://www.deshoulieres-avocats.com/absence-erreur-de-base-juridique-risques-et-des-sanctions-rgpd-2/ , the passages checked word for word): *"le texte cible les cessions de droits, terme compris au sens large : il englobe les licences, les cessions partielles, les options d'adaptation ou de traduction"*, and the right *"ne joue que contre le cocontractant détenteur des droits d'exploitation"* — it cannot be opposed to a *sous-cessionnaire* with whom the author has no direct link, absent a specific agreement. Murielle-Isabelle Cahen (Limoges bar blog; https://consultation.avocat.fr/barreau-limoges/blog/murielle-isabelle-cahen/article-49384-l-utilisation-d-une-image-libre-de-droits-ne-dispense-pas-du-respect-du-droit-moral-de-l-auteur.html): *"Le droit de repentir ne s'applique que dans le cadre contractuel, tel que le contrat de cession ou de licence."* Both are practitioners' commentary: neither is a treatise (Lucas/Sirinelli and Pollaud-Dulian, *Le droit d'auteur*, 2e éd. 2014, are cited by Deshoulières but have not been read) and neither is a decision, and no case applying L121-4 to a non-exclusive licence has been found. On the broad reading, the open part of question 1 (h) narrows in one direction: a recipient is not outside L121-4 merely because the grant is a licence rather than a transfer. The counterparty limit does not by itself protect ACD: a recipient under the Dedication holds the licence directly from the Dedicator (ACD-1.5 draft §2.4), so each recipient may be the direct *cocontractant* — no French material read decides that application, and how the prior indemnity L121-4 requires could be paid to or by an open-ended class of recipients is likewise undecided. The software exception in L121-7, already stated in question 1 (h), is unaffected; for the non-software material the Work includes, the question remains, at the level of practitioner commentary rather than authority.
 
 **France: what the Cour de cassation has decided on L121-4's scope, and on abusive exercise (added 2026-12-01).** Two decisions were read word for word on Légifrance on 2026-12-01; both are in *cession* / publishing settings, and neither is about a licence to the public. Cass. civ. 1re, 10 March 1993, n° 91-15.774, Bull. I n° 105 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000007029739/): article 32 of the Act of 11 March 1957 (now L121-4) *"n'aurait pu trouver application que dans l'hypothèse où, révoquant leur autorisation, ils auraient interdit aux époux X... de poursuivre l'exploitation de leur oeuvre composite"* — the text could have applied only where the authors, revoking their authorisation, would have barred the counterparty from continuing to exploit the composite work; the authors' own resumption of exploitation of the pre-existing work did not trigger it, and the prior-indemnity condition the court of appeal had attached to that resumption fell. Cass. civ. 1re, 14 May 1991, n° 89-21.701, Bull. I n° 157 (https://www.legifrance.gouv.fr/juri/id/JURITEXT000007026286/): the *droit de repentir et de retrait* is *"l'un des attributs du droit moral de l'auteur"*, but a motive that was only the insufficiency of the 1% royalty rate *"caractérisait un détournement des dispositions de ce texte et un exercice abusif du droit qu'il institue"*, so the refusal of the claim stood. What this settles, and what it does not: the decided cases give L121-4 a working scope (stopping the counterparty's use) and a judicial check on purely pecuniary exercise; neither decision addresses exercise against recipients under a non-exclusive public licence, nor a change-of-conviction motive, and no decision applying L121-4 to such a licence has been found (the practitioner paragraph above records the same absence from the commentary side). Those applications remain open under question 1 (h).
@@ -90,30 +116,6 @@ recital 18 says *"Rightholders should remain able to license"* the uses that fal
 a reservation closes the exception route only, so where §4 and §6.1 operate as a licence they do not
 depend on whether a Reservation exists, and the question narrows to the case where a recipient relies on
 the exception alone, for example where the licence is held ineffective.
-
-**What Chapter 3 of the same Directive settles, and what it leaves open (added 2026-12-01).** Chapter 3 of
-Directive (EU) 2019/790 (fair remuneration in exploitation contracts; text read on EUR-Lex on 2026-12-01)
-is drawn around an author who licenses or transfers rights to a counterparty for remuneration, and most of
-it does not reach a licence given to the public for free. Article 18(1) applies only *"where authors and
-performers license or transfer their exclusive rights for the exploitation of their works"*; §4's licence
-is non-exclusive. Article 22(1) (revocation for lack of exploitation) applies only where the author *"has
-licensed or transferred his or her rights in a work or other protected subject matter on an exclusive
-basis"*, so it does not reach §4 either; recital 80 gives the same reason (the author *"cannot turn to
-another partner"*). Recital 82 states the premise directly: *"Nothing in this Directive should be
-interpreted as preventing holders of exclusive rights under Union copyright law from authorising the use
-of their works or other subject matter for free, including through non-exclusive free licences for the
-benefit of any users"*, and recital 74 says the need for exploitation information *"does not arise where
-... the author or performer has granted a licence to the general public without remuneration"*. What is
-not settled is Article 20: the contract-adjustment claim is not limited to exclusive grants — it lies
-against *"the party with whom they entered into a contract for the exploitation of their rights"* where
-*"the remuneration originally agreed turns out to be disproportionately low"* — and Article 23(1) makes
-any contractual provision that prevents compliance with Articles 19, 20 and 21 *"unenforceable in
-relation to authors and performers"*. ACD has no such party (§4.2 in the 1.5 draft: a recipient need not
-know of or accept the Dedication) and no remuneration originally agreed, and Article 23(2) takes authors
-of a computer program out of Articles 18 to 22 altogether; but we have found no decision or official
-commentary applying an Article 20-type claim, as implemented in a Member State, to a gratuitous licence
-to the public, so we do not say the point is decided. The German implementation is narrower still and is
-recorded in `ACD-1.0.review-responses-meta.md` at Q16 (UrhG sections 32(3) and 32a(3)).
 
 ## Question 7: the law side
 
