@@ -15,6 +15,8 @@ Copyright Act of the Republic of Korea (English translation by the Korea Copyrig
 
 review-responses Q3 の韓国の段（135 条の寄贈は公衆への献呈の代替にならない）の法源。別の AI（Muse）の PR 4746 が足した 135 条 (3) を確かめるために取った。（当てる条: ACD-1.4 Sections 3.1, 4.1 (ACD-1.5 draft Sections 2.1, 2.2, 2.3, 2.4)）
 
+収録した第135条(3)の主語は (2) により指定された団体である。特定団体への寄贈に付く取扱いを、ACD を受け取った公衆全員の商用利用の制限へ読み替えないよう、寄贈先と一般の利用者を分けて比較できる。 [保存した該当箇所](../../../../LICENSES/rounds/2026-11-30-kr-copyright-act-135-donation-snapshot.txt#L14-L20)・[ACD-1.4 §3.1](../../../../LICENSES/ACD-1.4.txt#L205)
+
 ## How
 
 各条を 1 度ずつ取得し、道具が逐語で返した片だけを置いた（`add_law_snapshot.py`）。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
