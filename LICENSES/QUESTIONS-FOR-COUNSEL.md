@@ -53,7 +53,9 @@ structure does not settle them.
 to the public domain or a license?"*; a court construing an instrument that both abandons and
 licenses a right may read one in the light of the other. (b) In the United States §4 is a licence
 executed by the author and so, on our reading of 17 U.S.C. §203, terminable after 35 years
-*"notwithstanding any agreement to the contrary"*; abandonment is neither a transfer nor a licence,
+*"notwithstanding any agreement to the contrary"*, if the grant meets that provision’s conditions: works
+made for hire are excluded, and timing, statutory ownership of the termination interest, notice and
+recordation matter (`jurisdictions.md` §5a); abandonment is neither a transfer nor a licence,
 but whether ACD’s particular surrender is effective remains open. The later Ninth Circuit decisions now recorded in `jurisdictions.md` §5d address abandonment under the Copyright Act without deciding ACD’s text; outside the Ninth Circuit the survival of the doctrine is not settled, and we have not read those opinions ourselves. (c) In
 Germany, where copyright cannot be transferred or waived, §3 may do nothing and everything rests
 on §4 and §5. (d) Covered Rights include rights the Dedicator *"may come to hold … now or in
