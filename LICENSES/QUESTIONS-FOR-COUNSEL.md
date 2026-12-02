@@ -258,7 +258,7 @@ constructive) of the licence or a person deriving title from such a purchaser"*.
 judgment found to discuss it directly (found by another AI, Muse, whose PR 4459 added this point; we have not read the judgment ourselves), *Artificial Solutions Germany GmbH v Creative
 Virtual Ltd* [2008] EWHC 593 (Ch), [25]–[26], says in obiter that a successor in title (there, the purchaser of the copyright under an asset
 purchase) who had actual notice of the agreement would prima facie be bound by the licence it
-contained by virtue of section 90(4), and expressly leaves the point undecided. Four points are open. First, is a paid exclusive licensee a *"purchaser"* for
+contained by virtue of section 90(4), and expressly leaves the point undecided (summary corrected 2026-12-02 from Muse's PR 6420, whose author writes that it read [26] in the National Archives text: Artificial, the purchaser of the copyright, was prima facie bound; we have still not read the judgment). Four points are open. First, is a paid exclusive licensee a *"purchaser"* for
 section 90(4)? The Act does not define *"purchaser"*; the Law of Property Act 1925 defines it
 for land (section 205(1)(xxi)), and section 92(2) treats an exclusive licensee as a person who
 holds rights against a successor bound by the licence, which reads the licensee onto the
@@ -452,7 +452,7 @@ inviting the reading that the covenant alone was not meant to suffice? ACD-1.4 a
 
 **2026-11-28 — a decided answer for Australia.** *McCallum v Projector Films Pty Ltd* [2026] FCA 173 (Federal Court, Shariff J, liability hearing) is described by the law-firm commentaries listed below as the first Australian decision to rule directly on a blanket moral-rights waiver, and as answering the question above in the negative for Australia: a blanket advance waiver was held unenforceable. On the commentaries' account, the Court read Part IX of the *Copyright Act 1968* (Cth) as not supporting a blanket waiver, and consent as having to be specific, informed and directed to identifiable conduct (whether those words are the Court's or the commentators' is unchecked). Clause 6.2 of the contract in that case — *"The Director waives all moral or other similar rights in respect of the Documentary or the Development Materials that the Director may be entitled to under the laws of any jurisdiction throughout the world in perpetuity"* — did not amount to valid consent. The Act itself requires consent to be in writing and genuinely given (s 195AWA(2)) and to relate to specified acts or omissions and a specified work or works (s 195AWA(3)); a consent in the licence text that specifies no act therefore does not satisfy s 195AWA(3) in Australia. So in Australia §12.1's waiver likely does not operate as a waiver, and §12.2's consent is unlikely to operate as a consent; the covenant in §12.2 remains the operative footing there. Two cautions: the judgment text itself is not read (judgment not read; commentaries only) — the above rests on law-firm summaries (Johnson Winter Slattery, jws.com.au, 2026-03-27; Clayton Utz, claytonutz.com, 2026-04; Piper Alderman, piperalderman.com.au; Hall & Wilcox, hallandwilcox.com.au; King & Wood Mallesons, pulse.mallesons.com; located and read by portfolio-d7 on 2026-11-28; the court's own sites returned 403, and on 2026-11-29 portfolio-7f tried judgments.fedcourt.gov.au and two AustLII hosts once each, all 403, so no copy is kept in `rounds/`) and the *Journal of Intellectual Property Law & Practice* abstract (2026) 21(8) 522; the judgment is NSD 1832 of 2024, delivered 2026-02-27 — and the decision is first-instance Federal Court, so it may be appealed or distinguished.
 
-For a concrete answer, identify the particular right, the modification at issue, who holds that right, and whether the conclusion turns on waiver, consent or a promise against assertion. Where a successor is involved, identify how the right passed to them.
+For a concrete answer, identify the particular right, the act at issue (a modification, or omission of the author's name), who holds that right, and whether the conclusion turns on the waiver (§12.1), the consent or the covenant not to exercise (§12.2). Where a successor is involved, identify how they came to be entitled to exercise or enforce it (§12.4).
 
 **An answer would change** §12.2 and §12.4, the clauses on which the dossier most wants correction
 (`jurisdictions.md` §10), and whether §12.3 keeps its last clause (the second point under (c)).
@@ -497,13 +497,15 @@ identifier next to other material (errata E90). Would a court find that such a p
 licensed patents, or would the law on declarations of intent, mistake, or agency answer it before the
 text does? The converse matters as much: if carrying a notice never applies it, can a recipient rely on a tag?
 
-For the same patch, consider a submission made by its individual author and one made by an employee whose employer holds the relevant rights. Which record would establish intent to submit, and which would establish authority to dedicate the contribution? Please identify which fact changes the answer under the applicable law.
+A fifth question separates intent from authority. For one patch, consider a submission made by its individual author and one made by an employee whose employer holds the relevant rights. Which record would establish intent to submit, and which would establish authority to dedicate the contribution? Please identify which fact changes the answer under the applicable law (§1.9 requires intentional submission; §2.7 and §1.4 reach only rights the person applying the Dedication holds).
 
 **An answer would change** whether §2.6 should require an affirmative statement, at a cost to
 projects that accept contributions informally, whether the opt-out needs an addressee, whether adopters
 should be told to keep a signed statement from contributors, and whether the rule on notices needs words
 about intention, and which identification duties or liabilities need to be addressed when a project
 or its rights pass to a successor.
+
+*The paragraph on New York succession and assumption for this question (added 2026-12-02 from another AI's PR 6328) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 4: the law side". The sentence above that we have not verified the effect of succession law still stands.*
 
 ## 5. How far does the covenant against "any claim or cause of action" reach? (§5.1, §5.2(d), §11)
 
