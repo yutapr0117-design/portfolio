@@ -2,14 +2,14 @@
 file: LICENSES/ACD-1.1.txt
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人, 後任 AI
 last-updated: 2026-09-17
-canonical-ref: LICENSES/ACD-1.0.txt (現に効力を持つ本文・凍結) / LICENSES/ACD-1.1-CHANGELIST.md (何をなぜ変えるかの集約点) / LICENSES/ACD-1.0.errata.md (各変更が閉じる欠陥) / LICENSES/REVISION-PROTOCOL.md §2 (1.0 は永久凍結・次版は併置)
+canonical-ref: LICENSES/ACD-1.0.txt (1.1凍結当時のリポジトリ適用版) / LICENSES/ACD-1.1-CHANGELIST.md (何をなぜ変えるかの集約点) / LICENSES/ACD-1.0.errata.md (各変更が閉じる欠陥) / LICENSES/REVISION-PROTOCOL.md §2 (1.0 は永久凍結・次版は併置)
 ---
 
 # LICENSES/ACD-1.1.txt
 
 ## What
 
-**ACD-1.1 の確定テキスト（2026-09-17 凍結）。** 冒頭に **FROZEN TEXT / NOT SUBMITTED FOR APPROVAL / NOT APPLIED TO THIS REPOSITORY** と自分で述べ、`FROZEN.md` が sha256 で pin する（Check 453）。**次版の作業場は `ACD-1.2-DRAFT.txt`**（2026-10-17 に 1.2 を確定した。以後の作業場は `FROZEN.md` 冒頭が権威。1.1 の本文が名指す旧い file 名は案内として残っている）。
+**ACD-1.1 の確定テキスト（2026-09-17 凍結）。** 冒頭に **FROZEN TEXT / NOT SUBMITTED FOR APPROVAL / NOT APPLIED TO THIS REPOSITORY** と自分で述べ、`FROZEN.md` が sha256 で pin する（Check 453）。**凍結当時に案内した次版の作業場は `ACD-1.2-DRAFT.txt`**（2026-10-17 に 1.2 を確定した。以後の作業場は `FROZEN.md` 冒頭が権威。1.1 の本文が名指す旧い file 名は案内として残っている）。
 **このリポジトリを覆っていたのは当時 1.0**（2026-10-25 から 1.3）であり、その本文は凍結され sha256 が pin されている。
 
 第 1 段（machinery のみ）で入れた変更: §2.2 が 1.0 の §15.5 を吸収 / §2.5 圧縮 /
@@ -22,7 +22,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (現に効力を持つ本文・凍結) / LIC
 **E13**（§1 の並べ替え。**前方参照 3 → 2** ——**相互定義は 2 対あり、E13 の「1 件」は誤りだった**）/
 **E15**（§8.4 に**因果の限定**。1.1 の本文は量の閾値を採らない理由を「閾値は条件になり §10.1 が許さない」と述べる —— **2026-11-01 にこの理由づけは誤りと判明した**〔射程と条件の混同〕。結論は変わらず、1.4 草案は理由を「受領者が越えたか判定できない（§6.5）」に差し替えた。1.1 の本文は凍結のまま・`ACD-1.1-SELF-AUDIT.md` §3p）。
 
-**語数と条数は草案自身が本文で宣言し、Check 468 が実測と突き合わせる** ——ここに書き写すと必ず古くなる（**実測 2026-09-14: この行は 4,742 語のままで、実体は 4,938 語だった**）。
+**語数と条数は1.1の草案段階で本文に宣言し、当時の Check 468 で実測と突き合わせた** ——ここに書き写すと必ず古くなる（**実測 2026-09-14: この行は 4,742 語のままで、実体は 4,938 語だった**）。
 **機構部 −302 に対し、正確さのために +148** ——**長さは正確さと直接競合する**（register B3）。
 
 ## Why
@@ -42,20 +42,15 @@ canonical-ref: LICENSES/ACD-1.0.txt (現に効力を持つ本文・凍結) / LIC
 
 ## Constraints
 
-- **1.0 には触らない。** Check 453 が 3 ファイルの sha256 を pin している
-- **この草案を「適用」しない。** `LICENSE` は 1.0 を指したままであり、変える理由は無い
-- **草案の条番号を 1.0 の引用に使わない**（§15 以降がずれている）
-- **変更は必ず `ACD-1.1-CHANGELIST.md` に記録してから入れる** ——**記録の無い変更を入れない**
+- 1.1 は凍結済みである。本文の同一性は [凍結対象表](../../../LICENSES/FROZEN.md) の `ACD-1.1.txt` の SHA-256 で検証する。
+- 1.1 の条番号を 1.0 の引用に転用すると §15 以降にずれが生じる。版を明記して照合する。
 
 ## Change impact
 
-**残るのは E11 のみ**（steward が自ら list に出した問いで、**外部の回答待ちなので触らない**）。
-**Check 468 が本ファイルを守る** ——身分表明（NOT IN FORCE / NOT SUBMITTED / NOT APPLIED）/
-純 ASCII / `Section N.M` の解決 / **冒頭が申告する語数・条数が実測と一致すること**。
-**語数を書き換えたら、実測と合わせること**（合わないと BLOCKING で止まる）。
+1.1 の変更理由は [同版の変更履歴](../../../LICENSES/ACD-1.1-CHANGELIST.md) に残っている。凍結した本文を同じ版名で差し替えると、当時の公開討議で読まれた文章と照合できなくなる。
 
 ## Audience-specific notes
 
-- **審査者**: これは提出物ではない。提出物は 1.0 であり、**議論の最中に動かさない**
+- **審査者**　1.1 は当時の討議を再検証するための固定テキストである。現在の提出候補は [提出資料の SUBMISSION-TARGET](../../../LICENSES/ACD-1.0.submission.md)、このリポジトリの適用版は [ルートの LICENSE](../../../LICENSE) を参照する。
 - **後任 AI**: **変換は script で行い、相互参照は意味で確かめる。** 番号の一致は安全の証拠ではない
 - **監査人**: 1.0 との差分は `git diff --no-index LICENSES/ACD-1.0.txt LICENSES/ACD-1.1.txt` で見える
