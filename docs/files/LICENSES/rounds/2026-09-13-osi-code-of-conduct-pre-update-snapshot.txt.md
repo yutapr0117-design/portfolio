@@ -9,13 +9,13 @@ canonical-ref: LICENSES/AS-OF.md (外部事実と検証日) / LICENSES/ACD-OSI-B
 
 ## What
 
-**OSI の Mailing List Code of Conduct の全文スナップショット（2026-09-13 取得・769 語）。**
+**OSI の /codeofconduct ページの本文スナップショット（2026-09-13 取得・769 語）。**
 ページの自己申告は *"Page created on November 19, 2007 | Last modified on November 2, 2023"* で、
 **本文に AI への言及は 0 件**である。sha256 を header に記録してある。
 
 ## Why
 
-**2026-09-09 の moderator 通知が、この文書を *"will be updated to better reflect the use of AI"* と
+**2026-09-09 の moderator 通知は、Code of Conduct を *"will be updated to better reflect the use of AI"* と
 予告している。** 更新が行われた瞬間、**我々の 2 通（2026-08-26 / 2026-09-06）が送られた時点で
 効力を持っていた本文は、live ページから取得できなくなる。**
 
@@ -24,6 +24,8 @@ canonical-ref: LICENSES/AS-OF.md (外部事実と検証日) / LICENSES/ACD-OSI-B
 **保存されたのは 1 節の引用だけで、文書そのものは無かった** ——
 **`against.md` #82 と同じ形（「それについての文書」は持っていたが「文書」は持っていなかった）。**
 2026-09-13 に全文を取得して閉じた。**予告された更新は、この時点でまだ行われていない。**
+
+9月13日の保存先は /codeofconduct で、メーリングリスト専用の /code-of-conduct は9月15日に別途保存された。9月の投稿規則を論じるときは後者の本文も用いる。9月13日版で語が見つからないという事実だけでは、別ページの文言は確定しない。 [保存資料の該当箇所](../../../../LICENSES/rounds/2026-09-13-osi-code-of-conduct-pre-update-snapshot.txt#L1-L8)・[9月15日に保存した規則との照合](../../../../LICENSES/rounds/2026-09-15-osi-mailing-list-code-of-conduct-snapshot.txt#L5-L18)。
 
 ## How
 
