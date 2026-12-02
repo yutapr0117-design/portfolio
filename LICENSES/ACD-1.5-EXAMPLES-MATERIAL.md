@@ -17,4 +17,10 @@ A patch works alone, but integrating it into its intended host first brings a pa
 
 Texts compared: [1.4 §8.1](ACD-1.4.txt#L388) · 1.5 draft §2.3.
 
+### Evidence that training produced the infringing feature
+
+A model was trained on a corpus containing the Work. In 1.4, identify how the infringing feature results from the Work’s content or what the Work teaches or embodies. Draft §2.3(b) expressly addresses learning from mixed material and says processing or using the Work as a starting point alone does not establish extraction or learning. Compare evidence about the feature itself across the two readings.
+
+Texts compared: [1.4 §8.4](ACD-1.4.txt#L411) · 1.5 draft §2.3.
+
 ## 定義の範囲（scope review・#6770〜#6779）
