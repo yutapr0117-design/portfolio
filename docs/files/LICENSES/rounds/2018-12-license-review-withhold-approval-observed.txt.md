@@ -28,10 +28,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 **もう 1 つが重い** —— **提出者が Board から何を期待できないかを、President が述べている。**
 ドシエは B1（法的レビュー不在）への答えとして
-*「提出することが、単独起草者が弁護士の目を通す経路そのものである」*（`review-precedents.md` §1.52）
+*「提出することが、単独起草者が弁護士の目を通す経路そのものである」*（[reviewer-positions.md §1.52](../../../../LICENSES/ACD-1.0.reviewer-positions.md#L131)）
 を持っているが、**Board は法律実務をしないと明言されている。**
 **リストの参加者が論評することと、Board が助言することは別である** ——
-**§1.52 を否定はしないが、射程を狭める**（`against.md` #274）。
+**§1.52 を否定はしないが、射程を狭める**（`against-2.md` #274）。
 
 ## How
 
