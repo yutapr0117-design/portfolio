@@ -23,4 +23,10 @@ A model was trained on a corpus containing the Work. In 1.4, identify how the in
 
 Texts compared: [1.4 §8.4](ACD-1.4.txt#L411) · 1.5 draft §2.3.
 
+### A citation request directed at an output
+
+A dataset README asks anyone publishing a trained model to cite the dataset. The request clause in 1.4 speaks of the Work; read it alongside the output protection in §6.4. The draft request clause also expressly names a Result. When reporting the objection, identify the object of the request and which version supplies the quoted wording.
+
+Texts compared: [1.4 §10.3](ACD-1.4.txt#L480) · 1.5 draft §4.4.
+
 ## 定義の範囲（scope review・#6770〜#6779）
