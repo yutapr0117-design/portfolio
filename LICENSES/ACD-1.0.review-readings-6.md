@@ -116,7 +116,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
 | *"I don't actually believe that this provision is legally necessary in many jurisdictions but, just in case, I wanted to express the understanding of the open source community about the *use* of software."* | Lawrence Rosen 氏 2002-10-29（OSL 1.1 に "Right to Use" の条を足したと告げた通） | **有利な面（B13・B3）。** ACD-1.4 の §6.5 は *"Section 6 operates on its own footing (Section 2.4) and also states expressly what Sections 3 to 5 and 8 would in any event permit."* と書き、§6 を独立の足場としつつ、他の条が既に許すことを明文で言い直している（2026-11-23 に確定した 1.4 の語へ直した —— 節を書いた時点の引用は T108 の前の草案の語だった・5e の指摘）。法律家の起草者が、要らないと思う条を念のため足した記録で、言い直しそのものは異例ではない。ACD の長さ（B3）の一部は、この種の明文化である |
-| *"I'm reluctant to write a preamble, as such, because it might sound too much like interpreting my own words."* | Lawrence Rosen 氏 2002-11-06 | **前文と FAQ の区別（§1.450・`against.md` #124・B13）。** **2026-12-01 訂正:** [同じ通](https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2002-November/006152.html)の直前で、Rosen 氏は Nelson 氏・Mallett 氏と、別のスレッドで良い FAQ を集める計画を相談していると述べ、他者の案と寄稿も招いている。避けたいと述べたのは、自分の語を解釈するように聞こえる前文である。外部の解説一般を避けた記録として、ACD のドシエに当てることはできない。ACD の本文内の説明と、外部 FAQ の役割は分けて検討する |
+| *"I'm reluctant to write a preamble, as such, because it might sound too much like interpreting my own words."* | Lawrence Rosen 氏 2002-11-06 | **前文と FAQ の区別（§1.450・`against.md` #124・B13）。** **2026-12-01 訂正:** [同じ通](https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2002-November/006152.html)の直前で、Rosen 氏は Nelson 氏・Mallett 氏と、別のスレッドで良い FAQ を集める計画を相談していると述べ、他者の案と寄稿も招いている。避けたいと述べたのは、自分の語を解釈するように聞こえる前文である。外部の解説一般を避けた記録として、ACD のドシエに当てることはできない（本文と外部 FAQ の役割の比較は下の読み） |
 | *"Almost every license on the OSI approved list specifies a US jurisdiction. The OSL is specifically intended to be country neutral in that respect."* | Lawrence Rosen 氏 2002-11-06 | **有利な面（B10 の周辺）。** ACD の 1.4 草案の §15.3 は準拠法と裁判地を定めない。2002 年の法律顧問は、米国の裁判地を定めない国に中立なライセンスを意図して書いた。ACD の §15.3 はその線にある。**逆側**: 同じ会話で Rosen 氏は、OSL の下では許諾者が裁判地を決め、利用者は許諾者の所在で権利を求められる、と書いており（2002-11-06・2002-11-17 の通）、「定めない」とは違う。ACD の「定めない」が国に中立と読まれるかは、この会話からは言えない |
 
 **読み。** 承認された OSL 1.1 の起草者（法律家・当時の OSI の法律顧問）は、要らないと思う使用の許可を念のため明文で足し、同時に、前文で自分の言葉を解釈することは避けた。ACD の §6.5 の明文化は前者との比較材料になる。後者は「解説を書かない」という一般方針ではない。同じ通の FAQ 計画を含めると、比較するのは説明の有無だけでなく、前文と外部資料のどちらへ何を置くかである。
@@ -488,7 +488,7 @@ census の `DECIDERS` は差出人の表示名を大文字小文字を区別し�
 
 **この節が establish しないこと。** 要約が無いことが審査の結果に効くこと。
 
-**追記（2026-12-01）**: 上は 2026-11-23 時点の観測。`REVIEWERS.md` の [From 1.0 to 1.4: selected changes and reasons](REVIEWERS.md#from-10-to-14-selected-changes-and-reasons) に、主な変更群の理由と、版ごとの記録・1.4 の対象条を英語でまとめた。全変更の翻訳ではなく、残る変更は REDLINE と各版の記録で読む。AI-generated の案内ができたことは、オーナーによる投稿、法的レビュー、against #331 の外部ゲートの完了を意味しない。
+**追記（2026-12-01）**: 上は 11-23 時点の観測。`REVIEWERS.md` の [From 1.0 to 1.4: selected changes and reasons](REVIEWERS.md#from-10-to-14-selected-changes-and-reasons) が主な変更の理由と 1.4 の条を英語でまとめた（全変更ではない・残りは REDLINE と各版の記録）。この AI の書いた案内は、オーナーの投稿・法的レビュー・against #331 の外部ゲートの完了を意味しない。
 
 **反映**: against #331（差を読む経路の材料として・cd へ）/ 入口（REVIEWERS か submission の §B.0 の事実の箇条に、1.0 → 1.4 の「なぜ」を英語で読む経路 —— errata の英語の列と各版の CHANGELIST の付録の英語の一覧を指す 1 行、または短い英語の要約の要否を合議へ・cd と 6d へ）。本文は変えない。
 
