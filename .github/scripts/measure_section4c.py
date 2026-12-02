@@ -104,7 +104,13 @@ def _current_draft_version() -> str:
 
 
 def internal_references(text: str, known_clauses: set[str] | None = None) -> tuple[list[str], list[str]]:
-    """列挙を最後まで読み、同じ節の条番号の範囲を展開する。展開しない範囲は未測定として返す。"""
+    """列挙を最後まで読み、同じ節の条番号の範囲を展開する。展開しない範囲は未測定として返す。
+
+    >>> internal_references("EPTL §11-3.1 and §11-3.2(a)(1) govern; see §5.1-5.3.")
+    (['5.1', '5.3', '5.2'], [])
+    >>> internal_references("Sections 5.1 to 5.3")
+    (['5.1', '5.3', '5.2'], [])
+    """
     # 参照に続く「, 2026-11-30」の日付を節の範囲へ取り込まない。
     number = r"(?!\d{4}-\d{2}-\d{2})\d+(?:\.\d+)?(?:\([a-z]+\))*(?![\dA-Za-z]|\.\d)"
     head = r"(?:\bSections?\s+|§\s*)"
@@ -113,6 +119,11 @@ def internal_references(text: str, known_clauses: set[str] | None = None) -> tup
     found, unmeasured = [], []
     for group in groups:
         value = group.group(1)
+        # 法令の条番号 (「EPTL §11-3.1」「§11-3.2(a)(1)」: 空白の無いハイフンの左が整数・右が N.M) は ACD の条でも範囲でもない
+        #   (2026-12-02・統合の観測: QFC-LAW のニューヨークの段で 11 → 3.1 の範囲と読んで未測定の ValueError を出し、
+        #   しかも 3.1 を ACD の §3.1 の引用に数えていた)。群ごと読まない
+        if re.match(r"\d+-\d+\.\d+", value):
+            continue
         found.extend(re.findall(r"\d+\.\d+", value))
         for span in re.finditer(rf"({number})\s*(?:to|through|[〜～–-])\s*(?:{head})?({number})", value, re.I):
             first, last = (re.sub(r"\(.*", "", x) for x in span.groups())
