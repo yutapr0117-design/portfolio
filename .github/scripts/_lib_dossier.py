@@ -891,30 +891,6 @@ def register_visibility_selftest(*args, **kwargs):
     return _m.register_visibility_selftest(*args, **kwargs)
 
 
-if __name__ == "__main__":
-    import sys
-    if "-h" in sys.argv or "--help" in sys.argv:
-        print(__doc__)
-        raise SystemExit(0)
-    # 2 本の PR がそれぞれ __main__ を足していた（2026-12-02 の結合で 1 つの分岐へ・Check 489 が両方の flag を回す）
-    if sys.argv[1:] == ["--self-test-register"]:
-        failures, count = register_dated_addition_selftest()
-        for failure in failures:
-            print(failure)
-        print(f"dated addition self-test: {count - len(failures)} passed / {count}")
-        raise SystemExit(bool(failures))
-    if sys.argv[1:] == ["--self-test-draft-quotes"]:
-        count, failed = draft_quote_selftest()
-        extra_count, extra_failed = changelist_after_selftest()
-        count, failed = count + extra_count, failed + extra_failed
-        from verify_dossier_attribution import historical_draft_quote_selftest
-        history_count, history_failed = historical_draft_quote_selftest()
-        count, failed = count + history_count, failed + history_failed
-        print(f"self-test: {count - len(failed)}/{count} draft quote checks passed" + (f" {failed}" if failed else ""))
-        raise SystemExit(1 if failed else 0)
-    print(__doc__)
-
-
 def faq_identity_misses(text: str) -> list[str]:
     r"""FAQ の質問 ID は一意で、直前の H2 が名乗る分類の下に置かれる。
 
@@ -948,3 +924,27 @@ def faq_identity_misses(text: str) -> list[str]:
             if question.group(1) != section:
                 bad.append(f"FAQ の質問 {key} は {section or '未分類'} 節の下")
     return bad
+
+
+if __name__ == "__main__":
+    import sys
+    if "-h" in sys.argv or "--help" in sys.argv:
+        print(__doc__)
+        raise SystemExit(0)
+    # 2 本の PR がそれぞれ __main__ を足していた（2026-12-02 の結合で 1 つの分岐へ・Check 489 が両方の flag を回す）
+    if sys.argv[1:] == ["--self-test-register"]:
+        failures, count = register_dated_addition_selftest()
+        for failure in failures:
+            print(failure)
+        print(f"dated addition self-test: {count - len(failures)} passed / {count}")
+        raise SystemExit(bool(failures))
+    if sys.argv[1:] == ["--self-test-draft-quotes"]:
+        count, failed = draft_quote_selftest()
+        extra_count, extra_failed = changelist_after_selftest()
+        count, failed = count + extra_count, failed + extra_failed
+        from verify_dossier_attribution import historical_draft_quote_selftest
+        history_count, history_failed = historical_draft_quote_selftest()
+        count, failed = count + history_count, failed + history_failed
+        print(f"self-test: {count - len(failed)}/{count} draft quote checks passed" + (f" {failed}" if failed else ""))
+        raise SystemExit(1 if failed else 0)
+    print(__doc__)
