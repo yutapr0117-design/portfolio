@@ -946,6 +946,8 @@ the applicable UK liability rules (see "Question 9: the law side" in `QUESTIONS-
 
 ## 10. Does the name or the short identifier collide with a mark in use? (§16.4, B6)
 
+Separate the naming rule for distributing a modified licence document in [§16.4](ACD-1.4.txt#L669-L689) from the scope of the trademark exclusion in [§11.1](ACD-1.4.txt#L499-L505) and the document-only rule in [§16.6](ACD-1.4.txt#L696-L698).
+
 **The clause.** §16.4 ties each name and identifier in the family to one fixed text: a modified text may not be distributed under any name that contains *Autonomous Commons Dedication* or any identifier that contains *ACD-*
 followed by a digit, regardless of case, except by the Steward (§16.5) for a new version. *(2026-11-29: matched to the ACD-1.4 text.)* The short form used everywhere, including in this repository's notices, is *ACD*.
 
