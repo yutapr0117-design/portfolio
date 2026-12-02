@@ -93,6 +93,7 @@ that its second sentence excuses from written form; whether a recipient under AC
 *logiciel* for L121-7; or whether §5's covenant not to assert would be read as excluding the exercise
 of a recall, which section 42(2) forbids. (Statute text fetched on 2026-11-08 from gesetze-im-internet.de,
 Légifrance LEGIARTI000006278894 and LEGIARTI000006278899, and the e-Gov law API.)
+Two later readings, which another AI (Muse's PR 6240, 2026-12-01) reports and we have not read, narrow (h) on the German side, without closing it. For section 42, the full text of OLG Frankfurt a.M., Urt. v. 20.06.2023 – 11 U 61/22, JurPC Web-Dok. 111/2023 (Muse reports reading it on 2026-12-01 at https://www.jurpc.de/dokument/20230111; not read by us) fixes the date and shows the threshold: its second headnote states *"Allein der Ausschluss des Urhebers aus dem Verein rechtfertigt nicht den Rückruf … nach § 42 UrhG"*, the court expressly left open (*"Dabei kann dahinstehen"*) whether a change in the author's relation to the rights holder, rather than to the work itself, can satisfy section 42, and it treated the claimant's 2020 declaration as no exercise of the right, in part because a recall takes effect only on payment of the compensation or on expiry of the period in section 42(3). The judgment nowhere addresses a downstream or sub-licence, so it decides nothing about the fate of rights granted onward. For that fate under section 41, the Bundesgerichtshof in *Reifen progressiv* (Urt. v. 26.03.2009 – I ZR 153/06, BGHZ 180, 344; Muse reports reading the full text on 2026-12-01 at WIPO Lex, without giving the address; we have not read it, and the paragraph numbers below are Muse's) held at [17] — *"Jedenfalls für den hier zu beurteilenden Fall des wirksamen Rückrufs eines ausschließlichen Nutzungsrechts nach § 41 UrhG"* — that simple rights derived from the recalled exclusive right do not revert to the author, and at [19] treated section 33 sentence 2 (rights granted remain effective where the grantor waives his own right) as the legislature's evaluation. Section 42(5) applies only section 41(5) and (7) *entsprechend* (as Muse reports from gesetze-im-internet.de on 2026-12-01; our snapshots of section 42 hold subsections (1) to (3) only, so (5) is outside our snapshot and not checked by us), and section 41(5) says nothing about derived rights; whether the *Reifen* result carries to section 42 is undecided, and the BGH's section 41 reasoning at [23] (recall for non-use serves the work's becoming known, which a simple licence does not obstruct) points the other way for a recall whose ground is that the use itself has become unacceptable. We therefore do not say that German law protects downstream holders against a section 42 recall.
 (i) §2.5 states that others' reliance is the purpose of the Dedication, and that the Dedicator will not
 assert that it is revocable or ineffective for want of consideration or formality, *"and is estopped
 from doing so to the extent the law of any jurisdiction gives that principle effect"*. Lawrence Rosen
@@ -161,6 +162,8 @@ general statement in paragraph 34(2). On our reading, formation is the smaller q
 express licence that calls itself irrevocable. Does an English court treat an express gratuitous licence to
 the public as irrevocable on its words, or, as with the presumed licence, as revocable unless an estoppel
 (which §2.5 invites) stops it?
+For Scotland, a separate question follows from the unilateral-promise route and the writing rules described in `jurisdictions.md` §7e and the LAW companion (added 2026-12-01). Can the relevant ACD covenant be constituted as such a promise to the public, and what facts would satisfy its addressee, intention and form requirements, including the course-of-business exception? The English consideration analysis above does not answer that question.
+
 (j) A transfer after the Dedication. The statutory priority rule in
 [17 U.S.C. section 205(e)](https://www.copyright.gov/title17/92chap2.html) requires a nonexclusive
 licence evidenced by a written instrument signed by the owner of the rights licensed or that owner's
@@ -231,7 +234,13 @@ rights with no fixed term and rights that lapse and are restored? We drafted tha
 (`ACD-1.5-EARLY-CLARITY-TRIAL.md` §3, T136): the single word *"perpetual"* also carries the licence across a right that
 lapses and is restored, which a term tied to subsistence would interrupt. We have not read the French or
 Italian provisions in an official copy (Légifrance refused automated retrieval on 2026-11-23), so the premise
-is the list participant's statement, not our reading of the statute.
+is the list participant's statement, not our reading of the statute. **Updated 2026-12-01:** another AI
+(the author of PR 5993) reports reading French articles 1210–1212 and Com., 21 September 2022,
+no.20-16.994, at the URLs given in the LAW companion's Question 1; we hold no `rounds/` copy and have not
+checked them ourselves. On that report, termination on notice and nullity are different consequences, and
+fixed and indefinite terms are different categories. Which classification would an ACD grant receive,
+including a grant linked to the relevant rights' duration? The cited case is not about public licences,
+and we have still not checked the Italian provisions on agreements of no fixed duration.
 
 (l) A licence against a later purchaser in the United Kingdom (added 2026-11-29). CDPA
 section 90(4) makes a copyright owner's licence binding on every successor in title
@@ -275,12 +284,31 @@ limit" no delimitation at all?
 (n) Claims for earlier uses (added 2026-11-30; errata E96). §3.2 makes the surrender include *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*,
 with no limit to uses after the Dedication is applied. Can a claim that has already arisen against an earlier infringer be given up this way, or is it a right separate from the copyright that a surrender does not reach?
 
+(o) Additional remuneration in France (added 2026-12-01 from another AI's (Muse's) PR 6115). CPI article L131-5
+(Muse's PR reports reading the text on Légifrance on 2026-12-01, LEGIARTI000043499624, the article at
+https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043499624 ; our CPI snapshots hold L121-1 to
+L121-7 and L122-8, not L131-5, and we have not checked the quotations below ourselves) gives an author two routes to more money, and each is stated for an
+assignment (*cession*): part I is a revision of the price where the author has suffered a *lésion* of more
+than seven twelfths, and *"Cette demande ne peut être formée que dans le cas où l'œuvre a été cédée
+moyennant une rémunération forfaitaire"* (only where the work was assigned for a lump-sum remuneration);
+part II is a right to *"une rémunération supplémentaire"* where *"la rémunération proportionnelle
+initialement prévue dans le contrat d'exploitation"* (the proportional remuneration initially provided
+for in the exploitation contract) turns out to be excessively low against the assignee's later revenues.
+Part IV adds: *"Les dispositions du présent article ne sont pas applicables aux auteurs de logiciels."*
+A gratuitous licence to the public has no lump-sum remuneration and no proportional remuneration
+initially provided for, and the software part of the Work is outside the article by part IV; but the
+article speaks throughout of a *cession* and a *cessionnaire*, and ACD's main form in France would be a
+licence, and Muse's PR reports finding no decision or official commentary applying L131-5 to a gratuitous
+licence to the public. Is the reading right that neither part reaches such a licence — and if a French court instead
+treated the Dedication as a *cession à titre gratuit*, would the absence of any remuneration at all take
+it outside parts I and II, or inside them?
+
 **An answer would change** whether the text keeps three footings (register B4) and how §4.4 says
 "independent". An answer to (b) or (h) would change what the dossier says rather than the text: no
 wording contracts out of a statute that forbids it. An answer to (i) would change whether §2.5 needs
 anything beyond §4.1 and §5, or whether the dossier must say that it has no answer. An answer to (j) would change whether
 the guidance for adopters should suggest a signed statement, which nothing in the text asks for. An answer to (k)
-would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open. An answer to (n) would change whether the guidance for adopters ("What you cannot get back") can say more than "take advice", and whether trial T174 (a time limit, after the gate reading) is needed at all.
+would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open. An answer to (n) would change whether the guidance for adopters ("What you cannot get back") can say more than "take advice", and whether trial T174 (a time limit, after the gate reading) is needed at all. An answer to (o) would change whether the dossier can say that no French additional-remuneration claim reaches a gratuitous public licence, or must leave the *cession* / licence point open.
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
@@ -436,7 +464,7 @@ inviting the reading that the covenant alone was not meant to suffice? ACD-1.4 a
 
 ## 4. Does a contribution fall under the Dedication by default? (§2.6, §1.9)
 
-**The clause.** *"A Contribution is submitted under this Dedication, and the person making it
+**The clause.** §2.6 states *"A Contribution is submitted under this Dedication, and the person making it
 becomes a Dedicator as to that Contribution, unless they state otherwise at the time of
 submission."* A Contribution is a work of authorship *"intentionally"* submitted to the Dedicator or to a repository or forum, in either case offering the Work with a notice of this Dedication to the public or to those invited to contribute, for inclusion in the Work (§1.9).
 
@@ -509,7 +537,7 @@ misrepresentation §11.3 excludes (`ACD-1.3-CHANGELIST.md`). That reading does n
 words: §5.2(d) uses the same *"use of the Work that this Dedication permits"* for rights §11.4 does
 not grant, and a fork that keeps the name and logo need not represent anything. A Dedicator with a
 mark could then be said to have licensed it without control, so ACD-1.4 says it in words.
-The words now draw the line we describe; how a court reads *"treats as wrongful, or as without legal
+The words now draw the line we describe; how a court reads §5.1's *"treats as wrongful, or as without legal
 basis"*, which no approved licence uses, we have not tested. The exception does not name data
 protection, because §5.2(d) was written to stop a Dedicator's own personal rights from defeating a
 permitted use (errata E31).
@@ -883,9 +911,11 @@ applicable law does not permit their exclusion. Does a conditional exception of 
 Article 8(3), or must §14.1 except gross negligence without the condition, as EUPL-1.2 §8 does
 (`jurisdictions.md`, the paragraph on §14.1 and the Consumer Contract Act)?
 
+For Italy, the LAW companion's Question 9 separates the content limits in Codice civile article 1229 from the specific written approval required by article 1341(2) for certain general conditions (added 2026-12-01). Does a particular ACD application fall within that rule, and can its adoption satisfy it when §2.3 does not require a recipient's assent? If the approval is absent, what liability remains and what happens to the grant? Capitals and the words limiting §14 to what the law permits do not answer the form question.
+
 **An answer would change** the wording of the T82 exception, if it fails the German transparency requirement,
 the United Kingdom's reasonableness test, or Article 8(3) of Japan's Consumer Contract Act. Whether §14 should say that it does not limit the covenants
-is settled in ACD-1.4 by T83. An answer to (b) would change whether §14.1 needs its own subject.
+is settled in ACD-1.4 by T83. An answer to (b) would change whether §14.1 needs its own subject. The Italian form question would also affect how adopters can rely on §14; it is not answered by altering the exception alone.
 
 
 ## 10. Does the name or the short identifier collide with a mark in use? (§16.4, B6)

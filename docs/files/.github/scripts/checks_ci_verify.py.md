@@ -22,6 +22,8 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - Check 489 は `archive_census.py` を隔離した合成2通のcacheで11回実行する。Subjectの大小文字・コロン前後の空白・折り返しで返信を落として率を膨らませないことと、`X-Subject`/本文の件名を拾わないことを確認する。実アーカイブの取得・測定は実行しない。
 Check 489 は `find_quote_retractions.py --self-test-subject` で、既知の返信接頭辞を持つ同じ会話を束ねつつ、別のライセンス・版・意味のある件名を混ぜないことを両モードで検査する。
 
+- Check 489 は `attribution_wrap_selftest_errors()` で実 Check 470 を一時 corpus に適用し、引用を折り返しても帰属の判定と検査対象数が変わらないことを確認する。
+
 - monolith が `_ctx = SimpleNamespace(...)` を組み、**元の実行位置（Check 344 の後・348 の前）**で `checks_ci_verify.run(_ctx)` を呼ぶ（順序保存・連続ブロックゆえ reorder なし）。
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
@@ -55,6 +57,8 @@ Check 489 は `record_read.py --self-test` も回す。読了の更新計画が�
 - Check 489 は `_lib_quotation_faces.py --self-test-source-urls` の終了コードと専用成功表示を照合する。30条件×旧新の実506の60対照と、現行資料の結果一致を検査する。出典のホスト欠落を止め、通常のURL・IPv6・Markdownの表記とローカル写し・CELEX・未読の明示を保つ。検査は通信せず、実資料を書き換えない。
 
 - Check 489 は `_selftest_cache_freshness.py` の 8 対照を実行する。同一保存原文を使う引用 CLI の警告と、引用一致数・入力 bytes / mtime の不変を確認し、外部取得や正式な読了記録の更新は行わない。
+
+- Check 489 は `_selftest_counsel_packet.py` の33条件で、質問の選択・必要な法側節・版と凍結hash・同一commit・既存出力の保護を実CLIで確認する。正式な回答や読了を生成しない。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。

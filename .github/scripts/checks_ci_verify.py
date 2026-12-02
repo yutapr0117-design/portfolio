@@ -99,6 +99,50 @@ import tempfile
 from pathlib import Path
 
 
+def attribution_wrap_selftest_errors() -> list[str]:
+    """実 Check 470 を凍結正文の写しへ当て、折り返しが母数や帰属を変えないことを見る。"""
+    from checks_license_quotation import run as check_attribution
+    import tempfile
+    from pathlib import Path
+    from types import SimpleNamespace
+    phrase = "a reference to a law includes that law as amended, replaced, or re-enacted"
+    folded = phrase.replace(" includes ", "\nincludes ")
+    cases = []
+    for opening, closing in (("\"", "\""), ("*\"", "\"*"), ("“", "”")):
+        for body in (phrase, folded):
+            for section, wanted in (("15.2", True), ("15.6", False)):
+                cases.append((f"Section {section} states {opening}{body}{closing}.", wanted, 1))
+    cases += [(f"Section 15.2 states\n\"{folded}\".", True, 1),
+              ('Section 15.6 cites "This is an external author whose words are not in the license".', True, 0),
+              ('Section 15.6 states "a reference to a law\n\nincludes that law as amended, replaced, or re-enacted".', True, 0)]
+    problems = []
+
+    class Captured(Exception):
+        pass
+
+    canonical = Path(__file__).resolve().parents[2] / "LICENSES" / "ACD-1.0.txt"
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "LICENSES").mkdir()
+        (root / "LICENSES" / canonical.name).write_bytes(canonical.read_bytes())
+        for text, wanted, population in cases:
+            (root / "LICENSES" / "probe.md").write_text(text + "\n", encoding="utf-8")
+            observed = []
+
+            def capture(ok, good, bad, **kwargs):
+                if good.startswith("Check 470:"):
+                    observed.append((bool(ok), f"{population} 件" in good))
+                    raise Captured()
+
+            try:
+                check_attribution(SimpleNamespace(ROOT=root, check=capture))
+            except Captured:
+                pass
+            if observed != [(wanted, True)]:
+                problems.append(f"{text!r}: {observed}, expected {(wanted, True)}")
+    return problems
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -427,6 +471,7 @@ def run(ctx):
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["find_quote_retractions.py", "--self-test-sources"], r"source-self-test: [1-9]\d* passed"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),
+        (["_selftest_counsel_packet.py"], r"counsel packet self-test: 33 / 33 passed"),
         (["census_license_review_archive.py", "--self-test-corpus"], r"self-test: [1-9]\d* passed"),
         (["find_quote_retractions.py", "--self-test-subject"], r"subject self-test: [1-9]\d* passed"),
         (["_selftest_cache_freshness.py"], r"cache-name self-test: 8 / 8 passed"),
@@ -443,6 +488,7 @@ def run(ctx):
     _bad489 = []
     from _lib_quotation_faces import declaration_boundary_selftest_errors
     _bad489.extend(declaration_boundary_selftest_errors())
+    _bad489.extend(f"quotation attribution wrapping: {e}" for e in attribution_wrap_selftest_errors())
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),
