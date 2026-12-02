@@ -94,6 +94,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2007-11 | `license-discuss` | **観測（"Question on OSD #5" から 3 通・合衆国の取り戻しの規定があるので本当に perpetual なライセンスは無い）** | `2007-11-license-discuss-question-on-osd-5-perpetual-observed.txt` |
 | 2007-11 | `license-discuss` | **観測（Nelson 氏・承認はどれも費用を課す・1 通）** | `2007-11-license-discuss-nelson-every-licence-a-cost-observed.txt` |
 | 2007-12 | `license-discuss` | **観測（Nelson 氏・保証の否認と契約・1 通）** | `2007-12-license-discuss-nelson-warranty-contract-observed.txt` |
+| 2007-12 | `license-review` | **観測（2007-12 の `license-review` から 1 通・Rosen 氏の Æsthetic への返信）** | `2007-12-license-review-aesthetic-permissive-rosen-too-simple-observed.txt` |
+| 2007-12 | `license-review` | **観測（2007-12 の `license-review` から 1 通・Nelson 氏の Æsthetic への返信）** | `2007-12-license-review-aesthetic-permissive-nelson-teach-to-the-test-observed.txt` |
 | 2007-12 | `license-discuss` | **観測（Tiemann 氏・or later は範囲外・1 通）** | `2007-12-license-discuss-tiemann-or-later-scope-observed.txt` |
 | 2008-01〜02 | `license-review` | **観測（GNU Affero GPLv3 の提出から 7 通・分類の基準をめぐる意見の違い）** | `2008-01-license-review-agpl-category-observed.txt` |
 | 2008-01 | `license-discuss` | **観測（"License committee report for January 2008"・Nelson 氏 2008-01-09・Boost の承認勧告ほか）** | `2008-01-license-discuss-committee-report-nelson-boost-observed.txt` |

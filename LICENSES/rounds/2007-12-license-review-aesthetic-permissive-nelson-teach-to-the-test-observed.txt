@@ -1,0 +1,45 @@
+Source: OSI license-review public archive, 2007-December.txt
+Retrieved: 2026-10-24 (local copy of the public archive; read 2026-12-02)
+Messages: 1 of 25 in "Æsthetic Permissive License - For Approval" (2007-12-19)
+Senders: Russ Nelson
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Thu Dec 20 15:43:38 2007
+From: nelson at crynwr.com (Russ Nelson)
+Date: Thu, 20 Dec 2007 10:43:38 -0500
+Subject: =?UTF-8?Q?Re:_=C3=86sthetic_Permissive_License_-_For_Approval?=
+In-Reply-To: <b6bb4d890712200340x34989499h308e1bab4288e020@mail.gmail.com>
+References: <b6bb4d890712200340x34989499h308e1bab4288e020@mail.gmail.com>
+Message-ID: <18282.36266.751976.450383@desk.crynwr.com>
+
+Sean B. Palmer writes:
+ > I've looked at the five shortest OSI-approved licenses:
+
+Looking at other licenses and copying them is a REALLY BAD practice.
+What if they're all really crappy licenses relative to current
+practice?
+
+Write the license you want to write.
+
+ > Do you recommend me to publish the version containing "Entities may
+ > use, copy, sell" as the text requested to be approved by the OSI and
+ > FSF instead of the current submission text? How will it increase my
+ > chances specifically of the OSI Board approving it?
+
+Do not "teach to the test".  Write the license that accomplishes the
+goal you have in mind.  Better for you to have a license that makes
+you happy rather than one that makes us happy and yet gets you no
+users.
+
+Software licensing is not an end in itself.  You write a license to
+get users.  Worry about THAT and OSD compliance later.  (We happen to
+believe that they coincide very closely, but we may be wrong.)
+
+-- 
+--my blog is at    http://blog.russnelson.com   | Software that needs
+Crynwr sells support for free software  | PGPok | documentation is software
+521 Pleasant Valley Rd. | +1 315-323-1241       | that needs repair.
+Potsdam, NY 13676-3213  |     Sheepdog          | 
+
+

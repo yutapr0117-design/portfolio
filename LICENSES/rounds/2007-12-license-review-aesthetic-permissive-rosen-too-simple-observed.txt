@@ -1,0 +1,91 @@
+Source: OSI license-review public archive, 2007-December.txt
+Retrieved: 2026-10-24 (local copy of the public archive; read 2026-12-02)
+Messages: 1 of 25 in "Æsthetic Permissive License - For Approval" (2007-12-19)
+Senders: Lawrence Rosen
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From lrosen at rosenlaw.com  Fri Dec 28 18:04:35 2007
+From: lrosen at rosenlaw.com (Lawrence Rosen)
+Date: Fri, 28 Dec 2007 10:04:35 -0800
+Subject: =?iso-8859-1?Q?RE:_Re:_=C6sthetic_Permissive_License_-_For_Approval?=
+In-Reply-To: <b6bb4d890712280656s5023e760sf6f068188a60eaf7@mail.gmail.com>
+References: <b6bb4d890712200340x34989499h308e1bab4288e020@mail.gmail.com> <18282.36266.751976.450383@desk.crynwr.com> <b6bb4d890712280656s5023e760sf6f068188a60eaf7@mail.gmail.com>
+Message-ID: <002b01c8497c$1b50ed80$6601a8c0@LROSENTOSHIBA>
+
+Sean Palmer submitted this complete license:
+> Copyright <Year>, <Entity Name and Optional Metadata>
+> 
+> Entities may copy, modify, distribute, sell, and use this work, without
+> warranty, provided this entire instrument is preserved as a notice.
+
+Does the phrase "without warranty" apply to the "entities" or to the
+licensor? Is it an effective warranty disclaimer? Am I an entity now?
+
+Since when is a license an "instrument"? Where must it be preserved?
+
+What about all the other IP rights that might be embodied in a work? 
+
+A license can be so simple as to be worthless. It is like a 3-line software
+program that successfully prints "HELLO" (my first program, oh so many years
+ago!), but that serves absolutely no useful commercial purpose. Why are we
+wasting our time on this?
+
+/Larry
+
+
+> -----Original Message-----
+> From: sean.b.palmer at googlemail.com [mailto:sean.b.palmer at googlemail.com]
+> On Behalf Of Sean B. Palmer
+> Sent: Friday, December 28, 2007 6:57 AM
+> To: Russ Nelson
+> Cc: license-review at opensource.org; www-archive at w3.org
+> Subject: Re: Re: ?sthetic Permissive License - For Approval
+> 
+> On Dec 20, 2007 3:43 PM, Russ Nelson <nelson at crynwr.com> wrote:
+> 
+> > Write the license you want to write.
+> 
+> Given all this good advice, I hereby modify my submission to:
+> 
+> Copyright <Year>, <Entity Name and Optional Metadata>
+> 
+> Entities may copy, modify, distribute, sell, and use this work, without
+> warranty, provided this entire instrument is preserved as a notice.
+> 
+> The normative version of which is at:
+> 
+> http://inamidst.com/stuff/aepl/license
+> Last-Modified: Fri, 28 Dec 2007 13:10:06 GMT
+> SHA1: 3ec2f90a88af01c232648656cbba4ce21783d3cd
+> 
+> And the previous version of which is persistently archived here:
+> 
+> http://inamidst.com/stuff/aepl/draft-license-01
+> 
+> I'm also considering suggested name changes.
+> 
+> The 30 days of discussion is, I presume, counted from the initial
+> submission only. Please correct me if I'm wrong.
+> 
+> > Better for you to have a license that makes you happy rather than
+> > one that makes us happy and yet gets you no users.
+> 
+> Absolutely, though this license's interested users value OSI approval.
+> Sites such as the Python Package Index and SourceForge Trove, for
+> example, only enumerate OSI approved licenses to select, I've been
+> told.
+> 
+> Since I'm not a lawyer, I presume that users will appreciate any
+> available stringent license review, especially given that testing a
+> license in the judicial system is hardly possible for a new license.
+> 
+> My submission has generated a surprising amount of positive feedback
+> in private, so I think I've hit the nail on the head at least in
+> spirit!
+> 
+> --
+> Sean B. Palmer, http://inamidst.com/sbp/
+
+
+
