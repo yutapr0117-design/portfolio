@@ -940,6 +940,8 @@ stand better, at the cost of more liability for adopters elsewhere? The texts we
 
 For England, Wales and Northern Ireland, and for Japan, the question is the same: which statutory route reaches §14.1 (UCTA Part I and its Schedule 1, the Consumer Rights Act 2015, or Japan's Consumer Contract Act Article 8(3)), and does §14.1, with the T82 exception made conditional on applicable law, satisfy it? *The statutory paragraphs for both (moved unchanged on 2026-12-02, when this file passed 1,000 lines) are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 9: the law side".*
 
+For Italy, the LAW companion's Question 9 separates the content limits in Codice civile article 1229 from the specific written approval required by article 1341(2) for certain general conditions (added 2026-12-01). Does a particular ACD application fall within that rule, and can its adoption satisfy it when §2.3 does not require a recipient's assent? If the approval is absent, what liability remains and what happens to the grant? Capitals and the words limiting §14 to what the law permits do not answer the form question.
+
 **An answer would change** the wording of the T82 exception, if it fails the German transparency requirement,
 the applicable UK liability rules (see "Question 9: the law side" in `QUESTIONS-FOR-COUNSEL-LAW.md`), or Article 8(3) of Japan's Consumer Contract Act. ACD-1.4 §14.2 expressly removes the §14 limitation for asserting a claim or exercising a right in breach of a covenant in §2.5, §5, §8.6 or §12.2. The remaining questions include whether the particular conduct meets that description and which remedy local law supplies. An answer to (b) would change whether §14.1 needs its own subject.
 
