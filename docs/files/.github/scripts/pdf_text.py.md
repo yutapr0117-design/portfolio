@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/pdf_text.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-02
 canonical-ref: .github/scripts/add_law_snapshot.py (--pdf-tool が名指す道具) / LICENSES/rounds/ (写しの置き場)
 ---
 
@@ -32,6 +32,7 @@ CMap の符号幅を定義から読み、2 byte のコードの値がすべて `
 構文の根拠は [Adobe PDF Reference 1.7](https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/pdfreference1.7old.pdf) §3.2.3（literal strings）と §5.9.2（ToUnicode CMaps）。
 
 ## Constraints
+- 2 byte の字の表を持つ PDF の `(…)` の literal は、全部の 2 byte の code が字の表に在るときだけ字の表で読む（`_two_byte_literal`・2026-12-02）。EDPB の PDF（字の表 65536）で cp1252 の 1 byte 読みが字の間に NUL を入れていた（ドシエ役の観測）。表に無い code が在れば従来どおり —— 1 byte の欧文フォントの literal を 2 byte で誤読しない。自己検査の 2 case（Tj と TJ）が守る。
 
 - font ごとの CMap を 1 つの表に合わせ、符号幅は最大のものを使う。異なる符号幅の font が在る PDF は、字が混ざりうる。
 - 同じ code に異なる Unicode が見つかったら、後の表の字で上書きせず、`ERROR` と exit 2 で止め、引用本文を stdout へ出さない。同じ値の重なりは許す。この検出は font ごとの PDF 解釈を実装するものではなく、符号幅や資源名の違いなどの限界は残る。

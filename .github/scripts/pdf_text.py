@@ -20,6 +20,8 @@ Td / TD / T* / ET は改行、TJ の中の -200 より大きく詰める数は�
   - font ごとの CMap を 1 つの表に合わせ、符号幅は最大のものを使う。同じ code に異なる Unicode が在るときは、合成できないので
     本文を出さず exit 2 で止める。font ごとの解釈はしないので、符号幅が異なる font などはなお未対応。
     字化け 0 は完全な抽出の証明ではなく、写しは元の PDF と照らす。
+  - 2 byte の字の表 (codespace が 16 進 4 桁) を持つ PDF の `(…)` の literal は、全部の 2 byte の code が字の表に在るときだけ
+    字の表で読む (2026-12-01・EDPB の PDF で NUL が字の間に入った)。1 つでも無ければ従来どおり cp1252 で 1 byte ずつ読む。
   - 字の並びは content stream の順で、段組みや表の読み順は直さない。暗号化・画像だけの PDF は読めない (字化けの数を stderr に出す)。
   - 取り出した字はモデルを通していないが、バイト単位の写しでもない。add_law_snapshot.py の Form はそう書く (`--pdf-tool`)。
 
@@ -307,9 +309,42 @@ def _literal(s: bytes, table: dict[int, str] | None = None) -> str:
             c = 10  # escape でない CR / CRLF は LF 1つ。
         out.append(c)
     s = bytes(out)
+    if table == "raw":
+        return s  # type: ignore[return-value]  —— _unescape の経路 (2 byte の字の表で読むため)
     if table:   # Differences の字形名で字を決めるフォント (font_differences)
         return "".join(table.get(c, bytes([c]).decode("cp1252", "replace")) for c in s)
     return s.decode("cp1252", "replace")
+
+
+def _unescape(s: bytes) -> bytes:
+    r"""literal の escape だけを解いた byte 列 (字への変換はしない)。
+
+    >>> _unescape(br'\000A\000B')
+    b'\x00A\x00B'
+    """
+    return _literal(s, "raw")  # type: ignore[arg-type,return-value]
+
+
+def _two_byte_literal(raw: bytes, cmap: dict[int, str]) -> str | None:
+    r"""2 byte の字の表 (Identity-H の CID フォントなど) の `(…)` を 2 byte ずつ字の表で読む。全部の code が表に在るときだけ。
+
+    2026-12-01 (ドシエ役 657c33 の観測): EDPB の PDF は 65536 字の表を持ち、本文を `(\000A\000B)` の literal で出す。
+    cp1252 で 1 byte ずつ読むと字の間に NUL が入った。表に無い code が 1 つでも在れば None (従来どおり cp1252) —— 1 byte の
+    欧文フォントと 2 byte のフォントが同じ PDF に在るとき、欧文の literal を 2 byte で誤読しないため。
+
+    >>> _two_byte_literal(b'\x00A\x00B', {0x41: 'A', 0x42: 'B'})
+    'AB'
+    >>> _two_byte_literal(b'AB', {0x41: 'A'}) is None
+    True
+    >>> _two_byte_literal(b'\x00A\x00', {0x41: 'A'}) is None
+    True
+    """
+    if not raw or len(raw) % 2:
+        return None
+    codes = [int.from_bytes(raw[i:i + 2], "big") for i in range(0, len(raw), 2)]
+    if not all(code in cmap for code in codes):
+        return None
+    return "".join(cmap[code] for code in codes)
 
 
 def _content_tokens(s: bytes):
@@ -388,7 +423,8 @@ def text(data: bytes, hex_only: bool = False) -> tuple[str, dict[str, int]]:
             for sk, sv in segs:
                 if sk == "literal":
                     if not hex_only:
-                        txt.append(_literal(sv, table))
+                        wide = _two_byte_literal(_unescape(sv), cmap) if table is None and width == 4 and cmap else None
+                        txt.append(wide if wide is not None else _literal(sv, table))
                 elif sk == "hex":
                     h = sv.decode()
                     if len(h) % 2:
@@ -496,6 +532,15 @@ def self_test() -> tuple[list[str], int]:
             except CMapConflict:
                 if expected is not None:
                     errors.append(f"{name} hex_only={hex_only}: 正常な map を拒否した")
+    # 2 byte の字の表の literal (EDPB の PDF の型・2026-12-01): NUL を混ぜず字の表で読む。hex_only は literal を読まない設計なので対象外
+    identity = cmap(b"1 beginbfrange <0000> <FFFF> <0000> endbfrange", b"FFFF")
+    for name, maps, content, expected in (
+            ("two-byte literal", [identity], b"BT /F1 12 Tf (\\000A\\000B) Tj ET", "AB"),
+            ("two-byte literal in TJ", [identity], b"BT /F1 12 Tf [(\\000A) -300 (\\000B)] TJ ET", "A B")):
+        count += 1
+        body, stats = text(fixture(maps, content))
+        if body.strip() != expected or "\x00" in body:
+            errors.append(f"{name}: {body!r}")
     with TemporaryDirectory(prefix="acd-pdf-cmap-") as directory:
         path = Path(directory) / "collision.pdf"
         path.write_bytes(fixture([a, b], pair))
