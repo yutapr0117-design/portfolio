@@ -789,8 +789,11 @@ gratuitous performance: *"Anfechtbar ist eine unentgeltliche Leistung des Schuld
 früher als vier Jahre"* *"vor dem Antrag auf Eröffnung des Insolvenzverfahrens vorgenommen worden."*
 (section 134(1)). Avoidance requires prejudice to creditors (section 129(1)). A gratuitous recipient's
 return obligation is limited to its remaining enrichment, but that limit ceases once it knows, or under
-the circumstances must know, that the gratuitous act prejudices creditors (section 143(2), both sentences;
-[official text](https://www.gesetze-im-internet.de/inso/__143.html), checked 2026-11-30). Lack of actual knowledge
+the circumstances must know, that the gratuitous act prejudices creditors (section 143(2), both sentences:
+*"Der Empfänger einer unentgeltlichen Leistung hat diese nur zurückzugewähren, soweit er durch sie bereichert ist."*
+*"Dies gilt nicht, sobald er weiß oder den Umständen nach wissen muß, daß die unentgeltliche Leistung die"*
+*"Gläubiger benachteiligt."*, items 16 to 18 of `rounds/2026-11-16-inso-103-129-134-143-gesetze-im-internet-snapshot.txt`; another AI, the author
+of PR 5670, writes that it checked the [official text](https://www.gesetze-im-internet.de/inso/__143.html) on 2026-11-30). Lack of actual knowledge
 alone is therefore insufficient; this return rule does not itself decide whether the grant can be avoided.
 Is applying ACD a gratuitous performance that an
 administrator can avoid if the Dedicator becomes insolvent within four years? If so, does avoidance reach the
