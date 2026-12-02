@@ -22,7 +22,7 @@ reading, not a reviewer's finding.**
 
 **Numbers.** Clause numbers are those of ACD-1.4, the version this repository applies and the one that would be
 submitted, unless a version is named. Where ACD-1.0, the text posted to `license-discuss`, numbers a clause
-differently, its number follows in parentheses. `#N` is an entry in [`ACD-1.0.against.md`](ACD-1.0.against.md); `§1.x` is a section
+differently, its number follows in parentheses. `#N` indexes [1–222](ACD-1.0.against.md) or [223 onward](ACD-1.0.against-2.md); `§1.x` is a section
 of the dossier, in Japanese unless it says otherwise.
 
 ### Objections that land
