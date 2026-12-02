@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 1.4 草案の §8.2（特許の許諾は Dedicator がどんな理由でも終了できない）と §2.2（撤回不能）を、フランスの贈与の撤回の事由と贈与の方式に当てるため。
 
+960条の抜粋は、贈与時の子孫の有無に加えて、贈与証書がその可能性を定めた場合という条件を置く。無償のACD適用に子の出生だけで撤回が生じるとの例には対応しない。まず贈与に該当するか、証書にどの文言があるかを確かめる。 [保存資料の該当箇所](../../../../LICENSES/rounds/2026-11-16-code-civil-931-953-955-957-960-legifrance-snapshot.txt#L38-L44)・[ACD-1.4 §2.2](../../../../LICENSES/ACD-1.4.txt#L143)。
+
 ## How
 
 無償というだけで民法典の贈与に当たると決めず、まず931条の方式が関係する法律行為かを問う。贈与と評価する場合に初めて、953条以下の撤回事由と草案の撤回不能の文言を突き合わせる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-code-civil-931-953-955-957-960-legifrance-snapshot.txt#L17-L37)。草案で対照する箇所は [1.5草案 §2.4](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L170-L174) ／ [1.5草案 §7.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L331-L335)。
