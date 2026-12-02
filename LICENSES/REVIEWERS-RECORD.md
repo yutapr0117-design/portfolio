@@ -52,9 +52,7 @@ past does not bind the OSI"*, and a list message is its author's own view. Nor a
 
 ## Reasons ACD-1.4 no longer gives in its own words
 
-Several sentences of ACD-1.4 say less than 1.3 did, because a reason written into a clause
-can be false in some country, and a reader can then use the false reason to narrow the rule. The
-rules stayed; the reasons moved here. The full records are in the change list, in Japanese.
+These entries compare frozen wording and, where relevant, intermediate drafting trials. For a claim about what changed between releases, consult the [1.4 changelist and its frozen appendix](ACD-1.4-CHANGELIST.md). A trial explanation may have been dropped before publication. The §14.1 entry concerns an addition.
 
 | Clause | What ACD-1.4 keeps | The reason, and why it left the text |
 | :-- | :-- | :-- |
