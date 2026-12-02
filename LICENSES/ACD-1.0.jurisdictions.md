@@ -30,17 +30,18 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 
 どの法域の話であっても、答えの骨格は同じである。
 
-| 層 | 条項 | 効かなかったときに何が残るか |
+| 層 | 条項 | 本文が用意する手当て（その効力を確認した表ではない） |
 |---|---|---|
-| 放棄（public domain 化）| §3.1 / §3.2 | §3.3（公有化を許さず waiver を許す法なら waive する）→ それも駄目なら §15.4 で最小限に改め、改められなければ**その法域に限り**切り離す |
-| ライセンス | §4.1〜§4.3 | **§3 の成否に依存しない**（§4.4）。通常のライセンス法理で立つ |
-| 不行使の約束 | §5.1〜§5.3 | 契約・禁反言の一般法理。承継人にも及ぶ（§5.3）|
+| 放棄（public domain 化）| §3.1 / §3.2 | §3.3（公有化を許さず waiver を許す法なら waive する）→ それも駄目なら §15.4 が最小限の修正、修正できなければ**その法域に限る**切り離しを求める |
+| ライセンス | §4.1〜§4.3 | **§3 の成否を許諾の条件にしない**（§4.4）。当該法域での許諾の成立・効力は別の確認事項 |
+| 不行使の約束 | §5.1〜§5.3 | §5.3 は承継人にも及ぶと定める。約束の効力と承継人に対する拘束力は、それぞれ当該法域での確認事項 |
 | 特許 | §8.1 / §8.4 | ライセンスが無効なら §8.6 が**同じ範囲の不行使の約束**へ切り替わる |
 | 人格権 | §12.1 | 一身専属・譲渡不能・放棄不能の法域では §12.2 が**不行使の約束**へ切り替わる |
 
 **§2.4 が「§3・§4・§5・§6 は互いに独立」と定めているのが要**である。段階的なフォールバック
-（まず §3、駄目なら §4）ではないので、**利用者は §3 が効いたかを判定しなくてよい**
+（まず §3、駄目なら §4）ではなく、**本文は利用者に §3 が効いたかを判定する義務を課さない**
 （§4.4 が明示。1.0 では §8.6・§12.2 は法域ごとに切り替わる層で、1.4 はそれも並置にして §12.2 が §12.1 について同じことを言う）。
+これは本文上の条件の説明であり、**独立と宣言した各層が当該法域で有効だという確認ではない**。
 
 **ACD-1.4 では（上の表は 1.0 の番号と構造・2026-11-29 に 72 が 1.4 の本文に当てて足した）**: 1.0 の表の
 特許と人格権の行は「効かなければ約束へ切り替わる」二段構えで、**1.4 はその 2 つも並置にした**。
@@ -53,12 +54,15 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 
 > **English (use when asked "does this work in my country?"):**
 >
-> The honest answer is that I do not know how each jurisdiction will treat Section 3, and the
-> instrument is built so that You do not have to know either. Sections 3, 4, 5 and 6 are
-> independent (Section 2.4); Section 4 is granted without waiting for Section 3 to fail
-> (Section 4.4); Section 5 is a covenant that survives an attack on either; Section 15.4
-> (Section 15.2 in ACD-1.4) reforms a failed provision or, failing that, severs it **as to that jurisdiction only**. So the question "is abandonment
-> effective here?" changes which layer is doing the work, not whether You may use the Work.
+> The honest answer is that I cannot confirm the effect of each layer in each jurisdiction.
+> The text makes Sections 3, 4, 5 and 6 independent (Section 2.4), and does not make the
+> Section 4 grant depend on Section 3 being ineffective (Section 4.4). Section 5 is a separate
+> covenant, but its enforceability also needs to be assessed. Section 15.4 (Section 15.2 in
+> ACD-1.4) calls for reformation or severance **as to that jurisdiction only**; that instruction
+> does not establish that another layer will remain effective. The drafting therefore removes
+> a dependency on abandonment failing, but it does not prove that permission survives every
+> legal objection. We have not established that at least one layer will operate in every
+> jurisdiction; the limits in this document's Section 10 below apply to this answer too.
 
 ---
 
@@ -160,7 +164,7 @@ to it to that extent"*（1.4・1.0 は *"A transferee takes subject to them"*）
 
 **問い**: 著作権は譲渡も放棄もできないのではないか。作者が考えを変えたら取り戻せるのでは。
 
-**本文の手当て**: §3.3 / §4.4（§3 が効かなくても**通常のライセンス**が残る）/ §2.2（撤回不能の
+**本文の手当て**: §3.3 / §4.4（§3 の成否を条件とせずに**通常のライセンス**を与える）/ §2.2（撤回不能の
 意思表明）/ §2.5（**信頼が目的であり、方式や約因の欠如を理由に撤回できる・無効と主張せず、法域が効果を与える限り禁反言で縛られる**）/
 §15.4（最小限に改め、改められなければその法域に限り切り離す）。
 
@@ -173,10 +177,10 @@ to it to that extent"*（1.4・1.0 は *"A transferee takes subject to them"*）
 一般に認めず、無効な条項は縮められるのではなく脱落する、と理解されている。つまり
 **この法域では①が使えない可能性がある**。
 
-ただし結論は変わらない。②の severance が残り、**§4.4 によりライセンスは §3 から独立**なので、
-§3 がドイツで脱落しても **§4 は無傷で、利用者は通常の撤回不能・無償・無条件のライセンスを
-持つ**（ただし下の 42 条の撤回を除く）。①が使えないことが効くのは「§3 を部分的にでも生かせるか」という場面に限られ、
-利用者が持つものは変わらない。
+本文は①が使えない場合に②の severance を置き、**§4.4 でライセンスを §3 から独立して与えている**。
+これは §3 の成否を §4 の許諾の条件にしていないという設計であって、ドイツ法上も §4 が無傷で残ると
+確認したものではない。切り離しの効力、許諾の成立・拘束力、下で扱う法定の撤回をそれぞれ確かめる必要がある。
+①が使えない場合にも利用者の地位が変わらないと、この条項だけから結論することはできない。
 
 **確立していないこと（追加）**: そもそも ACD-1.0 が標準約款（AGB）に当たるかが不明である ——
 対価も交換もなく、相手方に条件を課す当事者もいない一方的な付与だからである。当たらなければ
@@ -188,7 +192,8 @@ Reduktion の制限もそのままには及ばない。**どちらであるか�
 *"it is the prevailing opinion that even without such license language a public domain dedication needs to be
 interpreted as a license without license conditions (but moral rights still apply)."* この読みなら、§3 の
 surrender はドイツでも少なくとも §4 と同じ作用（条件の無い許諾）に読まれ、上の「§3 が脱落しても §4 が残る」
-より強い。**逆側**: 1 人の見解で、Unlicense についてのものである。人格権は残る（§12 の領分）。同じ通で、
+より強い。ただし、それは §4.4 の本文上の独立性だけから出る結論ではなく、この見解の読みに依る。
+**逆側**: 1 人の見解で、Unlicense についてのものである。人格権は残る（§12 の領分）。同じ通で、
 権利者の決定以外の理由で公有の作品（公的機関の作品）には当てはまらないとも述べている。
 
 **取り戻しの条文（2026-11-08 追記・gesetze-im-internet.de で原典）**: 「作者が考えを変えたら取り戻せる
@@ -207,15 +212,16 @@ verzichtet werden. Seine Ausübung kann nicht ausgeschlossen werden."* と定め
 
 > **English:**
 >
-> In a system where copyright cannot be alienated and abandonment is generally regarded as
-> ineffective, Section 3 does not achieve a surrender. Section 4 is unaffected — it does not
-> wait for Section 3 to fail (Section 4.4) — so what the user has is an ordinary irrevocable,
-> royalty-free, condition-free licence: the same thing a permissive licence would give them.
-> Like any licence of a German work, it remains subject to the author's statutory recall for
+> Section 4.4 grants a licence independently of whether Section 3 achieves a surrender.
+> That is a statement about the text: it does not establish that severance preserves the
+> licence, or that the licence is valid and irrevocable under German law. Its formation and
+> effect remain subject to the unresolved questions in this section. An effective licence
+> remains subject to the author's statutory recall for
 > changed conviction (section 42 of the UrhG), which cannot be waived in advance and takes effect once the
 > holder is compensated or, if the holder does not reply to the author's notice in time, when that period ends (see the German paragraph above); a permissive licence is in the same position.
-> Section 5 sits underneath as a covenant. Section 2.5 addresses the "no consideration, no
-> formality" attack directly by stating that reliance is the purpose, not a side effect.
+> Section 5 is a separate covenant. Section 2.5 addresses the "no consideration, no
+> formality" objection by stating that reliance is the purpose, not a side effect. Neither
+> provision by itself establishes the enforceability of the promised protection.
 
 ---
 
@@ -692,7 +698,7 @@ s. 80(1): 録音物に収められた音楽著作物・その実演・それら�
 
 **問い** — オーストラリアでは、著作権の放棄（献呈）に法的な手続がなく、位置付けはコモンロー上も不確かである。さらに人格権は放棄できないうえ、2026 年の連邦裁判所の判断で包括的な事前の放棄（waiver）は無効とされた。ACD の献呈と人格権の放棄・同意の条項は、オーストラリアではどこまで効くか。
 
-**本文の手当て** — 1.4 §3.1 は Covered Rights を *"to the fullest extent permitted by the law of each jurisdiction"* 放棄（surrender）し、§3.3 は放棄が認められず権利を手放せるだけの法域で権利を手放す（waive）。§4.1 の許諾は §4.4 のとおり *"granted independently of Section 3, and not as a fallback for it"* で、§3 が効く法域でも効かない法域でも並んで立つ（2026-11-28 に 72 が 1.4 の本文に当てて直した）。§12.1 は各法域の法の許す限り人格権を放棄し、§12.2 は同意と不行使の誓約を置く。§15.2 は、ある条項が無効とされた場合にその条項を最小限に修正し、修正できなければその法域についてのみ切り離して残りを存続させる。オーストラリアでは、献呈の有効性そのものが不確かであるため、§3 から独立した §4.1 の許諾と §15.2 の分離可能性が、献呈の成否に左右されない実効の柱になる（2026-11-28 に 72 が 1.4 の本文に当てて直した）。人格権については、§12.1 の放棄が効かない見込みが強く、§12.2 の同意も特定の行為に向けたものでなければならず、包括的な事前同意は効かないため、§12.2 の誓約（不行使の約束）の方が実効の柱になる。
+**本文の手当て** — 1.4 §3.1 は Covered Rights を *"to the fullest extent permitted by the law of each jurisdiction"* 放棄（surrender）し、§3.3 は放棄が認められず権利を手放せるだけの法域で権利を手放す（waive）。§4.1 の許諾は §4.4 のとおり *"granted independently of Section 3, and not as a fallback for it"* で、§3 が効く法域でも効かない法域でも並んで立つ（2026-11-28 に 72 が 1.4 の本文に当てて直した）。§12.1 は各法域の法の許す限り人格権を放棄し、§12.2 は同意と不行使の誓約を置く。§15.2 は、ある条項が無効とされた場合に最小限に修正し、修正できなければその法域についてのみ切り離すと規定する。オーストラリアでも、§4.1 の許諾と §15.2 の分離可能性を §3 の献呈と別に評価する設計である。ただし、献呈から独立して書かれていることは、それらの成立・有効性が確認されたことを意味せず、献呈の成否にかかわらず許諾が必ず残るという結論にはならない。人格権については、§12.1 の放棄が効かない見込みが強く、§12.2 の同意も特定の行為に向けたものでなければならず、包括的な事前同意は効かないため、§12.2 の誓約（不行使の約束）の方が実効の柱になる。
 
 ### 9a. 原典
 

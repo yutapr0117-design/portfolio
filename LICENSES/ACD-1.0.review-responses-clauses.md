@@ -92,7 +92,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 **2026-11-28 追記 — 米国の譲受人に対する優先は、署名のある書面が要る（`QUESTIONS-FOR-COUNSEL.md` 問 1 (j) の材料）**: [17 U.S.C. §205(e)](https://www.copyright.gov/title17/92chap2.html)（2026-11-30 に著作権局の掲載から逐語の片で取った写し `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt` に当てた。それまでは別の AI Muse が uscode.house.gov で確かめたと書くだけで、我々は照合していなかった）は、非独占の許諾と競合する著作権の譲渡との優先を定める。その法定の要件は、許諾が *“a written instrument signed by the owner of the rights licensed or such owner’s duly authorized agent”* で示され、かつ譲渡の実行前に取得したか、譲渡の記録前に善意で譲渡を知らずに取得したこと。後者は語の上で、許諾を取得した時点で既に実行されていた譲渡にも当たる（前者が実行の前の許諾を扱うので）。条文は *“prevails … if”* と書き、優先の十分な条件を述べる（それ以前のこの段の「限る」は条文より強かった）。条文の照合は ACD への適用を確立するものではない。ACD-1.4 §16.1・§16.2 の通知だけの適用（署名なし）はこの形式を満たさない。したがって §2.8 の *“to the fullest extent the law permits”* は、この点では §205(e) の要件を当該書面・事実で示せない。譲受人に対する他の抗弁、承継人の約束、禁反言の可否は別問題である。
 
-米国著作権局は、放棄をうたう宣誓供述書・宣言・陳述・その他文書を記録する（Compendium of U.S. Copyright Office Practices, 3rd ed., §2311 *“Abandonment”*。2026-11-29 に portfolio-7e が chapter 2300 の PDF を取ると本文を抽出できず、Muse は Wikisource の Compendium 全文（第3版・著作権局の掲載ではない）で文言を確かめたと書く —— 写しは `rounds/` に無く、下の要件と引用は我々は照合していない）。要件は、放棄の対象の特定（著者・題名・登録番号が望ましい）、署名者の氏名、現在の権利者である旨の陳述、放棄した旨の陳述、現在の権利者（ら）の実際の署名、手数料である。記録された文書は公開記録になり、記録の証明書が返される。ただし著作権局は *“without offering any opinion as to the legal effect of the document”* と述べ、記録が放棄を有効にするとは言わない。
+米国著作権局は、放棄をうたう宣誓供述書・宣言・陳述・その他文書を記録する（[Compendium of U.S. Copyright Office Practices, 3rd ed., §2311](https://www.copyright.gov/comp3/chap2300/ch2300-recordation.pdf#page=74) *“Abandonment”*。2026-11-29 に portfolio-7e が chapter 2300 の PDF を取ると本文を抽出できず、Muse は Wikisource の Compendium 全文（第3版・著作権局の掲載ではない）で文言を確かめたと書く。2026-11-30 には別の AI（PR 5029 の作者）が著作権局の公式 PDF の第 74〜75 頁（章の版は 2021-01-28）を読んだと書く —— 写しは `rounds/` に無く、下の要件と引用は我々は照合していない）。要件は、放棄の対象の特定（著者・題名・登録番号が望ましい）、署名者の氏名、現在の権利者である旨の陳述、放棄した旨の陳述、署名・手数料である。未登録の場合、または登録証に名のない者へ移転した場合は、対象となる権利の所有者・共同所有者全員またはその授権代理人の署名を求める。実際の署名または宣誓による認証を伴う複写等という形も章が指定するので、署名欄を足した ACD 通知だけで記録の手続を満たしたとはいえない。提出時は著作権局の現行の手順も確認する。記録された文書は公開記録になり、記録の証明書が返される。ただし著作権局は *“without offering any opinion as to the legal effect of the document”* と述べ、記録が放棄を有効にするとは言わない。
 
 記録が擬制通知になるのは、文書または添付が著作物を具体的に特定し、題名または登録番号による合理的な検索で見つかる場合で、かつその著作物が登録されている場合に限る（17 U.S.C. §205(c)）。ACD の対象の多くは未登録なので、記録しても擬制通知は得られず、Work とともに公開された §16.2 の識別子は公開の証拠となり得るが、特定の譲受人がいつ何を知ったかは別途立証する。なお §205(e)(2) で問われる notice は競合する譲渡についてのもので、notice の有無を問われるのは許諾取得者である。
 
@@ -286,13 +286,57 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 （特許を持つ採用者）を名指しする。そのうえで**答えを持たない部分**（出力にまで及ぶ必要が
 本当にあるか）は 1.1 候補として残し、ここで弁護しない。
 
-**Q. 「Work の使用に起因する」という因果の限定は、具体的な場面で何を答えるのか。判定基準が定義されていない。**
+**Q. ACD-1.4 §8.4 の因果の限定は、具体的な場面で何を答えるのか。判定基準が定義されていない。**
 
-> **English:**
+> **English (ACD-1.4):**
 >
 > The criticism is right that the text states a test and does not define it, and the honest
-> answer is case by case. Six situations, worked. **Where the answer differs between 1.0 and the
-> 1.1 draft I say so, because 1.0 does not contain the causation sentence at all.**
+> answer is case by case. Six situations, worked against ACD-1.4.
+>
+> Section 8.4 asks whether the feature that infringes the claim results, in whole or in part,
+> from the **content** of the Work; it treats a feature the Work teaches or embodies as so
+> resulting. Merely using the Work somewhere in a process does not establish that connection.
+> All six cases below also require a claim within Section 8.5 and an act within the relevant
+> grant. These are readings of the grant's scope, not findings that a particular patent is
+> valid, infringed or effectively licensed under the applicable law.
+>
+> - **A model trained on the Work, then run for inference.** The listed acts include use of a
+>   model resulting from Computational Use. That answers whether inference is an excluded
+>   type of act; it does not license every claim that the model might infringe. Identify the
+>   infringing feature and its connection to the content of the Work.
+> - **Operating a service rather than distributing anything.** Distribution is not required:
+>   operating the model can be a use. The same feature-and-content test still applies. A service
+>   operator's separate patent exposure is not covered merely because the service uses the Work.
+> - **The Work was not necessary to produce the feature.** Necessity is not the wording of 1.4.
+>   A feature may result in part from the content even if another source could have supplied it.
+>   Conversely, inclusion of the Work in a training corpus does not by itself establish that the
+>   feature resulted from its content.
+> - **An identical model could have been obtained without the Work.** A hypothetical alternative
+>   route does not establish how this model and its infringing feature arose. Check the actual
+>   connection to the content. A model actually produced independently of the Work does not
+>   become a Section 8.4 result merely because it is identical; Section 8.1 has its own scope.
+> - **Using the Work supplies one element of a patent claim.** That fact alone does not answer
+>   Section 8.4's different question about the infringing feature and the Work's content. For
+>   example, using a dataset as an input does not by itself show that a separately developed
+>   processing feature results from the dataset's content. A feature the Work teaches or
+>   embodies has the express treatment stated above. If the feature was added to the Work,
+>   Section 8.4 expressly says that **Section 8.1 alone governs it**, by whatever means added;
+>   the subject-matter limit in that section must then be checked.
+> - **An embedding derived from the Work is input to a second model.** There is no stated hop
+>   count. Whether that second model results from Computational Use of the Work, and whether
+>   the infringing feature results from the Work's content, still need an answer. The word
+>   "embedding" does not answer either question for every later model. The text does not
+>   supply a test that resolves all such chains, so this remains a question for legal review.
+>
+> The examples separate the acts the text names from the causal facts its scope requires.
+> They do not establish that five cases have unconditional yes-or-no answers. The sentence
+> imposing no quantity threshold does not dispense with the connection to the content. None
+> of this is the answer to the charge that the test is undefined, and I do not claim it is.
+
+**旧版の記録（1.0〜1.3 の作例・2026-11-04 の版注付き・1.4 の答えは上・下の 2026-12-01 訂正が取り下げた結論を含む）**:
+
+> **English (ACD-1.0 and the 1.1 text):** Where the answer differs between 1.0 and the
+> 1.1 draft I say so, because 1.0 does not contain the causation sentence at all.
 >
 > - **A model trained on the Work, then run for inference.** Covered. The model is one
 >   "resulting from that use", and Section 8.4 licenses claims infringed by the "use" of such a
@@ -317,26 +361,14 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 >   answers it. This is the weakest point in the section and it is recorded rather than argued.
 >
 > *(Version note, 2026-11-04: the answers above describe 1.0 and 1.1 to 1.3. In the 1.4 draft, and in ACD-1.4 as fixed on 2026-11-23 (checked again 2026-11-24), the first covers only features that result from the content of the Work; the third asks whether the use contributed, not whether it was necessary; in the fourth, a model that in fact used the Work is inside as to such a feature, and an independently made model is outside. The fifth and sixth stand.)*
->
-> **What this shows about the design.** Five of the six turn on words already in the section —
-> "use", "resulting from", "depends upon" — and the sixth is a genuine gap. **The section is
-> broad by intent and the boundary is doing real work in at least two of these cases**, which is
-> the answer to the charge that the reach is unlimited. It is not the answer to the charge that
-> the test is undefined, and I do not claim it is.
 
-**なぜこの問答を足すか**: **§8.4 の「広さ」は既に 2 問で扱っているが、境界の作例が 1 つも無かった。**
-外部レビュー（2026-09-14・`ACD-1.0.discussion-log.md` ラウンド 0 #3）が 6 つの場面を挙げ、
-**「因果と量の区別は述べているが、因果の判定基準自体は定義していない」**と指摘した。
-**指摘は正しい。定義できないなら、せめて当てて見せる。**
+4 件目（Work 無しでも同一のモデルに到達できる場合）で 1.0 と 1.1 の答えが割れる —— 1.0 には因果の文が無く、*"resulting from that use"* は事実的因果として読めるので、Work が不可欠でなくても射程に入る。E15 で 1.1 に足した 1 文が実際に何をしているかが、この 1 件で目に見える。6 件目は答えを持っていない（連鎖の深さ）。旧版の「6 件中 5 件は条文の語で答えが出る」という結論は、下の 2026-12-01 訂正で取り下げた。
 
-**作ってみて分かったことが 2 つある。** **(1) 6 件中 5 件は条文の語（"use" / "resulting from" /
-"depends upon"）で答えが出る** ——**「射程は無限」という読みへの反論は、抽象論ではなく作例で示せる。**
-**(2) 4 件目（Work 無しでも同一のモデルに到達できる場合）で 1.0 と 1.1 の答えが割れる** ——
-**1.0 には因果の文が無く、"resulting from that use" は事実的因果として読める**ので、
-**Work が不可欠でなくても射程に入る。** E15 で 1.1 に足した 1 文が、**実際に何をしているか**が
-この 1 件で目に見える。**提出するのが 1.0 なら、この差は先に述べておくほうがよい。**
+**なぜこの問答を足すか**: §8.4 の「広さ」は既に 2 問で扱っているが、境界の作例が 1 つも無かった。外部レビュー（2026-09-14・`ACD-1.0.discussion-log.md` ラウンド 0 #3）が 6 つの場面を挙げ、**「因果と量の区別は述べているが、因果の判定基準自体は定義していない」**と指摘した。**指摘は正しい。定義できないなら、せめて当てて見せる。**
 
-**6 件目は答えを持っていない**（連鎖の深さ）。**持っていないと書く。**
+**2026-12-01 訂正**: 旧回答は 1.0 と 1.1〜1.3 の作例に、1.4 の注を足し、「第 5・第 6 例はそのまま」としていた。第 5 例の「Work の使用が請求項の一要素を供給するので Covered」という答えは、1.4 が加えた**侵害する特徴と Work の内容の因果**を確かめていない。ここでは提出対象 1.4 の 6 作例を同じ射程の判定に揃え、「6 件中 5 件は語だけで答えが出る」という結論も取り下げた。1.1〜1.3 の *"depends upon the use of the Work"* と、1.4 の内容に結び付いた特徴の文は異なるので、古い版の結論をそのまま転用しない。
+
+**残る問い**: 条文は個別の特徴がどの内容から生じたかの立証方法を定めない。多段の計算のどこまでが Work の Computational Use の結果かも、作例だけでは確定しない。外部レビュー（`ACD-1.0.discussion-log.md` ラウンド 0 #3）が求めた境界の説明は、現行本文の §§8.1・8.4・8.5 と、具体的な事実に当てて行う。許諾の射程を示すことと、特定の実装について法律家が結論を出すことを分ける。
 
 **Q. §8.2 は「Dedicator によって終了させられない」と限定するのに、§10.4 は「いかなる理由でも終了しない」と限定していない。どちらが本当なのか。**
 
@@ -452,11 +484,16 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 
 > **English:**
 >
-> Section 8.1 does not travel down a chain. It is granted by the Dedicator
-> directly to "You", and Section 1.4 (Section 1.6 in ACD-1.4) defines "You" as any person exercising
-> permissions under the Dedication; no recipient holds the patent licence
-> through a predecessor's licence, so no link in a chain can fail and take the
-> grant with it.
+> Section 8.1 gives a direct grant from the Dedicator to "You", defined in Section
+> 1.4 (Section 1.6 in ACD-1.4). A recipient relying on that grant need not derive it
+> from each intermediary's licence. That does not exclude other routes: Section
+> 8.1 expressly makes the licence sublicensable and transferable, and Section
+> 8.4 grants on its terms. A recipient relying on a sublicense or transfer must
+> identify the grantor's authority and the scope of that instrument. Those facts
+> are distinct from the existence and scope of the Dedicator's direct ACD grant.
+> Section 4.6 preserves what this Dedication gives a recipient even where an
+> intermediary distributes under its own terms; it does not prove that any
+> separate sublicense or transfer was authorised.
 >
 > What a recipient does have to show, if challenged, is a fact: that the
 > infringement alleged is "caused by subject matter contained in the Work as
@@ -471,6 +508,29 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 >
 > Mr Landley's description — that a patent grant with no attribution is close to abandoning the patent as against anyone practising the Work — is, as to effect, accurate for the claims and acts that §§8.1 and 8.4 reach, and it is the intended effect. ACD-1.4 §8.3 limits coverage to the acts those sections describe; the same patent can contain a claim, or cover an act, outside those grants, so the comparison to abandonment holds only within that boundary. He offers it as a reason not to want the combination; that is a judgement I do not ask anyone to share.
 
+**Q. 特許を許すには、まずプロジェクトへ差分を提出する必要があるのではないか。寄与者と Dedicator は別なのか。**
+
+> **English (ACD-1.4; the distinction also matters to the 1.0 record):**
+>
+> "Dedicator" and "contributor" are not mutually exclusive roles. Under Section
+> 2.6, the person making a qualifying Contribution becomes a Dedicator as to it,
+> unless that person states otherwise at submission. Sections 1.4, 2.7 and 8.5
+> still limit what that person can give; accepting a patch is not evidence that
+> its submitter owns every patent the combined project might practise.
+>
+> A contribution is not the only route. A rightsholder can apply the Dedication
+> to material of its own under Section 16.3 without first submitting a patch to
+> someone else's project. Conversely, merely receiving or using a Work does not
+> make the recipient a Dedicator or cause its own patents to be licensed. For
+> each asserted grant, identify who applied the text, to what material, in what
+> capacity, and which claims and acts Sections 8.1 and 8.4 actually reach.
+>
+> ACD-1.0 Section 2.6 also makes a contributor a Dedicator as to the Contribution.
+> Its text therefore never supported dismissing this question on the ground
+> that Section 8.1 grants patents "by the Dedicator, not by contributors".
+
+**2026-12-01 訂正**: `against-2.md` #276 (c) の二分と、この問答の「どの受領者も前の者の許諾を通じて特許許諾を持たない」という断定を改めた。直接の許諾が中間の許諾の鎖を要しないこと、サブライセンス・移転も許されること、寄与者もその寄与の Dedicator になりうることを分ける。いずれの経路も、特定の請求項への許諾や権限の立証を省く理由にはならない。寄与と元のプロジェクトの組合せの請求項が届くかという既存の問い（errata E95）も残る。
+
 **Q. 特許の gap なら、0BSD に別個の特許許諾を足せば済む。新しいライセンスは要らないのではないか。**
 
 > **English:**
@@ -478,10 +538,14 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > For the patent gap taken alone, that route is available, and nothing in this
 > Dedication argues against using it. A project could write a rider or reuse one already published and reviewed. Identify its version, who grants which claims, whether computational results fall within scope, and what triggers termination. A bespoke rider adds drafting and review work; the cost of reusing a common rider is an empirical question. It is also an answer to one of the three gaps this Dedication is
 > submitted for, not to the others. I do not claim that the patent part alone
-> would justify a new licence, and I have recorded elsewhere that this
-> Dedication is interchangeable with existing public-domain-equivalent licences
-> for the purpose of combining works: nothing needs to be tracked in either
-> direction.
+> would justify a new licence. For combining works, this Dedication adds no
+> attribution or notice-retention condition to pass downstream. That does not
+> make the underlying grants interchangeable or remove the need for evidence:
+> a recipient relying on Section 8 may still need to identify the Work, the
+> Dedicator and the facts connecting the alleged infringement to the grant.
+> Records can help establish that even though ACD does not require keeping them,
+> as the chain-of-custody answer above explains. A separate patent rider also
+> has to be read on its own terms.
 
 **Q. AI 供給網では帰属が失われることが問題だとされている。帰属を条件にしない §10.2 は、その害に加担するのではないか。**
 
@@ -600,6 +664,7 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 > open — Section 12.4 says exactly that as its reason. Whether it binds is a
 > question of each jurisdiction's succession law, and the clause does not pretend
 > otherwise. Its reliable effect is notice and construction, not conquest.
+> *(ACD-1.4 note.)* ACD-1.4 §12.4 covers both the covenant and the consent in §12.2. It names the persons in §2.8 and anyone entitled to exercise or enforce Moral Rights in the Work after the Dedicator’s death, to the extent permitted by law. For a particular executor or relative, identify the succession role or enforcement entitlement before assessing the effect of §12.4.
 
 **Q. AI 生成物の法的地位が定まっていないのに、それを前提にしたライセンスを作るのは時期尚早ではないか。存在しない権利をライセンスすると、偽の IP 規範を作ることにならないか。**
 
@@ -624,7 +689,7 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 >   forgo asserting them) and collateral terms (in 1.4 with the exceptions §5.2(b) names), where no copyright subsists — errata E37; the 1.3 text reads "adds nothing to
 >   Your existing freedom as to that right".)*
 > - **Where a right subsists, or is later held to subsist**, Sections 3 to 8 and Section 12 apply
->   to it in full.
+>   to it in full. *(ACD-1.4 note.)* 1.4 §9.2 applies the Dedication to *"a right that this Dedication reaches"*. Identify the right and its holder under §2.7, then use the provision that addresses it. Later recognition of a third party’s right does not supply the Dedicator with authority to grant it.
 > - **§9.3** removes the question from the user's path entirely: You "are not required to
 >   determine which parts of the Work are Machine-Generated Material", and no permission depends
 >   on that question "or on how any jurisdiction answers it, or on whether the answer changes."
@@ -632,8 +697,7 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 > That last clause is the point. The jurisdictional divergence is real — the UK's CDPA s.9(3)
 > and China's approach differ from the human-authorship requirement elsewhere, and the position
 > may move. An instrument that **presumed** an answer would be premature and would go stale. An
-> instrument that is **indifferent to the answer** is not: the recipient's position is identical
-> whichever way any jurisdiction rules, and identical if a jurisdiction changes its mind.
+> instrument that is **indifferent to the answer** is not: §9.3 removes classification of machine-generated parts as a prerequisite to exercising ACD permissions. A jurisdiction’s decision can still affect what rights exist, who holds them and what claims a third party has.
 >
 > So I would put it this way: the objection is correct that a licence should not predetermine the
 > legal status of AI-generated material. §9 does not predetermine it. It is drafted so that the
@@ -692,10 +756,11 @@ of copyright** or words of the same purport **that such person knows to be false
 > Section 4 grants them unconditionally and independently of Section 3, Section 8 grants patent
 > rights, Section 12 gives up the enforcement of moral rights, and Sections 10.1 and 10.4 mean
 > the recipient is asked for nothing and can lose nothing. **The disclaimers are the one place
-> where the instrument keeps something for the person applying it.**
+> where the instrument keeps something for the person applying it.** One exception: §14.2
+> expressly preserves liability for asserting a claim or exercising a right in breach of the
+> covenants it lists, and a reviewer assessing the allocation of risk should read it alongside the disclaimer.
 >
-> **Why I do not think the requirement reaches them.** The requirement, as the Committee has
-> actually applied it, is about the **allocation of the rights the licence deals in**. The
+> **Why I do not think the requirement reaches them.** The requirement, in the one application of it that we read, was about the **allocation of the rights the licence deals in**; one application cannot establish the full scope of the Committee’s criterion. The
 > application I have read (ModelGo Attribution 2.0, 2026-09-22) concerned a termination that
 > fired on claims against the Licensor but not on claims against a licensee, so one class of
 > participant could be sued without consequence and another could not. **ACD-1.0 has no class
@@ -708,6 +773,10 @@ of copyright** or words of the same purport **that such person knows to be false
 > everything else should also give up the warranty disclaimer. **My answer is that a disclaimer
 > of warranty is not an allocation of the rights being granted; it is a statement that nothing is
 > promised about them, and a recipient who is promised nothing has lost nothing they were given.**
+> *Converse (§13.2):* Section 13.2 disclaims warranties about title, third-party infringement and
+> effectiveness, and those matters can affect the recipient’s practical risk even where the grant
+> is broad; the comparison turns on the particular assurance disclaimed and the protection the
+> recipient would otherwise have.
 > If the Committee reads the requirement more widely, I would rather be told than guess.
 
 **日本語（要旨）**: **非対称は実在し、それを先に自分で言う。** §13 / §14 は Dedicator の側にしか
@@ -731,11 +800,16 @@ of copyright** or words of the same purport **that such person knows to be false
 >
 > **The honest answer has two halves, and the second is a cost we accept.**
 >
-> **On the permissions**, nothing is weakened. §1.4 (§1.6 in ACD-1.4) defines You as any person exercising
-> permissions, §4.1 grants to that person directly, and §2.3 makes the grant effective without
-> any act of acceptance. A recipient who never sees the text still holds the grant, because it
-> does not travel through a chain of assent. This is the same structure that MIT-0 and 0BSD
-> rely on, both approved.
+> **On the permissions**, retaining a notice is not a condition in the text. §1.4
+> (§1.6 in ACD-1.4) defines You, §4.1 grants directly to that person, and §2.3
+> states that knowledge or acceptance is not required. A recipient who never sees the text still
+> holds the grant, because it does not travel through a chain of assent. This is the same structure
+> that MIT-0 and 0BSD rely on, both approved. Losing the notice does
+> not create a new condition under the Dedication. It can, however, deprive a
+> recipient of evidence identifying the Work, its Dedicator and the grant.
+> The chain-of-custody answer above accepts the same cost for §8.1: the recipient
+> may need to show the connection to subject matter the Dedicator made available.
+> Stating an unconditional grant does not supply that missing provenance.
 >
 > **On the disclaimer**, the objection lands. A disclaimer of warranty generally works better
 > when the person it is asserted against has seen it — and in the United States, conspicuousness
@@ -746,10 +820,14 @@ of copyright** or words of the same purport **that such person knows to be false
 > **Why the trade was made this way.** A condition requiring notice retention is a condition, and
 > §10.1 exists precisely to have none. The choice is between a disclaimer that is easier to
 > assert and an instrument that asks nothing of its users, and this text takes the second. The
-> risk of the choice falls on the **Dedicator**, not on the recipient: an unenforced disclaimer
-> exposes the person who gave the work away, not the person who received it. That asymmetry is
-> what makes the trade defensible under the OSD, and it is why the point belongs in the
-> disclosures rather than in the conformance argument.
+> risk of an unenforced disclaimer falls on the **Dedicator**, not on the recipient: an unenforced
+> disclaimer exposes the person who gave the work away, not the person who received it. That
+> asymmetry is what makes the trade defensible under the OSD, and it is why the point belongs in
+> the disclosures rather than in the conformance argument. *Converse:* that particular
+> risk must not be confused with the full cost of notice loss: missing provenance
+> can also disadvantage the recipient trying to establish permission. Both costs
+> belong in the disclosures; this answer does not establish that notice removal
+> is harmless to recipients or that it settles the OSD assessment.
 
 **なぜこう答えるか**: この反論は Unlicense の審査で実際に出たもので、**ACD にはより強く
 当たる** —— Unlicense と違い ACD は §10.2 で「保持しなくてよい」と**明示的に述べている**
@@ -760,6 +838,13 @@ of copyright** or words of the same purport **that such person knows to be false
 救わない。**そのうえで、弱くなることの損は Dedicator が被る**（免責が効かなければ困るのは
 渡した側であって受け取った側ではない）。**利用者に不利にならない形の欠陥**なので OSD 適合
 の議論ではなく開示に属する、という切り分けを明示する。
+
+**2026-11-30 訂正（逆側として併記）**: 旧答えの「許諾の側は無傷」「利用者に不利にならない」は、本文の条件と
+依拠するための証拠を混同していた。通知を失っても本文上の保持条件は生まれないが、受領者が Work・
+Dedicator・許諾の来歴を示せなくなる費用は残る。同じ文書の chain-of-custody 問答は、§8.1 の許諾を
+支える事実を写しから示しにくくなることを既に認めている。§16.2 は識別子が伝わらない場合の来歴を
+補わない。免責が効かないという特定のリスクは Dedicator にあるが、通知を失う選択の費用全体が
+Dedicator だけに掛かるわけではない。両方を開示し、受領者の不利益が無いという OSD 適合の根拠にしない。
 
 **Q. 許諾の射程と、終了トリガーの射程が食い違っていないか。複数の権利を許諾しておいて、
 そのうち一部の権利についてだけ効果が生じるのはなぜか。**
@@ -779,7 +864,7 @@ of copyright** or words of the same purport **that such person knows to be false
 > says that the patent licences are not terminable by the Dedicator on any ground, and adds that "its absence is deliberate."
 >
 > The design cost is real and is stated elsewhere: **no defensive termination** means a recipient
-> who sues the Dedicator keeps everything, and many reviewers regard defensive termination as a
+> who sues the Dedicator retains the permissions ACD already granted, and many reviewers regard defensive termination as a
 > feature (`against.md` #16 and the comparison in §1.5 of `comparison.md`). What the structure
 > buys is that the set-A/set-B question cannot arise here — there is no second set to explain.
 
@@ -803,15 +888,13 @@ of copyright** or words of the same purport **that such person knows to be false
 > **The general principle is worth stating, because it is a failure mode rather than a defect of
 > that licence.** A condition has to be satisfiable in every mode of distribution the licence
 > defines, or it decays into a rule that binds some distributors and not others depending on
-> delivery mechanism. Where AI models are concerned, that split is not marginal: hosted inference
-> is the dominant mode.
+> delivery mechanism. An API that returns only predictions and a download that supplies the weights are two concrete ways to test the condition. The question arises whenever the delivery mode changes what the recipient receives.
 >
 > ACD does not encounter this because §10.1 imposes no condition in respect of the Work and §4.3
 > attaches none to the licence, so there is nothing whose satisfiability depends on how the Work
 > reaches someone. §16.4 does place provisos on distributing the text, but §10.5 and §16.6
 > confine them to the licence text as a document: they "are not terms of the Work, they bind no
-> one in respect of the Work" (ACD-1.4's words; ACD-1.0 said "they bind no recipient of the Work"). A hosted-service operator is a recipient of the Work and owes
-> nothing.
+> one in respect of the Work" (ACD-1.4's words; ACD-1.0 said "they bind no recipient of the Work"). An operator running an ACD-covered model owes no attribution under §10.2 merely for serving predictions. If it dedicates its own model changes, its undertakings as Dedicator apply to those changes. Check separately whether a response contains a copy of material subject to other terms.
 
 **⚠ 2026-11-01 注**: 引用した *"they bind no recipient of the Work"* は 1.0 の §16.6 の字面だが、
 §16.4 は改変した本文を名前・識別子の下で頒布する誰でもを制限し、§16.5 は翻訳の頒布に条件を置くので、

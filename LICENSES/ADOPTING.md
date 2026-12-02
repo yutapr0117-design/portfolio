@@ -210,15 +210,29 @@ writing that identifies the Work can help where the law asks for one signature:
   of contract or estoppel (s.87(4)). Moral rights themselves cannot be assigned (s.94), and for a
   computer program the rights to be identified and to object to derogatory treatment do not apply
   at all (s.79(2)(a), s.81(2)).
-- **Recording.** In the United States you may record a signed statement of abandonment with the
-  Copyright Office (Compendium of U.S. Copyright Office Practices, 3rd ed., §2311; the chapter 2300
-  PDF was fetched on 2026-11-29 but its text could not be extracted, so Muse checked the wording of §2311
-  against the Wikisource text of the Compendium instead, which is not the Office's own copy; no copy is kept in `rounds/`). The Office
-  records it and makes a public record, but gives no opinion on its legal effect; it is evidence
-  of intent and of an overt act, not a guarantee that the surrender is effective. It may not bind
-  heirs, successors or joint owners, and under §205(c) a record is constructive notice only for a
-  registered work identified in the document or its attachments so that a reasonable search by
-  title or registration number would find the indexed document.
+- **Recording.** A signed ACD notice is not by itself a complete request to record an abandonment.
+  The Copyright Office's [Compendium, 3rd ed., §2311](https://www.copyright.gov/comp3/chap2300/ch2300-recordation.pdf#page=74)
+  (the chapter 2300 PDF was fetched on 2026-11-29 but its text could not be extracted, so Muse
+  checked the wording of §2311 against the Wikisource text of the Compendium instead, which is not
+  the Office's own copy; on 2026-11-30 another AI, the author of PR 5029, wrote that it read pages
+  74–75 of the official PDF, chapter dated 2021-01-28; no copy is kept in `rounds/`, and we have not
+  verified the requirements below against either) asks the document to identify
+  the abandoned claim, name the signer, state the signer's current ownership and the abandonment,
+  and satisfy the signature and filing-fee requirements. For a registered copyright still held by
+  the claimant(s) named in the certificate, §2311 calls for their signatures or those of their
+  authorised agents. Where the copyright is unregistered or
+  has been transferred to a party not named in the registration, it calls for signatures from all
+  owners or co-owners of the specified rights, or their authorised agent.
+  [17 U.S.C. §205(a)](https://uscode.house.gov/us/usc/t17/s205/) requires an actual signature or
+  a sworn or official certification that the submitted copy is a true copy of the signed original.
+  Follow the Office's
+  current filing instructions; the `Signed:` example below does not replace that process.
+  The Office records the document and makes a public record, but gives no opinion on its legal
+  effect. Recordation does not establish that the surrender is effective against heirs, successors
+  or joint owners. Under [§205(c)](https://www.copyright.gov/title17/92chap2.html), constructive
+  notice additionally requires registration of the work and identification in the document or its
+  attachments sufficient for a reasonable title or registration-number search to find the indexed
+  document. A public record alone does not establish those conditions.
 
 What signing does **not** do: it does not defeat the termination right in 17 U.S.C. §203, which
 applies "notwithstanding any agreement to the contrary" (§203(a)(5)); it does not make a general

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -49,7 +49,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 **この区別は最初の投稿で明示したほうがよい。** 「approval を求めているのか discussion を求めているのか」はリストで頻繁に確認される点であり、先に述べておくと以後のやり取りが噛み合う。
 
-> **English (use in the opening message if not already stated):**
+> **English reference material (the owner writes the opening in their own words):**
 >
 > To be clear about what I am asking for: I am seeking discussion and criticism.
 > I have posted here on license-discuss rather than submitting to license-review,
@@ -70,7 +70,10 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > **English:**
 >
 > The short answer is that three properties I needed are not available together
-> in any approved licence, and two of them are not available at all.
+> in any approved licence, and two of them are not available at all — within the
+> dossier’s [comparison corpus](ACD-1.0.gap-measurements.md) of 141 non-deprecated OSI-approved
+> texts as marked on SPDX License List 3.29.0 (the 8 texts listed only on OSI’s page are counted
+> separately there). An omitted instrument or a different reading of a comparator could change the conclusion.
 >
 > 1. **An affirmative permission for machine learning and TDM, coupled with an
 >    express statement that no reservation is made.** Several jurisdictions now
@@ -103,10 +106,11 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > CC0 was withdrawn from this list by Creative Commons in 2012. As I read the
 > archive, the objection that mattered was not "dedications are bad" in the
 > abstract but a concrete one: CC0 Section 4(a) states that no patent rights are
-> waived, abandoned, surrendered, licensed or otherwise affected. An instrument
-> that hands over copyright while expressly preserving patents can leave a user
-> worse off than a permissive licence, because the user has no notice that the
-> patent risk was carved out.
+> waived, abandoned, surrendered, licensed or otherwise affected. [CC0 §4(a)](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) gives express notice of the exclusion. An instrument
+> that hands over copyright while expressly preserving patents can still leave a
+> user worse off than a permissive licence that carries a patent grant — not
+> because the user lacks notice, but because the instrument gives no patent
+> permission. The practical question is whether a recipient has patent permission from some other source for the act it wants to perform.
 >
 > ACD-1.0 takes the opposite position in Section 8: a patent licence is granted,
 > on the same no-condition footing as everything else, and Section 8.3 says
@@ -128,35 +132,39 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 > **English:**
 >
-> ACD-1.0 is deliberately built as three independent footings for the same
-> outcome, not as a dedication with a licence bolted on:
+> ACD-1.0 states three independent routes intended to support the same permission:
 >
 > - Section 3 surrenders the Covered Rights (Section 1.5), where surrender is possible.
 > - Section 4 grants a licence, **independently** of Section 3 and without
 >   waiting for Section 3 to fail (Section 4.4). It is not a fallback that has
 >   to be triggered.
-> - Section 5 is a covenant not to assert, which operates even if both of the
->   above are held ineffective somewhere.
+> - Section 5 states a separate covenant not to assert; the text does not make it
+>   conditional on the success or failure of either of the above.
 >
 > Section 2.4 states that Sections 3, 4, 5 and 6 are independent of one another.
-> So whatever a given jurisdiction thinks of abandonment of copyright — and
-> Germany and much of the civil-law world think very little of it — there is an
-> operative licence grant on the page that a court can enforce on ordinary
-> licence principles.
+> So whatever a given jurisdiction thinks of abandonment of copyright, there is an
+> operative licence grant on the page: Section 4.1 grants it whether or not
+> Section 3 succeeds (Section 4.4: "not as a fallback"). Whether that grant is
+> enforceable on the particular facts remains a separate question. The page
+> therefore contains a licence grant for separate evaluation. That
+> independence does not itself establish the grant's validity or enforceability
+> in a jurisdiction where surrender fails, nor the enforceability of the covenant.
+> Those questions remain to be examined under that jurisdiction's law.
 >
 > If the committee's view is that OSI should evaluate only the Section 4 licence
 > and disregard Sections 3 and 5, that is a reading the text can bear, and I
 > would accept it.
 
-**なぜこう答えるか**: 「dedication は各国法で効かないことがある」は**正しい指摘**であり、否定してはならない。答えは「**§3 の成否に関わらず**、独立に作動するライセンス条項が同じページにある」であり、これは実際にそう起草されている（§2.4 / §4.4）。最後の譲歩（§4 だけ見てくれてよい）は、審査の焦点を**確実に評価可能な部分**へ寄せる実利がある。
+**なぜこう答えるか**: 「dedication は各国法で効かないことがある」は**正しい指摘**であり、否定してはならない。答えは「**§3 の成否を条件とせずに許諾を与える**と本文に書いてある」であり、これは実際にそう起草されている（§2.4 / §4.4）。独立して書くことと、法域で有効な許諾・約束が成立することは別である。§4 を別に評価するという譲歩も、その効力を先に保証するものではない。
 
-**2026-11-28 に足した**: 献呈に法定の手続がない法域が、2026-11-28 の調査（別の AI「Muse」の PR 4324）でさらに 3 つ増えた。英国・中国・韓国である。いずれでも、上の答えは変わらない——§3 の成否に関わらず §4・§5 が作動する。
+**2026-11-28 に足した**: 献呈に法定の手続がない法域が、2026-11-28 の調査（別の AI「Muse」の PR 4324）でさらに 3 つ増えた。英国・中国・韓国である。いずれでも、§3 の成否を条件とせず §4・§5 の道を本文に置くという構造は同じである。それぞれの法域で許諾・約束が有効に成立するかは別の確認を要し、以下で「独立」「置く」と述べるのはその構造の説明であって、各法域での成立や法的効力を確認済みという意味ではない。
 
-- **英国**: CDPA 1988 s.90(1) は著作権の移転を *"by assignment, by testamentary disposition or by operation of law, as personal or moveable property"* と列挙するだけで、「放棄」は無い。英国法は著作権の放棄の手続を定めておらず、米国の Compendium §2311 のような記録の仕組みも無い。§3.1 の surrender が assignment と読まれれば s.90(3)（*"An assignment of copyright is not effective unless it is in writing signed by or on behalf of the assignor."*）が署名のある書面を求めるが、譲受人のいない譲渡が assignment かは未検証である。いずれにせよ §3 の有効性は英国では確立していない。受け手を守るのは §4.1 の許諾と §5 の誓約である。s.92(1) は *"exclusive licence"* を *"a licence in writing signed by or on behalf of the copyright owner authorising the licensee to the exclusion of all other persons"* と定義する条で、書面＋署名は独占的許諾の定義の一部である。非独占の許諾には方式を要しない。s.90(4) は許諾を承継人に拘束するが、許諾の現実または擬制の notice なく善意で有償で買い受けた買主と、その買主から権原を得た者を除く。問われるのは買主が許諾を知っていたかで、許諾取得者の notice ではない（17 U.S.C. §205(e)(2) の譲渡についての notice とは向きが逆である）。署名のある適用通知（`ADOPTING.md` が案内する任意の手順）は、§3.1 が譲渡と読まれた場合の s.90(3) と、人格権の放棄の s.87(2) にも届きうる。
-- **中国**: 著作権の放棄を認める法定の手続はない（Greenleaf & Li, *China's Copyright Public Domain: A Comparison with Australia* (2017) 27(3) AIPJ 147, §2.6——ただし事実上生じうるとされる。Muse の PR 4324 が引く論文で、我々は読んでいない）。§3 が効かなくても §4・§5 が残る構造は同じである。
-- **韓国**: 財産権の消滅は 49 条の 2 場面（相続人がいない著作者の死後に民法等の規定により国庫に帰属した場合と、法人等の解散後に国庫に帰属した場合）に限られ、一方的な表示による放棄の経路は条文にない。135 条の「寄贈」（財産権等の権利者はその権利を文化体育観光部長官に寄贈できる）は別経路で、相手が長官で指定団体の管理が入るため、公衆への献呈の代替にはならない。さらに 135 条 (3) は、指定団体が寄贈された著作物等を営利目的で、または権利者の意思に反して利用してはならないと定める（Korea Copyright Commission の英訳・公式の本文ではない・`rounds/2026-11-30-kr-copyright-act-135-donation-snapshot.txt`）。寄贈が ACD の無償・無条件の献呈とは別物であることは、(3) の限定からも分かる。§3 が効かなくても §4・§5 が残る。
+- **英国**: CDPA 1988 s.90(1) は著作権の移転を *"by assignment, by testamentary disposition or by operation of law, as personal or moveable property"* と列挙するだけで、「放棄」は無い。英国法は著作権の放棄の手続を定めておらず、米国の Compendium §2311 のような記録の仕組みも無い。§3.1 の surrender が assignment と読まれれば s.90(3)（*"An assignment of copyright is not effective unless it is in writing signed by or on behalf of the assignor."*）が署名のある書面を求めるが、譲受人のいない譲渡が assignment かは未検証である。いずれにせよ §3 の有効性は英国では確立していない。本文は受け手への §4.1 の許諾と §5 の誓約を置くが、それらの成立・効力は個別に確かめる必要がある。s.92(1) は *"exclusive licence"* を *"a licence in writing signed by or on behalf of the copyright owner authorising the licensee to the exclusion of all other persons"* と定義する条で、書面＋署名は独占的許諾の定義の一部である。非独占の許諾には方式を要しない。s.90(4) は許諾を承継人に拘束するが、許諾の現実または擬制の notice なく善意で有償で買い受けた買主と、その買主から権原を得た者を除く。問われるのは買主が許諾を知っていたかで、許諾取得者の notice ではない（17 U.S.C. §205(e)(2) の譲渡についての notice とは向きが逆である）。署名のある適用通知（`ADOPTING.md` が案内する任意の手順）は、§3.1 が譲渡と読まれた場合の s.90(3) と、人格権の放棄の s.87(2) にも届きうる。
+- **英国（s.90(4) の擬制通知の範囲・2026-12-01 追記・別の AI「Muse」の PR 5939 の読み）**: 上の s.90(4) の「擬制の notice」は、公開しただけでは生じない、と Muse は書く。根拠として挙げるのは、英国には著作権の登録制度が無いこと（gov.uk の IPO 案内: *“There is not a register of copyright works in the UK.”*）—— 登録簿を調べれば分かったという型の擬制通知の経路は存在せず、擬制通知は衡平法の一般法理（その取引で合理的にすべき調査・検査をしていれば知り得たこと）で判断される —— と、土地の事案 *Hunt v Luck* [1902] 1 Ch 428 のヘッドノート（占有は占有者本人の権利についてのみ擬制通知を与え、貸主の権原・権利には及ばず、照会義務も占有者自身の占有と利益に限る。擬制通知の定義として引かれる Farwell J の文言の出典は控訴院判決ではなく一審 [1901] 1 Ch 45）である。**我々は照合していない**: gov.uk の案内も判例（vLex ほかの転載）も、URL は PR に無く、写しは `rounds/` に無い。*Hunt v Luck* の意見本文は未回収で、Muse が読んだのはヘッドノートまでである。この読みに従えば、ACD の表示が買主に擬制通知を与えるかは、表示が著作物・配布物に伴い、買主の通常の検査で行き当たるかが事実上の分かれ目になる。**確立していないこと**: s.90(4) の下で公開されたライセンス表示と擬制通知の関係を判断した英国の判例は見つかっていない。*Hunt v Luck* は土地の事案で、無体財産への類推の強さには議論の余地がある。「公開した＝擬制通知がある」とは書かない。
+- **中国**: 著作権の放棄を認める法定の手続はない（Greenleaf & Li, *China's Copyright Public Domain: A Comparison with Australia* (2017) 27(3) AIPJ 147, §2.6——ただし事実上生じうるとされる。Muse の PR 4324 が引く論文で、我々は読んでいない）。§4・§5 は本文上 §3 から独立だが、この法域で実際に効くかを確認したものではない。
+- **韓国（2026-11-30 訂正）**: 49 条は、相続人のない**著作財産権者**の死亡、または著作財産権者である法人・団体の解散により、その権利が民法等の規定に従って国家に帰属する場合の消滅を定める（条文が列挙するのはこの 2 号）。旧説明は主体を「著作者」に狭め、39 条 (1) の保護期間（著作者の生存中と死後 70 年）の満了による消滅を落としていた。48 条 (3) は共同著作物の著作財産権者が自分の持分を放棄できると定めるが、放棄した持分は他の著作財産権者に持分の比率で配分される —— 共有者間の放棄であって公衆への献呈ではなく、献呈の有効性の根拠とまでは読めない（`rounds/2026-11-30-kr-extinction-abandonment-scope-snapshot.txt`・韓国語の片で、バイト単位の写しではない）。一方的な表示による放棄の経路は条文にない。135 条の「寄贈」（財産権等の権利者はその権利を文化体育観光部長官に寄贈できる）は別経路で、相手が長官で指定団体の管理が入るため、公衆への献呈の代替にはならない。さらに 135 条 (3) は、指定団体が寄贈された著作物等を営利目的で、または権利者の意思に反して利用してはならないと定める（Korea Copyright Commission の英訳・公式の本文ではない・`rounds/2026-11-30-kr-copyright-act-135-donation-snapshot.txt`）。寄贈が ACD の無償・無条件の献呈とは別物であることは、(3) の限定からも分かる。§4・§5 の本文上の独立性だけから、この法域での効力を保証することはできない。
 
-限界も正直に書く——韓国の 49 条は、Muse の PR 4324 が 2017 年版の英訳テキスト（WIPO Lex）で読んだもので（我々は読んでいない）、2024 年・2026 年の改正で条番号が変わっている可能性がある。135 条は 2026-11-30 に Korea Copyright Commission の英訳で読み直した（訳の時点の記載は無い）。別の AI（Muse）の PR 4746 は、現行法（Act No. 21336 of February 10, 2026、2026年8月11日施行）の韓国語原文（WIPO Lex KR348）で 49 条・135 条の条番号と文言が変わっていないことを確かめたと書くが、我々はその原文を読んでいない。中国の根拠は同じ PR が引く 2017 年の論文で（我々は読んでいない）、根拠法は 2010 年改正の著作権法である。韓国で一方的な公衆への放棄の表示を裁判所がどう扱うか、判例は未確認である。1.5 草案では §3→§2.1、§4→§2.2、§5→§2.5 に当たる。
+取得の範囲も区別する——従来の 49 条の説明は、Muse の PR 4324 が読んだという 2017 年版の英訳（WIPO Lex）に依存していた。また PR 4746 には Act No. 21336 of February 10, 2026（2026-08-11 施行）の WIPO Lex KR348 を現行法として参照した記録があったが、我々はその資料を読んでいなかった。今回は 2026-11-30 に韓国国家法令情報センターで、**2026-10-29 施行の法律第 21595 号（2026-04-28）**の 39 条 (1)・48 条 (3)・49 条を韓国語で確認した（search_service 経由の片で、バイト単位の写しではない）。39 条・48 条は条文頁を直接取得し、49 条は公式頁の検索索引本文を読んだ。上の日本語はその要約で、公式訳ではない。135 条の根拠は引き続き 2026-11-30 に読んだ Korea Copyright Commission の英訳（訳の時点の記載は無い）で、今回の原文確認の対象には含めていない。中国の根拠は上記の 2017 年の論文で（我々は読んでいない）、根拠法は 2010 年改正の著作権法である。韓国で一方的な公衆への放棄の表示を裁判所がどう扱うか、判例は未確認である。1.5 草案では §3→§2.1、§4→§2.2、§5→§2.5 に当たる。
 
 ---
 
@@ -164,30 +172,28 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 OSD への適合は提出者が**自分から**述べるべきものである。以下は 10 条それぞれについて、根拠条項を指した形。
 
-> **English (paste as a block if asked for an OSD walkthrough):**
+> **English reference material for an OSD walkthrough (not text to paste):**
 >
 > **1. Free redistribution.** The licence in Section 4.1 is worldwide,
 > royalty-free, non-exclusive and irrevocable, and Section 4.3 attaches no
 > condition to it. Section 4.5 states the consequence for redistribution: You may
 > distribute the Work, and any adaptation or collection containing it, **under
 > any terms You choose**, including terms incompatible with these, and nothing
-> requires those terms to reproduce this text. Selling is therefore permitted and
-> no royalty is payable to the Dedicator.
+> requires those terms to reproduce this text. Section 4.2 expressly permits sale. A distributor may sell the Work in a collection without owing a resale royalty under ACD. Section 5.2(b) separately preserves an agreed payment for providing a copy.
 >
 > **2. Source code.** The instrument imposes no obligation upon You in respect of the Work
 > (Section 10.1) and in particular does not require source to be made available
-> (Section 10.2) — but neither does it restrict it. Applied to software, the
-> Work as distributed by the Dedicator is the source. Like the approved permissive licences, the
+> (Section 10.2) — but neither does it restrict it. Like the approved permissive licences, the
 > text lets a recipient pass the Work on in any form (Section 4.2), object form
-> alone included; it conditions nothing on source.
+> alone included; it conditions nothing on source. ACD permission alone does not supply the source.
 >
 > **3. Derived works.** Section 4.2 includes the rights to reproduce, adapt,
 > modify and distribute; Section 4.3 attaches no condition, so derivatives may
-> be distributed under any terms the distributor chooses.
+> be distributed under any terms the distributor chooses (§4.5). In particular, a modifier may apply ACD to rights it holds in its changes (§16.3) and distribute the adaptation on the original ACD terms. Section 4.6 preserves the original grant.
 >
 > **4. Integrity of the author's source code.** No requirement to mark changes
 > is imposed (Section 10.2). This criterion permits, but does not require, such
-> a term.
+> a term. Section 4.2 permits distribution of the modified source tree and its compiled form. ACD imposes no patch-only distribution scheme. The naming rule for a modified licence document is confined to that document (§§10.5, 16.6).
 >
 > **5. No discrimination against persons or groups.** "You" is defined in
 > Section 1.4 (Section 1.6 in ACD-1.4) as any person or entity exercising permissions; no class is
@@ -202,23 +208,25 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > ethical-use or AI-related carve-out. **The AI provisions of Section 6 are
 > permissions, not restrictions** — this is the point I most expect to be
 > misread, given that most licences mentioning AI in the last three years have
-> been restrictive ones.
+> been restrictive ones. In ACD-1.4 Section 6.1, permission extends to the Dedicator’s Covered Rights and the patent claims reached by §8. These limits identify whose rights and which claims are granted; they impose no field-of-use condition.
 >
 > **7. Distribution of licence.** Section 2.3: the Dedication takes effect
-> without any act of acceptance; Section 16.2: an SPDX identifier or a reference
-> by name is sufficient notice. Rights attach to the recipient without any
-> further instrument.
+> without any act of acceptance; §4.6 gives each recipient exercising permission the benefit of the original grant directly. Section 16.2 separately identifies sufficient notice for dedicated material: an SPDX identifier or a reference by name (ACD-1.0; by name **and version** from ACD-1.3, Section 16.2 of ACD-1.4) is sufficient notice. Rights attach to the recipient without any further instrument; a recipient need not execute a further licence.
 >
 > **8. Licence must not be specific to a product.** The text speaks only of
 > "the Work", "the Dedicator" and "You". Section 16.3 states that it may be
-> applied by anyone, to any work. My own project's application of it is a
+> applied by anyone, to any work. Section 2.1 applies the Dedication to every
+> separable part of the Work: someone extracting a dedicated component may
+> redistribute it under Section 4.2, and Section 4.6 preserves the original
+> grant, so those rights travel with the component when it leaves the original
+> product. My own project's application of it is a
 > separate file (`LICENSE`), not part of the text. Check 441g scans the licence
 > for a listed set of project names, identifiers, URLs and placeholder patterns.
 > A pass supports that limited check; it does not prove that no other
 > project-specific wording could enter the text. Reusability still needs reading.
 >
 > **9. Licence must not restrict other software.** Section 4.3 attaches no condition of any kind to the
-> licence and Section 10.1 imposes none upon You in respect of the Work, so there is nothing that could reach other software.
+> licence and Section 10.1 imposes none upon You in respect of the Work, so there is nothing that could reach other software. For a distributor bundling an ACD program with an independently licensed program, Section 10.2 requires no particular licence for the neighbouring program. A distributor that also dedicates its own contribution has separate undertakings for the material it dedicates (§§2.6, 4.5).
 > Section 4.5 expressly covers
 > "any adaptation or collection containing" the Work and disclaims any obligation
 > on You in respect of Your recipients. No term reaches other software distributed
@@ -227,7 +235,9 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 >
 > **10. Licence must be technology-neutral.** No term depends on a technology,
 > interface or medium. Section 2.3 requires no click-through or other act of
-> assent.
+> assent. Section 4.2 allows redistribution in any medium and by any means. ACD names technologies such as robots directives in §6.2, but holding the permission requires no particular interface or signalling protocol.
+
+**オーナー向けの注（OSD 2・英語ブロックの外）**: 配布物がバイナリだけのときは、OSD 2 の主張をする前に、改変に適した形への公表された経路を特定する。ACD の許諾だけではソースは供給されない。
 
 **なぜこう答えるか**: OSD 6 が最大の誤読ポイントである。近年この種のリストに来る「AI を扱うライセンス」の大半は**制限**（学習禁止・用途制限）であり、レビュアはその前提で読み始める。**「§6 は許諾であって制限ではない」を OSD 6 の項で先に言う**のが最も効く。OSD 8 については、本文とプロジェクトへの適用宣言が別ファイルであることと、Check 441g が列挙したプロジェクト名等のパターンを検査することを示す。**2026-11-30 訂正**: 旧文の「偶然にプロジェクト固有の内容が入ることはできない」は保証が広すぎた。列挙外の名称や固有の条件まで不在と証明する検査ではない。
 
@@ -273,7 +283,11 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **English:**
 >
 > One project uses this: mine. I have not sought adopters, and I would rather
-> say that plainly than present a single repository as an ecosystem. SPDX's
+> say that plainly than present a single repository as an ecosystem. The
+> steward's repository provides a verifiable example: its [root licence](../LICENSE)
+> identifies the version applied there. That establishes use by the steward; a
+> claim of independent adoption would need a separately identifiable third-party
+> project, version and application notice. SPDX's
 > October 2026 guidelines distinguish one significant project from use confined
 > to the drafter; the latter does not demonstrate substantial use. That is the
 > basis for deferring a separate SPDX request. If the committee's view is that
@@ -284,9 +298,9 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 > **English:**
 >
-> At roughly 600 lines this is long for what it does, and length is a real cost:
+> Counting complete frozen files, including their headers and blank lines, gives 597 lines for ACD-1.0 and 701 for ACD-1.4 (`wc -l LICENSES/ACD-1.0.txt LICENSES/ACD-1.4.txt`). This is long for what it does, and length is a real cost:
 > it is read less carefully, and every extra sentence is a place for an
-> inconsistency to hide. My reason for the length is that most of it is not
+> inconsistency to hide. Length increases the amount a reviewer must read; these counts do not measure comprehension. My reason for the length is that most of it is not
 > operative text but *stated reasoning* — Sections 8.3, 9.4, 11.4 and 12.4 each
 > explain why they exist, because the failure mode I was drafting against is a
 > future reader (including an automated one) drawing the wrong inference from
@@ -299,7 +313,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **English:**
 >
 > Partly, yes, and Section 6.5 says so on its face: it states expressly what
-> Sections 3 to 5 would in any event permit. I kept it for two reasons that I
+> Sections 3 to 5 would in any event permit in the original 1.0 wording. Frozen ACD-1.4 §6.5 also names §8. Its patent permissions must be read within §§8.1 and 8.4. I kept it for two reasons that I
 > think survive the redundancy objection, but I acknowledge it is a judgement
 > call.
 >
@@ -402,7 +416,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 | 想定される指摘 | 短答（英文で述べる要点） |
 |---|---|
 | GPL 互換か | ACD-1.0 §4.5 は Work の改変物・集合物を別の条件で配ることを許し、受領者に ACD の通知維持などを求めないので、ACD が対象にする素材を GPL の下へ取り込む方向を妨げる条件は見当たらない。ただし、特定の結合物については GPL の版、第三者の素材と権利、Work とライセンス本文（§16）の区別を確認する。全面的な互換性の法的評価を済ませたとは述べない |
-| 誰が steward か | **Dedicator（適用者）本人**。テキストを書いたのは AI だが、適用し・提出し・責任を負うのは人間である。1.0 のテキストは動かない ——**担保しているのは 1 つではない**: 識別子が 1 つの固定テキストを指し続けるのは §16.4 の目的条項、我々が改訂しないのは `FROZEN.md` と **Check 453** の sha256 pin（**条文の効果ではない**）。改訂は 1.1 以降の別バージョンとして行う。**後継識別子は §16.4 が名指ししていない**ため文言上は守られていない（**E14**） |
+| 誰が steward か | Steward は本文を名称と識別子つきで最初に公表した者、またはその地位の最後の有効な譲受人（1.4 §16.5）。本リポジトリでは **Dedicator（適用者）本人と同一人**だが、他者が自分のプロジェクトに適用しても、その適用者がライセンス本文の Steward になるわけではない。1.0 の本文に Steward の語は無い。テキストを書いたのは AI だが、適用し・提出し・責任を負うのは人間である。1.0 のテキストは動かない ——**担保しているのは 1 つではない**: 識別子が 1 つの固定テキストを指し続けるのは §16.4 の目的条項、我々が改訂しないのは `FROZEN.md` と **Check 453** の sha256 pin（**条文の効果ではない**）。改訂は 1.1 以降の別バージョンとして行う。**後継識別子は §16.4 が名指ししていない**ため文言上は守られていない（**E14**） |
 | どのカテゴリでの承認を求めるか | カテゴリの割当は委員会の判断に委ねる。特定のカテゴリを主張しない |
 | 機械可読記述子（JSON）の位置づけ | 非規範。本文が唯一の権威。記述子が本文と食い違えば本文が勝つ。CI（Check 451）は参照先の実在・通知や状態値の同期など、実装が列挙した性質を検査する。記述子のすべての意味の食い違いを検出するわけではなく、各記述が引用条項に支えられるかは読解が要る（`submission-reference.md` §4c・2026-11-30 訂正） |
 | なぜ ASCII 限定か | 転記・メール・古いツールでの毀損を避けるため。CI（Check 441）が純 ASCII を強制する |
@@ -416,10 +430,10 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 ## 8. 議論の進め方（回答内容ではなく態度の話）
 
 1. **聞かれたことに答える。** この種のリストで最も嫌われるのは、指摘に答えず別の長所を語ることである。
-2. **一度に全部貼らない。** 本ドシエは長いが、リストに投げるのは**その回に問われた項目だけ**にする。全文投下は読まれない。
+2. **答える範囲を絞る。** その回に問われた項目について、このドシエを材料にオーナーが自分の言葉で答える。AI が書いた段落や表を、全部でも一部でも転載する指示ではない（B14・ゲート 0）。**2026-11-30 訂正**: 旧見出しの「paste as a block」と、旧手順の「全部ではなく一部を貼る」は、冒頭の「写さない」と食い違っていた。
 3. **「その指摘は正しい」を惜しまない。** §4 の 4 項目はいつでも認めてよい。認めても失うものが無いように書いてある。
 4. **本文を審査中に直さない。** 妥当な指摘は「次版でこうする」と述べて記録する（1.0〜1.4 は凍結済み。現在の次版草案は `LICENSES/README.md` の「次版の草案」行で確かめる。2026-11-30 訂正: ここには「次版は 1.2」が残っていた）。直したくなったら `FROZEN.md` を消したくなるが、それは**審査側が見ているテキストとの乖離**を作る行為である（Check 453 が機械的に止める）。
-5. **数日の沈黙で結論を出さない。** 公開規則の通常の Decision Date は、初回提出から 60 日、改訂版は提出から 30 日かつ初回から 60 日以上で、延長されうる。委員会の合意形成と理事会の決定は別であり、その日付での承認を保証しない（`AS-OF.md`・`READY-TO-SUBMIT.md` 手順 7）。**2026-11-30 訂正:** 旧文の「最終提出から 2 か月」「改訂のたびに時計が戻る」は、同じ文に追記済みの 60/30 日の規則と食い違っていた。McCoy Smith 氏の 2026-08-28 の説明（委員会の実務: 最終提出から 2 か月の審査サイクル＋理事会の会合日程）と公開規則の両方を記録し、選ばない（`AS-OF.md`・議題 53）。「延長されうる」は公開規則の *"circumstances may require us to extend the Decision Date further"*（`rounds/2026-09-14-osi-normative-pages-snapshot.txt`）。数日の無応答だけで催促せず、長期の停止をどう確認するかは `SUBMISSION-MATERIALS.md` 手順 7 に従う。
+5. **数日の沈黙で結論を出さない。** 公開規則の通常の Decision Date は、初回提出から 60 日、改訂版は提出から 30 日かつ初回から 60 日以上で、延長されうる。委員会の合意形成と理事会の決定は別であり、その日付での承認を保証しない（`AS-OF.md`・`READY-TO-SUBMIT.md` 手順 7）。**2026-11-30 訂正:** 旧文の「最終提出から 2 か月」「改訂のたびに時計が戻る」は、同じ文に追記済みの 60/30 日の規則と食い違っていた。McCoy Smith 氏の 2026-08-28 の説明（委員会の実務: 最終提出から 2 か月の審査サイクル＋理事会の会合日程）は、その時の実務の記録として公開規則と併記する（`AS-OF.md`・議題 53）。「延長されうる」は公開規則の *"circumstances may require us to extend the Decision Date further"*（`rounds/2026-09-14-osi-normative-pages-snapshot.txt`）。数日の無応答だけで催促せず、長期の停止をどう確認するかは `SUBMISSION-MATERIALS.md` 手順 7 に従う。
 6. **敵対的な読みに感謝する。** 本ドシエの想定問答の多くは、起草時に「敵対的承継人 / 被告側弁護士 / 翻訳者 / 機械」のレンズで自分に対して行った攻撃の再演であり、外部から同じことをしてもらえるのは得である。
 
 ---

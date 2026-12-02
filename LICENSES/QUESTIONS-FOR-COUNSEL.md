@@ -192,9 +192,14 @@ granted to third parties before it; `rounds/2026-11-20-patent-usc-patg-berne-tri
 the patent there. In the United States, 35 U.S.C. section 261 voids an unrecorded *"assignment, grant or
 conveyance"* against a later purchaser without notice; whether a non-exclusive licence given to the
 public is such an interest we have not read a case on. A signed statement of abandonment may also
-be recorded with the Copyright Office (Compendium of U.S. Copyright Office Practices, 3rd ed.,
-§2311), which makes a public record of it but gives no opinion on its legal effect, and may not
-bind heirs, successors or joint owners; and under 17 U.S.C. §205(c) a record is constructive
+be recorded with the Copyright Office ([Compendium, 3rd ed., §2311](https://www.copyright.gov/comp3/chap2300/ch2300-recordation.pdf#page=74),
+which another AI, the author of PR 5029, wrote on 2026-11-30 that it had read in the official
+PDF; no copy is kept in `rounds/` and we have not verified it), subject to its content, signature
+and fee requirements.
+For an unregistered copyright or a transfer to a party not named in the registration, that section
+calls for signatures from all owners or co-owners of the specified rights, or their authorised agent.
+The Office makes a public record but gives no opinion on legal effect: recordation does not itself
+establish enforceability against heirs, successors or joint owners. Under 17 U.S.C. §205(c) a record is constructive
 notice only for a registered work, identified in the document or its attachments so that a
 reasonable search by title or registration number would find the indexed document. Most works to
 which the Dedication is applied are unregistered. Does recording a signed statement help a
