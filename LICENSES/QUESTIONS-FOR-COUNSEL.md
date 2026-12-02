@@ -109,20 +109,34 @@ notice of that. John Cowan (not a lawyer, by his own account) wrote in the same 
 itself irrevocable: *"All that is, is a promise to yourself, and it's not binding, any more than your
 publishing a promise never to tell a lie is."* (`review-readings-2.md` §1.242). That is the view under
 which §2.2 alone would do nothing, and §2.5 and §3.1 are what the text adds to it.
-In the United States the authorities we have read narrow (i) to one line. Rosen wrote in 2005 that
-licences *"are not contracts until the formalities of contract formation"* are completed, *"Until then
-they are bare licenses."* (`rounds/2005-08-license-discuss-bare-licenses-rosen-assent-observed.txt`);
-§2.3 asks for no acceptance, so on that view the Dedication is a bare licence there. The Ninth Circuit
-tied irrevocability to payment: *"because AMS paid consid-eration, this license is irrevocable"*
+In the United States, revocability of a licence and an estoppel defence to an infringement claim
+are separate questions. Rosen wrote in 2005 that licences *"are not contracts until the formalities of
+contract formation"* are completed, *"Until then they are bare licenses."*
+(`rounds/2005-08-license-discuss-bare-licenses-rosen-assent-observed.txt`); §2.3 asks for no acceptance,
+so on that view the Dedication is a bare licence there. The Ninth Circuit tied irrevocability to
+payment: *"because AMS paid consid-eration, this license is irrevocable"*
 (*Asset Marketing Systems v. Gagnon*, 2008, as the copy hyphenates it;
-`rounds/2026-11-16-us-asset-marketing-v-gagnon-consideration-snapshot.txt`). That leaves promissory
-estoppel, which section 90(1) of the Restatement (Second) of Contracts states as *"A promise which the promisor should
-reasonably expect to induce action or forbearance on the part of the"* promisee or a third person, and
-which does so, binding *"if injustice can be avoided"* only by enforcement
-(`rounds/2026-11-16-us-restatement-90-promissory-estoppel-snapshot.txt`, as quoted by state courts).
-§2.5's *"intending that others rely on it"* speaks to the first element on the face of the text; actual
-reliance and injustice are facts of each case, and Rosen's 2004 view above denies that the doctrine
-reaches a bare licence at all. So the open part is whether section 90 reaches a bare licence, and the facts.
+`rounds/2026-11-16-us-asset-marketing-v-gagnon-consideration-snapshot.txt`).
+
+Promissory estoppel under section 90(1) of the Restatement (Second) of Contracts is one possible
+route: the expected reliance, actual action or forbearance and need to avoid injustice must be
+established (`rounds/2026-11-16-us-restatement-90-promissory-estoppel-snapshot.txt`, as quoted by
+state courts). §2.5's stated purpose addresses expected reliance; it does not establish the other
+facts. Rosen's 2004 remark above concerns that contract doctrine, not every copyright estoppel defence.
+
+A distinct defence succeeded in [*Carson v. Dynegy*, No. 02-41279 (5th Cir., 27 August 2003)](https://www.ca5.uscourts.gov/opinions/pub/02/02-41279-cv0.wpd.pdf),
+which another AI (the author of PR 5461) writes it read on 2026-11-30, Part III.A (revocation and estoppel; printed pp. 9–14); we have not read the opinion and hold no copy in `rounds/`, so the account that follows is that AI's.
+The court found no consideration and treated
+any supposed nonexclusive licence as revocable and revoked; it did not decide whether that licence
+had been created or its scope. It nevertheless barred the infringement claim by copyright estoppel.
+Its four-part test required the claimant's knowledge of the conduct, intended or reasonably invited
+reliance on the claimant's conduct, the defendant's ignorance of the true facts, and detrimental
+reliance. The result rested on the parties' conduct during an employment relationship, including
+reliance that matured before the owner's objection. It did not make a licence irrevocable, enforce
+an ACD-type promise to the public, or establish protection for a later recipient who had not relied.
+The question for counsel is therefore which estoppel doctrine could protect which ACD recipient,
+on what facts, and with what scope after a purported revocation. It is not exhausted by whether
+Restatement section 90 reaches a bare licence.
 In England and Wales the doctrine is narrower and, on our reading, fits what §2.5 asks of it. The Court of Appeal said
 that promissory estoppel *"cannot alone confer positive rights on the promisee"*, *"(often expressed by
 saying that the doctrine operates as a shield and not as a sword)"* (*Harvey v Dunbar Assets*, 2017, a
@@ -161,20 +175,25 @@ general statement in paragraph 34(2). On our reading, formation is the smaller q
 express licence that calls itself irrevocable. Does an English court treat an express gratuitous licence to
 the public as irrevocable on its words, or, as with the presumed licence, as revocable unless an estoppel
 (which §2.5 invites) stops it?
-(j) A transfer after the Dedication. The statutory priority rule in
-[17 U.S.C. section 205(e)](https://www.copyright.gov/title17/92chap2.html) requires a nonexclusive
-licence evidenced by a written instrument signed by the owner of the rights licensed or that owner's
-duly authorised agent, and taken either before the transfer was executed or in good faith before the
-transfer was recorded and without notice of it. The second alternative can cover a licence taken after
-execution of the transfer. (Text: `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt`, verbatim pieces
-taken from the Copyright Office's page on 2026-11-30; read earlier, on 2026-11-12, at the Legal
-Information Institute. We have not read a case that applies it to a public licence.) Nobody
-signs the Dedication for each recipient, and §2.8 says that, in respect of the Work, it binds any person to whom a Covered Right, or a patent claim that Section 8 reaches,
+(j) A conflicting transfer and the Dedication. Under [17 U.S.C. section 205(e)](https://www.copyright.gov/title17/92chap2.html), a nonexclusive licence has priority over a
+conflicting transfer of copyright ownership under that subsection if it is evidenced by a written instrument signed by
+the owner of the rights licensed or the owner's duly authorised agent, and was taken before the transfer was executed,
+or in good faith before the transfer was recorded and without notice of it. The latter alternative can
+reach an earlier unrecorded transfer. Another AI (ChatGPT-legal-review, the author of PR 5034) writes
+that it read the current official provision and its reproduced House Report on 2026-11-30; we have not
+read them, and our copy is the short extract in `rounds/2026-11-30-us-205-nonexclusive-priority-snapshot.txt`
+(not a byte copy). The Copyright Office's text was fetched by us (portfolio-72) the same day into
+`rounds/2026-11-30-us-17-usc-205-e-snapshot.txt`, and was read earlier, on 2026-11-12, at the Legal
+Information Institute. We have not read a case applying it to a public licence. ACD requires no signed application notice;
+a qualifying signed instrument and evidence of when the recipient took the licence are separate
+questions, and the statute does not expressly require a separate signature for each recipient.
+Section 2.8 says that, in respect of the Work, it binds any person to whom a Covered Right, or a patent claim that Section 8 reaches,
 is transferred, *"to the fullest extent the law permits"*. Its second sentence said, without that limit,
 that a transferee takes subject to it; since 2026-11-12 ACD-1.4 says *"A transferee takes subject
 to it to that extent, Section 6 included."*, so that the text claims no more than the statute may allow
 (`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.32, T59; errata E79). In the United States, does a recipient's
-licence under §4 prevail over a later assignee of the copyright, and does it matter whether §3 has
+licence under §4 prevail over a conflicting assignee of the copyright, including an earlier unrecorded
+transfer within §205(e)(2), and does it matter whether §3 has
 already taken effect, leaving nothing to transfer?
 In Japan the statute answers for a licence. Copyright Act Article 63-2 reads:
 *"利用権は、当該利用権に係る著作物の著作権を取得した者その他の第三者に対抗することができる。"*
@@ -258,24 +277,24 @@ https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-ch
 
 *The paragraph on what a German attorney has written about the closest instrument for this question (added 2026-11-16 or later) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side" (moved unchanged on 2026-11-30).*
 
-(m) A non-exclusive licence in France (added 2026-11-30 from Muse's PR 4610). CPI article L131-3 is not among
-our snapshots; Muse's PR describes it as requiring that each right assigned be mentioned distinctly and that the
-field of exploitation be delimited as to scope, purpose, place and duration. The Cour de cassation limited it in
-2006 to the contracts L131-2 names (read 2026-11-30 at https://www.legifrance.gouv.fr/juri/id/JURITEXT000007505716); another AI's (Muse's) PR 4610 reports, which we have not checked, that the 2016 'Création' law widened the words of L131-2 (the decisions are in
-[`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side"). We ask, first, after the 2016 wording, does L131-3's requirement reach every contract of the author, including a
+(m) A non-exclusive licence in France (added 2026-11-30 from Muse's PR 4610). [CPI L131-3](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278958) is not among our snapshots; as another AI (the author of PR 5151) read it on 2026-11-30, it requires distinct mention of assigned rights and delimitation of their exploitation by scope, purpose, place and duration. The 2016 amendment of L131-2 and the 2024 *Chris Music* judgment were read in their official texts by that AI, not by us: on its reading the judgment distinguishes the author’s contracts from an assignee’s contracts with downstream exploiters. See [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side". We ask, first, after the 2016 wording, does L131-3's requirement reach every contract of the author, including a
 non-exclusive licence given to the public? And second, if it does, does §4.1's *"for any purpose whatsoever"* (1.5
 draft 2.2) count as a delimitation of its destination, or is answering a requirement to delimit with "without
 limit" no delimitation at all?
 
+A related scope question (added 2026-12-01) concerns L131-6, which addresses forms not foreseeable **or not anticipated at the contract date** (the official text is discussed in the LAW companion). If it applies to this public licence, does §4.2's *"by any means now known or later devised"* meet its express-clause requirement, and how does its profit-participation requirement interact with §4.1's royalty-free grant?
+
 (n) Claims for earlier uses (added 2026-11-30; errata E96). §3.2 makes the surrender include *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*,
 with no limit to uses after the Dedication is applied. Can a claim that has already arisen against an earlier infringer be given up this way, or is it a right separate from the copyright that a surrender does not reach?
+
+(o) Sublicensing from a non-exclusive grant in Germany (added 2026-12-01). Section 4.1 calls the licence both *non-exclusive* and *sublicensable*. UrhG section 35(1), discussed with sections 31 and 34 in the LAW companion, addresses further grants by the holder of an exclusive right. Does §4.1 separately authorize a non-exclusive recipient to grant rights on the Dedicator's behalf or through another valid mechanism? How does that authority differ from each downstream recipient's direct grant under §4.6, especially if a purported sublicense has different terms?
 
 **An answer would change** whether the text keeps three footings (register B4) and how §4.4 says
 "independent". An answer to (b) or (h) would change what the dossier says rather than the text: no
 wording contracts out of a statute that forbids it. An answer to (i) would change whether §2.5 needs
 anything beyond §4.1 and §5, or whether the dossier must say that it has no answer. An answer to (j) would change whether
 the guidance for adopters should suggest a signed statement, which nothing in the text asks for. An answer to (k)
-would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open. An answer to (n) would change whether the guidance for adopters ("What you cannot get back") can say more than "take advice", and whether trial T174 (a time limit, after the gate reading) is needed at all.
+would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open. An answer to (n) would change whether the guidance for adopters ("What you cannot get back") can say more than "take advice", and whether trial T174 (a time limit, after the gate reading) is needed at all. An answer to (o) would change whether the dossier can treat German sublicensing authority as established, and how it explains that authority alongside the direct downstream grant.
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
@@ -369,11 +388,15 @@ waiver, the covenant and the consent. *(2026-11-29: matched to the ACD-1.4 text.
 
 **Meant to do.** Remove the integrity right as an obstacle to modifying the Work, in the form that
 Japanese practice already uses (a covenant not to exercise rights that Article 59 of the Copyright
-Act makes inalienable), without reaching other works. The treaty floor is narrower than §12: Berne
-Article 6bis(1) gives the right *"to claim authorship of the work and to object to any distortion,"*
-*"mutilation or other modification of, or other derogatory action in relation to, the said work,"* only
-where it *"would be prejudicial to his honor or reputation"* (`rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`); several
-national laws reach further, which is why §12 does not rest on the treaty's limit.
+Act makes inalienable), without reaching other works. Berne Article 6bis(1) protects two distinct
+interests: the author's right to claim authorship, and the right to object to distortion, mutilation,
+other modification or other derogatory action in relation to the work where that treatment
+*"would be prejudicial to his honor or reputation"*. The harm requirement qualifies the objection
+to treatment of the work, not the claim to authorship (`rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`;
+another AI, the author of PR 5265, writes that it checked the WIPO Lex text again on 2026-11-30 — we have not,
+and our copy is that snapshot). The treaty floor is narrower than §12: several
+national laws reach further, which is why §12 does not rest on the treaty's limit, so the reach
+of §12's waiver, consent and covenant must be assessed for attribution and integrity separately.
 
 **Why we doubt it.** (a) Whether a covenant given to the public at large, rather than to a known
 counterparty, is enforceable in Japan, Germany or France. For Germany, Till Kreutzer wrote of CC0 that
@@ -457,12 +480,9 @@ copy. Section 5.3’s list of intended-beneficiary covenants does not itself dec
 A third question is about form. Lawrence Rosen wrote in 2005, of a licence that took an assignment of
 copyright from contributors, *"Nobody should rely on an unsigned copyright assignment, especially one
 that's buried in an unsigned open source license."* (`review-readings-4.md` §1.353). §2.6 makes a
-contributor a Dedicator as to the Contribution, unless they state otherwise at the time of submission, without a signature, and §3 surrenders rights without one. Under 17 U.S.C.
-section 204(a) a transfer of copyright ownership needs a signed writing; a non-exclusive licence does not.
-Is a surrender under §3, or a contributor's dedication under §2.6, a "transfer" for that purpose, or for
-the equivalent rule in other jurisdictions? Our reading is that a surrender transfers nothing to anyone
-and that §4 in any case needs no writing, but Rosen's remark was about a transfer to a project, which
-ACD does not take, and we have not found a case on an unsigned surrender.
+contributor a Dedicator as to the Contribution, unless they state otherwise at the time of submission, without a signature, and §3 surrenders rights without one. Under [17 U.S.C. section 204(a)](https://www.copyright.gov/title17/92chap2.html), a transfer of copyright ownership, other than by operation of law, needs a signed writing; [section 101](https://www.copyright.gov/title17/92chap1.html) excludes a nonexclusive licence from that defined transfer.
+The narrow conclusion is that §204(a)'s signed-writing rule does not apply to §4.1's non-exclusive copyright licence. It does not establish that §4 needs no writing in every jurisdiction, that all of its grants satisfy applicable formalities, or that an unsigned licence has priority over a conflicting transfer. The separate U.S. priority rule in §205(e) is the question in 1(j); the French formality question remains open in 1(m).
+Is a surrender under §3, or a contributor's dedication under §2.6, a "transfer" for §204(a), or for an equivalent rule in another jurisdiction? Our reading is that a surrender transfers nothing to anyone, but that is a proposed legal classification, not a result established by §101's exception for nonexclusive licences. Rosen's remark was about a transfer to a project, which ACD does not take, and we have not found a case on an unsigned surrender.
 
 A fourth question is what a notice does when the person who carries it did not mean to apply it. §16.2 of
 1.0 to 1.3 says that where a work *"is accompanied by the identifier"* the terms apply in full; ACD-1.4
@@ -496,8 +516,14 @@ the words. The covenant keeps the claims that attack the use itself: those that 
 such as unfair competition, and those that treat it as without legal basis, such as unjust enrichment
 (German civil code section 812, Japan's civil code article 703). It leaves out a claim that only
 accompanies a use, such as an injury
-caused by a machine You run. A claim against selling a trained model stays in, because §1.7 makes
-that sale a Computational Use and so a use of the Work.
+caused by a machine You run. A claim treating the sale of a trained model as wrongful use of the Work
+can fall within §5.1, because §1.7 includes the making, distribution and use of models resulting from
+that processing. But Computational Use alone does not put every claim about the model within the
+covenant. Section 5.2's last paragraph excludes the Dedicator's rights in other material that it makes
+or makes available, and terms or measures it applies to that material, even where its use is a
+Computational Use of the Work. A model the Dedicator makes without applying ACD to it must be assessed
+on that footing. If it contains a copy of the Work or part of it, that copy remains the Work or that
+part, and Section 5 reaches terms to the extent they restrict what may be done with that copy.
 
 **Why we doubt it.** In 1.3 we read trademark claims as surviving because the conduct is the
 misrepresentation §11.3 excludes (`ACD-1.3-CHANGELIST.md`). That reading does not hold on the
@@ -594,10 +620,16 @@ meant to be learned from) is then kept only if copies remain obtainable by other
 does not require that they do. Trial T124 sharpens the line without answering it: §5.2 now also says
 that, *"To the fullest extent the law permits"*, the Dedicator *"authorises the circumvention of any technological measure that is applied at any time
 by or on behalf of the Dedicator to a copy of the Work and restricts access to or use of that copy"*, where the circumvention is effected in a use of the Work that this Dedication permits or purports to permit, and waives any power under a law
-concerning such circumvention to forbid it. A measure on the Dedicator's own server is not applied to a copy,
-so neither the authorisation nor the waiver reaches it, and the question above stays where it was for those
-measures; for a measure applied to a copy, the authorisation is the Dedicator's own act and does not depend on
-how a court reads *"any law concerning the circumvention"* (it is itself given only to the fullest extent the law permits).
+concerning such circumvention to forbid it. A restriction only on access to a server need not be a measure
+applied to a copy. Server involvement alone, however, does not exclude a measure: DRM on a distributed copy
+may contact a server before allowing that copy to run. The second reading of T124 expressly retained that
+overlap (`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.40). The test is whether the measure is applied by or on behalf of
+the Dedicator to a copy and restricts access to or use of that copy, with the stated limit on the use in which
+the circumvention is effected and the final paragraph of §5.2's exclusions. Where those conditions hold,
+the separate authorisation and waiver must be considered as well as §5.2(a)'s covenant; they are given only
+to the fullest extent the law permits, and for a measure applied to a copy, the authorisation is the Dedicator's own act and does not depend on
+how a court reads *"any law concerning the circumvention"* (it is itself given only to the fullest extent the law permits). The computer-misuse question remains open for access restrictions
+outside that authorisation and for server access involved in circumventing a measure on a copy.
 
 A sixth question was what *"a use of the Work that this Dedication permits"* means where the permission
 fails. In a jurisdiction where §4 does not take effect, is the use still one the Dedication permits, so
@@ -637,11 +669,17 @@ Covered Rights and patent claims of the Dedicator are concerned"*. §6.3: the De
 a Reservation made in respect of the Work *"to the fullest extent the Dedicator is able"*, and disclaims reliance on it; where the Reservation is another rightsholder's, *"the Dedicator has no power to withdraw it and Section 6.3 does not purport to give one; the disclaimer of reliance is given in every case"*. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Why we doubt it.** Under Article 4(3) of Directive (EU) 2019/790 a reservation is the
-rightsholder's statutory act. Whether a rightsholder can bind itself in advance never to make one,
-and whether a reservation placed by a host or platform (not a rightsholder) has any effect for the
-purpose of the exception, are questions on which a German appellate court has ruled in a case
-about the same exception (HansOLG 5 U 104/24; `jurisdictions-sources.md` §9a(9)) — we have read the
-court's own announcement, not the judgment.
+rightsholder's statutory act. Whether a rightsholder can bind itself in advance never to make a
+reservation remains a question for counsel. The related Hamburg decision does not, on the source
+we have read, answer that question. In its [announcement of 10 December 2025](https://justiz.hamburg.de/gerichte/oberlandesgericht/gerichtspressestelle/ki-und-urheberrecht-hanseatisches-oberlandesgericht-weist-berufung-zurueck-1126528)
+(the path as another AI, the author of PR 5276, read it on 2026-11-30; the path we read on 2026-09-20 was 404 by
+2026-10-10, and the court's own PDF version, with its sha256, is recorded in `jurisdictions-sources.md` §9a(9))
+on 5 U 104/24, the court reports attributing an agency's reservation to the photographer because
+he used the agency to exploit his photographs; it also reports that the reservation lacked the
+required machine-readable form. Those findings concern attribution and form in that relationship,
+not an advance promise never to reserve or every host's independent signal. We have read the
+court's announcement, not the judgment (`jurisdictions-sources.md` §9a(9)). Whether ACD's promise
+is effective, and when a host's reservation is attributable to its rightsholder, need separate answers.
 
 ACD-1.4 adds a rule on the Dedicator's own notices (§16.2, 2026-11-10): *"a notice that is
 only a Reservation assigns nothing to other terms (Section 6.2)"*. It is meant to stop an opt-out
@@ -684,8 +722,9 @@ the EPL, recalled lawyers who *"found the EPL-1.0 USA-centric because of its cho
 and avoided it (`rounds/2022-04-license-review-open-logistics-license-observed-10of15.txt` and `-12of15.txt`,
 the second as Lawrence Rosen quoted it). Rosen answered by asking whether omitting the clause sends the
 licence to the licensee's law at all. In the European Union the paragraph in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md) ("Question 7: the law side") answers in two parts:
-infringement follows the country for which protection is claimed, and the contract side, if any, the
-Dedicator's.
+infringement and contract obligations have different rules. For a contract within Rome I, treating
+the Dedicator’s grant as the characteristic performance can point to that party’s habitual residence,
+subject to the Regulation’s applicable special rules and closer-connection provisions.
 
 *The paragraph on what the law already settles in the European Union for this question (added 2026-11-16 or later) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 7: the law side" (moved unchanged on 2026-11-30).*
 
@@ -693,8 +732,9 @@ Dedicator's.
 about conflict of laws that a forum need not follow, and the law quoted in `QUESTIONS-FOR-COUNSEL-LAW.md` ("Question 7: the law side") shows it did no work on the
 infringement side, so ACD-1.4 removed it. One consequence follows: that sentence was the only words
 that could be read as an implied choice of each place of use, so without it, on the contract side,
-Rome I Article 4(2) points to the Dedicator's habitual residence. Is that a cost to a recipient sued
-abroad, or does it make the contract side easier to predict?
+Rome I Article 4(2) may point to the Dedicator’s habitual residence if its conditions are met;
+Article 4(3) can displace that result. Which connecting rule would govern ACD, and what cost or
+predictability would that produce for a recipient sued abroad?
 
 **The phrase "the law" in other clauses (added 2026-11-23).** Five places limit an effect *"to the fullest
 extent the law permits"* (§2.8, the paragraph of §5.2 after (d), §5.3, §6.4, §12.4); two say *"permitted by the law of each
@@ -734,7 +774,7 @@ and it noted that §103 of the German Insolvency Code, unlike §365, *"does not 
 intellectual property licenses"* (`rounds/2026-11-19-us-jaffe-v-samsung-4th-cir-2013-snapshot.txt`, text extracted from the court's PDF; the
 case was about patent licences under Chapter 15 and was decided before *Tempnology*). The protection §365(n) gives reaches the licence of copyright as well as of patents: 11 U.S.C. §101(35A) defines *"intellectual property"* to include *"(E) work of authorship protected under title 17"* and *"(B) invention, process, design, or plant protected under title 35"*, and not trademarks (`rounds/2026-11-19-us-11-usc-101-35a-intellectual-property-snapshot.txt`). So the core of the question is whether §2.9's statement that nothing in the
 Dedication is, *"under its terms"*, *"suspended by, or revived by"* such a proceeding or an officer's act would be read
-the same way under another jurisdiction's insolvency law.
+the same way under the applicable insolvency law, including United States rules beyond rejection.
 
 A second question is about the covenants. §365(n) protects a licensee; ACD's §5 covenants (and the
 patent covenant of §8.6) are promises not to sue, not licences. A drafting precedent exists for
@@ -750,9 +790,12 @@ E79)? ACD-1.4 does not add such a sentence, for that second reason
 For patents in the United States the gap narrows: the Federal Circuit held that *"a non-exclusive
 patent license is equivalent to a covenant not to sue"* (*TransCore v. Electronic Transaction
 Consultants*, 2009; `rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt`), so the patent
-covenant of §8.6 and the licences of §8.1 and §8.4 should fare alike there, and after *Tempnology* (`QUESTIONS-FOR-COUNSEL-LAW.md`, "Question 8: the law side")
-rejection leaves either in place. The case is about patent exhaustion; whether the same line reaches the
+covenant of §8.6 has a reason to be examined alongside the licences of §8.1 and §8.4. The case is about patent exhaustion; whether the same line reaches the
 copyright covenants of §5 we have not found.
+*TransCore* decided patent exhaustion, not the covenant's classification under §365(n).
+After *Tempnology*, the further question is which rights survive breach under non-bankruptcy law,
+with avoidance considered separately (`QUESTIONS-FOR-COUNSEL-LAW.md`, "Question 8: the law side").
+This remains open for both patent and copyright covenants; their labels do not decide it.
 
 A third question is German. German insolvency law gives the administrator two tools. The election not to
 perform (InsO section 103) is limited to a mutual contract (*"Ist ein gegenseitiger Vertrag"*), and ACD asks
@@ -779,9 +822,7 @@ to it, and the claim fails. Damages for the breach are secondary: §14.2 says th
 
 **Why we doubt it.** Read literally, "ARISING OUT OF THIS DEDICATION" includes a breach of the
 Dedication's own promises, so a recipient put to the cost of defending a suit the Dedicator
-promised not to bring may have no claim for that cost. GPL-3.0 §16 limits liability for damages
-*"arising out of the use or inability to use the program"*, which does not reach the licensor's
-own breach; ACD's wording is wider. Apache-2.0 §8 is as wide on this point (*"arising as a result
+promised not to bring may have no claim for that cost. GPL-3.0 §16 refers to liability for damages and introduces harms arising from use or inability to use the program with *"INCLUDING"*. It does not expressly carve out a licensor's own breach. The absence of ACD's phrase about this Dedication is a wording difference, not proof that GPL excludes every such breach from its limitation or that ACD always excludes more liability. That application remains a question for counsel ([GPL-3.0, section 16, on gnu.org](https://www.gnu.org/licenses/gpl-3.0.txt); the comparison is another AI's, the author of PR 5218, which writes that it read the text on 2026-11-30; we hold the licence's header in `rounds/2026-11-18-gpl-3-0-header-spdx-snapshot.txt`, not section 16). Apache-2.0 §8 uses wording like ACD's on this point (*"arising as a result
 of this License or out of the use or inability to use the Work"*), so the wording has an approved
 precedent, but Apache-2.0 gives no covenant for it to reach, and it excepts what applicable law
 requires, naming *"deliberate and grossly negligent acts"*. We found this by setting §14.1 beside
@@ -790,8 +831,10 @@ the covenants, which share no term with it (`ACD-1.4-CHANGELIST.md`, the pre-fin
 **ACD-1.4 answers this part (trials T83 and T88).** §14.2 now ends *"Section 14 does not limit the
 Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in Section 2.5,
 5, 8.6, or 12.2"*. For a recipient put to the cost of a suit the Dedicator promised not to bring, §14 no longer takes
-that claim away; whether the claim exists is for the law (and for a later recipient, §5.3 applies only to the extent a jurisdiction gives effect to such reliance). A breach that consists only of imposing terms (§5.2(b)) is outside that sentence until the
-Dedicator sues on them. What stays open for counsel is (b) below and the questions about the T82 exception.
+that claim away; whether the claim exists is for the law (and for a later recipient, §5.3 applies only to the extent a jurisdiction gives effect to such reliance). The exception asks whether the Dedicator asserted a claim or exercised a right in breach of a listed
+covenant; it does not name filing a suit as a requirement. For terms imposed under §5.2(b), whether a demand
+or another act outside court satisfies that test, and whether any liability arises, remain questions under
+the covenant and the applicable law. The questions in (b) below and about the T82 exception also remain open.
 
 (b) A second question about the same clause concerns whom it protects. §1.4 defines the Dedicator
 *"to the extent that person or entity holds or may hold Covered Rights, Moral Rights, or patent claims

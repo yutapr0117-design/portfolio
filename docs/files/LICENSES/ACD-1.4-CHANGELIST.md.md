@@ -2,6 +2,8 @@
 file: LICENSES/ACD-1.4-CHANGELIST.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人, 後任 AI
 last-updated: 2026-12-01
+
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.errata.md
 ---
 
@@ -32,3 +34,7 @@ Check 464 / 469(b): errata の E 番号はいずれかの版の変更リスト�
 ## Audience-specific notes
 
 - **審査者向け**: 1.3 からの差分の権威はこの file と草案冒頭。
+
+## 2026-11-30 — 米国倒産の拒絶と否認
+
+Tempnology の拒絶の効果を、米国で既存の付与があらゆる倒産上の手段に耐えるという結論へ広げていた説明を修正した。破産外の違反後に存続する権利と、別の法定要件を持つ否認を分け、個別の ACD の付与や covenant の効力を解決済みと扱わない。凍結したライセンス本文は変えない。
