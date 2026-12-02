@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md (§1〜§9・規則はそちらに従う) / LICENSES/ACD-1.4.txt (試作の対象・この file は草案を上書きしない) / LICENSES/ACD-1.4-CHANGELIST.md (採用した変更の記録先)
 ---
 
@@ -133,27 +133,11 @@ T6 は反例なし（出力が Work に取り込まれれば §9 が自分の条
 
 **欠陥（bb の問い）**: 方法の請求項では、工程は Work の処理そのものなので「使用から生じた」と同語反復に読める。§9.7 の表は K4 / P を「Work が教えるか具えるときだけ」と書いたが、文がそれを保証していなかった。Dedicator の学習手法の特許が、Work を 1 件混ぜた学習に及ぶ読みが残る。25 の初案は *", and not only from the manner of that use"*（+9 語）で、bb が *use* を *content* に替える 0 語の案を出した。K1 ✓・K2 ✓・K3 ✗・K4 ✗・K5 ✗・K6 ✗ で §9.7 の表と一致し、Work が実行されるコードで工程がその動作である場面は *embodies* が受ける。
 
-### 13.3 T12: §8.6 と §11.4 の *described*（0 語・−1 語）
+*§13.3（T12: §8.6 と §11.4 の *described*（0 語・−1 語）…）は 2026-12-02 に [`ACD-1.4-CLOSED-CLARITY-TRIAL.md`](ACD-1.4-CLOSED-CLARITY-TRIAL.md) へ無改変で移した（この冊が行数の予算 1,000 に近づいたため・外の冊から名指されていない節だけを移した）。*
 
-**Before**: §8.6 *"… the patent claims described in Sections 8.1 and 8.4 against You, in respect of any act …"* / §11.4 *"the patent claims described in Section 8"*
-**After**: §8.6 *"… against You the patent claims that Sections 8.1 and 8.4 reach, in respect of any act …"* / §11.4 *"the patent claims Section 8 reaches"*
+*§13.3b（T13: §8.3 第 1 文（−2 語・5a の抽出）…）は 2026-12-02 に [`ACD-1.4-CLOSED-CLARITY-TRIAL.md`](ACD-1.4-CLOSED-CLARITY-TRIAL.md) へ無改変で移した（この冊が行数の予算 1,000 に近づいたため・外の冊から名指されていない節だけを移した）。*
 
-**欠陥**: *described* を §8.4 の第 1 文だけと読むと、約束が許諾より広くなる（§9.5 の逆側 (iv) で 5a が触れていた）。§8.4 と §6.1 は *reach* と書く。
-
-### 13.3b T13: §8.3 第 1 文（−2 語・5a の抽出）
-
-**Before**: *"Nothing in this Dedication reserves, preserves, or leaves unaffected any patent right of the Dedicator in respect of the Work."*
-**After**: *"… any patent claim that Sections 8.1 and 8.4 reach."*
-
-**欠陥**: §8.4 が外す請求項も「Work についての特許権」と読め、末文の *"Any reading … is to be rejected"* と §15.1 が限定を押し戻す。第 2・3 文は Work が具える請求項の話なので、第 1 文だけが広い。
-
-### 13.4 修正の前後
-
-| | Before（§15.1 の読み）| After |
-|---|---|---|
-| 受領者 | K3 / K4 / K5 も約束で守られる読みがある。ただし §8.4 と食い違うので依拠しにくい | K1 / K2 / K7 と、Work が教えるか具える手法は守られる。K3 / K4 / K5 は守られない |
-| 特許保有者 | Work を 1 件混ぜた学習と、その成果物の販売に、特許全体を主張できない読みがある | 著作物が教えるか具えるものと、使用から生じた特徴だけが負担である |
-| 1.3 との関係 | | 第 2 肢を持つ 1.2・1.3 は凍結のまま広い読みを残す。文が 1.0 に無いので errata ではなく `ACD-1.1-SELF-AUDIT.md` の型である |
+*§13.4（修正の前後…）は 2026-12-02 に [`ACD-1.4-CLOSED-CLARITY-TRIAL.md`](ACD-1.4-CLOSED-CLARITY-TRIAL.md) へ無改変で移した（この冊が行数の予算 1,000 に近づいたため・外の冊から名指されていない節だけを移した）。*
 
 ### 13.5 見て残したもの（5a の敵対読みを含む）
 
@@ -225,25 +209,9 @@ T6 は反例なし（出力が Work に取り込まれれば §9 が自分の条
 
 **逆側**: 請求項の全範囲が許諾されるという You に有利な読みが消える。Chestek 氏 2025-02-09 の *"The patent grant in a FOSS license must be for all possible uses of the code."* には、*use* と *otherwise practise* で答える。法律家への問い 2 の (g) に足した。
 
-### 14.3 T18: §8.4 の足した機能（+13 語）
+*§14.3（T18: §8.4 の足した機能（+13 語）…）は 2026-12-02 に [`ACD-1.4-CLOSED-CLARITY-TRIAL.md`](ACD-1.4-CLOSED-CLARITY-TRIAL.md) へ無改変で移した（この冊が行数の予算 1,000 に近づいたため・外の冊から名指されていない節だけを移した）。*
 
-**After**: *"Section 8.1 alone governs a feature added to the Work, by whatever means."* を *"… restore the exposure this Section exists to remove."* の次に置いた。
-
-**欠陥**: Work を自動処理に通して新しい機能 Z を足すと、手で足せば §8.1 の末尾で外れる Z が *output* として戻り、*in part* で届くと読める。反証役は「常に戻る」は退けたが、入口は閉じなかった。§8.1 の除外が手で改変した者にしか効かない形になる。
-
-**初案は不成立だった**: *"A feature does not so result merely because it was adapted to the Work or combined with it."* は bb の反例で落ちた。You が自分の base model を Work で fine-tune すると、既にあった機能が Work の領域へ特化する。これは機械学習の語で domain adaptation そのもので、§8.4 の本来の場面である。方向で切る bb の案を短くしたのが今の文で、*by whatever means* は手と機械を区別しない。
-
-**確認**: agent が Z を足す → §8.1 の末尾で外れる。agent が Work の教える方法を足す → §8.1 で入る。自分の base model の fine-tune → Work へ足していないので §8.4 に残る。Work が model で、それを fine-tune して足した機能 → §8.1 で判定する（問 2 の (h)）。別ファイルの plugin は手でも同じ *anything derived* の問いである。
-
-### 14.4 T19: §1.9 の宛先（+3 語）
-
-**After**: *"a repository or forum offering the Work under this Dedication"*。
-
-**欠陥**: 宛先が *"the Dedicator maintains"* なので、保守を引き継いだ者が Dedicator でないと §2.6 の経路が切れる。適用の問いなので §15.1 は使えない。
-
-**初案は不成立だった**: *"or has maintained"* は bb の反例で落ちた。repository が会社へ移り §4.5 どおり新しい版が proprietary になると、ACD の表示を見ていない人が PR を送って Dedicator になり、著作権と将来の特許まで撤回不能に出す。今の欠陥の失敗は「寄与が覆われない」で後から取れるが、初案の失敗は取り返せない。人ではなく表示で切ると、寄与者が ACD を見ている場面だけに掛かる。
-
-**逆側**: ACD のままの fork への寄与も入る。寄与者は同じ表示を見ているので不意打ちにならない。§2.6 の識別の約束を負う者がいない場面は残る。
+*§14.4（T19: §1.9 の宛先（+3 語）…）は 2026-12-02 に [`ACD-1.4-CLOSED-CLARITY-TRIAL.md`](ACD-1.4-CLOSED-CLARITY-TRIAL.md) へ無改変で移した（この冊が行数の予算 1,000 に近づいたため・外の冊から名指されていない節だけを移した）。*
 
 ### 14.5 T20: §8.6 第 3 文（−33 語）
 
@@ -358,15 +326,7 @@ workflow は 1 件ずつ 1 文足す案（計 +56 語）を出したが、§16.2
 
 **残したもの**: §5.2(a)(b) を Dedicator 自身の製品（ライセンスキー、EULA）に当てる読みは、§5.2(a) の広さとして以前「変えない」と判断した線にある。SPDX が付ける識別子、*LicenseRef-* の局所性、XML 化、草案の例外、本文の写しを通知と読む読みは、本文の語か記録の結論で退いた。
 
-### 14.12 関連会社が持つ特許（変えない・#310）
-
-**問い（bb・`against.md` #310）**: 2012-02 の CC0 の審査中、Russ Nelson 氏は *"Anybody who wants to set a booby trap will take steps to make sure that a separate legal entity owns the patent rights"* と述べた。1.4 の §8.5 は *controlled* を Dedicator 自身が許諾できる権利に限るので（T25 で *if, and only if* にした）、関連会社が持つ請求項には §8 が届かない。
-
-**比べたもの（手元の本文で確かめた）**: Apache-2.0 は *Legal Entity* を *"the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity"* と定め、許諾者をこの単位で数えるので、関連会社の請求項に届く。UPL-1.0 は *"owned or freely licensable by each licensor"*、BlueOak-1.0.0 は *"patent claims they can license or become able to license"*、BSD-2-Clause-Patent は *"licensable by such copyright holder or contributor"* で、どれも関連会社には届かない。
-
-**判断: 変えない。** 理由は 3 つ。(1) 適用していない会社を Dedicator の行為で縛ることになり、§2.7 *"This Dedication reaches only rights the Dedicator holds"* と食い違う。Apache-2.0 は許諾者の定義そのものを企業群に広げることでこれを避けているが、ACD の Dedicator は適用した者ごとに数える（§1.4）。(2) 適用の後に関連会社へ移した請求項は、§2.8 の譲受人の拘束に入る。Dedicator が自分の請求項を持ったまま関連会社に主張させる形は、§8.6 の *"not to authorise or assist any other person to assert"* が塞ぐ（bb の補足）。§8.6 の対象は *"the patent claims that Sections 8.1 and 8.4 reach"*、つまり Dedicator の請求項なので、関連会社が自分で持つ請求項には届かない。罠として残るのは、適用の時点で関連会社が既に持っている請求項である。(3) UPL-1.0、BlueOak-1.0.0、BSD-2-Clause-Patent と同じ側に立つ。
-
-**逆側**: 審査者が Apache-2.0 と比べると、この 1 点で ACD は狭い。§8 を Apache-2.0 より広いと書く面では、この点を併記する。Dedicator が関連会社に主張させない約束を足す案（§8.6 の *authorise or assist* を関連会社へ広げる）は、効くかどうかが法の問いなので、法律家への問 2 の (i) に置いた。
+*§14.12（関連会社が持つ特許（変えない・#310）…）は 2026-12-02 に [`ACD-1.4-CLOSED-CLARITY-TRIAL.md`](ACD-1.4-CLOSED-CLARITY-TRIAL.md) へ無改変で移した（この冊が行数の予算 1,000 に近づいたため・外の冊から名指されていない節だけを移した）。*
 
 ### 14.13 T30〜T33: 機械学習の実務の 5 つの立場で読んだ（+78 語）
 
@@ -416,17 +376,7 @@ workflow は 1 件ずつ 1 文足す案（計 +56 語）を出したが、§16.2
 
 **採否（2026-11-08・採った。ただし *"in full"* を外した形・−3 語）**: bb の反例のうち (b) が立った。後に Machine-Generated Material に Moral Rights が成り立つと判断された場面で、*"this Dedication applies to it in full"* を §15.1 の「受領者に多く与える読み」で読むと、§11.4 の *"Moral Rights to the extent stated in Section 12"* と §12.5 の除外を *"in full"* が越える読みを §15.1 が選ぶ。§9.2 の旧文は *"Section 12 apply to it in full"* で、§12 を全部当てる意味だったのでこの問題は無かった。*"in full"* が担っていた「一部だけ当てるのではない」は、*"a right that this Dedication reaches"* と各節が自分の範囲を持つことで足りるので外した。(a) は立たない（条件は権利が在るかで、受領者の判定ではない。権利が無ければ受領者は第 2 文でもともと自由なので §9.3 は崩れない）。(c) も立たない（後に在るとされた権利は作成時から在ったことになり、§2.2 と合わせて適用の日から及ぶ。新しく生じる権利は *subsists* の現在形と §1.5 の *"whether or not presently subsisting"* が拾う）。(d) は (A)(B) とも新文で足場が消え、残る第 2 文は *"as to that right"* が §5.2(b) の約束と §13・§14 の免責を外す。`--compare`（*in full* を外した形）: 条 +0 / 語 −3 / 重複 +0 / 先行詞の無い指示語 0、`--guard`: 468u の目印 17 件すべて残る。冒頭の一覧、`This draft` の語数、CHANGELIST の本表の行と語数の内訳、切り替えの日の表の行を同じ commit で直した。E 番号は bb が付ける。
 
-### 14.16 T35: §1.9 の語順（0 語）
-
-**Before**: *"… to a repository or forum offering the Work to the public, or to those invited to contribute, with a notice of this Dedication, for inclusion in the Work."* / **After**: *"… to a repository or forum offering the Work, with a notice of this Dedication, to the public or to those invited to contribute, for inclusion in the Work."*
-
-**欠陥**（bb が逐条リファレンスの下書きの §1.9 の行を本文に当てて見つけた・2026-11-08）: T29 が提供の相手を *offering the Work* と *with a notice* の間に挟んだので、カンマの位置から *"or to those invited to contribute"* を *submits* の 3 つ目の宛先と読み、*"with a notice of this Dedication"* をその最後の肢だけに掛ける読みが立つ。その読みでは公衆に提供する repository / forum に通知の要件が掛からず、T24 が閉じた「通知を外したミラーへの提出で、ACD を見ていない人が Dedicator になる」読みが戻る。§15.1 の *"the reading that grants more to You prevails"* は、寄与を広げるその読みを選ぶ。招かれた共同開発者へ私的に送った変更が寄与になる読みも同時に立つ。
-
-**由来**: 1.4 草案で生まれた文（T19・T24・T29 の順に足した）。1.0〜1.3 には無いので errata ではない。
-
-**採った形**: bb の案 *"that offers the Work, with a notice of this Dedication, to the public or to those invited to contribute"*（+1 語）の語順を、分詞 *offering* のまま取った（0 語）。通知が *offering* の隣に戻り、提供の相手 2 つがカンマ無しで続くので、*to those invited* を *submits* の宛先と読む足場が消える。`measure_clause_overlap.py --compare`: 条 +0 / 語 +0 / 重複 +0 / 先行詞の無い指示語 0。§1.9 を参照する箇所は §2.6 の 1 か所で、除外の参照なので影響しない。`--guard`: 468u の目印 17 件すべて残る。
-
-**逆側**: 挿入句（*with a notice of this Dedication*）が名詞句の途中に入るので、1 文の中の区切りが増えて読みにくい。*"to the public"* が *notice* に掛かる（公衆への通知）と読む筋は、意味が「公衆に提供する」とほぼ同じになるので害が無い。冒頭の一覧の E65 の項目、CHANGELIST の §1.9 の行、逐条リファレンスの §1.9 の行を同じ commit で合わせた。
+*§14.16（T35: §1.9 の語順（0 語）…）は 2026-12-02 に [`ACD-1.4-CLOSED-CLARITY-TRIAL.md`](ACD-1.4-CLOSED-CLARITY-TRIAL.md) へ無改変で移した（この冊が行数の予算 1,000 に近づいたため・外の冊から名指されていない節だけを移した）。*
 
 ### 14.17 AI の語の流動と、*model … or output* の列挙（変えない）
 
