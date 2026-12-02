@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-28
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -129,14 +129,26 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > questions in their own right. Neither clause guarantees the outcome of a
 > dispute or establishes that an ambiguity has no material effect.
 >
-> **Why retain the rule?** It expresses the intended direction of construction
-> and constrains the Dedicator's assertions. That is a reason to retain it,
-> not proof of compliance with OSI's new-license standard on ambiguity.
-> A reviewer must still assess the possible readings and their practical
-> effects; unclear patent scope can matter even when both readings favor a
-> recipient relative to having no patent permission.
+> **Why the clause stays anyway.** Two reasons, and the second matters more for this review.
+> First, an instrument whose whole claim is that it imposes no condition cannot also have its
+> ambiguities resolved against the recipient; that would defeat the thing it exists to do.
+> Second, **a construction rule that fixes the direction is how ambiguity is kept from having
+> substantive effect.** Without Section 15.1 an ambiguous clause could be argued to
+> narrow a permission; with it, the text says the wider reading prevails in respect of the
+> Work, and Section 5.2(c) bars the Dedicator from asserting the narrower one. Removing the
+> rule would make the text look simpler and make its permissions less certain.
+>
+> Specifying the direction is a reason to retain the rule, not proof of compliance with
+> OSI's new-license standard on ambiguity. A reviewer must still assess the possible
+> readings and their practical effects; unclear patent scope can matter even when both
+> readings favor a recipient relative to having no patent permission. The dossier records
+> a counterexample: the competing readings of Section 8.4 affected the grant and called
+> for a text change in 1.4 despite Section 15.1 (`ACD-1.0.gap-measurements.md` §1.136,
+> standard 3).
 
 **背景**: 2026-09-14 の外部レビューは「利用者保護には有利だが、ライセンサーの特許許諾範囲なども広がり得る」と指摘した（Q22 は §15.1 の執行可能性を扱い、どちら向きに効くかは扱っていなかった）。**これは我々に不利な方向の事実なので、先に述べる。** §8.4 の因果の境界が 1.0〜1.3 で未定義だったことは既に認めており（直前の問答）、§15.1 はその不確かさを「広い方に転ぶ」に変える。特許を持つ採用者にとっての費用は、§8.4 単独で見るより重い。ただし、§15.1 は語が取りうる意味と適用法の限界の内側で働き、誰が紛争に勝つかをあらかじめ決定するものではない。
+
+**そのうえで条項は残す**。理由は 2 つで、**2 つ目が審査では効く** —— 第 1 に、無条件を掲げる文書が曖昧さを受領者不利に解かれてはならない。第 2 に、**解釈規則は、曖昧さが実質的効果を持つのを防ぐ機構である。** 承認基準の 1 つが「曖昧さが重大な効果を持たないこと」なので、**§15.1 を外すと、曖昧な条項が許諾を*狭める*方向に主張されうるようになる。** **外せばテキストは簡単に見え、許諾は不確かになる。** ただし方向の指定は基準 3 の充足の証明ではない（§8.4 の反例・次の段）。
 
 **審査基準との関係**: [OSI の新ライセンス基準3](https://opensource.org/licenses/review-process) は、曖昧さが適用に重大な効果を持たないことを問う。広く読むという方向を指定しても、どこまで広いか、どの権利や行為に及ぶかという実質的な疑問が自動的に解消するわけではない。§8.4 の境界の評価は引き続き必要である。
 
@@ -194,29 +206,48 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 と読まれうる**。**この読みは、条項の射程が §16（＝この文書）に寄っているほど弱くなるが、
 条文は Work についても排除している**ので、完全には消えない。
 
-**承認済みの本文に同じ除外が在る（2026-11-12 に全アーカイブを走査・portfolio-aa の依頼）。** 上の逆側（「起草者が保護規則から逃げている」と読まれる）に対し、除外そのものは承認済みのライセンスの定型である。MPL 1.1 系の *"Any law or regulation which provides that the language of a contract shall be construed against the drafter shall not apply to this License."* を、CPAL（提出 2007-06）、CUA Office Public License（2004-03）、CDDL（2004-12）の提出文が持つ。どれも OSI の一覧の API（2026-10-27 取得）に在り、承認後の本文（OSI のライセンスの頁・2026-10-17 取得の `page_cddl-1-0.html`・`page_cpal-1-0.html`・`page_cua-opl-1-0.html`）にも同じ文が残っている（portfolio-aa が HTML を文に戻して当て、portfolio-00 が同じ取得物で確かめた。SPDX の本文ではない）。
+**起草者に不利な解釈の準則を外す先例（2026-11-12 に全アーカイブを走査・portfolio-aa の依頼）。** 上の逆側（「起草者が保護規則から逃げている」と読まれる）に対し、除外そのものは承認済みのライセンスの定型である。MPL 1.1 系の *"Any law or regulation which provides that the language of a contract shall be construed against the drafter shall not apply to this License."* を、CPAL（提出 2007-06）、CUA Office Public License（2004-03）、CDDL（2004-12）の提出文が持つ。どれも OSI の一覧の API（2026-10-27 取得）に在り、承認後の本文（OSI のライセンスの頁・2026-10-17 取得の `page_cddl-1-0.html`・`page_cpal-1-0.html`・`page_cua-opl-1-0.html`）にも同じ文が残っている（portfolio-aa が HTML を文に戻して当て、portfolio-00 が同じ取得物で確かめた。SPDX の本文ではない）。
 
-- **逆側 1**: MPL 2.0 は同じ文を片側へ狭めた —— *"… shall not be used to construe this License against a Contributor."*（`license-review` 2011-08 の RC1、2011-12 の提出。API の承認日は 20120109）。寄与者に不利に読む規則だけを外し、受領者の側では残した形である。ACD §15.6 の両方を外す形は MPL 1.1 側の形で、新しい側の形ではない。
+- **逆側 1 — 準則の種類と保護する相手を分ける（2026-12-01 訂正）**: [MPL 1.1 §11](https://www.mozilla.org/en-US/MPL/1.1/) が外すのは、契約の語を起草者に不利に読む法・規則である。[MPL 2.0 §9](https://www.mozilla.org/en-US/MPL/2.0/) は同じ種類の規則を、このライセンスを Contributor に不利に読むためには用いないと定める。MPL 2.0 の Contributor は §1.1 の定義で判定し、受領者と常に別の人だとは決めない。**どちらの文も、grant を grantee に不利に狭く読む別の準則を明示して外すものではない。** ACD-1.4 §15.6 は、起草者に不利な解釈と、受領者に不利な許諾の狭い解釈の二つを別々に外す。したがって MPL の二つの文は前半の準則についての比較資料であり、ACD の二つをまとめた構成が MPL 1.1 と同じ、という旧説明の根拠にはならない。これは各文が名指す準則の比較で、裁判所が各条項に与える効力や OSI の判断を確定するものではない（Mozilla の公式本文（上の 2 つの URL）は別の AI（PR 5879 の作者）が 2026-12-01 に照合したと書く。我々の写しは `license-review` 2011 年の RC1 までで、`rounds/` に MPL の本文は無い）。
 - **逆側 2**: 除外に気づいて問題として挙げた審査者もいる。Jason White 氏 2005-02-07 *"I note that unlike the OSL and MPL, the CDDL stands alone in excluding the contra proferentem principle of interpretation."*（MPL 1.1 も同じ除外を持つので、事実の部分は正確でない）。
 - **有利な側の別の記録**: 受領者に有利に読む規則を審査者が他の提出に求めたことがある（EUPL・`against.md` #19 の 2026-11-12 の追記）。ただし言語の版についての提案で、承認の要件にはならなかった。
 
 この段は根拠の記録で、英文の答えに足す文面ではない。どう言うかは送る人が決める（`REVISION-PROTOCOL.md` ゲート 0）。
 
-### Q24. §2.2 の末文（1.0 の §15.5・不行使を放棄と読むな）——やりすぎではないか
+### Q24. §2.2 の末文（1.0 の §15.5・沈黙や不行使から与えたものを狭めるな）——やりすぎではないか
 
-> **English:**
+> **English (ACD-1.4):**
 >
-> The last sentence of Section 2.2 runs in one direction only: silence, delay or
-> non-enforcement by the Dedicator does not *revive, reserve, or narrow* anything
-> given away. It
-> cannot be used by the Dedicator to claw anything back — it is the opposite of
-> the usual no-waiver clause, which preserves the drafter's rights.
+> The last sentence of Section 2.2 addresses what this Dedication gives away.
+> Silence, delay or non-enforcement by the Dedicator does not revive, reserve
+> or narrow that subject matter. It is not a provision preserving the
+> Dedicator's rights against an inference of waiver. The former question
+> heading, "do not read non-enforcement as waiver", described the wrong direction.
 >
-> The failure mode it guards against is specific. In a normal licence, the rule
-> that non-enforcement does not waive a right protects the licensor. Here that
-> same rule would work backwards: a successor could argue that because the
-> Dedicator never enforced, nothing was ever intended to be given up. Section
-> 2.2 says that argument is not available.
+> ACD-1.0 Section 15.5 said this expressly: *"The ordinary rule that non-enforcement does
+> not waive a right is not to be applied so as to preserve, for the Dedicator, anything this
+> Dedication gives away"* — it is the opposite of the usual no-waiver clause, which preserves
+> the drafter's rights. ACD-1.4 folds that into the last sentence of Section 2.2. The
+> failure mode it guards against is specific. In a normal licence, the rule that
+> non-enforcement does not waive a right protects the licensor. Here that same rule would
+> work backwards: a successor could argue that because the Dedicator never enforced, nothing
+> was ever intended to be given up. Section 2.2 says that argument is not available.
+>
+> For example, the Dedicator's later silence is not, under this sentence, a
+> basis for narrowing a permission already granted. The sentence does not
+> create a grant over rights that the Dedicator did not hold or give away
+> (Sections 2.7 and 11). Nor does it by itself establish that a successor is
+> bound: Section 2.8 states the intended succession rule and its legal limit.
+> The scope of each grant, the binding of a particular successor, and any
+> mandatory rule of law still need their own analysis.
+
+**2026-12-01・版と作用方向の訂正:** 旧見出しは「不行使を放棄と読むな」とし、本文が与えたものを
+沈黙等で取り戻させない方向と逆に読めた。1.0 の §15.5 は、列挙した放棄・許諾・約束の対象を
+Dedicator の行為等で復活・留保・縮小させない文に続けて、通常の不行使と放棄の準則を、与えたものを
+Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 の末文へまとめられている。
+旧英文の「通常のライセンスなら」「承継人は意思が無かったと主張できる」という一般化を、
+この末文だけで成立する法的推論として使わない。原文は [1.0 §15.5](ACD-1.0.txt) と
+[1.4 §§2.2・2.7・2.8・11](ACD-1.4.txt) で照合し、対象と法的効力を分ける。
 
 ### Q25. §2.9（1.0 の「fully performed / not executory」）——米国倒産法を意識しているのか
 
@@ -287,10 +318,29 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 
 > **English:**
 >
-> It restricts the Dedicator, not You. Section 5.2 is a covenant by the
-> Dedicator. In versions 1.0–1.3 the promise also covered applying a technological measure; frozen ACD-1.4 dropped "apply, or". Frozen ACD-1.4 §5.2(a) addresses asserting rights in a restrictive measure or invoking anti-circumvention law against You. A distributor can also be a Dedicator for material it dedicates. Section 4.5 expressly preserves the §5 limits for that material; identify the actor and the material before answering a downstream DRM question. The shape is that of GPL-3.0 §3, which forbids no DRM but waives the legal power to stop circumvention. A recipient who is not a Dedicator of the material may apply whatever measures it likes to its own copy or distribution — §4.5 permits distribution "under any terms You choose" — so, unlike a copyleft term that forbids DRM, the instrument does not reach that downstream conduct.
+> It restricts the Dedicator, not You. Section 5.2 states covenants by the Dedicator. In versions 1.0–1.3 the promise
+> also covered applying a technological measure; frozen ACD-1.4 dropped "apply, or".
+> Its §5.2(a) addresses asserting rights in a restrictive measure or invoking
+> anti-circumvention law against You. A distributor may also dedicate its own material;
+> §4.5 preserves the §5 limits for that material. Sections 2.8 and 5.3 separately address
+> successors and transferees, to the fullest extent the law permits. Receiving a copy
+> and acquiring the Dedicator's rights are different roles.
+>
+> The comparison with [GPL-3.0 §3](https://www.gnu.org/licenses/gpl-3.0.en.html#section3)
+> concerns who gives the anti-circumvention undertaking and its scope. GPL's second
+> paragraph applies when a person conveys a covered work: that person waives the legal
+> power to forbid circumvention to the extent it exercises rights under GPL, and disclaims
+> the specified enforcement intention. It does not generally forbid adding DRM features.
+> GPL's separate §6 Installation Information requirements must be assessed on their own
+> terms; they are not a general DRM ban in §3.
+>
+> ACD's covenant is not imposed on an ordinary recipient merely because it redistributes
+> the Work. Section 4.5 permits that recipient to choose distribution terms; §5.2 also
+> separately authorises specified circumvention of measures applied by or on behalf of
+> the Dedicator. Compare these actors and measures before treating either licence as a
+> prohibition on applying DRM.
 
-**なぜこう答えるか**: この誤読は**高確率で起きる**。「anti-DRM 条項」という語から copyleft 型の下流制限（GPLv3 §3 のような）を連想されるためである。**「Dedicator を縛る covenant であって You を縛る条件ではない」**を一文目で言い切る。
+**なぜこう答えるか**: この誤読は**高確率で起きる**。「anti-DRM 条項」という語から copyleft 型の下流制限（GPLv3 §3 のような）を連想されるためである。**「Dedicator を縛る covenant であって You を縛る条件ではない」**を一文目で言い切る。そのうえで、DRM を掛ける行為、回避を禁じる法的な力の放棄、インストールに必要な情報を渡す義務は別の問いである。GPLv3 §3 を一般的な DRM 禁止の例にすると、同条の回避に関する手当てと、ACD の Dedicator による約束との比較を誤る。ACD でも、単なる受領者・自分の素材を献呈する配布者・権利の承継人を分けて読む。
 
 ### Q27. §5.2(b) は、利用者が追加条件を課すのを禁じているのか
 
@@ -350,10 +400,20 @@ Work, binds …"* としたので、上の答えも列挙をやめた。倒産�
 > my position and its limits rather than assert an answer.
 >
 > **Can copyright be abandoned in Japan?** The Copyright Act does not provide an
-> abandonment procedure, and the position is not settled in the way that, say,
-> the US position on dedication is. This is precisely why Section 4 does not wait
-> for Section 3 to fail: if abandonment is ineffective here, an ordinary licence
-> grant is still on the page.
+> abandonment procedure, and this dossier has not established the effectiveness
+> of Section 3 there. This is precisely why Section 4 does not wait for Section 3
+> to fail: if abandonment is ineffective here, an ordinary licence grant is still
+> on the page. We have not established that ACD's surrender is effective
+> in the United States either. The US Copyright Office does record documents
+> purporting to abandon copyright, but [Compendium §2311](https://www.copyright.gov/comp3/docs/compendium.pdf)
+> says, according to the author of PR 5330 (another AI; no copy is kept in `rounds/`
+> and we have not read the Office's PDF ourselves), that it offers no opinion on
+> their legal effect. Recordation is therefore not
+> proof of effective abandonment. The contrary views and limits of the record
+> we hold are in `ACD-1.0.jurisdictions.md` §5d; they do not settle US law in
+> either direction. Section 4 does not wait for Section 3 to fail: if abandonment
+> is ineffective, an independent licence grant is still on the page. Whether
+> that grant is effective also requires its own legal analysis.
 >
 > **Moral rights.** Article 59 makes them personal to the author and not
 > transferable, and the prevailing view is that they cannot be waived outright.

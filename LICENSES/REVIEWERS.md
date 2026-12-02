@@ -23,9 +23,9 @@ that it must be**. *(Re-measure: `git ls-files -z LICENSES ':!LICENSES/rounds' |
 | :-- | --: | :-- |
 | [`ACD-1.4.txt`](ACD-1.4.txt) | **5,879** | the licence: the version this repository applies and the one that would be submitted. Nothing outside it fixes it. [`ACD-1.0.txt`](ACD-1.0.txt) (4,896 words) is the text posted to `license-discuss` on 2026-08-26 and the base of [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt), which shows every changed word |
 | the two facts **#1 and #4** in [`ACD-1.0.against.md`](ACD-1.0.against.md) | ~220 | **no lawyer has read this text**, and **the only project using it is the author's**. These are the strongest points against it. Neither is one of the eight published criteria, and the Licensing Committee's chair has called legal review *"not a blocker"*, but a reviewer may weigh both |
-| [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) | **6,136** | every objection we found on these lists in 24 months, and whether it lands. The first table is the part that counts |
+| [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) | **6,144** | every objection we found on these lists in 24 months, and whether it lands. The first table is the part that counts |
 
-**≈ 12,235 words** *(`wc -w`, 2026-12-01.)* **What you give up by stopping there**: the clause-by-clause reasoning, the
+**≈ 12,243 words** *(`wc -w`, 2026-12-01.)* **What you give up by stopping there**: the clause-by-clause reasoning, the
 jurisdiction analysis, and the archive measurements — **all of which are evidence for claims,
 not claims themselves.** The four commands below check the licence text without trusting any
 of it.
@@ -256,7 +256,7 @@ enough is yours to judge.
 |---|---|
 | *"reusable"*, by any licensor *"without changing the terms"* | §16.1 and §16.3: no project names, and the one blank goes in the adopter's own notice |
 | No terms that *"structurally put the licensor in a more favored position"* | §10.1 puts no condition on You, and the promises run from the Dedicator (§5, §8.6, §12). §13 and §14 do protect the Dedicator, as approved licences do, and §16.4 reserves the name and the identifier to the Steward (anyone may distribute a modified text under a different name), as a rule about the text as a document that binds no one in respect of the Work (§16.6); we have not refuted the wide reading of that (#265, #179). A former chair has proposed the same idea as a test beyond the OSD — *""Providing software freedom" as a requirement is a check on that."* (Pamela Chestek, 2026-08-30, on OpenMDW; a proposal, not a rule) — and the chair asked in reply *"How does one who is trying to write a license ever know what to say or not say in their license to satisfy this test?"* (McCoy Smith, same day); in our reading, under either test the Steward's exception is where the question enters (`review-readings-7.md` §1.510) |
-| Ambiguity *"must not have a material effect"* | As to the Work, §15.1 sends a doubtful provision to the reading that grants more to You |
+| Ambiguity *"must not have a material effect"* | As to the Work, §15.1 specifies the reading that grants more to You within what the words allow. That direction does not establish that every ambiguity lacks a material effect: §8.4 needed a text change despite §15.1 (`gap-measurements.md` §1.136, standard 3). The remaining readings and their effects still need review |
 | *"grammatically and syntactically clear"* | Yours to judge. It was not drafted by a lawyer |
 | *"Every possible variation"* of its application must meet the OSD | An adopter edits no term and chooses no option; only the form of the notice varies (§10.1, §16.1) |
 | *"possible to comply with the license on submission"* | There is nothing to comply with as a recipient (§10.1; a contributor who becomes a Dedicator is bound by the covenants, and a Dedicator who includes material a contributor excluded gives the one undertaking of §2.6, to identify it) *(2026-11-27: matched to the ACD-1.4 text.)* |
@@ -307,7 +307,7 @@ reading: a second pass found new ones. That a reading does not stand is our judg
 | The licence itself | [`ACD-1.4.txt`](ACD-1.4.txt) | 701 lines, 16 sections. Plain ASCII, no placeholders in the clauses (one in §16.1's notice template). The text posted to the list is [`ACD-1.0.txt`](ACD-1.0.txt) (597 lines); [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) shows the changes |
 | **What was actually sent** | [`rounds/2026-08-26-license-discuss-sent.txt`](rounds/2026-08-26-license-discuss-sent.txt) | The `license-discuss` post of 2026-08-26, verbatim from the public archive. 5,778 words |
 | The packet prepared for `license-review` | [`ACD-1.0.submission.md`](ACD-1.0.submission.md) | English, **not yet sent anywhere**. Gap statement, comparison, OSD conformance, disclosures, and what is deliberately absent |
-| **Looking for a specific answer** | [`QUESTION-INDEX.md`](QUESTION-INDEX.md) | 451 worked entries, indexed by the question rather than the filename |
+| **Looking for a specific answer** | [`QUESTION-INDEX.md`](QUESTION-INDEX.md) | 452 worked entries, indexed by the question rather than the filename |
 | **The case against** | [`ACD-1.0.against.md`](ACD-1.0.against.md) | **The complete record, and the largest document here — about twenty times the length of the licence.** All 337 adverse facts, written by us. Two have no answer |
 | **Which facts have gone stale** | [`AS-OF.md`](AS-OF.md) | Every claim about the outside world, with the date it was last verified |
 | **What we would ask a lawyer** | [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) | ACD has had no legal review. Ten questions on which a lawyer's reading would most change the text, ranked by consequence, each answerable on its own |

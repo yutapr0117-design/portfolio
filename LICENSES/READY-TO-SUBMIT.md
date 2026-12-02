@@ -193,17 +193,19 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.aga
    公開規則は提出者に購読と質問への応答を求める。購読できたことと投稿が公開アーカイブに届いたことは別で、後者は `submission.md` §D の手順 5 で確かめる。
    SPDX の窓口は https://tools.spdx.org/app/submit_new_license/
    —— 現在開いているのは `license-discuss` のスレッドであり、**この 6 は行っていない**
-7. **（6 を行った場合の話）** **決定は「初回投稿から 60 日」ではない。** Licensing Committee の
-   McCoy Smith 氏が 2026-08-28 に機構を説明している —— *"We work on a **two-month review cycle**"*
-   で、起点は**最終提出**である（*"the July Board meeting was prior to two months from your final
-   submission"*）。委員会が**理事会へ勧告**し、**理事会が会合で決める**（2026 年は 8 月に会合が無く
-   9 月 24 日の対面会合へ回った）。**⚠ 2026-09-10 訂正**: 公開されている規則を読むと、改訂は**全部やり直し**ではない ——
-   review-process ページ（最終更新 2024-03-13・2026-09-10 取得）は Decision Date を
+7. **（6 の `license-review` 提出を行った場合の話）** [公開規則](https://opensource.org/licenses/review-process)の通常の
+   **Decision Date は初回提出から 60 日、改訂版はその提出から 30 日かつ初回から 60 日以上**である ——
+   review-process ページ（最終更新 2024-03-13・2026-09-10 取得・`rounds/2026-09-14-osi-normative-pages-snapshot.txt`）は Decision Date を
    *"(a) **60 days after a license is initially submitted** … or (b) **30 days after submission of
    a revised version** … **provided that date is no earlier than 60 days after the original**"*
-   と定める。**改訂の費用は 30 日（初回から 60 日を下回らない範囲で）であって、新たな 60 日ではない。**
+   と定める（別の AI（PR 5233 の作者）が 2026-11-30 に読み直したと書く）。これは延長されうる合意形成の日付で、同日に承認されるという期限ではない。
+   委員会が**理事会へ勧告**し、**理事会が会合で決める**。Licensing Committee の McCoy Smith 氏は 2026-08-28 に
+   *"We work on a **two-month review cycle**"* で、起点は**最終提出**である（*"the July Board meeting was prior to two months from your final
+   submission"*）と説明した。8 月の会合が無く 9 月 24 日の対面会合へ回った経緯は実務の記録として `AS-OF.md` に残す。
    **どちらも一次資料である** ——ページは**公開された規則**、McCoy 氏の発言は**委員会の実務**。
    食い違う場合は**両方を記録し、選ばない。**
+   **2026-11-30 訂正:** 旧手順は冒頭で「起点は最終提出」と断定した後に 60/30 日の規則を追記していた。
+   改訂のたびに新たな 60 日が始まるとの一般則は、その公開規則にも実務の一事例にも支えられない。
    したがって凍結（§2）の理由は「時計が戻るから」ではなく、
    **審査中に読まれているテキストが動くと議論そのものが無意味になるから**である
    （`REVISION-PROTOCOL.md` §2 が述べる理由。1.4 の §16.4 が述べるのは別の理由 —— 名前と識別子のそれぞれが 1 つの固定した本文を指し続けること —— で、議論には触れない・2026-11-29 に本文に当てて直した）。
