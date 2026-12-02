@@ -274,9 +274,13 @@ to use the rights granted on the Work. It is not a copyright-only instrument (co
 How should the relation between those grants inform the comparison with ACD §4.1 and §8.1, including
 rights with no fixed term and rights that lapse and are restored? We drafted that change for the next version and did not adopt it
 (`ACD-1.5-EARLY-CLARITY-TRIAL.md` §3, T136): the single word *"perpetual"* also carries the licence across a right that
-lapses and is restored, which a term tied to subsistence would interrupt. We have not read the French or
-Italian provisions in an official copy (Légifrance refused automated retrieval on 2026-11-23), so the premise
-is the list participant's statement, not our reading of the statute.
+lapses and is restored, which a term tied to subsistence would interrupt. On 2026-11-23 we had not read the French or
+Italian provisions in an official copy (Légifrance refused automated retrieval then). **Updated 2026-12-01:**
+the LAW companion's Question 1 now records French articles 1210–1212 and Com., 21 September 2022, no.20-16.994,
+with the passages read. For France, the statutory premise is now checked: termination on notice and nullity
+are different consequences, and fixed and indefinite terms are different categories. Which classification
+would an ACD grant receive, including a grant linked to the relevant rights' duration? The cited case is
+not about public licences, and we have still not checked the Italian provisions.
 
 (l) A licence against a later purchaser in the United Kingdom (added 2026-11-29). CDPA
 section 90(4) makes a copyright owner's licence binding on every successor in title
