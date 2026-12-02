@@ -302,7 +302,7 @@ in §B.0.
    original, and permits extensions. It is not a guaranteed date for the Board's decision.
    The Licensing Committee has separately described *"two months from your final
    submission"*. **These do not say the same thing** and we cannot tell which governs
-   (`review-rules.md` §1.82); both are recorded, and neither establishes a general rule that
+   ([`review-rules.md` §1.82](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-rules.md?plain=1#L258)); both are recorded, and neither establishes a general rule that
    every revision restarts 60 days. **Measured time-to-decision, where a decision was reached at
    all, has a median of 101 days** (§1.72) — and *"not approved"* without a decision is a
    status the board has said it may leave a licence in (`board-decisions.md` §2).
@@ -315,7 +315,7 @@ in §B.0.
 9. **The version you are submitting has been on `license-discuss` for at least 30 days.**
    Pamela Chestek advised another submitter in January 2026 to allow *"at least 30 days for
    feedback on license-discuss before submitting to license-review"*, in the same message as a
-   *"hard "no""* (`review-readings.md` §1.206). Only 1.0 has reached the list so far. Give the
+   *"hard "no""* ([`review-readings.md` §1.206](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings.md?plain=1#L768)). Only 1.0 has reached the list so far. Give the
    date the submitted version (or its difference from 1.0) appeared in the public archive, and
    point to the section of the draft's header that lists the changes made since that posting (`OSI-APPROVAL-PLAN.md` §4, step 6b). If the posting was rejected in
    moderation, say so rather than counting the days from the attempt.
