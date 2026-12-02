@@ -24,7 +24,7 @@ these systems would recognise their own acts in the words.
 
 **Which text.** Clause numbers and quotations are ACD-1.4's (fixed on 2026-11-23; "the 1.4 draft" below
 is that text before it was fixed, and the quotations were checked against the fixed text on 2026-11-24).
-The 1.5 draft restates the same clauses under new numbers, and all five questions stay open there:
+The five questions also apply to the 1.5 draft. The table identifies changes in wording and scope as well as the new clause numbers.
 
 | Question | ACD-1.4 | 1.5 draft | What changed |
 | :-- | :-- | :-- | :-- |
