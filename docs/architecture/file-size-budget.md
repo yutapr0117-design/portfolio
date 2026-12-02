@@ -98,7 +98,8 @@ Status        : 本 increment で新設。Check 52 が本ファイルの BUDGET-
 | `LICENSES/ACD-1.0.review-doctrine.md` | 781 | 808 | `advisory` | リスト上で論じられた法理を **ACD-1.0 の特定の条へ当てた**もの（§1.84 / §1.100 / §1.101 / §1.109）。**2026-09-25 に `review-precedents.md` が 955 行で advisory (900) を越えたので切り出した。** **割る線は行数ではなく主題** —— 残した側は「他の提出に何が起きたか」（撤回・却下・承認・改名・議決）、本書は「その法理を我々の条に当てるとどうなるか」で、読み手の用途が違う。**節番号は変えていない**ので `§1.84` 等の参照は番号として解決し、file 名を添えた参照は向け直した **2026-11-29: 閉じた採掘の記録**（新しい節は `ACD-1.0.review-readings-8.md` の末尾へ・ここは置き換えの訂正だけ —— 7e と cb の取り決め）—— advisory をいまの行数に合わせ、伸びたら鳴るようにした（#4438 と同じ・教訓 (8) の例外: 閉じた file では「伸びた」が誤って足した印）。 |
 | `LICENSES/ACD-1.1-SELF-AUDIT.md` | 343 | 900 | `advisory` | 草案（1.1〜1.4）が自分で持ち込んだ欠陥の記録（1.0 の本文に無い文の欠陥。1.0 に在る文は errata）。読みのたびに節を足す append 型で、**2026-11-08 に §3y を足して 800 行を越え、Check 454 の危険域に入ったので登録した**。**2026-11-27 に 936 行で advisory を鳴らしたので、2026-09 の 10 節（§3e〜§3m・§3k-2）を `ACD-1.1-SELF-AUDIT-2.md` へ無改変で移した**（参照は元の file の移転先の見出しで 1 ホップに解決する）。新しい節はこの file へ足す |
 | `LICENSES/ACD-1.1-SELF-AUDIT-2.md` | 611 | 700 | `advisory` | `ACD-1.1-SELF-AUDIT.md` から 2026-11-27 に切り出した 2026-09 の 10 節（§3e〜§3m・§3k-2・本文は無改変）。新しい節は足さない（足すのは元の file）ので伸びない。伸びたら誤って足した印 |
-| `LICENSES/ACD-1.0.review-responses-clauses.md` | 924 | 900 | `advisory` | **条項別の想定問答**（§1〜§16 を条ごとに、審査者が突いてくる順で並べる）。**2026-09-14 に Check 454 が「800 行を越えたのに予算が無い＝早期警告が存在しない」と検出して初めて登録した** —— それまで**この file だけ無登録**で、advisory も BLOCKING も効いていなかった。**審査の往復が続くかぎり育つ側の file**（1 つの指摘が 1 つの問答になる）。**次に advisory が鳴ったら、条の範囲で割る**（§1〜§9 / §10〜§16）—— テーマではなく**条番号**で割るのは、読み手が「どの条の話か」で探すからである |
+| `LICENSES/ACD-1.0.review-responses-clauses.md` | 644 | 900 | `advisory` | **条項別の想定問答**（§1〜§16 を条ごとに、審査者が突いてくる順で並べる）。**2026-09-14 に Check 454 が「800 行を越えたのに予算が無い＝早期警告が存在しない」と検出して初めて登録した** —— それまで**この file だけ無登録**で、advisory も BLOCKING も効いていなかった。**審査の往復が続くかぎり育つ側の file**（1 つの指摘が 1 つの問答になる）。**次に advisory が鳴ったら、条の範囲で割る**（§1〜§9 / §10〜§16）—— テーマではなく**条番号**で割るのは、読み手が「どの条の話か」で探すからである |
+| `LICENSES/ACD-1.0.review-responses-clauses-2.md` | 293 | 900 | `advisory` | **条項別の想定問答の 2 冊目**（2026-12-02 に 1 冊目が 900 を越えたので §12 MORAL RIGHTS 以降を無改変で移した）。 |
 | `LICENSES/ACD-1.0.review-responses-boilerplate.md` | 468 | 700 | `advisory` | **想定問答の第 2 層**（Q22〜Q33・定型条項と解釈条項への攻撃）。2026-09-20 に条項別の分冊が advisory を超えたので、既にあった第 1 層 / 第 2 層の境界で切り出した。**Q 番号は動かしていない** ——他文書は番号で参照するので、振り直せば参照だけが静かに壊れる |
 | `LICENSES/ACD-1.0.review-corpus.md` | 864 | 900 | `advisory` | **2026-09-28: 931 行で advisory を鳴らしたので、既存の規則の外側にあった §1.73（1 通の読み）と §1.89（誰が書いているか）を `review-venue.md` へ移した（件数の census §1.87 / §1.90 は前回の分割記録どおり残した）。** **`license-review` / `license-discuss` のアーカイブ全体を取得して測ったこと**（承認の基準 8 条・委員会が述べた規則・決議の分布・提出から決定までの所要・手続きの実態）。**2026-09-13 に `review-precedents.md` が Check 365 の 1,000 行に当たったので切り出した** —— **圧縮ではなくテーマ分割**で、**節番号は動かしていない**（既存参照を保つため）。**新しい節の行き先の規則**: 個別スレッドの読み → `review-precedents.md` / アーカイブ全体の測定 → 本 file |
 | `LICENSES/ACD-1.0.review-rules.md` | 544 | 700 | `advisory` | **OSI が公表しているページを原典で読んだ記録**（§1.70 承認基準 8 条 / §1.76 要件リスト / §1.81 CoC 棚卸し / §1.82 本文変更の手続き / §1.86 CoC 逐条）。2026-09-15 に corpus が 1,000 行の BLOCKING に当たったので、**圧縮せず資料の種類で切り出した** —— 公表ページは規則を、リストは議論を、理事会は決定を残す |
@@ -673,6 +674,7 @@ LICENSES/ACD-1.0.review-doctrine.md | 808 | advisory
 LICENSES/ACD-1.1-SELF-AUDIT.md | 900 | advisory
 LICENSES/ACD-1.1-SELF-AUDIT-2.md | 700 | advisory
 LICENSES/ACD-1.0.review-responses-clauses.md | 900 | advisory
+LICENSES/ACD-1.0.review-responses-clauses-2.md | 900 | advisory
 LICENSES/ACD-1.0.review-responses-boilerplate.md | 700 | advisory
 LICENSES/ACD-1.0.review-corpus.md | 900 | advisory
 LICENSES/ACD-1.0.review-rules.md | 700 | advisory

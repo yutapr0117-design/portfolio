@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.review-responses-meta.md (出自・名称・運用) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -37,6 +37,8 @@ ACD-1.0 の**条項別**想定問答。`ACD-1.0.review-responses.md`（総論・
 - 本文に是正すべき欠陥を見つけても、**凍結した本文は直さず、errata に記録して次版の草案で直す**（2026-11-02 訂正: 旧文は「直さずオーナーへ報告する」）（凍結中）。
 
 ## Change impact
+
+- 2026-12-02: 行数の予算（advisory 900）を越えたので、「§12 MORAL RIGHTS」以降の問いを [`ACD-1.0.review-responses-clauses-2.md`](../../../LICENSES/ACD-1.0.review-responses-clauses-2.md) へ無改変で移した。この冊は §2〜§11 と第 2 層への指し先を持つ。
 
 - レビューで条項への指摘を受けたら、**その指摘と回答をここに追記する**。
 - **この予告は 2026-09-20 に実行済み**（第 2 層 → `ACD-1.0.review-responses-boilerplate.md`）。次に advisory へ近づいたら、同じく主題で分ける（時系列 log ではないので rotate ではない）。
