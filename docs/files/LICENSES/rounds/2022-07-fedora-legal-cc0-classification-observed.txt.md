@@ -13,7 +13,9 @@ Fedora が 2022 年に CC0 をコードに使えない扱いへ変えた判断�
 
 ## Why
 
-CC0 の特許の除外が配布の判断を実際に変えたことと、その判断がいまも続いていることを、依拠する原文で示す。
+CC0 の特許の除外が配布の判断を実際に変えたことと、取得日における分類を、依拠する原文で示す。
+
+保存されたFedora側の分類説明は、学習済みパラメータを含むチェックポイント等を content の例に含める。CC0 のコードに関する判断から学習済みモデルファイルも一律に配布不可とはいえない。ACDの対象がコード・重みを同梱する場合は、どちらに関する採用障壁かを示す。 [発言の該当箇所](../../../../LICENSES/rounds/2022-07-fedora-legal-cc0-classification-observed.txt#L245-L264)・[反対論の記録 #290](../../../../LICENSES/ACD-1.0.against-2.md#L85)。
 
 ## How
 
@@ -25,7 +27,7 @@ CC0 の特許の除外が配布の判断を実際に変えたことと、その�
 
 ## Change impact
 
-`ACD-1.0.gap-measurements.md` §1.139、`ACD-1.0.against.md` #290、`REVIEWERS.md` がこの file に依拠する。
+`ACD-1.0.gap-measurements.md` §1.139、`ACD-1.0.against-2.md` #290、`REVIEWERS.md` がこの file に依拠する。
 
 ## Audience-specific notes
 
