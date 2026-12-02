@@ -1,13 +1,13 @@
 ---
 file: LICENSES/QUESTIONS-FOR-PRACTITIONERS.md
 audience: a person who builds machine-learning systems, asked to read ACD's machine-learning clauses; the steward, when asking one
-last-updated: 2026-11-30
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.5-DRAFT.txt (the successor draft) / LICENSES/ACD-1.4.txt (the latest fixed text, applied to this repository) / LICENSES/QUESTIONS-FOR-COUNSEL.md (the same page for a lawyer)
 ---
 
 # Questions for machine-learning practitioners
 
-In the [ModelGo review](rounds/2025-02-license-review-modelgo-berkus-practitioner-review-observed.txt#L19-L45), Josh Berkus wrote: *"while I am an AI/ML user I am not an AI/ML system developer, and we probably need some feedback from someone with that expertise"*, and asked such a developer to assess two definitions in that submission, *Complementary Materials* and *Derivative Materials*. ACD poses its own questions about training, outputs and downstream processing. The five practitioner roles in `ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.13 were simulated by the model that drafted ACD. No practitioner has assessed them yet; a simulation is not that review.
+In the [ModelGo review](rounds/2025-02-license-review-modelgo-berkus-practitioner-review-observed.txt#L19-L45), Josh Berkus wrote: *"while I am an AI/ML user I am not an AI/ML system developer, and we probably need some feedback from someone with that expertise"*, and asked such a developer to assess two definitions in that submission, *Complementary Materials* and *Derivative Materials*. ACD poses its own questions about training, outputs and downstream processing, and has more clauses of that kind than ModelGo did. The five practitioner roles in `ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.13 were simulated by the model that drafted ACD. No practitioner has assessed them yet; a simulation is not that review.
 
 This page lists five questions, each answerable on its own, about whether the words match what
 practitioners actually do. It does not ask whether ACD is a good licence, or whether it conforms
