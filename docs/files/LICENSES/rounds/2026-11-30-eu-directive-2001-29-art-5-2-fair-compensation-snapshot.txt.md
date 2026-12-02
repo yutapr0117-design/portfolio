@@ -15,6 +15,8 @@ Directive 2001/29/EC of the European Parliament and of the Council of 22 May 200
 
 jurisdictions §6a と 1.4 の逐条 §3.2 が「私的複製の補償金は別の指令の問題で、原典を読んでいない」と書いていた穴を、5 条 2 項 (a)(b) の語で閉じるために取った。（当てる条: ACD-1.4 Sections 3.2 (ACD-1.5 draft Sections 2.1)）
 
+資料が収める第5条2項(a)(b)の例外には権利者への公正な補償が条件として付く。抜粋は著作者個人が事前に補償請求を放棄できるかを答えていない。ACD §3.2 の報酬請求を例示するときは、その次の問いを残せる。 [保存した該当箇所](../../../../LICENSES/rounds/2026-11-30-eu-directive-2001-29-art-5-2-fair-compensation-snapshot.txt#L13-L17)・[ACD-1.4 §3.2](../../../../LICENSES/ACD-1.4.txt#L210)
+
 ## How
 
 PDF のテキスト層を pdf_text.py (repo) で手元で取り出し、改行・柱・頁番号を整理した。モデルを通していない。写しの登録は `add_law_snapshot.py`。ヘッダに取得の日時 (UTC)・URL・取得した条・本文の sha256 を書いてある。
