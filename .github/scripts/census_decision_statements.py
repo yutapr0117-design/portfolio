@@ -200,7 +200,11 @@ def definition_fingerprint() -> str:
     # 関数の AST の dump は Python の版で文字列が変わる (3.9 と 3.12 で別の指紋になり、CI の 498 (h2) が赤くなった・12-01)。
     # 版に依らないよう、docstring と注釈だけの行を除いた source の文字列を hash する。
     import ast, inspect
-    for fn in (messages, own_text, strip_subject_history, subject_key, title_key, _iso, conversations, candidate_rows):
+    # 2026-12-02 (adopt-rest-A): 束で入った PR が件名の鍵・会話の切り方を helper へ出した (5141 の subject_key → decode_sender・
+    # conversation_span、5420 の exceeds_conversation_gap)。列挙した関数の source だけを hash すると、helper を変えても指紋が
+    # 動かない同じ穴に戻るので、その helper と通の切り出し (mailbox_messages) も含める。
+    for fn in (messages, mailbox_messages, own_text, strip_subject_history, decode_sender, subject_key, title_key, _iso,
+               conversation_span, exceeds_conversation_gap, conversations, candidate_rows):
         lines = inspect.getsource(fn).splitlines()
         tree = ast.parse("\n".join(lines))
         drop = set()
