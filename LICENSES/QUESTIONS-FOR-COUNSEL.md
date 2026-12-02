@@ -863,6 +863,8 @@ statute gives the administrator the power (`jurisdictions.md` §3; the statutory
 
 ## 9. Does the limitation of liability reach a breach of the Dedicator's own covenants? (§14.1, §5, §8.6, §12.2)
 
+For the asserted breach, identify the conduct and covenant named in the final sentence of [§14.2](ACD-1.4.txt#L594-L599) before applying the general limitation in [§14.1](ACD-1.4.txt#L585-L592).
+
 **The clauses.** §14.1, set in capitals to draw attention: except for liability for wilful misconduct, gross negligence, death or personal injury where applicable law does not permit it to be excluded, and *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW"*, the Dedicator *"IS NOT LIABLE TO YOU OR TO
 ANY OTHER PERSON, ON ANY LEGAL THEORY, FOR ANY … LOSS OR DAMAGE ARISING OUT OF THIS DEDICATION OR
 THE USE OF THE WORK"*. §5.1 and
