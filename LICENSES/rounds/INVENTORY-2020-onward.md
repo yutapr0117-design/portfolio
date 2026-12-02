@@ -122,6 +122,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-30 | 英国公式法令と政府報告（短い逐語片・明示した要約） | 英国の機械生成物: originality・資格要件と政府報告が示す解釈の不確実性。擬制の存在と個別の権利成立を区別。 | `2026-11-30-uk-cgw-protection-uncertainty-snapshot.txt` |
 | 2026-11-30 | Gesetze im Internet・EUR-Lex | **観測（独EU・FOSSと責任）** 個人データ提供型契約、非商業活動の除外、2024/2853の訂正後の対象時期。公式本文・検索索引。 | `2026-11-30-eu-de-foss-scope-and-transition-snapshot.txt` |
 | 2026-11-30 | 独連邦司法省・UrhG | **観測（ドイツ・死後の権利行使）** UrhG 28 条 2 項の遺言執行者への行使の付託。短い逐語片と明示した要約。 | `2026-11-30-de-urhg-28-postmortem-exercise-snapshot.txt` |
+| 2026-11-30 | 一次資料（ドイツ法令公式頁の検索索引） | 映画に関わる権利の法定撤回の除外と撮影開始前の限定（UrhG88・89・90） | `2026-11-30-de-film-recall-scope-snapshot.txt` |
 | 2026-12-01 | EUR-Lex・European Commission | **観測（CRA 規則 2024/2847 の対象主体・保守・報告・適用時期。別の AI（ChatGPT）が公式本文の検索索引と欧州委員会の説明を読んだと書く逐語の片で、バイト単位の写しではない）** | `2026-12-01-eu-cra-support-and-reporting-snapshot.txt` |
 | 2026-11-29 | 判決（ドイツ連邦通常裁判所）の転載 | **観測（BGH I ZR 179/22 の Leitsatz と Rn. 22・37 の逐語の片・WebFetch・バイト単位の写しではない・Betriebs-Berater の転載）** | `2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt` |
 | 2026-11-29 | 英国 控訴院 | **観測（Collier v P & MJ Wright [2007] EWCA Civ 1329・Find Case Law の判決の頁を WebFetch で全文を 2 度に分けて読んだ逐語の片で、バイト単位の写しではない）** | `2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt` |

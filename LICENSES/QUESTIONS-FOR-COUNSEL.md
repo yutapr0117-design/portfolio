@@ -81,7 +81,8 @@ the author to compensate the holder, at least for its expenses. Section 90(1), h
 specified rights in sections 88(1) and 89(1) from recall under section 42, with a qualification for the
 right to make a film before shooting begins. The nature of the right and the statutory scope therefore
 matter; the exception does not establish that an ACD licence for any audiovisual Work is exempt
-(`rounds/2026-11-30-de-film-recall-scope-snapshot.txt`). UrhG
+(`rounds/2026-11-30-de-film-recall-scope-snapshot.txt`, read by another AI, the author of PR 5358, through the
+official site's search index after a direct fetch of section 90 timed out; we have not read sections 88 to 90). UrhG
 section 31a(1) lets the author revoke a grant of rights for types of use unknown when it was made, which
 §4.2's *"by any means now known or later devised"* is; the same paragraph excuses from written form
 a grant made *"unentgeltlich ein einfaches Nutzungsrecht für jedermann"* (free, non-exclusive, to
@@ -91,7 +92,8 @@ cessionnaire"* against prior indemnity, but by L121-7 the author of software, *"
 contraire plus favorable à l'auteur d'un logiciel"*, cannot *"Exercer son droit de repentir ou de
 retrait."* In Japan the Copyright Act's recall for a change of conviction (Article 84(3)) ends a
 出版権, an exclusive right to publish, and its words do not reach a non-exclusive licence. Our
-reading: OSI approval does not exempt a licence from an otherwise applicable statutory recall;
+reading: these statutes reach every OSI-approved licence alike, within their own scope and exceptions (such as
+section 90(1) above); OSI approval does not exempt a licence from an otherwise applicable statutory recall;
 its scope and exceptions must be considered, and §2.2 cannot contract out of a non-waivable recall.
 Section 15.2 confines the text's treatment of invalidity to the jurisdiction concerned. We do not know whether section 42 reaches a
 free non-exclusive licence offered to everyone; whether section 31a(1)'s revocation right reaches a grant
