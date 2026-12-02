@@ -155,31 +155,6 @@ def source_norm(text):
     return ' || '.join(out)
 
 
-def normalization_selftest_errors():
-    """取得元を実際に load_sources へ渡し、否定語・literal・軟改行を対照する。"""
-    import pathlib
-    import tempfile
-    header = 'Content-Type: text/plain; charset=utf-8\nContent-Transfer-Encoding: quoted-printable\n\n'
-    cases = [
-        (header + 'The licence does =6E=6F=74 cover this work.', 'The licence does cover this work.', False),
-        (header + 'The licence does =6E=6F=74 cover this work.', 'The licence does not cover this work.', True),
-        (header + 'The licence grants permis=\nsion for this work.', 'The licence grants permission for this work.', True),
-        ('The setting value=41 applies to this work.', 'The setting value applies to this work.', False),
-        ('The setting value=41 applies to this work.', 'The setting value=41 applies to this work.', True),
-        ('The licence grants permis=\nsion for this work.', 'The licence grants permission for this work.', False),
-        ('The licence does not cover this work.', 'The licence does not cover this work.', True),
-    ]
-    errors = []
-    with tempfile.TemporaryDirectory() as directory:
-        rounds = pathlib.Path(directory) / 'LICENSES/rounds'
-        rounds.mkdir(parents=True)
-        for index, (source, quote, expected) in enumerate(cases):
-            (rounds / 'source.txt').write_text(source, encoding='utf-8')
-            if present(quote, load_sources(directory, cache=False)) != expected:
-                errors.append(f'normalization self-test {index + 1}: quotation result differs')
-    return errors
-
-
 _ITALIC_PLAIN = re.compile(r'\*"([^"\n]+)"\*')
 # 内側の引用符を対で許す形。*"... the "covered work" is?"* のような引用は、内側の " で切れて
 # 照合から黙って漏れていた (portfolio-00 の指摘・2026-11-08: LICENSES/*.md の英語の引用 32 件)。
@@ -848,6 +823,7 @@ def attribution(root="."):
 
 def main():
     if sys.argv[1:] == ["--self-test-normalization"]:
+        from verify_dossier_quotations_selftests import normalization_selftest_errors
         problems = normalization_selftest_errors()
         if problems:
             raise SystemExit("; ".join(problems))
