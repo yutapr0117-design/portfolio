@@ -747,6 +747,8 @@ would say whether §6 is needed in Germany or only stated.
 
 ## 7. What follows from naming no governing law and no forum? (§15.3)
 
+When evaluating a particular forum, read the omission of a choice-of-law clause in [§15.3](ACD-1.4.txt#L616-L616) together with the jurisdiction-specific remedy in [§15.2](ACD-1.4.txt#L609-L614).
+
 **The clause.** In ACD-1.3: *"This Dedication specifies no governing law and no forum. It is intended to
 operate under the law of each jurisdiction in which the Work is used, according to that law."* ACD-1.4
 (trial T92) keeps only the first sentence: *"This Dedication specifies no governing law and no
