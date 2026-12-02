@@ -13,8 +13,7 @@ canonical-ref: LICENSES/ACD-1.0.review-precedents.md (the original text and our 
 **This page is not here to show that we are right.** A reviewer's first question is which known
 objections apply to this submission and which do not, so the ones that land come first.
 
-**Sources.** Everything is from the public `license-review` / `license-discuss` archives, with
-speaker and date, except the Board minutes in the second table. **It is a floor, not a census**: we listed every subject line, read the threads
+**Sources.** Sources include public `license-review` and `license-discuss` messages, Board minutes, committee rationales and the OSI FAQ. The tables identify each cited source. **It is a floor, not a census**: we listed every subject line, read the threads
 that matched, and kept objections that bear on a public-domain-equivalent or AI-facing instrument.
 The main table covers the last 24 months. Objections can have been missed; the OpenMDW thread alone
 ran to 86 messages in 2026-08, and we did not break all of them down. **"Does not land" is our
