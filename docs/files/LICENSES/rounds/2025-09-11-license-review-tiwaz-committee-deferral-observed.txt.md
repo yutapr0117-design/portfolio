@@ -2,7 +2,7 @@
 file: LICENSES/rounds/2025-09-11-license-review-tiwaz-committee-deferral-observed.txt
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-11-07
-canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.against.md #285 / LICENSES/ACD-1.0.board-decisions.md
+canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.against-2.md #285 / LICENSES/ACD-1.0.board-decisions.md
 ---
 
 # LICENSES/rounds/2025-09-11-license-review-tiwaz-committee-deferral-observed.txt
@@ -13,7 +13,9 @@ Josh Berkus 氏が 2025-09-11 に `license-review` へ送った 1 通の逐語�
 
 ## Why
 
-ドシエは Tiwaz を読了と記録していたが、この 1 通は読んだ窓の外だった（`ACD-1.0.against.md` #285）。B2 に効く決定なので、依拠する原文をリポジトリに置く。
+ドシエは Tiwaz を読了と記録していたが、この 1 通は読んだ窓の外だった（`ACD-1.0.against-2.md` #285）。B2 に効く決定なので、依拠する原文をリポジトリに置く。
+
+委員会の通知は、既存ライセンスに近く利用又は利用計画が示されなかったことを併記する。保留解除のために知らせる事項には、実利用の開始に加えて利用への関心の表明もある。ACD の第三者需要をどの段階の証拠として提出するかを考える際の区別になる。 [発言の該当箇所](../../../../LICENSES/rounds/2025-09-11-license-review-tiwaz-committee-deferral-observed.txt#L24-L29)・[反対論の記録 #285](../../../../LICENSES/ACD-1.0.against-2.md#L80)。
 
 ## How
 
