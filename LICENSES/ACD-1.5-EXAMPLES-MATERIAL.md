@@ -11,4 +11,10 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt (草案・確定も適用もしてい�
 
 ## 版の比較（version review・#6760〜#6769）
 
+### Patent claim first infringed on integration
+
+A patch works alone, but integrating it into its intended host first brings a patent claim into play. In 1.4 the reviewer must interpret the causal link to subject matter in the contributed Work. Draft §2.3(a) expressly names combination with the material the contribution was submitted for inclusion in. Record the intended host; a later combination with an unrelated project raises a different question.
+
+Texts compared: [1.4 §8.1](ACD-1.4.txt#L388) · 1.5 draft §2.3.
+
 ## 定義の範囲（scope review・#6770〜#6779）
