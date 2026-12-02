@@ -257,6 +257,10 @@ def public_equivalent_count(census, rows):
     return len(groups[0]), problems
 
 
+# 476f の全数表の 11 列（議題 57・2026-12-02 の条件 (i)）。生成器 generate_gap_census.py の見出しの行
+# `| 識別子 | sha256 | patent | … | output |` と同じ順。識別子（SPDX ID）は第 1 列で、重複を BLOCKING で止める。
+# 列を変えるときは、生成器の見出し・この tuple・census_table_rows の列番号（2, 5〜10 = 数、3 = 許諾、4 = 範囲）を同じ commit で直す。
+# 固定にした理由: 列番号で値の形を検査するので、見出しから数えると列の入れ替えを黙って通す。
 _CENSUS_COLUMNS = ("識別子", "sha256", "patent", "許諾", "範囲", "tdm", "ml", "train", "model", "param", "output")
 _CENSUS_GRANTS = {"0", "明示", "明示（不行使）", "選択式", "M-免責", "M-留保", "M-方針"}
 
