@@ -90,3 +90,9 @@ Texts compared: [1.4 §15.5](ACD-1.4.txt#L622) · 1.5 draft §1.12.
 A compiler processes ACD source automatically. The draft expressly treats object code compiled from the Work as a copy, outside the definition of Result. Use the Work permissions when assessing redistribution of that executable. Version 1.4 instead expressly permits distribution in object form in §4.2; its Computational Use definition is not the draft’s copy exclusion.
 
 Texts compared: [1.4 §1.7](ACD-1.4.txt#L109) · 1.5 draft §1.8.
+
+### A generated report embeds an entire source file
+
+A report generated from a project includes an unchanged copy of one of its source files. In the draft, a copy contained in a Result is itself excluded from Result. Trace the embedded file and the generated commentary separately. Under 1.4, examine the Work permissions alongside §6.4’s treatment of computational outputs. An output label alone does not identify the provenance of every component.
+
+Texts compared: [1.4 §6.4](ACD-1.4.txt#L357) · 1.5 draft §1.8.
