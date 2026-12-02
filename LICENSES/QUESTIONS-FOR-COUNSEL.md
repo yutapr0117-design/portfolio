@@ -852,7 +852,7 @@ donor's statutory liability to intent and gross negligence. The gift classificat
 controls can overlap: section 521 does not establish that a disclaimer escapes sections 305 to 310.
 Could ACD be a gift governed by section 521 and also contain standard terms whose attempted exclusion
 of that liability fails? Which classifications and controls apply remains open (`jurisdictions.md` §3;
-clarified 2026-11-30).
+corrected 2026-11-30 by PR 5183, whose author is another AI).
 
 If it is a gift, the same characterisation brings a donor's revocation for gross ingratitude, which in
 Germany cannot be waived in advance (German civil code sections 530 and 533). France's article 953
@@ -906,7 +906,7 @@ if the Dedication is standard terms, because the excepted categories match those
 section 309 no. 7 protects. Section 309 reaches only a recipient who is a consumer: section 310(1) says
 that section 309 does not apply to standard terms *"die gegenüber einem Unternehmer, einer juristischen
 Person des öffentlichen Rechts"* are used (`rounds/2026-11-16-bgb-305-310-gesetze-im-internet-snapshot.txt`),
-so section 309 does not apply directly against a business recipient. [Section 310(1)](https://www.gesetze-im-internet.de/bgb/__310.html) nevertheless preserves section 307 review, including of terms described in section 309, and does not exclude the other general rules such as sections 305b, 305c and 306. Business recipients therefore do not face a section-307-only regime. Two points we cannot settle. Does tying the exception to what "applicable law does
+so section 309 does not apply directly against a business recipient. [Section 310(1)](https://www.gesetze-im-internet.de/bgb/__310.html) nevertheless preserves section 307 review, including of terms described in section 309, and does not exclude the other general rules such as sections 305b, 305c and 306. Business recipients therefore do not face a section-307-only regime. Section 310(1) also covers legal persons and special funds under public law, so it is not a statement that section 309 protects only consumers, and section 310(3)(1)'s presumption that the business supplied the terms excepts terms the consumer introduced (items 8 to 14 of the same snapshot; PR 5183). Which party introduced ACD, and in what capacity, must therefore be established. Two points we cannot settle. Does tying the exception to what "applicable law does
 not permit" meet the transparency requirement of section 307(1), second sentence? And does EUPL's unconditional
 form, which leaves the licensor liable for these categories even where the law would let them be excluded,
 stand better, at the cost of more liability for adopters elsewhere? The texts we rely on are in
