@@ -72,3 +72,9 @@ An inventory reproduces the dependency’s ACD notice alongside unrelated entrie
 Texts compared: [1.4 §16.2](ACD-1.4.txt#L648) · 1.5 draft §10.2.
 
 ## 定義の範囲（scope review・#6770〜#6779）
+
+### Performer credit on a spoken recording
+
+An actor reads text written by someone else. Identify whether the disputed interest belongs to the writer as author, the actor as performer, or the producer of the recording. The 1.4 Moral Rights definition names authors; its Covered Rights definition separately lists rights in performances. The draft expressly names performers in Moral Rights. Classification and the local effect of a waiver remain separate inquiries.
+
+Texts compared: [1.4 §1.2](ACD-1.4.txt#L72) · 1.5 draft §1.5.
