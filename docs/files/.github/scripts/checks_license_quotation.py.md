@@ -47,6 +47,7 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 - Check 470 は引用も条番号の文脈と同じ段落から抽出する。物理行の折り返しで引用を母数から落とさず、開始行番号は段落内のオフセットから計算する。Check 489 側の `attribution_wrap_selftest_errors()` は実 Check の正しい帰属・誤帰属・対象外引用を検査する。
 
 Check 470 は `paraphrase_sheet` と同じ参照文法で範囲の中間条と列の各項を文脈へ含める。引用中の参照は拡張せず、未定義参照も候補から消さない。Check 489 側の `attribution_range_selftest_errors()` は実 Check の範囲・列・誤帰属を検査する。
+
 1. `LICENSES/ACD-1.0.txt` から条項本文を切り出す。**境界は行頭 2 空白**で決まる（本文は 7 空白
    の字下げなので、折り返し行が `8.3 rejects…` で始まっても条項見出しには見えない）。
    **初版はこれを取り違えて §8.3 の本文を §8.4 の途中から取り、正しい引用を「実在しない」と

@@ -42,6 +42,7 @@ Check 489 は `attribution_range_selftest_errors()` で実 Check 470 の範囲�
 
 Check 489 は引用 drift 2 道具の実 CLI を 18 対照で検査する。submission gate の実 main も合成の通過・停止条件を用いた 10 対照で検査し、不正な引数では origin・gate の判定を始めないことを確かめる。引数なし・比較元だけ・同じ版同士・help を保持し、余分な引数や不正な版指定から測定結果を作らないことを確かめる。
 Check 489 は読み合わせ表と移行下書きの実 CLI へ 20 文を渡す 39 対照も実行する。OSD の対応行・ACD へ移った主語・単語の中の MIT と、実際の外国ライセンスの参照を区別し、一時 file だけで書換えを確かめる。
+
 - monolith が `_ctx = SimpleNamespace(...)` を組み、**元の実行位置（Check 344 の後・348 の前）**で `checks_ci_verify.run(_ctx)` を呼ぶ（順序保存・連続ブロックゆえ reorder なし）。
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
