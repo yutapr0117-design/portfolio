@@ -25,8 +25,6 @@ canonical-ref: LICENSES/AS-OF.md (外部事実と検証日) / LICENSES/ACD-OSI-B
 **`against.md` #82 と同じ形（「それについての文書」は持っていたが「文書」は持っていなかった）。**
 2026-09-13 に全文を取得して閉じた。**予告された更新は、この時点でまだ行われていない。**
 
-9月13日の保存先は /codeofconduct で、メーリングリスト専用の /code-of-conduct は9月15日に別途保存された。9月の投稿規則を論じるときは後者の本文も用いる。9月13日版で語が見つからないという事実だけでは、別ページの文言は確定しない。 [保存資料の該当箇所](../../../../LICENSES/rounds/2026-09-13-osi-code-of-conduct-pre-update-snapshot.txt#L1-L8)・[9月15日に保存した規則との照合](../../../../LICENSES/rounds/2026-09-15-osi-mailing-list-code-of-conduct-snapshot.txt#L5-L18)。
-
 ## How
 
 HTML から script/style を除去し、block タグを改行にして text 化した。
