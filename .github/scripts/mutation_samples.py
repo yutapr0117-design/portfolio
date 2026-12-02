@@ -593,6 +593,13 @@ _MUTATIONS_TAIL.append({
     "replace": "| `0BSD` | `0f4015683803` |",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 507: frontmatter の日付の行だけの塊で古い日付の側を採る —— 載せ直しで写しの docs の last-updated が戻り、Check 461b が古い文書に見せる (2026-12-02・統合の依頼の対照)",
+    "file": ROOT / ".github" / "scripts" / "safe_merge.py",
+    "find": "    return ours if mo.group(2) >= mt.group(2) else theirs",
+    "replace": "    return ours if mo.group(2) <= mt.group(2) else theirs",
+    "check": CHECK,
+})
 
 _MUTATIONS_TAIL.append({
     "name": "Check 489: 法令の条番号 (EPTL §11-3.1) を ACD の条の範囲として読む形へ戻す —— 3.1 を ACD の §3.1 の引用に数え、11 → 3.1 を展開できない範囲として測定の道具を止める (2026-12-02・#6613 が main で RED)",

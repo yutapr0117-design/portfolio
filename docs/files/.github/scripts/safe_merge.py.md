@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/safe_merge.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: CLAUDE.md §5 (AI2AI handoff-first commit/PR discipline・rebase merge) / .github/scripts/check_repository_consistency.py (重ねた形で回す検査)
 ---
 
@@ -46,6 +46,7 @@ python3 .github/scripts/safe_merge.py 3060 --dry-run  # 確かめるだけ
 ```
 
 ## Constraints
+- file の頭（40 行以内）の `last-updated:` の 1 行と空行だけの衝突の塊は、新しい日付の側を採る（同じなら main 側・`date_line_only`・2026-12-02・統合の依頼: 列の STOP の半分以上がこの型だった）。Check 507 が 4 例で、mutation 1 本が「古い側を採る」退行で守る。
 
 - **`--reland` で新しい PR を出したら終了コードは 3**（最後の行 `RELANDED <旧> <新>`）。新しい PR は列に入っていないので、列を回す人が末尾に足す（2026-11-29・#4348 の載せ直しの #4360 が列から落ちた）。
 - 回すのは consistency だけで、verify の全段（lint・e2e）は回さない。並行の merge で壊れるのは、数と参照の照合だからである。e2e は PR の CI が見る。
