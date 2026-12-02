@@ -310,8 +310,25 @@ def run(ctx):
             _tool_missing94.append(f"{_label}: missing")
             continue
         _src = _p.read_text(encoding="utf-8")
-        if "update_webp_xmp_dates" not in _src or "update_mp3_metadata_date" not in _src:
-            _tool_missing94.append(f"{_label}: missing date sync responsibility")
+        # 名前の文字列が在るかでなく、自己検査でない関数の中で両 helper を「呼んでいる」か (2026-12-02・ec91d6):
+        #   #6018 が B2 tool の自己検査 (_self_test) に `from _lib_io import update_mp3_metadata_date` を足したので、本処理から
+        #   MP3 の日付同期の呼び出しを外す mutation が文字列の照合では黙り、別の Check だけが拾った (MISATTR)。
+        import ast as _ast94
+        try:
+            _tree94 = _ast94.parse(_src)
+        except SyntaxError:
+            _tool_missing94.append(f"{_label}: cannot parse")
+            continue
+        _called94 = set()
+        for _fn94 in _ast94.walk(_tree94):
+            if isinstance(_fn94, (_ast94.FunctionDef, _ast94.AsyncFunctionDef)) and not re.search(r"self_?test", _fn94.name):
+                for _c94 in _ast94.walk(_fn94):
+                    if isinstance(_c94, _ast94.Call):
+                        _f94 = _c94.func
+                        _called94.add(_f94.id if isinstance(_f94, _ast94.Name) else getattr(_f94, "attr", ""))
+        _miss94 = [h for h in ("update_webp_xmp_dates", "update_mp3_metadata_date") if h not in _called94]
+        if _miss94:
+            _tool_missing94.append(f"{_label}: does not call {', '.join(_miss94)} outside its self-test")
     check(
         not _tool_missing94,
         "Check 94: B1/B2 tools (update_aio_digests / update_binary_aio_organization) both reference date sync helpers",
