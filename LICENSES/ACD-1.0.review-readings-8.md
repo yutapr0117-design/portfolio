@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-8.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-7.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -99,3 +99,20 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** OSI が提出の前の法的レビューを要件にしていること。ACD の §5.1・§11.1 の形が審査で有利に働くこと。
 
 **反映**: B1（Piana 氏 2026-11-30「提出の前に FOSS ライセンスの専門家の法的レビューを」「法的に健全に使える状態のライセンスだけを受け入れる」—— 個人の資格・勧めの形・受け入れの条件は本文の状態 —— ドシエ役へ）/ §5.1・§11.1（名前の制限をライセンスの条件にせず許諾に含まないと言う形を理事が勧めた —— 本文役へ・1.5 で動かす理由は無い）/ errata なし。
+
+## 1.516 短い提出に対する 2007 年の 2 つの返答 ——「テストに合わせて書くな・ライセンスは利用者を得るために書く」（Nelson 氏）と「単純すぎて無価値になりうる・作品に含まれる他の知財は」（Rosen 氏）（B2・B3・B10・2026-12-02）
+
+**方法**: 機械層の census の件名の MIME 復号の直し（PR 5141 を含む束）で、"Æsthetic Permissive License - For Approval"（`license-review` 2007-12）の会話の始まりが 12-28 から 12-19 に動き、候補の上で未読に戻る。この会話は 2026-11-12 に読了し、`against.md` #249・#10・#6 へ運んでいた（`READ-THREADS-LOG-2026-11-15.md`）。読み直すと、その時に運ばなかった 2 通が在った。どちらも rounds/ に無改変で置いた。提出は 5 行未満の寛容型で、提出者は *"Is under five non-blank lines of text"* を新しいライセンスの理由に挙げていた。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| [*"Do not "teach to the test".  Write the license that accomplishes the"*](rounds/2007-12-license-review-aesthetic-permissive-nelson-teach-to-the-test-observed.txt#L30-L30) *"goal you have in mind."* … *"You write a license to"* *"get users.  Worry about THAT and OSD compliance later."*（直前に *"Looking at other licenses and copying them is a REALLY BAD practice."*） | Russ Nelson 氏 2007-12-20（`license-review`・提出者が「承認済みの短い 5 本に合わせた版に替えると承認の見込みが上がるか」と尋ねたことへの返答・2007-12 の役は確かめていない —— 2008-05 の通を `review-precedents.md` は委員長として引く） | 両側。承認されそうな形に合わせて書くより、目的を果たす本文を書けという勧めは、ACD が既存の文を写さず効果から起草したことと同じ向き。同時に「ライセンスは利用者を得るために書く」は、利用者が作者の 1 リポジトリだけという ACD の弱点（B2・against #4）に向く |
+| [*"What about all the other IP rights that might be embodied in a work?"*](rounds/2007-12-license-review-aesthetic-permissive-rosen-too-simple-observed.txt#L27-L27) / [*"A license can be so simple as to be worthless."*](rounds/2007-12-license-review-aesthetic-permissive-rosen-too-simple-observed.txt#L29-L29) | Lawrence Rosen 氏 2007-12-28（`license-review`・同じ提出へ・役は確かめていない） | 有利な向き（B3・B10）。短さそのものは価値ではなく、無保証の文の主語・「instrument」の語・保存の場所・著作権以外の知財を問うた。ACD-1.4 の長さの多くは、この問いに答える条（§7 のデータベース権・§8 の特許・§12 の人格権・§13 / §14 の主語と範囲）にある |
+
+**ACD への当て。** (1) **B3（長さ）**: B3 は「長い」を不利として持つ。Rosen 氏の文は逆側の材料で、短い本文が何を答えないかを並べる —— ただし ACD が長すぎないことを示すものではなく、条ごとの必要は別に示す（`against.md` #6 に 2026-11-12 に運んだ「曖昧でないライセンスは決めた行数には収まらない」の文と同じ会話）。(2) **B10（gap）**: 「他の知財は」は、著作権だけを扱う短い献呈と ACD の差（特許・データベース権・人格権）を、審査する側が自分で問うた記録である。(3) **B2（採用）**: Nelson 氏の「利用者を得るために書く・OSD の適合は後」は、採用の見込みを先に問う向きで、ACD に不利に働く。2007 年の 1 人の文で、いまの公表基準（`review-rules.md` の 8 基準）は採用を承認の要件にしていない。
+
+**逆側。** (1) どちらも 2007 年の個人の文で、委員会や理事会の決定ではない。Æsthetic は承認されていない（取り下げか止まったかはこの 2 通では分からない）。(2) Rosen 氏の問いは 5 行未満の本文へのもので、ACD の長さを支持した文ではない。(3) Nelson 氏の「OSD の適合は後」は提出者への励ましで、審査の基準を述べたものではない。
+
+**この節が establish しないこと。** 長いライセンスが審査で有利なこと。採用が承認の要件であること。
+
+**反映**: B3（Rosen 氏 2007-12-28「単純すぎて無価値になりうる」・短さを価値としない逆側の材料・ドシエ役へ）/ B10（同「作品に含まれる他の知財は」—— 著作権だけの短い献呈との差を審査する側が問うた記録・ドシエ役へ）/ B2（Nelson 氏 2007-12-20「ライセンスは利用者を得るために書く」・不利・against #4 の補い・ドシエ役へ）/ errata なし。
