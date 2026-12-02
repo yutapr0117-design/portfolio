@@ -125,6 +125,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-30 | 一次資料（ドイツ法令公式頁の検索索引） | 映画に関わる権利の法定撤回の除外と撮影開始前の限定（UrhG88・89・90） | `2026-11-30-de-film-recall-scope-snapshot.txt` |
 | 2026-11-30 | 英国公式法令（現行条文・短い逐語片と明示した要約） | UCTA Part I の法域・知財契約の関連部分の除外・消費者契約と通知の別経路。ACD の分類や効力は結論しない。 | `2026-11-30-uk-ucta-ip-contract-scope-snapshot.txt` |
 | 2026-11-30 | フランス破毀院・Legifrance | **観測（破毀院05-15.472の氏名省略の判断。公式索引の判決全文から短い逐語と明示した要約。直接openは取得不可）** | `2026-11-30-fr-cass-05-15472-name-omission-snapshot.txt` |
+| 2026-11-30 | OLRC・米国法典 | **観測（米国・財団財産の所在地）** §541(a)(1) の財産上の利益と例外。短い逐語片と明示した要約。 | `2026-11-30-us-541-estate-location-snapshot.txt` |
 | 2026-12-01 | EUR-Lex・European Commission | **観測（CRA 規則 2024/2847 の対象主体・保守・報告・適用時期。別の AI（ChatGPT）が公式本文の検索索引と欧州委員会の説明を読んだと書く逐語の片で、バイト単位の写しではない）** | `2026-12-01-eu-cra-support-and-reporting-snapshot.txt` |
 | 2026-11-29 | 判決（ドイツ連邦通常裁判所）の転載 | **観測（BGH I ZR 179/22 の Leitsatz と Rn. 22・37 の逐語の片・WebFetch・バイト単位の写しではない・Betriebs-Berater の転載）** | `2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt` |
 | 2026-11-29 | 英国 控訴院 | **観測（Collier v P & MJ Wright [2007] EWCA Civ 1329・Find Case Law の判決の頁を WebFetch で全文を 2 度に分けて読んだ逐語の片で、バイト単位の写しではない）** | `2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt` |
