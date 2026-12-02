@@ -20,14 +20,14 @@
     "spdx-xml": "python3 .github/scripts/generate_spdx_license_xml.py"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
-    "@playwright/test": "1.64.1",
-    "axe-core": "4.14.0",
+    "@playwright/test": "1.65.1",
+    "axe-core": "4.14.1",
     "eslint": "^10.13.0",
     "globals": "^17.13.0",
     "http-server": "14.1.1",
-    "stylelint": "17.16.0"
+    "stylelint": "18.1.0"
   },
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"
