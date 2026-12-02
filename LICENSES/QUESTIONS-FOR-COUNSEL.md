@@ -329,6 +329,8 @@ would change whether a later version ties the term of §4.1 and §8.1 to the lif
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
+For a concrete claim, identify the act covered by [§8.1](ACD-1.4.txt#L388-L395) or [§8.4](ACD-1.4.txt#L411-L425), the act-specific limit in [§8.3](ACD-1.4.txt#L407-L409), and who owns or controls the claim under [§8.5](ACD-1.4.txt#L427-L433).
+
 **The clauses.** In ACD-1.3, §8.1 licenses *"every patent claim owned or controlled by the Dedicator, now or
 in future"* infringed by making, using, selling or importing the Work or a derivative, *"where the
 infringement is caused by subject matter contained in the Work as made available"*. §8.4 licenses
