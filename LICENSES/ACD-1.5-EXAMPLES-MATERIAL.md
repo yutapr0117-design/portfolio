@@ -65,4 +65,10 @@ Two plausible readings give different permissions to a recipient using an output
 
 Texts compared: [1.4 §15.1](ACD-1.4.txt#L296) · 1.5 draft §9.1.
 
+### A forwarded notice in a dependency inventory
+
+An inventory reproduces the dependency’s ACD notice alongside unrelated entries. Under 1.4, look for the Dedicator’s act of application and the material identified. Draft §10.2 expressly distinguishes recording or passing on a notice from acting to apply it. Preserve the inventory entry and the upstream notice when checking whether anyone actually applied ACD to another component.
+
+Texts compared: [1.4 §16.2](ACD-1.4.txt#L648) · 1.5 draft §10.2.
+
 ## 定義の範囲（scope review・#6770〜#6779）
