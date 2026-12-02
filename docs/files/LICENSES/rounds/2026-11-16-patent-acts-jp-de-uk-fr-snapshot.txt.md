@@ -15,6 +15,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 1.4 草案の試作 T94（§8.1・§8.4 の行為の列挙）を、4 法域が特許の及ぶ行為として挙げる語に当てるため（問い 2 (g)）。
 
+L613-3 の b) は方法の使用・その使用の申出を扱い、c) は方法によって直接得られた製品の輸出その他の行為を挙げる。ACD §8.1 の輸出の設例では、方法を実施したのか、その方法で得た製品を輸出したのかを示して請求項と照合できる。 [保存資料の該当箇所](../../../../LICENSES/rounds/2026-11-16-patent-acts-jp-de-uk-fr-snapshot.txt#L48-L56)・[ACD-1.4 §8.1](../../../../LICENSES/ACD-1.4.txt#L388)。
+
 ## How
 
 同じ物を製造・輸入する事例で、各国の法令がどの行為を捉えるかを先に比較する。次に、その行為で侵害される請求項を Dedicator が許諾できるか、§2.3(a)・(b) のどちらが届くかを調べる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-patent-acts-jp-de-uk-fr-snapshot.txt#L18-L47)。草案で対照する箇所は [1.5草案 §1.7](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L92-L96) ／ [1.5草案 §2.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L150-L168)。 [発行元の資料](https://www.gesetze-im-internet.de/patg/__9.html)。
