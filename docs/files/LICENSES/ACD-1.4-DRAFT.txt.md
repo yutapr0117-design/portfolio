@@ -17,7 +17,7 @@ canonical-ref: LICENSES/ACD-1.4-CHANGELIST.md / LICENSES/ACD-1.3.txt (直前の�
 
 ## How
 
-1.4 の逐語照合には `ACD-1.4.txt` を使う。当時の差分を確認するには [1.4 の変更記録](../../../LICENSES/ACD-1.4-CHANGELIST.md) の末尾にある凍結時の草案ヘッダを読む。
+1.4 の逐語照合には `ACD-1.4.txt` を使う。当時の差分を確認するには [1.4 の変更記録](../../../LICENSES/ACD-1.4-CHANGELIST.md) の付録（確定時点の草案ヘッダ・逐語）を読む。
 
 ## Constraints
 
