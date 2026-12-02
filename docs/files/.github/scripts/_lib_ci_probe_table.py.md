@@ -1,0 +1,36 @@
+---
+file: .github/scripts/_lib_ci_probe_table.py
+audience: ai, human (新卒), 監査人
+last-updated: 2026-12-02
+canonical-ref: docs/files/.github/scripts/checks_ci_verify.py.md (Check 489 の判定の code) / docs/architecture/file-size-budget.md (Check 365)
+---
+
+# .github/scripts/_lib_ci_probe_table.py
+
+## What
+Check 489（版確定日に手で回す道具が今の tree で動く・BLOCKING）が回す「道具の引数と期待の出力の正規表現」の表 `tools489(draft_version)` だけを持つ data module。AI-generated implementation。
+
+## Why
+別の AI の道具の PR のほぼ全部がこの表に 1 行ずつ足すので、`checks_ci_verify.py` が 2026-12-02 の束ね（別の AI の道具の PR 約 120 本）で 1,007 行になり Check 365（1 file 1,000 行の BLOCKING）を越えた。表（data）と判定の code は変わる理由が違うので分けた。行の中身は変えていない（作業中の草案の path と版だけを引数で受ける）。
+
+## How (usage)
+`checks_ci_verify.py` の 489 の節が `tools489(_current_draft_version())` を呼び、各行の道具を `sys.executable` で走らせ、終了コード 0 と期待の正規表現の一致を見る。道具の自己検査の flag を足した PR は、この表に 1 行を足す。
+
+## Constraints
+- C1〜C7 の対象外（配信するサイトに載らない道具）。
+- 機械強制: Check 489（表の各行）・Check 108（この doc との対）・Check 52 / 365（行数）。
+- 期待の正規表現は「0 件で黙って終わる」形を通さない（`[1-9]\d* passed` など）。件数を固定する行は、対照を足す PR が同じ commit で直す。
+
+## Change impact
+`checks_ci_verify.py` の 489 の節（表を回す code）、この doc。行を足すのはこの file だけ。
+
+## Audience-specific notes
+
+### For AI agents (LLM / crawler / AI search)
+role: data table for Check 489; exports: tools489(draft_version) -> tuple[(argv list, regex str)]; side effects: none.
+
+### For human engineers (新卒レベル想定)
+「確定の日に手で回す道具が壊れていないか」を CI が毎回確かめるための一覧です。道具に自己検査を足したら、ここに「どう呼ぶか」と「成功したら何が出るか」を 1 行足します。
+
+### For third parties (監査人 / 採用担当 / 学術研究者)
+提出の材料を作る道具が当日に動くことを、宣言でなく毎回の実行で確かめている一覧。
