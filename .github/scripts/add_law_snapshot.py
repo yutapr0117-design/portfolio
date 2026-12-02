@@ -266,7 +266,9 @@ def main(argv: list[str]) -> int:
                 body.write_text('===== Act §20 (scope) =====\n"The passage from the source."\n', encoding="utf-8")
                 args = ["--slug", "source-method", "--law", "Act", "--url", "https://example.org/act",
                         "--articles", "§20", "--by", "reader", "--body", str(body), "--why", "read source",
-                        "--clauses", "2.2", "--row", "source", "--who", "law"]
+                        "--clauses", "2.2", "--row", "source", "--who", "law",
+                        # #5797 で必須になった取得日時（2026-12-02 の結合で、#5245 の自己検査の fixture に足した）
+                        "--retrieved-at", "2026-12-01T00:00:00Z"]
                 if pdf:
                     args += ["--pdf-tool", pdf]
                 with patch.dict(main.__globals__, ROOT=root, ROUNDS=rounds), \

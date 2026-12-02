@@ -306,15 +306,6 @@ def source_url_self_test():
     return 0
 
 
-if __name__ == "__main__":
-    import argparse
-
-    parser = argparse.ArgumentParser(description="Check 506 HTTP(S) source location controls")
-    parser.add_argument("--self-test-source-urls", action="store_true", required=True)
-    parser.parse_args()
-    raise SystemExit(source_url_self_test())
-
-
 def self_test():
     """実際の506を一時文書に当てる。合成した事件名は法的資料として扱わない。"""
     from pathlib import Path
@@ -381,6 +372,9 @@ if __name__ == "__main__":
     import sys
     if "-h" in sys.argv or "--help" in sys.argv:
         print(__doc__)
+    elif sys.argv[1:] == ["--self-test-source-urls"]:
+        # 2 本の PR がそれぞれ __main__ を足していた（2026-12-02 の結合で 1 つへ・Check 456 は後ろの def を NameError と見る）
+        raise SystemExit(source_url_self_test())
     elif sys.argv[1:] == ["--self-test"]:
         count, failed = self_test()
         for name in failed:
