@@ -2,7 +2,7 @@
 file: LICENSES/rounds/2022-04-license-review-open-logistics-license-observed-10of15.txt
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-09-27
-canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.against.md #254
+canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.against-2.md #254
 ---
 
 # LICENSES/rounds/2022-04-license-review-open-logistics-license-observed-10of15.txt
@@ -35,7 +35,7 @@ existing FOSS licenses**"*（#255）。
 - **分割は Check 365（1,000 行）のため**で、切り方は**行境界**。
   **15 部を順に結合すれば元の連続に byte 単位で戻る**（生成時に検証済み）。
 - **束ね方は件名**（v1.1 / v1.2 / v1.3 を通して束ねてある）。
-- **ここに分析を書かない**（規約 2）。読みは `ACD-1.0.review-precedents.md` §1.116 へ。
+- **ここに分析を書かない**（規約 2）。読みは [ACD-1.0.review-outcomes.md §1.116](../../../../LICENSES/ACD-1.0.review-outcomes.md#L145) へ。
 
 ## Change impact
 
