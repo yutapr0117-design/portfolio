@@ -53,4 +53,10 @@ A hosted service charges for computation and also offers a copy of the Work. Sec
 
 Texts compared: [1.4 §5.2](ACD-1.4.txt#L280) · 1.5 draft §5.5.
 
+### Loss allegedly caused by use of a Result
+
+A customer alleges loss from using a model output. Section 14.1 of 1.4 frames the exclusion around the Dedication or use of the Work; examine the claimed connection and §14.2’s exceptions. Draft §8.2 expressly includes use of any Result. Keep the asserted cause of loss and the applicable mandatory liability rules visible when comparing the texts.
+
+Texts compared: [1.4 §14.1](ACD-1.4.txt#L585) · 1.5 draft §8.2.
+
 ## 定義の範囲（scope review・#6770〜#6779）
