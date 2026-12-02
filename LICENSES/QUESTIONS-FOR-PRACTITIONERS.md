@@ -7,15 +7,7 @@ canonical-ref: LICENSES/ACD-1.5-DRAFT.txt (the successor draft) / LICENSES/ACD-1
 
 # Questions for machine-learning practitioners
 
-**The review record asks for this reader by name.** When the OSI reviewed the first licence
-written for models, a board member wrote: *"while I am an AI/ML user I am not an AI/ML system
-developer, and we probably need some feedback from someone with that expertise"*, and asked for
-*"someone who works in-depth on building AI systems to comment on the following clauses to see if
-they are likely to be sufficiently clear and effective"* (Josh Berkus, `license-review`,
-2025-02-25, on ModelGo). ACD has more clauses of that kind than ModelGo did, and no practitioner
-has read them. Our own reading of them (`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.13, five roles from
-ML practice) was done by the same AI model that drafted them, which is not the review that was
-asked for.
+In the [ModelGo review](rounds/2025-02-license-review-modelgo-berkus-practitioner-review-observed.txt#L19-L45), Josh Berkus identified himself as a software developer and AI/ML user. He asked an AI/ML system developer to assess two definitions in that submission, *Complementary Materials* and *Derivative Materials*. ACD poses its own questions about training, outputs and downstream processing. The five practitioner roles in `ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.13 were simulated by the model that drafted ACD. An independent practitioner's assessment of those questions is still sought.
 
 This page lists five questions, each answerable on its own, about whether the words match what
 practitioners actually do. It does not ask whether ACD is a good licence, or whether it conforms
