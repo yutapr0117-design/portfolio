@@ -120,3 +120,9 @@ Texts compared: [1.4 §1.4](ACD-1.4.txt#L84) · 1.5 draft §1.3.
 A project archive contains program files and the ACD licence itself. In 1.4 the final document provision identifies which rules govern the licence text and distinguishes them from terms of the Work. The draft also excludes the Dedication text in the definition of Work. Changing a program file and distributing an edited licence file therefore call for separate readings.
 
 Texts compared: [1.4 §16.6](ACD-1.4.txt#L696) · 1.5 draft §1.2.
+
+### A contractor runs a customer’s automated pipeline
+
+A customer commissions an automated pipeline operated by a contractor. Identify the operator and the principal before asking who receives a permission. Both definitions expressly address these roles. The draft uses “person” and defines it to include an entity in §1.12; 1.4 explicitly uses “person or entity” in its automation sentence. A change in terminology alone is insufficient evidence that companies lost access.
+
+Texts compared: [1.4 §1.6](ACD-1.4.txt#L102) · 1.5 draft §1.4.
