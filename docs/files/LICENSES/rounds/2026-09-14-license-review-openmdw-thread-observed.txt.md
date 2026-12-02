@@ -2,7 +2,7 @@
 file: LICENSES/rounds/2026-09-14-license-review-openmdw-thread-observed.txt
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-09-15
-canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.review-corpus.md §1.82 / LICENSES/ACD-1.0.against.md #146 / LICENSES/ACD-1.0.comparison.md §1
+canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.review-outcomes.md §1.88 / LICENSES/ACD-1.0.against.md #146 / LICENSES/ACD-1.0.comparison.md §1
 ---
 
 # LICENSES/rounds/2026-09-14-license-review-openmdw-thread-observed.txt
@@ -27,9 +27,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 **#84（「0BSD が在るのに、なぜもう一つ PD 等価を出すのか」）への我々の答えの前提を変えるから。**
 
 その答えは `comparison.md` §1 にあり、*「この類型に 1 件足す費用が低い」* と述べていた。
-**費用が低いことと、取り返しがつかないことは両立する。** de-listing の手続きが無く、
-作る議論が「当面は何もしない」に落ち着いており、**しかも委員会が最近 全件を見直して
-一部に不満が残っているなら、もう一つ足すことに慎重になる理由は増える。**
+2026年9月の両氏の発言は、OSI による de-listing の手続が当時存在せず、作る議論も当面動かさないというものだった。[審査記録 §1.88](../../../../LICENSES/ACD-1.0.review-outcomes.md#L28-L60) はこの2通に基づく。管理者自身が申し出た voluntary retirement という別の経路が記録されており、[反対論 #146 の訂正](../../../../LICENSES/ACD-1.0.against.md#L410) は「どんな形でも取り消せない」という一般化を限定している。
 
 **同じ 2 文には有利な読みもある**: **承認済みリストには、専門家が首をかしげる起草の
 ライセンスが実在する** ——そう述べているのは**承認する側の人間**であり、我々の推論ではない。
