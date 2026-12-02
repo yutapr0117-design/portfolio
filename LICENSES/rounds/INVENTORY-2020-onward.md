@@ -118,6 +118,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-30 | Justice Laws・カナダ著作権法 | **観測（カナダ・私的複製の課金の支払者）** ss. 81–82 の負担者と例外への参照。短い逐語片と明示した要約。 | `2026-11-30-ca-private-copying-levy-payer-snapshot.txt` |
 | 2026-11-30 | Cour de cassation・Légifrance（検索索引） | **観測（仏法・贈与方式）** 2007-02-20 破毀院判決の931条例外。既存の953/955条写しと合わせて撤回事由と方式を区別。 | `2026-11-30-fr-indirect-gift-931-exception-snapshot.txt` |
 | 2026-11-30 | 一次資料（OLRC の合衆国法典） | §203 の反対合意と他法上の権利への不影響（jurisdictions / against の過剰断定を修正） | `2026-11-30-us-section203-boundaries-snapshot.txt` |
+| 2026-11-30 | 一次資料（米国法典 OLRC） | VARA の放棄の署名書面と作品・用途の具体的特定（17 USC 106A(e)(1)） | `2026-11-30-us-vara-formality-scope-snapshot.txt` |
 | 2026-12-01 | EUR-Lex・European Commission | **観測（CRA 規則 2024/2847 の対象主体・保守・報告・適用時期。別の AI（ChatGPT）が公式本文の検索索引と欧州委員会の説明を読んだと書く逐語の片で、バイト単位の写しではない）** | `2026-12-01-eu-cra-support-and-reporting-snapshot.txt` |
 | 2026-11-29 | 判決（ドイツ連邦通常裁判所）の転載 | **観測（BGH I ZR 179/22 の Leitsatz と Rn. 22・37 の逐語の片・WebFetch・バイト単位の写しではない・Betriebs-Berater の転載）** | `2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt` |
 | 2026-11-29 | 英国 控訴院 | **観測（Collier v P & MJ Wright [2007] EWCA Civ 1329・Find Case Law の判決の頁を WebFetch で全文を 2 度に分けて読んだ逐語の片で、バイト単位の写しではない）** | `2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt` |

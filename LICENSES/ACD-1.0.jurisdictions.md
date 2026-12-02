@@ -404,12 +404,13 @@ Tom Callaway 氏（当時 Fedora の法務窓口）は、Red Hat Legal との検
 > may be waived"* から引いており、下の結論が依拠する当の句を落としていた）
 
 **無署名の LICENSE file を公開するだけでは、著作者が署名した書面という要件を満たさない。**
-ただし、ACD を適用するすべての場合に署名書面が無いと決めることはできない（2026-11-30 訂正）。
+ただし、ACD を適用するすべての場合に署名書面が無いと決めることはできない（2026-11-30 に PR 5366 が訂正）。
 `ADOPTING.md` が案内する任意の署名通知などが添えられる場合は、その書面も含めて要件を検討する。
 **署名があっても、著作物とその用途を具体的に特定する要件は別に残る。** §12.1 の一般的な文と
 個別の通知でその要件を満たすか、git の署名が著作者による当該書面への署名になるかは確認していない。
-原典の要件は `rounds/2026-11-30-us-vara-formality-scope-snapshot.txt`、適用手順と留保は
-`ADOPTING.md` の署名の節にある。
+原典の要件は、我々の写し `rounds/2026-11-16-us-ucc-vara-and-eu-trademark-snapshot.txt` の [5]（同じ 2 文）と、
+別の AI（legal-review・PR 5366 の作者）が OLRC の頁を読んで置いた `rounds/2026-11-30-us-vara-formality-scope-snapshot.txt`
+（バイト単位の写しではない）。適用手順と留保は `ADOPTING.md` の署名の節にある。
 
 **それは設計どおりである** ——§12.2 が *"Where the law of a jurisdiction provides that Moral Rights
 are personal to the author, **inalienable**, or incapable of waiver, Section 12.1 does not apply …
