@@ -54,7 +54,12 @@ def pin_candidate_inputs(licenses, hashes):
                           "## Why\n\n提出の日に、候補を作った入力と現在のcacheが同じかを確かめる。\n\n"
                           "## How\n\ncacheを更新したらthreads --pinを実行し、候補分冊・この記録・mirrorを一緒に保存する。\n\n"
                           "## Constraints\n\n取得元の真正性や読了を証明しない。手でhashを合わせずcensusを実行する。\n\n"
-                          "## Change impact\n\n未読数と読了記録は別であり、この記録を更新しても読了にはならない。\n", encoding="utf-8")
+                          "## Change impact\n\n未読数と読了記録は別であり、この記録を更新しても読了にはならない。\n"
+                          # Check 98 は mirror に Audience-specific notes の節を求める (2026-12-02 の初回の --pin で欠けて RED になった)
+                          "\n## Audience-specific notes\n\n### For AI agents\n\nrole: data record (JSON) written by "
+                          "census_decision_statements.py threads --pin; read by gate_6c. Do not edit by hand.\n\n"
+                          "### For human engineers\n\n写しを取り直したら threads --pin を回し直し、候補分冊・この記録・mirror を一緒に commit する。\n\n"
+                          "### For third parties\n\n提出の門の「未読 0」が古い写しの一覧で満たされないことを照らすための記録。\n", encoding="utf-8")
     print(f"候補の取得入力 {len(hashes)} file: {target} とそのmirrorを候補分冊と一緒に保存する")
     return archive_input_digest(hashes)
 
