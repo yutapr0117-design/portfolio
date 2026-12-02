@@ -326,12 +326,33 @@ with no limit to uses after the Dedication is applied. Can a claim that has alre
 
 (o) Sublicensing from a non-exclusive grant in Germany (added 2026-12-01). Section 4.1 calls the licence both *non-exclusive* and *sublicensable*. UrhG section 35(1), discussed with sections 31 and 34 in the LAW companion, addresses further grants by the holder of an exclusive right. Does §4.1 separately authorize a non-exclusive recipient to grant rights on the Dedicator's behalf or through another valid mechanism? How does that authority differ from each downstream recipient's direct grant under §4.6, especially if a purported sublicense has different terms?
 
+(p) A gift in France needs an accepting donee, and a gift defective in form cannot be cured by
+confirmation (added 2026-12-02). Article 894 of the civil code defines a gift between living persons as an
+act by which the donor strips himself, presently and irrevocably, of the thing given, in favour of a donee
+*"qui l'accepte"*; article 932 adds that such a gift *"n'engagera le donateur, et ne produira aucun effet,
+que du jour qu'elle aura été acceptée en termes exprès"* — it does not bind the donor, and produces no
+effect, until it has been expressly accepted (articles 893 and 894 read 2026-12-02 at
+https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006136539, the page marked *"Version en vigueur au 10
+janvier 2026"*; articles 931, 931-1 and 932 read the same day at
+https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070721/LEGISCTA000006150545/2025-04-05, marked
+*"Version en vigueur au 05 avril 2025"*). The Dedication runs the other way: a recipient need not know of or
+accept it (§2.3; 1.5 draft §4.2). We ask, first, whether that want of an accepting donee is itself a reason
+the gift analysis cannot reach the licence and covenant layers. We do not ask it of the surrender in §2.1,
+which has no donee at all; whether the absence of acceptance, or the absence of a donee, is the right way to
+cut that layer off from a gift is left open here. And article 931-1 provides that a gift with a defect of
+form *"ne peut faire l'objet d'une confirmation. Elle doit être refaite en la forme légale"*, the only
+opening being confirmation or voluntary performance by the donor's heirs after his death, which waives
+their objections. We ask that the covenant in the 1.5 draft §5.3 — not to plead a want of form or of
+consideration — not be read as a cure of that kind: it binds the Dedicator's own pleading, and is not a
+re-making in legal form.
+
 **An answer would change** whether the text keeps three footings (register B4) and how §4.4 says
 "independent". An answer to (b) or (h) would change what the dossier says rather than the text: no
 wording contracts out of a statute that forbids it. An answer to (i) would change whether §2.5 needs
 anything beyond §4.1 and §5, or whether the dossier must say that it has no answer. An answer to (j) would change whether
 the guidance for adopters should suggest a signed statement, which nothing in the text asks for. An answer to (k)
-would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open. An answer to (n) would change whether the guidance for adopters ("What you cannot get back") can say more than "take advice", and whether trial T174 (a time limit, after the gate reading) is needed at all. An answer to (o) would change whether the dossier can treat German sublicensing authority as established, and how it explains that authority alongside the direct downstream grant.
+would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open. An answer to (n) would change whether the guidance for adopters ("What you cannot get back") can say more than "take advice", and whether trial T174 (a time limit, after the gate reading) is needed at all. An answer to (o) would change whether the dossier can treat German sublicensing authority as established, and how it explains that authority alongside the direct downstream grant. An answer to (p) would change whether the dossier can say the French gift formality cannot reach a grant
+that nobody has to accept, or must leave that open as well.
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
