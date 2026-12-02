@@ -187,4 +187,10 @@ The Dedicator’s portal requires an account to download a copy and purports to 
 
 ACD-1.4: [§2.3](ACD-1.4.txt#L149) · [§5.2](ACD-1.4.txt#L280) · [§10.1](ACD-1.4.txt#L471).
 
+### A portrait contains the Dedicator and a bystander
+
+A photographer applies ACD to a self-portrait that also shows another identifiable person. Compare a claim based on the photographer’s own likeness with a claim by the bystander. Section 5.2(d) is a promise about the Dedicator’s own conduct, with an exception for false representation. Section 11.4 excludes a grant of privacy or publicity rights. Identify the claimant as well as the proposed use before relying on the promise.
+
+ACD-1.4: [§5.2](ACD-1.4.txt#L280) · [§11.3](ACD-1.4.txt#L511) · [§11.4](ACD-1.4.txt#L519).
+
 ## 4. The text posted for discussion (ACD-1.0) and ACD-1.4
