@@ -18,6 +18,8 @@ the clause, what it is meant to do, our own reading, and why we doubt that readi
 Open Source Definition conformance, which is OSI's question rather than a lawyer's. It is not a
 summary of the dossier. Any one question can be answered without reading the others.
 
+**Preparing selected questions.** `python3 .github/scripts/prepare_counsel_packet.py --question 3 --output /tmp/acd-counsel.md` assembles whole questions with these common disclosures, referenced law-side sections, the answer instructions and the fixed licence from one commit. Repeat `--question` for several questions. It preserves the wording and expands local Markdown links to that commit; it neither contacts counsel nor records a review. Uncommitted edits are excluded; the source commit and hashes are included.
+
 **Which text.** Clause numbers are those of **ACD-1.4** (`ACD-1.4.txt`, fixed on 2026-11-23, 80 clauses), which is the version this repository applies. ACD-1.2 and ACD-1.3 use the same numbers. **ACD-1.0, the version posted to license-discuss, numbers some clauses
 differently** (the definitions were reordered and Section 15 shifted); use the 1.0 → 1.4 concordance in [the frozen target’s changelist](ACD-1.4-CHANGELIST.md) when reporting an issue against 1.4.
 

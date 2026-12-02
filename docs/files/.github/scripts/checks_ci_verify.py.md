@@ -153,6 +153,8 @@ Check 489 は `_lib_errata_closure.py --self-test` を実行し、終了コー�
 - Check 489 は `_selftest_ledger_revision.py` で、台帳の正式な本文セルを根拠欄の履歴言及で置き換えないことを、一時 Git の実 CLI で対照する。hash の部分一致・壊れた引用符・複数の本文セルも拒否する。
 - Check 489 は `_selftest_sheet_outputs.py` で、読み合わせ表の複数入力が同じ出力名へ潰れる場合の事前停止と、正常な再生成・参照0行への更新を一時ファイルの実入口で照合する。
 
+- Check 489 は `_selftest_counsel_packet.py` の33条件で、質問の選択・必要な法側節・版と凍結hash・同一commit・既存出力の保護を実CLIで確認する。正式な回答や読了を生成しない。
+
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
