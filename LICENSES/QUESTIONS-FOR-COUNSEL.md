@@ -137,7 +137,11 @@ with the estoppel, to the extent the law of the jurisdiction gives that principl
 reliance, is the open part there. Ordinary publication does not establish that ACD has been executed as a deed in England and Wales.
 Section 1(2) of the Law of Property (Miscellaneous Provisions) Act 1989 requires clear intent on the face
 of the instrument and valid execution; subsection (3) specifies the individual signing, witnessing and
-delivery requirements (`rounds/2026-11-19-uk-lpmpa-1989-s1-deeds-snapshot.txt`). Subsection (2)(a)
+delivery requirements (`rounds/2026-11-19-uk-lpmpa-1989-s1-deeds-snapshot.txt`:
+*"makes it clear on its face that it is intended to be a deed"*, *"(b)it is validly executed as a deed by that person"*, and for an
+individual *"(i)by him in the presence of a witness who attests the signature"* and *"(b)it is delivered as a deed"*).
+Our earlier reading, kept: a published dedication is neither, so a gratuitous promise in it is enforced there, if at
+all, as a contract where the recipient gives something in return, or through the estoppel above. Subsection (2)(a)
 does not limit the expression of that intent to the word "deed" in the title. We have no evidence that
 the repository's publication alone satisfies these requirements. That does not establish that an
 adopter could never execute an appropriate instrument as a deed. What additional instrument or formalities
