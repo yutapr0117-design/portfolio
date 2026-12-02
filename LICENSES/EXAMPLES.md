@@ -205,4 +205,10 @@ An author publishes an illustrated guide under ACD and releases a sequel separat
 
 ACD-1.4: [§1.3](ACD-1.4.txt#L79) · [§12.2](ACD-1.4.txt#L538) · [§12.3](ACD-1.4.txt#L548).
 
+### A computational use absent from the list of examples
+
+A researcher automatically converts an ACD text corpus into phonetic transcriptions for search. The named examples in §1.7 do not mention that exact transformation. Start with the definition’s general category of automated processing, then apply the treatment of illustrative lists in §15.5. Check separately whose rights are involved under §6.1; classifying a process does not establish ownership of its inputs.
+
+ACD-1.4: [§1.7](ACD-1.4.txt#L109) · [§6.1](ACD-1.4.txt#L333) · [§15.5](ACD-1.4.txt#L622).
+
 ## 4. The text posted for discussion (ACD-1.0) and ACD-1.4
