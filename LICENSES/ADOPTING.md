@@ -129,10 +129,11 @@ narrow band where those assumptions fail together.
    repository, not a marker buried in one file of a large codebase. If you dedicate only one file or a
    marked portion, Section 16.2 of ACD-1.4 lets the notice identify that narrower material; keep a root index pointing to
    it so a buyer still sees it. In the United Kingdom a licence
-   binds a later owner except a purchaser in good faith for value without notice of it (CDPA 1988
-   s.90(4)), and a buyer who never saw the notice is the case the statute leaves to the law; whether a
-   buyer who skipped the ordinary inquiries is fixed with constructive notice turns on gross negligence,
-   which no copyright case we have read decides ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 1(l)).
+   binds a later owner except a purchaser in good faith for value without notice of it, or a person
+   deriving title from such a purchaser (CDPA 1988 s.90(4)), and a buyer who never saw the notice is
+   the case the statute leaves to the law; whether a buyer who skipped the ordinary inquiries is fixed
+   with constructive notice turns, in the land cases, on gross negligence — a test not verified for
+   copyright, which no copyright case we have read decides ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 1(l)).
 4. **Mark anything the Dedication does not cover.** If your work includes material under other
    terms, mark it in a form that travels with the work (§2.6 asks this of a Dedicator for material a contributor said, when submitting it, is not under the Dedication, or that §1.9 excludes; doing the same for any other material is good practice), so that a person or a
    program can tell what is excluded. The text names no standard; forms that say *which* material

@@ -192,8 +192,10 @@ A right of use may be asserted against a person who later acquires the copyright
 under Article 63. Whether it is one is the question of §1 above.
 In the United Kingdom, CDPA section 90(4) normally binds successors to a copyright owner's licence,
 but excepts a good-faith purchaser for value without actual or constructive notice, and a person deriving
-title from such a purchaser (`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`,
-rechecked against the official provision on 2026-11-30). Publishing the Dedication alone does not decide
+title from such a purchaser (`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`, items 15 to 17:
+*"except a purchaser in good faith for valuable consideration and without notice (actual or constructive) of the licence"*
+*"or a person deriving title from such a purchaser"*; another AI, the author of PR 5035, writes that it rechecked
+the official page on 2026-11-30, a page we have not read). Publishing the Dedication alone does not decide
 notice, and not seeing it alone does not decide the exception. The notice standard and its proof for
 software copyright remain the questions in 1(l); §2.8's limit leaves them to the law. For patents in Germany the statute
 answers outright: PatG section 15(3), *"Ein Rechtsübergang oder die Erteilung einer Lizenz berührt nicht
