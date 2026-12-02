@@ -49,6 +49,10 @@ extract and have not checked those pages ourselves. The questions about ACD's pa
 
 **A separate Scots-law route (added 2026-12-01).** In [Carlyle v Royal Bank of Scotland [2015] UKSC 13](https://supremecourt.uk/uploads/uksc_2013_0227_judgment_3ecda3a783.pdf), [33]–[36], the Supreme Court distinguished a Scots unilateral promise from the English consideration analysis. The official passages and the writing rules were checked on 2026-12-01 and are recorded in `ACD-1.0.jurisdictions.md` §7e. Neither the business exception nor the statutory protection against withdrawal for a writing defect establishes the validity of an ACD public notice without examining its facts.
 
+**France: the duration premise in question 1(k) (added 2026-12-01).** [Code civil articles 1210–1212](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070721/LEGISCTA000006150252/2026-05-17) were read in the official consolidated section (displayed version 2026-05-17; these articles effective since 2016-10-01). Article 1210 prohibits perpetual commitments and permits ending them on the conditions for an indefinite contract. Article 1211 requires the agreed notice period or, absent one, reasonable notice. Article 1212 separately requires performance of a fixed-term contract until its end. Thus the statutory premise concerns classification and termination, not automatic nullity of every grant described as perpetual.
+
+[Com., 21 September 2022, no.20-16.994](https://www.legifrance.gouv.fr/juri/id/JURITEXT000046330470), [1]–[6], was also read in the official judgment on 2026-12-01. In a shareholders' pact dispute concerning an agreement predating the reform, the court rejected nullity as the sanction for a perpetual commitment and stated the notice-based termination rule. This is not a public copyright or patent licence decision. Whether ACD's grants are contractual and fall within the relevant duration category, and how a term linked to the rights would be classified, remain question 1(k); the Italian law premise is still separate.
+
 ## Question 2: the law side
 
 **A Japanese decision on the gap §8.6 fills (added 2026-11-20).** The IP High Court (4 October 2023,
