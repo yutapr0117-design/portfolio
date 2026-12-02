@@ -874,8 +874,9 @@ reach only the recipient guilty of the ingratitude, not other recipients, and en
 in court is not in itself a serious wrong (`jurisdictions.md` §§3–4). In Japan, civil code article 550 lets
 either party cancel a gift not made in writing, *"ただし、履行の終わった部分については、この限りでない。"*
 (except for the part already performed;
-`rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt`); whether a published text
-applied to a Work is a writing remains a question. Delivery of a copy and performance of a grant
+`rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt`); our reading is that a published text
+applied to a Work is a writing and that a copy already received is a part performed, but we have not
+read a case on a public licence. Whether a published text applied to a Work is a writing remains a question. Delivery of a copy and performance of a grant
 of intellectual-property rights are distinct: receipt of a copy alone does not establish performance
 of every licence, particularly a grant reaching patent rights acquired later. We have not read a
 case applying the completed-performance exception to this public licence. Article 550 does not say what form the writing takes, and we have not read

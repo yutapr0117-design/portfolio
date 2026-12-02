@@ -23,7 +23,10 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   formality (a 2007 Cour de cassation decision that another AI read through a search index; we have
   not read it); whether ACD is such a gift is unverified (§4 of the same file). Japan
   lets a gift not made in writing be cancelled except for what has already been delivered; we read the
-  published text as a writing ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Either
+  published text as a writing ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Whether
+  a public ACD notice is that writing, and which rights have been granted through completed
+  performance (in particular a licence of patent claims acquired later, §8.1), remain unsettled;
+  receipt of a copy alone does not answer those questions. Either
   way it reaches that recipient only, and no lawyer has checked how it applies here.
 - **You give up credit.** Nobody has to keep your name or any notice (§10.2). You may ask for credit, but a request creates no obligation (Section 10.3 of ACD-1.4; earlier versions say the same under another number); §11.3 leaves a false claim of authorship or endorsement outside the Dedication’s reach.
 - **You may also give up claims for uses that happened before you applied it.** §3.2 makes the surrender in §3.1, and any waiver under §3.3, for the full term, and has it include
