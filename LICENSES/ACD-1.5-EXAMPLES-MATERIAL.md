@@ -47,4 +47,10 @@ An employee sends a patch on behalf of an employer. In 1.4, identify who makes t
 
 Texts compared: [1.4 §2.6](ACD-1.4.txt#L168) · 1.5 draft §10.4.
 
+### A hosted service supplies a downloadable copy
+
+A hosted service charges for computation and also offers a copy of the Work. Section 5.2(b) of 1.4 distinguishes an agreed service payment from payment for permission to use the Work. Draft §§5.5–5.6 expressly address service terms and copies supplied by the service. Identify whether the disputed restriction governs the hosted operation or what the customer may do with a delivered copy.
+
+Texts compared: [1.4 §5.2](ACD-1.4.txt#L280) · 1.5 draft §5.5.
+
 ## 定義の範囲（scope review・#6770〜#6779）
