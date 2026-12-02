@@ -155,8 +155,10 @@ def run(ctx):
     else:
         if num(m.group(1)) != len(rr):
             bad.append(f"(g) submission.md の分冊の数: 申告 {m.group(1)} / 実測 {len(rr)}")
+        # 分冊の名は "ACD-1.0.review-responses" の後ろ全部 (2026-12-02: 最後のハイフンの後ろだけを取ると
+        # `-clauses-2` を `-2` と読み、名指していても「名指さない」と出した)
         unnamed = [p.name for p in rr if p.name != "ACD-1.0.review-responses.md"
-                   and f"`-{p.stem.rsplit('-', 1)[-1]}`" not in m.group(2)]
+                   and f"`{p.stem[len('ACD-1.0.review-responses'):]}`" not in m.group(2)]
         if unnamed:
             bad.append(f"(g) submission.md が名指さない分冊: {unnamed}")
 
