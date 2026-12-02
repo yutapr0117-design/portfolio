@@ -78,3 +78,9 @@ Texts compared: [1.4 §16.2](ACD-1.4.txt#L648) · 1.5 draft §10.2.
 An actor reads text written by someone else. Identify whether the disputed interest belongs to the writer as author, the actor as performer, or the producer of the recording. The 1.4 Moral Rights definition names authors; its Covered Rights definition separately lists rights in performances. The draft expressly names performers in Moral Rights. Classification and the local effect of a waiver remain separate inquiries.
 
 Texts compared: [1.4 §1.2](ACD-1.4.txt#L72) · 1.5 draft §1.5.
+
+### A utility model asserted against a device
+
+A manufacturer receives a demand based on a utility model rather than a conventional patent. The draft interpretation rule expressly includes utility models within “patent”. The corresponding 1.4 interpretation rule contains no such equation. In a 1.4 review, identify the instrument and jurisdiction before assuming the patent grant reaches it; in the draft, still check ownership, control and the particular act.
+
+Texts compared: [1.4 §15.5](ACD-1.4.txt#L622) · 1.5 draft §1.12.
