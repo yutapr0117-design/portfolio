@@ -84,3 +84,9 @@ Texts compared: [1.4 §1.2](ACD-1.4.txt#L72) · 1.5 draft §1.5.
 A manufacturer receives a demand based on a utility model rather than a conventional patent. The draft interpretation rule expressly includes utility models within “patent”. The corresponding 1.4 interpretation rule contains no such equation. In a 1.4 review, identify the instrument and jurisdiction before assuming the patent grant reaches it; in the draft, still check ownership, control and the particular act.
 
 Texts compared: [1.4 §15.5](ACD-1.4.txt#L622) · 1.5 draft §1.12.
+
+### A compiler produces an executable
+
+A compiler processes ACD source automatically. The draft expressly treats object code compiled from the Work as a copy, outside the definition of Result. Use the Work permissions when assessing redistribution of that executable. Version 1.4 instead expressly permits distribution in object form in §4.2; its Computational Use definition is not the draft’s copy exclusion.
+
+Texts compared: [1.4 §1.7](ACD-1.4.txt#L109) · 1.5 draft §1.8.
