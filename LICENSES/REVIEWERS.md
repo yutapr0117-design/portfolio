@@ -49,12 +49,13 @@ decide what is worth translating, and gives you the commands to check the claims
   require assessment. Sections 4.1–4.3 provide broad permissions. Each published
   criterion is addressed below.
 - **The gap it claims, in one sentence.** **No OSI-approved instrument grants all three of these
-  at once**: (i) an express patent licence covering computational use and resulting models and outputs where the infringing feature results at least in part from the Work’s content, within the Dedicator’s owned or controlled claims (§§8.4–8.5); (ii) **no condition on You in respect of the Work when acting as a recipient** (§10.1 preserves commitments made as a Dedicator); and (iii) a grant that expressly reaches
+  at once**: (i) a **patent licence reaching models and outputs whose feature comes from the Work** (§8.4); (ii) **no condition on you as a recipient** (§10.1); and (iii) a grant that expressly reaches
   **non-copyright rights in data** — the EU sui generis database right and its own verbs,
   *extraction* and *re-utilisation*.
   **(i) and (ii) differ in effect; (iii) differs in what is stated, not in what an
   unrestricted permission may already reach.**
-- **Comparison corpus.** The census recorded on 2026-09-19 (§1.97) selected **141 SPDX entries marked OSI-approved and non-deprecated. The project classified three as imposing no condition on the licensee** —
+- **Measured over the whole approved list.** Of the **141 licences
+  SPDX marked OSI-approved, non-deprecated on 2026-09-19, exactly three impose no condition on the licensee** —
   **0BSD, MIT-0 and the Unlicense** — and **none of those three contains the word** *patent*. Seven extend a patent grant beyond the work itself, and **all seven carry a condition**
   ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.97, §1.133).
 - **What this does not claim:** that existing licences forbid training. MIT's *"deal in the
@@ -70,7 +71,7 @@ decide what is worth translating, and gives you the commands to check the claims
   member has held, with other faults, against another licence. None is repaired here. The first two are not published
   criteria: the chair called legal review *"not a blocker"*, and a Committee rationale (2020) calls
   non-use *"not a basis for rejection that the OSI has applied in the past"*.
-- **Anyone can adopt it for material in which they hold or may hold rights of their own** (§16.3). The licence text needs no editing. If a contributor includes someone else’s code, the contributor’s notice cannot convey that other person’s rights (§2.7).
+- **Anyone can adopt it** for material they hold rights in (§16.3); it names no project and needs no editing.
 - **If you read one more thing**, read [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md).
 
 ## The new language, next to the nearest approved text
@@ -406,15 +407,20 @@ curl -s https://yutapr0117-design.github.io/portfolio/LICENSES/FROZEN.md \
 ```
 
 ```sh
-# Count lines matching the listed names or HTTP(S) URL prefixes in the file.
-# Expected output: 0 (grep exits 1 for zero matches). Other names require inspection.
+# Counts lines matching the listed names or HTTP(S) URL prefixes only; other
+# names need inspection (grep exits 1 when nothing matches).
+# None of the listed names or URL prefixes appears in the licence body  → expect 0
 grep -icE "yokoi|portfolio|github|https?://" LICENSES/ACD-1.4.txt
 
-# Inspect the matching line: expect the Full text field inside §16.1's sample notice.
-# This locates the listed placeholder patterns; review the match in context.
+# Placeholders: only §16.1's notice template, which the adopter fills in
+# their own notice — the licence text itself needs no editing            → expect 1
+grep -cE "<[^>]+>|\[year\]|\[name\]|YYYY" LICENSES/ACD-1.4.txt
+# To see that line (the Full text field of §16.1's sample notice):
 grep -nE "<[^>]+>|\[year\]|\[name\]|YYYY" LICENSES/ACD-1.4.txt
 
-# Expect the sequence 1 through 16; duplicates or skipped numbers fail the check.
+# Section count                                                       → expect 16
+grep -cE "^[0-9]+\. [A-Z]" LICENSES/ACD-1.4.txt
+# The headings must run 1 through 16 in order (awk exits 1 on a duplicate or gap):
 awk '/^[0-9]+\. [A-Z]/ { print $1; if ($1 != ++n ".") bad=1 } END { exit (bad || n != 16) }' LICENSES/ACD-1.4.txt
 
 # Verify that the text you are reading is the text that is pinned      → 12× OK
