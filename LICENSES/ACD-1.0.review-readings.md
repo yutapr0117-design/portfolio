@@ -285,8 +285,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 
 **2026-11-12 の追記 —— 同じ年の 10 月、click-wrap の議論（2002）。** `rounds/2002-10-license-discuss-click-wrap-observed.txt`（3 通・スレッドは全 11 通）。Rod Dixon 氏（署名に J.D., LL.M.）は、同意を形づくる手順はライセンスを出す側の利益だと書き、*"many on this list seem to have no aversion to the warranty disclaimer, which, if enforceable in a particular state, is not exactly user-friendly."* と続けた。同じスレッドの最後で同氏は *"If there were no clickwrap or if you lived in Russ' world, you might have a better argument challenging the license (browser-wrap) on the basis that there is no manifestation of mutual assent."* と書いた。**不利な面**: 同意を求めない形（ACD の §2.3）は、相互の同意の表示が無いことを理由に条項を争われる余地を残す —— #321 の向きを、法律家の肩書きを持つ人が述べた記録である。**逆側**: Nelson 氏は同じ日に *"I guess I just can't believe that so many sober people take click-wrap so seriously."* と click-wrap の効き目そのものを疑い、OSD 10 は後に特定の技術やインターフェースへの依存を禁じた。**2026-11-30 訂正**: 同意の手順一般を禁じたわけではない（公式本文・注釈と承認済み OSL-3.0 / AFL-3.0 §9 は [FAQ A24](FAQ.md)）。受諾を ACD の許諾の要件として足すことは §2.3 と異なるが、それだけで OSD 10 に反するとはいえない。
 
-**この節が establish しないこと。** 2002 年の個人の発言と承認の窓口の報告で、法律家の判断ではない（Nelson 氏は「法学者から聞いた」と書いている）。保証の否認が契約なしに効くかは法域の問いで、この節は決めない。
-**2026-11-12 の追記 —— 同じ 10 月、Nelson 氏が OSD に「使用と改変を制限しない」を足そうとした（2002）。** "a proposed change to the OSD"（`license-discuss` 2002-10〜11・74 通・`rounds/2002-10-license-discuss-proposed-osd-change-use-and-click-wrap-observed.txt` に 11 通）。Russell Nelson 氏（承認の窓口）は、次の木曜の理事会に 1 つの条を出すと書いた —— *"A license may not restrict use or modification of a lawfully obtained copy of a work."* 議論はすぐ、クリックラップ（受け入れの手順）と、契約が無くても免責が効くかへ移った。
+**この節が establish しないこと。** 2002 年の個人の発言と承認の窓口の報告で、法律家の判断ではない（Nelson 氏は「法学者から聞いた」と書いている）。保証の否認が契約なしに効くかは法域の問いで、この節は決めない。 **2026-11-12 の追記 —— 同じ 10 月、Nelson 氏が OSD に「使用と改変を制限しない」を足そうとした（2002）。** "a proposed change to the OSD"（`license-discuss` 2002-10〜11・74 通・`rounds/2002-10-license-discuss-proposed-osd-change-use-and-click-wrap-observed.txt` に 11 通）。Russell Nelson 氏（承認の窓口）は、次の木曜の理事会に 1 つの条を出すと書いた —— *"A license may not restrict use or modification of a lawfully obtained copy of a work."* 議論はすぐ、クリックラップ（受け入れの手順）と、契約が無くても免責が効くかへ移った。
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
@@ -980,9 +979,7 @@ Project Tick General Public License の `license-review` 側の会話（v1 の�
 
 **読み。** 2024 年の Perens 氏は、承認の過程で採用の見込みと共同体の利益を考えるべきだと書いた。ACD への当てはめも、少ない使用と見込む利益を説明する問いとして扱う。一人の評価を、承認後の長期の採用実績を測った結果や ACD の予測にはしない。
 
-**逆側。** [2023 年の提出文](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2024-January/005454.html) は path-scurry と jackspeak の使用と、利用側の方針に OSI 承認が必要だったことを挙げている（保存済みの `rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` にも在る）。少数だという評価と、採用が無いという事実は別であり、承認前の使用と承認後の普及も分ける。
-
-同じ提出文は平易な文、特許許諾、通知違反の是正規定を比較の理由にしている。Perens 氏の評から「BSD・MIT と同じ効果を別の語で書いただけ」とは判断できない。ACD の gap（B10）も、Blue Oak を効果の差が無い例として除外するのでなく、許諾と条件の具体的な比較で示す。
+**逆側。** [2023 年の提出文](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2024-January/005454.html) は path-scurry と jackspeak の使用と、利用側の方針に OSI 承認が必要だったことを挙げている（保存済みの `rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` にも在る）。少数だという評価と、採用が無いという事実は別であり、承認前の使用と承認後の普及も分ける。 同じ提出文は平易な文、特許許諾、通知違反の是正規定を比較の理由にしている。Perens 氏の評から「BSD・MIT と同じ効果を別の語で書いただけ」とは判断できない。ACD の gap（B10）も、Blue Oak を効果の差が無い例として除外するのでなく、許諾と条件の具体的な比較で示す。
 
 **この節が establish しないこと。** Blue Oak の実際の採用の数は測っていない。Perens 氏の文は 1 人の参加者のもので、委員会の基準ではない。
 
