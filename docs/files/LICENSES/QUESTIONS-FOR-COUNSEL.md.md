@@ -40,6 +40,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 問 1(j) の米国特許の対抗規則は 35 U.S.C. §261 の有償取得・無通知・記録期限を一緒に読む。
 非独占の公衆向け許諾が同条の対象かという未解決の問いを、単なる未記録の効果と混ぜない。
 
+問い 1(i) は、Scotland では独立した promise の成立・宛先・方式を別途尋ねる。English contract law の結論をそのまま適用しない（2026-12-01）。
+
 ## Constraints
 
 - 2026-12-01: 複数の Dedicator の独立（§1.4）と、一人が Dedicator / You を兼ねる場面（§§10.1・15.1）を区別する。前者だけで後者の解釈を一意とせず、問 5 の役と約束の問いへ結ぶ。
