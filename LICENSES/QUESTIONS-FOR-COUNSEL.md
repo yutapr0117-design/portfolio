@@ -283,12 +283,29 @@ limit" no delimitation at all?
 (n) Claims for earlier uses (added 2026-11-30; errata E96). §3.2 makes the surrender include *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*,
 with no limit to uses after the Dedication is applied. Can a claim that has already arisen against an earlier infringer be given up this way, or is it a right separate from the copyright that a surrender does not reach?
 
+(o) Additional remuneration in France (added 2026-12-01). CPI article L131-5 (text read on Légifrance on
+2026-12-01, LEGIARTI000043499624) gives an author two routes to more money, and each is stated for an
+assignment (*cession*): part I is a revision of the price where the author has suffered a *lésion* of more
+than seven twelfths, and *"Cette demande ne peut être formée que dans le cas où l'œuvre a été cédée
+moyennant une rémunération forfaitaire"* (only where the work was assigned for a lump-sum remuneration);
+part II is a right to *"une rémunération supplémentaire"* where *"la rémunération proportionnelle
+initialement prévue dans le contrat d'exploitation"* (the proportional remuneration initially provided
+for in the exploitation contract) turns out to be excessively low against the assignee's later revenues.
+Part IV adds: *"Les dispositions du présent article ne sont pas applicables aux auteurs de logiciels."*
+A gratuitous licence to the public has no lump-sum remuneration and no proportional remuneration
+initially provided for, and the software part of the Work is outside the article by part IV; but the
+article speaks throughout of a *cession* and a *cessionnaire*, and ACD's main form in France would be a
+licence, and we have found no decision or official commentary applying L131-5 to a gratuitous licence to
+the public. Is our reading right that neither part reaches such a licence — and if a French court instead
+treated the Dedication as a *cession à titre gratuit*, would the absence of any remuneration at all take
+it outside parts I and II, or inside them?
+
 **An answer would change** whether the text keeps three footings (register B4) and how §4.4 says
 "independent". An answer to (b) or (h) would change what the dossier says rather than the text: no
 wording contracts out of a statute that forbids it. An answer to (i) would change whether §2.5 needs
 anything beyond §4.1 and §5, or whether the dossier must say that it has no answer. An answer to (j) would change whether
 the guidance for adopters should suggest a signed statement, which nothing in the text asks for. An answer to (k)
-would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open. An answer to (n) would change whether the guidance for adopters ("What you cannot get back") can say more than "take advice", and whether trial T174 (a time limit, after the gate reading) is needed at all.
+would change whether a later version ties the term of §4.1 and §8.1 to the life of the rights it can name. An answer to (l) would change whether the guidance for adopters should say where to put the notice, and whether §5 is any protection at all against a later transferee. An answer to (m) would change whether the dossier can say the §4.1 licence meets the French formality, or must leave it open. An answer to (n) would change whether the guidance for adopters ("What you cannot get back") can say more than "take advice", and whether trial T174 (a time limit, after the gate reading) is needed at all. An answer to (o) would change whether the dossier can say that no French additional-remuneration claim reaches a gratuitous public licence, or must leave the *cession* / licence point open.
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
