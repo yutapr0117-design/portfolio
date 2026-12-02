@@ -179,7 +179,13 @@ def synthetic(script: Path, case: str) -> dict:
 def live_cases(script: Path, repo: Path) -> list[dict]:
     """Expected hashes/ranges are independently read from the published base, not from the consumer."""
     licenses = repo / "LICENSES"
-    tracked = [licenses / "FROZEN.md", licenses / "ACD-1.5-DRAFT.txt"]
+    # 作業中の草案は名で固定しない (2026-12-02・ec91d6): 確定の予行で 1.5 が凍結されると ACD-1.5-DRAFT.txt は区切り線の無い
+    #   pointer になり、下の split(SEP) が IndexError で Check 489 を止めた。先頭行が凍結を名乗らない草案を 1 つ選ぶ
+    drafts = [p for p in sorted(licenses.glob("ACD-*-DRAFT.txt"))
+              if b"HAS BEEN FROZEN" not in p.read_bytes().split(b"\n", 1)[0]]
+    assert len(drafts) == 1, f"working draft is not unique: {[p.name for p in drafts]}"
+    working = drafts[0]
+    tracked = [licenses / "FROZEN.md", *sorted(licenses.glob("ACD-*-DRAFT.txt"))]
     tracked += sorted(p for p in licenses.iterdir() if p.name.endswith((".txt", ".machine.json", ".spdx.xml"))
                       and p.name.startswith("ACD-") and "-DRAFT" not in p.name)
     before = {str(p): sha(p.read_bytes()) for p in tracked}
@@ -206,8 +212,9 @@ def live_cases(script: Path, repo: Path) -> list[dict]:
                     f"ACD-{v}", form, expected_sha, first_line)
                 assert source.read_bytes() == data
                 rows.append({"case": f"public-{v}-{form}", "returncode": 0, "status": "match", "unchanged": True})
-        draft = (licenses / "ACD-1.5-DRAFT.txt").read_bytes()
-        for label, data in (("full", draft), ("body", draft.split(SEP, 1)[1])):
+        draft = working.read_bytes()
+        forms = [("full", draft)] + ([("body", draft.split(SEP, 1)[1])] if SEP in draft else [])
+        for label, data in forms:
             source.write_bytes(data)
             result, report = invoke(script, repo, source)
             assert result.returncode == 1 and report["status"] == "no-match", report
