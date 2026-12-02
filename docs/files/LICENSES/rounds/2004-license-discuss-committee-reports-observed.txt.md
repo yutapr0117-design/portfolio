@@ -13,7 +13,9 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 ## Why
 
-決める側が承認・不承認の理由を書いた文書で、似たライセンスの扱い（「改善でない」・「望めば承認する」）と、使う人への引用の要求を使用の制限として退けた理由が、ACD の B10（必要性）と帰属を求めない設計に当たる。読みは `ACD-1.0.board-decisions.md` 8.11 節。
+委員会が理事会への勧告の理由を書いた文書で、似たライセンスの扱い（「改善でない」・「望めば承認する」）と、使う人への引用の要求を使用の制限として退けた理由が、ACD の B10（必要性）と帰属を求めない設計に当たる。読みは `ACD-1.0.board-decisions.md` 8.11 節。
+
+該当する段は改善の乏しさと増殖への懸念を述べ、提出者が強く望む場合の扱いを示す。これを理事会の確定した承認件数に足すと、勧告と決定を混同する。ACDの既存ライセンスとの差を評価する際は、何を改善とみなしたかの記録として引ける。 [発言の該当箇所](../../../../LICENSES/rounds/2004-license-discuss-committee-reports-observed.txt#L169-L184)・[反対論の記録 #314](../../../../LICENSES/ACD-1.0.against-2.md#L109)。
 
 ## How
 
@@ -25,7 +27,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 ## Change impact
 
-`ACD-1.0.board-decisions.md` 8.11 節と `ACD-1.0.against.md` #314 の追記がこのファイルを引く。消すと引用の照合（`verify_dossier_quotations.py --rounds`）がその引用を確かめられなくなる。
+`ACD-1.0.board-decisions.md` 8.11 節と `ACD-1.0.against-2.md` #314 の追記がこのファイルを引く。消すと引用の照合（`verify_dossier_quotations.py --rounds`）がその引用を確かめられなくなる。
 
 ## Audience-specific notes
 
