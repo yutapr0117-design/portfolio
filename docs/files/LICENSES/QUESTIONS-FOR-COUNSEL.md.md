@@ -25,7 +25,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 
 問い 4 の Contribution の引用には §2.6、問い 5 の `treats as wrongful` の引用には §5.1 を同じ段落で添える。見出しや前の段落から切り出しても根拠の条が分かる。
 
-`prepare_counsel_packet.py --question N` は、共通の対象版/起草開示、選んだ問いの全文、参照された法側節、How to answer、凍結本文を同一commitから抽出する。第5問→法側第2問の対応も保持する。相対リンクの宛先以外の文言を変えず、入力SHAを添える。作業中の編集は混ぜず、送信や法的レビュー完了の記録は作らない。
+`prepare_counsel_packet.py --question N` は、共通の対象版/起草開示、選んだ問いの全文、参照された法側節、How to answer、凍結本文を同一commitから抽出する。第5問→法側第2問の対応も保持する。相対リンクの宛先以外の文言を変えず、入力SHAを添える。作業中の編集は混ぜず、送信や法的レビュー完了の記録は作らない。使い方の例: `python3 .github/scripts/prepare_counsel_packet.py --question 3 --output /tmp/acd-counsel.md`（`--question` を繰り返すと複数の問い）。この案内は審査者・法律家が読む本体（`QUESTIONS-FOR-COUNSEL.md`）には置かない（2026-12-02・PR 6072 の直し —— 本体に `.github/scripts` への参照は無く、面の性格に合わない）。
 
 条番号は本体の「Which text」が示す **ACD-1.4（2026-11-23 確定）** による。1.2・1.3 は同じ番号を使うが、
 引用と問いの前提は 1.4 の本文に当てる。 第 4 問では、識別約束を最初に負う人、既存の義務・責任を承継する人、素材を受け取って配るだけの人を分ける。リストへ投稿された 1.0 は §1 と §15 以降の

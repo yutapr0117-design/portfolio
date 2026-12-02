@@ -471,6 +471,7 @@ def run(ctx):
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["find_quote_retractions.py", "--self-test-sources"], r"source-self-test: [1-9]\d* passed"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),
+        (["_selftest_counsel_packet.py"], r"counsel packet self-test: 33 / 33 passed"),
         (["census_license_review_archive.py", "--self-test-corpus"], r"self-test: [1-9]\d* passed"),
         (["find_quote_retractions.py", "--self-test-subject"], r"subject self-test: [1-9]\d* passed"),
         (["_selftest_cache_freshness.py"], r"cache-name self-test: 8 / 8 passed"),
