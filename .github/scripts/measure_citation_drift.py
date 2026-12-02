@@ -57,6 +57,8 @@ def cited_numbers(text: str, known_clauses: set[str] | None = None) -> set[str]:
     {'1.10'}
     >>> cited_numbers("See Section 6.4.")
     {'6.4'}
+    >>> cited_numbers("EPTL §11-3.1 and §11-3.2(a)(1) govern the estate.")
+    set()
     """
     numbers, unmeasured = internal_references(text, known_clauses)
     if unmeasured:
@@ -162,7 +164,19 @@ def main() -> int:
     cited: dict[str, set[str]] = collections.defaultdict(set)
     for f in FACES:
         t = (ROOT / "LICENSES" / f).read_text(encoding="utf-8")
-        for n in cited_numbers(t, set(a)):
+        try:
+            nums = cited_numbers(t, set(a))
+        except ValueError as exc:
+            # どの冊のどの行かを出す (2026-12-02・統合の観測: file が分からず探すのに 3 手かかった)
+            where = []
+            for i, line in enumerate(t.split("\n"), 1):
+                try:
+                    cited_numbers(line, set(a))
+                except ValueError:
+                    where.append(f"{f}:{i}")
+            print(f"ERROR: {exc} —— {', '.join(where) or f}", file=sys.stderr)
+            return 2
+        for n in nums:
             if n in a:
                 cited[n].add(f)
 
