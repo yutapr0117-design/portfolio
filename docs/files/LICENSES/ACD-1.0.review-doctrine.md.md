@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-doctrine.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-25
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (他の提出に何が起きたかの記録) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -27,6 +27,7 @@ canonical-ref: LICENSES/ACD-1.0.review-precedents.md (他の提出に何が起�
 
 ## Constraints
 
+- §1.114 の Cowan 氏2001年の逐語は原文の `statemen` を保持する。`[sic]` は引用者による注記であり、原文の語として追加したものではない（2026-12-01）。保存原文と、引用の意味に対する既存の判断は変更しない。
 - **「顛末」と「法理」は排他ではない。** §1.57（Unlicense への veto）のように、顛末でありながら
   その論拠が ACD の条文になっている節もある。**境界は読み手の用途で引いてあり、論理的な分類ではない。**
 - 逐語引用の出典は `rounds/` の無改変保存。**ここで引用を書き換えない。**
