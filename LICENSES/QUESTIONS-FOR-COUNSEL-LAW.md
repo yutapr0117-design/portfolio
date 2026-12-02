@@ -59,6 +59,30 @@ a reservation closes the exception route only, so where §4 and §6.1 operate as
 depend on whether a Reservation exists, and the question narrows to the case where a recipient relies on
 the exception alone, for example where the licence is held ineffective.
 
+**What Chapter 3 of the same Directive settles, and what it leaves open (added 2026-12-01).** Chapter 3 of
+Directive (EU) 2019/790 (fair remuneration in exploitation contracts; text read on EUR-Lex on 2026-12-01)
+is drawn around an author who licenses or transfers rights to a counterparty for remuneration, and most of
+it does not reach a licence given to the public for free. Article 18(1) applies only *"where authors and
+performers license or transfer their exclusive rights for the exploitation of their works"*; §4's licence
+is non-exclusive. Article 22(1) (revocation for lack of exploitation) applies only where the author *"has
+licensed or transferred his or her rights in a work or other protected subject matter on an exclusive
+basis"*, so it does not reach §4 either; recital 80 gives the same reason (the author *"cannot turn to
+another partner"*). Recital 82 states the premise directly: *"Nothing in this Directive should be
+interpreted as preventing holders of exclusive rights under Union copyright law from authorising the use
+of their works or other subject matter for free, including through non-exclusive free licences for the
+benefit of any users"*, and recital 74 says the need for exploitation information *"does not arise where
+... the author or performer has granted a licence to the general public without remuneration"*. What is
+not settled is Article 20: the contract-adjustment claim is not limited to exclusive grants — it lies
+against *"the party with whom they entered into a contract for the exploitation of their rights"* where
+*"the remuneration originally agreed turns out to be disproportionately low"* — and Article 23(1) makes
+any contractual provision that prevents compliance with Articles 19, 20 and 21 *"unenforceable in
+relation to authors and performers"*. ACD has no such party (§4.2 in the 1.5 draft: a recipient need not
+know of or accept the Dedication) and no remuneration originally agreed, and Article 23(2) takes authors
+of a computer program out of Articles 18 to 22 altogether; but we have found no decision or official
+commentary applying an Article 20-type claim, as implemented in a Member State, to a gratuitous licence
+to the public, so we do not say the point is decided. The German implementation is narrower still and is
+recorded in `ACD-1.0.review-responses-meta.md` at Q16 (UrhG sections 32(3) and 32a(3)).
+
 ## Question 7: the law side
 
 **What the law already settles in the European Union (added 2026-11-16; scope clarified 2026-11-30).**
