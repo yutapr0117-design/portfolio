@@ -52,7 +52,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) /
 **Section E below lists disclosures that section B does not contain.** They apply to whatever
 is posted, including the license-discuss thread that is already open.
 
-Anticipated objections and prepared answers (51 worked entries plus a table of 9 short answers, across five files) are in
+Anticipated objections and prepared answers (51 worked entries plus a table of 10 short answers, across five files) are in
 `LICENSES/ACD-1.0.review-responses.md` and its `-clauses` / `-clauses-2` / `-meta` / `-boilerplate` companions.
 
 A clause-by-clause reference covering **all 80 clauses of ACD-1.4** — what each one is for, and what
