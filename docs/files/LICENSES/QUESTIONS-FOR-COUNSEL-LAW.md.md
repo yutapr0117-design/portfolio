@@ -2,6 +2,8 @@
 file: LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-12-02
+
+last-updated: 2026-12-01
 canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 ---
 
@@ -22,6 +24,8 @@ canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 問い 1 の法の材料に、別の AI（PR 5952 の作者）が L131-6 の公式条文を全文読んだと書く記録を帰属の形で足した（我々は未読・写し無し・2026-12-01）。新技術に限る説明を避け、非独占の公衆向け許諾への適用は問い 1(m) に残す。
 
 問い 1 の法の材料に UrhG 31・34・35 条の対象を追加した（2026-12-01・別の AI＝PR 5960 の作者が公式サイトで読んだと書く記録を帰属の形で。我々は未読・写し無し）。35 条が独占的利用権を扱うことと、ACD の非独占の受け手への別の授権を区別し、その AI が取得できた範囲も記録する。
+
+問い 1 の法の材料に Scots law の独立した promise を加え、約因不要と方式不要を同じ意味にしない（2026-12-01）。
 
 ## Constraints
 

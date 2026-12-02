@@ -2,6 +2,8 @@
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
 last-updated: 2026-12-02
+
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -40,6 +42,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 §6 は EU CRA について、製品と商業的な供給の入口、FOSS のソース公開、メーカーと法的 steward の違い、2026 年の報告義務と 2027 年の原則適用を分けて記録する。ACD-1.4 §13.3 の保守義務不設定だけから、法定義務の不存在を結論しない。
 
 日本の職務著作の未取得だった判例について、最高裁平成15年4月11日の公式本文全4頁と事件詳細を照合した（2026-12-01）。雇用の名目でなく実態を見る基準を記録し、破棄差戻しの射程・プログラムへの適用・寄与提出の権限を別の問いとして残す。
+
+§7e は Carlyle [2015] UKSC 13 の判旨と 1995 年法の方式を分け、Scotland の公衆向け promise という経路の残る要件を問い 1(i) に接続する（2026-12-01）。
 
 ## Constraints
 

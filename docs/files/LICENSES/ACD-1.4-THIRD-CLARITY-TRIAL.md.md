@@ -2,6 +2,8 @@
 file: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-12-02
+
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md / LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4-CHANGELIST.md
 ---
 
@@ -38,6 +40,8 @@ T124 を米国の回避の授権へ対応させた過去の判断は保存し、
 §18.1 の仏 L131-6 は、予見できない形態と契約時に予定されなかった形態の二つを区別する。明示・利益参加の要件と、公衆向け許諾への未確認の適用を法律家への問い 1(m) に結ぶ（2026-12-01）。
 
 §18.1 のドイツ法の再許諾は、UrhG 35 条の独占的利用権という前提を明示し、非独占の §4.1 に直ちに当てはめない。未解決の授権と §4.6 の直接付与を問い 1(o) に接続する（2026-12-01）。
+
+§18.2 の第三者受益と約因の整理を英国全体へ広げず、Scotland の独立した promise の検討を法域別 §7e へ結ぶ（2026-12-01）。
 
 ## Constraints
 
