@@ -119,7 +119,7 @@ Older, or not from the lists, but each one goes to whether ACD can be approved.
 | **"Irrevocable" beside automatic termination** | Pamela Chestek, `license-review` 2026-01 (PUWL) | **§10.4** terminates nothing, and §4.1 is irrevocable and perpetual |
 | **Wording borrowed from existing licences** | Lukas Atkinson and McCoy Smith, on other submissions | No shared 8-word run with MIT, MIT-0, 0BSD, Apache-2.0, CC0 or the Unlicense (§4c gives the method and a control) |
 | **A model has no source code to open, so Freedoms 1 and 3 fail** | John Colagioia, `license-review` 2026-08-29 | ACD is not a model licence. Its subject is the Work, and §9.2 makes no representation that any right subsists in any part of the Work, and asserts no right in machine-generated material |
-| **Not open without the training data** (*"or any other license with similar flaws"*) | Preston Maness, same list 2026-09-08 | As above. ACD never claims that a given model is open |
+| **Not open without the training data** (*"or any other license with similar flaws"*) | Preston Maness, same list 2026-09-08 | ACD grants permissions; training-data availability requires separate evidence for each model |
 | **Duties to label or disclose outputs** (where AI-era submissions stopped on OSD 3, 7 and 10) | The AI-MIT, RAIL and FMLL threads | **§6.4**: *"Nothing in this Dedication requires You to license, disclose, or attribute any such thing"* (a model or an output); **§10.1** imposes no condition upon You in respect of the Work *(2026-11-29: matched to the ACD-1.4 text.)* |
 
 **The cost of no retaliation.** The row above records only the reviewers' concern. Retaliation clauses
