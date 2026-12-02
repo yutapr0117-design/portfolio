@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 reachable-via: QUESTIONS-FOR-COUNSEL.md
 canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md (the questions; this file holds law-side paragraphs moved out of it) / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.jurisdictions.md
 ---
@@ -111,3 +111,44 @@ their conditions remains unestablished. That AI (legal-review) writes that it re
 pp. 9–12, and §548(a)(1) on 2026-11-30; we have not, and its short extracts are in
 `rounds/2026-11-30-us-tempnology-rejection-avoidance-snapshot.txt`. These domestic questions remain
 alongside other jurisdictions' law and the Chapter 15 balancing in *Jaffé v. Samsung*.
+
+## Question 9: the law side
+
+*Moved unchanged from `QUESTIONS-FOR-COUNSEL.md` Question 9 on 2026-12-02, when that file passed 1,000 lines (Check 365). The question itself stays there.*
+
+For England, Wales and Northern Ireland, first determine whether the relevant liability falls
+within UCTA Part I. Section 1(3)'s business-liability requirement is not sufficient: section 1(2)
+subjects the contract operation of section 2 to Schedule 1, whose paragraph 1(c) excludes a contract
+so far as it concerns the creation, transfer or termination of specified intellectual-property rights
+or interests, including patents and copyright. Does ACD form such a contract, and which obligations
+or claims fall within that exclusion? Do other duties, tort claims or notices remain subject to
+section 2? Where that section applies, its first subsection bars exclusions or restrictions for
+death or personal injury from negligence, and its second imposes reasonableness for other loss.
+Section 2(4) separately removes consumer-contract terms and consumer notices and points to the
+Consumer Rights Act 2015 sections 62 and 65: [section 61](https://www.legislation.gov.uk/ukpga/2015/15/section/61)
+includes qualifying notices, [section 62](https://www.legislation.gov.uk/ukpga/2015/15/section/62) tests fairness, and
+[section 65](https://www.legislation.gov.uk/ukpga/2015/15/section/65) restricts negligence exclusions (PR 5161). A public
+notice can therefore require review even without deciding that the public grant forms a contract. Which route applies, and does §14.1 satisfy it?
+We have not resolved those questions or the Scottish provisions. The missing scope provisions
+are recorded in `rounds/2026-11-30-uk-ucta-ip-contract-scope-snapshot.txt`, read by another AI
+(ChatGPT-legal-review, the author of PR 5172) on the official site; we have not read Schedule 1; the earlier sections 1–2
+and consumer-rights snapshots remain supporting records.
+Our earlier reading, kept:
+In the United Kingdom the question narrows. Sections 2 to 7 of the Unfair Contract Terms Act 1977 apply
+*"only to business liability"* (section 1(3)), so a Dedicator who applies ACD outside a business is
+not reached by them. Where a business applies it, section 2(1) forbids excluding liability *"for death or
+personal injury resulting from negligence"*, which the T82 exception already leaves standing, and section
+2(2) lets other negligence be excluded only *"in so far as the term or notice satisfies the requirement of
+reasonableness"* (`rounds/2026-11-16-ucta-1977-s1-s2-legislation-gov-uk-snapshot.txt`). Whether §14.1 is
+reasonable for a gratuitous grant is the open part.
+
+In Japan the Consumer Contract Act reaches only a contract between a consumer and a business (Article
+2(3)), so an individual who applies ACD outside a business is not reached by it either. Where a business
+applies it, Article 8(3) adds a test of wording: a clause that partly excludes liability is void if it
+does not make clear that it applies only to negligence other than gross negligence:
+*「当該条項において事業者、その代表者又はその使用する者の重大な過失を除く過失による行為にのみ適用されることを明らかにしていないものは、無効とする。」*
+(`rounds/2026-11-16-shohisha-keiyaku-ho-2-8-e-gov-api-snapshot.txt`). The T82 exception names wilful
+misconduct and gross negligence, which reads as making that clear, but it excepts them only where
+applicable law does not permit their exclusion. Does a conditional exception of that kind meet
+Article 8(3), or must §14.1 except gross negligence without the condition, as EUPL-1.2 §8 does
+(`jurisdictions.md`, the paragraph on §14.1 and the Consumer Contract Act)?
