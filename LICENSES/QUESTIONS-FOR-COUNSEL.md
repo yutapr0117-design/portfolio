@@ -147,49 +147,8 @@ an ACD-type promise to the public, or establish protection for a later recipient
 The question for counsel is therefore which estoppel doctrine could protect which ACD recipient,
 on what facts, and with what scope after a purported revocation. It is not exhausted by whether
 Restatement section 90 reaches a bare licence.
-In England and Wales the doctrine is narrower and, on our reading, fits what §2.5 asks of it. The Court of Appeal said
-that promissory estoppel *"cannot alone confer positive rights on the promisee"*, *"(often expressed by
-saying that the doctrine operates as a shield and not as a sword)"* (*Harvey v Dunbar Assets*, 2017, a
-case on a guarantee; `rounds/2026-11-17-harvey-v-dunbar-2017-ewca-civ-60-promissory-estoppel-snapshot.txt`).
-§2.5 needs only the shield: a recipient sued by a Dedicator who says that, for want of consideration or formality, the Dedication is revocable answers
-with the estoppel, to the extent the law of the jurisdiction gives that principle effect. Whether an English court applies it to a promise made to the public, and on what
-reliance, is the open part there. Ordinary publication does not establish that ACD has been executed as a deed in England and Wales.
-Section 1(2) of the Law of Property (Miscellaneous Provisions) Act 1989 requires clear intent on the face
-of the instrument and valid execution; subsection (3) specifies the individual signing, witnessing and
-delivery requirements (`rounds/2026-11-19-uk-lpmpa-1989-s1-deeds-snapshot.txt`:
-*"makes it clear on its face that it is intended to be a deed"*, *"(b)it is validly executed as a deed by that person"*, and for an
-individual *"(i)by him in the presence of a witness who attests the signature"* and *"(b)it is delivered as a deed"*).
-Our earlier reading, kept: a published dedication is neither, so a gratuitous promise in it is enforced there, if at
-all, as a contract where the recipient gives something in return, or through the estoppel above. Subsection (2)(a)
-does not limit the expression of that intent to the word "deed" in the title. We have no evidence that
-the repository's publication alone satisfies these requirements. That does not establish that an
-adopter could never execute an appropriate instrument as a deed. What additional instrument or formalities
-would be needed, and which promises could then bind whom, remains a question for advice. Without a deed
-or another established basis, consideration and the estoppel discussed above remain relevant questions.
-That a promise needs
-consideration to bind as a contract is stated by the Court of Appeal in *Collier v P & MJ Wright (Holdings)*
-(2007): *"To be binding, Mr Collier had to provide consideration for Wrights’ promise."* (Arden LJ, paragraph
-27; `rounds/2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt`). It is a case on
-paying part of a debt (*Foakes v Beer*), and it states no general rule about deeds or about a gratuitous promise
-made to the public, so it confirms the requirement, not how it applies to a dedication.
-On whether a gratuitous licence can be irrevocable at all, Mummery LJ in the Court of Appeal in *Fisher v
-Brooker* (2008) said of a copyright licence that *"It may be for a consideration or gratuitous, exclusive or non-exclusive,
-revocable or irrevocable"* (paragraph 34(2); Sir Paul Kennedy agreed with Mummery LJ *"for the reasons he has given"*, paragraph
-141). Against that, David Richards J, who partly dissented on a different point (acquiescence and
-laches), said of a licence presumed from conduct that *"Such a presumed licence is prima facie revocable on reasonable notice."*
-(paragraph 120; `rounds/2026-11-19-uk-fisher-v-brooker-2008-ewca-civ-287-gratuitous-licence-snapshot.txt`).
-He added that *"The licence is revocable unless the defendant has acted to his detriment such that revocation
-would be unconscionable."* (paragraph 136; `rounds/2026-11-19-uk-fisher-v-brooker-2008-paras-136-141-snapshot.txt`):
-on that view what stops revocation of an implied gratuitous licence is reliance to the licensee's detriment, which is
-what §2.5 invites, and a recipient who has not relied would have no footing in §2.5's estoppel against revocation (the covenant in §2.5 does not depend on reliance).
-The House of Lords ([2009] UKHL 41) allowed the claimant's appeal and restored the declaration that the
-implied licence had been revoked; we have its outcome only as a later judgment summarises it: *"The claimant’s
-appeal to the House of Lords was allowed and the second and third declarations"* *"made by the judge at first
-instance were restored."*, quoting Lord Hope, *"it would be a very strong thing, in the absence of a
-proprietary estoppel, to deny him the opportunity of"* *"exercising his right of property in his own share of
-the copyright."* (`rounds/2026-11-19-uk-noel-redding-v-sony-2026-fisher-v-brooker-hl-snapshot.txt`). So the
-majority of the Court of Appeal was reversed on the point decided there, laches and estoppel, not on the
-general statement in paragraph 34(2). On our reading, formation is the smaller question in England: infringement is an act done *"without the licence of the copyright owner"*, with no element of the licensee's knowledge or acceptance (CDPA section 16(2)), and section 92(1) asks for writing and a signature only of an *"exclusive licence"* (`rounds/2026-11-19-cdpa-1988-s16-s92-licence-snapshot.txt`). A recipient who has never heard of the Dedication (§2.3) therefore plausibly holds the licence, and the question moves to revocation, where that recipient, having relied on nothing, has no footing in §2.5's estoppel (its covenant does not depend on reliance, but whether a promise to the public binds without consideration is the open part). The revocation holdings above concern a licence presumed from conduct. The Dedication is an
+*The England and Wales paragraphs for (i) — estoppel as a shield (*Harvey v Dunbar Assets*), deeds (Law of Property (Miscellaneous Provisions) Act 1989 section 1), consideration (*Collier v P & MJ Wright*) and the revocation of a gratuitous licence (*Fisher v Brooker*, CDPA sections 16(2) and 92(1)) — were moved unchanged on 2026-12-02, when this file passed 1,000 lines; they are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side".*
+The Dedication is an
 express licence that calls itself irrevocable. Does an English court treat an express gratuitous licence to
 the public as irrevocable on its words, or, as with the presumed licence, as revocable unless an estoppel
 (which §2.5 invites) stops it?

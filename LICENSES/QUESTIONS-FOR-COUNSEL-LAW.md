@@ -85,6 +85,52 @@ recorded in `ACD-1.0.review-responses-meta.md` at Q16 (UrhG sections 32(3) and 3
 
 **Performers in Germany — section 79b has no free-licence exception, and the collecting-society filter was deliberately deleted (added 2026-12-02 from another AI's (Muse's) PR 6249).** Question 1 (h) in `QUESTIONS-FOR-COUNSEL.md` is about authors. For performers the structure is asymmetric. Section 79(2a) applies *"Sections 31, 32 to 32b, 32d to 40, 41, 42 and 43"* to performers' transfers and grants; sections 31a and 32c are not in that list (Federal Ministry of Justice translation, as amended to the Act of 23 June 2021, at WIPO Lex, https://www.wipo.int/wipolex/en/text/589429 ; Muse's PR reports reading it on 2026-12-01 — our snapshots hold no text of sections 79 or 79b, and we have not checked it). Unknown types of use are instead governed by the freestanding section 79b: the performer has a claim to *"eine gesonderte angemessene Vergütung"* where the contracting party takes up a type of use *"die im Zeitpunkt des Vertragsschlusses vereinbart, aber noch unbekannt war"*, and *"(3) Auf die Rechte nach den Absätzen 1 und 2 kann im Voraus nicht verzichtet werden."* (as Muse reports from gesetze-im-internet.de on 2026-12-01; not checked by us). Unlike sections 32(3), 32a(3) and 32c(3), section 79b contains no sentence permitting an unremunerated non-exclusive grant to everyone. There is also no procedural filter: the government draft (BT-Drucksache 18/8625) would have made the claim exercisable only through a collecting society, with notice owed to that society, but the Legal Affairs Committee's recommendation (BT-Drucksache 18/10637, 13 December 2016, "Zu Nummer 12") deleted both provisions, stating *"Damit entfällt die Verwertungsgesellschaftspflichtigkeit der Vergütungsansprüche von ausübenden Künstlern für später bekannte Nutzungsarten; der Anspruch als solcher bleibt unberührt."* (as Muse reports from the rewis.io text of the Drucksache on 2026-12-01, without giving its address; neither Drucksache has been read by us). What this does not settle: section 79b presupposes a *Vertragspartner*, and no decision applying section 79b to a public licence has been found; Muse's grading of that premise — affirmative on what Kreutzer states as case law and prevailing opinion, direct application undecided — is recorded, with its attribution, in the second 2026-12-01 addition to Q16 of `ACD-1.0.review-responses-meta.md`.
 
+*Moved unchanged from `QUESTIONS-FOR-COUNSEL.md` Question 1 (i) on 2026-12-02, when that file passed 1,000 lines (Check 365): the England and Wales paragraphs. The question itself, on an express gratuitous licence to the public, stays there.*
+
+In England and Wales the doctrine is narrower and, on our reading, fits what §2.5 asks of it. The Court of Appeal said
+that promissory estoppel *"cannot alone confer positive rights on the promisee"*, *"(often expressed by
+saying that the doctrine operates as a shield and not as a sword)"* (*Harvey v Dunbar Assets*, 2017, a
+case on a guarantee; `rounds/2026-11-17-harvey-v-dunbar-2017-ewca-civ-60-promissory-estoppel-snapshot.txt`).
+§2.5 needs only the shield: a recipient sued by a Dedicator who says that, for want of consideration or formality, the Dedication is revocable answers
+with the estoppel, to the extent the law of the jurisdiction gives that principle effect. Whether an English court applies it to a promise made to the public, and on what
+reliance, is the open part there. Ordinary publication does not establish that ACD has been executed as a deed in England and Wales.
+Section 1(2) of the Law of Property (Miscellaneous Provisions) Act 1989 requires clear intent on the face
+of the instrument and valid execution; subsection (3) specifies the individual signing, witnessing and
+delivery requirements (`rounds/2026-11-19-uk-lpmpa-1989-s1-deeds-snapshot.txt`:
+*"makes it clear on its face that it is intended to be a deed"*, *"(b)it is validly executed as a deed by that person"*, and for an
+individual *"(i)by him in the presence of a witness who attests the signature"* and *"(b)it is delivered as a deed"*).
+Our earlier reading, kept: a published dedication is neither, so a gratuitous promise in it is enforced there, if at
+all, as a contract where the recipient gives something in return, or through the estoppel above. Subsection (2)(a)
+does not limit the expression of that intent to the word "deed" in the title. We have no evidence that
+the repository's publication alone satisfies these requirements. That does not establish that an
+adopter could never execute an appropriate instrument as a deed. What additional instrument or formalities
+would be needed, and which promises could then bind whom, remains a question for advice. Without a deed
+or another established basis, consideration and the estoppel discussed above remain relevant questions.
+That a promise needs
+consideration to bind as a contract is stated by the Court of Appeal in *Collier v P & MJ Wright (Holdings)*
+(2007): *"To be binding, Mr Collier had to provide consideration for Wrights’ promise."* (Arden LJ, paragraph
+27; `rounds/2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt`). It is a case on
+paying part of a debt (*Foakes v Beer*), and it states no general rule about deeds or about a gratuitous promise
+made to the public, so it confirms the requirement, not how it applies to a dedication.
+On whether a gratuitous licence can be irrevocable at all, Mummery LJ in the Court of Appeal in *Fisher v
+Brooker* (2008) said of a copyright licence that *"It may be for a consideration or gratuitous, exclusive or non-exclusive,
+revocable or irrevocable"* (paragraph 34(2); Sir Paul Kennedy agreed with Mummery LJ *"for the reasons he has given"*, paragraph
+141). Against that, David Richards J, who partly dissented on a different point (acquiescence and
+laches), said of a licence presumed from conduct that *"Such a presumed licence is prima facie revocable on reasonable notice."*
+(paragraph 120; `rounds/2026-11-19-uk-fisher-v-brooker-2008-ewca-civ-287-gratuitous-licence-snapshot.txt`).
+He added that *"The licence is revocable unless the defendant has acted to his detriment such that revocation
+would be unconscionable."* (paragraph 136; `rounds/2026-11-19-uk-fisher-v-brooker-2008-paras-136-141-snapshot.txt`):
+on that view what stops revocation of an implied gratuitous licence is reliance to the licensee's detriment, which is
+what §2.5 invites, and a recipient who has not relied would have no footing in §2.5's estoppel against revocation (the covenant in §2.5 does not depend on reliance).
+The House of Lords ([2009] UKHL 41) allowed the claimant's appeal and restored the declaration that the
+implied licence had been revoked; we have its outcome only as a later judgment summarises it: *"The claimant’s
+appeal to the House of Lords was allowed and the second and third declarations"* *"made by the judge at first
+instance were restored."*, quoting Lord Hope, *"it would be a very strong thing, in the absence of a
+proprietary estoppel, to deny him the opportunity of"* *"exercising his right of property in his own share of
+the copyright."* (`rounds/2026-11-19-uk-noel-redding-v-sony-2026-fisher-v-brooker-hl-snapshot.txt`). So the
+majority of the Court of Appeal was reversed on the point decided there, laches and estoppel, not on the
+general statement in paragraph 34(2). On our reading, formation is the smaller question in England: infringement is an act done *"without the licence of the copyright owner"*, with no element of the licensee's knowledge or acceptance (CDPA section 16(2)), and section 92(1) asks for writing and a signature only of an *"exclusive licence"* (`rounds/2026-11-19-cdpa-1988-s16-s92-licence-snapshot.txt`). A recipient who has never heard of the Dedication (§2.3) therefore plausibly holds the licence, and the question moves to revocation, where that recipient, having relied on nothing, has no footing in §2.5's estoppel (its covenant does not depend on reliance, but whether a promise to the public binds without consideration is the open part). The revocation holdings above concern a licence presumed from conduct.
+
 ## Question 2: the law side
 
 **A Japanese decision on the gap §8.6 fills (added 2026-11-20).** The IP High Court (4 October 2023,

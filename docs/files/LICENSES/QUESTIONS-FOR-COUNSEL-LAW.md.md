@@ -33,6 +33,7 @@ canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 ## Change impact
 
 - 2026-12-02: `QUESTIONS-FOR-COUNSEL.md` が jurisdictions の束の後に 1,032 行になり Check 365（1,000 行の BLOCKING）に当たったので、問い 9 の贈与の撤回（独 530・533 条・仏 931・953・955・960 条・日 549・550 条）、英国（UCTA Part I・Schedule 1・Consumer Rights Act 2015）、日本（消費者契約法 8 条 3 項）の法の材料の段を「Question 9: the law side」へ、問い 3 のオーストラリアの段（PR 5037）を「Question 3: the law side」へ無改変で移した。問いの文は本体に 1 段ずつ残した。
+- 2026-12-02（2 回目）: 本文の冊の束（PR 5991〜6684 の 13 本）を当て直した後に本体が 1,025 行になったので、問い 1 (i) の England and Wales の法の材料の段（Harvey v Dunbar の禁反言・LP(MP)A 1989 s.1 の deed・Collier の約因・Fisher v Brooker と貴族院・CDPA 16 条 2 項と 92 条 1 項）を「Question 1: the law side」の末尾へ無改変で移した（43 行）。本体には指しの 1 行と、明示の無償の公衆向け許諾を英国の裁判所がどう扱うかの問いの段を残した。移した段に「?」の文は無い。
 
 本体の指しの 1 行と、ここの見出し「Question N: the law side」が対になる。段を足すときは、本体の問いの番号と見出しの番号を合わせる。引用と判例の Check（470b・470c・506）は家族として読むので、ここへ移しても照合から外れない。mutation の anchor がここの段に在るものは `QUESTIONS-FOR-COUNSEL-LAW.md` を指す。
 

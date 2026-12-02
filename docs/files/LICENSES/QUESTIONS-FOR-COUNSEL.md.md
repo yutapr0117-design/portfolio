@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.jurisdictions.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---
 
@@ -56,6 +56,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 
 ## Change impact
 
+- 2026-12-02: 本文の冊の束の後に 1,025 行になり Check 365（1,000 行の BLOCKING）の手前で、問い 1 (i) の England and Wales の法の材料の段（43 行）を`QUESTIONS-FOR-COUNSEL-LAW.md` の「Question 1: the law side」へ無改変で移した。問い（明示の無償の公衆向け許諾は文言どおり撤回できないか）と指しの 1 行は本体に残る。
 - 問 1 の未知利用の撤回権は UrhG 31a の条件と消滅事由を併記する。通知の受領を 3 か月の起算点とせず、公衆向け無償許諾への適用の問いと分ける。
 
 1.4 は確定済みで、回答によって凍結本文を書き換えない。新たな問題は固定対象外の資料で検証・記録し、
