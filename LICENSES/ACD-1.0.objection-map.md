@@ -123,7 +123,7 @@ Older, or not from the lists, but each one goes to whether ACD can be approved.
 | **Duties to label or disclose outputs** (where AI-era submissions stopped on OSD 3, 7 and 10) | The AI-MIT, RAIL and FMLL threads | **§6.4**: *"Nothing in this Dedication requires You to license, disclose, or attribute any such thing"* (a model or an output); **§10.1** imposes no condition upon You in respect of the Work *(2026-11-29: matched to the ACD-1.4 text.)* |
 
 **The cost of no retaliation.** The row above records only the reviewers' concern. Retaliation clauses
-exist for a reason: Apache-2.0 §3 and GPLv3 §10 end a recipient's licence if it sues, which deters
+exist for a reason: Apache-2.0 §3 terminates patent grants for the Work upon specified infringement litigation, thereby deterring
 patent attacks. §8.2 gives up that deterrent, so a competitor can absorb the technology and still sue
 the Dedicator (#174). §10.1 allows no condition, so such a clause cannot be placed here. **We leave it
 out because we cannot have it, not because leaving it out is better** (register B7).
