@@ -124,7 +124,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > the patent point, I would like to hear that stated, because it is decisive for
 > whether this text should exist at all.
 
-**2026-11-07 に足した**: 審査本体と意向調査（13 対 8・−1 は全員が特許を理由に含める）の読みは `review-precedents.md` §1.138、この答えへの逆風は #288 と #290 にある。
+**2026-11-07 に足した**: 審査本体と意向調査（13 対 8・−1 は全員が特許を理由に含める）の読みは [`review-precedents.md` §1.138](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-precedents.md?plain=1#L806)、この答えへの逆風は #288 と #290 にある。
 
 **なぜこう答えるか**: CC0 の件は**必ず**出る。ここで「CC0 とは違う」と抽象的に言うと相手にされない。**撤回の実際の争点（§4(a) の特許除外）を正確に述べ、自分の §8 がその一点への回答であること**を示すのが唯一の筋である。そして最後の一文で「形式自体が問題なら、それを言ってほしい」と**負けを引き受ける用意**を見せる。これは §7 の弱点 4「公有化型は歴史的に難しい」に対する正面からの姿勢である。
 
@@ -424,7 +424,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 | 実装（コード）は誰が書いたか | 本リポジトリは AI が実装し人間が設計・監査する体制で運用している。ライセンス本文もその過程で起草された。**この事実を隠さない**（§9 の存在理由と直結する） |
 | スペインでは「将来の利用態様」まで許諾が及ぶか | 及ぶとは限らない。TRLPI Art. 43(5) は *« La transmisión de los derechos de explotación no alcanza a las modalidades de utilización o medios de difusión inexistentes o desconocidos al tiempo de la cesión. »* と定める（別の AI（Muse・PR 6667 の作者）が書き、採掘（7ffc）が 2026-12-02 に BOE の統合本文（最終改訂 2022-03-30）で逐語一致を確かめた。写しは rounds/ に無い）。ACD §4.2 型の「媒体と手段を問わず・将来の手段まで」という文言も、スペインではこの条の限定を受けうる。学説では Xalabarder（2006）がこの条を Creative Commons の公衆ライセンスに直接当てはめ、許諾時に知られていた利用態様のみが含まれるとする（Raquel Xalabarder Plantada「Las licencias Creative Commons: ¿una alternativa al copyright?」UOC Papers nº 2・2006 年 3 月・https://www.uoc.edu/uocpapers/2/dt/esp/xalabarder.pdf —— 採掘が 2026-12-02 に PDF から該当の文を確かめた。学術論文 1 件で、その後の追随は未確認）。条文の *« transmisión / cesión »* が非独占の公衆ライセンスに当たるか自体は条文だけでは決まらず、未解決として残す |
 | 撤回する用意はあるか | ある。Q1 の最後の一文がその表明である |
-| 前文の「献呈は特許を明示に留保するか沈黙する」には反例がある（errata E88・2026-11-23） | 認めて errata を指す。英文の要点: *"The preamble's first paragraph is about the legal tools in common use, as its second sentence says. Lifted out of that paragraph, the sentence about dedications is untrue: a modified CC0 that addresses patents was mentioned on license-discuss in 2013, and ACD is itself a dedication that grants a patent licence. Errata E88 records this. The preamble is not operative (Sections 1 to 16 are, and nothing in the preamble qualifies them), so nothing anyone may do turns on it."* 直さない理由（1 文だけを限ると、限っていない隣の文が全称に見える）は errata の E88 の行に在る。同じ段落の「許容型は学習について沈黙する」は、承認済みの 141 本については `ACD-1.0.dig-2026-09.md` §1.95 の表（機械学習・学習の語が 141 本で 0 件・2026-11-30 に `gap-measurements.md` §1.97 から直した —— あちらは義務の語の全数を数えた節）が支える（合議の議題 1・d7 の条件） |
+| 前文の「献呈は特許を明示に留保するか沈黙する」には反例がある（errata E88・2026-11-23） | 認めて errata を指す。英文の要点: *"The preamble's first paragraph is about the legal tools in common use, as its second sentence says. Lifted out of that paragraph, the sentence about dedications is untrue: a modified CC0 that addresses patents was mentioned on license-discuss in 2013, and ACD is itself a dedication that grants a patent licence. Errata E88 records this. The preamble is not operative (Sections 1 to 16 are, and nothing in the preamble qualifies them), so nothing anyone may do turns on it."* 直さない理由（1 文だけを限ると、限っていない隣の文が全称に見える）は errata の E88 の行に在る。同じ段落の「許容型は学習について沈黙する」は、承認済みの 141 本については `ACD-1.0.dig-2026-09.md` §1.95 の表（機械学習・学習の語が 141 本で 0 件・2026-11-30 に [`gap-measurements.md` §1.97](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.gap-measurements.md?plain=1#L71) から直した —— あちらは義務の語の全数を数えた節）が支える（合議の議題 1・d7 の条件） |
 
 ---
 
