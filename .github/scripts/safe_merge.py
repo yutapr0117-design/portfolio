@@ -205,6 +205,30 @@ _APPEND_LINE = re.compile(r'^(?:\s+(?:"|#|[A-Za-z_(\]\[f\'])|\}\)\s*$|_\w+_TAIL\
 _TAIL_OPEN = re.compile(r"^(_\w+_TAIL\.append\(\{)\s*$", re.M)
 
 
+_DATE_LINE = re.compile(r"^(last-updated|Last-Updated)\s*:\s*(\d{4}-\d{2}-\d{2})\s*$")
+
+
+def date_line_only(ours: str, theirs: str) -> str | None:
+    r"""両側が `last-updated: YYYY-MM-DD` の 1 行 (と空行) だけなら新しい日付の側を返す。同じ日付なら ours。それ以外は None。
+
+    >>> date_line_only("last-updated: 2026-12-01\n", "last-updated: 2026-12-02\n")
+    'last-updated: 2026-12-02\n'
+    >>> date_line_only("last-updated: 2026-12-02\n", "last-updated: 2026-12-02\n\n")
+    'last-updated: 2026-12-02\n'
+    >>> date_line_only("last-updated: 2026-12-01\nfile: a\n", "last-updated: 2026-12-02\n") is None
+    True
+    >>> date_line_only("updated: 2026-12-01\n", "updated: 2026-12-02\n") is None
+    True
+    """
+    lines = [[ln for ln in side.splitlines() if ln.strip()] for side in (ours, theirs)]
+    if any(len(side) != 1 for side in lines):
+        return None
+    mo, mt = _DATE_LINE.match(lines[0][0]), _DATE_LINE.match(lines[1][0])
+    if not (mo and mt and mo.group(1) == mt.group(1)):
+        return None
+    return ours if mo.group(2) >= mt.group(2) else theirs
+
+
 def resolve_numbers_only(text: str, *, path: str | None = None) -> tuple[str | None, list[str]]:
     """片側だけの変更、予算表の実測行数の差、両側による独立した追加に限って衝突を解く。
 
@@ -233,6 +257,12 @@ def resolve_numbers_only(text: str, *, path: str | None = None) -> tuple[str | N
             return ours
         if m.group(2) is not None and ours == base:
             return theirs
+        # frontmatter の `last-updated:` の行だけの塊 (2026-12-02・統合の依頼): 写しの docs と冊の頭の日付は、別々の PR が同じ日に
+        #   書き換えるので数以外の衝突として列を止めていた (#6552 の REUSE.toml.md・#6574・#6570 は両側とも同じ値で隣の空行だけが違った)。
+        #   新しい日付の側を採る (同じなら main 側)。file の頭 (40 行以内) の、日付の 1 行と空行だけから成る塊に限る
+        _date = date_line_only(ours, theirs) if text[:m.start()].count("\n") < 40 else None
+        if _date is not None:
+            return _date
         # 両側が同じ元の行を書き換えた (元の行がどちらにも残っていない) のは「行を足した」ではない (2026-11-16・1c の報告):
         #   T77 の載せ直し (#3398) で、30 が #3396 で直した submission-osd の OSD 5 の行と、PR が同じ行を古い理由のまま
         #   書き換えた行が「表の行を足しただけ」として両方残り、古い形が戻った。
