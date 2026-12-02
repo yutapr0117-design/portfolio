@@ -853,9 +853,13 @@ lists failure of conditions, ingratitude and the birth of children as grounds, w
 Article 955's three cases (an attempt on the donor's life, serious cruelty, offences or insults, or refusal
 of maintenance) limit **ingratitude**, not all revocation. Article 960 requires the deed to provide for
 revocation on the birth of a child. The existing Code civil snapshot records these distinctions.
+Article 931 reads *"Tous actes portant donation entre vifs seront passés devant notaires dans la forme ordinaire des contrats ;"*
+*"et il en restera minute, sous peine de nullité."* (`rounds/2026-11-16-code-civil-931-953-955-957-960-legifrance-snapshot.txt`);
+our earlier reading was that an un-notarised dedication is unlikely to be a gift there.
 Article 931's notarial form also has limits: the Cour de cassation upheld a later private instrument
 waiving an annuity clause as an indirect gift outside that formality (20 February 2007, no. 04-16.817;
-`rounds/2026-11-30-fr-indirect-gift-931-exception-snapshot.txt`). That is not a copyright holding.
+`rounds/2026-11-30-fr-indirect-gift-931-exception-snapshot.txt`, as another AI, the author of PR 5093, read
+it through the court's search index after the direct fetch failed; we have not read the decision). That is not a copyright holding.
 Does ACD fall within a form requiring notarisation, an indirect gift, or neither? Absence of notarisation
 alone does not answer it. Whether French law bars an advance waiver remains unchecked. On the
 ingratitude ground, our reading is that revocation would
