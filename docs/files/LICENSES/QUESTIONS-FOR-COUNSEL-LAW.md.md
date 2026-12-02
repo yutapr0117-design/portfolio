@@ -2,7 +2,6 @@
 file: LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-12-02
-
 last-updated: 2026-12-01
 canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 ---
@@ -44,3 +43,7 @@ canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 ## 2026-11-30 — 米国倒産の拒絶と否認
 
 Tempnology の拒絶の効果を、米国で既存の付与があらゆる倒産上の手段に耐えるという結論へ広げていた説明を修正した。破産外の違反後に存続する権利と、別の法定要件を持つ否認を分け、個別の ACD の付与や covenant の効力を解決済みと扱わない。凍結したライセンス本文は変えない。
+
+## 2026-12-01 の補足
+
+Question 9 を追加し、公式本文で確認したイタリア民法典1229条の実体上の免責禁止と1341条の方式を分けて記録した。法源を確認したこととACDへの適用判断を区別する。
