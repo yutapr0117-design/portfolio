@@ -15,6 +15,8 @@ McCoy Smith 氏の記事 *Patents and Open Source: Understanding the Risks and A
 
 申請材料が引いている記事で、本文がリポジトリに無かった。ページが変わっても確かめられるよう置く。
 
+記事は Apache-2.0 の明示の許諾と、受領者が特定の特許訴訟を起こした場合に許諾を失う仕組みの双方を説明している。ACD の明示許諾の比較には前者を使える。終了条件については §8.2 の無条件性が別の設計上の選択なので、記事の例と同じ効果であるとは説明できない。 [保存資料の該当箇所](../../../../LICENSES/rounds/2026-11-07-osi-blog-patents-and-open-source-snapshot.txt#L7-L7)・[ACD-1.4 §8.2](../../../../LICENSES/ACD-1.4.txt#L397)。
+
 ## How
 
 `https://opensource.org/blog/patents-and-open-source-understanding-the-risks-and-available-solutions-2` を 2026-11-07 に 1 回取得し、マークアップとリンクを除いて空白を正規化した。
