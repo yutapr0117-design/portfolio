@@ -256,7 +256,7 @@ ways; that is as far as the evidence goes.
 | Fact | As of | Value | How to re-check |
 |---|---|---|---|
 | **米国 VARA の人格権は放棄できるか、譲渡できるか** | **2026-11-01 · 原典で確認**（Cornell LII） | **放棄はできる（著作者が署名した書面で、作品と用途を特定して）。譲渡はできない** —— 17 U.S.C. §106A(e)(1) *"The rights conferred by subsection (a) **may not be transferred**, but those rights may be waived if the author expressly agrees to such waiver in a written instrument signed by the author"*。**§12.2 を発動させるのは *incapable of waiver* ではなく *inalienable* の方**（`jurisdictions.md` §5b は旧版が冒頭の句を落として引いていたので補った） | `https://www.law.cornell.edu/uscode/text/17/106A` の (e)(1) |
-| **英国 CDPA の人格権は譲渡できるか** | **2026-11-01 · 原典で確認**（legislation.gov.uk） | **できない** —— s.94 *"The rights conferred by Chapter IV (moral rights) are **not assignable**."* 放棄は s.87(2) で署名した書面を要し、同意は s.87(1) で形式を要しない。§12.2 の発動は s.94（*inalienable*）による（`jurisdictions.md` §7d） | `https://www.legislation.gov.uk/ukpga/1988/48/section/94` / `…/section/87` |
+| **英国 CDPA の人格権は譲渡できるか** | **2026-11-01 · 原典で確認**（legislation.gov.uk） | **できない** —— s.94 *"The rights conferred by Chapter IV (moral rights) are **not assignable**."* 放棄は s.87(2) で署名した書面を要し、同意は s.87(1) で形式を要しない。s.87(4) は informal waiver その他の人格権の取引について契約・禁反言の一般法を排除しない（2026-11-30・PR 5416・`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`）。経路が在ることは、ACD がどれを満たすかも米国との優劣も示さない。§12.2 の発動は s.94（*inalienable*）による（`jurisdictions.md` §7d） | `https://www.legislation.gov.uk/ukpga/1988/48/section/94` / `…/section/87` |
 
 ## 2026-11-28 に足した行（オーストラリアの法域の節を足す途中で、法の写しと判決の解説を確認した・判決本文と政府の発表は未読）
 
