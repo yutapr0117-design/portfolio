@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.clause-reference.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-02
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答) / LICENSES/ACD-1.0.review-responses-clauses.md (条項別の想定問答)
 ---
 
@@ -87,6 +87,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 | **4.4** | §3 とは**独立に**与えられ、§3 の無効を条件としない。§3 が有効なら冗長だが無効ではない。**利用者は §3 の有効性を判断しなくてよい** | 「まず §3 を試し、駄目なら §4」という**段階構成にしない**ことで、利用者が法域ごとの有効性を調べる負担を負わない |
 | **4.5** | 条件が無いので、**任意の条件（本 Dedication と両立しない条件も含む）を付けて再頒布できる** | GPL 系プロジェクトへの取り込みが可能である根拠。OSD 1・9 に対応 |
 | **4.6** | 追加条件は**自分が与えるもの**を規律するだけで、受領者と本 Dedication の関係を切らない | 再頒布者が「自分の条件だけが適用される」と主張して下流を締め出す経路を塞ぐ。§1.4・§5.3・§2.3 が根拠 |
+**§4.2 の「将来の手段」とドイツの §32c —— 報酬請求は著作者自身の授与では排除されるが、射程に2つの限定がある（2026-12-02 追記・条文と学術コンメンタールを送る直前に逐語再確認）**: §4.2 が将来の手段まで及ぶ点について、ドイツでは後から知れた利用態様への別途の適正報酬（UrhG 32c 条 1 項）が問題になりうる。同条 3 項は *„Auf die Rechte nach den Absätzen 1 und 2 kann im Voraus nicht verzichtet werden. Der Urheber kann aber unentgeltlich ein einfaches Nutzungsrecht für jedermann einräumen."* と定める —— 事前の放棄はできないが、著作者が誰にでも無償で単純な利用権を与える形（§4 の形）そのものは法が予定する。学術コンメンタール（Lauber-Rönsberg, Kommentierung CCPL, Abschnitt 2, OpenReWi 2025, Rn. 29）は、§32a 3 項 3 文と §32c 3 項 2 文を *„die die Vergütungsansprüche im Falle offener Lizenzen ausschließen"*（オープンライセンスの場合に報酬請求を排除する規定）とし、その射程は *„nur den Fall, dass der Urheber selbst unentgeltlich ein einfaches Nutzungsrecht an jedermann einräumt"*（著作者自身が授与する場合）に限られるとする。**限定**: (i) 利用権者が第二段階で公衆ライセンスを授与する場合は学説上請求が残るとされる（同 Rn. 29–32。著作者が明示的に同意した場合の扱いは §32a の立法理由からの類推を含む）。(ii) 著作者が利用者の圧力でオープンライセンスを選んだ場合は例外が働かないとする学説がある（同 Rn. 28。ただし著作者は第三のライセンシーには例外の不適用を主張できないとする）。§31a の取消権が残る話（`ACD-1.0.jurisdictions.md` §3）とは別層で、混同しない。Dreier/Schulze の §32c 専用の Rn 本文は未読で、上の確認は §32 Rn への引用経由である。
+
 
 ## §5. COVENANT NOT TO ASSERT
 
