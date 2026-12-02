@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.2-CHANGELIST.md
 audience: OSI license-discuss / license-review participants, licence reviewers, a future drafter
-last-updated: 2026-11-02
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.2.txt (2026-10-17 に確定した本文・凍結) / LICENSES/ACD-1.1.txt (議論に付した確定テキスト・凍結) / LICENSES/ACD-1.1-CHANGELIST.md (1.0 → 1.1 の記録) / LICENSES/ACD-1.0.errata.md
 ---
 
