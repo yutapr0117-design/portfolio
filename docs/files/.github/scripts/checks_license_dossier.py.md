@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_dossier.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-05
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_governance_sync.py (分割元) / LICENSES/README.md (対象ディレクトリの索引)
 ---
 
@@ -18,6 +18,9 @@ ACD-1.0 ドシエ（`LICENSES/`）が**自分自身について述べる事実**
 - **459** — `LICENSES/*.md` がすべて索引 `LICENSES/README.md` から到達できること。
 - **459b** — その索引の**冒頭 20 行に英語の入口案内**があること（ディレクトリを開いた審査者が
   最初に見る自動描画ページなので、日本語しか無ければ英語の入口の存在自体を伝えられない）。
+  459 / 459b は `_lib_dossier_navigation.document_references` が読む実際の相対リンク宛先を使う。
+  表示名が正しくても別の文書・外部 URL を指すリンクは到達の根拠にならない。コメント・例示・未対応構文も数えない。
+  既存の Check 459 から合成37対照を毎回実行する。459c は裸の file 参照を許す従来の契約を維持し、リンクは宛先だけで照らす。
 - **461b**（ADVISORY）/ **461c** — `LICENSES/*.md` の frontmatter `last-updated` が 14 日以上
   stale でないこと / すべての file が `last-updated` を宣言していること。461b は git の最終 commit 日と比べるので、**shallow clone（CI の既定 fetch-depth 1）では測らず「測っていない」と OK 行で明示する**（git log が全ファイルで HEAD の日付を返し誤報しか出せないため・2026-11-02）。
 - **463** — 提出パケットの「送る文面」が OSI の review-process が求める項目をすべて含むこと。
@@ -61,6 +64,7 @@ self-reporting module 側の face 一覧であって、この mirror ではな�
 
 ## Constraints
 
+- Check 467d は CHANGELIST の「語数の内訳」で束名の重複も照合する。値や理由が違う同名の行は先頭150字の一致では見つからず、集計側が辞書の上書きで隠すためである。他の種類の表へ、第一セルを一律に一意とする条件は広げない。
 - **module-global 結合なし**: 依存はすべて `ctx` 経由。`exec` 不使用。
 - **自己整合（Check 45/70/105/431）**: docstring inventory と `# ── N.` section は 1 対 1、monolith と
   合わせて bijection。`CHECK_SOURCE_FILES` への登録と `run(_ctx)` の呼び出しがそろって初めて機能する。
@@ -80,3 +84,5 @@ Check を足す / 面を足すときは、docstring inventory・`# ── N.` se
   内容の正しさの保証ではない。内容の反対材料は `LICENSES/ACD-1.0.against.md` にある。
 - **学術研究者 / 第三者**: 自己申告の件数を検査する層が要る理由は `against.md` #52 / #55 / #58 に
   実例つきで記録されている（いずれも「書いた数字が翌日には古い」形で起きた）。
+
+Check 458b の投稿済み表現は `_submission_claim458()` が読む。助詞の「へは」だけでは否定にせず、英語の大小文字をそろえ、`not submitted` と既知の日本語の直接の否定を受け入れる。文末または別の投稿先の開始で対象句を切り、別文の提出済み・未提出を混ぜない。31の肯定・否定対照を同じCheckへ接続する。従来の投稿先直後40字という範囲と「まだ出していない」等の否定は保ち、曖昧な散文の真偽を推定する範囲へ広げない。

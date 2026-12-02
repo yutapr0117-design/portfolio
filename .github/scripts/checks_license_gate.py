@@ -9,10 +9,91 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
        門の文を薄めた形を RED にする。数え直しは `moved_clauses.py --pin` が印を書き直すので差分に必ず出る。
        GATE.md の無い版では何も見ない (門を置いたときだけ働く)。落ちた門 (HIGH か PARTLY LISTED の HIGH が 1 以上) の後は、草案は次の版の
        ために動いてよいので sha は照らさず、確定の道具 (`_lib_gate_pin.gate_problems`) が確定を止め続ける。
-       504b は、EFFECT-DIFF の印の high が通る条件 (門の無い版は 0・合格の結果では listed-high と同じ実数) を作り物の結果で当てる。
+       504b は、EFFECT-DIFF の印の high が通る条件と、現行の門に反する再読・印の更新を診断が勧めないことを作り物で当てる。
        **逆側**: 誤字 1 つの直しでも日数が数え直しになる (丁の趣旨)。印の since だけを昔へ書き換える形は、浅い履歴の CI からは見えず、
        確定の道具が git の履歴で見る。
 """
+
+
+def freeze_date_selftest_errors() -> list[str]:
+    """実 main の入力を対照する。版の確定・読み手の起動・正式記録の変更は行わない。"""
+    import contextlib
+    import io
+    import sys
+    from unittest.mock import patch
+    import _lib_git_guard
+    import prepare_version_freeze as freeze
+
+    class ReachedRepository(Exception):
+        pass
+
+    failures = []
+    cases = [(day, False) for day in ("2026-02-30", "2025-02-29", "2026-13-01", "0000-01-01",
+                                      "20260228", "2026-W01-1", "2026-2-1", "tomorrow")]
+    cases += [(day, True) for day in ("2026-02-28", "2024-02-29", "2026-12-01")]
+    for day, valid in cases:
+        argv = ["prepare_version_freeze.py", "--date", day, "--not-for-submission", "--rehearsal"]
+        with patch.object(sys, "argv", argv), contextlib.redirect_stderr(io.StringIO()), \
+                patch.object(_lib_git_guard, "require_unambiguous_origin", side_effect=ReachedRepository):
+            try:
+                freeze.main()
+            except ReachedRepository:
+                if not valid:
+                    failures.append(f"不正な確定日 {day} で repository の処理へ進んだ")
+            except SystemExit as exc:
+                if valid or exc.code != 2:
+                    failures.append(f"確定日 {day}: 期待しない終了 {exc.code}")
+            else:
+                failures.append(f"確定日 {day}: 入力検査の到達先を確認できない")
+    return failures
+
+
+def effect_diff_guidance_failures():
+    """504b: 読後の本文移動を、旧い門の当て直しで通せると案内しない。実物の門には書かない。"""
+    from pathlib import Path
+    import tempfile
+    import moved_clauses as moved
+    import _lib_gate_pin as gate
+
+    before = "1. TERMS\n\n" + "".join(f"  1.{i}  Alpha.\n\n" for i in range(1, 12)) + "END OF TERMS\n"
+    old_sha = moved.body_sha(before)
+    bad = []
+    roots, loader = (moved.ROOT, gate.ROOT), moved.load
+    with tempfile.TemporaryDirectory() as scratch:
+        root = Path(scratch)
+        licenses = root / "LICENSES"
+        licenses.mkdir()
+        gate_path = licenses / "ACD-1.5-GATE.md"
+        try:
+            moved.ROOT = gate.ROOT = root
+            moved.load = lambda _spec: before
+            for state in ("none", "pending", "result"):
+                if state == "none":
+                    gate_path.unlink(missing_ok=True)
+                else:
+                    gate_path.write_text("<!-- GATE-RESULT: " + ("none" if state == "pending" else
+                        "date=2026-11-30 unlisted-high=0 partly-high=0 listed-high=0 listed-high-agreed=0 models=a,b reports=fixture") + " -->\n")
+                for count, reapplied in ((0, False), (1, False), (11, False), (11, True)):
+                    candidate = before.replace("Alpha", "Beta", count)
+                    current_sha = moved.body_sha(candidate)
+                    stamp_sha = current_sha if reapplied else old_sha
+                    moved.load = lambda _spec: candidate if reapplied else before  # 記録した候補commitの本文を返す (5459 の照合に合わせる)
+                    redo = ",".join(f"1.{i}" for i in range(1, 12)) if reapplied else "none"
+                    (licenses / "ACD-1.5-EFFECT-DIFF.md").write_text(
+                        f"<!-- EFFECT-DIFF: base=ACD-1.4 commit=abcdef123 body-sha256={stamp_sha} readers=2 "
+                        f"read-sha256={old_sha} reapplied={redo} high=0 unsorted=0 -->\n")
+                    problems = moved.effect_diff_gate("1.5", "1.4", candidate)
+                    text = " ".join(problems)
+                    expected = ("門の結果が在る" if state == "result" else "現行 GATE" if state == "pending"
+                                else "読み手に読み直させる" if count > 10 else "動いた条だけを当て直し、印を書き直す")
+                    old_advice = any(x in text for x in ("読み手に読み直させる", "当て直し、印を書き直す"))
+                    if (not count and problems) or (count and (not problems or expected not in text
+                            or (state != "none" and old_advice))):
+                        bad.append(f"{state}/changed={count}/reapplied={reapplied}: {problems}")
+        finally:
+            moved.ROOT, gate.ROOT = roots
+            moved.load = loader
+    return bad
 
 
 def run(ctx):
@@ -42,13 +123,27 @@ def run(ctx):
     _bad504b = [(h, k) for h, k, ok in _tab504 if (high_problem(h, _r504[k] if k else None) is None) != ok]
     from _lib_gate_pin import history_selftest_errors
     _bad504b += history_selftest_errors()
+    from rehearse_version_freeze import freeze_process_selftest_errors
+    _bad504b += freeze_process_selftest_errors()
+    _bad504b += freeze_date_selftest_errors()
     import doctest
     import rehearse_version_freeze
+    _bad504b += rehearse_version_freeze.rehearsal_clock_selftest_errors()
     if doctest.testmod(rehearse_version_freeze).failed:
         _bad504b.append("consistency の予行完了・途中終了の対照が失敗")
+    from moved_clauses import effect_diff_source_selftest_errors
+    _bad504b += effect_diff_source_selftest_errors()
+    _guidance504b = effect_diff_guidance_failures()
+    from prepare_gate_reading import previous_selftest_errors
+    _bad504b += previous_selftest_errors()
+    from prepare_gate_reading import reading_history_selftest_errors
+    _bad504b += reading_history_selftest_errors()
+    _bad504b += rehearse_version_freeze.rehearsal_tree_selftest_errors()
+    from _lib_gate_output_probe import output_location_selftest
+    _bad504b += output_location_selftest()[0]
     check(
-        not _bad504b,
-        f"Check 504b: EFFECT-DIFF の印の high は、門の無い版では 0・合格の結果では listed-high と同じ数だけが通る ({len(_tab504)} 例)",
-        f"Check 504b: EFFECT-DIFF の印の high の条件が外れた例がある: {_bad504b} (high, 結果の型)",
+        not _bad504b and not _guidance504b,
+        f"Check 504b: EFFECT-DIFF の high は門の条件に従い ({len(_tab504)} 例)、本文移動の診断は現行の門を回し直させない (12 例)・候補commitの本文照合 (8 対照)",
+        f"Check 504b: EFFECT-DIFF の high の条件の不整合 {_bad504b}、本文移動の誤った案内 {_guidance504b}",
         blocking=True,
     )

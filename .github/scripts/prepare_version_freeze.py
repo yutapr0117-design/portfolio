@@ -28,6 +28,7 @@ aio-guardian を通し、`update_aio_digests.py` を回す。
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import json
 import re
@@ -35,6 +36,7 @@ import subprocess
 import sys
 import textwrap
 from pathlib import Path
+from _lib_errata_closure import closure_matches
 
 from _lib_draft_markers import NOTICE_LEAD, clause_by_lead
 
@@ -53,13 +55,36 @@ APPLY_FILES = (".well-known/agent-skills/index.json", ".well-known/aio-manifest.
                "REUSE.toml")
 
 
-def bump_applied(text: str, old: str, new: str, old_date: str, date: str) -> str:
-    """適用する版を上げる。版を述べる行の適用の日付も一緒に直す (版だけ置換すると公開面が偽の日付を述べる)。"""
+def bump_applied(text: str, old: str, new: str, old_date: str, date: str, path: str = "") -> str:
+    r"""適用する版を上げるが、REUSE の修正経緯は過去の版のまま保つ。
+
+    >>> text = '# ⚠ THE APPLIED VERSION\n# ACD-1.4 was applied then.\n\nSPDX-License-Identifier = "LicenseRef-ACD-1.4"'
+    >>> changed = bump_applied(text, 'ACD-1.4', 'ACD-1.5', '2026-11-23', '2026-11-30', 'REUSE.toml')
+    >>> '# ACD-1.4 was applied then.' in changed
+    True
+    >>> 'SPDX-License-Identifier = "LicenseRef-ACD-1.5"' in changed
+    True
+    >>> joined = text.replace('\n\nSPDX-', '\nSPDX-')
+    >>> 'SPDX-License-Identifier = "LicenseRef-ACD-1.5"' in bump_applied(joined, 'ACD-1.4', 'ACD-1.5', '2026-11-23', '2026-11-30', 'REUSE.toml')
+    True
+    >>> bump_applied('ACD-1.4 since 2026-11-23', 'ACD-1.4', 'ACD-1.5', '2026-11-23', '2026-11-30')
+    'ACD-1.5 since 2026-11-30'
+    """
     lines = []
+    history = False
     # shields のバッジは版の "-" を "--" と escape する (README の `license-ACD--1.3-blue`)。置換から漏れると確定後も
     #   バッジだけが前の版を述べる (2026-11-23・6d が確定の予行で見つけた)
     old_badge, new_badge = old.replace("-", "--"), new.replace("-", "--")
     for line in text.split("\n"):
+        if path == "REUSE.toml" and line.startswith("# ⚠ THE APPLIED VERSION"):
+            history = True
+        if history and line.strip() and not line.lstrip().startswith("#"):
+            history = False
+        if history:
+            lines.append(line)
+            if not line.strip():
+                history = False
+            continue
         if old in line or f"Dedication {old[4:]}" in line or old_badge in line:
             line = line.replace(old_badge, new_badge).replace(old, new).replace(f"Dedication {old[4:]}", f"Dedication {new[4:]}")
             line = re.sub(r"\(ACD-\d+\.\d+ until \d{4}-\d{2}-\d{2}\)", f"({old} until {date})", line)
@@ -141,15 +166,15 @@ def errata_closures(only: set[str] | None = None) -> tuple[int, dict[str, list[s
         eid = c[1].strip().strip("*")
         if only is not None and eid not in only:
             continue
-        m = re.search(r"(\d+\.\d+) 草案で閉じた", c[-2])
+        m = closure_matches(r"(\d+\.\d+) 草案で閉じた", c[-2])
         if m:
-            closed.setdefault(m.group(1), []).append(eid)
+            closed.setdefault(m[0].group(1), []).append(eid)
         else:
             unmarked.append(eid)
         sec = re.search(r"§(\d+)", c[2])
         key = sec.group(1) if sec else "—"
         sections[key] = sections.get(key, 0) + 1
-    return len(rows), closed, unmarked, sections
+    return sum(map(len, closed.values())) + len(unmarked), closed, unmarked, sections
 
 
 def frozen_versions() -> list[str]:
@@ -291,7 +316,6 @@ CLAUSES_1_5 = {
     "rightAssertedByDedicator": "3.2", "recipientMustDetermineWhichParts": "3.2",
     "warranty": "8.1", "liability": "8.2",
 }
-OUT_OF_SCOPE_1_5 = ("6.2", "6.4", "6.1", "2.6")
 
 
 def recite_1_5(d: dict) -> None:
@@ -304,13 +328,20 @@ def recite_1_5(d: dict) -> None:
                 x["clause"] = CLAUSES_1_5[k]
                 if k != "textRedistribution" and "Section 5.2" in x.get("note", ""):
                     del x["note"]
-    if len(d["outOfScope"]) != len(OUT_OF_SCOPE_1_5):
-        raise SystemExit("記述子の outOfScope の件数が OUT_OF_SCOPE_1_5 と違う")
-    for x, c in zip(d["outOfScope"], OUT_OF_SCOPE_1_5):
-        x["clause"] = c
+    from _lib_freeze_scope import recite_out_of_scope
+    recite_out_of_scope(d["outOfScope"])
 
 
 def descriptor(v: str, prev: str, body: str, date: str) -> str:
+    """新しい版の確定時点を記録する。旧版の確定日・外部承認を引き継がない。
+
+    本文を保存しないメタデータの対照（既存の凍結本文を入力 fixture に使う）。
+
+    >>> body = (L / 'ACD-1.4.txt').read_text(encoding='utf-8').split(RULE, 1)[1]
+    >>> snapshot = json.loads(descriptor('1.5', '1.4', body, '2026-11-30'))['statusAtFixing']
+    >>> snapshot['date'], snapshot['osiApproved'], snapshot['spdxListed'], snapshot['legalReview']
+    ('2026-11-30', False, False, False)
+    """
     raw = (L / f"ACD-{prev}.machine.json").read_text(encoding="utf-8")
     d = json.loads(raw.replace(f"ACD-{prev}", f"ACD-{v}").replace(f'"{prev}"', f'"{v}"').replace(f"Dedication {prev}", f"Dedication {v}"))
     d["notice"] = " ".join(" ".join(x.split()) for x in clause_by_lead(body, NOTICE_LEAD)[1].splitlines()
@@ -351,6 +382,9 @@ def descriptor(v: str, prev: str, body: str, date: str) -> str:
                     "recipientMustDetermineWhichParts": {"value": False, "clause": "9.3"},
                 }
         d = out
+    if "statusAtFixing" in d:
+        # 新版についての承認・登録・法的レビューは別途確認する。旧版の値を新版の事実にしない。
+        d["statusAtFixing"].update(date=date, osiApproved=False, spdxListed=False, legalReview=False)
     if v == "1.5":
         recite_1_5(d)
         d["reservationsAndLimits"]["textRedistribution"]["note"] = TEXT_REDISTRIBUTION_NOTE
@@ -371,6 +405,18 @@ def descriptor(v: str, prev: str, body: str, date: str) -> str:
 
 def _snippet(line: str, at: int) -> str:
     return " ".join(line[max(0, at - 50):at + 110].split())
+
+
+def consistency_report() -> str:
+    """完了した検査だけを、確定後に直す行の根拠として返す。予定された RED は許す。"""
+    from rehearse_version_freeze import consistency_execution_problem
+    result = subprocess.run([sys.executable, ".github/scripts/check_repository_consistency.py"],
+                            cwd=ROOT, text=True, capture_output=True)
+    output = result.stdout + result.stderr
+    problem = consistency_execution_problem(result.returncode, output)
+    if problem:
+        raise SystemExit(f"STOP: 確定後の修正箇所を検証できない: {problem}")
+    return output
 
 
 def finish(v: str, prev: str, nxt: str, date: str, clauses: int) -> None:
@@ -417,7 +463,7 @@ def finish(v: str, prev: str, nxt: str, date: str, clauses: int) -> None:
                             + _and_list(re.findall(r"ACD-[\d.]+", m.group(2)) + [m.group(3), f"ACD-{prev}"]) + " use the same numbers.", text)
     counsel.write_text(text.replace(f"the {v} draft", f"ACD-{v}").replace(f"The {v} draft", f"ACD-{v}"), encoding="utf-8")
     # 「いまの作業場」の行は Check 468k / 468t が場所を名指す。同じ規則を 2 か所に書かない。
-    report = subprocess.run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=ROOT, text=True, capture_output=True).stdout
+    report = consistency_report()
     found = next((line for line in report.splitlines() if line.startswith("ERROR: Check 468:")), "")
     for path, n in re.findall(r"'([^':]+):(\d+) → ACD-[\d.]+-DRAFT\.txt'", found):
         lines = (ROOT / path).read_text(encoding="utf-8").split("\n")
@@ -544,152 +590,45 @@ def report(version: str) -> int:
     return 0
 
 
-def _month_404_recently(lst: str, d, today) -> bool:
-    """日次の取得 (fetch_osi_watch.py・~/osi-fetch/watch/<日付>/summary.json) が 3 日以内に、そのリストの今月を HTTP 404 と
-    記録したか。pipermail は月の最初の投稿が来るまで月のページを作らない (2026-11-16: 両リストとも 11 月は 16 日間 404)。"""
-    import datetime
-    import json
-    root = Path.home() / "osi-fetch" / "watch"
-    for k in range(4):
-        s = root / (today - datetime.timedelta(days=k)).isoformat() / "summary.json"
-        if s.exists() and json.loads(s.read_text(encoding="utf-8")).get(f"license-{lst}_{d.strftime('%Y-%B')}.txt") == "HTTP 404":
-            return True
-    return False
+def freeze_date(value: str) -> str:
+    """凍結記録へ書く日付を、実在する YYYY-MM-DD に限る。
 
-
-def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
-    """census の写しが提出の日に新しいか (6c の逆側「未読 0 は写しの上の数」を手順でなく止めにする・2026-11-16)。
-
-    先月の両リストは月が終わった後に取ったもの、今月の両リストは 3 日以内に取ったものが写しに在ること。今月の初め 3 日は、
-    投稿が無いと月の file が無い (404) ので今月を求めない。それより後でも、日次の取得が 3 日以内に今月を 404 と記録して
-    いれば、投稿が無いとして満たす (_month_404_recently)。写しが無い機械では「写しが無い」と止まる。
+    >>> freeze_date('2024-02-29')
+    '2024-02-29'
+    >>> freeze_date('2026-02-30')
+    Traceback (most recent call last):
+        ...
+    ValueError: day is out of range for month
     """
+    parsed = datetime.date.fromisoformat(value).isoformat()
+    if parsed != value:
+        raise ValueError("YYYY-MM-DD 形式の日付が必要")
+    return parsed
+
+
+def freeze_date(value: str) -> str:
+    """実在する暦日を YYYY-MM-DD の形で受け取り、書込み前に誤記を止める。"""
     import datetime
-    import os
-    today = today or datetime.date.today()
-    cache = Path(os.environ.get("DOSSIER_ARCHIVE_CACHE", Path.home() / "osi-archive-cache"))
-    if not cache.is_dir():
-        return [f"census の写し {cache} が無い (未読 0 を確かめられない)"]
-    first = today.replace(day=1)
-    prev = first - datetime.timedelta(days=1)
-    out = []
-    for lst in ("review", "discuss"):
-        for d, need_after in ((prev, first), (today, today - datetime.timedelta(days=3))):
-            if d is today and today.day <= 3:
-                continue
-            f = cache / f"license-{lst}-{d.strftime('%Y-%B')}.txt"
-            got = datetime.date.fromtimestamp(f.stat().st_mtime) if f.exists() else None
-            if got is None and d is today and _month_404_recently(lst, d, today):
-                continue  # 今月はまだ投稿が無い (日次の取得が 3 日以内に 404 と記録した)。置く物が無いのは古さではない
-            if got is None or got < need_after:
-                out.append(f"写しの {f.name} が{'無い' if got is None else f' {got} の取得で古い'} —— "
-                           "fetch_osi_watch.py --to-cache で取り直し、census を --pin で回し直して未読を確かめる")
-    return out
-
-
-def gate_6b(today: "datetime.date | None" = None) -> list[str]:
-    """段 6b (OSI-APPROVAL-PLAN.md §4・SUBMISSION-MATERIALS §0 の 0b): 出す版を license-discuss に少なくとも 30 日置いてから確定する。
-
-    投稿の日は、草案の冒頭の節 "Changes since the version posted on <YYYY-MM-DD>" が記録する (50 と 1c の合意・2026-11-15)。
-    日付は公開アーカイブに届いた日で、同じ節にその通の URL (license-discuss の pipermail・日付と同じ月) が要る (2026-11-16)。
-    拒否の道: 同じ節に "Posting rejected by moderation on <日付>" と rounds/ の stub の path が在れば、stub の実在と在庫、
-    FROZEN.md の <!-- STAGE-6B-DECISION: <日付> proceed … --> (拒否より後) を見て通す (段 6b の (3)・50 の提案)。
-    その節が無ければ、窓はまだ始まっていない。根拠は Chestek 氏 2026-01-23 の "at least 30 days for feedback on
-    license-discuss before submitting to license-review"。**逆側** (段 6b の行と同じ): 規則ではなく 1 人の助言で、30 日置いても
-    議論が来る保証は無い。届いたかは公開アーカイブで確かめる (ゲート 10) —— この関数は日付しか見ない。
-    """
-    import datetime
-    today = today or datetime.date.today()
-    from _lib_draft_counts import with_changes
-    head = with_changes(working_draft()).split(RULE, 1)[0]
-    anchor = "Changes since the version posted on "
-    records = list(re.finditer(re.escape(anchor) + r"(\d{4}-\d{2}-\d{2})(?=:|\s|$)", head))
-    if head.count(anchor) != len(records):
-        return ["段 6b: 投稿の記録に YYYY-MM-DD の日付が無いものがある —— 古い記録で代用しない"]
-    if not records:
-        return ["段 6b: 出す版を license-discuss に出した記録が草案の冒頭に無い (\"Changes since the version posted on <日付>\")"
-                " —— 30 日の窓が始まっていない。投稿はオーナーが自分の言葉で書く (B14)"]
-    for record in records:
-        try:
-            datetime.date.fromisoformat(record.group(1))
-        except ValueError:
-            return [f"段 6b: 投稿の日 {record.group(1)} が実在しない —— 古い記録で代用しない"]
-    latest = max(record.group(1) for record in records)
-    selected = [record for record in records if record.group(1) == latest]
-    if len(selected) != 1:
-        return [f"段 6b: 最新の投稿の日 {latest} の記録が複数あり、根拠の節を一意に選べない"]
-    m = selected[0]
-    # 日付は投稿が公開アーカイブに届いた日で、同じ節にその通の URL を置く (50 の提案・2026-11-16): moderation で拒否された投稿は
-    #   届いていないので、日付だけでは窓を数えられない。照らすのは URL の形と月の一致だけで、届いたことはゲート 10 で人が確かめる
-    end = min((record.start() for record in records if record.start() > m.start()), default=len(head))
-    sec = head[m.start():end]  # 後ろの別の投稿の URL や拒否記録を借りない
-    nxt = re.search(r"\n\s*\n\s*[*-] |\n\S", sec[1:])
-    sec = sec[: nxt.start() + 1] if nxt else sec
-    d = datetime.date.fromisoformat(m.group(1))
-    rej = re.search(r"Posting rejected by moderation on (\d{4}-\d{2}-\d{2})", sec)
-    if rej:
-        # 拒否の道 (段 6b の (3)・50 の提案・2026-11-16): 拒否された投稿は届いていないので 30 日は数えない。拒否の stub
-        #   (B14 の off-list の stub と同じ形・本文を置かない) が rounds/ に実在して在庫に載り、FROZEN.md の
-        #   STAGE-6B-DECISION marker が拒否の日より後に「proceed」と決めていれば通す。判断が記録に残ることが条件
-        bad = []
-        stub = re.search(r"(LICENSES/rounds/[\w.\-]+\.txt)", sec)
-        if not stub or not (ROOT / stub.group(1)).exists():
-            bad.append("拒否の stub の path が節に無いか、file が無い")
-        elif Path(stub.group(1)).name not in __import__("_lib_rounds_inventory").all_text(L / "rounds"):
-            bad.append(f"拒否の stub {Path(stub.group(1)).name} が rounds/ の在庫表 (INVENTORY-*.md) に無い")
-        dm = re.search(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b", (L / "FROZEN.md").read_text(encoding="utf-8"))
-        if not dm:
-            bad.append("FROZEN.md に STAGE-6B-DECISION の marker が無い (拒否の後に進むかの決定の記録)")
-        elif dm.group(1) < rej.group(1) or dm.group(2) != "proceed":
-            bad.append(f"STAGE-6B-DECISION が {dm.group(1)} {dm.group(2)} —— 拒否 ({rej.group(1)}) より後の proceed でない")
-        return [f"段 6b (拒否の道): {x}" for x in bad]
-    u = re.search(r"https://lists\.opensource\.org/pipermail/license-discuss_lists\.opensource\.org/(\d{4}-[A-Z][a-z]+)/\d+\.html", sec)
-    if not u:
-        return [f"段 6b: {m.group(1)} の投稿の公開アーカイブの URL が同じ節に無い (届いた記録が無い・ゲート 10) —— 窓は始まらない"]
-    if u.group(1) != d.strftime("%Y-%B"):
-        return [f"段 6b: 投稿の日 {m.group(1)} と公開アーカイブの URL の月 {u.group(1)} が合わない"]
-    left = (d + datetime.timedelta(days=30) - today).days
-    return [f"段 6b: {m.group(1)} に届いた版の 30 日の窓が、あと {left} 日残っている"] if left > 0 else []
-
-
-def gate_6c() -> list[str]:
-    """提出のゲート 6c (REVISION-PROTOCOL.md §3.6・SUBMISSION-MATERIALS §0 の 0a): 未読が 0 で、読んだ節がすべて反映されている。
-
-    オーナーの前提 (2026-11-15)「OSI スレッドに未読が有り、未反映で本申請なんて出せないでしょ。全て読んで反映してこそ、
-    出せるクオリティになるはずです。」。確定 (この道具) は提出する版を作る手順なので、満たさなければ止まる。数え方は
-    Check 498 (h) と Check 501 / 501b と同じ関数。**逆側** (6c の行と同じ): census の候補の外は未読 0 に入らない。
-    """
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from _lib_dossier import BACKFILL_PENDING, backfill_table_misses, reflect_field_misses
-    from census_decision_statements import candidate_rows, read_rows, reading_inventory_problems
-    out = reading_inventory_problems(L)
-    if out:
-        return [f"ゲート 6c の一覧を検証できない: {problem}" for problem in out]
-    cand = {(k, d) for k, d, _t in candidate_rows(L)}
-    read = {(k, d) for k, d, _t in read_rows(L)} & cand
-    if len(cand) - len(read):
-        out.append(f"未読のスレッドが {len(cand) - len(read)} 本ある (候補 {len(cand)} 本のうち {len(read)} 本を読んだ)")
-    _n, bad, pending = reflect_field_misses(L)
-    if bad or pending:
-        out.append(f"§1.242 以降の節の反映の欄が欠けるか未定: {len(bad)} 件・未定 {len(pending)} 件")
-    out += archive_cache_staleness()
-    _n, bad_b, missing = backfill_table_misses(L)
-    if bad_b or missing or BACKFILL_PENDING:
-        out.append(f"古い節の反映: 表の誤り {len(bad_b)} 件・反映の無い節 {len(missing)} 件・未定の行 {len(BACKFILL_PENDING)} 件")
-    return out
+    try:
+        parsed = datetime.date.fromisoformat(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("確定日は実在する YYYY-MM-DD の日付で指定する") from exc
+    if parsed.isoformat() != value:
+        raise argparse.ArgumentTypeError("確定日は YYYY-MM-DD の形で指定する")
+    return value
 
 
 def main() -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
-    require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
     ap = argparse.ArgumentParser()
-    ap.add_argument("--date", help="確定の日 (YYYY-MM-DD)")
+    ap.add_argument("--date", type=freeze_date, help="確定の日 (YYYY-MM-DD)")
     ap.add_argument("--not-for-submission", action="store_true",
                     help="提出しない版を確定する (提出のゲート 6c を見ない・1.1〜1.3 のように作業の区切りで凍結するとき)")
     ap.add_argument("--rehearsal", action="store_true", help="予行 (rehearse_version_freeze.py が使う): 効果の差の読みの門を知らせるだけで止めない")
     ap.add_argument("--report", metavar="VERSION", help="提出対象を切り替える日に読む行を出す (確定はしない)")
     args = ap.parse_args()
+    require_unambiguous_origin()  # 日付の入力検査を終えてから repository を読む
     if args.report:
         return report(args.report)
     if not args.date:
@@ -711,6 +650,31 @@ def main() -> int:
             return 2
     draft_path = working_draft()
     v = re.match(r"ACD-(\d+\.\d+)-DRAFT\.txt$", draft_path.name).group(1)
+    versions = frozen_versions()
+    major, minor = v.split(".")
+    nxt = f"{major}.{int(minor) + 1}"
+    names = (f"ACD-{v}.txt", f"ACD-{v}.machine.json", f"ACD-{v}.spdx.xml",
+             f"ACD-{nxt}-DRAFT.txt", f"CHANGES-ACD-{nxt}.txt", f"ACD-{nxt}-CHANGELIST.md")
+    outputs = [L / n for n in names] + [MIRROR / f"{n}.md" for n in names]
+    freeze_record = (L / "FROZEN.md").read_text(encoding="utf-8")
+    tables = list(re.finditer(r"^<!-- FREEZE-DATA:[^\n]*-->\n```\n(.*?)^```$", freeze_record, re.M | re.S))
+    if len(tables) != 1 or freeze_record.count("<!-- FREEZE-DATA:") != 1:
+        print("STOP: FREEZE-DATA の完了した表が一意でない")
+        return 1
+    rows = tables[0].group(1).splitlines()
+    if not rows or any(not re.fullmatch(r"[0-9a-f]{64}  LICENSES/\S+", row) for row in rows):
+        print("STOP: FREEZE-DATA の固定行が読めない")
+        return 1
+    pins = {row.split()[1] for row in rows}
+    if len(pins) != len(rows) or any(not (ROOT / row.split()[1]).is_file()
+                                   or hashlib.sha256((ROOT / row.split()[1]).read_bytes()).hexdigest() != row.split()[0] for row in rows):
+        print("STOP: FREEZE-DATA の固定行が重複しているか、既存の凍結物と一致しない")
+        return 1
+    conflicts = [str(p.relative_to(ROOT)) for p in outputs
+                 if p.exists() or p.is_symlink() or str(p.relative_to(ROOT)) in pins]
+    if not versions or tuple(map(int, v.split("."))) <= tuple(map(int, versions[-1].split("."))) or conflicts:
+        print(f"STOP: 新版の出力先が未使用でないか、草案が最新の凍結版より新しくない: {conflicts} (凍結版 {versions} / 草案 {v})")
+        return 1
     # 凍結は提出するかに依らず取り消せないので、--not-for-submission でも見る (2026-11-24・議題 18)
     from moved_clauses import effect_diff_gate
     undone = effect_diff_gate(v, frozen_versions()[-1], draft_path.read_text(encoding="utf-8"))
@@ -722,9 +686,6 @@ def main() -> int:
         print("凍結の門「効果の差の読み」が満たされていない:\n" + "\n".join(f"  - {x}" for x in undone))
         if not args.rehearsal:
             return 2
-    major, minor = v.split(".")
-    nxt = f"{major}.{int(minor) + 1}"
-    versions = frozen_versions()
     prev = versions[-1]
     # 付録へ写す冒頭は、草案の外の変更の一覧 (CHANGES-ACD-N.M.txt) をもとの位置へ戻した文 (2026-11-20・30 の指摘: 草案のファイル
     #   だけを読むと付録から一覧が落ち、frozen_header の "its appendix keeps … the change list" が偽になる)
@@ -736,11 +697,25 @@ def main() -> int:
     if "Changes in this draft" not in header:
         print("STOP: 草案の冒頭にも CHANGES-ACD-N.M.txt にも変更の一覧が無い (付録に写すものが無い)")
         return 1
+    if "Still open in this draft" not in header:
+        print("STOP: 草案に Still open in this draft が無い (次版へ引き継ぐ未解決事項が読めない)")
+        return 1
     (pw, pc), (w, c) = size(prev_text), size(draft)
-
-    (L / f"ACD-{v}.txt").write_text(frozen_header(v, prev, nxt, args.date, pw, pc, w, c) + RULE + body, encoding="utf-8")
+    # 読めない入力や記述子の変換失敗で、本文だけが凍結済み・草案だけが pointer という半端な状態を残さない。
     changelist = L / f"ACD-{v}-CHANGELIST.md"
     head = changelist.read_text(encoding="utf-8").rstrip("\n")
+    new_descriptor = descriptor(v, prev, body, args.date)
+    old = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M).group(1)
+    old_date = re.search(r"frozen on (\d{4}-\d{2}-\d{2})", " ".join((L / f"{old}-DRAFT.txt").read_text(encoding="utf-8").split())).group(1)
+    mirrors = ((f"ACD-{v}.txt", f"ACD-{prev}.txt"), (f"ACD-{v}.machine.json", f"ACD-{prev}.machine.json"),
+               (f"ACD-{v}.spdx.xml", "ACD-1.0.spdx.xml"), (f"ACD-{nxt}-DRAFT.txt", f"ACD-{v}-DRAFT.txt"),
+               (f"ACD-{nxt}-CHANGELIST.md", f"ACD-{v}-CHANGELIST.md"))
+    mirror_texts = {new: (MIRROR / f"{src}.md").read_text(encoding="utf-8").replace(src, new) for new, src in mirrors}
+    for rel in (*APPLY_FILES, "LICENSES/README.md", "LICENSES/REVIEWERS.md", "LICENSES/ACD-1.0.errata.md",
+                "LICENSES/AS-OF.md", "LICENSES/QUESTIONS-FOR-COUNSEL.md"):
+        (ROOT / rel).read_text(encoding="utf-8")
+
+    (L / f"ACD-{v}.txt").write_text(frozen_header(v, prev, nxt, args.date, pw, pc, w, c) + RULE + body, encoding="utf-8")
     changelist.write_text(appendix(head, header), encoding="utf-8")
     draft_path.write_text(pointer(v, nxt, prev, args.date), encoding="utf-8")
     # 草案の「Still open」は errata の状態と照合される (Check 468) ので、文を引き継ぎ、版の列だけ足す。
@@ -790,13 +765,10 @@ def main() -> int:
     if rv.exists() and f"ACD-{nxt}-CHANGELIST.md" not in rv.read_text(encoding="utf-8"):
         rv.write_text(rv.read_text(encoding="utf-8").replace(f"{link} |", f"{link} / [`ACD-{nxt}-CHANGELIST.md`](ACD-{nxt}-CHANGELIST.md) |", 1),
                       encoding="utf-8")
-    (L / f"ACD-{v}.machine.json").write_text(descriptor(v, prev, body, args.date), encoding="utf-8")
-
-    old = re.search(r"^SPDX-License-Identifier: (ACD-\d+\.\d+)$", (ROOT / "LICENSE").read_text(encoding="utf-8"), re.M).group(1)
-    old_date = re.search(r"frozen on (\d{4}-\d{2}-\d{2})", " ".join((L / f"{old}-DRAFT.txt").read_text(encoding="utf-8").split())).group(1)
+    (L / f"ACD-{v}.machine.json").write_text(new_descriptor, encoding="utf-8")
     for f in APPLY_FILES:
         p = ROOT / f
-        p.write_text(bump_applied(p.read_text(encoding="utf-8"), old, f"ACD-{v}", old_date, args.date), encoding="utf-8")
+        p.write_text(bump_applied(p.read_text(encoding="utf-8"), old, f"ACD-{v}", old_date, args.date, f), encoding="utf-8")
     for f in ("LICENSE", "llms-full.txt"):
         (ROOT / f).write_text(record_history((ROOT / f).read_text(encoding="utf-8"), old, args.date), encoding="utf-8")
     lic = (ROOT / "LICENSE").read_text(encoding="utf-8")
@@ -809,17 +781,12 @@ def main() -> int:
     subprocess.run([sys.executable, ".github/scripts/generate_spdx_license_xml.py", "--version", v], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 
     frozen = L / "FROZEN.md"
-    lines = frozen.read_text(encoding="utf-8").split("\n")
-    idx = max(k for k, line in enumerate(lines) if re.match(r"^[0-9a-f]{64}  LICENSES/", line))
     pins = [f"{hashlib.sha256((L / n).read_bytes()).hexdigest()}  LICENSES/{n}"
             for n in (f"ACD-{v}.txt", f"ACD-{v}.machine.json", f"ACD-{v}.spdx.xml") if (L / n).exists()]
-    lines[idx + 1:idx + 1] = pins
-    frozen.write_text("\n".join(lines), encoding="utf-8")
+    at = tables[0].end(1)
+    frozen.write_text(freeze_record[:at] + "\n".join(pins) + "\n" + freeze_record[at:], encoding="utf-8")
 
-    for new, src in ((f"ACD-{v}.txt", f"ACD-{prev}.txt"), (f"ACD-{v}.machine.json", f"ACD-{prev}.machine.json"),
-                     (f"ACD-{v}.spdx.xml", "ACD-1.0.spdx.xml"),
-                     (f"ACD-{nxt}-DRAFT.txt", f"ACD-{v}-DRAFT.txt"), (f"ACD-{nxt}-CHANGELIST.md", f"ACD-{v}-CHANGELIST.md")):
-        text = (MIRROR / f"{src}.md").read_text(encoding="utf-8").replace(src, new)
+    for new, text in mirror_texts.items():
         (MIRROR / f"{new}.md").write_text(text.replace(f"ACD-{v}-DRAFT.txt", f"ACD-{nxt}-DRAFT.txt"), encoding="utf-8")
     index = L / "README.md"
     rows = index.read_text(encoding="utf-8").replace(f"[`ACD-{v}-DRAFT.txt`](ACD-{v}-DRAFT.txt) |", f"[`ACD-{nxt}-DRAFT.txt`](ACD-{nxt}-DRAFT.txt) |", 1)
@@ -876,6 +843,35 @@ def orphan_mutations() -> None:
               "退役させた Check の面に mutation が残るか (Check 479c / 479d) も確かめる:")
         for n in names:
             print(f"  - {n}")
+
+
+
+# 門と写しの鮮度は _lib_freeze_gates.py に分けた（2026-12-01・Check 365 の 1,000 行）。この file の名を使うので、
+# 定義を全部終えたここで import して再 export する（上で import すると循環する）。
+# 名の再 export は薄い包み紙で行う —— `from _lib_freeze_gates import gate_6c` の形だと、_lib_freeze_gates を先に import した
+# とき (それが本体を import し、本体の末尾がまだ名の無い _lib_freeze_gates から import する) に循環で落ちる (12-01 実測)。
+import _lib_freeze_gates as _gates  # noqa: E402
+
+
+def _month_404_recently(*args, **kwargs):
+    return _gates._month_404_recently(*args, **kwargs)
+
+
+def month404_history_selftest_errors(*args, **kwargs):
+    return _gates.month404_history_selftest_errors(*args, **kwargs)
+
+
+def archive_cache_staleness(*args, **kwargs):
+    return _gates.archive_cache_staleness(*args, **kwargs)
+
+
+def gate_6b(*args, **kwargs):
+    return _gates.gate_6b(*args, **kwargs)
+
+
+def gate_6c(*args, **kwargs):
+    return _gates.gate_6c(*args, **kwargs)
+
 
 
 if __name__ == "__main__":

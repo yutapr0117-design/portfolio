@@ -27,6 +27,172 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 import re
 
 
+def law_snapshot_problems(text: str) -> list[str] | None:
+    """新形式の写しは、hashの欠落を旧形式として免除しない。Noneは従来の旧形式。"""
+    import hashlib
+    rule = "----- begin fetched passages -----\n"
+    if rule not in text and not re.search(r"^Body-SHA256\b", text, re.M):
+        return None
+    if text.count(rule) != 1:
+        return ["本文の区切りが1つでない"]
+    header, body = text.split(rule, 1)
+    fields = re.findall(r"^Body-SHA256\b[^\n]*", header, re.M)
+    if len(fields) != 1:
+        return [f"ヘッダの Body-SHA256 が {len(fields)} 個 (新形式の写しには1個必要)"]
+    match = re.fullmatch(r"Body-SHA256: ([0-9a-f]{64})(?: \([^\n]*\))?", fields[0])
+    if not match:
+        return ["ヘッダの Body-SHA256 の形が不正"]
+    if hashlib.sha256(body.encode("utf-8")).hexdigest() != match.group(1):
+        return ["本文の sha256 がヘッダの Body-SHA256 と違う (本文が置いた後に変わった)"]
+    return []
+
+
+def law_snapshot_selftest_errors() -> list[str]:
+    """欠損・不正・重複を、本文の検査対象から外して成功させないための対照。"""
+    import hashlib
+    body = '===== Synthetic section 1 =====\n"Synthetic quotation."\n'
+    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    field = "Body-SHA256: " + digest
+    rule = "----- begin fetched passages -----\n"
+    text = field + "\n" + rule + body
+    cases = [("valid", text, []), ("comment", text.replace(field, field + " (local body)"), []),
+             ("legacy", "Source: synthetic legacy fixture\n", None),
+             ("missing", text.replace(field + "\n", ""), True),
+             ("malformed", text.replace(digest, "not-a-digest"), True),
+             ("duplicate", text.replace(field, field + "\n" + field), True),
+             ("trailing-junk", text.replace(digest, digest + "x"), True),
+             ("changed-body", text.replace("Synthetic quotation", "Changed quotation"), True),
+             ("missing-rule", text.replace(rule, ""), True),
+             ("duplicate-rule", text + rule, True)]
+    problems = []
+    for name, fixture, expected in cases:
+        result = law_snapshot_problems(fixture)
+        passed = bool(result) if expected is True else result == expected
+        if not passed:
+            problems.append(f"snapshot integrity self-test {name}: {result}")
+    return problems
+
+
+def correction_units(text: str) -> list[str]:
+    """折り返した散文を一単位にし、別の行・項目から訂正の印を借りない。"""
+    units, paragraph = [], []
+    quote_depth = None
+
+    def flush():
+        if paragraph:
+            units.append("\n".join(paragraph))
+            paragraph.clear()
+
+    for raw in text.splitlines():
+        quote = re.match(r"^[ \t]*(?:>[ \t]*)+", raw)
+        depth = quote.group().count(">") if quote else 0
+        line = raw[quote.end():] if quote else raw
+        if not line.strip():
+            flush()
+            quote_depth = None
+            continue
+        # register の表は一行ずつ。見出し・罫線・fence は隣の散文の根拠にならない。
+        separate = (line.lstrip().startswith("|")
+                    or re.match(r"^ {0,3}(?:#{1,6}(?:\s|$)|`{3,}|~{3,}|(?:[-*_]\s*){3,}$)", line))
+        item = re.match(r"^\s*(?:[-+*]|\d+[.)])\s+", line)
+        if depth != quote_depth or separate or item:
+            flush()
+        if separate:
+            units.append(line)
+        else:
+            paragraph.append(line)
+        quote_depth = depth
+    flush()
+    return units
+
+
+def correction_unit_selftest_errors() -> list[str]:
+    """実 Check 473b を一時 corpus へ適用し、是正史と未訂正の言明を両向きに見る。"""
+    import tempfile
+    from pathlib import Path
+    from types import SimpleNamespace
+    phrase = "I did not commission it."
+    cases = (
+        ("same line", f"#216 corrected: {phrase}", True),
+        ("marker before", f"#216 records the correction.\n{phrase}", True),
+        ("marker after", f"{phrase}\nThis was corrected in #216.", True),
+        ("quoted paragraph", f"> #216 records the correction.\n> {phrase}", True),
+        ("nested quote", f"> > #216 records the correction.\n> > {phrase}", True),
+        ("list continuation", f"- #216 records the correction.\n  {phrase}", True),
+        ("unmarked", phrase, False),
+        ("different paragraph", f"#216 records the correction.\n\n{phrase}", False),
+        ("different table row", f"| Current | {phrase} |\n| History | #216 |", False),
+        ("different list item", f"- {phrase}\n- #216 records the correction.", False),
+        ("heading marker", f"## #216 correction\n{phrase}", False),
+        ("other blockquote", f"{phrase}\n> #216 records the correction.", False),
+        ("blank quote paragraph", f"> #216 records the correction.\n>\n> {phrase}", False),
+        ("code fence boundary", f"#216 records the correction.\n```text\n{phrase}\n```", False),
+        ("separate uncorrected copy", f"#216 corrected: {phrase}\n\n{phrase}", False),
+    )
+    problems = []
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "LICENSES").mkdir()
+        for name in ("LICENSE", "LICENSES/REVIEWERS.md", "LICENSES/ACD-1.0.submission.md",
+                     "LICENSES/ACD-1.0.submission-reference.md"):
+            (root / name).write_text("The owner wanted the license to aim for external approval.\n", encoding="utf-8")
+        for label, body, wanted in cases:
+            (root / "LICENSES" / "probe.md").write_text(body + "\n", encoding="utf-8")
+            observed = []
+
+            def capture(ok, good, bad, **kwargs):
+                if good.startswith("Check 473b:"):
+                    observed.append(bool(ok))
+
+            run(SimpleNamespace(ROOT=root, check=capture))
+            if observed != [wanted]:
+                problems.append(f"{label}: {observed}, expected {[wanted]}")
+    return problems
+
+
+def has_external_goal(text):
+    """既存の目的の定型句を、直前で明示的に否定していない場合だけ数える。
+
+    not / never / no longer / n't が aim の直前にある形だけを扱う。
+    他の節の否定や not only を伝播させず、自然言語全体の意味は判定しない。
+    """
+    flat = " ".join(re.sub(r"[*_`]", "", text).split())
+    for match in re.finditer(r"\baim\s+(?:at|for)\s+external\s+approval\b", flat, re.I):
+        if not re.search(r"(?:\bnot|\bnever|\bno longer|n['’]t)\s*$", flat[:match.start()], re.I):
+            return True
+    return False
+
+
+def _external_goal_selftest_errors():
+    """合成の文で、明示否定と肯定を同じ predicate に当てる。"""
+    cases = [
+        ("We aim at external approval.", True),
+        ("We aim for external approval.", True),
+        ("We do not aim at external approval.", False),
+        ("We never aim for external approval.", False),
+        ("We no longer aim at external approval.", False),
+        ("We don't aim at external approval.", False),
+        ("We shouldn’t aim for external approval.", False),
+        ("We did **not** aim at external approval.", False),
+        ("We did _not_ aim at external approval.", False),
+        ("We should `not` aim at external approval.", False),
+        ("We do NOT\nAIM AT EXTERNAL APPROVAL.", False),
+        ("We aim\nfor external approval.", True),
+        ("We not only aim at external approval but also publish the work.", True),
+        ("Not the AI but the owner said it should aim at external approval.", True),
+        ("We did not draft the text. We aim at external approval.", True),
+        ("We did not draft the text; we aim at external approval.", True),
+        ("We do not aim at external approval. We aim for external approval.", True),
+        ("We aim at external approval; others do not aim for external approval.", True),
+        ("We aim at external rejection.", False),
+        ("The claim at external approval is incomplete.", False),
+        ("We aim at external approvalish outcomes.", False),
+        ("", False),
+    ]
+    return [f"目的の肯否の合成対照 {index} が期待と違う" for index, (text, expected) in enumerate(cases, 1)
+            if has_external_goal(text) != expected]
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -52,7 +218,7 @@ def run(ctx):
         # [2026-11-08] 素の「方向づけ」は、方向を AI に帰す文でも満たされた (監査で実測)。人が方向を
         #   決めたことを述べる形に限る
         r"|(本人|人間|オーナー|steward|私)[^。|]{0,25}方向|方向[^。|]{0,15}(本人|人間|オーナー|steward)"
-        r"|外部承認を目指|aim (at|for) external approval)", re.I)
+        r"|外部承認を目指)", re.I)
     # この欠陥そのものを記録している段落は対象外。記録を禁じると、
     # **欠陥の記録が Check に消される**という逆向きの害が出る (#977 と同じ線引き)。
     # [2026-11-08] 免除は「この欠陥の記録」に限る。訂正 / corrected / 初版 / 旧文 は、来歴と無関係な日付つきの
@@ -93,7 +259,7 @@ def run(ctx):
                 continue
             if _META473.search(_p473):
                 continue
-            if _DIR473.search(_p473):
+            if _DIR473.search(_p473) or has_external_goal(_p473):
                 continue
             _bad473.append(f"{_f473.split('portfolio/')[-1]}: {_p473.strip()[:90]}")
 
@@ -122,7 +288,7 @@ def run(ctx):
     #   実測でそこに 3 件残っていた。**「本体を直した」は「写しも直った」ではない。**
     _scope473b = ([ROOT / "LICENSE"] + sorted((ROOT / "LICENSES").rglob("*.md"))
                   + sorted((ROOT / "docs" / "files" / "LICENSES").rglob("*.md")))
-    _bad473b, _unread473b, _read473b = [], [], 0
+    _bad473b, _unread473b, _read473b = provenance_purpose_selftest_errors(), [], 0
     for _f473b in _scope473b:
         # 無改変保存は `LICENSES/rounds/` だけ (2026-11-12・監査 #47): 旧版は path のどこかに "rounds" が在れば
         #   外し、`docs/files/LICENSES/rounds/` の mirror (AI が書く通常の散文) まで射程から落としていた
@@ -136,10 +302,9 @@ def run(ctx):
             continue
         # **粒度が本体である。** 初版は正規化後の ±300 字の窓で見て、
         # **`against.md` の 1 行 3,000 字の entry 内に在る訂正印に届かなかった。**
-        # 単位は「その句を含む*行*」または「その句を含む*段落*」——どちらかに印が在れば可。
-        # 行は register の 1 entry に、段落は折り返された散文に対応する。
-        _paras473b = _raw473b.split("\n\n")
-        _units473b = _raw473b.splitlines() + _paras473b
+        # 同じ散文段落に訂正の印があれば可。行と段落の両方を検査すると、折り返した正しい
+        # 是正史の一行だけを先に否定してしまう。表の行・別項目・見出し・引用の境界は越えない。
+        _units473b = correction_units(_raw473b)
         # 単位の正規化は句に依存しないので file ごとに 1 回だけ (2026-09-29: 旧実装は句 × 単位で
         # 毎回 re.sub し、1 回の gate で約 18 万回・gate 全体の約 2 割を使っていた)。
         # [2026-11-08] 473 と同じく引用マーカーを外し、大文字小文字と licence / license を区別しない
@@ -162,14 +327,16 @@ def run(ctx):
         if not _p473b.exists():
             _bad473b.append(f"{_rel473b}: 存在しない (射程が drift したら Check を直せ)")
             continue
-        _t473b = re.sub(r"\s+", " ", re.sub(r"(?m)^\s*>+\s?", "", _p473b.read_text(encoding="utf-8")))
-        if "aim at external approval" not in _t473b and "aim for external approval" not in _t473b:
+        _raw473b = _p473b.read_text(encoding="utf-8")
+        _t473b = re.sub(r"\s+", " ", re.sub(r"(?m)^\s*>+\s?", "", _raw473b))
+        if not has_external_goal(_t473b):
             _bad473b.append(f"{_rel473b}: 目的の出所（人間が外部承認を目指すと述べたこと）が無い")
-        # [2026-11-08] 来歴の段落 (**Provenance.**) が複数あるなら、その全てが目的の出所を持つこと。
-        #   submission.md は送る §B.0 と注の §E.1 に 1 つずつ持ち、送る方だけを変えても file 全体の照合は通った
-        for _pv473b in re.findall(r"\*\*Provenance\.\*\*(.{0,1200})", _t473b):
-            if "aim at external approval" not in _pv473b and "aim for external approval" not in _pv473b:
+        # 現行の **Provenance of the drafting.** も読む。固定1200字では次の段落を借り、長い正しい開示は落ちた。
+        # ファイル全体の4面検査は残し、明示された来歴段落はそれぞれの中に目的の出所を求める。
+        for _pv473b in provenance_paragraphs(_raw473b):
+            if not has_external_goal(_pv473b):
                 _bad473b.append(f"{_rel473b}: Provenance の段落の 1 つが目的の出所を持たない")
+    _bad473b.extend(_external_goal_selftest_errors())
     # ── 473c: `rounds/` の運用規約と、実際の file の状態が食い違わないこと ────────────────
     # **`against.md` #219。** 2026-09-23 に off-list 私信 5 件を stub 化したが、
     # **`rounds/README.md` / `REVISION-PROTOCOL.md` / `CLAUDE.md` は「無改変で本文そのものを
@@ -210,19 +377,13 @@ def run(ctx):
     )
 
     # ── 473d: 法令の写しの本文が、ヘッダの Body-SHA256 と一致すること (2026-11-20) ──────────────
-    import hashlib
-    _law473d, _bad473d = 0, []
+    _law473d, _bad473d = 0, law_snapshot_selftest_errors()
     for _p473d in sorted((ROOT / "LICENSES" / "rounds").glob("*-snapshot.txt")):
-        _t473d = _p473d.read_text(encoding="utf-8")
-        _h473d = re.search(r"^Body-SHA256: ([0-9a-f]{64})", _t473d, re.M)
-        if not _h473d:
-            continue  # add_law_snapshot.py の前に手で置いた写し (ヘッダに hash が無い) は母数の外
+        _issues473d = law_snapshot_problems(_p473d.read_text(encoding="utf-8"))
+        if _issues473d is None:
+            continue  # hashの印も新形式の本文境界も無い、従来の手置きの写し
         _law473d += 1
-        _body473d = _t473d.split("----- begin fetched passages -----\n", 1)
-        if len(_body473d) != 2:
-            _bad473d.append(f"{_p473d.name}: 本文の区切り「----- begin fetched passages -----」が無い")
-        elif hashlib.sha256(_body473d[1].encode("utf-8")).hexdigest() != _h473d.group(1):
-            _bad473d.append(f"{_p473d.name}: 本文の sha256 がヘッダの Body-SHA256 と違う (本文が置いた後に変わった)")
+        _bad473d.extend(f"{_p473d.name}: {issue}" for issue in _issues473d)
     check(
         not _bad473d,
         f"Check 473d: 法令の写し {_law473d} 本の本文が、ヘッダの Body-SHA256 と一致",
@@ -256,3 +417,87 @@ def run(ctx):
          f" / 読めなかった file: {_unread473}"),
         blocking=True,
     )
+
+
+def provenance_paragraphs(text):
+    """来歴のラベルで始まる段落。別段落・別の箇条書きの目的を借りない。"""
+    paragraphs, buf, fence, quoted = [], [], None, 0
+    for raw in text.splitlines():
+        prefix = re.match(r"^ {0,3}(?:> ?)+", raw)
+        depth = prefix[0].count(">") if prefix else 0
+        line = raw[prefix.end():] if prefix else raw
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+            continue
+        if marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            if buf:
+                paragraphs.append(" ".join(buf)); buf = []
+            fence = marker[1][0], len(marker[1])
+            continue
+        # A new blockquote interrupts prose; an unmarked lazy continuation does not.
+        if buf and depth and depth != quoted:
+            paragraphs.append(" ".join(buf)); buf = []
+        if not buf and (line.startswith("    ") or line.startswith("\t")):
+            continue  # indented code after a block boundary, not a list's prose continuation
+        if buf and re.fullmatch(r" {0,3}(?:=+|-+)[ \t]*", line):
+            buf = []  # a setext heading is not a labelled disclosure paragraph
+            continue
+        if re.fullmatch(r" {0,3}([*_-])(?:[ \t]*\1){2,}[ \t]*", line):
+            if buf:
+                paragraphs.append(" ".join(buf)); buf = []
+            continue
+        boundary = re.match(r"^ {0,3}(?:[-+*]\s|\d+[.)]\s|#{1,6}\s|\|)", line)
+        if not line.strip() or boundary:
+            if buf:
+                paragraphs.append(" ".join(buf)); buf = []
+        if line.strip():
+            if not buf:
+                quoted = depth
+            buf.append(line.strip())
+    if buf:
+        paragraphs.append(" ".join(buf))
+    label = re.compile(r"^(?:[-+*]\s+|\d+[.)]\s+)?(?:\*\*|__)?Provenance"
+                       r"(?:\s+of\s+the\s+drafting)?\.(?:\*\*|__)?(?=\s|$)", re.I)
+    return [p for p in paragraphs if label.match(p)]
+
+
+def provenance_purpose_selftest_errors():
+    """旧/現行ラベル、段落境界、長い開示を合成した対照。実際の開示は書き換えない。"""
+    goal = "The owner said it should aim at external approval."
+    missing = "The AI generated the legal design and text."
+    cases = [
+        ("legacy", "**Provenance.** " + goal, [True]),
+        ("current", "- **Provenance of the drafting.** " + goal, [True]),
+        ("plain", "Provenance of the drafting. " + goal, [True]),
+        ("underscore", "__Provenance.__ " + goal, [True]),
+        ("folded-label", "**Provenance of the\ndrafting.** " + goal, [True]),
+        ("folded-goal", "**Provenance.** The owner said it should aim at external\n  approval.", [True]),
+        ("for-goal", "**Provenance.** " + goal.replace("at external", "for external"), [True]),
+        ("long", "**Provenance.** " + "Supporting detail. " * 90 + goal, [True]),
+        ("current-missing", "**Provenance of the drafting.** " + missing, [False]),
+        ("next-paragraph", "**Provenance.** " + missing + "\n\n" + goal, [False]),
+        ("next-list-item", "- **Provenance.** " + missing + "\n- Background: " + goal, [False]),
+        ("next-numbered-item", "1. **Provenance.** " + missing + "\n2. Background: " + goal, [False]),
+        ("next-heading", "**Provenance.** " + missing + "\n## Background\n" + goal, [False]),
+        ("next-table", "**Provenance.** " + missing + "\n| Background | " + goal + " |", [False]),
+        ("two-disclosures", "**Provenance.** " + missing + "\n\n**Provenance of the drafting.** " + goal, [False, True]),
+        ("quoted", "> **Provenance.** The owner said it should aim at external\n> approval.", [True]),
+        ("quoted-boundary", "> **Provenance.** " + missing + "\n>\n> Background: " + goal, [False]),
+        ("next-blockquote", "**Provenance.** " + missing + "\n> Background: " + goal, [False]),
+        ("thematic-break", "**Provenance.** " + missing + "\n***\n" + goal, [False]),
+        ("indented-example", "    **Provenance.** " + missing + "\n\n**Provenance.** " + goal, [True]),
+        ("lazy-quote", "> **Provenance.** The owner said it should aim at external\napproval.", [True]),
+        ("setext-heading", "**Provenance.**\n---\n\n" + goal, []),
+        ("code-example", "```md\n\n**Provenance.** " + missing + "\n\n```\n\n**Provenance.** " + goal, [True]),
+        ("tilde-example", "~~~md\n**Provenance.** " + missing + "\n~~~", []),
+        ("heading-only", "### E.1 Provenance of the drafting\n\n" + goal, []),
+        ("ordinary-mention", "The heading was **Provenance.** " + missing, []),
+    ]
+    problems = []
+    for name, fixture, expected in cases:
+        actual = [has_external_goal(p) for p in provenance_paragraphs(fixture)]
+        if actual != expected:
+            problems.append(f"provenance paragraph self-test {name}: {actual} != {expected}")
+    return problems

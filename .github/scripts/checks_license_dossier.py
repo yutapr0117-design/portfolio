@@ -32,7 +32,7 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
        冒頭 20 行に英語ブロックが 1 つあることだけを縛る。(BLOCKING)
 
   459. **`LICENSES/*.md` が索引から到達できること** (BLOCKING): `LICENSES/README.md` を
-       入口とし、同ディレクトリの `*.md` がすべてそこに現れることを強制する。
+       入口とし、同ディレクトリの `*.md` がすべて実際のリンク宛先であることを強制する。
        **到達できない文書は無いのと同じ**である —— ライセンス周辺文書は「疑問がリポジトリを
        見れば潰せる」ことを目的に増えており、**入口に載らない文書はその目的を果たさない**。
        実測 (2026-08-27) では orphan は 0 件だったが、**入口が存在しないため将来 orphan が
@@ -41,7 +41,7 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
   467d. **LICENSES/*.md の 1 つの表の中で、先頭 150 字が同じ行が 2 度出ないこと** (BLOCKING): SUBMISSION-MATERIALS §2 の
        「| 長さ |」の行が 11-16 の T77 から 2 行に重なり、sync_stated_counts が両方を揃え続けたので、Check 460 (x) は 13 か所として
        通っていた (2026-11-20・50 が #3818 で外した)。表は連続する "|" の行の塊で、見出しの行と区切りの行は数えない。別の表に
-       同じ行が在るのは正しい (案と採用の文の 2 つの表など)。
+       同じ行が在るのは正しい (案と採用の文の 2 つの表など)。CHANGELIST の語数内訳では、異なる数を持つ同名の束も拒否する。
   467. **発信を止めているかどうかの記録が単一ソースと一致すること** (BLOCKING): 2026-09-09 に
        OSI Moderators が両リストへ「AI が全部または大半を書いたと疑われる投稿は拒否する」と
        投稿したため発信を止めた (`against.md` #119 / `ACD-OSI-BOTTLENECKS.md` B14)。
@@ -113,6 +113,41 @@ import subprocess
 import datetime as _dt461
 
 
+def _submission_claim458(window: str) -> bool:
+    """投稿先の直後40字にある既知の投稿済み表現を読む。曖昧な文の真偽は推定しない。"""
+    # 別の文・別の投稿先の提出済みを、この投稿先の状態へ結び付けない。
+    window = re.split(r"[。！？]|[.!?](?=\s|$)|license-(?:discuss|review)", window, maxsplit=1, flags=re.I)[0]
+    claim = re.search(r"投稿済み|提出済み?|submitted", window, re.I)
+    if not claim:
+        return False
+    # 「へは」は話題を示す助詞で、否定ではない。not は submitted の直前の場合だけ読む。
+    negative = re.search(r"まだ|出していない|未実施|未投稿|ではない|でもない|not sent|not yet|has not|nothing"
+                         r"|\b(?:not|never)\s*$", window[:claim.start()], re.I)
+    # 「提出済みではない」のように、既知の語の直後に付いた明示の否定も保持する。
+    after = re.match(r"\s*(?:ではない|ではありません|でない|じゃない)", window[claim.end():])
+    return not (negative or after)
+
+
+def _submission_regressions458() -> list[str]:
+    cases = [
+        ("へは提出済み。", True), ("へ提出済み。", True), ("に投稿済み。", True),
+        (": submitted on this date.", True), (": Submitted on this date.", True), (": SUBMITTED.", True),
+        (": not submitted.", False), (": NOT SUBMITTED.", False), (": Not Submitted.", False),
+        (": not yet submitted.", False), (": has not been submitted.", False), (": never submitted.", False),
+        ("へはまだ出していない。", False), ("へは未投稿。", False), ("へはまだ提出済みではない。", False),
+        ("へは提出済みではない。", False), ("へは提出済みではありません。", False),
+        (" is the future venue.", False), ("", False),
+        ("へは未提出。license-discuss へ提出済み。", False), ("へは未提出。補足資料は提出済み。", False),
+        ("へは提出済み。license-discuss へ未提出。", True), ("へは提出済み。別件は未提出。", True),
+        ("へは未提出、license-discuss へ提出済み。", False), ("へは提出済み、license-discuss へ未提出。", True),
+        (": pending. Notes submitted.", False), (": Submitted. Notes not submitted.", True),
+        (": pending! Notes submitted.", False), (": pending? Notes submitted.", False),
+        (" 1.4 was submitted.", True), (" 1.4 was not submitted.", False),
+    ]
+    return [f"投稿済み表現の対照 {i} が不一致" for i, (text, expected) in enumerate(cases, 1)
+            if _submission_claim458(text) != expected]
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -151,7 +186,7 @@ def run(ctx):
                 # 最も読まれるページなので、状態を述べる面として縛る。
                 "README.md",
             ]
-            _missing458, _false458 = [], []
+            _missing458, _false458 = [], _submission_regressions458()
             _others458 = {"license-discuss", "license-review"} - {_venue458}
             for _rel458 in _status458:
                 _p458 = ROOT / _rel458
@@ -169,16 +204,10 @@ def run(ctx):
                 #   書いた行に、無関係な否定語 (別の節の「でもない」) が同居していたため抑止された。
                 #   行という単位が粗すぎたのが原因なので、**近接** (venue の直後 40 字以内) で見る。
                 #   間に否定語が挟まる `license-review へはまだ出していない` は違反にしない。
-                _neg458 = re.compile(r"まだ|出していない|未実施|未投稿|ではない|でもない"
-                                     r"|not sent|not yet|has not|Not sent|へは|nothing")
-                _claim458 = re.compile(r"投稿済み|提出済|submitted")
                 for _o458 in _others458:
                     for _mo458 in re.finditer(re.escape(_o458), _t458):
                         _win458 = _t458[_mo458.end():_mo458.end() + 40]
-                        _mc458 = _claim458.search(_win458)
-                        if not _mc458:
-                            continue
-                        if _neg458.search(_win458[:_mc458.start()]):
+                        if not _submission_claim458(_win458):
                             continue
                         _ctx458 = _t458[max(0, _mo458.start() - 20):_mo458.end() + 40]
                         _false458.append(f"{_rel458}: …{_ctx458.strip()[:70]}…")
@@ -205,19 +234,22 @@ def run(ctx):
     # 到達できない文書は無いのと同じ。周辺文書は「疑問がリポジトリを見れば潰せる」ために
     # 増えており、入口に載らなければその目的を果たさない。
     import subprocess as _sp459
+    from _lib_dossier_navigation import document_references as _refs459, navigation_selftest_errors as _probe459
     _idx459 = ROOT / "LICENSES" / "README.md"
     if not _idx459.exists():
         check(False, "", "Check 459: LICENSES/README.md (索引) が無い — "
                          "周辺文書への入口が失われている", blocking=True)
     else:
         _txt459 = _idx459.read_text(encoding="utf-8")
+        _targets459, _ = _refs459(_txt459, _idx459)
         try:
             _ls459 = _sp459.run(["git", "ls-files", "-z", "LICENSES"], cwd=str(ROOT),
                                 capture_output=True, text=True, check=True)
             _docs459 = [ln for ln in _ls459.stdout.split("\0")
                         if ln.endswith(".md")]
             _miss459 = [d for d in _docs459
-                        if d != "LICENSES/README.md" and d.split("/")[-1] not in _txt459]
+                        if d != "LICENSES/README.md" and (ROOT / d).resolve() not in _targets459]
+            _miss459 += [f"索引参照の自己対照: {label}" for label in _probe459()]
             check(
                 not _miss459,
                 f"Check 459: LICENSES/*.md {len(_docs459) - 1} 件がすべて索引 (README.md) から到達できる",
@@ -239,8 +271,9 @@ def run(ctx):
     # 直したのに、**審査者が実際に着地するページは誰も見ていなかった**。全訳はしない方針なので、
     # 冒頭に英語の 1 ブロックだけを要求する。
     _hd459 = "\n".join(_txt459.splitlines()[:20]) if _idx459.exists() else ""
+    _head_targets459, _ = _refs459(_hd459, _idx459)
     check(
-        ("REVIEWERS.md" in _hd459) and ("English" in _hd459),
+        ((ROOT / "LICENSES/REVIEWERS.md").resolve() in _head_targets459) and ("English" in _hd459),
         "Check 459b: 索引の冒頭 20 行に英語の入口案内がある",
         ("Check 459b: LICENSES/README.md の冒頭 20 行に、英語で REVIEWERS.md を指す案内が無い。"
          "**このファイルはディレクトリを開いた審査者が最初に見る自動描画ページ**であり、"
@@ -644,8 +677,16 @@ def run(ctx):
     #   重なった行は数を揃える道具にも Check にも「2 か所」と数えられ、誤りを持ったまま網羅を名乗る。見出しと区切りの行は除く
     _sep467d = re.compile(r"^\|(?:\s*:?-+:?\s*\|)+\s*$")
     _dup467d = []
+    from _lib_draft_counts import word_bundles
     for _p467d in sorted((ROOT / "LICENSES").glob("*.md")):
-        _ls467d = _p467d.read_text(encoding="utf-8").splitlines()
+        _text467d = _p467d.read_text(encoding="utf-8")
+        _ls467d = _text467d.splitlines()
+        if re.fullmatch(r"ACD-\d+\.\d+-CHANGELIST\.md", _p467d.name) and "\n## 語数の内訳" in _text467d:
+            _bundles467d = _text467d.split("\n## 語数の内訳", 1)[1].split("\n## ", 1)[0]
+            try:
+                word_bundles(_bundles467d)
+            except ValueError as _error467d:
+                _dup467d.append(f"{_p467d.name}: 語数の内訳の {_error467d}")
         _i = 0
         while _i < len(_ls467d):
             if not _ls467d[_i].startswith("|"):
@@ -667,7 +708,7 @@ def run(ctx):
             _i = _j
     check(
         not _dup467d,
-        "Check 467d: LICENSES/*.md の表に、同じ表の中で先頭 150 字が重なる行が無い",
+        "Check 467d: LICENSES/*.md の表に先頭 150 字が重なる行が無く、CHANGELIST の語数内訳の束名が一意",
         (f"Check 467d: 同じ表の中で行が重なっている: {_dup467d[:5]}。重なった行は数を揃える道具 (sync_stated_counts) にも Check にも"
          "別の場所と数えられ、片方が古くても網羅を名乗る。1 行にまとめよ"),
         blocking=True,

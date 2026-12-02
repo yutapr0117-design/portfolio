@@ -28,14 +28,16 @@
 人 (と、最終的には弁護士と審査者) が判断する。
 
 使い方:
-    python3 .github/scripts/measure_clause_overlap.py LICENSES/ACD-1.4-DRAFT.txt
-    python3 .github/scripts/measure_clause_overlap.py --min 8 LICENSES/ACD-1.4-DRAFT.txt
+    python3 .github/scripts/measure_clause_overlap.py LICENSES/ACD-1.5-DRAFT.txt
+    python3 .github/scripts/measure_clause_overlap.py --min 8 LICENSES/ACD-1.5-DRAFT.txt
     python3 .github/scripts/measure_clause_overlap.py --compare BEFORE.txt AFTER.txt
     python3 .github/scripts/measure_clause_overlap.py --guard TRIAL.txt   # 468u の目印が残っているか
     python3 .github/scripts/measure_clause_overlap.py --sentences DRAFT.txt [N]   # 作用の条の長い文 (上位 N)
     python3 .github/scripts/measure_clause_overlap.py --sync BEFORE.txt AFTER.txt   # 採る commit で直す場所
     python3 .github/scripts/measure_clause_overlap.py --it-subject DRAFT.txt   # 主語が条・文書の文の中の it / its
     python3 .github/scripts/measure_clause_overlap.py --uses DRAFT.txt Work "Computational Use"   # 定義語を使う条
+
+例の 1.5 は現在の作業草案。凍結後の -DRAFT.txt は本文への案内なので、確定版を測るなら ACD-1.4.txt を渡す。
 """
 from __future__ import annotations
 
@@ -43,9 +45,11 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+from _lib_english_section_refs import SECTION_REFERENCE as _REF, referenced_clauses
+
+from moved_clauses import clauses as split_clauses
 
 SEP = "-" * 80
-CLAUSE_RX = re.compile(r"^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\.\s|\Z)", re.M | re.S)
 
 # 効果を運ぶ語。**網羅ではない** —— 反例探しの起点を作るための語彙で、ここに無い語の消失は拾わない。
 OPERATIVE = {
@@ -69,11 +73,53 @@ OPERATIVE = {
 
 
 def body(text: str) -> str:
-    return text.split(SEP, 1)[1] if SEP in text else text
+    r"""状態ブロックと終端以後の注記を、条文の語に混ぜない。
+
+    >>> body('Old quotation\n' + SEP + '\nCurrent terms.\nEND OF TERMS\nOld quotation.').strip()
+    'Current terms.'
+    >>> body('Current terms without a status block.')
+    'Current terms without a status block.'
+    """
+    text = text.split(SEP, 1)[1] if SEP in text else text
+    return re.split(r"(?m)^END OF TERMS\b", text, maxsplit=1)[0]
 
 
 def clauses(text: str) -> dict[str, str]:
-    return {k: " ".join(v.split()) for k, v in CLAUSE_RX.findall(body(text))}
+    r"""条の本文だけを測る。次の節・END OF TERMS・後書きは含めない。
+
+    >>> source = "1. TERMS\n  1.1  You may use.\n2. OTHER\n  2.1  You may copy.\nEND OF TERMS\nPublic explanation."
+    >>> clauses(source)
+    {'1.1': 'You may use.', '2.1': 'You may copy.'}
+    >>> clauses(source.replace('Public explanation.', 'Revised explanation.')) == clauses(source)
+    True
+    >>> clauses(source.replace('You may copy.', 'You may not copy.')) == clauses(source)
+    False
+    >>> clauses(source.replace('may copy.', 'may\n       copy.')) == clauses(source)
+    True
+    """
+    return split_clauses(text)
+
+
+def measured_clauses(text: str, label: str = "input") -> dict[str, str]:
+    r"""本文を読めない状態を、計測した0条へ変えない。
+
+    >>> measured_clauses("  1.1 You may copy.\n")
+    {'1.1': 'You may copy.'}
+    >>> for text in ("", " \n", "THIS FILE IS A POINTER, NOT A LICENCE TEXT."):
+    ...     try:
+    ...         measured_clauses(text)
+    ...     except ValueError:
+    ...         pass
+    ...     else:
+    ...         raise AssertionError(text)
+    """
+    try:
+        result = clauses(text)
+    except SystemExit:  # moved_clauses.clauses は読めない本文で exit 2 する (5204)。ここでは ValueError に揃える (5914)
+        result = {}
+    if not result:
+        raise ValueError(f"{label}: 条文を一つも読めない。空の入力や本文への案内を、計測結果0件として扱わない")
+    return result
 
 
 def preamble(text: str) -> str:
@@ -124,19 +170,27 @@ def phrase_families(ov: list[tuple[str, str, int, str]]) -> list[tuple[str, set[
 
     連結成分 (families) は汎用の言い回しが多くの条を数珠つなぎにし、1.4 草案では 37 条が 1 族になる。
     人が「同じ働きを言い直しているか」を読むのは言い回しの単位なので、こちらを主に使う。
+
+    >>> cs = {'1.1': 'You may use this work under these terms. You may reuse this work under these terms.',
+    ...       '1.2': 'One can use this work under these terms. One can reuse this work under these terms.'}
+    >>> sorted(phrase for phrase, _ in phrase_families(overlaps(cs, 5)))
+    ['reuse this work under these terms.', 'use this work under these terms.']
+    >>> [(p, sorted(cs)) for p, cs in phrase_families([('1.1', '1.2', 3, 'same words here'), ('1.1', '1.2', 4, 'These same words here.')])]
+    [('These same words here.', ['1.1', '1.2'])]
     """
-    norm = lambda t: " ".join(w.lower().strip(".,;:()\"'") for w in t.split())
-    fam: dict[str, set[str]] = defaultdict(set)
-    rep: dict[str, str] = {}
+    norm = lambda t: tuple(w.lower().strip(".,;:()\"'") for w in t.split())
+    fam: dict[tuple[str, ...], set[str]] = defaultdict(set)
+    rep: dict[tuple[str, ...], str] = {}
     for a, b, _, txt in ov:
         k = norm(txt)
         fam[k] |= {a, b}
         rep.setdefault(k, txt)
     # 他の言い回しに丸ごと含まれ、条の集合も同じものは落とす (同じ一致の短い切れ端)
-    keys = sorted(fam, key=len, reverse=True)
+    keys = sorted(fam, key=lambda tokens: len(" ".join(tokens)), reverse=True)
     out = []
     for k in keys:
-        if any(k != o and k in o and fam[k] <= fam[o] for o in keys):
+        if any(k != o and fam[k] <= fam[o]
+               and any(o[i:i + len(k)] == k for i in range(len(o) - len(k) + 1)) for o in keys):
             continue
         out.append((rep[k], fam[k]))
     return sorted(out, key=lambda r: (-len(r[1]), -len(r[0].split())))
@@ -215,29 +269,30 @@ def permit_count(s: str) -> int:
 
 
 def changed_sentences(cb: dict[str, str], ca: dict[str, str]) -> list[tuple[str, str]]:
-    """(条, 文)。After の文のうち Before の同じ条に無い文。"""
+    """(条, 文)。順序つき照合で旧版に対応しない出現 (新設・変更・移動の候補)。"""
+    from _lib_sentence_occurrences import sentence_alignment
     out = []
     for c in ca:
         if cb.get(c) == ca[c]:
             continue
-        sb = {" ".join(x.split()) for x in _SENT.split(" ".join(cb.get(c, "").split()))}
-        out += [(c, x) for x in (" ".join(y.split()) for y in _SENT.split(" ".join(ca[c].split()))) if x and x not in sb]
+        _, sa, paired = sentence_alignment(cb.get(c, ""), ca[c], _SENT)
+        out += [(c, sent) for j, sent in enumerate(sa) if j not in paired]
     return out
 
 
 def pronoun_shift(cb: dict[str, str], ca: dict[str, str]) -> list[tuple[str, str, str, str]]:
-    """(条, 代名詞, 文の抜粋, 理由)。理由は「文が変わった」か「直前の文が変わった」。"""
+    """(条, 代名詞, 文の抜粋, 理由)。同文の出現増・移動も再読の候補に含める。"""
+    from _lib_sentence_occurrences import sentence_alignment
     out = []
     for c in ca:
         if cb.get(c) == ca[c]:
             continue
-        sb = [" ".join(x.split()) for x in _SENT.split(" ".join(cb.get(c, "").split())) if x.strip()]
-        sa = [" ".join(x.split()) for x in _SENT.split(" ".join(ca[c].split())) if x.strip()]
+        sb, sa, paired = sentence_alignment(cb.get(c, ""), ca[c], _SENT)
         for j, sent in enumerate(sa):
-            if sent not in sb:
-                why = "文が変わった"
+            if j not in paired:
+                why = "文が変わった" if sent not in sb else "文の出現が増えた・移動した"
             else:
-                i = sb.index(sent)
+                i = paired[j]
                 prev_b, prev_a = (sb[i - 1] if i else None), (sa[j - 1] if j else None)
                 if prev_b == prev_a:
                     continue
@@ -247,21 +302,37 @@ def pronoun_shift(cb: dict[str, str], ca: dict[str, str]) -> list[tuple[str, str
     return out
 
 
-# 条の参照。"Section 6.5" / "Sections 5.3 and 12.4" / "(Section 6.5)" の条番号を拾う。
-_REF = re.compile(r"\bSections? (\d+\.\d+)((?:(?:,| and| or|,? and|,? or) \d+\.\d+)*)")
 # 参照先の**内容を述べる**形 (参照先に意味のある文が残っているかを読む必要がある)。単なる指し先 "(Section 6.5)" と区別する。
 _DESCRIPTIVE = re.compile(r"\b(purpose|reason|rule|principle|limit|result|question|test|meaning|definition|"
                           r"stated in|states|given in|described in|set out in|explains?|says|why|as .{0,30}provides?)\b", re.I)
 
 
 def refs_to(cl: dict[str, str], target: str) -> list[tuple[str, str, bool]]:
-    """target 条を参照している箇所: (参照する条, 前後の文脈, 内容を述べる形か)。"""
+    """target 条を参照している箇所: (参照する条, 前後の文脈, 内容を述べる形か)。
+
+    >>> cl = {'8.1': 'Grant.', '8.2': 'Term.', '8.3': 'Other.', '8.4': 'Result.',
+    ...       '8.5': 'Sections 8.1 to 8.4 are subject to Section 2.7.'}
+    >>> [item[0] for item in refs_to(cl, '8.3')]
+    ['8.5']
+    >>> cl = {'3.1': 'Grant.', '4.1': 'Grant.', '5.1': 'Promise.', '6.1': 'Other.',
+    ...       '6.5': 'Sections 3 to 5 and 8 would in any event permit.'}
+    >>> [item[0] for item in refs_to(cl, '4.1')]
+    ['6.5']
+    >>> refs_to(cl, '6.1')
+    []
+    >>> refs_to({'8.1': 'Term.', '2.1': 'Section 8.12 states a rule.'}, '8.1')
+    []
+    >>> refs_to({'2.1': 'Section 2.1 states a rule.'}, '2.1')
+    []
+    >>> refs_to({'2.1': 'Section 8.1 states why it matters.', '8.1': 'Term.'}, '8.1')[0][2]
+    True
+    """
     out = []
     for k, v in cl.items():
         if k == target:
             continue
         for m in _REF.finditer(v):
-            nums = [m.group(1)] + re.findall(r"\d+\.\d+", m.group(2) or "")
+            nums = referenced_clauses(m.group(1), cl)
             if target in nums:
                 ctx = v[max(0, m.start() - 70):m.end() + 25]
                 # 内容を述べる語は参照の前にも後ろにも来る ("the purpose stated in Section 6.5" /
@@ -290,7 +361,7 @@ _REASON_REF = (r"(?:§|Section )({n})(?!\d)(?:'s own text| gives| explains| stat
 # against.md はファイル単位で外向き: 入口が審査者に読ませる全ラウンド通しの一覧で、版を付けない現在形の行
 # (#133 "ours is stated in the licence itself") は出す版が変わると偽になる。行単位に分けないのは、日付の有無で
 # 近似すると日付を含む #133 を落とすから —— 余分に拾う誤りは 1 行読めば済むが、見落としは偽の主張を提出する。
-_OUTWARD = re.compile(r"(submission[^/]*|review-responses[^/]*|clause-reference|faq|comparison|against|objection-map|REVIEWERS[^/]*|"
+_OUTWARD = re.compile(r"(submission[^/]*|review-responses[^/]*|clause-reference(?:-\d+)?|faq|FAQ|comparison|against|objection-map|REVIEWERS[^/]*|"
                       r"SUBMISSION-MATERIALS[^/]*|READY-TO-SUBMIT|QUESTIONS-FOR-COUNSEL[^/]*|QUESTION-INDEX|README|ADOPTING)\.md$")  # QUESTION-INDEX は 2026-11-23 (cd の報告)
 
 
@@ -360,12 +431,12 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
     (初版で 29 件中ほぼ全部が誤検出)。強だけにすると試作 f の誤検出 8 件は消えたが、clause-reference.md の
     「| **8.4** | … 1.4 草案は "as to the Covered Rights" へ改めた」(本物の依拠・句は他の条にも在る) を落とした。
     """
-    rest = _grams(after_all, k)
-    grams = {}
+    rest = _grams(body(after_all), k)
+    grams: dict[str, list[tuple[str, bool]]] = defaultdict(list)
     for sec, (b, a) in changed.items():
         gone = _grams(b, k) - _grams(a, k)
         for g in gone:
-            grams[g] = (sec, g not in rest)
+            grams[g].append((sec, g not in rest))
     # 外した句の代名詞を先行詞へ置き換えた言い換え (2026-11-12・portfolio-aa が T56 で見つけた穴): 記録は
     #   "alongside them" を "alongside the licences" と書く。代名詞の直前の語 + (冠詞) + 変更前の条にある複数名詞
     _pron = {}
@@ -386,11 +457,12 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
         for ln, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             hit = None
             for g in _gram_list(line, k):
-                if g in grams:
-                    sec, strong = grams[g]
+                for sec, strong in grams.get(g, ()):
                     if strong or re.search(r"(?<![\d.])" + re.escape(sec) + r"(?![\d])", line):
                         hit = (g, sec, strong)
                         break
+                if hit:
+                    break
             if hit:
                 g, sec, strong = hit
                 tier = "外した語の引用" if strong else "条から外した語 (本文の他所に残る) を、条番号つきで引く"
@@ -410,7 +482,7 @@ def external_reliance(changed: dict[str, tuple[str, str]], after_all: str,
 
 
 def report(path: Path, n: int) -> None:
-    cl = clauses(path.read_text(encoding="utf-8"))
+    cl = measured_clauses(path.read_text(encoding="utf-8"), str(path))
     tot = sum(len(words(v)) for v in cl.values())
     ov = overlaps(cl, n)
     fam = families(ov)
@@ -524,7 +596,7 @@ def universal_mark(w: str, named: list[str], exc: bool) -> tuple[str, str]:
 
 
 def compare(before: Path, after: Path, n: int) -> None:
-    cb, ca = clauses(before.read_text(encoding="utf-8")), clauses(after.read_text(encoding="utf-8"))
+    cb, ca = measured_clauses(before.read_text(encoding="utf-8"), str(before)), measured_clauses(after.read_text(encoding="utf-8"), str(after))
     tb, ta = sum(len(words(v)) for v in cb.values()), sum(len(words(v)) for v in ca.values())
     ob, oa = overlaps(cb, n), overlaps(ca, n)
     print(f"# Before {before.name}: {len(cb)} 条 / {tb} 語 / 重複 {len(ob)} 箇所 / 族 {len(phrase_families(ob))}")
@@ -536,7 +608,7 @@ def compare(before: Path, after: Path, n: int) -> None:
         print(f"#   ⚠ 新たに宙に浮いた: §{k}: …{ctx}…")
     _cs = changed_sentences(cb, ca)
     _cmp = [(k, m.group(0), sent[max(0, m.start() - 50):m.end() + 40]) for k, sent in _cs for m in _COMPARE.finditer(sent)]
-    print(f"# 変わった文の比較・照応の句 (相手が書かれているか読む): {len(_cmp)}")
+    print(f"# 変更・新設・移動の候補文の比較・照応の句 (相手が書かれているか読む): {len(_cmp)}")
     for k, w, ctx in _cmp:
         print(f"#   ・ §{k} {w!r}: …{ctx}…")
     _pv = [(k, permit_count(cb.get(k, "")), permit_count(ca[k])) for k in ca if cb.get(k) != ca[k]]
@@ -545,7 +617,7 @@ def compare(before: Path, after: Path, n: int) -> None:
     for k, b_, a_ in _pv:
         print(f"#   ⚠ §{k}: {b_} → {a_}")
     _ps = pronoun_shift(cb, ca)
-    print(f"# 文が変わったか直前の文が変わった文の代名詞: {len(_ps)} (先行詞を読み直す・形式主語の it も出る)")
+    print(f"# 文の出現か直前の文が変わった候補の代名詞: {len(_ps)} (先行詞を読み直す・形式主語の it も出る)")
     for k, w, ctx, why in _ps:
         print(f"#   ・ §{k} [{why}] {w!r}: …{ctx}…")
     # 参照の宙づり (2026-11-04・25 の依頼): 内容が変わった条を参照している箇所を全部挙げる。
@@ -617,7 +689,7 @@ def guard(path: Path) -> int:
     from _lib_draft_markers import EFFECT_MARKERS_468U, gap_losses, state_hits
     from _lib_draft_counts import with_changes
     _txt = with_changes(path)  # 外へ出した変更の一覧も冒頭として読む (2026-11-20・案 A の準備)
-    cl = clauses(_txt)
+    cl = measured_clauses(_txt, str(path))
     lack = [(s, mk) for s, mk in EFFECT_MARKERS_468U if mk not in cl.get(s, "")]
     print(f"# {path.name}: 468u の目印 {len(EFFECT_MARKERS_468U)} 件のうち欠けているもの {len(lack)} 件")
     for s, mk in lack:
@@ -653,7 +725,7 @@ def uses(path: Path, terms: list[str]) -> int:
 
     定義を狭める試作 (例: §1.3 の "Work") の前に、到達範囲が変わりうる条を一覧にするため (2026-11-04・B15)。
     """
-    cl = clauses(path.read_text(encoding="utf-8"))
+    cl = measured_clauses(path.read_text(encoding="utf-8"), str(path))
     key = lambda c: tuple(int(x) for x in c.split("."))
     for t in terms:
         rx = re.compile(r"(?<![A-Za-z-])" + re.escape(t) + r"(?![A-Za-z-])")
@@ -666,7 +738,7 @@ def uses(path: Path, terms: list[str]) -> int:
 def sentences(path: Path, top: int = 15) -> int:
     """作用の条の文を語数の多い順に出す (2026-11-12・portfolio-aa の依頼: 長文を分ける試作の起点)。"""
     rows = []
-    for c, v in clauses(path.read_text(encoding="utf-8")).items():
+    for c, v in measured_clauses(path.read_text(encoding="utf-8"), str(path)).items():
         for sent in _SENT.split(" ".join(v.split())):
             rows.append((len(sent.split()), c, sent))
     rows.sort(key=lambda r: -r[0])
@@ -681,7 +753,7 @@ def it_subject(path: Path) -> int:
     (2026-11-12・portfolio-aa の T60 の型: 文の主語と違うもの —— Dedicator や Work —— を指す it)。先行詞は読む人が決める。"""
     rows = []
     subj = re.compile(r"^(?:Sections? \d|This Section|This Dedication|Nothing in (?:this|Section)|Section \d)")
-    for c, v in clauses(path.read_text(encoding="utf-8")).items():
+    for c, v in measured_clauses(path.read_text(encoding="utf-8"), str(path)).items():
         for sent in _SENT.split(" ".join(v.split())):
             if subj.match(sent):
                 rows += [(c, m.group(0), sent[max(0, m.start() - 50):m.end() + 30]) for m in re.finditer(r"\b(?:it|its)\b", sent)]
@@ -698,7 +770,7 @@ def sync(before: Path, after: Path) -> int:
     出すのは場所で、直すかどうか (記録として残す行もある) は読む人が決める。
     """
     tb, ta = before.read_text(encoding="utf-8"), after.read_text(encoding="utf-8")
-    cb, ca = clauses(tb), clauses(ta)
+    cb, ca = measured_clauses(tb, str(before)), measured_clauses(ta, str(after))
     chg = [c for c in sorted(set(cb) | set(ca), key=lambda c: tuple(int(x) for x in c.split("."))) if cb.get(c) != ca.get(c)]
     sep = "-" * 80
     wb, wa = (len((t.split(sep, 1)[1] if sep in t else t).split()) for t in (tb, ta))
@@ -733,7 +805,43 @@ def sync(before: Path, after: Path) -> int:
     return 0
 
 
+def minimum_words(value: str) -> int:
+    """一致する語の最小数は正の整数。0 語の一致で条の重複を作らない。
+
+    >>> minimum_words("1"), minimum_words("+8"), minimum_words("06")
+    (1, 8, 6)
+    >>> for value in ("0", "-1", "bad", "1.5", ""):
+    ...     try:
+    ...         minimum_words(value)
+    ...     except ValueError:
+    ...         pass
+    ...     else:
+    ...         raise AssertionError(value)
+    """
+    count = int(value)
+    if count < 1:
+        raise ValueError("--min は 1 以上の整数が要る")
+    return count
+
+
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        import doctest
+        result = doctest.testmod(optionflags=doctest.ELLIPSIS)
+        print(f"self-test: {result.attempted - result.failed} passed")
+        return 1 if result.failed else 0
+    if argv == ["--min-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"minimum words self-test: {result.attempted - result.failed} passed")
+        return 1 if result.failed else 0
+    if argv == ["--self-test-references"]:
+        import doctest
+        import _lib_english_section_refs
+        results = (doctest.testmod(), doctest.testmod(_lib_english_section_refs))
+        failed, attempted = sum(r.failed for r in results), sum(r.attempted for r in results)
+        print(f"clause reference controls: {attempted - failed} / {attempted}")
+        return int(failed > 0 or attempted == 0)
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0 if argv else 2
@@ -750,7 +858,11 @@ def main(argv: list[str]) -> int:
     n = 6
     if "--min" in argv:
         i = argv.index("--min")
-        n = int(argv[i + 1])
+        try:
+            n = minimum_words(argv[i + 1])
+        except (IndexError, ValueError) as error:
+            print(f"ERROR: --min は 1 以上の整数が要る: {error}", file=sys.stderr)
+            return 2
         del argv[i:i + 2]
     if argv and argv[0] == "--compare" and len(argv) == 3:
         compare(Path(argv[1]), Path(argv[2]), n)
@@ -763,6 +875,15 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--input-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"overlap input self-test: {result.attempted - result.failed} passed")
+        sys.exit(1 if result.failed else 0)
     if sys.version_info < (3, 10):
         sys.exit("python 3.10+ が要る")
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        sys.exit(2)

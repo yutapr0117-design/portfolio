@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_provenance.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-08
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSES/ACD-1.0.submission.md §E.1
 ---
 
@@ -17,12 +17,26 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 ## How (usage)
 
+Check 473b は、折り返した散文を一つの段落として訂正の印を照合する。行単位の判定を先に失敗させない。表の別行・リストの別項目・見出し・引用の境界を越えて印を借りない。`correction_unit_selftest_errors()` は実 Check を一時 corpus へ適用し、Check 489 から正常な是正史と未訂正の言明の両方を検査する。
+
 `check_repository_consistency.py` が `run(_ctx)` で呼ぶ。単体では走らせない。
+
+Check 473dは法源の本文境界かBody-SHA256欄を持つ写しを検査対象とし、ヘッダのhashが一意で形式が正しく、本文と一致することを確かめる。hashの削除・不正化・重複を旧形式として免除しない。両方の印が無い従来の写しは今までどおり母数の外とする。10個の合成対照を同じCheckから実行する。
+
+Check 473b は、主要4面に目的の出所が在ることに加え、旧 `Provenance.` と現行 `Provenance of the drafting.` のラベルで始まる各段落に `aim at/for external approval` が在ることを確かめる。空行・別の箇条書き・見出し・表・引用ブロックの開始・区切り線で段落を分け、引用の折り返しは結び、fenceと段落の外の字下げコード例は対象にしない。1200字の窓で隣の説明を借りたり、長い正しい開示を落としたりしない。26の合成対照を同じCheckで実行する。
+
+英語の目的の定型句 `aim at/for external approval` は、473 の肯定側と 473b の主要面・来歴段落で
+共通の `has_external_goal()` に当てる。直前の `not` / `never` / `no longer` / `n't`（曲がった引用符も）
+による明示否定を、目的が肯定されている証拠にしない。改行と強調記法を畳んでから読む。
+`not only aim …` や、別の文・節の否定は目的の否定へ伝播させない。22 の合成対照を Check 473b 内で毎回実行する。
 
 ## Constraints
 
 - **肯定の半分を同じ段落に置く**: 「人間は起草を指示していない」だけを書くと、人間の関与を実際より小さく述べる。方向を人が決めたことを同じ段落に書く
 - **免除は欠陥の記録に限る**: 訂正の注一般は免除しない
+- ラベルと目的の定型句を検査する範囲であり、来歴の説明の真実性や、自由な言い換えの意味まで判定しない。検査のために実際の来歴を変更しない。
+
+- **局所的な定型句の照合**: 上記の直前の否定だけを扱う。一般の英語・日本語の意味、矛盾する複数の主張のどちらが真か、来歴そのものの真偽は認定しない。段落の範囲や訂正印の規則とは別の検査である。
 
 ## Change impact
 

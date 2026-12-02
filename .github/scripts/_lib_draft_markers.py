@@ -11,12 +11,21 @@ NOTICE_LEAD = "To apply this Dedication"
 TEXT_RULE_LEADS = ("The text of this Dedication may be copied", "Anyone may copy and distribute this text")
 
 
+def _operative_body(text):
+    """区切り線より前の変更メモと END OF TERMS より後の付記を条の根拠にしない。"""
+    body = re.split(r"(?m)^-{80}\r?$", text, maxsplit=1)[-1]
+    return re.split(r"(?m)^END OF TERMS[ \t]*\r?$", body, maxsplit=1)[0]
+
+
 def clause_by_lead(text, leads):
-    """書き出しが leads のどれかに一致する条の (番号, 条の原文 [次の条の手前まで])。無ければ (None, "")。"""
-    for m in re.finditer(r"(?ms)^  (\d+\.\d+) (.*?)(?=^  \d+\.\d+ |^\d+\. [A-Z]|^END OF TERMS|\Z)", text):
+    """本文で書き出しが一致する唯一の条。無ければ (None, "")、複数なら曖昧なまま選ばず拒否する。"""
+    matches = []
+    for m in re.finditer(r"(?ms)^  (\d+\.\d+) (.*?)(?=^  \d+\.\d+ |^\d+\. [A-Z]|\Z)", _operative_body(text)):
         if " ".join(m.group(2).split()).startswith((leads,) if isinstance(leads, str) else leads):
-            return m.group(1), m.group(0)
-    return None, ""
+            matches.append((m.group(1), m.group(0)))
+    if len(matches) > 1:
+        raise ValueError(f"書き出しに一致する条が一つに定まらない: {[number for number, _ in matches]}")
+    return matches[0] if matches else (None, "")
 
 
 # 468u の目印 (条, 句)。checks_license_draft.py (Check 468u) と measure_clause_overlap.py --guard が同じ一覧を import して
@@ -132,10 +141,73 @@ GAP_WORDS_468D = ("model", "parameter set", "weight", "embedding", "output")
 
 def gap_losses(draft_body):
     """草案の本文 (区切り線の後) から、gap を担う節の目印か gap の核の語が消えていれば、その一覧を返す。"""
+    draft_body = _operative_body(draft_body)
     def sec(txt, n):
-        m = re.search(r"^%d\. [A-Z].*?(?=^\d+\. [A-Z])" % n, txt, re.M | re.S)
+        m = re.search(r"^%d\. [A-Z].*?(?=^\d+\. [A-Z]|\Z)" % n, txt, re.M | re.S)
         return re.sub(r"\s+", " ", m.group(0)).strip() if m else ""
     lost = [f"§{n} から gap の中身が消えている: {mk!r}"
             for n, ms in GAP_MARKERS_468D.items() for mk in ms if mk not in sec(draft_body, n)]
     lost += [f"gap の核の語 {kw!r} が草案から消えている" for kw in GAP_WORDS_468D if kw not in draft_body.lower()]
     return lost
+
+
+def self_test():
+    """合成本文だけで、外側の引用・曖昧な条・最後の節の境界を対照する。"""
+    rule = "-" * 80
+    real = ("1. TERMS\n  1.1  To apply this Dedication, use this notice:\n"
+            "           REAL NOTICE\n  1.2  Other term.\nEND OF TERMS\n")
+    sample = "  9.9  To apply this Dedication, old sample:\n           OLD SAMPLE\n"
+    absent = "1. TERMS\n  1.2  Other term.\nEND OF TERMS\n"
+    cases = [
+        ("legacy without separator", real, NOTICE_LEAD, "1.1"),
+        ("folded lead", real.replace("apply this", "apply\n       this"), NOTICE_LEAD, "1.1"),
+        ("pre-body sample", sample + rule + "\n" + real, NOTICE_LEAD, "1.1"),
+        ("pre-body sample only", sample + rule + "\n" + absent, NOTICE_LEAD, None),
+        ("appendix sample only", absent + sample, NOTICE_LEAD, None),
+        ("appendix sample after real clause", real + sample, NOTICE_LEAD, "1.1"),
+        ("two operative notices", real.replace("  1.2  Other term.", sample), NOTICE_LEAD, "ambiguous"),
+        ("duplicate clause number", real.replace("  1.2  Other term.", sample.replace("9.9", "1.1")), NOTICE_LEAD, "ambiguous"),
+        ("old text rule", "  16.4  " + TEXT_RULE_LEADS[0] + ".\n", TEXT_RULE_LEADS, "16.4"),
+        ("new text rule", "  10.5  " + TEXT_RULE_LEADS[1] + ".\n", TEXT_RULE_LEADS, "10.5"),
+        ("two text rules", "  16.4  " + TEXT_RULE_LEADS[0] + ".\n  10.5  " + TEXT_RULE_LEADS[1] + ".\n", TEXT_RULE_LEADS, "ambiguous"),
+        ("missing lead", absent, NOTICE_LEAD, None),
+        ("empty input", "", NOTICE_LEAD, None),
+        ("final clause at EOF", sample, NOTICE_LEAD, "9.9"),
+    ]
+    failed = []
+    for name, text, lead, expected in cases:
+        try:
+            number, block = clause_by_lead(text, lead)
+            ok = number == expected
+            if number == "1.1":
+                ok = ok and "REAL NOTICE" in block and "OLD SAMPLE" not in block
+        except ValueError:
+            ok = expected == "ambiguous"
+        if not ok:
+            failed.append(name)
+    # 目印自体の妥当性でなく、同じ目印を本文の内外へ置いたときの境界を測る。
+    body = "\n".join(f"{n}. SECTION\n  {n}.1  " + "\n       ".join(markers)
+                     for n, markers in GAP_MARKERS_468D.items())
+    body += "\n       " + " ".join(GAP_WORDS_468D) + "\n"
+    without_weight = body.replace("weight", "") + "5. LATER SECTION\n"
+    boundary_cases = [
+        ("last gap section at EOF", body, []),
+        ("last gap section before END", body + "END OF TERMS\n", []),
+        ("keyword only in header", "weight\n" + rule + "\n" + without_weight, ["gap の核の語 'weight' が草案から消えている"]),
+        ("keyword only in appendix", without_weight + "END OF TERMS\nweight\n", ["gap の核の語 'weight' が草案から消えている"]),
+    ]
+    for name, text, expected in boundary_cases:
+        if gap_losses(text) != expected:
+            failed.append(name)
+    return len(cases) + len(boundary_cases), failed
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["--self-test"]:
+        count, failed = self_test()
+        for name in failed:
+            print(f"FAIL: {name}")
+        print(f"self-test: {count - len(failed)} / {count} operative-boundary checks passed")
+        raise SystemExit(1 if failed else 0)
+    print(__doc__)

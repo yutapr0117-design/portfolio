@@ -41,17 +41,17 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        able to see** in order to ensure we know what it is is being approved/disapproved)"* と
        述べ、その submitter は **大学サーバー上の複製が古いまま残る**ことを自ら述べた。
        判定は**空白を正規化した語単位の一致**で行う (メールの折り返しは byte を変えるが
-       テキストの同一性を変えないため)。**版は file 自身から導出する** —— 貼り付け部分の
-       先頭が一致する `LICENSES/ACD-<版>.txt` を探し、見つからなければ RED。
+       テキストの同一性を変えないため)。**版は貼り付け本文の Version 行から導出する** —— 対応する `LICENSES/ACD-<版>.txt`
+       （未凍結なら `-DRAFT.txt`）の版付き本文と比べ、正本が見つからなければ RED。管理ヘッダは送信本文へ含めない。
        ⚠ **射程を正直に書く**: 本 Check は**一致**しか見ない。**届いたかどうかは別の層**であり、
        我々の投稿が moderation で拒否されている事実 (`against.md` #215 / #222) は救えない。
        ⚠ **語の精度**: 候補集合 `ACD-[0-9]*.txt` には**凍結されていない次版の草案も入る**
        （どの file かは Check 468 が導出する）。**比べているのは「リポジトリにある正本」であって、常に「凍結
        テキスト」とは限らない。** 草案を送ることは無いので実害は無いが、**Check の言葉が対象を
        実際より狭く述べるのは、次に読む人へ誤った前提を渡す**（#1103 と同じ規律）。
-       導出は 2026-09-27 に 3 版すべてで隔離検証した —— 1.0 / 1.1 / 1.2 草案のいずれも
-       先頭行が 20 字以上で一意に決まり、貼り付け本文から正しい正本を選べる。
-       ⚠ **mutation は登録しない（理由を残す）**: 非 vacuity は手で 2 通り実測してある
+       2026-11-30 に再検証: 版によらない先頭行や凍結ファイルの管理ヘッダでは正本を選べなかった。
+       Version 行で選び、1.0 と凍結1.4の本文、未知版、改変、切断、空白の対照で確かめる。
+       ⚠ **以下は当初 mutation を登録しなかった理由の記録**（現在は送信控え1語の mutation が登録済み）。当初は2通りを手で実測した
        （貼り付け本文の 1 語を書き換える → 「語 15 番目で食い違う」で RED / 末尾 120 行を削る →
        「途中で切れている」で RED）。**登録しないのは、この Check の対象が `rounds/` だから**で、
        probe は mutate → 復元の順に動くが **SIGTERM で中断すると mutated のまま残る**
@@ -74,6 +74,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        （`1.1` / `1.2` / successor / draft / 草案）は、版を明示した引用として許す。
        **(472c・2026-09-24)** 入口ページ `REVIEWERS.md` が審査者に貼らせる検証コマンドの**期待値**
        （sh ブロックのコメント `→ expect N` / `→ N× OK`）が、**実際に実行した結果と一致する**こと。
+       終了コード・stderr・digest の全行も照らす。一部の `OK` と別の失敗が混在する結果を成功としない。
+       `grep -c` の未一致 (終了 1・0 件) は正当な対照として保つ。
        `grep` で始まるコマンドだけを実行する。#190 は同じページの期待値が実行結果と食い違っていた件を
        手で直したが、**機械で照合する層が無かった**。さらに 2026-09-24、置換テキストの検査が
        `<[a-z]+>` で**複数語の雛形 `<location of this file>` を拾えず 0 を返していた** ——
@@ -113,6 +115,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        雛形の 1 欄 `<location of this file>` の存在を同じ文で限定していること。§4c は数え方を直して
        期待値 1 にしたが、**同じ主張を無限定で繰り返す面が 5 つ残っていた**（REVIEWERS.md に 2 つ、
        submission-reference §3、review-rules、mirror doc）。記録である `against.md` は対象外。
+       **(472q・2026-12-01)** 提出対象の版の一意性台帳も行の語法・根拠の記載形式を検証する。
+       最新草案の計測が成功していても、提出版の台帳の欠落・空欄・形式違反を代わりに確認したとはしない。
        **(472f・2026-09-26)** 提出パケットの**版に紐づく欄**（識別子・Version・版付き URL・件名・
        SPDX 依頼の Full name）が `SUBMISSION-TARGET` の版と一致すること。確定手順 (3) は「Check 444 が
        一致を強制する」と書いていたが **444 は `submission.md` を読んでいなかった**（存在しない強制の主張）。
@@ -121,7 +125,90 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 import hashlib
 import re
 
+from clause_ref_lint import without_clause_numbers
+
 from _lib_dossier import is_against  # register (against) の file の一覧は 1 か所
+
+
+
+LICENSE_HEADER = re.compile(
+    r"(?m)^[ \t]*Autonomous Commons Dedication[ \t]*\n[ \t]*Version[ \t]+(\d+\.\d+)[ \t]*(?:\n|$)")
+
+
+def sent_license_problems(sent: str, texts: dict[str, str]) -> tuple[int, list[str]]:
+    r"""送信本文が名乗る版を選び、凍結ファイルの管理ヘッダを除いて比べる。
+
+    >>> one = 'Autonomous Commons Dedication\nVersion 1.0\nYou may copy.\nEND OF TERMS'
+    >>> four = one.replace('1.0', '1.4').replace('copy.', 'use.')
+    >>> texts = {'ACD-1.0.txt': one, 'ACD-1.4.txt': 'ACD-1.4 -- FROZEN TEXT.\n' + four}
+    >>> sent_license_problems(one, texts)
+    (1, [])
+    >>> sent_license_problems(four, texts)
+    (1, [])
+    >>> sent_license_problems(four.replace('may use', 'may not use'), texts)[1] != []
+    True
+    >>> sent_license_problems(four.replace('1.4', '9.9'), texts)[1] != []
+    True
+    >>> sent_license_problems(four.removesuffix('END OF TERMS'), texts)[1] != []
+    True
+    >>> sent_license_problems(four.replace('Autonomous', '  Autonomous').replace('Version', '    Version'), texts)
+    (1, [])
+    >>> sent_license_problems('Please review Autonomous Commons Dedication 1.4.', texts)
+    (0, [])
+    >>> sent_license_problems(one + '\n' + four, texts)
+    (2, [])
+    """
+    bad = []
+    headers = list(LICENSE_HEADER.finditer(sent))
+    for header in headers:
+        version = header.group(1)
+        name = next((n for n in (f'ACD-{version}.txt', f'ACD-{version}-DRAFT.txt') if n in texts), None)
+        if name is None:
+            bad.append(f'ACD-{version} と名乗る貼り付け本文の正本が無い')
+            continue
+        source = texts[name]
+        start = LICENSE_HEADER.search(source)
+        if not start or start.group(1) != version:
+            bad.append(f'{name}: 正本の版付き本文見出しが無いか、版が違う')
+            continue
+        expected = source[start.start():].split()
+        actual = sent[header.start():].split()
+        mismatch = next((i for i, (a, b) in enumerate(zip(expected, actual)) if a != b), None)
+        if mismatch is not None:
+            bad.append(f'{name}: 語 {mismatch} 番目で食い違う (正本={expected[mismatch]!r} / 送信={actual[mismatch]!r})')
+        elif len(actual) < len(expected):
+            bad.append(f'{name}: 途中で切れている ({len(actual)} 語 / 正本 {len(expected)} 語)')
+    return len(headers), bad
+
+
+def submission_fact_matches(value: str, pattern: str) -> bool:
+    """A punctuation placeholder is not an answer; an explicit None/N/A is.
+
+    This checks presence, not whether the factual claim is correct. Unicode
+    letters/numbers keep Japanese and other natural-language answers eligible.
+    """
+    return any(char.isalnum() for char in value) and re.search(pattern, value) is not None
+
+
+def submission_fact_failures() -> list[str]:
+    cases = [
+        ("empty", "", r"\S", False),
+        ("whitespace", " \t\u3000", r"\S", False),
+        ("dash", "—", r"\S", False),
+        ("ellipsis", "…", r"\S", False),
+        ("hyphen", "-", r"\S", False),
+        ("formatting", "**—**", r"\S", False),
+        ("code placeholder", "`—`", r"\S", False),
+        ("explicit absence", "None", r"None", True),
+        ("not applicable", "N/A", r"\S", True),
+        ("Japanese", "新規", r"\S", True),
+        ("other language", "Νέα", r"\S", True),
+        ("zero", "0", r"\S", True),
+        ("URL", "https://example.test/", r"https://", True),
+        ("required pattern absent", "New", r"None", False),
+    ]
+    return [name for name, value, pattern, expected in cases
+            if submission_fact_matches(value, pattern) != expected]
 
 
 def run(ctx):
@@ -138,7 +225,8 @@ def run(ctx):
     # である（#885 と同型）。実際、初版はそれで落ちた。
     _sb463 = ROOT / "LICENSES" / "ACD-1.0.submission.md"
     if _sb463.exists():
-        _t463 = _sb463.read_text(encoding="utf-8")
+        from _lib_submission_source import requirement_source, requirement_source_failures
+        _t463 = requirement_source(_sb463.read_text(encoding="utf-8"))
         # 2026-11-23 (議題 3b の C′・5/0/0): §B.0 は AI が書いた「そのまま送る手紙」から、オーナーが自分の言葉で書くための
         #   事実の材料 (OSI の要求 1 項目 1 行の表) に替わった (B14 のゲート 0)。463 は表の左の列に各要求の行が在り、右の列が
         #   空でないことを見る。旧版は手紙の **Subject:** から後を正規表現で探していた。
@@ -153,7 +241,7 @@ def run(ctx):
             #   and 9")。欠落は議論の不成立を招く (`against.md` #97)。明言はオーナーの言葉で書く (§A.1)
             ("OSD affirmation (3/5/6/9)", r"affirmation.*Open Source Definition.*OSD 3, 5, 6 and 9", r"\S"),
             # 委員長は BOS Public License の提出に対し、欠けている項目のうちこの 1 件だけを名指しした (2026-07-23・§1.75)
-            ("legal review", r"legal review", r"None"),
+            ("legal review", r"legal review", r"[0-9A-Za-z\u3040-\u30ff\u4e00-\u9fff]"),
             ("projects using it", r"^Projects that use it$", r"https://"),
             ("steward contact", r"^Steward and contact$", r"\S"),
             # 答えが「無い」項目ほど書き落としても自然に読めるので機械で縛る (`review-precedents.md` §1.76)
@@ -166,17 +254,27 @@ def run(ctx):
         ]
         _i463 = _t463.find("### B.0 Facts for the owner's message")
         _j463 = _t463.find("### B.1 ", _i463 + 1) if _i463 >= 0 else -1
-        _bad463 = []
+        _bad463 = [f"事実欄の空欄対照: {_case}" for _case in submission_fact_failures()]
+        # レビューの有無を開示する項目であって、答えを None に固定する項目ではない。
+        # 実際に表へ適用する条件を対照し、現在の不在も、将来の具体的な開示も通す。
+        _legal463 = next(_fact for _name, _left, _fact in _req463 if _name == "legal review")
+        for _value, _want in (("None. No lawyer has drafted or reviewed any version", True),
+                              ("Independent counsel reviewed this version; report gives the scope and findings", True),
+                              ("弁護士のレビューを受けた。対象版と報告書の所在を記す", True),
+                              ("", False), (" \t ", False), ("—", False)):
+            if bool(re.search(_legal463, _value)) != _want:
+                _bad463.append("legal-review 開示の正負対照が失敗 (不在を必須にせず、空欄は認めない)")
+        _bad463.extend(f"要件表の出所対照: {_case}" for _case in requirement_source_failures())
         if _i463 < 0 or _j463 < 0:
             _bad463.append("§B.0 (Facts for the owner's message) / §B.1 の見出しが見つからない (材料と参考資料の境界が失われている)")
         else:
-            _b0 = re.sub(r"<!--.*?-->", "", _t463[_i463:_j463], flags=re.S)
+            _b0 = _t463[_i463:_j463]
             _rows463 = [[_c.strip() for _c in re.split(r"(?<!\\)\|", _l.strip())[1:-1]] for _l in _b0.splitlines()
                         if _l.startswith("| ") and not _l.startswith(("| OSI asks for", "| :--"))]
             _miss463 = []
             for _n, _left, _fact in _req463:
                 _hit = [_r for _r in _rows463 if len(_r) >= 2 and re.search(_left, _r[0], re.I)]
-                if not _hit or not any(re.search(_fact, _r[1]) for _r in _hit):
+                if not _hit or not any(submission_fact_matches(_r[1], _fact) for _r in _hit):
                     _miss463.append(_n)
             if _miss463:
                 _bad463.append(f"§B.0 の材料の表に OSI 要求項目の行が無いか、事実の列が空: {_miss463}")
@@ -198,7 +296,7 @@ def run(ctx):
             #   行を読み、要件表の行を消しても別の表の同じ語で始まる行が代わりを務めうる形だった。見出しが
             #   読めなければ RED。事実の列は、字 (英数字・かな・漢字) を 1 つも持たなければ空と数える ——
             #   旧版は空文字列だけを空とし、事実を「—」にした行を事実ありと数えた (監査 #37)
-            _ls463b = _sm463.read_text(encoding="utf-8").splitlines()
+            _ls463b = requirement_source(_sm463.read_text(encoding="utf-8")).splitlines()
             _h463b = next((_k for _k, _ln in enumerate(_ls463b) if re.match(r"^\|\s*項目\s*\|\s*事実", _ln)), None)
             _tbl463b = {}
             for _ln in (_ls463b[_h463b + 2:] if _h463b is not None else []):
@@ -366,10 +464,15 @@ def run(ctx):
                     _cn472q = re.search(r"(?m)^clause-numbers:\s*(\S+)\s*$", _fm472q.group(1)) if _fm472q else None
                     if not _cn472q or _cn472q.group(1) != _ver472:
                         _bad472q.append(f"{_rel}: {_cn472q.group(1) if _cn472q else '無い'}")
+                # 1.5 草案が在っても、申請する 1.4 の行を検証対象から外さない。
+                # 草案の計測は 468ac / section19 のまま、ここでは SUBMISSION-TARGET の版を読む。
+                from measure_legal_uncertainty import submission_reading
+                _reading472q, _reading_bad472q = submission_reading(_ver472, ROOT / "LICENSES")
+                _bad472q.extend(_reading_bad472q)
                 check(
                     bool(_qf472q) and not _bad472q,
-                    f"Check 472q: 提出側 {len(_qf472q)} 面の frontmatter が、条番号の版 (clause-numbers) を提出対象 {_ver472} と名乗る",
-                    (f"Check 472q: 条番号の版 (frontmatter の clause-numbers) が提出対象 {_ver472} と違うか無い: {_bad472q}。"
+                    f"Check 472q: 提出側 {len(_qf472q)} 面の条番号の版と、一意性台帳 {_reading472q['行']} 行の語法・根拠の記載形式を提出対象 {_ver472} で確認",
+                    (f"Check 472q: 提出対象 {_ver472} の条番号の版又は一意性台帳を確認できない: {_bad472q}。"
                      "472 は対象に無い条だけを止め、番号が在って中身が別の条を見ない。renumber_refs.py で書き換え、many / gone の行を読み終えた"
                      "file だけ値を替えよ (行だけ替えると、審査者を別の条へ送ったまま緑になる)"),
                     blocking=True,
@@ -432,6 +535,7 @@ def run(ctx):
                         # 印に数える版は提出対象「以外」の版 (2026-11-29・d7): `1\.[1-9]` は提出対象が 1.0 だった日の形のまま残り、
                         #   提出対象を 1.4 へ替えた後は、提出対象の 1.4 を印に数え (「matched to the ACD-1.4 text」の注で、1.0〜1.3 にだけ
                         #   在る語の引用が黙って通った・週次 probe 46207565674 の SURVIVED)、前の版の 1.0 を印に数えていなかった
+                        _pre = without_clause_numbers(_pre)
                         if re.search(r"(?<![§\d.])(?<![Ss]ection )(?:ACD-)?1\.(?!" + re.escape(_ver472.split(".")[-1]) + r"(?!\d))\d(?!\d)"
                                      r"|\bsuccessor\b|\b(?:1\.\d|the|this|next|current)\s+draft\b|草案|次版", _pre, re.I):
                             _marked472 += 1
@@ -516,7 +620,11 @@ def run(ctx):
     _rv472c = ROOT / "LICENSES" / "REVIEWERS.md"
     if _rv472c.exists():
         import subprocess as _sp472c
+        import doctest
+        import _lib_review_commands
         _bad472c, _n472c = [], 0
+        if doctest.testmod(_lib_review_commands).failed:
+            _bad472c.append("検証コマンドの完了・失敗・grep 未一致の対照が失敗")
         for _blk in re.findall(r"```sh\n(.*?)```", _rv472c.read_text(encoding="utf-8"), re.S):
             _lines = _blk.split("\n")
             for _k, _ln in enumerate(_lines):
@@ -536,17 +644,12 @@ def run(ctx):
                 # usage を出して何も検証しない**ため、入口ページのコマンド自体は正しいのに
                 # この Check だけが RED になっていた (2026-09-24 実測)。
                 # **審査者が貼る文字列を検査すると名乗る Check が、別の文字列を実行していた。**
-                _out = _sp472c.run(_cmd, shell=True, cwd=str(ROOT), capture_output=True,
-                                   text=True).stdout
+                _run = _sp472c.run(_cmd, shell=True, cwd=str(ROOT), capture_output=True, text=True)
                 _n472c += 1
-                if _me.group(1) is not None:
-                    _got = _out.strip()
-                    if _got != _me.group(1):
-                        _bad472c.append(f"{_cmd[:60]} → 期待 {_me.group(1)} / 実行 {_got!r}")
-                else:
-                    _ok = sum(1 for _o in _out.splitlines() if _o.rstrip().endswith(": OK"))
-                    if _ok != int(_me.group(2)):
-                        _bad472c.append(f"{_cmd[:60]} → 期待 {_me.group(2)}× OK / 実行 {_ok}× OK")
+                _problem = _lib_review_commands.command_result_problem(
+                    _run.returncode, _run.stdout, _run.stderr, int(_me.group(1) or _me.group(2)), _me.group(2) is not None)
+                if _problem:
+                    _bad472c.append(f"{_cmd[:60]} → {_problem}")
         check(
             _n472c > 0 and not _bad472c,
             f"Check 472c: REVIEWERS.md の検証コマンド {_n472c} 本の期待値が実行結果と一致",
@@ -649,24 +752,32 @@ def run(ctx):
 
         _rows472i = _t472d.split("## What to open first", 1)[-1].split("\n## ", 1)[0].split("\n")
         _map472i = _t472d.split("## Map of the supporting documents", 1)[-1].split("\n## ", 1)[0].split("\n")
-        _bad472i, _seen472i = [], 0
-        for _row in _rows472i:
-            _m = re.search(r"\]\(([^)#\s]+)(?:#[^)\s]*)?\)", _row)  # [2026-11-08] #節 付きのリンクも読む
-            if _row.startswith("|") and _m and (ROOT / "LICENSES" / _m.group(1)).exists():
-                _seen472i += 1
-                if _jp472i(_m.group(1)) >= 0.30 and "Japanese" not in _row:
-                    _bad472i.append(f"{_m.group(1)} は日本語 {_jp472i(_m.group(1)):.0%} なのに行が Japanese と述べない")
-        for _row in _map472i:
-            _m = re.match(r"\| \[`[^`]+`\]\(([^)#\s]+)(?:#[^)\s]*)?\) \| \**([A-Za-z]+)\b", _row)
-            if _m and (ROOT / "LICENSES" / _m.group(1)).exists():
-                _seen472i += 1
-                if _m.group(2) not in ("English", "Japanese", "Mixed"):  # [2026-11-08] 他の表示は黙って照合から外れていた
-                    _bad472i.append(f"{_m.group(1)} の言語の表示 {_m.group(2)!r} を読めない (English / Japanese / Mixed)")
-                elif _m.group(2) == "Mixed":
-                    if not 0.10 <= _jp472i(_m.group(1)) <= 0.90:
-                        _bad472i.append(f"{_m.group(1)} は Mixed と述べるが日本語 {_jp472i(_m.group(1)):.0%}")
-                elif (_jp472i(_m.group(1)) >= 0.30) != (_m.group(2) == "Japanese"):
-                    _bad472i.append(f"{_m.group(1)} は {_m.group(2)} と述べるが日本語 {_jp472i(_m.group(1)):.0%}")
+        from _lib_reviewer_languages import file_entries, file_entry_failures
+        _first472i, _bad472i = file_entries(_rows472i, 1)
+        _mapped472i, _parse472i = file_entries(_map472i, 0)
+        _bad472i += _parse472i + file_entry_failures()
+        _seen472i = len(_first472i) + len(_mapped472i)
+        for _row, _refs, _cells in _first472i:
+            for _rel in _refs:
+                if not (ROOT / "LICENSES" / _rel).is_file():
+                    _bad472i.append(f"File 欄の {_rel} が無いか file でない")
+                elif _jp472i(_rel) >= 0.30 and "Japanese" not in _row:
+                    _bad472i.append(f"{_rel} は日本語 {_jp472i(_rel):.0%} なのに行が Japanese と述べない")
+        for _row, _refs, _cells in _mapped472i:
+            _label = re.match(r"\**([A-Za-z]+)\b", _cells[1])
+            _lang = _label.group(1) if _label else ""
+            if _lang not in ("English", "Japanese", "Mixed"):
+                _bad472i.append(f"{_refs} の言語の表示 {_cells[1]!r} を読めない (English / Japanese / Mixed)")
+            for _rel in _refs:
+                if not (ROOT / "LICENSES" / _rel).is_file():
+                    _bad472i.append(f"File 欄の {_rel} が無いか file でない")
+                    continue
+                _ratio = _jp472i(_rel)
+                if _lang == "Mixed":
+                    if not 0.10 <= _ratio <= 0.90:
+                        _bad472i.append(f"{_rel} は Mixed と述べるが日本語 {_ratio:.0%}")
+                elif _lang in ("English", "Japanese") and (_ratio >= 0.30) != (_lang == "Japanese"):
+                    _bad472i.append(f"{_rel} は {_lang} と述べるが日本語 {_ratio:.0%}")
         check(
             _seen472i >= 20 and not _bad472i,
             f"Check 472i: 入口の 2 つの表の {_seen472i} 行が、指す文書の言語を実測どおり述べる",
@@ -766,43 +877,20 @@ def run(ctx):
     # テキストの同一性を変えない。byte 比較にすると**必ず RED になる brittle gate** になる。
     #
     # 版を決め打ちしない理由: 次に送る 1 通は 1.0 ではない (`REVISION-PROTOCOL.md` §3.6 分岐 B)。
-    # 貼り付け部分の先頭と一致する `ACD-<版>.txt` を探す形なら、そのまま働く。
+    # 版によらない表題や凍結管理ヘッダで選ばず、貼り付け本文の Version 行で正本を選ぶ。
     _sent477 = sorted((ROOT / "LICENSES" / "rounds").glob("*-sent.txt"))
-    _texts477 = sorted((ROOT / "LICENSES").glob("ACD-[0-9]*.txt"))
+    _texts477 = {p.name: p.read_text(encoding="utf-8")
+                 for p in sorted((ROOT / "LICENSES").glob("ACD-[0-9]*.txt"))}
     _bad477, _checked477 = [], 0
-
-    def _norm477(s):
-        return re.sub(r"\s+", " ", s).strip()
-
     for _s477 in _sent477:
         try:
             _body477 = _s477.read_text(encoding="utf-8")
         except Exception as _e477:
             _bad477.append(f"{_s477.name}: 読めない ({_e477})")
             continue
-        for _c477 in _texts477:
-            _canon477 = _c477.read_text(encoding="utf-8")
-            # 貼り付けの開始点は、canonical 側の最初の見出し行で決める
-            _head477 = next((ln for ln in _canon477.splitlines()
-                             if ln.strip() and not ln.startswith(("#", "-"))), "")
-            if len(_head477) < 20 or _head477 not in _body477:
-                continue
-            _checked477 += 1
-            _a477 = _norm477(_canon477[_canon477.index(_head477):]).split(" ")
-            _b477 = _norm477(_body477[_body477.index(_head477):]).split(" ")
-            _n477 = min(len(_a477), len(_b477))
-            _diff477 = next((i for i in range(_n477) if _a477[i] != _b477[i]), None)
-            if _diff477 is not None:
-                _bad477.append(
-                    f"{_s477.name} が貼り付けた {_c477.name} の本文が、リポジトリの正本と"
-                    f"語 {_diff477} 番目で食い違う "
-                    f"(正本={_a477[_diff477]!r} / 送信={_b477[_diff477]!r})")
-            elif len(_b477) < len(_a477):
-                _bad477.append(
-                    f"{_s477.name} が貼り付けた {_c477.name} の本文はリポジトリの正本より短い "
-                    f"({len(_b477)} 語 / 正本 {len(_a477)} 語) —— **途中で切れている**")
-            break
-
+        _n477, _problems477 = sent_license_problems(_body477, _texts477)
+        _checked477 += _n477
+        _bad477.extend(f"{_s477.name}: {problem}" for problem in _problems477)
     check(
         not _bad477,
         f"Check 477: 送信控え {len(_sent477)} 件・本文を貼り付けた {_checked477} 件がリポジトリの正本と一致",

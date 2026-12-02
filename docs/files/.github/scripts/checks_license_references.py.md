@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_references.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-25
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / LICENSES/AUDIT-LEDGER.md §7 (出自)
 ---
 
@@ -9,15 +9,15 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 ## What
 
-**ドシエが書いた矢印が、指した先に在るか**だけを所有する split module。現在の内容は
-**Check 471（BLOCKING・5 形）**。
+**ドシエが書いた矢印が、指した先に在るか**を照らす split module。参照の検査に加え、表の描画を守るCheck 494/496も持つ。以下は
+**Check 471（BLOCKING・5 形）**の内訳。
 
 | 形 | 箇所（実測）| 何を守るか |
 | :-- | --: | :-- |
 | (a) `rounds/<file>` | 28 | **「一次資料はここに在る」という証拠の主張そのもの** |
 | (b) `B<n>` | 286 | **方針を決めている register の項目** |
 | (c) `Check <N>` | 178 | **存在しない機械強制を根拠として示さないこと**（最大番号は実装から導出）|
-| (d) `` `file.md` `` §N.M | 530（2026-09-28。旧 94 はフル名の分だけ） | **文書を名指しした節参照**。短い名前は `ACD-1.0.` 付きに解決し、リンク形式も見る |
+| (d) `` `file.md` `` §N.M | 530（2026-09-28。旧 94 はフル名の分だけ） | **文書を名指しした節参照**。短い名前は `ACD-1.0.` 付きに解決し、リンク形式も見る。内部のフル名が無い場合と、既知の内部名と対応する単純な相対 destination の実体が違う場合も拒否する |
 | (e) 裸の `§N.M` | 3,190 | 上記以外のすべての節参照 |
 | (i) 英語の `section B.0` | 1 | **§ を付けずに英語で書いた英字節参照**（2026-09-25 追加。SPDX 提出文の「section B.2 above」が分割で消えた節を指していた） |
 
@@ -46,6 +46,11 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 ## How
 
+face (b) の参照先は `_lib_bottleneck_targets.bottleneck_targets()` が canonical register の
+`## 索引` 節の所定の表から読む。最初のセルの平文・太字 ID だけが定義であり、本文の言及、
+別のセル、分析の見出し、コメントやコードフェンスの例の番号は参照先にならない。読取対象の欠落・曖昧さ・
+空の表・不正 ID・重複 ID は、参照を照合できない問題として Check 471(b) を停止させる。
+
 除外は 4 つだけで、**どれも「参照ではないもの」を外すためにある**:
 
 1. **placeholder / wildcard** —— `§X` `§N` `§1.4x`
@@ -56,8 +61,31 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
    gate が素通しした。**
 4. face (d) が受け持つ「名指しした形」
 
+face (d) の照合は `_lib_named_references.py` に置く。2026-11-30 の隔離した実 Check 対照では、
+内部文書のフル名を存在しないものへ変えても、リンクの表示名を保って href だけを別の文書や
+別のディレクトリへ変えても GREEN だった。名指しした文書の存在を先に要求し、単純な相対 destination は
+参照元から解決して同じ文書を指すことを確認する。逐条表の特例も、表が実在してから使う。
+29 条件の正負対照を同じ face の CI に接続する。手元の実 Check 対照は旧 17/25 → 新 25/25、
+現行資料に対する本 module の 7 判定は変更前後で同一だった。
+
 ## Constraints
 
+- **471l の行リンクは 1 行目から実在する最終行までを検査する。** 終端の改行を架空の 1 行として数えず、0 行目・逆順・末尾超過・空ファイルを未解決にする。空の最終行は `\n\n` のように実在する場合だけ数える。引用の頭を前後 1 行で探す既存の近似は保持し、12 件の合成対照を同じ Check で毎回実行する。
+
+Check 492 は、既知7拡張子とUTF-8・非NULの追跡fileを検査する。公開roundsの原文は除外し、offlist stubと我々の在庫表（README・3分冊）は検査する。全符号化・全媒体の検出とは主張しない。既存のhash照合に加え、`_lib_private_scan_probe.private_scan_selftest_errors()` の32対象・3登録対照が失敗しても同じCheckをREDにする。実資料・実hash一覧を合成対照へ使わず、診断にも本文を出さない。
+
+- **471(j) は H2 の文言が異なっても、同じ節番号なら重複として検出する。** 数字・英字の節 ID、階層番号、強調・§ 付きの表記を同じ番号へ正規化する。番号の無い同一見出しも従来どおり検出する。日付・番号の範囲・別番号と定型の H3 は重複にせず、10 件の正負対照を同じ blocking Check で実行する。
+
+- **Check 494/496 の区切り行**: `_lib_license_tables.py` を共有し、見出しと区切り行の列数が等しく、区切りセルがハイフンと端のコロンだけであることを照らす。外側の縦棒は任意で、エスケープしたセル内の縦棒は列を分けない。列数が違う形はGFMで表にならないため、既存の表の列数の検査でも不正を保持する。根拠は [GFM §4.10](https://github.github.com/gfm/#tables-extension-)、実入口の14対照は同helperの `--self-test`。
+
+- 名指しの対象は、既知の内部名・その短縮名と `ACD-` で始まるフル名。`HANDOFF.md` のような
+  repo 外文書、別の規範層、説明例まで存在を推測しない。外部 URL・ホスト根からの URL と fragment の内容照合は追加しない。
+- destination は単純な裸の形と `<>`、任意の一重/二重引用符の title に対応する。未対応の Markdown は
+  従来の名前/節の照合に留める。URL の構文解析エラーは未解決として報告し、検査全体をクラッシュさせない。
+
+Check 492 は、既知7拡張子とUTF-8・非NULの追跡fileを検査する。公開roundsの除外とofflist stubの検査は保ち、全符号化・全媒体の検出とは主張しない。既存のhash照合に加え、`_lib_private_scan_probe.private_scan_selftest_errors()` の28対象・3登録対照が失敗しても同じCheckをREDにする。実資料・実hash一覧を合成対照へ使わず、診断にも本文を出さない。
+
+- Check 492 は私信の hash 一覧を12桁の16進数として全件検証し、英大文字を正規化する。不正・重複・読取失敗の一覧を、逐語が見つからなかった成功として扱わない。100件の下限は形式検証に代わらない。合成値15対照を実行し、失敗の出力へ入力項目や私信の本文を含めない。
 - **`_allnum471`（全 file の見出し番号の和集合）は意図的に緩い。** ドシエは file を跨いで
   節番号を引き合うので、厳密に「その file の節」だけに絞ると**正当な相互参照を大量に RED にする**。
   **緩さの代償は、番号が偶然どこかに在れば通ってしまうこと**で、それは受け入れている。
@@ -76,3 +104,20 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
   本日 3 度、注記が自分の Check に引っかかった（450 / 436b / 本 Check）。**引用をやめて記述で指す。**
 - **監査人**: 除外は 4 つだけで、すべて docstring に理由つきで書いてある。
 - **第三者**: 「参照が解決する」は「参照先の内容が正しい」を意味しない。**矢印の先に何かが在る、だけ。**
+
+Check 493 のフォーム検査は `_lib_issue_form_schema.issue_form_problems()` へ委譲し、YAML を parse して必須文字列・body配列・入力欄の基本構造を検証する。鍵の字面だけでは、全値null・空body・壊れたYAML・markdownだけのフォームが成功していた。30対照を同じCheckへ接続する。URLの選択・復号はこのhelperの範囲ではない。
+
+## 採用者フォームの query（Check 493）
+
+`_lib_issue_templates.py` が、本文に書かれた単純な `issues/new?…` URL の `template` 値を丸ごと読む。
+以前は `template` が query の先頭にある場合だけを拾い、値もファイル名の prefix までだった。
+そのため、既存名の後ろに percent-encoded の拡張を付けて存在しない名前にしても成功し、
+反対に、正しい名前を percent-encode した形や query の順序を変えた形を誤って拒否した。
+
+空値と重複指定は未解決とし、復号後の値を basename に限って `.github/ISSUE_TEMPLATE` の外を読まない。
+フォームに必要な `name` / `description` / `body` の鍵の存在検査は保持する。
+20 条件を CI へ接続し、実 Check の隔離対照は旧 10/18 → 新 18/18、現行資料に対する module の
+7 判定はすべて同一だった。現在の README と ADOPTING の 2 URL は正常な通常形である。
+ここで確認するのは query の指定値・ファイル・鍵の対応であり、GitHub UI の到達性や受付動作は実測していない。
+
+Check 494 / 496 / 496b は `_lib_markdown_fences.visible_fence_lines()` で fenced code の例示だけを空行へ置き換えてから既存の表判定を行う。backtick / tilde、開始時の文字数、正しい閉じ方を保ち、元の行番号で報告する。Check 494 は19の正負対照を実行する。表の列数・見出し・区切りの判定条件はこの変更では変えない。

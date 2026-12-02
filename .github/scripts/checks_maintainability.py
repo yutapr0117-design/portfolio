@@ -32,18 +32,14 @@ Check inventory (kept in sync with the `# \u2500\u2500 N.` sections in run() bel
        real bugs of this class. The safe form is `(Array.isArray(X) ? X :
        [])`. This lifts the per-instance fixes into a structural guard so
        the class cannot be silently reintroduced. (BLOCKING)
-  385. checks_*.py error-path ctx.warnings/ctx.errors unpack: every split check module
-       (`.github/scripts/checks_*.py`) that uses a BARE `warnings.append(...)` / `errors.append(...)`
-       (an error/skip path, e.g. "target file not found — check skipped") MUST also unpack
-       `warnings = ctx.warnings` / `errors = ctx.errors` in its `run(ctx)`. The shared warnings/errors
-       lists live on `ctx`; a module that appends to a bare `warnings`/`errors` name WITHOUT unpacking
-       raises `NameError` the moment that path executes (a target file is missing, PyYAML is absent,
-       etc.), crashing the ENTIRE consistency script with a traceback instead of emitting the intended
-       graceful warning. The bug is dormant while all files/deps are present (the error branch never
-       runs) so it survives normal verify — a latent crash. Discovered when deleting `.github/
-       dependabot.yml` made Check 68 raise NameError instead of skipping (5 modules had the missing
-       unpack: aio_config/governance_sync/repo_hygiene/structural_ci lacked warnings, misc_governance
-       lacked errors). This Check parses each module for bare append + missing unpack. (BLOCKING)
+  385. checks_*.py bare warnings/errors append bindings: inspect each call with AST and
+       Python's compiler symbol tables. A local list or parameter in a helper is not a missing
+       ctx unpack in run(ctx); a sibling function's local unpack or a docstring example cannot bind
+       the name used by run(ctx). Global/imported names and closures follow lexical scope.
+       This prevents scope-related false results in ACD checks while retaining the missing-name
+       guard introduced after Check 68 crashed on its error path. Source is never executed.
+       This is a lexical-binding check, not proof of assignment on every path or list type.
+       Synthetic scope controls run inside this Check on every invocation. (BLOCKING)
   398. consistency の ADVISORY warning 本文出力: `check_repository_consistency.py` の Result block
        は `warnings` を反復し各本文を `::warning::{w}` (GitHub Actions annotation) 形式で印字し
        なければならない。従来は errors 側だけが `::error::{e}` で本文を列挙し、warnings 側は
@@ -98,9 +94,135 @@ Check inventory (kept in sync with the `# \u2500\u2500 N.` sections in run() bel
        CLI として渡される引数を持たない (`__main__` を持つものも自己検査用)。
        導入時の走査で誤検出 0 件 (13 file がガードを持ち、違反 0)。(BLOCKING)
 """
+import ast
 import re
+import symtable
 
 
+
+
+def list_binding_errors_385(source, filename="<checks-module>"):
+    """Find bare list appends without lexical bindings; never execute source.
+
+    Unique probe names put each append in the compiler's own symbol table.
+    The temporary AST is used only for symtable, so defaults, lambdas,
+    comprehensions and class/method scopes follow Python's rules.
+    Assignment order, reachable branches and object types are not proved.
+    """
+    probes = {}
+    prefix = "_acd_check385_probe_"
+    while prefix in source:
+        prefix += "_"
+
+    class MarkAppends(ast.NodeTransformer):
+        def visit_Call(self, node):
+            self.generic_visit(node)
+            func = node.func
+            if (isinstance(func, ast.Attribute) and func.attr == "append"
+                    and isinstance(func.value, ast.Name)
+                    and func.value.id in {"warnings", "errors"}):
+                marker = f"{prefix}{len(probes)}"
+                probes[marker] = (func.value.id, node.lineno)
+                return ast.copy_location(ast.Tuple(
+                    elts=[ast.Name(id=marker, ctx=ast.Load()), node],
+                    ctx=ast.Load()), node)
+            return node
+
+    try:
+        tree = MarkAppends().visit(ast.parse(source, filename=filename))
+        module = symtable.symtable(
+            ast.unparse(ast.fix_missing_locations(tree)), filename, "exec")
+    except (SyntaxError, ValueError, RecursionError) as exc:
+        return [f"parse: cannot inspect lexical bindings: {exc}"]
+
+    tables, pending = [], [module]
+    while pending:
+        table = pending.pop()
+        tables.append(table)
+        pending.extend(table.get_children())
+    global_bindings = {
+        symbol.get_name()
+        for table in tables for symbol in table.get_symbols()
+        if (table is module or symbol.is_global())
+        and (symbol.is_assigned() or symbol.is_imported() or symbol.is_namespace())
+    }
+
+    def has_binding(table, name):
+        try:
+            symbol = table.lookup(name)
+        except KeyError:
+            return False
+        if (symbol.is_local() or symbol.is_parameter() or symbol.is_imported()
+                or symbol.is_assigned() or symbol.is_namespace() or symbol.is_free()):
+            return True
+        # Explicit global writes bind the module namespace; sibling locals do not.
+        # Whether a global-writing function has run is a control-flow question.
+        return name in global_bindings
+
+    failures = []
+    for table in tables:
+        for marker in sorted(set(table.get_identifiers()) & probes.keys()):
+            if not table.lookup(marker).is_referenced():
+                continue
+            name, line = probes[marker]
+            if not has_binding(table, name):
+                failures.append(
+                    f"{name}: no lexical binding for bare append at line {line} "
+                    f"(scope {table.get_name()})")
+    return sorted(failures)
+
+
+def list_binding_selftest_failures_385():
+    """Exercise scope ownership with source strings, without importing them."""
+    cases = [
+        ("ctx", "def run(ctx):\n warnings = ctx.warnings\n errors = ctx.errors\n warnings.append('w')\n errors.append('e')\n", []),
+        ("both-unbound", "def run(ctx):\n warnings.append('w')\n errors.append('e')\n", ["errors", "warnings"]),
+        ("local-helper", "def helper():\n errors = []\n errors.append('e')\n return errors\ndef run(ctx):\n helper()\n", []),
+        ("parameter", "def helper(errors):\n errors.append('e')\n", []),
+        ("kw-only-parameter", "def helper(*, warnings):\n warnings.append('w')\n", []),
+        ("sibling-unpack", "def helper(ctx):\n errors = ctx.errors\ndef run(ctx):\n errors.append('e')\n", ["errors"]),
+        ("run-unpack-not-helper", "def helper():\n errors.append('e')\ndef run(ctx):\n errors = ctx.errors\n helper()\n", ["errors"]),
+        ("docstring-unpack", "def run(ctx):\n '''Example:\n errors = ctx.errors\n '''\n errors.append('e')\n", ["errors"]),
+        ("docstring-append", "def run(ctx):\n '''Example:\n errors.append('e')\n '''\n", []),
+        ("comment", "def run(ctx):\n # errors.append('e')\n pass\n", []),
+        ("inline", "def run(ctx):\n if ctx.missing: errors.append('e')\n", ["errors"]),
+        ("multiline", "def run(ctx):\n (errors\n  .append('e'))\n", ["errors"]),
+        ("global-list", "errors = []\ndef run(ctx):\n errors.append('e')\n", []),
+        ("explicit-global", "errors = []\ndef run(ctx):\n global errors\n errors.append('e')\n", []),
+        ("global-missing", "def run(ctx):\n global errors\n errors.append('e')\n", ["errors"]),
+        ("global-assignment", "def run(ctx):\n global errors\n errors = []\n errors.append('e')\n", []),
+        ("sibling-global-assignment", "def setup():\n global errors\n errors = []\ndef run(ctx):\n errors.append('e')\n", []),
+        ("sibling-global-declaration", "def setup():\n global errors\ndef run(ctx):\n errors.append('e')\n", ["errors"]),
+        ("global-import", "from fixture_sink import errors\ndef run(ctx):\n errors.append('e')\n", []),
+        ("local-import", "def run(ctx):\n from fixture_sink import warnings\n warnings.append('w')\n", []),
+        ("closure-local", "def outer():\n errors = []\n def inner():\n  errors.append('e')\n return inner\n", []),
+        ("closure-parameter", "def outer(warnings):\n def inner():\n  warnings.append('w')\n return inner\n", []),
+        ("nonlocal", "def outer():\n errors = []\n def inner():\n  nonlocal errors\n  errors.append('e')\n return inner\n", []),
+        ("bad-nonlocal", "def run(ctx):\n nonlocal errors\n errors.append('e')\n", ["parse"]),
+        ("class-not-method-binding", "class Sink:\n errors = []\n def helper(self):\n  errors.append('e')\n", ["errors"]),
+        ("class-body-local", "class Sink:\n errors = []\n errors.append('e')\n", []),
+        ("method-module-binding", "errors = []\nclass Sink:\n def helper(self):\n  errors.append('e')\n", []),
+        ("lambda-unbound", "helper = lambda: errors.append('e')\n", ["errors"]),
+        ("lambda-parameter", "helper = lambda errors: errors.append('e')\n", []),
+        ("default-is-outer", "def helper(errors=errors.append('e')):\n pass\n", ["errors"]),
+        ("comprehension-unbound", "def helper(items):\n return [errors.append(x) for x in items]\n", ["errors"]),
+        ("comprehension-local", "def helper(items):\n return [errors.append('e') for errors in items]\n", []),
+        ("first-iter-is-outer", "def helper():\n return [errors for errors in errors.append('e')]\n", ["errors"]),
+        ("f-string-expression", "def run(ctx):\n return f'{errors.append(1)}'\n", ["errors"]),
+        ("evaluated-annotation", "def helper(value: errors.append('e')):\n pass\n", ["errors"]),
+        ("deferred-annotation", "from __future__ import annotations\ndef helper(value: errors.append('e')):\n pass\n", []),
+        ("direct-ctx", "def run(ctx):\n ctx.errors.append('e')\n", []),
+        ("attribute-chain", "def helper(other):\n other.errors.append('e')\n", []),
+        ("lexical-not-flow-proof", "def run(ctx):\n if ctx.ready:\n  errors = ctx.errors\n errors.append('e')\n", []),
+        ("invalid-syntax", "def run(:\n pass\n", ["parse"]),
+    ]
+    failures = []
+    for label, source, expected in cases:
+        findings = list_binding_errors_385(source, f"<385:{label}>")
+        kinds = sorted(item.partition(":")[0] for item in findings)
+        if kinds != sorted(expected):
+            failures.append(f"Check 385 scope control {label}: {findings}, expected {expected}")
+    return failures
 
 
 def run(ctx):
@@ -349,36 +471,24 @@ def run(ctx):
     else:
         check(False, "", "Check 364: js/store.js not found — ingestion normalizer safety skipped" + " —— file を改名・分冊・移動したなら、同じ PR でこの Check が読む path を直す (黙って skip しない・議題 45)", blocking=True)
 
-    # ── 385. checks_*.py error-path ctx.warnings/ctx.errors unpack (BLOCKING) ─────
-    # 分割 check module が bare `warnings.append` / `errors.append` を error/skip パスで使うのに
-    # `warnings = ctx.warnings` / `errors = ctx.errors` を run(ctx) で unpack していないと、その
-    # パス到達時 (target file 不在 / PyYAML 不在 等) に NameError で consistency script 全体が
-    # traceback で crash する (全ファイル/依存が揃う通常 verify では error 枝が走らず休眠する latent
-    # crash)。dependabot.yml 削除で Check 68 が NameError 化した実バグの systematize (5 module 修正)。
+    # ── 385. checks_*.py bare warnings/errors append bindings (BLOCKING) ────────
+    # Inspect the scope of the actual call, without executing the module.
+    # Local helper lists are valid; another function's unpack is not a binding here.
     _scripts_dir385 = ROOT / ".github" / "scripts"
-    _bad385 = []
+    _bad385 = list_binding_selftest_failures_385()
     if _scripts_dir385.exists():
         for _mp385 in sorted(_scripts_dir385.glob("checks_*.py")):
             _msrc385 = _mp385.read_text(encoding="utf-8")
-            # bare `warnings.append(` / `errors.append(` を **行頭 (indent のみ)** で検出する。
-            # 行頭アンカーにより (a) `ctx.warnings.append(` (行頭が ctx.) と (b) f-string / コメント内の
-            # "bare errors.append without ..." のような文字列言及 (行頭が別トークン) を除外する
-            # — この Check 自身の説明文中の "errors.append" 言及で self-false-positive しない。
-            _bare_w385 = re.search(r"^\s*warnings\.append\(", _msrc385, re.M)
-            _bare_e385 = re.search(r"^\s*errors\.append\(", _msrc385, re.M)
-            _unpack_w385 = re.search(r"^\s*warnings\s*=\s*ctx\.warnings", _msrc385, re.M)
-            _unpack_e385 = re.search(r"^\s*errors\s*=\s*ctx\.errors", _msrc385, re.M)
-            if _bare_w385 and not _unpack_w385:
-                _bad385.append(f"{_mp385.name}: bare warnings.append without `warnings = ctx.warnings`")
-            if _bare_e385 and not _unpack_e385:
-                _bad385.append(f"{_mp385.name}: bare errors.append without `errors = ctx.errors`")
+            _bad385.extend(
+                f"{_mp385.name}: {_finding385}"
+                for _finding385 in list_binding_errors_385(_msrc385, str(_mp385)))
     check(
         not _bad385,
-        f"Check 385: all checks_*.py modules unpack ctx.warnings/ctx.errors before bare append ({len(_bad385)} offenders)",
-        f"Check 385: {_bad385[:6]} — module が bare `warnings.append(...)` / `errors.append(...)` を "
-        "error/skip パスで使うのに run(ctx) で `warnings = ctx.warnings` / `errors = ctx.errors` を "
-        "unpack していない。その枝が走ると NameError で consistency script 全体が crash する (通常は "
-        "全ファイル/依存が揃うため休眠)。`extract = ctx.extract` の直後に不足 unpack を追加せよ",
+        f"Check 385: bare warnings/errors appends have lexical bindings ({len(_bad385)} findings)",
+        f"Check 385: {_bad385[:6]} — bare append が参照するスコープの束縛を確認せよ。"
+        "共有の一覧に記録する run(ctx) では ctx.errors/ctx.warnings を受け取る。"
+        "別の関数や文字列の代入例では束縛を満たせない。"
+        "この検査は実行順・全経路での代入・参照先の型を証明しない。",
     )
 
     # ── 398. consistency の ADVISORY warning 本文出力 (BLOCKING) ───────────────────

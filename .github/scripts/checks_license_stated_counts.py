@@ -19,7 +19,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        errata の件数・閉じた件数と版ごとの内訳・残る E-ID・節ごとの件数・語数と条の数が、
        prepare_version_freeze.py の errata_closures() / size() と一致すること (2026-11-11・portfolio-00 の依頼) /
        (k) 草案の CHANGELIST の「## 語数の内訳」が述べる前版の語数と差・束の表の合計・名指した N 束の和・1.0 の語数と差が、
-       表と size() の実測に一致すること (2026-11-15・9b。50 が「増えた語の大半」の 263 ≠ 148 + 118 に気付いた) /
+       表と size() の実測に一致すること。束の名前は表で一意で、文が名指す各束は別々の1行へ対応すること
+       (2026-11-15・9b。50 が「増えた語の大半」の 263 ≠ 148 + 118 に気付いた) /
        (i) AS-OF の「答えていない問い」の行の「**N 件**」が、状態の欄の「**Q1**」「**Q2**」… の数と
        一致し、番号が 1 から N まで欠けず、各件が「；」で終わり、届いた日・`rounds/<file>`（実在）・§（私信の stub を
        指す件は § を書かず「—」）と、
@@ -51,6 +52,78 @@ import datetime
 import re
 
 from checks_license_self_reporting import _NUM_WORDS
+
+
+_REDLINE_START = re.compile(r"Counted on `(REDLINE-[\w.-]+\.txt)`:")
+_REDLINE_COUNT = re.compile(
+    r"Counted on `(?P<file>REDLINE-[\w.-]+\.txt)`: of ACD-(?P<new>[\d.]+)'s (?P<total>\w+) clauses, "
+    r"(?P<changed>\w+) changed from (?P<old>[\d.]+), (?P<added>\w+) (?:is|are) new"
+    r"[^;]*? and (?P<unchanged>\w+) (?:is|are) unchanged; (?P<removed>\w+) clauses? of "
+    r"(?P<removed_from>[\d.]+) no longer stands?\b")
+
+
+def redline_count_problems(claim, redline):
+    """Count only a claim about the comparison actually named by the referenced redline."""
+    match = _REDLINE_COUNT.match(" ".join(claim.split()))
+    if not match:
+        return ["Counted on の比較元・比較先・削除元の版と件数を読めない"]
+    first = redline.splitlines()[0] if redline else ""
+    header = re.fullmatch(r"Redline: ACD-(\d+\.\d+) -> ACD-(\d+\.\d+), clause by clause, "
+                          r"in the order of ACD-(\d+\.\d+)\.", first)
+    if not header or header[2] != header[3]:
+        return ["redline 冒頭の比較元・比較先・並び順の版が読めないか一致しない"]
+    old, new = header[1], header[2]
+    problems = []
+    named = re.fullmatch(r"REDLINE-(\d+\.\d+)-TO-(\d+\.\d+)\.txt", match['file'])
+    if named and named.groups() != (old, new):
+        problems.append(f"file 名の比較 {named.groups()} / redline 冒頭 {(old, new)}")
+    for key, expected in (("old", old), ("new", new), ("removed_from", old)):
+        if match[key] != expected:
+            problems.append(f"比較の版 {key}={match[key]} / redline の {expected}")
+    changed = len(re.findall(r"^Section \d+\.\d+(?: \[[^\]]*\])?: changed$", redline, re.M))
+    unchanged = len(re.findall(r"^Section \d+\.\d+(?: \[[^\]]*\])?: unchanged$", redline, re.M))
+    added = re.findall(r"^Section \d+\.\d+(?: \[[^\]]*\])?: not in ACD-([^\s()]+)", redline, re.M)
+    removed = re.findall(r"^Section \d+\.\d+ of ACD-([^\s:]+): not in ACD-([^\s()]+)", redline, re.M)
+    if any(version != old for version in added) or any(pair != (old, new) for pair in removed):
+        problems.append("新設・削除の見出しの版が redline 冒頭の比較と一致しない")
+    number = lambda s: int(s) if s.isdigit() else _NUM_WORDS.get(s.lower())
+    said = tuple(number(match[key]) for key in ("total", "changed", "added", "unchanged", "removed"))
+    actual = (changed + unchanged + len(added), changed, len(added), unchanged, len(removed))
+    if said != actual:
+        problems.append(f"条 / 変わった / 新設 / 変わらない / 前の版にだけ: 申告 {said} / 見出し {actual}")
+    return problems
+
+
+def redline_count_selftest_errors():
+    """Synthetic comparison identities; never change a saved redline or dossier."""
+    claim = ("Counted on `REDLINE-8.0-TO-8.1.txt`: of ACD-8.1's 3 clauses, 1 changed from 8.0, "
+             "1 is new (Section 1.3) and 1 is unchanged; one clause of 8.0 no longer stands")
+    source = ("Redline: ACD-8.0 -> ACD-8.1, clause by clause, in the order of ACD-8.1.\n"
+              "Section 1.1: changed\nSection 1.2: unchanged\nSection 1.3: not in ACD-8.0\n"
+              "Section 1.4 of ACD-8.0: not in ACD-8.1\n")
+    cases = [("valid", claim, source, False),
+             ("wrapped", claim.replace(", ", ",\n"), source, False),
+             ("alias", claim.replace("REDLINE-8.0-TO-8.1", "REDLINE-comparison"), source, False),
+             ("same numbers, other versions", claim.replace("8.0", "7.0").replace("8.1", "7.1"),
+              source.replace("8.0", "7.0").replace("8.1", "7.1"), False)]
+    for name, before, after in (("target", "of ACD-8.1's", "of ACD-8.0's"),
+                                ("source", "changed from 8.0", "changed from 8.2"),
+                                ("removed source", "clause of 8.0", "clause of 8.2"),
+                                ("filename", "REDLINE-8.0-TO-8.1", "REDLINE-8.2-TO-8.1"),
+                                ("invalid version", "changed from 8.0", "changed from 8..0"),
+                                ("unsupported version", "changed from 8.0", "changed from unknown"),
+                                ("count", "1 changed", "2 changed")):
+        cases.append((name, claim.replace(before, after), source, True))
+    for name, before, after in (("header source", "ACD-8.0 ->", "ACD-8.2 ->"),
+                                ("header target", "-> ACD-8.1,", "-> ACD-8.2,"),
+                                ("header order", "order of ACD-8.1.", "order of ACD-8.2."),
+                                ("added source", "1.3: not in ACD-8.0", "1.3: not in ACD-8.2"),
+                                ("removed source row", "1.4 of ACD-8.0", "1.4 of ACD-8.2"),
+                                ("removed target row", "1.4 of ACD-8.0: not in ACD-8.1", "1.4 of ACD-8.0: not in ACD-8.2")):
+        cases.append((name, claim, source.replace(before, after), True))
+    cases += [("empty source", claim, "", True), ("missing header", claim, source.split("\n", 1)[1], True)]
+    return [f"redline count self-test {name}" for name, text, redline, want_bad in cases
+            if bool(redline_count_problems(text, redline)) != want_bad]
 
 
 def run(ctx):
@@ -116,8 +189,9 @@ def run(ctx):
 
     # (e) register の集計行: 460 (m) は 4 つの数を見て、「解消済み」は読んでいなかった（有利な向きの偽が通る）
     bt = text(L / "ACD-OSI-BOTTLENECKS.md")
-    sts = [re.sub(r"\*", "", c.split("|")[4]).strip() for c in re.findall(r"^\| \*\*B\d+\*\* \|.*$", bt, re.M)
-           if len(c.split("|")) > 5]
+    # ID / 問題 / 重大度 / 分類 / status。分類 (4) でなく status (5) を読む。
+    sts = [re.sub(r"\*", "", re.split(r"(?<!\\)\|", c)[5]).strip()
+           for c in re.findall(r"^\| \*\*B\d+\*\* \|.*$", bt, re.M) if len(re.split(r"(?<!\\)\|", c)) > 5]
     m = re.search(r"解消済み\s*(\d+)", bt)
     if not m:
         bad.append("(e) ACD-OSI-BOTTLENECKS.md: 集計行の「解消済み N」が読めない")
@@ -208,6 +282,11 @@ def run(ctx):
     #   通 約 224 通が照合から落ちていたのを見つけ、直すと候補が 19 本増えた
     from census_decision_statements import inventory_selftest_errors, reading_inventory_problems
     bad += [f"(h2) {problem}" for problem in reading_inventory_problems(L) + inventory_selftest_errors()]
+
+    from prepare_version_freeze import month404_history_selftest_errors
+    bad += [f"(h2) {problem}" for problem in month404_history_selftest_errors()]
+    from _lib_archive_clock_probe import archive_clock_selftest_errors
+    bad += [f"(h2) {problem}" for problem in archive_clock_selftest_errors()]
 
     # (i) AS-OF の「答えていない問い」の行: 件数「**N 件**」を手で書き、問いが届くたびに状態の欄へ
     #   「**Qn** 届いた日・発言者・`rounds/<file>`・§N・未回答｜YYYY-MM-DD にオーナーが回答」を「；」で
@@ -317,43 +396,44 @@ def run(ctx):
     sn = lambda s: int(s.replace("−", "-").replace(",", ""))
     from _lib_draft_counts import draft_has_changes
     from _lib_draft_counts import with_changes as _wc_k
+    from _lib_draft_counts import word_bundles, selected_word_bundles, word_bundle_regressions
+    bad.extend(f"(k) 束の同定の対照が失敗: {case}" for case in word_bundle_regressions())
     if drafts_k and not draft_has_changes(_wc_k(drafts_k[0])):
         pass  # 確定の直後 (変更 0 件) は「語数の内訳」の節が空か雛形のままで正しい (2026-11-15 の確定の試走・11-23 に雛形を置いた)
     elif not (m_k and rows_k and sum_k and old_k and (L / f"ACD-{m_k.group(1)}.txt").exists()):
         bad.append(f"(k) ACD-{ver_k}-CHANGELIST.md の「## 語数の内訳」の文 (前版の語数と差・束の表・N 束の和・1.0 との差) が読めない")
     else:
         w_k, w_prev, w_10 = (size(text(p))[0] for p in (drafts_k[0], L / f"ACD-{m_k.group(1)}.txt", L / "ACD-1.0.txt"))
-        tab_k = {n.strip(): sn(v) for n, v in rows_k if n.strip() != "束"}
         names_k = [n.strip() for n in re.split(r"、|，|,", sum_k.group(1)) if n.strip()]
-        picked_k = [k for k in tab_k if any(k.startswith(n) for n in names_k)]
-        for what, got, want in (("前版の語数", sn(m_k.group(2)), w_prev), ("前版からの差", sn(m_k.group(3)), w_k - w_prev),
-                                ("束の表の合計", sum(tab_k.values()), w_k - w_prev),
-                                ("名指した束の数", int(sum_k.group(2)), len(names_k)),
-                                ("名指した束の和", sn(sum_k.group(3)), sum(tab_k[k] for k in picked_k) if len(picked_k) == len(names_k) else None),
-                                ("1.0 の語数", sn(old_k.group(1)), w_10), ("1.0 からの差", sn(old_k.group(2)) * (1 if old_k.group(3) == "長い" else -1), w_k - w_10)):
-            if got != want:
-                bad.append(f"(k) ACD-{ver_k}-CHANGELIST.md の語数の内訳: {what} {got} / 表と実測から {want}")
+        try:
+            tab_k = word_bundles(sec_k)
+            picked_k = selected_word_bundles(tab_k, names_k)
+        except ValueError as error:
+            bad.append(f"(k) ACD-{ver_k}-CHANGELIST.md の語数の内訳: {error}")
+        else:
+            for what, got, want in (("前版の語数", sn(m_k.group(2)), w_prev), ("前版からの差", sn(m_k.group(3)), w_k - w_prev),
+                                    ("束の表の合計", sum(tab_k.values()), w_k - w_prev),
+                                    ("名指した束の数", int(sum_k.group(2)), len(names_k)),
+                                    ("名指した束の和", sn(sum_k.group(3)), sum(tab_k[k] for k in picked_k)),
+                                    ("1.0 の語数", sn(old_k.group(1)), w_10), ("1.0 からの差", sn(old_k.group(2)) * (1 if old_k.group(3) == "長い" else -1), w_k - w_10)):
+                if got != want:
+                    bad.append(f"(k) ACD-{ver_k}-CHANGELIST.md の語数の内訳: {what} {got} / 表と実測から {want}")
     # (l) redline を数えたと述べる文 ("Counted on `REDLINE-…`: of ACD-x.y's N clauses, A changed …, B is new … and C are unchanged;
     #   D clauses of 1.0 no longer stand") の数が、その redline の条ごとの見出しから数えた値と一致すること (2026-11-23・cd の依頼)。
     #   redline は凍結どうしの出力だが、make_redline を直して作り直すと数が動く (#3952 で一度作り直した)。against #331 がこの形
-    from checks_license_self_reporting import _NUM_WORDS as _nw_l
-    _num_l = lambda s: int(s.replace(",", "")) if s.replace(",", "").isdigit() else _nw_l.get(s.lower())
+    bad += [f"(l) {problem}" for problem in redline_count_selftest_errors()]
     for _f_l in sorted(L.glob("*.md")):
-        for _m_l in re.finditer(r"Counted on `(REDLINE-[\w.-]+\.txt)`: of ACD-[\d.]+'s (\w+) clauses, (\w+) changed from [\d.]+, (\w+) (?:is|are) new"
-                                 r"[^;]*? and (\w+) (?:is|are) unchanged; (\w+) clauses? of [\d.]+ no longer stand", text(_f_l)):
+        _body_l = text(_f_l)
+        _starts_l = list(_REDLINE_START.finditer(_body_l))
+        for _i_l, _m_l in enumerate(_starts_l):
             _rl = L / _m_l.group(1)
             if not _rl.exists():
                 bad.append(f"(l) {_f_l.name}: {_m_l.group(1)} が無い")
                 continue
-            _rt = text(_rl)
-            _ch = len(re.findall(r"^Section \d+\.\d+(?: \[[^\]]*\])?: changed$", _rt, re.M))
-            _un = len(re.findall(r"^Section \d+\.\d+(?: \[[^\]]*\])?: unchanged$", _rt, re.M))
-            _nw = len(re.findall(r"^Section \d+\.\d+(?: \[[^\]]*\])?: not in ACD-", _rt, re.M))
-            _rm = len(re.findall(r"^Section \d+\.\d+ of ACD-[\d.]+: not in ACD-", _rt, re.M))
-            _said = tuple(_num_l(_m_l.group(_g)) for _g in (2, 3, 4, 5, 6))
-            if _said != (_ch + _un + _nw, _ch, _nw, _un, _rm):
-                bad.append(f"(l) {_f_l.name}: {_m_l.group(1)} を数えた文 (条 / 変わった / 新設 / 変わらない / 前の版にだけ) {_said} / "
-                           f"redline の見出し {(_ch + _un + _nw, _ch, _nw, _un, _rm)}")
+            _end_l = _starts_l[_i_l + 1].start() if _i_l + 1 < len(_starts_l) else len(_body_l)
+            _claim_l = _body_l[_m_l.start():_end_l]
+            bad += [f"(l) {_f_l.name}: {_m_l.group(1)}: {problem}"
+                    for problem in redline_count_problems(_claim_l, text(_rl))]
 
     check(not soft_j, "Check 498 (ADVISORY): 「1.0 から何が変わったか」の下書きの語数と条の数が草案と一致",
           f"Check 498 (ADVISORY): {soft_j}。下書きの語数は切り替えの日に prepare_version_freeze.py --report の値へ直す", blocking=False)
@@ -370,8 +450,13 @@ def run(ctx):
     # 取得の行は `| YYYY-MM-DD（[YYYY-MM-DD ]HH:MM[〜HH:MM] UTC・… 取得 …` の形 (時刻の無い行は数えない)
     _fetch499 = []
     for _f499 in sorted(L.glob("OSI-EVENTS-*.md")):
-        for _m499 in re.finditer(r"(?m)^\| (\d{4}-\d{2}-\d{2})（(?:(\d{4}-\d{2}-\d{2}) )?(\d{2}:\d{2})(?:〜\d{2}:\d{2})? UTC・[^|]*取得", text(_f499)):
-            _fetch499.append(datetime.datetime.fromisoformat(f"{_m499.group(2) or _m499.group(1)}T{_m499.group(3)}"))
+        for _m499 in re.finditer(r"(?m)^\| (\d{4}-\d{2}-\d{2})（(?:(\d{4}-\d{2}-\d{2}) )?(\d{2}:\d{2})(?:〜(\d{2}:\d{2}))? UTC・[^|]*取得", text(_f499)):
+            # 時間帯の終了を使う。終了が開始より早い HH:MM は翌日の日付へ進む。
+            _start499 = datetime.datetime.fromisoformat(f"{_m499.group(2) or _m499.group(1)}T{_m499.group(3)}")
+            _end499 = datetime.datetime.fromisoformat(f"{_m499.group(2) or _m499.group(1)}T{_m499.group(4) or _m499.group(3)}")
+            if _end499 < _start499:
+                _end499 += datetime.timedelta(days=1)
+            _fetch499.append(_end499)
     _rv499 = re.search(r"when last read, (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC", text(L / "REVIEWERS.md"))
     if not _fetch499 or not _rv499:
         check(False, "", f"Check 499: 取得の記録 ({len(_fetch499)} 行) か入口の \"when last read, … UTC\" が読めない", blocking=True)
@@ -459,8 +544,10 @@ def run(ctx):
     # ── 503. register の英語の索引の行が、日本語の行の逆側を "Other side: …" の句で持つこと (BLOCKING) ─────────
     #   2026-11-23 の議題 7 (5/0/0・cd の報告・6d の転送)。条件は 5 人の合議 (句は 5 語以上・決まり文句でない・同じ文でない・
     #   日本語の逆側の固有名か年が英語の句にも在る)。句の向きは中身の規則で cd が守る
-    from _lib_dossier import register_other_side_misses
+    from _lib_dossier import register_other_side_misses, register_visibility_selftest
     _tg503, _bad503 = register_other_side_misses(L)
+    _display503, _display_n503 = register_visibility_selftest()
+    _bad503.extend(_display503)
     check(not _bad503, f"Check 503: register の英語の索引の行が、日本語の行の逆側を \"Other side:\" の句で持つ (対象 {len(_tg503)} 本: {', '.join(_tg503)})",
           f"Check 503: {_bad503}。英語の行は審査者が読む要約なので、日本語の行に逆側を足したら英語の行にも同じ側を 1 句で置く",
           blocking=True)

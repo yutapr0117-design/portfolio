@@ -14,6 +14,7 @@ against.md はバイトの予算 (Check 495) に近づいており、BLOCKING �
 """
 import re
 from pathlib import Path
+from _lib_errata_closure import closure_matches
 
 AGAINST_FILES = ("ACD-1.0.against.md", "ACD-1.0.against-2.md")
 
@@ -56,14 +57,36 @@ def is_errata(name: str) -> bool:
 
 
 # ── 草案の逐語の照合 (Check 468w / 468a が使う) ──────────────────────────────────────
-def _parts(quote: str, minlen: int) -> list[str]:
+def _parts(quote: str) -> list[str]:
     q = " ".join(quote.replace('\\"', '"').split())
-    return [p for p in (" ".join(x.split()).strip(" ,;.:") for x in re.split(r"…|\.\.\.", q)) if len(p) > minlen]
+    return [p for p in (" ".join(x.split()).strip(" ,;.:") for x in re.split(r"…|\.\.\.", q)) if p]
+
+
+def _quote_body(text: str) -> str:
+    """状態の注記と END OF TERMS 後の記録を、条文の引用元にしない。"""
+    body = re.split(r"(?m)^-{80}[ \t]*\r?$", text, maxsplit=1)[-1]
+    return " ".join(re.split(r"(?m)^END OF TERMS[ \t]*\r?$", body, maxsplit=1)[0].split())
+
+
+def _draft_quote_present(quote: str, source: str | None) -> bool:
+    """省略の前後の全断片が、同じ本文に同じ順序・単語境界で在ること。"""
+    parts = _parts(quote)
+    if source is None or not parts:
+        return False
+    position = 0
+    for part in parts:
+        left = r"(?<![\w'-])" if part[0].isalnum() else ""
+        right = r"(?![\w'-])" if part[-1].isalnum() else ""
+        match = re.compile(left + re.escape(part) + right).search(source, position)
+        if match is None:
+            return False
+        position = match.end()
+    return True
 
 
 def errata_draft_quote_misses(licenses_dir: Path, working_draft: Path) -> tuple[int, list[str]]:
     """468w: errata の各行が「N.M draft」として引く逐語が、その版の本文 (作業中ならその草案・凍結済みなら凍結した本文) に在るか。
-    "draft" の後 200 字以内の最初の *"…"* を取り、"…" で切った 15 字を超える断片がすべて在ること。"as adopted"・行番号・
+    "draft" の後 200 字以内の最初の *"…"* を取り、"…" で切った全断片が本文に同じ順序で在ること。"as adopted"・行番号・
     "earlier version" の説明は除く (2026-11-11 に checks_license_draft.py で作り、2026-11-12 にここへ移した)。"""
     texts, n, miss = {}, 0, []
     for line in errata_text(licenses_dir).split("\n"):
@@ -80,11 +103,10 @@ def errata_draft_quote_misses(licenses_dir: Path, working_draft: Path) -> tuple[
             if v not in texts:
                 d, f = licenses_dir / f"ACD-{v}-DRAFT.txt", licenses_dir / f"ACD-{v}.txt"
                 src = d if d == working_draft else f if f.exists() else None
-                texts[v] = " ".join(src.read_text(encoding="utf-8").split()) if src else None
+                texts[v] = _quote_body(src.read_text(encoding="utf-8")) if src else None
             n += 1
-            lack = [x for x in _parts(q.group(1), 15) if texts[v] is None or x not in texts[v]]
-            if lack:
-                miss.append(f"{me.group(1)} ({v} draft): {lack[0][:60]!r}")
+            if not _draft_quote_present(q.group(1), texts[v]):
+                miss.append(f"{me.group(1)} ({v} draft): {q.group(1)[:60]!r}" + (" (原文が無い)" if texts[v] is None else ""))
     return n, miss
 
 
@@ -95,18 +117,18 @@ _SKIP_468A = re.compile(r"CHANGELIST|TRIAL|SELF-AUDIT|ADVERSARIAL|RESEARCH-RECOR
 def dossier_draft_quote_misses(licenses_dir: Path, version: str, draft_text: str) -> tuple[int, list[str]]:
     """468a: ドシエ (作業記録と errata を除く LICENSES/*.md) が「N.M draft / N.M 草案 / N.M の草案」の後 80 字以内に引く
     逐語が、いまの草案に在るか (2026-11-12・portfolio-00 の提案: 日付つきの注記が後の試作で古くなる)。前後に過去の形の印が
-    あれば除き、草案の語と引用の間に「氏」があれば審査者の文として除く。"…" で切った 8 字を超える断片を当てる。
+    あれば除き、草案の語と引用の間に「氏」があれば審査者の文として除く。"…" で切った全断片を当てる。
 
     2026-11-24 (fc・mutation の全数の当て直しで MISSED): 作業中の版の「N.M 草案」しか読んでいなかったので、1.4 を確定した日から
     「1.4 草案」と書いた引用を 1 つも照らさなくなった (FAQ の *"a payment You agreed to make"* を別の語にしても黙っていた)。
     468w と同じく、作業中の版は草案に、凍結した版は凍結した本文 (区切り線より下) に当てる。"""
-    texts = {version: " ".join(draft_text.split())}
+    texts = {version: _quote_body(draft_text)}
 
     def body(v: str):
         if v not in texts:
             f = licenses_dir / f"ACD-{v}.txt"
             raw = f.read_text(encoding="utf-8") if f.exists() else None
-            texts[v] = " ".join(raw.split("-" * 80, 1)[-1].split()) if raw else None
+            texts[v] = _quote_body(raw) if raw is not None else None
         return texts[v]
     n, miss = 0, []
     for f in sorted(licenses_dir.glob("*.md")):
@@ -114,18 +136,16 @@ def dossier_draft_quote_misses(licenses_dir: Path, version: str, draft_text: str
             continue
         for i, line in enumerate(f.read_text(encoding="utf-8").split("\n"), 1):
             for m in re.finditer(r"(?<![\d.])(1\.[1-9]) (?:draft|草案|の草案)", line):
-                flat_draft = body(m.group(1))
-                if flat_draft is None:
-                    continue
                 tail = line[m.end():m.end() + 80]
-                qm = re.search(r'\*"(.{12,}?)"\*', tail)
+                qm = re.search(r'\*"(.+?)"\*', tail)
                 if not qm or '*"' in tail[:qm.start()] or "氏" in tail[:qm.start()]:
                     continue
                 n += 1
-                if all(p in flat_draft for p in _parts(qm.group(1), 8)):
+                flat_draft = body(m.group(1))
+                if _draft_quote_present(qm.group(1), flat_draft):
                     continue
                 if not _PAST_468A.search(line[max(0, m.start() - 200):m.end() + 300]):
-                    miss.append(f"{f.name}:{i} ({m.group(1)}) {qm.group(1)[:50]!r}")
+                    miss.append(f"{f.name}:{i} ({m.group(1)}) {qm.group(1)[:50]!r}" + (" (原文が無い)" if flat_draft is None else ""))
     return n, miss
 
 
@@ -190,7 +210,7 @@ def dossier_counts(licenses_dir: Path) -> dict:
     for line in er.split("\n"):
         if re.match(r"^\|\s*\*{0,2}E\d+", line):
             c = re.split(r"(?<!\\)\|", line)
-            if re.search(r"\d+\.\d+ 草案で閉じた", c[-2]):
+            if closure_matches(r"\d+\.\d+ 草案で閉じた", c[-2]):
                 closed.append(c[1].strip().strip("*"))
     return {"against": len(re.findall(r"^\| \d+ \|", ag, re.M)),
             "errata": len(re.findall(r"^\| E\d+ \|", er, re.M)),
@@ -260,9 +280,13 @@ def reviewer_map_misses(licenses_dir: Path, include_wip: bool = False) -> tuple[
     親を宣言する (続きの冊・切り出した節)。50 の提案: Check 459 は LICENSES/README の索引への到達しか見ず、英語で
     審査者向けに書かれた QUESTIONS-FOR-PRACTITIONERS.md が入口 (REVIEWERS.md) から辿れなかった (#3149 で手で足した)。
     返り値: (照らした文書の数, 誤りの文の list)。
+    裸の file 名を参照として認める従来の契約は保つ。リンクの表示名だけは根拠にせず、実宛先を読む。
     """
+    from _lib_dossier_navigation import document_references
     rv = licenses_dir / "REVIEWERS.md"
     rvt = rv.read_text(encoding="utf-8") if rv.exists() else ""
+    linked, named = document_references(rvt, rv)
+    references = linked | named
     n, bad = 0, []
     # 作業中の草案の版の文書 (ACD-<草案の版>-…) はまだ提出していないので対象外 (確定の日に新しい CHANGELIST が
     #   1 つ前の audience を写して RED になった・2026-11-15 の試走)
@@ -276,15 +300,19 @@ def reviewer_map_misses(licenses_dir: Path, include_wip: bool = False) -> tuple[
         if not aud or not _REVIEWER_AUDIENCE.search(aud.group(1)):
             continue
         n += 1
-        if p.name in rvt:
+        if p.resolve() in references:
             continue
         via = re.search(r"^reachable-via:\s*(\S+)", head, re.M)
         parent = licenses_dir / via.group(1) if via else None
         if not via:
             bad.append(f"459c: {p.name} は審査者向け (audience) なのに REVIEWERS.md に名前が無い。"
                        "地図の表に行を足すか、frontmatter に `reachable-via: <親の file>` を書く")
-        elif not parent.exists() or parent.name not in rvt or p.name not in parent.read_text(encoding="utf-8"):
-            bad.append(f"459c: {p.name} の reachable-via: {via.group(1)} が、REVIEWERS.md に名前を持ちこの文書を名指す親になっていない")
+        elif not parent.is_file() or parent.resolve() not in references:
+            bad.append(f"459c: {p.name} の reachable-via: {via.group(1)} が、REVIEWERS.md から参照された実在の親になっていない")
+        else:
+            linked, named = document_references(parent.read_text(encoding="utf-8"), parent)
+            if p.resolve() not in linked | named:
+                bad.append(f"459c: {p.name} の reachable-via: {via.group(1)} が、この文書を参照していない")
     return n, bad
 
 
@@ -479,6 +507,50 @@ def submission_target_version(licenses_dir: Path) -> str:
 _OTHER_BANNED = re.compile(r"^(?:none|n/?a|—|-|tbd|see (?:the )?japanese.*)$", re.I)
 
 
+def register_display_text(text: str) -> str:
+    """索引の実際の行を読む前に、HTML コメントと fenced example を空白にする。
+
+    行と列の境界を残し、別々の語を結合しない。code span 内や escape された
+    comment delimiter は表示される文字なので残す。完全な Markdown renderer ではない。
+    """
+    output, fence, comment = [], None, False
+    for line in text.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+            output.append("")
+            continue
+        if not comment and marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            fence = (marker[1][0], len(marker[1]))
+            output.append("")
+            continue
+        visible, pos = [], 0
+        while pos < len(line):
+            if comment:
+                end = line.find("-->", pos)
+                stop = len(line) if end < 0 else end + 3
+                visible.append(" " * (stop - pos))
+                pos, comment = stop, end < 0
+            elif line[pos] == "\\":
+                visible.append(line[pos:pos + 2])
+                pos += 2
+            elif line[pos] == "`":
+                run = re.match(r"`+", line[pos:])[0]
+                end = re.search(r"(?<!`)" + re.escape(run) + r"(?!`)", line[pos + len(run):])
+                stop = pos + len(run) + end.end() if end else pos + len(run)
+                visible.append(line[pos:stop])
+                pos = stop
+            elif line.startswith("<!--", pos):
+                visible.append(" " * 4)
+                pos, comment = pos + 4, True
+            else:
+                visible.append(line[pos])
+                pos += 1
+        output.append("".join(visible))
+    return "\n".join(output)
+
+
 def register_dated_addition_misses(lic: Path) -> tuple[int, list[str]]:
     """register の日本語の行の日付つきの追記「**YYYY-MM-DD（§1.NNN」のうち、同じ B の英語の行がその §1.NNN を持たないもの (2026-11-29・7e と 7f)。
 
@@ -486,7 +558,7 @@ def register_dated_addition_misses(lic: Path) -> tuple[int, list[str]]:
     うち中身は英語に在るが番号を引かないだけ 6・英語に中身が無い 11)。返り値: (追記の数, 英語の行に無い追記)。ADVISORY で数える
     (英語の行に §番号を書く運用はまだ決まっていない・BLOCKING に上げるなら議題にする)。
     """
-    t = (lic / "ACD-OSI-BOTTLENECKS.md").read_text(encoding="utf-8")
+    t = register_display_text((lic / "ACD-OSI-BOTTLENECKS.md").read_text(encoding="utf-8"))
     ja = {m.group(1): m.group(0) for m in re.finditer(r"^\| \*\*(B\d+)\*\* \|.*$", t, re.M)}
     en = {m.group(1): m.group(0) for m in re.finditer(r"^\| (B\d+) \|.*$", t, re.M)}
     n, miss = 0, []
@@ -506,58 +578,6 @@ def register_dated_addition_misses(lic: Path) -> tuple[int, list[str]]:
     return n, miss
 
 
-def register_dated_addition_selftest(checker=None) -> tuple[list[str], int]:
-    """英語索引の同じ B・同じ節番号を一時文書で照合し、実資料の追記は変更しない。"""
-    from tempfile import TemporaryDirectory
-
-    checker = checker or register_dated_addition_misses
-    cases = [
-        ("exact", "1.459", "§1.459", True),
-        ("space", "1.459", "§ 1.459", True),
-        ("tab", "1.459", "§\t1.459", True),
-        ("sentence period", "1.459", "See §1.459.", True),
-        ("punctuation", "1.459", "(§1.459); another note", True),
-        ("letter suffix", "1.459a", "§1.459a", True),
-        ("another exact citation", "1.459", "§1.4590 and §1.459", True),
-        ("longer number", "1.459", "§1.4590", False),
-        ("different letter section", "1.459", "§1.459a", False),
-        ("missing letter section", "1.459a", "§1.459", False),
-        ("longer letter suffix", "1.459a", "§1.459ab", False),
-        ("numeric suffix", "1.459a", "§1.459a2", False),
-        ("nested number", "1.459", "§1.459.1", False),
-        ("filename", "1.459", "notes-1.459.txt", False),
-        ("marked filename", "1.459", "§1.459.txt", False),
-        ("bare number", "1.459", "version 1.459", False),
-        ("same date only", "1.459", "added 2026-11-23", False),
-        ("different citation", "1.459", "§1.458", False),
-    ]
-    errors = []
-    with TemporaryDirectory(prefix="acd-register-dated-") as directory:
-        lic = Path(directory)
-        book = lic / "ACD-OSI-BOTTLENECKS.md"
-        for name, sec, english, present in cases:
-            book.write_text(f"| **B1** | **2026-11-23（§{sec}）** Japanese addition |\n"
-                            f"| B1 | {english} |\n", encoding="utf-8")
-            expected = (1, [] if present else [f"B1 2026-11-23 §{sec}"])
-            got = checker(lic)
-            if got != expected:
-                errors.append(f"dated addition {name}: {got!r} != {expected!r}")
-        contexts = [
-            ("other B", "| B2 | §1.459 |\n", ["B1 2026-11-23 §1.459"]),
-            ("missing English row", "", ["B1 2026-11-23 §1.459"]),
-            ("two additions on same day", "| B1 | §1.459 |\n", ["B1 2026-11-23 §1.460"]),
-        ]
-        for name, english, missing in contexts:
-            second = " **2026-11-23（§1.460）** Second addition" if name.startswith("two") else ""
-            book.write_text("| **B1** | **2026-11-23（§1.459）** First addition" + second + " |\n" + english,
-                            encoding="utf-8")
-            expected = (2 if second else 1, missing)
-            got = checker(lic)
-            if got != expected:
-                errors.append(f"dated addition {name}: {got!r} != {expected!r}")
-    return errors, len(cases) + len(contexts)
-
-
 def register_other_side_misses(licenses_dir: Path) -> tuple[list[str], list[str]]:
     """日本語の行が **逆側** を持つ B について、英語の索引の行が "Other side: …" の句を持つこと。返り値: (対象の B, 誤りの文)。
 
@@ -566,7 +586,7 @@ def register_other_side_misses(licenses_dir: Path) -> tuple[list[str], list[str]
     (その行の結論と反対の側) は中身の規則で、機械は判定しない。英語の行は日本語の行の要約で、日本語の行に逆側を足しても
     英語の行は片側のまま黙ってずれた (B1・cd の報告)。語の印 (against・however …) で照らす形は 15 本中 8 本が誤検出だった。
     """
-    t = (licenses_dir / "ACD-OSI-BOTTLENECKS.md").read_text(encoding="utf-8")
+    t = register_display_text((licenses_dir / "ACD-OSI-BOTTLENECKS.md").read_text(encoding="utf-8"))
     en = {m.group(1): m.group(0) for m in re.finditer(r"^\| (B\d+) \|.*$", t, re.M)}
     ja = {m.group(1): m.group(0) for m in re.finditer(r"^\| \*\*(B\d+)\*\* \|.*$", t, re.M)}
     targets = sorted((b for b, row in ja.items() if "逆側" in row), key=lambda b: int(b[1:]))
@@ -639,14 +659,127 @@ def chair_term_misses(files: list[Path]) -> tuple[int, list[str]]:
     return n, bad
 
 
-if __name__ == "__main__":
-    import argparse
 
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--self-test-register", action="store_true", required=True)
-    parser.parse_args()
-    failures, count = register_dated_addition_selftest()
-    for failure in failures:
-        print(failure)
-    print(f"dated addition self-test: {count - len(failures)} passed / {count}")
-    raise SystemExit(bool(failures))
+def triage_identity_misses(text: str) -> list[str]:
+    r"""仕分け表の各 ID は、見出しの範囲の下に一度だけ置かれる。集計が同じでも ID の取り違えを許さない。
+
+    >>> sample = "## A. Topics（A-01〜A-02）\n| A-01 | first |\n| A-02 | second |\n"
+    >>> triage_identity_misses(sample)
+    []
+    >>> any("重複" in error for error in triage_identity_misses(sample.replace("| A-02 |", "| A-01 |")))
+    True
+    >>> any("不足" in error for error in triage_identity_misses(sample.replace("| A-02 | second |\n", "")))
+    True
+    >>> any("範囲外" in error for error in triage_identity_misses(sample.replace("| A-02 |", "| A-03 |")))
+    True
+    >>> any("配置" in error for error in triage_identity_misses(sample.replace("| A-02 |", "## Other\n| A-02 |")))
+    True
+    >>> bool(triage_identity_misses(sample.replace("A-01〜A-02", "A-02〜A-01")))
+    True
+    >>> bool(triage_identity_misses(sample.replace("A-01〜A-02", "B-01〜B-02")))
+    True
+    >>> bool(triage_identity_misses("| A-01 | first |\n"))
+    True
+    """
+    expected, counts, bad, section = set(), {}, [], set()
+    for line in text.splitlines():
+        if line.startswith("## "):
+            section = set()
+            head = re.match(r"^## ([A-Z])\..*[（(]([A-Z])-(\d{2})[〜–-]([A-Z])-(\d{2})[）)]", line)
+            if head:
+                group, first_group, first, last_group, last = head.groups()
+                if group != first_group or group != last_group or int(first) > int(last):
+                    bad.append(f"仕分け表の範囲が不正: {line}")
+                    continue
+                section = {f"{group}-{i:02d}" for i in range(int(first), int(last) + 1)}
+                if section & expected:
+                    bad.append(f"仕分け表の見出しの範囲が重複: {sorted(section & expected)}")
+                expected.update(section)
+        row = re.match(r"^\| ([A-Z]-\d+) \|", line)
+        if row:
+            key = row.group(1)
+            counts[key] = counts.get(key, 0) + 1
+            if key not in section:
+                bad.append(f"仕分け表の配置が範囲外: {key}")
+    if not expected:
+        bad.append("仕分け表の見出しから ID の範囲を読めない")
+    if expected - counts.keys():
+        bad.append(f"仕分け表の ID が不足: {sorted(expected - counts.keys())}")
+    if counts.keys() - expected:
+        bad.append(f"仕分け表の ID が範囲外: {sorted(counts.keys() - expected)}")
+    duplicates = sorted(key for key, count in counts.items() if count > 1)
+    if duplicates:
+        bad.append(f"仕分け表の ID が重複: {duplicates}")
+    return bad
+
+
+
+def counted_claim_misses(text: str, pattern: str, expected: int | tuple[int, ...], label: str) -> list[str]:
+    r"""同じ入口が述べる件数を全出現で照合する。先頭の正しい数で後の矛盾を隠さない。
+
+    >>> pattern = r"All (\d+) adverse facts"
+    >>> counted_claim_misses("All 12 adverse facts. All 12 adverse facts.", pattern, 12, "entry")
+    []
+    >>> bool(counted_claim_misses("All 12 adverse facts. All 99 adverse facts.", pattern, 12, "entry"))
+    True
+    >>> bool(counted_claim_misses("All 99 adverse facts. All 12 adverse facts.", pattern, 12, "entry"))
+    True
+    >>> bool(counted_claim_misses("No count here.", pattern, 12, "entry"))
+    True
+    >>> counted_claim_misses("12 facts and 3 errata", r"(\d+) facts and (\d+) errata", (12, 3), "ready")
+    []
+    >>> bool(counted_claim_misses("12 facts and 3 errata; 12 facts and 4 errata", r"(\d+) facts and (\d+) errata", (12, 3), "ready"))
+    True
+    """
+    wanted = (expected,) if isinstance(expected, int) else expected
+    claims = list(re.finditer(pattern, text))
+    if not claims:
+        return [f"{label}: 申告が見つからない (数を書くなら数えられる形で書く)"]
+    return [f"{label}: 申告 {' / '.join(match.groups())} / 実測 {' / '.join(map(str, wanted))}"
+            for match in claims if tuple(map(int, match.groups())) != wanted]
+
+# _lib_dossier_selftests.py に分けた関数の包み紙（呼び出し時に委譲・上で import すると循環する）
+
+
+def draft_quote_selftest(*args, **kwargs):
+    import _lib_dossier_selftests as _m
+    return _m.draft_quote_selftest(*args, **kwargs)
+
+
+def changelist_after_selftest(*args, **kwargs):
+    import _lib_dossier_selftests as _m
+    return _m.changelist_after_selftest(*args, **kwargs)
+
+
+def register_dated_addition_selftest(*args, **kwargs):
+    import _lib_dossier_selftests as _m
+    return _m.register_dated_addition_selftest(*args, **kwargs)
+
+
+def register_visibility_selftest(*args, **kwargs):
+    import _lib_dossier_selftests as _m
+    return _m.register_visibility_selftest(*args, **kwargs)
+
+
+if __name__ == "__main__":
+    import sys
+    if "-h" in sys.argv or "--help" in sys.argv:
+        print(__doc__)
+        raise SystemExit(0)
+    # 2 本の PR がそれぞれ __main__ を足していた（2026-12-02 の結合で 1 つの分岐へ・Check 489 が両方の flag を回す）
+    if sys.argv[1:] == ["--self-test-register"]:
+        failures, count = register_dated_addition_selftest()
+        for failure in failures:
+            print(failure)
+        print(f"dated addition self-test: {count - len(failures)} passed / {count}")
+        raise SystemExit(bool(failures))
+    if sys.argv[1:] == ["--self-test-draft-quotes"]:
+        count, failed = draft_quote_selftest()
+        extra_count, extra_failed = changelist_after_selftest()
+        count, failed = count + extra_count, failed + extra_failed
+        from verify_dossier_attribution import historical_draft_quote_selftest
+        history_count, history_failed = historical_draft_quote_selftest()
+        count, failed = count + history_count, failed + history_failed
+        print(f"self-test: {count - len(failed)}/{count} draft quote checks passed" + (f" {failed}" if failed else ""))
+        raise SystemExit(1 if failed else 0)
+    print(__doc__)

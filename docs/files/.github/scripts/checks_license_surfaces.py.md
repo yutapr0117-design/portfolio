@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_surfaces.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース) / LICENSES/FROZEN.md
 ---
 
@@ -19,12 +19,21 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 `run(ctx)` が共有の `check()` / `ROOT` などを参照で受け取る（check.py 分割の型・exec 不使用）。各 Check は自前で対象 file を読み、`checks_aio_config.py` の 62-69 と変数を共有しない。
 
+Check 451c は公開 manifest の `ai_training_permitted` / `tdm_reservation` / `attribution_required` /
+`spdx_listed` / `osi_approved` と記述子側の対応値について、両方が JSON boolean で同じ真偽値であることを求める。
+Python では `0 == False` / `1 == True` となるが、JSON の数値と boolean は別の型なので数値を代用として受け入れない。
+文字列・null・逆の真偽値も一致と扱わない。これは公開している機械可読な主張の整合検査で、承認確率の測定ではない。
+
+451b / 451d は、記述子に複製された通知例を空白を畳んで全体照合する。部分文字列では、識別子だけや留保・URL を欠く途中の文でも同期済みと判定していた。1.0 / 1.1 は凍結時から `Full text:` 以下を載せていないので、その前の段落全体に限って許す。1.2 以後にはこの例外を広げない。正常な通知・空白差と、先頭/末尾の欠落・識別子だけ・別版・型違いの対照を 451b で実行する。これは記述子の複製の同期であり、採用者に通知例の逐語使用を義務付けるものではない。
+
 ## Constraints
 
 Check 453cは草案の再投稿の選択も10個の一時ファイルで検査する。記録の順序が変わっても最新の投稿から30日を数え、別の節のURLを借りず、不正または曖昧な投稿記録を古い記録で代用しない。
 
+- Check 490 の節数導出は、CLAUSE-MAP が無い版は直前の節数を使う。不正な既存表は490cの誤りを残し、対応先がすべて `—` の表も検査を落とさず節の不足として照合する。
+- Check 453 / 453d は `_lib_freeze_data.freeze_rows` が読む一意で完了した表を使う。表外の pin で欠落を補わず、重複表・未完了表・不正行を拒否する。13条件の合成対照を Check 453 で実行し、次版の正当な追記も維持する。
 - 適用する版は `LICENSE` の 2 行（SPDX 識別子と `Full text:`）から導出する。版の決め打ちを足さない。
-- 445 の XML は凍結された 1.0 の提出物なので、識別子は出典の本文から導出する。
+- 445 は存在する各版の XML を同じ版の本文と照合する。識別子は適用宣言でなく出典の本文から導出する。不一致の案内は、凍結物の上書きを求めず、版の指定と生成器の確認を促す。
 
 ## Change impact
 

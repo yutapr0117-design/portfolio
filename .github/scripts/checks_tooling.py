@@ -66,9 +66,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        reland は数の行の衝突を自動で解いて新しい PR を出す。解き方を誤ると、古い行が戻る・行が二重になる形が、緑のまま main に入る
        (2026-11-29: main が B1・B2 を、PR が B3 を変えた BOTTLENECKS の塊で B1〜B3 が 2 行ずつになった・#4374 で行ごとの 3-way に直した。
        11-15 の #3260 では REFLECTION-BACKFILL に 42 行の重複が入り、翌日に手で直された)。解き方には検査も mutation も無かった。
-       作った 6 つの塊を `resolve_numbers_only` に通し、期待どおりかを見る: 両側が行を足しただけ (元の行なし / 元の行あり) は両方を残す・
-       数だけが違う行は main 側・別々の行を変えた塊は両側の変更を採る (古い行を足さない)・同じ行を別々に変えた塊は解かずに止める・
-       行数が違い PR 側が変えた元の行が main 側に残る塊は止める。**逆側**: 作った塊の形しか見ない (実際の衝突の形の全部ではない)。
+       作った衝突の塊を `resolve_numbers_only` に通し、期待どおりかを見る: 両側が行を足しただけ (元の行なし / 元の行あり) は両方を残す・
+       予算表の実測行数だけが違う行は main 側・別々の行を変えた塊は両側の変更を採る (古い行を足さない)・同じ行を別々に変えた塊は解かずに止める・
+       行数が違い PR 側が変えた元の行が main 側に残る塊は止める。条番号・法令年・根拠の説明・削除と訂正も勝手に片側を捨てない。**逆側**: 作った塊の形しか見ない (実際の衝突の形の全部ではない)。
 """
 import re
 import json
@@ -388,18 +388,38 @@ def run(ctx):
     _cases507 = [
         ("足しただけ・元の行なし", _h507("| a | 1 |\n| m | 1 |\n", "", "| a | 1 |\n| p | 1 |\n"), "| a | 1 |\n| m | 1 |\n| p | 1 |\n"),
         ("足しただけ・元の行あり", _h507("| a | 1 |\n| m | 1 |\n", "| a | 1 |\n", "| a | 1 |\n| p | 1 |\n"), "| a | 1 |\n| m | 1 |\n| p | 1 |\n"),
-        ("数だけ", _h507("| `x.py` | 10 | 900 |\n", "| `x.py` | 9 | 900 |\n", "| `x.py` | 11 | 900 |\n"), "| `x.py` | 10 | 900 |\n"),
+        ("予算表の実測行数だけ", _h507("| `x.py` | 10 | 900 |\n", "| `x.py` | 9 | 900 |\n", "| `x.py` | 11 | 900 |\n"), "| `x.py` | 10 | 900 |\n",
+         "docs/architecture/file-size-budget.md"),
         ("別々の行を変えた", _h507("| B1 new |\n| B2 |\n| B3 |\n", "| B1 |\n| B2 |\n| B3 |\n", "| B1 |\n| B2 |\n| B3 new |\n"),
          "| B1 new |\n| B2 |\n| B3 new |\n"),
         ("同じ行を別々に", _h507("| B1 m |\n", "| B1 |\n", "| B1 p |\n"), None),
         ("行数が違い元の行が残る", _h507("| B1 |\n| B9 |\n", "| B1 |\n", "| B1 new |\n"), None),
+        ("法的な参照条番号", _h507("Reference Section 4.1.\n", "Reference Section 4.3.\n", "Reference Section 4.2.\n"), None),
+        ("法令年", _h507("Act 2011\n", "Act 2009\n", "Act 2012\n"), None),
+        ("予算の上限", _h507("| `x.py` | 10 | 900 |\n", "| `x.py` | 9 | 800 |\n", "| `x.py` | 11 | 700 |\n"), None,
+         "docs/architecture/file-size-budget.md"),
+        ("予算表以外の数字", _h507("| `x.py` | 10 | 900 |\n", "| `x.py` | 9 | 900 |\n", "| `x.py` | 11 | 900 |\n"), None),
+        ("同じ path の異なる根拠", _h507("| `evidence.txt` | A |\n", "", "| `evidence.txt` | B |\n"), None),
+        ("削除と訂正", _h507("", "old legal claim\n", "corrected legal claim\n"), None),
+        ("片側だけが削除", _h507("", "old legal claim\n", "old legal claim\n"), ""),
+        ("片側だけが訂正", _h507("old legal claim\n", "old legal claim\n", "corrected legal claim\n"), "corrected legal claim\n"),
+        ("base 不明の空側", _h507("", None, "corrected legal claim\n"), None),
+        ("base 不明の表", _h507("| A |\n", None, "| B |\n"), None),
+        ("日付だけを key にしない", _h507("| 2026-11 | a |\n", "", "| 2026-11 | b |\n"), "| 2026-11 | a |\n| 2026-11 | b |\n"),
+        ("同じ TSV 元行への異なる訂正", _h507("2026-11-30\tA\n", "2026-11-30\told\n", "2026-11-30\tB\n"), None),
+        ("元行の文字列が別セルの末尾に残る", _h507("| no | permission |\n| independent | added |\n", "| permission |\n", "| yes | permission |\n"), None),
+        ("AS-OF 以外の同じ見出し", _h507("| **未読スレッドの残り** | A |\n", "| **未読スレッドの残り** | old |\n",
+                                        "| **未読スレッドの残り** | B |\n"), None),
     ]
     _bad507 = []
-    for _name507, _text507, _want507 in _cases507:
-        _out507, _unres507 = _sm507.resolve_numbers_only(_text507)
+    for _name507, _text507, _want507, *_path507 in _cases507:
+        _out507, _unres507 = _sm507.resolve_numbers_only(_text507, path=_path507[0] if _path507 else None)
         _got507 = _out507[2:-2] if _out507 else None
         if _got507 != _want507:
             _bad507.append(f"{_name507}: 期待 {_want507!r} / 実際 {_got507!r}")
+    import doctest as _doctest507
+    if _doctest507.testmod(_sm507).failed:
+        _bad507.append("統合前の検証結果の完全性を調べる対照が失敗")
     check(
         not _bad507,
         f"Check 507: safe_merge.py --reland の衝突の解き方が、作った {len(_cases507)} つの塊を期待どおりに解く (古い行を足さない・決められない塊は止める)",

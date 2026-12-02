@@ -19,6 +19,8 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 行を読む Check —— 64（番号の一意）・105（地図と実装の一対一）・478（所在の列）—— は `.github/scripts/_lib_check_map.py` の `CHECK_MAP_FILES` で本体とこの冊を順に読む。496（表のセルの数）は `docs/architecture/*.md` の glob で読む。
 
+444n の行は root REUSE.toml の実 annotation と最後の一致による適用版照合、受領文書の NOASSERTION override の保持を説明する。これは root 宣言の整合性であり、REUSE 全適合の認証ではない。
+
 ## Constraints
 
 - Check 489 の私信hash互換18条件は、合成した旧キーを実 tree scan と builder CLI で対照する。実私信を読む検査や正式一覧を作り直す処理ではない。
@@ -26,8 +28,15 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 - Check 489 の引用 cache 名の 8 対照は、一時 cache の警告と逐語一致を確認する回帰検証であり、正式な取得・読了の記録を増やさない。
 
+- Check 489 の版所有者の対照も地図へ記す。これは条文の法的意味を判定するものではなく、比較対象の版名で ACD 参照の注意が消える回帰を見つける。
+- 489 の `_selftest_revision_draft.py` は一時 Git の23条件で、過去の草案の一意な選択と入力不変を実 CLI に当てる。実際の台帳・正式読み・固定された本文を変更しない。
+
+- Check 489 の行は、台帳の本文セルの選択を一時 Git の実 CLI で確かめる `_selftest_ledger_revision.py` も名指す。正式な読みの台帳や固定の印は更新しない。
+
 - 行の形は本体の表と同じ（`| # | 検査内容（要約） | 級 | 所在 |`）。
 - 同じ番号の行を本体とこの冊の両方に置かない（64 が止める）。
+
+444o の discovery index は、復号した各 skill の description と適用版を照合する。既存2 skill の宣言を個別に求め、別 field の語で代用しない。28組込対照を実 Check 内で実行する。
 
 ## Change impact
 
@@ -47,3 +56,11 @@ Check の地図（`check-repository-consistency-map.md`）の 2 冊目。カテ�
 
 - `docs/architecture/check-repository-consistency-map.md`（本体）
 - `docs/architecture/total-check-runbook.md` §9（Check 総数の正値）
+
+## Check 507 の衝突対照
+
+実測行数の差だけを対象 path とセルで限定し、条番号・法令年・根拠の説明・削除と訂正などの意味が変わる衝突を自動で片側選択しない対照を加えた。片側の変更と独立した追加を保持する正常対照も残す。
+
+## 2026-11-30 — Check 453 の表の境界
+
+凍結対象と入口の件数は、一意で完了した FREEZE-DATA 表から導く。表外の hash を証拠へ補充せず、重複・未完了の表と不正行を拒否する。合成13条件は、次版3成果物の追記と表外の無関係な hash を含む正常形も対照する。

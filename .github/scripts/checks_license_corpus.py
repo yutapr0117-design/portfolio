@@ -28,9 +28,352 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
        それは取得し直した日にしか走らないので、CI で同期を見る。
        どの Check も気付かない。** 本数を名乗る数が、実測済みの版の値（`_SPDX476`）の
        どれかであることを強制する。新しい版を測ったら `_SPDX476` に足す（足すこと自体が
-       「その版を実際に測った」という記録になる）。(BLOCKING)
+       「その版を実際に測った」という記録になる）。単一の登録済み版を名指した行では、別の版の値で代用しない。(BLOCKING)
 """
 import re
+
+
+def corpus_count_scope(line, measured):
+    """Bind a claim to its one explicitly named measured revision, when unambiguous.
+
+    Lines comparing multiple revisions retain the existing union: this helper does
+    not guess which count belongs to which historical clause of that line.
+    """
+    names = tuple(sorted(version for version in measured if re.search(
+        r"(?<![\w.])" + (r"v?" if "." in version else "") + re.escape(version) + r"(?!\w|\.\w)", line)))
+    return (measured[names[0]] if len(names) == 1 else set().union(*measured.values())), names
+
+
+def corpus_count_scope_errors():
+    """Independent old/new count pairs; accepted historical comparisons stay valid."""
+    measured = {"3.28.0": {149, 136}, "3.29.0": {154, 141}, "8791eda": {154, 141}}
+    cases = (("SPDX 3.28.0: 149 OSI-approved", 149, True),
+             ("SPDX **3.28.0**: 承認済み 136 本", 136, True),
+             ("SPDX 3.28.0: 154 OSI-approved", 154, False),
+             ("SPDX v3.28.0: 154 OSI-approved", 154, False),
+             ("SPDX 3.28.0: 承認済み 141 本", 141, False),
+             ("SPDX 3.29.0: 154 OSI-approved", 154, True),
+             ("SPDX 3.29.0: 149 OSI-approved", 149, False),
+             ("SPDX 8791eda: 141 OSI-approved", 141, True),
+             ("SPDX 8791eda: 136 OSI-approved", 136, False),
+             ("SPDX 3.28.0 / 3.29.0: 149 OSI-approved formerly", 149, True),
+             ("149 OSI-approved; no revision on this line", 149, True),
+             ("v3.28.01: 154 OSI-approved", 154, True),
+             ("SPDX 3.28.0. There are 149 OSI-approved licences.", 149, True),
+             ("SPDX 3.28.0. There are 154 OSI-approved licences.", 154, False),
+             ("149 and 154 OSI-approved licences for SPDX 3.28.0 and 3.29.0.", 154, True),
+             ("SPDX 3.28.0.1: 154 OSI-approved", 154, True),
+             ("SPDX 3.28.0: 151 OSI-approved", 151, False))
+    return [line for line, count, expected in cases if (count in corpus_count_scope(line, measured)[0]) != expected]
+
+
+def mask_corpus_quotations(text):
+    """第三者の斜体引用だけを空白にする。段落内の改行と報告位置は保存する。"""
+    from verify_dossier_quotations import paragraph_text
+    flat = paragraph_text(text)
+    masked = list(text)
+    for match in re.finditer(r'\*"[^"\n]*?"\*|\*“[^”\n]*?”\*', flat):
+        for at in range(match.start(), match.end()):
+            if masked[at] != "\n":
+                masked[at] = " "
+    return "".join(masked)
+
+
+def quotation_count_errors():
+    """実 Check 476 の引用除外と自己申告の検出を一時ファイルで確かめる。"""
+    from pathlib import Path
+    from types import SimpleNamespace
+    import tempfile
+    cases = (("one-line", '*"review the over 200 approved licenses already in the OSI catalog"*', True),
+             ("wrapped", '*"review the over 200 approved licenses\nalready in the OSI catalog"*', True),
+             ("later line", '*"review the over\n200 approved licenses already in the OSI catalog"*', True),
+             ("curly", '*“review the over 200 approved licenses\nalready in the OSI catalog”*', True),
+             ("Japanese", '*"承認済みライセンス 200 本を\n調べた"*', True),
+             ("wrong own count", 'Our corpus contains 200 approved licenses.', False),
+             ("correct own count", 'Our corpus contains 141 approved licenses.', True),
+             ("own after", '*"review the over 200 approved licenses\nalready in the OSI catalog"*\nOur corpus contains 200 approved licenses.', False),
+             ("own before", 'Our corpus contains 200 approved licenses.\n*"A separately quoted\nsource observation"*', False),
+             ("unclosed", '*"review the over 200 approved licenses\nalready in the OSI catalog', False),
+             ("paragraph boundary", '*"a source observation\n\nOur corpus contains 200 approved licenses."*', False),
+             ("table boundary", '| *"a source observation |\n| 200 approved licenses."* |', False))
+    bad = []
+
+    class Done(Exception):
+        pass
+
+    for folder in ("LICENSES", "docs/files/LICENSES"):
+        for label, text, expected in cases:
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / folder).mkdir(parents=True)
+                (root / folder / "probe.md").write_text(text, encoding="utf-8")
+                observed = []
+
+                def record(ok, success, failure, **_options):
+                    observed.append((ok, success if ok else failure))
+                    raise Done
+
+                try:
+                    run(SimpleNamespace(ROOT=root, check=record))
+                except Done:
+                    pass
+                if len(observed) != 1 or observed[0][0] != expected:
+                    bad.append(f"{folder}: {label}")
+                elif label == "own after" and f"{folder}/probe.md:3 200" not in observed[0][1]:
+                    bad.append(f"{folder}: report line changed")
+    return bad
+
+
+def partition_counts_476b(text):
+    """§1.133 の立証表を読む。各分類を一度だけ数え、別の表で上書きしない。"""
+    visible, fence = [], None
+    for line in text.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+            visible.append("")
+        elif marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            fence = (marker[1][0], len(marker[1]))
+            visible.append("")
+        else:
+            visible.append(line)
+    headings = [i for i, line in enumerate(visible) if re.match(r"^ {0,3}## 1\.133(?:[ \t]|$)", line)]
+    if len(headings) != 1:
+        return {}, [f"§1.133 の見出しが一意でない ({len(headings)})"]
+    start = headings[0] + 1
+    end = next((i for i in range(start, len(visible)) if re.match(r"^ {0,3}#{1,2} ", visible[i])), len(visible))
+    lines = visible[start:end]
+
+    def cells(line):
+        value = line.strip()
+        if not value.startswith("|") or not value.endswith("|") or value.endswith("\\|"):
+            return []
+        return [part.strip() for part in re.split(r"(?<!\\)\|", value[1:-1])]
+
+    columns = ["組", "本数", "欠くもの", "原文の根拠"]
+    starts = [i for i, line in enumerate(lines) if cells(line) == columns]
+    if len(starts) != 1:
+        return {}, [f"§1.133 の分割表が一意でない ({len(starts)})"]
+    start = starts[0] + 1
+    separator = cells(lines[start]) if start < len(lines) else []
+    if len(separator) != 4 or any(not re.fullmatch(r":?-+:?", part) for part in separator):
+        return {}, ["§1.133 の分割表の区切り行が読めない"]
+    counts, problems = {}, []
+    for line in lines[start + 1:]:
+        if not line.strip() or not line.lstrip().startswith("|"):
+            break
+        row = cells(line)
+        if len(row) != 4:
+            problems.append("分割表の行が4列でない")
+            continue
+        identity = re.fullmatch(r"(P[0-3])(?:\s+\S.*)?", row[0])
+        if not identity:
+            problems.append(f"分割表の未知または読めない分類: {row[0]!r}")
+            continue
+        key = identity[1]
+        if key in counts:
+            problems.append(f"分割表で {key} が重複している")
+        if not re.fullmatch(r"0|[1-9][0-9]*", row[1]):
+            problems.append(f"分割表の {key} の本数が非負整数でない: {row[1]!r}")
+            continue
+        counts.setdefault(key, int(row[1]))
+    if set(counts) != {"P0", "P1", "P2", "P3"}:
+        problems.append(f"分割表の分類が P0〜P3 と一致しない: {sorted(counts)}")
+    return ({}, problems) if problems else (counts, [])
+
+
+def partition_selftest_errors_476b():
+    """同じ分類の二重計上と、表の外からの数の借用を合成資料で再現する。"""
+    heading = "## 1.133 比較の立証\n\n"
+    header = "| 組 | 本数 | 欠くもの | 原文の根拠 |\n|---|---:|---|---|\n"
+    rows = [f"| P{i} 説明 | {n} | 範囲 | 根拠 |\n" for i, n in enumerate((76, 58, 3, 4))]
+    valid = heading + header + "".join(rows)
+    want = dict(zip(("P0", "P1", "P2", "P3"), (76, 58, 3, 4)))
+    cases = [
+        ("normal", valid, want),
+        ("reordered", heading + header + "".join(reversed(rows)), want),
+        ("indent", "\n".join("  " + line for line in valid.splitlines()), want),
+        ("escaped-pipe", valid.replace("| 範囲 | 根拠 |", r"| 範囲 | 根拠 \| 注 |"), want),
+        ("other-section", valid + "\n## 1.134 別の節\n" + rows[0].replace("76", "999"), want),
+        ("fenced-example-before", "```\n" + valid + "```\n\n" + valid, want),
+        ("fenced-example-after", valid + "\n```\n" + rows[0].replace("76", "999") + "```\n", want),
+        ("duplicate-same", valid + rows[0], None),
+        ("duplicate-wrong-first", heading + header + rows[0].replace("76", "999") + "".join(rows), None),
+        ("duplicate-wrong-last", valid + rows[0].replace("76", "999"), None),
+        ("missing-group", valid.replace(rows[2], ""), None),
+        ("unknown-group", valid + rows[0].replace("P0", "P4"), None),
+        ("partial-id", valid + rows[0].replace("P0", "P0x"), None),
+        ("missing-cell", valid + "| P0 別の行 | 76 | 根拠 |\n", None),
+        ("extra-cell", valid + "| P0 別の行 | 76 | 範囲 | 根拠 | 余分 |\n", None),
+        ("unread-count", valid.replace("| 76 |", "| unknown |"), None),
+        ("negative-count", valid.replace("| 76 |", "| -76 |"), None),
+        ("fraction-count", valid.replace("| 76 |", "| 76.5 |"), None),
+        ("missing-heading", valid.replace("1.133", "1.134"), None),
+        ("duplicate-heading", valid + "\n" + valid, None),
+        ("duplicate-table", valid + "\n" + header + "".join(rows), None),
+        ("wrong-column", valid.replace("| 本数 |", "| 数量 |"), None),
+        ("missing-separator", valid.replace("|---|---:|---|---|\n", ""), None),
+        ("empty-table", heading + header, None),
+        ("fenced-only", "~~~\n" + valid + "~~~\n", None),
+        ("borrow-next-section", heading + "\n## 1.134 別の節\n" + header + "".join(rows), None),
+    ]
+    failures = []
+    for name, text, expected in cases:
+        counts, problems = partition_counts_476b(text)
+        if (expected is None and not problems) or (expected is not None and (problems or counts != expected)):
+            failures.append(f"分割表の合成対照 {name}: {counts}, {problems}")
+    return failures
+
+
+
+def public_equivalent_count(census, rows):
+    """Declared count and distinct IDs must describe the same census subset.
+
+    This validates the generated claim's count and identity, not whether a
+    licence is legally equivalent to public domain or has no conditions.
+    """
+    claims = re.findall(r"公有等価の (\d+) 本（([^）]+)）", census)
+    if not claims:
+        return -1, ["census の公有等価の件数・ID一覧を読めない"]
+    known = {r[1].strip().strip(chr(96)) for r in rows if len(r) > 1}
+    groups, problems = [], []
+    for stated, enumeration in claims:
+        ids = [s.strip() for s in re.findall(r"\x60([^\x60]+)\x60", enumeration)]
+        rest = re.sub(r"\x60[^\x60]+\x60", "", enumeration)
+        if re.search(r"[^、,\s]", rest) or not ids or any(not item for item in ids):
+            problems.append("census の公有等価のID一覧を全て読めない")
+        if int(stated) != len(ids):
+            problems.append(f"census の公有等価の宣言 {stated} 本 / 列挙 {len(ids)} 本")
+        distinct = set(ids)
+        if len(ids) != len(distinct):
+            problems.append("census の公有等価のID一覧に重複がある")
+        unknown = sorted(distinct - known)
+        if unknown:
+            problems.append(f"census の公有等価のIDが全数表に無い: {unknown}")
+        groups.append(distinct)
+    if any(group != groups[0] for group in groups[1:]):
+        problems.append("census の公有等価の複数の宣言が異なるID集合を挙げる")
+    return len(groups[0]), problems
+
+
+# 476f の全数表の 11 列（議題 57・2026-12-02 の条件 (i)）。生成器 generate_gap_census.py の見出しの行
+# `| 識別子 | sha256 | patent | … | output |` と同じ順。識別子（SPDX ID）は第 1 列で、重複を BLOCKING で止める。
+# 列を変えるときは、生成器の見出し・この tuple・census_table_rows の列番号（2, 5〜10 = 数、3 = 許諾、4 = 範囲）を同じ commit で直す。
+# 固定にした理由: 列番号で値の形を検査するので、見出しから数えると列の入れ替えを黙って通す。
+_CENSUS_COLUMNS = ("識別子", "sha256", "patent", "許諾", "範囲", "tdm", "ml", "train", "model", "param", "output")
+_CENSUS_GRANTS = {"0", "明示", "明示（不行使）", "選択式", "M-免責", "M-留保", "M-方針"}
+
+
+def census_table_rows(text):
+    """生成器の全数表を検証して読む。壊れた行を落として正常な母集団に見せない。"""
+    # 見出しより前からコードフェンスを追う。例の中の「全数表」を実表にしない。
+    visible, fence = [], None
+    for line in text.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+            visible.append("")
+        elif marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            fence = (marker[1][0], len(marker[1]))
+            visible.append("")
+        else:
+            visible.append(line)
+    text = "\n".join(visible)
+    headings = list(re.finditer(r"(?m)^## 全数表[ \t]*$", text))
+    if len(headings) != 1:
+        return [], [f"全数表の見出しが一意でない ({len(headings)})"]
+    section = re.split(r"(?m)^## ", text[headings[0].end():], maxsplit=1)[0]
+    lines = section.splitlines()
+    positions = [i for i, line in enumerate(lines) if line.lstrip().startswith("|")]
+    if not positions or positions != list(range(positions[0], positions[-1] + 1)):
+        return [], ["全数表が無いか、表の行が連続していない"]
+    table = [lines[i].strip() for i in positions]
+    if any(not line.endswith("|") for line in table):
+        return [], ["全数表の行に終端の | が無い"]
+    cells = [[c.strip() for c in line.split("|")[1:-1]] for line in table]
+    if tuple(cells[0]) != _CENSUS_COLUMNS:
+        return [], ["全数表の列見出しが生成器の11列と一致しない"]
+    if (len(cells) < 2 or len(cells[1]) != len(_CENSUS_COLUMNS)
+            or any(not re.fullmatch(r":?-{2,}:?", c) for c in cells[1])):
+        return [], ["全数表の区切り行が読めない"]
+    if len(cells) == 2:
+        return [], ["全数表のデータ行が無い"]
+    problems, seen, rows = [], set(), []
+    for offset, row in enumerate(cells[2:], 3):
+        label = f"全数表の{offset}行目"
+        if len(row) != len(_CENSUS_COLUMNS):
+            problems.append(f"{label}: 11列でなく{len(row)}列")
+            continue
+        identifier = re.fullmatch(r"`([^`\s|]+)`", row[0])
+        if not identifier:
+            problems.append(f"{label}: 識別子が空かコード表記でない")
+        elif identifier[1] in seen:
+            problems.append(f"{label}: 識別子が重複 ({identifier[1]})")
+        else:
+            seen.add(identifier[1])
+        if not re.fullmatch(r"`[0-9a-fA-F]{12}`", row[1]):
+            problems.append(f"{label}: sha256の先頭12桁でない")
+        for index in (2, 5, 6, 7, 8, 9, 10):
+            if not re.fullmatch(r"(?:0|[1-9][0-9]*)?", row[index]):
+                problems.append(f"{label}: {_CENSUS_COLUMNS[index]}が空欄または非負整数でない")
+        if row[3] not in _CENSUS_GRANTS:
+            problems.append(f"{label}: 未定義の許諾分類 {row[3]!r}")
+        scopes = {"S1", "S2", "S3"} if row[3].startswith("明示") else {"—"}
+        if row[4] not in scopes:
+            problems.append(f"{label}: 許諾分類と範囲が対応しない ({row[3]!r}, {row[4]!r})")
+        # 既存の476b/c/eの列位置を保つ。検証に失敗した表は部分的にも返さない。
+        rows.append(["", *row, ""])
+    return ([], problems) if problems else (rows, [])
+
+
+def census_table_selftest_errors():
+    """全数を過大表示する重複と、値を黙って落とす欠損を合成表で検出する。"""
+    header = "| " + " | ".join(_CENSUS_COLUMNS) + " |\n"
+    separator = "| " + " | ".join("--" for _ in _CENSUS_COLUMNS) + " |\n"
+    row = "| `Example` | `abcdef012345` |  | 0 | — |  |  |  |  |  |  |\n"
+    other = row.replace("`Example`", "`Other`").replace("abcdef012345", "123456abcdef")
+    prefix = "## 全数表\n\n説明。\n\n" + header + separator
+    valid = prefix + row + other
+    cases = [("valid", valid, True),
+             ("same-digest-distinct-ids", prefix + row + other.replace("123456abcdef", "abcdef012345"), True),
+             ("explicit-zero", valid.replace("|  | 0 |", "| 0 | 0 |"), True),
+             ("other-section", valid + "\n## 別の表\n" + row, True),
+             ("missing-heading", valid.replace("## 全数表", "## 一覧"), False),
+             ("duplicate-heading", valid + "\n" + valid, False),
+             ("wrong-header", valid.replace("| sha256 |", "| hash |"), False),
+             ("missing-separator", valid.replace(separator, ""), False),
+             ("empty-table", prefix, False),
+             ("duplicate-id", valid.replace("`Other`", "`Example`"), False),
+             ("missing-cell", prefix + row.rsplit("|", 2)[0] + "|\n", False),
+             ("extra-cell", prefix + row.rstrip() + " extra |\n", False),
+             ("missing-end-pipe", prefix + row.rstrip()[:-1] + "\n", False),
+             ("split-table", prefix + row + "\n" + other, False),
+             ("empty-id", valid.replace("`Example`", "``"), False),
+             ("unquoted-id", valid.replace("`Example`", "Example"), False),
+             ("bad-digest", valid.replace("`abcdef012345`", "`not-a-digest`"), False),
+             ("unread-count", valid.replace("|  | 0 |", "| unread | 0 |"), False),
+             ("negative-count", valid.replace("|  | 0 |", "| -1 | 0 |"), False),
+             ("fractional-count", valid.replace("|  | 0 |", "| 1.5 | 0 |"), False),
+             ("padded-zero", valid.replace("|  | 0 |", "| 00 | 0 |"), False),
+             ("unknown-grant", valid.replace("| 0 | — |", "| unknown | — |"), False),
+             ("unknown-scope", valid.replace("| — |", "| S9 |"), False),
+             ("unscoped-grant", valid.replace("| 0 | — |", "| 明示 | — |"), False),
+             ("fenced-table", valid.replace(header, "```\n" + header) + "```\n", False),
+             ("fenced-document", "```markdown\n" + valid + "\n## example footer\n```\n", False),
+             ("tilde-document", "~~~markdown\n" + valid + "\n## example footer\n~~~\n", False),
+             ("real-after-example", "```\n" + valid + "```\n\n" + valid, True),
+             ("short-fence-not-close", "````\n```\n" + valid + "\n## example footer\n````\n", False)]
+    for grant in _CENSUS_GRANTS - {"0"}:
+        scope = "S1" if grant.startswith("明示") else "—"
+        cases.append((grant, prefix + row.replace("|  | 0 | — |", f"| 1 | {grant} | {scope} |"), True))
+    failures = []
+    for name, text, expected in cases:
+        rows, problems = census_table_rows(text)
+        if (bool(rows) and not problems) != expected or (problems and rows):
+            failures.append(f"census table self-test {name}: {problems}")
+    return failures
 
 
 def run(ctx):
@@ -54,28 +397,44 @@ def run(ctx):
         # 2026-09-19 の実例の形: 「`isOsiApproved` 全件の本文を … | **151 件」—— 語と数の間が表のセル境界を越える
         re.compile(r"isOsiApproved[^\n]{0,80}?\*\*(\d{3})\s*件"),
     ]
-    _bad476 = []
+    _bad476 = [f"版と本数の対応の対照が失敗: {case}" for case in corpus_count_scope_errors()]
     _files476 = sorted((ROOT / "LICENSES").glob("*.md")) + sorted((ROOT / "docs" / "files" / "LICENSES").glob("*.md"))
     for _f476 in _files476:
-        for _i476, _l476 in enumerate(_f476.read_text(encoding="utf-8").split("\n"), 1):
+        _text476 = mask_corpus_quotations(_f476.read_text(encoding="utf-8"))
+        for _i476, _l476 in enumerate(_text476.split("\n"), 1):
             # 第三者の逐語 (*"…"* の italic 引用) の中の数は我々の申告ではないので読まない (2026-11-15・2f の報告):
             #   Berkus 氏の *"review the over 200 approved licenses already in the OSI catalog"* を 200 本の申告と読み、
             #   逐語を省略記号で削らせていた。逐語は改変しないのが規律で、Check が引用を書き換えさせてはならない。
             #   我々自身の英文 (> の下書き・本文) は *"…"* で囲わないので、照合は残る
-            _l476 = re.sub(r'\*"[^"\n]*?"\*|\*“[^”\n]*?”\*', lambda _q: " " * len(_q.group(0)), _l476)
+            #   mask_corpus_quotations は同じ段落の折り返しも除き、行番号は保存する。
+            _allowed476, _versions476 = corpus_count_scope(_l476, _SPDX476)
             for _p476 in _pats476:
                 for _m476 in _p476.finditer(_l476):
-                    if int(_m476.group(1)) not in _ok476:
-                        _bad476.append(f"{_f476.relative_to(ROOT)}:{_i476} {_m476.group(1)}")
+                    if int(_m476.group(1)) not in _allowed476:
+                        _bad476.append(f"{_f476.relative_to(ROOT)}:{_i476} {_m476.group(1)} "
+                                       f"/ この行の版 {_versions476 or '指定なし'} の許容値 {sorted(_allowed476)}")
     check(
         not _bad476,
-        f"Check 476: 承認済みライセンスの本数の申告はすべて実測値 ({sorted(_ok476)}) のどれか",
-        (f"Check 476: 承認済みライセンスの本数として、どの版の実測値でもない数がある: {_bad476}。"
+        f"Check 476: 承認済み本数は実測値 ({sorted(_ok476)}) に一致し、単一の版を名指す行はその版の値に一致",
+        (f"Check 476: 承認済みライセンスの本数が、名指した版または登録済みの実測値と合わない: {_bad476}。"
          "**不利な事実の件数など別の量の一括更新に巻き込まれていないか**を先に疑え "
          "(2026-09-19 に 149 → 150 → 151 の実例)。新しい SPDX 版を実際に測ったなら "
          "`_SPDX476` にその版と値を足せ"),
         blocking=True,
     )
+    # 476f: 行数が合っても重複・欠損を持つ表を母集団として数えない。
+    _census476 = ROOT / "LICENSES" / "ACD-1.0.gap-census.md"
+    try:
+        _text476 = _census476.read_text(encoding="utf-8")
+        _rows476, _bad476f = census_table_rows(_text476)
+    except (OSError, UnicodeError) as _error476f:
+        _rows476, _bad476f = [], [f"全数表が読めない: {_error476f}"]
+    _bad476f += census_table_selftest_errors()
+    check(not _bad476f,
+          f"Check 476f: census の全数表は一意な識別子と11列の有効な値を持つ ({len(_rows476)} 本)",
+          f"Check 476f: census の表が壊れており全数を集計できない: {_bad476f[:12]}", blocking=True)
+    if _bad476f:
+        return  # 不完全な表から476b/c/eの件数や誤命中の集合を作らない。
     # 476c —— 入口ページと申請日の 1 枚が述べる全数の数が、census の表から導いた数と一致する (2026-11-06)。
     #   476b は §1.133 の表しか見ない。審査者が読む 2 面の文は census と照合されておらず、census を作り直した
     #   日に入口だけ古くなる。数は語で書かれているので語も読む (portfolio-00 の提案)。
@@ -85,19 +444,17 @@ def run(ctx):
     # 材料の分冊 (SUBMISSION-MATERIALS-*.md・2026-11-29) も同じ面として読む —— 分けた冊の数の行が照合から黙って外れないように
     _sms476c = sorted((ROOT / "LICENSES").glob("SUBMISSION-MATERIALS*.md"))
     if _cs476c.exists() and _rv476c.exists() and _sm476c.exists():
-        _ct476c = _cs476c.read_text(encoding="utf-8")
-        _rows476c = [_l.split("|") for _l in _ct476c.split("\n") if _l.startswith("| `")]
+        _ct476c, _rows476c = _text476, _rows476
         _n476c = len(_rows476c)
         _b476c = sum(_r[5].strip() in ("S2", "S3") for _r in _rows476c if len(_r) > 5)
-        _m476c = re.search(r"公有等価の (\d+) 本（([^）]+)）", _ct476c)
-        _z476c = len(re.findall(r"`[^`]+`", _m476c.group(2))) if _m476c else -1
+        _z476c, _pd476c = public_equivalent_count(_ct476c, _rows476c)
         _w476c = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
         _rt476c = " ".join(_rv476c.read_text(encoding="utf-8").split())
         _st476c = " ".join(" ".join(_p.read_text(encoding="utf-8") for _p in _sms476c).split())
         # 語の列 (tdm / ml) は「0 は空欄」。0 でない行の数を数える
         _col476c = lambda _k: sum(1 for _r in _rows476c if len(_r) > _k and _r[_k].strip() not in ("", "0"))
         _tdm476c, _ml476c = _col476c(6), _col476c(7)
-        _bad476c = []
+        _bad476c = list(_pd476c)
         # 「名指す本は 0」は census の結論文に依る。結論文の数が列と一致し、ml の誤命中を判定した行が在ること
         #   (portfolio-aa・2026-11-11): 生成器はこの文を固定の形で書くので、列が動いても文は 0 のまま残りうる
         _cc476c = re.search(r"\*\*(\d+) 本のうち、TDM・データマイニング・機械学習・AI を名指しする本は (\d+) 本\*\*"
@@ -142,17 +499,18 @@ def run(ctx):
     _gm476b = (ROOT / "LICENSES" / "ACD-1.0.gap-measurements.md")
     _cs476b = (ROOT / "LICENSES" / "ACD-1.0.gap-census.md")
     if _gm476b.exists() and _cs476b.exists():
-        _rows476b = [_l.split("|") for _l in _cs476b.read_text(encoding="utf-8").split("\n") if _l.startswith("| `")]
+        _rows476b = _rows476
         _sc476b = [(_r[5].strip() if len(_r) > 5 else "") for _r in _rows476b]
         _want476b = {"P0": len(_rows476b) - sum(_x in ("S1", "S2", "S3") for _x in _sc476b),
                      "P1": _sc476b.count("S1"), "P2": _sc476b.count("S2"), "P3": _sc476b.count("S3")}
         _gt476b = _gm476b.read_text(encoding="utf-8")
-        _sec476b = _gt476b[_gt476b.find("## 1.133"):]
-        _got476b = {m.group(1): int(m.group(2)) for m in re.finditer(r"^\| (P[0-3]) [^|]*\| (\d+) \|", _sec476b, re.M)}
+        _got476b, _bad476b = partition_counts_476b(_gt476b)
+        _bad476b.extend(partition_selftest_errors_476b())
         check(
-            _got476b == _want476b,
+            not _bad476b and _got476b == _want476b,
             f"Check 476b: §1.133 の分割の内訳 {_got476b} が census の表と一致",
             (f"Check 476b: §1.133 の分割の内訳 {_got476b} が census の表から導いた {_want476b} と一致しない "
+             f"/ 分割表の形: {_bad476b} "
              "(census を生成し直して分類が動いたか、§1.133 の表を手で書き換えた)。立証の根拠の数なので、"
              "census の分類を確かめてから §1.133 を合わせよ"),
             blocking=True,
@@ -203,8 +561,7 @@ def run(ctx):
                                                             else set(_ast476e.literal_eval(_v)))
     except (OSError, SyntaxError, ValueError, AttributeError) as _e:
         _bad476e.append(f"生成器の READ_MISHITS が読めない ({type(_e).__name__})")
-    _ct476e = _cs476e.read_text(encoding="utf-8") if _cs476e.exists() else ""
-    _rows476e = [_l.split("|") for _l in _ct476e.split("\n") if _l.startswith("| `")]
+    _ct476e, _rows476e = _text476, _rows476
     _col476e = {"tdm": 6, "ml": 7, "train": 8, "model": 9, "param": 10}
     for _k in ("tdm", "ml", "train", "model", "param", "art4"):
         _sets = {}
@@ -231,3 +588,139 @@ def run(ctx):
          "集合が変わったら本文を読み直し、結論文・判定の文・READ_MISHITS を同じ commit で直せ"),
         blocking=True,
     )
+
+
+def _self_test_public_equivalent():
+    """Contrast the old count projection and the revised real run(ctx)."""
+    import importlib
+    import json
+    from pathlib import Path
+    import tempfile
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    tick = chr(96)
+
+    def claim(n, ids):
+        return f"公有等価の {n} 本（" + "、".join(tick + i + tick for i in ids) + "）"
+
+    rows = [["", tick + i + tick] for i in ("A", "B", "C", "D")]
+    three = claim(3, ["A", "B", "C"])
+    cases = [
+        (three, 3, True),
+        (claim(99, ["A", "B", "C"]), 3, False),
+        (claim(2, ["A", "B", "C"]), 3, False),
+        (claim(3, ["A", "C"]), 2, False),
+        (claim(3, ["A", "B", "C", "D"]), 4, False),
+        (claim(4, ["A", "B", "C", "D"]), 4, True),
+        (claim(3, ["A", "A", "C"]), 2, False),
+        (claim(3, ["A", "X", "C"]), 3, False),
+        (claim(3, ["C", "B", "A"]), 3, True),
+        (three + "\n" + claim(3, ["C", "B", "A"]), 3, True),
+        (three + "\n" + claim(2, ["A", "C"]), 3, False),
+        (three.replace(tick + "B" + tick, "B"), 2, False),
+        (three.replace("、", ",\n"), 3, True),
+        ("公有等価の 3 本（）", -1, False),
+        ("公有等価の three 本（" + tick + "A" + tick + "）", -1, False),
+        ("no claim", -1, False),
+    ]
+    failures = []
+    for n, (text, count, valid) in enumerate(cases, 1):
+        got, problems = public_equivalent_count(text, rows)
+        if (got, not problems) != (count, valid):
+            failures.append(f"claim {n}: {(got, not problems)!r} != {(count, valid)!r}")
+
+    root = Path(__file__).resolve().parents[2]
+    names = ("ACD-1.0.gap-census.md", "ACD-1.0.gap-measurements.md", "REVIEWERS.md")
+    originals = {name: (root / "LICENSES" / name).read_text(encoding="utf-8") for name in names}
+    originals.update({p.name: p.read_text(encoding="utf-8")
+                      for p in (root / "LICENSES").glob("SUBMISSION-MATERIALS*.md")})
+    census = originals[names[0]]
+    found = re.search(r"公有等価の (\d+) 本（([^）]+)）", census)
+    if not found:
+        raise AssertionError("the repository fixture lacks the public-equivalent claim")
+    ids = re.findall(r"\x60([^\x60]+)\x60", found.group(2))
+    if len(ids) < 2:
+        raise AssertionError("the consumer contrasts need at least two recorded IDs")
+    stated = int(found.group(1))
+    corpus = re.findall(r"^\| \x60([^\x60]+)\x60 \|", census, re.M)
+    extra_id = next(i for i in corpus if i not in ids)
+    unknown = "Example-Public-Equivalent-Not-In-Census"
+    if unknown in corpus:
+        raise AssertionError("synthetic unknown ID must be outside the census")
+
+    def replacement(n, members):
+        return census[:found.start()] + claim(n, members) + census[found.end():]
+
+    actual_cases = [
+        ("normal", {}, True, True),
+        ("declared-too-large", {names[0]: replacement(stated + 96, ids)}, True, False),
+        ("declared-too-small", {names[0]: replacement(stated - 1, ids)}, True, False),
+        ("missing-id", {names[0]: replacement(stated, ids[1:])}, False, False),
+        ("extra-id", {names[0]: replacement(stated, ids + [extra_id])}, False, False),
+        ("duplicate-id", {names[0]: replacement(stated, [ids[0], ids[0], *ids[2:]])}, True, False),
+        ("unknown-id", {names[0]: replacement(stated, [ids[0], unknown, *ids[2:]])}, True, False),
+        ("reordered", {names[0]: replacement(stated, list(reversed(ids)))}, True, True),
+        ("second-contradictory-claim", {names[0]: census + "\n" + claim(stated - 1, ids[1:])}, True, False),
+        ("reviewer-wrong-count", {"REVIEWERS.md": re.sub(
+            r"exactly \w+ impose no condition", "exactly " + ("two" if stated != 2 else "one") + " impose no condition",
+            originals["REVIEWERS.md"], count=1)}, False, False),
+        ("materials-wrong-count", {"SUBMISSION-MATERIALS.md": re.sub(
+            r"条件ゼロの承認済み \d+ 本", f"条件ゼロの承認済み {stated + 1} 本",
+            originals["SUBMISSION-MATERIALS.md"], count=1)}, False, False),
+    ]
+
+    def legacy(text, _rows):
+        m = re.search(r"公有等価の (\d+) 本（([^）]+)）", text)
+        return (len(re.findall(r"\x60[^\x60]+\x60", m.group(2))) if m else -1), []
+
+    module = importlib.import_module("checks_license_corpus")
+    expected_labels = {"Check 476", "Check 476b", "Check 476c", "Check 476d", "Check 476e"}
+    evidence = []
+    with tempfile.TemporaryDirectory() as tmp:
+        tree = Path(tmp)
+        licenses = tree / "LICENSES"
+        scripts = tree / ".github" / "scripts"
+        licenses.mkdir()
+        scripts.mkdir(parents=True)
+        # 476d's self-test and 476e's static constant read use the unchanged
+        # repository scripts. resolve() keeps their own source roots intact.
+        for name in ("measure_gap_claim.py", "generate_gap_census.py"):
+            (scripts / name).symlink_to(root / ".github" / "scripts" / name)
+        for label, replacements, old, new in actual_cases:
+            if label != "normal" and not any(text != originals[name] for name, text in replacements.items()):
+                raise AssertionError(f"{label}: fixture replacement had no effect")
+            for name, text in originals.items():
+                (licenses / name).write_text(replacements.get(name, text), encoding="utf-8")
+            for mode, helper, expected in (("legacy", legacy, old), ("revised", public_equivalent_count, new)):
+                observations = []
+
+                def observe(ok, good, bad, **_kwargs):
+                    observations.append((good.split(":", 1)[0], bool(ok)))
+
+                ctx = SimpleNamespace(ROOT=tree, check=observe)
+                with patch.object(module, "public_equivalent_count", helper):
+                    module.run(ctx)
+                by_label = dict(observations)
+                others = all(ok for name, ok in observations if name != "Check 476c")
+                good_shape = len(observations) == len(by_label) and expected_labels <= set(by_label)
+                actual = by_label.get("Check 476c")
+                if not good_shape or actual != expected or not others:
+                    failures.append(f"{label}/{mode}: {observations!r}, want 476c={expected}, all other 476 checks=True")
+                evidence.append({"case": label, "mode": mode, "476c": actual, "other_476": others})
+    if failures:
+        print("\n".join(failures))
+        return 1
+    print(json.dumps(evidence, ensure_ascii=False, sort_keys=True))
+    print(f"public-equivalent self-test: {len(cases) + len(evidence)} passed")
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["--self-test-public-equivalent"]:
+        sys.exit(_self_test_public_equivalent())
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        print("checks_license_corpus.py --self-test-public-equivalent")
+    else:
+        sys.exit("usage: checks_license_corpus.py --self-test-public-equivalent")

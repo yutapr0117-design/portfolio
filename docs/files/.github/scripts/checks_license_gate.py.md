@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_gate.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-25
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 29 / 31) / docs/architecture/check-repository-consistency-map.md (504)
 ---
 
@@ -18,22 +18,40 @@ canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 29 / 31)
 ## How (usage)
 
 ```bash
-python3 .github/scripts/moved_clauses.py --pin          # 動かしたら印を書き直す（since は今日 = 数え直し）
+python3 .github/scripts/moved_clauses.py --pin          # 現行の条件で許可された読前の再固定だけ
 python3 .github/scripts/check_repository_consistency.py # Check 504
 ```
 
 Check 504bは一時git履歴の6ケースも検証する。正常な完全履歴、author日付の逆転、削除された過去の結果、git失敗、記録のない本文、浅いcloneを区別し、履歴を取れない状態を固定期間の検証成功にしない。
 
+504b は HIGH の条件に加え、EFFECT-DIFF の移動診断を一時領域の 12 対照で検証する。最後の門が無い版の再読案内は保ち、門が在る版では結果の前後とも旧手順を再読の許可として返さない。結果後の本文移動は、その門で確定を続けられないと案内する。変更なしの対照も置き、実物の門や印には書き込まない。
+
 ## Constraints
+
+確定ツールが呼ぶ consistency についても、合成の子 process 結果で失敗の伝播を確かめる。予定された RED は許し、未完了の出力は成功にしない。
+
+Check 504b は確定CLIの実 `main()` へ11種類の日付を渡し、不正な入力がrepository処理へ到達する前に終了2となること、有効な通常日・閏日がその処理へ届くことも確かめる。正式な門や版の確定は実行しない。
+
+Check 504b は、予行の呼出元とコピー先で草案版・適用版が異なる合成treeも通す。確定後の付録と適用履歴の検証は、確定前のコピー先から読んだ版を使う。実際の草案や固定の読みは扱わない。
+
+504b は確定予行の時計も対照する。最小の合成 tree で、UTC より早い/遅いタイムゾーン、UTC の対照、UTC の日境界をまたぐ時計の 4 条件を実行する。確定の子プロセスの日付と、日付つき履歴の検出が同じ開始時の UTC 日によることを確認する。子の環境も UTC に揃い、元の環境の設定が保たれることを対照する。
 
 Check 504b は確定の予行の doctest も実行する。終了コードと最終集計が食い違う状態や途中終了を成功と扱わないことを、毎回のCIで確認する（#5033 の回帰導線を #5078 の実装へ統合）。
 
+Check 504bは候補commitの8対照も一時Gitで実行する。正常/短縮commit・ヘッダ/空白だけの変更を通し、別候補・存在しないcommit・当該版の本文が無いcommit・記録後の本文変更を拒否する。実在のEFFECT-DIFFや読みの結果は変更しない。
+
+Check 504b は `prepare_gate_reading.reading_history_selftest_errors()` も実行する。未使用の正常な門は通り、結果を履歴に残して削除した門、固定後に本文を変えて戻した門、履歴関数が取得失敗した門は資料作成前に止まることを、一時gitリポジトリで確認する。
+Check 504b は `prepare_gate_reading.reading_history_selftest_errors()` も実行する。未使用の正常な門は通り、結果を履歴に残して削除した門、固定後に本文を変えて戻した門、履歴関数が取得失敗した門は資料作成前に止まることを、一時gitリポジトリで確認する。実際のdepth=1 cloneと、Gitの実行失敗・履歴値の不正も含む7対照で、完全な履歴を確認できない状態を未使用としない。
+
+Check 504b は `_lib_gate_output_probe.output_location_selftest()` の18対照も実行する。実 Git の一時 repository・linked worktree・bare repository と、合成本文の実出力を使い、別 checkout 内を外部の資料置場として許さない。正常な外部出力では3ファイルと比較元の bytes を保持する。
+
 - 門の文は 8 つの句（結果を見た後に選んだ門・落ちたら・1.4 のまま・3 つ目の門は作らない・1 回だけ・PARTLY LISTED・全員一致・別の agent）を持つ。
 - 印（GATE-PIN）と結果（GATE-RESULT）は 1 個ずつ。結果が在れば数え直せない。
+- Check 504b は比較元の準備も一時データ 13 例で照合する。CHANGES が固定した比較元と SUBMISSION-TARGET が一致し、比較元の全文が FREEZE-DATA に合うことを要求し、欠けた marker から 1.0 へ戻らない。
 
 ## Change impact
 
-草案の本文か変更の一覧を動かす PR は、門を置いた版では印も動かす。確定の道具は、日数が残る・結果が無い・落ちた・履歴が動いた、のどれかで止まる。
+固定対象と印の不一致を直す前に、現行の門と合議がその変更を許すかを確認する。印の更新は、結果後の本文変更や再読を許可しない。確定の道具は、日数が残る・結果が無い・落ちた・履歴が動いた、のどれかで止まる。
 
 ## Audience-specific notes
 

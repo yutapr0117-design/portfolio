@@ -82,11 +82,12 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
   489b. measure_patent_reach.py が、原文の欠けたキャッシュで結論を出さない (2026-11-06)。提出の最も強い主張を
        審査者が再現する道具で、欠けた本を黙って飛ばすと不完全な 0 が完全に見える。空のキャッシュで確かめる。
   489c. measure_patent_reach.py の結びの文が結果に従う (2026-11-07)。反例が出ても「0 なら再現」の文が並んでいた。
-       全数の揃った合成のキャッシュで、条件の無い本文は rc 1 + REVIEW REQUIRED、条件のある本文は rc 0 を見る。
+       全数の揃った合成のキャッシュで、条件の有無、分類と列の不備、明示許諾の空集合を両モード16対照で確かめる。
   489. 版確定日に手で回す道具が今の tree で動く: 確定手順 (ACD-1.1-CHANGELIST.md §0.13) が頼る道具は
        CI のどこからも実行されず、版の命名や本文の書式が変わって壊れても確定当日まで分からない。実際に
        実行し、終了コードと「何かを測った」ことを示す出力 (件数が 0 でない等) を見る。
-       .github/scripts/*.py 全件の構文も見る。(BLOCKING)
+       ドシエの公開到達性の検査が、一覧取得失敗を成功扱いしないことも合成資料で照合する。
+       FAQ.md / SUBMISSION-MATERIALS.md が走査先に在ることと、.github/scripts/*.py 全件の構文も見る。(BLOCKING)
 
 """
 import hashlib
@@ -97,6 +98,283 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+
+_REQUIRED_LAYERS345 = ("check", "lint:css", "lint", "lint:js")
+
+
+def _verify_chain_is_blocking345(command):
+    """Accept only shell AND-chained npm stages; never count an echoed or skipped stage."""
+    if not isinstance(command, str):
+        return False
+    found = []
+    for part in command.split("&&"):
+        match = re.fullmatch(r"\s*npm\s+run\s+([\w:-]+)\s*", part)
+        if match is None:
+            return False
+        if match.group(1) in _REQUIRED_LAYERS345:
+            found.append(match.group(1))
+    return found == list(_REQUIRED_LAYERS345)
+
+
+
+def _workflow_executes_guard346(source):
+    """Do not treat text in YAML metadata, echo, skipped steps, or masked commands as execution."""
+    try:
+        import yaml
+        workflow = yaml.safe_load(source)
+    except (ImportError, ValueError):
+        return False
+    except Exception:  # Malformed YAML is a failure, not a pass.
+        return False
+    if not isinstance(workflow, dict) or not isinstance(workflow.get("jobs"), dict):
+        return False
+    for job in workflow["jobs"].values():
+        if not isinstance(job, dict) or "if" in job or job.get("continue-on-error") not in (None, False):
+            continue
+        for step in job.get("steps", []):
+            if not isinstance(step, dict) or "if" in step or step.get("continue-on-error") not in (None, False):
+                continue
+            command = step.get("run")
+            if isinstance(command, str) and re.fullmatch(
+                r"\s*python3?\s+\.github/scripts/check_repository_consistency\.py\s*", command
+            ):
+                return True
+    return False
+
+
+
+def _workflow_executes_behavior347(source):
+    """Require a real, unconditional, unmasked Playwright behavior command in a YAML step."""
+    try:
+        import shlex
+        import yaml
+        workflow = yaml.safe_load(source)
+    except Exception:
+        return False
+    if not isinstance(workflow, dict) or not isinstance(workflow.get("jobs"), dict):
+        return False
+    for job in workflow["jobs"].values():
+        if not isinstance(job, dict) or "if" in job or job.get("continue-on-error") not in (None, False):
+            continue
+        for step in job.get("steps", []):
+            if not isinstance(step, dict) or "if" in step or step.get("continue-on-error") not in (None, False):
+                continue
+            cmd = step.get("run")
+            if not isinstance(cmd, str) or any(char in cmd for char in "\n;|&><`$#"):
+                continue
+            try:
+                parts = shlex.split(cmd)
+            except ValueError:
+                continue
+            if parts[:3] != ["npx", "playwright", "test"] or parts.count("--grep-invert") != 1:
+                continue
+            index = parts.index("--grep-invert")
+            if index + 1 < len(parts) and parts[index + 1] == "screenshot regression":
+                return True
+    return False
+
+
+def attribution_wrap_selftest_errors() -> list[str]:
+    """実 Check 470 を凍結正文の写しへ当て、折り返しが母数や帰属を変えないことを見る。"""
+    from checks_license_quotation import run as check_attribution
+    import tempfile
+    from pathlib import Path
+    from types import SimpleNamespace
+    phrase = "a reference to a law includes that law as amended, replaced, or re-enacted"
+    folded = phrase.replace(" includes ", "\nincludes ")
+    cases = []
+    for opening, closing in (("\"", "\""), ("*\"", "\"*"), ("“", "”")):
+        for body in (phrase, folded):
+            for section, wanted in (("15.2", True), ("15.6", False)):
+                cases.append((f"Section {section} states {opening}{body}{closing}.", wanted, 1))
+    cases += [(f"Section 15.2 states\n\"{folded}\".", True, 1),
+              ('Section 15.6 cites "This is an external author whose words are not in the license".', True, 0),
+              ('Section 15.6 states "a reference to a law\n\nincludes that law as amended, replaced, or re-enacted".', True, 0)]
+    problems = []
+
+    class Captured(Exception):
+        pass
+
+    canonical = Path(__file__).resolve().parents[2] / "LICENSES" / "ACD-1.0.txt"
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "LICENSES").mkdir()
+        (root / "LICENSES" / canonical.name).write_bytes(canonical.read_bytes())
+        for text, wanted, population in cases:
+            (root / "LICENSES" / "probe.md").write_text(text + "\n", encoding="utf-8")
+            observed = []
+
+            def capture(ok, good, bad, **kwargs):
+                if good.startswith("Check 470:"):
+                    observed.append((bool(ok), f"{population} 件" in good))
+                    raise Captured()
+
+            try:
+                check_attribution(SimpleNamespace(ROOT=root, check=capture))
+            except Captured:
+                pass
+            if observed != [(wanted, True)]:
+                problems.append(f"{text!r}: {observed}, expected {(wanted, True)}")
+    return problems
+
+
+def attribution_range_selftest_errors() -> list[str]:
+    """実 Check 470 で範囲・列を照合し、未定義参照や列の間を勝手に埋めないことも見る。"""
+    from checks_license_quotation import run as check_attribution
+    import tempfile
+    from pathlib import Path
+    from types import SimpleNamespace
+    quote = "No rule of construction that resolves ambiguity against the drafter applies to this Dedication"
+    cases = (("Sections 15.2 to 15.4", True), ("Sections 15.2 through 15.4", True),
+             ("§15.2–15.4", True), ("§15.2、15.3", True), ("Sections 15.2, 15.3 and 15.4", True),
+             ("Sections 15.2, 15.4", False), ("Sections 15.2 and 15.4", False),
+             ("Sections 15.4 to 15.2", False), ("Sections 14 to 16", True), ("§15", True),
+             ("Section 99.1", False), ("Sections 15.4 to 15.6", False),
+             ('Section 16.1 describes "Sections 15.2 to 15.4" and', False))
+    problems = []
+
+    class Captured(Exception):
+        pass
+
+    source = Path(__file__).resolve().parents[2] / "LICENSES" / "ACD-1.0.txt"
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "LICENSES").mkdir()
+        (root / "LICENSES" / source.name).write_bytes(source.read_bytes())
+        for reference, wanted in cases:
+            (root / "LICENSES" / "probe.md").write_text(f'{reference} provide "{quote}".\n', encoding="utf-8")
+            observed = []
+
+            def capture(ok, good, bad, **kwargs):
+                if good.startswith("Check 470:"):
+                    observed.append((bool(ok), "1 件" in good))
+                    raise Captured()
+
+            try:
+                check_attribution(SimpleNamespace(ROOT=root, check=capture))
+            except Captured:
+                pass
+            if observed != [(wanted, True)]:
+                problems.append(f"{reference}: {observed}, expected {(wanted, True)}")
+    return problems
+
+
+def comparison_argument_errors(root):
+    """両 drift CLI が指定した比較元を保ち、余分・不正な引数で測定結果を出さない。"""
+    cases = (("default", [], 0, "1.0"), ("one source", ["1.4"], 0, "1.4"),
+             ("same version", ["1.4", "1.4"], 0, "1.4"),
+             ("ignored third", ["1.4", "1.4", "1.0"], 2, None),
+             ("unknown option", ["--unknown"], 2, None),
+             ("unknown target", ["1.4", "--unknown"], 2, None),
+             ("partial version", ["1.4suffix"], 2, None),
+             ("empty argument", [""], 2, None), ("help", ["--help"], 0, None))
+    bad = []
+    for name in ("measure_quote_drift.py", "measure_citation_drift.py"):
+        for label, arguments, expected, source in cases:
+            result = subprocess.run([sys.executable, str(root / ".github" / "scripts" / name), *arguments],
+                                    cwd=root, text=True, capture_output=True, timeout=30,
+                                    env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+            first = (result.stdout.splitlines() or [""])[0]
+            good = result.returncode == expected
+            if source:
+                good &= bool(re.search(r"^外向きの .*ACD-" + re.escape(source) + r" の", first))
+            elif expected:
+                good &= not result.stdout and bool(result.stderr)
+            if label == "same version":
+                good &= ("そのうち ACD-1.4 の本文に無いもの: 0" in result.stdout if name == "measure_quote_drift.py"
+                         else "番号は在るが本文が変わっている : 0 件" in result.stdout)
+            if not good:
+                bad.append(f"{name}: {label} (exit {result.returncode})")
+    return bad
+
+
+def submission_argument_errors():
+    """実 main の入力解釈だけを検査する。合成 gate は正式な投稿・読了の代わりにしない。"""
+    import contextlib
+    import io
+    from unittest.mock import patch
+    import submission_gate
+    import _lib_git_guard
+    cases = (("valid", ["ACD-1.4"], [], 0), ("valid blocked", ["ACD-1.4"], ["fixture pending"], 1),
+             ("empty", [], [], 2), ("unknown", ["--unknown"], [], 2),
+             ("trailing flag", ["ACD-1.4", "--unknown"], [], 2),
+             ("leading flag", ["--unknown", "ACD-1.4"], [], 2),
+             ("second malformed version", ["ACD-1.4", "ACD-1.5x"], [], 2),
+             ("trailing word", ["ACD-1.4", "comment"], [], 2),
+             ("second valid version", ["ACD-1.4", "ACD-1.5"], [], 2),
+             ("malformed only", ["ACD-1.4x"], [], 2))
+    bad = []
+    for label, arguments, problems, expected in cases:
+        calls, guards = [], []
+        output, error = io.StringIO(), io.StringIO()
+
+        def gate(version):
+            calls.append(version)
+            return problems
+
+        with (patch.object(submission_gate, "gate", gate),
+              patch.object(_lib_git_guard, "require_unambiguous_origin", lambda: guards.append(True)),
+              contextlib.redirect_stdout(output), contextlib.redirect_stderr(error)):
+            result = submission_gate.main(arguments)
+        good = result == expected
+        if expected == 2:
+            good &= not calls and not guards and not output.getvalue() and bool(error.getvalue())
+        else:
+            good &= calls == ["ACD-1.4"] and guards == [True]
+        if not good:
+            bad.append(f"submission arguments: {label} (exit {result})")
+    return bad
+
+
+def reference_context_errors(root):
+    """実 CLI の読み合わせ表と移行下書きで、別文書の名が ACD 参照を奪わないことを測る。"""
+    cases = (("plain", "§4.2 grants rights.", "4.2", "one", "2.2"),
+             ("OSD colon", "OSD 3: §4.2 grants adaptation.", "4.2", "one", "2.2"),
+             ("OSD criteria", "OSD 5 and 6: §4.2 states the grant.", "4.2", "one", "2.2"),
+             ("OSD equality", "OSD 9 = §10.1 imposes no condition.", "10.1", "one", "4.1"),
+             ("OSD Japanese", "OSD 9 に §10.1 を挙げる。", "10.1", "one", "4.1"),
+             ("explicit ACD", "Unlicense と違い ACD は §10.2 で保持不要と述べる。", "10.2", "one", "4.2"),
+             ("embedded name", '*"WHICH NOTHING IN SECTION 14 LIMITS"* が §14.2 による制限を閉じる。', "14.2", "many", ""),
+             ("English contrast", "Unlike MIT, §4.2 grants adaptation.", "4.2", "one", "2.2"),
+             ("Japanese contrast", "MIT と違い、§4.2 は改変を名指す。", "4.2", "one", "2.2"),
+             ("Apache", "Apache-2.0 §4.2 requires preservation.", "4.2", "other", ""),
+             ("MPL version", "MPL-2.0 Section 2.1 grants rights.", "2.1", "other", ""),
+             ("EUPL version", "EUPL-1.2 §8 states liability.", "8", "other", ""),
+             ("MIT", "MIT §4.2 is foreign.", "4.2", "other", ""),
+             ("MIT possessive", "MIT's §4.2 is foreign.", "4.2", "other", ""),
+             ("CERN", "CERN-OHL-2 §4.2 is foreign.", "4.2", "other", ""),
+             ("OSD direct", "OSD §4.2 is foreign.", "4.2", "other", ""),
+             ("OSD internal", "OSD の節（§4.2）を読む。", "4.2", "other", ""),
+             ("CC0 parenthesis", "CC0 が在り（特許を §4.2 で留保）。", "4.2", "other", ""),
+             ("MD file", "`notes.md` §4.2 records it.", "4.2", "other", ""),
+             ("self", "§4.2 above records it.", "4.2", "other", ""))
+    bad = []
+    for label, sentence, ref, kind, destination in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            doc, output = target / "probe.md", target / "sheets"
+            original = sentence + "\n"
+            doc.write_text(original, encoding="utf-8")
+            args = [sys.executable, str(root / ".github" / "scripts" / "paraphrase_sheet.py"),
+                    "--version", "1.4", "--out", str(output), str(doc)]
+            result = subprocess.run(args, cwd=root, text=True, capture_output=True, timeout=30)
+            sheets = list(output.glob("*.md"))
+            needle = "**§" + (ref if "." in ref else ref + ".1") + "**"
+            found = len(sheets) == 1 and needle in sheets[0].read_text(encoding="utf-8")
+            if result.returncode or len(sheets) != 1 or found != (kind != "other"):
+                bad.append(f"sheet instrument context: {label}")
+            if "." not in ref:
+                continue
+            args = [sys.executable, str(root / ".github" / "scripts" / "renumber_refs.py"),
+                    "1.4", "1.5", "--apply", str(doc)]
+            result = subprocess.run(args, cwd=root, text=True, capture_output=True, timeout=30)
+            expected = original.replace("§" + ref, "§" + destination) if kind == "one" else original
+            counters = [f"{kind} 1"] if kind != "other" else [f"{k} 0" for k in ("one", "many", "gone", "versioned", "quoted")]
+            if (result.returncode != (1 if kind == "many" else 0) or doc.read_text(encoding="utf-8") != expected
+                    or not all(c in result.stdout for c in counters)):
+                bad.append(f"renumber instrument context: {label}")
+    return bad
 
 
 def run(ctx):
@@ -111,21 +389,33 @@ def run(ctx):
         except json.JSONDecodeError:
             _pj345 = None
         if _pj345 is not None:
-            _verify345 = str(_pj345.get("scripts", {}).get("verify", ""))
-            _required_layers345 = ("check", "lint:css", "lint", "lint:js")
-            _missing345: list[str] = []
-            for _layer in _required_layers345:
-                # `npm run <layer>` を単語境界で厳密検出 (lint と lint:css/lint:js の誤検出を防ぐ)
-                if not re.search(rf"npm run {re.escape(_layer)}(?![:\w])", _verify345):
-                    _missing345.append(_layer)
-            _ok345 = not _missing345
+            _verify345 = _pj345.get("scripts", {}).get("verify", "")
+            _good345 = "npm run check && npm run lint:css && npm run lint && npm run lint:js"
+            _suffix345 = "npm run lint:css && npm run lint && npm run lint:js"
+            _cases345 = (
+                ("current", _good345, True),
+                ("extra AND stage", _good345 + " && npm run test:e2e", True),
+                ("linebreak around AND", _good345.replace(" && ", " &&\n "), True),
+                ("OR masks failure", "npm run check || true && " + _suffix345, False),
+                ("semicolon masks failure", "npm run check; true && " + _suffix345, False),
+                ("pipe masks failure", "npm run check | cat && " + _suffix345, False),
+                ("echo masquerades as stage", "echo 'npm run check' && " + _suffix345, False),
+                ("reordered stages", "npm run lint:css && npm run check && npm run lint && npm run lint:js", False),
+                ("duplicate stage", _good345 + " && npm run check", False),
+                ("missing stage", "npm run check && npm run lint:css && npm run lint:js", False),
+                ("substring impostor", "npm run checklist && " + _suffix345, False),
+                ("commented stage", "npm run check # ignored && " + _suffix345, False),
+                ("empty command", "", False),
+            )
+            _bad_cases345 = [label for label, command, expected in _cases345
+                             if _verify_chain_is_blocking345(command) != expected]
+            _ok345 = _verify_chain_is_blocking345(_verify345) and not _bad_cases345
             check(
                 _ok345,
-                f"Check 345: package.json verify が全 4 検証層を連結 ({_verify345!r})",
-                (f"Check 345: verify チェーンに欠落: {_missing345!r} — "
-                 "verify は delivery 前の主要 gate。1 link 欠落で該当検証層が "
-                 "npm run verify で silent に skip される vacuous-gate drift。"
-                 "`&& npm run <layer>` を復元せよ"),
+                "Check 345: verify が4層を指定順に AND 結合し、失敗を伝播する",
+                (f"Check 345: verify={_verify345!r}; self-test failures={_bad_cases345!r}。"
+                 "コマンド名の単純な出現ではなく、各 npm run を && で直接結ぶこと。"
+                 "|| true、;、pipe、echo、コメント、逆順、重複での免除を禁止する"),
                 blocking=True,
             )
         else:
@@ -141,16 +431,32 @@ def run(ctx):
     _wf346 = ROOT / ".github" / "workflows" / "architecture-validation.yml"
     if _wf346.is_file():
         _wsrc346 = _wf346.read_text(encoding="utf-8")
-        # コメント行 (# で始まる) を除外して実 run: step の invocation を探す
-        _run_lines346 = [
-            _ln for _ln in _wsrc346.splitlines()
-            if "check_repository_consistency.py" in _ln
-            and not _ln.lstrip().startswith("#")
-        ]
-        _invokes346 = any(
-            re.search(r"python3?\s+\.github/scripts/check_repository_consistency\.py", _ln)
-            for _ln in _run_lines346
+        # A substring can appear in a name, environment variable, echo, or disabled step.
+        _good346 = ("jobs:\n  v:\n    steps:\n"
+                    "      - name: Gate\n"
+                    "        run: python3 .github/scripts/check_repository_consistency.py\n")
+        _cases346 = (
+            ("valid run", _good346, True),
+            ("multiline run", "jobs:\n  v:\n    steps:\n      - run: |\n"
+             "          python3 .github/scripts/check_repository_consistency.py\n", True),
+            ("echo", _good346.replace("run: python3", "run: echo python3"), False),
+            ("name spoof", _good346.replace("name: Gate", "name: python3 .github/scripts/check_repository_consistency.py")
+             .replace("run: python3 .github/scripts/check_repository_consistency.py", "run: echo done"), False),
+            ("comment", _good346.replace("run: python3", "run: echo done # python3"), False),
+            ("conditional step", _good346.replace("run: python3", "if: false\n        run: python3"), False),
+            ("conditional job", _good346.replace("    steps:", "    if: false\n    steps:"), False),
+            ("continue on error", _good346.replace("run: python3", "continue-on-error: true\n        run: python3"), False),
+            ("OR true", _good346.replace("consistency.py\n", "consistency.py || true\n"), False),
+            ("semicolon", _good346.replace("consistency.py\n", "consistency.py; exit 0\n"), False),
+            ("extra exit", "jobs:\n  v:\n    steps:\n      - run: |\n"
+             "          python3 .github/scripts/check_repository_consistency.py\n"
+             "          exit 0\n", False),
+            ("malformed YAML", "jobs: [", False),
+            ("no jobs", "name: empty", False),
         )
+        _badcases346 = [label for label, text, expected in _cases346
+                        if _workflow_executes_guard346(text) != expected]
+        _invokes346 = _workflow_executes_guard346(_wsrc346) and not _badcases346
         check(
             _invokes346,
             "Check 346: architecture-validation.yml が check_repository_consistency.py を実行",
@@ -168,27 +474,33 @@ def run(ctx):
     # でない (= BLOCKING) ことを守る。Check 346 の consistency-gate 版に対する双子。
     _pwf347 = ROOT / ".github" / "workflows" / "playwright-regression.yml"
     if _pwf347.is_file():
-        _lines347 = _pwf347.read_text(encoding="utf-8").splitlines()
-        _behavior_run_idx347 = -1
-        for _i, _ln in enumerate(_lines347):
-            if _ln.lstrip().startswith("#"):
-                continue
-            if ("playwright test" in _ln
-                    and 'grep-invert "screenshot regression"' in _ln):
-                _behavior_run_idx347 = _i
-                break
-        _problems347: list[str] = []
-        if _behavior_run_idx347 < 0:
-            _problems347.append("behavior e2e invocation (grep-invert screenshot regression) が無い")
-        else:
-            # behavior run 行から step 先頭 (- name:) まで遡り、その間に
-            # continue-on-error: true が無いことを確認 (= BLOCKING step)。
-            _j = _behavior_run_idx347
-            while _j >= 0 and "- name:" not in _lines347[_j]:
-                if re.search(r"continue-on-error:\s*true", _lines347[_j]):
-                    _problems347.append("behavior step が continue-on-error: true (advisory 化)")
-                _j -= 1
-        _ok347 = not _problems347
+        _src347 = _pwf347.read_text(encoding="utf-8")
+        _good347 = """jobs:
+  v:
+    steps:
+      - name: Behavior
+        run: npx playwright test --config=playwright.config.cjs --grep-invert "screenshot regression" --reporter=list,json
+"""
+        _cases347 = (
+            ("current", _good347, True),
+            ("single-quoted grep", _good347.replace('"screenshot regression"', "'screenshot regression'"), True),
+            ("echo spoof", _good347.replace("run: npx", "run: echo npx"), False),
+            ("OR true", _good347.replace("--reporter=list,json", "--reporter=list,json || true"), False),
+            ("pipe", _good347.replace("--reporter=list,json", "--reporter=list,json | cat"), False),
+            ("semicolon", _good347.replace("--reporter=list,json", "--reporter=list,json; exit 0"), False),
+            ("conditional job", _good347.replace("    steps:", "    if: false\\n    steps:"), False),
+            ("conditional step", _good347.replace("run: npx", "if: false\\n        run: npx"), False),
+            ("advisory before run", _good347.replace("run: npx", "continue-on-error: true\\n        run: npx"), False),
+            ("advisory after run", _good347.replace("--reporter=list,json", "--reporter=list,json\\n        continue-on-error: true"), False),
+            ("comment spoof", _good347.replace("run: npx", "run: echo hi # npx"), False),
+            ("wrong grep mode", _good347.replace("--grep-invert", "--grep"), False),
+            ("no run", _good347.replace("run: npx", "note: npx"), False),
+            ("malformed YAML", "jobs: [", False),
+        )
+        _badcases347 = [label for label, text, expected in _cases347
+                        if _workflow_executes_behavior347(text) != expected]
+        _ok347 = _workflow_executes_behavior347(_src347) and not _badcases347
+        _problems347 = [] if _ok347 else [f"actual behavior command missing or self-test: {_badcases347}"]
         check(
             _ok347,
             "Check 347: playwright-regression.yml が behavior e2e を BLOCKING gate として実行",
@@ -410,6 +722,19 @@ def run(ctx):
         (["add_law_snapshot.py", "--retrieval-self-test"], r"retrieval self-test: [1-9]\d* passed / 0 failed"),
         (["verify_dossier_quotations.py", "--self-test-summaries"], r"summary-report self-test: 5/5 passed"),
         (["record_read.py", "--self-test"], r"self-test: 10 passed"),
+        (["check_deployed_freshness.py", "--dossier-self-test"], r"dossier reachability self-test: [1-9]\d* passed"),
+        (["scan_draft_terms.py", "--self-test-spelling"], r"self-test: [1-9]\d* passed; 0 failed"),
+        (["list_open_items.py", "--self-test-pass-fail"], r"self-test: [1-9]\d* passed; 0 failed"),
+        (["list_open_items.py", "--self-test-advisory"], r"self-test: [1-9]\d* passed; 0 failed"),
+        (["make_redline.py", "--identity-self-test"], r"redline identity self-test: [1-9]\d* passed"),
+        (["make_redline.py", "--change-items-self-test"], r"redline change items self-test: [1-9]\d* passed"),
+        (["moved_clauses.py", "--effect-stamp-self-test"], r"effect-stamp self-test: [1-9]\d* passed"),
+        (["generate_spdx_license_xml.py", "--identity-self-test"], r"identity self-test: [1-9]\d* passed / 0 failed"),
+        (["prepare_gate_reading.py", "--self-test-publication"], r"self-test: [1-9]\d* passed; 0 failed"),
+        (["measure_legal_uncertainty.py", "--self-test-trials"], r"trial-state-controls: 12/12 passed"),
+        (["measure_clause_clarity.py", "--self-test-source"], r"SPDX identity controls: 9/9 passed"),
+        (["measure_legal_uncertainty.py", "--self-test-submission"], r"submission-reading-controls: 9/9 passed"),
+        (["renumber_refs.py", "--read-inputs-self-test"], r"read-inputs self-test: 13 passed / 13"),
         # 言い換えの表の範囲・列・小項の展開 (2026-12-01・#5001 の案): 範囲を両端だけに縮める退行は表の行数が少し減るだけで黙る
         (["paraphrase_sheet.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["record_read.py", "--self-test-target"], r"target self-test: 7 passed / 7"),
@@ -420,34 +745,104 @@ def run(ctx):
         (["verify_dossier_attribution.py", "--self-test-attribution"], r"self-test: 41/41 attribution checks passed"),
         (["verify_dossier_quotations.py", "--self-test-fetch-scope"], r"fetch-scope self-test: 8 passed / 8"),
         (["verify_dossier_quotations.py", "--self-test-rounds"], r"self-test-rounds: [1-9]\d* passed"),
+        (["list_open_items.py", "--self-test-trials"], r"trial self-test: [1-9]\d* passed"),
+        (["list_open_items.py", "--self-test-legal-sources"], r"legal source self-test: 7 passed"),
+        (["measure_clause_overlap.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["make_redline.py", "--self-test-duplicates"], r"self-test: 24/24 duplicate part checks passed"),
+        (["moved_clauses.py", "--self-test"], r"self-test: 11 passed"),
+        (["make_redline.py", "--input-hash-self-test"], r"input-hash-self-test: 20/20 passed"),
+        (["clause_ref_lint.py", "--reference-self-test"], r"reference-self-test: [1-9]\d* passed, 0 failed"),
+        (["clause_ref_lint.py", "--self-test-version-owner"], r"version-owner self-test: [1-9]\d* passed"),
+        (["measure_list_verbosity.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["measure_list_verbosity.py", "--self-test-density"], r"density self-test: 6 passed / 6"),
+        (["_lib_sentence_occurrences.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["_lib_dossier.py", "--self-test-draft-quotes"], r"self-test: 119/119 draft quote checks passed"),
+        (["checks_license_corpus.py", "--self-test-public-equivalent"], r"public-equivalent self-test: [1-9]\d* passed"),
+        (["_lib_license_tables.py", "--self-test"], r"self-test: 14/14 table shape checks passed"),
+        (["sync_stated_counts.py", "--self-test-inputs"], r"count input self-test: 19 passed / 19"),
+        (["generate_gap_census.py", "--help"], r"usage: generate_gap_census.py"),
+        (["renumber_refs.py", "--self-test-fences"], r"fenced-block self-test: 14 passed / 14"),
+        (["_lib_clause_similarity.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["_lib_errata_closure.py", "--self-test"], r"errata closure self-test: [1-9]\d* passed"),
+        (["_lib_spdx_population.py"], r"SPDX population self-test: 28 / 28 passed"),
+        (["probe_draft_scanners.py"], r"self-test: [1-9]\d* passed"),
         (["measure_quote_drift.py"], r"本文に在る断片: [1-9]\d*"),
         (["_selftest_signed_quotes.py"], r"signed quotes self-test: 17 / 17 passed"),
         (["_selftest_private_hash_compat.py"], r"private hash compatibility self-test: 18 / 18 passed"),
         (["add_law_snapshot.py", "--note-self-test"], r"note self-test: [1-9]\d* passed"),
+        (["measure_quote_drift.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["measure_quote_drift.py", "--input-self-test"], r"input self-test: [1-9]\d* passed"),
+        (["_selftest_entry_roots.py"], r"entry roots self-test: 12 / 12 passed"),
         (["measure_citation_drift.py"], r"の条: [1-9]\d* 件"),
         (["find_quote_retractions.py", "--self-test-sources"], r"source-self-test: [1-9]\d* passed"),
+        (["measure_clause_overlap.py", "--min-self-test"], r"minimum words self-test: [1-9]\d* passed"),
+        (["measure_clause_overlap.py", "--input-self-test"], r"overlap input self-test: [1-9]\d* passed"),
+        (["make_redline.py", "--map-self-test"], r"map self-test: [1-9]\d* passed"),
+        (["measure_citation_drift.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["add_law_snapshot.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["measure_citation_drift.py", "--self-test-classification"], r"classification self-test: [1-9]\d* passed"),
         (["measure_section4c.py"], r"defined terms: [1-9]\d*"),
         (["census_license_review_archive.py", "--self-test-corpus"], r"self-test: [1-9]\d* passed"),
         (["find_quote_retractions.py", "--self-test-subject"], r"subject self-test: [1-9]\d* passed"),
         (["_selftest_cache_freshness.py"], r"cache-name self-test: 8 / 8 passed"),
         (["add_round.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["clause_ref_lint.py", "--self-test-declaration"], r"declaration self-test: [1-9]\d* passed"),
+        (["moved_clauses.py", "--command-self-test"], r"command-self-test: 26/26 passed"),
+        (["_lib_draft_markers.py", "--self-test"], r"self-test: 18 / 18 operative-boundary checks passed"),
+        (["generate_gap_census.py", "--self-test"], r"self-test: 12 passed"),
+        (["measure_law_coverage.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["measure_descriptor_carryover.py"], r"が引く条 [1-9]\d* 件"),
         (["_selftest_private_input_encoding.py"], r"private input encoding self-test: 22 / 22 passed"),
         (["check_submission_links_selftest.py"], r"submission link self-test: [1-9]\d* / [1-9]\d* passed"),
-        (["measure_clause_clarity.py"], r"ACD-\S+ draft +[1-9]"),
+        (["measure_descriptor_carryover.py", "--self-test"], r"self-test: 20/20 passed"),
+        (["_selftest_redline_matching.py"], r"redline text matching self-test: [1-9]\d* / [1-9]\d* passed"),
+        (["_selftest_revision_draft.py"], r"revision draft self-test: [1-9]\d* / [1-9]\d* passed"),
+        (["measure_clause_clarity.py", "--diff"], r"ACD-\S+ draft +[1-9]"),
         (["verify_dossier_quotations.py", "--self-test-sources"], r"self-test: [1-9]\d* passed"),
+        (["generate_gap_census.py", "--self-test-reviewed"], r"self-test: [1-9]\d* passed"),
+        (["measure_legal_uncertainty.py", "--self-test"], r"self-test: [1-9]\d* passed"),
+        (["measure_clause_clarity.py", "--self-test"], r"clarity delta self-test: 10 / 10"),
+        (["_selftest_ledger_revision.py"], r"ledger revision self-test: [1-9]\d* / [1-9]\d* passed"),
+        (["_selftest_sheet_outputs.py"], r"sheet output self-test: [1-9]\d* / [1-9]\d* passed"),
+        (["measure_clause_overlap.py", "--self-test-references"], r"clause reference controls: (\d+) / \1\b"),
         (["measure_clause_overlap.py", "--compare", _draft489, _draft489], r"依拠するドシエの箇所 .*: 0 —— 外向き 0"),
         (["prepare_version_freeze.py", "--report", _mqd489._current_draft_version()], r"全部読む面: \d+ 行"),
         (["_lib_dossier.py", "--self-test-register"], r"dated addition self-test: 21 passed / 21"),
+        (["pdf_text.py", "--self-test"], r"pdf text self-test: [1-9]\d* passed"),
+        (["_lib_draft_counts.py", "--self-test"], r"changelist cost self-test: [1-9]\d* passed"),
+        (["_lib_quotation_faces.py", "--self-test"], r"self-test: 30 / 30 case-source boundary checks passed"),
+        (["renumber_refs.py", "--self-test-inputs"], r"input-identity self-test: 9 passed / 9"),
     )
-    _bad489 = []
+    _bad489 = comparison_argument_errors(ROOT) + submission_argument_errors() + reference_context_errors(ROOT)
+    _bad489 += [f"measure_quote_drift.py: 外向きの走査先に {_face489} が無い"
+               for _face489 in ("FAQ.md", "SUBMISSION-MATERIALS.md") if _face489 not in _mqd489.FACES]
     from _lib_quotation_faces import declaration_boundary_selftest_errors
     _bad489.extend(declaration_boundary_selftest_errors())
+    import doctest, census_decision_statements as _cds489
+    _hdr489 = doctest.testmod(_cds489)
+    if _hdr489.failed or _hdr489.attempted < 8:
+        _bad489.append(f"census header syntax: {_hdr489.failed} failed / {_hdr489.attempted} attempted")
+    from _lib_freeze_scope import selftest_errors as _scope_selftest489
+    _bad489 += _scope_selftest489()
+    from _lib_draft_counts import apply_sites_selftest_errors
+    _bad489.extend(apply_sites_selftest_errors())
+    from _lib_draft_counts import length_claim_scope_selftest
+    _bad489 += length_claim_scope_selftest()[0]
+    from checks_license_corpus import quotation_count_errors
+    _bad489.extend(f"corpus quotation scope: {item}" for item in quotation_count_errors())
+    from checks_license_provenance import correction_unit_selftest_errors
+    _bad489.extend(f"provenance correction paragraphs: {e}" for e in correction_unit_selftest_errors())
+    from checks_license_entry import message_version_selftest_errors
+    _bad489.extend(message_version_selftest_errors())
+    _bad489.extend(f"quotation attribution wrapping: {e}" for e in attribution_wrap_selftest_errors())
+    _bad489.extend(f"quotation reference ranges: {e}" for e in attribution_range_selftest_errors())
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),
                 ("<https://example.org/#205> #999 PR#999 E999", "<> #999 PR#999 E999")]
     _bad489.extend(f"dossier URL/reference namespaces: {a!r}" for a, b in _urls489 if URL_REFERENCE.sub("", a) != b)
+    from measure_law_coverage import law_withdrawal_selftest_errors
+    _bad489 += law_withdrawal_selftest_errors()
     for _args, _want in _tools489:
         try:
             _r = subprocess.run([sys.executable, str(_sc489 / _args[0]), *_args[1:]], cwd=ROOT, text=True,
@@ -515,25 +910,41 @@ def run(ctx):
     )
     # 489c — 結びの文は結果に従うこと。census は原文の digest を持つので、合成の census と原文を 1 本ずつ置く。
     _say489 = []
-    for _body489, _rc489, _word489 in ((b"Redistribution is unrestricted.", 1, "REVIEW REQUIRED"),
-                                       (b"You must retain this notice.", 0, "This reproduces")):
+    for _body489, _grant489, _scope489, _shape489, _codes489 in (
+            (b"Redistribution is unrestricted.", "明示", "S3", "full", (1, 1)),
+            (b"You must retain this notice.", "明示", "S3", "full", (0, 0)),
+            (b"Redistribution is unrestricted.", "明示", "", "full", (2, 2)),
+            (b"Redistribution is unrestricted.", "未分類", "—", "full", (2, 2)),
+            (b"Redistribution is unrestricted.", "0", "S3", "full", (2, 2)),
+            (b"You must retain this notice.", "明示", "S3", "short", (2, 2)),
+            (b"You must retain this notice.", "明示", "S3", "long", (2, 2)),
+            (b"Redistribution is unrestricted.", "0", "—", "full", (0, 2))):
         _h489 = hashlib.sha256(_body489).hexdigest()
         with tempfile.TemporaryDirectory() as _d489:
             (Path(_d489) / "Example.txt").write_bytes(_body489)
-            (Path(_d489) / "census.md").write_text(f"| `Example` | `{_h489[:12]}` | 1 | 明示 | S3 | | | | | | |\n", encoding="utf-8")
+            _row489 = f"| `Example` | `{_h489[:12]}` | 1 | {_grant489} | {_scope489} | | | | | | |\n"
+            if _shape489 == "short":
+                _row489 = _row489.rsplit("|", 4)[0] + "|\n"
+            elif _shape489 == "long":
+                _row489 = _row489.rstrip() + " extra |\n"
+            (Path(_d489) / "census.md").write_text(_row489, encoding="utf-8")
             (Path(_d489) / "_meta.json").write_text(json.dumps({
                 "approved_nondeprecated": 1, "fetched": 1, "failed": [], "sha256": {"Example": _h489}}), encoding="utf-8")
             for _mode489 in ([], ["--express"]):
+                _rc489 = _codes489[bool(_mode489)]
+                _word489 = ("This reproduces" if _rc489 == 0 else "REVIEW REQUIRED" if _rc489 == 1 else
+                            "no licences with an express patent grant" if _codes489 == (0, 2) else "comparison is incomplete")
                 _r = subprocess.run([sys.executable, str(_sc489 / "measure_patent_reach.py"), *_mode489], cwd=ROOT, text=True,
                                     capture_output=True, timeout=60,
                                     env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "GAP_CENSUS_CACHE": _d489,
                                          "GAP_CENSUS_FILE": str(Path(_d489) / "census.md")})
                 _other489 = "This reproduces" if _rc489 else "REVIEW REQUIRED"
-                if _r.returncode != _rc489 or _word489 not in _r.stdout or _other489 in _r.stdout:
+                _reported489 = _r.stderr if _rc489 == 2 else _r.stdout
+                if _r.returncode != _rc489 or _word489 not in _reported489 or _other489 in _r.stdout:
                     _say489.append(f"{_mode489 or '既定'} rc={_r.returncode} 期待 {_rc489}: {(_r.stderr or _r.stdout)[-120:]!r}")
     check(
         not _say489,
-        "Check 489c: measure_patent_reach.py の結びの文と終了コードが結果に従う (反例 / 再現・両モード)",
+        "Check 489c: measure_patent_reach.py の結びの文と終了コードが結果に従う (反例 / 再現 / 分類・列の不備 / 空集合・両モード16対照)",
         (f"Check 489c: 結果と結びの文が食い違う: {_say489}。反例が出たときに主張を支える文が並ぶと、"
          "審査者が自分で再現したつもりで反例を読み落とす"),
         blocking=True,

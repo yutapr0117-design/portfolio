@@ -249,6 +249,45 @@ def main(argv: list[str]) -> int:
         result = doctest.testmod()
         print(f"retrieval self-test: {result.attempted - result.failed} passed / {result.failed} failed")
         return int(bool(result.failed))
+    if argv == ["--self-test"]:
+        import contextlib
+        import io
+        import tempfile
+        from unittest.mock import patch
+        for pdf in (None, "pdftotext 24.02"):
+            with tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                rounds = root / "LICENSES" / "rounds"
+                rounds.mkdir(parents=True)
+                (root / "docs/files/LICENSES/rounds").mkdir(parents=True)
+                (root / "LICENSES/ACD-1.5-DRAFT.txt").write_text("  2.2 Grant.\n", encoding="utf-8")
+                body = root / "body.txt"
+                # 区切りの見出しは条の記号つき (article_in_heading は裸の数を法典の編番号・制定年と区別するため "Act 20" を条と取らない)
+                body.write_text('===== Act §20 (scope) =====\n"The passage from the source."\n', encoding="utf-8")
+                args = ["--slug", "source-method", "--law", "Act", "--url", "https://example.org/act",
+                        "--articles", "§20", "--by", "reader", "--body", str(body), "--why", "read source",
+                        "--clauses", "2.2", "--row", "source", "--who", "law",
+                        # #5797 で必須になった取得日時（2026-12-02 の結合で、#5245 の自己検査の fixture に足した）
+                        "--retrieved-at", "2026-12-01T00:00:00Z"]
+                if pdf:
+                    args += ["--pdf-tool", pdf]
+                with patch.dict(main.__globals__, ROOT=root, ROUNDS=rounds), \
+                        patch("_lib_git_guard.require_unambiguous_origin"), \
+                        patch("_lib_rounds_inventory.insert_row", return_value=(rounds / "README.md", 1)), \
+                        patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, "", "")), \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    code = main(args)
+                snap = next(rounds.glob("*-snapshot.txt")).read_text(encoding="utf-8")
+                mirror = next((root / "docs/files/LICENSES/rounds").glob("*.md")).read_text(encoding="utf-8")
+                expected = pdf or "WebFetch"
+                if code or expected not in snap or expected not in mirror or (pdf and "WebFetch" in mirror):
+                    raise SystemExit("self-test failed: snapshot and mirror disagree on retrieval method")
+        import doctest
+        result = doctest.testmod()
+        if result.failed:
+            return 1
+        print(f"self-test: {result.attempted + 2} passed")
+        return 0
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)

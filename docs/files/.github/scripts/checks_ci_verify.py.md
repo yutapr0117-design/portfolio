@@ -22,6 +22,27 @@ owner 合意 C-first の check.py 段階分割（**Phase 30**）。345-347 は�
 - Check 489 は `archive_census.py` を隔離した合成2通のcacheで11回実行する。Subjectの大小文字・コロン前後の空白・折り返しで返信を落として率を膨らませないことと、`X-Subject`/本文の件名を拾わないことを確認する。実アーカイブの取得・測定は実行しない。
 Check 489 は `find_quote_retractions.py --self-test-subject` で、既知の返信接頭辞を持つ同じ会話を束ねつつ、別のライセンス・版・意味のある件名を混ぜないことを両モードで検査する。
 
+Check 345 は検証名の文字列出現ではなく、実際の `verify` script を `&&` の各段へ分割して、それぞれが単独の `npm run NAME` であること、4つの必須層が指定順でちょうど1回ずつ含まれることを検査する。追加の `npm run` 層は AND 結合に限り許可する。`||`・`;`・pipe・echo・コメント・逆順・重複は通さない。正常系と反例13件を同じ Check 345 が毎回 self-test する。
+
+
+Check 347 も同じく YAML の実際の `run` から Playwright の正しい `--grep-invert 'screenshot regression'` を確認する。ステップの後ろに置いた `continue-on-error: true` や `if` による無効化、echo/pipe/OR/セミコロンによる検査結果の隠蔽を除外する。14件の正負対照をCheck 347自身で確認する。
+
+Check 346 は YAML の `jobs[*].steps[*].run` を解析して実コマンドが `python3 .github/scripts/check_repository_consistency.py` と一致することを確認する。単なる文字列検索では、echo・ステップ名・コメント・条件で無効化した実行・`|| true` 等を見誤る。条件付き job/step、continue-on-error、追加の失敗隠蔽コマンドを拒否する。両向きの自己テスト13件を同じ Check 346 に置く。
+
+
+Check 489 は `clause_ref_lint.py --self-test-declaration` で、版の宣言の空欄や否定・コード例が文書全体の照合を免除しないことと、既存の完全な宣言が免除されることを検査する。
+
+Check 489 は Check 476 の引用除外を実行する 24 対照も持つ。第三者引用の折り返しを除外しつつ、引用外の誤った本数を元の行番号で検出することを本文と mirror の両方で確かめる。
+
+- Check 489 は `correction_unit_selftest_errors()` で実 Check 473b の段落境界を検査し、折り返した是正史を受け入れつつ、別項目の訂正印で現在の言明を通さないことを守る。
+
+- Check 489 は `attribution_wrap_selftest_errors()` で実 Check 470 を一時 corpus に適用し、引用を折り返しても帰属の判定と検査対象数が変わらないことを確認する。
+
+Check 489 は `attribution_range_selftest_errors()` で実 Check 470 の範囲と列を検査する。範囲の中間条を含める正常系と、単なる列・範囲外・未知の条・引用内の番号を誤って受け入れない対照を持つ。
+
+Check 489 は引用 drift 2 道具の実 CLI を 18 対照で検査する。submission gate の実 main も合成の通過・停止条件を用いた 10 対照で検査し、不正な引数では origin・gate の判定を始めないことを確かめる。引数なし・比較元だけ・同じ版同士・help を保持し、余分な引数や不正な版指定から測定結果を作らないことを確かめる。
+Check 489 は読み合わせ表と移行下書きの実 CLI へ 20 文を渡す 39 対照も実行する。OSD の対応行・ACD へ移った主語・単語の中の MIT と、実際の外国ライセンスの参照を区別し、一時 file だけで書換えを確かめる。
+
 - monolith が `_ctx = SimpleNamespace(...)` を組み、**元の実行位置（Check 344 の後・348 の前）**で `checks_ci_verify.run(_ctx)` を呼ぶ（順序保存・連続ブロックゆえ reorder なし）。
 - `run()` は `ROOT`/`check` を ctx から unpack し `import re, json`。
 - `ctx.check`/`ctx.errors` は monolith と同一オブジェクト参照 → byte-equivalent。
@@ -34,6 +55,34 @@ Check 489 は `find_quote_retractions.py --self-test-subject` で、既知の返
 - Check 489 は逐語引用の取得候補が 200 月を越える場合と cache・明示上限の境界を 8 対照で照らす。実 main から模擬 HTTP・再照合まで通し、実アーカイブへ接続しない。
 
 Check 489 は審査写しの照合を 6 対照で毎回実行し、囲みの無い mbox・分冊の継続部分の改変・欠落した分冊を照合対象から黙って落とさないことをネットワーク無しで確認する。
+- Check 489 は `pdf_text.py --self-test` の標準ライブラリだけの対照も回す。同じ code に異なる Unicode がある PDF の本文を成功出力しないことと、正常な map、既存の文字列・escape・符号幅の挙動を一緒に照らす。実際の法源 PDF は CI の入力にしない。
+- Check 489 は `list_open_items.py --self-test-trials` も実行する。試作の依頼だけを回答と誤分類しないこと、
+  実際の回答・同じ行への追記・節の境界・従来の先行登録を一時ファイルで対照する。
+- Check 489 は `list_open_items.py --self-test-legal-sources` で、法源の欠落が計測器から残作業一覧へ届き、出典の復元で解消することを対照する。
+- Check 489 は `scan_draft_terms.py --self-test-spelling` も実行し、接頭辞が同じだけの語や共通語形を綴りの併用に数えない 16 対照を検証する。
+- Check 489 は `list_open_items.py --self-test-pass-fail` も実行し、合否の未充足・未審査の明示と既済・直後の否定・過去の説明を分ける 16 対照を検証する。
+- Check 489 は `list_open_items.py --self-test-advisory` で、現行の中黒を含む warning ラベル・本文内のコロン・正常な旧形式・読めない annotation の 12 対照を実行する。
+- Check 489 はメール密度の合成 mbox 6 対照も実行する。短い文の語を分子に入れたまま、文数から落とす退行を止める。外部アーカイブの取得・再測定は行わない。
+
+Check 489 は引用 drift の走査先に `FAQ.md` と `SUBMISSION-MATERIALS.md` が含まれることも確かめる。FAQ の改名で共有の外向き定義から漏れても、別の文書に引用が残るだけで道具の実行検査を通さない。
+
+- Check 489 は `moved_clauses.py --effect-stamp-self-test` も実行する。EFFECT-DIFF の重複・不完全な印を正常な印で代用しないことと、従来の条参照抽出を doctest で照らす。
+
+Check 489c は `measure_patent_reach.py` の両モードを16対照で回す。条件あり・条件なし、範囲の空欄・未知の許諾分類・許諾と範囲の不整合、列の欠落・増加、明示許諾の空集合を確認する。本文とハッシュが揃っていても、分類や表の不備を比較対象 0 として主張を再現したことにしない。
+- Check 489 は `_lib_draft_counts.py --self-test` も回す。一時主表の 28 対照で費用列の整数・桁区切り・括弧注記を読み、不正な数値の先頭だけを足して合計が一致する退行を止める。実際の草案・CHANGES・CHANGELIST は対照に使わない。
+- Check 489 は `_lib_draft_counts.length_claim_scope_selftest()` の 20 条件で、同じ行の語数を各版へ対応させ、同期が別版の正しい数を壊さないことを実 reader / writer で確認する。
+
+- Check 489 は `prepare_gate_reading.py --self-test-publication` を実行し、合成3文字列だけで読み資料の完成前の非公開と、書込み・配置の失敗後に部分資料を残さないことを確認する。実際のゲート本文も一回限りの読みも使わない。
+
+- Check 489 は `_lib_quotation_faces.py --self-test` の30対照も実行する。別見出しの URL / 未読が前の判例の出典として誤って通らず、直後の本文の出典を保持することを一時文書で確かめる。
+- Check 489 は gap census 生成器の `--help` をキャッシュ・外部取得なしで照らす。ヘルプが生成に進み審査資料を上書きする退行を検出する。
+- Check 489 は条番号移行の fenced block 保護を一時文書14条件で照合する。引用内の番号を変えず、引用の外の通常参照は変換する。
+- Check 489 の `measure_clause_clarity.py` は `--diff` で手元の確定版と草案を比較する。
+  外部ライセンスのキャッシュが無い CI でも測定を完了させ、比較相手を欠いた既定の比較表を成功扱いしない。
+- Check 489 は `_lib_spdx_population.py` の 28 対照も実行する。両 gap 道具の実 CLI に固定した索引・本文応答を渡し、
+  JSON フラグが不正なときに件数表や取得完了を出さず、既存キャッシュを保つことを確認する。外部取得は行わない。
+- Check 489 は `renumber_refs.py --read-inputs-self-test` で全入力読取りの 13 対照も実行する。後方の入力を読めないとき、前方の文書を部分更新しないことを一時文書で確かめる。
+- Check 489 は `probe_draft_scanners.py` も実行する。両 scanner の作業草案の一意性と空本文の拒否を、一時入力の実 CLI で確かめる。実在の草案や正式な結果は書き換えない。
 
 ## Constraints
 
@@ -55,14 +104,70 @@ Check 489 は `record_read.py --self-test` も回す。読了の更新計画が�
 - Check 489 は `_lib_quotation_faces.py --self-test-source-urls` の終了コードと専用成功表示を照合する。30条件×旧新の実506の60対照と、現行資料の結果一致を検査する。出典のホスト欠落を止め、通常のURL・IPv6・Markdownの表記とローカル写し・CELEX・未読の明示を保つ。検査は通信せず、実資料を書き換えない。
 
 - Check 489 は `_selftest_cache_freshness.py` の 8 対照を実行する。同一保存原文を使う引用 CLI の警告と、引用一致数・入力 bytes / mtime の不変を確認し、外部取得や正式な読了記録の更新は行わない。
+- **Check 489 のドシエ到達性対照**: `check_deployed_freshness.py --dossier-self-test` で、git の一覧取得失敗・空一覧・正常到達・到達失敗をネットワークなしで照合する。公開監視の未完了を成功扱いさせない。一時ROOTに合成bytesを置き、到達成功の応答を同じbytesにすることで、内容照合との統合でも既存9条件を維持する。
+
+Check 489 は outOfScope の条番号移行について、24通りの配列順序と9種類の不正入力を検証する。除外の識別内容と条番号の対応を配列の位置に依存させない。
+
+- Check 489 は `measure_clause_overlap.py --self-test` も実行する。重複句の族を単語列の境界でまとめ、別の語の途中から一致する句を削らない対照を含む。
+Check 489 は `make_redline.py --self-test-duplicates` の24対照で、重複した条・節見出しを辞書の上書きで失い、差なしと報告する退行を止める。通常の redline と coverage の両方を、旧・新それぞれの入力で確認する。
+同じ検査は `moved_clauses.py --self-test` の11対照も回し、変更条の比較が重複番号や空の条を「変化なし」にしないこと、正常な変更と折返しを引き続き区別できることを実 CLI で確認する。
+Check 489 は `make_redline.py --input-hash-self-test` で、通常の差分と `--changed-only` の入力hashが原本のbytesに一致することを20対照で確かめる。LF・CRLF・CR・混在・末尾改行なしを旧・新それぞれに当て、改行だけの差を本文の変更としないことも見る。
+Check 489 は `clause_ref_lint.py --reference-self-test` で、§とSection/Sectionsの列・範囲が警告候補になること、明示した版や数字の部分一致を候補と混同しないことを確かめる。文書そのもののadvisoryはblockingに変えない。
+
+- Check 489 は `clause_ref_lint.py --self-test-version-owner` を実行し、比較相手の版で ACD の曖昧な参照を隠さないこと、直接に他版を指す参照と従来の ACD 版宣言を保持することを対照する。
+- Check 489 は `measure_list_verbosity.py --self-test` で mailbox 同定の合成対照も実行する。公開アーカイブは取得しない。
+Check489は `moved_clauses --command-self-test` の26条件で、動作の混在や余分な引数が固定の書込みを起こさないことを検査する。正常動作も合成の一時repoで実行し、実際の草案や門には触れない。
+- Check 489 は `measure_quote_drift.py --input-self-test` の終了 0 と正の実行件数も確かめる。空の本文や凍結後の案内を引用0件の結果に変えず、条本文がある正常入力の正規化を保つ対照を実行する。実際の条文・提出物を書き換えない。
+
+- Check 489 は `measure_descriptor_carryover.py --self-test` の20対照も実行する。carryover と section4c の
+  両入口で不正な記述子を参照0件の成功とせず、正常時の異なる参照数・延べ参照数をそれぞれ保つことを確かめる。
+
+- Check 489 は `_lib_sentence_occurrences.py --self-test` で重複する文の出現順と先行文の対照を実行する。
+
+- Check 489 は `_selftest_entry_roots.py` の実CLI12条件を実行する。別rootにしか無い入口の未確認引用でmanifest更新を止め、対象内本文・cacheだけに在る正常引用と既存の対象外資料の扱いを対照する。正式な資料・manifestやHTTPには触れない。
+
+- Check 489 は `_selftest_redline_matching.py` で、本文類似の同率を番号で裁定しないことを実 CLI と関数の合成対照で確かめる。既存凍結版との出力同一性は変更時に別途照合する。
+- Check 489 は `_selftest_revision_draft.py` の23条件を実行する。一時 Git の過去/現在の草案、tag/branch、曖昧な過去、明示path、台帳のrevisionを実CLIで比べ、現在の草案名を過去の入力に混ぜる退行を止める。実際の読みや台帳の更新は行わない。
+
+- Check 489 は `apply_sites_selftest_errors()` で、件数の同期が全対象の検証を終える前に文書を書き換えないことを、正常・不一致・欠損・範囲外の行で確かめる。
+
+Check 489 は `checks_license_corpus.py --self-test-public-equivalent` の終了コード 0 と専用の成功表示を要求する。16 の宣言／列挙の対照と、現行資料を複写した一時ツリーでの旧判定／修正後の実 476 群 22 対照を実行し、公有等価の宣言数を読み捨てる退行を検出する。元の census・入口・材料・凍結資料には書き込まない。
+
+- Check 489 は提出材料の版の読取りを12対照で検査する。過去の送信・投稿と、現在の主張の `present` などに含まれる部分語を区別する。
+
+Check 489 は `_lib_draft_markers.py --self-test` の18対照も実行する。通知・本文再頒布の条と gap の目印が、冒頭の変更メモや END OF TERMS 後の付記へ誤って結び付かず、複数の候補から黙って最初を選ばないことを合成本文で確認する。
+
+- Check 489 は `sync_stated_counts.py --self-test-inputs` の19対照で、候補・読了・不利な事実・errataの必須入力が欠けたときにAS-OFや他の件数を書き換えず、正常な0読了・0未読や分冊の合計は同期することを毎回確かめる。
+Check 489 は `generate_gap_census.py --self-test` で12対照も回す。SPDX の索引と本文を同じ commit から取ること、取得元を確定できない場合に可変 URL へ戻らないことを、実ネットワークや実在の証拠キャッシュを使わずに確認する。
+Check489はgap比較の手読本文hashの対照も実行する。同じIDの本文変更、集合の追加・欠落、file欠落、不正な固定値を拒否し、同一本文は通す。外部取得や実censusの書換えは行わない。
+
+- Check 489 は `measure_citation_drift.py --self-test-classification` で、短い否定・条件の変更が一致度によって変更一覧から消えないことを実集計の8対照で確認する。
+Check 489 は `measure_law_coverage.law_withdrawal_selftest_errors()` で、取り下げ済みの法源を対応済みに数えないこと、理由中に有効とする条は残すこと、別版の取り下げを同じ番号だけで当てないことを確認する。
+
+- Check 489 は `measure_clause_clarity.py --self-test` の10例を外部取得なしで実行する。長文の同文重複の追加・削除、同数維持、長文同士の変更、短文、表示順を確かめ、集合化による差分の脱落を防ぐ。
+- Check 489 は `measure_clause_clarity.py --self-test-source` の9対照を実行し、SPDX 応答の別 ID を要求したライセンス名の本文として保存・比較しないことを確かめる。ネットワーク取得はしない。
+道具の自己検査には `measure_legal_uncertainty.py --self-test-submission` を含む。現在の提出版の台帳だけを壊した対照で Check 472q が拒否し、他版の破損と未解決の試作を対象の取り違えで拒否しないことを確認する。
+
+- Check 489 は `_lib_clause_similarity.py --self-test` で、実際の凍結条本文の小変更と大変更・同一・閾値の対照を実行する。
+Check 489 は `_lib_errata_closure.py --self-test` を実行し、終了コード 0 と専用の成功表示を要求する。印の否定・肯定・別文の否定・複数版の順序、実集計・STATUS・SELF-AUDIT・数値同期・Check 460(v)／468e／468i の旧判定対照を含む。旧版の checkout を実行する試験ではなく、修正版 consumer に旧来の `re.finditer` 判定を注入して比べる。一時資料への書き込みだけを行い、現行の正文・台帳・凍結状態を変更しない。
+- Check 489 は条文比較の `--self-test-references` を呼び、範囲・節全体への参照が変更の依存先から脱落しないことを17例で確かめる。
+- Check 489 は `_selftest_ledger_revision.py` で、台帳の正式な本文セルを根拠欄の履歴言及で置き換えないことを、一時 Git の実 CLI で対照する。hash の部分一致・壊れた引用符・複数の本文セルも拒否する。
+- Check 489 は `_selftest_sheet_outputs.py` で、読み合わせ表の複数入力が同じ出力名へ潰れる場合の事前停止と、正常な再生成・参照0行への更新を一時ファイルの実入口で照合する。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory（`  345.` / `346.` / `347.` / `437.` / `486.` / `487.` / `488.` / `489.`）と section は 1 対 1、monolith と合わせて bijection。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす。
 - **Check 489 の帰属照合**: `verify_dossier_attribution.py --self-test-attribution` の41対照で、人名と年の組・名前の境界・差出人の表示名・役職などの注記・正常な帰属を実際の照合入口へ当てる。外部のアーカイブを読んだり書き換えたりせず、合成の通と一時文書だけを使う。
+- **Check 489 の草案引用**: `_lib_dossier.py --self-test-draft-quotes` の93対照を回す。468w/468a の読取り関数に凍結原文・作業中の草案それぞれの合成入力を渡し、全引用断片・順序・単語境界・原文の欠落・本文の外を根拠にしないことを確認する。468x は実CI入口で After の短い否定語・逆順・空引用を検出し、後続 Before・再改の印・削除側の正常な例を保つ13対照を含む。
+- **Check 489 の草案引用**: `_lib_dossier.py --self-test-draft-quotes` の119対照を回す。履歴側も一時 git の日付・commit 指定を実 consumer へ渡す26対照で短い条件と空の断片を確認する。468w/468a の読取り関数に凍結原文・作業中の草案それぞれの合成入力を渡し、全引用断片・順序・単語境界・原文の欠落・本文の外を根拠にしないことを確認する。468x は実CI入口で After の短い否定語・逆順・空引用を検出し、後続 Before・再改の印・削除側の正常な例を保つ13対照を含む。
+
+- **Check 489 の表の形**: `_lib_license_tables.py --self-test` の14対照で、実際のCheck 494/496を一時的な資料へ当てる。見出しと区切り行の列数の不一致、空・不正な区切りセル、正常な省略形とエスケープ、既存の列数超過を確認する。
+
+Check 489 は `measure_legal_uncertainty.py --self-test-trials` で、試作の分類欄の確定形と、根拠にある他の試作の言及・否定を区別する12条件を照合する。
 
 ## Change impact
 
+- Check 489 は条番号移行の同一ファイル重複指定を9条件で照合する。別名でも一度だけ変換し、別ファイルの処理・dry-run・manyの保留は維持する。
 - 新規 split module ゆえ Check 108 が本 doc を BLOCKING で要求。
 - monolith 行数: 6,965 → 6,840（−125・Phase 30）。
 
@@ -81,3 +186,19 @@ Check 489 は `record_read.py --self-test` も回す。読了の更新計画が�
 ## 2026-11-30: 法源を取得した日時
 
 Check 489 から `add_law_snapshot.py --retrieval-self-test` を実行する。取得日時は明示的な入力を UTC に直し、保存時刻で置き換えない。時差で UTC の日付が変わる対照と、時差の無い入力・実在しない日付を止める対照を含む。
+
+**Check 489 の census ヘッダ対照（2026-12-01）**: `census_decision_statements.field` の8 doctestを実行し、From / Date / Subject / Message-ID の合法な表記違いで規則・会話の入力を落とす退行を検出する。外部アーカイブは使わない。
+
+- Check 489 は `measure_clause_overlap.py --min-self-test` で、最小一致語数が正であることを照合し、空の語列から重複を作る退行を防ぐ。
+
+- Check 489 は `measure_clause_overlap.py --input-self-test` で、計測対象の本文が空/未抽出のときに正常0件を出さない対照を実行する。
+
+- Check 489 は `make_redline.py --map-self-test` も実行し、1.0 → 1.1 の Markdown 対応表の部分不正・重複を正常な条の対応へ変えない対照を保つ。
+
+- Check 489 は `make_redline.py --identity-self-test` で、本文の版と先行する注記を区別し、欠落・重複・不完全な識別子を拒否する対照を実行する。
+
+- Check 489 は `make_redline.py --change-items-self-test` で、変更一覧の番号付き項目と箇条の境界、後続する注記の除外を対照する。
+
+## 2026-11-30: SPDX の版の同一性
+
+Check 489 から `generate_spdx_license_xml.py --identity-self-test` を実行する。出典のファイル名、Version、任意の Short identifier、指定した版の不一致を止め、本文中の過去の版への参照は許容する。

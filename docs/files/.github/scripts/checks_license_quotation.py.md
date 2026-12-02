@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_quotation.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-14
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / .github/scripts/verify_dossier_quotations.py (外部 source 側の道具) / LICENSES/AUDIT-LEDGER.md
 ---
 
@@ -11,8 +11,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 ## What
 
-**引用符の中身は、帰属先に実在する** —— この 1 つの invariant だけを所有する split module。
-現在の内容は **Check 470（BLOCKING）**。
+引用の帰属と出典を扱う split module。以下の条文引用の説明は **Check 470（BLOCKING）** の導入時の記録である。
+現在の **Check 506** は `_lib_quotation_faces.case_sources_506()` へ委譲し、判例を引く段落に出典の在りかか未読の明示があることを検査する。
 
 ドシエ (`LICENSES/**`) が `§X の "…"` / `§X says "…"` の形で ACD-1.0 の条項に語を帰属させて
 いるとき、その語が**当の条項に実在すること**を、リポジトリ内に凍結された `ACD-1.0.txt` と
@@ -44,6 +44,10 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 
 ## How
 
+- Check 470 は引用も条番号の文脈と同じ段落から抽出する。物理行の折り返しで引用を母数から落とさず、開始行番号は段落内のオフセットから計算する。Check 489 側の `attribution_wrap_selftest_errors()` は実 Check の正しい帰属・誤帰属・対象外引用を検査する。
+
+Check 470 は `paraphrase_sheet` と同じ参照文法で範囲の中間条と列の各項を文脈へ含める。引用中の参照は拡張せず、未定義参照も候補から消さない。Check 489 側の `attribution_range_selftest_errors()` は実 Check の範囲・列・誤帰属を検査する。
+
 1. `LICENSES/ACD-1.0.txt` から条項本文を切り出す。**境界は行頭 2 空白**で決まる（本文は 7 空白
    の字下げなので、折り返し行が `8.3 rejects…` で始まっても条項見出しには見えない）。
    **初版はこれを取り違えて §8.3 の本文を §8.4 の途中から取り、正しい引用を「実在しない」と
@@ -55,6 +59,8 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
    母数にする（実測 112 件）。語句がライセンス本文でないもの —— 審査者の発言・我々自身の
    英文・1.1 草案の案文 —— は**そもそも母数に入らない**ので、帰属を推測する必要がない。
 4. その条項が段落の挙げる条番号に覆われていなければ RED。
+
+506 は空行と ATX 見出しで段落を切り、見出しは連続する下位見出しと最初の本文までを合わせる。同格・上位の見出しは空行なしでも別段落とし、別節の URL / 未読を前の判例へ流用しない。URL の内容や段落内の各事件への対応を保証する検査ではない。詳細と30対照は [`_lib_quotation_faces.py.md`](_lib_quotation_faces.py.md)。
 
 ## Constraints
 

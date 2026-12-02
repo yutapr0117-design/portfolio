@@ -143,7 +143,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 
 import json
 import re
-from _lib_dossier import against_text, counsel_question_count_misses, errata_text, is_against  # register (against) の file の一覧は 1 か所
+from _lib_dossier import against_text, counsel_question_count_misses, errata_text, is_against, triage_identity_misses, counted_claim_misses  # register (against) の file の一覧は 1 か所
+from _lib_errata_closure import closure_matches
 from _lib_draft_counts import draft_length_claims  # face (x) の本体
 import sys
 from types import SimpleNamespace  # noqa: F401  (ctx の型を読者に示すためだけの import)
@@ -256,6 +257,8 @@ def run(ctx):
         _tr460u = _L460 / "ACD-1.4-ADVERSARIAL-TRIAGE.md"
         if _tr460u.exists():
             _tt460u = _tr460u.read_text(encoding="utf-8")
+            for _msg460u in triage_identity_misses(_tt460u):
+                _bad460.append(f"(u) {_msg460u}")
             _legend460u = {_w for _w in re.findall(r"^\| \*\*([^*|]+)\*\* \| [^|]+ \|$", _tt460u, re.M) if _w != "未"}
             _rows460u = [_l for _l in _tt460u.split("\n") if re.match(r"^\| [A-J]-\d{2} \|", _l)]
             _cnt460u, _nolabel460u, _odd460u = {}, [], []
@@ -387,11 +390,8 @@ def run(ctx):
                 (r"All (\d+) adverse facts", _agn460, "REVIEWERS.md adverse facts"),
                 (r"(\d+) known imprecisions", _ern460, "REVIEWERS.md errata"),
             ):
-                _mg = re.search(_pat, _rvt)
-                if not _mg:
-                    _bad460.append(f"{_label}: 申告が見つからない (規模を述べる文を消すか、数を書くなら数えられる形で書く)")
-                elif int(_mg.group(1)) != _want:
-                    _bad460.append(f"{_label}: 申告 {_mg.group(1)} / 実測 {_want}")
+                for _msg460g in counted_claim_misses(_rvt, _pat, _want, _label):
+                    _bad460.append(_msg460g)
             # 同じ行の「本文の N 倍の長さ」(2026-11-08: "six times" のまま実測 約 20 倍)。語数の比で ±15% まで。分母は
             #   提出対象の版の本文 (SUBMISSION-TARGET を切り替えると比が 1.0 の 20.3 から 1.4 の約 17.7 へ動く・aa の指摘)
             _tg460g = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", (_L460 / "ACD-1.0.submission.md").read_text(encoding="utf-8"))
@@ -404,14 +404,9 @@ def run(ctx):
         _rsp = _L460 / "READY-TO-SUBMIT.md"
         if _rsp.exists():
             _rst = _rsp.read_text(encoding="utf-8")
-            _mg2 = re.search(r"\*\*(\d+) 件の不利な事実\*\*と \*\*(\d+) 件の errata\*\*", _rst)
-            if not _mg2:
-                _bad460.append("READY-TO-SUBMIT.md: 凍結後の発見件数の申告が見つからない")
-            else:
-                if int(_mg2.group(1)) != _agn460:
-                    _bad460.append(f"READY-TO-SUBMIT.md の不利な事実: 申告 {_mg2.group(1)} / 実測 {_agn460}")
-                if int(_mg2.group(2)) != _ern460:
-                    _bad460.append(f"READY-TO-SUBMIT.md の errata: 申告 {_mg2.group(2)} / 実測 {_ern460}")
+            _pat460g = r"\*\*(\d+) 件の不利な事実\*\*と \*\*(\d+) 件の errata\*\*"
+            for _msg460g in counted_claim_misses(_rst, _pat460g, (_agn460, _ern460), "READY-TO-SUBMIT.md の発見件数"):
+                _bad460.append(_msg460g)
 
         # (h) **維持できない場所では、申告そのものを禁じる。** (a)〜(g) の比較は捕まるたびに 1 面ずつ足してきたので、
         #   被覆は「drift を目撃した場所」に留まる (2026-09-06 に柵の外で 4 件)。mirror は規模を述べる読者価値が
@@ -594,7 +589,7 @@ def run(ctx):
                     if _mr460v:
                         # 状態は第 4 列 (後継版が何をしたか) と第 5 列 (重大度) に書かれる
                         _st460v = " ".join(c for c in _ln460v.strip().strip("|").split("|")[3:])
-                        if re.search(r"で閉じた|[Cc]losed in (?:the )?(?:frozen )?1\.\d", _st460v):
+                        if closure_matches(r"で閉じた|[Cc]losed in (?:the )?(?:frozen )?1\.\d", _st460v):
                             _cls460v.add(_mr460v.group(1))
                 if len(_lst460v) != len(set(_lst460v)):
                     _bad460.append("(v) errata.md 冒頭の閉じた番号一覧に重複がある")

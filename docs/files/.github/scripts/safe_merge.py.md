@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/safe_merge.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-29
+last-updated: 2026-12-01
 canonical-ref: CLAUDE.md §5 (AI2AI handoff-first commit/PR discipline・rebase merge) / .github/scripts/check_repository_consistency.py (重ねた形で回す検査)
 ---
 
@@ -13,17 +13,17 @@ PR を「いまの main に重ねた形」で consistency check に通してか�
 
 1. PR の head と origin/main を取得する。
 2. 一時的な worktree（detached）を origin/main に作り、PR の head を merge する。衝突したら止まる。
-3. その worktree で `check_repository_consistency.py` を回す。赤なら ERROR の行を出して止まる。
+3. その worktree で `check_repository_consistency.py` を回す。成功終了と完了行の両方を要求し、赤または未完了なら診断を出して止まる。
    PR が確定の道具・草案の Check・LICENSES/ の文書（rounds/ を除く）を触るなら、同じ worktree で確定の予行（`rehearse_version_freeze.py`・約 36 秒）も回し、一覧の外で止まれば止まる（2026-11-24 に道具の面、2026-11-26 にドシエの文を足した・議題 36: 468a は「N.M の草案」と引いた逐語を確定の後に本文へ当てるので、文書だけの PR が次の確定を止めうる）。
-   予行が赤のときは、main だけでも予行を回し、同じ赤なら止めずに「帰属は main」と書く（PR が足した赤だけで止まる・59 の条件）。止まった赤は、どの Check のどの行かを 1 行ずつ出す（3f・6c の条件）。
+   予行が赤のときは、main だけでも予行を回し、終了コード 1・空でない既知 ERROR・標準エラー無しが両方で揃い、現在の ERROR が main の集合内にある場合に限り「帰属は main」と書く（PR が足した赤だけで止まる・59 の条件）。止まった赤は、どの Check のどの行かを 1 行ずつ出す（3f・6c の条件）。
 4. PR の CI が緑で、確かめている間に main が動いていなければ merge する。main が動いていたら新しい main に重ね直して回し直す（最大 3 回）。
 
 `--dry-run` は 4 の merge をしない。worktree は止まった場合も必ず消す。
 
-`--reland`（2026-11-15・50 の依頼）は、3 で衝突したときに、数の行だけの衝突を解いて出し直す。手順は次のとおり。
+`--reland`（2026-11-15・50 の依頼）は、3 で衝突したときに、安全に決められる衝突だけを解いて出し直す。手順は次のとおり。
 
 1. いまの main から `<branch>-reland` を作り、PR の commit を cherry-pick する。
-2. 衝突の塊のうち、数だけが違う塊は main 側を採る（後で `sync_stated_counts.py --apply` が実測から書き直す）。両側が行を足しただけの塊（表の行・READ-THREADS の行）は両方を残す。それ以外の塊があれば何もしないで止まる。
+2. diff3 の元の行から片側だけの変更と分かる塊は、その変更を採る。`docs/architecture/file-size-budget.md` の第 2 セル（実測行数）だけの違いは main 側を採り、後で実測から書き直す。条番号・法令年・版・予算上限は自動選択しない。両側が独立して足した行は両方を残し、同じ key の意味が異なる表の行、削除と訂正、元の行を確認できない塊は止める。
 3. 載せ直した形で consistency を回し、緑なら push して新しい PR を出し、元の PR を閉じる。merge はしない。新しい PR の CI を待ってから、もう一度 safe_merge で入れる。
 
 同じ日に、50 の指摘で次の 3 点を足した。
@@ -70,4 +70,13 @@ python3 .github/scripts/safe_merge.py 3060 --dry-run  # 確かめるだけ
 
 merge の直前の main との組み合わせを検査した記録は、出力の `OK: #N (head) をいまの main (base) に重ねて consistency は緑` の行に残る。
 
+- **両側が同じ行を書き換えた衝突は止まる（2026-11-16・1c の報告）**: --reland は `merge.conflictStyle=diff3` で cherry-pick し、衝突の塊の元の行（base）を読む。元の行が main 側にも PR 側にも残っていなければ、両側が同じ行を書き換えたので「行を足した」とは扱わず STOP する。T77 の載せ直し（PR 3398）では、30 が PR 3396 で直した submission-osd の OSD 5 と §11.3 の行が、PR 側の古い理由の行と並んで残り、古い形が戻った。直した道具で同じ cherry-pick を再生すると STOP する（旧版は「解いた」）。現在の自動選択は実測行数の差に限定する。同じ path でも内容が異なる行は捨てずに止める。追加の判断には diff3 の元の行が必要で、空の base は新規追加、base の節自体が無い形は未確認として区別する。
+
+## 衝突解決の回帰確認
+
+Check 507 は条番号・法令年・予算上限・同じ根拠 path の異なる説明・削除と訂正・TSV の両側訂正を未解決として止めることを確かめる。片側だけの訂正・削除、予算表の実測行数、同じ月の異なる受領文の追加は正常対照として残す。`--resolve` は対象 path を repository 相対へ正規化し、解けない塊があれば file 全体を変更しない。
 - **両側が同じ行を書き換えた衝突は止まる（2026-11-16・1c の報告）**: --reland は `merge.conflictStyle=diff3` で cherry-pick し、衝突の塊の元の行（base）を読む。元の行が main 側にも PR 側にも残っていなければ、両側が同じ行を書き換えたので「行を足した」とは扱わず STOP する。T77 の載せ直し（PR 3398）では、30 が PR 3396 で直した submission-osd の OSD 5 と §11.3 の行が、PR 側の古い理由の行と並んで残り、古い形が戻った。直した道具で同じ cherry-pick を再生すると STOP する（旧版は「解いた」）。数だけの違い・path の行（main 側）・元の行の無い追加は従来どおり解く。
+
+## 未実行・途中停止を緑と扱わない
+
+consistency と確定の予行は成功コードに加えて各道具の完了行を要求する。変更 file の取得失敗は予行不要として扱わずに止める。予行の traceback や空の ERROR 集合は main の既知エラーへ帰属させず、stderr と終了コードを表示する。載せ直しでも sync の失敗と consistency の途中停止を push / PR 作成の前に止める。Architecture の必須 job は `SUCCESS` を要求し、`SKIPPED` / `NEUTRAL` を実行済みとして扱わない。純粋な結果判定の対照は `python3 -m doctest .github/scripts/safe_merge.py` で実行できる。

@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_clause_overlap.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-15
+last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt (測る対象) / LICENSES/ACD-OSI-BOTTLENECKS.md (B3 / B13)
 ---
 
@@ -28,11 +28,12 @@ ACD の草案と試作文について、条の重複と「効果を運ぶ語」�
 ## How
 
 ```
-python3 .github/scripts/measure_clause_overlap.py LICENSES/ACD-1.4-DRAFT.txt
-python3 .github/scripts/measure_clause_overlap.py --min 8 LICENSES/ACD-1.4-DRAFT.txt
-python3 .github/scripts/measure_clause_overlap.py --compare LICENSES/ACD-1.4-DRAFT.txt <試作>
+python3 .github/scripts/measure_clause_overlap.py LICENSES/ACD-1.5-DRAFT.txt
+python3 .github/scripts/measure_clause_overlap.py --min 8 LICENSES/ACD-1.5-DRAFT.txt
+python3 .github/scripts/measure_clause_overlap.py --compare LICENSES/ACD-1.5-DRAFT.txt <試作>
 python3 .github/scripts/measure_clause_overlap.py --guard <試作>          # 468u の目印（効果を運ぶ句）が残っているか・468r の状態の語が無いか
 python3 .github/scripts/measure_clause_overlap.py --uses <草案> Work "Computational Use"   # 定義語を使う条と回数
+python3 -m doctest .github/scripts/measure_clause_overlap.py   # 節見出し・後書き・実際の条文変更の対照
 ```
 
 比較では、内容が変わった条を参照している箇所（`Section N.M`）も全件を文脈つきで出し、参照先の内容を述べる形（前後に purpose / states / explains / why など）に ⚠ を付ける。文を外すと、その文を「理由」や「目的」として指していた参照が宙に浮く（2026-11-04、F3 の T3 で §9.4 "Section 11.3 explains why …" が、外す候補の理由の文そのものを指していると分かった）。括弧の指し先も中身に依拠しうるので、全件を読む前提。
@@ -41,21 +42,32 @@ python3 .github/scripts/measure_clause_overlap.py --uses <草案> Work "Computat
 
 族は「同じ言い回しを共有する条の集合」で数える。条を言い回しで結んだ連結成分も参考に出すが、汎用の言い回しが数珠つなぎにする（1.4 草案では 37 条が 1 つになる）ので族の数には使わない。
 
+短い一致を長い一致へまとめるときは、正規化した**単語の列**と、その句を共有する条の集合を照らす。文字列の部分一致ではないため、`use` で始まる句を `reuse` で始まる別の句の切れ端として消さない。正常な部分句の統合とこの非同一語の対照は `--self-test` で実行し、Check 489 でも毎回確かめる。
+
 ## Constraints
+
+- `refs_to` は `Sections 8.1 to 8.4` の途中の条、`Sections 3 to 5 and 8` の節全体も読む。実在する条の集合へ展開し、表示する文脈は範囲全体を含める。`--self-test-references` の17例は Check 489 から外部取得なしで実行する。
 
 - **測っていないもの: 法的効果。** 語の一致は同じ働きの証拠ではなく、語の消失は効果の消失の証拠ではない。出すのは「人が読んで確かめるべき箇所の一覧」まで。
 - 効果を運ぶ語の語彙は網羅ではない。ここに無い語の消失は拾わない。
 - 品詞は見ない。許諾の動詞の語が名詞として使われる形（直前が the / these / those / its / any / every / each / a）は数えないが、それ以外の名詞用法は数えてしまう（2026-11-04 に §2.8 の試算で「the grants themselves」を動詞と数えた誤検出から足した）。
-- 語数は条の本文だけで、見出しや冒頭の変更一覧を含まない（草案が冒頭で申告する語数とは別の数）。
+- 語数は条の本文だけで、見出しや冒頭の変更一覧を含まない（草案が冒頭で申告する語数とは別の数）。条の切り出しは `moved_clauses.clauses` と共用し、最後の条も `END OF TERMS` の手前で止め、その後の説明を含めない。後書きだけの変更を条文変更に数えず、実際の条文変更は比較する。条を1つも読めない入力は exit 2 で止まる。
 
 - 文書をまたぐ照合は、外した **5 語の連なり**（空白・大小・引用符と `*` `_` を正規化）と、理由を本文に帰す形（"§N.N gives" / "Section N.N's own text" / "§N.N 自身が述べ" 等）だけを見る。**言い換えは拾わない** —— `faq.md` A8 の *"because Covered Rights exclude patents"* は構造を自分の言葉で述べるだけで、理由の文を外しても真のままなので、拾わないのが正しい。
 - 照合する句は 2 段: 変更後の本文の**どこにも**無い句は常に出し、その条からは消えたが他の条や PREAMBLE に残る句は**行がその条番号を名指すときだけ**出す。段を分けたのは実測による —— 文単位では残った後半まで拾って 29 件中ほぼ全部が誤検出、本文全体だけで差し引くと試作 f の誤検出 8 件は消えたが `clause-reference.md` の 8.4 行（本物の依拠・句は他の条にも在る）を落とした。偶然 5 語が一致するだけの行（試作 e で `review-responses-clauses.md` の §15.7 の説明が §2.8 の句と一致）は残るので、出た行は全件を読む。
+- 同じ 5 語の連なりが複数の条から消えたときは、元の条番号をすべて保持する。本文の他所に残る句でも、その行が消えた元の条を名指していれば候補に出す。最後に調べた条の番号で前の条を上書きしない。表示は従来どおり文書の 1 行につき最初の一致 1 件である。
+- 同じ句を複数の条から外したときは、削除元の条をすべて照合候補として保つ。句を最後の条だけに結び付けると、それより前の条を名指す説明を見逃すため。表示は従来どおり文書の 1 行につき 1 件で、その行に合う条を示す。
+- 語数は条の本文だけで、見出しや冒頭の変更一覧、`END OF TERMS` とその後の注記を含まない（草案が冒頭で申告する語数とは別の数）。終端の3語を最終条へ加えていた旧集計とはその分が異なる。過去の実測表は再測定した値として読み替えない。
+- 残存を調べる本文も、状態ブロックの後から `END OF TERMS` の前までに限る。変更一覧や末尾の注記が旧文を引用していても、本文に残るとは数えない。同じ句を複数の条から外したときは、全ての元の条番号を保持して行の依拠先と照合する。
+- `ACD-1.4.clause-reference-2.md` のような番号付き分冊も外向きの逐条説明として扱う。分冊だから過去の記録へ分類されることはない。
 - 5 語の連なりは文の中だけで作る。文をまたぐと、文末に語を足しただけの試作 i（§2.7）で "holds. Where" の連なりが「外した」と数えられ、語を足す案の対照が誤検出になった。
 - ドシエの条番号は 1.0 の番号で書かれていることがある（1.0 §1.2 = 1.4 §1.3 など）。番号の形の一致は「版の条番号に注意」として出す。
+- 外向きの定義には、旧名の `ACD-1.0.faq.md` と改名後の `FAQ.md` の両方を含める。大小文字の変更で FAQ を記録扱いにしたり、この定義を借りる引用・条番号の drift 測定の走査先から外したりしない。
 
 ## Change impact
 
 - 草案の条の書式（2 空白 + `N.M`）が変わると条を切れなくなる。
+- 変更文と代名詞は `_lib_sentence_occurrences.sentence_alignment()` で同文を出現順に一度ずつ対応させる。重複を集合に縮めず、二度目の文を最初の出現へ戻さない。対応しない同文は追加・移動の候補として出し、変更された先行文とともに人が読む。Check 489 が追加・削除・移動・無変更・二度目の代名詞の対照を実行する。
 
 ## Audience-specific notes
 
@@ -70,3 +82,9 @@ python3 .github/scripts/measure_clause_overlap.py --uses <草案> Work "Computat
 **`--compare` の比較・照応の句と許可の声（2026-11-12・portfolio-00 の報告）**: 変わった文の中の比較・照応の句（*the same / such / similar / likewise / equally / to the same extent / thereof* など）を挙げ、相手が書かれているかを読ませる（T59 の *to the same extent* は相手が書かれず 2 通りに読めた）。条ごとの許可の声（*is permitted / is allowed / is entitled / is authorised / may*）の数が増えた条に印を付ける（T57 の *Such distribution by the Steward is permitted* は制限の例外から許可の付与へ声が変わった）。T57〜T59 の写しに当てると両方を挙げる。
 
 **`--it-subject` と言い換えの段の機能語（2026-11-12・portfolio-aa の T60）**: `--it-subject DRAFT` は、主語が条や文書（Section N / This Section / This Dedication / Nothing in …）の文の中の *it / its* を全数出す（文の主語と違うもの —— Dedicator や Work —— を指す *it* の型）。1.4 草案で 14 件（T60 を当てると 11 件）。代名詞を解いた言い換えの段は、代名詞の直前が機能語（*which / that / with* など）のとき当てない（T60 の *through which it* で 25 件の雑音が出た。T56 の 2 件は残る）。
+
+**2026-12-01・最小一致語数:** `--min N` は1以上の整数だけを受理する（既定6）。0以下・非整数・値の欠落は本文を読む前にexit 2で停止する。0語の空列を全ての条に共通する句として扱い、無関係な条に重複を作る経路を閉じる。正の整数表記（`1`・`06`・`+8`）と既定の出力を保ち、`--min-self-test` を Check 489 から実行する。
+
+**使用例の入力（2026-12-01）:** 上の例は現在の作業草案1.5を測る。確定版1.4を測る場合は `LICENSES/ACD-1.4.txt` を渡す。`ACD-1.4-DRAFT.txt` は本文ではなく、凍結後の案内だけを置くpointerである。`<試作>` は実際の試作本文のパスへ置き換え、同じ版の本文を比較する。0条の案内を入力して得た0件を、重複や変更がない証拠にしない。
+
+**2026-12-01・計測できない入力:** report/compare/guard/uses/sentences/sync/it-subjectは、対象から条を一つも読めないとき、結果を表示する前に入力名つきの診断・exit 2で止まる。空file、空白、本文でないpointerを0条・変更0件として扱わない。正常な1条以上の本文と、同一本文を比べた正常な差0は保持する。計測用の入口で検証し、他のscannerがimportする低水準の `clauses()` の契約は変えない。`--input-self-test` を Check 489 から実行する。

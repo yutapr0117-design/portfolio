@@ -120,8 +120,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        UrhG 等) は対象外で、根拠の在りかの無い段落の数を ADVISORY で数えるだけ (7f の条件・BLOCKING にすると外からの条文の追記が全部止まる)。
        **逆側**: URL が在れば、それが判決そのものかは見ない (存在の照合ではない)。事件名の形でない引き方 (「BGH の 2025 年の判決」) と、
        対象の外の文書 (CHANGELIST・試作・readings は経緯の記録で、リストの発言の文脈として判例の名を出す) は見えない。
-       **段落の切り方** (2026-11-29・7e の報告): 見出しの行だけの段落は、次の段落と合わせて 1 つに数える (見出しが空行で本文から切れて、
-       写しを持つ本文と別に「条文の根拠の無い段落」に数えられていた)。合わせても、見出しにだけ書いて本文に在りかが無い形は次の段落で見える。
+       **段落の切り方** (2026-11-29・7e の報告): 見出しは連続する下位見出しと直後の本文まで合わせる。同格・上位には渡さない。
+       ATX 見出しは空行なしでも段落を区切る (2026-11-30: 別節の URL / 未読を根拠に借りる誤成功を防ぐ)。
        **仏・EU・独の番号の形** (2026-11-29・72 の依頼): 「破毀院 … YYYY 年」・Cour de cassation・Cass. civ.・n° NN-NN.NNN・EU の C-N/NN・
        BGH の前置きの無い「I ZR N/NN」も拾う (閉じた PR 4433 が破毀院の 2 判決を在りかなしで引き、拾えなかった)。在りかには EUR-Lex の
        CELEX 番号も数える。足した日の main で新たに拾ったのは 2 段落 (Ryanair の主文の見出しに CELEX を、QFC の Vorschaubilder I に
@@ -196,6 +196,11 @@ def run(ctx):
         #   書いた表を 1.1 の地図で照らして誤検出した (AUDIT-LEDGER の表・2026-11-16)
         _verrx470 = re.compile(r"(?<![\d.§])(?:ACD-1\.([1-9])(?![\d\-])|1\.([1-9])\s*(?:草案|draft)|version 1\.([1-9])(?!\d))")
 
+        # 読み合わせ表と同じ列・範囲の文法で、中間の条と § 表記の列も文脈へ含める。
+        # import は run 内: paraphrase_sheet はこの module の公開面一覧を使う。
+        from paraphrase_sheet import REF as _range470, reference_numbers as _numbers470
+        _known470 = {k: "" for cm in _vers470.values() for k in cm}
+
         _sec470 = re.compile(r"\u00a7\s?(\d{1,2}(?:\.\d{1,2})?)(?![0-9a-zA-Z.])")
         # 英語の綴り「Section 4.3」「Sections 4.3 and 6.5」も段落が挙げる条番号に数える (2026-12-01・7f の観測): § の形しか数えないと、
         #   "Section 4.3 excludes …" と §4.3 の語を引いた段落は候補 0 で黙って通り、別の主張の「§6.5」を 1 つ書くとそれだけが候補になって
@@ -223,6 +228,10 @@ def run(ctx):
                 #   *"…"* は中に "the Work" のような二重引用符を持つので、_q470 ([^"]) では外れない —— *"…"* の塊ごと外す
                 _noq470 = _q470.sub(" ", re.sub(r'\*".*?"\*', " ", _txt470, flags=re.S))
                 _refs470 |= {_n for _m in _secw470.finditer(_noq470) for _n in re.findall(r"\d{1,2}(?:\.\d{1,2})?", _m.group(1))}
+                # 既存の未定義参照は残す。範囲の既知条だけで置き換えると Section 99.1 が
+                # 候補 0 に消え、誤帰属を検査しなくなる。小項は従来どおり親条で帰属を見る。
+                _refs470 |= {n.split("(", 1)[0] for m in _range470.finditer(_noq470)
+                             for n in _numbers470(m, _known470)}
                 if not _refs470:
                     continue
                 # 版を名に持つ作業の文書 (ACD-1.4-…-TRIAL・CHANGELIST など) は自分の節にも § を振る (§14.22) ので、条の番号と
@@ -254,21 +263,23 @@ def run(ctx):
                         if "." not in _r470:  # \u00a715 は \u00a715.2 を覆う
                             _c |= {_k for _k in _m if _k.startswith(_r470 + ".")}
                     return _c
-                for _n470, _l470 in _blk470:
-                    for _qm470 in _q470.finditer(_l470):
-                        _quote470 = re.sub(r"\*\*|\\", "", next(_g for _g in _qm470.groups() if _g))
-                        if len(_quote470.split()) < 5 or not re.search(r"[A-Za-z]{3}", _quote470):
-                            continue
-                        _nq470 = re.sub(r"[.,;:]+$", "", _norm470(_quote470)).strip()
-                        _owns470 = [({_k for _k, _v in _m.items() if _nq470 in _v}, _cov_of470(_m)) for _m in _accept470]
-                        _own470 = next((_o for _o, _c in _owns470[:len(_maps470)] if _o), set())
-                        if not _own470:
-                            continue  # \u30e9\u30a4\u30bb\u30f3\u30b9\u672c\u6587\u3067\u306a\u3044\u3082\u306e\u306f\u6bcd\u6570\u5916
-                        _pop470 += 1
-                        if not any(_o & _c for _o, _c in _owns470):
-                            _bad470.append(
-                                f"{_f470.name}:{_n470} \u5f15\u7528\u306f \u00a7{sorted(_own470)[0]} \u306e\u8a9e\u3060\u304c\u3001"
-                                f"\u6bb5\u843d\u304c\u6319\u3052\u308b\u306e\u306f \u00a7{sorted(_refs470)[:4]}: \"{_quote470[:70]}\"")
+                # 帰属先も引用も同じ段落から取る。引用だけを物理行で探すと、折り返しで
+                # 誤った帰属が母数から消える。報告の行番号は引用の開始位置から戻す。
+                for _qm470 in _q470.finditer(_txt470):
+                    _n470 = _blk470[0][0] + _txt470.count("\n", 0, _qm470.start())
+                    _quote470 = re.sub(r"\*\*|\\", "", next(_g for _g in _qm470.groups() if _g))
+                    if len(_quote470.split()) < 5 or not re.search(r"[A-Za-z]{3}", _quote470):
+                        continue
+                    _nq470 = re.sub(r"[.,;:]+$", "", _norm470(_quote470)).strip()
+                    _owns470 = [({_k for _k, _v in _m.items() if _nq470 in _v}, _cov_of470(_m)) for _m in _accept470]
+                    _own470 = next((_o for _o, _c in _owns470[:len(_maps470)] if _o), set())
+                    if not _own470:
+                        continue  # \u30e9\u30a4\u30bb\u30f3\u30b9\u672c\u6587\u3067\u306a\u3044\u3082\u306e\u306f\u6bcd\u6570\u5916
+                    _pop470 += 1
+                    if not any(_o & _c for _o, _c in _owns470):
+                        _bad470.append(
+                            f"{_f470.name}:{_n470} \u5f15\u7528\u306f \u00a7{sorted(_own470)[0]} \u306e\u8a9e\u3060\u304c\u3001"
+                            f"\u6bb5\u843d\u304c\u6319\u3052\u308b\u306e\u306f \u00a7{sorted(_refs470)[:4]}: \"{_quote470[:70]}\"")
         check(
             not _bad470,
             f"Check 470: \u672c\u6587\u306e\u8a9e\u3092\u5f15\u3044\u305f {_pop470} \u4ef6\u304c\u3001\u305d\u308c\u304c\u5b9f\u5728\u3059\u308b\u6761\u9805\u3092\u6319\u3052\u3066\u3044\u308b",

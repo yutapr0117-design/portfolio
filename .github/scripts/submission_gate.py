@@ -46,6 +46,37 @@ def posted_problems(frozen_text: str) -> list[str]:
     return bad
 
 
+def rejection_problems(day: str, stub: str | None, frozen: str, today: datetime.date) -> list[str]:
+    """拒否の道は凍結前・提出前で同じ根拠を要する。未来の出来事や複数の決定を成功として読まない。"""
+    bad = []
+    try:
+        rejected = datetime.date.fromisoformat(day)
+    except ValueError:
+        return [f"拒否の日 {day} が有効な日付でない"]
+    if rejected > today:
+        bad.append(f"拒否の日 {day} が判定の日 {today} より未来")
+    if not stub or not re.fullmatch(r"LICENSES/rounds/[\w.\-]+\.txt", stub) or not (ROOT / stub).is_file():
+        bad.append("拒否の stub の path が無いか、file が無い")
+    else:
+        from _lib_rounds_inventory import all_text
+        if Path(stub).name not in all_text(L / "rounds"):
+            bad.append(f"拒否の stub {Path(stub).name} が rounds/ の在庫表 (INVENTORY-*.md) に無い")
+    markers = re.findall(r"<!--\s*STAGE-6B-DECISION:([^<]*?)-->", frozen)
+    decisions = [re.fullmatch(r"\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b.*", m, re.S) for m in markers]
+    if len(decisions) != 1 or len(re.findall(r"<!--\s*STAGE-6B-DECISION:", frozen)) != 1 or decisions[0] is None:
+        return bad + ["STAGE-6B-DECISION が有効な 1 つの決定に定まらない (最初の proceed だけを採らない)"]
+    decision = decisions[0]
+    try:
+        decided = datetime.date.fromisoformat(decision.group(1))
+    except ValueError:
+        return bad + [f"STAGE-6B-DECISION の日 {decision.group(1)} が有効な日付でない"]
+    if decided > today:
+        bad.append(f"STAGE-6B-DECISION の日 {decided} が判定の日 {today} より未来")
+    if decided < rejected or decision.group(2) != "proceed":
+        bad.append(f"STAGE-6B-DECISION が {decided} {decision.group(2)} —— 拒否 ({day}) 以後の proceed でない")
+    return bad
+
+
 def attachment(version: str) -> tuple[int, int, str]:
     """添付の範囲 (凍結本文の区切り線 - × 80 より下・議題 4) の (行数, 語数, SHA-256)。区切り線が無ければ (0, 0, "")。"""
     lines = (L / f"{version}.txt").read_text(encoding="utf-8").split("\n")
@@ -54,6 +85,53 @@ def attachment(version: str) -> tuple[int, int, str]:
         return 0, 0, ""
     att = "\n".join(lines[cut + 1:])
     return att.count("\n"), len(att.split()), hashlib.sha256(att.encode("utf-8")).hexdigest()
+
+
+def canonical_attachment_row(submission: str, version: str) -> tuple[str, list[str]]:
+    """Canonical text は一意の行で、その最初の code span が添付の source path を名指す。"""
+    rows = [line for line in submission.splitlines() if re.match(r"^\|\s*Canonical text\s*\|", line)]
+    if len(rows) != 1:
+        return "", [f"添付: Canonical text の行が {len(rows)} 個 (1 個が必要)"]
+    row = rows[0]
+    first = re.search(r"`([^`]+)`", row)
+    if not first or first.group(1) != f"LICENSES/{version}.txt":
+        return row, [f"添付: Canonical text の先頭の source が LICENSES/{version}.txt でない (別の版・後ろの URL やコマンドで代用しない)"]
+    return row, []
+
+
+def attachment_selftest_errors() -> list[str]:
+    """一時ファイルで欄の同定と本文の実測を対照する。実在の添付や投稿記録は変えない。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    problems = []
+    with tempfile.TemporaryDirectory() as directory:
+        licenses = Path(directory)
+        (licenses / "ACD-1.4.txt").write_text("Header\n" + "-" * 80 + "\nFixture body.\n", encoding="utf-8")
+        with patch.dict(globals(), L=licenses):
+            lines, words, sha = attachment("ACD-1.4")
+            values = f"({lines} lines, {words} words, SHA-256 `{sha}`)"
+            row = f"| Canonical text | `LICENSES/ACD-1.4.txt` {values} |"
+            cases = (
+                ("valid", row, False),
+                ("same target later", row + " `LICENSES/ACD-1.4.txt`", False),
+                ("source suffix", row.replace(".txt`", ".txt.invalid`"), True),
+                ("other primary", row.replace("ACD-1.4.txt", "ACD-1.0.txt"), True),
+                ("other primary with target aside", row.replace("ACD-1.4.txt", "ACD-1.0.txt") + " `LICENSES/ACD-1.4.txt`", True),
+                ("conflicting duplicate", row + "\n" + row.replace("ACD-1.4.txt", "ACD-1.0.txt"), True),
+                ("identical duplicate", row + "\n" + row, True),
+                ("missing row", "", True),
+                ("incorrect hash", row.replace(sha, "0" * 64), True),
+                ("incorrect count", row.replace(f"{words} words", f"{words + 1} words"), True),
+            )
+            for name, text, bad in cases:
+                (licenses / "ACD-1.0.submission.md").write_text(text, encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()):
+                    actual = attachment_problems("ACD-1.4")
+                if bool(actual) != bad:
+                    problems.append(name)
+    return problems
 
 
 def attachment_problems(version: str) -> list[str]:
@@ -67,21 +145,41 @@ def attachment_problems(version: str) -> list[str]:
     if not n_lines:
         return [f"添付: {version}.txt に区切り線 (- × 80) が無いか、その下が空"]
     sub = (L / "ACD-1.0.submission.md").read_text(encoding="utf-8")
-    row = next((ln for ln in sub.splitlines() if ln.startswith("| Canonical text |")), "")
+    row, problems = canonical_attachment_row(sub, version)
+    if problems:
+        return problems
     m = re.search(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", row)
-    if not m or f"LICENSES/{version}.txt" not in row:
+    if not m:
         return [f"添付: submission.md の Canonical text の欄が {version}.txt と (N lines, N words, SHA-256 `…`) を述べていない"]
     said = (int(m.group(1).replace(",", "")), int(m.group(2).replace(",", "")), m.group(3))
     return [] if said == (n_lines, n_words, sha) else [f"添付: 欄 {said[0]} 行・{said[1]} 語・{said[2][:12]}… / {version} の実測 "
                                                      f"{n_lines} 行・{n_words} 語・{sha[:12]}…"]
 
 
-def frozen_text_problems(version: str, frozen: str) -> list[str]:
-    """提出する版の全文を FREEZE-DATA の一意の行と照合する（添付範囲の照合とは別）。"""
-    path = L / f"{version}.txt"
-    table = re.search(r"^<!-- FREEZE-DATA:[^\n]*-->\n```\n(.*?)^```$", frozen, re.MULTILINE | re.DOTALL)
+def frozen_text_problems(version: str, frozen: str, licenses: Path | None = None) -> list[str]:
+    r"""提出する版の全文を FREEZE-DATA の一意の表・行と照合する（添付範囲の照合とは別）。
+
+    >>> from tempfile import TemporaryDirectory
+    >>> with TemporaryDirectory() as directory:
+    ...     lic = Path(directory)
+    ...     path = lic / 'ACD-1.4.txt'
+    ...     _ = path.write_text('fixed text\n', encoding='utf-8')
+    ...     row = hashlib.sha256(path.read_bytes()).hexdigest() + '  LICENSES/ACD-1.4.txt\n'
+    ...     table = '<!-- FREEZE-DATA: fixture -->\n```\n' + row + '```\n'
+    ...     variants = [table, table + table, table + '<!-- FREEZE-DATA: unfinished',
+    ...                 table.replace(row, row + row), 'LICENSES/ACD-1.4.txt is frozen']
+    ...     print([not frozen_text_problems('ACD-1.4', value, lic) for value in variants])
+    ...     _ = path.write_text('changed text\n', encoding='utf-8')
+    ...     print(not frozen_text_problems('ACD-1.4', table, lic))
+    [True, False, False, False, False]
+    False
+    """
+    path = (licenses if licenses is not None else L) / f"{version}.txt"
+    tables = re.findall(r"^<!-- FREEZE-DATA:[^\n]*-->\n```\n(.*?)^```$", frozen, re.MULTILINE | re.DOTALL)
+    if len(tables) != 1 or len(re.findall(r"<!--\s*FREEZE-DATA:", frozen)) != 1:
+        return ["FREEZE-DATA の表が一意の完了したブロックでない"]
     row = rf"^([0-9a-f]{{64}})  LICENSES/{re.escape(path.name)}$"
-    hashes = re.findall(row, table.group(1), re.MULTILINE) if table else []
+    hashes = re.findall(row, tables[0], re.MULTILINE)
     # 案は別の AI の PR 4518 (ChatGPT・2026-11-30): 旧版は FROZEN.md のどこかに path の文字列が在れば通し (説明文にだけ path が在る形)、
     #   区切り線より上の bytes の違いも見なかった。CI では Check 453 が同じ表を照らすが、この道具は提出の日に手で回すので、ここでも照らす
     if not path.is_file() or len(hashes) != 1:
@@ -108,11 +206,7 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
             out.append(f"段 6b: {version} が license-discuss に届いた {day} から 30 日の窓が、あと {left} 日残っている")
     elif rejs:
         day, stub = max(rejs)
-        if not (ROOT / stub).exists():
-            out.append(f"段 6b (拒否の道): stub {stub} が無い")
-        dm = re.search(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b", frozen)
-        if not dm or dm.group(1) < day or dm.group(2) != "proceed":
-            out.append(f"段 6b (拒否の道): {day} の拒否より後の STAGE-6B-DECISION proceed が FROZEN.md に無い")
+        out += [f"段 6b (拒否の道): {x}" for x in rejection_problems(day, stub, frozen, today)]
     else:
         out.append(f"段 6b: {version} を license-discuss に出した記録 (FROZEN.md の POSTED-VERSION marker) が無い —— 30 日の窓が"
                    "始まっていない。投稿はオーナーが自分の言葉で書く (B14)。届いたら公開アーカイブの URL と日付を marker に書く")
@@ -124,18 +218,18 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    if len(argv) != 1 or not re.fullmatch(r"ACD-\d+\.\d+", argv[0]):
+        print("ERROR: ACD-N.M の形の版を 1 つ指定する。余分な引数は使えない。", file=sys.stderr)
+        print(__doc__.split("使い方:")[1].strip(), file=sys.stderr)
+        return 2
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_git_guard import require_unambiguous_origin
     require_unambiguous_origin()  # origin/main が古い作業 branch に解決されないこと (2026-11-23)
-    vers = [a for a in argv if re.fullmatch(r"ACD-\d+\.\d+", a)]
-    if len(vers) != 1:
-        print(__doc__.split("使い方:")[1].strip())
-        return 2
-    problems = gate(vers[0])
+    problems = gate(argv[0])
     for p in problems:
         print(f"STOP: {p}")
     if not problems:
-        print(f"OK: {vers[0]} は段 6b (30 日) と 6c (未読 0・反映・写しの鮮度) を満たす。提出の文面はオーナーが書く (B14)")
+        print(f"OK: {argv[0]} は段 6b (30 日の窓または拒否の道) と 6c (未読 0・反映・写しの鮮度) を満たす。提出の文面はオーナーが書く (B14)")
     return 1 if problems else 0
 
 

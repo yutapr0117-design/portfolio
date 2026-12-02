@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_stated_counts.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / .github/scripts/checks_license_self_reporting.py (Check 460)
 ---
 
@@ -23,11 +23,31 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 Check 498(h2)はゲート6cと共通の `reading_inventory_problems()` を使う。候補・読了の両分冊の存在と構文、重複・年の置き違い、候補の非空性、指紋の欠落・重複・古さを確認し、10個の合成対照も実行する。
 
+Check 498(l) は `Counted on` で redline を名指す集計について、条数だけでなく比較の版も照合する。
+主張の比較先・変更の比較元・削除された条の所属版を、参照した redline 冒頭の比較元・比較先へ結び付ける。
+標準の `REDLINE-N.M-TO-N.M.txt` という file 名に版が書かれている場合も一致を求める。別名の file は
+冒頭の比較で同定する。新設・削除の見出しが述べる版も同じ比較に属することを確かめる。
+既存 Check の中で合成資料の 19 対照を実行し、保存済みの redline やドシエ本文は書き換えない。
+
 ## Constraints
 
+Check 498(h2) は月次取得の時系列6対照も回し、新しい成功があるときに古い404を「投稿なし」と採用しないことを確かめる。外部取得は行わない。
+
+同じ Check は `_lib_archive_clock_probe.archive_clock_selftest_errors()` の20条件も回す。取得側のJSTの月・日別観測とconsumerの既定日付・mtimeをそろえ、明示日付でもmtimeがlocal依存にならないことを確かめる。すべて合成資料と固定時計で、実取得やpinは行わない。
+
+- Check 498 (k) の語数内訳は、表の束名が一意で、本文が挙げた各束が別々の1行へ対応してから加算する。1つの省略が複数行に当たり、別の束名がどこにも当たらない状態を、合計の行数が偶然一致したために通さない。12対照を Check 498 に含める。
+
+498(e) の「解消済み」は、日本語register表の **status** 欄の先頭だけから数える。分類欄は「構造的拒否候補」の根拠であり、状態の欄とは別である。セル内のエスケープされた `\|` は区切りにしない。status を解消済みへ閉じたのに集計が 0 のままなら止め、status と集計の両方を 1 へ直したら通す。
+
+Check 499 の取得が `HH:MM〜HH:MM UTC` と時間帯で記録されている場合は、終了の時刻から読了時刻との差を測る。開始時刻だけを使うと、記録済みの終了時点の読了を「記録の無い取得」として拒否し、48 時間の境界も開始と終了の差だけ誤る。終了 HH:MM が開始より早い場合は翌日として読む（23:59〜00:01 は日をまたぐ取得）。単一時刻と、括弧内で UTC の日付を明示する既存形式は保つ。
 - **文が読めないことも RED にする**: 言い換えると何も比べずに緑になる形を残さない
 - 「答えていない問い」の件は portfolio-00 が決めた形（「**Qn** 届いた日・発言者・`rounds/<file>`・§N・未回答｜YYYY-MM-DD にオーナーが回答」を「；」で区切る）で読む。件は「；」で終わること（最後の件が行の説明文まで伸びないように）。私信の stub（本文に "THE TEXT HAS BEEN WITHDRAWN" を持つ file）を指す件は、私信の中身を出さないよう § を書かず「—」にする（§ を書けば RED。同じ問いが後でリストに出たら、その通を逐語で置いた別の件にする・portfolio-00）。形を変えたらこの module を同じ commit で直す
 - 「構造的拒否候補」は分類の列に凡例の `12`（構造的に両立不能の可能性）を持つ行の数として数える（portfolio-00 の定義）
+- `Counted on` と redline の file 名を持つ開始位置を先に集め、各主張を次の開始位置までに限定して読む。
+  比較の版や件数が未対応の形でも黙って読み飛ばさず、参照先が無い・冒頭の比較を読めない・並び順の版が
+  食い違う場合も拒否する。通常の説明文を一般に解析するものではない。
+- redline の見出しに基づく件数の照合であり、原本から差分を生成し直す検査でも、語の差から法的効果の差を
+  判定する検査でもない。比較元・比較先の文字列を捨てて、同じ数を別の版の比較へ流用しないための確認である。
 
 ## Change impact
 
@@ -43,3 +63,5 @@ Check 498(h2)はゲート6cと共通の `reading_inventory_problems()` を使う
 
 ### For third parties (監査 / 採用 / 研究)
 - 審査者が読む面の数が、繰り返しの箇所まで実測と一致していることの機械強制
+
+**Check 503 の表示対象（2026-12-01）**: 英語の「Other side:」と日付つき追記の参照は、HTML コメントと fenced example を除いた索引から照合する。既存の 503 が一時資料の 30 対照も毎回実行する。実資料の追記欠けは引き続き ADVISORY で、逆側の欠けと対照の失敗は BLOCKING。

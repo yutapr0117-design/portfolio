@@ -8,6 +8,9 @@
 """
 import re
 from pathlib import Path
+from _lib_errata_closure import closure_matches
+
+from _lib_clause_map import read_clause_map
 
 RULE = "-" * 80
 
@@ -39,14 +42,10 @@ def clause_map(licenses_dir: Path, prev_ver: str, cur_ver: str) -> dict[str, lis
     左の欄は "5.2(a)"・"5.2 回避の授権" のように条の一部も指すので N.M に畳み、右は "2.5(a) 2.5(d)" を N.M に畳む。"—" は引き継がない条。
     """
     p = licenses_dir / f"CLAUSE-MAP-{prev_ver}-{cur_ver}.tsv"
-    out: dict[str, list[str]] = {}
-    if p.exists():
-        for line in p.read_text(encoding="utf-8").splitlines():
-            c = line.split("\t")
-            k = re.match(r"\d+\.\d+", c[0])
-            if k and len(c) >= 2:
-                out.setdefault(k.group(0), []).extend(re.findall(r"\d+\.\d+", c[1]))
-    return out
+    try:
+        return read_clause_map(p, collapse_subclauses=True)
+    except FileNotFoundError:
+        return {}
 
 
 def clause_map_bad(m: dict[str, list[str]], prev: dict, cur: dict) -> list[str]:
@@ -110,6 +109,7 @@ def bullet_components(hdr: str, prev: dict, cur: dict, changed: set, prev_body: 
 def changelist_table_total(path: Path):
     """468s: CHANGELIST の主表 (「## 表」の節の最初の「| 対象 |」の表) の「費用（語）」列 (右から 2 列目) の合計。
 
+    符号つき整数（3 桁ごとの comma も可）と、その後の括弧注記をセル全体で読む。小数・範囲・途中までの数字は読めない行にする。
     返り値: (行の数, 合計, 読めない行の頭) か、区間が無ければ None。読めないセルは 0 扱いにしない。
     """
     text = path.read_text(encoding="utf-8") if path.exists() else ""
@@ -132,12 +132,55 @@ def changelist_table_total(path: Path):
     total, unread = 0, []
     for ln in rows:
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", ln.strip().strip("|"))]
-        mc = re.match(r"([+\-−]?)\s*(\d+)", cells[-2]) if len(cells) >= 2 else None
+        mc = re.fullmatch(r"([+\-−]?)\s*(\d{1,3}(?:,\d{3})+|\d+)"
+                          r"(?:\s*(?:（[^（）]*）|\([^()]*\)))*", cells[-2]) if len(cells) >= 2 else None
         if not mc:
             unread.append(cells[0][:30])
             continue
-        total += -int(mc.group(2)) if mc.group(1) in ("-", "−") else int(mc.group(2))
+        value = int(mc.group(2).replace(",", ""))
+        total += -value if mc.group(1) in ("-", "−") else value
     return len(rows), total, unread
+
+
+def changelist_cost_self_test(checker=None) -> tuple[list[str], int]:
+    """一時主表で数値の全体・既存の注記・不正セルの unread を確認。実際の CHANGELIST は触らない。"""
+    from tempfile import TemporaryDirectory
+
+    checker = checker or changelist_table_total
+    cases = [
+        ("0", 0), ("+1", 1), ("−1", -1), ("-1", -1), ("+ 7", 7), ("1000", 1000),
+        ("+1,000", 1000), ("−1,000", -1000), ("+12,345,678", 12345678),
+        ("+1（2 語足し、改行で割れていた click-through が 1 語に戻った）", 1),
+        ("−1（§8.1 は 0・§8.4 は −1）", -1),
+        ("+7（8 語足し、SPDX タグが行で割れなくなった）", 7),
+        ("−15（45 語超の文の数は変わらない）", -15), ("+7 (note)", 7),
+        ("", None), ("—", None), ("+", None), ("+1.5", None), ("+1,00", None),
+        ("+1,000,00", None), ("+1,000.5", None), ("+1-2", None), ("+1e3", None),
+        ("+1 typo", None), ("+1 (unclosed", None), ("+1（mismatched)", None),
+    ]
+    header = ("# Synthetic\n\n## 表\n\n| 対象 | 何を変えるか | なぜ | 費用（語） | 状態 |\n"
+              "| :-- | :-- | :-- | :-- | :-- |\n")
+    errors = []
+    with TemporaryDirectory(prefix="acd-cost-cell-") as directory:
+        path = Path(directory) / "ACD-fixture-CHANGELIST.md"
+
+        def table(values: list[str]) -> None:
+            rows = "".join(f"| row{i} | fixture | fixture | {value} | fixture |\n" for i, value in enumerate(values))
+            path.write_text(header + rows + "\n## errata 由来\n", encoding="utf-8")
+
+        for cell, expected in cases:
+            table([cell])
+            got = checker(path)
+            want = (1, 0, ["row0"]) if expected is None else (1, expected, [])
+            if got != want:
+                errors.append(f"費用セル {cell!r}: {got!r} != {want!r}")
+        for values, expected in ((["+1,000", "−15（注記）", "+5"], (3, 990, [])),
+                                 (["+1,000", "+1.5", "−15（注記）"], (3, 985, ["row1"]))):
+            table(values)
+            got = checker(path)
+            if got != expected:
+                errors.append(f"複数行 {values!r}: {got!r} != {expected!r}")
+    return errors, len(cases) + 2
 
 
 def _fmt(old: str, value: int) -> str:
@@ -153,6 +196,63 @@ def _fmt(old: str, value: int) -> str:
 
 def _num(s: str) -> int:
     return int(s.replace(",", "").replace("−", "-"))
+
+
+def word_bundles(section: str) -> dict[str, int]:
+    """Read the word-breakdown rows without overwriting an earlier named bundle."""
+    out = {}
+    for name, value in re.findall(r"^\| ([^|]+?) ?\| ([+−-]\d+) \|", section, re.M):
+        name = name.strip()
+        if name == "束":
+            continue
+        if not name:
+            raise ValueError("名前の無い束の行がある")
+        if name in out:
+            raise ValueError(f"同名の束が複数行にある: {name!r}")
+        out[name] = _num(value)
+    return out
+
+
+def selected_word_bundles(bundles: dict[str, int], names: list[str]) -> list[str]:
+    """Match each stated name to one row, with exact matches before abbreviations."""
+    selected = []
+    for name in names:
+        hits = [name] if name in bundles else [key for key in bundles if key.startswith(name)]
+        if not name or len(hits) != 1:
+            raise ValueError(f"束名 {name!r} の対応が一意でない: {hits}")
+        if hits[0] in selected:
+            raise ValueError(f"同じ束を複数回名指している: {hits[0]!r}")
+        selected.append(hits[0])
+    return selected
+
+
+def word_bundle_regressions() -> list[str]:
+    """Normal / conflicting identities, exercised by Check 498 before arithmetic."""
+    table = "| First（T1） | +5 | reason |\n| Second | −2 | reason |\n"
+    failures = []
+    cases = [
+        ("distinct names", table, ["First（T1）", "Second"], 3),
+        ("unique prefix", table, ["First", "Second"], 3),
+        ("exact before prefix", "| First | +5 | a |\n| First extended | +8 | b |\n", ["First"], 5),
+        ("different values under one name", table + "| First（T1） | +9000 | stale |\n", ["First"], None),
+        ("same value under one name", table + "| First（T1） | +5 | duplicate |\n", ["First"], None),
+        ("space around duplicate", table + "| First（T1）  | -1 | stale |\n", ["First"], None),
+        ("missing bundle name", table + "|   | +1 | unnamed |\n", ["First"], None),
+        ("ambiguous prefix", "| First | +5 | a |\n| First extended | +8 | b |\n", ["Fir"], None),
+        ("absent name", table, ["Missing"], None),
+        ("repeated name", table, ["Second", "Second"], None),
+        ("two names for one row", table, ["First", "First（T1）"], None),
+        ("one prefix cannot cover a missing name", "| First | +5 | a |\n| First extended | +8 | b |\n", ["Fir", "Missing"], None),
+    ]
+    for label, section, names, expected in cases:
+        try:
+            bundles = word_bundles(section)
+            actual = sum(bundles[key] for key in selected_word_bundles(bundles, names))
+        except ValueError:
+            actual = None
+        if actual != expected:
+            failures.append(label)
+    return failures
 
 
 def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], list[str]]:
@@ -240,12 +340,14 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
         if skip(p.name) or "CLARITY-TRIAL" in p.name:
             continue
         for ln, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
-            for label, (_lt, lops), rxs in labels:
-                if label not in line:
-                    continue
-                a = line.index(label)
-                cut = re.search(r"\*\*20\d\d-\d\d-\d\d|（20\d\d-\d\d-\d\d", line[a:])
-                b = a + cut.start() if cut else len(line)
+            # 版の定義順で最初の名乗りを選ぶと、別版の数までその版で上書きする。
+            # 各出現から次の名乗りまでを読む。同じ版の繰返しも別の範囲にする。
+            claims = sorted((m.start(), label, values, rxs) for label, values, rxs in labels
+                            for m in re.finditer(re.escape(label), line))
+            for ci, (a, label, (_lt, lops), rxs) in enumerate(claims):
+                end = claims[ci + 1][0] if ci + 1 < len(claims) else len(line)
+                cut = re.search(r"\*\*20\d\d-\d\d-\d\d|（20\d\d-\d\d-\d\d", line[a:end])
+                b = a + cut.start() if cut else end
                 spans = []
                 for rx, vals, what in rxs:
                     for m in re.compile(rx).finditer(line, a, b):
@@ -259,9 +361,10 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
                     if not any(x <= s0 + len(d.group(0)) - 1 and s0 < y for x, y in spans) \
                             and not re.search(r"（T\d+ の(?:後|前)[^）]*）", line[a + d.end():a + d.end() + 20]):
                         errs.append(f"{p.name}:{ln} の「{label}」の後の差「{d.group(0)}」が、どの言い方にも読まれない（数が照らされない）")
-                for m in re.finditer(r"条文では ?([\d,]+) ?語長いまま", line):
+                # 日付の後でも現在形の「長いまま」は読むが、別版の名乗りを越えない。
+                # 最初の名乗りより前の修飾句は、従来どおりその最初の版に当てる。
+                for m in re.compile(r"条文では ?([\d,]+) ?語長いまま").finditer(line, a if ci else 0, end):
                     add(p, ln, line, m, [lops - g_ops], "条文の GPL-3.0 との差 (長いまま)")
-                break
     if scope == "all":
         prev = None
         # 要約の行は 2026-11-20 から草案の外の一覧 (CHANGES-ACD-N.M.txt) に在る。行の番号で書き換えるので、在るファイルそのものを読む
@@ -284,7 +387,11 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
         cl = lic / f"ACD-{ver}-CHANGELIST.md"
         ctext = cl.read_text(encoding="utf-8") if cl.exists() else ""
         sec = ctext.split("\n## 語数の内訳", 1)[1].split("\n## ", 1)[0] if "\n## 語数の内訳" in ctext else ""
-        bundles = {n.strip(): _num(v) for n, v in re.findall(r"^\| ([^|]+?) ?\| ([+−-]\d+) \|", sec, re.M) if n.strip() != "束"}
+        try:
+            bundles = word_bundles(sec)
+        except ValueError as error:
+            errs.append(f"{cl.name} の語数の内訳: {error}")
+            bundles = {}
         for ln, line in enumerate(ctext.splitlines(), 1):
             m = re.search(r"\d+\.\d+ の ([\d,]+) 語から " + re.escape(ver) + r" 草案は ([+−-]\d+) 語", line)
             if m and prev:
@@ -300,8 +407,13 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
             m = re.search(r"（([^（）]+?)の (\d+) 束で ([+−-]\d+)）", line)
             if m and bundles:
                 names = [n.strip() for n in re.split(r"、|，|,", m.group(1)) if n.strip()]
-                picked = [k for k in bundles if any(k.startswith(n) for n in names)]
-                if len(picked) == len(names):
+                try:
+                    picked = selected_word_bundles(bundles, names)
+                    if int(m.group(2)) != len(picked):
+                        raise ValueError(f"名指した束 {len(picked)} 個と申告 {m.group(2)} 個が異なる")
+                except ValueError as error:
+                    errs.append(f"{cl.name}:{ln} の語数の内訳: {error}")
+                else:
                     sites.append({"path": cl, "line": ln, "start": m.start(3), "end": m.end(3), "old": m.group(3),
                                   "new": _fmt(m.group(3), sum(bundles[k] for k in picked)), "what": "名指した束の和"})
             m = re.search(r"([\d,]+) words from the title to \*END OF TERMS\* against 1\.0's ([\d,]+), in (\d+) clauses "
@@ -354,11 +466,12 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
 
 
 def apply_sites(sites: list[dict]) -> int:
-    """場所の old を new へ書き換える (同じ行の中は右から)。書き換えた場所の数を返す。"""
+    """全対象の old を確かめてから new を書く (同じ行の中は右から)。書き換えた場所の数を返す。"""
     by_file: dict = {}
     for s in sites:
         if s["old"] != s["new"]:
             by_file.setdefault(s["path"], []).append(s)
+    prepared = {}
     for path, ss in by_file.items():
         # file 全体の位置で持つ場所 ("abs") は先に後ろから、行の中の位置で持つ場所はその後に
         text = path.read_text(encoding="utf-8")
@@ -370,8 +483,92 @@ def apply_sites(sites: list[dict]) -> int:
             ln = lines[s["line"] - 1]
             assert ln[s["start"]:s["end"]] == s["old"], (path, s)
             lines[s["line"] - 1] = ln[:s["start"]] + s["new"] + ln[s["end"]:]
-        path.write_text("\n".join(lines), encoding="utf-8")
+        prepared[path] = "\n".join(lines)
+    # 後の file の old 不一致や読取り失敗で、先の file だけを更新した状態を残さない。
+    for path, text in prepared.items():
+        path.write_text(text, encoding="utf-8")
     return sum(len(v) for v in by_file.values())
+
+
+def apply_sites_selftest_errors() -> list[str]:
+    """合成の2文書で、後続対象の検証失敗が前の文書を更新しないことを確かめる。"""
+    import tempfile
+
+    errors = []
+    for case in ("valid", "stale", "missing", "line"):
+        with tempfile.TemporaryDirectory() as directory:
+            first, second = Path(directory) / "first.md", Path(directory) / "second.md"
+            first.write_text("Count: 9\n", encoding="utf-8")
+            if case != "missing":
+                second.write_text("Count: 8\n", encoding="utf-8")
+            sites = [{"path": first, "line": 1, "start": 7, "end": 8, "old": "9", "new": "10"},
+                     {"path": second, "line": 9 if case == "line" else 1, "start": 7, "end": 8,
+                      "old": "7" if case == "stale" else "8", "new": "11"}]
+            try:
+                count = apply_sites(sites)
+                if case != "valid" or count != 2 or first.read_text(encoding="utf-8") != "Count: 10\n" or second.read_text(encoding="utf-8") != "Count: 11\n":
+                    errors.append(f"count update validation: {case}")
+            except (AssertionError, OSError, IndexError):
+                if case == "valid" or first.read_text(encoding="utf-8") != "Count: 9\n":
+                    errors.append(f"count update wrote before validation: {case}")
+                if second.exists() and second.read_text(encoding="utf-8") != "Count: 8\n":
+                    errors.append(f"count update changed the invalid target: {case}")
+    return errors
+
+
+def length_claim_scope_selftest() -> tuple[list[str], int]:
+    """合成の 3 本文と実 reader / writer で、同じ行の各版に数が帰属することを確認する。"""
+    from tempfile import TemporaryDirectory
+
+    a = "確定した ACD-1.0 は題名から 10 語"
+    b = "確定した ACD-1.4 は題名から 14 語"
+    d = "1.5 草案は題名から 12 語"
+    cases = [
+        ("single", a, a, 1),
+        ("ordered", a + "、" + b, a + "、" + b, 2),
+        ("reversed", b + "、" + a, b + "、" + a, 2),
+        ("wrong later", a + "、" + b.replace("14", "10"), a + "、" + b, 2),
+        ("wrong earlier", a.replace("10 語", "14 語") + "、" + b, a + "、" + b, 2),
+        ("wrong reversed earlier", b.replace("14", "10") + "、" + a, b + "、" + a, 2),
+        ("wrong reversed later", b + "、" + a.replace("10 語", "14 語"), b + "、" + a, 2),
+        ("three claims", a + "、" + b + "、" + a, a + "、" + b + "、" + a, 3),
+        ("repeated version", a + "、" + a.replace("10 語", "99 語"), a + "、" + a, 2),
+        ("draft first", d + "、" + b, d + "、" + b, 2),
+        ("draft last", b + "、" + d, b + "、" + d, 2),
+        ("wrong frozen before draft", b.replace("14", "99") + "、" + d, b + "、" + d, 2),
+        ("wrong draft after frozen", b + "、" + d.replace("12", "99"), b + "、" + d, 2),
+        ("English", "ACD-1.0 has 10 words; ACD-1.4 has 14 words", "ACD-1.0 has 10 words; ACD-1.4 has 14 words", 2),
+        ("English reversed wrong", "ACD-1.4 has 99 words; ACD-1.0 has 10 words", "ACD-1.4 has 14 words; ACD-1.0 has 10 words", 2),
+        ("mixed language", a + "; ACD-1.4 has 99 words", a + "; ACD-1.4 has 14 words", 2),
+        ("dated history", a + " **2026-11-01** 当時は題名から 99 語", a + " **2026-11-01** 当時は題名から 99 語", 1),
+        ("current after date", b + " **2026-11-01** 記録。条文では 5 語長いまま", b + " **2026-11-01** 記録。条文では 5 語長いまま", 2),
+        ("two current tails", b + "で条文では 5 語長いまま、" + a + "で条文では 1 語長いまま", b + "で条文では 5 語長いまま、" + a + "で条文では 1 語長いまま", 4),
+        ("leading current modifier", "条文では 5 語長いままの" + b, "条文では 5 語長いままの" + b, 2),
+    ]
+    errors = []
+    with TemporaryDirectory(prefix="acd-length-claims-") as directory:
+        lic = Path(directory) / "LICENSES"
+        lic.mkdir()
+        # 題名から 10 / 14 / 12 語、条文は 4 / 8 / 6 語。GPL の条文 3 語との差も独立に固定する。
+        for name, clause in (("ACD-1.0.txt", "Copy."), ("ACD-1.4.txt", "Copy and modify this work."),
+                             ("ACD-1.5-DRAFT.txt", "Read this draft.")):
+            ver = name.split("-")[1].removesuffix(".txt")
+            (lic / name).write_text(f"Title\nVersion {ver}\n1. DEFINITIONS\n  1.1 {clause}\nEND OF TERMS\n", encoding="utf-8")
+        (lic / "ACD-1.0.reviewer-positions.md").write_text("| GPL-3.0 | **20** | **3** |\n", encoding="utf-8")
+        path = lic / "fixture.md"
+        skip = lambda name: name != path.name
+        for name, before, after, expected_count in cases:
+            path.write_text(before + "\n", encoding="utf-8")
+            sites, bad = length_sites(lic, skip)
+            count, claims_bad = draft_length_claims(lic, skip)
+            if bad or len(sites) != expected_count or count != expected_count or bool(claims_bad) != (before != after):
+                errors.append(f"{name}: reader count={count}/{expected_count}, errors={bad or claims_bad}")
+            apply_sites(sites)
+            if path.read_text(encoding="utf-8") != after + "\n":
+                errors.append(f"{name}: writer changed another version or missed a claim")
+            if draft_length_claims(lic, skip)[1]:
+                errors.append(f"{name}: repaired claims still fail")
+    return errors, len(cases)
 
 
 def draft_length_claims(lic: Path, skip) -> tuple[int, list[str]]:
@@ -395,28 +592,66 @@ def draft_length_claims(lic: Path, skip) -> tuple[int, list[str]]:
 
 
 def defined_term_uses(clauses: dict) -> tuple[dict, list[str]]:
-    """468 (定義語): 定義した語が、定義した条の外で 1 回以上使われること。
+    """468 (定義語): 一般定義は定義した条の外、局所定義は指定した条で 1 回以上使われること。
 
     1c の試作は語を外す方向 (T54 の −105 語、T64 の apply) が続き、定義だけが残って使い先の無い語ができうる。
     使われない定義は「何のために在るか」を審査者に問わせ、残った定義が別の読みを生む。定義の形は §1 の
     `"X" means / includes / has the meaning / refers to` と、`In this Dedication, "X"` / `In Section N.M, "X"`。
-    数え方は 1.0 の §4c と同じ (定義した条を除いた本文での出現・複数形の s を含む)。
-    返り値: ({語: 使われた回数}, 誤りの文の list)。定義が 1 つも読めなければ誤り。
+    一般定義の数え方は 1.0 の §4c と同じ (定義した条を除く・複数形の s を含む)。
+    In Section N.M の局所定義は N.M だけを読み、定義が同じ条にあるときは定義の文だけを除く。
+    返り値: ({語: 使われた回数}, 誤りの文の list)。同じ語の複数定義はキーに定義条と範囲を付ける。
+    定義が 1 つも読めなければ誤り。
+
+    >>> cs = {'3.2': 'In Section 3.1, "the Manager" means the publisher.',
+    ...       '3.1': 'The Manager may publish.', '4.1': 'Another Manager is mentioned.'}
+    >>> defined_term_uses(cs)
+    ({'the Manager': 1}, [])
+    >>> cs['3.1'] = 'The publisher may publish.'
+    >>> counts, bad = defined_term_uses(cs)
+    >>> counts, len(bad)
+    ({'the Manager': 0}, 1)
+    >>> local = {'3.1': 'In Section 3.1, "Manager" means the holder. The Manager may publish.'}
+    >>> defined_term_uses(local)
+    ({'Manager': 1}, [])
+    >>> local['3.1'] = 'In Section 3.1, "Manager" means a Manager appointed for this purpose.'
+    >>> counts, bad = defined_term_uses(local)
+    >>> counts, len(bad)
+    ({'Manager': 0}, 1)
+    >>> local['4.1'] = 'In Section 4.1, "Manager" means the publisher. The Manager may publish.'
+    >>> counts, bad = defined_term_uses(local)
+    >>> sorted(counts.values()), len(bad), '§3.1' in bad[0]
+    ([0, 1], 1, True)
+    >>> defined_term_uses({'1.1': '"Work" means the material.', '2.1': 'You may copy the Work.'})
+    ({'Work': 1}, [])
     """
     defs = []
     for k, v in clauses.items():
-        for m in re.finditer(r'"([A-Z][A-Za-z\-]+(?: [A-Z][A-Za-z\-]+)*)"\s+(?:means|includes|has the meaning|refers to)', v):
-            defs.append((m.group(1), k))
-        for m in re.finditer(r'(?:In this Dedication|In Section \d+\.\d+), "([^"]+)"', v):
-            defs.append((m.group(1), k))
-    uses = {}
-    for term, k in defs:
-        rest = " ".join(v for kk, v in clauses.items() if kk != k)
-        # §1 の外で定義する語 (1.5 の §10.5 "The Steward") は、同じ条の、定義の文の手前までの使用も数える (2026-11-24)
-        if not k.startswith("1."):
-            rest += " " + clauses[k].split(f'"{term}"', 1)[0]
-        uses[term] = len(re.findall(r"\b" + re.escape(re.sub(r"^[Tt]he ", "", term)) + r"s?\b", rest))
-    bad = [f"468 (定義語): §{k} が定義する \"{t}\" が、定義の外で 1 回も使われていない" for t, k in defs if not uses[t]]
+        for m in re.finditer(r'(?:(In this Dedication|In Section (\d+\.\d+)),\s*)?'
+                             r'"([^"]+)"\s+(?:means|includes|has the meaning|refers to)\b', v):
+            if not m[1] and not re.fullmatch(r"[A-Z][A-Za-z\-]+(?: [A-Z][A-Za-z\-]+)*", m[3]):
+                continue
+            # 1 つの局所定義を一般定義としても二重登録しない。条番号の点は定義の文を終えない。
+            end = re.search(r"\.(?!\d)(?:\s+|$)", v[m.end():])
+            defs.append((m[3], k, m[2], m.start(), m.end() + end.end() if end else len(v)))
+    uses, bad = {}, []
+    for term, k, scope, start, end in defs:
+        if scope:
+            rest = clauses.get(scope, "")
+            if scope == k:
+                rest = rest[:start] + " " + rest[end:]
+        else:
+            rest = " ".join(v for kk, v in clauses.items() if kk != k)
+            # 一般定義を §1 の外へ置く既存形では、同じ条の定義より前の使用も数える。
+            if not k.startswith("1."):
+                rest += " " + clauses[k][:start]
+        count = len(re.findall(r"\b" + re.escape(re.sub(r"^[Tt]he ", "", term)) + r"s?\b", rest))
+        key = term if sum(t == term for t, *_ in defs) == 1 else f"{term} (§{k}; {scope or 'Dedication'})"
+        uses[key] = count
+        if scope and scope not in clauses:
+            bad.append(f"468 (定義語): §{k} が定義する \"{term}\" の適用範囲 §{scope} が本文に無い")
+        elif not count:
+            where = f"適用範囲の §{scope} (定義の文を除く)" if scope else "定義の外"
+            bad.append(f"468 (定義語): §{k} が定義する \"{term}\" が、{where}で 1 回も使われていない")
     if not defs:
         bad.append("468 (定義語): 草案から定義を 1 つも読めない (定義の形が変わったなら関数を直すこと)")
     return uses, bad
@@ -438,7 +673,7 @@ def errata_list_mismatch(pre: str, ver: str, errata: Path) -> list[str]:
     from _lib_dossier import errata_text
     for ln in errata_text(errata.parent).splitlines():
         m = re.match(r"\|\s*\*{0,2}(E\d+)\*{0,2}\s*\|", ln)
-        if m and (ver + " 草案で閉じた") in ln:
+        if m and closure_matches(re.escape(ver + " 草案で閉じた"), ln):
             closed.add(m.group(1))
     bad = []
     miss = sorted(closed - listed, key=lambda e: int(e[1:]))
@@ -461,7 +696,7 @@ def materials_0d_mismatches(materials: str, clauses: dict) -> tuple[int, list[st
     最も近い § (「§8.4・§6.4 は」なら両方)。動詞の読めない引用は照らさない (照らした数は返り値に出る)。
     返り値: (照らした引用の数, 誤りの文の list)。表が読めなければ誤り。
     """
-    sec = re.search(r"^## 0d\..*?(?=^## )", materials, re.M | re.S)
+    sec = re.search(r"^## 0d\..*?(?=^## |\Z)", materials, re.M | re.S)
     if not sec:
         return 0, ["468 (§0d): SUBMISSION-MATERIALS.md の「## 0d.」の節を読めない"]
     norm = {k: " ".join(v.split()) for k, v in clauses.items()}
@@ -481,17 +716,29 @@ def materials_0d_mismatches(materials: str, clauses: dict) -> tuple[int, list[st
                 want = True
             else:
                 continue
+            cited = re.findall(r"§(\d+(?:\.\d+)*(?:\([^)]*\))?[A-Za-z0-9_]*)", before)
+            malformed = [c for c in cited if not re.fullmatch(r"\d+\.\d+(?:\([a-z]\))?", c)]
+            if malformed:
+                bad.append(f"468 (§0d): 材料 §0d の条番号の形を読めない: {malformed}")
+                continue
             grp = re.search(r"((?:§\d+\.\d+(?:\([a-z]\))?[・、 ]*)+)[^§]*$", before)
             keys = re.findall(r"§(\d+\.\d+)", grp.group(1)) if grp else []
             if want and re.search(r"は\s*$", before):
                 keys = re.findall(r"§(\d+\.\d+)", re.search(r"((?:§\d+\.\d+[・、 ]*)+)は\s*$", before).group(1)) if re.search(r"((?:§\d+\.\d+[・、 ]*)+)は\s*$", before) else keys[-1:]
             else:
                 keys = keys[-1:]
+            if not keys:
+                bad.append(f"468 (§0d): 材料 §0d の引用 *\"{m.group(1)}\"* の条番号を読めない")
             for k in keys:
                 n += 1
+                if k not in norm:
+                    bad.append(f"468 (§0d): 材料 §0d が参照する §{k} は提出対象の本文に無い")
+                    continue
                 if (m.group(1) in norm.get(k, "")) != want:
                     bad.append(f"468 (§0d): 材料 §0d の表が §{k} に *\"{m.group(1)}\"* が{'在る' if want else '無い'}と前提にしているが、"
                                f"提出対象の本文では{'無い' if want else '在る'} (提出対象を替えたなら表の行を読み直す)")
+    if not n:
+        bad.append("468 (§0d): 材料 §0d の表から、条番号と在否を照合できる引用を1件も読めない")
     return n, bad
 
 
@@ -558,3 +805,16 @@ def stale_draft_quotes(root: Path) -> list[tuple[str, str, str]]:
                     if len(fr.split()) >= 5 and nf not in d and gs and len(gs & G) >= 0.4 * len(gs):
                         out.append((f, fl[:60], fr))
     return out
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--self-test", action="store_true", required=True)
+    parser.parse_args()
+    errors, count = changelist_cost_self_test()
+    for error in errors:
+        print(error)
+    print(f"changelist cost self-test: {count - len(errors)} passed / {count}")
+    raise SystemExit(bool(errors))

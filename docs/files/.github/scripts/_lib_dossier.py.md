@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_dossier.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.against.md (不利な事実の register) / docs/architecture/file-size-budget.md (Check 495 のバイトの予算)
 ---
 
@@ -19,6 +19,8 @@ Check 460（(e) の規模の申告・行数・REVIEWERS の長さの倍率・(s)
 
 - `dossier_counts(licenses_dir)` / `count_sites(licenses_dir)` —— ドシエの規模の実測（不利な事実の行・errata の行・worked entries の総数・閉じた errata）と、それを述べる場所の一覧。`sync_stated_counts.py --apply` が書き換える（2026-11-15・30 の依頼）。`number_word(n)` は 1〜99 の英語の数詞。
 - `reviewer_map_misses(licenses_dir)` —— Check 459c の本体。審査者向けの文書が REVIEWERS.md に名前を持つか、`reachable-via:` の親から辿れるか（2026-11-15）。
+  リンクは表示名でなく相対宛先で照らす。裸の file 参照は引き続き認めるが、別ディレクトリの同じ basename は借りない。
+  直接の参照と親を経由する参照に同じ解釈を使う。裸名を認めるため、459c の成功だけでクリック可能な経路を保証しない。
 - `counsel_question_count_misses(licenses_dir, mirror_dir)` —— Check 460 (w) の本体。QUESTIONS-FOR-COUNSEL を名指す行の問数を、見出し `## N.` の数と照らす（2026-11-15 に `checks_license_self_reporting.py` が予算 875 を越えたので移した）。
 
 ## Why
@@ -34,10 +36,18 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 
 分けた日は `AGAINST_FILES` に 2 つ目の file 名を足す（番号の範囲は file の順）。
 
+`python3 .github/scripts/_lib_dossier.py --self-test-draft-quotes` は、468w/468a の読取り関数へ合成資料を渡す80対照と、468x の実CI入口へ読み取り時だけ合成本文・主表を渡す13対照、履歴の実 `drafts` consumer へ一時 git の日付・commit 指定を渡す26対照（計119）。Check 489 が実行する。
+
 ## Constraints
 
 - `register_dated_addition_misses()` は日本語の追記が挙げる `§1.N` を、同じ B の英語行が完全な節番号として持つか照らす。`§1.4590`・`§1.459a`・`§1.459.1`・file 名 `1.459.txt` で `§1.459` の参照を代用しない。`§ 1.459`、英語の文末の `§1.459.`、実際に名指した英字つき節は受け入れる。
 - この照合は索引の参照の有無だけを見る。翻訳や追記の内容が対応するかは人が読む。実資料の欠けは引き続き Check 503 の ADVISORY とし、BLOCKING へ変更しない。
+`triage_identity_misses(text)` は敵対的仕分け表の ID を見出しの範囲から導き、全 ID が適切な見出しの下に一度ずつあるかを照合する。分類件数が同じでも、別の ID への置換、重複、欠落、範囲外や別の節への移動を検出する。範囲を道具へ写さず、分類・評価の中身は判断しない。組込みの doctest は正常配置と各不正形を対照する。
+
+`counted_claim_misses` は数値を述べる文の全出現を実測に当てる。先頭が正しくても後の異なる申告を検出し、同じ正しい申告の繰り返しを認める。複数の数を持つ文も組として照合し、申告が一つも読めない場合は失敗を返す。Check 460(g) の入口の件数に使用し、組込みの doctest で正負・順序の両側を対照する。
+
+`dossier_counts` と `count_sites` の閉鎖集計は `_lib_errata_closure.closure_matches` を使う。既存の最後の状態セルと閉鎖印の形式は保ち、「1.5 草案で閉じたとは言えない」など、印に直接付く定型の否定を閉鎖済み件数・番号へ加えない。対応する否定形と限界は helper の mirror に列挙する。
+
 - 一覧の順は #N の順と同じにする（#N の参照の解決は番号で行う）。
 - `startswith("ACD-1.0.against")` で名前を見ている所（472e の除外・`find_quote_retractions.py`）は、2 つ目の file 名がその接頭辞を持つ限りそのまま働く。
 
@@ -61,3 +71,11 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 register の中身や判断には関わらない。どの file を register として読むかだけを決める。
 
 **草案の逐語の照合（2026-11-12）**: `errata_draft_quote_misses`（Check 468w・`checks_license_draft.py` から移した）と `dossier_draft_quote_misses`（Check 468a・ドシエが「N.M 草案 / draft」として引く逐語がいまの草案に在るか）を置く。どちらも "…" で切った断片を当てる。
+
+両方とも "…" / "..." で切った全断片を、同じ版の本文に同じ順序・単語境界で当てる。短い否定語を捨てず、一つの出現を複数断片へ使い回さない。空の断片一覧を成功にしない。冒頭の状態の注記と END OF TERMS 後の記録は引用元から外し、必要な凍結原文が無いときは未照合の引用として報告する。採用日・過去形を明示した説明を現在形の引用と分ける既存の除外は保つ。
+
+日付・commit を明示した履歴引用も、`verify_dossier_attribution` が正規化と省略の境界を保って同じ照合へ渡す。短い条件を捨てる `all([])` の成功を、現在形だけでなく履歴にも残さない。
+
+468x の主表 After もこの module の照合を共有する。全断片・順序を照らし、欠けた断片を後続 Before が引く場合や明示された再改の印は保つ。削除側の短語や他条への残存を禁じる範囲は広げない。
+
+**索引の表示と Check 503（2026-12-01）**: `register_display_text` は HTML コメントと fenced example を空白にし、`register_other_side_misses` と `register_dated_addition_misses` が同じ表示対象を読むようにする。隠れた反対の見方・固有名・語数・節参照では、英語の索引の記載を満たせない。code span 内のコメント記号と escape した記号は残す。`register_visibility_selftest` は一時ファイルの 30 対照を両 consumer に通す。索引の本文・翻訳の意味・重大度は変更しない。完全な Markdown renderer や表の構造検査を置き換えるものではない。

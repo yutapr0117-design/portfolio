@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/renumber_refs.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-24
+last-updated: 2026-12-01
 canonical-ref: LICENSES/CLAUSE-MAP-1.4-1.5.tsv (条の対応) / LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 20)
 ---
 
@@ -25,20 +25,33 @@ Check 472 は `rewrite_regressions()` で、この保護と、単独の移行可
 
 ## How (usage)
 
+別ライセンスの名は単語の境界で読む。OSD の基準から ACD の条への対応や、ACD が主語となる比較文には、その前の他ライセンス名を掛けない。共通判定を読み合わせ表も使う。実際の Apache・MPL・MIT 等の参照、別文書の節、逐語引用は移行対象にしない。
+- 入力は device/inode で同一性を照合し、最初に指定された名前で一度だけ処理する。繰返し指定・相対名・symlink・hardlink の別名を通じて、移行済みの番号へ対応表をもう一度当てない。別ファイルは内容が同じでも独立に処理する。
+- 処理前に全入力の存在と通常ファイルであることを確かめる。途中のI/O障害や同時編集の巻戻しを保証する仕組みではない。
+- `--self-test-inputs` は一時文書を実mainへ渡す9対照。Check489で二重適用の防止、通常の複数文書、dry-run、manyの保留を確認する。
+
 ```bash
 python3 .github/scripts/renumber_refs.py 1.4 1.5 LICENSES/ADOPTING.md
 python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 ```
 
-終了コード: many か gone が残れば 1、無ければ 0、対応表を読めなければ 2。
+終了コード: many か gone が残れば 1、無ければ 0、対応表又は入力集合を確認できなければ 2。
+終了コード: many か gone が残れば 1、無ければ 0、対応表又は入力文書を読めなければ 2。
 
 ## Constraints
+
+- 対応表は `_lib_clause_map.read_clause_map` で全行を検証する。数字だけを部分的に読む行、重複した左欄、空の右欄、空表は終了値2で止め、引数の文書を1つも書き換えない。部分名・小項・`—` の既存の対応は保つ。
+- 行頭0〜3空白で始まる backtick / tilde の fenced block は、開始・終了の文字と長さを追って quoted として保護する。短い fence・別の文字・後続の語や NBSP がある行で途中終了しない。閉じ側の後続は空白とタブだけを認める。未完のブロックは末尾まで保持する。引用内の条番号と、ブロックの前後の説明文の条番号を区別する。
+- この範囲は Markdown 全体の構文解析ではない。入れ子のリストや blockquote の構造、インデントだけのコードは自動で判定しない。quoted の見本を新しい版へ更新する場合も、人が元の記録・引用か現行の説明かを確認する。
+- `--self-test-fences` は一時文書14対照を実 run へ渡し、CI の Check 489 で引用保持と通常変換の両方を確認する。実資料をCIで書き換えない。
 
 - 外部ライセンス・法令・Markdown 文書・文書内の節を指す番号は除外する。ACD の条と同じ番号でも書き換えない。
 - 範囲（`to`・`through`・`〜`・`–`・`-` 等）や複数条の列はまとめて `many` として残し、片端や途中の条だけを自動更新しない。`§1.3a` や長い節番号の一部も条番号として扱わない。
 - 小項目に行き先の無い専用行がある場合は `gone` を維持し、親条の対応へ戻さない。
 - `python3 -m doctest .github/scripts/renumber_refs.py` で除外対象・数字の境界・列と範囲の取り込みを再現できる。
 - 番号しか見ない。条の中身が変わった文（言い換え）が新しい条についても真かは、人が読む。
+- 全入力文書を UTF-8 として読み終えてから分類と保存を始める。後の文書が不正 UTF-8・欠落・directory なら、先の文書だけを更新することはない。正常に読めた内容を分類へ渡し、保存直前に再読して別の入力に替えない。
+- この事前読取りは、保存時の障害や同時編集まで含む transaction を保証するものではない。保存は従来どおり順番に行う。
 - 版の名乗りは同じ文の手前だけを見る（。 ; | で切る）。名乗りが前の文に在る引用は one に数えるので、下書きを読んでから `--apply` する。
 
 - 提出対象を替える日に、読み終えた file だけ frontmatter の `clause-numbers` を新しい版にする（Check 472q が、提出側の面の名乗りを SUBMISSION-TARGET と照らす）。書き換えた file に当て直すと 2 度写すので、残りの many / gone は書き換える前の版に当てて数える（`git show <直前>:LICENSES/…`）。
@@ -51,7 +64,9 @@ python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 
 - **新卒**: 一覧の [many] と [gone] の行だけを人が決める。
 - **監査人**: 書き換えは対応表の 1 対 1 の行だけで、対応表そのものは両向きの被覆を Check 468n が BLOCKING で見る。
-- **エンジニア**: CI では回さない。
+- **エンジニア**: 実資料への書換えは CI で回さない。Check 468 の合成対照だけが、一時ディレクトリの架空の9.8→9.9で CLI の停止と正常な書換えを確かめる。
+- **エンジニア**: 実資料への書換えは CI では回さない。自己検証は一時資料を用いて Check 489 で実行する。
+- **エンジニア**: 実資料の番号移行は CI では回さない。`--read-inputs-self-test` は一時文書だけを使い、Check 489 から全入力読取りの 13 対照を実行する。
 
 ## Touch points
 

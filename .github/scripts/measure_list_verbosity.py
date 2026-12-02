@@ -20,7 +20,9 @@
 **条文は本文に貼られたのではなく添付されていた**（本文自身が *"attached as ACD-1.0.txt"* と述べる）。
 **どれも真だが答える問いが違う。**
 
-密度の代理指標は **1 文あたりの語数**と **1 段落あたりの語数**。**短い文・短い段落は
+密度の代理指標は **1 文あたりの語数**と **1 段落あたりの語数**。
+文は句点・疑問符・感嘆符の後の空白で区切った非空の断片で、1〜2 語の短文も含める。
+略語などを自然言語として解析するものではない。過去の数値は修正後の再測定値として使わない。**短い文・短い段落は
 読みやすさの側**なので、「長い」と「密である」は別に測る。
 
 **CI には入れない（意図的）。** 公開アーカイブの取得が要る。
@@ -33,7 +35,9 @@
 """
 import argparse
 import collections
-import glob
+from email import policy
+from email.errors import ObsoleteHeaderDefect
+from email.parser import HeaderParser
 import os
 import re
 import statistics
@@ -46,8 +50,41 @@ CACHE = os.environ.get("LIST_CACHE", "/tmp/arc2")
 LISTS = ("license-review", "license-discuss")
 DEFAULT_MONTHS = ("2026-July", "2026-August", "2026-September")
 URL = "https://lists.opensource.org/pipermail/{}_lists.opensource.org/{}.txt"
-# steward の From 行。pipermail は日本語表示名を RFC 2047 で符号化するので両方を見る。
-OURS = re.compile(r"yuta\.yokoi|5qiq5Lq")
+# rounds/ の送信記録で確かめられる mailbox。表示名や符号化した名前は同一性の根拠にしない。
+OUR_MAILBOXES = {"yuta.yokoi.r@gmail.com"}
+
+
+def sender_mailbox(value):
+    r"""pipermail の at 表記 / RFC の From を 1 つの mailbox にする。local-part は保存する。
+
+    >>> sender_mailbox('yuta.yokoi.r at gmail.com (=?UTF-8?B?5qiq5LqV6ZuE5aSq?=)') in OUR_MAILBOXES
+    True
+    >>> sender_mailbox('Yuta Yokoi <yuta.yokoi.r@GMAIL.COM>')
+    'yuta.yokoi.r@gmail.com'
+    >>> sender_mailbox('Reviewer <not-yuta.yokoi.r@example.test>') in OUR_MAILBOXES
+    False
+    >>> sender_mailbox('yuta.yokoi <reviewer@example.test>') in OUR_MAILBOXES
+    False
+    >>> sender_mailbox('=?UTF-8?B?5qiq5LqV6ZuE5aSq?= <reviewer@example.test>') in OUR_MAILBOXES
+    False
+    >>> sender_mailbox('Reviewer\n <reviewer@EXAMPLE.TEST>') == sender_mailbox('Renamed <reviewer@example.test>')
+    True
+    >>> sender_mailbox('one@example.test, two@example.test')
+    Traceback (most recent call last):
+        ...
+    ValueError: From does not identify exactly one mailbox
+    """
+    value = re.sub(r"\n[ \t]+", " ", value).strip()
+    pipermail = re.fullmatch(r"([^\s()<>@]+) at ([^\s()<>@]+)(?:\s+\(.*\))?", value)
+    if pipermail:
+        value = f"{pipermail[1]}@{pipermail[2]}"
+    header = HeaderParser(policy=policy.default).parsestr(f"From: {value}\n\n")["From"]
+    if any(not isinstance(d, ObsoleteHeaderDefect) for d in header.defects) or len(header.addresses) != 1:
+        raise ValueError("From does not identify exactly one mailbox")
+    address = header.addresses[0]
+    if not address.username or not address.domain:
+        raise ValueError("From does not identify exactly one mailbox")
+    return f"{address.username}@{address.domain.lower()}"
 
 
 def fetch(months):
@@ -59,12 +96,14 @@ def fetch(months):
                 continue
             req = urllib.request.Request(URL.format(lst, mon), headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=60) as r:
-                open(path, "w", encoding="utf-8").write(r.read().decode("utf-8", "replace"))
+                blob = r.read().decode("utf-8", "replace")
+            with open(path, "w", encoding="utf-8") as out:
+                out.write(blob)
             print("fetched", lst, mon, file=sys.stderr)
 
 
 def split_parts(msg):
-    """**3 つに分ける** —— body（読み手の画面に出る本文）/ attached（添付として届いたもの）/
+    r"""**3 つに分ける** —— body（読み手の画面に出る本文）/ attached（添付として届いたもの）/
     prose（その人が新しく書いた散文）。
 
     **⚠ 2026-09-17 の訂正。** 初版は `delivered` を「受け手の inbox に届いた本文全体」と
@@ -77,17 +116,32 @@ def split_parts(msg):
 
     `delivered` は body+attached の合計として残す（アーカイブを読む人が出会う量であり、
     それも真の問いに答える）が、**どちらの数かを呼び分ける。**
+
+    >>> split_parts('From: Example\n\nActual message words.\n-- \nLong signature words.')
+    (7, 'Actual message words.', 7, 0)
+    >>> split_parts('From: Example\n\n-------------- next part --------------\nAttachment only words.')
+    (7, '', 0, 7)
+    >>> split_parts('From: Example\n\nOrdinary message words.')
+    (3, 'Ordinary message words.', 3, 0)
+    >>> split_parts('From: Example\n\nText with -- inside remains.')[1]
+    'Text with -- inside remains.'
+    >>> split_parts('From: author\n\nOwn five words are here.\n  > quoted words')[1]
+    'Own five words are here.'
+    >>> split_parts('From: author\n\nOwn five words are here.\n-- \nSignature words')[1]
+    'Own five words are here.'
+    >>> split_parts('From: author\n\n-------------- next part --------------\nAttachment')[1:]
+    ('', 0, 5)
     """
     body = msg.split("\n\n", 1)[1] if "\n\n" in msg else ""
     delivered = len(body.split())
     cut = body.find("-------------- next part")
-    head = body[:cut] if cut > 0 else body
+    head = body[:cut] if cut >= 0 else body
     kept = []
     for line in head.split("\n"):
         s = line.rstrip()
-        if s.startswith(">"):
+        if s.lstrip().startswith(">"):
             continue
-        if s.startswith("-- ") or s.startswith("_______"):
+        if line.startswith("-- ") or s == "--" or s.startswith("_______"):
             break
         if s.strip().startswith("----- "):
             break
@@ -106,44 +160,105 @@ def measure(months):
     for lst in LISTS:
         for mon in months:
             path = os.path.join(CACHE, f"{lst}-{mon}.txt")
-            if not os.path.exists(path):
-                continue
-            blob = open(path, encoding="utf-8", errors="replace").read()
-            for msg in [("From " + m) for m in re.split(r"\nFrom ", blob)]:
-                frm = re.search(r"^From: ([^\n]+)", msg, re.M)
+            with open(path, encoding="utf-8", errors="replace") as source:
+                blob = source.read()
+            if not blob.startswith("From "):
+                raise ValueError(f"{path}: mbox メッセージを読めない（空・不正な取得物）")
+            messages = 0
+            for msg in re.split(r"(?m)^From ", blob)[1:]:
+                frm = re.search(r"^From:[ \t]*([^\n]*(?:\n[ \t]+[^\n]*)*)", msg.split("\n\n", 1)[0], re.M | re.I)
                 if not frm:
                     continue
+                messages += 1
+                mailbox = sender_mailbox(frm.group(1))
                 delivered, prose, inbox, attached = split_parts(msg)
                 if len(prose.split()) < 5 and delivered < 20:
                     continue
-                sents = [x for x in re.split(r"(?<=[.!?])\s+", prose) if len(x.split()) > 2]
+                # 分子に数えた短い文も分母へ含める。全て短文なら 0 語/文、混在なら過大値になるのを防ぐ。
+                sents = [x for x in re.split(r"(?<=[.!?])\s+", prose) if x.split()]
                 paras = [p for p in re.split(r"\n\s*\n", prose) if p.strip()]
                 words = len(prose.split())
                 rows.append(dict(
-                    list=lst, frm=frm.group(1), delivered=delivered, inbox=inbox,
+                    list=lst, frm=frm.group(1), mailbox=mailbox, delivered=delivered, inbox=inbox,
                     attached=attached, prose=words,
                     date=(re.search(r"^Date: ([^\n]+)", msg, re.M).group(1)
                           if re.search(r"^Date: ([^\n]+)", msg, re.M) else ""),
                     wps=(words / len(sents) if sents else 0),
                     wpp=(words / len(paras) if paras else 0),
-                    ours=bool(OURS.search(frm.group(1)))))
+                    ours=mailbox in OUR_MAILBOXES))
+            if not messages:
+                raise ValueError(f"{path}: 差出人を持つ mbox メッセージがない")
     return rows
+
+
+def density_selftest():
+    """一時 mbox を measure へ渡し、短い文を分母だけから落とさないことを確認する。"""
+    import tempfile
+    from pathlib import Path
+    global CACHE
+    cases = (
+        ("one-word", "No. No. No. No. No.", 1.0),
+        ("two-words", "Not yet. Not now. Not again.", 2.0),
+        ("mixed", "No. We cannot approve this proposal.", 3.0),
+        ("ordinary", "We cannot approve this proposal.", 5.0),
+        ("questions", "Why? Not yet! Please explain this choice.", 7 / 3),
+        ("paragraphs", "No. No.\n\nWe cannot approve this proposal.", 7 / 3),
+    )
+    errors, previous = [], CACHE
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            CACHE = td
+            for label, prose, want in cases:
+                msg = ("From sender at example.invalid  Mon Nov 30 00:00:00 2026\n"
+                       "From: sender at example.invalid (Sender)\n"
+                       "Date: Mon, 30 Nov 2026 00:00:00 +0000\nSubject: Density control\n\n"
+                       + prose + "\n")
+                for lst in LISTS:
+                    (Path(td) / f"{lst}-2026-November.txt").write_text(msg, encoding="utf-8")
+                rows = measure(("2026-November",))
+                if len(rows) != len(LISTS) or any(abs(row["wps"] - want) > 1e-12 for row in rows):
+                    errors.append(f"{label}: {[row['wps'] for row in rows]} != {want}")
+    finally:
+        CACHE = previous
+    for error in errors:
+        print(error, file=sys.stderr)
+    print(f"density self-test: {len(cases) - len(errors)} passed / {len(cases)}")
+    return 1 if errors else 0
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true")
+    ap.add_argument("--self-test-density", action="store_true")
     ap.add_argument("--months", default=",".join(DEFAULT_MONTHS))
+    ap.add_argument("--self-test", action="store_true", help="差出人の合成対照だけを実行する（取得しない）")
     args = ap.parse_args()
+    if args.self_test:
+        import doctest
+        result = doctest.testmod()
+        print(f"self-test: {result.attempted - result.failed} passed")
+        return 1 if result.failed else 0
+    if args.self_test_density:
+        return density_selftest()
     months = tuple(m.strip() for m in args.months.split(",") if m.strip())
-    if args.fetch:
-        fetch(months)
-    rows = measure(months)
+    if not months or len(set(months)) != len(months):
+        print("STOP: --months には重複しない月を1つ以上指定する", file=sys.stderr)
+        return 1
+    try:
+        if args.fetch:
+            fetch(months)
+        rows = measure(months)
+    except (OSError, ValueError) as exc:
+        print(f"STOP: 指定した全リスト・月の入力を読めない: {exc}", file=sys.stderr)
+        return 1
     if not rows:
-        print("no messages measured — run with --fetch", file=sys.stderr)
+        print("STOP: 指定窓に測定対象のメッセージがない", file=sys.stderr)
         return 1
     ours = [r for r in rows if r["ours"]]
     oth = [r for r in rows if not r["ours"]]
+    if not ours or not oth:
+        print(f"STOP: 比較する両母集団が必要 (ours {len(ours)} / others {len(oth)})", file=sys.stderr)
+        return 1
     med = lambda pop, k: statistics.median([r[k] for r in pop])
     pct = lambda v, k: 100 * sum(1 for x in sorted(r[k] for r in oth) if x < v) / len(oth)
     print(f"window: {', '.join(months)}   messages: {len(rows)} "
@@ -161,14 +276,16 @@ def main():
     tot = collections.Counter()
     cnt = collections.Counter()
     for r in rows:
-        key = "OURS" if r["ours"] else re.sub(r"\s*\(.*", "", r["frm"])
+        key = "OURS" if r["ours"] else r["mailbox"]
         tot[key] += r["prose"]
         cnt[key] += 1
     rank = sorted(tot.items(), key=lambda x: -x[1])
     ourrank = [i for i, (k, _) in enumerate(rank, 1) if k == "OURS"]
+    total_words = sum(tot.values())
+    prose_share = f"{100 * tot['OURS'] / total_words:.1f}%" if total_words else "n/a (no prose words)"
     print(f"\ntotal prose words per participant — our rank: "
-          f"{ourrank[0] if ourrank else 'n/a'} of {len(rank)}   "
-          f"share of all prose words: {100*tot['OURS']/sum(tot.values()):.1f}%   "
+          f"{ourrank[0] if ourrank and total_words else 'n/a'} of {len(rank)}   "
+          f"share of all prose words: {prose_share}   "
           f"share of all messages: {100*cnt['OURS']/sum(cnt.values()):.1f}%")
     for i, (k, v) in enumerate(rank[:8], 1):
         print(f"  {i:>2} {k[:34]:36}{cnt[k]:>4} msgs{v:>8} words")

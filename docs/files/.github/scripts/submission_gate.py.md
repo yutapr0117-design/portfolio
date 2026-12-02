@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/submission_gate.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-23
+last-updated: 2026-12-01
 canonical-ref: LICENSES/REVISION-PROTOCOL.md (§3.6 の 6b・6c) / LICENSES/FROZEN.md (POSTED-VERSION marker) / .github/scripts/prepare_version_freeze.py (gate_6b・gate_6c)
 ---
 
@@ -17,17 +17,25 @@ canonical-ref: LICENSES/REVISION-PROTOCOL.md (§3.6 の 6b・6c) / LICENSES/FROZ
 
 ## How (usage)
 
+引数全体が `ACD-N.M` の版 1 個であることを、origin や投稿条件を見る前に検証する。不明なオプション、余分な値、不完全な版番号を捨てて別の版の結果へ変換せず、終了 2 と使い方を返す。
+
 ```sh
 python3 .github/scripts/submission_gate.py ACD-1.4
 ```
 
 ## Constraints
 
+添付の `Canonical text` 欄は1行だけとし、先頭の code span が提出版の `LICENSES/ACD-N.M.txt` を完全な path で名指す。後ろの URL や再現コマンドに正しい版があっても、先頭の別版・接尾辞付きの別ファイル・重複する欄を補わない。同じ判定を Check 472p でも使い、実測の行数・語数・SHA-256とともに照合する。10個の一時ファイル対照は正常な欄、重複・別版・接尾辞・値の誤りを確認する。
+
 届いたことは公開アーカイブで確かめてから marker を書く (送信控えでなく・ゲート 10)。投稿の文はオーナーが書く (B14)。30 日は助言 (Chestek 氏 2026-01-23) であって規則ではない。
+
+拒否の道では、stub が通常の file として存在し `rounds/` の在庫表にも載ること、拒否と決定の日が判定日より未来でないこと、拒否以後の有効な `STAGE-6B-DECISION proceed` がちょうど 1 つあることを確かめる。複数の決定から最初の `proceed` だけを拾わない。確定前の `gate_6b` も同じ `rejection_problems` を使う。
 
 ## Change impact
 
 marker の形を変えたら `POSTED` / `REJECTED` の正規表現と Check 453c を同じ commit で直す。
+
+`frozen_text_problems` の全文検証は、読み合わせ資料の `previous.txt` を準備する道具からも使う。提出用の本文と同じく、一意の完了した FREEZE-DATA 表・その表の一意の行と実物の bytes を照らしてから比較元を渡す。二重の表や未閉じの追記を無視して先頭の表だけを採用しない。正常・二重表・未閉じ表・重複行・説明だけの pin・本文変更を doctest で対照する。
 
 ## Audience-specific notes
 

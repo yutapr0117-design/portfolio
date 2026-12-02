@@ -19,8 +19,8 @@
 **どちらが正しいかは決められない ——記録された方法が無いからである。**
 **決められるのは「この結論は、方法を書いた指標では支持されない」ということだけ。**
 
-**CI には入れない（意図的）。** 比較対象の本文取得に外部 fetch が要る。
-`verify_dossier_quotations.py` と同じ扱いで、**手で回す道具であって Check ではない。**
+**比較対象の外部取得は CI で行わない。** Check 489 では既存の起動確認と、外部取得を要しない
+長文差分の自己対照と、合成応答を使う取得元の識別子の対照を行う。比較の原文を取得して行う再測定とは区別する。
 
 定義（**この 3 つが、記録が欠いていたもの**）:
   * 文の切れ目 = `[.;:]` の後に空白を挟んで大文字・引用符・開き括弧・`数字.数字`・`数字. ` が来る位置。
@@ -44,14 +44,13 @@
 環境変数 `CLARITY_CACHE`（既定 /tmp/lic）に比較対象の本文を置く。
 """
 import argparse
+from collections import Counter
 import os
 import pathlib
 import re
 import statistics
 import sys
 import urllib.request
-
-from measure_quote_drift import _current_draft_version
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
@@ -79,6 +78,8 @@ def sentences(text):
 
 def row(name, text):
     ss = sentences(text)
+    if not ss:
+        raise ValueError(f"{name}: 測定できる文が無い")
     wl = [len(s.split()) for s in ss]
     lg = [s for s in ss if len(s.split()) > 45]
     enum = [s for s in lg if s.count(",") >= 3]
@@ -90,9 +91,27 @@ def row(name, text):
 
 def body(text, start="1. DEFINITIONS", end="END OF TERMS"):
     """ACD の本文（条項部分）だけを取る。前文と末尾の注記は条文ではない。"""
-    if start in text and end in text:
-        return text[text.index(start):text.index(end)]
-    return text
+    starts = list(re.finditer(r"^" + re.escape(start) + r"[^\S\n]*$", text, re.M))
+    ends = list(re.finditer(r"^" + re.escape(end) + r"[^\S\n]*$", text, re.M))
+    if len(starts) != 1 or len(ends) != 1 or starts[0].start() >= ends[0].start():
+        raise ValueError("ACD の条項の開始・終了行を一意に確定できない")
+    return text[starts[0].start():ends[0].start()]
+
+
+def versions(here):
+    """比較する草案を一意に選び、直前版は実在する確定本文から導く。"""
+    lic = pathlib.Path(here, "LICENSES")
+    drafts = [m[1] for p in lic.glob("ACD-*-DRAFT.txt")
+              if (m := re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT.txt", p.name))
+              and "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
+    fixed = sorted((m[1] for p in lic.glob("ACD-*.txt")
+                    if (m := re.fullmatch(r"ACD-(\d+\.\d+).txt", p.name))), key=lambda v: tuple(map(int, v.split('.'))))
+    if len(drafts) != 1 or not fixed:
+        raise ValueError(f"作業中の草案または確定本文が定まらない: drafts={drafts}, fixed={fixed}")
+    previous = [v for v in fixed if tuple(map(int, v.split('.'))) < tuple(map(int, drafts[0].split('.')))]
+    if not previous:
+        raise ValueError("草案より前の確定本文が無い")
+    return drafts[0], previous[-1], fixed
 
 
 def fetch_peers():
@@ -105,16 +124,104 @@ def fetch_peers():
         req = urllib.request.Request(SPDX.format(lid), headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.load(r)
+        # 要求した URL だけでは応答の帰属を確かめたことにならない。
+        # 別 ID の本文を正しい名前のキャッシュへ保存すると、後の比較も誤った名前で続く。
+        if not isinstance(data, dict) or data.get("licenseId") != lid:
+            found = data.get("licenseId") if isinstance(data, dict) else None
+            raise ValueError(f"{lid}: SPDX response identifies {found!r}, not the requested licence")
+        if not isinstance(data, dict) or not isinstance(data.get("licenseText"), str) or not data["licenseText"].strip():
+            raise ValueError(f"{lid}: SPDX 応答に本文が無い")
         with open(path, "w", encoding="utf-8") as fh:
-            fh.write(data.get("licenseText", ""))
+            fh.write(data["licenseText"])
         print("fetched", lid, file=sys.stderr)
+
+
+def long_sentence_changes(before, after):
+    r"""長文の出現回数を保った差分。文の対応付けや、閾値を跨いだことの判定ではない。
+
+    >>> long = " ".join(["word"] * 46) + "."
+    >>> long_sentence_changes(long + "\n\n" + long, long) == ([(long, 1)], [])
+    True
+    >>> long_sentence_changes(long, long + "\n\n" + long) == ([], [(long, 1)])
+    True
+    >>> long_sentence_changes(long, long)
+    ([], [])
+    >>> long_sentence_changes("A short sentence.", "Another short sentence.")
+    ([], [])
+    >>> revised = long.replace("word", "term", 1)
+    >>> gone, added = long_sentence_changes(long, revised)
+    >>> gone == [(long, 1)] and added == [(revised, 1)]
+    True
+    >>> a, b = " ".join(["alpha"] * 46), " ".join(["beta"] * 46)
+    >>> long_sentence_changes(b + "\n\n" + a, "")[0] == [(a, 1), (b, 1)]
+    True
+    """
+    a = Counter(s for s in sentences(before) if len(s.split()) > 45)
+    b = Counter(s for s in sentences(after) if len(s.split()) > 45)
+    key = lambda item: (-len(item[0].split()), item[0])
+    return sorted((a - b).items(), key=key), sorted((b - a).items(), key=key)
+
+
+def source_selftest():
+    """実 --fetch の入出力で、別名の本文が比較表とキャッシュへ入らないことを確かめる。"""
+    import contextlib
+    import io
+    import json
+    import tempfile
+    from unittest.mock import patch
+    cases = (("correct", "correct"), ("different licence", "MIT"), ("missing ID", "missing"),
+             ("null ID", None), ("numeric ID", 2), ("empty ID", ""), ("list ID", ["Apache-2.0"]),
+             ("second wrong", "second"), ("cached", "cached"))
+    failures = []
+    for label, value in cases:
+        with tempfile.TemporaryDirectory() as directory:
+            cache = pathlib.Path(directory)
+            expected = {lid: f"The comparison text for {lid} contains this distinct sentence." for lid in PEERS}
+            if value == "cached":
+                for lid, text in expected.items():
+                    (cache / (lid + ".txt")).write_text(text, encoding="utf-8")
+            calls = []
+
+            def fetch(request, **_kwargs):
+                lid = next(lid for lid in PEERS if request.full_url == SPDX.format(lid))
+                calls.append(lid)
+                data = {"licenseId": lid, "licenseText": expected[lid]}
+                bad_lid = PEERS[1] if value == "second" else PEERS[0]
+                if lid == bad_lid and value not in ("correct", "cached"):
+                    if value == "missing":
+                        del data["licenseId"]
+                    else:
+                        data["licenseId"] = "MIT" if value == "second" else value
+                return io.BytesIO(json.dumps(data).encode("utf-8"))
+
+            out, err, code = io.StringIO(), io.StringIO(), 0
+            with (patch.dict(globals(), CACHE=directory), patch.object(urllib.request, "urlopen", fetch),
+                  patch.object(sys, "argv", [__file__, "--fetch"]),
+                  contextlib.redirect_stdout(out), contextlib.redirect_stderr(err)):
+                try:
+                    main()
+                except SystemExit as exc:
+                    code = exc.code
+            table = "licence" in out.getvalue() and "sents" in out.getvalue()
+            if value in ("correct", "cached"):
+                good = code == 0 and table and all((cache / (lid + ".txt")).read_text(encoding="utf-8") == text
+                                                   for lid, text in expected.items())
+                if value == "cached":
+                    good = good and not calls
+            else:
+                bad_lid = PEERS[1] if value == "second" else PEERS[0]
+                good = code == 2 and not table and not (cache / (bad_lid + ".txt")).exists()
+            if not good:
+                failures.append(label)
+    print(f"SPDX identity controls: {len(cases) - len(failures)}/{len(cases)} passed")
+    if failures:
+        print(failures, file=sys.stderr)
+    return 1 if failures else 0
 
 
 def diff(here):
     """作業中の草案と直前の確定版の差 (--diff)。返り値は表示した行の数 (テスト用)。"""
-    _v = _current_draft_version()
-    major, minor = _v.split(".")
-    prev = f"{major}.{int(minor) - 1}"
+    _v, prev, _fixed = versions(here)
     texts = {}
     for name, path in ((f"ACD-{prev}", f"LICENSES/ACD-{prev}.txt"), (f"ACD-{_v} draft", f"LICENSES/ACD-{_v}-DRAFT.txt")):
         with open(os.path.join(here, path), encoding="utf-8") as fh:
@@ -127,36 +234,50 @@ def diff(here):
     for r, w in ((ra, wa), (rb, wb)):
         print(f"{r[0]:16}{w:>7}{r[1]:>7}{r[2]:>7}{r[5]:>7}{r[7]:>7}")
     print(f"{'diff':16}{wb - wa:>+7}{rb[1] - ra[1]:>+7}{round(rb[2] - ra[2], 1):>+7}{round(rb[5] - ra[5], 1):>+7}{round(rb[7] - ra[7], 1):>+7}")
-    long_a = {s for s in sentences(a) if len(s.split()) > 45}
-    long_b = {s for s in sentences(b) if len(s.split()) > 45}
+    removed, added = long_sentence_changes(a, b)
     shown = 3
-    for label, only in (("45 語超になった文 (草案にだけ在る)", long_b - long_a), ("45 語超でなくなった文 (確定版にだけ在る)", long_a - long_b)):
-        print(f"\n{label}: {len(only)}")
-        for s in sorted(only, key=lambda x: -len(x.split())):
-            print(f"  [{len(s.split())}] {' '.join(s.split()[:14])} …")
+    print("長文の出現回数の差。変更前後の文を対応付けた結果ではなく、閾値を跨いだかは判定しない")
+    for label, only in (("追加された 45 語超の文", added), ("削除された 45 語超の文", removed)):
+        print(f"\n{label}: {sum(count for _, count in only)}")
+        for s, count in only:
+            print(f"  [{len(s.split())} words × {count}] {' '.join(s.split()[:14])} …")
             shown += 1
     return shown
 
 
-def main():
+def run():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true",
                     help="比較対象の本文を SPDX から取得してキャッシュする")
     ap.add_argument("--diff", action="store_true",
                     help="作業中の草案と直前の確定版の差だけを出す (外部 fetch なし)")
+    ap.add_argument("--self-test", action="store_true", help="長文差分の対照だけを外部取得なしで実行する")
+    ap.add_argument("--self-test-source", action="store_true", help="取得応答の識別子の対照だけを外部取得なしで実行する")
     args = ap.parse_args()
+    if args.self_test_source:
+        if args.fetch or args.diff:
+            ap.error("--self-test-source cannot be combined with --fetch or --diff")
+        raise SystemExit(source_selftest())
+    if args.self_test:
+        import doctest
+        result = doctest.testmod()
+        print(f"clarity delta self-test: {result.attempted - result.failed} / {result.attempted}")
+        if result.failed or not result.attempted:
+            raise SystemExit(1)
+        return
     if args.diff:
         diff(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-        return
+        return 0
     if args.fetch:
-        fetch_peers()
+        try:
+            fetch_peers()
+        except ValueError as exc:
+            ap.error(str(exc))
     here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     rows = []
     # 投稿した 1.0、最新の凍結版、作業中の草案を測る。出す版は申請の日に確定する最新版なので、版を決め打ちすると
     # 確定した日に出す版の行が消える (2026-11-07: 1.1 を名指していたので、1.4 確定後の表に 1.4 が出なかった)。
-    _v = _current_draft_version()
-    _fixed = sorted((p.name[4:-4] for p in pathlib.Path(here, "LICENSES").glob("ACD-[0-9].[0-9]*.txt")
-                     if not p.name.endswith("-DRAFT.txt")), key=lambda v: tuple(map(int, v.split("."))))
+    _v, _prev, _fixed = versions(here)
     for name, path in [(f"ACD-{v}", f"LICENSES/ACD-{v}.txt") for v in dict.fromkeys((_fixed[0], _fixed[-1]))] + [
             (f"ACD-{_v} draft", f"LICENSES/ACD-{_v}-DRAFT.txt")]:
         with open(os.path.join(here, path), encoding="utf-8") as fh:
@@ -169,14 +290,22 @@ def main():
             continue
         with open(path, encoding="utf-8") as fh:
             rows.append(row(lid, fh.read()))
+    if missing:
+        raise ValueError(f"比較対象の本文が無い: {missing}。--fetch で取得してから比較する")
     hdr = ("licence", "sents", "mean", "median", "max", "45+%", "enum%", "sub2%")
     print(f"{hdr[0]:16}{hdr[1]:>6}{hdr[2]:>7}{hdr[3]:>8}{hdr[4]:>6}{hdr[5]:>7}{hdr[6]:>7}{hdr[7]:>7}")
     for r in rows:
         print(f"{r[0]:16}{r[1]:>6}{r[2]:>7}{r[3]:>8}{r[4]:>6}{r[5]:>7}{r[6]:>7}{r[7]:>7}")
-    if missing:
-        print(f"\nWARNING: comparison texts are not available: {missing}. Run with --fetch. "
-              "A table with texts missing is not a comparison.", file=sys.stderr)
+    return 0
+
+
+def main():
+    try:
+        return run()
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: 明晰さの比較を完了できない: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

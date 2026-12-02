@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/prepare_version_freeze.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-07
+last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定の手順) / LICENSES/SUBMISSION-MATERIALS.md (§0 申請の日の手順) / LICENSES/ACD-1.4-CHANGELIST.md (記述子の下書き)
 ---
 
@@ -22,6 +22,8 @@ python3 .github/scripts/prepare_version_freeze.py --date 2026-11-13
 ```
 
 走ったあと新しい file を明示パスで `git add` し、consistency の RED を順に直す。RED がそのまま残りの作業の一覧である。
+
+修正箇所を導く consistency は、終了コードと最後の集計の両方で完了を確かめる。確定直後に予定された RED は扱うが、途中終了や空の出力を「直す箇所なし」と扱わない。Check 504b が、完了した成功・予定された RED・途中終了などの合成対照を実行する。
 
 道具は、機械で決まるものも片付ける。凍結件数と検証コマンドの期待値（REVIEWERS / errata / AS-OF の「Text frozen」の行）、入口の「ドシエ全体は N 語・本文の M 倍」とその測定日（Check 472m が 10% の幅で照合する。確定で増える file で約 1 万語増える）、質問票の基準の版と *the 1.4 draft* の語、「いまの作業場」の行（Check 468k / 468t が名指す）、digest、`STATUS.md`、予算表である。2026-11-07 の予行で残った RED は次の 2 種だった。
 
@@ -52,13 +54,33 @@ python3 .github/scripts/prepare_version_freeze.py --report 1.4
 ## Constraints
 
 段6bの待期は草案冒頭の投稿記録のうち最新の日から数える。記録の順序では選ばない。最新の記録の節だけからURLや拒否記録を読み、別の投稿の証拠を借りない。日付が欠ける・実在しない記録や、同じ最新の日に根拠の節が複数ある状態は止める。10個の合成対照をCheck 453cが実行する。
+`errata_closures` は `_lib_errata_closure.closure_matches` で定型の否定を除いた印を順に読み、最初に残った印の版へ数える。複数版の肯定印を持つ E24 のような行の既存の割当ては保つ。否定印だけの行は未閉鎖に残す。この集計を使う凍結説明・Check 498(j)・同期・未閉鎖一覧にも同じ判定が届く。自己検査による資料の生成・数値同期は一時ディレクトリだけで行う。
+
+- `--date` は実在する `YYYY-MM-DD` に限り、暦にない日付はファイルを書き始める前に拒否する。
+- `REUSE.toml` の THE APPLIED VERSION は修正経緯の記録で、適用する版を上げてもその過去の版を置換しない。
+  `statusAtFixing` は新版の確定日を使い、旧版の承認・登録・法的レビューを新版の事実として引き継がない。
+  外部の状態は新版ごとに確認する。`python3 -m doctest .github/scripts/prepare_version_freeze.py` で日付と歴史記録の対照を実行できる。
+`errata_closures(only=...)` の総件数・閉鎖・未解決・節ごとの数は、すべて同じ指定集合から導く。凍結済みの説明を当時の集合で同期するとき、全時点の総件数を混ぜない。
+
+- `--date` は実在する暦日の `YYYY-MM-DD` だけを受け取り、入力が違えば repository の読取りや最初の書込みより前に終了コード2で止まる。非閏年の2月29日、存在しない月日、基本形式や週日形式も受け付けない。有効な日付がUTCの今日より先の場合の既存NOTEは維持する。
+
+outOfScope の1.5への条番号移行は `_lib_freeze_scope` が what の内容で対応させる。4種類を一度ずつ持つことを確認し、配列の並べ替えで指す条を変えない。
+
+段6cの今月cache欠落を免除する404観測は、新しい成功観測より前へ遡って採用しない。取得成功のhashを記録済みなら、古い404が3日以内でもcacheへ反映してcensusを回し直す。後続の取得失敗だけでは、それ以前の有効期間内の404観測を書き換えない。
+
+cacheの判定日は、明示 `today` が無ければ取得側 `fetch_osi_watch.JST` と同じJST。mtimeから取得日への変換もJSTで行い、日別 `summary.json` の最新観測を実行環境の日付で取り落とさない。明示 `today` の値は保持する。月初3日の猶予・3日以内の窓・新しい成功の優先は変えない。これは内部の取得記録の基準であり、サーバーの月境界をJSTと保証するものではない。Check 498(h2) の20時計条件が照合する。
 
 - **判断はしない。** 文を読む書き換え（Check 444m）と、`measure_descriptor_carryover.py` が出す条の読み直しは人が行う。
+- 新版は既存の凍結版より新しく、本文・記述子・XML・次版の草案・変更一覧・mirror の出力先が未使用である必要がある。実ファイルが消えていても FREEZE-DATA に固定済みの出力は拒否する。既存の出力、ディレクトリ、壊れた symlink も上書きしない。
+- FREEZE-DATA は閉じた表が1つで、空でなく、行の形式・パスの一意性・既存ファイルの全文 SHA が一致する必要がある。新版の pin は確認した表の中へ追記する。
+- 書込み前に未解決事項の節、変更記録、記述子の変換、適用版の履歴、更新対象のテキストと mirror の雛形を読む。入力不足で途中の凍結物を残さないための事前検証であり、書込み開始後の I/O エラーや子プロセスの失敗からの全体ロールバックは行わない。
 - **作業ツリーを書き換える。** LICENSE と llms 系は版を置換し、版を述べる行の適用の日付も直す（Check 444l が照合する）。過去の経緯を述べる文まで変わることがある。commit の前に差分を読み、`ACD-1.1-CHANGELIST.md` §0.13「改名は一括置換しない」に従って直す。
 - AIO 層の編集は `aio-guardian` を通し、`update_aio_digests.py` を回す。
 - 凍結本文の 1 行目と状態の文は §0.13 の型に従う。Check 490 が照合する。生成するヘッダの条番号はその確定版を指す。1.5 のように番号を組み替えた版でも、前版と同じ条番号体系だとは宣言しない。
 
 `rehearse_version_freeze.py` が週次でこの道具を確定まで回す。残る RED の一覧を変えたら、同じ file の `EXPECTED` も合わせる。
+
+拒否の道の段 6b は `submission_gate.rejection_problems` と共通で、stub の実在と在庫、未来でない拒否日、拒否以後の一意の `proceed` 決定を確かめる。凍結前と凍結済み版の提出前で、根拠の要件を変えない。
 
 ## Change impact
 

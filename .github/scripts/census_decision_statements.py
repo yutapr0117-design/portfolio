@@ -27,15 +27,16 @@
 「ranked.tsv の 1〜N 位」と書けば、次の人が同じ通を引き直せる。
 
 `noreview`: `license-review` の提出 (件名が For Approval / Approval / Submission の
-スレッドの最初の通) のうち、提出者が本文で法的レビューの不在を自分で述べたものを数える。
-`review-rules.md` §1.141 の「少なくとも 23 件」を再現するための面。**語で探すので下限で
-ある**: 不在を別の言い回しで書いた提出、後続の通でだけ述べた提出、件名に提出の語を
-持たない提出は数えない。逆に「弁護士ではない」は起草のレビューの不在を言っていない
-ことがあるので、出力は文ごとに人が読む。2026-11-08 の実測: 提出 200 件のうち 13 件。§1.141 の
-23 件は手で読んだ数で、返信で不在を述べた提出 (Public Software) と、この語の幅の外の言い回しを
-含む。**道具が再現するのは 13 件までで、23 件の再現には手読みが要る。**
+スレッドの最初の通) から、法的レビューの不在を述べた可能性のある文を抽出する。
+作者が「弁護士ではない」「IANAL」と述べたことや、弁護士が起草していないことだけでは、
+他の人によるレビューの不在を導けない。その形を不在の代わりには数えない。
+2026-11-08 の旧パターンは提出200件から13件を拾ったが、作者の職業・起草者の形も含んでいた。
+これは当時の候補数で、レビュー不在の確認済みの下限ではない。現在のパターンで全アーカイブを
+再測定した数ではない。`review-rules.md` §1.141 の手読みの記録は別の測定である。
+不在を別の言い回しで書いた提出、後続の通でだけ述べた提出、件名に提出の語を持たない提出は
+拾わない。語が一致しても引用・否定・時点の文脈を人が確かめる。自動出力は確認済み件数ではない。
 
-**どちらも下限である。** 正規表現なので言い回しが違う文は取りこぼす。差出人の名前は
+**候補は網羅ではない。** 正規表現なので言い回しが違う文は取りこぼす。差出人の名前は
 議事録の出席者と主な審査者から手で選んだ。
 """
 import collections
@@ -113,8 +114,27 @@ FP_LINE = "# census-definition: "
 def definition_fingerprint() -> str:
     """候補の定義 (決める側・会話の切り方・閾値) の指紋。THREAD-CANDIDATES の見出しに書き、定義を変えたのに一覧を作り直して
     いない形を Check 498 (h2) が止める (2026-11-23・6d: 古い一覧を読んで「未読 0」を返す gate は「無いと黙る」と同じ形)。"""
-    src = "\n".join([DECIDERS.pattern, DECIDER_ADDRS.pattern, str(GAP_DAYS), str(CANDIDATE_MIN), str(UNQUOTED_MIN)])
-    return hashlib.sha256(src.encode("utf-8")).hexdigest()[:16]
+    parts = [DECIDERS.pattern, DECIDER_ADDRS.pattern, SPLIT.pattern, str(GAP_DAYS), str(CANDIDATE_MIN), str(UNQUOTED_MIN)]
+    # 2026-12-01 (ec91d6): 定数だけの指紋は、件名の正規化 (strip_subject_history / subject_key / title_key)・通の切り出し
+    # (messages / own_text)・会話の切り方 (conversations / _iso)・候補の選び方 (candidate_rows) の code を変えても動かなかった。
+    # 別の AI の PR 5411 (件名の "was …" の畳み込みを絞る) で候補が 848 → 850 に動いたのに指紋は同じで、Check 498 (h2) は
+    # 黙っていた。関数の AST (docstring と注釈を除く) を指紋に含める —— 動きを変えない注釈の編集では変わらず、
+    # 動きを変える編集では変わる。変えたら `threads --pin` で一覧の見出しを書き直す。
+    # 関数の AST の dump は Python の版で文字列が変わる (3.9 と 3.12 で別の指紋になり、CI の 498 (h2) が赤くなった・12-01)。
+    # 版に依らないよう、docstring と注釈だけの行を除いた source の文字列を hash する。
+    import ast, inspect
+    for fn in (messages, own_text, strip_subject_history, subject_key, title_key, _iso, conversations, candidate_rows):
+        lines = inspect.getsource(fn).splitlines()
+        tree = ast.parse("\n".join(lines))
+        drop = set()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body:
+                first = node.body[0]
+                if isinstance(first, ast.Expr) and isinstance(getattr(first, "value", None), ast.Constant) and isinstance(first.value.value, str):
+                    drop.update(range(first.lineno - 1, first.end_lineno))
+        kept = [ln.rstrip() for i, ln in enumerate(lines) if i not in drop and ln.strip() and not ln.lstrip().startswith("#")]
+        parts.append("\n".join(kept))
+    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
 RULE = re.compile(r"""(
@@ -177,6 +197,36 @@ def _chrono(path):
     return (path.rsplit("-", 2)[0], int(m.group(1)), MONTHS.index(m.group(2))) if m and m.group(2) in MONTHS else (path, 0, 0)
 
 
+def mailbox_messages(text: str, source: str) -> list[tuple[str, str]]:
+    r"""1か月の取得物が mbox として読めなければ、0通へ縮めず停止する。
+
+    >>> mailbox_messages('', 'empty.txt')
+    Traceback (most recent call last):
+        ...
+    ValueError: empty.txt: mbox の開始を読めない（空・不正な取得物）
+    >>> mailbox_messages('<html>fetch failed</html>', 'error.txt')
+    Traceback (most recent call last):
+        ...
+    ValueError: error.txt: mbox の開始を読めない（空・不正な取得物）
+    >>> mailbox_messages('From a at example.invalid  Mon Jan  1 00:00:00 2024\nFrom: a@example.invalid\n\n', 'valid.txt')[0][1]
+    ''
+    >>> mailbox_messages('From a at example.invalid  Mon Jan  1 00:00:00 2024\n', 'truncated.txt')
+    Traceback (most recent call last):
+        ...
+    ValueError: truncated.txt: 1通目のヘッダ/本文境界か From 欄を読めない
+    """
+    marks = [m.start() for m in SPLIT.finditer(text)]
+    if not marks or text[:marks[0]].strip():
+        raise ValueError(f"{source}: mbox の開始を読めない（空・不正な取得物）")
+    out = []
+    for i, (a, b) in enumerate(zip(marks, marks[1:] + [len(text)]), 1):
+        head, separator, body = text[a:b].partition("\n\n")
+        if not separator or not field(head, "From"):
+            raise ValueError(f"{source}: {i}通目のヘッダ/本文境界か From 欄を読めない")
+        out.append((head, body))
+    return out
+
+
 def messages():
     # 写しが無いか空なら止める (2026-11-23・d7 の報告): import して回すと DOSSIER_ARCHIVE_CACHE が無いとき CACHE が cwd 相対の
     #   "archive-cache" になり、黙って 0 通を返した (「該当 0」と読みかけた)。「無いと黙る」gate は RED にする
@@ -185,14 +235,38 @@ def messages():
         raise SystemExit(f"STOP: アーカイブの写しが無いか空 ({CACHE.resolve()})。DOSSIER_ARCHIVE_CACHE=<写しの dir> を付ける")
     for path in paths:
         text = open(path, errors="replace").read()
-        marks = [m.start() for m in SPLIT.finditer(text)] + [len(text)]
-        for a, b in zip(marks, marks[1:]):
-            head, _, body = text[a:b].partition("\n\n")
+        try:
+            parsed = mailbox_messages(text, path)
+        except ValueError as exc:
+            raise SystemExit(f"STOP: アーカイブの写しを完全に読めない: {exc}") from exc
+        for head, body in parsed:
             yield os.path.basename(path), head, body
 
 
 def field(head, name):
-    m = re.search(rf"^{name}: (.*(?:\n[ \t].*)*)", head, re.M)
+    r"""ヘッダ名の大小文字・コロン後の空白・折返しに依らず同じ欄を読む。
+
+    RFC 5322 §§2.2.3 / 3.6 / 4.5 の構文。本文や X-From は From ではない。
+
+    >>> field("from:Bruce Perens\nSubject: Test", "From")
+    'Bruce Perens'
+    >>> field("FROM:\tBruce Perens", "From")
+    'Bruce Perens'
+    >>> field("From:\n Bruce Perens", "From")
+    'Bruce Perens'
+    >>> field("From : Bruce\r\n\tPerens", "From")
+    'Bruce Perens'
+    >>> field("date:Mon, 01 Jan 2024 00:00:00 +0000", "Date")
+    'Mon, 01 Jan 2024 00:00:00 +0000'
+    >>> field("message-id:<one@example.test>", "Message-ID")
+    '<one@example.test>'
+    >>> field("X-From: Other\nSubject: Test\n\nFrom: Bruce Perens", "From")
+    ''
+    >>> field("Subject: First\n continuation\nDate: Later", "Subject")
+    'First continuation'
+    """
+    header = head.replace("\r\n", "\n").split("\n\n", 1)[0]
+    m = re.search(rf"^{re.escape(name)}[ \t]*:[ \t]*(.*(?:\n[ \t].*)*)", header, re.M | re.I | re.ASCII)
     return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
 
 
@@ -208,10 +282,38 @@ def own_text(body):
     return "\n".join(kept)
 
 
+def strip_subject_history(subject):
+    """明示された旧件名の印だけを外し、普通の英文の was を切らない。
+
+    >>> strip_subject_history('Why the licence was approved')
+    'Why the licence was approved'
+    >>> strip_subject_history('Was the licence approved?')
+    'Was the licence approved?'
+    >>> strip_subject_history('New subject (was Old subject)')
+    'New subject'
+    >>> strip_subject_history('New subject WAS: Old subject')
+    'New subject'
+    >>> strip_subject_history('New subject [Was: Old subject]')
+    'New subject'
+    >>> strip_subject_history('OSI mark. was[Re: Backlog assistance?]')
+    'OSI mark. was[Re: Backlog assistance?]'
+    >>> strip_subject_history('MS-PL/GPL compatibility, was Re: For Approval: Microsoft Permissive License')
+    'MS-PL/GPL compatibility'
+    >>> strip_subject_history('was about Server-Side license but is about copyleft')
+    'was about Server-Side license but is about copyleft'
+
+    2026-12-01 (ec91d6・別の AI の PR 5411 を直して採る): 元の PR は「(was …」「[was …」「was: …」だけを旧件名の印と
+    読んだが、2007-08-21 の "MS-PL/GPL compatibility, was Re: For Approval: …" のように「, was Re:」で件名を替える通が
+    アーカイブに在り、PR のままだと旧い一覧で 1 本だった会話が 2 本に割れて「未読」が 1 増えた。コンマの後の
+    "was Re:" / "was Fwd:" も印として外す。文頭の "was about …" は英文なので切らない (旧 regex はこれを空にして会話を落としていた)。
+    """
+    return re.sub(r"\s*(?:[\[(]\s*was\b|\bwas\s*:|,\s*was\s+(?:re|fwd?|aw)\s*:).*$", "", subject, flags=re.I).strip()
+
+
 def subject_key(subject):
     s = re.sub(r"=\?[^?]+\?[qQbB]\?[^?]*\?=", " ", subject)
     s = re.sub(r"^((\[[^\]]*\]|Re:|RE:|Fwd:|FW:|Aw:|AW:)\s*)+", "", s)
-    s = re.sub(r"\s*[\[(]?(was|Was|WAS)[: ].*$", "", s)
+    s = strip_subject_history(s)
     s = re.sub(r"^((\[[^\]]*\]|Re:|RE:)\s*)+", "", s).strip()
     return s
 
@@ -230,7 +332,8 @@ def rules(out):
         flat = re.sub(r"\s+", " ", own_text(body))
         for sentence in re.split(r"(?<=[.?!])\s+(?=[A-Z\"'(*])", flat):
             if 25 < len(sentence) < 420 and RULE.search(sentence):
-                key = re.sub(r"\W+", "", sentence.lower())[:90]
+                # 末尾の条件・否定や条番号の句読点も規則文の一部。先頭90字だけで同じ文にしない。
+                key = " ".join(sentence.split()).casefold()
                 if key not in seen:
                     seen.add(key)
                     found.append({"date": when, "from": sender, "subject": subject_key(field(head, "Subject")),
@@ -247,7 +350,14 @@ def grams(text, n=8):
 
 
 def title_key(subject):
-    return re.sub(r"[^a-z0-9]+", " ", subject_key(subject).lower()).strip()[:90]
+    """同じ先頭90字を持つ別件名も、完全な正規化鍵で区別する。
+
+    >>> title_key('x' * 90 + ' Alpha') == title_key('x' * 90 + ' Beta')
+    False
+    >>> title_key('Re: [License-review] Full subject') == title_key('Full subject')
+    True
+    """
+    return re.sub(r"[^a-z0-9]+", " ", subject_key(subject).lower()).strip()
 
 
 CANDIDATES = REPO / "LICENSES" / "THREAD-CANDIDATES.txt"
@@ -316,12 +426,30 @@ NO_REVIEW = re.compile(r"""(
  \bno\ (?:formal\ |professional\ |external\ )?legal\ (?:reviews?|advice|counsel|analys[ie]s)\b
  |\b(?:has|have)(?:\ not|n't)\ (?:yet\ )?been\ (?:any\ |a\ )?(?:formal\ |external\ |professional\ )?legal\ (?:reviews?|analys[ie]s)\b
  |\b(?:has|have)(?:\ not|n't)\ (?:yet\ )?(?:had|undergone|received)\ (?:a\ |any\ )?(?:formal\ |external\ )?legal\ (?:reviews?|analys[ie]s)\b
- |\bnot\ (?:been\ |yet\ been\ )?(?:legally\ )?(?:reviewed|drafted|vetted|checked|written)\ by\ (?:a\ |an\ |any\ )?(?:lawyer|attorney|counsel|legal)
+ |\bnot\ (?:been\ |yet\ been\ )?(?:legally\ )?(?:reviewed|vetted|checked)\ by\ (?:a\ |an\ |any\ )?(?:lawyer|attorney|counsel|legal)
  |\bnot\ (?:been\ |yet\ been\ )?legally\ (?:reviewed|vetted)\b
  |\bwithout\ (?:any\ )?(?:legal|lawyer|attorney)\ (?:review|input|advice|help)\b
- |\bno\ lawyer\b|\bnot\ a\ lawyer\b|\bI\ am\ not\ an?\ (?:lawyer|attorney)\b|\bI'm\ not\ an?\ (?:lawyer|attorney)\b|\bIANAL\b
- |\bdrafted\ by\ (?:a\ )?lawyer\s*[:?]?\s*no\b|\blegal\ review\s*:\s*(?:none|no)\b
+ |\blegal\ review\s*:\s*(?:none|no)\b
 )""", re.I | re.X)
+
+
+def no_review_sentences(text: str) -> list[str]:
+    """レビュー不在の明示を探す。作者の職業や起草者だけから不在を導かない。
+
+    >>> no_review_sentences('I am not a lawyer. This licence has been reviewed by counsel.')
+    []
+    >>> no_review_sentences('IANAL. External legal review was performed.')
+    []
+    >>> no_review_sentences('Drafted by lawyer: no. Reviewed by lawyer: yes.')
+    []
+    >>> no_review_sentences('This licence was not drafted by a lawyer, but counsel reviewed it.')
+    []
+    >>> no_review_sentences('Legal review: none.')
+    ['Legal review: none.']
+    >>> no_review_sentences('This licence has not been reviewed by a lawyer.')
+    ['This licence has not been reviewed by a lawyer.']
+    """
+    return [x for x in re.split(r"(?<=[.?!])\s+", text) if NO_REVIEW.search(x)]
 
 
 def noreview(out):
@@ -330,17 +458,17 @@ def noreview(out):
         if not name.startswith("license-review"):
             continue
         title = subject_key(field(head, "Subject"))
-        key = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()[:90]
+        key = title_key(title)
         if not SUBMISSION.search(title) or key in first:
             continue
         first[key] = True
         flat = re.sub(r"\s+", " ", own_text(body))
-        hits = [x for x in re.split(r"(?<=[.?!])\s+", flat) if NO_REVIEW.search(x)]
+        hits = no_review_sentences(flat)
         if hits:
             found.append({"date": field(head, "Date"), "from": field(head, "From"), "subject": title,
                           "file": name, "sentences": [h[:300] for h in hits[:3]]})
     json.dump(found, open(out, "w"), ensure_ascii=False, indent=0)
-    print(f"submissions (first messages) {len(first)}; stating no legal review in their own words {len(found)} (a floor)")
+    print(f"submissions (first messages) {len(first)}; possible statements of no legal review {len(found)} (candidates; read the context)")
 
 
 GAP_DAYS = 90
@@ -479,7 +607,7 @@ def conversations():
     by_key = collections.defaultdict(list)
     for fname, head, body in messages():
         title = subject_key(field(head, "Subject"))
-        key = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()[:90]
+        key = title_key(title)
         if len(key) < 6:
             continue
         date = field(head, "Date")
@@ -501,6 +629,26 @@ def conversations():
     return convs
 
 
+def message_key(sender, date, body, message_id):
+    """通の重複は Message-ID で除く。無い通は差出人・時刻だけでは同一と決めない。
+
+    >>> message_key('A', 'Mon, 01 Jan 2024 12:00:00 +0000', 'first', '<a@invalid>') == message_key('A', 'Mon, 01 Jan 2024 12:00:00 +0000', 'second', '<b@invalid>')
+    False
+    >>> message_key('A', 'Mon, 01 Jan 2024 12:00:00 +0000', 'body', '<a@invalid>') == message_key('A via another list', 'Mon, 01 Jan 2024 13:00:00 +0100', 'body plus list footer', '<a@invalid>')
+    True
+    >>> message_key('A', 'unknown', 'first', '') == message_key('A', 'unknown', 'second', '')
+    False
+    >>> message_key('A', 'Mon, 01 Jan 2024 12:00:00 +0000', 'same body', '') == message_key('A', 'Mon, 01 Jan 2024 13:00:00 +0100', 'same body', '')
+    True
+    >>> message_key('A', 'unknown', 'body', '(archive copy) <a@invalid>') == message_key('A', 'unknown', 'body', '<a@invalid>')
+    True
+    """
+    mids = re.findall(r"<[^<>\s@]+@[^<>\s@]+>", message_id)
+    if len(mids) == 1:
+        return ("message-id", mids[0])
+    return ("content", sender, _when(date) or date, " ".join(body.split()))
+
+
 def threads(out):
     listed = subprocess.check_output(["git", "-C", str(REPO), "ls-files", "LICENSES"], text=True).split()
     seen_in_dossier = set()
@@ -518,9 +666,10 @@ def threads(out):
         for start, _end, g in cs:
             seen, n, words, hits, topic, unquoted = set(), 0, 0, 0, 0, []
             for _t, date, sender, title, body, fname, msgid in g:
-                if (sender, date) in seen:
+                identity = message_key(sender, date, body, msgid)
+                if identity in seen:
                     continue
-                seen.add((sender, date))
+                seen.add(identity)
                 n += 1
                 text = own_text(body)
                 own_hits = sum(1 for gm in grams(text) if gm in seen_in_dossier)
@@ -550,25 +699,24 @@ def threads(out):
                 rows.append(row)
             elif n >= 3 and topic >= TOPIC_MIN:
                 topical.append(row)
-    # 読了は READ-THREADS.txt だけから数える (portfolio-00 と 2026-11-09 に決めた)。行は会話を指す: 日付が会話の
-    #   始まりと一致すればその会話、一致しなければ日付を含む会話 (無ければ日付より前で最も遅く始まる会話) に当て、
-    #   一致しない行の数を出す (READ-THREADS の振り分けは portfolio-00)
+    # 読了行は件名と会話の始まりの日付で指す。旧い行の日付を含む会話は対応づけるが、
+    #   期間外の日付を最も近い過去や最初の会話へ移して別の会話を読了にしない。
     def to_conv(key, date):
-        """一覧の行 (件名, 日付) が指す会話の始まり。一致しなければ日付を含む会話、無ければ日付より前で最も遅く始まる
-        会話 (それも無ければ最初の会話)。アーカイブに件名が無ければ None。"""
+        """一覧の行が指す会話の始まり。開始日が一致するか日付を含む会話だけを返す。"""
         cs = convs.get(key, [])
         if not cs:
             return None
         hit = next((c for c in cs if c[0] == date), None) or next(
-            (c for c in cs if c[0] <= date <= c[1].date().isoformat()), None) or max(
-            (c for c in cs if c[0] <= date), key=lambda c: c[0], default=cs[0])
-        return hit[0]
+            (c for c in cs if c[0] <= date <= c[1].date().isoformat()), None)
+        return hit[0] if hit else None
 
     read, off = set(), []
     for key, date, title in read_rows():
         start = to_conv(key, date)
         if start is not None and start != date:
             off.append(f"{date}\t{title} → {start}")
+        elif start is None and key in convs:
+            off.append(f"{date}\t{title} → 日付を含む会話なし（別の会話へ読了を移さない）")
         read.add((key, start or date))
     in_rounds = rounds_titles()
     pinned_rows = candidate_rows()
@@ -620,7 +768,7 @@ def threads(out):
     #   書けるようにする (語の当たりの数は、候補の閾値 8 を越えた分だけ「読まずにドシエに語が入った」ことを示す)
     for r in sorted((r for r in kept if not is_read(r)), key=lambda r: r["start"]):
         print(f"  候補の外・未読: {r['start']}\t{r['title']}  (ドシエの語 {r['dossier_hits']}・決める側の語 {r['decider_words']})")
-    print(f"READ-THREADS の行で、日付が会話の始まりと違う {len(off)} 行（日付を含む会話に当てた）" + ("" if not off else ""))
+    print(f"READ-THREADS の行で、日付が会話の始まりと違う {len(off)} 行（期間内の日付だけ会話へ対応づけた）" + ("" if not off else ""))
     for o in off:
         print(f"  {o}")
     # 新しい候補のうち、閾値では候補の外で、読んだので母数に入った会話 (2026-11-15・2f の問い): 読むと N と M が同じだけ

@@ -9,13 +9,15 @@
   many      —— 行き先が 2 つ以上（どの条の話かは文を読んで決める）
   gone      —— 行き先が無い（— の行）。文そのものを見直す
   versioned —— 同じ文の手前で版を名乗っている（「1.0 の §15.5」「ACD-1.4 §8.4」）。その版の番号なので動かさない
-  quoted    —— *"…"* の引用・`…` の中。本文の語なので動かさない（引用そのものが新しい本文に在るかは 470b / 470c が照らす）
+  quoted    —— *"…"* の引用・`…`・行頭の fenced block の中。本文の語なので動かさない（引用そのものが新しい本文に在るかは 470b / 470c が照らす）
 **判断しないもの**: 条の中身が変わった文（"§8.2 は報復条項が無いことを述べる" の言い換え）。番号だけが正しく文が偽、は人が読む。
 
 使い方 (CI では回さない):
     python3 .github/scripts/renumber_refs.py 1.4 1.5 LICENSES/ADOPTING.md …          # 分類と下書き
     python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md …  # one だけを書き換える
-終了コード: many か gone が残れば 1、無ければ 0、対応表を読めなければ 2。
+同一ファイルはパス表記・symlink・hardlink が異なっても一度だけ処理する。別のファイルなら同じ内容でも両方を処理する。
+終了コード: many か gone が残れば 1、無ければ 0、対応表又は入力集合を確認できなければ 2。
+全入力文書を UTF-8 として読んでから分類・保存する。後の文書を読めないときは、前の文書も書き換えない。
 """
 from __future__ import annotations
 
@@ -23,6 +25,8 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+
+from _lib_clause_map import read_clause_map
 
 if sys.version_info < (3, 10):
     print("ERROR: renumber_refs.py requires Python 3.10+ (got %d.%d)" % sys.version_info[:2])
@@ -39,9 +43,9 @@ DOC_TOKEN = r"\d+(?:\.\d+)*(?:\([a-z]\))?(?![0-9A-Za-z]|\.\d|\()"
 DOC_REFS = re.compile(r"\.md(?:#[^\s`)]*)?`?\]?\)?\s*(?:§{1,2}\s*|[Ss]ections?\s+)" + DOC_TOKEN
                       + r"(?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|to\b|through\b|〜|～|–|—|-|/)"
                       r"\s*(?:§{1,2}\s*|[Ss]ections?\s+)?(?:" + DOC_TOKEN + r"|\([a-z]\)(?![0-9A-Za-z(])))*")
-OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
+OTHER = re.compile(r"(?<![A-Za-z0-9])(?P<instrument>Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
                    r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)"
-                   r"(?:[- ]v?\d+(?:\.\d+)*)?[^§.。|]{0,12}$")
+                   r"(?![A-Za-z0-9])(?P<version>[- ]v?\d+(?:\.\d+)*)?(?P<context>[^§.。|]{0,12})$")
 FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}|\bs\.\s?\d+\w*(?:\(\d+\))?|\d+\s*条(?:\s*\d+\s*項)?)\s*$")
 SELF = re.compile(r"^[^.。]{0,6}(?:above|below|of this (?:file|document|page)|上記|前述|後述|以下|この文書|本書)")
 # 版の名乗り: ACD-1.4 / 1.0 の / 1.0 §… / 1.0's / in 1.3 / ACD-1.0 to ACD-1.4。文の切れ目 (。 . ; | と改行) までしか効かない
@@ -51,28 +55,83 @@ BREAK = re.compile(r"[。;|]|(?<=[a-z)])\.\s|\n[ \t]*\n|\n(?=[ \t]*(?:#{1,6}\s|[
 
 def load_map(prev: str, cur: str) -> dict[str, list[str]]:
     p = ROOT / "LICENSES" / f"CLAUSE-MAP-{prev}-{cur}.tsv"
-    if not p.exists():
-        print(f"{p.name} が無い", file=sys.stderr)
+    try:
+        return read_clause_map(p)
+    except (OSError, ValueError) as exc:
+        print(f"対応表を読めない: {exc}", file=sys.stderr)
         sys.exit(2)
-    out: dict[str, list[str]] = {}
-    for line in p.read_text(encoding="utf-8").splitlines():
-        c = line.split("\t")
-        m = re.match(r"(\d+\.\d+)(\([a-z]\))?", c[0])
-        if not m or len(c) < 2:
-            continue
-        # "5.2(a)" は段の行き先、"5.2 末段" のような行は条全体の行き先にも足す
-        key = m.group(0) if m.group(2) else m.group(1)
-        out.setdefault(key, []).extend(x for x in re.findall(r"\d+\.\d+(?:\([a-z]\))?", c[1]))
-        if m.group(2):
-            out.setdefault(m.group(1), []).extend(x for x in re.findall(r"\d+\.\d+(?:\([a-z]\))?", c[1]))
-    if not out:
-        print(f"{p.name} から行を 1 つも読めない", file=sys.stderr)
-        sys.exit(2)
-    return out
+
+
+
+def distinct_input_paths(names: list[str]) -> list[Path]:
+    """同じファイルを一度だけ移行する。相対名・symlink・hardlink でも同じ inode は同一入力。"""
+    import stat
+    paths, seen = [], set()
+    for name in names:
+        path = Path(name)
+        info = path.stat()
+        if not stat.S_ISREG(info.st_mode):
+            raise ValueError(f"通常のファイルではない: {path}")
+        identity = (info.st_dev, info.st_ino)
+        if identity not in seen:
+            seen.add(identity)
+            paths.append(path)
+    return paths
+
+
+def inputs_selftest() -> int:
+    """一時資料を実 main へ渡し、同じ入力へ対応表を二重適用しないことを照らす。"""
+    import contextlib
+    import io
+    import os
+    import tempfile
+    from unittest.mock import patch
+    labels = ("single", "duplicate", "relative", "symlink", "hardlink", "distinct", "dry", "unresolved", "missing")
+    bad = []
+    for label in labels:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "LICENSES").mkdir()
+            (root / "LICENSES/CLAUSE-MAP-9.1-9.2.tsv").write_text("1.3\t1.2\tfirst hop\n1.2\t1.5\tsecond hop\n2.3\t4.1 4.2\tmanual review\n", encoding="utf-8")
+            first = root / "submission.md"
+            before = "Section 1.3 defines the Work.\n" + ("Section 2.3 needs review.\n" if label == "unresolved" else "")
+            first.write_text(before, encoding="utf-8")
+            names = [str(first)]
+            if label in ("duplicate", "dry", "unresolved"):
+                names.append(str(first))
+            elif label == "relative":
+                names.append(os.path.relpath(first))
+            elif label in ("symlink", "hardlink", "distinct"):
+                second = root / "second.md"
+                if label == "symlink":
+                    second.symlink_to(first)
+                elif label == "hardlink":
+                    os.link(first, second)
+                else:
+                    second.write_text(before, encoding="utf-8")
+                names.append(str(second))
+            elif label == "missing":
+                names.append(str(root / "missing.md"))
+            output = io.StringIO()
+            with patch.dict(globals(), {"ROOT": root}), contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
+                code = main(["9.1", "9.2", *([] if label == "dry" else ["--apply"]), *names])
+            expected = before if label in ("dry", "missing") else before.replace("Section 1.3", "Section 1.2")
+            total = re.search(r"合計: one (\d+)・many (\d+)", output.getvalue())
+            counts = label == "missing" or (total and tuple(map(int, total.groups())) == (2 if label == "distinct" else 1, int(label == "unresolved")))
+            if code != (2 if label == "missing" else int(label == "unresolved")) or not counts or any(p.read_text(encoding="utf-8") != expected for p in root.glob("*.md")):
+                bad.append(label)
+    print(f"input-identity self-test: {len(labels) - len(bad)} passed / {len(labels)}")
+    for label in bad:
+        print(label, file=sys.stderr)
+    return int(bool(bad))
 
 
 def spans_to_skip(line: str) -> list[tuple[int, int]]:
-    """先に fence 全体を取る。長い閉じ fence と、未閉じの EOF までを含む。"""
+    """先に fence 全体を取る。長い閉じ fence と、未閉じの EOF までを含む。引用とインラインコードは、短い条番号だけの引用も含めて保存する。
+
+    >>> spans_to_skip('See "§1.3" and §1.3.')
+    [(4, 10)]
+    """
     fences, opened, offset = [], None, 0
     for raw in line.splitlines(keepends=True):
         content = raw.rstrip("\r\n")
@@ -89,7 +148,7 @@ def spans_to_skip(line: str) -> list[tuple[int, int]]:
     if opened:
         fences.append((opened[0], len(line)))
     spans, start = list(fences), 0
-    inline = re.compile(r'\*"[^"]*"\*|(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|"[^"]{20,}"|“[^”]*”')
+    inline = re.compile(r'\*"[^"]*"\*|(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|"[^"]*"|“[^”]*”')
     for a, b in [*fences, (len(line), len(line))]:
         spans.extend((start + m.start(), start + m.end()) for m in inline.finditer(line[start:a]))
         start = b
@@ -99,6 +158,22 @@ def spans_to_skip(line: str) -> list[tuple[int, int]]:
 def document_reference(line: str, match: re.Match) -> bool:
     """文書の参照列では、先頭が長い節番号でも後続の条番号を ACD へ移さない。"""
     return any(m.start() <= match.start() < m.end() for m in DOC_REFS.finditer(line))
+
+
+def other_instrument_reference(before: str) -> bool:
+    """別文書の名は単語で照合し、ACD の主語や OSD の対応付けへ移った後には掛けない。"""
+    match = OTHER.search(before)
+    if not match:
+        return False
+    tail = (match["version"] or "") + match["context"]
+    if re.search(r"\bACD\b|と(?:は)?(?:違い|異なり)", tail):
+        return False
+    if re.search(r"\b(?:Unlike|Compared (?:with|to))\s+$", before[:match.start()], re.I):
+        return False
+    if match["instrument"] == "OSD" and re.match(
+            r"\s+\d+(?:\s*(?:and|or|[・,、/-])\s*\d+)*\s*(?::|=|に|と)", tail):
+        return False
+    return True
 
 
 def external_reference(line: str, match: re.Match) -> bool:
@@ -130,10 +205,16 @@ def external_reference(line: str, match: re.Match) -> bool:
     before = line[max(0, match.start() - 80):match.start()]
     after = line[match.end():match.end() + 40]
     return bool(document_reference(line, match) or FILE_BEFORE.search(before)
-                or OTHER.search(before) or FOREIGN.search(before) or SELF.search(after))
+                or other_instrument_reference(before) or FOREIGN.search(before) or SELF.search(after))
 
 
 def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tuple[int, int]]) -> tuple[str, list[str]]:
+    """単独で安全に移し替えられる引用かを判定する。
+
+    >>> line = "§14.1(a)"
+    >>> classify(line, REF.search(line), {"14.1": ["8.2(a)"]}, [])[0]
+    'many'
+    """
     key = m.group("num") + (m.group("sub") or "")
     to = cmap[key] if key in cmap else cmap.get(m.group("num"))
     if to is None:
@@ -148,6 +229,8 @@ def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tupl
     uniq = list(dict.fromkeys(to))
     if not uniq:
         return "gone", []
+    if m.group("sub") and key not in cmap:
+        return "many", uniq  # 親の行だけでは、この段が行き先のどこに移ったか判断できない
     if m.group("more"):
         return "many", uniq         # 列 (Sections 5.1 and 5.2) は、番号の間の語ごと組み替わりうる
     return ("one", uniq) if len(uniq) == 1 else ("many", uniq)
@@ -191,8 +274,65 @@ def rewrite_regressions() -> list[str]:
     return bad
 
 
-def run(path: Path, cmap: dict[str, list[str]], apply: bool) -> Counter:
-    out, n, unresolved = rewrite(path.read_text(encoding="utf-8"), cmap)
+def fences_selftest() -> int:
+    """一時文書を実 run へ渡す。引用の保持と、その前後の通常参照の変換を同時に確認する。"""
+    import contextlib
+    import io
+    import tempfile
+    bt = chr(96)
+    f3 = bt * 3
+    f4 = bt * 4
+    f5 = bt * 5
+    inside = 'Section 8.4 is quoted here.\n'
+    prose = 'Section 1.3 defines You.\n'
+    mapped = 'Section 1.2 defines You.\n'
+    cases = [
+        ('backticks', prose + f3 + 'text\n' + inside + f3 + '\n' + prose,
+         mapped + f3 + 'text\n' + inside + f3 + '\n' + mapped),
+        ('tildes', prose + '~~~\n' + inside + '~~~\n' + prose,
+         mapped + '~~~\n' + inside + '~~~\n' + mapped),
+        ('indented fences', prose + '   ' + f3 + 'text\n' + inside + ' ' + f3 + '\n' + prose,
+         mapped + '   ' + f3 + 'text\n' + inside + ' ' + f3 + '\n' + mapped),
+        ('short internal fence', f4 + '\n' + inside + f3 + '\n' + inside + f4 + '\n' + prose,
+         f4 + '\n' + inside + f3 + '\n' + inside + f4 + '\n' + mapped),
+        ('longer closing fence', f3 + '\n' + inside + f5 + '\n' + prose,
+         f3 + '\n' + inside + f5 + '\n' + mapped),
+        ('non-breaking space is not a closer', f3 + '\n' + inside + f3 + '\u00a0\n' + inside + f3 + '\n' + prose,
+         f3 + '\n' + inside + f3 + '\u00a0\n' + inside + f3 + '\n' + mapped),
+        ('space and tab closer', f3 + '\n' + inside + f3 + ' \t\n' + prose,
+         f3 + '\n' + inside + f3 + ' \t\n' + mapped),
+        ('different marker', f3 + '\n' + inside + '~~~\n' + inside + f3 + '\n' + prose,
+         f3 + '\n' + inside + '~~~\n' + inside + f3 + '\n' + mapped),
+        ('text is not a closer', f3 + '\n' + inside + f3 + ' not closing\n' + inside + f3 + '\n' + prose,
+         f3 + '\n' + inside + f3 + ' not closing\n' + inside + f3 + '\n' + mapped),
+        ('unclosed', prose + f3 + '\n' + inside, mapped + f3 + '\n' + inside),
+        ('ordinary prose', prose, mapped),
+        ('inline code preserved', bt + 'Section 8.4' + bt + '\n' + prose,
+         bt + 'Section 8.4' + bt + '\n' + mapped),
+        ('invalid backtick info', f3 + 'invalid' + bt + '\n' + prose,
+         f3 + 'invalid' + bt + '\n' + mapped),
+        ('tilde info with backtick', '~~~' + bt + '\n' + inside + '~~~\n' + prose,
+         '~~~' + bt + '\n' + inside + '~~~\n' + mapped),
+    ]
+    bad = []
+    with tempfile.TemporaryDirectory() as td:
+        path = Path(td) / "literal.md"
+        for name, before, expected in cases:
+            path.write_text(before, encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                run(path, {"1.3": ["1.2"], "8.4": ["2.3(b)"]}, True)
+            if path.read_text(encoding="utf-8") != expected:
+                bad.append(name)
+    print(f"fenced-block self-test: {len(cases) - len(bad)} passed / {len(cases)}")
+    for error in bad:
+        print(error, file=sys.stderr)
+    return int(bool(bad))
+
+
+def run(path: Path, cmap: dict[str, list[str]], apply: bool, text: str | None = None) -> Counter:
+    if text is None:
+        text = path.read_text(encoding="utf-8")
+    out, n, unresolved = rewrite(text, cmap)
     for line, kind, ref in unresolved:
         print(f"  {path.name}:{line} [{kind}] {ref} (対応表と文の両方を読んで決める)")
     if apply and n["one"]:
@@ -203,16 +343,29 @@ def run(path: Path, cmap: dict[str, list[str]], apply: bool) -> Counter:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test-fences"]:
+        return fences_selftest()
     args = [a for a in argv if not a.startswith("--")]
     if "-h" in argv or "--help" in argv or len(args) < 3:
         print(__doc__)
         return 0 if ("-h" in argv or "--help" in argv) else 2
     cmap, total = load_map(args[0], args[1]), Counter()
-    for f in args[2:]:
-        total += run(Path(f), cmap, "--apply" in argv)
+    try:
+        paths = distinct_input_paths(args[2:])
+        inputs = [(path, path.read_text(encoding="utf-8")) for path in paths]  # 全入力を読んでから書き換える (#5963)
+    except (OSError, ValueError, UnicodeError) as exc:
+        print(f"STOP: 入力ファイルの集合を確かめられない／入力文書をすべて読めないため書換えを開始しない: {exc}", file=sys.stderr)
+        return 2
+    for path, text in inputs:
+        total += run(path, cmap, "--apply" in argv, text)
     print(f"合計: one {total['one']}・many {total['many']}・gone {total['gone']}・versioned {total['versioned']}・quoted {total['quoted']}")
     return 1 if total["many"] or total["gone"] else 0
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self-test-inputs"]:
+        sys.exit(inputs_selftest())
+    if sys.argv[1:] == ["--read-inputs-self-test"]:
+        from _selftest_renumber_inputs import main as input_self_test
+        sys.exit(input_self_test())
     sys.exit(main(sys.argv[1:]))

@@ -56,3 +56,5 @@ mutation testing は「安全網（consistency Check 群 / behavior e2e）が実
 - **AI（後任）**: 「gate が RED になった」と「意図した Check が捕捉した」は別物。非 vacuity の実証では *どの* Check / assertion が落ちたかまで帰属せよ。対照 mutation（どの Check も見ない inert な変更）が帰属の検査に効く。
 - **人間（新卒）**: このファイルは「テストのテスト」を機械化したもの。テストが通っているという事実と、テストが意味のある検査をしているという事実は別、という原則の実装。
 - **監査人**: 安全網の健全性は `npm run mutation-probe`（consistency）と `npm run mutation-probe-e2e`（behavior）の出力で確認できる。CI は前者を回さないため、本 Check 群が静的な代替ゲートとして機能する。
+
+Check 399 は mutation_probe の doctest も実行する。診断を途中まで出した後の異常終了を捕捉と数えないこと、完了表示と終了コード・エラー件数が一致することを対照で検査する。

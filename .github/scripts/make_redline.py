@@ -15,6 +15,7 @@ license-discuss へ出す。差を手で作ると、条の対応を取り違え 
 比較を止める。1.0 を旧にした通常の redline は表を、
 それ以外は同じ番号を当てる。表の行が読めなければ止まる (黙って同じ番号を当てない)。
 表が結ばなかった条は、同じ節の結ばれていない条のうち語の並びが最も近いもの (比 0.5 以上) へ結ぶ (2026-11-23・`match_leftovers`)。
+残る最高比率で同じ旧条・新条に複数候補がある場合は、番号の辞書順で選ばず、候補を診断して終了2にする。
 
 **測っていないもの**: 法的効果。語の差は効果の差の証拠ではない。版番号と識別子の差も、そのまま差として出す。
 
@@ -54,40 +55,146 @@ def parts(text: str) -> dict[str, str]:
     end = body.find("END OF TERMS")
     body = body[:end] if end >= 0 else body
     out: dict[str, str] = {}
+    def add(key: str, value: str):
+        if key in out:
+            raise ValueError(f"duplicate part identifier {key!r}; no comparison was measured")
+        out[key] = " ".join(value.split())
     pre = re.search(r"^PREAMBLE.*?$(.*?)(?=^1\.\s)", body, re.M | re.S)
     if pre:
-        out["preamble"] = " ".join(pre.group(1).split())
+        add("preamble", pre.group(1))
     for m in HEAD.finditer(body):
-        out[f"head {m.group(1)}"] = " ".join(m.group(2).split())
+        add(f"head {m.group(1)}", m.group(2))
     for m in CLAUSE.finditer(body):
-        out[m.group(1)] = " ".join(m.group(2).split())
+        add(m.group(1), m.group(2))
     return out
 
 
 def version_of(path: Path, text: str) -> str:
-    m = re.search(r"Short identifier: ACD-(\d+\.\d+)", text)
-    if not m:
-        raise SystemExit(f"ERROR: {path} に Short identifier が無い")
-    return m.group(1)
+    r"""Read one complete identity from the terms' title, never from editorial notes.
+
+    >>> sample = "Version 1.4\nShort identifier: ACD-1.4\n1. DEFINITIONS\n  1.1 words\n"
+    >>> version_of(Path("trial.txt"), sample)
+    '1.4'
+    >>> version_of(Path("trial.txt"), "Short identifier: ACD-1.0\n" + RULE + "\n" + sample)
+    '1.4'
+    >>> for bad in (sample.replace("ACD-1.4", "ACD-1.4.1"),
+    ...             sample.replace("ACD-1.4", "ACD-1.4 (note)"),
+    ...             sample.replace("Version 1.4", "Version 1.3"),
+    ...             "Short identifier: ACD-1.4\n" + sample,
+    ...             "Short identifier: ACD-1.4\n" + RULE + "\n1. DEFINITIONS\n  1.1 words",
+    ...             "1. DEFINITIONS\n  1.1 Short identifier: ACD-1.4\n"):
+    ...     try:
+    ...         version_of(Path("trial.txt"), bad)
+    ...     except ValueError:
+    ...         print("rejected")
+    rejected
+    rejected
+    rejected
+    rejected
+    rejected
+    rejected
+    """
+    body = text.split(RULE, 1)[1] if RULE in text else text
+    title = re.split(r"(?m)^(?:PREAMBLE\b|[0-9]+\.[ \t]|  [0-9]+\.[0-9]+\b|END OF TERMS\b)", body, maxsplit=1)[0]
+    lines = [line.strip() for line in title.splitlines()]
+    identifiers = [line for line in lines if line.startswith("Short identifier")]
+    match = re.fullmatch(r"Short identifier: ACD-([0-9]+\.[0-9]+)", identifiers[0]) if len(identifiers) == 1 else None
+    if not match:
+        raise ValueError(f"{path}: the terms' title must contain one complete Short identifier")
+    version = match[1]
+    versions = [line for line in lines if re.match(r"Version\b", line)]
+    if versions and versions != [f"Version {version}"]:
+        raise ValueError(f"{path}: Version and Short identifier in the terms' title disagree or repeat")
+    return version
+
+
+def read_input(path: Path) -> tuple[str, str]:
+    """照合する原本の bytes から hash を取り、解析用の文だけ従来どおり改行をそろえる。"""
+    raw = path.read_bytes()
+    text = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    return text, hashlib.sha256(raw).hexdigest()
+def parse_10_map(text: str) -> dict[str, str | None]:
+    r"""§0.5 の表を全行読めたときだけ返す。空欄や部分番号を削除・先頭番号へ縮めない。
+
+    >>> table = "## 0.5 mapping\n\n| 1.0 | 1.1 (frozen) | reason |\n|---|---|---|\n"
+    >>> rows = "| 1.2 Work | **1.3** | moved |\n| **15.2 / 15.3** | — | removed |\n| — | **16.5** | new |\n"
+    >>> parse_10_map(table + rows)
+    {'1.2': '1.3', '15.2': None, '15.3': None}
+    >>> parse_10_map(table + rows + "\n## 0.6 next\n| not | a map | here |\n")
+    {'1.2': '1.3', '15.2': None, '15.3': None}
+    >>> parse_10_map(table + "| 1.2 Work | 1.3 | escaped \\| remark |\n")
+    {'1.2': '1.3'}
+    >>> bad = ["| 1.2 | 1.4 | duplicate |", "| 1.2 | 1.3 | same duplicate |",
+    ...        "| 1.4 | 1.3 | duplicate destination |", "| 1.8 | | empty |",
+    ...        "| 1.8 | unreadable | not a deletion |", "| 1.8 | 1.2 / 1.4 | two destinations |",
+    ...        "| 1.8 / 1.9 | 1.2 | many to one |", "| 1.8x | 1.2 | partial source |",
+    ...        "| 1.8 | 1.2.3 | partial destination |", "| 1.8 | 1.2x | partial destination |",
+    ...        "| | 1.2 | empty source |", "| — | — | no mapping |", "| 1.8 | 1.2 | extra | cell |",
+    ...        "| 1.8 / bad | 1.2 | partial list |", "| 1.8 / 1.9x | — | partial list |"]
+    >>> for row in bad:
+    ...     try:
+    ...         parse_10_map(table + rows + row + "\n")
+    ...     except ValueError:
+    ...         pass
+    ...     else:
+    ...         raise AssertionError(row)
+    >>> for unreadable in (table, "## 0.5 empty\n", table + rows + table + rows):
+    ...     try:
+    ...         parse_10_map(unreadable)
+    ...     except ValueError:
+    ...         pass
+    ...     else:
+    ...         raise AssertionError(unreadable)
+    """
+    sections = list(re.finditer(r"(?m)^## 0\.5(?:[ \t]|$)", text))
+    if len(sections) != 1:
+        raise ValueError("§0.5 の見出しが一つに定まらない")
+    section = text[sections[0].end():].split("\n## ", 1)[0]
+    rows = [line.strip() for line in section.splitlines() if line.lstrip().startswith("|")]
+    cells = []
+    for row in rows:
+        # escaped | は説明欄に残す。区切りは直前の backslash が偶数個のときだけ。
+        edges = [i for i, c in enumerate(row) if c == "|"
+                 and (i - len(row[:i].rstrip("\\"))) % 2 == 0]
+        if len(edges) != 4 or edges[0] != 0 or edges[-1] != len(row) - 1:
+            raise ValueError(f"3 列として読めない行: {row}")
+        cells.append([row[a + 1:b].strip().replace("**", "") for a, b in zip(edges, edges[1:])])
+    if len(cells) < 3 or cells[0][0] != "1.0" or not re.match(r"1\.1(?:\s|\(|（|$)", cells[0][1]):
+        raise ValueError("1.0 → 1.1 の表の見出しとデータ行が無い")
+    if not all(re.fullmatch(r":?-+:?", cell) for cell in cells[1]):
+        raise ValueError("表の区切り行を読めない")
+    result: dict[str, str | None] = {}
+    destinations: set[str] = set()
+    for old, new, _why in cells[2:]:
+        source = re.fullmatch(r"(\d+\.\d+(?:\s*/\s*\d+\.\d+)*)(?:\s+[^\d/].*)?", old)
+        if old != "—" and not source:
+            raise ValueError(f"旧番号を全体として読めない: {old!r}")
+        if new != "—" and not re.fullmatch(r"\d+\.\d+", new):
+            raise ValueError(f"新番号は単一番号か明示の削除 — が要る: {new!r}")
+        old_numbers = re.findall(r"\d+\.\d+", source[1]) if source else []
+        target = None if new == "—" else new
+        if (not old_numbers and target is None) or (len(old_numbers) > 1 and target is not None):
+            raise ValueError(f"対応を一意に読めない: {old!r} → {new!r}")
+        if target is not None and target in destinations:
+            raise ValueError(f"新番号が重複する: {target}")
+        if target is not None:
+            destinations.add(target)
+        for old_number in old_numbers:
+            if old_number in result:
+                raise ValueError(f"旧番号が重複する: {old_number}")
+            result[old_number] = target
+    if not result:
+        raise ValueError("旧番号を一つも読めない")
+    return result
 
 
 def map_from_10() -> dict[str, str | None]:
-    """1.0 の条番号 → 1.1 以降の条番号 (削除は None)。表に無い番号は同じ番号。"""
-    text = MAP_TABLE.read_text(encoding="utf-8")
-    sec = text.split("## 0.5 ", 1)[1].split("\n## ", 1)[0] if "## 0.5 " in text else ""
-    rows = [r for r in sec.split("\n") if r.startswith("|") and not r.startswith(("|---", "| 1.0 |"))]
-    if not rows:
-        raise SystemExit(f"ERROR: {MAP_TABLE.name} §0.5 の対応表を読めない (黙って同じ番号を当てない)")
-    m: dict[str, str | None] = {}
-    for r in rows:
-        cells = [c.strip().strip("*").strip() for c in r.strip().strip("|").split("|")]
-        old = re.findall(r"\d+\.\d+", cells[0])
-        new = re.findall(r"\d+\.\d+", cells[1])
-        if not old:
-            continue  # 新設 (1.0 に無い)
-        for o in old:
-            m[o] = new[0] if new and len(old) == 1 else None
-    return m
+    """1.0 → 1.1 の部分表を読む。記載が無い番号だけ同じ番号へ対応させる。"""
+    try:
+        return parse_10_map(MAP_TABLE.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        print(f"ERROR: {MAP_TABLE.name} §0.5 の対応表を読めない: {error}", file=sys.stderr)
+        raise SystemExit(2) from error
 
 
 TEXT_MATCH_MIN = 0.5
@@ -130,9 +237,24 @@ def match_leftovers(A: dict[str, str], B: dict[str, str], to_new: dict[str, str 
                     for o in old_left for n in new_left if o.split(".")[0] == n.split(".")[0]), reverse=True)
     out: dict[str, tuple[str, float]] = {}
     taken: set[str] = set()
-    for r, o, n in pairs:
-        if r >= TEXT_MATCH_MIN and o not in out and n not in taken:
-            out[o] = (n, r)
+    while pairs:
+        # 表や、より高い比率で確定した組が使う端点は次の判断へ残さない。
+        pairs = [(r, o, n) for r, o, n in pairs
+                 if r >= TEXT_MATCH_MIN and o not in out and n not in taken]
+        if not pairs:
+            break
+        score = pairs[0][0]
+        best = [(o, n) for r, o, n in pairs if r == score]
+        old_counts = {o: sum(a == o for a, _ in best) for o, _ in best}
+        new_counts = {n: sum(b == n for _, b in best) for _, n in best}
+        ambiguous = [(o, n) for o, n in best if old_counts[o] > 1 or new_counts[n] > 1]
+        if ambiguous:
+            candidates = ", ".join(f"{o}->{n}" for o, n in sorted(ambiguous))
+            raise ValueError(f"ambiguous clause text matches at similarity {score:.6f}: {candidates}; "
+                             "clause numbers cannot break a similarity tie")
+        # 同率でも端点を共有しない組は独立。番号の並びで一方を優先しない。
+        for o, n in best:
+            out[o] = (n, score)
             taken.add(n)
     return out
 
@@ -215,6 +337,49 @@ def coverage(A: dict[str, str], B: dict[str, str], bullets: list[str]) -> list[t
     return out
 
 
+def change_items(listing: str) -> list[str]:
+    r"""Keep each change item's references and quotes together, excluding later notes.
+
+    >>> change_items('    * Section 1.1 says "alpha\n      beta gamma".\n    * A word count.\n\n  Still open: Section 1.2 "other words".\n')
+    ['Section 1.1 says "alpha beta gamma".', 'A word count.']
+    >>> listing = '    * A word count.\n\n  What we know to differ in effect (readers have\n  found omissions):\n\n    1. Section 1.1 changes without a quotation.\n    2. Section 1.2 says "beta gamma delta".\n'
+    >>> items = change_items(listing)
+    >>> len(items)
+    3
+    >>> coverage({'1.1': 'old words'}, {'1.1': 'beta gamma delta'}, items)[0][2]
+    'named'
+    >>> change_items('    1. First item\n       continued.\n   10. Tenth item.\n\n  Still open:\n    1. This is not a change item.\n')
+    ['First item continued.', 'Tenth item.']
+    """
+    items, current = [], []
+    continuation = 0
+    effect_heading = False
+    for line in listing.splitlines():
+        item = re.match(r"^ {3,4}(?:\*|[0-9]+\.)[ \t]+(?P<body>\S.*)$", line)
+        if item:
+            if current:
+                items.append(" ".join(current))
+            current = [" ".join(item["body"].split())]
+            continuation = item.start("body")
+            effect_heading = False
+        elif not line.strip():
+            effect_heading = False
+        elif line.startswith("  What we know to differ in effect"):
+            if current:
+                items.append(" ".join(current))
+                current = []
+            effect_heading = True
+        elif effect_heading and line.startswith("  "):
+            continue
+        elif current and line.startswith(" " * continuation):
+            current.append(" ".join(line.split()))
+        else:
+            break  # A later paragraph is not part of the last change item.
+    if current:
+        items.append(" ".join(current))
+    return items
+
+
 def change_bullets(path: Path, text: str) -> list[str]:
     """現行の変更一覧、または凍結時に逐語保存された付録から変更の箇条を読む。
 
@@ -234,8 +399,8 @@ def change_bullets(path: Path, text: str) -> list[str]:
         source = block[1]
     if "Changes in this draft" not in source:
         raise ValueError(f"{path.name}: cannot locate the change list; coverage was not measured")
-    listing = source.split("Changes in this draft", 1)[1]
-    bullets = [" ".join(item.split()) for item in re.split(r"\n    \* ", listing)[1:]]
+    listing = source.split("Changes in this draft", 1)[1].partition("\n")[2]
+    bullets = change_items(listing)
     if not bullets:
         raise ValueError(f"{path.name}: no change bullets were read; coverage was not measured")
     return bullets
@@ -301,7 +466,7 @@ def redline_regressions() -> list[str]:
             bad.append("an added or removed clause disappeared")
     if coverage(same, same, []) or coverage(same, extra, ['Section 1.2 adds "new clause words".'])[0][2] != "quote":
         bad.append("unchanged or quoted addition control")
-    header = "Short identifier: ACD-{version}\nChanges in this draft\n    * Section 1.1 retains \"valid words\".\n" + RULE + "\n"
+    header = "Changes in this draft\n    * Section 1.1 retains \"valid words\".\n" + RULE + "\nShort identifier: ACD-{version}\n"
     valid = "1. HEADING\n\n  1.1 valid words\nEND OF TERMS\n"
     unreadable = ["", "1. HEADING\n", "1. HEADING\n\n  1.1 \nEND OF TERMS\n",
                   "1. HEADING\n\n  1.1\n\n  1.2 words\nEND OF TERMS\n"]
@@ -322,6 +487,19 @@ def redline_regressions() -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test-duplicates"]:
+        count, failed = duplicate_parts_selftest()
+        print(f"self-test: {count - len(failed)}/{count} duplicate part checks passed" + (f" {failed}" if failed else ""))
+        return 1 if failed else 0
+    if argv == ["--input-hash-self-test"]:
+        count, failed = input_hash_selftest()
+        print(f"input-hash-self-test: {count - len(failed)}/{count} passed" + (f" {failed}" if failed else ""))
+        return 1 if failed else 0
+    if "--map-self-test" in argv:
+        import doctest
+        result = doctest.testmod()
+        print(f"map self-test: {result.attempted - result.failed} passed")
+        return 1 if result.failed else 0
     if "--coverage" in argv:
         args = [a for a in argv if not a.startswith("--")]
         if len(args) != 2:
@@ -329,8 +507,16 @@ def main(argv: list[str]) -> int:
             return 2
         pa, pb = Path(args[0]), Path(args[1])
         ta, tb = pa.read_text(encoding="utf-8"), pb.read_text(encoding="utf-8")
-        va, vb = version_of(pa, ta), version_of(pb, tb)
-        A, B = parts(ta), parts(tb)
+        try:
+            va, vb = version_of(pa, ta), version_of(pb, tb)
+        except ValueError as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 2
+        try:
+            A, B = parts(ta), parts(tb)
+        except ValueError as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 2
         if problem := comparison_problem(va, vb, pa, pb, coverage_mode=True) or empty_parts_problem(pa, A, pb, B):
             print(problem, file=sys.stderr)
             return 2
@@ -355,22 +541,34 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 0 if ("-h" in argv or "--help" in argv) else 2
     pa, pb = Path(args[0]), Path(args[1])
-    ta, tb = pa.read_text(encoding="utf-8"), pb.read_text(encoding="utf-8")
-    va, vb = version_of(pa, ta), version_of(pb, tb)
-    A, B = parts(ta), parts(tb)
+    (ta, ha), (tb, hb) = read_input(pa), read_input(pb)
+    try:
+        va, vb = version_of(pa, ta), version_of(pb, tb)
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
+    try:
+        A, B = parts(ta), parts(tb)
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
     if problem := comparison_problem(va, vb, pa, pb) or empty_parts_problem(pa, A, pb, B):
         print(problem, file=sys.stderr)
         return 2
     m10 = map_from_10() if va == "1.0" and vb != "1.0" else {}
     to_new = {k: (m10.get(k, k) if re.fullmatch(r"\d+\.\d+", k) else k) for k in A}
-    by_text = match_leftovers(A, B, to_new) if m10 else {}
+    try:
+        by_text = match_leftovers(A, B, to_new) if m10 else {}
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
     to_new.update({o: nk for o, (nk, _r) in by_text.items()})
     from_old = {v: k for k, v in to_new.items() if v}
     wa = len((ta.split(RULE, 1)[1] if RULE in ta else ta).split())
     wb = len((tb.split(RULE, 1)[1] if RULE in tb else tb).split())
     print(f"Redline: ACD-{va} -> ACD-{vb}, clause by clause, in the order of ACD-{vb}.")
-    print(f"  Old: {pa.name}  sha256 {hashlib.sha256(ta.encode()).hexdigest()[:16]}  {wa} words")
-    print(f"  New: {pb.name}  sha256 {hashlib.sha256(tb.encode()).hexdigest()[:16]}  {wb} words")
+    print(f"  Old: {pa.name}  sha256 {ha[:16]}  {wa} words")
+    print(f"  New: {pb.name}  sha256 {hb[:16]}  {wb} words")
     print("  [-words-] are in the old text only; {+words+} are in the new text only.")
     if m10:
         print(f"  Clause numbers of ACD-1.0 are matched to ACD-{vb} by the table in")
@@ -422,5 +620,84 @@ def main(argv: list[str]) -> int:
     return 0
 
 
+def duplicate_parts_selftest():
+    """重複で失われる禁止・許可を合成入力で再現し、通常差分と被覆の両入口を当てる。"""
+    from contextlib import redirect_stderr, redirect_stdout
+    from io import StringIO
+    from tempfile import TemporaryDirectory
+
+    valid = "1. TERMS\n  1.1 You may copy the Work.\nEND OF TERMS\n"
+    cases = [
+        ("unique labels", valid, True),
+        ("conflicting duplicate clause", valid.replace("  1.1", "  1.1 You may not copy the Work.\n  1.1", 1), False),
+        ("identical duplicate clause", valid.replace("  1.1", "  1.1 You may copy the Work.\n  1.1", 1), False),
+        ("conflicting duplicate heading", valid.replace("1. TERMS", "1. ANOTHER HEADING\n1. TERMS"), False),
+        ("identical duplicate heading", valid.replace("1. TERMS", "1. TERMS\n1. TERMS"), False),
+        ("duplicates outside terms", valid + valid, True),
+    ]
+    failed, count = [], 0
+    with TemporaryDirectory(prefix="acd-redline-duplicates-") as directory:
+        paths = [Path(directory) / f"ACD-{version}.txt" for version in ("1.3", "1.4")]
+        for label, body, good in cases:
+            for side in (0, 1):
+                for i, (path, version) in enumerate(zip(paths, ("1.3", "1.4"))):
+                    header = f'Changes in this draft\n    * Section 1.1 retains "You may copy the Work".\n{RULE}\nShort identifier: ACD-{version}\n'
+                    path.write_text(header + (body if i == side else valid), encoding="utf-8")
+                for mode in ([], ["--coverage"]):
+                    count += 1
+                    output, error = StringIO(), StringIO()
+                    with redirect_stdout(output), redirect_stderr(error):
+                        code = main([*mode, *map(str, paths)])
+                    if code != (0 if good else 2) or (not good and (output.getvalue() or "duplicate part identifier" not in error.getvalue())):
+                        failed.append(f"{label}, side {side}, mode {mode}")
+    return count, failed
+
+
+def input_hash_selftest() -> tuple[int, list[str]]:
+    """実入口の表示を原本の bytes と照合し、改行だけの差を本文の変更にはしない。"""
+    from contextlib import redirect_stdout
+    from io import StringIO
+    from tempfile import TemporaryDirectory
+
+    failed, count = [], 0
+    body = "1. TERMS\n  1.1 You may copy the Work.\nEND OF TERMS\n"
+    formats = (("LF", "\n", True), ("CRLF", "\r\n", True), ("CR", "\r", True),
+               ("mixed", None, True), ("no final newline", "\n", False))
+    with TemporaryDirectory(prefix="acd-redline-input-hash-") as directory:
+        paths = [Path(directory) / f"ACD-{version}.txt" for version in ("1.3", "1.4")]
+        for label, ending, final in formats:
+            for side in (0, 1):
+                for i, (path, version) in enumerate(zip(paths, ("1.3", "1.4"))):
+                    text = RULE + "\n" + f"Short identifier: ACD-{version}\n" + body
+                    if i == side:
+                        text = text.replace("\n", ending) if ending is not None else text.replace("\n", "\r\n", 1)
+                        if not final:
+                            text = text.rstrip("\r\n")
+                    path.write_bytes(text.encode("utf-8"))
+                originals = [path.read_bytes() for path in paths]
+                for mode in ([], ["--changed-only"]):
+                    count += 1
+                    output = StringIO()
+                    with redirect_stdout(output):
+                        code = main([*mode, *map(str, paths)])
+                    shown = re.findall(r"^  (?:Old|New): .*?  sha256 ([0-9a-f]+) ", output.getvalue(), re.M)
+                    expected = [hashlib.sha256(raw).hexdigest()[:16] for raw in originals]
+                    if code or shown != expected or "2 unchanged, 0 changed, 0 new, 0 removed." not in output.getvalue():
+                        failed.append(f"{label}, side {side}, mode {mode}")
+                    if [path.read_bytes() for path in paths] != originals:
+                        failed.append(f"input changed: {label}, side {side}")
+    return count, failed
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--identity-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"redline identity self-test: {result.attempted - result.failed} passed")
+        sys.exit(1 if result.failed else 0)
+    if sys.argv[1:] == ["--change-items-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"redline change items self-test: {result.attempted - result.failed} passed")
+        sys.exit(1 if result.failed else 0)
     sys.exit(main(sys.argv[1:]))

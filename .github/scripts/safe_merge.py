@@ -28,8 +28,8 @@ merge された main は赤になりうる。同じ日に実際に起きた: rou
 
 **--reland (2026-11-15・50 の依頼)**: 同じ日に 5 本が「main 側も動かした数の行」(rounds/README の在庫・長さの行・AS-OF の
 件数) だけで衝突し、そのたびに手で載せ直した。--reland は、いまの main から `<branch>-reland` を作って PR の commit を
-cherry-pick し、衝突の塊を次の 2 つに限って解く: 数だけが違う塊 (main 側を採り、後で sync_stated_counts.py --apply が
-実測から書き直す) と、両側が行を足しただけの塊 (表の行・READ-THREADS の行・mutation の append-log の末尾 (2026-11-23)。両方を残す)。それ以外の塊があれば何も
+cherry-pick し、衝突の塊は片側だけの変更、予算表の実測行数だけの違い (main 側を採り、後で実測から書き直す)、
+両側が行を足しただけの塊 (表の行・READ-THREADS の行・mutation の append-log の末尾 (2026-11-23)。両方を残す) に限って解く。それ以外の塊があれば何も
 しないで止まる。載せ直した形で consistency を回し、緑なら push して新しい PR を出し、元の PR を閉じる。merge はしない
 (新しい PR の CI を待ってから safe_merge.py で入れる)。push 済みの branch は rebase しない規則を守るための形である。
 """
@@ -61,6 +61,52 @@ def run(cmd: list[str], cwd: Path = ROOT, check: bool = True) -> subprocess.Comp
     return r
 
 
+def validation_passed(result, *, rehearsal=False):
+    """成功コードだけでなく、検証の最後まで届いた印を要求する。
+
+    >>> from types import SimpleNamespace as R
+    >>> validation_passed(R(returncode=0, stdout='', stderr=''))
+    False
+    >>> validation_passed(R(returncode=0, stdout='Repository consistency check passed — all invariants hold.\\n', stderr=''))
+    True
+    >>> validation_passed(R(returncode=1, stdout='Repository consistency check passed — all invariants hold.\\n', stderr='crashed'))
+    False
+    >>> validation_passed(R(returncode=0, stdout='Repository consistency check passed — all invariants hold.', stderr='ERROR: failed child\\n'))
+    False
+    """
+    output = result.stdout + "\n" + result.stderr
+    marker = (r"OK: 確定の道具は確定まで届き、残る RED は人が読む一覧の中に収まった" if rehearsal else
+              r"Repository consistency check passed (?:— all invariants hold\.|with \d+ warning\(s\)\.)")
+    return result.returncode == 0 and not re.search(r"^ERROR[: ]", output, re.M) and bool(re.search("^" + marker + "$", result.stdout, re.M))
+
+
+def same_rehearsal_failure(result, baseline):
+    """空の ERROR 集合・traceback・実行失敗を『既存の赤』と同一視しない。
+
+    >>> from types import SimpleNamespace as R
+    >>> same_rehearsal_failure(R(returncode=1, stdout='', stderr='Traceback'), R(returncode=0, stdout='', stderr=''))
+    False
+    >>> same_rehearsal_failure(R(returncode=1, stdout='ERROR: known\\n', stderr=''), R(returncode=1, stdout='ERROR: known\\n', stderr=''))
+    True
+    >>> same_rehearsal_failure(R(returncode=1, stdout='ERROR: known\\n', stderr='Traceback'), R(returncode=1, stdout='ERROR: known\\n', stderr=''))
+    False
+    """
+    errors = []
+    for r in (result, baseline):
+        if r.returncode != 1 or r.stderr.strip():
+            return False
+        lines = {ln for ln in r.stdout.splitlines() if ln.startswith("ERROR: ")}
+        if not lines or "Traceback (most recent call last)" in r.stdout:
+            return False
+        errors.append(lines)
+    return errors[0] <= errors[1]
+
+
+def validation_diagnostic(result):
+    """Check に届く前の失敗も診断へ残す。"""
+    return f"exit={result.returncode}\n" + "\n".join((result.stdout + "\n" + result.stderr).splitlines()[-12:])[:3000]
+
+
 def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
     """一時的な worktree を base に作り head を merge して consistency を回す。worktree は必ず消す。"""
     tmp = Path(tempfile.mkdtemp(prefix=f"safe-merge-{pr}-"))
@@ -74,9 +120,9 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
                            f"{m.stdout}{m.stderr}")
         c = run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=wt, check=False)
         errors = [ln[:300] for ln in c.stdout.splitlines() if ln.startswith("ERROR:")]
-        if c.returncode or errors:
+        if not validation_passed(c):
             return False, (f"STOP: #{pr} をいまの main ({base[:8]}) に重ねると consistency が赤 ({len(errors)} 件):\n"
-                           + "\n".join(errors))
+                           + ("\n".join(errors) if errors else validation_diagnostic(c)))
         # ADVISORY を知らせる (2026-11-30・d7): consistency は warning だけなら rc=0 なので、PR が新しい ADVISORY を足しても緑のまま
         #   merge されていた (#4770 が e2e の spec を 901 行にして Check 52 の advisory を鳴らし、main で 72 と 7e が見つけた)。
         #   merge は止めない (止める規則は合議の対象) —— 統合が読めるよう、重ねた形の warning を OK の文に添える。main は ADVISORY 0 の運用
@@ -102,10 +148,13 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
         # 確定の道具と、確定の直後に効く面を触る PR は、確定の予行も重ねた形で回す (2026-11-24・fc): 予行は週次 (mutation-probe.yml)
         #   でしか回らず、#3922 (道具が空の「## 記述子の候補」を置く) と #3932 (468z がその節を読む) は、それぞれ緑で入ったのに
         #   組み合わせで次の確定を止めていた (#4000 で直した)。予行は 30 秒ほどかかるので、触った file で絞る
-        changed = [f for f in run(["git", "diff", "-z", "--name-only", f"{base}...{head}"], check=False).stdout.split("\0") if f]
+        diff = run(["git", "diff", "-z", "--name-only", f"{base}...{head}"], check=False)
+        if diff.returncode:
+            return False, "STOP: 変更 file の取得に失敗し、確定の予行の要否を判定できない:\n" + validation_diagnostic(diff)
+        changed = [f for f in diff.stdout.split("\0") if f]
         if any(REHEARSE_TRIGGER.search(f) for f in changed):
             r = run([sys.executable, ".github/scripts/rehearse_version_freeze.py"], cwd=wt, check=False)
-            if r.returncode:
+            if not validation_passed(r, rehearsal=True):
                 errs = {ln for ln in (r.stdout + r.stderr).splitlines() if ln.startswith("ERROR")}
                 # main だけでも同じ赤か (2026-11-26・59 の条件・議題 36): 既に main に在る赤で、無関係な PR を止め続けない。
                 #   PR が新しい赤を足していなければ止めず、帰属を main と書く
@@ -116,12 +165,12 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
                 finally:
                     run(["git", "worktree", "remove", "--force", str(bwt)], check=False)
                 base_errs = {ln for ln in (rb.stdout + rb.stderr).splitlines() if ln.startswith("ERROR")} if rb.returncode else set()
-                if errs <= base_errs:
+                if same_rehearsal_failure(r, rb):
                     return True, (f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑。確定の予行は赤だが、"
                                   f"同じ赤が main だけでも出る (帰属は main・この PR は足していない):\n" + "\n".join(sorted(errs)[:4]) + warn_note)
                 new = sorted(errs - base_errs)
                 return False, (f"STOP: #{pr} をいまの main ({base[:8]}) に重ねると、確定の予行が一覧の外で止まる (次の確定を止める・"
-                               f"main だけでは出ない赤 {len(new)} 件):\n" + "\n".join(new[:4]))
+                               f"main だけでは出ない赤 {len(new)} 件、または未完了の実行):\n" + ("\n".join(new[:4]) if new else validation_diagnostic(r)))
             return True, f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑・確定の予行も通る" + warn_note
         return True, f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑" + warn_note
     finally:
@@ -156,25 +205,49 @@ _APPEND_LINE = re.compile(r'^(?:\s+(?:"|#|[A-Za-z_(\]\[f\'])|\}\)\s*$|_\w+_TAIL\
 _TAIL_OPEN = re.compile(r"^(_\w+_TAIL\.append\(\{)\s*$", re.M)
 
 
-def resolve_numbers_only(text: str) -> tuple[str | None, list[str]]:
-    """衝突の塊を、数だけが違う塊 (main 側を採る) と、両側が行を足しただけの塊 (両方を残す) に限って解く。
+def resolve_numbers_only(text: str, *, path: str | None = None) -> tuple[str | None, list[str]]:
+    """片側だけの変更、予算表の実測行数の差、両側による独立した追加に限って衝突を解く。
 
-    返り値: (解いた本文 か 解けなければ None, 解けなかった塊の頭)。数は後で sync_stated_counts.py --apply が実測から
-    書き直すので、main 側の数を採ってよい。行を足しただけの塊は在庫表の行・READ-THREADS の行の形で、順は main → PR。
+    返り値: (解いた本文 か 解けなければ None, 解けなかった塊の頭)。path は repository 相対。一般の数字には条番号・法令年・
+    版・上限もあるため置換しない。実測から直せる予算表の第 2 セルだけ main 側を採る。独立した追加の順は main → PR。
     """
     bad = []
 
+    def derived_count_only(ours, theirs):
+        if path != "docs/architecture/file-size-budget.md":
+            return False
+        rows = ours.splitlines(), theirs.splitlines()
+        if not rows[0] or len(rows[0]) != len(rows[1]):
+            return False
+        normalized = []
+        for side in rows:
+            matches = [re.fullmatch(r"(\|\s*`[^`|]+`\s*\|\s*)\d+(\s*\|.*)", row) for row in side]
+            if not all(matches):
+                return False
+            normalized.append([m.group(1) + "<measured-lines>" + m.group(2) for m in matches])
+        return normalized[0] == normalized[1]
+
     def fix(m):
         ours, base, theirs = m.group(1), m.group(2) or "", m.group(3)  # cherry-pick では ours = main 側 (HEAD)、theirs = PR の commit
+        if ours == theirs or (m.group(2) is not None and theirs == base):
+            return ours
+        if m.group(2) is not None and ours == base:
+            return theirs
         # 両側が同じ元の行を書き換えた (元の行がどちらにも残っていない) のは「行を足した」ではない (2026-11-16・1c の報告):
         #   T77 の載せ直し (#3398) で、30 が #3396 で直した submission-osd の OSD 5 の行と、PR が同じ行を古い理由のまま
-        #   書き換えた行が「表の行を足しただけ」として両方残り、古い形が戻った。数だけの違いと path の行 (main 側を採る) は従来どおり
-        _both = [ln for ln in base.splitlines(keepends=True) if ln.strip() and ln not in ours and ln not in theirs]
-        if re.sub(r"\d", "0", ours) == re.sub(r"\d", "0", theirs):
-            return ours
-        if not ours.strip() or not theirs.strip():
-            return ours + theirs
+        #   書き換えた行が「表の行を足しただけ」として両方残り、古い形が戻った。
         o, t = ours.splitlines(keepends=True), theirs.splitlines(keepends=True)
+        _both = [ln for ln in base.splitlines(keepends=True) if ln.strip() and ln not in o and ln not in t]
+        if derived_count_only(ours, theirs):
+            return ours
+        if m.group(2) is None:
+            bad.append("元の行が無く、独立した追加か変更かを判別できない")
+            return m.group(0)
+        if not ours.strip() or not theirs.strip():
+            if not base.strip():
+                return ours + theirs
+            bad.append("削除と変更が競合した: " + base.splitlines()[0][:70])
+            return m.group(0)
         # mutation の append-log の末尾 (2026-11-23・6d の依頼・fc): 5 人が同じ末尾に `_MUTATIONS_TAIL.append({…})` を 1 つずつ
         #   足すので、両側の entry の本文が同じ append の中で衝突する。両方を別々の append として残す (main → PR の順)。
         #   1 つの dict に融合させると片方の key が黙って消える (Check 480 の形) ので、間で閉じて開き直す
@@ -187,7 +260,7 @@ def resolve_numbers_only(text: str) -> tuple[str | None, list[str]]:
         # AS-OF の「未読スレッドの残り」の行 (2026-11-15・50 の依頼): 5 人の record_read が毎回この 1 行を書き換える。
         #   main 側を採り、PR 側の「直近の 1 件」は LOG の先頭へ移す (reland が書く)。件数は sync_stated_counts が
         #   READ-THREADS と THREAD-CANDIDATES から導き直す (498 (h) と同じ数え方)
-        if len(o) == len(t) == 1 and o[0].startswith(_ASOF_ROW) and t[0].startswith(_ASOF_ROW):
+        if path == "LICENSES/AS-OF.md" and len(o) == len(t) == 1 and o[0].startswith(_ASOF_ROW) and t[0].startswith(_ASOF_ROW):
             mo, mt = _RECENT.search(o[0]), _RECENT.search(t[0])
             if mt and (not mo or mo.group(1) != mt.group(1)):
                 MOVED_RECENT.append(mt.group(1))
@@ -203,7 +276,7 @@ def resolve_numbers_only(text: str) -> tuple[str | None, list[str]]:
                 for oi, bi, ti in zip(o, bl, t):
                     if oi == bi or oi == ti:
                         out_rows.append(ti)
-                    elif ti == bi or re.sub(r"\d", "0", oi) == re.sub(r"\d", "0", ti):
+                    elif ti == bi or derived_count_only(oi, ti):
                         out_rows.append(oi)
                     else:
                         bad.append("両側が同じ表の行を別々に書き換えた: " + bi[:70])
@@ -214,20 +287,25 @@ def resolve_numbers_only(text: str) -> tuple[str | None, list[str]]:
                 bad.append("PR 側が書き換えた表の行が main 側に元のまま在る (行数が違い、置き換える行を決められない): "
                            + next(ln for ln in bl if ln in o and ln not in t)[:70])
                 return m.group(0)
-            # 表の行は、先頭のセル (path や番号) が main 側に在る行を足さない —— 同じ path の行を両側とも残すと、予算表 (§2) に
-            #   同じ file の行が 2 つ並び Check 424c で止まった (2026-11-16・50 の報告・#3369 と #3372)。数は sync が実測から直す
+            # 同じ path / 番号の異なる行を main 側優先で落とすと、根拠や条件の修正まで消える。同じ行、元のままの PR 行、
+            #   予算表の実測行数だけの差以外は止める (単に 2 行を残すと、予算表の一意性も壊れる)。
             #   先頭のセルで同じ行と見なすのは、セルが path か番号のとき (予算表・反映の表) だけ。rounds/README の在庫表のように
             #   先頭が月 (「2002-10」) の表は、別の受領文の行まで落とすので、行全体で比べる
             def key(ln):
                 c = ln.split("|")[1].strip() if ln.count("|") >= 2 else ln
                 return c if re.fullmatch(r"`?[\w./\-]+/[\w./\-]+`?|`?[\w.\-]+\.(?:md|txt|py|js|json|yml)`?(?: \d+\.\d+)?|\d+(?:\.\d+)?", c) else ln
             have = {key(ln) for ln in o}
+            for ln in t:
+                same_key = [oi for oi in o if key(oi) == key(ln)]
+                if ln not in o and ln not in bl and same_key and not all(derived_count_only(oi, ln) for oi in same_key):
+                    bad.append("同じ key の表の行が異なる: " + ln[:70])
+                    return m.group(0)
             _rest = [ln for ln in t if ln not in o and key(ln) not in have and ln not in bl]  # 元の行は PR が足した行ではない
-            if _both and any(key(ln) == ln for ln in _rest):  # path でない行を両側が書き換えた
+            if _both:
                 bad.append("両側が同じ表の行を書き換えた: " + _both[0][:70])
                 return m.group(0)
             return ours + "".join(_rest)
-        if all(re.match(r"\d{4}-\d{2}-\d{2}\t", ln) for ln in o + t):
+        if all(re.match(r"\d{4}-\d{2}-\d{2}\t", ln) for ln in o + t) and not _both:
             return ours + "".join(ln for ln in t if ln not in o)
         # READ-THREADS-LOG の先頭の項目 (`- …` と空行): 5 人が同じ位置に 1 項目ずつ挿す。両方を残す (main → PR の順)
         if all(ln.startswith("- ") or not ln.strip() for ln in o + t) and not _both:
@@ -270,7 +348,7 @@ def reland(pr: str, info: dict) -> int:
                 continue
             files = [f for f in run(["git", "diff", "-z", "--name-only", "--diff-filter=U"], cwd=wt).stdout.split("\0") if f]
             for f in files:
-                solved, bad = resolve_numbers_only((wt / f).read_text(encoding="utf-8"))
+                solved, bad = resolve_numbers_only((wt / f).read_text(encoding="utf-8"), path=f)
                 if solved is None:
                     print(f"STOP: {f} に数以外の衝突がある ({bad})。手で載せ直す")
                     run(["git", "cherry-pick", "--abort"], cwd=wt, check=False)
@@ -285,8 +363,8 @@ def reland(pr: str, info: dict) -> int:
                 if h and item not in lt:
                     log.write_text(lt[:h.end()] + item + lt[h.end():], encoding="utf-8")
                     run(["git", "add", str(log)], cwd=wt)
-            run([sys.executable, ".github/scripts/sync_stated_counts.py", "--apply"], cwd=wt, check=False)
-            run([sys.executable, ".github/scripts/sync_size_table.py"], cwd=wt, check=False)  # 予算表の実測の行数
+            run([sys.executable, ".github/scripts/sync_stated_counts.py", "--apply"], cwd=wt)
+            run([sys.executable, ".github/scripts/sync_size_table.py"], cwd=wt)  # 予算表の実測の行数
             run(["git", "add", "-u"], cwd=wt)
             if run(["git", "diff", "--cached", "--quiet"], cwd=wt, check=False).returncode == 0:
                 # 件数だけの commit は、main 側を採って sync で導き直すと変更が残らない。--continue は "nothing to commit" で
@@ -294,18 +372,19 @@ def reland(pr: str, info: dict) -> int:
                 run(["git", "cherry-pick", "--skip"], cwd=wt)
                 continue
             run(["git", "-c", "core.editor=true", "cherry-pick", "--continue"], cwd=wt)
-        run([sys.executable, ".github/scripts/sync_stated_counts.py", "--apply"], cwd=wt, check=False)
+        run([sys.executable, ".github/scripts/sync_stated_counts.py", "--apply"], cwd=wt)
         # 予算表の行数も最後に揃える (2026-11-19 #3683: 衝突の無い載せ直しでは上のループの sync_size_table が走らず、PR と main の両方が
         #   UNIQUE-READING に行を足すと Check 424 の表の行数だけがずれて STOP した)。どちらの sync が書き換えたかは diff で見る
-        run([sys.executable, ".github/scripts/sync_size_table.py"], cwd=wt, check=False)
+        run([sys.executable, ".github/scripts/sync_size_table.py"], cwd=wt)
         run(["git", "add", "-u"], cwd=wt)
         if run(["git", "diff", "--cached", "--quiet"], cwd=wt, check=False).returncode != 0:
             run(["git", "commit", "-q", "-m", "chore: 載せ直しの後に、実測から導ける数と予算表の行数を sync_stated_counts.py --apply と "
                  "sync_size_table.py で書き直す"], cwd=wt)
         c = run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=wt, check=False)
         errors = [ln[:200] for ln in c.stdout.splitlines() if ln.startswith("ERROR:")]
-        if errors:
-            print("STOP: 載せ直した形で consistency が赤。手で直す:\n" + "\n".join(errors))
+        if not validation_passed(c):
+            print("STOP: 載せ直した形で consistency が赤または未完了。手で直す:\n" +
+                  ("\n".join(errors) if errors else validation_diagnostic(c)))
             return 1
         run(["git", "push", "-q", "-u", "origin", new], cwd=wt)
         title = json.loads(run(["gh", "pr", "view", pr, "--json", "title"]).stdout)["title"]
@@ -396,13 +475,17 @@ def main(argv: list[str]) -> int:
             if not _HUNK.search(text):
                 print(f"skip: {fn} に衝突の塊が無い")
                 continue
-            fixed, bad = resolve_numbers_only(text)
+            try:
+                relative = p.resolve().relative_to(ROOT).as_posix()
+            except ValueError:
+                relative = None
+            fixed, bad = resolve_numbers_only(text, path=relative)
             if fixed is None:
                 rc = 1
                 print(f"STOP: {fn} は解けない塊を持つ (file は変えていない): " + " / ".join(b[:80] for b in bad[:3]))
                 continue
             p.write_text(fixed, encoding="utf-8")
-            print(f"解いた: {fn} (数の行は main 側・足しただけの表の行は両方を main → 自分の順で残した) —— 読んでから git add する")
+            print(f"解いた: {fn} (片側の変更を保持・予算表の実測行数は main 側・独立した追加は両方を保持) —— 読んでから git add する")
         if MOVED_RECENT:
             print("注意: AS-OF の「直近の 1 件」で main 側を採った。自分の側の 1 件は LOG へ移す: " + " / ".join(MOVED_RECENT))
         return rc
@@ -417,6 +500,8 @@ def main(argv: list[str]) -> int:
         return 1
     bad_ci = [f'{c.get("name")}={c.get("conclusion") or c.get("status") or c.get("state")}' for c in info["statusCheckRollup"]
               if (c.get("conclusion") or c.get("state")) not in ("SUCCESS", "SKIPPED", "NEUTRAL")]
+    bad_ci += [f'validate-level-constraints={c.get("conclusion") or c.get("state")}' for c in info["statusCheckRollup"]
+               if c.get("name") == "validate-level-constraints" and (c.get("conclusion") or c.get("state")) != "SUCCESS"]
     # Architecture のパイプライン (validate-level-constraints) が起動しないことがある (trigger の取りこぼし・2026-11-15 に
     #   4 回)。CodeQL 系だけが緑だと「CI 緑」に見えるので、検査の本体が checks に無ければ止まる (50 の提案)
     if not any(c.get("name") == "validate-level-constraints" for c in info["statusCheckRollup"]):

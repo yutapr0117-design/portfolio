@@ -13,7 +13,7 @@
 (「ACD-1.0 …」「1.0 to 1.3 …」・試作の番号 T○○・「1.5 draft」など・72 の条件 —— その文は、名乗る版の本文で読む。当てる版だけを名乗る文には付けない)。
 条の本文は、その条の全文 (項・後の文を含む・`moved_clauses.clauses` の切り出し)。
 
-使い方 (CI では回さない):
+使い方 (本文の読み合わせは手で回す。自己対照だけ Check 489 で実行する):
     python3 .github/scripts/paraphrase_sheet.py [--version 1.4|1.5] [--out <dir>] [LICENSES/<file>.md …]
   既定の版は提出対象 (SUBMISSION-TARGET)。1.5 は作業中の草案の区切り線より下。**--version は文書の条番号をその版の番号として読む**
   —— 1.5 は条を付け替えたので、1.4 の番号のままの文書に --version 1.5 を当てると別の条が並ぶ (文書を renumber_refs.py で 1.5 の番号へ直してから当てる)。
@@ -31,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib_dossier import submission_target_version  # noqa: E402
 from checks_license_quotation import _OUTWARD470B  # noqa: E402
 from moved_clauses import ROOT, clauses  # noqa: E402
-from renumber_refs import document_reference, load_map  # noqa: E402
+from renumber_refs import document_reference, load_map, other_instrument_reference  # noqa: E402
 
 L = ROOT / "LICENSES"
 # 公開面 (2026-11-30): リポジトリの外の読み手 (採用者・AI のクローラ) が最初に読む file。PR 4497 で LICENSE と llms-full.txt の §3・§6.4・
@@ -57,50 +57,114 @@ ATOM = r"(?:" + NUM + r"|\([a-z]\)(?![0-9A-Za-z(]))"
 REF = re.compile(LABEL + r"(" + NUM + r")((?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|/|to\b|through\b|〜|～|–|—|-)\s*(?:" + LABEL + r")?" + ATOM + r")*)")
 STRIP = re.compile(r"\[[^\]]*\]\([^)]*\.md(?:#[^)]*)?\)|`[^`]*\.md(?:#[^`]*)?`|ACD-1\.\d[.-][\w.-]+\.(?:md|tsv)")
 FILE_BEFORE = re.compile(r"\.md`?\]?\)?\s*$")
-OTHER = re.compile(r"(?:Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
-                   r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)[^§.。|]{0,12}$")
 FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}|\bs\.\s?\d+\w*(?:\(\d+\))?|\d+\s*条(?:\s*\d+\s*項)?)\s*$")
 SELF = re.compile(r"^[^.。]{0,6}(?:above|below|of this (?:file|document|page)|上記|前述|後述|以下|この文書|本書)")
-VER = re.compile(r"ACD-1\.(\d)(?![\d.]\d)|(?<![\d.§\w-])1\.(\d)(?:\s*(?:to|〜|–|-|から)\s*1\.(\d))?(?=\s*(?:の|は|で|から|まで|では|draft|草案|'s|\)|,|、|・))")
+VER = re.compile(
+    r"(?:(?:ACD-1\.(?P<named>\d+)(?![\d.]\d))|"
+    r"(?<![\d.§\w-])1\.(?P<bare>\d+)(?=\s*(?:の|は|で|から|まで|では|draft|草案|'s|\)|,|、|・|to|[〜～–—-])))"
+    r"(?:\s*(?:to|[〜～–—-]|から)\s*(?:ACD-)?1\.(?P<end>\d+)(?![\d.]\d))?"
+)
 TRIAL = re.compile(r"\bT\d{1,3}\b|earlier version|as adopted on|草案では|the draft|1\.5 draft")
 
 
 def named_versions(s: str) -> set[str]:
-    """文が名乗る版 (1.N)。範囲 (1.0 to 1.3) は間を埋める。md の file 名は先に外してある。"""
+    """文が名乗る版 (1.N)。範囲 (1.0 to 1.3) は間を埋める。md の file 名は先に外してある。
+
+    >>> sorted(named_versions("ACD-1.0 to ACD-1.3"))
+    ['1.0', '1.1', '1.2', '1.3']
+    >>> named_versions("§1.2 の見出し")
+    set()
+    """
     out = set()
     for m in VER.finditer(s):
-        a = m.group(1) or m.group(2)
-        b = m.group(3) or a
+        a = m["named"] or m["bare"]
+        b = m["end"] or a
         out |= {f"1.{k}" for k in range(int(a), int(b) + 1)}
     return out
 
 
 ITEM = re.compile(r"^\s*(?:[-*+]\s|\d+[.)]\s|#{1,6}\s|>\s)")
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+
+
+def quote_line(line: str) -> tuple[int, str]:
+    """明示された Markdown 引用の深さと中身。本文のインデントは残す。"""
+    depth = 0
+    while match := re.match(r"^ {0,3}>[ \t]?(.*)$", line):
+        depth += 1
+        line = match.group(1)
+    return depth, line
 
 
 def sentences(text: str) -> list[tuple[int, str]]:
-    """(行番号, 文)。表の行は 1 行を 1 文。それ以外は段落 (箇条・見出し・引用の行で切る) をつないで文に切り、文ごとに始まりの行を返す。"""
+    r"""(行番号, 文)。引用の同じ深さの折返しもつなぎ、限定句を行の途中で落とさない。
+
+    空の引用行・箇条・見出し・表・fence・引用の深さの変更は境界として保つ。
+    引用内の fenced code は従来どおり行ごとに扱い、散文の継続へ混ぜない。
+    >>> sentences('> Section 6.2 concerns only\n> the Dedicator rights.\n')
+    [(1, 'Section 6.2 concerns only the Dedicator rights.')]
+    >>> sentences('> Section 6.2 applies.\n> Section 6.3 differs.')
+    [(1, 'Section 6.2 applies.'), (2, 'Section 6.3 differs.')]
+    >>> sentences('> Section 6.2 applies\n>\n> only to this example.')
+    [(1, 'Section 6.2 applies'), (3, 'only to this example.')]
+    >>> sentences('> - Section 6.2 applies\n>   to the rights.\n> - Section 6.3 differs.')
+    [(1, '- Section 6.2 applies to the rights.'), (3, '- Section 6.3 differs.')]
+    >>> sentences('> ## Heading\n> Section 6.2 applies.')
+    [(1, '## Heading'), (2, 'Section 6.2 applies.')]
+    >>> sentences('> Section 6.2 applies\n>> only in another quote.\n> Section 6.3 differs.')
+    [(1, 'Section 6.2 applies'), (2, 'only in another quote.'), (3, 'Section 6.3 differs.')]
+    >>> sentences('> | Field | Value |\n> | Section 6.2 | One |\n> | Section 6.3 | Two |')
+    [(1, '| Field | Value |'), (2, '| Section 6.2 | One |'), (3, '| Section 6.3 | Two |')]
+    >>> sentences('Section 6.2 applies\nonly to the rights.\n\nSection 6.3 differs.')
+    [(1, 'Section 6.2 applies only to the rights.'), (4, 'Section 6.3 differs.')]
+    >>> sentences('> > Section 6.2 applies\n> > only to the rights.')
+    [(1, 'Section 6.2 applies only to the rights.')]
+    >>> sentences('> Section 6.2 applies\nUnquoted text is separate.')
+    [(1, 'Section 6.2 applies'), (2, 'Unquoted text is separate.')]
+    >>> sentences('> Section 6.2 applies\n> ```text\n> other words\n> across lines\n> ```\n> Section 6.3 differs.')
+    [(1, 'Section 6.2 applies'), (2, '```text'), (3, 'other words'), (4, 'across lines'), (5, '```'), (6, 'Section 6.3 differs.')]
+    >>> sentences('> ~~~\n> Section 6.2 applies\n> only to an example.\n> ~~~')
+    [(1, '~~~'), (2, 'Section 6.2 applies'), (3, 'only to an example.'), (4, '~~~')]
+    >>> [n for n, text in sentences("See §4.1." + chr(10) + "See §4.1.")]
+    [1, 2]
+    """
     out = []
-    lines = text.split("\n")
+    lines = [quote_line(line) for line in text.split("\n")]
     i = 0
+    quote_fence = None
     while i < len(lines):
-        if not lines[i].strip():
+        depth, line = lines[i]
+        if quote_fence and depth < quote_fence[2]:
+            quote_fence = None
+        marker = FENCE.match(line)
+        opens_fence = marker and (marker[1][0] != "`" or "`" not in marker[2])
+        single = bool(depth and (quote_fence or opens_fence))
+        if single:
+            if quote_fence:
+                if (marker and depth == quote_fence[2] and marker[1][0] == quote_fence[0]
+                        and len(marker[1]) >= quote_fence[1] and not marker[2].strip()):
+                    quote_fence = None
+            else:
+                quote_fence = (marker[1][0], len(marker[1]), depth)
+        if not line.strip():
             i += 1
             continue
-        if lines[i].lstrip().startswith("|"):
-            out.append((i + 1, lines[i]))
+        if line.lstrip().startswith("|") or (depth and re.match(r"^\s*#{1,6}\s", line)):
+            out.append((i + 1, line))
             i += 1
             continue
         starts, buf = [], []
-        while i < len(lines) and lines[i].strip() and not lines[i].lstrip().startswith("|") and (not buf or not ITEM.match(lines[i])):
+        while (i < len(lines) and lines[i][0] == depth and lines[i][1].strip()
+               and not lines[i][1].lstrip().startswith("|")
+               and (not buf or (not single and not ITEM.match(lines[i][1]) and not (depth and FENCE.match(lines[i][1]))))):
             starts.append((sum(len(x) + 1 for x in buf), i + 1))
-            buf.append(lines[i].strip())
+            buf.append(lines[i][1].strip())
             i += 1
         para, pos = " ".join(buf), 0
         for s in re.split(r"(?<=[.!?])\s+(?=[A-Z*(\[§])|(?<=。)", para):
             if s.strip():
                 at = para.find(s, pos)
-                pos = max(pos, at)
+                pos = at + len(s)
                 out.append((max(ln for off, ln in starts if off <= max(at, 0)), s.strip()))
     return out
 
@@ -158,6 +222,8 @@ def reference_numbers(match: re.Match, known: dict[str, str]) -> list[str]:
     >>> known = {f"4.{i}": "clause" for i in range(1, 7)}
     >>> reference_numbers(REF.search("Sections 4.1 to 4.6"), known)
     ['4.1', '4.2', '4.3', '4.4', '4.5', '4.6']
+    >>> reference_numbers(REF.search("Sections 4.1, 4.2, and 4.3"), known)
+    ['4.1', '4.2', '4.3']
     >>> reference_numbers(REF.search("§4.1、4.6"), known)
     ['4.1', '4.6']
     >>> reference_numbers(REF.search("§4.1〜4.6"), known)
@@ -227,7 +293,7 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
         for m in REF.finditer(s):
             pre = s[max(0, m.start() - 40):m.start()]
             post = s[m.end():m.end() + 30]
-            if document_reference(s, m) or FILE_BEFORE.search(pre) or OTHER.search(pre) or FOREIGN.search(pre) or SELF.search(post):
+            if document_reference(s, m) or FILE_BEFORE.search(pre) or other_instrument_reference(pre) or FOREIGN.search(pre) or SELF.search(post):
                 continue
             _known = union_clauses(cl, both[1]) if both else cl
             refs.extend(x for x in reference_keys(m, _known) if x not in refs)
@@ -257,6 +323,11 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
             body = "<br>".join(f"**§{x}** {cl[x.split('(')[0]]}" for x in refs).replace("|", "\\|")
         rows.append(f"| {ln} | {mark}{raw.replace('|', '¦')} | {body} |")
     return rows, n, nv
+
+
+def sheet_filename(shown: str) -> str:
+    """既存の出力名を保つ。衝突は呼出側が全入力について書込み前に確認する。"""
+    return re.sub(r"^\.", "_", shown.replace("/", "__")) + ".sheet.md"
 
 
 def main(argv: list[str]) -> int:
@@ -299,6 +370,17 @@ def main(argv: list[str]) -> int:
     files = named or (sorted({p for g in (*_OUTWARD470B, "ADOPTING.md", "ACD-OSI-BOTTLENECKS*.md") for p in L.glob(g)})
                       + [ROOT / x for x in PUBLIC if (ROOT / x).exists()])
     if out:
+        # '/' と '__'、先頭の '.' と '_' は同じ出力名になり得る。
+        # 後の文書が先の表を消してから「全冊成功」と言わないよう先に全件を見る。
+        planned: dict[str, Path] = {}
+        for f in files:
+            shown = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else str(f)
+            name = sheet_filename(shown)
+            if name in planned:
+                print(f"ERROR: sheet output collision: {planned[name]} and {f} -> {name}. "
+                      "Use separate output directories or distinct source paths.", file=sys.stderr)
+                return 2
+            planned[name] = f
         out.mkdir(parents=True, exist_ok=True)
     total = 0
     _own_cl: dict[str, dict[str, str]] = {}
@@ -323,8 +405,7 @@ def main(argv: list[str]) -> int:
                     + (f" —— 文書の {version} の番号を {to[0]} の条へ写して並べる" if to else "") + "）\n\n"
                     f"条を名指す文 **{n}**（うち版を名乗る **{nv}** —— その版の本文で読む）。判定はしない。各行を条の本文に当て、"
                     "落ちた但し書き・強めた語・消えた文を探す。\n\n| 行 | 文 | 条の本文 |\n| --: | :-- | :-- |\n")
-            _rel = re.sub(r"^\.", "_", _shown.replace("/", "__"))  # .well-known は隠し file にしない
-            (out / f"{_rel}.sheet.md").write_text(head + "\n".join(rows) + "\n", encoding="utf-8")
+            (out / sheet_filename(_shown)).write_text(head + "\n".join(rows) + "\n", encoding="utf-8")
     print(f"合計 {total} 文（{len(files)} 冊・ACD-{version}" + (f" → {to[0]}" if to else "") + "）")
     return 0
 

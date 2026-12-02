@@ -73,9 +73,16 @@ def verify_sources(meta: dict, rows: list[str]) -> bool:
     指摘・オーナーが渡した)。census の sha256 も照合するので、census と取得物が別の時点のものなら止まる。
     """
     cells = [[c.strip().strip("`") for c in ln.split("|")] for ln in rows]
+    # 列の欠落・増加で分類の位置が変わった表を、完全な比較と扱わない。
+    if any(len(c) != 13 for c in cells):
+        print("ERROR: the comparison is incomplete: malformed census row (expected 11 columns).", file=sys.stderr)
+        return False
     ids = [c[1] for c in cells]
-    digests = meta.get("sha256")
     issues = []
+    if not isinstance(meta, dict):
+        meta = {}
+        issues.append("the source manifest is not an object")
+    digests = meta.get("sha256")
     if not ids or len(set(ids)) != len(ids):
         issues.append("the census is empty or has duplicate identifiers")
     if meta.get("approved_nondeprecated") != len(ids):
@@ -88,7 +95,17 @@ def verify_sources(meta: dict, rows: list[str]) -> bool:
     if set(digests) != set(ids):
         issues.append("the census identifiers and the source checksum manifest differ")
     for c in cells:
+        if len(c) != 13:
+            issues.append(f"{c[1]}: the census row does not have all 11 columns")
+            continue
         lid, recorded = c[1], c[2]
+        grant, scope = c[4], c[5]
+        express_grants = {"明示", "明示（不行使）"}
+        if grant not in express_grants | {"0", "M-免責", "M-留保", "M-方針", "選択式"}:
+            issues.append(f"{lid}: the census patent-grant classification is missing or unknown: {grant!r}")
+        expected_scopes = {"S1", "S2", "S3"} if grant in express_grants else {"—"}
+        if scope not in expected_scopes:
+            issues.append(f"{lid}: the census scope classification is missing or inconsistent with {grant!r}: {scope!r}")
         source = CACHE / f"{lid}.txt"
         if not source.is_file():
             issues.append(f"{lid}: the SPDX source is missing")
@@ -110,9 +127,13 @@ def verify_sources(meta: dict, rows: list[str]) -> bool:
 def express(rows: list[str]) -> int:
     ids = []
     for ln in rows:
-        cells = [c.strip() for c in ln.split("|")]
+        cells = [c.strip().strip("`") for c in ln.split("|")]
         if len(cells) > 4 and cells[4].startswith("明示"):
             ids.append(cells[1].strip("`"))
+    if not ids:
+        print("ERROR: no licences with an express patent grant were selected; no comparison result is given.",
+              file=sys.stderr)
+        return 2
     missing = []
     for lid in sorted(ids):
         t = " ".join((CACHE / f"{lid}.txt").read_text(encoding="utf-8", errors="replace").split())
@@ -136,15 +157,19 @@ def main() -> int:
     if not (CACHE / "_meta.json").exists():
         print(f"SPDX sources not found in {CACHE}. Run first: python3 .github/scripts/generate_gap_census.py --fetch")
         return 2
-    meta = json.loads((CACHE / "_meta.json").read_text(encoding="utf-8"))
-    rows = [ln for ln in CENSUS.read_text(encoding="utf-8").splitlines() if ln.startswith("| `")]
+    try:
+        meta = json.loads((CACHE / "_meta.json").read_text(encoding="utf-8"))
+        rows = [ln for ln in CENSUS.read_text(encoding="utf-8").splitlines() if ln.startswith("| `")]
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: the census or source manifest cannot be read: {exc}", file=sys.stderr)
+        return 2
     if not verify_sources(meta, rows):
         return 2
     if "--express" in sys.argv:
         return express(rows)
     beyond = []
     for ln in rows:
-        cells = [c.strip() for c in ln.split("|")]
+        cells = [c.strip().strip("`") for c in ln.split("|")]
         if len(cells) > 5 and cells[5] in ("S2", "S3"):
             beyond.append(cells[1].strip("`"))
     print(f"# SPDX licenseListVersion {meta.get('licenseListVersion')} / releaseDate {meta.get('releaseDate')} / "

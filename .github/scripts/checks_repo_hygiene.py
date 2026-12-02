@@ -81,7 +81,7 @@ def run(ctx):
     # hashes but never parsed the application/ld+json blocks. JSON-LD is the core AIO
     # structured-data asset and is hand-edited (e.g. the Zenn subjectOf/citation lists),
     # so a stray comma/bracket would ship invalid structured data silently.
-    import json as _json32
+    from _lib_json_numbers import loads_json
     import re as _re32
     _idx32 = ROOT / "index.html"
     if _idx32.exists():
@@ -93,7 +93,7 @@ def run(ctx):
             warnings.append("Check 32: no application/ld+json blocks found in index.html")
         for _i32, _b32 in enumerate(_blocks32):
             try:
-                _json32.loads(_b32)
+                loads_json(_b32)
                 check(True, f"index.html JSON-LD block #{_i32} parses as valid JSON", "")
             except Exception as _e32:  # noqa: BLE001
                 check(False, "", f"Check 32: index.html JSON-LD block #{_i32} is INVALID JSON: {_e32}")

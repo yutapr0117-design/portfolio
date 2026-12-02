@@ -14,6 +14,56 @@ import re
 import subprocess
 
 
+def message_version_claims(submission):
+    """送る材料の版名と、出来事として限定されていない別の版を返す。"""
+    text = re.sub(r"<!--\s*SUPERSEDED-LETTER:[^>]*-->.*?<!--\s*/SUPERSEDED-LETTER\s*-->", " ", submission, flags=re.S)
+    target_match = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", text)
+    target = target_match.group(1) if target_match else None
+    # 2026-11-23 (議題3b): §B.0 は送る手紙から、オーナーが自分の言葉で書くための事実と表になった。
+    # 別の版の名は出来事の文脈を持つ文だけに在ってよい。file 名 (ACD-1.0.gap-measurements.md など) は版の主張に数えない。
+    start = text.find("### B.0 Facts for the owner's message")
+    end = text.find("### B.1 ", start + 1) if start >= 0 else -1
+    material = text[start:end] if 0 <= start < end else ""
+    # sent を present/represents/unsent、record を unrecorded の一部として拾うと、
+    # 現在形で別の版を提出すると述べても、過去の出来事として照合から外れてしまう。
+    historical = re.compile(r"\b(?:post(?:ed|ings?)|sent|drafted|record(?:ed|s|ing)?|history|was rejected)\b|→", re.I)
+    ids, bad = [], set()
+    for match in re.finditer(r"(?<![\w-])(ACD-\d+\.\d+)(?!\.[A-Za-z])", material):
+        version = match.group(1)
+        ids.append(version)
+        sentence = material[max(material.rfind(". ", 0, match.start()), material.rfind("\n", 0, match.start()), 0):
+                            min(x for x in (material.find(". ", match.end()), material.find("\n", match.end()), len(material)) if x >= 0)]
+        if target and version != target and not historical.search(sentence):
+            bad.add(version)
+    return target, ids, sorted(bad)
+
+
+def message_version_selftest_errors():
+    """現在の主張に似た部分語を、実際の 472o の読取へ渡して履歴の免除と区別する。"""
+    head = ("<!-- SUBMISSION-TARGET: ACD-1.4 -->\n### B.0 Facts for the owner's message\n"
+            "ACD-1.4 is the target. ACD-1.4 is attached. ACD-1.4 is under review.\n")
+    cases = (
+        ("The submission presents ACD-1.4 for approval.", False),
+        ("The submission presents ACD-1.0 for approval.", True),
+        ("ACD-1.0 represents the submitted text.", True),
+        ("The unrecorded target is ACD-1.0.", True),
+        ("The unsent target is ACD-1.0.", True),
+        ("ACD-1.0 is the text for approval.", True),
+        ("ACD-1.0 was sent to the list in August.", False),
+        ("ACD-1.0 WAS POSTED on 2026-08-26.", False),
+        ("ACD-1.0 appears here as a record.", False),
+        ("ACD-1.0 was recorded on 2026-08-26.", False),
+        ("The earlier postings concerned ACD-1.0.", False),
+        ("ACD-1.0 → ACD-1.4 is the historical comparison.", False),
+    )
+    problems = []
+    for sentence, wanted in cases:
+        target, ids, bad = message_version_claims(head + sentence + "\n### B.1 Reference material\n")
+        if target != "ACD-1.4" or ids.count(target) < 3 or bool(bad) != wanted:
+            problems.append(f"472o version context: {sentence}")
+    return problems
+
+
 def run(ctx):
     """Run the entry-face sub-checks of 472. ctx carries shared check()/ROOT by reference."""
     ROOT = ctx.ROOT
@@ -116,25 +166,10 @@ def run(ctx):
     # 472o — 送る本文が述べる ACD の版が、提出対象であること (2026-11-07)。472f は欄の 16 箇所しか見ず、切り替えた日に
     #   "I affirm that ACD-1.0 complies" のように本文が別の版の適合を宣言したまま送られるところだった。
     _sub472o = (ROOT / "LICENSES" / "ACD-1.0.submission.md").read_text(encoding="utf-8")
-    _sub472o = re.sub(r"<!--\s*SUPERSEDED-LETTER:[^>]*-->.*?<!--\s*/SUPERSEDED-LETTER\s*-->", " ", _sub472o, flags=re.S)
-    _tg472o = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", _sub472o)
-    # 2026-11-23 (議題 3b の C′): §B.0 は送る手紙から、オーナーが自分の言葉で書くための材料 (事実の箇条と表) になった。材料の
-    #   中の版の名は提出対象であること。別の版の名は、出来事の文脈 (posted・sent・drafted・→ の差・record・history) の文だけに
-    #   在ってよい。file 名 (ACD-1.0.gap-measurements.md など) は版の主張ではないので数えない
-    _start472o = _sub472o.find("### B.0 Facts for the owner's message")
-    _end472o = _sub472o.find("### B.1 ", _start472o + 1) if _start472o >= 0 else -1
-    _b472o = _sub472o[_start472o:_end472o] if 0 <= _start472o < _end472o else ""
-    _ids472o, _bad472o = [], set()
-    for _mo in re.finditer(r"(?<![\w-])(ACD-\d+\.\d+)(?!\.[A-Za-z])", _b472o):
-        _ids472o.append(_mo.group(1))
-        _sent = _b472o[max(_b472o.rfind(". ", 0, _mo.start()), _b472o.rfind("\n", 0, _mo.start()), 0):
-                       min(_x for _x in (_b472o.find(". ", _mo.end()), _b472o.find("\n", _mo.end()), len(_b472o)) if _x >= 0)]
-        if _tg472o and _mo.group(1) != _tg472o.group(1) and not re.search(r"post(?:ed|ing)|sent|drafted|→|record|history|was rejected", _sent):
-            _bad472o.add(_mo.group(1))
-    _sup472o = True  # 材料の形では提出対象の名が 3 つ以上在れば足りる
-    _bad472o = sorted(_bad472o)
+    # §B.0 はオーナーが自分の言葉で書くための材料。履歴の語は単語全体で照合する。
+    _tg472o, _ids472o, _bad472o = message_version_claims(_sub472o)
     check(
-        sum(1 for _i in _ids472o if _tg472o and _i == _tg472o.group(1)) >= 3 and not _bad472o,
+        sum(1 for _i in _ids472o if _tg472o and _i == _tg472o) >= 3 and not _bad472o,
         f"Check 472o: 送る本文が述べる ACD の版 {len(_ids472o)} 箇所が提出対象に合う",
         (f"Check 472o: 送る本文が提出対象でない版を述べている: {_bad472o or '本文か提出対象を読めない'}。"
          "別の版の適合を宣言したまま送らないよう、1 文ずつ読んで提出対象へ向ける"),
@@ -146,10 +181,15 @@ def run(ctx):
     #   d7 の注意: 題の行に当たらない sed は 0 行を出し、shasum は空の値 (e3b0c442…) を返すので、「一致」だけを見ると空の値で緑に
     #   なる。行数と語数 (length_sites の「題名から」と同じ数え方) も照らし、空なら RED にする
     import hashlib as _h472p
+    import doctest as _dt472p
+    import _lib_review_commands as _commands472p
     _sub472p = (ROOT / "LICENSES" / "ACD-1.0.submission.md").read_text(encoding="utf-8")
-    _row472p = next((_l for _l in _sub472p.splitlines() if _l.startswith("| Canonical text |")), "")
+    from submission_gate import canonical_attachment_row, attachment_selftest_errors
     _tg472p = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", _sub472p)
-    _bad472p = []
+    _row472p, _bad472p = canonical_attachment_row(_sub472p, _tg472p.group(1) if _tg472p else "(提出対象不明)")
+    _bad472p.extend(f"添付の自己対照: {_case}" for _case in attachment_selftest_errors())
+    if _dt472p.testmod(_commands472p, verbose=False).failed:
+        _bad472p.append("検証コマンドの完了状態の自己検査が失敗")
     _vals472p = re.search(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", _row472p)
     # 再現のコマンドは shasum -a 256 (mac) と sha256sum (Linux) のどちらの形も読む。欄に両方を併記すれば両方を照らす
     #   (2026-11-24・d7 の候補・6d の依頼: Linux の審査者は sha256sum を使うことが多い)
@@ -179,10 +219,10 @@ def run(ctx):
                 _tool472p = "sha256sum" if _sh472p.which("sha256sum") else "shasum -a 256"
             _cmd_shell472p = _c472p.group(0).strip("`").replace("\\|", "|").replace(_c472p.group(2), _tool472p)
             _run472p = subprocess.run(_cmd_shell472p, shell=True, cwd=ROOT, capture_output=True, text=True)
-            _shell_sha472p = (_run472p.stdout.split() or [""])[0]
-            if _shell_sha472p != _sha472p:
-                _bad472p.append(f"欄のコマンド ({_c472p.group(2)}) を shell で実行した SHA-256 {_shell_sha472p[:12] or '(出力なし)'}… が、"
-                                f"切り出しの {_sha472p[:12]}… と違う (この環境の sed が欄の形を同じに読まない)")
+            _problem472p = _commands472p.sha256_result_problem(
+                _run472p.returncode, _run472p.stdout, _run472p.stderr, _sha472p)
+            if _problem472p:
+                _bad472p.append(f"欄のコマンド ({_c472p.group(2)}) の実行: {_problem472p}")
         if not _n_lines472p or not _n_words472p:
             _bad472p.append(f"再現のコマンドの出力が空 ({_src472p.name} に区切り線が無いか、その下が空)")
         _want472p = (int(_vals472p.group(1).replace(",", "")), int(_vals472p.group(2).replace(",", "")), _vals472p.group(3))

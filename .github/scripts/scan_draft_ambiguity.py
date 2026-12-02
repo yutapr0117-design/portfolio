@@ -60,9 +60,9 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from measure_clause_overlap import clauses  # noqa: E402
+from moved_clauses import clauses, working_draft  # noqa: E402
+from scan_draft_terms import GROUP, reference_targets  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2]
 RULE = "-" * 80
 # 定義語ではないが大文字で書く語 (固有名・見出しの語・文書の語)
 PROPER = {"Section", "Sections", "Article", "Directive", "EU", "English", "SPDX", "ACD", "AS", "IS", "Autonomous",
@@ -76,7 +76,69 @@ STANDARD = re.compile(r"\b(reasonabl[ey]|substantial(?:ly)?|material(?:ly)?(?= (
 MODAL = re.compile(r"\b(shall|must|will)\b", re.I)
 ARCHAIC = re.compile(r"\b(herein|hereunder|hereby|hereto|thereof|therein|thereunder|aforesaid|aforementioned|said(?= [a-z]+\b(?! that)))\b", re.I)
 PRIORITY = re.compile(r"\b(subject to|notwithstanding|despite|prevails? over|takes? precedence over|does not (?:narrow|limit|affect|reduce))"
-                      r" (?:anything in |any provision of |the |)Sections? (\d+(?:\.\d+)?)", re.I)
+                      r" (?:anything in |any provision of |the |)Sections? (" + GROUP + r")", re.I)
+PRIORITY_SOURCE = re.compile(r"\bSections? (" + GROUP + r")\s+(?:(?:is|are|shall be|will be)\s+)?$", re.I)
+BARE_PRIORITY = re.compile(r"\bSections? (" + GROUP + r") (?:prevails?|takes? precedence)\b(?! over\b)", re.I)
+NEGATED_PRIORITY = re.compile(r"\b(?:not|never|neither|without(?: being)?)(?: (?:necessarily|ever))?\s+$", re.I)
+
+
+def priority_graph(flat: dict[str, str]):
+    """明示された主語と向きを保つ。辺は下位の条から優先する条へ向ける。
+
+    >>> _, edges = priority_graph({'1.1': 'This rule prevails over Section 2.1.', '2.1': 'Subject to Section 1.1.'})
+    >>> dict(edges)
+    {'2.1': {'1.1'}}
+    >>> _, edges = priority_graph({'1.1': 'This rule does not affect Section 2.1.', '2.1': 'This rule does not narrow Section 1.1.'})
+    >>> dict(edges)
+    {}
+    >>> _, edges = priority_graph({'1.1': 'Section 2.1 is subject to Section 3.1.', '2.1': '', '3.1': ''})
+    >>> dict(edges)
+    {'2.1': {'3.1'}}
+    >>> _, edges = priority_graph({'1.1': 'Subject to Section 2.1(a).', '2.1': ''})
+    >>> dict(edges)
+    {'1.1': {'2.1(a)'}}
+    >>> _, edges = priority_graph({'1.1': 'This rule is not subject to Section 2.1.'})
+    >>> dict(edges)
+    {}
+    >>> _, edges = priority_graph({'1.1': 'This rule is not only subject to Section 2.1.'})
+    >>> dict(edges)
+    {'1.1': {'2.1'}}
+    """
+    def nodes(group):
+        out = set()
+        for target in reference_targets(group, set(flat)):
+            if target.isdigit():
+                out.update({k for k in flat if k.split('.')[0] == target} or {target})
+            else:
+                out.add(target)
+        return out
+
+    mentions, edges = [], defaultdict(set)
+    for k, v in flat.items():
+        for match in PRIORITY.finditer(v):
+            if NEGATED_PRIORITY.search(v[:match.start()]):
+                continue
+            named = PRIORITY_SOURCE.search(v[:match.start()])
+            sources = nodes(named[1]) if named else {k}
+            targets = nodes(match[2])
+            mentions.append((k, v[named.start() if named else match.start():match.end()]))
+            relation = match[1].lower()
+            if relation.startswith('does not '):
+                continue  # 非干渉を優先の辺へ変えない。読む句の一覧には残す。
+            for source in sources:
+                for target in targets:
+                    if relation == 'subject to':
+                        edges[source].add(target)
+                    else:
+                        edges[target].add(source)
+        for match in BARE_PRIORITY.finditer(v):
+            if NEGATED_PRIORITY.search(v[:match.start()]):
+                continue
+            mentions.append((k, match.group()))
+            for target in nodes(match[1]):
+                if target != k:  # 自身が prevails と言うだけでは、何に優先するかは指定していない。
+                    edges[k].add(target)
+    return mentions, edges
 
 
 def defined_terms(text: str) -> dict[str, str]:
@@ -152,19 +214,84 @@ def this_section_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
 
 def negated_condition_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
     """(r) 条件の句 (Where / If / Unless / To the extent / So far as) の中に否定と or / nor が在るもの。Check 468ab が 0 を保つ
-    (T126 で §14.2 を 0 にした・2026-11-20)。"whether or not" は条件の句に数えない。"""
+    (T126 で §14.2 を 0 にした・2026-11-20)。"whether or not" は条件の句に数えない。
+    cannot も否定として読む。登録済みの §9.2 mutation がこの形を戻す (2026-12-01)。
+
+    >>> negated_condition_hits({'9.2': 'If it cannot be reformed or enforced, it is severed.'})
+    [('9.2', 'If it cannot be reformed or enforced')]
+    >>> negated_condition_hits({'9.2': 'If it cannot be reformed, it is severed.'})
+    []
+    >>> negated_condition_hits({'9.2': 'If it can be reformed or enforced, it is retained.'})
+    []
+    
+
+    >>> condition = 'Where Section 14.1 does not permit the exclusion or limitation of a liability'
+    >>> negated_condition_hits({'14.2': condition + ', it is limited.'})
+    [('14.2', 'Where Section 14.1 does not permit the exclusion or limitation of a liability')]
+    >>> negated_condition_hits({'14.2': condition.upper() + ', IT IS LIMITED.'})[0][1] == condition.upper()
+    True
+    >>> long_condition = 'If ' + 'an applicable provision ' * 9 + 'does not permit exclusion or limitation'
+    >>> negated_condition_hits({'8.2': long_condition + ', the rest applies.'})[0][1] == long_condition
+    True
+    >>> negated_condition_hits({'14.2': 'Where Section 14.1 permits exclusion or limitation, it is not effective.'})
+    []
+    >>> negated_condition_hits({'14.2': 'Whether or not Section 14.1 applies, the right survives.'})
+    []
+    >>> negated_condition_hits({'8.2': 'IF neither exclusion nor limitation is permitted; the rest applies.'})
+    [('8.2', 'IF neither exclusion nor limitation is permitted')]
+    """
     out = []
     for k, v in flat.items():
-        for m in re.finditer(r"(?:^|[.;:]\s+|,\s+|\(\w\)\s+)((?:[Ww]here|[Ii]f|[Uu]nless|[Tt]o the extent(?: that)?|[Ss]o far as)\b[^,.;]{0,160}?)(?=,|\.|;)", v):
+        # 条番号・数値の点は条件の終端ではない。160 字で黙って落とさず、大小文字を含めて条件全体を読む。
+        for m in re.finditer(r"(?:^|[.;:]\s+|,\s+|\(\w\)\s+)"
+                             r"((?:Where|If|Unless|To the extent(?: that)?|So far as)\b"
+                             r"(?:[^,.;]|(?<=\d)\.(?=\d))*)(?=,|[.;](?!\d)|$)", v, re.I):
             c = m.group(1)
-            if re.search(r"\b(?:not|no|neither|never|without)\b", c) and re.search(r"\b(?:or|nor)\b", c):
+            if re.search(r"\b(?:not|no|neither|never|without|cannot)\b", c, re.I) and re.search(r"\b(?:or|nor)\b", c, re.I):
                 out.append((k, c))
     return out
 
 
 def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     """(k) 責任を外す条が、同じ節のどの条も例外として名指していない Dedicator の約束の条 (問い 9 (a) の型)。
-    Check 468ab が 0 を保つ (T83・T88 で 0 にした)。"""
+    Check 468ab が 0 を保つ (T83・T88 で 0 にした)。参照だけでは例外・優先関係を証明しない。
+
+    >>> promise = {'5.1': 'The Dedicator covenants not to sue You.'}
+    >>> limit = 'THE DEDICATOR IS NOT LIABLE FOR DAMAGE ARISING OUT OF THIS DEDICATION.'
+    >>> def gaps(extra='', covenant=promise['5.1']):
+    ...     return [row[2] for row in limiter_gaps({'5.1': covenant, '14.1': limit + extra})]
+    >>> gaps(' See Section 5.1.')
+    [['5.1']]
+    >>> gaps(' Section 14 excludes liability for a breach of Section 5.1.')
+    [['5.1']]
+    >>> gaps(' Section 14 does not limit liability for breach of Section 5.1.')
+    []
+    >>> gaps(' Section 14 does limit liability for breach of Section 5.1.')
+    [['5.1']]
+    >>> gaps(' Section 13 does not limit liability for breach of Section 5.1.')
+    [['5.1']]
+    >>> gaps(' Section 14 does not limit liability for misconduct. See Section 5.1.')
+    [['5.1']]
+    >>> gaps(covenant=promise['5.1'] + ' See Section 14.')
+    [['5.1']]
+    >>> gaps(covenant=promise['5.1'] + ' This covenant is subject to Section 14.')
+    []
+    >>> gaps(covenant=promise['5.1'] + ' This covenant is not subject to Section 14.')
+    [['5.1']]
+    >>> cases = {**promise, '2.5': promise['5.1'], '8.6': promise['5.1'], '14.1': limit,
+    ...          '14.2': "Section 14 does not limit the Dedicator's liability for asserting a claim, "
+    ...                  'or exercising a right, in breach of a covenant in Section 2.5, 5, or 8.6.'}
+    >>> limiter_gaps(cases)
+    []
+    >>> cases['14.2'] = ('Section 14.1 does not limit: (a) liability for misconduct; or '
+    ...                 '(b) liability for asserting a claim, or exercising a right, '
+    ...                 'in breach of Section 2.5, 5.1, or 8.6.')
+    >>> limiter_gaps(cases)
+    []
+    >>> cases['14.2'] = cases['14.2'].replace('does not limit:', 'does limit:')
+    >>> limiter_gaps(cases)[0][2]
+    ['5.1', '2.5', '8.6']
+    """
     out = []
     # 責任を外す条だけ (保証の否認と依拠の否認は約束の違反の責任を外さないので数えない・初版は §6.3 と §13.2 で 26 件の雑音)
     limiters = [k for k, v in flat.items() if re.search(r"NOT LIABLE|is not liable", v) and re.search(r"this dedication", v, re.I)]
@@ -174,15 +301,31 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
                 # 名詞の「undertaking」で Dedicator を縛る条も約束 (2026-11-19・2f: §2.6 "This undertaking binds that Dedicator" を見落とした)
                 or re.search(r"\b(?:undertaking|covenant|promise) binds (?:only )?(?:that|the) Dedicator\b", v)]
     for lk in limiters:
-        # 同じ節の他の条が置く例外も数える (T83 は §14.1 の免責の例外を §14.2 に置いた)。"Section 5, 8.6, or 12.2" も読む
+        # 同じ節の他の条が置く例外も数える (T83 は §14.1 の免責の例外を §14.2 に置いた)。
         sib = " ".join(v for c, v in flat.items() if c.split(".")[0] == lk.split(".")[0])
-        named = set()
-        for grp in re.findall(r"(?:Section|SECTION)S? (\d+(?:\.\d+)?(?:(?:, | or | and |, or |, and )\d+(?:\.\d+)?)*)", sib):
-            named |= set(re.findall(r"\d+(?:\.\d+)?", grp))
-        # 約束の条の側が免責の節を名指して扱いを決めていれば、割れは閉じている (「This undertaking is subject to Section 14」など)
         top = lk.split(".")[0]
+        target = r"(?:" + re.escape(lk) + "|" + re.escape(top) + r")(?=\s|[,.;]|$)(?!\.\d)"
+        named = set()
+        # 条番号の点では文を切らない。明示の「does not limit」の文の、違反の責任の対象だけを読む。
+        # 単なる See / excludes / 別の節の免責 / 次の文の参照は、例外として扱わない。
+        for sentence in re.split(r"\.(?!\d)(?:\s+|$)", sib):
+            carveout = re.search(r"\bSection " + target + r" does not limit\s*", sentence, re.I)
+            if not carveout:
+                continue
+            tail = sentence[carveout.end():]
+            for part in re.split(r";\s*(?:or\s+)?", tail.lstrip(": "), flags=re.I):
+                liability = re.match(r"(?:\([a-z]\)\s*)?(?:the Dedicator's )?liability\b(.*)", part, re.I)
+                if not liability:
+                    continue
+                for grp in re.findall(r"\b(?:in|for) breach of(?: a covenant in)? Sections? "
+                                      r"(\d+(?:\.\d+)?(?:(?:, | or | and |, or |, and )\d+(?:\.\d+)?)*)",
+                                      liability.group(1), re.I):
+                    named.update(re.findall(r"\d+(?:\.\d+)?", grp))
+        # 約束の側は、その約束を主語に免責への従属を明示した場合だけ閉じる。名指しだけでは足りない。
+        treatment = (r"\b(?:This|That|The) (?:undertaking|covenant|promise) "
+                     r"(?:binds (?:only )?(?:that|the) Dedicator, )?is subject to Section " + target)
         open_ = [pk for pk in promises if pk != lk and pk not in named and pk.split(".")[0] not in named
-                 and not re.search(r"\bSections? " + re.escape(top) + r"(?:\.\d+)?\b", flat[pk])]
+                 and not re.search(treatment, flat[pk], re.I)]
         if open_:
             m = re.search(r"arising out of this dedication[^,.]*|this dedication", flat[lk], re.I)
             out.append((lk, m.group(0)[:60], open_))
@@ -196,10 +339,16 @@ def main(argv: list[str]) -> int:
     law = "--law" in argv
     split = "--split" in argv
     argv = [a for a in argv if a not in ("--law", "--split")]
-    path = Path(argv[0]) if argv else sorted((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt"),
-                                             key=lambda p: len(p.read_text(encoding="utf-8")))[-1]
-    text = path.read_text(encoding="utf-8")
-    cl = clauses(text)
+    if len(argv) > 1:
+        print("ERROR: 本文は 1 つだけ指定する", file=sys.stderr)
+        return 2
+    try:
+        path = Path(argv[0]) if argv else working_draft()
+        text = path.read_text(encoding="utf-8")
+        cl = clauses(text)
+    except (OSError, ValueError) as exc:
+        print(f"ERROR: 草案の掃引を開始できない: {exc}", file=sys.stderr)
+        return 2
     flat = {k: " ".join(v.split()) for k, v in cl.items()}
     terms = defined_terms(text)
     if law:
@@ -210,6 +359,11 @@ def main(argv: list[str]) -> int:
         print(f"# {path.name}: 本文の語が 2 通りに読める候補 (代名詞の先行詞・列挙の後の修飾・5 人の帯・THIRD §19 の入力)")
         split_candidates(cl)
         return 0
+    try:
+        priority_mentions, edges = priority_graph(flat)
+    except ValueError as exc:
+        print(f'STOP: {exc}', file=sys.stderr)
+        return 2
     print(f"# {path.name}: 条 {len(cl)}・定義語 {len(terms)} ({', '.join(sorted(terms))})")
     found: dict[str, list[str]] = defaultdict(list)
 
@@ -311,11 +465,8 @@ def main(argv: list[str]) -> int:
         if not uses:
             found["c"].append(f"「{t}」 (§{k} で定義・他の条で使われない)")
     # (j) 優先の連鎖
-    edges = defaultdict(set)
-    for k, v in flat.items():
-        for m in PRIORITY.finditer(v):
-            edges[k].add(m.group(2))
-            found["j"].append(f"§{k} 「{m.group(1)} Section {m.group(2)}」")
+    for k, phrase in priority_mentions:
+        found['j'].append(f'§{k} 「{phrase}」')
 
     def reach(a, b, seen=()):
         return any(n == b or (n not in seen and reach(n, b, seen + (n,))) for n in edges.get(a, ()))

@@ -15,7 +15,8 @@
   6. 合成の文書 (READINGS-SYNTHESIS.md) の §6「本申請の前に残っていること」の番号つきの項目 (2f の合成・読みの側の残り)。
   7. オーナーにしかできない行為の表 (OSI-APPROVAL-PLAN.md・30 の依頼)。
   8. 法律家と実務家への問い (QUESTIONS-FOR-COUNSEL / -PRACTITIONERS の `## N.` の節・どれも未回答)。
-  9. register の行のうち「**合否の状態（日付）**: 無い / まだ」と書いた行 (合否の基準を書いて、まだ満たしていない・30 の依頼)。
+  9. register の「**合否の状態（日付）**」が、無い / まだ / 満たしていない / 未審査と書き出す行。
+     明示された未充足・未審査の一覧で、散文全体の意味や外部の合否を判定しない。
   10. SELF-AUDIT の 🔴 の項で「**1.4 草案で閉じた（…）**」の印の無いもの (「**起草では閉じない**」は起草の外として別の状態)、
      試作の文書の「先に登録する反例」で「**反例の結果**」の段の無いもの (印の語は 1c が決めた・2026-11-16)。
   11. --advisory を付けると、consistency を回して ADVISORY の警告を足す (重い・約 2 分)。
@@ -29,6 +30,8 @@
 使い方:
     python3 .github/scripts/list_open_items.py              # 一覧 (markdown)
     python3 .github/scripts/list_open_items.py --advisory   # ADVISORY の警告も足す
+    python3 .github/scripts/list_open_items.py --self-test-trials  # 依頼と回答の分類を対照
+    python3 .github/scripts/list_open_items.py --self-test-legal-sources  # 法源の欠落が一覧へ届くか
 """
 from __future__ import annotations
 
@@ -38,6 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib_dossier import against_text, errata_text  # noqa: E402
+from _lib_errata_closure import closure_matches
 from errata_faces import checked_output  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -99,7 +103,8 @@ def b_items() -> list[tuple[str, str, str, str]]:
     out = []
     for line in (L / "ACD-OSI-BOTTLENECKS.md").read_text(encoding="utf-8").splitlines():
         m = re.match(r"^\| (B\d+) \| ([^|]+)\| ([^|]+)\| ([^|]+)\|", line)
-        if m and not re.search(r"Decided|Checked and kept", m.group(4)):
+        # 終結のラベルは状態欄の先頭に在るものだけ。再開した行の過去の説明や引用から閉鎖を借りない。
+        if m and not re.match(r"(?:Decided|Checked and kept)(?:[ .:;]|$)", m.group(4).strip()):
             out.append((m.group(1), m.group(3).strip(), f"{m.group(2).strip()} —— {m.group(4).strip()}"[:110], "30"))
     return out
 
@@ -148,12 +153,14 @@ def question_items() -> list[tuple[str, str, str, str]]:
 
 def legal_uncertainty_items() -> list[tuple[str, str, str, str]]:
     """法的解釈の不確実性の台帳から、手を打てる行 (2026-11-16・オーナーの依頼の 9b の持ち分・50 の「list_open_items の拡張」):
-    ② (語で消せる) のうち試作でまだ閉じていない第 18 節の行と、③ なのに行き先 (問い / jurisdictions / 法律家) の無い行。"""
+    ② (語で消せる) のうち試作でまだ閉じていない第 18 節の行と、③ なのに行き先 (問い / jurisdictions / 法律家) の無い行。
+    「出典あり」の法源が欠けるなど、計測器が見つけた記録の不整合も残作業へ運ぶ。"""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import measure_legal_uncertainty as mlu
-    mlu.count()
+    _counts, source_errors = mlu.count()
     out = [(x.split("（")[0], "③ の行き先なし", "問い N / jurisdictions / 法律家 のどこへ運ぶかを分類の欄に書く", "その帯の人")
            for x in mlu.NO_DEST]
+    out.extend(("§18", "法源の記録が不整合", message, "その帯の人") for message in source_errors)
     third = L / "ACD-1.4-THIRD-CLARITY-TRIAL.md"
     t = third.read_text(encoding="utf-8") if third.exists() else ""
     s18 = re.search(r"^## (?:§)?18[ .].*?(?=^## (?:§)?\d+[ .]|\Z)", t, re.M | re.S)
@@ -202,13 +209,57 @@ def legal_uncertainty_items() -> list[tuple[str, str, str, str]]:
     return out
 
 
+def pending_pass_fail_state(value: str) -> bool:
+    """合否欄の明示的な書き出しだけを読む。後ろにある過去の未充足から現在の状態を借りない。
+
+    >>> pending_pass_fail_state('満たしていない（オーナーの段）。')
+    True
+    >>> pending_pass_fail_state('満たしていない。')
+    True
+    >>> pending_pass_fail_state('未審査。')
+    True
+    >>> pending_pass_fail_state(' 未審査')
+    True
+    >>> pending_pass_fail_state('無い。')
+    True
+    >>> pending_pass_fail_state('まだ返答が無い。')
+    True
+    >>> pending_pass_fail_state('まだ満たしていない。')
+    True
+    >>> pending_pass_fail_state('満たした。以前は未審査だった。')
+    False
+    >>> pending_pass_fail_state('在る。以前は無いと記録した。')
+    False
+    >>> pending_pass_fail_state('未審査ではない。')
+    False
+    >>> pending_pass_fail_state('満たしていないわけではない。')
+    False
+    >>> pending_pass_fail_state('無いとは言えない。')
+    False
+    >>> pending_pass_fail_state('まだではない。')
+    False
+    >>> pending_pass_fail_state('過去の記録: 未審査。')
+    False
+    >>> pending_pass_fail_state('未審査の資料もあったが、合否は確認済み。')
+    False
+    >>> pending_pass_fail_state('')
+    False
+    """
+    value = value.lstrip()
+    if re.match(r"(?:満たしていない|未審査)(?=$|[\s。．.、,;；:：（(])", value):
+        return True
+    # 既存の「まだ返答が無い」等は候補に残す。直後に打消しを続けた形は明示ラベルにしない。
+    old = re.match(r"(無い|まだ)(.*)", value, re.S)
+    return bool(old and not re.match(r"(?:わけ|訳|というわけ)?(?:では|じゃ|とは|とも)|ことは", old[2].lstrip()))
+
+
 def pass_fail_items() -> list[tuple[str, str, str, str]]:
     out = []
     for line in against_text(L).splitlines():
         m = re.match(r"^\| (\d+) \|", line)
         if m:
             for d, rest in re.findall(r"\*\*合否の状態（([^）]+)）\*\*[:：]\s*([^|]{0,90})", line):
-                if re.match(r"\s*(無い|まだ)", rest):
+                if pending_pass_fail_state(rest):
                     out.append((f"against #{m.group(1)}", f"合否 {d}", rest.strip()[:110], "30"))
     return out
 
@@ -233,7 +284,7 @@ def _self_audit_items(st: str) -> list[tuple[str, str, str, str]]:
     for i, h in enumerate(heads):
         end = re.search(r"^#{2,3} (?!⚠)", st[h.end():], re.M)
         body = st[h.end(): h.end() + end.start()] if end else st[h.end():]
-        if re.search(r"\*\*\d+\.\d+ 草案で閉じた（", body):  # どの版で閉じた印も (errata・prepare_version_freeze と同じ形・1c)
+        if closure_matches(r"\*\*\d+\.\d+ 草案で閉じた（", body):  # どの版で閉じた印も (errata・prepare_version_freeze と同じ形・1c)
             continue
         state = "起草の外" if "**起草では閉じない**" in body else "未閉"
         out.append(("SELF-AUDIT 🔴", state, h.group(1)[:110], "1c"))
@@ -257,7 +308,7 @@ def _trial_items() -> list[tuple[str, str, str, str]]:
                         break
                     body.append(nx)
                 head = re.sub(r"\*\*", "", ln.lstrip("# "))[:110]
-                if any(b.startswith("**反例（") or b.startswith("**反例の") for b in body):
+                if any(_trial_response(b) for b in body):
                     out.append((f"{p.name}:{i + 1}", "印が古い", "節に反例の段が在るのに見出しが「反例待ち」: " + head, "本文"))
                 else:
                     out.append((f"{p.name}:{i + 1}", "反例待ち", head, "反例 / 本文"))
@@ -273,14 +324,100 @@ def _trial_items() -> list[tuple[str, str, str, str]]:
     return out
 
 
+def _trial_response(line: str) -> bool:
+    """回答を名乗るラベルだけを読む。依頼・種は回答でなく、回答の成否は人が読む。"""
+    pattern = r"反例(?:（[^*]*）|の結果(?:（[^*]*）)?|の\s*[1-9]\d*\s*巡目（[^*]*）[^*]*)"
+    return any(re.fullmatch(pattern, label) for label in re.findall(r"\*\*([^*\n]+)\*\*", line))
+
+
+def _self_test_trials() -> None:
+    """実資料のラベルを一時の冊へ置き、実際の一覧の状態・担当・節の境界を照らす。"""
+    import tempfile
+    from unittest.mock import patch
+    waiting, stale = ("反例待ち", "反例 / 本文"), ("印が古い", "本文")
+    head = "## 1. T199 試作 **反例待ち**\n"
+    request = "**反例の担当へ（30・50・9b）**: 読みが残るか。"
+    answer = "**反例（portfolio-cd・2026-11-23）**: 反例なし。"
+    cases = [
+        (head, [waiting]),
+        (head + request, [waiting]),  # THIRD-CLARITY-TRIAL の T127 で使う依頼ラベル
+        (head + "**反例の担当に当ててほしい点**（7f・cb）: 確認を頼む。", [waiting]),
+        (head + "**反例の種**: 探す場面。", [waiting]),
+        (head + "**反例の結果を教えてください**: 依頼。", [waiting]),
+        (head + answer, [stale]),
+        (head + "**反例の結果**: 反例あり。未解決。", [stale]),
+        (head + "**反例の結果（30・50）**: 反例なし。", [stale]),
+        (head + "**反例の 2 巡目（portfolio-cd・2026-11-23）—— 採らない理由が 2 つ増えた**: 反例あり。", [stale]),
+        (head + request + "\n" + answer, [stale]),
+        (head + request + " **反例の結果**: 反例なし。", [stale]),
+        (head + request + "\n## 2. 別の試作\n" + answer, [waiting]),
+        ("## 0. 前の試作\n" + answer + "\n" + head + request, [waiting]),
+        (head + request + "\n### 2. 別の試作 **反例待ち**\n" + answer, [waiting, stale]),
+        ("**先に登録する反例**: 読みが残るか。 **反例の結果**: 無い。", []),
+    ]
+    with tempfile.TemporaryDirectory() as directory, patch.object(sys.modules[__name__], "L", Path(directory)):
+        fixture = L / "ACD-1.9-CLARITY-TRIAL.md"
+        for index, (text, want) in enumerate(cases, 1):
+            fixture.write_text(text + "\n", encoding="utf-8")
+            got = [(row[1], row[3]) for row in _trial_items()]
+            if got != want:
+                raise AssertionError(f"trial case {index}: {got!r} != {want!r}")
+    print(f"trial self-test: {len(cases)} passed")
+
+
+def advisory_warning(line: str) -> tuple[str, str] | None:
+    """完了済み報告の annotation を、ラベルの文字種で落とさずに読む。
+
+    区切りは producer の最初の ': '。ラベル内の中黒等は内容であり、区切りではない。
+
+    >>> advisory_warning('  ::warning::Check 503 (日付つきの追記・ADVISORY): 英語の行に §1.70 が無い')
+    ('Check 503 (日付つきの追記・ADVISORY)', '英語の行に §1.70 が無い')
+    >>> advisory_warning('  ::warning::Check 470d (ADVISORY・逆側): missing reverse reference')
+    ('Check 470d (ADVISORY・逆側)', 'missing reverse reference')
+    >>> advisory_warning('::warning::Check 470 (問いの引用・ADVISORY): 引用を読む')
+    ('Check 470 (問いの引用・ADVISORY)', '引用を読む')
+    >>> advisory_warning('::warning::Check 499 (ADVISORY): review needed')
+    ('Check 499', 'review needed')
+    >>> advisory_warning('::warning::Check 470d: missing: §1.70: source')
+    ('Check 470d', 'missing: §1.70: source')
+    >>> advisory_warning('::warning::Check 503 (日付/引用—候補): [B1] | §1.70')
+    ('Check 503 (日付/引用—候補)', '[B1] | §1.70')
+    >>> advisory_warning('::warning::Check 499: review needed')
+    ('Check 499', 'review needed')
+    >>> advisory_warning('WARNING: Check 503: intermediate output') is None
+    True
+    >>> advisory_warning('  ::error::Check 503: blocking error') is None
+    True
+    >>> advisory_warning('Repository consistency check passed — all invariants hold.') is None
+    True
+    >>> advisory_warning('  ::warning::Check 503 missing delimiter')
+    Traceback (most recent call last):
+        ...
+    RuntimeError: consistency の warning annotation を読めない: Check 503 missing delimiter
+    >>> advisory_warning('  ::warning::Check 503: ')
+    Traceback (most recent call last):
+        ...
+    RuntimeError: consistency の warning annotation を読めない: Check 503:
+    """
+    line = line.lstrip()
+    if not line.startswith('::warning::'):
+        return None
+    annotation = line[len('::warning::'):]
+    label, delimiter, message = annotation.partition(': ')
+    if not delimiter or not label.startswith('Check ') or not message.strip():
+        raise RuntimeError(f"consistency の warning annotation を読めない: {annotation.rstrip()}")
+    return label.removesuffix(' (ADVISORY)'), message
+
+
 def advisory_items() -> list[tuple[str, str, str, str]]:
     output = checked_output('check_repository_consistency.py', report=True)
     seen, out = set(), []
     for ln in output.splitlines():
-        m = re.match(r"\s*::warning::(Check [\w ()]+?)(?: \(ADVISORY\))?: (.*)$", ln)
-        if m and m.group(2) not in seen:
-            seen.add(m.group(2))
-            out.append((m.group(1), "ADVISORY", m.group(2)[:110], "9b"))
+        warning = advisory_warning(ln)
+        if warning and warning[1] not in seen:
+            label, message = warning
+            seen.add(message)
+            out.append((label, "ADVISORY", message[:110], "9b"))
     return out
 
 
@@ -307,9 +444,25 @@ def table(title: str, rows: list[tuple[str, str, str, str]]) -> None:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ['--self-test-advisory']:
+        import doctest
+        result = doctest.testmod()
+        print(f"self-test: {result.attempted - result.failed} passed; {result.failed} failed")
+        return 1 if result.failed else 0
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
+    if "--self-test-trials" in argv:
+        _self_test_trials()
+        return 0
+    if argv == ["--self-test-legal-sources"]:
+        _self_test_legal_sources()
+        return 0
+    if argv == ["--self-test-pass-fail"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"self-test: {result.attempted - result.failed} passed; {result.failed} failed")
+        return 1 if result.failed else 0
     advisory = None
     if '--advisory' in argv:
         try:
@@ -322,9 +475,9 @@ def main(argv: list[str]) -> int:
               ("閉じていない errata", errata_items()), ("決着していない B", b_items()),
               ("確定のゲートの満たしていない条件", gate_items()), ("答えていない問い", asof_items()),
               ("合成の文書 §6 の残り（読みの側）", synthesis_items()),
-              ("合否の基準を書いて、まだ満たしていない register の行", pass_fail_items()),
+              ("合否の未充足・未審査が明示された register の行", pass_fail_items()),
               ("オーナーにしかできない行為", owner_items()), ("法律家と実務家への問い（未回答）", question_items()),
-              ("法的解釈の台帳で手を打てる行（§18 の ② の未着手・③ の行き先なし、§19 の開いている試作）", legal_uncertainty_items()),
+              ("法的解釈の台帳で手を打てる行（§18 の法源・② の未着手・③ の行き先なし、§19 の開いている試作）", legal_uncertainty_items()),
               ("閉じた印の無い SELF-AUDIT の 🔴 と、答えの記録の無い先に登録した反例", candidate_items())]
     if advisory is not None:
         groups.append(("ADVISORY の警告", advisory))
@@ -334,6 +487,59 @@ def main(argv: list[str]) -> int:
     for t, r in groups:
         table(t, r)
     return 0
+
+
+def _self_test_legal_sources() -> None:
+    """実 count→一覧→表を通し、参照先の欠落と正常な出典を一時資料で対照する。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    import measure_legal_uncertainty as mlu
+    import measure_law_coverage as mlc
+    from _lib_dossier import AGAINST_FILES, ERRATA_FILES
+    a, b = (f"2026-01-01-law-{x}-snapshot.txt" for x in ("a", "b"))
+    table_row = f"| §8.1 | Synthetic proposition | rounds/{a} | ② |\n"
+    line_row = f"- §8.1 | 命題: Synthetic proposition | ③ | 状態: 出典あり | 法源: rounds/{a}\n"
+    cases = [
+        ("table complete", table_row, [a], []),
+        ("table missing", table_row, [], [a]),
+        ("table partial", table_row.replace(f"rounds/{a}", f"rounds/{a}・rounds/{b}"), [a], [b]),
+        ("line complete", line_row, [a], []),
+        ("line missing", line_row, [], [a]),
+        ("line unnamed", line_row.split(" | 法源:")[0] + "\n", [], ["(空)"]),
+        ("restored", table_row, [a], []),
+    ]
+    # 無関係な一覧の供給元だけを空の対照にする。法源の読取り・検査・一覧・表示は実関数を通す。
+    empty_groups = {name: (lambda: []) for name in (
+        "errata_items", "b_items", "gate_items", "asof_items", "synthesis_items", "pass_fail_items",
+        "owner_items", "question_items", "candidate_items")}
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        lic = root / "LICENSES"
+        (lic / "rounds").mkdir(parents=True)
+        for name in (*AGAINST_FILES, *ERRATA_FILES, "ACD-OSI-BOTTLENECKS.md", "AS-OF.md",
+                     "READINGS-SYNTHESIS.md", "OSI-APPROVAL-PLAN.md", "QUESTIONS-FOR-COUNSEL.md",
+                     "QUESTIONS-FOR-PRACTITIONERS.md"):
+            (lic / name).write_text("# Synthetic record\n", encoding="utf-8")
+        (lic / "ACD-1.0.submission.md").write_text("<!-- SUBMISSION-TARGET: ACD-1.4 -->\n", encoding="utf-8")
+        with patch.multiple(sys.modules[__name__], ROOT=root, L=lic, register_items=lambda: ([], []), **empty_groups), \
+                patch.multiple(mlu, ROOT=root, L=lic), patch.multiple(mlc, ROOT=root, L=lic):
+            for label, row, existing, missing in cases:
+                for p in (lic / "rounds").iterdir():
+                    p.unlink()
+                for name in existing:
+                    (lic / "rounds" / name).write_text("Synthetic source.\n", encoding="utf-8")
+                (lic / "ACD-1.4-THIRD-CLARITY-TRIAL.md").write_text("## 18. Synthetic sources\n" + row, encoding="utf-8")
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    code = main([])
+                shown = [line for line in output.getvalue().splitlines() if "| 法源の記録が不整合 |" in line]
+                if code or len(shown) != len(missing) or any(not any(name in line for line in shown) for name in missing):
+                    raise AssertionError(f"legal source case {label}: rc={code}, rows={shown!r}, missing={missing!r}")
+                if label.startswith("line") and "| ③ の行き先なし |" not in output.getvalue():
+                    raise AssertionError(f"legal source case {label}: existing unresolved destination disappeared")
+    print(f"legal source self-test: {len(cases)} passed")
 
 
 if __name__ == "__main__":

@@ -29,8 +29,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        ただし second source of truth は必ず drift するので 3 面を BLOCKING で縛る:
        451a = 記述子が引く clause 番号がすべて本文に実在する (記述子は要約ではなく**索引**
        なので、番号がずれた時点で「根拠を辿れる」という唯一の価値が消える)。
-       451b = 記述子の notice が §16.1 の通知文と一致する (二重管理すると、片方だけ更新した
-       瞬間に**採用者が古い通知を貼る**)。451c = 公開 manifest の license boolean と食い違わ
+       451b = notice を通知例の全体と照合する（凍結 1.0/1.1 は Full text: より前の全段落も許す）。
+       正常な通知・空白差と、先頭/末尾の欠落・識別子だけ・別版・型違いの対照を実行する。二重管理すると、片方だけ更新した
+       瞬間に**採用者が古い通知を貼る**。451c = 公開 manifest の license boolean と食い違わ
        ない (判定する側はどちらか一方しか読まないので、食い違いは片方の読み手を確実に誤らせる
        —— C6 の「全公開面で食い違わない」の license 面)。3 部それぞれ単独で RED を実測済。
        (BLOCKING)
@@ -55,6 +56,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        本文に欠陥を見つけたときの正しい行動は、凍結した本文を直すことではなく、errata に
        記録して次版の草案で直すこと (審査中の差し替えは、審査側が見ているテキストとの乖離を
        生む。2026-11-02 訂正: 旧文は「オーナーへ報告すること」)。 (BLOCKING)
+       FREEZE-DATA は完了した一意の表として読み、重複・不正行を拒否し、表外の pin を証拠にしない。入口の pin 件数も同じ表から導く。
        453b: 冒頭で FROZEN TEXT を名乗る版の本文と、あればその記述子・SPDX XML が FREEZE-DATA に pin されていること (2026-11-01)。
   490. 確定した本文が、確定の作業で壊れていないこと (BLOCKING・2026-11-06)。Check 468 は草案しか見ず、
        Check 453 は pin した byte しか見ないので、草案から確定本文を作る手作業の誤りを見る層が無かった。
@@ -107,6 +109,57 @@ def draft_posting_selftest_errors() -> list[str]:
     return problems
 
 
+def descriptor_notice_problem(source, notice, version):
+    """記述子に複製した通知例の全体を照合する。採用者の通知形式を制限する検査ではない。"""
+    number, body = clause_by_lead(source, NOTICE_LEAD)
+    expected = " ".join(line.strip() for line in body.splitlines()
+                        if line.strip() and len(line) - len(line.lstrip()) >= 11)
+    expected = " ".join(expected.split())
+    if not number or not expected:
+        return "本文から通知例の全体を読み取れない"
+    if not isinstance(notice, str):
+        return f"notice は文字列でなければならない ({type(notice).__name__})"
+    actual = " ".join(notice.split())
+    allowed = {expected}
+    if version in ("1.0", "1.1") and " Full text:" in expected:
+        # この 2 版は凍結済みで、通知例の末尾 2 行を元から載せていない。その段落全体だけを例外とする。
+        allowed.add(expected.split(" Full text:", 1)[0])
+    if actual not in allowed:
+        return f"notice が §{number} の通知例全体と一致しない: 記述子={actual[:70]!r} / 本文={expected[:70]!r}"
+    return ""
+
+
+def descriptor_notice_failures(root):
+    """完全な通知と空白差は通し、欠落・別版・型違いを通さない対照 (451b)。"""
+    failures = []
+    for path in sorted((root / "LICENSES").glob("ACD-*.machine.json")):
+        version = path.name[len("ACD-"):-len(".machine.json")]
+        source = path.with_name(path.name.replace(".machine.json", ".txt"))
+        if not source.exists():
+            continue  # 本文の欠落自体は 451a/d が検出する。
+        try:
+            notice = json.loads(path.read_text(encoding="utf-8"))["notice"]
+        except (ValueError, KeyError, TypeError):
+            continue  # 実データは 451b/d が検出する。
+        if not isinstance(notice, str):
+            continue
+        text = source.read_text(encoding="utf-8")
+        cases = [("全体", notice, True), ("空白差", "\n  ".join(notice.split()), True),
+                 ("識別子だけ", path.name[:-len(".machine.json")], False),
+                 ("末尾の欠落", notice.rsplit(" ", 1)[0], False),
+                 ("先頭の欠落", notice.split(" ", 1)[-1], False),
+                 ("別版", notice.replace("ACD-", "ACD-999.", 1), False),
+                 ("null", None, False), ("配列", [notice], False)]
+        for label, candidate, valid in cases:
+            if (not descriptor_notice_problem(text, candidate, version)) != valid:
+                failures.append(f"{path.name}: {label}")
+    if not list((root / "LICENSES").glob("ACD-*.machine.json")):
+        failures.append("通知の対照を作る記述子が無い")
+    if not descriptor_notice_problem("", "ACD-1.4", "1.4"):
+        failures.append("本文の通知例が無い")
+    return failures
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -139,8 +192,8 @@ def run(ctx):
             check(
                 _r445.returncode == 0 and not _boundaries445,
                 f"Check 445a: SPDX 提出用 XML (ACD-{_ver445}) が本文と同期している",
-                (f"Check 445a: SPDX 提出用 XML が本文と同期していない — `npm run spdx-xml` を実行して "
-                 f"commit せよ。**提出物は手で編集しない** (単一ソースは LICENSES/ACD-{_ver445}.txt)。"
+                (f"Check 445a: SPDX 提出用 XML が本文と同期していない — 比較する版と生成器を確認せよ。"
+                 f"凍結済みの XML を再生成して差分を上書きしない。単一ソースは LICENSES/ACD-{_ver445}.txt。"
                  f"詳細: {_r445.stdout.strip() or _r445.stderr.strip()} / 本文境界の対照: {_boundaries445}"),
                 blocking=True,
             )
@@ -312,22 +365,13 @@ def run(ctx):
                  "という唯一の価値が消える。条項を再採番したら記述子も同一 commit で追従させよ"),
                 blocking=True,
             )
-            # 451b — notice が §16.1 の通知文と一致する
-            _n451 = " ".join((_d451.get("notice") or "").split())
-            _blk451 = ""
-            try:
-                _body451 = clause_by_lead(_src451, NOTICE_LEAD)[1]
-                _blk451 = " ".join(
-                    " ".join(_l.split()) for _l in _body451.splitlines()
-                    if _l.strip() and (len(_l) - len(_l.lstrip())) >= 11
-                )
-            except ValueError:
-                _blk451 = ""
+            # 451b — 記述子に複製した通知例全体を照合する。部分文字列では識別子だけでも通った。
+            _notice451 = descriptor_notice_problem(_src451, _d451.get("notice"), "1.0")
+            _notice_probes451 = descriptor_notice_failures(ROOT)
             check(
-                bool(_n451) and _n451 and _n451 in _blk451,
-                "Check 451b: 記述子の notice が §16.1 の通知文と一致",
-                (f"Check 451b: 記述子の notice が §16.1 の通知文に含まれない。"
-                 f"記述子={_n451[:70]!r} / §16.1={_blk451[:70]!r}。"
+                not _notice451 and not _notice_probes451,
+                "Check 451b: 記述子の notice が通知例と一致 (凍結 1.0/1.1 の既存短縮形のみ許す・欠落と型違いの対照も検証)",
+                (f"Check 451b: {_notice451}; 対照={_notice_probes451}。"
                  "通知文を二重管理すると、片方だけ更新した瞬間に**採用者が古い通知を貼る**"),
                 blocking=True,
             )
@@ -347,9 +391,9 @@ def run(ctx):
                 for _mk451, _path451, _ in _pairs451:
                     _mv451 = _lic_blk451.get(_mk451)
                     _dv451 = (_d451.get(_path451[0], {}) or {}).get(_path451[1], {}).get("value")
-                    # 欠けた答えも不一致として数える (2026-11-08: 鍵の改名・削除・null で答えが manifest から
-                    #   消えても OK のままだった。同じ節の spdx_listed / osi_approved と揃えた)
-                    if _mv451 is None or _dv451 is None or _mv451 != _dv451:
+                    # 欠落も不一致として扱い、JSON boolean 同士を比較する (2026-11-08 の欠落検査を維持)。
+                    # Python では 0 == False / 1 == True なので数値型は別に拒否する。
+                    if type(_mv451) is not bool or type(_dv451) is not bool or _mv451 is not _dv451:
                         _mis451.append(f"{_mk451}: manifest={_mv451} / 記述子={_dv451}")
                 # 登録状態 (記述子では top-level の真偽値)。manifest がそれを名乗るなら一致させる
                 # (2026-09-24: manifest の license ブロックだけが未登録であることを言っていなかった)
@@ -359,7 +403,7 @@ def run(ctx):
                     if _mv451 is None:
                         _mis451.append(f"{_mk451}: manifest に無い (記述子={_dv451}) —— 未登録の識別子を"
                                        "spdx_id として名乗る面が、登録状態を言わない")
-                    elif _mv451 != _dv451:
+                    elif type(_mv451) is not bool or type(_dv451) is not bool or _mv451 is not _dv451:
                         _mis451.append(f"{_mk451}: manifest={_mv451} / 記述子={_dv451}")
             check(
                 not _mis451,
@@ -419,18 +463,9 @@ def run(ctx):
             _bad451d.append(f"{_md.name}: clause を 1 件も引いていない")
         if _miss:
             _bad451d.append(f"{_md.name}: 本文に無い条項を引いている {_miss}")
-        _n = " ".join((_d.get("notice") or "").split())
-        _blk = ""
-        try:
-            # 条は書き出しで探し、次の条の行頭まで取る: 1.4 の §16.1 は本文で "Section 16.2" を引くので、素の "16.2" だと通知文の
-            #   手前で切れた (2026-11-06 の段 7 で判明。確定の日に正しい記述子が 451d で赤くなるところだった)。
-            _body = clause_by_lead(_src, NOTICE_LEAD)[1]
-            _blk = " ".join(" ".join(_l.split()) for _l in _body.splitlines()
-                            if _l.strip() and (len(_l) - len(_l.lstrip())) >= 11)
-        except ValueError:
-            _blk = ""
-        if not _n or _n not in _blk:
-            _bad451d.append(f"{_md.name}: notice が ACD-{_ver}.txt の通知の条 (§{clause_by_lead(_src, NOTICE_LEAD)[0]}) に含まれない")
+        _notice = descriptor_notice_problem(_src, _d.get("notice"), _ver)
+        if _notice:
+            _bad451d.append(f"{_md.name}: {_notice}")
         if not str(_d.get("text", "")).endswith(f"/LICENSES/ACD-{_ver}.txt"):
             _bad451d.append(f"{_md.name}: text が自分の版の本文を指していない ({_d.get('text')!r})")
         if str(_d.get("version", "")) != _ver or str(_d.get("spdxId", "")) != f"ACD-{_ver}":
@@ -577,8 +612,14 @@ def run(ctx):
     _fz453 = ROOT / "LICENSES" / "FROZEN.md"
     if _fz453.exists():
         import hashlib as _hl453
+        from _lib_freeze_data import freeze_rows, freeze_record_selftest_errors
         _txt453 = _fz453.read_text(encoding="utf-8")
-        _rows453 = re.findall(r"^([0-9a-f]{64})  (\S+)$", _txt453, re.M)
+        _bad453 = freeze_record_selftest_errors()
+        try:
+            _rows453 = freeze_rows(_txt453)
+        except ValueError as _exc453:
+            _rows453 = []
+            _bad453.append(str(_exc453))
         # **必須の下限**。ここから*外す*ことは実質的な凍結解除なので禁じる。
         # **足すことは禁じない** —— 版が確定するたびに凍結対象は増える
         # (`REVISION-PROTOCOL.md` §2「1.0 は永久凍結・次版は併置」)。
@@ -591,7 +632,6 @@ def run(ctx):
             "LICENSES/ACD-1.0.spdx.xml",
             "LICENSES/ACD-1.0.machine.json",
         }
-        _bad453 = []
         _paths453 = {_p for _, _p in _rows453}
         _missing453 = sorted(_EXPECT453 - _paths453)
         if _missing453:
@@ -678,7 +718,7 @@ def run(ctx):
     _fz453d = (ROOT / "LICENSES" / "FROZEN.md")
     _rv453d = (ROOT / "LICENSES" / "REVIEWERS.md")
     if _fz453d.exists() and _rv453d.exists():
-        _pins453d = {_m.rsplit("/", 1)[-1] for _m in re.findall(r"(?m)^[0-9a-f]{64}  (\S+)", _fz453d.read_text(encoding="utf-8"))}
+        _pins453d = {_path.rsplit("/", 1)[-1] for _sha, _path in _rows453}
         _rvt453d = _rv453d.read_text(encoding="utf-8")
         _m453d = re.search(r"pins the SHA-256 of\*?\*? ?(?:\*\*)?([a-z-]+|\d+) files(.*?)(?:none of them|so that an accidental)", _rvt453d, re.S)
         _bad453d = []
@@ -735,9 +775,13 @@ def run(ctx):
         _secs490 = [int(_x) for _x in re.findall(r"^(\d+)\. [A-Z]", _body490, re.M)]
         _psecs490 = len(re.findall(r"^\d+\. [A-Z]", _pt490.partition(_sep490)[2] or _pt490, re.M))
         # 節を組み替えた版 (CLAUSE-MAP が在る版) は、対応表の右の条の最大の節までが在ること (2026-11-24・議題 16: 16 節 → 10 節)
-        _map490 = clause_map(ROOT / "LICENSES", _ps490, _vs490)
+        try:
+            _map490 = clause_map(ROOT / "LICENSES", _ps490, _vs490)
+        except (OSError, ValueError) as _e490:
+            _map490 = {}
+            _bad490.append(f"490c: {_e490}")
         if _map490:
-            _psecs490 = max(int(_x.split(".")[0]) for _xs in _map490.values() for _x in _xs)
+            _psecs490 = max((int(_x.split(".")[0]) for _xs in _map490.values() for _x in _xs), default=0)
         if _secs490 != list(range(1, _psecs490 + 1)) or not _body490.rstrip().endswith("END OF TERMS"):
             _bad490.append(f"490c: ACD-{_vs490}.txt の本文が欠けている (節 {_secs490[-1:] or '無し'} / 直前の版 {_psecs490} 節 / 末尾 END OF TERMS)")
         _h490 = " ".join(_head490.split())

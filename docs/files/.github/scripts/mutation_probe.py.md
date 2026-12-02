@@ -45,7 +45,9 @@ npm run mutation-probe  →  python3 .github/scripts/mutation_probe.py
 
 - **Python 3.10+ guard** 必須 (Check 104。npm から呼ばれる .github/scripts/*.py の規律)
 - **非 vacuous**: 各 mutation は適用前に find-anchor 存在を assert (no-op で偽 "caught" を防ぐ)
+- **複数文字の下位 Check にも帰属する**（2026-12-01）。`Check 468ab` を名指す mutation を「名指し無し」と扱わない。登録済みの草案 §9.2 の mutation は、旧実装では語数・幅の error だけで caught になった。`468ab` の代わりに別の Check だけが発火したら MISATTRIBUTED とし、ADVISORY の番号解析も同じ粒度にする。
 - **安全性**: try/finally で必ず復元 + 全実行後の gate GREEN 確認
+- **baseline・復元確認・全体への fallback は全 Check を走らせる**（2026-12-01）。親の `CHECK_ONLY_MODULE` を子へ持ち越さず、module を絞るのは `run_gate(only)` が明示された呼出しだけとする。別の面に在る実行前からの ACD の不整合を、内部の高速化用の環境変数で検査から外さない。
 - **Check 10**: py 構文妥当 / **Check 108**: docs/files mirror bijection (本ファイルがその mirror)
 - **e2e 子プロセスへ渡す env は 2 つ**（どちらも `probe_env` で明示・**Check 416 (d)** が (2) を機械強制）
   1. `MUTATION_PROBE=1` — service worker を block する。sw.js の SWR キャッシュが「壊す前」の旧 JS を
@@ -70,3 +72,7 @@ npm run mutation-probe  →  python3 .github/scripts/mutation_probe.py
 
 ### For third parties
 - machine-enforced quality net を「mutation で自己検証する」meta-QA の実装例
+
+## 完了した検査への帰属
+
+名指した ERROR / warning が途中で出ても、その後の例外・強制終了・完了表示の欠落は CRASHED として扱う。基準線と復元確認は全体の成功表示を必要とし、部分検査の成功を代用しない。失敗表示のエラー件数と annotation 数も照合する。構造上の成功・失敗・中断の対照は Check 399 の doctest で保つ。

@@ -21,7 +21,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        行を `|` の見える段落として描く。`against.md` の 325 行のうち表になっていたのは 57 行だった。
   493. **採用者の受け口のリンクが template へ解決すること** (BLOCKING・2026-11-07): `issues/new?template=X` は
        X が無いと GitHub が黙って空の issue 画面へ落とす。委員会が保留の解除に挙げた「使う・関心を示す」の
-       唯一の受け口なので、読み手に見えない形で壊さない。form の必須の鍵も見る。
+       唯一の受け口なので、読み手に見えない形で壊さない。form の必須値と入力欄の基礎構造も見る。
   492. **私信の語の連なりが tree へ戻っていないこと** (BLOCKING・2026-11-07): 第三者との private off-list
        correspondence は本文を公開しない。手の掃引は mirror doc を直して元の script を見落とした。
        本文を持たず hash の一覧だけで、8 語の連なりを見る。
@@ -57,7 +57,10 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 """
 
 import re
+from _lib_markdown_fences import visible_fence_lines, fence_regressions
 import sys
+
+from _lib_license_tables import table_cells as _table_cells, delimiter_matches as _table_delimiter_matches
 
 
 class _FaceTagged471(list):
@@ -86,28 +89,83 @@ def _checknums471(m):
     return nums
 
 
+def _line_span471l(text, first, last):
+    """実在する 1-based の行範囲と前後 1 行。終端改行は余分な行を作らない。"""
+    lines = [line.removesuffix("\r") for line in text.split("\n")]
+    if lines[-1] == "":
+        lines.pop()
+    if not 1 <= first <= last <= len(lines):
+        return len(lines), None
+    return len(lines), lines[max(0, first - 2):last + 1]
+
+
+def _line_span_regressions471l():
+    """最初・最後・空行・末尾改行・CRLF の正負対照を実際の範囲読取へ渡す。"""
+    cases = [("one\ntwo\n", 0, 1, 2, None), ("one\ntwo\n", 1, 3, 2, None),
+             ("one\ntwo\n", 3, 3, 2, None), ("one\ntwo\n", 2, 1, 2, None),
+             ("", 1, 1, 0, None), ("one\ntwo\n", 1, 1, 2, ["one", "two"]),
+             ("one\ntwo", 2, 2, 2, ["one", "two"]),
+             ("one\n\n", 2, 2, 2, ["one", ""]),
+             ("one\r\ntwo\r\n", 2, 2, 2, ["one", "two"]),
+             ("one\ftwo\n", 2, 2, 1, None),
+             ("one\u2028two\n", 2, 2, 1, None),
+             ("one\ntwo\nthree\nfour\nfive\n", 3, 3, 5, ["two", "three", "four"])]
+    return [f"行範囲対照 {i}" for i, (text, first, last, count, span) in enumerate(cases, 1)
+            if _line_span471l(text, first, last) != (count, span)]
+
+
+def _duplicate_heads471j(text):
+    """H2 の同一文言、または同じ節番号の別名を重複として返す。日付・番号の範囲は節 ID にしない。"""
+    seen, duplicates = set(), set()
+    for line in text.splitlines():
+        if not line.startswith("## "):
+            continue
+        number = re.match(r"^## +\** *§? *((?:\d+|[A-Z]\.\d+)(?:\.\d+)*[a-z]{0,2}|[A-Z](?=\.))(?:\.(?![0-9.])|[ \t．　])", line)
+        key = "§" + number.group(1) if number else line.rstrip()
+        if key in seen:
+            duplicates.add(key)
+        seen.add(key)
+    return sorted(duplicates)
+
+
+def _head_regressions471j():
+    """文言が異なる同じ番号と、正当な別番号・日付・定型小見出しを対照する。"""
+    cases = [("## 9. France\n## 9. Germany", ["§9"]),
+             ("## 2.3 First\n## 2.3 Second", ["§2.3"]),
+             ("## A. First\n## A. Second", ["§A"]),
+             ("## B.1 First\n## B.1 Second", ["§B.1"]),
+             ("## **9. First**\n## §9. Second", ["§9"]),
+             ("## Status\n## Status  ", ["## Status"]),
+             ("## 9. First\n## 10. Second\n### Repeated\n### Repeated", []),
+             ("## 2026-09-25 First\n## 2026-10-25 Second", []),
+             ("## 1. First\n## 1.45〜1.50 moved\n## 1.450 Separate", []),
+             ("## The first\n## The second\n## A first look\n## A second look", [])]
+    return [f"見出し対照 {i}" for i, (text, expected) in enumerate(cases, 1)
+            if _duplicate_heads471j(text) != expected]
+
+
 def run(ctx):
     """Run the reference-resolution Checks. ctx carries shared check()/ROOT by reference."""
     ROOT = ctx.ROOT
     check = ctx.check
     # ── 494. 表の行が表の中にあること (BLOCKING) ───────────────────────────────────────────
     #   どの Check も本文の文字列を読むので、描画が崩れても緑のままだった。審査者は描画された形を読む。
-    _orphans494 = []
+    _orphans494 = fence_regressions()
     for _p494 in [*sorted((ROOT / "LICENSES").glob("*.md")), ROOT / "README.md"]:
-        _l494 = _p494.read_text(encoding="utf-8").split("\n")
-        _fence494 = False
+        _l494 = visible_fence_lines(_p494.read_text(encoding="utf-8"))
         for _i494, _r494 in enumerate(_l494):
-            if _r494.lstrip().startswith("```"):
-                _fence494 = not _fence494
             _next494 = _l494[_i494 + 1] if _i494 + 1 < len(_l494) else ""
-            if (not _fence494 and _r494.startswith("|") and _r494.rstrip().endswith("|")
-                    and not (_l494[_i494 - 1] if _i494 else "").startswith("|")
-                    and not re.match(r"^\|[\s:|-]+\|\s*$", _next494)):
+            _prev494 = _l494[_i494 - 1] if _i494 else ""
+            _after_header494 = (_i494 > 1 and _l494[_i494 - 2].startswith("|")
+                                and _table_delimiter_matches(_l494[_i494 - 2], _prev494))
+            if (_r494.startswith("|") and _r494.rstrip().endswith("|")
+                    and not (_prev494.startswith("|") or _after_header494)
+                    and not _table_delimiter_matches(_r494, _next494)):
                 _orphans494.append(f"{_p494.name}:{_i494 + 1}")
     check(
         not _orphans494,
         "Check 494: LICENSES/*.md と README の表の行がすべて表の中にある",
-        f"Check 494: 見出しの無い表の行がある: {_orphans494[:8]}。空行を除くか、見出しの行を足す。GitHub は `|` の見える段落として描く",
+        f"Check 494: 正しい見出し・区切り行を持たない表の行がある: {_orphans494[:8]}。空行や区切り行の列数・形を直す。GitHub は `|` の見える段落として描く",
         blocking=True,
     )
 
@@ -115,19 +173,18 @@ def run(ctx):
     #   GFM は見出しより多いセルを描かずに捨て、少なければ空のセルを足す。本文の `|` (コードの中も) は
     #   `\|` と書かないと列を分ける。Check 494 は行が表の中にあるかしか見ず、セルの数は見ていなかった。
     def _cells496(_row):
-        _r = _row.strip()
-        _r = _r[1:] if _r.startswith("|") else _r
-        _r = _r[:-1] if _r.endswith("|") and not _r.endswith("\\|") else _r
-        return len(re.split(r"(?<!\\)\|", _r))
+        return len(_table_cells(_row))
     _wide496, _rows496, _code496 = [], 0, []
     for _p496 in [*sorted((ROOT / "LICENSES").glob("*.md")), *sorted((ROOT / "docs" / "architecture").glob("*.md")),
                   ROOT / "README.md", ROOT / "CLAUDE.md", ROOT / "AI2AI.md"]:
-        _l496 = _p496.read_text(encoding="utf-8").split("\n")
+        _l496 = visible_fence_lines(_p496.read_text(encoding="utf-8"))
         _i496 = 0
         while _i496 < len(_l496):
             if (_l496[_i496].startswith("|") and _i496 + 1 < len(_l496)
-                    and re.match(r"^\|?\s*:?-{2,}", _l496[_i496 + 1])):
+                    and re.match(r"^\|?\s*:?-+", _l496[_i496 + 1])):
                 _h496 = _cells496(_l496[_i496])
+                if not _table_delimiter_matches(_l496[_i496], _l496[_i496 + 1]):
+                    _wide496.append(f"{_p496.name}:{_i496 + 2} (区切り行の形か列数が不正)")
                 _j496 = _i496 + 2
                 while _j496 < len(_l496) and _l496[_j496].startswith("|"):
                     _rows496 += 1
@@ -144,7 +201,7 @@ def run(ctx):
     check(
         _rows496 > 1000 and not _wide496,
         f"Check 496: 表の {_rows496} 行が見出しの列の数を超えない",
-        (f"Check 496: 見出しより多いセルを持つ表の行がある: {_wide496[:8] or '表の行が読めない'}。"
+        (f"Check 496: 区切り行の形・列数が不正か、見出しより多いセルを持つ表の行がある: {_wide496[:8] or '表の行が読めない'}。"
          "GFM は超えた分を描かずに捨てる。本文の `|` は `\\|` と書き、列が足りないなら見出しに列を足す"),
         blocking=True,
     )
@@ -160,28 +217,41 @@ def run(ctx):
     #   第三者との private off-list correspondence は本文を公開しない。hash の一覧だけを持ち、8 語の連なりが
     #   当たった file を出す。誤りの文に本文を出さない (ログも公開される)。
     import build_private_phrase_hashes as _pp492
-    _keys492 = _pp492.read_hashes(ROOT)
-    _hits492 = _pp492.tree_hits(ROOT, _keys492)
+    from _lib_private_scan_probe import private_scan_selftest_errors
+    _keys492, _hits492, _error492 = set(), {}, ""
+    try:
+        _keys492 = _pp492.read_hashes(ROOT)
+        _hits492 = _pp492.tree_hits(ROOT, _keys492)
+    except (OSError, UnicodeError, ValueError) as _exc492:
+        # UnicodeDecodeError 等の本文には入力の byte が含まれ得るので、型名だけを出す。
+        _error492 = type(_exc492).__name__
+    _probe492 = list(_pp492.inventory_selftest()) + list(private_scan_selftest_errors())
     check(
-        len(_keys492) >= 100 and not _hits492,
-        f"Check 492: 私信の語の連なり {len(_keys492)} 件が tree に無い",
-        (f"Check 492: 私信の語の連なりが tree にある: {_hits492 or '一覧が読めない'}。"
+        not _error492 and not _probe492 and len(_keys492) >= 100 and not _hits492,
+        f"Check 492: 私信の語の連なり {len(_keys492)} 件が走査対象の file に無い",
+        (f"Check 492: 私信の検査を確認できない: {_error492 or _probe492 or _hits492 or '有効な hash が100件未満'}。"
          "逐語を要約へ置き換えよ。steward 本人の文や公開の文に当たったのなら build_private_phrase_hashes.py の除外を確かめる"),
         blocking=True,
     )
 
     # ── 493. 採用者の受け口のリンクが template へ解決すること (BLOCKING) ───────────────────
+    from _lib_issue_form_schema import issue_form_problems, issue_form_regressions
+    from _lib_issue_templates import issue_template_examples, issue_template_problems
     _forms493 = ROOT / ".github" / "ISSUE_TEMPLATE"
-    _links493 = []
-    for _p493 in [ROOT / "README.md", *sorted((ROOT / "LICENSES").glob("*.md"))]:
-        _links493 += [(_p493.name, _t) for _t in re.findall(r"issues/new\?template=([\w.-]+)", _p493.read_text(encoding="utf-8"))]
-    _bad493 = [f"{_f} → {_t}" for _f, _t in _links493 if not (_forms493 / _t).is_file()]
-    for _t in {_t for _, _t in _links493 if (_forms493 / _t).is_file()}:
-        _body493 = (_forms493 / _t).read_text(encoding="utf-8")
-        _bad493 += [f"{_t}: 鍵 {_k} が無い" for _k in ("name", "description", "body") if not re.search(rf"(?m)^{_k}:", _body493)]
+    # query の先頭とファイル名の prefix だけで選ばない。%2E 以後が欠けた値や、
+    # template 以外の parameter が先に在る URL は、正規表現の部分読取で誤判定していた。
+    _n493, _bad493 = issue_template_problems(_forms493, [
+        (_p493.name, _p493.read_text(encoding="utf-8"))
+        for _p493 in [ROOT / "README.md", *sorted((ROOT / "LICENSES").glob("*.md"))]])
+    _probe_n493, _probe_bad493 = issue_template_examples()
+    if _probe_bad493:
+        _bad493.append(f"template query の自己対照 {_probe_n493} 条件が壊れた: {_probe_bad493}")
+    for _t in sorted(_forms493.glob("*.yml")):
+        _bad493 += [f"{_t.name}: {_why}" for _why in issue_form_problems(_t.read_text(encoding="utf-8"))]
+    _bad493 += issue_form_regressions()
     check(
-        len(_links493) >= 2 and not _bad493,
-        f"Check 493: 採用者の受け口のリンク {len(_links493)} 件が template へ解決する",
+        _n493 >= 2 and not _bad493,
+        f"Check 493: 採用者の受け口のリンク {_n493} 件が template へ解決する",
         f"Check 493: 採用者の受け口が壊れている: {_bad493 or 'リンクが無い'}。GitHub は黙って空の issue 画面へ落とす",
         blocking=True,
     )
@@ -209,11 +279,9 @@ def run(ctx):
     if _rounds471.is_dir():
         _have471 = {_p.name for _p in _rounds471.iterdir() if _p.is_file()}
         _reg471 = _lic471 / "ACD-OSI-BOTTLENECKS.md"
-        _ids471 = set()
-        if _reg471.exists():
-            _rt471 = _reg471.read_text(encoding="utf-8")
-            _ids471 = (set(re.findall(r"\*\*(B\d{1,2})\*\*", _rt471))
-                       | set(re.findall(r"^\| (B\d{1,2}) \|", _rt471, re.M)))
+        from _lib_bottleneck_targets import bottleneck_targets, bottleneck_target_selftest_errors
+        _ids471, _regbad471 = bottleneck_targets(_reg471.read_text(encoding="utf-8") if _reg471.is_file() else '')
+        _regbad471 += bottleneck_target_selftest_errors()
         # 最大 Check 番号は**実装から導出する**（決め打ちは Check を足すたび stale になる）。
         _max471 = 0
         _scripts471 = ROOT / ".github" / "scripts"
@@ -289,7 +357,12 @@ def run(ctx):
             r"\u00a7\s?([0-9]+(?:\.[0-9]+)*[a-z]{0,2}|[A-Z](?:\.[0-9]+)*[a-z]{0,2})(?![0-9a-zA-Z.])")
         _named471 = re.compile(r"`[A-Za-z0-9._\-]+\.md`\s*(?:\u306e)?\s*$")
 
-        _bad471 = _FaceTagged471()
+        _bad471 = _FaceTagged471(f"(b) {problem}" for problem in _regbad471)
+        # (d) 名指し先が無い形と、表示名と相対リンクが別の文書を指す形も合成で照らす。
+        from _lib_named_references import named_reference_examples, named_section_problems
+        _named_count471, _named_errors471 = named_reference_examples()
+        if _named_errors471:
+            _bad471.append(f"名指し参照の自己対照 {_named_count471} 条件が壊れた: {_named_errors471}")
         _files471 = sorted(_lic471.glob("*.md")) + sorted((ROOT / "docs" / "files" / "LICENSES").glob("*.md"))
         # [2026-09-29] 系列の節番号集合はファイルにも行にも依存しないので、行ループの外で 1 回だけ作る。
         # 旧実装は行ごとに glob + sorted を回しており、1 回の gate で glob が約 69 万回呼ばれて
@@ -326,26 +399,8 @@ def run(ctx):
                 # 「実測 94 箇所」はフル名の分だけで、**分割で節が移ったあとに旧 file 名のまま残った参照が
                 # 43 件**（comparison → review-precedents → reviewer-positions の二段移転を含む）あった。
                 # リンク形式 `` [`x.md`](x.md) §N `` も同じく射程外だった。
-                for _m471 in re.finditer(
-                        r"`([A-Za-z0-9._\-]+\.md)`(?:\]\([^)]*\))?\s*(\u306e)?\s*\u00a7\s*"
-                        r"([0-9]+(?:\.[0-9]+)*[a-z]{0,2}|[A-Z](?:\.[0-9]+)*)", _l471):
-                    _tgt471, _no471, _sec471 = _m471.group(1), _m471.group(2), _m471.group(3)
-                    if _tgt471 not in _heads471 and ("ACD-1.0." + _tgt471) in _heads471:
-                        _tgt471 = "ACD-1.0." + _tgt471
-                    # 逐条リファレンスは条を**表の行**で持つので、凍結本文の条番号はそこで解決する。
-                    if _tgt471 == "ACD-1.0.clause-reference.md" and _sec471 in _clause471:
-                        continue
-                    # 「`review-responses-clauses.md` の §4 の問答」のように、**条を論じる文書の中の
-                    # ライセンス条番号**を指す書き方がある（文書の節番号ではない）。**「の」でつないだ形に
-                    # 限り**、条番号であって名指しした文書の本文にその条番号が現れるなら条への言及として解決する。
-                    # **「の」を条件にしない初版は、`submission-reference.md` §9 のような誤りを素通しした** ——
-                    # 同文書の節 1〜5 はライセンスの節番号と同じ数字で、本文に `§9` も現れるため（2026-09-28 実測）。
-                    if (_no471 and _sec471 in _clause471 and _tgt471 in _heads471
-                            and ("\u00a7" + _sec471) in (_lic471 / _tgt471).read_text(encoding="utf-8")):
-                        continue
-                    if _tgt471 in _heads471 and _sec471 not in _heads471[_tgt471]:
-                        _bad471.append(
-                            f"{_f471.name}:{_i471} `{_tgt471}` \u00a7{_sec471} \u304c\u5b9f\u5728\u3057\u306a\u3044")
+                for _problem471 in named_section_problems(_l471, _f471, _lic471, _heads471, _clause471):
+                    _bad471.append(f"{_f471.name}:{_i471} {_problem471}")
                 # (e) **裸の `§N.M`** —— 文書を名指ししない節参照 (実測 3,190 箇所)。
                 # **2026-09-14 には「文脈でしか決まらないので Check にしない」と書いた。
                 # その判断は、記法を 1 つの形として見ていたから出た。** 実際には
@@ -489,11 +544,11 @@ def run(ctx):
         #   (f) は §番号の衝突を見るが、番号の無い見出しや同一ファイル内の重複は射程外だった。
         #   `### ` は定型の小見出し（「この節が establish しないこと」等）が正当に繰り返されるので対象外
         #   （含めると 8 file を誤検出した・実測）。
+        for _error471j in _head_regressions471j():
+            _bad471.append(_error471j)
         for _hf471 in sorted(_lic471.glob("*.md")):
-            _hs471 = [_l.rstrip() for _l in _hf471.read_text(encoding="utf-8").split("\n") if _l.startswith("## ")]
-            _dup471 = sorted({_h for _h in _hs471 if _hs471.count(_h) > 1})
-            for _h in _dup471:
-                _bad471.append(f"{_hf471.name}: 見出し「{_h[:60]}」が 2 回以上ある (§ 参照の着地点が決まらない)")
+            for _h in _duplicate_heads471j(_hf471.read_text(encoding="utf-8")):
+                _bad471.append(f"{_hf471.name}: 見出しまたは節番号「{_h[:60]}」が 2 回以上ある (§ 参照の着地点が決まらない)")
 
         check(
             not _bad471,
@@ -510,25 +565,26 @@ def run(ctx):
 
         def _n471l(x):
             return re.sub(r"\s+", " ", _ud471l.normalize("NFKC", x)).strip().lower()
-        _cache471l, _links471l, _pairs471l, _bad471l = {}, 0, 0, []
+        _cache471l, _links471l, _pairs471l, _bad471l = {}, 0, 0, _line_span_regressions471l()
         for _lf471l in sorted(_lic471.glob("*.md")):
             for _li471l, _ln471l in enumerate(_lf471l.read_text(encoding="utf-8").split("\n"), 1):
                 for _m471l in re.finditer(r"\]\(([^)\s#]+\.(?:txt|md))#L(\d+)(?:-L(\d+))?\)", _ln471l):
                     _t471l = (_lf471l.parent / _m471l.group(1)).resolve()
                     _links471l += 1
                     if _t471l not in _cache471l:
-                        _cache471l[_t471l] = _t471l.read_text(encoding="utf-8", errors="replace").split("\n") if _t471l.is_file() else None
+                        _cache471l[_t471l] = _t471l.read_text(encoding="utf-8", errors="replace") if _t471l.is_file() else None
                     _L471l = _cache471l[_t471l]
                     _a471l, _b471l = int(_m471l.group(2)), int(_m471l.group(3) or _m471l.group(2))
                     _where471l = f"{_lf471l.name}:{_li471l} の {_m471l.group(1).split('/')[-1]}#L{_a471l}"
-                    if _L471l is None or _b471l > len(_L471l) or _a471l > _b471l:
-                        _bad471l.append(f"{_where471l}: 行の範囲が無い ({'file が無い' if _L471l is None else f'{len(_L471l)} 行'})")
+                    _count471l, _span471l = _line_span471l(_L471l, _a471l, _b471l) if _L471l is not None else (0, None)
+                    if _span471l is None:
+                        _bad471l.append(f"{_where471l}: 行の範囲が無い ({'file が無い' if _L471l is None else f'{_count471l} 行'})")
                         continue
                     _q471l = [q for q in re.finditer(r'\*"([^"]{12,})"\*', _ln471l) if q.end() <= _m471l.start()]
                     if _q471l and _m471l.group(1).endswith(".txt"):
                         _pairs471l += 1
                         _k471l = _n471l(_q471l[-1].group(1))[:40].rstrip(".…")
-                        if _k471l not in _n471l(" ".join(_L471l[max(0, _a471l - 2):_b471l + 1])):
+                        if _k471l not in _n471l(" ".join(_span471l)):
                             _bad471l.append(f"{_where471l}: 直前の引用の頭「{_q471l[-1].group(1)[:30]}…」がその行 (±1) に無い")
         check(
             not _bad471l,

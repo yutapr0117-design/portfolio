@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/generate_status.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-08-10
+last-updated: 2026-12-01
 canonical-ref: STATUS.md (output) / Check 121 (freshness enforcement)
 ---
 
@@ -59,7 +59,14 @@ Check 415        →  **生成器と独立に** workflow を直接 parse し、P
 導出できない値を生成物へ入れると、機械生成の中に手で古くなる値が混ざる。
 外部の日付の権威は `LICENSES/PEER-REVIEW-WATCH.md` である。
 
+段6bの投稿記録は `SUBMISSION-TARGET` が指定する版で選ぶ。適用版の投稿や別の草案の投稿を
+提出対象の記録として表示しない。凍結版ではその版の `POSTED-VERSION` の最新日付を表示し、
+草案では同じ版の冒頭（分冊の変更一覧を含む）の節だけを読む。対象の印が無ければ未判定とする。
+記録があることとゲートを通ることは別で、公開アーカイブ到達・30日・6cの判定は各ゲートに委ねる。
+
 ## Constraints
+
+次版の草案で閉じた errata の数は、既存の行形式と閉鎖印を `_lib_errata_closure.closure_matches` で照合して導く。定型の否定が直接付いた印を閉鎖件数へ加えない。STATUS の生成試験は一時ツリーだけを入力にして、閉鎖 3 件という旧判定が肯定 1 件・未閉鎖 2 件へ戻ることを照合する。任意の文章の時制や再開状態までは判断しない。
 
 - **Python 3.10+ guard** 必須（Check 104。npm から呼ばれる .github/scripts/*.py の規律）
 - **決定論的**であること（timestamp 等の volatile 値を出力に含めない＝Check 121 が安定）

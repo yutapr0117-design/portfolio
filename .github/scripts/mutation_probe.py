@@ -72,8 +72,10 @@ def run_gate(only: str | None = None) -> tuple[int, str]:
     """Run the consistency checker; return (exit code, combined output). 0 = green.
 
     `only` を渡すと、その module の Check だけを走らせる (probe_scope.py の import hook)。
+    親の CHECK_ONLY_MODULE は継承しない。未指定の baseline・復元確認・fallback は全体を検査する。
     """
     env = dict(os.environ)
+    env.pop("CHECK_ONLY_MODULE", None)
     if only:
         env["CHECK_ONLY_MODULE"] = only
     r = subprocess.run(
@@ -83,7 +85,7 @@ def run_gate(only: str | None = None) -> tuple[int, str]:
         text=True,
         env=env,
     )
-    return r.returncode, (r.stdout or "") + (r.stderr or "")
+    return r.returncode, (r.stdout or "") + "\n" + (r.stderr or "")
 
 
 _MODULE_OF: dict[str, str] = {}
@@ -139,6 +141,38 @@ def license_surface(m: dict) -> bool:
     return (module_of_check(m["name"]) or "").startswith("checks_license")
 
 
+def gate_completed(rc: int, out: str, *, allow_scope: bool = False) -> bool:
+    r"""終了コードと完了表示が一致する実行だけを、捕捉の帰属に使う。
+
+    >>> ok = 'Repository consistency check passed — all invariants hold.\n'
+    >>> bad = 'REPOSITORY CONSISTENCY CHECK FAILED — 1 error(s):\n  ::error::Check 398: broken\n'
+    >>> gate_completed(0, ok), gate_completed(0, '')
+    (True, False)
+    >>> gate_completed(1, bad), gate_completed(0, bad + ok)
+    (True, False)
+    >>> gate_completed(1, bad + 'Traceback (most recent call last):\nRuntimeError: failed\n')
+    False
+    >>> gate_completed(137, bad), gate_completed(1, '  ::error::Check 398: broken\n')
+    (False, False)
+    >>> gate_completed(1, bad.replace('1 error', '2 error'))
+    False
+    >>> scoped = 'Scoped consistency check passed — checks_tooling and monolith only; full repository not verified.\n'
+    >>> gate_completed(0, scoped), gate_completed(0, scoped, allow_scope=True)
+    (False, True)
+    >>> gate_completed(0, 'Repository consistency check passed with 2 warning(s).\n')
+    True
+    """
+    if 'Traceback (most recent call last)' in out:
+        return False
+    errors = re.findall(r'^\s*::error::[^\n]+', out, re.M)
+    failed = re.findall(r'^REPOSITORY CONSISTENCY CHECK FAILED — (\d+) error\(s\):$', out, re.M)
+    passed = re.search(r'^Repository consistency check passed(?: — all invariants hold| with \d+ warning\(s\))\.$', out, re.M)
+    scoped = allow_scope and re.search(r'^Scoped consistency check passed — [^\n]+; full repository not verified\.$', out, re.M)
+    if rc == 0:
+        return bool(passed or scoped) and not errors and not failed
+    return rc == 1 and len(failed) == 1 and int(failed[0]) == len(errors) > 0 and not passed and not scoped
+
+
 def caught_by_real_check(out: str) -> bool:
     """True iff the gate reported >=1 error OTHER than the anchor-orphan artifact.
 
@@ -156,9 +190,17 @@ def named_check_fired(name: str, out: str) -> bool:
     区別できない。2026-09-29 の全件帰属掃引で 3 件 (464 / 119b / 402) が、狙った Check を一度も
     発火させずに「caught」と数えられていた —— 464 は別の 2 Check が、119b / 402 は mutation が
     変えた行数に反応する Check 424 だけが拾っていた。**安全網の自己検証が、検証対象そのものを
-    検証していなかった**。比較は整数部で行う (468i の失敗は "Check 468:" の見出しで出る)。
+    検証していなかった**。整数部で Check を選び、下位部を名指す場合はその名も照合する
+    (468i の失敗は "Check 468:" の見出しで出る)。下位部は 468ab のような複数文字を含む。
+
+    >>> named_check_fired("Check 468ab: §9.2", "::error::Check 468: 468n: word count")
+    False
+    >>> named_check_fired("Check 468ab: §9.2", "::error::Check 468ac: malformed row")
+    False
+    >>> named_check_fired("Check 468ab: §9.2", "::error::Check 468ab: negated condition")
+    True
     """
-    m = re.search(r"Check (\d+)([a-z])?\b(?: \(([a-z])\))?", name)
+    m = re.search(r"Check (\d+)([a-z]+)?\b(?: \(([a-z])\))?", name)
     if not m:
         return True
     fired = set(re.findall(r"::error::Check (\d+)", out))
@@ -187,7 +229,7 @@ def named_warning_fired(name: str, out: str, base_out: str) -> bool:
     warning が鳴らなくなる退行 (条件を常に偽にする・対象を読み違える) は一度も測られていなかった。比較は前の gate と
     行の差で行うので、もともと鳴っている warning では捕捉と数えない。
     """
-    m = re.search(r"Check (\d+)([a-z])?\b", name)
+    m = re.search(r"Check (\d+)([a-z]+)?\b", name)
     if not m:
         return False
     pat = re.compile(r"::warning::Check " + m.group(1) + (m.group(2) or "") + r"(?![\da-z])")
@@ -276,8 +318,8 @@ def main() -> int:
 
     # baseline: gate は実行前に GREEN でなければ結果が無意味。出力は ADVISORY の捕捉の比較に使う (named_warning_fired)
     _base_rc, _base_out = run_gate()
-    if _base_rc != 0:
-        print("ERROR: baseline gate is RED before any mutation — fix the repo first.")
+    if _base_rc != 0 or not gate_completed(_base_rc, _base_out):
+        print("ERROR: baseline gate did not complete GREEN before any mutation — fix the repo first.")
         return 1
 
     survived: list[str] = []
@@ -327,30 +369,30 @@ def main() -> int:
             if m.get("advisory"):
                 # ADVISORY の Check を名指す mutation は、その Check の warning が新しく出たかで数える (named_warning_fired)
                 _rc, _out = run_gate(_only) if _only else run_gate()
-                if not named_warning_fired(m["name"], _out, _base_out) and _only:
+                if _only and (not gate_completed(_rc, _out, allow_scope=True) or not named_warning_fired(m["name"], _out, _base_out)):
                     _rc, _out = run_gate()
-                if named_warning_fired(m["name"], _out, _base_out):
+                if not gate_completed(_rc, _out, allow_scope=True):
+                    crashed.append(m["name"])
+                    print(f"  CRASHED : {m['name']}  <-- ADVISORY の検査が正常完了しなかった")
+                elif named_warning_fired(m["name"], _out, _base_out):
                     print(f"  caught  : {m['name']}  [advisory]")
                 else:
                     survived.append(m["name"])
                     print(f"  SURVIVED: {m['name']}  <-- ADVISORY の warning が出ない")
                 continue
             _rc, _out = run_gate(_only) if _only else (1, "")
-            if _only and caught_by_real_check(_out) and named_check_fired(m["name"], _out):
+            if _only and gate_completed(_rc, _out, allow_scope=True) and caught_by_real_check(_out) and named_check_fired(m["name"], _out):
                 print(f"  caught  : {m['name']}")
                 continue
             _rc, _out = run_gate()
-            if caught_by_real_check(_out) and not named_check_fired(m["name"], _out):
+            if not gate_completed(_rc, _out):
+                crashed.append(m["name"])
+                print(f"  CRASHED : {m['name']}  <-- 検査が正常完了しなかった (一部の診断だけでは捕捉と数えない)")
+            elif caught_by_real_check(_out) and not named_check_fired(m["name"], _out):
                 misattributed.append(m["name"])
                 print(f"  MISATTR : {m['name']}  <-- 別の Check だけが拾った (狙った Check は未発火)")
             elif caught_by_real_check(_out):
                 print(f"  caught  : {m['name']}")
-            elif _rc != 0 and "Traceback (most recent call last)" in _out:
-                # gate は RED だが Check ではなく **traceback** で停止した。merge は止まるものの
-                # (a) 診断が Python の traceback で actionable でない (b) crash 地点以降の Check が
-                # 全て skip され他の drift を masking する — Check としては死んでいる状態。
-                crashed.append(m["name"])
-                print(f"  CRASHED : {m['name']}  <-- gate が traceback で停止 (Check 未到達)")
             else:
                 survived.append(m["name"])
                 print(f"  SURVIVED: {m['name']}  <-- COVERAGE GAP")
@@ -358,8 +400,9 @@ def main() -> int:
             f.write_text(original, encoding="utf-8")
 
     # 復元確認: 全 mutation 後に gate が GREEN へ戻ること (ファイルが汚れて残っていないこと)。
-    if run_gate()[0] != 0:
-        print("\nERROR: gate is RED after restore — source files may be left mutated! Check `git status`.")
+    _restore_rc, _restore_out = run_gate()
+    if _restore_rc != 0 or not gate_completed(_restore_rc, _restore_out):
+        print("\nERROR: gate did not complete GREEN after restore — source files may be left mutated! Check `git status`.")
         return 1
 
     print()
@@ -369,7 +412,7 @@ def main() -> int:
             print(f"  - {d}")
         return 1
     if crashed:
-        print(f"{len(crashed)} mutation(s) CRASHED the gate (traceback instead of a Check verdict):")
+        print(f"{len(crashed)} mutation(s) CRASHED the gate (incomplete or abnormal checker run):")
         for c in crashed:
             print(f"  - {c}")
         return 1

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""measure_law_coverage.py — 1.4 草案の条ごとに、その読みが頼る法令の写し (rounds/ の *-snapshot.txt) を結ぶ対応表 (2026-11-20・5 人の分担の 9b の (2))。
+"""measure_law_coverage.py — 提出対象の条ごとに、その読みが頼る法令の写し (rounds/ の *-snapshot.txt) を結ぶ対応表 (2026-11-20・5 人の分担の 9b の (2))。
 
 **なぜ在るか**: 法令の一次資料を 5 人で分担して読む (オーナーの依頼・2026-11-20)。読んだ写しが草案のどの条に当たったか、§18 の
 「頼っている法の命題」の行がどの写しを引き、どれがまだ「未取得」と書いているかを、条ごとに数で言えないと、分担の残りが見えない。
@@ -23,26 +23,79 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _lib_dossier import submission_target_version  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
-SNAP = re.compile(r"(\d{4}-\d{2}-\d{2}-[a-z0-9-]+-snapshot\.txt)")
+SNAP = re.compile(r"(?<![A-Za-z0-9._-])(\d{4}-\d{2}-\d{2}-[A-Za-z0-9][A-Za-z0-9._-]*-snapshot\.txt)(?![A-Za-z0-9._-])")
 # 法令・判例の出所 (OSI の頁や FAQ の写しは法源でないので、当たっていない写しの数に入れない)
 LAW_HOST = re.compile(r"https?://[^/\s]*(?:gesetze-im-internet|legislation\.gov\.uk|e-gov\.go\.jp|legifrance|law\.cornell|uscode\.house|"
-                      r"govinfo|eur-lex|wipo\.int|caselaw\.|courtlistener|lexaris|gesetze\.co/urteile|laws-lois\.justice|copyright\.or\.kr|chinadaily\.com\.cn/npc)")
+                      r"govinfo|eur-lex|wipo\.int|caselaw\.|courtlistener|lexaris|gesetze\.co/urteile|laws-lois\.justice|copyright\.or\.kr|chinadaily\.com\.cn/npc)"
+                      r"|https?://(?:[a-z0-9-]+\.)*(?:legislation\.gov\.au|courts\.go\.jp|uscourts\.gov)(?=[:/?#\s]|$)")
+
+
+def is_law_snapshot(text: str) -> bool:
+    """URL-based inventory hint, not a certification of the source's legal authority.
+
+    >>> is_law_snapshot("Source: https://www.legislation.gov.au/C1968A00063/")
+    True
+    >>> is_law_snapshot("Source: https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92503.pdf")
+    True
+    >>> is_law_snapshot("Source: https://www.ca4.uscourts.gov/Opinions/Published/121802.P.pdf")
+    True
+    >>> is_law_snapshot("Source: https://www.gesetze-im-internet.de/bgb/__151.html")
+    True
+    >>> is_law_snapshot("Source: https://opensource.org/blog/")
+    False
+    >>> is_law_snapshot("Source: https://courts.go.jp.example.org/x")
+    False
+    >>> is_law_snapshot("Source: https://notuscourts.gov/x")
+    False
+    """
+    return LAW_HOST.search(text[:1500]) is not None
+
+
+def snapshot_names(text: str) -> list[str]:
+    """保存器が許すファイル名を完全な token として読む。別ファイルの接頭部分を引用に数えない。
+
+    >>> snapshot_names('`2026-11-30-us-17-203-snapshot.txt`')
+    ['2026-11-30-us-17-203-snapshot.txt']
+    >>> snapshot_names('`2026-11-30-US_17.203-snapshot.txt`')
+    ['2026-11-30-US_17.203-snapshot.txt']
+    >>> snapshot_names('(rounds/2026-11-30-US_17.203-snapshot.txt#L1)')
+    ['2026-11-30-US_17.203-snapshot.txt']
+    >>> snapshot_names('2026-11-30-test-snapshot.txt.invalid')
+    []
+    >>> snapshot_names('2026-11-30-test-snapshot.txt.md')
+    []
+    >>> snapshot_names('backup-2026-11-30-test-snapshot.txt')
+    []
+    >>> snapshot_names('12026-11-30-test-snapshot.txt')
+    []
+    >>> snapshot_names('2026-11-30-test-snapshot.txt-older')
+    []
+    >>> snapshot_names('2026-11-30-test-snapshot.txtを読む')
+    ['2026-11-30-test-snapshot.txt']
+    >>> snapshot_names('2026-11-30-A-snapshot.txt, 2026-11-30-b-snapshot.txt')
+    ['2026-11-30-A-snapshot.txt', '2026-11-30-b-snapshot.txt']
+    """
+    return SNAP.findall(text)
 
 
 def ckey(c: str) -> tuple:
     return tuple(int(x) for x in re.findall(r"\d+", c))
 
 
-def draft_clauses() -> list[str]:
-    d = next(p for p in sorted(L.glob("ACD-1.*-DRAFT.txt")) if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0])
+def target_clauses() -> list[str]:
+    """読みの台帳と同じ提出対象の本文を母集団にする。次版の同じ番号を同じ条と見なさない。"""
+    d = L / f"ACD-{submission_target_version(L)}.txt"
     body = d.read_text(encoding="utf-8").split("-" * 80, 1)[-1]
     return sorted(set(re.findall(r"^  (\d+\.\d+) ", body, re.M)), key=ckey)
 
 
 def s18_rows() -> list[tuple[str, str]]:
-    th = sorted(L.glob("ACD-1.*-THIRD-CLARITY-TRIAL.md"))[-1].read_text(encoding="utf-8")
+    th = (L / f"ACD-{submission_target_version(L)}-THIRD-CLARITY-TRIAL.md").read_text(encoding="utf-8")
     m = re.search(r"^## (?:§)?18[ .].*?(?=^## (?:§)?\d+[ .]|\Z)", th, re.M | re.S)
     out = []
     for line in (m.group(0) if m else "").split("\n"):
@@ -52,23 +105,84 @@ def s18_rows() -> list[tuple[str, str]]:
     return out
 
 
+def applied_to(head: str) -> tuple[str, set[str]] | None:
+    """先頭の版と条だけを読む。括弧内の別版への対応は宣言した条に混ぜない。
+
+    >>> applied_to('Applied to: ACD-1.4 Sections 12.1, 12.2 (ACD-1.5 draft Sections 2.5, 2.6)') == ('1.4', {'12.1', '12.2'})
+    True
+    >>> applied_to('Applied to: ACD-1.5 draft Section 1.5')
+    ('1.5', {'1.5'})
+    >>> applied_to('Source: https://example.org/') is None
+    True
+    >>> applied_to('Applied to: ACD-1.4 Section 1.50x')
+    Traceback (most recent call last):
+    ...
+    ValueError: Applied to の版と条を読み取れない
+    """
+    line = re.search(r"^Applied to:.*$", head, re.M)
+    if not line:
+        return None
+    m = re.fullmatch(r"Applied to: ACD-(\d+\.\d+)(?: draft)? Sections? "
+                     r"(\d+\.\d+(?:,\s*\d+\.\d+)*)(?:\s*\([^\n]*\))?\s*", line.group(0))
+    if not m:
+        raise ValueError("Applied to の版と条を読み取れない")
+    return m.group(1), set(re.findall(r"\d+\.\d+", m.group(2)))
+
+
+def target_numbers(version: str, clauses: set[str]) -> set[str]:
+    """異版は対応表に載る番号だけを返す。表の欠落を同番号の対応で埋めない。"""
+    if version == submission_target_version(L):
+        return clauses
+    alias = _alias_to_target(version)
+    return {target for clause in clauses for target in alias.get(clause, set())}
+
+
+def withdrawn_clauses(snapshot: Path) -> set[str]:
+    """取り下げ行の先頭の列挙だけを読む。理由中の「§5.2 だけに当たる」等を取り下げに含めない。"""
+    mirror = ROOT / "docs" / "files" / "LICENSES" / "rounds" / f"{snapshot.name}.md"
+    if not mirror.is_file():
+        return set()
+    out = set()
+    for line in re.findall(r"^\*\*当てる条の取り下げ\*\*[:：](.*)$", mirror.read_text(encoding="utf-8"), re.M):
+        listed = re.match(r"\s*(§\d+\.\d+(?:\s*[,、・]\s*§\d+\.\d+)*)", line)
+        if listed:
+            out.update(re.findall(r"§(\d+\.\d+)", listed.group(1)))
+    return out
+
+
+def withdrawn_target_clauses(snapshot: Path) -> set[str]:
+    """ヘッダの版で宣言した取り下げを、引用側の提出対象の条へ変換する。別版の同じ番号を代用しない。"""
+    from _lib_dossier import submission_target_version
+    target = submission_target_version(L)
+    version = re.search(r"^Applied to: ACD-(\d+\.\d+)", snapshot.read_text(encoding="utf-8")[:2000], re.M)
+    source = version.group(1) if version else target
+    withdrawn = withdrawn_clauses(snapshot)
+    if source == target:
+        return withdrawn
+    aliases = _alias_to_target(source)
+    return {other for clause in withdrawn for other in aliases.get(clause, set())}
+
+
 def snapshots() -> dict[str, set[str]]:
     """写しの名 → 当たる条の集合 (ヘッダの Applied to か、§18・jurisdictions の引用から)。"""
     snaps = {p.name: set() for p in sorted((L / "rounds").glob("*-snapshot.txt"))}
     for name in snaps:
         head = (L / "rounds" / name).read_text(encoding="utf-8")[:2000]
-        a = re.search(r"^Applied to: .*?Sections? ([\d., ]+)$", head, re.M)
+        a = applied_to(head)
         if a:
-            snaps[name] |= set(re.findall(r"\d+\.\d+", a.group(1)))
+            snaps[name] |= target_numbers(*a)
     for c, line in s18_rows():
-        for s in SNAP.findall(line):
+        for s in snapshot_names(line):
             if s in snaps:
                 snaps[s].add(c)
     for f in sorted(L.glob("ACD-1.*.jurisdictions*.md")):
         for para in f.read_text(encoding="utf-8").split("\n\n"):
-            for s in SNAP.findall(para):
+            for s in snapshot_names(para):
                 if s in snaps:
                     snaps[s] |= {x for x in re.findall(r"§(\d+\.\d+)", para)}
+    # 古い引用が残っていても、理由を記録して取り下げた組を対応済みとして復活させない。
+    for name, clauses in snaps.items():
+        clauses.difference_update(withdrawn_target_clauses(L / "rounds" / name))
     return snaps
 
 
@@ -77,43 +191,50 @@ def unapplied() -> list[tuple[str, str]]:
     その写しを引いていない組 (写し, 条) (2026-11-20)。「取ったが、その条の読みにまだ当てていない」を数える。"""
     cited = {}
     for c, line in s18_rows():
-        for s in SNAP.findall(line):
+        for s in snapshot_names(line):
             cited.setdefault(s, set()).add(c)
     for f in sorted(L.glob("ACD-1.*.jurisdictions*.md")):
         for para in f.read_text(encoding="utf-8").split("\n\n"):
-            for s in SNAP.findall(para):
+            for s in snapshot_names(para):
                 cited.setdefault(s, set()).update(re.findall(r"§(\d+\.\d+)", para))
     # §19 (一意に定める記録) の行が写しを引いて読みを書いた条も、当てたと数える (2f の §1.5 と DSM 指令 15 条の行など)
-    for f in sorted(L.glob("ACD-1.*-UNIQUE-READING.md"))[-1:]:
+    for f in sorted(L.glob("ACD-*-UNIQUE-READING.md")):
+        version = re.fullmatch(r"ACD-(\d+\.\d+)-UNIQUE-READING.md", f.name)
+        if not version:
+            continue
         for line in f.read_text(encoding="utf-8").splitlines():
             h = re.match(r"^- (§[^|]+?) \|", line)
             if h:
-                for s in SNAP.findall(line):
-                    cited.setdefault(s, set()).update(re.findall(r"(\d+\.\d+)", h.group(1)))
+                # 括弧の「別版では §…」は、この台帳の条番号ではない。
+                header = re.sub(r"（[^）]*）|\([^)]*\)", "", h.group(1))
+                for s in snapshot_names(line):
+                    cited.setdefault(s, set()).update(target_numbers(version.group(1), set(re.findall(r"(\d+\.\d+)", header))))
     out = []
     for p in sorted((L / "rounds").glob("*-snapshot.txt")):
-        a = re.search(r"^Applied to: .*?Sections? ([\d., ]+)$", p.read_text(encoding="utf-8")[:2000], re.M)
+        a = applied_to(p.read_text(encoding="utf-8")[:2000])
+        if not a:
+            continue
+        version, clauses = a
         # 当てる条の取り下げ (2026-11-20): 写しの本文とヘッダは直さない (Check 473d・rounds/README) ので、ヘッダの宣言が広すぎたと
         #   後から分かった条は、mirror doc の「**当てる条の取り下げ**: §x.y, …（理由）」の行で外す。黙って外さず、理由を残させる
-        mir = ROOT / "docs" / "files" / "LICENSES" / "rounds" / f"{p.name}.md"
-        rm = re.search(r"^\*\*当てる条の取り下げ\*\*[:：](.*)$", mir.read_text(encoding="utf-8"), re.M) if mir.exists() else None
-        withdrawn = set(re.findall(r"§(\d+\.\d+)", rm.group(1))) if rm else set()
+        withdrawn = withdrawn_clauses(p)
         # ヘッダが提出対象と別の版の条番号を名乗る写し (「Applied to: ACD-1.5 draft Sections 2.5, 2.6」) は、読みの台帳 (§18・jurisdictions・
         #   §19) が提出対象の番号で書かれているので、CLAUSE-MAP で提出対象の番号へ読み替えてから照らす (2026-11-29・d7): 1.5 草案は番号を
         #   総替えしたので、11-28 以降に置いた写しは、当てた段落が在るのに「当てていない」と出ていた (12 組・7e の報告)
-        ver = re.search(r"^Applied to: (ACD-\d+\.\d+)", p.read_text(encoding="utf-8")[:2000], re.M)
-        alias = _alias_to_target(ver.group(1)[4:]) if ver else {}
-        for c in sorted(set(re.findall(r"\d+\.\d+", a.group(1))) if a else (), key=ckey):
-            hit = cited.get(p.name, set()) & ({c} | alias.get(c, set()))
+        for c in sorted(clauses, key=ckey):
+            targets = target_numbers(version, {c})
+            hit = cited.get(p.name, set()) & targets
             if not hit and c not in withdrawn:
-                out.append((p.name, c if c not in alias else f"{c}（{ver.group(1)} の番号・提出対象では §{' / §'.join(sorted(alias[c], key=ckey))}）"))
+                label = c
+                if version != submission_target_version(L):
+                    mapped = '§' + ' / §'.join(sorted(targets, key=ckey)) if targets else '対応表に条が無い'
+                    label += f"（ACD-{version} の番号・提出対象では {mapped}）"
+                out.append((p.name, label))
     return out
 
 
 def _alias_to_target(v: str) -> dict[str, set[str]]:
     """版 v の条番号 → 提出対象の版の条番号の集合 (CLAUSE-MAP-<提出対象>-<v>.tsv の逆引き)。同じ版か表が無ければ空。"""
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from _lib_dossier import submission_target_version
     tv = submission_target_version(L)
     p = L / f"CLAUSE-MAP-{tv}-{v}.tsv"
     if v == tv or not p.exists():
@@ -128,8 +249,89 @@ def _alias_to_target(v: str) -> dict[str, set[str]]:
     return inv
 
 
+def law_withdrawal_selftest_errors() -> list[str]:
+    """取り下げ済みの組を coverage に数えず、理由中の有効な条は未適用の検査に残す。"""
+    import tempfile
+    from unittest.mock import patch
+    bad = []
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        lic = root / "LICENSES"
+        rounds = lic / "rounds"
+        rounds.mkdir(parents=True)
+        mirrors = root / "docs/files/LICENSES/rounds"
+        mirrors.mkdir(parents=True)
+        (lic / "ACD-1.0.submission.md").write_text("<!-- SUBMISSION-TARGET: ACD-1.4 -->\n", encoding="utf-8")
+        snapshot = rounds / "2026-11-19-test-snapshot.txt"
+        snapshot.write_text("Applied to: ACD-1.4 Sections 2.2, 4.1, 5.2, 8.2\n", encoding="utf-8")
+        mirror = mirrors / f"{snapshot.name}.md"
+        mirror.write_text("**当てる条の取り下げ**: §2.2, §4.1, §8.2（この写しが当たるのは §5.2 だけ）\n", encoding="utf-8")
+        rows = lic / "ACD-1.4-THIRD-CLARITY-TRIAL.md"
+        rows.write_text("## 18. law\n" + "".join(f"- §{c} | {snapshot.name}\n" for c in ("2.2", "5.2", "8.2")), encoding="utf-8")
+        with patch.multiple(sys.modules[__name__], ROOT=root, L=lic):
+            if withdrawn_clauses(snapshot) != {"2.2", "4.1", "8.2"}:
+                bad.append("withdrawal list included a clause from the reason")
+            if snapshots()[snapshot.name] != {"5.2"} or unapplied():
+                bad.append("withdrawn evidence was counted, or valid cited evidence was lost")
+            rows.write_text("## 18. law\n", encoding="utf-8")
+            if unapplied() != [(snapshot.name, "5.2")]:
+                bad.append("valid clause in the reason was excluded from unapplied checks")
+            mirror.unlink()
+            if snapshots()[snapshot.name] != {"2.2", "4.1", "5.2", "8.2"}:
+                bad.append("evidence without a withdrawal was removed")
+            snapshot.write_text("Applied to: ACD-1.5 draft Sections 2.3\n", encoding="utf-8")
+            mirror.write_text("**当てる条の取り下げ**: §2.3（別の根拠を用いる）\n", encoding="utf-8")
+            (lic / "CLAUSE-MAP-1.4-1.5.tsv").write_text("8.4\t2.3\tpatent\n", encoding="utf-8")
+            rows.write_text(f"## 18. law\n- §2.3 | {snapshot.name}\n- §8.4 | {snapshot.name}\n", encoding="utf-8")
+            if withdrawn_target_clauses(snapshot) != {"8.4"} or snapshots()[snapshot.name] != {"2.3"}:
+                bad.append("withdrawal was applied to an unrelated same-number clause of another version")
+    return bad
+
+
 def main(argv: list[str]) -> int:
-    clauses = draft_clauses()
+    if argv == ["--self-test"]:
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            lic = root / "LICENSES"
+            lic.mkdir()
+            (lic / "rounds").mkdir()
+            (lic / "ACD-1.4.txt").write_text("  8.4 Patent scope.\n", encoding="utf-8")
+            (lic / "ACD-1.5-DRAFT.txt").write_text("  2.3 Patent scope.\n", encoding="utf-8")
+            (lic / "ACD-1.0.submission.md").write_text("<!-- SUBMISSION-TARGET: ACD-1.4 -->", encoding="utf-8")
+            (lic / "CLAUSE-MAP-1.4-1.5.tsv").write_text("8.4\t2.3\tpatent scope\n", encoding="utf-8")
+            (lic / "ACD-1.4-THIRD-CLARITY-TRIAL.md").write_text(
+                "## 18. law\n- §2.3 | 2026-11-30-test-snapshot.txt\n", encoding="utf-8")
+            name = "2026-11-30-test-snapshot.txt"
+            (lic / "rounds" / name).write_text("Applied to: ACD-1.5 draft Sections 2.3 (see ACD-1.4 Section 8.4)\n", encoding="utf-8")
+            with patch.multiple(sys.modules[__name__], ROOT=root, L=lic):
+                if target_clauses() != ["8.4"]:
+                    raise SystemExit("self-test failed: target clauses came from the working draft")
+                if applied_to("Applied to: ACD-1.4 Sections 2.2, 2.3, 2.4 (ACD-1.5 Sections 8.1)") != ("1.4", {"2.2", "2.3", "2.4"}):
+                    raise SystemExit("self-test failed: mixed header versions")
+                if target_numbers("1.5", {"2.3"}) != {"8.4"} or target_numbers("1.6", {"2.3"}):
+                    raise SystemExit("self-test failed: same-number fallback")
+                if not unapplied():
+                    raise SystemExit("self-test failed: unrelated same-number citation counted as applied")
+                unique = lic / "ACD-1.5-UNIQUE-READING.md"
+                unique.write_text(f"- §2.3 | {name}\n", encoding="utf-8")
+                if unapplied():
+                    raise SystemExit("self-test failed: mapped UNIQUE-READING evidence was lost")
+                unique.write_text(f"- §8.4 | {name}\n", encoding="utf-8")
+                if not unapplied():
+                    raise SystemExit("self-test failed: UNIQUE-READING used an unrelated same-number clause")
+                unique.write_text(f"- §2.5（ACD-1.0 では §2.3） | {name}\n", encoding="utf-8")
+                if not unapplied():
+                    raise SystemExit("self-test failed: UNIQUE-READING counted a different version inside parentheses")
+        import doctest
+        result = doctest.testmod()
+        if result.failed:
+            return 1
+        print(f"self-test: {8 + result.attempted} passed")
+        return 0
+    version = submission_target_version(L)
+    clauses = target_clauses()
     rows = s18_rows()
     snaps = snapshots()
     by_clause = defaultdict(lambda: {"rows": 0, "unfetched": [], "snaps": set()})
@@ -140,30 +342,31 @@ def main(argv: list[str]) -> int:
             # 「取得経路が閉じている（403 など）」と書いた句は経路待ちとして印を付ける (2026-11-20)
             mark = "［経路待ち］" if re.search(r"取得経路|403|404", line[mu.end():mu.end() + 60]) else ""
             b["unfetched"].append(mu.group(0).strip(" ・（(") + mark)
-        b["snaps"] |= {s for s in SNAP.findall(line) if s in snaps}
+        b["snaps"] |= {s for s in snapshot_names(line) if s in snaps}
     for s, cs in snaps.items():
         for c in cs:
             by_clause[c]["snaps"].add(s)
-    law = {s for s in snaps if LAW_HOST.search((L / "rounds" / s).read_text(encoding="utf-8")[:1500])}
+    law = {s for s in snaps if is_law_snapshot((L / "rounds" / s).read_text(encoding="utf-8"))}
     orphan = [s for s, cs in snaps.items() if not cs and s in law]
     unf = [(c, u) for c in sorted(by_clause, key=ckey) for u in by_clause[c]["unfetched"]]
     with_snap = [c for c in clauses if by_clause[c]["snaps"]]
     with_row = [c for c in clauses if by_clause[c]["rows"]]
     if "--table" in argv:
+        print(f"# ACD-{version} の法源の対応\n")
         print("| 条 | §18 の行 | 当たる写し | 未取得と書かれた法源 |\n| :-- | --: | :-- | :-- |")
         for c in clauses:
             b = by_clause[c]
             print(f"| §{c} | {b['rows']} | {'<br>'.join(sorted(b['snaps'])) or '—'} | {'；'.join(b['unfetched']) or '—'} |")
         return 0
-    print(f"# 法源の対応（草案 {len(clauses)} 条）: §18 の行を持つ条 {len(with_row)}・写しが当たる条 {len(with_snap)}（rounds/ の写し {len(snaps)} 本・うち法令と判例 {len(law)} 本）")
+    print(f"# 法源の対応（提出対象 ACD-{version} {len(clauses)} 条）: §18 の行を持つ条 {len(with_row)}・写しが当たる条 {len(with_snap)}（rounds/ の写し {len(snaps)} 本・うち法令と判例 {len(law)} 本）")
     waiting = sum(1 for _, u in unf if u.endswith("［経路待ち］"))
-    print(f"# §18 の行 {len(rows)} のうち写しを引く行 {sum(1 for _, l in rows if SNAP.search(l))}・「未取得」の句 {len(unf)}"
+    print(f"# §18 の行 {len(rows)} のうち写しを引く行 {sum(1 for _, l in rows if snapshot_names(l))}・「未取得」の句 {len(unf)}"
           f"（うち取得経路が閉じている {waiting}）: "
           + "；".join(f"§{c} {u}" for c, u in unf))
     un = unapplied()
     print(f"# 写しのヘッダが挙げる条のうち、§18 の行にも jurisdictions の段にも §19 の行にも引かれていない組 {len(un)}（取ったが、その条の読みに"
           f"まだ当てていない）: " + "；".join(f"§{c} ← {s[11:50]}" for s, c in un))
-    print(f"# 草案のどの条にも当たっていない法令・判例の写し {len(orphan)}（§18・jurisdictions が名を引かず、ヘッダに Applied to も無い）: " + ", ".join(orphan))
+    print(f"# 提出対象のどの条にも当たっていない法令・判例の写し {len(orphan)}（§18・jurisdictions が名を引かず、ヘッダにも対応する条が無い）: " + ", ".join(orphan))
     return 0
 
 
@@ -173,4 +376,8 @@ if __name__ == "__main__":
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
         print(__doc__ or 'measure_law_coverage.py (docstring なし)')
         _sys_help.exit(0)
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except (OSError, ValueError) as exc:
+        print(f"STOP: 法源の対応を測定できない: {exc}")
+        sys.exit(2)

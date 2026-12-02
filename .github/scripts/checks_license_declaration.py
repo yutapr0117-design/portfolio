@@ -13,8 +13,11 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        top-level `license` の spdx_id と url が整合する / 444d sitemap に全文の `<loc>` がある /
        444e llms.txt と llms-full.txt が SPDX 識別子に言及する。
        **444k (2026-11-06)** 人が読む 2 面 (README の案内と画面のフッター) が、適用する版の全文を指す。
-       **444n (2026-11-08)** REUSE.toml の全 file への宣言 (`path = "**"`) が適用する版であること。
-       どの Check も読まず、LICENSE が 1.3 へ進んだあとも 1.0 のままだった。
+       **444n (2026-11-08)** root REUSE.toml を TOML として読み、全域の実 annotation と各 repository
+       path の最後に一致する annotation が適用する版を述べること。rounds は NOASSERTION override
+       を保つ。この repo の宣言の整合性を検査し、REUSE 適合全般を認証するものではない。
+       **444o** discovery index は復号した skills の name と description を対応付ける。
+       既存2 skill の欠落を別の宣言で満たさず、JSON escape の有無で版の判定を変えない。
        **444l / 444m (2026-11-07)** 適用する版の隣の日付がその版を確定した日である / 外向きの文書の
        「適用している版」の主張が実際の版である。確定の道具は版を置換するので、どちらも無音で偽になっていた。
        適用する版を上げる日に面を 1 つずつ戻す予行で、この 2 面だけ戻しても無音だった。
@@ -28,10 +31,363 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        `Full text:` 行から**導出**する (決め打ちすると path を変えたとき Check だけが古い場所を
        指す)。
 """
+import json
 import re
 import sys
-import json
+import xml.etree.ElementTree as ET
 
+
+def _public_json(text):
+    """公開ライセンス資料の同一 object のメンバーを、後勝ちで捨てずに読む。
+
+    RFC 8259 §4 は名前の一意性を SHOULD とする。受け手によって異なる宣言に
+    ならないよう、このリポジトリでは同じ値の重複も拒む。別 object は独立。
+    """
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"同じ JSON object にメンバー名 {key!r} が重複している")
+            result[key] = value
+        return result
+    return json.loads(text, object_pairs_hook=unique)
+
+
+def _public_json_selftest_errors():
+    """raw JSON の衝突と、別 object・文字列・大文字小文字の正常対照。取得・書込みなし。"""
+    cases = (
+        ('{"license":"current"}', True),
+        ('{"license":"old","license":"current"}', False),
+        ('{"license":"current","license":"old"}', False),
+        ('{"license":"current","license":"current"}', False),
+        (r'{"license":"old","li\u0063ense":"current"}', False),
+        ('{"license":{"url":"old","url":"current"}}', False),
+        ('{"@graph":[{"license":"old","license":"current"}]}', False),
+        ('{"":"old","":"current"}', False),
+        ('{"@graph":[{"license":"current"},{"license":"current"}]}', True),
+        ('{"license":"current","License":"different key"}', True),
+        (r'{"note":"\"license\":\"old\", \"license\":\"current\""}', True),
+        (r'{"li\u0063ense":"current"}', True),
+        ('{"license":', False),
+    )
+    failed = []
+    for index, (raw, expected) in enumerate(cases, 1):
+        try:
+            actual = _public_json(raw)
+            good = expected and actual == json.loads(raw)
+        except ValueError:
+            good = not expected
+        if not good:
+            failed.append(f"444: 公開 JSON の復号対照 {index} が期待と異なる")
+    return failed
+
+
+_LICENSE_SKILLS444O = ("read-aio-context", "ai2ai-pipeline-handoff")
+
+
+def _skill_license_problems(text, applied):
+    """復号した skill の description だけから、適用版の説明を照らす。
+
+    2つの既存 skill は個別に宣言を持つ。他の skill も宣言するなら同じ版を
+    述べる。無関係な field の語はどの skill の説明にも代用しない。
+    Agent Skills 仕様ではなく、この公開 index のリポジトリ内の契約。
+    """
+    try:
+        doc = _public_json(text)
+    except ValueError as exc:
+        return [f"JSON を復号できない: {exc}"]
+    if not isinstance(doc, dict) or not isinstance(doc.get("skills"), list):
+        return ["top-level object の skills が array でない"]
+    bad, seen = [], set()
+    for index, item in enumerate(doc["skills"]):
+        if not isinstance(item, dict):
+            bad.append(f"skills[{index}] が object でない")
+            continue
+        name = item.get("name")
+        if not isinstance(name, str) or not name.strip():
+            bad.append(f"skills[{index}] の name が非空の文字列でない")
+            continue
+        if name in seen:
+            bad.append(f"skill {name!r} が複数あり、説明の帰属が一意でない")
+        seen.add(name)
+        description = item.get("description")
+        if not isinstance(description, str) or not description.strip():
+            bad.append(f"skill {name!r} の description が非空の文字列でない")
+            continue
+        starts = list(re.finditer(r"\b(?i:licensing)\s*\(", description))
+        if name in _LICENSE_SKILLS444O and not starts:
+            bad.append(f"skill {name!r} の description に licensing の宣言が無い")
+        for start in starts:
+            declaration = re.match(r"\s*(ACD-[0-9]+\.[0-9]+)\s*:", description[start.end():])
+            if declaration is None:
+                bad.append(f"skill {name!r} の licensing 宣言から版を一意に読めない")
+            elif declaration.group(1) != applied:
+                bad.append(f"skill {name!r} の licensing は {declaration.group(1)} / 適用する版 {applied}")
+    for name in _LICENSE_SKILLS444O:
+        if name not in seen:
+            bad.append(f"許諾を説明する skill {name!r} が無い")
+    return bad
+
+
+def _skill_license_selftest_errors():
+    """実 index・公開資料を変えず、宣言の帰属・復号・一意性を対照する。"""
+    from copy import deepcopy
+
+    base = {"skills": [{"name": name, "description": "Licensing (ACD-1.4: current)."}
+                       for name in _LICENSE_SKILLS444O]}
+
+    def raw(change=None):
+        doc = deepcopy(base)
+        if change:
+            change(doc)
+        return json.dumps(doc)
+
+    def first(field, value):
+        return raw(lambda doc: doc["skills"][0].update({field: value}))
+
+    cases = [
+        ("current", raw(), True),
+        ("all identifiers escaped", raw().replace("ACD-", r"\u0041CD-"), True),
+        ("declaration word escaped", raw().replace("Licensing", r"Licens\u0069ng"), True),
+        ("field names escaped", raw().replace('"description"', r'"descript\u0069on"'), True),
+        ("skill name escaped", raw().replace("read-aio-context", r"read-aio-conte\u0078t"), True),
+        ("old decoded declaration", first("description", "Licensing (ACD-1.0: old)."), False),
+        ("escaped old with current peer", first("description", "Licensing (ACD-1.0: old).").replace("ACD-1.0", r"ACD-1.\u0030"), False),
+        ("missing declaration with current peer", first("description", "Context only."), False),
+        ("wrong field", raw(lambda doc: doc["skills"][0].update(notes=doc["skills"][0].pop("description"))), False),
+        ("missing skill", raw(lambda doc: doc["skills"].pop(0)), False),
+        ("renamed required skill", first("name", "another-skill"), False),
+        ("duplicate skill", raw(lambda doc: doc["skills"].append(deepcopy(doc["skills"][0]))), False),
+        ("unknown field not a declaration", raw(lambda doc: doc.update(note="Licensing (ACD-1.0: historical).")), True),
+        ("nested description is not text", first("description", {"note": "Licensing (ACD-1.4: current)."}), False),
+        ("blank description", first("description", " "), False),
+        ("non-string name", first("name", ["read-aio-context"]), False),
+        ("wrong top-level type", json.dumps(base["skills"]), False),
+        ("wrong skills type", '{"skills":{}}', False),
+        ("non-object skill", raw(lambda doc: doc["skills"].append("Licensing (ACD-1.4: current).")), False),
+        ("invalid JSON", raw()[:-1], False),
+        ("extra skill without declaration", raw(lambda doc: doc["skills"].append({"name":"other", "description":"Context only."})), True),
+        ("extra skill current declaration", raw(lambda doc: doc["skills"].append({"name":"other", "description":"Licensing (ACD-1.4: current)."})), True),
+        ("extra skill old declaration", raw(lambda doc: doc["skills"].append({"name":"other", "description":"Licensing (ACD-1.0: old)."})), False),
+        ("conflicting declarations", first("description", "Licensing (ACD-1.4: current). Licensing (ACD-1.0: old)."), False),
+        ("same declaration repeated", first("description", "Licensing (ACD-1.4: current). Licensing (ACD-1.4: same)."), True),
+        ("different license", first("description", "Licensing (MIT: different)."), False),
+        ("decoded whitespace", first("description", "Licensing\n( ACD-1.4 : current)."), True),
+        ("parentheses in explanatory prose", first("description", "Licensing (ACD-1.4: no notice (optional credit))."), True),
+    ]
+    return [f"444o: skill 宣言の対照 {name} が期待と違う" for name, text, expected in cases
+            if (not _skill_license_problems(text, "ACD-1.4")) != expected]
+
+
+def sitemap_license_values(source: str) -> tuple[set[str], list[str]]:
+    """Read sitemap locations and image licence values by expanded XML names.
+
+    Only actual elements in their sitemap/image parents count. Prefix spelling,
+    character references and CDATA text do not change an element's meaning.
+    """
+    sm = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    image = "{http://www.google.com/schemas/sitemap-image/1.1}"
+    try:
+        root = ET.fromstring(source)
+    except ET.ParseError as error:
+        raise ValueError(f"sitemap.xml を XML として読めない: {error}") from error
+    if root.tag != sm + "urlset":
+        raise ValueError("sitemap.xml の root が sitemap namespace の urlset でない")
+    locations = root.findall(f"{sm}url/{sm}loc")
+    licences = root.findall(f"{sm}url/{image}image/{image}license")
+    if any(len(node) for node in locations + licences):
+        raise ValueError("sitemap.xml の loc / image:license は子要素を持たない URL の値であること")
+    return ({(node.text or "").strip() for node in locations},
+            [(node.text or "").strip() for node in licences])
+
+
+def sitemap_license_errors() -> list[str]:
+    """Control cases for XML identity, inactive text, and URL text decoding."""
+    start = ('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+             'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url>')
+    def doc(content):
+        return start + content + '</url></urlset>'
+    cases = [
+        ("normal", doc('<loc>x</loc><image:image><image:license>y</image:license></image:image>'), ({"x"}, ["y"])),
+        ("comment", doc('<loc>x</loc><image:image><!-- <image:license>y</image:license> --></image:image>'), ({"x"}, [])),
+        ("CDATA markup", doc('<loc>x</loc><image:image><![CDATA[<image:license>y</image:license>]]></image:image>'), ({"x"}, [])),
+        ("CDATA value", doc('<loc><![CDATA[x]]></loc><image:image><image:license><![CDATA[y]]></image:license></image:image>'), ({"x"}, ["y"])),
+        ("entities", doc('<loc>&#120;</loc><image:image><image:license>&#121;</image:license></image:image>'), ({"x"}, ["y"])),
+        ("prefix", doc('<image:image><alt:license xmlns:alt="http://www.google.com/schemas/sitemap-image/1.1" xml:lang="en">y</alt:license></image:image>'), (set(), ["y"])),
+        ("foreign namespace", doc('<image:image xmlns:image="https://other.invalid"><image:license>y</image:license></image:image>'), (set(), [])),
+        ("wrong parent", doc('<image:license>y</image:license>'), (set(), [])),
+        ("nested value", doc('<image:image><image:license>y<span /></image:license></image:image>'), None),
+        ("bad XML", doc('<image:image>'), None),
+        ("wrong root", '<urlset />', None),
+    ]
+    failures = []
+    for name, source, expected in cases:
+        try:
+            actual = sitemap_license_values(source)
+        except ValueError:
+            actual = None
+        if actual != expected:
+            failures.append(f"444d/444h: sitemap XML self-test {name}")
+    return failures
+
+
+
+def license_link_urls(source: str, document_url: str) -> list[tuple[str, str]]:
+    """Read static link tokens and resolve their href, including the first document base."""
+    import html
+    from urllib.parse import urljoin
+    from _lib_io import html_tags
+    tags = html_tags(source)
+    base = next((html.unescape(attrs.get("href") or "") for tag, attrs in tags
+                 if tag == "base" and "href" in attrs), document_url)
+    base = urljoin(document_url, base.strip(" \t\r\n\f"))
+    out = []
+    for tag, attrs in tags:
+        tokens = re.split(r"[ \t\r\n\f]+", html.unescape(attrs.get("rel") or "").lower())
+        if tag == "link" and "license" in tokens and "href" in attrs:
+            href = html.unescape(attrs.get("href") or "").strip(" \t\r\n\f")
+            out.append((href, urljoin(base, href)))
+    return out
+
+
+def license_link_errors() -> list[str]:
+    """Normal HTML variants and inconsistent second declarations use the same reader."""
+    page = "https://example.invalid/portfolio/"
+    url = page + "LICENSES/ACD-1.4.txt"
+    good = '<link rel="license" href="/portfolio/LICENSES/ACD-1.4.txt">'
+    bad = '<link rel="license" href="/portfolio/LICENSES/ACD-1.0.txt">'
+    cases = (("normal", good, True),
+             ("uppercase", good.upper().replace("/PORTFOLIO/LICENSES/ACD-1.4.TXT", "/portfolio/LICENSES/ACD-1.4.txt"), True),
+             ("unquoted", '<link rel=license href=/portfolio/LICENSES/ACD-1.4.txt>', True),
+             ("several tokens", good.replace('rel="license"', 'rel="author LICENSE"'), True),
+             ("ASCII whitespace", good.replace('rel="license"', 'rel="author\t\nLICENSE"'), True),
+             ("character references", good.replace('rel="license"', 'rel="lic&#101;nse"'), True),
+             ("relative", good.replace('/portfolio/LICENSES/', 'LICENSES/'), True),
+             ("absolute", good.replace('/portfolio/LICENSES/ACD-1.4.txt', url), True),
+             ("extra uppercase wrong", good + bad.replace('<link', '<LINK'), False),
+             ("extra unquoted wrong", good + bad.replace('"', ''), False),
+             ("extra token wrong", good + bad.replace('rel="license"', 'rel="author license"'), False),
+             ("other host", good.replace('/portfolio/', '//portfolio/'), False),
+             ("missing project", good.replace('/portfolio/', '/'), False),
+             ("double project", good.replace('/portfolio/', 'portfolio/'), False),
+             ("correct base", '<base href="/portfolio/">' + good, True),
+             ("other origin base", '<base href="https://other.invalid/">' + good, False),
+             ("first base", '<base href="/portfolio/"><base href="https://other.invalid/">' + good, True),
+             ("comment", '<!-- ' + bad + ' -->' + good, True),
+             ("script text", '<script>const text = ' + repr(bad) + ';</script>' + good, True),
+             ("template", '<template>' + bad + '</template>' + good, True),
+             ("inert only", '<template>' + good + '</template>', False),
+             ("missing href", '<link rel="license">', False),
+             ("missing href with canonical base", '<base href="' + url + '"><link rel="license">', False),
+             ("different token", good.replace('rel="license"', 'rel="license-old"'), False),
+             ("non-ASCII separator", good.replace('rel="license"', 'rel="author\u00a0license"'), False),
+             ("first duplicate attribute", bad.replace('rel="license"', 'rel="license" rel="other"'), False))
+    return [name for name, source, expected in cases
+            if (bool(found := license_link_urls(source, page)) and all(dest == url for _href, dest in found)) != expected]
+
+def readme_license_problems(text, identifier, relative):
+    """Check the live English/Japanese declarations and links in README format."""
+    visible, fence, comment = [], None, False
+    for raw in text.splitlines():
+        line = re.sub(r"^(?: {0,3}>[ \t]?)+", "", raw)
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= fence[1] and not marker[2].strip():
+                fence = None
+            visible.append("")
+            continue
+        if not comment and marker and (marker[1][0] == "~" or "`" not in marker[2]):
+            fence = (marker[1][0], len(marker[1]))
+            visible.append("")
+            continue
+        clean, pos = "", 0
+        while pos < len(line):
+            mark = line.find("-->" if comment else "<!--", pos)
+            if mark < 0:
+                clean += " " * (len(line) - pos) if comment else line[pos:]
+                break
+            end = mark + (3 if comment else 4)
+            clean += " " * (end - pos) if comment else line[pos:mark] + " " * 4
+            pos, comment = end, not comment
+        visible.append("" if re.match(r"^(?: {4}|\t)", clean) else clean)
+    live = "\n".join(visible)
+    plain = " ".join(live.replace("*", "").replace("`", "").split())
+    version = r"(ACD-\d+\.\d+)(?![A-Za-z0-9_]|\.\d)"
+    declarations = {
+        "英語": re.findall(r"this repository applies (?:its )?(?:frozen )?(?:successor )?" + version, plain),
+        "日本語": re.findall(r"このリポジトリのライセンス[（(]" + version, plain),
+    }
+    problems = []
+    for language, values in declarations.items():
+        if not values or set(values) != {identifier}:
+            problems.append(f"README の {language} の宣言が {values or '読めない'} / 適用版 {identifier}")
+    spans, offset = [], 0
+    for part in re.split(r"(\n[ \t]*\n)", live):
+        ticks, i = list(re.finditer(r"`+", part)), 0
+        while i < len(ticks):
+            opening = ticks[i]
+            before = part[:opening.start()]
+            if (len(before) - len(before.rstrip("\\"))) % 2:
+                i += 1
+                continue
+            end = next((j for j in range(i + 1, len(ticks)) if len(ticks[j][0]) == len(opening[0])), None)
+            if end is None:
+                i += 1
+            else:
+                spans.append((offset + opening.start(), offset + ticks[end].end()))
+                i = end + 1
+        offset += len(part)
+    matches = re.finditer(r'(?<![!\\])\[[^\]\n]+\]\(([^\s)]+)\)', live)
+    links = [match[1] for match in matches if not any(start <= match.start() < end for start, end in spans)]
+    links = [link.removeprefix("./") for link in links]
+    if relative not in links:
+        problems.append(f"README に適用版の本文 {relative} への表示されるリンクが無い")
+    stale = sorted({m[1] for link in links if (m := re.fullmatch(r"LICENSES/(ACD-\d+\.\d+)\.txt", link))
+                    and m[1] != identifier})
+    if stale:
+        problems.append(f"README が適用していない版の本文を案内している: {stale}")
+    return problems
+
+
+def readme_license_selftest_errors():
+    """One language, comments or examples cannot substitute for the other."""
+    english = "> this repository applies its\n> frozen successor ACD-1.4\n"
+    japanese = "> このリポジトリのライセンス（ACD-1.4）は公開されています。\n"
+    link = "> [`LICENSES/ACD-1.4.txt`](LICENSES/ACD-1.4.txt)\n"
+    valid = english + japanese + link
+    cases = [
+        ("normal", valid, True),
+        ("bold", valid.replace("ACD-1.4", "**ACD-1.4**", 2), True),
+        ("repeat-english", valid + english, True),
+        ("repeat-japanese", valid + japanese, True),
+        ("relative-dot", valid.replace("](LICENSES/", "](./LICENSES/"), True),
+        ("missing-english", japanese + link, False),
+        ("missing-japanese", english + link, False),
+        ("two-english", english + english + link, False),
+        ("two-japanese", japanese + japanese + link, False),
+        ("stale-english", valid.replace("ACD-1.4", "ACD-1.3", 1), False),
+        ("stale-after", valid + english.replace("1.4", "1.3"), False),
+        ("stale-japanese", english + japanese.replace("1.4", "1.3") + link, False),
+        ("stale-link", valid + link.replace("1.4", "1.3"), False),
+        ("comment-only", "<!--\n" + valid + "-->\n", False),
+        ("comment-japanese", english + "<!--\n" + japanese + "-->\n" + link, False),
+        ("fenced-english", "```text\n" + english + "```\n" + japanese + link, False),
+        ("quoted-fence", "> ~~~\n" + valid + "> ~~~\n", False),
+        ("comment-link", english + japanese + "<!-- " + link + " -->", False),
+        ("inert-stale-comment", valid + "<!--\n" + valid.replace("1.4", "1.3") + "-->", True),
+        ("inert-stale-fence", valid + "\n~~~\n" + valid.replace("1.4", "1.3") + "~~~\n", True),
+        ("only-url-text", english + japanese + "LICENSES/ACD-1.4.txt\n", False),
+        ("inline-code-link", english + japanese + "`[text](LICENSES/ACD-1.4.txt)`\n", False),
+        ("double-code-link", english + japanese + "``[te`xt](LICENSES/ACD-1.4.txt)``\n", False),
+        ("escaped-backtick", english + japanese + "\\` literal marker\n" + link, True),
+        ("escaped-link", english + japanese + link.replace("[", "\\[", 1), False),
+    ]
+    failures = []
+    for name, text, expected in cases:
+        found = readme_license_problems(text, "ACD-1.4", "LICENSES/ACD-1.4.txt")
+        if (not found) != expected:
+            failures.append(f"README の合成対照 {name}: {found}")
+    return failures
 
 def run(ctx):
     ROOT = ctx.ROOT
@@ -46,7 +402,6 @@ def run(ctx):
     # 本文が発見できない状態は**ライセンスが自分の主張を満たしていない**ことを意味する。
     # canonical URL は LICENSE の `Full text:` 行から導出する (決め打ちは path 変更時に
     # Check だけが古い場所を指す — Check 124/411/434b と同じ scope-drift)。
-    import json as _json444
     _lic_decl444 = ROOT / "LICENSE"
     if not _lic_decl444.exists():
         check(False, "", "Check 444: root LICENSE が無い", blocking=True)
@@ -62,7 +417,7 @@ def run(ctx):
             _spdx444 = _m_spdx444.group(1)
             _full444 = ROOT / _rel444
             _url444 = f"https://yutapr0117-design.github.io/portfolio/{_rel444}"
-            _bad444 = []
+            _bad444 = _public_json_selftest_errors()
 
             if not _full444.exists():
                 _bad444.append(f"LICENSE が指す全文 {_rel444} が存在しない")
@@ -72,14 +427,13 @@ def run(ctx):
             # [FIX 2026-11-08] 全ての rel=license を属性の順序に依らず読み、href が適用する版を指すことを
             #   見る。旧版は先頭の 1 本が実 file へ解決するかだけを見ていたので、1.0 を指す link を
             #   先頭に置いても通った (1.0 の全文も実在するため)。
-            _links444 = [_t for _t in re.findall(r"<link\b[^>]*>", re.sub(r"<!--.*?-->", "", _html444, flags=re.S))
-                         if re.search(r'\brel\s*=\s*["\']license["\']', _t)]
-            _hrefs444 = [(re.search(r'\bhref\s*=\s*["\']([^"\']+)["\']', _t) or [None, ""])[1] for _t in _links444]
+            _hrefs444 = license_link_urls(_html444, "https://yutapr0117-design.github.io/portfolio/")
+            _bad444 += [f"444a: link の対照が失敗: {name}" for name in license_link_errors()]
             if not _hrefs444:
                 _bad444.append("444a: index.html に rel=license の link が無い")
-            for _h444 in _hrefs444:
-                if _h444.lstrip("/").replace("portfolio/", "", 1) != _rel444:
-                    _bad444.append(f"444a: rel=license の href {_h444!r} が適用する版の全文 /portfolio/{_rel444} を指さない")
+            for _h444, _resolved444 in _hrefs444:
+                if _resolved444 != _url444:
+                    _bad444.append(f"444a: rel=license の href {_h444!r} は {_resolved444!r} へ解決し、適用する版 {_url444!r} と違う")
 
             # 444b — JSON-LD: **CreativeWork 系ノードはすべて** license を持ち、値が canonical と一致すること。
             #   旧版は「存在する license 値が canonical と一致するか」しか見ておらず、
@@ -119,11 +473,12 @@ def run(ctx):
                     if _k != "license":
                         _walk444(_v, False)
 
-            for _blk444 in re.findall(
-                    r'<script type="application/ld\+json">(.*?)</script>', _html444, re.S):
+            for _bi444, _blk444 in enumerate(re.findall(
+                    r'<script type="application/ld\+json">(.*?)</script>', _html444, re.S), 1):
                 try:
-                    _doc444 = _json444.loads(_blk444)
-                except Exception:
+                    _doc444 = _public_json(_blk444)
+                except ValueError as _e444:
+                    _bad444.append(f"444b: JSON-LD block {_bi444} を一意に読めない ({_e444})")
                     continue
                 for _n444 in (_doc444.get("@graph") or [_doc444]):
                     _walk444(_n444, True)
@@ -175,8 +530,9 @@ def run(ctx):
             # 444c — aio-manifest の license 宣言
             _mf444 = ROOT / ".well-known" / "aio-manifest.json"
             try:
-                _mj444 = _json444.loads(_mf444.read_text(encoding="utf-8"))
-            except Exception:
+                _mj444 = _public_json(_mf444.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as _e444:
+                _bad444.append(f"444c: aio-manifest.json を一意に読めない ({_e444})")
                 _mj444 = {}
             _lo444 = _mj444.get("license")
             if not isinstance(_lo444, dict):
@@ -200,8 +556,12 @@ def run(ctx):
             # 部分文字列で見ており、全文の <url> を丸ごと消しても、画像の
             # `<image:license>` (444h が同じ URL であることを要求する) と説明コメントが同じ URL を
             # 持つので緑のままだった (Check 132 と同じ class)。
-            _locs444 = set(re.findall(
-                r"<loc>\s*([^<\s]+)\s*</loc>", re.sub(r"<!--.*?-->", "", _sm444, flags=re.S)))
+            _bad444.extend(sitemap_license_errors())
+            try:
+                _locs444, _ils444 = sitemap_license_values(_sm444)
+            except ValueError as _error444:
+                _locs444, _ils444 = set(), []
+                _bad444.append(f"444d/444h: {_error444}")
             if _url444 not in _locs444:
                 _bad444.append(f"sitemap.xml に {_rel444} の <loc> が無い (crawler が到達できない)")
 
@@ -209,12 +569,9 @@ def run(ctx):
             # 444d は「在ること」しか見ておらず、同じ画像について XMP と JSON-LD が ACD-1.0 を
             # 述べる横で `<image:license>` が CC BY-NC-ND 4.0 を宣言し続けていた (2026-09-24 発見)。
             # **存在の検査は、矛盾する宣言の共存を検出しない。**
-            # 値の取り方は `[^<\s]+` ではなく `(.*?)` + re.S + strip にしてある。
-            # **差は実測した** (2026-09-24): 折り返した URL は前者でも拾える (周囲の `\s*` が吸う) が、
-            # **空白を含む値 `CC BY-NC-ND 4.0` と空要素は一致 0 件になり、黙って通る** ——
-            # 人間が手で書けばライセンス*名*を書く方が自然なので、これは現実に起こる形である。
-            # **一致が 0 件であることは「違反が無い」と区別がつかない。**
-            _ils444 = re.findall(r"<image:license>\s*(.*?)\s*</image:license>", _sm444, re.S)
+            # XML の展開名と親子関係で読む。コメント / CDATA 内の見本タグは宣言でなく、
+            # 正しい namespace の別 prefix や属性付きの要素も同じ宣言である。
+            # 空白を含むライセンス名や空要素も値として採用し、canonical URL との差を検出する。
             if not _ils444:  # 0 件は「違反が無い」と区別がつかない (2026-11-08 まで else が無かった)
                 _bad444.append("444h: sitemap.xml に <image:license> が 1 件も無い (画像のライセンス宣言が消えた)")
             for _il444 in _ils444:
@@ -225,19 +582,15 @@ def run(ctx):
             #   名前付きの group を持つ bot は `*` の group を読まないので、Allow の和集合では見えない
             #   (GPTBot の group で LICENSES/ を拒否しても `*` の Allow が満たしていた・2026-11-08)。
             from _lib_io import parse_robots_groups as _groups444d
+            from _lib_robots import robots_group_errors
+            _bad444.extend(f"444d: {error}" for error in robots_group_errors())
+            from _lib_robots import robots_matching_errors, robots_rules_allow
             _grp444d = [g for g in _groups444d((ROOT / "robots.txt").read_text(encoding="utf-8")) if g[0]]
+            _bad444.extend(robots_matching_errors())
 
             def _allowed444d(_agent, _path):
                 _mine = [r for a_, r in _grp444d if _agent in a_] or [r for a_, r in _grp444d if "*" in a_]
-                _best = (-1, True)
-                for _rules in _mine:
-                    for _k, _v in _rules:
-                        if not _v:
-                            continue
-                        _rx = "^" + re.escape(_v).replace(r"\*", ".*").replace(r"\$", "$")
-                        if re.match(_rx, _path) and (len(_v), _k == "allow") > _best:
-                            _best = (len(_v), _k == "allow")
-                return _best[1]
+                return robots_rules_allow([rule for rules in _mine for rule in rules], _path)
             for _ag444d in sorted({a_ for ag, _ in _grp444d for a_ in ag}):
                 for _p444d in (f"/portfolio/{_rel444}", f"/portfolio/{_rel444[:-4]}.machine.json"):
                     if not _allowed444d(_ag444d, _p444d):
@@ -246,42 +599,58 @@ def run(ctx):
             # 444k — 人が読む面が適用する版を指すこと。README と画面のフッターは機械可読面ではないので
             #   444a〜444h の外にあり、適用する版を上げる日に戻しても無音だった (2026-11-06 の予行)。
             _rd444k = (ROOT / "README.md").read_text(encoding="utf-8")
-            if f"]({_rel444})" not in _rd444k:
-                _bad444.append(f"444k: README.md が適用する版の全文 {_rel444} へリンクしていない")
-            # ACD-1.0 を常に許していたので、英語節のリンクを 1.0 へ戻しても日本語節が満たした (2026-11-08 の監査)
-            _stale444k = sorted({_v for _v in re.findall(r"LICENSES/(ACD-\d+\.\d+)\.txt", _rd444k)} - {_spdx444})
-            if _stale444k:
-                _bad444.append(f"444k: README.md が適用していない版の本文を案内している: {_stale444k}")
-            _says444k = re.findall(r"this repository applies (?:its )?(?:frozen )?(?:successor )?(ACD-\d+\.\d+)|このリポジトリのライセンス（(ACD-\d+\.\d+)",
-                                  " ".join(re.sub(r"(?m)^>\s?", "", _rd444k).split()))  # 引用の折り返しをまたいで読む
-            if len(_says444k) < 2 or any((_a or _b) != _spdx444 for _a, _b in _says444k):
-                _bad444.append(f"444k: README.md の英日 2 つの宣言の文が適用する版 {_spdx444} を述べていない: {[_a or _b for _a, _b in _says444k]}")
-            # コメントを除いてから見る。フッターをリンクごとコメントにすると画面から消えるのに、
-            #   素の `in` ではコメントの中の URL で通っていた (2026-11-08 の監査で実測)。
-            from _lib_io import strip_js_comments as _strip444k
-            _cp444k = _strip444k((ROOT / "js" / "components.js").read_text(encoding="utf-8"))
-            if f"/portfolio/{_rel444}" not in _cp444k or f"License: {_spdx444}" not in _cp444k:
-                _bad444.append(f"444k: 画面のフッター (js/components.js) が適用する版 {_spdx444} を指していない")
+            _bad444.extend(f"444k: {problem}" for problem in readme_license_problems(_rd444k, _spdx444, _rel444))
+            _bad444.extend(f"444k: {problem}" for problem in readme_license_selftest_errors())
+            # 444k の画面側: 全文中の文字列ではなく Sidebar(false/true) が返す anchor を照合する。
+            #   未使用の文字列・返さない h()・別々の要素に置いた URL と文言では満たさない。
+            #   h は生成する木を記録する最小実装。CSS の可視性やイベントを検証するものではない。
+            import subprocess as _sub444k
+            try:
+                _render444k = _sub444k.run(
+                    ["node", str(ROOT / ".github/scripts/_lib_sidebar_license.mjs")],
+                    input=json.dumps({
+                        "source": (ROOT / "js/components.js").read_text(encoding="utf-8"),
+                        "base": _site444, "href": _url444, "label": f"License: {_spdx444}"}),
+                    cwd=ROOT, capture_output=True, text=True, timeout=20)
+                _out444k = json.loads(_render444k.stdout)
+                if (not isinstance(_out444k, dict) or not isinstance(_out444k.get("errors"), list)
+                        or not all(isinstance(_e, str) for _e in _out444k["errors"])
+                        or type(_out444k.get("controls")) is not int or _out444k["controls"] < 1):
+                    raise ValueError("Node helper の結果が不正")
+                _bad444 += [f"444k: 生成されたライセンス案内: {_e}" for _e in _out444k["errors"]]
+                if _render444k.returncode and not _out444k["errors"]:
+                    _bad444.append(f"444k: Node helper が終了 {_render444k.returncode}: {_render444k.stderr[:300]}")
+            except (OSError, ValueError, _sub444k.TimeoutExpired) as _err444k:
+                _bad444.append(f"444k: 画面のライセンス案内を検証できない: {_err444k}")
 
             # 444o — 版を述べるのに、どの面にも読まれていなかった 3 面 (2026-11-09・Check の監査 #159): index.html の
             #   RAG 抽出用の `Licence:` の行と、.well-known の 2 つの index.json の skill の description
-            #   (`licensing (ACD-x.y: …)`)。どちらも 1.0 へ戻しても緑だった。確定の道具は版を置換する
+            #   (`licensing (ACD-x.y: …)`)。どちらも 1.0 へ戻しても緑だった。確定の道具は版を置換する。
+            #   index は JSON として復号し、2つの既存 skill の description を個別に見る。
+            #   別 skill・note の語で欠落を埋めず、Unicode escape も実際の文字列へ戻して照合する。
             _ft444o = re.findall(r"Licence:\s*\S*/LICENSES/(ACD-\d+\.\d+)\.txt", (ROOT / "index.html").read_text(encoding="utf-8"))
             if not _ft444o or set(_ft444o) != {_spdx444}:
                 _bad444.append(f"444o: index.html の RAG 用の Licence: 行が {_ft444o or '読めない'} を指し、適用する版 {_spdx444} と違う")
             for _ix444o in (".well-known/index.json", ".well-known/agent-skills/index.json"):
-                _v444o = re.findall(r"[Ll]icensing \((ACD-\d+\.\d+):", (ROOT / _ix444o).read_text(encoding="utf-8"))
-                if not _v444o or set(_v444o) != {_spdx444}:
-                    _bad444.append(f"444o: {_ix444o} の skill の licensing が {_v444o or '読めない'} と述べ、適用する版 {_spdx444} と違う")
+                try:
+                    _raw444o = (ROOT / _ix444o).read_text(encoding="utf-8")
+                    _bad444.extend(f"444o: {_ix444o}: {_problem}" for _problem in
+                                   _skill_license_problems(_raw444o, _spdx444))
+                except (OSError, UnicodeError) as _exc444o:
+                    _bad444.append(f"444o: {_ix444o} を読めない: {_exc444o}")
+            _bad444.extend(_skill_license_selftest_errors())
 
-            # 444n — REUSE.toml の全 file への宣言が、適用する版であること。REUSE を読む道具はここだけを見る。
-            #   どの Check も読んでいなかったので、LICENSE が 1.3 へ進んだあとも 1.0 のままだった
-            #   (2026-09-23〜2026-11-08。2026-11-08 の監査で発見)。
-            _ru444n = re.search(r'path = "\*\*"[^\[]*?SPDX-License-Identifier = "([^"]+)"',
-                                (ROOT / "REUSE.toml").read_text(encoding="utf-8"), re.S)
-            if not _ru444n or _ru444n.group(1) != f"LicenseRef-{_spdx444}":
-                _bad444.append(f"444n: REUSE.toml の path = \"**\" が {_ru444n.group(1) if _ru444n else '読めない'} "
-                               f"と宣言し、適用する版 LicenseRef-{_spdx444} と食い違う")
+            # 444n — コメント/文字列中の見本を実 annotation に数えず、同じ root REUSE.toml 内では
+            #   最後に一致する table を読む。受領した第三者の文書への NOASSERTION override も保つ。
+            #   file header / companion / 子階層の REUSE.toml を含む REUSE 適合全般の検査ではない。
+            from _lib_reuse_annotations import root_annotation_problems, self_test as _reuse_test444n
+            try:
+                _reuse444n = (ROOT / "REUSE.toml").read_text(encoding="utf-8")
+                _bad444.extend(f"444n: {_problem}" for _problem in root_annotation_problems(
+                    _reuse444n, f"LicenseRef-{_spdx444}", getattr(ctx, "_member_paths", [])))
+            except (OSError, UnicodeError) as _exc444n:
+                _bad444.append(f"444n: REUSE.toml を読めない: {_exc444n}")
+            _bad444.extend(f"444n: {_problem}" for _problem in _reuse_test444n())
 
             # 444l — 適用する版の隣の日付が、その版を確定した日であること。版を置換しても日付は残るので、
             #   "ACD-1.4 (ACD-1.0 until 2026-10-25)" のように公開面が偽を述べても無音だった (2026-11-07 の予行)。
@@ -331,12 +700,8 @@ def run(ctx):
                 }
                 if not ({_mrel444, "portfolio/" + _mrel444} & _allow444):
                     _bad444.append(f"robots.txt が {_mrel444} を Allow していない")
-                try:
-                    _mlic444 = _json444.loads(
-                        (ROOT / ".well-known" / "aio-manifest.json").read_text(encoding="utf-8")
-                    ).get("license", {})
-                except ValueError:
-                    _mlic444 = {}
+                # 444c で一意に復号した同じ資料を使う。到達性だけ後勝ちで読み直さない。
+                _mlic444 = _mj444.get("license", {})
                 if _mlic444.get("machine_readable") != _murl444:
                     _bad444.append(
                         "aio-manifest の license.machine_readable が記述子を指していない "

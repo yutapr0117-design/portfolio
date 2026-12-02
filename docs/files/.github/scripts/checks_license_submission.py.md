@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_submission.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-26
+last-updated: 2026-11-30
 canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / docs/architecture/check-repository-consistency-map.md (全 Check の一覧) / docs/architecture/total-check-runbook.md §9 (総数の権威)
 ---
 
@@ -41,7 +41,17 @@ Check 472 は `renumber_refs.rewrite_regressions()` も呼び、版を名乗る�
   （`against.md` #189）
 - 移動は**逐語**で、条文ロジックは 1 バイトも変えていない
 
+Check 477 は貼り付け本文の Version 行で正本を選び、凍結ファイル冒頭の管理ヘッダを除いた本文を空白正規化して比べる。全版共通の表題だけで1.0を選ばない。未知版・語の改変・途中の切断は停止し、本文のない通常の投稿は対象外とする。`python3 -m doctest .github/scripts/checks_license_submission.py` で版別の正例と異常系を検証できる。
+
+Check 472b の過去版の明示は、`§ 1.3` や `Sections 1.2 and 1.3` の条番号列を除いてから判定する。条番号そのものを別の版の名乗りと数え、現在の提出対象にない引用を黙って許さない。切り出しは `clause_ref_lint.without_clause_numbers` と共用する。
+
 ## Constraints
+
+- Check 463 の legal-review 行は、レビューの有無について文字を含む開示を求め、答えを `None` に固定しない。現在の不在の開示、具体的なレビューの開示、空欄・空白・記号だけの欄の6対照を、表へ適用する同じ条件で毎回実行する。開示の事実性・品質をこの条件で認定するものではなく、現存する「弁護士のレビューは無い」という資料は変更しない。
+
+- Check 472i は `_lib_reviewer_languages.file_entries` で入口の 2 表の File 欄を読み、複数リンクの末尾も言語の照合へ含める。説明欄のリンクは追加対象にせず、見出し・区切り・コード例は数えない。空の言語欄や参照先の欠落を、他の行が下限を満たすことで見逃さない。English / Japanese の 30% と Mixed の 10〜90% の閾値は維持する。File 欄の 10 対照を同じ Check で実行する。
+
+Check 472q は frontmatter の版とともに、`SUBMISSION-TARGET` が指す版の `UNIQUE-READING` の行の語法・根拠の記載形式を検証する。新しい草案がある場合も現申請版の台帳を読み、欠落・空の §19・必須の `根拠:` の欠損・分類ごとの根拠の記載不足を止める。法的根拠の意味や正しさの判定、草案の計測件数や未解決項目の変更をする処理ではない。
 
 - **`# ── N.` の section header と docstring inventory の bijection は Check 45 が強制する。**
   片方だけ動かすと RED
@@ -65,3 +75,17 @@ Check を足すときは docstring inventory + `# ── N.` + map + runbook §9
 ## 2026-09-26: 472f
 
 提出パケットの**版に紐づく欄**（識別子・Version・版付き URL・件名・SPDX 依頼の Full name）が `SUBMISSION-TARGET` と一致することを強制する。確定手順 (3) は「Check 444 が一致を強制する」と書いていたが、444 は `submission.md` を読んでいなかった。照合数の下限（10）は、欄の書式が変わって検出器が見失ったときに黙って緑になるのを防ぐ。
+
+## Check 463 の事実欄の空欄判定
+
+§B.0 の事実欄は、必須の語句に加えて少なくとも一つの Unicode の文字または数字を必要とする。`—`・`…`・Markdown の装飾記号だけの欄を、回答済みの根拠へ数えない。明示的な `None` / `N/A`、日本語などの回答は保持する。14 対照を Check 463 から実行する。これは記述の有無の検査であり、書かれた事実の正しさを判断するものではない。
+
+## 2026-11-30: 472c の実行結果
+
+期待件数だけでなく、終了コード・stderr・digest 検証の全行を `_lib_review_commands.py` で照らす。
+期待数の `OK` の後に別の `FAILED` があっても、旧判定は成功だった。`grep -c` の未一致
+（終了 1・0 件）は保持し、正常・部分失敗・異常終了の doctest も同じ Check から実行する。
+
+## Check 463 の要件表の出所
+
+§B.0 と申請日の資料は、`_lib_submission_source.requirement_source()` で fenced example と HTML comment を除いてから読む。例・非表示の表で正式な材料の欠落を補わず、不完全な例の後にある正式な表も読めるようにする。既存の必要項目と充足条件は維持し、17 条件の合成対照を同じ Check 463 に接続する。資料自体への追記や事実の判断は行わない。

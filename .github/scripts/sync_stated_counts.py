@@ -76,15 +76,22 @@ def asof_sites() -> list[dict]:
     N = THREAD-CANDIDATES の会話の数、M = READ-THREADS の行のうち候補に在る会話 (件名の key と日付の組)、K = N - M。
     safe_merge --reland が AS-OF の行の衝突で main 側を採った後、件数をここで実測へ戻す。アーカイブ無しに再現できる。
     """
-    from census_decision_statements import _list_rows
+    from census_decision_statements import READ_THREADS_SPLIT, candidate_rows, read_rows, split_file_for
+    licenses = ROOT / "LICENSES"
+    for stem in ("THREAD-CANDIDATES", "READ-THREADS"):
+        for start in ("0000", READ_THREADS_SPLIT):
+            path = split_file_for(stem, start, licenses)
+            if not path.is_file():
+                raise ValueError(f"{path.name}: 必須の一覧が無いか通常のfileでない。件数を0とみなして書き換えない")
     asof = ROOT / "LICENSES" / "AS-OF.md"
     text = asof.read_text(encoding="utf-8")
     m = re.search(r"候補 (\d+) 本のうち (\d+) 本を読んだ。(\d+) 本は読んでいない", text)
     if not m:
-        return []
-    from census_decision_statements import candidate_rows, read_rows
-    cand = {(k, d) for k, d, _t in candidate_rows(ROOT / "LICENSES")}
-    read = {(k, d) for k, d, _t in read_rows(ROOT / "LICENSES")} & cand
+        raise ValueError("AS-OF.md: 候補・読了・未読の計数欄を読めない")
+    cand = {(k, d) for k, d, _t in candidate_rows(licenses)}
+    if not cand:
+        raise ValueError("THREAD-CANDIDATES: 候補の母数を1件も読めない。未読0とは判断できない")
+    read = {(k, d) for k, d, _t in read_rows(licenses)} & cand
     vals = (len(cand), len(read), len(cand) - len(read))
     line = text[:m.start()].count("\n") + 1
     return [{"path": asof, "line": line, "abs": True, "start": m.start(i + 1), "end": m.end(i + 1), "old": m.group(i + 1),
@@ -99,9 +106,9 @@ def defects_sites() -> list[dict]:
     prepare_version_freeze.errata_closures() (498 (j) と同じ)。§ ごとの件数の括弧も同じ関数の節の数で書き直す。
     """
     from prepare_version_freeze import errata_closures
-    total, closed, _unmarked, sections = errata_closures()
+    total, closed, unmarked, sections = errata_closures()
     sites = []
-    for p in sorted((ROOT / "LICENSES").glob("ACD-*-CHANGELIST.md")) + [ROOT / "LICENSES" / "REVIEWERS.md"]:
+    for p in sorted((ROOT / "LICENSES").glob("ACD-*-CHANGELIST*.md")) + [ROOT / "LICENSES" / "REVIEWERS.md"]:
         text = p.read_text(encoding="utf-8")
         toks = []  # (語, file の中の始まり)
         for m in re.finditer(r"^>[ \t]?(.*)$", text, re.M):
@@ -119,11 +126,21 @@ def defects_sites() -> list[dict]:
         rx = (r"Of the (\d+) defects recorded against 1\.0 .{0,80}?, (\d+) are closed: (\d+) in 1\.1 to (\d+\.\d+) "
               r"\(([\d, and]+)\) and (\d+) for the first time in (\d+\.\d+)\.(.{0,900})")
         for m in re.finditer(rx, joined):
-            tgt = m.group(7)
-            olds = sorted((v for v in closed if v != tgt), key=lambda x: tuple(map(int, x.split("."))))
+            tgt, rest = m.group(7), m.group(8)
+            vk = lambda v: tuple(map(int, v.split(".")))
+            olds = sorted((v for v in closed if vk(v) < vk(tgt)), key=vk)
+            total_t, closed_t, sections_t = total, closed, sections
+            if any(vk(v) > vk(tgt) for v in closed) and (ROOT / "LICENSES" / f"ACD-{tgt}.txt").exists():
+                # Check 498 (j) と同じ時点: 後の版で閉じた行は、この版の閉鎖に足さない。
+                # 英文が未解決として名指す行だけを残し、節ごとの数も同じ集合で測る。
+                named = [e for e in unmarked + [e for v in closed if vk(v) > vk(tgt) for e in closed[v]]
+                         if re.search(rf"\b{e}\b", rest[:200])]
+                closed_t = {v: closed[v] for v in olds + [tgt] if v in closed}
+                ids = {e for group in closed_t.values() for e in group} | set(named)
+                total_t, _closed, _unmarked, sections_t = errata_closures(ids)
             per = [str(len(closed[v])) for v in olds]
             per_s = ", ".join(per[:-1]) + " and " + per[-1] if len(per) > 1 else "".join(per)
-            vals = {1: str(total), 2: str(sum(map(len, closed.values()))), 3: str(sum(len(closed[v]) for v in olds)),
+            vals = {1: str(total_t), 2: str(sum(map(len, closed_t.values()))), 3: str(sum(len(closed[v]) for v in olds)),
                     5: per_s, 6: str(len(closed.get(tgt, [])))}
             for gi, v in vals.items():
                 a, b = orig(m.start(gi)), orig(m.end(gi) - 1) + 1
@@ -132,12 +149,12 @@ def defects_sites() -> list[dict]:
                                   "old": m.group(gi), "new": v, "what": "1.0 からの変化の英文の errata の数"})
             rest_off = m.start(8)
             for sm in re.finditer(r"§(\d+) \([^()]*?, (\d+)\)", m.group(8)):
-                if sm.group(1) in sections:
+                if sm.group(1) in sections_t:
                     a = orig(rest_off + sm.start(2))
                     b = a + len(sm.group(2))
                     if text[a:b] == sm.group(2):
                         sites.append({"path": p, "line": text[:a].count("\n") + 1, "abs": True, "start": a, "end": b,
-                                      "old": sm.group(2), "new": str(sections[sm.group(1)]),
+                                      "old": sm.group(2), "new": str(sections_t[sm.group(1)]),
                                       "what": f"1.0 からの変化の英文の §{sm.group(1)} の件数"})
     return sites
 
@@ -149,8 +166,19 @@ def main(argv: list[str]) -> int:
     if "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0
+    try:
+        # 宣言済み分冊の欠落を helper が空として読む前に、writer の必須入力を確かめる。
+        from _lib_dossier import AGAINST_FILES, ERRATA_FILES
+        for name in (*AGAINST_FILES, *ERRATA_FILES):
+            source = ROOT / "LICENSES" / name
+            if not source.is_file() or not source.read_text(encoding="utf-8").strip():
+                raise ValueError(f"件数の入力 {name} が無いか空")
+        asof = asof_sites()
+    except (OSError, UnicodeError, ValueError) as exc:
+        print(f"STOP: 件数の入力を確認できない: {exc}")
+        return 2
     sites, bad = length_sites(ROOT / "LICENSES", is_against, "all")
-    sites += count_sites(ROOT / "LICENSES") + defects_sites() + reviewers_size_sites() + asof_sites()
+    sites += count_sites(ROOT / "LICENSES") + defects_sites() + reviewers_size_sites() + asof
     if bad:
         print("\n".join(f"ERROR: {b}" for b in bad))
         return 2
@@ -173,5 +201,84 @@ def main(argv: list[str]) -> int:
     return 1 if diff else 0
 
 
+def asof_selftest() -> int:
+    """実 main の計数・書換えを一時資料へ通し、欠落を0として保存しないことを確かめる。"""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+    cases = ("one-unread", "none-read", "all-read", "missing-candidates-old", "missing-candidates-new",
+             "missing-read-old", "missing-read-new", "empty-candidates", "directory", "bad-utf8", "missing-asof", "bad-asof",
+             "missing-against", "missing-against-part", "missing-errata", "missing-errata-part",
+             "empty-register", "register-directory", "register-bad-utf8")
+    failures = []
+    for case in cases:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            licenses = root / "LICENSES"
+            licenses.mkdir()
+            files = {"THREAD-CANDIDATES.txt": "2009-01-01\tOlder review subject\n",
+                     "THREAD-CANDIDATES-2010.txt": "2011-01-01\tNewer review subject\n",
+                     "READ-THREADS.txt": "2009-01-01\tOlder review subject\n",
+                     "READ-THREADS-2010.txt": "# no later reading yet\n",
+                     "AS-OF.md": "候補 9 本のうち 9 本を読んだ。0 本は読んでいない\n",
+                     "ACD-1.0.against.md": "grown from 1 entries to **9**\n| 1 | first adverse entry |\n",
+                     "ACD-1.0.against-2.md": "| 2 | second adverse entry |\n",
+                     "ACD-1.0.errata.md": "| E1 | §1.1 | first open defect |\n",
+                     "ACD-1.0.errata-2.md": "| E2 | §1.2 | second open defect |\n",
+                     "other-count.md": "9\n"}
+            if case == "none-read":
+                files["READ-THREADS.txt"] = "# no earlier reading yet\n"
+            elif case == "all-read":
+                files["READ-THREADS-2010.txt"] = files["THREAD-CANDIDATES-2010.txt"]
+            elif case.startswith("missing-"):
+                del files[{"missing-candidates-old": "THREAD-CANDIDATES.txt",
+                           "missing-candidates-new": "THREAD-CANDIDATES-2010.txt",
+                           "missing-read-old": "READ-THREADS.txt", "missing-read-new": "READ-THREADS-2010.txt",
+                           "missing-asof": "AS-OF.md", "missing-against": "ACD-1.0.against.md",
+                           "missing-against-part": "ACD-1.0.against-2.md", "missing-errata": "ACD-1.0.errata.md",
+                           "missing-errata-part": "ACD-1.0.errata-2.md"}[case]]
+            elif case == "empty-candidates":
+                files["THREAD-CANDIDATES.txt"] = files["THREAD-CANDIDATES-2010.txt"] = "# no candidate rows\n"
+            elif case == "bad-asof":
+                files["AS-OF.md"] = "# count field absent\n"
+            elif case == "empty-register":
+                files["ACD-1.0.against-2.md"] = " \n"
+            for name, content in files.items():
+                (licenses / name).write_text(content, encoding="utf-8")
+            target = licenses / ("ACD-1.0.against-2.md" if case.startswith("register-") else "THREAD-CANDIDATES-2010.txt")
+            if case in ("directory", "register-directory"):
+                target.unlink()
+                target.mkdir()
+            elif case in ("bad-utf8", "register-bad-utf8"):
+                target.write_bytes(b"\xff\n")
+            before = {p.name: p.read_bytes() for p in licenses.iterdir() if p.is_file()}
+            # 無関係の計数だけを小さい対照に置き換える。AS-OF、census行取得、count_sites、apply_sitesは実物を実行する。
+            other = {"path": licenses / "other-count.md", "line": 1, "start": 0, "end": 1, "old": "9", "new": "2", "what": "fixture"}
+            output = io.StringIO()
+            with patch.dict(main.__globals__, ROOT=root, length_sites=lambda *_: ([other], []),
+                            defects_sites=lambda: [], reviewers_size_sites=lambda: []), \
+                    patch("prepare_version_freeze.errata_closures", return_value=(0, {}, [], {})), contextlib.redirect_stdout(output):
+                code = main(["--apply"])
+            after = {p.name: p.read_bytes() for p in licenses.iterdir() if p.is_file()}
+            valid = case in ("one-unread", "none-read", "all-read")
+            if valid:
+                read = {"one-unread": 1, "none-read": 0, "all-read": 2}[case]
+                expected = {**before, "AS-OF.md": f"候補 2 本のうち {read} 本を読んだ。{2-read} 本は読んでいない\n".encode(),
+                            "ACD-1.0.against.md": files["ACD-1.0.against.md"].replace("**9**", "**2**").encode(),
+                            "other-count.md": b"2\n"}
+                passed = code == 0 and after == expected
+            else:
+                passed = code == 2 and before == after and "STOP:" in output.getvalue()
+            if not passed:
+                failures.append(f"{case}: exit={code}, {output.getvalue()[-200:]}")
+    print(f"count input self-test: {len(cases) - len(failures)} passed / {len(cases)}")
+    for failure in failures:
+        print(failure, file=sys.stderr)
+    return 1 if failures else 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] in (["--self-test-inputs"], ["--self-test-asof"]):
+        sys.exit(asof_selftest())
     sys.exit(main(sys.argv[1:]))

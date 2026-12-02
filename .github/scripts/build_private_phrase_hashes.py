@@ -21,6 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from _lib_rounds_inventory import is_inventory
 from verify_dossier_quotations import load_sources
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -49,16 +50,81 @@ def keys_of(text: str) -> set[str]:
     return {phrase_key(words[i:i + WIDTH]) for i in range(len(words) - WIDTH + 1)}
 
 
+def parse_hashes(text: str) -> set[str]:
+    """6-byte digest の一覧を全件検証する。不正な token の本文は誤りにも出さない。"""
+    hashes = set()
+    for number, line in enumerate(text.splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        for token in line.split():
+            if not re.fullmatch(r"[0-9a-fA-F]{12}", token):
+                raise ValueError(f"hash inventory line {number}: expected 12 hexadecimal characters")
+            key = token.lower()
+            if key in hashes:
+                raise ValueError(f"hash inventory line {number}: duplicate digest")
+            hashes.add(key)
+    return hashes
+
+
 def read_hashes(root: Path) -> set[str]:
-    lines = (root / HASHES).read_text(encoding="utf-8").splitlines()
-    return {h for line in lines if not line.startswith("#") for h in line.split()}
+    return parse_hashes((root / HASHES).read_text(encoding="utf-8"))
+
+
+def inventory_selftest() -> list[str]:
+    """登録済みの hash や私信を使わず、一覧を読む契約の正負対照を返す。"""
+    first, second = "012345abcdef", "fedcba543210"
+    cases = [
+        ("single", first, {first}),
+        ("uppercase", first.upper(), {first}),
+        ("rows", f"{first}\t{second}\r\n", {first, second}),
+        ("comments", f"  # synthetic\n\n{first}\n# ignored\n", {first}),
+        ("empty", "# synthetic\n", set()),
+        ("short", first[:-1], None),
+        ("long", first + "0", None),
+        ("nonhex", "g" + first[1:], None),
+        ("prefix", "0x" + first, None),
+        ("punctuation", first + ",", None),
+        ("nonascii", "０" + first[1:], None),
+        ("inline-comment", first + " # synthetic", None),
+        ("duplicate", first + "\n" + first, None),
+        ("case-duplicate", first + " " + first.upper(), None),
+        ("bad-later", first + "\n" + second[:-1], None),
+    ]
+    failures = []
+    for label, text, expected in cases:
+        try:
+            actual = parse_hashes(text)
+        except ValueError as exc:
+            actual = None
+            if text.strip() and text.strip() in str(exc):
+                failures.append(label + ": input disclosed")
+        if actual != expected:
+            failures.append(label)
+    return failures
 
 
 def scanned_files(root: Path) -> list[str]:
-    """tree のうち見る file。公開リストの逐語の保存は見ない (私信の stub は見る)。"""
+    """既知形式と UTF-8・非 NUL の file。公開リストは見ない (私信の stub は見る)。"""
     tracked = subprocess.run(["git", "ls-files", "-z"], cwd=root, check=True, text=True, capture_output=True).stdout.split("\0")
-    return [f for f in tracked if f.endswith(TEXT) and f != HASHES
-            and (not f.startswith("LICENSES/rounds/") or "offlist" in f)]
+    selected = []
+    for f in tracked:
+        if not f or f == HASHES:
+            continue
+        # 在庫表は我々の記録で、公開リストの原文ではない。そこへ戻った私信も見る。
+        if f.startswith("LICENSES/rounds/") and "offlist" not in f and not is_inventory(f.removeprefix("LICENSES/rounds/")):
+            continue
+        if not f.endswith(TEXT):
+            # 拡張子だけで mjs/CSS/XML/無拡張子等の公開テキストを落とさない。
+            # 既知形式の置換復号は保ち、追加分だけを UTF-8・非 NUL に限る。
+            data = (root / f).read_bytes()
+            if b"\0" in data:
+                continue
+            try:
+                data.decode("utf-8")
+            except UnicodeDecodeError:
+                continue
+        selected.append(f)
+    return selected
 
 
 def tree_hits(root: Path, hashes: set[str]) -> dict[str, int]:
@@ -72,23 +138,25 @@ def tree_hits(root: Path, hashes: set[str]) -> dict[str, int]:
 
 
 def main() -> int:
+    if not sys.argv[1:]:
+        sys.exit(__doc__)
+    # 一覧の検査（#5946）を入力を読む前に —— 壊れた一覧で私信を読んで捨てない
+    existing = read_hashes(ROOT)
     sources = []
     for index, path in enumerate(sys.argv[1:], 1):
         try:
             sources.append(Path(path).read_text(encoding="utf-8"))
         except (OSError, UnicodeError):
-            # 私信の値や復号に失敗した bytes は診断にも出さない。
+            # 私信の値や復号に失敗した bytes は診断にも出さない（#6108）。
             print(f"ERROR: input {index} could not be read as UTF-8; no hashes written", file=sys.stderr)
             return 2
-    if not sources:
-        sys.exit(__doc__)
     new = set().union(*(keys_of(t) for t in sources))
     # 原文の区切りを norm() で消す前に分ける。別々の原文の端を継いだ8語は公開の逐語でない。
     public = {key for source in load_sources(str(ROOT)).split(" || ") for key in keys_of(source)}
     for f in scanned_files(ROOT):
         public |= keys_of((ROOT / f).read_text(encoding="utf-8", errors="replace"))
-    merged = sorted(read_hashes(ROOT) | (new - public))
-    head = [ln for ln in (ROOT / HASHES).read_text(encoding="utf-8").splitlines() if ln.startswith("#")]
+    merged = sorted(existing | (new - public))
+    head = [ln for ln in (ROOT / HASHES).read_text(encoding="utf-8").splitlines() if ln.lstrip().startswith("#")]
     rows = [" ".join(merged[i:i + 8]) for i in range(0, len(merged), 8)]
     (ROOT / HASHES).write_text("\n".join(head + rows) + "\n", encoding="utf-8")
     print(f"連なり {len(new)} 件のうち公開か tree に在る {len(new & public)} 件を除き、一覧は {len(merged)} 件になった")

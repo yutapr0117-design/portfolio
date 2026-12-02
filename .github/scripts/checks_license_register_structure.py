@@ -17,10 +17,10 @@
 """
 
 import ast
-import datetime
 import io
 import re
 from _lib_dossier import against_text, errata_text  # register (against) の file の一覧は 1 か所
+from _lib_material_references import named_register_references, material_reference_examples
 import tokenize
 
 from collections import Counter
@@ -286,7 +286,7 @@ def run(ctx):
             _r = _row.strip()[1:]
             _r = _r[:-1] if _r.endswith("|") and not _r.endswith("\\|") else _r
             return [_x.strip() for _x in re.split(r"(?<!\\)\|", _r)]
-        _bad474, _seen474, _rows474 = [], {}, []
+        _bad474, _seen474, _rows474 = material_reference_examples()[0], {}, []
         for _l in _t474.splitlines():
             _m = re.match(r"^\s{0,3}\|\s*\**\s*(\d+)\s*\**\s*\|", _l)
             if not _m:
@@ -359,7 +359,7 @@ def run(ctx):
                 _c = _cells474(_l)
                 _hits = [(_m, _c[0]) for _m in re.finditer(r"#(\d+)(?!\d)", _c[0])]
                 if len(_c) > 2:
-                    _hits += [(_m, _c[2]) for _m in re.finditer(r"against\.md`?\s*#(\d+)(?!\d)", _c[2])]
+                    _hits += [(_m, _c[2]) for _m in named_register_references(_c[2])]
                 for _m, _cell in _hits:
                     _n474c += 1
                     _r, _k = _m.group(1), _kind474c.get(_m.group(1))
@@ -398,42 +398,13 @@ def run(ctx):
     _as475 = ROOT / "LICENSES" / "AS-OF.md"
     if _as475.exists():
         _t475 = _as475.read_text(encoding="utf-8")
-        # **表は 1 つではない** —— AS-OF.md は「何を測ったか」の在庫表も持つので、
-        #   反証表の見出し行から次の空行までに限定する。**初版は file 全体の `| **` を
-        #   拾って 65 行を誤検出した** ——走査の起点を決めずに書いた結果である。
-        #   表は空行で終わる (GFM と同じ)。`|` で始まらない行で走査を止めると、先頭に空白が 1 つ入った行から
-        #   下が黙って「全 N 行」から外れていた。印と日付は隣り合うものだけを状態と読む: 行のどこかの日付
-        #   (引用の日付・訂正の日付) で、状態の日付を消した行が緑のままだった。日付は暦として読む。
-        _rows475, _in475 = [], False
-        for _l in _t475.splitlines():
-            if _l.startswith("| いま採っている読み"):
-                _in475 = True
-                continue
-            if _in475:
-                if not _l.strip():
-                    break
-                if re.match(r"^\s*\|?[\s:|-]+$", _l):
-                    continue
-                _rows475.append(_l)
-        _bad475 = []
-        for _r475 in _rows475:
-            _head = re.sub(r"\*\*|\*", "", (_r475.split("|") + ["", ""])[1]).strip()[:36]
-            _st475 = re.findall(r"(?:\U0001F534|\U0001F7E1|\u26aa|\u26ab)\s*[^\s|（(<*]{0,8}\s*[（(]?\s*(20\d\d-\d\d-\d\d)", _r475)
-            if not _r475.startswith("|"):
-                _bad475.append(f"「{_head}」が `|` で始まらない")
-            elif not re.search(r"(\U0001F534|\U0001F7E1|\u26aa|\u26ab)", _r475):
-                _bad475.append(f"「{_head}」に状態の印が無い")
-            elif not _st475:
-                _bad475.append(f"「{_head}」の状態の印の隣に日付が無い")
-            else:
-                for _d475 in _st475:
-                    try:
-                        datetime.date.fromisoformat(_d475)
-                    except ValueError:
-                        _bad475.append(f"「{_head}」の状態の日付 {_d475} は暦に無い")
+        # 在庫表と混ぜず、コード外の反証表を空行まで読む。後続の同見出し表も落とさない。
+        from _lib_refutation_state import inspect_refutation_table, refutation_state_selftest_errors
+        _n475, _bad475 = inspect_refutation_table(_t475)
+        _bad475 += refutation_state_selftest_errors()
         check(
-            bool(_rows475) and not _bad475,
-            f"Check 475: 反証表の全 {len(_rows475)} 行が日付つきの状態を宣言",
+            bool(_n475) and not _bad475,
+            f"Check 475: 反証表の全 {_n475} 行が日付つきの状態を宣言",
             (f"Check 475: 反証表の行が状態を宣言していない: {_bad475 or '行が 0 件 —— 走査が対象を見失っている'}。"
              "**この表は「観測が来たら、まずここを見る」と自分で述べている**のに、"
              "見る層が無かった（#192: 条件が満たされてから 9 日間 / #225 の掃引で 2 例目）。"
@@ -448,21 +419,20 @@ def run(ctx):
 
     # ── 491. register の英語の索引が日本語の索引の写しであること (BLOCKING) ───────────────
     #   英語の審査者が読むのは冒頭の索引で、日本語の索引は下に在る。項目を足すと片方だけ増える。
+    from _lib_bottleneck_indexes import bottleneck_indexes, bottleneck_index_examples
     _br491 = _L460 / "ACD-OSI-BOTTLENECKS.md"
     _t491 = _br491.read_text(encoding="utf-8") if _br491.exists() else ""
     #   ID の重複も RED: dict は後の行で前の行を上書きし、上に置いた古い行が差にも件数にも出なかった。
-    _enl491 = re.findall(r"^\| (B\d+) \|[^|]*\| (Highest|High|Medium|Low) \|", _t491, re.M)
-    _sev491 = {"最高": "Highest", "高": "High", "中": "Medium", "低": "Low"}
-    _jal491 = [(_b, _sev491.get(_v.strip(" *"), _v.strip())) for _b, _v in
-               re.findall(r"^\| \*\*(B\d+)\*\* \|[^|]*\| ([^|]+?) \|", _t491, re.M)]
+    _enl491, _jal491, _bad491 = bottleneck_indexes(_t491)
+    _bad491.extend(bottleneck_index_examples()[0])
     _en491, _ja491 = dict(_enl491), dict(_jal491)
     _dup491 = sorted({_b for _l491 in (_enl491, _jal491) for _b, _ in _l491 if [_x for _x, _ in _l491].count(_b) > 1})
     _diff491 = sorted((_b, _en491.get(_b), _ja491.get(_b)) for _b in set(_en491) | set(_ja491)
                       if _en491.get(_b) != _ja491.get(_b))
     check(
-        len(_en491) >= 10 and not _diff491 and not _dup491,
+        len(_en491) >= 10 and not _diff491 and not _dup491 and not _bad491,
         f"Check 491: register の英語の索引 {len(_en491)} 項目が日本語の索引と ID・重大度で一致",
-        (f"Check 491: register の 2 つの索引が食い違う (項目 {len(_en491)} / 差 (ID, 英語, 日本語) {_diff491} / 重複した ID {_dup491})。"
+        (f"Check 491: register の 2 つの索引が食い違う (項目 {len(_en491)} / 差 (ID, 英語, 日本語) {_diff491} / 重複した ID {_dup491} / 読取エラー {_bad491})。"
          "**審査者が読むのは英語の索引である。** 項目を足したら両方へ書け"),
         blocking=True,
     )
