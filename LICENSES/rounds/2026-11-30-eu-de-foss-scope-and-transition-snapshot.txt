@@ -1,0 +1,35 @@
+Source: https://www.gesetze-im-internet.de/bgb/__327.html
+        https://www.gesetze-im-internet.de/bgb/__312.html
+        https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0770
+        https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024L2853-20241118
+        https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853R(01)
+Law: BGB sections 312 and 327; Directives 2019/770 and 2024/2853; corrigendum 2026/90364
+Articles: §327(3), §312(1a), 2019/770 Article 3, 2024/2853 Articles 2, 4, 15 and 21, 2026/90364 (5 sections below; 5 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-11-30 15:08 UTC by ChatGPT-legal-review, with search_service web open for BGB and indexed official EUR-Lex text returned by system1 search.
+Form: NOT A BYTE COPY. Short verbatim passages were transcribed from tool output; explicitly marked notes are our paraphrases.
+        EUR-Lex direct opens returned JavaScript verification pages. This is not a complete statutory copy.
+Body-SHA256: 5b00fcb11f6e8c192866f4520ca2fe55be7861af5318fbda6f428456287b1b63 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 13.1, 14.1 (ACD-1.5 draft Sections 8.1, 8.2)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== BGB §327(3) (personal-data contracts and FOSS exception) =====
+"personenbezogene Daten bereitstellt oder sich zu deren Bereitstellung verpflichtet"
+(Note) Official paragraphs (1), (3) and (6)(6) were read by web open on 2026-11-30. Paragraph (3) also covers consumer digital-product contracts involving personal-data provision, subject to section 312(1a) sentence 2. Paragraph (6)(6)'s no-price FOSS exception limits personal-data processing to security, compatibility or interoperability improvements. Absence of a monetary price alone is insufficient. This is a paraphrase.
+
+===== BGB §312(1a) (limited-purpose data processing) =====
+"und sie zu keinem anderen Zweck verarbeitet"
+(Note) The official provision was read by web open. Its second sentence excepts data processed solely to meet performance or legal obligations and for no other purpose. This is a paraphrase of the condition cross-referenced by section 327(3), not a conclusion about ACD.
+
+===== Directive 2019/770 Article 3 (personal-data contracts and FOSS exception) =====
+"the consumer provides or undertakes to provide personal data to the trader"
+(Note) EUR-Lex indexed text was read using search_service on 2026-11-30; direct open returned a JavaScript verification page. Article 3(1)'s second subparagraph includes data-provision contracts, with a limited-purpose processing exception. Article 3(5)(f) separately excepts no-price FOSS whose consumer data is processed exclusively for the specified software-improvement purposes. This is a paraphrase.
+
+===== Directive 2024/2853 Articles 2, 4, 15 and 21 (commercial activity and transitional scope) =====
+"whether in return for payment or free of charge"
+(Note) The EUR-Lex indexed consolidated text was read through search_service; direct open returned a JavaScript verification page. Article 2(2)'s FOSS exclusion uses the commercial-activity criterion. Article 4(7) expressly includes free supply within making available on the market where the commercial-activity conditions hold. Article 15 prohibits limiting or excluding an economic operator's liability under the Directive toward the injured person; it does not itself establish every element of liability. Article 21 preserves Directive 85/374/EEC for products placed on the market or put into service before 9 December 2026. These are paraphrases. The consolidated text is a documentation aid; the corrigendum below supplies the authoritative date correction.
+
+===== Corrigendum 2026/90364 (Article 2(1) date correction) =====
+"after 8 December 2026"
+(Note) The official corrigendum published 7 May 2026, read in EUR-Lex indexed text, replaces the original Article 2(1) wording "after 9 December 2026" with the quoted phrase. Thus the new Directive's product-date scope starts on 9 December 2026. This is distinct from its earlier entry into force and does not imply absence of liability under existing national law.

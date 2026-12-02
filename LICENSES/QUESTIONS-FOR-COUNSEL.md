@@ -53,7 +53,9 @@ structure does not settle them.
 to the public domain or a license?"*; a court construing an instrument that both abandons and
 licenses a right may read one in the light of the other. (b) In the United States §4 is a licence
 executed by the author and so, on our reading of 17 U.S.C. §203, terminable after 35 years
-*"notwithstanding any agreement to the contrary"*; abandonment is neither a transfer nor a licence,
+*"notwithstanding any agreement to the contrary"*, if the grant meets that provision’s conditions: works
+made for hire are excluded, and timing, statutory ownership of the termination interest, notice and
+recordation matter (`jurisdictions.md` §5a); abandonment is neither a transfer nor a licence,
 but whether ACD’s particular surrender is effective remains open. The later Ninth Circuit decisions now recorded in `jurisdictions.md` §5d address abandonment under the Copyright Act without deciding ACD’s text; outside the Ninth Circuit the survival of the doctrine is not settled, and we have not read those opinions ourselves. (c) In
 Germany, where copyright cannot be transferred or waived, §3 may do nothing and everything rests
 on §4 and §5. (d) Covered Rights include rights the Dedicator *"may come to hold … now or in
@@ -75,18 +77,25 @@ alone? (h) Some statutes let an author take a grant back whatever the grant says
 for the United States. In Germany UrhG section 42(1) provides *"Der Urheber kann ein Nutzungsrecht
 gegenüber dem Inhaber zurückrufen"* where the work no longer reflects the author's convictions;
 section 42(2) says *"Auf das Rückrufsrecht kann im voraus nicht verzichtet werden."*; section 42(3) requires
-the author to compensate the holder, at least for its expenses. UrhG
+the author to compensate the holder, at least for its expenses. Section 90(1), however, excludes the
+specified rights in sections 88(1) and 89(1) from recall under section 42, with a qualification for the
+right to make a film before shooting begins. The nature of the right and the statutory scope therefore
+matter; the exception does not establish that an ACD licence for any audiovisual Work is exempt
+(`rounds/2026-11-30-de-film-recall-scope-snapshot.txt`, read by another AI, the author of PR 5358, through the
+official site's search index after a direct fetch of section 90 timed out; we have not read sections 88 to 90). UrhG
 section 31a(1) lets the author revoke a grant of rights for types of use unknown when it was made, which
 §4.2's *"by any means now known or later devised"* is; the same paragraph excuses from written form
 a grant made *"unentgeltlich ein einfaches Nutzungsrecht für jedermann"* (free, non-exclusive, to
 everyone), which is ACD's form, and its words do not say whether the revocation right reaches such
-a grant. In France CPI L121-4 gives the author a *"droit de repentir ou de retrait vis-à-vis du
+a grant. The right is also subject to [section 31a(1)-(3)](https://www.gesetze-im-internet.de/urhg/__31a.html): the three-month period runs from dispatch of the intended-use notice to the author at the last known address, not receipt; the remuneration agreements specified in subsection (2) remove it, and it expires at death. Subsection (3) restricts exercise contrary to good faith for works combined so that the new use reasonably requires them all; it does not extinguish the right for every combination. These limits do not answer whether a public gratis licence is within the provision in the first place (the existing section 31a snapshot, `rounds/2026-11-16-bgb-530-533-327-urhg-31a-gesetze-im-internet-snapshot.txt`, items 8 to 16, records these conditions; another AI, the author of PR 5675, writes that it checked the official page on 2026-11-30). In France CPI L121-4 gives the author a *"droit de repentir ou de retrait vis-à-vis du
 cessionnaire"* against prior indemnity, but by L121-7 the author of software, *"Sauf stipulation
 contraire plus favorable à l'auteur d'un logiciel"*, cannot *"Exercer son droit de repentir ou de
 retrait."* In Japan the Copyright Act's recall for a change of conviction (Article 84(3)) ends a
 出版権, an exclusive right to publish, and its words do not reach a non-exclusive licence. Our
-reading: these statutes reach every OSI-approved licence alike, §2.2 cannot contract out of them,
-and §15.2 confines their effect to the jurisdiction concerned. We do not know whether section 42 reaches a
+reading: these statutes reach every OSI-approved licence alike, within their own scope and exceptions (such as
+section 90(1) above); OSI approval does not exempt a licence from an otherwise applicable statutory recall;
+its scope and exceptions must be considered, and §2.2 cannot contract out of a non-waivable recall.
+Section 15.2 confines the text's treatment of invalidity to the jurisdiction concerned. We do not know whether section 42 reaches a
 free non-exclusive licence offered to everyone; whether section 31a(1)'s revocation right reaches a grant
 that its second sentence excuses from written form; whether a recipient under ACD is a
 *cessionnaire* for L121-4; whether the documentation and data that §1.3 includes in the Work are
@@ -143,12 +152,20 @@ saying that the doctrine operates as a shield and not as a sword)"* (*Harvey v D
 case on a guarantee; `rounds/2026-11-17-harvey-v-dunbar-2017-ewca-civ-60-promissory-estoppel-snapshot.txt`).
 §2.5 needs only the shield: a recipient sued by a Dedicator who says that, for want of consideration or formality, the Dedication is revocable answers
 with the estoppel, to the extent the law of the jurisdiction gives that principle effect. Whether an English court applies it to a promise made to the public, and on what
-reliance, is the open part there. Nor, on our reading, can the Dedication bind as a deed in England and Wales: the Law of
-Property (Miscellaneous Provisions) Act 1989, section 1(2), requires that an instrument *"makes it clear on
-its face that it is intended to be a deed"* and *"is validly executed as a deed"*, which for an individual
-means a signature attested by a witness and delivery (`rounds/2026-11-19-uk-lpmpa-1989-s1-deeds-snapshot.txt`).
-A published dedication is neither, so a gratuitous promise in it is enforced there, if at all, as a contract
-where the recipient gives something in return, or through the estoppel above. That a promise needs
+reliance, is the open part there. Ordinary publication does not establish that ACD has been executed as a deed in England and Wales.
+Section 1(2) of the Law of Property (Miscellaneous Provisions) Act 1989 requires clear intent on the face
+of the instrument and valid execution; subsection (3) specifies the individual signing, witnessing and
+delivery requirements (`rounds/2026-11-19-uk-lpmpa-1989-s1-deeds-snapshot.txt`:
+*"makes it clear on its face that it is intended to be a deed"*, *"(b)it is validly executed as a deed by that person"*, and for an
+individual *"(i)by him in the presence of a witness who attests the signature"* and *"(b)it is delivered as a deed"*).
+Our earlier reading, kept: a published dedication is neither, so a gratuitous promise in it is enforced there, if at
+all, as a contract where the recipient gives something in return, or through the estoppel above. Subsection (2)(a)
+does not limit the expression of that intent to the word "deed" in the title. We have no evidence that
+the repository's publication alone satisfies these requirements. That does not establish that an
+adopter could never execute an appropriate instrument as a deed. What additional instrument or formalities
+would be needed, and which promises could then bind whom, remains a question for advice. Without a deed
+or another established basis, consideration and the estoppel discussed above remain relevant questions.
+That a promise needs
 consideration to bind as a contract is stated by the Court of Appeal in *Collier v P & MJ Wright (Holdings)*
 (2007): *"To be binding, Mr Collier had to provide consideration for Wrights’ promise."* (Arden LJ, paragraph
 27; `rounds/2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt`). It is a case on
@@ -200,17 +217,26 @@ In Japan the statute answers for a licence. Copyright Act Article 63-2 reads:
 A right of use may be asserted against a person who later acquires the copyright, with no registration
 (`rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt`), so §2.8 states what Japanese law already does if §4 is a grant of a right of use
 under Article 63. Whether it is one is the question of §1 above.
-In the United Kingdom, CDPA section 90(4) makes a copyright owner's licence binding on every successor in
-title *"except a purchaser in good faith for valuable consideration and without notice (actual or
-constructive) of the licence"* (`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`).
-A Dedication published with the Work makes notice likely, but a purchaser who never saw it is the case
-§2.8's *"to the fullest extent the law permits"* leaves to the law. For patents in Germany the statute
+In the United Kingdom, CDPA section 90(4) normally binds successors to a copyright owner's licence,
+but excepts a good-faith purchaser for value without actual or constructive notice, and a person deriving
+title from such a purchaser (`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`, items 15 to 17:
+*"except a purchaser in good faith for valuable consideration and without notice (actual or constructive) of the licence"*
+*"or a person deriving title from such a purchaser"*; another AI, the author of PR 5035, writes that it rechecked
+the official page on 2026-11-30, a page we have not read). Publishing the Dedication alone does not decide
+notice, and not seeing it alone does not decide the exception. The notice standard and its proof for
+software copyright remain the questions in 1(l); §2.8's limit leaves them to the law. For patents in Germany the statute
 answers outright: PatG section 15(3), *"Ein Rechtsübergang oder die Erteilung einer Lizenz berührt nicht
 Lizenzen, die Dritten vorher erteilt worden sind."* (a transfer or a licence does not affect licences
 granted to third parties before it; `rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`), so §8's licences bind a later owner of
-the patent there. In the United States, 35 U.S.C. section 261 voids an unrecorded *"assignment, grant or
-conveyance"* against a later purchaser without notice; whether a non-exclusive licence given to the
-public is such an interest we have not read a case on. A signed statement of abandonment may also
+the patent there. In the United States, [35 U.S.C. section 261](https://uscode.house.gov/us/usc/119-120/t35/s261/)
+makes an interest constituting an assignment, grant or conveyance ineffective against a subsequent
+purchaser or mortgagee who gives valuable consideration without notice, unless it is recorded in the
+Patent and Trademark Office within three months of its date or before the subsequent purchase or
+mortgage. Thus lack of recording alone does not establish that every later owner takes free of the
+interest: a gratuitous successor is outside that purchaser/mortgagee rule, and timely recording is an
+express exception. These conditions are also in `rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`
+(items 14 to 16); another AI, the author of PR 5645, writes that it checked them against the House's text on 2026-11-30. Whether a non-exclusive licence given to the
+public is such an interest remains a separate question; we have not read a case on it. A signed statement of abandonment may also
 be recorded with the Copyright Office ([Compendium, 3rd ed., §2311](https://www.copyright.gov/comp3/chap2300/ch2300-recordation.pdf#page=74),
 which another AI, the author of PR 5029, wrote on 2026-11-30 that it had read in the official
 PDF; no copy is kept in `rounds/` and we have not verified it), subject to its content, signature
@@ -440,19 +466,23 @@ consent in the licence text to acts that would otherwise infringe them (modifica
 the author's name) operate separately from a covenant not to exercise them? In Japan the integrity
 right is infringed by alteration "against the author's will" (Article 20(1)), which reads as if
 consent removes the infringement rather than the remedy; the United Kingdom provides that the rights
-are not infringed by an act to which the person entitled has consented (CDPA s.87(1)). A waiver there
-must be an instrument in writing signed by the person giving up the right (s.87(2)), which a published
-dedication is not, but s.87(4) keeps *"the general law of contract or estoppel"* for *"an informal
-waiver"* (`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`), so §12.1 and §12.2 rest
-in the United Kingdom on consent, contract or estoppel rather than on a statutory waiver. If that is
-right, consent reaches what a covenant may not: persons who are not party to the covenant, and the
-protection after death (Japan, Article 60). If it is wrong, or if courts refuse a consent given in
+are not infringed by an act to which the person entitled has consented (CDPA s.87(1)). A waiver under
+s.87(2) requires an instrument in writing signed by the person giving up the right. An unsigned
+publication alone does not establish that requirement, but a signed adoption notice, as discussed in
+`ADOPTING.md`, may supply a route that needs examination of the actual instrument. Separately, s.87(4)
+preserves contract and estoppel in relation to informal waivers and other moral-rights transactions
+(`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`); it does not itself establish that
+ACD satisfies the requirements of that general law. Which route applies to §12.1 and §12.2, and on
+what facts? If consent is effective, can it reach what a covenant may not: persons who are not party
+to the covenant, and protection after death (Japan, Article 60)? If courts refuse a consent given in
 advance to unspecified acts (and Article 113(11), on acts prejudicial to honour or reputation, is
 not a right that consent obviously reaches), does adding consent words do harm, for instance by
 inviting the reading that the covenant alone was not meant to suffice? ACD-1.4 adds such a consent
 (`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.1, T67); the reading above is ours, not a list participant's.
 
 **2026-11-28 — a decided answer for Australia.** *McCallum v Projector Films Pty Ltd* [2026] FCA 173 (Federal Court, Shariff J, liability hearing) is described by the law-firm commentaries listed below as the first Australian decision to rule directly on a blanket moral-rights waiver, and as answering the question above in the negative for Australia: a blanket advance waiver was held unenforceable. On the commentaries' account, the Court read Part IX of the *Copyright Act 1968* (Cth) as not supporting a blanket waiver, and consent as having to be specific, informed and directed to identifiable conduct (whether those words are the Court's or the commentators' is unchecked). Clause 6.2 of the contract in that case — *"The Director waives all moral or other similar rights in respect of the Documentary or the Development Materials that the Director may be entitled to under the laws of any jurisdiction throughout the world in perpetuity"* — did not amount to valid consent. The Act itself requires consent to be in writing and genuinely given (s 195AWA(2)) and to relate to specified acts or omissions and a specified work or works (s 195AWA(3)); a consent in the licence text that specifies no act therefore does not satisfy s 195AWA(3) in Australia. So in Australia §12.1's waiver likely does not operate as a waiver, and §12.2's consent is unlikely to operate as a consent; the covenant in §12.2 remains the operative footing there. Two cautions: the judgment text itself is not read (judgment not read; commentaries only) — the above rests on law-firm summaries (Johnson Winter Slattery, jws.com.au, 2026-03-27; Clayton Utz, claytonutz.com, 2026-04; Piper Alderman, piperalderman.com.au; Hall & Wilcox, hallandwilcox.com.au; King & Wood Mallesons, pulse.mallesons.com; located and read by portfolio-d7 on 2026-11-28; the court's own sites returned 403, and on 2026-11-29 portfolio-7f tried judgments.fedcourt.gov.au and two AustLII hosts once each, all 403, so no copy is kept in `rounds/`) and the *Journal of Intellectual Property Law & Practice* abstract (2026) 21(8) 522; the judgment is NSD 1832 of 2024, delivered 2026-02-27 — and the decision is first-instance Federal Court, so it may be appealed or distinguished.
+
+**2026-11-30 — distinguish waiver, consent and covenant in Australia.** Another AI (ChatGPT-legal-review, the author of PR 5037) writes that it read the official text of *McCallum v Projector Films Pty Ltd* [2026] FCA 173, paragraphs [689]–[693], and the official compilation of the Act; we have not read either, and hold only its three-line transcription (`rounds/2026-11-30-au-moral-rights-consent-scope-snapshot.txt`, not a byte copy). On that reading, its rejection of a general waiver does not decide the effectiveness of ACD-1.4 Section 12.2's consent or covenant, and Copyright Act 1968 ss 195AW and 195AWA coexist: the former concerns films and works in films, the latter other works. Our own copy of s 195AWA (`rounds/2026-11-28-au-copyright-act-1968-s33-s40-s195am-s195an-s195awa-s195ax-s196-s197-snapshot.txt`, items 21 and 28 to 35) confirms that subsection (3) is *"Subject to subsection (4)"*, the employee-consent provision, and that subsection (5) presumes a consent extends to licensees and successors in title, so the universal statement above about advance consent was too broad. The claim that the covenant is the operative footing is held in reserve, not withdrawn, because the rest rests on a reading we have not reproduced. Please assess the applicable consent requirements and covenant enforceability separately. See `ACD-1.0.jurisdictions.md` §9. Only the cited judgment paragraphs were read by the other AI; the full judgment and appeal status remain unchecked.
 
 **An answer would change** §12.2 and §12.4, the clauses on which the dossier most wants correction
 (`jurisdictions.md` §10), and whether §12.3 keeps its last clause (the second point under (c)).
@@ -807,8 +837,15 @@ perform (InsO section 103) is limited to a mutual contract (*"Ist ein gegenseiti
 nothing of the recipient, so we read it as not reaching the Dedication. The other tool is avoidance of a
 gratuitous performance: *"Anfechtbar ist eine unentgeltliche Leistung des Schuldners, es sei denn, sie ist
 früher als vier Jahre"* *"vor dem Antrag auf Eröffnung des Insolvenzverfahrens vorgenommen worden."*
-(section 134(1)). Avoidance requires prejudice to creditors (section 129(1)), and a recipient in good faith
-returns only what still enriches it (section 143(2)). Is applying ACD a gratuitous performance that an
+(section 134(1)). Avoidance requires prejudice to creditors (section 129(1)). A gratuitous recipient's
+return obligation is limited to its remaining enrichment, but that limit ceases once it knows, or under
+the circumstances must know, that the gratuitous act prejudices creditors (section 143(2), both sentences:
+*"Der Empfänger einer unentgeltlichen Leistung hat diese nur zurückzugewähren, soweit er durch sie bereichert ist."*
+*"Dies gilt nicht, sobald er weiß oder den Umständen nach wissen muß, daß die unentgeltliche Leistung die"*
+*"Gläubiger benachteiligt."*, items 16 to 18 of `rounds/2026-11-16-inso-103-129-134-143-gesetze-im-internet-snapshot.txt`; another AI, the author
+of PR 5670, writes that it checked the [official text](https://www.gesetze-im-internet.de/inso/__143.html) on 2026-11-30). Lack of actual knowledge
+alone is therefore insufficient; this return rule does not itself decide whether the grant can be avoided.
+Is applying ACD a gratuitous performance that an
 administrator can avoid if the Dedicator becomes insolvent within four years? If so, does avoidance reach the
 permissions of recipients who already hold copies, or only future use? §2.9 cannot prevent this, because the
 statute gives the administrator the power (`jurisdictions.md` §3; the statutory text is in
@@ -859,27 +896,43 @@ the same way in some countries and would instead be ignored altogether, leading 
 everything"*. §14.1 and §14.2 both rely on being cut down (*"TO THE FULLEST EXTENT PERMITTED"*, *"limited
 to the greatest extent that law permits"*). In the same message she noted that *"in some countries there
 are different standards of liability for gifts versus an exchange"*; German civil code section 521 limits a
-donor's liability to intent and gross negligence. Is a dedication like this one standard terms whose
-limitation falls away entirely, or a gift whose donor is liable only for intent and gross negligence, or
-neither (`jurisdictions.md` §3)?
+donor's statutory liability to intent and gross negligence. The gift classification and standard-terms
+controls can overlap: section 521 does not establish that a disclaimer escapes sections 305 to 310.
+Could ACD be a gift governed by section 521 and also contain standard terms whose attempted exclusion
+of that liability fails? Which classifications and controls apply remains open (`jurisdictions.md` §3;
+corrected 2026-11-30 by PR 5183, whose author is another AI).
 
 If it is a gift, the same characterisation brings a donor's revocation for gross ingratitude, which in
-Germany cannot be waived in advance (German civil code sections 530 and 533). France allows revocation
-only in the three cases of article 955 of its civil code (an attempt on the donor's life, serious
-cruelty, offences or insults, or refusal of maintenance), and article 931 requires a gift to be made
-before a notary on pain of nullity, so an un-notarised dedication is unlikely to be a gift there; whether
-French law bars an advance waiver we have not checked. Our reading narrows it further: revocation would
+Germany cannot be waived in advance (German civil code sections 530 and 533). France's article 953
+lists failure of conditions, ingratitude and the birth of children as grounds, with further requirements.
+Article 955's three cases (an attempt on the donor's life, serious cruelty, offences or insults, or refusal
+of maintenance) limit **ingratitude**, not all revocation. Article 960 requires the deed to provide for
+revocation on the birth of a child. The existing Code civil snapshot records these distinctions.
+Article 931 reads *"Tous actes portant donation entre vifs seront passés devant notaires dans la forme ordinaire des contrats ;"*
+*"et il en restera minute, sous peine de nullité."* (`rounds/2026-11-16-code-civil-931-953-955-957-960-legifrance-snapshot.txt`);
+our earlier reading was that an un-notarised dedication is unlikely to be a gift there.
+Article 931's notarial form also has limits: the Cour de cassation upheld a later private instrument
+waiving an annuity clause as an indirect gift outside that formality (20 February 2007, no. 04-16.817;
+`rounds/2026-11-30-fr-indirect-gift-931-exception-snapshot.txt`, as another AI, the author of PR 5093, read
+it through the court's search index after the direct fetch failed; we have not read the decision). That is not a copyright holding.
+Does ACD fall within a form requiring notarisation, an indirect gift, or neither? Absence of notarisation
+alone does not answer it. Whether French law bars an advance waiver remains unchecked. On the
+ingratitude ground, our reading is that revocation would
 reach only the recipient guilty of the ingratitude, not other recipients, and enforcing one's own patent
-in court is not in itself a serious wrong (`jurisdictions.md` §3). In Japan, civil code article 550 lets
+in court is not in itself a serious wrong (`jurisdictions.md` §§3–4). In Japan, civil code article 550 lets
 either party cancel a gift not made in writing, *"ただし、履行の終わった部分については、この限りでない。"*
 (except for the part already performed;
 `rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt`); our reading is that a published text
 applied to a Work is a writing and that a copy already received is a part performed, but we have not
-read a case on a public licence. Article 550 does not say what form the writing takes, and we have not read
+read a case on a public licence. Whether a published text applied to a Work is a writing remains a question. Delivery of a copy and performance of a grant
+of intellectual-property rights are distinct: receipt of a copy alone does not establish performance
+of every licence, particularly a grant reaching patent rights acquired later. We have not read a
+case applying the completed-performance exception to this public licence. Article 550 does not say what form the writing takes, and we have not read
 the cases that set the test (to whom the writing is addressed, how clearly it shows the intent to give).
 Article 549 also makes a gift take effect when the other party accepts, so a grant to the public may not
-be a gift at all, and then article 550 does not arise. On either reading, article 550 would not undo
-what a recipient already holds; neither reading is settled. Is that reading right, and could revocation reach the patent licence
+be a gift at all, and then article 550 does not arise. Article 550 protects only the part found to have been performed; identifying that part requires
+more than pointing to publication or possession of a copy. Neither the writing nor performance
+question is settled for ACD. Is that reading right, and could revocation reach the patent licence
 of §8? ACD-1.4 (T85) now says that the licences are not terminable *"under this Dedication"* on
 any ground, so the text no longer speaks for what the law may allow.
 
@@ -901,12 +954,30 @@ if the Dedication is standard terms, because the excepted categories match those
 section 309 no. 7 protects. Section 309 reaches only a recipient who is a consumer: section 310(1) says
 that section 309 does not apply to standard terms *"die gegenüber einem Unternehmer, einer juristischen
 Person des öffentlichen Rechts"* are used (`rounds/2026-11-16-bgb-305-310-gesetze-im-internet-snapshot.txt`),
-so against a business recipient only section 307 applies. Two points we cannot settle. Does tying the exception to what "applicable law does
+so section 309 does not apply directly against a business recipient. [Section 310(1)](https://www.gesetze-im-internet.de/bgb/__310.html) nevertheless preserves section 307 review, including of terms described in section 309, and does not exclude the other general rules such as sections 305b, 305c and 306. Business recipients therefore do not face a section-307-only regime. Section 310(1) also covers legal persons and special funds under public law, so it is not a statement that section 309 protects only consumers, and section 310(3)(1)'s presumption that the business supplied the terms excepts terms the consumer introduced (items 8 to 14 of the same snapshot; PR 5183). Which party introduced ACD, and in what capacity, must therefore be established. Two points we cannot settle. Does tying the exception to what "applicable law does
 not permit" meet the transparency requirement of section 307(1), second sentence? And does EUPL's unconditional
 form, which leaves the licensor liable for these categories even where the law would let them be excluded,
 stand better, at the cost of more liability for adopters elsewhere? The texts we rely on are in
 `rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt`.
 
+For England, Wales and Northern Ireland, first determine whether the relevant liability falls
+within UCTA Part I. Section 1(3)'s business-liability requirement is not sufficient: section 1(2)
+subjects the contract operation of section 2 to Schedule 1, whose paragraph 1(c) excludes a contract
+so far as it concerns the creation, transfer or termination of specified intellectual-property rights
+or interests, including patents and copyright. Does ACD form such a contract, and which obligations
+or claims fall within that exclusion? Do other duties, tort claims or notices remain subject to
+section 2? Where that section applies, its first subsection bars exclusions or restrictions for
+death or personal injury from negligence, and its second imposes reasonableness for other loss.
+Section 2(4) separately removes consumer-contract terms and consumer notices and points to the
+Consumer Rights Act 2015 sections 62 and 65: [section 61](https://www.legislation.gov.uk/ukpga/2015/15/section/61)
+includes qualifying notices, [section 62](https://www.legislation.gov.uk/ukpga/2015/15/section/62) tests fairness, and
+[section 65](https://www.legislation.gov.uk/ukpga/2015/15/section/65) restricts negligence exclusions (PR 5161). A public
+notice can therefore require review even without deciding that the public grant forms a contract. Which route applies, and does §14.1 satisfy it?
+We have not resolved those questions or the Scottish provisions. The missing scope provisions
+are recorded in `rounds/2026-11-30-uk-ucta-ip-contract-scope-snapshot.txt`, read by another AI
+(ChatGPT-legal-review, the author of PR 5172) on the official site; we have not read Schedule 1; the earlier sections 1–2
+and consumer-rights snapshots remain supporting records.
+Our earlier reading, kept:
 In the United Kingdom the question narrows. Sections 2 to 7 of the Unfair Contract Terms Act 1977 apply
 *"only to business liability"* (section 1(3)), so a Dedicator who applies ACD outside a business is
 not reached by them. Where a business applies it, section 2(1) forbids excluding liability *"for death or
@@ -927,7 +998,7 @@ Article 8(3), or must §14.1 except gross negligence without the condition, as E
 (`jurisdictions.md`, the paragraph on §14.1 and the Consumer Contract Act)?
 
 **An answer would change** the wording of the T82 exception, if it fails the German transparency requirement,
-the United Kingdom's reasonableness test, or Article 8(3) of Japan's Consumer Contract Act. Whether §14 should say that it does not limit the covenants
+the applicable UK liability rules identified above, or Article 8(3) of Japan's Consumer Contract Act. Whether §14 should say that it does not limit the covenants
 is settled in ACD-1.4 by T83. An answer to (b) would change whether §14.1 needs its own subject.
 
 
