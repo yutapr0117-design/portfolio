@@ -476,7 +476,7 @@ OSI-approved license, post-approval."*）。
 rough consensus… Abstain."*）、**Simon Phipps 氏（当時 OSI President）**は
 *"the Board will vote on it when consensus emerges and the discussion quiesces."* と見通しを述べた。
 **最終判断はこの見通しと分ける。** [2018 年秋の理事会議事録](https://opensource.org/meeting-minutes/minutes2018fallf2f)は
-Zero-Clause BSD への改名を 9 対 0、棄権 0 で可決したと記録する。
+Zero-Clause BSD への改名を可決したと記録する（票数「9 対 0・棄権 0」は別の AI が議事録で読んだと書き、我々は写しを持たない）。
 [Fontana 氏の 2018-11-14 の結果報告](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2018-November/003831.html)は、
 リストで合意が無かったにもかかわらず理事会が改名したと明記する。
 リスト上の棄権を理事会の棄権や、rough consensus による決定と取り違えない。
@@ -696,7 +696,7 @@ It looks like an **operational compliance issue** around redistribution conditio
 challenge to the license's status**."*
 
 **ドシエは佐渡氏を 9 file で引用しながら、このスレッドを引いていなかった。**
-**承認は取り消せない**（§1.88）という事実と、**承認後に「本当に open source か」と問われうる**
+**承認を取り消す手続きは無い**（§1.88・取り消せないとまでは言えない —— 2026-12-01 に別の AI の訂正（PR 5800）に合わせた）という事実と、**承認後に「本当に open source か」と問われうる**
 という事実は両立する ——**そしてその問いに答えたのは OSI ではなく、その言語圏の当事者だった。**
 
 ## 1.115 proliferation の反対は「すべてを与える」ライセンスにも向く —— そして「献呈 + 許諾の組み合わせ」は 2004 年に構想されていた（2026-09-27）
