@@ -193,4 +193,10 @@ A photographer applies ACD to a self-portrait that also shows another identifiab
 
 ACD-1.4: [§5.2](ACD-1.4.txt#L280) · [§11.3](ACD-1.4.txt#L511) · [§11.4](ACD-1.4.txt#L519).
 
+### Must a recipient first challenge the patent licence?
+
+A manufacturer facing a demand from the Dedicator invokes §8.6 without first asking a court to invalidate the patent licence. Under the text, the covenant is given independently of a finding that either patent licence is ineffective. Its scope still depends on the claim and act described by §§8.1 and 8.4. Record those facts before considering remedies or enforceability.
+
+ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.4](ACD-1.4.txt#L411) · [§8.6](ACD-1.4.txt#L435).
+
 ## 4. The text posted for discussion (ACD-1.0) and ACD-1.4
