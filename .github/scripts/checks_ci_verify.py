@@ -487,6 +487,7 @@ def run(ctx):
     _bad489 = []
     from _lib_quotation_faces import declaration_boundary_selftest_errors
     _bad489.extend(declaration_boundary_selftest_errors())
+    _bad489.extend(f"quotation attribution wrapping: {e}" for e in attribution_wrap_selftest_errors())
     from checks_license_self_reporting import URL_REFERENCE
     _urls489 = [("https://www.copyright.gov/title17/92chap2.html#205", ""),
                 ("[#999](https://example.org/law#E999)", "[#999]()"),
