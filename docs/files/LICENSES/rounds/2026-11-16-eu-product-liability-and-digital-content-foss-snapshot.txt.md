@@ -15,8 +15,6 @@ EU の新しい製造物責任指令（2024/2853）の第 2 条 2 項（商業�
 
 1.4 草案の §13（保証の否認）と §14（責任の制限）は、否認と制限が効くことに頼る。EU では、否認を読む前に、無償の供給者がそもそも責任を負うかを 2 つの指令が決め、両指令で無償・オープンソースのソフトウェアに関する除外の条件は異なる。ドシエはどちらの文も持っていなかった。オーナーの依頼（2026-11-16「法的解釈の不確実性を 5 人で減らし続けて」）の、portfolio-2f の受け持ち（米国と EU の法源）。
 
-取得記録によれば EUR-Lex の取得では本文が返らず、製造物責任指令2条2項は二つの掲載元で一致を確認できたが、前文14・15条ともう一方の指令の文言は各一つの掲載元による。§14.1 の説明を逐語で支えるときは、すべての箇所が二重に確認済みと扱わない。 [保存資料の該当箇所](../../../../LICENSES/rounds/2026-11-16-eu-product-liability-and-digital-content-foss-snapshot.txt#L10-L16)・[ACD-1.4 §14.1](../../../../LICENSES/ACD-1.4.txt#L585)。
-
 ## How
 
 無償ソフトを商業活動中に提供する場合と、利用者が個人データを提供する場合を別々に置く。製造物責任指令2条2項とデジタルコンテンツ指令3条5項(f)の入口を取り違えると、免責文を検討すべき事例自体が変わる。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-eu-product-liability-and-digital-content-foss-snapshot.txt#L25-L56)。草案で対照する箇所は [1.5草案 §8.1](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L362-L369) ／ [1.5草案 §8.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L371-L382)。 [発行元の資料](https://eur-lex.europa.eu/eli/dir/2024/2853/oj)。

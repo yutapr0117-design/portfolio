@@ -15,8 +15,6 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 `ACD-1.0.against-2.md` #239（先例を予測に使わない）の 2 つ目の追記の一次資料として置く。
 
-返信では比較に用いられたBSDの文言が deprecated な版にあったことに触れ、以前の承認だけでは同じ判断を繰り返す根拠にならないと述べている。ACDの無帰属設計と比較する際、現行のBSD条項と歴史上の広告・引用要求を混同しないための箇所である。 [発言の該当箇所](../../../../LICENSES/rounds/2008-10-license-review-afl-citation-and-old-mistakes-observed.txt#L165-L175)・[反対論の記録 #239](../../../../LICENSES/ACD-1.0.against-2.md#L34)。
-
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-12 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。どの通も引用を含めて全文を置いた。

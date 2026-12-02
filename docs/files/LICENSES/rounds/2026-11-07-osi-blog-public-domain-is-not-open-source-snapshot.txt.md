@@ -15,8 +15,6 @@ OSI の公式サイトの記事 *Public Domain Is Not Open Source*（2017-07-28�
 
 OSI のサイトに掲載された記事が、CC0 の放棄と許諾をどのように説明したかを示す資料である。ページが変わっても確かめられるよう、本文をリポジトリに置く。
 
-記事で紹介されているのは、公有化ができない法域で著作権の許諾を与えるというCC0の構成である。ACD §4.4 は放棄の成否にかかわらず許諾を与える。記事を参照する際は、この発動条件の相違と記事の筆者による評価を明示する。 [保存資料の該当箇所](../../../../LICENSES/rounds/2026-11-07-osi-blog-public-domain-is-not-open-source-snapshot.txt#L7-L7)・[ACD-1.4 §4.4](../../../../LICENSES/ACD-1.4.txt#L242)。
-
 ## How
 
 `https://opensource.org/blog/public-domain-is-not-open-source` を 2026-11-07 に 1 回取得し、マークアップとリンクを除いて空白を正規化した。

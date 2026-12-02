@@ -15,8 +15,6 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 (1) は、許容型に特許の許諾を足した ACD に最も近い型の承認の告知で、似たライセンスの分類は承認の過程で取り上げられなかったと書く（`ACD-1.0.gap-measurements.md` §1.143）。(2) は、ドシエが「CC0 は否決されずに取り下げられた」と読む根拠（Phipps 氏 2014・`ACD-1.0.against-2.md` #236 (c)・`ACD-1.0.comparison.md` §1.4）の逆側で、同じ Fontana 氏が 2019 年に取り下げを却下と同じ側に置いた。
 
-同じ告知は UCL の Special Purpose 分類を明示する一方、BSD+Patent の分類は承認時に特に扱わなかったと述べる。後者についての発言者の暫定的な見方を、同じ告知で理事会が決めた分類としてACDの比較に使えない。 [発言の該当箇所](../../../../LICENSES/rounds/2017-04-and-2019-08-license-lists-bsd-patent-approval-and-cc0-disposition-observed.txt#L15-L26)・[反対論の記録 #236](../../../../LICENSES/ACD-1.0.against-2.md#L31)。
-
 ## How
 
 公開アーカイブのローカルの写しから 2026-11-12 に切り出した。先頭に最小限のヘッダを足し、`----- begin verbatim -----` より下は無改変である。どの通も切っていない。
