@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_dossier_quotations_selftests.py
 audience: ai, human (新卒), 監査人
-last-updated: 2026-12-01
+last-updated: 2026-12-02
 canonical-ref: docs/files/.github/scripts/verify_dossier_quotations.py.md (本体の doc) / docs/architecture/file-size-budget.md (Check 365 の 1,000 行)
 ---
 
@@ -20,6 +20,8 @@ canonical-ref: docs/files/.github/scripts/verify_dossier_quotations.py.md (本�
 - C1〜C7 の対象外（配信するサイトに載らない道具）。
 - 機械強制: Check 489（各 flag の出力）・Check 108（この doc との対）・Check 52 / 365（行数）。
 - 本体の関数名を `from verify_dossier_quotations import (...)` で名指しているので、本体で名を変えたら同じ commit でここも直す。
+
+2026-12-02 の束ね（ec/adopt-rest-B-1202）で `self_test_fetch`（#5811・月途中の cache の取り直しと失敗時の保存）と `normalization_selftest_errors`（#5445・MIME 宣言のある本文だけの復号）もここへ置いた。本体の `--self-test-fetch` / `--self-test-normalization` が lazy import で呼ぶ。`fetch_scope_selftest` の fixture は終わった月（2009〜2025）だけを使う（月途中に取った cache を取り直すようになったので、今月を含むと要求数が暦日で変わる）。
 
 ## Change impact
 本体 `verify_dossier_quotations.py` の main() の lazy import 行、Check 489 の flag の一覧（`checks_ci_verify.py`）、この doc。自己検査を足すときはこの module へ（本体を 1,000 行に戻さない）。
