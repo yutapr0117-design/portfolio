@@ -18,6 +18,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 1.4 草案は許諾を撤回不能と呼び（§2.2・§3.1・§4.1・§8.1）、誰にも見返りを求めない（§4.3・§10.1）。THIRD §18.3 は、米英では対価の無い許諾が撤回可能と読まれうると記録した。この判決は、撤回不能の理由を対価に置く —— 反対から読めば、対価の無い ACD の許諾の撤回不能は、許諾そのものからは立たない。不利な側の一次法源。オーナーの依頼（2026-11-16）の portfolio-2f の受け持ち（米国と EU）。
 
+判決の取得文は、利用・改変の許諾について作成・引渡し時の客観的な意思を、撤回不能性について AMS の支払を挙げる。価格ゼロで配布したソフトについて §2.5 の効力を論じる際、納品の事実と引換給付の有無を別に照合する。 [保存資料の該当箇所](../../../../LICENSES/rounds/2026-11-16-us-asset-marketing-v-gagnon-consideration-snapshot.txt#L19-L35)・[ACD-1.4 §2.5](../../../../LICENSES/ACD-1.4.txt#L160)。
+
 ## How
 
 Asset Marketing のソフトウェア引渡し事例について、利用許諾の存在を裏付けた事実と、撤回の可否に関係した対価の事実を分けて読む。明示の無償許諾に同じ結論を当てるには、どの事実を置き換えたかを示す。 [保存資料の該当行](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/rounds/2026-11-16-us-asset-marketing-v-gagnon-consideration-snapshot.txt#L19-L36)。草案で対照する箇所は [1.5草案 §2.2](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L141-L148) ／ [1.5草案 §5.3](https://github.com/yutapr0117-design/portfolio/blob/2d3fa36c3ec2a0552859bf306677a5b07be0918b/LICENSES/ACD-1.5-DRAFT.txt#L268-L270)。
