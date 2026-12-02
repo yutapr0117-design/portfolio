@@ -637,6 +637,7 @@ w("## 全数表")
 w("")
 w("列 `tdm`〜`output` は語の出現回数（0 は空欄）。`許諾` と `範囲` は上の基準。")
 w("")
+# 列を変えるときは checks_license_corpus.py の _CENSUS_COLUMNS（Check 476f）も同じ commit で直す（議題 57）。
 w("| 識別子 | sha256 | patent | 許諾 | 範囲 | tdm | ml | train | model | param | output |")
 w("| :-- | :-- | --: | :-- | :-- | --: | --: | --: | --: | --: | --: |")
 f = lambda x: str(x) if x else ""
