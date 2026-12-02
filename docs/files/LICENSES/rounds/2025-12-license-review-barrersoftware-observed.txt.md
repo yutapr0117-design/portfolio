@@ -13,7 +13,9 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0
 
 ## Why
 
-ACD は AI が起草したことを開示している。`license-review` で頻繁に発言する審査者が、AI で書かれたように読めることそのものを読むのをやめる理由に挙げた記録で、`ACD-1.0.against.md` #292（2025-08 の "AI slop"）の 2 例目である。
+ACD は AI が起草したことを開示している。`license-review` で頻繁に発言する審査者が、AI で書かれたように読めることそのものを読むのをやめる理由に挙げた記録で、`ACD-1.0.against-2.md` #292（2025-08 の "AI slop"）の 2 例目である。
+
+分野による利用制限についてはOSD第6項を明示した返信があり、別の返信には起草方法を疑う発言がある。ACDの起草過程に関する先例を示す際、読まない理由として挙がった発言だけを、この審査の結果を決めた理由とは扱えない。 [発言の該当箇所](../../../../LICENSES/rounds/2025-12-license-review-barrersoftware-observed.txt#L20-L40)・[反対論の記録 #292](../../../../LICENSES/ACD-1.0.against-2.md#L87)。
 
 ## How
 
@@ -25,7 +27,7 @@ ACD は AI が起草したことを開示している。`license-review` で頻�
 
 ## Change impact
 
-`ACD-1.0.against.md` #292 の追記と `ACD-1.0.objection-map.md` の行がこのファイルを引く。消すと引用の照合（`verify_dossier_quotations.py --rounds`）がその引用を確かめられなくなる。
+`ACD-1.0.against-2.md` #292 の追記と `ACD-1.0.objection-map.md` の行がこのファイルを引く。消すと引用の照合（`verify_dossier_quotations.py --rounds`）がその引用を確かめられなくなる。
 
 ## Audience-specific notes
 
