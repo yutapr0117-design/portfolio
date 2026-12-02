@@ -885,9 +885,11 @@ applicable law does not permit their exclusion. Does a conditional exception of 
 Article 8(3), or must §14.1 except gross negligence without the condition, as EUPL-1.2 §8 does
 (`jurisdictions.md`, the paragraph on §14.1 and the Consumer Contract Act)?
 
+For Italy, the LAW companion's Question 9 separates the content limits in Codice civile article 1229 from the specific written approval required by article 1341(2) for certain general conditions (added 2026-12-01). Does a particular ACD application fall within that rule, and can its adoption satisfy it when §2.3 does not require a recipient's assent? If the approval is absent, what liability remains and what happens to the grant? Capitals and the words limiting §14 to what the law permits do not answer the form question.
+
 **An answer would change** the wording of the T82 exception, if it fails the German transparency requirement,
 the United Kingdom's reasonableness test, or Article 8(3) of Japan's Consumer Contract Act. Whether §14 should say that it does not limit the covenants
-is settled in ACD-1.4 by T83. An answer to (b) would change whether §14.1 needs its own subject.
+is settled in ACD-1.4 by T83. An answer to (b) would change whether §14.1 needs its own subject. The Italian form question would also affect how adopters can rely on §14; it is not answered by altering the exception alone.
 
 
 ## 10. Does the name or the short identifier collide with a mark in use? (§16.4, B6)

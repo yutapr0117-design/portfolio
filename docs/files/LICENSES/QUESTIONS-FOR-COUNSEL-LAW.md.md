@@ -32,3 +32,7 @@ canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/README.md
 ## Audience-specific notes
 
 法律家は本体から読み、法の材料が要る問いだけこちらを開く。AI の実装者は、本体の「## N.」の数（問いの数）を数える道具がこの file を数えないことを確かめてから見出しを変える。
+
+## 2026-12-01 の補足
+
+Question 9 を追加し、公式本文で確認したイタリア民法典1229条の実体上の免責禁止と1341条の方式を分けて記録した。法源を確認したこととACDへの適用判断を区別する。
