@@ -2,7 +2,7 @@
 file: LICENSES/rounds/2017-04-license-review-pd-type-submissions-observed-2of2.txt
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-09-28
-canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.review-doctrine.md §1.129 / LICENSES/ACD-1.0.against.md
+canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.gap-measurements.md §1.129 / LICENSES/ACD-1.0.against.md
 ---
 
 # LICENSES/rounds/2017-04-license-review-pd-type-submissions-observed-2of2.txt
@@ -52,7 +52,7 @@ a dedication to the public domain**? … **the wording they use in CC0 is much m
 
 ## Audience-specific notes
 
-- **AI（実装者）**: **(B) の試験は当てれば答えが出る** ——`review-doctrine.md` §1.129 が
+- **AI（実装者）**: **(B) の試験は当てれば答えが出る** ——[gap-measurements.md §1.129](../../../../LICENSES/ACD-1.0.gap-measurements.md#L190) が
   ACD §3 と CC0 §2 を語数と要素で突き合わせている。**当てた結果は 5 要素中 4 つが被覆・1 つが未対応**で、
   **その 1 つを register へ立てた。**
 - **監査人**: 取得日は本文冒頭。同じ URL を同じ UA で取れば再現できる。
