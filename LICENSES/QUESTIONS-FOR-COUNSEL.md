@@ -216,7 +216,7 @@ Patent and Trademark Office within three months of its date or before the subseq
 mortgage. Thus lack of recording alone does not establish that every later owner takes free of the
 interest: a gratuitous successor is outside that purchaser/mortgagee rule, and timely recording is an
 express exception. These conditions are also in `rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`
-and were checked against the House's text on 2026-11-30. Whether a non-exclusive licence given to the
+(items 14 to 16); another AI, the author of PR 5645, writes that it checked them against the House's text on 2026-11-30. Whether a non-exclusive licence given to the
 public is such an interest remains a separate question; we have not read a case on it. A signed statement of abandonment may also
 be recorded with the Copyright Office (Compendium of U.S. Copyright Office Practices, 3rd ed.,
 §2311), which makes a public record of it but gives no opinion on its legal effect, and may not
