@@ -68,7 +68,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        11-15 の #3260 では REFLECTION-BACKFILL に 42 行の重複が入り、翌日に手で直された)。解き方には検査も mutation も無かった。
        作った衝突の塊を `resolve_numbers_only` に通し、期待どおりかを見る: 両側が行を足しただけ (元の行なし / 元の行あり) は両方を残す・
        予算表の実測行数だけが違う行は main 側・別々の行を変えた塊は両側の変更を採る (古い行を足さない)・同じ行を別々に変えた塊は解かずに止める・
-       行数が違い PR 側が変えた元の行が main 側に残る塊は止める。条番号・法令年・根拠の説明・削除と訂正も勝手に片側を捨てない。**逆側**: 作った塊の形しか見ない (実際の衝突の形の全部ではない)。
+       行数が違い PR 側が変えた元の行が main 側に残る塊は止める。条番号・法令年・根拠の説明・削除と訂正も勝手に片側を捨てない。
+       file の頭の `last-updated:` の 1 行 (と空行) だけの塊は新しい日付の側 (同じなら main 側・2026-12-02・統合の依頼)。**逆側**: 作った塊の形しか見ない (実際の衝突の形の全部ではない)。
 """
 import re
 import json
@@ -410,6 +411,15 @@ def run(ctx):
         ("元行の文字列が別セルの末尾に残る", _h507("| no | permission |\n| independent | added |\n", "| permission |\n", "| yes | permission |\n"), None),
         ("AS-OF 以外の同じ見出し", _h507("| **未読スレッドの残り** | A |\n", "| **未読スレッドの残り** | old |\n",
                                         "| **未読スレッドの残り** | B |\n"), None),
+        # frontmatter の日付の行だけの塊 (2026-12-02・統合の依頼): 新しい日付の側・同じ値なら main 側・隣の空行つき・日付以外の行は解かない
+        ("frontmatter の日付・新しい方", _h507("last-updated: 2026-12-01\n", "last-updated: 2026-11-30\n", "last-updated: 2026-12-02\n"),
+         "last-updated: 2026-12-02\n"),
+        ("frontmatter の日付・main が新しい", _h507("last-updated: 2026-12-02\n", "last-updated: 2026-11-30\n", "last-updated: 2026-12-01\n"),
+         "last-updated: 2026-12-02\n"),
+        ("frontmatter の日付・同じ値で空行だけ違う", _h507("last-updated: 2026-12-02\n", "last-updated: 2026-11-30\n\n",
+                                                   "last-updated: 2026-12-02\n\n"), "last-updated: 2026-12-02\n"),
+        ("frontmatter の日付と別の行", _h507("last-updated: 2026-12-01\naudience: a\n", "last-updated: 2026-11-30\naudience: o\n",
+                                         "last-updated: 2026-12-02\naudience: b\n"), None),
     ]
     _bad507 = _sm507.revert_selftest_errors()
     for _name507, _text507, _want507, *_path507 in _cases507:
