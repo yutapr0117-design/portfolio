@@ -279,9 +279,14 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 > United States the question has also narrowed since 1.0: *Mission Product
 > Holdings v. Tempnology* (2019) held that rejection of a contract *"operates not
 > as a rescission but as a breach"* and *"cannot rescind rights that the contract
-> previously granted"*, so even if the Dedication were treated as executory,
-> rejection would not erase the rights already given (`jurisdictions.md` §5;
-> the opinion's text is in `rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt`).
+> previously granted"*. Even if the Dedication were treated as executory,
+> rejection itself would not rescind rights that would survive a breach under
+> applicable non-bankruptcy law (`jurisdictions.md` §5; the earlier extract is
+> in `rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt`). The
+> opinion separately distinguishes statutory avoidance powers, including
+> § 548(a), so this is not immunity from every insolvency power. Whether an
+> ACD grant can be avoided, and which rights survive breach, remain separate
+> questions (`rounds/2026-11-30-us-tempnology-rejection-avoidance-snapshot.txt`).
 > The honest limit is that whether a court treats the Dedication as executory,
 > and whether § 365(n) reaches it, is open. The licences are inside the
 > definition of "intellectual property" that § 365(n) protects — the copyright

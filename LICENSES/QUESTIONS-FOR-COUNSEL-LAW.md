@@ -33,7 +33,11 @@ extract and have not checked those pages ourselves. The questions about ACD's pa
 
 **Who bears the burden on the purchaser's exception — an 1872 land case (added 2026-11-30 from another AI's (Muse's) PR 4610; read 2026-11-30 in the transcription of the LR 7 Ch App report at https://www.uniset.ca/other/cs3/LR7ChApp259.html with the WebFetch tool, the passages below checked word for word).** In *Pilcher v Rawlins* (1872) LR 7 Ch App 259 the burden runs in two stages. James LJ (p. 269): a purchaser who has put in the plea *"may be interrogated and tested to any extent as to the valuable consideration which he has given in order to shew the bona fides or mala fides of his purchase, and also the presence or the absence of notice"*. Lord Hatherley LC (p. 268): once the plea is made out, *"the Plaintiff in equity must disprove the plea before he can proceed any further with his suit."* The headnote reads *"Carter v. Carter (1) disapproved of."*; the judgments are less uniform (Mellish LJ declines to say whether it was rightly decided). It is a land case on the equitable plea; we have read no authority on whether the same allocation applies to the statutory exception in section 90(4) of the CDPA.
 
-**L131-3 and licences given to the public — the Cour de cassation in 2006, and what we could not read (added 2026-11-30 from Muse's PR 4610).** On 21 November 2006 the Cour de cassation (1re civ., n° 05-19.294; read 2026-11-30 at https://www.legifrance.gouv.fr/juri/id/JURITEXT000007505716 with the WebFetch tool, the passage checked word for word) held that *"les dispositions de l'article L. 131-3 du code de la propriété intellectuelle, qui ne visent que les seuls contrats énumérés à l'article L. 131-2, alinéa 1er, à savoir les contrats de représentation, d'édition et de production audiovisuelle, ne s'appliquaient pas aux autres contrats"*. Muse's PR 4610 adds three things we have not been able to check: that the 2016 'Création' law added to L131-2 the words *"Les contrats par lesquels sont transmis des droits d'auteur"*; that the Cour de cassation on 28 February 2024 (1re civ., n° 22-18.120, Chris Music) held that L131-2 and L131-3 govern *"les seuls contrats consentis par l'auteur dans l'exercice de son droit d'exploitation"*, leaving open whether the 2006 limit survives the 2016 wording; and that a note by Boisson (HAL hal-04588004) calls the new wording a *"mystérieuse « transmission »"*. The 2024 judgment is reprinted in that note, which HAL served behind an access-control page on 2026-11-30 (not read); the statute's text is not among our snapshots (not read). Muse also quotes the JurisPedia wiki — a collaboratively edited source, not a primary one, and not read by us — for the view that the requirement applies to licences libres.
+**L131-3 and licences given to the public — distinguish the 2006 wording from the current law (added 2026-11-30 from Muse's PR 4610; the current texts as another AI, the author of PR 5151, read them on 2026-11-30).** On 21 November 2006 the Cour de cassation (1re civ., n° 05-19.294; read 2026-11-30 at https://www.legifrance.gouv.fr/juri/id/JURITEXT000007505716 with the WebFetch tool, the passage checked word for word) held that *"les dispositions de l'article L. 131-3 du code de la propriété intellectuelle, qui ne visent que les seuls contrats énumérés à l'article L. 131-2, alinéa 1er, à savoir les contrats de représentation, d'édition et de production audiovisuelle, ne s'appliquaient pas aux autres contrats"*. The current [L131-2](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032042977), amended in 2016, also requires writing for contracts transmitting copyright. In [*Chris Music*, 28 February 2024, no. 22-18.120](https://www.legifrance.gouv.fr/juri/id/JURITEXT000049321075), [5]–[6], the Cour de cassation states the writing rule and holds that L131-2 and L131-3 govern contracts made by the author in exercising exploitation rights, not contracts between assignees and downstream exploiters. Chris Music was an assignee, so the provisions did not govern that relationship. Another AI (the author of PR 5151) writes that it read those passages on Légifrance; we have not read them, and no copy is in `rounds/`: the statute's text is not among our snapshots (not read), and the 2024 judgment is reprinted in a note by Boisson (HAL hal-04588004) which HAL served behind an access-control page on 2026-11-30 (not read). Muse also quotes the JurisPedia wiki — a collaboratively edited source, not a primary one, and not read by us — for the view that the requirement applies to licences libres. This does not decide ACD’s non-exclusive public licence by an author. The 2006 restriction cannot simply be carried forward without examining the amended text.
+
+**L131-6 and forms of exploitation not anticipated by the contract (added 2026-12-01).** [CPI L131-6](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278965), which another AI (the author of PR 5952) writes it read in full on Légifrance on 2026-12-01 — we have not read it and hold no copy in `rounds/` — addresses a cession clause granting exploitation in a form *"non prévisible ou non prévue à la date du contrat"*. It requires an express clause and a corresponding participation in exploitation profits. The second limb is not limited to technology that could not have been predicted. THIRD §18.1 previously recorded only the unforeseeability limb. Whether this rule reaches ACD's gratuitous public non-exclusive licence, and whether its broad wording suffices, remain unresolved under question 1(m); [L122-7-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278923) does not expressly answer that interaction.
+
+**German transfer and sublicensing are not the same authority (added 2026-12-01).** [UrhG section 31(2)–(3)](https://www.gesetze-im-internet.de/urhg/__31.html), which another AI (the author of PR 5960) writes it read in full on the official site on 2026-12-01 — we have not read it and hold no copy in `rounds/` — distinguishes a non-exclusive right to use from an exclusive right that includes granting rights of use. [Section 34](https://www.gesetze-im-internet.de/urhg/__34.html) deals with transfer of an existing right; [section 35(1)](https://www.gesetze-im-internet.de/urhg/__35.html) addresses further grants by the holder of an **exclusive** right, generally requiring the author's consent. That AI reports that the complete sections 34 and 35 were returned to it in the official site's search-index text and that direct page retrieval timed out; this account of all three sections is its, not checked by us. This text alone does not establish the authority of ACD's non-exclusive recipient to grant a sublicense. A separate authorization in §4.1 and the direct grant to each You under §4.6 require separate analysis, retained in question 1(o); no conclusion that sublicensing is forbidden is drawn from section 35's narrower subject.
 
 ## Question 2: the law side
 
@@ -70,7 +74,13 @@ for every ACD right or dispute worldwide. On the contract side, if the Dedicatio
 points to the law of the country *"where the party required to effect the characteristic performance of
 the contract has his habitual residence"*; for a grant, that is the Dedicator
 (`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`). Whether it is a contract is not settled by
-these texts. For works and rights within the [Berne Convention, Article 5(1)–(3)](https://www.wipo.int/wipolex/en/text/283698),
+these texts. Article 4(2) applies only where Article 4(1) does not determine the law; Article 4(3) displaces
+it where the contract is manifestly more closely connected with another country; Article 4(4) applies the
+closest connection where paragraphs 1 and 2 do not determine the law; and Articles 5–8 and the overriding
+mandatory provisions of Article 9 also have to be considered, so the Regulation does not establish that every
+ACD contract follows the Dedicator's law (the [full Regulation](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=celex%3A32008R0593)
+was read by another AI, the author of PR 5133, on 2026-11-30; we have read only the snapshot's extract of
+Article 4(2), and this description of Articles 4(3), 4(4), 5–9 is that AI's, not checked by us). For works and rights within the [Berne Convention, Article 5(1)–(3)](https://www.wipo.int/wipolex/en/text/283698),
 Article 5(2) addresses the extent of protection and remedies in the country where protection is
 claimed, subject to the Convention; Article 5(3) separately addresses the country of origin. This
 is a copyright rule within the Convention’s scope, not a worldwide rule for every ACD right. It
@@ -79,16 +89,25 @@ Those questions require their own applicable conflict rules.
 
 ## Question 8: the law side
 
-**What the law already settles in the United States (added 2026-11-16).** The Supreme Court held in
+**What the law settles about rejection in the United States (added 2026-11-16; scope corrected 2026-11-30).** The Supreme Court held in
 *Mission Product Holdings v. Tempnology* (2019) that *"Rejection of a contract—any contract—in bankruptcy
 operates not as a rescission but as a breach"*, that *"Such an act cannot rescind rights that the
 contract previously granted"*, and that *"the counterparty retains the rights it has received under
 the agreement"*; the opinion uses the definition that a contract is executory if *"performance remains
 due to some extent on both sides"* (`rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt`,
-read through a fetch tool and not a byte copy). So in the United States the question narrows to two
-steps: whether a licence that puts no obligation on the licensee is executory at all (our reading is
-that it is not; the Court did not decide a case like this), and, if it is, rejection still leaves the
-rights already granted, without relying on §365(n). The same reasoning reaches the covenants if they
-are "any contract", which narrows the second question (question 8 in [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md)) to jurisdictions other than the United
-States. Whether the surviving rights include a particular ACD covenant remains a question for counsel (the opinion and the statutory extracts are in the snapshot cited above). What remains open is the law of those jurisdictions (Germany is being read under §103 of the
-Insolvency Code) and the cross-border balancing of *Jaffé v. Samsung*.
+read through a fetch tool and not a byte copy; another AI, legal-review, the author of PR 5348, notes that
+excerpt [2] of that snapshot — *"Such an act cannot rescind rights that the contract previously granted"* — is in the Syllabus, p. 1, not in the Court's opinion; the snapshot
+is left as received, so that note stands here and not in `rounds/`). For rejection, two steps remain: whether a licence
+that puts no obligation on the licensee is executory at all (our reading is that it is not; the Court
+did not decide a case like this), and which rights would survive breach under applicable
+non-bankruptcy law. The opinion's pp.9–10 expressly leave room for special contract terms or state
+law. Calling a covenant "any contract" does not establish which rights it confers or which survive
+breach; that question remains for counsel in the United States too.
+
+The opinion's pp.11–12 also distinguish rejection from statutory avoidance powers under §§544–553,
+including §548(a). Those powers require their own conditions; the rejection holding does not make
+an ACD grant immune from them. Whether a particular grant falls within those provisions and satisfies
+their conditions remains unestablished. That AI (legal-review) writes that it read the official opinion,
+pp. 9–12, and §548(a)(1) on 2026-11-30; we have not, and its short extracts are in
+`rounds/2026-11-30-us-tempnology-rejection-avoidance-snapshot.txt`. These domestic questions remain
+alongside other jurisdictions' law and the Chapter 15 balancing in *Jaffé v. Samsung*.

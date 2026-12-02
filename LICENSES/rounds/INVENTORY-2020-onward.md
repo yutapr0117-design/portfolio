@@ -119,6 +119,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-30 | 一次資料（OLRC の合衆国法典） | CMI の除去・偽情報・定義の区別（Work の表示省略からの過剰な結論を修正） | `2026-11-30-us-cmi-scope-snapshot.txt` |
 | 2026-11-30 | 一次資料（米国法典 OLRC） | VARA の放棄の署名書面と作品・用途の具体的特定（17 USC 106A(e)(1)） | `2026-11-30-us-vara-formality-scope-snapshot.txt` |
 | 2026-12-01 | EUR-Lex・European Commission | **観測（CRA 規則 2024/2847 の対象主体・保守・報告・適用時期。別の AI（ChatGPT）が公式本文の検索索引と欧州委員会の説明を読んだと書く逐語の片で、バイト単位の写しではない）** | `2026-12-01-eu-cra-support-and-reporting-snapshot.txt` |
+| 2026-11-30 | OLRC・現行法と法案報告 | **観測（米国法・優先）** §205(e) の非独占許諾と抵触譲渡の優先要件。短い逐語片と明示した要約（別の AI＝ChatGPT-legal-review が読んだ・我々は未読）。 | `2026-11-30-us-205-nonexclusive-priority-snapshot.txt` |
+| 2026-11-30 | 米国最高裁・米国法典OLRC | **観測（Tempnology の拒絶と否認の区別・11 USC 548(a)(1)。公式原典の短い逐語と明示した要約・別の AI＝legal-review が読んだ・我々は未読）** | `2026-11-30-us-tempnology-rejection-avoidance-snapshot.txt` |
 | 2026-11-29 | 判決（ドイツ連邦通常裁判所）の転載 | **観測（BGH I ZR 179/22 の Leitsatz と Rn. 22・37 の逐語の片・WebFetch・バイト単位の写しではない・Betriebs-Berater の転載）** | `2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt` |
 | 2026-11-29 | 英国 控訴院 | **観測（Collier v P & MJ Wright [2007] EWCA Civ 1329・Find Case Law の判決の頁を WebFetch で全文を 2 度に分けて読んだ逐語の片で、バイト単位の写しではない）** | `2026-11-29-uk-collier-v-wright-2007-ewca-civ-1329-consideration-snapshot.txt` |
 | 2026-11-29 | 独連邦司法省（gesetze-im-internet.de） | **観測（UrhG 42 条 3 項・撤回は支出を償ってから効く・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt` |
