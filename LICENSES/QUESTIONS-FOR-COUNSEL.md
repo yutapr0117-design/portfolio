@@ -194,6 +194,8 @@ general statement in paragraph 34(2). On our reading, formation is the smaller q
 express licence that calls itself irrevocable. Does an English court treat an express gratuitous licence to
 the public as irrevocable on its words, or, as with the presumed licence, as revocable unless an estoppel
 (which §2.5 invites) stops it?
+For Scotland, a separate question follows from the unilateral-promise route and the writing rules described in `jurisdictions.md` §7e and the LAW companion (added 2026-12-01). Can the relevant ACD covenant be constituted as such a promise to the public, and what facts would satisfy its addressee, intention and form requirements, including the course-of-business exception? The English consideration analysis above does not answer that question.
+
 (j) A conflicting transfer and the Dedication. Under [17 U.S.C. section 205(e)](https://www.copyright.gov/title17/92chap2.html), a nonexclusive licence has priority over a
 conflicting transfer of copyright ownership under that subsection if it is evidenced by a written instrument signed by
 the owner of the rights licensed or the owner's duly authorised agent, and was taken before the transfer was executed,
