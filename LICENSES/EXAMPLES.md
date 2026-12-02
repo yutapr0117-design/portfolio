@@ -143,6 +143,12 @@ Assume a court holds a particular promise unenforceable in its jurisdiction. Sec
 
 ACD-1.4: [§2.4](ACD-1.4.txt#L154) · [§15.2](ACD-1.4.txt#L609) · [§15.3](ACD-1.4.txt#L616).
 
+### Encoding the licence text as JSON
+
+A tool packages the English licence as an array of strings and labels the result as a re-encoding. Compare the decoded words with the frozen text and check that the label survives export. Section 16.4 distinguishes formatting changes from changed wording. An exporter that silently drops a negation cannot rely on the unchanged-words proviso. Section 16.6 identifies the document to which that distribution rule applies.
+
+ACD-1.4: [§16.4](ACD-1.4.txt#L669) · [§16.6](ACD-1.4.txt#L696).
+
 ## 3. Where the text stops
 
 ## 4. The text posted for discussion (ACD-1.0) and ACD-1.4
