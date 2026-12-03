@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-01
+last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
 
@@ -82,14 +82,14 @@ embedding / output にまで特許許諾を及ぼす。** 射程はこの発言�
 
 **条文から確定すること（読んで確かめた）**
 
-1. **費用を負うのは特許を持つ採用者と貢献者だけである**（2026-11-06 訂正: 貢献者を足した・§2.6・`gap-measurements.md` §1.136）。§8.5 が *"reach only patent claims the
-   Dedicator owns or controls"* と限っているので、**特許を持たない採用者は何も手放さない。**
+1. **費用を負うのは、特許請求項を所有または支配する採用者と、別段を述べずに寄与した貢献者だけである**（2026-11-06 訂正: 貢献者を足した・§2.6・`gap-measurements.md` §1.136）。§8.5 が *"reach only patent claims the
+   Dedicator owns or controls"* と限っているので、**特許請求項を所有も支配もしない採用者は何も手放さない。**
    uptake への影響は**採用者全体ではなく、特許保有者という部分集合**に限られる。
 2. **報復条項で緩和する道は、構造上ふさがっている。** §8.2 は報復条項の不在を
-   *"deliberate"* と明言する。**報復条項は条件であり、§10.1（条件の不在）と §4.3 に正面から反する。**
+   *"deliberate"* と明言する（1.0 の語。1.4 の §8.2 は、不在は方針でなく構造から従うと述べる）。**報復条項は条件であり、§10.1（条件の不在）と §4.3 に正面から反する。**
    ACD-1.0 の中核主張は「何も課さない」ことなので、**uptake のために条件を足すのは、
    主張そのものを捨てることになる。**
-3. **opt-out で緩和する道もふさがっている。** 留保・オプトアウトは §6.2 が
+3. **opt-out で緩和する道もふさがっている。** Dedicator 自身の留保・オプトアウトは §6.2 が
    *"makes no Reservation … and expressly declines to make one"* と否定した当のものである。
 4. **したがって残る調整は「射程を狭める」しかない。** ところが §8.4 は
    **gap 3 件のうちの 1 件そのもの**である（`ACD-1.1-CHANGELIST.md` §2.6 の測定で 583 語の §8）。
@@ -110,7 +110,7 @@ embedding / output にまで特許許諾を及ぼす。** 射程はこの発言�
 
 **2026-09-10 追記（外部の一次資料）**: `license-review` は 2026-09 に**終了トリガーの境界**を
 論じている（Fontana 氏「著作権に何か特別なものがあるのか、特許にあるのか」／Gay 氏「価格の存在と、
-その価格が自由と整合するかは別の問い」）。**§8.2 はどの種類の主張でも終了しないので、この論争に
+その価格が自由と整合するかは別の問い」）。**§8.2 の下では Dedicator はどの種類の主張を理由にしても許諾を終了させられないので、この論争に
 乗る面が無い**（`review-venue.md` §1.69）。**ただし「係争域の外」は有利にも不利にも読める** ——
 **争点を持たないことは、審査者が労力を割く理由も持たないことでありうる。**
 
@@ -172,7 +172,7 @@ embedding / output にまで特許許諾を及ぼす。** 射程はこの発言�
 |---|---|
 | per-file の `SPDX-License-Identifier` ヘッダ | **0 件**（#106 が記録した当のもの）|
 | `LICENSE` の宣言 | `SPDX-License-Identifier: ACD-1.0` —— **これは今日時点で解決しない式である**（SPDX 未登録の licence は `LicenseRef-` を要する）|
-| 適合形の開示 | **5 面以上に在る** —— `LICENSE` 本文 / `llms.txt` / `llms_well-known.txt` / `llms-full.txt` / `submission.md` の 2 箇所 / FAQ / **`errata.md` E1**（§16.1 が指示する通知の書き方そのものが非適合だと自分で記録している）|
+| 適合形の開示 | **5 面以上に在る** —— `LICENSE` 本文 / `llms.txt` / `llms_well-known.txt` / `llms-full.txt` / `submission.md` の 2 箇所 / FAQ / **`errata.md` E1**（1.0 の §16.1 が指示した通知の書き方そのものが非適合だったと自分で記録している —— 1.4 の §16.1 は LicenseRef を併記する）|
 | REUSE 適合 | **`REUSE.toml` も `.reuse/` も無い** |
 
 **やらないと決めたこと、と理由**
@@ -420,7 +420,7 @@ obvious faults that a legal professional would know to avoid."*
 **Perens 氏は承認済みの SIL Open Font License を deprecate 候補に挙げている**（2022-12-13）。
 
 **⚠ 逆側**: **ACD は構造上その害の側にある** ——§3 / §4 / §5 は法域ごとに効き方が変わることを前提に
-並置され、§3.3・§12.2・§15.2 は法域ごとの分岐そのものである。**「設計として引き受けている」ことは、
+並置され、§3.3・§12.1・§15.2 は法域ごとの分岐そのものである（§12.2 はどの法域についても与えられる）。**「設計として引き受けている」ことは、
 委員長の懸念に対する答えにならない。** 詳細は `ACD-1.0.review-labels.md` §1.98。
 
 ### 2026-09-19（同日・後半）—— 害を 2 つに割って測った。片方は数えられ、片方は B1 そのものだった
@@ -492,13 +492,13 @@ ACD-1.0 の中核はまさにその並置である（§2.4 / §4.4）。CC0 の�
 
 正しい残作業は分類 1（提示の変更）で、内容は 2 つ ——
 (a) **§11.3 は reach の限界**である（本文が明言している）。
-(b) **§12.5 は残す利益であり、残るのは §12.2 の法域だけ** ——§12.1 の放棄が働く法域では放棄されている＝**どのみち渡せなかった場所でだけ残る**。
+(b) **§12.5 は残す利益であり、残るのは §12.2 の法域だけ** ——§12.1 の放棄が働く法域では放棄されている＝**どのみち渡せなかった場所でだけ残る**（1.0 の §12.5 についての読み。1.4 の §12.5 は、§11.3 に当たる行いに §12.1 の放棄も §12.2 の約束・同意も及ばないとし、その利益は 3 つすべてを越えて残る）。
 
 そして **比較対象を初めて置いた（`comparison.md` §1.7・SPDX の機械可読テキストで確認）** ——**BSD-3-Clause の第 3 条は受領者に課された条件**で、**Apache-2.0 §6 は reach の限界**、**どちらも OSI 承認済み**。**我々が置いているのは、承認済みの最も強い形より弱い。**ただしこれは B4 を解決しない（適合はライセンスごとに判断される）。
 
 **2026-11-15 に足した —— 放棄が効くかで、決める側の 2 人が 2 年の間に逆を言った（`review-readings-3.md` §1.300）。** Bruce Perens 氏 1999-11-15 *"If you place on your work the notice "I place this work in the public domain", you abandon your copyright rights entirely."*、Lawrence Rosen 氏 2001-06-21（当時の事務局長）*"Nobody can "do away" with their copyright "by providing a notice that places the work in the public domain." Please don't perpetuate this myth."* と *"And suppose you later retract your abandonment? What's to prevent that?"*。§3＋§4 の並存はこの割れを前提にした形で、Rosen 氏の 3 つの問い（放棄は効くか・撤回できるか・実は許諾ではないか）には §3・§2.2・§4.4 が別々に答える。**逆側**: Rosen 氏は「普通のライセンスを使え」とも書いた —— 並存の形そのものを勧めたのではない。同じ日に Cowan 氏が「明示の放棄は他の財産権と同じようにできる」と返したが、当時は決める側ではない。 同じ型は 2015 年にも普通のものとして描かれた —— David Woolley 氏 2015-01-07 *"There is no such thing as a public domain licence. The documents are combinations of an attempt to abandon copyright, meaning you can't licence, and a, fallback, licence that attempts to give away as many rights as possible, even though you still own the copyright and moral rights."*（`review-readings-2.md` §1.243・portfolio-2f）。**逆側**: 同じ文は「放棄が効けば許諾するものが無い」という内側の緊張も指す（B5・E11 の問い）。ACD を「公有のライセンス」と紹介すると、この反論を呼ぶ。
 
-**2026-11-15 に足した —— 権利の無い部分を含む作品には「作品全体に許諾する」か「放棄して曖昧さを除く」か、と Perens 氏が書き、Cowan 氏は 1 つの統合された文書を求めた（NOSA 2.0・2018・`review-readings-2.md` §1.225・9b が反映）。** ACD は両方を 1 つの文書に持つ（§3 の放棄と §4 の許諾）。**逆側**: Perens 氏は「または」と書いた —— 一方で足りる、という読みもでき、両方を持つ ACD は余分と見られうる（B3）。Cowan 氏の「切り離しうる 2 つの並びでなく」が §2.4 の独立を指すかは、Cowan 氏は述べていない（NOSA の文脈）。**2026-11-16 に足した —— 公有化の分野の「標準の文書」の欠けと、Unlicense の審査の基準（`gap-measurements.md` §1.148・§1.152・古い節の反映）。** Richard Fontana 氏 2011-09-07（当時 Red Hat）*"So, perhaps, OSI's main business has been certifying particular legal documents, and there simply is no standard one in the sphere that's been considered (justifiably or not) "public domain"."* ACD は名と版を持つ固定した文書（§16.4）として審査を求めるが、それだけで現在の gap を埋めるとは言えない。**2026-12-01 訂正:** 2011 年の見立ては特定の文書を審査へ出すという発想の先例であり、CC0 にも言及し、後年には Unlicense の承認も在る。現在の必要性は B10 の既存手段との比較で示す（`gap-measurements.md` §1.148）。Unlicense の審査（2020）で Pamela Chestek 氏は *"I don't see how a court could misinterpret this document in any way that could be contrary to the OSD."* を基準とし、McCoy Smith 氏 2020-05-15 [*"I think everyone acknowledges that a pure public domain dedication without a backstop is problematic"*](rounds/2020-05-license-review-unlicense-moral-rights-backstop-observed.txt#L102)、Chestek 氏同日 *"The difference with the Unlicense is that it /also/ clearly states what rights are granted."* —— ACD の §4 と §4.4 は、その後ろ盾を本文で明示する。**逆側**: Fontana 氏の文は「審査することになる」という見立てで、承認するとは述べていない。Unlicense は legacy として、広い利用と法律家の一致を経て通った。同じ日の Simon Phipps 氏は、公有は国ごとに範囲と帰結が違うので open source に当たらないと OSI は助言してきた、と書いた。
+**2026-11-15 に足した —— 権利の無い部分を含む作品には「作品全体に許諾する」か「放棄して曖昧さを除く」か、と Perens 氏が書き、Cowan 氏は 1 つの統合された文書を求めた（NOSA 2.0・2018・`review-readings-2.md` §1.225・9b が反映）。** ACD は両方を 1 つの文書に持つ（§3 の放棄と §4 の許諾）。**逆側**: Perens 氏は「または」と書いた —— 一方で足りる、という読みもでき、両方を持つ ACD は余分と見られうる（B3）。Cowan 氏の「切り離しうる 2 つの並びでなく」が §2.4 の独立を指すかは、Cowan 氏は述べていない（NOSA の文脈）。**2026-11-16 に足した —— 公有化の分野の「標準の文書」の欠けと、Unlicense の審査の基準（`gap-measurements.md` §1.148・§1.152・古い節の反映）。** Richard Fontana 氏 2011-09-07（当時 Red Hat）*"So, perhaps, OSI's main business has been certifying particular legal documents, and there simply is no standard one in the sphere that's been considered (justifiably or not) "public domain"."* ACD は名と版を持つ固定した文書（§16.4）として審査を求めるが、それだけで現在の gap を埋めるとは言えない。**2026-12-01 訂正:** 2011 年の見立ては特定の文書を審査へ出すという発想の先例であり、CC0 にも言及し、後年には Unlicense の承認も在る。現在の必要性は B10 の既存手段との比較で示す（`gap-measurements.md` §1.148）。Unlicense の審査（2020）で Pamela Chestek 氏は *"I don't see how a court could misinterpret this document in any way that could be contrary to the OSD."* を基準とし、McCoy Smith 氏 2020-05-15 [*"I think everyone acknowledges that a pure public domain dedication without a backstop is problematic"*](rounds/2020-05-license-review-unlicense-moral-rights-backstop-observed.txt#L102)、Chestek 氏同日 *"The difference with the Unlicense is that it /also/ clearly states what rights are granted."* —— ACD は §4 で与える権利を本文で明示し、§4.4 はそれを §3 の後ろ盾でなく独立に立たせる。**逆側**: Fontana 氏の文は「審査することになる」という見立てで、承認するとは述べていない。Unlicense は legacy として、広い利用と法律家の一致を経て通った。同じ日の Simon Phipps 氏は、公有は国ごとに範囲と帰結が違うので open source に当たらないと OSI は助言してきた、と書いた。
 
 **2026-11-16 に足した —— 献呈＋許諾の形は「確か」と評された（`review-readings-2.md` §1.256・portfolio-2f・参加者の発言）。** Rick Moen 氏 2015-10-02 [*"CC0 is highly permissive and legally airtight because it includes well-drafted permissive licence that applies in any jurisdiction where its primary PD dedication clauses fail to have the intended legal effect."*](rounds/2015-10-license-discuss-bsd3-moen-cc0-airtight-observed.txt#L35-L38) **逆側**: その評は、許諾が献呈の *fallback* として働く CC0 の形に向いている。ACD の §4.4 は §4 を §3 の fallback でなく独立に立たせる（*"not as a fallback for it"*）ので、評がそのまま当たるかは分からない（法律家への問い 1）。同じ通で Moen 氏は Unlicense を *"suffers fatal drafting errors"* と評したが、Unlicense は 2020 年に承認された —— 参加者の評は承認の結果と一致しないことがある。
 ---
@@ -528,7 +528,7 @@ a photographic work, **an audiovisual work**, a graphic work, and a model work"*
 unrelated to software."*
 
 **なぜ「高」であって「最高」ではないか。** Mulan の定義には**ソフトウェアが 1 語も無い**のに対し、
-§1.2 は source code / object code から始まり、PREAMBLE の第 1 文は *"Software and the works that
+§1.2（1.0 の番号・1.4 では §1.3）は source code / object code から始まり、PREAMBLE の第 1 文は *"Software and the works that
 surround it"* で、適用先はソフトウェアのリポジトリである。**上の carve-out は ACD の形を
 そのまま述べている。**
 
