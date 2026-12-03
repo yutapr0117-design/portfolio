@@ -70,8 +70,9 @@ stays published and frozen.)
 - **Training a machine learning model on this work is expressly permitted**, for any
   purpose, whether or not commercial (ACD-1.4 §6.1).
 - **No text-and-data-mining reservation is made**, and the Dedicator expressly declines to
-  make one. No notice, marking, metadata, header, robots directive, or other signal
-  associated with this work is to be read as such a reservation (ACD-1.4 §6.2).
+  make one. So far as the Dedicator's rights are concerned, no notice, marking, metadata,
+  header, robots directive, or other signal associated with this work is to be read as
+  such a reservation (ACD-1.4 §6.2).
 - To the fullest extent the law permits, no enforceable claim arises against you, under the
   dedication or under any of the Dedicator's rights it covers, in respect of a model, parameter
   set, weight, embedding, output, or other data resulting from computational use of this work

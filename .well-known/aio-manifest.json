@@ -49,12 +49,12 @@
     {
       "path": "llms.txt",
       "role": "short AI routing context",
-      "sha256": "5c65492f5262fd2ef69510d65bf68a5fdb903dc64825952a0de434055668c25d"
+      "sha256": "84e43aaad0833e0664d41d39e87fd33bab9e21b1c5d1d0ac6d31852bd000f5d4"
     },
     {
       "path": "llms-full.txt",
       "role": "full AI context",
-      "sha256": "333a001ac0f00ddeae28ad587a6939e7b01a527ff5517e5733a3ddf07902e066"
+      "sha256": "dcad8def1d6593b3f8009ac4b2c60dfc068bf974eecd65b406e28875ca2aab34"
     },
     {
       "path": "AI2AI.md",
@@ -113,7 +113,7 @@
       "sha256": "8b919cc6aecfc80935161cc40c298eb0150cb24a8d021bd2d95716cf7677e3b9"
     }
   ],
-  "generated_at": "2026-11-30T22:31:48Z",
+  "generated_at": "2026-12-03T16:12:30Z",
   "manifest_version": "1.0",
   "observational_evidence": [
     {

@@ -174,7 +174,7 @@ Status        : 本 increment で新設。Check 52 が本ファイルの BUDGET-
 | `.github/scripts/_lib_dossier.py` | 950 | 975 | `advisory` | register (against) / errata / 仕分け表 / 件数の申告を読む helper。2026-12-01 の束ね（#5749・#5766・#5771・#5957・#6026 の 5 本が各自の self-test と doctest をこの file に足した）で 585 → 947 行になり、Check 454 の危険域（>800）へ入ったので登録した。**予算は BLOCKING (1,000) の手前の 975**: 次に鳴ったら予算を上げず、self-test 群（`*_selftest_errors` / `*_selftest`）を別 helper へ移す（本体の読取り関数と対照は drift の起き方が違う）。#6020 は同じ束ねで Check 460 (s) が #5775/#6019/#5488 と両立しなかったので外した。 |
 | `.github/scripts/_lib_draft_counts.py` | 820 | 850 | `advisory` | Check 468n / 468s / 460 (x) の本体（語数・束・費用・件数同期）。2026-12-01 の束ね（#5404・#5405・#5785・#5799・#5929・#5995）で 560 → 821 行になり Check 454 の危険域へ入ったので登録した。次に鳴ったら予算を上げず、`*_selftest*` を別 helper へ移す。 |
 | `index.html` | 1364 | — | `protected` | CSP / JSON-LD / AI meta / AIO anchor の中核。整理する場合は C6 の 3 不変条件 (真実性 / 全公開面での整合 / digest 再生成) を満たすこと |
-| `llms-full.txt` | 1071 | — | `protected` | AIO 正本（ground truth）。削らない |
+| `llms-full.txt` | 1072 | — | `protected` | AIO 正本（ground truth）。削らない |
 | `AI2AI.md` | 915 | — | `protected` | AIO 正本（canonical）。削らない |
 | `docs/session-records/AI2AI-archive.md` | 865 | — | `archive-growth-ok` | セッション証跡。削らない |
 | `ChatGPT2ChatGPT.md` | 970 | — | `archive-growth-ok` | AI 間対話証跡。削らない |

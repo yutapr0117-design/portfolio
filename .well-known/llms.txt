@@ -19,8 +19,9 @@ No rights in this work are reserved and no conditions are imposed in respect of 
 trademarks, other rights in names, and rights of privacy, publicity, personality, and data protection are not granted (ACD-1.4 §11).
 
 - **Training a machine learning model on this work is expressly permitted** (ACD-1.4 §6).
-- No text-and-data-mining reservation is made, and none is to be inferred from any
-  signal associated with this work (ACD-1.4 §6.2).
+- No text-and-data-mining reservation is made by the Dedicator, and, so far as the
+  Dedicator's rights are concerned, none is to be inferred from any signal associated
+  with this work (ACD-1.4 §6.2).
 - Attribution is welcome but is never required (ACD-1.4 §10.2).
 - **What ACD-1.4 does not cover:** `LICENSES/rounds/` holds other people's messages preserved verbatim. This repository holds no rights in them, so ACD-1.4 grants nothing there (§2.7); their own authors' rights apply. This is a statement of scope, not a condition on you (§10.1).
 - Nothing in this work is encumbered for you: there are no conditions to comply with.
