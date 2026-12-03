@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-precedents.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-01
+last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較はこちら) / LICENSES/PEER-REVIEW-WATCH.md (手続きの観測) / LICENSES/AS-OF.md (日付つきの外部事実)
 ---
 
@@ -854,9 +854,9 @@ Fontana 氏は 2019 年に経緯を語った（`rounds/2019-05-license-discuss-c
 
 ### 「dedication」という名前について
 
-Fogel 氏 2012-01-02（提出の前）: *"The fact that one is called a "license" and the other is called a "dedication" does not lessen their essential similarity: they are promises that certain monopoly powers will not be enforced.  Those sorts of promises are what the OSI evaluates and sometimes approves."*
+Fogel 氏 2012-01-02（提出の前・**理事**: 2012-03-07 の理事会の議事録（https://opensource.org/meeting-minutes/minutes20120307）の理事の一覧に Director として在り、同じ議事録の License Committee の項の報告者。2012-01 にも理事だった —— `review-readings-7.md` §1.506・2026-12-03 に採掘が確かめた）: *"The fact that one is called a "license" and the other is called a "dedication" does not lessen their essential similarity: they are promises that certain monopoly powers will not be enforced.  Those sorts of promises are what the OSI evaluates and sometimes approves."*
 続けて [*"We could decide, for other reasons, not to evaluate any PD dedications.  I just don't think we should decide that on the basis of nominalism."*](rounds/2012-01-to-04-license-review-cc0-cited-observed-1of2.txt#L147-L148)（Fogel 氏が取り上げたのは、文書が含む約束を審査できるかという問いだった。名称以外の理由で公有化文書を扱わない可能性は明示的に残している） と述べる。
-**B6（名称）と #112 への、決める側に近い発言である。**
+**B6（名称）と #112 への、決める側（当時の理事で License Committee の報告者）の発言である** —— 理事の個人の発言で、理事会や委員会の決定ではない。
 
 ### 同じ審査が、ACD の形へ向けた問い
 
