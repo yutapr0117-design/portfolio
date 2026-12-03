@@ -344,6 +344,12 @@ A recipient receives an illustration through two intermediaries. The public-disc
 
 Compare the public-discussion and candidate texts: [1.0 §12.2](ACD-1.0.txt#L453) · [1.4 §12.2](ACD-1.4.txt#L538).
 
+### A user reports an injury involving a licensed device
+
+A user alleges injury from a device running ACD software. The public-discussion limitation opens with a general applicable-law qualification. The candidate expressly names death, personal injury, wilful misconduct and gross negligence, qualifying each by whether applicable law permits exclusion. Identify the alleged harm and governing rule before describing the limitation. Naming an injury in the candidate does not itself establish fault, causation or liability.
+
+[ACD-1.0 §14.1](ACD-1.0.txt#L499) · [ACD-1.4 §14.1](ACD-1.4.txt#L585).
+
 ### Using the construction rule in a licence-name dispute
 
 A distributor cites the general rule favouring broad permissions to justify distributing a modified licence text under its original name. Compare the subject of the construction rule in both versions. The candidate expressly scopes the rule to the Work. Identify the permission actually in dispute and read the document-distribution rules in §16 separately.
