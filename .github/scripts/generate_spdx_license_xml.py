@@ -383,6 +383,12 @@ def frozen_output_problems(xml: str) -> list[str]:
 def main() -> int:
     global VERSION, SRC, OUT
     argv = sys.argv[1:]
+    # 自己検査の入口は引数の解析より前に置く (#5857 の厳しい解析が未知の引数として拒まないように・2026-12-03)
+    if argv == ["--identity-self-test"]:
+        import doctest
+        result = doctest.testmod()
+        print(f"identity self-test: {result.attempted - result.failed} passed / {result.failed} failed")
+        return int(bool(result.failed))
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--version", type=version_number, default="1.0", help="生成又は照合する版")
@@ -394,11 +400,6 @@ def main() -> int:
     VERSION = options.version
     SRC = ROOT / "LICENSES" / f"ACD-{VERSION}.txt"
     OUT = ROOT / "LICENSES" / f"ACD-{VERSION}.spdx.xml"
-    if "--identity-self-test" in sys.argv:
-        import doctest
-        result = doctest.testmod()
-        print(f"identity self-test: {result.attempted - result.failed} passed / {result.failed} failed")
-        return int(bool(result.failed))
     try:
         xml = build()
     except ValueError as error:

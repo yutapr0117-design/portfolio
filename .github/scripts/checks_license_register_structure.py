@@ -580,6 +580,10 @@ def _self_test_objection_progress():
         def fixture_read(path, *args, **kwargs):
             if path == target:
                 return text
+            # 覚えるのは repo の中の file だけ。Check の自己対照が書き直す一時の file を覚えると古い中身を読む
+            #   (2026-12-03: main の Check 472p の添付の自己対照がここで落ちた)
+            if root.resolve() not in Path(path).resolve().parents:
+                return read_text(path, *args, **kwargs)
             key = (path, args, tuple(sorted(kwargs.items())))
             if key not in read_cache:
                 read_cache[key] = read_text(path, *args, **kwargs)
