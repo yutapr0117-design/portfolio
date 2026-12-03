@@ -14,6 +14,8 @@ The facts are invented. These are examples of reading the text, not legal advice
 
 Section numbers are those of ACD-1.4 unless a case says otherwise. Comparisons with the unfinished 1.5 draft are not kept here.
 
+Examples of reading the fields of the machine-readable descriptor ([`ACD-1.4.machine.json`](ACD-1.4.machine.json)) are in [`EXAMPLES-DESCRIPTOR.json`](EXAMPLES-DESCRIPTOR.json).
+
 ## 1. Applying ACD in a release
 
 ### Applying ACD to one directory
