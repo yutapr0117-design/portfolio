@@ -54,7 +54,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        引用との組 62・外れ 0（ChatGPT の link の PR が 1 日 60 本ほど足していた）。統合の判断で ADVISORY。
        逆側: 引用の頭で見るので、省略（…）で始めた引用や、行をまたぐ引用の後半を指す link は外れと読む（いまの 62 に 0）。
 
-"""
+       **471m (ADVISORY)・2026-12-03**: 「ACD-1.N-CHANGELIST(-K).md の議題 M」と冊と議題を並べた名指しが、その議題の行
+       (`| 日付 | M.`) か「議題 M」を含む見出しを持つ冊を指すこと (`_lib_agenda_refs.py`)。合議の記録の冊が分かれるたびに古くなる。"""
 
 import re
 from _lib_markdown_fences import visible_fence_lines, fence_regressions
@@ -591,6 +592,19 @@ def run(ctx):
             f"Check 471l: 行への link {_links471l} 本の範囲が対象に在り、直前の引用との組 {_pairs471l} 本で引用がその行に在る",
             (f"Check 471l (ADVISORY): 行への link が外れている: {_bad471l[:5]}。link の行番号を写しの実際の行へ直すか、"
              "引用をその行の語に直す (写しは byte が動かないので、外れは書いた日の打ち間違い)"),
+            blocking=False,
+        )
+        # 471m (ADVISORY): 合議の記録の議題の名指しが、その議題の行か見出しを持つ冊を指す (docstring の 471m・2026-12-03)
+        import doctest as _dt471m
+        import _lib_agenda_refs as _ar471m
+        _n471m, _bad471m = _ar471m.agenda_ref_problems(ROOT)
+        if _dt471m.testmod(_ar471m, verbose=False).failed:
+            _bad471m.append("_lib_agenda_refs の doctest が失敗")
+        check(
+            not _bad471m,
+            f"Check 471m: 冊と議題を並べた名指し {_n471m} か所が、その議題の行か見出しを持つ冊を指す",
+            (f"Check 471m (ADVISORY): 名指した冊にその議題の行も見出しも無い: {_bad471m[:5]}。合議の記録の冊が分かれたら、"
+             "名指しを議題の行が在る冊へ直す (門で固定した GATE.md は門の読みの後に直す)"),
             blocking=False,
         )
     else:
