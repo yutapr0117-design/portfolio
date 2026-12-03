@@ -439,18 +439,18 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 
 **この節が establish しないこと。** 却下の理由は委員長の推薦の文に限り、理事会の決定文は読んでいない。ZENTAO がその後に別の形で出されたかは確かめていない。
 
-## 1.189 プライバシーの条件を利用に課すと退けられる —— Twente License（2019）（2026-11-12）
+## 1.189 プライバシー条件への OSD 6 の異議を提出者が受け入れた例 —— Twente License（2019）（2026-11-12）
 
 `rounds/2019-02-license-review-twente-license-observed.txt`（4 通・スレッドは全 19 通）。MIT に、派生物が利用者の同意なく個人の情報を集めないことなどの条件を足したライセンスが 2019-02-05 に出され、同日から OSD 6 に反するという返信が続き、提出者は却下を受け入れた。
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"The OSI board is the entity that issues rejection, but they listen to this group. Sorry, I concur this violates OSD #6."* | Bruce Perens 氏 2019-02-05 | 利用の目的や分野で条件を課すライセンスは OSD 6 に反する、という読み。ACD は利用に条件を課さない（§10.1） |
+| [*"The OSI board is the entity that issues rejection, but they listen to this group. Sorry, I concur this violates OSD #6."*](rounds/2019-02-license-review-twente-license-observed.txt#L21-L22) | Bruce Perens 氏 2019-02-05 | 利用の目的や分野で条件を課すライセンスは OSD 6 に反する、という読み。ACD は利用に条件を課さない（§10.1） |
 | 人権とプライバシーは *"as expressed in the text of a license, are matters of opinion, so a developer/distributor cannot know if they have violated the license or not, pending litigation."* | Josh Berkus 氏 2019-02-05 | 条件が意見の問題だと、利用者は守れているかを知れない、という具体的な理由。ACD の §11.3（虚偽の表示）と §11.4（プライバシー等の権利）は条件ではなく到達の限界として書かれ、*"it is not a condition upon You, and Section 10.1 is unaffected by it"* と明記する（1.4 草案）—— 有利な面 |
-| *"Open source MUST be allowed to do illegal things. It is not up to the copyright owners to perform law enforcement."* | Carlo Piana 氏 2019-02-06 | 法を守ることをライセンスの条件にするな、という立場。ACD は違法な利用を禁じる条を持たない。**逆側**: §11.3 は虚偽の表示を Dedication の外に置き、§5.2(d) はプライバシー等の不主張から虚偽の言明を除く —— 条件ではないと書いていても、読み手が「法の執行」に近いと読む余地は残る |
+| [*"Open source MUST be allowed to do illegal things. It is not up to the copyright owners to perform law enforcement."*](rounds/2019-02-license-review-twente-license-observed.txt#L89-L89) | Carlo Piana 氏 2019-02-06 | 法を守ることをライセンスの条件にするな、という立場。ACD は違法な利用を禁じる条を持たない。**逆側**: §11.3 は虚偽の表示を Dedication の外に置き、§5.2(d) はプライバシー等の不主張から虚偽の言明を除く —— 条件ではないと書いていても、読み手が「法の執行」に近いと読む余地は残る |
 | Twente は利用を規制しようとしていて、*"not just the copying and modification of the software."*（原文は *use* を強調） | Lukas Atkinson 氏 2019-02-06 | 著作権の外の「利用」を規制することへの異議。ACD は利用を規制しない。**逆側**: ACD は §5 で Dedicator 自身の行為（技術的手段・契約による条件の付加）を縛る —— 規制の向きが Dedicator で、利用者ではないことを提出の材料で言う必要がある |
 
-**読み。** Twente は「条件として課す」ことで退けられた。ACD はプライバシーと虚偽の表示を、許諾の範囲の限界として書き、利用者への条件ではないと明記している。この書き分けが、Twente と同じ読みを避ける理由である。
+**読み。** Twente では、利用者にプライバシー条件を課す点にリスト参加者が異議を唱え、提出者が受け入れた。理事会の採決はこのやり取りからは確認できない。ACD はプライバシーと虚偽の表示を、許諾の範囲の限界として書き、利用者への条件ではないと明記している。この書き分けが、Twente と同じ読みを避ける理由である。
 
 **この節が establish しないこと。** 個人の発言で、理事会の決定文ではない（提出者が却下を受け入れたので、理事会が判断したかは確かめていない）。ACD の書き分けが OSI の審査で同じように読まれるかは、この節は言わない。
 
