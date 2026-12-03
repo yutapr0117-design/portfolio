@@ -228,6 +228,12 @@ An archive includes a partner’s table carrying a mining reservation. The publi
 
 Compare the public-discussion and candidate texts: [1.0 §6.3](ACD-1.0.txt#L275) · [1.4 §6.3](ACD-1.4.txt#L348).
 
+### Indexing when another grant is disputed
+
+A publisher indexes a manual while the validity of a surrender is disputed. The public-discussion text points from computational use to Sections 3 through 5. The candidate expressly gives Section 6 independent footing and also points to Section 8. A reviewer can therefore examine permission for indexing while the surrender question remains open, then identify any patent claim and test it under Section 8.
+
+[ACD-1.0 §6.5](ACD-1.0.txt#L286) · [ACD-1.4 §6.5](ACD-1.4.txt#L366).
+
 ### An output incorporates licensed material
 
 A generated report incorporates a diagram supplied by someone other than the Dedicator. The 1.0 output clause describes an output as unencumbered by the Dedication or the Dedicator’s Covered Rights. The 1.4 clause frames the assurance in terms of enforceable claims and leaves subsistence undecided. Identify the claimant and right before using either formulation to assess reuse of the diagram.
