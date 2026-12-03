@@ -44,9 +44,9 @@ ACD-1.4: [§1.9](ACD-1.4.txt#L121) · [§2.6](ACD-1.4.txt#L168).
 
 ### Redistributing a proprietary extension
 
-A vendor ships an ACD library alongside an extension it wrote and offers a paid licence for the extension. Trace the original library, the vendor’s new code and the contract separately. Under §§4.5–4.6 the vendor can choose distribution terms, while the library’s original Dedicator has already granted rights to each recipient. Establish who owns the extension before inferring any right to reuse its code.
+A vendor ships an ACD library alongside an extension it wrote and offers a paid licence for the extension. Trace the original library, the vendor’s new code and the contract separately. Under §§4.5–4.6 the vendor can choose distribution terms, while the library’s original Dedicator has already granted rights to each recipient. Suppose the vendor also applies ACD to a connector it wrote for the extension. The last sentence of §4.5 refers back to §5 for material the vendor itself dedicated. A paid licence for the vendor’s remaining code therefore raises a different question from a fee the vendor demands for permission to use that connector.
 
-ACD-1.4: [§4.5](ACD-1.4.txt#L248) · [§4.6](ACD-1.4.txt#L257).
+ACD-1.4: [§4.5](ACD-1.4.txt#L248) · [§4.6](ACD-1.4.txt#L257) · [§5.2](ACD-1.4.txt#L280).
 
 ### A reservation made by another rightsholder
 
