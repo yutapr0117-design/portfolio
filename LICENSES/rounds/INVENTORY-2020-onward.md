@@ -12,6 +12,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 日付 | venue | 相手 / 向き | 中身 |
 |---|---|---|---|
 | 2026-03 / 2026-08 | `license-review` | **観測（本文を AI が書いたことは問題か —— AI-MIT の審査の 4 通と、承認が AI の著作権訴訟で引かれる懸念 —— OpenMDW の審査の 1 通）** | `2026-03-and-08-license-review-ai-drafting-and-endorsement-observed.txt` |
+| 2026-03 | `license-discuss` | **観測（2026-03 の `license-discuss` から 3 通・Python の新しい版の承認の手順）** | `2026-03-license-discuss-python-201-berkus-chestek-smith-observed.txt` |
 | 2026-03 | `license-review` | **観測（license-review 2026-03 の AI-MIT から 1 通・Chestek 氏・契約で採った法的地位の言明は採用者に確実さを与える）** | `2026-03-license-review-ai-mit-chestek-contractual-statement-of-status-observed.txt` |
 | 2026-03 | `license-review` | **観測（license-review 2026-03 の AI-MIT から 1 通・Chestek 氏・審査中は変えず取り下げて再提出・まとめてから）** | `2026-03-license-review-ai-mit-chestek-withdraw-and-resubmit-observed.txt` |
 | 2026-03 | `license-review` | **観測（license-review 2026-03 の AI-MIT から 1 通・Chestek 氏・返信が噛み合わないことを却下の理由に）** | `2026-03-license-review-ai-mit-chestek-not-responsive-observed.txt` |
@@ -46,6 +47,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-05〜12 | `license-review` | **観測（ModelGo の再提出の審査から、出力・AI の語彙・権利の列挙・3 通）** | `2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt` |
 | 2025-05 | `license-review` | **観測（Tiwaz License の審査から 1 通・Piana 氏 2025-05-28・自分で使わない新しいライセンスは知的な演習）** | `2025-05-license-review-tiwaz-piana-intellectual-exercise-observed.txt` |
 | 2023-11〜2024-01 | `license-review` | **観測（Blue Oak の審査から承認の告知まで・6 通）** | `2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` |
+| 2023-12 | `license-discuss` | **観測（2023-12 の `license-discuss` から 2 通・承認した本文と管理者の版の食い違い）** | `2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Smith 氏 2024-01-29・法律家のレビューは提出の要件）** | `2024-01-license-discuss-sadl-smith-legal-review-requirement-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Perens 氏 2024-01-29・法律家の作ったライセンス・献呈）** | `2024-01-license-discuss-sadl-perens-legal-professional-observed.txt` |
 | 2024-11 | `license-discuss` | **観測（学術医療機関が特許の許諾を狭める案・3 通）** | `2024-11-license-discuss-academic-medical-center-patents-observed.txt` |
@@ -170,6 +172,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-10-17 | Hugging Face hub-docs | **観測（ライセンスの識別子の一覧・文書の写し）** | `2026-10-17-huggingface-hub-docs-licenses-snapshot.txt` |
 | 2020-04 | `license-discuss` | **観測（Certifying MIT-0・3 通）** | `2020-04-license-discuss-certifying-mit0-observed.txt` |
 | 2025-03 | `license-review` | **観測（ModelGo の出力の通知の条項・4 通）** | `2025-03-license-review-modelgo-output-notice-observed.txt` |
+| 2025-04 | `license-review` | **観測（2025-04 の `license-review` から 1 通・legacy の承認は新しいライセンスより緩い・内部の利用への義務）** | `2025-04-license-review-wordnet-smith-legacy-less-stringent-observed.txt` |
 | 2025-03 | `license-review` | **観測（MGB 1.0 の 2 回目の出し直しから 1 通・Chestek 氏 2025-03-13・意図を言葉どおりに取る）** | `2025-03-license-review-mgb-chestek-take-you-at-your-word-observed.txt` |
 | 2022-07 | Fedora legal list / LWN / BleepingComputer / Fedora のデータ | **観測（CC0 をコードから外した判断と、いまのデータ）** | 最初の 1 通は取得できず、LWN と BleepingComputer の引用で置いた。`2022-07-fedora-legal-cc0-classification-observed.txt` |
 | 2022-12 | `license-discuss` | **観測（Perens 氏の 1 通・より良いライセンスを作るのは弁護士資格を持つ人の仕事）** | `2022-12-license-discuss-retro-disapprove-perens-bar-observed.txt` |
@@ -195,6 +198,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-02-04 | `license-review` | **観測（curl ライセンスの追加・review 側 7 通）** | **承認する側の投票が出た側。** 同上（`against.md` #220）|
 | 2026-03-10 | `license-discuss` | **観測（OSI が承認済みライセンスの URL を SPDX 識別子へ標準化・全 6 通）** | **§16.4 / E14 に両向きで当たる。** **有利**: Fontana 氏が GPL の `-only`/`-or-later` 分割を *"a complete debacle"*、Šuklje 氏が *"the GNU license naming debacle"* と呼ぶ ——**識別子が 1 つの固定テキストを指さなくなる害の、初めての外部の証人**。**不利**: Fontana 氏 *"one level of abstraction removed from its actual application"* / Phipps 氏 *"deployment options … do not reflect the licenses that OSI has actually approved"* ——**OSI 自身の模型は 1 識別子対多形態で、§16.4 は 1 対 1 を主張する。** しかも **11 時間で方針が 1 度変わっている**（`against.md` #210）|
 | 2026-05-04 | `license-review` | **観測（PHP ライセンスの自主的 retire・全 4 通）** | **承認が steward 自身の申し出で巻き戻された 1 例。** OSI が歓迎し Licensing Committee の委員が *"Kudos"* と応じ、**誰も「そういう手続きは無い」とは述べていない。** **`against.md` #146 の *"An approval cannot be undone"* を限定する**（#209）。**⚠ 有利な材料なので狭く** ——n=1・**提出者自身が手続きの不在を述べ、誰も答えていない**・retire は「承認されなかったこと」ではない・**steward が生きていることが要る（#10）** |
+| 2026-05 | `license-review` | **観測（2026-05 の `license-review` から 1 通・Smith 氏が版の違いと理由の説明を求めた）** | `2026-05-license-review-python-201-smith-explain-differences-observed.txt` |
 | 2026-08-28 | `license-review` | **観測（Luis Villa 氏 → Rob Landley 氏・volume の作法）** | **B14 の moderator 通知が引いたのと同じ CoC 条項が、その 12 日前に、AI とは無関係に、人間へ向けて引かれている。** *"concise and low-volume … The people we most need on this list are those whose time is very precious"*。**条項が在ることと、社会的に強制されていることは別で、後者の一次資料はこれが初めて**（`review-venue.md` §1.99・`against.md` #208）。**⚠ 同じ 1 通が volume を正当化する側にも働くが、それは*議論*の volume であって本文の語数（B3）ではない** |
 | 2026-08-28 | `license-review` | **観測（McCoy Smith 氏 → ModelGo steward）** | **ドシエが 4 文書で引きながら、原文を持っていなかった 1 通。** *"We work on a **two-month review cycle**"* と「時計は**最終**提出から動く」の出典であり、同時に資格表示 *"[on behalf of the Licensing Committee]"* の出典でもある。**2026-09-21 に原文で確認: 角括弧は本人の署名であって我々の挿入ではない**（clean）。**⚠ ただし送信元は法律事務所のアドレス** ——アドレスの慣習と自己表示が 1 通の中で逆を向いている（`review-rules.md` §1.103）|
 | 2026-08-26 | `license-discuss` | 送信 | ACD-1.0 の議論依頼（5,778 語）|
@@ -303,6 +307,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2024-09-10 | `license-review`（観測）| **Pamela Chestek 氏（委員長）の 1 通 → 観測保存** | *"legal mechanisms other than a license"*（`board-decisions.md` §2g）|
 | 2024-09-10 | `license-review`（観測）| **Pamela Chestek 氏（委員長）の 1 通 → 観測保存** | *"This area needs room to develop"*。1 本か複数かを OSI が決めないと述べる（`board-decisions.md` §2g）|
 | 2024-03 | `license-discuss` | **観測（Blue Oak についての Perens 氏の 1 通・法律家の新しい permissive も採用されず承認済みの数を増やしただけ）** | `2024-03-license-discuss-blue-oak-reinvention-observed.txt` |
+| 2024-07 | `license-review` | **観測（2024-07〜09 の `license-review` から 2 通・承認が今要るかの問いと、正式な提出）** | `2024-07-license-review-cddl-11-chestek-current-need-observed.txt` |
 | 2024-08 | `license-discuss` | **観測（Fontana 氏の 1 通・OSI は識別子ではなくライセンスを承認する）** | `2024-08-license-discuss-gplv2-spdx-fontana-observed.txt` |
 | 2024-03 | `license-discuss` | **観測（Ombredanne 氏の 1 通・本文の URL は古びた、本文は直さず SPDX の札を使え）** | `2024-03-license-discuss-ecl-stale-link-ombredanne-observed.txt` |
 | 2026-11-07 | 一次資料（OSI のサイト）| **記事 *Public Domain Is Not Open Source*（2017-07-28・署名 OSI Policy Team）→ スナップショット** | *"A solution would be"*、放棄できる法域では放棄し、できない法域のために許諾を与える形。CC0 が止まった理由は特許の議論だと述べ、結びは MIT を勧める（`board-decisions.md` §2f）|

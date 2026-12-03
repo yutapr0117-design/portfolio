@@ -1,0 +1,116 @@
+Source: OSI license-discuss public archive, 2019-March.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-03)
+Source-copy-mtimes-UTC: license-discuss-2019-March.txt=2026-10-24T12:26:59Z
+Messages: 2 selected from 9 subject-filter matches.
+Subject-filter: literal "The pro se license constructor"
+Selected-subjects: ["The pro se license constructor"]
+Senders: Pamela Chestek, Luis Villa
+Position: Not addressed to us. Observed. The messages are kept whole.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Tue Mar 19 13:29:31 2019
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Tue, 19 Mar 2019 09:29:31 -0400
+Subject: [License-discuss] The pro se license constructor
+In-Reply-To: <87lg1b8xrf.fsf@wjsullivan.net>
+References: <CAK2MWOsumM_=GnwmQvHwrK8osGjfoFbsnboG4QFQnGHqWfngzg@mail.gmail.com>
+ <27fe0fb268fc4196afcea60870c3913b@aplex02.dom1.jhuapl.edu>
+ <CAK2MWOs376OS3oFjoE6_=sT7KWS=TAKA1VrbsCYXfc49FAyXPA@mail.gmail.com>
+ <87lg1b8xrf.fsf@wjsullivan.net>
+Message-ID: <be7c9839-e808-7999-9741-f3f1685ce001@chesteklegal.com>
+
+
+On 3/18/2019 9:21 PM, John Sullivan wrote:
+> Bruce Perens <bruce at perens.com> writes:
+>
+>> 2. Use PEP. This appears to be an RFC-like process, and I am not yet clear
+>> how it avoids the complaint about the present process, which is that
+>> discussion of the proposal on a mailing list seems to be un-trackable or
+>> uncomfortable. Python mostly used the python-dev mailing list.
+> As one of the people who suggested something along these lines -- it
+> helps with tracking because a document is developed during the
+> conversation, and conversations can be expected to refer to the
+> document. Revisions of the document are posted periodically with a
+> standard subject line so that people who have not been able to track the
+> discussion threads can jump in, see where things stand, and still
+> contribute meaningfully.
+>
+> It doesn't help with the uncomfortable part.
+>
+> -john
+>
+Here's something to ponder - what if the license submitter was asked to
+maintain the PEP.
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+PO Box 2492
+Raleigh, NC 27602
+919-800-8033
+pamela at chesteklegal.com
+www.chesteklegal.com
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: signature.asc
+Type: application/pgp-signature
+Size: 488 bytes
+Desc: OpenPGP digital signature
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20190319/5dba8ba2/attachment.asc>
+
+From luis at lu.is  Tue Mar 19 23:25:09 2019
+From: luis at lu.is (Luis Villa)
+Date: Tue, 19 Mar 2019 16:25:09 -0700
+Subject: [License-discuss] The pro se license constructor
+In-Reply-To: <be7c9839-e808-7999-9741-f3f1685ce001@chesteklegal.com>
+References: <CAK2MWOsumM_=GnwmQvHwrK8osGjfoFbsnboG4QFQnGHqWfngzg@mail.gmail.com>
+ <27fe0fb268fc4196afcea60870c3913b@aplex02.dom1.jhuapl.edu>
+ <CAK2MWOs376OS3oFjoE6_=sT7KWS=TAKA1VrbsCYXfc49FAyXPA@mail.gmail.com>
+ <87lg1b8xrf.fsf@wjsullivan.net>
+ <be7c9839-e808-7999-9741-f3f1685ce001@chesteklegal.com>
+Message-ID: <CAFjZtRcZtUKnAeADmZMSzjHSZ_hV+g4eDgjdF19TUxhH8fyGpA@mail.gmail.com>
+
+On Tue, Mar 19, 2019 at 7:33 AM Pamela Chestek <pamela at chesteklegal.com>
+wrote:
+
+>
+> On 3/18/2019 9:21 PM, John Sullivan wrote:
+> > Bruce Perens <bruce at perens.com> writes:
+> >
+> >> 2. Use PEP. This appears to be an RFC-like process, and I am not yet
+> clear
+> >> how it avoids the complaint about the present process, which is that
+> >> discussion of the proposal on a mailing list seems to be un-trackable or
+> >> uncomfortable. Python mostly used the python-dev mailing list.
+> > As one of the people who suggested something along these lines -- it
+> > helps with tracking because a document is developed during the
+> > conversation, and conversations can be expected to refer to the
+> > document. Revisions of the document are posted periodically with a
+> > standard subject line so that people who have not been able to track the
+> > discussion threads can jump in, see where things stand, and still
+> > contribute meaningfully.
+> >
+> > It doesn't help with the uncomfortable part.
+> >
+> > -john
+> >
+> Here's something to ponder - what if the license submitter was asked to
+> maintain the PEP.
+>
+
+My main concern with this is that for some (many?) submitters it is hard to
+tell wheat from chaff. So their summaries of the ongoing discussion are not
+likely to be particularly useful (either in the moment or later). That's
+part of why I suggest a tool with wiki-ish participation, not just
+something maintained strictly by the submitter.
+
+But I suppose we could also just deal with pro se summaries the same way we
+deal with pro se licenses.
+
+Luis
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20190319/38e4a2f4/attachment.html>
+
