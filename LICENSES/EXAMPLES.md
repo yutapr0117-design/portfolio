@@ -260,6 +260,12 @@ A publisher extracts an entire catalogue containing independently licensed entri
 
 Compare the public-discussion and candidate texts: [1.0 §7.2](ACD-1.0.txt#L299) · [1.4 §7.2](ACD-1.4.txt#L380).
 
+### Following a translation checklist after a version change
+
+A distributor’s checklist points translators to §16.5 for the conditions on using the ACD name. That locator works for the public-discussion text. In the candidate, the translation proviso appears in §16.4 and §16.5 identifies the Steward. Update the locator and check the two visible statements in the distributed rendering: it identifies itself as a translation and says that English prevails. These checks concern distribution of the translation.
+
+[ACD-1.0 §16.5](ACD-1.0.txt#L582) · [ACD-1.4 §16.4](ACD-1.4.txt#L669).
+
 ### An unprotected fact beside a protected illustration
 
 A release combines a measurement and an illustration. Assume no exclusive right subsists in the measurement in the relevant jurisdiction. Version 1.4 expressly ties its existing-freedom statement to that right; its next sentence concerns a subsisting right the Dedication reaches. Specify the material and the right each time instead of treating the status of the measurement as a conclusion about the whole release.
