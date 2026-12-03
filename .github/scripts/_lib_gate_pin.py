@@ -116,6 +116,34 @@ def report_selftest_errors() -> list[str]:
     return errors
 
 
+def marker_selftest_errors() -> list[str]:
+    """区切りと印の数え方 (2026-12-03・PR 5206 の書き直し) を、一時の GATE.md で当てる (本物の門は読まない)。
+
+    区切りの閉じ忘れ・孤立した閉じ・入れ子は読めないとし、印・結果の marker が読めない形を含めて 2 つ在れば止める。"""
+    import sys
+    import tempfile
+    from unittest.mock import patch
+    errors = []
+    text = "<!-- GATE-TEXT -->\n" + "\n".join(MUST_SAY) + "\n<!-- /GATE-TEXT -->\n<!-- GATE-PROMPT -->\nPrompt.\n<!-- /GATE-PROMPT -->\n"
+    for label, extra, broken in (("組が 1 つ", "", False), ("閉じ忘れの開き", "<!-- GATE-TEXT -->\n", True),
+                                 ("孤立した閉じ", "<!-- /GATE-PROMPT -->\n", True)):
+        if (_block(text + extra, "GATE-TEXT") is None or _block(text + extra, "GATE-PROMPT") is None) != broken:
+            errors.append(f"区切り: {label}")
+    with tempfile.TemporaryDirectory(prefix="acd-gate-markers-") as directory:
+        root = Path(directory)
+        (root / "LICENSES").mkdir()
+        gate = root / "LICENSES" / "ACD-9.9-GATE.md"
+        for label, tail, want in (("印も結果も 1 つ", "<!-- GATE-PIN: pending -->\n<!-- GATE-RESULT: none -->\n", False),
+                                  ("読めない結果を足す", "<!-- GATE-PIN: pending -->\n<!-- GATE-RESULT: none -->\n<!-- GATE-RESULT: date=bad -->\n", True),
+                                  ("読めない印を足す", "<!-- GATE-PIN: pending -->\n<!-- GATE-PIN: version=9.9 -->\n<!-- GATE-RESULT: none -->\n", True)):
+            gate.write_text(text + tail, encoding="utf-8")
+            with patch.object(sys.modules[__name__], "ROOT", root):
+                got = any("marker" in problem for problem in (pin_problems("9.9") or []))
+            if got != want:
+                errors.append(f"印の数え方: {label}")
+    return errors
+
+
 def current(v: str, gate_text: str) -> dict[str, str]:
     """いまの 4 つの sha。"""
     draft = (ROOT / "LICENSES" / f"ACD-{v}-DRAFT.txt").read_text(encoding="utf-8")
