@@ -448,9 +448,9 @@ census の候補の外の未読の会話の 1 本（"License-review Digest, Vol 
 | :-- | :-- | :-- |
 | *"I have to agree with Eric here - it seems likely you will have to choose between OSI approval and the protections you seek for your interests through these terms. Please can you succinctly explain why having your license be approved by OSI is important to you?"* | Simon Phipps 氏 2020-12-11 | **期待（提出の動機）。** 審査者は提出者に、承認がなぜ大事かを直接尋ねることがある。`against.md` #161 は、提出の理由が審査の入力になりうるとした（Fontana 氏 2019 など）。ACD の提出でも同じ問いが来うるので、答えを先に持っておく |
 
-**読み。** 承認を求める理由は、審査者が明示に尋ねる問いである。ACD の場合、その答えは提出者（オーナー）の言葉で書かれる必要がある（B14）。
+**読み。** Phipps 氏は、ViraTrace の提出者が条項で守ろうとする利益と承認の両立を疑い、なぜ承認が重要なのかを本人に尋ねた。ACD でオーナー自身の動機を確認する理由は B14 にある。この通は他の提出の回答者を指定していない。
 
-**逆側。** Phipps 氏の問いは、利益を守る条項と OSI の承認が両立しない提出に向けたもので、条件を置かない ACD とは場面が違う。ただし ACD の提出は「AI の自走の実験」と結びついて読まれうるので（#161・§1.233）、問われる可能性はむしろ高い。
+**逆側。** Phipps 氏の問いは、利益を守る条項と OSI の承認が両立しない提出に向けたもので、条件を置かない ACD とは場面が違う。ただし ACD の提出は「AI の自走の実験」と結びついて読まれうるので（#161・§1.233）、その関係を問われた場合に説明できるようにしておく。この一例から ACD が問われる頻度は見積もれない。
 
 **この節が establish しないこと。** ACD の提出で何と答えるべきかは、この節では決めない（オーナーの言葉の線）。
 
