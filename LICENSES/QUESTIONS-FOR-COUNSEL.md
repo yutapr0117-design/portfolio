@@ -29,7 +29,7 @@ steward read ACD-1.0 in full before posting it. Neither has been reviewed by a l
 
 ## 1. Can a surrender and a licence of the same rights stand side by side? (§2.3, §3, §4, §4.4)
 
-**The clauses.** §3.1 surrenders all Covered Rights in the Work *"to the fullest extent permitted by the law of each jurisdiction"*, and places the Work in the public domain
+*(Reading aid, added 2026-12-03 from another AI's PR 6700.)* Read the independence rule in [§2.4](ACD-1.4.txt#L154-L158) together with the surrender in [§3.1](ACD-1.4.txt#L205-L208) and the separate licence in [§4.4](ACD-1.4.txt#L242-L246). Which of these mechanisms would remain available on the facts assumed? **The clauses.** §3.1 surrenders all Covered Rights in the Work *"to the fullest extent permitted by the law of each jurisdiction"*, and places the Work in the public domain
 *"in each jurisdiction that gives effect to such an act"*; §3.3 waives where the law does not permit a Covered Right to be surrendered
 but permits it to be waived. §4.1 licenses the same rights *"for any purpose whatsoever"*, and §4.4 says the licence
 *"is granted independently of Section 3, and not as a fallback for it: it is granted whether
@@ -342,7 +342,7 @@ that nobody has to accept, or must leave that open as well. An answer to (q) wou
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
-**The clauses.** In ACD-1.3, §8.1 licenses *"every patent claim owned or controlled by the Dedicator, now or
+*(Reading aid, added 2026-12-03 from another AI's PR 6701.)* For a concrete claim, identify the act covered by [§8.1](ACD-1.4.txt#L388-L395) or [§8.4](ACD-1.4.txt#L411-L425), the act-specific limit in [§8.3](ACD-1.4.txt#L407-L409), and who owns or controls the claim under [§8.5](ACD-1.4.txt#L427-L433). **The clauses.** In ACD-1.3, §8.1 licenses *"every patent claim owned or controlled by the Dedicator, now or
 in future"* infringed by making, using, selling or importing the Work or a derivative, *"where the
 infringement is caused by subject matter contained in the Work as made available"*. §8.4 licenses
 claims (in ACD-1.3) infringed by Computational Use or by making or using *"any model, parameter set, weight,
@@ -422,7 +422,7 @@ press, and if so, is a covenant by the Dedicator not to cause an affiliate to as
 
 ## 3. Are the moral-rights covenants enforceable where waiver is not? (§12.1 to §12.5)
 
-**The clauses.** §12.1: *"To the fullest extent permitted by the law of each jurisdiction, the Dedicator waives and agrees not to assert Moral Rights in the Work."* In ACD-1.3 §12.2 replaces the
+*(Reading aid, added 2026-12-03 from another AI's PR 6702.)* If a court declines to enforce the covenant or consent in [§12.2](ACD-1.4.txt#L538-L546), how would the specific severability provision in [§12.6](ACD-1.4.txt#L562-L564) interact with the general rule in [§15.2](ACD-1.4.txt#L609-L614)? **The clauses.** §12.1: *"To the fullest extent permitted by the law of each jurisdiction, the Dedicator waives and agrees not to assert Moral Rights in the Work."* In ACD-1.3 §12.2 replaces the
 waiver, where moral rights are inalienable, with a covenant not to exercise them against You. ACD-1.4
 adds, in a sentence of its own, the Dedicator's consent to the acts the rights would otherwise forbid ((e)
 below), and since trial T101 gives the covenant and the consent *"for every jurisdiction, whether or not
@@ -504,7 +504,7 @@ For a concrete answer, identify the particular right, the act at issue (a modifi
 
 ## 4. Does a contribution fall under the Dedication by default? (§2.6, §1.9)
 
-**The clause.** §2.6 states *"A Contribution is submitted under this Dedication, and the person making it
+*(Reading aid, added 2026-12-03 from another AI's PR 6703.)* Distinguish material sent for discussion under [§1.9](ACD-1.4.txt#L121-L128) from an intentional contribution submitted with a contrary statement under [§2.6](ACD-1.4.txt#L168-L182). What evidence would establish each case? **The clause.** §2.6 states *"A Contribution is submitted under this Dedication, and the person making it
 becomes a Dedicator as to that Contribution, unless they state otherwise at the time of
 submission."* A Contribution is a work of authorship *"intentionally"* submitted to the Dedicator or to a repository or forum, in either case offering the Work with a notice of this Dedication to the public or to those invited to contribute, for inclusion in the Work (§1.9).
 
@@ -554,7 +554,7 @@ or its rights pass to a successor.
 
 ## 5. How far does the covenant against "any claim or cause of action" reach? (§5.1, §5.2(d), §11)
 
-**The clause.** In ACD-1.3 §5.1 covenants not to assert *"any claim or cause of action, whether now
+*(Reading aid, added 2026-12-03 from another AI's PR 6704.)* Compare the exceptions in [§5.1](ACD-1.4.txt#L268-L278) with the particular acts listed in [§5.2](ACD-1.4.txt#L280-L295). Which provision would govern the specific claim counsel is analysing? **The clause.** In ACD-1.3 §5.1 covenants not to assert *"any claim or cause of action, whether now
 known or unknown, arising from or relating to a use of the Work that this Dedication permits"*.
 ACD-1.4 reads *"any claim or cause of action, whether now known or unknown, that treats as
 wrongful, or as without legal basis, a use of the Work that this Dedication permits or purports to
@@ -717,7 +717,7 @@ The third is settled in ACD-1.4 by T91 for the terms; for a measure such as the 
 
 ## 6. Do the text-and-data-mining declarations do anything? (§6.2, §6.3)
 
-**The clauses.** §6.2: the Dedicator *"makes no Reservation … and expressly declines to make
+*(Reading aid, added 2026-12-03 from another AI's PR 6705.)* For a reservation issued by a different rightsholder, apply the ownership limit in [§2.7](ACD-1.4.txt#L184-L188) to the withdrawal and disclaimer of reliance in [§6.3](ACD-1.4.txt#L348-L355). **The clauses.** §6.2: the Dedicator *"makes no Reservation … and expressly declines to make
 one"*, and no signal associated with the Work is to be read as a Reservation *"so far as the
 Covered Rights and patent claims of the Dedicator are concerned"*. §6.3: the Dedicator withdraws
 a Reservation made in respect of the Work *"to the fullest extent the Dedicator is able"*, and disclaims reliance on it; where the Reservation is another rightsholder's, *"the Dedicator has no power to withdraw it and Section 6.3 does not purport to give one; the disclaimer of reliance is given in every case"*. *(2026-11-29: matched to the ACD-1.4 text.)*
@@ -760,7 +760,7 @@ would say whether §6 is needed in Germany or only stated.
 
 ## 7. What follows from naming no governing law and no forum? (§15.3)
 
-**The clause.** In ACD-1.3: *"This Dedication specifies no governing law and no forum. It is intended to
+*(Reading aid, added 2026-12-03 from another AI's PR 6706.)* When evaluating a particular forum, read the omission of a choice-of-law clause in [§15.3](ACD-1.4.txt#L616-L616) together with the jurisdiction-specific remedy in [§15.2](ACD-1.4.txt#L609-L614). **The clause.** In ACD-1.3: *"This Dedication specifies no governing law and no forum. It is intended to
 operate under the law of each jurisdiction in which the Work is used, according to that law."* ACD-1.4
 (trial T92) keeps only the first sentence: *"This Dedication specifies no governing law and no
 forum."*
@@ -806,7 +806,7 @@ the Dedicator's law. It would also change whether the five clauses should say *"
 
 ## 8. Does the Dedication survive the Dedicator's insolvency? (§2.9)
 
-**The clause.** Nothing in the Dedication is, *"under its terms"*, conditioned on, suspended by, or revived by an
+*(Reading aid, added 2026-12-03 from another AI's PR 6707.)* Identify the rights transferred under [§2.8](ACD-1.4.txt#L190-L194) and the effect that [§2.9](ACD-1.4.txt#L196-L201) assigns to the proceeding under the instrument’s own terms before assessing any statutory override. **The clause.** Nothing in the Dedication is, *"under its terms"*, conditioned on, suspended by, or revived by an
 insolvency proceeding, and an insolvency officer is a transferee bound under §2.8. What the officer
 is bound to differs by version: in ACD-1.3, §2.8 binds Sections 3, 4, 6 and 8, so the covenants in
 §5 reach transferees only through §5.3's narrower list, and §7.2 and §2.5 are left out (errata E46,
@@ -876,7 +876,7 @@ statute gives the administrator the power (`jurisdictions.md` §3; the statutory
 
 ## 9. Does the limitation of liability reach a breach of the Dedicator's own covenants? (§14.1, §5, §8.6, §12.2)
 
-**The clauses.** §14.1, set in capitals to draw attention: except for liability for wilful misconduct, gross negligence, death or personal injury where applicable law does not permit it to be excluded, and *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW"*, the Dedicator *"IS NOT LIABLE TO YOU OR TO
+*(Reading aid, added 2026-12-03 from another AI's PR 6708.)* For the asserted breach, identify the conduct and covenant named in the final sentence of [§14.2](ACD-1.4.txt#L594-L599) before applying the general limitation in [§14.1](ACD-1.4.txt#L585-L592). **The clauses.** §14.1, set in capitals to draw attention: except for liability for wilful misconduct, gross negligence, death or personal injury where applicable law does not permit it to be excluded, and *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW"*, the Dedicator *"IS NOT LIABLE TO YOU OR TO
 ANY OTHER PERSON, ON ANY LEGAL THEORY, FOR ANY … LOSS OR DAMAGE ARISING OUT OF THIS DEDICATION OR
 THE USE OF THE WORK"*. §5.1 and
 §8.6 are promises by the Dedicator not to assert claims against You, and §12.2 a promise not to exercise Moral Rights against You with a consent; §5.3 lets You
@@ -961,7 +961,7 @@ the applicable UK liability rules (see "Question 9: the law side" in `QUESTIONS-
 
 ## 10. Does the name or the short identifier collide with a mark in use? (§16.4, B6)
 
-**The clause.** §16.4 ties each name and identifier in the family to one fixed text: a modified text may not be distributed under any name that contains *Autonomous Commons Dedication* or any identifier that contains *ACD-*
+*(Reading aid, added 2026-12-03 from another AI's PR 6709.)* Separate the naming rule for distributing a modified licence document in [§16.4](ACD-1.4.txt#L669-L689) from the scope of the trademark exclusion in [§11.1](ACD-1.4.txt#L499-L505) and the document-only rule in [§16.6](ACD-1.4.txt#L696-L698). **The clause.** §16.4 ties each name and identifier in the family to one fixed text: a modified text may not be distributed under any name that contains *Autonomous Commons Dedication* or any identifier that contains *ACD-*
 followed by a digit, regardless of case, except by the Steward (§16.5) for a new version. *(2026-11-29: matched to the ACD-1.4 text.)* The short form used everywhere, including in this repository's notices, is *ACD*.
 
 **Why we doubt it.** We checked that SPDX has no identifier beginning *ACD-* (B6), but not whether
