@@ -1,7 +1,7 @@
 ---
 file: LICENSES/MACHINE-SURFACES-AUDIT.md
 audience: register / 本文の担当セッション（一次読者・候補を拾う側）/ 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-03
 canonical-ref: LICENSES/FROZEN.md (凍結と POSTING-STATUS の単一ソース) / LICENSES/ACD-1.0.txt / LICENSES/ACD-1.1.txt / LICENSES/ACD-1.2.txt (照合したのは 2026-09-24 時点の 1.2 草案で、1.2 は 2026-10-17 にこの file として確定した) / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-1.0.against.md (候補の行き先)
 ---
 
@@ -67,6 +67,7 @@ AI の判断として記録する形にした（`ACD-1.0.against.md` #278）。*
 | `LICENSE`（適用宣言） | `ACD-1.0.txt` |
 | `REUSE.toml` | REUSE Specification 3.3 と `reuse` 6.2.0 の実測 |
 | `.well-known/aio-manifest.json` の `license` ブロック / `llms-full.txt` の Licensing 節 | `ACD-1.0.txt` / `FROZEN.md` / `ACD-OSI-BOTTLENECKS.md` の集計行 |
+| `EXAMPLES-DESCRIPTOR.json`（記述子の欄ごとの読みの例・別の AI の PR 6844〜6853 を PR 6856 でまとめた） | `ACD-1.4.machine.json` の欄の値と `clause` / `ACD-1.4.txt` の条（2026-12-03 に採掘が機械で照合: 値と条の番号は 10 / 10 一致・「支えられる読み / 支えられない推論」は条文どおり・PR 6847 の *"conditions of scope"* は §8.2 と食い違うので直した） |
 | **外縁**（リストに無いが、同じ「機械可読なライセンス宣言」の面）: `sitemap.xml` の `image:license` / WebP の XMP / MP3 の ID3 | `ACD-1.0.txt` / 同じ資産を記述する他の面 |
 
 **方法**: 各テキストを条単位に分解し、記述子の `clause` を 1 本ずつ、**指している条の本文を印字して**主題が一致するかを読んだ（存在するかだけなら Check 451a が既に見ている）。
