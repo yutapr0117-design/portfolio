@@ -1,0 +1,78 @@
+Source: OSI license-discuss public archive, 2026-December.txt
+Retrieved: 2026-12-03 (local copy of the public archive; read 2026-12-03)
+Messages: 1 of 4 in "Comments on Apertus LLM Acceptable Use Policy" (2026-12-02)
+Senders: Stefano Maffulli
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From stefano at maffulli.net  Wed Dec  2 16:26:49 2026
+From: stefano at maffulli.net (Stefano Maffulli)
+Date: Wed, 2 Dec 2026 17:26:49 +0100
+Subject: [License-discuss] Comments on Apertus LLM Acceptable Use Policy
+Message-ID: <e1fadc27-b590-48db-ab03-5b1a8d27a062@maffulli.net>
+
+hello folks,
+
+There aren't many powerful Open Source AI models out there. Apertus is 
+one of the few that I'd say respects the OSAID v1.0.
+
+A couple of days ago, in a meeting with AI researchers, I heard someone 
+claim that Apertus Acceptable Use Policy is restrictive, pushing the 
+model out of the already small pool.
+
+The Apertus AUP is below. I don't see issues that would make it 
+incompatible with the OSD.
+
+Does this policy contain anything contrarian to the open source principles?
+
+    Apertus LLM Acceptable Use Policy (AUP)
+    (v1.5 | July 14, 2026)
+
+    The Swiss National AI Institute (SNAI) is a partnership between the
+    two Swiss
+    Federal Institutes of Technology, ETH Zurich and EPFL.
+
+    You agree to indemnify, defend, and hold harmless ETH Zurich and
+    EPFL against
+    any third-party claims arising from or in connection with your use
+    of Apertus LLM.
+    Furthermore, to ensure that ETH Zurich and/or EPFL remain the
+    beneficiaries of the
+    indemnification obligation, you undertake upon any redistribution of
+    Apertus to: (a)
+    make available to your recipient of Apertus the AUP in force at the
+    time of the
+    redistribution; (b) condition the redistribution on the recipient
+    accepting the AUP by
+    an express act of assent; and (c) contractually require the
+    recipient to pass on the
+    obligations in (a)–(c) identically to any subsequent recipient upon
+    each of its own
+    redistributions (back-to-back).
+
+    The training data and the Apertus LLM may contain or generate
+    information that
+    directly or indirectly refers to an identifiable individual
+    (Personal Data). You process
+    Personal Data as independent controller in accordance with
+    applicable data
+    protection law. SNAI will regularly provide a file with hash values
+    for download which
+    you can apply as an output filter to your use of our Apertus LLM.
+    The file reflects
+    data protection deletion requests which have been addressed to SNAI
+    as the
+    developer of the Apertus LLM. It allows you to remove Personal Data
+    contained in
+    the model output. We strongly advise downloading and applying this
+    output filter
+    from SNAI every six months following the release of the model.
+
+thanks
+
+stef
+
+
+PS the Apertus license is the standard Apache SL v2.
+
+
