@@ -1,0 +1,10 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "statusAtFixing.legalReview",
+  "observedValue": false,
+  "asOf": "2026-11-23",
+  "scenario": "A dossier incorporates a legal opinion obtained after an earlier text was frozen.",
+  "supportedReading": "Attribute any later review to its date, reviewer and version; keep the frozen flag as a historical observation.",
+  "unsupportedInference": "A false flag at freezing proves that no later version has received legal review."
+}
