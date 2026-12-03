@@ -126,7 +126,9 @@ ACD-1.4: [§6.1](ACD-1.4.txt#L333) · [§11.4](ACD-1.4.txt#L519).
 
 A recipient already practising an ACD-licensed invention brings an unrelated patent claim against the Dedicator. Section 8.2 supplies no litigation-triggered termination of the licences granted by §§8.1 and 8.4. To assess any particular continued use, identify the claim and act within the original grant. Continued permission under ACD answers neither the merits of the lawsuit nor the scope of another patent holder’s rights.
 
-ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.2](ACD-1.4.txt#L397) · [§8.5](ACD-1.4.txt#L427).
+Now suppose the recipient joins litigation against a third party concerning the same invention. Section 8.2 also names participation in patent litigation against any other person. The change of defendant and the subject of the dispute therefore supply no ACD termination trigger. The separate question of which acts were licensed still turns on §§8.1 and 8.4.
+
+ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.2](ACD-1.4.txt#L397) · [§8.5](ACD-1.4.txt#L427) · [§8.4](ACD-1.4.txt#L411).
 
 ### Uncertain authorship in a generated module
 
