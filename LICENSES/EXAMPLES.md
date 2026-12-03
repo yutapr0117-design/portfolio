@@ -64,6 +64,8 @@ ACD-1.4: [§8.3](ACD-1.4.txt#L407) · [§8.4](ACD-1.4.txt#L411).
 
 A subsidiary publishes a library. Its parent owns a patent practised by the library. Compare two agreements: one authorises the subsidiary to grant the relevant licence without a payment or breach; the other requires payment to the parent for each grant. Section 8.5 makes the actual authority at the relevant time decisive. Verify the agreement and the particular claim before attributing the parent’s rights to the subsidiary.
 
+Even under the first agreement, identify the subject matter of the library as supplied. If infringement arises solely from a downstream engineer’s independently designed addition, authority over the parent’s claim answers the §8.5 question but leaves §8.1’s requirement that infringement be caused by subject matter in the supplied Work unsatisfied.
+
 ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.5](ACD-1.4.txt#L427).
 
 ### An upstream notice in a downstream fork
