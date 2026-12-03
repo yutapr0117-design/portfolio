@@ -338,6 +338,12 @@ After a business profits from permitted reuse, the Dedicator demands a share on 
 
 [ACD-1.0 §5.1](ACD-1.0.txt#L234) · [ACD-1.4 §5.1](ACD-1.4.txt#L268).
 
+### A patent administrator needs the owner’s approval
+
+An agreement authorises a patent administrator to collect royalties, while reserving new licensing decisions to the owner. The public-discussion text refers to claims owned or controlled by the Dedicator. The candidate defines control by the right, at the relevant time, to grant the licences without breaching an obligation or incurring a payment to another person. Check whether approval for this grant was actually given and on what terms. Collection authority alone leaves that question open.
+
+[ACD-1.0 §8.5](ACD-1.0.txt#L346) · [ACD-1.4 §8.5](ACD-1.4.txt#L427).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
