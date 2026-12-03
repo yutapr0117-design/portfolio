@@ -1,0 +1,31 @@
+Source: https://www.legislation.gov.uk/eudr/2019/790/pdfs/eudr_20190790_adopted_en.pdf
+Law: Directive (EU) 2019/790 (DSM Directive), English text as adopted (legislation.gov.uk PDF)
+Articles: Article 18, Article 20, Article 22, Article 23, Recitals (72) (74) (80) (82) (5 sections below; 10 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-03 14:18:05 UTC by portfolio-28, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 5189b0e3a68c9b50abdf312f53a49b4eeabab042ee4db60eb3bfc4e3225f610e (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 3.2, 4.1 (ACD-1.5 draft Sections 2.1, 2.2, 2.4)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Directive (EU) 2019/790 Article 18 (Principle of appropriate and proportionate remuneration) =====
+"1. Member States shall ensure that where authors and performers license or transfer their exclusive rights for the exploitation of their works or other subject matter, they are entitled to receive appropriate and proportionate remuneration."
+"2. In the implementation in national law of the principle set out in paragraph 1, Member States shall be free to use different mechanisms and take into account the principle of contractual freedom and a fair balance of rights and interests."
+===== Directive (EU) 2019/790 Article 20 (Contract adjustment mechanism) =====
+"1. Member States shall ensure that, in the absence of an applicable collective bargaining agreement providing for a mechanism comparable to that set out in this Article, authors and performers or their representatives are entitled to claim additional, appropriate and fair remuneration from the party with whom they entered into a contract for the exploitation of their rights, or from the successors in title of such party, when the remuneration originally agreed turns out to be disproportionately low compared to all the subsequent relevant revenues derived from the exploitation of the works or performances."
+(Note) Paragraph 2 (agreements concluded by collective management organisations) is not reproduced.
+===== Directive (EU) 2019/790 Article 22 (Right of revocation) =====
+"1. Member States shall ensure that where an author or a performer has licensed or transferred his or her rights in a work or other protected subject matter on an exclusive basis, the author or performer may revoke in whole or in part the licence or the transfer of rights where there is a lack of exploitation of that work or other protected subject matter."
+(Note) Paragraphs 2 to 5 are not reproduced.
+===== Directive (EU) 2019/790 Article 23 (Common provisions) =====
+"1. Member States shall ensure that any contractual provision that prevents compliance with Articles 19, 20 and 21 shall be unenforceable in relation to authors and performers."
+"2. Members States shall provide that Articles 18 to 22 of this Directive do not apply to authors of a computer program within the meaning of Article 2 of Directive 2009/24/EC."
+(Note) "Members States" is as printed in the Official Journal text.
+===== Directive (EU) 2019/790 Recitals (72) (74) (80) (82) =====
+"(72) Authors and performers tend to be in the weaker contractual position when they grant a licence or transfer their rights, including through their own companies, for the purposes of exploitation in return for remuneration, and those natural persons need the protection provided for by this Directive to be able to fully benefit from the rights harmonised under Union law. That need for protection does not arise where the contractual counterpart acts as an end user and does not exploit the work or performance itself, which could, for instance, be the case in some employment contracts."
+"(74) Authors and performers need information to assess the economic value of rights of theirs that are harmonised under Union law. This is especially the case where natural persons grant a licence or a transfer of rights for the purposes of exploitation in return for remuneration. That need does not arise where the exploitation has ceased, or where the author or performer has granted a licence to the general public without remuneration."
+"(80) When authors and performers license or transfer their rights, they expect their work or performance to be exploited. However, it could be the case that works or performances that have been licensed or transferred are not exploited at all. Where those rights have been transferred on an exclusive basis, authors and performers cannot turn to another partner to exploit their works or performances."
+"(82) Nothing in this Directive should be interpreted as preventing holders of exclusive rights under Union copyright law from authorising the use of their works or other subject matter for free, including through non-exclusive free licences for the benefit of any users."
+(Note) Recital (80) is reproduced up to its third sentence only. Taken from the "Original (As adopted by EU)" PDF that legislation.gov.uk publishes (eudr_20190790_adopted_en.pdf, sha256 e7ed1b47d41094f4…), extracted locally with .github/scripts/pdf_text.py and compared after NFKC normalisation and whitespace removal; the PDF's text layer splits many words with spaces (kerning), which are closed up here. Articles 19 and 21 are not reproduced.
