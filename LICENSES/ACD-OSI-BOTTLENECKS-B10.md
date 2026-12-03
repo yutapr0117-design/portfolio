@@ -23,7 +23,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 **establish しないこと**: **機械学習が許諾されていないこと** ——permissive ライセンスは
 「すべての利用」を許すことで暗黙に許している。**我々が擁護できる主張は「明示の有無」と
 「沈黙が未解決に残すもの」（留保機構・モデルと出力に及ぶ特許・そもそも著作権が生じるか）であり、
-それは §6.5 が述べていることそのものである。**
+それは §6.5 が述べる理由（沈黙は許否を推測に委ねる）を、この 3 つに当てたものである。**
 
 **第 2・第 3 の枝も同日に測った**: **92 / 149 が特許に言及する**が、`output` を含む 30 件のうち
 **主要 10 件では `output` が `patent` の 250 字以内に一度も現れない**（GPL 系の output の文 —— GPL-3.0 §2 の *"The output from running a covered work is covered by this License only if the output, given its content, constitutes a covered work."*、GPL-2.0 §0 の
@@ -57,13 +57,13 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 
 | 条 | 最近傍に対する**作用** |
 |---|---|
-| §6.1 学習の許諾 | **新しくない**（0BSD・BlueOak の包括許諾が既に覆う。§6.5 自身がそう述べる）|
-| §6.2 / §6.3 / §5.2(b) | **新しい** —— Dedicator 自身の留保の否認・依拠の放棄・付随条件を課さない約束。範囲は Dedicator 自身の行為に限られる |
+| §6.1 学習の許諾 | **新しくない**（0BSD・BlueOak の包括許諾が既に覆う。§6.5 自身も、§3〜§5・§8 が既に許すことの明示だと述べる）|
+| §6.2 / §6.3 / §5.2(b) | **新しい** —— Dedicator 自身の留保の否認・依拠の放棄・付随条件を課さない約束（商標・名と、合意した支払いを除く）。範囲は Dedicator 自身の行為に限られる |
 | §6.4 | MIT の notice 条件がモデルに及ぶかという不確実性を除く。0BSD に対しては明示だけ |
 | §7 データベース権 | **明示としては新しい。作用としては**、MIT / 0BSD の無限定の許可（著作権に限られていない）が及ぶ読みを**反証できない**（2026-11-04 訂正・下の「原典による立証」H2。旧文は「新しい —— 承認済みの許諾は copyright と patent に限られる」）|
 | §8.1 | BSD-2-Clause-Patent / UPL / BlueOak と作用は同じ。差は条件の有無だけ（#241 (2)）|
 | §8.4 | **明示としては新しい**（モデル・出力を名指す）。**請求項の範囲の差（§8.1 型の内容の限定を外した点）は立証できない** —— CERN-OHL-P の *"necessarily infringed by exercising rights under the Covered Source"* は、学習を権利の行使と読めば、1.1〜1.3 の §8.4 の *"only claims whose infringement depends upon the use of the Work"* とほぼ同じ形になる（ACD-1.4 は *"reaches a claim only where the feature that infringes it results, in whole or in part, from the content of the Work"* で、侵害する特徴の単位で限る。どちらも Work との因果で限る点は同じ・2026-11-24 に 1.4 の語へ当て直した）。**作用として立つのは「作品を超える対象への特許許諾 ∧ 条件も終了も無い」の組み合わせ**（2026-11-04 訂正・下の「原典による立証」G1）。費用は #16 |
-| §9 | 付与としての作用は無く、宣言（主張しない）にとどまる |
+| §9 | 付与としての作用は無く、宣言（主張しない）と、許諾がその問いに依らないという定め（§9.3）にとどまる |
 | §12 | 人格権への明文の対処は EUPL に先例（#241 (3)）。ACD の放棄・独立した誓約・同意という構造まで同一という意味ではない（2026-12-01・説明訂正）|
 
 **9 月 20 日以降にこの節が引いていなかった記録**（いずれも既に `against.md` に在り、ここでは指し先だけを置く）: #211（Fontana 氏「既存のライセンスで足りる」——gap 3）/ #233（CC0 スレッドの最強の反論）/ #241（承認済み 141 本の census が主張を 4 点狭めた —— **§8.4 について言えるのは「モデルを名指す承認済みは無い」まで**）/ #264（CAL-1.0）/ #269（**gap は存在理由であると同時に、果たしているかを測られる基準**・`[OPEN]`）/ #276（帰属ゼロ + 明示特許の組み合わせへの反対・(f) の vanity テストは我々には閉じられない）。
@@ -76,7 +76,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 #### 敵対仮説（「既存ライセンスでも実現できる」）と反証
 **比較対象の原文は SPDX `license-list-data` から取得した**（`generate_gap_census.py --fetch`・141/141・2026-11-04）。逐語の照合は 5a。
 
-**G1. §8.4 —— 計算的利用から生じたモデル・出力の製造・使用・販売・輸入に及ぶ、無条件・終了なしの特許許諾**
+**G1. §8.4 —— 計算的利用から生じたモデル・出力の製造・使用・販売・輸入に及ぶ、無条件で、Dedicator がこの献呈の下では終了できない特許許諾**
 
 | 敵対仮説 | 比較対象の条文（原文）| 反証 | 判定 |
 |---|---|---|---|
@@ -89,7 +89,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 
 **2026-11-15 に足した —— G1 の特許の面の出典: CC0 の審査で決める側が述べたこと（`review-readings.md` §1.164・`review-readings-2.md` §1.245・portfolio-2f）。** Richard Fontana 氏 2012-02-18 は、CC0 を今起草するなら *"those two words "or patent" might not be in the document, and something else might be there in its place"* と書き、Bruce Perens 氏 2012-02-17 は [*"Requiring an explicit patent grant in new licenses /might/ be over-reaching. Being sensitive about disclaimers of patent grants and their potential to harm developers is probably appropriate."*](rounds/2012-02-license-review-cc0-submission-patent-statements-observed.txt#L29-L32) と書いた。Russ Nelson 氏 2012-05-21 は Svoboda の審査で [*"It's only not OSI approved because it doesn't do what it can't do, and what people think it should do -- solve the problem of patents."*](rounds/2012-05-license-review-svoboda-nelson-cc0-length-observed.txt#L32-L33) と述べた。ACD の §8 は、CC0 の 4(a) が除外を置いた場所に明示の許諾を置く。**逆側**: (i) どれも個人の発言で、委員会が理由としたのは除外の文（4(a)）であって許諾の不在ではない（Chestek 氏 2023-08-10・`review-outcomes.md`・against-2）。(ii) Perens 氏は明示の許諾を要件にすることを「行き過ぎかもしれない」と書いた —— ACD の §8 が要件を満たすための条ではなく、除外をしない形の 1 つにすぎないことを示す。(iii) CC0 は Creative Commons が取り下げたので、特許の点を埋めれば承認されたかは分からない。
 
-**2026-11-16 に足した —— G1 の形を、CC0 の審査中に Perens 氏が提案していた（`gap-measurements.md` §1.150・古い節の反映）。** Bruce Perens 氏 2012-02-19（Fontana 氏と同意見だと述べて）[*"CC should be asked to add language to CC0: an explicit permission to make use of patent claims necessary to use the software in the form that was dedicated or licensed. This should apply to both public domain, and the fallback license."*](rounds/2012-02-license-review-cc0-patent-consultation-observed.txt#L16-L19) ACD の §8 は §3 と §4 のどちらにも依らずに立つ（§2.4・§8.6）ので、この形に当たる。**逆側**: 提案の範囲は「献呈された形のまま使うのに要る請求項」までで、§8.4 はそれを越える（#305）。Russ Nelson 氏は同じ日に、罠を仕掛ける者は特許を別の法人に持たせる、と書いた —— §8.5 は関連会社の特許に届かない（#310）。
+**2026-11-16 に足した —— G1 の形を、CC0 の審査中に Perens 氏が提案していた（`gap-measurements.md` §1.150・古い節の反映）。** Bruce Perens 氏 2012-02-19（Fontana 氏と同意見だと述べて）[*"CC should be asked to add language to CC0: an explicit permission to make use of patent claims necessary to use the software in the form that was dedicated or licensed. This should apply to both public domain, and the fallback license."*](rounds/2012-02-license-review-cc0-patent-consultation-observed.txt#L16-L19) ACD の §8 は §3 と §4 のどちらにも依らずに立つ（§2.4）ので、この形に当たる。**逆側**: 提案の範囲は「献呈された形のまま使うのに要る請求項」までで、§8.4 はそれを越える（#305）。Russ Nelson 氏は同じ日に、罠を仕掛ける者は特許を別の法人に持たせる、と書いた —— §8.5 は、Dedicator が所有も支配もしていない関連会社の特許に届かない（#310）。
 
 **G1 の結論: 少なくとも 1 件、立証できた —— 立つのは 2 つの性質の組み合わせとしてである。** **(i) 作品・寄与を超える対象への特許許諾**を持つのは、census の分類（`generate_gap_census.py`・SPDX `8791eda`・2026-10-28・取得 2026-11-04。2026-12-03 に SPDX `4103e93`・2026-11-25 で取り直して作り直しても、141 本の分類は 1 件も動かず S2 / S3 は同じ 7 本）で S2 / S3 の **7 本**（BlueOak-1.0.0 / CERN-OHL-P / S / W-2.0 / EUPL-1.1 / EUPL-1.2 / UPL-1.0）で、**7 本すべてが原文で明示された条件を持ち**（BlueOak *"You must ensure that everyone who gets a copy … also gets the text of this license"*・CERN-OHL-P *"provided that You: a) retain Notices"*・CERN-OHL-S / W *"provided that on Conveyance of any such Source, or any associated Product You treat …"*・EUPL *"must include a copy of such notices and a copy of the Licence with every copy"*・UPL *"This license is subject to the following condition"*）、**UPL 以外の 6 本は終了の定めも持つ**（BlueOak は Excuse の書面通知と是正措置の条件つき・上表 H1-a、CERN *"terminated by the Licensor for cause"* / *"shall terminate as of the date such process is initiated"*・EUPL *"will terminate automatically upon any breach"*）。**よって 141 本のうち、(i) と (ii) 条件も終了も無いこと を同時に持つものは 0 本で、ACD §8.4 + §8.2 は両方を持つ**（5a が全数で機械的に確認）。**再現と固定**: この 0 本は `python3 .github/scripts/generate_gap_census.py --fetch` のあと `python3 .github/scripts/measure_patent_reach.py` で、条件と終了の文の逐語つきで出し直せる（5a・PR 2407）。効果を運ぶ句（§8.4 の 2 句と §8.2）は Check 468u が草案の中で固定する（PR 2405）。**限界**: S1 の 58 本が本当にモデル・出力に届かないかは census の分類（人が読んだ判定）に依拠しており、裁判所の解釈ではない。**請求項の範囲そのものの差は立証できない**（1.1〜1.3 の §8.4 の *"only claims whose infringement depends upon the use of the Work"*、ACD-1.4 の *"reaches a claim only where the feature that infringes it results, in whole or in part, from the content of the Work"* と、CERN の限定は、どれも因果で限るほぼ同じ形）。**⚠ 費用（同じ重さで）**: この広さと無条件は #16（特許を持つ組織は受け入れにくい）と #276（帰属ゼロ + 特許許諾は「特許の放棄に等しい」）の当の原因で、**gap であると同時に採用を下げる理由**（B7）でもある。 **そして組み合わせで立つこと自体に反論が在る** —— Berkus 氏 *"It's not the goal of the OSI to have licenses for every possible combination of conditions"*（#276）。答えの範囲は `ACD-1.0.gap-measurements.md` §1.133「確立しないこと」6。 **同日後半の独立の再検証で 3 点動いた**（§1.133「独立の再検証」）: 母集団は OSI の頁だけに在る 8 本を足しても結論不変 / 既存ライセンスの組み合わせでは出ないが、別個の誓約では出る（gap は「不可能」ではなく「審査済みの 1 本に無い」）/ **§8.4 末文に 2 読みがあり、モデルの販売に届く範囲は解釈に依存する**。B15 との緊張は未解消で、条文比較・解釈・OSI 判断の 3 つに分けて置いた。
 
@@ -99,13 +99,13 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 |---|---|---|---|
 | H2: MIT / 0BSD の無限定の許可が及ぶ | MIT *"to deal in the Software without restriction"*・0BSD *"Permission to use, copy, modify, and/or distribute this software for any purpose"* —— どちらも許可を著作権に限っていない | 141 本に *sui generis* / *database right* の語は 0（census）。**だが MIT・0BSD の許可は著作権に限られていないので、データベース権に及ぶ読みは成り立つ** | **反証できない** —— **独自 gap の根拠から外す**。ACD §7 の効果は「明示による確実性」として扱う |
 
-**G3. §6.2 —— Dedicator 自身の機械可読な合図を Reservation と読まない**
+**G3. §6.2 —— 機械可読な合図を、置いた人を問わず、Dedicator の権利について Reservation と読まない**
 
 | 敵対仮説 | 反証 | 判定 |
 |---|---|---|
 | H3: どの許諾も、許諾が働く限り TDM の留保とは無関係なので足りる | その通り —— 留保（DSM 指令 4 条 3 項）が効くのは**例外**についてで、ライセンスの許可は別の経路である。§6.2 が効果を持つのは、**受領者がライセンスではなく例外に依って使う場面か、許諾が無効とされた場面**だけ | **一部だけ反証できる**（その場面では既存ライセンスに対応する文が無い・Kneschke v. LAION が「機械可読な留保」の帰属を問題にした）—— 独自 gap としては**限定つき** |
 
-**G4. §12 —— 人格権の放棄と、放棄できない法域での不行使の約束・承継人の拘束**
+**G4. §12 —— 人格権の放棄と、放棄が効くかを問わずどの法域についても与える不行使の約束と同意・承継人の拘束（法の許す限り）**
 
 | 敵対仮説 | 条文 | 反証 | 判定 |
 |---|---|---|---|
@@ -114,7 +114,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 **除外したもの**: §9（機械生成物）は付与ではなく宣言 / §3 + §4 の独立は Unlicense も献呈と許可を並べている —— どちらも「既存では達成できない法的効果」の根拠にしない。
 
 #### B15（主題適格）とのトレードオフ
-**G1 を強めても B15 は悪化しない、と判断する。** 理由: §8.4 の対象は**Work（ソフトウェア）の計算的利用と、その結果**で、モデルのパラメータそのものを許諾の対象に加えるものではない。Chestek 氏の境界 *"cross over into data … when tied to software"* の内側にある。 **⚠ 逆側**: (i) Fontana 氏は [*"the OSI contemplates that things other than OSI-approved licenses might be suitable for model parameters"*](rounds/2026-09-14-license-review-openmdw-thread-observed.txt#L150-L153) と述べており、§8.4 がモデルを名指すこと自体が「モデルについてのライセンス」と読まれる余地がある。
+**G1 を強めても B15 は悪化しない、と判断する。** 理由: §8.4 の対象は**Work の計算的利用と、その結果のモデル・パラメータ等についての行為への特許の許諾**で、パラメータそのものを Work に加えるものではない。Chestek 氏の境界 *"cross over into data … when tied to software"* の内側にある。 **⚠ 逆側**: (i) Fontana 氏は [*"the OSI contemplates that things other than OSI-approved licenses might be suitable for model parameters"*](rounds/2026-09-14-license-review-openmdw-thread-observed.txt#L150-L153) と述べており、§8.4 がモデルを名指すこと自体が「モデルについてのライセンス」と読まれる余地がある。
 
 (ii) [凍結版 §1.3](ACD-1.4.txt#L79-L82) の例示はコード、文書、データ等で、パラメータ・重み・設定の明記はない（1.4 の作業中に「機械学習モデルのパラメータ・重み・設定」を一度足し、B15 のために外して凍結 1.3 と同文に戻した —— `ACD-1.4-CHANGELIST.md` の §1.3 と §1.3（2 回目）の行。この段の旧い版は「1.4 で §1.3 に足した」と書いていたが、凍結本文に照らすと誤り）。一方、[§1.7](ACD-1.4.txt#L108-L114) の定義と [§8.4](ACD-1.4.txt#L411-L417) は、Work の計算的利用から生じたモデル、パラメータ集合、重みを名指すので、**この名指しは B15 を自分から出す側に働く**（25 が逆側として記録済み）。**G1 の根拠も、モデルを扱うことへの B15 の懸念も、この特許許諾の対象に即して検討する** —— B10 を立てるのに B15 を悪化させる変更は要らない。
 
@@ -137,7 +137,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 
 ### 2026-11-15 —— 新しい効果を主張するほど、審査は長く割れる（L0-R・2017）
 
-当時の委員の Josh Berkus 氏は、法律家が単独で出した新しいライセンスの審査で、提出者に [*"a license which does several things which no license previously approved by the OSI does. If you thought that reviewing such a license was going to be either fast or straightforwards, or that committee members would be unanimous in our evaluation of criteria or recommendations, then I'm sorry."*](rounds/2017-11-license-review-l0r-berkus-novel-not-fast-observed.txt#L30-L35) と書いた（`license-review` 2017-11-13・`review-readings-2.md` §1.229・portfolio-2f）。**L0-R の複数の新しい仕組みについて、短期の審査や全員一致を期待できないと Berkus 氏が述べた。ACD の審査期間や意見の分かれ方を測った記録ではないが、それでも gap を強く言うほど審査は長く割れうる** —— gap の主張は承認されるべき理由であると同時に、審査を長くする理由でもある。同じ審査で Bruce Perens 氏は [*"those who make use of the Open Source software and do not modify or redistribute it, there should be as close to *no legal load* as possible"*](rounds/2017-09-license-review-license-zero-reciprocal-observed-13of22.txt#L283-L290) と書いた（2017-10-24）。ACD は使う人に何も課さない（§10.1・§2.3）ので、新しさの側で時間がかかっても、決める側が掲げる価値の側では争点を作らない。
+当時の委員の Josh Berkus 氏は、法律家が単独で出した新しいライセンスの審査で、提出者に [*"a license which does several things which no license previously approved by the OSI does. If you thought that reviewing such a license was going to be either fast or straightforwards, or that committee members would be unanimous in our evaluation of criteria or recommendations, then I'm sorry."*](rounds/2017-11-license-review-l0r-berkus-novel-not-fast-observed.txt#L30-L35) と書いた（`license-review` 2017-11-13・`review-readings-2.md` §1.229・portfolio-2f）。**L0-R の複数の新しい仕組みについて、短期の審査や全員一致を期待できないと Berkus 氏が述べた。ACD の審査期間や意見の分かれ方を測った記録ではないが、それでも gap を強く言うほど審査は長く割れうる** —— gap の主張は承認されるべき理由であると同時に、審査を長くする理由でもある。同じ審査で Bruce Perens 氏は [*"those who make use of the Open Source software and do not modify or redistribute it, there should be as close to *no legal load* as possible"*](rounds/2017-09-license-review-license-zero-reciprocal-observed-13of22.txt#L283-L290) と書いた（2017-10-24）。ACD は使う人に何も課さない（§10.1 —— Dedicator として行うことは除く・§2.3）ので、新しさの側で時間がかかっても、決める側が掲げる価値の側では争点を作らない。
 
 同じ線の文は 2008 年にも在る —— IWL の審査で、Sleepycat を少し直せば再利用できるという提出者の説明に、当時の委員長 Russ Nelson 氏が 2008-05-29 に答えた [*"the community has come to realize that more Open Source licenses are not a good thing."*](rounds/2008-05-license-review-iwl-nelson-existing-license-observed.txt#L21-L35)（§1.238）。**逆側**: L0-R は使用を条件にする型で、Berkus 氏の文が割れを予告した中身（条件の新しさ）は ACD に無い。ACD の新しさは許諾と約束の範囲（§8.4・§5・§6）で、割れるとすれば H1-g（既存＋追加の許諾で足りるか）の側である。
 
