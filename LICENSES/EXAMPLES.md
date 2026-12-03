@@ -264,6 +264,12 @@ A recipient receives an illustration through two intermediaries. The public-disc
 
 Compare the public-discussion and candidate texts: [1.0 §12.2](ACD-1.0.txt#L453) · [1.4 §12.2](ACD-1.4.txt#L538).
 
+### An indirect recipient relies on the patent covenant
+
+A laboratory receives a tool through a reseller and seeks to rely on the original Dedicator’s patent covenant. The public-discussion beneficiary clause enumerates §§5.1 and 5.2. The candidate also names §8.6 and qualifies beneficiary reliance by the effect given to it in the jurisdiction. This gives the laboratory two separate questions to document: which covenant it invokes and whether the forum recognises reliance on that basis.
+
+[ACD-1.0 §5.3](ACD-1.0.txt#L253) · [ACD-1.4 §5.3](ACD-1.4.txt#L324).
+
 ### Using the construction rule in a licence-name dispute
 
 A distributor cites the general rule favouring broad permissions to justify distributing a modified licence text under its original name. Compare the subject of the construction rule in both versions. The candidate expressly scopes the rule to the Work. Identify the permission actually in dispute and read the document-distribution rules in §16 separately.
