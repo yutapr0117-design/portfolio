@@ -284,6 +284,12 @@ A recipient receives an illustration through two intermediaries. The public-disc
 
 Compare the public-discussion and candidate texts: [1.0 §12.2](ACD-1.0.txt#L453) · [1.4 §12.2](ACD-1.4.txt#L538).
 
+### A publisher combines separately released editions
+
+A publisher combines passages from an ACD first edition and a separately released supplement by the same author. The public-discussion scope clause expressly limits the moral-rights covenant to the Work. The candidate names both the covenant and the consent in that limit. Identify the edition from which each passage came and the notice covering it before relying on consent for edits to the combined volume.
+
+[ACD-1.0 §12.3](ACD-1.0.txt#L459) · [ACD-1.4 §12.3](ACD-1.4.txt#L548).
+
 ### Using the construction rule in a licence-name dispute
 
 A distributor cites the general rule favouring broad permissions to justify distributing a modified licence text under its original name. Compare the subject of the construction rule in both versions. The candidate expressly scopes the rule to the Work. Identify the permission actually in dispute and read the document-distribution rules in §16 separately.
