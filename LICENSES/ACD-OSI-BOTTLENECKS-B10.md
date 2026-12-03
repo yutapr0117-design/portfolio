@@ -129,7 +129,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 
 **この問いへの答えの形（書けること・書けないこと）**:
 - **書けない**: 「§8.4 の射程は追加の許諾では作れない」。追加の許諾にはどんな射程の特許許諾も書ける（portfolio-1c の最初の見立てを 30 が退けた・2026-11-15）。
-- **書ける (1) 先例**: BSD-2-Clause-Patent は「BSD-2＋明示の特許許諾」を 1 本の新しいライセンスとして出し、2017-04-05 に承認された（`gap-measurements.md` §1.137 の追記・against #235）。提出文は *"a simple permissive license that is compatible with the GNU General Public License (GPL), version 2, but which also has an express patent grant included"* で、スレッドに「BSD-2＋別の例外にせよ」という投稿は見つからない（2016-01 と 2017 の `license-review` の件名に BSD+Patent を持つ投稿を *addendum / rider / separate patent / patent pledge / instead of a new license / just use* で grep・引用行を除く・2026-11-15）。ただし承認の理由は GPLv2 との両立で、ACD の理由とは違う（#235）。
+- **書ける (1) 先例**: BSD-2-Clause-Patent は「BSD-2＋明示の特許許諾」を 1 本の新しいライセンスとして出し、2017-04-05 に承認された（`gap-measurements.md` §1.137 の追記・against #235）。提出文は [*"a simple permissive license that is compatible with the GNU General Public License (GPL), version 2, but which also has an express patent grant included"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-1of10.txt#L24-L26) で、スレッドに「BSD-2＋別の例外にせよ」という投稿は見つからない（2016-01 と 2017 の `license-review` の件名に BSD+Patent を持つ投稿を *addendum / rider / separate patent / patent pledge / instead of a new license / just use* で grep・引用行を除く・2026-11-15）。この引用が直接示すのは提出者が挙げた目的（GPLv2 互換と明示の特許許諾の両立）である。承認に至った経過は別に検討する（#235）。
 - **書ける (2) 識別子**: *"0BSD WITH <新しい例外>"* も、例外を SPDX の例外一覧に載せなければ走査器に読まれず、B11 の費用は消えない。例外の文そのものも審査されない法的な文で、B1 を小さな文へ移すだけである。
 - **書ける (3) 量**: ACD の残り（§3・§5・§12・§9・§2）は G2〜G4 と「除外したもの」で独自 gap の根拠にしていない部分で、それを含めて 1 本にするかは差の主張ではなく形の選択である、と認める。
 
