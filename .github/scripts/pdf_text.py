@@ -17,15 +17,25 @@ Td / TD / T* / ET は改行、TJ の中の -200 より大きく詰める数は�
 
 **限り (結果の読み方)**:
   - Differences の表は資源の名ごとに 1 つで、名が頁ごとに別のフォントを指す PDF では後の頁の対応で上書きする。GLYPHS に無い字形名は字化けに数える。
-  - font ごとの CMap を 1 つの表に合わせ、符号幅は最大のものを使う。同じ code に異なる Unicode が在るときは、合成できないので
-    本文を出さず exit 2 で止める。font ごとの解釈はしないので、符号幅が異なる font などはなお未対応。
+  - 既定は font ごとの CMap を 1 つの表に合わせ、符号幅は最大のものを使う。同じ code に異なる Unicode が在るときは、合成できないので
+    本文を出さず exit 2 で止める。そのときは `--per-font` で読む (下)。
     字化け 0 は完全な抽出の証明ではなく、写しは元の PDF と照らす。
+
+**`--per-font` (2026-12-03・採掘の依頼・機械層)**: 頁ごとに資源の名 (`/F1`) → font の obj → その font の ToUnicode / Differences で字を解く。
+  表を 1 つに合わせないので、同じ code に font ごとに別の字を当てる PDF でも止まらない (ベルギー下院の 55K2608007 ほか、手元の 26 本の
+  うち 8 本が既定では CMapConflict で止まり、--per-font では 8 本とも字化け 0)。読み方は PDF 32000-1 に従う —— 頁は catalog → /Pages
+  → /Kids の順、資源は /Parent から継ぐ、object stream (/ObjStm) の中の obj も開く、Form XObject の字は `Do` の位置に置く、
+  単純フォント (Type1・TrueType) の code は ToUnicode の鍵が 4 桁でも 1 byte、Type0 は鍵の幅 (採掘の手の版の学び: codespacerange が
+  1 byte を名乗り鍵が 2 byte の CMap が在る)。限り: xref を読まず file の順で後勝ち・Type3 の字形と段組みの読み順は直さない・
+  暗号化は読めない。非衝突の 18 本で既定の出力との差は数 byte (頁の区切りの改行)・字化けは減るか同じ。
+  既定の出力は、この取り込みの前後で手元の 26 本 × 2 モード (既定・--hex-only) が byte 単位で同じ。
   - 2 byte の字の表 (codespace が 16 進 4 桁) を持つ PDF の `(…)` の literal は、全部の 2 byte の code が字の表に在るときだけ
     字の表で読む (2026-12-01・EDPB の PDF で NUL が字の間に入った)。1 つでも無ければ従来どおり cp1252 で 1 byte ずつ読む。
   - 字の並びは content stream の順で、段組みや表の読み順は直さない。暗号化・画像だけの PDF は読めない (字化けの数を stderr に出す)。
   - 取り出した字はモデルを通していないが、バイト単位の写しでもない。add_law_snapshot.py の Form はそう書く (`--pdf-tool`)。
 
-使い方: python3 .github/scripts/pdf_text.py <file.pdf> [--hex-only] > out.txt   (stderr に「字の表 N・stream N・字化け N」)
+使い方: python3 .github/scripts/pdf_text.py <file.pdf> [--hex-only] [--per-font] > out.txt   (stderr に「字の表 N・stream N・字化け N」・
+  --per-font は頭に「頁 N・font N」)
 対照: python3 .github/scripts/pdf_text.py --self-test   (標準ライブラリの一時 PDF のみ・実際の法源は読み書きしない)
   courts.go.jp の判決は余白の行番号 (1・5・10 …) を欧文の `(…)` で持つので、既定の出力には行番号と段の印 (1)・(2) が混ざる。
   --hex-only は和文の `<…>` だけを読む (72 の版と同じ出力・段の印も落ちる)。逐語を照らすときは、行番号が文の間に入って一致を切らないよう
@@ -85,15 +95,20 @@ def streams(data: bytes) -> list[bytes]:
     本文に endstream の文字が現れても切らず、終端語の一部を次の stream と読まない。
     未対応の filter / 壊れた長さは飛ばす。PDF 全体の完全性はこの道具では証明しない。
     """
+    return [dec for _, _, dec in object_streams(data)]
+
+
+def object_streams(data: bytes) -> list[tuple[int, bytes, bytes]]:
+    """streams() と同じ境界で、(object 番号, dict の部分, 解いた stream) を file の順に返す (--per-font が番号で引くため)。"""
     out = []
     integers = {(int(n), int(g)): int(v) for n, g, v in re.findall(
         rb"\b(\d+)\s+(\d+)\s+obj\s+(\d+)\s+endobj\b", data)}
-    pattern = rb"\b\d+\s+\d+\s+obj\s*(<<(?:(?!\bendobj\b).)*?>>)\s*stream(?:\r\n|\r|\n)"
+    pattern = rb"\b(\d+)\s+\d+\s+obj\s*(<<(?:(?!\bendobj\b).)*?>>)\s*stream(?:\r\n|\r|\n)"
     end = 0
     for m in re.finditer(pattern, data, re.S):
         if m.start() < end:
             continue
-        dict_part = m.group(1)
+        dict_part = m.group(2)
         length = re.search(rb"/Length\s+(\d+)(?:\s+(\d+)\s+R)?(?=[\s/>])", dict_part)
         if length is None:
             continue
@@ -109,7 +124,7 @@ def streams(data: bytes) -> list[bytes]:
         end = b + tail.end()
         dec = _decode_stream(dict_part, data[a:b])
         if dec is not None:
-            out.append(dec)
+            out.append((int(m.group(1)), dict_part, dec))
     return out
 
 
@@ -191,31 +206,35 @@ def font_differences(data: bytes) -> dict[bytes, dict[int, str]]:
     """フォントの資源の名 (/F1 …) → Differences の表 (code → 字)。資源の dict (`/Font << /F1 27 0 R … >>`) → フォントの obj の
     `/Encoding` (参照か inline) → Differences。限り: 資源の名が頁ごとに別のフォントを指す PDF では、後の頁の対応で上書きする。"""
     objs = {int(m.group(1)): m.group(2) for m in re.finditer(rb"(\d+) 0 obj(.*?)endobj", data, re.S)}
-
-    def diff_of(enc: bytes) -> dict[int, str] | None:
-        mr = re.match(rb"\s*(\d+) 0 R", enc)
-        if mr:
-            enc = objs.get(int(mr.group(1)), b"")
-        md = re.search(rb"/Differences\s*\[(.*?)\]", enc, re.S)
-        if not md:
-            return None
-        table, code = {}, 0
-        for tok in re.findall(rb"\d+|/[^\s/\[\]<>()]+", md.group(1)):
-            if tok[:1] == b"/":
-                table[code] = glyph_char(tok[1:].decode("latin-1"))
-                code += 1
-            else:
-                code = int(tok)
-        return table
     out: dict[bytes, dict[int, str]] = {}
     for mf in re.finditer(rb"/Font\s*<<(.*?)>>", data, re.S):
         for name, num in re.findall(rb"/(\S+?)\s+(\d+) 0 R", mf.group(1)):
-            fo = objs.get(int(num), b"")
-            me = re.search(rb"/Encoding\s*(\d+ 0 R|<<.*?>>)", fo, re.S)
-            t = diff_of(me.group(1)) if me else None
+            t = _font_differences_of(objs.get(int(num), b""), objs)
             if t:
                 out[name] = t
     return out
+
+
+def _font_differences_of(font: bytes, objs: dict[int, bytes]) -> dict[int, str] | None:
+    """フォントの obj の `/Encoding` (参照か inline) の Differences の表 (code → 字)。無ければ None。"""
+    me = re.search(rb"/Encoding\s*(\d+ 0 R|<<.*?>>)", font, re.S)
+    if not me:
+        return None
+    enc = me.group(1)
+    mr = re.match(rb"\s*(\d+) 0 R", enc)
+    if mr:
+        enc = objs.get(int(mr.group(1)), b"")
+    md = re.search(rb"/Differences\s*\[(.*?)\]", enc, re.S)
+    if not md:
+        return None
+    table, code = {}, 0
+    for tok in re.findall(rb"\d+|/[^\s/\[\]<>()]+", md.group(1)):
+        if tok[:1] == b"/":
+            table[code] = glyph_char(tok[1:].decode("latin-1"))
+            code += 1
+        else:
+            code = int(tok)
+    return table
 
 
 def to_unicode(sts: list[bytes]) -> dict[int, str]:
@@ -225,7 +244,7 @@ def to_unicode(sts: list[bytes]) -> dict[int, str]:
     def put(code: int, value: str) -> None:
         if code in cmap and cmap[code] != value:
             raise CMapConflict(f"ToUnicode の code 0x{code:X} に異なる Unicode {cmap[code]!r} / {value!r} がある。"
-                               "font を区別する抽出器を使い、元の PDF と照らす")
+                               "--per-font (font ごとの表で読む) を使い、元の PDF と照らす")
         cmap[code] = value
 
     def u(h: bytes) -> str:
@@ -386,57 +405,295 @@ def _content_tokens(s: bytes):
             yield "word", value
 
 
+class _MergedFonts:
+    """既定の読み方: 全 font の ToUnicode を 1 つの表に合わせ、Tf では Differences の表だけを切り替える。"""
+
+    def __init__(self, cmap: dict[int, str], width: int, diffs: dict[bytes, dict[int, str]]):
+        self.cmap, self.width, self.diffs, self.table = cmap, width, diffs, None
+
+    def select(self, name: bytes | None) -> None:
+        self.table = self.diffs.get(name) if name is not None else None
+
+    def hex(self, h: str) -> list[str]:
+        return [self.cmap.get(int(h[i:i + self.width], 16), REPL) for i in range(0, len(h) - self.width + 1, self.width)]
+
+    def literal(self, sv: bytes) -> str:
+        wide = _two_byte_literal(_unescape(sv), self.cmap) if self.table is None and self.width == 4 and self.cmap else None
+        return wide if wide is not None else _literal(sv, self.table)
+
+    def draw(self, name: bytes) -> str:
+        return ""   # Form XObject の stream は streams() が全部を順に読むので、Do では足さない
+
+
+def _show_text(s: bytes, hex_only: bool, fonts) -> str:
+    """content stream の Tj / TJ の字を、fonts (select / hex / literal / draw を持つ) で解いて並べる。"""
+    txt: list[str] = []
+    operands, arrays = [], []
+    for kind, value in _content_tokens(s):
+        if kind == "word" and value == b"[":
+            arrays.append([])
+            continue
+        if kind == "word" and value == b"]":
+            if not arrays:
+                continue
+            kind, value = "array", arrays.pop()
+        elif kind == "word" and re.fullmatch(rb"[+-]?(?:\d+(?:\.\d*)?|\.\d+)", value):
+            kind = "number"
+        if kind != "word":
+            (arrays[-1] if arrays else operands).append((kind, value))
+            continue
+        if value == b"Tf" and len(operands) >= 2 and operands[-2][0] == "name":
+            fonts.select(operands[-2][1])
+        elif value in (b"T*", b"Td", b"TD", b"ET"):
+            txt.append(" " if value == b"Td" else "\n")
+        elif value == b"Do" and operands and operands[-1][0] == "name":
+            txt.append(fonts.draw(operands[-1][1]))
+        segs = []
+        if value == b"Tj" and operands and operands[-1][0] in ("literal", "hex"):
+            segs = [operands[-1]]
+        elif value == b"TJ" and operands and operands[-1][0] == "array":
+            segs = operands[-1][1]
+        for sk, sv in segs:
+            if sk == "literal":
+                if not hex_only:
+                    txt.append(fonts.literal(sv))
+            elif sk == "hex":
+                h = sv.decode()
+                if len(h) % 2:
+                    h += "0"  # PDF §3.2.3: 最後の半 byte だけを0で補う。
+                txt.extend(fonts.hex(h))
+            elif sk == "number" and float(sv) < -200:
+                txt.append(" ")
+        operands.clear()
+    return "".join(txt)
+
+
 def text(data: bytes, hex_only: bool = False) -> tuple[str, dict[str, int]]:
     sts = streams(data)
     cmap = to_unicode(sts)
     diffs = font_differences(data)
     width = code_width(sts)   # 2 byte のコードは、値が 0x00FF 以下でも 16 進 4 桁。
+    fonts = _MergedFonts(cmap, width, diffs)
     out = []
     for s in sts:
         if b"TJ" not in s and b"Tj" not in s:
             continue
-        txt: list[str] = []
-        table = None   # いまの Tf のフォントの Differences の表 (無ければ cp1252)
-        operands, arrays = [], []
-        for kind, value in _content_tokens(s):
-            if kind == "word" and value == b"[":
-                arrays.append([])
-                continue
-            if kind == "word" and value == b"]":
-                if not arrays:
-                    continue
-                kind, value = "array", arrays.pop()
-            elif kind == "word" and re.fullmatch(rb"[+-]?(?:\d+(?:\.\d*)?|\.\d+)", value):
-                kind = "number"
-            if kind != "word":
-                (arrays[-1] if arrays else operands).append((kind, value))
-                continue
-            if value == b"Tf" and len(operands) >= 2 and operands[-2][0] == "name":
-                table = diffs.get(operands[-2][1])
-            elif value in (b"T*", b"Td", b"TD", b"ET"):
-                txt.append(" " if value == b"Td" else "\n")
-            segs = []
-            if value == b"Tj" and operands and operands[-1][0] in ("literal", "hex"):
-                segs = [operands[-1]]
-            elif value == b"TJ" and operands and operands[-1][0] == "array":
-                segs = operands[-1][1]
-            for sk, sv in segs:
-                if sk == "literal":
-                    if not hex_only:
-                        wide = _two_byte_literal(_unescape(sv), cmap) if table is None and width == 4 and cmap else None
-                        txt.append(wide if wide is not None else _literal(sv, table))
-                elif sk == "hex":
-                    h = sv.decode()
-                    if len(h) % 2:
-                        h += "0"  # PDF §3.2.3: 最後の半 byte だけを0で補う。
-                    for i in range(0, len(h) - width + 1, width):
-                        txt.append(cmap.get(int(h[i:i + width], 16), REPL))
-                elif sk == "number" and float(sv) < -200:
-                    txt.append(" ")
-            operands.clear()
-        out.append("".join(txt))
+        fonts.select(None)   # stream ごとに Differences の表を外して始める (cp1252)
+        out.append(_show_text(s, hex_only, fonts))
     body = "\n".join(out)
     return body, {"cmap": len(cmap), "streams": len(sts), "repl": body.count(REPL), "diffs": len(diffs)}
+
+
+# ── --per-font (2026-12-03・採掘の依頼): 頁の資源の名 → font の obj → その font の ToUnicode で字を解く ──
+#   同じ code に font ごとに別の字を当てる PDF (ベルギー下院の 55K2608007・EU 指令の PDF 1.2 ほか、手元の 26 本のうち 8 本) は、
+#   既定の読み方 (表を 1 つに合わせる) では CMapConflict で止まる。採掘の手の版 (acd-compact/tools/pdf_perfont_7ffc.py) を取り込んだ。
+
+def pdf_objects(data: bytes) -> tuple[dict[int, bytes], dict[int, bytes]]:
+    """(object 番号 → dict の部分, object 番号 → 解いた stream)。object stream (/Type /ObjStm) の中の object も開く。
+
+    限り: xref を読まず file の順で後勝ち (増分更新の古い版は新しい版に上書きされる)。ObjStm の中の object は、同じ番号が
+    file の地に在ればそちらを採る。"""
+    dicts: dict[int, bytes] = {}
+    for m in re.finditer(rb"\b(\d+)\s+\d+\s+obj\b(.*?)\bendobj\b", data, re.S):
+        body = m.group(2)
+        cut = re.search(rb"\bstream(?:\r\n|\r|\n)", body)
+        dicts[int(m.group(1))] = body[:cut.start()] if cut else body
+    decoded: dict[int, bytes] = {}
+    for num, dict_part, dec in object_streams(data):
+        decoded[num] = dec
+        if re.search(rb"/Type\s*/ObjStm\b", dict_part):
+            first = re.search(rb"/First\s+(\d+)", dict_part)
+            count = re.search(rb"/N\s+(\d+)", dict_part)
+            if not first or not count:
+                continue
+            head = [int(x) for x in re.findall(rb"\d+", dec[:int(first.group(1))])][:2 * int(count.group(1))]
+            pairs = list(zip(head[::2], head[1::2]))
+            for i, (obj, off) in enumerate(pairs):
+                a = int(first.group(1)) + off
+                b = int(first.group(1)) + pairs[i + 1][1] if i + 1 < len(pairs) else len(dec)
+                dicts.setdefault(obj, dec[a:b])
+    return dicts, decoded
+
+
+def _entry(d: bytes, key: bytes) -> bytes | None:
+    r"""dict の `/key` の値 (参照 `N G R`・`<< … >>` の入れ子・`[ … ]`・名前や数の 1 語)。
+
+    >>> _entry(b'<< /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>', b'Font')
+    b'<< /F1 5 0 R >>'
+    >>> _entry(b'<< /Contents [4 0 R 9 0 R] /Type /Page >>', b'Contents'), _entry(b'<< /Parent 2 0 R >>', b'Parent')
+    (b'[4 0 R 9 0 R]', b'2 0 R')
+    >>> _entry(b'<< /FontFile 7 0 R >>', b'Font') is None
+    True
+    """
+    m = re.search(rb"/" + re.escape(key) + rb"(?![^\s/<>\[\]()])\s*", d)
+    if not m:
+        return None
+    rest = d[m.end():]
+    ref = re.match(rb"\d+\s+\d+\s+R\b", rest)
+    if ref:
+        return ref.group(0)
+    if rest.startswith(b"<<"):
+        depth, i = 0, 0
+        while i < len(rest) - 1:
+            if rest[i:i + 2] == b"<<":
+                depth, i = depth + 1, i + 2
+                continue
+            if rest[i:i + 2] == b">>":
+                depth, i = depth - 1, i + 2
+                if depth == 0:
+                    return rest[:i]
+                continue
+            i += 1
+        return None
+    if rest.startswith(b"["):
+        end = rest.find(b"]")
+        return rest[:end + 1] if end >= 0 else None
+    word = re.match(rb"/?[^\s/<>\[\]()]+", rest)
+    return word.group(0) if word else None
+
+
+def _deref(value: bytes | None, dicts: dict[int, bytes]) -> bytes:
+    """参照なら参照先の dict、そうでなければ値そのもの (無ければ空)。"""
+    if value is None:
+        return b""
+    ref = re.fullmatch(rb"\s*(\d+)\s+\d+\s+R\s*", value)
+    return dicts.get(int(ref.group(1)), b"") if ref else value
+
+
+def _refs(value: bytes | None) -> list[int]:
+    return [int(n) for n in re.findall(rb"(\d+)\s+\d+\s+R\b", value or b"")]
+
+
+def key_width(st: bytes) -> int:
+    r"""font の ToUnicode の符号幅 (16 進の桁数)。bfchar / bfrange の鍵の長さを先に読み、無ければ codespacerange (採掘の手の版の学び:
+    codespacerange が 1 byte を名乗り鍵が 2 byte の CMap が在り、codespacerange を先に読むと字が化けた)。
+
+    >>> key_width(b'1 begincodespacerange <00> <FF> endcodespacerange 1 beginbfchar <0001> <0041> endbfchar')
+    4
+    >>> key_width(b'1 begincodespacerange <0000> <FFFF> endcodespacerange'), key_width(b'')
+    (4, 2)
+    """
+    keys = [len(k) for blk in re.findall(rb"beginbf(?:char|range)(.*?)endbf(?:char|range)", st, re.S)
+            for k in re.findall(rb"<([0-9A-Fa-f]+)>\s*<[0-9A-Fa-f]+>", blk)]
+    return max(keys) if keys else code_width([st])
+
+
+class _Font:
+    def __init__(self, cmap: dict[int, str], width: int, table: dict[int, str] | None):
+        self.cmap, self.width, self.table = cmap, width, table
+
+    def char(self, code: int) -> str:
+        if code in self.cmap:
+            return self.cmap[code]
+        if self.table and code in self.table:
+            return self.table[code]
+        return bytes([code]).decode("cp1252", "replace") if self.width == 2 and code < 256 else REPL
+
+
+class _PageFonts:
+    """--per-font の読み方: 頁 (または Form XObject) の資源の名で font を選び、その font の表だけで字を解く。"""
+
+    def __init__(self, resources: bytes, ctx: "_PerFontContext", depth: int = 0):
+        self.ctx, self.depth, self.cur = ctx, depth, None
+        self.fonts = {name: ref for name, ref in re.findall(rb"/([^\s/<>\[\]()]+)\s+(\d+)\s+\d+\s+R",
+                                                             _deref(_entry(resources, b"Font"), ctx.dicts))}
+        self.xobjects = {name: ref for name, ref in re.findall(rb"/([^\s/<>\[\]()]+)\s+(\d+)\s+\d+\s+R",
+                                                                _deref(_entry(resources, b"XObject"), ctx.dicts))}
+        self.resources = resources
+
+    def select(self, name: bytes | None) -> None:
+        self.cur = self.ctx.font(int(self.fonts[name])) if name in self.fonts else None
+
+    def hex(self, h: str) -> list[str]:
+        f = self.cur or _Font({}, 2, None)
+        return [f.char(int(h[i:i + f.width], 16)) for i in range(0, len(h) - f.width + 1, f.width)]
+
+    def literal(self, sv: bytes) -> str:
+        f = self.cur
+        if f is None or (not f.cmap and f.width == 2):
+            return _literal(sv, f.table if f else None)
+        raw, n = _unescape(sv), f.width // 2
+        return "".join(f.char(int.from_bytes(raw[i:i + n], "big")) for i in range(0, len(raw) - n + 1, n))
+
+    def draw(self, name: bytes) -> str:
+        num = self.xobjects.get(name)
+        if num is None or self.depth >= 8:
+            return ""
+        num = int(num)
+        form = self.ctx.dicts.get(num, b"")
+        if not re.search(rb"/Subtype\s*/Form\b", form) or num not in self.ctx.decoded:
+            return ""
+        res = _deref(_entry(form, b"Resources"), self.ctx.dicts) or self.resources
+        self.ctx.used += 1
+        return _show_text(self.ctx.decoded[num], False if not self.ctx.hex_only else True, _PageFonts(res, self.ctx, self.depth + 1))
+
+
+class _PerFontContext:
+    def __init__(self, data: bytes, hex_only: bool):
+        self.data, (self.dicts, self.decoded) = data, pdf_objects(data)
+        self.hex_only, self.used, self.cache = hex_only, 0, {}
+
+    def font(self, num: int) -> _Font:
+        if num not in self.cache:
+            fo = self.dicts.get(num, b"")
+            refs = _refs(_entry(fo, b"ToUnicode"))
+            st = self.decoded.get(refs[0], b"") if refs else b""
+            cmap = to_unicode([st]) if st else {}
+            # 単純フォント (Type1・TrueType・Type3) の code は常に 1 byte (PDF 32000-1 §9.6.6)。ToUnicode の鍵が <0001> の 4 桁でも
+            #   1 byte で読む —— EU 指令の PDF 1.2 は鍵が 4 桁で、鍵の幅で読むと字が 2 つずつ組になって全部化けた。
+            #   複合フォント (Type0) だけ鍵の幅 (無ければ 2 byte) で読む。
+            width = (key_width(st) if st else 4) if re.search(rb"/Subtype\s*/Type0\b", fo) else 2
+            self.cache[num] = _Font(cmap, width, _font_differences_of(fo, self.dicts))
+        return self.cache[num]
+
+    def pages(self) -> list[bytes]:
+        """頁の dict を、catalog → /Pages → /Kids の順で。木を辿れなければ /Type /Page の obj を番号の順で。"""
+        out, seen = [], set()
+
+        def walk(num: int) -> None:
+            if num in seen or len(seen) > 100000:
+                return
+            seen.add(num)
+            d = self.dicts.get(num, b"")
+            if re.search(rb"/Type\s*/Pages\b", d):
+                for kid in _refs(_entry(d, b"Kids")):
+                    walk(kid)
+            elif re.search(rb"/Type\s*/Page\b", d):
+                out.append(d)
+        # trailer (古典的な xref) は object でないので data 全体から /Root を引き、無ければ /Type /Catalog の obj (最後のもの)
+        roots = [int(n) for n in re.findall(rb"/Root\s+(\d+)\s+\d+\s+R", self.data)]
+        roots += [n for n, d in self.dicts.items() if re.search(rb"/Type\s*/Catalog\b", d)][-1:] if not roots else []
+        for root in roots[-1:]:
+            for top in _refs(_entry(self.dicts.get(root, b""), b"Pages")):
+                walk(top)
+        if not out:
+            out = [d for _, d in sorted(self.dicts.items()) if re.search(rb"/Type\s*/Page\b", d)]
+        return out
+
+    def resources(self, page: bytes) -> bytes:
+        """頁の /Resources。無ければ /Parent を辿って継いだもの (PDF 32000-1 §7.7.3.4)。"""
+        d, hops = page, 0
+        while d and hops < 64:
+            res = _entry(d, b"Resources")
+            if res is not None:
+                return _deref(res, self.dicts)
+            d, hops = _deref(_entry(d, b"Parent"), self.dicts), hops + 1
+        return b""
+
+
+def text_per_font(data: bytes, hex_only: bool = False) -> tuple[str, dict[str, int]]:
+    """頁ごとに、資源の名 → font の obj → その font の ToUnicode (鍵の幅) / Differences で字を解く。表を 1 つに合わせないので、
+    同じ code に font ごとに別の字が当たる PDF でも止まらない。限り: 頁の順は木の順・段組みは直さない・Type3 の字形は読まない。"""
+    ctx = _PerFontContext(data, hex_only)
+    out = []
+    pages = ctx.pages()
+    for page in pages:
+        content = b"\n".join(ctx.decoded.get(n, b"") for n in _refs(_entry(page, b"Contents")))
+        ctx.used += 1
+        out.append(_show_text(content, hex_only, _PageFonts(ctx.resources(page), ctx)))
+    body = "\n".join(out)
+    return body, {"cmap": sum(len(f.cmap) for f in ctx.cache.values()), "streams": ctx.used, "repl": body.count(REPL),
+                  "diffs": sum(1 for f in ctx.cache.values() if f.table), "fonts": len(ctx.cache), "pages": len(pages)}
 
 
 def main(argv: list[str]) -> int:
@@ -453,13 +710,41 @@ def main(argv: list[str]) -> int:
         return 0 if argv else 2
     try:
         with open(argv[0], "rb") as fh:
-            body, st = text(fh.read(), hex_only="--hex-only" in argv)
+            body, st = (text_per_font if "--per-font" in argv else text)(fh.read(), hex_only="--hex-only" in argv)
     except CMapConflict as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 2  # 本文を書き出す前に止め、成功した引用の取り出しに見せない。
-    sys.stderr.write(f"字の表 {st['cmap']}・Differences のフォント {st['diffs']}・stream {st['streams']}・字化け {st['repl']}\n")
+    pages = f"頁 {st['pages']}・font {st['fonts']}・" if "pages" in st else ""
+    sys.stderr.write(f"{pages}字の表 {st['cmap']}・Differences のフォント {st['diffs']}・stream {st['streams']}・字化け {st['repl']}\n")
     sys.stdout.write(body)
     return 0
+
+
+def _per_font_fixture() -> bytes:
+    """--per-font の自己検査の PDF: 頁 2 枚 (/Kids は番号と逆順)・資源は /Pages に・font 7 は object stream の中・font 5 は Type0
+    (codespacerange は 1 byte を名乗り鍵は 2 byte)・頁 3 の末尾で Form XObject を描く。期待する字の並びは B / A / B。"""
+    def stream(data: bytes, extra: bytes = b"") -> bytes:
+        return b"<< /Length " + str(len(data)).encode() + extra + b" >>\nstream\n" + data + b"\nendstream"
+
+    def cmap(body: bytes, low: bytes, high: bytes) -> bytes:
+        return (b"/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n1 begincodespacerange\n<" + low + b"> <"
+                + high + b">\nendcodespacerange\n" + body + b"\nendcmap\nend\nend\n")
+    font7 = b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /ToUnicode 8 0 R >>"
+    objs = {
+        1: b"<< /Type /Catalog /Pages 2 0 R >>",
+        2: b"<< /Type /Pages /Kids [4 0 R 3 0 R] /Count 2 /Resources << /Font << /F1 5 0 R /F2 7 0 R >> /XObject << /X1 9 0 R >> >> >>",
+        3: b"<< /Type /Page /Parent 2 0 R /Contents 10 0 R >>",
+        4: b"<< /Type /Page /Parent 2 0 R /Contents [11 0 R] >>",
+        5: b"<< /Type /Font /Subtype /Type0 /BaseFont /Fixture /Encoding /Identity-H /ToUnicode 6 0 R >>",
+        6: stream(cmap(b"1 beginbfchar <0001> <0041> endbfchar", b"00", b"FF")),
+        8: stream(cmap(b"1 beginbfchar <41> <0042> endbfchar", b"00", b"FF")),
+        9: stream(b"BT /F9 1 Tf <41> Tj ET", b" /Type /XObject /Subtype /Form /Resources << /Font << /F9 7 0 R >> >>"),
+        10: stream(b"BT /F1 1 Tf <0001> Tj ET /X1 Do"),
+        11: stream(b"BT /F2 1 Tf <41> Tj ET"),
+        12: stream(b"7 0 " + font7, b" /Type /ObjStm /N 1 /First 4"),
+    }
+    body = b"%PDF-1.5\n" + b"".join(f"{n} 0 obj\n".encode() + o + b"\nendobj\n" for n, o in objs.items())
+    return body + b"trailer\n<< /Size 13 /Root 1 0 R >>\n%%EOF\n"
 
 
 def self_test() -> tuple[list[str], int]:
@@ -551,6 +836,28 @@ def self_test() -> tuple[list[str], int]:
                 rc = main([str(path), *options])
             if rc != 2 or stdout.getvalue() or "ERROR: " not in stderr.getvalue():
                 errors.append(f"collision CLI {options}: rc={rc}, out={stdout.getvalue()!r}, err={stderr.getvalue()!r}")
+        # --per-font: 同じ code に font ごとに別の字を当てる PDF を、止まらずに font の表で読む (2026-12-03)
+        for options in (["--per-font"], ["--per-font", "--hex-only"]):
+            count += 1
+            stdout, stderr = StringIO(), StringIO()
+            with redirect_stdout(stdout), redirect_stderr(stderr):
+                rc = main([str(path), *options])
+            if rc != 0 or stdout.getvalue().strip() != "AB" or "頁 1" not in stderr.getvalue():
+                errors.append(f"collision CLI {options}: rc={rc}, out={stdout.getvalue()!r}, err={stderr.getvalue()!r}")
+    for name, pdf, expected in (
+            ("per-font conflicting bfchar", fixture([a, b], pair), ["AB"]),
+            # 単純フォントの code は 1 byte。鍵が 4 桁 (<0041>) でも hex と literal を 1 byte で読む (EU 指令の PDF 1.2 の型)
+            ("per-font simple font with 4-digit keys",
+             fixture([cmap(b"1 beginbfchar <0041> <0058> endbfchar", b"FFFF")], b"BT /F1 12 Tf <41> Tj (A) Tj ET"), ["XX"]),
+            # 頁の順は /Kids の順・資源は /Pages から継ぐ・font の obj は object stream の中・Type0 は鍵の幅 (codespacerange は 1 byte を
+            #   名乗る)・Form XObject の字は Do の位置に。番号の順に読むと A B B、資源を継がないと空、Type0 を 1 byte で読むと化ける
+            ("per-font page tree / inherited resources / ObjStm / Type0 key width / Form XObject", _per_font_fixture(), ["B", "A", "B"])):
+        for hex_only in (False, True):
+            count += 1
+            body, stats = text_per_font(pdf, hex_only=hex_only)
+            want = expected if not (hex_only and expected == ["XX"]) else ["X"]
+            if body.split() != want or stats["repl"]:
+                errors.append(f"{name} hex_only={hex_only}: {body!r}, {stats}")
     with redirect_stdout(StringIO()):
         result = doctest.testmod(sys.modules[__name__])
     count += result.attempted
