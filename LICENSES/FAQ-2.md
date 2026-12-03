@@ -207,7 +207,7 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 
 ### A27. 適用した人が亡くなったら／会社が売却・破産したら、受け取った許諾はどうなるか
 
-**本文は、法が許す最大限まで承継人等を拘束すると書く**（どこまで効くかは法域による・A9）。 §2.8 は *"This Dedication, in respect of the Work, binds"* と、Dedication 全体で **Dedicator の承継人・譲受人・相続人・遺言執行者や遺産管理人（personal representatives）**、および Covered Right や §8 が届く特許請求項の移転先を、法の許す最大限まで拘束すると述べる。移転先は *"takes subject to it to that extent, Section 6 included"* —— 法の許す限り、Reservation（学習の opt-out）を置いて取り戻すこともできない。§15.5 は *"person"* が団体（entity）を含むと定めるので、会社が売却されて権利を受け取る法人も移転先である。
+**本文は、法が許す最大限まで承継人等を拘束すると書く**（どこまで効くかは法域による・A9）。 §2.8 は *"This Dedication, in respect of the Work, binds"* と、Work について Dedication 全体で **Dedicator の承継人・譲受人・相続人・遺言執行者や遺産管理人（personal representatives）**、および Covered Right や §8 が届く特許請求項の移転先を、法の許す最大限まで拘束すると述べる。移転先は *"takes subject to it to that extent, Section 6 included"* —— 法の許す限り、Reservation（学習の opt-out）を置いて取り戻すこともできない。§15.5 は *"person"* が団体（entity）を含むと定めるので、会社が売却されて権利を受け取る法人も移転先である。
 
 *前の版*: 1.0〜1.3 の §2.8 は拘束する条を §3・§4・§6・§8 と列挙し、§7.2（データベースの抽出の許可）と §2.5（禁反言）を名指していなかった（errata E46・E49）。*person* が法人を含む規定も無かった（errata E58）。1.4 は列挙をやめ、§15.5 に *"person" includes an entity* を足した（§15.5 そのものは 1.2 から）。
 
