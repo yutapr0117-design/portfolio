@@ -284,6 +284,12 @@ A recipient receives an illustration through two intermediaries. The public-disc
 
 Compare the public-discussion and candidate texts: [1.0 §12.2](ACD-1.0.txt#L453) · [1.4 §12.2](ACD-1.4.txt#L538).
 
+### A cross-border release is said to select the server’s courts
+
+A distributor hosts files in one country for users in several others and asserts that ACD selects the courts at the server’s location. Both versions expressly specify no governing law and no forum. The public-discussion text also describes the intention that the dedication operate under the law of each place of use. The candidate omits that explanation. Neither wording supplies the claimed choice of court; check separately for an agreement between the parties.
+
+[ACD-1.0 §15.7](ACD-1.0.txt#L543) · [ACD-1.4 §15.3](ACD-1.4.txt#L616).
+
 ### Using the construction rule in a licence-name dispute
 
 A distributor cites the general rule favouring broad permissions to justify distributing a modified licence text under its original name. Compare the subject of the construction rule in both versions. The candidate expressly scopes the rule to the Work. Identify the permission actually in dispute and read the document-distribution rules in §16 separately.
