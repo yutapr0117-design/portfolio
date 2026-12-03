@@ -401,6 +401,16 @@
       "scenario": "A supplier terminates a separately purchased support contract.",
       "supportedReading": "Check which instrument and permission the termination concerns. ACD contains no termination mechanism for permissions in respect of the Work.",
       "unsupportedInference": "The flag guarantees indefinite paid support after an independent service contract ends."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "machineGeneratedMaterial.rightAssertedByDedicator",
+      "observedValue": false,
+      "descriptorClause": "9.2",
+      "scenario": "An archive classifies a generated file using the descriptor.",
+      "supportedReading": "The Dedicator's statement records its own non-assertion in machine-generated material and leaves subsistence open.",
+      "unsupportedInference": "The field records a judicial determination that copyright cannot subsist in the file."
     }
   ]
 }
