@@ -163,14 +163,14 @@ portfolio-1c の依頼（1.4 草案の §16.4 の名前と識別子の規律、�
 
 **この節が establish しないこと。** MPL 2.0 §10.3 の承認の過程でこの条が論じられたかは読んでいない。CPL・EPL の Steward の条が承認の理由に挙がったかも確かめていない。
 
-## 1.227 権利が移っても、倒産しても、約束は残る —— OWFa の 3 つの条を Rosen 氏が示した（2013）（2026-11-15）
+## 1.227 権利の移転を扱う約束と、倒産時に受益者が権利を維持する選択肢 —— OWFa の 3 つの条を Rosen 氏が示した（2013）（2026-11-15）
 
 "Open Source Eventually License Development"（`license-discuss` 2013-08・`rounds/2013-08-license-discuss-owfa-successors-bankruptcy-observed.txt` に 1 通）。portfolio-1c の依頼（1.4 草案の §2.8 で、権利が移った後も許諾が残ることを本文で述べた先例）の探索で見つけた。決める側の通に 17 U.S.C. §205(e) を論じたものは無かったが、同じ問いに法律家が起草の形で答えた通が在った。
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
 | Eben Moglen 氏の「ライセンスは倒産などで終わりうる」に対し、OWFa の条を引いて *"the Open Web Foundation Agreement ("OWFa") deals directly with the fact that copyrights and patents can change ownership (voluntarily or involuntarily)"*、3.1.3 *"Notwithstanding the personal nature of my promise, this promise is intended to be binding on any future owner, assignee or exclusive licensee who has been given the right to enforce any Granted Claims against third parties."* | Lawrence Rosen 氏 2013-08-18 | **有利な面（§2.8・起草の先例）。** 権利が移った後も約束を将来の所有者・譲受人に及ぼす形は、法律家（Rosen 氏）が起草した文書に在る。1.4 草案の §2.8 は *"binds the Dedicator's successors, assigns, heirs, and personal representatives, and any person to whom a Covered Right or a patent claim in the Work is transferred"* と書き、同じ形である |
-| 3.1.4 *"Solely for purposes of Section 365(n) of Title 11, United States Bankruptcy Code and any equivalent law in any foreign jurisdiction, this promise will be treated as if it were a license and you may elect to retain your rights under this promise if I … as a debtor in possession, or a bankruptcy trustee, reject this non-assert."* | Rosen 氏 2013-08-18（OWFa の引用） | **有利な面と差（§2.9）。** 倒産で約束が止まらない形の先例。1.4 草案の §2.9 は「倒産・管財などで止まらず、管財人は §2.8 の譲受人に当たる」と一般の語で書き、365(n) を名指さない。OWFa は約束（non-assert）を許諾として扱うと書いて 365(n) の保護に入れている。ACD の §5 の約束（訴えない約束）に同じ扱いを書くかは、試作の候補になりうる（portfolio-1c へ） |
+| 3.1.4 *"Solely for purposes of Section 365(n) of Title 11, United States Bankruptcy Code and any equivalent law in any foreign jurisdiction, this promise will be treated as if it were a license and you may elect to retain your rights under this promise if I … as a debtor in possession, or a bankruptcy trustee, reject this non-assert."* | Rosen 氏 2013-08-18（OWFa の引用） | **有利な面と差（§2.9）。** Rosen 氏が引いた OWFa 3.1.4 は、指定した倒産法の目的に限って約束をライセンスとして扱い、管財人等が不行使約束を拒絶した場合に受益者が権利の維持を選べると書く。自動的な存続を確認した裁判例ではない。1.4 草案の §2.9 は「倒産・管財などで止まらず、管財人は §2.8 の譲受人に当たる」と一般の語で書き、365(n) を名指さない。OWFa は約束（non-assert）を許諾として扱うと書いて 365(n) の保護に入れている。ACD の §5 の約束（訴えない約束）に同じ扱いを書くかは、試作の候補になりうる（portfolio-1c へ） |
 | 6 *"I agree that I will not intentionally take or willfully assist any third party to take any action for the purpose of circumventing my obligations under this CLA."*、*"Could a court invalidate this license? Yes, it would have the authority to do so. Is that likely? No."* | Rosen 氏 2013-08-18（OWFa の引用と本人の評価） | §5.1 の *"not to authorise or assist any other person to assert"* と同じ向き。Rosen 氏は裁判所が無効にしうることを認めつつ、ありそうにないとした |
 
 **読み。** ACD の §2.8・§2.9・§5.1 の 3 つの形は、2013 年に法律家が起草した OWFa の 3.1.3・3.1.4・6 とほぼ同じ並びである。ACD は法律家の確認を持たない（B1）が、同じ問題に法律家が出した答えの形をなぞっている、と言える。
