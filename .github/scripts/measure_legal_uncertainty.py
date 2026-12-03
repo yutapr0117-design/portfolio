@@ -45,7 +45,14 @@ ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
 LEDGER = L / "LEGAL-UNCERTAINTY.md"
 ROW = re.compile(r"^- §(\d+(?:\.\d+)?(?:\([a-z]\))?) \| 命題: (.+?) \| ([①②③]) \| 状態: (出典なし|出典あり|本文で消えた|法律家のみ)"
-                 r"(?: \| 法源: (\S+))?\s*$", re.M)
+                 r"(?: \| 法源: (\S.*?))?\s*$", re.M)
+def row_sources(field: str) -> list[str]:
+    """§18 の行の法源の欄から写しの file 名を取る (2026-12-03)。欄の頭の空白・括弧・句点までは従来どおり「・」「,」「、」区切りの
+    file 名、その後ろの読みの文からは rounds/ の写しの名だけを取る —— 欄の後ろに読みの注を書いた行を、ROW が黙って落とさないように。"""
+    head = re.match(r"[^\s（(。；]*", field).group(0)
+    return [x for x in re.split(r"[・,、]\s*", head) if x] + re.findall(r"rounds/[\w.\-]+\.txt", field[len(head):])
+
+
 J_MARKER = re.compile(r"\*\*確立していないこと(?:（(?P<label>追加)）)?\*\*")
 KEYS = ("Q", "P", "J", "E", "R", "R①", "R②", "R③", "狭まった", "J出典")  # J出典 は末尾に足した (基準線の列の位置を変えない)
 BASELINE_RE = re.compile(r"<!-- BASELINE-DATA\n(.*?)-->", re.S)
@@ -266,7 +273,9 @@ def count(read=None, jfiles=None) -> tuple[dict[int, Counter], list[str]]:
             by[n]["狭まった"] += 1
         # 法源は「・」「,」で複数つないでよい (2026-11-16・30 が §12.2・§12.4 で 3 つの file をつないだ・2f の報告)
         if m.group(4) == "出典あり":
-            for src in [s for s in re.split(r"[・,、]\s*", m.group(5) or "") if s] or [""]:
+            # 法源の欄に読みの文 (括弧の注) が続く行も数える (2026-12-03・欄を空白なしの 1 語としか読まず 9 行が黙って落ちていた):
+            #   欄の頭の空白・括弧・句点までは従来どおり「・」区切りの file、その後ろの文からは rounds/ の写しの名だけを取る
+            for src in row_sources(m.group(5) or "") or [""]:
                 if not (src and (L / src).exists()):
                     errs.append(f"§{m.group(1)} は「出典あり」だが法源の file が LICENSES/ の下に無い: {src or '(空)'}")
     # 表の形 (50 の §18.3 と 1c の §18.1 が先に使った形・2026-11-16): `| §N.M … | 命題 | 当て | 分類 |`。分類の欄 (最後の欄)
@@ -643,7 +652,15 @@ def main(argv: list[str]) -> int:
         measured, bad = measurement_self_test()
         if bad:
             raise SystemExit("\n".join(bad))
-        print(f"self-test: {len(cases) + 5 + measured} passed")
+        row_cases = [("rounds/a.txt・rounds/b.txt（注: 豪州・2026-12-03・rounds/c.txt を見よ）", ["rounds/a.txt", "rounds/b.txt", "rounds/c.txt"]),
+                     ("rounds/a.txt。日本の著作権法は rounds/d.txt の読み", ["rounds/a.txt", "rounds/d.txt"]),
+                     ("ACD-1.0.jurisdictions.md", ["ACD-1.0.jurisdictions.md"])]
+        for field, expected in row_cases:
+            if row_sources(field) != expected:
+                raise SystemExit(f"self-test failed: row sources {field!r} -> {row_sources(field)!r}")
+        if not ROW.search("- §6.2 | 命題: x | ③ | 状態: 出典あり | 法源: rounds/a.txt（読み: y z）"):
+            raise SystemExit("self-test failed: a §18 row with a reading after its sources was dropped")
+        print(f"self-test: {len(cases) + 5 + len(row_cases) + 1 + measured} passed")
         return 0
     if argv and argv[0] in ("-h", "--help"):
         print(__doc__)
