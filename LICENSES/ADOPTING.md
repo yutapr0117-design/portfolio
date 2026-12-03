@@ -44,7 +44,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   others. ACD's wording alone cannot establish what rights a recipient can enforce against
   the earlier licensee or whether a further grant breaches your agreement. See [E91](ACD-1.0.errata-2.md).
 - **You give up some claims that are not about copyright.** In 1.2 to 1.4, §5.1 also promises not to
-  assert claims that treat a permitted use as wrongful, with listed exceptions. Read literally that reaches
+  assert claims that treat a permitted use as wrongful, with listed exceptions. In ACD-1.4 the exceptions cover patent infringement, trademark or name rights, false representations, and an agreed payment for providing a copy or a service other than permission to use the work. Read literally that reaches
   a claim against someone who attacks you with a tool you released
   ([`ACD-1.1-SELF-AUDIT.md`](ACD-1.1-SELF-AUDIT.md) §3zf, in Japanese). Many laws do not let a promise
   made in advance cover deliberate harm; no lawyer has checked how far this one goes. The 1.5 draft proposes to limit that promise; it is not final and not applied.
