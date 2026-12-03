@@ -260,3 +260,9 @@ Compare the public-discussion and candidate texts: [1.0 §11.4](ACD-1.0.txt#L432
 A recipient receives an illustration through two intermediaries. The public-discussion text describes non-exercise as an alternative where waiver is unavailable and refers to persons receiving the Work from You. The candidate expressly covers indirect receipt and consent as well as non-exercise. Identify the alleged act and the forum before drawing any conclusion about enforceability.
 
 Compare the public-discussion and candidate texts: [1.0 §12.2](ACD-1.0.txt#L453) · [1.4 §12.2](ACD-1.4.txt#L538).
+
+### Using the construction rule in a licence-name dispute
+
+A distributor cites the general rule favouring broad permissions to justify distributing a modified licence text under its original name. Compare the subject of the construction rule in both versions. The candidate expressly scopes the rule to the Work. Identify the permission actually in dispute and read the document-distribution rules in §16 separately.
+
+Compare the public-discussion and candidate texts: [1.0 §15.1](ACD-1.0.txt#L512) · [1.4 §15.1](ACD-1.4.txt#L604).
