@@ -1,0 +1,130 @@
+Source: OSI license-discuss public archive, 2026-December.txt
+Retrieved: 2026-12-03 (local copy of the public archive; read 2026-12-03)
+Messages: 2 of 4 in "Comments on Apertus LLM Acceptable Use Policy" (2026-12-02)
+Senders: Richard Fontana
+Position: Not addressed to us. Observed. The messages are kept whole.
+
+----- begin verbatim -----
+From rfontana at redhat.com  Wed Dec  2 20:54:49 2026
+From: rfontana at redhat.com (Richard Fontana)
+Date: Wed, 2 Dec 2026 15:54:49 -0500
+Subject: [License-discuss] Comments on Apertus LLM Acceptable Use Policy
+In-Reply-To: <e1fadc27-b590-48db-ab03-5b1a8d27a062@maffulli.net>
+References: <e1fadc27-b590-48db-ab03-5b1a8d27a062@maffulli.net>
+Message-ID: 
+ <CAC1cPGxyC8VE7NMN909-YBzg9+tc2yvf3V--GPXsf+sUDHQ9rg@mail.gmail.com>
+
+On Wed, Dec 2, 2026 at 11:29 AM Stefano Maffulli <stefano at maffulli.net> wrote:
+>
+> hello folks,
+>
+> There aren't many powerful Open Source AI models out there. Apertus is
+> one of the few that I'd say respects the OSAID v1.0.
+>
+> A couple of days ago, in a meeting with AI researchers, I heard someone
+> claim that Apertus Acceptable Use Policy is restrictive, pushing the
+> model out of the already small pool.
+>
+> The Apertus AUP is below. I don't see issues that would make it
+> incompatible with the OSD.
+>
+> Does this policy contain anything contrarian to the open source principles?
+
+Perhaps this:
+
+>     You agree to indemnify, defend, and hold harmless ETH Zurich and
+>     EPFL against
+>     any third-party claims arising from or in connection with your use
+>     of Apertus LLM.
+>     Furthermore, to ensure that ETH Zurich and/or EPFL remain the
+>     beneficiaries of the
+>     indemnification obligation, you undertake upon any redistribution of
+>     Apertus to: (a)
+>     make available to your recipient of Apertus the AUP in force at the
+>     time of the
+>     redistribution; (b) condition the redistribution on the recipient
+>     accepting the AUP by
+>     an express act of assent; and (c) contractually require the
+>     recipient to pass on the
+>     obligations in (a)–(c) identically to any subsequent recipient upon
+>     each of its own
+>     redistributions (back-to-back).
+
+I have generally been inclined to assume that generally worded
+indemnification obligations as broad as this one (without the "express
+act of assent" stuff, there are analogues to this language in some old
+community project licenses) are in tension with and maybe in conflict
+open source principles, but I've never been able to get anyone else to
+pay attention to the problem. Narrower, if oddly worded,
+indemnification clauses exist in some more modern FOSS licenses.
+
+Richard
+
+
+From rfontana at redhat.com  Wed Dec  2 20:58:07 2026
+From: rfontana at redhat.com (Richard Fontana)
+Date: Wed, 2 Dec 2026 15:58:07 -0500
+Subject: [License-discuss] Comments on Apertus LLM Acceptable Use Policy
+In-Reply-To: 
+ <CAC1cPGxyC8VE7NMN909-YBzg9+tc2yvf3V--GPXsf+sUDHQ9rg@mail.gmail.com>
+References: <e1fadc27-b590-48db-ab03-5b1a8d27a062@maffulli.net>
+ <CAC1cPGxyC8VE7NMN909-YBzg9+tc2yvf3V--GPXsf+sUDHQ9rg@mail.gmail.com>
+Message-ID: 
+ <CAC1cPGyocbsuVTEKp=dZ4t9fJb5eQS2WupRFaP5=Xj7Tt=Fg6w@mail.gmail.com>
+
+I would add that putting that language in some appendix labeled an
+"Acceptable Use Policy" seems odd. It has nothing to do with
+"acceptable uses" and is unlike the way "Acceptable Use Policies" are
+used (for better or worse) in the AI model publishing community.
+
+Richardd
+
+On Wed, Dec 2, 2026 at 3:54 PM Richard Fontana <rfontana at redhat.com> wrote:
+>
+> On Wed, Dec 2, 2026 at 11:29 AM Stefano Maffulli <stefano at maffulli.net> wrote:
+> >
+> > hello folks,
+> >
+> > There aren't many powerful Open Source AI models out there. Apertus is
+> > one of the few that I'd say respects the OSAID v1.0.
+> >
+> > A couple of days ago, in a meeting with AI researchers, I heard someone
+> > claim that Apertus Acceptable Use Policy is restrictive, pushing the
+> > model out of the already small pool.
+> >
+> > The Apertus AUP is below. I don't see issues that would make it
+> > incompatible with the OSD.
+> >
+> > Does this policy contain anything contrarian to the open source principles?
+>
+> Perhaps this:
+>
+> >     You agree to indemnify, defend, and hold harmless ETH Zurich and
+> >     EPFL against
+> >     any third-party claims arising from or in connection with your use
+> >     of Apertus LLM.
+> >     Furthermore, to ensure that ETH Zurich and/or EPFL remain the
+> >     beneficiaries of the
+> >     indemnification obligation, you undertake upon any redistribution of
+> >     Apertus to: (a)
+> >     make available to your recipient of Apertus the AUP in force at the
+> >     time of the
+> >     redistribution; (b) condition the redistribution on the recipient
+> >     accepting the AUP by
+> >     an express act of assent; and (c) contractually require the
+> >     recipient to pass on the
+> >     obligations in (a)–(c) identically to any subsequent recipient upon
+> >     each of its own
+> >     redistributions (back-to-back).
+>
+> I have generally been inclined to assume that generally worded
+> indemnification obligations as broad as this one (without the "express
+> act of assent" stuff, there are analogues to this language in some old
+> community project licenses) are in tension with and maybe in conflict
+> open source principles, but I've never been able to get anyone else to
+> pay attention to the problem. Narrower, if oddly worded,
+> indemnification clauses exist in some more modern FOSS licenses.
+>
+> Richard
+
+
