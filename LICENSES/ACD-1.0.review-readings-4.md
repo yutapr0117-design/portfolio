@@ -105,7 +105,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | Expat No Attribution（`#Expat0`・MIT-0 にあたる） | *"Our comments about the Zero-clause BSD license apply to this license."* | 同上。OSI が 2020 年に承認した MIT-0 にも同じ評が付いている —— FSF のこの評は OSI の承認を妨げなかった |
 | Public domain（`#PublicDomain`） | *"Being in the public domain is not a license; rather, it means the material is not copyrighted and no license is needed."* | OSI の FAQ の *"still not a license"* と同じ向き。ACD は §4 で許諾を持つので、献呈だけのものではない |
 
-**読み。** FSF の一覧は ACD の 3 つの部分にそれぞれ当たる。献呈と許諾の組（Unlicense）は自由ソフトウェアのライセンスとして載り、特許の明示（CC0 との差）は FSF がソフトウェアに求める点に合う。不利なのは §10.2 の通知を外せる性質で、FSF は 0BSD と MIT-0 にこれを理由に「自分の作品には勧めない」と書いた。Phipps 氏の pre-flight（#328）に当てると、ACD は FSF の自由ソフトウェアの定義を満たす側に読まれうるが、勧められない側に置かれる見込みが高い。
+**読み。** FSF の一覧は ACD の 3 つの部分にそれぞれ当たる。献呈と許諾の組（Unlicense）は自由ソフトウェアのライセンスとして載り、FSF が CC0 について具体的に問題視したのは特許権の明示的な除外である。ACD §8 の特許許諾はその点で異なるが、この評から FSF がその範囲を十分とみなすかは分からない。不利なのは §10.2 の通知を外せる性質で、FSF は 0BSD と MIT-0 にこれを理由に「自分の作品には勧めない」と書いた。Phipps 氏の pre-flight（#328）に当てると、ACD は FSF の自由ソフトウェアの定義を満たす側に読まれうるが、勧められない側に置かれる見込みが高い。
 
 **逆側。** (1) FSF の「勧めない」は自由ソフトウェアでないという判断ではなく、0BSD も MIT-0 も GPL と両立するものとして一覧に在る。Phipps 氏の試験は「承認される（approved）」かを問うので、勧めないことは不承認ではない。(2) OSI は FSF のこの評の後も MIT-0 を承認した（2020）。(3) ACD を FSF に出したことは無く、上はすべて我々が他の文書の評を当てた読みである。
 
