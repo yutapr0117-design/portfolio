@@ -19,7 +19,7 @@
 # 2026-11-16: split by the year the conversation began, before the 1,000-line ceiling (Check 365). This file holds
 #   conversations begun before 2010; THREAD-CANDIDATES-2010.txt holds 2010 onward. --pin writes both (candidate_rows reads both).
 # census-definition: f9fd1106a4ee3996 (census_decision_statements.py の候補の定義。変えたら --pin で回し直す)
-# census-input-sha256: daec9fd6ffb4ed6e2cab45127d385098826fdb39723621bbf6958a7fca554a6d
+# census-input-sha256: fcd91a61a6e263a0b31c275ccb8a2c2d13e2193ae63f38975c7aee39f8f9d729
 1999-04-14	Copyright
 1999-04-14	Get ready....
 1999-04-15	Stop. Stop, stop, stop, stop, stop
