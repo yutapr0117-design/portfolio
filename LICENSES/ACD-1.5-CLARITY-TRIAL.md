@@ -192,7 +192,7 @@ cb が全年の決める側の通に、拘束・承継人・禁反言・受益�
 
 ## 21. T172 —— 計算の利用を明示する理由の文（種・2026-11-29・材料 cb・読み 72・**門の読み（2026-12-04 以降）の後の議題。いまは草案に当てない**）
 
-**原文**: Brian Behlendorf 氏 2025-06-20（OpenMDW について・役は未確認）*"It seems to be emphatic about things that don't need stating, like outputs of the model aren't covered by the license - but nor are "outputs" of gcc or LibreOffice."*（`rounds/1999-to-2026-license-lists-unread-threads-cited-observed-2of5.txt`。`ACD-1.0.reviewer-positions.md` の行は cb が PR 4476 で両側つきで足した）。
+**原文**: Brian Behlendorf 氏 2025-06-20（OpenMDW について。**役**: 同じ日の OSI 理事会の議事録（https://opensource.org/meeting-minutes/2025-06-20）の理事の一覧にも欠席の欄にも名が無く、**その時は理事ではない** —— 採掘（7ffc）が 2026-12-03 に確かめた。委員会の役はこの議事録では分からない。**決める側の声としては数えない**（試作の重みは個人の審査者の 1 文））*"It seems to be emphatic about things that don't need stating, like outputs of the model aren't covered by the license - but nor are "outputs" of gcc or LibreOffice."*（`rounds/1999-to-2026-license-lists-unread-threads-cited-observed-2of5.txt`。`ACD-1.0.reviewer-positions.md` の行は cb が PR 4476 で両側つきで足した）。
 
 **1.4 と n8 の差**: 1.4 の §6.5 は第 2 文で、明示する理由を本文に書く —— *"It is stated expressly because silence on this subject leaves it to be inferred whether this is permitted, and because a permission that an automated system cannot determine is, for the purposes of a work meant to be learned from, no permission at all."* n8 はこの文を外した（`CLAUSE-MAP-1.4-1.5.tsv` の 1.4 の 6.5 の行「外した（理由の文）」）。1.4 の前文の *"silence is not refusal, but neither is it permission that an automated system can rely on"* も、n8 の区切り線より下には無い（n8 は前文を持たない）。1.4 の §9.2 の *"adds nothing to Your existing freedom"* の文も n8 で外れた（CLAUSE-MAP の 9.2 の行）。n8 に残る明示の許しの語 *"expressly permitted"* は 1 回。
 
