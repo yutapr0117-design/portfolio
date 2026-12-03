@@ -176,8 +176,10 @@ def run(repo):
     for label, args, expected, writes in cases:
         with tempfile.TemporaryDirectory(prefix="acd-sheet-args-") as td:
             root = Path(td); licenses = root / "LICENSES"; licenses.mkdir()
-            for name in ("ACD-1.4.txt", "ACD-1.5-DRAFT.txt", "CLAUSE-MAP-1.4-1.5.tsv"):
-                shutil.copyfile(repo / "LICENSES" / name, licenses / name)
+            # 1.5 を確定した後の tree (確定の予行) では ACD-1.5.txt が在り、--map 1.4-1.5 はそれを読む。在る方を写す (2026-12-03)
+            for name in ("ACD-1.4.txt", "ACD-1.5-DRAFT.txt", "ACD-1.5.txt", "CLAUSE-MAP-1.4-1.5.tsv"):
+                if (repo / "LICENSES" / name).exists():
+                    shutil.copyfile(repo / "LICENSES" / name, licenses / name)
             (licenses / "ACD-1.0.submission.md").write_text("<!-- SUBMISSION-TARGET: ACD-1.4 -->\n", encoding="utf-8")
             note = root / "note.md"; note.write_text("The condition is in §1.3.\n", encoding="utf-8")
             out = root / "output"
