@@ -314,6 +314,12 @@ A programmer owns the code and a separate company holds a patent claim covering 
 
 [ACD-1.0 §1.3](ACD-1.0.txt#L48) · [ACD-1.4 §1.4](ACD-1.4.txt#L84).
 
+### Distributing intermediate search data
+
+A search project distributes normalisation offsets computed from an ACD corpus together with a manually written deployment checklist. The public-discussion definition lists outputs resulting from processing. The candidate expressly includes other data resulting from that processing. Trace how each file was produced: the offsets have an identified computational source, while packaging the checklist in the same archive establishes no such link.
+
+[ACD-1.0 §1.7](ACD-1.0.txt#L78) · [ACD-1.4 §1.7](ACD-1.4.txt#L109).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
