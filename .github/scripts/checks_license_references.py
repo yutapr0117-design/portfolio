@@ -53,6 +53,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        行への link は腐らないので許す —— 誤りは書いた日の打ち間違いだけで、それを捕まえる。2026-12-01 の main で link 93・
        引用との組 62・外れ 0（ChatGPT の link の PR が 1 日 60 本ほど足していた）。統合の判断で ADVISORY。
        逆側: 引用の頭で見るので、省略（…）で始めた引用や、行をまたぐ引用の後半を指す link は外れと読む（いまの 62 に 0）。
+       2026-12-03: 引用の中の強調（`**…**`）は我々が足した印で写しに無いので、鍵を作る前に外す（`_quote_key471l`）——
+       objection-map の 2 件（Fontana 氏・Mulan の勧告）が、写しの行は正しいのに外れと出ていた（ドシエの報告）。
 
        **471m (ADVISORY)・2026-12-03**: 「ACD-1.N-CHANGELIST(-K).md の議題 M」と冊と議題を並べた名指しが、その議題の行
        (`| 日付 | M.`) か「議題 M」を含む見出しを持つ冊を指すこと (`_lib_agenda_refs.py`)。合議の記録の冊が分かれるたびに古くなる。"""
@@ -113,6 +115,31 @@ def _line_span_regressions471l():
              ("one\ntwo\nthree\nfour\nfive\n", 3, 3, 5, ["two", "three", "four"])]
     return [f"行範囲対照 {i}" for i, (text, first, last, count, span) in enumerate(cases, 1)
             if _line_span471l(text, first, last) != (count, span)]
+
+
+def _norm471l(text):
+    """NFKC・空白の畳み込み・小文字。引用と写しの行の両側に同じ形で当てる。"""
+    import unicodedata
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text)).strip().lower()
+
+
+def _quote_key471l(quote):
+    """引用の頭 40 字の鍵。引用の中の強調 (`**…**`) は我々が足した印で写しに無いので、比べる前に外す
+    (2026-12-03: objection-map の Fontana 氏・Mulan の勧告の 2 件が、写しの行は正しいのに外れと出た)。"""
+    return _norm471l(quote.replace("**", ""))[:40].rstrip(".…")
+
+
+def _quote_key_regressions471l():
+    """強調つきの引用が正しい行で一致し、別の行では一致しないことの正負対照。"""
+    cases = [("The OSI **does not currently have a process for de-listing** licenses",
+              "OSI approval. The OSI does not currently have a process for de-listing\nlicenses, and", True),
+             ("as open culture licenses, are **not appropriate for OSI approval**",
+              "the licenses, as       open culture licenses, are not appropriate", True),
+             ("The OSI **does not currently have a process for de-listing** licenses",
+              "form of encouragement of Michael Tiemann to promote the license", False),
+             ("plain quote without emphasis here", "a plain quote without emphasis here", True)]
+    return [f"引用の鍵の対照 {i}" for i, (quote, span, want) in enumerate(cases, 1)
+            if (_quote_key471l(quote) in _norm471l(span.replace("\n", " "))) != want]
 
 
 def _duplicate_heads471j(text):
@@ -562,11 +589,8 @@ def run(ctx):
             blocking=True,
         )
         # 471l (ADVISORY): 行への link の範囲と、直前の引用の頭がその行に在ること (docstring の 471l)
-        import unicodedata as _ud471l
-
-        def _n471l(x):
-            return re.sub(r"\s+", " ", _ud471l.normalize("NFKC", x)).strip().lower()
-        _cache471l, _links471l, _pairs471l, _bad471l = {}, 0, 0, _line_span_regressions471l()
+        _cache471l, _links471l, _pairs471l = {}, 0, 0
+        _bad471l = _line_span_regressions471l() + _quote_key_regressions471l()
         for _lf471l in sorted(_lic471.glob("*.md")):
             for _li471l, _ln471l in enumerate(_lf471l.read_text(encoding="utf-8").split("\n"), 1):
                 for _m471l in re.finditer(r"\]\(([^)\s#]+\.(?:txt|md))#L(\d+)(?:-L(\d+))?\)", _ln471l):
@@ -584,8 +608,7 @@ def run(ctx):
                     _q471l = [q for q in re.finditer(r'\*"([^"]{12,})"\*', _ln471l) if q.end() <= _m471l.start()]
                     if _q471l and _m471l.group(1).endswith(".txt"):
                         _pairs471l += 1
-                        _k471l = _n471l(_q471l[-1].group(1))[:40].rstrip(".…")
-                        if _k471l not in _n471l(" ".join(_span471l)):
+                        if _quote_key471l(_q471l[-1].group(1)) not in _norm471l(" ".join(_span471l)):
                             _bad471l.append(f"{_where471l}: 直前の引用の頭「{_q471l[-1].group(1)[:30]}…」がその行 (±1) に無い")
         check(
             not _bad471l,
