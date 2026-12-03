@@ -587,6 +587,15 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 498 (j2): 英文の理由の 1 枚の 1.4#17 の文を源の箇条と違う語にする —— 写すだけの約束の 1 枚が黙って言い換わる形"
+            " (議題 62・2026-12-03)。1.2〜1.4 は CHANGELIST の付録、1.1 は凍結した箇条の hash で照らす",
+    "file": ROOT / "LICENSES" / "REASONS-1.0-TO-1.4.md",
+    "find": '<a id="v14-17"></a>**1.4#17** — ',
+    "replace": '<a id="v14-17"></a>**1.4#17** — Reworded: ',
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 476f: 全数表の識別子を重複させる —— 行数が合っても同じ本を二度数えた母集団を受け付けない",
     "file": ROOT / "LICENSES" / "ACD-1.0.gap-census.md",
     "find": "| `AAL` | `0f4015683803` |",
