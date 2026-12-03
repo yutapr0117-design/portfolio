@@ -130,9 +130,9 @@ ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.2](ACD-1.4.txt#L397) · [§8.5](ACD-1
 
 ### Uncertain authorship in a generated module
 
-A repository contains an automatically generated module with subsequent human edits. A recipient cannot reconstruct who wrote each line. Sections 9.2 and 9.3 explain why permissions granted under ACD do not depend on classifying every line as human or machine generated. If the generator copied a separately owned fragment, the ownership limit in §2.7 still matters. Record the fragment’s provenance if known.
+A repository contains an automatically generated module with subsequent human edits. A recipient cannot reconstruct who wrote each line. Sections 9.2 and 9.3 explain why permissions granted under ACD do not depend on classifying every line as human or machine generated. If the generator copied a separately owned fragment, the ownership limit in §2.7 still matters. Record the fragment’s provenance if known. If a distributor credits a named engineer with writing the entire module, §9.4 directs the reviewer to the facts of origin and to §11.3 for a false claim of authorship. Permission to reuse the module does not establish the truth of the credit.
 
-ACD-1.4: [§9.2](ACD-1.4.txt#L451) · [§9.3](ACD-1.4.txt#L458) · [§2.7](ACD-1.4.txt#L184).
+ACD-1.4: [§9.2](ACD-1.4.txt#L451) · [§9.3](ACD-1.4.txt#L458) · [§2.7](ACD-1.4.txt#L184) · [§9.4](ACD-1.4.txt#L463) · [§11.3](ACD-1.4.txt#L511).
 
 ### A successor objects to an edit
 
