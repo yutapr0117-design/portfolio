@@ -658,7 +658,7 @@ Henrik Ingo 氏（`henrik.ingo at avoinelama.fi`・両リストで 203 通）を
 | *"But for software I think there's no justification to not pick an OSI approved license. (Conversely, CC licenses are primarily designed for copyrighted works that are not software code.)"* / *"Many reviewers voiced an opinion that explicitly reserving the right to sue your users for patent infringment is clearly not compatible with the Open Source Definition."* / *"Technically then, it's never been decided whether CC0 is open source or not, but it is not OSI approved."* | Henrik Ingo 氏 2017-11-10（"I've been asked to license my open source project CC0"） | **両面。** CC0 が承認されなかった理由を特許の除外とする読みで、`rounds/2026-11-16-fsf-license-list-and-debian-dfsg-public-domain-snapshot.txt` の FSF の理由と同じ向き。ACD の §8 は CC0 が除外を置いた所に許諾を置くので、この理由は ACD に当たらない。**逆側**: 「ソフトウェアには承認済みのライセンスを」は、新しい道具を出すこと自体への逆風（B10）で、ソフトウェア以外の著作物を覆う ACD の §1.3 は、CC の側の道具と同じ需要に当たる（B15） |
 | *"With CC0, I would suggest striking the patent provision or incorporating a patent grant from contributors in some manner."* | Christopher Sean Morrison 氏 2017-11-07（同じ会話） | **有利な面（§8）。** CC0 を使う人への処方として、特許の条を消すか特許の許諾を組み込め、と書いた。ACD の §8 は後者の形を取る。**逆側**: 同じ会話で Nigel Tzeng 氏は、自分のコードが使う特許を持たないなら特許の条は意味を持たない、と書き（要約・アーカイブの写しでは引用符の文字が化けているので逐語で引かない）、特許の差が実際に効く場面は狭いと読んだ |
 
-**読み。** 2015〜2017 年のリストの参加者は、献呈と許諾を並べる形を「隙が無い」と評し、CC0 の欠点を特許の除外に絞っていた。ACD はどちらの点でも CC0 の欠点を避ける側に在る。
+**読み。** Moen 氏が 2015 年に評価したのは、CC0 の献呈が効かない法域で許諾が働く構成である。ACD §4 の許諾は献呈の不成立を待たずに効く。2017 年の別の会話で論じられた特許の除外は、ACD §8 と比較する独立の論点である。
 
 **逆側。** どれも参加者の発言で、委員会の決定ではない。Moen 氏が 2015 年に「致命的な起草の誤り」と評した Unlicense は、2020 年に承認された（`review-precedents.md`）—— 参加者の起草の評が承認の帰結を決めるわけではない。ACD の §4 は fallback でないので、Moen 氏の評の前提（献呈が効かない所で許諾が働く）とは形が違う。
 
