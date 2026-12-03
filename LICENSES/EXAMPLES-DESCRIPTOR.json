@@ -243,6 +243,17 @@
       "scenario": "A firmware image combines an ACD codec with an independently licensed radio stack.",
       "supportedReading": "The Covered Rights licence permits reverse engineering the codec.",
       "unsupportedInference": "The codec's descriptor supplies permission from the radio-stack owner for the rest of the image."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "permissions.reproduction",
+      "observedValue": true,
+      "descriptorClause": "4.2",
+      "relatedClause": "11.4",
+      "scenario": "A media archive includes a recording containing personal information about interviewees.",
+      "supportedReading": "ACD permits reproduction under the Dedicator's Covered Rights.",
+      "unsupportedInference": "The reproduction flag records the interviewees' privacy consent for public dissemination."
     }
   ]
 }
