@@ -52,6 +52,22 @@ OWN_VERSION = {"docs/architecture/acd-license-rationale.md": "1.0",
                "LICENSES/ACD-1.0.review-responses-clauses.md": "1.0", "LICENSES/ACD-1.0.review-responses-meta.md": "1.0",
                "LICENSES/ACD-1.0.comparison.md": "both", "LICENSES/ACD-1.0.jurisdictions.md": "both",
                "LICENSES/ACD-1.0.against.md": "both", "LICENSES/ACD-1.0.against-2.md": "both"}
+
+
+def own_version(shown: str) -> str | None:
+    """冊の版。表に無い分冊 (`<冊>-N.md`) は、表に在る親の冊の版を継ぐ (2026-12-03・本文の観測: 2026-12-02 に -clauses.md から
+    無改変で分けた -clauses-2.md が表に無く、1.0 の語の答えを 1.4 で当てて偽の WRONG が 11 件出た。分冊は冒頭で親の版の注に従うと
+    書く —— 分冊の後に面の一覧が追随しない型)。
+
+    >>> own_version("LICENSES/ACD-1.0.review-responses-clauses-2.md"), own_version("LICENSES/ACD-1.0.jurisdictions-2.md")
+    ('1.0', 'both')
+    >>> own_version("LICENSES/ACD-1.0.review-responses-boilerplate.md") is None, own_version("LICENSES/FAQ-2.md") is None
+    (True, True)
+    """
+    if shown in OWN_VERSION:
+        return OWN_VERSION[shown]
+    m = re.fullmatch(r"(.+)-\d+\.md", shown)
+    return OWN_VERSION.get(m.group(1) + ".md") if m else None
 # 番号の直後に数字か英字が続くもの (§1.134 の 1.13・`§1.x` の 1) は条でない
 NUM = r"\d{1,2}(?:\.\d{1,2})?(?:\([a-z]\))?(?!\.?[0-9A-Za-z]|\([A-Za-z0-9])"
 LABEL = r"(?:§{1,2}\s*|\bSections?\s+|\bsections?\s+(?=\d{1,2}\.\d))"
@@ -415,8 +431,8 @@ def main(argv: list[str]) -> int:
         _shown = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else str(f)
         _fv, _fcl, _fsrc = version, cl, src
         _both = None
-        if _shown in OWN_VERSION and not to and options.version is None:
-            _fv = OWN_VERSION[_shown]
+        if own_version(_shown) and not to and options.version is None:
+            _fv = own_version(_shown)
             if _fv == "both":
                 # 番号は 1.0 で拾い (1.0 の条の集合の方が大きい)、各番号の 1.0 と提出対象の本文を並べる
                 _fv, _both = "1.0", (version, cl, {})
