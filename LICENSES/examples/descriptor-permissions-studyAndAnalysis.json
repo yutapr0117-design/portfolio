@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "permissions.studyAndAnalysis",
+  "observedValue": true,
+  "descriptorClause": "4.2",
+  "relatedClause": "13.3",
+  "scenario": "A team studying an ACD library requests the author's unpublished benchmark harness.",
+  "supportedReading": "The recipient may study and analyse the released library.",
+  "unsupportedInference": "The study permission obliges the author to supply tools, support or ongoing access."
+}
