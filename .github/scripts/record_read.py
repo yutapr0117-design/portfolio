@@ -170,6 +170,11 @@ def staged_record(o: argparse.Namespace) -> int:
     return 0
 
 
+def utc_today() -> datetime.date:
+    """記録に書く日付は UTC で数える。"""
+    return datetime.datetime.now(datetime.timezone.utc).date()
+
+
 def reading_date_problem(o: argparse.Namespace, today: datetime.date) -> str | None:
     """読了日を証拠へ書く前に、暦日と会話の開始日との順序を確かめる。"""
     try:
@@ -203,8 +208,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--no-thread", action="store_true", help="会話を読んだのではない (READ-THREADS に足さない)")
     ap.add_argument("--log-only", action="store_true",
                     help="AS-OF の直近の 1 件は動かさず、LOG にだけ 1 項目を足す (新しい論点の無い会話をまとめた項目など・件数は直す)")
-    today = datetime.date.today()
-    ap.add_argument("--date", default=today.isoformat(), help="読了日 (YYYY-MM-DD・実行日以前)")
+    # 記録の日付は UTC の約束 (OSI-EVENTS と同じ)。JST の朝やローカルの日付で 1 日ずれて止まらないように (2026-12-03・採掘の指摘)
+    today = utc_today()
+    ap.add_argument("--date", default=today.isoformat(), help="読了日 (YYYY-MM-DD・UTC の実行日以前)")
     ap.add_argument("--dry-run", action="store_true")
     o = ap.parse_args(argv)
     if not o.no_thread and not (o.start and o.subject):
@@ -226,7 +232,8 @@ def main(argv: list[str]) -> int:
 def record_in_tree(o: argparse.Namespace, root: Path, env: dict[str, str]) -> int:
     """元のツリーには書かず、検証済みの更新を一時ツリーで作る。"""
     ROOT, L = root, root / "LICENSES"
-    problem = reading_date_problem(o, today)
+    outside_read = False
+    problem = reading_date_problem(o, utc_today())
     if problem:
         print(f"STOP: {problem}")
         return 2
@@ -248,6 +255,7 @@ def record_in_tree(o: argparse.Namespace, root: Path, env: dict[str, str]) -> in
             return 2
         if not same:
             print("注意: この件名は THREAD-CANDIDATES に無い。取得済みの会話との一致を確認し、候補外の読了として記録する。件数は census で確かめる")
+            outside_read = True
         row = f"{o.start}\t{o.subject}"
         if (title_key(o.subject), o.start) in {(k, d) for k, d, _t in read_rows(L)}:
             print(f"STOP: READ-THREADS に既に在る: {row}")
@@ -288,7 +296,12 @@ def record_in_tree(o: argparse.Namespace, root: Path, env: dict[str, str]) -> in
     if int(n) != old_n:
         # 再取得などによる候補の増減もここへ来る。--no-thread でも変わりうるので、
         # 件数差だけから、読んだことが母数を増やしたとは推定しない。
-        entry += f"（候補は {old_n} → {n}・今回の census による再集計）"
+        # 候補外の会話を読み、それだけで候補が 1 本増えたときは、読んだことが母数に入った理由そのもの (2026-12-03・採掘の指摘:
+        #   #6860 の Apertus の記録の形)。それ以外の増減は再取得などもありうるので、理由を推定しない
+        if outside_read and int(n) == old_n + 1:
+            entry += f"（候補は {old_n} → {n}・読んだ候補外の会話を母数に入れた）"
+        else:
+            entry += f"（候補は {old_n} → {n}・今回の census による再集計）"
     recent = old_recent if o.log_only else f"{o.date} に {entry}"
     new_cell = (f"| **未読スレッドの残り** | **{o.date} · {cell.group(2)}** | **候補 {n} 本のうち {read} 本を読んだ。"
                 f"{unread} 本は読んでいない**（直近の 1 件: {recent}）。 **それより前の")
@@ -476,7 +489,7 @@ def date_selftest() -> tuple[int, list[str]]:
     import hashlib
     import shutil
     repo = Path(__file__).resolve().parents[2]
-    today = datetime.date.today().isoformat()
+    today = utc_today().isoformat()
     cases = [
         ('invalid-calendar', '2026-02-30', False, False, False, False),
         ('invalid-format', 'tomorrow', False, False, False, False),
