@@ -246,6 +246,12 @@ A release combines a measurement and an illustration. Assume no exclusive right 
 
 Compare the public-discussion and candidate texts: [1.0 §9.2](ACD-1.0.txt#L369) · [1.4 §9.2](ACD-1.4.txt#L451).
 
+### Invoking the patent covenant before a ruling
+
+A manufacturer receives a demand under a claim within §8.1. No court has held the patent licence ineffective. The public-discussion covenant opens with a finding of ineffectiveness in a jurisdiction. The candidate expressly gives the covenant for every jurisdiction without waiting for such a finding. Check which text accompanied the release before treating a prior ruling as a prerequisite.
+
+[ACD-1.0 §8.6](ACD-1.0.txt#L352) · [ACD-1.4 §8.6](ACD-1.4.txt#L435).
+
 ### Tracing a purported termination to its source
 
 A distributor invokes a separate agreement and says ACD permissions have ended. The public-discussion text opens with an unqualified statement about termination. The candidate adds an instrument-specific limit in its first sentence and confines its description of termination provisions to the Work. Ask which instrument and which permission the distributor means before assessing the demand.
