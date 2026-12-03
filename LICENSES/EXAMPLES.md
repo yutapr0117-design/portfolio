@@ -272,6 +272,12 @@ A distributor invokes a separate agreement and says ACD permissions have ended. 
 
 Compare the public-discussion and candidate texts: [1.0 §10.4](ACD-1.0.txt#L405) · [1.4 §10.4](ACD-1.4.txt#L487).
 
+### A demand for the value of a permitted use
+
+After a business profits from permitted reuse, the Dedicator demands a share on the theory that the use lacked a legal basis. The public-discussion covenant addresses assertion of Covered Rights. The candidate also addresses a cause of action treating a permitted or purportedly permitted use as wrongful or without legal basis, and expressly excepts certain claims. Ask what the demand is for: an agreed payment for a supplied copy falls within a stated exception; a demand based solely on profitable reuse needs its own analysis.
+
+[ACD-1.0 §5.1](ACD-1.0.txt#L234) · [ACD-1.4 §5.1](ACD-1.4.txt#L268).
+
 ### A claim invoking the Dedicator’s own likeness
 
 A Dedicator features in footage alongside another participant. Version 1.0 describes the limits on rights granted and then says the instrument reaches nothing else. The candidate expressly preserves the Dedicator’s own conduct promises in §5, while retaining the exclusion of privacy permissions. Analyse each participant’s asserted right separately from a promise made by the Dedicator.
