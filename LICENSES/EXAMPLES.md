@@ -338,6 +338,12 @@ A Dedicator features in footage alongside another participant. Version 1.0 descr
 
 Compare the public-discussion and candidate texts: [1.0 §11.4](ACD-1.0.txt#L432) · [1.4 §11.4](ACD-1.4.txt#L519).
 
+### An archive exports one public-domain status for every country
+
+An archive converts an ACD notice on a recording into a single worldwide public-domain flag. In each version the surrender concerns Covered Rights, reaches the extent each jurisdiction permits and places the Work in the public domain where that act has effect. Preserve the notice and version in the export. A recipient assessing public-domain status in two countries still needs to identify the right and whether each country gives effect to surrender.
+
+[ACD-1.0 §3.1](ACD-1.0.txt#L173) · [ACD-1.4 §3.1](ACD-1.4.txt#L205).
+
 ### An indirect recipient alters an illustration
 
 A recipient receives an illustration through two intermediaries. The public-discussion text describes non-exercise as an alternative where waiver is unavailable and refers to persons receiving the Work from You. The candidate expressly covers indirect receipt and consent as well as non-exercise. Identify the alleged act and the forum before drawing any conclusion about enforceability.
