@@ -564,9 +564,9 @@ def _self_test() -> int:
         fixture = Path(temporary)
         scripts = fixture / ".github" / "scripts"
         scripts.mkdir(parents=True)
-        for name in ("_lib_io.py", "_lib_robots.py", Path(__file__).name):
+        for name in ("_lib_io.py", "_lib_robots.py", "_lib_applied_license.py", Path(__file__).name):
             shutil.copy2(Path(__file__).parent / name, scripts / name)
-        (fixture / "LICENSE").write_text(f"SPDX-License-Identifier: {acd}\n", encoding="utf-8")
+        (fixture / "LICENSE").write_text(f"SPDX-License-Identifier: LicenseRef-{acd}\n", encoding="utf-8")
         mp3, webp = fixture / MP3.name, fixture / WEBP.name
 
         # Keep the historical COMM repair before the strict modern writer.
@@ -602,7 +602,7 @@ def _self_test() -> int:
         )
         for name, source, protected in cli_cases:
             target_version = "ACD-2.7" if name == "different-applied-version" else acd
-            (fixture / "LICENSE").write_text(f"SPDX-License-Identifier: {target_version}\n", encoding="utf-8")
+            (fixture / "LICENSE").write_text(f"SPDX-License-Identifier: LicenseRef-{target_version}\n", encoding="utf-8")
             mp3.write_bytes(source)
             webp.write_bytes(legacy_webp if name == "legacy-webp" else public_webp)
             for attempt in (1, 2):
