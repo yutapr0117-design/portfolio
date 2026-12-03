@@ -449,7 +449,7 @@ seem like it's the only appropriate license for work on the general topic**"*。
 organisation, jurisdiction, or field of endeavour."* は**答えではあるが、届くのが遅い。**
 
 **そして同じスレッドは、この異議が名称変更で解けることも示している** ——氏は改名後に
-*"It's reasonably clear now that this is just a license published by a single organization"* と
+[*"It's reasonably clear now that this is just a license published by a single organization"*](rounds/2022-04-license-review-open-logistics-license-observed-14of15.txt#L213) と
 評価を変えている。**したがって「改名」は実在する選択肢である。1.2 はまだ凍結も提出もされていない。**
 
 **それでも改名しない。理由を 3 つ、費用の側から述べる。**
