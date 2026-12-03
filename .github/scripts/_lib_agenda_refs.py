@@ -56,13 +56,30 @@ def pairs(text: str) -> list[tuple[int, str, str]]:
     return out
 
 
+def _markdown_files(root: Path) -> list[str]:
+    """git が追う *.md。git の外 (Check の自己検査が作る一時の tree) では root の下を歩く (2026-12-03・統合の観測: #6972 の
+    _selftest_case_local_sources が git でない一時の dir で Check 471 を回し、ここの git ls-files が 128 で落ちて Check 489 が赤)。
+
+    >>> import tempfile
+    >>> with tempfile.TemporaryDirectory() as d:
+    ...     _ = (Path(d) / "a.md").write_text("x", encoding="utf-8")
+    ...     _markdown_files(Path(d))
+    ['a.md']
+    """
+    try:
+        out = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--", "*.md"], capture_output=True, check=True,
+                             env={k: v for k, v in __import__("os").environ.items() if not k.startswith("GIT_")}).stdout
+        return [x for x in out.decode().split("\0") if x]
+    except (OSError, subprocess.CalledProcessError):
+        return sorted(p.relative_to(root).as_posix() for p in root.rglob("*.md") if ".git" not in p.parts)
+
+
 def agenda_ref_problems(root: Path) -> tuple[int, list[str]]:
     """(照らした名指しの数, 指す冊にその議題の行も見出しも無い名指し)。"""
     lic = root / "LICENSES"
     owners = {p.name: owned_agendas(p.read_text(encoding="utf-8")) for p in lic.glob("ACD-1.*-CHANGELIST*.md")}
-    files = subprocess.run(["git", "ls-files", "-z", "--", "*.md"], cwd=root, capture_output=True, check=True).stdout
     seen, bad = 0, []
-    for rel in sorted(x for x in files.decode().split("\0") if x and not x.startswith(_SKIP)):
+    for rel in sorted(x for x in _markdown_files(root) if not x.startswith(_SKIP)):
         path = root / rel
         if not path.is_file():
             continue
