@@ -1,6 +1,7 @@
 ---
 file: LICENSES/EXAMPLES.md
 audience: reviewers, adopters, legal, ai, human
+clause-numbers: ACD-1.4
 last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-1.4.txt (the text these examples read; where an example and the text differ, the text governs) / LICENSES/ACD-1.0.txt (the text posted to license-discuss, compared in section 4) / LICENSES/FAQ.md (questions and answers)
 ---
