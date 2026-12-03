@@ -475,6 +475,17 @@ def run(ctx):
             bad += [f"(l) {_f_l.name}: {_m_l.group(1)}: {problem}"
                     for problem in redline_count_problems(_claim_l, text(_rl))]
 
+    # (j2) 英文の理由の 1 枚 (REASONS-1.0-TO-1.4.md・議題 62) の項が 1.1〜1.4 の変更一覧の和と 1 対 1 (2026-12-03・機械層)。
+    #   1.1 の箇条は凍結した歴史の hash で、1.2〜1.4 は各 CHANGELIST の付録で照らす。ADVISORY (BLOCKING は 1 週見てから合議)
+    import doctest as _dt_j2
+    import _lib_reasons_sheet as _rs_j2
+    _bad_j2 = _rs_j2.problems(L)
+    if _dt_j2.testmod(_rs_j2, verbose=False).failed:
+        _bad_j2.append("_lib_reasons_sheet の doctest が失敗")
+    check(not _bad_j2, "Check 498 (j2) (ADVISORY): 英文の理由の 1 枚の項が ACD-1.1〜1.4 の変更一覧の和と 1 対 1 (抜け・余り・文・link・E 番号・件数)",
+          f"Check 498 (j2) (ADVISORY): {_bad_j2[:5]}。1 枚は各版の変更一覧から写すだけの約束 (議題 62)。項を足すか直すときは源の箇条と同じ文にする",
+          blocking=False)
+
     check(not soft_j, "Check 498 (ADVISORY): 「1.0 から何が変わったか」の下書きの語数と条の数が草案と一致",
           f"Check 498 (ADVISORY): {soft_j}。下書きの語数は切り替えの日に prepare_version_freeze.py --report の値へ直す", blocking=False)
 
