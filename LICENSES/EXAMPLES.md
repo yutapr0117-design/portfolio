@@ -258,6 +258,12 @@ A Dedicator features in footage alongside another participant. Version 1.0 descr
 
 Compare the public-discussion and candidate texts: [1.0 §11.4](ACD-1.0.txt#L432) · [1.4 §11.4](ACD-1.4.txt#L519).
 
+### An altered illustration carries a false credit
+
+A gallery changes an illustration and falsely credits the original artist with creating the altered version. The public-discussion exception expressly names the covenant in §12.2. The candidate applies the false-attribution boundary to three mechanisms: waiver, covenant and consent. When assessing a complaint, identify the statement alleged to be false and the mechanism invoked to justify it.
+
+[ACD-1.0 §12.5](ACD-1.0.txt#L472) · [ACD-1.4 §12.5](ACD-1.4.txt#L557).
+
 ### An indirect recipient alters an illustration
 
 A recipient receives an illustration through two intermediaries. The public-discussion text describes non-exercise as an alternative where waiver is unavailable and refers to persons receiving the Work from You. The candidate expressly covers indirect receipt and consent as well as non-exercise. Identify the alleged act and the forum before drawing any conclusion about enforceability.
