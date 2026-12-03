@@ -320,6 +320,12 @@ A search project distributes normalisation offsets computed from an ACD corpus t
 
 [ACD-1.0 §1.7](ACD-1.0.txt#L78) · [ACD-1.4 §1.7](ACD-1.4.txt#L109).
 
+### An editor later acquires a supplier’s rights
+
+An editor applies ACD to a catalogue containing a supplier’s photograph, then acquires specified rights in that photograph a year later. Both versions preserve rights held by another person. The candidate expressly includes rights the Dedicator holds now or in future. Record which rights the transfer conveyed, its effective date and whether the notice identified the photograph as part of the Work. The later transfer alone cannot establish permission at the earlier release date.
+
+[ACD-1.0 §2.7](ACD-1.0.txt#L142) · [ACD-1.4 §2.7](ACD-1.4.txt#L184).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
