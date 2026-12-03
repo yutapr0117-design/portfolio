@@ -278,6 +278,12 @@ A Dedicator features in footage alongside another participant. Version 1.0 descr
 
 Compare the public-discussion and candidate texts: [1.0 §11.4](ACD-1.0.txt#L432) · [1.4 §11.4](ACD-1.4.txt#L519).
 
+### Testing two permissions for a restoration
+
+A museum restoring a film invokes both a copyright licence and the author’s consent to alterations. The public-discussion independence clause names Sections 3 through 6. The candidate expressly extends independence to every grant, permission, consent and covenant. Assess the consent on its own terms, including its subject matter and applicable law; evidence that the copyright licence operates does not establish that the consent is enforceable.
+
+[ACD-1.0 §2.4](ACD-1.0.txt#L121) · [ACD-1.4 §2.4](ACD-1.4.txt#L154).
+
 ### An indirect recipient alters an illustration
 
 A recipient receives an illustration through two intermediaries. The public-discussion text describes non-exercise as an alternative where waiver is unavailable and refers to persons receiving the Work from You. The candidate expressly covers indirect receipt and consent as well as non-exercise. Identify the alleged act and the forum before drawing any conclusion about enforceability.
