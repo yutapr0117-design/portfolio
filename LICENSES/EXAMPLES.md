@@ -410,6 +410,12 @@ A catalogue labels an artwork as carrying an unconditional worldwide waiver of a
 
 [ACD-1.0 §12.1](ACD-1.0.txt#L450) · [ACD-1.4 §12.1](ACD-1.4.txt#L535).
 
+### A cross-border release is said to select the server’s courts
+
+A distributor hosts files in one country for users in several others and asserts that ACD selects the courts at the server’s location. Both versions expressly specify no governing law and no forum. The public-discussion text also describes the intention that the dedication operate under the law of each place of use. The candidate omits that explanation. Neither wording supplies the claimed choice of court; check separately for an agreement between the parties.
+
+[ACD-1.0 §15.7](ACD-1.0.txt#L543) · [ACD-1.4 §15.3](ACD-1.4.txt#L616).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
