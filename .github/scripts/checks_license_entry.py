@@ -407,6 +407,24 @@ def _self_test() -> int:
         ("plain-wrong-version", f"{other} is the text for approval.", False, False),
     )
     evidence = []
+    # 472n の照合先 (rounds/・本文) と引用の照合を 16 回の consumer で 1 度だけ計算する (2026-12-03・機械層)。1 回の run() は
+    #   約 3.4 秒で、うち 2.4 秒が present・0.8 秒が load_sources —— 16 回で CI の Check 489 の上限 60 秒を越えた (run 47126052591)。
+    #   どちらも open() で読み、差し替えるのは submission の Path.read_text だけなので、case の間で値は変わらない。
+    import verify_dossier_quotations as vdq
+    real_load, real_present, loaded, found, loads = vdq.load_sources, vdq.present, {}, {}, []
+
+    def load_once(root=".", cache=True):
+        key = (str(root), cache)
+        if key not in loaded:
+            loads.append(key)
+            loaded[key] = real_load(root, cache)
+        return loaded[key]
+
+    def present_once(quote, blob):
+        key = (quote, id(blob))   # blob は loaded が持ち続けるので id は使い回されない
+        if key not in found:
+            found[key] = real_present(quote, blob)
+        return found[key]
     for name, sentence, expected_before, expected_after in consumer_cases:
         changed = original.replace(marker, sentence + "\n\n" + marker, 1) if sentence else original
 
@@ -425,7 +443,8 @@ def _self_test() -> int:
                         raise AssertionError(f"duplicate consumer check: {label}")
                     outcomes[label] = bool(condition)
 
-            with patch.object(Path, "read_text", substituted_read):
+            with patch.object(Path, "read_text", substituted_read), patch.object(vdq, "load_sources", load_once), \
+                    patch.object(vdq, "present", present_once):
                 consumer(SimpleNamespace(ROOT=root, check=check))
             required = {f"Check 472{letter}" for letter in "lmnop"}
             if set(outcomes) != required:
@@ -438,6 +457,8 @@ def _self_test() -> int:
             count += 1
     if read_text(submission_path, encoding="utf-8") != original:
         raise AssertionError("self-test modified the repository submission")
+    if loads != [(str(root), False)] or not found:
+        raise AssertionError(f"472n の照合先を 1 度だけ読む memo が働いていない: loads={loads}, present={len(found)}")
     print(json.dumps({"consumer_controls": evidence}, ensure_ascii=False))
     print(f"self-test: {count} passed (8 actual consumer cases, before and after)")
     return 0
