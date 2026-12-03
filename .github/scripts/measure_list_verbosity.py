@@ -249,7 +249,9 @@ def voice_selftest_errors():
     bad = []
     for label, body, expected in cases:
         with tempfile.TemporaryDirectory() as directory:
-            for lst, sender, text in [(LISTS[0], "yuta.yokoi at example.test", body),
+            # 自分の通は OUR_MAILBOXES の完全一致で決まる (main の判定)。表示名や似た local part では数えない
+            ours_sender = next(iter(OUR_MAILBOXES)).replace("@", " at ")
+            for lst, sender, text in [(LISTS[0], ours_sender, body),
                                       (LISTS[1], "someone at example.test", own)]:
                 msg = ("From author at example.test  Mon Jan  1 00:00:00 2024\n"
                        f"From: {sender} (Author)\nDate: 1 Jan 2024 00:00:00 +0000\n\n{text}\n")
