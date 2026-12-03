@@ -440,6 +440,12 @@ A manufacturer dedicates a firmware image that includes a separable calibration 
 
 [ACD-1.0 §2.1](ACD-1.0.txt#L109) · [ACD-1.4 §2.1](ACD-1.4.txt#L140).
 
+### An archive exports one public-domain status for every country
+
+An archive converts an ACD notice on a recording into a single worldwide public-domain flag. In each version the surrender concerns Covered Rights, reaches the extent each jurisdiction permits and places the Work in the public domain where that act has effect. Preserve the notice and version in the export. A recipient assessing public-domain status in two countries still needs to identify the right and whether each country gives effect to surrender.
+
+[ACD-1.0 §3.1](ACD-1.0.txt#L173) · [ACD-1.4 §3.1](ACD-1.4.txt#L205).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
