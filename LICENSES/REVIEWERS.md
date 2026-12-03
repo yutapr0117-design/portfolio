@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: OSI license-discuss / license-review participants, licence reviewers, anyone arriving from the mailing list
-last-updated: 2026-12-02
+last-updated: 2026-12-03
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (the frozen successor this repository applies since 2026-11-23) / LICENSES/FROZEN.md (freeze + venue, single source) / LICENSES/rounds/2026-08-26-license-discuss-sent.txt (what was actually sent) / LICENSES/ACD-1.0.submission.md (the packet prepared for license-review)
 ---
@@ -216,7 +216,7 @@ analysis in this directory, much of which was written against 1.0; this page cit
 
 ## Status
 
-**ACD-1.0 was posted to `license-discuss` on 2026-08-26 and received ([the message as sent](rounds/2026-08-26-license-discuss-sent.txt)). No responses in the archive when last read, 2026-12-02 00:24 UTC.** (The November archives held seven messages on `license-discuss` and one on `license-review`, all on other licences — the newest four, 2026-11-28 to 11-30, discuss two other proposals; no December archive existed yet — see `OSI-EVENTS-2026-12.md`.) That list is for general
+**ACD-1.0 was posted to `license-discuss` on 2026-08-26 and received ([the message as sent](rounds/2026-08-26-license-discuss-sent.txt)). No responses in the archive when last read, 2026-12-03 01:40 UTC.** (The November archives held seven messages on `license-discuss` and one on `license-review`, all on other licences — the newest four, 2026-11-28 to 11-30, discuss two other proposals; no December archive existed yet — see `OSI-EVENTS-2026-12.md`.) That list is for general
 discussion — it is **not** the approval venue. Nothing has been submitted to `license-review`,
 and nothing has been submitted to SPDX. SPDX asks for substantial real-world use, this work has
 one adopter, and we are not submitting something that does not meet the stated bar.
