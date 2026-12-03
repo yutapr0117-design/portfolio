@@ -169,7 +169,7 @@ Lawrence Rosen 氏 2020-08-18（`license-discuss`）は、承認済みの BSD �
 
 ### 2026-11-16 —— 2013 年の理事は、立証の責任を提出者に置き、「必要であること」をその 3 つ目に挙げた（`review-readings-2.md` §1.253・portfolio-2f）
 
-Josh Berkus 氏 2013-11-07（`license-review`）*"As a new license proposer, the burden is on you to prove to a majority of the OSI board that your license is: - open source - legally valid - needed"*、続けて [*"And note that we haven't even begun the non-proliferation arguments yet, which will also be substantial."*](rounds/2013-11-license-review-sfsl-berkus-burden-three-observed.txt#L41-L42) 2015 年の同氏の 4 つの問い（`review-readings.md` §1.179）と同じ線で、「必要であること」は B10 の問いを提出者の立証の責任として述べている。**逆側**: 1 人の理事の言い方で、理事会の規則の文ではない。「増殖の議論はその後」とあるので、差の立証が通っても次の問いが残る。
+Scripting Free Software License の審査で Josh Berkus 氏が提出者に述べた三点（`license-review`、2013-11-07）[*"As a new license proposer, the burden is on you to prove to a majority of the OSI board that your license is: - open source - legally valid - needed"*](rounds/2013-11-license-review-sfsl-berkus-burden-three-observed.txt#L33-L39)、続けて [*"And note that we haven't even begun the non-proliferation arguments yet, which will also be substantial."*](rounds/2013-11-license-review-sfsl-berkus-burden-three-observed.txt#L41-L42) 2015 年の同氏の 4 つの問い（`review-readings.md` §1.179）と同じ線で、「必要であること」は B10 の問いを提出者の立証の責任として述べている。**逆側**: 1 人の理事の言い方で、理事会の規則の文ではない。「増殖の議論はその後」とあるので、差の立証が通っても次の問いが残る。
 
 ### 2026-11-16 —— 明示の特許許諾が無ければ強く反対する、共同体にとっての必要を説明せよ（`gap-measurements.md` §1.149・古い節の反映）
 
