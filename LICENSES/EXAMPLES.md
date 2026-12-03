@@ -240,6 +240,12 @@ A publisher extracts an entire catalogue containing independently licensed entri
 
 Compare the public-discussion and candidate texts: [1.0 §7.2](ACD-1.0.txt#L299) · [1.4 §7.2](ACD-1.4.txt#L380).
 
+### A service passes a usage threshold
+
+A service using an ACD library grows from a pilot to a million users. A procurement reviewer asks whether crossing that threshold triggers a licence payment. Both texts grant the §4.1 licence without conditions. The candidate specifically names revenue, scale of use and number of users served. Those additions give the reviewer direct wording for the procurement question without implying that the earlier version imposed a threshold.
+
+[ACD-1.0 §4.3](ACD-1.0.txt#L202) · [ACD-1.4 §4.3](ACD-1.4.txt#L234).
+
 ### An unprotected fact beside a protected illustration
 
 A release combines a measurement and an illustration. Assume no exclusive right subsists in the measurement in the relevant jurisdiction. Version 1.4 expressly ties its existing-freedom statement to that right; its next sentence concerns a subsisting right the Dedication reaches. Specify the material and the right each time instead of treating the status of the measurement as a conclusion about the whole release.
