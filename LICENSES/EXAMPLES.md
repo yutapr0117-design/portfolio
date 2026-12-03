@@ -380,6 +380,12 @@ A maintainer asks an author to sign an additional contributor agreement before a
 
 [ACD-1.0 §2.6](ACD-1.0.txt#L135) · [ACD-1.4 §2.6](ACD-1.4.txt#L168).
 
+### Relying on the licence where surrender succeeds
+
+A recipient is asked to produce a finding that surrender failed before it may rely on the copyright licence. The public-discussion text calls the licence redundant but still available where surrender is effective. The candidate states expressly that the licence is granted whether or not surrender succeeds. Under either wording, asking the recipient to prove failure adds a prerequisite the clause does not impose.
+
+[ACD-1.0 §4.4](ACD-1.0.txt#L209) · [ACD-1.4 §4.4](ACD-1.4.txt#L242).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
