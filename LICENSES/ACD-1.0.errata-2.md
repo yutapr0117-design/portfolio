@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.errata-2.md
 audience: OSI license-discuss / license-review participants, licence reviewers, a future drafter
-last-updated: 2026-11-30
+last-updated: 2026-12-03
 reachable-via: ACD-1.0.errata.md
 canonical-ref: LICENSES/ACD-1.0.errata.md (the count, the reasons nothing is fixed, and rows E1–E58) / LICENSES/ACD-1.0.txt (frozen text)
 ---
