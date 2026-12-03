@@ -505,8 +505,8 @@
 2007-11-30	Take 3: Editors and Trackers
 2007-12-03	When to evaluate dual licenses
 2007-12-07	EULA and Modifed BSD
+2007-12-19	Æsthetic Permissive License - For Approval
 2007-12-21	Microsoft use of the term "Open Source"
-2007-12-28	?sthetic Permissive License - For Approval
 2008-01-02	Code of Conduct for OSI Mailing Lists
 2008-01-02	New Moderation Policy Re: Code of Conduct for OSI Mailing Lists
 2008-01-07	OSL 3.0 Explained
