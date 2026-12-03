@@ -1,8 +1,8 @@
 ---
 file: .github/scripts/moved_clauses.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
-canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 16) / .github/scripts/make_redline.py (凍結した版どうしの語の差)
+last-updated: 2026-12-03
+canonical-ref: LICENSES/ACD-1.5-CHANGELIST-3.md (合議の記録・議題 16) / .github/scripts/make_redline.py (凍結した版どうしの語の差)
 ---
 
 # .github/scripts/moved_clauses.py
