@@ -446,6 +446,12 @@ An archive converts an ACD notice on a recording into a single worldwide public-
 
 [ACD-1.0 §3.1](ACD-1.0.txt#L173) · [ACD-1.4 §3.1](ACD-1.4.txt#L205).
 
+### A rights register labels an interest non-transferable
+
+A register says that an interest in a collection cannot be transferred. A reviewer concludes ACD has waived it. In both texts §3.3 asks two narrower questions: does the jurisdiction disallow surrender of this Covered Right, and does it permit waiver? A statement about transfer answers neither by itself. Record the legal basis for each proposition before marking the right waived in the register.
+
+[ACD-1.0 §3.3](ACD-1.0.txt#L184) · [ACD-1.4 §3.3](ACD-1.4.txt#L216).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
