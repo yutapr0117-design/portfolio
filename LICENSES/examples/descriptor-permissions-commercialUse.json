@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "permissions.commercialUse",
+  "observedValue": true,
+  "descriptorClause": "4.1",
+  "relatedClause": "11.4",
+  "scenario": "A business sells a product containing a recording of an identifiable speaker.",
+  "supportedReading": "The Covered Rights licence permits commercial purposes.",
+  "unsupportedInference": "The commercial-use flag establishes the speaker's consent to an advertising campaign."
+}
