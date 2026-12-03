@@ -266,6 +266,12 @@ A release combines a measurement and an illustration. Assume no exclusive right 
 
 Compare the public-discussion and candidate texts: [1.0 §9.2](ACD-1.0.txt#L369) · [1.4 §9.2](ACD-1.4.txt#L451).
 
+### A patent holder joins a software release
+
+A programmer owns the code and a separate company holds a patent claim covering it. Both apply the Dedication. The public-discussion definition identifies a Dedicator by Covered Rights. The candidate also names patent claims and Moral Rights. For the company, trace its own act of dedication and the scope of the claim under Section 8. The programmer’s release notice alone cannot establish the company’s participation.
+
+[ACD-1.0 §1.3](ACD-1.0.txt#L48) · [ACD-1.4 §1.4](ACD-1.4.txt#L84).
+
 ### Tracing a purported termination to its source
 
 A distributor invokes a separate agreement and says ACD permissions have ended. The public-discussion text opens with an unqualified statement about termination. The candidate adds an instrument-specific limit in its first sentence and confines its description of termination provisions to the Work. Ask which instrument and which permission the distributor means before assessing the demand.
