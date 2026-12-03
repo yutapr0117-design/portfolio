@@ -812,7 +812,9 @@ def run(ctx):
                                 capture_output=True, timeout=60,
                                 env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
             if _r.returncode != 0 or not re.search(_want, _r.stdout):
-                _bad489.append(f"{_args[0]}: rc={_r.returncode} {(_r.stderr or _r.stdout)[-160:]!r}")
+                # どの対照が落ちたかを読めるように、失敗を名指す行を拾う (2026-12-03・統合の観測: 末尾 160 字では読めなかった)
+                from _lib_ci_probe_table import failure_excerpt as _excerpt489
+                _bad489.append(f"{' '.join(_args)}: rc={_r.returncode} {_excerpt489(_r.stdout, _r.stderr)!r}")
         except subprocess.TimeoutExpired:
             _bad489.append(f"{_args[0]}: 60 秒で終わらない")
     from _lib_freeze_companions import selftest_errors as _companion_selftest489
