@@ -1,0 +1,10 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "reservationsAndLimits.fieldOfUseRestriction",
+  "observedValue": false,
+  "descriptorClause": "4.3",
+  "scenario": "A research institute and a commercial team use the same ACD component in different fields.",
+  "supportedReading": "The licence grant does not condition permission on the field of use.",
+  "unsupportedInference": "The field-of-use flag supplies rights in separate proprietary inputs chosen by either team."
+}
