@@ -6,9 +6,73 @@ reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-6.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
 
-# 採掘の記録の続き（節 1.476 から）
+# 採掘の記録の続き（節 1.473 から）
 
-`ACD-1.0.review-readings-6.md` が BYTE-BUDGET の上限（200,000 B）の手前（180,647 B・2026-11-24）に来たので、節 1.476 からの節をここへ置く。節の形・反映の欄・引用の規律は readings-6 と同じ。節番号は readings-6 の続きで、文書をまたいで重ならない（Check 500 が重複を止める）。readings-6 の既存の節は動かしていない。
+`ACD-1.0.review-readings-6.md` が BYTE-BUDGET の上限（200,000 B）の手前（180,647 B・2026-11-24）に来たので、節 1.476 からの節をここへ置く。**2026-12-03 に、readings-6 の末尾の §1.473〜§1.475 もこの冊の冒頭へ無改変で移した**（readings-6 の byte の advisory を、引用を原資料の行へ結ぶ直しが越えたため）。節の形・反映の欄・引用の規律は readings-6 と同じ。節番号は readings-6 の続きで、文書をまたいで重ならない（Check 500 が重複を止める）。readings-6 のそれより前の節は動かしていない。
+
+## 1.473 「AI の学習への使用で発動する条項は、OSD 10 に実質的な問いを生む」（Sado 氏 2026・決める側ではない参加者）—— AI 向けの提出に OSD 10 を当てた記録は、学習を引き金にした**条件**についての 1 通だった。ACD の §6 は学習を名指して許し、条件を置かない（2026-11-24）
+
+`ACD-1.0.submission-osd.md` の OSD 10 の行は、反論を *"§6 is written around a particular technology"* と立て、*"§6's subject matter is technological; its effect is a grant with no technological predicate"* と答えている。この答えを、AI 向けの提出に OSD 10 を当てた記録で確かめた。census の `DECIDERS` で数えた通のうち（その照合は Sado 氏を決める側に入れているが、Sado 氏は OSI の委員でも理事でもない —— 署名は *"Chairman, Open Source Group Japan"*、`review-readings.md` の §1 の記録も同じ。6d の指摘・2026-11-24）、本人の文に "OSD 10"・"technology-neutral" と、前後 300 字に AI・machine learning・model・training・LLM・neural のどれかが在る通は 4 通。AI 向けの提出に当てたのは次の 1 通で、分析の文書には無かった（`rounds/2004-to-2026-license-lists-rule-census-cited-observed-5of6.txt` に原文だけが在る）。
+
+| 発言 | 誰が | 当たり方 |
+| :-- | :-- | :-- |
+| *"In my view, AIAL-1.0 at least raises a substantial question under OSD #10, because its Transparency clause is triggered not only by redistribution, but also by use as input for further AI training. Its per-file and project-level attribution requirements also seem to raise questions under OSD #3 and #7. In addition, it is not clear how conditions derived from copyright can be imposed in a stable way on code for which copyright may not exist at all."* | Shuji Sado 氏 2026-03-14（`license-review`・AI-MIT / AIAL の審査・Open Source Group Japan の代表で、決める側ではない） | **支え（OSD 10 の行の答え・弱い）。** OSD 10 の問いを生んだのは、AI の学習への使用を**引き金にした条件**（Transparency clause）である。ACD-1.4 の §6.1 は学習を名指して許し（*"Computational Use of the Work is expressly permitted"*）、§10.1 は条件を課さない —— 技術を名指すことと、技術を条件の引き金にすることは別で、Sado 氏が問うたのは後者である。同じ通の後半（著作権が無いかもしれない code に著作権由来の条件を安定して課せるか）は、ACD-1.4 の §9 が機械生成物に権利があると前提せず、§10.1 が条件を課さないことで、問いの前提が生じない |
+
+ほかの 3 通: Berkus 氏 2023-08-17（Open Constitution License）は、本文の「technology-neutral」の節と、別の条の技術の特定が食い違うことを指摘した —— 本文の自己矛盾の指摘で、ACD-1.4 は自分を technology-neutral と述べる文を持たない。Rosen 氏 2007-01・2018-12 の 2 通は AI 向けの提出ではない。
+
+**読み。** OSD 10 の行の答え（主題は技術的だが、効果は技術を述語にしない許諾）は、AI 向けの提出に OSD 10 を当てた唯一の記録の線と一致する。ただしその記録は決める側の文ではなく、決める側（委員・理事）が AI 向けの提出に OSD 10 を当てた記録は、この語の当て方では Berkus 氏 2023 の本文の自己矛盾の指摘だけで、ACD の答えを支えも崩しもしない —— OSD 10 の行の支えとしては弱い。
+
+**逆側。** Sado 氏は AIAL の条件について書いたのであって、許しの側が技術を名指すことを OSD 10 に照らして良いとは書いていない。OSD 10 の本文は *"No provision of the license may be predicated on any individual technology or style of interface"* で、条件に限らず「provision」と書く —— §6 が「provision」で、学習という技術を名指すと読む審査者は、条件でなくても OSD 10 を持ち出しうる（`submission-osd.md` の行が立てた反論そのもの）。決める側ではない参加者の 1 通の読みで、委員会の基準ではない。
+
+**この節が establish しないこと。** 許しの側の技術の名指しが OSD 10 に当たらないこと。
+
+**反映**: 入口（`submission-osd.md` の OSD 10 の行に Sado 氏 2026-03-14 を「OSD 10 の問いは学習を引き金にした条件から生じた」の記録として・逆側に OSD 10 の "No provision" の語を・cd へ）。本文は変えない。
+
+## 1.474 OSI の事務局長の講演（ATO 2026・2026-11-23 に OSI の blog へ）—— 審査の手順と AI の投稿の方針には触れず、「オープンソース AI の固有の懸念を扱うと称するライセンスの、近ごろの緩やかな増殖」を語った（2026-11-24）
+
+6d の日次取得が見つけた OSI の blog の記事 "ATO 2026: The State of the Open Source Initiative"（`https://opensource.org/blog/ato-2026-the-state-of-the-open-source-initiative`・*"November 23, 2026"*・byline は Nick Vidal 氏）を読んだ。中身は All Things Open（2026-10）の "State of the Source" の講演の書き起こしで、話し手は OSI の事務局長 Duane O'Brien 氏である。**取得の方法**: オーナーが 2026-11-24 に取得を許し、portfolio-d7 の web-fetch の agent が 1 回で全文を読んだ（HTTP 200）。下の引用は agent が逐語として返した文で、HTML を rounds/ に無改変で置いてはいない —— 逐語の照合（`verify_dossier_quotations.py`）の対象外で、使う前に頁で当て直すこと。
+
+**問いと答え**（6d の依頼: 審査の手順と AI の利用の方針に触れているか）:
+
+- **審査の手順**: 一般的な言及だけ。*"We host the process to review licenses to see if they adhere to the Open Source Definition to protect user freedoms."*、*"We very much see our role as the conveners of community and distillers of community consensus."*、*"So the open source licenses aren't what they are because the OSI said they are."*。委員会・承認と却下の決め方・理事会からの委任・期限・手順の変更には**触れていない**。
+- **AI の投稿の方針**（moderators 2026-09-09・行動規範の改定・計画 §3.8 の 5・B14）: **触れていない**。
+- **件数**: *"the volume of licenses at least until this year had somewhat trickled off, right? There were fewer licenses coming in."*
+- **AI 向けのライセンス**: *"the recent slow proliferation of licenses that purport to address unique specific concerns related to open source AI has really re-energized this conversation."* —— OpenMDW・ModelGo ほか個別の名は出さない。
+- **用途の制限**: *"The license cannot implement fields of restriction."*
+- **入口の勧め**: *"I highly recommend joining the License Discuss list and just reading through the conversations as they come through"*
+
+**当たり方。**
+
+| 文 | ACD への当たり方 |
+| :-- | :-- |
+| *"the recent slow proliferation of licenses that purport to address unique specific concerns related to open source AI"* | **不利な面（B13・B10）。** OSI の事務局長が、AI の固有の懸念を扱うと称するライセンスを「増殖」の語で括った。ACD は前文で機械学習を名指す instrument で、審査者がこの括りに入れて読む余地がある。この発言は OSI の審査の基準ではなく、講演の 1 文である。同じ文の *"re-energized"* は論点が活きているという中立の語で、有利には数えない（cd の判断・2026-11-24）。**有利な読み**: ACD は条件を課さず（§10.1）、括られうる instrument（RAIL の用途の制限、OCL の頒布の規則、ModelGo の出力についての条件など）が持つ条件を持たない |
+| *"The license cannot implement fields of restriction."* | **有利な面（OSD 6）。** 用途の制限を置けないという事務局長の言明。ACD-1.4 の §4.3 は目的に条件を付けず、§10.1 は条件を課さない |
+| *"So the open source licenses aren't what they are because the OSI said they are."* | **両面。** OSI の承認は合意の蒸留だという自己規定。承認の重み（B2・採用）を OSI 自身が相対化する文で、承認されない間も採用は可能だという ACD の位置（`REVIEWERS.md`）と合うが、承認の価値を下げる読みにも使える |
+| *"I highly recommend joining the License Discuss list and just reading through the conversations"* | **支え（経路）。** license-discuss を読むことを勧める。ACD が license-discuss に先に出し、全アーカイブを読んできた経路（計画 §4・REVISION-PROTOCOL §3.6）に合う |
+
+**読み。** 審査の手順と AI の投稿の方針について、この記事は新しいことを何も言わない —— 計画 §3.8 と B14 の扱いは変えなくてよい。新しく記録すべきは、事務局長が AI 向けのライセンスを「増殖」と括ったことで、B13 の不利な側に置く材料である。
+
+**逆側。** 講演の書き起こしで、話し手の文としての正確さは書き起こしに依る。byline の Vidal 氏が書き起こしたか載せただけかを頁は述べない（agent の報告）。
+
+**この節が establish しないこと。** OSI が AI 向けのライセンスを審査で不利に扱うこと。
+
+**反映**: B13（事務局長の「増殖」の 1 文を不利な事実の候補として・cd へ）/ 入口（`OSI-EVENTS` の 2026-11 の行と PEER-REVIEW-WATCH に記事の存在と「審査の手順・AI の方針には触れない」を・6d へ）。本文は変えない。
+
+## 1.475 OSAID の FAQ の「explicit assertion」は 2026-11-24 の時点で変わっていない。OSAID の見直しの議論は 2026-11-10 に始まり、学習データと open weights の「どの条件で共有するか」を未決とした —— 入口が引く支えの見張り（2026-11-24）
+
+6d の依頼（入口 `REVIEWERS.md` の 2 行 —— "It has a use case" と "AI and ML" —— が OSAID の FAQ の *"we require an explicit assertion"* を §6・§8.4・§9 の支えに引くので、OSAID の見直しでその文が動けば支えが動く）で、FAQ の現物と見直しの公開の議論を見た。**取得の方法**: web-fetch の agent が 3 頁を 1 つずつ読んだ（オーナーが 2026-11-24 に取得を許した・HTTP 200）。agent は非公認の出典の引用を 125 字までに区切るので、下の引用は断片で、rounds/ に原文は無い —— 逐語の照合の対象外。
+
+- **FAQ**（`https://opensource.org/ai/faq`・"Are model parameters copyrightable?"・19 問の 15 問目）: 入口が引く 2 つの句は**在り、変わっていない** —— *"They may be free by nature, or a license or other legal instrument may be required to ensure their freedom."*、*"we require an explicit assertion accompanying the distribution of Parameters"*。頁に更新日の表示は無い（agent の報告）。
+- **見直しの議論**（`https://discuss.opensource.org/t/what-s-next-for-osaid-1-0-the-first-open-source-ai-salons/1458`・2026-11-10・返信 3）: 学習データについて *"Ideally, more models would share full training datasets under terms that allow for their use, study, sharing"*、open weights について *"the norms around what is shared and under what terms are unclear"*、参加者の声として *"Participants noted the need for information on use restrictions, provenance, and specifics on what is shared"*。返信の 1 つで Shuji Sado 氏（決める側ではない・2026-11-11）は *"I do not believe that major changes to the current definition are necessary"*（同じ文の頭に "Personally,"、続けて二値の基準を保つべきだと書く・4 通目 2026-11-11T09:08Z・discuss.opensource.org の topic 1458 の JSON で 2026-11-29 に逐語を確かめた。写しは rounds/ に無い）。
+- 2026-10-01 以降の他の話題（"Opening New Paths for Open Source"・"New website reflects OSI's evolving mission"・ATO 2026 の告知）は題だけを見て、本文は読んでいない。
+
+**当たり方。** 入口の 2 行が引く FAQ の句は、取得の日に在る。見直しの議論は「何をどの条件で共有するか」が不明確だと言い、使用の制限・来歴・共有するものの明細の情報を求める声を記録した —— ACD は Work（weights・data を含む・ACD-1.4 の §1.3）に条件を付けず（§10.1）、計算利用を明示に許す（§6.1）ので、「どの条件で」の問いに明示の答えを持つ側に立つ。**逆側**: 見直しの結論は出ていない。FAQ の句が見直しで変われば、入口の 2 行の支えが動く。OSAID は承認の基準ではない（入口の AI and ML の行が既にそう書く）。
+
+**この節が establish しないこと。** 見直しが FAQ の句を保つこと。
+
+**反映**: 入口（OSI-EVENTS / PEER-REVIEW-WATCH の見張りの行に「FAQ の explicit assertion の句は 2026-11-24 に在る・見直しの話題は discuss 1458」を・6d へ）。本文は変えない。
+
+§1.475 でこの文書は終わり、節 1.476 からは `ACD-1.0.review-readings-7.md` に続く（2026-11-24・BYTE-BUDGET の上限 200,000 B の手前で分けた。この文書の既存の節は動かしていない）。
 
 ## 1.476 「法がどう性格づけるかに関わらず、契約として採った法的地位の言明が採用者に確実さを与える」（Chestek 氏 2026）と「法の概念は好きなように書き換えられない」（Smith 氏 2024）—— 法域の法が決める問いを本文で先取りする文の、両側（議題 9・T142 の材料・2026-11-24）
 
