@@ -374,6 +374,12 @@ A distributor spends money localising a release. Its author later argues that th
 
 [ACD-1.0 §2.5](ACD-1.0.txt#L126) · [ACD-1.4 §2.5](ACD-1.4.txt#L160).
 
+### A project requires an agreement before accepting a patch
+
+A maintainer asks an author to sign an additional contributor agreement before accepting a patch. The public-discussion text expressly bars requiring a separate instrument as a condition of acceptance. The candidate says ACD itself needs no separate instrument to place a Contribution under it and leaves additional requests to project governance. Check which version the project offered at submission. The candidate does not establish that the author accepted the proposed agreement.
+
+[ACD-1.0 §2.6](ACD-1.0.txt#L135) · [ACD-1.4 §2.6](ACD-1.4.txt#L168).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
