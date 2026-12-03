@@ -1,0 +1,5 @@
+{
+  "$comment": "NON-OPERATIVE. Hypothetical examples of reading fields of the frozen descriptor ACD-1.4.machine.json: for each field, a supported reading and an inference the field does not support. The operative terms are LICENSES/ACD-1.4.txt; where an example and the text differ, the text governs. These are examples of reading, not legal advice. On 2026-12-03 every field, value and clause named here was checked against the frozen descriptor and the ACD-1.4 text. Prose examples are in LICENSES/EXAMPLES.md.",
+  "descriptor": "ACD-1.4.machine.json",
+  "examples": []
+}
