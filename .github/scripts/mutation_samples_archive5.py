@@ -299,8 +299,8 @@ MUTATIONS_ARCHIVE5 = [
     {
     "name": "Check 40a: devDependencies から stylelint が消える —— CSS lint の local binary が無くなり、npx の網越し取得に頼る (CI が外部に依存する)",
     "file": ROOT / "package.json",
-    "find": "\"stylelint\": \"17.16.0\"",
-    "replace": "\"stylelint-x\": \"17.16.0\"",
+    "find": "\"stylelint\": \"18.1.0\"",
+    "replace": "\"stylelint-x\": \"18.1.0\"",
     "check": CHECK,
 },
     {
