@@ -309,6 +309,17 @@
       "scenario": "A trainer publishes a model and a customer asks whether the weights themselves carry ACD.",
       "supportedReading": "The Work can be used as training input within the scope of section 6.1.",
       "unsupportedInference": "The training permission automatically applies ACD to the resulting weights."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "permissions.textAndDataMining",
+      "observedValue": true,
+      "descriptorClause": "6.1",
+      "relatedClause": "2.7",
+      "scenario": "A search pipeline combines an ACD corpus with articles acquired separately from a news provider.",
+      "supportedReading": "The mining permission covers the Dedicator's rights in the ACD corpus.",
+      "unsupportedInference": "Combining inputs extends that grant to the independent provider's articles."
     }
   ]
 }
