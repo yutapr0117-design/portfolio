@@ -98,6 +98,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 
 ## What nobody can tell you yet
 
+- **Applying ACD does not establish rights in generated material.** Under ACD-1.4 §§9.2–9.3, existing freedom is preserved wherever no right subsists. If a right within ACD's scope does subsist, ACD applies to it. Recipients need not classify each part as machine-generated to use the permissions.
 - **No lawyer has read this text**, and no court has tested it. If it matters to you, take advice.
 - **It is not OSI-approved** and not on the SPDX License List, so scanners may call it unknown
   ([FAQ A11](FAQ.md)).
