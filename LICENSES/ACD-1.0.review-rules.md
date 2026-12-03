@@ -558,7 +558,7 @@ and updating it **requires approval from the project manager**"* として**も�
 | 2007-12-12 | *"the license approval process has been dramatically revised"* | Ernest Prabhakar 氏（OSI Board Observer） |
 | 2007-12-19 | 新しい手順の最初の提出が 5 項目を並べ、4 番目が *"Results of Any Legal Analysis Available"* で、答えは *"None."* | Sean B. Palmer 氏 |
 | 2014-03-13 | *"our process requires"*、*"Describe any legal review the license has been through, and provide results of any legal analysis if available"* | Luis Villa 氏 |
-| 2023〜 | *"Describe any legal review the license has been through, including whether it was drafted by a lawyer."* | 作業部会の勧告（2023-01-26）の語で、いまの手順ページの語 |
+| 2023〜 | [*"Describe any legal review the license has been through, including whether it was drafted by a lawyer."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28) | 作業部会の勧告（2023-01-26）の語で、いまの手順ページの語 |
 
 **言えること。** 手順の語は「法律家の分析を出す」から「受けたレビューを述べる」へ動いた。委員長の 2024-12-18 の *"we do not require review by a lawyer, only recommend it. That is not a blocker."* はこの続きにある。
 
