@@ -1,0 +1,45 @@
+Source: OSI license-review public archive, 2019-December.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-03)
+Source-copy-mtimes-UTC: license-review-2019-December.txt=2026-10-24T12:28:30Z
+Messages: 1 selected from 14 subject-filter matches.
+Subject-filter: literal "[license review] Mulan PSL V1"
+Selected-subjects: ["[license review] Mulan PSL V1"]
+Senders: Simon Phipps
+Position: Not addressed to us. Observed. The message is kept whole, including the passage it quotes inline.
+
+----- begin verbatim -----
+From webmink at opensource.org  Fri Dec  6 09:59:06 2019
+From: webmink at opensource.org (Simon Phipps)
+Date: Fri, 6 Dec 2019 10:59:06 +0100
+Subject: [License-review] [license review] Mulan PSL V1
+In-Reply-To: <b6727e28-206c-d4f5-595c-e9c4c80b2ec2@pku.edu.cn>
+References: <026901d5a9ae$b1e5f8e0$15b1eaa0$@pku.edu.cn>
+ <527ac956-a32b-a59d-2743-68d23ed7e37e@piana.eu>
+ <39e81f41-8302-0050-a92c-82b8e64e8ad2@pku.edu.cn>
+ <3981ed31-f83b-c87d-0774-26c5657227db@berkus.org>
+ <b6727e28-206c-d4f5-595c-e9c4c80b2ec2@pku.edu.cn>
+Message-ID: <CAA4ffp_fMen3dDXGsRspriSX-Px8+_y6_it81HCDm5fEqJXbBw@mail.gmail.com>
+
+On Fri, 6 Dec 2019, 04:05 zhou minghui, <zhmh at pku.edu.cn> wrote:
+
+>
+> How should I proceed here (sorry I'm clumsy on this)? Should I modify
+> the original license, e.g., adding this statement in the license, and
+> submit again?
+>
+
+Please collect all the suggestions the list offer and then make a revised
+submission with a new version number that includes all the changes you
+intend to make, with an explanation of each change in the submission email
+(ideally with citations!). That way we have a single email to refer to in
+the final approval process.
+
+Thanks
+
+Simon (moderator)
+
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20191206/87ba84ed/attachment-0001.html>
+

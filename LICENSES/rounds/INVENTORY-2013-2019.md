@@ -27,6 +27,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2015-05・08 | `license-discuss` | **観測（Apache の第三者ライセンス方針の 2 件名から 7 通・下流の一覧は各組織が決める、opensource.org からの返信）** | `2015-05-and-08-license-discuss-apache-third-party-policy-observed.txt` |
 | 2019-08 | `license-discuss` | **観測（"For Public Comment: The Libre Source License" から 4 通・個人の起草者に示された順序、list に出すことの適否）** | `2019-08-license-discuss-libre-source-license-observed.txt` |
 | 2019-12 | `license-review` | **観測（Piana 氏の 1 通・正本の言語は 1 つに）** | `2019-12-license-review-mulan-psl-piana-one-authoritative-version-observed.txt` |
+| 2019-12 | `license-review` | **観測（license-review 2019-12 の Mulan PSL V1 から 1 通・Phipps 氏・改訂版の提出の形）** | `2019-12-license-review-mulan-psl-phipps-new-version-number-observed.txt` |
 | 2019-12 | `license-review` | **観測（提出者の 1 通・正本を 1 つにする文を v2 で足した）** | `2019-12-license-review-mulan-psl-v2-chinese-prevails-observed.txt` |
 | 2019-12 | `license-review` | **観測（Piana 氏の 1 通・訳の不具合で同名の別のライセンスが生まれる）** | `2019-12-license-review-mulan-psl-piana-translation-glitch-observed.txt` |
 | 2015-10 | `license-discuss` | **観測（"Short permissive no attribution required open source license" から 4 通・公有化の献呈と帰属を求めない fallback の提案、「十分すぎるほど在る」）** | `2015-10-license-discuss-short-permissive-no-attribution-observed.txt` |

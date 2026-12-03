@@ -191,3 +191,22 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **反映**: B1（Villa 氏 2019「pro se の要約は pro se のライセンスと同じ扱い」・不利・ドシエ役へ）/ B2（Chestek 氏 2024「承認が今要る事情があるか」・ドシエ役へ）/ §10.1 の説明の材料（Smith 氏 2025 の Freedom Zero）/ objection-map の冒頭の説明（2019 年の委員長の案の形・ドシエ役へ）/ errata なし。
 
 同じ直しで戻る残りの会話も全文で読んだ —— "OSI definition"（`license-discuss` 2021-01）は法人を締め出すライセンスが OSD 5 に反するという既存の読みの確認で（ACD §4.3 は利用者の属性・規模・目的に条件を付けない）、"Google v. Oracle"（2021-04）は判決の紹介、"License pages cleanup project underway"（2023-03）は承認済みの一覧の頁と 2007 年より前の承認の記録の探索で、どれも新しい論点はない。
+
+## 1.521 審査の中で版を重ねた前例 —— CAL は 4 つの版を出し、承認は最後の版を名指した（Chestek 氏 2020-02）・改訂版は新しい版番号で、全ての変更と理由を 1 通に（Phipps 氏 2019-12）（議題 64・B1・B13・2026-12-03）
+
+**方法**: 議題 64（門の読みの後の本文の作業場）で統合が「確定しない版を飛ばして次の版を出した前例」を求めた。repo の review-precedents・readings・board-decisions を grep しても記録が無かったので、写し（`~/osi-archive-cache` の `license-review` 2019-04〜2020-03）で CAL の会話の件名の版を追い、決める側の通を全文で読んだ。CAL の通は既に rounds/ の 61 の分冊に在る。Phipps 氏の通は、提出者の返信の中の引用としてだけ在ったので、原文の 1 通を rounds/ に置いた。役は在任の表（Chestek 氏は 2019-02〜2025-03 の委員長）と理事会の議事録で確かめた（Phipps 氏は [2019-11-12](https://opensource.org/meeting-minutes/minutes2019fallf2f) と [2020-01-10](https://opensource.org/meeting-minutes/minutes20200119) の理事の一覧に名が在る。2019-12-13 の議事録は公開の一覧に無い。委員会の役はこの議事録では分からない）。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| [*"I am withdrawing Beta 2 and substituting Beta 3."*](rounds/2019-04-license-review-cal-approval-observed-29of61.txt#L87) / [*"Based upon ongoing discussions with the license review committee, I am withdrawing Beta 3 and substituting Beta 4 (here attached)."*](rounds/2019-04-license-review-cal-approval-observed-36of61.txt#L176-L177) | Van Lindberg 氏 2019-08-22・2019-12-04（提出者） | 事実。審査の中で版を取り下げ、次の版と差し替えた |
+| [*"The four versions of the license submitted were heavily reviewed, in discussion for five months with over 350 emails submitted to license-review."*](rounds/2020-02-license-review-cal-chestek-text-severability-7-6-observed.txt#L48-L50) | Pamela Chestek 氏 2020-02-09（委員長・在任の表・委員会の勧告の _Notes_） | 決める側は、4 つの版を出したことを審査の厚さとして書いた |
+| [*"approved the Cryptographic Autonomy License, Beta 4"*](rounds/2019-04-license-review-cal-approval-observed-59of61.txt#L44) / [*"The vote was 8 in favor of approval, 0 opposed, 1 abstention, and 2 members not present."*](rounds/2019-04-license-review-cal-approval-observed-59of61.txt#L47-L48) | 同じ人 2020-02-14（理事会の決定の告知） | 承認は版を名指して付く |
+| [*"Please collect all the suggestions the list offer and then make a revised submission with a new version number that includes all the changes you intend to make, with an explanation of each change in the submission email (ideally with citations!). That way we have a single email to refer to in the final approval process."*](rounds/2019-12-license-review-mulan-psl-phipps-new-version-number-observed.txt#L31-L35) | Simon Phipps 氏 2019-12-06（moderator と署名・理事、上の議事録） | 改訂版の提出の形を、Mulan PSL の提出者に求めた |
+
+**ACD への当て。** (1) **議題 64（有利）**: 承認は出された特定の版に付く。CAL は審査の中で版を 3 度差し替え、委員長の勧告はそれを「4 つの版が厚く審査された」と書き、理事会は Beta 4 を名指して承認した。ACD が門の後の改善を新しい版の名で積むこと（議題 64 の甲）は、版の名を進めること自体では前例の外に出ない。(2) **英文の理由の 1 枚（有利）**: Phipps 氏の形は、新しい版番号、全ての変更、変更ごとの説明、出典、1 通、の 5 つである。`REASONS-1.0-TO-1.4.md`（議題 62）は条ごとの語の差と変更の一覧の項を並べ、理由を出典つきで写す —— 投稿の 1 通が指せる材料はこの形に合う。今の委員長の 2026-05 の求め（§1.518）と並ぶ 2 つ目の根拠である。(3) **1 通にまとめる**: 変更を小出しにせず 1 つの版にまとめる、は `review-rules.md` の Decision Date の規則（改訂版は提出から 30 日）と同じ向きである。
+
+**逆側。** (1) CAL の 4 つの版はどれも `license-review` に出した版で、出していない版を飛ばした前例ではない。ACD の 1.1〜1.3 は投稿していない（`REASONS-1.0-TO-1.4.md` の冒頭が既にそう書く）。この節は「出していない版を飛ばしてよい」を示さない。(2) CAL の差し替えは *"ongoing discussions with the license review committee"* に応えたもので、提出者は弁護士である。ACD の版の変更の大半は自分で見つけた欠陥に対するもので、審査の側の求めに応えたものではない（B1）。(3) Phipps 氏の文は 1 つの会話の 1 人の提出者への求めで、書かれた手続きの規則ではない。同じ会話の後の通に同じ文が何度も出るのは引用で、別の人が言い直したものではない。(4) 2023 年の委員長は、審査は workshop ではないと書いた（`against-2.md` #298）。5 か月と 350 通の CAL の型を、今の審査が同じに受けるかはこの節では示せない。版の名が増えること自体の不利（SPDX の *"finalized and will not be revised any further"*・`against.md` #296）も残る。
+
+**この節が establish しないこと。** 審査の中で版を進めることが今の審査で中立か有利であること。OSI が理由の 1 枚の形を手続きとして求めていること。
+
+**反映**: `ACD-1.5-CHANGELIST.md` の議題 64 の行（前例の要旨にこの節の番号を足す・統合役へ）/ SUBMISSION-MATERIALS の「変更ごとの英文の理由」の行（Phipps 氏 2019-12-06 の 5 つの形を Smith 氏 2026-05 と並ぶ根拠に・ドシエ役へ）/ B1 の逆側の材料（CAL の差し替えは委員会との議論に応えたもの・ドシエ役へ）/ errata なし。
