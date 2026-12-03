@@ -156,7 +156,9 @@ ACD-1.4: [§16.4](ACD-1.4.txt#L669) · [§16.6](ACD-1.4.txt#L696).
 
 A maintainer publishes version A with an ACD-1.4 notice, then ships version B with a different notice. Preserve both release identifiers and compare the files and notices. Section 2.2 addresses copies already made available; §16.2 identifies what material a notice covers. A new notice alone is insufficient evidence that permissions over the earlier copy vanished or that newly added material was previously covered.
 
-ACD-1.4: [§2.2](ACD-1.4.txt#L143) · [§16.2](ACD-1.4.txt#L648).
+If the maintainer also removes version A from its download server, §13.3 imposes no duty to keep hosting it. A recipient who saved A can still identify the original notice and invoke §2.2 for that copy. The missing download therefore answers a question about availability, while the archived notice supplies evidence of the permission already given.
+
+ACD-1.4: [§2.2](ACD-1.4.txt#L143) · [§16.2](ACD-1.4.txt#L648) · [§13.3](ACD-1.4.txt#L579).
 
 ## 3. Where the text stops
 
