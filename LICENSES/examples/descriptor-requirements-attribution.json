@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "requirements.attribution",
+  "observedValue": false,
+  "descriptorClause": "10.2",
+  "relatedClause": "11.3",
+  "scenario": "A downstream vendor removes a credit and labels the upstream author as a sponsor.",
+  "supportedReading": "ACD imposes no attribution requirement in respect of the Work.",
+  "unsupportedInference": "The absence of an attribution requirement supplies permission to claim sponsorship."
+}
