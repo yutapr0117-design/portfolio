@@ -14,6 +14,10 @@ from __future__ import annotations
 import verify_dossier_quotations as _vdq
 from verify_dossier_quotations import (MONTHS, collect_quotes, collections, fetch, hashlib, main, needed_years, os, rounds, subprocess, sys, urllib)  # noqa: F401 — 移した関数が使う本体の名
 
+
+# 取得した月の写しは mbox の形でなければ保存しない (#5896 の require_mbox)。模擬の応答も 1 通の mbox の形にする (2026-12-03)
+from _lib_archive_format import VALID as _MBOX_FIXTURE
+
 def summary_report_selftest() -> tuple[int, list[str]]:
     """一時資料の実 CLI で、不一致を要約の正確性に読み替えないことを確かめる。"""
     import tempfile
@@ -231,7 +235,7 @@ def fetch_scope_selftest():
             def response(req, **kwargs):
                 calls.append(req.full_url)
                 text = quote if target and req.full_url.endswith(target) else "Unrelated source."
-                return io.BytesIO((text + "\n").encode())
+                return io.BytesIO(_MBOX_FIXTURE + (text + "\n").encode())
             output = io.StringIO()
             with patch.object(_vdq, "CACHE", str(cache)), \
                     patch.object(urllib.request, "urlopen", side_effect=response), \
@@ -247,7 +251,7 @@ def fetch_scope_selftest():
         with tempfile.TemporaryDirectory() as td:
             months = collections.Counter((str(2010 + i // 12), MONTHS[i % 12]) for i in range(count))
             with patch.object(_vdq, "CACHE", td), \
-                    patch.object(urllib.request, "urlopen", side_effect=lambda *a, **k: io.BytesIO(b"Source.\n")) as http:
+                    patch.object(urllib.request, "urlopen", side_effect=lambda *a, **k: io.BytesIO(_MBOX_FIXTURE + b"Source.\n")) as http:
                 got = fetch(months, **options)
             if got != expected or http.call_count != expected:
                 bad.append(f"{label}: got={got}, requests={http.call_count}")
@@ -279,19 +283,19 @@ def self_test_fetch():
                 os.utime(path, (when, when))
         for when, expected in ((early, 2), (complete, 0)):
             seed(when)
-            with patch.object(urllib.request, "urlopen", side_effect=lambda *a, **k: BytesIO(b"updated archive\n")) as request:
+            with patch.object(urllib.request, "urlopen", side_effect=lambda *a, **k: BytesIO(_MBOX_FIXTURE + b"updated archive\n")) as request:
                 assert module.fetch(month) == expected
                 assert request.call_count == expected
             for path in paths:
                 with open(path, "rb") as source:
-                    assert source.read() == (b"updated archive\n" if expected else b"original archive\n")
+                    assert source.read() == (_MBOX_FIXTURE + b"updated archive\n" if expected else b"original archive\n")
             cases += 1
         # 取得・空応答・置換の失敗は、元の本文と取得時刻を保存する。
         for failure in ("network", "empty", "replace"):
             seed(early)
             with ExitStack() as stack:
                 stack.enter_context(patch.object(urllib.request, "urlopen", side_effect=(OSError("offline") if failure == "network"
-                                    else lambda *a, **k: BytesIO(b"" if failure == "empty" else b"updated archive\n"))))
+                                    else lambda *a, **k: BytesIO(b"" if failure == "empty" else _MBOX_FIXTURE + b"updated archive\n"))))
                 if failure == "replace":
                     stack.enter_context(patch.object(os, "replace", side_effect=OSError("write failed")))
                 assert module.fetch(month) == 0

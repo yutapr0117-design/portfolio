@@ -304,6 +304,9 @@ def source_url_self_test():
     with TemporaryDirectory(prefix="acd-case-source-uri-") as temporary:
         root = Path(temporary)
         (root / "LICENSES").mkdir()
+        # 手元の写しは実在して初めて出典に数える (#6112)。対照が名指す写しを置く (2026-12-03)
+        (root / "LICENSES" / "rounds").mkdir()
+        (root / "LICENSES" / "rounds" / "synthetic.txt").write_text("Synthetic snapshot.\n", encoding="utf-8")
         face = root / "LICENSES/fixture.md"
         for name, location, old_expected, new_expected in cases:
             face.write_text(prefix + "Alpha v. Beta (2024): " + location + "\n", encoding="utf-8")
@@ -379,6 +382,9 @@ def self_test():
     with TemporaryDirectory(prefix="acd-case-source-") as directory:
         root = Path(directory)
         (root / "LICENSES").mkdir()
+        # 手元の写しは LICENSES/rounds/ に実在して初めて出典に数える (#6112)。対照が名指す写しを置く (2026-12-03)
+        (root / "LICENSES" / "rounds").mkdir()
+        (root / "LICENSES" / "rounds" / "synthetic.txt").write_text("Synthetic snapshot.\n", encoding="utf-8")
         face = root / "LICENSES" / "face.md"
         for name, tail, expected in fixtures:
             text = prefix + tail
