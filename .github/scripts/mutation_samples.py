@@ -604,6 +604,23 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: checks_license_entry --self-test の memo から照合先 (load_sources) の差し替えを外す —— 16 回の consumer が 472n の照合を"
+            "やり直す 2026-12-03 以前の形 (手元 48.5 秒・CI で 60 秒越え・run 47126052591)。自己検査の終わりの「照合先を 1 度だけ読む」で止まる",
+    "file": ROOT / ".github" / "scripts" / "checks_license_entry.py",
+    "find": 'patch.object(vdq, "load_sources", load_once), ',
+    "replace": "",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489d: 自己検査の経過の閾値を 0 秒にする —— どの行も「上限の半分を越えた」と出る形で、ADVISORY が名指して鳴ることを確かめる"
+            " (2026-12-03・上限 60 秒に当たってから直すと列の PR が全部止まる)",
+    "file": ROOT / ".github" / "scripts" / "checks_ci_verify.py",
+    "find": "if _time489.monotonic() - _t489 > 30:",
+    "replace": "if _time489.monotonic() - _t489 > 0:",
+    "advisory": True,
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 

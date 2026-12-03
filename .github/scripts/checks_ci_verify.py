@@ -81,6 +81,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        job 検出 5 未満も RED。(BLOCKING)
   489b. measure_patent_reach.py が、原文の欠けたキャッシュで結論を出さない (2026-11-06)。提出の最も強い主張を
        審査者が再現する道具で、欠けた本を黙って飛ばすと不完全な 0 が完全に見える。空のキャッシュで確かめる。
+  489d (ADVISORY). 489 の表の道具の自己検査が、上限 60 秒の半分 (30 秒) を越えたら知らせる (2026-12-03)。
+       checks_license_entry.py --self-test が 472n の照合を 16 回やり直して手元 48.5 秒・CI で 60 秒を越え、中身に関係のない
+       PR の 489 を落とした (run 47126052591)。上限に当たってから直すと列の PR が全部止まるので、半分で鳴らす。
   489c. measure_patent_reach.py の結びの文が結果に従う (2026-11-07)。反例が出ても「0 なら再現」の文が並んでいた。
        全数の揃った合成のキャッシュで、条件の有無、分類と列の不備、明示許諾の空集合を両モード16対照で確かめる。
   489. 版確定日に手で回す道具が今の tree で動く: 確定手順 (ACD-1.1-CHANGELIST.md §0.13) が頼る道具は
@@ -806,11 +809,16 @@ def run(ctx):
     _bad489 += round_write_selftest_errors()
     from rehearse_version_freeze import freeze_orphan_selftest_errors
     _bad489 += freeze_orphan_selftest_errors()
+    import time as _time489
+    _slow489 = []   # 489d: 上限 60 秒の半分を越えた行 (BLOCKING の手前で知らせる)
     for _args, _want in _tools489:
         try:
+            _t489 = _time489.monotonic()
             _r = subprocess.run([sys.executable, str(_sc489 / _args[0]), *_args[1:]], cwd=ROOT, text=True,
                                 capture_output=True, timeout=60,
                                 env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+            if _time489.monotonic() - _t489 > 30:
+                _slow489.append(f"{' '.join(_args)}: {_time489.monotonic() - _t489:.0f} 秒")
             if _r.returncode != 0 or not re.search(_want, _r.stdout):
                 # どの対照が落ちたかを読めるように、失敗を名指す行を拾う (2026-12-03・統合の観測: 末尾 160 字では読めなかった)
                 from _lib_ci_probe_table import failure_excerpt as _excerpt489
@@ -922,4 +930,12 @@ def run(ctx):
         (f"Check 489: 版確定日に手で回す道具が動かない ({_bad489})。確定手順 §0.13 が頼る道具なので、"
          "当日に壊れていると確定を止める"),
         blocking=True,
+    )
+    check(
+        not _slow489,
+        "Check 489d: 版確定日の道具の自己検査がどれも 30 秒 (上限 60 秒の半分) 以内に終わる",
+        (f"Check 489d (ADVISORY): 自己検査が上限 60 秒の半分を越えた: {_slow489}。混んだ CI の runner では倍かかり、"
+         "中身に関係のない PR の 489 を落とす (2026-12-03 に checks_license_entry.py --self-test が手元 48 秒・CI で 60 秒越え)。"
+         "同じ計算を case ごとにやり直していないかを測って軽くする"),
+        blocking=False,
     )
