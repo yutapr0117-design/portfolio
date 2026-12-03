@@ -248,6 +248,12 @@ An archive includes a partner’s table carrying a mining reservation. The publi
 
 Compare the public-discussion and candidate texts: [1.0 §6.3](ACD-1.0.txt#L275) · [1.4 §6.3](ACD-1.4.txt#L348).
 
+### Leasing a device that implements the Work
+
+A distributor leases devices implementing a design supplied under ACD. The public-discussion patent clause lists making, using, selling and other acts, including otherwise transferring. The candidate expressly names lending, leasing, keeping and possessing. Identify the specific claim, who owns or controls it, and whether the supplied design causes the infringement. The candidate’s express reference to leasing answers the question about the act; it does not establish claim coverage.
+
+[ACD-1.0 §8.1](ACD-1.0.txt#L306) · [ACD-1.4 §8.1](ACD-1.4.txt#L388).
+
 ### An output incorporates licensed material
 
 A generated report incorporates a diagram supplied by someone other than the Dedicator. The 1.0 output clause describes an output as unencumbered by the Dedication or the Dedicator’s Covered Rights. The 1.4 clause frames the assurance in terms of enforceable claims and leaves subsistence undecided. Identify the claimant and right before using either formulation to assess reuse of the diagram.
