@@ -596,11 +596,11 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
-    "name": "Check 471m: 逐条の下書きの「CHANGELIST.md の議題 16 の一覧」を、議題 16 の行も見出しも無い 2 冊目へずらす —— 合議の記録の"
-            "冊を分けた後に名指しが古いまま残る形 (2026-12-03 に GATE.md・写し 4 つ・OSI-APPROVAL-PLAN で実測)",
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-CLAUSE-REFERENCE-DRAFT.md",
-    "find": f"`ACD-{CURRENT_DRAFT_VER}-CHANGELIST.md` の議題 16 の一覧",
-    "replace": f"`ACD-{CURRENT_DRAFT_VER}-CHANGELIST-2.md` の議題 16 の一覧",
+    "name": "Check 471m: 索引の付表の名指し（議題 56 から）を、議題 56 の行も見出しも無い 3 冊目へずらす —— 合議の記録の冊を分けた後に"
+            "名指しが古いまま残る形 (2026-12-03 に GATE.md・写し 4 つ・OSI-APPROVAL-PLAN で実測)。的は版の名を持たない冊 (確定の後も在る)",
+    "file": ROOT / "LICENSES" / "README.md",
+    "find": "（1.5・議題 56 から） | [`ACD-1.5-CHANGELIST-2.md`]",
+    "replace": "（1.5・議題 56 から） | [`ACD-1.5-CHANGELIST-3.md`]",
     "advisory": True,
     "check": CHECK,
 })
