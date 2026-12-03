@@ -449,8 +449,8 @@ seem like it's the only appropriate license for work on the general topic**"*。
 organisation, jurisdiction, or field of endeavour."* は**答えではあるが、届くのが遅い。**
 
 **そして同じスレッドは、この異議が名称変更で解けることも示している** ——氏は改名後に
-[*"It's reasonably clear now that this is just a license published by a single organization"*](rounds/2022-04-license-review-open-logistics-license-observed-14of15.txt#L213) と
-評価を変えている。**したがって「改名」は実在する選択肢である。1.2 はまだ凍結も提出もされていない。**
+[*"It's reasonably clear now that this is just a license published by a single organization"*](rounds/2022-04-license-review-open-logistics-license-observed-14of15.txt#L160-L163) と
+評価を変えている。**ただし同じ通は *"absent that explanation, this really does still look like a vanity license to me at the moment"* で結ばれている**（同 L166-L169）—— 改名が解いたのは名前の異議で、vanity の label ではない（`review-labels.md` 派生 2）。**したがって「改名」は実在する選択肢である。1.2 はまだ凍結も提出もされていない**（2026-09-19 に書いた時点。1.2 はその後凍結し、提出対象はいま 1.4）。
 
 **それでも改名しない。理由を 3 つ、費用の側から述べる。**
 
@@ -464,7 +464,7 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
    **本文 §16.3 と Q14 で解ける。**
 
 **⚠ この判断が誤りうる形**: **異議が「読み」ではなく「印象」である場合、読み合わせは届かない。**
-**Kuhn 氏の例で実際に効いたのは説明ではなく改名だった。** ——**だから記録として残す**
+**Kuhn 氏の例で名前の異議に効いたのは説明ではなく改名だった**（vanity の label は同じ通で説明を待って残った）。 ——**だから記録として残す**
 （`against.md` #161・[`review-labels.md` §1.99](ACD-1.0.review-labels.md)）。**次に名称が実際に問われたら、
 この 3 つの費用を再測して、そのとき決める。**
 
