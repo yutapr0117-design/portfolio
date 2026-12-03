@@ -368,6 +368,12 @@ A museum restoring a film invokes both a copyright licence and the author’s co
 
 [ACD-1.0 §2.4](ACD-1.0.txt#L121) · [ACD-1.4 §2.4](ACD-1.4.txt#L154).
 
+### A distributor relies on an unsigned release
+
+A distributor spends money localising a release. Its author later argues that the dedication was ineffective because no separate agreement was signed. Both texts state an intention to induce reliance and qualify estoppel by the law that gives it effect. The candidate expressly describes the promise about lack of consideration or formality as a covenant. Record the ground the author asserts and the distributor’s actual reliance separately; the wording alone cannot prove the expenditure or its cause.
+
+[ACD-1.0 §2.5](ACD-1.0.txt#L126) · [ACD-1.4 §2.5](ACD-1.4.txt#L160).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
