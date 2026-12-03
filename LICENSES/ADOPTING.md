@@ -129,6 +129,7 @@ narrow band where those assumptions fail together.
    and which your employer holds. If acting for the employer, establish that authority and identify
    whose rights the notice dedicates ([FAQ A20](FAQ.md)). Rights you retain yourself are a separate
    question. If other people contributed, read [FAQ A13](FAQ.md).
+   If a dataset includes another person's voice, likeness or personal data, identify any permissions needed for that material separately. Under ACD-1.4 §11.4, applying ACD to rights you own in the dataset does not supply those permissions.
 2. **Copy the text unchanged.** Use the version named in this repository's root
    [`LICENSE`](../LICENSE), which is the latest fixed version we apply ourselves (at present ACD-1.4:
    [`ACD-1.4.txt`](ACD-1.4.txt)). Record that version in your notice. The header above
