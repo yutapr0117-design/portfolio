@@ -452,6 +452,12 @@ A register says that an interest in a collection cannot be transferred. A review
 
 [ACD-1.0 §3.3](ACD-1.0.txt#L184) · [ACD-1.4 §3.3](ACD-1.4.txt#L216).
 
+### A paid evaluation processes a customer’s separate input
+
+A testing service evaluates a model using an ACD benchmark and a customer’s separately supplied prompts. Both versions expressly permit commercial computational use of the Work. The candidate also names the boundary of the Dedicator’s Covered Rights and the patent claims reached by Section 8. Identify the benchmark notice and the terms for the customer’s prompts separately. A single evaluation job supplies no evidence that the benchmark’s Dedicator controlled both inputs.
+
+[ACD-1.0 §6.1](ACD-1.0.txt#L261) · [ACD-1.4 §6.1](ACD-1.4.txt#L333).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
