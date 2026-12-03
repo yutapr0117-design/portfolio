@@ -477,6 +477,7 @@ of communication with their submitters**."*
 | 日付 | 決定 | 対象 | 記録された理由 |
 |---|---|---|---|
 | 2025-07-18 | 承認 | WordNet（legacy）/ CDDL1.1（legacy）/ **BSD-3-Clause-Open-MPI（regular）** | — |
+| 2025-10-17 | 委任 | BSD-LBNL と部門名だけが異なる申請を契機とした一般化 | 委員会がスタッフと協力して固有名をプレースホルダーに置き換える際、案件ごとの追加の理事会採決を不要とした。新規ライセンスの承認件数には含めない。[議事録](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L31) |
 | 2025-11-21 | 否決 | AFN License | *"does not comply with the OSD"* |
 | 2025-12-19 | 否決 | Orivex Syscall License | **3 つ**: *"multiple drafting problems"* / *"Submitter has not responded to legal feedback"* / *"did not supply full information for the review request"* |
 | 2025-12-19 | 取り下げ | NIST Software License（Legacy）/ **Irrevocable MIT License** | 委員会による withdraw |
