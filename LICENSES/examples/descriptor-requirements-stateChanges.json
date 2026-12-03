@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "requirements.stateChanges",
+  "observedValue": false,
+  "descriptorClause": "10.2",
+  "relatedClause": "11.3",
+  "scenario": "A distributor ships altered software and describes it as an unmodified release endorsed by upstream.",
+  "supportedReading": "The Dedication imposes no requirement to list the changes.",
+  "unsupportedInference": "A distributor may rely on this field as proof that its endorsement statement is true."
+}
