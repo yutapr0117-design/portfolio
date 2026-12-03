@@ -201,7 +201,7 @@ OSI は提出者に対し **OSD 適合、とりわけ OSD 3・5・6・9 への�
 | 6 No Discrimination Against Fields of Endeavor | — | §4.3「field of use / endeavours に関する制限を課さない」／§6.1（商用可） |
 | 7 Distribution of License | 追加の許諾行為なしに再頒布先へ権利が及ぶ | §2.3（受諾行為不要）／§5.3（intended beneficiary として承継）／§16.2（識別子のみで通知足りる） |
 | 8 License Must Not Be Specific to a Product | — | §16.3（いかなるプロジェクト・人・法域にも特定されない） |
-| 9 License Must Not Restrict Other Software | — | §10.1（一切の条件なし）／§6.4（モデル・出力に負担を課さない） |
+| 9 License Must Not Restrict Other Software | — | §10.1（Work について一切の条件なし）／§6.4（モデル・出力に負担を課さない） |
 | 10 License Must Be Technology-Neutral | — | §4.2「by any means now known or later devised」／§2.3（クリックラップ不要） |
 
 **OSD 7 に関する補足**: CC0 が問題視されたのは特許不許諾ゆえに「再頒布先が追加の許諾を要する」
@@ -247,7 +247,7 @@ OSI は提出者に対し **OSD 適合、とりわけ OSD 3・5・6・9 への�
 | **§4.5 を追加した（下流での再ライセンスの自由を肯定形で）** | 採用者が最初に問うのは「**条件付きライセンスのプロジェクトに入れられるか**」。§4.3（相互的ライセンスを条件にしない）と §10.2 から導けるが、**否定形の組合せでしか書いていなかった**。「本ライセンスと非整合な条件を含め、任意の条件で頒布してよい / You の受領者について You に義務を負わせない」と肯定形で述べた（受領者が Dedication から切られないことは §4.6）（OSD 3・OSD 9 への回答としても直接効く）|
 | **§4.4 を operative にした（「§3 が有効かを You が判定する必要はない」）** | 審査で最初に来る疑念は「これは CC0 型の *献呈* であって licence ではないのでは」。旧文も「§3 の不奏功に依存しない」と述べていたが、**読者に判定を残す形**だった。§9.3（機械生成著作物の判定を負わせない）と同じ書き方へ揃え、**判定義務そのものを消した**。前文にも「3 つの根拠は列ではなく並列」を明記（§3 surrender / §4 licence / §5 covenant）|
 | **§15.5 を instrument の向きへ反転した** | 旧文は「不行使は放棄ではない」という定型で、**権利を手放す instrument の中では逆向き**に働く（Dedicator の後日主張を温存すると読める）。「Dedicator の作為・不作為・沈黙は、手放した権利を復活・留保・縮小させるものと読まない」へ書き換えた |
-| **§11.4 で射程の限界を明記した（データ保護 / 人格権 / 第三者の権利）** | ML 向けライセンスで実務上いちばん問われるのが「**学習データに含まれる個人情報はクリアされるのか**」。§2.7 と §13.2 の組合せで導けるが、**読者が接続しないと分からない**。学習されるための著作物はしばしば人についてのデータなので、どこで止まるかを条文で示した。**執筆中に自分で欠陥を作り、読み直して直した**: 初版は「Covered Rights と特許請求項に届き、それ以外に届かない」と書いており、**Moral Rights に届く §12 と矛盾**していた |
+| **§11.4 で射程の限界を明記した（データ保護 / プライバシー・パブリシティ・一般的人格権 / 第三者の権利）** | ML 向けライセンスで実務上いちばん問われるのが「**学習データに含まれる個人情報はクリアされるのか**」。§2.7 と §13.2 の組合せで導けるが、**読者が接続しないと分からない**。学習されるための著作物はしばしば人についてのデータなので、どこで止まるかを条文で示した。**執筆中に自分で欠陥を作り、読み直して直した**: 初版は「Covered Rights と特許請求項に届き、それ以外に届かない」と書いており、**Moral Rights に届く §12 と矛盾**していた |
 | **§2.8 の承継人拘束に §6 を加えた** | 旧文は §3 / §4 / §8 だけを承継人に及ぼしており、**権利が人手に渡った後に承継人が新たな TDM 留保を付けられる**と読めた。「譲受人は Work について留保を行えない」を明記 |
 | **§1.7 の列挙を §6.4 / §8.4 と揃えた** | 定義側だけ weight / embedding が欠けており、「埋め込みはmodel でも output でもない」という敵対的読みの余地があった |
 | **§5.2(b) を §10.1 直指しにした** | 「Sections 3 to 12 disclaim」では**どの義務か読み手が探す**。§10.1 が categorical に述べている以上そこを指す。click-through / registration も列挙（OSD 10 対応が読み取れる形）|
@@ -383,7 +383,7 @@ OSI は提出者に OSD 適合の積極的な宣言、とくに OSD 3・5・6・
 以下は本書 §3 の 1.0 の表を宣言形へ直したもの。1.4 の OSD 説明は現行提出資料で確認する。
 
 > I affirm that the Autonomous Commons Dedication 1.0 (ACD-1.0) conforms to the Open Source
-> Definition. It imposes no condition of any kind on the recipient (section 10.1), from which
+> Definition. It imposes no condition of any kind on the recipient in respect of the Work (section 10.1), from which
 > conformance to most criteria follows directly.
 >
 > **OSD 3 (Derived Works)**: section 4.2 grants the right to modify and to create derivative
