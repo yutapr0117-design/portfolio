@@ -36,7 +36,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   against someone who used the work before, take advice before you apply the text.
 - **You give up more patent rights than most licences ask.** Section 8.1 reaches infringement caused by subject matter in the Work as you made it available; Section 8.4 separately reaches Computational Use and resulting data — check which claims and acts each covers. The patent licence has no condition
   and you cannot terminate it under the Dedication (§8.2), and it reaches models and outputs that result from Computational Use of the
-  work where the infringing feature results, in whole or in part, from the content of the work (§8.4). If you hold a patent on a method your work explains, read
+  work where the infringing feature results, in whole or in part, from the content of the work (§8.4). In ACD-1.4, the amount used has no minimum threshold. For example, if one diagram teaches the feature, check the claim even if that diagram was a small fraction of the training set. If you hold a patent on a method your work explains, read
   [FAQ A32](FAQ-2.md) before you apply it. Under ACD's wording, a claim you own is granted even if you have already
   licensed it exclusively to someone else: §8.5's permission-to-license test applies only to
   claims you control. If you previously granted
