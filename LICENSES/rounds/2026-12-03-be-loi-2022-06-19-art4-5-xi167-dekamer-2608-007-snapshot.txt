@@ -1,0 +1,26 @@
+Source: https://www.dekamer.be/FLWB/PDF/55/2608/55K2608007.pdf
+        https://www.dekamer.be/FLWB/PDF/55/2608/55K2608009.pdf
+Law: Loi du 19 juin 2022 transposant la directive (UE) 2019/790 (Belgique) — texte adopté, Chambre DOC 55 2608/007 et 2608/009
+Articles: Art. 4, Art. 5 (2 sections below; 8 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-03 11:13:00 UTC by portfolio-7ffc8e, from the PDF at the Source, extracted locally with acd-compact/tools/pdf_perfont_7ffc.py (手の版・font ごとの ToUnicode・sha256 0d2a0db48702・repo の pdf_text.py は同じ code に font ごとに別の字が在るため exit 2 で止まった).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: af2b92976b10659f9249c33c532867961f180c3fbc6bd07b3bfd445a40cbd293 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.5 draft Sections 2.1, 2.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Loi du 19 juin 2022 transposant la directive (UE) 2019/790 Art. 4 (XI.167 の改正) =====
+「À l’article XI.167 du même Code, inséré par la loi du 19 avril 2014, les modifications suivantes sont apportées:」
+「1° dans le paragraphe 1er, alinéa 1er, le mot “aliénation” est remplacé par le mot “cession”;」
+「2° dans le paragraphe 1er, alinéa 4, les mots “ou de la licence” sont insérés entre les mots “de la cession” et les mots “doivent être déterminées”;」
+「3° dans le paragraphe 1er, alinéa 5, les mots “Le cessionnaire” sont remplacés par les mots “La personne à qui les droits ont été cédés ou le preneur de licence”;」
+「4° dans le paragraphe 1er, alinéa 6, les mots “ou l’octroi d’une licence” sont insérés entre les mots “la cession des droits” et les mots “concernant des formes d’exploitation”;」
+「5° le paragraphe 2 est remplacé par ce qui suit: “§ 2. La cession ou la licence des droits patrimoniaux relatifs à des œuvres futures n’est valable que pour un temps limité et pour autant que les genres d’œuvres sur lesquels porte la cession ou la licence soient déterminés.”;」
+「6° le paragraphe 3 est remplacé par ce qui suit: “§ 3. Lorsque des œuvres sont créées par un auteur en exécution d’un contrat de travail ou d’un statut, les droits patrimoniaux peuvent être cédés ou donnés en licence à l’employeur pour autant que la cession ou la licence des droits soit expressément prévue et que la création de l’œuvre entre dans le champ du contrat ou du statut. Lorsque des œuvres sont créées par un auteur en exécution d’un contrat de commande, les droits patrimoniaux peuvent être cédés ou donnés en licence à celui qui a passé la commande pour autant que l’activité de ce dernier relève de l’industrie non culturelle ou de la publicité, que l’œuvre soit destinée à cette activité et que la cession ou la licence des droits soit expressément prévue. Dans ces cas, le paragraphe 1er, alinéas 4 à 6, et le paragraphe 2 ne s’appliquent pas.”.」
+（注）DOC 55 2608/007（委員会の第 2 読会の採択文）の PDF の 4〜5 枚目から、手元の font ごとの ToUnicode の取り出しで取った。PDF の行末の分綴（« ces- / sionnaire » など）は解いて 1 語にし、上付きの « er » は « 1er » とつないだ。引用符 “ ” と ’ は PDF のまま。
+（注）DOC 55 2608/009（本会議の採択文・2022-06-16）の表紙（2026-12-03 11:11 UTC に取得）は « Le texte adopté par la séance plénière est identique au texte adopté en deuxième lecture par la commission (DOC 55 2608/007). » と書く。官報（Moniteur belge 2022-08-01）の公布文そのものは照らしていない。
+
+===== Loi du 19 juin 2022 transposant la directive (UE) 2019/790 Art. 5 (XI.167/1 の挿入) =====
+「Dans le même Code, il est inséré un article XI.167/1 rédigé comme suit: “Art. XI.167/1. Lorsqu’un auteur a cédé ou donné sous licence ses droits exclusifs pour l’exploitation de ses œuvres dans le cadre d’une convention d’exploitation, il conserve le droit de percevoir une rémunération appropriée et proportionnelle.”.」
