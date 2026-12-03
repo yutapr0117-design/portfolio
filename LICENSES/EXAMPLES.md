@@ -66,7 +66,7 @@ ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.3](ACD-1.4.txt#L407) · [§8.4](ACD-1
 
 ### Testing authority over an affiliate’s patent
 
-A subsidiary publishes a library. Its parent owns a patent practised by the library. Compare two agreements: one authorises the subsidiary to grant the relevant licence without a payment or breach; the other requires payment to the parent for each grant. Section 8.5 makes the actual authority at the relevant time decisive. Verify the agreement and the particular claim before attributing the parent’s rights to the subsidiary.
+A subsidiary publishes a library. Its parent owns a patent practised by the library. Compare two agreements: one authorises the subsidiary to grant the relevant licence without a payment or breach; the other requires payment to the parent for each grant. Section 8.5 makes decisive whether, at the relevant time, the Dedicator has the right to grant the licences without breaching an obligation to, or incurring a payment to, another person. Verify the agreement and the particular claim before attributing the parent’s rights to the subsidiary.
 
 Even under the first agreement, identify the subject matter of the library as supplied. If infringement arises solely from a downstream engineer’s independently designed addition, authority over the parent’s claim answers the §8.5 question but leaves §8.1’s requirement that infringement be caused by subject matter in the supplied Work unsatisfied.
 
@@ -74,7 +74,7 @@ ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.5](ACD-1.4.txt#L427).
 
 ### An upstream notice in a downstream fork
 
-A fork retains an upstream author notice and adds a banner claiming the author approved its new release. Check those statements separately. Section 11.3 specifically addresses retaining an existing notice; approval of the fork is a separate factual assertion. Section 12.5 preserves the false-attribution boundary even where the waiver or consent might otherwise apply. Record evidence for any claimed endorsement.
+A fork retains an upstream author notice and adds a banner claiming the author approved its new release. Check those statements separately. Section 11.3 specifically addresses retaining an existing notice; approval of the fork is a separate factual assertion. Section 12.5 preserves the false-attribution boundary even where the waiver, covenant, or consent might otherwise apply. Record evidence for any claimed endorsement.
 
 ACD-1.4: [§11.3](ACD-1.4.txt#L511) · [§12.5](ACD-1.4.txt#L557).
 
@@ -114,7 +114,7 @@ ACD-1.4: [§1.6](ACD-1.4.txt#L102) · [§1.7](ACD-1.4.txt#L109) · [§2.7](ACD-1
 
 ### Charging for a copy distributed on physical media
 
-A publisher sells a drive containing an ACD program. The buyer agrees to pay for delivery and then redistributes the program. Section 5.2(b) preserves an agreed payment for providing a copy or a separate service. Section 4.1 describes a royalty-free licence. Check what the invoice charges for: a delivery fee and a recurring charge for permission to exercise ACD rights raise different questions.
+A publisher sells a drive containing an ACD program. The buyer agrees to pay for delivery and then redistributes the program. Section 5.2(b) preserves an agreed payment for providing a copy or for a service that is not permission to use the Work. Section 4.1 describes a royalty-free licence. Check what the invoice charges for: a delivery fee and a recurring charge for permission to exercise ACD rights raise different questions.
 
 ACD-1.4: [§4.1](ACD-1.4.txt#L222) · [§4.2](ACD-1.4.txt#L226) · [§5.2](ACD-1.4.txt#L280).
 
@@ -156,9 +156,9 @@ ACD-1.4: [§12.2](ACD-1.4.txt#L538) · [§12.4](ACD-1.4.txt#L553) · [§12.5](AC
 
 ### A court finds one provision unenforceable
 
-Assume a court holds a particular promise unenforceable in its jurisdiction. Section 15.2 directs a sequence: first consider minimum reform preserving the provision’s purpose; if that fails, sever it for that jurisdiction. Identify the provision, the jurisdiction, and which other permissions have independent footing under §2.4. A conclusion about this court’s treatment should state those limits.
+Assume a court holds a particular promise unenforceable in its jurisdiction. Section 15.2 directs a sequence: first consider minimum reform preserving the provision’s purpose; if that fails, sever it for that jurisdiction. Identify the provision, the jurisdiction, and the other permissions, each of which has independent footing under §2.4. A conclusion about this court’s treatment should state those limits.
 
-For a concrete instance, suppose only the consent in §12.2 is held invalid in one jurisdiction. Section 12.6 expressly sends even partial invalidity to §15.2 and confines its effect to that section. The reviewer should identify the affected consent and jurisdiction before extending the finding to a copyright licence exercised elsewhere.
+For a concrete instance, suppose only the consent in §12.2 is held invalid in one jurisdiction. Section 12.6 expressly sends even partial invalidity to §15.2 and treats it as affecting no other Section. The reviewer should identify the affected consent and jurisdiction before extending the finding to a copyright licence exercised elsewhere.
 
 ACD-1.4: [§2.4](ACD-1.4.txt#L154) · [§15.2](ACD-1.4.txt#L609) · [§15.3](ACD-1.4.txt#L616) · [§12.6](ACD-1.4.txt#L562).
 
@@ -200,7 +200,7 @@ ACD-1.4: [§3.1](ACD-1.4.txt#L205) · [§3.3](ACD-1.4.txt#L216) · [§4.1](ACD-1
 
 ### An indirect recipient seeks to enforce a promise
 
-A maintainer gives a copy to a distributor, who passes it to a laboratory. The lab invokes a promise made by the original Dedicator. For a threat to assert a patent, check whether §8.6 covers the claim and the proposed act. Section 5.3 lists that covenant. If the lab instead complains about a failure to identify excluded contributions, the undertaking appears in §2.6 and falls outside §5.3’s list. That paragraph alone supplies no beneficiary route for this second complaint. Record the chain of receipt and whether the forum recognises the asserted beneficiary status. If enforcement on that basis fails, assess the permissions in §§3 and 4 independently.
+A maintainer gives a copy to a distributor, who passes it to a laboratory. The lab invokes a promise made by the original Dedicator. For a threat to assert a patent, check whether §8.6 covers the claim and the proposed act. Section 5.3 lists that covenant. If the lab instead complains about a failure to identify excluded contributions, the undertaking appears in §2.6 and falls outside §5.3’s list. That paragraph alone supplies no beneficiary route for this second complaint. Record the chain of receipt and whether the forum recognises the asserted beneficiary status. Whether or not enforcement on that basis succeeds, §§3 and 4 operate in the recipients' favour independently of §5.3.
 
 ACD-1.4: [§5.3](ACD-1.4.txt#L324) · [§2.8](ACD-1.4.txt#L190) · [§4.1](ACD-1.4.txt#L222) · [§8.6](ACD-1.4.txt#L435) · [§2.6](ACD-1.4.txt#L168).
 
