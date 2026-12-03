@@ -199,6 +199,17 @@
       "scenario": "A user agrees to pay for delivery of a physical copy and later invokes the no-collateral-obligation field.",
       "supportedReading": "Section 5.2(b) addresses collateral obligations imposed by the Dedicator in respect of the Work and expressly distinguishes an agreed payment for a copy or separate service.",
       "unsupportedInference": "The flag cancels an agreed delivery charge."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "covenants.noAssertionOfLicensedPatentClaims",
+      "observedValue": true,
+      "descriptorClause": "8.6",
+      "relatedClause": "8.3",
+      "scenario": "A manufacturer receives a patent demand concerning a feature unrelated to the supplied Work.",
+      "supportedReading": "The non-assertion covenant covers the claims and acts identified by the patent grants.",
+      "unsupportedInference": "The Dedicator promises never to assert any patent in its portfolio against this manufacturer."
     }
   ]
 }
