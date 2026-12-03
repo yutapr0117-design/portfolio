@@ -780,7 +780,7 @@ census の unquoted-decider（候補の外の会話の、ドシエが 1 文も�
 
 **反映**: 入口（問い 7 の "Why we doubt it" の理事会の 1 文に、Piana 氏・Milinkovich 氏の理由と Rosen 氏の逆側を並べるか・50 へ）/ B8（準拠法を選ばないことの支えと費用・30 へ）。
 
-## 1.263 「正本は 1 つにすべきだ」（Piana 氏 2019）—— Mulan PSL の提出者は v2 で「食い違えば中国語版が優先する」を足し、承認された。§15.4（英語を正本とする）と同じ形（2026-11-18）
+## 1.263 「正本は 1 つにすべきだ」（Piana 氏 2019）—— Mulan PSL の提出者は v2 で「食い違えば中国語版が優先する」を足し、承認された。ACD §15.4 と食い違いの解決方法を比較する（2026-11-18）
 
 オーナーの依頼（2026-11-16「法的解釈の不確実性を 5 人で減らし続けて」）の portfolio-2f の受け持ち（リストの法律家の発言を条ごとに当てる）。1.4 草案の §15.4 は *"English is the authoritative language of this Dedication. A translation is for convenience only; in the event of conflict, this English text prevails."* —— この条を論じた審査の文は、ドシエの分析に無かった（`review-readings.md` の Berkus 氏 2016 の ZenTao の 1 行「正本が中国語なら中国語の読み手に見てもらえるか」だけ）。Mulan PSL の審査（`license-review` 2019-12〜2020）から 3 通を置いた（`rounds/2019-12-license-review-mulan-psl-{piana-one-authoritative-version,piana-translation-glitch,v2-chinese-prevails}-observed.txt`）。
 
@@ -790,7 +790,7 @@ census の unquoted-decider（候補の外の会話の、ドシエが 1 文も�
 | *"**One** version should be authoritative, IMHO. Which one, that's up to the author of the license to decide."* と、訳の不具合で 2 つの版が大きく違い、第三者がそれを組み合わせると、同じ名で法的な帰結の違うライセンスが並ぶ、という例 | Carlo Piana 氏 2019-12-06 | **有利な面。** どの言語を正本にするかは著者の選択とした —— ACD が英語を選ぶことは、この線で問われない |
 | v1 の中国語版と英語版の食い違いが主な懸念だったので、v2 で「食い違いがあれば中国語版が優先する」という文を条に足した、Piana・Berkus・Phipps・Chestek の諸氏の示唆に感謝する | Zhou Minghui 氏（提出者）2019-12-30 | **先例。** 正本を 1 つにする文は、審査の指摘に応えて提出の版に足され、Mulan PSL は 2020 年に承認された（`board-decisions.md` の理由書の段）。§15.4 の形は、審査が求めて承認に至った形と同じ |
 
-**読み。** §15.4 が英語を正本とし訳を便宜とする形は、決める側の人が求め、提出者がそれに応えて承認に至った先例と同じ形で、この条の解釈の不確実性（どの版が効くか）は、条の文が自分で決めている。
+**読み。** Mulan PSL v2 は中国語版と英語版に同じ法的効力を与え、食い違った場合に中国語版を優先する。ACD-1.4 §15.4 は英語を正本とし、訳を便宜のためのものとする。両条項は衝突時の優先言語を指定する点で共通するが、平時に訳文へ与える地位は異なる。
 
 **逆側。** 正本が英語であることは、英語以外の法域の裁判所が英語の文を読むことを前提にする。訳が便宜にすぎないと言っても、地域の裁判所が自国語の訳を参照することまで止められるとは限らない（Piana 氏も「地域の裁判所に委ねられる」のは正本を書かない場合として述べた）。
 
