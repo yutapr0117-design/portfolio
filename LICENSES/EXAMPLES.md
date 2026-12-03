@@ -260,6 +260,12 @@ Suppose a jurisdiction permits waiver of a Covered Right in an archive and later
 
 [ACD-1.0 §3.2](ACD-1.0.txt#L178) · [ACD-1.4 §3.2](ACD-1.4.txt#L210).
 
+### A service passes a usage threshold
+
+A service using an ACD library grows from a pilot to a million users. A procurement reviewer asks whether crossing that threshold triggers a licence payment. Both texts grant the §4.1 licence without conditions. The candidate specifically names revenue, scale of use and number of users served. Those additions give the reviewer direct wording for the procurement question without implying that the earlier version imposed a threshold.
+
+[ACD-1.0 §4.3](ACD-1.0.txt#L202) · [ACD-1.4 §4.3](ACD-1.4.txt#L234).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
