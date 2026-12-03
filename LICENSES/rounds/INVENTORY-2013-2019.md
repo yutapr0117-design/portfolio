@@ -97,6 +97,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2017-02-13 | 英控訴院（Find Case Law・2026-11-17 取得） | **観測（Harvey v Dunbar Assets [2017] EWCA Civ 60 第 62 段落・約束的禁反言は盾であって剣でない・WebFetch）** | `2026-11-17-harvey-v-dunbar-2017-ewca-civ-60-promissory-estoppel-snapshot.txt` |
 | 2018〜2019 | `license-discuss` | **観測（審査の手順の 2 本から引いた 4 通）** | `2018-to-2019-license-discuss-review-process-cited-observed.txt` |
 | 2019-03 | `license-discuss` | **観測（The per se license constructor・全 15 通）** | `2019-03-license-discuss-per-se-license-constructor-observed.txt` |
+| 2019-03 | `license-discuss` | **観測（2019-03 の `license-discuss` から 2 通・提出者が議論の要約を持つ案と、その限り）** | `2019-03-license-discuss-pro-se-pep-chestek-villa-observed.txt` |
 | 2019-03 | `license-review` | **観測（Perens 氏の 1 通・法律家のボランティアの助けを得て出し直せ）** | `2019-03-license-review-whonix-perens-lawyer-volunteer-observed.txt` |
 | 2019-03 | `license-review` | **観測（Fontana 氏の 1 通・v1.4 を共同体の合意と改訂の見込みの無さを理由に却下）** | `2019-03-license-review-cfsl-fontana-rejected-observed.txt` |
 | 2014〜2024 | `license-discuss` | **観測（公有・特許・AI の 3 本から引いた 11 通）** | `2014-to-2024-license-discuss-public-domain-patents-ai-cited-observed.txt` |
