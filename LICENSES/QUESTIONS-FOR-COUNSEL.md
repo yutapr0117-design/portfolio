@@ -46,11 +46,11 @@ to decide first whether the waiver failed. What *judged* requires,
 and the legal effect of each route, remain questions of interpretation; the difference in grant
 structure does not settle them.
 
-**Our reading.** §4 is granted *"whether or not Section 3 is effective"* (§4.4) and stands beside §3 in every jurisdiction: it operates beside §3 and §5 in every jurisdiction, cumulatively where more than one operates (§2.4), and the recipient need not decide whether §3 took effect. *(2026-11-29: matched to the ACD-1.4 text.)*
+**Our reading.** §4 is granted *"whether or not Section 3 is effective"* (§4.4): it stands on its own footing beside §3 and §5, cumulatively where more than one operates (§2.4), and the recipient need not decide whether §3 took effect. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Why we doubt it.** (a) A reviewer has asked of a similar instrument, *"Which is it, a dedication
 to the public domain or a license?"*; a court construing an instrument that both abandons and
-licenses a right may read one in the light of the other. (b) In the United States §4 is a licence
+licenses a right may read one in the light of the other. (b) In the United States, where the Dedicator is the author, §4 is a licence
 executed by the author and so, on our reading of 17 U.S.C. §203, terminable after 35 years
 *"notwithstanding any agreement to the contrary"*, if the grant meets that provision’s conditions: works
 made for hire are excluded, and timing, statutory ownership of the termination interest, notice and
@@ -205,7 +205,7 @@ A related scope question (added 2026-12-01) concerns L131-6, which addresses for
 (n) Claims for earlier uses (added 2026-11-30; errata E96). §3.2 makes the surrender include *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*,
 with no limit to uses after the Dedication is applied. Can a claim that has already arisen against an earlier infringer be given up this way, or is it a right separate from the copyright that a surrender does not reach?
 
-(o) Sublicensing from a non-exclusive grant in Germany (added 2026-12-01). Section 4.1 calls the licence both *non-exclusive* and *sublicensable*. UrhG section 35(1), discussed with sections 31 and 34 in the LAW companion, addresses further grants by the holder of an exclusive right. Does §4.1 separately authorize a non-exclusive recipient to grant rights on the Dedicator's behalf or through another valid mechanism? How does that authority differ from each downstream recipient's direct grant under §4.6, especially if a purported sublicense has different terms?
+(o) Sublicensing from a non-exclusive grant in Germany (added 2026-12-01). Section 4.1 calls the licence both *non-exclusive* and *sublicensable*. UrhG section 35(1), discussed with sections 31 and 34 in the LAW companion, addresses further grants by the holder of an exclusive right. Does §4.1 separately authorize a non-exclusive recipient to grant rights on the Dedicator's behalf or through another valid mechanism? How does that authority differ from each downstream recipient's direct grant under §4.1, as You in their own right (§4.6), especially if a purported sublicense has different terms?
 
 (p) A gift in France needs an accepting donee, and a gift defective in form cannot be cured by confirmation (added 2026-12-02 from another AI's (Muse's) PR 6684). *The articles of the civil code and the two things we ask about them are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side" (moved unchanged on 2026-12-03, when this file stood at 986 of its 1,000 lines).*
 
@@ -229,7 +229,7 @@ treated the Dedication as a *cession à titre gratuit*, would the absence of any
 it outside parts I and II, or inside them?
 
 **An answer would change** whether the text keeps three footings (register B4) and how §4.4 says
-"independent". An answer to (b) or (h) would change what the dossier says rather than the text: no
+"independently". An answer to (b) or (h) would change what the dossier says rather than the text: no
 wording contracts out of a statute that forbids it. An answer to (i) would change whether §2.5 needs
 anything beyond §4.1 and §5, or whether the dossier must say that it has no answer. An answer to (j) would change whether
 the guidance for adopters should suggest a signed statement, which nothing in the text asks for. An answer to (k)
@@ -258,7 +258,7 @@ acts (making, selling, importing) that §8.1 and §8.4 license (errata E45).
 **Meant to do.** Close the gap on which CC0 stopped at OSI (patent rights expressly withheld), and
 expressly address trained models and outputs, which none of the 141 approved licences in the [comparison census](ACD-1.0.gap-census.md) names (SPDX isOsiApproved, 2026-11-04; the eight listed only on OSI's page were checked by hand, `ACD-1.0.gap-measurements.md` §1.133). The census reports its population and search terms. An alternative grant could reach the same use with different wording; identifying such a grant would bear directly on this question.
 
-**Our reading.** "Controlled" has the meaning §8.5 gives it (the right to grant these licences without breaching an obligation to, or incurring a payment to, another person), and the causation limit is definite enough to apply; §8.4 supplies a separate causation test.
+**Our reading.** "Controlled" has the meaning §8.5 gives it (the right, at the time in question, to grant these licences without breaching an obligation to, or incurring a payment to, another person), and the causation limit is definite enough to apply; §8.4 supplies a separate causation test.
 
 **Why we doubt it.** (a) "Controlled" is undefined in ACD-1.3; GPL-3.0 and MPL-2.0 define their
 equivalents. ACD-1.4 now defines it in §8.5 (a claim the Dedicator can license, at the time
@@ -303,12 +303,12 @@ within the list of acts; the claim itself is reached only where the infringing f
 means."* Does it hold the line between a feature added to the Work and a feature of a model or
 output, including where the Work is itself a model?
 (h2) *(added 2026-11-24, from a counterexample by portfolio-5e)* §8.4 says the limit is *"a question of causation and not of quantity"*. Where causation is tested by asking whether the result would have occurred without the cause, a Dedicator could argue that a feature of a model, produced both by the Work and, sufficiently, by other training data, would have arisen without the Work and so does not *"result … from the content of the Work"*. That would bring back, case by case, the question *"would this have happened without the Work?"* that ACD-1.1 to 1.3 asked in words. We read *"in whole or in part"* as making a partial contribution enough, and the words *"a feature that the Work teaches or embodies is taken so to result"* as shutting the question out for a feature the Work teaches or embodies; what remains is a feature the Work neither teaches nor embodies but contributed to, where other data would also have produced it. Is that how a court applying a but-for test would read the clause, and does any jurisdiction treat a contribution "in part" differently?
-(h3) *(added 2026-12-02, from another AI's PR 6381)* To test the causation limit, consider a model with one feature resulting from the Work’s content and another supplied entirely by the implementer. For each feature, which claim and act fall within §8.4, and when does §8.1 alone govern? Our reading: a feature only the implementer added falls under neither §8.4 (it does not result from the content of the Work) nor §8.1 (it is not subject matter the Work contains).
+(h3) *(added 2026-12-02, from another AI's PR 6381)* To test the causation limit, consider a model with one feature resulting from the Work’s content and another supplied entirely by the implementer. For each feature, which claim and act fall within §8.4, and when does §8.1 alone govern? Our reading: a feature only the implementer added falls under neither §8.4 (it does not result from the content of the Work) nor §8.1 (it is not subject matter contained in the Work as made available by the Dedicator).
 (i) §8.1 reaches claims *"owned or controlled by the Dedicator"*, and §8.5 defines *controlled* as the
 Dedicator having, at the time in question, the right to grant these licences under the claim without breaching an obligation to, or incurring a payment to, another person. A claim held by the Dedicator's affiliate is not reached. Apache-2.0
 reaches it, because its *"Legal Entity"* includes entities under common control; UPL-1.0, BlueOak-1.0.0
-and BSD-2-Clause-Patent do not. We left ACD on the narrower side, because a Dedication cannot bind a
-company that has not applied it (§2.7), and a claim transferred to an affiliate after application is
+and BSD-2-Clause-Patent do not. We left ACD on the narrower side, because a Dedication reaches only rights its
+Dedicator holds (§2.7), and an affiliate to which a claim that §8 reaches is transferred after application is
 bound by §2.8, to the fullest extent the law permits. Is the remaining gap (a claim the affiliate already holds) a defect a reviewer would
 press, and if so, is a covenant by the Dedicator not to cause an affiliate to assert it effective?
 
@@ -404,9 +404,9 @@ For a concrete answer, identify the particular right, the act at issue (a modifi
 
 ## 4. Does a contribution fall under the Dedication by default? (§2.6, §1.9)
 
-*(Reading aid, added 2026-12-03 from another AI's PR 6703.)* Distinguish material sent for discussion under [§1.9](ACD-1.4.txt#L121-L128) from an intentional contribution submitted with a contrary statement under [§2.6](ACD-1.4.txt#L168-L182). What evidence would establish each case? **The clause.** §2.6 states *"A Contribution is submitted under this Dedication, and the person making it
+*(Reading aid, added 2026-12-03 from another AI's PR 6703.)* Distinguish material sent for discussion only under [§1.9](ACD-1.4.txt#L121-L128) from an intentional contribution submitted with a contrary statement under [§2.6](ACD-1.4.txt#L168-L182). What evidence would establish each case? **The clause.** §2.6 states *"A Contribution is submitted under this Dedication, and the person making it
 becomes a Dedicator as to that Contribution, unless they state otherwise at the time of
-submission."* A Contribution is a work of authorship *"intentionally"* submitted to the Dedicator or to a repository or forum, in either case offering the Work with a notice of this Dedication to the public or to those invited to contribute, for inclusion in the Work (§1.9).
+submission."* A Contribution is a work of authorship *"intentionally"* submitted to the Dedicator or to a repository or forum, in either case offering the Work with a notice of this Dedication to the public or to those invited to contribute, for inclusion in the Work (§1.9); material sent for discussion only, and material a person marks as not being a Contribution, are excluded (§1.9).
 
 **Why we doubt it.** A surrender or waiver of copyright usually needs clear evidence of intent;
 an intent to contribute is not obviously an intent to surrender. Inbound-equals-outbound works
@@ -420,7 +420,7 @@ to be made *"in the submission or to the Dedicator to whom it is submitted"* and
 because it reached the wrong person, and we do not know whether a court would do that.
 
 That undertaking also raises a succession question. ACD-1.4 §2.8 names successors, assigns, heirs and
-personal representatives as well as transferees of specified rights, and makes the Dedication as a whole
+personal representatives as well as transferees of specified rights, and makes the Dedication, in respect of the Work,
 bind them to the fullest extent the law permits. Does an existing identification duty, or liability for
 the original Dedicator’s failure to perform it, pass to any of those persons? Distinguish that question
 from a successor’s own act of including the material, and from merely receiving or redistributing a
@@ -442,7 +442,7 @@ identifier next to other material (errata E90). Would a court find that such a p
 licensed patents, or would the law on declarations of intent, mistake, or agency answer it before the
 text does? The converse matters as much: if carrying a notice never applies it, can a recipient rely on a tag?
 
-A fifth question separates intent from authority. For one patch, consider a submission made by its individual author and one made by an employee whose employer holds the relevant rights. Which record would establish intent to submit, and which would establish authority to dedicate the contribution? Please identify which fact changes the answer under the applicable law (§1.9 requires intentional submission; §2.7 and §1.4 reach only rights the person applying the Dedication holds).
+A fifth question separates intent from authority. For one patch, consider a submission made by its individual author and one made by an employee whose employer holds the relevant rights. Which record would establish intent to submit, and which would establish authority to dedicate the contribution? Please identify which fact changes the answer under the applicable law (§1.9 requires intentional submission; §2.7 and §1.4 reach only rights the person applying the Dedication holds or may hold, now or in future).
 
 **An answer would change** whether §2.6 should require an affirmative statement, at a cost to
 projects that accept contributions informally, whether the opt-out needs an addressee, whether adopters
@@ -454,7 +454,7 @@ or its rights pass to a successor.
 
 ## 5. How far does the covenant against "any claim or cause of action" reach? (§5.1, §5.2(d), §11)
 
-*(Reading aid, added 2026-12-03 from another AI's PR 6704.)* Compare the exceptions in [§5.1](ACD-1.4.txt#L268-L278) with the particular acts listed in [§5.2](ACD-1.4.txt#L280-L295). Which provision would govern the specific claim counsel is analysing? **The clause.** In ACD-1.3 §5.1 covenants not to assert *"any claim or cause of action, whether now
+*(Reading aid, added 2026-12-03 from another AI's PR 6704.)* Compare the exceptions in [§5.1](ACD-1.4.txt#L268-L278) with the particular acts listed in [§5.2](ACD-1.4.txt#L280-L304). Which provision would govern the specific claim counsel is analysing? **The clause.** In ACD-1.3 §5.1 covenants not to assert *"any claim or cause of action, whether now
 known or unknown, arising from or relating to a use of the Work that this Dedication permits"*.
 ACD-1.4 reads *"any claim or cause of action, whether now known or unknown, that treats as
 wrongful, or as without legal basis, a use of the Work that this Dedication permits or purports to
@@ -520,8 +520,8 @@ read the copy inside the installer as still the Work (§2.1: *"every separable p
 stay inside §5.2(b). The key is less clear: the exclusion names *"the terms or measures the Dedicator
 applies to that material"*, and the sentence that brings the copy back (below) returns only *"those
 terms"*. Whether a key on the installer is a measure in respect of the Work, within §5.2(a) (which
-since T64 forbids only asserting rights in respect of a measure or invoking the law of circumvention
-against You), is open. If a court treated the installer as one
+since T64 forbids only asserting rights in respect of a measure or invoking against You any law concerning the
+circumvention of such measures), is open. If a court treated the installer as one
 piece of "other material", the exclusion would reach terms that in fact restrict the Work
 (`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.26). **ACD-1.4 closes this part (trial T91).** §5.2 now ends
 *"A copy of the Work, or of part of it, contained in that material remains the Work, or that part of
@@ -535,7 +535,7 @@ extent a jurisdiction gives effect to such reliance"*, and ACD-1.4 extends that 
 patent covenant of §8.6 (T66). Approved licences use third-party-beneficiary language the other way
 round, to let someone enforce the licence against the licensee (CAL-1.0, NOSA 1.3), and a reviewer has
 asked whether *"there can be oblivious third party beneficiaries (under contract law!)"* (Lawrence Rosen,
-2014). ACD's recipients need not know of the Dedication (§2.3). Can a person who never saw the text rely
+2014). ACD's recipients need not know of the Dedication to hold a permission granted by it (§2.3). Can a person who never saw the text rely
 on a promise made to the public as an intended beneficiary, in the United States and in a civil-law
 jurisdiction, and does it matter that the promise is a covenant not to sue rather than a duty to perform
 (`ACD-1.0.against.md` #327)? Pamela Chestek, signing from her law practice in 2024, put the
@@ -589,15 +589,15 @@ A sixth question was what *"a use of the Work that this Dedication permits"* mea
 fails. In a jurisdiction where §4 does not take effect, is the use still one the Dedication permits, so
 that §5.1 still bars the claim, or only one the text says it permits? We read §15.1, which asks for the
 reading that gives *"the widest permission and the least obligation upon You that its words allow"* (in respect of the Work), as choosing the first,
-so that the covenant stands on its own footing, as §2.4 says. If a court takes the second, §5.1
+so that the covenant stands on its own footing, as §2.4 says. If a court takes the second, §5.1 as worded before T93
 falls with §4 in exactly the place it is meant to hold (`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.27, from
-portfolio-30). **ACD-1.4 answers it (trial T93):** §5.1 and §5.2(d) now say *"a use of the Work
+portfolio-30). **ACD-1.4 answers it (trial T93):** §5.1 and §5.2(d) now say *"use of the Work
 that this Dedication permits or purports to permit"*, so on its words the covenant no longer depends on
 §4 taking effect (whether a jurisdiction gives effect to it is still for the law, §5.3).
 
 A seventh question is where the covenant stops when the harm is not the use of rights but what was done
 with a tool. Suppose a Dedicator releases a network scanner under ACD-1.4 and someone uses it to break into
-the Dedicator's own server. §4.1 permits use *"for any purpose whatsoever"*, so the use is one *"that this
+the Dedicator's own server. §4.1 licenses the exercise of all Covered Rights *"for any purpose whatsoever"*, and §4.2 names the right to use, so the use is one *"that this
 Dedication permits or purports to permit"*, and a claim for the break-in treats that use as wrongful. None of
 the four exceptions fits. Our reading above leaves out a claim that only accompanies a use; on the words, the
 break-in is the use. Germany does not let liability for intent be excluded in advance (civil code section
@@ -608,7 +608,7 @@ tied to a likeness the Work contains, as CC0's waiver is (*"depicted in a Work"*
 defects of 1.2 to 1.4 (`ACD-1.1-SELF-AUDIT.md` §3zf and §3zh, in Japanese); the 1.5 draft limits both to
 a claim made by reason of the use being a use, or of what the Work contains (Section 2.5(d) of the draft). It is not fixed.
 
-**A further question about the two capacities (2026-12-01).** A contributor may exercise permissions as You while being the Dedicator of its Contribution (§§1.6, 2.6). Section 1.4 makes different Dedicators' acts independent; it does not divide one person's capacities. Section 10.1 excepts the Dedicator capacity from its absence of obligations, and §4.5 prevents that person from reimposing what §5 forbids on its own material. How does §15.1's direction to impose the least obligation upon You that the words allow then apply to that contributor's covenants? Do those specific limits also settle how the general construction rule treats both capacities, and how the widest-permission and least-obligation directions interact for that person? The earlier conclusion in `ACD-1.4-UNIQUE-READING.md` relied on the wrong scope of §1.4; neither narrowing nor immunity from narrowing has been established.
+**A further question about the two capacities (2026-12-01).** A contributor may exercise permissions as You while being the Dedicator of its Contribution (§§1.6, 2.6). Section 1.4 makes different Dedicators' acts independent; it does not divide one person's capacities. Section 10.1 excepts the Dedicator capacity from its absence of obligations, and §4.5 does not permit that person to impose what §5 forbids on material as to which it is a Dedicator. How does §15.1's direction to impose the least obligation upon You that the words allow then apply to that contributor's covenants? Do those specific limits also settle how the general construction rule treats both capacities, and how the widest-permission and least-obligation directions interact for that person? The earlier conclusion in `ACD-1.4-UNIQUE-READING.md` relied on the wrong scope of §1.4; neither narrowing nor immunity from narrowing has been established.
 
 **An answer would change** whether §5.1's *"treats as wrongful, or as without legal basis"* is the right wording,
 and whether data protection needs its own exception. An answer to the seventh would change whether adopters who
@@ -620,7 +620,7 @@ The third is settled in ACD-1.4 by T91 for the terms; for a measure such as the 
 *(Reading aid, added 2026-12-03 from another AI's PR 6705.)* For a reservation issued by a different rightsholder, apply the ownership limit in [§2.7](ACD-1.4.txt#L184-L188) to the withdrawal and disclaimer of reliance in [§6.3](ACD-1.4.txt#L348-L355). **The clauses.** §6.2: the Dedicator *"makes no Reservation … and expressly declines to make
 one"*, and no signal associated with the Work is to be read as a Reservation *"so far as the
 Covered Rights and patent claims of the Dedicator are concerned"*. §6.3: the Dedicator withdraws
-a Reservation made in respect of the Work *"to the fullest extent the Dedicator is able"*, and disclaims reliance on it; where the Reservation is another rightsholder's, *"the Dedicator has no power to withdraw it and Section 6.3 does not purport to give one; the disclaimer of reliance is given in every case"*. *(2026-11-29: matched to the ACD-1.4 text.)*
+a Reservation made in respect of the Work *"to the fullest extent the Dedicator is able"*, and disclaims reliance on it; where the Reservation is another rightsholder's, made in exercise of rights of their own, *"the Dedicator has no power to withdraw it and Section 6.3 does not purport to give one; the disclaimer of reliance is given in every case"*. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Why we doubt it.** Under Article 4(3) of Directive (EU) 2019/790 a reservation is the
 rightsholder's statutory act. Whether a rightsholder can bind itself in advance never to make a
@@ -706,8 +706,8 @@ the Dedicator's law. It would also change whether the five clauses should say *"
 
 ## 8. Does the Dedication survive the Dedicator's insolvency? (§2.9)
 
-*(Reading aid, added 2026-12-03 from another AI's PR 6707.)* Identify the rights transferred under [§2.8](ACD-1.4.txt#L190-L194) and the effect that [§2.9](ACD-1.4.txt#L196-L201) assigns to the proceeding under the instrument’s own terms before assessing any statutory override. **The clause.** Nothing in the Dedication is, *"under its terms"*, conditioned on, suspended by, or revived by an
-insolvency proceeding, and an insolvency officer is a transferee bound under §2.8. What the officer
+*(Reading aid, added 2026-12-03 from another AI's PR 6707.)* Identify the rights whose transferees [§2.8](ACD-1.4.txt#L190-L194) binds and the effect that [§2.9](ACD-1.4.txt#L196-L201) assigns to the proceeding under the instrument’s own terms before assessing any statutory override. **The clause.** Nothing in the Dedication is, *"under its terms"*, conditioned on, suspended by, or revived by an
+insolvency or similar proceeding in respect of the Dedicator, and an insolvency officer is a transferee bound under §2.8. What the officer
 is bound to differs by version: in ACD-1.3, §2.8 binds Sections 3, 4, 6 and 8, so the covenants in
 §5 reach transferees only through §5.3's narrower list, and §7.2 and §2.5 are left out (errata E46,
 E49). ACD-1.4 binds the whole Dedication as it concerns the Work (§2.8), and §5.3 and §12.4 bind *"the persons Section 2.8 names"*.
@@ -776,7 +776,7 @@ statute gives the administrator the power (`jurisdictions.md` §3; the statutory
 
 ## 9. Does the limitation of liability reach a breach of the Dedicator's own covenants? (§14.1, §5, §8.6, §12.2)
 
-*(Reading aid, added 2026-12-03 from another AI's PR 6708.)* For the asserted breach, identify the conduct and covenant named in the final sentence of [§14.2](ACD-1.4.txt#L594-L599) before applying the general limitation in [§14.1](ACD-1.4.txt#L585-L592). **The clauses.** §14.1, set in capitals to draw attention: except for liability for wilful misconduct, gross negligence, death or personal injury where applicable law does not permit it to be excluded, and *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW"*, the Dedicator *"IS NOT LIABLE TO YOU OR TO
+*(Reading aid, added 2026-12-03 from another AI's PR 6708.)* For the asserted breach, identify the conduct and covenant named in the final sentence of [§14.2](ACD-1.4.txt#L594-L599) before applying the general limitation in [§14.1](ACD-1.4.txt#L585-L592). **The clauses.** §14.1, set in capitals: except for liability for wilful misconduct, gross negligence, death or personal injury where applicable law does not permit it to be excluded, and *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW"*, the Dedicator *"IS NOT LIABLE TO YOU OR TO
 ANY OTHER PERSON, ON ANY LEGAL THEORY, FOR ANY … LOSS OR DAMAGE ARISING OUT OF THIS DEDICATION OR
 THE USE OF THE WORK"*. §5.1 and
 §8.6 are promises by the Dedicator not to assert claims against You, and §12.2 a promise not to exercise Moral Rights against You with a consent; §5.3 lets You
@@ -797,7 +797,7 @@ the covenants, which share no term with it (`ACD-1.4-CHANGELIST.md`, the pre-fin
 Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in Section 2.5,
 5, 8.6, or 12.2"*. For a recipient put to the cost of a suit the Dedicator promised not to bring, §14 no longer takes
 that claim away; whether the claim exists is for the law (and for a later recipient, §5.3 applies only to the extent a jurisdiction gives effect to such reliance). The exception asks whether the Dedicator asserted a claim or exercised a right in breach of a listed
-covenant; it does not name filing a suit as a requirement. For terms imposed under §5.2(b), whether a demand
+covenant; it does not name filing a suit as a requirement. For terms imposed in breach of §5.2(b), whether a demand
 or another act outside court satisfies that test, and whether any liability arises, remain questions under
 the covenant and the applicable law. The questions in (b) below and about the T82 exception also remain open.
 
@@ -862,7 +862,7 @@ the applicable UK liability rules (see "Question 9: the law side" in `QUESTIONS-
 ## 10. Does the name or the short identifier collide with a mark in use? (§16.4, B6)
 
 *(Reading aid, added 2026-12-03 from another AI's PR 6709.)* Separate the naming rule for distributing a modified licence document in [§16.4](ACD-1.4.txt#L669-L689) from the scope of the trademark exclusion in [§11.1](ACD-1.4.txt#L499-L505) and the document-only rule in [§16.6](ACD-1.4.txt#L696-L698). **The clause.** §16.4 ties each name and identifier in the family to one fixed text: a modified text may not be distributed under any name that contains *Autonomous Commons Dedication* or any identifier that contains *ACD-*
-followed by a digit, regardless of case, except by the Steward (§16.5) for a new version. *(2026-11-29: matched to the ACD-1.4 text.)* The short form used everywhere, including in this repository's notices, is *ACD*.
+followed by a digit, regardless of case, except by the Steward (§16.5) for a new version under a version number and identifier that no earlier text the Steward or a former Steward has published, other than a draft identified as such, has borne. *(2026-11-29: matched to the ACD-1.4 text.)* The short form used everywhere, including in this repository's notices, is *ACD*.
 
 **Why we doubt it.** We checked that SPDX has no identifier beginning *ACD-* (B6), but not whether
 *ACD* is a registered or used mark. A software company, ACD Systems International Inc. (ACDSee),
