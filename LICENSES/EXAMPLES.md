@@ -254,3 +254,9 @@ Compare the public-discussion and candidate texts: [1.0 §10.4](ACD-1.0.txt#L405
 A Dedicator features in footage alongside another participant. Version 1.0 describes the limits on rights granted and then says the instrument reaches nothing else. The candidate expressly preserves the Dedicator’s own conduct promises in §5, while retaining the exclusion of privacy permissions. Analyse each participant’s asserted right separately from a promise made by the Dedicator.
 
 Compare the public-discussion and candidate texts: [1.0 §11.4](ACD-1.0.txt#L432) · [1.4 §11.4](ACD-1.4.txt#L519).
+
+### An indirect recipient alters an illustration
+
+A recipient receives an illustration through two intermediaries. The public-discussion text describes non-exercise as an alternative where waiver is unavailable and refers to persons receiving the Work from You. The candidate expressly covers indirect receipt and consent as well as non-exercise. Identify the alleged act and the forum before drawing any conclusion about enforceability.
+
+Compare the public-discussion and candidate texts: [1.0 §12.2](ACD-1.0.txt#L453) · [1.4 §12.2](ACD-1.4.txt#L538).
