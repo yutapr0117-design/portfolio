@@ -298,6 +298,17 @@
       "scenario": "A team indexes a dataset containing another person's voice samples for speaker identification.",
       "supportedReading": "Automated indexing fits the computational-use permission within the scope of the Dedicator's rights.",
       "unsupportedInference": "The computational-use flag supplies all permissions concerning the speakers' personal data."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "permissions.machineLearningTraining",
+      "observedValue": true,
+      "descriptorClause": "6.1",
+      "relatedClause": "6.4",
+      "scenario": "A trainer publishes a model and a customer asks whether the weights themselves carry ACD.",
+      "supportedReading": "The Work can be used as training input within the scope of section 6.1.",
+      "unsupportedInference": "The training permission automatically applies ACD to the resulting weights."
     }
   ]
 }
