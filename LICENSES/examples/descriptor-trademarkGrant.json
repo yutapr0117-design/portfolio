@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "reservationsAndLimits.trademarkGrant",
+  "observedValue": false,
+  "descriptorClause": "11.1",
+  "relatedClause": "11.2",
+  "scenario": "An engineer accurately names an upstream project in a compatibility report.",
+  "supportedReading": "ACD grants no trademark right.",
+  "unsupportedInference": "The descriptor prohibits truthful reference to the origin of the Work."
+}
