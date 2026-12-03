@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-RESEARCH-RECORDS.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-1.4-CHANGELIST.md (1.4 の変更の記録・この file の節はもとはそこに在った) / LICENSES/ACD-1.4.txt (当てた対象)
 ---
 
@@ -97,3 +97,7 @@ OSAID の要件を 1 つずつ条文に当てた。**OSAID が定めるものに
 | 2008 年の理事会ブログ "(Too-)Simple licenses" | *"Why not simply put your code into the public domain? Clearly, people license code because they want to put conditions on the distribution of the code."* | **逆側の材料**: 条件を課さないならライセンスの形を取る理由は何か、という古い問い。ACD の答えは 2017 年の記事と同じ（公有化は国ごとに確実でない）で、§4.4 の並置はそのため |
 
 **⚠ 逆側（全体）**: 今回出たものの大半は**ACD に有利な一次資料**で、その偏りそのものを疑う必要がある。点数づけの語（public domain / patent / CC0）は ACD が答えている論点の語なので、**ACD が答えていない論点（長さ・採用実績・法的レビュー）を扱うページは点数が低くなる**。その種の論点は既に list のアーカイブ側で厚く記録されている（B1 / B2 / B3）ので、今回の読み直しで弱点が減ったわけではない。
+
+## ベルギー破毀院 1998-05-11 判決への帰属の格下げ（2026-12-03）
+
+欧州議会調査（Dusollier 他, "Contractual arrangements applicable to creators", PE 493.041 (2014)）は、ベルギーについて「契約に記載のない利用形態についての移転は行われなかったものとみなされる」と整理し、脚注54で破毀院 1998-05-11 判決（C.V.S. v. B.V.B.A.C.、R.W. 1998-1999, p.713）を引く。**しかし判決本文は未読である。** ゲント大学の学術書誌（出版物 110949・2026-12-03 に直接確認）によれば、同判決への同時代の評釈は Hendrik Vanhees, "Enkele bedenkingen bij de structuur van het reproductie- en het publiek mededelingsrecht: noot onder Cass., 11 mei 1998", RECHTSKUNDIG WEEKBLAD, 1999, pp. 714–715 であり、その題名が示す主題は複製権と公衆伝達権の「構造」であって、移転の範囲の命題ではない（https://biblio.ugent.be/publication/110949 ）。評釈本文も未読であり、主題のずれは題名からの推測の域を出ない。したがって同判決を同命題を判示した権威として無留保に引かない。ベルギーの段の根拠の柱は、判決ではなく経済法典 XI.167 §1 al.3（厳格解釈）・al.6（未知の利用形態の無効）の明文に置く。**逆側**: この格下げで判例水準の傍証が1件弱まるが、誤った権威付けを審査で指摘される前に自分で落とす方が承認確率には効く。
