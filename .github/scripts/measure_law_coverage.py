@@ -120,9 +120,12 @@ def s18_rows() -> list[tuple[str, str]]:
     m = re.search(r"^## (?:§)?18[ .].*?(?=^## (?:§)?\d+[ .]|\Z)", th, re.M | re.S)
     out = []
     for line in (m.group(0) if m else "").split("\n"):
-        h = re.match(r"^(?:\| |- )§(\d+\.\d+)", line)
+        # 行の頭に条を並べた行 (`| §9.1・§9.3・§9.4 |`) は、並べた条ごとに 1 組を返す (2026-12-03・本文と統合の指摘: 最初の §9.1 しか
+        #   読まず、§9.3・§9.4 に当てた写しが list_open_items に「当てていない」として残っていた)
+        h = re.match(r"^(?:\| |- )§(\d+\.\d+)((?:\s*[・,、]\s*§\d+\.\d+)*)", line)
         if h:
-            out.append((h.group(1), line))
+            for clause in [h.group(1), *re.findall(r"§(\d+\.\d+)", h.group(2))]:
+                out.append((clause, line))
     return out
 
 

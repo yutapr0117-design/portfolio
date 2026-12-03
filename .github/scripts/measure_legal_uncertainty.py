@@ -45,7 +45,30 @@ ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
 LEDGER = L / "LEGAL-UNCERTAINTY.md"
 ROW = re.compile(r"^- §(\d+(?:\.\d+)?(?:\([a-z]\))?) \| 命題: (.+?) \| ([①②③]) \| 状態: (出典なし|出典あり|本文で消えた|法律家のみ)"
-                 r"(?: \| 法源: (\S+))?\s*$", re.M)
+                 r"(?: \| 法源: (.+?))?\s*$", re.M)
+# 法源の欄は写しの名だけとは限らない。読みの文や括弧の注を続けた行も行として数え、写しの名は rounds/…txt の形で抜く
+#   (2026-12-03・本文の指摘: 欄を空白なしの 1 語 (\S+) で読んでいたので、§5.2・§6.1 ほか 9 行が ROW に当たらず台帳から黙って落ちていた)
+_SRC_FILE = re.compile(r"rounds/[\w.\-]+\.txt")
+
+
+def row_sources(field: str | None) -> list[str]:
+    """§18 の行の法源の欄から、照らす file の名を取る。
+
+    >>> row_sources("rounds/a-snapshot.txt・rounds/b-snapshot.txt")
+    ['rounds/a-snapshot.txt', 'rounds/b-snapshot.txt']
+    >>> row_sources("rounds/a-snapshot.txt。日本の著作権法 30 条の 4 は情報解析の例外を置く（rounds/b-snapshot.txt）")
+    ['rounds/a-snapshot.txt', 'rounds/b-snapshot.txt']
+    >>> row_sources("ACD-1.0.jurisdictions.md")
+    ['ACD-1.0.jurisdictions.md']
+    >>> row_sources(None)
+    []
+    """
+    field = (field or "").strip()
+    found = _SRC_FILE.findall(field)
+    if found or not field:
+        return found
+    # 空白の無い 1 語 (前からの形: 「・」「,」でつないだ file 名) は今までどおり区切って読む
+    return [s for s in re.split(r"[・,、]\s*", field) if s] if not re.search(r"\s", field) else []
 J_MARKER = re.compile(r"\*\*確立していないこと(?:（(?P<label>追加)）)?\*\*")
 KEYS = ("Q", "P", "J", "E", "R", "R①", "R②", "R③", "狭まった", "J出典")  # J出典 は末尾に足した (基準線の列の位置を変えない)
 BASELINE_RE = re.compile(r"<!-- BASELINE-DATA\n(.*?)-->", re.S)
@@ -266,7 +289,7 @@ def count(read=None, jfiles=None) -> tuple[dict[int, Counter], list[str]]:
             by[n]["狭まった"] += 1
         # 法源は「・」「,」で複数つないでよい (2026-11-16・30 が §12.2・§12.4 で 3 つの file をつないだ・2f の報告)
         if m.group(4) == "出典あり":
-            for src in [s for s in re.split(r"[・,、]\s*", m.group(5) or "") if s] or [""]:
+            for src in row_sources(m.group(5)) or [""]:
                 if not (src and (L / src).exists()):
                     errs.append(f"§{m.group(1)} は「出典あり」だが法源の file が LICENSES/ の下に無い: {src or '(空)'}")
     # 表の形 (50 の §18.3 と 1c の §18.1 が先に使った形・2026-11-16): `| §N.M … | 命題 | 当て | 分類 |`。分類の欄 (最後の欄)

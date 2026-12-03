@@ -196,7 +196,11 @@ def legal_uncertainty_items() -> list[tuple[str, str, str, str]]:
     # §18 に残る「未取得」の法源と、どの条にも当たっていない法令の写し (2026-11-20・法令の一次資料を 5 人で読む分担)
     import measure_law_coverage as mlc
     band = {k: w for a, b, w in mlu.BAND for k in range(a, b + 1)}
+    _seen18 = set()
     for c, line in mlc.s18_rows():
+        if line in _seen18:  # 条を並べた行は s18_rows が条ごとに返す。「未取得」は行ごとに 1 度だけ出す (2026-12-03)
+            continue
+        _seen18.add(line)
         for mu in re.finditer(r"[^（(、。；|]{0,40}未取得", line):
             u = mu.group(0)
             # 取った後の行が「取得経路が閉じている（403 など）」と書いていれば、手を打てる行でなく経路待ちとして出す (2026-11-20・30 と
