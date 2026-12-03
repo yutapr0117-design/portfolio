@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-7.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-01
+last-updated: 2026-12-03
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-6.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -699,8 +699,8 @@ ACD は確定した版の本文をバイトで動かさず（`FROZEN.md`・Check
 
 | 発言 | 誰が（その時の役） | 向き |
 | :-- | :-- | :-- |
-| *"We can talk all we want about how our position is actually more nuanced, how we're not evaluating the dedication portion only the license portion, etc. But ultimately, the takeaway will be "CC0 is open source", and to some degree "OSI is saying public domain is open source"."* | Karl Fogel 氏 2012-01-03（`license-review`「[PROPOSAL] Invite Creative Commons to submit CC0 Dedication」・2012 年の役はドシエで確かめていない） | 両側。審査が許諾の部分だけを見るという B4 の読み（Rosen 氏 2011）を、同じ時期に別の人も前提にしていた（有利 —— §3 の放棄が効くかを審査が決めなくてよい）。同時に、受け取る側は献呈ごと承認されたと読む、と書いた（不利 —— ACD の §3 の放棄も、承認されれば「承認された」と読まれ、その効き方の不確かさ（B5・against #8）を OSI の名で背負わせる、と審査者が考えうる） |
-| *"My tl;dr position, laid out in more detail below, is that OSI should be in the business of evaluating specific licenses, and not (to the greatest extent possible) external conditions around those licenses."* | Luis Villa 氏 2012-01-02（同じ月の「OSI, legal conditions outside the "four corners" of the license」・2012 年の役はドシエで確かめていない） | 有利（B4・against #8）。公有が法域で効かないこと、公有と呼ばれた物が本当に公有でないことは「外の条件」で、本文を評価する OSI の仕事ではない、という読み |
+| *"We can talk all we want about how our position is actually more nuanced, how we're not evaluating the dedication portion only the license portion, etc. But ultimately, the takeaway will be "CC0 is open source", and to some degree "OSI is saying public domain is open source"."* | Karl Fogel 氏 2012-01-03（`license-review`「[PROPOSAL] Invite Creative Commons to submit CC0 Dedication」・**理事**: 2012-03-07 の理事会の議事録（https://opensource.org/meeting-minutes/minutes20120307）の出席者の理事の一覧に Director として名が在り、同じ議事録の License Committee の項の報告者。2012-03-16 の議事録（https://opensource.org/meeting-minutes/minutes20120316）で任期を 2014-03-31 まで再確認された —— 2012-01 にも理事だった。2026-12-03 に採掘が議事録で確かめた） | 両側。審査が許諾の部分だけを見るという B4 の読み（Rosen 氏 2011）を、同じ時期に別の人も前提にしていた（有利 —— §3 の放棄が効くかを審査が決めなくてよい）。同時に、受け取る側は献呈ごと承認されたと読む、と書いた（不利 —— ACD の §3 の放棄も、承認されれば「承認された」と読まれ、その効き方の不確かさ（B5・against #8）を OSI の名で背負わせる、と審査者が考えうる） |
+| *"My tl;dr position, laid out in more detail below, is that OSI should be in the business of evaluating specific licenses, and not (to the greatest extent possible) external conditions around those licenses."* | Luis Villa 氏 2012-01-02（同じ月の「OSI, legal conditions outside the "four corners" of the license」・**理事になる前**: 2012-03-16 の議事録（https://opensource.org/meeting-minutes/minutes20120316）で 2012-04-01 からの理事に選ばれ、2012-03-07 の議事録の理事の一覧に名は無い。2026-12-03 に採掘が議事録で確かめた） | 有利（B4・against #8）。公有が法域で効かないこと、公有と呼ばれた物が本当に公有でないことは「外の条件」で、本文を評価する OSI の仕事ではない、という読み |
 
 **ACD-1.4 への当て。** ACD は §3 で放棄し、§4 で独立に許諾する（§4.4）。Villa 氏の読みでは、§3 が法域で効くかは本文の外の条件で、審査は §4 を含む本文を評価すればよい —— Rosen 氏 2011 と同じ向きで、B4 の「審査するのは許諾の部分」を支える 2 人目の文になる。Fogel 氏の文は、その読みに立ったうえで、受け取られ方の費用を名指した。ACD の場合、その費用は §3 の放棄が効くかの不確かさに当たり、前文と §4.4 が「§3 が効かなくても §4 が許諾する」と書いていることが、その不確かさを本文の側で引き受ける答えになる。
 
