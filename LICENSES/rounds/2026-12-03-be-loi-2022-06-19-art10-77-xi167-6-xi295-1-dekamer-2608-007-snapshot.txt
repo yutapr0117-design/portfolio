@@ -1,0 +1,23 @@
+Source: https://www.dekamer.be/FLWB/PDF/55/2608/55K2608007.pdf
+Law: Loi du 19 juin 2022 transposant la directive (UE) 2019/790 (Belgique) — texte adopté, Chambre DOC 55 2608/007
+Articles: Art. 10, Art. 77 (2 sections below; 5 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-03 14:37:52 UTC by portfolio-bc76ee, from the PDF at the Source, extracted locally with acd-compact/tools/pdf_perfont_7ffc.py (手の版・font ごとの ToUnicode・sha256 0d2a0db48702・repo の pdf_text.py は同じ code に font ごとに別の字が在るため止まる).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 8594d2e71f9056e3dc5c4437b7a35011f8ab26807fcb92684fe5a667d30e5877 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.5 draft Sections 2.1, 2.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Loi du 19 juin 2022 transposant la directive (UE) 2019/790 Art. 10 (XI.167/6 の挿入) =====
+「Dans le même Code, il est inséré un article XI.167/6 rédigé comme suit: “Art. XI.167/6. Les articles XI.167 à XI.167/5 sont impératifs. ”.」
+「In hetzelfde Wetboek, wordt een artikel XI.167/6 ingevoegd, luidende: “Art. XI.167/6. De artikelen XI.167 tot XI.167/5 zijn van dwingend recht.”.」
+（注）DOC 55 2608/007（委員会の第 2 読会の採択文・2022-06-03・表紙は前の文書として 001〜006 を挙げる）の PDF の 8 枚目（手元の取り出しの順）から、font ごとの ToUnicode の取り出しで取った。行末の分綴（« ré- / digé »・« in- / gevoegd »）は解いて 1 語にし、PDF の 2 つ続く空白は 1 つにした。引用符 “ ” と ’ と、閉じの引用符の前の空白（« impératifs. ” »）は PDF のまま。条の番号の後に « (ancien art. …) » の注記は無い。
+
+===== Loi du 19 juin 2022 transposant la directive (UE) 2019/790 Art. 77 (XI.295/1 の挿入) =====
+「Art. 77 (ancien art. 74)」
+「Dans le livre XI, titre 6 , du même Code, inséré par la loi du 19 avril 2014, il est inséré un article XI.295/1 rédigé comme suit: “Art. XI.295/1. Les articles XI.167/1 à XI.167/6 ne s’appliquent pas aux programmes d’ordinateur.”.」
+「In boek XI, titel 6, van hetzelfde wetboek, ingevoegd bij de wet van 19 april 2014, wordt een artikel XI. 295/1 ingevoegd, luidende: “Art. XI.295/1. De artikelen XI.167/1 tot XI.167/6 zijn niet van toepassing op de computerprogramma’s.”.」
+（注）同じ PDF の 45 枚目（手元の取り出しの順）から取った。分綴と空白の扱いは上と同じ。フランス語の欄の « titre 6 , »（カンマの前の空白）とオランダ語の欄の « XI. 295/1 »（点の後の空白）は PDF のまま。範囲は XI.167/1 から XI.167/6 までで、XI.167 そのものは挙げていない。
+（注）官報（Moniteur belge 2022-08-01）の公布文そのものと、公布の版の条の番号は照らしていない。DOC 55 2608/009（本会議の採択文）の表紙は、本会議の文が 007 と同じだと書く（2026-12-03 の写し 2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt の注）。
