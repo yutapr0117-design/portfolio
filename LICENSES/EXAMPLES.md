@@ -302,6 +302,12 @@ An editor wants to apply ACD to a collection containing her own annotations and 
 
 [ACD-1.0 §16.3](ACD-1.0.txt#L570) · [ACD-1.4 §16.3](ACD-1.4.txt#L663).
 
+### A repairer extracts a separable calibration table
+
+A manufacturer dedicates a firmware image that includes a separable calibration table. A repairer copies only that table into a diagnostic tool. In both texts, §2.1 extends the dedication to every separable part of the Work. Compare the extracted bytes with the identified release. If the repairer instead obtained a different table from a separately supplied service, the firmware notice and §2.1 alone do not establish its coverage.
+
+[ACD-1.0 §2.1](ACD-1.0.txt#L109) · [ACD-1.4 §2.1](ACD-1.4.txt#L140).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
