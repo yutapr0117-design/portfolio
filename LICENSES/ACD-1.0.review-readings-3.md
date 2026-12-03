@@ -125,13 +125,13 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **反映**: B6（`ACD-OSI-BOTTLENECKS.md` の B6 の節・名前を持たない型板が 2003 年には運用として述べられていた）。
 
-## 1.307 誰も意見を書かないとき、委員長は自分から求め、1 人の賛成で承認を勧めた（"is it just summertime?"・2003-07、"please discuss EU DataGrid"・2003-09）（2026-11-15）
+## 1.307 誰も意見を書かないとき、委員長は自分から求め、EU DataGrid への返信を受けて承認を勧告する意向を示した（"is it just summertime?"・2003-07、"please discuss EU DataGrid"・2003-09）（2026-11-15）
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
 | *"Are these licenses obviously open source? It would be helpful if someone other than myself would say so."* | Russell Nelson 氏 2003-07-09（2 つの提出に返信が無いことについて） | **見込み（B2・分岐 B）。** 返信の無さを、委員長は「明らかだから黙っている」とも「読まれていない」とも決めず、言葉にしてほしいと求めた |
 | *"This license has been sitting around for over a month, and nobody has said anything. Maybe it's because it's obviously open source, but as committee members, I'd like to hear it explicitly from your mouths (or keyboards rather) to report back to the board."* | Nelson 氏 2003-09-26 | 同じ向き。1 か月の沈黙の後に、委員長が意見を求めた |
-| *"Thanks, Ernie. I'm going to recommend that the board approve it."* | Nelson 氏 2003-10-10（1 人が「OSD との衝突は見えない」と返した後） | **有利な面（2003 年の運用）。** 沈黙の後の 1 通の賛成で、承認の勧告に進んだ |
+| *"Thanks, Ernie. I'm going to recommend that the board approve it."* | Nelson 氏 2003-10-10（1 人が「OSD との衝突は見えない」と返した後） | **有利な面（2003 年の運用）。** OSD との衝突は見当たらないとの返信を受け、委員長が承認を勧告する意向を述べた。この通は勧告を予告したもので、必要な賛同数や理事会の議決結果を示していない |
 
 **読み。** 2003 年の委員長は、沈黙を賛成とも反対とも読まず、明示の言葉を求めた。`review-readings.md` §1.187（2017 年の委員長: list の沈黙は読んだ印ではない）と同じ線の、14 年前の運用である。
 
