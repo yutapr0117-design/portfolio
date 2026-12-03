@@ -1,0 +1,10 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "covenants.noAssertionOfCoveredRights",
+  "observedValue": true,
+  "descriptorClause": "5.1",
+  "scenario": "A licensor seeks an agreed fee for delivery of a physical copy.",
+  "supportedReading": "Read the exceptions in section 5.1 before classifying the demand as a breach of the covenant.",
+  "unsupportedInference": "The non-assertion flag extinguishes every payment claim associated with a copy."
+}
