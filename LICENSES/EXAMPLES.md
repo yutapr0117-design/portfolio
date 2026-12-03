@@ -80,7 +80,7 @@ ACD-1.4: [§10.2](ACD-1.4.txt#L475) · [§10.3](ACD-1.4.txt#L480) · [§2.7](ACD
 
 ### A transfer during insolvency proceedings
 
-A company makes an ACD release before insolvency proceedings begin. A receiver then transfers the relevant rights. Identify the rights transferred, who received them and the jurisdiction of the proceeding. Sections 2.8–2.9 state the result the instrument seeks for successors and for the proceeding itself. Whether mandatory insolvency law gives effect to that result requires a jurisdiction-specific assessment.
+A company makes an ACD release before insolvency proceedings begin. A receiver then transfers the relevant rights. Identify the rights transferred, who received them and the jurisdiction of the proceeding. Section 2.9 treats the receiver as a transferee for §2.8 and specifies that opening proceedings does not itself suspend the Dedication under its terms. Trace the subsequent transfer to the buyer. Section 2.8 addresses a transferee of a Covered Right or a patent claim reached by §8, to the extent the law permits. Whether mandatory insolvency law gives effect to that result requires a jurisdiction-specific assessment.
 
 ACD-1.4: [§2.8](ACD-1.4.txt#L190) · [§2.9](ACD-1.4.txt#L196).
 
