@@ -242,3 +242,9 @@ Compare the public-discussion and candidate texts: [1.0 §7.2](ACD-1.0.txt#L299)
 A release combines a measurement and an illustration. Assume no exclusive right subsists in the measurement in the relevant jurisdiction. Version 1.4 expressly ties its existing-freedom statement to that right; its next sentence concerns a subsisting right the Dedication reaches. Specify the material and the right each time instead of treating the status of the measurement as a conclusion about the whole release.
 
 Compare the public-discussion and candidate texts: [1.0 §9.2](ACD-1.0.txt#L369) · [1.4 §9.2](ACD-1.4.txt#L451).
+
+### Tracing a purported termination to its source
+
+A distributor invokes a separate agreement and says ACD permissions have ended. The public-discussion text opens with an unqualified statement about termination. The candidate adds an instrument-specific limit in its first sentence and confines its description of termination provisions to the Work. Ask which instrument and which permission the distributor means before assessing the demand.
+
+Compare the public-discussion and candidate texts: [1.0 §10.4](ACD-1.0.txt#L405) · [1.4 §10.4](ACD-1.4.txt#L487).
