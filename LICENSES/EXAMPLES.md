@@ -388,7 +388,7 @@ A recipient is asked to produce a finding that surrender failed before it may re
 
 ### A reseller closes its account before a downstream audit
 
-A reseller supplies an ACD component, then closes its customer portal. A buyer still has the component and its upstream release record. Both versions give a person exercising a granted permission the standing of a recipient in their own right. The candidate additionally directs the reader to the terms in §5.3 for reliance on covenants. For the audit, identify whether the buyer relies on the original copying permission or seeks to enforce a particular promise. The missing portal proves neither question.
+A reseller supplies an ACD component, then closes its customer portal. A buyer still has the component and its upstream release record. Both versions give a person exercising a granted permission the standing of a recipient in their own right. The candidate expressly ties that reliance to the terms §5.3 states (the public-discussion text cites §5.3 in a parenthesis). For the audit, identify whether the buyer relies on the original copying permission or seeks to enforce a particular promise. The missing portal proves neither question.
 
 [ACD-1.0 §4.6](ACD-1.0.txt#L223) · [ACD-1.4 §4.6](ACD-1.4.txt#L257).
 
