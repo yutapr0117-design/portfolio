@@ -24,9 +24,9 @@ Consider a hypothetical distribution containing an author's own parser in `parse
 
 > ACD-1.4 applies to the files in parser/. The third-party files in vendor/ retain their existing licences.
 
-A reviewer can check the named paths against the actual release tree and inspect the dependency's notice independently. The notice identifies the material under §16.2. Section 2.7 limits what the author can grant in incorporated material. A copied third-party file inside `parser/` still needs its own rights analysis.
+A reviewer can check the named paths against the actual release tree and inspect the dependency's notice independently. The notice identifies the material under §16.2. Section 2.7 limits what the author can grant in incorporated material. For example, if the author placed a narrower notice assigning `parser/table.c` to other terms, §16.2 preserves that exception. If a supplier owns code copied into `parser/token.c`, §2.7 preserves the supplier’s rights even when that file has no notice of its own.
 
-[ACD-1.4 text](ACD-1.4.txt)
+[§16.2](ACD-1.4.txt#L648) · [§2.7](ACD-1.4.txt#L184).
 
 ### Checking the editable source of a generated parser
 
