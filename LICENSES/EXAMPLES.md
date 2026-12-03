@@ -308,6 +308,12 @@ An archive releases a score. Years later, a jurisdiction creates a personal righ
 
 [ACD-1.0 §1.6](ACD-1.0.txt#L71) · [ACD-1.4 §1.2](ACD-1.4.txt#L72).
 
+### A patent holder joins a software release
+
+A programmer owns the code and a separate company holds a patent claim covering it. Both apply the Dedication. The public-discussion definition identifies a Dedicator by Covered Rights. The candidate also names patent claims and Moral Rights. For the company, trace its own act of dedication and the scope of the claim under Section 8. The programmer’s release notice alone cannot establish the company’s participation.
+
+[ACD-1.0 §1.3](ACD-1.0.txt#L48) · [ACD-1.4 §1.4](ACD-1.4.txt#L84).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
