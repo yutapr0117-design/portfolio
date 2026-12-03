@@ -260,6 +260,12 @@ A publisher extracts an entire catalogue containing independently licensed entri
 
 Compare the public-discussion and candidate texts: [1.0 §7.2](ACD-1.0.txt#L299) · [1.4 §7.2](ACD-1.4.txt#L380).
 
+### A later audit changes a file’s origin label
+
+An audit reclassifies a module previously marked machine-generated as human-written. A reviewer asks whether recipients had to perform that classification before exercising an ACD permission. The wording of §9.3 is identical in both versions: each dispenses with determining which parts are machine-generated and addresses changing answers. The audit may still uncover third-party ownership. Record that finding separately from the revised origin label.
+
+[ACD-1.0 §9.3](ACD-1.0.txt#L376) · [ACD-1.4 §9.3](ACD-1.4.txt#L458).
+
 ### An unprotected fact beside a protected illustration
 
 A release combines a measurement and an illustration. Assume no exclusive right subsists in the measurement in the relevant jurisdiction. Version 1.4 expressly ties its existing-freedom statement to that right; its next sentence concerns a subsisting right the Dedication reaches. Specify the material and the right each time instead of treating the status of the measurement as a conclusion about the whole release.
