@@ -147,7 +147,7 @@ narrow band where those assumptions fail together.
    with constructive notice turns, in the land cases, on gross negligence — a test not verified for
    copyright, which no copyright case we have read decides ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 1(l)).
 4. **Mark anything the Dedication does not cover.** If your work includes material under other
-   terms, mark it in a form that travels with the work (§2.6 asks this of a Dedicator for material a contributor said, when submitting it, is not under the Dedication, or that §1.9 excludes; doing the same for any other material is good practice), so that a person or a
+   terms, mark it in a form that travels with the work (ACD-1.4 §2.6 binds the dedicator who includes or causes the inclusion of material excluded at submission or under §1.9. The undertaking imposes nothing on a recipient. Marking other third-party material is good practice), so that a person or a
    program can tell what is excluded. The text names no standard; forms that say *which* material
    is excluded include a per-file `SPDX-License-Identifier`, REUSE's `.license` files or
    `REUSE.toml`, and the `license` field of a dataset or model card naming the files it covers. A
