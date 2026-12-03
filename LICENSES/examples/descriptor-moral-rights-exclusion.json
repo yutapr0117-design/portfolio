@@ -1,0 +1,10 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "outOfScope.3",
+  "observedValue": "moral rights, beyond the waiver and covenant stated",
+  "descriptorClause": "12.2",
+  "scenario": "A pipeline discards all moral-rights provisions after matching an out-of-scope entry.",
+  "supportedReading": "Preserve the qualifier in the entry and inspect the waiver, covenant and consent in section 12 before classifying the proposed act.",
+  "unsupportedInference": "The appearance of moral rights in this list means section 12 has no effect to assess."
+}
