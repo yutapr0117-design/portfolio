@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "permissions.sublicensing",
+  "observedValue": true,
+  "descriptorClause": "4.1",
+  "relatedClause": "4.6",
+  "scenario": "An intermediary grants a sublicense and later stops trading.",
+  "supportedReading": "A recipient may sublicense the Covered Rights licence under section 4.1.",
+  "unsupportedInference": "Every downstream recipient relies exclusively on a sublicense from the intermediary and loses the original grant if the intermediary disappears."
+}
