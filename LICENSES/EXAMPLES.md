@@ -332,6 +332,12 @@ A developer studies an old ACD executable to reproduce its file format. The publ
 
 [ACD-1.0 §4.2](ACD-1.0.txt#L194) · [ACD-1.4 §4.2](ACD-1.4.txt#L226).
 
+### A demand for the value of a permitted use
+
+After a business profits from permitted reuse, the Dedicator demands a share on the theory that the use lacked a legal basis. The public-discussion covenant addresses assertion of Covered Rights. The candidate also addresses a cause of action treating a permitted or purportedly permitted use as wrongful or without legal basis, and expressly excepts certain claims. Ask what the demand is for: an agreed payment for a supplied copy falls within a stated exception; a demand based solely on profitable reuse needs its own analysis.
+
+[ACD-1.0 §5.1](ACD-1.0.txt#L234) · [ACD-1.4 §5.1](ACD-1.4.txt#L268).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
