@@ -248,6 +248,12 @@ A project invites fixes through a forge operated by a volunteer. A contributor s
 
 [ACD-1.0 §1.9](ACD-1.0.txt#L90) · [ACD-1.4 §1.9](ACD-1.4.txt#L121).
 
+### Indexing when another grant is disputed
+
+A publisher indexes a manual while the validity of a surrender is disputed. The public-discussion text points from computational use to Sections 3 through 5. The candidate expressly gives Section 6 independent footing and also points to Section 8. A reviewer can therefore examine permission for indexing while the surrender question remains open, then identify any patent claim and test it under Section 8.
+
+[ACD-1.0 §6.5](ACD-1.0.txt#L286) · [ACD-1.4 §6.5](ACD-1.4.txt#L366).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
