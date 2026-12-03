@@ -222,6 +222,12 @@ ACD-1.4: [§11.1](ACD-1.4.txt#L499) · [§11.2](ACD-1.4.txt#L507) · [§11.3](AC
 
 ## 4. The text posted for discussion (ACD-1.0) and ACD-1.4
 
+### A patch sent through an independent forge
+
+A project invites fixes through a forge operated by a volunteer. A contributor submits a patch for inclusion. In the public-discussion text, the repository or forum route names a place maintained by the Dedicator. The candidate asks whether the Work was offered there with the dedication notice to the public or to invited contributors. Preserve the invitation and the notice visible at submission time. The forge operator’s identity alone cannot settle the candidate’s test.
+
+[ACD-1.0 §1.9](ACD-1.0.txt#L90) · [ACD-1.4 §1.9](ACD-1.4.txt#L121).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
