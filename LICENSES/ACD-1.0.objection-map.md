@@ -1,12 +1,14 @@
 ---
 file: LICENSES/ACD-1.0.objection-map.md
 audience: OSI license-review / license-discuss participants, licence reviewers, auditors
-last-updated: 2026-12-02
+last-updated: 2026-12-03
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (the original text and our reading of each objection) / LICENSES/ACD-1.0.against.md (the adverse record) / LICENSES/REVIEWERS.md (the entry page)
 ---
 
 # Which known objections land on ACD
+
+This map is the submitter keeping the summary of the discussion, the form the chair of the License Committee suggested in 2019 (Pamela Chestek, 2019-03-19: [*"what if the license submitter was asked to maintain the PEP."*](rounds/2019-03-license-discuss-pro-se-pep-chestek-villa-observed.txt#L42-L43)). In the same thread Luis Villa wrote that such summaries could be dealt with *"the same way we deal with pro se licenses"*; this one was written by a non-lawyer and an AI, and should be read with that discount (`review-readings-8.md` §1.520).
 
 ## 1.62 The objections we found, and whether each one lands
 
