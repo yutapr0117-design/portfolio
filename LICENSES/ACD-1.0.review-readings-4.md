@@ -21,7 +21,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | *"under today's OSD, I've told others privately, the OVPL should be approved."*、*"I've also told people privately that I don't like such special privileges in open source licenses. I prefer equal reciprocity."* | Lawrence Rosen 氏 2005-09-14 | 両面。OSD の文言では特別な権利は通るとし、同時に好まないと述べる。理事会は結局否決した —— 委員の私見と決定は別である |
 | *"An additional rights grant is not discriminatory under OSD #5 if the parties to whom the rights are NOT granted are still getting sufficient rights for it to otherwise be considered an Open Source license."* | Bruce Perens 氏 2005-04-11 | **有利な面（OSD 5 の試験の形）。** §16.4 の例外を受けない者（Steward 以外）も、Work について全部の許諾を持つ（§4・§10.1）。名前の下で新しい版を出す権利が無いだけである |
 | *"What if we made a mistake *then*?  Should we be required to make the same mistake forever on?  As a guiding principle I must reject this."* | Nelson 氏 2005-11-12（QPL の前例を挙げた提出者への返信） | 前例は理事会を縛らない —— Piana 氏 2024 の *"but license x does the same"* と同じ線が 2005 年に既に在った（`REVIEWERS.md` の有利な記録の表の前置き） |
-| *"It's approvable as far as I can see.  However we also have license proliferation issues to worry about."*、*"If we continue to increase the number of approved licenses, they WILL do this."* | Nelson 氏 2005-08-19 | **不利な面（B10・B2）。** 承認できる提出でも、増殖を理由に審査を保留した実例。大企業が「この一覧から選べ」と言い出すという見立て |
+| *"It's approvable as far as I can see.  However we also have license proliferation issues to worry about."*、*"If we continue to increase the number of approved licenses, they WILL do this."* | Nelson 氏 2005-08-19 | **不利な面（B10・B2）。** Nelson 氏は承認可能と見つつ、増殖への懸念を示した。この発言から保留の決定は確認できない。大企業が「この一覧から選べ」と言い出すという見立て |
 
 **読み。** 2005 年の理事会は、最初の開発者が他より多くを持つこと自体ではなく、**他の受け手が自分の頒布をする自由に負担をかける**ことで線を引いた。§16.4 の例外は本文の名前の扱いで、Work についての誰の自由にも負担をかけないので、この線の手前にある。
 
@@ -29,7 +29,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **この節が establish しないこと。** 理事会の議事録は読んでいない（告知の通だけ）。§16.4 の例外が OSD 5 に適うことを、この記録は保証しない。
 
-**反映**: `ACD-1.0.submission-osd.md` §3b-i（OSD 5 の段）に OVPL の否決との区別を 1 段（50）。Nelson 氏 2005-08 の増殖による保留は register の B10（30 へ渡した）。
+**反映**: `ACD-1.0.submission-osd.md` §3b-i（OSD 5 の段）に OVPL の否決との区別を 1 段（50）。Nelson 氏 2005-08 の増殖への懸念は register の B10（30 へ渡した）。
 
 ## 1.351 「死んだ」ライセンスの整理と、再利用できるライセンスという分類（2004-12）（2026-11-15）
 
