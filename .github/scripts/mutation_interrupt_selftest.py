@@ -152,7 +152,15 @@ if __name__ == "__main__":
     results = all_cases(Path(__file__).with_name("mutation_probe.py"))
     for result in results:
         if not result["ok"]:
-            print("FAIL:", result)
+            # 落ちた件の要点を先に 1 行で出す (2026-12-03・統合の観測: dict は Check 489 の出力で 200 字に切られ、stderr の
+            #   末尾 = 終了コード 1 の理由 (止めの段の RuntimeError か、communicate の時間切れか) を読めなかった)
+            tail = lambda text: (text or "").strip().splitlines()[-1][:160] if (text or "").strip() else ""
+            # Check 489 は 1 行を 200 字で切るので、終了コードと stderr の末尾を先に置く
+            print(f"FAIL: {result['mode']} {result['signal']} exit={result['exit']} | stderr: {tail(result['stderr'])[:100]} "
+                  f"| stdout: {tail(result['stdout'])[:60]} | repeat={result['repeat']} baseline={result['baseline']} "
+                  f"restored={result['restored']} children_alive={result['children_alive']} "
+                  f"restored_before_stop={result['restored_before_stop']}")
+            print("FAIL (full):", result)
     failures = sum(not result["ok"] for result in results)
     print(f"self-test: {len(results) - failures} passed / {len(results)} cancellation controls")
     sys.exit(bool(failures))
