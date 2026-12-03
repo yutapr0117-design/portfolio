@@ -265,6 +265,17 @@
       "scenario": "A maintainer edits both the application and the wording of its licence before publishing a fork.",
       "supportedReading": "Section 4.2 permits modification of the Work.",
       "unsupportedInference": "The same flag authorises redistribution of altered licence wording under the original identifier."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "permissions.distribution",
+      "observedValue": true,
+      "descriptorClause": "4.2",
+      "relatedClause": "13.3",
+      "scenario": "A mirror can redistribute a release but expects the author to keep the original server online.",
+      "supportedReading": "Section 4.2 permits the mirror to distribute the Work.",
+      "unsupportedInference": "The distribution permission obliges the Dedicator to keep supplying a copy indefinitely."
     }
   ]
 }
