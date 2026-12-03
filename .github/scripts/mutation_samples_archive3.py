@@ -565,7 +565,7 @@ MUTATIONS_ARCHIVE3 = [
     "name": "Check 470: 条項に帰属させた逐語引用を、別の条へ付け替える —— 法への参照規則は §15.2 に"
             "在るのに §15.6 に帰属していた（実欠陥・2026-09-15）。**§15.6 は代理・組合の否認で、"
             "法への参照を 1 つも持たない** ——審査者が pointer を辿ると空振りする",
-    "file": ROOT / "LICENSES" / "AS-OF.md",
+    "file": ROOT / "LICENSES" / "AS-OF-INSTRUMENTS.md",
     "find": "\u00a715.2's interpretation rule",
     "replace": "\u00a715.6's interpretation rule",
     "check": CHECK,
