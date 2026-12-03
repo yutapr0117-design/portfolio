@@ -234,6 +234,12 @@ A generated report incorporates a diagram supplied by someone other than the Ded
 
 Compare the public-discussion and candidate texts: [1.0 §6.4](ACD-1.0.txt#L280) · [1.4 §6.4](ACD-1.4.txt#L357).
 
+### A term extension following a waiver
+
+Suppose a jurisdiction permits waiver of a Covered Right in an archive and later extends its term. The public-discussion duration clause names surrender under §3.1. The candidate expressly includes any waiver under §3.3 in the same duration language, including extensions, restorations and revivals. A reviewer still needs to determine whether the particular right could be waived under the applicable law.
+
+[ACD-1.0 §3.2](ACD-1.0.txt#L178) · [ACD-1.4 §3.2](ACD-1.4.txt#L210).
+
 ### Reusing an entire catalogue
 
 A publisher extracts an entire catalogue containing independently licensed entries. The public-discussion extraction clause ends after granting repeated, unconditional extraction. The candidate expressly limits that sentence to the Dedicator’s Covered Rights and refers to §2.7. Test the database maker’s rights and rights in individual entries independently when evaluating the publisher’s proposed release.
