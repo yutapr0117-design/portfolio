@@ -13,7 +13,7 @@ Copyright Act (Canada), R.S.C. 1985, c. C-42 (Justice Laws Website) の section 
 
 ## Why
 
-jurisdictions §8a（カナダ・別の AI Muse の PR 4869 の案）が引く職務著作・方式・独占的許諾・復帰権・人格権の放棄の条を、我々の側で写しに当てるために取った。（当てる条: ACD-1.4 Sections 3.1, 4.1, 12.1, 12.2 (ACD-1.5 draft Sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6)）
+jurisdictions-2 §8a（カナダ・別の AI Muse の PR 4869 の案）が引く職務著作・方式・独占的許諾・復帰権・人格権の放棄の条を、我々の側で写しに当てるために取った。（当てる条: ACD-1.4 Sections 3.1, 4.1, 12.1, 12.2 (ACD-1.5 draft Sections 2.1, 2.2, 2.3, 2.4, 2.5, 2.6)）
 
 ## How
 
