@@ -56,9 +56,10 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > **English:** Nothing is required. You may distribute the Work and any adaptation or
 > collection containing it under **any terms You choose**, including terms that impose
 > conditions on Your own recipients and terms incompatible with this Dedication (Section 4.5).
+> Where You are also a Dedicator of that material, Section 4.5 does not let You impose on it what Section 5 forbids.
 > You need not mark changes (Section 10.2).
 
-ただし §4.6 が、**あなたが付けた条件は「あなたが与えるもの」を規律するだけ**で、受領者と本 Dedication の関係を切らないと定めている。ここで与えられた許諾を行使する受領者は、自分の権利として §1.6 の "You" になる。**あなた自身がその素材の Dedicator でもある**とき（自分の寄与を含めて配るときなど）は、§4.5 の末文は、§5 が禁じることをその素材に課すことまでは許さない。
+ただし §4.6 が、**あなたが付けた条件は「あなたが与えるもの」を規律し、Dedicator が既に与えたものを狭めない**、受領者と本 Dedication の関係を切らない、と定めている。ここで与えられた許諾を行使する受領者は、自分の権利として §1.6 の "You" になる。**あなた自身がその素材の Dedicator でもある**とき（自分の寄与を含めて配るときなど）は、§4.5 の末文は、§5 が禁じることをその素材に課すことまでは許さない。
 
 **Application (ACD-1.4).** A vendor has only the object version of a dedicated program and proposes a translated build. Does the text reserve adaptation to recipients of source code? Section 4.2 enumerates reverse engineering, translation and modification, including in object form. Permission to perform those acts is distinct from a duty to supply buildable source or continuing support. [§4.2](ACD-1.4.txt#L226-L232) [§13.3](ACD-1.4.txt#L579-L580)
 
@@ -88,16 +89,16 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 **逆向き**（ACD の作品に GPL のコードを混ぜる）は**別の話**である。混ぜた相手の条件はその相手のライセンスが決め、本 Dedication は §2.7 のとおり **Dedicator が持つ権利にしか及ばない**。例として、独立して動く ACD のツールと GPLv3 のプログラムを同じ媒体に収録し、GPLv3 §5 の aggregate の要件を満たす場合、ACD ツールには元の条件が続く。一方、GPLv3 のプログラムを ACD コードで改変して一つの作品として配布する場合は、その作品全体に GPLv3 §5(c) が適用される。ACD は第三者のコードを別条件で許諾する権限を与えない。根拠は [GPLv3 §§5–6](https://opensource.org/license/gpl-3.0)。
 
-**Application (ACD-1.4).** A project receives an Apache-2.0 contribution and compares it with an ACD-1.4 Work used to train a model. Do both licences reach every "derivative", and does Apache always require a NOTICE file? Apache-2.0 §3 grants claims licensable by each contributor that are necessarily infringed by its contribution alone or combined with the Work it was submitted to, and its §4(d) requires preserving NOTICE attributions in a distributed derivative only if the original Work includes a NOTICE file. For ACD, the patent question is which claims the Dedicator owns or controls and whether the infringing feature results, in whole or in part, from the Work's content (§§8.4–8.5); ACD imposes no notice duty on You (§10.2). The label "derivative" answers neither comparison. (A scene from another AI's (ChatGPT's) PR 4894, checked against the 1.4 text on 2026-11-30, agenda 47.)
+**Application (ACD-1.4).** A project receives an Apache-2.0 contribution and compares it with an ACD-1.4 Work used to train a model. Do both licences reach every "derivative", and does Apache always require a NOTICE file? Apache-2.0 §3 grants claims licensable by each contributor that are necessarily infringed by its contribution alone or combined with the Work it was submitted to, and its §4(d) requires preserving NOTICE attributions in a distributed derivative only if the original Work includes a NOTICE file. For the model trained on the ACD Work, the patent question is which claims the Dedicator owns or controls and whether the infringing feature results, in whole or in part, from the Work's content (§§8.4–8.5); ACD imposes no notice duty on You (§10.2). The label "derivative" answers neither comparison. (A scene from another AI's (ChatGPT's) PR 4894, checked against the 1.4 text on 2026-11-30, agenda 47.)
 
 ### A6. 特許を持っている。適用してよいか
 
-> **English:** Only if You are willing to license them. Section 8.1 grants a licence under every
-> patent claim You own or control that acts in respect of the Work or anything derived from it
+> **English:** Only if you are willing to license them. Section 8.1 grants a licence under every
+> patent claim you, as the Dedicator, own or control that acts in respect of the Work or anything derived from it
 > would infringe, where the infringement is caused by subject matter contained in the Work as
-> You made it available. Section 8.4 grants a licence for Computational Use and for models and
+> you made it available. Section 8.4 grants a licence for Computational Use and for models and
 > outputs, reaching a claim only where the infringing feature results, in whole or in part, from
-> the content of the Work. Section 8.3 says that, as to those acts, nothing reserves a claim those Sections reach. If You
+> the content of the Work. Section 8.3 says that, as to those acts, nothing in this Dedication reserves a claim those Sections reach. If you
 > are not willing to do that, this is the wrong instrument.
 
 [ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.patentUseForTraining.value` を読むとき、true は §8.4 の許諾が存在することを示す。ある学習システムについては、適用者が所有・支配する請求項か（§8.5）、侵害を生じる特徴が全部または一部でも作品の内容に由来するか（§8.4）を個別に照合する。
@@ -134,12 +135,12 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > Dedication or under any Covered Right of the Dedicator, in respect of a model, parameter set,
 > weight, embedding, output or other data resulting from Computational Use of the Work, and that
 > You owe nothing under this Dedication in respect of any of them. Section 8.4 grants the
-> corresponding patent licence, reaching a claim where the infringing feature results, in whole
+> corresponding patent licence, reaching a claim only where the infringing feature results, in whole
 > or in part, from the content of the Work.
 
 [ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.modelAndOutputUnencumbered.value` を読むとき、true は、計算利用から生じた出力などについて §6.4 が定める範囲（適用者の Covered Rights について、法が許す限り）を要約する。個別の出力がパブリックドメインに属するという判定にも、第三者の素材を含まないという保証にも使えない。
 
-**届かないもの**: 他の権利者の権利（§2.7）、個人データ・肖像の法の下の許諾（§11.4・**A28**。Dedicator 自身のその種の請求には §5.2(d) の約束が及ぶ）、他の権利者が自分の権利について置いた opt-out（§6.2 の末・**A29**）。
+**届かないもの**: 他の権利者の権利（§2.7）、個人データ・肖像の法の下の許諾（§11.4・**A28**。Dedicator 自身が持つプライバシー・パブリシティ・人格の権利の主張には、許された使い方について §5.2(d) の約束が及ぶ —— §11.3 の虚偽の言明と表示は除く）、他の権利者が自分の権利について置いた opt-out（§6.2 の末・**A29**）。
 
 *前の版*: 1.0 の §8.4 は因果の限定を持たなかった（**A6** の「前の版」）。
 
@@ -194,7 +195,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 **「自分が全ての権利を持っているか」で答えが変わる。**
 
 > **English:** If you hold all the rights, yes — Section 16.3 lets anyone apply this, without
-> permission, to material in which they hold or may hold rights of their own. If other people have contributed, you cannot relicense their
+> permission from the authors of this Dedication, to material in which they hold or may hold rights of their own. If other people have contributed, you cannot relicense their
 > contributions unilaterally. You need either their agreement, or a prior licence that
 > already permits what you are about to do (a permissive licence generally lets you
 > sublicense; a copyleft one generally does not let you drop its conditions).
@@ -229,7 +230,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 
 > **English:** This instrument does not clear export control, sanctions, or similar
 > public-law obligations. It addresses the Dedicator's rights and promises about the
-> Dedicator's own conduct; Section 5.2 also authorises circumvention of specified measures
+> Dedicator's own conduct; Section 5.2 also authorises circumvention of measures applied by or on behalf of the Dedicator to a copy of the Work, where the circumvention is effected in a use this Dedication permits or purports to permit,
 > and waives the Dedicator's power to forbid it, to the fullest extent the law permits.
 > Those provisions do not give the Dedicator authority to waive public-law obligations.
 > Section 11.4 states the shape of the rights limit: the Dedication, in respect of
@@ -237,7 +238,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定�
 > extent stated in Section 12; *"It reaches nothing else, save that the covenants in Section 5
 > are promises about the Dedicator's own conduct and are not limited by this sentence."*
 >
-> Because the Dedication imposes no condition upon You in respect of the Work (Section 10.1), it adds no export-related term of
+> Because the Dedication imposes no condition upon You in respect of the Work, other than in Your capacity as a Dedicator (Section 10.1), it adds no export-related term of
 > its own. It also removes none of your obligations under the law that applies to you.
 
 **「無条件」は「法的義務が消える」という意味ではない。** §2.7・§11.4 が**「Dedicator が持っているものしか渡せない」**と述べ、§13.2 は Dedicator が権利を持つことも保証しないので、公法上の義務はその外側にある。
@@ -278,7 +279,7 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 **SBOM に ACD を記録しても、記録した人がその部品に ACD を適用したことにはならない、と我々は読む** —— ただし 1.4 の本文はそれを言い切らない（errata E90・A33 と同じ問い）。1.5 草案は、名を挙げること（SBOM が ACD の名を記すのはこちら）は、適用するためでない限り適用でない、と足した。SBOM は notice を部品とは別の文書に記録するので、同じ文の「それが適用している素材と一緒に記録する」に当たるかは語の上で決まらない。
 
 **「似ているから」で既存識別子に丸めないこと。** とくに CC0 は**特許を明示的に除外**して
-おり（ACD-1.4 は §8.3 で、§8.1・§8.4 の行為について特許の請求項を留保しないと書く —— その逆）、丸めると SBOM が**実態と逆のことを記録する**。
+おり（ACD-1.4 は §8.3 で、§8.1・§8.4 の行為について、それらが及ぶ特許の請求項を留保しないと書く —— その逆）、丸めると SBOM が**実態と逆のことを記録する**。
 
 **Application (ACD-1.4).** An old package says only "Autonomous Commons Dedication", with no version, and an inventory tool must decide which version was applied. ACD-1.0 to ACD-1.2 counted a reference by name as sufficient notice; ACD-1.4 §16.2 counts the identifier, a tag, or a reference by name *and version* as sufficient notice (FAQ A1). A name without a version does not by itself show that 1.4 was applied, so look for the original notice, the text that came with it, or a versioned release before recording an SPDX reference. Separately, a recipient need not accept anything to hold the permission (§2.3). (A scene from another AI's (ChatGPT's) PR 4922, checked against the 1.0 and 1.4 texts on 2026-11-30, agenda 47.)
 
@@ -291,9 +292,9 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 > distribution, Section 4.5's last sentence does not permit You to impose on that material
 > anything Section 5 forbids. Section 10.1 likewise excepts Your capacity as a Dedicator.
 
-**ただし §4.6** —— あなたが付けた条件は「あなたが与えるもの」を規律するだけで、
+**ただし §4.6** —— あなたが付けた条件は「あなたが与えるもの」を規律し、Dedicator が既に与えたものを狭めず、
 **受領者と本 Dedication の関係を切らない**。fork を閉じた条件で配っても、元の Work に
-ついては受領者が自分の権利として §1.6 の "You" になる。
+ついては、許諾を行使する受領者が自分の権利として §1.6 の "You" になる。
 自分がその素材の Dedicator でもある場合の約束と、§5.2(b)・同条末段の例外は A3・A30 を参照。
 
 **Application (ACD-1.4).** A utility is separable from a larger dedicated source archive. Must the recipient redistribute the rest of the archive to use the utility? Section 2.1 extends the Dedication to each separable part. This does not establish that a separately licensed vendored file was dedicated in the first place. Determine its notice and ownership before applying the separability rule. [§2.1](ACD-1.4.txt#L140-L141) [§16.2](ACD-1.4.txt#L648-L661)
@@ -318,7 +319,7 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 [ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `reservationsAndLimits.trademarkGrant.value` を読むとき、false は ACD が商標権を許諾しないこと（§11.1）を表す。作品の出所を事実どおりに記載する行為まで禁止と判定しない。名称への言及は §11.2、虚偽の推奨・関与の表示は §11.3 で扱う。
 
-**§16.4 が扱うもの。** 改変本文をどの名・識別子で頒布できるかという、ライセンス文書の複製許諾の規則である。第三者の商標との衝突がないという結論を与える規則ではない。§13.3 の Work の保守義務と、Steward が名称についてどの権利を持ち、どう管理するかも別の問題である。識別子を本申請前に変更すべき衝突があるかは、問い 10 の調査・法的レビューに残る。
+**§16.4 が扱うもの。** 改変本文をどの名・識別子で頒布できるかという、ライセンス文書の複製許諾の規則である。第三者の商標との衝突がないという結論を与える規則ではない。Work を保守する義務が無いこと（§13.3）と、Steward が名称についてどの権利を持ち、どう管理するかも別の問題である。識別子を本申請前に変更すべき衝突があるかは、問い 10 の調査・法的レビューに残る。
 
 *前の版*: 1.0 の §16.4 は、その版の名と識別子 ACD-1.0 だけを守り、Steward の定義が無かった（1.0 の §16.5 は訳の条）。1.1〜1.3 の §16.4 は既に「ACD-N」「ACD-N.N」の形の識別子の族を守り、§16.5 で Steward を定義していた（2026-11-30 訂正: 旧文は 1.0〜1.3 をまとめて 1.0 の形で書いていた）。1.4 は、名を含む名と、大文字小文字を問わない識別子へ広げた（errata E76・E77）。
 
@@ -331,8 +332,8 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 **適用済みの作品については、できない。** §2.2 が撤回不能と定め、§2.5 が「約因や方式を欠くことを理由に、撤回できる・効かないとは主張しない」と約束している（2026-11-29 に 1.4 の本文に当てて直した）。**すでに配られたものは戻らない。**
 
 > **English:** Deprecation, if it ever happens, can only mean "stop recommending it for new
-> works". It cannot mean withdrawal: Section 2.2 is irrevocable, and under Section 2.5 the Dedicator promises
-> not to argue that, for want of consideration or formality, it was not, and is estopped from it
+> works". It cannot mean withdrawal: Section 2.2 makes the Dedication irrevocable, and under Section 2.5 the Dedicator promises
+> not to argue that, for want of consideration or formality, it is revocable or ineffective, and is estopped from it
 > to the extent the law gives that principle effect. Under Section 16.4 each name and identifier continues to denote one
 > fixed text, so a successor is a new version under a new identifier, not a replacement of this
 > one; a notice that names ACD-1.4 keeps naming ACD-1.4.
@@ -357,7 +358,7 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 > (Section 2.7). Check whether you are authorized to act on the employer’s behalf. Employment
 > or assignment does not necessarily remove all rights of your own: moral rights may remain
 > with you under applicable law, and your dedication reaches only rights you hold
-> (Sections 1.4 and 2.7).
+> now or in future (Sections 1.4 and 2.7).
 >
 > The instrument does not warn you about this and cannot: Section 13.2 disclaims any warranty
 > that the Dedicator holds any right in the Work. **Check before you apply it, not after.**
@@ -370,8 +371,8 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 で、職務著作では使用者が著作者とみなされ著作権のすべてを持つ（17 U.S.C. §101・§201(b)）。
 したがってドイツでは（英国ではプログラム以外の著作物で）、会社が著作権の側で ACD を適用しても、社員の人格権は放棄されない。
 **1.4 では**、寄与を出した人は、提出の時に別段の意思表示をしない限り、§2.6 の *the person making it* としてその寄与の Dedicator になる。ただし §1.4 の
-Dedicator は権利を持つ限りの者なので、日本・米国の職務著作のように社員が著作権を持たなければ、社員の献呈は
-著作権に及ばず、ドイツでは社員に残る人格権にだけ及ぶ。使用者が Dedicator になるのは、社員の提出が使用者の
+Dedicator は権利を持つ（または持ちうる）限りの者なので、日本・米国の職務著作のように社員が著作権を持たなければ、社員の献呈は
+著作権に及ばず、ドイツでは社員に残る人格権にだけ及ぶ。社員の提出を通して使用者が Dedicator になるのは、社員の提出が使用者の
 ための提出と読め（§1.9 の意図の判定 *by or on behalf of the person for that purpose*）、§2.6 で使用者が Dedicator になる場合である（2026-11-29 に本文に当てて直した —— Dedicator にするのは §2.6 で、§1.9 は提出の意図の判定）。会社が社員の関与なしに提出した
 場合は、社員の人格権は残る。（1.5 草案の 10.4 は、作って出した人と、その権限で出された人のそれぞれを名指して
 これを語で言う —— 草案で、凍結も提出もしていない。）委託（フリーランス）の場合は、雇用による第一所有権と後の譲渡を分ける。英国 CDPA s.11(1) は
@@ -384,7 +385,7 @@ Dedicator は権利を持つ限りの者なので、日本・米国の職務著�
 かも事実の問いである。詳しくは
 [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §2・§3・§5・§7。法律家の助言は得ていない。
 
-**ただし 4 国の定めは、どれも雇用契約等による別段の定めを留保している。**日本の著作権法 15 条 2 項は「その作成の時における契約、勤務規則その他に別段の定めがない限り」とし、ドイツの UrhG 69b 条 1 項は「sofern nichts anderes vereinbart ist」（別段の合意が無い限り）とし、英国の CDPA 1988 s.11(2) は「subject to any agreement to the contrary」とし、米国の 17 U.S.C. §201(b) は「unless the parties have expressly agreed otherwise in a written instrument signed by them」とする。したがって雇用契約で別に定めれば、上の向きは変わる —— ただし動くものが国で違う。日本では著作者が（15 条 2 項）、ドイツでは財産的な権能の行使の権限が（69b 条 1 項 *"ausschließlich der Arbeitgeber zur Ausübung aller vermögensrechtlichen Befugnisse"* —— 著作者も著作権も社員に残る）、英国では最初の権利者が（s.11(2)・著作者は社員のまま）動き、米国の職務著作では雇用者が著作者とみなされる（*"is considered the author"*）ままで、合意で動くのは権利の所有（*"owns all of the rights comprised in the copyright"*）だけである。ACD では、適用した人が、権利を持つ限りで Dedicator になる（1.4 §1.4・寄与は §2.6）ので、結論の向きは同じ。（2026-11-29・portfolio-72 の照合で、動くものを国ごとに分け、§1.4 の言い換えを本文に合わせた。）日本 15 条・独 69b 条の逐語は `rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt`、米国 §201(b) は `rounds/2026-11-19-us-17-usc-101-wmfh-106-201-snapshot.txt`（cornell の頁からの逐語の片・2026-11-19 に portfolio-72 が取得）、英国 s.11(2) の語は、別の AI（Muse）が legislation.gov.uk の現行版で確かめたと書く —— rounds/ に写しは無く、我々は照合していない。
+**ただし 4 国の定めは、どれも雇用契約等による別段の定めを留保している。**日本の著作権法 15 条 2 項は「その作成の時における契約、勤務規則その他に別段の定めがない限り」とし、ドイツの UrhG 69b 条 1 項は「sofern nichts anderes vereinbart ist」（別段の合意が無い限り）とし、英国の CDPA 1988 s.11(2) は「subject to any agreement to the contrary」とし、米国の 17 U.S.C. §201(b) は「unless the parties have expressly agreed otherwise in a written instrument signed by them」とする。したがって雇用契約で別に定めれば、上の向きは変わる —— ただし動くものが国で違う。日本では著作者が（15 条 2 項）、ドイツでは財産的な権能の行使の権限が（69b 条 1 項 *"ausschließlich der Arbeitgeber zur Ausübung aller vermögensrechtlichen Befugnisse"* —— 著作者も著作権も社員に残る）、英国では最初の権利者が（s.11(2)・著作者は社員のまま）動き、米国の職務著作では雇用者が著作者とみなされる（*"is considered the author"*）ままで、合意で動くのは権利の所有（*"owns all of the rights comprised in the copyright"*）だけである。ACD では、適用した人が、権利を持つ（または持ちうる）限りで Dedicator になる（1.4 §1.4・寄与は §2.6）ので、結論の向きは同じ。（2026-11-29・portfolio-72 の照合で、動くものを国ごとに分け、§1.4 の言い換えを本文に合わせた。）日本 15 条・独 69b 条の逐語は `rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt`、米国 §201(b) は `rounds/2026-11-19-us-17-usc-101-wmfh-106-201-snapshot.txt`（cornell の頁からの逐語の片・2026-11-19 に portfolio-72 が取得）、英国 s.11(2) の語は、別の AI（Muse）が legislation.gov.uk の現行版で確かめたと書く —— rounds/ に写しは無く、我々は照合していない。
 
 **米国の職務著作には、第 2 の型もある。**17 U.S.C. §101 の "work made for hire" の定義は、(1) 雇用範囲内の従業員の著作物のほかに、(2) 特別に注文・委託された著作物（集合著作物への寄与、映画・視聴覚著作物の一部、翻訳、補足著作物、編集著作物、教科書、テスト、テストの解答資料、地図帳の 9 種類）を挙げ、当事者が署名した書面で職務著作とすることに明示的に合意した場合に限り、職務著作とする。委託（フリーランス）の案件がこの 9 種類のどれにも当たらない場合、または書面の合意が無い場合は、§101(2) の職務著作にはならない。§101 の逐語は `rounds/2026-11-19-us-17-usc-101-wmfh-106-201-snapshot.txt`（(2) の 9 種類の語を写しで確かめた）。
 
@@ -503,7 +504,7 @@ Dedicator は権利を持つ限りの者なので、日本・米国の職務著�
 | 連絡したいこと | 相手 |
 |---|---|
 | **ある作品**（その作品の権利・来歴・含まれる第三者素材） | **その作品の Dedicator（適用した人）**。このリポジトリの作品なら横井雄太、他の人が ACD を適用した作品ならその人である |
-| **ライセンス本文そのもの**（誤り・次版・識別子） | **ライセンスの steward** —— `ACD-1.0.submission.md` §A の *Licence steward* 行（横井雄太）。ACD-1.4 の §16.5 は *"the Steward"* を、その名前と識別子でこの本文を最初に公開した者、または譲渡の後は、その時点の役の保持者から最後に役を譲られた者と定義している |
+| **ライセンス本文そのもの**（誤り・次版・識別子） | **ライセンスの steward** —— `ACD-1.0.submission.md` §A の *Licence steward* 行（横井雄太）。ACD-1.4 の §16.5 は、§16.4 で使う *"the Steward"* を、その名前と識別子でこの本文を最初に公開した者、または譲渡の後は、その時点の役の保持者から最後に役を譲られた者と定義している |
 
 **⚠ 2026-11-01 訂正**: この節は「steward は Dedicator（適用者）本人」「§A に連絡先の欄がある」と
 述べていたが、**2 つとも不正確だった**。steward と Dedicator は、このリポジトリでは同じ人だが
