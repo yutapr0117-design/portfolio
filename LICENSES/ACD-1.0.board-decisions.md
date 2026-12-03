@@ -480,7 +480,7 @@ of communication with their submitters**."*
 | 2025-11-21 | 否決 | AFN License | *"does not comply with the OSD"* |
 | 2025-12-19 | 否決 | Orivex Syscall License | **3 つ**: *"multiple drafting problems"* / *"Submitter has not responded to legal feedback"* / *"did not supply full information for the review request"* |
 | 2025-12-19 | 取り下げ | NIST Software License（Legacy）/ **Irrevocable MIT License** | 委員会による withdraw |
-| 2026-02-20 | 否決 | IDCIYMI-1.x / **Project Tick GPL** | 後者: *"ambiguities in drafting make it impossible to determine whether or not it complies with the OSD"* |
+| 2026-02-20 | 否決 | IDCIYMI-1.x / **Project Tick GPL** | 後者: [*"ambiguities in drafting make it impossible to determine whether or not it complies with the OSD"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51) |
 | 2026-02-20 | 承認 | NIST Software License（Legacy）| **一度取り下げてから承認された** |
 | 2026-04-17 | 承認 | Curl License（legacy）| — |
 | 2026-05-22 | 否決 | Free Archive License 1.0 / Open Source Copyleft License 1.0 / Dolby ATMOS/Vision FOSS 1.0 / **Modified 0BSD Standard License (Maintenance Required)** | — |
