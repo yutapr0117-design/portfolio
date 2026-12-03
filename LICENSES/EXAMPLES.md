@@ -264,6 +264,12 @@ A gallery changes an illustration and falsely credits the original artist with c
 
 [ACD-1.0 §12.5](ACD-1.0.txt#L472) · [ACD-1.4 §12.5](ACD-1.4.txt#L557).
 
+### An indirect recipient relies on the patent covenant
+
+A laboratory receives a tool through a reseller and seeks to rely on the original Dedicator’s patent covenant. The public-discussion beneficiary clause enumerates §§5.1 and 5.2. The candidate also names §8.6 and qualifies beneficiary reliance by the effect given to it in the jurisdiction. This gives the laboratory two separate questions to document: which covenant it invokes and whether the forum recognises reliance on that basis.
+
+[ACD-1.0 §5.3](ACD-1.0.txt#L253) · [ACD-1.4 §5.3](ACD-1.4.txt#L324).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
