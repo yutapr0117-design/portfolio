@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "permissions.modification",
+  "observedValue": true,
+  "descriptorClause": "4.2",
+  "relatedClause": "16.6",
+  "scenario": "A maintainer edits both the application and the wording of its licence before publishing a fork.",
+  "supportedReading": "Section 4.2 permits modification of the Work.",
+  "unsupportedInference": "The same flag authorises redistribution of altered licence wording under the original identifier."
+}
