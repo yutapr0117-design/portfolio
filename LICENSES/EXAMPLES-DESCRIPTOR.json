@@ -67,6 +67,17 @@
       "scenario": "An archive contains an upstream component stripped of its original notice.",
       "supportedReading": "ACD permits redistribution without retaining the notice.",
       "unsupportedInference": "The absent notice establishes which ACD version was applied or that the entire archive is under ACD."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "reservationsAndLimits.tdmReservation",
+      "observedValue": false,
+      "descriptorClause": "6.2",
+      "relatedClause": "6.3",
+      "scenario": "A third-party rightsholder independently reserves mining rights in a supplied table.",
+      "supportedReading": "The Dedicator declines to reserve its own text-and-data-mining rights under ACD.",
+      "unsupportedInference": "The Dedicator has withdrawn the supplier’s reservation under the supplier’s own rights."
     }
   ]
 }
