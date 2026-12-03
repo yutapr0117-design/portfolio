@@ -470,6 +470,12 @@ A purchaser requests a change log before accepting a patched binary. Both texts 
 
 [ACD-1.0 §10.2](ACD-1.0.txt#L393) · [ACD-1.4 §10.2](ACD-1.4.txt#L475).
 
+### A user reports an injury involving a licensed device
+
+A user alleges injury from a device running ACD software. The public-discussion limitation opens with a general applicable-law qualification. The candidate expressly names death, personal injury, wilful misconduct and gross negligence, qualifying each by whether applicable law permits exclusion. Identify the alleged harm and governing rule before describing the limitation. Naming an injury in the candidate does not itself establish fault, causation or liability.
+
+[ACD-1.0 §14.1](ACD-1.0.txt#L499) · [ACD-1.4 §14.1](ACD-1.4.txt#L585).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
