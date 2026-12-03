@@ -1,0 +1,10 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "reservationsAndLimits.termination",
+  "observedValue": false,
+  "descriptorClause": "10.4",
+  "scenario": "A supplier terminates a separately purchased support contract.",
+  "supportedReading": "Check which instrument and permission the termination concerns. ACD contains no termination mechanism for permissions in respect of the Work.",
+  "unsupportedInference": "The flag guarantees indefinite paid support after an independent service contract ends."
+}
