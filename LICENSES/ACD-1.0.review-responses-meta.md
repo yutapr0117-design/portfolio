@@ -119,7 +119,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > plainly, because it disposes of Section 6 regardless of how Section 6 is
 > drafted.
 
-**なぜこう答えるか**: 価値観の議論に価値観で応じると終わらない。**「自分の 1 作品についての選択であって主張ではない」「他者の留保を打ち消すとは言わない（§6.2・§6.3 はできる限りで撤回する）」**という**射程の狭さ**で答えるのが唯一終わる道である。最後の一文は、議論が価値判断に流れたときに**論点を可決可能な形に戻す**ための問い返しである。
+**なぜこう答えるか**: 価値観の議論に価値観で応じると終わらない。**「自分の 1 作品についての選択であって主張ではない」「他者の留保を打ち消すとは言わない（§6.2 は Dedicator 自身の立場を述べ、§6.3 は Dedicator にできる限りで撤回する）」**という**射程の狭さ**で答えるのが唯一終わる道である。最後の一文は、議論が価値判断に流れたときに**論点を可決可能な形に戻す**ための問い返しである。
 
 ### Q12. steward が個人 1 名である。維持されるのか
 
@@ -138,9 +138,9 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 >
 > Two limits on that, stated rather than left to be found. Section 16.4 does not
 > prohibit modification: its third sentence expressly permits a modified text
-> "under a different name". And it names only the identifier "ACD-1.0", so it
+> "under a different name". And its identifier branch names only "ACD-1.0", so it
 > does not by its wording reach a modified text distributed as "ACD-1.1" or
-> "ACD-2.0", and Section 11.1 only withholds trademark rights; it asserts none. That gap is recorded as
+> "ACD-2.0" without the name "Autonomous Commons Dedication", and Section 11.1 only withholds trademark rights; it asserts none. That gap is recorded as
 > E14 in the errata and is one of the things registration would close.
 >
 > Second, Section 10.1 places no condition on You in respect of the Work, and
@@ -241,7 +241,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > clause clears third-party rights, and Section 13.2 disclaims the corresponding
 > warranty.
 
-**なぜこう答えるか**: 出力に ACD 上の義務を付けないこと、Covered Rights に基づく請求を排すること、特許許諾の射程、第三者の権利の不許諾を分ける。**2026-11-30 訂正:** 旧回答の「私の copyright と patent から自由」は、§8 の射程を越えていた。また「本人の権利も Dedicator が与えることはできない」という 1.0 の §11.4 の理由は E43 で欠陥として記録され、1.4 では第三者に限られた。現在の回答は 1.4 §§1.5・5.2(d)・6.4・8.3–8.5・11.4 の境界に沿う。1.0 の本文は凍結のままであり、この説明で変えない。
+**なぜこう答えるか**: 出力に ACD 上の義務を付けないこと、Covered Rights に基づく請求を排すること、特許許諾の射程、第三者の権利の不許諾を分ける。**2026-11-30 訂正:** 旧回答の「私の copyright と patent から自由」は、1.4 の §8 の射程を越えていた。また「本人の権利も Dedicator が与えることはできない」という 1.0 の §11.4 の理由は E43 で欠陥として記録され、1.4 では第三者に限られた。現在の回答は 1.4 §§1.5・5.2(d)・6.4・8.3–8.5・11.4 の境界に沿う。1.0 の本文は凍結のままであり、この説明で変えない。
 
 ### Q16. §3 が無効とされる国では、実際に何が起きるのか
 
@@ -250,7 +250,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > Take Germany, where copyright is not alienable and an outright abandonment of
 > it is generally regarded as ineffective. In that jurisdiction:
 >
-> - If Section 3 does not achieve a surrender, Section 3.3 addresses that possibility.
+> - If Section 3 does not achieve a surrender, Section 3.3 waives the right where the law permits a waiver.
 >   Section 15.4 calls for reform or, failing that, severance in that jurisdiction
 >   (Section 15.2 in ACD-1.4). That direction does not establish that German law gives
 >   either mechanism the stated effect; the standard-terms question remains open.
@@ -265,8 +265,8 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 >   below); a permissive licence is in the same position.
 > - Section 5 states a separate covenant not to assert. Its independence in the text
 >   does not establish its enforceability if another grant fails.
-> - Section 12.2 states a covenant not to exercise moral rights where Section 12.1
->   cannot effect a waiver. ACD-1.4 gives the covenant, and a consent, for every
+> - Section 12.2 states a covenant not to exercise moral rights where the law makes them
+>   personal to the author, inalienable, or incapable of waiver (Section 12.1 then does not apply there). ACD-1.4 gives the covenant, and a consent, for every
 >   jurisdiction whether or not Section 12.1 has effect. Their validity and scope
 >   still need to be assessed under the applicable law.
 >
@@ -282,7 +282,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 **2026-11-28 追記（ドイツの答えの裏づけを深める）**: 上の答えで述べた UrhG 42 条 の撤回について、2026-11-28 の調査で次の 2 点が分かった。（42 条の写し: `rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt` —— 1 項と 2 項の逐語。下で引く 3 項（補償と担保）の文は別の写し `rounds/2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt` で逐語に照合した。2026-11-29 に portfolio-7f が足し、同日 cb が 3 項の写しを足した。）
 
 - **UrhG 42 条 の撤回は、公の無償許諾では実務上ほとんど実現できない。** Kreutzer・Lahmann『Rechtsfragen bei Open Science』（第 2 版・ZBW の公開ガイド）は CC ライセンスについて明言する——契約で「撤回不能」と書いても UrhG 42 条 の撤回は残るが、公のライセンスでは実務上ほとんど実現できない（*"In vielen Fällen wird diese Maßnahme allerdings rein praktisch kaum realisierbar sein."*<!-- not-verbatim: Kreutzer・Lahmann の公開ガイドの文。URL と取得日が記録されておらず、写しに当てていない -->）。理由は UrhG 42 条 3 項 の仕組みにある。撤回は、著作者が利用権者（Inhaber des Nutzungsrechts）の支出を補償するか担保を提供して初めて効く（*"Der Rückruf wird erst wirksam, wenn der Urheber die Aufwendungen ersetzt oder Sicherheit dafür geleistet hat."*（UrhG 42 条 3 項・`rounds/2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt`））。公の無償許諾では、利用権者は不特定多数で誰かも分からず、誰に撤回を宣言すればよいかが決まらない。**ただし補償の側は撤回を止めきらない（2026-11-29 に 3 項の全文を写しで読んで訂正）** —— 同じ 3 項の最後の文は *"Der Inhaber des Nutzungsrechts hat dem Urheber binnen einer Frist von drei Monaten nach Erklärung des Rückrufs die Aufwendungen mitzuteilen; kommt er dieser Pflicht nicht nach, so wird der Rückruf bereits mit Ablauf dieser Frist wirksam."*（同じ写し）と定め、撤回を宣言された利用権者が 3 か月以内に支出を知らせなければ、撤回は補償や担保を待たずに期間の満了で効く（第 1 文の、著作者が相当の補償をする義務が消えるとは書いていない）。3 項の第 2 文は、既に得た利用に当たる支出を補償の額に数えない。初版はここを「補償の相手が特定できない以上、撤回は効力発生の要件を満たせない」と書いたが、それは第 4 文を読まずに書いた有利な向きの言い過ぎだった。残る難しさは、撤回を利用権者ごとに宣言しなければならないことの方で、名の分からない利用者に宣言が届くかが残る妨げになる。1.4 §2.2（*"This Dedication is made irrevocably."*・1.5 草案では §7.1 に同じ文）は法定の撤回を排除する言明ではない。上の訂正のとおり、実務上の支えは補償の要件ではなく、撤回を宣言する相手を一人ずつ特定する手間に在るにとどまる。限界も正直に書く——Kreutzer・Lahmann の記述はガイドブックの FAQ で、判決でも学説の論文でもない。「ほとんど実現できない」は「できない」ではなく、特定の利用者（例えば Dedicator が知っている大規模な利用者）に対しては、UrhG 42 条 の撤回が宣言と補償で効きうる余地が残る。その場合にも、1.4 §12.2 の誓約（1.5 草案では §2.5(c)）と 1.4 §2.4 の独立（*"as is every other grant, permission, consent, and covenant"*・1.5 草案では §2.7）が並んで立つ —— §12.2 は §12.1 の放棄が効かない所の受け皿ではなく、全法域で §12.1 と並ぶ足場である（1.4 §12.2 *"given for every jurisdiction, whether or not Section 12.1 has effect there"*・T101）。2003 年の debian-legal のスレッドでも同じ問いが出ている（*"How can anyone ever compensate six billion licensees appropriately?"*<!-- not-verbatim: debian-legal（2003）の文。スレッドの URL と取得日が記録されておらず、OSI のアーカイブの写しには無い。Muse（PR 4428）は原文の綴りを approprietely と書くが、cb は照合していない -->）が、非公式の議論である。
-- **特定の利用形態に限った帰属の放棄は、有効になりうる。** BGH, Urteil vom 15.06.2023 – I ZR 179/22 は、特定の流通モデル（Microstock ポータル経由の販売）の中で、利用者が著作者の名を付けないことを契約の条項で定めることを、原則として有効と認めた。包括的・無制限の人格権の放棄は通説で無効とされるが、無効とされるのは包括的・無制限のもので、特定の利用形態に限った同意は別である。1.4 の §12.2 は the Work に限る（1.4 §12.3）が、Work のあらゆる利用・あらゆる利用者への包括的な同意なので、BGH の線にそのまま乗るわけではない。ただし §12.2 の同意のうち特定の利用形態への同意としての側面（例えば、ソフトウェアの改変・再配布という利用形態への同意）は、BGH の線に近い読みがありうる。UrhG 14 条（歪曲の禁止）の核への包括的な同意の限界は、依然として未解決である。判決本文は Betriebs-Berater の転載（https://betriebs-berater.ruw.de/wirtschaftsrecht/urteile/Microstock-Portal--Urheberbezeichnung-und-AGB-45480・BGH の公式の掲載ではない）に全文が在り、2026-11-29 に Muse が読み、同日 cb が web-fetch で全文の在ることと下の語を確かめた。逐語の片は `rounds/2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt`（Leitsatz (a)〜(c)・Rn. 22・37 の片・バイト単位の写しではない）。初版の「判決本文は取得しておらず、事件番号・日付・事案も一次資料で確かめていない」（同日・cb）は、BGH の公式サイトで届かなかった時点の記録で、転載で解けた。ただし判決が有効と認めた放棄は、(i) 特定の流通モデルに限られ、(ii) 作品の削除により将来に向けて契約を終了できたこと（撤回可能性）、(iii) 特定のライセンシー（F. のライセンシー）に対してのみのものだったことを根拠にする —— (ii)(iii) は Rn. 37 が伝える控訴審の理由で、BGH は Rn. 38 でそれを法的な誤りが無いとして是認した（BGH の別の判示ではない）。Leitsatz (c)・Rn. 22 は、著作者が包括的（pauschal）かつ永続的（dauerhaft）に放棄を約したかを、衡量で不利に働く要素として挙げる。ACD の放棄はこの 3 点の正反対（包括的・撤回不能・erga omnes）である。なお判決本文は BGH の公式の掲載ではなく Betriebs-Berater の転載である。事案は帰属（UrhG 13 条）で、歪曲（UrhG 14 条）の核には当たらない。有償の Microstock の契約の事案で、無償の公の付与にそのまま当たるかは未検討である。
+- **特定の利用形態に限った帰属の放棄は、有効になりうる。** BGH, Urteil vom 15.06.2023 – I ZR 179/22 は、特定の流通モデル（Microstock ポータル経由の販売）の中で、利用者が著作者の名を付けないことを契約の条項で定めることを、原則として有効と認めた。包括的・無制限の人格権の放棄は通説で無効とされるが、無効とされるのは包括的・無制限のもので、特定の利用形態に限った同意は別である。1.4 の §12.2 は the Work に限る（1.4 §12.3）が、Work のあらゆる利用・あらゆる利用者への包括的な同意なので、BGH の線にそのまま乗るわけではない。ただし 1.4 §12.2 の同意のうち特定の利用形態への同意としての側面（例えば、ソフトウェアの改変・再配布という利用形態への同意）は、BGH の線に近い読みがありうる。UrhG 14 条（歪曲の禁止）の核への包括的な同意の限界は、依然として未解決である。判決本文は Betriebs-Berater の転載（https://betriebs-berater.ruw.de/wirtschaftsrecht/urteile/Microstock-Portal--Urheberbezeichnung-und-AGB-45480・BGH の公式の掲載ではない）に全文が在り、2026-11-29 に Muse が読み、同日 cb が web-fetch で全文の在ることと下の語を確かめた。逐語の片は `rounds/2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt`（Leitsatz (a)〜(c)・Rn. 22・37 の片・バイト単位の写しではない）。初版の「判決本文は取得しておらず、事件番号・日付・事案も一次資料で確かめていない」（同日・cb）は、BGH の公式サイトで届かなかった時点の記録で、転載で解けた。ただし判決が有効と認めた放棄は、(i) 特定の流通モデルに限られ、(ii) 作品の削除により将来に向けて契約を終了できたこと（撤回可能性）、(iii) 特定のライセンシー（F. のライセンシー）に対してのみのものだったことを根拠にする —— (ii)(iii) は Rn. 37 が伝える控訴審の理由で、BGH は Rn. 38 でそれを法的な誤りが無いとして是認した（BGH の別の判示ではない）。Leitsatz (c)・Rn. 22 は、著作者が包括的（pauschal）かつ永続的（dauerhaft）に放棄を約したかを、衡量で不利に働く要素として挙げる。ACD の放棄はこの 3 点の正反対（包括的・撤回不能・erga omnes）である。なお判決本文は BGH の公式の掲載ではなく Betriebs-Berater の転載である。事案は帰属（UrhG 13 条）で、歪曲（UrhG 14 条）の核には当たらない。有償の Microstock の契約の事案で、無償の公の付与にそのまま当たるかは未検討である。
 
 **2026-12-01 追記（ドイツの強行的報酬保護には、万人への無償の非独占ライセンスの例外文がある）**:（別の AI（Muse）の PR 6113 が足した段。下の条文の語は Muse が読んだと書くもので、我々は rounds/ に UrhG 32・32a・32c・32d・41 条の写しを持たず未読）Q16 の答えは §4 の許諾が「通常の許諾」と同じ位置にあると言うが、ドイツの強行的な報酬保護（UrhG 32 条・32a 条）がその許諾自体を妨げるかは書いていなかった。条文は妨げない側に明文を置く。32 条 3 項は、著作者に不利に 1〜2a 項から逸脱する合意を相手方は援用できないとしつつ、第 3 文で *„Der Urheber kann aber unentgeltlich ein einfaches Nutzungsrecht für jedermann einräumen."*（著作者は万人に対して無償で単純な利用権を付与できる）と定める（Muse は gesetze-im-internet.de の現行条文を 2026-12-01 に読んだと書く）。32a 条（追加的参加）3 項も、1・2 項の権利は事前に放棄できないとしつつ、末文に同旨を置く（Muse が連邦司法省の英訳・WIPO Lex 収録、2021年 6月 23日法までの改正を反映した版を 2026-12-01 に読んだと書く。同じ英訳の在りかとして PR 6249 が挙げる URL は https://www.wipo.int/wipolex/en/text/589429 : *"There can be no advance waiver of the rights under subsections (1) and (2). … The author may, however, grant to all an unremunerated non-exclusive right of use."*）。32c 条 3 項にも同旨の末文があり、32d 条 1 項の透明性請求は *"Where a right of use has been granted in return for payment"*（有償の付与）の場合に限られ、41 条（不行使取消し）1 項は *"the holder of an exclusive right of use"*（独占的利用権の保有者）に限られる（いずれも同じ英訳）。**射程の限定（逆側も含む）**: (i) 例外文が言うのは einfaches Nutzungsrecht（単純な＝非独占の利用権）の付与であって、§3 の surrender／公有化そのものの効力を定める文ではない。ドイツで §3 が効かない場合の受け皿である §4 の許諾が例外文に当たる、という二段の話である。(ii) この例外文は DSM 指令の実装（2021年）で新設されたものではない。2016年 12月 20日法までの版の英訳（同じく WIPO Lex）でも 32a 条 3 項に同文があることを Muse が対照したと書く（我々は未照合）。「DSM が無償ライセンスを新たに認めた」とは書かない。(iii) 42 条（信念変更による取消権）は独占に限られず事前の放棄もできないので、Q16 の答えと 2026-11-28 追記の留保はそのまま残る。例外文は 42 条を対象としていない。
 
@@ -363,7 +363,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 |---|---|
 | 既存の承認済みライセンス 1 本が、現在の提出対象について `ACD-1.0.submission.md` §B.0 の 4 が主張する組合せを、同じ射程・限界で満たすと示された | 現在の gap の根拠が崩れるので、既存を使い撤回するという事前方針に当たる。旧 Q1 の 3 つの説明をそれぞれ独立した gap として要求しない。§6・§7・§9 は現在の資料では独自性の根拠に数えていない |
 | dedication 形式そのものを OSI が扱わないと committee が述べた | テキストをどう直しても通らない。1.1 を作る意味も無い |
-| §4 が独立の許諾として機能しないと指摘され、反論できなかった | 多層構成の土台が崩れ、公有化否定の法域で利用者が無防備になる |
+| §4 が独立の許諾として機能しないと指摘され、反論できなかった | 多層構成の土台が崩れ、公有化否定の法域で利用者に残るのは §5 の不行使の約束だけになる |
 | 実使用 1 件では審査対象外だと述べられた | 反論すべきでない。実績を作ってから出し直す |
 
 **この表の位置付け。** これは提出者側の事前方針の記録であって、OSI の公表する却下要件の一覧ではない。
@@ -430,8 +430,8 @@ Q14 が名称の一般的な問題を扱う。ここでは**実際に起きた�
 判断してきた人の判断が無効になるからである。
 
 ACD-1.0 はその問題を持たない —— **既存ライセンスの名称も識別子も使っていない**。そのうえで
-本文 §16.4 が、**改変版が "Autonomous Commons Dedication" の名や "ACD-1.0" の識別子を
-名乗ることを禁じている**。同じ理由を、自分の名前について自分で適用した形である。
+本文 §16.4 が、**改変した本文を "Autonomous Commons Dedication" の名や "ACD-1.0" の識別子で
+配布することを禁じている**。同じ理由を、自分の名前について自分で適用した形である。
 
 **残る問い**は "Autonomous" の含意である。これは自律的に**動作する**ソフトウェアのことでは
 なく、**その著作物が、誰かの許可を継続的に必要とせずに使える状態**を指している。Q14 に
@@ -591,7 +591,7 @@ MPL 系で、いずれも **steward（FSF / Mozilla）が組織として継続�
 
 | 問い | 答え |
 |---|---|
-| 1.1 が出たら 1.0 で受け取った許諾は変わるか | **新版の公開だけでは、旧版本文の定めとして変わらない。** 1.0 §2.2 は撤回と公開済みの写しへの追加条件を禁じ、§4.1 は撤回不能の許諾、§8.2 は特許許諾の終了が無いこと、§10.4 は許諾を終了させる条が無いことを述べる。新版の公開を終了・置換の引き金とする規定もない。適用法による終了等まで否定する答えではない |
+| 1.1 が出たら 1.0 で受け取った許諾は変わるか | **新版の公開だけでは、旧版本文の定めとして変わらない。** 1.0 §2.2 は撤回と公開済みの写しへの追加条件を禁じ、§4.1 は撤回不能の許諾、§8.2 は Dedicator がどの理由でも特許許諾を終了させられないこと、§10.4 は許諾を終了させる条が無いことを述べる。新版の公開を終了・置換の引き金とする規定もない。適用法による終了等まで否定する答えではない |
 | 1.1 が出たら 1.0 は使えなくなるか | **ならない。** 新版の公開は旧版の撤回ではない |
 | 「ACD-1.0 or later」と書いてよいか | **推奨しない。** 本文がその読みを与えていないため、意味が不確定になる。適用者が将来版も許すつもりなら、そのときに改めて適用宣言を書き換えるのが確実 |
 | 1.1 で条項が厳しくなる可能性は | 目的（権利を留保しない）と矛盾するので想定していないが、**約束はできない**。だからこそ 1.0 の許諾が 1.0 のまま残る設計にしてある |

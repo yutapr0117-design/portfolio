@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -90,12 +90,12 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 **なぜこう答えるか**: 前提には同意する。ドシエは本文の外の説明で、§16.3 によって誰でも適用できる以上、争いの当事者は steward でないことが多い。だから読みの答えは本文の理由の文と解釈の規則にしか置けない。§8.1 と §8.4 の分け方は本文に明記した（1.4 の §8.4 は *"is deliberately absent from Section 8.4"* と言い、1.0〜1.3 に在った理由の文は外した）が、それが 2 つの試験と読まれるか、外した限定を戻しただけと読まれるかは開いている（`QUESTIONS-FOR-COUNSEL.md` 2(f)）。どの理由の文を本文の外へ出せるか（`against.md` #295）は、1.4 を確定するまで開いている。portfolio-aa が審査者の問いを当てて残った 1 件である。
 
-### Q22. §15.1（最も広く読め）——当事者が裁判所に読み方を指示できるのか
+### Q22. §15.1（語が許す範囲で最も広く読め）——当事者が裁判所に読み方を指示できるのか
 
 > **English:**
 >
-> No, and Section 15.1 is not addressed to a court as an instruction. It is a
-> statement of the grantor's intent, which is ordinary material for construing a
+> No; Section 15.1 names no court — it says how the Dedication "is to be construed", and whether
+> a court follows that is for the court. It is a statement of the grantor's intent, which is ordinary material for construing a
 > unilateral instrument: where a term is capable of two readings, what the
 > grantor was trying to do is relevant to which reading is taken.
 >
@@ -195,10 +195,10 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > given here until 2026-09-19 said that applying contra proferentem "would
 > resolve it against the person giving everything away and in favour of nobody".
 > That treated the two canons as one: resolving ambiguity against the drafter is
-> resolving it *for* the recipient. The 1.1 draft then dropped Section 15.3 on
+> resolving it *for* the recipient. The 1.1 draft then dropped Section 15.3 (1.0 numbering) on
 > the same reasoning — that Section 15.1 was saying it twice — and ACD-1.2
 > restored it word for word once the mistake was visible; it is unchanged in
-> ACD-1.3 and in the 1.4 draft.
+> ACD-1.3 and ACD-1.4, where it is Section 15.6.
 
 **主張しないこと**: **この条項が有効だとは述べていない。** 述べているのは、**無い場合に何が起きるか**
 ——§16 の上で順序の定まらない 2 つの canon が同じ条文を反対向きに引く —— だけである。
@@ -362,7 +362,10 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > service, acceptable-use policy, access condition, click-through, registration requirement or any other collateral means, an
 > obligation in respect of the Work that the Dedication does not itself impose (ACD-1.4 excepts
 > trademark rights and rights in a name, and a payment You agreed to make for a copy or for a
-> service that is not permission to use the Work). It closes the route by
+> service that is not permission to use the Work; the closing paragraph of Section 5.2 keeps
+> outside Section 5 the terms the Dedicator applies to its own other material, or to a service
+> through which it runs the Work for others without providing a copy, except so far as they
+> restrict what may be done with a copy of the Work). It closes the route by
 > which a grantor gives rights away in the licence and takes them back at the
 > download page.
 >
@@ -393,7 +396,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 >
 > Capitals make the disclaimer and liability language visible in the plain-text copy; this follows a US convention about conspicuousness for warranty disclaimers and limitations of liability, and is not claimed to be required outside the US. Typography alone does not establish enforceability. In ACD-1.4, §15.2 addresses reformation and severance if a provision is held invalid or unenforceable; §15.4 identifies the authoritative language. ACD-1.0 used §15.4 for severance.
 
-### Q30. §14.2（責任制限が認められない法域）は何をしているのか
+### Q30. §14.2（免責が認められない法域）は何をしているのか
 
 > **English:**
 >

@@ -15,7 +15,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 **本書は非規範。** ここに書いた回答が ACD-1.0 の意味を変えることはない。本文が唯一の権威である。
 
-> **版の注（2026-11-29・72）**: 本書は ACD-1.0 の投稿のために書いた。見出しが版を名乗らない答えの引用と条番号は **1.0 の本文の語**で書いた。ただし 2026-11-29 に表（`paraphrase_sheet.py --version 1.0`）で全文に当て直すと、後から 1.4 の語や番号へ書き換えて版を名乗らなくなった答えと、1.0 の条番号を取り違えた答えが在った（見つけた所は答えの中で版を名乗る形に直した・旧文は「照らすと全部 1.0 に在る」と書いていた）。**提出対象の ACD-1.4 では語が変わった所がある**。審査者に 1.4 について答えるときは、下の対照で 1.4 の本文に当て直す（`ACD-1.4.txt`）。「ACD-1.4」を名乗る段は 1.4 の本文に当てて書いてある。
+> **版の注（2026-11-29・72）**: 本書は ACD-1.0 の投稿のために書いた。見出しが版を名乗らない答えの引用と条番号は **1.0 の本文の語**で書いた。ただし 2026-11-29 に表（`paraphrase_sheet.py --version 1.0`）で全文に当て直すと、後から 1.4 の語や番号へ書き換えて版を名乗らなくなった答えと、1.0 の条番号を取り違えた答えが在った（見つけた所は答えの中で版を名乗る形に直した・旧文は「照らすと全部 1.0 に在る」と書いていた）。**提出対象の ACD-1.4 では語が変わった所がある**。審査者に 1.4 について答えるときは、下の対照で 1.4 の本文に当て直す（`ACD-1.4.txt`）。「ACD-1.4」を名乗る段は 1.4 の本文に当てて書いてある。 2026-12-03（UTC）に、同じ表で一式 5 冊の条を名指す文 492 を文脈を持たない読み手 7 体（opus）に当て直し、版を名乗らずに 1.4 の語を書いた答え・但し書きの落ち・強めた語を直した（本文 portfolio-28・PR の本文に一覧。見出しが ACD-1.4 を名乗る答えは 1.4 で読み、直していない）。
 >
 > | 1.0 の語（本書が引く） | ACD-1.4 の本文 |
 > | :-- | :-- |
@@ -56,7 +56,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > If a court treats the Dedication as a bare licence and refuses estoppel, the reliance limb of
 > Section 2.5 does no work, and its covenant faces the same want-of-consideration argument as the
 > other covenants, so recipients depend on other clauses. Section 3.1 is an irrevocable surrender and
-> abandonment rather than a licence, so where a jurisdiction gives it effect there is no licence
+> abandonment rather than a licence, so where a jurisdiction gives it effect there is nothing under Section 3
 > left to revoke. Section 4.1 calls the licence irrevocable, and Section 4.4 makes it independent
 > of Section 3. Sections 2.5, 5.1, 5.2 and 8.6 are covenants not to assert. On whether any of
 > these survives an argument of want of consideration, we now have three
@@ -112,7 +112,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 > **English:**
 >
-> It is not, and an earlier draft over-claimed here; that was corrected before submission. ACD-1.4 §6.2 states the Dedicator’s position for its own Covered Rights and patent claims. Section 6.3 distinguishes the power to withdraw a reservation from the Dedicator’s disclaimer of reliance. The disclaimer applies in every case. Another rightsholder’s reservation made under its own rights remains outside the Dedicator’s withdrawal power, even if both parties’ material appears in one dataset.
+> It is not, and an earlier draft over-claimed here; that was corrected before submission. ACD-1.4 §6.2 states the Dedicator’s position for its own Covered Rights and patent claims. ACD-1.4 Section 6.3 distinguishes the power to withdraw a reservation from the Dedicator’s disclaimer of reliance. The disclaimer applies in every case. Another rightsholder’s reservation made under its own rights remains outside the Dedicator’s withdrawal power, even if both parties’ material appears in one dataset.
 
 **Q. §6.2 が扱っているのは仮想の問題ではないのか（誰が signal を置いたかなど、実際に争われるのか）。**
 
@@ -148,7 +148,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > Section 6.4 is a statement about what this instrument does, not a grant over
 > rights the Dedicator lacks. Its function is to foreclose a specific bad
 > inference: that permitting training implies some residual claim over what the
-> training produces. ACD-1.4 §6.4 addresses claims under the Dedication or the Dedicator’s Covered Rights concerning data resulting from Computational Use, to the extent the law permits. It leaves subsistence undecided. A patent claim requires its own §8.4 analysis, including the connection between the infringing feature and the Work’s content.
+> training produces. ACD-1.4 §6.4 addresses claims under the Dedication or the Dedicator’s Covered Rights concerning data resulting from Computational Use, to the extent the law permits. It leaves subsistence undecided. A patent claim requires its own §8.4 analysis (under ACD-1.4, including the connection between the infringing feature and the Work’s content; ACD-1.0 §8.4 has no such proviso).
 
 #### §6.4 を、原理ではなく **license-review の記録** から論じる（2026-09-06 に一次資料で確認）
 
@@ -236,7 +236,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > reasoning is in Section 8.4's own text: Section 1.5 excludes patents from
 > "Covered Rights", so Section 6.4 by itself leaves computational use permitted
 > as a matter of copyright while leaving a patent-shaped hole in the same place.
-> Section 8.3 rejects the reading that anything is reserved, so an instrument
+> Section 8.3 rejects any reading that reserves a patent right of the Dedicator in respect of the Work, so an instrument
 > that left that hole would contradict itself.
 >
 > In ACD-1.4, Section 8.5, which applies Section 2.7, limits the grant to patent claims the Dedicator owns or controls, now or in future, within the acts and scope stated in Sections 8.1 and 8.4. The definition of control requires the right to grant the licences without breaching an obligation to, or incurring a payment to, another person. That definition does not qualify the separate word "owns": a previously exclusive-licensed claim the Dedicator still owns raises the issue recorded as E91. Section 13.2 supplies no warranty of non-infringement or of the Dedicator's rights.
@@ -273,7 +273,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 >
 > **Why the narrower drafting was rejected.** Keeping the proviso would mean the patent grant
 > stops at the Work while §6 permits computational use of it — the exact split §8.3 says must be
-> rejected, because a permission that is safe under copyright and exposed under patent is not a
+> rejected. A permission that is safe under copyright and exposed under patent is not a
 > permission anyone can rely on. Narrowing §8.4 would be coherent drafting for a different
 > instrument; for this one it would reintroduce the hole the section exists to close.
 >
@@ -403,7 +403,10 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > it does not warrant "that any Section of this Dedication is effective in any jurisdiction".
 >
 > If a reviewer reads §10.4 as promising more than that, the answer is that it does not, and the
-> narrower §8.2 is the better guide to what is actually being undertaken.
+> narrower §8.2 is the better guide to what is actually being undertaken. The other side, stated
+> plainly: the 1.0 words "terminates for any reason" can be read as more than a statement about
+> the document, and ACD-1.4 narrowed them to "terminates under it, for any reason" (T81) for
+> that reason.
 
 **なぜこの問答を足すか**: 本文の自己言及的な主張 9 件を機械的に検証した副産物である。
 9 件はすべて真だった（「無い」と述べた条項は実際にどこにも無い）が、**同じ事柄を 2 箇所で
@@ -508,7 +511,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > nothing obliges the notice to travel with it. An attribution condition would
 > not prove provenance either, but it would make the evidence more likely to
 > survive. That is a real cost of the design and I do not claim otherwise. What
-> the text does about it is limited: Section 16.1 recommends a notice, Section
+> the text does about it is limited: Section 16.1 sets out the notice by which the Dedication is applied, Section
 > 10.3 lets the Dedicator ask for one, and Section 11.2 preserves the right to
 > state truthfully where the Work came from.
 >
@@ -531,7 +534,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > each asserted grant, identify who applied the text, to what material, in what
 > capacity, and which claims and acts Sections 8.1 and 8.4 actually reach.
 >
-> ACD-1.0 Section 2.6 also makes a contributor a Dedicator as to the Contribution.
+> ACD-1.0 Section 2.6 also makes a contributor a Dedicator as to the Contribution, unless the contributor states otherwise at the time of submission.
 > Its text therefore never supported dismissing this question on the ground
 > that Section 8.1 grants patents "by the Dedicator, not by contributors".
 
@@ -563,8 +566,8 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > this solves the problem. A recipient of a work under this Dedication may not
 > learn where it came from, and the Dedication does nothing to prevent that.
 >
-> The design places provenance outside the licence. Section 6.5 asks that the
-> permission be determinable by automated systems, and the permission is
+> The design places provenance outside the licence. Section 6.5 explains that a
+> permission an automated system cannot determine is no permission at all for a work meant to be learned from, and the permission is
 > published in machine-readable form; records of origin are better carried by
 > mechanisms built for them, such as SPDX or CycloneDX, which a recipient can
 > keep without being obliged to. The only substantive reply in that thread
