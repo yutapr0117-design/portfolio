@@ -464,6 +464,12 @@ A company distributes an upstream ACD application and applies ACD to its own plu
 
 [ACD-1.0 §10.1](ACD-1.0.txt#L390) · [ACD-1.4 §10.1](ACD-1.4.txt#L471).
 
+### A purchaser requests a change log for a patched binary
+
+A purchaser requests a change log before accepting a patched binary. Both texts expressly dispense with stating that the Work was modified. A reviewer can therefore distinguish two records: the ACD release notice identifies the permission to redistribute, while a purchase order may separately describe what the supplier promised to deliver. The absence of a change log alone establishes no ACD breach.
+
+[ACD-1.0 §10.2](ACD-1.0.txt#L393) · [ACD-1.4 §10.2](ACD-1.4.txt#L475).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
