@@ -406,6 +406,7 @@ _OUTWARD470B = ("ACD-1.0.submission*.md", "REVIEWERS*.md", "ACD-1.*-CLAUSE-REFER
                 # 議題 43 の最初の段 (5/0/0・2026-11-30): 面に入れても 470b・470c・506 が 0 件の 6 冊。against・errata の家族と jurisdictions は
                 #   470b の 9 件の直しと errata の 470c の例外の後に入れる (残りの段)
                 "ACD-1.0.comparison.md", "ACD-OSI-BOTTLENECKS.md", "ACD-OSI-BOTTLENECKS-B3.md", "ACD-OSI-BOTTLENECKS-B8.md",
+                "EXAMPLES.md",  # 議題 61 (2026-12-03): 1.4 の本文を架空の事実に当てる例 42 本。審査者に条の番号で読ませる外向きの冊
                 "ACD-OSI-BOTTLENECKS-B10.md", "ACD-OSI-BOTTLENECKS-POSTING.md",
                 # 議題 43 の残りの段 (2026-11-30): errata・against の家族・jurisdictions・BOTTLENECKS-EXTERNAL。前提の直し (470b の 9 件・
                 #   against の 470c 5 件・errata:65 の案の語を backtick へ) と照合の側の 2 つの例外 (#4618) の後に入れた

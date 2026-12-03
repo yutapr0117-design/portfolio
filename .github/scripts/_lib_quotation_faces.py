@@ -89,6 +89,7 @@ _NOT_OUTWARD470D = {
     "ACD-1.0.discussion-log.md": "license-discuss から license-review への橋渡しの議論ログ (記録)",
     "ACD-1.4-RESEARCH-RECORDS.md": "1.4 の作業で外部資料を当てた記録 (audience は実装者と監査人)",
     "ACD-1.0.jurisdictions-sources.md": "jurisdictions の §9 に届いた法源とその原典の写し (原典の逐語を持つので 470b の本文照合の対象でない)",
+    "ACD-1.5-EXAMPLES-MATERIAL.md": "1.5 草案と 1.4 を比べる架空の例の材料 (本文役の作業場・入口から引かない・議題 61・2026-12-03)",
 }
 
 
