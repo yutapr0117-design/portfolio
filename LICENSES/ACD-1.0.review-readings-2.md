@@ -351,7 +351,7 @@ portfolio-1c の T69（1.4 草案の §2.6 に、除外する素材を示す形�
 | *"It's definitely NOT a good idea to seek OSD compliance by starting with an existing license.  Our understanding of what is required by the OSD has changed over the years, and the community has come to realize that more Open Source licenses are not a good thing."* | Russ Nelson 氏 2008-05-29（承認済みに近いものを元に最小の変更で作った、という提出者への返答） | **両面。** 既存のライセンスを元にすれば適合する、という考えを退けた文で、ACD が既存の文を写していないことは不利ではない。一方で「ライセンスが増えるのは良くない」は B10 の定型の不利な面である |
 | *"I don't think anyone has bothered to focus on smaller issues of the license after seeing that the bigger ones would keep it from passing. These will have to be addressed once the larger problems are fixed."* | Bruce Perens 氏 2008-05-27（論点は 1 つの条だけか、という提出者の問いへ） | **見込みの材料。** 審査者は通らない理由を 1 つ見つけると小さな問題を見るのをやめる。最初の審査で指摘が少ないことは、残りが無いことを意味しない。ACD の審査で大きな論点（B4・B10）が片付いた後に、細部の指摘が新しく来ることを見込んでおく |
 
-**読み。** 2008 年の委員長は、承認済みの本文が型板でないことを問題と見て、名の付け替えに承認は及ばないと書いた。ACD は名を持たない型板の形で書いてあり、この点では審査者の望む形に合う。
+**読み。** Nelson 氏は steward が公表する本文を正本としたうえで、OSI が掲載する写しを型板にすることを提案した。ACD §16.3 は別の問題、すなわち採用者が本文中の人名や組織名を書き換えずに適用できるかに答える。この提案から ACD の形式への支持までは読み取れない。
 
 **逆側。** Nelson 氏の「一語も変えない」は、§16.4（名と識別子の下で本文を変えさせない）の考えと同じだが、ACD はその規則を本文の中に置いている（`against.md` #27 は §16.4 が「条件は課さない」という通知の文と食い違うと読んだ）。Behlendorf 氏は同じ日に、名を変えた承認済みのライセンスも承認済みと扱ってきたと反論しており、2008 年の運用は一つに定まっていない。Perens 氏の文は、我々の提出に最初の指摘が少なくても安心できないことを意味する。
 
