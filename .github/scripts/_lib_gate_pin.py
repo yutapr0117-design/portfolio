@@ -3,7 +3,7 @@
 LICENSES/ACD-<版>-GATE.md が持つもの: 門の文 (GATE-TEXT の間)・読み手へ渡す指示文 (GATE-PROMPT の間)・固定の印 (GATE-PIN)・
 結果 (GATE-RESULT)。CI の Check 504 は、作業中の草案の版の GATE.md について、印の 4 つの sha がいまの草案の本文・CHANGES・門の文・
 指示文と一致することと、結果が高々 1 つで、結果の後に数え直していないことを見る。確定の道具は、日数・結果・git の履歴 (印の since より
-後に本文か一覧が動いていないか。CI は浅い履歴なので確定の側で見る) を見る。印を書き直す道具は `moved_clauses.py --pin`。
+後に本文・一覧・門の文・指示文が動いていないか。日は author と committer の新しい方。CI は浅い履歴なので確定の側で見る) を見る。印を書き直す道具は `moved_clauses.py --pin`。
 """
 from __future__ import annotations
 
@@ -47,8 +47,21 @@ def gate_result(v: str) -> re.Match | None:
 
 
 def _block(text: str, tag: str) -> str | None:
-    m = re.findall(rf"<!-- {tag} -->\n(.*?)\n<!-- /{tag} -->", text, re.S)
-    return m[0] if len(m) == 1 else None
+    """区切りの中身。開き・閉じの印を 1 つずつ数え、ちょうど 1 組 (開き → 閉じ) でなければ None (2026-12-03・PR 5206 の書き直し)。
+
+    完成した組だけを数えると、後ろに足した閉じ忘れの開き・孤立した閉じ・入れ子を見落とし、固定した中身の外に門の文を書き足せた。
+
+    >>> _block("<!-- GATE-TEXT -->\\na\\n<!-- /GATE-TEXT -->", "GATE-TEXT")
+    'a'
+    >>> [_block(s, "GATE-TEXT") for s in ("<!-- GATE-TEXT -->\\na\\n<!-- /GATE-TEXT -->\\n<!-- GATE-TEXT -->",
+    ...                                   "<!-- GATE-TEXT -->\\na\\n<!-- /GATE-TEXT -->\\n<!-- /GATE-TEXT -->",
+    ...                                   "<!-- GATE-TEXT -->\\n<!-- GATE-TEXT -->\\na\\n<!-- /GATE-TEXT -->")]
+    [None, None, None]
+    """
+    if re.findall(rf"<!--\s*(/?)\s*{re.escape(tag)}(?=[\s:>]|$)", text) != ["", "/"]:
+        return None
+    m = re.search(rf"<!-- {tag} -->\n(.*?)\n<!-- /{tag} -->", text, re.S)
+    return m.group(1) if m else None
 
 
 def _sha(s: str) -> str:
@@ -121,6 +134,10 @@ def pin_problems(v: str) -> list[str] | None:
     if text is None or prompt is None:
         return ["門の文 (GATE-TEXT) か指示文 (GATE-PROMPT) の区切りが 1 組でない"]
     out = [f"門の文に「{w}」が無い" for w in MUST_SAY if w not in text]
+    # 読めた印だけを数えると、正しい結果の後ろに足した読めない形の結果・閉じ忘れを見落とす (2026-12-03・PR 5206 の書き直し)
+    raw_pins, raw_results = (len(re.findall(rf"<!--\s*{tag}\b", t)) for tag in ("GATE-PIN", "GATE-RESULT"))
+    if raw_pins != 1 or raw_results != 1:
+        return out + [f"印の marker が {raw_pins} 個・結果の marker が {raw_results} 個 (読めない形・閉じ忘れを含めて、どちらも 1 個)"]
     pins, results = list(PIN.finditer(t)), list(RESULT.finditer(t))
     if not pins and t.count("<!-- GATE-PIN: pending -->") == 1 and len(results) == 1 and not results[0]["date"]:
         return out  # まだ数え始めていない (門の文の必須の句だけを見る。確定の道具は印が無いので止まる)
@@ -162,20 +179,28 @@ def _historical_text(commit: str, rel: str) -> str | None:
     return _git("show", f"{commit}:{rel}")
 
 
-def _moved_after(v: str, since: str) -> list[str]:
-    """印の since (UTC の日) より後に書かれた commit で、本文か一覧の中身が動いていればその file。
+def _gate_material_sha(text: str) -> str:
+    """門の文 (GATE-TEXT) と指示文 (GATE-PROMPT) の中身だけの sha。結果・印・説明の追記は固定の中身の変更と数えない。"""
+    return _sha(_block(text, "GATE-TEXT") or "") + _sha(_block(text, "GATE-PROMPT") or "")
 
-    author の日で見る (rebase merge は committer の日を替える)。**限界**: author の日は書き換えられるので、印と commit の日の両方を
-    昔にした形は見えない。その形でも sha が変わるので、印の差分は必ず残る。
+
+def _moved_after(v: str, since: str) -> list[str]:
+    """印の since (UTC の日) より後に書かれた commit で、本文・一覧・門の文・指示文の中身が動いていればその file。
+
+    日は author と committer の新しい方 (議題 59: rebase merge は committer の日を替え、author の日は書き換えられる —— 片方だけを昔に
+    した形を見落とさない)。門の文と指示文は GATE.md の区切りの中だけを比べる (結果の欄・印・説明の追記は動いてよい・2026-12-03 に
+    PR 5206 の書き直しで足した: それまでは固定の 4 つのうち本文と一覧しか履歴を見ず、門の文を動かして戻す形が素通りした)。
+    **限界**: 両方の日を昔にした形は見えない。その形でも sha が変わるので、印の差分は必ず残る。
     """
     out = []
-    for rel, sha in ((f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha)):
-        log = _git("log", "--full-history", "--format=%H %aI", "--", rel).splitlines()
+    for rel, sha in ((f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha),
+                     (f"LICENSES/ACD-{v}-GATE.md", _gate_material_sha)):
+        log = _git("log", "--full-history", "--format=%H %aI %cI", "--", rel).splitlines()
         if not log:
             raise ValueError(f"{rel} の履歴が無い (固定期間を確認できない)")
         for ln in filter(None, log):
-            h, at = ln.split()
-            day = datetime.datetime.fromisoformat(at).astimezone(datetime.timezone.utc).date().isoformat()
+            h, at, ct = ln.split()
+            day = max(datetime.datetime.fromisoformat(x).astimezone(datetime.timezone.utc).date() for x in (at, ct)).isoformat()
             if day <= since:
                 continue  # author の日は履歴の順に単調でない。ここで打ち切ると、より新しい日の祖先を見落とす
             parents = _git("rev-list", "--parents", "-n", "1", h).split()[1:]
@@ -229,14 +254,15 @@ def history_selftest_errors() -> list[str]:
         lic = root / "LICENSES"
         lic.mkdir()
 
-        def git(*args: str, day: str = "2026-11-20") -> None:
-            env = dict(os.environ, GIT_AUTHOR_DATE=day + "T12:00:00+00:00", GIT_COMMITTER_DATE="2026-11-30T12:00:00+00:00")
+        def git(*args: str, day: str = "2026-11-20", committed: str | None = None) -> None:
+            env = dict(os.environ, GIT_AUTHOR_DATE=day + "T12:00:00+00:00",
+                       GIT_COMMITTER_DATE=(committed or day) + "T12:00:00+00:00")
             subprocess.run(["git", "-c", "user.name=Gate fixture", "-c", "user.email=gate@example.invalid",
                             "-c", "commit.gpgsign=false", *args], cwd=root, env=env, check=True, capture_output=True)
 
-        def commit(message: str, day: str = "2026-11-20") -> None:
+        def commit(message: str, day: str = "2026-11-20", committed: str | None = None) -> None:
             git("add", ".")
-            git("commit", "-qm", message, day=day)
+            git("commit", "-qm", message, day=day, committed=committed)
 
         git("init", "-q")
         draft, changes, gate = (lic / name for name in ("ACD-1.5-DRAFT.txt", "CHANGES-ACD-1.5.txt", "ACD-1.5-GATE.md"))
@@ -244,11 +270,29 @@ def history_selftest_errors() -> list[str]:
         draft.write_text(prefix + "  1.1 Old.\n", encoding="utf-8")
         changes.write_text("changes\n", encoding="utf-8")
         none = "<!-- GATE-RESULT: none -->"
-        gate.write_text(none, encoding="utf-8")
+        material = "<!-- GATE-TEXT -->\nFixed gate.\n<!-- /GATE-TEXT -->\n<!-- GATE-PROMPT -->\nFixed prompt.\n<!-- /GATE-PROMPT -->\n"
+        gate.write_text(material + none, encoding="utf-8")
         commit("baseline")
         with patch.object(sys.modules[__name__], "ROOT", root):
             if history_problems("1.5", "2026-11-27", RESULT.search(none)):
                 errors.append("complete unchanged history was rejected")
+            # 門の文の外 (説明の追記) だけを動かすのは固定の中身の変更でない。門の文・指示文を動かして戻すのは変更 (PR 5206 の書き直し)
+            gate.write_text(material + none + "\nExplanation added after the pin.\n", encoding="utf-8")
+            commit("note outside the fixed blocks", "2026-11-28")
+            if _moved_after("1.5", "2026-11-27"):
+                errors.append("a note outside GATE-TEXT / GATE-PROMPT was counted as moving the fixed material")
+            for old_text, new_text in (("Fixed gate.", "Changed gate."), ("Fixed prompt.", "Changed prompt.")):
+                gate.write_text((material + none).replace(old_text, new_text), encoding="utf-8")
+                commit("change fixed material", "2026-11-28")
+                gate.write_text(material + none, encoding="utf-8")
+                commit("restore fixed material", "2026-11-28")
+                if not any("GATE.md" in moved for moved in _moved_after("1.5", "2026-11-27")):
+                    errors.append(f"changing and restoring {old_text!r} was not seen")
+            # 議題 59: author の日が固定の前でも committer の日が後なら、固定期間の中の変更と数える
+            changes.write_text("changes rewritten\n", encoding="utf-8")
+            commit("old author date, new committer date", "2026-11-20", committed="2026-11-29")
+            if not any("CHANGES" in moved for moved in _moved_after("1.5", "2026-11-27")):
+                errors.append("an old author date hid a change committed after the pin")
             draft.write_text(prefix + "  1.1 New.\n", encoding="utf-8")
             commit("new body", "2026-11-29")
             draft.write_text("updated " + prefix + "  1.1 New.\n", encoding="utf-8")

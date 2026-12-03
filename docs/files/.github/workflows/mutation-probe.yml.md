@@ -1,7 +1,7 @@
 ---
 file: .github/workflows/mutation-probe.yml
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-01
+last-updated: 2026-12-03
 canonical-ref: .github/scripts/mutation_probe.py (runner) / .github/scripts/mutation_samples.py (データ) / .github/scripts/checks_mutation_integrity.py (Check 362/379/380/397/399/409)
 ---
 
@@ -48,6 +48,8 @@ consistency Check 群と behavior e2e は「**実装の**回帰」を守る。�
 - **CRASHED** — gate が traceback で停止した。「Check が働いた」ではなく「その Check は走らず、以降の Check も masking された」状態（Check 400 が構造的に封じている class）。
 
 ## Constraints
+
+- **freeze-rehearsal の checkout は `fetch-depth: 0`（2026-12-03）**: 確定の道具は門の固定期間の履歴を git log で読むので、既定の浅い clone では「浅い」で止まるか、固定期間の中の変更を見落とす。
 
 - **2 ジョブは互いに独立**（別の安全網を検証する）ため直列である必然性が無い。片方が落ちても
   もう片方の結果は知りたいので、`needs` で連結しない。
