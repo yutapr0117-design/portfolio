@@ -698,6 +698,8 @@ levy, or royalty** arising from any use of the Work."*
 
 ---
 
+**デンマーク —— 著作者人格権の放棄は、性質と範囲が限定された利用についてのみ認められ、実演家にも準用される（2026-12-03 追記・Muse が一次資料で確認）**: デンマーク著作権法の現行統合本文（LBK nr 1093 af 20/08/2023・retsinformation 由来の本文を WIPO Lex 収録版 https://www.wipo.int/wipolex/en/text/597437 で 2026-12-03 に直接読んだ範囲）§3(3) は *« Sin ret efter denne paragraf kan ophavsmanden ikke frafalde, medmindre det gælder en efter art og omfang afgrænset brug af værket »* と定める —— 本条の権利（(1) 氏名表示、(2) 名誉・個性を害する変更・文脈での公衆提供の禁止）は、性質と範囲が限定された著作物の利用に関する場合でなければ放棄できない。§65(6) は §3 を実演家の実演にも *tilsvarende anvendelse*（準用）する列挙に含める（同項を同じ本文で直接読んだ）。**ACD への当たり方**: 1.5 草案 §2.6 の *waives all the Dedicator's Moral Rights* と *every act* への同意は利用の性質・範囲を限定しないので、デンマークでは §3 の権利の放棄としてはこの限定の範囲では効力を持たない。1.4 では §12.1 の放棄が同じ形で当たる。残る足場は §12.2（1.5 草案 §2.5(c)）の不行使の約束と §15.2（1.5 草案 §2.7）の「法が許す最大限」の縮減だが、放棄できない権利の不行使の合意が §3(3) の潜脱として扱われるかは、本追記では学説・判例を確認できていない（未確認として残す）。**有利な面**: 同法 §§55-55d の適切・比例的報酬と契約調整は著作者に不利に derogate できないが、§55d は *« §§ 55-55 c finder ikke anvendelse ved overdragelse af ophavsretten til værker i form af edb-programmer »* とコンピュータプログラムへの適用を明示的に外す（同じ本文で直接読んだ）ので、ACD の主用途であるソフトウェアにはこの報酬・調整の網は条文上かからない。非ソフトウェア著作物について、無償の公衆ライセンスが §55 の *overdragelse*（譲渡）に当たるかは未確認である。**限界**: 根拠は LBK 1093（2023年版）の文言で、2024年改正（LOV nr 676 af 11/06/2024）後の統合本文は未確認である。スウェーデン法にも同型の限定があることはバックログ EU-119 が検索表示で確認しているが、本追記では条文を直接読んでいないので断定には使わない。
+
 *§8a（カナダ）は 2026-12-03 に [`ACD-1.0.jurisdictions-2.md`](ACD-1.0.jurisdictions-2.md) へ無改変で移した（この冊が byte の advisory・Check 495 の 270,000 を越えたため・節の番号と中の小見出しはそのまま）。*
 
 ## 9. オーストラリア
