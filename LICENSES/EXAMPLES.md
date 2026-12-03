@@ -246,6 +246,12 @@ A service using an ACD library grows from a pilot to a million users. A procurem
 
 [ACD-1.0 §4.3](ACD-1.0.txt#L202) · [ACD-1.4 §4.3](ACD-1.4.txt#L234).
 
+### Invoking the patent covenant before a ruling
+
+A manufacturer receives a demand under a claim within §8.1. No court has held the patent licence ineffective. The public-discussion covenant opens with a finding of ineffectiveness in a jurisdiction. The candidate expressly gives the covenant for every jurisdiction without waiting for such a finding. Check which text accompanied the release before treating a prior ruling as a prerequisite.
+
+[ACD-1.0 §8.6](ACD-1.0.txt#L352) · [ACD-1.4 §8.6](ACD-1.4.txt#L435).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
