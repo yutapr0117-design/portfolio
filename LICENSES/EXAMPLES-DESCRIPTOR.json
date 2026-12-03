@@ -43,7 +43,7 @@
       "descriptorClause": "8.4",
       "relatedClause": "8.5",
       "scenario": "The Work is one input among many in a training corpus.",
-      "supportedReading": "The Dedicator grants the patent permission on the conditions of scope specified in §8.4.",
+      "supportedReading": "The Dedicator grants the patent permission within the scope §8.4 specifies.",
       "unsupportedInference": "Every patent claim practised by the trained model is covered merely because the Work was processed."
     },
     {
