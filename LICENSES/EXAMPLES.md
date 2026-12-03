@@ -254,6 +254,12 @@ A generated report incorporates a diagram supplied by someone other than the Ded
 
 Compare the public-discussion and candidate texts: [1.0 §6.4](ACD-1.0.txt#L280) · [1.4 §6.4](ACD-1.4.txt#L357).
 
+### A patent administrator needs the owner’s approval
+
+An agreement authorises a patent administrator to collect royalties, while reserving new licensing decisions to the owner. The public-discussion text refers to claims owned or controlled by the Dedicator. The candidate defines control by the right, at the relevant time, to grant the licences without breaching an obligation or incurring a payment to another person. Check whether approval for this grant was actually given and on what terms. Collection authority alone leaves that question open.
+
+[ACD-1.0 §8.5](ACD-1.0.txt#L346) · [ACD-1.4 §8.5](ACD-1.4.txt#L427).
+
 ### Reusing an entire catalogue
 
 A publisher extracts an entire catalogue containing independently licensed entries. The public-discussion extraction clause ends after granting repeated, unconditional extraction. The candidate expressly limits that sentence to the Dedicator’s Covered Rights and refers to §2.7. Test the database maker’s rights and rights in individual entries independently when evaluating the publisher’s proposed release.
