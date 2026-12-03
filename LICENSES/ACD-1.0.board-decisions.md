@@ -482,7 +482,8 @@ of communication with their submitters**."*
 | 2025-12-19 | 取り下げ | NIST Software License（Legacy）/ **Irrevocable MIT License** | 委員会による withdraw |
 | 2026-02-20 | 否決 | IDCIYMI-1.x / **Project Tick GPL** | 後者: *"ambiguities in drafting make it impossible to determine whether or not it complies with the OSD"* |
 | 2026-02-20 | 承認 | NIST Software License（Legacy）| **一度取り下げてから承認された** |
-| 2026-04-17 | 承認 | Curl License（legacy）| — |
+| 2026-04-17 | 承認 | Curl License（legacy）| 理事会が legacy 承認を採決。 |
+| 2026-04-17 | 委員会勧告 | FARCL-1.0 | 配布上の問題を直して 2 か月のコメント期間を再開するよう勧告。同日の承認動議は Curl が対象。[議事録](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L61) |
 | 2026-05-22 | 否決 | Free Archive License 1.0 / Open Source Copyleft License 1.0 / Dolby ATMOS/Vision FOSS 1.0 / **Modified 0BSD Standard License (Maintenance Required)** | — |
 | 2026-06-29 | 承認 | CNRI-Python-GPL-Compatible（Legacy・supersede）/ Python-2.x | — |
 | 2026-06-29 | 否決 | **キリル文字表記の露語ライセンス**（名称の逐語は `rounds/` の議事録にある ——**分析側にキリル文字を書き写さない**: Check 450 が日本語文への別スクリプト混入を BLOCKING で止めており、**逐語は無改変保存の側に置き、分析側は記述で指す**のが本ドシエの分け方である）| *ISC の翻訳であり、ISC は既に承認済み* |
