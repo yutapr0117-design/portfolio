@@ -19,7 +19,10 @@ import subprocess
 from pathlib import Path
 
 _BOOK = r"ACD-1\.\d+-CHANGELIST(?:-\d+)?\.md"
-_PAIR = re.compile(rf"({_BOOK})[^\n]{{0,60}}?議題 ?(\d+)(?!\d)|議題 ?(\d+)(?!\d)[^\n]{{0,40}}?({_BOOK})")
+_PAIR = re.compile(rf"({_BOOK})([^\n]{{0,60}}?)議題 ?(\d+)(?!\d)|議題 ?(\d+)(?!\d)[^\n]{{0,40}}?({_BOOK})")
+# 冊の名の直後に節の名が来る名指し (「CHANGELIST.md 方針 4 の (c)・議題 20」「CHANGELIST-2.md の『議題 58 の付表』」) は、議題の行でなく
+#   その節を指す。議題の名指しと読まない (2026-12-03・統合の指摘: 方針 4 は元の冊の「## 方針」の節に在り、誤って直しかけた)
+_SECTION_WORDS = ("方針", "付表", "「", "『", "§", "節")
 _SKIP = ("docs/session-records/",)
 
 
@@ -41,11 +44,15 @@ def pairs(text: str) -> list[tuple[int, str, str]]:
     [(2, 'ACD-1.5-CHANGELIST.md', '20')]
     >>> pairs("議題 56 から） | [`ACD-1.5-CHANGELIST-2.md`]")
     [(1, 'ACD-1.5-CHANGELIST-2.md', '56')]
+    >>> pairs("`ACD-1.5-CHANGELIST.md` 方針 4 の (c)・議題 20（議題 20 の行は `ACD-1.5-CHANGELIST-3.md`）")
+    [(1, 'ACD-1.5-CHANGELIST-3.md', '20')]
     """
     out = []
     for i, line in enumerate(text.split("\n"), 1):
         for m in _PAIR.finditer(line):
-            out.append((i, m.group(1) or m.group(4), m.group(2) or m.group(3)))
+            if m.group(1) and any(w in m.group(2) for w in _SECTION_WORDS):
+                continue
+            out.append((i, m.group(1) or m.group(5), m.group(3) or m.group(4)))
     return out
 
 
