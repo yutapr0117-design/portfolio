@@ -456,7 +456,7 @@ ACD は確定した版の本文をバイトで動かさず（`FROZEN.md`・Check
 | *"So I agree with Carlo this one really needs a legal review"* | Smith 氏 2024-12（`license-review`・別の新しいライセンス） | 要る（その提出に） |
 | *"Perhaps resubmitting after a legal review would be a good idea."* | Piana 氏 2025-10（Orivex） | 勧める |
 | *"You should also not assume that OSI or this mailing list is your legal review."* | Bruce Perens 氏 2024-10-01（`license-discuss`。**理事ではない**: 2024-09-20 の議事録（https://opensource.org/meeting-minutes/2024-09-20）の理事の一覧と欠席の欄に名は無い（委員会の役はこの議事録では分からない。2026-12-03 に採掘が議事録で確かめた）） | 審査を法的レビューの代わりにするな |
-| *"Note that I am not an attorney, and my feedback is as a developer member of License Review, and constitutes neither approval nor a requirement that you follow it."* | Josh Berkus 氏 2024-10（Berkeley Artistic。2025〜2026 年の通の署名は理事。2024-10 は 2024-10-27 の議事録（https://opensource.org/meeting-minutes/2024-10-27）の出席の理事の一覧に名が無いが、欠席の欄は一覧で読めていないので、理事でなかったとまでは言えない） | 審査者の側にも法律家でない人がいる |
+| *"Note that I am not an attorney, and my feedback is as a developer member of License Review, and constitutes neither approval nor a requirement that you follow it."* | Josh Berkus 氏 2024-10（Berkeley Artistic。2025〜2026 年の通の署名は理事。2024-10 も**理事**: 2024-10-27 の議事録（https://opensource.org/meeting-minutes/2024-10-27）の欠席（Regrets）の欄に名が在る —— 理事として欠席。委員長の任期は 2025-03 から（在任の表）。2026-12-03 に採掘が個別の頁で確かめた） | 審査者の側にも法律家でない人がいる |
 
 **読み。** 2024〜2026 年の記録で、法律家の関与は (1) 手順ページの項目として毎回書くことを求められ、(2) 起草に問題の見えた提出に「示せ」「勧める」「要る」として個別に向けられた。今の委員長（Smith 氏）はその両方を書いている。規則として「法律家のレビューが無ければ審査しない」と書いた文は見つからなかった。ただし、法的レビューについて**述べること**は提出の要件だと読む決める側の文は在る（McCoy Smith 氏 2024-01-29 *"which is a requirement of submission"*・B1 の英語の行）—— 要件なのは「述べる」ことで、「受けている」ことではない。Chestek 氏が 2024-12-18 に委員長として書いた *"not a blocker"*（B1）と並ぶ。
 
