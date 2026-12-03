@@ -157,7 +157,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **反映**: against #152（203 条の終了権をリストの上で法律家が述べていた）/ against #321（契約法にも服するように書け）。
 
-## 1.309 OSI に出すのと同時に FSF にも送った、終了の条項は使う人の拒否で外された（"Termination for Patent Action"・2003-09）（2026-11-15）
+## 1.309 OSI への提出時に FSF に写しを送り、AFL 2.0 では広い相互防衛条項を外した（"Termination for Patent Action"・2003-09）（2026-11-15）
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
@@ -165,7 +165,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | *"Actually, the new AFL version 2.0 (...) doesn't contain that mutual defense clause because some key folks really hated it and refused to use any license that contained it."* | Rosen 氏 2003-09-27（URL は省いた） | **有利な面（#46 の逆側）。** 広い特許の報復の条項は、使う人が拒んだので外された。ACD は報復の条項を持たない（§8.2） |
 | *"The theory behind this clause is that you need to consider carefully before you sue an open source licensor for patent infringement."* | Rosen 氏 2003-09-28 | **不利な面（#46）。** 残した狭い終了の条項の理由。ACD はこの抑止も持たない |
 
-**読み。** 起草者が OSI と FSF の両方に並べて出すことは、2003 年にも行われていた。報復の条項の範囲は、採用者の拒否で狭められた。
+**読み。** Rosen 氏が OSI 理事会に承認を申請した時点で、FSF にも AFL の写しを送った。FSF に正式な審査や一覧への掲載を申請したかどうかは、この発言からは分からない。報復の条項の範囲は、採用者の拒否で狭められた。
 
 **逆側。** Rosen 氏は広い条項を外して狭い条項を残した。条項を持たないことを支持したのではない。FSF に写しを送ったことは、FSF が何を答えたかを示さない。
 
