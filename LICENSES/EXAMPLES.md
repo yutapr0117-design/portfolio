@@ -416,6 +416,12 @@ A distributor hosts files in one country for users in several others and asserts
 
 [ACD-1.0 §15.7](ACD-1.0.txt#L543) · [ACD-1.4 §15.3](ACD-1.4.txt#L616).
 
+### Following a translation checklist after a version change
+
+A distributor’s checklist points translators to §16.5 for the conditions on using the ACD name. That locator works for the public-discussion text. In the candidate, the translation proviso appears in §16.4 and §16.5 identifies the Steward. Update the locator and check the two visible statements in the distributed rendering: it identifies itself as a translation and says that English prevails. These checks concern distribution of the translation.
+
+[ACD-1.0 §16.5](ACD-1.0.txt#L582) · [ACD-1.4 §16.4](ACD-1.4.txt#L669).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
