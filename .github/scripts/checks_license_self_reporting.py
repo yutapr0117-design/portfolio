@@ -806,17 +806,16 @@ def run(ctx):
         #   **⚠ 初版は inert だった** —— `_req463` は list なのに正規表現が tuple (`(...)`) を
         #   探しており、**一度も一致せず、静かに素通りしていた**（非 vacuity 検証で判明）。
         #   **導出元が見つからないこと自体を error にする**ことで、同じ形の沈黙を封じる。
-        _src463 = ROOT / ".github/scripts/checks_license_submission.py"
+        # 2026-12-03: 要求の表は _lib_submission_materials.REQUIREMENTS_463 へ分けた。ソースを正規表現で読まず import で数える
+        #   (正規表現の形が実装とずれて黙った初版の inert と同じ穴を、そもそも作らない)
         _n463s = 0
-        if _src463.exists():
-            _m463s = re.search(r"_req463\s*=\s*\[(.*?)\n\s*\]", _src463.read_text(encoding="utf-8"), re.S)
-            if not _m463s:
-                _bad460.append("(s) Check 463 の要求項目リスト `_req463` を実装から取り出せない "
-                               "(導出できないなら照合は沈黙する —— 形が変わったら本 face を直すこと)")
-            else:
-                _n463s = len(re.findall(r"(?m)^\s*\(\"", _m463s.group(1)))
-                if not _n463s:
-                    _bad460.append("(s) `_req463` から項目を 1 件も数えられない (抽出の形が合っていない)")
+        try:
+            from _lib_submission_materials import REQUIREMENTS_463 as _req463s
+            _n463s = len(_req463s)
+        except ImportError as _e463s:
+            _bad460.append(f"(s) Check 463 の要求項目の表を読めない (導出できないなら照合は沈黙する): {_e463s}")
+        if not _n463s and not any(_b.startswith("(s) Check 463 の要求項目の表を読めない") for _b in _bad460):
+            _bad460.append("(s) Check 463 の要求項目の表から項目を 1 件も数えられない")
         # docs/architecture/ と mirror も読み、英語の "N items" も数える (2026-11-12・監査 #136): face (r) は 09-27 に
         #   docs/architecture/ へ広げたが (s) は LICENSES/ だけで、file-size-budget.md の「10 項目」(実装 16) が残っていた。
         #   その時点の記録である against.md は (w) と同じく対象外
