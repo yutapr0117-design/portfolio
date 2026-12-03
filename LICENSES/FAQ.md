@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定版・答えはこの本文に当てる) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
 
@@ -396,6 +396,8 @@ Dedicator は権利を持つ限りの者なので、日本・米国の職務著�
 権限を確認する必要がある。**（2026-11-30、本文の撤回不能と、適用自体の成否を分けて訂正。）
 
 *前の版*: 1.0〜1.2 の Dedicator の定義は *"Covered Rights in it"* だけで、人格権と特許の請求項だけを持つ人を数えなかった（1.3 から・errata E35）。
+
+**英国の同一性保持権（s.80）は、会社ではなく自然人の著作者本人が主張する権利であることが、2026年の最新判決でも確認された。** Aldaba Limited v The Mayor and Burgesses of the London Borough of Southwark [2026] EWHC 2920 (IPEC)（The National Archives の公式本文を 2026-12-03 に paras 1–31 の範囲で直接読んだ）で、裁判所は para 20 で「著作権の所有者であること自体では s.80 の請求資格は生じず、請求は著作者がしなければならない」とし、Confetti Records Ltd v Warner Music UK Ltd [2003] EWHC 1274 (Ch) [152]（"The assignment of his copyright … does not affect his authorship. The first and second claimants are not entitled to complain of prejudice to their honour or reputation."）と Copinger & Skone James on Copyright (19th ed) §10-09（著作者は自然人でなければならない）を引いた。会社である原告は著作者ではなく、個々の著作者も特定・参加されていなかったため、原告適格が否定された（paras 21–22）。また名誉・評判への prejudice は証拠で示す必要があり、著作者本人の不満だけでは足りない（paras 23・27）。disclaimer 頁の挿入は "treatment" ではあるが（para 30）、歪曲・切除とは認められなかった（para 31）。**射程の留保**: 同判決の争点一覧（para 15）に s.87 の consent は無く、読んだ範囲で同意の射程は判断されていない。「§2.6 型の包括同意が英国で有効と判示された」とは書けない。判決本文: https://caselaw.nationalarchives.gov.uk/ewhc/ipec/2026/2920 。A20 の結論（会社が適用しても社員の人格権は残る）への含意は従来どおりで、請求する側も自然人の社員本人に限られる、という点が最新判決で裏付けられた。
 
 ### A21. FRAND 宣言している特許を持っている場合、§8 と衝突しないか
 
