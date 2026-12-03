@@ -176,7 +176,9 @@ ACD-1.4: [§2.2](ACD-1.4.txt#L143) · [§16.2](ACD-1.4.txt#L648) · [§13.3](ACD
 
 Two authors each apply ACD to a shared manual. One controls the rights in her diagrams; the other later discovers that his employer owns his chapter. Section 1.4 treats the two acts separately. Trace each asserted right to its holder and record who applied ACD for that holder. Failure of one act does not itself undo the other. Reuse of the complete manual still depends on rights in both components.
 
-ACD-1.4: [§1.4](ACD-1.4.txt#L84) · [§2.7](ACD-1.4.txt#L184).
+If the employer challenges reuse of the chapter, the recipient may ask the contributor to defend the claim. Section 13.2 disclaims a warranty of title or non-infringement, and §13.3 imposes no duty to defend. A separate undertaking by the contributor would need its own evidence; the other author’s act concerning the diagrams supplies none.
+
+ACD-1.4: [§1.4](ACD-1.4.txt#L84) · [§2.7](ACD-1.4.txt#L184) · [§13.2](ACD-1.4.txt#L574) · [§13.3](ACD-1.4.txt#L579).
 
 ### A recipient invests before a withdrawal demand
 
