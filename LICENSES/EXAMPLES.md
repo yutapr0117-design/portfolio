@@ -326,6 +326,12 @@ A release combines a measurement and an illustration. Assume no exclusive right 
 
 Compare the public-discussion and candidate texts: [1.0 §9.2](ACD-1.0.txt#L369) · [1.4 §9.2](ACD-1.4.txt#L451).
 
+### A distributor dedicates only its own plug-in
+
+A company distributes an upstream ACD application and applies ACD to its own plug-in. The public-discussion no-conditions clause speaks of You in respect of the Work. The candidate expressly qualifies that statement for a person acting as a Dedicator. Assess a purported undertaking against the company’s role for the specific component: receiving the application and making a dedication for the plug-in are two different acts.
+
+[ACD-1.0 §10.1](ACD-1.0.txt#L390) · [ACD-1.4 §10.1](ACD-1.4.txt#L471).
+
 ### Tracing a purported termination to its source
 
 A distributor invokes a separate agreement and says ACD permissions have ended. The public-discussion text opens with an unqualified statement about termination. The candidate adds an instrument-specific limit in its first sentence and confines its description of termination provisions to the Work. Ask which instrument and which permission the distributor means before assessing the demand.
