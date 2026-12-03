@@ -272,6 +272,12 @@ A manufacturer receives a demand under a claim within §8.1. No court has held t
 
 [ACD-1.0 §8.6](ACD-1.0.txt#L352) · [ACD-1.4 §8.6](ACD-1.4.txt#L435).
 
+### A Dedicator supplies a locked copy
+
+A Dedicator distributes a copy on locked media. The public-discussion text expressly promises in §5.2(a) that the Dedicator will not apply a restrictive technological measure. The candidate removes that verb from paragraph (a) and separately authorises circumvention, to the extent the law permits, for a permitted use of a copy protected by or on behalf of the Dedicator. Identify who applied the lock and what use the recipient proposes before invoking that authorisation.
+
+[ACD-1.0 §5.2](ACD-1.0.txt#L238) · [ACD-1.4 §5.2](ACD-1.4.txt#L280).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
