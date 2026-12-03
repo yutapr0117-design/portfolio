@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "requirements.actOfAcceptance",
+  "observedValue": false,
+  "descriptorClause": "2.3",
+  "relatedClause": "16.2",
+  "scenario": "An archive operator receives a copy from a mirror without signing anything.",
+  "supportedReading": "Exercising the permission needs no act of assent.",
+  "unsupportedInference": "Lack of a signature proves that the upstream rightsholder applied ACD to every file."
+}
