@@ -122,6 +122,17 @@
       "scenario": "A maintainer wants to apply ACD to a package containing another author's module.",
       "supportedReading": "Anyone may use the instrument for material in which they hold or may hold rights.",
       "unsupportedInference": "Selecting ACD in the package metadata licenses the other author's rights."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "permissions.commercialUse",
+      "observedValue": true,
+      "descriptorClause": "4.1",
+      "relatedClause": "11.4",
+      "scenario": "A business sells a product containing a recording of an identifiable speaker.",
+      "supportedReading": "The Covered Rights licence permits commercial purposes.",
+      "unsupportedInference": "The commercial-use flag establishes the speaker's consent to an advertising campaign."
     }
   ]
 }
