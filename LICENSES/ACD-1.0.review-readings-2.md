@@ -534,7 +534,7 @@ census の候補の外の未読の会話の 1 本（"License-review Digest, Vol 
 | *"Unlike other current open source licenses, the Autonomous Agent License will require software that implements a compatible API or publicly performs the API to also be open source."* | Holo の告知の文（Bruce Perens 氏 2019-01-31 の通に「this part:」として貼られたもの。引用符も `>` も無いので、通の差出人の文と取り違えやすい） | **名の記録（B6・`against.md` #161）。** 「Autonomous」を名に持つライセンスが、ACD より前に審査の場に出ていた。名は提出者の側が付けたもの |
 | *"So, unfortunately I really have to recommend in the strongest way that a license incorporating that term not be approved."* | Bruce Perens 氏 2019-01-31 | **批判の向き。** 条項（API の実装への条件）に向けたもので、名には向いていない |
 
-**読み。** ACD の名の「Autonomous」は、審査の場で初めての語ではない。先行のライセンスは、名ではなく条項で批判され、名を変えて（Cryptographic Autonomy License）承認された。
+**読み。** 「Autonomous Agent License」は正式提出前の告知が用いた名で、Perens 氏はその告知を引用して条項を批判した。後に承認された名称は Cryptographic Autonomy License である。この経緯は「Autonomous」を含む名称への承認や、ACD との混同がないことの先例にはならない。
 
 **逆側。** 名が変わった理由はこの会話の範囲では分からない。名の変更が審査の指摘によるものなら、#161 の Kuhn 氏の「名がその主題に唯一ふさわしいライセンスに見せる」の線と重なりうる。ACD の名が先行の名と混同されうるかも確かめていない。
 
