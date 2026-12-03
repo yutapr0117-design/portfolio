@@ -296,6 +296,12 @@ A recipient first learns which dedication the upstream author applied after find
 
 [ACD-1.0 §2.3](ACD-1.0.txt#L116) · [ACD-1.4 §2.3](ACD-1.4.txt#L149).
 
+### Adopting the instrument for a mixed collection
+
+An editor wants to apply ACD to a collection containing her own annotations and a supplier’s photographs. The public-discussion adoption clause says anyone may apply it to any work and refers to permission from its authors. The candidate specifies material in which adopters hold or may hold rights of their own and explicitly identifies the authors of the Dedication. Permission to use the instrument therefore answers a different question from the editor’s authority over the photographs.
+
+[ACD-1.0 §16.3](ACD-1.0.txt#L570) · [ACD-1.4 §16.3](ACD-1.4.txt#L663).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
