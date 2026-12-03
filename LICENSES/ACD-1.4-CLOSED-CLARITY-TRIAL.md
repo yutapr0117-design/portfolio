@@ -1,13 +1,13 @@
 ---
 file: LICENSES/ACD-1.4-CLOSED-CLARITY-TRIAL.md
 audience: ai, human (提出者), 監査人
-last-updated: 2026-12-02
+last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md (規則) / LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md / LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
 ---
 
 # ACD-1.4 —— 明瞭性の試作の閉じた節（SECOND と THIRD から移した）
 
-**この冊は 2026-12-02 に、`ACD-1.4-SECOND-CLARITY-TRIAL.md`（999 行）と `ACD-1.4-THIRD-CLARITY-TRIAL.md`（993 行）が 1,000 行の BLOCKING（Check 365）に近づいたので、両方から節を無改変で移したもの。** 移したのは、外の冊が `SECOND §N.M` / `THIRD §N.M` の形で名指していない節だけで（Check 471 (d) の参照を付け替えずに済むように）、節の番号は元の冊のまま。元の冊の同じ位置には指し先の 1 行を置いた。規則は 1 冊目（`ACD-1.4-CLARITY-TRIAL.md`）の冒頭に従う。どれも 1.4 の確定（2026-11-23）の前の試作の記録で、閉じている。**THIRD §17 の節は、`list_open_items.py` が THIRD だけを読んで反例の答えを探すので、移していない。**
+**この冊は 2026-12-02 に、`ACD-1.4-SECOND-CLARITY-TRIAL.md`（999 行）と `ACD-1.4-THIRD-CLARITY-TRIAL.md`（993 行）が 1,000 行の BLOCKING（Check 365）に近づいたので、両方から節を無改変で移したもの。** 移したのは、外の冊が `SECOND §N.M` / `THIRD §N.M` の形で名指していない節だけで（Check 471 (d) の参照を付け替えずに済むように）、節の番号は元の冊のまま。元の冊の同じ位置には指し先の 1 行を置いた。規則は 1 冊目（`ACD-1.4-CLARITY-TRIAL.md`）の冒頭に従う。どれも 1.4 の確定（2026-11-23）の前の試作の記録で、閉じている。**THIRD §17 の節は、`list_open_items.py` が THIRD だけを読んで反例の答えを探すので、移していない。** **2026-12-03 に、THIRD が byte の advisory（Check 495・330,000）を越えたので、外の冊から名指されていた §15.22・§15.24・§15.25・§15.28 も無改変で移し、名指す 6 か所（jurisdictions・1.4 逐条の 2 冊目・THIRD §18 の 2 行）をこの冊の名へ付け替えた。** 移した節の中の「§16.N」「§18.N」の節番号（試作の記録の節）は THIRD の節を指す。
 
 ---
 
@@ -118,6 +118,54 @@ portfolio-9b が §15.11〜§15.14 の型を道具にした（`scan_draft_terms.
 
 **⚠ 逆側**: 道具は語の形を拾うので、T74 の欠陥（*binds* が範囲まで借りる）のような**動詞が運ぶ借り方**を、(c) の「借りる種類」の推定が正しく分けられるかは、T74 の形に当てて確かめていない —— 9b へ、T74 の文（*"bind those whom Section 2.8 binds"*）を入れたとき (c) が「範囲」か「拘束の相手」を出すかを確かめてほしいと頼んだ。
 
+### 15.22 T82 —— §14.1 の全部免責に、外せない責任の除外を先に置く（+29 語・2026-11-16）
+
+**種（portfolio-2f・§1.258）**: Chestek 氏 2023-02-18（個人として）*"My understanding is that the clause isn't effective in the same way in some countries and would instead be ignored altogether, leading to liability for everything, not just the unwaivable claims."* —— §14.1 の *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW"* はこの型で、縮減を認めない法域では §14 全体が落ちる読みが立つ。`jurisdictions.md` は縮減を §15.4（1.0 の番号）と §3 にだけ当て、§14 には当てていなかった。
+
+**先例（アーカイブ）**: EUPL の起草者 Schmitz 氏 2010-10-07（`license-review` "For Approval: The netX Public Lisense"）*"In European countries, and especially in Germany, courts have invalidated general exclusions, and even exclusions "to the extend allowed by the law" are considered as unfair regarding contract & protection of consumers law. This is the reason why the OSI-approved European Union Public License … does not exclude liability in case of wilful misconduct … and in case of damages to natural persons"*。EUPL-1.2 §8 *"Except in the cases of wilful misconduct or damages directly caused to natural persons"*。
+
+Before: *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, THE DEDICATOR IS NOT LIABLE …"* / After: *"EXCEPT FOR LIABILITY FOR WILFUL MISCONDUCT OR GROSS NEGLIGENCE, OR FOR DEATH OR PERSONAL INJURY, WHICH NOTHING IN SECTION 14 LIMITS, AND TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, THE DEDICATOR IS NOT LIABLE …"*
+
+**語の選び方**: 30 の予告への答え —— ドイツ BGB 309 条 7 号は a（生命・身体・健康の侵害は単なる過失でも）と b（その他の損害の重過失）を約款で外せない（30 が条文を取得）。初めの案（故意と死亡・身体の傷害）は b を覆わず、約款と読まれれば §14.1 は縮減されずに全体が落ちる。重過失を入れた。贈与と読まれれば 521 条で贈与者はもともと故意と重過失にしか責任を負わないので、失うものは無い。EUPL の *"damages directly caused to natural persons"* は個人へのあらゆる直接損害と読めるので、英国 UCTA s.2(1) の語（死亡・身体の傷害）に絞った。
+
+**⚠ 逆側**: (1) +22 語（B3）。(2) 全部免責の承認済みのライセンス（MIT・BSD）より免責が狭く見え、採用者が「責任が残る」と受け取りうる —— ただし残るのは、どの法域でも外せないか外しにくい責任だけで、Apache-2.0 §8 も *"(such as deliberate and grossly negligent acts)"* を名指す。(3) §14.2（法が許す最大の範囲に限る）は残し、ほかの外せない責任（消費者法など）を受ける。(4) §13（無保証）は変えなかった。ただし、贈与なら 524 条で悪意の隠蔽だけという当時の理由は、保存済みの 1 項の片を条全体へ広げていた。**2026-12-01 の補正（AI（ChatGPT）による[公式 BGB 524 条](https://www.gesetze-im-internet.de/bgb/__524.html)全項の照合）**: 1 項は物の欠陥を詐欺的に隠した場合の損害賠償を定めるが、2 項には別の経路がある。贈与者がこれから取得する種類だけで定めた物の給付を約束し、給付した物に欠陥があり、取得時にその欠陥を知り又は重過失で知らなかった場合、受贈者は欠陥のない物の代替給付を求められる。2 項は詐欺的隠蔽があれば、その代替給付に代えて不履行の損害賠償を求める道も定める。したがって、贈与の欠陥責任が隠蔽の場合にしか生じないとは、この条からは言えない。ACD の付与が贈与か、2 項の種類物・将来取得の約束等に当たるか、§13 の効力がどうなるかは、この条文照合では確定しない（保存片は `rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt` の 524 条 1 項のまま）。(5) 日本の消費者契約法 8 条（故意・重過失の全部免責は無効）にも当たる形になる（`jurisdictions.md` の行）。
+
+**反例の担当へ（30・50）** **反例の結果**: 30 —— **(c) は立つ**: §14.2 *"Where applicable law does not permit the exclusion or limitation of a liability, that liability is limited to the greatest extent that law permits"* は、§14.1 が除外から外した責任（まさに法が除外も制限も許さない責任）を「法の許す最大限まで制限する」と読め、309 条 7 号は *"ein Ausschluss oder eine Begrenzung der Haftung"*（除外も制限も）を禁じるので、§14.2 の側から同じ問題が戻る。30 の案 *"WHICH NOTHING IN SECTION 14 LIMITS,"*（+6）を除外の句に足した —— 除外の句の中で完結し、§14.2 は「その他の責任」の縮減の文として残る。(b) 立たない（AND で並ぶ 2 つの句で、除外は「法の許す限り」の下に入らない。足した句が除外の独立をさらに明示する）。(a) 低い（Apache-2.0 §8 が先例・輪郭の争いは除外された責任の側にだけ生じる。逆側: 州で gross negligence と recklessness の境が違う）。**9b —— 除外が無条件**: 法がその責任の除外を許す法域でも Dedicator に責任を残し、承認済みの先例（Apache-2.0 §8 *"unless required by applicable law (such as deliberate and grossly negligent acts)"*、MPL-2.0 §7 *"to the extent applicable law prohibits such limitation"*）はどれも法に条件を掛けている。採用者（B2）にとって MIT より重い責任が残るのは害なので、除外を *"THAT APPLICABLE LAW DOES NOT PERMIT TO BE EXCLUDED"* に条件づけた（+7）。範疇（故意・重過失・死亡・身体の傷害）は名指したままなので、ドイツの裁判所から見て除外の範囲は読める（Schmitz 氏の言う「法の許す限り」だけの全部免責とは違う）。**逆側**: 条件は「どの責任が外せないか」を法に委ねるので、透明性の要件（50 の (2)）の問いは残る —— EUPL の無条件の形の方がドイツでは堅い。採用者の負う責任（米国）とドイツでの堅さの取引で、前者を取った。綴り: *wilful* は草案の英国綴り（licence・authorise など）と揃う（9b）。**30 の 2 巡目（条件づけた形）**: 採ってよい。(a) 約款と読まれる場合、309 条 7 号が禁じる範疇（a: 生命・身体・健康は軽過失でも、b: その他の損害は重過失）は名指した 4 つと重なり、条件が満たされて除外が働き、残りの全部免責は 7 号に当たらない範囲で立つ。**免責の説明の訂正（2026-12-01・AI（ChatGPT）の公式原文照合）**: [BGB 276 条 3 項](https://www.gesetze-im-internet.de/bgb/__276.html)の事前免除禁止は債務者自身の故意について読む。[278 条](https://www.gesetze-im-internet.de/bgb/__278.html)は法定代理人・債務の履行に用いる者の帰責を定め、第 2 文で 276 条 3 項を適用しないとするので、第三者の故意について同じ結論を一律に置けない。他方、[309 条 7 号](https://www.gesetze-im-internet.de/bgb/__309.html)が適用される約款では、代理人・履行補助者の故意による義務違反の損害も対象に含まれる。贈与者の責任が「故意だけ」になるという当時の説明は採らず、行為者と各規制の適用要件を別に確かめる。278 条から法人の機関の帰属や ACD の免責の有効性を結論したものではない。残る危険は 307 条 1 項 2 文の透明性の要件 —— 範疇を名指すので裸の *soweit gesetzlich zulässig* よりは透明と読むが確かではない（問い 9・30）。(b) 上限を許す責任の上限の放棄は、狭い 4 つの範疇で、無償の Dedicator が失うものは小さい。日本の消費者契約法 8 条 1 項 2 号とも整合する。 **9b の追加の問い（merge の後）**: §14.2 *"Where applicable law does not permit the exclusion or limitation of a liability, that liability is limited to the greatest extent that law permits"* は、文の上では §14.1 が除いた責任も拾い、法が除外は禁じても上限は許す責任について、§14.1 と逆を言う、と読めるか。**1c の判断（変えない）**: §14.1 の句 *"WHICH NOTHING IN SECTION 14 LIMITS"* は §14 全体を名指すので §14.2 を含む —— 特別の規定が一般の規定に勝つという解釈に頼らず、語で §14.2 を外している。§14.2 に *"Subject to Section 14.1's exception"* を足す形（+5）は同じことを 2 度言う。50 —— 30 の (c) に同意。透明性の要件で §14.2 そのものが効力を失う読みは本文で閉じられないので、法律家への問い 9 (c) に「約款と読まれた場合」を足す（50）。残る点（試作にしない）: ドイツの 307 条の判例（本質的な義務の違反の責任は軽過失でも外せない）—— 無償の一方的な付与に本質的な義務が在るかは法律家への問い 9。登録した問い: (a) *GROSS NEGLIGENCE* の語が、コモン・ローの法域で輪郭の争いを生むか（米国の州で gross negligence の定義が違う）、(b) 除外と *"TO THE FULLEST EXTENT"* の順で、除外が「法が許す限り」の下に入ると読まれないか、(c) §14.2 と重なる部分の整理。
+
+### 15.24 T83 —— §14 が Dedicator 自身の約束の違反を免責しないと明示する（+27 語・2026-11-16）
+
+**依頼**: オーナー 2026-11-16「ACD-1.4-DRAFT.txt の法的解釈の不確実性を『５人』で減らし続けてください」。分担は 9b の案（9b が解釈の割れる型の一覧を道具で出し、1c が試作、30 が反例、50 が問いへ移す、2f が先例）に、30 の 3 分類（(A) 本文の曖昧さは語で、(B) 法の不確かさは一次の法源か「どちらの読みでも同じ結果」の形で、(C) 法律家にしか決められないものは問いを狭めて）を重ねる。1c は、法律家への問いのうち**起草で答えが決まる部分**から始める。
+
+**種（`QUESTIONS-FOR-COUNSEL.md` 問 9 (a)）**: §14.1 *"… LOSS OR DAMAGE ARISING OUT OF THIS DEDICATION OR THE USE OF THE WORK"* は、文字どおりには Dedicator 自身の約束（§5・§8.6・§12.2）の違反まで免責する。約束を破って受け手を訴えた Dedicator に、受け手の防御の費用を負わせられないと読める。問いの記録は「答えがあれば、§14.1 を使用の免責に絞るか、約束を制限しないと言うかが変わる」と書く —— 法が決めるのでなく、起草の選択で決まる。
+
+After（§14.2 の末）: *"Section 14 does not limit the Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in Section 5, 8.6, or 12.2."*
+
+**語の選び方**: GPL-3.0 §16 の形（*"arising out of the use or inability to use the program"*）に絞る案は、約束に反した訴えも「Work の使用から生じた」と読めるので、不確実性が残る。明示する方を採った。§14.1 の大文字の文には置かず §14.2 に置いたのは、§14.1 の除外（T82）と並べると 1 文が長くなりすぎるため。
+
+**どの問いが消えるか**: 問 9 (a) は消える（本文が答える）。問 9 (b)（誰が守られるか）と、T82 の後の透明性の問いは残る。
+
+**⚠ 逆側**: (1) Dedicator は自分の約束の違反について責任を負う。例えば自動の削除要請や、Work についての利用規約の強制（§5.2(b)）が約束に反すれば、損害の責任が生じうる —— ただし約束は Dedicator 自身の行為で、避けられる。(2) 採用者の顧問は、全部免責の承認済みのライセンス（約束を持たない MIT など）より責任が広いと受け取りうる。(3) +20 語（B3）。(4) §12.2 の同意（T67）は約束ではないので、この文に入らない —— 同意を「撤回」して訴えることは §2.2 と §12.2 の約束が受ける。
+
+**反例の担当へ（30・50）** **反例の結果**: 50 —— (a) 故意・重過失の除外と重なる部分はどちらも「制限しない」で食い違わない。(b) §5.3 の受益者への責任も「Dedicator の責任」に入り、§5.3 の目的に合う。(c) 免責しないことは責任を作らないので §2.5 の性質を変えない。**当たった点**: §5.2(b)（利用規約・アクセス条件で義務を課さない）は、Dedicator が配布に使うホスティングの規約やダウンロードのログインで気づかずに破りうるので、その損害を一切制限しないと採用者の負担が MIT より重く読める（B2）。**→ *asserting a claim* に絞った（+3）**: 主張の形の約束（§5.1・§5.2(a)(c)(d)・§8.6・§12.2）は入り、§5.2(b) だけが外れる。§5.2(b) の違反は、§5.3 の受益者が抗弁として頼れば足りる。30 —— (a) 約束が契約として成立すれば BGB 280 条・民法 415 条の損害賠償が立ち、成立しない場面では文は空になるが約束は抗弁として働くので害は無い。(b) *asserting* は §5.1・§8.6 の約束と同じ動詞で、警告状や DMCA の notice も含むと読む（米国で訴答の語として狭く読まれても、約束と一緒に動くのでずれない）。**(c) は立った**: §12.2 は *exercise* の約束で、フランスの撤回権・修正権（CPI L121-4）のように請求を立てない行使は *asserting a claim* に当たらない → *"or exercising a right"* を足した（+4）。条件 *"in breach of a covenant"* が範囲を約束に縛るので、§5・§8.6 の側で余分になる害は無い。登録した問い: (a) 約束の違反の責任が、§14.1 の除外（故意・重過失）と重なるときの順序、(b) §5.3 の受益者（後の受け手）にもこの文が及ぶか（*"the Dedicator's liability"* に宛先が無いので、受益者に対する責任も含むと読む）、(c) 約束の違反を「免責しない」ことが、約束を契約と読ませる向きに働き、契約でない約束としての性質（§2.5 の禁反言）と食い違うか。
+
+### 15.25 T84〜T88 —— 法の効力の言い切りと、2 通りに読める指し方を、語で 1 つに定める（+6 語・2026-11-16）
+
+§18 の ②（語を変えれば法域に依らなくできる）と、portfolio-9b の `scan_draft_ambiguity.py` が出した語の揺れから、同じ型の 5 つを 1 つの PR にした（反例を一度に当てられるように）。
+
+| 試作 | 条 | Before → After | 消える／狭まる不確実性 | 語 |
+| :-- | :-- | :-- | :-- | --: |
+| T84 | §2.6 第 4 文 | *"No separate instrument, assignment, or agreement is needed …"* → *"This Dedication requires no separate instrument, assignment, or agreement …"* | 書面と権利ごとの明示を求める法域（CPI L131-2・L131-3）で旧文が偽になる読み（§18.1）。法が書面を求めるかは言わなくなる | 0 |
+| T85 | §8.2 | *"not terminable by the Dedicator on any ground"* → *"… under this Dedication on any ground"* | 贈与と読まれたときの法定の撤回（BGB 530 条・533 条、民法典 953 条・955 条）で旧文が偽になる読み（§18.3・portfolio-50）。T81 と同じ型 | +3 |
+| T86 | §8.6 | *"it operates in every jurisdiction"* → *"it is given for every jurisdiction"* | 対価の無い約束が効かない法域で、効力の言い切りが偽になる読み（§18.3・50）。文の役は範囲 | +1 |
+| T87 | §2.6・§5.3・§6.2・§6.3・§8.4（2 か所）・§11.3・§11.4・§12.2 | *"this Section"* → *"Section 8.4"* など条番号 | 小項の中の *this Section* が節全体（*"Section 8"* の書き方）とも読める揺れ。§8.4 の *"deliberately absent from this Section"* は §8 と読むと §8.1 に但し書きが在るので偽になる（9b の (h)）| 0 |
+| T88 | §14.2・§2.5 | 例外の列 *"Section 5, 8.6, or 12.2"* → *"Section 2.5, 5, 8.6, or 12.2"*、§2.5 *"will not assert"* → *"covenants not to assert"*（30 の (d)）| §2.5 の Dedicator の約束（撤回や無効を主張しない）が T83 の列から漏れ、その違反の責任を §14.1 がまだ外す読み（9b の (k)）| +2 |
+
+**機械層**: 468u の §8.2 の目印（B10 の立証 `gap-measurements.md` §1.133 が依拠する句）と、§8.2・§8.4 の mutation の anchor を新しい語へ移した。errata E42 の引用は *as adopted on* の形にした。
+
+**⚠ 逆側**: (1) T84・T85・T86 は、法が書面を求めない・撤回を許さない・約束を効かせる法域では、旧い文の方が受け手に強く告げていた —— 新しい文は文書の言明に留まり、法の効果は法に任せる。(2) T85 の *under this Dedication* は、法定の終了の事由が在ることを本文が自分で示す。(3) T87 で条の中で自分を番号で呼ぶのは読みにくい（§16.4 は T62 から同じ書き方）。
+
+**反例の担当へ（30・50）** **反例の結果**: 50 —— 反例なし（§14.2 の列は §5.2(b) の「課す」だけの違反を外し、その規約で訴えたときは入る）。取り残しとして §2.9 の *"suspended by, or revived by … any act of a trustee"*（InsO 134 条の否認に負けうる）を次の束へ。30 —— (a)(b)(c) 立たない（§5.3 末文の旧 *this Section* は節 5 全体とも読めたが、§3・§4 は §5 を引かないので害は無い）。**(d) は立った**: §2.5 は自分を covenant と呼ばず、*a covenant in Section 2.5* が §2.5 の中に covenant を探させ、禁反言まで含むと読まれる。§2.5 を *"covenants not to assert"* にして動詞を揃えた（+1）。登録した問い: (a) T84 の *requires no* が、提出者に別の手続きを求めないことの約束（§2.6 第 1 文の既定）を弱めるか、(b) T86 の *is given for* が、§2.4 の独立の足場の読み（第 2 の足場）を弱めるか、(c) T87 の 9 か所のうち、節全体を指していたものが無いか（§6.2 *"Section 6.2 is bounded by Section 2.7"* など、どれも自分の小項を指すと読んだ）、(d) T88 の §2.5 は *"will not assert"* の約束と禁反言の 2 つを持つ —— *a covenant in Section 2.5* が禁反言まで含むと読まれる害があるか。
+
 ### 15.26 T89 —— §2.9 を文書の中の効果に絞る（+3 語・2026-11-16・【反例待ち】）
 
 **種**: portfolio-50 と 30 が §18 の ② として送り、T84〜T88 の束から取り残した（50 の 1 巡の指摘）。§2.9 *"Nothing in this Dedication is conditioned on, suspended by, or revived by an insolvency … or by any act of a trustee …"* は、倒産手続と管財人の行為の**効果**まで言い切る。管財人が無償の処分を否認できる法域（ドイツ InsO 134 条・30 が条文を取得）では偽になりうる —— T81 と同じ型。
@@ -129,6 +177,21 @@ After: *"Nothing in this Dedication is, under its terms, conditioned on, suspend
 **⚠ 逆側**: (1) *under its terms* は、法による停止・否認が在ることを本文が自分で示す。(2) 第 2 文（管財人を §2.8 の譲受人として扱う）は変えないので、管財人が §2.8 の拘束を受けるかは法が決める（問 8）。
 
 **反例の担当へ（30・50）**: (a) *under its terms* が、*conditioned on* の部分（文書の条件の言明・もとから真）まで弱めると読まれるか、(b) 第 2 文の *"Such an officer is a person to whom rights are transferred"* も効果の言い切り（管財人が譲受人に当たるかは法が決める）で、同じ型か。
+
+### 15.28 T92・T93 —— 準拠法の第 2 文を外し、約束が許しの効否に依らないと語で言う（−13 語・2026-11-16）
+
+| 試作 | 条 | Before → After | 消える／狭まる問い |
+| :-- | :-- | :-- | :-- |
+| T92 | §15.3（1.0 では §15.7） | 第 2 文 *"It is intended to operate under the law of each jurisdiction in which the Work is used, according to that law."* を外す（−21） | 問 7: 第 1 文 *"specifies no governing law"* と第 2 文（使用地の法を指すように読める）が食い違い、契約の側で Rome I 3 条の黙示の選択と読まれる余地があった。侵害の側は Rome II 8 条 1 項・3 項が保護国法を合意で外せない形で決めていて、第 2 文は何も足さない（`QUESTIONS-FOR-COUNSEL.md` 問 7 の 2026-11-16 の段が引く EU の法源・`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`。Brussels I bis の読みは条文未取得の我々の読み）。問いの記録は「働かないなら外せる」と書く —— 問 7 の「第 2 文を残すか」は消える。契約と読まれた場合の準拠法（Rome I 4 条 2 項）は残る |
+| T93 | §5.1・§5.2(d) | *"a use of the Work that this Dedication permits"* → *"… permits or purports to permit"*（2 か所・+8） | 問 5 の第 6 の問い（30 が出し 50 が置いた）: 許しが成立しない法域で、その使用はなお「この Dedication が許す使用」か。*permits* を「法的に有効に許す」と読めば、約束が最後の受け皿になる場面で約束が外れる。語で答えた —— 問いは消える |
+
+**語の選び方（T93）**: *describes as permitted* は「列挙して述べたものだけ」と狭く読まれうる。*permits or purports to permit* は、有効な許しと、効かない法域の許しの両方を含む。§4.4・§8.6・§12.2 の「足場は互いに依らない」と揃う。
+
+**⚠ 逆側**: (1) T92: 第 2 文は「各法域の法で働くことを意図する」と Dedicator の意図を告げていた。50 の 1 巡の記録: 第 2 文は Rome I 3 条 1 項の黙示の（法域ごとに分けた）選択と読まれうる唯一の文で、外すと選択が無いことがはっきりし、契約の側は 4 条 2 項で Dedicator の常居所地の法になる（オーナーなら日本法）。侵害の側は Rome II 8 条 3 項で変わらない。契約の側の法が利用地から Dedicator の地へ移るのは、受け手には予測しやすく、法域ごとの効き方の差は §15 の他の条が受ける —— 不利と言い切れない。外すと、契約と読まれた場合の準拠法は Rome I 4 条 2 項の既定（Dedicator の常居所地）に任される —— 受け手には遠い法になりうる。ただし第 2 文があっても、それが選択として認められるかは不確かだった。(2) T93: *purports* は「称する」の語で、許しが効かない場面があることを本文が自分で示す。(3) §5.2(d) は Dedicator 自身の私権（プライバシー・パブリシティ）の不行使で、*purports to permit* は「Dedication が許すと称する使用」—— 私権は §11.4 が許さない（Dedication の外）ので、*permits* の範囲は §4 の使用で、*purports* で広がらないと読む。
+
+(4) T92（9b の読み）: §15.3 から第 2 文を外すと、「法の許す限り」型の文（§2.8・§3.1・§9.2 など）がどの法を指すかを本文の中で受ける文が無くなり、法の選択は抵触法に任される —— ただし第 2 文は意図の表明で抵触法を変えなかったので、効果は同じ。
+
+**反例の担当へ（30・50）** **反例の結果**: 30（法律家の確認なし・EU の法源は 2f の帯）—— (a) 立たない: 第 1 文は「選ばない」の言明として足りる。Rome I 3 条 1 項は契約の一部についての選択を認めるので、旧第 2 文は部分ごとの選択と読まれる余地があり、外せばその読みは消える。契約と読まれた場合の 4 条 2 項（Dedicator の常居所地）の費用はもともと在った。事業者の Dedicator と消費者の受け手なら 6 条が受け手の常居所地の強行規定を残す。(b) 立たない: §11.1 *"grants no right"*・§11.4 *"does not purport to give it"* が自分で「称さない」ことを言うので、*purports to permit* が §11 へ約束を広げる道は本文が閉じている（逆側: §15.1 が *purports* に掛かると範囲が広がる余地 —— Dedicator 自身の約束なので受け手の害にはならない）。(c) 立たない: *no forum* は Brussels I bis 25 条の合意管轄が無いと言うだけで、一般の管轄はそのまま働く。登録した問い: (a) T92 の後、§15.3 が 1 文だけで、Rome I の下で「準拠法を選ばない」意思表示として足りるか、(b) T93 の *purports to permit* が、Dedication が許さないもの（§11 の商標・私権）まで「許すと称する」と読まれて約束が広がる道が無いか、(c) 第 1 文の *"no forum"* が Brussels I bis の下で何をするか。
 
 ### 15.30 T95 —— 処理の産物の閉じた 5 語に other data を足す（+6 語・2026-11-18）
 
