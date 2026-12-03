@@ -362,6 +362,12 @@ A buyer asks whether moving a component from ACD-1.0 to ACD-1.4 supplies its req
 
 [ACD-1.0 §13.2](ACD-1.0.txt#L488) · [ACD-1.4 §13.2](ACD-1.4.txt#L574).
 
+### Testing two permissions for a restoration
+
+A museum restoring a film invokes both a copyright licence and the author’s consent to alterations. The public-discussion independence clause names Sections 3 through 6. The candidate expressly extends independence to every grant, permission, consent and covenant. Assess the consent on its own terms, including its subject matter and applicable law; evidence that the copyright licence operates does not establish that the consent is enforceable.
+
+[ACD-1.0 §2.4](ACD-1.0.txt#L121) · [ACD-1.4 §2.4](ACD-1.4.txt#L154).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
