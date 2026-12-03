@@ -482,7 +482,7 @@ of communication with their submitters**."*
 | 2025-12-19 | 不承認を勧告、理事会が採択（集計上は否決） | Orivex Syscall License | [議事録](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L41)で委員会が挙げた理由は **3 つ**: *"multiple drafting problems"* / *"Submitter has not responded to legal feedback"* / *"did not supply full information for the review request"* |
 | 2025-12-19 | 取り下げ | NIST Software License（Legacy）/ **Irrevocable MIT License** | 委員会による withdraw |
 | 2026-02-20 | 否決 | IDCIYMI-1.0 / **Project Tick GPL** | 前者は全てのバリエーションで OSD 適合が成り立つわけではないため。後者: [*"ambiguities in drafting make it impossible to determine whether or not it complies with the OSD"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51) |
-| 2026-02-20 | 承認 | NIST Software License（Legacy）| **一度取り下げてから承認された** |
+| 2026-02-20 | 承認 | NIST Software License（Legacy）| 同名のライセンスについて、12 月に委員会による取り下げ、1 月に議論継続、2 月に legacy 承認を記録。同一版の再提出の有無は確定できない（§2b）。 |
 | 2026-04-17 | 承認 | Curl License（legacy）| 理事会が legacy 承認を採決。 |
 | 2026-04-17 | 委員会勧告 | FARCL-1.0 | 配布上の問題を直して 2 か月のコメント期間を再開するよう勧告。同日の承認動議は Curl が対象。[議事録](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L61) |
 | 2026-05-22 | 否決 | Free Archive License 1.0 / Open Source Copyleft License 1.0 / Dolby ATMOS/Vision FOSS 1.0 / **Modified 0BSD Standard License (Maintenance Required)** | — |
