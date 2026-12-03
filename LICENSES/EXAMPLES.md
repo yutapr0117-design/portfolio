@@ -86,7 +86,7 @@ ACD-1.4: [§2.8](ACD-1.4.txt#L190) · [§2.9](ACD-1.4.txt#L196).
 
 ### A claim made in breach of a covenant
 
-A recipient alleges two losses: downtime caused by faulty code and litigation costs after the Dedicator asserted a claim covered by its patent covenant. Analyse the alleged conduct separately for each loss. Section 14.2 expressly addresses liability for asserting a claim in breach of §8.6. Whether that covenant was breached, what loss was caused and what relief local law permits remain separate questions.
+A recipient alleges two losses: downtime caused by faulty code and litigation costs after the Dedicator asserted a claim covered by its patent covenant. For downtime arising from use of the Work, assess §14.1 and any limits applicable law places on exclusion. If the Dedicator asserted the patent claim in breach of §8.6, §14.2 expressly leaves the Dedicator’s liability for that assertion outside the limitation in §14. Whether that covenant was breached, what loss was caused and what relief local law permits remain separate questions.
 
 ACD-1.4: [§8.6](ACD-1.4.txt#L435) · [§14.1](ACD-1.4.txt#L585) · [§14.2](ACD-1.4.txt#L594).
 
