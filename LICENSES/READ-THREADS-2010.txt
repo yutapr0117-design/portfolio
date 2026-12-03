@@ -246,6 +246,7 @@
 2018-10-24	GPLv3 'permanent' license reinstatement?
 2018-10-25	The license of OpenMotif (Open Group Public License)
 2018-11-07	Open source software licenses and the OSD
+2018-11-08	was about Server-Side license but is about copyleft....
 2018-11-13	Please submit session proposals to FOSDEM Legal & Policy DevRoom and CopyleftConf
 2018-11-21	OSL and obfuscated code
 2018-12-04	Open source license with obligation to display an attribution?
