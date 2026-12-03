@@ -111,6 +111,17 @@
       "scenario": "A recipient alleges that the Dedicator asserted a patent claim in breach of the covenant in section 8.6.",
       "supportedReading": "The descriptor records the general liability limitation in section 14.1.",
       "unsupportedInference": "The flag establishes that the Dedicator has no liability for asserting a claim in breach of section 8.6. Section 14.2 expressly excludes this conduct from the section 14 limitation."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "reusableByAnyone",
+      "observedValue": true,
+      "descriptorClause": "16.3",
+      "relatedClause": "2.7",
+      "scenario": "A maintainer wants to apply ACD to a package containing another author's module.",
+      "supportedReading": "Anyone may use the instrument for material in which they hold or may hold rights.",
+      "unsupportedInference": "Selecting ACD in the package metadata licenses the other author's rights."
     }
   ]
 }
