@@ -331,6 +331,16 @@
       "scenario": "A manufacturer relies on the patent-use flag when a claim held by a separate company is asserted.",
       "supportedReading": "Section 8.1 grants a licence under the defined scope of claims owned or controlled by the Dedicator.",
       "unsupportedInference": "The flag certifies freedom to operate under patents held by any company."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "statusAtFixing.osiApproved",
+      "observedValue": false,
+      "asOf": "2026-11-23",
+      "scenario": "A catalogue imports the descriptor months after the freeze.",
+      "supportedReading": "Report the approval flag with its recorded date. For a present-tense claim consult the current approval record.",
+      "unsupportedInference": "A false flag is evidence of an OSI rejection decision."
     }
   ]
 }
