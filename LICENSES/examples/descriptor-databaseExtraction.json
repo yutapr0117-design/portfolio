@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "permissions.databaseExtraction",
+  "observedValue": true,
+  "descriptorClause": "7.2",
+  "relatedClause": "7.1",
+  "scenario": "A catalogue combines a database held by the Dedicator with entries held by other suppliers.",
+  "supportedReading": "The Dedicator permits repeated extraction within the scope of its Covered Rights.",
+  "unsupportedInference": "Each supplier’s separate rights in individual entries are also licensed."
+}
