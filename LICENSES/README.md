@@ -42,6 +42,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 「OSI が**公表している規則**は何と書いてあるのか」 | [`ACD-1.0.review-rules.md`](ACD-1.0.review-rules.md) —— **公表ページを原典で読んだ**記録（承認基準 8 条 / 提出の要件リスト / Code of Conduct の逐条 / 本文を変えたい提出者への手続き・§1.70 / §1.76 / §1.81 / §1.82 / §1.86）。**公表ページの規則、リスト上の議論・勧告・決定通知、理事会議事録を区別する** ——資料の種類で分けてある |
 | 「**理事会は実際に何を決めたのか**」 | [`ACD-1.0.board-decisions.md`](ACD-1.0.board-decisions.md) —— **公開議事録という別の一次資料**から読める決定（承認 8・否決 9・取り下げ 2／公開 12 回の範囲）。**最も重いのは、公表されていない第 3 の帰結** ——*reject* ではなく *"not approved … if it is **duplicative and not used by a project**"*。**委員長のリスト上の決定通知も照合し、どちらか一方を帰結の全数とは扱わない。** §9 からは [`ACD-1.0.board-decisions-2.md`](ACD-1.0.board-decisions-2.md) に続く（2026-11-15・advisory を越えたため）。 |
 | 「うちの国では効かないのでは」 | [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) |
+| 同じ問いのカナダ（§8a・2026-12-03 に分けた 2 冊目） | [`ACD-1.0.jurisdictions-2.md`](ACD-1.0.jurisdictions-2.md) |
 | その法域の読みが頼る、外から届いた法源と原典の読み | [`ACD-1.0.jurisdictions-sources.md`](ACD-1.0.jurisdictions-sources.md) |
 | **使ってよいか / どう使うか / 法務に何を見せるか** | [`FAQ.md`](FAQ.md)（A22〜A35 は [`FAQ-2.md`](FAQ-2.md)） |
 | **条文を架空の事実に当てるとどう読めるか（例・英語）** | [`EXAMPLES.md`](EXAMPLES.md)（記述子の欄を読む例は [`EXAMPLES-DESCRIPTOR.json`](EXAMPLES-DESCRIPTOR.json)） |

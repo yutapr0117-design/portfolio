@@ -1,8 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-02
-last-updated: 2026-12-01
+last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -12,7 +11,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 
 **「あなたの国では効かないのでは」への答えの地図。** 法域ごとに 3 段で書く ―― **問い** / **本文の手当て（条番号）** / **確立していないこと**。
 
-収録: 全法域に共通する構造（5 層の受け皿）/ 日本 / ドイツ / フランス / 米国 / EU / 英国 / カナダ / オーストラリア / 本書の限界。§9（外から届いた法源）と §9a（原典の読み）は 2026-11-16 に `ACD-1.0.jurisdictions-sources.md` へ分けた。
+収録: 全法域に共通する構造（5 層の受け皿）/ 日本 / ドイツ / フランス / 米国 / EU / 英国 / オーストラリア / 本書の限界。§9（外から届いた法源）と §9a（原典の読み）は 2026-11-16 に `ACD-1.0.jurisdictions-sources.md` へ分けた。§8a（カナダ）は 2026-12-03 に `ACD-1.0.jurisdictions-2.md` へ無改変で分けた（byte の advisory）。下の記録の「§8a」はその冊の節を指す。
 
 ## Why
 
