@@ -59,11 +59,11 @@ the minutes here, check the wiki"* と述べ、**索引に並ぶ最古が 2025-0
 > should be rejected only if it violates the OSD**. **But a license could stay in a status where it is
 > not approved if it is duplicative and not used by a project.**"*
 
-**「有効だが、どこでも使われていない」提出は、否決されるのではなく「承認されない状態に留まりうる」。**
+**理事会が留め置きの可能性に言及したのは、既存のものと重複し、かつプロジェクトで使われていない場合である。**
 **これは我々のドシエが持っていなかった状態である** ——§1.68 / §1.69 の分布は**承認 / 否決の 2 値**で、
 **「否決もされないまま承認されない」は数えられていない。** そして
 **duplicative（#84「なぜもう一つ PD 等価を？」）** と **not used by a project（B2 = 採用 1 件）**の
-**両方が我々に当たる。** **（2026-11-07: 「not used」の読みは §2c で訂正した。）**
+を別々に検証する必要がある。§2c のとおり、ACD にはこのリポジトリでの適用が 1 件ある。その実績を委員会がどう評価するか、また ACD の効果が既存の許諾と重複するかは未確定である。
 
 **この 3 文は、同時に 1 つの天井を弱める** ——§1.67 は
 *"consensus … even where they cannot identify a specific aspect of the OSD … that is not met"* を
@@ -703,7 +703,7 @@ B13（理解コスト = readability）は、偶然 3 つなのではない。** 
 
 **B2 に対する、20 年の歴史側からの反証である。** **⚠ 逆側**: §8.6 が示すとおり
 2015 年に *"Should we consider criteria for use when assessing licenses"* が提起され、
-**2025 年には「使われていないなら not approved のまま」まで来ている。**
+**2025 年の回答は、重複とプロジェクトでの不使用がそろう場合に留め置きうると述べている（§2）。**
 **「使われてこなかった」は「今も使われない」を意味しない。**
 
 ### 8.10 カテゴリは棚であって門ではない —— 同じ 1 回で 3 つの動議（2024-09-20）
