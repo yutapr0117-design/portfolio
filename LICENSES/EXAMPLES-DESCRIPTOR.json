@@ -12,6 +12,17 @@
       "scenario": "A reseller attaches its own terms to a package containing the Work.",
       "supportedReading": "The reseller may choose terms for what it distributes.",
       "unsupportedInference": "The reseller can cancel the original Dedicator’s grant to every later recipient."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "permissions.modelAndOutputUnencumbered",
+      "observedValue": true,
+      "descriptorClause": "6.4",
+      "relatedClause": "2.7",
+      "scenario": "A generated slide reproduces a photograph owned by someone other than the Dedicator.",
+      "supportedReading": "ACD imposes no duty to license or disclose the slide as a computational output.",
+      "unsupportedInference": "The descriptor clears the photographer’s rights in the photograph."
     }
   ]
 }
