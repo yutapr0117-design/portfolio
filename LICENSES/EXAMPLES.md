@@ -308,6 +308,12 @@ An archive includes a partner’s table carrying a mining reservation. The publi
 
 Compare the public-discussion and candidate texts: [1.0 §6.3](ACD-1.0.txt#L275) · [1.4 §6.3](ACD-1.4.txt#L348).
 
+### A paid evaluation processes a customer’s separate input
+
+A testing service evaluates a model using an ACD benchmark and a customer’s separately supplied prompts. Both versions expressly permit commercial computational use of the Work. The candidate also names the boundary of the Dedicator’s Covered Rights and the patent claims reached by Section 8. Identify the benchmark notice and the terms for the customer’s prompts separately. A single evaluation job supplies no evidence that the benchmark’s Dedicator controlled both inputs.
+
+[ACD-1.0 §6.1](ACD-1.0.txt#L261) · [ACD-1.4 §6.1](ACD-1.4.txt#L333).
+
 ### An output incorporates licensed material
 
 A generated report incorporates a diagram supplied by someone other than the Dedicator. The 1.0 output clause describes an output as unencumbered by the Dedication or the Dedicator’s Covered Rights. The 1.4 clause frames the assurance in terms of enforceable claims and leaves subsistence undecided. Identify the claimant and right before using either formulation to assess reuse of the diagram.
