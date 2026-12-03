@@ -67,6 +67,9 @@ def _signal_pid(pid: int, sig: int) -> None:
         pass
 
 
+KILLED_EXIT_WAIT = 5.0  # SIGKILL を送った子が消えるのを待つ上限 (秒)
+
+
 def _stop_child(proc: subprocess.Popen) -> None:
     known = _descendants(proc.pid)
     if os.name == "posix":
@@ -93,7 +96,10 @@ def _stop_child(proc: subprocess.Popen) -> None:
         _signal_pid(pid, signal.SIGKILL)
     # Reap the direct child and drain its pipes before the caller restores source.
     proc.communicate(timeout=5)
-    deadline = time.monotonic() + 1.0
+    # SIGKILL の後は子が必ず消える段なので、待ちを長くしても「止まらないのに戻す」側へは倒れない (2026-12-03・統合の観測:
+    #   CI の run 47046347886 で 8 件中 1 件が 1.0 秒の内に消えきらず "did not stop" になった。混んだ runner の揺れ)。
+    #   止まらなかったと判定する条件は変えない
+    deadline = time.monotonic() + KILLED_EXIT_WAIT
     while _live(known) and time.monotonic() < deadline:
         time.sleep(0.02)
     if _live(known):
