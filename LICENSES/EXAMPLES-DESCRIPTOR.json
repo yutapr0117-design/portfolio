@@ -391,6 +391,16 @@
       "scenario": "A research institute and a commercial team use the same ACD component in different fields.",
       "supportedReading": "The licence grant does not condition permission on the field of use.",
       "unsupportedInference": "The field-of-use flag supplies rights in separate proprietary inputs chosen by either team."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "reservationsAndLimits.termination",
+      "observedValue": false,
+      "descriptorClause": "10.4",
+      "scenario": "A supplier terminates a separately purchased support contract.",
+      "supportedReading": "Check which instrument and permission the termination concerns. ACD contains no termination mechanism for permissions in respect of the Work.",
+      "unsupportedInference": "The flag guarantees indefinite paid support after an independent service contract ends."
     }
   ]
 }
