@@ -302,6 +302,12 @@ An editor wants to apply ACD to a collection containing her own annotations and 
 
 [ACD-1.0 §16.3](ACD-1.0.txt#L570) · [ACD-1.4 §16.3](ACD-1.4.txt#L663).
 
+### A newly recognised author’s right
+
+An archive releases a score. Years later, a jurisdiction creates a personal right for authors concerning first publication. The public-discussion definition describes rights conferred by law. The candidate expressly includes rights conferred now or in future. Before applying the moral-rights provisions, identify the holder, the right and the law’s commencement rules. The version change supplies no answer about retroactivity under that law.
+
+[ACD-1.0 §1.6](ACD-1.0.txt#L71) · [ACD-1.4 §1.2](ACD-1.4.txt#L72).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
