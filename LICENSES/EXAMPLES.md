@@ -56,9 +56,9 @@ ACD-1.4: [§2.7](ACD-1.4.txt#L184) · [§6.3](ACD-1.4.txt#L348).
 
 ### Tracing a model feature to the Work
 
-A training set contains a short ACD manual. A resulting model implements a feature covered by a claim the manual’s Dedicator owns. For §8.4, identify the claimed feature and the passage that teaches or embodies it. Inclusion of the manual in the corpus alone does not establish that connection. If the feature is traced to the manual, its small fraction of the corpus supplies no quantitative exclusion.
+A training set contains a short ACD manual. A resulting model implements a feature covered by a claim the manual’s Dedicator owns. Identify the act covered by the claim and whether the feature resulted at least in part from the manual’s content. A passage teaching the feature establishes that causal link under §8.4. Mere presence in the training corpus leaves it unresolved, and the clause sets no minimum share of training material. If a developer instead adds the feature to the Work itself, §8.4 directs the reviewer to assess that addition under §8.1 alone.
 
-ACD-1.4: [§8.3](ACD-1.4.txt#L407) · [§8.4](ACD-1.4.txt#L411).
+ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.3](ACD-1.4.txt#L407) · [§8.4](ACD-1.4.txt#L411).
 
 ### Testing authority over an affiliate’s patent
 
