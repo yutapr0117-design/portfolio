@@ -277,6 +277,12 @@ def count(read=None, jfiles=None) -> tuple[dict[int, Counter], list[str]]:
     t = read("ACD-1.4-THIRD-CLARITY-TRIAL.md")
     s18 = re.search(r"^## (?:§)?18[ .].*?(?=^## (?:§)?\d+[ .]|\Z)", t, re.M | re.S)
     body18 = s18.group(0) if s18 else ""
+    # 行の形 (`- §x.y | 命題: …`) で書き始めたのに ROW に当たらない行は、台帳から黙って落ちる (2026-12-03 に法源の欄の読みの文で
+    #   9 行が落ちていた)。§19 の「行の形に合わない行」と同じく ⚠ に出す
+    _matched18 = {m.start() for m in ROW.finditer(body18)}
+    for _m18 in re.finditer(r"(?m)^- §\d+(?:\.\d+)?(?:\([a-z]\))? \| 命題:.*$", body18):
+        if _m18.start() not in _matched18:
+            errs.append(f"§18 の行の形に合わず台帳に数えられない: {_m18.group(0)[:80]}")
     for m in ROW.finditer(body18):
         n = int(m.group(1).split(".")[0].split("(")[0])
         by[n]["R"] += 1
