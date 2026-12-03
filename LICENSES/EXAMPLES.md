@@ -278,6 +278,12 @@ A Dedicator features in footage alongside another participant. Version 1.0 descr
 
 Compare the public-discussion and candidate texts: [1.0 §11.4](ACD-1.0.txt#L432) · [1.4 §11.4](ACD-1.4.txt#L519).
 
+### A newly recognised author’s right
+
+An archive releases a score. Years later, a jurisdiction creates a personal right for authors concerning first publication. The public-discussion definition describes rights conferred by law. The candidate expressly includes rights conferred now or in future. Before applying the moral-rights provisions, identify the holder, the right and the law’s commencement rules. The version change supplies no answer about retroactivity under that law.
+
+[ACD-1.0 §1.6](ACD-1.0.txt#L71) · [ACD-1.4 §1.2](ACD-1.4.txt#L72).
+
 ### An indirect recipient alters an illustration
 
 A recipient receives an illustration through two intermediaries. The public-discussion text describes non-exercise as an alternative where waiver is unavailable and refers to persons receiving the Work from You. The candidate expressly covers indirect receipt and consent as well as non-exercise. Identify the alleged act and the forum before drawing any conclusion about enforceability.
