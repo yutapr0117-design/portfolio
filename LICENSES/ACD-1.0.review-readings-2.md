@@ -841,6 +841,8 @@ census の unquoted-decider（候補の外の会話の、ドシエが 1 文も�
 | *"I think you are absolutely right, and "may not" should be changed to "must not" everywhere. As evidence that "may not" means "must not" in this document, however, consider clause 6."* | John Cowan 氏 2001-02-16（"Wording in Open Source Definition"・OSD 自身の語について） | **割れの型。** "may not" は禁止（must not）とも、可能性（might not）とも読める。Cowan 氏は、同じ文書の中の対の文（一般の原則が "must not"、例が "may not"）から、その文書では禁止の意味だと読めると示した —— 文書の中の別の文が読みを閉じる、の型 |
 | *"It would be better to word this "must not" rather than "may not", which latter is subject to misreading."* | John Cowan 氏 2003-09-25（Open Source Software Alliance License の審査） | **同じ型の 2 度目。** 審査で提出の文に対し、"may not" を "must not" に替えるよう求めた |
 
+**公表された ACD-1.4 との照合。** §2.2 は `Nothing in this Dedication permits` とし、献呈が撤回や追加条件を許すかを明示した。§16.4 は改変本文を特定の名・識別子で配る場合に `may not be distributed` を残している。以下の二例は改訂前の草案を比較した記録である。
+
 **1.4 草案の "may not"**: 本文に 2 か所あり、意図する意味が違う（portfolio-30 の反例で直した。最初の版は 2 か所とも禁止の読みが意図と書いていた）。
 - §2.2 *"The Dedicator may not withdraw it, and may not impose any further term, condition, or restriction"*（1c の帯）: 意図は「力が無い」（撤回しても効かない）で、第 1 文 *"This Dedication is irrevocable."* の言い換え。Cowan 氏の勧めどおり "must not" にすると禁止の読みになり、「撤回は効くが約束に反する」という別の読みを作る —— T81 などで閉じてきた「法の効果の言い切りと義務の混同」の逆向き。直すなら、草案の §6.3 が他の権利者の留保について既に使う「力が無い」の言い方（§6.3 の "the Dedicator has no power to withdraw it"）と同じ形か "cannot withdraw it" の形で、法定の撤回（独 42 条・仏 L121-4・贈与の撤回）との関係（"under this Dedication" を添えるか）は 1c の判断。
 - §16.4 *"A modified text may not be distributed under any name"*（9b の帯）: 意図は頒布の禁止で、Cowan 氏どおり "must not" が合う（±0 語）。§16.6 が Work の条件ではないと述べるので、受け手の Work の利用には及ばない。
