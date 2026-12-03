@@ -20,6 +20,28 @@ canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の�
 
 ## 2026-12-03 の読了（新しいものが上）
 
+- 2026-12-03 に Python-2.0.1 and CNRI-Python-GPL-Compatible（`license-discuss` 2026-03・8 通）を `review-readings-8.md` §1.518 へ（委員長 Smith 氏の「superseded / 自発的な引退」・Chestek 氏の「OSI は提出があって初めて動く」・Berkus 氏の click-wrap の疑問）
+
+- 2026-12-03 に Legacy license suggestion: WordNet（`license-review` 2025-04〜07・9 通）を `review-readings-8.md` §1.520 へ（Smith 氏の「legacy の承認は新しいライセンスより緩い」・「内部の利用への義務は Freedom Zero に反する」）
+
+- 2026-12-03 に CDDL 1.1（`license-review` 2024-07〜09・7 通）を `review-readings-8.md` §1.520 へ（委員長 Chestek 氏の「承認が今要る事情があるか」・「正式に提出を」= B2）
+
+- 2026-12-03 に Question Mulan Permissive Software License（`license-discuss` 2023-12・4 通）を `review-readings-8.md` §1.519 へ（承認した本文と管理者の同じ v2 の本文の食い違い・Maffulli 氏が頁を提出された本文に戻した = §16.4 と凍結が防ぐ型）
+
+- 2026-12-03 に License pages cleanup project underway（`license-discuss` 2023-03〜04・10 通）を全文で読んだ —— 承認済みの一覧の頁と 2007 年より前の承認の記録の探索で新しい論点なし（§1.520 の末尾に記録）
+
+- 2026-12-03 に Google v. Oracle（`license-discuss` 2021-04・6 通）を全文で読んだ —— 判決の紹介と事実の確認で新しい論点なし（§1.520 の末尾に記録）
+
+- 2026-12-03 に OSI definition（`license-discuss` 2021-01・35 通）を全文で読んだ —— 法人を締め出すライセンスは OSD 5 に反するという既存の読みの確認で新しい論点なし（`review-readings-8.md` §1.520 の末尾に記録）
+
+- 2026-12-03 に CERN OHL v2（S / W / P）の承認の会話（`license-review` 2020-07）を全文で読んだ —— 新しい論点なし（PR 5141 で候補に戻った会話）
+
+- 2026-12-03 に The pro se license constructor（`license-discuss` 2019-03・9 通）を `review-readings-8.md` §1.520 へ（委員長 Chestek 氏の「提出者に PEP を持たせては」・Villa 氏の「pro se の要約は pro se のライセンスと同じ扱い」= B1 の不利な面）
+
+- 2026-12-03 に License Ragnarök（`license-discuss` 2018-10）を全文で読んだ —— 新しい論点なし（機械層の census の件名の MIME 復号（PR 5141）で候補に戻った会話）
+
+- 2026-12-03 に "Comments on Apertus LLM Acceptable Use Policy"（`license-discuss` 2026-12-02〜03・Maffulli 氏の起こし・Fontana 氏 2 通・Woolley 氏の 4 通）を `review-readings-8.md` §1.517 へ（広い補償の義務は open source の原則と緊張し衝突しうる・AUP という名で置くのは妙 = Fontana 氏の個人の傾き / ACD §5.2(b) は AUP による付随の義務を Dedicator に禁じ、§10.1 は受け手に義務を課さない・1.4 に indemn は 0 語 / Maffulli 氏は OSD に反する点を見ない）（候補は 849 → 850・読んだので母数に入った）
+
 - 2026-12-03 に "was about Server-Side license but is about copyleft...."（`license-discuss` 2018-11-08・Rosen 氏・Cowan 氏の 4 通・SSPL の議論から copyleft と結合の範囲へ移ったもの）を全文で読んだ —— 新しい論点なし（決める側の文なし・ACD は copyleft の範囲を持たない）。2026-12-01 に機械層が PR 5411 を直して採り、件名の "was …" を旧件名の印と読む規則を絞ったので候補に戻った会話
 
 - 2026-12-01 に "FL-Copyleft License v1.0 - lightweight copyleft proposal"（`license-discuss` 2026-11-28〜30・提案と Piana 氏（理事・個人の資格と明記）・Landley 氏の 3 通）を `review-readings-8.md` §1.515 へ（提出の前に FOSS ライセンスの専門家の法的レビューを・法的に健全に使える状態のライセンスだけを受け入れる = B1 の最も新しい勧め / 名前の制限はライセンスの条件にせず許諾に含まないと言う = §5.1・§11.1 の形 / 派生物が何かは起草者が決められない = ACD には当たらない）
