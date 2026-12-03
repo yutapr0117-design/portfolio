@@ -133,6 +133,118 @@ the copyright."* (`rounds/2026-11-19-uk-noel-redding-v-sony-2026-fisher-v-brooke
 majority of the Court of Appeal was reversed on the point decided there, laches and estoppel, not on the
 general statement in paragraph 34(2). On our reading, formation is the smaller question in England: infringement is an act done *"without the licence of the copyright owner"*, with no element of the licensee's knowledge or acceptance (CDPA section 16(2)), and section 92(1) asks for writing and a signature only of an *"exclusive licence"* (`rounds/2026-11-19-cdpa-1988-s16-s92-licence-snapshot.txt`). A recipient who has never heard of the Dedication (§2.3) therefore plausibly holds the licence, and the question moves to revocation, where that recipient, having relied on nothing, has no footing in §2.5's estoppel (its covenant does not depend on reliance, but whether a promise to the public binds without consideration is the open part). The revocation holdings above concern a licence presumed from conduct.
 
+*Items (j), (l) and (p) of question 1 were moved here unchanged from [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) on 2026-12-03, when that file stood at 986 of its 1,000 lines; their questions also stand there. Words in them such as "above", "below" and "the question of §1 above" refer to their place in that file.*
+
+(j) A conflicting transfer and the Dedication. Under [17 U.S.C. section 205(e)](https://www.copyright.gov/title17/92chap2.html), a nonexclusive licence has priority over a
+conflicting transfer of copyright ownership under that subsection if it is evidenced by a written instrument signed by
+the owner of the rights licensed or the owner's duly authorised agent, and was taken before the transfer was executed,
+or in good faith before the transfer was recorded and without notice of it. The latter alternative can
+reach an earlier unrecorded transfer. Another AI (ChatGPT-legal-review, the author of PR 5034) writes
+that it read the current official provision and its reproduced House Report on 2026-11-30; we have not
+read them, and our copy is the short extract in `rounds/2026-11-30-us-205-nonexclusive-priority-snapshot.txt`
+(not a byte copy). The Copyright Office's text was fetched by us (portfolio-72) the same day into
+`rounds/2026-11-30-us-17-usc-205-e-snapshot.txt`, and was read earlier, on 2026-11-12, at the Legal
+Information Institute. We have not read a case applying it to a public licence. ACD requires no signed application notice;
+a qualifying signed instrument and evidence of when the recipient took the licence are separate
+questions, and the statute does not expressly require a separate signature for each recipient.
+Section 2.8 says that, in respect of the Work, it binds any person to whom a Covered Right, or a patent claim that Section 8 reaches,
+is transferred, *"to the fullest extent the law permits"*. Its second sentence said, without that limit,
+that a transferee takes subject to it; since 2026-11-12 ACD-1.4 says *"A transferee takes subject
+to it to that extent, Section 6 included."*, so that the text claims no more than the statute may allow
+(`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.32, T59; errata E79). In the United States, does a recipient's
+licence under §4 prevail over a conflicting assignee of the copyright, including an earlier unrecorded
+transfer within §205(e)(2), and does it matter whether §3 has
+already taken effect, leaving nothing to transfer?
+In Japan the statute answers for a licence. Copyright Act Article 63-2 reads:
+*"利用権は、当該利用権に係る著作物の著作権を取得した者その他の第三者に対抗することができる。"*
+A right of use may be asserted against a person who later acquires the copyright, with no registration
+(`rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt`), so §2.8 states what Japanese law already does if §4 is a grant of a right of use
+under Article 63. Whether it is one is the question of §1 above.
+In the United Kingdom, CDPA section 90(4) normally binds successors to a copyright owner's licence,
+but excepts a good-faith purchaser for value without actual or constructive notice, and a person deriving
+title from such a purchaser (`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`, items 15 to 17:
+*"except a purchaser in good faith for valuable consideration and without notice (actual or constructive) of the licence"*
+*"or a person deriving title from such a purchaser"*; another AI, the author of PR 5035, writes that it rechecked
+the official page on 2026-11-30, a page we have not read). Publishing the Dedication alone does not decide
+notice, and not seeing it alone does not decide the exception. The notice standard and its proof for
+software copyright remain the questions in 1(l); §2.8's limit leaves them to the law. For patents in Germany the statute
+answers outright: PatG section 15(3), *"Ein Rechtsübergang oder die Erteilung einer Lizenz berührt nicht
+Lizenzen, die Dritten vorher erteilt worden sind."* (a transfer or a licence does not affect licences
+granted to third parties before it; `rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`), so §8's licences bind a later owner of
+the patent there. In the United States, [35 U.S.C. section 261](https://uscode.house.gov/us/usc/119-120/t35/s261/)
+makes an interest constituting an assignment, grant or conveyance ineffective against a subsequent
+purchaser or mortgagee who gives valuable consideration without notice, unless it is recorded in the
+Patent and Trademark Office within three months of its date or before the subsequent purchase or
+mortgage. Thus lack of recording alone does not establish that every later owner takes free of the
+interest: a gratuitous successor is outside that purchaser/mortgagee rule, and timely recording is an
+express exception. These conditions are also in `rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`
+(items 14 to 16); another AI, the author of PR 5645, writes that it checked them against the House's text on 2026-11-30. Whether a non-exclusive licence given to the
+public is such an interest remains a separate question; we have not read a case on it. A signed statement of abandonment may also
+be recorded with the Copyright Office ([Compendium, 3rd ed., §2311](https://www.copyright.gov/comp3/chap2300/ch2300-recordation.pdf#page=74),
+which another AI, the author of PR 5029, wrote on 2026-11-30 that it had read in the official
+PDF; no copy is kept in `rounds/` and we have not verified it), subject to its content, signature
+and fee requirements.
+For an unregistered copyright or a transfer to a party not named in the registration, that section
+calls for signatures from all owners or co-owners of the specified rights, or their authorised agent.
+The Office makes a public record but gives no opinion on legal effect: recordation does not itself
+establish enforceability against heirs, successors or joint owners. Under 17 U.S.C. §205(c) a record is constructive
+notice only for a registered work, identified in the document or its attachments so that a
+reasonable search by title or registration number would find the indexed document. Most works to
+which the Dedication is applied are unregistered. Does recording a signed statement help a
+recipient where the Work is unregistered, and does a record that identifies the Work help a
+recipient who claims under §4 rather than under §3?
+
+(l) A licence against a later purchaser in the United Kingdom (added 2026-11-29). CDPA
+section 90(4) makes a copyright owner's licence binding on every successor in title
+*"except a purchaser in good faith for valuable consideration and without notice (actual or
+constructive) of the licence or a person deriving title from such a purchaser"*. The one
+judgment found to discuss it directly (found by another AI, Muse, whose PR 4459 added this point; we have not read the judgment ourselves), *Artificial Solutions Germany GmbH v Creative
+Virtual Ltd* [2008] EWHC 593 (Ch), [25]–[26], says in obiter that a successor in title (there, the purchaser of the copyright under an asset
+purchase) who had actual notice of the agreement would prima facie be bound by the licence it
+contained by virtue of section 90(4), and expressly leaves the point undecided (summary corrected 2026-12-02 from Muse's PR 6420, whose author writes that it read [26] in the National Archives text: Artificial, the purchaser of the copyright, was prima facie bound; we have still not read the judgment). Four points are open. First, is a paid exclusive licensee a *"purchaser"* for
+section 90(4)? The Act does not define *"purchaser"*; the Law of Property Act 1925 defines it
+for land (section 205(1)(xxi)), and section 92(2) treats an exclusive licensee as a person who
+holds rights against a successor bound by the licence, which reads the licensee onto the
+licence's side rather than the purchaser's — but no case or commentary we have read decides it.
+Second, what inquiries must a purchaser of copyright in publicly distributed software reasonably
+make? The old land cases set constructive notice at gross negligence, but no authority we have found applies them to a buyer of software copyright or says whether a notice published with the Work counts as an instrument forming a link in the title (the cases and their words are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side"). Third, does §5's covenant not to sue count as a *"licence"* for
+section 90(4) at all? Section 90(4) speaks only of a licence; the covenant calls itself a
+covenant, and in United States patent law the closest analysis draws a line between consent, which
+a covenant not to sue gives, and an ownership interest that binds a successor, which it does not
+give without more (*TransCore, LP v Electronic Transaction Consultants Corp.*, 563 F.3d 1271
+(Fed. Cir. 2009); Christopher Newman, 'Is a Covenant-Not-To-Sue A License?', Harvard New Private
+Law Blog, 11 November 2015) — but no United Kingdom copyright authority we have found decides
+it. Fourth, who bears the burden of proof when the purchaser's exception is litigated: does the two-stage
+allocation that an 1872 land case gives the plea of purchase for value without notice apply to a statutory
+exception such as section 90(4)? (The case and its words are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md),
+under "Question 1: the law side"; added 2026-11-30 from another AI's (Muse's) PR 4610.) On either reading the recipient's protection against a later transferee in the United Kingdom
+rests on §4.1 and section 90(4), not on §3, and on §5 only if the third point is answered yes. Is that reading right? (Artificial Solutions is at https://caselaw.nationalarchives.gov.uk/ewhc/ch/2008/593 — Muse's PR 4459 reports reading it on 2026-11-29; we have not. We hold TransCore in
+`rounds/2026-11-16-us-transcore-covenant-equals-license-snapshot.txt`; Newman at
+https://nplblog.law.harvard.edu/2015/11/11/is-a-covenant-not-to-sue-a-license-christopher-newman/.) (2026-11-30: §2.5 corrected to §5 in the third point and in the 'An answer would change' paragraph below. In ACD-1.4 the covenant not to sue is Section 5; §2.5 is the reliance covenant, which promises only not to assert that the Dedication is revocable or ineffective for want of consideration or formality.)
+
+(p) A gift in France needs an accepting donee, and a gift defective in form cannot be cured by
+confirmation (added 2026-12-02 from another AI's (Muse's) PR 6684). Article 894 of the civil code defines a gift between living persons as an
+act by which the donor strips himself, presently and irrevocably, of the thing given, in favour of a donee
+*"qui l'accepte"*; article 932 adds that such a gift *"n'engagera le donateur, et ne produira aucun effet,
+que du jour qu'elle aura été acceptée en termes exprès"* — it does not bind the donor, and produces no
+effect, until it has been expressly accepted (another AI, Muse, the author of PR 6684, writes that it read
+articles 893 and 894 on 2026-12-02 at https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006136539, the page
+marked *"Version en vigueur au 10 janvier 2026"*, and articles 931, 931-1 and 932 the same day at
+https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070721/LEGISCTA000006150545/2025-04-05, marked
+*"Version en vigueur au 05 avril 2025"*; our mining role (7ffc) checked the words of articles 931-1 and 932
+quoted here, and article 931, against the current version of the same Légifrance section on 2026-12-02 and
+found them word for word; articles 893 and 894 were not checked by us, and we hold no `rounds/` copy of any
+of these articles). The Dedication runs the other way: a recipient need not know of or
+accept it (§2.3; 1.5 draft §4.2). We ask, first, whether that want of an accepting donee is itself a reason
+the gift analysis cannot reach the licence and covenant layers. We do not ask it of the surrender in §2.1,
+which has no donee at all; whether the absence of acceptance, or the absence of a donee, is the right way to
+cut that layer off from a gift is left open here. And article 931-1 provides that a gift with a defect of
+form *"ne peut faire l'objet d'une confirmation. Elle doit être refaite en la forme légale"*, the only
+opening being confirmation or voluntary performance by the donor's heirs after his death, which waives
+their objections. We ask that the covenant in the 1.5 draft §5.3 — not to plead a want of form or of
+consideration — not be read as a cure of that kind: it binds the Dedicator's own pleading, and is not a
+re-making in legal form.
+
 ## Question 2: the law side
 
 **A Japanese decision on the gap §8.6 fills (added 2026-11-20).** The IP High Court (4 October 2023,
