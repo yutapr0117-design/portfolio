@@ -478,7 +478,7 @@ of communication with their submitters**."*
 |---|---|---|---|
 | 2025-07-18 | 承認 | WordNet（legacy）/ CDDL1.1（legacy）/ **BSD-3-Clause-Open-MPI（regular）** | — |
 | 2025-11-21 | 否決 | AFN License | *"does not comply with the OSD"* |
-| 2025-12-19 | 否決 | Orivex Syscall License | **3 つ**: *"multiple drafting problems"* / *"Submitter has not responded to legal feedback"* / *"did not supply full information for the review request"* |
+| 2025-12-19 | 不承認を勧告、理事会が採択（集計上は否決） | Orivex Syscall License | [議事録](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L41)で委員会が挙げた理由は **3 つ**: *"multiple drafting problems"* / *"Submitter has not responded to legal feedback"* / *"did not supply full information for the review request"* |
 | 2025-12-19 | 取り下げ | NIST Software License（Legacy）/ **Irrevocable MIT License** | 委員会による withdraw |
 | 2026-02-20 | 否決 | IDCIYMI-1.x / **Project Tick GPL** | 後者: *"ambiguities in drafting make it impossible to determine whether or not it complies with the OSD"* |
 | 2026-02-20 | 承認 | NIST Software License（Legacy）| **一度取り下げてから承認された** |
