@@ -160,3 +160,27 @@ def tools489(draft_version: str) -> tuple:
         (["_lib_rounds_inventory.py", "--self-test"], r"self-test: ([1-9]\d*) / \1 inventory checks passed"),
         (["census_board_self_identification.py", "--self-test"], r"self-test: ([1-9]\d*) passed / \1"),
     )
+
+
+_FAIL_LINE = None
+
+
+def failure_excerpt(stdout: str, stderr: str, limit: int = 4) -> str:
+    """Check 489 で落ちた道具の出力から、どの対照が落ちたかを示す行を拾う (2026-12-03・統合の観測: 末尾 160 字だけでは
+    mutation_interrupt_selftest の 8 件のどれが落ちたかを読めなかった)。失敗を名指す行を最大 limit 行、最後に末尾の 1 行。
+
+    >>> failure_excerpt('case a ok\\n{"mode": "gate", "ok": false}\\nself-test: 7 passed / 8\\n', '')
+    '{"mode": "gate", "ok": false} | self-test: 7 passed / 8'
+    >>> failure_excerpt('', 'Traceback (most recent call last):\\n  x\\nRuntimeError: boom\\n')
+    'RuntimeError: boom'
+    """
+    import re
+    global _FAIL_LINE
+    if _FAIL_LINE is None:
+        _FAIL_LINE = re.compile(r'FAIL|"ok": false|\bFalse\b|failed|Error:|ERROR|STOP:|not ok')
+    lines = [ln.strip() for ln in (stdout + "\n" + stderr).splitlines() if ln.strip()]
+    picked = [ln[:200] for ln in lines if _FAIL_LINE.search(ln) and not ln.startswith("Traceback")][:limit]
+    last = lines[-1][:200] if lines else ""
+    if last and last not in picked:
+        picked.append(last)
+    return " | ".join(picked)
