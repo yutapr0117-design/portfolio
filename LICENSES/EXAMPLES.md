@@ -458,6 +458,12 @@ A testing service evaluates a model using an ACD benchmark and a customer’s se
 
 [ACD-1.0 §6.1](ACD-1.0.txt#L261) · [ACD-1.4 §6.1](ACD-1.4.txt#L333).
 
+### A distributor dedicates only its own plug-in
+
+A company distributes an upstream ACD application and applies ACD to its own plug-in. The public-discussion no-conditions clause speaks of You in respect of the Work. The candidate expressly qualifies that statement for a person acting as a Dedicator. Assess a purported undertaking against the company’s role for the specific component: receiving the application and making a dedication for the plug-in are two different acts.
+
+[ACD-1.0 §10.1](ACD-1.0.txt#L390) · [ACD-1.4 §10.1](ACD-1.4.txt#L471).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
