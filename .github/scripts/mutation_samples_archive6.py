@@ -826,13 +826,13 @@ MUTATIONS_ARCHIVE6 = [
 },
     {
     "name": "Check 476c: 材料表の「承認済みに無い仕掛け」の表で、作品を超える許諾を 6 本と書く —— 476c は入口の段の 1 か所しか読まず、同じ数を繰り返す表は census と照合されていなかった",
-    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md",
+    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS-DEVICES.md",
     "find": "141 本のうち 0 本（作品を超える許諾の 7 本はすべて条件を持つ",
     "replace": "141 本のうち 0 本（作品を超える許諾の 6 本はすべて条件を持つ",
 },
     {
     "name": "Check 476c: 材料表の表で、AI を名指す承認済みの本を 1 本と書く —— 「名指す本は 0」は census の結論文に依るのに、表の側の数は照合していなかった",
-    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md",
+    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS-DEVICES.md",
     "find": "承認済みで AI を名指す本は 0（gap (a) と同じ測定）",
     "replace": "承認済みで AI を名指す本は 1（gap (a) と同じ測定）",
 },
