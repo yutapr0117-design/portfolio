@@ -1,8 +1,8 @@
 ---
 file: .github/scripts/_lib_gate_pin.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-25
-canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 29 / 31) / docs/architecture/check-repository-consistency-map.md (504)
+last-updated: 2026-12-03
+canonical-ref: LICENSES/ACD-1.5-CHANGELIST-3.md (合議の記録・議題 29) / LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 31) / docs/architecture/check-repository-consistency-map.md (504)
 ---
 
 # .github/scripts/_lib_gate_pin.py

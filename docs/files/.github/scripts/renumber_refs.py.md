@@ -1,8 +1,8 @@
 ---
 file: .github/scripts/renumber_refs.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
-canonical-ref: LICENSES/CLAUSE-MAP-1.4-1.5.tsv (条の対応) / LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 20)
+last-updated: 2026-12-03
+canonical-ref: LICENSES/CLAUSE-MAP-1.4-1.5.tsv (条の対応) / LICENSES/ACD-1.5-CHANGELIST-3.md (合議の記録・議題 20)
 ---
 
 # .github/scripts/renumber_refs.py
