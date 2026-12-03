@@ -120,7 +120,9 @@ ACD-1.4: [§7.1](ACD-1.4.txt#L376) · [§7.2](ACD-1.4.txt#L380) · [§2.7](ACD-1
 
 A producer applies ACD to a recording it owns. A developer proposes to train on the recording and publish a recognisable imitation of a speaker. Identify the producer’s rights in the recording and the person whose voice is used. Section 11.4 expressly excludes privacy, publicity, personality and data-protection permissions. What other authority the developer may need depends on the use and the applicable law.
 
-ACD-1.4: [§6.1](ACD-1.4.txt#L333) · [§11.4](ACD-1.4.txt#L519).
+Change one fact: the speaker is also the Dedicator. Section 5.2(d) then matters for a claim the speaker brings under their own publicity rights over a permitted use of the Work. It contains a false-representation exception. Check what the published imitation claims about the speaker’s endorsement before relying on that promise.
+
+ACD-1.4: [§6.1](ACD-1.4.txt#L333) · [§11.4](ACD-1.4.txt#L519) · [§5.2](ACD-1.4.txt#L280).
 
 ### A recipient brings a patent suit
 
