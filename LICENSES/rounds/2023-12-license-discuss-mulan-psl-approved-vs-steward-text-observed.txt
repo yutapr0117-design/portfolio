@@ -1,0 +1,218 @@
+Source: OSI license-discuss public archive, 2023-December.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-03)
+Source-copy-mtimes-UTC: license-discuss-2023-December.txt=2026-10-24T12:28:45Z
+Messages: 2 selected from 4 subject-filter matches.
+Subject-filter: literal "Question Mulan Permissive Software License"
+Selected-subjects: ["Question Mulan Permissive Software License"]
+Senders: Stefano Maffulli, McCoy Smith
+Position: Not addressed to us. Observed. The messages are kept whole.
+
+----- begin verbatim -----
+From stefano at opensource.org  Mon Dec  4 16:28:15 2023
+From: stefano at opensource.org (Stefano Maffulli)
+Date: Mon, 4 Dec 2023 17:28:15 +0100
+Subject: [License-discuss] Question Mulan Permissive Software License
+In-Reply-To: <D191CCFB-E885-43AD-89E4-95AE55863F53@moorcrofts.com>
+References: <D191CCFB-E885-43AD-89E4-95AE55863F53@moorcrofts.com>
+Message-ID: <CAH=j4iSt8pY6uuW3zCNdVCUK+xoGSAjCEw9eqvWShbSkgH+kAw@mail.gmail.com>
+
+Thanks Andrew. The entry has been corrected, with the link to the version
+2... There is a time difference I noticed though: The v2 was submitted on
+December 3, 2019 and the text of the submitted version says "december
+2019". But the text of the steward version mentions January 2020, still
+calling the license v2.
+
+I updated the page with the text of the license originally submitted. I
+haven't had the chance to double-check if there are any differences between
+the versions from Dec and the January one.
+
+/stef
+
+On Sat, Dec 2, 2023 at 8:04?PM Andrew Katz via License-discuss <
+license-discuss at lists.opensource.org> wrote:
+
+> Hi All
+>
+>
+>
+> I?ve just been reviewing the Mulan Permissive Software License (SPDX:
+> mulanpsl-2.0). The OSI page relating to this (approved) license is here:
+>
+>
+>
+> https://opensource.org/license/mulanpsl-2-0/
+>
+>
+>
+> However, the link to the original license steward?s version links to an
+> associated license, the Mulan Public License 2.0 (which at a quick glance
+> is a form of copyleft licence and is not approved by the OSI). They also
+> seem to have come up with their own SPDX-like identifier, which is not on
+> the SPDX database (I?ll raise this with the SPDX team):
+>
+>
+>
+> http://license.coscl.org.cn/MulanPubL-2.0
+>
+>
+>
+> The correct link appears to be here:
+> https://license.coscl.org.cn/MulanPSL2
+>
+>
+>
+> Many thanks
+>
+>
+>
+>
+>
+>
+>
+> Andrew
+>
+>
+>
+>
+>
+>
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not
+> necessarily those of the Open Source Initiative. Official statements by the
+> Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-discuss mailing list
+> License-discuss at lists.opensource.org
+>
+> http://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20231204/6ce5a15e/attachment.html>
+
+From mccoy at lexpan.law  Mon Dec  4 17:11:11 2023
+From: mccoy at lexpan.law (McCoy Smith)
+Date: Mon, 4 Dec 2023 09:11:11 -0800
+Subject: [License-discuss] Question Mulan Permissive Software License
+In-Reply-To: <501FCEB0-F13D-4607-AAED-E6E3543C976B@moorcrofts.com>
+References: <D191CCFB-E885-43AD-89E4-95AE55863F53@moorcrofts.com>
+ <CAH=j4iSt8pY6uuW3zCNdVCUK+xoGSAjCEw9eqvWShbSkgH+kAw@mail.gmail.com>
+ <501FCEB0-F13D-4607-AAED-E6E3543C976B@moorcrofts.com>
+Message-ID: <204f01da26d4$e1cfdfb0$a56f9f10$@lexpan.law>
+
+There are some differences between the OSI approved version and the latest (Jan 2020) version. Most cosmetic, some potentially substantive.
+
+Andrew, I?ll send you and Bjorn a diff between the two.
+
+[I?ve got a project where I?m doing lots of diffs for the OSI license list corpus so I can do this stuff pretty quick now]
+
+ 
+
+From: License-discuss <license-discuss-bounces at lists.opensource.org> On Behalf Of Andrew Katz via License-discuss
+Sent: Monday, December 4, 2023 8:35 AM
+To: license-discuss at lists.opensource.org
+Cc: Andrew Katz <Andrew.Katz at moorcrofts.com>; Bjorn Lundell <bjorn.lundell at his.se>
+Subject: Re: [License-discuss] Question Mulan Permissive Software License
+
+ 
+
+Thanks Stef
+
+ 
+
+Bj?rn also noticed the issue with the timing and the (potentially different) two versions (I failed to do so). I don?t have time to do a diff right now, as I?m about to head to Japan for the Open Compliance Summit, but unless some kind person has done this by the time I return, I will do it then.
+
+ 
+
+Thanks for getting onto this so quickly. 
+
+ 
+
+All the best
+
+ 
+
+ 
+
+Andrew
+
+ 
+
+ 
+
+ 
+
+From: Stefano Maffulli <stefano at opensource.org <mailto:stefano at opensource.org> >
+Date: Monday, 4 December 2023 at 16:28
+To: "license-discuss at lists.opensource.org <mailto:license-discuss at lists.opensource.org> " <license-discuss at lists.opensource.org <mailto:license-discuss at lists.opensource.org> >
+Cc: Andrew Katz <Andrew.Katz at moorcrofts.com <mailto:Andrew.Katz at moorcrofts.com> >, Bjorn Lundell <bjorn.lundell at his.se <mailto:bjorn.lundell at his.se> >
+Subject: Re: [License-discuss] Question Mulan Permissive Software License
+
+ 
+
+Thanks Andrew. The entry has been corrected, with the link to the version 2... There is a time difference I noticed though: The v2 was submitted on December 3, 2019 and the text of the submitted version says "december 2019". But the text of the steward version mentions January 2020, still calling the license v2.
+
+ 
+
+I updated the page with the text of the license originally submitted. I haven't had the chance to double-check if there are any differences between the versions from Dec and the January one. 
+
+ 
+
+/stef
+
+ 
+
+On Sat, Dec 2, 2023 at 8:04?PM Andrew Katz via License-discuss <license-discuss at lists.opensource.org <mailto:license-discuss at lists.opensource.org> > wrote:
+
+Hi All
+
+ 
+
+I?ve just been reviewing the Mulan Permissive Software License (SPDX: mulanpsl-2.0). The OSI page relating to this (approved) license is here: 
+
+ 
+
+https://opensource.org/license/mulanpsl-2-0/
+
+ 
+
+However, the link to the original license steward?s version links to an associated license, the Mulan Public License 2.0 (which at a quick glance is a form of copyleft licence and is not approved by the OSI). They also seem to have come up with their own SPDX-like identifier, which is not on the SPDX database (I?ll raise this with the SPDX team):
+
+ 
+
+http://license.coscl.org.cn/MulanPubL-2.0
+
+ 
+
+The correct link appears to be here: https://license.coscl.org.cn/MulanPSL2
+
+ 
+
+Many thanks
+
+ 
+
+ 
+
+ 
+
+Andrew
+
+ 
+
+ 
+
+ 
+
+_______________________________________________
+The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Official statements by the Open Source Initiative will be sent from an opensource.org <http://opensource.org>  email address.
+
+License-discuss mailing list
+License-discuss at lists.opensource.org <mailto:License-discuss at lists.opensource.org> 
+http://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20231204/d2e4d01c/attachment.html>
+

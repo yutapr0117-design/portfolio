@@ -134,3 +134,59 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** 広い補償の義務を持つ文書が OSD に反すること。ACD が補償の義務を持たないことが承認の理由になること。
 
 **反映**: §5.2(b)・§10.1 の説明の材料（Fontana 氏 2026-12-02「広い補償の義務は open source の原則と緊張し、衝突しうる」・「AUP という名で置くのは妙」—— ACD に無い義務への懸念・有利だが個人の傾き。against / objection-map / SUBMISSION-MATERIALS への運びはドシエ役へ）/ B15（弱い材料・ドシエ役へ）/ errata なし。
+## 1.518 委員長が新しい版の提出に求めたもの ——「前に承認された版との違いと、なぜ変えたか」（Smith 氏 2026-05）・古い版は superseded に・click-wrap の形（Berkus 氏 2026-03）（B13・SUBMISSION-MATERIALS の英文の理由・2026-12-03）
+
+**方法**: 機械層の census の直し（PR 5328・引用した行と発言者を取り違えない）で候補に戻る会話のうち、"Python-2.0.1 and CNRI-Python-GPL-Compatible"（`license-discuss` 2026-03・8 通）と "Submission: Python-2.0.1"（`license-review` 2026-03〜05・4 通）を全文で読み、決める側の 4 通を rounds/ に無改変で置いた。役は `_lib_dossier.CHAIR_TERMS` の在任の表で確かめた（Smith 氏は 2026-01 から委員長）。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| [*"OSI doesn't approve separate parts of licenses, unless they are themselves stand-alone licenses being used in that way"*](rounds/2026-05-license-review-python-201-smith-explain-differences-observed.txt#L37-L38) / [*"have a clear understanding of are the differences between older licenses that have been approved and what the current license for which approval is requested"*](rounds/2026-05-license-review-python-201-smith-explain-differences-observed.txt#L38-L41) / [*"the diff file isn't helping much as it doesn't really highlight differences, it just shows whole blocks that might or might not be identical being swapped out"*](rounds/2026-05-license-review-python-201-smith-explain-differences-observed.txt#L41-L44) / [*"how they differ from the license or licenses that have been approved in the past, and why those changes were made"*](rounds/2026-05-license-review-python-201-smith-explain-differences-observed.txt#L48-L50) | McCoy Smith 氏 2026-05-14（委員長・`license-review`） | **ACD への求めとして読む。** 1.0 を両リストに出し、1.4 を確定版にした ACD は、版の違いとその理由を英語で示す側に立つ |
+| [*"2.0 will likely be tagged (if 2.0.1 is approved) as superseded"*](rounds/2026-03-license-discuss-python-201-berkus-chestek-smith-observed.txt#L156-L157) / [*"someone needs to submit it through the license approval process"*](rounds/2026-03-license-discuss-python-201-berkus-chestek-smith-observed.txt#L147-L148) | 同じ人 2026-03-17（委員長・`license-discuss`） | 新しい版の承認は正式な提出による。古い版は superseded と印され、自発的に引退させることもできる |
+| [*"The OSI generally only reacts to requests for license approval, it doesn't generally approve licenses without them being submitted."*](rounds/2026-03-license-discuss-python-201-berkus-chestek-smith-observed.txt#L43-L45) | Pamela Chestek 氏 2026-03-16（在任の表の任期を 2025-03 に終えた後の通・事務所の署名） | 手続きの事実 |
+| [*"CNRI-Python-GPL-Compatible is written as a click-wrap agreement rather than a license. I don't know if this makes it non-approvable."*](rounds/2026-03-license-discuss-python-201-berkus-chestek-smith-observed.txt#L27-L28) | Josh Berkus 氏 2026-03-08（在任の表の任期を 2026-02 に終えた後の通） | 受諾の手順を持つ形への疑問。ACD §2.3 は受諾を要しないので当たらない |
+
+**ACD への当て。** (1) **英文の理由（B13）**: `SUBMISSION-MATERIALS.md` は、変更の一覧の理由の句を 2026-11-16 に外し、英語で読める理由が日本語の CHANGELIST だけになったと認め、投稿の日に英文の理由の 1 枚を作ると書く。今の委員長が別の提出に、版の違いと「なぜ変えたか」を求め、ブロックを入れ替えるだけの diff では足りないと書いた —— その 1 枚は、審査の側が実際に求める材料である。(2) **1 本の文書であること**: ACD の §3・§4・§5 は 1 つの文書の中の並んだ部分で、別々に承認を求める部分ではない。Smith 氏の「部分は承認しない」は当たらない。(3) **click-wrap**: §2.3 は受諾も同意も要しない。
+
+**逆側。** (1) Python は既存のライセンスの新しい版で、ACD は新しいライセンスである。superseded の扱いは、承認された古い版が在るときの話で、ACD の 1.0〜1.3 は承認されていない。(2) Smith 氏の求めは、混み入った Python のライセンスの束への文で、どの提出にも課す規則として書かれていない。(3) 英文の理由を作っても、理由が審査者を納得させるかは別である。
+
+**この節が establish しないこと。** 理由の 1 枚が無いと不承認になること。ACD の版の積み重ねが審査で不利なこと。
+
+**反映**: SUBMISSION-MATERIALS の「変更ごとの英文の理由」の行（今の委員長の 2026-05-14 の求めを根拠に足す・ドシエ役へ）/ REVISION-PROTOCOL・READY-TO-SUBMIT（1.0 → 1.4 の違いと理由を英語で 1 枚に・投稿の日でなく先に作るかは合議へ）/ B13（審査者の理解の費用・ドシエ役へ）/ errata なし。
+
+## 1.519 承認した本文と、管理者が後で出した同じ名の版が食い違っていた —— Mulan PSL v2（Maffulli 氏・Smith 氏 2023-12）（§16.4・凍結・2026-12-03）
+
+**方法**: 同じ直しで戻る "Question Mulan Permissive Software License"（`license-discuss` 2023-12・4 通）を全文で読み、決める側の 2 通を rounds/ に無改変で置いた。起こしは参加者の Katz 氏（決める側ではない）で、OSI の頁の管理者の版へのリンクが別のライセンス（Mulan Public License）を指していると知らせた。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| [*"the text of the steward version mentions January 2020, still calling the license v2"*](rounds/2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt#L22-L23) / [*"I updated the page with the text of the license originally submitted."*](rounds/2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt#L25-L25) | Stefano Maffulli 氏 2023-12-04（OSI の事務局長・opensource.org のアドレス） | OSI は、提出された本文を承認した本文として頁に置き直した |
+| [*"There are some differences between the OSI approved version and the latest (Jan 2020) version."*](rounds/2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt#L104-L104) [*"Most cosmetic, some potentially substantive."*](rounds/2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt#L104-L104) | McCoy Smith 氏 2023-12-04（委員長ではない・在任の表） | 同じ名と版番号の下で、承認した本文と管理者の本文が離れていた |
+
+**ACD への当て。** ACD-1.4 §16.4 は、名と識別子を持つ改変した本文の配布を Steward の新しい版だけに限り、[*"so that each name and identifier in this family continues to denote one fixed text"*](ACD-1.4.txt#L678-L679) と目的を書く。凍結した本文は Check 453 が sha256 で固定する。Mulan PSL v2 で起きた「同じ v2 の名で 2 つの本文」を、ACD は文書の規則と repo の固定の両方で防ぐ側に立つ。
+
+**逆側。** (1) 食い違いは承認の後に管理者の側で起きたもので、OSI は提出された本文を正とした —— 審査の手続きが既にこの型を吸収している。(2) ACD の Steward は 1 人で（B12）、規則を守るのも同じ 1 人である。(3) Smith 氏の「実質的かもしれない」は、差の中身を示していない。
+
+**この節が establish しないこと。** OSI が版の固定の仕組みを承認の条件にしていること。
+
+**反映**: B12 の逆側の材料（版の固定は 1 人の Steward でも検査できる形で在る）/ submission-reference の「どの写しも同じ本文」の行の補い（審査の側で実際に起きた食い違いの例・採掘の冊）/ errata なし。
+
+## 1.520 審査の手順の側の 3 つ ——「提出者に議論の要約を持たせては」と「pro se の要約は pro se のライセンスと同じ扱い」（2019）・「承認が今要る事情があるか」（2024）・「legacy の承認は新しいライセンスより緩い」「内部の利用への義務は Freedom Zero に反する」（2025）（B1・B2・§10.1・2026-12-03）
+
+**方法**: 同じ直しで戻る "The pro se license constructor"（`license-discuss` 2019-03・9 通）、"CDDL 1.1"（`license-review` 2024-07〜09・7 通）、"Legacy license suggestion: WordNet"（`license-review` 2025-04〜07・9 通）を全文で読み、決める側の 5 通を rounds/ に無改変で置いた。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| [*"what if the license submitter was asked to maintain the PEP."*](rounds/2019-03-license-discuss-pro-se-pep-chestek-villa-observed.txt#L42-L43) | Pamela Chestek 氏 2019-03-19（委員長・在任の表） | 提出者が提案・議論・決定の要約を持つ案。ACD の反論の台帳（objection-map・against）はこの形で、有利 |
+| [*"for some (many?) submitters it is hard to tell wheat from chaff."*](rounds/2019-03-license-discuss-pro-se-pep-chestek-villa-observed.txt#L103-L104) / [*"But I suppose we could also just deal with pro se summaries the same way we deal with pro se licenses."*](rounds/2019-03-license-discuss-pro-se-pep-chestek-villa-observed.txt#L109-L110) | Luis Villa 氏 2019-03-19（2019-03 の役は確かめていない） | **不利（B1）。** 弁護士でない提出者の要約は、弁護士でない人のライセンスと同じく割り引いて読まれうる |
+| [*"Why do you ask? Do you have a current need for the license to be approved?"*](rounds/2024-07-license-review-cddl-11-chestek-current-need-observed.txt#L21-L21) / [*"Then someone needs to formally submit it for review."*](rounds/2024-07-license-review-cddl-11-chestek-current-need-observed.txt#L64-L64) | Pamela Chestek 氏 2024-07-24・2024-09-10（委員長） | 承認を求める者に、今要る事情を問う（B2） |
+| [*"The obligations apply to internal use. That violates Freedom Zero."*](rounds/2025-04-license-review-wordnet-smith-legacy-less-stringent-observed.txt#L25-L25) / [*"I think the legacy approval is less stringent for the sort of things I've outlined above than for newer licenses."*](rounds/2025-04-license-review-wordnet-smith-legacy-less-stringent-observed.txt#L36-L38) | McCoy Smith 氏 2025-04-30（本人が理事として書くのではないと断る・委員長ではない） | 内部の利用に義務を課さないことは ACD §10.1 の形で有利。legacy の緩さは新しいライセンスの ACD には効かない |
+
+**ACD への当て。** (1) **台帳（有利）**: 委員長が 2019 年に出した「提出者が要約を持つ」形を、ACD は objection-map と against で既にとっている。(2) **B1（不利）**: 同じ会話で Villa 氏は、提出者は重要な指摘とそうでないものを見分けにくく、その要約も pro se のライセンスと同じに扱えばよいと書いた —— 弁護士でない人と AI が書いた ACD の台帳は、その割り引きを受けうる。(3) **B2**: 2024 年の委員長は、承認を求める者に「今要る事情」を問うた。ACD の実使用が 1 リポジトリであることは、この問いへの答えを弱くする。(4) **§10.1（有利）**: Smith 氏は内部の利用への義務を Freedom Zero への違反と読む。ACD は受け手に何も課さない。(5) **新しいライセンスの重さ**: legacy の承認は緩い —— ACD はその道を使えず、新しいライセンスの重い審査を受ける。
+
+**逆側。** (1) Chestek 氏の 2019 年の文は問いの形の案で、手続きとして採られた記録は読んでいない。(2) Villa 氏の文は 2019 年の 1 人の文で、規則ではない。(3) Chestek 氏の 2024 年の問いは、提出されていない古いライセンスの承認を勧めた人への問いで、新しい提出にいつも課す要件としては書かれていない。(4) Smith 氏は Freedom Zero が OSD の一部でないと自分で書き、2025-05-05 には読みが分かれうると書いた。
+
+**この節が establish しないこと。** 台帳を持つことが審査で有利になること。新しいライセンスに legacy より重い基準が文書で定められていること。
+
+**反映**: B1（Villa 氏 2019「pro se の要約は pro se のライセンスと同じ扱い」・不利・ドシエ役へ）/ B2（Chestek 氏 2024「承認が今要る事情があるか」・ドシエ役へ）/ §10.1 の説明の材料（Smith 氏 2025 の Freedom Zero）/ objection-map の冒頭の説明（2019 年の委員長の案の形・ドシエ役へ）/ errata なし。
+
+同じ直しで戻る残りの会話も全文で読んだ —— "OSI definition"（`license-discuss` 2021-01）は法人を締め出すライセンスが OSD 5 に反するという既存の読みの確認で（ACD §4.3 は利用者の属性・規模・目的に条件を付けない）、"Google v. Oracle"（2021-04）は判決の紹介、"License pages cleanup project underway"（2023-03）は承認済みの一覧の頁と 2007 年より前の承認の記録の探索で、どれも新しい論点はない。

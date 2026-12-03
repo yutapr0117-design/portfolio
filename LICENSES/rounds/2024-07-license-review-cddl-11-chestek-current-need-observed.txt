@@ -1,0 +1,88 @@
+Source: OSI license-review public archive, 2024-July.txt, 2024-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-03)
+Source-copy-mtimes-UTC: license-review-2024-July.txt=2026-10-24T12:27:26Z; license-review-2024-September.txt=2026-10-24T12:25:42Z
+Messages: 2 selected from 7 subject-filter matches.
+Subject-filter: literal "CDDL 1.1"
+Selected-subjects: ["CDDL 1.1"]
+Senders: Pamela Chestek
+Position: Not addressed to us. Observed. The messages are kept whole.
+
+----- begin verbatim -----
+From pamela.chestek at opensource.org  Thu Jul 25 06:10:39 2024
+From: pamela.chestek at opensource.org (Pamela Chestek)
+Date: Wed, 24 Jul 2024 23:10:39 -0700
+Subject: [License-review] CDDL 1.1
+In-Reply-To: <SA0P105MB03400EE3393338E8EAED6D7FBBAC2@SA0P105MB0340.NAMP105.PROD.OUTLOOK.COM>
+References: <SA0P105MB03400EE3393338E8EAED6D7FBBAC2@SA0P105MB0340.NAMP105.PROD.OUTLOOK.COM>
+Message-ID: <962bbf5e-4a38-48fc-a670-23ea9e34f3d1@opensource.org>
+
+Brian,
+
+Why do you ask? Do you have a current need for the license to be approved?
+
+Pam
+
+Pamela S. Chestek
+Chair, License Committee
+Open Source Initiative
+
+On 7/18/2024 1:51 PM, Warner, Brian (TS3K) via License-review wrote:
+> Hi,
+>
+> I searched the list archives and didn't see a submission for CDDL 1.1 (my apologies if I missed it). I know it's been around for quite a while, but if it wasn't submitted in the past would it make sense to add it?
+>
+> I diffed the text in case it helps. The differences between 1.0 and 1.1 appear to be:
+>
+> 1. Oracle is the initial license steward, not Sun
+> 2. Section 6.3 is new: "If You assert a patent infringement claim against Participant alleging that the Participant Software directly or indirectly infringes any patent where such claim is resolved (such as by license or settlement) prior to the initiation of patent infringement litigation, then the reasonable value of the licenses granted by such Participant under Sections 2.1 or 2.2 shall be taken into account in determining the amount or value of any payment or license."
+> 3. Section 7 is changed to remove the words "LOST PROFITS"
+> 4. A choice of venue was added: "NOTICE PURSUANT TO SECTION 9 OF THE COMMON DEVELOPMENT AND DISTRIBUTION LICENSE (CDDL)
+> The code released under the CDDL shall be governed by the laws of the State of California (excluding conflict-of-law provisions). Any litigation relating to this License shall be subject to the jurisdiction of the Federal Courts of the Northern District of California and the state courts of the State of California, with venue lying in Santa Clara County, California."
+>
+> Thanks,
+> Brian
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+-- 
+
+
+
+From pamela.chestek at opensource.org  Tue Sep 10 12:22:51 2024
+From: pamela.chestek at opensource.org (Pamela Chestek)
+Date: Tue, 10 Sep 2024 08:22:51 -0400
+Subject: [License-review] CDDL 1.1
+In-Reply-To: <3e89da85-61a9-4e5d-972c-a33d8f699aff@berkus.org>
+References: <SA0P105MB03400EE3393338E8EAED6D7FBBAC2@SA0P105MB0340.NAMP105.PROD.OUTLOOK.COM>
+ <962bbf5e-4a38-48fc-a670-23ea9e34f3d1@opensource.org>
+ <3e89da85-61a9-4e5d-972c-a33d8f699aff@berkus.org>
+Message-ID: <08152258-9059-437d-abb2-726415c2654f@opensource.org>
+
+Then someone needs to formally submit it for review.
+
+Pam
+
+Pamela S. Chestek
+Chair, Licensing Committee
+Open Source Initiative
+
+On 9/9/2024 7:02 PM, Josh Berkus wrote:
+> On 7/24/24 23:10, Pamela Chestek wrote:
+>>
+>> Why do you ask? Do you have a current need for the license to be 
+>> approved?
+>
+> Based on some license scanning I've done of Java projects, CDDL 1.1 is 
+> pretty widely adopted within some sets of still-popular Java 
+> libraries. In general, those libraries released with CDDL 1.0 seem to 
+> have mostly updated to 1.1.? So I'd like to see us rule on the update.
+>
+> One of the attorneys needs to weigh in, though, I can't make heads or 
+> tails of the new patent provision.
+>
+
+
+
