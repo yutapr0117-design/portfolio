@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "covenants.noCollateralObligationByDedicator",
+  "observedValue": true,
+  "descriptorClause": "5.2",
+  "relatedClause": "5.1",
+  "scenario": "A user agrees to pay for delivery of a physical copy and later invokes the no-collateral-obligation field.",
+  "supportedReading": "Section 5.2(b) addresses collateral obligations imposed by the Dedicator in respect of the Work and expressly distinguishes an agreed payment for a copy or separate service.",
+  "unsupportedInference": "The flag cancels an agreed delivery charge."
+}
