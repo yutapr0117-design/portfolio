@@ -1,0 +1,10 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "reservationsAndLimits.patentRetaliation",
+  "observedValue": false,
+  "descriptorClause": "8.2",
+  "scenario": "A recipient starts a patent lawsuit involving a third party.",
+  "supportedReading": "The instrument contains no patent-retaliation trigger for the patent licences it grants.",
+  "unsupportedInference": "The flag proves that all patents asserted in the lawsuit are licensed."
+}
