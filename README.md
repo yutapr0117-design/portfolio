@@ -10,7 +10,7 @@
 > **[`LICENSES/REVIEWERS.md`](LICENSES/REVIEWERS.md)** — it is in English and states the
 > submission status, where the authoritative text is, and how to verify each claim.
 >
-> **Want to use the licence?** It is written to be applied by anyone to any work — no project
+> **Want to use the licence?** It is written to be applied by anyone to any work in which they hold rights of their own — no project
 > names and nothing to edit in the text ([`LICENSES/ACD-1.4.txt`](LICENSES/ACD-1.4.txt), §16.3); the
 > one blank, in §16.1's notice template, is filled in your own notice.
 > **Read [`LICENSES/ADOPTING.md`](LICENSES/ADOPTING.md) first**: the text gives you no way to undo
