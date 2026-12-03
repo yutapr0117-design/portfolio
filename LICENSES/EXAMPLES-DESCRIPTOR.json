@@ -320,6 +320,17 @@
       "scenario": "A search pipeline combines an ACD corpus with articles acquired separately from a news provider.",
       "supportedReading": "The mining permission covers the Dedicator's rights in the ACD corpus.",
       "unsupportedInference": "Combining inputs extends that grant to the independent provider's articles."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "permissions.patentUse",
+      "observedValue": true,
+      "descriptorClause": "8.1",
+      "relatedClause": "8.5",
+      "scenario": "A manufacturer relies on the patent-use flag when a claim held by a separate company is asserted.",
+      "supportedReading": "Section 8.1 grants a licence under the defined scope of claims owned or controlled by the Dedicator.",
+      "unsupportedInference": "The flag certifies freedom to operate under patents held by any company."
     }
   ]
 }
