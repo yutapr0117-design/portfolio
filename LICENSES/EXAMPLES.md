@@ -96,7 +96,9 @@ ACD-1.4: [§8.6](ACD-1.4.txt#L435) · [§14.1](ACD-1.4.txt#L585) · [§14.2](ACD
 
 A distributor ships a Japanese rendering of ACD-1.4 with a software package. For use of the original licence name and identifier, check whether the document is identified as a translation and states that the English text prevails. Section 16.4 spells out those requirements. Section 16.6 confines the document rules to the licence text. Review the package’s own coverage notice separately.
 
-ACD-1.4: [§15.4](ACD-1.4.txt#L618) · [§16.4](ACD-1.4.txt#L669) · [§16.6](ACD-1.4.txt#L696).
+For example, a Japanese rendering might say recipients must preserve a copyright notice. A reviewer can compare that sentence with §10.2 in the English text. Section 15.4 gives the English wording priority in a conflict, so the translated sentence supplies no ACD notice-retention condition for the software.
+
+ACD-1.4: [§15.4](ACD-1.4.txt#L618) · [§16.4](ACD-1.4.txt#L669) · [§16.6](ACD-1.4.txt#L696) · [§10.2](ACD-1.4.txt#L475).
 
 ## 2. Cases on particular facts
 
