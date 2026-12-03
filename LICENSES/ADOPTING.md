@@ -28,7 +28,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   performance (in particular a licence of patent claims acquired later, §8.1), remain unsettled;
   receipt of a copy alone does not answer those questions. Either
   way it reaches that recipient only, and no lawyer has checked how it applies here.
-- **You give up credit.** Nobody has to keep your name or any notice (§10.2). You may ask for credit, but a request creates no obligation (Section 10.3 of ACD-1.4; earlier versions say the same under another number); §11.3 leaves a false claim of authorship or endorsement outside the Dedication’s reach.
+- **Credit is optional under ACD.** Recipients may omit your name or any notice (§10.2). If they keep a notice that came with the work, ACD-1.4 §11.3 says that doing so does not represent that you endorsed their version. You may ask for credit, but a request creates no obligation (Section 10.3 of ACD-1.4; earlier versions say the same under another number); §11.3 leaves a false claim of authorship or endorsement outside the Dedication’s reach.
 - **You may also give up claims for uses that happened before you applied it.** §3.2 makes the surrender in §3.1, and any waiver under §3.3, for the full term, and has it include
   *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*, and nothing in it
   limits that to uses after you apply ACD (errata [E96](ACD-1.0.errata-2.md)). Whether a claim that has already arisen
