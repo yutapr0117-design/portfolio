@@ -476,6 +476,12 @@ A user alleges injury from a device running ACD software. The public-discussion 
 
 [ACD-1.0 §14.1](ACD-1.0.txt#L499) · [ACD-1.4 §14.1](ACD-1.4.txt#L585).
 
+### A foundation is described as a person in a review
+
+A foundation reviewing an ACD release encounters a clause referring to a person. The public-discussion construction rule addresses singular and plural wording, examples and references to laws. The candidate adds an express rule that person includes an entity. That resolves a question about the wording in the candidate. Whether the foundation owns the particular right or a representative could act for it still requires evidence.
+
+[ACD-1.0 §15.2](ACD-1.0.txt#L517) · [ACD-1.4 §15.5](ACD-1.4.txt#L622).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
