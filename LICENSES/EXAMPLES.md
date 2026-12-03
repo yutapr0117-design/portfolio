@@ -296,6 +296,12 @@ An old release contains the words Autonomous Commons Dedication without a number
 
 Compare the public-discussion and candidate texts: [1.0 §16.2](ACD-1.0.txt#L564) · [1.4 §16.2](ACD-1.4.txt#L648).
 
+### A procurement form asks for a title warranty
+
+A buyer asks whether moving a component from ACD-1.0 to ACD-1.4 supplies its requested warranty that the supplier owns the necessary rights and that use is free of third-party infringement. Compare the frozen texts: §13.2 has identical wording on both points. The buyer must identify a separate assurance if it needs one. A licence-version update in the bill of materials supplies no evidence that the supplier made that assurance.
+
+[ACD-1.0 §13.2](ACD-1.0.txt#L488) · [ACD-1.4 §13.2](ACD-1.4.txt#L574).
+
 ### A renamed licence retaining the original name
 
 A fork distributes edited terms under a longer title containing Autonomous Commons Dedication. The public-discussion clause names a specific title and identifier. The candidate expressly addresses a name containing the protected name and an identifier containing the protected prefix followed by a digit. A fork that changes the title but keeps the identifier `fork-acd-14` still uses the reserved sequence under §16.4 of version 1.4, which matches without regard to case. If the distributor invokes the Steward exception, §16.5 identifies who holds that role and §16.4 requires checking the proposed number and identifier against earlier texts published by the current or a former Steward, with an exception for identified drafts. A change confined to the software’s own name falls outside these document rules under §16.6.
