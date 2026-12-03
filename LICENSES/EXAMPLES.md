@@ -180,9 +180,9 @@ ACD-1.4: [§3.1](ACD-1.4.txt#L205) · [§3.3](ACD-1.4.txt#L216) · [§4.1](ACD-1
 
 ### An indirect recipient seeks to enforce a promise
 
-A maintainer gives a copy to a distributor, who passes it to a laboratory. The lab invokes a promise made by the original Dedicator. Identify the covenant and check whether it appears in §5.3’s enumerated list. Record the chain of receipt and whether the forum recognises the asserted beneficiary status. If enforcement on that basis fails, assess the permissions in §§3 and 4 independently.
+A maintainer gives a copy to a distributor, who passes it to a laboratory. The lab invokes a promise made by the original Dedicator. For a threat to assert a patent, check whether §8.6 covers the claim and the proposed act. Section 5.3 lists that covenant. If the lab instead complains about a failure to identify excluded contributions, the undertaking appears in §2.6 and falls outside §5.3’s list. That paragraph alone supplies no beneficiary route for this second complaint. Record the chain of receipt and whether the forum recognises the asserted beneficiary status. If enforcement on that basis fails, assess the permissions in §§3 and 4 independently.
 
-ACD-1.4: [§5.3](ACD-1.4.txt#L324) · [§2.8](ACD-1.4.txt#L190) · [§4.1](ACD-1.4.txt#L222).
+ACD-1.4: [§5.3](ACD-1.4.txt#L324) · [§2.8](ACD-1.4.txt#L190) · [§4.1](ACD-1.4.txt#L222) · [§8.6](ACD-1.4.txt#L435) · [§2.6](ACD-1.4.txt#L168).
 
 ### A download portal imposes an account condition
 
