@@ -547,7 +547,7 @@ Licensing Committee の拒否推奨が理事会の議事録に逐語で入って
 **「OSD に適合しない」ではなく「適合を確かめられない」で止まっている** ——
 `review-rules.md` §1.82 が記録した Project Tick GPL の *"ambiguities in drafting make it
 impossible to determine whether or not it complies with the OSD"* と**同じ構造**で、
-**こちらは 2017 年、あちらは近年**。**橋は 1 本ではなく 2 本架かっている。**
+指摘の後の扱いは異なる。2017 年の NOSA 決議は新しい草案の提出を招いた。2026 年 2 月の Project Tick GPL では、理事会は曖昧さを理由に提出を否決する動議を採択した（[議事録](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51)）。
 **⚠ 逆側**: NOSA は**条件と義務を持つ長い契約**で、ACD は §10.1 により条件を持たない。
 **長さの由来が違う**（あちらは義務、こちらは説明）。**だが「読んで確かめられるか」は同じ問いである。**
 
