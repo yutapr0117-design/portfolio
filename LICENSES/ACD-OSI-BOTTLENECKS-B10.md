@@ -177,7 +177,7 @@ Scripting Free Software License の審査で Josh Berkus 氏が提出者に述�
 
 ### 2026-11-16 —— 明示の特許許諾が無ければ強く反対する、共同体にとっての必要を説明せよ（`gap-measurements.md` §1.149・古い節の反映）
 
-Lawrence Rosen 氏 2018-12-13 [*"if a license now is proposed without an express patent grant, I'd object to it vociferously"*](rounds/2018-to-2019-license-discuss-review-process-cited-observed.txt#L43-L44)（ACD の §8 は明示の許諾で、この線に合う）。Henrik Ingo 氏 2019-05 *"The OSI process is as much about policy as it is about technically applying the OSD rules correctly."*、新しいライセンスの提出者は *"fail to even attempt to explain how the new license is necessary or beneficial for the open source community as a whole."* —— B10 の答え（G1）は、提出者の都合ではなく共同体の利益として書く必要がある。**逆側**: どちらも個人の発言で、OSI の決定ではない。Luis Villa 氏 2019-06 がすぐ退けられる類型に挙げた *"incoherently written"* は、B3・B13 の側の危険として残る。
+Lawrence Rosen 氏 2018-12-13 [*"if a license now is proposed without an express patent grant, I'd object to it vociferously"*](rounds/2018-to-2019-license-discuss-review-process-cited-observed.txt#L43-L44)（ACD の §8 は明示の許諾で、この線に合う）。Henrik Ingo 氏 2019-05 [*"The OSI process is as much about policy as it is about technically applying the OSD rules correctly."*](rounds/2018-to-2019-license-discuss-review-process-cited-observed.txt#L396-L397)、同氏がしばしば見たとする、依頼人の必要性や OSD 適合を挙げる法律家の説明について [*"fail to even attempt to explain how the new license is necessary or beneficial for the open source community as a whole."*](rounds/2018-to-2019-license-discuss-review-process-cited-observed.txt#L399-L401) —— B10 の答え（G1）は、提出者の都合ではなく共同体の利益として書く必要がある。**逆側**: どちらも個人の発言で、OSI の決定ではない。Luis Villa 氏 2019-06 がすぐ退けられる類型に挙げた *"incoherently written"* は、B3・B13 の側の危険として残る。
 
 ### 2026-11-16 —— ACD に最も近い型の直近の提出に、要点が見えないと書かれた（PUWL・Fontana 氏 2025-10-01）
 
