@@ -67,7 +67,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | *"What specific business needs were you pursuing that could not be addressed by existing licenses?"*、*"Please, do *not* call your license MPL.  That name's already taken."* | Prabhakar 氏 2005-10-06（MindTree Public License の提出） | B10 と B6。名前の重複を問うた例。ACD の名前と識別子は既存と重ならない（`ACD-OSI-BOTTLENECKS.md` B6） |
 | *"If all you've ever done is talk about your license on license-discuss, it will never be approved."* | Nelson 氏 2004-11-03（"certification mark for "mirbsdksh"?"） | **段 6b を支える。** `license-discuss` での議論は提出ではない。計画は discuss に 30 日置いたあと `license-review` へ出す（`OSI-APPROVAL-PLAN.md` §4） |
 
-**読み。** 2004〜2005 年の決める側は、本文を短く、論評を入れず、1 語の同一性を承認の単位とし、本文の外の説明は本文を縛らないと考えた。ACD の 1.4 の方向（理由の文を外す・本文を変えずに使う・§16.4）はこれと同じ向きにある。
+**読み。** 2004〜2005 年の決める側は、本文の長さを目的に応じて決め、論評を入れず、1 語の同一性を承認の単位とし、本文の外の説明は本文を縛らないと考えた。ACD の 1.4 の方向（理由の文を外す・本文を変えずに使う・§16.4）はこれと同じ向きにある。
 
 **逆側。** 同じ人たちは、新しいライセンスを足すこと自体を費用とみなした（Rosen 氏・Tiemann 氏）。ACD が「同じ向き」であることは、それが新しく足される理由にはならない。
 
