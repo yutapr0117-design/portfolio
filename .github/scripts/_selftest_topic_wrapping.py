@@ -74,7 +74,7 @@ def run_case(repo, case):
         shutil.copyfile(repo / ".github/scripts/census_decision_statements.py", consumer)
         # consumer が module の先頭で import する同じ dir の helper (封筒の形 `_lib_mbox_envelope` ・PR 6116、取得入力の記録 `_lib_census_inputs`) も置く。
         #   無いと threads が ImportError で終わり、対照が出力の欠落 (FileNotFoundError) として落ちる
-        for helper in ("_lib_mbox_envelope.py", "_lib_census_inputs.py"):
+        for helper in ("_lib_mbox_envelope.py", "_lib_census_inputs.py", "_lib_census_rows.py"):
             if (repo / ".github/scripts" / helper).is_file():
                 shutil.copyfile(repo / ".github/scripts" / helper, scripts / helper)
         (root / "LICENSES").mkdir()
