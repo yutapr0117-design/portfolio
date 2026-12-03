@@ -248,3 +248,9 @@ Compare the public-discussion and candidate texts: [1.0 §9.2](ACD-1.0.txt#L369)
 A distributor invokes a separate agreement and says ACD permissions have ended. The public-discussion text opens with an unqualified statement about termination. The candidate adds an instrument-specific limit in its first sentence and confines its description of termination provisions to the Work. Ask which instrument and which permission the distributor means before assessing the demand.
 
 Compare the public-discussion and candidate texts: [1.0 §10.4](ACD-1.0.txt#L405) · [1.4 §10.4](ACD-1.4.txt#L487).
+
+### A claim invoking the Dedicator’s own likeness
+
+A Dedicator features in footage alongside another participant. Version 1.0 describes the limits on rights granted and then says the instrument reaches nothing else. The candidate expressly preserves the Dedicator’s own conduct promises in §5, while retaining the exclusion of privacy permissions. Analyse each participant’s asserted right separately from a promise made by the Dedicator.
+
+Compare the public-discussion and candidate texts: [1.0 §11.4](ACD-1.0.txt#L432) · [1.4 §11.4](ACD-1.4.txt#L519).
