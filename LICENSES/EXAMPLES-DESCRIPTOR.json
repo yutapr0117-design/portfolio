@@ -232,6 +232,17 @@
       "scenario": "A team studying an ACD library requests the author's unpublished benchmark harness.",
       "supportedReading": "The recipient may study and analyse the released library.",
       "unsupportedInference": "The study permission obliges the author to supply tools, support or ongoing access."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "permissions.reverseEngineering",
+      "observedValue": true,
+      "descriptorClause": "4.2",
+      "relatedClause": "2.7",
+      "scenario": "A firmware image combines an ACD codec with an independently licensed radio stack.",
+      "supportedReading": "The Covered Rights licence permits reverse engineering the codec.",
+      "unsupportedInference": "The codec's descriptor supplies permission from the radio-stack owner for the rest of the image."
     }
   ]
 }
