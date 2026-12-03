@@ -286,7 +286,7 @@ A gallery changes an illustration and falsely credits the original artist with c
 
 ### An indirect recipient relies on the patent covenant
 
-A laboratory receives a tool through a reseller and seeks to rely on the original Dedicator’s patent covenant. The public-discussion beneficiary clause enumerates §§5.1 and 5.2. The candidate also names §8.6 and qualifies beneficiary reliance by the effect given to it in the jurisdiction. This gives the laboratory two separate questions to document: which covenant it invokes and whether the forum recognises reliance on that basis.
+A laboratory receives a tool through a reseller and seeks to rely on the original Dedicator’s patent covenant. The public-discussion beneficiary clause enumerates §§5.1 and 5.2. The candidate also names §§2.5 and 8.6 and qualifies beneficiary reliance by the effect given to it in the jurisdiction. This gives the laboratory two separate questions to document: which covenant it invokes and whether the forum recognises reliance on that basis.
 
 [ACD-1.0 §5.3](ACD-1.0.txt#L253) · [ACD-1.4 §5.3](ACD-1.4.txt#L324).
 
