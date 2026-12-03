@@ -42,7 +42,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **反映**: 1c（逐条リファレンスの §11.1・§11.3 の行に有利な材料として・本文は変えない）。入口（REVIEWERS）で §11 を説明するときの材料。
 
-## 1.402 承認はどれも費用を課す、承認の指針は独自性の証明、or later は範囲外 —— Nelson 氏・Rosen 氏・Tiemann 氏（2007）（2026-11-15）
+## 1.402 承認はどれも費用を課す、承認の指針は独自性の証明、Tiemann 氏は GPL 将来版の OSD 適合を先取りできないと述べた —— Nelson 氏・Rosen 氏・Tiemann 氏（2007）（2026-11-15）
 
 "Communication skills"（`license-discuss` 2007-11・`rounds/2007-11-license-discuss-nelson-every-licence-a-cost-observed.txt`）、"AFL 3.0"（`license-discuss` 2007-04・`rounds/2007-04-license-discuss-rosen-uniqueness-observed.txt`）、"When to evaluate dual licenses"（`license-discuss` 2007-12・`rounds/2007-12-license-discuss-tiemann-or-later-scope-observed.txt`）。
 
