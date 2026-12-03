@@ -620,7 +620,7 @@ census の決める側の一覧（DECIDERS）に、OSI の公の宛名で書い�
 | *"The license was also submitted to SPDX for inclusion in its list. Earlier today the team changed the proposed license identifier to avoid potential confusion with Open Invention Network"* | VM (Vicky) Brasseur 氏 2020-12-28（2018〜2020 年に OSI の宛名でも書いていた） | **点検の材料（B6・B11）。** SPDX の側も、既存の団体との混同を避けるために識別子を変えた。ACD を SPDX に出すとき（B11）にも同じ点検が来うる |
 | *"However, before doing moving the conversation to license-discuss, I advise you take the recommendation of several list members and consult a lawyer experienced in license drafting to have them review and rework the document first. The members of license-discuss are unlikely to be happy with playing the role of the lawyer you should be consulting instead. ;-)"* | VM (Vicky) Brasseur 氏 2020-10-20 | **不利な面（B1）。** リストは法律家の代わりにならない、という線で、`review-readings-2.md` §1.233 の Chestek 氏 2020（「review は本物のライセンスに限る」）・§1.234 の Perens 氏と同じ向き。ACD が `license-discuss` に出した 1.0 の議論も、法律家の目の無い文書として同じ物差しで見られうる |
 
-**読み。** 略称が既存の団体や商標と重なることは、2020 年の審査で承認の投票の前に直すべき点として扱われた。ACD の名前の点検（B6）は、これまで「Autonomous」の語（§1.249）と名の主張（#112）を見てきたが、略称「ACD」の衝突は見ていなかった。
+**読み。** Berkus 氏は OIN と既存団体との混同を懸念し、ほかの点が受け入れられた場合にも投票前に略称の変更を求めると述べた。商標侵害の認定や投票の一般要件を記録した発言ではない。ACD の名前の点検（B6）は、これまで「Autonomous」の語（§1.249）と名の主張（#112）を見てきたが、略称「ACD」の衝突は見ていなかった。
 
 **逆側。** OIN の件は、ライセンスの略称が同じ分野（オープンソースの特許）で長く活動する団体の名と同じだった例で、「ACD」と画像ソフトの会社の名は分野が違う。Berkus 氏は自分の目を *"non-lawyer eyes"* と断っている。商標の衝突が実際にあるかは、登録の調査（法律家の問い）を経ないと分からない。略称を変える費用は大きく（識別子、§16.4 の名の規則、既に配った版）、確かめずに変える理由にはならない。
 
