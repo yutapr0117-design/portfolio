@@ -1,11 +1,11 @@
 ---
 file: LICENSES/ACD-1.0.gap-census.md
 audience: licence reviewers, OSI license-discuss / license-review participants, 後任 AI
-last-updated: 2026-12-01
+last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-1.0.gap-measurements.md §1.97 (条件の有無を同じ 141 本で数えた census) / LICENSES/ACD-OSI-BOTTLENECKS.md (gap の扱い)
 ---
 
-# ACD-1.0 gap census —— OSI 承認済み 141 本に 3 つの gap を当てた（2026-11-04）
+# ACD-1.0 gap census —— OSI 承認済み 141 本に 3 つの gap を当てた（2026-12-03）
 
 > **これは何か**: ドシエの gap 論（「既存の承認済みライセンスは X を持たない」）を、**選んだ比較対象ではなく
 > 承認済みの全数**に当てた記録。`gap-measurements.md` §1.97 は同じ 141 本で**条件の有無**を数えた。
@@ -21,8 +21,8 @@ canonical-ref: LICENSES/ACD-1.0.gap-measurements.md §1.97 (条件の有無を�
 
 ## 方法
 
-- **取得**: 2026-11-04T06:20:18Z（UTC）。SPDX `license-list-data` 既定ブランチの `json/licenses.json`
-  （licenseListVersion **8791eda**・releaseDate 2026-10-28）から
+- **取得**: 2026-12-03T01:52:18Z（UTC）。SPDX `license-list-data` commit `cc4fe1ac462bd3ad3c81a07234baf7d9541ee871` の `json/licenses.json`
+  （licenseListVersion **4103e93**・releaseDate 2026-11-25）から
   `isOsiApproved` かつ非 deprecated の識別子を列挙し、各 `text/<id>.txt` を取得した。
 - **母集団の限界**: この表の「承認済み」は SPDX の `isOsiApproved` であって、OSI の一覧そのものではない。2026-11-04 に OSI の
   `/licenses` の頁と突き合わせると、頁に在ってこの表に無いものが 8 本あった（MIT-CMU / NIST-Software / eCos-2.0 / GPL-1.0 / wxWindows /
@@ -317,7 +317,7 @@ gap は**許諾の不在**ではなく**明示の不在**であり、4 条の文
 ## 拾う側へ（このファイルから再利用できるもの）
 
 - **提出文・入口ページで gap を述べるとき**の、全数で下支えされた 1 文:
-  > *Of the 141 OSI-approved, non-deprecated licenses (SPDX list 8791eda), none names text and data mining, machine learning, trained models, or model parameters; the three that impose no conditions (0BSD, MIT-0, Unlicense) do not use the word "patent".*
+  > *Of the 141 OSI-approved, non-deprecated licenses (SPDX list 4103e93), none names text and data mining, machine learning, trained models, or model parameters; the three that impose no conditions (0BSD, MIT-0, Unlicense) do not use the word "patent".*
   **この文と対で必ず置く逆側**: *Permissive licenses with an express patent grant already exist (BSD-2-Clause-Patent, BlueOak-1.0.0, UPL-1.0); the gap is the conjunction, not either half.*
 - **「出力の扱いは新しくない」を先に認める**（GPL-3.0 §2 / Artistic-1.0 §6）——審査者が引く前に引く。
 - **CERN-OHL の Products 条項**は (c) の最も近い先例。**提出参考資料 `submission-reference.md` §2 と入口 `REVIEWERS.md` へは 2026-09-25 に還元済み**（「承認済みライセンスでモデルに届く特許許諾は無い」とは書かず、「モデルを名指しするものは無い」に狭めた）。`against.md` / `comparison.md` への登録は各所有者の判断に委ねる。
