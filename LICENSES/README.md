@@ -1,7 +1,7 @@
 ---
 file: LICENSES/README.md
 audience: 誰でも（ここが入口）
-last-updated: 2026-12-01
+last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシエの分析対象) / LICENSES/ACD-1.4.txt (このリポジトリが 2026-11-23 から適用している本文) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース)
 ---
 
@@ -44,6 +44,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 「うちの国では効かないのでは」 | [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) |
 | その法域の読みが頼る、外から届いた法源と原典の読み | [`ACD-1.0.jurisdictions-sources.md`](ACD-1.0.jurisdictions-sources.md) |
 | **使ってよいか / どう使うか / 法務に何を見せるか** | [`FAQ.md`](FAQ.md)（A22〜A35 は [`FAQ-2.md`](FAQ-2.md)） |
+| **条文を架空の事実に当てるとどう読めるか（例 42 本・英語）** | [`EXAMPLES.md`](EXAMPLES.md) |
 | レビューで来るであろう指摘への回答（総論・OSD・認める弱点） | [`ACD-1.0.review-responses.md`](ACD-1.0.review-responses.md) |
 | 同・条項別 | [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) |
 | 同・条項別の 2 冊目（§12 以降） | [`ACD-1.0.review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md) |
@@ -82,6 +83,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **次版の草案（作業場）** | [`ACD-1.5-DRAFT.txt`](ACD-1.5-DRAFT.txt) |
 | **次版に反映するものの集約点（1.5）** | [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) |
 | 合議の付表（1.5・議題 56 から） | [`ACD-1.5-CHANGELIST-2.md`](ACD-1.5-CHANGELIST-2.md) —— CHANGELIST が byte の advisory を越えたので、議題ごとの突き合わせの表はこちら |
+| 1.5 草案と 1.4 を同じ架空の事実で比べる例（材料・本文役の作業場・入口からは引かない） | [`ACD-1.5-EXAMPLES-MATERIAL.md`](ACD-1.5-EXAMPLES-MATERIAL.md) |
 | 1.4 の変更の記録の分冊（外部レビューと確定前検証の前倒し） | [`ACD-1.4-CHANGELIST-REVIEWS.md`](ACD-1.4-CHANGELIST-REVIEWS.md) |
 | 1.4 の変更の記録の分冊（確定前検証（段 7）・2026-11-06） | [`ACD-1.4-CHANGELIST-VERIFICATION.md`](ACD-1.4-CHANGELIST-VERIFICATION.md) |
 | **93 か月の掘削と仮説の検定** | [`ACD-1.0.dig-2026-09.md`](ACD-1.0.dig-2026-09.md) |
