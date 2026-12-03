@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "permissions.patentUseForTraining",
+  "observedValue": true,
+  "descriptorClause": "8.4",
+  "relatedClause": "8.5",
+  "scenario": "The Work is one input among many in a training corpus.",
+  "supportedReading": "The Dedicator grants the patent permission on the conditions of scope specified in §8.4.",
+  "unsupportedInference": "Every patent claim practised by the trained model is covered merely because the Work was processed."
+}
