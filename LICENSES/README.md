@@ -1,7 +1,7 @@
 ---
 file: LICENSES/README.md
 audience: 誰でも（ここが入口）
-last-updated: 2026-12-01
+last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシエの分析対象) / LICENSES/ACD-1.4.txt (このリポジトリが 2026-11-23 から適用している本文) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース)
 ---
 
@@ -78,6 +78,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **1.3 → 1.4 の変更記録（確定の判断と、草案ヘッダの逐語を含む）** | [`ACD-1.4-CHANGELIST.md`](ACD-1.4-CHANGELIST.md) |
 | **その機械可読記述子（1.4）** | [`ACD-1.4.machine.json`](ACD-1.4.machine.json) / [`ACD-1.4.spdx.xml`](ACD-1.4.spdx.xml) |
 | **1.0 → 1.4 の条ごとの語の差（英語・80 桁）** | [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) —— list に出した 1.0 から、適用している 1.4 への差。`make_redline.py` の出力で、入力が 2 つとも凍結なので変わらない |
+| **1.0 → 1.4 の変更ごとの理由（英語・条ごとの差と、1.1〜1.4 の変更の一覧の全項）** | [`REASONS-1.0-TO-1.4.md`](REASONS-1.0-TO-1.4.md) —— 議題 62。参照の冊で、送る文ではない。新しい主張は足さず、日本語の理由を訳した所は訳と書く |
 | **旧い草案の file 名（案内のみ・本文ではない）** | [`ACD-1.4-DRAFT.txt`](ACD-1.4-DRAFT.txt) —— 凍結済みの 1.3 が名指すので残した |
 | **次版の草案（作業場）** | [`ACD-1.5-DRAFT.txt`](ACD-1.5-DRAFT.txt) |
 | **次版に反映するものの集約点（1.5）** | [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) |

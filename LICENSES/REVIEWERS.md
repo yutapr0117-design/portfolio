@@ -170,7 +170,7 @@ repaired only in a later version. The errata also contain some regressions intro
 in detail is in Japanese (`ACD-1.1-CHANGELIST.md`, `ACD-1.1-SELF-AUDIT.md`). 1.1 → 1.2, 1.2 → 1.3 and 1.3 → 1.4:
 the English change list each draft carried, kept word for word in the appendix of `ACD-1.2-CHANGELIST.md`,
 `ACD-1.3-CHANGELIST.md` and `ACD-1.4-CHANGELIST.md` (the section headed "付録: 確定時点の草案ヘッダ（逐語）"), and for 1.4
-also [`CHANGES-ACD-1.4.txt`](CHANGES-ACD-1.4.txt). Every word changed from 1.0: [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt).
+also [`CHANGES-ACD-1.4.txt`](CHANGES-ACD-1.4.txt). Every word changed from 1.0: [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt). Each change with its recorded reason, clause by clause: [`REASONS-1.0-TO-1.4.md`](REASONS-1.0-TO-1.4.md).
 
 ### From 1.0 to 1.4: selected changes and reasons
 
