@@ -332,7 +332,7 @@ portfolio-1c の T69（1.4 草案の §2.6 に、除外する素材を示す形�
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"The problem is generally that the license is *not *sufficiently compelling to build a community, and the submitter believes it will magically become so if OSI sprinkles approval fairy dust upon it."* / *"So, IMO the problem for some of the proposed licenses is not a lack of OSI's approval, but a lack of interest."* | Bruce Perens 氏 2018-12-18 | **不利な面（B2）。** 採用が少ないライセンスの提出者は、承認が採用を生むと期待している、という見方である。ACD の実使用は 1 リポジトリで（B2）、承認の前に関心を示せていない。審査者がこの線で ACD を読めば、「承認を採用の手段にしようとしている」と見える |
+| *"The problem is generally that the license is *not *sufficiently compelling to build a community, and the submitter believes it will magically become so if OSI sprinkles approval fairy dust upon it."* / *"So, IMO the problem for some of the proposed licenses is not a lack of OSI's approval, but a lack of interest."* | Bruce Perens 氏 2018-12-18 | **不利な面（B2）。** Perens 氏は、一部の提出では承認を得ても関心の乏しさを補えないと指摘した。ACD の B2 で確認された実使用は 1 リポジトリである。採用件数だけから提出者の動機や第三者の関心までは分からない。審査者がこの線で ACD を読めば、「承認を採用の手段にしようとしている」と見える |
 | *"Having been adopted by a wider community than Debian, this is extended to mean that everybody can run Open Source software for any purpose and should not have to hire a lawyer just to run it. Which seems to have a very broad buy-in."* | Bruce Perens 氏 2018-12-18（同じ通） | **有利な面。** ACD は何の条件も課さず（§10.1・1.0 でも §10.1）、受諾も要らない（§2.3）。「動かすために法律家を雇わなくてよい」を、使う人だけでなく配る人と改変する人にまで及ぼした形である（§1.229 の同じ人の 2017 年の文と同じ線） |
 
 **読み。** Perens 氏は、承認を採用の代わりにしようとする提出を疑う。ACD の B2 はこの疑いの的になりうる。一方で、ACD の中身（何も課さない）は、同じ通で Perens 氏が広い支持を得ていると書いた「目的を問わず、法律家なしに動かせる」に合う。
