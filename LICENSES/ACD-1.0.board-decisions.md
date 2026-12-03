@@ -484,7 +484,7 @@ of communication with their submitters**."*
 | 2026-02-20 | 承認 | NIST Software License（Legacy）| **一度取り下げてから承認された** |
 | 2026-04-17 | 承認 | Curl License（legacy）| — |
 | 2026-05-22 | 否決 | Free Archive License 1.0 / Open Source Copyleft License 1.0 / Dolby ATMOS/Vision FOSS 1.0 / **Modified 0BSD Standard License (Maintenance Required)** | — |
-| 2026-06-29 | 承認 | CNRI-Python-GPL-Compatible（Legacy・supersede）/ Python-2.x | — |
+| 2026-06-29 | 承認 | CNRI-Python-GPL-Compatible / Python-2.0.1 | [議事録](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L66)では両件の採決を後日に回した。6 月の[議事録](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L71)では個別の動議を採択し、どちらも Legacy として承認して旧版を置き換えた。 |
 | 2026-06-29 | 否決 | **キリル文字表記の露語ライセンス**（名称の逐語は `rounds/` の議事録にある ——**分析側にキリル文字を書き写さない**: Check 450 が日本語文への別スクリプト混入を BLOCKING で止めており、**逐語は無改変保存の側に置き、分析側は記述で指す**のが本ドシエの分け方である）| *ISC の翻訳であり、ISC は既に承認済み* |
 | 2026-06-29 | **方針** | — | *"the board will not approve **translations** for approved licenses"* |
 
