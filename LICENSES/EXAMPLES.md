@@ -278,6 +278,6 @@ Compare the public-discussion and candidate texts: [1.0 §16.2](ACD-1.0.txt#L564
 
 ### A renamed licence retaining the original name
 
-A fork distributes edited terms under a longer title containing Autonomous Commons Dedication. The public-discussion clause names a specific title and identifier. The candidate expressly addresses a name containing the protected name and an identifier containing the protected prefix followed by a digit. Examine the actual title, identifier and distributor; a change to a program’s name raises a separate question.
+A fork distributes edited terms under a longer title containing Autonomous Commons Dedication. The public-discussion clause names a specific title and identifier. The candidate expressly addresses a name containing the protected name and an identifier containing the protected prefix followed by a digit. A fork that changes the title but keeps the identifier `fork-acd-14` still uses the reserved sequence under §16.4 of version 1.4, which matches without regard to case. If the distributor invokes the Steward exception, §16.5 identifies who holds that role and §16.4 requires checking the proposed number and identifier against earlier texts published by the current or a former Steward, with an exception for identified drafts. A change confined to the software’s own name falls outside these document rules under §16.6.
 
-Compare the public-discussion and candidate texts: [1.0 §16.4](ACD-1.0.txt#L575) · [1.4 §16.4](ACD-1.4.txt#L669).
+Compare the public-discussion and candidate texts: [1.0 §16.4](ACD-1.0.txt#L575) · [1.4 §16.4](ACD-1.4.txt#L669) · [1.4 §16.5](ACD-1.4.txt#L691) · [1.4 §16.6](ACD-1.4.txt#L696).
