@@ -1,14 +1,14 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-11-30
+last-updated: 2026-12-03
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
 # Before you apply ACD to your own work
 
 **Read this first. It is short, and you should treat the decision as final.** ACD is written so that anyone
-can apply it, without asking the steward, to material in which they hold or may hold rights of their own (§16.3). If a release contains other people’s work, identify those parts and their terms before writing a package-wide notice. For most projects an approved licence is the better
+can apply it, without permission from or notice to the authors of this Dedication, to material in which they hold or may hold rights of their own (§16.3). If a release contains other people’s work, identify those parts and their terms before writing a package-wide notice. For most projects an approved licence is the better
 choice. Section numbers below are the same in every version from ACD-1.0 to ACD-1.4 unless the page says otherwise.
 
 ## What you cannot get back
@@ -71,8 +71,8 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   your server's defences, is open and is one of our questions for a lawyer
   ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md)).
 - **If you also run the work as a service, your terms cannot restrict a copy of it that reaches your users.**
-  In ACD-1.4, §5 leaves alone your rights in other material you make, and the terms of a service through
-  which you run the work without handing out a copy. But where such material contains a copy of the work
+  In ACD-1.4, §5 leaves alone your rights in other material you make or make available, and the terms or measures
+  you apply to it or to the use of a service through which you run the work without handing out a copy. But where such material contains a copy of the work
   or of part of it, §5 reaches your terms to the extent they restrict what may be done with that copy
   (§5.2, final paragraph); we read a service's output as such material. The terms on the use of such a service stay yours (§5.2, final paragraph), and §5.2(b) excepts a payment
   You agreed to make for providing a copy or for a service that is not permission to use the work. *(2026-11-29: matched to the ACD-1.4 text.)* 1.0 to 1.3 have no such carve-out: their §5.2(b) bars any
@@ -147,7 +147,7 @@ narrow band where those assumptions fail together.
    with constructive notice turns, in the land cases, on gross negligence — a test not verified for
    copyright, which no copyright case we have read decides ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 1(l)).
 4. **Mark anything the Dedication does not cover.** If your work includes material under other
-   terms, mark it in a form that travels with the work (§2.6 asks this of a Dedicator for material a contributor said, when submitting it, is not under the Dedication, or that §1.9 excludes; doing the same for any other material is good practice), so that a person or a
+   terms, mark it in a form that travels with the work (§2.6 binds a Dedicator who includes it to do this for material a contributor said, when submitting it, is not under the Dedication, or that §1.9 excludes; doing the same for any other material is good practice), so that a person or a
    program can tell what is excluded. The text names no standard; forms that say *which* material
    is excluded include a per-file `SPDX-License-Identifier`, REUSE's `.license` files or
    `REUSE.toml`, and the `license` field of a dataset or model card naming the files it covers. A
@@ -286,8 +286,8 @@ does not say that keeping or recording another person's notice leaves your own m
 (errata [E90](ACD-1.0.errata-2.md)); we read it that way ([FAQ A33](FAQ-2.md)). **If your project is
 under another licence and includes an ACD file, state your terms for patches.** In 1.4 a patch to that file,
 is by default a Contribution under ACD, and its author a Dedicator as to it, unless the author says
-otherwise (§§1.9, 2.6): §1.9 reaches material intentionally submitted, to the public or to those invited
-to contribute, for inclusion in a Work offered with the ACD notice, and excludes material sent for
+otherwise (§§1.9, 2.6): §1.9 reaches material intentionally submitted, for inclusion in the Work, to the Dedicator or to a
+repository or forum that offers the Work with the ACD notice to the public or to those invited to contribute, and excludes material sent for
 discussion only or marked as not a Contribution; §2.6 lets the person state otherwise at the time of
 submission (`ACD-1.1-SELF-AUDIT.md` §3zg). **If you accept contributions and count on contributors'
 patent licences, know where they stop.** In 1.0 to 1.4 a contributor is a Dedicator as to the contribution unless they say otherwise when submitting it, and
