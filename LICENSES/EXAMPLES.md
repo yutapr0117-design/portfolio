@@ -278,6 +278,12 @@ A Dedicator distributes a copy on locked media. The public-discussion text expre
 
 [ACD-1.0 §5.2](ACD-1.0.txt#L238) · [ACD-1.4 §5.2](ACD-1.4.txt#L280).
 
+### An altered illustration carries a false credit
+
+A gallery changes an illustration and falsely credits the original artist with creating the altered version. The public-discussion exception expressly names the covenant in §12.2. The candidate applies the false-attribution boundary to three mechanisms: waiver, covenant and consent. When assessing a complaint, identify the statement alleged to be false and the mechanism invoked to justify it.
+
+[ACD-1.0 §12.5](ACD-1.0.txt#L472) · [ACD-1.4 §12.5](ACD-1.4.txt#L557).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
