@@ -35,27 +35,6 @@ LAW_HOST = re.compile(r"https?://[^/\s]*(?:gesetze-im-internet|legislation\.gov\
                       r"|https?://(?:[a-z0-9-]+\.)*(?:legislation\.gov\.au|courts\.go\.jp|uscourts\.gov)(?=[:/?#\s]|$)")
 
 
-def is_law_snapshot(text: str) -> bool:
-    """URL-based inventory hint, not a certification of the source's legal authority.
-
-    >>> is_law_snapshot("Source: https://www.legislation.gov.au/C1968A00063/")
-    True
-    >>> is_law_snapshot("Source: https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92503.pdf")
-    True
-    >>> is_law_snapshot("Source: https://www.ca4.uscourts.gov/Opinions/Published/121802.P.pdf")
-    True
-    >>> is_law_snapshot("Source: https://www.gesetze-im-internet.de/bgb/__151.html")
-    True
-    >>> is_law_snapshot("Source: https://opensource.org/blog/")
-    False
-    >>> is_law_snapshot("Source: https://courts.go.jp.example.org/x")
-    False
-    >>> is_law_snapshot("Source: https://notuscourts.gov/x")
-    False
-    """
-    return LAW_HOST.search(text[:1500]) is not None
-
-
 def snapshot_names(text: str) -> list[str]:
     """保存器が許すファイル名を完全な token として読む。別ファイルの接頭部分を引用に数えない。
 
@@ -99,6 +78,22 @@ def is_law_snapshot(text: str) -> bool:
     >>> is_law_snapshot('Source: https://example.org/reprint\nLaw: Declared legal-source reprint\n')
     True
     >>> is_law_snapshot('Source: https://opensource.org/faq\n')
+    False
+
+    旧形式（Law: の行が無い）は出所の URL で分ける（2026-12-03 に 1 つ目の定義から移した例・それまで後の定義が勝ち、この 7 本は回っていなかった）:
+    >>> is_law_snapshot("Source: https://www.legislation.gov.au/C1968A00063/")
+    True
+    >>> is_law_snapshot("Source: https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92503.pdf")
+    True
+    >>> is_law_snapshot("Source: https://www.ca4.uscourts.gov/Opinions/Published/121802.P.pdf")
+    True
+    >>> is_law_snapshot("Source: https://www.gesetze-im-internet.de/bgb/__151.html")
+    True
+    >>> is_law_snapshot("Source: https://opensource.org/blog/")
+    False
+    >>> is_law_snapshot("Source: https://courts.go.jp.example.org/x")
+    False
+    >>> is_law_snapshot("Source: https://notuscourts.gov/x")
     False
     """
     marker = "----- begin fetched passages -----"
@@ -155,6 +150,41 @@ def applied_to(head: str) -> tuple[str, set[str]] | None:
     return m.group(1), set(re.findall(r"\d+\.\d+", m.group(2)))
 
 
+# 法域の台帳 (ACD-1.*.jurisdictions*.md) の段は、写しを引き始めた 2026-11-16 以降、1.4 の番号で書かれている (file の名は 1.0)。
+#   版を前置した番号 (「1.5 草案 §7.2(a)」「ACD-1.0 では §2.3」) はこの台帳の番号ではないので、同じ数字として数えない
+#   (§19 の括弧の別版番号と同じ扱い・0383f85f0)。段ごとに版を推すと、版を書かない段 (多数) と事件番号 (05-15.472 は) で外れる。
+JURISDICTIONS_NUMBERING = "1.4"
+VERSIONED_REF = re.compile(r"(?:(?<![\d.§])(?:ACD-)?(1\.\d{1,2})\s*(?:draft\s*|草案\s*)?(?:の\s*|では\s*)?)?§\s*(\d+\.\d+)")
+SKIPPED_OTHER_VERSION: set[str] = set()
+
+
+def ledger_numbers(text: str, source: str = "") -> set[str]:
+    """段の §x.y のうち、別の版を前置していない番号 (台帳の版の番号) を提出対象の番号へ写して返す。
+
+    >>> sorted(ledger_numbers('1.4 §2.8（1.5 草案 §7.2(a)）と §3.1'), key=ckey)
+    ['2.8', '3.1']
+    >>> sorted(ledger_numbers('（§1.4 の *"to the extent"*・1.5 草案の §6.1）'), key=ckey)
+    ['1.4']
+    >>> sorted(ledger_numbers('（ACD-1.0 では §2.3・§2.4）§2.5'), key=ckey)
+    ['2.5']
+    >>> sorted(ledger_numbers('§12.1 §12.2'), key=ckey)
+    ['12.1', '12.2']
+    >>> sorted(ledger_numbers('破毀院 2006-07-12、05-15.472 は §12.5'), key=ckey)
+    ['12.5']
+    """
+    own, carry, end = set(), None, -1
+    for m in VERSIONED_REF.finditer(text):
+        v = m.group(1)
+        if v is None and carry and re.fullmatch(r"[\s・、,，/〜~]*", text[end:m.start()]):
+            v = carry
+        carry, end = v, m.end()
+        if v is None or v == JURISDICTIONS_NUMBERING:
+            own.add(m.group(2))
+        else:
+            SKIPPED_OTHER_VERSION.add(f"{source}: ACD-{v} §{m.group(2)}")
+    return target_numbers(JURISDICTIONS_NUMBERING, own)
+
+
 def target_numbers(version: str, clauses: set[str]) -> set[str]:
     """異版は対応表に載る番号だけを返す。表の欠落を同番号の対応で埋めない。"""
     if version == submission_target_version(L):
@@ -205,7 +235,7 @@ def snapshots() -> dict[str, set[str]]:
         for para in f.read_text(encoding="utf-8").split("\n\n"):
             for s in snapshot_names(para):
                 if s in snaps:
-                    snaps[s] |= {x for x in re.findall(r"§(\d+\.\d+)", para)}
+                    snaps[s] |= ledger_numbers(para, f.name)
     # 古い引用が残っていても、理由を記録して取り下げた組を対応済みとして復活させない。
     for name, clauses in snaps.items():
         clauses.difference_update(withdrawn_target_clauses(L / "rounds" / name))
@@ -222,7 +252,7 @@ def unapplied() -> list[tuple[str, str]]:
     for f in sorted(L.glob("ACD-1.*.jurisdictions*.md")):
         for para in f.read_text(encoding="utf-8").split("\n\n"):
             for s in snapshot_names(para):
-                cited.setdefault(s, set()).update(re.findall(r"§(\d+\.\d+)", para))
+                cited.setdefault(s, set()).update(ledger_numbers(para, f.name))
     # §19 (一意に定める記録) の行が写しを引いて読みを書いた条も、当てたと数える (2f の §1.5 と DSM 指令 15 条の行など)
     for f in sorted(L.glob("ACD-*-UNIQUE-READING.md")):
         version = re.fullmatch(r"ACD-(\d+\.\d+)-UNIQUE-READING.md", f.name)
@@ -262,17 +292,22 @@ def unapplied() -> list[tuple[str, str]]:
 def _alias_to_target(v: str) -> dict[str, set[str]]:
     """版 v の条番号 → 提出対象の版の条番号の集合 (CLAUSE-MAP-<提出対象>-<v>.tsv の逆引き)。同じ版か表が無ければ空。"""
     tv = submission_target_version(L)
-    p = L / f"CLAUSE-MAP-{tv}-{v}.tsv"
-    if v == tv or not p.exists():
+    if v == tv:
         return {}
-    inv: dict[str, set[str]] = {}
-    for line in p.read_text(encoding="utf-8").splitlines():
-        c = line.split("\t")
-        m = re.match(r"(\d+\.\d+)", c[0])
-        if m and len(c) >= 2:
-            for b in re.findall(r"\d+\.\d+", c[1]):
-                inv.setdefault(b, set()).add(m.group(1))
-    return inv
+    # 表は旧→新の向きに 1 本だけ置く (CLAUSE-MAP-1.4-1.5)。提出対象が新しい版へ移っても同じ表を正引きで使う (#5303 の clause_map)。
+    for p, forward in ((L / f"CLAUSE-MAP-{tv}-{v}.tsv", False), (L / f"CLAUSE-MAP-{v}-{tv}.tsv", True)):
+        if not p.exists():
+            continue
+        inv: dict[str, set[str]] = {}
+        for line in p.read_text(encoding="utf-8").splitlines():
+            c = line.split("\t")
+            m = re.match(r"(\d+\.\d+)", c[0])
+            if m and len(c) >= 2:
+                for b in re.findall(r"\d+\.\d+", c[1]):
+                    src, dst = (m.group(1), b) if forward else (b, m.group(1))
+                    inv.setdefault(src, set()).add(dst)
+        return inv
+    return {}
 
 
 def law_withdrawal_selftest_errors() -> list[str]:
@@ -392,6 +427,7 @@ def main(argv: list[str]) -> int:
     un = unapplied()
     print(f"# 写しのヘッダが挙げる条のうち、§18 の行にも jurisdictions の段にも §19 の行にも引かれていない組 {len(un)}（取ったが、その条の読みに"
           f"まだ当てていない）: " + "；".join(f"§{c} ← {s[11:50]}" for s, c in un))
+    print(f"# 法域の台帳で別の版を前置した番号（台帳の番号として数えない） {len(SKIPPED_OTHER_VERSION)}: " + "；".join(sorted(SKIPPED_OTHER_VERSION)))
     print(f"# 提出対象のどの条にも当たっていない法令・判例の写し {len(orphan)}（§18・jurisdictions が名を引かず、ヘッダにも対応する条が無い）: " + ", ".join(orphan))
     return 0
 
