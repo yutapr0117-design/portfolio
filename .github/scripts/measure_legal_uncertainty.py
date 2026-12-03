@@ -644,6 +644,17 @@ def main(argv: list[str]) -> int:
         for text, expected in cases:
             if sections(text) != expected:
                 raise SystemExit(f"self-test failed: section references {text!r}")
+        # 法源の欄の後ろに読みの文や注を書いた §18 の行も ROW に当たる (2026-12-03・本文の頼み: 欄を \S+ に戻すと 9 行が黙って
+        #   落ちても row_sources の doctest だけでは気づけない)。古い形の欄 (1 語) と注つきの欄の両方を見る
+        for row in ("- §6.2 | 命題: x | ③ | 状態: 出典あり | 法源: rounds/a.txt（読み: y z）",
+                    "- §6.2 | 命題: x | ③ | 状態: 出典あり | 法源: rounds/a.txt。続けて読みの文",
+                    "- §6.2 | 命題: x | ① | 状態: 出典なし"):
+            m = ROW.search(row)
+            if not m or (m.group(5) and row_sources(m.group(5)) != ["rounds/a.txt"]):
+                raise SystemExit(f"self-test failed: §18 の行が台帳から落ちる: {row!r}")
+        import doctest
+        if doctest.testmod(sys.modules[__name__], verbose=False).failed:
+            raise SystemExit("self-test failed: doctest (row_sources ほか)")
         read = lambda name: "| E999 | §8.1 | open |" if name == ERRATA_FILES[0] else ""
         if open_items(read) != {("E", 8, "E999")}:
             raise SystemExit("self-test failed: historical errata came from the working tree")
