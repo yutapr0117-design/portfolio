@@ -465,7 +465,7 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
 
 **⚠ この判断が誤りうる形**: **異議が「読み」ではなく「印象」である場合、読み合わせは届かない。**
 **Kuhn 氏の例で実際に効いたのは説明ではなく改名だった。** ——**だから記録として残す**
-（`against.md` #161・`review-labels.md` §1.99）。**次に名称が実際に問われたら、
+（`against.md` #161・[`review-labels.md` §1.99](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-labels.md?plain=1#L95)）。**次に名称が実際に問われたら、
 この 3 つの費用を再測して、そのとき決める。**
 
 ### Q32c-2. SPDX の収録基準を原典で読むと、我々が述べていた理由は厳しすぎた
@@ -709,7 +709,7 @@ instrument で、`LICENSE` が「この作品に適用する」という宣言�
 
 **答え**:
 
-- **ACD は、確定した版の本文を誤字でも動かさない。** 欠陥は errata に記録して次版で直す（`FROZEN.md`・Check 453）。審査中・提出の前に本文を動かさないことは、提出した本文は変えられず変えるなら取り下げて出し直すという審査の規則（`review-outcomes.md` §1.116・委員長 Chestek 氏 2021-02-12・against #298）と合い、正本が 1 つであることを示しやすい。
+- **ACD は、確定した版の本文を誤字でも動かさない。** 欠陥は errata に記録して次版で直す（`FROZEN.md`・Check 453）。審査中・提出の前に本文を動かさないことは、提出した本文は変えられず変えるなら取り下げて出し直すという審査の規則（[`review-outcomes.md` §1.116](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-outcomes.md?plain=1#L146)・委員長 Chestek 氏 2021-02-12・against #298）と合い、正本が 1 つであることを示しやすい。
 - **承認の後に限っては、OSI の慣行より厳しい。** 実質でない errata を OSI の正本の直しとして頼む道が、記録の上では在る。どの errata が「実質でない」に当たるかの線引きは、我々の側でしていない。
 
 **逆側**: (1) 2013 年の時点で方針は無いとされ（*"I don't think we've ever had formal policies on any of these questions"*）、今の規則に書かれていない —— 「承認の後の誤字の直しも同じ名で受け入れられる」とまでは言えない。直した版と元の版が同じ名で並ぶことを、決める側は審査の中では問題にしてきた。(2) 2 通とも 10 年以上前で、2024〜2026 の決める側の発言は見つかっていない。(3) 誤字まで次版に回すと版の数が増え、Q37 の「前の識別子が増殖と数えられるか」の問いを重くする。
