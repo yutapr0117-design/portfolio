@@ -422,6 +422,12 @@ A distributor’s checklist points translators to §16.5 for the conditions on u
 
 [ACD-1.0 §16.5](ACD-1.0.txt#L582) · [ACD-1.4 §16.4](ACD-1.4.txt#L669).
 
+### A museum dedicates its catalogue metadata
+
+A museum names its metadata export in the ACD notice. Each row links to a digital image held elsewhere. Both definitions of Work explicitly include metadata and turn on the material to which the Dedicator applied the instrument. The public-discussion text also says in whole or in part. Its omission in the candidate does not itself add the linked images to the notice. Inspect what the museum actually identified before treating the collection as a single licensed object.
+
+[ACD-1.0 §1.2](ACD-1.0.txt#L43) · [ACD-1.4 §1.3](ACD-1.4.txt#L79).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
