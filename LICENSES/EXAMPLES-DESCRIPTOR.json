@@ -341,6 +341,16 @@
       "scenario": "A catalogue imports the descriptor months after the freeze.",
       "supportedReading": "Report the approval flag with its recorded date. For a present-tense claim consult the current approval record.",
       "unsupportedInference": "A false flag is evidence of an OSI rejection decision."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "statusAtFixing.spdxListed",
+      "observedValue": false,
+      "asOf": "2026-11-23",
+      "scenario": "A package generator sees both an spdxId string and a dated listing flag.",
+      "supportedReading": "Preserve the distinction between the project's identifier and the listing status recorded on the freeze date.",
+      "unsupportedInference": "Presence of the identifier proves registration on the SPDX License List."
     }
   ]
 }
