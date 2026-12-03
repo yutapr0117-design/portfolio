@@ -32,9 +32,9 @@ A reviewer can check the named paths against the actual release tree and inspect
 
 Suppose a project distributes a generated parser and its compiled binary under ACD-1.4. Its developers make changes in a grammar file. To review a particular release, record its version, the location of the matching grammar, how recipients obtain it, and whether the supplied grammar is the form developers actually edit.
 
-A download containing only the binary and generated parser leaves the grammar's availability unresolved. Section 4.2 permits distribution in source and object form. That permission alone does not show what files accompany a particular release or how recipients obtain them.
+A download containing only the binary and generated parser leaves the grammar's availability unresolved. Section 4.2 permits distribution in source and object form. Section 10.2 allows a distributor to omit source. If the download links to the grammar on the development branch, follow the release tag and compare the grammar revision used to generate the shipped parser. A link that only exposes a later grammar leaves the preferred source for this release unaccounted for.
 
-[ACD-1.4 text](ACD-1.4.txt) · [Open Source Definition, criterion 2](https://opensource.org/osd)
+[§4.2](ACD-1.4.txt#L226) · [§10.2](ACD-1.4.txt#L475) · [Open Source Definition, criterion 2](https://opensource.org/osd)
 
 ### A patch submitted for discussion
 
