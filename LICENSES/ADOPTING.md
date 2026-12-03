@@ -96,6 +96,8 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   which you do not set, count as your imposing them is not settled: the clause says the Dedicator will not
   impose. Read this as our reading of the words (2026-11-30); no lawyer has checked it.
 
+- **Check who set any text-and-data-mining reservation.** Under ACD-1.4 §6.3 you withdraw a reservation made before or after application only to the extent you are able, and disclaim reliance on it in every case. If another rightsholder reserved their own rights, applying ACD gives you no power to withdraw that reservation.
+
 ## What nobody can tell you yet
 
 - **No lawyer has read this text**, and no court has tested it. If it matters to you, take advice.
