@@ -234,6 +234,12 @@ A publisher indexes a manual while the validity of a surrender is disputed. The 
 
 [ACD-1.0 §6.5](ACD-1.0.txt#L286) · [ACD-1.4 §6.5](ACD-1.4.txt#L366).
 
+### A term extension following a waiver
+
+Suppose a jurisdiction permits waiver of a Covered Right in an archive and later extends its term. The public-discussion duration clause names surrender under §3.1. The candidate expressly includes any waiver under §3.3 in the same duration language, including extensions, restorations and revivals. A reviewer still needs to determine whether the particular right could be waived under the applicable law.
+
+[ACD-1.0 §3.2](ACD-1.0.txt#L178) · [ACD-1.4 §3.2](ACD-1.4.txt#L210).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
