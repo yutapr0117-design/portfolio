@@ -155,4 +155,8 @@ def tools489(draft_version: str) -> tuple:
         (["read_archive_message_selftest.py"], r"self-test: [1-9]\d* passed"),
         (["_selftest_round_boundary.py"], r"round-boundary self-test: 15 passed / 15; original unchanged=True"),
         (["_selftest_case_local_sources.py"], r"local source self-test: 38/38"),
+        # 自己検査の入口が在るのに、この表にも Check にも無かった 3 つ (2026-12-03・機械層の棚卸し。CI のどこからも回っていなかった)
+        (["_lib_draft_faces.py", "--self-test"], r"468y reference self-test: ([1-9]\d*)/\1 passed"),
+        (["_lib_rounds_inventory.py", "--self-test"], r"self-test: ([1-9]\d*) / \1 inventory checks passed"),
+        (["census_board_self_identification.py", "--self-test"], r"self-test: ([1-9]\d*) passed / \1"),
     )
