@@ -60,6 +60,33 @@ def wait_for(path, proc):
             raise AssertionError("fixture child did not become ready")
         time.sleep(0.01)
 
+def settle_controls() -> list[str]:
+    """_settled が 1 回の読みで決めないこと (2026-12-03・run 47134672404 の「3028:?」)。/proc を使わず、_live の読みの列を
+    差し替えて当てる (どの OS でも走る)。終了処理中の ESRCH の一瞬の空・刈り取りの前の一瞬の生存を、止まった / 止まらないと読まない。"""
+    import importlib.util
+    from unittest.mock import patch
+    spec = importlib.util.spec_from_file_location("_lib_mutation_interrupt_probe", Path(__file__).with_name("_lib_mutation_interrupt.py"))
+    lib = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lib)
+    A, E = [101], []
+    cases = [
+        ("消えた", [E, E, E], True),
+        ("一瞬の空の後に終了処理中が見え、消えた", [A, E, A, E, E, E], True),
+        ("ずっと生きている", [A] * 400, False),
+        ("一瞬の空を挟んで生きている", ([A, A, E] * 200), False),
+    ]
+    errors = []
+    for name, reads, want in cases:
+        seq = iter(reads + [reads[-1]] * 1000)
+        clock = iter(i * 0.05 for i in range(100000))
+        with patch.object(lib, "_live", lambda known: next(seq)), patch.object(lib, "_signal_pid", lambda pid, sig: None), \
+                patch.object(lib.time, "sleep", lambda s: None), patch.object(lib.time, "monotonic", lambda: next(clock)):
+            got = lib._settled({101: 1}, 5.0)
+        if got != want:
+            errors.append(f"{name}: {got} (want {want})")
+    return errors
+
+
 def case(probe, mode, signum=None, repeat=False, baseline=False):
     with tempfile.TemporaryDirectory(prefix="mutation-interrupt-") as directory:
         root = Path(directory)
@@ -141,6 +168,12 @@ if __name__ == "__main__":
     if sys.argv[1:] != ["--self-test"]:
         print(__doc__)
         sys.exit(2)
+    settle_errors = settle_controls()
+    for error in settle_errors:
+        print(f"FAIL: settle {error}")
+    if settle_errors:
+        print(f"self-test: 0 passed / {len(settle_errors)} settle controls")
+        sys.exit(1)
     if not sys.platform.startswith("linux"):
         # 切り離した子の停止は /proc の親子・開始時刻で確かめる (_lib_mutation_interrupt)。macOS などでは測れないので、
         #   通ったとは言わずに skip と書いて rc 0 で終える (Check 489 の正規表現が skip の文も受ける)。Linux の CI では必ず回る

@@ -100,17 +100,45 @@ def _stop_child(proc: subprocess.Popen) -> None:
     #   CI の run 47046347886 で 8 件中 1 件が 1.0 秒の内に消えきらず "did not stop" になった。混んだ runner の揺れ)。
     #   止まらなかったと判定する条件は変えない
     #   2026-12-03 (ドシエの観測・run 47129055433・gate / SIGTERM): 5 秒でも "did not stop" で落ち、自己検査が直後に見たときには
-    #   子は消えていた (children_alive False)。待ちの間に生きている子へ SIGKILL を送り直す —— kill の一巡の瞬間に /proc を読めず
-    #   (遷移中の stat) 飛ばされた子は、それまで TERM を無視したまま待ちを使い切っていた。上限も 15 秒へ (遅い runner の D 状態)。
-    #   止まらなかったときは pid と状態を文に出す (次に出たら型で直す)
+    #   子は消えていた (children_alive False)。待ちの間に生きている子へ SIGKILL を送り直す。上限も 15 秒へ。
+    #   2026-12-03 (run 47134672404・e2e / SIGINT・文に出した pid:state が「3028:?」): 生きていると数えた直後に同じ pid の
+    #   /proc が読めない。終了処理の途中のプロセスは /proc/<pid>/stat の読みが一瞬 ESRCH で失敗しうる (_proc_state は None =
+    #   居ない と読む) —— 1 回の読みで「止まった」と待ちを抜け、次の読みで終了処理中の状態 (R / D) を「生きている」と数え、
+    #   その次には刈り取られて消える。1 回の読みで決めず、続けて 3 回 (20ms おき) 同じ結果のときだけ決める
     deadline = time.monotonic() + KILLED_EXIT_WAIT
-    while (alive := _live(known)) and time.monotonic() < deadline:
+    if _settled(known, deadline):
+        return
+    alive = _live(known)
+    raise RuntimeError("interrupted checker children did not stop; probe has no verdict "
+                       f"(pid:state:ppid {', '.join(_describe(pid) for pid in alive) or '-'} after {KILLED_EXIT_WAIT:.0f}s)")
+
+
+STABLE_READS = 3  # 止まった / 止まらないを決めるのに要る、続けて同じ結果の読みの数
+
+
+def _settled(known: dict[int, int], deadline: float) -> bool:
+    """known の全部が消えた (続けて STABLE_READS 回 _live が空) なら True。deadline までに決まらず、最後に続けて
+    STABLE_READS 回生きていると読めたら False。途中で生きている子には SIGKILL を送り直す。"""
+    empty = alive_run = 0
+    recent: list[bool] = []
+    while True:
+        alive = _live(known)
+        empty, alive_run = (empty + 1, 0) if not alive else (0, alive_run + 1)
+        recent = (recent + [bool(alive)])[-STABLE_READS:]
+        if empty >= STABLE_READS:
+            return True
+        if alive_run >= STABLE_READS and time.monotonic() >= deadline:
+            return False
+        if time.monotonic() >= deadline + 2.0:   # 読みがちらつき続ける形でも止まる。直近のどれかで生きていれば止まらないと読む (安全側)
+            return not any(recent)
         for pid in alive:
             _signal_pid(pid, signal.SIGKILL)
         time.sleep(0.02)
-    if alive := _live(known):
-        states = ", ".join(f"{pid}:{(_proc_state(pid) or (0, 0, '?'))[2]}" for pid in alive)
-        raise RuntimeError(f"interrupted checker children did not stop; probe has no verdict (pid:state {states})")
+
+
+def _describe(pid: int) -> str:
+    state = _proc_state(pid)
+    return f"{pid}:{state[2]}:{state[0]}" if state else f"{pid}:?:?"
 
 
 def run_command(args, *, cwd=None, env=None):

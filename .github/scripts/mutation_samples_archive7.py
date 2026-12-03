@@ -577,4 +577,69 @@ MUTATIONS_ARCHIVE7 = [
     "replace": "If it cannot be reformed or enforced, it is",
     "check": CHECK,
 },
+
+    {
+    "name": "Check 473d: 17 U.S.C. §1201 の写しの逐語の片の shall を may に変える —— 置いた後に本文を直すと、§18 の行が引いた逐語が "
+            "いつの文かを確かめられなくなる (2026-11-20)",
+    "file": ROOT / "LICENSES" / "rounds" / "2026-11-19-us-17-usc-203-1201-snapshot.txt",
+    "find": "No person shall circumvent a technological measure",
+    "replace": "No person may circumvent a technological measure",
+    "check": CHECK,
+},
+    {
+    "name": "Check 468ad: 一意に定める台帳の最初の「一意」の行を「試作 T999 で入った」にする —— CHANGELIST に名の無い試作を台帳が"
+            "「本文に入った」と言う形 (2026-11-20)",
+    "file": UNIQUE_READING,
+    "find": " | 一意 | 根拠: ",
+    "replace": " | 試作 T999 で入った | 根拠: ",
+    "first_occurrence": True,
+    "check": CHECK,
+},
+    {
+    "name": "Check 467d: LICENSES/README.md の「次版に反映するものの集約点」の行を同じ表の中で 2 行に重ねる —— 重なった行は数を揃える"
+            "道具にも Check にも別の場所と数えられる (2026-11-20・50: SUBMISSION-MATERIALS の「| 長さ |」が T77 から 2 行だった)",
+    "file": ROOT / "LICENSES" / "README.md",
+    "find": f"| **次版に反映するものの集約点（{CURRENT_DRAFT_VER}）** | [`ACD-{CURRENT_DRAFT_VER}-CHANGELIST.md`](ACD-{CURRENT_DRAFT_VER}-CHANGELIST.md) |\n",
+    "replace": f"| **次版に反映するものの集約点（{CURRENT_DRAFT_VER}）** | [`ACD-{CURRENT_DRAFT_VER}-CHANGELIST.md`](ACD-{CURRENT_DRAFT_VER}-CHANGELIST.md) |\n"
+               f"| **次版に反映するものの集約点（{CURRENT_DRAFT_VER}）** | [`ACD-{CURRENT_DRAFT_VER}-CHANGELIST.md`](ACD-{CURRENT_DRAFT_VER}-CHANGELIST.md) |\n",
+    "check": CHECK,
+},
+    {
+    "name": "Check 502: 作業中の草案の冒頭から状態の箇条「It has not been posted to any list.」を消す —— 投稿の状態を何も述べない草案 "
+            "(2026-11-23: 1.4 の確定で、CHANGES-ACD-1.4.txt を打っていた旧 entry が的を外したので、版に依らない CURRENT_DRAFT へ移した)",
+    "file": CURRENT_DRAFT,
+    "find": "    * It has not been posted to any list.\n",
+    "replace": "",
+},
+    {
+    "name": "Check 465: 1999〜2012 年の分冊の行の日付を 2022 年にする —— 帯の外の行は、日付で分冊を選ぶ読者にも差し込む道具にも "
+            "見つからない (2026-11-23・在庫表を年の帯ごとの分冊へ移した)",
+    "file": ROOT / "LICENSES" / "rounds" / "INVENTORY-1999-2012.md",
+    "find": "\n| 2002〜2005 | ",
+    "replace": "\n| 2022〜2025 | ",
+},
+    {
+    "name": "Check 498 (h2): 候補の一覧の census の定義の指紋を別の値にする —— 決める側の照合を変えて一覧を作り直さないと、"
+            "gate_6c と (h) が古い定義の一覧で「未読 0」を返す (2026-11-23・照合の漏れで候補が 19 本増えた)",
+    "file": ROOT / "LICENSES" / "THREAD-CANDIDATES.txt",
+    "find": "# census-definition: ",
+    "replace": "# census-definition: 0",
+},
+    {
+    "name": "Check 468y: 1.5 の試作の T135 の見出しを「§11.4 は変えない」にする —— 逐条の §11.4 の行は T135 に触れていないので RED に"
+            "なるはず。1.4 の確定の後、468y は名で決め打ちした SECOND / THIRD しか読まず、1.5 の試作を 1 つも読まなかった (2026-11-23)",
+    # 作業中の版から導く (2026-11-24・479e): 1.5 を確定した日に anchor が消え、362 と確定の道具の退役の一覧に出る
+    # 2026-11-30 (d7): §1〜§12 (T135〜T146) は 72 が EARLY の冊へ 1 字も変えずに移した。468y は `ACD-{版}-*CLARITY-TRIAL.md` の
+    #   glob で両方の冊を読むので、mutation はいまの在りかの EARLY を打つ (親の指しは § 前置で 468y に節として読まれない)
+    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-EARLY-CLARITY-TRIAL.md",
+    "find": "## 1. T135 —— §11.4 第 2 文の",
+    "replace": "## 1. T135 —— §11.4 は変えない。第 2 文の",
+},
+    {
+    "name": "Check 413: runbook §9 の追跡ファイルの行に絶対値を戻す —— 5 人が並行して file を足すと merge のたびに数がずれ、"
+            "PR どうしが衝突して workflow が起動しなかった (2026-11-23 に数を外した)",
+    "file": ROOT / "docs" / "architecture" / "total-check-runbook.md",
+    "find": "| 追跡ファイル総数 | **数は書かない**",
+    "replace": "| 追跡ファイル総数 | **2330**",
+},
 ]
