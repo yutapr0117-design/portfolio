@@ -103,7 +103,7 @@ def case(probe, mode, signum=None, repeat=False, baseline=False):
                     time.sleep(0.05)
                     if proc.poll() is None:
                         os.kill(proc.pid, signum)
-            out, err = proc.communicate(timeout=20)  # 子の停止の待ち (TERM 1 秒 + KILL 後の上限 5 秒) より十分長く
+            out, err = proc.communicate(timeout=40)  # 子の停止の待ち (TERM 1 秒 + KILL 後の上限 15 秒) より十分長く
             time.sleep(0.03)
             restored = (root / "source.txt").read_text() == ORIGINAL
             remaining = [pid for pid in pids if live(pid)]
