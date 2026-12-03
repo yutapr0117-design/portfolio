@@ -565,6 +565,34 @@ _MUTATIONS_TAIL.append({
     "replace": "STABLE_READS = 1  #",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 504b: 門の文の区切りを、完成した組だけで数える形へ戻す —— 閉じ忘れの開き・孤立した閉じを足しても中身が読めてしまう (PR 5206 の書き直し・2026-12-03)",
+    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
+    "find": 'if re.findall(rf"<!--\\s*(/?)\\s*{re.escape(tag)}(?=[\\s:>]|$)", text) != ["", "/"]:',
+    "replace": "if False:",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 504b: 印と結果の marker を数えない形へ戻す —— 正しい結果の後ろに読めない形の結果を足しても、読めた 1 つだけで通る (PR 5206 の書き直し)",
+    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
+    "find": 'raw_pins, raw_results = (len(re.findall(rf"<!--\\s*{tag}\\b", t)) for tag in ("GATE-PIN", "GATE-RESULT"))',
+    "replace": "raw_pins, raw_results = 1, 1",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 504b: 固定期間の履歴の日を author の日だけで見る形へ戻す —— author の日が固定の前で committer の日が後の変更を見落とす (議題 59)",
+    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
+    "find": "day = max(datetime.datetime.fromisoformat(x).astimezone(datetime.timezone.utc).date() for x in (at, ct)).isoformat()",
+    "replace": "day = datetime.datetime.fromisoformat(at).astimezone(datetime.timezone.utc).date().isoformat()",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 504b: 固定期間の履歴から門の文と指示文 (GATE.md) を外す —— 門の文を動かして戻す形が確定の道具を素通りする (PR 5206 の書き直し)",
+    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
+    "find": ',\n                     (f"LICENSES/ACD-{v}-GATE.md", _gate_material_sha)):',
+    "replace": "):",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 

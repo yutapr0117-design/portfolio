@@ -128,6 +128,8 @@ def run(ctx):
     _bad504b += freeze_date_selftest_errors()
     from _lib_gate_pin import report_selftest_errors
     _bad504b += report_selftest_errors()
+    from _lib_gate_pin import marker_selftest_errors
+    _bad504b += marker_selftest_errors()  # 区切りと印の数え方 (2026-12-03・PR 5206 の書き直し)
     import doctest
     import rehearse_version_freeze
     _bad504b += rehearse_version_freeze.rehearsal_clock_selftest_errors()
