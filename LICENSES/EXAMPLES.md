@@ -230,3 +230,9 @@ Compare the public-discussion and candidate texts: [1.0 §6.3](ACD-1.0.txt#L275)
 A generated report incorporates a diagram supplied by someone other than the Dedicator. The 1.0 output clause describes an output as unencumbered by the Dedication or the Dedicator’s Covered Rights. The 1.4 clause frames the assurance in terms of enforceable claims and leaves subsistence undecided. Identify the claimant and right before using either formulation to assess reuse of the diagram.
 
 Compare the public-discussion and candidate texts: [1.0 §6.4](ACD-1.0.txt#L280) · [1.4 §6.4](ACD-1.4.txt#L357).
+
+### Reusing an entire catalogue
+
+A publisher extracts an entire catalogue containing independently licensed entries. The public-discussion extraction clause ends after granting repeated, unconditional extraction. The candidate expressly limits that sentence to the Dedicator’s Covered Rights and refers to §2.7. Test the database maker’s rights and rights in individual entries independently when evaluating the publisher’s proposed release.
+
+Compare the public-discussion and candidate texts: [1.0 §7.2](ACD-1.0.txt#L299) · [1.4 §7.2](ACD-1.4.txt#L380).
