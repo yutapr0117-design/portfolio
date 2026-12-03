@@ -404,6 +404,12 @@ A migration guide names the upstream project to identify the source of an exampl
 
 [ACD-1.0 §11.2](ACD-1.0.txt#L421) · [ACD-1.4 §11.2](ACD-1.4.txt#L507).
 
+### A catalogue describes a waiver as effective everywhere
+
+A catalogue labels an artwork as carrying an unconditional worldwide waiver of all moral rights. Section 12.1 has the same wording in the two releases. Both limit the Dedicator’s waiver and agreement not to assert to the extent permitted by the law of each jurisdiction and to Moral Rights in the Work. The catalogue entry should identify the textual undertaking while leaving its effect in a particular jurisdiction open.
+
+[ACD-1.0 §12.1](ACD-1.0.txt#L450) · [ACD-1.4 §12.1](ACD-1.4.txt#L535).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
