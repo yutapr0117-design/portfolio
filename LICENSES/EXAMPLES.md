@@ -320,6 +320,12 @@ A publisher extracts an entire catalogue containing independently licensed entri
 
 Compare the public-discussion and candidate texts: [1.0 §7.2](ACD-1.0.txt#L299) · [1.4 §7.2](ACD-1.4.txt#L380).
 
+### An editor selects generated illustrations
+
+An editor selects three generated illustrations for a book and writes the captions herself. Both definitions apply to a part produced wholly or substantially by an automated system and expressly allow for human selection. Selecting an illustration therefore does not, by itself, remove it from this definition. Nor does selecting it classify the separately written caption. This is a question about the defined term, separate from whether copyright subsists.
+
+[ACD-1.0 §1.8](ACD-1.0.txt#L86) · [ACD-1.4 §1.8](ACD-1.4.txt#L117).
+
 ### An unprotected fact beside a protected illustration
 
 A release combines a measurement and an illustration. Assume no exclusive right subsists in the measurement in the relevant jurisdiction. Version 1.4 expressly ties its existing-freedom statement to that right; its next sentence concerns a subsisting right the Dedication reaches. Specify the material and the right each time instead of treating the status of the measurement as a conclusion about the whole release.
