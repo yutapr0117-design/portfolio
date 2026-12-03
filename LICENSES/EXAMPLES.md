@@ -270,6 +270,12 @@ A laboratory receives a tool through a reseller and seeks to rely on the origina
 
 [ACD-1.0 §5.3](ACD-1.0.txt#L253) · [ACD-1.4 §5.3](ACD-1.4.txt#L324).
 
+### The recipient learns of ACD after receiving the code
+
+A recipient first learns which dedication the upstream author applied after finding the original release tag. Both versions dispense with an act of acceptance. The candidate additionally says that holding a permission requires no knowledge of the Dedication. The tag can supply evidence of what was dedicated and when, while the date the recipient first saw it answers a different question.
+
+[ACD-1.0 §2.3](ACD-1.0.txt#L116) · [ACD-1.4 §2.3](ACD-1.4.txt#L149).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
