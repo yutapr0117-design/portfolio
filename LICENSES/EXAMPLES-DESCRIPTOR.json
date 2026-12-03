@@ -210,6 +210,17 @@
       "scenario": "A manufacturer receives a patent demand concerning a feature unrelated to the supplied Work.",
       "supportedReading": "The non-assertion covenant covers the claims and acts identified by the patent grants.",
       "unsupportedInference": "The Dedicator promises never to assert any patent in its portfolio against this manufacturer."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "warranty.provided",
+      "observedValue": false,
+      "descriptorClause": "13.1",
+      "relatedClause": "13.2",
+      "scenario": "A distributor treats a scanned ACD descriptor as a clean-title certificate.",
+      "supportedReading": "The Work is supplied without warranty; section 13.2 addresses claims about the existence or ownership of rights.",
+      "unsupportedInference": "Reading the descriptor confirms clean title or third-party patent clearance."
     }
   ]
 }
