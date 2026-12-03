@@ -326,6 +326,12 @@ An editor applies ACD to a catalogue containing a supplier’s photograph, then 
 
 [ACD-1.0 §2.7](ACD-1.0.txt#L142) · [ACD-1.4 §2.7](ACD-1.4.txt#L184).
 
+### Inspecting a legacy executable for interoperability
+
+A developer studies an old ACD executable to reproduce its file format. The public-discussion licence introduces a non-exhaustive list of acts. The candidate expressly adds study, inspection, analysis and reverse engineering. Their omission from the earlier list alone does not prove a prohibition. Determine the version applied to the executable before citing the express permission, then check separately the rights in any embedded third-party code.
+
+[ACD-1.0 §4.2](ACD-1.0.txt#L194) · [ACD-1.4 §4.2](ACD-1.4.txt#L226).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
