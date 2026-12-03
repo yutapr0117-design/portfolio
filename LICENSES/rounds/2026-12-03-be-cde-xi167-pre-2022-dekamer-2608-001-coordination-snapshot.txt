@@ -1,0 +1,27 @@
+Source: https://www.dekamer.be/FLWB/PDF/55/2608/55K2608001.pdf
+Law: Code de droit économique (Belgique), Art. XI.167 — texte avant la loi du 19 juin 2022, tel que reproduit dans la « Coordination des articles » du projet de loi, Chambre DOC 55 2608/001
+Articles: Art. XI.167 §1 al. 4-6, Art. XI.167 §2-§3 (2 sections below; 9 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-03 14:50:00 UTC by portfolio-bc76ee, from the PDF at the Source, extracted locally with acd-compact/tools/pdf_perfont_objstm_bc76.py (手の版・font ごとの ToUnicode に PDF 1.5+ の object stream の読み取りを足した版・sha256 74c36e41ea2a・repo の pdf_text.py は同じ code に font ごとに別の字が在るため止まる).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 764ddb20dc4a598da370bb1f0317f9ec03ede7c806050730b90a5edc3bb91d38 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.5 draft Sections 2.1, 2.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Code de droit économique Art. XI.167 §1 al. 4-6 (2022 年の改正の前の文) =====
+「Pour chaque mode d'exploitation, la rémunération de l'auteur, l'étendue et la durée de la cession doivent être déterminées expressément.」
+「Le cessionnaire est tenu d'assurer l'exploitation de l' œuvre conformément aux usages honnêtes de la profession.」
+「Nonobstant toute disposition contraire, la cession des droits concernant des formes d'exploitation encore inconnues est nulle.」
+（注）法案 DOC 55 2608/001 の付録「Coordination des articles」（目次は 313 頁から）の、XI.167 の 2 つの欄のうち前の欄（印刷の頁 315・付録の 3 頁）から、font ごとの ToUnicode の取り出しで取った。欄の見出しの頁は font の字が化けて読めないので、どちらが改正前の欄かは中身で決めた: 前の欄は « de la cession doivent être déterminées » と « Le cessionnaire » を持ち、後の欄は « de la cession ou de la licence doivent être déterminées » と « La personne à qui les droits ont été cédés ou le preneur de licence » を持つ（007 の第 4 条 2°・3° が当てる語と挿入の語）。§1 の第 1〜3 段は同じ欄の前の頁に在るが、字が化けて読めないので置いていない。
+（注）取り出しの字の割れ（« exploitat / ion »・« q ue »・« participati on »）は 1 語につなぎ、空白の連なりは 1 つにした。« l' œuvre » の引用符の後の空白は取り出しのまま。引用符 ' は PDF のまま。
+
+===== Code de droit économique Art. XI.167 §2-§3 (2022 年の改正の前の文) =====
+「§ 2. La cession des droits patrimoniaux relatifs à des œuvres futures n'est valable que pour un temps limité et pour autant que les genres des œuvres sur lesquelles porte la cession soient déterminés.」
+「§ 3. Lorsque des œuvres sont créées par un auteur en exécution d'un contrat de travail ou d'un statut, les droits patrimoniaux peuvent être cédés à l'employeur pour autant que la cession des droits soit expressément prévue et que la création de l'œuvre entre dans le champ du contrat ou du statut.」
+「Lorsque des œuvres sont créées par un auteur en exécution d'un contrat de commande, les droits patrimoniaux peuvent être cédés à celui qui a passé la commande pour autant que l'activité de ce dernier relève de l'industrie non culturelle ou de la publicité, que l' œuvre soit destinée à cette activité et que la cession des droits soit expressément prévue.」
+「Dans ces cas, le paragraphe 1er, alinéas 4 à 6, et le § 2 ne s'appliquent pas.」
+「La clause qui confère au cessionnaire d'un droit d'auteur le droit d'exploiter l' œuvre sous une forme inconnue à la date du contrat ou de l'engagement sous statut doit être expresse et stipuler une participation au profit généré par cette exploitation.」
+「Des accords collectifs peuvent déterminer l'étendue et les modalités du transfert.」
+（注）同じ欄の続き。§ 3 の第 4 段（« La clause qui confère au cessionnaire … »）は、法案の説明（« L’alinéa 4 de l’article XI.167, § 3 est abrogé. »）が廃止すると書く段で、後の欄には無い。官報（Moniteur belge）の改正前の版そのもの（2014-04-19 の法の公布文と、その後の改正）とは照らしていない。法案の付録は政府が作った対照であって、法の公布文ではない。
