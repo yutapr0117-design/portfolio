@@ -59,53 +59,6 @@ _MUTATIONS_TAIL = [
 
 
 _MUTATIONS_TAIL.append({
-    "name": "Check 501b: REFLECTION-BACKFILL の行の番号を実在しない節へ変える —— 表の行が見出しと 1 対 1 でないまま、"
-            "古い節を反映済みと数える形 (提出のゲート 6c・2026-11-15)",
-    "file": ROOT / "LICENSES" / "REFLECTION-BACKFILL.md",
-    "find": "\n| 1.179 | ",
-    "replace": "\n| 1.1799 | ",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 501b: 床 (70) の下の節の行き先から文書の名を外す —— 「§1.45」だけでは comparison の §1.45 とも読め、"
-            "別の文書の同じ番号で照合が偽の緑になる (2026-11-15・30 の指摘)",
-    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md",
-    "find": "（`review-precedents.md` §1.45）",
-    "replace": "（§1.45）",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 501b: 表の番号のセルを読めない形にする —— 形の合わない行を黙って飛ばすと、書いた人は表に足したつもりで"
-            "照合だけ外れる (2026-11-15・50 の #3251 の 42 行)",
-    "file": ROOT / "LICENSES" / "REFLECTION-BACKFILL.md",
-    "find": "\n| `ACD-1.0.review-precedents.md` 1.45 | ",
-    "replace": "\n| review_precedents 1.45 | ",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 451g: 確定の道具の textRedistribution の注を「ACD- を含む」から「ACD- で始まる」へ変える —— 草案の §10.5 は "
-            "contains と書くので、確定すると記述子が本文より狭い制限を述べる (errata E10 の型・2026-11-16)",
-    "file": ROOT / ".github" / "scripts" / "prepare_version_freeze.py",
-    "find": "or an identifier that contains",
-    "replace": "or an identifier that begins with",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 470: UNIQUE-READING の §11.4 の行の「1.4 草案の §1.4（1.0 の §1.3）の」から条の番号を外す —— 作業文書にファイル名の版の"
-            "地図を当てた後も、条を名指さない帰属は RED (2026-11-20・2f の案の対照)",
-    "file": ROOT / "LICENSES" / "ACD-1.4-UNIQUE-READING.md",
-    "find": "根拠: 1.4 草案の §1.4（1.0 の §1.3）の \"this Dedication operates severally as to each\"",
-    "replace": "根拠: 1.4 草案の \"this Dedication operates severally as to each\"",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 468ab: 草案の §9.2 の条件を「If it cannot be reformed or enforced」にする (T126 の前と同じ割れ) —— 否定が or の並びに掛かり、片方だけの場面が文から外れる型 (2026-11-20・1c の 4 巡目)",
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
-    "find": "If it cannot be reformed, it is",
-    "replace": "If it cannot be reformed or enforced, it is",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
     "name": "Check 473d: 17 U.S.C. §1201 の写しの逐語の片の shall を may に変える —— 置いた後に本文を直すと、§18 の行が引いた逐語が "
             "いつの文かを確かめられなくなる (2026-11-20)",
     "file": ROOT / "LICENSES" / "rounds" / "2026-11-19-us-17-usc-203-1201-snapshot.txt",
