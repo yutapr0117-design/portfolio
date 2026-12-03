@@ -392,6 +392,12 @@ A reseller supplies an ACD component, then closes its customer portal. A buyer s
 
 [ACD-1.0 §4.6](ACD-1.0.txt#L223) · [ACD-1.4 §4.6](ACD-1.4.txt#L257).
 
+### Leasing a device that implements the Work
+
+A distributor leases devices implementing a design supplied under ACD. The public-discussion patent clause lists making, using, selling and other acts, including otherwise transferring. The candidate expressly names lending, leasing, keeping and possessing. Identify the specific claim, who owns or controls it, and whether the supplied design causes the infringement. The candidate’s express reference to leasing answers the question about the act; it does not establish claim coverage.
+
+[ACD-1.0 §8.1](ACD-1.0.txt#L306) · [ACD-1.4 §8.1](ACD-1.4.txt#L388).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
