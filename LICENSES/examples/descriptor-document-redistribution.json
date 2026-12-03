@@ -1,0 +1,10 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "reservationsAndLimits.textRedistribution",
+  "observedValue": true,
+  "descriptorClause": "16.4",
+  "scenario": "A packager changes a sentence of the licence and ships the edited text with the original identifier.",
+  "supportedReading": "Read the note alongside the Boolean. Verbatim distribution, identified translations, re-encodings and substantive edits are treated separately.",
+  "unsupportedInference": "A true flag permits a substantive edit to be distributed under the unchanged identifier by any packager."
+}
