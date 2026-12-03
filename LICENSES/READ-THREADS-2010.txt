@@ -381,3 +381,4 @@
 2026-09-05	Weak copyleft license with network use requirement?
 2026-10-11	Pre-submission discussion: Zero-Clause BSD with Patent Grant (0BSD-P)
 2026-11-28	FL-Copyleft License v1.0 - lightweight copyleft proposal
+2026-12-02	Comments on Apertus LLM Acceptable Use Policy

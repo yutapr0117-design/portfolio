@@ -20,6 +20,8 @@ canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の�
 
 ## 2026-12-03 の読了（新しいものが上）
 
+- 2026-12-03 に "was about Server-Side license but is about copyleft...."（`license-discuss` 2018-11-08・Rosen 氏・Cowan 氏の 4 通・SSPL の議論から copyleft と結合の範囲へ移ったもの）を全文で読んだ —— 新しい論点なし（決める側の文なし・ACD は copyleft の範囲を持たない）。2026-12-01 に機械層が PR 5411 を直して採り、件名の "was …" を旧件名の印と読む規則を絞ったので候補に戻った会話
+
 - 2026-12-01 に "FL-Copyleft License v1.0 - lightweight copyleft proposal"（`license-discuss` 2026-11-28〜30・提案と Piana 氏（理事・個人の資格と明記）・Landley 氏の 3 通）を `review-readings-8.md` §1.515 へ（提出の前に FOSS ライセンスの専門家の法的レビューを・法的に健全に使える状態のライセンスだけを受け入れる = B1 の最も新しい勧め / 名前の制限はライセンスの条件にせず許諾に含まないと言う = §5.1・§11.1 の形 / 派生物が何かは起草者が決められない = ACD には当たらない）
 
 ## 2026-12-01 の読了（新しいものが上）
