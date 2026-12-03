@@ -272,3 +272,9 @@ Compare the public-discussion and candidate texts: [1.0 §15.1](ACD-1.0.txt#L512
 An old release contains the words Autonomous Commons Dedication without a number or identifier. The public-discussion notice provision refers to the Dedication by name. The candidate specifies name and version for that route. Recover the release history and any accompanying text before assigning a version in a software inventory.
 
 Compare the public-discussion and candidate texts: [1.0 §16.2](ACD-1.0.txt#L564) · [1.4 §16.2](ACD-1.4.txt#L648).
+
+### A renamed licence retaining the original name
+
+A fork distributes edited terms under a longer title containing Autonomous Commons Dedication. The public-discussion clause names a specific title and identifier. The candidate expressly addresses a name containing the protected name and an identifier containing the protected prefix followed by a digit. Examine the actual title, identifier and distributor; a change to a program’s name raises a separate question.
+
+Compare the public-discussion and candidate texts: [1.0 §16.4](ACD-1.0.txt#L575) · [1.4 §16.4](ACD-1.4.txt#L669).
