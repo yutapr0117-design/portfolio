@@ -210,3 +210,32 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** 審査の中で版を進めることが今の審査で中立か有利であること。OSI が理由の 1 枚の形を手続きとして求めていること。
 
 **反映**: `ACD-1.5-CHANGELIST.md` の議題 64 の行（前例の要旨にこの節の番号を足す・統合役へ）/ SUBMISSION-MATERIALS の「変更ごとの英文の理由」の行（Phipps 氏 2019-12-06 の 5 つの形を Smith 氏 2026-05 と並ぶ根拠に・ドシエ役へ）/ B1 の逆側の材料（CAL の差し替えは委員会との議論に応えたもの・ドシエ役へ）/ errata なし。
+
+## 1.522 OSI の記事 7 本（2026-10-19〜12-02）—— 「下流のライセンスは撤回できない」とカリフォルニア AI 透明性法の撤回の義務の緩和（US 政策担当）・OpenMDW の判断の見込み（AI Fellow）・理事会の月次の要約（§4・§10.1・B11・B15・2026-12-03）
+
+**方法**: 統合の日次の取得（`fetch_osi_watch.py --to-cache`）の blog の一覧に在り、repo の `LICENSES/` に slug が 1 度も出ない記事を 7 本数えた（`git grep` で 0 件）。それを採掘の web-fetch の agent が 1 本ずつ 1 回読んだ（どれも HTTP 200）。下の引用は agent が逐語として返した文で、道具の制約で 125 字までの断片である（[...] は省略）。HTML を rounds/ に無改変で置いてはいない —— 逐語の照合（`verify_dossier_quotations.py`）の対象外で、使う前に頁で当て直すこと。読んだ 7 本は次のとおり。"Evolving How OSI Is Supervised – an Update from the Board Governance WG"（*"December 2, 2026"*・署名は Tracy Hinds 氏 *Outgoing Board Chair* と Ruth Suehle 氏 *Incoming Board Chair*）、ATO 2026 の講演の書き起こし 5 本（"The State of Open Source AI" 12-01・"The Latest on Public Policy and Open Source" 11-30・"The OSI Must Do More …" 12-02・"Sharing is caring" 11-25・"Is Open Source Dying?" 11-26・どれも byline は Nick Vidal 氏）、ニュースレター "Opening New Paths for Open Source"（10-19）。"Is Open Source Dying?" は、agent の道具が 71,430 字のうち 39,903 字までしか逐語で返さず、残りは読んでいない。役は記事が付けたもので、話し手のうち委員会の役を持つ人はいない（OSI の職員・事務局長・理事）。
+
+| 発言 | 誰が（記事が付けた役） | 向き |
+| :-- | :-- | :-- |
+| *"And we know that in open-source licensing, that’s not how licensing works."* / *"You can’t revoke the license for somebody downstream in most cases [...]"* / *"[...] you can notify the licensee that they are not in compliance with the law instead of requiring you to revoke the license."* | Katie Steen-James 氏（OSI Senior US Policy Manager・2026-10 の講演・11-30 掲載） | カリフォルニアの法案（講演の書き起こしは "SP 1000"）が生成 AI の提供者にライセンスの撤回を求めた件について。OSI の政策担当は、下流の撤回は open source のライセンスの働き方ではないと述べ、修正で通知に替わったと説明した |
+| *"A decision on whether or not it’s approved should be made by OSI in the next two months or so."* | Gabriel Toscano 氏（OSI Open Source AI Fellow・2026-10 の講演・12-01 掲載） | OpenMDW について。講演は 10 月なので、見込みは 12 月ごろを指す |
+| *"[...] using an OSI-approved license is necessary but insufficient to meet the Open Source Definition."* / *"Weights aren’t generally subject to copyright under US law and most regulations or jurisdictions so far."* | 同じ人 | モデルについての話し手の理解。同じ講演で、別の 1 点を *"That’s my opinion, not OSI’s official position."* と断っている |
+| *"But a lot of the work executed by the OSI, with the exception of the last few years, has been very focused on license"* [...] *"evaluation against the Open Source Definition and less on the implications of those licenses when you adopt them."* | Duane O’Brien 氏（OSI Executive Director・12-02 掲載） | 審査の手順を変えるとは述べていない |
+| *"Monthly board meeting summaries"*（*"highlighting notable decisions and updates"* と続く） | 理事会（Hinds 氏・Suehle 氏の署名・12-02） | 理事会の決定の新しい公開の形の予告。ライセンスの審査・委員会・OSD・AI の語は記事に無い |
+| *"We have an open governance model and support for LicenseRef, so it’s not just OSI Approved licenses."* | Nick Vidal 氏（OSI の community manager・ClearlyDefined・11-25 掲載） | B11 が 2026-11-26 に「逐語は未照合」として書いた文の逐語（ただし上の道具の制約つき） |
+
+**カリフォルニアの条文（講演が指した法）。** 講演の法は、カリフォルニア AI 透明性法（Business and Professions Code 22757 条以下・SB 942・2024 年）を改める SB 1000（2026）である（法律事務所の記事（Eversheds Sutherland・Morrison Foerster ほか）の題と、検索の結果の要約による同定。州議会の委員会の分析（`apcp.assembly.ca.gov`）は検索の結果に出たが読んでいない。州議会の公式の頁 `leginfo.legislature.ca.gov` は 2026-12-03 に 403 で読めなかった）。第三者のミラー（california.public.law・*"updated Sep. 30, 2026"*）で読んだ現行の B&P Code 22757.3 条 (b) の要点は、次のとおり。
+- (1) covered provider が GenAI system を第三者にライセンスするときは、licensee にこの章の義務を通知する。
+- (2) 改変されてこの章に従わなくなったことを知ったときは、72 時間以内に、(A) *"Terminate the licensee’s authorization to use the GenAI system"* か、(B) licensee に通知するか、のどちらかをとる。
+- (3) 通知を受けた licensee は、改変するか、*"cease using or making available the licensed GenAI system"* のどちらかをとる。
+- (5) 監視の義務は無い。
+
+B&P Code 22757.1 条の covered provider は、州内で公に利用できる GenAI system を作る者で、利用者数の閾値も open source の除外も無い（同じミラー）。改正前（SB 942 の成立時）の文は、検索の結果の要約（Orrick の編纂を引く・編纂そのものは読んでいない）によれば、96 時間以内の撤回を求めていた。
+
+**ACD への当て。** (1) **§4 の撤回できない許諾（有利・ただし決める側の文ではない）**: OSI の政策担当は、下流のライセンスを撤回できないことを open source のライセンスの働き方として述べ、それを州の立法への働きかけの根拠にした。ACD §4 の許諾は撤回できず、終了の条件を持たない —— OSI が公の場で守った形の側に在る。(2) **カリフォルニア（中立〜不利の面）**: Dedicator が covered provider に当たり、GenAI system（モデル）を ACD で出すと、改変を知ったときに (A) の終了は ACD の許諾と両立しない。現行の (B) の通知を選べば両立する。検索の要約のとおりなら、改正前の文の撤回の義務とは正面からぶつかっていた。また (b)(3) は、ACD の許諾とは別に、licensee に州法の義務（改変するか、使うのをやめる）を課す —— ACD の許諾が州法の義務を外すことは無い。(3) **OpenMDW（B10・B15）**: AI 向けのライセンスの審査の帰結が 12 月ごろに出る見込みを、OSI の職員が述べた。2026-12-03 の取得では `license-review` の 11 月に OpenMDW の通は 0 で、理事会の議事録の一覧は 2026-09-24 で終わる —— 決定の告知はまだ無い。(4) **重みの著作権（B15・§6.4）**: 話し手の理解のとおりなら、米国ではモデルに著作権の許諾が届く場面が少なく、§8.4 の特許の許諾と §6.4 の宣言の比重が上がる。(5) **理事会の月次の要約**: 出れば、議事録より早く決定（OpenMDW・ModelGo）と役を確かめられる。
+
+**逆側。** (1) 話し手はどれも委員会の役を持たず、文は講演の口語の書き起こしである。OSD は撤回できないことを明文で求めておらず、OSI の審査の基準でもない。(2) カリフォルニアの条文は第三者のミラーで読んだ断片で、公式の文と SB 1000 の成立日（緊急法かどうか）を照らしていない。法律事務所の要約は、72 時間と通知の扱いで互いに食い違う。(3) Dedicator が covered provider に当たるかは事実の問いで、ACD の多くの Work（文書・データ）は GenAI system ではない。(4) OpenMDW の見込みは職員の見込みで、委員会と理事会の日程ではない。(5) 重みの著作権は話し手の理解で、OSI の立場と書かれていない。
+
+**この節が establish しないこと。** OSI が撤回できないことを承認の条件にしていること。ACD がカリフォルニア法に従うこと、またはぶつかること（Dedicator の事実と法の公式の文に依る）。OpenMDW の結論の時期と中身。
+
+**反映**: AS-OF の OpenMDW-1.1 の行（OSI の職員の「2 か月ほど」の見込み・2026-12-03 の取得で告知なし・ドシエ役へ）/ jurisdictions の米国の段（カリフォルニア B&P Code 22757.3 条 (b) の終了か通知・covered provider の閾値の削除・open source の除外の不在・公式の文は未照合・本文役へ）/ B11（ClearlyDefined の LicenseRef の文の逐語・道具の制約つき・ドシエ役へ）/ errata なし。
