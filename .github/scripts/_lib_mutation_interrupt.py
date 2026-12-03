@@ -67,7 +67,7 @@ def _signal_pid(pid: int, sig: int) -> None:
         pass
 
 
-KILLED_EXIT_WAIT = 5.0  # SIGKILL を送った子が消えるのを待つ上限 (秒)
+KILLED_EXIT_WAIT = 15.0  # SIGKILL を送った子が消えるのを待つ上限 (秒)・2026-12-03 に 5 → 15 (下の注)
 
 
 def _stop_child(proc: subprocess.Popen) -> None:
@@ -99,11 +99,18 @@ def _stop_child(proc: subprocess.Popen) -> None:
     # SIGKILL の後は子が必ず消える段なので、待ちを長くしても「止まらないのに戻す」側へは倒れない (2026-12-03・統合の観測:
     #   CI の run 47046347886 で 8 件中 1 件が 1.0 秒の内に消えきらず "did not stop" になった。混んだ runner の揺れ)。
     #   止まらなかったと判定する条件は変えない
+    #   2026-12-03 (ドシエの観測・run 47129055433・gate / SIGTERM): 5 秒でも "did not stop" で落ち、自己検査が直後に見たときには
+    #   子は消えていた (children_alive False)。待ちの間に生きている子へ SIGKILL を送り直す —— kill の一巡の瞬間に /proc を読めず
+    #   (遷移中の stat) 飛ばされた子は、それまで TERM を無視したまま待ちを使い切っていた。上限も 15 秒へ (遅い runner の D 状態)。
+    #   止まらなかったときは pid と状態を文に出す (次に出たら型で直す)
     deadline = time.monotonic() + KILLED_EXIT_WAIT
-    while _live(known) and time.monotonic() < deadline:
+    while (alive := _live(known)) and time.monotonic() < deadline:
+        for pid in alive:
+            _signal_pid(pid, signal.SIGKILL)
         time.sleep(0.02)
-    if _live(known):
-        raise RuntimeError("interrupted checker children did not stop; probe has no verdict")
+    if alive := _live(known):
+        states = ", ".join(f"{pid}:{(_proc_state(pid) or (0, 0, '?'))[2]}" for pid in alive)
+        raise RuntimeError(f"interrupted checker children did not stop; probe has no verdict (pid:state {states})")
 
 
 def run_command(args, *, cwd=None, env=None):
