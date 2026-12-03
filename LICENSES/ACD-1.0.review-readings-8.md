@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-8.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-02
+last-updated: 2026-12-03
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-7.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -116,3 +116,21 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** 長いライセンスが審査で有利なこと。採用が承認の要件であること。
 
 **反映**: B3（Rosen 氏 2007-12-28「単純すぎて無価値になりうる」・短さを価値としない逆側の材料・ドシエ役へ）/ B10（同「作品に含まれる他の知財は」—— 著作権だけの短い献呈との差を審査する側が問うた記録・ドシエ役へ）/ B2（Nelson 氏 2007-12-20「ライセンスは利用者を得るために書く」・不利・against #4 の補い・ドシエ役へ）/ errata なし。
+
+## 1.517 AI モデルの利用方針（AUP）に置かれた広い補償の義務 ——「open source の原則と緊張し、衝突しうる」「AUP という名で置くのは妙」（Fontana 氏）と「OSD に反する点は見えない」（Maffulli 氏）（§5.2(b)・§10.1・B15・2026-12-03）
+
+**方法**: `license-discuss` の 2026-12 の写し（2026-12-03 01:40 UTC の取得・統合の PR 6840）で、"Comments on Apertus LLM Acceptable Use Policy"（2026-12-02〜03・4 通）を全文で読んだ。ACD の語は 0。起こしの Maffulli 氏の 1 通と Fontana 氏の 2 通を rounds/ に無改変で置いた。4 通目は参加者の Woolley 氏（決める側ではない）で、要旨だけを下に書く。会話は取得の時点で 4 通で、その後の通は読んでいない。Apertus は提出ではない —— モデルのライセンスは Apache-2.0 で、AUP はそれに付く別の文書である。AUP は受け手に ETH Zurich・EPFL への補償（*"indemnify, defend, and hold harmless"*）を課し、再配布の相手にも明示の同意で同じ AUP を受けさせる義務（back-to-back）を課す（起こしの通に AUP の全文が在る）。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| [*"Apertus is one of the few that I'd say respects the OSAID v1.0."*](rounds/2026-12-license-discuss-apertus-aup-maffulli-question-observed.txt#L16-L17) / [*"I don't see issues that would make it incompatible with the OSD."*](rounds/2026-12-license-discuss-apertus-aup-maffulli-question-observed.txt#L23-L24) / [*"Does this policy contain anything contrarian to the open source principles?"*](rounds/2026-12-license-discuss-apertus-aup-maffulli-question-observed.txt#L26-L26) | Stefano Maffulli 氏 2026-12-02（2024-09 の記録では OSI の事務局長。この通は個人のアドレスから送られ、2026-12 の役は確かめていない） | 問いの起こし。本人は OSD に反する点は見えないと書く |
+| [*"I have generally been inclined to assume that generally worded indemnification obligations as broad as this one"*](rounds/2026-12-license-discuss-apertus-aup-fontana-indemnification-observed.txt#L53-L54) … [*"are in tension with and maybe in conflict open source principles, but I've never been able to get anyone else to pay attention to the problem."*](rounds/2026-12-license-discuss-apertus-aup-fontana-indemnification-observed.txt#L56-L58) / [*"Narrower, if oddly worded, indemnification clauses exist in some more modern FOSS licenses."*](rounds/2026-12-license-discuss-apertus-aup-fontana-indemnification-observed.txt#L58-L59) | Richard Fontana 氏 2026-12-02（2026-08 の記録では委員。2026-12 の役は確かめていない） | ACD に有利な比べる材料（受け手に補償を課す義務は ACD に無い）。ただし本人の言うとおり個人の傾き |
+| [*"I would add that putting that language in some appendix labeled an "Acceptable Use Policy" seems odd."*](rounds/2026-12-license-discuss-apertus-aup-fontana-indemnification-observed.txt#L75-L76) / [*"It has nothing to do with "acceptable uses""*](rounds/2026-12-license-discuss-apertus-aup-fontana-indemnification-observed.txt#L76-L77) | 同じ人・同じ日の 4 分後 | 付随の文書に、名と違う義務を置く形への疑問。ACD §5.2(b) が Dedicator に禁じる形に当たる |
+
+**ACD への当て。** (1) **§5.2(b)**: Dedicator は、AUP を名指して、付随の手段で義務を課さないと約束する —— [*"impose by contract, terms of service, acceptable-use policy, access condition, click-through, registration requirement, or any other collateral means an obligation in respect of the Work that this Dedication does not itself impose, and this Dedication imposes none"*](ACD-1.4.txt#L289-L293)。Apertus の形（ライセンスは寛容・別の AUP で補償と back-to-back を課す）は、ACD の下では Dedicator が自分に禁じた形である。(2) **§10.1**: [*"This Dedication imposes no condition, obligation, restriction, or requirement upon You in respect of the Work"*](ACD-1.4.txt#L471-L472)。ACD-1.4 に "indemn" の語は 0 で、受け手に補償を課す文は無い。§2.3 は受諾を要しないので、AUP の「明示の同意の行為」に当たる仕組みも無い。(3) 参加者の Woolley 氏（決める側ではない）は 12-03 に、AUP がライセンスの一部で後から分野を除く形に変えられるなら恒久のライセンスではないと書いた —— ACD §2.2 は、出した写しに後から条件を足すことを Dedicator に許さない。(4) **B15（弱い材料）**: 決める側に近い 2 人が、モデルに付く文書を OSD・OSAID と open source の原則で量っている（ソフトウェアのライセンスの外の文書を同じ原則で見る例）。主題の適格（ACD を AI の素材に当てること）を論じた文ではない。
+
+**逆側。** (1) Fontana 氏自身が、この問題に他の誰の注意も向けられなかったと書く —— 委員会の立場でも多数の見方でもない。(2) 同じ通で、より狭い補償の条項は新しい FOSS ライセンスにも在ると書く —— 補償の条項が在ることは不承認の理由として述べられていない。ACD に補償が無いことは反論を 1 つ持たないだけで、承認の理由にはならない。(3) Maffulli 氏は OSD に反する点は見えないと書いた —— 決める側に近い 2 人の見方は割れている。(4) Apertus は提出ではなく、AUP は審査された文書ではない。
+
+**この節が establish しないこと。** 広い補償の義務を持つ文書が OSD に反すること。ACD が補償の義務を持たないことが承認の理由になること。
+
+**反映**: §5.2(b)・§10.1 の説明の材料（Fontana 氏 2026-12-02「広い補償の義務は open source の原則と緊張し、衝突しうる」・「AUP という名で置くのは妙」—— ACD に無い義務への懸念・有利だが個人の傾き。against / objection-map / SUBMISSION-MATERIALS への運びはドシエ役へ）/ B15（弱い材料・ドシエ役へ）/ errata なし。
