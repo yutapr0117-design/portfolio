@@ -254,6 +254,12 @@ A generated report incorporates a diagram supplied by someone other than the Ded
 
 Compare the public-discussion and candidate texts: [1.0 §6.4](ACD-1.0.txt#L280) · [1.4 §6.4](ACD-1.4.txt#L357).
 
+### Relying on the licence where surrender succeeds
+
+A recipient is asked to produce a finding that surrender failed before it may rely on the copyright licence. The public-discussion text calls the licence redundant but still available where surrender is effective. The candidate states expressly that the licence is granted whether or not surrender succeeds. Under either wording, asking the recipient to prove failure adds a prerequisite the clause does not impose.
+
+[ACD-1.0 §4.4](ACD-1.0.txt#L209) · [ACD-1.4 §4.4](ACD-1.4.txt#L242).
+
 ### Reusing an entire catalogue
 
 A publisher extracts an entire catalogue containing independently licensed entries. The public-discussion extraction clause ends after granting repeated, unconditional extraction. The candidate expressly limits that sentence to the Dedicator’s Covered Rights and refers to §2.7. Test the database maker’s rights and rights in individual entries independently when evaluating the publisher’s proposed release.
