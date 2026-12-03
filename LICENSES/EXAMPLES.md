@@ -152,7 +152,9 @@ ACD-1.4: [§12.2](ACD-1.4.txt#L538) · [§12.4](ACD-1.4.txt#L553) · [§12.5](AC
 
 Assume a court holds a particular promise unenforceable in its jurisdiction. Section 15.2 directs a sequence: first consider minimum reform preserving the provision’s purpose; if that fails, sever it for that jurisdiction. Identify the provision, the jurisdiction, and which other permissions have independent footing under §2.4. A conclusion about this court’s treatment should state those limits.
 
-ACD-1.4: [§2.4](ACD-1.4.txt#L154) · [§15.2](ACD-1.4.txt#L609) · [§15.3](ACD-1.4.txt#L616).
+For a concrete instance, suppose only the consent in §12.2 is held invalid in one jurisdiction. Section 12.6 expressly sends even partial invalidity to §15.2 and confines its effect to that section. The reviewer should identify the affected consent and jurisdiction before extending the finding to a copyright licence exercised elsewhere.
+
+ACD-1.4: [§2.4](ACD-1.4.txt#L154) · [§15.2](ACD-1.4.txt#L609) · [§15.3](ACD-1.4.txt#L616) · [§12.6](ACD-1.4.txt#L562).
 
 ### Encoding the licence text as JSON
 
