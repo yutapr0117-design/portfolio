@@ -620,6 +620,14 @@ _MUTATIONS_TAIL.append({
 })
 
 _MUTATIONS_TAIL.append({
+    "name": "Check 489: §18 の行の法源の欄を空白なしの 1 語 (\\S+) へ戻す —— 法源の欄に読みの文や注を続けた 9 行が台帳から黙って落ちた形"
+            " (2026-12-03・本文の指摘)。measure_legal_uncertainty --self-test の回帰の対照が捕まえる",
+    "file": ROOT / ".github" / "scripts" / "measure_legal_uncertainty.py",
+    "find": 'r"(?: \\| 法源: (.+?))?\\s*$", re.M)',
+    "replace": 'r"(?: \\| 法源: (\\S+))?\\s*$", re.M)',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 489: 法令の条番号 (EPTL §11-3.1) を ACD の条の範囲として読む形へ戻す —— 3.1 を ACD の §3.1 の引用に数え、11 → 3.1 を展開できない範囲として測定の道具を止める (2026-12-02・#6613 が main で RED)",
     "file": ROOT / ".github" / "scripts" / "measure_section4c.py",
     "find": "        if re.match(r\"\\d+-\\d+\\.\\d+\", value):\n            continue\n",
