@@ -272,6 +272,12 @@ A distributor invokes a separate agreement and says ACD permissions have ended. 
 
 Compare the public-discussion and candidate texts: [1.0 §10.4](ACD-1.0.txt#L405) · [1.4 §10.4](ACD-1.4.txt#L487).
 
+### A catalogue describes a waiver as effective everywhere
+
+A catalogue labels an artwork as carrying an unconditional worldwide waiver of all moral rights. Section 12.1 has the same wording in the two releases. Both limit the Dedicator’s waiver and agreement not to assert to the extent permitted by the law of each jurisdiction and to Moral Rights in the Work. The catalogue entry should identify the textual undertaking while leaving its effect in a particular jurisdiction open.
+
+[ACD-1.0 §12.1](ACD-1.0.txt#L450) · [ACD-1.4 §12.1](ACD-1.4.txt#L535).
+
 ### A claim invoking the Dedicator’s own likeness
 
 A Dedicator features in footage alongside another participant. Version 1.0 describes the limits on rights granted and then says the instrument reaches nothing else. The candidate expressly preserves the Dedicator’s own conduct promises in §5, while retaining the exclusion of privacy permissions. Analyse each participant’s asserted right separately from a promise made by the Dedicator.
