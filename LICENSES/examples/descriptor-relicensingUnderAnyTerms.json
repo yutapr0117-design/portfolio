@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "permissions.relicensingUnderAnyTerms",
+  "observedValue": true,
+  "descriptorClause": "4.5",
+  "relatedClause": "4.6",
+  "scenario": "A reseller attaches its own terms to a package containing the Work.",
+  "supportedReading": "The reseller may choose terms for what it distributes.",
+  "unsupportedInference": "The reseller can cancel the original Dedicator’s grant to every later recipient."
+}
