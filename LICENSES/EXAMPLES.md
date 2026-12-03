@@ -398,6 +398,12 @@ A distributor leases devices implementing a design supplied under ACD. The publi
 
 [ACD-1.0 §8.1](ACD-1.0.txt#L306) · [ACD-1.4 §8.1](ACD-1.4.txt#L388).
 
+### Naming the upstream project in a migration guide
+
+A migration guide names the upstream project to identify the source of an example. The public-discussion clause describes nominative reference as unaffected. The candidate identifies §11.1 as the provision that does not restrict that reference. Check that the source statement is accurate. A separate advertising statement that upstream recommends the guide needs its own factual basis; permission to identify a source does not verify a recommendation.
+
+[ACD-1.0 §11.2](ACD-1.0.txt#L421) · [ACD-1.4 §11.2](ACD-1.4.txt#L507).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
