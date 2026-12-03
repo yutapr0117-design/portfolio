@@ -114,7 +114,9 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 **除外したもの**: §9（機械生成物）は付与ではなく宣言 / §3 + §4 の独立は Unlicense も献呈と許可を並べている —— どちらも「既存では達成できない法的効果」の根拠にしない。
 
 #### B15（主題適格）とのトレードオフ
-**G1 を強めても B15 は悪化しない、と判断する。** 理由: §8.4 の対象は**Work（ソフトウェア）の計算的利用と、その結果**で、モデルのパラメータそのものを許諾の対象に加えるものではない。Chestek 氏の境界 *"cross over into data … when tied to software"* の内側にある。 **⚠ 逆側**: (i) Fontana 氏は [*"the OSI contemplates that things other than OSI-approved licenses might be suitable for model parameters"*](rounds/2026-09-14-license-review-openmdw-thread-observed.txt#L150-L153) と述べており、§8.4 がモデルを名指すこと自体が「モデルについてのライセンス」と読まれる余地がある。(ii) [凍結版 §1.3](ACD-1.4.txt#L79-L82) の例示はコード、文書、データ等で、パラメータ・重み・設定の明記はない。一方、[§8.4](ACD-1.4.txt#L411-L417) は Work の計算的利用から生じたモデル、パラメータ集合、重みを明記する。**G1 の根拠も、モデルを扱うことへの B15 の懸念も、この特許許諾の対象に即して検討する** —— B10 を立てるのに B15 を悪化させる変更は要らない。
+**G1 を強めても B15 は悪化しない、と判断する。** 理由: §8.4 の対象は**Work（ソフトウェア）の計算的利用と、その結果**で、モデルのパラメータそのものを許諾の対象に加えるものではない。Chestek 氏の境界 *"cross over into data … when tied to software"* の内側にある。 **⚠ 逆側**: (i) Fontana 氏は [*"the OSI contemplates that things other than OSI-approved licenses might be suitable for model parameters"*](rounds/2026-09-14-license-review-openmdw-thread-observed.txt#L150-L153) と述べており、§8.4 がモデルを名指すこと自体が「モデルについてのライセンス」と読まれる余地がある。
+
+(ii) [凍結版 §1.3](ACD-1.4.txt#L79-L82) の例示はコード、文書、データ等で、パラメータ・重み・設定の明記はない。一方、[§8.4](ACD-1.4.txt#L411-L417) は Work の計算的利用から生じたモデル、パラメータ集合、重みを明記する。**G1 の根拠も、モデルを扱うことへの B15 の懸念も、この特許許諾の対象に即して検討する** —— B10 を立てるのに B15 を悪化させる変更は要らない。
 
 ### 2026-11-15 —— 委員会の問いは「既存のライセンスで」ではなく「既存＋追加の許諾で」だった（H1-g・against #325）
 
