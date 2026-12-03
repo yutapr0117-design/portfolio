@@ -44,7 +44,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 「うちの国では効かないのでは」 | [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) |
 | その法域の読みが頼る、外から届いた法源と原典の読み | [`ACD-1.0.jurisdictions-sources.md`](ACD-1.0.jurisdictions-sources.md) |
 | **使ってよいか / どう使うか / 法務に何を見せるか** | [`FAQ.md`](FAQ.md)（A22〜A35 は [`FAQ-2.md`](FAQ-2.md)） |
-| **条文を架空の事実に当てるとどう読めるか（例 42 本・英語）** | [`EXAMPLES.md`](EXAMPLES.md) |
+| **条文を架空の事実に当てるとどう読めるか（例・英語）** | [`EXAMPLES.md`](EXAMPLES.md)（記述子の欄を読む例は [`EXAMPLES-DESCRIPTOR.json`](EXAMPLES-DESCRIPTOR.json)） |
 | レビューで来るであろう指摘への回答（総論・OSD・認める弱点） | [`ACD-1.0.review-responses.md`](ACD-1.0.review-responses.md) |
 | 同・条項別 | [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) |
 | 同・条項別の 2 冊目（§12 以降） | [`ACD-1.0.review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md) |
