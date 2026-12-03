@@ -350,6 +350,12 @@ A distributor cites the general rule favouring broad permissions to justify dist
 
 Compare the public-discussion and candidate texts: [1.0 §15.1](ACD-1.0.txt#L512) · [1.4 §15.1](ACD-1.4.txt#L604).
 
+### A museum dedicates its catalogue metadata
+
+A museum names its metadata export in the ACD notice. Each row links to a digital image held elsewhere. Both definitions of Work explicitly include metadata and turn on the material to which the Dedicator applied the instrument. The public-discussion text also says in whole or in part. Its omission in the candidate does not itself add the linked images to the notice. Inspect what the museum actually identified before treating the collection as a single licensed object.
+
+[ACD-1.0 §1.2](ACD-1.0.txt#L43) · [ACD-1.4 §1.3](ACD-1.4.txt#L79).
+
 ### A notice naming ACD without a version
 
 An old release contains the words Autonomous Commons Dedication without a number or identifier. The public-discussion notice provision refers to the Dedication by name. The candidate specifies name and version for that route. Recover the release history and any accompanying text before assigning a version in a software inventory.
