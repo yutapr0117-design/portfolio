@@ -242,6 +242,12 @@ ACD-1.4: [§11.1](ACD-1.4.txt#L499) · [§11.2](ACD-1.4.txt#L507) · [§11.3](AC
 
 ## 4. The text posted for discussion (ACD-1.0) and ACD-1.4
 
+### An editor later acquires a supplier’s rights
+
+An editor applies ACD to a catalogue containing a supplier’s photograph, then acquires specified rights in that photograph a year later. Both versions preserve rights held by another person. The candidate expressly includes rights the Dedicator holds now or in future. Record which rights the transfer conveyed, its effective date and whether the notice identified the photograph as part of the Work. The later transfer alone cannot establish permission at the earlier release date.
+
+[ACD-1.0 §2.7](ACD-1.0.txt#L142) · [ACD-1.4 §2.7](ACD-1.4.txt#L184).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
