@@ -96,7 +96,7 @@ and very legalese, **is appropriate**"*。**境界は「補助か、代筆か」
 **待ちを未解決として数えると、期待していない出来事のために止まり続けることになる。**
 
 **残っている外部要因は 1 つだけ**: **通知が予告した Code of Conduct の更新**
-（*"We'll be updating it to better reflect the use of AI."* / *"We'll share more details soon."*）。
+（[*"We'll be updating it to better reflect the use of AI."*](rounds/2026-09-09-license-discuss-perens-reply-observed.txt#L49) / *"We'll share more details soon."*）。
 **更新前の本文は 2026-09-09 に保存済み**（`AS-OF.md`）なので、**出れば差分で読める。**
 
 **再開の判断材料（決めるのは steward・AI は提案しかしない）**
