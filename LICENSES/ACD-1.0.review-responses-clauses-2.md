@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-02
+last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -69,8 +69,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊�
 >   Your existing freedom as to that right".)*
 > - **Where a right subsists, or is later held to subsist**, Sections 3 to 8 and Section 12 apply
 >   to it in full. *(ACD-1.4 note.)* 1.4 §9.2 applies the Dedication to *"a right that this Dedication reaches"*. Identify the right and its holder under §2.7, then use the provision that addresses it. Later recognition of a third party’s right does not supply the Dedicator with authority to grant it.
-> - **§9.3** removes the question from the user's path entirely: You "are not required to
->   determine which parts of the Work are Machine-Generated Material", and no permission depends
+> - **§9.3** removes the question as a prerequisite to any permission granted here: You "are not required to
+>   determine which parts of the Work are Machine-Generated Material", and no permission granted here depends
 >   on that question "or on how any jurisdiction answers it, or on whether the answer changes."
 >
 > That last clause is the point. The jurisdictional divergence is real — the UK's CDPA s.9(3)
@@ -134,8 +134,8 @@ of copyright** or words of the same purport **that such person knows to be false
 > nobody else. Every other asymmetry in this text runs the other way — Section 3 gives up rights,
 > Section 4 grants them unconditionally and independently of Section 3, Section 8 grants patent
 > rights, Section 12 gives up the enforcement of moral rights, and Sections 10.1 and 10.4 mean
-> the recipient is asked for nothing and can lose nothing. **The disclaimers are the one place
-> where the instrument keeps something for the person applying it.** One exception: §14.2
+> the recipient is asked for nothing and can lose nothing. **The disclaimers are the main place
+> where the instrument keeps something for the person applying it.** One exception (ACD-1.4 only; 1.0 §14.2 has none): §14.2
 > expressly preserves liability for asserting a claim or exercising a right in breach of the
 > covenants it lists, and a reviewer assessing the allocation of risk should read it alongside the disclaimer.
 >
@@ -159,7 +159,7 @@ of copyright** or words of the same purport **that such person knows to be false
 > If the Committee reads the requirement more widely, I would rather be told than guess.
 
 **日本語（要旨）**: **非対称は実在し、それを先に自分で言う。** §13 / §14 は Dedicator の側にしか
-利益が無く、**本文の中でここだけが「適用する側が手元に残しているもの」**である。
+利益が無く、**本文の中で主にここが「適用する側が手元に残しているもの」**である。
 **基準が当たらないと考える理由は、委員会が実際に当てた形にある** —— 2026-09-22 の適用
 （`review-doctrine.md` §1.123）は**許諾する権利の配分**についてのもので、ACD には条件も終了も
 無いため**当事者の類型がそもそも立たない**。
@@ -181,7 +181,7 @@ of copyright** or words of the same purport **that such person knows to be false
 >
 > **On the permissions**, retaining a notice is not a condition in the text. §1.4
 > (§1.6 in ACD-1.4) defines You, §4.1 grants directly to that person, and §2.3
-> states that knowledge or acceptance is not required. A recipient who never sees the text still
+> states that acceptance is not required (ACD-1.4 §2.3 adds that You need not know of this Dedication). A recipient who never sees the text still
 > holds the grant, because it does not travel through a chain of assent. This is the same structure
 > that MIT-0 and 0BSD rely on, both approved. Losing the notice does
 > not create a new condition under the Dedication. It can, however, deprive a
@@ -193,7 +193,7 @@ of copyright** or words of the same purport **that such person knows to be false
 > **On the disclaimer**, the objection lands. A disclaimer of warranty generally works better
 > when the person it is asserted against has seen it — and in the United States, conspicuousness
 > is a doctrine with teeth. If a redistributor strips the notice, §13 and §14 are being asserted
-> against someone who never read them. §16.2 helps only where an identifier travels; where
+> against someone who never read them. §16.2 helps only where an identifier, a tag, or a reference to the Dedication by name travels; where
 > nothing travels, nothing helps.
 >
 > **Why the trade was made this way.** A condition requiring notice retention is a condition, and
@@ -213,7 +213,7 @@ of copyright** or words of the same purport **that such person knows to be false
 からである。
 
 答えの構造は「**許諾の側は無傷、免責の側は本当に弱くなる**」であり、後者を認めることが
-要点になる。ここで「§16.2 があるから大丈夫」と言うのは誤り —— 識別子すら伝わらない場合を
+要点になる。ここで「§16.2 があるから大丈夫」と言うのは誤り —— 識別子も名称による言及も伝わらない場合を
 救わない。**そのうえで、弱くなることの損は Dedicator が被る**（免責が効かなければ困るのは
 渡した側であって受け取った側ではない）。**利用者に不利にならない形の欠陥**なので OSD 適合
 の議論ではなく開示に属する、という切り分けを明示する。
@@ -221,7 +221,7 @@ of copyright** or words of the same purport **that such person knows to be false
 **2026-11-30 訂正（逆側として併記）**: 旧答えの「許諾の側は無傷」「利用者に不利にならない」は、本文の条件と
 依拠するための証拠を混同していた。通知を失っても本文上の保持条件は生まれないが、受領者が Work・
 Dedicator・許諾の来歴を示せなくなる費用は残る。同じ文書の chain-of-custody 問答は、§8.1 の許諾を
-支える事実を写しから示しにくくなることを既に認めている。§16.2 は識別子が伝わらない場合の来歴を
+支える事実を写しから示しにくくなることを既に認めている。§16.2 は識別子・タグ・名称による言及のいずれも伝わらない場合の来歴を
 補わない。免責が効かないという特定のリスクは Dedicator にあるが、通知を失う選択の費用全体が
 Dedicator だけに掛かるわけではない。両方を開示し、受領者の不利益が無いという OSD 適合の根拠にしない。
 
@@ -271,7 +271,7 @@ Dedicator だけに掛かるわけではない。両方を開示し、受領者�
 >
 > ACD does not encounter this because §10.1 imposes no condition in respect of the Work and §4.3
 > attaches none to the licence, so there is nothing whose satisfiability depends on how the Work
-> reaches someone. §16.4 does place provisos on distributing the text, but §10.5 and §16.6
+> reaches someone. §16.4 (and, in 1.0, the translation proviso of §16.5) does place limits on distributing the text, but §10.5 and §16.6
 > confine them to the licence text as a document: they "are not terms of the Work, they bind no
 > one in respect of the Work" (ACD-1.4's words; ACD-1.0 said "they bind no recipient of the Work"). An operator running an ACD-covered model owes no attribution under §10.2 merely for serving predictions. If it dedicates its own model changes, its undertakings as Dedicator apply to those changes. Check separately whether a response contains a copy of material subject to other terms.
 

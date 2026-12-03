@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-02
+last-updated: 2026-12-03
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -144,7 +144,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > Section 2.4 states that Sections 3, 4, 5 and 6 are independent of one another.
 > So whatever a given jurisdiction thinks of abandonment of copyright, there is an
 > operative licence grant on the page: Section 4.1 grants it whether or not
-> Section 3 succeeds (Section 4.4: "not as a fallback"). Whether that grant is
+> Section 3 succeeds (Section 4.4: "granted independently of Section 3"; ACD-1.4 Section 4.4 adds "not as a fallback for it"). Whether that grant is
 > enforceable on the particular facts remains a separate question. The page
 > therefore contains a licence grant for separate evaluation. That
 > independence does not itself establish the grant's validity or enforceability
@@ -179,7 +179,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > condition to it. Section 4.5 states the consequence for redistribution: You may
 > distribute the Work, and any adaptation or collection containing it, **under
 > any terms You choose**, including terms incompatible with these, and nothing
-> requires those terms to reproduce this text. Section 4.2 expressly permits sale. A distributor may sell the Work in a collection without owing a resale royalty under ACD. Section 5.2(b) separately preserves an agreed payment for providing a copy.
+> requires those terms to reproduce this text. Section 4.2 expressly permits sale. A distributor may sell the Work in a collection without owing a resale royalty under ACD. ACD-1.4 Section 5.2(b) also excepts a payment You agreed to make for providing a copy.
 >
 > **2. Source code.** The instrument imposes no obligation upon You in respect of the Work
 > (Section 10.1) and in particular does not require source to be made available
@@ -226,7 +226,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > project-specific wording could enter the text. Reusability still needs reading.
 >
 > **9. Licence must not restrict other software.** Section 4.3 attaches no condition of any kind to the
-> licence and Section 10.1 imposes none upon You in respect of the Work, so there is nothing that could reach other software. For a distributor bundling an ACD program with an independently licensed program, Section 10.2 requires no particular licence for the neighbouring program. A distributor that also dedicates its own contribution has separate undertakings for the material it dedicates (§§2.6, 4.5).
+> licence and Section 10.1 imposes none upon You in respect of the Work, so there is nothing that could reach other software. For a distributor bundling an ACD program with an independently licensed program, Section 10.2 requires no particular licence for the neighbouring program. A distributor that also dedicates its own contribution has separate undertakings for the material it dedicates (§§2.6, 5; ACD-1.4 Section 4.5 says so expressly).
 > Section 4.5 expressly covers
 > "any adaptation or collection containing" the Work and disclaims any obligation
 > on You in respect of Your recipients. No term reaches other software distributed
@@ -300,8 +300,8 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 >
 > Counting complete frozen files, including their headers and blank lines, gives 597 lines for ACD-1.0 and 701 for ACD-1.4 (`wc -l LICENSES/ACD-1.0.txt LICENSES/ACD-1.4.txt`). This is long for what it does, and length is a real cost:
 > it is read less carefully, and every extra sentence is a place for an
-> inconsistency to hide. Length increases the amount a reviewer must read; these counts do not measure comprehension. My reason for the length is that most of it is not
-> operative text but *stated reasoning* — Sections 8.3, 9.4, 11.4 and 12.4 each
+> inconsistency to hide. Length increases the amount a reviewer must read; these counts do not measure comprehension. My reason for the length is that much of the
+> operative text is *stated reasoning* — Sections 8.3, 9.4, 11.4 and 12.4 each
 > explain why they exist, because the failure mode I was drafting against is a
 > future reader (including an automated one) drawing the wrong inference from
 > silence. I accept that this is a trade-off and that reasonable people weigh it
