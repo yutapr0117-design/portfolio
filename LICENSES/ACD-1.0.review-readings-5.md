@@ -79,7 +79,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **反映**: B1（法律家の審査が無い）と B13（理解の費用）へ（portfolio-30 が受ける）。1c（本文は変えない —— 法律家の審査は本文の語では作れない）。
 
-## 1.405 オープンデータの定義を OSI が作ろうとした、ライセンスは一方的な付与 —— Nelson 氏・Mathur 氏（2010）（2026-11-15）
+## 1.405 Nelson 氏が OSCON の集まりでオープンデータの定義を議論するよう呼びかけた、ライセンスは一方的な付与 —— Nelson 氏・Mathur 氏（2010）（2026-11-15）
 
 "Open Data Definition at OSCON"（`license-discuss` 2010-06・`rounds/2010-06-license-discuss-nelson-open-data-definition-observed.txt`）と "GPL Issue"（`license-discuss` 2010-09）。
 
