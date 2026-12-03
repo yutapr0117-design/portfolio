@@ -428,6 +428,12 @@ A museum names its metadata export in the ACD notice. Each row links to a digita
 
 [ACD-1.0 §1.2](ACD-1.0.txt#L43) · [ACD-1.4 §1.3](ACD-1.4.txt#L79).
 
+### An editor selects generated illustrations
+
+An editor selects three generated illustrations for a book and writes the captions herself. Both definitions apply to a part produced wholly or substantially by an automated system and expressly allow for human selection. Selecting an illustration therefore does not, by itself, remove it from this definition. Nor does selecting it classify the separately written caption. This is a question about the defined term, separate from whether copyright subsists.
+
+[ACD-1.0 §1.8](ACD-1.0.txt#L86) · [ACD-1.4 §1.8](ACD-1.4.txt#L117).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
