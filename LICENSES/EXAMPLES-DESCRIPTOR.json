@@ -45,6 +45,17 @@
       "scenario": "The Work is one input among many in a training corpus.",
       "supportedReading": "The Dedicator grants the patent permission on the conditions of scope specified in §8.4.",
       "unsupportedInference": "Every patent claim practised by the trained model is covered merely because the Work was processed."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "requirements.sourceDisclosure",
+      "observedValue": false,
+      "descriptorClause": "10.2",
+      "relatedClause": "4.2",
+      "scenario": "A binary release has no corresponding editable source available from its distributor.",
+      "supportedReading": "ACD does not impose source disclosure as a condition on the recipient.",
+      "unsupportedInference": "The descriptor proves that this release actually supplies the preferred form for modification."
     }
   ]
 }
