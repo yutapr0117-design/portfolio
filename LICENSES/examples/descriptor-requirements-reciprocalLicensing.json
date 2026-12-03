@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "requirements.reciprocalLicensing",
+  "observedValue": false,
+  "descriptorClause": "4.3",
+  "relatedClause": "4.6",
+  "scenario": "A vendor adds a separately owned plugin and sells the combined distribution.",
+  "supportedReading": "ACD imposes no requirement that the vendor license its own plugin under reciprocal terms.",
+  "unsupportedInference": "The vendor's chosen terms extinguish the upstream grant for copies of the original Work."
+}
