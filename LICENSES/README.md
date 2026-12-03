@@ -124,6 +124,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 提出judgment と**残る弱点** | [`READY-TO-SUBMIT.md`](READY-TO-SUBMIT.md) |
 | **いまどの段階か / 凍結の状態** | [`FROZEN.md`](FROZEN.md) |
 | **古くなりうる事実と、最後に確かめた日（英語）** | [`AS-OF.md`](AS-OF.md) |
+| **その分冊: 他の文書（他人の提出・OSI の規則と記事・決める側の発言）についての事実（英語）** | [`AS-OF-INSTRUMENTS.md`](AS-OF-INSTRUMENTS.md) —— 親の「Facts about other instruments」の表（2026-12-03 に byte の予算で分けた・中身は無改変） |
 | 機械可読な記述子 | [`ACD-1.0.machine.json`](ACD-1.0.machine.json) / [`ACD-1.0.spdx.xml`](ACD-1.0.spdx.xml) |
 | 「**その記述は、本当に確かめられたのか**」 | [`AUDIT-LEDGER.md`](AUDIT-LEDGER.md) —— **ドシエ自身への敵対的検証の台帳**。主張を種類（逐語引用 / 件数 / 不在の主張 / 条項の挙動…）に分け、種類ごとに母数・確認済み・道具を持つ。**進捗は宣言せず道具から導出する** |
 | 「**前の回の台帳はどこへ行ったのか**」 | [`AUDIT-LEDGER-ARCHIVE.md`](AUDIT-LEDGER-ARCHIVE.md) —— 台帳から退避した日付つきの回（2026-09-27〜10-10）。**本文は無改変**で、引用の分類規則の原典もここにある。新しい回は本台帳へ |
