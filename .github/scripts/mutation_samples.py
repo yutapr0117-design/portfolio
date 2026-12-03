@@ -596,6 +596,15 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 471m: 逐条の下書きの「CHANGELIST.md の議題 16 の一覧」を、議題 16 の行も見出しも無い 2 冊目へずらす —— 合議の記録の"
+            "冊を分けた後に名指しが古いまま残る形 (2026-12-03 に GATE.md・写し 4 つ・OSI-APPROVAL-PLAN で実測)",
+    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-CLAUSE-REFERENCE-DRAFT.md",
+    "find": f"`ACD-{CURRENT_DRAFT_VER}-CHANGELIST.md` の議題 16 の一覧",
+    "replace": f"`ACD-{CURRENT_DRAFT_VER}-CHANGELIST-2.md` の議題 16 の一覧",
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 476f: 全数表の識別子を重複させる —— 行数が合っても同じ本を二度数えた母集団を受け付けない",
     "file": ROOT / "LICENSES" / "ACD-1.0.gap-census.md",
     "find": "| `AAL` | `0f4015683803` |",
