@@ -89,6 +89,17 @@
       "scenario": "An engineer accurately names an upstream project in a compatibility report.",
       "supportedReading": "ACD grants no trademark right.",
       "unsupportedInference": "The descriptor prohibits truthful reference to the origin of the Work."
+    },
+    {
+      "version": "ACD-1.4",
+      "descriptor": "ACD-1.4.machine.json",
+      "field": "machineGeneratedMaterial.recipientMustDetermineWhichParts",
+      "observedValue": false,
+      "descriptorClause": "9.3",
+      "relatedClause": "9.2",
+      "scenario": "A recipient cannot distinguish generated code from later human edits.",
+      "supportedReading": "Permissions under ACD do not depend on the recipient classifying each part.",
+      "unsupportedInference": "All files in the repository are necessarily free of copyright."
     }
   ]
 }
