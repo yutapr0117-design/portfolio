@@ -224,3 +224,9 @@ ACD-1.4: [§11.1](ACD-1.4.txt#L499) · [§11.2](ACD-1.4.txt#L507) · [§11.3](AC
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
 
 Compare the public-discussion and candidate texts: [1.0 §6.3](ACD-1.0.txt#L275) · [1.4 §6.3](ACD-1.4.txt#L348).
+
+### An output incorporates licensed material
+
+A generated report incorporates a diagram supplied by someone other than the Dedicator. The 1.0 output clause describes an output as unencumbered by the Dedication or the Dedicator’s Covered Rights. The 1.4 clause frames the assurance in terms of enforceable claims and leaves subsistence undecided. Identify the claimant and right before using either formulation to assess reuse of the diagram.
+
+Compare the public-discussion and candidate texts: [1.0 §6.4](ACD-1.0.txt#L280) · [1.4 §6.4](ACD-1.4.txt#L357).
