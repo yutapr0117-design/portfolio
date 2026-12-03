@@ -3,8 +3,16 @@ const path = require('path');
 const { test, expect } = require('@playwright/test');
 
 // 適用する版は LICENSE が単一ソース。決め打ちすると適用する版を上げる日にこの spec も手で直すことになる。
-const APPLIED_ID = fs.readFileSync(path.join(__dirname, '..', 'LICENSE'), 'utf8')
-  .match(/^SPDX-License-Identifier: (ACD-\d+\.\d+)$/m)[1];
+// 2026-12-04: LICENSE の tag は 12-01 (7c21b1ea2) から `LicenseRef-ACD-1.4` (SPDX の一覧に無い間の形)。共有の読み口
+//   (_lib_applied_license.applied_acd_match) へ Python の 12 箇所を替えたときこの spec は外れていて、読めずに
+//   null の [1] で TypeError になっていた (AIO 面を触る PR でだけ走るので 7185 まで表に出なかった)。両方の形を読み、
+//   読めなければ何が読めないかを言って止まる。
+const LICENSE_TEXT = fs.readFileSync(path.join(__dirname, '..', 'LICENSE'), 'utf8');
+const APPLIED_MATCH = LICENSE_TEXT.match(/^SPDX-License-Identifier:[ \t]+(?:LicenseRef-)?(ACD-\d+\.\d+)[ \t]*\r?$/m);
+if (!APPLIED_MATCH) {
+  throw new Error('LICENSE に「SPDX-License-Identifier: (LicenseRef-)ACD-N.M」の行が無い (適用する版を読めない)');
+}
+const APPLIED_ID = APPLIED_MATCH[1];
 
 // ===== ライセンス宣言が「実際にレンダリングされた DOM」で機械可読であること =====
 // 静的 Check (444) は index.html のソースを読むが、**このサイトは runtime で JSON-LD を
