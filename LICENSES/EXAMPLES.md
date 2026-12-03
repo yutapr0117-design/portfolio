@@ -290,6 +290,12 @@ A distributor cites the general rule favouring broad permissions to justify dist
 
 Compare the public-discussion and candidate texts: [1.0 §15.1](ACD-1.0.txt#L512) · [1.4 §15.1](ACD-1.4.txt#L604).
 
+### A reseller closes its account before a downstream audit
+
+A reseller supplies an ACD component, then closes its customer portal. A buyer still has the component and its upstream release record. Both versions give a person exercising a granted permission the standing of a recipient in their own right. The candidate additionally directs the reader to the terms in §5.3 for reliance on covenants. For the audit, identify whether the buyer relies on the original copying permission or seeks to enforce a particular promise. The missing portal proves neither question.
+
+[ACD-1.0 §4.6](ACD-1.0.txt#L223) · [ACD-1.4 §4.6](ACD-1.4.txt#L257).
+
 ### A notice naming ACD without a version
 
 An old release contains the words Autonomous Commons Dedication without a number or identifier. The public-discussion notice provision refers to the Dedication by name. The candidate specifies name and version for that route. Recover the release history and any accompanying text before assigning a version in a software inventory.
