@@ -50,6 +50,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   made in advance cover deliberate harm; no lawyer has checked how far this one goes. The 1.5 draft proposes to limit that promise; it is not final and not applied.
 - **You cannot answer a patent suit by ending the suer's rights.** Retaliation clauses are absent,
   and a competitor can take the work and still sue you: under §8.2, a recipient’s participation in patent litigation leaves its existing §8.1 and §8.4 permissions in place. For any disputed implementation, check that the claim and act were covered in the first place (`ACD-1.0.against.md` #174).
+- **Check the promises you make as a dedicator.** ACD-1.4 §14.2 leaves your liability outside Section 14's limit if you assert a claim or exercise a right in breach of a covenant in §2.5, §5, §8.6 or §12.2. This matters, for example, if you later assert a patent claim covered by §8.6.
 - **If you serve copies from your own server, read §5.2 first.** In 1.0 to 1.3 you covenant not to
   *apply* any technological measure that restricts access to the work. Read on its words, that reaches a
   rate limit, a proof-of-work check or a crawler block on your own download server (errata
