@@ -77,9 +77,12 @@ def verify_sources(meta: dict, rows: list[str]) -> dict[str, str] | None:
     if any(len(c) != 13 for c in cells):
         print("ERROR: the comparison is incomplete: malformed census row (expected 11 columns).", file=sys.stderr)
         return None
+    # (2026-12-03・束 3) #6283 / #6285 の早い停止は False を返していたが、この関数の失敗は None の約束 (main が
+    #   `if sources is None` で見る)。False は通り抜けて rc 0 の結論になった。None と「比較が不完全」の文に揃える
     if any(len(c) < 7 for c in cells):
-        print("Incomplete census row: identifier, checksum, patent count, grant and scope are required", file=sys.stderr)
-        return False
+        print("ERROR: the comparison is incomplete: identifier, checksum, patent count, grant and scope are required",
+              file=sys.stderr)
+        return None
     ids = [c[1] for c in cells]
     issues, sources = [], {}
     if not isinstance(meta, dict):
@@ -88,8 +91,8 @@ def verify_sources(meta: dict, rows: list[str]) -> dict[str, str] | None:
     digests = meta.get("sha256")
     grant_labels = {"0", "M-免責", "M-方針", "M-留保", "明示", "明示（不行使）", "選択式"}
     if any(len(c) <= 4 or c[4] not in grant_labels for c in cells):
-        print("Unrecognised patent-grant classification in census", file=sys.stderr)
-        return False
+        print("ERROR: the comparison is incomplete: unrecognised patent-grant classification in census", file=sys.stderr)
+        return None
     if not ids or len(set(ids)) != len(ids):
         issues.append("the census is empty or has duplicate identifiers")
     if meta.get("approved_nondeprecated") != len(ids):

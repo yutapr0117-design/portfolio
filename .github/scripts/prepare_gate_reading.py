@@ -367,6 +367,8 @@ def main(argv: list[str]) -> int:
         bad = [f"{r['script']}: {r['label']}" for r in rows if not r['correct']]
         print(f"argument-self-test: {len(rows) - len(bad)}/{len(rows)} passed" + (f" {bad}" if bad else ""))
         return 1 if bad else 0
+    if argv == ["--self-test-publication"]:  # 自己検査の入口は引数の解析より前 (#5857 と合わせた・2026-12-03)
+        return publication_selftest()
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -377,8 +379,6 @@ def main(argv: list[str]) -> int:
         options = parser.parse_args(argv)
     except SystemExit as exc:
         return int(exc.code)
-    if argv == ["--self-test-publication"]:
-        return publication_selftest()
     d = working_draft()
     v = re.match(r"ACD-(\d+\.\d+)-DRAFT", d.name).group(1)
     today = options.as_of or datetime.datetime.now(datetime.timezone.utc).date()
