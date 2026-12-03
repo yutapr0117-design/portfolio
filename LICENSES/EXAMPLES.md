@@ -248,6 +248,12 @@ An archive includes a partner’s table carrying a mining reservation. The publi
 
 Compare the public-discussion and candidate texts: [1.0 §6.3](ACD-1.0.txt#L275) · [1.4 §6.3](ACD-1.4.txt#L348).
 
+### Distributing intermediate search data
+
+A search project distributes normalisation offsets computed from an ACD corpus together with a manually written deployment checklist. The public-discussion definition lists outputs resulting from processing. The candidate expressly includes other data resulting from that processing. Trace how each file was produced: the offsets have an identified computational source, while packaging the checklist in the same archive establishes no such link.
+
+[ACD-1.0 §1.7](ACD-1.0.txt#L78) · [ACD-1.4 §1.7](ACD-1.4.txt#L109).
+
 ### An output incorporates licensed material
 
 A generated report incorporates a diagram supplied by someone other than the Dedicator. The 1.0 output clause describes an output as unencumbered by the Dedication or the Dedicator’s Covered Rights. The 1.4 clause frames the assurance in terms of enforceable claims and leaves subsistence undecided. Identify the claimant and right before using either formulation to assess reuse of the diagram.
