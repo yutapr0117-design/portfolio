@@ -270,6 +270,12 @@ A distributor cites the general rule favouring broad permissions to justify dist
 
 Compare the public-discussion and candidate texts: [1.0 §15.1](ACD-1.0.txt#L512) · [1.4 §15.1](ACD-1.4.txt#L604).
 
+### The recipient learns of ACD after receiving the code
+
+A recipient first learns which dedication the upstream author applied after finding the original release tag. Both versions dispense with an act of acceptance. The candidate additionally says that holding a permission requires no knowledge of the Dedication. The tag can supply evidence of what was dedicated and when, while the date the recipient first saw it answers a different question.
+
+[ACD-1.0 §2.3](ACD-1.0.txt#L116) · [ACD-1.4 §2.3](ACD-1.4.txt#L149).
+
 ### A notice naming ACD without a version
 
 An old release contains the words Autonomous Commons Dedication without a number or identifier. The public-discussion notice provision refers to the Dedication by name. The candidate specifies name and version for that route. Recover the release history and any accompanying text before assigning a version in a software inventory.
