@@ -52,7 +52,9 @@ ACD-1.4: [§4.5](ACD-1.4.txt#L248) · [§4.6](ACD-1.4.txt#L257) · [§5.2](ACD-1
 
 A repository contains a table supplied by a partner. The partner reserved mining rights in material it owns. The repository maintainer later applies ACD to its own material. Under §6.3 the maintainer disclaims reliance on the reservation, but cannot withdraw the partner’s independent reservation. Identify which rows, rights and parties the reservation concerns before drawing a conclusion about the combined table.
 
-ACD-1.4: [§2.7](ACD-1.4.txt#L184) · [§6.3](ACD-1.4.txt#L348).
+Change the facts so that the mirror operator supplied the header but holds no rights in the table. Under §6.2, the header alone cannot reserve the maintainer’s rights. To assess the partner’s position under §6.3, look for a reservation made in exercise of the partner’s own rights. The identity of the server sending the header does not settle that question.
+
+ACD-1.4: [§2.7](ACD-1.4.txt#L184) · [§6.3](ACD-1.4.txt#L348) · [§6.2](ACD-1.4.txt#L338).
 
 ### Tracing a model feature to the Work
 
