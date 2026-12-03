@@ -461,7 +461,7 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
 
 **⚠ この判断が誤りうる形**: **異議が「読み」ではなく「印象」である場合、読み合わせは届かない。**
 **Kuhn 氏の例で実際に効いたのは説明ではなく改名だった。** ——**だから記録として残す**
-（`against.md` #161・[`review-labels.md` §1.99](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-labels.md?plain=1#L95)）。**次に名称が実際に問われたら、
+（`against.md` #161・[`review-labels.md` §1.99](ACD-1.0.review-labels.md)）。**次に名称が実際に問われたら、
 この 3 つの費用を再測して、そのとき決める。**
 
 ### Q32c-2. SPDX の収録基準を原典で読むと、我々が述べていた理由は厳しすぎた
@@ -687,7 +687,7 @@ instrument で、`LICENSE` が「この作品に適用する」という宣言�
 > its terms with the nearest approved licences and explain the gap; a directory category
 > does not decide that question. Against the public-domain equivalents (the Unlicense, MIT-0, 0BSD) and the permissive licences with an express patent grant (UPL-1.0, BlueOak-1.0.0, BSD-2-Clause-Patent), the difference is that ACD imposes no condition on You in respect of the Work (Sections 4.3 and 10.1) and grants a patent licence that reaches models and outputs (Section 8.4) with no condition and no termination by the Dedicator under the Dedication (Section 8.2). Because Section 4.5 lets the Work go out under any terms, save that a Dedicator may not impose on its own material what Section 5 forbids, ACD creates no licensing dead end, the reason the Board gave in 2007 when it approved SimPL. That is one decision, not a maintained test.
 
-**問いの原文**: Simon Phipps 氏（`license-review` 2020-02-15、Mulan PSL v1 の審査・`opensource.org` のアドレスから）—— 増殖の分類は *"created over a decade ago by a one-off consultative committee"* で、*"Consequently, the categories have become outdated through lack of maintenance."*（[`gap-measurements.md` §1.162](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.gap-measurements.md?plain=1#L866)）。
+**問いの原文**: Simon Phipps 氏（`license-review` 2020-02-15、Mulan PSL v1 の審査・`opensource.org` のアドレスから）—— 増殖の分類は *"created over a decade ago by a one-off consultative committee"* で、*"Consequently, the categories have become outdated through lack of maintenance."*（[`gap-measurements.md` §1.162](ACD-1.0.gap-measurements.md)）。
 
 **答え**:
 
@@ -695,17 +695,17 @@ instrument で、`LICENSE` が「この作品に適用する」という宣言�
 - **近い承認済みと条文で比べる。** 公有化に当たる Unlicense・MIT-0・0BSD とは、特許の許諾（§8）で違う。特許を明示に許諾する UPL-1.0・BlueOak-1.0.0・BSD-2-Clause-Patent とは、条件の有無で違う（これらは通知の条件を 1 つ持つ・§4.3、§10.1）。承認済み 141 本のうち、作品を超えて届く特許の許諾を、条件も終了も無しに持つものは 0 本である（`gap-census.md`・register の B10）。
 - **行き止まりを作らない。** §4.5 は Work をどんな条件ででも出せるとする（Dedicator が自分の素材に §5 の禁じることを課すのは除く）。理事会は 2007 年に SimPL を、再ライセンスを許すので *"it does not create a licensing dead-end"* として承認した（`board-decisions.md`）。
 
-**逆側**: SimPL の理由は 1 回の決定で、保守された試験ではない。ACD の 1.0〜1.4 は別の識別子で凍結済みで、現在適用する 1.4 は 2026-11-23 に確定した（`FROZEN.md`・root `LICENSE`）。この答えの旧文は 1.4 を草案と呼んでいたが、分類の現況の照合とともに訂正した（2026-12-01）。後の版を出すとき、前の識別子が増殖と数えられるか、どれかを退かせるかは、記録の上で開いている（Q33 の追記）。差を条文で示しても、足りるかは審査する側の判断である（[`review-readings.md` §1.170](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings.md?plain=1#L113)）。
+**逆側**: SimPL の理由は 1 回の決定で、保守された試験ではない。ACD の 1.0〜1.4 は別の識別子で凍結済みで、現在適用する 1.4 は 2026-11-23 に確定した（`FROZEN.md`・root `LICENSE`）。この答えの旧文は 1.4 を草案と呼んでいたが、分類の現況の照合とともに訂正した（2026-12-01）。後の版を出すとき、前の識別子が増殖と数えられるか、どれかを退かせるかは、記録の上で開いている（Q33 の追記）。差を条文で示しても、足りるかは審査する側の判断である（[`review-readings.md` §1.170](ACD-1.0.review-readings.md)）。
 
 ---
 
 ### Q38. 承認の後に誤字や相互参照の誤りが見つかったら、本文を直すのか
 
-**問いの出所**: 審査で問われた記録は無い。決める側の過去の扱いを [`review-readings-7.md` §1.492](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings-7.md?plain=1#L409)（2026-11-26・採掘）が読んだ —— 実質でない誤り（誤字・相互参照・版の参照）は同じ版のまま正本を直してきた（Villa 氏 2013-03-06 *"Fixing typos and incorrect cross references has always been done in various ways, so I don't think that's objectionable"*、Fontana 氏 2015-12-06 が OSET Public License 2.1 の正本の掲載で綴りと版の参照を自分で直した）。実質の改訂は新しい版で行い、古い版を退ける（MPL 2.0）。
+**問いの出所**: 審査で問われた記録は無い。決める側の過去の扱いを [`review-readings-7.md` §1.492](ACD-1.0.review-readings-7.md)（2026-11-26・採掘）が読んだ —— 実質でない誤り（誤字・相互参照・版の参照）は同じ版のまま正本を直してきた（Villa 氏 2013-03-06 *"Fixing typos and incorrect cross references has always been done in various ways, so I don't think that's objectionable"*、Fontana 氏 2015-12-06 が OSET Public License 2.1 の正本の掲載で綴りと版の参照を自分で直した）。実質の改訂は新しい版で行い、古い版を退ける（MPL 2.0）。
 
 **答え**:
 
-- **ACD は、確定した版の本文を誤字でも動かさない。** 欠陥は errata に記録して次版で直す（`FROZEN.md`・Check 453）。審査中・提出の前に本文を動かさないことは、提出した本文は変えられず変えるなら取り下げて出し直すという審査の規則（[`review-outcomes.md` §1.116](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-outcomes.md?plain=1#L146)・委員長 Chestek 氏 2021-02-12・against #298）と合い、正本が 1 つであることを示しやすい。
+- **ACD は、確定した版の本文を誤字でも動かさない。** 欠陥は errata に記録して次版で直す（`FROZEN.md`・Check 453）。審査中・提出の前に本文を動かさないことは、提出した本文は変えられず変えるなら取り下げて出し直すという審査の規則（[`review-outcomes.md` §1.116](ACD-1.0.review-outcomes.md)・委員長 Chestek 氏 2021-02-12・against #298）と合い、正本が 1 つであることを示しやすい。
 - **承認の後に限っては、OSI の慣行より厳しい。** 実質でない errata を OSI の正本の直しとして頼む道が、記録の上では在る。どの errata が「実質でない」に当たるかの線引きは、我々の側でしていない。
 
 **逆側**: (1) 2013 年の時点で方針は無いとされ（*"I don't think we've ever had formal policies on any of these questions"*）、今の規則に書かれていない —— 「承認の後の誤字の直しも同じ名で受け入れられる」とまでは言えない。直した版と元の版が同じ名で並ぶことを、決める側は審査の中では問題にしてきた。(2) 2 通とも 10 年以上前で、2024〜2026 の決める側の発言は見つかっていない。(3) 誤字まで次版に回すと版の数が増え、Q37 の「前の識別子が増殖と数えられるか」の問いを重くする。
