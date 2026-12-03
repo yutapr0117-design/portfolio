@@ -386,6 +386,12 @@ A recipient is asked to produce a finding that surrender failed before it may re
 
 [ACD-1.0 §4.4](ACD-1.0.txt#L209) · [ACD-1.4 §4.4](ACD-1.4.txt#L242).
 
+### A reseller closes its account before a downstream audit
+
+A reseller supplies an ACD component, then closes its customer portal. A buyer still has the component and its upstream release record. Both versions give a person exercising a granted permission the standing of a recipient in their own right. The candidate additionally directs the reader to the terms in §5.3 for reliance on covenants. For the audit, identify whether the buyer relies on the original copying permission or seeks to enforce a particular promise. The missing portal proves neither question.
+
+[ACD-1.0 §4.6](ACD-1.0.txt#L223) · [ACD-1.4 §4.6](ACD-1.4.txt#L257).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
