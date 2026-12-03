@@ -350,6 +350,12 @@ A publisher combines passages from an ACD first edition and a separately release
 
 [ACD-1.0 §12.3](ACD-1.0.txt#L459) · [ACD-1.4 §12.3](ACD-1.4.txt#L548).
 
+### A later audit changes a file’s origin label
+
+An audit reclassifies a module previously marked machine-generated as human-written. A reviewer asks whether recipients had to perform that classification before exercising an ACD permission. The wording of §9.3 is identical in both versions: each dispenses with determining which parts are machine-generated and addresses changing answers. The audit may still uncover third-party ownership. Record that finding separately from the revised origin label.
+
+[ACD-1.0 §9.3](ACD-1.0.txt#L376) · [ACD-1.4 §9.3](ACD-1.4.txt#L458).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
