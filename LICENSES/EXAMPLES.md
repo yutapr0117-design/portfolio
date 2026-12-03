@@ -252,6 +252,12 @@ A distributor invokes a separate agreement and says ACD permissions have ended. 
 
 Compare the public-discussion and candidate texts: [1.0 §10.4](ACD-1.0.txt#L405) · [1.4 §10.4](ACD-1.4.txt#L487).
 
+### A Dedicator supplies a locked copy
+
+A Dedicator distributes a copy on locked media. The public-discussion text expressly promises in §5.2(a) that the Dedicator will not apply a restrictive technological measure. The candidate removes that verb from paragraph (a) and separately authorises circumvention, to the extent the law permits, for a permitted use of a copy protected by or on behalf of the Dedicator. Identify who applied the lock and what use the recipient proposes before invoking that authorisation.
+
+[ACD-1.0 §5.2](ACD-1.0.txt#L238) · [ACD-1.4 §5.2](ACD-1.4.txt#L280).
+
 ### A claim invoking the Dedicator’s own likeness
 
 A Dedicator features in footage alongside another participant. Version 1.0 describes the limits on rights granted and then says the instrument reaches nothing else. The candidate expressly preserves the Dedicator’s own conduct promises in §5, while retaining the exclusion of privacy permissions. Analyse each participant’s asserted right separately from a promise made by the Dedicator.
