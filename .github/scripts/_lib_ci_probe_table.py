@@ -184,3 +184,54 @@ def failure_excerpt(stdout: str, stderr: str, limit: int = 4) -> str:
     if last and last not in picked:
         picked.append(last)
     return " | ".join(picked)
+
+
+SLOW_SECONDS = 30   # 489d: 上限 (LIMIT_SECONDS) の半分。1 本だけで測った時間で鳴らす
+LIMIT_SECONDS = 60  # 489: 1 行の上限
+
+
+def run_rows(rows, root, scripts, workers: int | None = None):
+    """Check 489 の表を並列に回す (2026-12-03・機械層・統合の依頼「列の速さ」)。consistency 1 回の過半が、この表の 142 本を
+    1 本ずつ回す部分だった (手元 約 110〜150 秒)。8 並列で 3 回回して全行が通り、repo の file の変化 0 を確かめた (自己検査の
+    「source bytes unchanged」「protected unchanged」も並列のまま通った)。
+
+    並列の混みで伸びた行の扱い (統合の条件「489d の閾値は並列の混みで揺れない形に」): 上限で時間切れになった行と、SLOW_SECONDS を
+    越えた行は、全部が終わった後に 1 本だけで回し直す。時間切れは 1 本だけでも上限を越えたときだけ失敗にし、489d は 1 本の時間で鳴らす。
+    workers は CHECK489_WORKERS (1 で直列) か CPU の数。返り値は (失敗の文, 遅い行の文, 経過の秒, workers)。
+    """
+    import os
+    import re
+    import subprocess
+    import sys
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+
+    def one(row):
+        args, _want = row
+        t = time.monotonic()
+        try:
+            r = subprocess.run([sys.executable, str(scripts / args[0]), *args[1:]], cwd=root, text=True,
+                               capture_output=True, timeout=LIMIT_SECONDS, env=env)
+        except subprocess.TimeoutExpired:
+            r = None
+        return r, time.monotonic() - t
+
+    workers = workers or int(os.environ.get("CHECK489_WORKERS") or 0) or (os.cpu_count() or 2)
+    t0 = time.monotonic()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(one, rows))
+    bad, slow = [], []
+    for row, (r, seconds) in zip(rows, results):
+        args, want = row
+        if r is None or seconds > SLOW_SECONDS:
+            r, alone = one(row)   # 混みで伸びただけかを 1 本だけで測り直す
+            if r is not None and alone > SLOW_SECONDS:
+                slow.append(f"{' '.join(args)}: {alone:.0f} 秒 (並列のとき {seconds:.0f} 秒)")
+        if r is None:
+            bad.append(f"{args[0]}: {LIMIT_SECONDS} 秒で終わらない (1 本だけで回しても)")
+        elif r.returncode != 0 or not re.search(want, r.stdout):
+            # どの対照が落ちたかを読めるように、失敗を名指す行を拾う (2026-12-03・統合の観測: 末尾 160 字では読めなかった)
+            bad.append(f"{' '.join(args)}: rc={r.returncode} {failure_excerpt(r.stdout, r.stderr)!r}")
+    return bad, slow, time.monotonic() - t0, workers

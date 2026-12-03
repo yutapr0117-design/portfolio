@@ -81,7 +81,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        job 検出 5 未満も RED。(BLOCKING)
   489b. measure_patent_reach.py が、原文の欠けたキャッシュで結論を出さない (2026-11-06)。提出の最も強い主張を
        審査者が再現する道具で、欠けた本を黙って飛ばすと不完全な 0 が完全に見える。空のキャッシュで確かめる。
-  489d (ADVISORY). 489 の表の道具の自己検査が、上限 60 秒の半分 (30 秒) を越えたら知らせる (2026-12-03)。
+  489d (ADVISORY). 489 の表の道具の自己検査が、上限 60 秒の半分 (30 秒) を越えたら知らせる (2026-12-03)。表は並列に回し
+       (_lib_ci_probe_table.run_rows)、30 秒を越えた行と時間切れの行は 1 本だけで回し直して、その時間で鳴らす (並列の混みで揺れない)。
        checks_license_entry.py --self-test が 472n の照合を 16 回やり直して手元 48.5 秒・CI で 60 秒を越え、中身に関係のない
        PR の 489 を落とした (run 47126052591)。上限に当たってから直すと列の PR が全部止まるので、半分で鳴らす。
   489c. measure_patent_reach.py の結びの文が結果に従う (2026-11-07)。反例が出ても「0 なら再現」の文が並んでいた。
@@ -809,22 +810,10 @@ def run(ctx):
     _bad489 += round_write_selftest_errors()
     from rehearse_version_freeze import freeze_orphan_selftest_errors
     _bad489 += freeze_orphan_selftest_errors()
-    import time as _time489
-    _slow489 = []   # 489d: 上限 60 秒の半分を越えた行 (BLOCKING の手前で知らせる)
-    for _args, _want in _tools489:
-        try:
-            _t489 = _time489.monotonic()
-            _r = subprocess.run([sys.executable, str(_sc489 / _args[0]), *_args[1:]], cwd=ROOT, text=True,
-                                capture_output=True, timeout=60,
-                                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
-            if _time489.monotonic() - _t489 > 30:
-                _slow489.append(f"{' '.join(_args)}: {_time489.monotonic() - _t489:.0f} 秒")
-            if _r.returncode != 0 or not re.search(_want, _r.stdout):
-                # どの対照が落ちたかを読めるように、失敗を名指す行を拾う (2026-12-03・統合の観測: 末尾 160 字では読めなかった)
-                from _lib_ci_probe_table import failure_excerpt as _excerpt489
-                _bad489.append(f"{' '.join(_args)}: rc={_r.returncode} {_excerpt489(_r.stdout, _r.stderr)!r}")
-        except subprocess.TimeoutExpired:
-            _bad489.append(f"{_args[0]}: 60 秒で終わらない")
+    # 表は並列に回す (2026-12-03・_lib_ci_probe_table.run_rows の注)。489d (遅い行) は 1 本だけで測った時間で鳴らす
+    from _lib_ci_probe_table import run_rows as _run_rows489
+    _rbad489, _slow489, _wall489, _workers489 = _run_rows489(_tools489, ROOT, _sc489)
+    _bad489 += _rbad489
     from _lib_freeze_companions import selftest_errors as _companion_selftest489
     _bad489 += _companion_selftest489()
     for _py in sorted(_sc489.glob("*.py")):
@@ -926,7 +915,7 @@ def run(ctx):
     )
     check(
         not _bad489,
-        f"Check 489: 版確定日の道具 {len(_tools489)} 本が今の tree で動き、scripts の構文も通る",
+        f"Check 489: 版確定日の道具 {len(_tools489)} 本が今の tree で動き、scripts の構文も通る ({_workers489} 並列・{_wall489:.0f} 秒)",
         (f"Check 489: 版確定日に手で回す道具が動かない ({_bad489})。確定手順 §0.13 が頼る道具なので、"
          "当日に壊れていると確定を止める"),
         blocking=True,

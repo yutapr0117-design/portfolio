@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_ci_probe_table.py
 audience: ai, human (新卒), 監査人
-last-updated: 2026-12-02
+last-updated: 2026-12-03
 canonical-ref: docs/files/.github/scripts/checks_ci_verify.py.md (Check 489 の判定の code) / docs/architecture/file-size-budget.md (Check 365)
 ---
 
@@ -17,6 +17,8 @@ Check 489（版確定日に手で回す道具が今の tree で動く・BLOCKING
 `checks_ci_verify.py` の 489 の節が `tools489(_current_draft_version())` を呼び、各行の道具を `sys.executable` で走らせ、終了コード 0 と期待の正規表現の一致を見る。道具の自己検査の flag を足した PR は、この表に 1 行を足す。
 
 ## Constraints
+
+- **表は並列に回す（`run_rows`・2026-12-03）**: consistency 1 回の過半がこの表の 142 本を 1 本ずつ回す部分だった（手元 約 110 秒 → 16 並列で 16 秒・consistency 全体は約 55 秒）。8 並列で 3 回回して全行が通り、repo の file の変化 0 を確かめた。workers は `CHECK489_WORKERS`（1 で直列）か CPU の数。時間切れの行と `SLOW_SECONDS`（30 秒）を越えた行は全部が終わった後に 1 本だけで回し直し、時間切れは 1 本でも上限を越えたときだけ失敗、489d は 1 本の時間で鳴らす（並列の混みで揺れない）。**新しく足す行は、repo の file を書き換えて戻す形にしない**（並列で他の行の「source bytes unchanged」を壊す）—— 一時の dir で回す。
 - C1〜C7 の対象外（配信するサイトに載らない道具）。
 - 機械強制: Check 489（表の各行）・Check 108（この doc との対）・Check 52 / 365（行数）。
 - 期待の正規表現は「0 件で黙って終わる」形を通さない（`[1-9]\d* passed` など）。件数を固定する行は、対照を足す PR が同じ commit で直す。

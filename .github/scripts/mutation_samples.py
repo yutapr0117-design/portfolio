@@ -551,9 +551,9 @@ _MUTATIONS_TAIL.append({
 _MUTATIONS_TAIL.append({
     "name": "Check 489d: 自己検査の経過の閾値を 0 秒にする —— どの行も「上限の半分を越えた」と出る形で、ADVISORY が名指して鳴ることを確かめる"
             " (2026-12-03・上限 60 秒に当たってから直すと列の PR が全部止まる)",
-    "file": ROOT / ".github" / "scripts" / "checks_ci_verify.py",
-    "find": "if _time489.monotonic() - _t489 > 30:",
-    "replace": "if _time489.monotonic() - _t489 > 0:",
+    "file": ROOT / ".github" / "scripts" / "_lib_ci_probe_table.py",
+    "find": "SLOW_SECONDS = 30   #",
+    "replace": "SLOW_SECONDS = 0   #",
     "advisory": True,
     "check": CHECK,
 })
