@@ -344,6 +344,12 @@ An agreement authorises a patent administrator to collect royalties, while reser
 
 [ACD-1.0 §8.5](ACD-1.0.txt#L346) · [ACD-1.4 §8.5](ACD-1.4.txt#L427).
 
+### A publisher combines separately released editions
+
+A publisher combines passages from an ACD first edition and a separately released supplement by the same author. The public-discussion scope clause expressly limits the moral-rights covenant to the Work. The candidate names both the covenant and the consent in that limit. Identify the edition from which each passage came and the notice covering it before relying on consent for edits to the combined volume.
+
+[ACD-1.0 §12.3](ACD-1.0.txt#L459) · [ACD-1.4 §12.3](ACD-1.4.txt#L548).
+
 ### A partner’s mining reservation
 
 An archive includes a partner’s table carrying a mining reservation. The public-discussion text ends its withdrawal and disclaimer with a general limit on the Dedicator’s ability. The candidate expressly addresses another rightsholder exercising its own rights and separates withdrawal from declining to rely on the reservation. Record which party made the signal, which rights it holds, and who proposes to rely on it.
