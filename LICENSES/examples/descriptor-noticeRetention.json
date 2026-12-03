@@ -1,0 +1,11 @@
+{
+  "version": "ACD-1.4",
+  "descriptor": "../ACD-1.4.machine.json",
+  "field": "requirements.noticeRetention",
+  "observedValue": false,
+  "descriptorClause": "10.2",
+  "relatedClause": "16.2",
+  "scenario": "An archive contains an upstream component stripped of its original notice.",
+  "supportedReading": "ACD permits redistribution without retaining the notice.",
+  "unsupportedInference": "The absent notice establishes which ACD version was applied or that the entire archive is under ACD."
+}
