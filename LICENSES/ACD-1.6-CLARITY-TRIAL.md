@@ -124,6 +124,8 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 
 **材料（採掘 §1.530）**: Piana 氏 2023-01-16（理事）が、MAPOD4D の *"Any right not specifically expressed in this license is not granted"* について *"There is no mention of other controlled rights necessary to use of the software, such as database rights or patents."* と書いた —— 明示の付与が権利を名指さないまま黙示を閉じる形への批判。ACD は 1.6 でデータベース権を名指し、2.2 で全部の Covered Rights を許諾するので、批判の的の形ではない。ただし 6.1 が黙示を閉じる（G3 / T176）以上、明示の語が足りているかの重みは増す。
 
+**前例の列（採掘・2026-12-04）**: データベース権の半分は §1.530（Piana 氏）。撤回の半分は review-precedents の MIT-I（Irrevocable MIT License・撤回できないことだけを論点にした唯一の審査・2025-08）—— 元委員長の Chestek 氏 2025-08-15 *"all that really would need to be done is insert the words \"perpetual\" and \"irrevocable\" in the grant language."*、Smith 氏 2025-08-14 *"Making a license irrevocable is fine, and many OSI licenses do that (for example, Apache 2.0)"*、**その時の委員長**の Berkus 氏 2025-08-15 *"I think it's a bit redundant for the reasons Pam gives"*（readings-2 §1.260・役は Check 505 の在任の表 —— 委員長は Chestek 氏が 2019-02〜2025-03、Berkus 氏が 2025-03〜2026-02。採掘が最初の便の「委員長 Chestek 氏」を直した）。当たり方: 「足りる」と言われたのは *perpetual* と *irrevocable* の語で、1.6 はその語を 2.1 *"irrevocably surrenders"*・2.4 *"irrevocable, perpetual"*・7.1 *"This Dedication is made irrevocably."* に持つ。落ちたのは、撤回する力が無いことを言い直す 1.4 §2.2 の第 2 文で、元委員長が挙げた語の外 —— (c) を支え、委員長の「冗長」も同じ向き。逆側: (1) MIT-I は 2025-12-19 に委員会が取り下げ、理由は確定していない —— 「語だけで足りる」が承認の基準として確かめられたわけではない。(2) MIT-I は許諾の撤回の話で、ACD の 7.1 は対価の無い献呈 —— 対価の無い約束を撤回できるかは法の問い（`QUESTIONS-FOR-COUNSEL.md` の問 (i)）で、1.4 の第 2 文もそれを解いてはいなかった。落としても法の層は変わらないとも、審査者が「撤回できるのか」と訊く足場が増えるとも読める。
+
 **本文の推し（合議にかける）**: **(c)**、ただし (a) を並べる。理由: (1) 2.2 は「全部の Covered Rights を、どの目的にも」行使する許諾で、1.6 がデータベース権を名指すので、データベース権が禁じる行為（重要でない部分の反復かつ系統的な抽出を含む）は明示の許諾の中に在る。*extract, re-utilise* も名指されている。(2) (a) は +14 語で、1.5 が外した「同じことを 2 度言う」の形を 1 つ戻す（B3）。(3) (b) は効果を変えない言い直しで、7.1 と 2.4 が既に言う。
 **推しが (a) に替わる条件**: 束 2 で T176（6.1 の黙示の排除）を残すと決め、かつ反例か前例が「データベース権の承継人が明示の列挙の外を主張した」場面を示すとき —— Piana 氏の批判の条件（明示に書き漏らしが無いこと）を満たす側に寄せる。
 
@@ -242,4 +244,51 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 
 **外向きの冊への当て（ドシエ・2026-12-04）**: 1.4 §5.2(c) を引くのは FAQ（*Application (ACD-1.4)*・承継人の場面）と register の EXTERNAL の行（当事者が裁判所に読み方を指示できるか / §5.2(c) の covenant がそれを実効化する）—— どちらも 1.4 の記述として正しいが、このリポジトリが適用している 1.5 には §5.2(c) に当たる約束が無い。FAQ に「ACD-1.5 は 9.1 の読み方の規則だけで、狭い読みを主張しない約束を持たない（一覧の 1.5-12・1.6 の試作 T178）」を足すのはドシエの PR（T178 の採否に関わらず 1.5 の記述として真）。
 **測定（機械層・2026-12-04）**: +16 語（道具の数え・§5.3 の 32 → 48）。第 1 文は 35 語（45 の内）。第 2 文の *doing so* は第 1 文の *assert* の行為を受け、2 つの *that* 節の両方に掛かる読みが素直（estoppel が狭い読みの主張にも掛かる —— 最後の肢だけに掛ける読みは立ちにくい）。新しい代名詞は *requires it to be read* の 1 つで先行詞は permission（割れない）。9.1 を参照する条が 0 → 1（5.3 が初めて 9.1 を名指す —— 9.1 を後で動かすと 5.3 の約束の範囲も動く往復が 1 本増える・逆側 (c)）。5.3 を名指す条は 1.1・4.3・7.4・8.2 の 4 つで変わらず、8.2(c) の制限の外・7.4 の受益・4.3 は新しい肢に自動で及ぶ（そろえ残し 0）。
+**採否（合議）**: —（待ち）
+
+## 10. T187 —— 2.5(d) 末文の *holds or controls* が、Dedicator が支配するだけの他人の請求に届き、6.1 第 2 文と食い違う（束 1 の比べ読みの席 B・HIGH・束 2 の残りと同じ議題・2026-12-04・本文 28）
+
+**文（凍結した 1.5 と 1.6 草案で同じ）**: 2.5(d) 末文 *"Paragraph (d) reaches only a claim that the Dedicator holds or controls, or that another person holds through the Dedicator."*。6.1 第 2 文 *"This Dedication affects no right held by a person other than the Dedicator, except as Section 7.2 states, and is no representation that the Work is free of such rights."*。
+
+**欠陥（束 1 の比べ読みの席 B・HIGH・PARTLY・自己矛盾）**: *controls* は、Dedicator が後見人として支配する子のプライバシーの請求や、親会社の Dedicator が支配する関係会社の請求に届く。その請求を主張しない約束は「Dedicator 以外の者が持つ権利」に効くことになり、6.1 第 2 文の「影響しない」（例外は 7.2 だけ）と食い違う。
+
+**由来（`git log -S` と `ACD-1.5-EFFECT-DIFF.md` で確かめた）**: *holds or controls* は、1.5 の起草の比べ読みの A5（*"支配するだけの特許が holds でない"*・1.4 §8.6）で、2.5 柱書に**特許のために**入った語。その後 H3 で、(a)(b) は定義が、(c) は *Moral Rights in the Work* が範囲を決めるとして、(d) だけに移った。*controls* は特許の語のまま (d) に残った。1.7 は *"The Dedicator controls a claim if, and only if, at the time in question, the Dedicator has the right to license it as Sections 2.3 and 2.4 state without breaching an obligation to, or incurring a payment to, another person."* と定義する —— 他人への義務に反さず対価も払わずに許諾できる権利の意味で、特許の請求項のための定義。語の形（*controls a claim*）は (d) の *controls* にも及ぶと読める（ドシエ）。及ぶなら、子への義務に反せずには子の請求を許諾できない後見人は「支配する」に入らず、6.1 との食い違いは小さくなる。ただ (d) の *claim* は請求（cause of action）で、1.7 の *claim* は特許の請求項なので、及ぶかは読みが割れる。1.4 §5.2(d) は *"a right of privacy, publicity, or personality held by the Dedicator"* と *"rights of this kind held by any other person are untouched"* で、支配の語を持たなかった。
+
+**形**:
+- (i) *controls* を外す: *"Paragraph (d) reaches only a claim that the Dedicator holds, or that another person holds through the Dedicator."*（−2 語）—— 1.4 の *held by the Dedicator* に、1.5 で足した承継（*through the Dedicator*・遺族と譲受人）を残す。
+- (ii) 6.1 の例外に 2.5(d) を名指す: *"except as Sections 2.5(d) and 7.2 state"*（+2 語）—— 支配する他人の請求を約束の内に残す。
+- (iii) *controls* を 1.7 の意味と名指す: *"that the Dedicator holds or, in the sense of Section 1.7, controls"*（+5 語・ドシエの案）—— (i) より受け手に広く、(ii) より 6.1 とぶつからない中間。他人への義務に反せずに許諾できる請求だけが入る。
+- (iv) 変えない —— 2.5 は Dedicator 自身の行為の約束なので、6.1 の「権利に影響しない」とは層が違う、と逐条で書く。
+
+**本文の推し（合議にかける）**: **(i)**。理由: (1) *controls* は (d) のために選ばれた語ではなく、特許の語が移った残り（由来）。1.7 の定義を当てると意味を持たず、当てなければ未定義になる。(2) (i) は 6.1 と自己矛盾を作らず、1.4 の範囲（Dedicator が持つ権利）に戻す。1.5 で足した承継（*through the Dedicator*）は残る。(3) (iii) は 1.7 の定義を借りるが、その定義は特許の許諾の条（2.3・2.4）を名指すので、人格の請求に当てると意味が立たない所が残る（逆側）。(4) (ii) は、他人の権利に影響しないと言う文に例外を 2 つ持たせる。ドシエの材料では、OSD の議論で「他人の権利を処分する」と読まれる（Chestek 氏 2026-06-23 の *"mission creep"*・B8 の型）。しかも約束で止まるのは Dedicator の主張と授権・助力だけで、他人自身の主張は止まらない —— (ii) の語は、効く以上に広く読ませる。
+
+**逆側（同じ重さで）**: (i) 受け手に狭い —— Dedicator が後見人・親会社として支配する請求を、その支配を通して主張しうる（1.6 の一覧に向きを書く）。そのうち *through the Dedicator* で拾えるもの（Dedicator から受け継いだ・譲り受けた請求）と拾えないもの（関係会社が自分で持つ請求・子が自分で持つ請求）の境を反例で当てる（ドシエの材料）。(ii) +2 語（B3）、上の mission creep の読み。(iii) +5 語。1.7 の定義は *"the right to license it as Sections 2.3 and 2.4 state"* —— 特許の許諾の条を名指すので、人格・プライバシーの請求に当てると「2.3 と 2.4 が述べるように許諾する権利」が何かが立たない（親会社が関係会社の請求を許諾する契約上の権利を持つ場合は入りうる）。定義を借りる語は、借りた定義の主語（請求項）と食い違う。(iv) 席 B が HIGH とした食い違いを本文に残し、逐条だけで答えることになる。T173 との関係: (i) なら 6.4 第 2 文（Dedicator としての立場に限る・議題 79 で採った）と揃う。(ii) なら、後見人としての支配が 2.5(d) に入りつつ 6.4 では Dedicator の立場の外、と分かれる（ドシエ）。
+
+**反例（ドシエ）**: —（待ち。材料は受けた: (i) で外に出るのは、会社の Dedicator が契約で行使を支配する従業員・請負人の人格・パブリシティの請求と、親会社が支配する関係会社の請求。関係会社は Dedicator を通して持つわけではない）
+**前例の列（採掘）**: —（待ち）
+**測定（機械層）**: —（待ち）
+**採否（合議）**: —（待ち）
+
+## 11. T188 —— 2.3(a) の組み合わせの特許の許諾が、取り込まれなかった（却下された）寄与にも届く（束 1 の比べ読みの席 A・HIGH・2.3 と 10.4 は束 1 の条だが、束 1 を開き直さず束 3 の議題へ・2026-12-04・本文 28）
+
+**文（1.6 草案）**: 2.3(a) *"as to the Work or anything derived from it, where the infringement is caused by subject matter in the Work, including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in"*、2.3 末 *"The material that a Contribution was submitted for inclusion in is taken as it stood when the Contribution was first included in it or, if the Contribution was never included in it, when the Contribution was submitted."*（T175 (i″)・議題 74）、10.4 *"Each person who made and submits a Contribution, and each person on whose authority, the submitter's own included, it is submitted, applies this Dedication to it and becomes a Dedicator as to it"*。
+
+**欠陥（束 1 の比べ読みの席 A・HIGH）**: 一覧が「却下された提出にも届く」を言い切っていない（PR 7520 で 1.6-1 に書いた）。本文の問いは別に在る: 却下された寄与の提出者も、提出先の素材との組み合わせについて特許を許諾するか。
+
+**問いの分け方（本文 28・統合が賛成）**: **提出で献呈者になるのは 1.0 から**で、1.5・1.6 の変更ではない —— 1.0 §2.6 と 1.4 §2.6 *"A Contribution is submitted under this Dedication, and the person making it becomes a Dedicator as to that Contribution, unless they state otherwise at the time of submission."*。Apache-2.0 も §5 で、提出された寄与を提出の時からライセンスの下に置く。線が引かれているのは、組み合わせの特許の許諾の方 —— Apache §3 は *Contributor*（*"on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work"*）だけに課す。だから T188 は、(i) 寄与そのものの献呈（提出の時）は保ち、(ii) 2.3(a) の組み合わせの許諾を取り込まれた寄与に限るか、だけを問う。
+
+**形**:
+- (a) 取り込まれた寄与に限る: 2.3(a) の *"including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in"* を *"including, where the Work is a Contribution that has been included in the material it was submitted for inclusion in, by its combination with that material"* へ。2.3 末の文の後半 *"or, if the Contribution was never included in it, when the Contribution was submitted"* を消す。語数は測りで。
+- (b) 変えない —— 一覧の 1.6-1 で「却下された寄与も提出の時の素材で測る」と言い切った（PR 7520）。
+
+**材料と前例の列（採掘・2026-12-04・readings-8 に置く予定・承認済みの本文をアーカイブの写しで）**: 線は 3 つの型。**(A) 取り込みで限る**: Apache-2.0（上の *Contributor*）と OLFL-1.3（2023 承認・*"receives any Contribution subsequently incorporated"*）。**(B) 寄与者自身の行為と、その時点で限る**: CPL-1.0（license-discuss 2001-01-23 の全文の写し）*"This patent license shall apply to the combination of the Contribution and the Program if, at the time the Contribution is added by the Contributor, such addition of the Contribution causes such combination to be covered by the Licensed Patents."*、BSD-2-Clause-Patent（2017）*"if, at the time the Contribution is added, such addition causes such combination to be necessarily infringed"*（Smith 氏 2017-03-24 は *"styled on the Apache/Eclipse model"*）、MPL-2.0 2.1(b) *"either its Contributions or its Contributor Version"* と 2.2 *"become effective for each Contribution on the date the Contributor first distributes such Contribution"*。**却下された寄与に組み合わせの許諾を明文で課す形は見つからない**。決める側が「取り込み」で限る理由を述べた文は 0（*accepted / incorporated / merged* ほか・両 list の全期間）。
+
+**本文の推し（合議にかける）**: **(b) 変えない**、ただし (a) を並べる。理由: (1) T175 (i″)（議題 74）は、時点を (B) の型（CPL と BSD+Patent の *at the time the Contribution is added*）に揃えた。(B) の型は「プロジェクトが受け入れたか」でなく「寄与者自身が加えた・頒布したか」で決まる。MPL では、寄与者が自分で頒布した寄与に、その寄与者の Contributor Version の組み合わせまで届く（パッチを送ることが *distributes* に当たるかは開いている）。だから「却下されても届く」は、承認済みの型から離れていない。(2) (a) は議題 74 で決めた 2.3 末の文の後半を戻す。(3) (a) の取り込みの語は、*included* の時点と主体（誰が取り込むか・フォーク先への取り込みを数えるか）を決める語が要り、1.11 の除外（別の条件の場）との関係も整理が要る。
+
+**逆側（同じ重さで）**: (b) 寄与者に重いまま残る —— 却下された提出者の特許が、提出先の素材との組み合わせに許諾される。寄与者の弁護士から見ると Apache より重く、採用の障害（B2）として読まれうる。しかも「提出」は (B) の型の「加えた・頒布した」より手前の行為なので、CPL・BSD+Patent・MPL のどれより少し早く届く（一覧で言い切る）。(a) 受け手に狭い —— 提出の後・取り込みの前に配られた寄与（公開のプルリクエストの枝など）の受け手は、提出者から組み合わせの特許の許諾を受けない間ができる。却下された寄与を自分の手で組み合わせた人も同じ。
+
+**議題 74 の条件がどう変わるか（統合の依頼）**: 議題 74 は T175 (i″) を、統合の A（「取り込まれた時、なければ提出の時」を書き切る）とドシエの *first included*（最初に取り込まれた時）の 2 条件で採った。(a) を採ると、前半（*first included*）は取り込まれた寄与の時点として残り、後半（*if … never included …, when … submitted*）は消える —— 統合の A の「書き切り」のうち、取り込まれない場合の行が要らなくなる。(b) なら議題 74 の文はそのまま。
+
+**反例（ドシエ）**: —（待ち）
+**測定（機械層）**: —（待ち）
 **採否（合議）**: —（待ち）
