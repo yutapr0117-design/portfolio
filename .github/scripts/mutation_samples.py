@@ -629,6 +629,15 @@ _MUTATIONS_TAIL.append({
     "replace": "_REF_UNIT = r\"\\d+(?:\\.\\d+)?\"",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 470 (引用と条の結び): 入口の REVIEWERS の「§10.1 of ACD-1.4: *\"This Dedication imposes no condition …\"*」の条番号を §10.2 に"
+            "ずらす —— 審査者が最初に確かめる「この条はこう書いてある」が別の条を指す (2026-12-04・機械層の献策)",
+    "file": ROOT / "LICENSES" / "REVIEWERS.md",
+    "find": "| §10.1 of ACD-1.4: *\"This Dedication impo",
+    "replace": "| §10.2 of ACD-1.4: *\"This Dedication impo",
+    "advisory": True,
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
