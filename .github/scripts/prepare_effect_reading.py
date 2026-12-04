@@ -18,6 +18,7 @@ ACD-N.M-GATE.md の GATE-PROMPT の A / B) は門と同じ —— 門と同じ�
   python3 .github/scripts/prepare_effect_reading.py --out /tmp/<名に not-a-gate>   # 3 つの file を書き、A / B の指示文を出す
   python3 .github/scripts/prepare_effect_reading.py --self-test                   # 合成の LICENSES で 8 対照 (Check 489 の表)
   python3 .github/scripts/prepare_effect_reading.py --out /tmp/x-not-a-gate --from ACD-1.0 --changes LICENSES/CHANGES-ACD-1.6-FROM-1.0.txt
+      # 冒頭は「ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.」(本文が決めた形)
       # 1.0 との読み (議題 78・乙: 全部の束の後・門の前に 1 回): 比較元を名指しの凍結版にし、一覧は 1.0 からの差の別 file (議題 80・丙)
 
 **議題 71 の後** (2026-12-04): 作業中の草案の CHANGES は出す版 (SUBMISSION-TARGET・いまは 1.4) からの差なので、比較元は 1 つ前の
@@ -67,8 +68,9 @@ def reading_files(licenses: Path, from_v: str | None = None, changes_file: Path 
             raise ValueError(f"--from ACD-{from_v} は CHANGES の FROM (ACD-{prev}) と違うので --changes で ACD-{from_v} からの差の file を名指す")
         changes = Path(changes_file).read_text(encoding="utf-8")
         head = changes.split("\n", 1)[0]
-        if not re.match(rf"ACD-{re.escape(v)} -- DIFFERENCES IN EFFECT FROM ACD-{re.escape(from_v)}\b", head):
-            raise ValueError(f"{Path(changes_file).name} の冒頭が「ACD-{v} -- DIFFERENCES IN EFFECT FROM ACD-{from_v} …」の形でない")
+        # 本文が決めた冒頭は「ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT).」(IN EFFECT は無い・2026-12-04) —— どちらの形も受ける
+        if not re.match(rf"ACD-{re.escape(v)} -- DIFFERENCES (?:IN EFFECT )?FROM ACD-{re.escape(from_v)}\b", head):
+            raise ValueError(f"{Path(changes_file).name} の冒頭が「ACD-{v} -- DIFFERENCES FROM ACD-{from_v} …」の形でない")
         prev = from_v
     prev_path = licenses / f"ACD-{prev}.txt"
     frozen = (licenses / "FROZEN.md").read_text(encoding="utf-8") if (licenses / "FROZEN.md").is_file() else ""
@@ -149,10 +151,10 @@ def selftest_errors() -> list[str]:
         (lic / "ACD-9.0.txt").write_text(older, encoding="utf-8")
         (lic / "FROZEN.md").write_text(f"{_sha(prev)}  LICENSES/ACD-9.8.txt\n{_sha(older)}  LICENSES/ACD-9.0.txt\n", encoding="utf-8")
         from10 = lic / "CHANGES-ACD-9.9-FROM-9.0.txt"
-        from10.write_text("ACD-9.9 -- DIFFERENCES IN EFFECT FROM ACD-9.0 (DRAFT). Not part of the Dedication.\n\n   1. Old.\n", encoding="utf-8")
+        from10.write_text("ACD-9.9 -- DIFFERENCES FROM ACD-9.0 (DRAFT). Not part of the Dedication.\n\n   1. Old.\n", encoding="utf-8")
         p0, v0, f0 = reading_files(lic, "9.0", from10)
         if (p0, f0["previous.txt"]) != ("9.0", "  1.1 Oldest clause.\n") or "   1. Old." not in f0["listed-changes.txt"] \
-                or not f0["listed-changes.txt"].startswith("ACD-9.9 -- DIFFERENCES IN EFFECT FROM ACD-9.0"):
+                or not f0["listed-changes.txt"].startswith("ACD-9.9 -- DIFFERENCES FROM ACD-9.0"):
             errors.append(f"--from と --changes の組: {p0} {f0}")
         try:
             reading_files(lic, "9.0", None)
