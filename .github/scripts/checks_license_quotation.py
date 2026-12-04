@@ -436,9 +436,7 @@ def _selfquote_470b(ROOT, check):
     L = ROOT / "LICENSES"
     norm = lambda s: re.sub(r"\s+", " ", s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')).strip()
     srcs = sorted(L.glob("ACD-1.*.txt")) + sorted(L.glob("CHANGES-ACD-*.txt"))
-    # 凍結した版の一覧は、確定で CHANGELIST の付録 (「## 付録: 確定時点の …」のコードの塊) へ逐語で移り、CHANGES-ACD-<版>.txt は pointer になる。
-    #   付録も源に入れる (2026-12-04・#7506 の予行: errata-2 が凍結した 1.5 の一覧の項 3 を逐語で引く行は、作業中の 1.6 の一覧の言い方が
-    #   変わると源から消え、近い文として RED になった —— 確定のたびに起きうる型)
+    # 凍結した版の一覧は確定で CHANGELIST の付録へ移る (CHANGES は pointer) ので、付録も源に入れる (2026-12-04・理由は _lib_changelist_appendix)
     from _lib_changelist_appendix import appendix_blocks
     low = " ".join([norm(p.read_text(encoding="utf-8")) for p in srcs] + [norm(b) for b in appendix_blocks(L)]).lower()
     words = re.findall(r"[a-z0-9']+", low)
