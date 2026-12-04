@@ -35,6 +35,10 @@ FIRST_READ = ("REVIEWERS*.md", "ACD-1.0.submission*.md", "FAQ*.md", "QUESTION-IN
 _SKIP = re.compile(r"氏|wrote|said|proposed|\bdraft\b|草案|\bT\d+\b|試作|旧|前の版|earlier|as adopted")
 _OTHER = re.compile(r"\b(?:GPL|LGPL|AGPL|MPL|Apache|CERN|CC0|CC BY|BSD|UPL|Blue Oak|OSL|AFL|EPL|EUPL|MIT|Unlicense|WTFPL|BOLA|OpenMDW|"
                     r"Llama|U\.S\.C|UrhG|CDPA|Ley|著作権法|法\s*\d+\s*条)\b")
+# § の直前の版の名乗り (2026-12-04・採掘の B10 の 3 か所): 「1.1〜1.3 の §8.4」「1.0〜1.3 では §」「1.3 の §」「ACD-1.4 §」の形は、文の
+#   版より優先してその組の版 (範囲なら範囲の全部) を決める
+_NEAR = re.compile(r"(?:ACD-)?(\d+\.\d+)(?:\s*(?:〜|~|–|-|to|through)\s*(?:ACD-)?(\d+\.\d+))?\s*(?:の|では|は)?\s*$")
+_GAP = re.compile(r"(\d+\.\d+)\s*(?:〜|~|–|to|through)\s*(\d+\.\d+)\s*(?:で|では|に)")
 _PAIR = re.compile(r"§\s?(\d+\.\d+)(?:\([a-z]\))?[^*§]{0,25}?\*\"([^\"]{15,})\"\*")
 
 
@@ -65,14 +69,30 @@ def classify(text: str, name: str, vc: dict[str, dict[str, str]]) -> list[tuple[
         pos = max(pos, start)
         vs = set(re.findall(r"\bACD-(\d+\.\d+)\b(?![.\w-]*\.(?:txt|md))", sent))
         v = next(iter(vs)) if len(vs) == 1 else (decl.group(1) if decl and not vs else None)
-        if not v or v not in vc or _SKIP.search(sent):
+        if _SKIP.search(sent):
             continue
         for m in _PAIR.finditer(sent):
             frags = [x.strip(" ,;.") for x in re.split(r"\s*(?:…|\.\.\.)\s*", _norm(m.group(2)).rstrip(".,;:")) if len(x.split()) >= 3]
             if not frags:
                 continue
             sec = m.group(1)
-            if not any(sec in vc[o] for o in vc):
+            # 組の版: § の直前の名乗り → § と引用の間の範囲 (「§8.4 は 1.1〜1.3 で」) → 組より前の文の中の最後の版の名 → 冊の宣言
+            near = _NEAR.search(sent[max(0, m.start() - 20):m.start()]) or _GAP.search(sent[m.start():m.start() + 40])
+            before = re.findall(r"\bACD-(\d+\.\d+)\b(?![.\w-]*\.(?:txt|md))", sent[:m.start()])
+            v = before[-1] if before else (decl.group(1) if decl else v)
+            if near:
+                key = lambda s: tuple(int(x) for x in s.split("."))
+                lo, hi = near.group(1), near.group(2) or near.group(1)
+                span = [o for o in vc if key(lo) <= key(o) <= key(hi)]
+                if span and any(all(f in (vc[o].get(sec) or "") for f in frags) for o in span):
+                    out.append(("結んでいる", f"{name}:{text.count(chr(10), 0, start + m.start()) + 1}", span[0], sec, m.group(2)[:70]))
+                    continue
+            # 組より前に ACD- の無い版の名 (「それは 1.0 と 1.1 の答えである —— その §2.6 は」) が在り、そのどれかの条に在れば結んでいる
+            bare = [b for b in re.findall(r"(?<![§\d.\w])(1\.\d+)(?![\d.])", re.sub(r"(?:§|Sections?)\s?[\d.]+(?:\s*(?:,|and|or|to)\s*[\d.]+)*", " ", sent[:m.start()])) if b in vc]
+            if bare and any(all(f in (vc[o].get(sec) or "") for f in frags) for o in bare):
+                out.append(("結んでいる", f"{name}:{text.count(chr(10), 0, start + m.start()) + 1}", bare[-1], sec, m.group(2)[:70]))
+                continue
+            if not v or v not in vc or not any(sec in vc[o] for o in vc):
                 continue  # どの版にも無い番号はドシエの節 (§1.133 など)・条ではない
             has = lambda body: body is not None and all(f in body for f in frags)
             line = text.count("\n", 0, start + m.start()) + 1
@@ -124,6 +144,12 @@ def selftest_errors() -> list[str]:
     declared = "---\nclause-numbers: ACD-1.4\n---\n" + '§12.1 は *"whether or not Section 12.1 has effect there"* と書く。'
     if [k.split(" ")[0] for k, *_ in classify(declared, "x.md", vc)] != ["結び違い"]:
         errors.append("冊の宣言で版を決める")
+    if [k for k, *_ in classify('ACD-1.4 と比べ、1.0〜1.0 の §8.5 は *"the old wording of eight point five"* と書く。', "x.md", vc)] != ["結んでいる"]:
+        errors.append("範囲の名乗り (1.x〜1.y の §) を組の版にしない")
+    if [k for k, *_ in classify('ACD §8.5 は 1.0〜1.0 で *"the old wording of eight point five"* と書く。ACD-1.4 は別。', "x.md", vc)] != ["結んでいる"]:
+        errors.append("§ と引用の間の範囲 (§N は 1.x〜1.y で) を組の版にしない")
+    if [k for k, *_ in classify('ACD-1.4 の前は違った。それは 1.0 の答えで —— その §8.5 は *"the old wording of eight point five"* と書く。ACD-1.4 は別。', "x.md", vc)] != ["結んでいる"]:
+        errors.append("ACD- の無い版の名 (1.0 の答え —— その §N) を組の版にしない")
     if classify('ACD-1.4 §1.133 は *"subject matter contained in the Work"* と書く。', "x.md", vc):
         errors.append("どの版にも無い番号 (ドシエの節) を条と読んだ")
     if [k for k, *_ in classify('ACD-1.4 §8.1 は *"\'Work\' as made available"* と書く。', "x.md", {"1.4": {"8.1": _norm('the "Work" as made available')}})] != ["結んでいる"]:
@@ -134,7 +160,7 @@ def selftest_errors() -> list[str]:
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         errors = selftest_errors()
-        print(f"quote-clause binding self-test: {9 - len(errors)} passed / 9" + (f" — {errors}" if errors else ""))
+        print(f"quote-clause binding self-test: {12 - len(errors)} passed / 12" + (f" — {errors}" if errors else ""))
         return 1 if errors else 0
     if argv not in ([], ["--all"]):
         print(__doc__)
