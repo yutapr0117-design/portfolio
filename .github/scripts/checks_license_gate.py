@@ -147,6 +147,11 @@ def run(ctx):
     _bad504b += rehearse_version_freeze.rehearsal_tree_selftest_errors()
     from _lib_gate_output_probe import output_location_selftest
     _bad504b += output_location_selftest()[0]
+    # 束 L の台帳 (法的な隙と矛盾・議題 81) の状態の語と閉じ方の条件 (ADVISORY・本体と逆側は _lib_legal_holes)
+    from _lib_legal_holes import advisory as _lh504, selftest_errors as _lh504_self
+    _bad504b += _lh504_self()
+    _ok504l, _msg504l = _lh504(ctx.ROOT)
+    check(_ok504l, f"Check 504 (束 L の台帳・ADVISORY): {_msg504l}", f"Check 504 (束 L の台帳・ADVISORY): {_msg504l}", blocking=False)
     check(
         not _bad504b and not _guidance504b,
         f"Check 504b: EFFECT-DIFF の high は門の条件に従い ({len(_tab504)} 例)、本文移動の診断は現行の門を回し直させない (12 例)・候補commitの本文照合 (8 対照)",

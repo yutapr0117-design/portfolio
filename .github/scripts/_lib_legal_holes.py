@@ -1,0 +1,140 @@
+"""束 L の台帳 (ACD-<草案>-LEGAL-HOLES.md) の状態の列を数え、閉じ方の条件を照らす (2026-12-04・議題 81・ドシエの形・機械層)。
+
+**なぜ在るか**: オーナー (2026-12-04)「人間の法的レビューが不要になるように、法的な隙や矛盾を「５人」で無くしてください」。議題 81 (甲) で、
+隙と矛盾を台帳に全数で置き、門の前に閉じると決めた。「閉じた」と書く条件 (ドシエの規律) を記憶に委ねず、行ごとに機械が照らす:
+  - 状態の語は 4 つの形だけ: `開いている`（`（起草の問い・欠陥ではない）` を添えてよい）/ `閉じた（効果が 1 つに決まる[・T<n>|・1.6 草案]）` /
+    `閉じた（受け皿・法源で確かめた[・…]）` / `残る`（理由を同じ行に）。
+  - `閉じた（受け皿・法源で確かめた…）` は、一次の法源の欄が rounds/ の在る写しを名指す (写しの無い法源で「穴でない」と書かない)。
+  - 閉じた行の状態の欄の T<n> は、試作の冊 (ACD-*-TRIAL*.md) に在る (宙づりの試作の番号で閉じた形を拾う。案の欄は、これから出す
+    試作を先に名指してよいので照らさない)。
+  - 条の欄の §N.M・(x) は、草案に在る (台帳が古い番号のまま残る形を拾う)。
+数えるのは ADVISORY (Check 504 の枝)。BLOCKING にするかは議題 81 の精度の後に合議で決める。
+"""
+from __future__ import annotations
+
+import re
+from collections import Counter
+from pathlib import Path
+
+STATE = re.compile(r"^(?:開いている(?:（起草の問い・欠陥ではない）)?|残る(?:（[^）]+）)?"
+                   r"|閉じた（(効果が 1 つに決まる|受け皿・法源で確かめた)(?:・(T\d+[a-z′]*|\d+\.\d+ 草案))?）)$")
+COLUMNS = ("LH", "型", "条", "隙", "発見元", "法域", "一次の法源", "案", "状態")
+
+
+def ledger_path(licenses: Path, version: str) -> Path:
+    return licenses / f"ACD-{version}-LEGAL-HOLES.md"
+
+
+def rows(text: str) -> list[dict[str, str]]:
+    out = []
+    for line in text.splitlines():
+        if not re.match(r"^\| LH-\d+ \|", line):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
+        if len(cells) != len(COLUMNS):
+            out.append({"LH": cells[0], "_bad": f"列の数 {len(cells)} (期待 {len(COLUMNS)})"})
+            continue
+        out.append(dict(zip(COLUMNS, cells)))
+    return out
+
+
+def problems(text: str, clauses: dict[str, str], trial_text: str, root: Path) -> list[str]:
+    errs = []
+    trials = set(re.findall(r"\bT(\d+)", trial_text))
+    for r in rows(text):
+        lh = r["LH"]
+        if "_bad" in r:
+            errs.append(f"{lh}: {r['_bad']}")
+            continue
+        m = STATE.match(r["状態"])
+        if not m:
+            errs.append(f"{lh}: 状態の語が 4 つの形に無い: {r['状態'][:40]!r}")
+            continue
+        if m.group(1) == "受け皿・法源で確かめた":
+            src = re.findall(r"rounds/[\w./-]+", r["一次の法源"])
+            if not src or not all((root / "LICENSES" / s.rstrip(".")).exists() for s in src):
+                errs.append(f"{lh}: 法源で閉じたのに一次の法源の欄が rounds/ の在る写しを名指さない")
+        # 閉じた行が名指す試作だけを照らす (案の欄は、これから出す試作を先に名指してよい)
+        for t in re.findall(r"\bT(\d+)", r["状態"]):
+            if t not in trials:
+                errs.append(f"{lh}: 試作 T{t} が試作の冊に無い")
+        for sec, letter in re.findall(r"(?<![\d.-])(\d+\.\d+)(?:\(([a-z])\))?(?![\d-])", r["条"]):
+            if sec not in clauses:
+                errs.append(f"{lh}: 条 {sec} が草案に無い")
+            elif letter and f"({letter})" not in clauses[sec]:
+                errs.append(f"{lh}: {sec}({letter}) の ({letter}) が草案のその条に無い")
+    return errs
+
+
+def summary(text: str) -> str:
+    rs = [r for r in rows(text) if "_bad" not in r]
+    st = Counter(("閉じた" if r["状態"].startswith("閉じた") else "残る" if r["状態"].startswith("残る") else "開いている") for r in rs)
+    kinds = Counter(r["型"] for r in rs)
+    return (f"{len(rs)} 行 —— 開いている {st['開いている']} / 閉じた {st['閉じた']} / 残る {st['残る']}（型: "
+            + " / ".join(f"{k} {n}" for k, n in sorted(kinds.items())) + "）")
+
+
+def advisory(root: Path) -> tuple[bool, str]:
+    import sys
+    sys.path.insert(0, str(root / ".github" / "scripts"))
+    from moved_clauses import clauses
+    L = root / "LICENSES"
+    drafts = [p for p in L.glob("ACD-*-DRAFT.txt") if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
+    if len(drafts) != 1:
+        return True, "作業中の草案が 1 つに定まらない (照らさない)"
+    v = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", drafts[0].name).group(1)
+    led = ledger_path(L, v)
+    if not led.exists():
+        return True, f"ACD-{v} の台帳 (LEGAL-HOLES) は置かれていない"
+    text = led.read_text(encoding="utf-8")
+    trial = "\n".join(p.read_text(encoding="utf-8") for p in sorted(L.glob("ACD-*TRIAL*.md")))
+    errs = problems(text, clauses(drafts[0].read_text(encoding="utf-8")), trial, root)
+    head = f"ACD-{v} の台帳: {summary(text)}"
+    return (not errs, head + ("" if not errs else f" —— 照らしの外れ {len(errs)}: {errs[:6]}"))
+
+
+def selftest_errors() -> list[str]:
+    import tempfile
+    head = "| LH | 型 | 条 | 隙 | 発見元 | 法域 | 一次の法源 | 案 | 状態 |\n|---|---|---|---|---|---|---|---|---|\n"
+    ok = ("| LH-1 | L1 | 2.5(d) ↔ 6.1 | x | y | 全般 | — | T187 | 開いている |\n"
+          "| LH-2 | L2 | 1.7 | x | y | 全般 | — | T189 | 閉じた（効果が 1 つに決まる・T189） |\n"
+          "| LH-3 | L4 | 2.7 | x | y | DE | rounds/law.txt | 本文へ | 閉じた（受け皿・法源で確かめた） |\n"
+          "| LH-4 | L1 | 9.3 | x | y | 全般 | — | — | 開いている（起草の問い・欠陥ではない） |\n"
+          "| LH-5 | L1 | 9.3 | x | y | 全般 | — | — | 閉じた（効果が 1 つに決まる） |\n")
+    cl = {"2.5": "a (d) b", "6.1": "x", "1.7": "x", "2.7": "x", "9.3": "x"}
+    errs = []
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        (root / "LICENSES" / "rounds").mkdir(parents=True)
+        (root / "LICENSES" / "rounds" / "law.txt").write_text("x", encoding="utf-8")
+        if problems(head + ok, cl, "## T187\n## T189\n", root):
+            errs.append(f"正しい行を外れと読んだ: {problems(head + ok, cl, '## T187 T189', root)}")
+        cases = {
+            "状態の語": ok.replace("| 開いている |\n| LH-2", "| 開いた |\n| LH-2"),
+            "法源の写し": ok.replace("rounds/law.txt", "—"),
+            "試作の番号": ok.replace("決まる・T189）", "決まる・T999）"),
+            "条の番号": ok.replace("| 1.7 |", "| 1.9 |"),
+            "条の (x)": ok.replace("2.5(d)", "2.5(e)"),
+        }
+        for name, bad in cases.items():
+            if not problems(head + bad, cl, "## T187\n## T189\n", root):
+                errs.append(f"{name} の外れを拾わない")
+    if summary(head + ok) != "5 行 —— 開いている 2 / 閉じた 3 / 残る 0（型: L1 3 / L2 1 / L4 1）":
+        errs.append(f"数え: {summary(head + ok)}")
+    return errs
+
+
+if __name__ == "__main__":
+    import sys
+    if any(a in ("-h", "--help") for a in sys.argv[1:]):
+        print(__doc__)
+        sys.exit(0)
+    if "--self-test" in sys.argv:
+        e = selftest_errors()
+        for x in e:
+            print(x, file=sys.stderr)
+        print(f"legal-holes self-test: {7 - len(e)} passed / 7")
+        sys.exit(1 if e else 0)
+    ok, msg = advisory(Path(__file__).resolve().parents[2])
+    print(msg)
+    sys.exit(0 if ok else 1)
