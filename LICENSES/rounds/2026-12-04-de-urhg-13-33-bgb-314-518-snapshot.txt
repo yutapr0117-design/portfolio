@@ -1,0 +1,34 @@
+Source: https://www.gesetze-im-internet.de/urhg/__13.html
+        https://www.gesetze-im-internet.de/urhg/__33.html
+        https://www.gesetze-im-internet.de/bgb/__314.html
+        https://www.gesetze-im-internet.de/bgb/__518.html
+Law: Urheberrechtsgesetz (UrhG) und Bürgerliches Gesetzbuch (BGB), Deutschland
+Articles: UrhG § 13, UrhG § 33, BGB § 314, BGB § 518 (4 sections below; 7 lines of verbatim passages, 6 note lines)
+Retrieved: 2026-12-04 14:40:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: fef683b2410b86659db61b1268c5de3b97a551aab73e637eeeba59d263b00e10 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.2, 2.5, 2.6, 7.1, 7.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== UrhG § 13 (Anerkennung der Urheberschaft) =====
+"Der Urheber hat das Recht auf Anerkennung seiner Urheberschaft am Werk."
+"Er kann bestimmen, ob das Werk mit einer Urheberbezeichnung zu versehen und welche Bezeichnung zu verwenden ist."
+（注）URL: https://www.gesetze-im-internet.de/urhg/__13.html 。2 文とも逐語で返った。
+===== UrhG § 33 (Weiterwirkung von Nutzungsrechten) =====
+"Ausschließliche und einfache Nutzungsrechte bleiben gegenüber später eingeräumten Nutzungsrechten wirksam."
+（注）URL: https://www.gesetze-im-internet.de/urhg/__33.html 。第 2 文は要約で返った: 利用権を与えた権利者が替わった場合、またはその権利者が権利を放棄した場合も、同じく効力を保つ。
+===== BGB § 314 (Kündigung von Dauerschuldverhältnissen aus wichtigem Grund) =====
+"Dauerschuldverhältnisse kann jeder Vertragsteil aus wichtigem Grund ohne Einhaltung einer Kündigungsfrist kündigen."
+"Der Berechtigte kann nur innerhalb einer angemessenen Frist kündigen, nachdem er vom Kündigungsgrund Kenntnis erlangt hat."
+"Die Berechtigung, Schadensersatz zu verlangen, wird durch die Kündigung nicht ausgeschlossen."
+（注）URL: https://www.gesetze-im-internet.de/bgb/__314.html 。逐語は 1 項 1 文・3 項・4 項。要約で返ったもの: 1 項 2 文（重大な理由は、全事情と双方の利益を衡量して、終了の時まで契約の継続を求められないときに在る）、2 項（契約上の義務違反が理由なら、是正の期間の経過か警告の不奏功の後に限る・323 条 2 項 1 号・2 号の準用・特別の事情）。
+===== BGB § 518 (Form des Schenkungsversprechens) =====
+"Der Mangel der Form wird durch die Bewirkung der versprochenen Leistung geheilt."
+（注）URL: https://www.gesetze-im-internet.de/bgb/__518.html 。逐語は 2 項だけ。1 項は要約で返った: 給付を贈与として約束する契約が有効であるには、約束の公正証書による認証を要する（780 条・781 条の債務約束・債務承認の贈与も同じ）。
+（注）取得時刻は 2026-12-04 14:38〜14:44 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 14:40 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。

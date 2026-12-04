@@ -1,0 +1,19 @@
+Source: https://www.gesetze-im-internet.de/bgb/__308.html
+Law: Bürgerliches Gesetzbuch (BGB), Deutschland
+Articles: BGB § 308 (1 sections below; 1 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-04 14:47:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 86312b6da97e759e91795c8791c7c9680e946e14434c93e0f9fd78e652aeb932 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.11, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== BGB § 308 (Klauselverbote mit Wertungsmöglichkeit) =====
+"eine Bestimmung, wonach eine Erklärung des Vertragspartners des Verwenders bei Vornahme oder Unterlassung"
+（注）URL: https://www.gesetze-im-internet.de/bgb/__308.html 。逐語は Nummer 5（見出しは "(Fingierte Erklärungen)"）の冒頭だけ。柱書き（約款の中で、とくに次のものは無効である）と Nummer 5 の残りは要約で返った: 相手方の作為・不作為を一定の意思表示とみなす条項は、(a) 明示の意思表示のための相当の期間が相手方に与えられ、かつ (b) 使用者がその期間の始めに、その振る舞いの意味を特に知らせると約束する場合を除いて、無効。a) と b) の両方を満たすときだけ例外に当たる。
+（注）取得時刻は 2026-12-04 14:45〜14:50 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 14:47 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。
