@@ -515,9 +515,9 @@ census の候補の外の未読の会話の 1 本（"License-review Digest, Vol 
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"Your responses offer to correct an obvious error in the license and punt all of the other issues, offering to clarify them in a FAQ rather than to go back to the lawyers for more drafting."* / *"So, because of this reluctance to go back to the lawyers, I'd have to say that my opinion so far is "meh". I don't strongly reject approval of the license, but neither do I see a need to speak in its favor."* | Bruce Perens 氏 2018-05-07 | **不利な面の候補（本文の外で答えること）。** 指摘に本文の改訂でなく説明の文書で答えると、審査者は支持しない。ACD は条文の論点の多くに、本文を変えずに逐条の説明や想定問答（`ACD-1.0.review-responses.md` など）で答える判断をしてきた（たとえば §1.232 の §2.6、§1.238 の型板、§1.239 の §16.4）。審査で同じ形を取れば、Perens 氏の「meh」の線に読まれうる |
+| [*"Your responses offer to correct an obvious error in the license and punt all of the other issues, offering to clarify them in a FAQ rather than to go back to the lawyers for more drafting."*](rounds/2018-05-license-review-esa-pl-perens-faq-not-text-observed.txt#L22-L24) / *"So, because of this reluctance to go back to the lawyers, I'd have to say that my opinion so far is "meh". I don't strongly reject approval of the license, but neither do I see a need to speak in its favor."* | Bruce Perens 氏 2018-05-07 | **不利な面の候補（本文の外で答えること）。** この案件で Perens 氏は、明白な誤り一つを除く指摘を FAQ に先送りした対応を理由に、当時は強く反対することも積極的に支持することもないと述べた。ACD は条文の論点の多くに、本文を変えずに逐条の説明や想定問答（`ACD-1.0.review-responses.md` など）で答える判断をしてきた（たとえば §1.232 の §2.6、§1.238 の型板、§1.239 の §16.4）。審査で同じ形を取れば、Perens 氏の「meh」の線に読まれうる |
 
-**読み。** 審査者が求めるのは本文での答えで、外の文書での説明は、本文を直す手間を避けたものと読まれうる。ACD の「本文を変えない」判断は、どれも「本文が既にその読みを持つ」ことを理由にしてきたが、審査ではその理由を本文の文言で示す必要がある。
+**読み。** ESA-PL で問われたのは、起草上の問題を本文で解決したかであり、外の文書での説明は、本文を直す手間を避けたものと読まれうる。ACD の「本文を変えない」判断は、どれも「本文が既にその読みを持つ」ことを理由にしてきたが、審査ではその理由を本文の文言で示す必要がある。
 
 **逆側。** 本文が既に答えている論点を、さらに本文に書き足すのは語数の費用になる（§1.241 の Berkus 氏の二択の「要らない」側）。Perens 氏の文は、明らかな誤りを含む本文について、その他の論点を全部先送りした応答に向けたもので、本文が答えていることを示す説明まで否定してはいない。
 
