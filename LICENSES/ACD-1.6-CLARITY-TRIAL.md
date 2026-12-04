@@ -108,3 +108,26 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **外向きの冊への当て（ドシエ・2026-12-04）**: 外向きの冊は「人格権の約束は誰の権利か」を 1.4 §12 の語で述べ、他人の行使を助けない約束にも 1.5 の狭まりにも触れていない（FAQ の社員の人格権が残る段、FAQ-2 の相続人の段）。(a) か (b′) を採れば 1.6 の項に「他人の行使を助けない」を足す。
 **測定（機械層）**: —（待ち）
 **採否（合議）**: —（待ち）
+
+## 5. T180 —— 1.4 §7.2 の *repeatedly and systematically* と §2.2 の撤回の明文が 1.5 に無い（errata E105・門の差 G14・束 3・T176 より先に決める・2026-12-04・本文 28）
+
+**文（凍結した 1.5 と 1.6 草案の出発点で同じ）**: 1.6 *"Covered Rights include copyright, rights in performances, recordings, and broadcasts, sui generis database rights, rights against unfair extraction, and any similar right."*。2.2 *"The Dedicator grants You a licence to exercise all Covered Rights for any purpose whatsoever, …. It includes the right to use, study, reverse engineer, reproduce, extract, re-utilise, adapt, …"*。7.1 *"This Dedication is made irrevocably."*。1.4 §7.2 は、Work の内容の全部または実質的な部分を、反復かつ系統的に、限り無く条件無く抽出し再利用してよいと明示し、1.4 §2.2 は、この Dedication のどこも Dedicator に撤回を許さないと明示していた。
+
+**欠陥（門の席 B・E105・LOW・一覧に無かった）**: データベース権の承継人が「重要でない部分の反復かつ系統的な抽出は明示に入っていない」と主張しうる（席 B）。効果はおそらく保たれている（2.2 が *all Covered Rights for any purpose whatsoever* と *extract, re-utilise* を持ち、1.6 が sui generis のデータベース権を名指す）が、明示の語は無い。1.6 の一覧の 1.5-32 が向き（明示の語の上で受け手に狭い）を書いた（PR 7352）。
+
+**形**:
+- (a) 2.2 に 1 文を足す: *"It includes extracting and re-utilising any part of the Work's contents, repeatedly and systematically."*（+14 語）—— 重要でない部分の反復かつ系統的な抽出（データベース権の典型の禁止の行為）を明示に入れる。1.4 §7.2 の *the whole or any substantial part* より広く *any part* とする。
+- (b) 7.1 に撤回の明文を戻す: *"Nothing in it permits the Dedicator to withdraw it."*（+9 語）—— 7.1 の *made irrevocably* と 2.4 の *irrevocable* が同じことを言うので、効果は変わらない。
+- (c) 変えない —— 1.6 の一覧の 1.5-32 が向きを書いたので足りるとする。
+
+**材料（採掘 §1.530）**: Piana 氏 2023-01-16（理事）が、MAPOD4D の *"Any right not specifically expressed in this license is not granted"* について *"There is no mention of other controlled rights necessary to use of the software, such as database rights or patents."* と書いた —— 明示の付与が権利を名指さないまま黙示を閉じる形への批判。ACD は 1.6 でデータベース権を名指し、2.2 で全部の Covered Rights を許諾するので、批判の的の形ではない。ただし 6.1 が黙示を閉じる（G3 / T176）以上、明示の語が足りているかの重みは増す。
+
+**本文の推し（合議にかける）**: **(c)**、ただし (a) を並べる。理由: (1) 2.2 は「全部の Covered Rights を、どの目的にも」行使する許諾で、1.6 がデータベース権を名指すので、データベース権が禁じる行為（重要でない部分の反復かつ系統的な抽出を含む）は明示の許諾の中に在る。*extract, re-utilise* も名指されている。(2) (a) は +14 語で、1.5 が外した「同じことを 2 度言う」の形を 1 つ戻す（B3）。(3) (b) は効果を変えない言い直しで、7.1 と 2.4 が既に言う。
+**推しが (a) に替わる条件**: 束 2 で T176（6.1 の黙示の排除）を残すと決め、かつ反例か前例が「データベース権の承継人が明示の列挙の外を主張した」場面を示すとき —— Piana 氏の批判の条件（明示に書き漏らしが無いこと）を満たす側に寄せる。
+
+**逆側（同じ重さで）**: (a) 席 B の場面は、明示の語が無いことだけを足場にする主張で、勝つかは別として争いの種は残る（(c) の費用）。(b) 1.4 から 1.5 で明示の語を外したことを一覧（1.5-32）が書いたので、審査者は「なぜ外したか」を問いうる —— 答えは「同じことを 7.1・2.4・2.2 が言う」で、逐条に書く。(c) (a) の *any part* は 1.4 の *the whole or any substantial part* より広い明示で、1.4 にあった語の戻しではない —— 一覧の項に向き（受け手に広い・明示の語で）を書く。(d) sui generis のデータベース権は EU と英国ほかの法が与える権利で、米国や日本には無いと理解している（条文はここで引かず、確かめていない）—— (a) の語はそれらの法域では何も足さない。
+
+**反例（ドシエ）**: —（待ち）
+**外向きの冊への当て（ドシエ）**: —（待ち）
+**測定（機械層）**: —（待ち）
+**採否（合議）**: —（待ち。T176 の採否はこの後）
