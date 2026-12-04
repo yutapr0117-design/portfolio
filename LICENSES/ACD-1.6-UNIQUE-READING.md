@@ -29,3 +29,8 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §5.4(b)（T186） | 別の読み: 4.3 は Section 5 が禁じるものを課すことを許さないので、5.4(b) で外した義務も 4.3 の下では課せない | 一意 | 根拠: 5.4 の柱書が *"Sections 2.5(d) and 5.1 do not reach"* と言い、5.4(b) の義務は 5.1 が禁じるものの外にあるので、4.3 の下でも課せる
 - §6.4 第 2 文（T173） | 別の読み: *"in the Dedicator's capacity as a Dedicator"* により、Dedicator が別の立場（親として）で同意を与えたことを、ACD の通知が示すと読む | 一意 | 根拠: 句は Dedicator としての立場で与えないことだけを言い、別の立場の同意を与えたとは言わない。第 1 文 *"grants no permission under the law of data protection"* と 4.2（通知は条件でない）が、通知を同意の根拠にする読みを閉じる（ドシエ）
 
+### 19.3 §2.1 第 3 文（束 3 第 1 部・議題 85・2026-12-04・本文 28）
+
+- §2.1 第 3 文（T174） | 別の読み: *"whether it arose before or after this Dedication was applied"* が、法が事前の放棄を許さない報酬の権利（UrhG 63a 条・CDPA s.93B ほか）まで放棄すると主張する | 一意 | 根拠: 第 2 文 *"waives any Covered Right that the law permits to be waived"* と 2.7 の「法の許す限り」が放棄の範囲を法の許す所に限り、第 3 文はその放棄と放棄の中身（補償の権利）の時点を言うだけ。法が許さない報酬は放棄されない（束 L の台帳の「残る（語で閉じない）」の行）
+- §2.1 第 3 文（T174） | 別の読み: 適用の前の使用について既に判決や合意で確定した請求まで消える | 法の側 | 根拠: 語は「生じた」権利を含むと言い、確定した債権（判決・和解）を一方的な放棄で手放せるかは法域が決める。献呈者が手放したくなければ、適用の前に処理するか、適用しない（一覧の 1.6-6 の逆側・jurisdictions）
+
