@@ -18,7 +18,16 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
 
   Changes in this draft, relative to ACD-1.5:
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 3479 words, 52 clauses.
+    * Section 2.3: the material that a Contribution was submitted for inclusion
+      in, with which its combination is reached under Section 2.3(a), is taken
+      as it stood when the Contribution was first included in it or, if it never
+      was, when it was submitted (trial T175; errata E99). (+37 words.)
+
+    * Section 7.2(b): a later exclusive licensee is bound only if the licensee
+      is or becomes entitled to enforce the right or claim, or to recover for
+      its infringement, against others (trial T185; errata E103). (+18 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 3534 words, 52 clauses.
 
   ACD-1.5 restated the whole text: what ACD-1.4 says in several places is said
   once, the preamble and the sentences that explain other sentences are left
@@ -76,8 +85,9 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        whose authority they submit, give more: an employer that authorises an
        employee's submission is a Dedicator of it (item 1.5-17) and gives this
        licence. Whether that material is taken as it stood when the Contribution
-       was submitted or as it later grows is not stated. (Restated here: the
-       list read at the gate did not state the direction; errata E99.)
+       was submitted or as it later grows is not stated in ACD-1.5; item 1.6-1
+       states it. (Restated here: the list read at the gate did not state the
+       direction; errata E99.)
 
    1.5-6. As to a Result, the patent licence reaches a feature that the Work
        teaches or embodies, that is extracted from its content, or that is
@@ -262,8 +272,10 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        the Dedication is not repeated. Not the same in effect as to exclusive
        licensees: ACD-1.4's Section 2.8 names only a person to whom a right is
        transferred. Heavier for a later exclusive licensee, who is now bound by
-       the covenants (item 1.5-25(b)); wider for recipients. (Restated here: the
-       list read at the gate called this item the same in effect; errata E103.)
+       the covenants (item 1.5-25(b)); wider for recipients. Item 1.6-2 limits
+       this to an exclusive licensee entitled to enforce the right or to recover
+       for its infringement. (Restated here: the list read at the gate called
+       this item the same in effect; errata E103.)
 
    1.5-24. The covenant against collateral obligations reaches a Result only by
        reason of its being a Result; a term asked of a contributor may not
@@ -345,8 +357,32 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        could argue that repeated and systematic extraction of insubstantial
        parts is no longer expressly permitted.
 
+   1.6-1. The combination of a Contribution with the material it was submitted
+       for inclusion in is measured against that material as it stood when the
+       Contribution was first included in it or, if it never was, when it was
+       submitted (Section 2.3). Narrower for recipients than ACD-1.5, under
+       which that material could be read as it later grows (Section 9.1 takes
+       the reading that gives more); wider for recipients than ACD-1.4, under
+       which whether the combination was reached at all was a divided reading
+       (errata E95; item 1.5-5). Lighter for contributors, and for those on
+       whose authority they submit, than ACD-1.5: what they license is fixed
+       when their Contribution is taken in. The BSD-2-Clause Plus Patent License
+       draws the same line, at the time the copyrighted material was added.
+
+   1.6-2. A person to whom a Covered Right or a Patent Claim is later
+       exclusively licensed is bound only if that person is or becomes entitled
+       to enforce it, or to recover for its infringement, against others
+       (Section 7.2(b)). Wider for recipients than ACD-1.4, which binds only a
+       person to whom a right is transferred; narrower for recipients, and
+       lighter for an exclusive licensee who can do neither, than ACD-1.5, which
+       binds every later exclusive licensee (item 1.5-23). This repository
+       applies ACD-1.5. An exclusive licensee that cannot enforce the right
+       against others cannot sue a recipient under it.
+
   Still open in this draft: E6, E10, E87, E91, E94, and E96 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md; trial T174 in LICENSES/ACD-1.6-CLARITY-
   TRIAL.md takes up E96). Still open as to the list of changes read at the gate:
-  E98, E99, E100, E101, E102, E103, E104, and E105 -- restated in items 1.5-3,
-  1.5-5, 1.5-8, 1.5-15, 1.5-17, 1.5-23, 1.5-25(a), and 1.5-32 of this list.
+  E98, E100, E101, E102, E104, and E105 -- restated in items 1.5-3, 1.5-8,
+  1.5-15, 1.5-17, 1.5-25(a), and 1.5-32 of this list.
+
+  Closed in this draft: E99 (item 1.6-1) and E103 (item 1.6-2).
