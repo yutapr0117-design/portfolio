@@ -163,6 +163,7 @@ def tools489(draft_version: str) -> tuple:
         (["screen_pr_diff.py", "--self-test"], r"screen-pr-diff self-test: ([1-9]\d*) passed / \1"),
         # 落ちた門の版を提出しない適用の版として確定する口 (議題 66・2026-12-04)
         (["prepare_version_freeze.py", "--self-test-despite-gate"], r"despite-gate self-test: 8 passed / 8"),
+        (["prepare_effect_reading.py", "--self-test"], r"effect-reading self-test: 6 passed / 6"),
     )
 
 

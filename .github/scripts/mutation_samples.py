@@ -593,6 +593,14 @@ _MUTATIONS_TAIL.append({
     "replace": "):",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: prepare_effect_reading の「dir の名に not-a-gate」の止めを外す —— 門でない比べ読みの dir が門の読みの dir と"
+            "同じ名で作れ、1 回きりの門の資料と混ざる (議題 70・2026-12-04)",
+    "file": ROOT / ".github" / "scripts" / "prepare_effect_reading.py",
+    "find": '    if "not-a-gate" not in out.name:\n',
+    "replace": '    if False:\n',
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
