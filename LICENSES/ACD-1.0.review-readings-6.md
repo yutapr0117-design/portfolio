@@ -101,7 +101,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | *"Should we go with the "squeeky wheel" process: The license that gets the most conversation and comment ("buzz") on license-discuss gets expedited attention from the OSI board?"* | Lawrence Rosen 氏 2002-11-20（理事会が戦略の問題に追われ、承認が止まっていると書いた同じ通で） | **不利な面（`against.md` #109・§1.452）。** 議論の多さで注意の順を決める案で、2002 年の運用の案である。ACD の `license-discuss` への投稿には返信が無く、この案の下では後回しになる側に立つ |
 | *"The problem with license submittals is that I try to pre-vet them, so that the license-discuss people don't have to waste their time with licenses that are obviously unacceptable."* | Russell Nelson 氏 2002-11-20（当時の理事） | **観測（手続き）。** 2002 年には、理事が提出を list へ回す前に下見した。いまの手続き（`license-review` への提出と委員会の審査）とは違う。ACD の手続きの読みには、いまの process ページが効く（`REVISION-PROTOCOL.md`） |
 
-**読み。** 2002 年の OSI の法律顧問は、承認は法律の評価ではないと書いた。これは B1 の「法的レビューは要件ではない」を支え、同時に「承認は利用者に法的な保証を与えない」を述べる。同じ会話で、議論の多いライセンスを先に見る案が出ており、沈黙の続く ACD には不利な向きの運用の案である。
+**読み。** 2002 年の OSI の法律顧問は、承認は法律の評価ではないと書いた。この発言は、利用者が OSI 承認を自分の案件についての法的評価として扱うことを戒めている。提出者にどのような事前レビューを求めるか（B1）は別の問いであり、この発言だけでは決まらない。同じ会話で、議論の多いライセンスを先に見る案が出ており、沈黙の続く ACD には不利な向きの運用の案である。
 
 **逆側。** Rosen 氏の文は 2002 年の運用で、いまの Licensing Committee は条項の効き方を論じることがある（`against.md` #124 など）。「法律の観点から評価しない」がいまも同じかは、この会話からは言えない。「squeaky wheel」は案で、採られたかはこの会話の範囲では確かめていない。
 
