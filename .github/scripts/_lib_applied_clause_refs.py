@@ -9,8 +9,8 @@
 (「ACD-1.5 §2.2, §3」「ACD-1.5 §8.1 and §8.2」) だけを当てる。版の名の無い文は見ない。節 (§N) は本文の見出し「N. 」、条 (§N.M) は
 本文の行頭の「  N.M 」で在るとみる。本文は凍結版 ACD-x.y.txt、無ければ作業中の草案 ACD-x.y-DRAFT.txt の区切り線の下。
 
-**逆側**: 条が在ることだけを見て、文の中身がその条に合うかは見ない (鍵の語の表は本文が作る・議題 69 の条件)。版の名と離れた
-段落の中の版を名乗らない § は見ない。
+**逆側**: 条が在ることだけを見て、文の中身がその条に合うかは見ない (鍵の語の表は本文が作る・議題 69 の条件)。版の名の無い文の § は、
+適用の版について書く面 (BARE_DEFAULT) でだけ適用の版に当てる。
 """
 from __future__ import annotations
 
@@ -23,6 +23,12 @@ RULE = "-" * 80
 _VER = re.compile(r"\bACD-(\d+\.\d+)(?![\d.]*\.(?:txt|md|json)\b)(?![-\w])")
 _REF = re.compile(r"(?:§\s?|\bSections?\s+)(\d+)(?:\.(\d+))?(?:\([a-z]\))?")
 _CHAIN = re.compile(r"\s*(?:,|;|and|or)?\s*(?:§\s?|Sections?\s+)(\d+)(?:\.(\d+))?(?:\([a-z]\))?")
+# 版を名乗らない § を適用の版で読む面 (2026-12-04): LICENSE・llms・README・REUSE・robots は適用の版について書く面なので、版の名の無い文の
+#   § は適用の版を指す (確定の直後の LICENSE の「(§10.1, §16.4, §16.6)」は版の名の無い文で、1.5 に §16 が無いのに 508 を素通りした)。
+#   index.html と sitemap.xml はコメントが別の文書の節 (「§3(B)」「doc b §13.1」) を引くので外す
+BARE_DEFAULT = ("LICENSE", "README.md", "REUSE.toml", "robots.txt", "llms.txt", "llms-full.txt", "llms_well-known.txt",
+                ".well-known/llms.txt", ".well-known/llms_well-known.txt")
+_OTHER_DOC = re.compile(r"\.md\b|CLAUDE|AI2AI|Session Record|\bCheck \d")
 _SPLIT = re.compile(r"(?<=。)|(?<=[.!?])\s+(?=[A-Z(\[*`「])|\n\s*\n")
 
 
@@ -40,7 +46,7 @@ def clauses_of(licenses: Path, v: str, cache: dict) -> tuple[set[str], set[str]]
     return cache[v]
 
 
-def bad_refs(text: str, licenses: Path, cache: dict, sentence: bool = True) -> list[tuple[int, str]]:
+def bad_refs(text: str, licenses: Path, cache: dict, sentence: bool = True, default: str | None = None) -> list[tuple[int, str]]:
     """(行, 「ACD-x.y §N.M」) の一覧。版の本文に無い条を引く所。sentence=False は版の名の直後の連なりだけを当てる (外向きの冊:
     ドシエの節番号「§1.35」を、同じ文の版の名の条と取り違えないため・2026-12-04 に文の単位で当てると 26 冊で 138 件の誤検出)。"""
     out = []
@@ -56,6 +62,8 @@ def bad_refs(text: str, licenses: Path, cache: dict, sentence: bool = True) -> l
         if sentence and len(names) == 1:
             v = vers[0].group(1)
             refs = [(v, m.start(), m.group(1), m.group(2)) for m in _REF.finditer(sent)]
+        elif sentence and not names and default and not _OTHER_DOC.search(sent):
+            refs = [(default, m.start(), m.group(1), m.group(2)) for m in _REF.finditer(sent)]
         else:
             for m in vers:
                 at = m.end()
@@ -95,6 +103,11 @@ def selftest_errors(licenses: Path | None = None) -> list[str]:
             got = [r for _, r in bad_refs(text, lic, {})]
             if got != want:
                 errors.append(f"{name}: 期待 {want} / 実際 {got}")
+        for name, text, want in (("版の名の無い文は適用の版で読む", "It reaches only that (§11.2). See §6.2.", ["ACD-9.5 §11.2"]),
+                                 ("別の文書の節は見ない", "See CLAUDE.md §11.2 for the rule.", [])):
+            got = [r for _, r in bad_refs(text, lic, {}, default="9.5")]
+            if got != want:
+                errors.append(f"{name}: 期待 {want} / 実際 {got}")
         for name, text, want in (("外向き: 直後の連なりは当てる", "ACD-9.5 §11.2 says.", ["ACD-9.5 §11.2"]),
                                  ("外向き: 同じ文のドシエの節は見ない", "ACD-9.5 is read in readings §1.35.", [])):
             got = [r for _, r in bad_refs(text, lic, {}, sentence=False)]
@@ -107,8 +120,12 @@ def check_rows(root: Path) -> tuple[list[str], list[str], list[str], int, int]:
     """Check 508 の行: (適用の面の外れ, 自己検査の失敗, 外向きの冊の外れ, 適用の面の冊数, 外向きの冊数)。"""
     from measure_citation_drift import FACES
     cache, lic = {}, root / "LICENSES"
+    from _lib_applied_license import applied_acd_match
+    m = applied_acd_match((root / "LICENSE").read_text(encoding="utf-8")) if (root / "LICENSE").is_file() else None
+    default = m.group(1).removeprefix("ACD-") if m else None
     applied = [f"{f}:{ln} {r}" for f in APPLIED_FACES if (root / f).is_file()
-               for ln, r in bad_refs((root / f).read_text(encoding="utf-8"), lic, cache)]
+               for ln, r in bad_refs((root / f).read_text(encoding="utf-8"), lic, cache,
+                                     default=default if f in BARE_DEFAULT else None)]
     outward = [f"{n}:{ln} {r}" for n in FACES if (lic / n).is_file()
                for ln, r in bad_refs((lic / n).read_text(encoding="utf-8"), lic, cache, sentence=False)]
     return applied, selftest_errors(), outward, len(APPLIED_FACES), len(FACES)
