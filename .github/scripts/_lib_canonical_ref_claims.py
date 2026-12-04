@@ -51,6 +51,9 @@ def selftest_errors() -> list[str]:
         ("英語の現在形", fm.format(v="1.4", note="the licence applied here and prepared for submission"), ["x.md: ACD-1.4.txt"]),
         ("適用の版は通す", fm.format(v="1.5", note="このリポジトリが適用する確定版"), []),
         ("日付つきの経緯は通す", fm.format(v="1.4", note="applied here from 2026-11-23 to 2026-12-04"), []),
+        # 日付の除外だけが外す形 (2026-12-04・確定の後の mutation の当て直しで、上の例は「applied here from」の除外で先に外れ、日付の除外を
+        #   外す mutation が SURVIVED だった)
+        ("日付つきの現在形の語も経緯として通す", fm.format(v="1.4", note="適用中だった版・2026-11-23〜2026-12-04"), []),
         ("出す版の注は通す", fm.format(v="1.4", note="出す版・答えはこの本文に当てる"), []),
         ("本文の段落は見ない", "---\nfile: x\n---\nACD-1.4.txt (このリポジトリが適用する)\n", []),
     ]
