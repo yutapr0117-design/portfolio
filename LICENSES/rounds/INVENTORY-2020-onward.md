@@ -115,6 +115,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-04 | 米国の判例 | **観測（Quanta・Bowman・Specht・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-us-quanta-bowman-specht-snapshot.txt` |
 | 2026-12-04 | 日本の法律 | **観測（著作権法 2 条 1 項 20 号・21 号・113 条 6 項・120 条の 2・WebFetch の逐語）** | `2026-12-04-jp-chosakukenho-2-1-20-21-113-6-120-2-tpm-snapshot.txt` |
 | 2026-12-04 | EU 指令・ドイツ連邦法 | **観測（指令 96/9/EC 7 条 5 項・UrhG §87b 1 項 2 文の述語・WebFetch の逐語の片）** | `2026-12-04-eu-db-directive-96-9-art7-5-urhg-87b-predicates-snapshot.txt` |
+| 2026-12-04 | 独・英・仏の法律と EU 指令 | **観測（UrhG §63a・§20b・§26・CDPA s.93B・s.182D・指令 96/9 10 条・CPI L122-8・L311-1・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-unwaivable-remuneration-de-uk-fr-db-art10-snapshot.txt` |
 | 2026-12-04 | EU 指令・ドイツ連邦法 | **観測（指令 96/9/EC 7 条・UrhG §87b・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-eu-db-directive-96-9-art7-urhg-87b-snapshot.txt` |
 | 2026-12-04 | 英国の法律・EU 指令 | **観測（CRA 2015 s.62・s.65・指令 93/13 6 条・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-uk-cra-2015-s62-s65-eu-directive-93-13-art6-snapshot.txt` |
 | 2026-12-04 | 日本の法律 | **観測（民法 90 条・593 条の 2・598 条・破産法 56 条・WebFetch の逐語）** | `2026-12-04-jp-minpo-90-593-2-598-hasanho-56-snapshot.txt` |
