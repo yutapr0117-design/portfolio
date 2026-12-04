@@ -49,6 +49,35 @@ def draft_books_state(lic: Path) -> tuple[bool, str]:
                    "草案の引用の照らし (470 の問いの引用の枝) が空で通る。冊を作り、変わった条の行を書く (他の条は凍結版の冊を指す)")
 
 
+def uncovered_changed_clauses(lic: Path) -> tuple[list[str], list[str]]:
+    """(草案が直前の凍結版から動かした条, そのうち作業版の UNIQUE-READING に「- §N」の行が無い条)。ADVISORY (議題 73 のドシエの条件)。
+
+    冊が在るだけの BLOCKING は 11-19 の 468ac の型 (在るが中身が追いつかない) なので、動かした条ごとに読みの行が 1 つ以上在るかを
+    数える。草案が凍結版と同文なら ([], [])、冊が無ければ (動かした条, []) —— 冊の無いことは draft_books_state (BLOCKING) が見る。
+    草案から消えた条は数えない (読む文が無い)。"""
+    from moved_clauses import clauses
+    drafts = [p for p in sorted(lic.glob("ACD-1.*-DRAFT.txt"))
+              if re.fullmatch(r"ACD-1\.\d+-DRAFT\.txt", p.name) and "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
+    if len(drafts) != 1:
+        return [], []
+    v = re.fullmatch(r"ACD-(1\.\d+)-DRAFT\.txt", drafts[0].name).group(1)
+    minor = int(v.split(".")[1])
+    frozen = sorted((int(m.group(1)), p) for p in lic.glob("ACD-1.*.txt")
+                    if (m := re.fullmatch(r"ACD-1\.(\d+)\.txt", p.name)) and int(m.group(1)) < minor)
+    if not frozen:
+        return [], []
+    prev = f"1.{frozen[-1][0]}"
+    a = clauses(_body(drafts[0].read_text(encoding="utf-8"), v))
+    b = clauses(_body(frozen[-1][1].read_text(encoding="utf-8"), prev))
+    key = lambda c: tuple(int(x) for x in c.split("."))
+    changed = sorted((c for c in a if a[c] != b.get(c)), key=key)
+    book = lic / f"ACD-{v}-UNIQUE-READING.md"
+    if not changed or not book.exists():
+        return changed, []
+    rows = set(re.findall(r"^- §(\d+\.\d+)", book.read_text(encoding="utf-8"), re.M))
+    return changed, [c for c in changed if c not in rows]
+
+
 def selftest_errors() -> list[str]:
     import tempfile
     errors = []
@@ -70,4 +99,13 @@ def selftest_errors() -> list[str]:
             got = draft_books_state(lic)[0]
             if got != want:
                 errors.append(f"{name}: 期待 {want} / 実際 {got}")
+        # 動かした条ごとの読みの行 (ADVISORY の本体・BLOCKING の自己検査で守る)
+        draft.write_text("draft" + body.format(v="1.9").replace("stays", "changes"), encoding="utf-8")
+        (lic / "ACD-1.9-UNIQUE-READING.md").write_text("- §1.1 | x |\n", encoding="utf-8")
+        got_rows = uncovered_changed_clauses(lic)
+        if got_rows != (["1.6"], ["1.6"]):
+            errors.append(f"動かした条に行が無い: 期待 (['1.6'], ['1.6']) / 実際 {got_rows}")
+        (lic / "ACD-1.9-UNIQUE-READING.md").write_text("- §1.6 | x |\n", encoding="utf-8")
+        if uncovered_changed_clauses(lic) != (["1.6"], []):
+            errors.append(f"動かした条に行が在る: 実際 {uncovered_changed_clauses(lic)}")
     return errors
