@@ -136,7 +136,7 @@ narrow band where those assumptions fail together.
    If a dataset includes another person's voice, likeness or personal data, identify any permissions needed for that material separately. Under ACD-1.4 Section 11.4, applying ACD to rights you own in the dataset does not supply those permissions.
 2. **Choose a version, and copy its text unchanged.** OSI has approved none of these:
    - **ACD-1.4** ([`ACD-1.4.txt`](ACD-1.4.txt)) — frozen 2026-11-23; fixed before the one-time gate existed; the version to be submitted until a later version is submitted; open errata in [`ACD-1.0.errata.md`](ACD-1.0.errata.md).
-   - **ACD-1.5** ([`ACD-1.5.txt`](ACD-1.5.txt)) — frozen 2026-12-04; read at a gate on 2026-12-04 and did not pass it; applied to this repository (root [`LICENSE`](../LICENSE)), but not a candidate for submission; open errata include E98 to E105 (its list of changes leaves out which way some changes go).
+   - **ACD-1.5** ([`ACD-1.5.txt`](ACD-1.5.txt)) — frozen 2026-12-04; applied to this repository (root [`LICENSE`](../LICENSE)); it rewrites ACD-1.4 in fewer words (3,479 words and 52 clauses, against 5,879 and 80); the version to be submitted will be a later version that builds on it (1.6 or 1.7), and until then ACD-1.4 remains the version to be submitted; at a gate on 2026-12-04 one of two readers found two differences in effect from ACD-1.4 that its list of changes names but whose effect it does not state; open errata include E98 to E105.
    - **ACD-1.6 or ACD-1.7** — not frozen yet; no gate has been read; the version the steward intends to submit, after OSI's announced update to its Code of Conduct; no errata yet.
 
    What follows from the choice:
