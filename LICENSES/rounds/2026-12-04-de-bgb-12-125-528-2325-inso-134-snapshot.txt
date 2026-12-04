@@ -1,0 +1,35 @@
+Source: https://www.gesetze-im-internet.de/bgb/__12.html
+        https://www.gesetze-im-internet.de/bgb/__125.html
+        https://www.gesetze-im-internet.de/bgb/__528.html
+        https://www.gesetze-im-internet.de/bgb/__2325.html
+        https://www.gesetze-im-internet.de/inso/__134.html
+Law: Bürgerliches Gesetzbuch (BGB) und Insolvenzordnung (InsO), Deutschland
+Articles: BGB § 12, BGB § 125, BGB § 528, BGB § 2325, InsO § 134 (5 sections below; 5 lines of verbatim passages, 7 note lines)
+Retrieved: 2026-12-04 15:30:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 981583620b125886dd9d142327a17c4825b993607685efebff5d4bc3433e9a00 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.2, 5.4, 6.2, 7.2, 7.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== BGB § 12 (Namensrecht) =====
+"kann der Berechtigte von dem anderen Beseitigung der Beeinträchtigung verlangen"
+（注）URL: https://www.gesetze-im-internet.de/bgb/__12.html 。要約で返ったもの: 名を使う権利を争われ、または他人が同じ名を権限なく使って権利者の利益を害するとき、権利者は侵害の除去を求められ、さらなる侵害のおそれがあれば差止めを訴えられる。
+===== BGB § 125 (Nichtigkeit wegen Formmangels) =====
+"Ein Rechtsgeschäft, welches der durch Gesetz vorgeschriebenen Form ermangelt, ist nichtig."
+（注）URL: https://www.gesetze-im-internet.de/bgb/__125.html 。第 2 文は要約で返った: 当事者が自ら定めた方式の欠けも、別段の意思が無ければ無効と推定する。
+===== BGB § 528 (Rückforderung wegen Verarmung des Schenkers) =====
+"Soweit der Schenker nach der Vollziehung der Schenkung außerstande ist, seinen angemessenen Unterhalt zu bestreiten"
+（注）URL: https://www.gesetze-im-internet.de/bgb/__528.html 。逐語は第 1 項の冒頭。要約で返ったもの: 贈与の実行の後に贈与者が相当の生活費や法定の扶養の義務を賄えなくなったときは、不当利得の規定によって贈与を返させることができる。受贈者は必要な額を払って返還を免れうる。第 2 項は受贈者が複数のときの順。
+===== BGB § 2325 (Pflichtteilsergänzungsanspruch bei Schenkungen) =====
+"kann der Pflichtteilsberechtigte als Ergänzung des Pflichtteils den Betrag verlangen"
+（注）URL: https://www.gesetze-im-internet.de/bgb/__2325.html 。要約で返ったもの: 第 1 項は、被相続人が第三者に贈与したとき、遺留分権利者は、贈与の目的を遺産に加えたなら増える遺留分の額を補充として求められる。第 3 項は、死亡の前 1 年以内の贈与は全部を数え、それより前は 1 年ごとに 10 分の 1 ずつ減らし、10 年を超える前の贈与は数えない（配偶者への贈与は婚姻の終わりまで期間が始まらない）。
+===== InsO § 134 (Unentgeltliche Leistung) =====
+"Anfechtbar ist eine unentgeltliche Leistung des Schuldners"
+（注）URL: https://www.gesetze-im-internet.de/inso/__134.html 。第 1 項の続きは要約で返った: 倒産手続の開始の申立ての 4 年より前にされた無償の給付は取り消せない。第 2 項（慣習上の少額の贈り物は取り消せない）は範囲の外で、要約だけ。
+（注）取得時刻は 2026-12-04 15:27〜15:36 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 15:30 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。
