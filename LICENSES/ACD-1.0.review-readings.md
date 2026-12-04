@@ -596,7 +596,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"A principle of contract law is that, when interpreting legal instruments, every word is necessary and meaningful and not "mere surplusage.""* | Pamela Chestek 氏 2026-06-08 | **不利な面。** ACD は確認のための重ね書き（§10.2 の列挙、§4.3 の「条件にしないもの」の列挙など）を持つ。語に全部意味があるとする原則の下では、列挙に無いものは外れると読まれうる |
+| *"A principle of contract law is that, when interpreting legal instruments, every word is necessary and meaningful and not "mere surplusage.""* | Pamela Chestek 氏 2026-06-08 | **不利な面。** ACD は確認のための重ね書き（§10.2 の列挙、§4.3 の「条件にしないもの」の列挙など）を持つ。列挙外を排除する読みを検討する際には、§4.3 がまず “no condition of any kind” とし、§4.3 と §10.2 がともに “In particular” で例を導く点も読む必要がある。各語に意味を認めるという指摘だけで、列挙が限定的だとは決まらない |
 | *"Not numbering paragraphs is a nightmare."*、*"What does "break copyright" mean?"* | Chestek 氏 2026-06-08 | ACD は条に番号を持ち、許諾は著作権法の語（reproduce, adapt, distribute 等）で書く。この 2 点は当たらない |
 | *"Canons of contract interpretation do not save the day. They aren't invoked unless the language is unclear, so even having to invoke them means there is a chance that the legal conclusion about the meaning will not be what you intended."*、*"Using substitutes for well-known and well-understood terms of art is an invitation to misinterpretation."* | Chestek 氏 2026-06-09 | **不利な面。** ACD の §15.1（受領者に多く与える読みが勝つ）と §15.6 は解釈の規則を本文に持つ。この文の下では、規則を書くことは語の明確さの代わりにならない。`review-responses-boilerplate.md` Q22 の答え（意図の表明であって裁判所への指示ではない）は、この形の異議に直接は当たらない |
 | *"you need domain expertise in this specific area reviewing your stuff or the real world will immediately pop your clever new idea"* | Rob Landley 氏 2026-06-08 | B1 そのもの。ACD も法律家の読みを持たない |
