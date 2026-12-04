@@ -39,7 +39,6 @@ ACD-1.5 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
   2.1 includes rights to compensation with no limit in time, so it can be read
   to reach a claim for an infringement committed before the Dedication was
   applied -- open; trial T174 is taken up in the next draft).
-
   Still open as to the list of changes that was read at the gate
   (LICENSES/CHANGES-ACD-1.5.txt, kept as it was read): E98, E99, E100, E101,
   E102, E103, E104, and E105 -- eight items where the readers found that the
