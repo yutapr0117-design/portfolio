@@ -67,7 +67,7 @@ TOPICS = {  # 束の名 → 語形の正規表現 (採掘の献策 2026-12-04 �
 REF = re.compile(r"\bSections?\s+(\d+(?:\.\d+)?(?:\([a-z]\))?(?:(?:,\s*|\s+(?:and|or|to)\s+)\d+(?:\.\d+)?(?:\([a-z]\))?)*)")
 CONTENT = re.compile(r"\b(?:[Tt]he|[Aa]ny|[Aa]|[Ee]ach)\s+((?:[a-z]+\s+)?[a-z]+)\s+(?:in|under|of|granted by|given by|made by|that)\s+Section\s+(\d+\.\d+)(?:\([a-z]\))?(?!\s+(?:reaches|describes|names|binds|states|gives|makes))")
 ABSTRACT = {"purposes", "purpose", "terms", "clarification", "effect", "meaning", "application", "scope", "extent", "operation",
-            "words", "text", "reading", "rest", "remainder", "part", "parts"}  # 「the terms of Section N」は条の中の語を名指さない
+            "words", "text", "reading", "rest", "remainder", "part", "parts", "breach", "breaches", "violation"}  # 「a breach of Section 3.1」は条の違反  # 「the terms of Section N」は条の中の語を名指さない
 _S = r"(?:[^.]|\.(?=\S))*"  # 文の中身 (「2.2」の点では切らない)
 PRIORITY = re.compile(r"(?:(?<=\.\s)|^)" + _S + r"\b(?:notwithstanding|subject to|except as|[Nn]othing in " + _S + r"\b(?:reduces|limits|affects|restricts)|prevails?|does not limit|without limiting)\b" + _S + r"\.(?=\s|$)")
 # (I) 3 項以上の並びの後ろに置いた修飾 (that / which / who / by which / 過去分詞ほか) —— 最後の項だけに掛かるか (last antecedent)、
@@ -183,10 +183,14 @@ def scan(text: str) -> dict[str, list]:
     sentences = lambda s: re.findall(r"(?:[^.]|\.(?=\S))+\.(?=\s|$)", s)
     for key, t in cl.items():
         for s in sentences(t):
-            m = re.search(r"\bnothing in (?:it|Section (\d+(?:\.\d+)?))\b[^.]*\b(?:reduces|limits|restricts)\b[^.]*\bany other Section\b", s)
+            # 「nothing in it reduces what any other Section gives」と「takes away nothing that another Section gives」(1.6 の T202 (d′)) の両方
+            m = (re.search(r"\bnothing in (?:it|Section (\d+(?:\.\d+)?))\b[^.]*\b(?:reduces|limits|restricts)\b[^.]*\bany other Section\b", s)
+                 or re.search(r"\b(?:Section (\d+(?:\.\d+)?)\b[^.]*\b)?(?:takes away|reduces|limits) nothing\b[^.]*\b(?:another|any other) Section\b", s))
             if not m:
                 continue
-            scope = m.group(1) or (re.search(r"\bSection (\d+)\b", s) or re.match(r"(\d+)", key)).group(1)
+            # 範囲は文の中の節の名指し (「Section 6 imposes …」・条の番号 6.3 ではなく節) か、その条の節
+            sec = re.search(r"\bSection (\d+)\b(?!\.\d)", s)
+            scope = sec.group(1) if sec else re.match(r"(\d+)", key).group(1)
             for k2, t2 in cl.items():
                 if k2 == key or not (k2 == scope or k2.startswith(scope + ".")):
                     continue
@@ -325,6 +329,9 @@ def selftest_errors() -> list[str]:
         errs.append(f"(E) 優先の文: {res['E']}")
     if sorted({w for _k, term, w in res["G"] if term == "Work"}) != ["work"]:
         errs.append(f"(G) 小文字の用法: {res['G']}")
+    alt = scan(text.replace("and nothing in it reduces what any other Section gives", "and takes away nothing that another Section gives by its words"))
+    if [(k, k2) for k, _sc, k2, _s in alt["H"]] != [("3.2", "3.1")]:
+        errs.append(f"(H) takes away nothing の形を拾わない: {alt['H']}")
     if [(k, k2) for k, _sc, k2, _s in res["H"]] != [("3.2", "3.1")]:
         errs.append(f"(H) 保全の範囲の中の制限の文: {res['H']}")
     if sorted(w for _k, w, _s in res["I"]) != ["in each case", "that"]:
@@ -349,7 +356,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {12 - len(errs)} passed / 12")
+        print(f"draft integrity self-test: {13 - len(errs)} passed / 13")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
