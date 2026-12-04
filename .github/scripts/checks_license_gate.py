@@ -119,7 +119,7 @@ def run(ctx):
                               "models=a,b reports=x -->" % n) for k, n in
              {"合格": (0, 0, 3, 3), "一覧に無い": (1, 0, 3, 3), "PARTLY": (0, 1, 3, 3), "反対あり": (0, 0, 3, 2)}.items()}
     _tab504 = [(0, None, True), (1, None, False), (3, "合格", True), (0, "合格", False), (2, "合格", False),
-               (3, "一覧に無い", False), (3, "PARTLY", False), (3, "反対あり", False)]
+               (3, "一覧に無い", False), (3, "PARTLY", False), (3, "反対あり", False), (0, "一覧に無い", False)]
     _bad504b = [(h, k) for h, k, ok in _tab504 if (high_problem(h, _r504[k] if k else None) is None) != ok]
     from _lib_gate_pin import history_selftest_errors
     _bad504b += history_selftest_errors()

@@ -34,7 +34,11 @@ def high_problem(high: int, r: re.Match | None) -> str | None:
 
     GATE.md の無い版は 0 だけ (議題 24)。合格の結果が在る版は、結果の listed-high と同じ実数だけ (0 と書かせない・議題 31)。
     """
-    if r is None or not r["date"] or failed(r):
+    if r is not None and r["date"] and failed(r):
+        # 落ちた門 (2026-12-04 の読み・席 A が無い HIGH 2): EFFECT-DIFF の印は合格のときだけ書く (EFFECT-DIFF.md の宣言)。
+        #   以前は落ちた結果でも high=0 なら通り、「0 と書く誘因」を落ちた側に残していた
+        return f"門に落ちている (GATE-RESULT)。EFFECT-DIFF の印は合格のときだけ書く (high={high})"
+    if r is None or not r["date"]:
         return f"HIGH の差が {high} 件残っている" if high else None
     if high != int(r["listed"]):
         return f"印の HIGH {high} 件が、門の結果の一覧に在る HIGH {r['listed']} 件と違う (残した実数を書く)"
