@@ -87,6 +87,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **次版の草案（作業場）** | [`ACD-1.6-DRAFT.txt`](ACD-1.6-DRAFT.txt) |
 | **次版に反映するものの集約点（1.6）** | [`ACD-1.6-CHANGELIST.md`](ACD-1.6-CHANGELIST.md) |
 | 1.6 草案に入れる変更の試作（Before / After・欠陥・逆側・反例・採否） | [`ACD-1.6-CLARITY-TRIAL.md`](ACD-1.6-CLARITY-TRIAL.md) —— どの項目を試作するかは CHANGELIST の「取り込む項目の全数」の表（議題 70）が決める |
+| 1.6 草案の試作の 2 冊目（§28 から・束 L の MEDIUM と束 2 の残り） | [`ACD-1.6-SECOND-CLARITY-TRIAL.md`](ACD-1.6-SECOND-CLARITY-TRIAL.md) —— 1 冊目が 800 行を越えたので節の単位で分けた（1.4 の SECOND / THIRD と同じ型） |
 | 「1.6 草案の法的な隙や矛盾はどこに在り、どう閉じるか」（束 L・議題 81） | [`ACD-1.6-LEGAL-HOLES.md`](ACD-1.6-LEGAL-HOLES.md) —— 隙ごとに型・条・発見元・法源・案・状態。「無くした」と言えるのは当てた範囲まで |
 | 1.6 草案で動かした条の「最も強い別の読み」（動かしていない条は 1.5 の冊） | [`ACD-1.6-UNIQUE-READING.md`](ACD-1.6-UNIQUE-READING.md) |
 | 1.6 草案で動かした条の逐条リファレンス（動かしていない条は 1.5 の逐条） | [`ACD-1.6-CLAUSE-REFERENCE-DRAFT.md`](ACD-1.6-CLAUSE-REFERENCE-DRAFT.md) |
