@@ -108,7 +108,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 
 **本文の推しの見直し（2026-12-04・反例を受けて）**: 推しを **(a)** に替える。(a) は 2.5 の中なので 7.4 の受益者に入り、1.4 §12.2・§12.4 と同じ範囲を −3 語で戻す。(a) の逆側（相続人ほかの自分の権利）は 1.4 から在った読みで、(a) が新しく開くものではない。(b) を採るなら、2.6 に *"The Dedicator also covenants not to authorise or assist anyone to exercise any Moral Rights in the Work against You."* を置き、7.4 に 2.6 を足す形 (b′)（約 +20 語）—— 相続人の割れを避けるが語が多い。合議で (a) と (b′) を並べる。
 **外向きの冊への当て（ドシエ・2026-12-04）**: 外向きの冊は「人格権の約束は誰の権利か」を 1.4 §12 の語で述べ、他人の行使を助けない約束にも 1.5 の狭まりにも触れていない（FAQ の社員の人格権が残る段、FAQ-2 の相続人の段）。(a) か (b′) を採れば 1.6 の項に「他人の行使を助けない」を足す。
-**測定（機械層）**: —（待ち）
+**測定（機械層・2026-12-04）**: (a)（2.5(c) の *"any of the Dedicator's Moral Rights"* → *"any Moral Rights"*）: −3 語（§2.5 の 148 → 145）。2.5 は (a)〜(d) が 1 文。2.5 を参照する条は 10 で、7.2(c)「as to Sections 2.5(c) and 2.6, any person entitled to exercise or enforce the Dedicator's Moral Rights … after the Dedicator's death」が 2.5(c) を指す —— (a) にすると 7.2(c) で縛られる人が the Dedicator's の限定の無い 2.5(c) に縛られる読みの候補（相続人が持つ自分の著作の人格権まで —— ドシエの反例 (2) のとおり 1.4 にも在った読み）。6.3 も 2.5(c) を指す。 (b′)（2.6 に約束 + 7.4 に 2.6）: +21 語（§2.6 の 58 → 78・§7.4 の 27 → 28）。新しい句は 2.5 の柱書と同じ語だが、2.5 は *any other person*、(b′) は *anyone* —— 揃わない。**そろえ残し（道具の数えない形）: 8.2 の責任の制限の例外 *"in breach of Section 2.5, 5.1, 5.2, or 5.3"* に 2.6 が無い** —— (b′) の新しい約束の違反は 8.2 の制限に掛かる読みになる（(b′) を採るなら 8.2 にも 2.6 を足す・+1 語）。6.3 と 7.2(c) は既に 2.6 を名指すので、6.3 の除外と 7.2(c) の承継は新しい約束にも及ぶ。 → 推し (a) の支え: (a) は 2.5 の中なので 7.4 の受益者と 8.2 の例外の両方に既に入る。(b′) は 7.4 と 8.2 の 2 か所を直す要があり、語も 2.5 と揃わない。
 **採否（合議）**: —（待ち）
 
 ## 5. T180 —— 1.4 §7.2 の *repeatedly and systematically* と §2.2 の撤回の明文が 1.5 に無い（errata E105・門の差 G14・束 3・T176 より先に決める・2026-12-04・本文 28）
@@ -133,3 +133,87 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **外向きの冊への当て（ドシエ）**: —（待ち）
 **測定（機械層）**: —（待ち）
 **採否（合議）**: —（待ち。T176 の採否はこの後）
+
+## 6. T173 —— 6.4 第 2 文の *is not the Dedicator's to give* が、別の立場（親権・代理）での同意まで否定すると読める（束 2・1.5 の試作 §22 から引き継ぐ・2026-12-04・本文 28）
+
+**文（凍結した 1.5 と 1.6 草案で同じ）**: 6.4 *"This Dedication grants no permission under the law of data protection or under a right of privacy, publicity, or personality. Where the Work contains another person's personal data, likeness, voice, or performance, any permission that law requires is not the Dedicator's to give. Section 2.5(d) is a promise not to assert; it grants no such permission."*。句は 1.0 §11.4 から在り、1.4 で errata E43 が *a person other than the Dedicator* に限った（Dedicator 自身の肖像・声については偽だったため）。
+
+**欠陥（別の AI の PR 4517 の指摘・1.5 の試作 §22 で 72 が当てた）**: *the Dedicator's* は、Dedicator である人がその役の外で持つ権限（子の写真に ACD を当てた親が、子のための手続で親として与える同意・代理人の同意）にまで掛かると読める —— 「Dedicator には与えられない」と本文が言い切ると、別の手続で正しく与えた同意の効力を争う材料になりうる。
+
+**形（1.5 の試作 §22 の 3 つ）**:
+- (a) PR 4517 の案: 第 2 文を *"Where another person's permission is required for use of personal data, likeness, voice, or performance in the Work, this Dedication does not supply it."* へ（−2 語）—— 主語を *this Dedication* にし、Dedication が何をしないかだけを言う。
+- (b) 最小の別案: 第 2 文の末に *under this Dedication* を足す —— *"… any permission that law requires is not the Dedicator's to give under this Dedication."*（+3 語）—— 別の手続での同意は文の外に出て、*not the Dedicator's to give* が 2.5(d) の在る理由（他人の権利は Dedicator のものでない）を伝える働きは残る。
+- (c) 変えない。
+
+**材料（採掘）**: 決める側の文は語の形について 0。関連は review-doctrine §1.117（ViraTrace 2020-12・データ保護法にライセンサーは登場しない・Turner 2020-12-11・against-2 #256）—— データ保護の同意をライセンスの外に置く向きの材料で、6.4 第 1 文の支え。第 2 文の主語を論じた文は無い。
+
+**本文の推し（合議にかける）**: **(b)**。理由: (1) E43 は、理由を外して「ここでは許しを与えない」とだけ言う代案を、理由が 2.5(d) の在る理由を読み手に伝えるので採らなかった —— (a) はその代案と同じ形で、E43 の理由に答えない。(b) は理由を残したまま別の立場を開く。(2) +3 語で、6.4 の他の文に触れない。
+**逆側（同じ重さで）**: (a) *under this Dedication* は 6.4 第 1 文（*grants no permission under the law of data protection …*）と重なって見える —— 同じことを 2 度言う型（Chestek 氏 2026-01-24 の「説明を本文に置かない」）。(b) Dedicator が別の手続で同意を与えたと、ACD の通知だけを根拠に主張する読みを招かないか —— (b) は「この Dedication の下では与えない」とだけ言うので、通知を同意の根拠にする読みは立たない、と逐条に書く。(c) 1.4 と同じ句を変えるので、1.6 の一覧に 1.4 からの差の項（向き: 受け手には変わらない・Dedicator が別の立場で与える同意を本文が否定しない）が要る。(d) 米国の規則（PR 4517 が引いた 16 CFR 312.5）は rounds/ に写しが無いので、場面の例としてだけ書く。
+
+**反例（ドシエ・2026-12-04）**: (1) (b) は推しの理由そのものを弱める —— 「この Dedication の下では Dedicator が与えるものでない」は、文書が何をしないかの文（= (a) の言うこと・6.4 第 1 文と重なる）に読め、E43 が守った「他人のものだから」の理由が語の上で薄まる。代案は立場で限る形 —— 親・代理人の同意の問題は立場の問題だから。(2) どの形でも、Dedicator 自身が被写体の親で写真にも ACD を当てた場面で、通知を子の同意の根拠にする読みは立たない（4.2・6.4 第 1 文）—— 逐条に 1 行。
+
+**反例を受けた本文の見直し（2026-12-04）**: 形 (b″) を足し、推しを替える —— *"… any permission that law requires is not the Dedicator's to give in its capacity as a Dedicator."*（+6 語）。4.1 の *"other than in Your capacity as a Dedicator"* と同じ語の型で、理由（他人のもの）を残し、第 1 文と重ならず、別の立場（親権・代理）での同意を文の外に出す。ドシエの代案 *"in that capacity"*（+3 語）は *that* の先行詞が文に無いので、立場を名指す形にした。**推し: (b″)**（並べる: (a)・(b)・(c)）—— 下の測りで (b‴) に替えた。逆側: +6 語。*its* は 1.5 が Dedicator を受ける代名詞（5.1 *"covenants that it will not"*）だが、個人の Dedicator には人称が合わない読みを招く —— 機械層の測りで先行詞の候補を見る。
+
+**測定（機械層・2026-12-04・(a)(b) の分・(b″) は待ち）**: (a) +1 語（道具の数え・§6.4 の 56 → 57）—— 新しい文の *does not supply it*（permission）と直後の既存の *it grants no such permission*（2.5(d)）の 2 つの *it* が並び、代名詞の候補 3。*Dedicator* が 6.4 から消える。(b) +3 語（56 → 59）—— *under this Dedication* は草案に既に 2 か所、6.4 第 1 文の *under the law of data protection* と 4 語の連なりの重なりは 0。
+
+**(b″) の測定（機械層・2026-12-04）と形 (b‴)**: (b″) は +6 語（§6.4 の 56 → 62）。*its* の先行詞の候補は *the Dedicator's*（所有格）と、同じ文の前半の *another person's* の 2 つ —— 近い読みは Dedicator だが、所有格の *the Dedicator's* を *its* で受ける形は草案に他に無く（*its* は草案に 17 か所・Dedicator を受けるのは 5.1 の主語の *it* の形だけ）、個人の Dedicator を *it* で受けない読みも残る。そこで **(b‴) *"… is not the Dedicator's to give in the Dedicator's capacity as a Dedicator."*（+7 語）** —— *its* が消え、4.1 の *"other than in Your capacity as a Dedicator"* と同じ「所有格 + *capacity as a Dedicator*」の形に揃う（*capacity as a Dedicator* は草案に 4.1 の 1 か所だけで、(b‴) で 2 か所になり、両方とも「Dedicator として」の範囲を限る向き）。**推しを (b‴) に替える**。逆側: *Dedicator* が 1 文に 3 度出る重さ（+7 語・B3）。
+
+**外向きの冊への当て（ドシエ・2026-12-04）**: ADOPTING は 1.4 §11.4 を引き、ACD を当てても他人の許しは与えないと書く —— (a) の形の言い方で、どの形を採っても真。1.5 を選ぶ採用者のために 1.5 の 6.4 を足すのはドシエの PR。
+**測定（機械層）**: —（待ち）
+**採否（合議）**: —（待ち）
+
+## 7. T179 —— 5.4(a) の名の例外から人格権の名が外れた（門の差 G12・束 2・2026-12-04・本文 28）
+
+**文（凍結した 1.5 と 1.6 草案で同じ）**: 5.4 *"Sections 2.5(d) and 5.1 do not reach: (a) a claim for patent infringement outside what Section 2.3 reaches, or anything done under rights in a trademark or a name, other than under a right of privacy, publicity, or personality; …"*。1.4 §5.1 は他の請求の約束の例外に *"under trademark rights or rights in a name (Section 11.1)"* を限りなしに置いていた。
+
+**欠陥（門の席 B・G12・MEDIUM）**: 人格に基づく名の権利が例外から外れ、2.5(d) の約束に入る —— 日記を ACD で出した人は、その名の下で日記が商業的に使われることに、人格に基づく名の権利で異を唱えられない（席 B の場面）。個人の Dedicator に重い。1.6 の一覧の 1.5-13 はこの向きを書いた（PR 7352）。
+
+**形**:
+- (a) 1.4 へ戻す: 5.4(a) の *", other than under a right of privacy, publicity, or personality"* を外す（−9 語）—— 人格に基づく名の権利も例外に入り、個人の Dedicator は名の使用に異を唱えられる。受け手に狭い。
+- (b) 変えない —— 一覧の 1.5-13 が向き（受け手に広い・個人に重い・6.3 が述べる場合を除く）を書いた。
+- (c) 名の使用のうち、真実でない結びつきを示すものだけを残す —— 既に 6.3（著作・推薦・承認・関係を装う虚偽の表示は 2.5(c)(d)・2.6 の外）と 5.4(b) が受け持つので、語を足さずに (b) と同じ働き。
+
+**材料（採掘）**: 決める側の文は 0（G11 と同じ当て）。参加者の支え §1.528（Sado 氏 2024-09・データのライセンスでは、それらの権利が行使されないようにする必要）。隣: readings-6 の AFL の商標の名指しの除外（Rosen 2003 —— 人格の名の権利そのものではない）。逆側は Chestek 氏 2026-06-23 の *"mission creep"*（B8）。
+
+**本文の推し（合議にかける）**: **(b)**。理由: (1) 2.5(d) は privacy・publicity・personality の請求を名指して約束に入れる —— 5.4(a) が人格に基づく名の権利を例外にすると、名に限って 2.5(d) の名指しを打ち消し、同じ権利が名かそれ以外かで分かれる（1.5 が外した理由と読める）。(2) 個人の害の中心（その人が書いた・推したと装うこと）は 6.3 と 5.4(b) が約束の外に残す。真実の名指し（誰が書いたかを言うこと）は 6.2 の *nominative reference* で許される。(3) データの利用の側（モデルの学習ほか）にとって、人格の請求の止めが ACD の差の 1 つ（§1.528）。
+**逆側（同じ重さで）**: (a) 席 B の日記の場面は残る —— 真実の名指しで、推薦を装わない商業的な使用には、個人は名の権利で異を唱えられない。(b) Chestek 氏の *mission creep*（B8）—— 公有化の献呈が人格の権利まで約束で止めるのは広すぎると読まれる。(c) 法の層: 人格権の名の権利を約束で止められるかは法域が決める（放棄できない国では約束の効力そのものが問い —— jurisdictions）。(d) 1.4 と比べて個人に重い向きは、外向きの冊（ADOPTING の個人の採用者の段）で先に知らせる必要（ドシエ）。
+
+**反例（ドシエ・2026-12-04）**: (1) **E87 との組み合わせ（最も重い）** —— 1.4 §5.1 は名の権利を限りなく例外にしていたので、ADOPTING は、1.4 では「推薦を装うな」の 1 行は名や標章に基づく限り例外の内だと採用者に案内している。1.5 の 5.4(a) は人格に基づく名の権利を例外から外したので、**個人の名の権利（たいていこの型）に基づく「推薦を装うな」の 1 行は、1.5 では 5.1 を破る** —— 1.4 では破らなかった。(b) は E87 の害を個人について広げる。(2) 日記の場面の現代版: 日記で学んだモデルを「X の日記のボット」と真実の名で売る —— 6.2（真実の名指し）で許される。2.5(d) が届くのは *"a claim … that treats a use of the Work or of any Result … as wrongful … by reason of its being such a use or of what the Work contains"* で、名を製品の名に使うことは Work や Result の使用そのものでないので、X のパブリシティの請求に 2.5(d) が届くとは言い切れない（席 B は届くと読んだ・名の使用が Work の使用かで割れる・ドシエの訂正 2026-12-04）。X の新しい発言を装う出力は 6.3（著作を装う虚偽）で約束の外。
+
+**反例を受けた本文の見直し（2026-12-04）**: T179 の推し (b) は保つが、反例 (1) の害は T186（E87・§8）の (a)（5.4(b) に消極の義務の例外）で塞ぐ —— 名の権利の根拠に依らず「推薦を装うな」の 1 行を約束の外に出せる。**T179 と T186 は同じ議題に並べる**（片方だけ決めると、もう片方の害の大きさが動く・ドシエ）。
+
+**測定（機械層・2026-12-04）**: (a) −10 語（§5.4 の 105 → 95）。*"a right of privacy, publicity, or personality"* は草案に 3 か所（2.5(d)・5.4(a)・6.4）→ (a) で 2 か所。読みの候補: 5.4(a) の *"anything done under rights in a trademark or a name"* の *name* が人の氏名の publicity を含むと読むと、外した後は 2.5(d) の privacy・publicity の約束が名の publicity の請求に及ばない読みになる —— 外す前は *other than* がそれを止めていた（推し (b) の理由 (1) の測りの側の支え）。
+
+**外向きの冊への当て（ドシエ・2026-12-04）**: ADOPTING の利用規約の段に 1.5 の 5.4(a) を、個人の段に反例 (2) の場面を足すのはドシエの PR（1.5 の記述として今すぐ要る）。
+**測定（機械層）**: —（待ち）
+**採否（合議）**: —（待ち）
+
+## 8. T186 —— 5.1 の約束に、虚偽の表示をしない消極の義務の例外が無い（errata E87・束 2・1.5 の T138 を新しい前例で当て直す・2026-12-04・本文 28）
+
+**文（凍結した 1.5 と 1.6 草案で同じ）**: 5.1 *"The Dedicator covenants that it will not, by contract, terms of service, acceptable-use policy, access condition, registration requirement, or any other collateral means, impose, in respect of the Work, or of any Result by reason of its being a Result, an obligation that this Dedication does not itself impose."*。5.4(b) は *"a claim for a false statement or representation (Section 6.3)"* を 2.5(d) と 5.1 の外に置くが、外に置くのは**請求**で、利用規約で課す**義務**ではない。
+
+**欠陥（E87・Low）**: プロジェクトの利用規約によくある 1 行（「私たちがあなたの版を書いた・推したと言わないこと」）は、この Dedication が課さない義務なので、それを課すと 5.1 の約束を破る。標準の規約を写した採用者が知らずに約束を破る。
+
+**これまで（1.5 の T138・2026-11-23）**: 例外を足す案を試して採らなかった。理由は線を 1 本引くため —— 法が既に与える虚偽の表示の請求は Dedicator に残す（5.4(b)・6.3）、契約で新しい義務を作ることは 5.1 が止める。逆側は errata の E87 の行に在る（契約の義務は、虚偽の表示の法だけでは得られない救済〔契約違反の損害〕を足す・5.1 の例外は 1 つ足すごとに、利用規約が裏口から条件を足すのを止める唯一の条を狭める）。
+
+**前例の列（採掘・2026-12-04）**: 「採用者が標準の規約を写して約束を破った・破ると言われた」場面は 0（決める側の差出人に絞り、license-review / license-discuss の 2000〜2026 で terms of service / terms of use / EULA / click-through を当てた）。近いもの 2 つ —— (1) license-discuss 2007-12 の "EULA and Modifed BSD": Modified BSD で出す提出者が承認済みのライセンスに EULA を添える実例（Firefox の MPL と EULA）を挙げて尋ね、Nelson 氏 2007-12-10 は、受け手に要るのは再配布の許諾で、EULA が要るのは保証の否認の契約くらいだと答えた —— 採用者が規約を添える型は 2007 年にも在った（(b) の逆側）。(2) Chestek 氏 2024-09-10（"Adapting the license-review process to AI"）—— terms of use は使用に課す法的な合意だと述べた。5.1 が利用規約を付随の手段として名指す設計の支えで、逆側として「推薦を装わない」も使用に課す合意に数えられうる。写しは要れば採掘が rounds/ に置く。
+
+**新しい材料（採掘 §1.529）**: Smith 氏 2025-04-30（WordNet の審査）*"this sort of limitation is pretty common"*。承認済みの W3C の *"may NOT be used in advertising or publicity"* と BSD-3 の第 3 条（名を推薦に使わない）—— 名を推薦に使わせない限りは、承認済みのライセンスでは**条件**として普通に在る。
+
+**形**:
+- (a) 5.4(b) を *"a claim for, or an obligation not to make, a false statement or representation (Section 6.3)"* へ（+5 語）—— 消極の義務だけを外に出す（改変した版に印を付ける義務のような積極の義務は入らない —— 10.2 で You は印を付けなくてよい）。
+- (b) 変えない（T138 の線を保つ）—— 採用者の落とし穴は外向きの冊（ADOPTING の利用規約の段）が先に知らせる。
+
+**本文の推し（合議にかける）**: **(b)**、ただし (a) を並べる。理由: (1) §1.529 の前例は、承認済みのライセンスが推薦の禁止を**ライセンスの条件**として持つことを示す —— ACD は条件を課さない設計（4.1）で、その線の上では「法の請求は残し、契約の義務は作らない」が筋が通る。前例は (a) の妥当さ（OSI が嫌わない）を支えるが、ACD の線を替える理由にはならない。(2) 採用者の落とし穴は本文の外（手引き）で塞げる。
+**推しが (a) に替わる条件**: 反例か前例が、採用者が標準の規約を写して 5.1 を破った・破ると言われた場面を示すとき —— 手引きで塞げない規模の害なら本文で塞ぐ。
+**逆側（同じ重さで）**: (a) (b) のままでは、知らずに約束を破る採用者が残る（E87 の害）—— 手引きを読まない採用者には届かない。(b) (a) の語は「消極の義務」に限るが、「推薦を装わない義務」と「名を使わない義務」の境が利用規約の書き方で揺れ、名を使わない義務（6.2 の nominative reference を止めるもの）まで入ると読まれうる —— (a) を採るなら逐条に「6.3 の述べる虚偽に限る」を書く。(c) +5 語（B3）。
+
+**反例（ドシエ・2026-12-04）**: (1) T179 の反例 (1) —— 1.5 では E87 の害の範囲が個人について 1.4 より広い（5.4(a) が人格に基づく名の権利を例外から外したので、個人の「推薦を装うな」の 1 行は 5.1 を破る）。**上の「(a) に替わる条件」（採用者が規約を写して 5.1 を破る場面）は、1.5 の個人の採用者について 1.4 より起きやすくなった。** (2) 支える材料 —— このリポジトリの LICENSE が安全な書き方の実例: *"Saying falsely that … endorsed, approved, or authored something is not permitted by this dedication — not as a restriction placed on you, but because no licence can make a false statement true (ACD-1.5 §6.3)"* —— 義務を課さずに虚偽の表示の法を残す形。
+
+**反例を受けた本文の見直し（2026-12-04）**: 推しを **(a)** に替える。理由: 反例 (1) は (a) に替わる条件そのもの（1.5 で個人の採用者が規約を写して約束を破る道が広がった）で、T179 の推し (b) を保つなら、その害は本文で塞ぐ方が手引きより確か。(a) は消極の義務だけを外に出し、T138 の線（契約で新しい義務を作らない）は「虚偽の表示をしない」の 1 つだけを例外にする形で残る。逆側（errata の E87 の行の逆側）: 契約の義務は虚偽の表示の法だけでは得られない救済を足す・5.1 の例外が 1 つ増える。**T179 と同じ議題に並べる。**
+
+**測定（機械層・2026-12-04）**: (a) +6 語（道具の数え・§5.4 の 105 → 111）。*an obligation* は草案に 3 か所（5.1 *"an obligation that this Dedication does not itself impose"* ほか）—— 5.4 の柱書は「2.5(d) と 5.1 が及ばない」なので、(a) は 5.1 の「課さない義務」から「虚偽を言わない義務」を外す形で、同じ *obligation* の語で 5.1 と往復する。代名詞は既存の 1 つ（(d) の *it*）だけ。
+
+**外向きの冊への当て（ドシエ・2026-12-04）**: ADOPTING の利用規約の段に、LICENSE の雛形（義務を課さずに虚偽の表示の法を残す書き方）を置くのはドシエの PR —— (b) を採っても (a) を採っても要る。
+**測定（機械層）**: —（待ち）
+**採否（合議）**: —（待ち）
