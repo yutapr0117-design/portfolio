@@ -42,7 +42,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | *"There's a whole bunch of requirements to gain certification which are outside the OSD."* | Nelson 氏 2004-12-14 | 不利な面。承認の要件は OSD の外にもあるという、license approval committee の委員長の発言（`submission-osd.md` 冒頭の Nelson 氏 2009 と同じ線） |
 | *"From this perspective, I would vote for categorizing licenses into "Active" vs "Legacy". I would also support an additional annotation of "Reusable" to indicate licenses which people should consider for (b)."* | Ernest Prabhakar 氏 2004-12-14 | **有利な面。** 「自分のコードを出す人が選ぶ」再利用できるライセンスという分類。ACD は誰でも本文を変えずに適用できるように書いてある（§16.3）。これは提案された注記の用途に対応するが、ACD に注記が付いた記録ではない |
 
-**読み。** 2004 年の整理の議論は、使用を承認の維持の条件として論じたが、決定には至らなかった。後の 2005 年の増殖委員会につながる。
+**読み。** 2004 年の整理の議論は、使用を承認の維持の条件として論じたが、決定には至らなかった。使用状況による一覧の整理は後の増殖対策と主題が重なる。このスレッドには、提案を委員会へ付託した決議や、委員会の設置理由を示す記録はない。
 
 **逆側。** 使用の問いは 2020 年の理由書で「基準ではない」とされた（`review-readings.md` §1.201）が、2004 年の理事長の問いの形（何のためにあるのか）は、今も審査者の最初の問いとして来る（§1.222）。
 
