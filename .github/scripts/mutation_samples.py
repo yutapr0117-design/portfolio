@@ -612,6 +612,14 @@ _MUTATIONS_TAIL.append({
     "replace": "",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 条の参照の単位から項の印 (2.5(c)) を外す —— 「Sections 2.5(c) and 2.6」の 2 つ目の 2.6 を参照と数えず、試作の測りが"
+            "2.6 を参照する 6.3・7.2(c) を落とす (2026-12-04・T177 (b′) の測り)",
+    "file": ROOT / ".github" / "scripts" / "_lib_english_section_refs.py",
+    "find": "_REF_UNIT = r\"\\d+(?:\\.\\d+)?(?:\\([a-z]\\))?\"",
+    "replace": "_REF_UNIT = r\"\\d+(?:\\.\\d+)?\"",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
