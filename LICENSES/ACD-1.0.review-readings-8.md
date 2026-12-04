@@ -52,13 +52,13 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 | 発言 | 誰が（その時の役） | 向き |
 | :-- | :-- | :-- |
-| *"The clear answer to the second bullet is that no lawyer was involved in the drafting of this license. This was evident from the first two lines."* | Pamela Chestek 氏 2026-02-20（委員・元委員長・OSCL の審査・`license-review`。「second bullet」は審査の手順の「法的レビューを述べよ・法律家が起草したか」の項） | 不利（B1）。法律家の目の無さは本文の最初の 2 行で分かった、と書いた |
+| *"The clear answer to the second bullet is that no lawyer was involved in the drafting of this license. This was evident from the first two lines."* | Pamela Chestek 氏 2026-02-20（委員・元委員長・OSCL の審査・`license-review`。「second bullet」は審査の手順の「法的レビューを述べよ・法律家が起草したか」の項） | 不利（B1）。Chestek 氏は OSCL の冒頭 2 行から法律家が起草に関与しなかったと判断した。起草後に法律家がレビューしたかまで、この引用は述べていない |
 | *"The licensing party for the patent rights is the Author, the "original creator of the Software." The original creator may not be the one granting the license."* / *"The original creator may have assigned their copyright and patent rights to someone else who is granting the license. If so, the assignee is not granting the patent rights since it is the Author (who now doesn't have any) who grants the rights to them."* | Chestek 氏 2026-02-20（同じ通） | 有利（§1.4）。許諾者を「最初の作者」と固定すると、権利を譲り受けた人が許諾しても特許の許諾が立たない、という欠陥の型。ACD-1.4 の §1.4 は Dedicator を *"each person or entity applying this Dedication to the Work, to the extent that person or entity holds or may hold Covered Rights, Moral Rights, or patent claims in it"* と、適用する人がその時に持つ権利で定めるので、この型に当たらない |
 | *"The OSI has long disapproved licensees that don't, at least implicitly, grant a patent license and this one in some situations may not."* | Chestek 氏 2026-02-20（同じ通） | 有利（B10・§8）。特許の許諾（少なくとも黙示の）を欠くライセンスは長く退けられてきた、と元委員長が書いた —— CC0 の 4(a) の特許の否認が審査で重く見られた理由と同じ線で、ACD の §8 の明示の特許の許諾が答える側に在る |
 
-**ACD-1.4 への当て。** 3 文は ACD の作りの 2 つ（§1.4 の Dedicator の定義・§8 の明示の特許の許諾）を、否決された提出の欠陥の側から支え、同時に B1 の重さ（本文の最初の 2 行で法律家の目の無さが分かる）を足す。ACD の本文の最初の数行（題名・前文）が審査者にどう読まれるかは、この文からは分からない。
+**ACD-1.4 への当て。** 3 文は ACD の作りの 2 つ（§1.4 の Dedicator の定義・§8 の明示の特許の許諾）を、否決された提出の欠陥の側から支え、同時に B1 の重さ（本文の冒頭から法律家の起草関与を疑われうる）を足す。ACD の本文の最初の数行（題名・前文）が審査者にどう読まれるかは、この文からは分からない。
 
-**逆側。** (1) この通は 1 人の委員による過去の審査の要約である。ただし、OSD の本文に特許の語がないことから、特許の扱いを審査基準の外とは読めない。OSI の公表した [Common reasons for rejection](https://opensource.org/licenses/common-reasons-for-rejection-of-licenses) の第 1 項は、特許を許諾しないという明示を OSD 6・7・8 の問題とし、特許に触れない文は許諾の表現から黙示の許諾を読める場合に認められうる、と区別する（2026-12-01 確認）。全てのライセンスに明示の特許条項を要求する文ではないが、個人の見解だけでもない。ACD の §8 はこの適合上の問いにも答える条であり、その射程の十分性と gap は別に評価する。(2) OSCL の否決の理由は理事会の表に書かれておらず、この通の指摘のどれが効いたかは分からない。(3) 「最初の 2 行で分かった」は OSCL の本文についてで、ACD について述べた文ではない —— だが B1 の「法律家の目の無さは本文から読まれる」という型の材料ではある。
+**逆側。** (1) この通は 1 人の委員による過去の審査の要約である。ただし、OSD の本文に特許の語がないことから、特許の扱いを審査基準の外とは読めない。OSI の公表した [Common reasons for rejection](https://opensource.org/licenses/common-reasons-for-rejection-of-licenses) の第 1 項は、特許を許諾しないという明示を OSD 6・7・8 の問題とし、特許に触れない文は許諾の表現から黙示の許諾を読める場合に認められうる、と区別する（2026-12-01 確認）。全てのライセンスに明示の特許条項を要求する文ではないが、個人の見解だけでもない。ACD の §8 はこの適合上の問いにも答える条であり、その射程の十分性と gap は別に評価する。(2) OSCL の否決の理由は理事会の表に書かれておらず、この通の指摘のどれが効いたかは分からない。(3) 「最初の 2 行で分かった」は OSCL の本文についてで、ACD について述べた文ではない —— だが B1 の「起草への法律家の関与を本文から問われる」という型の材料ではある。
 
 **この節が establish しないこと。** 明示の特許条項が全てのライセンスに必須であること。§8 の存在だけで ACD の特許許諾の射程や OSD 適合が十分であること。ACD の本文から法律家の目の無さが読まれること、または読まれないこと。
 
