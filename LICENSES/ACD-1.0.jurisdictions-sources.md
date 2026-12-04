@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-sources.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-03
+last-updated: 2026-12-04
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域ごとの読み・この文書の元) / LICENSES/ACD-1.0.against.md (#170 外から届いた法源)
 ---
 
@@ -352,6 +352,10 @@ Work（データセット、文書）である。ドイツの UrhG 42 条（`rou
 **ACD への当てはめの限り**: 31a 条 1 項 の無償 jedermann 例外は、ACD の §4 系の授与（将来の態様を含む文言）がドイツで書面形式を免れる足場になる一方、取消権そのものは残る。取消の窓は著作者の生存中に限られる（死亡で消滅）ことは ACD の perpetual な設計に有利だが、生存中は態様ごとの取消が可能で、§2.2 の irrevocable 表示はこの範囲では届かない。不特定多数への公表配布で、個々の利用者が「相手方」として通知を発送する仕組みがどう働くか（住所が知られていない Dedicator について3か月の時計が始まるかを含む）は、条文の文だけでは決まらず、学説・判例の裏付けは Muse も我々も確かめていない。確定した法として書かない。
 
 ---
+
+### 9d. 南アフリカの実演家保護法 8 条について、民間の統合本文の表示を制定本文と改正法で照合した（2026-12-04）
+
+南アフリカの実演家保護法（Performers' Protection Act 11 of 1967）8 条について、民間の統合本文（Acts Online）の表示と一次資料の系譜が食い違うことを、別の AI（Muse）が 2026-12-04 に WIPO Lex 収録の制定本文（ZA005・https://www.wipo.int/wipolex/en/text/130436 ）と 1997 年改正法（Intellectual Property Laws Amendment Act 38 of 1997・WIPO Lex 収録本文 https://www.wipo.int/wipolex/fr/text/474795 ）の 22 条を直接読んで照合した。制定時の 8 条は、(1) 視聴覚固定への同意で 5 条 (1) が止む、(2) 例外の列挙（(a) 私的学習・私的使用、(b) 批評・レビュー・時事報道——ただし *"not more than short excerpts"* の使用に限り、*"whenever possible"* 実演家名または主たる実演家名を表示する、(c) *"teaching or scientific research"*（非営利の限定は無い）、(d) 法的手続、(e) 免許ディーラーが自店で特定の顧客に対して行う録音・増幅等の機器の実演）、(3) 放送公社（Corporation）の自己施設による固定、(4) *"The general exceptions from copyright protection of literary and artistic works provided by sections 7 and 10 of the Copyright Act, 1965, shall apply mutatis mutandis in respect of performances"*（1965 年著作権法 7 条・10 条の一般例外の実演への準用）である。1997 年改正法 22 条は、(a) で (1) を削除し、(b) で (3)(a) を放送事業者一般への文に置き換え、(c) で (4) を削除した。したがって、民間の統合本文に表示される、映画・レコード・放送の製作過程での利用の例外や、宗教儀式・真正な教育目的の例外に当たる項は、制定本文・1997 年改正のいずれにも由来を確認できず、教育・科学研究への非営利限定も制定本文 (2)(c) には無い。**結論の限り**: 南アフリカの実演の例外については民間の統合本文を根拠に使わず、制定本文と改正法の系譜で書くこと。旧 (4) の準用は 1997 年に削除済みなので、著作権側の一般例外が実演に準用されることを現行法として書かない。現行 8 条の正確な統合文言（特に (2)(b) の表示条件と (2)(c) の限定の有無）は公式の統合本文で未確認であり、民間の表示の混入元も特定できていない。
 
 **Lost?** [`QUESTION-INDEX.md`](QUESTION-INDEX.md) indexes every worked entry in this directory by
 the question it answers. [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) is the jurisdiction-by-jurisdiction reading this file was split from.
