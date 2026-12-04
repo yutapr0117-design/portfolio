@@ -198,12 +198,19 @@ def main() -> int:
             current[name] = f"取得失敗 {type(e).__name__}"
             failed.append(name)
         time.sleep(2 if "lists." in url else 8)
-    print("取得", now.strftime("%Y-%m-%d %H:%M JST"), "保存先", day)
-    for name, value in current.items():
-        print(f"  {name}: {value}")
     good = {n: v for n, v in current.items() if n in fetched}
     changed = {n: (base.get(n), v) for n, v in good.items() if n in base and base[n] != v}
     new = [n for n in good if n not in base]
+    # CoC の頁が変わった日は先頭に名指しで出す (2026-12-04・採掘とドシエの提案): Nick Vidal 氏 (OSI Moderators) が 2026-09-09 に
+    #   CoC を「AI の使い方を反映するよう改める」と予告し (rounds/2026-09-09-*-osi-moderators-observed.txt)、オーナーは改定を取り込んだ
+    #   1.6 / 1.7 を本申請に出すと言った。変化の JSON の中に紛れると改定の日を落とす
+    coc = {n: changed[n] for n in ("oso_code-of-conduct.html", "oso_codeofconduct.html") if n in changed}
+    if coc:
+        print("⚠⚠ CoC (OSI の Code of Conduct) の頁が変わった —— 2026-09-09 に予告された改定 (AI の使い方) の候補。採掘とドシエへ"
+              " (写しを rounds/ に置き、1.6 / 1.7 の取り込みと B14 の読みを当て直す):", json.dumps(coc, ensure_ascii=False))
+    print("取得", now.strftime("%Y-%m-%d %H:%M JST"), "保存先", day)
+    for name, value in current.items():
+        print(f"  {name}: {value}")
     print("取得できた対象の変化:", json.dumps(changed, ensure_ascii=False) if changed else "なし", "/ 新しい対象:", new or "なし")
     if failed:
         print("⚠ 取れなかったものがある。取れなかったことは世界についての証拠ではない:", failed)
@@ -280,6 +287,20 @@ def summary_selftest_errors():
                 bad.append(f"main baseline: {index}")
             if index and '変化: {"oso_faq.html":' not in output.getvalue():
                 bad.append("main did not report unchanged-date body edit")
+            if "⚠⚠ CoC" in output.getvalue():
+                bad.append("main reported a CoC change for the FAQ page")
+        # CoC の頁が変わった日は、出力の先頭の行が名指しで知らせる (2026-12-04)
+        name = "oso_codeofconduct.html"
+        for index, content in enumerate((page, page.replace("may use", "may not use"))):
+            output = io.StringIO()
+            with patch.object(sys, "argv", [__file__, directory]), \
+                 patch(__name__ + ".targets", return_value=[(name, "https://example.test/codeofconduct")]), \
+                 patch.object(urllib.request, "urlopen", return_value=io.BytesIO(content.encode())), \
+                 patch.object(time, "sleep"), contextlib.redirect_stdout(output):
+                main()
+            first = output.getvalue().splitlines()[0] if output.getvalue() else ""
+            if bool(index) != first.startswith("⚠⚠ CoC"):
+                bad.append(f"CoC banner (run {index}): {first[:60]!r}")
     return bad
 
 
