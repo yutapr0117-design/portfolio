@@ -302,6 +302,13 @@ def run(ctx):
              f"{_stale470b}。草案の文に揃えるか、旧版の文なら段落のその引用より前で版を名乗れ"),
             blocking=False,
         )
+        # 作業版の読みの冊が 0 冊のとき黙らない (2026-12-04・本文の案・安全網の規律 (3)): 草案が直前の凍結版と同文なら理由つきの OK、
+        #   試作が入ったのに冊が無ければ RED (上の枝が冊を読まずに空で通るため)。本体と逆側は _lib_draft_books.py
+        from _lib_draft_books import draft_books_state, selftest_errors as _books_self470
+        _ok470e, _msg470e = draft_books_state(ROOT / "LICENSES")
+        _bst470e = _books_self470()
+        check(_ok470e and not _bst470e, f"Check 470 (作業版の読みの冊): {_msg470e}",
+              f"Check 470 (作業版の読みの冊): {_msg470e} / 自己検査: {_bst470e}", blocking=True)
         _selfquote_470b(ROOT, check)
         _target_version_470c(ROOT, check)
         from _lib_quotation_faces import declared_faces_470d  # 本体は _lib_quotation_faces (2026-11-30 に移した)
