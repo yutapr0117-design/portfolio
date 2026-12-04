@@ -7,10 +7,9 @@ canonical-ref: LICENSES/ACD-1.5.txt (the latest fixed text, applied to this repo
 
 # Questions for counsel
 
-**ACD has had no legal review.** The review record asks for one again and again, and one
-reviewer joined it in a single sentence to the other thing ACD lacks (register B1: *"submitted
+**ACD has had no legal review.** No lawyer has drafted or read any version, and none has been engaged. The process does not require one: it asked for an analysis by a licensed practitioner until December 2007 and since then asks a submitter to describe any legal review (`review-rules.md` §1.141), and the chair wrote *"we do not require review by a lawyer, only recommend it."* (Pamela Chestek, 2024-12-18). What we have done instead is narrower than a review: since 2026-12-04 the next draft's self-contradictions, words with two senses, cross-references, provisions a jurisdiction may not give effect to, and open errata are kept in a ledger, [`ACD-1.6-LEGAL-HOLES.md`](ACD-1.6-LEGAL-HOLES.md) (in Japanese), where a row closes only if every reading gives one effect or a primary legal source in `rounds/` confirms it; by its own count on 2026-12-04 (Check 504) it has 56 rows, one of them closed. The review record still asks for a review, and one reviewer joined it in a single sentence to the other thing ACD lacks (register B1: *"submitted
 licenses should have either received legal review or at least non-negligible use. This license
-has neither"*). Nothing in this repository can supply it. This page exists to make one review cheap: it lists, in order of
+has neither"*). The other side, in the deciders' words: members still recommend a review before submission (*"Maybe some legal review from a FOSS licensing expert would be beneficial at some point, before submission. We only accept licenses that are ready to be used in a legally sound way."*, Carlo Piana, 2026-11-30), and the chair called one licence *"a good example of why it is highly unlikely that a license not written by a lawyer can be approved"* (Pamela Chestek, 2026-01-24; register B1). The ledger is not a lawyer's reading and does not claim to replace one. This page exists to make one review cheap: it lists, in order of
 consequence, the questions on which a lawyer's reading would most change the text — for each,
 the clause, what it is meant to do, our own reading, and why we doubt that reading.
 
