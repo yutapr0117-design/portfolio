@@ -33,11 +33,15 @@ ROOT = Path(__file__).resolve().parents[2]
 
 FIRST_READ = ("REVIEWERS*.md", "ACD-1.0.submission*.md", "FAQ*.md", "QUESTION-INDEX.md", "SUBMISSION-MATERIALS*.md", "ADOPTING.md")
 _SKIP = re.compile(r"氏|wrote|said|proposed|\bdraft\b|草案|\bT\d+\b|試作|旧|前の版|earlier|as adopted")
-_OTHER = re.compile(r"\b(?:GPL|LGPL|AGPL|MPL|Apache|CERN|CC0|CC BY|BSD|UPL|Blue Oak|OSL|AFL|EPL|EUPL|MIT|Unlicense|WTFPL|BOLA|OpenMDW|"
+# 他のライセンスの SPDX 風の識別子 (CAL-1.0・MPL-2.0・OSL-3.0 など・ACD- を除く) も他の文書の名と読む (採掘: submission-reference:437・:445)
+_OTHER = re.compile(r"\b(?!ACD-)[A-Z][A-Za-z0-9+]*(?:-[A-Za-z]+)*-\d+(?:\.\d+)?\b|\b(?:GPL|LGPL|AGPL|MPL|Apache|CERN|CC0|CC BY|BSD|UPL|Blue Oak|OSL|AFL|EPL|EUPL|MIT|Unlicense|WTFPL|BOLA|OpenMDW|"
                     r"Llama|U\.S\.C|UrhG|CDPA|Ley|著作権法|法\s*\d+\s*条)\b")
 # § の直前の版の名乗り (2026-12-04・採掘の B10 の 3 か所): 「1.1〜1.3 の §8.4」「1.0〜1.3 では §」「1.3 の §」「ACD-1.4 §」の形は、文の
 #   版より優先してその組の版 (範囲なら範囲の全部) を決める
 _NEAR = re.compile(r"(?:ACD-)?(\d+\.\d+)(?:\s*(?:〜|~|–|-|to|through)\s*(?:ACD-)?(\d+\.\d+))?\s*(?:の|では|は)?\s*$")
+# 「§1.2 in 1.0」「(§1.2 in 1.0)」の形: § の直後の in 1.M がその § の版 (採掘: submission-osd:241 の「ACD-1.4 §1.3 (§1.2 in 1.0): …」を、
+#   括弧の中の §1.2 を 1.4 で読んで結び違いと出した —— 正しく結んでいた)
+_IN = re.compile(r"^\s*in\s+(?:ACD-)?(\d+\.\d+)\b")
 _GAP = re.compile(r"(\d+\.\d+)\s*(?:〜|~|–|to|through)\s*(\d+\.\d+)\s*(?:で|では|に)")
 _PAIR = re.compile(r"§\s?(\d+\.\d+)(?:\([a-z]\))?[^*§]{0,25}?\*\"([^\"]{15,})\"\*")
 
@@ -77,7 +81,19 @@ def classify(text: str, name: str, vc: dict[str, dict[str, str]]) -> list[tuple[
                 continue
             sec = m.group(1)
             # 組の版: § の直前の名乗り → § と引用の間の範囲 (「§8.4 は 1.1〜1.3 で」) → 組より前の文の中の最後の版の名 → 冊の宣言
+            inv = _IN.search(sent[m.start(1) + len(sec):m.start(1) + len(sec) + 15])
             near = _NEAR.search(sent[max(0, m.start() - 20):m.start()]) or _GAP.search(sent[m.start():m.start() + 40])
+            if inv:
+                v_in = inv.group(1)
+                # 「ACD-1.4 §1.3 (§1.2 in 1.0): *"…"*」—— 括弧の中は別の版の番号の添え書き。引用は括弧の前の § (版は文の版) か、in の版の § に在れば結んでいる
+                alt = re.search(r"§\s?(\d+\.\d+)(?:\([a-z]\))?\s*\($", sent[max(0, m.start() - 25):m.start()])
+                before_v = re.findall(r"\bACD-(\d+\.\d+)\b(?![.\w-]*\.(?:txt|md))", sent[:m.start()])
+                ok_in = v_in in vc and all(f in (vc[v_in].get(sec) or "") for f in frags)
+                ok_alt = bool(alt and before_v and before_v[-1] in vc and all(f in (vc[before_v[-1]].get(alt.group(1)) or "") for f in frags))
+                if ok_in or ok_alt:
+                    out.append(("結んでいる", f"{name}:{text.count(chr(10), 0, start + m.start()) + 1}", v_in if ok_in else before_v[-1],
+                                sec if ok_in else alt.group(1), m.group(2)[:70]))
+                    continue
             before = re.findall(r"\bACD-(\d+\.\d+)\b(?![.\w-]*\.(?:txt|md))", sent[:m.start()])
             v = before[-1] if before else (decl.group(1) if decl else v)
             if near:
@@ -150,6 +166,12 @@ def selftest_errors() -> list[str]:
         errors.append("§ と引用の間の範囲 (§N は 1.x〜1.y で) を組の版にしない")
     if [k for k, *_ in classify('ACD-1.4 の前は違った。それは 1.0 の答えで —— その §8.5 は *"the old wording of eight point five"* と書く。ACD-1.4 は別。', "x.md", vc)] != ["結んでいる"]:
         errors.append("ACD- の無い版の名 (1.0 の答え —— その §N) を組の版にしない")
+    if [k for k, *_ in classify('ACD-1.4 §8.1 (§8.5 in 1.0): *"subject matter contained in the Work"* says so.', "x.md", vc)] != ["結んでいる"]:
+        errors.append("「§X (§N in 1.M): 引用」の形で、引用が括弧の前の § に在るのに結び違いと読んだ")
+    if [k for k, *_ in classify('ACD-1.4 §8.1 (§8.5 in 1.0): *"the old wording of eight point five"* says so.', "x.md", vc)] != ["結んでいる"]:
+        errors.append("「§N in 1.M」の形の § を組の文の版で読んだ")
+    if [k.split(" ")[0] for k, *_ in classify('ACD-1.4 と比べ、CAL-1.0 §8.1 opens *"conditioned on compliance with section four"* here.', "x.md", vc)] != ["他の文書"]:
+        errors.append("他のライセンスの SPDX 風の識別子 (CAL-1.0) を他の文書と読まない")
     if classify('ACD-1.4 §1.133 は *"subject matter contained in the Work"* と書く。', "x.md", vc):
         errors.append("どの版にも無い番号 (ドシエの節) を条と読んだ")
     if [k for k, *_ in classify('ACD-1.4 §8.1 は *"\'Work\' as made available"* と書く。', "x.md", {"1.4": {"8.1": _norm('the "Work" as made available')}})] != ["結んでいる"]:
@@ -160,7 +182,7 @@ def selftest_errors() -> list[str]:
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         errors = selftest_errors()
-        print(f"quote-clause binding self-test: {12 - len(errors)} passed / 12" + (f" — {errors}" if errors else ""))
+        print(f"quote-clause binding self-test: {15 - len(errors)} passed / 15" + (f" — {errors}" if errors else ""))
         return 1 if errors else 0
     if argv not in ([], ["--all"]):
         print(__doc__)
