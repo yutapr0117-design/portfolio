@@ -66,6 +66,9 @@ def version_clauses(licenses: Path) -> dict[str, dict[str, str]]:
 def classify(text: str, name: str, vc: dict[str, dict[str, str]]) -> list[tuple[str, str, str, str, str]]:
     """[(仕分け, 冊:行, 版, §, 引用の頭)]。結んでいる組は「結んでいる」。"""
     decl = re.search(r"^clause-numbers:\s*(?:ACD-)?(\d+\.\d+)", text[:2000], re.M)
+    # 引用ブロックの行頭の「> 」を外す (行は保つ)。行をまたぐ引用の 2 行目の「>」が引用の語の間に入り、照合を外した
+    #   (2026-12-04・採掘: comparison.md:559-561 の 1.4 §8.4 の引用)
+    text = re.sub(r"(?m)^[ \t]*>[ \t]?", "", text)
     out = []
     pos = 0
     for sent in re.split(r"(?<=。)|(?<=[.!?])\s+(?=[A-Z*(\[])|\n\s*\n|\s\|\s", text):
@@ -198,6 +201,8 @@ def selftest_errors() -> list[str]:
         errors.append("引用の後の (§N.M) の出所を読まない")
     if [k for k, *_ in classify('ACD-1.4 の §12.2 は、§12.1 が効くかに関わらず（*"whether or not Section 12.1 has effect there"*）。', "x.md", vc)] != ["結んでいる"]:
         errors.append("同じ文の別の § に在る引用を結び違いと読む")
+    if [k for k, *_ in classify('> ACD-1.4 §8.1 reaches *"subject matter contained\n> in the Work"* here.', "x.md", vc)] != ["結んでいる"]:
+        errors.append("引用ブロックの中で行をまたぐ引用を外す")
     if classify('ACD-1.4 §1.133 は *"subject matter contained in the Work"* と書く。', "x.md", vc):
         errors.append("どの版にも無い番号 (ドシエの節) を条と読んだ")
     if [k for k, *_ in classify('ACD-1.4 §8.1 は *"\'Work\' as made available"* と書く。', "x.md", {"1.4": {"8.1": _norm('the "Work" as made available')}})] != ["結んでいる"]:
@@ -208,7 +213,7 @@ def selftest_errors() -> list[str]:
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         errors = selftest_errors()
-        print(f"quote-clause binding self-test: {17 - len(errors)} passed / 17" + (f" — {errors}" if errors else ""))
+        print(f"quote-clause binding self-test: {18 - len(errors)} passed / 18" + (f" — {errors}" if errors else ""))
         return 1 if errors else 0
     if argv not in ([], ["--all"]):
         print(__doc__)
