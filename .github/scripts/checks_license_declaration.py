@@ -790,3 +790,9 @@ def run(ctx):
            "前の版の番号が残る —— 適用する版の逐条の「前の版の条」の列で対応を引いて直す (2026-12-04 に 62 か所)"), blocking=True)
     check(not _outbad508, f"Check 508 (外向き): 外向きの {_nout508} 冊の「ACD-x.y §N」(版の名の直後) が、その版の本文に在る条を指す",
           f"Check 508 (ADVISORY): 外向きの冊が版の本文に無い条を「ACD-x.y §N」で引く: {_outbad508[:8]}。版か条番号を直す", blocking=False)
+    # 冊の宣言の版と本文の番号のずれ (議題 84・2026-12-04: 確定の道具が QFC の宣言だけを置換した形。外向きの照らしは版の名の直後しか見ない)
+    from _lib_applied_clause_refs import declaration_fit as _fit508, declaration_fit_selftest as _fitst508
+    from measure_quote_drift import FACES as _faces508
+    _dfit508 = _fit508(ROOT / "LICENSES", _faces508) + _fitst508()
+    check(not _dfit508, f"Check 508 (冊の宣言・ADVISORY): 条番号の版を宣言する外向きの冊は、宣言の版で本文の § が最もよく合う (自己検査 1)",
+          f"Check 508 (冊の宣言・ADVISORY): 宣言の版と本文の § の番号がずれている: {_dfit508[:4]}。宣言か本文の番号を直す", blocking=False)

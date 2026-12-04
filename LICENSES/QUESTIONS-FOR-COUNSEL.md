@@ -2,7 +2,7 @@
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
 last-updated: 2026-12-04
-canonical-ref: LICENSES/ACD-1.5.txt (the latest fixed text, applied to this repository) / LICENSES/ACD-1.6-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
+canonical-ref: LICENSES/ACD-1.4.txt (the version to be submitted; clause numbers here are its) / LICENSES/ACD-1.5.txt (the latest fixed text, applied to this repository) / LICENSES/ACD-1.6-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
 ---
 
 # Questions for counsel
@@ -18,7 +18,7 @@ the clause, what it is meant to do, our own reading, and why we doubt that readi
 Open Source Definition conformance, which is OSI's question rather than a lawyer's. It is not a
 summary of the dossier. Any one question can be answered without reading the others.
 
-**Which text.** Clause numbers are those of **ACD-1.5** (`ACD-1.5.txt`, fixed on 2026-12-04, 52 clauses), which is the version this repository applies. ACD-1.2, ACD-1.3 and ACD-1.4 use the same numbers. **ACD-1.0, the version posted to license-discuss, numbers some clauses
+**Which text.** Clause numbers are those of **ACD-1.4** (`ACD-1.4.txt`, fixed on 2026-11-23, 80 clauses), the version to be submitted, and the questions quote its words. ACD-1.2 and ACD-1.3 use the same numbers. **ACD-1.5** (`ACD-1.5.txt`, fixed on 2026-12-04, 52 clauses), which this repository applies, and the 1.6 draft renumber every clause and reword many: `CLAUSE-MAP-1.4-1.5.tsv` gives the ACD-1.5 place of each ACD-1.4 clause (a place, not a promise of the same effect). (Corrected on 2026-12-04: when ACD-1.5 was fixed, the substitution of version names had turned this sentence into a claim that ACD-1.2 to ACD-1.4 share ACD-1.5's numbers, which they do not.) **ACD-1.0, the version posted to license-discuss, numbers some clauses
 differently** (the definitions were reordered and Section 15 shifted); use the 1.0 → 1.4 concordance in [the frozen target’s changelist](ACD-1.4-CHANGELIST.md) when reporting an issue against 1.4.
 
 **Who wrote this page.** An AI model (Claude), working in this repository under the steward's

@@ -98,12 +98,6 @@ def bump_applied(text: str, old: str, new: str, old_date: str, date: str, path: 
     return re.sub(rf"({re.escape(new)}\.[a-z.]+</loc>\n\s*<lastmod>){re.escape(old_date)}", rf"\g<1>{date}", out)
 
 
-def _and_list(names: list[str]) -> str:
-    """["ACD-1.2", "ACD-1.3", "ACD-1.4"] → "ACD-1.2, ACD-1.3 and ACD-1.4" (重複は最初の 1 つだけ残す)。"""
-    names = list(dict.fromkeys(names))
-    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
-
-
 def move_workplace(line: str, v: str, nxt: str, date: str) -> str:
     """「いまの作業場」の行を次版の草案へ向ける。日付つきの追記・訂正の中の名前は書き換えず、その後に追記を足す。
 
@@ -451,21 +445,10 @@ def finish(v: str, prev: str, nxt: str, date: str, clauses: int) -> None:
     asof = L / "AS-OF.md"
     asof.write_text(re.sub(r"(?m)^(\| Text frozen \| \*\*)\d{4}-\d{2}-\d{2}(\*\* \| Yes; )[a-z-]+( files pinned.*?→ )\d+(× OK)",
                            rf"\g<1>{date}\g<2>{word}\g<3>{pins}\g<4>", asof.read_text(encoding="utf-8")), encoding="utf-8")
-    # 質問票は基準の版を述べる文と語だけを動かす。問いの順は `ACD-1.4-CHANGELIST.md` の切り替えの表が決める。
+    # 質問票の条番号の基準は提出対象 (議題 84・2026-12-04): 確定では宣言を動かさない (1.5 の確定で宣言だけが適用の版へ置換され、問いの
+    #   本文の 455 か所が 1.4 の番号のまま残った)。宣言は提出対象を切り替える日に直す (--report が行を出す)。草案の名だけを版へ替える
     counsel = L / "QUESTIONS-FOR-COUNSEL.md"
-    text = re.sub(r"(?m)^(canonical-ref: LICENSES/)ACD-\d+\.\d+\.txt", rf"\g<1>ACD-{v}.txt", counsel.read_text(encoding="utf-8"), count=1)
-    text = re.sub(r"Clause numbers are those of \*\*ACD-[\d.]+\*\* \(`ACD-[\d.]+\.txt`, fixed on \d{4}-\d{2}-\d{2},\s+\d+ clauses\),"
-                  r"(\s+which is the version this repository applies\.)\s+(ACD-[\d.]+) and the successor draft\s+ACD-[\d.]+ use the same numbers;"
-                  r" the draft differs only by the changes its header lists\.",
-                  lambda m: f"Clause numbers are those of **ACD-{v}** (`ACD-{v}.txt`, fixed on {date}, {clauses} clauses),{m.group(1)} "
-                            f"{m.group(2)} and ACD-{prev} use the same numbers.", text)
-    # 確定の後の形 (2026-11-23・1.4 の確定で上の式が書いた形): 「… which is the version this repository applies. ACD-1.2 and ACD-1.3
-    #   use the same numbers.」。上の式は草案を名乗る形しか読まないので、次の確定 (1.5) で基準の版が 1.4 のまま残り、予行で
-    #   472h が一覧の外の RED になった。確定の後の形も読み、前の版を「同じ番号」の列に足す
-    text = re.sub(r"Clause numbers are those of \*\*ACD-[\d.]+\*\* \(`ACD-[\d.]+\.txt`, fixed on \d{4}-\d{2}-\d{2},\s+\d+ clauses\),"
-                  r"(\s+which is the version this repository applies\.)\s+((?:ACD-[\d.]+,? )+)and (ACD-[\d.]+) use the same numbers\.",
-                  lambda m: f"Clause numbers are those of **ACD-{v}** (`ACD-{v}.txt`, fixed on {date}, {clauses} clauses),{m.group(1)} "
-                            + _and_list(re.findall(r"ACD-[\d.]+", m.group(2)) + [m.group(3), f"ACD-{prev}"]) + " use the same numbers.", text)
+    text = counsel.read_text(encoding="utf-8")
     counsel.write_text(text.replace(f"the {v} draft", f"ACD-{v}").replace(f"The {v} draft", f"ACD-{v}"), encoding="utf-8")
     # 「いまの作業場」の行は Check 468k / 468t が場所を名指す。同じ規則を 2 か所に書かない。
     report = consistency_report()
@@ -543,6 +526,10 @@ def report(version: str) -> int:
     print("  " + "  ".join(f"§{n} ({r})" for n, r in sorted(rkinds.items(), key=lambda x: [int(p) for p in x[0].split(".")])))
     for f, i, hit, line in rrows:
         print(f"  {f}:{i}  {' '.join('§' + n for n in hit)}  {_snippet(line, CITE.search(line).start())}")
+    qfc = [f"  QUESTIONS-FOR-COUNSEL.md:{i}  {ln[:150]}" for i, ln in enumerate((L / "QUESTIONS-FOR-COUNSEL.md").read_text(encoding="utf-8").split("\n"), 1)
+           if "Clause numbers are those of" in ln or ln.startswith("canonical-ref:")]
+    print(f"\n## 質問票の条番号の基準（議題 84: 確定では動かさず、提出対象を切り替える日に ACD-{version} へ・472h が照らす）")
+    print("\n".join(qfc))
     print(f"\n## submission.md の §A が ACD-{base} を述べる行（送る本文は Check 472o が見る。履歴の文は残す）")
     head = (L / "ACD-1.0.submission.md").read_text(encoding="utf-8").split("\n## B. ")[0].split("\n")
     for i, line in enumerate(head, 1):

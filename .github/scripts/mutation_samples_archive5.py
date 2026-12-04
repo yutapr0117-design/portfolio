@@ -643,9 +643,9 @@ MUTATIONS_ARCHIVE5 = [
     "check": CHECK,
 },
     {
-    "name": "Check 472h: 質問票の基準の版が適用する版でない",
+    "name": "Check 472h: 質問票の基準の版が提出対象でない (議題 84・2026-12-04 から基準は適用の版でなく提出対象)",
     "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL.md",
-    "find": f"Clause numbers are those of **{APPLIED_ID}**",
+    "find": f"Clause numbers are those of **{SUBMISSION_TARGET}**",
     "replace": "Clause numbers are those of **ACD-1.1**",
     "check": CHECK,
 },
