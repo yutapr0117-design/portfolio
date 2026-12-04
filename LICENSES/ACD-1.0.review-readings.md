@@ -418,7 +418,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"My guess is that most people subscribing to and reading this list have not attempted to read the license and have no particular opinion about it."* | Richard Fontana 氏（委員長）2017-01-09 | 両面。list の沈黙は支持でも反対でもなく、読まれていないことの印だ、という委員長自身の読み。ACD の `license-discuss` への投稿に返信が無いことを、支持と読ませない（`REVIEWERS.md` の Status の書き方）のと同じ向きである。同じ通で *"The 'Recommendations' here are just my own recommendations."* とも書いた |
+| *"My guess is that most people subscribing to and reading this list have not attempted to read the license and have no particular opinion about it."* | Richard Fontana 氏（委員長）2017-01-09 | 両面。委員長は、多くの購読者が当該ライセンスを読むことを試みず、意見を持っていないのだろうと推測した。返信数から既読者数や賛否の内訳は分からない。ACD の `license-discuss` への投稿に返信が無いことを、支持と読ませない（`REVIEWERS.md` の Status の書き方）のと同じ向きである。同じ通で *"The 'Recommendations' here are just my own recommendations."* とも書いた |
 | *"At the last OSI board meeting, the OSI decided not to hold a vote on NOSA 2.0, and instead requested that I prepare a document providing my comments about the license."* | Richard Fontana 氏 2017-01-23 | 委員長が却下を勧めても、理事会は採決しないことがある。#257（NOSA 2.0 の留め置き）の 2017 年の段の一次の記録である |
 | *"I think the current Board is not inclined to give the equivalent of "advisory opinions" on the OSD, for better or worse. It is probably better to get clarity on this issue through actual submission of a license embodying some sort of license asymmetry."* | Richard Fontana 氏 2017-02-08 | 不利な面。理事会は OSD の解釈について前もって判断を示さず、はっきりさせるには実際に提出するのがよい、という委員長の見立て。ACD の `license-discuss` への投稿は審査の前の意見を求めたもので、判断は審査に出してからでないと得られない向きである（`REVISION-PROTOCOL.md` §3.6 の分岐 B）。**逆側**: 2017 年の一人の見立てで、議論の場（discuss）で指摘を受けて直すこと自体を否定してはいない |
 
