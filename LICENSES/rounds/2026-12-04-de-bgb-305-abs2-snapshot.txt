@@ -1,0 +1,19 @@
+Source: https://www.gesetze-im-internet.de/bgb/__305.html
+Law: Bürgerliches Gesetzbuch (BGB), Deutschland
+Articles: BGB § 305 (1 sections below; 1 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-04 14:50:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: aedb875e7179b0c7c54214bd8045abb44e73d0e47c9e99c5f38058345abd84e0 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.11, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== BGB § 305 (Einbeziehung Allgemeiner Geschäftsbedingungen in den Vertrag) =====
+"Allgemeine Geschäftsbedingungen werden nur dann Bestandteil eines Vertrags, wenn der Verwender bei Vertragsschluss"
+（注）URL: https://www.gesetze-im-internet.de/bgb/__305.html 。逐語は第 2 項の冒頭。要約で返ったもの: 第 2 項は、(1) 使用者が約款を明示に指し示すか、契約の種類から明示が難しいときは契約の場所の見やすい掲示で示し、(2) 相手方が内容を知る相当の機会を得て、かつ相手方がその効力に同意したときだけ、約款が契約の内容になる。第 3 項は一定の種類の取引について前もって合意できる。第 1 項は既存の写し（2026-11-16-bgb-305-310-gesetze-im-internet-snapshot.txt）に在る。頁に施行の日付の表示は無かった。
+（注）取得時刻は 2026-12-04 14:46〜14:53 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 14:50 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。

@@ -1,0 +1,27 @@
+Source: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032040866
+        https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032041378
+        https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019298708
+Law: Code civil et Code de la propriété intellectuelle (France)
+Articles: Code civil Article 1119, Code civil Article 1199, Code de la propriété intellectuelle Article L613-9 (3 sections below; 3 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-04 14:50:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 9ac37ae27d95bb4eed7c4391508b747ab6c6921f1025b96f1e55a9171d9797a8 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.11, 2.3, 7.2, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Code civil Article 1119 (conditions générales) =====
+"n'ont effet à l'égard de l'autre que si elles ont été portées à la connaissance de celle-ci et si elle les a acceptées."
+（注）URL: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032040866 （"En vigueur depuis le 01 octobre 2016"・Sous-section 2 L'offre et l'acceptation）。逐語は第 1 段の後半。要約で返ったもの: 第 1 段の主語は、一方の当事者が援用する約款（conditions générales）。第 2 段は、双方の約款が食い違うとき両立しない条項は効力を持たない。第 3 段は、約款と個別の条件が食い違うとき個別の条件が優先する。識別子は目次の要約から取り、条の頁の見出しで確かめた。
+===== Code civil Article 1199 (effet relatif du contrat) =====
+"Le contrat ne crée d'obligations qu'entre les parties."
+（注）URL: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032041378 （"En vigueur depuis le 01 octobre 2016"・Section 2 Les effets du contrat à l'égard des tiers）。第 2 段は要約で返った: 第三者は、この節と第四編第三章の定めを除き、契約の履行を求めることも、履行を強いられることもできない。
+===== Code de la propriété intellectuelle Article L613-9 (inscription au Registre national des brevets) =====
+"doivent, pour être opposables aux tiers, être inscrits sur un registre"
+（注）URL: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019298708 （"En vigueur depuis le 06 août 2008"）。要約で返ったもの: 特許出願または特許に付いた権利を移転・変更する行為は、第三者に対抗するには INPI の国の特許登録簿に記載されねばならない。登録の前でも、その行為の後に権利を取得し、取得の時にその行為を知っていた第三者には対抗できる。登録されていないライセンス契約のライセンシーも、権利者の起こした侵害の訴えに、自分の損害の回復のために参加できる。
+（注）取得時刻は 2026-12-04 14:46〜14:53 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 14:50 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。
