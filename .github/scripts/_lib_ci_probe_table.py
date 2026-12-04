@@ -166,6 +166,7 @@ def tools489(draft_version: str) -> tuple:
         (["prepare_version_freeze.py", "--self-test-despite-gate"], r"despite-gate self-test: 9 passed / 9"),
         (["retire_freeze_orphans.py", "--self-test"], r"retire self-test: 7 passed / 7"),
         (["prepare_effect_reading.py", "--self-test"], r"effect-reading self-test: 6 passed / 6"),
+        (["fetch_osi_watch.py", "--self-test-weekly"], r"weekly pages self-test: 5 passed"),
     )
 
 
