@@ -634,7 +634,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
 | *"A license is written once and read many times. But a license is not read out of context."*、*"If you can read and understand a term in one license, and then see that the term is identically present in another license, that greatly reduces the cost of understanding that license. I'm asking for verbatim code reuse."* | Russell Nelson 氏（委員長）2005-08-29 | **不利な面（B13）。** ACD の多くの条は、承認済みのライセンスの語をそのまま使わず、新しく書いている。読む人は ACD の語を既知の語に当てて理解できず、読む費用が上がる。**逆側**: ACD も一部は承認済みの語の型を使う（§1.9 と §2.6 は Apache-2.0 §5 の *"intentionally submitted for inclusion in the Work"* の型。同じスレッドで Behlendorf 氏がこの §5 を引いている、§3.1 の留保は CC0 の型）。全部を逐語にできないのは、承認済みの本文に無い対象（学習、モデル、出力）を扱うからである |
-| *"Admission of past mistakes is no reason to make new ones."* | Nelson 氏 2005-08-29 | `against.md` #239 と同じ線。承認済みに似た条が在ることは新しい条の理由にならない |
+| *"Admission of past mistakes is no reason to make new ones."* | Nelson 氏 2005-08-29 | `against.md` #239 と同じ線。Nelson 氏は、過去の誤りを認めたことは同じ誤りを繰り返す理由にならないと述べた。承認済みの条文は比較に使えるが、その条文の問題が ACD にも残る場合、先例の存在だけでは問題への答えにならない |
 | *"I disagree with requirements for certification that go beyond conformance to the letter and spirit of OSD."*、*"Approve it and put it directly, immediately on your "not recommended" list if OSI wants to pass judgement on its quality."* | Brian Behlendorf 氏 2005-08-24・29 | **有利な面。** 承認は OSD への適合で決め、質の判断は承認の後の分類で示せばよい、という理事の立場。2025 年の理事会の文（`board-decisions.md` §2）と同じ向きで、20 年前から在った |
 | *"That's the risk we take pushing back against license proliferation. We've been taking it for years"* | Nelson 氏 2005-08-30 | Behlendorf 氏の「OSD に適うのに認証しなければ陰謀説が出る」への答え。委員長は増殖への抵抗の費用を受け入れていた |
 
