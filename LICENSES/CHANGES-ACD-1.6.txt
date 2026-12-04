@@ -4,7 +4,9 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
   Japanese). This list compares this draft with ACD-1.4, the version to be
   submitted until a later one is. ACD-1.5, from which this draft starts, was
   frozen on 2026-12-04 and applied to this repository; it was not submitted. The
-  differences between ACD-1.0 and ACD-1.4 are in LICENSES/REASONS-1.0-TO-1.4.md.
+  differences between ACD-1.0 and ACD-1.4 are in LICENSES/REASONS-1.0-TO-1.4.md,
+  and the differences between ACD-1.0, the version posted to the list, and this
+  draft, taken as a whole, are in LICENSES/CHANGES-ACD-1.6-FROM-1.0.txt.
 
   Each item states which way its effect goes: wider or narrower for recipients,
   and heavier or lighter for the person who gives or is bound. A word of
