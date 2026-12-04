@@ -213,9 +213,9 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
 | *"what developers want, and what they (incorrectly) think they have under other licenses, is code that is patent-free. Sorry, it doesn't work like that; any software, under any license, can come under a claim of patent infringement by a patent holder"* | Brian Behlendorf 氏 1999-04-19（APSL 1.1 の意見募集の会話） | **有利な面（§8.5）。** ライセンスは第三者の特許から受け手を守れない、とした。ACD の §8.5 は、§8 の許諾を Dedicator が所有または支配する請求項に限る。ACD-1.4 §8.5 では、該当時点で他者への義務に違反せず、かつ他者への支払いを生じずに許諾できることが「支配」の条件である。第三者の請求項を侵害しないとの表明・保証はしていない |
-| *"I think this is unfortunate, as in a digital environment, your good name is your only asset, and protecting it shouldn't be hard. I don't see asking someone to choose a different name for a derivative work as not qualifying as "free" as the FSF defines it."* | Brian Behlendorf 氏 2001-03-20（"Apache vs. BSD licenses"） | **有利な面（§16.4・B6）。** 派生物に別の名を選ばせることは自由と両立する、とした。ACD の §16.4 は、改変したライセンスの本文を同じ名で配ることだけを妨げ、Work には何も求めない（§10.5） |
+| *"I think this is unfortunate, as in a digital environment, your good name is your only asset, and protecting it shouldn't be hard. I don't see asking someone to choose a different name for a derivative work as not qualifying as "free" as the FSF defines it."* | Brian Behlendorf 氏 2001-03-20（"Apache vs. BSD licenses"） | **有利な面（§16.4・B6）。** 派生物に別の名を選ばせることは自由と両立する、とした。公表版 ACD-1.4 §16.4 の対象は改変したライセンス文書の頒布である。元と完全に同じ名だけでなく、所定の名称や識別子を含む場合を扱い、Steward の新版と翻訳には別の定めがある。Work の製品名には及ばない（§10.5） |
 
-**読み。** 切られていた部分に、ACD の結論を変えるものは無かった。拾えた 2 文は、どちらも既に本文が持つ形（§8.5・§16.4）を、当時の理事の言葉で支える。
+**読み。** 切られていた部分に、ACD の結論を変えるものは無かった。第三者の特許についての発言は §8.5 と比較できる。名前についての発言は製品を対象とし、ライセンス文書を対象とする §16.4 との比較は類推にとどまる。
 
 **逆側。** Behlendorf 氏 2001 は Apache の名前（製品名に「Apache」を使わせない条件）について書いており、ACD の §16.4 はライセンスの本文の名前についての条で、対象が違う。名前を守ることへの共感としてだけ読む。切られていた 12 通のうち、ライセンスの本文の転送の 5 通は意見を含まないので読み直していない。他の帯の抜き出しの上限は、それぞれの読み手が確かめる（2026-11-16 に全員へ知らせた）。
 
