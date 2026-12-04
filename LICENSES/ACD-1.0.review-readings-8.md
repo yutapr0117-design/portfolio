@@ -275,3 +275,23 @@ B&P Code 22757.1 条の covered provider は、州内で公に利用できる Ge
 **この節が establish しないこと。** 時点の限定が承認に必要であること。1.5 の §2.3(a) の形が審査で退けられること。
 
 **反映**: 1.6 草案の §2.3(a)（時点の限定の試作の種・本文役と合議へ）/ 1.6 の変更の一覧の項 5（向きと時点・本文役へ）/ B7（寄与者の費用が見積もれる形・ドシエ役へ）/ `review-corpus.md` の R4（写しへのリンクと署名の限り・この PR で足した）/ errata なし。
+
+## 1.525 献呈者が「後に取得する」特許と合併 —— BSD+Patent は GPLv3 の *"already acquired or hereafter acquired"* を足し、合併で得た特許も入ると読まれた（2016-01〜2017-03）。Apache の FAQ は「元の時点の寄与に当たる限り」（門の HIGH の 1.5 §1.3・1.6 の変更の一覧の材料・2026-12-04）
+
+**方法**: 2026-12-04 の門の読みでは、席 A が 1.5 草案の §1.3 に HIGH を付けた。§1.3 は *"Succeeding the Dedicator, or being named in Section 7.2, makes no person a Dedicator as to anything that person holds otherwise than from the Dedicator."* と書く。席 A はこれを、合併した会社の自分の特許と、合併の後に出した特許が外れる、と読んだ。席 B は MEDIUM を付けた。承認済みの BSD-2-Clause-Patent（`gap-census.md` の 141 本の表に在る）の審査の写しで、後に取得する特許と合併を論じた文を探した。括弧を外した本文を持つ Smith 氏の 2017-03-14 の通は、これまで Fontana 氏 2017-03-31 の通の中の引用（"> "）でしか読めなかったので、rounds/ に置いた。
+
+| 発言・本文 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| [*"We have seen very large patent portfolios transferred between companies in the past."*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-8of10.txt#L39-L40) | Nigel Tzeng 氏 2016-01-21（参加者） | *"already acquired or hereafter acquired"* を足せるか、と提出者に問うた理由 |
+| [*"Note, however, that licensable patent claims include those that you acquire in the future, as long as they read on your original contribution as made at the original time."*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-9of10.txt#L30-L30) | Apache の FAQ（提出者 McCoy Smith 氏が 2016-01-22 に引いた） | 後に取得する請求項を入れる。ただし「元の時点の、元の寄与」に当たる限り |
+| [*"the effect would also be to cover patents later acquired from non-organic sources (e.g., through M&A)"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-10of10.txt#L189-L189) | Jim Wright 氏 2016-01-22（UPL の提出者・Oracle） | 合併で得た特許も入る、と読み、それを良いことと書いた |
+| [*"where such license applies only to those patent claims, already acquired or hereafter acquired, licensable by such copyright holder or contributor"*](rounds/2017-03-license-review-bsd-patent-smith-brackets-removed-hereafter-acquired-observed.txt#L37-L37) と、組み合わせの [*"if, at the time the Contribution is added, such addition causes such combination to be necessarily infringed. The patent license shall not apply to any other combinations which include the Contribution."*](rounds/2017-03-license-review-bsd-patent-smith-brackets-removed-hereafter-acquired-observed.txt#L41-L41) | McCoy Smith 氏 2017-03-14（提出者が [*"Consider this the latest and greatest version of the license."*](rounds/2017-03-license-review-bsd-patent-smith-brackets-removed-hereafter-acquired-observed.txt#L23-L23) と書いて出した本文・2016-01-27 の本文では括弧の中だった語を、括弧を外して入れた） | 後に取得する請求項を明文で入れ、組み合わせは加えた時点に限る |
+| [*"I recommend that the OSI approve this license."*](rounds/2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-2of2.txt#L70-L70) | Richard Fontana 氏 2017-03-31（opensource.org の宛名・次の理事会にかけると書いた） | 上の本文の承認を勧めた |
+
+**ACD への当て。** (1) **1.5 §1.3 の向き（1.6 の変更の一覧へ）**: BSD+Patent の許諾の主語は *"licensable by such copyright holder or contributor"* で、献呈者自身が「後に取得する」請求項を入れる。Wright 氏が言う「合併で得た特許」も、寄与者の側が取得した場合の話である。寄与者を買った会社がもともと持つ特許については、この審査の文は何も言っていない。1.5 の §1.7（*"now or at any later time"*）と §1.3（承継者が献呈者から受けたもの以外は外す）の組み合わせは、この形に近い。門の 2 席が挙げたのは、一覧の項 3 がその向き（1.4 の一つの読みより狭い）を書かなかった点で、1.6 の一覧ではそれを書く。(2) **1.6 では本文を変えない（本文役の答え・2026-12-04）**: 1.5 §1.7 の *"owns or controls, now or at any later time"* は取得の方法を限っていないので、「献呈者が他の会社を買って得た特許は入る」は今の文から言える。「取得の方法を問わない」を足すのは重ね言いになる。境目は 1.6 の変更の一覧の項 3 に書く: 献呈者が後に取得する請求項は、取得の方法を問わず入る。献呈者を承継する者（合併など）については、献呈者から受けたものだけが入る（§1.3）。(3) **§1.524 との関係**: Apache の FAQ の *"as made at the original time"* と、BSD+Patent の *"at the time the Contribution is added"* は、§1.524 の時点の限定の種を、もう 1 つの承認済みの本文と FAQ で支える。
+
+**逆側。** (1) 発言者はどれも、この審査では決める側ではない。Tzeng 氏は参加者、Wright 氏は別のライセンスの提出者、Smith 氏はこの審査の提出者だった（のちに委員長）。Fontana 氏が勧めたのはライセンス全体の承認で、条ごとの判断ではない。(2) Smith 氏は 2017-03-13（UTC）に、この語は Apache にも Eclipse にも無いと書き、2016-01-21 には、大半の承認済みのライセンスが持たない明確化だと書いた。承認の条件ではない。(3) 1.5 §1.3 は、1.4 のもとで受け手が主張できた読み（承継者が「献呈者」になり、その特許も入る）を閉じる。受け手にとっての費用は消えない。BSD+Patent の文は、それを補わない。また合併では、どちらが存続する会社かで結果が分かれる。献呈者が存続すれば相手の特許は §1.7 で入り、相手が存続すれば §1.3 で外れる。形式に依る線だと言われうる（本文役の指摘）。(4) Smith 氏が 2017-03-14 に出した本文と、承認されて SPDX に載った本文が同じ語かは、この節では照らしていない（SPDX の本文の取得は、2026-12-04 にこの作業の自動の取得が止めた）。
+
+**この節が establish しないこと。** 1.5 §1.3 の除外が審査で受け入れられること。後に取得する請求項の明文が承認に必要であること。
+
+**反映**: 1c（本文は変えない —— 1.5 §1.7 は取得の方法を限らない。1.6 の変更の一覧の項 3 に、§1.3 の向き・境目・存続する会社で分かれる逆側を書く・本文役へ）/ §1.524（時点の限定の 2 つ目の支え）/ errata なし。
