@@ -1,0 +1,50 @@
+Source: https://www.gesetze-im-internet.de/urhg/__63a.html
+        https://www.gesetze-im-internet.de/urhg/__20b.html
+        https://www.gesetze-im-internet.de/urhg/__26.html
+        https://www.legislation.gov.uk/ukpga/1988/48/section/93B
+        https://www.legislation.gov.uk/ukpga/1988/48/section/182D
+        https://www.legislation.gov.uk/eudr/1996/9/article/10
+        https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033688066
+        https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025003513
+Law: UrhG §§ 63a, 20b, 26; CDPA 1988 ss.93B, 182D; Directive 96/9/EC Art. 10; CPI L122-8, L311-1
+Articles: UrhG § 63a, UrhG § 20b, UrhG § 26, CDPA 1988 s.93B, CDPA 1988 s.182D, Directive 96/9/EC Article 10, Code de la propriété intellectuelle Article L122-8, Code de la propriété intellectuelle Article L311-1 (8 sections below; 11 lines of verbatim passages, 10 note lines)
+Retrieved: 2026-12-04 16:05:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: aa73870da47e4da81050543546162ff302aacbd2635928c918e2237700263878 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.5, 5.5, 5.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== UrhG § 63a (Gesetzliche Vergütungsansprüche) =====
+"Auf gesetzliche Vergütungsansprüche nach diesem Abschnitt kann der Urheber im Voraus nicht verzichten."
+（注）URL: https://www.gesetze-im-internet.de/urhg/__63a.html 。逐語は第 1 項第 1 文。要約で返ったもの: 第 1 項第 2 文は、これらの請求権を前もって譲渡できるのは集中管理団体だけ。第 2 項・第 3 項は出版者の取り分。
+===== UrhG § 20b (Weitersendung) =====
+"Auf den Vergütungsanspruch kann nicht verzichtet werden."
+（注）URL: https://www.gesetze-im-internet.de/urhg/__20b.html 。逐語は第 2 項の 1 文。要約で返ったもの: 第 2 項は、著作者が再送信の権利を放送事業者などに与えても、再送信の事業者は著作者に相当の報酬を払う。その請求権は前もって集中管理団体にだけ譲渡でき、それを通じてだけ主張できる。第 1 項は再送信の権利を集中管理団体を通じてだけ主張できる、とする。
+===== UrhG § 26 (Folgerecht) =====
+"Der Urheber kann auf seinen Anteil im Voraus nicht verzichten."
+"Das Folgerecht ist unveräußerlich."
+（注）URL: https://www.gesetze-im-internet.de/urhg/__26.html 。逐語は第 3 項の 2 文。要約で返ったもの: 第 1 項は、美術品の原作品の転売に美術商・競売人が関わるとき、売主は著作者に売値の割合を払う。第 2 項はその率。
+===== CDPA 1988 s.93B (Right to equitable remuneration where rental right transferred) =====
+"The right to equitable remuneration under this section may not be assigned by the author except to a collecting society"
+"An agreement is of no effect in so far as it purports to exclude or restrict the right"
+（注）URL: https://www.legislation.gov.uk/ukpga/1988/48/section/93B （"Latest available (Revised)"）。逐語は (2) と (5) の要の部分。要約で返ったもの: (1) は、録音・映画の貸与権を製作者に移した著作者が、貸与について衡平な報酬の権利を持ち続ける。(5) の続きは、この権利を除き・限ろうとする合意はその限りで効力を持たない。
+===== CDPA 1988 s.182D (Right to equitable remuneration for exploitation of sound recording) =====
+"The right to equitable remuneration under this section may not be assigned by the performer except to a collecting society"
+"An agreement is of no effect in so far as it purports"
+（注）URL: https://www.legislation.gov.uk/ukpga/1988/48/section/182D 。逐語は (2) と (7)(a) の冒頭。要約で返ったもの: (1) は、商業的に出された録音が公に再生・伝達されるとき、実演家が衡平な報酬の権利を持つ。(7)(a) の続きは、この権利を除き・限ろうとする合意は効力を持たない、の趣旨。
+===== Directive 96/9/EC Article 10 (Term of protection) =====
+"shall qualify the database resulting from that investment for its own term of protection."
+（注）URL: https://www.legislation.gov.uk/eudr/1996/9/article/10 （legislation.gov.uk の EU 指令の写し・EUR-Lex の版ではない）。逐語は第 3 項の末尾。要約で返ったもの: 第 3 項は、内容の質的・量的な相当な変更（追加・削除・変更の積み重ねを含む）が相当な新しい投資になるとき、その結果のデータベースは自分の保護期間を得る。第 1 項・第 2 項は 15 年の期間。
+===== Code de la propriété intellectuelle Article L122-8 (droit de suite) =====
+"un droit inaliénable de participation au produit de toute vente d'une oeuvre"
+（注）URL: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033688066 （"En vigueur depuis le 24 décembre 2016"）。要約で返ったもの: 美術の原作品の著作者は、美術市場の専門業者が関わる転売の売値に参加する譲渡できない権利を持つ。
+===== Code de la propriété intellectuelle Article L311-1 (rémunération pour copie privée) =====
+"ont droit à une rémunération au titre de la reproduction desdites oeuvres, réalisée à partir d'une source licite"
+（注）URL: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025003513 （"En vigueur depuis le 22 décembre 2011"）。要約で返ったもの: 録音・録画に固定された著作物の著作者・実演家・製作者（第 2 段はその他の媒体の著作者・出版者）は、私的複製について報酬の権利を持つ。識別子は目次の要約から取り、条の頁の見出しで確かめた。
+（注）取得時刻は 2026-12-04 16:03〜16:06 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 16:05 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。
