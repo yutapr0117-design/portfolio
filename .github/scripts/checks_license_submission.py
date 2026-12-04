@@ -634,6 +634,10 @@ def run(ctx):
         #   B13 の短い入口は読者が英語の審査者である前提に立つ。勧めた文書が読めないと、その行は入口にならない。
         def _jp472i(_rel):
             _s = (ROOT / "LICENSES" / _rel).read_text(encoding="utf-8", errors="replace")
+            # 確定で CHANGELIST の末尾に足す「付録: 確定時点の草案ヘッダ（逐語）」は英語の逐語で、凍結本文の冒頭が "That record is in
+            #   Japanese; its appendix keeps, word for word and in English, …" と別に述べる。記録の言語は付録の前で測る (2026-12-04: 1.6 の
+            #   確定の予行で、変更 0 件の CHANGELIST に英語の付録が付き日本語 9% となって 472i が一覧の外の RED になった)
+            _s = _s.split("\n## 付録: 確定時点の草案ヘッダ（逐語）\n", 1)[0]
             _n = len(re.findall(r"[\u3040-\u30ff\u3400-\u9fff]", _s))
             _a = len(re.findall(r"[A-Za-z]", _s))
             return _n / (_n + _a) if _n + _a else 0.0

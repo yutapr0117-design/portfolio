@@ -426,7 +426,9 @@ def _selfquote_470b(ROOT, check):
     files = sorted({p for g in _OUTWARD470B for p in L.glob(g)})
     # 型ごとに 1 冊は当たること (2026-11-26・df): FAQ を改名したとき、古い型 "ACD-1.0.faq*.md" は何にも当たらず、FAQ が対象から黙って
     #   外れたまま 470b は緑だった (17 冊 → 16 冊)。改名・移動で型が空になったら止める
-    empty = [g for g in _OUTWARD470B if not any(L.glob(g))]
+    #   作業中の版の逐条の下書きだけは、確定から次版の逐条を作るまで空を許す (2026-12-04・_lib_quotation_faces.empty_face_patterns)
+    from _lib_quotation_faces import empty_face_patterns
+    empty = empty_face_patterns(L, _OUTWARD470B)
     n, bad = 0, []
     for f in files:
         # 段落の中で行をまたぐ引用も拾う (2026-11-27・72 の報告・d7): 1 行ずつ見ていた版は、2 行にまたがる *"…"* を 1 片も見ず、

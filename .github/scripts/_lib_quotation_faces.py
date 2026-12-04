@@ -210,13 +210,50 @@ def existing_local_sources_506(root, paragraph):
     return _SRC506.sub(keep, paragraph)
 
 
+DRAFT_REFERENCE_FACE = "ACD-1.*-CLAUSE-REFERENCE-DRAFT.md"
+
+
+def empty_face_patterns(L, patterns) -> list[str]:
+    """型ごとに 1 冊は当たるかを見て、当たらない型を返す (470b・506 の「改名・移動で型が空」の止め)。
+
+    作業中の版の逐条の下書き (DRAFT_REFERENCE_FACE) だけは、版を確定して下書きを凍結版の名 (ACD-N.M.clause-reference.md) へ
+    改名した日から、次版の逐条を作る日まで 0 冊になる (2026-12-04 の 1.5 の確定・1.4 も 11-23〜24 の 1 日)。その間は空を許す ——
+    ただし作業中の版の名で逐条らしい別の形の文書 (clause / reference / 逐条) が在れば、改名の取りこぼしとして空を許さない。
+
+    >>> import tempfile, pathlib
+    >>> d = pathlib.Path(tempfile.mkdtemp())
+    >>> _ = (d / "ACD-1.5.txt").write_text("x"); _ = (d / "ACD-1.6-DRAFT.txt").write_text("x")
+    >>> empty_face_patterns(d, (DRAFT_REFERENCE_FACE, "FAQ*.md"))
+    ['FAQ*.md']
+    >>> _ = (d / "ACD-1.6-clause-ref.md").write_text("x")
+    >>> empty_face_patterns(d, (DRAFT_REFERENCE_FACE,))
+    ['ACD-1.*-CLAUSE-REFERENCE-DRAFT.md']
+    >>> (d / "ACD-1.6-clause-ref.md").unlink(); (d / "ACD-1.6-DRAFT.txt").unlink()
+    >>> empty_face_patterns(d, (DRAFT_REFERENCE_FACE,))
+    ['ACD-1.*-CLAUSE-REFERENCE-DRAFT.md']
+    """
+    out = []
+    for g in patterns:
+        if any(L.glob(g)):
+            continue
+        if g == DRAFT_REFERENCE_FACE:
+            working = [m.group(1) for p in L.glob("ACD-1.*-DRAFT.txt")
+                       if (m := re.fullmatch(r"ACD-(1\.\d+)-DRAFT\.txt", p.name)) and not (L / f"ACD-{m.group(1)}.txt").exists()]
+            stray = [p.name for v in working for p in L.glob(f"ACD-{v}*")
+                     if re.search(r"(?i)clause|reference|逐条", p.name)]
+            if working and not stray:
+                continue
+        out.append(g)
+    return out
+
+
 def case_sources_506(ROOT, _FACES506):
     """506 の本体。返り値: [(緑か, OK の文, ERROR の文, BLOCKING か), …] —— check の呼び出しは checks_license_quotation の 506 の区間に残す
     (Check 105 は区間の中に自分の番号を名指す check 呼び出しを求める)。文の頭の「Check 506」は呼ぶ側が付ける。"""
     """506 の本体 (docstring の 506)。返り値なし。"""
     L = ROOT / "LICENSES"
     files = sorted({p for g in _FACES506 for p in L.glob(g)})
-    empty = [g for g in _FACES506 if not any(L.glob(g))]
+    empty = empty_face_patterns(L, _FACES506)
     n = unread = statute_nosrc = shallow = 0
     bad = []
     for f in files:
@@ -409,6 +446,12 @@ if __name__ == "__main__":
     elif sys.argv[1:] == ["--self-test-source-urls"]:
         # 2 本の PR がそれぞれ __main__ を足していた（2026-12-02 の結合で 1 つへ・Check 456 は後ろの def を NameError と見る）
         raise SystemExit(source_url_self_test())
+    elif sys.argv[1:] == ["--self-test-empty-faces"]:
+        import doctest
+        _t = doctest.DocTestFinder().find(empty_face_patterns)[0]
+        _res = doctest.DocTestRunner(verbose=False).run(_t)
+        print(f"empty-faces doctest: {_res.attempted - _res.failed} / {_res.attempted} passed")
+        raise SystemExit(1 if _res.failed or not _res.attempted else 0)
     elif sys.argv[1:] == ["--self-test"]:
         count, failed = self_test()
         for name in failed:
