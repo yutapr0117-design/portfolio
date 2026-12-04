@@ -160,7 +160,7 @@ cd が `submission-osd.md` の早見表の OSD 3 の行に「The second limb …
 
 | 発言 | 誰が | 向き |
 | :-- | :-- | :-- |
-| *"Complexity that results in ambiguity is, in my opinion, a valid reason to decline approval of a license (as does simplicity that results in ambiguity). Complexity qua complexity is, again in my opinion, not."* | McCoy Smith 氏 2019-05-11（`license-review`・CAL） | **両側。** 長さだけでは落とさない、の側で**最も重い**（同氏は 2026-02 頃からの委員長）。曖昧さを生む短さも落とす理由になる |
+| *"Complexity that results in ambiguity is, in my opinion, a valid reason to decline approval of a license (as does simplicity that results in ambiguity). Complexity qua complexity is, again in my opinion, not."* | McCoy Smith 氏 2019-05-11（`license-review`・CAL） | **両側。** Smith 氏が 2019 年の CAL 審査で個人の意見として挙げた判断軸は、複雑さや単純さが曖昧さを生むかどうかである。後年の委員長就任を、この発言当時の委員会方針の裏づけには使えない |
 | *"I believe that one of the goals of any new, innovative open source license is that it can be expressed in simple terms."* | Michael Tiemann 氏 2009-02-19（`license-review`・TGPPL・当時の理事長） | **短くする側。** 続けて *"models of simplicity"* を例に挙げる |
 | *"Brevity to the point of incoherency isn't an asset."* … *"People expect brief licenses to be easily understood."* | Josh Berkus 氏 2017-09-25（`license-review`・License Zero） | **短さの逆側** |
 | *"I would consider it an active disservice to the community to approve a license that had the effect of a present one and was simply shorter and purportedly easier for some party to understand but perhaps only in the mind of the author."* | Bruce Perens 氏 2017-10-23（同上） | **短さの逆側。** 短さを承認の理由に立てると、この文に当たる |
