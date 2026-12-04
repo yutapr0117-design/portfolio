@@ -89,14 +89,18 @@ jobs:
   #   **2026-11-03 にその条件に当たった（606 件・1 件 10.3 秒・shard 25.7 分 = 余裕 1.17 倍）ので構造を直した**:
   #   probe はまず名指した Check の module だけで gate を走らせ（probe_scope.py の import hook）、
   #   名指しどおり捕捉されなければ gate 全体で走らせ直す。判定は変わらず、ローカル実測で 0.3 秒/件。
+  #   **2026-12-04（run 47360621327・988 件）: 4 分割で 1 shard 247 件・6.6 秒/件 = 27.4 分、shard 4/4 は 30 分に当たって cancelled**
+  #   （「All N caught」の判定行が出ないまま終わる型の再来）。名指した module だけで走らせても license の module は 1 件 6 秒台で、
+  #   件数（1 日で数十件）の伸びが効いた。**8 分割**（1 shard 約 124 件・見込み 14 分 = 余裕 2 倍）。次に shard の elapsed が
+  #   20 分を越えたら、分割を上げる前に license の module の所要（1 件あたり）を測って構造を見る。
   consistency:
-    name: Consistency safety-net self-check (shard ${{ matrix.shard }}/4)
+    name: Consistency safety-net self-check (shard ${{ matrix.shard }}/8)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false    # 1 shard が落ちても他 shard の結果を必ず得る (どこが vacuous か知りたい)
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -117,7 +121,7 @@ jobs:
       - name: Run consistency probe
         env:
           MUTATION_PROBE: '1'
-        run: python3 .github/scripts/mutation_probe.py --shard ${{ matrix.shard }}/4
+        run: python3 .github/scripts/mutation_probe.py --shard ${{ matrix.shard }}/8
 
       - name: Assert working tree is restored
         if: always()
