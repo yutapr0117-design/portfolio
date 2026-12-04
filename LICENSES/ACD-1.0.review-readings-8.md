@@ -239,3 +239,21 @@ B&P Code 22757.1 条の covered provider は、州内で公に利用できる Ge
 **この節が establish しないこと。** OSI が撤回できないことを承認の条件にしていること。ACD がカリフォルニア法に従うこと、またはぶつかること（Dedicator の事実と法の公式の文に依る）。OpenMDW の結論の時期と中身。
 
 **反映**: AS-OF の OpenMDW-1.1 の行（OSI の職員の「2 か月ほど」の見込み・2026-12-03 の取得で告知なし・ドシエ役へ）/ jurisdictions の米国の段（カリフォルニア B&P Code 22757.3 条 (b) の終了か通知・covered provider の閾値の削除・open source の除外の不在・公式の文は未照合・本文役へ）/ B11（ClearlyDefined の LicenseRef の文の逐語・道具の制約つき・ドシエ役へ）/ errata なし。
+
+## 1.523 CAL の理由書の 2 つの答え ——「copyleft の届く範囲は各国の著作権の解釈に依る」を障害と見なかった・データへの適用は「ソフトウェアの再実装に必要な範囲に狭く書いてある」として受け入れた（Chestek 氏 2020-02）（against #8・B15・2026-12-04）
+
+**方法**: `review-outcomes.md` §1.126（2026-09-27）は CAL の理由書を全文で読み、8 つの批判への答えの形を表にしている。その表の 2 つの行（API への copyleft・データへの適用）の答えのうち、各国の法の解釈への言及と、データの範囲を狭める理由を、ACD の B と register に当てた記録は無かった（「interprets copyright rights」「narrowly written」で `LICENSES/*.md` を grep して 0 件・2026-12-04）。写し `rounds/2020-02-license-review-cal-chestek-text-severability-7-6-observed.txt` の理由書の段を読み直した。理由書は委員会の勧告に付く文書で、署名は委員長の Pamela Chestek 氏（在任の表で 2019-02〜2025-03 の委員長）、理事会は 2020-02-14 に承認した（§1.521）。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| [*"License Committee did not view any of the criticisms as barriers to approval"*](rounds/2020-02-license-review-cal-chestek-text-severability-7-6-observed.txt#L63-L64) | 委員会の理由書 2020-02-09（委員長 Chestek 氏の署名） | 8 つの批判のどれも承認の障害と見なかった |
+| [*"The reach of the copyleft is also dependent on the interpretation of the rights of copyright under each"*](rounds/2020-02-license-review-cal-chestek-text-severability-7-6-observed.txt#L73-L74) … [*"the copyleft effect will be limited by how each country interprets copyright rights"*](rounds/2020-02-license-review-cal-chestek-text-severability-7-6-observed.txt#L75-L76) | 同じ文書（「CAL は API に対して著作権を主張させる」という批判への答え） | 効果の届く範囲が国ごとの著作権の解釈に依ることを、委員会は自分で書き、承認の障害と見なかった |
+| [*"The data aspect of the license is narrowly written to only apply where the absence of data will prevent the reimplementation of the software by another"*](rounds/2020-02-license-review-cal-chestek-text-severability-7-6-observed.txt#L78-L80) / [*"This requirement is consistent with the anti-Tivoization principle"*](rounds/2020-02-license-review-cal-chestek-text-severability-7-6-observed.txt#L87-L87) | 同じ文書（「CAL はソフトウェアだけでなくデータに及ぶ」という批判への答え） | データに及ぶことを、ソフトウェアの再実装に必要な範囲に狭いという理由と、GPLv3 の原則への接続で受け入れた |
+
+**ACD への当て。** (1) **against #8（有利な面）**: #8 は、§3 の放棄・§8.4・§12・§13/§14 の効力がどの法域でも確かめられていないことを外部に依る不利として記録している。2020 年の委員会は、承認したライセンスの効果が国ごとの著作権の解釈で限られることを理由書に自分で書き、それを障害と見なかった。ACD-1.4 §3.1 も *"to the fullest extent permitted by the law of each jurisdiction"* と、効果が法域ごとに限られることを本文で述べる（§4.4 の許諾は §3 の効力に依らない）。法域ごとに効果が違うこと自体は、承認済みの例で障害とされなかった。(2) **B15（両面）**: 委員会は、ソフトウェアのライセンスがデータに及ぶことを受け入れたが、その理由は、データの側の義務がソフトウェアの再実装に必要な範囲に狭く書かれていることだった。ACD-1.4 §1.3 は Work の例に *"data, metadata, audiovisual material"* を挙げ、データそのものを Work としうる —— ソフトウェアとの結びつきで範囲を狭めていない。2020 年の受け入れは「データに触れるライセンスは審査の外」ではないことを示すが、受け入れた理由（ソフトウェアへの狭い結びつき）は ACD の §1.3 には当たらない。
+
+**逆側。** (1) CAL の文は copyleft の義務の届く範囲についてで、ACD の #8 が問う §3 の放棄がそもそも効くか（公有化の効力）とは問いが違う。義務が国ごとに狭まることは利用者に有利に働くが、ACD で効果が国ごとに狭まると利用者の得る許しが狭まる（§4.4 の許諾は残る）。(2) 理由書は 2020 年の 1 件で、委員会と理事会の構成も基準もその後変わった。B15 が記録する 2023 年の理事会の理由と、2021 年の委員会の基準（*"written such that they can be used for software"*）の方が新しい。(3) CAL の User Data の定義は受け手への義務（条件）を狭める文で、条件を持たない ACD（§10.1）とは働きが違う —— 似ているのは主題の範囲の問いだけである。
+
+**この節が establish しないこと。** 法域ごとの効果の違いが、どの提出でも障害にならないこと。ACD の §1.3 の範囲が審査で受け入れられること。
+
+**反映**: against #8 の逆側（有利な材料・2020 年の委員会が効果の国ごとの違いを障害と見なかった・ドシエ役へ）/ B15 の逆側（2020 年の委員会がデータへの適用を受け入れた理由は、ソフトウェアの再実装への狭い結びつきで、ACD-1.4 §1.3 はその理由の外にある —— 有利と不利の両方・ドシエ役へ）/ errata なし。
