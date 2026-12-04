@@ -257,3 +257,21 @@ B&P Code 22757.1 条の covered provider は、州内で公に利用できる Ge
 **この節が establish しないこと。** 法域ごとの効果の違いが、どの提出でも障害にならないこと。ACD の §1.3 の範囲が審査で受け入れられること。
 
 **反映**: against #8 の逆側（有利な材料・2020 年の委員会が効果の国ごとの違いを障害と見なかった・ドシエ役へ）/ B15 の逆側（2020 年の委員会がデータへの適用を受け入れた理由は、ソフトウェアの再実装への狭い結びつきで、ACD-1.4 §1.3 はその理由の外にある —— 有利と不利の両方・ドシエ役へ）/ errata なし。
+
+## 1.524 寄与者の特許の許諾が「組み合わせ」に届くとき、どの時点の組み合わせか ——「寄与の時点に許諾したものに限る形を OSI は受け入れる」（Chestek 氏 2025-02・個人の立場）と、承認済みの 2 本の書き方（門の HIGH・1.5 §2.3(a)・1.6 の種・2026-12-04）
+
+**方法**: 2026-12-04 の門の読み（不合格・`acd-compact/gate-1204-reading/`）で、2 席がそろって HIGH を付けたのは、1.5 草案の §2.3(a) の *"including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in"* だった。席 B は、どの時点の組み合わせか（提出の時のプロジェクトか、その後に育ったプロジェクトか）が開いていると書き、席 A は寄与者と雇用主が今より多く与えることになると書いた。決める側がこの形を論じた文を探した。`review-corpus.md` の R4 はリンク無しで 1 文を引いていたので、その通を写しから rounds/ に置いた。承認済みの 2 本は、Apache-2.0 の本文と、BSD+Patent の審査の写しで見た。
+
+| 発言・本文 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| [*"The OSI will accept a patent grant that is limited to only the claims that are necessarily infringed by the patentee's contribution (alone or in combination with the preexisting software) and temporally limited to only what was granted at the time of the contribution."*](rounds/2025-02-license-review-mgb-chestek-combination-temporal-limit-observed.txt#L87-L90) | Pamela Chestek 氏 2025-02-14（MGB 1.0 の審査・在任の表で委員長の任期の内。ただし署名は [*"(in my personal capacity)"*](rounds/2025-02-license-review-mgb-chestek-combination-temporal-limit-observed.txt#L96)） | 受け入れる形として、組み合わせを「既存のソフトウェア」と、時点を「寄与の時点に許諾したもの」に限る形を名指した |
+| Apache-2.0 §3 *"by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted"*（`ACD-1.0.gap-measurements.md` §1.133 が SPDX の本文から引く） | 承認済みの本文 | 組み合わせの相手を「提出された先の Work」で名指す |
+| [*"if, at the time the copyrighted material was added, such addition causes such combination to be covered by the patent claim. The patent license shall not apply to any other combinations which include the copyrighted material."*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-10of10.txt#L387-L387) | McCoy Smith 氏 2016-01-27（BSD+Patent の提出者が審査の中で出し直した本文・当時は提出者で、のちの委員長）—— 承認された BSD-2-Clause-Patent の本文の語は、この節では照らしていない | 組み合わせを「加えた時点」で決め、ほかの組み合わせを明文で外す |
+
+**ACD への当て。** (1) **1.6 の種（本文役・合議へ）**: 1.5 の §2.3(a) の組み合わせに、時点の限定を足す案。例えば *"by its combination with the material it was submitted for inclusion in, as that material stood when the Contribution was submitted"*。こうすると、Chestek 氏が受け入れる形として名指した形と、Apache-2.0・BSD+Patent が使う形に合う。門の 2 席が挙げた不安（育った後のプロジェクト全体に、寄与者と雇用主の特許が届く）も狭まる。(2) **B7（採用）**: 時点を限ると、寄与者と雇用主が予め見積もれる範囲になり、寄与を出す側の費用が下がる。(3) **一覧の項 5**: 1.6 の変更の一覧では、組み合わせへの伸びが「広くなる」ことと、その時点を書く（門の 2 席が項 5 の不正確として挙げた点）。
+
+**逆側。** (1) Chestek 氏は個人の立場と署名し、文は「受け入れる」形の例で、それより広い許諾を退けるとは書いていない。OSD は作品を超える特許の許諾を求めず、より広い許諾は「OSD が求めるより気前がよい」側に入る（`gap-measurements.md` §1.154・UPL）。時点を限ることは承認の条件ではない。(2) 時点を限ると、受け手の守りは 1.5 より狭まる。ただし 1.4 の §8.1 は組み合わせを名指さず *"caused by subject matter contained in the Work as made available by the Dedicator"* なので、時点を限った 1.6 の形も 1.4 よりは広い。どれを採るかは本文と合議が決める。(3) Chestek 氏の *"temporally limited"* は、寄与の後に取得した請求項を外す意味にも読める。ACD は 1.4 から *"now or in future"* の請求項を許諾していて、その差はこの節では扱わない（BSD+Patent の 2016-01-27 の本文も、*"[, already acquired or hereafter acquired,]"* を括弧に入れて未決のまま示していた）。
+
+**この節が establish しないこと。** 時点の限定が承認に必要であること。1.5 の §2.3(a) の形が審査で退けられること。
+
+**反映**: 1.6 草案の §2.3(a)（時点の限定の試作の種・本文役と合議へ）/ 1.6 の変更の一覧の項 5（向きと時点・本文役へ）/ B7（寄与者の費用が見積もれる形・ドシエ役へ）/ `review-corpus.md` の R4（写しへのリンクと署名の限り・この PR で足した）/ errata なし。
