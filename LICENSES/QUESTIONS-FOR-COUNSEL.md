@@ -2,7 +2,7 @@
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
 last-updated: 2026-12-04
-canonical-ref: LICENSES/ACD-1.4.txt (the latest fixed text, applied to this repository) / LICENSES/ACD-1.5-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
+canonical-ref: LICENSES/ACD-1.5.txt (the latest fixed text, applied to this repository) / LICENSES/ACD-1.6-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
 ---
 
 # Questions for counsel
@@ -18,7 +18,7 @@ the clause, what it is meant to do, our own reading, and why we doubt that readi
 Open Source Definition conformance, which is OSI's question rather than a lawyer's. It is not a
 summary of the dossier. Any one question can be answered without reading the others.
 
-**Which text.** Clause numbers are those of **ACD-1.4** (`ACD-1.4.txt`, fixed on 2026-11-23, 80 clauses), which is the version this repository applies. ACD-1.2 and ACD-1.3 use the same numbers. **ACD-1.0, the version posted to license-discuss, numbers some clauses
+**Which text.** Clause numbers are those of **ACD-1.5** (`ACD-1.5.txt`, fixed on 2026-12-04, 52 clauses), which is the version this repository applies. ACD-1.2, ACD-1.3 and ACD-1.4 use the same numbers. **ACD-1.0, the version posted to license-discuss, numbers some clauses
 differently** (the definitions were reordered and Section 15 shifted); use the 1.0 → 1.4 concordance in [the frozen target’s changelist](ACD-1.4-CHANGELIST.md) when reporting an issue against 1.4.
 
 **Who wrote this page.** An AI model (Claude), working in this repository under the steward's
@@ -609,7 +609,7 @@ break-in is the use. Germany does not let liability for intent be excluded in ad
 deliberate act, or does a court read the whole limb down? The same point touches §5.2(d): if the Work is an
 image generator, a false image of the Dedicator made with it is a *"use of the Work"*, and §5.2(d) is not
 tied to a likeness the Work contains, as CC0's waiver is (*"depicted in a Work"*). Both are recorded as
-defects of 1.2 to 1.4 (`ACD-1.1-SELF-AUDIT.md` §3zf and §3zh, in Japanese); the 1.5 draft limits both to
+defects of 1.2 to 1.4 (`ACD-1.1-SELF-AUDIT.md` §3zf and §3zh, in Japanese); ACD-1.5 limits both to
 a claim made by reason of the use being a use, or of what the Work contains (Section 2.5(d) of the draft). It is not fixed.
 
 **A further question about the two capacities (2026-12-01).** A contributor may exercise permissions as You while being the Dedicator of its Contribution (§§1.6, 2.6). Section 1.4 makes different Dedicators' acts independent; it does not divide one person's capacities. Section 10.1 excepts the Dedicator capacity from its absence of obligations, and §4.5 does not permit that person to impose what §5 forbids on material as to which it is a Dedicator. How does §15.1's direction to impose the least obligation upon You that the words allow then apply to that contributor's covenants? Do those specific limits also settle how the general construction rule treats both capacities, and how the widest-permission and least-obligation directions interact for that person? The earlier conclusion in `ACD-1.4-UNIQUE-READING.md` relied on the wrong scope of §1.4; neither narrowing nor immunity from narrowing has been established.

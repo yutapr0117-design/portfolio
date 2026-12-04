@@ -3,7 +3,7 @@ file: LICENSES/ACD-1.5-EARLY-CLARITY-TRIAL.md
 audience: ai, human (本文の役・反例の担当・合議の参加者), 監査人
 last-updated: 2026-11-30
 reachable-via: ACD-1.5-CLARITY-TRIAL.md
-canonical-ref: LICENSES/ACD-1.5-CLARITY-TRIAL.md (§13 から下の試作と索引) / LICENSES/ACD-1.5-DRAFT.txt / LICENSES/ACD-1.5-CHANGELIST.md
+canonical-ref: LICENSES/ACD-1.5-CLARITY-TRIAL.md (§13 から下の試作と索引) / LICENSES/ACD-1.5.txt / LICENSES/ACD-1.5-CHANGELIST.md
 ---
 
 # ACD-1.5 草案の試作の記録 —— n8 の前（§1〜§12・T135〜T146）

@@ -10,8 +10,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (th
 
 ## The short path, and what it costs you
 
-**You are a volunteer. Nothing here is required reading.** Measured 2026-12-03, the analysis in
-this directory — everything except `rounds/` — is **796,405 words**, **135 times the licence** (re-measured by `sync_stated_counts.py`), and
+**You are a volunteer. Nothing here is required reading.** Measured 2026-12-04, the analysis in
+this directory — everything except `rounds/` — is **831,252 words**, **141 times the licence** (re-measured by `sync_stated_counts.py`), and
 more than that in fact, because Japanese is not space-delimited. `rounds/` holds the primary
 sources verbatim so that every quotation can be checked against what was actually sent; **nobody
 is asked to read it.** The whole of it exists so that a claim we make can be checked, **not so
@@ -249,7 +249,7 @@ AI-written; review alone does not resolve B14. It permits help with comprehensio
 `ACD-OSI-BOTTLENECKS.md` B14. **The disclosure remains unchanged.**
 
 The text is **frozen** while this is open. `LICENSES/FROZEN.md` exists to say so, and
-**Check 453 in CI pins the SHA-256 of twelve files** (`FREEZE-DATA` in `FROZEN.md`:
+**Check 453 in CI pins the SHA-256 of fifteen files** (`FREEZE-DATA` in `FROZEN.md`:
 each frozen text and descriptor, and the SPDX XML of 1.0 and 1.4), none of them
 submitted for approval (ACD-1.4 is the one this repository applies) — so that an accidental edit fails the build rather than
 silently changing the text you are reading. If you find a defect in the text, it will be **reported, not quietly
@@ -420,7 +420,7 @@ grep -cE "^[0-9]+\. [A-Z]" LICENSES/ACD-1.4.txt
 # The headings must run 1 through 16 in order (awk exits 1 on a duplicate or gap):
 awk '/^[0-9]+\. [A-Z]/ { print $1; if ($1 != ++n ".") bad=1 } END { exit (bad || n != 16) }' LICENSES/ACD-1.4.txt
 
-# Verify that the text you are reading is the text that is pinned      → 12× OK
+# Verify that the text you are reading is the text that is pinned      → 15× OK
 grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c
 ```
 
@@ -430,7 +430,7 @@ come from the same checkout, `OK` alone does not authenticate that record or pro
 posted to the mailing list: changing both a file and its expected digest can still produce `OK`.
 For a historical comparison, use a trusted digest or attachment retained separately from the
 previously reviewed record. The attachment check above also distinguishes the attached body
-from the complete repository file. The local check prints `OK` for all twelve files (re-run
+from the complete repository file. The local check prints `OK` for all fifteen files (re-run
 2026-11-23, together with the three counts above: 0, 1 and 16).
 
 **The strongest claim can be checked too, and this one needs a network** and Python 3.10 or later:
@@ -500,7 +500,7 @@ between this instrument and approval, which is the most self-critical thing here
 | [`AUDIT-LEDGER.md`](AUDIT-LEDGER.md) | Japanese | How each class of claim in this dossier was verified, with the counts and the residue |
 | [`BLIND-SPOTS.md`](BLIND-SPOTS.md) | Japanese | The dimensions we have used to look for our own defects, and the ones we have not |
 | [`PEER-REVIEW-WATCH.md`](PEER-REVIEW-WATCH.md) | Japanese | Contemporary instruments under review, and what we would change if each is approved, rejected, revised or stalls |
-| [`ACD-1.1-CHANGELIST.md`](ACD-1.1-CHANGELIST.md) / [`ACD-1.2-CHANGELIST.md`](ACD-1.2-CHANGELIST.md) / [`ACD-1.3-CHANGELIST.md`](ACD-1.3-CHANGELIST.md) / [`ACD-1.4-CHANGELIST.md`](ACD-1.4-CHANGELIST.md) / [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) | Japanese | What each successor changes, and why, one erratum at a time |
+| [`ACD-1.1-CHANGELIST.md`](ACD-1.1-CHANGELIST.md) / [`ACD-1.2-CHANGELIST.md`](ACD-1.2-CHANGELIST.md) / [`ACD-1.3-CHANGELIST.md`](ACD-1.3-CHANGELIST.md) / [`ACD-1.4-CHANGELIST.md`](ACD-1.4-CHANGELIST.md) / [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) / [`ACD-1.6-CHANGELIST.md`](ACD-1.6-CHANGELIST.md) | Japanese | What each successor changes, and why, one erratum at a time |
 | [`ACD-1.1-SELF-AUDIT.md`](ACD-1.1-SELF-AUDIT.md) | Japanese | Defects the successor drafts introduce themselves |
 | [`ACD-1.4-ADVERSARIAL-TRIAGE.md`](ACD-1.4-ADVERSARIAL-TRIAGE.md) | Japanese | An external adversarial audit of the 1.4 draft (172 points, supplied 2026-11-01), triaged one row at a time: what was already known, what is a deliberate trade, what needs counsel, and what was new and repaired in the draft. **An AI-written review, not a legal review** |
 | [`ACD-1.0.dig-2026-09.md`](ACD-1.0.dig-2026-09.md) | Japanese | The record of one archive excavation, kept because the method is reusable |

@@ -3,7 +3,7 @@ file: LICENSES/ACD-1.5-CLAUSE-REFERENCE-DRAFT.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
 last-updated: 2026-12-03
 reachable-via: ACD-1.4.clause-reference.md
-canonical-ref: LICENSES/ACD-1.5-DRAFT.txt (この文書が説明する草案・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (1.4 の逐条) / LICENSES/ACD-1.5-CHANGELIST.md (1.4 からの変更と合議の記録)
+canonical-ref: LICENSES/ACD-1.5.txt (この文書が説明する草案・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (1.4 の逐条) / LICENSES/ACD-1.5-CHANGELIST.md (1.4 からの変更と合議の記録)
 ---
 
 # ACD-1.5 草案 — 逐条リファレンス（全 10 節 52 条）

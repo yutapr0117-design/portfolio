@@ -535,7 +535,7 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 | 確定・凍結済みの後継版 1.2（2026-10-17・未提出・未適用） | `LICENSES/ACD-1.2.txt` / `LICENSES/ACD-1.2-CHANGELIST.md` |
 | 確定・凍結済みの後継版 1.3（2026-10-25・未提出・2026-11-23 まで適用） | `LICENSES/ACD-1.3.txt` / `LICENSES/ACD-1.3-CHANGELIST.md` |
 | 確定・凍結済みの後継版 1.4（2026-11-23・未提出・このリポジトリに適用中） | `LICENSES/ACD-1.4.txt` / `LICENSES/ACD-1.4-CHANGELIST.md` |
-| 次版の草案（作業場・版が動いたら `LICENSES/README.md` の「次版の草案」行が権威） | `LICENSES/ACD-1.5-DRAFT.txt` / `LICENSES/ACD-1.5-CHANGELIST.md` |
+| 次版の草案（作業場・版が動いたら `LICENSES/README.md` の「次版の草案」行が権威） | `LICENSES/ACD-1.6-DRAFT.txt` / `LICENSES/ACD-1.5-CHANGELIST.md` |
 | 機械可読な記述子 | `LICENSES/ACD-1.4.machine.json` / `LICENSES/ACD-1.4.spdx.xml`（1.0 の版は `ACD-1.0.machine.json` / `ACD-1.0.spdx.xml`） |
 
 **ここに無い疑問が出たら、それはこの一覧の欠落である。** 追記すること。

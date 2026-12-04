@@ -21,7 +21,7 @@ canonical-ref: LICENSES/ACD-1.3-CHANGELIST.md (1.2 からの全変更・確定�
 
 ## Constraints
 
-- **本文は 1 byte も変えない**（Check 453）。欠陥は次版の草案（いまは `ACD-1.5-DRAFT.txt`・どの版が作業場かの権威は `FROZEN.md` の冒頭）で直し、errata に版と条番号を記録する（1.0 に同じ文が無ければ `ACD-1.1-SELF-AUDIT.md`）。1.5 草案を 1.4 と替えるかの条件は [1.5 の門](../../../LICENSES/ACD-1.5-GATE.md) にある。
+- **本文は 1 byte も変えない**（Check 453）。欠陥は次版の草案（いまは `ACD-1.6-DRAFT.txt`・どの版が作業場かの権威は `FROZEN.md` の冒頭）で直し、errata に版と条番号を記録する（1.0 に同じ文が無ければ `ACD-1.1-SELF-AUDIT.md`）。1.5 草案を 1.4 と替えるかの条件は [1.5 の門](../../../LICENSES/ACD-1.5-GATE.md) にある。
 - 純 ASCII。
 
 ## Change impact

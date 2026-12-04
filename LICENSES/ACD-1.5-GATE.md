@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.5-GATE.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
 last-updated: 2026-11-25
-canonical-ref: LICENSES/ACD-1.5-CHANGELIST-3.md（合議の記録・議題 20・24・29）/ LICENSES/ACD-1.5-CHANGELIST.md（議題 31・32・64）/ .github/scripts/_lib_gate_pin.py（Check 504 と確定の道具の本体）
+canonical-ref: LICENSES/ACD-1.5-CHANGELIST-3.md（合議の記録・議題 20・24・29・31・32）/ LICENSES/ACD-1.5-CHANGELIST.md（議題 64・66）/ .github/scripts/_lib_gate_pin.py（Check 504 と確定の道具の本体）
 ---
 
 # ACD-1.5 を出す版に替える前の最後の門

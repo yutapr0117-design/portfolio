@@ -3,7 +3,7 @@ file: LICENSES/ACD-1.5-CHANGELIST-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
 last-updated: 2026-12-02
 reachable-via: ACD-1.5-CHANGELIST.md
-canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 56 の行) / LICENSES/CLAUSE-MAP-1.4-1.5.tsv (1.5 → 1.4 の条の引き直し) / LICENSES/ACD-1.4.txt (提出対象の本文)
+canonical-ref: LICENSES/ACD-1.5-CHANGELIST-3.md (合議の記録・議題 56 の行) / LICENSES/CLAUSE-MAP-1.4-1.5.tsv (1.5 → 1.4 の条の引き直し) / LICENSES/ACD-1.4.txt (提出対象の本文)
 ---
 
 # ACD-1.5 CHANGELIST（2）—— 合議の付表の置き場
