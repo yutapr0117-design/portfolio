@@ -45,6 +45,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2013-03 | `license-review` | **観測（2013 年 3 月の委員会報告 2 本から 3 通・理事会が求めて復活した正式の報告、CeCILL 2.1 の推薦、個人の起草者への勧め）** | `2013-03-license-review-committee-reports-observed.txt` |
 | 2017-01〜02 | `license-review` | **観測（"License Committee Report - January 2017" から 4 通・推薦は委員長個人のもの、list の沈黙、理事会は前もって判断を示さない）** | `2017-01-and-02-license-review-committee-report-observed.txt` |
 | 2017-02 | `license-discuss` | **観測（Rosen 氏の 1 通・法律家でない人を通してライセンスを出すことへの反発）** | `2017-02-license-discuss-arl-osl-rosen-non-lawyer-funnel-observed.txt` |
+| 2017-03 | `license-review` | **観測（license-review 2017-03 の BSD + Patent License から 1 通・Smith 氏 2017-03-14・括弧を外した本文）** | `2017-03-license-review-bsd-patent-smith-brackets-removed-hereafter-acquired-observed.txt` |
 | 2016-06・2017-01 | `license-review` | **観測（"Approval request for ZENTAO PUBLIC LICENSE" から 4 通と 2017-01 の委員会報告の会話から 1 通・badgeware、中国語の正本、利用者の多さでは足りなかった提出）** | `2016-06-license-review-zentao-public-license-observed.txt` |
 | 2017-05・07 | `license-review` | **観測（"EUPL v1.2" から 2 通・International の分類の目的、全ての言語の版に及ぶ承認）** | `2017-05-and-07-license-review-eupl-1-2-observed.txt` |
 | 2017-07 | `license-review` | **観測（Piana 氏の 1 通・大文字の語が定義されていない）** | `2017-07-license-review-hooyami-piana-capitalised-undefined-observed.txt` |
