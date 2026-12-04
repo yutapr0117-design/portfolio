@@ -1,0 +1,20 @@
+Source: https://www.legislation.gov.uk/ukpga/1977/37/section/33
+Law: Patents Act 1977 (United Kingdom)
+Articles: Patents Act 1977 s.33 (1 sections below; 1 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-04 14:40:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 8c637037a6c58fd027e9ab642c69caede3d7cfe9ad536218db26cf709af8aa4f (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.3, 7.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Patents Act 1977 s.33 (Effect of registration, etc., on rights in patents) =====
+"Any person who claims to have acquired the property in a patent or application for a patent"
+（注）URL: https://www.legislation.gov.uk/ukpga/1977/37/section/33 （"Latest available (Revised)"・頁の表示は 2026-11-28 以前に施行の変更まで反映）。見出しは "33 Effect of registration, etc., on rights in patents."（依頼の文が書いた "Effect of transactions in patents" ではない）。
+（注）要約で返ったもの: (1) 対象の取引で特許または出願の権利を得たと主張する人は、後の取引の時に (a) 先の取引が登録されておらず、(b)（未公開の出願では）先の取引の通知が長官に無く、(c) 後の主張者が先の取引を知らなかったとき、先の主張者に勝つ。(2) (1) は、先の権利と両立しない特許の上の権利にも当たる。(3) 対象の取引: (a) 特許・出願・その上の権利の譲渡、(b) 担保、(c) ライセンス・サブライセンスの付与・譲渡・担保、(d) 権利者の死亡と人格代表者による帰属、(e) 移転や名義を命じる裁判所・当局の命令。(4) 登録の申請がされ未登録の取引は、(1)(a) では登録として扱う。
+（注）取得時刻は 2026-12-04 14:38〜14:44 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 14:40 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。

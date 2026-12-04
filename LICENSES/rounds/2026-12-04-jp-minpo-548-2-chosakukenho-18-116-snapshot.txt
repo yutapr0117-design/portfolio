@@ -1,0 +1,28 @@
+Source: https://laws.e-gov.go.jp/api/1/articles;lawId=129AC0000000089;article=548_2
+        https://laws.e-gov.go.jp/api/1/articles;lawId=345AC0000000048;article=18
+        https://laws.e-gov.go.jp/api/1/articles;lawId=345AC0000000048;article=116
+Law: 民法（明治二十九年法律第八十九号）・著作権法（昭和四十五年法律第四十八号）
+Articles: 民法 第五百四十八条の二, 著作権法 第十八条, 著作権法 第百十六条 (3 sections below; 4 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-04 14:40:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 5efb1103c5ce83ac739ce123683612675869ec654c6c14c8a8691c1b82b25130 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.11, 2.6, 7.2, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 民法 第五百四十八条の二 (定型約款の合意) =====
+「前項の規定にかかわらず、同項の条項のうち、相手方の権利を制限し、又は相手方の義務を加重する条項であって、」
+（注）URL: https://laws.e-gov.go.jp/api/1/articles;lawId=129AC0000000089;article=548_2 。逐語は第 2 項の冒頭だけ。要約で返ったもの: 第 1 項は、定型取引を行う合意をした者について、(一) 定型約款を契約の一部とする合意、(二) 定型約款準備者があらかじめ定型約款を契約の一部とすることを相手方に示していたこと、の 2 つの場合を挙げる（同じく要約）。第 2 項は、第 1 項にかかわらず、上の条項のうち、第一条第二項の基本原則に反して相手方の利益を不当に害するものは、合意をしなかったものとみなす（逐語の片の後の部分の要約。要約の語は取得したエージェントの言い換えで、条文の語ではない）。
+===== 著作権法 第十八条 (公表権) =====
+「著作者は、次の各号に掲げる場合には、当該各号に掲げる行為について同意したものと推定する。」
+（注）URL: https://laws.e-gov.go.jp/api/1/articles;lawId=345AC0000000048;article=18 。逐語は第 2 項の柱書きだけ。要約で返ったもの: 第 1 項は未公表の著作物を公衆に提供・提示する権利、第 2 項の各号は未公表の著作物の著作権の譲渡・美術や写真の原作品の譲渡・映画の著作権の帰属の 3 つ、第 3 項は行政機関・公文書館への提供の 5 つの場合の同意のみなし、第 4 項は情報公開の 8 つの場合の適用除外。
+===== 著作権法 第百十六条 (著作者又は実演家の死後における人格的利益の保護のための措置) =====
+「著作者又は実演家の死後においては、その遺族（死亡した著作者又は実演家の配偶者、子、父母、孫、祖父母又は兄弟姉妹をいう。以下この条において同じ。）は、」
+「著作者又は実演家は、遺言により、遺族に代えて第一項の請求をすることができる者を指定することができる。」
+（注）URL: https://laws.e-gov.go.jp/api/1/articles;lawId=345AC0000000048;article=116 。逐語は第 1 項の冒頭と第 3 項の第 1 文。要約で返ったもの: 第 1 項の続きは、第六十条・第百一条の三の違反についての第百十二条の請求と、人格権の侵害についての前条の請求を遺族ができる、という趣旨（要約）。第 2 項は請求の順位（遺言で別に定めたときはそれによる）。第 3 項の第 2 文は、指定された者の請求は死亡の年から七十年の後、または遺族がいなくなった後のいずれか遅い時に失われる、という趣旨（要約）。
+（注）取得時刻は 2026-12-04 14:38〜14:44 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 14:40 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。

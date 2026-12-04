@@ -1,0 +1,31 @@
+Source: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032042977
+        https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278958
+        https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032041412
+        https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032041407
+Law: Code de la propriété intellectuelle et Code civil (France)
+Articles: Code de la propriété intellectuelle Article L131-2, Code de la propriété intellectuelle Article L131-3, Code civil Article 1210, Code civil Article 1211 (4 sections below; 4 lines of verbatim passages, 6 note lines)
+Retrieved: 2026-12-04 14:40:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 4d1f40d3b7ea094018028d28988351846049091d2fd8e2d267353377d79f5685 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.2, 2.4, 7.1, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Code de la propriété intellectuelle Article L131-2 (contrats constatés par écrit) =====
+"Les contrats de représentation, d'édition et de production audiovisuelle définis au présent titre"
+（注）URL: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032042977 （"En vigueur depuis le 01 octobre 2016"）。識別子は CPI の目次（LEGITEXT000006069414）の逐語の頁から。要約で返ったもの: 第 1 段は上の契約と無償の上演の許諾が書面で確認されねばならないとし（"doivent être constatés par écrit" は同じ段に在る）、第 2 段は著作者の権利を移転する契約も書面とし、第 3 段はその他の場合に民法典 1359〜1362 条を当てる。
+===== Code de la propriété intellectuelle Article L131-3 (mention distincte et domaine délimité) =====
+"chacun des droits cédés fasse l'objet d'une mention distincte dans l'acte de cession"
+（注）URL: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278958 （"En vigueur depuis le 03 juillet 1992"）。要約で返ったもの: 第 1 段は、著作者の権利の移転は、移転する各権利が行為の中で別々に挙げられ、利用の範囲が広がり・目的・場所・期間について限られることを条件とする（範囲の限りの語は同じ段に在り、125 字を超えるので引いていない）。第 2 段は電報の交換、第 3 段は視聴覚の翻案権の別の書面、第 4 段は譲受人の利用の義務と収入に比例する報酬。
+===== Code civil Article 1210 (engagements perpétuels) =====
+"Les engagements perpétuels sont prohibés."
+（注）URL: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032041412 （"En vigueur depuis le 01 octobre 2016"・Section 3 La durée du contrat）。第 2 文は要約で返った: 各当事者は、期間の定めの無い契約について定める条件で、契約を終わらせることができる。識別子は目次の要約から取り、条の頁の見出しで確かめた。
+===== Code civil Article 1211 (contrat à durée indéterminée) =====
+"Lorsque le contrat est conclu pour une durée indéterminée, chaque partie peut y mettre fin à tout moment"
+（注）URL: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032041407 （"En vigueur depuis le 01 octobre 2016"）。続きは要約で返った: 契約の定める予告期間、無ければ合理的な期間を守ることを条件とする。
+（注）取得時刻は 2026-12-04 14:38〜14:44 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 14:40 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。
