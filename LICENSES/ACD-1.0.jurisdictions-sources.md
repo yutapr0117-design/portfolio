@@ -383,5 +383,12 @@ Work（データセット、文書）である。ドイツの UrhG 42 条（`rou
 
 ---
 
+### 9i. バハマ著作権法の人格権放棄の特定要件と、放棄できる権利の限定を条文で照合した（2026-12-04）
+
+バハマ著作権法（Copyright Act, Chapter 323、Act No. 8 of 1998、Act No. 2 of 2004 改正反映の LRO 1/2010 版）について、別の AI（Muse）が 2026-12-04 に政府公式 PDF（Office of the Prime Minister 収録）で 10 条・11 条・12 条・15 条・16 条・51 条を直接読んで照合した。16 条 (1) は *“A person having a right conferred under this Part may consent to the doing of any act affecting such right or may waive the rights under sections 11 and 12.”* とし、同意は Part III の権利一般に及ぶ一方、放棄できるのは 11 条（氏名表示）と 12 条（視覚芸術著作物の侮辱的取扱いへの異議）の権利だけである（13 条の虚偽帰属・14 条の写真等のプライバシーは放棄の対象に含まれない）。16 条 (2) は *“A right to which subsection (1) refers must be waived by instrument in writing signed by the person giving up the right”* とし、放棄は権利を手放す者が署名した書面によらなければならず、続けて *“must identify the specific work, and the uses of the work, to which the waiver applies, and waiver shall apply only to the work and uses identified”* とし、特定の著作物とその利用の特定を要し、放棄は特定された著作物と利用にのみ及ぶ。著作物一般・将来の著作物への包括的放棄を認める明文は 16 条には無い。11 条 (7)(a) は、契約で明示に別段の定めがある場合を除き、氏名表示権は *“a computer program, the design of a typeface or a computer-generated work”* には適用されず、12 条 (3)(a) も 12 条の権利は *“a computer program or to a computer-generated work”* には適用されないとする。15 条は 11 条〜14 条の権利は著作権が存続する間存続するとし、10 条 (1) は著作権は著作者の死の年の年末から70年で満了するとする。51 条は、16 条に基づく同意のある行為、または 16 条 (2) の書面放棄のある行為は 11 条〜14 条の権利の侵害にならないとする（放棄は 11 条・12 条のみが対象なので、13 条・14 条については同意が唯一の経路である）。
+
+**ACD への当てはめの限り**: ACD-1.5 §2.6（1.4 では §12.1）の人格権の放棄は、バハマでは 11 条・12 条の権利に限り、署名した書面で特定の著作物と利用を特定した場合にその範囲でのみ条文上の根拠を持つ。§10.1 の掲示型の dedication が 16 条 (2) の署名・特定の要件を満たすかは未確定であり、著作物一般への拡張明文も、非公式な放棄・禁反言の留保（ベリーズ 20 条 (4) 型）も 16 条には無い。他方、プログラムと computer-generated work には 11 条・12 条の権利がそもそも適用されないため、ソフトウェア中心の著作物では §2.6 の障害は大幅に小さい。13 条・14 条の権利については放棄ではなく 16 条 (1) の同意に依存する。限界: 照合したのは LRO 1/2010 版であり、Copyright (Amendment) Act, 2015（Act No. 41 of 2015）が 16 条等を改正したか・施行されたかは未確認である（同改正法は WIPO Lex 上「未統合」とされる）。読んだ範囲（10 条〜18 条・51 条）の外は主張に使わない。確定した法として書かない。
+
+---
 **Lost?** [`QUESTION-INDEX.md`](QUESTION-INDEX.md) indexes every worked entry in this directory by
 the question it answers. [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) is the jurisdiction-by-jurisdiction reading this file was split from.
