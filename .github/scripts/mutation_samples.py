@@ -604,6 +604,14 @@ _MUTATIONS_TAIL.append({
     "replace": "            elif False:\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: prepare_effect_reading の --section の切り出しで、次の 2 字下げの段で止まらない形へ —— 1.0 との読みの一覧に Still open や "
+            "Closed の段まで入り、読み手が一覧の項と取り違える (2026-12-04・議題 78)",
+    "file": ROOT / ".github" / "scripts" / "prepare_effect_reading.py",
+    "find": "        if ln.startswith(\"  \") and not ln.startswith(\"   \") and ln.strip():\n            break\n",
+    "replace": "",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
