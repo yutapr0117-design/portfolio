@@ -391,10 +391,13 @@ MUTATIONS_ARCHIVE7 = [
             "2026-11-26: FAQ の書き直しで anchor の文が過去形 (「だった」) の段に入り、468a の過去の形の除外に掛かって SURVIVED になったので、"
             "過去形の印の無い引用 (jurisdictions の 1.4 草案の訳文の条) へ移した。2026-11-30: 同段を現行法に即して言い換えたため、同じ文書の草案の「any similar right」の引用へ移した (草案として名指す引用の照合という対象は同じ)。"
             "2026-12-04: 1.5 の確定でドシエがその引用の前置きを「1.5 草案」→「ACD-1.5」へ直し、468a の照らしの外へ出て SURVIVED (anchor は残る型)。"
-            "468a が「N.M 草案」として照らす FAQ-2 の 1.4 の逐語 (11-24 に MISSED だった当の引用) へ移した",
-    "file": ROOT / "LICENSES" / "FAQ-2.md",
-    "find": "*\"a payment You agreed to make\"*",
-    "replace": "*\"a payment You agreed to receive\"*",
+            "468a が「N.M 草案」として照らす FAQ-2 の 1.4 の逐語 (11-24 に MISSED だった当の引用) へ移した。"
+            "同日の週次 probe (run 47279204483) で SURVIVED —— FAQ-2 の当の行は「*前の版*:」の段で 468a の過去の形の除外に掛かる。"
+            "手で当てたときの「捕まえた」は Check 362 の文の中の mutation の名を数えた取り違えだった。468a が実際に鳴ることを main で当てて確かめた "
+            "OSI-APPROVAL-PLAN の 1.4 の逐語へ移した",
+    "file": ROOT / "LICENSES" / "OSI-APPROVAL-PLAN.md",
+    "find": "to any material in which they hold or may hold rights",
+    "replace": "to any material in which they hold or may hold duties",
     "check": CHECK,
 },
     {
