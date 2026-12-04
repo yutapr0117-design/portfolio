@@ -593,6 +593,14 @@ _MUTATIONS_TAIL.append({
     "replace": "):",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 444m: ADOPTING の「the latest fixed version we apply ourselves (at present …」の版を、適用していない版にする —— 444m は "
+            "\"we apply ourselves\" を拾わず、1.5 を確定・適用した後も「at present ACD-1.4」が緑のまま残った (2026-12-04・捨ての木の確定で実測)",
+    "file": ROOT / "LICENSES" / "ADOPTING.md",
+    "find": f"we apply ourselves (at present {APPLIED_ID}:",
+    "replace": "we apply ourselves (at present ACD-1.0:",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
