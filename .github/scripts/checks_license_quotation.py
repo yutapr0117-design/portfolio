@@ -317,6 +317,10 @@ def run(ctx):
               "読みが追いつかない (11-19 の 468ac の型)。条ごとに最も強い別の読みを 1 行書く", blocking=False)
         _selfquote_470b(ROOT, check)
         _target_version_470c(ROOT, check)
+        # 引用と条の結び (ADVISORY・2026-12-04・機械層の献策): 本体・面・仕分けは quote_clause_binding.advisory
+        from quote_clause_binding import advisory as _adv470q
+        _ok470q, _msg470q = _adv470q(ROOT)
+        check(_ok470q, f"Check 470 (引用と条の結び・ADVISORY): {_msg470q}", f"Check 470 (引用と条の結び・ADVISORY): {_msg470q}", blocking=False)
         from _lib_quotation_faces import declared_faces_470d  # 本体は _lib_quotation_faces (2026-11-30 に移した)
         declared_faces_470d(ROOT, check, _OUTWARD470B)
         # 読み合わせの道具が範囲の中間条を落とし、小項目を条全体へ広げていた。

@@ -165,7 +165,7 @@ def tools489(draft_version: str) -> tuple:
         # 落ちた門の版を提出しない適用の版として確定する口 (議題 66・2026-12-04)
         (["prepare_version_freeze.py", "--self-test-despite-gate"], r"despite-gate self-test: 9 passed / 9"),
         (["prepare_gate_reading.py", "--self-test-new-gate"], r"new-gate self-test: 7 passed / 7"),
-        (["quote_clause_binding.py", "--self-test"], r"quote-clause binding self-test: 15 passed / 15"),
+        (["quote_clause_binding.py", "--self-test"], r"quote-clause binding self-test: 17 passed / 17"),
         (["retire_freeze_orphans.py", "--self-test"], r"retire self-test: 7 passed / 7"),
         (["prepare_effect_reading.py", "--self-test"], r"effect-reading self-test: 9 passed / 9"),
         (["fetch_osi_watch.py", "--self-test-weekly"], r"weekly pages self-test: 5 passed"),
