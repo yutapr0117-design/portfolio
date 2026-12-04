@@ -39,6 +39,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2002-08 | `license-discuss` | **観測（"why does allowing click-through licenses …" から 1 通・Behlendorf 氏 2002-08-06）** | `2002-08-license-discuss-click-through-behlendorf-ignore-observed.txt` |
 | 2007-04 | `license-discuss` | **観測（"License Proliferation Dissatisfaction" から 5 通・分類の採択、理事会が何を却下するか、承認を閉じる案）** | `2007-04-license-discuss-license-proliferation-dissatisfaction-observed.txt` |
 | 2007-06 | `license-discuss` | **観測（Phipps 氏・準拠法は名前空間の宣言・1 通）** | `2007-06-license-discuss-phipps-choice-of-law-namespace-observed.txt` |
+| 2007-06 | `license-discuss` | **観測（license-discuss 2007-06 から 1 通・DiBona 氏 2007-06-29・GPLv3 の提出と本文・§11 の downstream recipients）** | `2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt` |
 | 2007-06 | `license-discuss` | **観測（Phipps 氏・準拠法が使うたびに変わる・1 通）** | `2007-06-license-discuss-phipps-law-varying-by-use-observed.txt` |
 | 2007-06 | `license-discuss` | **観測（DiBona 氏・新しいライセンスは混乱を増やす・1 通）** | `2007-06-license-discuss-dibona-every-new-licence-confusion-observed.txt` |
 | 2007-06 | `license-discuss` | **観測（Phipps 氏・法体系は書くか何も書かないか・1 通）** | `2007-06-license-discuss-phipps-fixed-law-or-none-observed.txt` |
