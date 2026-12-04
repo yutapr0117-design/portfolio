@@ -13,7 +13,7 @@ RULE = "-" * 80
 
 
 def despite_failed_gate(undone: list[str], agenda: str, not_for_submission: bool, v: str, lic: Path,
-                        draft_text: str) -> tuple[list[str], str | None]:
+                        draft_text: str, gate_note: str | None = None) -> tuple[list[str], str | None]:
     """落ちた門の版を「提出しない・適用の版」として確定する口 (議題 66・2026-12-04・オーナーの依頼「適用は凍結した ACD-1.5」)。
 
     返り値は (残る止め, 凍結の冒頭に書く箇条)。口が通すのは、門の不合格 (「門: 門に落ちている」) と、落ちた門では書かない EFFECT-DIFF
@@ -41,6 +41,11 @@ def despite_failed_gate(undone: list[str], agenda: str, not_for_submission: bool
     passable = ("門: 門に落ちている", "ACD-" + v + "-EFFECT-DIFF.md に印", "ACD-" + v + "-EFFECT-DIFF.md: 門に落ちている")
     stop += [x for x in undone if not x.startswith(passable)]
     note = None
+    if gate_note is not None:
+        # 本文が書いた文で置き換える (2026-12-04・本文の依頼)。落ちた日と「提出の候補でない」を落とした文は通さない
+        if not (r and r["date"] and r["date"] in gate_note and "not a candidate for submission" in gate_note):
+            stop.append("--gate-note は門の読みの日と \"not a candidate for submission\" を含むこと (落ちた事実と提出しないことを冒頭から消さない)")
+        return stop, gate_note
     if r and r["date"]:
         note = (f"This text was read once at the gate before any change of the version submitted to OSI "
                 f"(LICENSES/ACD-{v}-GATE.md) and did not pass on {r['date']}: {r['high']} differences rated HIGH were not "
@@ -79,5 +84,12 @@ def selftest_errors() -> list[str]:
             with patch.object(gate, "ROOT", root):
                 stop, note = despite_failed_gate(undone, agenda, nfs, "9.9", lic, text)
             if (not stop) != ok or (ok and not (note and "did not pass on 2026-12-04" in note and "agenda 66" in note)):
+                errors.append(f"{name}: stop={stop} note={note}")
+        (lic / "ACD-9.9-GATE.md").write_text(pin + "\n" + fail + "\n", encoding="utf-8")
+        own = "This text was read at a gate on 2026-12-04 and did not pass it. It is not a candidate for submission."
+        for name, given, ok in (("本文の文で置き換える", own, True), ("限定を落とした文は止める", "This text was read at a gate.", False)):
+            with patch.object(gate, "ROOT", root):
+                stop, note = despite_failed_gate(gate_stop, "66", True, "9.9", lic, draft, given)
+            if (not stop) != ok or (ok and note != own):
                 errors.append(f"{name}: stop={stop} note={note}")
     return errors
