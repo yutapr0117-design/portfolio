@@ -608,6 +608,14 @@ _MUTATIONS_TAIL.append({
     "replace": "        found = re.findall(r\"Last modified on ([A-Za-z]+ \\d+, \\d{4})\", text) or [] and re.findall(\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 470: 作業版の読みの冊が 0 冊のとき、草案が直前の凍結版と同文かを見ずに通す形へ —— 試作が入って草案が変わっても冊が無いまま、"
+            "問いの引用の枝が空で通る (2026-12-04・1.5 の確定で 1.6 の冊が 0 冊・ドシエの指摘・本文の案)",
+    "file": ROOT / ".github" / "scripts" / "_lib_draft_books.py",
+    "find": "    if same:\n",
+    "replace": "    if True:\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
