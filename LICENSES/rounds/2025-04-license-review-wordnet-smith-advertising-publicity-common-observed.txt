@@ -1,0 +1,51 @@
+Source: OSI license-review public archive, 2025-April.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-04)
+Source-copy-mtimes-UTC: license-review-2025-April.txt=2026-10-24T12:25:25Z
+Messages: 1 selected from 5 subject-filter matches.
+Subject-filter: literal "Legacy license suggestion: WordNet"
+Selected-subjects: ["Legacy license suggestion: WordNet"]
+Senders: McCoy Smith
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From mccoy at lexpan.law  Wed Apr 30 21:28:08 2025
+From: mccoy at lexpan.law (McCoy Smith)
+Date: Wed, 30 Apr 2025 14:28:08 -0700
+Subject: [License-review] Legacy license suggestion: WordNet
+In-Reply-To: <853b0f6a-9662-4066-ba32-6ad05eed3c7f@berkus.org>
+References: 
+ <SA0P105MB03403AFB3BD7DEB220FED72CBB832@SA0P105MB0340.NAMP105.PROD.OUTLOOK.COM>
+ <f2648068-eaa0-4d85-bb2d-742e2a3ae7c2@lexpan.law>
+ <853b0f6a-9662-4066-ba32-6ad05eed3c7f@berkus.org>
+Message-ID: <e5e5148c-ca7c-4f67-bd23-139c4b2d033d@lexpan.law>
+
+"may not be used in advertising or publicity" is the important 
+qualifier. Standard copyright notice with the code isn't really that.*
+
+*this sort of limitation is pretty common, a la BSD-4.
+
+On 4/30/2025 2:18 PM, Josh Berkus wrote:
+> On 4/30/25 12:42, McCoy Smith wrote:
+>>
+>> 2. The ownership/title clause could be read to obligate modifications 
+>> to be assigned back to Princeton. Also I'm not sure what this 
+>> obligation is intended to require with regard to title to the 
+>> software: "LICENSEE agrees to preserve same" (note: that isn't an 
+>> obligation to preserve copyright notices, which is already in the 
+>> second paragraph).
+>
+> There's another kind of catch-22 problem with the last paragraph:
+>
+> "The name of Princeton University or Princeton may not be used in 
+> advertising or publicity pertaining to distribution of the software 
+> and/or database.  Title to copyright in this software, database and 
+> any associated documentation shall at all times remain with Princeton 
+> University and LICENSEE agrees to preserve same."
+>
+> I'm not sure how I can legally comply with that.  If I share the 
+> software, it has to say "Copyright Princeton University", but it also 
+> can't say it because that would be using their name?
+>
+> Am I not understanding this language?
+>
+

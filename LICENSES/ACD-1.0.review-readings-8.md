@@ -355,3 +355,20 @@ NOSA 2.0 の審査の写し（rounds/ の nosa の 23 分冊）の中に、ど�
 **この節が establish しないこと。** 1.5 の広げ方が審査で受け入れられること。Sado 氏の文が OSI の立場であること。
 
 **反映**: 1c（1.6 の変更の一覧の項 4・9・10・13 に、人格の約束を Result と間接に広げた向き・名の例外の狭まり・個人の費用・6.3 の除外を書く・本文役へ）/ B8（Sado 氏 2024-09 を支えの側、Chestek 氏 2026-06-23 の mission creep を逆側に並べる・ドシエ役へ）/ 1.6 の表の前例の列（G11・G12 = 0〔決める側〕・参加者の文は §1.528）。
+
+## 1.529 名を広告・宣伝に使わない義務は、承認済みのライセンスがよく持つ形 ——「この種の制限はよくある」（Smith 氏 2025-04）と W3C のライセンス（2024-08 に「新しいライセンスではない」と扱われた）（errata E87・1.6 の表の束 2・2026-12-04）
+
+**方法**: 1.6 の全数の表で、採掘の「決める側の前例」の列が「未」だった束 2 の E87 を埋める。E87 の中身は次のとおり。1.4 の §5.2(b)（1.5 では 5.1）は、献呈者が契約・利用規約などの付随の手段で、本文が課さない義務を課さないと約束する。そこには、虚偽の表示をしない義務の例外が無い。だから、プロジェクトの利用規約にふつうに書かれる「我々が書いた・推薦したと言わない」の 1 行が、この約束を破る（`ACD-1.0.errata-2.md` の E87）。1.6 の表は「検討して残す」としている。決める側が、名を広告・宣伝に使わない義務をどう扱ったかを探した。
+
+| 発言・本文 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| WordNet の *"may not be used in advertising or publicity"* の語について [*"is the important qualifier. Standard copyright notice with the code isn't really that."*](rounds/2025-04-license-review-wordnet-smith-advertising-publicity-common-observed.txt#L22-L23)、その脚注で [*"this sort of limitation is pretty common, a la BSD-4."*](rounds/2025-04-license-review-wordnet-smith-advertising-publicity-common-observed.txt#L25-L25) | McCoy Smith 氏 2025-04-30（license-review・WordNet の legacy の提案・2026-06 の時点の委員長） | 名を広告・宣伝に使わせない制限は、よくある形である |
+| W3C Software and Document license の [*"The name and trademarks of copyright holders may NOT be used in"*](rounds/1999-2024-license-review-w3c-software-license-observed-6of7.txt#L694-L694) *"advertising or publicity pertaining to the work without specific, written prior permission."*（Chestek 氏 2024-08-12 の委員会の勧告に付いた本文） | 承認済みの W3C のライセンス。2023 年版は委員会の勧告を受けて、理事会が [*"is not a new license"*](rounds/1999-2024-license-review-w3c-software-license-observed-7of7.txt#L19-L19) と扱った（2024-08-16） | 承認済みのライセンス自身が、名を広告・宣伝に使わない義務を課す |
+
+**ACD への当て。** (1) **E87 の向き（1.6 の試作の種・本文役と合議へ）**: 承認済みのライセンス（BSD-3-Clause の第 3 条・W3C）は、名を推薦・宣伝に使わない義務を、ライセンスそのものに書く。BSD-3-Clause の第 3 条の語は *"Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission"* で、`AS-OF-INSTRUMENTS.md` の行が SPDX の本文から 2026-09-09 に取った（`comparison.md` §1.7）。W3C の語は上の表の写しに在る。今の委員長は、その種の制限を「よくある」と書いた。ACD は本文でその義務を課さない（課さないのは ACD の設計で、利用者に有利な向き）。それでも 1.5 の 5.1 は、献呈者が付随の利用規約で同じ 1 行を課すことまで禁じる。採用者がふつうに書く行で約束を破る形は、採用の費用になる（B2）。1.6 では、5.1 に「虚偽の表示をしない（推薦・著作を装わない）という消極の義務」の例外を足す案を、試作に起こせる。E87 の訂正案（*"a negative obligation only"*）と同じ形である。(2) **1.6 の変更の一覧**: 足すなら、受け手の自由を狭めるのではなく、献呈者の約束を狭める変更だと書く。
+
+**逆側。** (1) 1.5 の 6.3 は *"Sections 2.5(c), 2.5(d), and 2.6 do not extend to a false representation that the Dedicator authored, endorsed, approved, sponsored, or is associated with a work"* と書く。推薦を装う虚偽の表示に対する法の上の請求は、約束の外で献呈者に残る。だから、BSD-3・W3C との差は「推薦の偽装を止められるか」ではなく「契約の上の義務として課せるか」だけである。止める手段（6.3 の下の法の請求）は残る（統合の指摘）。差を大きく見せない。(2) Smith 氏の文は WordNet を legacy として承認するかの議論の中の 1 文で、ACD の約束を論じたものではない。*"a la BSD-4"* の BSD-4-Clause は、承認されていない版である。(3) 例外を足すと、「虚偽の表示」の外まで義務を広げる利用規約を、献呈者が例外の名で書く余地が生まれうる。E87 の訂正案が「消極の義務だけ」と限るのは、そのためである。
+
+**この節が establish しないこと。** 5.1 の今の形が審査で退けられること。例外を足すことが承認に要ること。
+
+**反映**: 1c（1.6 草案の 5.1 に、虚偽の表示をしない消極の義務の例外を足す試作の種・E87 の訂正案の形・本文役と合議へ）/ errata E87（前例の材料をこの節に足す・Status は本文が決める）/ 1.6 の表の前例の列（E87 = §1.529）。
