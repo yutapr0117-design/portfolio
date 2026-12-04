@@ -29,7 +29,10 @@ if os.environ.get("NORMAL") == "1":
 child = subprocess.Popen([sys.executable, str(root / "descendant.py")], start_new_session=True)
 while not (root / "descendant.ready").exists():
     time.sleep(0.01)
-(root / "checker.ready").write_text(str(os.getpid()))
+# 一時 file に書いてから rename する (2026-12-04・run 47282040377): write_text は file を作ってから中身を書くので、読む側が
+#   在るが空の瞬間を読み int('') で落ちた
+(root / "checker.ready.tmp").write_text(str(os.getpid()))
+os.replace(root / "checker.ready.tmp", root / "checker.ready")
 while True:
     time.sleep(0.02)
 '''
@@ -39,7 +42,8 @@ import os, signal, time
 root = Path(os.environ["PROBE_FIXTURE"])
 signal.signal(signal.SIGTERM, signal.SIG_IGN)
 signal.signal(signal.SIGINT, signal.SIG_IGN)
-(root / "descendant.ready").write_text(str(os.getpid()))
+(root / "descendant.ready.tmp").write_text(str(os.getpid()))
+os.replace(root / "descendant.ready.tmp", root / "descendant.ready")
 was_mutated = (root / "source.txt").read_text().startswith("changed ")
 while True:
     if was_mutated and not (root / "source.txt").read_text().startswith("changed "):
@@ -53,9 +57,17 @@ def live(pid):
     except FileNotFoundError:
         return False
 
+def _ready(path) -> bool:
+    """在り、中身が pid (数字) まで書かれている (在るが空の瞬間を ready と読まない)。"""
+    try:
+        return path.read_text().strip().isdigit()
+    except FileNotFoundError:
+        return False
+
+
 def wait_for(path, proc):
     deadline = time.monotonic() + 8
-    while not path.exists():
+    while not _ready(path):
         if proc.poll() is not None or time.monotonic() > deadline:
             raise AssertionError("fixture child did not become ready")
         time.sleep(0.01)
