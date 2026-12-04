@@ -86,6 +86,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **旧い草案の file 名（案内のみ・本文ではない）** | [`ACD-1.4-DRAFT.txt`](ACD-1.4-DRAFT.txt) —— 凍結済みの 1.3 が名指すので残した |
 | **次版の草案（作業場）** | [`ACD-1.6-DRAFT.txt`](ACD-1.6-DRAFT.txt) |
 | **次版に反映するものの集約点（1.6）** | [`ACD-1.6-CHANGELIST.md`](ACD-1.6-CHANGELIST.md) |
+| 1.6 草案に入れる変更の試作（Before / After・欠陥・逆側・反例・採否） | [`ACD-1.6-CLARITY-TRIAL.md`](ACD-1.6-CLARITY-TRIAL.md) —— どの項目を試作するかは CHANGELIST の「取り込む項目の全数」の表（議題 70）が決める |
 | 1.5 の変更の記録 | [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) |
 | 合議の付表（1.5・議題 56 から） | [`ACD-1.5-CHANGELIST-2.md`](ACD-1.5-CHANGELIST-2.md) —— CHANGELIST が byte の advisory を越えたので、議題ごとの突き合わせの表はこちら |
 | ACD-1.5 と 1.4 を同じ架空の事実で比べる例（材料・本文役の作業場・入口からは引かない） | [`ACD-1.5-EXAMPLES-MATERIAL.md`](ACD-1.5-EXAMPLES-MATERIAL.md) |
