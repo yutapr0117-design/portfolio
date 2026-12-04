@@ -1,0 +1,16 @@
+Source: https://laws.e-gov.go.jp/api/1/lawdata/345AC0000000048
+Law: 著作権法（昭和四十五年法律第四十八号）
+Articles: 第百十二条 (1 sections below; 1 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-04 09:40:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 2e9f27b5586a6f95bbcce1e8ab5a9b522587f75abd6d9f31d7e9b530ec38a966 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.5 Sections 7.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 著作権法 第百十二条 (差止請求権) =====
+「著作者、著作権者、出版権者、実演家又は著作隣接権者は、その著作者人格権、著作権、出版権、実演家人格権又は著作隣接権を侵害する者又は侵害するおそれがある者に対し、その侵害の停止又は予防を請求することができる。」
+（注）第 1 項だけを取った（第 2 項は廃棄等の措置で、ここでは取っていない）。e-Gov の法令 API（https://laws.e-gov.go.jp/api/1/lawdata/345AC0000000048）の XML を WebFetch で約 4 万字ずつ読み、逐語で返った部分からだけ写した。API は「いつ時点の本文か」を示さず、施行日の確かめは無い。
+（注）取得時刻は 2026-12-04 09:39〜09:42 UTC の間（取得したエージェントの実行の時刻）。ヘッダの Retrieved の 09:40 UTC はその幅の中の 1 点で、測った時刻ではない（ヘッダは 1 つの時刻しか持てない）。
