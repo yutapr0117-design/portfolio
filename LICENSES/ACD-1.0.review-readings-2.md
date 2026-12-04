@@ -548,9 +548,9 @@ census の候補の外の未読の会話の 1 本（"License-review Digest, Vol 
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"In addition, I think there's a principle here. Extension of copyright is bad for Open Source, even if it helps us enforce our licenses more effectively. It will always work against us to a greater extent that it can be put to work for us."* | Bruce Perens 氏 2019-01-31 | **点検の材料（データ・モデル・著作権以外の権利）。** ACD はデータ、モデルの重み、著作権以外の権利（データベース権・特許など）を許諾の範囲に含める。その書き方が「そこに権利がある」と主張するように読まれれば、Perens 氏の原則に当たる。ACD の §2.7（1.0 でも §2.7）は *"This Dedication reaches only rights the Dedicator holds, now or in future."* と書き、権利があるかどうかを主張しない形を取っている |
+| [*"In addition, I think there's a principle here. Extension of copyright is bad for Open Source, even if it helps us enforce our licenses more effectively. It will always work against us to a greater extent that it can be put to work for us."*](rounds/2019-01-license-discuss-extension-of-copyright-perens-observed.txt#L35-L38) | Bruce Perens 氏 2019-01-31 | **点検の材料（データ・モデル・著作権以外の権利）。** ACD はデータ、モデルの重み、著作権以外の権利（データベース権・特許など）を許諾の範囲に含める。その書き方が「そこに権利がある」と主張するように読まれれば、Perens 氏の原則に当たる。ACD の §2.7（1.0 でも §2.7）は *"This Dedication reaches only rights the Dedicator holds, now or in future."* と書き、権利があるかどうかを主張しない形を取っている |
 
-**読み。** ACD は権利を与える文書で、権利の範囲を広げて強制する文書ではない。§2.7 は、権利が無いところに権利を主張しない形をとっており、Perens 氏の原則に合う。
+**読み。** ACD は権利を与える文書で、権利の範囲を広げて強制する文書ではない。公表版 1.4 §2.7 は献呈者が現在または将来保有する権利に届く範囲を限る。権利が作品の一部に存在するとの表明をせず、存在しない場合に既存の自由を増減しないことは §9.2 に明記されており、Perens 氏の原則に合う。
 
 **逆側。** 許諾の範囲にデータやモデルを名指すこと自体が、「それらに権利がある」という前提を置いているように読まれうる。とくに §6（TDM と機械学習）と §1.3（Work の定義）の書き方は、Perens 氏の役の審査者がまず突く所になる（模擬委員会の点検の対象）。
 
