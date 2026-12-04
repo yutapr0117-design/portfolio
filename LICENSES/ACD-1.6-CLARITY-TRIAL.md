@@ -9,6 +9,8 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 
 1.5 は 2026-12-04 に確定・凍結し、このリポジトリに適用した。1.6 の草案に入れる変更の試作をここに書く。草案を上書きせず、試作ごとに Before / After、欠陥、逆側、測定（`measure_clause_overlap.py --compare`・語数と条数）、反例、外向きの冊への当て、採否を書く。**進め方は議題 70**（`ACD-1.6-CHANGELIST.md` の合議の記録）: 本文が試作を書く → ドシエが反例（採った後の FAQ・ADOPTING・REVIEWERS・QUESTION-INDEX への当てを含む）→ 採掘が決める側の前例 → 機械層が測る → 合議で採否（採らないものも理由）→ 本文が草案と変更の一覧へ。変更の一覧の項は、効果の向き（誰に広い / 誰に狭い / 誰に重い）と、誰が得て誰が与えるかを必ず書く（1.5 の門の帰結）。
 
+**冊を分けた（2026-12-04）**: 束 L（議題 81）の試作で 800 行を越えるので、§28 から先は `ACD-1.6-SECOND-CLARITY-TRIAL.md` に書く（1.4 の SECOND / THIRD と同じ型・節番号は続き番号）。§1〜§27 への追記はこの冊のまま。
+
 試作の番号は 1.5 の T135〜T185 に続けて **T186 から**新しく振る。1.5 の試作の冊と全数の表が既に番号を振った種（T153〜T155・T170〜T185）はその番号のまま使う。節番号はこの file の中で §1 から。どの試作がどの束に入るかは `ACD-1.6-CHANGELIST.md` の「取り込む項目の全数」の表が決める。
 
 ## 1. T174 —— 2.1 第 3 文の補償の権利に時点の限りが無い（errata E96・束 3・1.5 の試作 §23 から引き継ぐ・2026-12-04・本文 28）
@@ -275,7 +277,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **測りを受けた本文の見直し（2026-12-04）**: 推しを **(vi)** に替える。理由: (iii′) は *or* の掛かりが割れ（測り）、1.7 の定義を 2.5(d) で言い直す（重なりの族 +1）。(vi) は 1 つの定義を 2 か所で使う形で、言い直しも *or* の割れも無く、線は (iii′) と同じ（後見人は子への義務に反せずには放棄も許諾もできないので入らず、契約で許諾できる親会社は入る）。逆側: (vi) は *as this Dedication states* が特許の許諾の条だけでなく放棄の条も指すので、特許の請求項の control の読みが「許諾か放棄のどちらかができれば足りる」へ少し広がる（特許は 2.1 の放棄の外なので、実際には許諾の権利で決まる —— 逐条で書く）。(iii′) を採るなら、*or that another person holds through the Dedicator* を前へ出し、長い句を最後に置く（*"a claim that the Dedicator holds, that another person holds through the Dedicator, or that the Dedicator has the right to waive or license without …"*）—— 測りの読み B が消える。
 
 **反例を受けた本文の見直し（2026-12-04・前の段）**: 推しを **(iii′) と (v) の組**に替え、(i) と (iii) を並べる（(v) は 2026-12-04 のオーナーの依頼を受けた束 L の L2 の結果 —— 1.7 の小文字の *a claim* が特許の請求項と法的な請求の 2 つの意味を持つことが、この割れの源だった）。理由: (1) 反例 (3) の回り込みは (i) の理由 (1)（特許の語の残り）を崩す —— *controls* は、関係会社を通した回り込みを塞ぐ働きを (d) でも持ちうる。(2) 承認済みのライセンスの線は「許諾できる」で引かれている —— Apache-2.0 §3 *"those patent claims licensable by such Contributor that are necessarily infringed by their Contribution"*、MPL-2.0 の *"Licensable"* は *"means having the right to grant, to the maximum extent possible, whether at the time of the initial grant or subsequently, any and all of the rights conveyed by this License."*（どちらも本文 28 がアーカイブの写しで確かめた —— license-discuss 2007-04 と license-review 2011-12）。1.7 の *controls* の定義も同じ線で、(iii′) はその線を (d) の請求に、特許の語を借りずに当てる。(3) (iii′) は後見人を外し（子が自分で持つ請求は約束の外 —— 6.1 と揃う）、許諾の権利を持つ親会社を入れる。逆側: (iii′) +約 18 語（B3）。株式の支配だけで契約上の許諾の権利を持たない親会社の関係会社の請求は (iii′) でも外に出る —— Apache・MPL の *licensable* と同じ穴で、承認済みの線に揃う代わりにその穴も揃う（逐条と一覧に書く）。(i) は語が最も短いが反例 (3) の回り込みを開く。(iii) は 1.7 の語を借りるので短い（+5 語）が、*"as Sections 2.3 and 2.4 state"* が人格の請求に当てると意味が立たない所を残す。(iv) は席 B の HIGH を逐条だけで答えることになり、*controls* が未定義か 1.7 の意味かの割れも残る。
-**前例の列（採掘）**: —（待ち）
+**前例（採掘・2026-12-04）**: Smith 氏 2020-01-01（Mulan PSL・関係で広く届く文は OSD の問いでなく「使う人が減る」問い）と、Mulan PSL v2 の *"Legal Entity means the entity making a Contribution and all its Affiliates."*（2020-02-14 に 9-0 で承認・与える側の定義の形）。後見人の場面は 0。承認済みの線（Apache-2.0 の licensable・MPL-2.0 の Licensable）は本文 28 が写しで確かめた（反例を受けた見直しの段）。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare` と `--guard`・BEFORE は 1.6 草案 52 条 3,446 語・guard は欠け 0・そろえ残し・全称の句・許可の声は 0）**: (i) −2 語。(iii′) +18 語で、重なりの族が +1（1.7 と 2.5 が *without breaching an obligation to, or incurring a payment to, another person* を共有 —— 1.7 の定義を 2.5(d) で別の場所にもう一度書く形）。**(iii′) の *or* は一意でない**: 末尾の *or that another person holds through the Dedicator* は、意図どおり *a claim* に掛かる読み（A）のほか、直前の *an obligation* に掛かる関係節とも読める（B —— 承継人の請求が (d) から落ちる）。without の条件が *holds* まで掛かるかも割れる。(v) +1 語。
 **採否（合議）**: —（待ち）
 
@@ -300,6 +302,8 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **議題 74 の条件がどう変わるか（統合の依頼）**: 議題 74 は T175 (i″) を、統合の A（「取り込まれた時、なければ提出の時」を書き切る）とドシエの *first included*（最初に取り込まれた時）の 2 条件で採った。(a) を採ると、前半（*first included*）は取り込まれた寄与の時点として残り、後半（*if … never included …, when … submitted*）は消える —— 統合の A の「書き切り」のうち、取り込まれない場合の行が要らなくなる。(b) なら議題 74 の文はそのまま。
 
 **反例（ドシエ・2026-12-04）**: (b) の重さが採用の障害（B2）として効く読み手は、特許を持つ会社の OSPO（寄与の承認の窓口）。Apache / MIT のプロジェクトでは「取り込まれたら」許諾が生じるので、社員の PR の事前審査を緩くできる。(b) では**提出の時点で**組み合わせの許諾が生じるので、PR を開く前（issue への patch の貼り付け・forum への投稿を含む・1.11）に審査が要る。1.11 の *"sent for discussion only"* の境が曖昧なほど OSPO は慎重になる —— 影響は「ACD のプロジェクトに社員を寄与させない」形で出る。採用者の数そのものではなく、採用したプロジェクトが寄与を集められるかを通じて B2 に効く。(a) で許諾の無い間ができる場面: (1) 公開の PR の枝を CI・テスター・下流の fork が取って使う間（取り込みの前）、(2) 却下された寄与を自分で組み合わせた人、(3) **受け手は「いつ取り込まれたか」を知らないと範囲が決まらない** —— 取り込みは保守者の行為で、受け手には repository の履歴でしか見えない（T175 の反例 (3) と同じ判定の負担が、(a) では許諾の有無そのものに掛かる）。(b) を支える材料: CPL・BSD+Patent の *at the time the Contribution is added* は寄与者自身の行為で決まるので、(b) は承認済みの型から大きく離れていない —— ただし「提出」は「加えた」より手前の行為、の逆側はそのとおり。
+
+**反例の 2 巡目（ドシエ・2026-12-04）**: (R5・(b) を支える) 特許を持つ C が X へ patch を出し却下された。後に fork が却下された patch を取り込む —— (b) なら X の提出の時の形との組み合わせに許諾が届き、fork の利用者が守られる。(a) なら fork の利用者は 2.3(a) の組み合わせを失う。(R6・(b) の費用) 却下された C は、取り込まれなかった提出で献呈者として縛られ続ける —— 台帳 LH-9（沈黙の同意・日 民法 548 条の 2 第 2 項の不意打ち）が、却下された寄与で強まる。C は 10.4 の別段の表示が提出の時に要ることを知らないかもしれない。(b) を採るなら、T196（寄与を場の通知の明示に結ぶ）と同じ束で決める。
 
 **反例を受けた本文の見直し（2026-12-04）**: 推しは **(b)** のまま、(a) を並べる。ただ OSPO の反例は (b) の費用を具体にした —— 合議では、(b) の費用（提出の前の審査）と (a) の費用（受け手が取り込みの時点を知らないと許諾の有無が決まらない）を並べる。(b) を採るなら、1.11 の *sent for discussion only* の境を外向きの冊（ADOPTING の寄与の段）で例示するのが条件（ドシエの PR）。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare` と `--guard`・BEFORE は 1.6 草案 52 条 3,446 語・guard は欠け 0・そろえ残し・全称の句・許可の声は 0）**: (a) −7 語（2.3(a) の置換と 2.3 末の後半を消す分）。外した文に依拠する外向きの行は 2 か所で、どちらも別の版の記述（submission-reference は 1.0、ADOPTING は 1.5）—— 書き換えは要らない。
@@ -343,7 +347,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **逆側（同じ重さで）**: (a) 受け手に狭い —— 盗まれた・漏れた写しを手にした人は、その写しの技術的手段について 5.2 の約束を受けない（Work そのものの許諾 2.2 は写しを問わないので残る）。新しい定義の文が増える（B3）。*exercising a permission given here* の範囲（許しの外の行為で提供された写しは入らない）を逐条で書く。(c) 割れが残る —— 依頼の趣旨（事前に攻め口を無くす）に合わない。
 
 **反例（ドシエ）**: —（待ち）
-**前例の列（採掘）**: —（待ち）
+**前例（採掘・2026-12-04）**: 決める側の行に *stolen / leaked / without the author's permission / unauthorized copy・distribution* をライセンスの語と同じ行で全期間当てて 1 通 —— Rosen 氏 2019-08-21（license-discuss・Libre Source License）*"In the US, this is only true for the holder of a licensed copy. You can't backup a stolen or "found" copy without a license."*。法は写しの出所で扱いを分ける —— (a) の向きを支える材料。逆側: 写しの出所を論じた文で、ライセンスの語の made available を論じた文ではない。Rosen 氏の 2019 年の役（委員・理事か）は確かめていない。ライセンスの語としての前例は 0。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare` と `--guard`・BEFORE は 1.6 草案 52 条 3,446 語・guard は欠け 0・そろえ残し・全称の句・許可の声は 0）**: (a) 1.12 の末尾に置いて +18 語。新しい句 *anyone exercising a permission given here* は、1.4 の You の定義（*any person or automated system exercising a permission given here*）の言い直しになる —— *the Dedicator or You* で足りる。置き場所: 草案が §1 の条を番号で引くのは 1.1 と 1.11 だけで、1.12 の末尾・1.2 の末尾・新しい 1.13 のどれでも番号は動かない（1.13 は条の数が 52 → 53）。
 **採否（合議）**: —（待ち）
 
@@ -428,7 +432,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **逆側（同じ重さで）**: (a) +約 11 語（B3）。名指しの列は「名指されない種類は外」と読ませる足場になりうる（*including* が例示であることで弱まる）。*unfair competition* は、5.4(a) が外す商標・名の請求と重なる所がある —— 5.4 が優先すると読めるが、重なりの境（名を使わない模倣の不正競争は約束の内、名や商標による混同は外）を逐条で書く。法域によって「不法行為」「不当利得」「不正競争」の区分が違う（例: 日本の不正競争防止法は独立の法律、英国に一般の不正競争の不法行為は無く passing off が近い）—— 名指しは英語の一般の語として読まれる。(c) 割れが残る —— 依頼の趣旨（事前に攻め口を無くす）に合わない。
 
 **反例（ドシエ）**: —（待ち）
-**前例の列（採掘）**: —（待ち。承認済みのライセンスで、約束・放棄の届く請求を種類で名指す形が在るか）
+**前例（採掘・2026-12-04）**: 承認済みの形は「法の種類」で名指し、「請求の種類」では名指さない —— CAL-1.0 §3.1(a) *"non-patent intellectual property laws"*（`rounds/2019-04-license-review-cal-approval-observed-59of61.txt`）。請求の種類（不法行為・不当利得・不正競争）を名指す承認済みの形は見つかっていない。決める側の行に *unfair competition / unjust enrichment* は全期間で 0。最も近いのは承認されなかった CC0 の *"associated claims and causes of action with respect to the Work"* と *"whether now known or unknown"*（2.5(d) の *known or unknown* はこの型）。(a) は承認済みの形より一歩先の書き方になる —— 新しさ（B10）と説明の負担の両方。法の種類で名指す形（CAL の型）を (a′) として並べる案も合議の論点。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare` と `--guard`・BEFORE は 1.6 草案 52 条 3,446 語・guard は欠け 0・そろえ残し・全称の句・許可の声は 0）**: (a) +12 語。語の重なりは 0（本文に *unfair competition*・*tort*・*enrichment* は今 0 回）。5.4(a) との重なりは語でなく中身に 3 か所: 商標や名に基づく不正競争（passing off など）は 2.5(d) が含み 5.4(a) が除く —— 5.4 の柱書が勝つので矛盾ではないが逐条に書く。*tort* は 5.4(b) の虚偽の言明の請求と重なる（5.4 が勝つ）。*unfair* は 1.6 の *rights against unfair extraction* と語を共有し、不正な抽出は Covered Right として 2.5(a) が受け持つ（5.4(a) の除外は 2.5(a) に掛からない）。
 **採否（合議）**: —（待ち）
 
@@ -448,7 +452,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **逆側（同じ重さで）**: (a) 「まだ受け取っていない者への許諾」は、許諾に相手方の受領や承諾を要する法域（独 BGB 151 条でも承諾の行為は要る・席 2 H3）では、適用の時には生じない —— その法域では (a) の文は閉じない（(ii) の行として残す）。7.2 の約束は献呈者の行為を縛るだけで、約束を破って献呈に服させずに譲渡された権利の譲受人は、なお縛られないことがある（損害賠償は献呈者に向く）。語が増える（B3）。
 
 **反例（ドシエ）**: —（待ち）
-**前例と法源（採掘）**: —（待ち）
+**前例と法源（採掘・2026-12-04・写しは PR 7536・7538 と既存の rounds）**: 著作権法 63 条の 2（`rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt`）、特許法 99 条（*「通常実施権は、その発生後にその特許権若しくは専用実施権又はその特許権についての専用実施権を取得した者に対しても、その効力を有する。」*・本文 28 が `rounds/2026-11-19-jp-chosakukenho-19-20-30-4-tokkyoho-68-78-94-99-snapshot.txt` で確かめた）、UrhG 33 条 *"Ausschließliche und einfache Nutzungsrechte bleiben gegenüber später eingeräumten Nutzungsrechten wirksam."*、PatG 15 条 3 項、BGB 151 条、CDPA s.90(4)、Patents Act 1977 s.33（登録していない先の取引は、知らずに登録した後の取得者に負ける —— 「知らなかった」が要件）、Code civil 1199 *"Le contrat ne crée d'obligations qu'entre les parties."*、CPI L613-9 *"doivent, pour être opposables aux tiers, être inscrits sur un registre"*（登録の前でも、取得の時に知っていた第三者には対抗できる —— 英 s.33 と同じ型で、ACD の通知は公なので「知っていた」側に寄る）。承認済みの前例: UPL（2015）と MIT は *"to any person obtaining a copy"* —— 「写しを得た者」に向けて許し、「適用の時に全ての者について」と書く承認済みの形は見つかっていない。(a) の 2.4 の文は承認済みの形より一歩先の書き方になる —— 新しさ（B10）の材料にも、説明の負担にもなる。
 **測定（機械層）**: —（待ち）
 **採否（合議）**: —（待ち）
 
@@ -469,7 +473,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **逆側（同じ重さで）**: (a) 受け手に狭い —— 場が ACD の通知だけを掲げ、寄与の明示を書いていなければ、寄与は献呈されない。既に ACD を使う場は CONTRIBUTING を足すことになる（このリポジトリを含む）。合意そのものの欠け（席 1 H3「DCO の署名か click-through が要る」）は語では閉じない法域が残る（(ii) の行）。(c) は Apache の承認の前例に立つが、Apache は献呈（放棄と人格権の同意）を含まない —— 放棄に明確な意思を求める法域で足りるかは、Apache の前例では答えられない。
 
 **反例（ドシエ）**: —（待ち）
-**前例と法源（採掘）**: —（待ち）
+**前例と法源（採掘・2026-12-04・写しは PR 7536・7538 と既存の rounds）**: BGB 305c 条・305 条 2 項 *"Allgemeine Geschäftsbedingungen werden nur dann Bestandteil eines Vertrags, wenn der Verwender bei Vertragsschluss"*・308 条 5 号、Code civil 1119 *"n'ont effet à l'égard de l'autre que si elles ont été portées à la connaissance de celle-ci et si elle les a acceptées."*、CPI L131-2・L131-3、民法 548 条の 2 第 2 項。Specht v. Netscape は取れなかった（未確かめ）。承認済みの前例: Apache-2.0 §5 *"Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License"* —— 最も広く使われる形も沈黙の型。ただし宛先は *to the Licensor* で、場の通知ではない。(a) は Apache より寄与者に親切な形になる（逆側: 寄与の量が減る・B2）。
 **測定（機械層）**: —（待ち）
 **採否（合議）**: —（待ち）
 
@@ -489,7 +493,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **逆側（同じ重さで）**: (a) 語が増える（B3）。列挙は「列挙の外は同意していない」と読ませうる（*including* で弱まる）。「意に沿う」の宣言は、名誉を害する利用（日 113 条 11 項）には及ばない —— 宣言が濫用への同意と読まれれば、民法 90 条の読みを強めるおそれもある。法の限りの部分（核）は (ii) の行として、2.7 の独立と 9.2 の分離が受けることを法源で確かめる。T191（2.6 の受け手の列に Result）と同じ文なので、採るなら 1 つの語にまとめる。
 
 **反例（ドシエ）**: —（待ち）
-**前例と法源（採掘）**: —（待ち）
+**前例と法源（採掘・2026-12-04・写しは PR 7536・7538 と既存の rounds）**: UrhG 39 条 1 項 *"nicht ändern, wenn nichts anderes vereinbart ist"*（予見の限定の語は条文に無い —— 縮める読みは判例と学説の側）、著作権法 59 条（一身専属・譲渡できない —— 放棄の無効の語は条文に無い）・60 条・113 条 11 項 *「著作者の名誉又は声望を害する方法によりその著作物を利用する行為は、その著作者人格権を侵害する行為とみなす。」*・116 条（遺族の自分の資格と遺言による指定）。
 **測定（機械層）**: —（待ち）
 **採否（合議）**: —（待ち）
 
@@ -508,7 +512,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **逆側（同じ重さで）**: (a) 本当に除外したい献呈者が「All rights reserved」だけを書いた場合、その意図は効かない（受け手に広い・献呈者に重い）。語が増える（B3）。
 
 **反例（ドシエ）**: —（待ち）
-**前例と法源（採掘）**: —（待ち）
+**前例（採掘・2026-12-04）**: **有利な前例が在る** —— Unicode License v3 の審査で、提出者の Smith 氏 2023-08-23 の理由の 3 *"The "All rights reserved" statement has been removed, as it is no longer required under Berne and is also misleading given the permissive nature of the license."*（`rounds/2017-11-license-review-unicode-data-files-observed-1of3.txt`・写しでは引用符が ? に化けている）。同じ文は 2023-11-12 の委員会の通（その時の委員長 Chestek 氏）にも在る。Perens 氏 2024-01-29（SADL）*"Although "All Rights Reserved" was necessary once, all rights are now reserved automatically the moment pen is set to paper"*。承認された版で、決める側の通った理由が「許容型と並ぶと誤解を招く」。逆側: Unicode は文を消したのであって、残っている表示の効果を本文で決めた例ではない。
 **測定（機械層）**: —（待ち）
 **採否（合議）**: —（待ち）
 
@@ -527,7 +531,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **逆側（同じ重さで）**: (a) 授権の有無は事実で、受け手からは見えない —— 授権の無い従業員の適用は、なお使用者を縛らない。使用者に重い（授権した適用から抜けられない）が、それは寄与の 10.4 と同じ重さ。
 
 **反例（ドシエ）**: —（待ち）
-**前例と法源（採掘）**: —（待ち）
+**前例と法源（採掘・2026-12-04・写しは PR 7536・7538 と既存の rounds）**: 著作権法 15 条 2 項（jurisdictions の写し）、民法 109 条（1 項の本文とただし書・PR 7538）。
 **測定（機械層）**: —（待ち）
 **採否（合議）**: —（待ち）
 
@@ -547,7 +551,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **逆側（同じ重さで）**: (a) 献呈者に重い —— 後で失った支配の請求項も残り、その請求項の新しい持ち主とどう並ぶかは 7.2(b)（T195）と組んで読む。共有の持分だけの許諾は、他の共有者を縛らない（共有の法の限り）。(b) を採らないので、関係会社を通した逃げ道（席 1 H2 の 1 つ目）は残る —— Apache・MPL と同じ穴。6.1 が法による許諾・禁反言・消尽まで閉じる読み（席 1 H2）は T176（6.1・束 2 の残り）で受ける。
 
 **反例（ドシエ）**: —（待ち）
-**前例と法源（採掘）**: —（待ち）
+**前例と法源（採掘・2026-12-04・写しは PR 7536・7538 と既存の rounds）**: 特許法 73 条 3 項 *「特許権が共有に係るときは、各共有者は、他の共有者の同意を得なければ、その特許権について専用実施権を設定し、又は他人に通常実施権を許諾することができない。」*（PR 7538）。
 **測定（機械層）**: —（待ち）
 **採否（合議）**: —（待ち）
 
@@ -567,7 +571,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **逆側（同じ重さで）**: (a) 名を入れたくない献呈者（匿名・仮名）がいる —— 例は型であって要件にしない（要件にすれば匿名の献呈を外す）。署名と読まれるかは法域の方式の法で決まり、550 条は電磁的記録の同視を持たない（席 3 H4）—— 閉じない所は (ii) の行。語が増える（B3）。
 
 **反例（ドシエ）**: —（待ち）
-**前例と法源（採掘）**: —（待ち）
+**前例と法源（採掘・2026-12-04・写しは PR 7536・7538 と既存の rounds）**: 17 U.S.C. 205 条 (e)、E-SIGN 15 U.S.C. 7006(5) *"an electronic sound, symbol, or process, attached to or logically associated with a contract or other record"* … *"and executed or adopted by a person with the intent to sign the record."* と 7001(a)(1) *"may not be denied legal effect, validity, or enforceability solely because it is in electronic form"*、CDPA s.87(2)、民法 550 条。承認済みの前例: UPL・MIT・ECL 1.0 は通知の雛形に *"Copyright (c) <year> <copyright holders>"* を置く —— 許諾者の名と年が通知の一部になる形は承認済みに多く、(a) はこの型に揃う。
 **測定（機械層）**: —（待ち）
 **採否（合議）**: —（待ち）
 
@@ -590,7 +594,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **逆側（同じ重さで）**: (d) *expressly* は、2.2 の *for any purpose whatsoever* から黙示の特許の許諾を言う受け手に「2.2 は特許も明示に与えている」と論じる足場を残す —— 6.1 が「語の外を与えない」と言い、2.3 が特許を別に与えるので、2.2 の語に特許は入らない（Covered Rights の定義 1.6 は特許を含まない）。(a) 6.5 の例外が 3 つになり、「6 は条件を課さない」の宣言が薄く見える —— ただし条件を課さない宣言（第 1 句）は変わらない。(c) は「減らす」と「与えない」の区別に頼り、9.1 の最も広い読みの規則とぶつかる読みを残す。T176（6.1 の黙示の排除そのものを残すか・束 2 の残り）と組む —— T176 で 6.1 を変えれば、この行も合わせて直す。
 
 **反例（ドシエ）**: —（待ち）
-**前例と法源（採掘）**: —（待ち）
+**前例（採掘・2026-12-04）**: 本文の中の関係の問いで、決める側の前例の型は「内部の矛盾」（Berkus 氏 2020-03-27 *"clauses (3) and (4) directly contradict each other"* ほか・採掘が readings-8 に置く予定）だけ。個別の前例は 0。
 **測定（機械層）**: —（待ち）
 **採否（合議）**: —（待ち）
 
@@ -610,7 +614,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **逆側（同じ重さで）**: (a) 人格・パブリシティの権利の後の持ち主を縛るのは、6.1 の「他人の権利に影響しない」の例外を 7.2 に増やす —— 人格の権利を譲れない法域では譲受人が生じず、許諾を受けた者だけが当たる。人格の権利を献呈の外に置いた線（6.4）を薄めて読ませうる（mission creep・B8）。(c) は回り込みを残す。T187 の採否（(iii′) か (i)）と合わせて決める。
 
 **反例（ドシエ）**: —（待ち）
-**前例と法源（採掘）**: —（待ち）
+**前例（採掘・2026-12-04）**: T202 と同じ —— 「内部の矛盾」の型だけで、個別の前例は 0。
 **測定（機械層）**: —（待ち）
 **採否（合議）**: —（待ち）
 
