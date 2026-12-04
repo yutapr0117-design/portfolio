@@ -175,8 +175,8 @@ public domain / dedication / waiver / CC0 / Unlicense / 0BSD のいずれも含�
 
 **ACD-1.0 §4.1 は逐語でそうなっている** —— *"worldwide, royalty-free, non-exclusive, **irrevocable,
 perpetual**, sublicensable, and transferable licence"*。§8.1 の特許許諾も同じ語を持ち、§10.4 が
-「この Dedication の下ではいかなる理由でも終了しない・Work について終了条項も復活条項も無い」と述べる。**委員長が「最小限これをすればよい」と
-述べたことを、本文が既に満たしている。**
+「この Dedication の下ではいかなる理由でも終了しない・Work について終了条項も復活条項も無い」と述べる。**元委員長の Chestek 氏（委員長の在任は 2019-02〜2025-03）が「最小限これをすればよい」と
+述べたことを、本文が既に満たしている。**（**2026-12-04 訂正**: 初版はこの人を「委員長」と書いた。2025-08 の委員長は Berkus 氏（2025-03〜2026-02・`_lib_dossier.CHAIR_TERMS`）で、下の 2026-11-16 の段の *"a bit redundant"* がその時の委員長の文である。採掘が Check 505 の当てで見つけた）
 
 ### 同じスレッドから来る、我々への警告
 
@@ -218,7 +218,7 @@ License**"*・逐語は `rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-
 これらの発言から失敗の原因を確定できない。** ACD-1.0 は撤回不能性を独立した売りとして
 提出しないが、その条文の効力や必要性が問われないことまで保証する方針ではない。
 
-**2026-11-16 に足した —— 同じ審査の逆側（`review-readings-2.md` §1.260・portfolio-2f）。** 上の読みは、委員長の「perpetual と irrevocable の語を入れればよい」を、ACD が既に満たす有利な面として取った。同じ審査で Josh Berkus 氏 2025-08-15 は *"I think it's a bit redundant for the reasons Pam gives"*、*"As far as I know, nobody has ever tried to do this; even with the various relicensings of database software, nobody has tried to claw back the old versions."* と書いた —— 撤回不能の明記そのものを「少し冗長」とし、撤回の実例は無いと言う。ACD の本文は撤回不能を §2.2・§3.1・§4.1・§8.1 の語と §10.4 で述べるので、審査者が撤回不能を新しさや長さの理由として聞けば、この読みが向く。**この通でも、撤回不能の明記を退けたとまでは読めない**: Berkus 氏の通の主な批判は MIT-I の別の義務（公の置き場から外してはならない）に向いている。ただし、これも委員会が取り下げた理由を確定する資料ではない。ACD は撤回不能を売りとして出さない、という上の段の方針と整合する。
+**2026-11-16 に足した —— 同じ審査の逆側（`review-readings-2.md` §1.260・portfolio-2f）。** 上の読みは、元委員長の Chestek 氏の「perpetual と irrevocable の語を入れればよい」を、ACD が既に満たす有利な面として取った。同じ審査で、その時の委員長の Josh Berkus 氏 2025-08-15 は *"I think it's a bit redundant for the reasons Pam gives"*、*"As far as I know, nobody has ever tried to do this; even with the various relicensings of database software, nobody has tried to claw back the old versions."* と書いた —— 撤回不能の明記そのものを「少し冗長」とし、撤回の実例は無いと言う。ACD の本文は撤回不能を §2.2・§3.1・§4.1・§8.1 の語と §10.4 で述べるので、審査者が撤回不能を新しさや長さの理由として聞けば、この読みが向く。**この通でも、撤回不能の明記を退けたとまでは読めない**: Berkus 氏の通の主な批判は MIT-I の別の義務（公の置き場から外してはならない）に向いている。ただし、これも委員会が取り下げた理由を確定する資料ではない。ACD は撤回不能を売りとして出さない、という上の段の方針と整合する。
 
 ---
 
