@@ -316,10 +316,10 @@ Short identifier: ACD-1.6
 6. LIMITS
 
   6.1  This Dedication gives nothing by implication beyond what its words give,
-       and does not displace the exhaustion of a right, or an exception or
-       limitation that a statute places on that right. This Dedication affects
-       no right held by a person other than the Dedicator, except as Section 7.2
-       states, and is no representation that the Work is free of such rights.
+       and does not displace an exception or limitation that a statute places on
+       a right, or the exhaustion of a right. This Dedication affects no right
+       held by a person other than the Dedicator, except as Section 7.2 states,
+       and is no representation that the Work is free of such rights.
 
   6.2  This Dedication grants no right in a trademark, trade name, logo, or
        personal name. Section 6.2 does not restrict nominative reference,
