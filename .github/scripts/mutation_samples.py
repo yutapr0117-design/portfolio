@@ -593,8 +593,7 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / "LICENSES" / "REVIEWERS.md",
     "find": "| §10.1 of ACD-1.4: *\"This Dedication impo",
     "replace": "| §10.2 of ACD-1.4: *\"This Dedication impo",
-    "advisory": True,
-    "check": CHECK,
+    "check": CHECK,  # 議題 83 (2026-12-05) から BLOCKING (最初に読む冊)
 })
 _MUTATIONS_TAIL.append({
     "name": "Check 489: 確定の道具が 2 つ目の差の一覧を付録へ写さない形へ —— 1.0 からの差の別 file (議題 80) が確定の日に作業中の一覧のまま残り、"
