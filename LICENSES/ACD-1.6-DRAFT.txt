@@ -91,10 +91,12 @@ Short identifier: ACD-1.6
        or personality.
 
   1.7  "Patent Claims" means claims of patents that the Dedicator owns or
-       controls, now or at any later time. The Dedicator controls a claim if,
-       and only if, at the time in question, the Dedicator has the right to
-       license it as Sections 2.3 and 2.4 state without breaching an obligation
-       to, or incurring a payment to, another person.
+       controls, now or at any later time. The Dedicator controls a claim or
+       right if, and only if, at the time in question, the Dedicator has the
+       right, without breaching an obligation to, or incurring a payment to,
+       another person, to license it as Sections 2.3 and 2.4 state if it is a
+       claim of a patent, and otherwise to make as to it the covenant in Section
+       2.5.
 
   1.8  "Result" means any model, parameter set, weight, embedding, output, or
        other data, in each case resulting, directly or indirectly, from
@@ -201,10 +203,13 @@ Short identifier: ACD-1.6
             holds through the Dedicator.
 
   2.6  Moral Rights. The Dedicator also waives all the Dedicator's Moral Rights
-       in the Work, and consents to every act, by You or by anyone who receives
-       the Work or anything derived from it, from anyone, that would otherwise
-       infringe them. The waiver, the consent, and the covenant in Section
-       2.5(c) extend to no other work of the Dedicator.
+       in the Work, and consents, at any time, including after the Dedicator's
+       death, to every act or omission, by You or by anyone who receives the
+       Work, anything derived from it, or a Result, from anyone, that would
+       otherwise infringe them, including modification, translation, combination
+       with other material, and use in training a model, whether foreseen or
+       not. The waiver, the consent, and the covenant in Section 2.5(c) extend
+       to no other work of the Dedicator.
 
   2.7  Independence. Each surrender, grant, permission, waiver, consent,
        authorisation, withdrawal, disclaimer, and covenant in this Dedication is
@@ -305,15 +310,16 @@ Short identifier: ACD-1.6
 
   5.6  Section 5.5 applies even where use of that material or service is a
        Computational Use. A copy of any part of the Work contained in that
-       material remains the Work, and nothing in Section 5.5 lets the terms it
-       names restrict what may be done with that copy.
+       material remains the Work, and nothing in Section 5.5 lets the terms or
+       measures it names restrict what may be done with that copy.
 
 6. LIMITS
 
-  6.1  This Dedication gives nothing by implication beyond what its words give.
-       This Dedication affects no right held by a person other than the
-       Dedicator, except as Section 7.2 states, and is no representation that
-       the Work is free of such rights.
+  6.1  This Dedication gives nothing by implication beyond what its words give,
+       and does not displace the exhaustion of a right, or an exception or
+       limitation that a statute places on that right. This Dedication affects
+       no right held by a person other than the Dedicator, except as Section 7.2
+       states, and is no representation that the Work is free of such rights.
 
   6.2  This Dedication grants no right in a trademark, trade name, logo, or
        personal name. Section 6.2 does not restrict nominative reference,
@@ -334,7 +340,7 @@ Short identifier: ACD-1.6
        assert; it grants no such permission.
 
   6.5  Section 6 imposes no condition upon You, and, except as Section 6.3
-       states, nothing in it reduces what any other Section gives.
+       states, takes away nothing that another Section gives by its words.
 
 7. DURATION AND PERSONS BOUND
 
