@@ -734,7 +734,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"The CNRI is written as a clickwrap agreement, rather than as a license. Does this make it problematic to approve?"* | Josh Berkus 氏 2026-03-20 | 審査者は、同意の手順を求める形を、それだけで問いにする。ACD の §2.3 は *"This Dedication takes effect without any act of acceptance by You."* と書き、問いの対象にならない |
+| *"The CNRI is written as a clickwrap agreement, rather than as a license. Does this make it problematic to approve?"* | Josh Berkus 氏 2026-03-20 | 審査者は、同意の手順を求める形を、それだけで問いにする。ACD の §2.3 は *"This Dedication takes effect without any act of acceptance by You."* と書き、クリックによる同意を利用条件としない。Berkus 氏の通は CNRI の形式が承認上の問題になるかという問いで、判断の結論ではない。ACD でも、受諾を要しないことと、免責や約束が各法域で効くかとは別の問いである |
 | *"A "clickwrap" requirement would violate the OSD, and this was the point of the only amendment to the OSD ever made, OSD 10"*、続く通で *"I don't think a "clickwrap or usewrap" clause as we have here violates OSD 10 but I suppose it's debatable."* | Richard Fontana 氏 2026-03-20 | **有利な面。** OSD 10 の唯一の改正は同意の手順を狙ったもので、ACD は手順を一切求めない（`ACD-1.0.submission-osd.md` の OSD 10 の行と同じ根拠）。Fontana 氏は「使えば同意したとみなす」型（usewrap）も議論の余地ありとした。ACD はみなしの同意も置かない |
 | *"I would say it doesn't because the clickwrap is in the alternative, "or by copying ...." … since there is a way to agree to the license, GUI or not, I would say it doesn't violate OSD10."* | Pamela Chestek 氏 2026-03-20 | Chestek 氏の基準は「GUI に依らない同意の道が在るか」である。ACD は同意そのものを要らないとするので、この基準の外に在る |
 
