@@ -33,6 +33,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-07〜10 | `license-review` | **観測（PPPL BSD-3 の提出から 4 通・名前だけが違う同じライセンスは承認しない、著作権者の表示はライセンスの外に置く、名は steward が決める）** | `2025-07-to-10-license-review-pppl-same-license-new-name-observed.txt` |
 | 2025-07 | `license-review` | **観測（The Better Attribution License の審査から 1 通・Chestek 氏 2025-07-19・起草の型）** | `2025-07-license-review-better-attribution-chestek-drafting-conventions-observed.txt` |
 | 2025-08 | `license-review` | **観測（Berkus 氏の 1 通・撤回不能の明記は少し冗長、撤回の実例は無い）** | `2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt` |
+| 2025-08 | `license-review` | **観測（license-review 2025-08 の MIT-I から 1 通・Chestek 氏 2025-08-15・surplusage, circular・perpetual と irrevocable の語）** | `2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt` |
+| 2025-08 | `license-review` | **観測（license-review 2025-08 の MIT-I から 1 通・Smith 氏 2025-08-14・may not revoke は冗長）** | `2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt` |
 | 2026-03 | `license-review` | **観測（CNRI-Python-GPL-Compatible の提出から 4 通・clickwrap の文と OSD 10、同意の別の道が在れば反しないという読み）** | `2026-03-license-review-cnri-python-clickwrap-osd10-observed.txt` |
 | 2026-01 | `license-discuss` | **観測（Project Tick の草案から Perens 氏の 1 通・選択で起動する条項はライセンスを増やす、提出の前に法律家を使え）** | `2026-01-license-discuss-project-tick-attorney-observed.txt` |
 | 2026-01〜02 | `license-review` | **観測（Project Tick の提出から 2 通・提出した文は変えられない、`license-discuss` で固めてから出す、否決の勧告と既存のライセンスか法律家か）** | `2026-01-to-04-license-review-project-tick-discuss-first-observed.txt` |
@@ -52,6 +54,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2023-11〜2024-01 | `license-review` | **観測（Blue Oak の審査から承認の告知まで・6 通）** | `2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` |
 | 2023-12 | `license-discuss` | **観測（2023-12 の `license-discuss` から 2 通・承認した本文と管理者の版の食い違い）** | `2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Smith 氏 2024-01-29・法律家のレビューは提出の要件）** | `2024-01-license-discuss-sadl-smith-legal-review-requirement-observed.txt` |
+| 2024-02 | `license-review` | **観測（license-review 2024-02 の Zeppelin から 1 通・Chestek 氏 2024-02-25・contribution が定義されていない）** | `2024-02-license-review-zeppelin-chestek-contribution-not-defined-observed.txt` |
+| 2024-01 | `license-discuss` | **観測（license-discuss 2024-01 の SADL から 1 通・Berkus 氏 2024-01-29・AI/ML の条件は強制できないだろう・版の権威）** | `2024-01-license-discuss-sadl-berkus-ai-ml-clause-unenforceable-version-authority-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Perens 氏 2024-01-29・法律家の作ったライセンス・献呈）** | `2024-01-license-discuss-sadl-perens-legal-professional-observed.txt` |
 | 2024-11 | `license-discuss` | **観測（学術医療機関が特許の許諾を狭める案・3 通）** | `2024-11-license-discuss-academic-medical-center-patents-observed.txt` |
 | 2026-11-16 | FSF・Debian | **観測（FSF の license-list の CC0・Unlicense・公有の項と、Debian Wiki の DFSGLicenses の公有の段・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-16-fsf-license-list-and-debian-dfsg-public-domain-snapshot.txt` |
@@ -181,6 +185,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-15 | OSI 理事会 | **観測（2026-09-24 の議事録・オーナーがブラウザから写した本文）** | `2026-11-15-osi-board-minutes-2026-09-24-snapshot.txt` |
 | 2026-11-07 | SPDX | **観測（収録基準の現行と前の版）** | `2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt` |
 | 2020-03〜04 | `license-review` | **観測（Unlicense の審査から引いた 4 通）** | `2020-03-to-04-license-review-unlicense-cited-observed.txt` |
+| 2020-03 | `license-review` | **観測（license-review 2020-03 の OSSN から 1 通・Berkus 氏 2020-03-27・条どうしの矛盾）** | `2020-03-license-review-ossn-berkus-clauses-contradict-observed.txt` |
 | 2020-03 | `license-discuss` | **観測（Berkus 氏の 1 通・公開されたライセンスは共同体全体のもの）** | `2020-03-license-discuss-aal-berkus-name-belongs-community-observed.txt` |
 | 2020-03 | `license-discuss` | **観測（Berkus 氏の 1 通・承認済みの AAL はもはや大きく使われていない）** | `2020-03-license-discuss-aal-berkus-no-significant-use-observed.txt` |
 | 2020-03 | `license-discuss` | **観測（Smith 氏の 1 通・承認済みの AAL の作者は法律家ではないと OSI のサイトが書く）** | `2020-03-license-discuss-aal-smith-non-attorney-author-observed.txt` |
@@ -289,6 +294,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2023-02 | `license-discuss` | **観測（license-discuss 2023-02 の Apache 2.0 の特許の範囲から 1 通・ygrex908・narrow と wide の 2 つの型）** | `2023-02-license-discuss-apache-scope-ygrex-narrow-wide-groups-observed.txt` |
 | 2023-02 | `license-discuss` | **観測（Chestek 氏の 1 通・放棄できない責任と、「法の許す限り」の句が国によっては句ごと無視されること）** | `2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt` |
 | 2023-08 | `license-review` | **観測（Smith 氏の 1 通・特許の否認は承認できない、コンテンツのライセンスを除くなら方針として決めよ）** | `2023-08-license-review-mulan-owl-smith-content-patent-observed.txt` |
+| 2023-10 | `license-discuss` | **観測（license-discuss 2023-10 の Evaluating the Enforceability から 1 通・Berkus 氏 2023-10-25・強制できない文に頼る OSD 適合は適合しない）** | `2023-10-license-discuss-enforceability-berkus-osd-only-by-unenforceable-text-observed.txt` |
 | 2023-08 | `license-review` | **観測（license-review 2023-08 の Mulan OWL から 1 通・Chestek 氏・特許の留保は OSD 6・7・8 違反）** | `2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt` |
 | 2023-08 | `license-review` | **観測（Berkus 氏の 1 通・コンテンツのライセンスの承認の基準は未整備で、作るのは大きな作業）** | `2023-08-license-review-mulan-owl-berkus-content-criteria-observed.txt` |
 | 2023-02 | `license-review`（観測）| **Mulan Open Works Licenses 4 本の承認審査 14 通 → 観測保存（2/11 部）** | **同じスレッドの 2/11 部。** 本文は無改変で、11 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
@@ -305,6 +311,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-09-11 | `license-review`（観測）| **委員会の Tiwaz への保留（Berkus 氏の報告）→ 観測保存** | *"voted to \*defer\* any recommendation"* と、解く条件 *"one or more projects begin using this license or express an interest in doing so"* が在る。B2 に効く決定で、窓の外にあって 14 か月未収録だった（`board-decisions.md` §2c / `against.md` #285）|
 | 2025-09 | `license-review` | **観測（Smith 氏の 1 通・語の使い方の不一致）** | `2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt` |
 | 2025-10 | `license-review` | **観測（Orivex への Piana 氏の所見 1 通・licensor と貢献者の扱いの差は OSD 5 に触れうる、改変物を頒布する語）** | `2025-10-license-review-orivex-licensor-contributor-observed.txt` |
+| 2025-10 | `license-discuss` | **観測（license-discuss 2025-10 の PUWL から 1 通・Chestek 氏 2025-10-06 14:09・fullest extent の句は冗長）** | `2025-10-license-discuss-puwl-chestek-fullest-extent-surplusage-observed.txt` |
 | 2025-11 | `license-discuss` | **観測（TERO-GL から Smith 氏の 1 通・特許の明示の否定と OSD 1・7）** | `2025-11-license-discuss-tero-gl-smith-denies-patent-rights-osd-1-7-observed.txt` |
 | 2025-10 | `license-review` | **観測（Orivex OSN-1.0 の審査から Chestek 氏の 1 通・拘束しない節と特許の語）** | `2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt` |
 | 2025-10 | `license-discuss` | **観測（PUWL の議論から 1 通・Chestek 氏 2025-10-16・ChatGPT の文の目的は何か）** | `2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt` |

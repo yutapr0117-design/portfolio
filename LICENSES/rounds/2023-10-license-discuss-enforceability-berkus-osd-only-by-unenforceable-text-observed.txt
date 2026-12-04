@@ -1,0 +1,46 @@
+Source: OSI license-discuss public archive, 2023-October.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-04)
+Source-copy-mtimes-UTC: license-discuss-2023-October.txt=2026-10-24T12:28:44Z
+Messages: 1 selected from 7 subject-filter matches.
+Subject-filter: literal "Evaluating the Enforceability of a License"
+Selected-subjects: ["Evaluating the Enforceability of a License Should Not be a Criteria for OSI License Review"]
+Senders: Josh Berkus
+Position: Not addressed to us. Observed. The message is kept whole, including the passage it quotes inline.
+
+----- begin verbatim -----
+From josh at berkus.org  Wed Oct 25 20:25:41 2023
+From: josh at berkus.org (Josh Berkus)
+Date: Wed, 25 Oct 2023 13:25:41 -0700
+Subject: [License-discuss] Evaluating the Enforceability of a License
+ Should Not be a Criteria for OSI License Review
+In-Reply-To: <c6761a2e-cc26-4503-8dea-6f3d0715f542@whonix.org>
+References: <c6761a2e-cc26-4503-8dea-6f3d0715f542@whonix.org>
+Message-ID: <3348d286-9929-4af0-9184-35ccdee6f101@berkus.org>
+
+On 10/7/23 22:25, Patrick Schleizer via License-discuss wrote:
+> 
+> Concerns regarding the enforceability of a license, especially across 
+> different jurisdictions, should not be a determinant in the approval or 
+> rejection of a license. Enforceability can vary significantly across 
+> different regions due to the diverse legal landscapes, making it a less 
+> consistent metric for license review. The issue lies in the fact that 
+> enforceability is largely subjective and lacks an independent, quick 
+> reproducible testing framework
+
+Nothing else in the OSD includes an "independent, quick[ly] 
+reproduceable testing framework".  Why should enforceability?
+
+Nor can you separate enforceability from OSD evaluation.  If the license 
+complies with the OSD only by means of legal text that is unenforceable 
+in a majority of the world, then it doesn't comply with the OSD.  The 
+author's intent doesn't matter if they weren't successful.
+
+We also regularly have licenses submitted that aren't written with legal 
+advice and are so poorly drafted that they would not be enforceable 
+anywhere at all.  Do you really think that the OSI should approve these?
+
+-- 
+Josh Berkus
+
+
+
