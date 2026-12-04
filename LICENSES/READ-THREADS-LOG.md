@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READ-THREADS-LOG.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-03
+last-updated: 2026-12-04
 canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の唯一の「読んだ」の源) / LICENSES/AS-OF.md (「未読スレッドの残り」の件数と直近の 1 件)
 ---
 
@@ -17,6 +17,10 @@ canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の�
 
 **新しく読んだら**: この一覧の先頭に 1 件を足し、`AS-OF.md` のセルの「直近の 1 件」と件数を入れ替える。
 件名は同じ commit で `READ-THREADS.txt` にも足す（census が「読んだ」と数えるのはそちらだけ）。
+
+## 2026-12-04 の読了（新しいものが上）
+
+- 2026-12-04 に 2026-12-04 00:33 UTC の取得で license-discuss 2026-12 に足された 1 通（Roland Turner 氏 2026-12-03・"Comments on Apertus LLM Acceptable Use Policy" の続き・決める側ではない）を読んだ。参照で取り込んだ条項を後から変えられるなら取り込む側は OSD 適合と言えない、という論点は `review-corpus.md` R2（Chestek 氏 2025-02）と `ACD-1.4-UNIQUE-READING.md` の §15.5 の行が既に持つので節は立てない。候補は 861 → 861・今回の census による再集計
 
 ## 2026-12-03 の読了（新しいものが上）
 
