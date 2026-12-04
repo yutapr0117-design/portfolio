@@ -26,6 +26,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-12 | `license-discuss` | **観測（Berkus 氏の 1 通・OSD 違反ではないが no-op）** | `2025-12-license-discuss-contributor-clauses-berkus-noop-observed.txt` |
 | 2025-12 | `license-discuss` | **観測（Berkus 氏の 1 通・貢献の条項はライセンスに場所が無い）** | `2025-12-license-discuss-contributor-clauses-berkus-opener-observed.txt` |
 | 2026-06 | `license-review` | **観測（The Mutualist License の審査から 3 通・語の正確さ、解釈の規則は語の不明確さを補わない、専門家の読み）** | `2026-06-license-review-mutual-drafting-and-canons-observed.txt` |
+| 2026-06 | `license-discuss` | **観測（license-discuss 2026-06 の Linkumori から 1 通・Chestek 氏 2026-06-23・mission creep と excessively wordy）** | `2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt` |
 | 2026-06 | `license-discuss` | **観測（license-discuss 2026-06 の Linkumori から 1 通・Vidal 氏 2026-06-23・十分に練ってから戻せ）** | `2026-06-license-discuss-linkumori-vidal-thoroughly-developed-observed.txt` |
 | 2025-12 | `license-discuss` | **観測（"Total Reciprocity Public License (TRPL v1.0)" から 3 通・出力を派生物とみなす条は使用の制限か、ライセンスが法の語を作り直すこと）** | `2025-12-license-discuss-trpl-functional-output-observed.txt` |
 | 2025-12 | `license-discuss` | **観測（同じ会話から 2 通・同じ誤解がほぼ月に一度来ること、出力への条件は契約でしか働かず同意した者しか縛らないこと）** | `2025-12-license-discuss-trpl-once-a-month-and-contract-observed.txt` |

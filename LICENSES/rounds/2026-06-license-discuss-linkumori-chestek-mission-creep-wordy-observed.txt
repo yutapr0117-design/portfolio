@@ -1,0 +1,670 @@
+Source: OSI license-discuss public archive, 2026-June.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-04)
+Source-copy-mtimes-UTC: license-discuss-2026-June.txt=2026-10-24T12:25:16Z
+Messages: 1 selected from 10 subject-filter matches.
+Subject-filter: literal "Linkumori Free License"
+Selected-subjects: ["Linkumori Free License, Version 1.0 \u2013 Submission for OSI Review"]
+Senders: Pamela Chestek
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Tue Jun 23 16:09:58 2026
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Tue, 23 Jun 2026 09:09:58 -0700
+Subject: [License-discuss] =?utf-8?q?Linkumori_Free_License=2C_Version_?=
+ =?utf-8?q?1=2E0_=E2=80=93_Submission_for_OSI_Review?=
+In-Reply-To: 
+ <CAPePE0LbdSGpmox-kH17z+JuT2w5VcZeW7GCHTuh7W+wF15KHQ@mail.gmail.com>
+References: 
+ <CAPePE0LzffXBD-6QwcY9YC0CAiF8TkWbiGcpJsPv-cuRGycFWQ@mail.gmail.com>
+ <CAPePE0KzZ7wPv_KDyLfHNMao5TWUfa5-34umV2VepZoofa0b-A@mail.gmail.com>
+ <06d7d86c-b607-4f96-bb4a-9c7cf5e1e1a1@chesteklegal.com>
+ <CAGT84B3eeSMvUZKvPzTM4nVrHskp0-B-rVhbhRe_nsBS8DjnHg@mail.gmail.com>
+ <CAPePE0LbdSGpmox-kH17z+JuT2w5VcZeW7GCHTuh7W+wF15KHQ@mail.gmail.com>
+Message-ID: <2141ecba-2edd-47a4-a897-f44b1e35c961@chesteklegal.com>
+
+Please do not ask for review until you have finalized your work. The 
+people who review these licenses are doing it out of the goodness of 
+their heart, taking time away from their other activities to help. I 
+spent several hours on my last review, only to find out that you were 
+still substantially revising the license. Let us know when you have a 
+final draft.
+
+That said, your license seems to be undergoing substantial mission 
+creep. You originally said it was to address the problem of attribution 
+in a web-based context, but now you have added moral rights, a secondary 
+license clause, and I don't know what else. It is now 3888 words, longer 
+than the GPLv3. It is excessively wordy and proscriptive. These 
+qualities mean that no one other than you will ever use this license, so 
+it does not seem to be a good candidate for approval.
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+4641 Post St.
+Unit 4316
+El Dorado Hills, CA 95762
++1 919-800-8033
+pamela at chesteklegal.com
+www.chesteklegal.com
+
+On 6/23/2026 3:12 AM, subham mahesh wrote:
+> Subject: Linkumori Free License v1.0 — Updated Draft (Secondary 
+> License Clause Added)
+>
+> Hi
+>
+> Attached is the latest draft of the Linkumori Free License, Version 
+> 1.0, in both HTML and plain text.
+>
+> A few notes on what's changed from the earlier draft:
+>
+> 1. Moral Rights (Section 9). Going through the previous draft, I 
+> flagged the moral rights language as needing tighter drafting. Wanted 
+> to call this out specifically so it gets a closer look before we treat 
+> this version as final.
+>
+> 2. Secondary License clause (Section 11(b)). Section 4 requires a 
+> visible attribution notice for the Work when it's redistributed via a 
+> website (a footer/credits notice plus a stable URL hosting the full 
+> license text). That requirement doesn't sit well with GNU/FSF-style 
+> copyleft licenses (GPL, LGPL, AGPL) — their terms aren't built to 
+> accommodate an added attribution condition like that, which made 
+> combining the Work with GPL-licensed code legally awkward. To resolve 
+> this, I added a Secondary License mechanism modeled on the MPL's 
+> approach: when the Work is combined with a GPL/LGPL/AGPL-licensed work 
+> into a Larger Work, the distributor may additionally offer the Work 
+> under that Secondary License. This gives downstream recipients the 
+> choice of complying with our license or the Secondary License, which 
+> clears the compatibility problem without watering down Section 4 for 
+> everyone else.
+>
+> 3. Warranty, Liability, and Governing Law restructured (Sections 
+> 12–15). The disclaimer and limitation of liability were previously 
+> combined in a single section; they're now split, following the Apache 
+> License 2.0 structure, into Section 12 (Disclaimer of Warranty), 
+> Section 13 (Limitation of Liability), and Section 14 (Accepting 
+> Warranty or Additional Liability, covering a distributor who chooses 
+> to offer support or indemnity on their own behalf). The Governing Law 
+> and Venue clause is now Section 15.
+>
+> 4. Section 3 (Redistributions in Source Code Form). Added an explicit 
+> requirement that You must give any other recipients of the Work or 
+> Derivative Works a copy of this License.
+>
+> Let me know your thoughts, especially on the moral rights section, 
+> before we lock this version in.
+>
+> Sincerely,
+> Subham Mahesh
+> Law Student, CPJ College of Higher Studies & School of Law
+> Guru Gobind Singh Indraprastha University, Narela, Delhi
+> BA Social Science, Ambedkar University Delhi
+>
+> DISCLAIMER: This submission and any statements made herein do not 
+> constitute legal advice and should not be relied upon as such. The 
+> analysis provided reflects the personal academic views of the 
+> submitter and is intended solely for the purpose of OSI license 
+> review. Individuals and organizations seeking guidance on licensing 
+> matters are encouraged to consult a qualified legal professional.
+>
+>
+>   Linkumori Free License
+>
+> Version 1.0, June 2026
+>
+> Copyright 2026 Linkumori
+> Everyone is permitted to copy and distribute verbatim copies of this 
+> license document, but changing it is not allowed.
+>
+>
+>     Definitions
+>
+> “License”
+>     means the terms and conditions for use, reproduction, and
+>     distribution as defined in this document.
+> “Work”
+>     shall mean the work of authorship, whether in Source or Object
+>     form, made available under the License.
+> “Larger Work”
+>     means a work that combines the Work with other material, in a
+>     separate file or files, where that other material is not governed
+>     by the terms of this License as granted by the Licensor or any
+>     Contributor.
+> “You” (or “Your”)
+>     means an individual or Legal Entity exercising permissions granted
+>     by this License.
+> “Licensor”
+>     means the copyright owner or entity authorized by the copyright
+>     owner that is granting this License.
+> “Legal Entity”
+>     means the union of the acting entity and all other entities that
+>     control, are controlled by, or are under common control with that
+>     entity. For the purposes of this definition, “control” means (i)
+>     the power, direct or indirect, to cause the direction or
+>     management of such entity, whether by contract or otherwise, or
+>     (ii) ownership of fifty percent (50%) or more of the outstanding
+>     shares, or (iii) beneficial ownership of such entity.
+> “Contributor”
+>     means the Licensor and any individual or Legal Entity on behalf of
+>     whom a Contribution has been received by the Licensor and
+>     subsequently incorporated within the Work.
+> “Contribution”
+>     means any work of authorship, including the original version of
+>     the Work and any modifications or additions to that Work or
+>     Derivative Works thereof, that is intentionally submitted to the
+>     Licensor for inclusion in the Work by the copyright owner or by an
+>     individual or Legal Entity authorized to submit on behalf of the
+>     copyright owner. For the purposes of this definition, “submitted”
+>     means any form of electronic, verbal, or written communication
+>     sent to the Licensor or its representatives, including but not
+>     limited to communication on electronic mailing lists, source code
+>     control systems, and issue tracking systems that are managed by,
+>     or on behalf of, the Licensor for the purpose of discussing and
+>     improving the Work, but excluding communication that is
+>     conspicuously marked or otherwise designated in writing by the
+>     copyright owner as “Not a Contribution.”
+> “Derivative Works”
+>     means any work, whether in Source Code Form or Binary Form, that
+>     is based on (or derived from) the Work and for which the editorial
+>     revisions, annotations, elaborations, or other modifications
+>     represent, as a whole, an original work of authorship. For
+>     purposes of this License, Derivative Works do not include works
+>     that remain separable from, or merely link (or bind by name) to
+>     the interfaces of, the Work and Derivative Works thereof.
+> “Source Code Form”
+>     means the preferred form of the Work for making modifications,
+>     including but not limited to human-readable source code,
+>     documentation source, and configuration files.
+> “Binary Form”
+>     means any form of the Work resulting from mechanical
+>     transformation or translation of a Source Code Form, including but
+>     not limited to compiled object code, minified or transpiled code,
+>     generated documentation, and conversions to other media types.
+> “Publicly Accessible”
+>     means accessible to any member of the general public, by any
+>     means, regardless of whether access requires registration,
+>     payment, or authentication, so long as such registration, payment,
+>     or authentication is itself generally available to any member of
+>     the public who seeks it, rather than limited to a specific,
+>     individually identified person or a closed group of authorized
+>     recipients.
+> “Geoblocking”
+>     means any technical or contractual measure that restricts or
+>     prevents access to the Work, in whole or in part, based on the
+>     geographic location of a user or recipient, whether implemented to
+>     comply with applicable law or as a matter of Your own business or
+>     operational decision, including restrictions based on Internet
+>     Protocol address, mobile network or carrier, device or account
+>     region settings, payment instrument issuing country, or similar
+>     location signals.
+> “Secondary License”
+>     means either the GNU General Public License, Version 2.0, the GNU
+>     Lesser General Public License, Version 2.1, the GNU Affero General
+>     Public License, Version 3.0, or any later versions of those licenses.
+>
+>
+>     1. Grant of Copyright License
+>
+> Subject to the terms and conditions of this License, each Contributor 
+> hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, 
+> royalty-free, irrevocable copyright license to reproduce, prepare 
+> Derivative Works of, publicly display, publicly perform, sublicense, 
+> and distribute the Work and such Derivative Works in Source Code Form 
+> or Binary Form. You may add Your own copyright statement to Your 
+> modifications and may provide additional or different license terms 
+> and conditions for use, reproduction, or distribution of Your 
+> modifications, or for any such Derivative Works as a whole, provided 
+> Your use, reproduction, and distribution of the Work otherwise 
+> complies with the conditions stated in this License.
+>
+>
+>     2. Grant of Patent License
+>
+> Subject to the terms and conditions of this License, each Contributor 
+> hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, 
+> royalty-free, irrevocable (except as stated in this Section) patent 
+> license to make, have made, use, offer to sell, sell, import, and 
+> otherwise transfer the Work, where such license applies only to those 
+> patent claims, both currently owned by the Contributor and acquired in 
+> future, licensable by such Contributor that are necessarily infringed 
+> by their Contribution(s) alone or by combination of their 
+> Contribution(s) with the Work to which such Contribution(s) was 
+> submitted. This grant does not include claims that would be infringed 
+> only as a consequence of further modification of the Work. If You or 
+> Your agent or exclusive licensee institute or order or agree to the 
+> institution of patent litigation or any other patent enforcement 
+> activity against any entity (including a cross-claim or counterclaim 
+> in a lawsuit) alleging that the Work or any Contribution incorporated 
+> within the Work constitutes direct or contributory patent 
+> infringement, or inducement of patent infringement, then any patent 
+> rights granted to You under this License for the Work shall terminate 
+> as of the date such litigation is filed.
+>
+>
+>     3. Redistributions in Source Code Form
+>
+> Redistributions of the Work in Source Code Form, including in the 
+> Source Code Form of any Derivative Works that You distribute, must 
+> retain the copyright notice and this License, together with all 
+> copyright, patent, trademark, and attribution notices appearing in the 
+> Source Code Form of the Work, excluding those notices that do not 
+> pertain to any part of the Derivative Works. You must give any other 
+> recipients of the Work or Derivative Works a copy of this License. 
+> Compliance with this Section is a condition of the rights and licenses 
+> granted under both Section 1 and Section 2.
+>
+>
+>     4. Redistributions via Website or Webpage
+>
+> For purposes of this License, redistribution of the Work via a website 
+> or web application occurs whenever a user’s browser receives a copy of 
+> the Work, in Source Code Form or Binary Form, as part of using a 
+> Publicly Accessible website or web application — including on initial 
+> page load and through any subsequent or on-demand transfer, such as 
+> dynamic imports, code-split bundles, service workers, or web workers. 
+> Compliance with this Section is a condition of the rights and licenses 
+> granted under both Section 1 and Section 2. Where such redistribution 
+> occurs, the following conditions apply:
+>
+>
+>       (a) Responsible Party
+>
+> The obligations of this Section fall on the operator of the website or 
+> web application that causes the Work to be delivered to the user (the 
+> “Publisher”). Where the Work is served through a content delivery 
+> network or other hosting intermediary acting solely at the Publisher’s 
+> direction and without modifying the Work, that intermediary bears no 
+> obligation under this Section.
+>
+>
+>       (b) Visible Notice
+>
+> The Publisher must include, within the content rendered to the user by 
+> the website or web application — in a place reasonably likely to be 
+> encountered during ordinary use, such as a footer, credits page, 
+> settings panel, or comparable location — a statement that the website 
+> or web application incorporates the Work and is governed in part by 
+> this License. A notice satisfies this subsection only if it forms part 
+> of the content presented to the user; a notice present solely in the 
+> Source Code Form, markup comments, metadata, or HTTP headers does not 
+> satisfy this subsection.
+>
+>
+>       (c) Full Text Availability
+>
+> The Publisher must make the copyright notice and this License 
+> available in full at a stable, Publicly Accessible URL referenced by 
+> the notice required under subsection (b). This URL may be hosted on 
+> any domain or subdomain the Publisher Controls and need not match the 
+> domain from which the Work is served. For purposes of this subsection, 
+> “Controls” means that the Publisher (i) is the registrant, or holds a 
+> registration, lease, or similar contractual right, in the domain; or 
+> (ii) has, through a hosting, platform, or similar service, the 
+> practical ability to publish, modify, or remove content served at that 
+> domain or subdomain, regardless of whether the Publisher holds the 
+> underlying domain registration. The Publisher must maintain this URL 
+> as Publicly Accessible for as long as the Work continues to be 
+> redistributed under this Section, subject to subsection (e).
+>
+>
+>       (d) Embedded Notice (Optional)
+>
+> In addition to, and not as a substitute for, subsections (b) and (c), 
+> the Publisher may embed a copyright notice and reference to this 
+> License as a comment within the Source Code Form or Binary Form of the 
+> Work as delivered to the user’s browser. Compliance with subsections 
+> (b) and (c) is not excused by the absence, removal, or obscuring of 
+> any such embedded comment during minification, transpilation, 
+> bundling, or similar mechanical transformation.
+>
+>
+>       (e) Temporary Unavailability; Cure
+>
+> A lapse in the availability of the URL required under subsection (c) 
+> is not, by itself, a breach of this Section. If a Contributor gives 
+> the Publisher written notice that the URL is not Publicly Accessible, 
+> the Publisher must, within thirty (30) days of receiving that notice: 
+> (i) state the reason the URL became unavailable; and (ii) restore the 
+> URL, or designate and publish a replacement stable, Publicly 
+> Accessible URL satisfying subsection (c) and update the reference 
+> required under subsection (b) accordingly. This thirty (30) day period 
+> is fixed by this License and does not require agreement between the 
+> Publisher and the Contributor. A Publisher who completes the actions 
+> described in clauses (i) and (ii) within this period is deemed to have 
+> remained in compliance with subsection (c) throughout the period of 
+> unavailability. A Publisher who fails to do so is in breach of this 
+> Section as of the expiration of the thirty (30) day period.
+>
+>
+>       (f) Publisher’s Counter-Notice
+>
+> Within ten (10) days after receiving a Contributor’s written notice 
+> under subsection (e) that the URL is not Publicly Accessible, the 
+> Publisher may respond with a written counter-notice stating (i) the 
+> specific date and time by which the URL will be restored, or a 
+> replacement URL satisfying subsection (c) will be published, and (ii) 
+> the reason for the unavailability. A counter-notice may not state a 
+> date and time later than the expiration of the thirty (30) day period 
+> stated in subsection (e), unless the Contributor who gave the notice 
+> agrees in writing to a later date. Subject to the foregoing, the date 
+> and time stated in a counter-notice issued under this subsection is 
+> final once given and is not subject to further negotiation. If the 
+> Publisher restores the URL, or publishes a replacement URL satisfying 
+> subsection (c) and updates the reference required under subsection 
+> (b), by the date and time stated in its counter-notice, the Publisher 
+> is deemed to have remained in compliance with subsection (c) 
+> throughout the period of unavailability. If the Publisher fails to do 
+> so, the Publisher is in breach of this Section as of the date and time 
+> stated in the counter-notice, to the same extent as a Publisher who 
+> fails to cure within the thirty (30) day period under subsection (e), 
+> except to the extent the Publisher is entitled to rely on Section 10 
+> (Inability to Comply Due to Law or Geoblocking).
+>
+>
+>     5. Other Redistributions in Binary Form
+>
+> This Section applies to any reproduction or distribution of copies of 
+> the Work or Derivative Works thereof, in Binary Form, in any medium, 
+> including by means of a webpage or website, where the Work is not 
+> automatically delivered to a user’s browser as part of using that 
+> webpage or website under Section 4 — including, without limitation, 
+> where a webpage or website instead makes the Work available, or 
+> intended, for separate download by the user, or where the Work is 
+> otherwise publicly displayed or publicly performed outside the 
+> redistribution described in Section 4. Redistributions of the Work in 
+> Binary Form under this Section must reproduce the copyright notice and 
+> this License in the documentation and/or other materials provided with 
+> the distribution. Compliance with this Section is a condition of the 
+> rights and licenses granted under both Section 1 and Section 2.
+>
+>
+>     6. Submission of Contributions
+>
+> Unless You explicitly state otherwise, any Contribution intentionally 
+> submitted for inclusion in the Work by You to the Licensor shall be 
+> under the terms and conditions of this License, without any additional 
+> terms or conditions. Notwithstanding the above, nothing herein shall 
+> supersede or modify the terms of any separate license agreement You 
+> may have executed with the Licensor regarding such Contributions. 
+> Submission of a Contribution under this Section is also subject to 
+> Section 9 (Moral Rights).
+>
+>
+>     7. Trademarks
+>
+> This License does not grant permission to use the trade names, 
+> trademarks, service marks, or product names of the Licensor or its 
+> Contributors, except as required for reasonable and customary use in 
+> describing the origin of the Work. Neither the name of the Licensor 
+> nor the names of its Contributors may be used to endorse or promote 
+> products derived from the Work without specific prior written permission.
+>
+>
+>     8. No Warranty of Non-Infringement; Recipient Responsibility
+>
+> You understand that although each Contributor grants the licenses to 
+> its Contributions set forth herein, no assurances are provided by any 
+> Contributor that the Work does not infringe the patent or other 
+> intellectual property rights of any other entity. Each Contributor 
+> disclaims any liability to You for claims brought by any other entity 
+> based on infringement of intellectual property rights or otherwise. As 
+> a condition to exercising the rights and licenses granted hereunder, 
+> You hereby assume sole responsibility to secure any other intellectual 
+> property rights needed, if any. For example, if a third-party patent 
+> license is required to allow You to distribute the Work, it is Your 
+> responsibility to acquire that license before distributing the Work. 
+> Each Contributor represents that, to its knowledge, it has sufficient 
+> copyright rights in its Contribution, if any, to grant the copyright 
+> license set forth in this License.
+>
+>
+>     9. Moral Rights
+>
+>
+>       (a) Waiver Where Possible
+>
+> To the extent any moral rights (including rights of attribution and 
+> integrity, publicity, privacy, and/or other similar personality 
+> rights, however denominated under applicable law) subsist in the Work 
+> or a Contribution and would otherwise be exercisable against You for 
+> Your exercise of the rights granted under this License, each 
+> Contributor, with respect to that Contributor’s own Contribution, and 
+> the Licensor, with respect to the Work as a whole, waives such moral 
+> rights to the extent such a waiver is permitted by the law applicable 
+> to that Contributor or the Licensor, as the case may be.
+>
+>
+>       (b) Non-Assertion Where Waiver Is Not Possible
+>
+> To the extent such a waiver is not permitted under applicable law, the 
+> Contributor or Licensor, as applicable, instead agrees not to assert 
+> such moral rights against You, for so long as You exercise the rights 
+> granted under this License.
+>
+>
+>       (c) Scope
+>
+> This Section does not waive, and no Contributor or the Licensor 
+> intends to waive, any moral rights held against any person other than 
+> You, nor any moral rights in any work other than the Work or that 
+> Contributor’s own Contribution.
+>
+>
+>       (d) Independence from Section 4
+>
+> The waiver in subsection (a) and the non-assertion in subsection (b) 
+> are not conditioned on, and are not terminated, suspended, or revoked 
+> by, a breach of Section 4, including a failure to cure under Section 
+> 4(e) or 4(f). Termination of the copyright or patent licenses granted 
+> under Sections 1 and 2 for breach of this License does not, by itself, 
+> reinstate any moral rights claim with respect to Your use of the Work 
+> occurring before that termination.
+>
+>
+>       (e) Successors
+>
+> Each Contributor and the Licensor intends, to the extent permitted by 
+> applicable law, for the waiver and non-assertion in this Section to 
+> bind that Contributor’s or the Licensor’s successors, heirs, and 
+> assigns. Where applicable law does not permit a moral rights waiver or 
+> non-assertion to bind successors, heirs, or assigns, this Section does 
+> not purport to do so.
+>
+>
+>       (f) Contributions
+>
+> Submission of a Contribution under Section 6 constitutes the 
+> Contributor’s agreement to this Section 9 with respect to that 
+> Contribution, on the same terms as apply to the Licensor with respect 
+> to the Work.
+>
+>
+>     10. Inability to Comply Due to Law or Geoblocking
+>
+> If it is impossible for You to comply with any of the terms of this 
+> License with respect to some or all of the Work due to statute, 
+> judicial order, regulation, or Geoblocking, then You must: (a) comply 
+> with the terms of this License to the maximum extent possible; and (b) 
+> inform, by any reasonable means, those who may access the Work from 
+> You of the respects in which You are unable to comply and the portions 
+> of the Work affected. Except to the extent prohibited by statute or 
+> regulation, the information provided under subsection (b) must be 
+> sufficiently detailed for a recipient of ordinary skill to understand it.
+>
+>
+>     11. Larger Works; Secondary Licenses
+>
+>
+>       (a) Creating Larger Works
+>
+> You may create and distribute a Larger Work under terms of Your own 
+> choosing for the material in the Larger Work that is not Work, 
+> provided that You comply with the applicable terms of this License 
+> with respect to the Work included in that Larger Work.
+>
+>
+>       (b) Distribution Under a Secondary License
+>
+> If the Larger Work is a combination of the Work with a work governed 
+> by one or more Secondary Licenses, this License permits You to 
+> additionally distribute such Work under the terms of such Secondary 
+> License(s), provided that You continue to comply with the terms of 
+> this License with respect to the Work. Distributing the Work under a 
+> Secondary License in this manner does not relieve You of Your 
+> obligations under this License; it instead gives the recipient of the 
+> Larger Work the option, at the recipient’s discretion, to further 
+> distribute the Work under the terms of either this License or such 
+> Secondary License(s).
+>
+>
+>     12. Disclaimer of Warranty
+>
+> Unless required by applicable law or agreed to in writing, Licensor 
+> provides the Work (and each Contributor provides its Contributions) on 
+> an “AS IS” BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either 
+> express or implied, including, without limitation, any warranties or 
+> conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR 
+> A PARTICULAR PURPOSE. You are solely responsible for determining the 
+> appropriateness of using or redistributing the Work and assume any 
+> risks associated with Your exercise of permissions under this License.
+>
+>
+>     13. Limitation of Liability
+>
+> In no event and under no legal theory, whether in tort (including 
+> negligence), contract, or otherwise, unless required by applicable law 
+> (such as deliberate and grossly negligent acts) or agreed to in 
+> writing, shall any Contributor be liable to You for damages, including 
+> any direct, indirect, special, incidental, or consequential damages of 
+> any character arising as a result of this License or out of the use or 
+> inability to use the Work (including but not limited to damages for 
+> loss of goodwill, work stoppage, computer failure or malfunction, or 
+> any and all other commercial damages or losses), even if such 
+> Contributor has been advised of the possibility of such damages.
+>
+>
+>     14. Accepting Warranty or Additional Liability
+>
+> While redistributing the Work or Derivative Works thereof, You may 
+> choose to offer, and charge a fee for, acceptance of support, 
+> warranty, indemnity, or other liability obligations and/or rights 
+> consistent with this License. However, in accepting such obligations, 
+> You may act only on Your own behalf and on Your sole responsibility, 
+> not on behalf of any other Contributor, and only if You agree to 
+> indemnify, defend, and hold each Contributor harmless for any 
+> liability incurred by, or claims asserted against, such Contributor by 
+> reason of your accepting any such warranty or additional liability.
+>
+>
+>     15. Governing Law and Venue
+>
+> Any litigation relating to this License may be brought only in the 
+> courts of a jurisdiction where the defendant maintains its principal 
+> place of business and such litigation shall be governed by laws of 
+> that jurisdiction, without reference to its conflict-of-law 
+> provisions. Nothing in this Section shall prevent a party’s ability to 
+> bring cross-claims or counter-claims.
+>
+> ------------------------------------------------------------------------
+>
+>
+>     Appendix: How to Apply the Linkumori Free License to Your Work
+>
+> The copyright notice at the top of this document applies only to the 
+> text of the License itself. It does not govern any Work You choose to 
+> release under this License. To apply the Linkumori Free License to 
+> Your own Work, attach the following notice to each file, replacing the 
+> bracketed fields with Your own information. Do not include the brackets.
+>
+> Copyright [YEAR] [YOUR NAME OR ORGANIZATION]
+>
+> Licensed under the Linkumori Free License, Version 1.0 (the "License");
+> you may not use this file except in compliance with the License.
+> You may obtain a copy of the License at:
+>
+>      [URL WHERE YOU HOST THE LICENSE TEXT]
+>
+> Unless required by applicable law or agreed to in writing, the Work
+> distributed under the License is provided on an "AS IS" BASIS, WITHOUT
+> WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+> License for the specific language governing permissions and limitations
+> under the License.
+>
+> For source files, place this notice at the top of each file.
+>
+> For binary distributions (non-web), reproduce this notice in the 
+> documentation or other materials provided with the distribution, as 
+> required by Section 5 of the License.
+>
+> For web distributions, place the visible notice required by Section 
+> 4(b) of the License in the rendered content of Your website or web 
+> application, and make the full text required by Section 4(c) available 
+> at a stable URL You Control. A dedicated /licenses or /credits page is 
+> a common and acceptable location for the full text. If that URL ever 
+> becomes unavailable, Section 4(e) gives You a fixed thirty-day window 
+> after notice to state why and either restore it or publish a 
+> replacement — a brief outage is not itself a breach. Section 4(f) also 
+> lets You respond to that notice with Your own specific restoration 
+> date, which then controls in place of the thirty-day window, so long 
+> as it falls within the thirty days (or later, if the Contributor who 
+> gave notice agrees in writing).
+>
+> If Your Work has multiple copyright owners (for example, where 
+> Contributors have added to the original), each owner’s copyright 
+> should be listed on a separate line:
+>
+> Copyright [YEAR] [ORIGINAL AUTHOR]
+> Copyright [YEAR] [CONTRIBUTOR NAME]
+>
+> Licensed under the Linkumori Free License, Version 1.0 (the "License");
+> you may not use this file except in compliance with the License.
+> You may obtain a copy of the License at:
+>
+>      [URL WHERE YOU HOST THE LICENSE TEXT]
+>
+> Unless required by applicable law or agreed to in writing, the Work
+> distributed under the License is provided on an "AS IS" BASIS, WITHOUT
+> WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+> License for the specific language governing permissions and limitations
+> under the License.
+>
+>
+> On Mon, 22 Jun 2026 at 22:52, Richard Fontana 
+> <fontana at sharpeleven.org> wrote:
+>
+>     On Mon, Jun 22, 2026 at 12:35 AM Pamela Chestek
+>     <pamela at chesteklegal.com> wrote:
+>     >
+>     > You've changed some of the original Apache words to words that,
+>     in my opinion, are worse. What is the reason for changing
+>     "copyright owner" to "copyright holder"? I don't know what a
+>     "holder" is but I do know what an "owner" is. Is a non-exclusive
+>     licensee a "holder"? And you haven't changed it consistently
+>     throughout, which means you're creating an argument that there is
+>     some difference between a "copyright holder" and a "copyright owner."
+>
+>     This may now be moot (in the American English sense) because the
+>     submitter has apparently revised the license to consistently use
+>     "copyright owner", but it seems "copyright holder" is a fairly widely
+>     used alternative to "copyright owner" (the terms seem to be synonymous
+>     when looking at evidence of existing use) including in some
+>     governmental materials. In FOSS rhetoric/documents, it has been my
+>     casual observation that "copyright holder" seems to be preferred over
+>     "copyright owner", I think perhaps due to the influence of Richard
+>     Stallman and the Free Software Foundation (where, I'd hypothesize, the
+>     preference in FOSS, if there is one, originally arose). As to *why*
+>     that preference exists in FOSS, or at least in the part of it that is
+>     close to the FSF, I'd speculate that it's because of some discomfort
+>     in using more direct "ownership" rhetoric, as perhaps that seems to
+>     legitimize so-called intellectual property, especially in a context
+>     where the copyright owner is playing a neutral-to-positive role (from
+>     a free software/copyleft perspective).
+>
+>     Richard
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20260623/a3b7fd17/attachment-0001.htm>
+
