@@ -13,6 +13,7 @@ previous.txt (出している版の本文)・candidate.txt (草案の本文)・l
     python3 .github/scripts/prepare_gate_reading.py --check            # 何も書かず、いま読める状態かだけを言う
     python3 .github/scripts/prepare_gate_reading.py --out <空の dir>    # 3 つの file を書き、A / B の指示文を <DIR> を置き換えて出す
     python3 .github/scripts/prepare_gate_reading.py --out <空の dir> --as-of 2026-12-04   # 書く部分だけの確かめ (渡さない)
+    python3 .github/scripts/prepare_gate_reading.py --new-gate 1.6   # 前の版の門から次の版の門の雛形を作る (議題 76・印は pending・結果は none)
 
 止まる (rc=1) とき: GATE.md が無い・結果が既に在る (読みは 1 回だけ)・印が崩れている (Check 504 の pin_problems)・固定から
 days 日たっていない・書いた候補と一覧の sha が印と違う・--out の dir が空でない。
@@ -369,6 +370,15 @@ def main(argv: list[str]) -> int:
         return 1 if bad else 0
     if argv == ["--self-test-publication"]:  # 自己検査の入口は引数の解析より前 (#5857 と合わせた・2026-12-03)
         return publication_selftest()
+    # 次の版の門の雛形 (議題 76・2026-12-04): 読みの資料の口 (--check / --out) と混ぜないので引数の解析より前で分ける。本体は _lib_new_gate
+    if argv[:1] == ["--new-gate"]:
+        from _lib_new_gate import new_gate_main
+        return new_gate_main(argv[1:], ROOT)
+    if argv == ["--self-test-new-gate"]:
+        from _lib_new_gate import selftest_errors as _ng_errors
+        _ng = _ng_errors()
+        print(f"new-gate self-test: {7 - len(_ng)} passed / 7" + (f" — {_ng}" if _ng else ""))
+        return 1 if _ng else 0
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = parser.add_mutually_exclusive_group(required=True)
