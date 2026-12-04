@@ -1,0 +1,24 @@
+Source: https://www.legislation.gov.uk/eudr/1996/9/article/7
+        https://www.gesetze-im-internet.de/urhg/__87b.html
+Law: Directive 96/9/EC (legal protection of databases) and Urheberrechtsgesetz § 87b
+Articles: Directive 96/9/EC Article 7, UrhG § 87b (2 sections below; 3 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-04 15:12:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 78a3d921bdcd077e36f2e768e8dfc6ed5009009ce211ec095ab5351118802032 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.6, 2.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Directive 96/9/EC Article 7 (Object of protection) =====
+"to prevent extraction and/or re-utilization of the whole or of a substantial part"
+"The repeated and systematic extraction and/or re-utilization of insubstantial parts of the contents of the database"
+（注）URL: https://www.legislation.gov.uk/eudr/1996/9/article/7 （legislation.gov.uk の EU 指令の写し・"Latest available (Revised)"・頁の表示では 2020-12-31 以後の変更の適用は無い。EUR-Lex の版ではない。"Original (As adopted by EU)" の頁は取っていない）。逐語は第 1 項と第 5 項の要の部分。要約で返ったもの: 第 1 項は、内容の取得・検証・提示に相当の投資をしたデータベースの作成者に、内容の全部または質的・量的に相当な部分の抽出・再利用を禁じる権利を与える。第 5 項は、重要でない部分の反復的かつ系統的な抽出・再利用は、データベースの通常の利用と衝突し、または作成者の正当な利益を不当に害するときは許されない。
+===== UrhG § 87b (Rechte des Datenbankherstellers) =====
+"die wiederholte und systematische Vervielfältigung"
+（注）URL: https://www.gesetze-im-internet.de/urhg/__87b.html （頁に施行の日付の表示は無かった）。逐語は第 1 項第 2 文の一部だけ。要約で返ったもの: 第 1 項第 1 文は、作成者に、データベースの全部または種類・範囲において重要な部分の複製・頒布・公衆への再生の排他的な権利を与える。第 2 文は、種類・範囲において重要でない部分の反復的かつ系統的な複製・頒布・公衆への再生を、通常の利用と衝突するか作成者の正当な利益を不当に害する限りで、重要な部分のそれと同視する（指令 7 条 5 項の実施）。
+（注）取得時刻は 2026-12-04 15:10〜15:14 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 15:12 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。
