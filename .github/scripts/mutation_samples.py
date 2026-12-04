@@ -568,6 +568,14 @@ _MUTATIONS_TAIL.append({
     "replace": "            if working:\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 508: 条が版の本文に在るかの照らしを外す —— 確定の道具が残した前の版の条番号 (「ACD-1.5 §11.2」) が、"
+            "適用の面に緑のまま残る (2026-12-04 の 1.5 の確定で 62 か所・議題 69)",
+    "file": ROOT / ".github" / "scripts" / "_lib_applied_clause_refs.py",
+    "find": "            if (cl is None and sec not in have[0]) or (cl is not None and f\"{sec}.{cl}\" not in have[1]):\n",
+    "replace": "            if False:\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 

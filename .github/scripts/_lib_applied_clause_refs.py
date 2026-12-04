@@ -1,0 +1,114 @@
+"""Check 508 の本体: 適用の面と外向きの冊が「ACD-x.y §N」と書いた条が、その版の本文に在る (議題 69・2026-12-04・機械層)。
+
+**なぜ在るか**: 1.5 の確定 (2026-12-04) で、確定の道具は適用の面の版の文字列だけを ACD-1.4 → ACD-1.5 へ置換し、1.4 の条番号を
+残した —— 「ACD-1.5 §11.2」「ACD-1.5 §13 and §14」「ACD-1.5 §16.1」など 1.5 に無い条 (1.5 は §1〜§10・52 条) と、別の条を指す
+番号が 62 か所。aio-guardian の照らしも Check 444m (版の名だけを見る) も拾わなかった。
+
+**照らす形**: 文 (。/ 文末の . ! ? と大文字・空行で割る) の中で版の名 (ACD-x.y) がちょうど 1 つのとき、その文の § / Section の
+引用 (§N・§N.M・§N.M(a)・Section N.M) をその版の本文に当てる。版の名が 2 つ以上の文は、版の名の直後に続く引用の連なり
+(「ACD-1.5 §2.2, §3」「ACD-1.5 §8.1 and §8.2」) だけを当てる。版の名の無い文は見ない。節 (§N) は本文の見出し「N. 」、条 (§N.M) は
+本文の行頭の「  N.M 」で在るとみる。本文は凍結版 ACD-x.y.txt、無ければ作業中の草案 ACD-x.y-DRAFT.txt の区切り線の下。
+
+**逆側**: 条が在ることだけを見て、文の中身がその条に合うかは見ない (鍵の語の表は本文が作る・議題 69 の条件)。版の名と離れた
+段落の中の版を名乗らない § は見ない。
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+APPLIED_FACES = ("LICENSE", "README.md", "REUSE.toml", "index.html", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt",
+                 "llms_well-known.txt", ".well-known/llms.txt", ".well-known/llms_well-known.txt")
+RULE = "-" * 80
+_VER = re.compile(r"\bACD-(\d+\.\d+)(?![\d.]*\.(?:txt|md|json)\b)(?![-\w])")
+_REF = re.compile(r"(?:§\s?|\bSections?\s+)(\d+)(?:\.(\d+))?(?:\([a-z]\))?")
+_CHAIN = re.compile(r"\s*(?:,|;|and|or)?\s*(?:§\s?|Sections?\s+)(\d+)(?:\.(\d+))?(?:\([a-z]\))?")
+_SPLIT = re.compile(r"(?<=。)|(?<=[.!?])\s+(?=[A-Z(\[*`「])|\n\s*\n")
+
+
+def clauses_of(licenses: Path, v: str, cache: dict) -> tuple[set[str], set[str]] | None:
+    """(節の番号の集合, 条の番号の集合)。本文が無ければ None。"""
+    if v not in cache:
+        for name in (f"ACD-{v}.txt", f"ACD-{v}-DRAFT.txt"):
+            p = licenses / name
+            if p.is_file():
+                body = p.read_text(encoding="utf-8").split("\n" + RULE + "\n", 1)[-1]
+                cache[v] = (set(re.findall(r"^(\d+)\. [A-Z]", body, re.M)), set(re.findall(r"^\s{2,}(\d+\.\d+)\s", body, re.M)))
+                break
+        else:
+            cache[v] = None
+    return cache[v]
+
+
+def bad_refs(text: str, licenses: Path, cache: dict, sentence: bool = True) -> list[tuple[int, str]]:
+    """(行, 「ACD-x.y §N.M」) の一覧。版の本文に無い条を引く所。sentence=False は版の名の直後の連なりだけを当てる (外向きの冊:
+    ドシエの節番号「§1.35」を、同じ文の版の名の条と取り違えないため・2026-12-04 に文の単位で当てると 26 冊で 138 件の誤検出)。"""
+    out = []
+    pos = 0
+    for sent in _SPLIT.split(text):
+        if sent is None:
+            continue
+        start = text.find(sent, pos) if sent else pos
+        pos = max(pos, start)
+        vers = [m for m in _VER.finditer(sent)]
+        names = {m.group(1) for m in vers}
+        refs: list[tuple[str, int, str, str | None]] = []
+        if sentence and len(names) == 1:
+            v = vers[0].group(1)
+            refs = [(v, m.start(), m.group(1), m.group(2)) for m in _REF.finditer(sent)]
+        else:
+            for m in vers:
+                at = m.end()
+                while (c := _CHAIN.match(sent, at)):
+                    refs.append((m.group(1), c.start(), c.group(1), c.group(2)))
+                    at = c.end()
+        for v, off, sec, cl in refs:
+            have = clauses_of(licenses, v, cache)
+            if have is None:
+                continue
+            if (cl is None and sec not in have[0]) or (cl is not None and f"{sec}.{cl}" not in have[1]):
+                line = text.count("\n", 0, start + off) + 1
+                out.append((line, f"ACD-{v} §{sec}{'.' + cl if cl else ''}"))
+    return out
+
+
+def selftest_errors(licenses: Path | None = None) -> list[str]:
+    """合成の本文と文で、当てる形と当てない形を確かめる。"""
+    import tempfile
+    errors = []
+    with tempfile.TemporaryDirectory(prefix="acd-508-") as td:
+        lic = Path(td)
+        (lic / "ACD-9.5.txt").write_text("h\n" + RULE + "\n2. LIMITS\n\n  2.1  A.\n  6.2  B.\n", encoding="utf-8")
+        (lic / "ACD-9.4.txt").write_text("h\n" + RULE + "\n11. OTHER\n\n  11.2 C.\n", encoding="utf-8")
+        cases = [
+            ("在る条", "Not granted (ACD-9.5 §6.2).", []),
+            ("無い条", "Not granted (ACD-9.5 §11.2).", ["ACD-9.5 §11.2"]),
+            ("節", "See ACD-9.5 §2 and §11.", ["ACD-9.5 §11"]),
+            ("連なり", "Licensed (ACD-9.5 §2.1,\n  §6.3).", ["ACD-9.5 §6.3"]),
+            ("Section の形", "surrendered by ACD-9.5 Section 2.1 and Section 3.1.", ["ACD-9.5 §3.1"]),
+            ("版の名の無い文は見ない", "ACD-9.5 applies. It reaches only that (§11.2).", []),
+            ("版が 2 つの文は直後だけ", "ACD-9.4 §11.2 said it; ACD-9.5 does not (§11.2 is gone).", []),
+            ("file の名は版の名でない", "Read ACD-9.4.txt (§2.1).", []),
+            ("日本語の文", "ACD-9.5 §6.2 が述べる。ACD-9.4 §11.2 は別。", []),
+        ]
+        for name, text, want in cases:
+            got = [r for _, r in bad_refs(text, lic, {})]
+            if got != want:
+                errors.append(f"{name}: 期待 {want} / 実際 {got}")
+        for name, text, want in (("外向き: 直後の連なりは当てる", "ACD-9.5 §11.2 says.", ["ACD-9.5 §11.2"]),
+                                 ("外向き: 同じ文のドシエの節は見ない", "ACD-9.5 is read in readings §1.35.", [])):
+            got = [r for _, r in bad_refs(text, lic, {}, sentence=False)]
+            if got != want:
+                errors.append(f"{name}: 期待 {want} / 実際 {got}")
+    return errors
+
+
+def check_rows(root: Path) -> tuple[list[str], list[str], list[str], int, int]:
+    """Check 508 の行: (適用の面の外れ, 自己検査の失敗, 外向きの冊の外れ, 適用の面の冊数, 外向きの冊数)。"""
+    from measure_citation_drift import FACES
+    cache, lic = {}, root / "LICENSES"
+    applied = [f"{f}:{ln} {r}" for f in APPLIED_FACES if (root / f).is_file()
+               for ln, r in bad_refs((root / f).read_text(encoding="utf-8"), lic, cache)]
+    outward = [f"{n}:{ln} {r}" for n in FACES if (lic / n).is_file()
+               for ln, r in bad_refs((lic / n).read_text(encoding="utf-8"), lic, cache, sentence=False)]
+    return applied, selftest_errors(), outward, len(APPLIED_FACES), len(FACES)
