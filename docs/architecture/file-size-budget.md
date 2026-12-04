@@ -579,7 +579,7 @@ Check 52 が advisory 警告を出した場合、人間（横井雄太）は次�
 
 **法域の読みの byte の登録（2026-12-02）**: `LICENSES/ACD-1.0.jurisdictions.md` は jurisdictions の冊の 2 本目の束の B の直し（別の AI の訂正の横に、消えた逐語・限界の記録・以前の読みを無改変で戻した 41 本分）で 260,891 バイト / 798 行・1 行の平均 327 バイトになり、Check 495c の登録の線（10 万バイト・平均 300）を越えたので登録した。advisory は 270000（いまの値の約 3.5% の余り）、ceiling は 320000。越えたら上げず、§9a と同じように国ごとの節（カナダ §8a・オーストラリア §9 など）を別の file へ分ける。
 
-**採掘の記録の byte の登録（2026-12-04）**: `LICENSES/ACD-1.0.review-readings-8.md` は採掘の新しい節の置き場（§1.511〜）で、§1.527（授権した者と別の取り決めの下の寄与）を足して 101,813 バイト / 336 行・1 行の平均 303 バイトになり、Check 495c の登録の床（10 万バイト・平均 300 バイト）を越えた。表の行と長い引用で 1 行が長い冊なので、行数（Check 454 の 800 行）より先に byte で大きくなる。advisory を 160000（いまの約 1.6 倍・1 節が 5〜8 KB なので 10 節ほどで鳴る）、ceiling を 200000 にした。advisory が鳴ったら新しい節は readings-9 へ移し、この冊は置き換えの訂正だけにする（readings-6・-7 と同じ扱い）。
+**採掘の記録の byte の登録（2026-12-04）**: `LICENSES/ACD-1.0.review-readings-8.md` は採掘の新しい節の置き場（§1.511〜）で、§1.527（授権した者と別の取り決めの下の寄与）を足して 101,813 バイト / 336 行・1 行の平均 303 バイトになり、Check 495c の登録の床（10 万バイト・平均 300 バイト）を越えた。表の行と長い引用で 1 行が長い冊なので、行数（Check 454 の 800 行）より先に byte で大きくなる。advisory を 160000（いまの約 1.6 倍・1 節が 5〜8 KB なので 10 節ほどで鳴る）、ceiling を 200000 にした。advisory が鳴ったら新しい節は readings-9 へ移し、この冊は置き換えの訂正だけにする（readings-6・-7 と同じ扱い）。**2026-12-04 に鳴った**（§1.533・§1.534 と別の AI の訂正の束で 161,639 バイト）ので、節 1.535 からは readings-9 に置く。既存の節は 7 つの写しの mirror が readings-8 §1.533・§1.534 を名指しているので動かさず、advisory を 166000（いまの値の約 2.7% の余り・置き換えの訂正だけで伸びる分）へ上げた。ceiling は 200000 のまま。
 
 **閉じた採掘の記録の byte の登録（2026-12-04）**: `LICENSES/ACD-1.0.review-readings.md` は閉じた採掘の記録（新しい節は readings-8 へ・ここは置き換えの訂正だけ）で、別の AI の訂正の束（#7445）と、採掘の §8.3 の訂正の注で 297,830 バイト / 992 行・1 行の平均 300.2 バイトになり、Check 495c の登録の床（10 万バイト・平均 300 バイト）を越えた。readings-6 と同じく、advisory をいまの大きさの 1% 強の余り（301000）に置き、置き換えの訂正で伸びたら鳴るようにした。ceiling は 330000。
 
@@ -604,7 +604,7 @@ LICENSES/OSI-EVENTS-2026-12.md | 130000 | 200000
 LICENSES/SUBMISSION-MATERIALS.md | 120000 | 160000
 LICENSES/ACD-1.0.review-readings-6.md | 183000 | 200000
 LICENSES/ACD-1.0.review-readings.md | 301000 | 330000
-LICENSES/ACD-1.0.review-readings-8.md | 160000 | 200000
+LICENSES/ACD-1.0.review-readings-8.md | 166000 | 200000
 LICENSES/ACD-1.0.jurisdictions.md | 270000 | 320000
 LICENSES/ACD-OSI-BOTTLENECKS.md | 200000 | 280000
 docs/architecture/check-repository-consistency-map.md | 380000 | 500000
