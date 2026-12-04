@@ -318,9 +318,9 @@ def run(ctx):
         _selfquote_470b(ROOT, check)
         _target_version_470c(ROOT, check)
         # 引用と条の結び (ADVISORY・2026-12-04・機械層の献策): 本体・面・仕分けは quote_clause_binding.advisory
-        from quote_clause_binding import advisory as _adv470q
-        _ok470q, _msg470q = _adv470q(ROOT)
-        check(_ok470q, f"Check 470 (引用と条の結び・ADVISORY): {_msg470q}", f"Check 470 (引用と条の結び・ADVISORY): {_msg470q}", blocking=False)
+        from quote_clause_binding import advisory as _adv470q  # 最初に読む冊は BLOCKING・外向きの残りは ADVISORY (議題 83)
+        for _s470q, _b470q, _n470q in (("first", True, "最初に読む冊"), ("all", False, "外向きの全部・ADVISORY")):
+            _ok470q, _m470q = _adv470q(ROOT, _s470q); check(_ok470q, f"Check 470 (引用と条の結び・{_n470q}): {_m470q}", f"Check 470 (引用と条の結び・{_n470q}): {_m470q}", blocking=_b470q)
         from _lib_quotation_faces import declared_faces_470d  # 本体は _lib_quotation_faces (2026-11-30 に移した)
         declared_faces_470d(ROOT, check, _OUTWARD470B)
         # 読み合わせの道具が範囲の中間条を落とし、小項目を条全体へ広げていた。

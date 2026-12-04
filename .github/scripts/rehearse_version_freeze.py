@@ -38,6 +38,9 @@ ROOT = Path(__file__).resolve().parents[2]
 # 444m は canonical-ref の枝 (冒頭の注の「適用している」)・508 は適用の面の版の名の無い文の § も含む (2026-12-04・議題 75 の採掘の条件):
 #   確定の道具はどちらの面も置換しない (注の向きと条番号の対応は人が決める) ので、確定の直後に鳴りうる。枝の名の括弧は上の正規表現が外して番号で数える
 EXPECTED = {"362", "444m", "460", "508"}
+# 枝だけを一覧に入れる Check (議題 83・2026-12-05): 470 の「引用と条の結び」は確定で条番号が動くと最初に読む冊の行が外れうる —— 人が直す。
+#   470 のほかの枝 (読みの冊・逐語の引用ほか) は一覧の外のまま (番号ごと入れると 470 の全部を黙らせる)
+EXPECTED_BRANCH = {"470": "引用と条の結び"}
 # 362 は番号が同じまま別の mutation の anchor でも RED になるので、orphan の数が確定の道具の一覧の数と同じかを見る。
 #   2026-11-08 の予行で、Check 496 の mutation が空の次版 CHANGELIST を指して 362 に加わっていたが、番号では見えなかった。
 
@@ -300,6 +303,20 @@ def unexpected_count_failures(messages: list[tuple[str, str]]) -> list[str]:
     return list(dict.fromkeys(problems))
 
 
+def branch_expected(out: str, red: set[str]) -> set[str]:
+    r"""RED の番号のうち、その番号の RED の全部が EXPECTED_BRANCH の枝の名を持つもの (枝だけが一覧に入る)。
+
+    >>> sorted(branch_expected("ERROR: Check 470 (引用と条の結び・最初に読む冊): x\n", {"470"}))
+    ['470']
+    >>> sorted(branch_expected("ERROR: Check 470 (引用と条の結び・最初に読む冊): x\nERROR: Check 470: 読みの冊 y\n", {"470"}))
+    []
+    >>> sorted(branch_expected("ERROR: Check 470 (読みの冊の行): y\n", {"470"}))
+    []
+    """
+    labeled = re.findall(r"^(?:ERROR: |  ::error::)Check (\S+?)(?: \(([^)]*)\))?:", out, re.M)
+    return {n for n, pat in EXPECTED_BRANCH.items() if n in red and all(pat in lab for num, lab in labeled if num == n)}
+
+
 def appendix_problem(changelist: str, header: str) -> str | None:
     r"""付録の fence の中が、確定直前の草案ヘッダを一字ずつ保つことを確かめる。
 
@@ -424,7 +441,7 @@ def rehearse(tree: Path) -> list[str]:
             print(f"  - {_w}")
     # どの face で止まったかを 1 行で添える (2026-11-26・3f の条件・議題 36): 「一覧の外の RED: Check 468」だけでは帰属に二分探索が要った
     first = {n: next(message[:260] for number, message in messages if number == n) for n in red}
-    problems = [f"一覧の外の RED: Check {n} —— {first[n]}" for n in sorted(red - EXPECTED)]
+    problems = [f"一覧の外の RED: Check {n} —— {first[n]}" for n in sorted(red - EXPECTED - branch_expected(out, red))]
     problems += unexpected_count_failures(messages)
     m362 = re.search(r"^(?:ERROR: |  ::error::)Check 362: orphaned mutation find-anchor\(s\) \((\d+) 件\): (.*)$", out, re.M)
     if "362" in red and not m362:
