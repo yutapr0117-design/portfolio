@@ -35,6 +35,8 @@ ROOT = Path(__file__).resolve().parents[2]
 #   「N.M 草案は」) と、版に固有の anchor を持つ 444・468x・498 の mutation が加わっていた (main でも同じ RED を確かめた)
 # 508 (2026-12-04・議題 69): 確定の道具は版の文字列だけを置換するので、適用の面の条番号は前の版のまま残りうる (1.5 の確定で 62 か所)。
 #   対応は人が適用する版の逐条で引いて直す
+# 444m は canonical-ref の枝 (冒頭の注の「適用している」)・508 は適用の面の版の名の無い文の § も含む (2026-12-04・議題 75 の採掘の条件):
+#   確定の道具はどちらの面も置換しない (注の向きと条番号の対応は人が決める) ので、確定の直後に鳴りうる。枝の名の括弧は上の正規表現が外して番号で数える
 EXPECTED = {"362", "444m", "460", "508"}
 # 362 は番号が同じまま別の mutation の anchor でも RED になるので、orphan の数が確定の道具の一覧の数と同じかを見る。
 #   2026-11-08 の予行で、Check 496 の mutation が空の次版 CHANGELIST を指して 362 に加わっていたが、番号では見えなかった。
@@ -154,6 +156,7 @@ def consistency_execution_problem(returncode: int, output: str) -> str | None:
     True
     >>> consistency_execution_problem(1, complete.replace("1 error", "2 error")) is not None
     True
+    >>> consistency_execution_problem(1, complete.replace("Check 444m:", "Check 444m (canonical-ref):"))
     """
     if returncode not in (0, 1):
         return f"consistency が異常終了した (終了コード {returncode}): {output[-300:]}"
@@ -168,7 +171,8 @@ def consistency_execution_problem(returncode: int, output: str) -> str | None:
     errors = re.findall(r"^  ::error::(.*)$", output[failed.end():], re.M)
     if not errors or len(errors) != int(failed.group(1)):
         return "consistency の失敗集計の件数と、最後まで出力されたエラーの件数が一致しない"
-    if any(not re.match(r"Check \S+?:", error) for error in errors):
+    # 枝の名を括弧で添える Check (「Check 444m (canonical-ref):」「Check 470 (作業版の読みの冊):」) も番号を読む (2026-12-04・議題 75 の採掘の条件)
+    if any(not re.match(r"Check \S+?(?: \([^)]*\))?:", error) for error in errors):
         return "consistency の失敗集計に、Check 番号を読めないエラーがある"
     return None
 
@@ -394,7 +398,7 @@ def rehearse(tree: Path) -> list[str]:
     if execution_problem:
         return [execution_problem]
     # errors.append で記録した Check は途中の ERROR 行を持たないので、最終集計も読む。
-    messages = re.findall(r"^(?:ERROR: |  ::error::)Check (\S+?):\s*(.*)$", out, re.M)
+    messages = re.findall(r"^(?:ERROR: |  ::error::)Check (\S+?)(?: \([^)]*\))?:\s*(.*)$", out, re.M)
     red = {number for number, _ in messages}
     print(f"確定の直後の RED: {sorted(red)}")
     # 確定の直後に鳴る ADVISORY も、人が読むものとして先に出す (2026-11-30・7e の依頼): 予行は RED だけで成否を決めるので、確定の日に
