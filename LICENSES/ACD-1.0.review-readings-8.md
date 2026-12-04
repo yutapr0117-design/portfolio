@@ -372,3 +372,19 @@ NOSA 2.0 の審査の写し（rounds/ の nosa の 23 分冊）の中に、ど�
 **この節が establish しないこと。** 5.1 の今の形が審査で退けられること。例外を足すことが承認に要ること。
 
 **反映**: 1c（1.6 草案の 5.1 に、虚偽の表示をしない消極の義務の例外を足す試作の種・E87 の訂正案の形・本文役と合議へ）/ errata E87（前例の材料をこの節に足す・Status は本文が決める）/ 1.6 の表の前例の列（E87 = §1.529）。
+
+## 1.530 「明示されていない権利は与えない」の条と、書き漏らした権利 —— データベース権や特許に触れていないことへの Piana 氏の批判（2023-01・MAPOD4D）（1.6 の表の G14 / T180・G3 / T176・2026-12-04）
+
+**方法**: 1.6 の全数の表で、採掘の「決める側の前例」の列が「未」だった束 3 の G14 を埋める。G14 の中身: 1.4 の §7.2 は *"You may extract and re-utilise the whole or any substantial part of the contents of the Work, repeatedly and systematically, without limit and without condition"* と書いていた。1.5 草案の 2.2 では、許諾の動詞の列に *"extract, re-utilise"* が残るだけになった。席 B は LOW と NOT LISTED を付け、データベース権の承継者が「重要でない部分の反復かつ系統的な抽出は明示に入っていない」と主張しうる、と書いた（errata E105）。§6.1（1.5 の番号）は *"This Dedication gives nothing by implication beyond what its words give."* と書くので（G3）、明示の語が何を拾うかの重みが増す。決める側が、残余を与えない条と、書き漏らした権利の組み合わせを論じた文を探した。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| MAPOD4D の条 *"Any right not specifically expressed in this license is not granted to the licensee."* について、[*"The only rights the license mentions are under Copyright (including moral rights, which are incidentally not subject to license). There is no mention of other controlled rights necessary to use of the software, such as database rights or patents."*](rounds/2023-01-license-review-mapod4d-piana-other-rights-not-granted-observed.txt#L56-L56) | Carlo Piana 氏 2023-01-16（license-review・MAPOD4D・理事） | 残余を与えない条を置くなら、使うのに要る他の権利（データベース権・特許）を明示に与えていなければ、受け手は危うい |
+
+**ACD への当て。** (1) **G14 / T180（1.6 の試作の種・本文役と合議へ）**: 1.5 は 6.1 で黙示の付与を排し、2.2 で「全ての Covered Rights」（1.5 の 1.6 条の定義はデータベース権を含む）と *extract, re-utilise* を与える。Piana 氏の批判の的（データベース権に全く触れない形）には当たらない。ただし、EU のデータベース権の「重要でない部分の反復かつ系統的な抽出」の規則に当たる語（1.4 §7.2 の *repeatedly and systematically, without limit*）が消えたので、席 B の主張の余地が 6.1 と並ぶと残る。1.6 では、2.2 の *extract, re-utilise* の後に、1.4 の語を戻す案（例 *"extract and re-utilise any part of its contents, repeatedly and systematically"*・+5 語前後）を試作に起こせる。語数の費用は小さく、席 B の主張を本文で閉じる。(2) **G3 / T176 の関連**: 6.1 の形は、承認済みの BSD+Patent・EPL-2.0 が持つ（readings-6 §1.466 の支え）。Piana 氏の文は、その形が受け入れられるのは明示の付与が書き漏らしを持たないときだ、という条件の側を示す。だから 6.1 を残すなら、明示の付与（2.2・2.3）の書き漏らしを先に閉じる順になる。G14 を直すことが、G3 の 6.1 を残す理由を強める。
+
+**逆側。** (1) Piana 氏の文は、データベース権や特許に一言も触れないライセンスへの批判で、ACD 1.5 はどちらも明示に与える。席 B の主張は「語が足りない」という細い余地の話で、Piana 氏の文は直接には当たらない。(2) *extract, re-utilise* と「全ての Covered Rights の行使」で、反復かつ系統的な抽出も既に入るという読みが自然で、戻すのは重ね言いだ、という本文の立場（1.5 の縮約で外した理由）もありうる。(3) 語を戻すと、1.5 の「同じことを 1 度だけ言う」方針（議題 68 の 1.5 の説明）と食い違うように見えうる。
+
+**この節が establish しないこと。** 1.5 の 2.2 の形で、反復かつ系統的な抽出が許諾に入らないこと。6.1 が審査で退けられること。
+
+**反映**: 1c（1.6 草案の 2.2 に *repeatedly and systematically* を戻す T180 の種・G3 / T176 の 6.1 は明示の付与の書き漏らしを閉じてから残す順・本文役と合議へ）/ errata E105（前例の材料・Status は本文が決める）/ 1.6 の表の前例の列（G14 = §1.530・G3 の関連に §1.530）。
