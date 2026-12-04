@@ -22,6 +22,29 @@ RESULT = re.compile(r"<!-- GATE-RESULT: (?:none|date=(?P<date>\d{4}-\d{2}-\d{2})
 MIN_DAYS = 7  # 議題 29 の丁。門の文の日数で、印の days がこれより短ければ止める
 # 門の文が持つこと (議題 29 の丁・議題 31 の条件 1)。文を薄めた門を「同じ門」と呼ばせない
 MUST_SAY = ("結果を見た後に選んだ門", "落ちたら", "1.4 のまま", "3 つ目の門は作らない", "1 回だけ", "PARTLY LISTED", "全員一致", "別の agent")
+# 版によらない形で照らす (2026-12-04・統合の 1.6 の門の文・#7480): 上の句のうち 3 つは 1.5 の門の事情の語で、1.6 の門は「結果を見る前に
+#   決めた門」「1.6 の門は 2 度読まない」と書くのが正しいのに、句を引用の形でしか入れられなかった。規則 (いつ決めた門かを述べる・
+#   出す版はどれかのまま・読み直さない) は版によらないので、言い回しの候補のどれかで満たす。MUST_SAY は合成の門の文 (自己検査) に使う
+MUST_SAY_RE = (r"結果を見(?:た後に選んだ|る前に決めた)門", r"落ちたら", r"\d+\.\d+ のまま", r"3 つ目の門は作らない|門は 2 度読まない",
+               r"1 回だけ", r"PARTLY LISTED", r"全員一致", r"別の agent")
+
+
+def must_say_selftest_errors() -> list[str]:
+    """門の文の必須の句を版によらない形で満たすか (1.5 の言い回しと 1.6 の言い回しの両方・欠けた形は止める)。"""
+    old = "\n".join(MUST_SAY)
+    new = old.replace("結果を見た後に選んだ門", "結果を見る前に決めた門").replace("1.4 のまま", "1.6 のまま").replace(
+        "3 つ目の門は作らない", "1.6 の門は 2 度読まない")
+    miss = lambda s: [w for w, pat in zip(MUST_SAY, MUST_SAY_RE) if not re.search(pat, s)]
+    errors = []
+    if miss(old):
+        errors.append(f"1.5 の言い回しで欠ける: {miss(old)}")
+    if miss(new):
+        errors.append(f"1.6 の言い回しで欠ける: {miss(new)}")
+    if miss(new.replace("1.6 の門は 2 度読まない", "")) != ["3 つ目の門は作らない"]:
+        errors.append("読み直さない句の欠けを止めない")
+    if miss(new.replace("結果を見る前に決めた門", "")) != ["結果を見た後に選んだ門"]:
+        errors.append("いつ決めた門かの句の欠けを止めない")
+    return errors
 
 
 def failed(r: re.Match) -> bool:
@@ -165,7 +188,7 @@ def pin_problems(v: str) -> list[str] | None:
     text, prompt = _block(t, "GATE-TEXT"), _block(t, "GATE-PROMPT")
     if text is None or prompt is None:
         return ["門の文 (GATE-TEXT) か指示文 (GATE-PROMPT) の区切りが 1 組でない"]
-    out = [f"門の文に「{w}」が無い" for w in MUST_SAY if w not in text]
+    out = [f"門の文に「{w}」(またはその版によらない形 /{pat}/) が無い" for w, pat in zip(MUST_SAY, MUST_SAY_RE) if not re.search(pat, text)]
     # 読めた印だけを数えると、正しい結果の後ろに足した読めない形の結果・閉じ忘れを見落とす (2026-12-03・PR 5206 の書き直し)
     raw_pins, raw_results = (len(re.findall(rf"<!--\s*{tag}\b", t)) for tag in ("GATE-PIN", "GATE-RESULT"))
     if raw_pins != 1 or raw_results != 1:
