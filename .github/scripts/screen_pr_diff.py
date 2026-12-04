@@ -10,12 +10,13 @@ content_screen) を 1 本にして repo に置いた (2026-12-04・機械層)。
   リンクの包み —— + 行から `[*"…"*](path#La-Lb)` の包みを外すと対の - 行と同じなら PURE、違えば CHANGED (差の窓を出す)。
      引用が path の La-Lb (±1 行) に在るか (空白・行末の分綴を畳む)・その行が他人の引用 (`>`) か・直前の `From:` は誰か。
   中身 —— Q- 消えた逐語 *"…"* / Q+? 足した逐語が LICENSES/rounds/ のどの写しにも無い / ADV- 消えた文が「不利・逆側・ただし・
-     限ら・未照合・読んでいない」を持つ / ROLE- 消えた文が役の語 (委員長・理事・議事録) を持つ / NUM- 消えた数。
+     限ら・未照合・読んでいない」を持つ / ROLE- 消えた文が役の語 (委員長・理事・議事録) を持つ / NUM- 消えた数 /
+     BOLD- 消えた太字の句 (結論の文が多い) / WHO? リンクの近くの「X 氏」とリンク先の From: が違う。
 
 使い方:
     python3 .github/scripts/screen_pr_diff.py 7192 7193        # gh pr diff で取って照らす (repo の写しは今の checkout)
     python3 .github/scripts/screen_pr_diff.py --diff a.diff    # 保存した差分を照らす
-    python3 .github/scripts/screen_pr_diff.py --self-test      # 合成の差分と写しで 9 対照 (Check 489 の表)
+    python3 .github/scripts/screen_pr_diff.py --self-test      # 合成の差分と写しで 12 対照 (Check 489 の表)
 旗は目印で、正否は現物 (rounds/ の写し・本文) に当てて決める。旗の無い PR が正しいとは言わない。
 """
 from __future__ import annotations
@@ -46,19 +47,20 @@ def norm(s: str) -> str:
 
 
 def hunks(diff: str):
-    """(file, [(- 行の塊, + 行の塊)]) を file ごとに。塊は文脈の行で区切る。"""
-    out, cur, minus, plus = [], None, [], []
+    """(file, [(- 行の塊, + 行の塊, 直前の文脈 3 行)]) を file ごとに。塊は文脈の行で区切る。"""
+    out, cur, minus, plus, context = [], None, [], [], []
 
     def flush():
         nonlocal minus, plus
         if cur is not None and (minus or plus):
-            cur[1].append((minus, plus))
+            cur[1].append((minus, plus, " ".join(context[-3:])))
         minus, plus = [], []
     for line in diff.splitlines():
         if line.startswith("+++ "):
             flush()
             cur = (line[6:] if line.startswith("+++ b/") else line[4:], [])
             out.append(cur)
+            context = []
             continue
         if line.startswith("--- ") or line.startswith("diff --git") or line.startswith("index "):
             continue
@@ -68,6 +70,10 @@ def hunks(diff: str):
             plus.append(line[1:])
         else:
             flush()
+            if line.startswith(" "):
+                context.append(line[1:])
+            elif line.startswith("@@"):
+                context = []
     flush()
     return out
 
@@ -75,7 +81,7 @@ def hunks(diff: str):
 def linkwrap(path: str, blocks, root: Path) -> list[str]:
     lines = []
     base = os.path.dirname(path)
-    for minus, plus in blocks:
+    for minus, plus, before in blocks:
         for i, p in enumerate(plus):
             if not LINK.search(p):
                 continue
@@ -103,22 +109,35 @@ def linkwrap(path: str, blocks, root: Path) -> list[str]:
                 ok = norm(q) in norm(seg) or norm(q) in norm(re.sub(r"-\s+", "", seg))
                 quoted = any(t.lstrip().startswith(">") for t in text[a1 - 1:b1])
                 sender = next((t[6:60] for t in reversed(text[:a1]) if t.startswith("From: ")), None)
+                # WHO? (2026-12-04・採掘の実例 7073): リンクの近く (直前 120 字・表の行ならその行) が「X 氏」と名指す人と、
+                #   リンク先の行の直前の From: が違う —— 他人の返信の中の (> の付いていない) 引用へ結んだ形は QUOTED> にならない
+                #   名指しを探すのは、表の行ならその行、そうでなければ差分の直前の文脈 3 行とリンクの前まで (最後の 300 字)。
+                #   限り: 上の段落の名を「氏は」で受ける形 (7073) は差分から決められない
+                near = p if p.lstrip().startswith("|") else (before + " " + p[:x.start()])[-300:]
+                named = set(re.findall(r"([A-Z][A-Za-zÀ-ÿ'-]+) 氏", near))
+                who = (" WHO?(" + "/".join(sorted(named)) + ")" if named and sender
+                       and not any(n.lower() in sender.lower() for n in named) else "")
                 lines.append(f"  {kind if kind == 'PURE' else 'CHANGED'} {'OK' if ok else 'NOT-AT-LINE'}"
-                             f"{' QUOTED>' if quoted else ''} {target}#L{a1}-L{b1} | from={sender} | {q[:60]}")
+                             f"{' QUOTED>' if quoted else ''}{who} {target}#L{a1}-L{b1} | from={sender} | {q[:60]}")
             if kind != "PURE":
                 lines.append(f"    {kind[8:][:240]}")
     return lines
 
 
 def content(blocks, root: Path, corpus_cache: dict) -> list[str]:
-    minus = " ".join(m for ms, _ in blocks for m in ms)
-    plus = " ".join(p for _, ps in blocks for p in ps)
+    minus = " ".join(m for ms, _, _ in blocks for m in ms)
+    plus = " ".join(p for _, ps, _ in blocks for p in ps)
 
     def sents(t: str) -> set[str]:
         return {x.strip() for x in re.split(r"(?<=。)|\s\|\s|(?<=\.)\s+(?=[A-Z*])", t) if x.strip()}
     gone = [s for s in sents(minus) if s not in sents(plus)]
     new = [s for s in sents(plus) if s not in sents(minus)]
     flags = []
+    # BOLD- (2026-12-04・採掘の実例 7123): 消えた太字は結論の文が多い (「**両方が我々に当たる。**」は不利の結論で ADV- の語を
+    #   持たない)。太字の中の「。」で文が割れるので、文でなく差分全体の太字で比べる
+    for b in set(re.findall(r"\*\*(?!\")([^*]{4,}?)\*\*", minus)):
+        if norm(b)[:15] not in norm(plus):
+            flags.append(f"BOLD- {b[:110]}")
     for q in set(QUOTE.findall(minus)) - set(QUOTE.findall(plus)):
         if norm(q) not in norm(plus):
             flags.append(f"Q-   {q[:90]}")
@@ -172,6 +191,9 @@ def self_test() -> int:
             ("不利な文が消える", diff("前の文。ただし反例が在る。", "前の文。"), ["ADV-"], []),
             ("役の語が消える", diff("委員長の発言である。次。", "次。"), ["ROLE-"], []),
             ("数が消える", diff("141 本のうち 0 本", "多くのうち 0 本"), ["NUM-"], []),
+            ("太字の結論が消える", diff("前の文。**両方が我々に当たる。** 次。", "前の文。次。"), ["BOLD-"], []),
+            ("名指しと From: が違う", diff(f"Carol 氏は {q} と書いた", f"Carol 氏は [{q}](rounds/r.txt#L2) と書いた"), ["WHO?(Carol)"], []),
+            ("名指しと From: が同じ", diff(f"Alice 氏は {q} と書いた", f"Alice 氏は [{q}](rounds/r.txt#L2) と書いた"), ["PURE OK"], ["WHO?"]),
         ]
         for name, d, want, not_want in cases:
             count += 1
