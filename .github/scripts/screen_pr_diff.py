@@ -125,7 +125,7 @@ def linkwrap(path: str, blocks, root: Path) -> list[str]:
     return lines
 
 
-def content(blocks, root: Path, corpus_cache: dict) -> list[str]:
+def content(blocks, root: Path, corpus_cache: dict, path: str = "") -> list[str]:
     minus = " ".join(m for ms, _, _ in blocks for m in ms)
     plus = " ".join(p for _, ps, _ in blocks for p in ps)
 
@@ -159,7 +159,9 @@ def content(blocks, root: Path, corpus_cache: dict) -> list[str]:
         flags.append(f"NUM- {lost[:8]}")
     if "heads" not in corpus_cache:
         corpus_cache["heads"] = _clause_heads(root)
-    flags += bare_sections(new, corpus_cache["heads"])
+    head = (root / path).read_text(encoding="utf-8", errors="replace")[:2000] if path and (root / path).is_file() else ""
+    declared = re.search(r"^clause-numbers:\s*(?:ACD-)?(\d+\.\d+)", head, re.M)
+    flags += bare_sections(blocks, corpus_cache["heads"], declared.group(1) if declared else None)
     return flags
 
 
@@ -184,25 +186,46 @@ def _clause_heads(root: Path) -> dict[str, dict[str, str]]:
     return out
 
 
-def bare_sections(new_sents, heads: dict[str, dict[str, str]]) -> list[str]:
-    """SEC? (2026-12-04・採掘の #7370 / #7371): 足した文の版を名乗らない § が、版によって別の条を指すもの。"""
+_NAMED = re.compile(r"\bACD-(\d+\.\d+)|\b(1\.\d+) ?(?:草案|draft)|(?<![\d.§])(1\.\d+)\s*(?:では|の|は)?\s*(?=§)")
+
+
+def bare_sections(blocks, heads: dict[str, dict[str, str]], declared: str | None = None) -> list[str]:
+    """SEC? (2026-12-04・採掘の #7370 / #7371): 足した文の版を名乗らない § が、版によって別の条を指すもの。
+
+    行 (段落) の中で前の文が版を名乗れば、後の文はその版を引き継ぐ (「ACD-1.5 §2.6 は …。他方、… §7.1 の …」)。「1.4 では §3」
+    「（1.4 §4）」の日本語の名乗りも名乗りと読む。対の - 行に同じ文が在れば足した文と数えない (ドシエの 6 本の測り・旗 44 の 3 つの型)。
+    冊の冒頭が clause-numbers: で番号の版を宣言していれば (Check 470d の面)、冊の全部がその版を名乗ると読む。"""
     flags = []
-    if len(heads) < 2:
+    if len(heads) < 2 or declared:
         return flags
-    for s in new_sents:
-        if re.search(r"\bACD-\d+\.\d+|\b1\.\d+ (?:草案|draft)", s):
-            continue
-        for n in dict.fromkeys(re.findall(r"§\s?(\d+(?:\.\d+)?)", s)):
-            seen = {v: h.get(n, "(無い)") for v, h in heads.items()}
-            if len(set(seen.values())) > 1:
-                flags.append(f"SEC? §{n} (版を名乗らない): " + " / ".join(f"{v} \"{w}\"" for v, w in seen.items()))
+    minus = {x.strip() for ms, _, _ in blocks for m in ms for x in _split(m)}
+    for _, ps, _ in blocks:
+        for line in ps:
+            named = None
+            for s in (x.strip() for x in _split(line)):
+                if not s:
+                    continue
+                m = _NAMED.search(s)
+                if m:
+                    named = next(g for g in m.groups() if g)
+                    continue
+                if named or s in minus:
+                    continue
+                for n in dict.fromkeys(re.findall(r"§\s?(\d+(?:\.\d+)?)", s)):
+                    seen = {v: h.get(n, "(無い)") for v, h in heads.items()}
+                    if len(set(seen.values())) > 1:
+                        flags.append(f"SEC? §{n} (版を名乗らない): " + " / ".join(f"{v} \"{w}\"" for v, w in seen.items()))
     return flags
+
+
+def _split(t: str) -> list[str]:
+    return re.split(r"(?<=。)|\s\|\s|(?<=\.)\s+(?=[A-Z*])", t)
 
 
 def screen(diff: str, root: Path, label: str) -> tuple[list[str], int]:
     out, cache, nflags = [f"===== {label}"], {}, 0
     for path, blocks in hunks(diff):
-        lw, cf = linkwrap(path, blocks, root), content(blocks, root, cache)
+        lw, cf = linkwrap(path, blocks, root), content(blocks, root, cache, path)
         nflags += len(cf) + sum(1 for x in lw if "NOT-AT-LINE" in x or "QUOTED>" in x or "MISSING" in x)
         if lw or cf:
             out.append(f"  --- {path}")
@@ -220,6 +243,7 @@ def self_test() -> int:
         (root / "LICENSES" / "ACD-1.0.txt").write_text("h" + rule + "  2.2  This Dedication is irrevocable.\n  4.3  No condition.\n", encoding="utf-8")
         (root / "LICENSES" / "ACD-1.5.txt").write_text("h" + rule + "  2.2  Licence. The Dedicator grants.\n  4.3  No condition.\n", encoding="utf-8")
         (root / "LICENSE").write_text("SPDX-License-Identifier: LicenseRef-ACD-1.5\n", encoding="utf-8")
+        (root / "LICENSES" / "decl.md").write_text("---\nclause-numbers: ACD-1.4\n---\n", encoding="utf-8")
         (root / "LICENSES" / "rounds" / "r.txt").write_text(
             "From: alice at example.org (Alice)\nThe licence reaches models.\n> quoted by Bob\nlast line\n", encoding="utf-8")
         def diff(minus: str, plus: str) -> str:
@@ -241,6 +265,10 @@ def self_test() -> int:
             ("版を名乗らない § が版で違う", diff("前の文。", "前の文。§2.2 の撤回不能が効く。"), ["SEC? §2.2"], []),
             ("版を名乗る § は旗にしない", diff("前の文。", "前の文。ACD-1.0 §2.2 の撤回不能が効く。"), [], ["SEC?"]),
             ("どの版でも同じ頭の § は旗にしない", diff("前の文。", "前の文。§4.3 が効く。"), [], ["SEC?"]),
+            ("同じ行の前の文の名乗りを引き継ぐ", diff("前の文。", "ACD-1.5 §4.3 が効く。他方、§2.2 も効く。"), [], ["SEC?"]),
+            ("日本語の名乗り（1.4 では §）", diff("前の文。", "前の文。1.0 では §2.2 が効く。"), [], ["SEC?"]),
+            ("変えていない文は旗にしない", diff("§2.2 の撤回不能が効く。前の文。", "§2.2 の撤回不能が効く。次の文。"), [], ["SEC?"]),
+            ("冊が clause-numbers を宣言する", diff("前の文。", "前の文。§2.2 の撤回不能が効く。").replace("x.md", "decl.md"), [], ["SEC?"]),
         ]
         for name, d, want, not_want in cases:
             count += 1
