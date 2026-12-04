@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.5-UNIQUE-READING.md
 audience: 次のセッションの実装者（一次読者）/ 監査人 / 法律家
 last-updated: 2026-12-01
-canonical-ref: LICENSES/ACD-1.5-DRAFT.txt / .github/scripts/measure_legal_uncertainty.py（section19 が行を数える）/ LICENSES/ACD-1.4-UNIQUE-READING.md（1.4 の条の行。条の対応は CLAUSE-MAP-1.4-1.5.tsv）
+canonical-ref: LICENSES/ACD-1.5.txt / .github/scripts/measure_legal_uncertainty.py（section19 が行を数える）/ LICENSES/ACD-1.4-UNIQUE-READING.md（1.4 の条の行。条の対応は CLAUSE-MAP-1.4-1.5.tsv）
 ---
 
 # 1.5 草案の法的解釈を一意に定める —— 各条の「最も強い別の読み」

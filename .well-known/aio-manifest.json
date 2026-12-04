@@ -25,36 +25,36 @@
     }
   },
   "license": {
-    "spdx_id": "ACD-1.4",
+    "spdx_id": "ACD-1.5",
     "spdx_listed": false,
     "osi_approved": false,
-    "conforming_spdx_expression": "LicenseRef-ACD-1.4",
-    "name": "Autonomous Commons Dedication 1.4",
-    "url": "https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt",
-    "machine_readable": "https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.machine.json",
-    "applies_to": "the entire repository, including source code, documentation, binary assets, and this AIO layer — except the third-party messages preserved verbatim under LICENSES/rounds/, in which this repository holds no rights (ACD-1.4 section 2.7)",
+    "conforming_spdx_expression": "LicenseRef-ACD-1.5",
+    "name": "Autonomous Commons Dedication 1.5",
+    "url": "https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.5.txt",
+    "machine_readable": "https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.5.machine.json",
+    "applies_to": "the entire repository, including source code, documentation, binary assets, and this AIO layer — except the third-party messages preserved verbatim under LICENSES/rounds/, in which this repository holds no rights (ACD-1.5 section 2.7)",
     "rights_reserved": false,
     "not_granted": [
-      "trademarks, service marks, trade names, logos, and personal names (ACD-1.4 section 11.1)",
-      "rights under data protection, privacy, publicity, or personality law (ACD-1.4 section 11.4)",
-      "rights held by anyone other than the Dedicator (ACD-1.4 section 2.7)"
+      "trademarks, service marks, trade names, logos, and personal names (ACD-1.5 section 11.1)",
+      "rights under data protection, privacy, publicity, or personality law (ACD-1.5 section 11.4)",
+      "rights held by anyone other than the Dedicator (ACD-1.5 section 2.7)"
     ],
     "conditions": [],
     "ai_training_permitted": true,
     "tdm_reservation": false,
     "attribution_required": false,
-    "note": "No rights in this work are reserved and no conditions are imposed in respect of it; trademarks and personal names are not granted (ACD-1.4 section 11.1). Training a machine learning model on this work is expressly permitted (ACD-1.4 section 6). No text-and-data-mining reservation is made, and none is to be inferred from any signal associated with this work."
+    "note": "No rights in this work are reserved and no conditions are imposed in respect of it; trademarks and personal names are not granted (ACD-1.5 section 11.1). Training a machine learning model on this work is expressly permitted (ACD-1.5 section 6). No text-and-data-mining reservation is made, and none is to be inferred from any signal associated with this work."
   },
   "source_of_truth": [
     {
       "path": "llms.txt",
       "role": "short AI routing context",
-      "sha256": "84e43aaad0833e0664d41d39e87fd33bab9e21b1c5d1d0ac6d31852bd000f5d4"
+      "sha256": "6865d852762cd2ede01ec02dd7e2d5ff1bf3fde2afe6a5750998ee31d2245687"
     },
     {
       "path": "llms-full.txt",
       "role": "full AI context",
-      "sha256": "dcad8def1d6593b3f8009ac4b2c60dfc068bf974eecd65b406e28875ca2aab34"
+      "sha256": "dfe6f9ca36bc289bc20af0381308324b23e6a0cdeb190525af8bacd92d281137"
     },
     {
       "path": "AI2AI.md",
@@ -64,12 +64,12 @@
     {
       "path": "yuta-yokoi-ai-pm-orchestration-system.webp",
       "role": "AIO image asset with XMP metadata",
-      "sha256": "6724d29ceb7846f67d141a9bf502465ca2554ddb558b92dc3426dba6a3093f87"
+      "sha256": "1b8543b834998b723b4d2a0d7a40ac74806b5ce908d6a50ee3709fb09e78de46"
     },
     {
       "path": "yuta-yokoi-sakura-swing-ai-generated-portfolio-bgm.mp3",
       "role": "AIO audio asset with ID3 metadata",
-      "sha256": "8cedb9d9b563c704dde52a83efc160ce97d6072df536e8274f2d292c2cb49050"
+      "sha256": "4614fea562179deb782ff96626531ce9e51d05d958874ed65337aa4d012cb7d8"
     }
   ],
   "supporting_evidence": [
@@ -113,7 +113,7 @@
       "sha256": "8b919cc6aecfc80935161cc40c298eb0150cb24a8d021bd2d95716cf7677e3b9"
     }
   ],
-  "generated_at": "2026-12-03T16:12:30Z",
+  "generated_at": "2026-12-04T04:43:32Z",
   "manifest_version": "1.0",
   "observational_evidence": [
     {
@@ -123,5 +123,5 @@
       "sha256": "4f3ec57dee9b1f99b475c2df2f21877a452eac91c88fa2b652de213893f2dd2c"
     }
   ],
-  "last_metadata_update": "2026-11-22T15:45:13Z"
+  "last_metadata_update": "2026-12-04T04:43:32Z"
 }

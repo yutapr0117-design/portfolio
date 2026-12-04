@@ -1,0 +1,194 @@
+{
+  "$comment": "NON-OPERATIVE. The operative terms are LICENSES/ACD-1.5.txt; where this file and the text differ, the text governs. Every entry with a clause key cites a clause in that version. A blocking CI check verifies the existence of cited clauses, not the legal accuracy of each summary. name, version, text, and steward identify this file; statusAtFixing records outside facts on the date this file was fixed and is not drawn from any clause. Any adopter of ACD-1.5 may copy this file verbatim.",
+  "schemaVersion": 2,
+  "spdxId": "ACD-1.5",
+  "name": "Autonomous Commons Dedication 1.5",
+  "version": "1.5",
+  "text": "https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.5.txt",
+  "steward": "Yuta Yokoi",
+  "statusAtFixing": {
+    "date": "2026-12-04",
+    "osiApproved": false,
+    "spdxListed": false,
+    "legalReview": false,
+    "note": "True on the date above. LICENSES/FROZEN.md records what has happened since."
+  },
+  "reusableByAnyone": {
+    "value": true,
+    "clause": "10.3"
+  },
+  "permissions": {
+    "use": {
+      "value": true,
+      "clause": "2.2"
+    },
+    "studyAndAnalysis": {
+      "value": true,
+      "clause": "2.2"
+    },
+    "reverseEngineering": {
+      "value": true,
+      "clause": "2.2"
+    },
+    "reproduction": {
+      "value": true,
+      "clause": "2.2"
+    },
+    "modification": {
+      "value": true,
+      "clause": "2.2"
+    },
+    "distribution": {
+      "value": true,
+      "clause": "2.2"
+    },
+    "commercialUse": {
+      "value": true,
+      "clause": "2.2"
+    },
+    "sublicensing": {
+      "value": true,
+      "clause": "2.4"
+    },
+    "relicensingUnderAnyTerms": {
+      "value": true,
+      "clause": "4.3"
+    },
+    "computationalUse": {
+      "value": true,
+      "clause": "2.2"
+    },
+    "machineLearningTraining": {
+      "value": true,
+      "clause": "2.2"
+    },
+    "textAndDataMining": {
+      "value": true,
+      "clause": "2.2"
+    },
+    "modelAndOutputUnencumbered": {
+      "value": true,
+      "clause": "4.1"
+    },
+    "databaseExtraction": {
+      "value": true,
+      "clause": "2.2"
+    },
+    "patentUse": {
+      "value": true,
+      "clause": "2.3"
+    },
+    "patentUseForTraining": {
+      "value": true,
+      "clause": "2.3"
+    }
+  },
+  "requirements": {
+    "attribution": {
+      "value": false,
+      "clause": "4.2"
+    },
+    "noticeRetention": {
+      "value": false,
+      "clause": "4.2"
+    },
+    "stateChanges": {
+      "value": false,
+      "clause": "4.2"
+    },
+    "sourceDisclosure": {
+      "value": false,
+      "clause": "4.2"
+    },
+    "reciprocalLicensing": {
+      "value": false,
+      "clause": "4.2"
+    },
+    "actOfAcceptance": {
+      "value": false,
+      "clause": "4.2"
+    }
+  },
+  "reservationsAndLimits": {
+    "tdmReservation": {
+      "value": false,
+      "clause": "3.1"
+    },
+    "patentRetaliation": {
+      "value": false,
+      "clause": "4.1"
+    },
+    "fieldOfUseRestriction": {
+      "value": false,
+      "clause": "4.2"
+    },
+    "termination": {
+      "value": false,
+      "clause": "4.1"
+    },
+    "trademarkGrant": {
+      "value": false,
+      "clause": "6.2"
+    },
+    "governingLawSpecified": {
+      "value": false,
+      "clause": "9.3"
+    },
+    "textRedistribution": {
+      "value": true,
+      "clause": "10.5",
+      "note": "Anyone may copy and distribute the text of this Dedication verbatim. A modified text may not be distributed under a name that contains \"Autonomous Commons Dedication\" or an identifier that contains \"ACD-\" followed by a digit, in either case regardless of case. Making a modified text is not restricted, and one may be distributed under any other name and identifier. Differences of line breaking, indentation, or markup are not modifications. Not modified texts: a translation that is identified as one and states that the English text prevails; a re-encoding that is identified as one and leaves the words unchanged; and a new version that the Steward publishes under a version number and identifier that no earlier text published by the Steward or a former Steward, other than a draft identified as such, has borne. This restriction concerns the text of this Dedication as a document; it is not a term of the Work (section 10.7)."
+    }
+  },
+  "covenants": {
+    "noAssertionOfCoveredRights": {
+      "value": true,
+      "clause": "2.5"
+    },
+    "noCollateralObligationByDedicator": {
+      "value": true,
+      "clause": "5.1"
+    },
+    "noAssertionOfLicensedPatentClaims": {
+      "value": true,
+      "clause": "2.5"
+    }
+  },
+  "machineGeneratedMaterial": {
+    "rightAssertedByDedicator": {
+      "value": false,
+      "clause": "3.2"
+    },
+    "recipientMustDetermineWhichParts": {
+      "value": false,
+      "clause": "3.2"
+    }
+  },
+  "outOfScope": [
+    {
+      "what": "trademarks, service marks, trade names, logos, personal names",
+      "clause": "6.2"
+    },
+    {
+      "what": "data protection, privacy, publicity, personality rights",
+      "clause": "6.4"
+    },
+    {
+      "what": "rights held by anyone other than the Dedicator",
+      "clause": "6.1"
+    },
+    {
+      "what": "moral rights, beyond the waiver and covenant stated",
+      "clause": "2.6"
+    }
+  ],
+  "warranty": {
+    "provided": false,
+    "clause": "8.1"
+  },
+  "liability": {
+    "accepted": false,
+    "clause": "8.2"
+  },
+  "notice": "This work is released under the Autonomous Commons Dedication 1.5 (ACD-1.5). No rights in this work are reserved and no conditions are imposed in respect of it; trademarks, other rights in names, and rights of privacy, publicity, personality, and data protection are not granted (Section 6; see Section 2.5(d)). Machine learning and text and data mining are expressly permitted, and a patent licence is granted. The work is provided as is, without warranty (Section 8). Full text: <location of this file> SPDX-License-Identifier: ACD-1.5 (LicenseRef-ACD-1.5 while not on the SPDX License List)"
+}

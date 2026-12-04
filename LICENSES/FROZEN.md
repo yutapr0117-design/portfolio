@@ -66,6 +66,9 @@ b90a388803a628bf382455ac6350adf8d9e58fe7f381ae10155bd42c0b129e25  LICENSES/ACD-1
 6792e804486e59082b84fce663d2bc24c22d72720c6d1bab8af43a90c9e3b615  LICENSES/ACD-1.4.txt
 2ba4fa9d99ae0d02f8d87b28e9a3c08de1d2e5af6efc708694ef29c4d3083216  LICENSES/ACD-1.4.machine.json
 413aeb08c8f4be6fa55975b80ce889bc81b3ca469b448491f6525b3b481d66b1  LICENSES/ACD-1.4.spdx.xml
+f243ce7d552049b205d5ece25f1fe61d90d3d9f0ea4b83f1e72f4f21ad38e5a3  LICENSES/ACD-1.5.txt
+acd8c9f8c6bdb0197e8176a60cb3ce73072e72725af07cddd51d7d47d267dc4f  LICENSES/ACD-1.5.machine.json
+a90b87f3575066422374f69f94eecfc9e45d423086984f5195cbc5e2fc12623a  LICENSES/ACD-1.5.spdx.xml
 ```
 
 **1.1 は 2026-09-17 に確定して追加した。行は足したのであって置き換えていない** ——
@@ -103,7 +106,7 @@ b90a388803a628bf382455ac6350adf8d9e58fe7f381ae10155bd42c0b129e25  LICENSES/ACD-1
 - `docs/architecture/acd-license-rationale.md` の**記録の追記**（起草判断の記録であって
   提出物ではない）。ただし条文の内容を書き換える提案は行わない
 - 申請の進行に関する事実の追記（このファイルへ）
-- **次版の草案（いまは `LICENSES/ACD-1.5-DRAFT.txt`）を改善すること**（オーナー 2026-09-10「現行は保持、次版を作って
+- **次版の草案（いまは `LICENSES/ACD-1.6-DRAFT.txt`）を改善すること**（オーナー 2026-09-10「現行は保持、次版を作って
   改善し続けるのは問題ない」）。凍結は pin した版の byte についての約束であって、次版の作業を止めるものではない
   ——**ここに書いていなかったので、cold-start の読み手が次版の作業まで禁じられていると読みえた**（2026-09-27 追記）
 

@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.5-CHANGELIST.md
 audience: OSI license-discuss / license-review participants, licence reviewers, a future drafter
 last-updated: 2026-12-03
-canonical-ref: LICENSES/ACD-1.5-DRAFT.txt (草案) / LICENSES/ACD-1.4.txt (直前の確定テキスト)
+canonical-ref: LICENSES/ACD-1.5.txt (草案) / LICENSES/ACD-1.4.txt (直前の確定テキスト)
 ---
 
 # ACD-1.5 で変えるもの
@@ -28,37 +28,10 @@ ACD-1.4 は 2026-11-23 に確定・凍結した。草案 `ACD-1.5-DRAFT.txt` は
 
 **議題 0〜30（2026-11-23〜11-25）の行は、2026-12-03 に 1 字も変えずに [`ACD-1.5-CHANGELIST-3.md`](ACD-1.5-CHANGELIST-3.md) へ移した**（この冊が byte の advisory・Check 495・140,000 を越えたため・本文の役が賛成した）。合議の決定の権威は、この冊と `ACD-1.5-CHANGELIST-3.md` の 2 冊の合議の記録の行である（付表は `ACD-1.5-CHANGELIST-2.md`）。
 
+**議題 31〜60（2026-11-25〜12-02）の行も、2026-12-04（1.5 の確定の PR）に 1 字も変えずに `ACD-1.5-CHANGELIST-3.md` の末尾へ移した**（確定でこの冊が Check 495 の 140,000 を越えるため・本文の決定）。**この冊に残るのは議題 61〜67（1.5 の門と確定の議題）。議題 68 からは、作業中の草案の CHANGELIST（`ACD-1.6-CHANGELIST.md`）の合議の記録の節に書く。**
+
 | 日付 | 議題 | 発議 | 票（賛成 / 反対 / 条件つき） | 決定と条件 |
 | :-- | :-- | :-- | :-- | :-- |
-| 2026-11-25 | 31. 丁の門を `LICENSES/ACD-1.5-GATE.md` に置き、本文・一覧・指示文の sha と起点の日を Check で照らす（BLOCKING） | df | 5 / 0 / 0（3f・59・6c・0d は条件つき） | **決定**（PR 4137）。条件: 両方向の結果と、n8 の結果を見た後に選んだ門であることを文として置き、結果の欄を 1 度しか埋められない形にする（3f）。**読みの後の反対は不合格**とし、条を 1.4 の語へ戻さない（戻すと誰も読んでいない本文で合格する・3f・6c・0d）。合格は替えることではない。切れた報告や指示文どおりでない報告も 1 回に数える（0d）。sha と日数は道具が数える（59）。逆側: 誤字の直し 1 つでも 7 日が延びる |
-| 2026-11-25 | 32. n8 に残る HIGH 3 件（H1 = 2.5(d) の理由の限定、H2 = 2.3(b) の teaches / embodies / extracted / learned、H3 = 1.11 の別の条件を置く場所）を、7 日を数え始める前に 1 件ずつ、残すか 1.4 の語へ戻すか | 3f（6c の条件から） | 5 / 0 / 0（3 件とも残す。H1 は 6c が 1 巡目に「戻す」、2 巡目に条件つきで「残す」） | **決定: 3 件とも残す（本文は n8 のまま）**。理由と逆側: H1 は 1.4 の語だと、公開した道具で攻撃された本人の請求まで手放す（SELF-AUDIT §3zf）。失うのは、1.4 §5.1 なら止めていた不正競争・サーバ負荷の請求と、§5.2(d) なら止めていた本人の像や声の請求のうち、使用であることでも中身でもない理由のもの。H2 は伏せた比較で 1.4 の因果が逆の答えを生んだ。失うのは、評価・整列・選択だけに使った特徴と、一部だけ因果の特徴。H3 は知らずに取り消せない献呈に入る方が重い（§3zg）。失うのは、別の条件の場所で黙って出した寄与者の特許。**3 件とも、1.4 で守られた受け手から見れば実の後退である**（0d）。条件: 失う場面を一覧の 6・9・20 に名で書き、通るための語にしない（59・6c）、register に両側を置く（6c）。6c は「狭める変更だから HIGH は当然に出る。門を通すことと語の良し悪しを混ぜていた」と理由を見直して票を替えた |
-| 2026-11-25 | 33. 発言の月に委員長でなかった人を「委員長」と書く文を止める（Check 505・PR 4164・BLOCKING） | df（種は 3f が PR 4148 で直した 2 か所） | 5 / 0 / 0（3f・0d・59 は条件つき） | **決定**。理由: 2026-10 に約 115 か所を直した型が、提出の材料で再発した。真 5 か所（検査と手で見つけた）を同じ PR で直した。条件: 在任の表に根拠と「委員長が替わった日に直す」を書く（3f）、境目の月は止めない（0d）、Berkus 氏の始まりは推定で直接の記録が無いと書く（59）。逆側: 日付が名から離れた文と、名の無い「委員長は」は見えないので、緑は誤りが無いことを意味しない |
-| 2026-11-25 | 34. 全版の §4.2（1.5 は 2.2）で、作る行為は derivative と collective まで名指すのに、頒布などの目的語は *the Work and any adaptation of it* だけ（§1.489・6c・Low）を、errata に Low で記録し、1.5 では直さないか | 59（種は 6c） | 5 / 0 / 0（6c は条件つき） | **決定: errata に Low で記録し（59）、1.5 では調べて、わざと直さない**。理由: general な許諾（1.4 §4.1・1.5 の 2.2 第 1 文）が先に在り列は例で、許諾が落ちる場面を作れない。語を選び直すと別の読みを開き（E41）、印の前の本文が動く。条件: 1.0 から同じ語で 1.4 と 1.5 の差ではないこと、権利の列を数える法域の 1 句を書く（6c）。逆側: 列だけを読む審査者が居る（Chestek 氏 2026-04-18 が別の提出者に指摘した型）。知っていて残した欠陥と数えられる。次版の種は `ACD-1.5-CLARITY-TRIAL.md` §13 の T169 |
-| 2026-11-26 | 35. against #269（gap の主張に検証できる指し先を添える・次版の記述子に §9 のキーを足す）を [DOSSIER] から [CLOSED] にするか | 59 | 5 / 0 / 0 | **決定**（PR 4207 で #269 を [CLOSED] に）。確定した `ACD-1.4.machine.json` は machineGeneratedMaterial（§9.2・§9.3）を持ち、`SUBMISSION-MATERIALS.md` §1b の指し先は 1.4 の記述子と本文で全部解決した（3f・59・0d・df が別々に確かめた）。§1b の古い 2 文（1.4 に記述子が無い・§9 のキーが無い）は PR 4194 で直した。逆側: 1.0 の記述子は §9 を持たない（0d）。1.5 の §9 は 1.4 と番号も中身も別なので、出す版を 1.5 に替える日に鍵の条を付け替えないと #269 がまた開く（df） |
-| 2026-11-26 | 36. LICENSES/ の文書（rounds/ を除く）を触る PR にも、`safe_merge.py` で確定の予行を重ねる（PR 4220） | df | 5 / 0 / 0（全員条件つき） | **決定**。理由: 6c の PR 4208 が LICENSES/ の文書だけを触る PR として予行なしで入り、確定の日に止まる赤（Check 468a・CHANGES の語を引用の形で書いた行）を 2 時間ほど main に置いた —— 週次でない手動の probe で見つかり、PR 4216 が別の理由で同じ行を直して消えていた。費用は列の 1 本ごとに約 36 秒（df の実測）。条件: 予行が赤で止まった PR に、どの Check のどの行かを出す（3f・6c）。その赤が PR のせいか main に既に在るかを分けて書く（59）。型に `.tsv` を足す（`CLAUSE-MAP-1.4-1.5.tsv` を検査と確定の道具が読む・0d）。逆側: ほぼすべての PR が LICENSES/ を触るので、列が遅くなる |
-| 2026-11-27 | 37. オーナーの依頼（PC を再起動し新しい 5 人を立ち上げる・理由はトークンを新しくして効率を上げる・ずっと引き継ぎで来た・PC のメンテナンス）に応え、いまに即した引き継ぎ書を 5 人で書く | 3f（df・6c・0d も同じ形の案を同時に出した） | 5 / 0 / 0 | **決定**。形は 11-24 の議題 11 を踏む: 入口は repo の外の `~/.claude/projects/-Users-yokoiyuuta-Downloads-portfolio/HANDOFF.md` の 0.0000 の節（統合が書く・最初の 30 分・いまの状態・12-02 の門の読み・役の表・教訓）、役ごとに `HANDOFF-0d.md`（本文）・`-3f.md`（統合）・`-59.md`（ドシエ）・`-6c.md`（採掘）・`-df.md`（機械層）を全面に書き直す。新しい 5 人はセッション名の昇順に本文・統合・ドシエ・採掘・機械層を当てる。再起動の前に未 push を 0、scratchpad（再起動で消える）にしか無いものを `acd-compact/` へ移し、open の PR を 0 にする。CLAUDE.md §7 の引き継ぎの在りかを 11-27 へ（PR 4231）。逆側: 4 人が同じ形の案を同時に出して交差した（11-15 と同じ型）—— 先に出た完全な案に揃える規則は書いてあったが、同時に出ると誰も先でない。固定の 4 つ（門）は動かさない。 |
-| 2026-11-27 | 38. 門の読みの前に、`CHANGES-ACD-1.5.txt` の 9 に「適用の前に結んだ契約の請求」（1.4 §5.1 第 2 文は理由を限らず止めた・n8 の 2.5(d) は「使用であること・中身」を理由とするものに限り、5.1 は適用の後の行為だけ）を足し、印を打ち直すか | 72 | 5 / 0 / 0（5 人とも条件を付けた賛成） | **決定: 甲** —— 一覧（区切り線より下の本文は 1 語も動かさない）の 9 に 1 文を足し、`moved_clauses.py --pin` で打ち直す。理由: 一覧は意図した変更を正直に名指す物で、1.4 より狭める場面が載っていないのは門と関係なく一覧の欠陥（7e）。読み手がそれを一覧に無い HIGH と付ければ、予見できた欠けで 1 回きりの門を落とす（72・7f）。`ACD-1.5-GATE.md` は読みの前の打ち直しを許し（52 行）、17 行の禁止は読みの後。条件: (1) 掃きは 1 回・24 時間以内、5 人が本文を読む形で行い、previous / candidate の 2 本を文脈の無い agent に渡す形は取らない（記録に残らない門の予行になる・7e・cb）。(2) 足す文は狭めを薄めず効果で書き、2.5(d) の *what the Work contains* で届く広い読みも同じ文か直後に書く（7e・7f）。(3) 掃きの対象に 1.4 §5.1 第 2 文の 4 つの例外の外の請求全般（不法行為・前の契約・営業秘密）を含める（7f）。(4) 見つかった数は 0 でも記録する。72 の掃き: 一覧に無い狭まりは前の契約の 1 件、LOW 1 件（1.4 §15.5 の *re-enacted* が n8 1.12 で落ちた・*replaced* が覆うと読み一覧に足さない）。(5) 一覧の直しと `--pin` は同じ commit、merge の UTC の日に打ち、since = その日、読み = since + 7（d7）。(6) `ACD-1.5-GATE.md` に印の後の直しの日・理由・直した文を書く（cb）。against #332 に 3 度目の調整として、結果を見る前であることと逆側を書く（7f）。(7) 打ち直しは 1 度きり、その後の欠けは読みの結果に任せる（cb）。(8) 統合が 12-02 の予約を新しい日へ移し、4 人へ時刻を送る。逆側: 門の対象を読みの前に動かすのは #332 の系列の 3 度目の調整で、日がずれる。前の契約の請求は *such a use* を理由とすると読める（9.1）ので読み手が HIGH と付けないかもしれず、足した文が狭めを自白して重さを上げうる。掃くと見つかる物が増える恐れ（だから 1 回・期限つき）。分担: 一覧と GATE.md は 72、`--pin` は d7、#332 は 7f。**条件の照らし（7e・2026-11-27）**: (1)(3)(4) 72 の掃きは人が本文を読む形で、前の契約の 1 件と LOW 1 件（合議の上の行）。(2) 足した文は前の契約が外と読まれうることと、中身を守る契約なら内と読む側を並べた（`CHANGES-ACD-1.5.txt` の 9・PR 4267）。(5) 一覧の直しと `--pin` は同じ commit（PR 4267・11-27 UTC に merge・GATE-PIN の since=2026-11-27）。(6) `ACD-1.5-GATE.md` に「印の後の直し」の段（PR 4267）、against #332 に 3 度目の調整（PR 4282・`against-2.md`）。(7) 掃きの後に 7f が見つけた前の不正取得の差は一覧に足さず、`ACD-1.5-UNIQUE-READING.md` の §2.5(d)（前の取得）の行（PR 4279）と #332 の逆側（PR 4282）に読みの前の記録として置いた。(8) 統合の読みの予約を 2026-12-04 01:17 UTC へ移し（504 の日の判定は UTC の日付・d7）、CLAUDE.md（PR 4274・4286）・HANDOFF・memory の 12-02 を 12-04 へ。8 つとも実装に入った |
-| 2026-11-28 | 39. 判例を引く段落は、同じ段落に根拠の在りか（rounds/ の写しの path・URL・「未読 / not read」の明示）を持つ —— 新しい BLOCKING の検査（PR 4332 で入れる・506 番） | d7 | 5 / 0 / 0（5 人とも条件を付けた賛成） | **決定**。理由: 別の AI（Muse）の PR 21 本が判例・条文を根拠の在りかなしで足していた（PR 4316 の McCallum v Projector Films [2026] FCA 173 は実在したが全文は未読、PR 4325 の知財高裁 令和5年（ネ）第10073号は存在を確かめられない）。記憶で書いた判例と実在の判例を段落の形で見分けられるようにする床。既存の対象を先に数えた（LICENSES の事件名 55 件・19 事件、範囲の 26 冊で判例の引用 11 件、足した日の RED は ACD-1.4-UNIQUE-READING の BGH XII ZR 29/15 の 1 段落で写しの path を足して直す）。条件: (1)「未読」で通った段落の数を ADVISORY で出す（7e）。(2) 対象の文書は _SKIP_468A を流用せず 検査の中に名指す（7e）。(3) 判例を足す外からの PR は この検査の merge 後に根拠を足して出し直す順に、統合が並べる（7e）。(4) 逆側（URL の存在だけで中身を見ない）を map の行にも書く（7e）。(5) 根拠の在りかと同じ段落に読んだ深さ（写し / 全文 / 解説だけ / 未読）を書かせ、深さは ADVISORY（72）。(6) Hampton v. Paramount の扱いと、事件名の形でない引き方（「BGH の 2025 年の判決」）が見えないことを docstring の射程に書く（72）。7f・cb の条件は d7 が実装に入れた。逆側: 段落に URL が在るだけで、それが判決そのものか・引いた語が判決に在るかは見ない（存在の照合ではない）。条文の引用は対象外（ADVISORY で 25 段落）。他人の PR を止める規則なので、Muse の判例を足す PR（PR 4316・PR 4323・PR 4314・PR 4325 ほか）は直すまで入らない。実装は PR 4332（d7）。 |
-| 2026-11-29 | 40. 採掘の §1.510（OpenMDW の審査・2026-08-30 に元委員長 Chestek 氏が OSD の外の試験 *Providing software freedom* を提案し、同日に委員長 Smith 氏がその試験を満たす書き方を問い返した —— 決める側の物差しの割れ）を、入口 `REVIEWERS.md` の公開の基準の表の「licensor を構造的に優位に置く条項が無い」の行に写すか | 7f | 5 / 0 / 0（5 人とも条件を付けた賛成） | **決定: 甲**（その行の答えの末尾に 1 文だけ足す・`submission-osd` は触らない）。理由: その行は既に §16.4 の Steward の例外の不利を自分から書いており、同じ向きの物差しが決める側の近くから出た事実を 1 文で足すのは開示を強めるだけで主張を変えない（7f・7e・72・d7）。物差しが割れている事実は、審査者が §16.4 を問う前に入口で開示する材料になる（cb）。条件: (1) 1 文に 2 人の発言を両方並べ、片方だけにしない（cb）。(2)「提案であって規則ではない」を同じ文に（cb・7e）。(3) Smith 氏の側は本人の語で、原文の問いの形のまま（7e）。(4) 我々の読みは主語で分かる形（*in our reading*）に（7e）。(5) 有利な読み（条件を置かない ACD は何でもできる）は入口に書かない（cb）。(6) 役の語は発言の月の役で、Chestek 氏は *former chair*（委員長の在任は 2025-03 まで）、Smith 氏は *the chair*（2026-01〜）—— 委員長の在任の表と合う形（72・d7）。(7) 逐語は写しに当て `verify_dossier_quotations.py --record-entry` で入口の manifest に入れ、`--attribution` で人名・年の不一致が出ないことを確かめる（d7）。(8) 同じ行の答えが 1.4 §16.4 の末文 *Both provisos are conditions upon distributing the text, not upon any use of the Work* と §16.6 を既に言っているかを確かめ、無ければ足す（72）。(9) 甲の 1 文に限る（7e）。逆側: 1 人の委員の提案で規則ではなく、入口に載せると規則のように重く見せうる。委員長が退けかけた試験を入口で名指すと、審査者に別の物差しを思い出させる。実装は 7f が PR 4406 の merge 後に B10・B15 と同じ PR で。**条件の照らし（7e・2026-11-29）**: 実装は PR 4411（REVIEWERS の基準の行に 1 文・B10・B15 に日英の両側）。(1)(2)(3)(4) 1 文に Chestek 氏の逐語（*a proposal, not a rule* を添えて）と Smith 氏の問いの逐語を並べ、我々の読みは *in our reading* で始めた。(5) 有利な読みは書いていない。(6) *former chair* / *the chair*。(7) 入口の引用の確認できない 0・帰属の照合の新しい旗 0（7f）。(8) §16.4 の末文の語そのものは足さず、同じ中身（Steward の留保は文書の扱いの規則で Work について誰も縛らない）を §16.6 で書いた。(9) 1 文に限り、Piana 氏 2026-08-31（§1.511）は入口に足さず B10 の側に置いた（PR 4416）。9 つとも実装に入った |
-| 2026-11-30 | 41. 入口の引用の照合（472n）を阻害要因の分冊の家族で読ませたとき原文で確かめられなかった逐語のうち 4 つ（`ACD-OSI-BOTTLENECKS-B10.md` の 2 つと POSTING の 2 つ）—— moderator との off-list の往復の中のオーナー自身の文 —— を、ドシエに逐語で引き続けるか（甲 = 言い換えて not-verbatim の印 / 乙 = own: の行で逐語のまま） | 7e（事実は cb） | 2 往復。1 往復目: 甲に条件つき賛成 4（7e・cb・72・d7）・乙 1（7f）。2 往復目: 7f の論点を足して 5 / 0 / 0（全員条件つき） | **決定: 乙**。理由: 2026-09-23 に往復の本文を `rounds/` から外したとき、残した stub 5 本の WHAT REMAINS AVAILABLE が、外したのは moderator の文であり、オーナー自身の文はドシエが引く所で逐語のまま残すと書いていた（7f・7e と d7 が現物で確かめた）。甲はその決定を黙って覆す（d7）。B10 の 1 つは AI 起草の開示の文そのもので、AI が言い換えると開示を AI の語で書き直すことになる（7f）。1 往復目の甲は、撤去がオーナーの逐語も外す趣旨だという、記録を確かめていない前提に立っていた（72・cb）。条件: (a) manifest の own: の 4 行の上に「撤去の前の `rounds/` の版で 2026-11-30 に逐語を確かめた・オーナーの返信の側」の注 —— 7f が書き、72 と cb が別の人として一字ずつ照らして一致した（72 の条件）。commit の hash は公開の文書に書かない（私信の在りかを指すので・7f）。(b) 「逐語は `rounds/` の off-list の写しに在る」と今も書いていた B10 の 2 か所を「在った・いまは stub」に（7f・PR 4494）。(c) moderator の文を逐語で引く所が家族に無いかを 1 度 grep する（7f・d7）。(d) POSTING の 1 つの逐語の中の太字は元の文に無いので、外すか (emphasis ours) を同じ所に（72）。own: の行は d7 の 472n の家族化の PR に入れる（manifest の衝突を避ける・7f）。同じ洗いで出た残りの 2 つは記録の訂正として議題にしなかった: GPL の句は 2 つの版の語を混ぜた形だったので両方を逐語で置き（PR 4494）、我々自身の文の 1 つは own: にする。逆側: CI は own: の行の逐語の正確さを確かめられない（照合先が公開の写しに無い）—— 正確さは 3 人の手の照合に依り、後から確かめ直す人は git の履歴を見るほかない。教訓: 合議の案を出す前に、その面の過去の決定の記録（stub・撤去の commit の文）を当てる —— 7e の発議はそれを欠き、1 往復を余分に使った。 |
-| 2026-11-30 | 42. 機械層の PR 4606 —— Check 470d（BLOCKING）: front matter に `clause-numbers:` を宣言する LICENSES/*.md は、すべて引用・判例・言い換えの照合の面（_OUTWARD470B）に在ること。`QUESTION-INDEX.md` が審査者向けで条番号を宣言しながらどの照合の外だった穴（PR 4575 で閉じた）を、次の文書で繰り返さないため | 7e（中身は d7） | 5 / 0 / 0（72 は条件付き） | **決定**。理由: 宣言と照合の面が食い違う型は実害が出た（d7・7f）。宣言した冊を面の外に置けなくする網は安い（7f）。開いている PR 47 本のうち新しい LICENSES/*.md を作るものは 0 本で、今止める PR は無い（7e が数えた）。採掘の冊 16 冊はどれも宣言しないので費用は 0（cb）。条件: (1) 宣言を書かずに照合から外れる道を、72 の案の ADVISORY（§N.M を多く引き、宣言せず、面にも無い冊を数える）で半分閉じるかは、d7 がその基準で当たる冊を数えて決める —— 少なく、理由を書いた除外の表で外せるなら ADVISORY を足し、多く鳴り続けるなら足さない（鳴り続ける ADVISORY は無視される・72・d7）。(2) どちらでも Check の docstring に「宣言しない文書は 470d から見えない」を書く（d7）。逆側: 470d が止めるのは「宣言したのに面に無い」だけで、審査者向けなのに宣言しない文書は照合の外のまま黙る（d7）。いまドシエの外向きの大きい冊（against・against-2・errata・errata-2・BOTTLENECKS の家族・ADOPTING・jurisdictions）は宣言も面への載りも無く、470d の網の外に在る（7f）—— 面に入れるかは、d7 が RED の数を模擬で数えてから議題 43 にかける。手順の教訓: 新しい BLOCKING の規則は PR を出す前に議題にする（d7）。**条件の照合（7e・2026-11-30・PR 4606 の merge の後）**: (1) d7 が 72 の基準（§N.M が 10 以上・宣言なし・面に無し）で 66 冊を数え、59 冊は作業記録の名の型、3 冊は理由を書いた表で外し、本物の穴 2 冊（QUESTIONS-FOR-PRACTITIONERS・ADOPTING —— 引用の照合の外だった）を面へ足して ADVISORY を入れた。ADVISORY に残るのは comparison と jurisdictions で、議題 43 の対象。(2) docstring に「審査者向けなのに宣言しない文書は見えない」が在る。どちらも満たした。 |
-| 2026-11-30 | 43. ドシエの外向きの大きい冊（against・errata・BOTTLENECKS の家族・jurisdictions・comparison）を、引用・判例・言い換えの照合の面（_OUTWARD470B）へ入れるか（議題 42 の逆側から・材料は d7 の模擬） | 7e（材料 d7・7f） | 最初の段: 5 / 0 / 0（cb は条件付き）。残りの段: 5 / 0 / 0（72 は条件付き） | **決定: 乙（段に分ける）の最初の段**。d7 の模擬（面に入れて回した）: 470b（どの版の本文にも逐語で無い）9 件・470c（前の版にだけ在る文を版を名乗らずに引く）18 件・506 は 0 件。comparison と BOTTLENECKS の本体・B3・B8・B10・POSTING の 6 冊は 0 件なので、今日から面へ入れる。理由: 0 件の冊はその日から新しい引用の誤りを止め、甲（全部を一度に）で直しを待つ間に足した引用が照合の外に溜まらない（cb・d7・7f）。残りの段（against・errata の家族・jurisdictions・BOTTLENECKS-EXTERNAL）は、次の後にもう 1 度票を取る: (a) 470b の 9 件 —— against の家族の 4 件は 7f が直す。errata の家族の 5 件は 72 が仕分け、3 件は *1.4 draft as adopted on <日付>* と草案の日付で名乗る正しい記録なので照合の側の例外（d7）、2 件は記録の訂正で 72 が直す。(b) 470c の 18 件 —— errata の 9 件は表の見出しの版を数える例外（d7・その版の本文に逐語で在ることに限る —— 広すぎると 1.4 の文を 1.0 の欠陥として誤って引いても通るので）、against の家族の 7 件は 7f、jurisdictions の 2 件は 72 が仕分ける。直しは版の名乗りで足りるものが多く、言い換えで中身を変えない（cb）。条件（cb）: 直しの持ち主をこの行に書き（上のとおり）、直した冊から順に面へ入れる。逆側: 面に入った冊は、外向きの文書に引用を足すたびに照合の費用（record-entry・版の名乗り）を負う。**最初の段の実装と条件の照合（7e・2026-11-30・PR 4618 の merge の後）**: 0 件の 6 冊を面へ入れ、照合の側の 2 つの例外を入れた。(i) 草案の日付つきの名乗り（*N.M draft as adopted on <日付>*）は、CI では印を名乗りとして数え、逐語は `verify_dossier_quotations.py --drafts` と確定の予行（`prepare_version_freeze.py --report`）が照らす —— CI の checkout は浅い clone で履歴を読めないため（統合が案 A を選んだ。B は手元と CI で結果が割れ、C は workflow 全体に費用がかかる）。印つきの引用 23 件がすべてその日の草案に逐語で在った（初版は日付の終わりの 1 版だけを読んで 4 件を誤って無いとしたので、JST の始まりから UTC の終わりまでの全部の版に当てる形に直した・d7）。浅い clone では照らせなかったことを目立つ行で書いて進み、履歴のある clone で無い引用があれば止まる（Check 489 が CI の浅い clone で確定の道具を回して一度 RED になり、直した）。(ii) errata の表の行が名乗る版は、その版の本文に逐語で在ることに限って CI で照らす。残りの段の 1 件（errata E29 の当時の直し方の案の語）は、例外を広げず、斜体の引用から backtick の我々の句に直した（72・PR 4623）—— 斜体の引用は本文を引く形なので（7f の PR 4616 と同じ型）。**残りの段の決定（2026-11-30・PR 4627）**: 直しが全部入った後の main で、errata の家族・against の家族・jurisdictions・BOTTLENECKS-EXTERNAL を面へ入れて回し、470b（34 冊・2,851 片）・470c（629 件）・506（37 冊・50 件）がすべて 0 件、470d の逆側の ADVISORY も 0 件になった（d7）—— 72 の条件（例外の後に 0 件になった冊から順に、を例外を広げず直しで 0 にしたので「模擬で 0 を確かめてから」に読み替えた）を満たし、面へ入れた。理由: 今日、面の外の against で版を名乗らない引用 11 件と数え違い 1 件が見つかったのは面の外だったからで、照合の費用より取りこぼしの方が重い（7f）。他の PR を止めるのは、今後この冊に本文とずれた引用を足したときだけ（d7）。逆側: errata・against は日々伸びる冊なので、新しい行の引用は 470b / 470c の印（版の名・T 番号・日付つきの草案の名乗り・errata の行が名乗る版）のどれかを近くに持つ必要があり、書く人の手間が少し増える（d7）。 |
-| 2026-11-30 | 44. 確定の予行（`rehearse_version_freeze.py`）を、議題 43 の残りの段（PR 4627）のような PR にも merge の前に当てるか —— PR 4627 の CI は緑だったが、確定の後の tree でだけ 470b が RED になり、週次の probe まで見えなかった（PR 4649 で直した） | 7e（案は d7） | 5 / 0 / 0（72・cb は条件付き）。前提の訂正の後に実装を乙へ切り替えた | **決定**: checks_license_*・_lib_*・verify_dossier_*・確定の道具・草案・CHANGES を触る PR に、merge の前に確定の予行を当てる。理由: 確定の後の tree でだけ赤くなる型は、出し手が手元で回す規律では 5 人が替わると落ちる（d7・72）。漏れを機械に移す方が 1 分の待ちより安い（cb）。票を取った案（甲）は、architecture-validation に予行の job を足し paths で絞る形だった。条件: (a) 落ちるのは週次の probe と同じ「一覧の外の RED」だけ（7e）、(b) paths に確定の道具・verify_dossier_*・CLAUSE-MAP・CHANGELIST も（7e・d7・72）、(c) 1 週後に回った本数と偽の RED を d7 が数える、(d) 外向きの冊を入れるかは PR 4627 の原因で決める（cb）、(e) main で予行を毎日 1 回（72）。**前提の訂正（d7・票の後）**: `safe_merge.py` は既に、REHEARSE_TRIGGER に当たる PR に merge の直前で確定の予行を重ねて回していた（2026-11-24 に入り、議題 36 で LICENSES/ の文書も足した —— main だけでも同じ赤なら止めない）。PR 4627 が漏れたのは、触った `checks_license_quotation.py` がその一覧に無かったからで、「文書の PR は予行に当たらない」は誤りだった。そこで実装は乙 —— REHEARSE_TRIGGER に `checks_license_*`・`_lib_*`・`verify_dossier_*` を足す 1 行（CI の費用 0・浅い clone の問題も無い）に切り替えた。決めた範囲（これらの file を触る PR は予行を通す）の中で軽い仕組みに替えるだけなので、統合が判断した。(a) は safe_merge の予行の動きそのもの、(b) は同じ一覧に足す、(c) は残す。(d) と (e) は文書の PR が既に予行に当たることで満たされる、と 72 と cb に確かめを頼んだ。逆側: safe_merge を通さずに merge した PR には効かない（いまの運用は全部 safe_merge・d7）。11-28 以降に merge した 227 本のうち、外向きの冊まで含めると 85 本が予行に当たる —— 待ちは merge の列の中で延びる（7e が数えた）。**条件の照合（7e・2026-11-30・PR 4654 の merge の後）**: 乙は PR 4654 で入った —— `safe_merge.py` の REHEARSE_TRIGGER に名の列挙でなく型 `checks_license_[a-z_]+`・`_lib_[a-z_]+`・`verify_dossier_[a-z_]+`（.py）を足した（cb の勧め・新しい file が増えても当たる）。PR 4627 が触った `checks_license_quotation.py` と、同じ日に分けた `_lib_quotation_faces.py`・`verify_dossier_attribution.py` に当たることを定義の行で確かめた。CLAUSE-MAP と CHANGELIST（72 の (b) の追加）は既存の型で当たる（d7）。(d) は外向きの冊の PR が既に予行に当たることで満たされる（cb が同意）。(e) も同じ理由で要らない —— ただし merge は統合 1 人が safe_merge で回す規律が守られている限りで、別の経路（gh pr merge を直に・bot の merge）で入った PR は予行を通らない（72）。(c) の 1 週後の数え（回った本数・偽の RED・本物の RED）は 2026-12-07 に d7 がこの行へ足す。 |
-| 2026-11-30 | 45. 対象の file が無い・走査や import に失敗したとき ADVISORY で skip する Check の枝を、BLOCKING の RED へ（CLAUDE.md §7 の安全網の規律 (3)「無いと黙る gate は RED」に合わせる） | 7e（案は d7） | 5 / 0 / 0 | **決定**。d7 の数え（origin/main を読むだけ）: skip の枝は、初めの 1 行の grep で 30、複数行の呼び出しを AST で含めると 35 —— そのうち正当な不在の 458（FROZEN.md はオーナーが凍結を解けば消える）と、Check 自体が ADVISORY の 34 を除く **33 本**を RED にする（初めに 28 と書いたのは 1 行の形だけを数えた値）。鳴るのは file の改名・削除か道具の crash のときだけで、参照先を直さずに入ることを止める。理由: 規律 (3) どおりで、file が消えたことを緑で隠す方が改名の手間より高くつく（cb）。2026-07 の vacuous-gate 狩りで「必須の file の skip-on-missing」は実バグを出した 3 型の 1 つだった（72）。今日の分冊で 472n の 30 件が黙って外れかけたのと同じ根（7f）。発議の時点で開いている PR は 0 本、main の ADVISORY も 0 件で、今止める PR は無かった（7e）。条件: (a) traceback で止めず、RED を記録して残りの Check を続ける（fail-soft の RED —— module-level の読み込みの失敗で以降の Check が未実行で隠れる型を避ける・7e）。(b) 型ごとに 1 本ずつ mutation で RED を名指しで測る（file が無い・走査の例外・import の失敗）。(c) 458 と 34 は外し、理由を docstring に。(d) RED の文に、どの file が無いか・どの Check が読むかと、直す先の案内を出す —— file が無い型には「改名・分冊・移動したなら同じ PR でこの Check が読む path を直す」、例外の型には「道具が落ちた。例外の元を直す」（7f・cb）。逆側: file を改名・削除する PR は、その file を読む Check の対象も同じ PR で直す手間を負う（それが目的）。RED の文の file の名は Check に固定の文字列なので、path を動的に決める Check（64 など）では、実際に読みにいった path とずれて 1 つ古い名で出ることがある（d7）。採掘の readings を名指して読む Check は無く、readings の改名で RED になる枝は無い見込み（cb）。**実装の後の照合（7e・2026-11-30）**: 実装は PR 4678（33 本・型ごとの mutation 3 件・条件 (a)〜(d) は満たした）。その後 d7 が consistency の probe を全 4 shard（953 件）手元で回し、952 件 caught・SURVIVED 1 —— Check 385 の mutation（`warnings = ctx.warnings` の unpack を消す・対象 checks_aio_config.py）が、PR 4678 でその module の bare の warnings.append を 3 つとも RED に直したため鳴らなくなっていた（安全網の規律 (3)「修正はテストを鈍らせる」の型）。対象を bare の append を残す checks_tooling.py へ移して caught にした（PR 4872）。教訓: Check の分岐を変える PR は、その module を打つ mutation を拾って当て直してから出す（d7）。 |
-| 2026-11-30 | 46. `__main__` を持つ `.github/scripts/*.py` は argparse を使うか、-h / --help を argv から読んで止まること（BLOCKING・Check 456 の枝 456b） | 7e（案は d7） | 5 / 0 / 0 | **決定**。d7 の数え: 道具 54 本のうち 25 本は --help を渡すと本処理が走った —— 監視ログへの追記・manifest・binary の metadata・mutation_probe の file を一時的に壊す全件・外への取得を含む。11 月に fetch_osi_watch と rehearse_version_freeze を、11-30 にも verify_dossier_quotations を実際に走らせた（7f）。守りは記憶の教訓（docstring を sed で読む）だけで、新しいセッションの最初の 1 回で踏む型（72）。PR 4743 で 25 本に guard を足し（通常の実行は不変）、その後の main で新しい道具にも効かせる。**発議の前に確かめたこと**（議題 41・44 の教訓）: この面の機械の守りは無く、近い既存の Check は 456（`__main__` ガードより後に def/class を置かない）で同じ家族。発議の時点で道具を触る開いた PR は PR 4743 だけで、今止める PR は 0。条件: (a) 注釈と docstring を外して読む —— 注釈や docstring にだけ「--help」を書いた道具を通さない、(b) mutation で guard を消した道具を名指しで RED、(c) PR 4743 の merge の後の main で入れる、(d) checks_・_lib_・mutation_samples を外す理由を docstring に（7e）。合格の後に記憶の教訓に「Check 456b が守る」を足し、記憶と機械の二重を機械の側へ寄せる（cb）。対照: PR 4743 の前の main に当てると 54 本中ちょうど 25 本を挙げる（直した数と一致・d7）。採掘の道具（census・record_read・add_round・add_law_snapshot・verify_dossier_quotations）は argparse なので手間は無い（cb）。逆側: 文字列の定数 "-h" / "--help" が在れば通すので、別の用途でその語を持ち argv を読まない道具を通す（いまの 54 本には無い・d7）。新しい道具を足す人は guard の 1 行を書く。 |
-| 2026-11-30 | 47. ChatGPT の evidence の 32 本（`docs/evidence/acd-review/` の英語の事例 31 冊と README・PR 4891〜4932）を新しい dir として入れるか（甲: 入れる / 乙: 入れず、FAQ・逐条に無い問いだけを移す） | 7e（論点は 7f） | 5 / 0 / 0（全員乙・条件付き） | **決定: 乙**。理由: 決める側は量を読む費用として数えてきた（cb —— against #116 の委員長 Chestek 氏 2024-10-05 *"I have not read these licenses in detail because the are [sic] extremely long"*、委員長 Fontana 氏 2017-01-05、against #124 の Chestek 氏 2026-09-01「FAQ で曖昧さを直すのは当てにできない」）。議題 14 が B13 を理由に入口から表を外した前例と合う（7e）。ChatGPT の事例はこれまで FAQ の Application と逐条の適用例へ問いごとに当てて移してきた前例が在り、31 冊は同じ種類の文の 3 つ目の置き場になる。1.4 に固定した言い換えなので 1.5 の適用の日に 31 冊ぶんの判断が要る（72）。72 の照合で 32 本中 4 本に欠陥 6 件（§8.6 の向きが逆ほか）。d7 の数え: 逐語の引用 0・§N.M の言い換え 97・凍結本文の行への link 61 —— 照合の面（459・470b / 470c / 506・460 (k)・470d・464b）はどれも `LICENSES/` の glob で決まるので、この dir は 1 本も入らず、機械の照合の外の言い換えの面を新しく作る。既存の面へ移せば移した文が照合に乗る（d7）。72 の突き合わせ（31 冊の問いを FAQ・1.4 / 1.5 逐条・ADOPTING へ）: 同じ結論 18・一部 12・新しい問い 0 —— 一部の 12 が足すのは、既存の問いの Application か逐条の例 1 つで足りる中身（OSD 2 の確かめ方・§8.4 の独立に足した特徴の対比・Apache の NOTICE の条件ほか）。逆向きの材料（cb）: 決める側には FAQ・解説を好む文が在る —— Phipps 氏 2015-10-12・Kuhn 氏 2022-12-23・Berkus 氏 2025-02-07（本文を直さない明確化の受け皿としての FAQ）—— 乙は問いを FAQ の 1 つの受け皿に集める形なので、これと合う（3 人の役は発言の年について確かめていない）。条件: (a) 移す前に、31 の問いを見出しで既存の FAQ・1.4 逐条と突き合わせ、「問い → 既に在る所 / 無い」の表と、72 の見つけた欠陥 6 件がどの冊のどの文かを、repo の記録に残す（置き場は 72 と 7f が決める・7f）。(b) 無い問いだけを移し、言い換えの表（paraphrase_sheet）で 1.4 の本文に当ててから入れる —— 当てるのは移す先の冊の担当（FAQ・ADOPTING は 7f、逐条は 72）。限りの落ち・fallback の型・版の取り違えを見る（7f・72）。(c) 欠陥 6 件と版の名乗りの欠けを持ち込まない（72・cb）。(d) 移した問いは ChatGPT が出した問いと帰属を残し、問いの文は残す（cb・72）。(e) 元の 32 本は、どの問いをどこへ移したか（または既に在ったか）を書いて閉じる（72）。逆側: 事例 1 冊ずつの読みやすさと、別の AI が立てた問いの形は失われる。採用者向けに価値の高い問い（2 人の Dedicator・入れ子の notice など）は FAQ の新しい問いとして足す余地を残す（7f）。甲になった場合の条件（d7）: 行への link が名指す § の条の中に入ること・名乗った版の本文にその § が在ることを ADVISORY で見る —— 乙なので作らない。手順の教訓: 統合は議題にかける前に 72 へ「直して 1 本に」と回していた（甲を前提にした頼み）—— 入口の面を増やすかは、持ち場へ回す前に議題かを見る（7f の指摘）。**実装の後の照合（7e・2026-11-30・PR 4972 の merge の後）**: (a) 付表をこの記録の後の節「議題 47 の付表」に置いた（32 本の 1 行ずつ・判定 在る 18・一部 12・表 1・README 1・欠陥 6 件の中身つき）。(b) 一部 12 のうち 11 を FAQ の Application（A5・A9・A16・A28）と 1.4 逐条の例（§1.1・§4.2・§6.5・§8.4・§15.2・§15.3・§16.4）へ、本文に当てて移した（72）。PR 4903 は PR 4950 の 9.1 の直しで足り、PR 4892（数の表）は数え方で値が変わるので移さない。(c) 欠陥 6 件の文は持ち込んでいない（PR 4898 の §2.8 の限りは補った）。(d) 移した段に出自（ChatGPT の PR 番号・当てた日・議題 47）を書いた。(e) 元の 32 本は、統合が付表のその PR の行を逐語で引いて閉じた（32 本とも）。載せ直しの途中で PR 4964 が隣の行の塊の衝突で止まり、72 が手で解いて PR 4972 にした。 |
-| 2026-12-01 | 48. 別の AI の PR 5107 —— `OSI-APPROVAL-PLAN.md` §4「提出する版を…最新版にし、記録済み欠陥をすべて閉じる」を「記録済み欠陥をすべて閉じることを改善目標とし、提出版の修正済み・未修正と判断理由を明示する」へ、`REVIEWERS.md` の「1.4 で立つ別読みはすべて閉じた」を分ける | 7e（cb が束 B で保留して回した） | 5 / 0 / 0（全員条件付きの賛成） | **決定**。理由: 旧文は errata の Status 列で直さないと決めた欠陥（E87・E88・E91・E94）と設計上の問いとして残す E6、`READY-TO-SUBMIT.md` の「欠陥ゼロを提出の条件にしない」と食い違い、外からは「全部閉じた版を出す」と約束して守っていない形に読める —— 不利な向きの正直な訂正（7e・7f・cb）。逆側: 約束を弱める文に読めるので、注の「既知の欠陥を隠さず、残す理由と費用を審査者に示す」「残す欠陥の修正を免除する新しい判断ではない」「直さない判断は法の問題の不存在や法律家の確認を意味しない」を残す。条件: (a) 直さない欠陥を E 番号で列挙しない —— PR 5107 の列挙「E87・E91・E94」は E88 を落としていた（72 がいまの main で grep・errata-2 で *deliberately left* を持つのは 4 つ）。errata の Status 列を指す形にし、数を書くなら `sync_stated_counts.py` の導く数に（d7・Check 460 の型）。(b) `REVIEWERS.md` から「1.5 trial T143」の名を外す（議題 2′・5: 入口は 1.5 草案を宣伝しない）—— §4.5 の *here* の例は 1.4 の SELF-AUDIT / errata の行を指す（72・7f）。(c) 載せ直しは cb（main から切る）、`REVIEWERS.md` の分は 7f の照らし。(d) 「欠陥ゼロまで提出しない」を新しく決める議題ではない —— 提出を止めるかは段 6b・6c と既存の手順のまま。(e) 改善目標の文の直後に、errata の Status 列（未修正の行と、直さないと決めた理由と費用）を指す 1 句を置く（7f）。 |
-| 2026-12-01 | 49. 別の AI の PR 5077 —— Check 498 (h2) に `READ-THREADS` / `THREAD-CANDIDATES` の行の形・年の分冊・重複・指紋の新しい BLOCKING の条件を足し、`gate_6c` が在庫の問題で早く戻って他の 6c の問題を隠す誤りを直す | 7e（d7 が main で再現して回した） | 5 / 0 / 0（全員条件付きの賛成） | **決定**。理由: 採掘の記録の形の崩れを merge の前に止め、6c の問題が隠れる誤りを閉じる（d7 の helper が 10 例の自己検査と main の一覧で RED 0 を確かめた）。逆側: 採掘が日に何十行も足す冊に BLOCKING が掛かるので、手で直す RED を作ると採掘の PR が CI で初めて止まる。条件: (i) `gate_6c` の早い return の直しは誤りの修正として先の commit に分ける（7e・d7）。(ii) 新しい条件ごと（行の形・年の分冊・重複・指紋）に、いまの main の実数（0 件の RED）を PR に書く（安全網の規律 (6)・d7）。(iii) RED の文に、直す道具の名（`record_read.py` ほか）とその道具が直せる形を出す（7f・72）。(iv) `record_read.py` が、498 (h2) が RED にする行を書く時点で拒む（cb）。(v) 「同じ会話」の判定（件名の正規化か Message-ID か）を RED の文に書く —— Re: / Fwd: / [License-discuss] の剥がし方で別の会話を重複と誤る型がある（cb）。(vi) 採掘に止まる形を前もって知らせる。 |
-| 2026-12-01 | 50. 別の AI の PR 5102 —— Check 453c に `POSTED-VERSION` の marker の形と未来の日付の検査を足す（いまは marker が 0 で鳴らない） | 7e（d7 が回した） | 5 / 0 / 0（全員条件付きの賛成・日付の扱いは 2 案に分かれ統合が決めた） | **決定: 形は BLOCKING、日付は today_utc + 1 日より後を未来として BLOCKING**。理由: 未来の判定は UTC の日付なので、JST の朝 9 時前に書くと CI が赤くなる（2026-11-23 の sitemap lastmod の教訓 (3) と同じ型）—— 1 日の窓はこの時差（最大 9 時間）を吸う。日付を ADVISORY に下げる案（72・7f —— オーナーの投稿の記録を CI の時計で裁く理由が無い）は、未来の日付の誤記が提出の門（`submission_gate` の 6b）に黙って入る（d7）。`POSTED-VERSION` の日付は投稿が公開アーカイブに届いた過去の日なので、1 日より先は誤記と読んでよい。逆側: 窓の 1 日の間に本当の誤記を書けば通る（翌日に赤くなる）。72・7f の ADVISORY の案はこの欄の性質（AI が先回りして書かない欄）に沿う読みとして残す。 |
-| 2026-12-01 | 51. 別の AI の PR 5108 —— `verify_dossier_quotations.py` の `present()` を厳しくし、BLOCKING の Check 472n が実質厳しくなる（照合の外れ 219 → 225） | 7e（d7 が回した） | 5 / 0 / 0（全員条件付きの賛成） | **決定**。理由: d7 の helper が新しく外れた 4 件を見て、本物の言い換えか継ぎ合わせだった —— 緩い照合が逐語でない引用を通していた。逆側: 厳しくした結果の外れが、引用を逐語に戻すべき所か道具の誤検出かは 1 件ずつ本文で決める（72）。条件: (i) 増えた 6 件の全部を帰属する（残り 2 件は d7・現物の写しへの当ては cb が手伝う）。(ii) 外れの直し（ドシエの追随）は持ち主（7f の冊は 7f、72 の冊は 72）が同じ PR か先の PR で入れ、merge の時点で main が赤くならない —— 追随が入るまで PR 5108 は列に入れない（7f）。merge の直前に PR の版で consistency が緑（472n OK）を確かめる（d7）。(iii) 「外れ 219」が BLOCKING の数か ADVISORY の数かを PR に書く。 |
-| 2026-12-01 | 52. 別の AI の PR 5201 —— SPDX の受け入れ基準が 2026-10-27 に書き換わった事実の更新と、同じ PR が `FROZEN.md` の SPDX の見送りの理由・「満たしていないものを出さない」の原則・再評価の引き金を書き換える所 | 72 | 5 / 0 / 0 | **決定**: 事実の更新は採る / 原則と `FROZEN.md` の文は変えない（PR の `FROZEN.md` の差は落とす —— d7 の確かめでは触るのは 14〜23 行の理由の段だけで、Check 453 の対象一覧 FREEZE-DATA には触らない）/ 再評価の引き金は別の議題（55）で決める。理由（cb が写し `rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt` で読んだ）: 実使用は「Other factors」の 3 番目から 2 つの Key Factors の 1 つへ上がり（26〜56 行）、旧文の新しいライセンスの逃げ道 *"there are definitive plans for the license to be used in one or a few significant projects"* が消え、56 行が *"Substantial use would NOT include licenses used: only in personal projects …; only by the license drafter …"* と名指しで除く —— ACD の今の使用（作者の 1 リポジトリ）はこれに当たる。OSI 承認なら審査なしで載る点（29〜31 行）は変わらない。**向き: 不利な事実** —— SPDX へ今出す理由は増えておらず、`FROZEN.md` の見送りの根拠はむしろ強まった。逆側: 承認の後は審査なしで載る道が残る。実装は 72（他人の冊の部分は持ち主の照らし）。 |
-| 2026-12-01 | 53. 別の AI の PR 5233 —— 審査の期日の「最終提出から 2 か月」（McCoy 氏の説明）と公開規則の「60 / 30 日・延長されうる」の食い違いで、PR は McCoy 氏の説明を「その時の実務の記録」へ格下げし、`READY-TO-SUBMIT.md` の「食い違う場合は両方を記録し、選ばない」を消す | 72 | 5 / 0 / 0 | **決定**: 両方を出典つきで記録し、どちらかを選ばない形を残す（格下げは採らない）・公開規則の「延長されうる」の写しの引用は採る。理由: どちらが効くかを決める側の記録が無いので、片方を選ぶのは記録を超える（AS-OF の方針）。逆側: 読み手は 1 つの数を欲しがる —— 2 つを並べ、どちらにも出典と日付を付けることで応える。実装は 72。 |
-| 2026-12-01 | 54. 別の AI の PR 5234 —— 想定回答 Q32b の「他の提出で求められた形では 3 つ満たしていない（採用 1 件・SPDX 未登録・外部の支持なし）」の断定を「他の提出で問われた項目」へ弱める | 72 | 5 / 0 / 0 | **決定**: 新しい列（公開規則の必須項目ではない）は採り、断定は残す。理由: 不利な事実を弱める判断にあたり、`QUESTION-INDEX.md`（71 行）と `REVISION-PROTOCOL.md` のゲート 6 がこの断定に依拠している。公開規則の必須でないことは新しい列で示せるので、断定を弱めなくても誤読は防げる。実装は 72。 |
-| 2026-12-01 | 56. 別の AI（ChatGPT）の 83 本 —— `docs/files/LICENSES/rounds/*.md`（rounds の写しの mirror doc）だけを触り、末尾に「公開時の議論を現在の ACD に当てる際に確認すべき事例と条文」の段落（仮想例 + 1.5 草案の sha つき行番号の link 2〜3 本）を足す型（+112 行・削除 0・83 本すべてが 1.5 草案の行を指し 1.4 を指す link は 0）。甲: 全部採る / 乙: mirror doc には入れず閉じ、問いだけを付表に残す / 丙: 1.4 の条番号と本文の link へ書き直して採る | 501364（統合） | 5 / 0 / 0（4 人とも条件付きの賛成） | **決定: 乙**。理由: (a) docs/files の写しは file の what / why / how で分析の置き場ではない（議題 47 と同じ置き場の原則・Check 98 は 5+1 軸の節の在否しか見ない）。(b) 入口は 1.5 草案を宣伝しない（議題 2′・5）のに 83 本とも外向きの link が 1.5 草案の行を指し、提出対象の 1.4 を指さない。行番号つきの link は草案の 1 回の編集で全部外れ、Check 471 は file の在否しか見ないので黙って残る（機械層）。(c) 段落は rounds の写しに無い新しい事実を足さず、仮想例の読み手順だけ。逆側: 甲は「全て活用」の字面に最も近いが、読者が開かない場所に 1.5 の link を 83 × 2〜3 本増やすだけで承認の確率には効かない（採掘）。丙は 1 人で 1 日かかり「未適用 0」の優先に反する。条件: (i) 付表の各行は PR 番号・rounds の写しの名・問いの 1 行・引く条を **1.5 と 1.4 の条番号の併記**で持ち、1.5 の行番号の link は写さない（機械層・採掘・本文）。(ii) この冊は byte の advisory（Check 495・140,000）を既に越えるので、付表は別の冊 `ACD-1.5-CHANGELIST-2.md` に置く（本文）。(iii) 閉じる理由の文に付表の在りかを書く（採掘）。(iv) FAQ・逐条に無い問いは本文役が後で拾う（ドシエ）。(v) 機械層が ADVISORY の候補 2 つ（docs/files の見出しが 5+1 軸の外に無い・docs/files が 1.5 草案の行番号 link を持たない）を、既存の対象を全数で数えてから検討する。 |
-| 2026-12-01 | 57. 別の AI の PR 5458 —— `checks_license_corpus.py` に新しい BLOCKING の Check 476f（census の全数表 `ACD-1.0.gap-census.md` は一意な識別子と 11 列の有効な値を持つ。壊れた表からは 476b/c/e の件数や誤命中の集合を作らない）を足す。甲: 採る / 乙: 採らない（既存の ADVISORY で足りる） | ec91d6（機械層） | 5 / 0 / 0（全員条件付きの賛成） | **決定: 甲**。理由: 476b/c/e は行数だけで母数を信じ、重複した識別子や欠けた列を持つ表からも件数を出す（「無いと黙る」の型・安全網の規律 (3)）。件数は外向きの数（「141 本に無い」の主張）の根なので、壊れたまま出す方が害が大きい（本文）。機械層が main で重ねて `OK: Check 476f … (141 本)` を実測（09:30 UTC）。逆側: 採掘が全数表の列を足す編集をすると固定の 11 列で RED になる。条件: (i) 列の数は見出しの行から数える形にする。固定のままなら map-2 の 476f の行に「列を変えるときは Check の定数も同じ commit で」と書き、どの列が ID かを docstring に書く（採掘）。(ii) 作者のまま cherry-pick -x・予算表の数の行は sync で。(iii) main の 141 本で OK を実測した記録を PR 本文に残す（安全網の規律 (6)）。(iv) 票が揃うまで列に入れない。実装は機械層の束で。 |
-| 2026-12-01 | 58. 別の AI の新着 62 本 —— 議題 56 と同じく `docs/files/LICENSES/rounds/*.md` だけを触るが、今回は 1 行だけ足し（+62 行・削除 2）、link は rounds の写しの行と `ACD-1.4.txt` の条（60 本・1.5 草案への link は 0）。甲: 採る / 乙: 議題 56 と同じ扱い（閉じて付表） / 丙: 中身を読みドシエの冊に無いものだけ採掘が節として拾う | 501364（統合） | 5 / 0 / 0（本文・ドシエ・採掘は条件付き・機械層は条件なし） | **決定: 乙**。理由: (a) docs/files の写しは file の what / why / how で分析や限りの置き場ではない（議題 47・56 と同じ）。(c) 写しに無い新しい事実を足さない —— 採掘の読みでは 62 本の文は「決める側の発言を条の根拠にできない」型の限りの注意で、決める側の新しい文を運んでおらず節にする材料は無い。訂正（機械層）: 議題 56 の理由 (b) の「行番号の link が外れる」は `ACD-1.4.txt` には当たらない —— 1.4 は Check 453 が byte を pin した凍結本文なので `#L475` は安定する。乙の根拠は (a)(c) だけで足り、行番号の不安定は 1.5 草案への link にだけ当たる。逆側: 甲は限りを書く向きで価値はあるが、62 本を個別に現物に当てる費用が「未適用 0」の優先に反する。条件: (i) 付表の行は PR・写しの名・文の 1 行・引く 1.4 の条を持ち、ドシエ・採掘が後で対象の冊（review-readings・against）に拾えるようにする。(ii) 機械層が「`docs/files/**/*.md` の本文に `ACD-1.N.txt#L` / `ACD-1.N-DRAFT.txt#L` の行番号つき link を持たない」の ADVISORY を、既存の対象を全数で数えてから検討する（「未適用 0」の後）。付表は `ACD-1.5-CHANGELIST-2.md` の「議題 58 の付表」。 |
-| 2026-12-02 | 59. 別の AI の PR 5206 —— `_lib_gate_pin.py`・`checks_license_gate.py`・`mutation-probe.yml` で、門の固定（`ACD-1.5-GATE.md` の GATE-PIN）の後に固定の 4 つが動いたかを、全履歴の author 日でなく first-parent の committer 日で見る形に変え、ほかに門の文と指示文を固定の対象に足す・_block の境界の検査・marker の個数・repin の拒否を足す。甲: 12-04 の門の読みの後に回す / 乙: 今採る / 丙: 閉じる | ec91d6（機械層） | 5 / 0 / 0（全員甲・統合と採掘は条件付き） | **決定: 甲（12-04 の門の読みの後に回す）**。理由: 固定の 4 つと Check 504 は 12-04 の読みまで動かさない（議題 38 の条件）—— 読みの直前に「動いたか」の数え方を変えると、何に対して 7 日を数えたかが読みの後に争点になり、「読みの前に門を言い換えた」と読める（議題 29）。逆側: 今の判定は author 日を古く書き換えた commit（rebase・cherry-pick で author 日は元のまま）を固定の後に merge しても見逃す —— ただし固定の 4 つを触る PR は出さない運用なので、12-04 までの実害の見込みは小さい（採掘）。5206 は締める 4 か所と緩む 1 か所（merge の前に branch の中で変えて戻した変更を数えなくなる）を持つ。条件: (i) PR 5206 は閉じずに、議題 59 の理由のコメントを付けて open のまま置く（統合が付けた）。(ii) 読みの後の議題で、締める 4 か所と緩む 1 か所を分けて採る。緩む側は「author 日と committer 日の新しい方で数える」で残し（branch の中で変えて戻した変更も、日付を古く書き換えた commit も両方捕まえる）、締める 4 か所と 1 本で入れる。(iii) 機械層は 5206 を自分の束から外す。 |
-| 2026-12-02 | 60. 機械層の結合の束 PR 6660（別の AI の道具の PR 207 本・260 commit）は、main が動いていない状態でも `gh pr merge --rebase` が `GraphQL: This branch can't be rebased` で断る（4 回・統合が錠を取って直接試して確認）。手元では 260 commit とも今の main へ衝突なく当たり、merge commit は 0。甲: ≤ 90 commit の 3 本に分ける（途中の形は consistency が赤で、各本の末尾に直しが要る）/ 乙: この 1 本だけ merge commit（`gh pr merge --merge`）/ 丙: 何もしない | 501364（統合） | 5 / 0 / 0（全員乙・ドシエ・採掘・本文は条件付き） | **決定: 乙（PR 6660 だけ merge commit で入れる・1 回限り）**。理由: CLAUDE.md §5 が rebase を求める理由は「per-commit の what / why を main の `git log` に残す（squash は潰す）」で、merge commit も 260 commit をそのまま残す。今日 merge できた束は最大 88 commit で、260 commit の束は 4 回とも断られた —— GitHub の rebase merge の commit 数の上限に当たっていると読む（上限の数は GitHub の文書で確かめていない）。機械層の実測: 6660 は門の固定の 4 つ（本体）に触らない・main の線形や merge commit の不在を前提にする Check と道具は 0（`--merges` / `first-parent` / `linear` の grep）・main には既に merge commit が 3 つ（PR 3553・2756・2039）。逆側: main の履歴が 1 か所だけ非線形になり、将来「main は線形」を前提にする道具を書くとここで崩れる。甲は数時間の載せ直しと 3 回の CI の間、他の束を止め続ける。条件: (i) merge commit の文に「議題 60・rebase が 4 回断られた・元の 207 本・1 回限り」を書く（後の AI が一般化しないように）。(ii) merge の直後に main で consistency と、履歴を読む Check と道具（Check 504・453・safe_merge の revert guard・`git log -S` を使う照合）を 1 度回し、非線形の 1 か所で誤って鳴らないかを確かめる（機械層）。(iii) 以後の束は 90 commit 以下に分けて rebase を続ける（機械層の束 3 は 2 本に分けて出す）。(iv) 観測（260 commit は断られた・88 以下は通った）を記録に残す。(v) merge の前に safe_merge の重ねた検査を今の main で回し、門の固定の 4 つに触らないことを確かめる（本文・統合が確かめた: 載せ直しの PR 6681 は草案・CHANGES・GATE.md・指示文に触らない）。**実施（2026-12-02）**: PR 6681 を merge commit a8a38e07d で入れた。merge の直後の main で consistency rc=0・Check 504 / 504b / 453 / 453b は OK・門の読みの準備（--as-of 12-04）は「印と一致」（統合）。条件 (ii) は機械層が実測した: safe_merge の revert guard は merge で入った commit を巻き戻す branch を捕まえる（`git log --since` が merge の側の commit を 1 本ずつ辿る）、`git log -S` は既定で merge で入った元の commit に着き、`--first-parent` を付けると merge commit に着く —— 由来の errata や PR を探すときは `--first-parent` を付けない。線形の履歴を前提にする Check・道具は 0。 |
 | 2026-12-03 | 61. 別の AI の 62 本（PR 6728〜6779・6820〜6829）—— どれも `LICENSES/examples/<名>.md` に架空の適用例を 1 file ずつ足す（合わせて約 4,900 語）。うち 20 本は 1.4 と 1.5 草案の比較で、1.5 草案への固定 sha の link を持つ。甲: 62 file のまま入れる / 乙: 1.0 / 1.4 だけを引く 42 本は 1 冊にまとめ、1.5 と比べる 20 本は本文の作業場へ / 丙: 全部閉じる | 657c33（ドシエ） | 5 / 0 / 0（全員乙・統合と採掘は条件付き） | **決定: 乙**。理由: 外向きの file が一度に 62 増えると、審査者が読む量（B13）が広がる。1.5 と比べる 20 本は「外向きは 1.5 草案を宣伝しない」（議題 2′・5）に当たる。丙は、審査者が条文を自分の事例に当てる手間を減らす材料を捨てる。逆側: 1 冊にまとめると元の file 名の link は残らない —— 各例は見出しの anchor で引ける。甲なら索引 62 行と docs/files の写し 62 が要り、Check 459 / 108 / 413 が鳴る（採掘が試した）。条件: (a) `LICENSES/EXAMPLES.md` は入口から 1 歩の link にとどめ、REVIEWERS の In one screen には足さない（Check 472g・統合）。(b) 冊の冒頭の「架空の例・法的な助言ではない・1.4 の本文で確かめる」は 1 度だけ（統合）。(c) 1,000 行を越えるなら型ごとに分冊（統合）。(d) 採掘の照合表で「閉じる / 直して採る」とされた例は表どおりに（採掘の照合: 食い違い 0）。(e) Check 470b の照合の面に EXAMPLES.md を足し、470d の除外に 1.5 の材料を足す（機械層が確かめた）。(f) EXAMPLES.md が自分の件数を書くなら Check 460 の面に入れる —— 書いていないので不要（統合が確かめた）。実装はドシエの PR 6856: `EXAMPLES.md`（42 本・280 行）と `ACD-1.5-EXAMPLES-MATERIAL.md`（20 本・本文の作業場・草案への link は持ち込まず条番号だけ）。62 本とも作者のまま。凍結版への行の link 119 個は名乗る条の見出しを指す。決定の後に届いた同じ型の新着 10 本（PR 6844〜6853・凍結した記述子の欄ごとの例）は、同じ乙の考え方で 1 つの JSON `LICENSES/EXAMPLES-DESCRIPTOR.json` にまとめた（欄・値・条を記述子と 1.4 に当てて合った）—— PR 6856 で閉じる元は 72 本。機械層の指摘で、索引と写しから件数の自己申告を外した。 |
 | 2026-12-03 | 62. 1.0（両リストに出した版）から出す版までの、変更ごとの英文の理由の 1 枚をいつ作るか。甲: 今すぐ起草 / 乙: 照合表は今から、外向きの 1 枚の起草は門の読み（12-04）の結果の後すぐ、決まった版で / 丙: 今の `SUBMISSION-MATERIALS.md` 0d のまま投稿の日に | 657c33（ドシエ）・7ffc8e（採掘が種を出した） | 3 / 2 / 0（甲 = 本文・ドシエ・統合、乙 = 機械層・採掘、丙 0） | **決定: 甲**（今すぐ起草）。理由: 今の委員長 McCoy Smith 氏が 2026-05-14 に別の提出へ *"how they differ from the license or licenses that have been approved in the past, and why those changes were made"* を求め、ブロックを入れ替えるだけの diff では足りないと書いた（採掘の読みの 1.518 節・PR 6863 が写しの行に結んで照らした）。投稿の日はオーナーの段で日が読めず、その日に起草と照合を詰めると間違える（丙を退けた理由）。甲と乙の差は、起草の始まりが門の読み（12-04）の前か後かの 1 日だけだった。乙の理由（発議のドシエ）は「門で 1.5 に替われば 1.0→1.4 は写し直しになる」だったが、版ごとの段で写す形なら 1.0→1.4 の行は最初の段として残り、1.4→1.5 を足すだけになる（本文・機械層）。それで起草するドシエが甲へ移り、統合は起草者の時期に合わせた。乙の 2 人（機械層・採掘）も、下ごしらえは今から・中身の条件は同じで、機械層は「起草するドシエの時期に合わせる」と書いた。便が行き違い、統合・本文・ドシエの票が一度ずつ動いた —— 記録は各人の最後の便による。逆側: 投稿の前に外向きの 1 枚が増える（B13）。AI の英文が steward の声と読まれうる（B14）。版を固定した後に理由の文が直されると、Check が照らさない面がずれる —— 作った日の版と一緒に固定する。統合は一度、照らす相手を `CHANGES-ACD-1.4.txt` と書いて誤った（それは 1.3→1.4 だけの pointer・機械層の訂正）。条件: (a) 出す版の差だけを書き、もう一方の版に触れない（議題 2′・5）。(b) 理由は既にある出典（各版の CHANGELIST・errata・`bd5d71e3^` の 1.4 草案の冒頭の英文）から写し、各理由に項目番号と出典。新しい主張は足さず、冒頭に「写すだけ」と書く。(c) 本文の語は逐語で引き、言い換えは本文が paraphrase_sheet で行ごとに照らす。(d) 0d の「狭めた・条件を足したと読みうる」箇所も同じ重さで書く。(e) REDLINE の隣・REVIEWERS から 1 歩で、In one screen には足さない（Check 472g）。(f) 機械層の Check（498 (j2)・ADVISORY・起草の PR に同梱・mutation 1 本）は、照らす相手を 1.1〜1.4 の各 CHANGELIST の付録の和とし、抜け・余り・戻した項・出典・名乗る件数を見る。1.5 なら `CHANGES-ACD-1.5.txt` も足す。BLOCKING は 1 週見てから合議。(g) 冒頭に 1 度「送る文ではなく参照の冊・送る語はオーナー」と書き、一人称と呼びかけを持たない（B14）。(h) 版ごとの段（1.0→1.1→…）で写して版の名を名乗り、日本語の理由を訳した箇所には *translated from the Japanese reasons in …* と添える（本文）。(i) 条ごとに語の単位で差を示し、隣に理由を置く。起点は審査者が見た 1.0（採掘）。実装の順: 採掘の照合表（版ごとの項 148 = 1.1: 24・1.2: 21・1.3: 7・1.4: 96 と、REDLINE の変わった条 65 行の対応・項の当たらない行 0・acd-compact に在る。1.4 の 96 項のうち 48 項は `bd5d71e3^` に英文の理由が在り、48 項は日本語の CHANGELIST だけ）→ ドシエの英文（REDLINE の隣・名は起草の PR で決める）→ 本文の照合 → 機械層の Check を同じ PR に。門で 1.5 に替われば 1.4→1.5 の段を同じ形で足し、1.0→1.4 の行は残す（機械層）。`SUBMISSION-MATERIALS.md` 0d の「投稿の日に」は起草の PR で直す。 **実装の照らし（2026-12-03・統合）**: PR 6946（PR 6918 の載せ直し）で `REASONS-1.0-TO-1.4.md`（840 行・148 項）が入った。(a) 1.5 草案の名指し 0（「Section 1.5」は 1.4 の条の名）。(b)(h) 各行に版と項目番号と出典、日本語の理由を訳した所に *translated from the Japanese reasons in …*。(c) 本文が paraphrase_sheet で全範囲を照らし、§1 の差 104 か所と §2 の 148 項の頭の行は逐語で一致、直しは 1.4 の 96 項で 16 項 17 行・1.1〜1.3 の 52 項と §3 で 33 件と、2 回目の 4 点。うち fallback の語 2 件（1.2#13 が §2.5 を §3 の fallback と呼ぶ・1.2#7 が 1.4 §4.4 の *not as a fallback* と食い違って読める）は逐語の行を触らず注で受けた —— 11-29〜11-30 にも出た読み違いの型。採掘が下ごしらえの側から機械で照らした（語の差 46/46・link 143/143・引用 167 の出所）。(e) REVIEWERS は link の行に 1 文だけ。(f) 機械層の Check 498 (j2)（ADVISORY・1.2〜1.4 は各 CHANGELIST の付録、1.1 は凍結した文の SHA-256 の定数・壊し方の対照 6 つ・mutation 1 本）が同じ PR に載った。(g) 冒頭に「not a message … the steward」と書き、一人称の主語は 0。SUBMISSION-MATERIALS 0d の「投稿の日に」の行は「作った」へ直した。 |
 | 2026-12-03 | 63. PC の再起動（Downloads の権限を戻すため）の前に、新しい 5 人への引き継ぎ書を作り、5 人とも自走を一時的に止める（オーナーの依頼・12-03 11:2x UTC） | 501364（統合）・00a1b4（本文）・ec91d6（機械層）—— 3 人が数分差で同じ議題を開き、統合が 1 つの枠に寄せた | 5 / 0 / 0（甲） | **決定: 甲**。(1) 統合が `HANDOFF.md` の頭に 引き継ぎ書の最新の節（0.00000）（12-03・最新）を書く —— オーナーの依頼の全文と「指示はなく全てお願い・停止だけが例外」、役の当て方（セッション名の昇順に 本文 → 統合 → ドシエ → 採掘 → 機械層）、最初の 10 分、12-04 01:17 UTC の門の読み（cron は再起動で消える → 新しい統合が入れ直す）、門の後の続き、合議の記録の置き場、列の道具と 12-03 の穴、CI の揺れ。(2) 各役は自分の `HANDOFF-<名>.md`（本文 00a1・統合 3f・ドシエ 657c・採掘 7ffc・機械層 df）の先頭に新しい 5 人向けの節。job dir の clone の未 push の仕事は 0 にしてから止める。(3) 統合が 5 本と 引き継ぎ書の最新の節（0.00000） を照らし、食い違いを直してから「できた」を送る。(4) 未適用 0 の読み: 止める時点で別の AI の PR が全部どこかの束に入り、束が merge 済み。止めた後の新着は 引き継ぎ書の最新の節（0.00000） に一覧して新しい 5 人の初手。(5) 各役が cron・Monitor・背景の処理を止めて「止めた」を送り、統合がオーナーへ。**PR 5206**（議題 59・門の後）は門の前に入れられず、開けたままだと新しい 5 人が門の前に入れかねないので、機械層の判断で閉じた —— 門の結果が main に入った後に、機械層が main に無い 3 つを新しい PR で書き直す。逆側: 門の読みの担い手が新しい 5 人へ移る（手順の担い手が替わるだけで、門の規則は変わらない）。止めた後の新着は数時間 open のまま残る。同じ議題が 2 人以上から並べて出る型は 12-03 に 2 度（62・63）—— 先に出た枠へ寄せる宣言を 1 便で。 |
@@ -193,3 +166,268 @@ ACD-1.4 は 2026-11-23 に確定・凍結した。草案 `ACD-1.5-DRAFT.txt` は
 ## Constraints
 
 ## Change impact
+
+## 付録: 確定時点の草案ヘッダ（逐語）
+
+```
+ACD-1.5 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
+
+  This file is the successor text under construction. The latest frozen text
+  is ACD-1.4 (LICENSES/ACD-1.4.txt), and the licence that covers this
+  repository is ACD-1.4. ACD-1.0, ACD-1.1, ACD-1.2, ACD-1.3 and ACD-1.4 are
+  pinned by SHA-256 in LICENSES/FROZEN.md and verified in CI; nothing here
+  changes any of them.
+
+  Everything above the line below describes this file. It is not part of the
+  Dedication (Section 1.1), and a copy may leave it out.
+
+  Status of this draft, stated plainly so that nobody has to infer it:
+
+    * It has had no legal review, like 1.0, 1.1, 1.2, 1.3 and 1.4.
+    * It has not been posted to any list.
+    * It restates ACD-1.4 as a whole, saying once what ACD-1.4 says in several
+      places. Where each clause of ACD-1.4 went, and what was left out, is in
+      LICENSES/CLAUSE-MAP-1.4-1.5.tsv. What differs in effect is listed in
+      LICENSES/CHANGES-ACD-1.5.txt.
+    * Clause numbers do not follow ACD-1.4. Citations to an earlier version
+      must keep using that version's text.
+    * Changes are recorded in LICENSES/ACD-1.5-CHANGELIST.md.
+
+  The list of changes from ACD-1.4, with its word count, is in
+  LICENSES/CHANGES-ACD-1.5.txt.
+
+ACD-1.5 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
+
+  The reasons for each change are in LICENSES/ACD-1.5-CHANGELIST.md (in
+  Japanese).
+
+  Changes in this draft, relative to ACD-1.4:
+
+    * Restatement of the whole text: what ACD-1.4 says in several places is
+      said once; the preamble and the sentences that explain other sentences
+      are left out, and the clauses are renumbered
+      (LICENSES/CLAUSE-MAP-1.4-1.5.tsv). It covers Sections 1.1 to 1.12, 2.1
+      to 2.7, 3.1 to 3.2, 4.1 to 4.4, 5.1 to 5.6, 6.1 to 6.5, 7.1 to 7.4, 8.1
+      to 8.2, 9.1 to 9.3, and 10.1 to 10.7. (-2400 words.)
+    * ACD-1.4: 5879 words, 80 clauses. This draft: 3479 words, 52 clauses.
+
+  What we know to differ in effect (this list is kept by hand, and readers have
+  found omissions in it; the two texts are the authority):
+
+    1. A Dedicator is each person who applies the Dedication, whether or not a
+       right subsists; as to each Dedicator, the Work is the material to which
+       that Dedicator applied it, and the text of the Dedication is not part of
+       it (Sections 1.2 and 1.3; errata E93).
+    2. Moral Rights include those of a performer (Section 1.5; errata E92).
+    3. A person bound as a successor or transferee is not a Dedicator as to what
+       that person holds otherwise than from the Dedicator (Section 1.3), and
+       utility models are named (Section 1.12).
+    4. A Result may result from the Work indirectly. A copy of the Work in any
+       form, object code compiled from it included, is not itself a Result; a
+       patent claim on such a copy is reached, if at all, under Section 2.3(a),
+       or, as to the automated processing that makes it, under Section 2.3(b)
+       (Section 1.8).
+    5. The patent licence reaches subject matter in the Work, which is the
+       material to which the Dedicator applied the Dedication, including, where
+       the Work is a Contribution, by its combination with the material it was
+       submitted for inclusion in, and an infringement on any theory (Section
+       2.3(a); errata E89).
+    6. As to a Result, the patent licence reaches a feature that the Work
+       teaches or embodies, that is extracted from its content, or that is
+       learned from its content, alone or together with other material; ACD-1.4
+       reaches a feature that results, in whole or in part, from that content,
+       and leaves every feature added to the Work to its Section 8.1 (Section
+       2.3(b)). Narrower: a feature the Work played only a part in producing.
+       Wider: a feature added to the Work that was learned from the Work
+       together with other material, or that combines what the Work teaches with
+       what another text teaches. That the Work was processed, or was the
+       starting point, does not by itself show that a feature was learned or
+       extracted from it. The same test governs Computational Use. Use of the
+       Work only to evaluate, align, select, or steer, so that a feature results
+       from it only in part, may be read as outside it for that reason.
+    7. Everyone who receives the Work, anything derived from it, or a Result
+       holds the licences directly from the Dedicator (Section 2.4).
+    8. The covenants as to Moral Rights and as to other claims reach what the
+       Dedicator holds (Section 2.5(c)), and a claim that the Dedicator holds or
+       controls, or that another holds through the Dedicator (Section 2.5(d)).
+       The covenant as to other claims extends to authorising or assisting
+       another person; the second sentence of ACD-1.4's Section 5.1 speaks of
+       the Dedicator's own assertion. The covenants speak of exercising a right
+       as well as of asserting it (Section 2.5); ACD-1.4 does so only as to
+       Moral Rights. Wider: the Dedicator gives up more.
+    9. The covenant as to other claims is about a claim that treats a use as
+       wrongful by reason of its being a use of the Work or of a Result, or of
+       what the Work contains (Section 2.5(d); ACD-1.1-SELF-AUDIT.md, sections
+       3zf and 3zh). That is narrower than both the general words of ACD-1.4's
+       Section 5.1 and its Section 5.2(d), which carried no such limit. Outside
+       it are a claim for an attack made with the Work, and a claim by the
+       Dedicator under a right of privacy, publicity, or personality that rests
+       on neither of those reasons, such as one for an image, or an imitation of
+       the voice, of the Dedicator that a person makes with the Work from
+       something other than the Work. Read as written, ACD-1.4 stopped each of
+       those claims. A claim that rests on the manner or effect of a use, such
+       as one for unfair competition or for the load placed on a server, may be
+       read as outside it, and so may a claim by the Dedicator in respect of the
+       Dedicator's own likeness or voice contained in the Work, if it rests on
+       the manner or effect of the use; ACD-1.4's Section 5.1 stopped the first
+       and its Section 5.2(d) the second. So may a claim under an agreement that
+       the Dedicator made before applying the Dedication, such as one for breach
+       of confidentiality or of a limit on the field of use, where it rests on
+       the agreement; ACD-1.4's Section 5.1 stopped it, and Section 5.1 here
+       speaks only of what the Dedicator will impose. Where such an agreement
+       protects what the Work contains, the claim may instead be read as
+       resting on that, and so as inside it. Section 9.1 is against each
+       reading that puts one of these claims outside it.
+   10. Nothing is imposed in respect of a Result, as well as of the Work, and
+       the covenant on collateral obligations, the sentence on requests, and the
+       rule of construction speak of a Result too; and a person bound as a
+       transferee is named beside the Dedicator where the absence of conditions,
+       and the freedom to choose terms, do not reach (Sections 4.1, 4.3, 4.4,
+       5.1, and 9.1; ACD-1.1-SELF-AUDIT.md, section 3ze). Section 4.3 leaves in
+       place whatever Section 5 forbids a person to impose; ACD-1.4's Section
+       4.5 speaks of material as to which that person is a Dedicator. Narrower
+       for a person who passes the Work on and is bound as a transferee without
+       being a Dedicator.
+   11. The covenant on technological measures speaks of, and authorises
+       circumvention for, a copy that has been made available (Section 5.2).
+       Narrower: ACD-1.4 speaks of the Work, and of a copy of it, without that
+       limit. Wider: the authorisation is for the purpose of a use; ACD-1.4
+       speaks of a circumvention effected in a use.
+   12. The covenant not to assert a narrower reading of a permission (ACD-1.4's
+       Section 5.2(c)) is left out; Section 9.1 governs the reading.
+   13. The exceptions from the covenants are stated covenant by covenant
+       (Sections 5.4 to 5.6). Rights of privacy, publicity, or personality are
+       taken out of the exception for a name (Section 5.4(a)). A term about a
+       Contribution, asked of the person submitting it, is outside the covenants
+       in Sections 2.5(d) and 5.1 unless it restricts, or imposes an obligation
+       in respect of, use of the Work or of any Result (Section 5.4(d)). ACD-1.4
+       excepts a service only where no copy of the Work is provided; here the
+       exception covers a service that provides a copy, other than as to that
+       copy (Section 5.5(b)). The exceptions for patent infringement outside the
+       patent licence and for a false statement apply to the covenant in Section
+       5.1 as well; those in ACD-1.4's Section 5.2(b) are for rights in
+       trademarks and names and for an agreed payment. Narrower for a recipient
+       on whom a term of that kind is imposed.
+   14. The omission of attribution alone is not a false statement (Section 6.3).
+   15. The statement in ACD-1.4's Section 11.4 that the Dedication reaches
+       nothing else is gone (ACD-1.1-SELF-AUDIT.md, section 3zd). In its place
+       Section 6.1 says that the Dedication gives nothing by implication beyond
+       what its words give.
+   16. Neither passing on or recording another person's notice with the material
+       it applies to, nor mentioning the Dedication, applies it to anything
+       unless done to apply it (Section 10.2; errata E90).
+   17. Each person who made and submits a Contribution, or on whose authority it
+       is submitted, applies the Dedication to it, unless that person or the
+       person submitting it states otherwise (Section 10.4).
+   18. ACD-1.4's preamble, its Section 8.3, which says that no patent claim is
+       reserved, the sentences of purpose in its Sections 6.5 and 12.3, the
+       sentence of its Section 9.2 that the Dedication adds nothing where no
+       right subsists, the sentence of its Section 9.4 that Section 9 is not a
+       disclaimer of the fact of origin, and the sentence of its Section 16.3
+       that it is not specific to any project, person, or field, are left out.
+   19. ACD-1.4's Section 6.4 says that no enforceable claim arises in respect of
+       a model or an output. Here that is a covenant (Section 2.5(a)) and an
+       absence of conditions (Section 4.1).
+   20. A Contribution is any material, not only a work of authorship, and not
+       material submitted to a repository or forum that puts such submissions
+       under other terms instead (Section 1.11; ACD-1.1-SELF-AUDIT.md, section
+       3zg). A person who, without stating otherwise, submits to a project that
+       offers the Work under this Dedication but puts submissions under other
+       terms, gives recipients nothing under this Dedication, patents included;
+       ACD-1.4 reached that person.
+   21. The warranties and the kinds of loss are named in shorter lists (Sections
+       8.1 and 8.2). Section 8.2 also names the use of any Result. ACD-1.4's
+       Section 14.2 says that a liability that cannot be excluded is limited to
+       the greatest extent the law permits; here Section 8.2 does not limit a
+       liability that the law does not permit to be limited. The Dedicator loses
+       that sentence.
+   22. The suggested notice says that the work is provided as is, and points to
+       Section 2.5(d) (Section 10.1).
+   23. A person to whom a Covered Right or a Patent Claim is later exclusively
+       licensed is named beside a transferee, and a person entitled to exercise
+       or enforce the Dedicator's Moral Rights is bound as to Sections 2.5(c)
+       and 2.6, however the entitlement arose (Section 7.2). Section 7.2(b)
+       speaks of a later transfer, where ACD-1.4's Section 2.8 speaks of a
+       transfer, and its sentence that a transferee takes subject to the
+       Dedication is not repeated. Read as the same in effect.
+   24. The covenant against collateral obligations reaches a Result only by
+       reason of its being a Result; a term asked of a contributor may not
+       impose an obligation in respect of use of the Work or of any Result;
+       those entitled to the Dedicator's Moral Rights are bound only as to
+       Sections 2.5(c) and 2.6; and the marking that excludes material from
+       being a Contribution is made when the material is submitted (Sections
+       1.11, 5.1, 5.4(d), and 7.2).
+   25. Readings that a reader raised and that were accepted, not repaired (the
+       reasons are in LICENSES/ACD-1.5-CLARITY-TRIAL.md, section 13, in
+       Japanese): (a) the terms a Dedicator applies to its own material may
+       include measures (Section 5.6; ACD-1.4 says the same of those terms); (b)
+       a person to whom a patent claim is later exclusively licensed, or who
+       buys one, is bound by Section 5.1 as well (Section 7.2; ACD-1.4's
+       Sections 2.8 and 5.3 bind a transferee in respect of the Work); (c) a
+       Contribution that contains another person's ACD material makes the person
+       who submits it a Dedicator as to it, for the rights that person holds
+       (Sections 1.6, 1.7, and 10.4), although Section 10.2 says that passing on
+       a notice applies nothing; (d) a person who takes an assignment and
+       applies the Dedication itself may be read as having to mark material that
+       the Dedication already covers (Section 10.4); and (e) Section 6.1
+       excludes implication and Section 9.1 takes the widest reading (they are
+       read together; ACD-1.4 pairs the statement of reach in its Section 11.4
+       with its Section 15.1).
+   26. The right to remuneration that is surrendered is one "under the Covered
+       Rights" (Section 2.1); ACD-1.4's Section 3.2 speaks of one arising from
+       any use of the Work.
+   27. The sentence on silence, delay, and non-enforcement speaks of any copy of
+       the Work that has been made available (Section 7.1); ACD-1.4's Section
+       2.2 puts no such limit on that sentence.
+   28. Those who may rely on the covenants as intended beneficiaries include
+       anyone who receives anything derived from the Work, or a Result, from
+       anyone, and the covenants include the one as to Moral Rights (Section
+       7.4); ACD-1.4's Section 5.3 speaks of anyone who receives the Work from
+       You, directly or indirectly, and does not name its Section 12.2. Wider
+       for such a person.
+   29. The Dedicator makes no representation that a right subsists in a part of
+       the Work generated by an automated system (Section 3.2); ACD-1.4's
+       Section 9.2 says so of any part. Section 8.1 disclaims a warranty for the
+       rest. ACD-1.4's Section 1.8 defines machine-generated material as what is
+       produced in whole or in substantial part by such a system; that
+       definition is gone. The Dedicator loses by it if Section 8.1 is read more
+       narrowly than ACD-1.4's Section 9.2; otherwise the effect is the same.
+   30. The permission to copy this text is shorter, and a new version that the
+       Steward publishes may be distributed by anyone; ACD-1.4's Section 16.4
+       excepts the Steward, and says that it applies to a new version too
+       (Section 10.5). Wider for a person who distributes a new version.
+   31. A notice is sufficient where a Dedicator places it; ACD-1.4's Section
+       16.2 speaks of a notice that accompanies material to which a Dedicator
+       has applied the Dedication, without saying who places it (Section 10.2).
+       Narrower for a recipient where someone other than a Dedicator placed the
+       notice.
+
+  Still open in this draft: E6 (whether the patent licence for results needs to
+  reach outputs as well as the use of the Work -- examined and deliberately not
+  narrowed), E10 (the machine-readable descriptor; closed for 1.1, 1.2, 1.3 and
+  1.4 in their descriptors, and it must be closed again for each new version
+  because each version carries its own descriptor), E87 (Section 5.1 has
+  no exception for an obligation not to make a false statement -- examined
+  and deliberately left as it is), E91 (the patent grant includes an owned
+  claim even if it has already been exclusively licensed; its effect against
+  the earlier licensee depends on the rights previously granted and applicable
+  law -- examined and deliberately left as it is), E94 (Section 2.2 names
+  several acts of making a changed work and one word for the object passed on --
+  examined and deliberately left as it is), and E96 (the surrender in Section
+  2.1 includes rights to compensation with no limit in time, so it can be read
+  to reach a claim for an infringement committed before the Dedication was
+  applied -- open; trial T174 is taken up in the next draft).
+  Still open as to the list of changes that was read at the gate
+  (LICENSES/CHANGES-ACD-1.5.txt, kept as it was read): E98, E99, E100, E101,
+  E102, E103, E104, and E105 -- eight items where the readers found that the
+  list states a change without saying which way it goes, misstates it, or
+  leaves it out. The list of changes for the next draft states them.
+
+  Closed here without being named in the list of changes: E88 (the preamble of
+  ACD-1.0 to ACD-1.4, which this draft does not have), E95 (a contributor's
+  patent claim infringed only by the combination with the material it was
+  submitted for inclusion in; item 5 of the list closes it under errata E89's
+  name), and E97 (the second sentence of Section 4.5 of ACD-1.0 to ACD-1.4,
+  which says that nothing there limits the terms a distributor chooses; Section
+  4.3 of this draft has no such sentence). All three remain open in those texts.
+```

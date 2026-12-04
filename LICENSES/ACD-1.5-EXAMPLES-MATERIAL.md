@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.5-EXAMPLES-MATERIAL.md
 audience: 本文役（1.5 の試作）, ai
 last-updated: 2026-12-03
-canonical-ref: LICENSES/ACD-1.5-DRAFT.txt (草案・確定も適用もしていない) / LICENSES/ACD-1.4.txt (確定版・このリポジトリが適用する) / LICENSES/EXAMPLES.md (1.4 だけを読む例)
+canonical-ref: LICENSES/ACD-1.5.txt (草案・確定も適用もしていない) / LICENSES/ACD-1.4.txt (確定版・このリポジトリが適用する) / LICENSES/EXAMPLES.md (1.4 だけを読む例)
 ---
 
 # 1.5 草案と ACD-1.4 を比べる架空の例（材料・本文役の作業場）
