@@ -4,7 +4,7 @@ Articles: section 101 (1 sections below; 6 lines of verbatim passages, 2 note li
 Retrieved: 2026-12-04 09:23:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
 Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
         quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
-Body-SHA256: fbd45f5985b4cbfa7ddd11d7843b7b688165e9da76eabaf9d3e3339d32fd389b (of this file's text below the rule, not of the official source)
+Body-SHA256: 5d93ff7a0c8bd28cca71f878fc8ba7a307a64297ea034b12a26c26b4fbda8e5e (of this file's text below the rule, not of the official source)
 Applied to: ACD-1.5 Sections 7.2
 
 WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
@@ -18,4 +18,4 @@ WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
 "In an action brought by an exclusive licensee by virtue of this section a defendant may avail himself"
 "of any defence which would have been available to him if the action had been brought by the copyright owner."
 (Note) The fetch tool returned subsections (1), (2) and (3) in segments under 125 characters each, joined on the page by "[...]"; each quoted line above is one segment, in order: (1) is the first two lines, (2) the next two, (3) the last two. The page showed "Latest available (Revised)", no F/I/E amendment markers on (1)-(3), and a C1 note "Ss. 90-93, 96-98, 101, 102 applied (1.1.1998) by S.I. 1997/3032, reg. 23 (with Pt. IV)".
-(Note) Retrieval time: between 2026-12-04 09:22 and 09:25 UTC (the time the fetching agent ran); the header records 09:23 UTC.
+(Note) Retrieval time: between 2026-12-04 09:22 and 09:25 UTC (the time the fetching agent ran). The 09:23 UTC in the Retrieved header is one point within that range, not a measured time of retrieval; the header holds a single time only.
