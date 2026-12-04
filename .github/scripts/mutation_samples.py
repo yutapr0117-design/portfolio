@@ -614,6 +614,14 @@ _MUTATIONS_TAIL.append({
     "replace": "        elif False:\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 504b: 予行の consistency の失敗集計の読みを「Check N:」の形だけへ戻す —— 枝の名を括弧で添える RED (「Check 444m "
+            "(canonical-ref):」) を番号の読めないエラーと見て、確定の予行を誤って止める (2026-12-04・議題 75 の採掘の条件)",
+    "file": ROOT / ".github" / "scripts" / "rehearse_version_freeze.py",
+    "find": "    if any(not re.match(r\"Check \\S+?(?: \\([^)]*\\))?:\", error) for error in errors):\n",
+    "replace": "    if any(not re.match(r\"Check \\S+?:\", error) for error in errors):\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
