@@ -139,6 +139,7 @@ def tools489(draft_version: str) -> tuple:
         (["pdf_text.py", "--self-test"], r"pdf text self-test: [1-9]\d* passed"),
         (["_lib_draft_counts.py", "--self-test"], r"changelist cost self-test: [1-9]\d* passed"),
         (["_lib_quotation_faces.py", "--self-test"], r"self-test: 30 / 30 case-source boundary checks passed"),
+        (["_lib_quotation_faces.py", "--self-test-empty-faces"], r"empty-faces doctest: 8 / 8 passed"),
         (["renumber_refs.py", "--self-test-inputs"], r"input-identity self-test: 9 passed / 9"),
         (["pdf_text.py", "--stream-self-test"], r"stream-self-test: [1-9]\d* passed"),
         (["record_read.py", "--self-test-population"], r"population self-test: 5/5 passed"),

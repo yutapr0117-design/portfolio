@@ -558,6 +558,14 @@ _MUTATIONS_TAIL.append({
     "replace": "):",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 470b・506 の「型が空」の止めで、作業中の版の名の逐条らしい別の形 (改名の取りこぼし) が在っても下書きの型の空を許す形へ"
+            " —— 確定から次版の逐条を作るまでの空だけを許す限定が消え、改名の取りこぼしで外向きの冊が黙って面から外れる (2026-12-04)",
+    "file": ROOT / ".github" / "scripts" / "_lib_quotation_faces.py",
+    "find": "            if working and not stray:\n",
+    "replace": "            if working:\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
