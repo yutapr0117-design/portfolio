@@ -20,6 +20,7 @@
   python3 .github/scripts/quote_clause_binding.py           # 審査者が最初に読む冊 (REVIEWERS・submission 系・FAQ・QUESTION-INDEX・SUBMISSION-MATERIALS・ADOPTING)
   python3 .github/scripts/quote_clause_binding.py --all     # 外向きの冊の全部 (470b の面)
   python3 .github/scripts/quote_clause_binding.py --all --by-file   # 冊ごと (持ち主ごと) に並べる (振り分け用)
+  python3 .github/scripts/quote_clause_binding.py --file REVIEWERS.md   # 1 冊だけ (RED を当て直す・議題 83)
   python3 .github/scripts/quote_clause_binding.py --self-test
 **逆側**: 文の版の決め方が粗い (段落の前の文の版は引き継がない)。引用の語が条に在っても、主張の向きが合うかは見ない。
 """
@@ -208,15 +209,34 @@ def run(globs, root: Path = ROOT) -> list[tuple[str, str, str, str, str]]:
     return [row for f in files for row in classify(f.read_text(encoding="utf-8"), f.name, vc)]
 
 
-def advisory(root: Path = ROOT) -> tuple[bool, str]:
-    """Check 470 の「引用と条の結び」の枝 (ADVISORY): 審査者が最初に読む冊で、結び違い・版違い・別の版の別の条を数える。
-    他の文書とどこにも無いものは数えない (道具の外のことが多い)。"""
-    rows = run(FIRST_READ, root)
-    bad = [f"{k} | {w} | ACD-{v} §{s}" for k, w, v, s, _q in rows if k.split(" ")[0] in ("結び違い", "版違い", "別の版の別の条")]
+# 逃げ口 (議題 83 の条件 2): 正しい新しい書き方で道具が外れたとき、その行か直前の行に理由つきの印を置くと BLOCKING から外れ、数えて出す
+#   (504 の台帳と同じく、黙らせ放題にしない)。理由の無い印は効かない
+MARK = re.compile(r"<!--\s*binding-ok:\s*(\S[^>]*?)\s*-->")
+
+
+def marked(root: Path, where: str) -> bool:
+    name, line = where.rsplit(":", 1)
+    lines = (root / "LICENSES" / name).read_text(encoding="utf-8").split("\n")
+    i = int(line) - 1
+    return any(MARK.search(lines[j]) for j in (i - 1, i) if 0 <= j < len(lines))
+
+
+def advisory(root: Path = ROOT, scope: str = "first") -> tuple[bool, str]:
+    """Check 470 の「引用と条の結び」の枝: 結び違い・版違い・別の版の別の条を数える。scope="first" は審査者が最初に読む冊 (BLOCKING・議題 83)、
+    "all" は外向きの冊の全部 (ADVISORY)。他の文書とどこにも無いものは数えない (道具の外のことが多い)。"""
+    if scope == "all":
+        from checks_license_quotation import _OUTWARD470B
+    rows = run(FIRST_READ if scope == "first" else _OUTWARD470B, root)
+    hits = [(k, w, v, s, q) for k, w, v, s, q in rows if k.split(" ")[0] in ("結び違い", "版違い", "別の版の別の条")]
+    marks = [h for h in hits if marked(root, h[1])]
+    # RED の文に、名指した条・見つけた条・当て直すコマンドを書く (議題 83 の条件 3)
+    bad = [f"{w}: *\"{q[:40]}\"* は ACD-{v} §{s} と名指したが {k}（当て直す: python3 .github/scripts/quote_clause_binding.py --file "
+           f"{w.rsplit(':', 1)[0]}）" for k, w, v, s, q in hits if (k, w, v, s, q) not in marks]
+    note = f"・理由つきの印で外した {len(marks)} 組" if marks else ""
     if not bad:
-        return True, f"審査者が最初に読む冊の「§N.M は *\"…\"*」の引用 {len(rows)} 組が、名指した条に在る (他の文書を除く)"
-    return False, (f"引用が名指した条に無い {len(bad)} 組: {bad[:6]}。条番号か版の名を直す "
-                   "(python3 .github/scripts/quote_clause_binding.py で仕分けを見る)")
+        return True, f"{'審査者が最初に読む冊' if scope == 'first' else '外向きの冊の全部'}の「§N.M は *\"…\"*」の引用 {len(rows)} 組が、名指した条に在る (他の文書を除く{note})"
+    return False, (f"引用が名指した条に無い {len(bad)} 組{note}: {bad[:4]}。条番号か版の名を直す。道具の外れなら、その行に "
+                   "<!-- binding-ok: <理由> --> を置く (数えて出す)")
 
 
 def selftest_errors() -> list[str]:
@@ -283,20 +303,29 @@ def selftest_errors() -> list[str]:
         errors.append("組の後ろの添え書きの版だけで照らし、冊の名の版 (ACD-1.0.*.md) で照らさない")
     if [k for k, *_ in classify('**§8.5 (1.0 to 1.0)** ACD-1.4 では別の条。§8.5 は *"the old wording of eight point five"* を持つ。', "x.md", vc)] != ["結んでいる"]:
         errors.append("行の中の「§N (1.x to 1.y)」の名乗りを、同じ § の版に使わない")
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td); (root / "LICENSES").mkdir()
+        (root / "LICENSES" / "M.md").write_text("a\n<!-- binding-ok: 新しい書き方 -->\nb\n<!-- binding-ok: -->\nc\n", encoding="utf-8")
+        if not marked(root, "M.md:3") or marked(root, "M.md:5") or marked(root, "M.md:1"):
+            errors.append("理由つきの印の読み (直前の行と同じ行・理由の無い印は効かない)")
     return errors
 
 
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         errors = selftest_errors()
-        print(f"quote-clause binding self-test: {25 - len(errors)} passed / 25" + (f" — {errors}" if errors else ""))
+        print(f"quote-clause binding self-test: {26 - len(errors)} passed / 26" + (f" — {errors}" if errors else ""))
         return 1 if errors else 0
     by_file = "--by-file" in argv  # 冊ごと (持ち主ごと) に並べる (統合の依頼・2026-12-04: 振り分けに使う)
-    argv = [a for a in argv if a != "--by-file"]
+    only = argv[argv.index("--file") + 1] if "--file" in argv and argv.index("--file") + 1 < len(argv) else None  # 1 冊だけ (議題 83)
+    argv = [a for a in argv if a not in ("--by-file", "--file", only)]
     if argv not in ([], ["--all"]):
         print(__doc__)
         return 2
-    if argv == ["--all"]:
+    if only:
+        globs = (only,)
+    elif argv == ["--all"]:
         from checks_license_quotation import _OUTWARD470B
         globs = _OUTWARD470B
     else:
