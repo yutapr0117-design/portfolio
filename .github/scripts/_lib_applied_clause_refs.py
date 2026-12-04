@@ -29,6 +29,8 @@ _CHAIN = re.compile(r"\s*(?:,|;|and|or)?\s*(?:§\s?|Sections?\s+)(\d+)(?:\.(\d+)
 BARE_DEFAULT = ("LICENSE", "README.md", "REUSE.toml", "robots.txt", "llms.txt", "llms-full.txt", "llms_well-known.txt",
                 ".well-known/llms.txt", ".well-known/llms_well-known.txt")
 _OTHER_DOC = re.compile(r"\.md\b|CLAUDE|AI2AI|Session Record|\bCheck \d")
+# ACD- を付けない版の名乗り (「1.4 では §3」「（1.4 §4）」「1.5 草案」) も版の名と読み、適用の版の既定を当てない (議題 75 の本文の条件)
+_JA_NAMED = re.compile(r"(?<![\d.§])1\.\d+\s*(?:では|の|は)?\s*§|\b1\.\d+ ?(?:草案|draft)")
 _SPLIT = re.compile(r"(?<=。)|(?<=[.!?])\s+(?=[A-Z(\[*`「])|\n\s*\n")
 
 
@@ -62,7 +64,7 @@ def bad_refs(text: str, licenses: Path, cache: dict, sentence: bool = True, defa
         if sentence and len(names) == 1:
             v = vers[0].group(1)
             refs = [(v, m.start(), m.group(1), m.group(2)) for m in _REF.finditer(sent)]
-        elif sentence and not names and default and not _OTHER_DOC.search(sent):
+        elif sentence and not names and default and not _OTHER_DOC.search(sent) and not _JA_NAMED.search(sent):
             refs = [(default, m.start(), m.group(1), m.group(2)) for m in _REF.finditer(sent)]
         else:
             for m in vers:
@@ -104,7 +106,8 @@ def selftest_errors(licenses: Path | None = None) -> list[str]:
             if got != want:
                 errors.append(f"{name}: 期待 {want} / 実際 {got}")
         for name, text, want in (("版の名の無い文は適用の版で読む", "It reaches only that (§11.2). See §6.2.", ["ACD-9.5 §11.2"]),
-                                 ("別の文書の節は見ない", "See CLAUDE.md §11.2 for the rule.", [])):
+                                 ("別の文書の節は見ない", "See CLAUDE.md §11.2 for the rule.", []),
+                                 ("ACD- の無い版の名乗りは既定を当てない", "その放棄は §6.2（1.4 では §11.2）に在る。", [])):
             got = [r for _, r in bad_refs(text, lic, {}, default="9.5")]
             if got != want:
                 errors.append(f"{name}: 期待 {want} / 実際 {got}")
