@@ -1,0 +1,24 @@
+Source: https://www.law.cornell.edu/uscode/text/15/7001
+        https://www.law.cornell.edu/uscode/text/15/7006
+Law: 15 U.S.C. §§ 7001, 7006 (E-SIGN), United States
+Articles: 15 U.S.C. § 7001, 15 U.S.C. § 7006 (2 sections below; 3 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-04 14:50:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 04b88cb7c7fbcc384f72748c51a03d1bae69b16d3db6ad704485f21cdf24b17c (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 10.1, 10.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 15 U.S.C. § 7001 (General rule of validity) =====
+"may not be denied legal effect, validity, or enforceability solely because it is in electronic form"
+（注）URL: https://www.law.cornell.edu/uscode/text/15/7001 （Cornell LII の写し。公式の uscode.house.gov の URL は 2026-12-04 に 404 を返した）。逐語は (a)(1) の要の部分。要約で返ったもの: (a)(2) は、契約が電子署名や電子記録を使って成立したことだけを理由に効力を否定されない。(b) は書面や署名を求める法の要件を変えない。(c) は消費者への書面の情報の要件と同意。
+===== 15 U.S.C. § 7006 (Definitions) =====
+"an electronic sound, symbol, or process, attached to or logically associated with a contract or other record"
+"and executed or adopted by a person with the intent to sign the record."
+（注）URL: https://www.law.cornell.edu/uscode/text/15/7006 （Cornell LII の写し）。逐語は (5) electronic signature の定義の 2 つの片（続けて 1 つの文になる）。(13) transaction の定義には licensing が含まれる（要約）。
+（注）取得時刻は 2026-12-04 14:46〜14:53 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 14:50 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。

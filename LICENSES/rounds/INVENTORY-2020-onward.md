@@ -105,6 +105,11 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-01 | 米国連邦巡回区 | **観測（TransCore v. ETC（Fed. Cir. 2009）の判決 PDF から手元で取り出した判示 6 文・無条件の訴えない約束は販売を authorize し消尽を起こす・形でなく何を authorize するかを問う・FAQ の特許の判例の段の法源）** | `2026-12-01-us-transcore-v-etc-2009-fed-cir-exhaustion-covenant-snapshot.txt` |
 | 2026-12-03 | ベルギー下院の採択文 | **観測（ベルギー 2022-06-19 の法の第 4 条・第 5 条・下院の第 2 読会の採択文の PDF から手元で取り出した逐語・官報の公布文は照らしていない）** | `2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt` |
 | 2026-12-04 | 英国の制定法 | **観測（CDPA 1988 s.101・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt` |
+| 2026-12-04 | 米国法典 | **観測（15 U.S.C. §7001・§7006・Cornell LII・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-us-15-usc-7001-7006-esign-snapshot.txt` |
+| 2026-12-04 | ドイツ連邦法 | **観測（BGB §305 Abs.2・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-de-bgb-305-abs2-snapshot.txt` |
+| 2026-12-04 | EU 規則（英国で保持された版） | **観測（UK GDPR 7・17・21 条・Rome I 4 条・英国で保持された版・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-uk-retained-gdpr-7-17-21-rome-i-4-snapshot.txt` |
+| 2026-12-04 | 日本の法律 | **観測（特許法 73 条・消費者契約法 8 条・通則法 8 条・著作権法 113 条・民法 109 条・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-jp-tokkyoho-73-shohisha-8-tsusokuho-8-chosakukenho-113-minpo-109-snapshot.txt` |
+| 2026-12-04 | フランスの法典 | **観測（Code civil 1119・1199・CPI L613-9・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-fr-code-civil-1119-1199-cpi-l613-9-snapshot.txt` |
 | 2026-12-04 | 日本の法令 | **観測（著作権法 112 条 1 項・e-Gov の API の XML を WebFetch で読んだ逐語の片で、バイト単位の写しではない）** | `2026-12-04-jp-chosakukenho-112-injunction-standing-snapshot.txt` |
 | 2026-12-03 | EU 指令 | **観測（DSM 指令 18・20(1)・22(1)・23 条と前文 72・74・80・82・legislation.gov.uk の採択時の PDF を手元で取り出し・モデルを通していない）** | `2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt` |
 | 2026-12-03 | ベルギー下院 | **観測（ベルギー 2022-06-19 の法の第 10 条（XI.167/6・強行）と第 77 条（XI.295/1・プログラムへの不適用）・下院の採択文の PDF から手元で取り出した逐語）** | `2026-12-03-be-loi-2022-06-19-art10-77-xi167-6-xi295-1-dekamer-2608-007-snapshot.txt` |

@@ -1,0 +1,35 @@
+Source: https://www.legislation.gov.uk/eur/2016/679/article/7
+        https://www.legislation.gov.uk/eur/2016/679/article/17
+        https://www.legislation.gov.uk/eur/2016/679/article/21
+        https://www.legislation.gov.uk/eur/2008/593/article/4
+Law: Regulation (EU) 2016/679 (UK GDPR) and Regulation (EC) No 593/2008 (Rome I), UK-retained versions
+Articles: UK GDPR Article 7, UK GDPR Article 17, UK GDPR Article 21, Rome I Regulation Article 4 (4 sections below; 8 lines of verbatim passages, 6 note lines)
+Retrieved: 2026-12-04 14:50:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 8b19793919f2afe30ea0399f9c2301497a2876b1d767303ade1727daca8f7e38 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.5, 6.4, 9.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== UK GDPR Article 7 (Conditions for consent) =====
+"The data subject shall have the right to withdraw his or her consent at any time."
+（注）URL: https://www.legislation.gov.uk/eur/2016/679/article/7 （"Latest available (Revised)"）。**英国で保持された版で、EU の官報の版ではない**（EUR-Lex は 2026-12-04 に 3 回とも 202 の空の応答で取れなかった）。頁は第 7 条に英国の文言の変更を示さない。第 3 項の残りは要約で返った: 撤回は撤回の前の処理の適法性に影響しない。同意の前にデータ主体へ知らせる。撤回は同意と同じく容易でなければならない。
+===== UK GDPR Article 17 (Right to erasure ('right to be forgotten')) =====
+"The data subject shall have the right to obtain from the controller the erasure of personal data"
+"Paragraphs 1 and 2 shall not apply to the extent that processing is necessary:"
+（注）URL: https://www.legislation.gov.uk/eur/2016/679/article/17 （英国で保持された版）。要約で返ったもの: 第 1 項は、(a) 目的に不要、(b) 同意の撤回で他の根拠が無い、(c) 第 21 条の異議、(d) 違法な処理、(e) 法的義務、(f) 情報社会サービス（第 8 条）、のいずれかなら遅滞なく消去する。英国の版は (e) の語を「domestic law」に替え（2020-12-31）、(g) と第 4 項・第 5 項を足した（イングランド・ウェールズ・2026-03-31）。これらは EU の版に無い。第 3 項は、表現の自由・法的義務・公衆衛生・アーカイブと研究・法的請求の場合を外す。
+===== UK GDPR Article 21 (Right to object) =====
+"The data subject shall have the right to object, on grounds relating to his or her particular situation, at any time"
+"the data subject shall have the right to object at any time to processing of personal data"
+"the personal data shall no longer be processed for such purposes."
+（注）URL: https://www.legislation.gov.uk/eur/2016/679/article/21 （英国で保持された版）。逐語は第 1 項・第 2 項・第 3 項の要の部分。要約で返ったもの: 第 1 項は第 6 条 1 項 (e)・(f)（英国の版は (ea) を 2026-02-05 に足した）の処理への異議で、管理者は優越する正当な理由か法的請求を示さない限り止める。第 2 項はダイレクトマーケティングへの異議。
+===== Rome I Regulation Article 4 (Applicable law in the absence of choice) =====
+"the law governing the contract shall be determined as follows"
+"the contract shall be governed by the law of the country where the party required to effect the characteristic performance"
+（注）URL: https://www.legislation.gov.uk/eur/2008/593/article/4 （英国で保持された版・EU の官報の版ではない）。要約で返ったもの: 第 1 項は選択の無い契約の型ごとの準拠法（(a) 物の売買は売主、(b) 役務は提供者の常居所 … (h) 金融商品の多数当事者の仕組み）。第 2 項は、第 1 項に当たらないか複数に当たる契約は、特徴的な給付をする当事者の常居所の国の法による。英国の版は第 1 項 (h) の語だけを替えた（2020-12-31）。第 2 項に変更は無い。
+（注）取得時刻は 2026-12-04 14:46〜14:53 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 14:50 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。
