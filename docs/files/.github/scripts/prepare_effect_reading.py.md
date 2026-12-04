@@ -2,7 +2,7 @@
 file: .github/scripts/prepare_effect_reading.py
 audience: ai, human, auditors
 last-updated: 2026-12-04
-canonical-ref: .github/scripts/prepare_gate_reading.py (門の読みの dir・切り方と指示文を共有する) / LICENSES/ACD-1.5-CHANGELIST.md (合議の記録・議題 70)
+canonical-ref: .github/scripts/prepare_gate_reading.py (門の読みの dir・切り方と指示文を共有する) / LICENSES/ACD-1.6-CHANGELIST.md (合議の記録・議題 70)
 ---
 
 # .github/scripts/prepare_effect_reading.py
