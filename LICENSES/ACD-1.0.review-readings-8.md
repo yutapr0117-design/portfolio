@@ -313,3 +313,24 @@ B&P Code 22757.1 条の covered provider は、州内で公に利用できる Ge
 **この節が establish しないこと。** 1.5 §7.2(b) の形が審査で退けられること。行使の権利で限る形が、どの法域でも意図どおりに働くこと。
 
 **反映**: 1c（1.6 草案の §7.2(b) を、第三者に行使する権利を与えられた排他的ライセンシーに限る種・1.6 の変更の一覧の項 23 を新しい拘束として書く・本文役と合議へ）/ errata E103（一覧の項 23 の誤り・この節は前例を足すだけ）/ `QUESTIONS-FOR-COUNSEL.md` の候補（英国・日本の著作権の排他的ライセンシーの訴える権利・ドシエ役へ）。
+
+## 1.527 授権した者を寄与の献呈者にすることと、別の取り決めの下の寄与 ——「特許を持つのは雇用主なので、ライセンスに入るべきは雇用主だ」と「ほかの皆にはどのライセンスが当たるのか」（Perens 氏 2018-02・NOSA 2.0）（門の 1.5 §10.4・1.11 条・1.6 の表の G8・G6・2026-12-04）
+
+**方法**: 1.6 の全数の表（本文 `acd-compact/28-1.6-inventory.md`）で、採掘の「決める側の前例」の列が「未」だった束 1 の 2 行を埋める。
+- **G8**: 1.5 §10.4 *"Each person who made and submits a Contribution, and each person on whose authority, the submitter's own included, it is submitted, applies this Dedication to it and becomes a Dedicator as to it"*。席 B は MEDIUM を付け、一覧の項 17 の *"or"* は *"and"* と読むべきだと書いた（E102）。席 A は HIGH #2 で、雇用主が組み合わせに特許を許諾することになると書いた。
+- **G6**: 1.5 の 1.11 条 は、*"is submitted to a repository or forum that puts such submissions under other terms instead"* を寄与から外す。席 A は MEDIUM を付けた。
+NOSA 2.0 の審査の写し（rounds/ の nosa の 23 分冊）の中に、どの冊からも引かれていない Perens 氏の通が在った。通は 15of23 の末尾に始まり、16of23 に続く。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| [*"Or do you simply mean that I can contribute my employer's work if they've explicitly authorized me to do so (in which case they should really be the ones entering into the license, because they own the patent rights, and we want to make sure those come under the license)."*](rounds/2013-06-license-review-nosa-2-0-limbo-observed-16of23.txt#L138-L142) | Bruce Perens 氏 2018-02-21（license-review・NOSA 2.0 の *"Representation"* の条への問い。OSD の起草者。この時の OSI での役は確かめていない） | 授権した雇用主こそライセンスに入るべきだ。特許を持つのは雇用主で、その特許をライセンスの下に置きたいから |
+| [*"Please explain what happens to the global Open Source community other than the U.S. Government when a the contributor has a separate agreement with the Government. What license applies to everyone else?"*](rounds/2013-06-license-review-nosa-2-0-limbo-observed-16of23.txt#L127-L129) | 同じ通（NOSA 2.0 の *"nothing herein shall supersede or modify the terms of any separate agreement"* への問い） | 寄与に別の取り決めが優先するなら、ほかの皆に何が当たるのかを明らかにせよ |
+| *"Unless enforced by some other mechanism (CLA, repository TOS, etc.), it is not automatically true that contributions are under the license in the first place"* | Josh Berkus 氏 2025-12-08（readings-2 §1.232・`rounds/2025-12-license-discuss-contributor-clauses-*-observed.txt`） | 寄与がどの条件に置かれるかは、CLA やリポジトリの利用条件が決める |
+
+**ACD への当て。** (1) **G8 の支え（1.6 の一覧の項 17 へ）**: 1.5 §10.4 が、授権した者（雇用主）も献呈者にするのは、Perens 氏が求めた形そのものである。雇用主が特許を持つので、その特許を許諾に入れるには雇用主を入れる必要がある。1.6 の一覧の項 17 には、*"and"*（累積）で、授権した雇用主の特許が入ることを書く。これは席 A の HIGH #2 の「寄与者と雇用主がより多く与える」の向きでもあり、その広さは §1.524 の時点の限定（T175）が狭める。(2) **G6 の両側（1.6 の一覧の項 20 へ）**: 1.5 の 1.11 条 がリポジトリ自身の条件を優先するのは、Berkus 氏の「寄与がどの条件に置かれるかは CLA やリポジトリの利用条件が決める」に合う。他方、Perens 氏の問い「ほかの皆にはどのライセンスが当たるのか」は、まさに 1.11 条 が残す空白に当たる。そういう寄与について、受け手は ACD の下で何も受けない。1.5 の答えは §10.4 の第 2 文で、組み込む献呈者に、対象外の素材を示す約束を負わせる。席 A が書いたとおり、その約束の責任は §8.2 で限られる。1.6 の一覧の項 20 には、この効果と答えを両方書く。
+
+**逆側。** (1) Perens 氏の文は NOSA 2.0 の別の形（*"authorized to submit"* の表明）への問いで、授権した者を自動で献呈者にする条を論じたものではない。雇用主を「入れるべきだ」という文から、雇用主が提出の事実を知らないまま献呈者になる形が受け入れられるとは言えない。1.5 §10.4 は「授権した」者に限るので、知らない雇用主は入らない。それでも、授権の有無を受け手が確かめる手段は本文に無い。(2) Perens 氏の 2 つ目の問いは、NOSA 2.0 が政府との別の取り決めを優先させたことへの批判で、ACD の 1.11 条 がそれと同じ形だと読まれうる。違いは、ACD が対象外の素材を示す約束（§10.4）を持つことだけである。(3) どの発言者も、この通の時に決める側だったとは確かめていない。
+
+**この節が establish しないこと。** 授権した者を献呈者にする条が審査で受け入れられること。1.11 条 の除外が OSD 上の問題を生むこと。
+
+**反映**: 1c（1.6 の変更の一覧の項 17〔累積・授権した雇用主の特許〕と項 20〔他の条件の下の寄与は ACD の下で何も受けない・答えは §10.4 の示す約束・責任は §8.2〕に向きと前例を書く・本文役へ）/ 1.6 の表の前例の列（G8 = §1.527・G6 = §1.527 と readings-2 §1.232）。
