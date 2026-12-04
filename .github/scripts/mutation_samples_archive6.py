@@ -153,8 +153,8 @@ MUTATIONS_ARCHIVE6 = [
     {
     "name": "Check 468u: §1.7 の「if, and only if」を「if」へ縮める —— controlled の定義が片方向の条件になり、§2.3 が及ぶ請求項が広がる (468u の目印)",
     "file": CURRENT_DRAFT,
-    "find": "controls a claim if, and only if, at the time in question, the Dedicator",
-    "replace": "controls a claim if, at the time in question, the Dedicator",
+    "find": "right if, and only if, at the time in question, the Dedicator has the",  # 議題 86 の E (1.7 を claim or right へ・2026-12-05)
+    "replace": "right if, at the time in question, the Dedicator has the",
 },
     {
     "name": "Check 472n: 内側に引用符を持つ Fontana 氏の引用の語を動かす —— 取り出しが内側の \" で切れ、照合から黙って漏れていた (portfolio-00 の指摘)",
