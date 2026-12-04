@@ -20,7 +20,7 @@ B8 の行（日本語の索引の表と、審査者向けの英語の索引）�
 | 発言 | どこに当たるか |
 |---|---|
 | Carlo Piana 氏 *"these are **not licensable**, so anything the license says one way or the other, nothing changes"*（`license-review` 2023-11・#104）| **§12.1（放棄）に当たる。** ただし §12.2（不行使の合意）は**約束**であって許諾ではないので、同じ反論では倒れない（1.0〜1.3 の §12.2。1.4 の §12.2 は約束に同意を足した —— 同意も許諾ではなく、侵害の成否を消す方向に働く） |
-| Pamela Chestek 氏が人格権条項の追加を **"mission creep"** と名指し（`license-discuss` 2026-06-23・#6）| **§12 全体に当たる。** 「ライセンスは著作権を扱うもので、人格権まで手を伸ばすのは範囲外だ」という筋 |
+| Pamela Chestek 氏が、ある提出（Linkumori）が最初に掲げた目的（Web での帰属表示）から人格権・二次ライセンスの条へ広がったことを [*"substantial mission creep"*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L33-L36) と名指し（`license-discuss` 2026-06-23・#6）| **人格権の条を持つこと自体を一般に退けた文ではない**（2026-12-04 に写しに当てて直した。旧文は「人格権まで手を伸ばすのは範囲外だ、という筋・§12 全体に当たる」）—— 指したのは、提出者の言った目的から条が広がること。ACD は 1.0 から人格権の放棄と約束を持つので、§12 全体にそのまま当たるとは読めない。**当たるのは、1.5 が人格の約束を Result と間接の受け手へ広げた所（1.5 の 2.5(d)・1.8・7.2(c)）の型** —— 目的の内か外かを審査者が問う。同じ通は [*"It is now 3888 words, longer than the GPLv3. It is excessively wordy and proscriptive. These qualities mean that no one other than you will ever use this license"*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L36-L38) と長さと採用の見込み（B3・B2）に、[*"Please do not ask for review until you have finalized your work."*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L26) と改訂の続く提出にも当たる |
 | **法域による非対称**（#118・2026-09-09 に自分で発見）| **§12.5 に当たる。** 虚偽の帰属に対抗する利益は、放棄が有効な法域では放棄され、**放棄不能な法域でだけ残る** ——「一貫していない」と読まれうる（1.0 の §12.5 は約束だけを §11.3 の外に置いた。1.4 の §12.5 は放棄・約束・同意のどれもが §11.3 の行為に及ばないとし、利益は 3 つを通して残る —— この非対称は 1.4 で閉じた） |
 
 **有利な側（1 件・そして重い）**
@@ -33,7 +33,7 @@ Shuji Sado 氏（Open Source Group Japan 会長）は 2024-03 に、**著作権�
 **2026-11-07 追記 —— 同じ Chestek 氏の、逆向きの 2 通が在る。** 2021-02-20（本人の資格で・Ritchey）: *"Maybe your intention is to allow all permitted uses under
 copyright law. But what about patent law? What about moral rights?"* 許諾が述べない権利は *"we are left only to guess"* と続く。
 2024-09-09（`license-review`）: *"We consider patent rights specifically, and we have recently discussed moral rights. I believe there is sufficient expertise on the committee to
-evaluate non-copyright provisions."* どちらも §12 を支持した文ではなく、2026 年の *"mission creep"* のほうが新しい。言えるのは、委員長が人格権を審査の外とは述べていないことである。
+evaluate non-copyright provisions."* どちらも §12 を支持した文ではなく、2026 年の *"mission creep"* のほうが新しい（ただしその文は、提出者の掲げた目的から条が広がることを指し、人格権を扱うこと自体を退けてはいない —— 上の表の行）。言えるのは、委員長が人格権を審査の外とは述べていないことである。
 
 **つまり同じ §12 が、一方では「範囲外」と呼ばれ、他方では「これが無いと OSD 3 を
 満たさない法域がある」と論じられている。** どちらも `license-discuss` / `license-review` 上の発言である。
@@ -43,12 +43,12 @@ evaluate non-copyright provisions."* どちらも §12 を支持した文では�
 | もし審査者が採るなら | §12 に起きること | 我々に残るもの |
 |---|---|---|
 | 「人格権は licensable でない」（Piana 氏）| §12.1 は無害だが**空**になる | **§12.2 は残る**（不行使の約束。ACD-1.4 は別の文で同意も持つ・T67）。ただし約束と同意が人格権について有効かは別途争われる |
-| 「mission creep」（Chestek 氏）| §12 を削れという圧力 | **Sado 氏の論点が答えになる** ——削れば、日本で改変が止まりうる |
+| 「mission creep」（Chestek 氏）| §12 と、1.5 で広げた人格の約束（Result・間接の受け手）を、掲げた目的の範囲で説明せよという圧力 | **ACD は 1.0 から人格権を目的の内に置く** —— **Sado 氏の論点が答えになる**（削れば、日本で改変が止まりうる）。1.5 の広げが目的の内かは別に答える |
 | 「法域で結果が変わるのは不整合」（#118）| §12.5 の書き直し | **1.1 には入らず、1.2 草案で扱った**（errata **E26**: §12.2 が *"You are not required to determine which of Section 12.1 and this Section applies … and nothing permitted by this Dedication depends on that question"* と述べ、非対称を条文の側から説明する。**§12.5 自体は書き直していない**。**2026-09-28 訂正**: 旧文は「1.1 候補として `errata.md` に記録済み」だったが、errata に §12.5 の項目は無く、指し先が実在しなかった）|
 
 **最小の解消方法（分類 1・提示の変更）**: **§12 を「人格権も扱う」ではなく
 「改変の自由を、著作権だけでは保証できない法域でも保証するための条項」として提示する。**
-**mission creep への答えは、範囲の弁明ではなく OSD 3 との接続である。**
+**mission creep への答えは、OSD 3 との接続と、1.0 から掲げた目的（改変の自由をどの法域でも）の内に人格権が在ることの 2 つである** —— 2026-06-23 の文が問うたのは、掲げた目的から条が広がることだった（2026-12-04 訂正: 旧文は「範囲の弁明ではなく OSD 3 との接続」）。
 
 **変更によって失うもの**: 無し（提示の変更のみ）。**条文は凍結中で触らない。**
 
