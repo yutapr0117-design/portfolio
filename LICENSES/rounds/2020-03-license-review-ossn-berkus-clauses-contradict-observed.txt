@@ -1,0 +1,55 @@
+Source: OSI license-review public archive, 2020-March.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-04)
+Source-copy-mtimes-UTC: license-review-2020-March.txt=2026-10-24T12:26:16Z
+Messages: 1 selected from 35 subject-filter matches.
+Subject-filter: literal "Open Source Social Network"
+Selected-subjects: ["For Approval | Open Source Social Network License 1.0"]
+Senders: Josh Berkus
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh at berkus.org  Fri Mar 27 23:26:12 2020
+From: josh at berkus.org (Josh Berkus)
+Date: Fri, 27 Mar 2020 16:26:12 -0700
+Subject: [License-review] Fwd: For Approval | Open Source Social Network
+ License 1.0
+In-Reply-To: <07f201d6048a$0fe1c2e0$2fa548a0$@lexpan.law>
+References: <CACQ8_ZzoBvnzD4Rsq1NWzHqzfhZoVD5FZgYc67wp=ifOL4UFcA@mail.gmail.com>
+ <CACQ8_ZyTyODS3x-AyJmv=duz15r_GMsVNtNV2ToUUxDAcGjXvQ@mail.gmail.com>
+ <CAE+Udoq4MqdLOWaCHJdLW_3-WHor_8DKf9yExrbZ_=AYV71Tmw@mail.gmail.com>
+ <CAJTYOd2mKHCu3N_qgS39YfTDLpE28so5mwXCB=ZfqkCvwiC1Yw@mail.gmail.com>
+ <99238063-dacd-c12b-3b00-40e5b056e55e@berkus.org>
+ <071a01d603b0$a4df18a0$ee9d49e0$@lexpan.law>
+ <868b4ee7-87da-0678-f9de-653a4891fe2a@berkus.org>
+ <CACQ8_Zwfjz77EUPWjX1Xh6HByVX_a9NdfLCa9OQmWaZ7jV3iyg@mail.gmail.com>
+ <CAE+UdopAEvOPKXY0WwNmg2LUCc3Sx+bEVfm8J2-7h0VppRm5Ug@mail.gmail.com>
+ <a30f443b-01dc-dc83-69f1-271fc6ed05c0@berkus.org>
+ <CACQ8_ZzNvW5U=5g7_2wAzMH3354sU4G7tKsu7EwiSOgb1qNHhw@mail.gmail.com>
+ <CAMkzgA5Yv4fGX+5EVRuVGqqzOuHHd1JukMb_-C-VWweTHcQmXw@mail.gmail.com>
+ <07f201d6048a$0fe1c2e0$2fa548a0$@lexpan.law>
+Message-ID: <a73d627f-9b90-e13a-e103-dd07a07e9c08@berkus.org>
+
+On 3/27/20 3:50 PM, McCoy Smith wrote:
+> Except the license as submitted by Syed is a minor revision of an
+> existing OSI-approved license, the AAL.? I sent around a compare between
+> the two previously; it is attached again.
+> 
+> Are you saying that a lawyer must be retained under those conditions?
+
+Leaving aside that we're not going to approve this on the basis of the
+AAL, there are serious wording and conceptual issues with the OSSNL that
+could use a lawyer's help.  Or even a non-lawyer who is more experienced
+with licenses.
+
+For example, clauses (3) and (4) directly contradict each other,
+something that any drafting expert would have pointed out.
+
+This leaves aside the main point.  As Eric pointed out, Syed would be
+far better off choosing a mainstream license in every way.  Even if he
+came up with his own license that was acceptable, it would still be a
+deterrent to both adoption and contributions.
+
+-- 
+Josh Berkus
+
+
