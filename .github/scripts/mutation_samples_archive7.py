@@ -55,13 +55,6 @@ MUTATIONS_ARCHIVE7 = [
     "replace": "（最大番号 1",
 },
     {
-    "name": "Check 468x: 1.5 の主表の T135 の行から「後の行で再改」の印を外す —— After の文は T146 の述べ直しで草案に無く、印が無ければ主表がいまの草案と違うことを言う",
-    "file": CURRENT_CHANGES.with_name(f"ACD-{CURRENT_DRAFT_VER}-CHANGELIST.md"),
-    # 2026-11-24: T146 で草案の文が変わったので、草案の側でなく主表の印を打つ (旧い形は After の文を草案から消していた)
-    "find": "（後の行で再改 —— T146",
-    "replace": "（T146",
-},
-    {
     "name": "Check 498: 「1.0 から何が変わったか」の下書きの版ごとの閉鎖数の 1.3 を 5 にする —— 使い捨ての計数で版の語の最初の一致を数え、閉鎖の印 (19 / 13 / 4) と違う数を書いた",
     "file": ROOT / "LICENSES" / "ACD-1.4-CHANGELIST-VERIFICATION.md",
     "find": "(19, 13 and 4)",
@@ -354,14 +347,6 @@ MUTATIONS_ARCHIVE7 = [
     "check": CHECK,
 },
     {
-    "name": "Check 468b: 変更の一覧の「A Result may result from the Work indirectly」を引用符の付いた本文に無い文へ —— 一覧が引く新しい文が本文に無くても、旧版は黙っていた (2026-11-12・portfolio-aa の提案)",
-    # 2026-11-24 (T146): 一覧は本文を引かなくなった (効果の差を述べる) ので、草案の側でなく一覧の側に、本文に無い引用を入れる
-    "file": CURRENT_CHANGES,
-    "find": "A Result may result from the Work indirectly",
-    "replace": "\"A Result may arise from the Work indirectly\"",
-    "check": CHECK,
-},
-    {
     "name": "Check 468g: §4.2 の \"You need not\" を \"You will not\" にする —— You を主語にした will は義務に読まれうるが、旧版の型 (shall / must / You agree …) には無かった (1.5 の書き直しで §10.2 → §4.2)",
     "file": CURRENT_DRAFT,
     "find": "  4.2  In particular, You need not know of or accept this Dedication, give",
@@ -624,16 +609,6 @@ MUTATIONS_ARCHIVE7 = [
     "file": ROOT / "LICENSES" / "THREAD-CANDIDATES.txt",
     "find": "# census-definition: ",
     "replace": "# census-definition: 0",
-},
-    {
-    "name": "Check 468y: 1.5 の試作の T135 の見出しを「§11.4 は変えない」にする —— 逐条の §11.4 の行は T135 に触れていないので RED に"
-            "なるはず。1.4 の確定の後、468y は名で決め打ちした SECOND / THIRD しか読まず、1.5 の試作を 1 つも読まなかった (2026-11-23)",
-    # 作業中の版から導く (2026-11-24・479e): 1.5 を確定した日に anchor が消え、362 と確定の道具の退役の一覧に出る
-    # 2026-11-30 (d7): §1〜§12 (T135〜T146) は 72 が EARLY の冊へ 1 字も変えずに移した。468y は `ACD-{版}-*CLARITY-TRIAL.md` の
-    #   glob で両方の冊を読むので、mutation はいまの在りかの EARLY を打つ (親の指しは § 前置で 468y に節として読まれない)
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-EARLY-CLARITY-TRIAL.md",
-    "find": "## 1. T135 —— §11.4 第 2 文の",
-    "replace": "## 1. T135 —— §11.4 は変えない。第 2 文の",
 },
     {
     "name": "Check 413: runbook §9 の追跡ファイルの行に絶対値を戻す —— 5 人が並行して file を足すと merge のたびに数がずれ、"
