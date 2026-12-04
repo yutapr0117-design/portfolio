@@ -39,9 +39,11 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-01 | `license-discuss` | **観測（Project Tick の草案から Perens 氏の 1 通・選択で起動する条項はライセンスを増やす、提出の前に法律家を使え）** | `2026-01-license-discuss-project-tick-attorney-observed.txt` |
 | 2026-01〜02 | `license-review` | **観測（Project Tick の提出から 2 通・提出した文は変えられない、`license-discuss` で固めてから出す、否決の勧告と既存のライセンスか法律家か）** | `2026-01-to-04-license-review-project-tick-discuss-first-observed.txt` |
 | 2025-02 | `license-review` | **観測（ModelGo への Berkus 氏の所見 1 通・機械学習の条項に AI を作る実務家の読みを、英語に母語話者の編集者を）** | `2025-02-license-review-modelgo-berkus-practitioner-review-observed.txt` |
+| 2025-02 | `license-review` | **観測（license-review 2025-02 の MGB から 1 通・Smith 氏 2025-02-10・特許の消尽は契約で外せない）** | `2025-02-license-review-mgb-smith-cannot-contract-around-patent-exhaustion-observed.txt` |
 | 2025-02 | `license-review` | **観測（license-review 2025-02 の MGB 1.0 から 1 通・Chestek 氏・組み合わせと時点を限る特許の許諾）** | `2025-02-license-review-mgb-chestek-combination-temporal-limit-observed.txt` |
 | 2025-02 | `license-review` | **観測（MGB 1.0 の審査から 1 通・Piana 氏 2025-02-24・前例は論拠にならない）** | `2025-02-license-review-mgb-piana-no-stare-decisis-observed.txt` |
 | 2026-08 | `license-review` | **観測（OpenMDW の審査から 3 通・著作権の反訴による終了は公平か、ソフトウェアでないものに及ぶライセンスを「ソフトウェアなら」の基準だけで量らない）** | `2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt` |
+| 2026-08 | `license-review` | **観測（license-review 2026-08 の OpenMDW から 1 通・Fontana 氏 2026-08-15・消尽と黙示の許諾は法域で違う）** | `2026-08-license-review-openmdw-fontana-exhaustion-implied-license-vary-observed.txt` |
 | 2026-08 | `license-review` | Villa 氏 2026-08-14 | `2026-08-license-review-openmdw-villa-mpl2-defensive-clause-observed.txt` |
 | 2024〜2026 | `license-review` | **観測（ドシエが引いていなかった決める側の 6 通・前例を論拠にするな、精確な語は品質の問題、AI 生成の表示はファイル単位で、完全な許諾は全法域の動詞を持つ）** | `2024-to-2026-license-review-unquoted-decider-messages-observed.txt` |
 | 2020-02 | `license-discuss` | **観測（Persona non Grata の前文の会話から 2 通・採用の見込みは承認の基準ではなかった、拘束しない語は要らない）** | `2020-02-license-discuss-adoption-not-a-criterion-observed.txt` |
