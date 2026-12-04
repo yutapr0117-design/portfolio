@@ -21,8 +21,8 @@ The main table covers the last 24 months. Objections can have been missed; the O
 ran to 86 messages in 2026-08, and we did not break all of them down. **"Does not land" is our
 reading, not a reviewer's finding.**
 
-**Numbers.** Clause numbers are those of ACD-1.4, the version this repository applies and the one that would be
-submitted, unless a version is named. Where ACD-1.0, the text posted to `license-discuss`, numbers a clause
+**Numbers.** Clause numbers are those of ACD-1.4, the version that would be
+submitted (this repository applies ACD-1.5 since 2026-12-04; `REVIEWERS.md` sets the versions apart), unless a version is named. Where ACD-1.0, the text posted to `license-discuss`, numbers a clause
 differently, its number follows in parentheses. `#N` indexes [1–222](ACD-1.0.against.md) or [223 onward](ACD-1.0.against-2.md); `§1.x` is a section
 of the dossier, in Japanese unless it says otherwise.
 

@@ -2,7 +2,7 @@
 file: LICENSES/README.md
 audience: 誰でも（ここが入口）
 last-updated: 2026-12-04
-canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシエの分析対象) / LICENSES/ACD-1.4.txt (このリポジトリが 2026-11-23 から適用している本文) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース)
+canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシエの分析対象) / LICENSES/ACD-1.4.txt (出す版・2026-11-23〜12-04 はこのリポジトリに適用) / LICENSES/ACD-1.5.txt (このリポジトリが 2026-12-04 から適用している本文・提出の候補でない) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース)
 ---
 
 # LICENSES/ — 何がどこにあるか
@@ -10,15 +10,15 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 > **Reviewing the licence and cannot read Japanese?** Start at
 > **[`REVIEWERS.md`](REVIEWERS.md)** — it is in English, states the submission status, says which
 > documents are already in English, and gives the commands to verify every claim made here.
-> The licence this repository applies, and the one that would be submitted, is [`ACD-1.4.txt`](ACD-1.4.txt); the text posted to
+> The licence that would be submitted is [`ACD-1.4.txt`](ACD-1.4.txt). This repository applies [`ACD-1.5.txt`](ACD-1.5.txt), which did not pass the gate of 2026-12-04 and is not a candidate for submission (`REVIEWERS.md` sets the three versions apart). The text posted to
 > `license-discuss` was [`ACD-1.0.txt`](ACD-1.0.txt), and [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) shows what changed. The case against approving it is
 > [`ACD-1.0.against.md`](ACD-1.0.against.md), written by us.
 
 > **発信は 2026-09-17 に再開した**（オーナーが ACD-1.1 の短い Discussion Request を自分の言葉で `license-discuss` へ送った）。2026-09-09 から 09-17 までは止めていた —— OSI Moderators が両リストへ「AI が全部または大半を書いたと疑われる投稿は拒否する」と投稿したため（`ACD-1.0.against.md` #119 / `ACD-OSI-BOTTLENECKS.md` **B14**・逐語は `rounds/`）。**再開後の 1 通（2026-09-17）は moderation で拒否されており、リストに届いていない**（`against.md` #215・2026-09-23 に steward が提供した転記による。09-21 時点の「現れたかは未確認」は #192）。**単一ソースは `FROZEN.md` の `POSTING-STATUS` marker**で、**Check 467 が状態を述べる面と恒久の手続きの面を両方向で照合し、467c が「停止している」という現在形の残存を LICENSES 全体で禁じる。**
 
 
-このディレクトリには **Autonomous Commons Dedication (ACD)** の各版の本文（1.0〜1.4 は凍結・1.5 は草案）と、その周辺文書が
-置いてある。**このリポジトリが適用しているのは ACD-1.4**（2026-11-23〜・それまでの 2026-10-25 からは 1.3）で、周辺文書の分析の多くは**リストで議論された ACD-1.0** に対して書かれている。**目的は「疑問がこのリポジトリを見れば潰せる」ことである。**
+このディレクトリには **Autonomous Commons Dedication (ACD)** の各版の本文（1.0〜1.5 は凍結・1.6 は草案）と、その周辺文書が
+置いてある。**このリポジトリが適用しているのは ACD-1.5**（2026-12-04〜・門に落ちた版で提出の候補でない。2026-11-23〜12-04 は 1.4、それまでの 2026-10-25 からは 1.3）。**出す版は ACD-1.4**（オーナーは CoC の改定の後に 1.6 か 1.7 を出す）で、周辺文書の分析の多くは**リストで議論された ACD-1.0** に対して書かれている。**目的は「疑問がこのリポジトリを見れば潰せる」ことである。**
 
 **権威は各版の本文（`ACD-1.<版>.txt`）だけ**である。他はすべて非規範で、齟齬があればその版の本文が勝つ（**2026-11-01 訂正**: 旧文は「権威は `ACD-1.0.txt` だけ」で、1.1〜1.3 が確定し 1.3 を適用した後も 1.0 を唯一の本文と述べていた）。
 
@@ -77,7 +77,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **1.2 → 1.3 の変更記録（確定の判断と、草案ヘッダの逐語を含む）** | [`ACD-1.3-CHANGELIST.md`](ACD-1.3-CHANGELIST.md) |
 | **その機械可読記述子（1.3）** | [`ACD-1.3.machine.json`](ACD-1.3.machine.json) |
 | **旧い草案の file 名（案内のみ・本文ではない）** | [`ACD-1.3-DRAFT.txt`](ACD-1.3-DRAFT.txt) —— 凍結済みの 1.2 が名指すので残した |
-| **1.4 の確定テキスト（凍結・2026-11-23）—— このリポジトリに適用している版** | [`ACD-1.4.txt`](ACD-1.4.txt) —— **FROZEN / NOT SUBMITTED FOR APPROVAL**。2026-11-23 の時点ではどのリストにも出していない（投稿の記録は [`FROZEN.md`](FROZEN.md) の POSTING-STATUS）。条番号は 1.3 に従う。冒頭は適用状態を述べない。1.3 から変わった条と理由は [`CHANGES-ACD-1.4.txt`](CHANGES-ACD-1.4.txt)（英語）と下の変更記録 |
+| **1.4 の確定テキスト（凍結・2026-11-23）—— 出す版（2026-11-23〜12-04 はこのリポジトリに適用）** | [`ACD-1.4.txt`](ACD-1.4.txt) —— **FROZEN / NOT SUBMITTED FOR APPROVAL**。2026-11-23 の時点ではどのリストにも出していない（投稿の記録は [`FROZEN.md`](FROZEN.md) の POSTING-STATUS）。条番号は 1.3 に従う。冒頭は適用状態を述べない。1.3 から変わった条と理由は [`CHANGES-ACD-1.4.txt`](CHANGES-ACD-1.4.txt)（英語）と下の変更記録 |
+| **ACD-1.5 の確定テキスト（凍結・2026-12-04）—— このリポジトリに適用している版** | [`ACD-1.5.txt`](ACD-1.5.txt) —— 2026-12-04 の門の読みで不合格（読み手の 1 体が、変更の一覧が書いていない 1.4 からの効果の差を 2 つ挙げた）。**ACD-1.5 はこのリポジトリに適用しているが、提出の候補でない。** 出す版は 1.4 のまま（後の版を出すまで）。一覧の不正確は errata E98〜E105、1.4 から変わった条と理由は [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) |
 | **1.3 → 1.4 の変更記録（確定の判断と、草案ヘッダの逐語を含む）** | [`ACD-1.4-CHANGELIST.md`](ACD-1.4-CHANGELIST.md) |
 | **その機械可読記述子（1.4）** | [`ACD-1.4.machine.json`](ACD-1.4.machine.json) / [`ACD-1.4.spdx.xml`](ACD-1.4.spdx.xml) |
 | **1.0 → 1.4 の条ごとの語の差（英語・80 桁）** | [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) —— list に出した 1.0 から、適用している 1.4 への差。`make_redline.py` の出力で、入力が 2 つとも凍結なので変わらない |

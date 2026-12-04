@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-03
+last-updated: 2026-12-04
 canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定版・答えはこの本文に当てる) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
 
@@ -464,7 +464,7 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 `LICENSES/FROZEN.md` の `VENUE-DATA` marker が**単一ソース**である（Check 458 が 5 ファイルとの整合を BLOCKING で強制）。**ACD-1.0 を OSI `license-discuss`（一般的な議論リスト）へ投稿した**ところまでで、承認申請の窓口である `license-review` へも、SPDX へも出していない。**承認の手続きはまだ何も始まっていない。**
 
 - **出す版**: 2026-11-23 の合議（議題 3）で、提出対象を確定した **ACD-1.4** に切り替えた（`ACD-1.0.submission.md` の `SUBMISSION-TARGET`）。ただし 1.4 の新しい語をオーナーが `license-discuss` へ自分の言葉で出し、少なくとも 30 日置くまで、提出の門は開かない。
-- **このリポジトリが適用しているのも ACD-1.4**（root の `LICENSE`）。1.1〜1.4 はどれも確定・凍結した版で、どれも承認されていない。
+- **このリポジトリが適用しているのは ACD-1.5**（2026-12-04〜・root の `LICENSE`）—— 2026-12-04 の門に落ちた版で、提出の候補でない（出す版は 1.4 のまま・2026-11-23〜12-04 は 1.4 を適用）。1.1〜1.5 はどれも確定・凍結した版で、どれも承認されていない。
 - **「反応待ち」は「届いている」を意味しない。** 我々の投稿のうち**少なくとも 3 通**が moderation で拒否され、リストに届いていない（`ACD-1.0.against.md` #215・発信状態の単一ソースは `FROZEN.md` の `POSTING-STATUS`）。
 
 ### B2. OSI が却下したら / 反応が無かったら
@@ -520,7 +520,7 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 
 | 知りたいこと | 見る場所 |
 |---|---|
-| **条文そのもの**（唯一の権威・このリポジトリが適用する版） | `LICENSES/ACD-1.4.txt`（`license-discuss` へ投稿した版は `LICENSES/ACD-1.0.txt`） |
+| **条文そのもの**（唯一の権威） | 出す版は `LICENSES/ACD-1.4.txt`、このリポジトリが適用する版は `LICENSES/ACD-1.5.txt`（提出の候補でない）、`license-discuss` へ投稿した版は `LICENSES/ACD-1.0.txt` |
 | 条項ごとの意図 | `LICENSES/ACD-1.4.clause-reference.md`（80 条）/ `LICENSES/ACD-1.0.clause-reference.md`（1.0 の 82 条） |
 | 「X で足りるのでは」への答え | `LICENSES/ACD-1.0.comparison.md` / `docs/architecture/acd-license-rationale.md` §2 |
 | 法域ごとの問い | `LICENSES/ACD-1.0.jurisdictions.md` |
@@ -534,7 +534,8 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 | 確定・凍結済みの後継版（未提出・未適用） | `LICENSES/ACD-1.1.txt` |
 | 確定・凍結済みの後継版 1.2（2026-10-17・未提出・未適用） | `LICENSES/ACD-1.2.txt` / `LICENSES/ACD-1.2-CHANGELIST.md` |
 | 確定・凍結済みの後継版 1.3（2026-10-25・未提出・2026-11-23 まで適用） | `LICENSES/ACD-1.3.txt` / `LICENSES/ACD-1.3-CHANGELIST.md` |
-| 確定・凍結済みの後継版 1.4（2026-11-23・未提出・このリポジトリに適用中） | `LICENSES/ACD-1.4.txt` / `LICENSES/ACD-1.4-CHANGELIST.md` |
+| 確定・凍結済みの後継版 1.4（2026-11-23・未提出・出す版・2026-12-04 まで適用） | `LICENSES/ACD-1.4.txt` / `LICENSES/ACD-1.4-CHANGELIST.md` |
+| 確定・凍結済みの後継版 1.5（2026-12-04・門に落ちた・提出の候補でない・このリポジトリに適用中） | `LICENSES/ACD-1.5.txt` / `LICENSES/ACD-1.5-CHANGELIST.md` |
 | 次版の草案（作業場・版が動いたら `LICENSES/README.md` の「次版の草案」行が権威） | `LICENSES/ACD-1.6-DRAFT.txt` / `LICENSES/ACD-1.5-CHANGELIST.md` |
 | 機械可読な記述子 | `LICENSES/ACD-1.4.machine.json` / `LICENSES/ACD-1.4.spdx.xml`（1.0 の版は `ACD-1.0.machine.json` / `ACD-1.0.spdx.xml`） |
 
