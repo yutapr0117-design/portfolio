@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.5-EARLY-CLARITY-TRIAL.md
 audience: ai, human (本文の役・反例の担当・合議の参加者), 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-04
 reachable-via: ACD-1.5-CLARITY-TRIAL.md
 canonical-ref: LICENSES/ACD-1.5-CLARITY-TRIAL.md (§13 から下の試作と索引) / LICENSES/ACD-1.5.txt / LICENSES/ACD-1.5-CHANGELIST.md
 ---
@@ -170,7 +170,7 @@ canonical-ref: LICENSES/ACD-1.5-CLARITY-TRIAL.md (§13 から下の試作と索�
 
 **採否**: **いまは採らず、法律家への問い 2 (h2) の答えまで候補として置く**（合議の議題 9・5/0/0・2026-11-24）。**答えが来て採るときは、上の After（+14 語・*so results*）ではなく、主語を言い直した形を入れる**: *"A feature results from the content of the Work even if it would also have resulted without it."*（+18 語）。**採るときの費用**: 範囲が広がる向きの変更で、学習データに Work を少しでも含んだモデルの、他のデータだけでも生じた特徴まで特許許諾が届く —— `against.md` #16 と B7（特許を持つ組織が採りにくい）の費用が増える（gap の主張には有利、採用には不利）。**逆側**: 答えが来るまで、but-for の読みの余地は本文（§8.4 の *"a question of causation"*）に残る —— UNIQUE-READING の法の側の行と問い 2 (h2) がそれを開示している。**方針が働いた例**: 規則 1 の本則（分岐を消す）に見えた変更が、実際は範囲を広げる判断を含んでいたことを、反例が切り分けた。
 
-## 10. T143 —— §4.5 第 2 文の *Nothing here* を *Nothing in Section 4.5* へ（+2 語・2026-11-24・起草 5e・**反例済み**（なし・portfolio-59・2026-11-24）・述べ直しの n8 の 4.3 が語を保つ（`ACD-1.5-CLAUSE-REFERENCE-DRAFT.md` の 4.3 の行）。2026-11-30 に見出しの「反例待ち」を直した）
+## 10. T143 —— §4.5 第 2 文の *Nothing here* を *Nothing in Section 4.5* へ（+2 語・2026-11-24・起草 5e・**反例済み**（なし・portfolio-59・2026-11-24）・述べ直しの n8 の 4.3 が語を保つ（`ACD-1.5.clause-reference.md` の 4.3 の行）。2026-11-30 に見出しの「反例待ち」を直した）
 
 **方針の欄**: 規則 1 の本則 —— 消す読みの分岐は `ACD-1.4-UNIQUE-READING.md` の「§4.5 第 2 文 (here)」の行。種は §2.6 の CLA の行で本文の *here* の用法を数えたこと（*here* はほぼ Dedication 全体を指す）。
 

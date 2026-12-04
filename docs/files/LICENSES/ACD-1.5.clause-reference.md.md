@@ -1,11 +1,11 @@
 ---
-file: LICENSES/ACD-1.5-CLAUSE-REFERENCE-DRAFT.md
+file: LICENSES/ACD-1.5.clause-reference.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-04
 canonical-ref: LICENSES/ACD-1.5.txt / LICENSES/ACD-1.4.clause-reference.md / LICENSES/CLAUSE-MAP-1.4-1.5.tsv
 ---
 
-# LICENSES/ACD-1.5-CLAUSE-REFERENCE-DRAFT.md
+# LICENSES/ACD-1.5.clause-reference.md
 
 ## What
 
