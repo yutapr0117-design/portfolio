@@ -167,7 +167,7 @@ def tools489(draft_version: str) -> tuple:
         (["prepare_gate_reading.py", "--self-test-new-gate"], r"new-gate self-test: 7 passed / 7"),
         (["quote_clause_binding.py", "--self-test"], r"quote-clause binding self-test: 15 passed / 15"),
         (["retire_freeze_orphans.py", "--self-test"], r"retire self-test: 7 passed / 7"),
-        (["prepare_effect_reading.py", "--self-test"], r"effect-reading self-test: 6 passed / 6"),
+        (["prepare_effect_reading.py", "--self-test"], r"effect-reading self-test: 8 passed / 8"),
         (["fetch_osi_watch.py", "--self-test-weekly"], r"weekly pages self-test: 5 passed"),
     )
 
