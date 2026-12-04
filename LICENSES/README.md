@@ -2,7 +2,7 @@
 file: LICENSES/README.md
 audience: 誰でも（ここが入口）
 last-updated: 2026-12-04
-canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシエの分析対象) / LICENSES/ACD-1.4.txt (出す版・2026-11-23〜12-04 はこのリポジトリに適用) / LICENSES/ACD-1.5.txt (このリポジトリが 2026-12-04 から適用している本文・提出の候補でない) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース)
+canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシエの分析対象) / LICENSES/ACD-1.4.txt (出す版・2026-11-23〜12-04 はこのリポジトリに適用) / LICENSES/ACD-1.5.txt (このリポジトリが 2026-12-04 から適用している本文・1.4 を少ない語で書き直した版・本申請には後の 1.6 か 1.7) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース)
 ---
 
 # LICENSES/ — 何がどこにあるか
