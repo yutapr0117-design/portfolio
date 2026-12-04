@@ -822,7 +822,7 @@ census の unquoted-decider（候補の外の会話の、ドシエが 1 文も�
 
 | 発言 | 誰が | §15.1 への当たり方 |
 | :-- | :-- | :-- |
-| *"a license might be interpreted beyond the intentions of the drafter and sometimes also not against her interests; in many laws there is a \*contra proferentem\* rule, but that may be recessive or non applicable, and anyway being based on contractual law, \*the rule itself\* would largely vary, never mind \*its concrete application\*."* | Carlo Piana 氏 2017-08-09（W3C Software and Document License の審査・特許を明示しないことの危うさについて） | **有利な面（§15.6 と §15.1 の組の理由）。** 作成者に不利な解釈の規則は、法域で違い、劣後するか当たらないことがある —— 法の規則に任せると、受け手に有利な読みが法域ごとに変わる。§15.6 が法域ごとの規則を外し、§15.1 が受け手に有利な読みを本文で定めるので、この揺れを文書の側で消す |
+| [*"a license might be interpreted beyond the intentions of the drafter and sometimes also not against her interests; in many laws there is a \*contra proferentem\* rule, but that may be recessive or non applicable, and anyway being based on contractual law, \*the rule itself\* would largely vary, never mind \*its concrete application\*."*](rounds/2017-08-license-review-w3c-piana-contra-proferentem-observed.txt#L67-L71) | Carlo Piana 氏 2017-08-09（W3C Software and Document License の審査・特許を明示しないことの危うさについて） | **有利な面（§15.6 と §15.1 の組の理由）。** 作成者に不利な解釈の規則は、法域で違い、劣後するか当たらないことがある —— 法の規則に任せると、受け手に有利な読みが法域ごとに変わる。ACD-1.4 §15.6 が排除すると記すのは、起草者に不利に曖昧さを解く規則と、受領者に不利に許諾を狭く読む規則である。§15.1 は Work について本文の語が許す範囲で広い許可を与える読みを選ぶ。両条の文言だけでは、各法域で同じ結果になるかまでは確定しない |
 
 **読み。** §15.6 と §15.1 の組は、Piana 氏が「法域で違い、当たらないこともある」とした規則を外し、同じ向き（受け手に有利）の解釈の指示を本文に置く。規則を外す側は承認済みの定型（MPL 1.1 系ほか）で、本文が解釈の向きを自分で定める側が ACD の加えた部分である。
 
