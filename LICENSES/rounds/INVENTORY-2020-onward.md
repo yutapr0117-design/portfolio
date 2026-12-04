@@ -109,6 +109,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-01 | 米国連邦巡回区 | **観測（TransCore v. ETC（Fed. Cir. 2009）の判決 PDF から手元で取り出した判示 6 文・無条件の訴えない約束は販売を authorize し消尽を起こす・形でなく何を authorize するかを問う・FAQ の特許の判例の段の法源）** | `2026-12-01-us-transcore-v-etc-2009-fed-cir-exhaustion-covenant-snapshot.txt` |
 | 2026-12-03 | ベルギー下院の採択文 | **観測（ベルギー 2022-06-19 の法の第 4 条・第 5 条・下院の第 2 読会の採択文の PDF から手元で取り出した逐語・官報の公布文は照らしていない）** | `2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt` |
 | 2026-12-04 | 英国の制定法 | **観測（CDPA 1988 s.101・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt` |
+| 2026-12-04 | 日本の法律 | **観測（著作権法 2 条 1 項 20 号・21 号・113 条 6 項・120 条の 2・WebFetch の逐語）** | `2026-12-04-jp-chosakukenho-2-1-20-21-113-6-120-2-tpm-snapshot.txt` |
 | 2026-12-04 | EU 指令・ドイツ連邦法 | **観測（指令 96/9/EC 7 条・UrhG §87b・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-eu-db-directive-96-9-art7-urhg-87b-snapshot.txt` |
 | 2026-12-04 | ドイツ連邦法 | **観測（BGB §308 Nr.5・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-de-bgb-308-nr5-snapshot.txt` |
 | 2026-12-04 | 日本の法律 | **観測（民法 548 条の 2・著作権法 18 条・116 条・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-jp-minpo-548-2-chosakukenho-18-116-snapshot.txt` |
