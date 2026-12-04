@@ -480,6 +480,12 @@ or incapable of waiver, Section 12.1 does not apply … and instead the Dedicato
 
 **ACD への当たり方（狭まる向き・我々の読み）**: 通知の効果は「受け手が実際にその表示を見たか」ではなく「適法な著作物へアクセスできたか」で判断されうる、という控訴院の読みは、ACD の適用通知（1.4 §16.1・§16.2 の識別子）が公開されていることが、後の紛争で notice の事実を強める方向に働く。**確立していないこと・逆側**: *Gonzalez* は侵害者側の無辜の抗弁の事案で、献呈の有効性、許諾の優先（§205(e)）、善意の買主の例外のいずれも判断していない。この判決をそれらの根拠として引かない。§402(d) の表示は §401・§402 の著作権表示の形の話で、ACD の適用通知はその形ではない —— notice の事実を強めるという読みは類推にとどまる。第 5 巡回区の同方向の判断（*Maverick*）との対照は repo の外の記録で、我々は読んでいない。
 
+### 5f. カリフォルニア AI 透明性法 —— 改変を知った covered provider に「ライセンスの終了か通知」を求める（B&P Code 22757.3 条 (b)・2026-12-04 追記・材料は採掘の `ACD-1.0.review-readings-8.md` §1.522・当て方は本文 portfolio-28）
+
+**条文（公式の本文は照らしていない）**: 採掘が第三者のミラー（california.public.law・*"updated Sep. 30, 2026"*）で読んだ現行の Business and Professions Code 22757.3 条 (b) は、covered provider が GenAI system を第三者にライセンスするとき、(1) licensee にこの章の義務を知らせ、(2) 改変でこの章に従わなくなったと知ったときは 72 時間以内に、(A) *"Terminate the licensee’s authorization to use the GenAI system"* か、(B) licensee への通知か、のどちらかをとり、(3) 通知を受けた licensee は改変するか *"cease using or making available the licensed GenAI system"* のどちらかをとる、と定める。22757.1 条の covered provider は、州内で公に利用できる GenAI system を作る者で、利用者数の閾値も open source の除外も持たない（同じミラー）。この形にした改正法は SB 1000（2026）と、法律事務所の記事の題と検索の要約で同定した。公式の `leginfo.legislature.ca.gov` は 2026-12-03 に 403 で、公式の文と施行日（緊急法かどうか）は照らしていない。法律事務所の要約は 72 時間と通知の扱いで互いに食い違う。写しは rounds/ に無い。
+
+**ACD への当たり方**: Dedicator が covered provider に当たり、GenAI system（モデル）を ACD で出すとき、(A) の終了は、1.4 §4.1 の撤回できない許諾と §10.4 の *"No permission granted by this Dedication terminates under it, for any reason"* と両立しない —— 1.4 には Dedicator が許諾を終わらせる手立てが無い。(B) の通知を選べば、ACD の下で何も終わらせずに州法の義務を果たせる読みが立つ。**不利な面**: (i) 改正前の SB 942 の文は、検索の要約（Orrick の編纂を引くもの・編纂そのものは読んでいない）によれば 96 時間以内の撤回を求めていて、その文の下では正面からぶつかっていた。州法が (B) を外す向きに再び改められれば、同じ衝突が戻る。(ii) (b)(3) は、ACD の許諾とは別に、licensee に州法の義務（改変するか、使うのをやめるか）を課す。1.4 §10.1 の *"imposes no condition"* は、この献呈が課すものについての文であって、法が利用者に課すものを外す文ではない。**有利な面（決める側の文ではない）**: OSI の Senior US Policy Manager の Katie Steen-James 氏は、2026 年 10 月の講演（2026-11-30 掲載）で、下流のライセンスを撤回できないことを open source のライセンスの働き方として述べ、法案が通知へ改められたと説明した（§1.522 の表 —— 道具の制約で 125 字までの断片で、HTML の写しは rounds/ に無い）。委員会の役の発言ではなく、OSD は撤回できないことを明文で求めていない。**確立していないこと**: Dedicator が covered provider に当たるか（事実の問いで、ACD の多くの Work —— 文書・データ —— は GenAI system ではない）、通知だけで (b)(2) を満たすという公式の文、SB 1000 の施行日。
+
 ## 6. EU（TDM と DB 権）
 
 **問い**: TDM の opt-out はどうなっているのか。データベース権は。
