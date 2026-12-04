@@ -616,7 +616,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"The INTENT of the license must be clear, but not with words or phrases that are vague and too broad. They should say precisely what they mean"* | Lawrence Rosen 氏 2019-01-22 | §1.196 の Chestek 氏の基準と同じ線。ACD の §6（学習と出力）と §8.4 の語の広さが、この基準で読まれる |
+| *"The INTENT of the license must be clear, but not with words or phrases that are vague and too broad. They should say precisely what they mean"* | Lawrence Rosen 氏 2019-01-22 | Rosen 氏が問題にしたのは、意図を表す語が曖昧で広すぎる場合である。ACD-1.4 の §6（学習と出力）と §8.4 に当てるなら、対象が広いこと自体と、その境界を文言から特定できるかを分けて検討する |
 | *"the ethical license proposals are fundamentally irreconcilable with the non-discrimination values in the OSD."* | Pamela Chestek 氏 2020-02-26 | 有利な向き。ACD は使い道や使う人を制限しない（§4.3）。倫理的な制限を持つ AI のライセンス（RAIL など）と ACD が分かれる点である（`comparison.md`） |
 | *"Once we say that a license is OSD-compliant, anybody can distribute software under that license and say that it's open source."* | Russell Nelson 氏 2020-03-08 | 承認の効き目の文。Nelson 氏の例の対象は software である。仮に ACD が承認されても、その文書が適用されたことと、配布された重みやモデル自体を open source と呼べることは別に確かめる必要がある。`review-readings.md` §1.194 の OSD 2 の問い（重みが source の形か）が、承認の後の論点として残る |
 | *"I would like to point out that the OSI rejected the email ESR sent that Gil quoted (which I have removed) and it did not get published to the list. It would be helpful if everyone could make sure when replying they aren't inadvertently subverting the moderation process."* | Pamela Chestek 氏（License Review Committee の委員長と署名）2020-02-26 | B14 の背景。list の個々の通が moderation で落とされることは 2020 年にも在り、それは OSI の創設に関わった人の通にも及んだ。我々の投稿のうち少なくとも 3 通が moderation で拒否されたこと（B14）は、この運用の中で起きている |
