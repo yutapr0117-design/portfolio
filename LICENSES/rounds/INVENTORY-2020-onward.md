@@ -180,6 +180,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-04 | `license-discuss` | **観測（Certifying MIT-0・3 通）** | `2020-04-license-discuss-certifying-mit0-observed.txt` |
 | 2025-03 | `license-review` | **観測（ModelGo の出力の通知の条項・4 通）** | `2025-03-license-review-modelgo-output-notice-observed.txt` |
 | 2025-04 | `license-review` | **観測（2025-04 の `license-review` から 1 通・legacy の承認は新しいライセンスより緩い・内部の利用への義務）** | `2025-04-license-review-wordnet-smith-legacy-less-stringent-observed.txt` |
+| 2025-04 | `license-review` | **観測（license-review 2025-04 の WordNet から 1 通・Smith 氏 2025-04-30 14:28・広告・宣伝への名の使用の制限）** | `2025-04-license-review-wordnet-smith-advertising-publicity-common-observed.txt` |
 | 2025-03 | `license-review` | **観測（MGB 1.0 の 2 回目の出し直しから 1 通・Chestek 氏 2025-03-13・意図を言葉どおりに取る）** | `2025-03-license-review-mgb-chestek-take-you-at-your-word-observed.txt` |
 | 2022-07 | Fedora legal list / LWN / BleepingComputer / Fedora のデータ | **観測（CC0 をコードから外した判断と、いまのデータ）** | 最初の 1 通は取得できず、LWN と BleepingComputer の引用で置いた。`2022-07-fedora-legal-cc0-classification-observed.txt` |
 | 2022-12 | `license-discuss` | **観測（Perens 氏の 1 通・より良いライセンスを作るのは弁護士資格を持つ人の仕事）** | `2022-12-license-discuss-retro-disapprove-perens-bar-observed.txt` |
