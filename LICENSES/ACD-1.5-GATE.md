@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.5-GATE.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
 last-updated: 2026-11-25
-canonical-ref: LICENSES/ACD-1.5-CHANGELIST.md（合議の記録・議題 20・24・29・31・32）/ .github/scripts/_lib_gate_pin.py（Check 504 と確定の道具の本体）
+canonical-ref: LICENSES/ACD-1.5-CHANGELIST-3.md（合議の記録・議題 20・24・29）/ LICENSES/ACD-1.5-CHANGELIST.md（議題 31・32・64）/ .github/scripts/_lib_gate_pin.py（Check 504 と確定の道具の本体）
 ---
 
 # ACD-1.5 を出す版に替える前の最後の門
@@ -67,4 +67,20 @@ Report: first line = number of HIGH, and how many of those are NOT LISTED. Then 
 
 欄の数は 2 席の和集合（同じ条の同じ差は 1 と数える）で、記録の数である。合否は席ごとで、どちらかの席が「無い」または PARTLY LISTED と言った HIGH が 1 つでも在れば不合格（和集合で丸めて消さない）。席ごとの数は下に並べる。
 
-<!-- GATE-RESULT: none -->
+<!-- GATE-RESULT: date=2026-12-04 unlisted-high=2 partly-high=0 listed-high=0 listed-high-agreed=0 models=opus,fable reports=LICENSES/GATE-REPORTS-1.5.txt -->
+
+**結果: 不合格（2026-12-04 UTC・1 回だけ）。** 出す版は ACD-1.4 のまま（6 項）。1.5 は n8 のまま草案として残す。門を言い換えない。3 つ目の門は作らない。門の後の改善は議題 64 のとおり、新しい作業場 `ACD-1.6-DRAFT.txt`（n8 の写しから）で続ける。
+
+**読み**: 2026-12-04 01:17 UTC、統合（portfolio-29・ref 83ba62）が main f3d92ea5b で素の `prepare_gate_reading.py --check` = OK（印と一致）を確かめ、始める時刻を 4 人へ送ってから、`--out` が書いた dir の 3 つの file と GATE-PROMPT の指示文だけを、これまでの読みをしていない agent 2 体に同時に 1 回渡した。席 A = Explore・opus（指示文 A・407 秒）、席 B = Explore・fable（指示文 B・241 秒・fable は使えた）。2 体とも報告が届いた。生の報告は `GATE-REPORTS-1.5.txt`（会話の記録から抜き出した原文・1 文字も直していない）。
+
+**席ごとの数**（4 項・差ごとの印から数えた。報告の先頭の行は両席とも「一覧に無い HIGH 0」と書いたが、その行では数えていない）:
+- **席 A（opus）—— 不合格**: HIGH 2 件。どちらも差ごとの印は LISTED だが、A は自分の報告の *Where the listed items are inaccurate about the candidate* の節で、その 2 つの項を *"Items 3 and 5: the text they give is correct, but they leave out what changes"* と書いた —— 4 項「LISTED でも、その項目は自分の場面を正しく書いていないと読み手が言った HIGH は『無い HIGH』に数える」により無い HIGH 2。(1) n8 1.3 —— 承継人が Dedicator から得たものでない自分の特許（合併の後の出願を含む）が許諾の外になる（1.4 §2.8・§8.1 の *now or in future* との差・項 3 は向き〔狭い〕と合併の後の出願を書いていない）。(2) n8 2.3(a)・10.4 —— 寄与者と、その授権をした雇用主の特許許諾が、寄与と提出先の組み合わせへ及ぶ（1.4 §8.1 の *subject matter contained in the Work* との差・項 5・17 は寄与者と雇用主がより多く許諾することを書いていない）。unlisted-high=2・partly-high=0・listed-high=0。
+- **席 B（fable）**: HIGH 1 件。n8 2.3(a) の組み合わせ（席 A の (2) と同じ差）を *"LISTED (5), accurate, but no "wider" label and silent on the timing point."* と印し、B の「一覧が不正確」の節（項 23・17・25(a)）に項 5 は無い —— 一覧に在る HIGH 1。席 B だけなら 5 人の全員一致にかかる形だったが、席 A が不合格なので門の結果は変わらず、採決はしていない。unlisted-high=0・partly-high=0・listed-high=1。
+- **欄（和集合）**: 同じ条の同じ差は 1 と数え、どちらかの席が無いと言った差は無いに数えた（和集合で丸めて消さない）—— 1.3（A だけが HIGH・B は MEDIUM）と 2.3(a)（A が無い・B が在る）で unlisted-high=2。listed-high=0。
+- **模型ごとの重さ**（3 項）: 1.3 は opus が HIGH・fable が MEDIUM。2.3(a) は両方 HIGH。過去の読み 6 体（n5・n6・n8）は 1.3 も 2.3(a) も MEDIUM で、HIGH は出ていなかった（採掘の仕分け表）。過去に HIGH だった 2.3(b)・2.5(d)・1.11 は、今回は両席とも MEDIUM 以下。
+- **MEDIUM と LOW**（合否に使わず全部を記録する・4 項）: 席 A —— MEDIUM 5（6.1 の黙示の付与の禁止〔項 15 は不正確と A〕・2.3(b)・2.5(c)・2.6 の人格権が Dedicator 自身のものに〔PARTLY・項 8 の「Wider」は人格権について誤りと A〕・1.11・2.5(d)）、LOW 7（5.2・5.4(d)・10.2・10.4・消えた文・広げた語・13.1 / 13.2 と 2.1）。席 B —— MEDIUM 9（10.4・2.5(d)・2.3(b)・7.2(b) の排他的被許諾者〔PARTLY・項 23 の「Read as the same in effect」は誤りと B〕・1.3・1.4 §5.2(c) の削除・6.1・2.5(d) の Result と人格〔PARTLY〕・5.4(a)）、LOW 4（5.2・1.5 と 7.2(c)・8.2 と 2.4・7.4・消えた明示の語〔NOT LISTED〕）。一覧の項が候補について不正確と読み手が言ったもの: 席 A は 3・5・8・15、席 B は 17・23・25(a)（25(a) は「measures」の在りかを 5.6 と書くが 5.5(b)）。
+- **E97**（1.4 §4.5 第 2 文が n8 4.3 に無く、CHANGES の 18 に名が無い）は、どちらの席も HIGH にしていない。
+
+**数えの確かめ**: 統合の数えを 4 人（本文・ドシエ・採掘・機械層）が生の報告の語に当て、4 人とも合っていると返した（2026-12-04 01:2x UTC）。**逆側**（本文）: 席 A は同じ行で *"states the rule correctly"* / *"accurate about the text"* とも書いている —— 「項は文としては正確で、向きの札が無いだけ」と読む余地はある。ただ A が自分で不正確の節に項 3・5 を入れたので、読みを A の外から付け替えない方が 4 項の「差ごとの印から数える」に沿う。数えは門の規則を変えたものではない（6 項）。
+
+**帰結の材料（1.6 草案へ）**: 2 体が「一覧が場面を書いていない／不正確」と言った項（3・5・8・15・17・23・25(a)）と、残った MEDIUM。1.6 の変更の一覧は、条の文だけでなく効果の向き（狭い／広い）と、誰が得て誰が与えるかを項ごとに書く。
