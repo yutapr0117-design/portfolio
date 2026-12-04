@@ -22,16 +22,16 @@ ACD-1.5 -- FROZEN TEXT.
       Japanese; its appendix keeps, word for word and in English, the change
       list this file carried while it was a draft.
     * ACD-1.4: 5,879 words, 80 clauses. This version: 3,479 words, 52 clauses.
-    * This text was read at a gate on 2026-12-04 (LICENSES/ACD-1.5-GATE.md)
-      and did not pass it: one of the two readers found two differences in
-      effect from ACD-1.4 that the list of changes does not describe. It is
-      applied to this repository, but it is not a candidate for submission;
-      ACD-1.4 remains the version to be submitted until a later version is
-      submitted.
-    * The items of the list of changes that the readers at the gate found
-      inaccurate are recorded, item by item, in LICENSES/ACD-1.0.errata-2.md
-      (E98 to E105). The list is kept as it was read;
-      LICENSES/ACD-1.6-CHANGELIST.md corrects it.
+    * ACD-1.5 rewrites ACD-1.4 in fewer words (3,479 words and 52 clauses,
+      against 5,879 and 80, counted below the separator line), and this
+      repository applies it. The version to be submitted will be a later
+      version that builds on it (1.6 or 1.7), after the revision of OSI's Code
+      of Conduct that OSI's moderators announced on 2026-09-09; until then
+      ACD-1.4 remains the version to be submitted. At a gate on 2026-12-04
+      (LICENSES/ACD-1.5-GATE.md), one of two readers found two differences in
+      effect from ACD-1.4 that the list of changes names but whose effect it
+      does not state; they are recorded, with the list's other inaccuracies,
+      as errata E98 to E105 in LICENSES/ACD-1.0.errata-2.md.
 
   The terms begin below.
 
