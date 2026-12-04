@@ -507,7 +507,7 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 | :-- | :-- | :-- |
 | *"GPL v. 3.0 provides that it is irrevocable during the term of the copyright so long as the licensee is in compliance with the license."* | nvalaw.com の宛先から、弁護士と名乗って（*"IAALBNYL"*）書いた人 2011-05-10（名前はアーカイブに無い） | 有利な向き。撤回できないことを本文に書くことは、GPL の次の版が採った答えだった。ACD は §2.2 と §4.1 で同じことを書き、条件が無いので「守る限り」の限定も無い |
 | *"The answer re GPL v 2.0 and 1.0, as unsatisfying as it may seem, is it depends upon the specific facts and the applicable jurisdiction's law."*、*"The GPL is a non-exclusive license subject to interpretation and enforcement under contract law and the related equitable concepts just like any other software license"* | 同じ人 | 両方の面。撤回について黙っている版の答えは事実と法域による。ACD は黙っていないが、書いたことが効くかも法域による（QFC 問 1 (i)）。契約法と衡平法の両方で読む、という立場では、ACD は契約法の側の道（受領者の義務を対価にすること）を持たず（#324）、衡平法の側（§2.5 の禁反言）に頼る |
-| *"Until someone really try it in court, the debate will not be settled."* | Cinly Ooi 氏 2011-05-10（IANAL と書いた） | 2000 年・2003 年・2005 年と同じ結び。11 年たっても、list の上で撤回の問いは裁判で試されていなかった |
+| *"Until someone really try it in court, the debate will not be settled."* | Cinly Ooi 氏 2011-05-10（IANAL と書いた） | Ooi 氏は決着には裁判で争われる必要があると考えた。この投稿は判例調査の報告ではなく、2000〜2011 年に関連する裁判が一件もなかったことまでは示さない |
 
 **この追記が establish しないこと。** 弁護士と名乗った人の名前と資格は確かめていない。Groklaw の記事は開いていない。GPL 3.0 の本文の該当の文は、リポジトリに写しが無いので、ここでは本文に当てずこの人の要約として置いた。
 
