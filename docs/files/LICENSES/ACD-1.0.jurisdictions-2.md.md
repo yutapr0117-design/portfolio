@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-03
+last-updated: 2026-12-04
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目) / LICENSES/ACD-1.0.txt (凍結中の本文)
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目
 
 ## What
 
-**法域別の読みの 2 冊目 —— カナダ（§8a）。** 1 冊目と同じく、**問い** / **本文の手当て（条番号）** / **確立していないこと** の 3 段で書く。
+**法域別の読みの 2 冊目 —— カナダ（§8a）と、§8 の続き（§8b・メキシコ・アルゼンチン・コロンビア・ウクライナ・2026-12-04 に 1 冊目から無改変で移した）。** 1 冊目と同じく、**問い** / **本文の手当て（条番号）** / **確立していないこと** の 3 段で書く。
 
 ## Why
 
@@ -27,7 +27,7 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目
 
 ## Change impact
 
-カナダの段を足す・直す PR はこの冊を触る。1 冊目の §8a の場所には指し示しの 1 行だけが在る。
+カナダの段を足す・直す PR と、§8 に新しい法域の段を足す PR はこの冊を触る（§8b の末へ）。1 冊目の §8a の場所と §8 の 4 段の場所には指し示しの 1 行だけが在る。
 
 ## Audience-specific notes
 
