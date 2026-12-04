@@ -34,3 +34,12 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.1 第 3 文（T174） | 別の読み: *"whether it arose before or after this Dedication was applied"* が、法が事前の放棄を許さない報酬の権利（UrhG 63a 条・CDPA s.93B ほか）まで放棄すると主張する | 一意 | 根拠: 第 2 文 *"waives any Covered Right that the law permits to be waived"* と 2.7 の「法の許す限り」が放棄の範囲を法の許す所に限り、第 3 文はその放棄と放棄の中身（補償の権利）の時点を言うだけ。法が許さない報酬は放棄されない（束 L の台帳の「残る（語で閉じない）」の行）
 - §2.1 第 3 文（T174） | 別の読み: 適用の前の使用について既に判決や合意で確定した請求まで消える | 法の側 | 根拠: 語は「生じた」権利を含むと言い、確定した債権（判決・和解）を一方的な放棄で手放せるかは法域が決める。献呈者が手放したくなければ、適用の前に処理するか、適用しない（一覧の 1.6-6 の逆側・jurisdictions）
 
+### 19.4 §1.7・§2.6・§5.6・§6.1・§6.5（束 2 第 2 部・議題 86・2026-12-05・本文 28）
+
+- §1.7 第 2 文（T187） | 別の読み: control の定義が 2.5 の約束を借り、2.5(d) がその control を使うので循環する | 一意 | 根拠: 1.7 の *"without breaching an obligation to, or incurring a payment to, another person"* —— 借りるのは「約束をする権利が在るか」で、それは他人への義務と対価という外の事実で決まる —— 値は 1 つに決まる（機械層）
+- §1.7 第 2 文（T187） | 別の読み: 株式の支配だけで子会社の請求を左右できる親会社の Dedicator は、子会社の請求を control する | 一意 | 根拠: 1.7 の *"to make as to it the covenant in Section 2.5"* —— 定義は「義務に反さず対価も払わずに約束をする権利」で、株式の支配はその権利を与えない（子会社の取締役の義務）。外れるのは Apache-2.0 の licensable と同じ穴（一覧 1.6-7 の逆側）
+- §2.6（T191・T171・T197） | 別の読み: 列挙（*including modification, translation, …*）の外の行為は同意の外 | 一意 | 根拠: 2.6 の *"every act or omission"* と *"including modification, translation"* —— *including* は例示で、同意は侵害しうる行為と不作為の全部。列挙は予見できる同意だけを認める法の読みで、予見されていた行為を示す
+- §2.6（T191・T171・T197） | 別の読み: 同意は、名誉を害する利用（日 著作権法 113 条 11 項）にも及ぶ | 法の側 | 根拠: 同意の届く範囲は法の許す限り（2.7）。名誉・声望を害する利用への事前の包括の同意が有効かは法域が決める（jurisdictions・束 L の台帳の「残る（語で閉じない）」の行）。「意に沿う」の宣言は、この読みを強めるので採らなかった（議題 86）
+- §6.1 第 1 文（T176） | 別の読み: *does not displace … an exception or limitation that a statute places on that right* が、判例の黙示の許諾や禁反言も外さないと言う | 一意 | 根拠: 6.1 の *"that a statute places on that right"* —— 名指すのは消尽と法令（statute）の例外・制限だけで、判例が献呈から導く許諾・禁反言は第 1 文の前半が閉じる（EPL-2.0 と同じ線）
+- §6.5（T202） | 別の読み: 9.1 で広く読んだ他の条の許しは「語が与えるもの」で、6.2・6.4 はそれを取り去れない | 一意 | 根拠: 6.5 の *"gives by its words"* と 6.1 の *"beyond what its words give"* —— 9.1 は語の許す最も広い読みを選ぶ規則で、語の外を与えない（6.1 と同じ尺度）。6.2・6.4 は語が与えないもの（商標・データ保護の許し）を言う
+

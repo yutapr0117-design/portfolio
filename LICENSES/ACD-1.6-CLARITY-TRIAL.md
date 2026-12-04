@@ -281,7 +281,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **反例を受けた本文の見直し（2026-12-04・前の段）**: 推しを **(iii′) と (v) の組**に替え、(i) と (iii) を並べる（(v) は 2026-12-04 のオーナーの依頼を受けた束 L の L2 の結果 —— 1.7 の小文字の *a claim* が特許の請求項と法的な請求の 2 つの意味を持つことが、この割れの源だった）。理由: (1) 反例 (3) の回り込みは (i) の理由 (1)（特許の語の残り）を崩す —— *controls* は、関係会社を通した回り込みを塞ぐ働きを (d) でも持ちうる。(2) 承認済みのライセンスの線は「許諾できる」で引かれている —— Apache-2.0 §3 *"those patent claims licensable by such Contributor that are necessarily infringed by their Contribution"*、MPL-2.0 の *"Licensable"* は *"means having the right to grant, to the maximum extent possible, whether at the time of the initial grant or subsequently, any and all of the rights conveyed by this License."*（どちらも本文 28 がアーカイブの写しで確かめた —— license-discuss 2007-04 と license-review 2011-12）。1.7 の *controls* の定義も同じ線で、(iii′) はその線を (d) の請求に、特許の語を借りずに当てる。(3) (iii′) は後見人を外し（子が自分で持つ請求は約束の外 —— 6.1 と揃う）、許諾の権利を持つ親会社を入れる。逆側: (iii′) +約 18 語（B3）。株式の支配だけで契約上の許諾の権利を持たない親会社の関係会社の請求は (iii′) でも外に出る —— Apache・MPL の *licensable* と同じ穴で、承認済みの線に揃う代わりにその穴も揃う（逐条と一覧に書く）。(i) は語が最も短いが反例 (3) の回り込みを開く。(iii) は 1.7 の語を借りるので短い（+5 語）が、*"as Sections 2.3 and 2.4 state"* が人格の請求に当てると意味が立たない所を残す。(iv) は席 B の HIGH を逐条だけで答えることになり、*controls* が未定義か 1.7 の意味かの割れも残る。
 **前例（採掘・2026-12-04）**: Smith 氏 2020-01-01（Mulan PSL・関係で広く届く文は OSD の問いでなく「使う人が減る」問い）と、Mulan PSL v2 の *"Legal Entity means the entity making a Contribution and all its Affiliates."*（2020-02-14 に 9-0 で承認・与える側の定義の形）。後見人の場面は 0。承認済みの線（Apache-2.0 の licensable・MPL-2.0 の Licensable）は本文 28 が写しで確かめた（反例を受けた見直しの段）。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare` と `--guard`・BEFORE は 1.6 草案 52 条 3,446 語・guard は欠け 0・そろえ残し・全称の句・許可の声は 0）**: (i) −2 語。(iii′) +18 語で、重なりの族が +1（1.7 と 2.5 が *without breaching an obligation to, or incurring a payment to, another person* を共有 —— 1.7 の定義を 2.5(d) で別の場所にもう一度書く形）。**(iii′) の *or* は一意でない**: 末尾の *or that another person holds through the Dedicator* は、意図どおり *a claim* に掛かる読み（A）のほか、直前の *an obligation* に掛かる関係節とも読める（B —— 承継人の請求が (d) から落ちる）。without の条件が *holds* まで掛かるかも割れる。(v) +1 語。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 86・2026-12-05）**: **(vi′) を採った** —— 1.7 第 2 文（+22 語）。条件（統合）: 株式の支配だけの関係会社が外れる逆側を一覧の 1.6-7 に、*at the time in question* は T200 の行で別に。
 
 ## 11. T188 —— 2.3(a) の組み合わせの特許の許諾が、取り込まれなかった（却下された）寄与にも届く（束 1 の比べ読みの席 A・HIGH・2.3 と 10.4 は束 1 の条だが、束 1 を開き直さず束 3 の議題へ・2026-12-04・本文 28）
 
@@ -370,7 +370,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 
 **反例（ドシエ・2026-12-04）**: T191 (a) と T171 (a) は 1 つの語にまとめて採るのを支える（反例なし）。T197 の見直しと同じ文で。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare` と `--guard`・BEFORE は 1.6 草案 52 条 3,446 語・guard は欠け 0・そろえ残し・全称の句・許可の声は 0）**: (a) +2 語。重なりの族が +1（2.4 と 2.6 が *who receives the Work, anything derived from it, or a Result, from anyone,* を共有）—— 違う語で言っていた所を同じ語に揃える向きの重なり。外向き 1 か所は 1.5 の記述。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 86・2026-12-05）**: **(a) を採った** —— T197 の 2.6 の 1 文に入れた。
 
 ## 15. T192 —— 10.4 と 10.2 の食い違い: 他人の ACD の物を pull request で入れた人（束 L・1.5 の比べ読み N5・採掘・2026-12-04・本文 28）
 
@@ -438,7 +438,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **反例を受けた本文の見直し（2026-12-04）**: 推しを **(a″)** に替える。**測り直し（機械層）**: (a″) **+19**・重複 0・guard の消え 0。外した語に依拠するのは記録だけ（SELF-AUDIT・1.5 の CHANGELIST —— 書き換え不要）。長さ（統合の勧め・束 L と束 4 の張り）: (a″) は (a) より長い —— 閉じる隙（QFC 問 5・未検証の語）の重さと並べて合議で決める。
 **前例（採掘・2026-12-04）**: 承認済みの形は「法の種類」で名指し、「請求の種類」では名指さない —— CAL-1.0 §3.1(a) *"non-patent intellectual property laws"*（`rounds/2019-04-license-review-cal-approval-observed-59of61.txt`）。請求の種類（不法行為・不当利得・不正競争）を名指す承認済みの形は見つかっていない。決める側の行に *unfair competition / unjust enrichment* は全期間で 0。最も近いのは承認されなかった CC0 の *"associated claims and causes of action with respect to the Work"* と *"whether now known or unknown"*（2.5(d) の *known or unknown* はこの型）。(a) は承認済みの形より一歩先の書き方になる —— 新しさ（B10）と説明の負担の両方。法の種類で名指す形（CAL の型）を (a′) として並べる案も合議の論点。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare` と `--guard`・BEFORE は 1.6 草案 52 条 3,446 語・guard は欠け 0・そろえ残し・全称の句・許可の声は 0）**: (a) +12 語。語の重なりは 0（本文に *unfair competition*・*tort*・*enrichment* は今 0 回）。5.4(a) との重なりは語でなく中身に 3 か所: 商標や名に基づく不正競争（passing off など）は 2.5(d) が含み 5.4(a) が除く —— 5.4 の柱書が勝つので矛盾ではないが逐条に書く。*tort* は 5.4(b) の虚偽の言明の請求と重なる（5.4 が勝つ）。*unfair* は 1.6 の *rights against unfair extraction* と語を共有し、不正な抽出は Covered Right として 2.5(a) が受け持つ（5.4(a) の除外は 2.5(a) に掛からない）。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 86・2026-12-05）**: **(c) 変えない** —— *any other claim, known or unknown* が既に種類を問わず、+19 語の列挙は承認済みに無い一歩先で反対解釈の種を足す（統合）。台帳の行はドシエの反例で「閉じた」か「残る（政策で残す: 長さと列挙の反対解釈・議題 86）」。
 
 ## 18. T195 —— 承継人と後の権利者: 許諾がいつ誰について生じるか、献呈者が譲渡を献呈に服させるか（束 L・3 席が独立に挙げた・2026-12-04・本文 28）
 
@@ -503,7 +503,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **反例を受けた本文の見直し（2026-12-04）**: 推しを **(b) 列挙 + (d) 時の句** に替え、「意に沿う」の宣言は採らない。T191・T171 と 1 つの文に束ねる（機械層の測り: 3 つと宣言を束ねた形は +52・同じ節の同じ句 5 —— 宣言を外すと減る。束ねた最終の文面は測りで）。
 **前例と法源（採掘・2026-12-04・写しは PR 7536・7538 と既存の rounds）**: UrhG 39 条 1 項 *"nicht ändern, wenn nichts anderes vereinbart ist"*（予見の限定の語は条文に無い —— 縮める読みは判例と学説の側）、著作権法 59 条（一身専属・譲渡できない —— 放棄の無効の語は条文に無い）・60 条・113 条 11 項 *「著作者の名誉又は声望を害する方法によりその著作物を利用する行為は、その著作者人格権を侵害する行為とみなす。」*・116 条（遺族の自分の資格と遺言による指定）。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: 2.6 に T197 (a)（宣言を含む）・T191 (a)・T171 (a) を 1 文で当てて +52・重複 +1・同じ節の同じ句 5（受け手の列を 2.4 と共有 —— 揃える向き）。見直しの形（宣言を外し時の句）は測り直す。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 86・2026-12-05）**: **(b) 短い列挙 + (d) 時の句を採った**（T191・T171 と 1 文・+29 語）。時の句はドシエの語 *at any time, including after the Dedicator's death* —— *during the Dedicator's life* は法人の献呈者に立たない。条件（統合）: 列挙は *including* のまま、人格権の核は台帳の「残る（語で閉じない）」へ。
 
 ## 21. T198 —— 「All rights reserved」の定型の表示が 10.2 の narrower notice と主張される（束 L・席 3 H1・2026-12-04・本文 28）
 
@@ -606,7 +606,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **反例を受けた本文の見直し（2026-12-04）**: (d) の語を *"and, except as Section 6.3 states, takes away nothing that another Section gives by its words"* へ（6.1 と同じ語に揃える・語数は測りで）。推しは (d) のまま。**測り直し（機械層）**: (d′) **+1**・重複 0。scan_draft_integrity の (H) が 9 → 0 になるのは道具の型（*nothing in it reduces*）に当たらなくなったためで、語で閉じた理由は別 —— *gives by its words* が 6.1 の *nothing by implication beyond what its words give* と同じ尺度になり、6.1 は語が与えないものを奪うのではないので 6.5 と食い違わない（道具の (H) は *takes away nothing* の形も拾うよう機械層が直す）。
 **前例（採掘・2026-12-04）**: 本文の中の関係の問いで、決める側の前例の型は「内部の矛盾」（Berkus 氏 2020-03-27 *"clauses (3) and (4) directly contradict each other"* ほか・採掘が readings-8 に置く予定）だけ。個別の前例は 0。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (d) **−1**（0 語の見込みと違う: 旧 9 語・新 8 語）。保全の範囲の中の制限の文 9 → 0。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 86・2026-12-05）**: **(d′) を採った**（*gives by its words*・+1 語）。台帳 LH-26 を閉じる。
 
 ## 26. T203 —— 7.2(b) が、Covered Right でない人格の権利の後の排他的ライセンシーを縛らない（束 L・台帳 LH-27・HIGH・L1・T187 と同じ束・2026-12-04・本文 28）
 

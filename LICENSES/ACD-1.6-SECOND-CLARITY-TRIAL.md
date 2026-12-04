@@ -22,7 +22,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **反例（ドシエ・2026-12-04）**: (a) を支える —— 5.5(b) が献呈者の当てた手段に限るので、配信の場の手段（第三者の DRM）は入らず、献呈者に重いのは 5.2 が既に言う所だけ。反例なし。
 **前例と法源（採掘・2026-12-04）**: 本文の中の関係の問いで、前例の型は readings-8 の「内部の矛盾」（PR 7557）—— Berkus 氏 2020-03-27 *"clauses (3) and (4) directly contradict each other, something that any drafting expert would have pointed out."*（写しは PR 7557 で置く）。個別の前例は 0。 同じ事柄を別々の場所が扱うと微妙な食い違いが出る型（Fontana 氏 2014-04-13）にも当たる。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +2。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 86・2026-12-05）**: **(a) を採った**（+2 語）。
 
 ## 29. T206 —— 8.1 の「どの条も効くと保証しない」が、5.3・7.1 の信頼を不合理と言わせる（本文の中の食い違い・席 3 M3・2026-12-04・本文 28）
 
@@ -182,7 +182,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **反例を受けた本文の見直し（2026-12-04）**: 推しを **(a′)** に替える。**測り直し（機械層）**: (a′) +20・重複 0。*places on it* の it は *a right* に掛かるが、*a right, or an exception* の後ろなので *exception* に掛かるとも読める —— *"that a statute places on that right"* にすれば割れない（+1・推しの形をこれにする: *"and does not displace the exhaustion of a right, or an exception or limitation that a statute places on that right"*・+21）。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +16。
-**採否（合議）**: —（待ち。T180 の後・束 2 の議題）
+**採否（合議・議題 86・2026-12-05）**: **(a′) を採った**（*that a statute places on that right*・+21 語）。
 
 ## 39. T171 —— 2.6 の同意に、行為だけでなく不作為（著作者の表示をしない など）を並べるか（束 2・1.5 の試作 §19 から・T197・T191 と同じ文・2026-12-04・本文 28）
 
@@ -200,4 +200,4 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **反例（ドシエ・2026-12-04）**: (a) を支える —— 氏名を表示しないことは不作為で、豪 s 195AWA(3) の語とも揃う。T191・T197 と 1 つの語に。
 **測定（機械層）**: —（待ち）
-**採否（合議）**: —（待ち。束 2 の議題 —— T191・T197 と組で）
+**採否（合議・議題 86・2026-12-05）**: **(a) を採った** —— T197 の 2.6 の 1 文に入れた。

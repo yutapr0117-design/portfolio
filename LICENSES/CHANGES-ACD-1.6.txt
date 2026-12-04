@@ -45,7 +45,29 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
       for existing as well as future claims, applied here to rights to
       compensation rather than to claims (trial T174; errata E96). (+10 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 3561 words, 52 clauses.
+    * Section 1.7: the Dedicator controls a claim or right if it has the right,
+      without breaching an obligation to or paying another person, to license it
+      as Sections 2.3 and 2.4 state if it is a claim of a patent, and otherwise
+      to make the covenant in Section 2.5 as to it; Section 2.5(d) keeps "holds
+      or controls" (trial T187). (+22 words.)
+
+    * Section 2.6: the consent is given at any time, including after the
+      Dedicator's death, to acts and omissions, by anyone who receives a Result
+      as well, and names modification, translation, combination with other
+      material, and use in training a model, whether foreseen or not (trials
+      T191, T171, and T197). (+29 words.)
+
+    * Section 5.6: the terms or measures that Section 5.5 names do not restrict
+      what may be done with a copy of the Work (trial T205). (+2 words.)
+
+    * Section 6.1: the bar on implied grants does not displace exhaustion, or an
+      exception or limitation that a statute places on a right (trial T176).
+      (+21 words.)
+
+    * Section 6.5: Section 6 takes away nothing that another Section gives by
+      its words, except as Section 6.3 states (trial T202). (+1 word.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 3636 words, 52 clauses.
 
   ACD-1.5 restated the whole text: what ACD-1.4 says in several places is said
   once, the preamble and the sentences that explain other sentences are left
@@ -496,6 +518,53 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        the surrender and the waiver reach only what the law permits to be
        surrendered or waived (Section 2.7); a right to remuneration that the law
        does not permit to be waived in advance is not waived by these words.
+
+   1.6-7. Section 1.7 defines control for a claim or right of any kind: the
+       right, without breaching an obligation to or paying another person, to
+       license it as Sections 2.3 and 2.4 state if it is a claim of a patent,
+       and otherwise to make as to it the covenant in Section 2.5. Section
+       2.5(d) reaches a claim that the Dedicator holds or controls, so it now
+       reaches a claim held by another person only where the Dedicator could
+       make that covenant without breaching an obligation to that person.
+       Narrower for recipients than a reading of ACD-1.5 under which "controls"
+       in Section 2.5(d) had its ordinary sense: a guardian's control of a
+       child's claim, and a parent company's control of an affiliate's claim by
+       shareholding alone, are outside it; a parent company that may license an
+       affiliate's claim by contract is inside it, the same line that
+       "licensable" draws in the Apache License 2.0 and the Mozilla Public
+       License 2.0. The same in effect for Patent Claims. The time at which
+       control is judged is unchanged (trial T200).
+
+   1.6-8. The consent in Section 2.6 is given at any time, including after the
+       Dedicator's death, to acts and to omissions, by anyone who receives the
+       Work, anything derived from it, or a Result, from anyone, and names
+       modification, translation, combination with other material, and use in
+       training a model, whether foreseen or not. Wider for recipients: a person
+       who receives only a Result, and an omission such as not naming the
+       author, are covered, and the consent names the acts that a law allowing
+       only foreseeable consent may test. Heavier for the Dedicator. Where the
+       law does not permit a consent to be given in advance or for all acts, the
+       core of the right remains (Section 2.7); the list does not mean that acts
+       it does not name are outside the consent ("including").
+
+   1.6-9. Section 5.6 restores, as to a copy of the Work, the measures as well
+       as the terms that Section 5.5 names. Wider for recipients: a Dedicator
+       who wraps a copy of the Work in its own product cannot use a
+       technological measure to restrict that copy, as Section 5.2 already said.
+       The same for measures that a third party applies.
+
+   1.6-10. Section 6.1 says that the bar on implied grants does not displace the
+       exhaustion of a right, or an exception or limitation that a statute
+       places on it. The same in effect: neither was given by this Dedication. A
+       licence or estoppel that a court implies from this Dedication itself
+       remains barred, as in the Eclipse Public License 2.0.
+
+   1.6-11. Section 6.5 says that Section 6 takes away nothing that another
+       Section gives by its words, except as Section 6.3 states. ACD-1.5 said
+       that nothing in Section 6 reduces what any other Section gives, which
+       could be read against Sections 6.1, 6.2, and 6.4, each of which limits
+       what this Dedication gives. The same in effect: those Sections state what
+       the words of the other Sections do not give.
 
   Still open in this draft: E6, E10, E91, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md). Still open as to the list of changes read at
