@@ -60,8 +60,8 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
     * Section 5.6: the terms or measures that Section 5.5 names do not restrict
       what may be done with a copy of the Work (trial T205). (+2 words.)
 
-    * Section 6.1: the bar on implied grants does not displace exhaustion, or an
-      exception or limitation that a statute places on a right (trial T176).
+    * Section 6.1: the bar on implied grants does not displace an exception or
+      limitation that a statute places on a right, or exhaustion (trial T176).
       (+21 words.)
 
     * Section 6.5: Section 6 takes away nothing that another Section gives by
@@ -553,11 +553,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        technological measure to restrict that copy, as Section 5.2 already said.
        The same for measures that a third party applies.
 
-   1.6-10. Section 6.1 says that the bar on implied grants does not displace the
-       exhaustion of a right, or an exception or limitation that a statute
-       places on it. The same in effect: neither was given by this Dedication. A
-       licence or estoppel that a court implies from this Dedication itself
-       remains barred, as in the Eclipse Public License 2.0.
+   1.6-10. Section 6.1 says that the bar on implied grants does not displace an
+       exception or limitation that a statute places on a right, or the
+       exhaustion of a right. The same in effect: neither was given by this
+       Dedication. A licence or estoppel that a court implies from this
+       Dedication itself remains barred, as in the Eclipse Public License 2.0.
 
    1.6-11. Section 6.5 says that Section 6 takes away nothing that another
        Section gives by its words, except as Section 6.3 states. ACD-1.5 said

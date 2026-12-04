@@ -182,7 +182,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **反例を受けた本文の見直し（2026-12-04）**: 推しを **(a′)** に替える。**測り直し（機械層）**: (a′) +20・重複 0。*places on it* の it は *a right* に掛かるが、*a right, or an exception* の後ろなので *exception* に掛かるとも読める —— *"that a statute places on that right"* にすれば割れない（+1・推しの形をこれにする: *"and does not displace the exhaustion of a right, or an exception or limitation that a statute places on that right"*・+21）。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +16。
-**採否（合議・議題 86・2026-12-05）**: **(a′) を採った**（*that a statute places on that right*・+21 語）。
+**採否（合議・議題 86・2026-12-05）**: **(a′) を採った**（+21 語）。**採用の後の直し（2026-12-05）**: 採った形 *"the exhaustion of a right, or an exception or limitation that a statute places on that right"* は、後ろの関係節 *that a statute places* が消尽にも掛かる読み（判例で決まる消尽が外れる・受け手に不利）を作り、scan_draft_integrity の「並びの後ろの修飾」が 3 → 4 になった（機械層が名指した）。並びを入れ替え *"an exception or limitation that a statute places on a right, or the exhaustion of a right"*（±0 語）にして、関係節を最初の項に閉じた —— 数は 3 に戻った。
 
 ## 39. T171 —— 2.6 の同意に、行為だけでなく不作為（著作者の表示をしない など）を並べるか（束 2・1.5 の試作 §19 から・T197・T191 と同じ文・2026-12-04・本文 28）
 
