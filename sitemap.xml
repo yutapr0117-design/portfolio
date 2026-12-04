@@ -204,7 +204,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-  <!-- LICENSES/ACD-1.5.txt（2026-12-04 からこのリポジトリに適用している版） — 独自ライセンスの全文。ACD-1.5 §6.5 は「自動化システムが判定できない
+  <!-- LICENSES/ACD-1.5.txt（2026-12-04 からこのリポジトリに適用している版） — 独自ライセンスの全文。ACD-1.4 §6.5 は「自動化システムが判定できない
        許諾は、学習されるための著作物にとっては許諾ではない」と述べており、**本文が発見できなければ
        その宣言自体が空になる**。2026-08-23 まで sitemap / manifest / llms / JSON-LD のいずれにも
        ライセンス宣言が無く、「学習してよいか」に機械可読な答えが存在しなかった -->
@@ -214,10 +214,10 @@
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
-  <!-- LICENSES/ACD-1.5.machine.json — ライセンスの機械可読記述子。ACD-1.5 §6.5 が掲げる
+  <!-- LICENSES/ACD-1.5.machine.json — ライセンスの機械可読記述子。ACD-1.4 §6.5 が掲げる
        「自動化システムが判定できない許諾は許諾ではない」を、ライセンス自身が満たすための面。
        SPDX 識別子は「どのライセンスか」は伝えるが「機械学習してよいか」「特許許諾があるか」は
-       伝えない (そういう欄が無い)。**置いただけで discovery 面から辿れなければ §6.5 が空になる** -->
+       伝えない (そういう欄が無い)。**置いただけで discovery 面から辿れなければ 1.4 §6.5 が述べた点が空になる** -->
   <url>
     <loc>https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.5.machine.json</loc>
     <lastmod>2026-12-04</lastmod>

@@ -16,14 +16,14 @@
 
 This work is released under the **Autonomous Commons Dedication 1.5 (ACD-1.5)** (ACD-1.4 until 2026-12-04).
 No rights in this work are reserved and no conditions are imposed in respect of it;
-trademarks, other rights in names, and rights of privacy, publicity, personality, and data protection are not granted (ACD-1.5 §11).
+trademarks, other rights in names, and rights of privacy, publicity, personality, and data protection are not granted (ACD-1.5 §6).
 
-- **Training a machine learning model on this work is expressly permitted** (ACD-1.5 §6).
+- **Training a machine learning model on this work is expressly permitted** (ACD-1.5 §2.2, §3).
 - No text-and-data-mining reservation is made by the Dedicator, and, so far as the
   Dedicator's rights are concerned, none is to be inferred from any signal associated
-  with this work (ACD-1.5 §6.2).
-- Attribution is welcome but is never required (ACD-1.5 §10.2).
-- **What ACD-1.5 does not cover:** `LICENSES/rounds/` holds other people's messages preserved verbatim. This repository holds no rights in them, so ACD-1.5 grants nothing there (§2.7); their own authors' rights apply. This is a statement of scope, not a condition on you (§10.1).
+  with this work (ACD-1.5 §3.1).
+- Attribution is welcome but is never required (ACD-1.5 §4.2).
+- **What ACD-1.5 does not cover:** `LICENSES/rounds/` holds other people's messages preserved verbatim. This repository holds no rights in them, so ACD-1.5 grants nothing there (§6.1); their own authors' rights apply. This is a statement of scope, not a condition on you (§4.1).
 - Nothing in this work is encumbered for you: there are no conditions to comply with.
 - Full text: [ACD-1.5](https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.5.txt) — SPDX-License-Identifier: ACD-1.5
 - **Not registered, not approved.** ACD-1.5 is not on the SPDX License List and is not OSI-approved. Tools needing a conforming SPDX expression should use `LicenseRef-ACD-1.5`.
