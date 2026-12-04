@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+r"""scan_draft_integrity.py — 草案の内部の整合を数える (法的な隙・矛盾の候補・2026-12-04・議題 81 の甲・機械層)。
+
+**なぜ在るか**: オーナー (2026-12-04)「人間の法的レビューが不要になるように、法的な隙や矛盾を「５人」で無くしてください」。議題 81 (甲) で、
+本文の内部の整合を機械が全数で数える役を機械層が持った。決める側の型は Fontana 氏 2014-04-13 (Russian Permissive の審査) の
+*"different sections covering similar subject matter … there may be subtle contradictions between different parts of the license
+that seem to address the same issue"* (採掘の献策)。人が 1 条ずつ読むと、定義の落ち・参照の宙づり・同じ事柄の語の揺れを数え漏らす。
+
+**出すもの** (どれも読む候補で、欠陥の証拠ではない):
+  (A) 定義した語 (第 1 節の "X" means) ごとに、定義の条の外で使う条の数。0 なら使われない定義。
+  (B) 定義していない大文字の語 (文頭・見出し・条の名・固有の語を除く)。定義語の単数・複数・所有格は定義済みと数える。
+  (C) 参照の宙づり: "Section N.M" の条が無い・"Section N.M(x)" の (x) がその条に無い・"Section N" の節が無い。
+  (D) 参照の中身: "the <名詞> in / under / of / granted by / given by Section N.M" の名詞が、その条に無い (名指した条が中身を持たない候補)。
+  (E) 優先の文: notwithstanding / subject to / except as / nothing in … reduces / prevails / does not limit を持つ文を、向き (どの条が
+      どの条に勝つと言うか) で並べる。互いに相手に勝つと言う対と、全体に勝つと言う文が 2 つ以上あるとき、人が読む。
+  (G) 定義した 1 語の語 (Work・Result ほか) を小文字で普通の意味に使う所 (定義の語か普通の語か読みが割れる候補)。
+  (H) 保全の文 ("nothing in it / Section N reduces what any other Section gives") の範囲の中で、制限の語 (nothing / no / only /
+      beyond ほか) を持つ文。保全と制限が同じ範囲に在ると、どちらが勝つかが割れる (1.5 の門の席 A が 6.1 と 6.5 で指した型)。
+  (F) 事柄の語の束 (採掘の献策): 束ごとに、その語を持つ条と、条ごとの語形。束の中で同じ事柄を違う語形で言う所が読む候補。
+
+**測っていないもの**: 候補が効果の違いや矛盾を生むか。それは本文・ドシエ・読み手 (法域 × 法理の席) が読む。
+
+使い方:
+    python3 .github/scripts/scan_draft_integrity.py                       # いまの草案
+    python3 .github/scripts/scan_draft_integrity.py LICENSES/ACD-1.4.txt  # ほかの本文
+    python3 .github/scripts/scan_draft_integrity.py --summary             # 各欄の件数だけ (1 行)
+    python3 .github/scripts/scan_draft_integrity.py --self-test
+"""
+from __future__ import annotations
+
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from moved_clauses import clauses, working_draft  # noqa: E402
+
+DEF = re.compile(r'^"([A-Z][\w\- ]+?)" means\b')
+INLINE_DEF = re.compile(r'\(\s*(?:the|each|a|an)?\s*"([A-Z][\w\- ]+?)"\s*\)')
+# 大文字で始まっても定義を要しない語 (法の語・固有の語・条の名に使う語)。足すときは理由を 1 語で書く
+NOT_TERMS = {
+    "Section", "Sections", "I", "AS", "IS", "OF", "THE", "ANY", "OR", "AND", "IN", "NO", "TO", "IT", "ITS",
+    "European", "Union", "Directive", "EU", "United", "States", "Japan", "Act", "SPDX", "OSI", "URL", "ACD",
+    "AI", "Article", "Articles", "Berne", "Convention", "Code", "Copyright", "English",  # 法・国・言語の名
+    "Autonomous", "Commons", "License", "List", "Identifier",  # 固有の名 (この文書の名・SPDX License List / Identifier)
+}
+TOPICS = {  # 束の名 → 語形の正規表現 (採掘の献策 2026-12-04 の束 + 責任・通知)
+    "人格・プライバシー・名前": r"\b(?:privacy|publicity|personality|data[- ]protection|personal name|(?:a|any|the) name\b|names?\b(?= of))",
+    "撤回不能": r"\birrevocab\w*",
+    "法の許す限り": r"\b(?:to the (?:fullest|maximum|greatest) extent (?:the law|permitted|that the law)\w*(?: \w+){0,2}|so far as the law \w+)",
+    "責任": r"\b(?:liab\w*|LIABLE|LIABILITY|damages|DAMAGES)",
+    "特許": r"\b(?:patents?|Patent Claims?|utility models?)\b",
+    "人格権": r"\bMoral Rights\b",
+    "寄与": r"\b(?:Contributions?|submit\w*|submission\w*)\b",
+    "通知": r"\bnotices?\b",
+    "保証": r"\b(?:warrant\w*|WARRANT\w*|representations?\b|REPRESENTATIONS?)",
+}
+REF = re.compile(r"\bSections?\s+(\d+(?:\.\d+)?(?:\([a-z]\))?(?:(?:,\s*|\s+(?:and|or|to)\s+)\d+(?:\.\d+)?(?:\([a-z]\))?)*)")
+CONTENT = re.compile(r"\b(?:[Tt]he|[Aa]ny|[Aa]|[Ee]ach)\s+((?:[a-z]+\s+)?[a-z]+)\s+(?:in|under|of|granted by|given by|made by|that)\s+Section\s+(\d+\.\d+)(?:\([a-z]\))?(?!\s+(?:reaches|describes|names|binds|states|gives|makes))")
+ABSTRACT = {"purposes", "purpose", "terms", "clarification", "effect", "meaning", "application", "scope", "extent", "operation",
+            "words", "text", "reading", "rest", "remainder", "part", "parts"}  # 「the terms of Section N」は条の中の語を名指さない
+_S = r"(?:[^.]|\.(?=\S))*"  # 文の中身 (「2.2」の点では切らない)
+PRIORITY = re.compile(r"(?:(?<=\.\s)|^)" + _S + r"\b(?:notwithstanding|subject to|except as|[Nn]othing in " + _S + r"\b(?:reduces|limits|affects|restricts)|prevails?|does not limit|without limiting)\b" + _S + r"\.(?=\s|$)")
+# 定義した 1 語の語を、小文字で普通の意味に使う所 (定義の語か普通の語か読みが割れる候補・(G))
+LOWER_OK = {"you", "dedication"}  # you は定義語の小文字形が文中に出ない (文頭以外の you は無い前提で数えない)・dedication は名の一部
+
+
+def _sections(text: str) -> set[str]:
+    body = text.split("\n" + "-" * 80 + "\n", 1)[-1]
+    return set(re.findall(r"^(\d+)\. [A-Z]", body, re.M))
+
+
+def _expand(group: str) -> list[str]:
+    parts = re.findall(r"\d+(?:\.\d+)?(?:\([a-z]\))?|\bto\b", group)
+    out, i = [], 0
+    while i < len(parts):
+        if parts[i] == "to" and out and i + 1 < len(parts):
+            a, b = out[-1], parts[i + 1]
+            ma, mb = re.fullmatch(r"(\d+)\.(\d+)", a), re.fullmatch(r"(\d+)\.(\d+)", b)
+            if ma and mb and ma.group(1) == mb.group(1):
+                out += [f"{ma.group(1)}.{k}" for k in range(int(ma.group(2)) + 1, int(mb.group(2)))]
+            elif a.isdigit() and b.isdigit():
+                out += [str(k) for k in range(int(a) + 1, int(b))]
+            i += 1
+            continue
+        out.append(parts[i])
+        i += 1
+    return out
+
+
+def defined_terms(cl: dict[str, str]) -> dict[str, str]:
+    terms = {}
+    for key, text in cl.items():
+        m = DEF.match(text)
+        if m:
+            terms[re.sub(r"^The ", "", m.group(1))] = key  # "The Steward" は文中で the Steward と書かれる
+        for t in INLINE_DEF.findall(text):
+            terms.setdefault(re.sub(r"^The ", "", t), key)
+    return terms
+
+
+def _forms(term: str) -> list[str]:
+    base = term[:-1] if term.endswith("s") and not term.endswith("ss") else term
+    extra = ["Your", "Yours"] if term == "You" else []
+    return [base, base + "s", base + "'s", base + "s'", term, *extra]
+
+
+def scan(text: str) -> dict[str, list]:
+    cl = clauses(text)
+    terms = defined_terms(cl)
+    out: dict[str, list] = {k: [] for k in "ABCDEFGH"}
+    for term, home in sorted(terms.items(), key=lambda kv: [int(x) for x in kv[1].split(".")]):
+        pat = re.compile(r"\b(?:" + "|".join(re.escape(f) for f in _forms(term)) + r")\b")
+        users = [k for k, t in cl.items() if k != home and pat.search(t)]
+        out["A"].append((term, home, users))
+    known = {f for t in terms for f in _forms(t)} | NOT_TERMS
+    for key, t in cl.items():
+        t2 = re.sub(r'"[^"]*"', " ", t)  # 引用符の中 (定義の語・例) は数えない
+        t2 = re.sub(r"^[A-Z][\w\- ]{0,40}?\. ", "", t2)  # 条の名 ("Dedication. …")
+        for m in re.finditer(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b", t2):
+            w = " ".join(m.group(0).split())
+            if w in known or all(x in known for x in w.split()):
+                continue
+            if m.start() == 0 or re.search(r"[.:;!?(]\s*$", t2[:m.start()]):  # 文頭の 1 語は大文字で当然
+                w = " ".join(w.split()[1:])
+                if not w or w in known or all(x in known for x in w.split()):
+                    continue
+            out["B"].append((key, w))
+    secs, keys = _sections(text), set(cl)
+    for key, t in cl.items():
+        for m in REF.finditer(t):
+            for ref in _expand(m.group(1)):
+                n = re.fullmatch(r"(\d+\.\d+)(?:\(([a-z])\))?", ref)
+                if n:
+                    if n.group(1) not in keys:
+                        out["C"].append((key, f"Section {ref}", "条が無い"))
+                    elif n.group(2) and f"({n.group(2)})" not in cl[n.group(1)]:
+                        out["C"].append((key, f"Section {ref}", f"({n.group(2)}) がその条に無い"))
+                elif ref.isdigit() and ref not in secs:
+                    out["C"].append((key, f"Section {ref}", "節が無い"))
+        for m in CONTENT.finditer(t):
+            noun, target = m.group(1), m.group(2)
+            words = noun.split()
+            head = words[0] if len(words) == 2 and words[1].endswith("ed") else words[-1]  # 「identifiers named in」の named は名詞でない
+            stem = re.sub(r"(?:ers|er|ions|ion|ings|ing|ed|s)$", "", head) if len(head) > 5 else head  # waiver → waiv (waives に当たる)
+            if head in ABSTRACT or len(stem) < 3:
+                continue
+            if target in cl and target != key and stem.lower() not in cl[target].lower():
+                out["D"].append((key, m.group(0), target))
+        for s in PRIORITY.findall(t):
+            tg = sorted({r for g in REF.findall(s) for r in _expand(g)})
+            scope = "全体" if re.search(r"\b(?:this Dedication|any other Section|anything in this|any provision)\b", s) and not tg else "条"
+            out["E"].append((key, scope, tg, " ".join(s.split())[:160]))
+    out["H"] = []
+    sentences = lambda s: re.findall(r"(?:[^.]|\.(?=\S))+\.(?=\s|$)", s)
+    for key, t in cl.items():
+        for s in sentences(t):
+            m = re.search(r"\bnothing in (?:it|Section (\d+(?:\.\d+)?))\b[^.]*\b(?:reduces|limits|restricts)\b[^.]*\bany other Section\b", s)
+            if not m:
+                continue
+            scope = m.group(1) or (re.search(r"\bSection (\d+)\b", s) or re.match(r"(\d+)", key)).group(1)
+            for k2, t2 in cl.items():
+                if k2 == key or not (k2 == scope or k2.startswith(scope + ".")):
+                    continue
+                for s2 in sentences(t2):
+                    if re.search(r"\b(?:nothing|no|not|neither|nor|only|excludes?|beyond)\b", s2):
+                        out["H"].append((key, scope, k2, " ".join(s2.split())[:170]))
+    out["G"] = []
+    for term, home in terms.items():
+        if " " in term or term.lower() in LOWER_OK:
+            continue
+        low = re.compile(r"(?<![\w-])" + re.escape(term.lower()) + r"s?\b")
+        for key, t in cl.items():
+            for m in low.finditer(re.sub(r'"[^"]*"', " ", t)):
+                out["G"].append((key, term, m.group(0)))
+    for name, rx in TOPICS.items():
+        hits = defaultdict(set)
+        for key, t in cl.items():
+            for m in re.finditer(rx, t):
+                hits[key].add(" ".join(m.group(0).split()).lower())
+        if hits:
+            forms = sorted({f for v in hits.values() for f in v})
+            out["F"].append((name, dict(sorted(hits.items(), key=lambda kv: [int(x) for x in kv[0].split(".")])), forms))
+    return out
+
+
+def render(path: Path, res: dict[str, list]) -> str:
+    lines = [f"# {path.name}: 内部の整合の候補（読む候補・欠陥の証拠ではない）"]
+    unused = [(t, h) for t, h, u in res["A"] if not u]
+    lines.append(f"\n## (A) 定義した語 {len(res['A'])}（定義の条の外で使わない語 {len(unused)}）")
+    for t, h, u in res["A"]:
+        lines.append(f"- \"{t}\"（§{h}）: {len(u)} 条" + ("  ← 使われない" if not u else ""))
+    lines.append(f"\n## (B) 定義していない大文字の語 {len(res['B'])}")
+    agg = defaultdict(list)
+    for k, w in res["B"]:
+        agg[w].append(k)
+    for w, ks in sorted(agg.items()):
+        lines.append(f"- {w}: §" + ", §".join(dict.fromkeys(ks)))
+    lines.append(f"\n## (C) 参照の宙づり {len(res['C'])}")
+    lines += [f"- §{k}: {r} —— {why}" for k, r, why in res["C"]]
+    lines.append(f"\n## (D) 名指した条にその名詞が無い {len(res['D'])}")
+    lines += [f"- §{k}: 「{s}」→ §{t}" for k, s, t in res["D"]]
+    glob = [e for e in res["E"] if e[1] == "全体"]
+    lines.append(f"\n## (E) 優先の文 {len(res['E'])}（全体に掛かる {len(glob)}）")
+    mutual = {(a, b) for a, _s, tg, _x in res["E"] for b in tg}
+    pairs = sorted({tuple(sorted((a, b))) for a, b in mutual if (b, a) in mutual and a != b})
+    for k, scope, tg, s in res["E"]:
+        lines.append(f"- §{k}（{scope}{'→ §' + ', §'.join(tg) if tg else ''}）: {s}")
+    lines.append(f"- 互いに相手の条を名指す優先の対: {pairs or 'なし'}")
+    lines.append(f"\n## (H) 保全の文（nothing in … reduces what any other Section gives）の範囲の中の制限の文 {len(res['H'])}")
+    lines += [f"- §{k}（範囲 Section {sc}）↔ §{k2}: {s}" for k, sc, k2, s in res["H"]]
+    gl = defaultdict(list)
+    for k, term, w in res["G"]:
+        gl[term].append(k)
+    lines.append(f"\n## (G) 定義した語の小文字の普通の用法 {len(res['G'])}（定義の語か普通の語か読みが割れる候補）")
+    lines += [f"- {term}（小文字）: §" + ", §".join(dict.fromkeys(ks)) + f"（{len(ks)} 回）" for term, ks in sorted(gl.items())]
+    lines.append(f"\n## (F) 事柄の語の束 {len(res['F'])}")
+    for name, hits, forms in res["F"]:
+        lines.append(f"- {name}（{len(hits)} 条・語形 {len(forms)}）: " + "; ".join(f"§{k} {sorted(v)}" for k, v in hits.items()))
+    return "\n".join(lines)
+
+
+def summary(res: dict[str, list]) -> str:
+    unused = sum(1 for _t, _h, u in res["A"] if not u)
+    glob = sum(1 for e in res["E"] if e[1] == "全体")
+    return (f"定義語 {len(res['A'])}（使われない {unused}）/ 未定義の大文字の語 {len({w for _k, w in res['B']})} / 参照の宙づり {len(res['C'])} / "
+            f"名指した条に名詞が無い {len(res['D'])} / 優先の文 {len(res['E'])}（全体に掛かる {glob}）/ 事柄の束 {len(res['F'])} / "
+            f"定義語の小文字の用法 {len(res['G'])} / 保全の範囲の中の制限の文 {len(res['H'])}")
+
+
+def selftest_errors() -> list[str]:
+    rule = "-" * 80
+    text = ("H\n" + rule + "\n1. DEFINITIONS\n\n"
+            '  1.1  "Work" means the material.\n\n'
+            '  1.2  "Unused Thing" means nothing.\n\n'
+            "2. GRANT\n\n"
+            "  2.1  Licence. The Dedicator grants You a licence to the Work, subject to Section 2.2.\n\n"
+            "  2.2  Covenant. The covenant in Section 2.1 applies under Section 9.9 and Section 2.1(c), and Section 7.\n"
+            "       Nothing in this Dedication reduces any Widget given by any other Section. The Work is irrevocably given,\n"
+            "       to the fullest extent the law permits, subject to Section 2.1. Any work of art is a work.\n\n"
+            "3. LIMITS\n\n  3.1  This Dedication gives nothing by implication.\n\n"
+            "  3.2  Section 3 adds no condition, and nothing in it reduces what any other Section gives.\n")
+    res = scan(text)
+    errs = []
+    if [(t, bool(u)) for t, _h, u in res["A"]] != [("Work", True), ("Unused Thing", False)]:
+        errs.append(f"(A) 定義語の使用: {res['A']}")
+    if ("2.2", "Widget") not in res["B"] or any(w == "Work" for _k, w in res["B"]):
+        errs.append(f"(B) 未定義の大文字の語: {res['B']}")
+    whys = sorted((r, why) for _k, r, why in res["C"])
+    if whys != [("Section 2.1(c)", "(c) がその条に無い"), ("Section 7", "節が無い"), ("Section 9.9", "条が無い")]:
+        errs.append(f"(C) 宙づり: {whys}")
+    if not any(t == "2.1" and "covenant" in s for _k, s, t in res["D"]):
+        errs.append(f"(D) 名指した条の名詞: {res['D']}")
+    if not any(scope == "全体" for _k, scope, _t, _s in res["E"]) or "互いに相手の条を名指す優先の対: [('2.1', '2.2')]" not in render(Path("x"), res):
+        errs.append(f"(E) 優先の文: {res['E']}")
+    if sorted({w for _k, term, w in res["G"] if term == "Work"}) != ["work"]:
+        errs.append(f"(G) 小文字の用法: {res['G']}")
+    if [(k, k2) for k, _sc, k2, _s in res["H"]] != [("3.2", "3.1")]:
+        errs.append(f"(H) 保全の範囲の中の制限の文: {res['H']}")
+    names = {n for n, _h, _f in res["F"]}
+    if not {"撤回不能", "法の許す限り"} <= names:
+        errs.append(f"(F) 事柄の束: {names}")
+    return errs
+
+
+def main(argv: list[str]) -> int:
+    if any(a in ("-h", "--help") for a in argv):
+        print(__doc__)
+        return 0
+    if "--self-test" in argv:
+        errs = selftest_errors()
+        for e in errs:
+            print(e, file=sys.stderr)
+        print(f"draft integrity self-test: {8 - len(errs)} passed / 8")
+        return 1 if errs else 0
+    args = [a for a in argv if not a.startswith("--")]
+    path = Path(args[0]) if args else working_draft()
+    res = scan(path.read_text(encoding="utf-8"))
+    print(f"{path.name}: {summary(res)}" if "--summary" in argv else render(path, res))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
