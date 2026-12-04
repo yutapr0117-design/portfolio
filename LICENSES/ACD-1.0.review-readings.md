@@ -912,7 +912,7 @@ Project Tick General Public License の `license-review` 側の会話（v1 の�
 | *"DiBona called for it to be explicit in licenses going forward, I agree."* | Bruce Perens 氏 2012-03-08 | 特許を明示すべきだという DiBona 氏の求め（`board-decisions.md` §6(3) の議事録）に、Perens 氏も同意している。§8 の明示と同じ向き |
 | *"Of course I know that OSI has accepted some absolutely horrid licenses. Some of which never had the benefit of the work of an attorney before they were approved. I've hardly been quiet in my opposition to that."* | Perens 氏 2012-03-09 | **不利な面（B1）。** 法律家の手を経ずに承認されたライセンスを「ひどい」と呼び、それに反対してきたと書く。§1.205 の 2026 年の文と同じ人の、14 年前の同じ向きの文である |
 
-**読み。** 2012 年の CC0 の議論で、後に委員になる Piana 氏は著作権だけのライセンスに反対し、Rosen 氏は放棄の効果を論じるのは無駄でライセンスが読まれると書いた。ACD は特許を許諾し（§8）、放棄と独立に許諾を立てる（§4.4）ので、2 人の文の両方に合う。CC0 を止めた 2 つの論点（特許の除外、放棄が効くかの不確かさ）に、ACD はそれぞれ別の条で答えている。
+**読み。** 2012 年の CC0 の議論で、後に委員になる Piana 氏は著作権だけのライセンスに反対し、Rosen 氏は放棄の効果を論じるのは無駄でライセンスが読まれると書いた。ACD は特許を許諾し（§8）、放棄と独立に許諾を立てる（§4.4）ので、2 人の文の両方に合う。この会話で論じられた特許の除外と放棄の効力は、ACD では別々の条に対応する。会話は撤回後に行われており、この記録を根拠に両者を撤回の理由とは認定できない。
 
 **逆側。** Rosen 氏の「放棄の効果を論じるのは時間の無駄」は、CC0 を承認すべきだという文脈で書かれた（*"Should we approve the widely-admired CC0 license despite its known disadvantages"*）。それでも CC0 は承認されなかった。審査者が放棄の効果を論じないことは、承認を保証しない。また、Piana 氏の「滑りやすい坂」は特許を含むことを求めるが、ACD の §8.4 のように作品の外（モデルと出力）まで特許を及ぼす形を支持する文ではない（B7・B10）。
 
