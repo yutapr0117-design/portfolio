@@ -19,6 +19,7 @@
 使い方:
   python3 .github/scripts/quote_clause_binding.py           # 審査者が最初に読む冊 (REVIEWERS・submission 系・FAQ・QUESTION-INDEX・SUBMISSION-MATERIALS・ADOPTING)
   python3 .github/scripts/quote_clause_binding.py --all     # 外向きの冊の全部 (470b の面)
+  python3 .github/scripts/quote_clause_binding.py --all --by-file   # 冊ごと (持ち主ごと) に並べる (振り分け用)
   python3 .github/scripts/quote_clause_binding.py --self-test
 **逆側**: 文の版の決め方が粗い (段落の前の文の版は引き継がない)。引用の語が条に在っても、主張の向きが合うかは見ない。
 """
@@ -43,6 +44,13 @@ _NEAR = re.compile(r"(?:ACD-)?(\d+\.\d+)(?:\s*(?:〜|~|–|-|to|through)\s*(?:AC
 #   括弧の中の §1.2 を 1.4 で読んで結び違いと出した —— 正しく結んでいた)
 _IN = re.compile(r"^\s*in\s+(?:ACD-)?(\d+\.\d+)\b")
 _GAP = re.compile(r"(\d+\.\d+)\s*(?:〜|~|–|to|through)\s*(\d+\.\d+)\s*(?:で|では|に)")
+# 仮定の版 (ドシエ (d)・2026-12-04 E77): 「once the Steward publishes ACD-1.5, whose §16.2 …」の版は名乗りに数えない。確定した版で
+#   その § を照らす別の旗 (「仮定の版の条番号」) にする
+_HYPO = re.compile(r"\b(?:once|when|if|after|until|before)\b[^.;:]{0,40}?\b(?:publish\w*|is published|is frozen|freez\w*|adopt\w*)\b[^.;:]{0,12}?\bACD-(\d+\.\d+)")
+# 引用の直後の「（1.3 の語）」「(the 1.3 wording)」は、その引用の版の名乗り (ドシエ (b))
+_POSTV = re.compile(r"\s*[(（]\s*(?:the\s+)?(?:ACD-)?(\d+\.\d+)\s*(?:の語|の文|の文言|wording|text|draft)")
+# 行の頭・節の頭の版の名乗り (ドシエ (a)): 「the 1.4 draft (commit …)」「§16.4 (1.0 to 1.3)」「ACD-1.4」
+_LINEV = re.compile(r"\bthe\s+(\d+\.\d+)\s+draft\b|\(\s*(\d+\.\d+)\s*(?:to|〜|–)\s*(\d+\.\d+)\s*\)|\bACD-(\d+\.\d+)\b(?![.\w-]*\.(?:txt|md))")
 _PAIR = re.compile(r"§\s?(\d+\.\d+)(?:\([a-z]\))?[^*§]{0,25}?\*\"([^\"]{15,})\"\*")
 
 
@@ -63,6 +71,24 @@ def version_clauses(licenses: Path) -> dict[str, dict[str, str]]:
     return out
 
 
+_DRAFT_AT = re.compile(r"\bthe\s+(\d+\.\d+)\s+draft\s*\(commit\s*`([0-9a-f]{7,40})`\)")
+_draft_cache: dict[tuple[str, str], dict[str, str] | None] = {}
+
+
+def draft_at(version: str, commit: str) -> dict[str, str] | None:
+    """「the 1.4 draft (commit `2b65877`)」の草案を git から読む (ドシエ (a)・against-2:74)。浅い clone で commit が無ければ None (照らさない)。"""
+    key = (version, commit)
+    if key not in _draft_cache:
+        import subprocess
+        from moved_clauses import clauses
+        r = subprocess.run(["git", "show", f"{commit}:LICENSES/ACD-{version}-DRAFT.txt"], cwd=ROOT, capture_output=True, text=True)
+        try:
+            _draft_cache[key] = {k: _norm(v) for k, v in clauses(r.stdout).items()} if r.returncode == 0 else None
+        except SystemExit:
+            _draft_cache[key] = None
+    return _draft_cache[key]
+
+
 def classify(text: str, name: str, vc: dict[str, dict[str, str]]) -> list[tuple[str, str, str, str, str]]:
     """[(仕分け, 冊:行, 版, §, 引用の頭)]。結んでいる組は「結んでいる」。"""
     decl = re.search(r"^clause-numbers:\s*(?:ACD-)?(\d+\.\d+)", text[:2000], re.M)
@@ -74,10 +100,17 @@ def classify(text: str, name: str, vc: dict[str, dict[str, str]]) -> list[tuple[
     for sent in re.split(r"(?<=。)|(?<=[.!?])\s+(?=[A-Z*(\[])|\n\s*\n|\s\|\s", text):
         start = text.find(sent, pos)
         pos = max(pos, start)
-        vs = set(re.findall(r"\bACD-(\d+\.\d+)\b(?![.\w-]*\.(?:txt|md))", sent))
+        hypo = set(_HYPO.findall(sent))
+        vs = set(re.findall(r"\bACD-(\d+\.\d+)\b(?![.\w-]*\.(?:txt|md))", sent)) - hypo
         v = next(iter(vs)) if len(vs) == 1 else (decl.group(1) if decl and not vs else None)
         if _SKIP.search(sent):
             continue
+        for hv in hypo:
+            hm = re.search(r"ACD-" + re.escape(hv) + r"\b[^.;]{0,30}?§\s?(\d+\.\d+)", sent)
+            if hm and hv in vc:
+                line = text.count("\n", 0, start + hm.start()) + 1
+                body = vc[hv].get(hm.group(1))
+                out.append(("仮定の版の条番号", f"{name}:{line}", hv, hm.group(1), (body or "（その版にこの条が無い）")[:70]))
         for m in _PAIR.finditer(sent):
             frags = [x.strip(" ,;.") for x in re.split(r"\s*(?:…|\.\.\.)\s*", _norm(m.group(2)).rstrip(".,;:")) if len(x.split()) >= 3]
             if not frags:
@@ -97,7 +130,16 @@ def classify(text: str, name: str, vc: dict[str, dict[str, str]]) -> list[tuple[
                     out.append(("結んでいる", f"{name}:{text.count(chr(10), 0, start + m.start()) + 1}", v_in if ok_in else before_v[-1],
                                 sec if ok_in else alt.group(1), m.group(2)[:70]))
                     continue
-            before = re.findall(r"\bACD-(\d+\.\d+)\b(?![.\w-]*\.(?:txt|md))", sent[:m.start()])
+            before = [b for b in re.findall(r"\bACD-(\d+\.\d+)\b(?![.\w-]*\.(?:txt|md))", sent[:m.start()]) if b not in hypo]
+            # 行の頭から文の頭までの名乗り (表の行は「 | 」で文に割れるので、前のセルの「the 1.4 draft (commit …)」を引き継ぐ)
+            line_start = text.rfind("\n", 0, start + m.start()) + 1
+            lv = [g for g in _LINEV.findall(text[line_start:start]) if not hypo & set(g)]
+            postv = _POSTV.match(sent[m.end():m.end() + 30])
+            if postv:
+                near = re.match(r"(\d+\.\d+)(?:-(\d+\.\d+))?", postv.group(1))
+            elif not before and not near and lv:
+                g = lv[-1]
+                near = re.match(r"(\d+\.\d+)(?:\s*-\s*(\d+\.\d+))?", g[0] or g[3] or f"{g[1]}-{g[2]}")
             v = before[-1] if before else (decl.group(1) if decl else v)
             if near:
                 key = lambda s: tuple(int(x) for x in s.split("."))
@@ -121,6 +163,16 @@ def classify(text: str, name: str, vc: dict[str, dict[str, str]]) -> list[tuple[
             others = [s for s in re.findall(r"§\s?(\d+\.\d+)", sent) if s != sec]
             if v and v in vc and any(all(f in (vc[v].get(s) or "") for f in frags) for s in others):
                 out.append(("結んでいる", f"{name}:{text.count(chr(10), 0, start + m.start()) + 1}", v, sec, m.group(2)[:70]))
+                continue
+            # 行の中で「the 1.4 draft (commit `…`)」と名乗った草案に在れば結んでいる (その時点の草案の語を引いた行)
+            da = [g for g in _DRAFT_AT.findall(text[line_start:start + m.start()])]
+            if da and (d := draft_at(*da[-1])) and all(f in (d.get(sec) or "") for f in frags):
+                out.append(("結んでいる", f"{name}:{text.count(chr(10), 0, start + m.start()) + 1}", f"{da[-1][0]} draft@{da[-1][1]}", sec, m.group(2)[:70]))
+                continue
+            # 組より前に版の名が無く、文の版が組の後ろ (「… (ACD-1.4 の文に当て直した)」の添え書き) だけなら、冊の名の版 (ACD-1.0.*.md → 1.0) でも照らす
+            fv = re.match(r"ACD-(\d+\.\d+)\.", name)
+            if not before and not near and fv and fv.group(1) in vc and fv.group(1) != v and all(f in (vc[fv.group(1)].get(sec) or "") for f in frags):
+                out.append(("結んでいる", f"{name}:{text.count(chr(10), 0, start + m.start()) + 1}", fv.group(1), sec, m.group(2)[:70]))
                 continue
             if not v or v not in vc or not any(sec in vc[o] for o in vc):
                 continue  # どの版にも無い番号はドシエの節 (§1.133 など)・条ではない
@@ -207,14 +259,29 @@ def selftest_errors() -> list[str]:
         errors.append("どの版にも無い番号 (ドシエの節) を条と読んだ")
     if [k for k, *_ in classify('ACD-1.4 §8.1 は *"\'Work\' as made available"* と書く。', "x.md", {"1.4": {"8.1": _norm('the "Work" as made available')}})] != ["結んでいる"]:
         errors.append("引用の中の引用符の違いで結びを外した")
+    # ドシエの型 (a)(b)(d)・冊の名の版 (2026-12-04)
+    if [k for k, *_ in classify('the 1.0 text | §8.5 は *"the old wording of eight point five"* と書く。ACD-1.4 は別。', "x.md", {**vc, "1.0": {**vc["1.0"]}})] != ["結んでいる"] \
+            and [k for k, *_ in classify('In ACD-1.0 | §8.5 は *"the old wording of eight point five"* と書く。', "x.md", vc)] != ["結んでいる"]:
+        errors.append("(a) 行の前のセルの版の名乗りを引き継がない")
+    if [k for k, *_ in classify('ACD-1.4 の §8.5 は *"the old wording of eight point five"*（1.0 の語）だった。', "x.md", vc)] != ["結んでいる"]:
+        errors.append("(b) 引用の直後の「（1.0 の語）」を名乗りに読まない")
+    if [k for k, *_ in classify('ACD-1.4 §8.1 は *"caused by **subject matter** contained in the Work"* と書く。', "x.md", vc)] != ["結んでいる"]:
+        errors.append("(c) 引用の中の ** を外さない")
+    hyp = classify('ACD-1.0 §8.5 は *"the old wording of eight point five"* で、once the Steward publishes ACD-1.4, whose §8.5 matches.', "x.md", vc)
+    if sorted(k for k, *_ in hyp) != ["仮定の版の条番号", "結んでいる"]:
+        errors.append(f"(d) 仮定の版を名乗りに数える / 旗を立てない: {hyp}")
+    if [k for k, *_ in classify('§8.5 says *"the old wording of eight point five"* (2026-11-24・ACD-1.4 の文に当て直した).', "ACD-1.0.against.md", vc)] != ["結んでいる"]:
+        errors.append("組の後ろの添え書きの版だけで照らし、冊の名の版 (ACD-1.0.*.md) で照らさない")
     return errors
 
 
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         errors = selftest_errors()
-        print(f"quote-clause binding self-test: {18 - len(errors)} passed / 18" + (f" — {errors}" if errors else ""))
+        print(f"quote-clause binding self-test: {23 - len(errors)} passed / 23" + (f" — {errors}" if errors else ""))
         return 1 if errors else 0
+    by_file = "--by-file" in argv  # 冊ごと (持ち主ごと) に並べる (統合の依頼・2026-12-04: 振り分けに使う)
+    argv = [a for a in argv if a != "--by-file"]
     if argv not in ([], ["--all"]):
         print(__doc__)
         return 2
@@ -227,9 +294,15 @@ def main(argv: list[str]) -> int:
     from collections import Counter
     c = Counter(k.split(" ")[0] for k, *_ in rows)
     print(f"# 引用と条の結び: {len(rows)} 組 —— " + " / ".join(f"{k} {n}" for k, n in c.most_common()))
-    for kind, where, v, sec, q in sorted(rows, key=lambda r: (r[0] == "結んでいる", r[0], r[1])):
-        if kind != "結んでいる":
-            print(f"  {kind} | {where} | ACD-{v} §{sec} | *\"{q}\"*")
+    order = (lambda r: (r[1].split(":")[0], r[0], r[1])) if by_file else (lambda r: (r[0] == "結んでいる", r[0], r[1]))
+    last = None
+    for kind, where, v, sec, q in sorted(rows, key=order):
+        if kind == "結んでいる":
+            continue
+        if by_file and where.split(":")[0] != last:
+            last = where.split(":")[0]
+            print(f"## {last}")
+        print(f"  {kind} | {where} | ACD-{v} §{sec} | *\"{q}\"*")
     return 0
 
 
