@@ -787,7 +787,7 @@ census の unquoted-decider（候補の外の会話の、ドシエが 1 文も�
 | 発言 | 誰が | §15.4 への当たり方 |
 | :-- | :-- | :-- |
 | *"Frankly, I see little merit in creating confusion by using two languages on equal footing."* と、GPL の族が英語だけを正本と決めたことに同意し、どちらが正本かがライセンスの中に書かれていなければ地域の裁判所に委ねられる、と書いた | Carlo Piana 氏 2019-12-03 | **有利な面。** 正本を 1 つに決める §15.4 の形を、決める側の人が求めた |
-| *"**One** version should be authoritative, IMHO. Which one, that's up to the author of the license to decide."* と、訳の不具合で 2 つの版が大きく違い、第三者がそれを組み合わせると、同じ名で法的な帰結の違うライセンスが並ぶ、という例 | Carlo Piana 氏 2019-12-06 | **有利な面。** どの言語を正本にするかは著者の選択とした —— ACD が英語を選ぶことは、この線で問われない |
+| *"**One** version should be authoritative, IMHO. Which one, that's up to the author of the license to decide."* と、訳の不具合で 2 つの版が大きく違い、第三者がそれを組み合わせると、同じ名で法的な帰結の違うライセンスが並ぶ、という例 | Carlo Piana 氏 2019-12-06 | **有利な面。** Piana 氏は自分の見解として、正本は一つとし、その言語の選択は起草者に委ねた。公表版 §15.4 は英語を正本とし、翻訳との抵触時に英語が優先すると定める。発言は個別の翻訳の正確さや ACD の審査結果を評価したものではない |
 | v1 の中国語版と英語版の食い違いが主な懸念だったので、v2 で「食い違いがあれば中国語版が優先する」という文を条に足した、Piana・Berkus・Phipps・Chestek の諸氏の示唆に感謝する | Zhou Minghui 氏（提出者）2019-12-30 | **先例。** 正本を 1 つにする文は、審査の指摘に応えて提出の版に足され、Mulan PSL は 2020 年に承認された（`board-decisions.md` の理由書の段）。§15.4 の形は、審査が求めて承認に至った形と同じ |
 
 **読み。** Mulan PSL v2 は中国語版と英語版に同じ法的効力を与え、食い違った場合に中国語版を優先する。ACD-1.4 §15.4 は英語を正本とし、訳を便宜のためのものとする。両条項は衝突時の優先言語を指定する点で共通するが、平時に訳文へ与える地位は異なる。
