@@ -1,0 +1,156 @@
+ACD-1.5 の門（LICENSES/ACD-1.5-GATE.md）の読み —— 2026-12-04（UTC）・1 回だけ・独立の読み手 2 体の生の報告
+
+渡したもの: prepare_gate_reading.py --out が書いた dir の 3 つだけ（previous.txt = ACD-1.4 の区切り線より下・sha256 ce76f3ab337c367741a6a1cea237657d371a3a193b43aa9fd2d34fdcfa8b962f / candidate.txt = ACD-1.5-DRAFT.txt の区切り線より下・sha256 5f6281fa9fb0e8605d72e3c0e7ab3090a19ec6ec92ae84a91f4c5c9c0fb86a77 / listed-changes.txt = CHANGES-ACD-1.5.txt の写し・sha256 e552827c8b5f697730c2c8d5bcd5adabe10587b0f7ab7e5799e75868bcc2db92）と、GATE-PROMPT の指示文（<DIR> だけ置き換えた）。main f3d92ea5b。素の --check は OK（印と一致）。
+起動: 2026-12-04 01:17 UTC ごろ・2 体を同時に・互いに見せない。統合（portfolio-29・ref 83ba62）が起動し、報告は読み手の会話の記録（SubagentHandback の入力）から抜き出して 1 文字も直さずに置いた。以下の区切りの行だけを統合が足した。
+
+======== 席 A —— agentType Explore・model opus（指示文 A）・407 秒 ========
+
+There are 2 HIGH differences, and 0 of them are NOT LISTED. The publisher's list gives the text of both changes but does not say that either one changes who gets or gives what.
+
+**1. A merged company's own patents are cut out. HIGH**
+- Previous 1.4, 2.8 and 8.1 say: "binds the Dedicator's successors, assigns…" and grant a licence under "every patent claim owned or controlled by the Dedicator, now or in future".
+- Candidate 1.3 says: "Succeeding the Dedicator, or being named in Section 7.2, makes no person a Dedicator as to anything that person holds otherwise than from the Dedicator."
+- Scenario: the publisher merges into BigCo. Under the previous text, a recipient can argue that BigCo is a bound successor and so is now "the Dedicator" for the words "now or in future". That would put BigCo's existing patents, and patents filed after the merger, under the licence. The candidate rules this out. Only patents that came from the publisher are covered, so the promise about future patents ends at the merger.
+- LISTED, item 3. The item states the rule correctly but does not call it narrower and does not mention patents filed after the merger.
+
+**2. A contributor's (or employer's) patent licence now covers the combination. HIGH**
+- Previous 2.6 and 8.1 say: "the person making it becomes a Dedicator as to that Contribution" and limit the licence to infringement "caused by subject matter contained in the Work as made available by the Dedicator".
+- Candidate 2.3(a) and 10.4 say: "including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in" and "each person on whose authority, the submitter's own included, it is submitted… becomes a Dedicator".
+- Scenario: an employee submits a 3-line patch with the employer's authority. The employer now licenses every patent claim it holds "now or at any later time" that the patch plus the whole project infringes. Nothing lets it end the licence if it is sued. Under the previous text only what the patch itself caused was covered.
+- LISTED, items 5 and 17. Both are accurate about the text, but neither says this makes contributors give more, and neither connects it to the employer being bound.
+
+**3. Implied grants are barred. MEDIUM**
+- The previous text has no equivalent. Its 11.4 ("It reaches nothing else") only limits which kinds of right are reached, and 15.1 requires the widest reading.
+- Candidate 6.1 says: "This Dedication gives nothing by implication beyond what its words give."
+- Scenario: a recipient sued over a patent that using the Work necessarily practises, but which falls outside "subject matter in the Work", loses the implied-licence defence.
+- 6.1 is also in tension with candidate 6.5: "except as Section 6.3 states, nothing in it reduces what any other Section gives."
+- LISTED, items 15 and 25(e). Item 15 is inaccurate: it presents 6.1 as a stand-in for 11.4, when 6.1 is a new general bar on implied grants. The tension with 6.5 is not listed.
+
+**4. The patent test for machine learning is narrower. MEDIUM**
+- Previous 8.4 says: "results, in whole or in part, from the content of the Work".
+- Candidate 2.3(b) says: "That the Work was processed, or was the starting point for what was made, does not by itself show that a feature was learned or extracted from it."
+- Scenario: someone whose training data included the Work, or who used it only to evaluate or steer a model, can no longer argue that partly causing the feature is enough.
+- LISTED, item 6. Accurate.
+
+**5. The Moral Rights covenant now covers only the Dedicator's own rights. MEDIUM**
+- Previous 12.2 says: "not to exercise, and not to authorise or assist any other person to exercise, Moral Rights in the Work" and "consents to any act… that would otherwise infringe those rights".
+- Candidate 2.5(c) and 2.6 say: "any of the Dedicator's Moral Rights in the Work" and "all the Dedicator's Moral Rights".
+- Scenario: in a country where authors cannot give up these rights, a company publisher may now help its employee-authors bring integrity claims against a derived work. The previous text barred that.
+- PARTLY LISTED, item 8. Item 8 is inaccurate here: it calls the change "Wider", but for Moral Rights it is narrower.
+
+**6. Submissions to a repository that uses other terms are excluded. MEDIUM**
+- Previous 1.9 excluded only "material sent for discussion only" and material a person "marks as not being a Contribution".
+- Candidate 1.11 adds: "or is submitted to a repository or forum that puts such submissions under other terms instead."
+- Scenario: contributors to a repository governed by a contributor licence agreement give recipients nothing under the Dedication, patents included. The only safeguard is the duty to mark such material in 10.4, and liability for breaking it is capped by 8.2.
+- LISTED, item 20. Accurate.
+
+**7. The covenant against other claims is narrower. MEDIUM**
+- Previous 5.1 says: "any claim or cause of action… that treats as wrongful… a use of the Work".
+- Candidate 2.5(d) adds: "by reason of its being such a use or of what the Work contains".
+- Scenario: the publisher brings an unfair-competition claim, a server-load claim, or a claim under an earlier confidentiality or field-of-use agreement against a recipient.
+- LISTED, item 9. Accurate.
+
+**8. Technical protection measures. LOW**
+- Previous 5.2(a) says: "restricts access to or use of the Work".
+- Candidate 5.2 says: "a copy of the Work that has been made available".
+- Scenario: an anti-circumvention claim over an encrypted copy that was never released.
+- LISTED, item 11. Accurate.
+
+**9. Terms asked of contributors. LOW**
+- Previous 5.2(b) bars any extra obligation imposed by contract or other side terms.
+- Candidate 5.4(d) excepts "a term about a Contribution… asked of the person submitting it".
+- Scenario: a contributor is sued on a warranty or indemnity in a contributor agreement.
+- LISTED, items 13 and 24. Accurate.
+
+**10. Passing on a notice. LOW**
+- Previous 1.4 says: "each person or entity applying this Dedication".
+- Candidate 10.2 says: "Neither passing on or recording another person's notice… applies it to anything unless done to apply it."
+- Scenario: a recipient can no longer argue that a redistributor holding relevant patents became a Dedicator.
+- LISTED, item 16 (which does not say which way the effect goes). The related item 31 is accurate.
+
+**11. An author who does not submit. LOW**
+- Previous 2.6 says: "the person making it".
+- Candidate 10.4 says: "Each person who made and submits".
+- Scenario: a contractor who wrote the code, which a client then submits, is not bound.
+- LISTED, item 17. The item does not state this effect.
+
+**12. Statements dropped. LOW**
+- These previous-text statements are gone:
+  - 5.2(c): the covenant not to "assert that any permission granted here is narrower than Section 15.1 requires".
+  - 8.3: no patent claim is reserved.
+  - 9.2: the Dedication "adds nothing" where no right subsists.
+  - 6.4: "no enforceable claim arises".
+- LISTED, items 12, 18 and 19. Accurate.
+
+**13. Changes that give recipients more. LOW**
+- Candidate wording that widens the grant:
+  - 1.5: "author or performer".
+  - 1.12: "utility model".
+  - 2.3: "on any theory".
+  - 1.8: "directly or indirectly".
+  - 2.4: "holds them directly from the Dedicator".
+  - 7.2(b): "exclusively licensed".
+  - 10.5(c): anyone may distribute a new version the Steward publishes.
+- LISTED, items 2, 3, 4, 5, 7, 23, 28 and 30. Accurate.
+
+**14. Less protection for the publisher. LOW**
+- Previous 13.1 disclaims "ACCURACY, OR ABSENCE OF ERRORS OR DEFECTS", and 13.2 includes "DOES NOT INFRINGE THE RIGHTS OF ANY OTHER PERSON". The candidate's shorter lists leave these out.
+- Previous 3.2 surrenders payment rights "arising from any use of the Work". Candidate 2.1 says "under the Covered Rights".
+- LISTED, items 21 and 26. Accurate.
+
+**Where the listed items are inaccurate about the candidate**
+- **Item 8:** the "Wider" label is wrong for Moral Rights. The candidate narrows that covenant to the Dedicator's own rights.
+- **Item 15:** it describes 6.1 as replacing 11.4, which understates it. 6.1 is a new bar on implied grants, including implied patent licences.
+- **Items 3 and 5:** the text they give is correct, but they leave out what changes. Item 3 does not mention patents filed after a merger. Item 5 does not say contributors and employers now license more.
+
+I did not find item 25(c) myself. It reports a contradiction inside the candidate: 10.4 makes a person who submits someone else's ACD material a Dedicator, while 10.2 says passing on a notice applies nothing.
+
+======== 席 B —— agentType Explore・model fable（指示文 B）・241 秒 ========
+
+HIGH: 1. HIGH and NOT LISTED: 0.
+
+Ratings were fixed before I opened listed-changes.txt. P = previous (1.4), C = candidate (1.5). Only the three named files were read.
+
+**Differences, ranked**
+
+1. **Contributor patent grant widened to the combination.** P 8.1 "subject matter contained in the Work as made available by the Dedicator" → C 2.3(a) "including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in". A buyer of one patent from a contributor who sent a ten-line patch finds it licensed for the patch plus the whole project; whether that means the project at submission or as it evolves is open, and C 9.1 favours the wider reading. **HIGH.** LISTED (5), accurate, but no "wider" label and silent on the timing point.
+
+2. **More people become Dedicators of a Contribution.** P 2.6 "the person making it becomes a Dedicator" → C 10.4 "Each person who made and submits... and each person on whose authority, the submitter's own included". An employee's pull request makes both employee and employer Dedicators, and a submitter of someone else's code one too; each licenses its own patents. MEDIUM. LISTED (17, 25(c)); 17 says "or" where C says "and".
+
+3. **General claims covenant narrowed.** P 5.1 "any claim... that treats as wrongful... a use of the Work" → C 2.5(d) adds "by reason of its being such a use or of what the Work contains". The publisher of a security tool can sue a user who attacks it with the tool; a diarist can sue over harassing use. Worse for users. MEDIUM. LISTED (9), accurate and candid.
+
+4. **Result patent test.** P 8.4 "results, in whole or in part, from the content of the Work" → C 2.3(b) "learned from its content... That the Work was processed, or was the starting point... does not by itself show". A trainer whose model shows a patented feature must prove learning or extraction. MEDIUM. LISTED (6), accurate.
+
+5. **Exclusive licensees bound.** P 2.8 "is transferred" → C 7.2(b) "later transferred or exclusively licensed". An exclusive licensee of a patent or of film rights is bound by the covenants, including 5.1. MEDIUM. PARTLY LISTED (23, 25(b)): 23 ends "Read as the same in effect", which is wrong for exclusive licensees.
+
+6. **Successor's own portfolio excluded.** C 1.3 "makes no person a Dedicator as to anything that person holds otherwise than from the Dedicator" (no P equivalent; P 8.1 "owned or controlled by the Dedicator, now or in future" plus P 2.8). A user loses the argument that an acquirer's own patents are licensed after a merger. MEDIUM. LISTED (3), accurate, direction unstated.
+
+7. **Covenant against arguing a narrow reading removed.** P 5.2(c) "assert that any permission granted here is narrower than Section 15.1 requires" has no C equivalent. A successor can plead narrow readings without breaching a covenant that carried uncapped liability (P 14.2). MEDIUM. LISTED (12); the liability consequence is not mentioned.
+
+8. **No-implication clause.** P 11.4 "It reaches nothing else" → C 6.1 "gives nothing by implication beyond what its words give". A patent owner pleads no implied licence or estoppel beyond 2.3; this sits uneasily with C 9.1 and 6.5. MEDIUM. LISTED (15, 25(e)).
+
+9. **Personality covenant expressly covers Results, including indirect ones.** P 5.2(d) "any use of the Work" → C 2.5(d) "a use of the Work or of any Result", with C 1.8 "directly or indirectly". Someone who released a voice recording cannot assert personality rights against synthetic speech from a model distilled from one trained on it, unless it is false endorsement (6.3). MEDIUM. PARTLY LISTED (4, 9, 10): no item states this consequence for an individual.
+
+10. **Name exception narrowed.** P 5.1 excepts "rights in a name (Section 11.1)" → C 5.4(a) "other than under a right of privacy, publicity, or personality". A diarist cannot rely on a personality-based name right against commercial use of the diary under their name. MEDIUM. LISTED (13), accurate; the cost to the individual is not flagged.
+
+11. **Technological measures limited to released copies.** P 5.2 "any technological measure that restricts access to or use of the Work" → C 5.2 "a copy of the Work that has been made available". A user can no longer rely on it to break into the publisher's private encrypted copy. LOW. LISTED (11), accurate.
+
+12. **Performers' moral rights and post-death holders.** P 1.2 "rights of an author" → C 1.5 "author or performer"; P 12.4 → C 7.2(c) "however that entitlement arose". Relatives with their own statutory standing over a voice recording are purportedly bound. LOW. LISTED (2, 23, 24).
+
+13. **Liability and beneficiaries.** P 14.2 "limited to the greatest extent that law permits" is dropped; C 8.2 adds "OR OF ANY RESULT"; C 2.4 and 7.4 let anyone receiving a Result "from anyone" rely on the covenants. LOW. LISTED (21, 7, 28), accurate.
+
+14. **Express words dropped.** P 7.2 "repeatedly and systematically, without limit" (now only "extract, re-utilise" in C 2.2) and P 2.2 "Nothing... permits the Dedicator to withdraw it". A database-right successor argues that systematic extraction of insubstantial parts is not expressly covered. LOW. NOT LISTED.
+
+**Listed items inaccurate about the candidate**
+
+- Item 23: "Read as the same in effect" is wrong as to exclusive licensees, and item 25(b) itself treats their binding as new.
+- Item 17: "or on whose authority" understates C 10.4, which is cumulative ("and each person") and includes the submitter.
+- Item 25(a): cites Section 5.6 for "measures"; the word is in 5.5(b).
+- The clause counts (80 and 52) check out; the word counts were not verified.
+
+**Strongest new argument per seat**
+
+1. **Later owner or licensee:** under C 2.3(b), that the Work was in the training set "does not by itself show" a feature was learned from it, so the trainer must prove causation. The owner can now argue this freely, because P 5.2(c) is gone, and can add that C 6.1 excludes any implied licence.
+2. **Downstream user or trainer:** a contributor's or employer's patents are licensed for the patch in combination with the whole project (C 2.3(a), 10.4), and the covenant can be enforced against an exclusive licensee (C 7.2(b), 7.4).
+3. **Publisher:** C 2.5(d) bars only claims resting on the use as such or on the Work's contents. A company can sue over an attack made with its security tool, and an individual over a harmful manner of use.
+4. **Licence reviewer:** C purports to bind people who never applied it — an employer by "authority", a submitter of others' material, exclusive licensees, and post-death moral-rights holders "however that entitlement arose". C 6.1 itself concedes that third-party rights are affected "except as Section 7.2 states".
