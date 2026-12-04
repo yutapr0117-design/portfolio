@@ -1,0 +1,82 @@
+Source: OSI license-review public archive, 2024-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-04)
+Source-copy-mtimes-UTC: license-review-2024-September.txt=2026-10-24T12:25:42Z
+Messages: 1 selected from 23 subject-filter matches.
+Subject-filter: literal "Adapting the license-review process to AI"
+Selected-subjects: ["Adapting the license-review process to AI"]
+Senders: Pamela Chestek
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From pamela.chestek at opensource.org  Tue Sep 10 12:58:41 2024
+From: pamela.chestek at opensource.org (Pamela Chestek)
+Date: Tue, 10 Sep 2024 08:58:41 -0400
+Subject: [License-review] Adapting the license-review process to AI
+In-Reply-To: <abc9fc1b-5078-413e-98eb-d5976685692c@rolandturner.com>
+References: <CAH=j4iTnb2ZvZX5zc644HofPok1xFMyzrcdT-A6TyGgmaKzMVQ@mail.gmail.com>
+ <9b32b1a0-981f-46ab-8d10-e91b7711c236@berkus.org>
+ <354f0254-dc5f-421a-8247-da63a7ba78c5@rolandturner.com>
+ <20240910094636.amcft2tb7ghxwwyh@upsilon.cc>
+ <abc9fc1b-5078-413e-98eb-d5976685692c@rolandturner.com>
+Message-ID: <41d2bdae-064d-4437-ba6d-6cba02155066@opensource.org>
+
+
+
+On 9/10/2024 6:49 AM, Roland Turner via License-review wrote:
+> On 10/9/24 17:46, Stefano Zacchiroli wrote:
+>
+>> There's another related practical question: what would be the published
+>> *output* of OSAID-related reviews?
+>>
+>> For traditional license review, the output is
+>> https://opensource.org/licenses  , i.e., a (tagged) list of licenses,
+>> each pointing to the full license text. For OSAID, I'm hence assuming
+>> (but would like to have confirmation) that it will be a list of "terms
+>> of use".
+>>
+>> One practical problem is that terms of use are less often properly
+>> versioned than licenses, so we will probably need to both self-host
+>> (which we already do) and possibly self-version (which would be new).
+>> Or maybe insist that submitters properly version terms of use as a
+>> pre-condition for evaluation.
+>
+> This seems like a minor issue. There might literally be terms of use 
+> (as in a data use agreement), but as multiple areas of law are 
+> involved, multiple types of terms in multiple types of instruments may 
+> arise. OSAID therefore just refers to "an AI system made available 
+> under terms and in a way that grant the freedoms to". So perhaps 
+> "terms of availability" but really just "terms". Perhaps hosted at 
+> https://opensource.org/aiterms .
+>
+> Anything that OSI approves will presumably be posted on the OSI 
+> website. The likely standard is the one already used for this list 
+> <https://opensource.org/licenses/review-process>:
+>
+>> Provide a *unique name* for the license, preferably including the 
+>> version number.
+>
+> I suspect that in pretty short order, someone who gets a version of AI 
+> system terms with a unique name approved by OSI, and then publishes 
+> modified terms under the same name and claiming OSI approval will 
+> receive a polite letter from OSI.
+>
+The OSI will be reviewing and documenting its approval of legal terms 
+that are meant for use with AI systems. I wouldn't get hung up on what 
+they're called; "terms of use" is one thing they're called but at the 
+end of the day they are all legal agreements imposed on the use of the 
+component - or maybe not, if the mechanism for making them binding has 
+failed.
+
+One of the standards for the current license approval process is that 
+the document must be reusable by others. I expect that will be required 
+here, so that some standardization of nomenclature evolves.
+
+Pam
+
+Pamela S. Chestek
+Chair, Licensing Committee
+Open Source Initiative
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20240910/4937d864/attachment-0001.htm>
+

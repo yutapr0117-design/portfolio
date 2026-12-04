@@ -314,6 +314,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-12 | `license-discuss` | **観測（Atkinson 氏の 1 通・前文は役に立つが、調子は中立でも足りる）** | `2020-12-license-discuss-invariant-manifestos-atkinson-preamble-observed.txt` |
 | 2020-12 | `license-discuss` | **観測（Chestek 氏の 1 通・法的な文書に拘束しない部分は無い、前文は意図の解釈に使われる）** | `2020-12-license-discuss-invariant-manifestos-chestek-no-non-binding-observed.txt` |
 | 2024-09-01 | `license-review`（観測）| **Stefano Maffulli 氏（事務局長）の問い → 観測保存** | *"non-software artifacts like datasets, documentation, and model parameters (aka weights)"*（`board-decisions.md` §2g）|
+| 2024-09 | `license-review` | **観測（license-review 2024-09 の AI の審査の会話から 1 通・Chestek 氏 2024-09-10・terms of use は使用に課す法的な合意）** | `2024-09-license-review-ai-process-chestek-terms-of-use-legal-agreements-observed.txt` |
 | 2024-09 | `license-review` | **観測（同じ会話から 1 通・Berkus 氏 2024-09-09・著作権以外の条の評価）** | `2024-09-license-review-ai-process-berkus-non-copyright-education-observed.txt` |
 | 2024-09 | `license-review` | **観測（同じ会話から 1 通・Sado 氏 2024-09-09・学習データとパブリシティの権利）** | `2024-09-license-review-ai-process-sado-training-data-publicity-observed.txt` |
 | 2024-09 | `license-review` | **観測（license-review 2024-09 の AI の審査の会話から 1 通・Sado 氏 2024-09-08・データのライセンスと人格の権利）** | `2024-09-license-review-ai-process-sado-publicity-data-licenses-observed.txt` |
