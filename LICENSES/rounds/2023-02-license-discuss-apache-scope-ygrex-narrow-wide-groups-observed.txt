@@ -1,0 +1,48 @@
+Source: OSI license-discuss public archive, 2023-February.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-04)
+Source-copy-mtimes-UTC: license-discuss-2023-February.txt=2026-10-24T12:26:24Z
+Messages: 1 selected from 2 subject-filter matches.
+Subject-filter: literal "The ambiguous scope of the Apache License 2.0"
+Selected-subjects: ["The ambiguous scope of the Apache License 2.0 patent grant"]
+Senders: ygrex908
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From ygrex908 at proton.me  Thu Feb  9 21:10:36 2023
+From: ygrex908 at proton.me (ygrex908)
+Date: Thu, 09 Feb 2023 21:10:36 +0000
+Subject: [License-discuss] The ambiguous scope of the Apache License 2.0
+ patent grant
+Message-ID: <AXyczMJGR02cFifE2IAtM2WGQgtDckl0P8_nv9bs7hq4QcKhn-m6xRzDR-u36U7IJvoeQ-_SkvMYj4EsYJ8ZUMpK8eE-j-jakcJncQXmsec=@proton.me>
+
+I think it's fair to say that patent grants in open-source licenses can
+be roughly divided into two groups:
+
+- narrowly-scoped (i.e. applies just to the contributed code, examples:
+  EPL, BSD+Patent)
+
+- widely-scoped (applies to the whole program as it existed at the time
+  of the contibution, examples: GPLv3, UPL)
+
+In which group does the Apache License 2.0 fall? To me, it seems that
+the wording of its patent grant is ambiguous:
+
+"where such license applies only to those patent claims licensable by
+such Contributor that are necessarily infringed by their Contribution(s)
+alone or by combination of their Contribution(s) with the Work to which
+such Contribution(s) was submitted"
+
+"Combination" could mean either "the act of combining" (that would put
+it in the "narrow" group) or "something formed by combining" (that would
+imply the "wide" scope).
+
+The FAQ[1] doesn't help because it uses the same wording.
+
+Curiously, it seems that the licenses created after APLv2 was published
+tend to use much more explicit wording. Could it mean that their authors
+have also noticed that issue?
+
+[1] - https://www.apache.org/foundation/license-faq.html
+
+
+
