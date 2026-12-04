@@ -18,7 +18,7 @@
 # ⚠ WHAT THIS FILE DOES NOT ACHIEVE — stated here so it is not mistaken for conformance
 #   REUSE also requires each licence file to be named `LICENSES/<SPDX identifier>.txt`. ACD-1.5
 #   (applied here since 2026-11-23; this note was first written for ACD-1.0) is not on the SPDX
-#   License List, so the conforming identifier is `LicenseRef-ACD-1.5` (ACD-1.5 §16.1 names it)
+#   License List, so the conforming identifier is `LicenseRef-ACD-1.5` (ACD-1.5 §10.1 names it)
 #   and the conforming filename would be `LICENSES/LicenseRef-ACD-1.5.txt`. **This repository has
 #   promised not to move the frozen texts, `LICENSES/ACD-1.0.txt` through `LICENSES/ACD-1.5.txt`** (they
 #   are the URLs the submission packet gives a reviewer, and Check 453 pins them). That naming bind is recorded as `against.md` #108 and
@@ -32,8 +32,8 @@
 #
 # ⚠ ON THE COPYRIGHT LINE
 #   REUSE requires a copyright statement. The line below records provenance, not a warranty
-#   that rights subsist or a determination that every right has ceased to exist. ACD-1.5 §3
-#   surrenders Covered Rights to the extent the law permits; §4.4 gives a licence independently
+#   that rights subsist or a determination that every right has ceased to exist. ACD-1.5 §2.1
+#   surrenders Covered Rights to the extent the law permits; §2.2 gives a licence independently
 #   of whether that surrender is effective. Read `LICENSE` and its referenced text for permission.
 
 # ⚠ THE APPLIED VERSION
@@ -50,7 +50,7 @@ SPDX-PackageDownloadLocation = "https://github.com/yutapr0117-design/portfolio"
 [[annotations]]
 path = "**"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 Yuta Yokoi (横井雄太) — authorship recorded as a historical fact; all Covered Rights are surrendered by ACD-1.5 Section 3"
+SPDX-FileCopyrightText = "2026 Yuta Yokoi (横井雄太) — authorship recorded as a historical fact; all Covered Rights are surrendered by ACD-1.5 Section 2.1"
 SPDX-License-Identifier = "LicenseRef-ACD-1.5"
 
 # The received texts in LICENSES/rounds/ are other people's words, preserved unmodified.
