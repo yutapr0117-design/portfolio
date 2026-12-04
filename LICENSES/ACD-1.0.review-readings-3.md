@@ -196,7 +196,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | :-- | :-- | :-- |
 | 承認済みの BSD 型のライセンスが増えていることは *"ludicrous"* で、*"OSI should simply refuse to do it anymore!"*（原文の引用符は写しで文字化けしているので、その部分は逐語で引かない） | Lawrence Rosen 氏 2020-08-18（OSI の役職に無い時期。Nelson 氏の付け替えの提案に反対する通の中で *"Although I do agree that ..."* と付け加えた一文） | **不利な面（B10）。** 条件の少ない許可型のライセンスが似たまま増えることに、OSI はもう承認を出すべきでない、とした。ACD は条件の無い許可型の文書で、0BSD・MIT-0・Unlicense と同じ棚に置かれうる |
 | *"For such a short license, BSD has an awful lot of variations."* | Josh Berkus 氏 2020-08-21（*"Gotta be the bikeshed problem."* と続く軽い一言） | Berkus 氏は BSD の短さに比べて変種が多いと述べた。この発言は変種の数についての所感であり、Rosen 氏の承認停止案への賛否は示していない |
-| 似た BSD 型の 2 つのうち片方へ寄せる再許諾の試みを提案し、法に反すると認めたうえで *"The question is what harm is created and what benefit is created, not whether a law exists or not."* と書いた | Russell Nelson 氏 2020-08-17・19 | 経過（B10）。Nelson 氏が示したのは、二つのライセンスの片方へ寄せる提案である。権利者の同意や再許諾の実施、ライセンス数の減少を確認した記録ではない |
+| 似た BSD 型の 2 つのうち片方へ寄せる再許諾の試みを提案し、法に反すると認めたうえで *"The question is what harm is created and what benefit is created, not whether a law exists or not."* と書いた | Russell Nelson 氏 2020-08-17・19 | 経過（B10）。Nelson 氏（元の理事）が示したのは、二つのライセンスの片方へ寄せる提案である。権利者の同意や再許諾の実施、ライセンス数の減少を確認した記録ではない |
 
 **読み。** 2020 年に、元の事務局長が付け加えの一文で、似た許可型のライセンスを承認し続けることに反対した。B10 の不利な面（「既存で足りるのに増やすな」）の、許可型に絞った形である。
 
@@ -215,7 +215,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | *"what developers want, and what they (incorrectly) think they have under other licenses, is code that is patent-free. Sorry, it doesn't work like that; any software, under any license, can come under a claim of patent infringement by a patent holder"* | Brian Behlendorf 氏 1999-04-19（APSL 1.1 の意見募集の会話） | **有利な面（§8.5）。** ライセンスは第三者の特許から受け手を守れない、とした。ACD の §8.5 は、§8 の許諾を Dedicator が所有または支配する請求項に限る。ACD-1.4 §8.5 では、該当時点で他者への義務に違反せず、かつ他者への支払いを生じずに許諾できることが「支配」の条件である。第三者の請求項を侵害しないとの表明・保証はしていない |
 | *"I think this is unfortunate, as in a digital environment, your good name is your only asset, and protecting it shouldn't be hard. I don't see asking someone to choose a different name for a derivative work as not qualifying as "free" as the FSF defines it."* | Brian Behlendorf 氏 2001-03-20（"Apache vs. BSD licenses"） | **有利な面（§16.4・B6）。** 派生物に別の名を選ばせることは自由と両立する、とした。公表版 ACD-1.4 §16.4 の対象は改変したライセンス文書の頒布である。元と完全に同じ名だけでなく、所定の名称や識別子を含む場合を扱い、Steward の新版と翻訳には別の定めがある。Work の製品名には及ばない（§10.5） |
 
-**読み。** 切られていた部分に、ACD の結論を変えるものは無かった。第三者の特許についての発言は §8.5 と比較できる。名前についての発言は製品を対象とし、ライセンス文書を対象とする §16.4 との比較は類推にとどまる。
+**読み。** 切られていた部分に、ACD の結論を変えるものは無かった。第三者の特許についての発言は §8.5 と比較できる。名前についての発言は製品を対象とし、ライセンス文書を対象とする §16.4 との比較は類推にとどまる。どちらも当時の理事（Behlendorf 氏）の言葉である点は変わらない。
 
 **逆側。** Behlendorf 氏 2001 は Apache の名前（製品名に「Apache」を使わせない条件）について書いており、ACD の §16.4 はライセンスの本文の名前についての条で、対象が違う。名前を守ることへの共感としてだけ読む。切られていた 12 通のうち、ライセンスの本文の転送の 5 通は意見を含まないので読み直していない。他の帯の抜き出しの上限は、それぞれの読み手が確かめる（2026-11-16 に全員へ知らせた）。
 
