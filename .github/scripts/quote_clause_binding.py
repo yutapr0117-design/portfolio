@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""quote_clause_binding.py — 外向きの冊が「§N.M は *"…"* と言う」と引くとき、引用がその名指した条に在るかを照らす (2026-12-04・機械層の献策・統合が採った)。
+
+**なぜ在るか**: 審査者が入口と提出の材料で最初に確かめるのは「この条はこう書いてある」の主張で、1 件でも外れると材料全体の信用が落ちる。
+いまの網は、引用がどの版のどこかに在るか (470b・468a) と、条が在るか (508) までで、引用がその名指した条に在るかを見る網が無かった。
+試作で、ACD-1.0.submission.md が ACD-1.4 §8.5 として引く文が 1.4 の §8.1 に在る (結び違い) のを見つけた。
+
+**照らす形**: 冊を文に割り、文の版を決める —— 文に版の名 (ACD-x.y) がちょうど 1 つならその版、無ければ冊の冒頭の clause-numbers: の宣言。
+決まらない文は見ない。文の中の「§N.M (項の印は可) の後 25 字以内の *"…"* (15 字以上)」を組とし、引用を「…」で割った 3 語以上の断片が
+全部その版の条 N.M に在るかを見る。発言者・草案・試作・旧版の文脈 (氏・wrote・草案・T\\d+・旧・前の版 …) の文は見ない。
+
+**仕分け** (人が読む順):
+  結び違い      —— 同じ版の別の条に在る (名指しの条を直す)
+  版違い        —— 別の版の同じ番号の条に在る (版の名か番号を直す)
+  別の版の別の条 —— 別の版の別の条に在る
+  他の文書      —— 文が他のライセンスや法令を名指す (GPL・MPL・Apache・CERN・CC0・BSD・UPL・Blue Oak・著作権法 …) —— 道具の外のことが多い
+  どこにも無い  —— どの版の本文にも無い (言い換えを逐語の形で書いたか、他の文書の引用)
+
+使い方:
+  python3 .github/scripts/quote_clause_binding.py           # 審査者が最初に読む冊 (REVIEWERS・submission 系・FAQ・QUESTION-INDEX・SUBMISSION-MATERIALS・ADOPTING)
+  python3 .github/scripts/quote_clause_binding.py --all     # 外向きの冊の全部 (470b の面)
+  python3 .github/scripts/quote_clause_binding.py --self-test
+**逆側**: 文の版の決め方が粗い (段落の前の文の版は引き継がない)。引用の語が条に在っても、主張の向きが合うかは見ない。
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parents[2]
+
+FIRST_READ = ("REVIEWERS*.md", "ACD-1.0.submission*.md", "FAQ*.md", "QUESTION-INDEX.md", "SUBMISSION-MATERIALS*.md", "ADOPTING.md")
+_SKIP = re.compile(r"氏|wrote|said|proposed|\bdraft\b|草案|\bT\d+\b|試作|旧|前の版|earlier|as adopted")
+_OTHER = re.compile(r"\b(?:GPL|LGPL|AGPL|MPL|Apache|CERN|CC0|CC BY|BSD|UPL|Blue Oak|OSL|AFL|EPL|EUPL|MIT|Unlicense|WTFPL|BOLA|OpenMDW|"
+                    r"Llama|U\.S\.C|UrhG|CDPA|Ley|著作権法|法\s*\d+\s*条)\b")
+_PAIR = re.compile(r"§\s?(\d+\.\d+)(?:\([a-z]\))?[^*§]{0,25}?\*\"([^\"]{15,})\"\*")
+
+
+def _norm(s: str) -> str:
+    # 引用の中の引用符は外して比べる (引用の外側が二重引用符なので、本文の "Work" を 'Work' と書く慣わし)
+    s = s.lower().replace("**", "")
+    s = re.sub(r"[\u2018\u2019\u201c\u201d'\"]", "", s)
+    return " ".join(s.split())
+
+
+def version_clauses(licenses: Path) -> dict[str, dict[str, str]]:
+    from moved_clauses import clauses
+    out = {}
+    for p in sorted(licenses.glob("ACD-1.*.txt")):
+        m = re.fullmatch(r"ACD-(\d+\.\d+)\.txt", p.name)
+        if m:
+            out[m.group(1)] = {k: _norm(v) for k, v in clauses(p.read_text(encoding="utf-8")).items()}
+    return out
+
+
+def classify(text: str, name: str, vc: dict[str, dict[str, str]]) -> list[tuple[str, str, str, str, str]]:
+    """[(仕分け, 冊:行, 版, §, 引用の頭)]。結んでいる組は「結んでいる」。"""
+    decl = re.search(r"^clause-numbers:\s*(?:ACD-)?(\d+\.\d+)", text[:2000], re.M)
+    out = []
+    pos = 0
+    for sent in re.split(r"(?<=。)|(?<=[.!?])\s+(?=[A-Z*(\[])|\n\s*\n|\s\|\s", text):
+        start = text.find(sent, pos)
+        pos = max(pos, start)
+        vs = set(re.findall(r"\bACD-(\d+\.\d+)\b(?![.\w-]*\.(?:txt|md))", sent))
+        v = next(iter(vs)) if len(vs) == 1 else (decl.group(1) if decl and not vs else None)
+        if not v or v not in vc or _SKIP.search(sent):
+            continue
+        for m in _PAIR.finditer(sent):
+            frags = [x.strip(" ,;.") for x in re.split(r"\s*(?:…|\.\.\.)\s*", _norm(m.group(2)).rstrip(".,;:")) if len(x.split()) >= 3]
+            if not frags:
+                continue
+            sec = m.group(1)
+            if not any(sec in vc[o] for o in vc):
+                continue  # どの版にも無い番号はドシエの節 (§1.133 など)・条ではない
+            has = lambda body: body is not None and all(f in body for f in frags)
+            line = text.count("\n", 0, start + m.start()) + 1
+            where = f"{name}:{line}"
+            if has(vc[v].get(sec)):
+                kind = "結んでいる"
+            elif any(has(b) for k, b in vc[v].items() if k != sec):
+                kind = "結び違い (" + ",".join(k for k, b in vc[v].items() if k != sec and has(b))[:30] + ")"
+            elif any(has(vc[o].get(sec)) for o in vc if o != v):
+                kind = "版違い (" + ",".join(o for o in vc if o != v and has(vc[o].get(sec))) + ")"
+            elif any(has(b) for o in vc if o != v for b in vc[o].values()):
+                kind = "別の版の別の条"
+            elif _OTHER.search(sent):
+                kind = "他の文書"
+            else:
+                kind = "どこにも無い"
+            out.append((kind, where, v, sec, m.group(2)[:70]))
+    return out
+
+
+def run(globs, root: Path = ROOT) -> list[tuple[str, str, str, str, str]]:
+    lic = root / "LICENSES"
+    vc = version_clauses(lic)
+    files = sorted({p for g in globs for p in lic.glob(g)})
+    return [row for f in files for row in classify(f.read_text(encoding="utf-8"), f.name, vc)]
+
+
+def selftest_errors() -> list[str]:
+    rule = "\n" + "-" * 80 + "\n"
+    vc = {"1.4": {"8.1": _norm("caused by subject matter contained in the Work as made available by the Dedicator."),
+                  "8.5": _norm("Something else entirely in this clause."),
+                  "12.1": _norm("The waiver of moral rights."),
+                  "12.2": _norm("whether or not Section 12.1 has effect there")},
+          "1.0": {"8.5": _norm("the old wording of eight point five lives here")}}
+    cases = [
+        ("結んでいる", 'ACD-1.4 §8.1 は *"subject matter contained in the Work"* と書く。', "結んでいる"),
+        ("結び違い", 'ACD-1.4 §8.5 は *"subject matter contained in the Work"* と書く。', "結び違い"),
+        ("版違い", 'ACD-1.4 §8.5 は *"the old wording of eight point five"* と書く。', "版違い"),
+        ("他の文書", 'ACD-1.4 と比べ、GPL §3 ではなく §8.1 は *"conveying a covered work under this"* と書く。', "他の文書"),
+        ("発言者の文は見ない", 'Fontana 氏は ACD-1.4 §8.5 を *"subject matter contained in the Work"* と読んだ。', None),
+        ("版の決まらない文は見ない", '§8.5 は *"subject matter contained in the Work"* と書く。', None),
+    ]
+    errors = []
+    for name, text, want in cases:
+        got = classify(text, "x.md", vc)
+        kinds = [k.split(" ")[0] for k, *_ in got]
+        if (want is None and kinds) or (want is not None and kinds != [want]):
+            errors.append(f"{name}: 期待 {want} / 実際 {kinds}")
+    declared = "---\nclause-numbers: ACD-1.4\n---\n" + '§12.1 は *"whether or not Section 12.1 has effect there"* と書く。'
+    if [k.split(" ")[0] for k, *_ in classify(declared, "x.md", vc)] != ["結び違い"]:
+        errors.append("冊の宣言で版を決める")
+    if classify('ACD-1.4 §1.133 は *"subject matter contained in the Work"* と書く。', "x.md", vc):
+        errors.append("どの版にも無い番号 (ドシエの節) を条と読んだ")
+    if [k for k, *_ in classify('ACD-1.4 §8.1 は *"\'Work\' as made available"* と書く。', "x.md", {"1.4": {"8.1": _norm('the "Work" as made available')}})] != ["結んでいる"]:
+        errors.append("引用の中の引用符の違いで結びを外した")
+    return errors
+
+
+def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        errors = selftest_errors()
+        print(f"quote-clause binding self-test: {9 - len(errors)} passed / 9" + (f" — {errors}" if errors else ""))
+        return 1 if errors else 0
+    if argv not in ([], ["--all"]):
+        print(__doc__)
+        return 2
+    if argv == ["--all"]:
+        from checks_license_quotation import _OUTWARD470B
+        globs = _OUTWARD470B
+    else:
+        globs = FIRST_READ
+    rows = run(globs)
+    from collections import Counter
+    c = Counter(k.split(" ")[0] for k, *_ in rows)
+    print(f"# 引用と条の結び: {len(rows)} 組 —— " + " / ".join(f"{k} {n}" for k, n in c.most_common()))
+    for kind, where, v, sec, q in sorted(rows, key=lambda r: (r[0] == "結んでいる", r[0], r[1])):
+        if kind != "結んでいる":
+            print(f"  {kind} | {where} | ACD-{v} §{sec} | *\"{q}\"*")
+    return 0
+
+
+if __name__ == "__main__":
+    if any(a in ("-h", "--help") for a in sys.argv[1:]):
+        print(__doc__)
+        sys.exit(0)
+    sys.exit(main(sys.argv[1:]))
