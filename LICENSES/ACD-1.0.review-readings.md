@@ -648,11 +648,11 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録) / 
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"Since software-as-a-service software is not distributed, OSD #9 doesn't apply. Sorry. The document was written for another time and I could not predict today's conditions."* | Bruce Perens 氏（OSD の起草者）2018-10-23 | **有利な面（B10・B15）。** OSD は、配布の外の使い方（当時はネットワーク越しのサービス）を予見していなかったと、起草者自身が書いた。機械学習の学習と出力も、OSD が名指さない使い方である。ACD の §6 と §8.4 は、OSD が明示しないこの領域を本文で扱う |
+| *"Since software-as-a-service software is not distributed, OSD #9 doesn't apply. Sorry. The document was written for another time and I could not predict today's conditions."* | Bruce Perens 氏（OSD の起草者）2018-10-23 | **有利な面（B10・B15）。** Perens 氏は、ソフトウェアが配布されないという SaaS の前提で、他のソフトウェアとの同梱を扱う OSD 9 が適用されないと述べた。学習データや出力が実際に配布される場合まで判断した発言ではない。機械学習の学習と出力も、OSD が名指さない使い方である。ACD の §6 と §8.4 は、OSD が明示しないこの領域を本文で扱う |
 | *"OSI-approved licenses can clean up what's not explicit in the OSD and they can clarify the law-of-the-case."* | Lawrence Rosen 氏 2018-10-23 | **有利な面。** 承認済みのライセンスが、OSD の明示しないことを本文で整えた先例として、OSL 3.0 の *"communicate"* と *"External Deployment"* を挙げている。ACD が学習・TDM・出力を明示することは、同じ型の整え方として読める |
 | *"It's fundamental to Open Source that everyone can run the program for any purpose. And as we have discussed in the past, they shouldn't even have to read the license to do that."* | Perens 氏 2018-10-24 | **有利な面。** ACD は受け入れの行為を求めず（§2.3）、受領者に条件を課さない（§10.1）ので、読まずに使っても何も破らない。長さ（B3）の費用は、使う人ではなく読む人（審査者、法務）に掛かる |
 
-**読み。** 2018 年の 2 人の文は、OSD が新しい使い方を予見していないことと、承認済みのライセンスがその隙を本文で埋めてよいことを述べる。ACD の独自の価値（`review-readings.md` §1.195 の Randal 氏の「法の変化に応じる」）は、この線の上に置ける。
+**読み。** 2018 年の 2 人の文は、配布されない SaaS への OSD 9 の適用と、OSL がネットワーク越しの利用を明記した例をそれぞれ扱う。ACD の計算利用との比較には、どの行為を誰に許諾するかという追加の説明が要る。ACD の独自の価値（`review-readings.md` §1.195 の Randal 氏の「法の変化に応じる」）は、この線の上に置ける。
 
 **逆側。** Perens 氏の同じ会話の文脈は SSPL を退ける側で、OSD の隙を新しい条件で埋めることには反対している（*"we have sufficient reason to reject the SSPL not counting OSD #9"*）。ACD は条件を足すのではなく許諾を明示するので向きは逆だが、「OSD の隙を本文で埋める」ことが審査者に歓迎されるのは、許す側に埋める場合に限られると読むべきである。Rosen 氏の挙げた例も、許諾の語の明示である。
 
