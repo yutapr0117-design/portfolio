@@ -161,19 +161,25 @@ def content(blocks, root: Path, corpus_cache: dict, path: str = "") -> list[str]
         corpus_cache["heads"] = _clause_heads(root)
     head = (root / path).read_text(encoding="utf-8", errors="replace")[:2000] if path and (root / path).is_file() else ""
     declared = re.search(r"^clause-numbers:\s*(?:ACD-)?(\d+\.\d+)", head, re.M)
-    flags += bare_sections(blocks, corpus_cache["heads"], declared.group(1) if declared else None)
+    flags += bare_sections(blocks, corpus_cache["heads"], declared.group(1) if declared else None, path)
     return flags
 
 
 def _clause_heads(root: Path) -> dict[str, dict[str, str]]:
-    """{版: {条: 頭の 6 語}}。版は 1.0・提出対象 (SUBMISSION-TARGET)・適用 (LICENSE の SPDX) の凍結版だけ。"""
+    """{版: {条: 頭の 6 語}}。版は 1.0・提出対象 (SUBMISSION-TARGET)・適用 (LICENSE の SPDX) の凍結版だけ。
+    役は "_roles" の鍵に {"target": 版, "applied": 版} で添える。"""
     lic = root / "LICENSES"
     vers = {"1.0"}
+    roles = {}
     sub = lic / "ACD-1.0.submission.md"
     if sub.exists():
-        vers |= set(re.findall(r"<!--\s*SUBMISSION-TARGET:\s*ACD-(\d+\.\d+)\s*-->", sub.read_text(encoding="utf-8")))
+        found = re.findall(r"<!--\s*SUBMISSION-TARGET:\s*ACD-(\d+\.\d+)\s*-->", sub.read_text(encoding="utf-8"))
+        vers |= set(found)
+        roles["target"] = found[0] if found else None
     if (root / "LICENSE").exists():
-        vers |= set(re.findall(r"^SPDX-License-Identifier:\s+(?:LicenseRef-)?ACD-(\d+\.\d+)", (root / "LICENSE").read_text(encoding="utf-8"), re.M))
+        found = re.findall(r"^SPDX-License-Identifier:\s+(?:LicenseRef-)?ACD-(\d+\.\d+)", (root / "LICENSE").read_text(encoding="utf-8"), re.M)
+        vers |= set(found)
+        roles["applied"] = found[0] if found else None
     out = {}
     for v in sorted(vers):
         f = lic / f"ACD-{v}.txt"
@@ -183,19 +189,29 @@ def _clause_heads(root: Path) -> dict[str, dict[str, str]]:
         heads = {m.group(1): " ".join(m.group(2).split()[:6]) for m in re.finditer(r"^\s{2,}(\d+\.\d+)\s+(.+)$", body, re.M)}
         heads |= {m.group(1): " ".join(m.group(2).split()[:6]) for m in re.finditer(r"^(\d+)\. ([A-Z].+)$", body, re.M)}
         out[v] = heads
+    out["_roles"] = roles
     return out
 
 
 _NAMED = re.compile(r"\bACD-(\d+\.\d+)|\b(1\.\d+) ?(?:草案|draft)|(?<![\d.§])(1\.\d+)\s*(?:では|の|は)?\s*(?=§)")
 
 
-def bare_sections(blocks, heads: dict[str, dict[str, str]], declared: str | None = None) -> list[str]:
+# 適用の版について書く冊 (SEC~ にしない): 入口・LICENSES の索引・採用の手順 (2026-12-04・採掘の案)
+APPLIED_BOOKS = ("LICENSES/REVIEWERS.md", "LICENSES/README.md", "LICENSES/ADOPTING.md", "README.md")
+
+
+def bare_sections(blocks, heads: dict[str, dict[str, str]], declared: str | None = None, path: str = "") -> list[str]:
     """SEC? (2026-12-04・採掘の #7370 / #7371): 足した文の版を名乗らない § が、版によって別の条を指すもの。
 
     行 (段落) の中で前の文が版を名乗れば、後の文はその版を引き継ぐ (「ACD-1.5 §2.6 は …。他方、… §7.1 の …」)。「1.4 では §3」
     「（1.4 §4）」の日本語の名乗りも名乗りと読む。対の - 行に同じ文が在れば足した文と数えない (ドシエの 6 本の測り・旗 44 の 3 つの型)。
-    冊の冒頭が clause-numbers: で番号の版を宣言していれば (Check 470d の面)、冊の全部がその版を名乗ると読む。"""
+    冊の冒頭が clause-numbers: で番号の版を宣言していれば (Check 470d の面)、冊の全部がその版を名乗ると読む。
+    1.0 と提出対象が同じ条を指し、適用の版だけが違う § は SEC~ (弱い旗・数えない) —— 1.0 / 1.4 の時代の冊では誤りでない (採掘の
+    #7416〜#7425 の 10 本で SEC? 9 個がどれもこの型で、誤りは 0)。ただし適用の版について書く冊 (APPLIED_BOOKS) と、文が適用を述べる
+    (適用・apply) ときは SEC? のまま。"""
     flags = []
+    roles = heads.get("_roles", {})
+    heads = {v: h for v, h in heads.items() if v != "_roles"}
     if len(heads) < 2 or declared:
         return flags
     minus = {x.strip() for ms, _, _ in blocks for m in ms for x in _split(m)}
@@ -214,7 +230,10 @@ def bare_sections(blocks, heads: dict[str, dict[str, str]], declared: str | None
                 for n in dict.fromkeys(re.findall(r"§\s?(\d+(?:\.\d+)?)", s)):
                     seen = {v: h.get(n, "(無い)") for v, h in heads.items()}
                     if len(set(seen.values())) > 1:
-                        flags.append(f"SEC? §{n} (版を名乗らない): " + " / ".join(f"{v} \"{w}\"" for v, w in seen.items()))
+                        tv, av = roles.get("target"), roles.get("applied")
+                        only_applied = (tv in seen and av in seen and "1.0" in seen and seen["1.0"] == seen[tv] != seen[av])
+                        weak = only_applied and path not in APPLIED_BOOKS and not re.search(r"適用|\bappl(?:y|ies|ied)\b", s)
+                        flags.append(f"{'SEC~' if weak else 'SEC?'} §{n} (版を名乗らない): " + " / ".join(f"{v} \"{w}\"" for v, w in seen.items()))
     return flags
 
 
@@ -226,7 +245,7 @@ def screen(diff: str, root: Path, label: str) -> tuple[list[str], int]:
     out, cache, nflags = [f"===== {label}"], {}, 0
     for path, blocks in hunks(diff):
         lw, cf = linkwrap(path, blocks, root), content(blocks, root, cache, path)
-        nflags += len(cf) + sum(1 for x in lw if "NOT-AT-LINE" in x or "QUOTED>" in x or "MISSING" in x)
+        nflags += sum(1 for x in cf if not x.startswith("SEC~")) + sum(1 for x in lw if "NOT-AT-LINE" in x or "QUOTED>" in x or "MISSING" in x)
         if lw or cf:
             out.append(f"  --- {path}")
             out += lw + [f"    {x}" for x in cf]
@@ -240,8 +259,10 @@ def self_test() -> int:
         root = Path(td)
         (root / "LICENSES" / "rounds").mkdir(parents=True)
         rule = "\n" + "-" * 80 + "\n"
-        (root / "LICENSES" / "ACD-1.0.txt").write_text("h" + rule + "  2.2  This Dedication is irrevocable.\n  4.3  No condition.\n", encoding="utf-8")
-        (root / "LICENSES" / "ACD-1.5.txt").write_text("h" + rule + "  2.2  Licence. The Dedicator grants.\n  4.3  No condition.\n", encoding="utf-8")
+        (root / "LICENSES" / "ACD-1.0.txt").write_text("h" + rule + "  2.2  This Dedication is irrevocable.\n  4.3  No condition.\n  5.3  Old wording.\n", encoding="utf-8")
+        (root / "LICENSES" / "ACD-1.5.txt").write_text("h" + rule + "  2.2  Licence. The Dedicator grants.\n  4.3  No condition.\n  5.3  Covenant on consideration.\n", encoding="utf-8")
+        (root / "LICENSES" / "ACD-1.4.txt").write_text("h" + rule + "  2.2  This Dedication is made irrevocably.\n  4.3  No condition.\n  5.3  Old wording.\n", encoding="utf-8")
+        (root / "LICENSES" / "ACD-1.0.submission.md").write_text("<!-- SUBMISSION-TARGET: ACD-1.4 -->\n", encoding="utf-8")
         (root / "LICENSE").write_text("SPDX-License-Identifier: LicenseRef-ACD-1.5\n", encoding="utf-8")
         (root / "LICENSES" / "decl.md").write_text("---\nclause-numbers: ACD-1.4\n---\n", encoding="utf-8")
         (root / "LICENSES" / "rounds" / "r.txt").write_text(
@@ -269,6 +290,8 @@ def self_test() -> int:
             ("日本語の名乗り（1.4 では §）", diff("前の文。", "前の文。1.0 では §2.2 が効く。"), [], ["SEC?"]),
             ("変えていない文は旗にしない", diff("§2.2 の撤回不能が効く。前の文。", "§2.2 の撤回不能が効く。次の文。"), [], ["SEC?"]),
             ("冊が clause-numbers を宣言する", diff("前の文。", "前の文。§2.2 の撤回不能が効く。").replace("x.md", "decl.md"), [], ["SEC?"]),
+            ("1.0 = 提出対象 ≠ 適用 は弱い旗", diff("前の文。", "前の文。§5.3 の約束が効く。"), ["SEC~ §5.3"], ["SEC? §5.3"]),
+            ("適用を述べる文は弱めない", diff("前の文。", "前の文。適用している版では §5.3 が効く。"), ["SEC? §5.3"], []),
         ]
         for name, d, want, not_want in cases:
             count += 1

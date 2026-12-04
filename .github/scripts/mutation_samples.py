@@ -606,6 +606,14 @@ _MUTATIONS_TAIL.append({
     "replace": "    if any(not re.match(r\"Check \\S+?:\", error) for error in errors):\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: screen_pr_diff の SEC~ で、適用を述べる文を弱めない限定を外す —— 「適用している版では §5.3 が効く」のような、適用の版で"
+            "読むべき文まで弱い旗になり数えられない (2026-12-04・採掘の案の逆側)",
+    "file": ROOT / ".github" / "scripts" / "screen_pr_diff.py",
+    "find": "and not re.search(r\"適用|\\bappl(?:y|ies|ied)\\b\", s)",
+    "replace": "and True",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
