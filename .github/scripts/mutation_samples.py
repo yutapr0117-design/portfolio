@@ -451,10 +451,12 @@ _MUTATIONS_TAIL.append({
 })
 _MUTATIONS_TAIL.append({
     "name": "Check 471m: 索引の付表の名指し（議題 56 から）を、議題 56 の行も見出しも無い 3 冊目へずらす —— 合議の記録の冊を分けた後に"
-            "名指しが古いまま残る形 (2026-12-03 に GATE.md・写し 4 つ・OSI-APPROVAL-PLAN で実測)。的は版の名を持たない冊 (確定の後も在る)",
+            "名指しが古いまま残る形 (2026-12-03 に GATE.md・写し 4 つ・OSI-APPROVAL-PLAN で実測)。的は版の名を持たない冊 (確定の後も在る)。"
+            "2026-12-04: 1.5 の確定で議題 31〜60 の行が CHANGELIST-3 へ移り、ずらす先の -3 が議題 56 を持つ冊になって SURVIVED —— "
+            "ずらす先を議題の行の無い凍結した 1.4 の CHANGELIST へ",
     "file": ROOT / "LICENSES" / "README.md",
     "find": "（1.5・議題 56 から） | [`ACD-1.5-CHANGELIST-2.md`]",
-    "replace": "（1.5・議題 56 から） | [`ACD-1.5-CHANGELIST-3.md`]",
+    "replace": "（1.5・議題 56 から） | [`ACD-1.4-CHANGELIST.md`]",
     "advisory": True,
     "check": CHECK,
 })
