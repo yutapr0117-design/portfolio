@@ -20,7 +20,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 ほかの 3 通: Berkus 氏 2023-08-17（Open Constitution License）は、本文の「technology-neutral」の節と、別の条の技術の特定が食い違うことを指摘した —— 本文の自己矛盾の指摘で、ACD-1.4 は自分を technology-neutral と述べる文を持たない。Rosen 氏 2007-01・2018-12 の 2 通は AI 向けの提出ではない。
 
-**読み。** OSD 10 の行の答え（主題は技術的だが、効果は技術を述語にしない許諾）は、AI 向けの提出に OSD 10 を当てた唯一の記録の線と一致する。ただしその記録は決める側の文ではなく、決める側（委員・理事）が AI 向けの提出に OSD 10 を当てた記録は、この語の当て方では Berkus 氏 2023 の本文の自己矛盾の指摘だけで、ACD の答えを支えも崩しもしない —— OSD 10 の行の支えとしては弱い。
+**読み。** OSD 10 の行の答え（主題は技術的だが、効果は技術を述語にしない許諾）は、この検索で見つかった Sado 氏の指摘と比較できる。氏が問うたのは学習を契機に義務が発生する条項で、技術を名指す許諾についての結論は示していない。ただしその記録は決める側の文ではなく、決める側（委員・理事）が AI 向けの提出に OSD 10 を当てた記録は、この語の当て方では Berkus 氏 2023 の本文の自己矛盾の指摘だけで、ACD の答えを支えも崩しもしない —— OSD 10 の行の支えとしては弱い。
 
 **逆側。** Sado 氏は AIAL の条件について書いたのであって、許しの側が技術を名指すことを OSD 10 に照らして良いとは書いていない。OSD 10 の本文は *"No provision of the license may be predicated on any individual technology or style of interface"* で、条件に限らず「provision」と書く —— §6 が「provision」で、学習という技術を名指すと読む審査者は、条件でなくても OSD 10 を持ち出しうる（`submission-osd.md` の行が立てた反論そのもの）。決める側ではない参加者の 1 通の読みで、委員会の基準ではない。
 
