@@ -261,12 +261,23 @@ _COMPARE = re.compile(r"\b(?:the same|same|such|similar(?:ly)?|likewise|equally|
 # may は許可を与える声だけを数える。比較の句 ("as a notice may identify …"・T69) と、関係節・名詞節の中の may
 #   ("what may be done with any copy"・T65 / "in which they hold or may hold rights"・§16.3) は何も許していないので数えない
 #   (2026-11-15・3 つとも誤検知だった。1.3 → 1.4 草案の全差分で 3 → 0 件、T57 の "is permitted" は引き続き数える)
-_PERMIT = re.compile(r"\b(?:is|are) (?:permitted|allowed|entitled|authori[sz]ed)\b|(?<!\bwhat )(?<!\bwhich )(?<!\bor )\bmay\b", re.I)
+# 「is or becomes entitled」のように is と動詞の間に or becomes が入る形も数える (2026-12-04・T185 (a′) の測定で、(a) の "is entitled"
+#   は ⚠ で出たのに (a′) の "is or becomes entitled" は 0 —— (a′) が許可の声を持たないのではなく取りこぼしだった)
+_PERMIT = re.compile(r"\b(?:is|are)(?: or (?:becomes?|will be|may become))? (?:permitted|allowed|entitled|authori[sz]ed)\b"
+                     r"|(?<!\bwhat )(?<!\bwhich )(?<!\bor )\bmay\b", re.I)
 _AS_MAY = re.compile(r"\bas (?:an? |the )?\w+(?: \w+)? may\b", re.I)
 
 
 def permit_count(s: str) -> int:
-    """許可の声の数。比較の句 "as <名詞句> may …" を先に外してから数える。"""
+    """許可の声の数。比較の句 "as <名詞句> may …" を先に外してから数える。
+
+    >>> permit_count("exclusively licensed if the licensee is entitled to enforce it")
+    1
+    >>> permit_count("exclusively licensed if the licensee is or becomes entitled to enforce it")
+    1
+    >>> permit_count("in which they hold or may hold rights")
+    0
+    """
     return len(_PERMIT.findall(_AS_MAY.sub(" ", s)))
 
 

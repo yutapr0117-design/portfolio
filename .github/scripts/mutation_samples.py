@@ -616,6 +616,14 @@ _MUTATIONS_TAIL.append({
     "replace": "    if True:\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: measure_clause_overlap の許可の声から「is or becomes entitled」の形を外す —— 試作の測定で、is と動詞の間に "
+            "or becomes が入ると許可の声が増えた条を 0 と言う (2026-12-04・T185 (a′) で実測)",
+    "file": ROOT / ".github" / "scripts" / "measure_clause_overlap.py",
+    "find": "(?:is|are)(?: or (?:becomes?|will be|may become))? (?:permitted",
+    "replace": "(?:is|are) (?:permitted",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
