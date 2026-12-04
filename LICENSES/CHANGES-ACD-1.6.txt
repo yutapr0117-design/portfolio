@@ -27,7 +27,19 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
       is or becomes entitled to enforce the right or claim, or to recover for
       its infringement, against others (trial T185; errata E103). (+18 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 3534 words, 52 clauses.
+    * Section 2.5(c): the covenant as to Moral Rights reaches any Moral Rights
+      in the Work, not only the Dedicator's own (trial T177; errata E100). (-3
+      words.)
+
+    * Section 5.4(b): an obligation not to make a false representation that
+      Section 6.3 describes is outside the covenants in Sections 2.5(d) and 5.1
+      (trial T186; errata E87). (+13 words.)
+
+    * Section 6.4: the permission that the law requires for another person's
+      personal data, likeness, voice, or performance is not the Dedicator's to
+      give in the Dedicator's capacity as a Dedicator (trial T173). (+7 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 3551 words, 52 clauses.
 
   ACD-1.5 restated the whole text: what ACD-1.4 says in several places is said
   once, the preamble and the sentences that explain other sentences are left
@@ -116,12 +128,13 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        the Dedicator's own assertion. The covenants speak of exercising a right
        as well as of asserting it (Section 2.5); ACD-1.4 does so only as to
        Moral Rights. Wider for recipients as to other claims: the Dedicator
-       gives up more. Narrower for recipients as to Moral Rights: ACD-1.4's
-       Section 12.2 covenants not to authorise or assist any other person to
-       exercise "Moral Rights in the Work", words that reach a company helping
-       its employee-authors bring an integrity claim; Section 2.5(c) reaches
-       only "the Dedicator's Moral Rights in the Work". (Restated here: the list
-       read at the gate called the whole item wider; errata E100.)
+       gives up more. Narrower for recipients as to Moral Rights (item 1.6-3
+       restores the reach of ACD-1.4): ACD-1.4's Section 12.2 covenants not to
+       authorise or assist any other person to exercise "Moral Rights in the
+       Work", words that reach a company helping its employee-authors bring an
+       integrity claim; Section 2.5(c) reaches only "the Dedicator's Moral
+       Rights in the Work". (Restated here: the list read at the gate called the
+       whole item wider; errata E100.)
 
    1.5-9. The covenant as to other claims is about a claim that treats a use as
        wrongful by reason of its being a use of the Work or of a Result, or of
@@ -380,10 +393,47 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        nor recover for its infringement against others cannot sue a recipient
        under it.
 
-  Still open in this draft: E6, E10, E87, E91, E94, and E96 (the reasons are in
+   1.6-3. The covenant not to assert or exercise Moral Rights against You, and
+       not to authorise or assist another person to do so, reaches any Moral
+       Rights in the Work (Section 2.5(c)); the waiver and the consent in
+       Section 2.6 remain the Dedicator's own. As to whose Moral Rights the
+       covenant reaches, the same in effect as ACD-1.4's Section 12.2; wider for
+       recipients than ACD-1.5, whose Section 2.5(c) reached only the
+       Dedicator's Moral Rights (item 1.5-8). Heavier for a company that applies
+       the Dedication: it may not help its employee-authors bring an integrity
+       claim against a recipient. As in ACD-1.4, a person whom Section 7.2(c)
+       binds may be read to be bound as to Moral Rights that person holds
+       otherwise than from the Dedicator.
+
+   1.6-4. Where the Work contains another person's personal data, likeness,
+       voice, or performance, the permission that law requires is not the
+       Dedicator's to give in the Dedicator's capacity as a Dedicator (Section
+       6.4). ACD-1.4's Section 11.4 and ACD-1.5 said only that it is not the
+       Dedicator's to give, which could be read to deny a permission that the
+       same person gives in another capacity, as a parent or an agent. The same
+       in effect for recipients as to what this Dedication gives: a notice of it
+       is still no permission under those laws.
+
+   1.6-5. An obligation not to make a false representation that Section 6.3
+       describes -- that the Dedicator authored, endorsed, approved, sponsored,
+       or is associated with a work -- is outside the covenants in Sections
+       2.5(d) and 5.1 (Section 5.4(b)). Heavier for recipients: a Dedicator may
+       impose that obligation, for example in its terms of use. The claim that
+       the law gives for such a false representation already remained with the
+       Dedicator under ACD-1.4 and ACD-1.5; what narrows is the Dedicator's
+       covenant, not what recipients may do with the Work. Under ACD-1.5, whose
+       Section 5.4(a) does not except a name right under a right of privacy,
+       publicity, or personality, an individual who copied such a line into a
+       project's terms broke Section 5.1; ACD-1.4's Section 5.2(b) excepted
+       rights in a name. An obligation not to make other false statements, about
+       the Work's performance for example, remains within Section 5.1, although
+       the claim the law gives for them remains with the Dedicator.
+
+  Still open in this draft: E6, E10, E91, E94, and E96 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md; trial T174 in LICENSES/ACD-1.6-CLARITY-
   TRIAL.md takes up E96). Still open as to the list of changes read at the gate:
-  E98, E100, E101, E102, E104, and E105 -- restated in items 1.5-3, 1.5-8,
-  1.5-15, 1.5-17, 1.5-25(a), and 1.5-32 of this list.
+  E98, E101, E102, E104, and E105 -- restated in items 1.5-3, 1.5-15, 1.5-17,
+  1.5-25(a), and 1.5-32 of this list.
 
-  Closed in this draft: E99 (item 1.6-1) and E103 (item 1.6-2).
+  Closed in this draft: E87 (item 1.6-5), E99 (item 1.6-1), E100 (item 1.6-3),
+  and E103 (item 1.6-2).

@@ -21,18 +21,22 @@ ACD-1.5 は 2026-12-04 に確定・凍結した。草案 `ACD-1.6-DRAFT.txt` は
 | :-- | :-- | :-- | :-- | :-- |
 | §2.3 末（T175） | 2.3 の (b) の後の独立の段落として *"The material that a Contribution was submitted for inclusion in is taken as it stood when the Contribution was first included in it or, if the Contribution was never included in it, when the Contribution was submitted."* を足す（時点は BSD+Patent と同じ取り込みの時・最長の文〔2.3 の (a)(b)〕は伸ばさない） | errata E99（門の 2 席の HIGH）—— 組み合わせの相手の素材が提出の時か後に育った形かを本文で決める。試作の冊 §2・反例（ドシエ）・前例 §1.524・測り（機械層）・議題 74 で (i″) を採った（統合の条件: 省略を書き切る・本文の条件: 最後の *it* を名詞に・ドシエの条件: *first included* —— revert と入れ直しで割れない） | +37 | 草案へ入れた（2026-12-04・議題 74） |
 | §7.2(b)（T185） | *"is later transferred or exclusively licensed;"* を *"is later transferred, or exclusively licensed if the licensee is or becomes entitled to enforce it, or to recover for its infringement, against others;"* へ | errata E103（門の席 B）—— 縛る後の排他的ライセンシーを、他者に行使できるか侵害の賠償を求められる者に限る。試作の冊 §3・反例（ドシエ）・前例 §1.526（英国 CDPA s.101・日本 112 条 1 項は採掘）・測り・議題 74 で (a′) を採った（統合の条件: 一覧の項に 1.4 と 1.5 の両側の向き） | +18 | 草案へ入れた（2026-12-04・議題 74） |
+| §2.5(c)（T177） | *"any of the Dedicator's Moral Rights in the Work"* を *"any Moral Rights in the Work"* へ | errata E100（門の席 A）—— 人格権の約束（授権・助力しない肢を含む）を 1.4 §12.2 の範囲へ戻す。放棄と同意（2.6）は Dedicator 自身の権利のまま。試作の冊 §4・反例（ドシエ）・測り（機械層: 2.5 の中なので 7.4 と 8.2 に既に入る）・議題 79 の A | −3 | 草案へ入れた（2026-12-04・議題 79） |
+| §5.4(b)（T186） | *"a claim for a false statement or representation (Section 6.3);"* を *"a claim for a false statement or representation (Section 6.3), or an obligation not to make a false representation that Section 6.3 describes;"* へ | errata E87 —— 1.5 の 5.4(a) で個人の名に基づく「推薦を装うな」の 1 行が 5.1 を破る道が広がった（ドシエ）ので、6.3 の型の虚偽の表示をしない消極の義務だけを 2.5(d)・5.1 の外へ。*false* を残し真実の帰属を述べる義務は 5.1 の内（機械層の測り）。試作の冊 §8・前例（採掘 §1.529 ほか）・議題 79 の C | +13 | 草案へ入れた（2026-12-04・議題 79） |
+| §6.4 第 2 文（T173） | *"is not the Dedicator's to give."* を *"is not the Dedicator's to give in the Dedicator's capacity as a Dedicator."* へ | 1.4 §11.4 から在る句が、同じ人が別の立場（親権・代理）で与える同意まで否定すると読めた（別の AI の PR 4517 の指摘）。E43 の理由（他人のもの）を残し、4.1 の *capacity as a Dedicator* と同じ形で立場を限る。試作の冊 §6・反例・測り・議題 79 の B | +7 | 草案へ入れた（2026-12-04・議題 79） |
 
 ## errata 由来（`ACD-1.0.errata.md` が一次記録）
 
 ## 語数の内訳（1.5 → 1.6 草案・表から集計）
 
-1.5 の 3,479 語から 1.6 草案は +55 語である（束 1 の 1 束で +55）。
+1.5 の 3,479 語から 1.6 草案は +72 語である（束 1、束 2 の 2 束で +72）。
 
-1.0 の 4,896 語から見ると 1362 語短い。表が変わったら数え直す（語数の合計は Check 468s が表と草案の申告で、この節の数は Check 498 (k) が実測で照合する）。
+1.0 の 4,896 語から見ると 1345 語短い。表が変わったら数え直す（語数の合計は Check 468s が表と草案の申告で、この節の数は Check 498 (k) が実測で照合する）。
 
 | 束 | 増減 | 何のための語か |
 | :-- | --: | :-- |
 | 束 1（特許・寄与・承継・T175・T185） | +55 | 寄与者の特許の許諾が届く組み合わせの時点を決め、縛る後の排他的ライセンシーを行使できる者に限る —— 門が 1.5 で見つけた 2 つの差（E99・E103）を本文で閉じる語 |
+| 束 2（約束・人格権・限り・T177・T173・T186） | +17 | 人格権の約束の届く範囲を 1.4 へ戻し、他人の個人データの許しの文を立場で限り、6.3 の型の虚偽の表示をしない義務を約束の外へ —— 門が 1.5 で見つけた差 E100 と、E87・別の AI の指摘を本文で閉じる語 |
 
 ## 取り込む項目の全数（議題 70・束ごと・2026-12-04）
 
@@ -51,13 +55,13 @@ ACD-1.5 は 2026-12-04 に確定・凍結した。草案 `ACD-1.6-DRAFT.txt` は
 | 1 | E91 | 1.7 | 既に独占許諾に出した請求項も *owns* の側に残る | errata（検討して残す） | 関連 QFC の (c)（Perens 2012-03） | —（T185 と同じ時に当てる） | **残す**（議題 74）—— 2026-11-24 の理由（*licensable* の形は法定の報酬で請求項が落ちる）・T185 (a′) と矛盾しない |
 | 1 | T155 | 1.11・10.4 | 読み手が挙げた 4 つの場面（実行・社内の fork・コードを配る service・却下された寄与） | 1.5 の試作 §17（起こさない） | 対象外（答えの在りかを示すだけで語を足さない試作） |  | **残す**（議題 74）—— 1.5 の試作 §17 の結論（起こさない） |
 | 1 | #334 | 2.3(a) | E95（組み合わせで初めて侵害する寄与者の請求項） | against | — |  | **残す**（議題 74）—— n8 で閉じた形を保つ |
-| 2 | G5・E100・T177 | 2.5(c)・2.6 | 人格権の約束が Dedicator 自身の権利に（1.4 §12.2 は他人の *Moral Rights in the Work* の行使を助けない約束も持った・受け手に狭い） | 門 A MEDIUM | 0（決める側）・起草の前例のみ readings-2 §1.227（OWFa 6）・§1.218（PUWL） |  | 試作の冊 §4・反例・測り済み・推し (a)（2.5(c) を *any Moral Rights in the Work* へ・−3 語・7.4 の受益者と 8.2 の例外の両方に既に入る）—— (b′) は 7.4 と 8.2 の 2 か所を直す要があり語も 2.5 と揃わない（機械層の測り）。束 2 の議題へ |
+| 2 | G5・E100・T177 | 2.5(c)・2.6 | 人格権の約束が Dedicator 自身の権利に（1.4 §12.2 は他人の *Moral Rights in the Work* の行使を助けない約束も持った・受け手に狭い） | 門 A MEDIUM | 0（決める側）・起草の前例のみ readings-2 §1.227（OWFa 6）・§1.218（PUWL） |  | **採った (a)**（議題 79・2026-12-04）—— 草案へ入れた（主表 §2.5(c)） |
 | 2 | G3・E101・T176 | 6.1・6.5 | 6.1 は黙示の付与（黙示の特許許諾を含む）の一般の禁止で、6.5 との並びが読み手に割れる（受け手に狭い） | 門 A・B MEDIUM | readings-6 §1.466（逆側 Chestek 2022・支え BSD+Patent / EPL-2.0）・関連 §1.530（6.1 の形が受け入れられるのは明示の付与に書き漏らしが無いとき —— 6.1 を残すなら 2.2・2.3 の書き漏らしを先に閉じる順） | T180（2.2・束 3）と束 1 の 2.3 の試作 —— 6.1 を残すなら明示の書き漏らしを先に閉じる（§1.530・統合 2026-12-04） | 試作 T176 + 一覧の項 15 |
-| 2 | G7 | 2.5(d) | 他の請求の約束を「使用であること・Work の中身」を理由とする請求に限る（受け手に狭い） | 門 A・B MEDIUM | 0（covenant not to sue ほか・license-review 2018-01〜2026-11） |  | 残す案（議題 38）・一覧の項 9 は正確と読まれた |
-| 2 | G11 | 2.5(d)・1.8 | 人格の約束が Result（間接を含む）に及ぶ（受け手に広い・Work に写る個人に重い） | 門 B MEDIUM（PARTLY） | 0（決める側・publicity / personality right / right of privacy / likeness・license-review 全期間と license-discuss 2022〜26）・参加者の支え §1.528（Sado 2024-09） |  | 一覧に個人への帰結を書く（L）—— 広げた向き・席 B の個人の費用・6.3 の除外がどこまで答えるか。逆側 Chestek 2026-06-23 *"mission creep"*（B8） |
-| 2 | G12・T179 | 5.4(a) | 名の例外が「プライバシー・パブリシティ・人格の権利」へ狭い（個人に重い） | 門 B MEDIUM | 0（G11 と同じ当て）・参加者の支え §1.528（隣: readings-6 の AFL の商標の名指しの除外・Rosen 2003） |  | 試作の冊 §7・反例・測り済み・推し (b) 変えない（2.5(d) の人格の請求の名指しを名に限って打ち消さない）—— 反例 (1) の E87 との組み合わせの害は T186 (a) で塞ぐ。**T186 と同じ議題に並べる** |
-| 2 | E87 | 5.1 | 虚偽の表示（著作・推薦を装う）をしない消極の義務を採用者が課す例外が無い | errata（検討して残す） | §1.529（Smith 2025-04-30 WordNet *"this sort of limitation is pretty common"*・W3C・BSD-3 の第 3 条） |  | 試作の冊 §8（**T186**）・反例・測り・前例済み・推し (a) 5.4(b) を *"a claim for, or an obligation not to make, a false statement or representation (Section 6.3)"*（+6 語）—— 1.5 の 5.4(a) で個人の採用者が「推薦を装うな」を規約に写すと 5.1 を破る道が 1.4 より広がった（ドシエ）。**T179 と同じ議題に並べる** |
-| 2 | T173 | 6.4 第 2 文 | *is not the Dedicator's to give* が、親権・代理などの別の立場の権限まで否定すると読まれうる | 1.5 の試作 §22 | 0（語の形 *is not the Dedicator's to give*）・関連 review-doctrine §1.117（ViraTrace 2020-12・Turner 2020-12-11・against-2 #256 —— 6.4 第 1 文の支え・第 2 文の主語を論じた文は無い） |  | 試作の冊 §6・反例・測り済み・推し (b‴) *"… is not the Dedicator's to give in the Dedicator's capacity as a Dedicator."*（+7 語・4.1 の *capacity as a Dedicator* と揃う）—— 並べる (a) PR 4517 の案・(b) *under this Dedication*。束 2 の議題へ |
+| 2 | G7 | 2.5(d) | 他の請求の約束を「使用であること・Work の中身」を理由とする請求に限る（受け手に狭い） | 門 A・B MEDIUM | 0（covenant not to sue ほか・license-review 2018-01〜2026-11） |  | **残す**（議題 79 の D）—— 議題 38 の理由・一覧の 1.5-9 に向き |
+| 2 | G11 | 2.5(d)・1.8 | 人格の約束が Result（間接を含む）に及ぶ（受け手に広い・Work に写る個人に重い） | 門 B MEDIUM（PARTLY） | 0（決める側・publicity / personality right / right of privacy / likeness・license-review 全期間と license-discuss 2022〜26）・参加者の支え §1.528（Sado 2024-09） |  | **残す**（議題 79 の D）—— 一覧の 1.5-4 に個人の向き |
+| 2 | G12・T179 | 5.4(a) | 名の例外が「プライバシー・パブリシティ・人格の権利」へ狭い（個人に重い） | 門 B MEDIUM | 0（G11 と同じ当て）・参加者の支え §1.528（隣: readings-6 の AFL の商標の名指しの除外・Rosen 2003） |  | **残す (b)**（議題 79）—— 5.4(a) は変えない。反例 (1) の害は T186 で塞いだ |
+| 2 | E87 | 5.1 | 虚偽の表示（著作・推薦を装う）をしない消極の義務を採用者が課す例外が無い | errata（検討して残す） | §1.529（Smith 2025-04-30 WordNet *"this sort of limitation is pretty common"*・W3C・BSD-3 の第 3 条） |  | **採った T186 の最終の形**（議題 79）—— 草案へ入れた（主表 §5.4(b)） |
+| 2 | T173 | 6.4 第 2 文 | *is not the Dedicator's to give* が、親権・代理などの別の立場の権限まで否定すると読まれうる | 1.5 の試作 §22 | 0（語の形 *is not the Dedicator's to give*）・関連 review-doctrine §1.117（ViraTrace 2020-12・Turner 2020-12-11・against-2 #256 —— 6.4 第 1 文の支え・第 2 文の主語を論じた文は無い） |  | **採った (b‴)**（議題 79）—— 草案へ入れた（主表 §6.4 第 2 文） |
 | 2 | T171 | 2.6 | 同意に行為・不作為の類型を並べるか | 1.5 の試作 §19 | 0（決める側・人格権の同意を行為と不作為の類型で並べる形）・関連 readings-2 §1.218（PUWL）・法の材料 jurisdictions §9c（豪 s 195AWA(3)） |  | 試作 |
 | 2 | §1.484b | 2.5(d)（語は触らない） | 2.5(d) の *by reason of its being such a use or of what the Work contains* がどの請求を拾うか | readings-7 §1.484 | readings-7 §1.484 |  | 本文は変えない —— 法律家への問い（QFC）に足す |
 | 3 | T174・E96 | 2.1 第 3 文 | 補償・報酬・levy・royalty の権利の放棄に時点の限りが無い（適用の前に生じた請求まで入ると読める） | errata・1.5 の試作 §23 | 0（existing as well as future ほか・全 511 file） |  | 試作の冊 §1・反例済み（ドシエ 2026-12-04 —— 2.5(a) も時点を限らないので (i) は 2.1 だけでは効かない、が (iii) を支える）・推し (iii)。1.6 の最初の採否のうちの 1 つ |
