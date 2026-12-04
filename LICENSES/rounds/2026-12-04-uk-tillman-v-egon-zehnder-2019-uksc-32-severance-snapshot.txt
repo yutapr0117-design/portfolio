@@ -1,0 +1,20 @@
+Source: https://caselaw.nationalarchives.gov.uk/uksc/2019/32
+Law: Tillman v Egon Zehnder Ltd [2019] UKSC 32 (United Kingdom)
+Articles: Tillman v Egon Zehnder Ltd [2019] UKSC 32 (1 sections below; 2 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-04 15:52:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: ba1d440a7ec0fe2d22e094fcfb401073c1850377b085491ea4e6cdbe332b6f32 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 9.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Tillman v Egon Zehnder Ltd [2019] UKSC 32 (UK Supreme Court, 3 July 2019) =====
+"It is inherent in the word "severance" itself, which means cutting things up and does not extend to adding things in."
+"capable of being removed without the necessity of adding to or modifying the wording of what remains"
+（注）URL: https://caselaw.nationalarchives.gov.uk/uksc/2019/32 （The National Archives・Find Case Law・Lord Wilson）。逐語はどちらも para 85（2 つ目は Beckett v Hall の第 1 の基準の引用・「blue pencil」の基準）。要約で返ったもの: para 85〜87 の 3 つの基準は、(1) 書き足しも書き換えもせずに消せること、(2) 残りが相当の約因で支えられること、(3) 消しても契約の性格が変わらないこと。裁判所は条項を書き直さない（書き直す力にはニュージーランドの型の立法が要る・para 85）。
+（注）取得時刻は 2026-12-04 15:51〜15:53 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 15:52 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。

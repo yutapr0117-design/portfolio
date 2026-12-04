@@ -1,0 +1,27 @@
+Source: https://www.law.cornell.edu/supct/html/06-937.ZO.html
+        https://www.law.cornell.edu/supremecourt/text/11-796
+        https://law.resource.org/pub/us/case/reporter/F3/306/306.F3d.17.01-7860.01-7872.01-7870.html
+Law: Quanta v. LG (2008), Bowman v. Monsanto (2013), Specht v. Netscape (2d Cir. 2002), United States
+Articles: Quanta Computer, Inc. v. LG Electronics, Inc., Bowman v. Monsanto Co., Specht v. Netscape Communications Corp. (3 sections below; 3 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-04 15:52:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: c1760046677942f1be8aa9d963b0964732a70115b3a9fd0780e82d87549ee34a (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.11, 2.3, 2.5, 6.1, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Quanta Computer, Inc. v. LG Electronics, Inc. (U.S. Supreme Court, June 9, 2008) =====
+"The authorized sale of an article that substantially embodies a patent exhausts the patent holder's rights"
+（注）URL: https://www.law.cornell.edu/supct/html/06-937.ZO.html （Cornell LII・No. 06-937）。逐語は Part IV の要の文。要約で返ったもの: Intel が LG の特許を実質的に具える部品の販売を許されていたので、その販売で特許は消尽し、LG は Quanta の下流の組み合わせに特許を主張できない。頁は 553 U.S. 617 の引用を示さない。
+===== Bowman v. Monsanto Co. (U.S. Supreme Court, May 13, 2013) =====
+"Such a sale, however, does not allow the purchaser to make new copies of the patented invention."
+（注）URL: https://www.law.cornell.edu/supremecourt/text/11-796 （Cornell LII・No. 11-796・Kagan 判事・全員一致）。要約で返ったもの: 消尽は買い手にその品の使用と再販を許すが、複製は許さない。買った種を植えて新しい種を作った農家は侵害した。
+===== Specht v. Netscape Communications Corp. (U.S. Court of Appeals, Second Circuit, October 1, 2002) =====
+"plaintiffs' bare act of downloading the software did not unambiguously manifest assent to the arbitration provision"
+（注）URL: https://law.resource.org/pub/us/case/reporter/F3/306/306.F3d.17.01-7860.01-7872.01-7870.html （Public.Resource.Org・306 F.3d 17・Sotomayor 判事）。要約で返ったもの: ダウンロードのボタンがライセンスの条件の合理的な通知を与えず、条件は沈んだ画面に在ったので、ダウンロードの操作は仲裁の条項への同意を示さない。仲裁の申立ての却下を維持した。
+（注）取得時刻は 2026-12-04 15:51〜15:53 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 15:52 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。
