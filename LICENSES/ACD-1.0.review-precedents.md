@@ -43,8 +43,8 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較はこち
 
 | AI-MIT / AIAL への反論（発言者・原文） | ACD-1.0 の該当 | なぜ発火しないか |
 |---|---|---|
-| **佐渡秀治氏**（Open Source Group Japan 会長）: 透明性条項が再頒布だけでなく *"use as input for further AI training"* でも発火する → **OSD #10**。帰属要求は **OSD #3・#7**。そして —— *"it is not clear how **conditions derived from copyright can be imposed in a stable way on code for which copyright may not exist at all**"* | **§10.1** | **条件を一切課さない。** 課す条件が無いので、「存在しないかもしれない権利に由来する条件」という不安定さが生じる余地が無い |
-| **Joshua Gay 氏**: *"overreading Thaler v. Perlmutter"* —— 「完全に AI 生成」と表示された file を**そのままパブリックドメインと扱える**という前提は、現行法が支えるより強い | **§9.2** | **権利の存否について一切表明しない。**「存在しないなら本 Dedication は何も足さず何も奪わない／**存在する、あるいは後に存在すると判断されるなら** §3〜§8 と §12 が全面適用」と両方向に書いてある |
+| **佐渡秀治氏**（Open Source Group Japan 会長）: 透明性条項が再頒布だけでなく *"use as input for further AI training"* でも発火する → **OSD #10**。帰属要求は **OSD #3・#7**。そして —— *"it is not clear how **conditions derived from copyright can be imposed in a stable way on code for which copyright may not exist at all**"* | **§10.1** | **本著作物について受領者に条件を課さない**（Dedicator としての立場を除く）。課す条件が無いので、「存在しないかもしれない権利に由来する条件」という不安定さが生じる余地が無い |
+| **Joshua Gay 氏**: *"overreading Thaler v. Perlmutter"* —— 「完全に AI 生成」と表示された file を**そのままパブリックドメインと扱える**という前提は、現行法が支えるより強い | **§9.2** | **権利の存否について一切表明しない。**「存在しないなら本 Dedication は何も足さず何も奪わない／**本 Dedication が及ぶ権利が存在する、あるいは後に存在すると判断されるなら**、本 Dedication がそれに適用される」と両方向に書いてある |
 | **Josh Berkus 氏**（OSI）: 実プロジェクトは AI 生成・AI 補助・人間著述・他 OSS 由来の file が混在し、履歴を通じて改変される。ファイル単位の帰属モデルは *"targets only brand-new projects which are created from scratch and never modified again"* | **§9.3** | **どの部分が機械生成かを判定する必要が無い。** *"No permission granted here depends on that question, or on how any jurisdiction answers it, or on whether the answer changes."* |
 
 **この読みが establish しないこと。** AI-MIT が止まったことは ACD-1.0 が通ることを意味しない。
@@ -135,7 +135,7 @@ public domain / dedication / waiver / CC0 / Unlicense / 0BSD のいずれも含�
 | **McCoy Smith（のちの委員長・2026-01〜）（2024-12-18）**: 対を持つこと自体は *"not necessarily fatal"*。ただし CC0 は「PD が可能な法域では完全な献呈、それ以外では制限のない極めて寛容な許諾」と**明確に**書いており、PBZC はそうなっていない | **対を持つことだけでは致命的でない、という見解である。** 例示した CC0 は献呈が効かないときの許諾で、ACD §4.4 は §3 と独立に与える許諾である。ACD は自身の作用を明示するが、この発言はその文言を審査・支持したものではない |
 | **McCoy（同）**: PD 法域では公有・それ以外ではコピーレフト、という構造は *"likely violates OSD 5 as it discriminates against people in non-public domain dedication jurisdictions"* | **当たらない、が答えを書いておく必要がある**（`against.md` #100）。**PBZC は実体的な結果が法域で変わる**（公有 vs コピーレフト）。ACD-1.0 で法域により変わるのは §12 の**機構**（放棄が可能な法域では放棄・不能な法域では本著作物に限定した不行使の合意）だけで、**受領者が得るものは §4 により同一**である。§10.4 により何も終了せず、§4.4 により §3 の有効性を判断する必要も無い |
 | **McCoy（12:52）**: *"public domain is a concept that exists as part of international copyright law… **You can't just rewrite in a way you like**"* | **当たらない。** ACD-1.0 は公有の定義を書き換えない。§3 は放棄の意思表示であり、§9.2 は機械生成物に著作権が生じるか否かについて**何も表明しない**（表明しないことが要点） |
-| **McCoy（同日 19:48）**: *"The problem is that if it is public domain it must be unrestricted. There is no such thing as public domain but with restrictions"* | **当たらない（有利な向き）。** ACD-1.4 の §10.1 は *"This Dedication imposes no condition, obligation, restriction, or"* … と献呈に条件を付けず、§4.3 と §8.2 も許諾を無条件にする。逆側: 同じスレッドの *"A public domain dedication is not a license"*（Kevin Fleming 氏・決める側ではない）の読みでは、ACD を「ライセンス」として審査に出すこと自体が問われうる（`board-decisions.md` §2f の OSI の 2017 年の記事は放棄と許諾の 2 部構成を解決策と述べる）。2026-11-27 に足した（採掘・`license-review` 2024-12 の写しで本文を確かめた） |
+| **McCoy（同日 19:48）**: *"The problem is that if it is public domain it must be unrestricted. There is no such thing as public domain but with restrictions"* | **当たらない（有利な向き）。** ACD-1.4 の §10.1 は *"This Dedication imposes no condition, obligation, restriction, or"* … と、Work について受領者に条件を付けず（Dedicator としての立場を除く）、§4.3 と §8.2 も許諾を無条件にする。逆側: 同じスレッドの *"A public domain dedication is not a license"*（Kevin Fleming 氏・決める側ではない）の読みでは、ACD を「ライセンス」として審査に出すこと自体が問われうる（`board-decisions.md` §2f の OSI の 2017 年の記事は放棄と許諾の 2 部構成を解決策と述べる）。2026-11-27 に足した（採掘・`license-review` 2024-12 の写しで本文を確かめた） |
 | **Lukas Atkinson（2024-12-18）**: Unlicense を模した条文への批判。*"The Unlicense is not a particularly well-drafted license or PD dedication, and should not serve as a model… **That it was eventually OSI-approved has more to do with its widespread use in some circles**"* | **当たらない（我々は Unlicense の条文を模していない）。しかも #87 の独立した裏付けである** —— Unlicense の承認が普及によるものだ、というのは我々自身が不利な事実として書いていることで、それが**リストの常連から 2024 年に独立に述べられている** |
 | **Atkinson（同）**: *"I would be very happy if new licenses/dedications/devices in the 'PD dedication' or 'PD equivalent' category **make use of this wealth of prior discussions (well over a decade)** and avoid running into the same problems"* | **これは我々への要求そのものであり、既に満たしている。** 2012-01〜04 と 2020-03〜06 の議論を原典で読み、`submission-reference.md` §1b と本書 §1.4 に反映してある（`PEER-REVIEW-WATCH.md` §3.9） |
 | **Piana**: *"it seems to deliver a grant only for copyright and not under every right that encumbers the free use of the software"* | **当たらない。** §1.5 の Covered Rights は著作権と隣接権を含み、§7 が sui generis データベース権、§8 が特許、§12 が人格権を個別に扱う |
@@ -175,7 +175,7 @@ public domain / dedication / waiver / CC0 / Unlicense / 0BSD のいずれも含�
 
 **ACD-1.0 §4.1 は逐語でそうなっている** —— *"worldwide, royalty-free, non-exclusive, **irrevocable,
 perpetual**, sublicensable, and transferable licence"*。§8.1 の特許許諾も同じ語を持ち、§10.4 が
-「いかなる理由でも終了しない・復活条項も無い」と述べる。**委員長が「最小限これをすればよい」と
+「この Dedication の下ではいかなる理由でも終了しない・Work について終了条項も復活条項も無い」と述べる。**委員長が「最小限これをすればよい」と
 述べたことを、本文が既に満たしている。**
 
 ### 同じスレッドから来る、我々への警告
@@ -283,8 +283,8 @@ has been made**, but i have tried my best"* と書いている。**約 10 時間
 
 | 指摘（発言者） | ACD-1.0 |
 |---|---|
-| **David Woolley 氏**: *"**What alleged defect in CC0 are you claiming to address?**"* | **同じ問いが我々にも来る。** #84（Landley 氏「PD 等価は代替可能。なぜもう 1 つ？」）と Piana 氏の proliferation（#97）に続く**3 例目**で、**この類型の開口一番の問い**である。答えは §6（TDM を積極的に許諾）/ §8.4（モデルと出力に届く特許許諾）/ §9（機械生成物の権利存否に依存しない）—— `submission.md` §B.0 の「The gap」段落がそれ |
-| **McCoy Smith 氏**: 「grant」が**対象と無関係なものまで含めて全知的財産権を放棄している | **当たらない。** §1.5 の Covered Rights は **the Work における**権利に限られ、§2.7 が Dedicator の保有する権利に射程を閉じる。**過大な放棄はこの類型の名指しされた失敗モードである** |
+| **David Woolley 氏**: *"**What alleged defect in CC0 are you claiming to address?**"* | **同じ問いが我々にも来る。** #84（Landley 氏「PD 等価は代替可能。なぜもう 1 つ？」）と Piana 氏の proliferation（#97）に続く**3 例目**で、**この類型の開口一番の問い**である。答えは §6（Dedicator の権利の限りで TDM を明示的に許諾）/ §8.4（モデルと出力に届く特許許諾）/ §9（機械生成物の権利存否に依存しない）—— `submission.md` §B.0 の「The gap」段落がそれ |
+| **McCoy Smith 氏**: 「grant」が**対象と無関係なものまで含めて全知的財産権を放棄している | **当たらない。** §1.5 の Covered Rights は **the Work における**権利に限られ、§2.7 が Dedicator の現在・将来に保有する権利に射程を閉じる。**過大な放棄はこの類型の名指しされた失敗モードである** |
 | **subham mahesh 氏**: **商標まで放棄している**のは意味をなさない。通常のライセンスは「商標の使用許諾を与えない」と述べるだけ | **当たらない。ACD-1.0 は放棄していない** —— §11.1 は「商標および名称にいかなる権利も与えない」と述べる形で、**まさにここで推奨されている書き方**である |
 | **Rob Landley 氏**: PD 等価は **fungible**（代替可能）な唯一の類型で、0BSD がある | #84 の原典。`comparison.md` §1 が両刃で扱っている |
 
@@ -421,7 +421,7 @@ avoid running into the same problems."*
 
 **ACD-1.0 §4.4 はそれを条文にしている** ——
 §4 の許諾は **§3 とは独立に付与され、§3 が無効であることに依存しない**。
-つまり **受領者も裁判所も、§3 の有効性を判断する必要がない。**
+つまり **受領者は §3 の有効性を判断する必要がない**（§4 の許諾はその問いに左右されない）。
 
 **veto の中心は「不明確である」だった。§4.4 はその不明確さそのものを取り除いている。**
 これは「なぜもう 1 つ PD 等価が要るのか」（#84 / #97 / §1.51）への、**最も具体的な答え**である ——
@@ -435,8 +435,8 @@ avoid running into the same problems."*
 **#84 の「代替可能性」と同じ根**であり、`comparison.md` §1 が両刃で扱っている。
 
 **そして「Wrong, at least for the part of the world not USA」は今も生きている。**
-Chestek 氏の擁護は明示的に **US の裁判所**についてのものだった。§12 / §15.4 / §4.4 の
-多段構成はそこへの対処だが、**法的レビューを経ていない**（#5 / #79 / §1.51）。
+Chestek 氏の擁護は明示的に **US の裁判所**についてのものだった。§12 / §15.4（1.4 では §15.2）/ §4.4 が
+並び立つ構成はそこへの対処だが、**法的レビューを経ていない**（#5 / #79 / §1.51）。
 
 
 ---
@@ -777,9 +777,9 @@ but rather are proprietary by default**"*（ライセンス表示がないこと
 
 **結果は決定ではなかった。** 提出者は 2014-05-29 に催促したが、Fontana 氏は 2015-06-02 の「Outstanding license submissions」で、この提出を含む 11 件を *"arguably a formal request for OSI approval, with no indication that there was anything formally lacking in the submission, yet ... **I believe no decision was ever made on any of them**"* と列挙し、*"For at least one or two, it is likely that **the license submitter gave up**"*、*"a clear decision ought to have been made nonetheless"* と述べている。
 
-**我々にとっての意味（不利）**: **(1) ACD は意図して「同じことを 3 回言う」構造を持つ**（§3 放棄 / §4 許諾 / §5 不行使、§8.6 は *"Copyright is protected here three times over"* と自分で述べる）。Fontana 氏が懸念した「同じ事柄を扱う部分の間の微妙な食い違い」は、**ACD で現に起きていた** —— 2026-11-01 の外部監査と確定前検証が、§2.4 と §8.6（E42・SELF-AUDIT §3p）、§11.4 と §5.2(d)（E43）、§11.4 と §16（E44）の 3 組を見つけ、1.4 草案で直した。**重ねた層の数だけ、層の間の食い違いを検査する面が増える。** **(2) 形式の整った提出でも決定が出ないことがある。** register の「留め置き」（`board-decisions.md` §2a・NOSA 2.0 / TGPPL / YATeam）と同じ類の、もっと静かな形である。
+**我々にとっての意味（不利）**: **(1) ACD は意図して「同じことを 3 回言う」構造を持つ**（§3 放棄 / §4 許諾 / §5 不行使、1.0〜1.3 の §8.6 は *"Copyright is protected here three times over"* と自分で述べていた —— 1.4 はこの文を削った）。Fontana 氏が懸念した「同じ事柄を扱う部分の間の微妙な食い違い」は、**ACD で現に起きていた** —— 2026-11-01 の外部監査と確定前検証が、§2.4 と §8.6（E42・SELF-AUDIT §3p）、§11.4 と §5.2(d)（E43）、§11.4 と §16（E44）の 3 組を見つけ、1.4 草案で直した。**重ねた層の数だけ、層の間の食い違いを検査する面が増える。** **(2) 形式の整った提出でも決定が出ないことがある。** register の「留め置き」（`board-decisions.md` §2a・NOSA 2.0 / TGPPL / YATeam）と同じ類の、もっと静かな形である。
 
-**⚠ 逆側（同じ重さで）**: **(1) ACD の重複は宣言されている** —— §2.4 が独立性を、§8.6 と §12.2 が第 2 の足場であることを本文で述べ、読者は「似た条が並んでいる理由」を条の中で読める。Fontana 氏が困ったのは、理由の書かれていない重複と翻訳の不確かさの合わせ技だった（氏自身が独立の翻訳を求めている）。**ただし宣言は食い違いを防がない** —— 上の 3 組は、宣言があるのに起きた。**(2) 2015 年の手続きは今と違う** —— 2026-05-22 以降、委員会は応答しない提出者を理事会の議決なしに却下でき（`board-decisions.md`）、2015 年のように「誰も決めない」まま残る形は減っていると読める。ただしそれは**却下で決まる**方向の変化であって、我々に有利とは限らない。**(3) 「提出者が諦めた」が決定の不在の一因と書かれている** —— Fontana 氏は *"not having the tenacity of, say, Messrs. Geurts or Wright"* と、粘った提出者の名を挙げている。**応答し続けることは、決定を得る条件の一つである**（我々は投稿経路が閉じている間それができない —— register B14）。
+**⚠ 逆側（同じ重さで）**: **(1) ACD の重複は宣言されている** —— §2.4 が独立性を、§8.6 と §12.2 がそれぞれ独立の足場として並んで立つことを本文で述べ、読者は「似た条が並んでいる理由」を条の中で読める。Fontana 氏が困ったのは、理由の書かれていない重複と翻訳の不確かさの合わせ技だった（氏自身が独立の翻訳を求めている）。**ただし宣言は食い違いを防がない** —— 上の 3 組は、宣言があるのに起きた。**(2) 2015 年の手続きは今と違う** —— 2026-05-22 以降、委員会は応答しない提出者を理事会の議決なしに却下でき（`board-decisions.md`）、2015 年のように「誰も決めない」まま残る形は減っていると読める。ただしそれは**却下で決まる**方向の変化であって、我々に有利とは限らない。**(3) 「提出者が諦めた」が決定の不在の一因と書かれている** —— Fontana 氏は *"not having the tenacity of, say, Messrs. Geurts or Wright"* と、粘った提出者の名を挙げている。**応答し続けることは、決定を得る条件の一つである**（我々は投稿経路が閉じている間それができない —— register B14）。
 
 **この節が establish しないこと**: Fontana 氏の構造の懸念が ACD に向けられたことは一度も無い（ACD はこの list で審査されていない）。**似た形の提出に同じ委員が述べたこと**であって、ACD への判定ではない。
 
@@ -797,7 +797,7 @@ but rather are proprietary by default**"*（ライセンス表示がないこと
 *"What is the purpose in having a license? **Why not simply put your code into the public domain?** Clearly, people license code because they want to put conditions on the distribution of the code. ... If they simply wanted to put forth moral conditions on the code, **they would do so in the public domain dedication**"* と述べ、例として *"The Moral Rights Public Dedication"*（*"I am not going to rely on the use of the legal system to enforce the below restrictions ... therefore I am putting this code into the public domain"*）を書いて見せている。
 **ACD の §3（献呈）+ §10.3（依頼は条件ではない）は、この形と同じ構造である。** **⚠ 逆側**: Nelson 氏はこれを冗談めかした反論の中で書いており、**承認できる形として提案したのではない** —— 問いの前半（*"Why not simply put your code into the public domain?"*）は、むしろ「なぜ献呈だけで足りないのか」を我々に問う形で、その答えは §4 の独立の許諾（献呈だけでは OSI が承認しない・`against.md` #3）である。
 
-**当たらない、または既知のもの**: Anonymous Hero（2008・作者の表示を**禁じる**ライセンス。Nelson 氏 *"A license that binds users? I don't think that will fly."* —— ACD は表示を求めも禁じもしない §10.2）/ Chicken Dance（2011・冗談の提出）/ Public Software License（2014・MIT / PostgreSQL に近い寛容型。Berkus 氏が「既存の MIT / BSD で足りない理由」を求め、Villa 氏が法的レビューと proliferation 分類の申告を求めた —— どちらも既知の論点で、`against.md` #84 と register B1 が扱う）/ Forget Me Not（2012・このアーカイブには提出文しか無く、決める側の発言が無い。§1.131 の 2015 年の「未決定 11 件」に含まれる）。
+**当たらない、または既知のもの**: Anonymous Hero（2008・作者の表示を**禁じる**ライセンス。Nelson 氏 *"A license that binds users? I don't think that will fly."* —— ACD は表示を求めず（§10.2）、Dedicator の名を挙げることも禁じない（§11.2））/ Chicken Dance（2011・冗談の提出）/ Public Software License（2014・MIT / PostgreSQL に近い寛容型。Berkus 氏が「既存の MIT / BSD で足りない理由」を求め、Villa 氏が法的レビューと proliferation 分類の申告を求めた —— どちらも既知の論点で、`against.md` #84 と register B1 が扱う）/ Forget Me Not（2012・このアーカイブには提出文しか無く、決める側の発言が無い。§1.131 の 2015 年の「未決定 11 件」に含まれる）。
 
 **この節が establish しないこと**: (2) は承認の見込みではない。2008 年の会長が「同じ構造を思いつく」ことは、その構造が審査を通ることを意味しない。
 
@@ -866,15 +866,15 @@ Evans 氏 *"a CC00 or CIP0 public domain dedication that additionally includes p
 
 | 問い | ACD の答え（1.4 草案） |
 |---|---|
-| Fogel 氏 *"would it just be about abanding patent rights for the code as released by the original licensor, or would it mean abandoning patent rights on derivative works?"* | 両方である。§8.1 は *"anything derived from the Work"* に及び、侵害の原因が Work に含まれる内容である場合に限る |
+| Fogel 氏 *"would it just be about abanding patent rights for the code as released by the original licensor, or would it mean abandoning patent rights on derivative works?"* | 両方である。§8.1 は *"anything derived from it"* に及び、侵害の原因が、Dedicator が提供したときの Work に含まれる内容である場合に限る（派生物で加えた部分には及ばない） |
 | Nelson 氏 *"What about people who have made slight changes to the code? Is it still "this code"?"* | 同じ。変更の大小ではなく、侵害の原因が元の内容かどうかで決まる。足された内容には及ばない |
 | Nelson 氏 [*"What about somebody who has made sufficient changes to the public domain code to be able to claim a copyright. Does the patent waiver still apply to them?"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-1of2.txt#L638-L640) | 同じ。§8.1 の基準は著作権の有無を見ない |
 | Nelson 氏 *"What about people who reinvented that algorithm and are infringing the patent?"* | 及ばない。独立に作ったものは *"derived from the Work"* ではなく、Work を使っていないので §8.4 の第 1 文（*"resulting from that use"*）にも当たらない |
 | Nelson 氏 *"What about somebody who got a copy of the public domain code without the license. Does the patent waiver still apply to them even though they don't have or need the license to which it is tied?"* / Fogel 氏 *"to whom would any waiver of patent rights apply then?"* | 及ぶ。§8.1 は鎖を伝わらず、Dedicator から「You」へ直接与えられる。§2.3 は受諾の行為を要せず、§10.2 は本文の保持を求めない（`review-responses-clauses.md` の *chain of custody* の問答）。識別子が残る写しには §16.2 の *"whether or not a copy of this text accompanies the work"* も当たる。1.4 草案は §2.3 で、許諾を持つのに Dedication を知る必要が無いと述べる（`ACD-1.4-CHANGELIST.md`）。**費用は残る**: 由来を示す手がかりが写しに残らないことがあり、契約として読む法域で知らない者が許諾を持てるかは法の問いである（`QUESTIONS-FOR-COUNSEL.md` 問 1 (g)）|
 | Nelson 氏 *"With no copyright license, there is no patent license."* | §8.1 は著作権の許諾に依存しない（§2.4）。Dedicator が保持する特許を、それ自体として許諾している |
 | Perens 氏 *"either an abandonment of rights OR acquiescence, but not both"* | §4.4 と §2.4。許諾は放棄の代替ではなく、並行して働く（`comparison.md` §1.4）|
-| Perens 氏 *"I am not as concerned about the n-1 people who can still sue a developer over patents as I am about the successors to the party that uses the CC0 dedication."* | §2.8 は承継人と特許の譲受人を拘束する |
-| Perens 氏 [*"a party that has licensed a patent and dedicates the software exercising that patent is obligated to help the licensee of the patent to prosecute the party using the software"*](rounds/2012-03-license-review-cc0-straw-poll-observed-1of2.txt#L63-L65) | §8.6 は他者の主張を *"authorise or assist"* しないと約束する。請求項を譲渡したあとなら Dedicator はそれを持たず、及ばない。独占実施権を与えただけなら Dedicator は持ち主のままで §8.1 の語には当たるが、与えられるのが残っている権利だけかは法の問いである（§8.5 の *"controlled"* の定義は *"owned"* に掛からない）|
+| Perens 氏 *"I am not as concerned about the n-1 people who can still sue a developer over patents as I am about the successors to the party that uses the CC0 dedication."* | §2.8 は、法の許す最大限で、承継人と、§8 が及ぶ請求項の譲受人を拘束する |
+| Perens 氏 [*"a party that has licensed a patent and dedicates the software exercising that patent is obligated to help the licensee of the patent to prosecute the party using the software"*](rounds/2012-03-license-review-cc0-straw-poll-observed-1of2.txt#L63-L65) | §8.6 は他者の主張を *"authorise or assist"* しないと約束する。献呈の前に請求項を譲渡していれば Dedicator はそれを持たず、及ばない（献呈の後の譲渡なら §2.8 が、法の許す限りで譲受人を拘束する）。独占実施権を与えただけなら Dedicator は持ち主のままで §8.1 の語には当たるが、与えられるのが残っている権利だけかは法の問いである（§8.5 の *"controlled"* の定義は *"owned"* に掛からない）|
 
 ### 逆側
 
@@ -889,7 +889,7 @@ Evans 氏 *"a CC00 or CIP0 public domain dedication that additionally includes p
 
 ### 需要の記録
 
-Evans 氏 2012-02-25: *"an instrument that is succinct, covers patents as well as copyrights, is both a dedication and fallback doesn't exist.  If it is created, I'd imagine many people will "cut over"."* 1 人の見込みであり、採用の証拠ではない。同じ通で挙げた 5 条件のうち（短い / 特許まで / 仮名で使える / 謝辞を許す / 免責）、ACD は短さ以外の 4 つを持つ（§8 / §1.4 / §11.2 / §13・§14）。そのあと Unlicense と 0BSD が承認されたが、どちらも特許を明示していない。
+Evans 氏 2012-02-25: *"an instrument that is succinct, covers patents as well as copyrights, is both a dedication and fallback doesn't exist.  If it is created, I'd imagine many people will "cut over"."* 1 人の見込みであり、採用の証拠ではない。同じ通で挙げた 5 条件のうち（短い / 特許まで / 仮名で使える / 謝辞を許す / 免責）、ACD は短さと仮名以外の 3 つを持つ（§8 / §11.2 / §13・§14。仮名での適用は本文が妨げないが、明文は無い）。そのあと Unlicense と 0BSD が承認されたが、どちらも特許を明示していない。
 
 ### この節が establish すること、しないこと
 
