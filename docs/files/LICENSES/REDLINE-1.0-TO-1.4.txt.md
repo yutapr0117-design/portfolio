@@ -2,7 +2,7 @@
 file: LICENSES/REDLINE-1.0-TO-1.4.txt
 audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
 last-updated: 2026-11-23
-canonical-ref: LICENSES/ACD-1.0.txt (差の起点・list に出した本文) / LICENSES/ACD-1.4.txt (差の到達点・適用している版) / .github/scripts/make_redline.py (生成した道具)
+canonical-ref: LICENSES/ACD-1.0.txt (差の起点・list に出した本文) / LICENSES/ACD-1.4.txt (差の到達点・出す版・2026-11-23〜12-04 はこのリポジトリが適用した版) / .github/scripts/make_redline.py (生成した道具)
 ---
 
 # LICENSES/REDLINE-1.0-TO-1.4.txt

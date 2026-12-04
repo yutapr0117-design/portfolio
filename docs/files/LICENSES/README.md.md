@@ -2,7 +2,7 @@
 file: LICENSES/README.md
 audience: 誰でも（ライセンス関連の入口）, ai, 監査人, 採用検討者
 last-updated: 2026-12-01
-canonical-ref: LICENSES/ACD-1.0.txt (リストに投稿した版の本文) / LICENSES/ACD-1.4.txt (適用中・提出予定の版の本文) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース) / LICENSES/FAQ.md (§C に同種の逆引き表)
+canonical-ref: LICENSES/ACD-1.0.txt (リストに投稿した版の本文) / LICENSES/ACD-1.4.txt (提出予定の版の本文・2026-11-23〜12-04 はこのリポジトリが適用した版) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース) / LICENSES/FAQ.md (§C に同種の逆引き表)
 ---
 
 # LICENSES/README.md
