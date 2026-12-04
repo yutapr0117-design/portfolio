@@ -17,7 +17,7 @@ canonical-ref: .github/scripts/checks_license_declaration.py (Check 444m の can
 
 ## How (usage)
 
-consistency の Check 444m の中で回る（`stale_claims(files(ROOT), 適用の版)`・自己検査 6 対照）。
+consistency の Check 444m の中で回る（`stale_claims(files(ROOT), 適用の版)`・自己検査 7 対照）。
 
 ## Constraints
 
