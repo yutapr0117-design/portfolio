@@ -109,6 +109,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-01 | 米国連邦巡回区 | **観測（TransCore v. ETC（Fed. Cir. 2009）の判決 PDF から手元で取り出した判示 6 文・無条件の訴えない約束は販売を authorize し消尽を起こす・形でなく何を authorize するかを問う・FAQ の特許の判例の段の法源）** | `2026-12-01-us-transcore-v-etc-2009-fed-cir-exhaustion-covenant-snapshot.txt` |
 | 2026-12-03 | ベルギー下院の採択文 | **観測（ベルギー 2022-06-19 の法の第 4 条・第 5 条・下院の第 2 読会の採択文の PDF から手元で取り出した逐語・官報の公布文は照らしていない）** | `2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt` |
 | 2026-12-04 | 英国の制定法 | **観測（CDPA 1988 s.101・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt` |
+| 2026-12-04 | 英国の法律・EU 指令 | **観測（CRA 2015 s.62・s.65・指令 93/13 6 条・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-uk-cra-2015-s62-s65-eu-directive-93-13-art6-snapshot.txt` |
+| 2026-12-04 | 日本の法律 | **観測（民法 90 条・593 条の 2・598 条・破産法 56 条・WebFetch の逐語）** | `2026-12-04-jp-minpo-90-593-2-598-hasanho-56-snapshot.txt` |
+| 2026-12-04 | フランスの法典 | **観測（Code civil 1190・CPI L131-6・L122-7・Code de la consommation R212-1・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-fr-code-civil-1190-cpi-l131-6-l122-7-conso-r212-1-snapshot.txt` |
+| 2026-12-04 | ドイツ連邦法 | **観測（BGB §12・§125・§528・§2325・InsO §134・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-de-bgb-12-125-528-2325-inso-134-snapshot.txt` |
 | 2026-12-04 | ドイツ連邦法 | **観測（BGB §308 Nr.5・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-de-bgb-308-nr5-snapshot.txt` |
 | 2026-12-04 | 日本の法律 | **観測（民法 548 条の 2・著作権法 18 条・116 条・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-jp-minpo-548-2-chosakukenho-18-116-snapshot.txt` |
 | 2026-12-04 | フランスの法典 | **観測（CPI L131-2・L131-3・Code civil 1210・1211・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-fr-cpi-l131-2-l131-3-code-civil-1210-1211-snapshot.txt` |

@@ -1,0 +1,30 @@
+Source: https://www.legislation.gov.uk/ukpga/2015/15/section/62
+        https://www.legislation.gov.uk/ukpga/2015/15/section/65
+        https://www.legislation.gov.uk/eudr/1993/13/article/6
+Law: Consumer Rights Act 2015 (United Kingdom) and Council Directive 93/13/EEC
+Articles: Consumer Rights Act 2015 s.62, Consumer Rights Act 2015 s.65, Directive 93/13/EEC Article 6 (3 sections below; 6 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-04 15:30:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 6719c4219891e89b3db09b544d45440f2641c177f96e14815ba011729f798e9a (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 8.1, 8.2, 9.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Consumer Rights Act 2015 s.62 (Requirement for contract terms and notices to be fair) =====
+"An unfair term of a consumer contract is not binding on the consumer."
+"An unfair consumer notice is not binding on the consumer."
+"A term is unfair if, contrary to the requirement of good faith, it causes a significant imbalance"
+（注）URL: https://www.legislation.gov.uk/ukpga/2015/15/section/62 （"Latest available (Revised)"・2026-11-27 以前に施行の変更まで反映）。逐語は (1)・(2)・(4) の要の部分。要約で返ったもの: (4) の続きは、その不均衡が消費者の不利益になること。(5)〜(7) は公正の判断の材料。(8) は s.31・s.47・s.57・s.65 に影響しない。
+===== Consumer Rights Act 2015 s.65 (Bar on exclusion or restriction of negligence liability) =====
+"A trader cannot by a term of a consumer contract or by a consumer notice exclude or restrict liability"
+（注）URL: https://www.legislation.gov.uk/ukpga/2015/15/section/65 。逐語は (1) の冒頭。要約で返ったもの: (1) の続きは過失による死亡・身体の傷害の責任。(4) の negligence は契約上・コモン・ローの合理的な注意の義務の違反ほか。(6) は s.66 に服する。
+===== Directive 93/13/EEC Article 6 (unfair terms not binding) =====
+"shall, as provided for under their national law, not be binding on the consumer"
+"the contract shall continue to bind the parties upon those terms if it is capable of continuing in existence"
+（注）URL: https://www.legislation.gov.uk/eudr/1993/13/article/6 （legislation.gov.uk の EU 指令の写しで、EUR-Lex の版ではない・2020-12-31 以後の変更の適用は無い）。逐語は第 1 項の 2 つの要の部分。要約で返ったもの: 加盟国は、不公正な条項が消費者を拘束せず、契約はその条項なしで存続できるなら存続するよう定める。第 2 項は、第三国の法を選んでも、加盟国の領域と密接な関係があれば保護を失わない。
+（注）取得時刻は 2026-12-04 15:27〜15:36 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 15:30 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。
