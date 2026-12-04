@@ -17,9 +17,8 @@ ACD-N.M-GATE.md の GATE-PROMPT の A / B) は門と同じ —— 門と同じ�
   python3 .github/scripts/prepare_effect_reading.py --check                       # 何も書かず、比較元・草案・一覧の組と sha を言う
   python3 .github/scripts/prepare_effect_reading.py --out /tmp/<名に not-a-gate>   # 3 つの file を書き、A / B の指示文を出す
   python3 .github/scripts/prepare_effect_reading.py --self-test                   # 合成の LICENSES で 8 対照 (Check 489 の表)
-  python3 .github/scripts/prepare_effect_reading.py --out /tmp/x-not-a-gate --from ACD-1.0 \
-      --section "Differences in effect from ACD-1.0, taken as a whole across ACD-1.1 to ACD-1.6:"
-      # 1.0 との読み (議題 78・乙: 全部の束の後・門の前に 1 回): 比較元を名指しの凍結版にし、一覧は CHANGES のその節だけを切り出す
+  python3 .github/scripts/prepare_effect_reading.py --out /tmp/x-not-a-gate --from ACD-1.0 --changes LICENSES/CHANGES-ACD-1.6-FROM-1.0.txt
+      # 1.0 との読み (議題 78・乙: 全部の束の後・門の前に 1 回): 比較元を名指しの凍結版にし、一覧は 1.0 からの差の別 file (議題 80・丙)
 
 **議題 71 の後** (2026-12-04): 作業中の草案の CHANGES は出す版 (SUBMISSION-TARGET・いまは 1.4) からの差なので、比較元は 1 つ前の
 凍結版 (1.5) でなく出す版になる (議題 77: 1.5 からの差は一覧の 1.5-N の項として読む)。
@@ -44,31 +43,12 @@ def _sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def section_of(changes: str, heading: str) -> str:
-    r"""CHANGES の中の見出し (行の空白を除いて一致) から、次の 2 字下げの段の前までを返す。見出しが 1 つでなければ ValueError。
-
-    >>> section_of("h\n\n  Intro:\n\n   1. a\n       b\n\n  Next para.\n", "Intro:")
-    '  Intro:\n\n   1. a\n       b\n'
-    """
-    lines = changes.split("\n")
-    hits = [i for i, ln in enumerate(lines) if ln.strip() == heading.strip()]
-    if len(hits) != 1:
-        raise ValueError(f"見出し「{heading.strip()[:60]}」が CHANGES に {len(hits)} 個 (1 つであること)")
-    out = [lines[hits[0]]]
-    for ln in lines[hits[0] + 1:]:
-        if ln.startswith("  ") and not ln.startswith("   ") and ln.strip():
-            break
-        out.append(ln)
-    while out and not out[-1].strip():
-        out.pop()
-    return "\n".join(out) + "\n"
-
-
-def reading_files(licenses: Path, from_v: str | None = None, section: str | None = None) -> tuple[str, str, dict[str, str]]:
+def reading_files(licenses: Path, from_v: str | None = None, changes_file: Path | None = None) -> tuple[str, str, dict[str, str]]:
     """(比較元の版, 草案の版, 3 つの file) を返す。組が一意に決まらなければ ValueError。
 
-    from_v (例 "1.0") を渡すと、CHANGES の冒頭の FROM でなく名指しの凍結版を比較元にする。そのときは section (見出しの語) が要り、
-    listed-changes.txt は CHANGES のその節だけを、比較元と草案を名乗る 1 行の後に置く (議題 78)。"""
+    from_v (例 "1.0") を渡すと、CHANGES の冒頭の FROM でなく名指しの凍結版を比較元にする。そのときは changes_file (その版からの差の
+    別 file・議題 80 の丙: CHANGES-ACD-<草案>-FROM-<版>.txt) が要り、その冒頭が「ACD-<草案> -- DIFFERENCES IN EFFECT FROM ACD-<版>」の形で
+    なければ止まる。listed-changes.txt はその file の全文 (切り取らない —— 1 回きりの門の経路に切り取りの論理を足さない)。"""
     drafts = [p for p in sorted(licenses.glob("ACD-*-DRAFT.txt"))
               if re.fullmatch(r"ACD-\d+\.\d+-DRAFT\.txt", p.name) and "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
     if len(drafts) != 1:
@@ -83,10 +63,12 @@ def reading_files(licenses: Path, from_v: str | None = None, section: str | None
         raise ValueError(f"{changes_path.name} の冒頭が「ACD-{v} -- CHANGES FROM ACD-<比較元> (DRAFT). …」の形でない")
     prev = m.group(2)
     if from_v is not None and from_v != prev:
-        if not section:
-            raise ValueError(f"--from ACD-{from_v} は CHANGES の FROM (ACD-{prev}) と違うので --section で一覧の節を名指す")
-        changes = (f"ACD-{v} -- DIFFERENCES IN EFFECT FROM ACD-{from_v} (DRAFT). Not part of the Dedication. "
-                   f"Extracted from CHANGES-ACD-{v}.txt.\n\n" + section_of(changes, section))
+        if changes_file is None or not Path(changes_file).is_file():
+            raise ValueError(f"--from ACD-{from_v} は CHANGES の FROM (ACD-{prev}) と違うので --changes で ACD-{from_v} からの差の file を名指す")
+        changes = Path(changes_file).read_text(encoding="utf-8")
+        head = changes.split("\n", 1)[0]
+        if not re.match(rf"ACD-{re.escape(v)} -- DIFFERENCES IN EFFECT FROM ACD-{re.escape(from_v)}\b", head):
+            raise ValueError(f"{Path(changes_file).name} の冒頭が「ACD-{v} -- DIFFERENCES IN EFFECT FROM ACD-{from_v} …」の形でない")
         prev = from_v
     prev_path = licenses / f"ACD-{prev}.txt"
     frozen = (licenses / "FROZEN.md").read_text(encoding="utf-8") if (licenses / "FROZEN.md").is_file() else ""
@@ -166,14 +148,21 @@ def selftest_errors() -> list[str]:
         older = "frozen 1.0 header\n" + RULE + "\n  1.1 Oldest clause.\n"
         (lic / "ACD-9.0.txt").write_text(older, encoding="utf-8")
         (lic / "FROZEN.md").write_text(f"{_sha(prev)}  LICENSES/ACD-9.8.txt\n{_sha(older)}  LICENSES/ACD-9.0.txt\n", encoding="utf-8")
-        (lic / "CHANGES-ACD-9.9.txt").write_text(changes + "\n  Differences from 9.0:\n\n   1. Old.\n\n  Still open.\n", encoding="utf-8")
-        p0, v0, f0 = reading_files(lic, "9.0", "Differences from 9.0:")
-        if (p0, f0["previous.txt"]) != ("9.0", "  1.1 Oldest clause.\n") or "   1. Old." not in f0["listed-changes.txt"] or "Still open" in f0["listed-changes.txt"] \
+        from10 = lic / "CHANGES-ACD-9.9-FROM-9.0.txt"
+        from10.write_text("ACD-9.9 -- DIFFERENCES IN EFFECT FROM ACD-9.0 (DRAFT). Not part of the Dedication.\n\n   1. Old.\n", encoding="utf-8")
+        p0, v0, f0 = reading_files(lic, "9.0", from10)
+        if (p0, f0["previous.txt"]) != ("9.0", "  1.1 Oldest clause.\n") or "   1. Old." not in f0["listed-changes.txt"] \
                 or not f0["listed-changes.txt"].startswith("ACD-9.9 -- DIFFERENCES IN EFFECT FROM ACD-9.0"):
-            errors.append(f"--from と --section の組: {p0} {f0}")
+            errors.append(f"--from と --changes の組: {p0} {f0}")
         try:
             reading_files(lic, "9.0", None)
-            errors.append("--from に --section が無いのに通した")
+            errors.append("--from に --changes が無いのに通した")
+        except ValueError:
+            pass
+        from10.write_text("ACD-9.9 -- CHANGES FROM ACD-9.8 (DRAFT).\n", encoding="utf-8")
+        try:
+            reading_files(lic, "9.0", from10)
+            errors.append("冒頭が 9.0 からの差を名乗らない file を通した")
         except ValueError:
             pass
         a_b = prompts(latest_prompt_gate(lic).read_text(encoding="utf-8"), str(outside))
@@ -188,17 +177,17 @@ def main(argv: list[str]) -> int:
     g.add_argument("--check", action="store_true")
     g.add_argument("--out", metavar="DIR")
     g.add_argument("--self-test", action="store_true")
-    ap.add_argument("--from", dest="from_v", metavar="ACD-X.Y", help="比較元を名指しの凍結版にする (--section と一緒に)")
-    ap.add_argument("--section", metavar="見出し", help="CHANGES の中の一覧の節の見出しの行 (--from と一緒に)")
+    ap.add_argument("--from", dest="from_v", metavar="ACD-X.Y", help="比較元を名指しの凍結版にする (--changes と一緒に)")
+    ap.add_argument("--changes", metavar="FILE", help="--from の版からの差の別 file (議題 80・丙: CHANGES-ACD-<草案>-FROM-<版>.txt)")
     args = ap.parse_args(argv)
     if args.self_test:
         errors = selftest_errors()
-        print(f"effect-reading self-test: {8 - len(errors)} passed / 8" + (f" — {errors}" if errors else ""))
+        print(f"effect-reading self-test: {9 - len(errors)} passed / 9" + (f" — {errors}" if errors else ""))
         return 1 if errors else 0
     lic = ROOT / "LICENSES"
     try:
         from_v = re.fullmatch(r"(?:ACD-)?(\d+\.\d+)", args.from_v).group(1) if args.from_v else None
-        prev, v, files = reading_files(lic, from_v, args.section)
+        prev, v, files = reading_files(lic, from_v, Path(args.changes) if args.changes else None)
         gate = latest_prompt_gate(lic)
     except ValueError as exc:
         print(f"STOP: {exc}")
