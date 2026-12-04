@@ -614,6 +614,14 @@ _MUTATIONS_TAIL.append({
     "replace": "        elif False:\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: --new-gate の版の名の置換を、ACD- の付く形だけに戻す —— 門の文の「1.5 は草案として置く」が次の版の門に 1.5 のまま"
+            "残る (2026-12-04・議題 76: 置換は版の名だけ、ただし裸の版も替える)",
+    "file": ROOT / ".github" / "scripts" / "_lib_new_gate.py",
+    "find": "    return re.sub(rf\"(?<![\\d.§\\w-]){re.escape(prev)}(?![\\d])\", v, s)\n",
+    "replace": "    return s\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
