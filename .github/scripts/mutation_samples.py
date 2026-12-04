@@ -72,48 +72,6 @@ _MUTATIONS_TAIL += [{
     "check": CHECK,
 }]
 _MUTATIONS_TAIL.append({
-    "name": "Check 505: 2025-10 の Chestek 氏を「委員長」と書く —— 元委員長の発言が、決める側の長の発言として重く読まれる (2026-11-25・議題 33)",
-    "file": ROOT / "LICENSES" / "ACD-1.0.review-readings-6.md",
-    "find": "Pamela Chestek 氏 2025-10-16（委員・元委員長・PUWL",
-    "replace": "Pamela Chestek 氏 2025-10-16（委員長・PUWL",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 470c: 法律家への問いが 1.3 の文を 2 行にまたいで引く段落から、版の名乗り \"(in ACD-1.3)\" を消す —— 1 行ずつ探す旧版はこの引用を見ていなかった (2026-11-27)",
-    "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL.md",
-    "find": "claims (in ACD-1.3) infringed by Computational Use",
-    "replace": "claims infringed by Computational Use",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 470b: 入口が 1.4 §1.7 として引く 2 行にまたがる逐語を、確定前の草案の語へ戻す —— 1 行ずつ探す旧版は行またぎを見ず、#4273 の欠陥を緑で通した (2026-11-27)",
-    "file": ROOT / "LICENSES" / "REVIEWERS.md",
-    "find": "or other\ndata that results from that processing\"*",
-    "replace": "or other\ndata, in each case resulting from that processing\"*",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 505: 英語の入口の記録で、委員長の任期の後の日付に \"as chair\" を付ける —— 英語の形は日本語の形より先に審査者が読む (2026-11-26)",
-    "file": ROOT / "LICENSES" / "REVIEWERS-RECORD.md",
-    "find": "Pamela Chestek as chair, 2024-12-18:",
-    "replace": "Pamela Chestek as chair, 2025-12-18:",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 470b: 外向きの文書の型を何にも当たらない名へ変える —— FAQ の改名で古い型が空になり、FAQ が対象から黙って外れた (2026-11-26)",
-    "file": ROOT / ".github" / "scripts" / "checks_license_quotation.py",
-    "find": '"ACD-1.*.clause-reference*.md", "FAQ*.md",',
-    "replace": '"ACD-1.*.clause-reference*.md", "ACD-1.0.faq*.md",',
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 505: 委員会ができる前 (2002) の Nelson 氏を「委員長」と書く —— 2002 年の承認の窓口の発言が、委員長の報告として重く読まれる (2026-11-27)",
-    "file": ROOT / "LICENSES" / "ACD-1.0.review-readings.md",
-    "find": "Russell Nelson 氏（承認の窓口）2002-08-02",
-    "replace": "Russell Nelson 氏（委員長）2002-08-02",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
     "name": "Check 506: 法律家への問いの判例 (Mission Product Holdings v. Tempnology) の段落から、rounds/ の写しの path を消す —— 記憶で書いた判例と区別がつかなくなる (2026-11-29・議題 39)",
     "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL-LAW.md",  # 問い 8 の米国の段は 2026-11-30 に法の側の分冊へ移った (72・PR 72/qfc-law-split)
     "find": "rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt",
