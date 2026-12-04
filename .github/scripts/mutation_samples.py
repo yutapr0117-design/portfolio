@@ -638,6 +638,14 @@ _MUTATIONS_TAIL.append({
     "replace": "    return s\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: quote_clause_binding で、同じ版の別の条に在る引用を結び違いと分けない形へ —— 「§8.5 は *…*」が §8.1 の語でも"
+            "「どこにも無い」か「版違い」と読み、名指しの条を直す型が見えなくなる (2026-12-04・submission.md の §8.5 → §8.1)",
+    "file": ROOT / ".github" / "scripts" / "quote_clause_binding.py",
+    "find": "            elif any(has(b) for k, b in vc[v].items() if k != sec):\n",
+    "replace": "            elif False:\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
