@@ -63,7 +63,7 @@ EFFECT_MARKERS_468U = (
     # 1.4 §5.2 末段 (E67)
     ("5.5", "rights in material, other than the Work, that the Dedicator makes or makes available, including a Result"),
     ("5.5", "to a service through which the Dedicator runs the Work for others"),
-    ("5.6", "nothing in Section 5.5 lets the terms it names restrict what may be done with that copy"),
+    ("5.6", "nothing in Section 5.5 lets the terms or measures it names restrict what may be done with that copy"),  # 議題 86 の D (2026-12-05)
     ("6.2", "does not restrict nominative reference, including stating truthfully"),
     ("6.3", "accompanied or was contained in the Work"),
     ("9.2", "invalid or unenforceable"),
@@ -71,9 +71,9 @@ EFFECT_MARKERS_468U = (
     ("2.7", "cumulatively, for every jurisdiction, and to the fullest extent the law permits, whether or not another is effective"),
     ("2.7", "need not determine which of them is effective"),
     # 1.4 §12.2・§11.4: 下流の受け手まで / 約束と与えないものの境
-    ("2.6", "anyone who receives the Work or anything derived from it"),
+    ("2.6", "anyone who receives the Work, anything derived from it, or a Result"),  # 議題 86 の A (2026-12-05・2.4 と同じ並び)
     ("6.4", "Section 2.5(d) is a promise not to assert; it grants no such permission"),
-    ("6.5", "nothing in it reduces what any other Section gives"),
+    ("6.5", "takes away nothing that another Section gives by its words"),  # 議題 86 の C (2026-12-05・6.1 と同じ尺度)
     # 1.4 §10.1 (T120)・§2.6 (T116)・§14.2
     ("4.1", "other than in Your capacity as a Dedicator"),
     ("10.4", "That undertaking binds that Dedicator, is subject to Section 8.2, and imposes nothing upon You"),
