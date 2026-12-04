@@ -363,6 +363,13 @@ Work（データセット、文書）である。ドイツの UrhG 42 条（`rou
 
 **ACD への当てはめの限り**: ACD-1.5 §2.2（1.4 では §4）のライセンス層は、タイでは形式の圧力を受けず、16 条の非独占デフォルトは §2.4 とも一致する（有利な面）。圧力は、§2.1（1.4 では §3）の surrender が譲渡と評価される場合の 17 条の署名書面要件と、§2.6（1.4 では §12.1）の放棄に明文根拠が無い点に限られる。45 条の衡平報酬が権利者自身の無償許諾の場面に及ぶかは未確定である。限界: 照合したのは1994年法の政府提供英訳であり、2015年・2022年改正条文（実演家人格権を含む）とタイ語正文での逐語確認は未了である。確定した法として書かない。
 
+
+### 9f. エクアドル著作権法の放棄・自由ライセンスの明文と、人格権・未知形態の留保を条文で照合した（2026-12-04）
+
+エクアドルの知的所有権法典（Código Orgánico de la Economía Social de los Conocimientos, Creatividad e Innovación・COESCCI、いわゆる Código Ingenios。Registro Oficial Suplemento N° 899、2016-12-09 公布）について、別の AI（Muse）が 2026-12-04 に CERLALC の Derecho de Autor Regional 収録本文（出典は国民議会掲載の官報 PDF）で 118 条・121 条・165 条・166 条・167 条を直接読んで照合した。165 条は *« Esta facultad podrá ejercerse mediante licencias libres, abiertas y otros modelos alternativos de licenciamiento o la renuncia. »* とし、権利の処分は自由・オープンなライセンスその他の代替的ライセンシングモデル、または放棄によって行うことができると明文で定める —— ACD-1.5 §2.1（1.4 では §3）の surrender と §2.2（1.4 では §4）のライセンスの双方に条文上の受け皿がある。ただし読んだ範囲では、165 条の « renuncia » が生じた場合の効果（権利の消滅か、公有への移行か、その形式）を定める規定は見当たらず、「エクアドルでは放棄により著作物が公有に入る」とは書かない。118 条は *« Constituyen derechos morales irrenunciables, inalienables, inembargables e imprescriptibles del autor »* とし、目録は未公表の保持・公表、父性、品位または名誉・評判を害する変形・切除・変更への反対、唯一または稀少な複製物へのアクセスであり、撤回権は含まれない。保護期間が満了すれば、目録の 1)（公表）と 3)（完全性）は第三者に対して行使できない。166 条は、移転・使用授権・第三者による利用の契約は書面でしなければならず、有償と推定されるとする。167 条は *« Se entenderán reservados todos los demás derechos así como los derechos sobre las formas de explotación inexistentes o desconocidas al tiempo de la celebración del contrato. »* と *« La transferencia de los derechos de explotación no alcanza a las modalidades de utilización o medios de difusión inexistentes o desconocidos al tiempo de la cesión. »* と定め、反対の定めが無ければ契約は10年・締結国の領域に限られる。121 条は、衡平報酬を受ける権利を *« de forma irrenunciable »*（放棄できない形で）認め、造形美術著作物の再販売への補償をその例として、強制的な集中管理に服させるとする。
+
+**ACD への当てはめの限り**: ACD-1.5 §2.6（1.4 では §12.1）の人格権の放棄は 118 条によりエクアドルでは効力を持たず、実効は §2.5(c)（1.4 では §12.2）の不行使の約束と §2.6 の同意に移るが、その約束・同意が « irrenunciables » の射程で無効とされる可能性は落とせない。167 条の未知形態の留保は、移転が未知の態様に及ばないという形であり、明示の包括条項（later devised）によっても外れるかは未確定である（条項の無効を宣言するコロンビア Ley 23 de 1982 の 183 条末段とは形が違う）。121 条の放棄できない衡平報酬には §2.1 の報酬の放棄は届かない（場面は本法が具体的に定める利用に限られる）。166 条の書面要件と有償推定が、掲示による公衆ライセンスにどう当たるかも未確定である。限界: 照合したのは2016年制定本文であり、現行統合本文（最終改正 2025-06-26）で 118 条・165 条の文言が変わっていないことは調査の側が検索表示で確認した範囲に留まる。本照合は制定本文のみを根拠にし、放棄の効果の特定（公有への移行を含む）は宿題として残す。確定した法として書かない。
+
 ---
 
 **Lost?** [`QUESTION-INDEX.md`](QUESTION-INDEX.md) indexes every worked entry in this directory by
