@@ -47,7 +47,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   assert claims that treat a permitted use as wrongful, with listed exceptions. In ACD-1.4 the exceptions cover patent infringement, trademark or name rights, false representations, and an agreed payment for providing a copy or a service other than permission to use the work. Read literally that reaches
   a claim against someone who attacks you with a tool you released
   ([`ACD-1.1-SELF-AUDIT.md`](ACD-1.1-SELF-AUDIT.md) §3zf, in Japanese). Many laws do not let a promise
-  made in advance cover deliberate harm; no lawyer has checked how far this one goes. The 1.5 draft proposes to limit that promise; it is not final and not applied.
+  made in advance cover deliberate harm; no lawyer has checked how far this one goes. ACD-1.5, which this repository applies since 2026-12-04, limits that promise to claims that treat the use as wrongful by reason of its being such a use or of what the Work contains (Section 2.5(d)); a reader at the gate of 2026-12-04 read that to leave outside it a claim against someone who attacks you with a tool you released, and no lawyer has checked that either. ACD-1.4, the version to be submitted, has no such limit.
 - **You cannot answer a patent suit by ending the suer's rights.** Retaliation clauses are absent,
   and a competitor can take the work and still sue you: under §8.2, a recipient’s participation in patent litigation leaves its existing §8.1 and §8.4 permissions in place. For any disputed implementation, check that the claim and act were covered in the first place (`ACD-1.0.against.md` #174).
 - **Check the promises you make as a dedicator.** ACD-1.4 Section 14.2 leaves your liability outside Section 14's limit if you assert a claim or exercise a right in breach of a covenant in Sections 2.5, 5, 8.6 or 12.2. This matters, for example, if you later assert a patent claim covered by Section 8.6.
@@ -172,7 +172,7 @@ narrow band where those assumptions fail together.
    single licence expression for a whole package says which licences are mixed in, not where.
 
 **You may sign the notice, and in the United States you may record it (optional).** The Dedication
-asks for no signature: an unsigned notice applies it (Section 16.2 of ACD-1.4; 1.5 draft Section 10.2). But a signed, dated
+asks for no signature: an unsigned notice applies it (Section 16.2 of ACD-1.4; Section 10.2 of ACD-1.5). But a signed, dated
 writing that identifies the Work can help where the law asks for one signature:
 
 - **United States.** The priority rule in [17 U.S.C. §205(e)](https://www.copyright.gov/title17/92chap2.html)
@@ -312,7 +312,7 @@ patent licences, know where they stop.** In 1.0 to 1.4 a contributor is a Dedica
 §8.1 reaches infringement caused by subject matter contained in the Work as made available by the Dedicator; a claim that the project infringes only
 once the contribution is merged into it can be read to fall outside the contributor's licence (errata
 [E95](ACD-1.0.errata-2.md)). Apache-2.0 names that case and ACD-1.4 does not; ACD-1.4's Section 15.1 takes the wider reading, and no
-lawyer has checked which reading a court would take. The 1.5 draft proposes changes addressing these three points; their effect has not yet passed the pinned independent-reading gate. The draft is not final or applied. Do not rely on it as a substitute for the version identified in the root `LICENSE`.
+lawyer has checked which reading a court would take. ACD-1.5, which this repository applies since 2026-12-04, changes all three: passing on or recording another person's notice with the material it applies to applies nothing unless done to apply it (Section 10.2); material submitted to a repository or forum that puts such submissions under other terms is not a Contribution (Section 1.11); and the patent licence reaches the combination of a Contribution with the material it was submitted for inclusion in (Section 2.3(a)). That last change means that a contributor, and under Section 10.4 each person on whose authority the contribution is submitted, gives more; at the gate of 2026-12-04 a reader found that ACD-1.5's list of changes does not say so (errata E98 to E105). ACD-1.4, the version to be submitted, keeps the text described above.
 
 There is nothing to register, and you do not need to tell us.
 

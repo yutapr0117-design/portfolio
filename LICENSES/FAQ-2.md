@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ-2.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-03
+last-updated: 2026-12-04
 canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) / LICENSES/ACD-1.4.txt (このリポジトリが適用する確定版・答えはこの本文に当てる) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
 
@@ -27,7 +27,7 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 | `icon.svg` | 対象 |
 | `e2e/.../homepage-baseline-chromium-linux.png` | 対象（テストの基準画像） |
 
-**自分の声や演奏を録音したものに適用するとき**（このリポジトリの BGM は AI が生成したもので、人の実演は入っていない）: 1.4 の §1.2 は Moral Rights を著作者の権利として定義する。財産的な実演家の権利は §1.5 の Covered Rights（*"rights in performances"*）に入るが、実演家の人格権（WPPT 5 条、日本の著作権法 90 条の 2・90 条の 3 など）が、Covered Rights として手放されるのか、§12 で放棄されるのか、§1.5 が除く *"personality"* の権利としてどちらにも触れられないのかを、本文が決めていない（errata E92）。1.5 草案は Moral Rights に実演家の権利を含めた（CHANGES の 2）。
+**自分の声や演奏を録音したものに適用するとき**（このリポジトリの BGM は AI が生成したもので、人の実演は入っていない）: 1.4 の §1.2 は Moral Rights を著作者の権利として定義する。財産的な実演家の権利は §1.5 の Covered Rights（*"rights in performances"*）に入るが、実演家の人格権（WPPT 5 条、日本の著作権法 90 条の 2・90 条の 3 など）が、Covered Rights として手放されるのか、§12 で放棄されるのか、§1.5 が除く *"personality"* の権利としてどちらにも触れられないのかを、本文が決めていない（errata E92）。確定した ACD-1.5 は Moral Rights に実演家の権利を含めた（1.5 の 1.5・CHANGES の 2）。
 
 **埋め込みメタデータを「別扱い」にしない**のは意図的である。AIO 層は「同じ主張がどの面でも
 一致していること」で成立しており、本文だけ自由でメタデータだけ許諾が違う、という状態は
@@ -348,7 +348,7 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
   （2026-11-27 訂正: この行は後半を落とし「だけ」と書いていた）。**§1.5 の第 1 文は開いた類である**:
   *"every right that the Dedicator holds or may come to hold in the Work … however arising, including …"* で、
   列は例示なので、営業秘密が第 1 文の内と読む側も立つ（`ACD-1.5-UNIQUE-READING.md` の §1.6 第 1 文の行・
-  1.5 草案でも同じ）。
+  確定した ACD-1.5 の 1.6 でも同じ）。
 - **約束の面（有利）**: §5.1 第 2 文 *"any claim or cause of action, whether now known or unknown, that treats as
   wrongful, or as without legal basis, a use of the Work that this Dedication permits or purports to permit"* は、
   受け手の使用を営業秘密の不正使用とする Dedicator の請求にも届く（列挙された例外 —— 特許・商標と名・虚偽の言明・
@@ -396,7 +396,7 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 - **読みの根拠**: §16.1 は *"To apply this Dedication, place a notice"* で、目的の語と「置く」行為の語を持つ。残すことはどちらにも当たらない。寄与の黙示の許諾（inbound=outbound）についても、Pamela Chestek 氏（OSI のライセンス委員会の委員・元委員長。委員会の判断ではない）は *"But implied licenses are narrowly construed and there is also some really weird, underinclusive case law around implied licenses in some circuits in the U.S."* と書いた（`license-discuss` 2025-12-08）—— 上流への寄与の話で、下流で改変して配る人のタグの話ではないが、「残しただけで適用」と扱う読みは黙示の側で、狭く解釈される向きに在る。 **⚠ 同じ通の後段は逆の向き**: 氏は、寄与した人は寄与するときに project の licence の条件を受け入れている（*"When I created my contribution I necessarily accepted the terms of the outbound license"*）と書き、条件を知り、寄与がその条件で許諾されると分かっていたことを、黙示の inbound=outbound と同じ仕組みと述べた。タグを残したまま改変して配る人にこの仕組みを当てれば、改変分を同じ条件で出したと読む側の材料になる（写し: `rounds/2025-12-license-discuss-contributor-clauses-chestek-express-observed.txt`）。
 - **どうすればよいか**: 改変分を別の条件で出すなら、タグの隣にそう書く。書かないと次の読み手には区別できない。
-- **⚠ 逆側**: これは読みであって判決ではない。残したまま配ったことを適用の表示と見る余地はある。この余地は errata E90（重さ Medium・1.4 では一部）に記録した: 1.4 の §16.2 は「Dedicator が置いた notice」に絞ったが、Dedicator は「適用する者」と定義されるので語が円を描き、この答えは本文ではなく我々の読みに頼っている。1.5 草案は、他人の notice を*それが適用している素材と一緒に*渡す・記録すること、名を挙げることは、適用するためでない限り適用でない、と本文に足した（CHANGES の 16）。errata E90 の逆側は、notice を新しい素材へ写した人はその素材に適用している（そうでないと受け手はタグに頼れない）と読む —— 写すことは 1.5 草案の除外（渡す・記録する）に当たらず、その人がその素材の Dedicator なら適用と読まれうる、までで、本文の語がそう決めるのではない。
+- **⚠ 逆側**: これは読みであって判決ではない。残したまま配ったことを適用の表示と見る余地はある。この余地は errata E90（重さ Medium・1.4 では一部）に記録した: 1.4 の §16.2 は「Dedicator が置いた notice」に絞ったが、Dedicator は「適用する者」と定義されるので語が円を描き、この答えは本文ではなく我々の読みに頼っている。確定した ACD-1.5 は、他人の notice を*それが適用している素材と一緒に*渡す・記録すること、名を挙げることは、適用するためでない限り適用でない、と本文に足した（CHANGES の 16）。errata E90 の逆側は、notice を新しい素材へ写した人はその素材に適用している（そうでないと受け手はタグに頼れない）と読む —— 写すことは ACD-1.5 の 10.2 の除外（渡す・記録する）に当たらず、その人がその素材の Dedicator なら適用と読まれうる、までで、本文の語がそう決めるのではない。
 - **本文の外の話**: 改変者の表示に依拠した受領者の主張（黙示の許諾や estoppel）は ACD の外の一般法の問題である。§2.5 は Dedicator（と、法の許す限りで §5.3 により §2.8 が名指す承継人など）の行為にしか掛からない。
 
 **これは法律の助言ではない。** 法的レビューは受けていない。
@@ -433,6 +433,6 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 - **⚠ 逆側——3 つの判決のいずれも、無償の公の約束が取消不能であるとは判断していない**: TransCore の約束は 450 万ドルの和解金と交換のもので、対価があった。De Forest では、許諾者は補償を後の精算に回していた（*"only postponing to subsequent settlement what reasonable compensation, if any, it might claim for its license"*）ので、無償の許諾が取消不能であることは判断されていない。Moderna では、¶186 で *"consent is perfectly capable of being given and then withdrawn"* とされ、2022-03-07 の言明による撤回が認められた。¶197 は、契約があれば consent に「取消不能性という付加的な次元」が生じうるとするが、Moderna の言明にはその次元が無かった。¶14 では、Pfizer/BioNTech は *"they advance no case to the effect that, in manufacturing a COVID-19 vaccine, they acted or relied on or were induced by the Pledge"* と、依拠して行為したとの主張を立てないと認めている（我々の写しに在る）。
 - **⚠ 逆側——TransCore の系統そのものの読みにくさ**: のちに委員長になった McCoy Smith 氏（2026-01〜）は、当時 Intel で BSD+Patent を提出した立場で、*"I find the Transcore line of cases, considered together, quite murky on how one determines when, and of what scope, an implied patent license exists"* と書いた（`license-review` 2016-01-21）。論じたのは黙示の特許の許諾の範囲で、約束の撤回ではないが、上の「実質は同じ」を TransCore の 1 句だけで支えるのは強すぎるという向きの材料になる。アーカイブ全体で、Moderna の誓約の撤回や、公の特許の誓約の撤回可能性を論じた通は見つかっていない（cb の採掘・2026-11-30）。
 - **英国・著作権では未確認**: 英国の著作権法で covenant not to sue が CDPA 1988 s.90(4) の「licence」に当たり、後継者を拘束するかは未確認である。Moderna は特許法 s.60 の事案で、著作権の事案ではない。
-- **1.5 草案では**: 草案の 2.5(b) が特許不行使の約束を置き、2.5(a)・(c)・(d) は別の権利・請求を扱う。2.2 が Covered Rights の許諾、2.3 が特許の許諾、2.4 が許諾を撤回不能（irrevocable）とし、7.1 が献呈そのものを撤回不能とする。TransCore の等価性の整理は、草案が許諾と約束を並べることの支えになる。
+- **確定した ACD-1.5 では**: 2.5(b) が特許不行使の約束を置き、2.5(a)・(c)・(d) は別の権利・請求を扱う。2.2 が Covered Rights の許諾、2.3 が特許の許諾、2.4 が許諾を撤回不能（irrevocable）とし、7.1 が献呈そのものを撤回不能とする。TransCore の等価性の整理は、1.5 が許諾と約束を並べることの支えになる。
 
 **これは法律の助言ではない。** 法的レビューは受けていない。

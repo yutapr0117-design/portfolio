@@ -2,7 +2,7 @@
 file: LICENSES/EXAMPLES.md
 audience: reviewers, adopters, legal, ai, human
 clause-numbers: ACD-1.4
-last-updated: 2026-12-03
+last-updated: 2026-12-04
 canonical-ref: LICENSES/ACD-1.4.txt (the text these examples read; where an example and the text differ, the text governs) / LICENSES/ACD-1.0.txt (the text posted to license-discuss, compared in section 4) / LICENSES/FAQ.md (questions and answers)
 ---
 
@@ -12,7 +12,7 @@ These short cases show how the text of ACD-1.4, the version this repository appl
 
 The facts are invented. These are examples of reading the text, not legal advice, and they do not decide how a court in any jurisdiction would apply it. Where an example and the text differ, the text governs.
 
-Section numbers are those of ACD-1.4 unless a case says otherwise. Comparisons with the unfinished 1.5 draft are not kept here.
+Section numbers are those of ACD-1.4 unless a case says otherwise. Comparisons with ACD-1.5 (frozen 2026-12-04) are kept in [`ACD-1.5-EXAMPLES-MATERIAL.md`](ACD-1.5-EXAMPLES-MATERIAL.md), not here.
 
 Examples of reading the fields of the machine-readable descriptor ([`ACD-1.4.machine.json`](ACD-1.4.machine.json)) are in [`EXAMPLES-DESCRIPTOR.json`](EXAMPLES-DESCRIPTOR.json).
 

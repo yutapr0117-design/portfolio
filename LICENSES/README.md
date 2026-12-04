@@ -31,7 +31,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **条文そのもの** | 議論された版 [`ACD-1.0.txt`](ACD-1.0.txt) / 適用中の版 [`ACD-1.4.txt`](ACD-1.4.txt)（版の一覧は下の表） |
 | この条項は何のためにあるのか（**全 82 条**） | [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) |
 | ACD-1.4（確定・提出対象）の条項は何のためにあるのか | [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md)（§1〜§8）・[`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md)（§9〜§16） |
-| 「**1.4 と 1.5 草案の効果はどこで違うのか・誰がどう確かめたか**」（文脈の無い読み手の読みと仕分け・門の印は無い） | [`ACD-1.5-EFFECT-DIFF.md`](ACD-1.5-EFFECT-DIFF.md) |
+| 「**1.4 と 1.5 の効果はどこで違うのか・誰がどう確かめたか**」（文脈の無い読み手の読みと仕分け・門の印は無い） | [`ACD-1.5-EFFECT-DIFF.md`](ACD-1.5-EFFECT-DIFF.md) |
 | 確定した 1.5 の条項は何のためにあるのか・1.4 のどの条から来たか | [`ACD-1.5.clause-reference.md`](ACD-1.5.clause-reference.md) |
 | 1.4 草案に外部資料・OSAID 1.0・opensource.org のページを当てた記録（2026-10-28） | [`ACD-1.4-RESEARCH-RECORDS.md`](ACD-1.4-RESEARCH-RECORDS.md) |
 | 「既存の X で足りるのでは」 | [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) |
@@ -88,7 +88,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **次版に反映するものの集約点（1.6）** | [`ACD-1.6-CHANGELIST.md`](ACD-1.6-CHANGELIST.md) |
 | 1.5 の変更の記録 | [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) |
 | 合議の付表（1.5・議題 56 から） | [`ACD-1.5-CHANGELIST-2.md`](ACD-1.5-CHANGELIST-2.md) —— CHANGELIST が byte の advisory を越えたので、議題ごとの突き合わせの表はこちら |
-| 1.5 草案と 1.4 を同じ架空の事実で比べる例（材料・本文役の作業場・入口からは引かない） | [`ACD-1.5-EXAMPLES-MATERIAL.md`](ACD-1.5-EXAMPLES-MATERIAL.md) |
+| ACD-1.5 と 1.4 を同じ架空の事実で比べる例（材料・本文役の作業場・入口からは引かない） | [`ACD-1.5-EXAMPLES-MATERIAL.md`](ACD-1.5-EXAMPLES-MATERIAL.md) |
 | 合議の記録の前半（1.5・議題 0〜30） | [`ACD-1.5-CHANGELIST-3.md`](ACD-1.5-CHANGELIST-3.md) —— CHANGELIST が byte の advisory を越えたので、2026-11-23〜11-25 の決定の行はこちら（議題 31 からは元の冊） |
 | 1.4 の変更の記録の分冊（外部レビューと確定前検証の前倒し） | [`ACD-1.4-CHANGELIST-REVIEWS.md`](ACD-1.4-CHANGELIST-REVIEWS.md) |
 | 1.4 の変更の記録の分冊（確定前検証（段 7）・2026-11-06） | [`ACD-1.4-CHANGELIST-VERIFICATION.md`](ACD-1.4-CHANGELIST-VERIFICATION.md) |
@@ -133,7 +133,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 「**どの未読スレッドを読んで、どの節へ運んだのか**」 | [`READ-THREADS-LOG.md`](READ-THREADS-LOG.md) —— 読了の記録（新しいものが上）。`AS-OF.md` のセルから 2026-11-15 に**無改変**で移した。2026-11-15 以前の 2 節は [`READ-THREADS-LOG-2026-11-15.md`](READ-THREADS-LOG-2026-11-15.md)（2026-11-16 に無改変で移した）。読んだ件名の一覧は `READ-THREADS.txt` と `READ-THREADS-2010.txt` |
 | 「**法的解釈の不確実性は、節ごとにどれだけ残っていて、どれだけ減ったか**」 | [`LEGAL-UNCERTAINTY.md`](LEGAL-UNCERTAINTY.md) —— 台帳（数え方・THIRD の第 18 節の記録の行の形・2026-11-16 の基準線）。数は `measure_legal_uncertainty.py` が出す |
 | 「**1.4 草案のどの条が 2 通りに読めて、どう一意にしたか**」 | [`ACD-1.4-UNIQUE-READING.md`](ACD-1.4-UNIQUE-READING.md) —— 各条の最も強い別の読みと、一意 / 試作 / 法の側の振り分け（5 人の帯・2026-11-18 に THIRD の §19 から移した） |
-| 「**1.5 草案（縮約）のどの条が 2 通りに読めて、どう一意にするか**」 | [`ACD-1.5-UNIQUE-READING.md`](ACD-1.5-UNIQUE-READING.md) —— 52 条の最も強い別の読み（5 人の小節・2026-11-24〜・出す版を 1.5 に替える前の条件は全条の行と開いた試作 0） |
+| 「**ACD-1.5（縮約）のどの条が 2 通りに読めて、どう一意にするか**」 | [`ACD-1.5-UNIQUE-READING.md`](ACD-1.5-UNIQUE-READING.md) —— 52 条の最も強い別の読み（5 人の小節・2026-11-24〜・出す版を 1.5 に替える前の条件は全条の行と開いた試作 0） |
 | 「**出す版を 1.5 に替えてよいかを、何で決めるか**」 | [`ACD-1.5-GATE.md`](ACD-1.5-GATE.md) —— 最後の門の文・読み手へ渡す指示文・固定の印・1 回だけの結果（2026-11-25・議題 29 の丁。落ちたら 1.4 のまま） |
 | 「**外部の敵対的監査（172 観点）は、どれが既知でどれが新しく、何を直したのか**」 | [`ACD-1.4-ADVERSARIAL-TRIAGE.md`](ACD-1.4-ADVERSARIAL-TRIAGE.md) —— 2026-11-01 に別の AI から届いた 1.4 草案への監査を 1 件ずつ当てた表。**AI のレビューであって法的レビューではない**。報告書の本文は置かない |
 | 「**法的効果を保ったまま、言い直しと読みの分岐を減らせるか**」 | [`ACD-1.4-CLARITY-TRIAL.md`](ACD-1.4-CLARITY-TRIAL.md) —— 1.4 草案の B3 / B13（明瞭性・解釈の負荷）の試作。草案を上書きせず、候補・試作・効果の対照・反例を置き、**反例が出ず効果の保存を条ごとに説明できたものだけ**を草案へ反映する。§10 からは [`ACD-1.4-SECOND-CLARITY-TRIAL.md`](ACD-1.4-SECOND-CLARITY-TRIAL.md)、§15 からは [`ACD-1.4-THIRD-CLARITY-TRIAL.md`](ACD-1.4-THIRD-CLARITY-TRIAL.md) に続く。1.4 の確定（2026-11-23）の後、1.5 の試作は [`ACD-1.5-CLARITY-TRIAL.md`](ACD-1.5-CLARITY-TRIAL.md)（§13 から・採否は `ACD-1.5-CHANGELIST.md` の「方針」）。n8 の前の §1〜§12（T135〜T146）は 2026-11-30 から [`ACD-1.5-EARLY-CLARITY-TRIAL.md`](ACD-1.5-EARLY-CLARITY-TRIAL.md) に在る（byte の advisory で分けた・同じ番号）|
