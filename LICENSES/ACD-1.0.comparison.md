@@ -71,7 +71,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > construction that does not assume any right subsists in the first place; and provisions that
 > follow the rights when they change hands — for the licence, the patent grant and the
 > machine-learning statement, not only for the dedication (the Unlicense and CC0 already say their
-> dedication binds heirs and successors; §2.8 extends that to Sections 4, 6 and 8 in ACD-1.0; ACD-1.4's §2.8 binds them to the whole Dedication in
+> dedication binds heirs and successors; §2.8 extends that to Sections 4, 6 and 8 in ACD-1.0; ACD-1.4's §2.8 binds them, to the fullest extent the law permits, to the whole Dedication in
 > respect of the Work, Section 6 included). These four points explain the comparison with MIT-0 and 0BSD. The table also identifies separate provisions on moral rights (§12); the four points do not exhaust the textual differences.
 >
 > **When the approved alternatives are the better choice — which is most of the time.** If the
@@ -94,7 +94,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > and Facebook. His question to the newcomer was *"could you explain why you're doing another
 > one?"* (individual capacity, not an OSI position).
 >
-> **ACD-1.0 is fungible in exactly that sense, and this is checkable rather than argued.** §10.2
+> **ACD-1.0 is fungible in exactly that sense, and so is ACD-1.4 (the version to be submitted, whose words the next sentence uses); this is checkable rather than argued.** §10.2
 > states a recipient need not give attribution or reproduce any notice; §4.3 attaches no condition to the licence and §10.1 imposes none
 > upon You in respect of the Work, other than in Your capacity as a Dedicator. *(2026-11-29: matched to the ACD-1.4 text.)* So code under ACD combines into a 0BSD project and the reverse without carrying an ACD notice:
 > there is no ACD notice-retention step in either direction. Comparing components, checking which
@@ -112,7 +112,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > another entry; it does not by itself create a benefit. Low lock-in does not work the same way for
 > the adopter: §4.5 lets anyone distribute the Work or an adaptation on other terms (though not a
 > Dedicator, to impose on its own material what §5 forbids), but for a copy
-> already made available §2.2 makes the Dedication irrevocable, so a later choice leaves the earlier
+> already made available §2.2 permits the Dedicator neither to withdraw the Dedication nor to impose further terms, so a later choice leaves the earlier
 > grant in place, and adopting ACD is not cheap to reverse. *(2026-11-30: this said until then that
 > anyone who later regrets choosing ACD can relicense outward freely, which made adopting it cheap to
 > reverse; that was wrong as to the copies already released.)*
@@ -187,7 +187,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > | **the right itself** | what if a relevant right does not subsist? | **§9** — addresses subsistence expressly | the rights under which permission is needed and granted; absence of an express subsistence provision does not create a right |
 >
 > *(The table quotes ACD-1.0. ACD-1.4 limits §6.1 to the Dedicator's Covered Rights and the patent
-> claims Section 8 reaches (§2.7), words §6.4 as no enforceable claim against You, to the fullest
+> claims Section 8 reaches (§2.7), words §6.4 as no enforceable claim against You under this Dedication or under any Covered Right of the Dedicator, to the fullest
 > extent the law permits, and has §8.4 reach a claim only where the infringing feature results from
 > the content of the Work.)*
 >
@@ -291,8 +291,8 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > §1.7 defines Computational Use to include reproduction, extraction, normalisation, indexing,
 > retrieval, analysis and TDM, *and* training, fine-tuning, evaluation, alignment and
 > distillation, *and* the making, distribution and use of any resulting model, weights,
-> embeddings or outputs. Because it is a defined term, §6.1 permits all of it in one sentence (so far as the Dedicator's
-> rights reach, in ACD-1.4's words) and
+> embeddings or outputs. Because it is a defined term, §6.1 permits all of it in one sentence (so far as *"the Covered Rights of the Dedicator, and the patent
+> claims Section 8 reaches, are concerned"*, in ACD-1.4's words) and
 > §8.4 follows it into patents. In ACD-1.4 the term is used in §5.2, §6.1, §6.4 and §8.4.
 > An amendment can introduce or change a shared definition as well as add a clause. Its
 > operative uses and interactions must be checked before claiming that ACD alone has that structure.
@@ -397,7 +397,7 @@ rule of thumb であって規則でもない。**
 > | The 2012 objection to CC0 | ACD-1.0 |
 > |---|---|
 > | The patent carve-out **weakens estoppel defences** | §2.5 builds estoppel deliberately: the Dedicator declares that reliance "is the purpose of this Dedication and not merely a foreseeable consequence of it", covenants not to assert that, "for want of consideration or formality, this Dedication is revocable or ineffective" （**1.0 は "revocable, unsupported, or otherwise ineffective" と述べていた** —— 1.1 の圧縮で "unsupported, or otherwise" が落ちた。**意味は "ineffective for want of consideration" に吸収されており、この答えは後継でも成立する**）, and "is estopped from doing so to the extent the law of any jurisdiction gives that principle effect." Where CC0's language was said to erode the defence, §2.5 is drafted to supply it |
-> | The carve-out **puts users on notice** of patent risk, raising exposure | There is no carve-out to give notice of. §8.1 grants a patent licence; §8.4 extends it to computational use, models and outputs; §8.3 states in terms that nothing "reserves, preserves, or leaves unaffected any patent right of the Dedicator", because "a dedication that gives away copyright while withholding patent" leaves the recipient exposed (ACD-1.0's words; ACD-1.4 §8.3 reads *"Nothing in this Dedication, as to those acts, reserves, preserves, or leaves unaffected any patent claim they reach."*, the acts being those §8.1 and §8.4 describe) |
+> | The carve-out **puts users on notice** of patent risk, raising exposure | There is no carve-out to give notice of. §8.1 grants a patent licence; §8.4 extends it to computational use and to models and outputs resulting from it, where the infringing feature results from the content of the Work; §8.3 states in terms that nothing "reserves, preserves, or leaves unaffected any patent right of the Dedicator", because "a dedication that gives away copyright while withholding patent" leaves the recipient exposed (ACD-1.0's words; ACD-1.4 §8.3 drops that rationale and reads *"Nothing in this Dedication, as to those acts, reserves, preserves, or leaves unaffected any patent claim they reach."*, the acts being those §8.1 and §8.4 describe) |
 > | Fixing it would require a new version CC could not then produce | Not applicable — ACD-1.0 was drafted with §8 in place from the first published version |
 >
 > **A third objection, found on re-reading the archive in 2026-09, is the one this instrument was
@@ -573,7 +573,7 @@ rule of thumb であって規則でもない。**
 >    and will have to argue for ours. ACD-1.0 §1.5's open definition supports competing readings, so
 >    the gap is not proof of exclusion.
 >    (Whether licensing a trade secret has legal meaning was itself questioned in OpenMDW's
->    review, so the advantage is contested rather than settled.) *(2026-11-29, for the version to be submitted: ACD-1.4 still names no trade-secret right, but §5.1's second sentence, present from 1.2, is a covenant not to assert *"any claim or cause of action, whether now known or unknown, that treats as wrongful, or as without legal basis, a use of the Work that this Dedication permits or purports to permit"*, whose listed exceptions (patent infringement, trademark rights or rights in a name, a false statement or representation, an agreed payment) do not include trade secrets, so it reaches a trade-secret claim against a recipient's use. It is a covenant, not an express trade-secret grant. Calling a defendant a third party does not by itself preserve a claim: §1.6 defines You by exercising permission, and §5.1 contains no exception for that label. Claims about acquisition or other conduct require their own scope and timing analysis. The rights §2.7 leaves untouched are rights held by other rightsholders, not every claim the Dedicator holds against another person — `FAQ.md` A31.)*
+>    review, so the advantage is contested rather than settled.) *(2026-11-29, for the version to be submitted: ACD-1.4 still names no trade-secret right, but §5.1's second sentence, present from 1.2, is a covenant not to assert *"any claim or cause of action, whether now known or unknown, that treats as wrongful, or as without legal basis, a use of the Work that this Dedication permits or purports to permit"*, whose listed exceptions (patent infringement, trademark rights or rights in a name, a false statement or representation, a payment You agreed to make for providing a copy or for a service that is not permission to use the Work) do not include trade secrets, so it reaches a trade-secret claim against a recipient's use. It is a covenant, not an express trade-secret grant. Calling a defendant a third party does not by itself preserve a claim: §1.6 defines You by exercising permission, and §5.1 contains no exception for that label. Claims about acquisition or other conduct require their own scope and timing analysis. The rights §2.7 leaves untouched are rights held by other rightsholders, not every claim the Dedicator holds against another person — `FAQ.md` A31.)*
 > 3. **Both have institutional stewards.** ACD-1.0 has one individual (adverse fact #10).
 >
 > **Where ACD-1.0 differs, and it is not only in its favour.**
@@ -629,8 +629,8 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 §11.3 に当たる行為（Dedicator が著作し、推奨し、承認し、後援し、または関係があるとの偽りの表示・2026-11-29 に本文の列に揃えた）へ §12.1 の放棄も §12.2 の約束と同意も及ばないと定め、
 その利益は *"survives all three"* と書く。
 
-**1.0 の形（記録として・書き換えない読み）**: 1.0 の §12.2 は「人格権が放棄不能である法域では
-1.0 の §12.1 に代えて不行使を約束する」で、1.0 の §12.5 が外すのはその約束だけだった。だから 1.0 では、
+**1.0 の形（記録として・書き換えない読み）**: 1.0 の §12.2 は「人格権が著作者に一身専属し、譲渡不能であり、または放棄不能であると法が定める法域では
+1.0 の §12.1 に代えて不行使を約束する」（2026-12-04: 1.0 の本文の 3 つの条件に合わせた。前は「放棄不能」だけを書いていた）で、1.0 の §12.5 が外すのはその約束だけだった。だから 1.0 では、
 放棄が有効な法域で虚偽の帰属に対抗する利益も**放棄されていて**、残るのは**法そのものが放棄を
 認めない法域だけ** ——つまり **どのみち渡せなかった場所でだけ残った**。
 
@@ -641,7 +641,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
   適合はライセンスごとに判断される。
 - **1.0 には不利な読みが在った。** 虚偽の帰属に対抗する人格権が、パリでは残りカリフォルニアでは
   放棄される —— **法域による非対称は、審査者が「一貫していない」と読みうる。**
-  1.0 の §12.1 / §12.2 の設計（放棄できるところは放棄する）から必然的に出るものだったが、
+  1.0 の §12.1 / §12.2 の設計（人格権が一身専属・譲渡不能・放棄不能とされる法域以外では放棄し、そうした法域では不行使を約束する）から必然的に出るものだったが、
   **必然であることは、そう読まれないことを意味しない。** 偽りの著作者表示に対抗する利益については、ACD-1.4 は §12.5 でこの非対称を外した。
   **逆側**: §12.5 の外の人格権では、§12.1 の放棄が効くかどうかは今も法域で違う。ACD-1.4 の
   §12.2 の約束と同意は、§12.1 が効くかどうかに関わらずどの法域でも与えられる（*"whether or not Section 12.1 has effect there"*）ので、その差を埋めるが、約束・同意が放棄と同じ強さで効くかは法域の法による（B1）。
