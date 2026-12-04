@@ -11,6 +11,8 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (照らす本文) / .github/scripts/sc
 
 草案（または凍結した本文）の内部の整合の候補を全数で数える: (A) 定義した語の使用、(B) 定義していない大文字の語、(C) 参照の宙づり（条・(x)・節が無い）、(D) 名指した条にその名詞が無い参照、(E) 優先の文（notwithstanding / subject to / except as / prevails ほか）と互いに相手を名指す対、(H) 保全の文（nothing in … reduces what any other Section gives）の範囲の中の制限の文、(G) 定義した 1 語の語の小文字の普通の用法、(F) 事柄の語の束（人格・プライバシー・名前／撤回不能／法の許す限り／責任／特許／人格権／寄与／通知／保証）ごとの条と語形。
 
+2026-12-05 に足した欄: (I) 3 項以上の並びの後ろの修飾（last antecedent か series-qualifier かが割れる候補・in each case で全部に掛けた並びは除く）、(J) 並びの包含（ある条の並びが別の条の並びの真部分集合 —— 1 項が落ちた候補・台帳 LH-5 の型）、(K) 中身を借りる参照（as Section N states / that Section N reaches / anyone Section N names を名指した条の頭と並べる・台帳 L3 の材料）、(L) 受け手に義務を課す形の文（4.1 の「課さない」と当てられない候補・1.6 / 1.4 / 1.0 とも 0）。
+
 ## Why
 
 オーナー（2026-12-04）「人間の法的レビューが不要になるように、法的な隙や矛盾を「５人」で無くしてください」。議題 81（甲・5/0/0）で、本文の内部の整合を機械が全数で数える役を機械層が持った。決める側の型は Fontana 氏 2014-04-13 の *"different sections covering similar subject matter … subtle contradictions"*（採掘の献策）。(H) は 1.5 の門の読みの席 A が 6.1 と 6.5 で指した型（保全と制限が同じ範囲に在り、どちらが勝つかが割れる）を全数にした。
@@ -19,7 +21,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (照らす本文) / .github/scripts/sc
 
 - `python3 .github/scripts/scan_draft_integrity.py` —— いまの草案の全欄
 - `python3 .github/scripts/scan_draft_integrity.py --summary LICENSES/ACD-1.4.txt` —— 各欄の件数を 1 行で（版の比べ）
-- `python3 .github/scripts/scan_draft_integrity.py --self-test` —— 8 対照（Check 489 の表）
+- `python3 .github/scripts/scan_draft_integrity.py --self-test` —— 12 対照（Check 489 の表）
 
 ## Constraints
 
