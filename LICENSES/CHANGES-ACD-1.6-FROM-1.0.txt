@@ -1,0 +1,385 @@
+ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
+
+  ACD-1.0 is the version posted to the OSI license-discuss list on 2026-08-26.
+  This list compares this draft with ACD-1.0 as a whole: each item states the
+  net difference between the two texts, not the change made in each version
+  between them. Where a difference came in with ACD-1.1 to ACD-1.4 and was taken
+  out again later, it is not an item; such differences are named at the end. The
+  differences from ACD-1.4, the version to be submitted, are in
+  LICENSES/CHANGES-ACD-1.6.txt, and the changes from ACD-1.0 to ACD-1.4 are
+  explained version by version in LICENSES/REASONS-1.0-TO-1.4.md. Each item
+  names the item of LICENSES/CHANGES-ACD-1.6.txt that states the same change
+  from ACD-1.4, and the version it came in with.
+
+  Each item states which way its effect goes compared with ACD-1.0: wider or
+  narrower for recipients, and heavier or lighter for the person who gives or is
+  bound. A direction here can be the opposite of the direction that
+  LICENSES/CHANGES-ACD-1.6.txt states for the same change, because the version
+  compared is different. That happens for four items, named here first: the
+  combination of a Contribution (item 8 below: heavier for contributors
+  than ACD-1.0, lighter than ACD-1.5); the patent licence for a Result (item
+  9: narrower for recipients than ACD-1.0, wider than ACD-1.4); silence,
+  delay, and non-enforcement (item 21: wider for recipients than ACD-1.0,
+  narrower in words than ACD-1.4); and the names under which a modified text of
+  this Dedication may be distributed (item 28: narrower for such a
+  distributor than ACD-1.0).
+
+  The items cover every item of LICENSES/CHANGES-ACD-1.6.txt. The paragraph at
+  the end names what came in with ACD-1.1 to ACD-1.4 and is not in this draft,
+  or is kept only in part. It was found by going through the items of that list
+  one by one, so a difference that came in with ACD-1.1 to ACD-1.4 and was taken
+  out again without an item of that list naming it would not be found this way;
+  a reading that compares ACD-1.0 with this draft as a whole is to be made
+  before this draft is offered for submission. The words that items 1.5-12,
+  1.5-18, 1.5-21 and 1.5-32 take out were already in ACD-1.0, so they are items
+  here, not entries in that paragraph.
+
+  Differences in effect from ACD-1.0, taken as a whole:
+
+   1. Sections 1.2 and 1.3 (item 1.5-1; ACD-1.5): a Dedicator is each person who
+      applies the Dedication, whether or not a right subsists, and as to each
+      Dedicator the Work is the material that Dedicator applied it to. ACD-1.0's
+      Section 1.3 said "each person or entity applying this Dedication to the
+      Work, to the extent that person or entity holds or may hold Covered Rights
+      in it". Heavier and lighter for a person who publishes material in which
+      that person holds no right, who is now bound by the covenants and
+      protected by Section 8; wider for recipients, who may rely on those
+      covenants against that person.
+
+   2. Section 1.3, last sentence, and Section 1.12 (item 1.5-3; ACD-1.5): a
+      person bound as a successor or transferee is not a Dedicator as to what
+      that person holds otherwise than from the Dedicator, and utility models
+      are named. ACD-1.0's Section 8.1 granted under "every patent claim owned
+      or controlled by the Dedicator, now or in future", and its Section 2.8
+      bound "the Dedicator's successors, assigns, heirs, and personal
+      representatives, and any person to whom a Covered Right or a patent claim
+      in the Work is transferred". Narrower for recipients: a company that
+      succeeds the Dedicator licenses only what it holds from the Dedicator, not
+      its own claims. Wider for recipients as to utility models, which ACD-1.0
+      did not name.
+
+   3. Section 1.5 (item 1.5-2; ACD-1.5): Moral Rights include a performer's.
+      ACD-1.0's Section 1.6 spoke of "the rights of an author". Wider for
+      recipients; heavier for a performer who applies the Dedication.
+
+   4. Section 1.8 (item 1.5-4; ACD-1.5): a Result may result from the Work
+      directly or indirectly. ACD-1.0 had no defined Result; its Sections 1.7
+      and 8.4 spoke of a "model, parameter set, weight, embedding, or output
+      resulting from" the processing. Wider for recipients as to what results
+      indirectly. Heavier for an individual whose voice, likeness, or personal
+      data is in the Work, through the covenant in Section 2.5(d) (item 13),
+      which reaches a use of any Result.
+
+   5. Section 1.11 (item 1.5-20; ACD-1.5): a Contribution is any material
+      submitted to a Dedicator, repository, or forum that offers the Work with a
+      notice of the Dedication, and not material submitted to a repository or
+      forum that puts such submissions under other terms. ACD-1.0's Section 1.9
+      spoke of "any work of authorship" that a person submits "to the Dedicator
+      or to a repository or forum the Dedicator maintains". Wider for recipients
+      as to material that is not a work of authorship, and as to a repository or
+      forum that offers the Work but that the Dedicator does not maintain.
+      Narrower for recipients as to a submission to a place that puts
+      submissions under other terms, which ACD-1.0 reached if the Dedicator
+      maintained the place.
+
+   6. Section 2.1, third sentence (item 1.5-26; ACD-1.5): the right to
+      remuneration surrendered is one "under the Covered Rights". ACD-1.0's
+      Section 3.2 spoke of "any right to compensation, remuneration, levy, or
+      royalty arising from any use of the Work". Heavier for the Dedicator and
+      wider for recipients: the right need not arise from a use of the Work. On
+      the other side, a right to remuneration that is not a right under the
+      Covered Rights falls outside the surrender, where ACD-1.0's words reached
+      any such right arising from any use of the Work: narrower for recipients
+      as to such a right. Neither text limits it in time (errata E96).
+
+   7. Sections 2.2 and 7.1, database extraction and withdrawal (item 1.5-32;
+      errata E105): ACD-1.0's Section 7.2 said "You may extract and re-utilise
+      the whole or any substantial part of the contents of the Work, repeatedly
+      and systematically, without limit and without condition", and its Section
+      2.2 said "The Dedicator may not withdraw it". Neither phrase is in this
+      draft; Section 2.2 licenses "all Covered Rights for any purpose
+      whatsoever" and names "extract, re-utilise", and Section 7.1 says "This
+      Dedication is made irrevocably". Narrower in express words for recipients;
+      the effect is likely kept.
+
+   8. Sections 2.3(a) and 10.4 (items 1.5-5, 1.5-17 and 1.6-1; ACD-1.5 and this
+      draft): the patent licence reaches the combination of a Contribution with
+      the material it was submitted for inclusion in, taken as that material
+      stood when the Contribution was first included in it or, if it never was,
+      when it was submitted, and it reaches an infringement on any theory; the
+      maker who submits a Contribution and every person on whose authority it is
+      submitted are each a Dedicator of it. ACD-1.0's Section 8.1 reached
+      infringement "caused by subject matter contained in the Work as made
+      available by the Dedicator" and did not name the combination (whether it
+      reached it was a divided reading, as in ACD-1.4; errata E95), and its
+      Section 2.6 made "the person making it" a Dedicator of a Contribution.
+      Wider for recipients; heavier for contributors and for those on whose
+      authority they submit, whom ACD-1.0 did not name. Narrower for recipients
+      as to a person who made a Contribution but does not submit it, a
+      contractor whose code a client submits for example, if ACD-1.0's "the
+      person making it" is read as the maker; the words are open to reading it
+      as the person making the submission.
+
+   9. Section 2.3(b) (item 1.5-6; ACD-1.4 and ACD-1.5): as to a Result, the
+      patent licence reaches a feature that the Work teaches or embodies, that
+      is extracted from its content, or that is learned from its content.
+      Narrower for recipients than ACD-1.0: its Section 8.4 granted under every
+      claim "that would be infringed by Computational Use of the Work or by the
+      making, having made, use, offering for sale, sale, importation, or other
+      transfer of any model, parameter set, weight, embedding, or output
+      resulting from that use", whatever caused the infringement, and ACD-1.1 to
+      ACD-1.3 kept those words; a model or output that infringes a claim of the
+      Dedicator for a reason unrelated to what it took from the Work was within
+      ACD-1.0's words and is outside this draft's. Wider for recipients only as
+      against ACD-1.4, as item 1.5-6 states.
+
+  10. Section 2.4 (item 1.5-7; ACD-1.5): everyone who receives the Work,
+      anything derived from it, or a Result holds the licences directly from the
+      Dedicator. ACD-1.0's Section 4.6 said that a person who exercises a
+      permission granted there is You in their own right, and its Section 5.3
+      let anyone who receives the Work from You, directly or indirectly, rely on
+      the covenants. The same in effect for recipients of the Work, on our
+      reading of those two sections; wider for recipients of a Result, which
+      ACD-1.0 did not name.
+
+  11. Sections 2.5(a) and 4.1 (item 1.5-19; ACD-1.5): as to a model or an
+      output, a covenant and an absence of conditions. ACD-1.0's Section 6.4
+      said: "No model, parameter set, weight, embedding, or output derived from
+      Computational Use of the Work is encumbered by this Dedication or by any
+      Covered Right of the Dedicator, and You owe nothing in respect of any of
+      them." Narrower in form for recipients: a covenant binds the Dedicator and
+      those Section 7.2 names, where ACD-1.0 stated that no right encumbers
+      them.
+
+  12. Sections 2.5(c) and 2.6 (items 1.5-8 and 1.6-3; ACD-1.5 and this draft):
+      the Dedicator waives the Dedicator's Moral Rights and consents to acts
+      that would infringe them, and covenants not to assert or exercise any
+      Moral Rights in the Work against You, and not to authorise or assist any
+      other person to do so; each is given in its own right and for every
+      jurisdiction (Section 2.7). Wider for recipients than ACD-1.0, under
+      which, where the waiver in its Section 12.1 operated, the Dedicator waived
+      and agreed not to assert Moral Rights in the Work, and, where it did not,
+      its Section 12.2 left only a covenant not to exercise them; neither
+      promise reached authorising or assisting another person, and ACD-1.0 gave
+      no consent. Heavier for a company that applies the Dedication, which may
+      not help its employee-authors bring such a claim against a recipient.
+
+  13. Section 2.5(d) (items 1.5-8 and 1.5-9; ACD-1.2 to ACD-1.5): a covenant not
+      to assert a claim, other than under a Covered Right, that treats a use of
+      the Work or of a Result as wrongful by reason of its being such a use or
+      of what the Work contains, including a claim under a right of privacy,
+      publicity, or personality. ACD-1.0 had no such covenant: its Section 5.1
+      covered "any Covered Right" only. Wider for recipients and heavier for the
+      Dedicator than ACD-1.0, even with the limit by reason that ACD-1.5 added,
+      which narrows only what ACD-1.2 to ACD-1.4 gave.
+
+  14. Section 3.2 (item 1.5-29; ACD-1.5): no representation that a right
+      subsists in a part of the Work generated by an automated system, and none
+      asserted in it. ACD-1.0's Section 9.2: "The Dedicator makes no
+      representation that any right subsists in any part of the Work, and
+      asserts no right in Machine-Generated Material", with Machine-Generated
+      Material defined in its Section 1.8. The same in effect, unless Section
+      8.1 is read more narrowly than ACD-1.0's statement about any part; then
+      heavier for the Dedicator.
+
+  15. Sections 4.1, 4.3, 4.4 and 5.1 (item 1.5-10; ACD-1.5): nothing is imposed
+      in respect of a Result as well as of the Work, and a person bound under
+      Section 7.2 is named where the absence of conditions does not reach.
+      ACD-1.0's Section 10.1 imposed "no condition, obligation, restriction, or
+      requirement upon You in respect of the Work". Wider for recipients as to a
+      Result. Heavier for a person to whom a right is transferred and who passes
+      the Work on, as to what Section 5 forbids imposing: ACD-1.0's Section 2.8
+      named a transferee as bound by "Sections 3, 4, 6, and 8", and whether its
+      Section 5.3 bound a transferee as an "assign" is a divided reading (errata
+      E49); this direction assumes it did not.
+
+  16. Section 5.2 (item 1.5-11; ACD-1.5): the covenant on technological measures
+      speaks of a copy that has been made available, and authorises
+      circumvention for the purpose of a use. ACD-1.0's Section 5.2(a): the
+      Dedicator will not "apply, or assert rights in respect of, any
+      technological measure that restricts access to or use of the Work, or
+      invoke any law concerning the circumvention of such measures against You".
+      Narrower for recipients: ACD-1.0 spoke of the Work without the limit to a
+      copy made available. Wider for recipients: ACD-1.0 promised not to invoke
+      the law against circumvention but authorised nothing.
+
+  17. Sections 5.1 and 5.4 to 5.6 (items 1.5-13 and 1.6-5; ACD-1.4 to this
+      draft): Section 5.4 lists what the covenants in Sections 2.5(d) and 5.1 do
+      not reach: anything done under rights in a trademark or a name, other than
+      under a right of privacy, publicity, or personality; a claim for a false
+      statement or representation, and an obligation not to make a false
+      representation that Section 6.3 describes; a payment agreed for a copy or
+      for a service that is not permission to use the Work; and a term about a
+      Contribution asked of the person submitting it. As to Section 5.1, heavier
+      for recipients than ACD-1.0, whose Section 5.2(b) stopped every obligation
+      imposed by collateral means and excepted nothing; ACD-1.0's Section 2.6
+      also said that no instrument, assignment, or agreement "may be required of
+      them as a condition of the Contribution being accepted", so heavier for a
+      contributor, of whom a term that does not restrict use of the Work or of a
+      Result may now be asked. Narrower for recipients of a service that
+      provides a copy, as to terms other than those about that copy (Section
+      5.5(b)). As to Section 2.5(d), wider for recipients: ACD-1.0 had no
+      covenant as to claims other than under Covered Rights, so these exceptions
+      limit a promise that ACD-1.0 did not make.
+
+  18. Section 6.1 (item 1.5-15; ACD-1.5): the Dedication gives nothing by
+      implication beyond what its words give. ACD-1.0's Section 11.4 said "It
+      reaches nothing else", and its Section 8.3 said that any reading that
+      would leave the recipient exposed to the Dedicator's patents "is to be
+      rejected". Narrower for recipients: a defence resting on an implied
+      licence is lost, and ACD-1.0's direction to reject a reading that leaves
+      recipients exposed to patents is gone (see also item 30).
+
+  19. Section 6.3, second sentence (item 1.5-14; ACD-1.5): omitting attribution
+      alone is not a false statement. ACD-1.0's Section 11.3 had no such
+      sentence; its Section 10.2 said "You need not give attribution". Wider for
+      recipients in express words.
+
+  20. Section 6.4 (item 1.6-4; this draft): the permission that the law requires
+      for another person's personal data, likeness, voice, or performance
+      contained in the Work is not the Dedicator's to give in the Dedicator's
+      capacity as a Dedicator. ACD-1.0's Section 11.4 said so of the personal
+      data, likeness, voice, or performance of any person, the Dedicator's own
+      included (errata E43), and without the limit of capacity. The same in
+      effect for recipients as to what this Dedication gives under those laws;
+      as to the Dedicator's own claims under a right of privacy, publicity, or
+      personality, see item 13.
+
+  21. Section 7.1 (item 1.5-27; ACD-1.5): nothing lets a further term or
+      restriction, silence, delay, or non-enforcement by the Dedicator narrow
+      what the Dedication gives as to any copy of the Work that has been made
+      available. ACD-1.0's Section 2.2 said the Dedicator "may not impose any
+      further term, condition, or restriction, in respect of any copy of the
+      Work that has been made available" -- the same limit to a copy made
+      available, but nothing on silence, delay, or non-enforcement. Wider for
+      recipients.
+
+  22. Section 7.2 (items 1.5-23 and 1.6-2; ACD-1.5 and this draft): the whole
+      Dedication binds successors and transferees, and a later exclusive
+      licensee of a Covered Right or a Patent Claim is bound if it is or becomes
+      entitled to enforce it, or to recover for its infringement, against
+      others. Wider for recipients than ACD-1.0, whose Section 2.8 bound only a
+      person to whom a right is transferred, and only as to Sections 3, 4, 6 and
+      8 (errata E46 and E49). A person entitled to exercise or enforce the
+      Dedicator's Moral Rights after death is bound as to Sections 2.5(c) and
+      2.6, "however that entitlement arose"; ACD-1.0's Section 12.4 bound such a
+      person as to "the covenant in Section 12.2" only, which applied only where
+      its Section 12.1 did not: wider for recipients. ACD-1.0's Section 2.8
+      sentence that "A transferee takes subject to them" is not repeated:
+      narrower in express words only.
+
+  23. Section 7.4 (item 1.5-28; ACD-1.5): anyone who receives the Work, anything
+      derived from it, or a Result, from anyone, may rely on the covenants in
+      Sections 2.5, 5.1, 5.2, and 5.3. ACD-1.0's Section 5.3 let the covenants
+      in its Sections 5.1 and 5.2 "be relied upon by You and by anyone who
+      receives the Work from You, directly or indirectly", and did not name its
+      Section 12.2. Wider for recipients of a derived work or a Result, and as
+      to the covenant on Moral Rights.
+
+  24. Sections 8.1 and 8.2 (item 1.5-21; ACD-1.4 and ACD-1.5): the warranties
+      and the kinds of loss are named in shorter lists, and Section 8.2 names
+      the use of a Result. ACD-1.0's Section 13.1 named "TITLE, NON-
+      INFRINGEMENT, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY,
+      OR ABSENCE OF ERRORS OR DEFECTS", and its Section 14.2 limited a liability
+      that cannot be excluded "to the greatest extent that law permits".
+      Probably heavier for the Dedicator, who loses that sentence and the longer
+      lists, although Section 8.2 still limits liability to the fullest extent
+      the law permits; lighter as to the use of a Result. In addition, Section
+      8.2(c) leaves outside the limit liability for asserting a claim, or
+      exercising a right, in breach of Sections 2.5, 5.1, 5.2, or 5.3, where
+      ACD-1.0's Section 14.1 limited all liability "ARISING OUT OF THIS
+      DEDICATION", breach of a covenant included: heavier for the Dedicator;
+      wider for recipients, who may recover for such a breach without that
+      limit. ACD-1.4 already did the same, so the list of differences from
+      ACD-1.4 has no item for it.
+
+  25. Section 9.1 (item 1.5-12; ACD-1.5): the covenant not to assert a narrower
+      reading is left out, and Section 9.1 governs the reading. ACD-1.0's
+      Section 5.2(c): the Dedicator will not "assert that any permission granted
+      here is narrower than Section 15.1 requires it to be read". Narrower for
+      recipients: the promise is gone, so a successor may argue for the narrower
+      of two readings without breaking a covenant. Unlike ACD-1.4, ACD-1.0 did
+      not place liability for breaking that covenant outside its limit of
+      liability: its Section 14.1 limited all liability "arising out of this
+      Dedication".
+
+  26. Section 10.1 (item 1.5-22; ACD-1.5): the suggested notice says that the
+      work is provided as is, and points to Section 2.5(d). ACD-1.0's Section
+      16.1 suggested "No rights are reserved and no conditions are imposed.
+      Machine learning and text and data mining are expressly permitted, and a
+      patent licence is granted." No difference in what is given: the notice is
+      an example.
+
+  27. Section 10.2 (items 1.5-16 and 1.5-31; ACD-1.5): passing on or recording
+      another person's notice, or mentioning the Dedication, applies it to
+      nothing unless done to apply it. ACD-1.0's Section 16.2 said that where a
+      work is accompanied by the identifier "or by a reference to this
+      Dedication by name, that is sufficient notice of these terms, and the
+      terms apply in full", without saying who placed it. Narrower for
+      recipients: a person who passes on a notice does not apply the Dedication
+      by doing so. A notice is sufficient where a Dedicator places it (item
+      1.5-31), and ACD-1.0's Section 16.2 did not say who places it: narrower
+      for a recipient where someone other than a Dedicator placed the notice.
+
+  28. Section 10.5 (item 1.5-30; ACD-1.1 to ACD-1.5: the Steward from ACD-1.1,
+      the identifier rule from ACD-1.4, distribution of a new version by anyone
+      from ACD-1.5): a modified text may not be distributed under a name
+      containing "Autonomous Commons Dedication" or an identifier containing
+      "ACD-" followed by a digit, and a new version that the Steward publishes
+      may be distributed by anyone. ACD-1.0's Section 16.4 barred a modified
+      text only "under the name "Autonomous Commons Dedication" or under the
+      identifier "ACD-1.0"", and named no Steward. Narrower for a person who
+      distributes a modified text under another identifier of the form "ACD-"
+      and a digit; wider for a person who distributes a new version that the
+      Steward publishes. These govern the text as a document, not the Work.
+
+  29. Readings accepted in ACD-1.5 (items 1.5-24 and 1.5-25): they limit or
+      qualify the items above and apply as against ACD-1.0 in the same
+      direction, except that (i) a person to whom a right or claim is later
+      exclusively licensed, and who is bound by Section 5.1 (item 1.5-25(b)),
+      was not named at all in ACD-1.0, whose Section 2.8 bound a transferee as
+      to "Sections 3, 4, 6, and 8" (see item 22); and (ii) the marking that
+      excludes material from being a Contribution is made when it is submitted
+      (Section 1.11), where ACD-1.0's Section 1.9 spoke of material a person
+      "marks as not being a Contribution" without saying when: narrower for a
+      contributor, who cannot mark it later; wider for recipients.
+
+  30. Sentences left out (item 1.5-18; ACD-1.4 and ACD-1.5): ACD-1.0's preamble
+      (marked "informative; not part of the operative terms"), its Section 8.3
+      ("Nothing in this Dedication reserves, preserves, or leaves unaffected any
+      patent right of the Dedicator in respect of the Work"), the purpose
+      sentences of its Sections 6.5 and 12.3, its Section 9.2's "this Dedication
+      adds nothing to Your existing freedom and takes nothing away", its Section
+      9.4's "This Section is not a disclaimer of the fact of origin", and its
+      Section 16.3's "It is not specific to any project, person, organisation,
+      jurisdiction, or field of endeavour" are not in this draft. Narrower in
+      express words for recipients; the same in effect only so far as these
+      sentences granted or reserved nothing of their own (ACD-1.0's Section 8.3
+      directed a reading).
+
+  Introduced in ACD-1.1 to ACD-1.4 and not in this draft, or kept only in part
+  (the version that introduced each is from LICENSES/REASONS-1.0-TO-1.4.md):
+
+    * ACD-1.4 Section 16.4: "Section 16.4 applies to a new version distributed
+      under that exception as it applies to this text" (ACD-1.4; errata E80).
+      Not in this draft; Section 10.5 lets anyone distribute a new version that
+      the Steward publishes, and that version carries its own terms.
+
+    * ACD-1.4 Section 5.1, second sentence, and Section 5.2(d): a covenant not
+      to assert any claim that treats a permitted use as wrongful, and one not
+      to assert the Dedicator's rights of privacy, publicity, or personality
+      (ACD-1.2). Kept in part: Section 2.5(d) carries both, limited to a claim
+      resting on the use as such or on what the Work contains (see item 13).
+
+    * ACD-1.4 Section 8.4: a feature that "results, in whole or in part, from
+      the content of the Work" (ACD-1.4). Replaced by Section 2.3(b) (see item
+      9).
+
+    * ACD-1.4 Section 6.4: "no enforceable claim arises against You" as to a
+      model or an output (ACD-1.1 to ACD-1.4, rewriting ACD-1.0's "is
+      encumbered"). Now a covenant and an absence of conditions (see item 11).
+
+    * ACD-1.4 Section 5.2(b): the exception for a payment for "a service that is
+      not permission to use the Work" (ACD-1.2), which reached a service only
+      where no copy is provided. Replaced by Section 5.5(b) (see item 17).
+
