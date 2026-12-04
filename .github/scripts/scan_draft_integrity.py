@@ -20,6 +20,8 @@ that seem to address the same issue"* (採掘の献策)。人が 1 条ずつ読�
       全部に掛かる (series-qualifier) かが割れる候補。"in each case" で全部に掛けた並びは割れないので数だけ出す。
   (J) 並びの包含: ある条の並び (the Work or anything derived from it) が、別の条の並び (the Work, anything derived from it, or a Result) の
       真部分集合 —— 同じ対象を列べるつもりで 1 項が落ちた候補 (台帳 LH-5 の 2.4 ↔ 2.6 の型)。
+  (K) 中身を借りる参照 (「as Section N states」「that Section N reaches」「the persons Section N names」ほか) を、名指した条の頭と並べる
+      —— 名指した条が名指した文の前提どおりのことを言っているかを人が読む (台帳 L3 の全数の材料)。
   (F) 事柄の語の束 (採掘の献策): 束ごとに、その語を持つ条と、条ごとの語形。束の中で同じ事柄を違う語形で言う所が読む候補。
 
 **測っていないもの**: 候補が効果の違いや矛盾を生むか。それは本文・ドシエ・読み手 (法域 × 法理の席) が読む。
@@ -76,6 +78,10 @@ SERIES = re.compile(r"(" + _ITEM + r"(?:,\s+" + _ITEM + r"){1,},?\s+(?:or|and)\s
 _LITEM = r"(?:(?:an?|the|any|each)\s+)?[A-Za-z][\w'-]*(?:\s+[a-z][\w'-]*){0,3}"
 _LIST = re.compile(r"(" + _LITEM + r"(?:,\s+" + _LITEM + r")*,?\s+(?:or|and)\s+" + _LITEM + r")")
 _LSTOP = {"now", "in future", "whether", "known", "unknown"}  # 時と範囲の副詞の並びは対象の並びでない
+# (K) 中身を借りる参照 (「as Section N states」「that Section N reaches」「the persons Section N names」ほか): 名指した条が名指した文の前提どおりの
+#   ことを言っているかを人が読む (台帳 L3 の全数の材料)。名指した条の、借りる動詞の目的に当たる文を並べる
+BORROW = re.compile(r"\b(?:as|what|that|which|whom|anyone|the persons?)\s+(?:Sections?\s+)(\d+\.\d+)(?:\(([a-z])\))?\s+"
+                    r"(states?|provides?|describes?|reach(?:es)?|names?|binds?|gives?|requires?|permits?)\b")
 # 定義した 1 語の語を、小文字で普通の意味に使う所 (定義の語か普通の語か読みが割れる候補・(G))
 LOWER_OK = {"you", "dedication"}  # you は定義語の小文字形が文中に出ない (文頭以外の you は無い前提で数えない)・dedication は名の一部
 
@@ -123,7 +129,7 @@ def _forms(term: str) -> list[str]:
 def scan(text: str) -> dict[str, list]:
     cl = clauses(text)
     terms = defined_terms(cl)
-    out: dict[str, list] = {k: [] for k in "ABCDEFGHIJ"}
+    out: dict[str, list] = {k: [] for k in "ABCDEFGHIJK"}
     for term, home in sorted(terms.items(), key=lambda kv: [int(x) for x in kv[1].split(".")]):
         pat = re.compile(r"\b(?:" + "|".join(re.escape(f) for f in _forms(term)) + r")\b")
         users = [k for k, t in cl.items() if k != home and pat.search(t)]
@@ -185,6 +191,13 @@ def scan(text: str) -> dict[str, list]:
         for m in SERIES.finditer(t):
             if len(re.split(r",\s+(?:or\s+|and\s+)?|\s+(?:or|and)\s+", m.group(1))) >= 3:
                 out["I"].append((key, m.group(3), " ".join(m.group(0).split())[-140:]))
+    out["K"] = []
+    for key, t in cl.items():
+        for m in BORROW.finditer(t):
+            tgt = m.group(1)
+            if tgt in cl and tgt != key:
+                snip = t[max(0, m.start() - 80):m.end() + 30]
+                out["K"].append((key, " ".join(snip.split()), tgt, m.group(3), cl[tgt][:110]))
     out["J"] = []
     lists = []
     for key, t in cl.items():
@@ -246,6 +259,8 @@ def render(path: Path, res: dict[str, list]) -> str:
     amb = [x for x in res["I"] if x[1] != "in each case"]
     lines.append(f"\n## (I) 並びの後ろの修飾 {len(amb)}（最後の項だけか全部かが割れる候補・in each case で全部に掛けた並び {len(res['I']) - len(amb)} は除く）")
     lines += [f"- §{k}（{w}）: …{s}" for k, w, s in amb]
+    lines.append(f"\n## (K) 中身を借りる参照 {len(res['K'])}（名指した条が名指した文の前提どおりのことを言っているか —— 台帳 L3 の材料）")
+    lines += [f"- §{k} 「…{s}」 → §{tg}（{verb}）: {head}…" for k, s, tg, verb, head in res["K"]]
     lines.append(f"\n## (J) 並びの包含 {len(res['J'])}（ある条の並びが別の条の並びの真部分集合 —— 1 項が落ちた候補）")
     lines += [f"- §{k1} {a} ⊂⊃ §{k2} {b}" for k1, a, k2, b in res["J"]]
     gl = defaultdict(list)
@@ -265,7 +280,7 @@ def summary(res: dict[str, list]) -> str:
     return (f"定義語 {len(res['A'])}（使われない {unused}）/ 未定義の大文字の語 {len({w for _k, w in res['B']})} / 参照の宙づり {len(res['C'])} / "
             f"名指した条に名詞が無い {len(res['D'])} / 優先の文 {len(res['E'])}（全体に掛かる {glob}）/ 事柄の束 {len(res['F'])} / "
             f"定義語の小文字の用法 {len(res['G'])} / 保全の範囲の中の制限の文 {len(res['H'])} / "
-            f"並びの後ろの修飾 {sum(1 for x in res['I'] if x[1] != 'in each case')} / 並びの包含 {len(res['J'])}")
+            f"並びの後ろの修飾 {sum(1 for x in res['I'] if x[1] != 'in each case')} / 並びの包含 {len(res['J'])} / 中身を借りる参照 {len(res['K'])}")
 
 
 def selftest_errors() -> list[str]:
@@ -282,7 +297,7 @@ def selftest_errors() -> list[str]:
             "  3.2  Section 3 adds no condition, and nothing in it reduces what any other Section gives. Any request,\n"
             "       preference, or expectation that binds You is void. Any model, weight, or output, in each case made here, is free.\n\n"
             "  3.3  Anyone who receives the Work, anything derived from it, or a Result may act.\n\n"
-            "  3.4  Anyone who receives the Work or anything derived from it may speak.\n")
+            "  3.4  Anyone who receives the Work or anything derived from it may speak, except as Section 2.1 states.\n")
     res = scan(text)
     errs = []
     if [(t, bool(u)) for t, _h, u in res["A"]] != [("Work", True), ("Unused Thing", False)]:
@@ -304,6 +319,8 @@ def selftest_errors() -> list[str]:
         errs.append(f"(I) 並びの後ろの修飾: {res['I']}")
     if not any({k1, k2} == {"3.3", "3.4"} for k1, _a, k2, _b in res["J"]):
         errs.append(f"(J) 並びの包含: {res['J']}")
+    if not any(k == "2.2" and tg == "2.1" for k, _s, tg, _v, _h in res["K"]) and not any(tg == "2.1" for _k, _s, tg, _v, _h in res["K"]):
+        errs.append(f"(K) 中身を借りる参照: {res['K']}")
     names = {n for n, _h, _f in res["F"]}
     if not {"撤回不能", "法の許す限り"} <= names:
         errs.append(f"(F) 事柄の束: {names}")
@@ -318,7 +335,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {10 - len(errs)} passed / 10")
+        print(f"draft integrity self-test: {11 - len(errs)} passed / 11")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
