@@ -389,10 +389,12 @@ MUTATIONS_ARCHIVE7 = [
     "name": "Check 468a: ドシエが草案として引く逐語を草案に無い語へ変える (any similar right → any different right) —— 旧版は"
             " errata の「N.M draft」しか見ず、ドシエの他の面の注記が後の試作で古くなっても黙っていた (2026-11-12・portfolio-00 の提案)。"
             "2026-11-26: FAQ の書き直しで anchor の文が過去形 (「だった」) の段に入り、468a の過去の形の除外に掛かって SURVIVED になったので、"
-            "過去形の印の無い引用 (jurisdictions の 1.4 草案の訳文の条) へ移した。2026-11-30: 同段を現行法に即して言い換えたため、同じ文書の草案の「any similar right」の引用へ移した (草案として名指す引用の照合という対象は同じ)",
-    "file": ROOT / "LICENSES" / "ACD-1.0.jurisdictions.md",
-    "find": "*\"any similar right\"*",
-    "replace": "*\"any different right\"*",
+            "過去形の印の無い引用 (jurisdictions の 1.4 草案の訳文の条) へ移した。2026-11-30: 同段を現行法に即して言い換えたため、同じ文書の草案の「any similar right」の引用へ移した (草案として名指す引用の照合という対象は同じ)。"
+            "2026-12-04: 1.5 の確定でドシエがその引用の前置きを「1.5 草案」→「ACD-1.5」へ直し、468a の照らしの外へ出て SURVIVED (anchor は残る型)。"
+            "468a が「N.M 草案」として照らす FAQ-2 の 1.4 の逐語 (11-24 に MISSED だった当の引用) へ移した",
+    "file": ROOT / "LICENSES" / "FAQ-2.md",
+    "find": "*\"a payment You agreed to make\"*",
+    "replace": "*\"a payment You agreed to receive\"*",
     "check": CHECK,
 },
     {
