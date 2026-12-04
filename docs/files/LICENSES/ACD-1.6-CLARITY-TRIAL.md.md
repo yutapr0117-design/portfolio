@@ -1,0 +1,39 @@
+---
+file: LICENSES/ACD-1.6-CLARITY-TRIAL.md
+audience: ai, human (新卒), 監査人, 第三者全般
+last-updated: 2026-12-04
+canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md / LICENSES/ACD-1.6-DRAFT.txt / LICENSES/ACD-1.5.txt
+---
+
+# LICENSES/ACD-1.6-CLARITY-TRIAL.md
+
+## What
+
+1.6 草案に入れる変更の試作。試作ごとに Before / After、欠陥、逆側、反例、外向きの冊への当て、測定、採否を書く。§1 は T174（2.1 の補償の権利の時点・errata E96）、§2 は T175（2.3(a) の組み合わせの相手の時点・errata E99）。
+
+## Why
+
+ACD-1.5 は 2026-12-04 に確定・凍結し、このリポジトリに適用した。作業場は `ACD-1.6-DRAFT.txt` へ移った。1.5 の試作の冊（`ACD-1.5-CLARITY-TRIAL.md`）は 1.5 の記録なので、1.6 の試作は新しい file に書く（議題 64 の条件）。進め方は議題 70（束で回す・1 件ごとの型）。
+
+## How (usage)
+
+新しい試作は「## N. T番号 —— …」の形で足す。どの項目を試作するかは `ACD-1.6-CHANGELIST.md` の「取り込む項目の全数」の表の行が決め、採否は合議で決めて表の状態の列を同じ commit で直す。
+
+## Constraints
+
+- 草案を上書きしない。採った試作だけを草案・`CHANGES-ACD-1.6.txt`・CHANGELIST の表へ同じ commit で入れる。
+- 試作の番号は新しい種なら T186 から。1.5 の冊と全数の表が既に振った番号（T153〜T155・T170〜T185）はそのまま使う。
+
+## Change impact
+
+- 試作の file を名で決め打ちしている道具がこの file を読むかは、機械層が確かめる。
+
+## Audience-specific notes
+
+### For AI agents（次担当）
+
+- 「先に決めるもの」の列（全数の表）に依存が書かれた行は、その行の採否を後に回す（例: T176 は T180 と束 1 の 2.3 の試作の後）。
+
+### For human engineers（新卒レベル）
+
+ライセンスの次の版の文を書き直す試作のノート。
