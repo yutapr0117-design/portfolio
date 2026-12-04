@@ -31,7 +31,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 - **You give up credit.** Nobody has to keep your name or any notice (§10.2). If they keep a notice that came with the work, ACD-1.4 §11.3 says that doing so does not represent that you endorsed their version. You may ask for credit, but a request creates no obligation (Section 10.3 of ACD-1.4; earlier versions say the same under another number); §11.3 leaves a false claim of authorship or endorsement outside the Dedication’s reach.
 - **You may also give up claims for uses that happened before you applied it.** §3.2 makes the surrender in §3.1, and any waiver under §3.3, for the full term, and has it include
   *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*, and nothing in it
-  limits that to uses after you apply ACD (errata [E96](ACD-1.0.errata-2.md)). Whether a claim that has already arisen
+  limits that to uses after you apply ACD (errata [E96](ACD-1.0.errata-2.md); the third sentence of Section 2.1 of ACD-1.5 has the same reach). Whether a claim that has already arisen
   can be given up this way is for the law where you would bring it; no lawyer has checked it. If you have a claim
   against someone who used the work before, take advice before you apply the text.
 - **You give up more patent rights than most licences ask.** Section 8.1 reaches infringement caused by subject matter in the Work as you made it available; Section 8.4 separately reaches Computational Use and resulting data — check which claims and acts each covers. The patent licence has no condition
@@ -135,7 +135,7 @@ narrow band where those assumptions fail together.
    question. Under ACD-1.4 Section 1.4, each dedicator acts separately within the rights they hold or may hold. One person's ineffective application does not invalidate another's. If other people contributed, read [FAQ A13](FAQ.md).
    If a dataset includes another person's voice, likeness or personal data, identify any permissions needed for that material separately. Under ACD-1.4 Section 11.4, applying ACD to rights you own in the dataset does not supply those permissions.
 2. **Choose a version, and copy its text unchanged.** OSI has approved none of these:
-   - **ACD-1.4** ([`ACD-1.4.txt`](ACD-1.4.txt)) — frozen 2026-11-23; fixed before the one-time gate existed; the version to be submitted until a later version is submitted; open errata in [`ACD-1.0.errata.md`](ACD-1.0.errata.md).
+   - **ACD-1.4** ([`ACD-1.4.txt`](ACD-1.4.txt)) — frozen 2026-11-23; fixed before the one-time gate existed; the version to be submitted until a later version is submitted; open errata in [`ACD-1.0.errata.md`](ACD-1.0.errata.md) and [`ACD-1.0.errata-2.md`](ACD-1.0.errata-2.md).
    - **ACD-1.5** ([`ACD-1.5.txt`](ACD-1.5.txt)) — frozen 2026-12-04; applied to this repository (root [`LICENSE`](../LICENSE)); it rewrites ACD-1.4 in fewer words (3,479 words and 52 clauses, against 5,879 and 80); the version to be submitted will be a later version that builds on it (1.6 or 1.7), and until then ACD-1.4 remains the version to be submitted; at a gate on 2026-12-04 one of two readers found two differences in effect from ACD-1.4 that its list of changes names but whose effect it does not state; open errata include E98 to E105.
    - **ACD-1.6 or ACD-1.7** — not frozen yet; no gate has been read; the version the steward intends to submit, after OSI's announced update to its Code of Conduct; no errata yet.
 
