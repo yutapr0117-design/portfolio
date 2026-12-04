@@ -334,3 +334,24 @@ NOSA 2.0 の審査の写し（rounds/ の nosa の 23 分冊）の中に、ど�
 **この節が establish しないこと。** 授権した者を献呈者にする条が審査で受け入れられること。1.11 条 の除外が OSD 上の問題を生むこと。
 
 **反映**: 1c（1.6 の変更の一覧の項 17〔累積・授権した雇用主の特許〕と項 20〔他の条件の下の寄与は ACD の下で何も受けない・答えは §10.4 の示す約束・責任は §8.2〕に向きと前例を書く・本文役へ）/ 1.6 の表の前例の列（G8 = §1.527・G6 = §1.527 と readings-2 §1.232）。
+
+## 1.528 AI の素材のライセンスと、人格・パブリシティの権利 ——「データのライセンスでは、それらの権利が行使されないようにする必要がある」（Sado 氏 2024-09・参加者）と「著作権以外の条の評価には学びが要る」（Berkus 氏 2024-09）（1.6 の表の G11・G12・2026-12-04）
+
+**方法**: 1.6 の全数の表で、採掘の「決める側の前例」の列が「未」だった束 2 の 2 行を埋める。
+- **G11**: 1.5 草案の 2.5(d) の人格の約束が、*"a use of the Work or of any Result"* と 1.8 の *"directly or indirectly"* で、間接に得た Result にも及ぶ。席 B は MEDIUM と PARTLY LISTED を付け、声を録った人が、そこから学んだモデルを蒸留したモデルの合成音声に人格権を主張できない、と書いた。
+- **G12**: 1.5 草案の 5.4(a) が、名の例外を *"other than under a right of privacy, publicity, or personality"* で狭めた。席 B は MEDIUM を付け、日記の著者が人格に基づく名の権利を頼れない、と書いた。
+決める側の文は、言葉を変えて当てても見つからなかった。license-review と 2022〜26 の license-discuss で、publicity / personality right / right of privacy / likeness の語を、決める側の差出人に絞って当てた。当たったのは、広告への名の使用を禁じる BSD 型の条と、CC0 の FAQ の引用だけだった。AI の審査の手順の会話（2024-09・23 通）に、どの冊からも引かれていない通が 3 通在ったので、rounds/ に置いた。
+
+| 発言 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| [*"For example, Creative Commons licenses specify the waiver of moral rights, publicity rights, privacy rights, etc., so..  with data licenses, it will be necessary to ensure that these rights are not exercised."*](rounds/2024-09-license-review-ai-process-sado-publicity-data-licenses-observed.txt#L29-L31) | Shuji Sado 氏 2024-09-08（Open Source Group Japan 会長・決める側ではない） | AI のデータのライセンスでは、人格権・パブリシティ・プライバシーの権利が行使されないことを確かめる必要がある |
+| [*"some training data might include publicity rights or other such rights. If these rights are not addressed in the license, it will be challenging to ensure free use."*](rounds/2024-09-license-review-ai-process-sado-training-data-publicity-observed.txt#L47-L50) | Sado 氏 2024-09-09（同じ会話） | 学習データはパブリシティの権利を含みうる。ライセンスが扱わなければ、自由な利用は難しい |
+| [*"the license eval on this list has been within the framework of copyright law.  I suspect that I lot of us would need some education on how to evaluate non-copyright terms; I know that I will."*](rounds/2024-09-license-review-ai-process-berkus-non-copyright-education-observed.txt#L26-L28) | Josh Berkus 氏 2024-09-09（同じ会話。この時の役はこの節では確かめていない） | 審査は著作権の枠で行われてきた。著作権以外の条の評価には学びが要る |
+
+**ACD への当て。** (1) **G11・G12 の向き（1.6 の一覧へ）**: 1.5 が、人格の約束を Result と間接の受け手に広げ、名の例外から人格の権利を外したのは、Sado 氏の「データのライセンスでは、それらの権利が行使されないようにする」の向きである。受け手の自由な利用を守る側に動いた。1.6 の一覧の項 4・9・10・13 には、この向きと、個人の側の費用（席 B: 声の録音を出した人・日記の著者）を両方書く。費用の側の答えは 1.5 の 6.3（虚偽の推薦・表示の除外）で、どこまで残るかも書く。(2) **B8**: 委員長（当時）の Chestek 氏は同じ会話で、委員会は著作権以外の条を評価できると書いた（`board-decisions.md` §2g・B8）。Berkus 氏の文は、その評価に学びが要ると認めた側である。ACD の人格の条は、審査者に「新しい種類の条」として読まれうる。
+
+**逆側。** (1) Sado 氏は決める側ではなく、文は AI の審査の手順を論じた会話の中の一般論で、ACD の形を支持したものではない。(2) Chestek 氏は 2026-06-23 に、人格権の条を足すことを *"mission creep"* と名指した（B8 の行）。ライセンスが人格の権利に手を伸ばすこと自体が、範囲の外と読まれうる。2024 年の Sado 氏の文より新しく、決める側の文である。(3) 人格・パブリシティの権利は、多くの法域で放棄や不行使の約束に限りがある。2.5(d) の約束が効かない所では、Sado 氏の言う「自由な利用」は本文では守れない（`ACD-1.0.jurisdictions.md`）。(4) 席 B が挙げた個人の費用は、1.5 の一覧に書かれていない（PARTLY LISTED）。
+
+**この節が establish しないこと。** 1.5 の広げ方が審査で受け入れられること。Sado 氏の文が OSI の立場であること。
+
+**反映**: 1c（1.6 の変更の一覧の項 4・9・10・13 に、人格の約束を Result と間接に広げた向き・名の例外の狭まり・個人の費用・6.3 の除外を書く・本文役へ）/ B8（Sado 氏 2024-09 を支えの側、Chestek 氏 2026-06-23 の mission creep を逆側に並べる・ドシエ役へ）/ 1.6 の表の前例の列（G11・G12 = 0〔決める側〕・参加者の文は §1.528）。
