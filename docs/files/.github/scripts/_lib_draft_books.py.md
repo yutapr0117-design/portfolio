@@ -25,6 +25,8 @@ consistency の Check 470 の枝で回る（`draft_books_state(LICENSES)`・自�
 - 冊が在るかだけを見て、冊の行が草案の変わった条を全部覆うかは見ない。
 - 直前の凍結版は確定の順で 1 つ前（CHANGES の FROM ではない）—— 1.6 の CHANGES が 1.4 からの差になっても、草案の出発点は 1.5。
 
+- 動かした条ごとの読みの行（`uncovered_changed_clauses`・議題 73 のドシエの条件・ADVISORY）: 草案が直前の凍結版から動かした条ごとに、作業版の UNIQUE-READING に「- §N」の行が 1 つ以上在るかを数える。冊が在るだけの BLOCKING は 11-19 の 468ac の型なので足した。草案から消えた条は数えない。本体は BLOCKING の自己検査（6 対照）で守る。
+
 ## Change impact
 
 冊の名の形を変えたら `BOOKS` と `_lib_draft_counts.stale_draft_quotes` の glob を両方直す。

@@ -309,6 +309,12 @@ def run(ctx):
         _bst470e = _books_self470()
         check(_ok470e and not _bst470e, f"Check 470 (作業版の読みの冊): {_msg470e}",
               f"Check 470 (作業版の読みの冊): {_msg470e} / 自己検査: {_bst470e}", blocking=True)
+        # 議題 73 のドシエの条件 (ADVISORY): 冊が在るだけでなく、草案が動かした条ごとに UNIQUE-READING の「- §N」の行が在る
+        from _lib_draft_books import uncovered_changed_clauses
+        _chg470f, _unc470f = uncovered_changed_clauses(ROOT / "LICENSES")
+        check(not _unc470f, f"Check 470 (読みの冊の行・ADVISORY): 草案が凍結版から動かした {len(_chg470f)} 条に、作業版の UNIQUE-READING の「- §N」の行が在る",
+              f"Check 470 (読みの冊の行・ADVISORY): 動かした条 {_unc470f} に、作業版の UNIQUE-READING の「- §N」の行が無い —— 冊が在るだけでは"
+              "読みが追いつかない (11-19 の 468ac の型)。条ごとに最も強い別の読みを 1 行書く", blocking=False)
         _selfquote_470b(ROOT, check)
         _target_version_470c(ROOT, check)
         from _lib_quotation_faces import declared_faces_470d  # 本体は _lib_quotation_faces (2026-11-30 に移した)

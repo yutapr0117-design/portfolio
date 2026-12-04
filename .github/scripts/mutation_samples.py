@@ -632,6 +632,14 @@ _MUTATIONS_TAIL.append({
     "replace": "(?:is|are) (?:permitted",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 470: 草案が動かした条ごとの UNIQUE-READING の「- §N」の行の照らしを外す —— 冊が在るだけで読みが追いつかない形 "
+            "(11-19 の 468ac の型・議題 73 のドシエの条件・ADVISORY の本体を BLOCKING の自己検査で守る)",
+    "file": ROOT / ".github" / "scripts" / "_lib_draft_books.py",
+    "find": "    return changed, [c for c in changed if c not in rows]\n",
+    "replace": "    return changed, []\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
