@@ -18,7 +18,7 @@ mirror / 適用する面の版と日付 / binary の権利表示 / SPDX XML / �
 「1.5 草案は」の行が無くなる。出す版の名で書き直す。(2) 444m: 適用中の版を述べる行 (README・REVIEWERS・材料・1.0 の文書の
 一部) を、適用する版を決めてから読み直す。(3) Check 362: 作業中の CHANGELIST の中身を打つ mutation (468x・498 (j) など
 16 件) は、新しい CHANGELIST が空なので的を外す。確定した版の CHANGELIST を読む Check が無いので、付け替えずに退役させる
-(archive へ移すか消す)。退役の候補の名前は、この道具が最後に一覧で出す (orphan_mutations)。退役させた後、その Check の面に
+(`retire_freeze_orphans.py` が退役の群だけを消す・2026-12-04)。退役の候補の名前は、この道具が最後に一覧で出す (orphan_mutations)。退役させた後、その Check の面に
 mutation が残るか (Check 479c / 479d) も確かめる。
 
 ⚠ 作業ツリーを書き換える。commit の前に差分を読むこと。LICENSE と llms 系は版を置換するだけなので、
@@ -825,7 +825,7 @@ def main() -> int:
           f"凍結した ACD-{v}.txt で測る)。{nxt} 草案の長さの行は、{nxt} 草案が変わるまで作らない。"
           f"(2) Check 444m —— 入口の FAQ・準備した答え・submission-osd・submission-reference が「適用している」と述べる版を、"
           f"ACD-{v} を適用した事実に合わせる (道具は機械の面だけを直す)。"
-          "(3) Check 362 —— 下の既知の退役候補と手動修復候補を区別して扱う。(4) Check 311 は --date が UTC の今日より先だと sitemap の lastmod で鳴る (JST の 0:00〜9:00 の確定では、UTC の日付が追いつくまで赤い。その後に rerun する)。")
+          "(3) Check 362 —— 下の既知の退役候補と手動修復候補を区別して扱う (退役は `python3 .github/scripts/retire_freeze_orphans.py` が消す)。(4) Check 311 は --date が UTC の今日より先だと sitemap の lastmod で鳴る (JST の 0:00〜9:00 の確定では、UTC の日付が追いつくまで赤い。その後に rerun する)。")
     if not orphan_mutations():
         return 1
     print(PROBE_LINE)
