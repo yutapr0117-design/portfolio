@@ -606,6 +606,14 @@ _MUTATIONS_TAIL.append({
     "replace": "and",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 508: 適用の版について書く面で、版の名の無い文の § を適用の版に当てる枝を外す —— 確定の直後の LICENSE の "
+            "「(§10.1, §16.4, §16.6)」のような 1.5 に無い条が素通りする (2026-12-04)",
+    "file": ROOT / ".github" / "scripts" / "_lib_applied_clause_refs.py",
+    "find": "        elif sentence and not names and default and not _OTHER_DOC.search(sent):\n",
+    "replace": "        elif False:\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 

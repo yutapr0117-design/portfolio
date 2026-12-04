@@ -785,7 +785,7 @@ def run(ctx):
     from _lib_applied_clause_refs import check_rows as _rows508
     _app508, _st508, _outbad508, _n508, _nout508 = _rows508(ROOT)
     check(not _app508 and not _st508,
-          f"Check 508: 適用の面 {_n508} 冊の「ACD-x.y §N」の引用が、その版の本文に在る条を指す (自己検査 11 対照)",
+          f"Check 508: 適用の面 {_n508} 冊の「ACD-x.y §N」の引用が、その版の本文に在る条を指す (自己検査 13 対照)",
           (f"Check 508: 適用の面が版の本文に無い条を引く: {_app508[:8]} / 自己検査: {_st508}。確定の道具は版の文字列だけを置換するので、"
            "前の版の番号が残る —— 適用する版の逐条の「前の版の条」の列で対応を引いて直す (2026-12-04 に 62 か所)"), blocking=True)
     check(not _outbad508, f"Check 508 (外向き): 外向きの {_nout508} 冊の「ACD-x.y §N」(版の名の直後) が、その版の本文に在る条を指す",
