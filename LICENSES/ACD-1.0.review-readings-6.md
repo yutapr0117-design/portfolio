@@ -442,7 +442,7 @@ census の `DECIDERS` は差出人の表示名を大文字小文字を区別し�
 
 **(2) Steward の承継・消滅。** 全差出人の通のうち、本人の文の同じ文に "steward" と、"dies"・"died"・"dead"・"death"・"bankrupt"・"out of business"・"goes away"・"defunct"・"dissolved"・"orphan"・"no longer exists"・"disappear"・"ceases to exist"・"successor" のどれかが在る通は 0 通である。決める側の通を "steward" の代わりに "license author"・"licensor" でも当てた（2 通・Rosen 氏 2004-11-05 と 2006-11-15）が、どちらも Work の licensor の話で、2006 の *"What happens to the licence if So-and-so, the licensor, goes bankrupt or disappears in ten years' time?"* は Rosen 氏の文ではなく、氏が list へ転送した Janet Hope 氏の BiOS の論の引用である（答えは fork の自由）。ACD で当たるのは Work 側の ACD-1.4 の §2.8（承継人を拘束する）で、§16.5 ではない。近い文は Lawrence Rosen 氏 2012-10-05 *"Is there any license steward who would care (or is alive to care) about OSI simply making that declaration on its website"*（死んだ、または関心の無い Steward の本文を OSI が CC0 で配る案）で、承継の論ではない。CPL の Steward の役が IBM から Eclipse へ譲られた先例は、既に `review-readings-2.md` §1.226 に在る。
 
-**読み。** どちらの問いにも、試作を起こす根拠になる決める側の文は無い。ACD-1.4 の §16.5 は譲渡の後を定め、死亡・解散の後を定めない。そのとき新しい版が出なくなるだけで、各版の本文は §16.4 で固定のまま、Work の許しは §16 に依存しない（ACD-1.4 の §16.6）。
+**読み。** どちらの問いにも、試作を起こす根拠になる決める側の文は無い。ACD-1.4 の §16.5 は譲渡の後を定め、死亡・解散の後を定めない。その場合に誰が次版を出せるかは §16.5 の文言だけでは確定しない。§16.6 が Work の条件から外すのは文書の名称と Steward を扱う §16.4・§16.5 である。§16.1・§16.2 は引き続き Work への適用と通知を扱う。
 
 **逆側。** 「無い」は語の当て方の範囲での不在である。"successor license"・"orphan works" などの語の言い換えで論じた通、off-list の議論、OSI の記事は当てていない。引き上げ条項を求めない記録が、要らないという判断の記録でもない。
 
