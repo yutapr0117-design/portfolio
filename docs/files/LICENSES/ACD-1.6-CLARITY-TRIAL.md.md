@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md / LICENSES/ACD-1.6-DRAFT.txt / LIC
 
 ## What
 
-1.6 草案に入れる変更の試作。試作ごとに Before / After、欠陥、逆側、反例、外向きの冊への当て、測定、採否を書く。§1 は T174（2.1 の補償の権利の時点・errata E96）、§2 は T175（2.3(a) の組み合わせの相手の時点・errata E99）。
+1.6 草案に入れる変更の試作。試作ごとに Before / After、欠陥、逆側、反例、外向きの冊への当て、測定、採否を書く。§1 は T174（2.1 の補償の権利の時点・errata E96）、§2 は T175（2.3(a) の組み合わせの相手の時点・errata E99）、§3 は T185（7.2(b) が後の排他的ライセンシーを縛る範囲・errata E103）。
 
 ## Why
 
