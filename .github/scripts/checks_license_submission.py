@@ -97,8 +97,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        **(472h・2026-11-06)** 入口ページの版に紐づく面が SUBMISSION-TARGET の本文を指すこと。語数の行、
        "The licence itself" の行 (行数・節数)、検証コマンド、digest の値。marker を切り替えても 472 / 472f は
        `submission.md` の面しか見ず、入口ページは 1.0 を「the licence」と述べたまま緑だった (1.4 の予行で実測)。
-       あわせて QUESTIONS-FOR-COUNSEL の基準の版が LICENSE の適用する版と、objection-map の "Numbers" の基準が
-       提出対象と一致すること。
+       あわせて QUESTIONS-FOR-COUNSEL の基準の版と objection-map の "Numbers" の基準が、提出対象と一致すること
+       (質問票は 2026-12-04 の議題 84 まで適用する版を基準にしていた)。
        **(472l・2026-11-06)** 入口ページと申請日の 1 枚が OSI の FAQ として引く文が、`rounds/` の FAQ の本文に在ること。
        承認されるべき理由の先頭に置いた出典なので、語を読みやすく動かすと審査者が最初に確かめて落ちる。
        **(472q・2026-11-24・議題 25)** 提出側の面の frontmatter が、条番号の版 (`clause-numbers`) を提出対象と同じと名乗る。
@@ -709,13 +709,14 @@ def run(ctx):
         _om472h = ROOT / "LICENSES" / "ACD-1.0.objection-map.md"
         if f"**Numbers.** Clause numbers are those of {_tg472h}," not in _om472h.read_text(encoding="utf-8"):
             _bad472h.append(f"objection-map の \"Numbers\" の基準が提出対象 {_tg472h} でない")
+        # 質問票の基準は提出対象 (議題 84・2026-12-04): 問いは提出対象の語を引いて組んであるので、適用の版へ付け替えると問いの中身を偽る
+        #   (1.5 の確定で宣言だけが 1.5 になり、本文の 455 か所は 1.4 の番号のままだった)。objection-map と同じ基準
         _qc472h = ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL.md"
-        _lc472h = applied_acd_match((ROOT / "LICENSE").read_text(encoding="utf-8"))
-        if _lc472h and f"Clause numbers are those of **{_lc472h.group(1)}**" not in _qc472h.read_text(encoding="utf-8"):
-            _bad472h.append(f"QUESTIONS-FOR-COUNSEL の基準の版が適用する版 {_lc472h.group(1)} でない")
+        if f"Clause numbers are those of **{_tg472h}**" not in _qc472h.read_text(encoding="utf-8"):
+            _bad472h.append(f"QUESTIONS-FOR-COUNSEL の基準の版が提出対象 {_tg472h} でない")
         check(
             not _bad472h,
-            f"Check 472h: 入口ページの語数・行数・検証コマンド・digest が提出対象 {_tg472h} を指し、質問票の基準が適用する版を指す",
+            f"Check 472h: 入口ページの語数・行数・検証コマンド・digest と質問票・objection-map の条番号の基準が提出対象 {_tg472h} を指す",
             (f"Check 472h: 入口ページが提出対象を指していない: {_bad472h}。審査者が最初に開くページなので、"
              "SUBMISSION-TARGET を切り替えたら同じ commit で直せ"),
             blocking=True,

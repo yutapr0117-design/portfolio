@@ -526,7 +526,7 @@ _MUTATIONS_TAIL.append({
     "name": "Check 508: 適用の版について書く面で、版の名の無い文の § を適用の版に当てる枝を外す —— 確定の直後の LICENSE の "
             "「(§10.1, §16.4, §16.6)」のような 1.5 に無い条が素通りする (2026-12-04)",
     "file": ROOT / ".github" / "scripts" / "_lib_applied_clause_refs.py",
-    "find": "        elif sentence and not names and default and not _OTHER_DOC.search(sent) and not _JA_NAMED.search(sent):\n",
+    "find": "        elif (sentence or bare) and not names and default and not _OTHER_DOC.search(sent) and not _JA_NAMED.search(sent):\n",
     "replace": "        elif False:\n",
     "check": CHECK,
 })
@@ -610,6 +610,14 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / ".github" / "scripts" / "_lib_changelist_appendix.py",
     "find": "            if sec.startswith(\"付録: 確定時点の\"):\n",
     "replace": "            if sec.startswith(\"付録: 凍結時点の\"):\n",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 508 (冊の宣言・ADVISORY): 宣言の版と本文の § の番号のずれを数えない形へ —— 確定の道具が QFC の宣言だけを適用の版へ"
+            "置換し、本文の 455 か所が前の版の番号のまま残った型 (2026-12-04・議題 84) を見逃す",
+    "file": ROOT / ".github" / "scripts" / "_lib_applied_clause_refs.py",
+    "find": "        if miss[d] > 2 * miss[best] + 5:\n",
+    "replace": "        if False:\n",
     "check": CHECK,
 })
 

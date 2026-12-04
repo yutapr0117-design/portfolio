@@ -48,7 +48,8 @@ def clauses_of(licenses: Path, v: str, cache: dict) -> tuple[set[str], set[str]]
     return cache[v]
 
 
-def bad_refs(text: str, licenses: Path, cache: dict, sentence: bool = True, default: str | None = None) -> list[tuple[int, str]]:
+def bad_refs(text: str, licenses: Path, cache: dict, sentence: bool = True, default: str | None = None,
+             bare: bool = False) -> list[tuple[int, str]]:
     """(行, 「ACD-x.y §N.M」) の一覧。版の本文に無い条を引く所。sentence=False は版の名の直後の連なりだけを当てる (外向きの冊:
     ドシエの節番号「§1.35」を、同じ文の版の名の条と取り違えないため・2026-12-04 に文の単位で当てると 26 冊で 138 件の誤検出)。"""
     out = []
@@ -64,7 +65,7 @@ def bad_refs(text: str, licenses: Path, cache: dict, sentence: bool = True, defa
         if sentence and len(names) == 1:
             v = vers[0].group(1)
             refs = [(v, m.start(), m.group(1), m.group(2)) for m in _REF.finditer(sent)]
-        elif sentence and not names and default and not _OTHER_DOC.search(sent) and not _JA_NAMED.search(sent):
+        elif (sentence or bare) and not names and default and not _OTHER_DOC.search(sent) and not _JA_NAMED.search(sent):
             refs = [(default, m.start(), m.group(1), m.group(2)) for m in _REF.finditer(sent)]
         else:
             for m in vers:
@@ -117,6 +118,48 @@ def selftest_errors(licenses: Path | None = None) -> list[str]:
             if got != want:
                 errors.append(f"{name}: 期待 {want} / 実際 {got}")
     return errors
+
+
+_DECL = re.compile(r"Clause numbers are those of \*\*ACD-(\d+\.\d+)\*\*|^clause-numbers:\s*(?:ACD-)?(\d+\.\d+)", re.M)
+
+
+def declaration_fit(lic: Path, names) -> list[str]:
+    """冊の冒頭の宣言 (Clause numbers are those of **ACD-x.y** / clause-numbers:) の版で版を名乗らない § を照らした外れが、ほかの確定した版で
+    照らした外れの最小より明らかに多い冊 (外れ > 2 × 最小 + 5)。宣言と本文の番号がずれた形 (2026-12-04・議題 84: 1.5 の確定で QFC の宣言
+    だけが 1.5 へ置換され、本文の § は 1.4 の番号のまま —— 宣言 1.5 で外れ 158・1.4 なら 29)。法の条文やドシエの節の番号の外れはどの版でも
+    同じ数だけ出るので、版の間の差だけを見る。"""
+    cache: dict = {}
+    vers = sorted(m.group(1) for p in lic.glob("ACD-*.txt") if (m := re.fullmatch(r"ACD-(\d+\.\d+)\.txt", p.name)))
+    out = []
+    for n in names:
+        p = lic / n
+        if not p.is_file():
+            continue
+        t = p.read_text(encoding="utf-8")
+        m = _DECL.search(t)
+        if not m or (d := m.group(1) or m.group(2)) not in vers:
+            continue
+        miss = {v: len(bad_refs(t, lic, cache, sentence=False, default=v, bare=True)) for v in vers}
+        best = min(reversed(vers), key=lambda v: (miss[v], v != d))  # 同じ外れなら宣言の版、次に新しい版
+        if miss[d] > 2 * miss[best] + 5:
+            out.append(f"{n}: 宣言 ACD-{d} で外れ {miss[d]} / ACD-{best} なら {miss[best]}")
+    return out
+
+
+def declaration_fit_selftest() -> list[str]:
+    import tempfile
+    errs = []
+    with tempfile.TemporaryDirectory(prefix="acd-508d-") as td:
+        lic = Path(td)
+        (lic / "ACD-9.4.txt").write_text("h\n" + RULE + "\n8. A\n\n  8.4  A.\n  12.2  B.\n  16.4  C.\n", encoding="utf-8")
+        (lic / "ACD-9.5.txt").write_text("h\n" + RULE + "\n2. A\n\n  2.3  A.\n  10.2  B.\n", encoding="utf-8")
+        body = "".join(f"See §{s} here. " for s in ("8.4", "12.2", "16.4") * 4) + "And Danish law §90. "
+        (lic / "Q.md").write_text("**Which text.** Clause numbers are those of **ACD-9.5** (x).\n\n" + body, encoding="utf-8")
+        (lic / "R.md").write_text("**Which text.** Clause numbers are those of **ACD-9.4** (x).\n\n" + body, encoding="utf-8")
+        got = declaration_fit(lic, ["Q.md", "R.md"])
+        if len(got) != 1 or not got[0].startswith("Q.md: 宣言 ACD-9.5"):
+            errs.append(f"宣言と本文の番号のずれ: {got}")
+    return errs
 
 
 def check_rows(root: Path) -> tuple[list[str], list[str], list[str], int, int]:

@@ -34,3 +34,5 @@ consistency の中で回る（`check_rows(ROOT)`）。単独では `python3 -c "
 ## Audience-specific notes
 
 - 確定の日: 508 が赤くなったら、適用する版の逐条の「前の版の条」の列で対応を引いて直し、aio-guardian で照らして digest を作り直す。
+
+**2026-12-04（議題 84）**: `declaration_fit` —— 外向きの冊の冒頭の条番号の宣言（*Clause numbers are those of **ACD-x.y*** / `clause-numbers:`）の版で、版を名乗らない § を照らした外れが、ほかの確定した版の最小より明らかに多い（> 2 × 最小 + 5）冊を Check 508 の ADVISORY の枝で出す。1.5 の確定で QFC の宣言だけが 1.5 へ置換され、本文の 455 か所が 1.4 の番号のまま残った型（宣言 1.5 で外れ 158・1.4 なら 29）。法の条文やドシエの節の番号の外れはどの版でも同じ数だけ出るので、版の間の差だけを見る。
