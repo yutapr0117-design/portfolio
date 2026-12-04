@@ -83,6 +83,18 @@ def agenda_numbers(licenses: Path) -> set[str]:
             for m in re.findall(r"(?m)^\| \d{4}-\d{2}-\d{2} \| (\d+)′*\. ", p.read_text(encoding="utf-8"))}
 
 
+# 効果を法に預けた語 (L4 の覆いの照らし・2026-12-05): この語を持つ条は、法域で効かない所が無いかを台帳の L4 の行で読んでいるはず。
+#   定義の条 (第 1 節) は語の意味を決めるだけなので数えない
+LAW_WORDS = re.compile(r"\b(?:to the (?:fullest|maximum|greatest) extent (?:the law|permitted)|so far as the law|where the law|the law (?:of|does not|permits|requires)|"
+                       r"applicable law|cannot be (?:waived|excluded)|statut\w+|mandatory|non-waivable|waiv\w+|irrevocab\w+|liab\w+)", re.I)
+
+
+def uncovered_law_clauses(clauses: dict[str, str], text: str) -> list[str]:
+    """法に預けた語を持つ条 (第 1 節を除く) のうち、台帳の型に L4 を持つ行の「条」の欄が覆わない条。"""
+    cov = {c for r in rows(text) if "_bad" not in r and "L4" in r["型"] for c in re.findall(r"(?<![\d.])(\d+\.\d+)", r["条"])}
+    return [k for k, v in clauses.items() if not k.startswith("1.") and LAW_WORDS.search(v) and k not in cov]
+
+
 def summary(text: str) -> str:
     rs = [r for r in rows(text) if "_bad" not in r]
     st = Counter(("閉じた" if r["状態"].startswith("閉じた") else "残る（政策）" if r["状態"].startswith("残る（政策")
@@ -107,8 +119,10 @@ def advisory(root: Path) -> tuple[bool, str]:
         return True, f"ACD-{v} の台帳 (LEGAL-HOLES) は置かれていない"
     text = led.read_text(encoding="utf-8")
     trial = "\n".join(p.read_text(encoding="utf-8") for p in sorted(L.glob("ACD-*TRIAL*.md")))
-    errs = problems(text, clauses(drafts[0].read_text(encoding="utf-8")), trial, root)
-    head = f"ACD-{v} の台帳: {summary(text)}"
+    cl = clauses(drafts[0].read_text(encoding="utf-8"))
+    errs = problems(text, cl, trial, root)
+    unc = uncovered_law_clauses(cl, text)
+    head = f"ACD-{v} の台帳: {summary(text)}・法に預けた条のうち L4 の行が覆わない条 {len(unc)}" + (f" {unc}" if unc else "")
     return (not errs, head + ("" if not errs else f" —— 照らしの外れ {len(errs)}: {errs[:6]}"))
 
 
@@ -144,6 +158,8 @@ def selftest_errors() -> list[str]:
         for name, bad in cases.items():
             if not problems(head + bad, cl, "## T187\n## T189\n", root, {"85"}):
                 errs.append(f"{name} の外れを拾わない")
+    if uncovered_law_clauses({"2.7": "to the fullest extent the law permits", "9.3": "statutory waiver", "1.5": "waives"}, head + ok) != ["9.3"]:
+        errs.append("L4 の覆いの照らし")
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
     return errs
@@ -158,7 +174,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {11 - len(e)} passed / 11")
+        print(f"legal-holes self-test: {12 - len(e)} passed / 12")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)

@@ -21,7 +21,7 @@ def tools489(draft_version: str) -> tuple:
         (["record_read.py", "--self-test"], r"self-test: 10 passed"),
         (["check_deployed_freshness.py", "--dossier-self-test"], r"dossier reachability self-test: [1-9]\d* passed"),
         (["scan_draft_terms.py", "--self-test-spelling"], r"self-test: [1-9]\d* passed; 0 failed"),
-        (["_lib_legal_holes.py", "--self-test"], r"legal-holes self-test: 11 passed / 11"),
+        (["_lib_legal_holes.py", "--self-test"], r"legal-holes self-test: 12 passed / 12"),
         (["scan_draft_integrity.py", "--self-test"], r"draft integrity self-test: 13 passed / 13"),
         (["list_open_items.py", "--self-test-pass-fail"], r"self-test: [1-9]\d* passed; 0 failed"),
         (["list_open_items.py", "--self-test-advisory"], r"self-test: [1-9]\d* passed; 0 failed"),
