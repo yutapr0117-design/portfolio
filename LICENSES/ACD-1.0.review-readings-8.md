@@ -146,7 +146,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | [*"The OSI generally only reacts to requests for license approval, it doesn't generally approve licenses without them being submitted."*](rounds/2026-03-license-discuss-python-201-berkus-chestek-smith-observed.txt#L43-L45) | Pamela Chestek 氏 2026-03-16（在任の表の任期を 2025-03 に終えた後の通・事務所の署名） | 手続きの事実 |
 | [*"CNRI-Python-GPL-Compatible is written as a click-wrap agreement rather than a license. I don't know if this makes it non-approvable."*](rounds/2026-03-license-discuss-python-201-berkus-chestek-smith-observed.txt#L27-L28) | Josh Berkus 氏 2026-03-08（在任の表の任期を 2026-02 に終えた後の通） | 受諾の手順を持つ形への疑問。ACD §2.3 は受諾を要しないので当たらない |
 
-**ACD への当て。** (1) **英文の理由（B13）**: `SUBMISSION-MATERIALS.md` は、変更の一覧の理由の句を 2026-11-16 に外し、英語で読める理由が日本語の CHANGELIST だけになったと認め、投稿の日に英文の理由の 1 枚を作ると書く。今の委員長が別の提出に、版の違いと「なぜ変えたか」を求め、ブロックを入れ替えるだけの diff では足りないと書いた —— その 1 枚は、審査の側が実際に求める材料である。(2) **1 本の文書であること**: ACD の §3・§4・§5 は 1 つの文書の中の並んだ部分で、別々に承認を求める部分ではない。Smith 氏の「部分は承認しない」は当たらない。(3) **click-wrap**: §2.3 は受諾も同意も要しない。
+**ACD への当て。** (1) **英文の理由（B13）**: `SUBMISSION-MATERIALS.md` は、変更の一覧の理由の句を 2026-11-16 に外し、英語で読める理由が日本語の CHANGELIST だけになったと認め、投稿の日に英文の理由の 1 枚を作ると書く。今の委員長が別の提出に、版の違いと「なぜ変えたか」を求め、ブロックを入れ替えるだけの diff では足りないと書いた —— その 1 枚は、審査の側が実際に求める材料である。(2) **1 本の文書であること**: ACD の §3・§4・§5 は 1 つの文書の中の並んだ部分で、別々に承認を求める部分ではない。Smith 氏の「部分は承認しない」は当たらない。(3) **click-wrap**: §2.3 は、ACD の効力発生や許可の保有のために受領者がクリックや署名で受諾することを求めない。これは受領者の手続の話で、§12.2 で献呈者自身が与える同意とは主体も対象も異なる。
 
 **逆側。** (1) Python は既存のライセンスの新しい版で、ACD は新しいライセンスである。superseded の扱いは、承認された古い版が在るときの話で、ACD の 1.0〜1.3 は承認されていない。(2) Smith 氏の求めは、混み入った Python のライセンスの束への文で、どの提出にも課す規則として書かれていない。(3) 英文の理由を作っても、理由が審査者を納得させるかは別である。
 
