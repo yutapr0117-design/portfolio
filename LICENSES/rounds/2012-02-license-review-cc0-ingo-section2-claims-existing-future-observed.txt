@@ -1,0 +1,58 @@
+Source: OSI license-review public archive, 2012-February.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-05)
+Source-copy-mtimes-UTC: license-review-2012-February.txt=2026-10-24T12:25:29Z
+Messages: 1 selected from 30 subject-filter matches.
+Subject-filter: literal "Request for consultation with CC on patent"
+Selected-subjects: ["Request for consultation with CC on patent issue"]
+Senders: Henrik Ingo
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From henrik.ingo at avoinelama.fi  Tue Feb 21 19:24:41 2012
+From: henrik.ingo at avoinelama.fi (Henrik Ingo)
+Date: Tue, 21 Feb 2012 21:24:41 +0200
+Subject: [License-review] Request for consultation with CC on patent
+	issue
+In-Reply-To: <190A909A-7E16-4589-99A4-4DAEA1D0E476@codefab.com>
+References: <CB69341C.14368%Nigel.Tzeng@jhuapl.edu>
+	<1329848220.27113.140661039448409@webmail.messagingengine.com>
+	<190A909A-7E16-4589-99A4-4DAEA1D0E476@codefab.com>
+Message-ID: <CAKHykeu5uM5QEmVzh1H5DNpaTAFkjQ=Rro+G2xP8qdOtE-VQKw@mail.gmail.com>
+
+On Tue, Feb 21, 2012 at 8:48 PM, Chuck Swiger <chuck at codefab.com> wrote:
+> And clauses 2 (and 3, as needed) make it clear that the Affirmer has agreed to not make "associated claims and causes of action" to the work under the CC0 license against anyone.
+>
+
+
+In 2: "all of Affirmer's Copyright and Related Rights and associated
+claims and causes of action, whether now known or unknown (including
+existing as well as future claims and causes of action), in the Work."
+
+In 3: "royalty-free, [...yada yada...] and unconditional license to
+exercise Affirmer's Copyright and Related Rights in the Work"
+
+The Related Rights are enumerated in ?1 and do *not* include patent
+rights. They are only so called "Neighboring rights" ie
+"copyright-like" rights.
+
+The paragraphs 1-3 are already carefully worded such that there
+doesn't seem to be an implied patent grant/waiver, and with the
+explicit exclusion in 4a I don't see why the Affirmer would have
+agreed anything related to his patent rights.
+
+> CC0 satisfies OSD 7, because it grants (or attempts to grant, subject to local limitations about whether something actually can be placed into the "public domain") all of the rights possessed by the Affirmer to the work to everyone else.
+>
+
+By "all of the rights" you mean also patent rights? I just don't see
+it. If that was the case, maybe the text can be made clearer? The
+previously cited FAQ suggests it doesn't grant "all of the rights".
+
+henrik
+-- 
+henrik.ingo at avoinelama.fi
++358-40-8211286 skype: henrik.ingo irc: hingo
+www.openlife.cc
+
+My LinkedIn profile: http://www.linkedin.com/profile/view?id=9522559
+
+

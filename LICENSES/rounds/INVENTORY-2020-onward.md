@@ -109,6 +109,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-01 | 米国連邦巡回区 | **観測（TransCore v. ETC（Fed. Cir. 2009）の判決 PDF から手元で取り出した判示 6 文・無条件の訴えない約束は販売を authorize し消尽を起こす・形でなく何を authorize するかを問う・FAQ の特許の判例の段の法源）** | `2026-12-01-us-transcore-v-etc-2009-fed-cir-exhaustion-covenant-snapshot.txt` |
 | 2026-12-03 | ベルギー下院の採択文 | **観測（ベルギー 2022-06-19 の法の第 4 条・第 5 条・下院の第 2 読会の採択文の PDF から手元で取り出した逐語・官報の公布文は照らしていない）** | `2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt` |
 | 2026-12-04 | 英国の制定法 | **観測（CDPA 1988 s.101・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt` |
+| 2026-12-04 | EU 指令・ドイツ連邦法 | **観測（指令 96/9/EC 7 条・UrhG §87b・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-eu-db-directive-96-9-art7-urhg-87b-snapshot.txt` |
 | 2026-12-04 | ドイツ連邦法 | **観測（BGB §308 Nr.5・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-de-bgb-308-nr5-snapshot.txt` |
 | 2026-12-04 | 日本の法律 | **観測（民法 548 条の 2・著作権法 18 条・116 条・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-jp-minpo-548-2-chosakukenho-18-116-snapshot.txt` |
 | 2026-12-04 | フランスの法典 | **観測（CPI L131-2・L131-3・Code civil 1210・1211・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-fr-cpi-l131-2-l131-3-code-civil-1210-1211-snapshot.txt` |
@@ -233,6 +234,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-09-03 | `license-review` | Michael Dolan → 受領 | 上記 OpenMDW 質問への回答（名指しで応答）|
 | 2026-11-06 | **OSI の公式 FAQ（public domain / CC0 の 2 問）** | 一次資料 → 自己取得 | *"it's still not a license"* と、CC0 の最も重い懸念が clause 4(a) だったことを OSI 自身が述べている。ドシエは委員長の発言の中の URL としてしか触れていなかった |
 | 2024-12-18 | `license-review`（観測）| **Carlo Piana 氏の撤回の 1 通（PBZC 審査）→ 観測保存** | *"I stand corrected re: Pam's message on requiring legal review, bad choice of words on my side."* と *"I actually advise to use both"* が同じ 1 通に在る。2 か月間、撤回前の発言だけを不利な事実として数えていた（`ACD-1.0.against.md` #127）|
+| 2024-12 | `license-review` | **観測（license-review 2024-12 の PBZC から 1 通・Chestek 氏 2024-12-18・we do not require review by a lawyer, only recommend it / That is not a blocker）** | `2024-12-license-review-pbzc-chestek-lawyer-review-not-required-not-a-blocker-observed.txt` |
 | 2026-09-04 | `license-review` | Moming Duan → 受領 | 上記 ModelGo 質問への回答（審査履歴 4 件を引用）|
 | 2026-09-04 | `license-review` | 送信 | Dolan 氏の回答を受けた閾値問題の分解（返信なし）|
 | 2026-09-04 | `license-review` | Shuji Sado → **引用** | 我々宛ではないが、我々の質問を明示的に引いて議論を進めている |
