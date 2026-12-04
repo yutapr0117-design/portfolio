@@ -268,7 +268,7 @@ to a solution**"* として 4 段の手順を示している:
 **ACD-1.0 §8 が最も広い形を取っている当のことについて、審査者が名指しで懸念を述べた記録がある。**
 これは我々が**差別化として提示している箇所**（§8.4）に当たるので、同じ強さで書く。
 
-### 原文（McCoy Smith 氏・`license-review` 2026-05-14・ModelGo 宛）
+### 原文（McCoy Smith 氏・`license-review` 2025-05-14・ModelGo 宛）
 
 > Finally, the termination provision for patent assertions applies to Derivative Works. There's a
 > long-standing debate about whether that sort of termination is overbroad… One of the reasons why
