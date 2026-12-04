@@ -777,7 +777,7 @@ def run(ctx):
         from _lib_canonical_ref_claims import files as _crf444m, stale_claims as _crs444m, selftest_errors as _crt444m
         _crb444m, _crst444m = _crs444m(_crf444m(ROOT), _lic444m.group(1)), _crt444m()
         check(not _crb444m and not _crst444m,
-              f"Check 444m (canonical-ref): 冒頭の canonical-ref の注が「適用している」と述べる版は {_lic444m.group(1)} だけ (自己検査 6)",
+              f"Check 444m (canonical-ref): 冒頭の canonical-ref の注が「適用している」と述べる版は {_lic444m.group(1)} だけ (自己検査 7)",
               f"Check 444m (canonical-ref): 冒頭の canonical-ref の注が適用していない版を「適用している」と述べる: {_crb444m[:6]} / 自己検査: {_crst444m}。"
               "注を「出す版」か日付つきの経緯にする (確定の道具は注の向きを決められないので置換しない)", blocking=True)
 
