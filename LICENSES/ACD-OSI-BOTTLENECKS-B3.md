@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B3.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-03
+last-updated: 2026-12-04
 reachable-via: ACD-OSI-BOTTLENECKS.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical・切り出し元)
 ---
@@ -17,7 +17,7 @@ B3 の行（日本語の索引の表と、審査者向けの英語の索引）�
 
 **なぜ承認上の問題か（事実）**: Chestek 氏は 2024 年（委員長として）に長さに触れ、精読していないと明記した。2026 年（委員として）には冗長さと規定の細かさから、他者による採用を疑問視し、承認の候補として適さないようだと書いた。
 *"approximately 4500 words … **I have not read these licenses in detail**"*（2024-10-05）と
-*"It is now 3888 words, longer than the GPLv3. It is **excessively wordy** and proscriptive. These qualities mean that no one other than you will ever use this license, so it does not seem to be a good candidate for approval."*（2026-06-23・2026-11-30 訂正: 旧文は「3888 words … excessively wordy … not a good candidate for approval」と継ぎ合わせ、*"does not seem to be"* を落として断定に強めていた）。
+[*"It is now 3888 words, longer than the GPLv3. It is **excessively wordy** and proscriptive. These qualities mean that no one other than you will ever use this license, so it does not seem to be a good candidate for approval."*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L36-L39)（2026-06-23・2026-11-30 訂正: 旧文は「3888 words … excessively wordy … not a good candidate for approval」と継ぎ合わせ、*"does not seem to be"* を落として断定に強めていた）。
 **ACD-1.0 は 4,896 語**（本体 4,574）で、**両方より長い**。
 
 **測定（本体 4,574 語・2026-09-09）**
