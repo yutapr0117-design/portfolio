@@ -619,4 +619,47 @@ MUTATIONS_ARCHIVE7 = [
     "find": "| 追跡ファイル総数 | **数は書かない**",
     "replace": "| 追跡ファイル総数 | **2330**",
 },
+
+    {
+    "name": "Check 470b: 逐条の §8.4 の行が引く 1.4 §8.3 第 2 文から *as to those acts* を落とし、T99 より前の文を「いまの文」として引く形に"
+            "戻す (2026-11-23 に 470b を足したとき main に在った 1 件)",
+    "file": ROOT / "LICENSES" / "ACD-1.4.clause-reference.md",  # 2026-11-23 に改名 (合議の小議題)
+    "find": "*\"Nothing in this Dedication, as to those acts, reserves, preserves, or leaves unaffected any patent claim they reach.\"*（*as to those acts* は T99 で入った）",
+    "replace": "*\"Nothing in this Dedication reserves, preserves, or leaves unaffected any patent claim they reach.\"*",
+},
+    {
+    "name": "Check 453c: FROZEN.md に、届いた日 (12 月) と公開アーカイブの URL の月 (11 月) が合わない投稿の記録を足す —— 凍結済みの版を"
+            "出す日の段 6b は submission_gate.py がこの記録から 30 日を数えるので、形の誤りが提出の日まで見えない (2026-11-23)",
+    "file": ROOT / "LICENSES" / "FROZEN.md",
+    "find": "<!-- VENUE-DATA: license-discuss -->",
+    "replace": "<!-- VENUE-DATA: license-discuss -->\n<!-- POSTED-VERSION: ACD-1.4 2026-12-01 "
+               "https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-November/000001.html -->",
+},
+    {
+    "name": "Check 472p: 添付の本文の欄の語数を 1 つずらす —— 欄の値が再現のコマンドの出力でなくなる (2026-11-23・議題 4)",
+    "file": ROOT / "LICENSES" / "ACD-1.0.submission.md",
+    "find": " lines, 5,879 words, SHA-256 `",
+    "replace": " lines, 5,878 words, SHA-256 `",
+},
+    {
+    "name": "Check 453d: 入口の凍結の段の「pins the SHA-256 of <N> files」の数の語を 1 つずらす —— 確定の道具は数の語だけを置換し、"
+            "1.4 の確定で列挙と食い違った (2026-11-23)。数の語の後に \"files\" が続く形に anchor し、数そのものには anchor しない",
+    "file": ROOT / "LICENSES" / "REVIEWERS.md",
+    "find": "pins the SHA-256 of ",
+    "replace": "pins the SHA-256 of one ",
+},
+    {
+    "name": "Check 498 (l): redline を数えた文 (against #331) の条の数の先頭に 1 を足す —— make_redline を直して redline を作り直すと数が動く"
+            "のに、文は手で書いた数のまま残る (2026-11-23・cd の依頼)",
+    "file": ROOT / "LICENSES" / "ACD-1.0.against-2.md",
+    "find": "Counted on `REDLINE-1.0-TO-1.4.txt`: of ACD-1.4's ",
+    "replace": "Counted on `REDLINE-1.0-TO-1.4.txt`: of ACD-1.4's 1",
+},
+    {
+    "name": "Check 503: 日本語の行 (逆側の無い最初の B) に「逆側」を足し、英語の行に \"Other side:\" の句が無いままにする —— 日本語の行に逆側を足しても"
+            "英語の行が片側のまま黙ってずれた (B1・2026-11-23 の議題 7)。英語の句の書き方に依らない目印",
+    "file": ROOT / "LICENSES" / "ACD-OSI-BOTTLENECKS.md",
+    "find": f"| **{NO_OTHER_SIDE}** | ",
+    "replace": f"| **{NO_OTHER_SIDE}** | **逆側**: ",
+},
 ]
