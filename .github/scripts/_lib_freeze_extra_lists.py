@@ -66,3 +66,12 @@ def selftest_errors() -> list[str]:
         if "canonical-ref: LICENSES/ACD-9.6-CHANGELIST.md" not in mir or "## Audience-specific notes" not in mir:
             errors.append("mirror の形")
     return errors
+
+
+def run_selftest() -> int:
+    import sys
+    errs = selftest_errors()
+    for e in errs:
+        print(e, file=sys.stderr)
+    print(f"extra-lists self-test: {4 - len(errs)} passed / 4")
+    return 1 if errs else 0

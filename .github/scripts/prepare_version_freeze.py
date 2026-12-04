@@ -640,12 +640,8 @@ def main() -> int:
     ap.add_argument("--report", metavar="VERSION", help="提出対象を切り替える日に読む行を出す (確定はしない)")
     args = ap.parse_args()
     if args.self_test_extra_lists:
-        from _lib_freeze_extra_lists import selftest_errors as _extra_selftest
-        errs = _extra_selftest()
-        for e in errs:
-            print(e, file=sys.stderr)
-        print(f"extra-lists self-test: {4 - len(errs)} passed / 4")
-        return 1 if errs else 0
+        from _lib_freeze_extra_lists import run_selftest
+        return run_selftest()
     if args.self_test_despite_gate:
         from _lib_freeze_despite import selftest_errors as _despite_selftest
         errs = _despite_selftest()
