@@ -66,7 +66,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - **見直しの議論**（`https://discuss.opensource.org/t/what-s-next-for-osaid-1-0-the-first-open-source-ai-salons/1458`・2026-11-10・返信 3）: 学習データについて *"Ideally, more models would share full training datasets under terms that allow for their use, study, sharing"*、open weights について *"the norms around what is shared and under what terms are unclear"*、参加者の声として *"Participants noted the need for information on use restrictions, provenance, and specifics on what is shared"*。返信の 1 つで Shuji Sado 氏（決める側ではない・2026-11-11）は *"I do not believe that major changes to the current definition are necessary"*（同じ文の頭に "Personally,"、続けて二値の基準を保つべきだと書く・4 通目 2026-11-11T09:08Z・discuss.opensource.org の topic 1458 の JSON で 2026-11-29 に逐語を確かめた。写しは rounds/ に無い）。
 - 2026-10-01 以降の他の話題（"Opening New Paths for Open Source"・"New website reflects OSI's evolving mission"・ATO 2026 の告知）は題だけを見て、本文は読んでいない。
 
-**当たり方。** 入口の 2 行が引く FAQ の句は、取得の日に在る。見直しの議論は「何をどの条件で共有するか」が不明確だと言い、使用の制限・来歴・共有するものの明細の情報を求める声を記録した —— ACD は Work（weights・data を含む・ACD-1.4 の §1.3）に条件を付けず（§10.1）、計算利用を明示に許す（§6.1）ので、「どの条件で」の問いに明示の答えを持つ側に立つ。**逆側**: 見直しの結論は出ていない。FAQ の句が見直しで変われば、入口の 2 行の支えが動く。OSAID は承認の基準ではない（入口の AI and ML の行が既にそう書く）。
+**当たり方。** 入口の 2 行が引く FAQ の句は、取得の日に在る。見直しの議論は「何をどの条件で共有するか」が不明確だと言い、使用の制限・来歴・共有するものの明細の情報を求める声を記録した —— 重みやデータ自体に ACD が適用され、献呈者の権利が及ぶ範囲では、§10.1 と §6.1 が利用条件と計算利用の可否を明示する。モデルに ACD が付いているだけでは、別の学習データの提供有無や第三者の権利（§2.7）までは決まらない。**逆側**: 見直しの結論は出ていない。FAQ の句が見直しで変われば、入口の 2 行の支えが動く。OSAID は承認の基準ではない（入口の AI and ML の行が既にそう書く）。
 
 **この節が establish しないこと。** 見直しが FAQ の句を保つこと。
 
