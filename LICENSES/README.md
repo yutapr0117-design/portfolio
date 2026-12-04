@@ -10,7 +10,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 > **Reviewing the licence and cannot read Japanese?** Start at
 > **[`REVIEWERS.md`](REVIEWERS.md)** — it is in English, states the submission status, says which
 > documents are already in English, and gives the commands to verify every claim made here.
-> This repository applies [`ACD-1.5.txt`](ACD-1.5.txt), which rewrites ACD-1.4 in fewer words. The version to be submitted will be a later version that builds on it (1.6 or 1.7); until then [`ACD-1.4.txt`](ACD-1.4.txt) remains the version to be submitted (`REVIEWERS.md` sets the three versions apart). The text posted to
+> This repository applies [`ACD-1.5.txt`](ACD-1.5.txt), which rewrites ACD-1.4 in fewer words. The version to be submitted will be a later version that builds on it (1.6 or 1.7); until then [`ACD-1.4.txt`](ACD-1.4.txt) remains the version to be submitted. At a gate on 2026-12-04, one of two readers found two differences in effect from ACD-1.4 that ACD-1.5's list of changes names but whose effect it does not state (errata E98 to E105); `REVIEWERS.md` sets the three versions apart. The text posted to
 > `license-discuss` was [`ACD-1.0.txt`](ACD-1.0.txt), and [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) shows what changed. The case against approving it is
 > [`ACD-1.0.against.md`](ACD-1.0.against.md), written by us.
 
