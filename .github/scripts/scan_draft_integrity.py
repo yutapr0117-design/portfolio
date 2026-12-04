@@ -16,6 +16,8 @@ that seem to address the same issue"* (採掘の献策)。人が 1 条ずつ読�
   (G) 定義した 1 語の語 (Work・Result ほか) を小文字で普通の意味に使う所 (定義の語か普通の語か読みが割れる候補)。
   (H) 保全の文 ("nothing in it / Section N reduces what any other Section gives") の範囲の中で、制限の語 (nothing / no / only /
       beyond ほか) を持つ文。保全と制限が同じ範囲に在ると、どちらが勝つかが割れる (1.5 の門の席 A が 6.1 と 6.5 で指した型)。
+  (I) 3 項以上の並びの後ろに置いた修飾 (that / which / by which / 過去分詞ほか) —— 最後の項だけに掛かる (last antecedent) か
+      全部に掛かる (series-qualifier) かが割れる候補。"in each case" で全部に掛けた並びは割れないので数だけ出す。
   (F) 事柄の語の束 (採掘の献策): 束ごとに、その語を持つ条と、条ごとの語形。束の中で同じ事柄を違う語形で言う所が読む候補。
 
 **測っていないもの**: 候補が効果の違いや矛盾を生むか。それは本文・ドシエ・読み手 (法域 × 法理の席) が読む。
@@ -62,6 +64,11 @@ ABSTRACT = {"purposes", "purpose", "terms", "clarification", "effect", "meaning"
             "words", "text", "reading", "rest", "remainder", "part", "parts"}  # 「the terms of Section N」は条の中の語を名指さない
 _S = r"(?:[^.]|\.(?=\S))*"  # 文の中身 (「2.2」の点では切らない)
 PRIORITY = re.compile(r"(?:(?<=\.\s)|^)" + _S + r"\b(?:notwithstanding|subject to|except as|[Nn]othing in " + _S + r"\b(?:reduces|limits|affects|restricts)|prevails?|does not limit|without limiting)\b" + _S + r"\.(?=\s|$)")
+# (I) 3 項以上の並びの後ろに置いた修飾 (that / which / who / by which / 過去分詞ほか) —— 最後の項だけに掛かるか (last antecedent)、
+#   全部に掛かるか (series-qualifier) が割れる候補。"in each case" で全部に掛けた並びは数だけ出す (割れない書き方)
+_ITEM = r"(?:an?\s+|the\s+|any\s+)?[a-z][\w'-]*(?:\s+[a-z][\w'-]*){0,2}"
+SERIES = re.compile(r"(" + _ITEM + r"(?:,\s+" + _ITEM + r"){1,},?\s+(?:or|and)\s+" + _ITEM + r")(,?)\s+"
+                    r"(that|which|who|whose|by which|in which|in each case|made|held|owned|controlled|granted|resulting|arising|derived)\b")
 # 定義した 1 語の語を、小文字で普通の意味に使う所 (定義の語か普通の語か読みが割れる候補・(G))
 LOWER_OK = {"you", "dedication"}  # you は定義語の小文字形が文中に出ない (文頭以外の you は無い前提で数えない)・dedication は名の一部
 
@@ -109,7 +116,7 @@ def _forms(term: str) -> list[str]:
 def scan(text: str) -> dict[str, list]:
     cl = clauses(text)
     terms = defined_terms(cl)
-    out: dict[str, list] = {k: [] for k in "ABCDEFGH"}
+    out: dict[str, list] = {k: [] for k in "ABCDEFGHI"}
     for term, home in sorted(terms.items(), key=lambda kv: [int(x) for x in kv[1].split(".")]):
         pat = re.compile(r"\b(?:" + "|".join(re.escape(f) for f in _forms(term)) + r")\b")
         users = [k for k, t in cl.items() if k != home and pat.search(t)]
@@ -166,6 +173,11 @@ def scan(text: str) -> dict[str, list]:
                 for s2 in sentences(t2):
                     if re.search(r"\b(?:nothing|no|not|neither|nor|only|excludes?|beyond)\b", s2):
                         out["H"].append((key, scope, k2, " ".join(s2.split())[:170]))
+    out["I"] = []
+    for key, t in cl.items():
+        for m in SERIES.finditer(t):
+            if len(re.split(r",\s+(?:or\s+|and\s+)?|\s+(?:or|and)\s+", m.group(1))) >= 3:
+                out["I"].append((key, m.group(3), " ".join(m.group(0).split())[-140:]))
     out["G"] = []
     for term, home in terms.items():
         if " " in term or term.lower() in LOWER_OK:
@@ -210,6 +222,9 @@ def render(path: Path, res: dict[str, list]) -> str:
     lines.append(f"- 互いに相手の条を名指す優先の対: {pairs or 'なし'}")
     lines.append(f"\n## (H) 保全の文（nothing in … reduces what any other Section gives）の範囲の中の制限の文 {len(res['H'])}")
     lines += [f"- §{k}（範囲 Section {sc}）↔ §{k2}: {s}" for k, sc, k2, s in res["H"]]
+    amb = [x for x in res["I"] if x[1] != "in each case"]
+    lines.append(f"\n## (I) 並びの後ろの修飾 {len(amb)}（最後の項だけか全部かが割れる候補・in each case で全部に掛けた並び {len(res['I']) - len(amb)} は除く）")
+    lines += [f"- §{k}（{w}）: …{s}" for k, w, s in amb]
     gl = defaultdict(list)
     for k, term, w in res["G"]:
         gl[term].append(k)
@@ -226,7 +241,8 @@ def summary(res: dict[str, list]) -> str:
     glob = sum(1 for e in res["E"] if e[1] == "全体")
     return (f"定義語 {len(res['A'])}（使われない {unused}）/ 未定義の大文字の語 {len({w for _k, w in res['B']})} / 参照の宙づり {len(res['C'])} / "
             f"名指した条に名詞が無い {len(res['D'])} / 優先の文 {len(res['E'])}（全体に掛かる {glob}）/ 事柄の束 {len(res['F'])} / "
-            f"定義語の小文字の用法 {len(res['G'])} / 保全の範囲の中の制限の文 {len(res['H'])}")
+            f"定義語の小文字の用法 {len(res['G'])} / 保全の範囲の中の制限の文 {len(res['H'])} / "
+            f"並びの後ろの修飾 {sum(1 for x in res['I'] if x[1] != 'in each case')}")
 
 
 def selftest_errors() -> list[str]:
@@ -240,7 +256,8 @@ def selftest_errors() -> list[str]:
             "       Nothing in this Dedication reduces any Widget given by any other Section. The Work is irrevocably given,\n"
             "       to the fullest extent the law permits, subject to Section 2.1. Any work of art is a work.\n\n"
             "3. LIMITS\n\n  3.1  This Dedication gives nothing by implication.\n\n"
-            "  3.2  Section 3 adds no condition, and nothing in it reduces what any other Section gives.\n")
+            "  3.2  Section 3 adds no condition, and nothing in it reduces what any other Section gives. Any request,\n"
+            "       preference, or expectation that binds You is void. Any model, weight, or output, in each case made here, is free.\n")
     res = scan(text)
     errs = []
     if [(t, bool(u)) for t, _h, u in res["A"]] != [("Work", True), ("Unused Thing", False)]:
@@ -258,6 +275,8 @@ def selftest_errors() -> list[str]:
         errs.append(f"(G) 小文字の用法: {res['G']}")
     if [(k, k2) for k, _sc, k2, _s in res["H"]] != [("3.2", "3.1")]:
         errs.append(f"(H) 保全の範囲の中の制限の文: {res['H']}")
+    if sorted(w for _k, w, _s in res["I"]) != ["in each case", "that"]:
+        errs.append(f"(I) 並びの後ろの修飾: {res['I']}")
     names = {n for n, _h, _f in res["F"]}
     if not {"撤回不能", "法の許す限り"} <= names:
         errs.append(f"(F) 事柄の束: {names}")
@@ -272,7 +291,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {8 - len(errs)} passed / 8")
+        print(f"draft integrity self-test: {9 - len(errs)} passed / 9")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
