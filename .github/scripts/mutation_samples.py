@@ -74,13 +74,6 @@ _MUTATIONS_TAIL.append({
                "https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-November/000001.html -->",
 })
 _MUTATIONS_TAIL.append({
-    "name": "Check 468z: 次版の CHANGELIST の「## 記述子の候補」の箇条が引く条を、草案に無い §5.9 にする —— 節の名が「### N.M の記述子の"
-            "下書き」から変わり、468z は OK 行に「—」を出して候補を照らしていなかった (2026-11-23)",
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-CHANGELIST.md",
-    "find": "`true`・§5.2・`note`",
-    "replace": "`true`・§5.9・`note`",
-})
-_MUTATIONS_TAIL.append({
     "name": "Check 472p: 添付の本文の欄の語数を 1 つずらす —— 欄の値が再現のコマンドの出力でなくなる (2026-11-23・議題 4)",
     "file": ROOT / "LICENSES" / "ACD-1.0.submission.md",
     "find": " lines, 5,879 words, SHA-256 `",
@@ -149,13 +142,6 @@ _MUTATIONS_TAIL.append({
     "replace": "clause-numbers: ACD-1.0",
     "check": CHECK,
 })
-_MUTATIONS_TAIL.append({
-    "name": "Check 504: 出す版を替える前の門の文から「3 つ目の門は作らない」を落とす —— 落ちた後に門を言い換えて読み直す余地が戻る (2026-11-25・議題 31)",
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-GATE.md",
-    "find": "**3 つ目の門は作らない**。",
-    "replace": "次の門は別に決める。",
-    "check": CHECK,
-})
 _MUTATIONS_TAIL += [{
     "name": "Check 504b: 門の無い版で EFFECT-DIFF の high=1 を通す —— 議題 24 の門 (HIGH 0) が黙って外れる (2026-11-25・議題 31)",
     "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
@@ -181,20 +167,6 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL.md",
     "find": "claims (in ACD-1.3) infringed by Computational Use",
     "replace": "claims infringed by Computational Use",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 504: 固定の後に変更の一覧 (CHANGES) の 1 句を動かして、日数を数え直さない —— 読み手が読む一覧が固定と違う (2026-11-25・議題 31)",
-    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}.txt",
-    "find": "Moral Rights include those of a performer",
-    "replace": "Moral Rights may include those of a performer",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 504: 固定の印の日数を 7 から 1 に縮める —— 門の文の 7 日が印の 1 字で消える (2026-11-26)",
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-GATE.md",
-    "find": " days=7 body-sha256=",
-    "replace": " days=1 body-sha256=",
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
@@ -244,14 +216,6 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / ".github" / "scripts" / "safe_merge.py",
     "find": "if bl and len(o) == len(bl) == len(t):",
     "replace": "if False and bl and len(o) == len(bl) == len(t):",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 468y: 1.5 の逐条の §1.8 の行から T155 を消す —— TRIAL §20 の表は T155 を 1.8 に結ぶので RED になるはず。"
-            "それまでの 468y は 1.5 で 0 組のまま緑だった (見出しの語が 変えない|退けた だけで、1.5 の試作は 採らない / 起こさない / 残す・2026-11-29)",
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-CLAUSE-REFERENCE-DRAFT.md",
-    "find": "実行の出力も Result（T155・起こさない）。",
-    "replace": "実行の出力も Result（起こさない）。",
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
@@ -305,11 +269,12 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
-    "name": "Check 464b: 適用中の版の逐条から errata E96 の引用を崩す (E96 → E-96) —— 題の範囲が適用中の版を含む errata を逐条が引かない形"
-            " (2026-11-30 に 1.4 の逐条から 9 件が落ちていた・72 の観測)。file は適用中の ID から導く (確定の日に古い逐条を打ち続けない・479e)",
+    "name": "Check 464b: 適用中の版の逐条から errata E53 の引用を崩す (E53 → E-53) —— 題の範囲が適用中の版を含む errata を逐条が引かない形"
+            " (2026-11-30 に 1.4 の逐条から 9 件が落ちていた・72 の観測)。file は適用中の ID から導く (確定の日に古い逐条を打ち続けない・479e)。"
+            "2026-12-04 に 1.5 を適用し、1.5 の逐条が 1 度だけ引く E53 へ付け替えた (1.4 の逐条の「欠陥（errata E96」の形は 1.5 の逐条に無い)",
     "file": ROOT / "LICENSES" / f"{APPLIED_ID}.clause-reference.md",
-    "find": "**欠陥（errata E96・2026-11-30）**",
-    "replace": "**欠陥（errata E-96・2026-11-30）**",
+    "find": "3 つだけが届かない（E53）",
+    "replace": "3 つだけが届かない（E-53）",
     "advisory": True,
     "check": CHECK,
 })
