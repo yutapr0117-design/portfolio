@@ -107,7 +107,8 @@ def classify(text: str, name: str, vc: dict[str, dict[str, str]]) -> list[tuple[
             continue
         for hv in hypo:
             hm = re.search(r"ACD-" + re.escape(hv) + r"\b[^.;]{0,30}?§\s?(\d+\.\d+)", sent)
-            if hm and hv in vc:
+            # 同じ文がその版を仮定の外でもう一度名指していれば (「in the frozen ACD-1.5 the rule is in Section 10.2」の注)、注が付いた旗として出さない
+            if hm and hv in vc and len(re.findall(r"\bACD-" + re.escape(hv) + r"\b", sent)) <= 1:
                 line = text.count("\n", 0, start + hm.start()) + 1
                 body = vc[hv].get(hm.group(1))
                 out.append(("仮定の版の条番号", f"{name}:{line}", hv, hm.group(1), (body or "（その版にこの条が無い）")[:70]))
@@ -135,6 +136,11 @@ def classify(text: str, name: str, vc: dict[str, dict[str, str]]) -> list[tuple[
             line_start = text.rfind("\n", 0, start + m.start()) + 1
             lv = [g for g in _LINEV.findall(text[line_start:start]) if not hypo & set(g)]
             postv = _POSTV.match(sent[m.end():m.end() + 30])
+            # 行の中で同じ § に版の範囲を添えた名乗り (「§16.4 (1.0 to 1.3)」・errata の見出し) は、その § の版を決める
+            same = re.findall(r"§\s?" + re.escape(sec) + r"\s*\(\s*(\d+\.\d+)\s*(?:to|〜|–)\s*(\d+\.\d+)\s*\)", text[line_start:start + m.start()])
+            if same and not near:
+                near = re.match(r"(\d+\.\d+)-(\d+\.\d+)", "-".join(same[-1]))
+                before = []
             if postv:
                 near = re.match(r"(\d+\.\d+)(?:-(\d+\.\d+))?", postv.group(1))
             elif not before and not near and lv:
@@ -270,15 +276,20 @@ def selftest_errors() -> list[str]:
     hyp = classify('ACD-1.0 §8.5 は *"the old wording of eight point five"* で、once the Steward publishes ACD-1.4, whose §8.5 matches.', "x.md", vc)
     if sorted(k for k, *_ in hyp) != ["仮定の版の条番号", "結んでいる"]:
         errors.append(f"(d) 仮定の版を名乗りに数える / 旗を立てない: {hyp}")
+    noted = classify('once the Steward publishes ACD-1.4, whose §8.5 matches (in the frozen ACD-1.4 it is §8.1).', "x.md", vc)
+    if noted:
+        errors.append(f"(d) 注の付いた仮定の版の条番号に旗を立てる: {noted}")
     if [k for k, *_ in classify('§8.5 says *"the old wording of eight point five"* (2026-11-24・ACD-1.4 の文に当て直した).', "ACD-1.0.against.md", vc)] != ["結んでいる"]:
         errors.append("組の後ろの添え書きの版だけで照らし、冊の名の版 (ACD-1.0.*.md) で照らさない")
+    if [k for k, *_ in classify('**§8.5 (1.0 to 1.0)** ACD-1.4 では別の条。§8.5 は *"the old wording of eight point five"* を持つ。', "x.md", vc)] != ["結んでいる"]:
+        errors.append("行の中の「§N (1.x to 1.y)」の名乗りを、同じ § の版に使わない")
     return errors
 
 
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         errors = selftest_errors()
-        print(f"quote-clause binding self-test: {23 - len(errors)} passed / 23" + (f" — {errors}" if errors else ""))
+        print(f"quote-clause binding self-test: {25 - len(errors)} passed / 25" + (f" — {errors}" if errors else ""))
         return 1 if errors else 0
     by_file = "--by-file" in argv  # 冊ごと (持ち主ごと) に並べる (統合の依頼・2026-12-04: 振り分けに使う)
     argv = [a for a in argv if a != "--by-file"]

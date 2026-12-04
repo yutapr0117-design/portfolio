@@ -168,7 +168,7 @@ def tools489(draft_version: str) -> tuple:
         (["_lib_changelist_appendix.py"], r"appendix doctest: 4 passed / 4"),
         (["prepare_version_freeze.py", "--self-test-extra-lists"], r"extra-lists self-test: 4 passed / 4"),
         (["prepare_gate_reading.py", "--self-test-new-gate"], r"new-gate self-test: 7 passed / 7"),
-        (["quote_clause_binding.py", "--self-test"], r"quote-clause binding self-test: 23 passed / 23"),
+        (["quote_clause_binding.py", "--self-test"], r"quote-clause binding self-test: 25 passed / 25"),
         (["retire_freeze_orphans.py", "--self-test"], r"retire self-test: 7 passed / 7"),
         (["prepare_effect_reading.py", "--self-test"], r"effect-reading self-test: 9 passed / 9"),
         (["fetch_osi_watch.py", "--self-test-weekly"], r"weekly pages self-test: 5 passed"),
