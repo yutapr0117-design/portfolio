@@ -1,0 +1,50 @@
+Source: OSI license-discuss public archive, 2026-June.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-04)
+Source-copy-mtimes-UTC: license-discuss-2026-June.txt=2026-10-24T12:25:16Z
+Messages: 1 selected from 10 subject-filter matches.
+Subject-filter: literal "Linkumori Free License"
+Selected-subjects: ["Linkumori Free License, Version 1.0 \u2013 Submission for OSI Review"]
+Senders: Nick Vidal
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From nick.vidal at opensource.org  Tue Jun 23 16:40:26 2026
+From: nick.vidal at opensource.org (Nick Vidal)
+Date: Tue, 23 Jun 2026 13:40:26 -0300
+Subject: [License-discuss] =?utf-8?q?Linkumori_Free_License=2C_Version_?=
+	=?utf-8?q?1=2E0_=E2=80=93_Submission_for_OSI_Review?=
+In-Reply-To: 
+ <CAPePE0La5jfG1dnH=F8Kb2=ZDXoj+aH1-5KhuFG3SCWEVT-5Hw@mail.gmail.com>
+References: 
+ <CAPePE0LzffXBD-6QwcY9YC0CAiF8TkWbiGcpJsPv-cuRGycFWQ@mail.gmail.com>
+ <CAPePE0KzZ7wPv_KDyLfHNMao5TWUfa5-34umV2VepZoofa0b-A@mail.gmail.com>
+ <06d7d86c-b607-4f96-bb4a-9c7cf5e1e1a1@chesteklegal.com>
+ <CAGT84B3eeSMvUZKvPzTM4nVrHskp0-B-rVhbhRe_nsBS8DjnHg@mail.gmail.com>
+ <CAPePE0LbdSGpmox-kH17z+JuT2w5VcZeW7GCHTuh7W+wF15KHQ@mail.gmail.com>
+ <2141ecba-2edd-47a4-a897-f44b1e35c961@chesteklegal.com>
+ <CAPePE0LPtMW9-X1GL6=QY1NkaW9UMkqCAAOTKgb2V1akRWGk=g@mail.gmail.com>
+ <CAPePE0La5jfG1dnH=F8Kb2=ZDXoj+aH1-5KhuFG3SCWEVT-5Hw@mail.gmail.com>
+Message-ID: 
+ <CAFifBTpaj_xQKRFfq02nAnc7F46YEE+kwizr0dY67oc32Ut1xg@mail.gmail.com>
+
+Dear Subham,
+
+
+> That was a very old draft, shared inadvertently.
+
+
+As has been suggested by members of both license-review and
+license-discuss, as well as in private feedback, please respect both the
+community's time and the license review process
+<https://opensource.org/licenses/review-process>. If the review process is
+not being properly understood and followed, it is difficult to expect the
+community to invest their time in a new submission. I encourage you to
+bring the license back for discussion only once you have thoroughly
+developed the proposal and are confident it is ready for meaningful review.
+
+Thanks,
+Nick
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20260623/64ce6efe/attachment.htm>
+
