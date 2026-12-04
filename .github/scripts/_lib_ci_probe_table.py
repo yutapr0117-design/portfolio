@@ -161,6 +161,8 @@ def tools489(draft_version: str) -> tuple:
         (["census_board_self_identification.py", "--self-test"], r"self-test: ([1-9]\d*) passed / \1"),
         # 別の AI の PR の差分の選り分け (採掘の手の版を取り込んだ・2026-12-04)
         (["screen_pr_diff.py", "--self-test"], r"screen-pr-diff self-test: ([1-9]\d*) passed / \1"),
+        # 落ちた門の版を提出しない適用の版として確定する口 (議題 66・2026-12-04)
+        (["prepare_version_freeze.py", "--self-test-despite-gate"], r"despite-gate self-test: 6 passed / 6"),
     )
 
 
