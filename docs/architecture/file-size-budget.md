@@ -126,7 +126,7 @@ Status        : 本 increment で新設。Check 52 が本ファイルの BUDGET-
 | `LICENSES/ACD-1.0.jurisdictions.md` | 798 | 900 | `advisory` | 法域ごとの読み（§2 日本〜§8、§9 外から届いた法源と §9a の原典）。**2026-11-08 に法定の撤回権の条文（UrhG 42 条・CPI L121-4 / L121-7・著作権法 84 条 3 項）を足して 800 行を越え、Check 454 で登録した。** 次に分けるなら §9a（外から届いた法源の原典の記録）が独立した塊である |
 | `LICENSES/ACD-1.0.jurisdictions-sources.md` | 369 | 400 | `advisory` | `jurisdictions.md` の §9（外から届いた法源）と §9a（その原典の読み）。**2026-11-16 に元の文書から分けた** —— 法域ごとの読みに一次の法源を足し続けると元の文書が 1,000 行（Check 365）に届くため。 |
 | `LICENSES/ACD-1.0.gap-measurements.md` | 864 | 900 | `advisory` | 差の測定と、差を左右する審査の記録（§1.133〜§1.160）。**2026-11-08 に §1.160 を足して 800 行を越え、Check 454 で登録した。** 次に分けるなら、審査の記録を読んだ節（§1.143 以降）が独立した塊である |
-| `LICENSES/ACD-1.0.review-readings.md` | 1021 | 989 | `advisory` | 未読のスレッドと審査の帰結を読んだ記録（§1.164 以降）。**2026-11-09 に、reviewer-positions と gap-measurements が予算に近づいたので新しい節の置き場として作った（既存の節は動かしていない）。** **2026-11-29: 閉じた採掘の記録**（新しい節は `ACD-1.0.review-readings-8.md` の末尾へ・ここは置き換えの訂正だけ —— 7e と cb の取り決め）—— advisory をいまの行数に合わせ、伸びたら鳴るようにした（#4438 と同じ・教訓 (8) の例外: 閉じた file では「伸びた」が誤って足した印）。 |
+| `LICENSES/ACD-1.0.review-readings.md` | 1021 | 989 | `advisory` | 未読のスレッドと審査の帰結を読んだ記録（§1.164 以降）。**2026-11-09 に、reviewer-positions と gap-measurements が予算に近づいたので新しい節の置き場として作った（既存の節は動かしていない）。** **2026-11-29: 閉じた採掘の記録**（新しい節は `ACD-1.0.review-readings-8.md` の末尾へ・ここは置き換えの訂正だけ —— 7e と cb の取り決め）—— advisory をいまの行数に合わせ、伸びたら鳴るようにした（#4438 と同じ・教訓 (8) の例外: 閉じた file では「伸びた」が誤って足した印）。**2026-12-04: 989 → 992** —— 別の AI の PR 7419・7423 が、読みの段落を「議論の記録」と「帰結」の 2 段に分けた（置き換えの訂正の内で、新しい節ではない・採掘の束 bc76/bundle-readings-7416-7425-1204 で照らした）。 |
 | `LICENSES/ACD-1.0.review-readings-2.md` | 928 | 950 | `advisory` | portfolio-2f の読みの記録（§1.218〜・未読の会話、ドシエが引いていない決める側の通、法的解釈の不確実性を減らすためのリストの法律家の発言）。**2026-11-18 に §1.264 で 800 行を超えたので登録した**（portfolio-2f）。§1.2xx の番号の帯が尽きるか 950 行に近づいたら、新しい file（`review-readings-7.md` 以降）に節を置く |
 | `LICENSES/ACD-1.0.review-readings-7.md` | 852 | 900 | `advisory` | 採掘の記録の続き（§1.473〜§1.510・新しい節は readings-8 へ・ここは置き換えの訂正だけ）。**2026-12-03 に readings-6 の末尾の §1.473〜§1.475 を無改変でこの冊の冒頭へ移し（readings-6 の byte の advisory を、引用を原資料の行へ結ぶ別の AI の直しが越えたため）、852 行で 800 行を越えたので登録した**（Check 454）。advisory 900。越えたら上げず、末尾の節を readings-8 の前の新しい冊へ分ける。 |
 | `LICENSES/QUESTIONS-FOR-COUNSEL.md` | 882 | 900 | `advisory` | 法律家と実務家への問い（問い 1〜9）と、各問いを一次資料で狭めた段。**2026-11-20 に問い 8 へ Jaffé v. Samsung の判決の文を足して 800 行を越え、Check 454 で登録した**（portfolio-2f）。次に分けるなら、問いごとの「What the law already settles」の段を問いの番号ごとの別の file へ |
@@ -719,7 +719,7 @@ LICENSES/ACD-1.0.reviewer-positions.md | 900 | advisory
 LICENSES/ACD-1.0.jurisdictions.md | 900 | advisory
 LICENSES/ACD-1.0.jurisdictions-sources.md | 400 | advisory
 LICENSES/ACD-1.0.gap-measurements.md | 900 | advisory
-LICENSES/ACD-1.0.review-readings.md | 989 | advisory
+LICENSES/ACD-1.0.review-readings.md | 992 | advisory
 LICENSES/ACD-1.0.review-readings-2.md | 950 | advisory
 LICENSES/ACD-1.0.review-readings-7.md | 900 | advisory
 LICENSES/QUESTIONS-FOR-COUNSEL.md | 900 | advisory
