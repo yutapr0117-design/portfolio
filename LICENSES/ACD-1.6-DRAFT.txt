@@ -13,13 +13,11 @@ ACD-1.6 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
 
     * It has had no legal review, like 1.0, 1.1, 1.2, 1.3, 1.4 and 1.5.
     * It has not been posted to any list.
-    * It is at present identical to ACD-1.5 apart from the version number and
-      the identifiers that name it. LICENSES/CHANGES-ACD-1.6.txt first lists
-      the changes from ACD-1.5; while that part holds only the line of word
-      counts, nothing has been changed yet -- not that the record is
-      missing. The rest of that file lists the differences from ACD-1.4,
-      the version to be submitted, including those that came in with
-      ACD-1.5.
+    * It is the text of ACD-1.5 with the changes that LICENSES/CHANGES-
+      ACD-1.6.txt lists first, as changes from ACD-1.5, and with its own version
+      number and the identifiers that name it. The rest of that file lists the
+      differences from ACD-1.4, the version to be submitted, including those
+      that came in with ACD-1.5.
     * Clause numbers follow ACD-1.5, not ACD-1.0. Citations to an earlier
       version must keep using that version's text.
     * Changes are recorded in LICENSES/ACD-1.6-CHANGELIST.md.
@@ -28,26 +26,30 @@ ACD-1.6 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
   ACD-1.5, one entry per change with its word count, and the differences
   from ACD-1.4, each with the direction of its effect.
 
-  Still open in this draft: E6 (whether the patent licence for results needs
-  to reach outputs as well as the use of the Work -- examined and deliberately
-  not narrowed), E10 (the machine-readable descriptor; closed for 1.1, 1.2,
-  1.3, 1.4 and 1.5 in their descriptors, and it must be closed again for each
-  new version because each version carries its own descriptor), E87 (Section
-  5.1 has no exception for an obligation not to make a false statement --
-  examined and deliberately left as it is), E91 (the patent grant includes an
-  owned claim even if it has already been exclusively licensed; its effect
-  against the earlier licensee depends on the rights previously granted and
-  applicable law -- examined and deliberately left as it is), E94 (Section 2.2
-  names several acts of making a changed work and one word for the object
-  passed on -- examined and deliberately left as it is), and E96 (the
-  surrender in Section 2.1 includes rights to compensation with no limit in
-  time, so it can be read to reach a claim for an infringement committed
-  before the Dedication was applied -- open; trial T174 is taken up in the
-  next draft). Still open as to the list of changes that was read at the gate
-  (LICENSES/CHANGES-ACD-1.5.txt, kept as it was read): E98, E99, E100, E101,
-  E102, E103, E104, and E105 -- eight items where the readers found that the
-  list states a change without saying which way it goes, misstates it, or
-  leaves it out. The list of changes for the next draft states them.
+  Still open in this draft: E6 (whether the patent licence for results needs to
+  reach outputs as well as the use of the Work -- examined and deliberately not
+  narrowed), E10 (the machine-readable descriptor; closed for 1.1, 1.2, 1.3, 1.4
+  and 1.5 in their descriptors, and it must be closed again for each new version
+  because each version carries its own descriptor), E87 (Section 5.1 has no
+  exception for an obligation not to make a false statement -- examined and
+  deliberately left as it is), E91 (the patent grant includes an owned claim
+  even if it has already been exclusively licensed; its effect against the
+  earlier licensee depends on the rights previously granted and applicable law
+  -- examined and deliberately left as it is), E94 (Section 2.2 names several
+  acts of making a changed work and one word for the object passed on --
+  examined and deliberately left as it is), and E96 (the surrender in Section
+  2.1 includes rights to compensation with no limit in time, so it can be read
+  to reach a claim for an infringement committed before the Dedication was
+  applied -- open; trial T174 in LICENSES/ACD-1.6-CLARITY-TRIAL.md takes it up).
+  Still open as to the list of changes that was read at the gate
+  (LICENSES/CHANGES-ACD-1.5.txt, kept as it was read): E98, E100, E101, E102,
+  E104, and E105 -- items where the readers found that the list states a change
+  without saying which way it goes, misstates it, or leaves it out;
+  LICENSES/CHANGES-ACD-1.6.txt restates them as differences from ACD-1.4.
+
+  Closed in this draft: E99 (Section 2.3) and E103 (Section 7.2(b)), found by
+  the readers at the gate of ACD-1.5; LICENSES/CHANGES-ACD-1.6.txt states their
+  direction, and this draft changes the text.
 
 --------------------------------------------------------------------------------
 
@@ -169,6 +171,11 @@ Short identifier: ACD-1.6
             was used. That the Work was processed, or was the starting point for
             what was made, does not by itself show that a feature was learned or
             extracted from it.
+
+       The material that a Contribution was submitted for inclusion in is taken
+       as it stood when the Contribution was first included in it or, if the
+       Contribution was never included in it, when the Contribution was
+       submitted.
 
   2.4  Terms of the licences. The licences in Sections 2.2 and 2.3 are
        worldwide, royalty-free, non-exclusive, irrevocable, perpetual,
@@ -343,7 +350,9 @@ Short identifier: ACD-1.6
             representatives;
 
        (b)  any person to whom a Covered Right, or a Patent Claim that Section
-            2.3 reaches, is later transferred or exclusively licensed;
+            2.3 reaches, is later transferred, or exclusively licensed if the
+            licensee is or becomes entitled to enforce it, or to recover for its
+            infringement, against others;
 
        (c)  as to Sections 2.5(c) and 2.6, any person entitled to exercise or
             enforce the Dedicator's Moral Rights in the Work after the
