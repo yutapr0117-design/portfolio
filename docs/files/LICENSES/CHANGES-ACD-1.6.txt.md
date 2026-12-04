@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt / LICENSES/ACD-1.6-CHANGELIST.md
 
 ## What
 
-ACD-1.5 から ACD-1.6 草案への英文の変更一覧。2026-12-04 に次版の一覧として作成。
+ACD-1.4 から ACD-1.6 草案への英文の変更一覧（1 つの一覧・議題 71）。2026-12-04 に次版の一覧として作成し、同じ日に「1.5 からの差」から「1.4 からの差」へ書き直した —— 出す版は 1.4 で、1.6 の門と審査者は 1.4 と比べるため（1.5 は提出しない版）。1.5 で入った差は「1.5-N」の印で 1.5 の一覧の番号を保ち、門の読み手が不正確と言った 8 項（errata E98〜E105）は直した語で書く。各項に 1.4 に対する向き（Wider / Narrower / Heavier / Lighter for …）を書く。1.6 で入る差は「1.6-N」。道具が読む「Changes in this draft, relative to ACD-1.5」の箇条と「This draft:」の行は形を保つ。
 
 ## Why
 
