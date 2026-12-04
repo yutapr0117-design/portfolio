@@ -584,6 +584,14 @@ _MUTATIONS_TAIL.append({
     "replace": '    if False:\n',
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: list_open_items の議題番号の読みで「19・21.」のまとめ行の 2 つ目以降を数えない形へ —— まとめて記録した議題を"
+            "抜けと数え、一覧に偽の抜けが出る (2026-12-04・議題 55 の決定の 1 行)",
+    "file": ROOT / ".github" / "scripts" / "list_open_items.py",
+    "find": 'for n in (m.group(1), *m.group(2).split("・")[1:])}',
+    "replace": 'for n in (m.group(1),)}',
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 

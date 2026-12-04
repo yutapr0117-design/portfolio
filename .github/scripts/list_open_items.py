@@ -145,6 +145,32 @@ def synthesis_items() -> list[tuple[str, str, str, str]]:
     return out
 
 
+
+_AGENDA_ROW = re.compile(r"^\| \d{4}-\d\d-\d\d \| (\d+)((?:・\d+)*)[′']?\. ", re.M)
+
+
+def agenda_numbers(text: str) -> set[int]:
+    r"""合議の記録の行が持つ議題の番号。「19・21.」のまとめ行は両方、「2′.」は 2 と数える。
+
+    >>> sorted(agenda_numbers("| 2026-11-23 | 2′. a |\n| 2026-11-24 | 19・21. b |\n| 2026-12-04 | 66. c |\n| x | 7. d |"))
+    [2, 19, 21, 66]
+    """
+    return {int(n) for m in _AGENDA_ROW.finditer(text) for n in (m.group(1), *m.group(2).split("・")[1:])}
+
+
+def agenda_gap_items() -> list[tuple[str, str, str, str]]:
+    """合議の記録の議題番号の抜け (CHANGELIST の分冊を全部通して・0 から最大まで)。議題 55 (12-01 に「55 で決める」と書いて
+    発議も記録もされず、12-04 に 55 のまま発議した) と議題 11 (11-24 の引き継ぎ書・HANDOFF と CLAUDE.md §7 と議題 37 が
+    名指すが行がどの冊にも無い) の 2 件で、議題 55 の決定どおり一覧の 1 行にした (Check ではない・2026-12-04)。"""
+    seen: set[int] = set()
+    for p in sorted(L.glob("ACD-*-CHANGELIST*.md")):
+        seen |= agenda_numbers(p.read_text(encoding="utf-8"))
+    if not seen:
+        return []
+    gaps = [n for n in range(0, max(seen) + 1) if n not in seen]
+    return [(f"議題 {n}", "記録の行が無い", f"合議の記録（ACD-*-CHANGELIST*.md）のどの冊にも議題 {n} の行が無い（0〜{max(seen)} の抜け）", "50")
+            for n in gaps]
+
 def owner_items() -> list[tuple[str, str, str, str]]:
     t = (L / "OSI-APPROVAL-PLAN.md").read_text(encoding="utf-8")
     m = re.search(r"オーナーにしかできない行為の一覧.*?\n(\|.*?)(?:\n\n|\Z)", t, re.S)
@@ -499,6 +525,7 @@ def main(argv: list[str]) -> int:
               ("確定のゲートの満たしていない条件", gate_items()), ("答えていない問い", asof_items()),
               ("合成の文書 §6 の残り（読みの側）", synthesis_items()),
               ("合否の未充足・未審査が明示された register の行", pass_fail_items()),
+              ("合議の記録の議題番号の抜け", agenda_gap_items()),
               ("オーナーにしかできない行為", owner_items()), ("法律家と実務家への問い（未回答）", question_items()),
               ("法的解釈の台帳で手を打てる行（§18 の法源・② の未着手・③ の行き先なし、§19 の開いている試作）", legal_uncertainty_items()),
               ("閉じた印の無い SELF-AUDIT の 🔴 と、答えの記録の無い先に登録した反例", candidate_items())]
