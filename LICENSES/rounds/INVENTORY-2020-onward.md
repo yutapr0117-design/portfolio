@@ -104,6 +104,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-01 | 米国連邦巡回区 | **観測（TransCore v. ETC（Fed. Cir. 2009）の判決 PDF から手元で取り出した判示 6 文・無条件の訴えない約束は販売を authorize し消尽を起こす・形でなく何を authorize するかを問う・FAQ の特許の判例の段の法源）** | `2026-12-01-us-transcore-v-etc-2009-fed-cir-exhaustion-covenant-snapshot.txt` |
 | 2026-12-03 | ベルギー下院の採択文 | **観測（ベルギー 2022-06-19 の法の第 4 条・第 5 条・下院の第 2 読会の採択文の PDF から手元で取り出した逐語・官報の公布文は照らしていない）** | `2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt` |
 | 2026-12-04 | 英国の制定法 | **観測（CDPA 1988 s.101・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt` |
+| 2026-12-04 | 日本の法令 | **観測（著作権法 112 条 1 項・e-Gov の API の XML を WebFetch で読んだ逐語の片で、バイト単位の写しではない）** | `2026-12-04-jp-chosakukenho-112-injunction-standing-snapshot.txt` |
 | 2026-12-03 | EU 指令 | **観測（DSM 指令 18・20(1)・22(1)・23 条と前文 72・74・80・82・legislation.gov.uk の採択時の PDF を手元で取り出し・モデルを通していない）** | `2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt` |
 | 2026-12-03 | ベルギー下院 | **観測（ベルギー 2022-06-19 の法の第 10 条（XI.167/6・強行）と第 77 条（XI.295/1・プログラムへの不適用）・下院の採択文の PDF から手元で取り出した逐語）** | `2026-12-03-be-loi-2022-06-19-art10-77-xi167-6-xi295-1-dekamer-2608-007-snapshot.txt` |
 | 2026-12-03 | ベルギー下院（法案の付録） | **観測（ベルギー CDE XI.167 の 2022 年の改正の前の文・§1 第 4〜6 段と §2・§3・下院の法案 DOC 55 2608/001 の付録の対照の前の欄・PDF から手元で取り出した逐語）** | `2026-12-03-be-cde-xi167-pre-2022-dekamer-2608-001-coordination-snapshot.txt` |
