@@ -568,6 +568,14 @@ _MUTATIONS_TAIL.append({
     "replace": "            if working:\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: fetch_osi_watch --weekly-pages の要約から WordPress の modified-date の <time> の読みを外す —— common-reasons の頁は"
+            "その形でしか日付を名乗らず、初回の比べが「日付が違う」と偽の変化を言う (2026-12-04 の試しの取得で実測・議題 72)",
+    "file": ROOT / ".github" / "scripts" / "fetch_osi_watch.py",
+    "find": "        found = re.findall(r\"Last modified on ([A-Za-z]+ \\d+, \\d{4})\", text) or re.findall(\n",
+    "replace": "        found = re.findall(r\"Last modified on ([A-Za-z]+ \\d+, \\d{4})\", text) or [] and re.findall(\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 

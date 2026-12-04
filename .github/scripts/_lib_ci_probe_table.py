@@ -164,6 +164,7 @@ def tools489(draft_version: str) -> tuple:
         (["screen_pr_diff.py", "--self-test"], r"screen-pr-diff self-test: ([1-9]\d*) passed / \1"),
         # 落ちた門の版を提出しない適用の版として確定する口 (議題 66・2026-12-04)
         (["prepare_version_freeze.py", "--self-test-despite-gate"], r"despite-gate self-test: 9 passed / 9"),
+        (["fetch_osi_watch.py", "--self-test-weekly"], r"weekly pages self-test: 5 passed"),
     )
 
 

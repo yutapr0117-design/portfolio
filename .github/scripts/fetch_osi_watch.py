@@ -3,6 +3,8 @@
 
     python3 .github/scripts/fetch_osi_watch.py [保存先]      # 既定は ~/osi-fetch/watch
     python3 .github/scripts/fetch_osi_watch.py --to-cache    # 両リストの今月と先月を census の写しにも置く (提出の日に・6c)
+    python3 .github/scripts/fetch_osi_watch.py --weekly-pages   # 審査の手順の 2 頁だけを取る (週 1 回・議題 72・別の baseline)
+    python3 .github/scripts/fetch_osi_watch.py --self-test-weekly
 
 外部情報は Mac で動くセッションしか取れない (`PEER-REVIEW-WATCH.md`)。日次の取得は 10-30 に、取得役の
 session の終了とともに止まった。手順が session の中にしか無かったからなので、ここに置く。
@@ -114,6 +116,22 @@ def targets(now: datetime.datetime) -> list[tuple[str, str]]:
     return out
 
 
+# 審査の手順の 2 頁 (議題 72・2026-12-04・甲 5/0/0): 日次の 6 頁に無く、最後の写しは 2026-09-14 (rounds/ の normative-pages)。
+#   週 1 回・1 並列で取り、日次の baseline と混ぜない (weekly-baseline.json)。日次の targets() には足さない (10-28 の遮断の型)
+WEEKLY = (("oso_review-process.html", "https://opensource.org/licenses/review-process"),
+          ("oso_common-reasons-for-rejection.html", "https://opensource.org/licenses/common-reasons-for-rejection-of-licenses"))
+SNAPSHOT_0914 = "LICENSES/rounds/2026-09-14-osi-normative-pages-snapshot.txt"
+
+
+def snapshot_last_modified(text: str) -> dict[str, str]:
+    r"""09-14 の写しの節ごとの URL と、頁が自分で名乗る最終更新日 (初回の比べの相手)。
+
+    >>> snapshot_last_modified("====\nX\nhttps://opensource.org/licenses/review-process\nPage self-reports last modified: March 13, 2024\n====")
+    {'https://opensource.org/licenses/review-process': 'March 13, 2024'}
+    """
+    return dict(re.findall(r"^(https://\S+)\nPage self-reports last modified: ([A-Za-z]+ \d+, \d{4})", text, re.M))
+
+
 class SummaryUnavailable(OSError):
     """取得できても、監視する日付・リンクを読めず変化を判断できない。"""
 
@@ -121,6 +139,13 @@ class SummaryUnavailable(OSError):
 def summarize(name: str, data: bytes) -> str:
     """ページの生成で揺れる byte ではなく、変わったら意味のある値を返す。"""
     text = data.decode("utf-8", "replace")
+    if name in dict(WEEKLY):
+        # 審査の手順の 2 頁は「Last modified on X」か、WordPress の modified-date の <time> で名乗る (common-reasons は後者だけ・
+        #   2026-12-04 の試しの取得で「Last modified が無い」になった)。日次の頁の要約は変えない (baseline の比べがずれる)
+        found = re.findall(r"Last modified on ([A-Za-z]+ \d+, \d{4})", text) or re.findall(
+            r'post-date__modified-date[^>]*><time[^>]*>\s*([A-Za-z]+ \d+, \d{4})', text)
+        date = f"Last modified on {found[0]}" if found else "Last modified が無い"
+        return f"{date} | content-sha256 {policy_content_digest(text)}"
     if "conduct" in name or name == "oso_faq.html":
         found = re.findall(r"Last modified on [A-Za-z]+ \d+, \d+", text)
         # 日付が無くても本文の hash で変化を出す (#5958)。一定の文字列だけを要約にして「変化なし」に見せない、という
@@ -165,21 +190,25 @@ def main() -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("destination", nargs="?", type=pathlib.Path, help="取得した写しの保存先")
     parser.add_argument("--to-cache", action="store_true", help="月次原文をcensusの写しにも置く")
+    parser.add_argument("--weekly-pages", action="store_true", help="審査の手順の 2 頁だけを取る (週 1 回・別の baseline)")
     try:
         options = parser.parse_args(argv)
     except SystemExit as exc:
         return int(exc.code)
     root = options.destination if options.destination is not None else pathlib.Path.home() / "osi-fetch" / "watch"
+    if options.weekly_pages and options.to_cache:
+        print("--weekly-pages と --to-cache は一緒に使わない", file=sys.stderr)
+        return 2
     now = datetime.datetime.now(JST)
-    day = root / now.strftime("%Y-%m-%d")
+    day = root / ("weekly" if options.weekly_pages else "") / now.strftime("%Y-%m-%d")
     day.mkdir(parents=True, exist_ok=True)
-    base_path = root / "baseline.json"
+    base_path = root / ("weekly-baseline.json" if options.weekly_pages else "baseline.json")
     base = json.loads(base_path.read_text(encoding="utf-8")) if base_path.exists() else {}
     current: dict[str, str] = {}
     fetched: set[str] = set()
     failed: list[str] = []
     pending: list[str] = []
-    for name, url in targets(now):
+    for name, url in (list(WEEKLY) if options.weekly_pages else targets(now)):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
                 data = r.read()
@@ -208,6 +237,8 @@ def main() -> int:
     if coc:
         print("⚠⚠ CoC (OSI の Code of Conduct) の頁が変わった —— 2026-09-09 に予告された改定 (AI の使い方) の候補。採掘とドシエへ"
               " (写しを rounds/ に置き、1.6 / 1.7 の取り込みと B14 の読みを当て直す):", json.dumps(coc, ensure_ascii=False))
+    if options.weekly_pages:
+        weekly_report(changed, good, base)
     print("取得", now.strftime("%Y-%m-%d %H:%M JST"), "保存先", day)
     for name, value in current.items():
         print(f"  {name}: {value}")
@@ -232,6 +263,51 @@ def main() -> int:
         print("次に census を回し直す: DOSSIER_ARCHIVE_CACHE=… python3 .github/scripts/census_decision_statements.py threads <out> --pin")
     base_path.write_text(json.dumps({**base, **good}, ensure_ascii=False, indent=1), encoding="utf-8")
     return 1 if failed else 0
+
+
+def weekly_report(changed: dict, good: dict, base: dict) -> None:
+    """審査の手順の 2 頁の変化を先頭に出す。初回 (baseline が無い) は 09-14 の写しの最終更新日と比べる (議題 72 の条件)。"""
+    if changed:
+        print("⚠⚠ 審査の手順の頁が変わった —— 写しを rounds/ へ無改変で置き、OSI-EVENTS に行、採掘が全文を読む、本文へ便:",
+              json.dumps(changed, ensure_ascii=False))
+    first = [n for n in good if n not in base]
+    if not first:
+        return
+    snap_path = pathlib.Path(__file__).resolve().parents[2] / SNAPSHOT_0914
+    snap = snapshot_last_modified(snap_path.read_text(encoding="utf-8")) if snap_path.exists() else {}
+    for name in first:
+        url = dict(WEEKLY)[name]
+        was = snap.get(url, "写しに日付が無い")
+        now_date = re.search(r"Last modified on ([A-Za-z]+ \d+, \d{4})", good[name])
+        same = now_date is not None and now_date.group(1) == was
+        print(f"初回の比べ ({name}): 09-14 の写しは「{was}」・今回は「{now_date.group(1) if now_date else '日付なし'}」 —— "
+              + ("頁の名乗る日付は同じ (本文の差は 09-14 の写しと全文で比べて確かめる・日付は変えずに直す頁もある)" if same
+                 else "⚠ 日付が違う: 09-14 〜 今回の間に変わった。採掘が全文を読み、OSI-EVENTS に幅で書く"))
+
+
+def weekly_selftest_errors() -> list[str]:
+    """週 1 回の口の対照: 2 頁は日次に無い・要約は日付と中身の指紋・09-14 の写しから 2 頁の日付が読める。"""
+    import doctest
+    bad = []
+    daily = {u for _, u in targets(datetime.datetime(2026, 12, 4, tzinfo=JST))}
+    if len(WEEKLY) != 2 or any(u in daily for _, u in WEEKLY):
+        bad.append("週 1 回の 2 頁が日次の targets() に混ざっている")
+    html = "<html><main><p>Last modified on March 13, 2024</p><p>Review</p></main></html>"
+    s1 = summarize("oso_review-process.html", html.encode())
+    s2 = summarize("oso_review-process.html", html.replace("Review", "Reviews").encode())
+    if not s1.startswith("Last modified on March 13, 2024 | content-sha256 ") or s1 == s2:
+        bad.append(f"要約が日付と中身の指紋でない: {s1!r}")
+    wp = ('<main><div class="wp-block-post-date__modified-date wp-block-post-date"><time datetime="2024-03-12T21:37:08+00:00">'
+          'March 12, 2024</time></div><p>Reasons</p></main>')
+    if not summarize("oso_common-reasons-for-rejection.html", wp.encode()).startswith("Last modified on March 12, 2024 | "):
+        bad.append("modified-date の <time> の形の日付を読まない (common-reasons の形)")
+    snap = pathlib.Path(__file__).resolve().parents[2] / SNAPSHOT_0914
+    got = snapshot_last_modified(snap.read_text(encoding="utf-8")) if snap.exists() else {}
+    if not all(u in got for _, u in WEEKLY):
+        bad.append(f"09-14 の写しから 2 頁の日付が読めない: {got}")
+    if doctest.testmod(sys.modules[__name__], verbose=False).failed:
+        bad.append("doctest が落ちた")
+    return bad
 
 
 def summary_selftest_errors():
@@ -310,6 +386,10 @@ if __name__ == "__main__":
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
         print(__doc__ or 'fetch_osi_watch.py (docstring なし)')
         _sys_help.exit(0)
+    if _sys_help.argv[1:] == ["--self-test-weekly"]:
+        _badw = weekly_selftest_errors()
+        print("weekly pages self-test: 5 passed" if not _badw else _badw)
+        _sys_help.exit(bool(_badw))
     if "--self-test-summary" in _sys_help.argv[1:]:
         if _sys_help.argv[1:] != ["--self-test-summary"]:
             print("--self-test-summary は単独で指定してください", file=sys.stderr)

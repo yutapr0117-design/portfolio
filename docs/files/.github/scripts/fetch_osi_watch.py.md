@@ -34,6 +34,7 @@ python3 .github/scripts/fetch_osi_watch.py <保存先>
 
 ## Constraints
 
+- `--weekly-pages`（2026-12-04・議題 72・甲 5/0/0）: 審査の手順の 2 頁（`licenses/review-process`・`licenses/common-reasons-for-rejection-of-licenses`）だけを 1 並列・8 秒間隔で取り、日次と別の `weekly-baseline.json` と `weekly/<日付>/` に置く。日次の targets() には足さない（10-28 の遮断の型）。初回は `rounds/2026-09-14-osi-normative-pages-snapshot.txt` の頁の名乗る最終更新日と比べる。common-reasons は「Last modified on」の形でなく WordPress の modified-date の `<time>` でしか 日付を名乗らないので、週の 2 頁だけその形も読む（日次の頁の要約は変えない）。担当は統合（金曜の日次の後）。`--self-test-weekly` 5 対照（Check 489）。
 - **外部取得を CI に入れない**（`PEER-REVIEW-WATCH.md` §5）。Mac で動くセッションが手で回す。通信のない要約の回帰検査は CI に含む。
 - 取得より前に全引数を解釈する。保存先は一つ、対応する変更指定は --to-cache。未対応の --dry-run / --check、略記、余分な保存先は exit 2 で拒否し、HTTP取得・日次写し・baseline・cacheを変更しない。
 
