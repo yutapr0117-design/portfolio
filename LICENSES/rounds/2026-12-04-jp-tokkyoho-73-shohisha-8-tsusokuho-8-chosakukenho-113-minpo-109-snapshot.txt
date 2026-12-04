@@ -1,0 +1,38 @@
+Source: https://laws.e-gov.go.jp/api/1/articles;lawId=334AC0000000121;article=73
+        https://laws.e-gov.go.jp/api/1/articles;lawId=412AC0000000061;article=8
+        https://laws.e-gov.go.jp/api/1/articles;lawId=418AC0000000078;article=8
+        https://laws.e-gov.go.jp/api/1/articles;lawId=345AC0000000048;article=113
+        https://laws.e-gov.go.jp/api/1/articles;lawId=129AC0000000089;article=109
+Law: 特許法・消費者契約法・法の適用に関する通則法・著作権法・民法（日本）
+Articles: 特許法 第七十三条, 消費者契約法 第八条, 法の適用に関する通則法 第八条, 著作権法 第百十三条, 民法 第百九条 (5 sections below; 8 lines of verbatim passages, 7 note lines)
+Retrieved: 2026-12-04 14:50:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a time
+        from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not the
+        law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 663d9b9f8cc68876253838c3101d5de0ba3a9d1bc0e0773b46c70e71251e8dcd (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.7, 2.3, 2.5, 2.6, 8.2, 9.3, 10.1, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 特許法 第七十三条 (共有に係る特許権) =====
+「特許権が共有に係るときは、各共有者は、他の共有者の同意を得なければ、その特許権について専用実施権を設定し、又は他人に通常実施権を許諾することができない。」
+（注）URL: https://laws.e-gov.go.jp/api/1/articles;lawId=334AC0000000121;article=73 。逐語は第 3 項の全文。第 1 項（持分の譲渡・質権の設定に他の共有者の同意が要る）と第 2 項（別段の定めが無ければ他の共有者の同意なしに自ら実施できる）は要約で返った。
+===== 消費者契約法 第八条 (事業者の損害賠償の責任を免除する条項等の無効) =====
+「次に掲げる消費者契約の条項は、無効とする。」
+「当該条項において事業者、その代表者又はその使用する者の重大な過失を除く過失による行為にのみ適用されることを明らかにしていないものは、無効とする。」
+（注）URL: https://laws.e-gov.go.jp/api/1/articles;lawId=412AC0000000061;article=8 。逐語は第 1 項の柱書きと第 3 項の末尾。要約で返ったもの: 第 1 項の各号は、債務不履行・不法行為による責任の全部の免除（一号・三号）と、故意・重過失による責任の一部の免除（二号・四号）、またはその責任の有無・限度を事業者に決めさせる条項。第 2 項は有償契約の契約不適合の例外。第 3 項の前半は、故意・重過失によらない債務不履行・不法行為による責任の一部を免除する条項について。
+===== 法の適用に関する通則法 第八条 (当事者による準拠法の選択がない場合) =====
+「前条の規定による選択がないときは、法律行為の成立及び効力は、当該法律行為の当時において当該法律行為に最も密接な関係がある地の法による。」
+「特徴的な給付を当事者の一方のみが行うものであるときは、その給付を行う当事者の常居所地法」
+（注）URL: https://laws.e-gov.go.jp/api/1/articles;lawId=418AC0000000078;article=8 。逐語は第 1 項の全文と第 2 項の要の部分。第 2 項の残り（その常居所地法を最も密接な関係がある地の法と推定する・事業所の場合）と第 3 項（不動産）は要約で返った。
+===== 著作権法 第百十三条 (侵害とみなす行為) =====
+「著作者の名誉又は声望を害する方法によりその著作物を利用する行為は、その著作者人格権を侵害する行為とみなす。」
+（注）URL: https://laws.e-gov.go.jp/api/1/articles;lawId=345AC0000000048;article=113 。逐語は第十一項の全文（項の番号は本文の「１１」で確かめた）。第 1 項〜第 10 項は取っていない。
+===== 民法 第百九条 (代理権授与の表示による表見代理等) =====
+「第三者に対して他人に代理権を与えた旨を表示した者は、その代理権の範囲内においてその他人が第三者との間でした行為について、その責任を負う。」
+「ただし、第三者が、その他人が代理権を与えられていないことを知り、又は過失によって知らなかったときは、この限りでない。」
+（注）URL: https://laws.e-gov.go.jp/api/1/articles;lawId=129AC0000000089;article=109 。逐語は第 1 項の本文とただし書。第 2 項は取っていない。
+（注）取得時刻は 2026-12-04 14:46〜14:53 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 14:50 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけで、それより長い文は要約で返った（要約は「要約」と書いた注の行に置き、逐語に数えない）。
