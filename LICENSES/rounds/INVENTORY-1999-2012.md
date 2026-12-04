@@ -67,6 +67,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2000-09 | `license-discuss` | **観測（license-discuss 2000-09 の OpenSales から 1 通・Rosen 氏 2000-08-31・排他的ライセンシーの当事者適格）** | `2000-09-license-discuss-opensales-rosen-exclusive-licensee-standing-observed.txt` |
 | 2000-11 | `license-discuss` | **観測（license-discuss 2000-11 から 1 通・Perens 氏・OSD 7 の理由は自動・署名不要）** | `2000-11-license-discuss-osd7-perens-automatic-no-signature-observed.txt` |
 | 2001-01 | `license-discuss` | **観測（"IPL as a burden" から 1 通・Rosen 氏 2001-01-23・パブリックドメインは認証の対象にならない）** | `2001-01-license-discuss-ipl-rosen-public-domain-not-certifiable-observed.txt` |
+| 2001-01 | `license-discuss` | **観測（license-discuss 2001-01 の Common Public License (IBM) から 1 通・CPL 1.0 の全文・組み合わせの特許を寄与者が加えた時点で限る）** | `2001-01-license-discuss-cpl-ibm-text-combination-at-time-added-observed.txt` |
 | 2001-02 | `license-discuss` | **観測（Cowan 氏の 1 通・"may not" は "must not" に）** | `2001-02-license-discuss-osd-wording-cowan-may-not-must-not-observed.txt` |
 | 2001-03 | `license-discuss` | **観測（"Subscription/Service Fees - OSD Intent" から 1 通・Taylor 氏 2001-03-28）** | `2001-03-license-discuss-subscription-fees-taylor-run-observed.txt` |
 | 2001-03 | `license-discuss` | **観測（"Subscription/Service Fees - OSD Intent" から 1 通・Taylor 氏 2001-03-28・Nelson 氏の引用）** | `2001-03-license-discuss-subscription-fees-taylor-nelson-quote-observed.txt` |
@@ -150,6 +151,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2012-02 | `license-review` | **観測（CC への特許の相談・4 通）** | `2012-02-license-review-cc0-patent-consultation-observed.txt` |
 | 2011-09 | `license-discuss` | **観測（Can OSI specify that public domain is open source?・4 通）** | `2011-09-license-discuss-can-osi-specify-public-domain-observed.txt` |
 | 2011-12 | `license-review` | **観測（"Submitting MPL for Approval" から 1 通・Fogel 氏 2011-12-15）** | `2011-12-license-review-mpl2-fogel-proliferation-not-grounds-observed.txt` |
+| 2011-12 | `license-review` | **観測（license-review 2011-12 の Submitting MPL for Approval から 1 通・Fogel 氏 2011-12-08・MPL 2.0 の Contributor Version と発効の日）** | `2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt` |
 | 2011〜2017 | `license-discuss` / `license-review` | **観測（waive all rights と BSD + Patent から引いた 16 通・2 分割の 1/2 部）** | `2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-1of2.txt` |
 | 2011〜2017 | `license-discuss` / `license-review` | **観測（waive all rights と BSD + Patent から引いた 16 通・2 分割の 2/2 部）** | `2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-2of2.txt` |
 | 2011-05 | `license-discuss` | **観測（NASA の依頼の会話から 2 通・政府のコードがパブリックドメインなのは米国の中だけ、同意の無い人に条件はどう及ぶか）** | `2011-05-license-discuss-nasa-us-only-public-domain-observed.txt` |
