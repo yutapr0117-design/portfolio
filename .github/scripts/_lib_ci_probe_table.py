@@ -159,6 +159,8 @@ def tools489(draft_version: str) -> tuple:
         (["_lib_draft_faces.py", "--self-test"], r"468y reference self-test: ([1-9]\d*)/\1 passed"),
         (["_lib_rounds_inventory.py", "--self-test"], r"self-test: ([1-9]\d*) / \1 inventory checks passed"),
         (["census_board_self_identification.py", "--self-test"], r"self-test: ([1-9]\d*) passed / \1"),
+        # 別の AI の PR の差分の選り分け (採掘の手の版を取り込んだ・2026-12-04)
+        (["screen_pr_diff.py", "--self-test"], r"screen-pr-diff self-test: ([1-9]\d*) passed / \1"),
     )
 
 
