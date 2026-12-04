@@ -205,7 +205,8 @@ def appendix(head: str, header: str) -> str:
 
 
 def frozen_header(v: str, prev: str, nxt: str, date: str, pw: int, pc: int, w: int, c: int,
-                  gate_note: str | None = None) -> str:
+                  notes: list[str] | None = None) -> str:
+    notes = notes or []
     return "\n\n".join([
         f"ACD-{v} -- FROZEN TEXT.",
         para(f"This file is a fixed text. It is pinned by SHA-256 in LICENSES/FROZEN.md and verified in CI, so that anyone "
@@ -223,7 +224,7 @@ def frozen_header(v: str, prev: str, nxt: str, date: str, pw: int, pc: int, w: i
                    f"LICENSES/ACD-{v}-CHANGELIST.md. That record is in Japanese; its appendix keeps, word for word and in "
                    "English, the change list this file carried while it was a draft."),
             bullet(f"ACD-{prev}: {pw:,} words, {pc} clauses. This version: {w:,} words, {c} clauses."),
-        ] + ([bullet(gate_note)] if gate_note else [])),
+        ] + [bullet(n) for n in notes]),
         "  The terms begin below.",
         "",
     ])
@@ -630,6 +631,8 @@ def main() -> int:
     ap.add_argument("--not-for-submission", action="store_true",
                     help="提出しない版を確定する (提出のゲート 6c を見ない・1.1〜1.3 のように作業の区切りで凍結するとき)")
     ap.add_argument("--self-test-despite-gate", action="store_true", help="落ちた門の口の自己検査 (一時の LICENSES・Check 489 の表)")
+    ap.add_argument("--gate-note", metavar="TEXT", help="--despite-failed-gate の冒頭の箇条を本文が書いた文で置き換える (門の読みの日と \"not a candidate for submission\" を含むこと)")
+    ap.add_argument("--frozen-note", metavar="TEXT", action="append", default=[], help="凍結の冒頭の Status に箇条を足す (何度でも・確定の前にだけ入れられる)")
     ap.add_argument("--despite-failed-gate", metavar="AGENDA",
                     help="落ちた門の版を、提出しない適用の版として確定する (議題の番号・--not-for-submission と併用・議題 66)")
     ap.add_argument("--rehearsal", action="store_true", help="予行 (rehearse_version_freeze.py が使う): 効果の差の読みの門を知らせるだけで止めない")
@@ -640,7 +643,7 @@ def main() -> int:
         errs = _despite_selftest()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"despite-gate self-test: {6 - len(errs)} passed / 6")
+        print(f"despite-gate self-test: {8 - len(errs)} passed / 8")
         return 1 if errs else 0
     require_unambiguous_origin()  # 日付の入力検査を終えてから repository を読む
     if args.report:
@@ -701,7 +704,7 @@ def main() -> int:
         print("凍結の門「効果の差の読み」と門が満たされていない (記録として扱う):\n" + "\n".join(f"  - {x}" for x in undone))
         from _lib_freeze_despite import despite_failed_gate
         undone, gate_note = despite_failed_gate(undone, args.despite_failed_gate, args.not_for_submission, v, L,
-                                                draft_path.read_text(encoding="utf-8"))
+                                                draft_path.read_text(encoding="utf-8"), args.gate_note)
         if not undone:
             print(f"NOTE: 議題 {args.despite_failed_gate} の決定で、落ちた門の本文 (GATE-PIN の body-sha256 と一致) を提出しない適用の版として確定する。"
                   "凍結の冒頭に 1 箇条を書く")
@@ -737,7 +740,7 @@ def main() -> int:
                 "LICENSES/AS-OF.md", "LICENSES/QUESTIONS-FOR-COUNSEL.md"):
         (ROOT / rel).read_text(encoding="utf-8")
 
-    (L / f"ACD-{v}.txt").write_text(frozen_header(v, prev, nxt, args.date, pw, pc, w, c, gate_note) + RULE + body, encoding="utf-8")
+    (L / f"ACD-{v}.txt").write_text(frozen_header(v, prev, nxt, args.date, pw, pc, w, c, ([gate_note] if gate_note else []) + args.frozen_note) + RULE + body, encoding="utf-8")
     changelist.write_text(appendix(head, header), encoding="utf-8")
     draft_path.write_text(pointer(v, nxt, prev, args.date), encoding="utf-8")
     # 草案の「Still open」は errata の状態と照合される (Check 468) ので、文を引き継ぎ、版の列だけ足す。
