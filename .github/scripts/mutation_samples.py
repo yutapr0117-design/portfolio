@@ -605,11 +605,12 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
-    "name": "Check 489: prepare_effect_reading の --section の切り出しで、次の 2 字下げの段で止まらない形へ —— 1.0 との読みの一覧に Still open や "
-            "Closed の段まで入り、読み手が一覧の項と取り違える (2026-12-04・議題 78)",
+    "name": "Check 489: prepare_effect_reading の --changes の冒頭の照らしを外す —— 1.4 からの差の一覧 (CHANGES-ACD-1.6.txt) を 1.0 との読みに"
+            "渡しても止まらず、読み手が 1.4 に対する向きを 1.0 に対する向きと取り違える (2026-12-04・議題 80 の丙。議題 78 の --section の mutation の"
+            "置き換え)",
     "file": ROOT / ".github" / "scripts" / "prepare_effect_reading.py",
-    "find": "        if ln.startswith(\"  \") and not ln.startswith(\"   \") and ln.strip():\n            break\n",
-    "replace": "",
+    "find": "        if not re.match(rf\"ACD-{re.escape(v)} -- DIFFERENCES IN EFFECT FROM ACD-{re.escape(from_v)}\\b\", head):\n",
+    "replace": "        if False:\n",
     "check": CHECK,
 })
 

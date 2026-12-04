@@ -31,7 +31,7 @@ python3 .github/scripts/prepare_effect_reading.py --self-test                   
 - 読み手（agent）は起動しない。読み手の型（Explore・A = opus・B = fable）は GATE-PROMPT の見出しの文に従う。
 
 - **議題 71・77 の後（2026-12-04）**: 作業中の草案の CHANGES は出す版（1.4）からの差になったので、比較元は 1 つ前の凍結版（1.5）でなく出す版。1.5 からの差は一覧の 1.5-N の項として読む（統合が --check で確かめた: previous 5,879・candidate 3,534・listed 3,956 語）。上の Audience の行の数は 12-04 の確定の前のもの。
-- **`--from ACD-1.0 --section <見出し>`（議題 78・乙）**: 全部の束の後・門の前に 1 回、1.0 と草案を読む。比較元を名指しの凍結版（FROZEN.md の pin と照らす）にし、listed-changes.txt は「ACD-1.6 -- DIFFERENCES IN EFFECT FROM ACD-1.0 (DRAFT) …」の 1 行と、CHANGES のその見出しの節（次の 2 字下げの段の前まで）だけ。見出しは本文が決めた「Differences in effect from ACD-1.0, taken as a whole across ACD-1.1 to ACD-1.6:」。見出しが CHANGES に 1 つでなければ止まる。
+- **`--from ACD-1.0 --changes <file>`（議題 78・乙、議題 80・丙）**: 全部の束の後・門の前に 1 回、1.0 と草案を読む。比較元を名指しの凍結版（FROZEN.md の pin と照らす）にし、listed-changes.txt は 1.0 からの差の別 file（CHANGES-ACD-1.6-FROM-1.0.txt）の全文。冒頭が「ACD-1.6 -- DIFFERENCES IN EFFECT FROM ACD-1.0 …」でなければ止まる。議題 78 の --section（CHANGES の中の節を切り出す）は、議題 80 で 1.0 からの差を別 file にしたので置き換えた —— 1 回きりの門の経路（印の計算と読みの資料）に切り取りの論理を足さないため。
 
 ## Change impact
 
