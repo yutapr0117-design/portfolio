@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.1-SELF-AUDIT.md
 audience: a future drafter (the current draft is 1.4), OSI license-review participants, licence reviewers
-last-updated: 2026-11-27
+last-updated: 2026-12-04
 canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (the current draft; ACD-1.2.txt frozen 2026-10-17, ACD-1.3.txt frozen 2026-10-25, ACD-1.4.txt frozen 2026-11-23 and applied to this repository) / LICENSES/ACD-1.1.txt (frozen 2026-09-17) / LICENSES/ACD-1.5-CHANGELIST.md (all other changes for the current draft; ACD-1.1〜1.4-CHANGELIST.md are the closed records for those versions) / LICENSES/ACD-1.0.errata.md (defects in 1.0)
 ---
 
@@ -341,3 +341,16 @@ T48（2026-11-09）は、*"Paragraphs (a) and (b) do not reach a service through
 **見つけ方**: 縮約の本文だけを渡した読み手（審査者の役・AI の agent・第三者の意見ではない）。E31 と試作 T159 は「誰の権利か」と「どの使用か」を当て、像がどこに在るかを当てていなかった。
 
 **1.5 草案で閉じた（2026-11-24・語は 2026-11-25 の n8）**: 2.5(d) *"by reason of its being such a use or of what the Work contains, including a claim under a right of privacy, publicity, or personality"*。Work に写った本人の像・声・私事を理由とする請求は約束に入り、ほかの写真や録音から道具で作った偽の像・声の請求は、使用であることも Work の中身も理由でないので外れる。11-24 に入れた *the Dedicator's own … contained in the Work* の列は、日記や健康データ、模型が推論した事柄、譲り受けた publicity の権利の扱いが列の端で割れたので替えた（議題 28）。**逆側**: 1.4 §5.2(d) の *in respect of any use* より狭い。*what the Work contains* の境を 9.1 と 5.5(a) に預け、データ保護の請求にも約束が及ぶと読めるので「放棄できない権利を放棄させる」という批判を受けうる（答えは 2.7 と 6.4）。1.2〜1.4 は凍結のまま未修正。
+
+## 3zi. 1.5 が持ち込んだ欠陥 —— 2.5(d) 末文の *holds or controls* が、Dedicator が支配する他人の請求を約束に入れ、6.1 第 2 文と矛盾する（2026-12-04）
+
+**なに**: 1.5 の 2.5(d) 末文 *"Paragraph (d) reaches only a claim that the Dedicator holds or controls, or that another person holds through the Dedicator."*（1.6 草案も同じ）。*controls* は、Dedicator が自分では持たないが行使を支配する請求 —— 親・後見人として支配する未成年の子のプライバシーの請求、親会社が支配する関係会社の請求、契約で行使を支配する請求 —— を 2.5(d) の約束に入れると読める。他方 6.1 第 2 文は *"This Dedication affects no right held by a person other than the Dedicator, except as Section 7.2 states"*、6.4 は他人のデータ・像・声について法が求める許しは Dedicator が与えるものでないと言う —— 同じ本文の中で、他人の請求を約束に入れる文と、他人の権利に影響しないとする文が並ぶ。1.0 には 2.5(d) に当たる約束が無く、1.2〜1.4 の §5.1 第 2 文と §5.2(d) は Dedicator が持つ請求だけを言い、*controls* の語は 1.5 で入ったので、errata ではなくここに記録する。
+
+**重さ**: Medium（自己矛盾・採用）。読み手（席 B）は HIGH（自己矛盾）と付けた。害は 2 つの向き: (a) 受け手は約束に依拠できると読むが、6.1 が勝てば依拠できない、(b) 子の素材や関係会社の素材に ACD を当てた親・親会社は、他人の請求を自分の約束で縛ったと読まれうる（約束の違反の責任は 8.2(c) で制限の外）。
+
+**見つけ方**: 1.6 草案の束 1 の比べ読み（議題 77・門ではない・2026-12-04）の席 B（fable）。同じ日の門の読み（1.5）の 2 席と、比べ読みの席 A（opus）は挙げていない。突き合わせは `acd-compact/tools-657c/bundle1-matching.md`（ドシエ・門と別の記録）。
+
+**状態**: 1.5 は凍結・適用中で未修正。1.6 の試作 T187（本文）—— 種 (i) *controls* を外す（Dedicator が持つ請求と、Dedicator を通して持つ請求に限る）、種 (ii) 6.1 の除外に 2.5(d) を名指す。採用の手引き（`ADOPTING.md`）に、子の素材や関係会社の素材に 1.5 を当てる人への注意を足すのはドシエ。
+
+**逆側**: (1) 1.7 は *"The Dedicator controls a claim if, and only if, at the time in question, the Dedicator has the right to license it as Sections 2.3 and 2.4 state without breaching an obligation to, or incurring a payment to, another person"* と定める。これは特許の請求項のための定義だが、語の形（*controls a claim*）は 2.5(d) の *controls* にも及ぶと読める。及ぶなら、子への義務に反せずには子の請求を許諾できない親・後見人は「支配する」に入らず、矛盾は小さくなる —— ただしその読みそのものが割れる（2.5(d) の *claim* は請求で、1.7 の *claim* は特許の請求項）。(2) 6.1 の *except as Section 7.2 states* に 2.5(d) が無いのは、他人の請求を意図して外したとも、名指し漏れとも読める（T187 で決める）。(3) 読み手 1 体の読みで、法廷の読みではない。
+
