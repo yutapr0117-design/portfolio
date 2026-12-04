@@ -24,19 +24,21 @@ ACD-1.5 は 2026-12-04 に確定・凍結した。草案 `ACD-1.6-DRAFT.txt` は
 | §2.5(c)（T177） | *"any of the Dedicator's Moral Rights in the Work"* を *"any Moral Rights in the Work"* へ | errata E100（門の席 A）—— 人格権の約束（授権・助力しない肢を含む）を 1.4 §12.2 の範囲へ戻す。放棄と同意（2.6）は Dedicator 自身の権利のまま。試作の冊 §4・反例（ドシエ）・測り（機械層: 2.5 の中なので 7.4 と 8.2 に既に入る）・議題 79 の A | −3 | 草案へ入れた（2026-12-04・議題 79） |
 | §5.4(b)（T186） | *"a claim for a false statement or representation (Section 6.3);"* を *"a claim for a false statement or representation (Section 6.3), or an obligation not to make a false representation that Section 6.3 describes;"* へ | errata E87 —— 1.5 の 5.4(a) で個人の名に基づく「推薦を装うな」の 1 行が 5.1 を破る道が広がった（ドシエ）ので、6.3 の型の虚偽の表示をしない消極の義務だけを 2.5(d)・5.1 の外へ。*false* を残し真実の帰属を述べる義務は 5.1 の内（機械層の測り）。試作の冊 §8・前例（採掘 §1.529 ほか）・議題 79 の C | +13 | 草案へ入れた（2026-12-04・議題 79） |
 | §6.4 第 2 文（T173） | *"is not the Dedicator's to give."* を *"is not the Dedicator's to give in the Dedicator's capacity as a Dedicator."* へ | 1.4 §11.4 から在る句が、同じ人が別の立場（親権・代理）で与える同意まで否定すると読めた（別の AI の PR 4517 の指摘）。E43 の理由（他人のもの）を残し、4.1 の *capacity as a Dedicator* と同じ形で立場を限る。試作の冊 §6・反例・測り・議題 79 の B | +7 | 草案へ入れた（2026-12-04・議題 79） |
+| §2.1 第 3 文（T174） | *"include any right under the Covered Rights to"* を *"include any right, whether it arose before or after this Dedication was applied, under the Covered Rights to"* へ（時点の句を *any right* の直後に置き、並びの後ろの修飾を作らない —— 機械層の条件） | errata E96 —— 補償の権利の放棄の時点を言わず、適用の前に生じた権利を含むかの読みが割れた。CC0 1.0 §2 の *existing as well as future* の形を借りる —— 掛かる先は違う（CC0 は請求、ACD は補償の権利・採掘の条件）。含むと明示する（受け手に広い・献呈者に重い）。法が事前の放棄を許さない報酬は 2.7 の限りで外れる（逐条に 1 行）。試作の冊 §1・反例（ドシエ: 時点を限る (i) は 2.5(a) が時点を限らないので 2.1 だけでは効かない）・測り +10・議題 85 の A | +10 | 草案へ入れた（2026-12-04・議題 85） |
 
 ## errata 由来（`ACD-1.0.errata.md` が一次記録）
 
 ## 語数の内訳（1.5 → 1.6 草案・表から集計）
 
-1.5 の 3,479 語から 1.6 草案は +72 語である（束 1、束 2 の 2 束で +72）。
+1.5 の 3,479 語から 1.6 草案は +82 語である（束 1、束 2、束 3 の 3 束で +82）。
 
-1.0 の 4,896 語から見ると 1345 語短い。表が変わったら数え直す（語数の合計は Check 468s が表と草案の申告で、この節の数は Check 498 (k) が実測で照合する）。
+1.0 の 4,896 語から見ると 1335 語短い。表が変わったら数え直す（語数の合計は Check 468s が表と草案の申告で、この節の数は Check 498 (k) が実測で照合する）。
 
 | 束 | 増減 | 何のための語か |
 | :-- | --: | :-- |
 | 束 1（特許・寄与・承継・T175・T185） | +55 | 寄与者の特許の許諾が届く組み合わせの時点を決め、縛る後の排他的ライセンシーを行使できる者に限る —— 門が 1.5 で見つけた 2 つの差（E99・E103）を本文で閉じる語 |
 | 束 2（約束・人格権・限り・T177・T173・T186） | +17 | 人格権の約束の届く範囲を 1.4 へ戻し、他人の個人データの許しの文を立場で限り、6.3 の型の虚偽の表示をしない義務を約束の外へ —— 門が 1.5 で見つけた差 E100 と、E87・別の AI の指摘を本文で閉じる語 |
+| 束 3（放棄・許諾・撤回・T174） | +10 | 補償の権利の放棄が適用の前に生じた権利も含むと言う —— errata E96 の読みの割れを本文で閉じる語。T178・T180 は変えない（議題 85） |
 
 ## 取り込む項目の全数（議題 70・束ごと・2026-12-04）
 
@@ -64,9 +66,9 @@ ACD-1.5 は 2026-12-04 に確定・凍結した。草案 `ACD-1.6-DRAFT.txt` は
 | 2 | T173 | 6.4 第 2 文 | *is not the Dedicator's to give* が、親権・代理などの別の立場の権限まで否定すると読まれうる | 1.5 の試作 §22 | 0（語の形 *is not the Dedicator's to give*）・関連 review-doctrine §1.117（ViraTrace 2020-12・Turner 2020-12-11・against-2 #256 —— 6.4 第 1 文の支え・第 2 文の主語を論じた文は無い） |  | **採った (b‴)**（議題 79）—— 草案へ入れた（主表 §6.4 第 2 文） |
 | 2 | T171 | 2.6 | 同意に行為・不作為の類型を並べるか | 1.5 の試作 §19 | 0（決める側・人格権の同意を行為と不作為の類型で並べる形）・関連 readings-2 §1.218（PUWL）・法の材料 jurisdictions §9c（豪 s 195AWA(3)） |  | 試作 |
 | 2 | §1.484b | 2.5(d)（語は触らない） | 2.5(d) の *by reason of its being such a use or of what the Work contains* がどの請求を拾うか | readings-7 §1.484 | readings-7 §1.484 |  | 本文は変えない —— 法律家への問い（QFC）に足す |
-| 3 | T174・E96 | 2.1 第 3 文 | 補償・報酬・levy・royalty の権利の放棄に時点の限りが無い（適用の前に生じた請求まで入ると読める） | errata・1.5 の試作 §23 | 0（existing as well as future ほか・全 511 file） |  | 試作の冊 §1・反例済み（ドシエ 2026-12-04 —— 2.5(a) も時点を限らないので (i) は 2.1 だけでは効かない、が (iii) を支える）・推し (iii)。1.6 の最初の採否のうちの 1 つ |
-| 3 | G14・E105・T180 | 2.2・7.1 | 1.4 §7.2 の *repeatedly and systematically, without limit* と §2.2 の撤回できない旨の明文が無い（受け手に狭い・一覧に無かった） | 門 B LOW（NOT LISTED） | §1.530（Piana 2023-01-16・MAPOD4D の *"Any right not specifically expressed in this license is not granted"* への批判 *"There is no mention of other controlled rights … such as database rights or patents."*） |  | 試作の冊 §5・推し (c) 変えない（2.2 の *all Covered Rights for any purpose whatsoever* と 1.6 のデータベース権の名指しで明示の中に在る）・(a) 2.2 に *"It includes extracting and re-utilising any part of the Work's contents, repeatedly and systematically."*（+14 語）を並べる・(a) に替わる条件は T176 で 6.1 を残すと決め、反例か前例が明示の列挙の外の主張を示すとき。反例待ち |
-| 3 | G10・T178 | 9.1（1.4 §5.2(c) の削除） | 狭い読みを主張しない約束が消えた（約束だったので 1.4 §14.2 の責任の限りの外だった・受け手に狭い） | 門 B MEDIUM | readings-2 §1.265（Piana 2017-08-09 *"contra proferentem … may be recessive or non applicable"* —— 同じ節の逆側: Dedicator の承継人が争う場面は 9.1 だけでは止まらない＝1.4 §5.2(c) が塞いでいた場面） |  | 試作の冊 §9・反例・前例・測り済み・推し (b) 変えない —— (a) 5.3 に「9.1 が求めるより狭く主張しない」約束を戻す（+16 語）は、門の席 B の場面（承継人が 2.3(b)・6.1 の明文で争う）を止めず、後で許される読みと判断された主張まで違反にし責任を制限の外に置く（ドシエ）。束 3 の議題へ |
+| 3 | T174・E96 | 2.1 第 3 文 | 補償・報酬・levy・royalty の権利の放棄に時点の限りが無い（適用の前に生じた請求まで入ると読める） | errata・1.5 の試作 §23 | 0（existing as well as future ほか・全 511 file） |  | **採った (iii)**（議題 85・2026-12-04）—— 草案へ入れた（主表 §2.1 第 3 文） |
+| 3 | G14・E105・T180 | 2.2・7.1 | 1.4 §7.2 の *repeatedly and systematically, without limit* と §2.2 の撤回できない旨の明文が無い（受け手に狭い・一覧に無かった） | 門 B LOW（NOT LISTED） | §1.530（Piana 2023-01-16・MAPOD4D の *"Any right not specifically expressed in this license is not granted"* への批判 *"There is no mention of other controlled rights … such as database rights or patents."*） |  | **残す (c)**（議題 85）—— 本文は変えない。一覧 1.5-32 の語を「消した語は 2.2・7.1 が与えるものの内で、狭めない」へ寄せた。台帳を閉じたとするのは、ドシエの反例（消した履歴が狭める意図の証拠）が立たないと確かめてから |
+| 3 | G10・T178 | 9.1（1.4 §5.2(c) の削除） | 狭い読みを主張しない約束が消えた（約束だったので 1.4 §14.2 の責任の限りの外だった・受け手に狭い） | 門 B MEDIUM | readings-2 §1.265（Piana 2017-08-09 *"contra proferentem … may be recessive or non applicable"* —— 同じ節の逆側: Dedicator の承継人が争う場面は 9.1 だけでは止まらない＝1.4 §5.2(c) が塞いでいた場面） |  | **残す (b)**（議題 85）—— 台帳は「残る（政策で残す: 狭い読みの主張まで違反にしない）」と、独 BGB 305c 条 2 項・仏 1190 で 9.1 が下がる逆側 |
 | 2 | T187 | 2.5(d) | 末文の *holds or controls* が Dedicator が支配するだけの他人の請求に届き、6.1 第 2 文と食い違う（*controls* は 1.5 の起草で特許のために入り (d) に残った語） | 束 1 の比べ読み 席 B HIGH | —（待ち） | T173 と並べる | 試作の冊 §10・反例済み（ドシエ —— (i) は関係会社を使った回り込みを開く）・推し (vi′) 1.7 の control の定義を請求と権利に開き、枝を種類で分ける（特許は許諾、他は 2.5 の約束 —— (vi) の *license or waive* は特許の control を広げうる・機械層）、(i)・(iii′)・(v)・(vi) を並べる —— (vi′) の測り・前例待ち |
 | 3 | T188 | 2.3(a)・2.3 末（束 1 の条） | 組み合わせの特許の許諾が取り込まれなかった（却下された）寄与にも届く（寄与者に重い） | 束 1 の比べ読み 席 A HIGH | 採掘（readings-8 に置く予定・(A) Apache-2.0・OLFL-1.3 は取り込みで限る / (B) CPL-1.0・BSD-2-Clause-Patent・MPL-2.0 は寄与者自身の行為と時点 / 却下に課す明文 0 / 理由を述べた決める側の文 0） | 議題 74 の 2.3 末の文の後半 | 試作の冊 §11・反例済み（ドシエ —— (b) の費用は特許を持つ会社の OSPO の提出前の審査、(a) の費用は受け手が取り込みの時点を知らないと許諾の有無が決まらない）・推し (b) 変えない、(a) を並べる —— 測り待ち |
 | 4 | T189 | 8.1 | 否認の列挙から 1.4 §13.1 の *ACCURACY, OR ABSENCE OF ERRORS OR DEFECTS* と §13.3 の *update, correct* が落ちた（Dedicator に重い・データの出し手に効く） | 1.5 の門 LOW・束 1 の比べ読み 席 B | Apache-2.0 §7 は同じ 4 語 / CC0 4(b)・OZPLB は accuracy と errors を持つ / 語の多寡を論じた決める側の文 0 / Chestek 2023-02-18（個人・readings-2 §1.258） |  | 試作の冊 §12・推し (a′) 第 1 文の 6 語を戻す、(b) を並べる —— 反例・測り待ち |

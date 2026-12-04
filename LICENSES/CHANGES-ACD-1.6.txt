@@ -39,7 +39,13 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
       personal data, likeness, voice, or performance is not the Dedicator's to
       give in the Dedicator's capacity as a Dedicator (trial T173). (+7 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 3551 words, 52 clauses.
+    * Section 2.1: the surrender and the waiver of rights to compensation,
+      remuneration, levy, or royalty reach such a right whether it arose before
+      or after this Dedication was applied, borrowing the form that CC0 1.0 uses
+      for existing as well as future claims, applied here to rights to
+      compensation rather than to claims (trial T174; errata E96). (+10 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 3561 words, 52 clauses.
 
   ACD-1.5 restated the whole text: what ACD-1.4 says in several places is said
   once, the preamble and the sentences that explain other sentences are left
@@ -375,10 +381,12 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        2.2's sentence that nothing in the Dedication permits the Dedicator to
        withdraw it. Section 2.2 licenses the exercise of "all Covered Rights for
        any purpose whatsoever" and names "extract, re-utilise", and Section 7.1
-       says "This Dedication is made irrevocably", so the effect is likely kept.
-       Narrower in express words for recipients: a holder of database rights
-       could argue that repeated and systematic extraction of insubstantial
-       parts is no longer expressly permitted.
+       says "This Dedication is made irrevocably", so the removed words are
+       within what Sections 2.2 and 7.1 give, and their removal does not narrow
+       it (agenda 85 decided to keep the text). Narrower in express words for
+       recipients: a holder of database rights could argue that repeated and
+       systematic extraction of insubstantial parts is no longer expressly
+       permitted.
 
    1.5-33. Not in the list read at the gate. ACD-1.4's Section 11.2 said that
        nominative reference includes naming the Dedicator for that purpose;
@@ -476,11 +484,23 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        the Work's performance for example, remains within Section 5.1, although
        the claim the law gives for them remains with the Dedicator.
 
-  Still open in this draft: E6, E10, E91, E94, and E96 (the reasons are in
-  LICENSES/ACD-1.6-CHANGELIST.md; trial T174 in LICENSES/ACD-1.6-CLARITY-
-  TRIAL.md takes up E96). Still open as to the list of changes read at the gate:
-  E98, E101, E102, E104, and E105 -- restated in items 1.5-3, 1.5-15, 1.5-17,
-  1.5-25(a), and 1.5-32 of this list.
+   1.6-6. The surrender and the waiver in Section 2.1 reach a right under the
+       Covered Rights to compensation, remuneration, levy, or royalty whether it
+       arose before or after this Dedication was applied. ACD-1.4 and ACD-1.5
+       set no time limit either, and could be read to reach only rights arising
+       after the Dedication was applied; this draft states that they reach both.
+       Wider for recipients: a recipient who used the Work before the Dedication
+       was applied, and the use itself, are covered. Heavier for the Dedicator,
+       who gives up a right that has already arisen, such as a claim for
+       remuneration for a use made before the Dedication was applied. As before,
+       the surrender and the waiver reach only what the law permits to be
+       surrendered or waived (Section 2.7); a right to remuneration that the law
+       does not permit to be waived in advance is not waived by these words.
 
-  Closed in this draft: E87 (item 1.6-5), E99 (item 1.6-1), E100 (item 1.6-3),
-  and E103 (item 1.6-2).
+  Still open in this draft: E6, E10, E91, and E94 (the reasons are in
+  LICENSES/ACD-1.6-CHANGELIST.md). Still open as to the list of changes read at
+  the gate: E98, E101, E102, E104, and E105 -- restated in items 1.5-3, 1.5-15,
+  1.5-17, 1.5-25(a), and 1.5-32 of this list.
+
+  Closed in this draft: E87 (item 1.6-5), E96 (item 1.6-6), E99 (item 1.6-1),
+  E100 (item 1.6-3), and E103 (item 1.6-2).
