@@ -182,7 +182,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **読み。** Rosen 氏は、法域によって語の意味が違う問題について、自分のライセンスでは jurisdiction を指定すると述べた。引用には、その指定が準拠法・法廷地のどちらを定めるかを示す条文はない。ACD-1.4 §15.3 は両者を個別に挙げ、どちらも指定しない。
 
-**逆側。** 理事会は後に、準拠法の条について *"The Board did so with the comment that it does not believe that choice of law provisions are necessary or advisable in open source licenses."* と付言した（Pamela Chestek 氏が `license-review` 2023-03 に伝えた Open Logistics License 1.3 の承認・`rounds/2022-04-license-review-open-logistics-license-observed-15of15.txt`。`REVIEWERS.md`・against-2。2026-11-26 に直した: 初めは原文に無い並び *"not necessary or advisable"* を引用符の中に書いていた）。いまの決める側の線は ACD の側にある。Rosen 氏の通は、指定しないことの費用（語の意味が国ごとに割れる）を名指していて、その費用は残る。
+**逆側。** 理事会は後に、準拠法の条について *"The Board did so with the comment that it does not believe that choice of law provisions are necessary or advisable in open source licenses."* と付言した（Pamela Chestek 氏が `license-review` 2023-03 に伝えた Open Logistics License 1.3 の承認・`rounds/2022-04-license-review-open-logistics-license-observed-15of15.txt`。`REVIEWERS.md`・against-2。2026-11-26 に直した: 初めは原文に無い並び *"not necessary or advisable"* を引用符の中に書いていた）。理事会がここで評価したのは準拠法を指定する条項である。ACD §15.3 のうち準拠法を指定しない点とは比較できるが、法廷地の指定についての理事会見解はこの引用にはない。Rosen 氏の通は、指定しないことの費用（語の意味が国ごとに割れる）を名指していて、その費用は残る。
 
 **この節が establish しないこと。** 管轄を指定しないことが、どの国の裁判所でどう扱われるかは扱わない（`QUESTIONS-FOR-COUNSEL.md` 問 7）。
 
