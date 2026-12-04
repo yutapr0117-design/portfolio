@@ -604,6 +604,14 @@ _MUTATIONS_TAIL.append({
     "replace": "        pass\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: CHANGELIST の付録の塊を読む見出しを別の語にする —— 470b の源から凍結した版の一覧の逐語が落ち、確定のたびに凍結した一覧を"
+            "逐語で引く行が近い文として RED になる (2026-12-04・#7506 の予行で errata-2:55)",
+    "file": ROOT / ".github" / "scripts" / "_lib_changelist_appendix.py",
+    "find": "            if sec.startswith(\"付録: 確定時点の\"):\n",
+    "replace": "            if sec.startswith(\"付録: 凍結時点の\"):\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
