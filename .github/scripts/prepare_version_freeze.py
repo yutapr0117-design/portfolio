@@ -631,6 +631,7 @@ def main() -> int:
     ap.add_argument("--not-for-submission", action="store_true",
                     help="提出しない版を確定する (提出のゲート 6c を見ない・1.1〜1.3 のように作業の区切りで凍結するとき)")
     ap.add_argument("--self-test-despite-gate", action="store_true", help="落ちた門の口の自己検査 (一時の LICENSES・Check 489 の表)")
+    ap.add_argument("--self-test-extra-lists", action="store_true", help="2 つ目以降の差の一覧の凍結の自己検査 (議題 80・Check 489 の表)")
     ap.add_argument("--gate-note", metavar="TEXT", help="--despite-failed-gate の冒頭の箇条を本文が書いた文で置き換える (門の読みの日・LICENSES/ACD-<版>-GATE.md・出す版が別であること —— \"not a candidate for submission\" か \"remains the version to be submitted\" —— を含むこと)")
     ap.add_argument("--frozen-note", metavar="TEXT", action="append", default=[], help="凍結の冒頭の Status に箇条を足す (何度でも・確定の前にだけ入れられる)")
     ap.add_argument("--despite-failed-gate", metavar="AGENDA",
@@ -638,6 +639,13 @@ def main() -> int:
     ap.add_argument("--rehearsal", action="store_true", help="予行 (rehearse_version_freeze.py が使う): 効果の差の読みの門を知らせるだけで止めない")
     ap.add_argument("--report", metavar="VERSION", help="提出対象を切り替える日に読む行を出す (確定はしない)")
     args = ap.parse_args()
+    if args.self_test_extra_lists:
+        from _lib_freeze_extra_lists import selftest_errors as _extra_selftest
+        errs = _extra_selftest()
+        for e in errs:
+            print(e, file=sys.stderr)
+        print(f"extra-lists self-test: {4 - len(errs)} passed / 4")
+        return 1 if errs else 0
     if args.self_test_despite_gate:
         from _lib_freeze_despite import selftest_errors as _despite_selftest
         errs = _despite_selftest()
@@ -736,12 +744,15 @@ def main() -> int:
     # 裏面は旧版の散文を複写せず、版・役割・確定日から作る (#5432)。書込みの前に作っておく (途中で止まる半端な状態を残さない)
     from _lib_freeze_companions import freeze_companions
     mirror_texts = freeze_companions(v, prev, nxt, args.date, changes_pointer=changes_path.exists())
+    # 2 つ目以降の差の一覧 (CHANGES-ACD-<版>-FROM-<基準>.txt・議題 80) も付録へ写して pointer にする (_lib_freeze_extra_lists)
+    from _lib_freeze_extra_lists import extra_lists, appendix_extra, pointer_text, pointer_mirror
+    extras = {p.name: p.read_text(encoding="utf-8") for p in extra_lists(L, v)}
     for rel in (*APPLY_FILES, "LICENSES/README.md", "LICENSES/REVIEWERS.md", "LICENSES/ACD-1.0.errata.md",
                 "LICENSES/AS-OF.md", "LICENSES/QUESTIONS-FOR-COUNSEL.md"):
         (ROOT / rel).read_text(encoding="utf-8")
 
     (L / f"ACD-{v}.txt").write_text(frozen_header(v, prev, nxt, args.date, pw, pc, w, c, ([gate_note] if gate_note else []) + args.frozen_note) + RULE + body, encoding="utf-8")
-    changelist.write_text(appendix(head, header), encoding="utf-8")
+    changelist.write_text(appendix_extra(appendix(head, header), extras), encoding="utf-8")
     draft_path.write_text(pointer(v, nxt, prev, args.date), encoding="utf-8")
     # 草案の「Still open」は errata の状態と照合される (Check 468) ので、文を引き継ぎ、版の列だけ足す。
     # 段の終わり (空行) までだけを写す (2026-11-26・#4171): 草案の冒頭が「Still open」の後に別の段 (「E88 is closed here …」) を
@@ -762,6 +773,9 @@ def main() -> int:
             + para(f"ACD-{v} was frozen on {args.date}. This list is kept word for word in the appendix of "
                    f"LICENSES/ACD-{v}-CHANGELIST.md. The list for the next version is LICENSES/CHANGES-ACD-{nxt}.txt.") + "\n",
             encoding="utf-8")
+    for name in extras:
+        (L / name).write_text(pointer_text(name, v, args.date), encoding="utf-8")
+        mirror_texts[name + ".md"] = pointer_mirror(name, v, args.date)
     (L / f"ACD-{nxt}-CHANGELIST.md").write_text(
         f"---\nfile: LICENSES/ACD-{nxt}-CHANGELIST.md\naudience: OSI license-discuss / license-review participants, licence "
         f"reviewers, a future drafter\nlast-updated: {args.date}\ncanonical-ref: LICENSES/ACD-{nxt}-DRAFT.txt (草案) / "
