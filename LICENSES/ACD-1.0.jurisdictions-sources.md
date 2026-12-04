@@ -365,5 +365,13 @@ Work（データセット、文書）である。ドイツの UrhG 42 条（`rou
 
 ---
 
+### 9g. コスタリカ著作権法の人格権の放棄不可と、公表保持・撤回だけに付く別段の合意の余地を条文で照合した（2026-12-04）
+
+コスタリカ著作権・隣接権法（Ley sobre Derechos de Autor y Derechos Conexos N° 6683・1982年。Ley N° 9957 de 2021 までの改正を織り込んだ統合本文）について、別の AI（Muse）が 2026-12-04 に統合本文（WTO への通知 IP/N/1/CRI/21 に添付された統合版）で 13 条・14 条・16 条・89 条・101 条・102 条・151 条を直接読んで照合した。13 条は *“Independientemente de sus derechos patrimoniales, incluso después de su cesión, el autor conservará sobre la obra un derecho personalísimo, inalienable e irrenunciable y perpetuo, denominado derecho moral.”* とし、人格権は財産権とは独立し、譲渡後も著作者に残る、最も個人的な・譲渡できない・放棄できない・永久の権利である。14 条の目録は、a) *“A menos que se acuerde de otra manera, mantener la obra inédita”*（別段の合意が無ければ未公表を保持する。遺言で死後50年まで公表・複製を延期できる）、b) 著作者であることの主張、c) *“Oponerse a cualquier deformación, mutilación u otra modificación de la obra o a cualquier atentado a esta que cause perjuicio a su honor o a su reputación”*（名誉・評判への損害を生じる変形・切除・その他の変更、または著作物への攻撃への反対）、d) *“A menos que se acuerde de otra manera, retirar la obra de la circulación, previa indemnización a los perjudicados con su acción”*（別段の合意が無ければ、被損害者への補償を先に払って流通から撤回する）であり、末段は a)・d) の行使は影響を受ける第三者への適切な補償の支払い後でなければならず、別段の合意で外れるとする。すなわち別段の合意の文言は a) と d) にだけ付き、b) の父性と c) の完全性には無い。16 条冒頭は *“Los contratos sobre derechos de autor se interpretarán siempre restrictivamente y al adquirente no se le reconocerán derechos más amplios que los expresamente citados”* とし、著作権契約は常に制限的に解釈され、取得者に認められるのは明示された権利のみである。89 条は *“Todo acto de enajenación de una obra literaria o artística o de derecho conexo, sea total o parcial, deberá constar en instrumento público o privado, ante dos testigos.”* とし、文学・芸術著作物または隣接権の譲渡行為は、全部・一部を問わず、2名の証人の前での公文書または私文書によらなければならない。151 条は、美術原作・作家／作曲家の原稿の再販売について、著作者は販売者から再販売価格の5%を受け取る *“derecho inalienable e irrenunciable”* を持ち、死亡後は配偶者へ、その後血族相続人へ50年間移転するとする。101 条は保護は創作の事実のみにより生じ、102 条は登録の効果は宣言的に留まるとする。
+
+**ACD への当てはめの限り**: ACD-1.5 §2.6（1.4 では §12.1）の人格権の放棄は、13 条の放棄不可によりコスタリカでは効力を持たない。他方、公表保持（14 条 a)）と撤回（同 d)）については別段の合意で外す余地が条文にあり、公表への同意と §7.1 の取消不可の合意を受け止める足場はこの2権能に限って存在する。父性と完全性についてはその文言が無く、実効は §2.5(c)（1.4 では §12.2）の不行使の約束と §2.6 の同意に移るが、その成否も未確定である。89 条の証人付き文書の形式は、§2.1（1.4 では §3）の surrender が « enajenación » と評価される場面では §10.1 の notice 掲示では満たせない可能性が高いが、非独占ライセンスが « enajenación » に当たるかは条文上明示が無く、「コスタリカでは ACD は無効」とは書かない。151 条の再販売権には §2.1 の報酬の放棄は届かない。16 条の制限的解釈は §2.2 の包括的明示への圧力になる。限界: 照合したのは Ley 9957（2021）までの改正織込みの統合本文であり、それ以降の改正の有無は未確認である。権利者の意思による放棄で著作物を公有にする規定は、読んだ範囲には見当たらなかった（全文の消極的確認は調査の側の記録に依り、本照合の範囲では断定しない）。確定した法として書かない。
+
+---
+
 **Lost?** [`QUESTION-INDEX.md`](QUESTION-INDEX.md) indexes every worked entry in this directory by
 the question it answers. [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) is the jurisdiction-by-jurisdiction reading this file was split from.
