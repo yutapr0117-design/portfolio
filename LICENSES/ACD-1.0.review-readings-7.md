@@ -200,7 +200,7 @@ cd が `submission-osd.md` の早見表の OSD 3 の行に「The second limb …
 | 責任の制限 | OSC License の勧告文（2025-03）*"an attempt to disclaim liability that cannot lawfully be disclaimed might create greater liability than necessary for the copyright owner"* | **満たす。** §14.1 は除外できない責任を先に除く。縮約でこの除外を「法の許す限り」だけにすると当たりうる |
 | 目立つ免責 | *"The disclaimers are not made "conspicuous""*（Smith 氏 2025-12・MG0-2.0） | **書体を確認した範囲。** §13.1・§13.2・§14.1 は大文字。法的な顕著性の充足は未確認で、適用法と実際の表示の評価が要る（`submission-reference.md` §4c・2026-11-30 訂正） |
 | 献呈と許諾を 1 本に | *"I sort of feel like it is not necessarily fatal to have the two concepts together in a single "license,""*（Smith 氏 2024-12-18・PBZC。既に記録） | 支え。対の Chestek 氏 2025-10-06 *"You can't have it both ways"*（既に記録）は、権利を 1 つずつ留保した案への文 |
-| 版の固定 | *"Please do not ask for review until you have finalized your work."*（Chestek 氏 2026-06-23・Linkumori） | 段 6b の投稿の前に版を凍結する理由 |
+| 版の固定 | [*"Please do not ask for review until you have finalized your work."*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L26-L26)（Chestek 氏 2026-06-23・Linkumori） | 段 6b の投稿の前に版を凍結する理由 |
 
 **読み。** ACD は「許諾の完全さ」「定義の語」では決める側の指摘を満たすと読む。免責については、大文字という外観から法的な顕著性の充足までは結論しない。**「同じことを二度言う」「説明を条に置く」「前文が条を言い直す」「番号の無い段落」の 4 つで当たる**。どれも効果を変えずに直せる型で、0d の縮約の試作はこの 4 つを同時に外す。前の判断（F1・F2 の不採用、前文を残す判断）は、この通を見ていない段階のものなので、議題 12 で当て直す材料になる。
 
@@ -226,7 +226,7 @@ cd が `submission-osd.md` の早見表の OSD 3 の行に「The second limb …
 | OSL / AFL 3.0（2005） | *"Each time I rewrite a license in response to public and private comment, I think the license improves."*（Lawrence Rosen 氏 2005-08-15・起草者で法律家）。提出では版の間の redline を示した | 書き直しと redline を組にした例 |
 | Azure License（2009） | *"even if your license really is more clear than other licenses (which I doubt, since all licenses are inherently hard to read) what you're really doing is forcing people to read and comprehend Yet Another License"*（Villa 氏 2009-07-08） | **逆側**: 明晰さだけでは新しい本文の理由にならない |
 | OSCL（2026） | *"Making changes addressing only my two original criticisms doesn't begin to solve all the problems, and in fact the changes have made it much worse."*（Pamela Chestek 氏 2026-02-23） | **逆側**: Chestek 氏は、当初の二つの指摘への対応では他の問題が残り、実際に出た変更が本文を悪化させたと評価した |
-| Project Tick（2026）・Linkumori（2026） | *"there are so many versions I'm not sure what's what"*（Chestek 氏 2026-01-24）、*"Please do not ask for review until you have finalized your work."*（同 2026-06-23） | **逆側**: 審査・議論の最中の書き直しは、読み手の時間を失わせる |
+| Project Tick（2026）・Linkumori（2026） | *"there are so many versions I'm not sure what's what"*（Chestek 氏 2026-01-24）、[*"Please do not ask for review until you have finalized your work."*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L26-L26)（同 2026-06-23） | **逆側**: 審査・議論の最中の書き直しは、読み手の時間を失わせる |
 | SSPL（2018） | *"My suggestion upthread that MongoDB withdraw and redraft in a community process was heavily +1'd"*（Bradley Kuhn 氏 2018-11-09） | 書き直すなら公開の手続きの中で、の側 |
 
 **読み。** 決める側は、**提出の前**に書き直した本文を不利に扱っていない（MPL 2.0・OSL 3.0・SimPL）。**審査や議論の途中**での書き直しは嫌われ（Project Tick・Linkumori）、OSCL では、指摘二つを直した版にも他の問題が残り、その変更自体も批判された。指摘を絞った修正が常に不適切だという先例ではない。ただし ACD の次版でも、指摘された所だけを直すと、残りの問題と直し自体の質で同じ批判を受けうる。ACD は `license-review` に出しておらず、`license-discuss` の 1.0 に返信は無いので、いまの縮約は「提出の前」に当たる。条件は 2 つ: (1) 段 6b の投稿の前に縮約を確定・凍結し、その後は動かさない。(2) 1.0・1.4 との差を redline で示せるようにする（`make_redline.py`。構造が変わるので条の対応表 —— 0d の `map` —— を人が読める形で付ける。*"a redline"* は Rosen 氏 2005・Sado 氏 2026・Smith 氏 2025 が求めたか、自ら示した形）。
