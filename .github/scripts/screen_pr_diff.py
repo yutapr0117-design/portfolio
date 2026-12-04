@@ -12,6 +12,7 @@ content_screen) を 1 本にして repo に置いた (2026-12-04・機械層)。
   中身 —— Q- 消えた逐語 *"…"* / Q+? 足した逐語が LICENSES/rounds/ のどの写しにも無い / ADV- 消えた文が「不利・逆側・ただし・
      限ら・未照合・読んでいない」を持つ / ROLE- 消えた文が役の語 (委員長・理事・議事録) を持つ / NUM- 消えた数 /
      BOLD- 消えた太字の句 (結論の文が多い) / WHO? リンクの近くの「X 氏」とリンク先の From: が違う。
+     SEC? 足した文の版を名乗らない §N.M で、1.0・提出対象・適用の版の本文で条の頭の語が違うもの (どの版で読むかで指す条が変わる)。
 
 使い方:
     python3 .github/scripts/screen_pr_diff.py 7192 7193        # gh pr diff で取って照らす (repo の写しは今の checkout)
@@ -156,6 +157,45 @@ def content(blocks, root: Path, corpus_cache: dict) -> list[str]:
     lost = sorted(set(re.findall(r"\d[\d,.]*\d|\d", minus)) - set(re.findall(r"\d[\d,.]*\d|\d", plus)))
     if lost:
         flags.append(f"NUM- {lost[:8]}")
+    if "heads" not in corpus_cache:
+        corpus_cache["heads"] = _clause_heads(root)
+    flags += bare_sections(new, corpus_cache["heads"])
+    return flags
+
+
+def _clause_heads(root: Path) -> dict[str, dict[str, str]]:
+    """{版: {条: 頭の 6 語}}。版は 1.0・提出対象 (SUBMISSION-TARGET)・適用 (LICENSE の SPDX) の凍結版だけ。"""
+    lic = root / "LICENSES"
+    vers = {"1.0"}
+    sub = lic / "ACD-1.0.submission.md"
+    if sub.exists():
+        vers |= set(re.findall(r"<!--\s*SUBMISSION-TARGET:\s*ACD-(\d+\.\d+)\s*-->", sub.read_text(encoding="utf-8")))
+    if (root / "LICENSE").exists():
+        vers |= set(re.findall(r"^SPDX-License-Identifier:\s+(?:LicenseRef-)?ACD-(\d+\.\d+)", (root / "LICENSE").read_text(encoding="utf-8"), re.M))
+    out = {}
+    for v in sorted(vers):
+        f = lic / f"ACD-{v}.txt"
+        if not f.exists():
+            continue
+        body = f.read_text(encoding="utf-8").split("\n" + "-" * 80 + "\n", 1)[-1]
+        heads = {m.group(1): " ".join(m.group(2).split()[:6]) for m in re.finditer(r"^\s{2,}(\d+\.\d+)\s+(.+)$", body, re.M)}
+        heads |= {m.group(1): " ".join(m.group(2).split()[:6]) for m in re.finditer(r"^(\d+)\. ([A-Z].+)$", body, re.M)}
+        out[v] = heads
+    return out
+
+
+def bare_sections(new_sents, heads: dict[str, dict[str, str]]) -> list[str]:
+    """SEC? (2026-12-04・採掘の #7370 / #7371): 足した文の版を名乗らない § が、版によって別の条を指すもの。"""
+    flags = []
+    if len(heads) < 2:
+        return flags
+    for s in new_sents:
+        if re.search(r"\bACD-\d+\.\d+|\b1\.\d+ (?:草案|draft)", s):
+            continue
+        for n in dict.fromkeys(re.findall(r"§\s?(\d+(?:\.\d+)?)", s)):
+            seen = {v: h.get(n, "(無い)") for v, h in heads.items()}
+            if len(set(seen.values())) > 1:
+                flags.append(f"SEC? §{n} (版を名乗らない): " + " / ".join(f"{v} \"{w}\"" for v, w in seen.items()))
     return flags
 
 
@@ -176,6 +216,10 @@ def self_test() -> int:
     with tempfile.TemporaryDirectory(prefix="acd-screen-") as td:
         root = Path(td)
         (root / "LICENSES" / "rounds").mkdir(parents=True)
+        rule = "\n" + "-" * 80 + "\n"
+        (root / "LICENSES" / "ACD-1.0.txt").write_text("h" + rule + "  2.2  This Dedication is irrevocable.\n  4.3  No condition.\n", encoding="utf-8")
+        (root / "LICENSES" / "ACD-1.5.txt").write_text("h" + rule + "  2.2  Licence. The Dedicator grants.\n  4.3  No condition.\n", encoding="utf-8")
+        (root / "LICENSE").write_text("SPDX-License-Identifier: LicenseRef-ACD-1.5\n", encoding="utf-8")
         (root / "LICENSES" / "rounds" / "r.txt").write_text(
             "From: alice at example.org (Alice)\nThe licence reaches models.\n> quoted by Bob\nlast line\n", encoding="utf-8")
         def diff(minus: str, plus: str) -> str:
@@ -194,6 +238,9 @@ def self_test() -> int:
             ("太字の結論が消える", diff("前の文。**両方が我々に当たる。** 次。", "前の文。次。"), ["BOLD-"], []),
             ("名指しと From: が違う", diff(f"Carol 氏は {q} と書いた", f"Carol 氏は [{q}](rounds/r.txt#L2) と書いた"), ["WHO?(Carol)"], []),
             ("名指しと From: が同じ", diff(f"Alice 氏は {q} と書いた", f"Alice 氏は [{q}](rounds/r.txt#L2) と書いた"), ["PURE OK"], ["WHO?"]),
+            ("版を名乗らない § が版で違う", diff("前の文。", "前の文。§2.2 の撤回不能が効く。"), ["SEC? §2.2"], []),
+            ("版を名乗る § は旗にしない", diff("前の文。", "前の文。ACD-1.0 §2.2 の撤回不能が効く。"), [], ["SEC?"]),
+            ("どの版でも同じ頭の § は旗にしない", diff("前の文。", "前の文。§4.3 が効く。"), [], ["SEC?"]),
         ]
         for name, d, want, not_want in cases:
             count += 1

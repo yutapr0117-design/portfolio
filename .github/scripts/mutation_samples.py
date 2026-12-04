@@ -608,6 +608,14 @@ _MUTATIONS_TAIL.append({
     "replace": "        found = re.findall(r\"Last modified on ([A-Za-z]+ \\d+, \\d{4})\", text) or [] and re.findall(\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: screen_pr_diff の SEC? で、版によって条の頭が違うかを見ずに版を名乗らない § を全部旗にする形へ —— どの版でも同じ条を"
+            "指す § まで旗が立ち、採掘が見る旗が増えて本当に版で割れる § が埋もれる (2026-12-04・#7370 / #7371 の型)",
+    "file": ROOT / ".github" / "scripts" / "screen_pr_diff.py",
+    "find": "            if len(set(seen.values())) > 1:\n",
+    "replace": "            if True:\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
