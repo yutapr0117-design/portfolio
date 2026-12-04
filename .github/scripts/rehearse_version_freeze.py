@@ -319,11 +319,13 @@ def appendix_problem(changelist: str, header: str) -> str | None:
     True
     >>> appendix_problem('A changelist without its appendix.', header) is not None
     True
+    >>> appendix_problem(appendix + '\n## 付録: 確定時点の CHANGES-ACD-9.6-FROM-9.0.txt（逐語）\n\n```\nother list\n```\n', header)
     """
     parts = re.split(r"(?m)^## 付録: 確定時点の草案ヘッダ（逐語）[ \t]*$", changelist)
     if len(parts) != 2:
         return "逐語の付録の見出しが一つに定まらない"
-    blocks = re.findall(r"(?ms)^```\n(.*?)^```[ \t]*$", parts[1])
+    # 節は次の「## 」の見出しまで (2 つ目以降の差の一覧の付録が後に続く・議題 80・2026-12-04)
+    blocks = re.findall(r"(?ms)^```\n(.*?)^```[ \t]*$", re.split(r"(?m)^## ", parts[1], 1)[0])
     if len(blocks) != 1:
         return "逐語の付録の fenced block が一つに定まらない"
     if blocks[0] != header.rstrip() + "\n":
@@ -353,6 +355,9 @@ def rehearse(tree: Path) -> list[str]:
     # CI の UTC を予行の基準に採り、date.today() を使う子の検査も同じ日付に揃える。
     freeze_day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     rehearsal_env = dict(os.environ, TZ="UTC")
+    sys.path.insert(0, str(tree / ".github" / "scripts"))
+    from _lib_freeze_extra_lists import extra_lists, appendix_file
+    extras = {p.name: p.read_text(encoding="utf-8") for p in extra_lists(tree / "LICENSES", ver)}
     tool = subprocess.run([sys.executable, ".github/scripts/prepare_version_freeze.py", "--date", freeze_day,
                            "--not-for-submission", "--rehearsal"],
                           cwd=tree, text=True, capture_output=True, env=rehearsal_env)
@@ -367,6 +372,14 @@ def rehearse(tree: Path) -> list[str]:
     problem = appendix_problem(cl, header)
     if problem:
         return [f"確定した ACD-{ver} の CHANGELIST: {problem}"]
+    # 2 つ目以降の差の一覧 (議題 80) も、確定直前の全文が付録に逐語で入り、file は pointer になったか
+    for name, text in extras.items():
+        sec = re.split(rf"(?m)^## 付録: 確定時点の {re.escape(name)}（逐語）[ \t]*$",
+                       (tree / "LICENSES" / appendix_file(ver, name)).read_text(encoding="utf-8"))
+        if len(sec) != 2 or re.findall(r"(?ms)^```\n(.*?)^```[ \t]*$", re.split(r"(?m)^## ", sec[1], 1)[0]) != [text.rstrip() + "\n"]:
+            return [f"確定した ACD-{ver} の {appendix_file(ver, name)}: {name} の付録が確定直前の全文と一致しない"]
+        if "THIS LIST HAS BEEN FROZEN" not in (tree / "LICENSES" / name).read_text(encoding="utf-8").split("\n", 1)[0]:
+            return [f"{name} が確定の後も作業中の一覧のまま"]
     major, minor = ver.split(".")
     if not (tree / "LICENSES" / f"CHANGES-ACD-{major}.{int(minor) + 1}.txt").exists():
         return [f"次版の変更の一覧 CHANGES-ACD-{major}.{int(minor) + 1}.txt が作られていない"]

@@ -17,32 +17,78 @@ def extra_lists(licenses: Path, v: str) -> list[Path]:
             if re.fullmatch(rf"CHANGES-ACD-{re.escape(v)}-FROM-\d+\.\d+\.txt", p.name)]
 
 
-def appendix_extra(changelist_text: str, lists: dict[str, str]) -> str:
-    """CHANGELIST の末尾に、2 つ目以降の一覧を file ごとに逐語で足した本文。"""
-    out = changelist_text.rstrip("\n")
-    for name, text in lists.items():
-        out += f"\n\n## 付録: 確定時点の {name}（逐語）\n\n```\n{text.rstrip()}\n```"
-    return out + "\n"
+def _base(name: str) -> str:
+    return re.fullmatch(r"CHANGES-ACD-\d+\.\d+-FROM-(\d+\.\d+)\.txt", name).group(1)
+
+
+def appendix_file(v: str, name: str) -> str:
+    """付録を置く別の冊の名。CHANGELIST に足すと確定の日に 1,000 行 (Check 365) を越えた (2026-12-04 の予行: 124 行の CHANGELIST に
+    草案ヘッダ 500 行と 1.0 からの一覧 384 行で 1,010 行) ので、2 つ目以降の一覧の付録は file ごとに別の冊へ置く。"""
+    return f"ACD-{v}-CHANGELIST-FROM-{_base(name)}.md"
+
+
+def appendix_file_text(v: str, name: str, text: str, date: str) -> str:
+    """別の冊の本文。見出し「## 付録: 確定時点の <file>（逐語）」の ``` の塊に、確定直前の全文を逐語で置く (470b が源に読む)。"""
+    out = (f"---\nfile: LICENSES/{appendix_file(v, name)}\naudience: ai, human (提出者), 監査人, 第三者全般\nlast-updated: {date}\n"
+           f"reachable-via: ACD-{v}-CHANGELIST.md\ncanonical-ref: LICENSES/ACD-{v}.txt / LICENSES/ACD-{_base(name)}.txt\n---\n\n"
+           f"# ACD-{v} CHANGELIST —— ACD-{_base(name)} からの差の一覧（確定時点）\n\n"
+           f"ACD-{v} は {date} に確定・凍結した。`{name}`（ACD-{_base(name)} からの差・議題 80）の確定直前の全文を、下の付録に逐語で置く。"
+           f"ACD-{v} の直前の版からの差の一覧と確定時点の草案ヘッダは `ACD-{v}-CHANGELIST.md` の付録に在る。\n")
+    return out + f"\n## 付録: 確定時点の {name}（逐語）\n\n```\n{text.rstrip()}\n```\n"
+
+
+def changelist_note(v: str, names: list[str]) -> str:
+    """CHANGELIST の末尾に足す、別の冊への案内の節 (見出しは「付録: 確定時点の」で始めない = 逐語の付録と数えない)。"""
+    rows = "\n".join(f"- `{n}` → [`{appendix_file(v, n)}`]({appendix_file(v, n)})" for n in names)
+    return f"\n\n## 付録の続き: 2 つ目以降の差の一覧\n\n確定時点の全文は、行数の上限のため別の冊に逐語で置いた。\n\n{rows}\n"
 
 
 def pointer_text(name: str, v: str, date: str) -> str:
-    base = re.fullmatch(r"CHANGES-ACD-\d+\.\d+-FROM-(\d+\.\d+)\.txt", name).group(1)
+    base = _base(name)
     body = (f"ACD-{v} was frozen on {date}. This list of the differences from ACD-{base} is kept word for word in the appendix of "
-            f"LICENSES/ACD-{v}-CHANGELIST.md.")
+            f"LICENSES/{appendix_file(v, name)}.")
     return (f"ACD-{v} -- DIFFERENCES FROM ACD-{base}. THIS LIST HAS BEEN FROZEN WITH ACD-{v}.\n\n"
-            + textwrap.fill(body, width=78, initial_indent="  ", subsequent_indent="  ") + "\n")
+            + textwrap.fill(body, width=78, initial_indent="  ", subsequent_indent="  ", break_on_hyphens=False, break_long_words=False) + "\n")
 
 
 def pointer_mirror(name: str, v: str, date: str) -> str:
     """凍結した後の mirror (docs/files/LICENSES/<name>.md)。作業中の一覧の説明を pointer の説明に替える。"""
     return (f"---\nfile: LICENSES/{name}\naudience: ai, human (新卒), 監査人, 第三者全般\nlast-updated: {date}\n"
-            f"canonical-ref: LICENSES/ACD-{v}-CHANGELIST.md\n---\n\n# LICENSES/{name}\n\n"
-            f"## What\n\nACD-{v} の確定 ({date}) で、この差の一覧が CHANGELIST の付録へ逐語で保存されたことを知らせる pointer。\n\n"
+            f"canonical-ref: LICENSES/{appendix_file(v, name)}\n---\n\n# LICENSES/{name}\n\n"
+            f"## What\n\nACD-{v} の確定 ({date}) で、この差の一覧が `{appendix_file(v, name)}` の付録へ逐語で保存されたことを知らせる pointer。\n\n"
             "## Why\n\n2 つ目の差の一覧 (議題 80) への参照を失わず、保存した一覧と次版の一覧を区別する。\n\n"
-            f"## How\n\n確定時の逐語の一覧は `ACD-{v}-CHANGELIST.md` の付録を読む。\n\n"
+            f"## How\n\n確定時の逐語の一覧は `{appendix_file(v, name)}` の付録を読む。\n\n"
             "## Constraints\n\nこの pointer に作業中の項を足さない。\n\n"
             "## Change impact\n\n次版の 2 つ目の一覧を作るかは本文が決める (道具は作らない)。\n\n"
             "## Audience-specific notes\n\n- **監査人**: 付録の逐語を原本として読む。\n")
+
+
+def appendix_file_mirror(v: str, name: str, date: str) -> str:
+    f = appendix_file(v, name)
+    return (f"---\nfile: LICENSES/{f}\naudience: ai, human (新卒), 監査人, 第三者全般\nlast-updated: {date}\n"
+            f"canonical-ref: LICENSES/ACD-{v}-CHANGELIST.md / LICENSES/ACD-{v}.txt\n---\n\n# LICENSES/{f}\n\n"
+            f"## What\n\nACD-{v} の確定 ({date}) の時点の `{name}`（ACD-{_base(name)} からの差の一覧）の逐語の保存先。\n\n"
+            "## Why\n\n2 つ目の差の一覧 (議題 80) を凍結した版の記録に残す。CHANGELIST に足すと確定の日に 1,000 行を越えるので別の冊にした。\n\n"
+            "## How\n\n付録の ``` の塊が確定直前の全文。Check 470b はこの塊を引用の照らしの源に読む。\n\n"
+            "## Constraints\n\n付録の塊を書き換えない (確定時点の記録)。\n\n"
+            "## Change impact\n\n付録の見出しの形を変えると 470b と確定の予行が読めなくなる。\n\n"
+            "## Audience-specific notes\n\n- **監査人**: 凍結した版と 1.0 との差を、この付録の逐語で読む。\n")
+
+
+def write_extras(licenses: Path, v: str, extras: dict[str, str], date: str, mirror_texts: dict[str, str]) -> None:
+    """確定の日の書き込み: 別の冊 (付録)・pointer・両方の mirror を作る (mirror は mirror_texts へ足し、道具が書く)。"""
+    for name, text in extras.items():
+        (licenses / appendix_file(v, name)).write_text(appendix_file_text(v, name, text, date), encoding="utf-8")
+        mirror_texts[appendix_file(v, name) + ".md"] = appendix_file_mirror(v, name, date)
+        (licenses / name).write_text(pointer_text(name, v, date), encoding="utf-8")
+        mirror_texts[name + ".md"] = pointer_mirror(name, v, date)
+
+
+def index_rows(readme: str, v: str, names: list[str]) -> str:
+    """LICENSES/README.md の表で「<版> の変更の記録」の行の直後に、別の冊の行を足す (Check 459: 索引に無い文書は到達できない)。"""
+    anchor = f"| {v} の変更の記録 | [`ACD-{v}-CHANGELIST.md`](ACD-{v}-CHANGELIST.md) |\n"
+    add = "".join(f"| {v} の ACD-{_base(n)} からの差の一覧（確定時点・逐語） | [`{appendix_file(v, n)}`]({appendix_file(v, n)}) |\n" for n in names)
+    return readme.replace(anchor, anchor + add, 1) if anchor in readme else readme
 
 
 def selftest_errors() -> list[str]:
@@ -56,14 +102,15 @@ def selftest_errors() -> list[str]:
         found = [p.name for p in extra_lists(lic, "9.6")]
         if found != ["CHANGES-ACD-9.6-FROM-9.0.txt"]:
             errors.append(f"拾う file: {found}")
-        new = appendix_extra("# CHANGELIST\n\nbody\n", {p.name: p.read_text(encoding="utf-8") for p in extra_lists(lic, "9.6")})
-        if "## 付録: 確定時点の CHANGES-ACD-9.6-FROM-9.0.txt（逐語）" not in new or "   1. Old." not in new or not new.startswith("# CHANGELIST"):
+        new = appendix_file_text("9.6", "CHANGES-ACD-9.6-FROM-9.0.txt", (lic / "CHANGES-ACD-9.6-FROM-9.0.txt").read_text(encoding="utf-8"), "2026-12-31")
+        if (appendix_file("9.6", "CHANGES-ACD-9.6-FROM-9.0.txt") != "ACD-9.6-CHANGELIST-FROM-9.0.md"
+                or "## 付録: 確定時点の CHANGES-ACD-9.6-FROM-9.0.txt（逐語）" not in new or "   1. Old." not in new):
             errors.append("付録に逐語で写さない")
         ptr = pointer_text("CHANGES-ACD-9.6-FROM-9.0.txt", "9.6", "2026-12-31")
-        if not ptr.startswith("ACD-9.6 -- DIFFERENCES FROM ACD-9.0. THIS LIST HAS BEEN FROZEN WITH ACD-9.6.") or "ACD-9.6-CHANGELIST.md" not in ptr:
+        if not ptr.startswith("ACD-9.6 -- DIFFERENCES FROM ACD-9.0. THIS LIST HAS BEEN FROZEN WITH ACD-9.6.") or "ACD-9.6-CHANGELIST-FROM-9.0.md" not in " ".join(ptr.split()):
             errors.append(f"pointer の形: {ptr[:80]}")
         mir = pointer_mirror("CHANGES-ACD-9.6-FROM-9.0.txt", "9.6", "2026-12-31")
-        if "canonical-ref: LICENSES/ACD-9.6-CHANGELIST.md" not in mir or "## Audience-specific notes" not in mir:
+        if "canonical-ref: LICENSES/ACD-9.6-CHANGELIST-FROM-9.0.md" not in mir or "## Audience-specific notes" not in mir:
             errors.append("mirror の形")
     return errors
 

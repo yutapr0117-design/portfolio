@@ -9,7 +9,9 @@ canonical-ref: .github/scripts/prepare_version_freeze.py (確定の道具) / LIC
 
 ## What
 
-確定の日に、作業中の版の 2 つ目以降の差の一覧（`CHANGES-ACD-<版>-FROM-<基準>.txt`）を、CHANGELIST の付録へ file ごとに逐語で写し、file を「凍結した」と知らせる pointer にし、mirror も pointer の説明に替える。
+確定の日に、作業中の版の 2 つ目以降の差の一覧（`CHANGES-ACD-<版>-FROM-<基準>.txt`）を、file ごとに別の冊 `ACD-<版>-CHANGELIST-FROM-<基準>.md` の付録へ逐語で写し（CHANGELIST の末尾には案内の節）、file を「凍結した」と知らせる pointer にし、LICENSES/README.md の索引に行を足し（Check 459）、両方の mirror を作る。
+
+別の冊にした理由: CHANGELIST に足すと確定の日に 1,000 行（Check 365）を越えた（2026-12-04 の予行: #7525 を重ねて 1,010 行）。
 
 ## Why
 
