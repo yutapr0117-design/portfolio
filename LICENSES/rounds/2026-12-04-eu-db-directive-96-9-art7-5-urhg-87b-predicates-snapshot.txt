@@ -1,0 +1,25 @@
+Source: https://www.legislation.gov.uk/eudr/1996/9/article/7
+        https://www.gesetze-im-internet.de/urhg/__87b.html
+Law: Directive 96/9/EC Article 7(5) and Urheberrechtsgesetz § 87b Abs. 1 Satz 2
+Articles: Directive 96/9/EC Article 7, UrhG § 87b (2 sections below; 6 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-04 15:59:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 40e26db57b3aee027fcd8644adc648dfe893231240197a0290d5fe373e52b260 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.6, 2.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Directive 96/9/EC Article 7 (Object of protection) =====
+"The repeated and systematic extraction and/or re-utilization of insubstantial parts of the contents of the database"
+"implying acts which conflict with a normal exploitation of"
+"that database or which unreasonably prejudice the legitimate interests of the maker of the database shall not be permitted."
+（注）URL: https://www.legislation.gov.uk/eudr/1996/9/article/7 （legislation.gov.uk の EU 指令の写し・EUR-Lex の版ではない）。第 5 項を 3 つの逐語の片で置いた（片の間に語は無いとエージェントが報告した・1 つ目の片は既存の写し 2026-12-04-eu-db-directive-96-9-art7-urhg-87b-snapshot.txt にも在る）。既存の写しでは述語が要約の注に在ったので、この写しで逐語を補う。
+===== UrhG § 87b (Rechte des Datenbankherstellers) =====
+"die wiederholte und systematische Vervielfältigung"
+"sofern diese Handlungen einer normalen Auswertung der Datenbank"
+"zuwiderlaufen oder die berechtigten Interessen des Datenbankherstellers unzumutbar beeinträchtigen."
+（注）URL: https://www.gesetze-im-internet.de/urhg/__87b.html 。第 1 項第 2 文の 3 つの逐語の片（1 つ目は既存の写しにも在る。1 つ目と 2 つ目の間には「…von nach Art und Umfang unwesentlichen Teilen der Datenbank gleich,」の趣旨の語が在り、ここでは取っていない）。2 つ目と 3 つ目は続けて 1 つの句になる。
+（注）取得時刻は 2026-12-04 15:58〜16:00 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 15:59 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）取得したエージェントは、事前承認の外の取得元からの引用を 1 つにつき 125 字以内に限られていた。逐語の片はその範囲で返ったものだけである。
