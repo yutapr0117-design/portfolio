@@ -600,8 +600,8 @@ _MUTATIONS_TAIL.append({
     "name": "Check 489: 確定の道具が 2 つ目の差の一覧を付録へ写さない形へ —— 1.0 からの差の別 file (議題 80) が確定の日に作業中の一覧のまま残り、"
             "凍結した版の記録から落ちる (2026-12-04・議題 80 の条件)",
     "file": ROOT / ".github" / "scripts" / "_lib_freeze_extra_lists.py",
-    "find": "        out += f\"\\n\\n## 付録: 確定時点の {name}（逐語）\\n\\n```\\n{text.rstrip()}\\n```\"\n",
-    "replace": "        pass\n",
+    "find": "    return out + f\"\\n## 付録: 確定時点の {name}（逐語）\\n\\n```\\n{text.rstrip()}\\n```\\n\"\n",
+    "replace": "    return out\n",
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
