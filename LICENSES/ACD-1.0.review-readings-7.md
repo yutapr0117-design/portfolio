@@ -47,7 +47,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | :-- | :-- |
 | *"the recent slow proliferation of licenses that purport to address unique specific concerns related to open source AI"* | **不利な面（B13・B10）。** OSI の事務局長が、AI の固有の懸念を扱うと称するライセンスを「増殖」の語で括った。ACD は前文で機械学習を名指す instrument で、審査者がこの括りに入れて読む余地がある。この発言は OSI の審査の基準ではなく、講演の 1 文である。同じ文の *"re-energized"* は論点が活きているという中立の語で、有利には数えない（cd の判断・2026-11-24）。**有利な読み**: ACD は条件を課さず（§10.1）、括られうる instrument（RAIL の用途の制限、OCL の頒布の規則、ModelGo の出力についての条件など）が持つ条件を持たない |
 | *"The license cannot implement fields of restriction."* | **有利な面（OSD 6）。** 用途の制限を置けないという事務局長の言明。ACD-1.4 の §4.3 は目的に条件を付けず、§10.1 は条件を課さない |
-| *"So the open source licenses aren't what they are because the OSI said they are."* | **両面。** OSI の承認は合意の蒸留だという自己規定。承認の重み（B2・採用）を OSI 自身が相対化する文で、承認されない間も採用は可能だという ACD の位置（`REVIEWERS.md`）と合うが、承認の価値を下げる読みにも使える |
+| *"So the open source licenses aren't what they are because the OSI said they are."* | **両面。** OSI の承認は合意の蒸留だという自己規定。これはライセンスの性格が OSI の宣言だけで決まるものではないという説明である。承認の有無で採用件数がどれだけ変わるか、ACD に第三者の採用意向があるか（B2）は測っていない |
 | *"I highly recommend joining the License Discuss list and just reading through the conversations"* | **支え（経路）。** 勧めている行為はリストへの参加と議論の閲覧である。過去の議論を読む ACD の調査には関係するが、どの版をどのリストに先に投稿するか、本人の投稿が受け付けられるかはこの発言からは分からない |
 
 **読み。** 審査の手順と AI の投稿の方針について、この記事は新しいことを何も言わない —— 計画 §3.8 と B14 の扱いは変えなくてよい。新しく記録すべきは、事務局長が AI 向けのライセンスを「増殖」と括ったことで、B13 の不利な側に置く材料である。
