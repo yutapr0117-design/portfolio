@@ -130,6 +130,8 @@ def run(ctx):
     _bad504b += report_selftest_errors()
     from _lib_gate_pin import marker_selftest_errors
     _bad504b += marker_selftest_errors()  # 区切りと印の数え方 (2026-12-03・PR 5206 の書き直し)
+    from _lib_gate_pin import must_say_selftest_errors
+    _bad504b += must_say_selftest_errors()  # 門の文の必須の句を版によらない形で (2026-12-04・1.6 の門の文)
     import doctest
     import rehearse_version_freeze
     _bad504b += rehearse_version_freeze.rehearsal_clock_selftest_errors()
