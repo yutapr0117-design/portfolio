@@ -665,4 +665,47 @@ MUTATIONS_ARCHIVE7 = [
     "find": f"| **{NO_OTHER_SIDE}** | ",
     "replace": f"| **{NO_OTHER_SIDE}** | **逆側**: ",
 },
+
+    {
+    "name": "Check 503: B6 の \"Other side:\" の句を残して中身を「—」にする —— 句が在るまま無効にする退行 (安全網の規律 (4)・d7 の条件)",
+    "file": ROOT / "LICENSES" / "ACD-OSI-BOTTLENECKS.md",
+    "find": "no rename Other side: all 58 licence names",
+    "replace": "no rename Other side: — | all 58 licence names",
+},
+    {
+    "name": "Check 470c: 採用者の入口に、1.3 にだけ在る §1.3 の文を版を名乗らずに現在形で引く —— 提出対象を 1.4 へ切り替えた後の against #110 の型 (cd・5e)",
+    "file": ROOT / "LICENSES" / "ADOPTING.md",
+    "find": "## What nobody can tell you yet\n",
+    "replace": "## What nobody can tell you yet\n\nThe Work is the material to which *\"the Dedicator has applied this Dedication, in whole\"*.\n",
+},
+    {
+    "name": "Check 479e: archive7 の mutation の file を作業中の版の名の literal にする —— 確定の日に Check は次版を読むのに mutation は"
+            "前の版を打ち続け、find が残るので 362 は黙る (11-24 の全数の当て直しの 7 件と同じ型)",
+    "file": ROOT / ".github" / "scripts" / "mutation_samples_archive7.py",
+    "find": '    "file": CURRENT_DRAFT,\n    "find": "terminates or narrows, under this Dedication, for any reason",',
+    "replace": (f'    "file": ROOT / "LICENSES" / "ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",\n'
+                '    "find": "terminates or narrows, under this Dedication, for any reason",'),
+},
+    {
+    "name": "Check 436: Claude2Claude の「（承認は要らない）」を「（承認待ち）」へ —— 禁句の列に「承認待ち」が無く、11-12 の監査まで素通りした",
+    "file": ROOT / "Claude2Claude.md",
+    "find": "に当たる反証を先に記録する（承認は要らない）",
+    "replace": "に当たる反証を先に記録する（承認待ち）",
+    "check": CHECK,
+},
+    {
+    "name": "Check 436b: AI2AI の「横井雄太の依頼により」を「横井雄太の指示により」へ —— 呼び名の列に本人の名が無く、規範層に残っていた",
+    "file": ROOT / "AI2AI.md",
+    "find": "横井雄太の依頼により実行",
+    "replace": "横井雄太の指示により実行",
+    "check": CHECK,
+},
+    {
+    "name": "Check 472q: 入口の frontmatter の clause-numbers を 1.0 にする —— 番号が在って中身が別の条を 472 は見ないので、条番号の版の名乗りが"
+            "提出対象と違うまま通ると、審査者を別の条へ送る (2026-11-24・議題 25)",
+    "file": ROOT / "LICENSES" / "REVIEWERS.md",
+    "find": f"clause-numbers: {SUBMISSION_TARGET}",
+    "replace": "clause-numbers: ACD-1.0",
+    "check": CHECK,
+},
 ]
