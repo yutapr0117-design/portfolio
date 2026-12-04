@@ -18,6 +18,8 @@ that seem to address the same issue"* (採掘の献策)。人が 1 条ずつ読�
       beyond ほか) を持つ文。保全と制限が同じ範囲に在ると、どちらが勝つかが割れる (1.5 の門の席 A が 6.1 と 6.5 で指した型)。
   (I) 3 項以上の並びの後ろに置いた修飾 (that / which / by which / 過去分詞ほか) —— 最後の項だけに掛かる (last antecedent) か
       全部に掛かる (series-qualifier) かが割れる候補。"in each case" で全部に掛けた並びは割れないので数だけ出す。
+  (J) 並びの包含: ある条の並び (the Work or anything derived from it) が、別の条の並び (the Work, anything derived from it, or a Result) の
+      真部分集合 —— 同じ対象を列べるつもりで 1 項が落ちた候補 (台帳 LH-5 の 2.4 ↔ 2.6 の型)。
   (F) 事柄の語の束 (採掘の献策): 束ごとに、その語を持つ条と、条ごとの語形。束の中で同じ事柄を違う語形で言う所が読む候補。
 
 **測っていないもの**: 候補が効果の違いや矛盾を生むか。それは本文・ドシエ・読み手 (法域 × 法理の席) が読む。
@@ -69,6 +71,11 @@ PRIORITY = re.compile(r"(?:(?<=\.\s)|^)" + _S + r"\b(?:notwithstanding|subject t
 _ITEM = r"(?:an?\s+|the\s+|any\s+)?[a-z][\w'-]*(?:\s+[a-z][\w'-]*){0,2}"
 SERIES = re.compile(r"(" + _ITEM + r"(?:,\s+" + _ITEM + r"){1,},?\s+(?:or|and)\s+" + _ITEM + r")(,?)\s+"
                     r"(that|which|who|whose|by which|in which|in each case|made|held|owned|controlled|granted|resulting|arising|derived)\b")
+# (J) 並びの包含: ある条の並び (the Work or anything derived from it) が、別の条の並び (the Work, anything derived from it, or a Result) の
+#   真部分集合になっている所 —— 同じ対象を列べるつもりの 2 つの条で 1 項が落ちた候補 (台帳 LH-5 の 2.4 ↔ 2.6 の型・2026-12-04)
+_LITEM = r"(?:(?:an?|the|any|each)\s+)?[A-Za-z][\w'-]*(?:\s+[a-z][\w'-]*){0,3}"
+_LIST = re.compile(r"(" + _LITEM + r"(?:,\s+" + _LITEM + r")*,?\s+(?:or|and)\s+" + _LITEM + r")")
+_LSTOP = {"now", "in future", "whether", "known", "unknown"}  # 時と範囲の副詞の並びは対象の並びでない
 # 定義した 1 語の語を、小文字で普通の意味に使う所 (定義の語か普通の語か読みが割れる候補・(G))
 LOWER_OK = {"you", "dedication"}  # you は定義語の小文字形が文中に出ない (文頭以外の you は無い前提で数えない)・dedication は名の一部
 
@@ -116,7 +123,7 @@ def _forms(term: str) -> list[str]:
 def scan(text: str) -> dict[str, list]:
     cl = clauses(text)
     terms = defined_terms(cl)
-    out: dict[str, list] = {k: [] for k in "ABCDEFGHI"}
+    out: dict[str, list] = {k: [] for k in "ABCDEFGHIJ"}
     for term, home in sorted(terms.items(), key=lambda kv: [int(x) for x in kv[1].split(".")]):
         pat = re.compile(r"\b(?:" + "|".join(re.escape(f) for f in _forms(term)) + r")\b")
         users = [k for k, t in cl.items() if k != home and pat.search(t)]
@@ -178,6 +185,20 @@ def scan(text: str) -> dict[str, list]:
         for m in SERIES.finditer(t):
             if len(re.split(r",\s+(?:or\s+|and\s+)?|\s+(?:or|and)\s+", m.group(1))) >= 3:
                 out["I"].append((key, m.group(3), " ".join(m.group(0).split())[-140:]))
+    out["J"] = []
+    lists = []
+    for key, t in cl.items():
+        for m in _LIST.finditer(t):
+            items = tuple(re.sub(r"^(?:an?|the|any|each)\s+", "", x.strip().lower())
+                          for x in re.split(r",\s+(?:or\s+|and\s+)?|\s+(?:or|and)\s+", m.group(1)) if x.strip())
+            if len(items) >= 2 and not set(items) & _LSTOP:
+                lists.append((key, items))
+    seen = set()
+    for (k1, a), (k2, b) in ((x, y) for i, x in enumerate(lists) for y in lists[i + 1:]):
+        small, big = (set(a), set(b)) if len(a) < len(b) else (set(b), set(a))
+        if k1 != k2 and len(small) >= 2 and small < big and (frozenset(small), frozenset(big)) not in seen:
+            seen.add((frozenset(small), frozenset(big)))
+            out["J"].append((k1, list(a), k2, list(b)))
     out["G"] = []
     for term, home in terms.items():
         if " " in term or term.lower() in LOWER_OK:
@@ -225,6 +246,8 @@ def render(path: Path, res: dict[str, list]) -> str:
     amb = [x for x in res["I"] if x[1] != "in each case"]
     lines.append(f"\n## (I) 並びの後ろの修飾 {len(amb)}（最後の項だけか全部かが割れる候補・in each case で全部に掛けた並び {len(res['I']) - len(amb)} は除く）")
     lines += [f"- §{k}（{w}）: …{s}" for k, w, s in amb]
+    lines.append(f"\n## (J) 並びの包含 {len(res['J'])}（ある条の並びが別の条の並びの真部分集合 —— 1 項が落ちた候補）")
+    lines += [f"- §{k1} {a} ⊂⊃ §{k2} {b}" for k1, a, k2, b in res["J"]]
     gl = defaultdict(list)
     for k, term, w in res["G"]:
         gl[term].append(k)
@@ -242,7 +265,7 @@ def summary(res: dict[str, list]) -> str:
     return (f"定義語 {len(res['A'])}（使われない {unused}）/ 未定義の大文字の語 {len({w for _k, w in res['B']})} / 参照の宙づり {len(res['C'])} / "
             f"名指した条に名詞が無い {len(res['D'])} / 優先の文 {len(res['E'])}（全体に掛かる {glob}）/ 事柄の束 {len(res['F'])} / "
             f"定義語の小文字の用法 {len(res['G'])} / 保全の範囲の中の制限の文 {len(res['H'])} / "
-            f"並びの後ろの修飾 {sum(1 for x in res['I'] if x[1] != 'in each case')}")
+            f"並びの後ろの修飾 {sum(1 for x in res['I'] if x[1] != 'in each case')} / 並びの包含 {len(res['J'])}")
 
 
 def selftest_errors() -> list[str]:
@@ -257,7 +280,9 @@ def selftest_errors() -> list[str]:
             "       to the fullest extent the law permits, subject to Section 2.1. Any work of art is a work.\n\n"
             "3. LIMITS\n\n  3.1  This Dedication gives nothing by implication.\n\n"
             "  3.2  Section 3 adds no condition, and nothing in it reduces what any other Section gives. Any request,\n"
-            "       preference, or expectation that binds You is void. Any model, weight, or output, in each case made here, is free.\n")
+            "       preference, or expectation that binds You is void. Any model, weight, or output, in each case made here, is free.\n\n"
+            "  3.3  Anyone who receives the Work, anything derived from it, or a Result may act.\n\n"
+            "  3.4  Anyone who receives the Work or anything derived from it may speak.\n")
     res = scan(text)
     errs = []
     if [(t, bool(u)) for t, _h, u in res["A"]] != [("Work", True), ("Unused Thing", False)]:
@@ -277,6 +302,8 @@ def selftest_errors() -> list[str]:
         errs.append(f"(H) 保全の範囲の中の制限の文: {res['H']}")
     if sorted(w for _k, w, _s in res["I"]) != ["in each case", "that"]:
         errs.append(f"(I) 並びの後ろの修飾: {res['I']}")
+    if not any({k1, k2} == {"3.3", "3.4"} for k1, _a, k2, _b in res["J"]):
+        errs.append(f"(J) 並びの包含: {res['J']}")
     names = {n for n, _h, _f in res["F"]}
     if not {"撤回不能", "法の許す限り"} <= names:
         errs.append(f"(F) 事柄の束: {names}")
@@ -291,7 +318,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {9 - len(errs)} passed / 9")
+        print(f"draft integrity self-test: {10 - len(errs)} passed / 10")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
