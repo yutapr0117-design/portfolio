@@ -631,7 +631,7 @@ def main() -> int:
     ap.add_argument("--not-for-submission", action="store_true",
                     help="提出しない版を確定する (提出のゲート 6c を見ない・1.1〜1.3 のように作業の区切りで凍結するとき)")
     ap.add_argument("--self-test-despite-gate", action="store_true", help="落ちた門の口の自己検査 (一時の LICENSES・Check 489 の表)")
-    ap.add_argument("--gate-note", metavar="TEXT", help="--despite-failed-gate の冒頭の箇条を本文が書いた文で置き換える (門の読みの日と \"not a candidate for submission\" を含むこと)")
+    ap.add_argument("--gate-note", metavar="TEXT", help="--despite-failed-gate の冒頭の箇条を本文が書いた文で置き換える (門の読みの日・LICENSES/ACD-<版>-GATE.md・出す版が別であること —— \"not a candidate for submission\" か \"remains the version to be submitted\" —— を含むこと)")
     ap.add_argument("--frozen-note", metavar="TEXT", action="append", default=[], help="凍結の冒頭の Status に箇条を足す (何度でも・確定の前にだけ入れられる)")
     ap.add_argument("--despite-failed-gate", metavar="AGENDA",
                     help="落ちた門の版を、提出しない適用の版として確定する (議題の番号・--not-for-submission と併用・議題 66)")
@@ -643,7 +643,7 @@ def main() -> int:
         errs = _despite_selftest()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"despite-gate self-test: {8 - len(errs)} passed / 8")
+        print(f"despite-gate self-test: {9 - len(errs)} passed / 9")
         return 1 if errs else 0
     require_unambiguous_origin()  # 日付の入力検査を終えてから repository を読む
     if args.report:

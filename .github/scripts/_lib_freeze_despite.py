@@ -42,9 +42,13 @@ def despite_failed_gate(undone: list[str], agenda: str, not_for_submission: bool
     stop += [x for x in undone if not x.startswith(passable)]
     note = None
     if gate_note is not None:
-        # 本文が書いた文で置き換える (2026-12-04・本文の依頼)。落ちた日と「提出の候補でない」を落とした文は通さない
-        if not (r and r["date"] and r["date"] in gate_note and "not a candidate for submission" in gate_note):
-            stop.append("--gate-note は門の読みの日と \"not a candidate for submission\" を含むこと (落ちた事実と提出しないことを冒頭から消さない)")
+        # 本文が書いた文で置き換える (2026-12-04・本文の依頼)。落ちた日・門の記録の名指し・「出す版は別」を落とした文は通さない。
+        #   「出す版は別」は "not a candidate for submission" でも "… remains the version to be submitted" でもよい (議題 68: 承認される
+        #   べき理由を先に置く文へ替え、「提出の候補でない」の否定の語を「出す版は後の版」の事実で言う形を通す)
+        says_other = ("not a candidate for submission" in gate_note) or ("remains the version to be submitted" in gate_note)
+        if not (r and r["date"] and r["date"] in gate_note and f"LICENSES/ACD-{v}-GATE.md" in gate_note and says_other):
+            stop.append(f"--gate-note は門の読みの日・LICENSES/ACD-{v}-GATE.md・出す版が別であること (\"not a candidate for submission\" か "
+                        "\"remains the version to be submitted\") を含むこと (落ちた事実と提出しないことを冒頭から消さない)")
         return stop, gate_note
     if r and r["date"]:
         note = (f"This text was read once at the gate before any change of the version submitted to OSI "
@@ -86,8 +90,10 @@ def selftest_errors() -> list[str]:
             if (not stop) != ok or (ok and not (note and "did not pass on 2026-12-04" in note and "agenda 66" in note)):
                 errors.append(f"{name}: stop={stop} note={note}")
         (lic / "ACD-9.9-GATE.md").write_text(pin + "\n" + fail + "\n", encoding="utf-8")
-        own = "This text was read at a gate on 2026-12-04 and did not pass it. It is not a candidate for submission."
-        for name, given, ok in (("本文の文で置き換える", own, True), ("限定を落とした文は止める", "This text was read at a gate.", False)):
+        own = ("This text rewrites ACD-9.8 in fewer words; ACD-9.8 remains the version to be submitted. At a gate on 2026-12-04 "
+               "(LICENSES/ACD-9.9-GATE.md), one reader found differences in effect that the list does not describe.")
+        for name, given, ok in (("本文の文で置き換える", own, True), ("限定を落とした文は止める", "This text was read at a gate.", False),
+                                ("門の記録の名指しを落とした文は止める", own.replace(" (LICENSES/ACD-9.9-GATE.md)", ""), False)):
             with patch.object(gate, "ROOT", root):
                 stop, note = despite_failed_gate(gate_stop, "66", True, "9.9", lic, draft, given)
             if (not stop) != ok or (ok and note != own):
