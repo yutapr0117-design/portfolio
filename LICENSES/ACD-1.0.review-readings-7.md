@@ -530,13 +530,13 @@ ACD は確定した版の本文をバイトで動かさず（`FROZEN.md`・Check
 
 **反映**: B1（2024〜2026 の決める側の 8 文・今の委員長の 2 文を先に・両側・59 へ）/ 入口（なし —— 開示の文は既に在る）。
 
-## 1.495 「特許の放棄を外した CC0 には余地がある。ただし自分でやろうとは勧めない。CC がやるべきことだ」（Smith 氏 2025-10-02・のちの委員長）—— ACD の gap を決める側が名指した文と、誰が作るべきかの文（B10・B1・B2 の材料・2026-11-26）
+## 1.495 「特許許諾を否認する文言を外した CC0 には余地がある。ただし自分でやろうとは勧めない。CC がやるべきことだ」（Smith 氏 2025-10-02・のちの委員長）—— ACD の gap を決める側が名指した文と、誰が作るべきかの文（B10・B1・B2 の材料・2026-11-26）
 
 §1.494 と同じやり方で、2024〜2026 年の決める側の通から *public domain・dedication・CC0・waiver・Unlicense・0BSD* を含む文を取り出し、8 語の連なりでドシエに当てた。逐語で無かった 21 文のうち、ACD の型に当たる 3 通をここに置く（3 通とも `license-discuss` 2025-10 の PUWL v1.0 のスレッドで、前後を開いた）。
 
 | 発言 | 誰が（その時の役） | 向き |
 | :-- | :-- | :-- |
-| *"I've always thought there was room for a CC-0 less the disclaimer of patent rights. I wouldn't counsel you try to do this yourself. It's something I think that CC should do (CC0-2.0?)"* | McCoy Smith 氏 2025-10-02（のちの委員長・在任は 2026-01 から） | **両面。** 有利（B10）: 献呈型に特許の放棄を持たない形の「余地」を、のちの委員長が自分から名指した —— ACD の gap の主張と同じ形である。不利（B1・B2）: 同じ文で、個人の起草者に自分でやらないよう勧め、作り手として Creative Commons を挙げた |
+| *"I've always thought there was room for a CC-0 less the disclaimer of patent rights. I wouldn't counsel you try to do this yourself. It's something I think that CC should do (CC0-2.0?)"* | McCoy Smith 氏 2025-10-02（のちの委員長・在任は 2026-01 から） | **両面。** 有利（B10）: のちの委員長が「余地」を指摘したのは、CC0 から特許許諾を否認する文言を外す案である。これは特許権そのものの放棄とは異なる。ACD §8 の明示的な特許許諾と比較できるが、この発言は許諾の具体的な範囲を指定していない。不利（B1・B2）: 同じ文で、個人の起草者に自分でやらないよう勧め、作り手として Creative Commons を挙げた |
 | *"As McCoy noted, the reception of CC0 (over 10 years ago to be sure) was hostile because of its patent language."* | Richard Fontana 氏 2025-10-01（委員） | 当時の特許文言が厳しい反応を招いたとの回顧で、CC0 の審査の記録そのものではない（CC0 は却下されたのではなく、CC が 2012-02 に提出を取り下げた —— `review-precedents.md` §1.138 の *"CC withdrawl of CC0 from OSI process"*）。ACD §8 の許諾対象を比較する際の論点にはなるが、その範囲で懸念が解消するかは別に確かめる |
 | *"So where attribution cannot be waived, the author is nevertheless waiving it? I was really just after some simplification of the moral rights paragraph - why not just say that the author waives all claims and leave it at that?"*／*"It's interesting that they still allow the waiver where it's limited in type and scope, which I expect would be where the author can reasonably foresee the full extent of the consequences of having granted the waiver."* | Pamela Chestek 氏 2025-10-06（委員・元委員長） | 人格権の段の簡素化を求め、放棄できない法域で放棄すると言う自己矛盾を指した。法は「種類と範囲を限った放棄」なら認めることが在る、とも述べた |
 
