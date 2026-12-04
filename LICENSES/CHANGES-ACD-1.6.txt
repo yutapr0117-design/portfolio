@@ -367,7 +367,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        (errata E95; item 1.5-5). Lighter for contributors, and for those on
        whose authority they submit, than ACD-1.5: what they license is fixed
        when their Contribution is taken in. The BSD-2-Clause Plus Patent License
-       draws the same line, at the time the copyrighted material was added.
+       draws the same line, at the time the Contribution is added.
 
    1.6-2. A person to whom a Covered Right or a Patent Claim is later
        exclusively licensed is bound only if that person is or becomes entitled
@@ -376,8 +376,9 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        person to whom a right is transferred; narrower for recipients, and
        lighter for an exclusive licensee who can do neither, than ACD-1.5, which
        binds every later exclusive licensee (item 1.5-23). This repository
-       applies ACD-1.5. An exclusive licensee that cannot enforce the right
-       against others cannot sue a recipient under it.
+       applies ACD-1.5. An exclusive licensee that can neither enforce the right
+       nor recover for its infringement against others cannot sue a recipient
+       under it.
 
   Still open in this draft: E6, E10, E87, E91, E94, and E96 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md; trial T174 in LICENSES/ACD-1.6-CLARITY-
