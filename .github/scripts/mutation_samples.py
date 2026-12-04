@@ -612,6 +612,14 @@ _MUTATIONS_TAIL.append({
     "replace": "",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 504b: 門の文の必須の句の「読み直さない」を 1.5 の言い回し (3 つ目の門は作らない) だけに戻す —— 1.6 の門の正しい言い回し"
+            " (1.6 の門は 2 度読まない) を欠けと読み、門の文に別の版の事情の語を引用で入れさせる (2026-12-04・#7480)",
+    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
+    "find": "r\"3 つ目の門は作らない|門は 2 度読まない\",",
+    "replace": "r\"3 つ目の門は作らない\",",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
