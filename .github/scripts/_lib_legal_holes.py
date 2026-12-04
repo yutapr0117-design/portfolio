@@ -16,8 +16,10 @@ import re
 from collections import Counter
 from pathlib import Path
 
-STATE = re.compile(r"^(?:開いている(?:（起草の問い・欠陥ではない）)?|残る(?:（[^）]+）)?"
+STATE = re.compile(r"^(?:開いている(?:（起草の問い・欠陥ではない）)?|残る（(政策で残す|語で閉じない): [^）]+）"
                    r"|閉じた（(効果が 1 つに決まる|受け皿・法源で確かめた)(?:・(T\d+[a-z′]*|\d+\.\d+ 草案))?）)$")
+# 「残る」は 2 つの形だけ (議題 82 の後・統合とドシエ 2026-12-05): 政策で残す (語で閉じられるのに閉じないと選んだ —— 合議の議題が持つ) は
+#   議題の番号を、語で閉じない (法の限りが残る) は rounds/ の一次の法源の写しを要する。括弧の無い「残る」は外れ
 COLUMNS = ("LH", "型", "条", "隙", "発見元", "法域", "一次の法源", "案", "状態")
 
 
@@ -38,8 +40,9 @@ def rows(text: str) -> list[dict[str, str]]:
     return out
 
 
-def problems(text: str, clauses: dict[str, str], trial_text: str, root: Path) -> list[str]:
+def problems(text: str, clauses: dict[str, str], trial_text: str, root: Path, agendas: set[str] | None = None) -> list[str]:
     errs = []
+    agendas = agendas if agendas is not None else agenda_numbers(root / "LICENSES")
     trials = set(re.findall(r"\bT(\d+)", trial_text))
     for r in rows(text):
         lh = r["LH"]
@@ -50,7 +53,15 @@ def problems(text: str, clauses: dict[str, str], trial_text: str, root: Path) ->
         if not m:
             errs.append(f"{lh}: 状態の語が 4 つの形に無い: {r['状態'][:40]!r}")
             continue
-        if m.group(1) == "受け皿・法源で確かめた":
+        if m.group(1) == "政策で残す":
+            ag = re.findall(r"議題 (\d+)", r["状態"])
+            if not ag or not all(a in agendas for a in ag):
+                errs.append(f"{lh}: 政策で残す行が合議の記録に在る議題の番号を名指さない ({ag or 'なし'})")
+        if m.group(1) == "語で閉じない":
+            src = re.findall(r"rounds/[\w./-]+", r["一次の法源"])
+            if not src or not all((root / "LICENSES" / s.rstrip(".")).exists() for s in src):
+                errs.append(f"{lh}: 語で閉じない (法の限りが残る) 行の一次の法源の欄が rounds/ の在る写しを名指さない")
+        if m.group(2) == "受け皿・法源で確かめた":
             src = re.findall(r"rounds/[\w./-]+", r["一次の法源"])
             if not src or not all((root / "LICENSES" / s.rstrip(".")).exists() for s in src):
                 errs.append(f"{lh}: 法源で閉じたのに一次の法源の欄が rounds/ の在る写しを名指さない")
@@ -66,11 +77,19 @@ def problems(text: str, clauses: dict[str, str], trial_text: str, root: Path) ->
     return errs
 
 
+def agenda_numbers(licenses: Path) -> set[str]:
+    """合議の記録 (ACD-*-CHANGELIST*.md の「| 日付 | N. …」の行) に在る議題の番号。"""
+    return {m for p in licenses.glob("ACD-*-CHANGELIST*.md")
+            for m in re.findall(r"(?m)^\| \d{4}-\d{2}-\d{2} \| (\d+)′*\. ", p.read_text(encoding="utf-8"))}
+
+
 def summary(text: str) -> str:
     rs = [r for r in rows(text) if "_bad" not in r]
-    st = Counter(("閉じた" if r["状態"].startswith("閉じた") else "残る" if r["状態"].startswith("残る") else "開いている") for r in rs)
+    st = Counter(("閉じた" if r["状態"].startswith("閉じた") else "残る（政策）" if r["状態"].startswith("残る（政策")
+                  else "残る（語で閉じない）" if r["状態"].startswith("残る（語で") else "開いている") for r in rs)
     kinds = Counter(r["型"] for r in rs)
-    return (f"{len(rs)} 行 —— 開いている {st['開いている']} / 閉じた {st['閉じた']} / 残る {st['残る']}（型: "
+    return (f"{len(rs)} 行 —— 開いている {st['開いている']} / 閉じた {st['閉じた']} / 残る（政策で残す） {st['残る（政策）']} / "
+            f"残る（語で閉じない） {st['残る（語で閉じない）']}（型: "
             + " / ".join(f"{k} {n}" for k, n in sorted(kinds.items())) + "）")
 
 
@@ -100,26 +119,32 @@ def selftest_errors() -> list[str]:
           "| LH-2 | L2 | 1.7 | x | y | 全般 | — | T189 | 閉じた（効果が 1 つに決まる・T189） |\n"
           "| LH-3 | L4 | 2.7 | x | y | DE | rounds/law.txt | 本文へ | 閉じた（受け皿・法源で確かめた） |\n"
           "| LH-4 | L1 | 9.3 | x | y | 全般 | — | — | 開いている（起草の問い・欠陥ではない） |\n"
-          "| LH-5 | L1 | 9.3 | x | y | 全般 | — | — | 閉じた（効果が 1 つに決まる） |\n")
+          "| LH-5 | L1 | 9.3 | x | y | 全般 | — | — | 閉じた（効果が 1 つに決まる） |\n"
+          "| LH-6 | L1 | 9.3 | x | y | 全般 | — | — | 残る（政策で残す: 受け手の選択を残す・議題 85） |\n"
+          "| LH-7 | L4 | 2.7 | x | y | DE | rounds/law.txt | — | 残る（語で閉じない: 人格権は放棄できない） |\n")
     cl = {"2.5": "a (d) b", "6.1": "x", "1.7": "x", "2.7": "x", "9.3": "x"}
     errs = []
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         (root / "LICENSES" / "rounds").mkdir(parents=True)
         (root / "LICENSES" / "rounds" / "law.txt").write_text("x", encoding="utf-8")
-        if problems(head + ok, cl, "## T187\n## T189\n", root):
-            errs.append(f"正しい行を外れと読んだ: {problems(head + ok, cl, '## T187 T189', root)}")
+        if problems(head + ok, cl, "## T187\n## T189\n", root, {"85"}):
+            errs.append(f"正しい行を外れと読んだ: {problems(head + ok, cl, '## T187 T189', root, {'85'})}")
         cases = {
             "状態の語": ok.replace("| 開いている |\n| LH-2", "| 開いた |\n| LH-2"),
             "法源の写し": ok.replace("rounds/law.txt", "—"),
             "試作の番号": ok.replace("決まる・T189）", "決まる・T999）"),
             "条の番号": ok.replace("| 1.7 |", "| 1.9 |"),
             "条の (x)": ok.replace("2.5(d)", "2.5(e)"),
+            "括弧の無い残る": ok.replace("残る（政策で残す: 受け手の選択を残す・議題 85）", "残る"),
+            "議題の無い政策": ok.replace("・議題 85）", "）"),
+            "合議に無い議題": ok.replace("議題 85", "議題 999"),
+            "法源の無い語で閉じない": ok.replace("| DE | rounds/law.txt | — | 残る", "| DE | — | — | 残る"),
         }
         for name, bad in cases.items():
-            if not problems(head + bad, cl, "## T187\n## T189\n", root):
+            if not problems(head + bad, cl, "## T187\n## T189\n", root, {"85"}):
                 errs.append(f"{name} の外れを拾わない")
-    if summary(head + ok) != "5 行 —— 開いている 2 / 閉じた 3 / 残る 0（型: L1 3 / L2 1 / L4 1）":
+    if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
     return errs
 
@@ -133,7 +158,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {7 - len(e)} passed / 7")
+        print(f"legal-holes self-test: {11 - len(e)} passed / 11")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)
