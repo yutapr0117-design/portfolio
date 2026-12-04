@@ -609,7 +609,7 @@ _MUTATIONS_TAIL.append({
             "渡しても止まらず、読み手が 1.4 に対する向きを 1.0 に対する向きと取り違える (2026-12-04・議題 80 の丙。議題 78 の --section の mutation の"
             "置き換え)",
     "file": ROOT / ".github" / "scripts" / "prepare_effect_reading.py",
-    "find": "        if not re.match(rf\"ACD-{re.escape(v)} -- DIFFERENCES IN EFFECT FROM ACD-{re.escape(from_v)}\\b\", head):\n",
+    "find": "        if not re.match(rf\"ACD-{re.escape(v)} -- DIFFERENCES (?:IN EFFECT )?FROM ACD-{re.escape(from_v)}\\b\", head):\n",
     "replace": "        if False:\n",
     "check": CHECK,
 })
