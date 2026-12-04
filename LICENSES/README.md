@@ -1,7 +1,7 @@
 ---
 file: LICENSES/README.md
 audience: 誰でも（ここが入口）
-last-updated: 2026-12-03
+last-updated: 2026-12-04
 canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシエの分析対象) / LICENSES/ACD-1.4.txt (このリポジトリが 2026-11-23 から適用している本文) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース)
 ---
 
@@ -32,7 +32,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | この条項は何のためにあるのか（**全 82 条**） | [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) |
 | ACD-1.4（確定・提出対象）の条項は何のためにあるのか | [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md)（§1〜§8）・[`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md)（§9〜§16） |
 | 「**1.4 と 1.5 草案の効果はどこで違うのか・誰がどう確かめたか**」（文脈の無い読み手の読みと仕分け・門の印は無い） | [`ACD-1.5-EFFECT-DIFF.md`](ACD-1.5-EFFECT-DIFF.md) |
-| 縮約した 1.5 草案の条項は何のためにあるのか・1.4 のどの条から来たか（下書き） | [`ACD-1.5-CLAUSE-REFERENCE-DRAFT.md`](ACD-1.5-CLAUSE-REFERENCE-DRAFT.md) |
+| 確定した 1.5 の条項は何のためにあるのか・1.4 のどの条から来たか | [`ACD-1.5.clause-reference.md`](ACD-1.5.clause-reference.md) |
 | 1.4 草案に外部資料・OSAID 1.0・opensource.org のページを当てた記録（2026-10-28） | [`ACD-1.4-RESEARCH-RECORDS.md`](ACD-1.4-RESEARCH-RECORDS.md) |
 | 「既存の X で足りるのでは」 | [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) |
 | 「この提出は実際に何を言われるのか」 | [`ACD-1.0.review-precedents.md`](ACD-1.0.review-precedents.md) —— **個別スレッドを読んで**得た、当たる指摘と当たらない指摘（§1.45〜§1.66）|
