@@ -598,6 +598,14 @@ _MUTATIONS_TAIL.append({
     "replace": "    return changed, []\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 444m: canonical-ref の注の照らしで、日付つきの経緯の除外を外し全部を現在の主張と読む —— 経緯の注 (applied here from … to …) "
+            "まで古い主張と数え、確定のたびに正しい注を書き換えさせる形 (2026-12-04・ドシエの指摘の枝)",
+    "file": ROOT / ".github" / "scripts" / "_lib_canonical_ref_claims.py",
+    "find": "and not re.search(r\"\\d{4}-\\d\\d-\\d\\d\", note) and",
+    "replace": "and",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 

@@ -3,7 +3,7 @@ file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
 last-updated: 2026-12-01
 last-updated: 2026-11-30
-canonical-ref: LICENSES/ACD-1.4.txt (このリポジトリが適用する確定版・答えはこの本文に当てる) / LICENSES/ACD-1.4.clause-reference.md (逐条) / LICENSES/ACD-1.0.comparison.md (族比較) / LICENSES/ACD-1.0.jurisdictions.md (法域) / LICENSES/FROZEN.md (投稿先の単一ソース)
+canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-04 から ACD-1.5 を適用し、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ACD-1.4.clause-reference.md (逐条) / LICENSES/ACD-1.0.comparison.md (族比較) / LICENSES/ACD-1.0.jurisdictions.md (法域) / LICENSES/FROZEN.md (投稿先の単一ソース)
 ---
 
 # LICENSES/FAQ.md

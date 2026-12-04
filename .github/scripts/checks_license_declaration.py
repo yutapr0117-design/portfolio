@@ -772,6 +772,14 @@ def run(ctx):
              f"{sorted(set(_free444m))}。文を読んで直す (版を書くか、族の名前 ACD を主語にするか、版を LICENSE に委ねる案内にする)"),
             blocking=True,
         )
+        # 444m の枝 (2026-12-04・ドシエの指摘): 冒頭の front matter の canonical-ref の注が「いま適用している」と述べる版。444m は本文の
+        #   段落しか読まず、1.5 の適用の後も FAQ・FAQ-2・QUESTION-INDEX と mirror 3 冊の注が 1.4 を「適用している」と述べていた
+        from _lib_canonical_ref_claims import files as _crf444m, stale_claims as _crs444m, selftest_errors as _crt444m
+        _crb444m, _crst444m = _crs444m(_crf444m(ROOT), _lic444m.group(1)), _crt444m()
+        check(not _crb444m and not _crst444m,
+              f"Check 444m (canonical-ref): 冒頭の canonical-ref の注が「適用している」と述べる版は {_lic444m.group(1)} だけ (自己検査 6)",
+              f"Check 444m (canonical-ref): 冒頭の canonical-ref の注が適用していない版を「適用している」と述べる: {_crb444m[:6]} / 自己検査: {_crst444m}。"
+              "注を「出す版」か日付つきの経緯にする (確定の道具は注の向きを決められないので置換しない)", blocking=True)
 
     # ── 508. 適用の面と外向きの冊が「ACD-x.y §N」と書いた条が、その版の本文に在る (BLOCKING / 外向きは ADVISORY) ──────
     from _lib_applied_clause_refs import check_rows as _rows508
