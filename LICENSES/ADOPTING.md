@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-12-03
+last-updated: 2026-12-04
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
@@ -134,9 +134,22 @@ narrow band where those assumptions fail together.
    whose rights the notice dedicates ([FAQ A20](FAQ.md)). Rights you retain yourself are a separate
    question. Under ACD-1.4 Section 1.4, each dedicator acts separately within the rights they hold or may hold. One person's ineffective application does not invalidate another's. If other people contributed, read [FAQ A13](FAQ.md).
    If a dataset includes another person's voice, likeness or personal data, identify any permissions needed for that material separately. Under ACD-1.4 Section 11.4, applying ACD to rights you own in the dataset does not supply those permissions.
-2. **Copy the text unchanged.** Use the version named in this repository's root
-   [`LICENSE`](../LICENSE), which is the latest fixed version we apply ourselves (at present ACD-1.4:
-   [`ACD-1.4.txt`](ACD-1.4.txt)). Record that version in your notice. The header above
+2. **Choose a version, and copy its text unchanged.** OSI has approved none of these:
+   - **ACD-1.4** ([`ACD-1.4.txt`](ACD-1.4.txt)) — frozen 2026-11-23; fixed before the one-time gate existed; the version to be submitted until a later version is submitted; open errata in [`ACD-1.0.errata.md`](ACD-1.0.errata.md).
+   - **ACD-1.5** ([`ACD-1.5.txt`](ACD-1.5.txt)) — frozen 2026-12-04; read at a gate on 2026-12-04 and did not pass it; applied to this repository (root [`LICENSE`](../LICENSE)), but not a candidate for submission; open errata include E98 to E105 (its list of changes leaves out which way some changes go).
+   - **ACD-1.6 or ACD-1.7** — not frozen yet; no gate has been read; the version the steward intends to submit, after OSI's announced update to its Code of Conduct; no errata yet.
+
+   What follows from the choice:
+   - ACD has no clause that moves your material to a later version; it stays under the version you name.
+   - To move it, apply the later version yourself.
+   - You may apply a later version in addition to an earlier one.
+   - An approval, if one comes, names a version.
+
+   Two questions to choose by:
+   - Do you want the text this repository's own files are under (ACD-1.5), or the text closest to what OSI will review (ACD-1.4 today, a later version on the day of submission)?
+   - Do you need the version OSI approves? If so, wait for the version that is submitted.
+
+   Record the version in your notice. Section numbers in this guide are ACD-1.4's; [`CLAUSE-MAP-1.4-1.5.tsv`](CLAUSE-MAP-1.4-1.5.tsv) maps them to ACD-1.5. The header above
    the dividing line describes this repository's file and is not part of the Dedication (§1.1), so
    your copy may leave it out. Keeping a local copy gives recipients a stable reference. Under ACD-1.4 Section 16.2, an accompanying identifier or reference by name and version is sufficient even if the full text does not travel with the material.
 3. **Add the notice** from §16.1 of that text, with the location of your copy. If you only place the licence

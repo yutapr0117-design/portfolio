@@ -3,7 +3,7 @@ file: LICENSES/REVIEWERS.md
 audience: OSI license-discuss / license-review participants, licence reviewers, anyone arriving from the mailing list
 last-updated: 2026-12-04
 clause-numbers: ACD-1.4
-canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (the frozen successor this repository applies since 2026-11-23) / LICENSES/FROZEN.md (freeze + venue, single source) / LICENSES/rounds/2026-08-26-license-discuss-sent.txt (what was actually sent) / LICENSES/ACD-1.0.submission.md (the packet prepared for license-review)
+canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to be submitted) / LICENSES/ACD-1.5.txt (applied since 2026-12-04; not for submission) / LICENSES/FROZEN.md (freeze + venue, single source) / LICENSES/rounds/2026-08-26-license-discuss-sent.txt (what was actually sent) / LICENSES/ACD-1.0.submission.md (the packet prepared for license-review)
 ---
 
 # Reviewing ACD — start here
@@ -21,11 +21,11 @@ that it must be**. *(Re-measure: `git ls-files -z LICENSES ':!LICENSES/rounds' |
 
 | | words | why |
 | :-- | --: | :-- |
-| [`ACD-1.4.txt`](ACD-1.4.txt) | **5,879** | the licence: the version this repository applies and the one that would be submitted. Nothing outside it fixes it. [`ACD-1.0.txt`](ACD-1.0.txt) (4,896 words) is the text posted to `license-discuss` on 2026-08-26 and the base of [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt), which shows every changed word |
+| [`ACD-1.4.txt`](ACD-1.4.txt) | **5,879** | the licence that would be submitted. Nothing outside it fixes it. [`ACD-1.0.txt`](ACD-1.0.txt) (4,896 words) is the text posted to `license-discuss` on 2026-08-26 and the base of [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt), which shows every changed word |
 | the two facts **#1 and #4** in [`ACD-1.0.against.md`](ACD-1.0.against.md) | ~220 | **no lawyer has read this text**, and **the only project using it is the author's**. These are the strongest points against it. Neither is one of the eight published criteria, and the Licensing Committee's chair has called legal review *"not a blocker"*, but a reviewer may weigh both |
-| [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) | **6,646** | every objection we found on these lists in 24 months, and whether it lands. The first table is the part that counts |
+| [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) | **6,651** | every objection we found on these lists in 24 months, and whether it lands. The first table is the part that counts |
 
-**≈ 12,745 words** *(`wc -w`, 2026-12-04.)* **What you give up by stopping there**: the clause-by-clause reasoning, the
+**≈ 12,750 words** *(`wc -w`, 2026-12-04.)* **What you give up by stopping there**: the clause-by-clause reasoning, the
 jurisdiction analysis, and the archive measurements — **all of which are evidence for claims,
 not claims themselves.** The four commands below check the licence text without trusting any
 of it.
@@ -150,7 +150,9 @@ difference. The question is being asked now, and a 2017 precedent may weigh less
 
 ## Which text you are looking at
 
-**There are five frozen texts, and they are frozen for different reasons.** *(2026-10-29: this table said "two" and named 1.0 as the applied licence after 1.2 and 1.3 had been frozen; corrected.)*
+**Three versions, kept apart.** This repository applies **[`ACD-1.5.txt`](ACD-1.5.txt)** (frozen 2026-12-04). It was read at a gate on 2026-12-04 and did not pass it: one of the two readers found two differences in effect from ACD-1.4 that its list of changes does not describe (errata E98 to E105; [`FROZEN.md`](FROZEN.md); [`ACD-1.0.against-2.md`](ACD-1.0.against-2.md) #332). ACD-1.5 is applied to this repository but is **not a candidate for submission**. **The version to be submitted remains ACD-1.4 until a later version is submitted.** The steward intends to submit a later version (1.6 or 1.7) only after OSI's announced update to its Code of Conduct ([`AS-OF.md`](AS-OF.md)). For the question of approval, read ACD-1.4; read ACD-1.5 only to see what this repository's own files are under.
+
+**There are six frozen texts, and they are frozen for different reasons.** *(2026-10-29: this table said "two" and named 1.0 as the applied licence after 1.2 and 1.3 had been frozen; corrected.)*
 
 | | |
 | :-- | :-- |
@@ -158,7 +160,8 @@ difference. The question is being asked now, and a 2017 precedent may weigh less
 | [`ACD-1.1.txt`](ACD-1.1.txt) | **The successor, frozen 2026-09-17.** When it was frozen it closed nineteen of the twenty-one defects then recorded in [`ACD-1.0.errata.md`](ACD-1.0.errata.md); the list has kept growing since, and each entry says which version addresses it. It has **not** been submitted to `license-review` and is **not** applied to this repository. |
 | [`ACD-1.2.txt`](ACD-1.2.txt) | **The second successor, frozen 2026-10-17.** Its own header says what it is. It has **not** been submitted to `license-review` and is **not** applied to this repository. |
 | [`ACD-1.3.txt`](ACD-1.3.txt) | **ACD-1.3, the third successor, frozen 2026-10-25.** This repository applied it from that date until 2026-11-23. It has **not** been submitted to `license-review`. |
-| [`ACD-1.4.txt`](ACD-1.4.txt) | **ACD-1.4, the fourth successor, frozen 2026-11-23, and the licence this repository applies from that date** (the root `LICENSE` says so). It is the version this dossier prepares for submission (the submission target since 2026-11-23); it has **not** been submitted to `license-review`, and as of 2026-11-23 it had not been posted to any list (postings are recorded in [`FROZEN.md`](FROZEN.md)). What changed from 1.3, clause by clause, is in [`CHANGES-ACD-1.4.txt`](CHANGES-ACD-1.4.txt). |
+| [`ACD-1.4.txt`](ACD-1.4.txt) | **ACD-1.4, the fourth successor, frozen 2026-11-23, and the licence this repository applied from that date until 2026-12-04.** It is the version this dossier prepares for submission (the submission target since 2026-11-23); it has **not** been submitted to `license-review`, and as of 2026-11-23 it had not been posted to any list (postings are recorded in [`FROZEN.md`](FROZEN.md)). What changed from 1.3, clause by clause, is in [`CHANGES-ACD-1.4.txt`](CHANGES-ACD-1.4.txt). |
+| [`ACD-1.5.txt`](ACD-1.5.txt) | **ACD-1.5, the fifth successor, frozen 2026-12-04, and the licence this repository applies from that date** (the root `LICENSE` says so). It did not pass the gate of 2026-12-04 (errata E98 to E105) and is **not a candidate for submission**. The version to be submitted remains ACD-1.4. |
 
 **No frozen text moves.** A defect found in a frozen text is recorded in the errata or the self-audit and
 repaired only in a later version. The errata also contain some regressions introduced by successors
@@ -251,7 +254,7 @@ AI-written; review alone does not resolve B14. It permits help with comprehensio
 The text is **frozen** while this is open. `LICENSES/FROZEN.md` exists to say so, and
 **Check 453 in CI pins the SHA-256 of fifteen files** (`FREEZE-DATA` in `FROZEN.md`:
 each frozen text and descriptor, and the SPDX XML of 1.0 and 1.4), none of them
-submitted for approval (ACD-1.4 is the one this repository applies) — so that an accidental edit fails the build rather than
+submitted for approval (ACD-1.5 is the one this repository applies) — so that an accidental edit fails the build rather than
 silently changing the text you are reading. If you find a defect in the text, it will be **reported, not quietly
 patched** — changing the wording underneath a live discussion would make your review of it
 meaningless.
@@ -364,7 +367,7 @@ reading: a second pass found new ones. That a reading does not stand is our judg
   question. We state this here so that you can weigh it before the first question, not after.
 - **One adopter: this repository.** That is the only real-world use. The repository calls itself a public
   experiment in AI orchestration; the licence is not a text written for discussion but the terms
-  the repository applies to its own material (ACD-1.4, applied 2026-11-23). The [root notice](../LICENSE) excludes `LICENSES/rounds/`, which contains third-party records. Anyone can apply the same text to material covered by §16.3.
+  the repository applies to its own material (ACD-1.5, applied 2026-12-04; ACD-1.4 was applied from 2026-11-23 to 2026-12-04). The [root notice](../LICENSE) excludes `LICENSES/rounds/`, which contains third-party records. Anyone can apply the same text to material covered by §16.3.
 - These are stated at length in `ACD-1.0.submission-reference.md` §5 and `ACD-1.0.submission.md` §E.1, not buried.
 
 ## Checking the claims yourself
