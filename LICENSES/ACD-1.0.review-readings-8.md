@@ -295,3 +295,21 @@ B&P Code 22757.1 条の covered provider は、州内で公に利用できる Ge
 **この節が establish しないこと。** 1.5 §1.3 の除外が審査で受け入れられること。後に取得する請求項の明文が承認に必要であること。
 
 **反映**: 1c（本文は変えない —— 1.5 §1.7 は取得の方法を限らない。1.6 の変更の一覧の項 3 に、§1.3 の向き・境目・存続する会社で分かれる逆側を書く・本文役へ）/ §1.524（時点の限定の 2 つ目の支え）/ errata なし。
+
+## 1.526 排他的ライセンシーを約束に縛るなら、どの排他的ライセンシーか ——「第三者に請求を行使する権利を与えられた」者（OWFa 3.1.3・Rosen 氏 2013）と、無限定の「patent licensee」は広すぎるという指摘（McCoy Smith 氏 2020-01）（門の MEDIUM の 1.5 §7.2(b)・1.6 の種・2026-12-04）
+
+**方法**: 2026-12-04 の門の読みでは、席 B が 1.5 草案の §7.2(b) *"any person to whom a Covered Right, or a Patent Claim that Section 2.3 reaches, is later transferred or exclusively licensed"* に MEDIUM を付けた。席 B は、特許や映画の権利の排他的ライセンシーが約束（5.1 を含む）に縛られることを、新しい帰結と読んだ。1.4 の §2.8 は *"is transferred"* までで、排他的な許諾を書いていない。一覧の項 23 の *"Read as the same in effect"* は誤りで、errata E103 が記録した。repo の記録と写しの中で、許諾者の側の権利を受けた者のうち、どの者を約束に縛るかを論じた文を探した。readings-2 §1.227 が OWFa の 3.1.3 を、1.4 §2.8 の先例として既に引いていた。排他的ライセンシーへの限定には当てていなかったので、ここで当てる。
+
+| 発言・本文 | 誰が（その時の役） | 向き |
+| :-- | :-- | :-- |
+| OWFa 3.1.3 [*"intended to be binding on any future owner, assignee or exclusive licensee who has been given the right to enforce any Granted Claims against third parties."*](rounds/2013-08-license-discuss-owfa-successors-bankruptcy-observed.txt#L35-L37) | Lawrence Rosen 氏 2013-08-18（OWFa の起草に加わった法律家・OSI の元の法律顧問。当時は決める側ではない） | 縛るのは排他的ライセンシーのうち、第三者に請求を行使する権利を与えられた者 |
+| [*"The parenthetical here is potentially highly problematic, as it doesn?t limit what sort of ?agent,? ?patent licensee? or ?assignee? to which it applies."*](rounds/2020-01-license-review-mulan-psl-smith-party-bare-license-observed.txt#L72-L72)、続けて *"which has been granted the right to institute patent litigation using a Contributor?s patent"* に限るなら明確にせよ、そうでなければ広すぎて *"it likely means that many entities will not wish to use the license"* | McCoy Smith 氏 2020-01-01（Mulan PSL V1・2026-06 の時点の委員長。2020 年の役はこの節では確かめていない） | 無限定の「patent licensee」は、独自の特許を持つ非排他の相互許諾の相手まで拾う。行使の権利を与えられた者に限れ |
+| [*"an exclusive licensee may only"*](rounds/2000-09-license-discuss-opensales-rosen-exclusive-licensee-standing-observed.txt#L21-L21) *"sue for infringement of the particular rights within the scope of its exclusive license."*、同じ通で [*"Simply because a license says that doesn't mean the court will allow the"*](rounds/2000-09-license-discuss-opensales-rosen-exclusive-licensee-standing-observed.txt#L42-L42) *"licensee to have standing to sue under the copyright."* | Lawrence E. Rosen 氏 2000-08-31（license-discuss・OSI の元の法律顧問。この通の時の役はこの節では確かめていない） | 米国の著作権では、排他的ライセンシーの訴える権利は法（17 U.S.C. 501 条(b)）から来て、自分の排他的許諾の範囲に限られる。契約に書いただけでは当事者適格は生まれない |
+
+**ACD への当て。** (1) **1.6 の種（本文役・合議へ）**: 1.5 §7.2(b) を「排他的に許諾され、第三者に対してそれを行使する権利を与えられた者」に限る。例えば *"…is later transferred, or exclusively licensed to a person entitled to enforce it against others"*。OWFa の *"has been given the right"* は、契約で与えた権利に読める。著作権の側の排他的ライセンシーの訴える権利は、米国では法から来る（Rosen 氏 2000）ので、「与えられた」ではなく「行使できる（entitled）」で書くと、法から来る権利も契約で与えた権利も拾う。Rosen 氏の後半の文（契約に書いても当事者適格は生まれない）からも、契約の文言ではなく法の上の地位で書く方が外れにくい。受け手の守りは減らない。第三者に請求を行使する権利の無い排他的ライセンシーは、もともと受け手を訴えられないからである。一方で、席 B が挙げた「適用していない者を縛る」広さ（強い論の 4: *"exclusive licensees"*）は、OWFa と同じ範囲に狭まる。(2) **1.6 の変更の一覧の項 23**: 1.4 の *"is transferred"* に排他的ライセンシーを足したことを、「同じ効果」ではなく新しい拘束として書く（E103）。種を採るなら、その限定も書く。(3) **B1・B3**: OWFa は、法律家が起草した文書が同じ問題にどう答えたかの形で、語の出どころとして示せる（readings-2 §1.227 と同じ扱い）。
+
+**逆側。** (1) OWFa は仕様への貢献のための合意で、OSI が承認したライセンスではない（§1.227 の逆側と同じ）。Smith 氏の指摘は、Mulan PSL の防御的な停止の引き金（受け手の側の者）についての文で、許諾者の側の権利を受けた者を縛る §7.2 とは向きが違う。共通するのは「patent licensee を無限定に書くと、拾う者が広すぎる」という起草の点だけである。(2) 「行使する権利」の有無は、排他的ライセンスの契約の中身と、各国の訴訟の当事者適格の法で決まる。限定を足すと、受け手はその有無を確かめる手間を負いうる。(3) 映画の権利の排他的ライセンシー（席 B の例）のような著作権の側の排他的ライセンシーについては、米国では法の上で自分の許諾の範囲で訴えられる（Rosen 氏 2000）ので、「行使できる者」に限っても外れる者は少ない —— つまり限定の効き目は、特許の側より小さい。英国・日本など、排他的ライセンシーの訴える権利を法がどう扱うかは、この節では確かめていない（`QUESTIONS-FOR-COUNSEL.md` の候補）。1.4 の §2.8 の *"is transferred"* のままに戻す、という別の案もある。
+
+**この節が establish しないこと。** 1.5 §7.2(b) の形が審査で退けられること。行使の権利で限る形が、どの法域でも意図どおりに働くこと。
+
+**反映**: 1c（1.6 草案の §7.2(b) を、第三者に行使する権利を与えられた排他的ライセンシーに限る種・1.6 の変更の一覧の項 23 を新しい拘束として書く・本文役と合議へ）/ errata E103（一覧の項 23 の誤り・この節は前例を足すだけ）/ `QUESTIONS-FOR-COUNSEL.md` の候補（英国・日本の著作権の排他的ライセンシーの訴える権利・ドシエ役へ）。
