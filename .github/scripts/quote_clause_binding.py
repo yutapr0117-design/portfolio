@@ -108,6 +108,17 @@ def classify(text: str, name: str, vc: dict[str, dict[str, str]]) -> list[tuple[
             if bare and any(all(f in (vc[o].get(sec) or "") for f in frags) for o in bare):
                 out.append(("結んでいる", f"{name}:{text.count(chr(10), 0, start + m.start()) + 1}", bare[-1], sec, m.group(2)[:70]))
                 continue
+            # 引用のすぐ後の「(§N.M)」「（§N.M）」は出所の添え書きで、近い § より優先する (2026-12-04・採掘の #7469: 「… (§8.5) that are
+            #   infringed by *"…"* (§8.1)」)。同じ文の別の § にも在れば、文が正しい条を名指しているので結んでいると読む (「§12.2 の約束と同意は、
+            #   §12.1 が効くかどうかに関わらず … (*"…"*)」)
+            post = re.match(r"\s*[(（]\s*§\s?(\d+\.\d+)", sent[m.end():m.end() + 12])
+            if post and v and v in vc and all(f in (vc[v].get(post.group(1)) or "") for f in frags):
+                out.append(("結んでいる", f"{name}:{text.count(chr(10), 0, start + m.start()) + 1}", v, post.group(1), m.group(2)[:70]))
+                continue
+            others = [s for s in re.findall(r"§\s?(\d+\.\d+)", sent) if s != sec]
+            if v and v in vc and any(all(f in (vc[v].get(s) or "") for f in frags) for s in others):
+                out.append(("結んでいる", f"{name}:{text.count(chr(10), 0, start + m.start()) + 1}", v, sec, m.group(2)[:70]))
+                continue
             if not v or v not in vc or not any(sec in vc[o] for o in vc):
                 continue  # どの版にも無い番号はドシエの節 (§1.133 など)・条ではない
             has = lambda body: body is not None and all(f in body for f in frags)
@@ -134,6 +145,17 @@ def run(globs, root: Path = ROOT) -> list[tuple[str, str, str, str, str]]:
     vc = version_clauses(lic)
     files = sorted({p for g in globs for p in lic.glob(g)})
     return [row for f in files for row in classify(f.read_text(encoding="utf-8"), f.name, vc)]
+
+
+def advisory(root: Path = ROOT) -> tuple[bool, str]:
+    """Check 470 の「引用と条の結び」の枝 (ADVISORY): 審査者が最初に読む冊で、結び違い・版違い・別の版の別の条を数える。
+    他の文書とどこにも無いものは数えない (道具の外のことが多い)。"""
+    rows = run(FIRST_READ, root)
+    bad = [f"{k} | {w} | ACD-{v} §{s}" for k, w, v, s, _q in rows if k.split(" ")[0] in ("結び違い", "版違い", "別の版の別の条")]
+    if not bad:
+        return True, f"審査者が最初に読む冊の「§N.M は *\"…\"*」の引用 {len(rows)} 組が、名指した条に在る (他の文書を除く)"
+    return False, (f"引用が名指した条に無い {len(bad)} 組: {bad[:6]}。条番号か版の名を直す "
+                   "(python3 .github/scripts/quote_clause_binding.py で仕分けを見る)")
 
 
 def selftest_errors() -> list[str]:
@@ -172,6 +194,10 @@ def selftest_errors() -> list[str]:
         errors.append("「§N in 1.M」の形の § を組の文の版で読んだ")
     if [k.split(" ")[0] for k, *_ in classify('ACD-1.4 と比べ、CAL-1.0 §8.1 opens *"conditioned on compliance with section four"* here.', "x.md", vc)] != ["他の文書"]:
         errors.append("他のライセンスの SPDX 風の識別子 (CAL-1.0) を他の文書と読まない")
+    if [k for k, *_ in classify('ACD-1.4 §8.5 covers *"subject matter contained in the Work"* (§8.1) here.', "x.md", vc)] != ["結んでいる"]:
+        errors.append("引用の後の (§N.M) の出所を読まない")
+    if [k for k, *_ in classify('ACD-1.4 の §12.2 は、§12.1 が効くかに関わらず（*"whether or not Section 12.1 has effect there"*）。', "x.md", vc)] != ["結んでいる"]:
+        errors.append("同じ文の別の § に在る引用を結び違いと読む")
     if classify('ACD-1.4 §1.133 は *"subject matter contained in the Work"* と書く。', "x.md", vc):
         errors.append("どの版にも無い番号 (ドシエの節) を条と読んだ")
     if [k for k, *_ in classify('ACD-1.4 §8.1 は *"\'Work\' as made available"* と書く。', "x.md", {"1.4": {"8.1": _norm('the "Work" as made available')}})] != ["結んでいる"]:
@@ -182,7 +208,7 @@ def selftest_errors() -> list[str]:
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         errors = selftest_errors()
-        print(f"quote-clause binding self-test: {15 - len(errors)} passed / 15" + (f" — {errors}" if errors else ""))
+        print(f"quote-clause binding self-test: {17 - len(errors)} passed / 17" + (f" — {errors}" if errors else ""))
         return 1 if errors else 0
     if argv not in ([], ["--all"]):
         print(__doc__)

@@ -32,7 +32,7 @@ python3 .github/scripts/quote_clause_binding.py --self-test   # 9 対照（Check
 
 ## Change impact
 
-精度が出たら ADVISORY の Check にする（統合の順: 道具 → 仕分け → ADVISORY → BLOCKING は合議）。
+2026-12-04 に ADVISORY の Check にした（Check 470 の「引用と条の結び」の枝・審査者が最初に読む冊で結び違い・版違い・別の版の別の条を数える）。それまでに採掘の仕分けで読み違いの型を 7 つ直した（範囲の名乗り・§ と引用の間の範囲・組より前の版・ACD- の無い版・「(§N in 1.M)」の添え書き・他のライセンスの SPDX 風の名・引用の後の「(§N.M)」の出所と同じ文の別の §）。審査者が最初に読む冊は 48 組で結び違い 0。BLOCKING は合議で。
 
 ## Audience-specific notes
 
