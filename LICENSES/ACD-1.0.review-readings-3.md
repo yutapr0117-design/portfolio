@@ -178,7 +178,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
 | *"Yes, that term is complex, and U.S. law may be different from that of other countries. I try to solve that jurisdiction problem by specifying a jurisdiction in all my licenses."* | Lawrence Rosen 氏 2003-04-15（「二次的著作物」の語が国で違うことについて） | **不利な面（§15.3）。** ACD は準拠法も管轄も指定しない。当時の法律家は、語の意味の国ごとの違いを、管轄の指定で解こうとした |
-| *"Anyone is free to use a trademark by way of comparison ("Jello pudding tastes better than Royal pudding") or to make truthful statements about a product ("this Nokia telephone works on the AT&T Wireless network")."* | Rosen 氏 2003-07-06 | **有利な面（§11.2・§11.3）。** 真実の名指しは自由で、出所を偽る使い方だけが侵害になる。ACD の §11.2（名指しは妨げない）と §11.3（偽りは及ばない）と同じ線 |
+| *"Anyone is free to use a trademark by way of comparison ("Jello pudding tastes better than Royal pudding") or to make truthful statements about a product ("this Nokia telephone works on the AT&T Wireless network")."* | Rosen 氏 2003-07-06 | **有利な面（§11.2・§11.3）。** Rosen 氏は比較と、商品について真実を述べる場合を例示した。ACD §11.2 は §11.1 が事実に即した名指しを制限しないとし、§11.3 は虚偽の推薦・関係表示などを本文の射程から除く。いずれも商標侵害の要件の網羅ではない |
 
 **読み。** Rosen 氏は、法域によって語の意味が違う問題について、自分のライセンスでは jurisdiction を指定すると述べた。引用には、その指定が準拠法・法廷地のどちらを定めるかを示す条文はない。ACD-1.4 §15.3 は両者を個別に挙げ、どちらも指定しない。
 
