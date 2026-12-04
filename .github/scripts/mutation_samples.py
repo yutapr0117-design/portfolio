@@ -593,6 +593,14 @@ _MUTATIONS_TAIL.append({
     "replace": "):",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: retire_freeze_orphans の「退役の数と同じ名の entry の数が合わなければ止まる」を外す —— 名の無い退役や、"
+            "同じ名の別の entry まで消す形 (確定の後に修復の候補や生きた mutation を黙って消す・2026-12-04)",
+    "file": ROOT / ".github" / "scripts" / "retire_freeze_orphans.py",
+    "find": "        if len(where) != count:\n",
+    "replace": "        if False:\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 

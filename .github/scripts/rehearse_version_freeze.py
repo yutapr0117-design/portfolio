@@ -73,7 +73,7 @@ def freeze_orphan_groups(mutations: list[dict], root: Path, draft: Path, applied
 
 def report_freeze_orphans(mutations: list[dict], root: Path, draft: Path, applied: str) -> int:
     groups = freeze_orphan_groups(mutations, root, draft, applied)
-    for kind, explanation in (("retire", "次版の空の文書を打つ退役候補"),
+    for kind, explanation in (("retire", "次版の空の文書を打つ退役候補 (消すのは retire_freeze_orphans.py)"),
                               ("repair", "適用版の説明を手で直す修復候補 (退役しない)")):
         if groups[kind]:
             print(f"anchor が無い mutation {len(groups[kind])} 件: {explanation}。Check 362 と各面の被覆を確認する:")
