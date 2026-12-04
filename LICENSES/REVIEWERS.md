@@ -253,7 +253,7 @@ AI-written; review alone does not resolve B14. It permits help with comprehensio
 
 The text is **frozen** while this is open. `LICENSES/FROZEN.md` exists to say so, and
 **Check 453 in CI pins the SHA-256 of fifteen files** (`FREEZE-DATA` in `FROZEN.md`:
-each frozen text and descriptor, and the SPDX XML of 1.0 and 1.4), none of them
+each frozen text and descriptor, and the SPDX XML of 1.0, 1.4 and 1.5), none of them
 submitted for approval (ACD-1.5 is the one this repository applies) — so that an accidental edit fails the build rather than
 silently changing the text you are reading. If you find a defect in the text, it will be **reported, not quietly
 patched** — changing the wording underneath a live discussion would make your review of it
