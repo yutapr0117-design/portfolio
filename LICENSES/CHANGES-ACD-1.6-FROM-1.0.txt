@@ -65,7 +65,21 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       "controlled": narrower for recipients as to a claim that the Dedicator
       could license only by breaching such an obligation, and as to a claim of
       another person that the Dedicator governs only as guardian or as a
-      shareholder.
+      shareholder. Section 2.3 now licenses a claim only if the Dedicator
+      controls it when the Dedication is applied or when the Dedicator later
+      acquires or first controls it, and the covenant in Section 2.5(b) reaches
+      every claim that an act Section 2.3 describes would infringe as Section
+      2.3 states, whether or not the Dedicator controls it, and runs also to
+      anyone who obtains, directly or indirectly, anything made by such an act,
+      in respect of that thing (items 1.6-20 and 1.6-21; errata E91). Against
+      ACD-1.0, whose Section 8.1 licensed every claim owned or controlled:
+      narrower for recipients as to a claim that the Dedicator owns but cannot
+      license without breaching an obligation or paying another person, over
+      which they now hold a covenant, not a licence; wider for a person who
+      obtains something made under the patent licence, whom ACD-1.0 did not
+      name. A claim that the Dedicator owns after applying the Dedication
+      remains a Patent Claim after the Dedicator ceases to own it: wider for
+      recipients.
 
    3. Section 1.5 (item 1.5-2; ACD-1.5): Moral Rights include a performer's.
       ACD-1.0's Section 1.6 spoke of "the rights of an author". Wider for
@@ -163,7 +177,20 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       reading of those two sections; wider for recipients of a Result, which
       ACD-1.0 did not name. That the licences arise when the Dedication is
       applied is new: wider for recipients where a law protects a licence
-      against a later transferee only if it existed before the transfer.
+      against a later transferee only if it existed before the transfer. Section
+      10.2 now says when a person applies the Dedication: only when the material
+      is made available, with a notice, to the public or to someone who receives
+      it neither on that person's behalf nor under an obligation of confidence,
+      or when it is submitted as a Contribution (item 1.6-23). ACD-1.0's Section
+      16.1 said "To apply this Dedication, place a notice with the Work":
+      narrower for recipients, and lighter for the person who places a notice,
+      as to material that is never made available, or shown only under an
+      obligation of confidence. The licences are irrevocable for the full term
+      of each Covered Right and Patent Claim they reach and any extension,
+      restoration, or revival of that right or claim, where ACD-1.0's Sections
+      4.1 and 8.1 called them "irrevocable, perpetual" (item 1.6-22): the same
+      in effect, since a licence under a right that has expired has nothing left
+      to license.
 
   11. Sections 2.5(a) and 4.1 (item 1.5-19; ACD-1.5): as to a model or an
       output, a covenant and an absence of conditions. ACD-1.0's Section 6.4
@@ -294,26 +321,29 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       whose Section 2.8 bound only a person to whom a right is transferred, and
       only as to Sections 3, 4, 6 and 8 (errata E46 and E49). The Dedicator also
       covenants, in Section 7.5, to transfer, exclusively license, or grant a
-      security interest in a Covered Right, or a Patent Claim that Section 2.3
-      reaches, only subject to the Dedication, with unlimited liability for a
-      breach (Section 8.2(c)) that the beneficiaries in Section 7.4 may rely on,
-      and a later holder of a right on which a claim that Section 2.5(d) reaches
-      rested is bound: wider for recipients and heavier for the Dedicator than
-      ACD-1.0, which had neither. A person entitled to exercise or enforce the
-      Dedicator's Moral Rights after death is bound as to Sections 2.5(c) and
-      2.6, "however that entitlement arose"; ACD-1.0's Section 12.4 bound such a
-      person as to "the covenant in Section 12.2" only, which applied only where
-      its Section 12.1 did not: wider for recipients. ACD-1.0's Section 2.8
-      sentence that "A transferee takes subject to them" is not repeated:
-      narrower in express words only.
+      security interest in a Covered Right, or a Patent Claim that Section
+      2.5(b) reaches, only subject to the Dedication, with unlimited liability
+      for a breach (Section 8.2(c)) that the beneficiaries in Section 7.4 may
+      rely on, and a later holder of a right on which a claim that Section
+      2.5(d) reaches rested is bound: wider for recipients and heavier for the
+      Dedicator than ACD-1.0, which had neither. A person entitled to exercise
+      or enforce the Dedicator's Moral Rights after death is bound as to
+      Sections 2.5(c) and 2.6, "however that entitlement arose"; ACD-1.0's
+      Section 12.4 bound such a person as to "the covenant in Section 12.2"
+      only, which applied only where its Section 12.1 did not: wider for
+      recipients. ACD-1.0's Section 2.8 sentence that "A transferee takes
+      subject to them" is not repeated: narrower in express words only.
 
-  23. Section 7.4 (items 1.5-28, 1.6-12, and 1.6-19; ACD-1.5 and this draft):
-      You, and anyone who receives the Work, anything derived from it, or a
-      Result, may rely on the covenants in Sections 2.5, 5.1, 5.2, and 5.3.
-      ACD-1.0's Section 5.3 let the covenants in its Sections 5.1 and 5.2 "be
-      relied upon by You and by anyone who receives the Work from You, directly
-      or indirectly", and did not name its Section 12.2. Wider for recipients of
-      a derived work or a Result, and as to the covenant on Moral Rights.
+  23. Section 7.4 (items 1.5-28, 1.6-12, 1.6-19, and 1.6-21; ACD-1.5 and this
+      draft): You, anyone who receives the Work, anything derived from it, or a
+      Result, and anyone who obtains, directly or indirectly, anything made by
+      an act that Section 2.3 describes, may rely on the covenants in Sections
+      2.5, 5.1, 5.2, 5.3, and 7.5. ACD-1.0's Section 5.3 let the covenants in
+      its Sections 5.1 and 5.2 "be relied upon by You and by anyone who receives
+      the Work from You, directly or indirectly", and did not name its Section
+      12.2. Wider for recipients of a derived work or a Result, for a person who
+      obtains something made under the patent licence, and as to the covenants
+      on Moral Rights and on transfers (Section 7.5).
 
   24. Sections 8.1 and 8.2 (item 1.5-21; ACD-1.4 and ACD-1.5): the warranties
       and the kinds of loss are named in shorter lists, and Section 8.2 names
@@ -352,21 +382,25 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       submitted for inclusion is dedicated, including its patent licence (item
       1.6-18).
 
-  27. Section 10.2 (items 1.5-16, 1.5-31, 1.6-14, and 1.6-16; ACD-1.5 and this
-      draft): passing on or recording another person's notice, or mentioning the
-      Dedication, applies it to nothing unless done to apply it. ACD-1.0's
-      Section 16.2 said that where a work is accompanied by the identifier "or
-      by a reference to this Dedication by name, that is sufficient notice of
-      these terms, and the terms apply in full", without saying who placed it.
-      Narrower for recipients: a person who passes on a notice does not apply
-      the Dedication by doing so. A notice is sufficient where a Dedicator
-      places it (item 1.5-31), and ACD-1.0's Section 16.2 did not say who places
-      it: narrower for a recipient where someone other than a Dedicator placed
-      the notice. This draft adds that a copyright notice, or a statement that
-      rights are reserved, that the Dedicator placed and that names no other
-      licence or terms puts nothing under other terms, and that the Dedicator
-      adopts its notice as its signature, to the extent the law permits: wider
-      for recipients than ACD-1.0, which said neither.
+  27. Section 10.2 (items 1.5-16, 1.5-31, 1.6-14, 1.6-16, 1.6-23, and 1.6-24;
+      ACD-1.5 and this draft): passing on or recording another person's notice,
+      or mentioning the Dedication, applies it to nothing unless done in a way
+      that a reasonable recipient would understand as applying it, and leaving
+      in place a notice that came with material received is, by itself, passing
+      it on. ACD-1.0's Section 16.2 said that where a work is accompanied by the
+      identifier "or by a reference to this Dedication by name, that is
+      sufficient notice of these terms, and the terms apply in full", without
+      saying who placed it. Narrower for recipients: a person who passes on a
+      notice does not apply the Dedication by doing so, and a company that forks
+      a project and leaves its notice in place does not dedicate what it adds. A
+      notice is sufficient where a Dedicator places it (item 1.5-31), and
+      ACD-1.0's Section 16.2 did not say who places it: narrower for a recipient
+      where someone other than a Dedicator placed the notice. This draft adds
+      that a copyright notice, or a statement that rights are reserved, that the
+      Dedicator placed and that names no other licence or terms puts nothing
+      under other terms, and that the Dedicator adopts its notice as its
+      signature, to the extent the law permits: wider for recipients than
+      ACD-1.0, which said neither.
 
   28. Section 10.5 (item 1.5-30; ACD-1.1 to ACD-1.5: the Steward from ACD-1.1,
       the identifier rule from ACD-1.4, distribution of a new version by anyone
