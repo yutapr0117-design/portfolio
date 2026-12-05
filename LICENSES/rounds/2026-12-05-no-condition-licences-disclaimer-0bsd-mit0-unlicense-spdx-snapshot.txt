@@ -1,0 +1,46 @@
+Source: The texts of three OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, each at the last commit that touched it: 0BSD at a7b9aff87b51e7eacb215527ccfac25bbf542999
+        (2021-05-15T22:36:32Z); MIT-0 and Unlicense at b8d6af45ad2fcfed61bb85a8ad068aa4a77eadf9 (2021-02-28T03:26:39Z).
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: 2026-12-05 by bc76ee, with `gh api` (raw content): 0BSD, MIT-0 and Unlicense at 10:05 UTC (the fetch for
+        the notice-removal count of readings-9 Section 1.536); the last commits were looked up again after 13:44 UTC.
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with each file's line
+        numbers. SPDX's texts are copies of the licences; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. Trial T226 of the 1.6 draft (agenda 90) addresses a reading in which Section 8 of the draft
+(no warranty and limited liability) conflicts with Section 4.1 (no condition, obligation, or restriction upon You)
+and with Section 9.1 (the reading that gives You more prevails), and in which a recipient who need not accept the
+Dedication (Section 4.2) is not bound by the exclusion. The precedent asked for was an approved licence that places
+a disclaimer of warranty and an exclusion of liability beside a grant that imposes no condition on the recipient.
+These three do: 0BSD (approved 2015 as the Free Public License), MIT-0 and the Unlicense (approved 2020), the last
+also with a dedication to the public domain. None of them has a rule like Section 9.1.
+
+----- begin verbatim: 0BSD, lines 3-5 -----
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+----- end verbatim -----
+
+----- begin verbatim: MIT-0, lines 5-16 -----
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+----- end verbatim -----
+
+----- begin verbatim: Unlicense, lines 3-8 -----
+Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software, either in source code form or as a compiled binary, for any purpose, commercial or non-commercial, and by any means.
+
+In jurisdictions that recognize copyright laws, the author or authors of this software dedicate any and all copyright interest in the software to the public domain. We make this dedication for the benefit of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of relinquishment in perpetuity of all present and future rights to this software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+----- end verbatim -----
