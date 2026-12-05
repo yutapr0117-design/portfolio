@@ -1,0 +1,17 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/23642
+Law: Patent Act of the Republic of Korea (English translation, amended up to Act No. 19007 of 18 October 2022)
+Articles: Article 118 (1 sections below; 1 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-05 14:14:00 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 12e4126cd5ffa8fd8d398849fc73a2ac171ee900681a10a5b0a465ad2f497196 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.3, 7.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Patent Act Republic of Korea Article 118 (effects of registration of non-exclusive licenses) =====
+"Where a non-exclusive license has been registered, it shall also be effective against any person who subsequently obtains the patent or an exclusive license."
+（注）118 条 1 項。2 項（要約）: 法定の通常実施権（81 条の 3 第 5 項・103〜105 条・122 条・182 条・183 条・発明振興法 10 条 1 項）は、登録が無くても 1 項と同じ効力を持つ。3 項（要約）: 通常実施権の移転・変更・消滅などは、登録しなければ第三者に主張できない。
+（注）取り出し: WIPO Lex の details/23642 の英語の本文の PDF。頁の注は "Current text in this language is unavailable. Earlier version provided for reference purposes (2022)."・英語の版の名は "Patent Act (amended up to Act No. 19007 of October 18, 2022)"。WIPO Lex の版の行は "(amended up to Act No. 21134 of November 11, 2025)" で、この英訳はそれより古い —— 2022-10-18 の後の改正がこの条を変えたかは、この写しでは確かめていない。PDF の bytes の sha256 は 6c327820b52b3e104b1b9a835365c0a716d900482d86d592b13cbe8c4b603876（261,851 バイト）。repo の pdf_text.py で手元で取り出した（字化け 0）。
+（注）取得時刻: PDF は 2026-12-05 14:14:45 UTC に保存された（取得の道具が保存した file の名の数）。

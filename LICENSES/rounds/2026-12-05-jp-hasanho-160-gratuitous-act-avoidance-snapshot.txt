@@ -1,0 +1,19 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/416AC0000000075?elm=MainProvision-Article_160&law_full_text_format=json
+Law: 破産法（平成十六年法律第七十五号）・e-Gov 法令 API 第 2 版の現行の版
+Articles: 第百六十条 (1 sections below; 2 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-05 14:10:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: cea884d1ac7958ceb02ff3c0550a3549a2b1903858044a6192a66e0641f7656e (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.4, 7.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 破産法 第百六十条 (破産債権者を害する行為の否認) =====
+「次に掲げる行為（担保の供与又は債務の消滅に関する行為を除く。）は、破産手続開始後、破産財団のために否認することができる。」
+「破産者が支払の停止等があった後又はその前六月以内にした無償行為及びこれと同視すべき有償行為は、破産手続開始後、破産財団のために否認することができる。」
+（注）URL: https://laws.e-gov.go.jp/api/2/law_data/416AC0000000075?elm=MainProvision-Article_160&law_full_text_format=json （e-Gov 法令 API 第 2 版・HTTP 200）。逐語の片は第一項の柱書と第三項。第一項の各号は取っていない。「支払の停止等」は第一項第二号の括弧書きで定義された語（取得したエージェントの報告）。版の情報（返ったとおり）: law_revision_id "416AC0000000075_20260521_505AC0000000053"・amendment_enforcement_date "2026-05-21"・current_revision_status "CurrentEnforced"。56 条は rounds/2026-12-04-jp-minpo-90-593-2-598-hasanho-56-snapshot.txt に在る。
+（注）取得時刻は 2026-12-05 14:05〜14:17 UTC の間（取得したエージェントを送ったのは date -u の 14:05:16 の後で、14:16:57 より前に返った）。ヘッダの Retrieved の 14:10 UTC はその幅の中の 1 点で、測った時刻ではない。

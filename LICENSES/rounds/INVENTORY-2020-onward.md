@@ -113,6 +113,12 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-03 | ベルギー下院の採択文 | **観測（ベルギー 2022-06-19 の法の第 4 条・第 5 条・下院の第 2 読会の採択文の PDF から手元で取り出した逐語・官報の公布文は照らしていない）** | `2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt` |
 | 2026-12-04 | 英国の制定法 | **観測（CDPA 1988 s.101・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt` |
 | 2026-12-05 | 日本の法律 | **観測（著作権法 95 条・二次使用料・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-95-secondary-use-fee-snapshot.txt` |
+| 2026-12-05 | 韓国の法律 | **観測（韓国特許法 118 条・WIPO Lex の英訳 PDF〔2022 年の版〕を手元で取り出した）** | `2026-12-05-kr-patent-act-art118-english-2022-snapshot.txt` |
+| 2026-12-05 | 豪州の法律 | **観測（豪州特許法 189 条・WIPO Lex の PDF〔正本 Compilation No. 49〕を手元で取り出した）** | `2026-12-05-au-patents-act-1990-s189-dealing-register-snapshot.txt` |
+| 2026-12-05 | インドの法律 | **観測（インド特許法 68・69 条・WIPO Lex の PDF を手元で取り出した）** | `2026-12-05-in-patents-act-1970-s68-s69-writing-registration-snapshot.txt` |
+| 2026-12-05 | 中国の法律 | **観測（中国民法典 496・497・992 条・WIPO Lex の中国語の HTML・WebFetch の逐語）** | `2026-12-05-cn-civil-code-496-497-992-standard-terms-personality-snapshot.txt` |
+| 2026-12-05 | ブラジルの法律 | **観測（ブラジル 9.279 法 61・62 条と民法 11 条・WebFetch の逐語・アクセントは戻した読み）** | `2026-12-05-br-lei-9279-art61-62-63-cc-art11-snapshot.txt` |
+| 2026-12-05 | 日本の法律 | **観測（破産法 160 条・e-Gov の API 第 2 版・WebFetch の逐語）** | `2026-12-05-jp-hasanho-160-gratuitous-act-avoidance-snapshot.txt` |
 | 2026-12-05 | カナダ・ブラジル・中国の法律 | **観測（席 4 の人格権: カナダ 14.1 条・ブラジル 24 条・27 条・中国 10 条・22 条・WebFetch の逐語）** | `2026-12-05-seat4-moral-rights-canada-brazil-china-snapshot.txt` |
 | 2026-12-05 | EU の法律 | **観測（GDPR 7 条 3 項・17 条 1 項・21 条 1 項・EU 採択時の版・WebFetch の逐語）** | `2026-12-05-eu-gdpr-7-17-21-as-adopted-snapshot.txt` |
 | 2026-12-05 | インドの法律 | **観測（インド著作権法 18 条・19 条・21 条・30 条・30A 条・57 条・WIPO Lex の PDF を手元で取り出した）** | `2026-12-05-in-copyright-act-1957-s18-19-21-30-57-snapshot.txt` |
