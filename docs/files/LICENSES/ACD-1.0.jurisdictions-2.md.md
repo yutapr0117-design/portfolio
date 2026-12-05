@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-04
+last-updated: 2026-12-05
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目) / LICENSES/ACD-1.0.txt (凍結中の本文)
 ---
 
@@ -24,6 +24,8 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目
 
 - 節は 1 冊目から無改変で移したもので、中の文を直すときは 1 冊目と同じ規則（帰属の形・不利な事実を消さない・判例と法の引用は同じ段落に出典）に従う。
 - 断定しない: 手当てがあることと、それが有効であることは別で、この冊も前者しか主張しない。
+
+**2026-12-05**: 日本の §2d（知財取引指針と不行使条項）を `ACD-1.0.jurisdictions.md` から無改変で移して末尾に置いた。
 
 ## Change impact
 

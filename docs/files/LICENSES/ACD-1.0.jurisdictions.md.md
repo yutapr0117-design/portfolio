@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-04
+last-updated: 2026-12-05
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -61,6 +61,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 - 英国 §7d では s.87(2) の署名書面の放棄、s.87(4) の informal waiver 等に関する一般法、s.87(1) の同意を別の経路として扱う。無署名の公表だけを前提に全ての放棄を否定せず、適用の有効性は未確認として残す。
 
 2026-12-01 に AI（ChatGPT）が BGB 276 条 3 項・278 条・309 条 7 号の公式原文を照合し、§3 の「故意」を行為者によらず一括していた説明を訂正した。債務者自身の故意に関する事前免除禁止と、278 条がその規定を適用しない第三者の帰責を分ける。約款の規制・法人の機関などの帰属・ACD の具体的な免責の効力は別の問いで、278 条から免責の一般的な有効性を導かない。これは AI による条文照合で、オーナーまたは弁護士の検討完了を意味しない。
+
+**2026-12-05**: §2d（知財取引指針と不行使条項）を `ACD-1.0.jurisdictions-2.md` へ無改変で移した（byte の advisory・Check 495）。
 
 ## Change impact
 
