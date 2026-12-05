@@ -1,0 +1,86 @@
+Source: The texts of seven OSI-approved licences as held by SPDX in the license-list-data repository,
+        files text/<id>.txt, each at the last commit that touched it:
+        CAL-1.0 at bd8e963a41b13524b2ccb67f9335d2dd397c378e (2021-05-14T18:02:45Z);
+        EPL-2.0, Apache-2.0, OSL-3.0 and UPL-1.0 at b8d6af45ad2fcfed61bb85a8ad068aa4a77eadf9 (2021-02-28T03:26:39Z);
+        MPL-2.0 at f91a5bae39a51863221095e9e293b9fde095cf63 (2022-02-06T20:01:09Z);
+        GPL-3.0-only at 60fbd82486310a2d0d70dd4d2cca1165c14d59b5 (2023-06-09T02:47:57Z).
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: 2026-12-05 02:36 UTC by bc76ee, with `gh api` (raw content), for agenda 88 of the five-person
+        consensus (the owner's request of 2026-12-04 to remove legal gaps from the 1.6 draft).
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with each file's
+        line numbers. The counts at the end were made by a script over the same bytes (lower-cased substring
+        counts), not by a model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. Agenda 88 splits the last sentence of Section 7.2 of the 1.6 draft into a new
+Section 7.5 (the Dedicator covenants to transfer, exclusively license, or grant a security interest in a
+Covered Right, or a Patent Claim that Section 2.3 reaches, only subject to the Dedication) and adds it to
+the covenants on which recipients may rely as intended beneficiaries (Section 7.4). The question was
+whether an approved licence has either shape: (a) a licensor's promise to transfer only subject to the
+licence, or binding successors and assignees; (b) recipients named as third-party beneficiaries.
+A web-fetch agent read the same six files first (except GPL-3.0-only); this copy checks its answer
+without a model.
+
+----- begin verbatim: CAL-1.0, lines 58-68 (Section 2.3) -----
+### 2.3. Compliance and Remedies
+
+Any failure to act according to the terms and conditions of this
+License places Your use of the Work outside the scope of the License
+and infringes the intellectual property rights of the Licensor. In the
+event of infringement, the terms and conditions of this License may be
+enforced by Licensor under the intellectual property laws of any
+jurisdiction to which You are subject. You also agree that either the
+Licensor or a Recipient (as an intended third-party beneficiary) may
+enforce the terms and conditions of this License against You via
+specific performance.
+----- end verbatim -----
+
+----- begin verbatim: CAL-1.0, lines 253-262 (Section 5.2) -----
+### 5.2. Termination for Non-Compliance; Reinstatement
+
+This License terminates automatically if You fail to comply with any
+of the conditions in section 4. As a special exception to termination
+for non-compliance, Your permissions for the Work under this License
+will automatically be reinstated if You come into compliance with all
+the conditions in section 2 within sixty (60) days of being notified
+by Licensor or an intended third-party beneficiary of Your
+noncompliance. You are eligible for reinstatement of permissions for
+the Work one time only, and only for the sixty days immediately after
+----- end verbatim -----
+
+----- begin verbatim: CAL-1.0, lines 320-324 (Section 7.4) -----
+### 7.4. Attorneys' Fees
+
+In any action to enforce the terms of this License, or seeking damages
+relating thereto, including by an intended third-party beneficiary,
+the prevailing party shall be entitled to recover its costs and
+----- end verbatim -----
+
+----- begin verbatim: EPL-2.0, line 62 and line 71 (Section 7) -----
+7. GENERAL
+[lines 63-70 not copied]
+Except as expressly stated in Sections 2(a) and 2(b) above, Recipient receives no rights or licenses to the intellectual property of any Contributor under this Agreement, whether expressly, by implication, estoppel or otherwise. All rights in the Program not expressly granted under this Agreement are reserved. Nothing in this Agreement is intended to be enforceable by any entity that is not a Contributor or Recipient. No third-party beneficiary rights are created under this Agreement.
+----- end verbatim -----
+
+----- counts (script, lower-cased substrings, whole file) -----
+licence        assign transfer successor "security interest" beneficiar enforce
+CAL-1.0             1      0      0      0      3     10
+EPL-2.0             1      2      0      0      1      4
+MPL-2.0             0      2      0      0      0      2
+Apache-2.0          0      1      0      0      0      0
+OSL-3.0             0      0      0      0      0      3
+UPL-1.0             0      0      0      0      0      0
+GPL-3.0-only        0      3      0      0      0      2
+----- end counts -----
+
+WHAT THE COUNTS SHOW AND DO NOT SHOW. "successor" and "security interest" occur 0 times in all seven
+files. "assign" occurs once in CAL-1.0 (the definition of User Data, "has been assigned to the Recipient")
+(line 176) and once in EPL-2.0 (line 69, the Eclipse Foundation may assign the Agreement Steward role); neither is a promise
+about the licensor's own rights. "transfer" occurs in MPL-2.0 (lines 64 and 101), Apache-2.0 (line 31) and EPL-2.0
+(line 32) as an act the patent licence permits, in EPL-2.0 line 24 in the definition of "Distribute"
+("the transfer of a copy"), and in GPL-3.0-only three times: the definition of "convey" (line 46, "no
+transfer of a copy"), the User Product rule (line 112, possession "transferred to the recipient"), and the
+definition of an "entity transaction" (line 158, "transferring control of an organization"), under which
+a party that receives a copy also receives the licences its predecessor in interest had: the recipient
+side, not a promise by the licensor. So shape (a) is absent
+from these seven texts. Shape (b) is present in CAL-1.0 (Recipients enforce the licence against You) and
+expressly refused in EPL-2.0. Seven texts are not the approved list; other approved texts were not read here.
