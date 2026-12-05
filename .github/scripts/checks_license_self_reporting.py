@@ -528,7 +528,10 @@ def run(ctx):
                     _ln = URL_REFERENCE.sub("", _ln)
                     for _m in re.finditer(r"(?<![/&])(?<![\w/])#(\d{1,4})\b|(?<=[A-Za-z])#(\d{1,4})\b", _ln):
                         if _m.group(2):  # [2026-11-08] PR#2040 の形 (face が禁じる当の形) も読む
-                            _bad460.append(f"{_fk.name}:{_n}: `#{_m.group(2)}` を語に続けて書いている (PR 番号など別の採番)")
+                            # 読み手の項 (比べ読みの A#6) も同じ形で止まる (2026-12-05・ドシエの台帳) —— against の #N と見分けられないので
+                            #   許さず、書き方を案内する (統合とドシエ: 許すと「B#332」の書き損じを見逃す)
+                            _bad460.append(f"{_fk.name}:{_n}: `#{_m.group(2)}` を語に続けて書いている (PR 番号など別の採番。"
+                                           "比べ読みの読み手の項は「A の 6」の形で書く)")
                             continue
                         if int(_m.group(1)) not in _nums_k:
                             _bad460.append(f"{_fk.name}:{_n}: `#{_m.group(1)}` が不利な事実へ解決しない "
