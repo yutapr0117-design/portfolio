@@ -890,10 +890,20 @@ source licensing matters is what we cannot judge.
 
 ---
 
+## 11. Should the Dedication expressly authorise removal of rights-management information? (§5.2, §4.2)
+
+**The clauses.** In the 1.6 draft (read in the draft text on 2026-12-05), §5.2 covenants not to assert rights in respect of any *technological measure* that restricts access to or use of a copy of the Work, and *authorises the circumvention of any such measure applied, at any time, by or on behalf of the Dedicator*. It says nothing about rights-management information (RMI). §4.2 provides that a recipient need not *reproduce a notice*. Neither clause expressly authorises the removal or alteration of RMI, and §5.2's authorisation is limited to circumvention of a technological measure.
+
+**Why we doubt the gap is harmless.** The definitions of RMI/CMI in the jurisdictions checked include the licence terms themselves. In the United States, 17 U.S.C. §1202(c)(6) lists *"Terms and conditions for use of the work"* as copyright management information, and §1202(b) opens *"No person shall, without the authority of the copyright owner or the law —"* before its three removal/distribution limbs, with a scienter tail (*knowing, or, with respect to civil remedies under section 1203, having reasonable grounds to know, that it will induce, enable, facilitate, or conceal an infringement*). The text was read on 2026-12-05 at uscode.house.gov (the current text, 119-134); the section's amendment history shown there is the 1999 amendment (Pub. L. 106-44, §1(e)) only. So in the United States an express authorisation by the Dedicator, as copyright owner, would take a recipient's removal of the §10 notice outside §1202(b) by the statute's own terms, while §4.2's *need not reproduce* does not by itself say that. The same authority-based structure is in Singapore's Copyright Act 2021 s 411, the United Kingdom's CDPA s 296ZG and Article 7 of Directive 2001/29/EC (all read in `ACD-1.0.jurisdictions-sources.md` §9m); Germany's UrhG s 95c uses *wissentlich unbefugt* instead (§9m, limits stated there); France's CPI L335-3-2 and L335-4 have no authority wording at all and turn on an infringing purpose (§9n). Japan is the exception in the other direction: Copyright Act Article 113(8) has neither an authority exception nor a scienter element in its wording (`ACD-1.0.jurisdictions.md` §2e), so an authorisation written into the text would not there operate as a statutory defence, and the footing would remain the §2.5 covenant. Two questions follow. First, should a later version add an express authorisation to remove or alter RMI relating to the Work — including the notice and the statement of this Dedication's terms — and if so, in §5.2, in §4.2, or as its own clause? Second, how far can such an authorisation reach: it can only cover RMI of rights the Dedicator holds, and attribution information also engages the moral-rights layer (§2.6), so does an RMI authorisation need to be coordinated with §2.6's consent, or kept separate from it?
+
+**An answer would change** whether the next version's text gains an RMI sentence at all, where it sits, and what the dossier says jurisdiction by jurisdiction: in the authority-based statutes the sentence would do statutory work; in Japan it would not, and the dossier must not say that it would.
+
+---
+
 ## How to answer
 
 In any form, on a list or privately. **Public answers are recorded word for word** in
 `LICENSES/rounds/`. **Private correspondence is not published**: only its date, its direction and a
 pointer to where the analysis uses it are recorded (`rounds/README.md`). Correction of any reading on this page is the most useful answer; agreement is the next most useful, because it moves B1. Please identify the licence version, clause, jurisdiction and factual assumptions your answer covers. We can then attribute a correction or agreement to that precise question and record separately whether a lawyer reviewed the instrument as a whole.
 Nothing here asks a reader to take on any obligation, and a short answer to one question is worth
-more to us than a long one to all ten.
+more to us than a long one to all eleven.
