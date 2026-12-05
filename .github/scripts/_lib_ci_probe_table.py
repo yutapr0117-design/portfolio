@@ -23,7 +23,7 @@ def tools489(draft_version: str) -> tuple:
         (["scan_draft_terms.py", "--self-test-spelling"], r"self-test: [1-9]\d* passed; 0 failed"),
         (["_lib_legal_holes.py", "--self-test"], r"legal-holes self-test: 13 passed / 13"),
         (["scan_draft_integrity.py", "--self-test"], r"draft integrity self-test: 19 passed / 19"),
-        (["measure_trial.py", "--self-test"], r"measure-trial self-test: 4 passed / 4"),
+        (["measure_trial.py", "--self-test"], r"measure-trial self-test: 7 passed / 7"),
         (["list_open_items.py", "--self-test-pass-fail"], r"self-test: [1-9]\d* passed; 0 failed"),
         (["list_open_items.py", "--self-test-advisory"], r"self-test: [1-9]\d* passed; 0 failed"),
         (["make_redline.py", "--identity-self-test"], r"redline identity self-test: [1-9]\d* passed"),

@@ -250,7 +250,10 @@ def dangling(cl: dict[str, str]) -> list[tuple[str, str]]:
 # 先行詞が動きうる代名詞 (2026-11-12・portfolio-aa の依頼): T56 は E71 で直前の文を複数形にした結果、§8.6 の "them" の
 #   先行詞が「許諾」と読める側へ動いた型だった。文そのものが変わったか、直前の文が変わった文の代名詞を挙げる。
 #   先行詞を決めるのは読む人で、道具は読む場所を絞るだけ (It の形式主語なども出る)
-_PRONOUN = re.compile(r"\b(they|them|their|theirs|it|its|those|these|such)\b", re.I)
+# 時の指示語も同じ扱い (2026-12-05・議題 90 の T213 の *no later than that time*): 先行詞は前の文の時の句で、文をまたいで割れうる
+#   (統合は明示の形 *the time Section 10.2 states* を勧めた)。1.6 草案には 0 回で、いまは何も増やさない
+_PRONOUN = re.compile(r"\b(they|them|their|theirs|it|its|those|these|such|then|thereafter|thereupon|"
+                      r"that (?:time|date|day|moment|period|point))\b", re.I)
 _SENT = re.compile(r"(?<=[.;:])\s+(?=[A-Z(])")
 
 
