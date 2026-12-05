@@ -1,0 +1,67 @@
+Source: OSI license-discuss public archive, 2022-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-05)
+Source-copy-mtimes-UTC: license-discuss-2022-September.txt=2026-10-24T12:29:00Z
+Messages: 1 selected from 23 subject-filter matches.
+Subject-filter: literal "Does the LinShare \"attribution\" notice violate OSD?"
+Selected-subjects: ["Does the LinShare \"attribution\" notice violate OSD?"]
+Senders: Pamela Chestek
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Tue Sep 20 02:40:25 2022
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Mon, 19 Sep 2022 22:40:25 -0400
+Subject: [License-discuss] Does the LinShare "attribution" notice
+ violate OSD?
+In-Reply-To: <Pine.BSM.4.64L.2209192116270.5376@herc.mirbsd.org>
+References: <acf800a7-ee9b-db44-9c8e-cab0f99c5a9e@berkus.org>
+ <CAA4ffp-Q4kada6bX8qho57tewO2UHQjySKs51T8gwYD8G3KG0w@mail.gmail.com>
+ <a0ff13d1-1952-2efe-0953-97e0d9389e44@chesteklegal.com>
+ <Pine.BSM.4.64L.2209192116270.5376@herc.mirbsd.org>
+Message-ID: <c31e42cb-dd69-d7cf-a143-722d1c711085@chesteklegal.com>
+
+On 9/19/2022 5:18 PM, Thorsten Glaser wrote:
+> Pamela Chestek dixit:
+>
+>> (and something I think about occasionally). OSD says "The license must allow
+>> modifications and derived works ..." But it doesn't say ALL modifications. If
+>> it is construed as meaning ALL modifications, that interpretation gets hard to
+>> reconcile with elements typically accepted as protected from modification, such
+>> as the copyright notice and a disclaimer of warranty by the original authors.
+> Does it? The licence allows all modifications, those are merely
+> required to be retained by law (not the licence).
+The duty to keep the notice is a contractual duty. If there is a legal 
+requirement to retain a copyright notice (there is not in the US - it 
+can sometimes be unlawful to remove it, but only if done knowing that 
+the removal will induce, enable, facilitate, or conceal an infringement) 
+in the US the law postdates the same language in the Debian Free 
+Software Guidelines. The legal provision is from a section of the 
+Digital Millennium Copyright Act (Pub. L. 105?304, title I, ??103(a), 
+codified at 17 U.S. Code ? 1202), which became effective on October 28, 
+1998. The DSFG was ratified on July 5, 1997.? And this law just applies 
+to copyright, not patent, trademark or attribution notices, which the 
+Apache license says must be retained.
+> It?s even common
+> for people to merge identical licences by listing all authors and
+> their years together, and I consider this to be equivalent to the
+> initial separate notices from the individual files.
+>
+> So, yes, the licence must allow ALL modifications.
+What about "this permission notice shall be included in all copies or 
+substantial portions of the Software"? What about "If the Work includes 
+a 'NOTICE' text file as part of its distribution, then any Derivative 
+Works that You distribute must include a readable copy of the 
+attribution notices contained within such NOTICE file ..." Don't those 
+prohibit removal of the license text and any NOTICE file? The first is 
+MIT and the second is Apache, both unequivocally open source licenses.
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+PO Box 2492
+Raleigh, NC 27602
+pamela at chesteklegal.com
++1 919-800-8033
+
+

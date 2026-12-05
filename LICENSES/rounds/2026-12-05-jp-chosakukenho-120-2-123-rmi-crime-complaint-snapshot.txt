@@ -1,0 +1,26 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_120_2&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_123&law_full_text_format=json
+Law: 著作権法（昭和四十五年法律第四十八号）・e-Gov 法令 API 第 2 版の現行の版
+Articles: 第百二十条の二, 第百二十三条 (2 sections below; 5 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-05 10:05:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: dc8105af43322938b697308ecddf413ee15c1c49c0a40c1613825920426145bb (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 著作権法 第百二十条の二 (技術的保護手段の回避・権利管理情報などの罪) =====
+「次の各号のいずれかに該当する者は、三年以下の拘禁刑若しくは三百万円以下の罰金に処し、又はこれを併科する。」
+「営利を目的として、第百十三条第八項の規定により著作者人格権、著作権、出版権、実演家人格権又は著作隣接権を侵害する行為とみなされる行為を行つた者」
+（注）URL: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_120_2&law_full_text_format=json 。逐語の片は順に、柱書と第五号（113 条 8 項の号）。号は一〜六。第三号（113 条 2 項）・第四号（113 条 7 項）・第六号（営利を目的とする 113 条 10 項）も逐語で返ったが、ここでは第五号だけを置いた。第一号は長いので要約で返った（回避の装置・プログラムの譲渡などで、用途の限定が付く）。条の本文に「権利管理情報」の語は無く、第五号は 113 条 8 項を引く形である（取得したエージェントの報告）。
+===== 著作権法 第百二十三条 (告訴) =====
+「第百十九条第一項から第三項まで、第百二十条の二第三号から第六号まで、第百二十一条の二及び前条第一項の罪は、告訴がなければ公訴を提起することができない。」
+「無名又は変名の著作物の発行者は、その著作物に係る第一項に規定する罪について告訴をすることができる。」
+「ただし、第百十八条第一項ただし書に規定する場合及び当該告訴が著作者の明示した意思に反する場合は、この限りでない。」
+（注）URL: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_123&law_full_text_format=json 。逐語の片は順に、第一項と第四項（本文とただし書）。第一項の列挙に「第百二十条の二第三号から第六号まで」が在るので、113 条 8 項の罪（120 条の 2 第五号）は告訴が無ければ公訴を提起できない。第二項（要約）: 対価として財産上の利益を受ける目的などで有償著作物等を原作のまま複製物の譲渡・公衆送信するなどの行為で犯した 119 条 1 項の罪には、第一項を当てない —— 例外は 119 条 1 項の罪に限られ、120 条の 2 の罪は含まない（取得したエージェントの読み）。第三項は有償著作物等の定義（要約）。
+（注）版の情報（両方の応答で同じ・返ったとおり）: law_revision_id 345AC0000000048_20260624_508AC0000000048・current_revision_status CurrentEnforced。
+（注）取得時刻は 2026-12-05 10:04〜10:06 UTC の間（取得したエージェントを送ったのは commit 57ec4299 の時刻 10:04:18 UTC の後で、同じ時に走った date -u は 10:05:07、エージェントの実行は約 18 秒）。ヘッダの Retrieved の 10:05 UTC はその幅の中の 1 点で、測った時刻ではない。
