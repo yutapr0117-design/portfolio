@@ -43,6 +43,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-02 | `license-review` | **観測（license-review 2025-02 の MGB 1.0 から 1 通・Chestek 氏・組み合わせと時点を限る特許の許諾）** | `2025-02-license-review-mgb-chestek-combination-temporal-limit-observed.txt` |
 | 2025-02 | `license-review` | **観測（MGB 1.0 の審査から 1 通・Piana 氏 2025-02-24・前例は論拠にならない）** | `2025-02-license-review-mgb-piana-no-stare-decisis-observed.txt` |
 | 2026-08 | `license-review` | **観測（OpenMDW の審査から 3 通・著作権の反訴による終了は公平か、ソフトウェアでないものに及ぶライセンスを「ソフトウェアなら」の基準だけで量らない）** | `2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt` |
+| 2026-08 | `license-review` | **観測（license-review 2026-08 から Chestek 氏の 1 通・学習と content management information の除去の控訴・法の帰結を押し付けるな）** | `2026-08-license-review-openmdw-chestek-cmi-removal-appeal-forcing-outcome-observed.txt` |
 | 2026-08 | `license-review` | **観測（license-review 2026-08 の OpenMDW から 1 通・Fontana 氏 2026-08-15 が GPLv3 の第 3 討議草案の理由書〔FSF・2007〕の「消尽と黙示の許諾は法域で違う」の文を引いた）** | `2026-08-license-review-openmdw-fontana-exhaustion-implied-license-vary-observed.txt` |
 | 2026-08 | `license-review` | Villa 氏 2026-08-14 | `2026-08-license-review-openmdw-villa-mpl2-defensive-clause-observed.txt` |
 | 2024〜2026 | `license-review` | **観測（ドシエが引いていなかった決める側の 6 通・前例を論拠にするな、精確な語は品質の問題、AI 生成の表示はファイル単位で、完全な許諾は全法域の動詞を持つ）** | `2024-to-2026-license-review-unquoted-decider-messages-observed.txt` |
@@ -112,6 +113,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-03 | ベルギー下院の採択文 | **観測（ベルギー 2022-06-19 の法の第 4 条・第 5 条・下院の第 2 読会の採択文の PDF から手元で取り出した逐語・官報の公布文は照らしていない）** | `2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt` |
 | 2026-12-04 | 英国の制定法 | **観測（CDPA 1988 s.101・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt` |
 | 2026-12-05 | 日本の法律 | **観測（著作権法 95 条・二次使用料・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-95-secondary-use-fee-snapshot.txt` |
+| 2026-12-05 | 日本の法律 | **観測（著作権法 120 条の 2・123 条・e-Gov の API 第 2 版・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-120-2-123-rmi-crime-complaint-snapshot.txt` |
 | 2026-12-05 | 日本の法律 | **観測（著作権法 95 条の 2029 年の版と現行の版・e-Gov の API 第 2 版・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-95-2029-revision-compare-snapshot.txt` |
 | 2026-12-05 | ドイツと EU（英国で保持された版）の法律 | **観測（UrhG 31 条・VGG 11 条・指令 2014/26/EU 5 条・WebFetch の逐語）** | `2026-12-05-de-urhg-31-vgg-11-crm-directive-5-exclusive-and-cmo-snapshot.txt` |
 | 2026-12-05 | SPDX が保持する OSL-3.0 | **観測（OSL-3.0 §7 の権原の保証 Warranty of Provenance と、それ以外の保証の否定・GitHub の API で byte のまま・commit b8d6af4 に固定・LH-16 の救いの案の前例）** | `2026-12-05-osl-3-0-warranty-of-provenance-spdx-snapshot.txt` |
@@ -221,6 +223,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-04 | `license-review` | **観測（license-review 2025-04 の WordNet から 1 通・Smith 氏 2025-04-30 14:28・広告・宣伝への名の使用の制限）** | `2025-04-license-review-wordnet-smith-advertising-publicity-common-observed.txt` |
 | 2025-03 | `license-review` | **観測（MGB 1.0 の 2 回目の出し直しから 1 通・Chestek 氏 2025-03-13・意図を言葉どおりに取る）** | `2025-03-license-review-mgb-chestek-take-you-at-your-word-observed.txt` |
 | 2022-07 | Fedora legal list / LWN / BleepingComputer / Fedora のデータ | **観測（CC0 をコードから外した判断と、いまのデータ）** | 最初の 1 通は取得できず、LWN と BleepingComputer の引用で置いた。`2022-07-fedora-legal-cc0-classification-observed.txt` |
+| 2022-09 | `license-discuss` | **観測（license-discuss 2022-09 から Chestek 氏の 1 通・通知の保持の義務は契約上・1202 条は知って行う除去だけ）** | `2022-09-license-discuss-linshare-chestek-notice-duty-contractual-1202-observed.txt` |
 | 2022-12 | `license-discuss` | **観測（Perens 氏の 1 通・より良いライセンスを作るのは弁護士資格を持つ人の仕事）** | `2022-12-license-discuss-retro-disapprove-perens-bar-observed.txt` |
 | 2023-01 | `license-review` | **観測（license-review 2023-01 の MAPOD4D から 1 通・Piana 氏 2023-01-16・明示されない権利と他の権利）** | `2023-01-license-review-mapod4d-piana-other-rights-not-granted-observed.txt` |
 | 2022-12 | `license-review` | **観測（Open Logistics License の審査から 1 通・Chestek 氏 2022-12-12・準拠法は個人の licensor を守りうる）** | `2022-12-license-review-oll-chestek-choice-of-law-empowers-individual-observed.txt` |
