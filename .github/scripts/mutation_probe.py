@@ -348,6 +348,7 @@ def main() -> int:
     print(f"mutation-probe: applying {len(_targets)}/{len(MUTATIONS)} curated mutations "
           f"(shard {_shard}/{_shards})...\n")
     _t0c = time.monotonic()
+    _slow: list[tuple[float, bool, str]] = []
     for m in _targets:
         check_interrupted()
         f: Path = m["file"]
@@ -357,6 +358,7 @@ def main() -> int:
             drifted.append(m["name"])
             print(f"  DRIFT  : {m['name']} — find-anchor absent (probe needs updating)")
             continue
+        _tm, _full = time.monotonic(), False  # 1 件の所要と、gate 全体で取り直したか (遅い件の名指し・2026-12-05)
         try:
             f.write_text(mutated, encoding="utf-8")
             # 「捕捉」は Check 362 (anchor orphan) 以外の error があることで判定する。
@@ -368,7 +370,7 @@ def main() -> int:
                 # ADVISORY の Check を名指す mutation は、その Check の warning が新しく出たかで数える (named_warning_fired)
                 _rc, _out = run_gate(_only) if _only else run_gate()
                 if _only and (not gate_completed(_rc, _out, allow_scope=True) or not named_warning_fired(m["name"], _out, _base_out)):
-                    _rc, _out = run_gate()
+                    _rc, _out = run_gate(); _full = True
                 if not gate_completed(_rc, _out, allow_scope=True):
                     crashed.append(m["name"])
                     print(f"  CRASHED : {m['name']}  <-- ADVISORY の検査が正常完了しなかった")
@@ -382,7 +384,7 @@ def main() -> int:
             if _only and gate_completed(_rc, _out, allow_scope=True) and caught_by_real_check(_out) and named_check_fired(m["name"], _out):
                 print(f"  caught  : {m['name']}")
                 continue
-            _rc, _out = run_gate()
+            _rc, _out = run_gate(); _full = bool(_only) or _full
             if not gate_completed(_rc, _out):
                 crashed.append(m["name"])
                 print(f"  CRASHED : {m['name']}  <-- 検査が正常完了しなかった (一部の診断だけでは捕捉と数えない)")
@@ -396,6 +398,13 @@ def main() -> int:
                 print(f"  SURVIVED: {m['name']}  <-- COVERAGE GAP")
         finally:
             f.write_text(original, encoding="utf-8")
+            _slow.append((time.monotonic() - _tm, _full, m["name"]))
+
+    # 遅い件を名指す (2026-12-05: 8 分割の shard 1/8 だけが 20.8 分・ほかは 8〜14 分で、どの件が遅いかがログから読めなかった)。
+    #   「全体」は名指した module だけでは捕捉が決まらず gate 全体で取り直した件 —— 名指しの Check の module を直すと速くなる候補
+    for _sec, _f, _nm in sorted(_slow, reverse=True)[:5]:
+        print(f"  slowest: {_sec:6.1f}s{' [全体で取り直し]' if _f else ''}  {_nm[:110]}")
+    print(f"  全体で取り直した件: {sum(1 for _s, _f, _n in _slow if _f)} / {len(_slow)}")
 
     # 復元確認: 全 mutation 後に gate が GREEN へ戻ること (ファイルが汚れて残っていないこと)。
     _restore_rc, _restore_out = run_gate()
