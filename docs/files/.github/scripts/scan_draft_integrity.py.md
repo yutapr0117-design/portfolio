@@ -21,7 +21,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (照らす本文) / .github/scripts/sc
 
 - `python3 .github/scripts/scan_draft_integrity.py` —— いまの草案の全欄
 - `python3 .github/scripts/scan_draft_integrity.py --summary LICENSES/ACD-1.4.txt` —— 各欄の件数を 1 行で（版の比べ）
-- `python3 .github/scripts/scan_draft_integrity.py --self-test` —— 13 対照（Check 489 の表）
+- `python3 .github/scripts/scan_draft_integrity.py --self-test` —— 15 対照（Check 489 の表）
 
 ## Constraints
 
