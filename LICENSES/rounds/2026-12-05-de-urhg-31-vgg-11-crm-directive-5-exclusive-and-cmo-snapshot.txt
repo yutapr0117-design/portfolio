@@ -1,0 +1,37 @@
+Source: https://www.gesetze-im-internet.de/urhg/__31.html
+        https://www.gesetze-im-internet.de/vgg/__11.html
+        https://www.legislation.gov.uk/eudr/2014/26/article/5
+Law: Urheberrechtsgesetz, Verwertungsgesellschaftengesetz, Directive 2014/26/EU
+Articles: §31, §11, 5 (3 sections below; 14 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-05 02:58:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 40af1fff686a7f4b97c04c74ff643130860a00739bdda14029c9b5701a9cd581 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.6, 6.1, 8.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== UrhG §31 (Einräumung von Nutzungsrechten) =====
+"Das einfache Nutzungsrecht berechtigt den Inhaber, das Werk auf die erlaubte Art zu nutzen,"
+"ohne dass eine Nutzung durch andere ausgeschlossen ist."
+"Das ausschließliche Nutzungsrecht berechtigt den Inhaber, das Werk unter Ausschluss aller anderen Personen"
+"auf die ihm erlaubte Art zu nutzen und Nutzungsrechte einzuräumen."
+"Es kann bestimmt werden, dass die Nutzung durch den Urheber vorbehalten bleibt."
+"§ 35 bleibt unberührt."
+（注）URL: https://www.gesetze-im-internet.de/urhg/__31.html 。逐語の片は順に、第 2 項（単純な利用権・2 片）と第 3 項（排他的な利用権・4 片）。頁に「Stand」や改正の日の表示は無い（取得したエージェントの報告）。
+===== VGG §11 (Nutzungen für nicht kommerzielle Zwecke) =====
+"Die Verwertungsgesellschaft legt Bedingungen fest, zu denen der Berechtigte jedermann das Recht einräumen kann,"
+"seine Werke oder sonstigen Schutzgegenstände für nicht kommerzielle Zwecke zu nutzen,"
+"auch wenn er die entsprechenden Rechte daran"
+"der Verwertungsgesellschaft zur Wahrnehmung eingeräumt oder übertragen hat."
+（注）URL: https://www.gesetze-im-internet.de/vgg/__11.html 。この条は 1 段だけで、上の 4 片で全文である（取得したエージェントの報告）。頁に「Stand」の表示は無い。
+===== Directive 2014/26/EU art. 5 (Rights of rightholders) =====
+"Rightholders shall have the right to authorise a collective management organisation of their choice"
+"to manage the rights, categories of rights or types of works and other subject-matter of their choice,"
+"Rightholders shall have the right to grant licences for non-commercial uses"
+"of any rights, categories of rights or types of works and other subject-matter that they may choose."
+（注）URL: https://www.legislation.gov.uk/eudr/2014/26/article/5 。英国で保持された版（"Latest available (Revised)"）で、頁は "Since IP completion day (31 December 2020 11.00 p.m.) no amendments have been applied to this version." と示す。EU の版（EUR-Lex）とは照らしていない。逐語の片は順に、第 2 項の第 1 文の前半（2 片・2 片目は返った片の前の部分だけを置いた）と第 3 項（2 片）。第 2 項の第 2 文（管理団体が客観的に正当な理由なしに管理を断れない旨）は要約で返った。
+（注）取得時刻は 2026-12-05 02:57〜02:59 UTC の間（取得したエージェントを送ったのは commit 89b63bdf の時刻 02:57:02 UTC の後で、date -u の 02:59:39 より前）。ヘッダの Retrieved の 02:58 UTC はその幅の中の 1 点で、測った時刻ではない。
