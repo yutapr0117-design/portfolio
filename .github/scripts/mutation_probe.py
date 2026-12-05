@@ -96,14 +96,20 @@ def module_of_check(name: str) -> str | None:
     2026-11-04: probe は mutation ごとに gate 全体を走らせ、実 CI で 1 件 10.3 秒・shard 25.7 分
     (timeout 30 分) に達した。帰属は名指した Check の発火で決まるので、まずその module だけで走らせる。
     """
-    m = re.search(r"Check (\d+)", name)
+    m = re.search(r"Check (\d+)([a-z]*)", name)
     if not m:
         return None
     if not _MODULE_OF:
         for f in sorted((ROOT / ".github" / "scripts").glob("checks_*.py")):
-            for n in re.findall(r"^\s*# ── (\d+)\.", f.read_text(encoding="utf-8"), re.M):
+            text = f.read_text(encoding="utf-8")
+            for n in re.findall(r"^\s*# ── (\d+)\.", text, re.M):
                 _MODULE_OF.setdefault(n, f.stem)
-    return _MODULE_OF.get(m.group(1), "__monolith__")
+            # 枝 (472m など) は番号の見出しと別の module が出すことがある (2026-12-05: 472l〜p は checks_license_entry・461b/c は
+            #   checks_license_dossier・468l は checks_mutation_integrity)。番号だけで引くと違う module で走らせて捕まらず、gate 全体で
+            #   取り直していた (run 47460580378 で 1 件 101〜144 秒)。枝の名を出す f 文字列の module を先に引く
+            for n in re.findall(r'f?["\']Check (\d+[a-z]+)\b', text):
+                _MODULE_OF.setdefault(n, f.stem)
+    return _MODULE_OF.get(m.group(1) + m.group(2)) or _MODULE_OF.get(m.group(1), "__monolith__")
 
 
 def touched_files(base: str = "origin/main") -> set[str]:
