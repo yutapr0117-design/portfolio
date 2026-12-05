@@ -619,6 +619,22 @@ _MUTATIONS_TAIL.append({
     "replace": "        if False:\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 504b: 入口の台帳の数の照らしが、実測と違う数を書き直さない形へ —— 台帳の便ごとに入口の 3 冊の数が古いまま残り、"
+            "Check 504 (入口の台帳の数) も --apply も黙る (2026-12-05・議題 82 の条件)",
+    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
+    "find": "                              \"new\": str(new) if old != new else m.group(i), \"what\": f\"{name} の台帳の数の {w}\"})\n",
+    "replace": "                              \"new\": m.group(i), \"what\": f\"{name} の台帳の数の {w}\"})\n",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: quote_clause_binding が理由つきの印 (binding-ok) を読まない形へ —— 道具の外れを印で外す逃げ口が効かず、"
+            "正しい新しい書き方の行が BLOCKING の RED のまま PR を止める (2026-12-05・議題 83 の条件 2)",
+    "file": ROOT / ".github" / "scripts" / "quote_clause_binding.py",
+    "find": "    return any(MARK.search(lines[j]) for j in (i - 1, i) if 0 <= j < len(lines))\n",
+    "replace": "    return False\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
