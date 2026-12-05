@@ -113,6 +113,22 @@ def closed_basis_missing(text: str, clauses: dict[str, str]) -> list[str]:
     return out
 
 
+def rows_by_reading(text: str) -> tuple[dict[str, int], list[str]]:
+    """読みごとの新しい行の数 (議題 92 の (3)): 発見元の欄の最も早い日付で行を数える。日付の無い行は名指す (読みの日付と席を書けば数えられる)。
+    「潰し尽くした」は、同じ型の読み手の 2 回続けての読みで新しい HIGH・MEDIUM の行が 0 —— その日付の行の数がこの数え。"""
+    from collections import Counter
+    c, nodate = Counter(), []
+    for r in rows(text):
+        if "_bad" in r:
+            continue
+        ds = re.findall(r"20\d\d-\d\d-\d\d", r["発見元"])
+        if ds:
+            c[min(ds)] += 1
+        else:
+            nodate.append(r["LH"])
+    return dict(sorted(c.items())), nodate
+
+
 def uncovered_law_clauses(clauses: dict[str, str], text: str) -> list[str]:
     """法に預けた語を持つ条 (第 1 節を除く) のうち、台帳の型に L4 を持つ行の「条」の欄が覆わない条。"""
     cov = {c for r in rows(text) if "_bad" not in r and "L4" in r["型"] for c in re.findall(r"(?<![\d.])(\d+\.\d+)", r["条"])}
@@ -236,6 +252,8 @@ def advisory(root: Path) -> tuple[bool, str]:
     nxt = no_next_step(text)
     head = (f"ACD-{v} の台帳: {summary(text)}・法に預けた条のうち L4 の行が覆わない条 {len(unc)}" + (f" {unc}" if unc else "")
             + f"・次の手の無い開いている行 {len(nxt)}" + (f" {nxt}" if nxt else ""))
+    byday, nodate = rows_by_reading(text)
+    head += "・読みごとの新しい行 " + " / ".join(f"{d}: {n}" for d, n in byday.items()) + f"（発見元に日付の無い行 {len(nodate)}）"
     return (not errs, head + ("" if not errs else f" —— 照らしの外れ {len(errs)}: {errs[:6]}"))
 
 
@@ -277,6 +295,8 @@ def selftest_errors() -> list[str]:
                             {"1.7": "the licence arises when applied"}) != [] or not closed_basis_missing(
             head + ok.replace("| T189 | 閉じた（効果が 1 つに決まる・T189） |", '| *"words that left the draft"* T189 | 閉じた（効果が 1 つに決まる・T189） |'), cl):
         errs.append("閉じた根拠の引用の照らし")
+    if rows_by_reading(head + ok.replace("| y | 全般 | — | T187 |", "| 席 2（2026-12-04） | 全般 | — | T187 |", 1))[0] != {"2026-12-04": 1}:
+        errs.append("読みごとの新しい行の数え")
     if no_next_step(head + ok) != ["LH-4"]:  # LH-1 は T187・LH-4 は「—」(開いている・起草の問い)
         errs.append(f"次の手の無い開いている行: {no_next_step(head + ok)}")
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
@@ -294,7 +314,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {15 - len(e)} passed / 15")
+        print(f"legal-holes self-test: {16 - len(e)} passed / 16")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)

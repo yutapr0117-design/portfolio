@@ -18,7 +18,7 @@ canonical-ref: .github/scripts/checks_license_gate.py (Check 504 の ADVISORY �
 ## How (usage)
 
 - `python3 .github/scripts/_lib_legal_holes.py` —— いまの草案の台帳の数と外れ
-- `python3 .github/scripts/_lib_legal_holes.py --self-test` —— 15 対照（Check 489 の表・Check 504b の自己検査にも入る）
+- `python3 .github/scripts/_lib_legal_holes.py --self-test` —— 16 対照（Check 489 の表・Check 504b の自己検査にも入る）
 
 ## Constraints
 
@@ -42,3 +42,5 @@ canonical-ref: .github/scripts/checks_license_gate.py (Check 504 の ADVISORY �
 **2026-12-05（議題 92・オーナー「法的なツッコミどころを潰し尽くしてください」）**: `no_next_step` —— 開いている行のうち、「案」の欄が試作の番号（T<n>）も持ち場（「本文へ」「採掘へ」ほか）も持たない行を、504 の台帳の枝の文に「次の手の無い開いている行 N: [LH-…]」で名指す（黙って開いたまま残る行を見えるようにする）。初回は 65 行中の開いている 49 行のうち 12（LH-10・11・17・21・25・46・48・52・54・56・62・64）。
 
 **2026-12-05（議題 92・ドシエの条件 (b)）**: `closed_basis_missing` —— 「閉じた（効果が 1 つに決まる…）」の行の「案」の欄の引用（*"…"*）が、いまの草案の本文に在るかを照らし、無ければ 504 の台帳の枝（ADVISORY）の外れにする（採用で語が動くと閉じた根拠が消えても行は「閉じた」のまま残る型・T202 で 6.5 が動いた）。初回は LH-27（7.2 → 7.5 の語の動き）。
+
+**2026-12-05（議題 92 の (3)）**: `rows_by_reading` —— 発見元の欄の最も早い日付で行を数え、504 の台帳の枝の文に「読みごとの新しい行 <日付>: N / …（発見元に日付の無い行 M）」を出す。「潰し尽くした」= 開いている行 0 かつ同じ型の読み手の 2 回続けての読みで新しい HIGH・MEDIUM 0 の、読みの側の数え。初回: 2026-11-24 1・11-25 1・12-04 37・12-05 6・日付の無い行 20。
