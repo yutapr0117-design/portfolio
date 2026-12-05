@@ -184,7 +184,8 @@ def main(argv: list[str]) -> int:
         print(f"STOP: 件数の入力を確認できない: {exc}")
         return 2
     sites, bad = length_sites(ROOT / "LICENSES", is_against, "all")
-    sites += count_sites(ROOT / "LICENSES") + defects_sites() + reviewers_size_sites() + asof
+    from _lib_legal_holes import entrance_sites  # 入口の 3 冊の台帳の数 (議題 82・2026-12-05): 値が変われば日付もその日へ
+    sites += count_sites(ROOT / "LICENSES") + defects_sites() + reviewers_size_sites() + asof + entrance_sites(ROOT)[0]
     if bad:
         print("\n".join(f"ERROR: {b}" for b in bad))
         return 2

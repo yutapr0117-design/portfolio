@@ -105,6 +105,92 @@ def summary(text: str) -> str:
             + " / ".join(f"{k} {n}" for k, n in sorted(kinds.items())) + "）")
 
 
+ENTRANCE = ("QUESTIONS-FOR-COUNSEL.md", "REVIEWERS.md", "READY-TO-SUBMIT.md")
+_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+                                       "sixteen seventeen eighteen nineteen twenty".split())}
+_NUM = r"(\d+|" + "|".join(_WORDS) + r")"
+ENTRANCE_EN = re.compile(r"by its own count on (\d{4}-\d{2}-\d{2}) \(Check 504\) it has " + _NUM + r" rows: " + _NUM + r" closed, "
+                         + _NUM + r" left as they are by a recorded decision or because the law decides, and " + _NUM + r" open")
+ENTRANCE_JA = re.compile(r"(\d{4}-\d{2}-\d{2}) の台帳の数え〔Check 504〕: (\d+) 行 —— 閉じた (\d+)・残る (\d+)・開いている (\d+)")
+
+
+def _n(s: str) -> int:
+    return int(s) if s.isdigit() else _WORDS[s]
+
+
+def ledger_counts(text: str) -> tuple[int, int, int, int]:
+    """(行, 閉じた, 残る〔政策で残す + 語で閉じない〕, 開いている)。入口は残るを分けない (ドシエ・議題 82 の後)。"""
+    rs = [r for r in rows(text) if "_bad" not in r]
+    closed = sum(1 for r in rs if r["状態"].startswith("閉じた"))
+    left = sum(1 for r in rs if r["状態"].startswith("残る"))
+    return len(rs), closed, left, len(rs) - closed - left
+
+
+def entrance_sites(root: Path, today: str | None = None) -> tuple[list[dict], list[str]]:
+    """入口の 3 冊の台帳の数の文 (議題 82 の条件・2026-12-05) を、台帳の実測と照らす sites と問題。
+    sites は sync_stated_counts の形 (path / line / abs / start / end / old / new / what)。数が 1 つでも変われば、日付をその日 (UTC) にする。
+    問題: 台帳を名指すのに数の文が無い冊 / N = M + K + O でない文。"""
+    import datetime
+    L = root / "LICENSES"
+    drafts = [p for p in L.glob("ACD-*-DRAFT.txt") if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
+    if len(drafts) != 1:
+        return [], []
+    v = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", drafts[0].name).group(1)
+    led = ledger_path(L, v)
+    if not led.exists():
+        return [], []
+    real = ledger_counts(led.read_text(encoding="utf-8"))
+    today = today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    sites, probs = [], []
+    for name in ENTRANCE:
+        p = L / name
+        if not p.is_file():
+            continue
+        text = p.read_text(encoding="utf-8")
+        ms = list(ENTRANCE_EN.finditer(text)) + list(ENTRANCE_JA.finditer(text))
+        if not ms:
+            if led.name in text:
+                probs.append(f"{name}: 台帳 {led.name} を名指すのに、台帳の数の文 (Check 504 の数え) が無い")
+            continue
+        for m in ms:
+            vals = [_n(m.group(i)) for i in range(2, 6)]
+            if vals[0] != sum(vals[1:]):
+                probs.append(f"{name}: 台帳の数の文の {vals[0]} 行が 閉じた {vals[1]} + 残る {vals[2]} + 開いている {vals[3]} と合わない")
+            line = text[:m.start()].count("\n") + 1
+            changed = list(vals) != list(real)
+            for i, (old, new, w) in enumerate(zip(vals, real, ("行", "閉じた", "残る", "開いている")), start=2):
+                sites.append({"path": p, "line": line, "abs": True, "start": m.start(i), "end": m.end(i), "old": m.group(i),
+                              "new": str(new) if old != new else m.group(i), "what": f"{name} の台帳の数の {w}"})
+            sites.append({"path": p, "line": line, "abs": True, "start": m.start(1), "end": m.end(1), "old": m.group(1),
+                          "new": today if changed else m.group(1), "what": f"{name} の台帳の数の日付"})
+    return sites, probs
+
+
+def entrance_selftest_errors() -> list[str]:
+    import tempfile
+    errs = []
+    head = "| LH | 型 | 条 | 隙 | 発見元 | 法域 | 一次の法源 | 案 | 状態 |\n|---|---|---|---|---|---|---|---|---|\n"
+    led = head + "".join(f"| LH-{i} | L1 | 1.1 | x | y | 全般 | — | — | {s} |\n" for i, s in enumerate(
+        ["開いている", "開いている", "閉じた（効果が 1 つに決まる）", "残る（政策で残す: x・議題 85）"], 1))
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td); L = root / "LICENSES"; L.mkdir()
+        (L / "ACD-9.6-DRAFT.txt").write_text("draft\n", encoding="utf-8")
+        (L / "ACD-9.6-LEGAL-HOLES.md").write_text(led, encoding="utf-8")
+        (L / "REVIEWERS.md").write_text("by its own count on 2026-12-04 (Check 504) it has 4 rows: one closed, 1 left as they are by a "
+                                        "recorded decision or because the law decides, and 2 open.\n", encoding="utf-8")
+        (L / "READY-TO-SUBMIT.md").write_text("（2026-12-04 の台帳の数え〔Check 504〕: 5 行 —— 閉じた 1・残る 1・開いている 2）\n", encoding="utf-8")
+        (L / "QUESTIONS-FOR-COUNSEL.md").write_text("See ACD-9.6-LEGAL-HOLES.md.\n", encoding="utf-8")
+        sites, probs = entrance_sites(root, today="2026-12-31")
+        diff = [(s["what"], s["old"], s["new"]) for s in sites if s["old"] != s["new"]]
+        if any("REVIEWERS" in w for w, _o, _n in diff):
+            errs.append(f"一致している英語の文 (one は 1) を書き換える: {diff}")
+        if ("READY-TO-SUBMIT.md の台帳の数の 行", "5", "4") not in diff or ("READY-TO-SUBMIT.md の台帳の数の日付", "2026-12-04", "2026-12-31") not in diff:
+            errs.append(f"違う数と日付を書き直さない: {diff}")
+        if not any("QUESTIONS-FOR-COUNSEL.md" in x and "無い" in x for x in probs) or not any("READY" in x and "合わない" in x for x in probs):
+            errs.append(f"文が無い冊と合計の合わない文を拾わない: {probs}")
+    return errs
+
+
 def advisory(root: Path) -> tuple[bool, str]:
     import sys
     sys.path.insert(0, str(root / ".github" / "scripts"))
@@ -162,6 +248,7 @@ def selftest_errors() -> list[str]:
         errs.append("L4 の覆いの照らし")
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
+    errs += entrance_selftest_errors()  # 入口の数の文 (議題 82・2026-12-05)
     return errs
 
 
@@ -174,7 +261,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {12 - len(e)} passed / 12")
+        print(f"legal-holes self-test: {13 - len(e)} passed / 13")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)
