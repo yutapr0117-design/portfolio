@@ -41,7 +41,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **この節が establish しないこと。** Rosen 氏の 6 項は本人の提案で、理事会が採った規則ではない。
 
-**反映**: B10（`ACD-OSI-BOTTLENECKS-B10.md`・Nelson 氏 2001 の「新しさが無くても OSD に合えば退けられない」と、その後に狭まったこと）。
+**反映**: B10（`ACD-OSI-BOTTLENECKS-B10.md`・Nelson 氏 2001 の「革新性が低くても OSD に合う提案を退けられるかは明らかでない」と、その後に狭まったこと）。
 
 ## 1.302 ライセンスの本文は名前を持つ文書として守られる —— GPL の改変を退け、名前を抜いた型板を求め、差分での提出を歓迎した（B6・§16.3・§16.4）（2026-11-15）
 
