@@ -97,6 +97,22 @@ def no_next_step(text: str) -> list[str]:
     return [r["LH"] for r in rows(text) if "_bad" not in r and r["状態"].startswith("開いている") and not NEXT_STEP.search(r["案"])]
 
 
+def closed_basis_missing(text: str, clauses: dict[str, str]) -> list[str]:
+    """「閉じた（効果が 1 つに決まる…）」の行の「案」の欄の引用 (*"…"*) が、いまの草案の本文に在るか (議題 92・ドシエの条件 (b))。
+    採用で語が動くと、閉じた根拠の語が草案から消えても行は「閉じた」のまま残る (T202 で 6.5 が動いた型)。省略の … で割った 3 語以上の断片を
+    空白を均して当てる。法源で閉じた行は草案の語を根拠にしないので見ない。"""
+    flat = " ".join(" ".join(clauses.values()).split())
+    out = []
+    for r in rows(text):
+        if "_bad" in r or not r["状態"].startswith("閉じた（効果が 1 つに決まる"):
+            continue
+        for q in re.findall(r'\*"([^"]{12,}?)"\*', r["案"]):
+            frags = [" ".join(f.split()) for f in re.split(r"\s*(?:…|\.\.\.)\s*", q) if len(f.split()) >= 3]
+            if frags and not all(f in flat for f in frags):
+                out.append(f"{r['LH']}: *{q[:60]}*")
+    return out
+
+
 def uncovered_law_clauses(clauses: dict[str, str], text: str) -> list[str]:
     """法に預けた語を持つ条 (第 1 節を除く) のうち、台帳の型に L4 を持つ行の「条」の欄が覆わない条。"""
     cov = {c for r in rows(text) if "_bad" not in r and "L4" in r["型"] for c in re.findall(r"(?<![\d.])(\d+\.\d+)", r["条"])}
@@ -215,6 +231,7 @@ def advisory(root: Path) -> tuple[bool, str]:
     trial = "\n".join(p.read_text(encoding="utf-8") for p in sorted(L.glob("ACD-*TRIAL*.md")))
     cl = clauses(drafts[0].read_text(encoding="utf-8"))
     errs = problems(text, cl, trial, root)
+    errs += [f"閉じた根拠の引用が草案に無い {x}" for x in closed_basis_missing(text, cl)]
     unc = uncovered_law_clauses(cl, text)
     nxt = no_next_step(text)
     head = (f"ACD-{v} の台帳: {summary(text)}・法に預けた条のうち L4 の行が覆わない条 {len(unc)}" + (f" {unc}" if unc else "")
@@ -256,6 +273,10 @@ def selftest_errors() -> list[str]:
                 errs.append(f"{name} の外れを拾わない")
     if uncovered_law_clauses({"2.7": "to the fullest extent the law permits", "9.3": "statutory waiver", "1.5": "waives"}, head + ok) != ["9.3"]:
         errs.append("L4 の覆いの照らし")
+    if closed_basis_missing(head + ok.replace("| T189 | 閉じた（効果が 1 つに決まる・T189） |", '| *"the licence arises when"* T189 | 閉じた（効果が 1 つに決まる・T189） |'),
+                            {"1.7": "the licence arises when applied"}) != [] or not closed_basis_missing(
+            head + ok.replace("| T189 | 閉じた（効果が 1 つに決まる・T189） |", '| *"words that left the draft"* T189 | 閉じた（効果が 1 つに決まる・T189） |'), cl):
+        errs.append("閉じた根拠の引用の照らし")
     if no_next_step(head + ok) != ["LH-4"]:  # LH-1 は T187・LH-4 は「—」(開いている・起草の問い)
         errs.append(f"次の手の無い開いている行: {no_next_step(head + ok)}")
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
@@ -273,7 +294,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {14 - len(e)} passed / 14")
+        print(f"legal-holes self-test: {15 - len(e)} passed / 15")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)
