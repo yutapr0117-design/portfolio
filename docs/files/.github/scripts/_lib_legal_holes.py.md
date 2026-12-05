@@ -18,7 +18,7 @@ canonical-ref: .github/scripts/checks_license_gate.py (Check 504 の ADVISORY �
 ## How (usage)
 
 - `python3 .github/scripts/_lib_legal_holes.py` —— いまの草案の台帳の数と外れ
-- `python3 .github/scripts/_lib_legal_holes.py --self-test` —— 13 対照（Check 489 の表・Check 504b の自己検査にも入る）
+- `python3 .github/scripts/_lib_legal_holes.py --self-test` —— 14 対照（Check 489 の表・Check 504b の自己検査にも入る）
 
 ## Constraints
 
@@ -38,3 +38,5 @@ canonical-ref: .github/scripts/checks_license_gate.py (Check 504 の ADVISORY �
 **2026-12-05（L4 の覆い）**: 効果を法に預けた語（to the fullest extent the law permits / so far as the law / waives / irrevocab / statute / liab ほか）を持つ条（第 1 節の定義を除く）のうち、台帳の型に L4 を持つ行の「条」の欄が覆わない条を、504 の台帳の枝の OK の文に数えて並べる（外れにはしない —— 候補の一覧）。初回は 5.2（回避の禁止の法）と 7.4（第三者のための約束の要件）の 2 つ。
 
 **2026-12-05（議題 82 の条件）**: `entrance_sites` —— 入口の 3 冊（QUESTIONS-FOR-COUNSEL・REVIEWERS・READY-TO-SUBMIT）が書く台帳の数の文（英 *by its own count on <日付> (Check 504) it has N rows: M closed, K left as they are by a recorded decision or because the law decides, and O open* ／ 日「<日付> の台帳の数え〔Check 504〕: N 行 —— 閉じた M・残る K・開いている O」・one〜twenty の語も読む）を台帳の実測（残る = 政策で残す + 語で閉じない）と照らす。`sync_stated_counts.py --apply` が数字で書き直し、値が変わったときだけ日付をその日（UTC）にする。Check 504 (入口の台帳の数) が BLOCKING で、数の違い・N = M + K + O でない文・台帳を名指すのに数の文が無い冊を止める（日付は形だけ）。
+
+**2026-12-05（議題 92・オーナー「法的なツッコミどころを潰し尽くしてください」）**: `no_next_step` —— 開いている行のうち、「案」の欄が試作の番号（T<n>）も持ち場（「本文へ」「採掘へ」ほか）も持たない行を、504 の台帳の枝の文に「次の手の無い開いている行 N: [LH-…]」で名指す（黙って開いたまま残る行を見えるようにする）。初回は 65 行中の開いている 49 行のうち 12（LH-10・11・17・21・25・46・48・52・54・56・62・64）。
