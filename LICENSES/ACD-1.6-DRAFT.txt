@@ -407,7 +407,7 @@ Short identifier: ACD-1.6
 
        (c)  liability for asserting a claim, or exercising a right, in breach of
             Section 2.5, 5.1, 5.2, or 5.3, or for a transfer, exclusive licence,
-            or security interest granted in breach of Section 7.2.
+            or security interest, in each case granted in breach of Section 7.2.
 
 9. CONSTRUCTION
 

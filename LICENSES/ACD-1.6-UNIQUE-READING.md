@@ -50,7 +50,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.4（T195） | 別の読み: *"any of those things"* が許諾を指す | 一意 | 根拠: 2.4 の *"whether or not that person has yet received any of those things or acted"* —— *those things* は同じ文の *"the Work, anything derived from it, or a Result"* を受ける（許諾は *these licences*・採掘）
 - §2.4（T195） | 別の読み: 適用の後に生まれた人や会社にも、適用の時に許諾が生じた | 法の側 | 根拠: 居なかった者に許諾が生じたと言えるかは法域が決め（特許法 99 条の「発生後に取得した者」の物差し）、その者を守るのは 7.2 の約束（ドシエ・jurisdictions）
 - §7.4（T195） | 別の読み: 新しい 2.4 の *Everyone* が受益者になり、何も受け取っていない者も約束を援用できる | 一意 | 根拠: 7.4 の *"You, and anyone who receives the Work, anything derived from it, or a Result"* —— 受益者は列で名指し、2.4 を指さない（機械層）
-- §8.2(c)（T195） | 別の読み: 7.2 の約束の違反の責任は、主張・行使でないので制限の内 | 一意 | 根拠: 8.2(c) の *"or for a transfer, exclusive licence, or security interest granted in breach of Section 7.2"*（機械層の L3）
+- §8.2(c)（T195） | 別の読み: 7.2 の約束の違反の責任は、主張・行使でないので制限の内 | 一意 | 根拠: 8.2(c) の *"or for a transfer, exclusive licence, or security interest, in each case granted in breach of Section 7.2"*（*in each case* で 3 つ全部に掛ける —— 機械層）（機械層の L3）
 - §1.11（T196） | 別の読み: 場の通知がこの献呈を名指すだけで、提出が献呈されると言わない場への提出も Contribution | 一意 | 根拠: 1.11 の *"a notice that states that material submitted for inclusion is dedicated under this Dedication, including its patent licence"*
 - §10.2（T198） | 別の読み: 他人が置いた「All rights reserved」の表示も、何も他の条件に置かない | 一意 | 根拠: 10.2 の *"that the Dedicator placed"* —— 献呈者が置いた表示だけ（他人の表示は 6.1 の他人の権利の側・ドシエ）
 - §1.3（T199） | 別の読み: 従業員の OSS 寄与を許す一般の方針が、特許を含む献呈の授権になる | 法の側 | 根拠: 1.3 の *"with that person's authority"* は授権の在る時だけで、授権の中身（特許に及ぶか）は事実と法の問い。表見代理は本文が決めない（ドシエ・jurisdictions）
