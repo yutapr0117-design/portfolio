@@ -1,0 +1,27 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/23632
+Law: Copyright Act of the Republic of Korea (English translation, amended up to Act No. 20358 of 27 February 2024)
+Articles: Article 45, Article 46, Article 54 (3 sections below; 6 lines of verbatim passages, 6 note lines)
+Retrieved: 2026-12-05 13:21:00 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 335a544b93c3edd8c8970ba8fe0e76e5ed865c98f29b7c8be0735a7813e241cc (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.2, 2.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright Act Republic of Korea Article 45 (transfer of author economic rights) =====
+"Author’s economic rights may be transferred by assignment in whole or in part."
+（注）45 条 1 項。2 項（要約）: 全部の譲渡でも、二次的著作物の作成・利用の権利は、別段の定めが無ければ含まれないと推定する（プログラムは逆に含まれると推定）。
+===== Copyright Act Republic of Korea Article 46 (authorization to use works) =====
+"The holder of author’s economic rights may grant another person authorization to use the work."
+"The person who obtained such authorization pursuant to paragraph (1) shall be entitled to exploit the work in such a manner and within the limit of such conditions so authorized."
+"The right of exploitation as authorized under paragraph (1) may not be transferred by assignment to the third party without the consent of the holder of author’s economic rights."
+（注）逐語の片は 46 条 1 項〜3 項。書面の要件の語は 46 条に無い。
+===== Copyright Act Republic of Korea Article 54 (registration and effect of changes in rights) =====
+"The following may be registered, and shall not bind third parties without their registration:"
+"Transfer by assignment of author's economic rights (excluding that by inheritance or other successions in general), or limitation on the disposal of author's economic rights;"
+（注）逐語の片は 54 条の柱書と 1 号。2 号・3 号（要約）: 出版権・発行の権利と質権の設定・移転など。利用の許諾（46 条）は 54 条の列に無い。
+（注）14 条（人格権の専属）は、韓国著作権委員会の英訳の写し rounds/2026-11-19-kr-copyright-act-14-cn-copyright-law-10-moral-rights-snapshot.txt に在るので、ここには置かない。
+（注）取り出し: WIPO Lex の details/23632 の英語の本文の PDF。頁の注は "Current text in this language is unavailable. Earlier version provided for reference purposes (2024)."。PDF の冒頭の改正の列の最後は "Act No. 20358, Feb. 27, 2024"。WIPO Lex の版の行は "(amended up to Act No. 21336 of February 10, 2026)"、law.go.kr の頁の版の行は「저작권법 [시행 2026. 10. 29.] [법률 제21595호, 2026. 4. 28., 일부개정]」で、この英訳はそれより古い —— 2024-02-27 の後の改正がこの 3 つの条を変えたかは、この写しでは確かめていない（韓国語の現行の PDF は署名の期限で取れなかった）。PDF の bytes の sha256 は c82fb81cc28b3ee5f22f718eecc1e4ea002269a844f08d8a0ea174587c86cb4c（174,462 バイト）。repo の pdf_text.py で手元で取り出した（字化け 0・語の中の空白は無かった）。アポストロフィは PDF の字のとおり。
+（注）取得時刻: PDF は 2026-12-05 13:21:53 UTC に保存された（取得の道具が保存した file の名の数）。ヘッダの Retrieved の 13:21 UTC はその点。
