@@ -120,12 +120,12 @@ Short identifier: ACD-1.6
 
   1.11 "Contribution" means any material intentionally submitted, by or on
        behalf of a person, for inclusion in the Work, to a Dedicator,
-       repository, or forum, in each case one that offers the Work with a notice
-       that states that material submitted for inclusion is dedicated under this
-       Dedication, including its patent licence, to the public or to those
-       invited to contribute. Material is excluded if it is sent for discussion
-       only, is marked, when it is submitted, by its author or a person
-       submitting it, as not being a Contribution, or is submitted to a
+       repository, or forum, in each case one that offers the Work, to the
+       public or to those invited to contribute, with a notice that states that
+       material submitted for inclusion is dedicated under this Dedication,
+       including its patent licence. Material is excluded if it is sent for
+       discussion only, is marked, when it is submitted, by its author or a
+       person submitting it, as not being a Contribution, or is submitted to a
        repository or forum that puts such submissions under other terms instead.
 
   1.12 The singular includes the plural and the reverse; "person" includes an
@@ -372,17 +372,17 @@ Short identifier: ACD-1.6
        (d)  any trustee, receiver, or similar officer of the Dedicator or its
             property in a proceeding Section 7.3 describes.
 
-       The Dedicator will transfer, exclusively license, or grant a security
-       interest in a Covered Right or a Patent Claim only subject to this
-       Dedication.
-
   7.3  Under its terms, nothing this Dedication gives ends, narrows, or is
        suspended because of an insolvency, dissolution, or similar proceeding,
        or an act of an officer in one.
 
   7.4  You, and anyone who receives the Work, anything derived from it, or a
-       Result, may rely on the covenants in Sections 2.5, 5.1, 5.2, and 5.3 as
-       intended beneficiaries, so far as the law permits.
+       Result, may rely on the covenants in Sections 2.5, 5.1, 5.2, 5.3, and 7.5
+       as intended beneficiaries, so far as the law permits.
+
+  7.5  The Dedicator covenants to transfer, exclusively license, or grant a
+       security interest in a Covered Right, or a Patent Claim that Section 2.3
+       reaches, only subject to this Dedication.
 
 8. NO WARRANTY AND LIMITED LIABILITY
 
@@ -407,7 +407,7 @@ Short identifier: ACD-1.6
 
        (c)  liability for asserting a claim, or exercising a right, in breach of
             Section 2.5, 5.1, 5.2, or 5.3, or for a transfer, exclusive licence,
-            or security interest, in each case granted in breach of Section 7.2.
+            or security interest, in each case granted in breach of Section 7.5.
 
 9. CONSTRUCTION
 
@@ -440,7 +440,8 @@ Short identifier: ACD-1.6
            data protection are not granted (Section 6; see Section 2.5(d)).
            Machine learning and text and data mining are expressly permitted,
            and a patent licence is granted. The work is provided as is, without
-           warranty (Section 8).
+           warranty (Section 8). Material submitted for inclusion in this work
+           is dedicated under ACD-1.6, including its patent licence.
            Full text: <location of this file>
            SPDX-License-Identifier: ACD-1.6
            (LicenseRef-ACD-1.6 while not on the SPDX License List)
@@ -473,12 +474,12 @@ Short identifier: ACD-1.6
        the person submitting it, states otherwise in the Contribution or in a
        record published with it when it is submitted. A Dedicator who includes
        with the Work, or causes to be included with it, material as to which a
-       person stated otherwise, or that Section 1.11 excludes, will identify it
-       in a form that accompanies the Work, so that a person or an automated
-       system can determine what this Dedication does not cover. That
-       undertaking binds that Dedicator, is subject to Section 8.2, and imposes
-       nothing upon You. Nothing in Section 10.4 obliges anyone to submit or to
-       accept anything.
+       person stated otherwise, or that Section 1.11 excludes, or that was
+       submitted for inclusion but is not a Contribution, will identify it in a
+       form that accompanies the Work, so that a person or an automated system
+       can determine what this Dedication does not cover. That undertaking binds
+       that Dedicator, is subject to Section 8.2, and imposes nothing upon You.
+       Nothing in Section 10.4 obliges anyone to submit or to accept anything.
 
   10.5 Anyone may copy and distribute this text verbatim. A modified text may
        not be distributed under a name that contains "Autonomous Commons
