@@ -1,0 +1,21 @@
+Source: https://www.law.cornell.edu/ucc/9/9-321
+Law: Uniform Commercial Code Article 9
+Articles: §9-321 (1 sections below; 3 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-05 02:27:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 12b8d577a40ace44b04e5f6569474ff206d53957adcbf43595ef5c6c30f7fe45 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 7.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== UCC §9-321 (licensee in ordinary course of business) =====
+「"licensee in ordinary course of business" means a person that becomes a licensee of a general intangible in good faith,」
+"A licensee in ordinary course of business takes its rights under a nonexclusive license free of a security interest"
+"even if the security interest is perfected and the licensee knows of its existence."
+（注）URL: https://www.law.cornell.edu/ucc/9/9-321 （Cornell LII）。要約で返ったもの: (a) の定義は続けて、その許諾が他人の権利を害することを知らず、その種の general intangible の許諾を業とする者から通常の過程で受けた者、と限る。(a) の第 2 文は、許諾が通常の慣行に沿う場合を述べる。(b) は、licensor が作った担保権から、その担保権が対抗要件を備えて licensee がそれを知っていても、通常の過程の licensee は免れる、という規則である。頁に版や「いつまで」の表示は無い（Uniform Commercial Code の見出しだけ）。
+（注）35 U.S.C. §261（譲渡の書面と、譲渡・grant・conveyance の記録）は、この写しには置かない。同じ Cornell LII の頁の第 2 段・第 4 段の逐語は、既に rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt に在る。非排他の許諾がその "assignment, grant or conveyance" に当たるか（記録が要るか）は、どちらの写しの範囲でも決まらない（条文は語を定義しない・判例は写していない）。
+（注）取得時刻は 2026-12-05 02:23〜02:31 UTC の間（取得したエージェントを送った後で、date -u の 02:31:51 より前）。ヘッダの Retrieved の 02:27 UTC はその幅の中の 1 点で、測った時刻ではない。
