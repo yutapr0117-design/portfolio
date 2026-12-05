@@ -115,6 +115,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-05 | 日本の法律 | **観測（著作権法 95 条・二次使用料・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-95-secondary-use-fee-snapshot.txt` |
 | 2026-12-05 | 韓国の法律 | **観測（韓国著作権法 45 条・46 条・54 条・WIPO Lex の英訳 PDF〔2024 年の版〕を手元で取り出した）** | `2026-12-05-kr-copyright-act-art45-46-54-english-2024-snapshot.txt` |
 | 2026-12-05 | 豪州の法律 | **観測（豪州著作権法 10 条 1 項の排他的許諾の定義・WIPO Lex の PDF〔正本 C2022C00192〕を手元で取り出した）** | `2026-12-05-au-copyright-act-1968-s10-exclusive-licence-snapshot.txt` |
+| 2026-12-05 | ブラジルの法律 | **観測（ブラジル著作権法 4 条・49 条・50 条・WebFetch の逐語・アクセントは戻した読み）** | `2026-12-05-br-lei-9610-art4-49-50-transfer-licence-limits-snapshot.txt` |
 | 2026-12-05 | カナダ・ブラジル・中国の法律 | **観測（席 4 の人格権: カナダ 14.1 条・ブラジル 24 条・27 条・中国 10 条・22 条・WebFetch の逐語）** | `2026-12-05-seat4-moral-rights-canada-brazil-china-snapshot.txt` |
 | 2026-12-05 | EU の法律 | **観測（GDPR 7 条 3 項・17 条 1 項・21 条 1 項・EU 採択時の版・WebFetch の逐語）** | `2026-12-05-eu-gdpr-7-17-21-as-adopted-snapshot.txt` |
 | 2026-12-05 | インドの法律 | **観測（インド著作権法 18 条・19 条・21 条・30 条・30A 条・57 条・WIPO Lex の PDF を手元で取り出した）** | `2026-12-05-in-copyright-act-1957-s18-19-21-30-57-snapshot.txt` |
