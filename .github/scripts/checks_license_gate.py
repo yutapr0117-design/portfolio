@@ -152,6 +152,12 @@ def run(ctx):
     _bad504b += _lh504_self()
     _ok504l, _msg504l = _lh504(ctx.ROOT)
     check(_ok504l, f"Check 504 (束 L の台帳・ADVISORY): {_msg504l}", f"Check 504 (束 L の台帳・ADVISORY): {_msg504l}", blocking=False)
+    # 入口の 3 冊が書く台帳の数 (議題 82 の条件・2026-12-05): 数は台帳の実測と同じ・N = M + K + O・台帳を名指す冊は数の文を持つ (日付は形だけ)
+    from _lib_legal_holes import entrance_sites as _ent504
+    _es504, _ep504 = _ent504(ctx.ROOT)
+    _ed504 = [f"{s['what']}: {s['old']} → {s['new']}" for s in _es504 if s["old"] != s["new"] and not s["what"].endswith("日付")] + _ep504
+    check(not _ed504, f"Check 504 (入口の台帳の数): 入口の冊の台帳の数の文 {len(_es504) // 5} か所が台帳の実測と同じ",
+          f"Check 504 (入口の台帳の数): 入口の冊の台帳の数が実測と違う: {_ed504[:6]}。`python3 .github/scripts/sync_stated_counts.py --apply` で直す", blocking=True)
     check(
         not _bad504b and not _guidance504b,
         f"Check 504b: EFFECT-DIFF の high は門の条件に従い ({len(_tab504)} 例)、本文移動の診断は現行の門を回し直させない (12 例)・候補commitの本文照合 (8 対照)",
