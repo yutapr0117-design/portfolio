@@ -65,7 +65,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | *"I'm not the sole interpreter of the meaning even of my own words. No attorney is."*、*"The specific words we wrote in our licenses will stand on their own."* | Rosen 氏 2005-04（"A prototype License Wizard up and running"） | **有利な面。** Rosen 氏は起草者自身も唯一の解釈者ではなく、書かれた条文が独立して読まれると述べた。ACD の非規範的な想定問答だけで条文の意味を決められない点とは比較できる。起草者の説明が条文の意味を決めないという点で、ACD が想定問答を非規範とする作りと同じ向きである（有利）。前文が解釈の手がかりになりうるかは、この発言が扱った問題ではない |
 | *"If the rules are simple and the licenses few in number, I believe, we're much more likely to grow a large commons of free and open source software."* | Rosen 氏 2005-02（"Best base license to pick?"） | **不利な面（B10）。** 新しいライセンスを足すこと自体の費用 |
 | *"What specific business needs were you pursuing that could not be addressed by existing licenses?"*、*"Please, do *not* call your license MPL.  That name's already taken."* | Prabhakar 氏 2005-10-06（MindTree Public License の提出） | B10 と B6。名前の重複を問うた例。ACD の名前と識別子は既存と重ならない（`ACD-OSI-BOTTLENECKS.md` B6） |
-| *"If all you've ever done is talk about your license on license-discuss, it will never be approved."* | Nelson 氏 2004-11-03（"certification mark for "mirbsdksh"?"） | **段 6b を支える。** `license-discuss` での議論は提出ではない。計画は discuss に 30 日置いたあと `license-review` へ出す（`OSI-APPROVAL-PLAN.md` §4） |
+| *"If all you've ever done is talk about your license on license-discuss, it will never be approved."* | Nelson 氏 2004-11-03（"certification mark for "mirbsdksh"?"） | **段 6b を支える。** `license-discuss` での議論は提出ではない。30 日という期間は ACD 側の計画であり、この発言が指定した待機期間ではない。ACD の計画ではその後 `license-review` へ出す（`OSI-APPROVAL-PLAN.md` §4） |
 
 **読み。** 2004〜2005 年の決める側は、本文の長さを目的に応じて決め、論評を入れず、1 語の同一性を承認の単位とし、本文の外の説明は本文を縛らないと考えた。ACD の 1.4 の方向（理由の文を外す・本文を変えずに使う・§16.4）はこれと同じ向きにある。
 
