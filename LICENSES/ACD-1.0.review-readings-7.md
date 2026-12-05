@@ -309,7 +309,7 @@ cd が `submission-osd.md` の早見表の OSD 3 の行に「The second limb …
 
 | 発言 | 誰が | 向き |
 | :-- | :-- | :-- |
-| *"a patent grant cannot include carte blanche grants to any patent affecting the software regardless of modifications, and no existing license does."* | Josh Berkus 氏 2019-12-06（`license-review`・CAL。`ACD-1.0.reviewer-positions.md` に在る） | **広くしない側。** 改変が生む請求を外すことを「避けられない帰結」と述べた |
+| *"a patent grant cannot include carte blanche grants to any patent affecting the software regardless of modifications, and no existing license does."* | Josh Berkus 氏 2019-12-06（`license-review`・CAL。`ACD-1.0.reviewer-positions.md` に在る） | **広くしない側。** 改変内容を問わずソフトウェアに関係する特許を何でも許諾することに異議を述べた。元の許諾が改変版にも及ぶ場合まで排除する発言ではない |
 | *"New infringement is the only kind of patent claims that can be excluded in an open source license."* | Pamela Chestek 氏 2025-09-19（MGB。同） | 除いてよいのは新しい侵害だけ。除かなければならないとは言っていない |
 | *"This language withholds the patent license the moment a change is made to the software, whether it has anything to do with the patented function or not."* | Chestek 氏 2025-09-19（同じ通） | **狭くしない側。** 改変で許諾そのものが消える形を拒む |
 | *"this is would create space for a potential patent ambush. The grant is insufficient to permit derivative works in case of contributions made by patent holders of the contributed invention"* | Carlo Piana 氏 2025-09-22（同） | **狭くしない側** |
