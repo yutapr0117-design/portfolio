@@ -1,0 +1,35 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20290623_508AC0000000048?elm=MainProvision-Article_95_2&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_95_2&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20290623_508AC0000000048?elm=MainProvision-Article_95_3&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_95_3&law_full_text_format=json
+Law: 著作権法（昭和四十五年法律第四十八号）・e-Gov 法令 API 第 2 版の版ごとの本文
+Articles: 第九十五条の二, 第九十五条の三 (2 sections below; 10 lines of verbatim passages, 6 note lines)
+Retrieved: 2026-12-05 12:05:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: ec43528d0397ddd4fa4164ce7ae313fa6ed573e60edd9b31c6fd3df836cb665a (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 3.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 著作権法 第九十五条の二 (2029-06-23 施行予定の版と現行の版) =====
+「実演が録音されている商業用レコードを用いて、その実演を公に再生した者は、当該実演に係る実演家に二次使用料を支払わなければならない。」
+「前条第二項及び第四項の規定は第一項に規定する実演家について、同条第三項の規定は第一項の規定により保護を受ける期間について、同条第五項の規定は第一項の二次使用料を受ける権利の行使について、それぞれ準用する。」
+「第七十四条（第一項第四号及び第二項を除く。）及び前条第六項から第九項までの規定は、第一項の二次使用料及び前項において準用する同条第五項の団体について準用する。」
+「実演家は、その実演をその録音物又は録画物の譲渡により公衆に提供する権利を専有する。」
+（注）URL（2029 年の版）: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20290623_508AC0000000048?elm=MainProvision-Article_95_2&law_full_text_format=json 。URL（現行の版）: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_95_2&law_full_text_format=json 。逐語の片は順に、2029 年の版の第一項・第三項第一文・第四項第一文、現行の版の第一項。
+（注）取得したエージェントの比べ（要約）: 2029 年の版の第九十五条の二は 5 項で、JSON に見出しの要素が無い。現行の版は見出し「（譲渡権）」の 3 項で、中身は別の条（実演家の譲渡権）である。2029 年の版は、商業用レコードの公の再生について、実演家に新しい二次使用料を定め、その権利の行使を 95 条 5 項（指定の団体によってのみ行使）に、その額の協議・裁定などを 95 条 6 項〜9 項に結ぶ。
+===== 著作権法 第九十五条の三 (2029-06-23 施行予定の版と現行の版) =====
+「商業用レコードに録音されている実演のうち公衆送信されるものを受信装置を用いて公に伝達した者は、当該実演に係る実演家に二次使用料を支払わなければならない。」
+「第九十五条第二項及び第四項の規定は第一項に規定する実演家について、同条第三項の規定は第一項の規定により保護を受ける期間について、同条第五項の規定は第一項の二次使用料を受ける権利の行使について、それぞれ準用する。」
+「第七十四条（第一項第四号及び第二項を除く。）及び第九十五条第六項から第九項までの規定は、第一項の二次使用料及び前項において準用する同条第五項の団体について準用する。」
+「実演家は、その実演をそれが録音されている商業用レコードの貸与により公衆に提供する権利を専有する。」
+「第九十五条第五項から第十四項までの規定は、前項の報酬を受ける権利について準用する。」
+「第九十五条第七項から第十四項までの規定は、前項の場合について準用する。」
+（注）URL（2029 年の版）: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20290623_508AC0000000048?elm=MainProvision-Article_95_3&law_full_text_format=json 。URL（現行の版）: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_95_3&law_full_text_format=json 。逐語の片は順に、2029 年の版の第一項・第三項第一文・第四項第一文、現行の版の第一項・第四項第一文・第六項第一文。
+（注）取得したエージェントの比べ（要約）: 2029 年の版の第九十五条の三は 5 項で、JSON に見出しの要素が無い。現行の版は見出し「（貸与権等）」の 6 項で、中身は別の条（実演家の貸与権と、貸レコード業者からの報酬）である。2029 年の版は、受信した公衆送信の公の伝達について、実演家に新しい二次使用料を定める。現行の版にも、貸与の報酬について 95 条 5 項〜14 項を準用する文が在る（第四項）。
+（注）版の情報（返ったとおり）: 2029 年の版は current_revision_status "UnEnforced"・amendment_scheduled_enforcement_date 2029-06-23・令和八年法律第四十八号。現行の版は "CurrentEnforced"・amendment_enforcement_date 2026-06-24。2029 年の版の見出しが無いのが法文の形か、取得元の未掲載かは、JSON からは決まらない（取得したエージェントの報告）。
+（注）取得時刻は 2026-12-05 12:04〜12:06 UTC の間（取得したエージェントを送ったのは date -u の 12:04:27 の後で、date -u の 12:05:47 より前に返った）。ヘッダの Retrieved の 12:05 UTC はその幅の中の 1 点で、測った時刻ではない。
