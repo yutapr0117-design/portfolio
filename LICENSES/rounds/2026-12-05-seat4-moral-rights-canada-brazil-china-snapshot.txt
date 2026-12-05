@@ -1,0 +1,38 @@
+Source: https://laws-lois.justice.gc.ca/eng/acts/C-42/section-14.1.html
+        https://www.planalto.gov.br/ccivil_03/leis/l9610.htm
+        https://www.wipo.int/wipolex/en/legislation/details/21065
+Law: Copyright Act (R.S.C. 1985, c. C-42), Lei nº 9.610/1998, 中华人民共和国著作权法（2020 年改正）
+Articles: 14.1, 24, 27, 第十条, 第二十二条 (5 sections below; 11 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-05 13:00:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. Re-fetch and compare before relying on the exact wording. The Retrieved time is one point in
+        the whole window (12:52 to 13:06 UTC); each source's own window is in its note lines.
+Body-SHA256: 0bdffff2b905722d8e7f1adc11d3720a8a0bb8d132a81f87bfaa57a06ed10685 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.5, 2.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Canada Copyright Act section 14.1 (moral rights and waiver) =====
+"Moral rights may not be assigned but may be waived in whole or in part."
+"An assignment of copyright in a work does not by that act alone constitute a waiver of any moral rights."
+（注）URL: https://laws-lois.justice.gc.ca/eng/acts/C-42/section-14.1.html （カナダ司法省の法令の頁・HTTP 200）。逐語の片は順に 14.1(2) と 14.1(3)。頁の日付の行（逐語）: "Act current to 2026-11-12 and last amended on 2024-11-07."（リンクの記法は外した）。取得は 2026-12-05 12:52〜13:03 UTC の間。
+===== Lei 9.610/1998 art. 24 (direitos morais do autor) =====
+"São direitos morais do autor:"
+（注）URL: https://www.planalto.gov.br/ccivil_03/leis/l9610.htm （ブラジル大統領府の法令の頁・HTTP 200）。逐語の片は 24 条の柱書の冒頭。続く I〜VII の号は引かなかった。頁は 79,109 字で、取得の道具が返したのは先頭の 39,939 字だが、24 条〜27 条はその中に在った（道具の要約は「無い」と誤っていたので使っていない）。
+===== Lei 9.610/1998 art. 27 (inalienáveis e irrenunciáveis) =====
+"Os direitos morais do autor são inalienáveis e irrenunciáveis."
+（注）27 条の全文。取得したエージェントの報告: 頁の文字コードが崩れて届いたので、アクセント記号はエージェントが戻した（語そのものは頁のとおり）。24 条〜27 条の近くに「Vide」「Redação dada pela Lei」の改正の注は無い。取得は 2026-12-05 12:52〜13:03 UTC の間。
+===== 中华人民共和国著作权法 第十条 (著作权的内容) =====
+「（一）发表权，即决定作品是否公之于众的权利；」
+「（二）署名权，即表明作者身份，在作品上署名的权利；」
+「（三）修改权，即修改或者授权他人修改作品的权利；」
+「（四）保护作品完整权，即保护作品不受歪曲、篡改的权利；」
+「著作权人可以许可他人行使前款第五项至第十七项规定的权利，并依照约定或者本法有关 规定获得报酬。」
+「著作权人可以全部或者部分转让本条第一款第五项至第十七项规定的权利，并依照约定或者本法有关规定获得报酬。」
+（注）URL: https://www.wipo.int/wipolex/en/legislation/details/21065 （WIPO Lex・HTTP 200・本文は頁に HTML のまま載る・第一条から第六十七条まで切れずに読めた）。版の行: "(amended up to November 11, 2020)"・中国語の題の行「中华人民共和国著作权法 (2020年11月11日修正)」・施行は 1991-06-01（2020 年の改正の施行日は頁の行に無い）。第五の片の「有关 规定」の空白は頁の HTML のとおり（折り返しの名残と見える）。WIPO Lex は公式の本文の写しを集めた所で、全国人大の頁（npc.gov.cn は TLS の失敗・flk.npc.gov.cn は JS の殻）では照らしていない。取得は 2026-12-05 13:05:04〜13:05:44 UTC の間。
+===== 中华人民共和国著作权法 第二十二条 (人身权的保护期) =====
+「作者的署名权、修改权、保护作品完整权的保护期不受限制。」
+（注）同じ頁。英語の本文は頁に HTML で載らず PDF だけなので、英語の片は置いていない。
