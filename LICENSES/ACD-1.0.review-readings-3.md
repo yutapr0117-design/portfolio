@@ -113,7 +113,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
 | *"Part of this change gives license-discuss more authority. You're being deputized to serve as the License Approval Committee. License approval requests now go directly to you."* | Russell Nelson 氏 2003-04-23 | **経過（B13・B14）。** 審査の委員会は、このリストの購読者として始まった。ACD が 1.0 を出した `license-discuss` は、2003 年には承認申請を委員会として受けて勧告する場だった。これは当時の委任の記録であり、ACD-1.0 の討議投稿が正式申請として受理された証拠にはならない |
-| *"Just to be clear, the OSI Board of Directors has sole authority to approve or disapprove licenses. That is essential to retain our certification mark."*、*"The License Approval Committee recommends only."* | Lawrence Rosen 氏 2003-04-23 | **経過。** 勧告と承認を分けた。いまの委員会の勧告と理事会の議決の形の起点 |
+| *"Just to be clear, the OSI Board of Directors has sole authority to approve or disapprove licenses. That is essential to retain our certification mark."*、*"The License Approval Committee recommends only."* | Lawrence Rosen 氏 2003-04-23 | **経過。** Rosen 氏は認証マークを維持するため、可否を決める権限は理事会にあり、委員会は勧告に限ると説明した。この通で確認できるのは 2003 年時点の役割分担で、制度の創設時期まで特定したものではない |
 | *"Rough consensus. Like the IETF uses."* | Nelson 氏 2003-04-23（勧告をどう決めるかへの答え） | **見込み（B2）。** 勧告は賛否の数ではなく大まかな合意で決める、とした |
 | *"For example, the Zope Public License contains the name of the Zope Corporation within it. If you want to use it, you need to create a derivative license, which in most cases will earn a rubber stamp."* | Nelson 氏 2003-04-23 | **有利な面（B6・§16.3）。** Nelson 氏は、Zope Corporation の名を含む Zope Public License を他者が使う例で、派生版の承認は多くの場合に簡単だろうと見込んだ。ACD は本文に固有名詞を持たず、§16.3 で誰でも 1 語も変えずに当てられる |
 
