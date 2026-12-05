@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/scan_draft_ambiguity.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-05
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 ---
 
@@ -47,6 +47,8 @@ canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 免責自身の節・項を主語にした `does not limit` の文から、違反の責任について挙げた条番号を読む。§14.2 の連続した文と §8.2 の列挙の両方を扱う。
 約束の側も、その undertaking / covenant / promise が免責に `is subject to` と明示する場合だけ扱いが決まったと数える。
 単なる案内、別の節の例外、免責を約束の違反へ広げる文では候補が残る。既知の構文を拾う検査であり、法的効力や未知の言い回しを判定しない。
+2026-12-05 の (k) 拡張: 約束の集合に、本文が自分で約束と名指す条（7.4 の *the covenants in Sections …*）を足した。主語の型（*Dedicator covenants* / *will not* ほか）に当たらない約束 —— 議題 90 の T209 の 3.1（*and will make none*）—— は、8.2(c) の例外の列から落としても黙っていた（統合の依頼）。main の草案では名指す条がすべて主語の型でも拾えるので、いまは何も変わらない。対照: 7.4 の 5.3 を 4.1 に替える mutation を、新しい形は 468ab で捕まえ、前の形は黙る。
+
 `limiter_gaps` は Check 468ab も使う。`python3 -m doctest .github/scripts/scan_draft_ambiguity.py` で、参照だけを足した場合と例外の否定を消した場合が候補を消さないことを再現できる。
 2026-12-01（JST）の (r) 訂正: 否定と `or` / `nor` を含む条件句は、`Section 14.1` の点で切らず、文の区切りまで読む。
 160 字を超える条件句と全大文字の条も同じ対象にする。条件句の後の主文にしか否定がない場合や `whether or not` は数えない。
