@@ -89,6 +89,14 @@ LAW_WORDS = re.compile(r"\b(?:to the (?:fullest|maximum|greatest) extent (?:the 
                        r"applicable law|cannot be (?:waived|excluded)|statut\w+|mandatory|non-waivable|waiv\w+|irrevocab\w+|liab\w+)", re.I)
 
 
+NEXT_STEP = re.compile(r"\bT\d+|^(?:本文|採掘|ドシエ|統合|機械層)へ")
+
+
+def no_next_step(text: str) -> list[str]:
+    """開いている行のうち、「案」の欄が試作の番号 (T<n>) も持ち場 (「本文へ」ほか) も持たない行 —— 黙って開いたまま残る候補 (議題 92・2026-12-05)。"""
+    return [r["LH"] for r in rows(text) if "_bad" not in r and r["状態"].startswith("開いている") and not NEXT_STEP.search(r["案"])]
+
+
 def uncovered_law_clauses(clauses: dict[str, str], text: str) -> list[str]:
     """法に預けた語を持つ条 (第 1 節を除く) のうち、台帳の型に L4 を持つ行の「条」の欄が覆わない条。"""
     cov = {c for r in rows(text) if "_bad" not in r and "L4" in r["型"] for c in re.findall(r"(?<![\d.])(\d+\.\d+)", r["条"])}
@@ -208,7 +216,9 @@ def advisory(root: Path) -> tuple[bool, str]:
     cl = clauses(drafts[0].read_text(encoding="utf-8"))
     errs = problems(text, cl, trial, root)
     unc = uncovered_law_clauses(cl, text)
-    head = f"ACD-{v} の台帳: {summary(text)}・法に預けた条のうち L4 の行が覆わない条 {len(unc)}" + (f" {unc}" if unc else "")
+    nxt = no_next_step(text)
+    head = (f"ACD-{v} の台帳: {summary(text)}・法に預けた条のうち L4 の行が覆わない条 {len(unc)}" + (f" {unc}" if unc else "")
+            + f"・次の手の無い開いている行 {len(nxt)}" + (f" {nxt}" if nxt else ""))
     return (not errs, head + ("" if not errs else f" —— 照らしの外れ {len(errs)}: {errs[:6]}"))
 
 
@@ -246,6 +256,8 @@ def selftest_errors() -> list[str]:
                 errs.append(f"{name} の外れを拾わない")
     if uncovered_law_clauses({"2.7": "to the fullest extent the law permits", "9.3": "statutory waiver", "1.5": "waives"}, head + ok) != ["9.3"]:
         errs.append("L4 の覆いの照らし")
+    if no_next_step(head + ok) != ["LH-4"]:  # LH-1 は T187・LH-4 は「—」(開いている・起草の問い)
+        errs.append(f"次の手の無い開いている行: {no_next_step(head + ok)}")
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
     errs += entrance_selftest_errors()  # 入口の数の文 (議題 82・2026-12-05)
@@ -261,7 +273,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {13 - len(e)} passed / 13")
+        print(f"legal-holes self-test: {14 - len(e)} passed / 14")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)
