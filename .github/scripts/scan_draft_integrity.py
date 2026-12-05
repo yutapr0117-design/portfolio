@@ -83,7 +83,8 @@ SERIES = re.compile(r"(" + _ITEM + r"(?:,\s+" + _ITEM + r"){1,},?\s+(?:or|and)\s
 #   真部分集合になっている所 —— 同じ対象を列べるつもりの 2 つの条で 1 項が落ちた候補 (台帳 LH-5 の 2.4 ↔ 2.6 の型・2026-12-04)
 _LITEM = r"(?:(?:an?|the|any|each)\s+)?[A-Za-z][\w'-]*(?:\s+[a-z][\w'-]*){0,3}"
 _LIST = re.compile(r"(" + _LITEM + r"(?:,\s+" + _LITEM + r")*,?\s+(?:or|and)\s+" + _LITEM + r")")
-_LSTOP = {"now", "in future", "whether", "known", "unknown"}  # 時と範囲の副詞の並びは対象の並びでない
+_LSTOP = {"now", "in future", "whether", "known", "unknown",  # 時と範囲の副詞の並びは対象の並びでない
+          "directly", "indirectly", "solely", "jointly", "wholly", "partly", "in part", "in whole"}  # 様態の副詞の対 (議題 89 の採用の測りの誤検出)
 # (K) 中身を借りる参照 (「as Section N states」「that Section N reaches」「the persons Section N names」ほか): 名指した条が名指した文の前提どおりの
 #   ことを言っているかを人が読む (台帳 L3 の全数の材料)。名指した条の、借りる動詞の目的に当たる文を並べる
 BORROW = re.compile(r"\b(?:as|what|that|which|whom|anyone|the persons?)\s+(?:Sections?\s+)(\d+\.\d+)(?:\(([a-z])\))?\s+"
@@ -389,6 +390,9 @@ def selftest_errors() -> list[str]:
         errs.append("(B) 雛形の穴 [Name or Pseudonym] を未定義の語と数えた")
     if sorted(w for _k, w, _s in res["I"]) != ["in each case", "that"]:
         errs.append(f"(I) 並びの後ろの修飾: {res['I']}")
+    adv = scan(text.replace("may act.", "may act, directly or indirectly.").replace("may speak, except", "obtains it, directly or indirectly, and may speak, except"))
+    if any("directly" in a or "directly" in b for _k1, a, _k2, b in adv["J"]):
+        errs.append("(J) 様態の副詞の対 (directly or indirectly) を並びと読む")
     if not any({k1, k2} == {"3.3", "3.4"} for k1, _a, k2, _b in res["J"]):
         errs.append(f"(J) 並びの包含: {res['J']}")
     if not any(k == "2.2" and tg == "2.1" for k, _s, tg, _v, _h in res["K"]) and not any(tg == "2.1" for _k, _s, tg, _v, _h in res["K"]):
@@ -423,7 +427,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {18 - len(errs)} passed / 18")
+        print(f"draft integrity self-test: {19 - len(errs)} passed / 19")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
