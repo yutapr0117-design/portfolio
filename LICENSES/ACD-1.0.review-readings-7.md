@@ -625,7 +625,7 @@ ACD は確定した版の本文をバイトで動かさず（`FROZEN.md`・Check
 
 | 発言 | 誰が（その時の役） | 向き |
 | :-- | :-- | :-- |
-| *"But many, many licenses don't address moral rights, so I'm not sure why this one is more problematic"* | Pamela Chestek 氏 2020-05-14（委員長・`license-review`「veto against Unlicence」） | §12 に中立。人格権を扱わないことは、この承認の議論で欠陥として数えられなかった。ACD-1.4 は §12（MORAL RIGHTS）で人格権を扱うので、この文の当たる側（扱わない側）には居ない —— §12 を持つことが要件だったとも、余計だったとも、この文からは言えない |
+| *"But many, many licenses don't address moral rights, so I'm not sure why this one is more problematic"* | Pamela Chestek 氏 2020-05-14（委員長・`license-review`「veto against Unlicence」） | §12 に中立。Chestek 氏は、多くのライセンスも人格権に触れないのに、なぜ Unlicense で特に問題になるのかと問うた。これは欠陥と見ることへの反論であり、審査参加者全員の評価までは示さない。ACD-1.4 は §12（MORAL RIGHTS）で人格権を扱うので、この文の当たる側（扱わない側）には居ない —— §12 を持つことが要件だったとも、余計だったとも、この文からは言えない |
 | *"The Unlicense exists and is fairly widely used, so it's not appropriate to ask for amendment to it."* | Chestek 氏 2020-05-14（同じ通の次の文） | 不利（against #87・B2）。§1.214 の Berkus 氏 2020-05-16 *"already in wide use"* と同じ事情を、委員長が 2 日前に、文に手を入れさせない理由として述べていた |
 | *"I have yet to hear what it is about the above passage that precludes it from being a license, even though it is worded fairly similarly (and arguably more comprehensively) to the OSI-approved, and ubiquitously-used, BSD license"* | McCoy Smith 氏 2020-05-15（のちの委員長） | 有利（献呈の後の許諾の文を、決める側が「許諾として読める」と擁護した） |
 
