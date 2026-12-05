@@ -728,8 +728,10 @@ def main() -> int:
     from _lib_freeze_companions import freeze_companions
     mirror_texts = freeze_companions(v, prev, nxt, args.date, changes_pointer=changes_path.exists())
     from _lib_freeze_extra_lists import (extra_lists, changelist_note, write_extras, index_rows, appendix_volume_name, budget_with_volume,
+                                         merged_lists, merged_pointer_text, merged_pointer_mirror,
                                          appendix_volume_text, appendix_volume_mirror, changelist_appendix_pointer)
     extras = {p.name: p.read_text(encoding="utf-8") for p in extra_lists(L, v)}
+    merged = merged_lists(L, v)  # 議題 93: 案内の行が名指す冊 (草案ヘッダの一部)
     for rel in (*APPLY_FILES, "LICENSES/README.md", "LICENSES/REVIEWERS.md", "LICENSES/ACD-1.0.errata.md",
                 "LICENSES/AS-OF.md", "LICENSES/QUESTIONS-FOR-COUNSEL.md"):
         (ROOT / rel).read_text(encoding="utf-8")
@@ -760,6 +762,9 @@ def main() -> int:
                    f"LICENSES/{appendix_volume_name(v)}. The list for the next version is LICENSES/CHANGES-ACD-{nxt}.txt.") + "\n",
             encoding="utf-8")
     write_extras(L, v, extras, args.date, mirror_texts)  # 付録は別の冊へ (CHANGELIST の 1,000 行の内・_lib_freeze_extra_lists)
+    for mp in merged:  # 草案ヘッダへ差し戻した冊 (議題 93・FROM-<直前の版>) は付録の冊に入ったので pointer に (mirror も)
+        mp.write_text(merged_pointer_text(mp.name, v, args.date), encoding="utf-8")
+        mirror_texts[mp.name + ".md"] = merged_pointer_mirror(mp.name, v, args.date)
     (L / f"ACD-{nxt}-CHANGELIST.md").write_text(
         f"---\nfile: LICENSES/ACD-{nxt}-CHANGELIST.md\naudience: OSI license-discuss / license-review participants, licence "
         f"reviewers, a future drafter\nlast-updated: {args.date}\ncanonical-ref: LICENSES/ACD-{nxt}-DRAFT.txt (草案) / "

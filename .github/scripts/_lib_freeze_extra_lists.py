@@ -12,9 +12,43 @@ import textwrap
 from pathlib import Path
 
 
+def merged_lists(licenses: Path, v: str) -> list[Path]:
+    """CHANGES-ACD-<版>.txt の案内の行が名指し、with_changes が草案ヘッダの元の位置へ差し戻す冊 (議題 93: FROM-<直前の確定版>)。
+    確定の日には草案ヘッダの一部として付録の冊 (議題 91) に逐語で入るので、2 つ目以降の一覧の付録には数えず、凍結で pointer にする。"""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from _lib_draft_counts import merged_from_names
+    ch = licenses / f"CHANGES-ACD-{v}.txt"
+    return [licenses / n for n in (merged_from_names(ch.read_text(encoding="utf-8")) if ch.exists() else []) if (licenses / n).exists()]
+
+
 def extra_lists(licenses: Path, v: str) -> list[Path]:
+    merged = {p.name for p in merged_lists(licenses, v)}
     return [p for p in sorted(licenses.glob(f"CHANGES-ACD-{v}-FROM-*.txt"))
-            if re.fullmatch(rf"CHANGES-ACD-{re.escape(v)}-FROM-\d+\.\d+\.txt", p.name)]
+            if re.fullmatch(rf"CHANGES-ACD-{re.escape(v)}-FROM-\d+\.\d+\.txt", p.name) and p.name not in merged]
+
+
+def merged_pointer_mirror(name: str, v: str, date: str) -> str:
+    """差し戻した冊を pointer にした後の mirror (参照先は草案ヘッダの逐語の付録の冊・議題 91 / 93)。"""
+    f = appendix_volume_name(v)
+    return (f"---\nfile: LICENSES/{name}\naudience: ai, human (新卒), 監査人, 第三者全般\nlast-updated: {date}\n"
+            f"canonical-ref: LICENSES/{f}\n---\n\n# LICENSES/{name}\n\n"
+            f"## What\n\nACD-{v} の確定 ({date}) で、この一覧が草案ヘッダの一部として `{f}` の付録へ逐語で保存されたことを知らせる pointer。\n\n"
+            "## Why\n\n直前の確定版からの変更の一覧 (議題 93 で CHANGES から分けた冊) への参照を失わず、保存した一覧と次版の一覧を区別する。\n\n"
+            f"## How\n\n確定時の逐語の一覧は `{f}` の付録を読む。\n\n"
+            "## Constraints\n\nこの pointer に作業中の項を足さない。\n\n"
+            "## Change impact\n\n次版で同じ分け方をするかは本文が決める。\n\n"
+            "## Audience-specific notes\n\n- **監査人**: 付録の逐語を原本として読む。\n")
+
+
+def merged_pointer_text(name: str, v: str, date: str) -> str:
+    """差し戻す冊を確定の日に pointer にした本文 (その一覧は草案ヘッダの一部として付録の冊に在る)。"""
+    import textwrap
+    base = re.fullmatch(r"CHANGES-ACD-\d+\.\d+-FROM-(\d+\.\d+)\.txt", name).group(1)
+    body = (f"ACD-{v} was frozen on {date}. This list of the changes from ACD-{base} is kept word for word, as part of the draft header, "
+            f"in the appendix of LICENSES/{appendix_volume_name(v)}.")
+    return (f"ACD-{v} -- CHANGES FROM ACD-{base}. THIS LIST HAS BEEN FROZEN WITH ACD-{v}.\n\n"
+            + textwrap.fill(body, width=78, initial_indent="  ", subsequent_indent="  ", break_on_hyphens=False, break_long_words=False) + "\n")
 
 
 def _base(name: str) -> str:

@@ -15,6 +15,29 @@ from _lib_clause_map import read_clause_map
 RULE = "-" * 80
 
 
+FROM_MARKER = re.compile(r"(?m)^  \(The changes from ACD-(\d+\.\d+) are in LICENSES/(CHANGES-ACD-\d+\.\d+-FROM-\d+\.\d+\.txt)\.\)$")
+
+
+def merged_from_names(changes_text: str) -> list[str]:
+    """CHANGES-ACD-<版>.txt の案内の行が名指す、元の位置へ戻す一覧の冊 (議題 93: 第 1 部 = 直前の確定版からの変更の冊)。"""
+    return [m.group(2) for m in FROM_MARKER.finditer(changes_text)]
+
+
+def merge_from_lists(ch: Path) -> str:
+    """CHANGES-ACD-<版>.txt の文。案内の行「  (The changes from ACD-<x> are in LICENSES/<冊>.)」を、その冊の「  Changes in this draft」の
+    行から下 (題名の行と冊の説明の段落は除く) で置き換える (2026-12-05・議題 93): 第 1 部を別の冊へ移しても、冒頭を読む道具と Check (468n・468b・sync_stated_counts・468s)
+    はいままでと同じ文を読む。案内の行の無い冊 (FROM-1.0 ほか) は戻さない。冊が無ければ案内の行をそのまま残す (Check が名指す)。"""
+    text = ch.read_text(encoding="utf-8")
+    def body(m):
+        f = ch.with_name(m.group(2))
+        if not f.exists():
+            return m.group(0)
+        text_f = f.read_text(encoding="utf-8").rstrip("\n")
+        at = text_f.find("\n  Changes in this draft")  # 題名の行と冊の説明の段落は差し戻さない
+        return text_f[at + 1:] if at >= 0 else m.group(0)
+    return FROM_MARKER.sub(body, text)
+
+
 def with_changes(path: Path, text: str | None = None) -> str:
     """作業中の草案の文に、草案の外へ出した変更の一覧 (CHANGES-ACD-N.M.txt) を区切りの線の前へ戻した文を返す (2026-11-20)。
 
@@ -28,7 +51,7 @@ def with_changes(path: Path, text: str | None = None) -> str:
     if not ch.exists() or RULE not in text:
         return text
     head, body = text.split(RULE, 1)
-    lst = ch.read_text(encoding="utf-8").strip("\n")
+    lst = merge_from_lists(ch).strip("\n")
     # 一覧のもとの位置 (状態の箇条の後・「Still open in this draft」の前) へ戻す。Check 468f は一覧を「Still open」の手前で切る
     at = head.find("\n  Still open in this draft")
     if at < 0:
