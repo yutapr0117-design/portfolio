@@ -32,26 +32,26 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 ## 1.536 通知と権利管理情報（RMI）の除去 —— 承認済みの本文で除去を明文で許すものは 0。決める側は 0BSD の「黙示の除去の許し」への反対を退け、米国の 1202 条は知って行う除去だけと書いた。学習と RMI の除去を争う控訴は係属中（T223・台帳 LH-65・2026-12-05）
 
 **方法**: 本文役の T223（1.6 草案の 5.2 に、RMI の除去・改変の許しと、法の力の放棄の第 3 文を足す案）の頼み 3 つに当てた。
-- (1) SPDX の license-list-data の 16 本（0BSD・MIT-0・Unlicense・CC0-1.0・MIT・BSD-2-Clause・BSD-3-Clause・ISC・BlueOak-1.0.0・UPL-1.0・Apache-2.0・MPL-2.0・GPL-3.0-only・EPL-2.0・CAL-1.0・OSL-3.0）を、`gh api` で byte のまま取った（2026-12-05 10:05 UTC）。スクリプトで *remov*・*retain*・*intact*・*keep*・*management information* を当てた。
+- (1) SPDX の license-list-data の 16 本（0BSD・MIT-0・Unlicense・CC0-1.0・MIT・BSD-2-Clause・BSD-3-Clause・ISC・BlueOak-1.0.0・UPL-1.0・Apache-2.0・MPL-2.0・GPL-3.0-only・EPL-2.0・CAL-1.0・OSL-3.0）を、`gh api` で byte のまま取った（**訂正 2026-12-05**: このうち CC0-1.0 は OSI の承認済みではない —— 2012 年に審査から取り下げられた。承認済みは 15 本）（2026-12-05 10:05 UTC）。スクリプトで *remov*・*retain*・*intact*・*keep*・*management information* を当てた。
 - (2) 両 list の全期間で、決める側（`census_decision_statements.py` の DECIDERS と宛名）の引用でない行に、通知の除去・保持の語と *copyright management information*・*1202* を当てた（53 行）。
 - (3) 著作権法 120 条の 2 と 123 条の写しを置いた（`rounds/2026-12-05-jp-chosakukenho-120-2-123-rmi-crime-complaint-snapshot.txt`）。
 
 | 問い | 当たったもの | 結果 |
 | :-- | :-- | :-- |
-| (1) 承認済みの本文が、通知・RMI の除去を明文で許すか | 16 本の全文 | **0**。明文で禁じるのは MPL-2.0 §3.4 と EPL-2.0 §3.3。保持を条件にするのは BSD・Apache-2.0 §4(c)・OSL-3.0 §6・CAL-1.0 §4.3 など。保持の条件を持たないのは 0BSD・MIT-0・Unlicense・CC0-1.0 |
+| (1) 承認済みの本文が、通知・RMI の除去を明文で許すか | 承認済みの 15 本の全文（と、承認済みでない CC0-1.0） | **0**（CC0-1.0 にも無い）。明文で禁じるのは MPL-2.0 §3.4 と EPL-2.0 §3.3。保持を条件にするのは BSD・Apache-2.0 §4(c)・OSL-3.0 §6・CAL-1.0 §4.3 など。保持の条件を持たないのは 0BSD・MIT-0・Unlicense（承認済み）と CC0-1.0（承認済みでない） |
 | (2) 決める側が、除去の許しを問題にしたか | Fontana 氏の委員会の報告（2015-10-13・Free Public License = 0BSD） | 0BSD の本質を [*"expectation of a copyright notice and the implicit permission to"*](rounds/2015-10-13-license-review-fontana-committee-report-fpl-observed.txt#L79-L79) remove license notices と書いた。そのうえで政策の反対を退けた: [*"The license is clearly OSD-conformant. I do not find the policy"*](rounds/2015-10-13-license-review-fontana-committee-report-fpl-observed.txt#L82-L82) objections … persuasive（CC0 にも同じ反対は出なかった、と続く）。0BSD は承認された |
 | (2) 同（法が通知の保持を求めるか） | Chestek 氏 2022-09-19（在任の表で 2019-02〜2025-03 の委員長・LinShare の会話） | [*"The duty to keep the notice is a contractual duty."*](rounds/2022-09-license-discuss-linshare-chestek-notice-duty-contractual-1202-observed.txt#L33-L33)。米国には保持を求める法は無い。除去が違法になるのは [*"can sometimes be unlawful to remove it, but only if done knowing that"*](rounds/2022-09-license-discuss-linshare-chestek-notice-duty-contractual-1202-observed.txt#L35-L35) 除去が侵害を誘い・可能にし・助け・隠すときだけ（17 U.S.C. 1202 条）、と書いた |
 | (2) 同（学習と RMI） | Chestek 氏 2026-08-31（OpenMDW-1.1 の審査） | 学習が open source のライセンスに違反するかを、[*"removal of content management information (not copyright infringement)."*](rounds/2026-08-license-review-openmdw-chestek-cmi-removal-appeal-forcing-outcome-observed.txt#L108-L108) の理論で争う米国の控訴が係属中、と書いた。そのうえで、ライセンスが法の帰結を押し付けることに異を唱えた |
 | (3) 日本の刑事と告訴 | 120 条の 2 第五号・123 条 1 項 | 113 条 8 項の罪は営利の目的を要し、告訴が無ければ公訴を提起できない |
 
 **読み。**
-- (1) 除去を明文で許す承認済みの本文は、16 本に 0。T223 の第 3 文は新しい一歩である（B10 の新しさの不利）。ただし 0BSD は保持の条件を外し、委員会の報告はそれを「黙示の除去の許し」と呼んで、政策の反対を退けて承認した。明文にするのは、その黙示を言葉にする形である。OSD の上では、0BSD と同じ側に立つ（有利）。
+- (1) 除去を明文で許す承認済みの本文は、15 本に 0。T223 の第 3 文は新しい一歩である（B10 の新しさの不利）。ただし 0BSD は保持の条件を外し、委員会の報告はそれを「黙示の除去の許し」と呼んで、政策の反対を退けて承認した。明文にするのは、その黙示を言葉にする形である。OSD の上では、0BSD と同じ側に立つ（有利）。
 - (2) Chestek 氏の 2022 の文は、通知を保持する義務は契約から来るとし、米国の 1202 条は知って行う除去だけを違法にするとした。ACD は保持を条件にしないので、契約上の保持の義務は生まれない。1202 条 (b) は権利者の授権で外れる（`rounds/2026-11-19-us-17-usc-1202-1203-snapshot.txt`）。T223 の許しは、その授権を本文に書く形である（有利）。
 - (3) 2026-08 の文は、学習を RMI の除去の理論で争う道を、決める側が見ていることを示す。ACD の学習の許し（§6）を使う者に向く理論で、T223 の許しは、そこに献呈者の授権で答える（有利）。同じ文は、ライセンスが法の帰結を押し付けることへの異議でもある。ただしその異議は、他人（開発者）に請求が無いことを前提にするライセンスに向いていた。1.6 草案の §5.2 の技術的手段の文は *"waives any power under such a law to forbid it"* で、T223 の (a) は同じ形（献呈者自身の、その法の下の力の放棄）を RMI に足す。承認済みの GPL-3.0 §3 も同じ型で、[*"When you convey a covered work, you waive any legal power to forbid"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L218-L218) circumvention … と書く（技術的手段について・提出の本文の写し・有利）。だからこの異議が T223 に当たるのは、文が献呈者以外の者の請求の有無を述べると読まれる場合に限られる（不利の側は狭い。台帳 LH-24 の「法の概念を書き換えられない」の型に近づくのも、その場合である）。
 - (4) 日本は 113 条 8 項に授権の除外が無い。ただし刑事は営利の目的を要し、親告罪である。告訴できるのは権利者である。除去を許した献呈者が告訴するかは、本文の約束（2.5）の及ぶ所かに依り、この写しでは決まらない。民事の側と、献呈者でない者（共同の権利者・権利を受けた者）の告訴は残る。
 
-**逆側。** (1) 16 本は承認済みの一覧の全部ではない。0 は当てた本文の範囲の 0 である。(2) 0BSD の承認は「黙示」の許しについてで、明文の許しへの反応は記録に無い。(3) 2026-08 の Chestek 氏は、そのとき委員長ではない。係属中の控訴の結果は、この節は知らない。(4) 日本の告訴しない約束の効果（刑事の手続での扱い）は写していない。
+**逆側。** (1) 15 本は承認済みの一覧の全部ではない。0 は当てた本文の範囲の 0 である。(2) 0BSD の承認は「黙示」の許しについてで、明文の許しへの反応は記録に無い。(3) 2026-08 の Chestek 氏は、そのとき委員長ではない。係属中の控訴の結果は、この節は知らない。(4) 日本の告訴しない約束の効果（刑事の手続での扱い）は写していない。
 
 **この節が establish しないこと。** T223 が審査で受け入れられるか。RMI の理論が学習に当たるか。
 
-**反映**: 1c（T223 の前例の欄: 明文の許しは 16 本に 0・0BSD の黙示の許しの承認と委員会の報告・「許し + 自分の法の力の放棄」は GPL-3.0 §3 の型・本文役へ）/ 台帳 LH-65（日本の刑事は営利の目的と告訴を要する・米国の 1202 条は知って行う除去だけ・ドシエ役へ）/ B10（T223 の第 3 文は新しい一歩・ドシエ役へ）。
+**反映**: 1c（T223 の前例の欄: 明文の許しは承認済みの 15 本に 0・0BSD の黙示の許しの承認と委員会の報告・「許し + 自分の法の力の放棄」は GPL-3.0 §3 の型・本文役へ）/ 台帳 LH-65（日本の刑事は営利の目的と告訴を要する・米国の 1202 条は知って行う除去だけ・ドシエ役へ）/ B10（T223 の第 3 文は新しい一歩・ドシエ役へ）。
