@@ -471,14 +471,14 @@ Short identifier: ACD-1.6
        time Section 10.2 states, a notice that a Dedicator places applies this
        Dedication to the material it identifies, whether by its words, by its
        place in a comment within a file, by a file name that refers to other
-       material, or by markers that delimit part of a file. If it identifies
-       none, it applies this Dedication to the material it accompanies. It does
-       not apply this Dedication to material that a narrower notice placed by
-       the Dedicator puts under other terms. A notice that is only a Reservation
-       puts nothing under other terms, and a copyright notice, or a statement
-       that rights are reserved, that the Dedicator placed and that names no
-       other licence or terms puts nothing under other terms. The identifiers
-       named in Section 10.1 match without regard to case.
+       material, or by markers that delimit part of a file, and, if it
+       identifies none, to the material it accompanies. It does not apply this
+       Dedication to material that a narrower notice placed by the Dedicator
+       puts under other terms. A notice that is only a Reservation puts nothing
+       under other terms, and a copyright notice, or a statement that rights are
+       reserved, that the Dedicator placed and that names no other licence or
+       terms puts nothing under other terms. The identifiers named in Section
+       10.1 match without regard to case.
 
   10.3 Anyone may apply this Dedication to material in which they hold or may
        hold rights of their own, without permission from or notice to the
