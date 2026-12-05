@@ -1,0 +1,31 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_113&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_2&law_full_text_format=json
+Law: 著作権法（昭和四十五年法律第四十八号）・e-Gov 法令 API 第 2 版の現行の版
+Articles: 第百十三条, 第二条 (2 sections below; 10 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-05 09:39:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 903624ef74cf693dea3889dab9cceb3b2311506df695ca1512927c7589017ec0 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 著作権法 第百十三条 (第八項・権利管理情報に係るみなし侵害) =====
+「次に掲げる行為は、当該権利管理情報に係る著作者人格権、著作権、出版権、実演家人格権又は著作隣接権を侵害する行為とみなす。」
+「権利管理情報として虚偽の情報を故意に付加する行為」
+「権利管理情報を故意に除去し、又は改変する行為（記録又は送信の方式の変換に伴う技術的な制約による場合その他の著作物又は実演等の利用の目的及び態様に照らしやむを得ないと認められる場合を除く。）」
+「前二号の行為が行われた著作物若しくは実演等の複製物を、情を知つて、頒布し、若しくは頒布の目的をもつて輸入し、若しくは所持し、又は当該著作物若しくは実演等を情を知つて公衆送信し、若しくは送信可能化する行為」
+（注）URL: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_113&law_full_text_format=json 。逐語の片は順に、第八項の柱書と第一号・第二号・第三号（第八項の全部）。取得したエージェントの読み（要約）: 第八項に「許諾」「同意」「意思」の語は無く、除外は第二号の「やむを得ないと認められる場合」だけである。同じ条の第六項には「著作権者等の意思に基づいて行われる場合を除く。」が在る（第八項ではない）。
+===== 著作権法 第二条 (第一項第二十二号・権利管理情報の定義) =====
+「第十七条第一項に規定する著作者人格権若しくは著作権、出版権又は第八十九条第一項から第四項までの権利（以下この号において「著作権等」という。）に関する情報であつて、」
+「電磁的方法により著作物、実演、レコード又は放送若しくは有線放送に係る音若しくは影像とともに記録媒体に記録され、又は送信されるもの」
+「（著作物等の利用状況の把握、著作物等の利用の許諾に係る事務処理その他の著作権等の管理（電子計算機によるものに限る。）に用いられていないものを除く。）をいう。」
+「著作物等、著作権等を有する者その他政令で定める事項を特定する情報」
+「著作物等の利用を許諾する場合の利用方法及び条件に関する情報」
+「他の情報と照合することによりイ又はロに掲げる事項を特定することができることとなる情報」
+（注）URL: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_2&law_full_text_format=json 。逐語の片は順に、第一項第二十二号の柱書（3 片）とイ・ロ・ハ。
+（注）版の情報（両方の応答で同じ・返ったとおり）: law_revision_id 345AC0000000048_20260624_508AC0000000048・amendment_enforcement_date 2026-06-24・current_revision_status CurrentEnforced・amendment_law_num「令和八年法律第四十八号」。
+（注）取得時刻は 2026-12-05 09:39〜09:40 UTC の間（取得したエージェントを送ったのは commit 4f39b08d の時刻 09:39:07 UTC の後で、date -u の 09:39:53 より前）。ヘッダの Retrieved の 09:39 UTC はその幅の中の 1 点で、測った時刻ではない。
