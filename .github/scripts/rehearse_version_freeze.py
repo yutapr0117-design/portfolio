@@ -394,6 +394,8 @@ def rehearse(tree: Path) -> list[str]:
     sys.path.insert(0, str(tree / ".github" / "scripts"))
     from _lib_freeze_extra_lists import extra_lists, appendix_file
     extras = {p.name: p.read_text(encoding="utf-8") for p in extra_lists(tree / "LICENSES", ver)}
+    from _lib_freeze_extra_lists import merged_lists
+    merged = [p.name for p in merged_lists(tree / "LICENSES", ver)]  # 議題 93: 草案ヘッダへ差し戻す冊 (FROM-<直前の版>)
     tool = subprocess.run([sys.executable, ".github/scripts/prepare_version_freeze.py", "--date", freeze_day,
                            "--not-for-submission", "--rehearsal"],
                           cwd=tree, text=True, capture_output=True, env=rehearsal_env)
@@ -423,6 +425,9 @@ def rehearse(tree: Path) -> list[str]:
             return [f"確定した ACD-{ver} の {appendix_file(ver, name)}: {name} の付録が確定直前の全文と一致しない"]
         if "THIS LIST HAS BEEN FROZEN" not in (tree / "LICENSES" / name).read_text(encoding="utf-8").split("\n", 1)[0]:
             return [f"{name} が確定の後も作業中の一覧のまま"]
+    for name in merged:  # 差し戻した冊は付録の冊に草案ヘッダとして入り、確定で pointer になる
+        if "THIS LIST HAS BEEN FROZEN" not in (tree / "LICENSES" / name).read_text(encoding="utf-8").split("\n", 1)[0]:
+            return [f"{name} (草案ヘッダへ差し戻した一覧・議題 93) が確定の後も作業中の一覧のまま"]
     major, minor = ver.split(".")
     if not (tree / "LICENSES" / f"CHANGES-ACD-{major}.{int(minor) + 1}.txt").exists():
         return [f"次版の変更の一覧 CHANGES-ACD-{major}.{int(minor) + 1}.txt が作られていない"]

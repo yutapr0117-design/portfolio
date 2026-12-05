@@ -32,6 +32,11 @@ _m = re.match(r"ACD-(\d+)\.(\d+)-DRAFT\.txt$", CURRENT_DRAFT.name)
 CURRENT_DRAFT_VER = f"{_m.group(1)}.{_m.group(2)}" if _m else "0.0"
 # 草案の冒頭の変更一覧は 2026-11-20 に草案の外へ出した (CHANGES-ACD-N.M.txt・案 A)。一覧の文を find にする mutation はここを向く
 CURRENT_CHANGES = CURRENT_DRAFT.with_name("CHANGES-" + CURRENT_DRAFT.name.replace("-DRAFT.txt", ".txt"))
+# 第 1 部 (直前の確定版からの変更の箇条) の在りか (議題 93): CHANGES の案内の行が名指す冊が在ればそれ、無ければ CHANGES そのもの
+from _lib_draft_counts import merged_from_names as _mfn  # noqa: E402
+_mfrom = _mfn(CURRENT_CHANGES.read_text(encoding="utf-8")) if CURRENT_CHANGES.exists() else []
+CURRENT_CHANGES_LIST = (CURRENT_CHANGES.with_name(_mfrom[0]) if _mfrom and CURRENT_CHANGES.with_name(_mfrom[0]).exists()
+                        else CURRENT_CHANGES)
 PREVIOUS_VER = f"{_m.group(1)}.{int(_m.group(2)) - 1}" if _m and int(_m.group(2)) > 0 else "0.0"
 FROZEN_PREVIOUS = ROOT / "LICENSES" / f"ACD-{PREVIOUS_VER}.txt"
 # 一意に定める台帳 (Check 468ac / 468ad が読む file・measure_legal_uncertainty.section19 と同じ選び方)。版の台帳が増えた日に、
