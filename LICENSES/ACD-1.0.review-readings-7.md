@@ -495,7 +495,7 @@ ACD は確定した版の本文をバイトで動かさず（`FROZEN.md`・Check
 
 | 発言 | 誰が | 向き |
 | :-- | :-- | :-- |
-| *"So really the only legally operative language you have is a poor attempt at rewriting the MIT license."* | Pamela Chestek 氏 2026-03-29（`license-discuss`・AIAL v2。同じ通の「1 つの文書に 3 つの目的」の部分は against #105 に在る） | **不利。** 既存の許諾を書き直しただけの部分を、目的の外の文として扱った |
+| *"So really the only legally operative language you have is a poor attempt at rewriting the MIT license."* | Pamela Chestek 氏 2026-03-29（`license-discuss`・AIAL v2。同じ通の「1 つの文書に 3 つの目的」の部分は against #105 に在る） | **不利。** 法的に作用する唯一の部分が MIT の不出来な書き直しだ、という批判である。ACD の独自性を示すには、目的を説明する文と、既存の許諾に対して実際の法的効果を加える条項を区別する |
 | *"It's not the writing style that is the problem, it is the inexactness with which it is done that is the problem."*、Blue Oak を *"a plain language license written by … all highly skilled open source lawyers"* と呼ぶ | Chestek 氏 2026-06-09（Mutualist・§1.491） | 平易な語の書き直しそのものは問わない。問うのは正確さと、書く人の技量 |
 | *"No existing license boasted all of those features, particularly including plain language drafting and a strong patent grant, so we wrote this one."* | Luis Villa 氏 2023-11（Blue Oak の `license-review` の提出の通。Blue Oak は 2024 年に承認） | **提出者は平易な起草と強い特許許諾の組合せを gap として説明した**。どの単一の先行本文に何を足したか、またそれが承認の決め手だったかは、この引用では示していない |
 
