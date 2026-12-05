@@ -122,6 +122,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-05 | 米国の法律 | **観測（UCC 9-321・WebFetch の逐語）** | `2026-12-05-us-ucc-9-321-licensee-ordinary-course-snapshot.txt` |
 | 2026-12-05 | SPDX が保持する承認済みの 7 本 | **観測（CAL-1.0 §2.3・§5.2・§7.4 の受益者の明示と、EPL-2.0 §7 の受益者の否定・7 本に「譲渡を許諾に服させる」約束の語が無いことの数え・GitHub の API で byte のまま・議題 88 の前例）** | `2026-12-05-approved-licences-transfer-covenant-beneficiary-spdx-snapshot.txt` |
 | 2026-12-05 | 米国と日本の法律 | **観測（17 USC 1201(b)・著作権法 30 条 1 項 2 号・WebFetch の逐語）** | `2026-12-05-us-1201b-jp-chosakukenho-30-copy-control-circumvention-snapshot.txt` |
+| 2026-12-05 | SPDX が保持する Apache-2.0 と GPL-3.0 | **観測（Apache-2.0 §4 の末段: 自分の改変に別の条件を付けてよい / GPL-3.0 §5(c): 全体を GPL で許諾する条件・GitHub の API で byte のまま・commit で固定・T221 の前例と対照）** | `2026-12-05-apache-2-0-s4-own-terms-gpl-3-0-s5c-spdx-snapshot.txt` |
 | 2026-12-04 | 英国の判例 | **観測（Tillman v Egon Zehnder [2019] UKSC 32・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-uk-tillman-v-egon-zehnder-2019-uksc-32-severance-snapshot.txt` |
 | 2026-12-04 | 米国の判例 | **観測（Quanta・Bowman・Specht・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-us-quanta-bowman-specht-snapshot.txt` |
 | 2026-12-04 | 日本の法律 | **観測（著作権法 2 条 1 項 20 号・21 号・113 条 6 項・120 条の 2・WebFetch の逐語）** | `2026-12-04-jp-chosakukenho-2-1-20-21-113-6-120-2-tpm-snapshot.txt` |

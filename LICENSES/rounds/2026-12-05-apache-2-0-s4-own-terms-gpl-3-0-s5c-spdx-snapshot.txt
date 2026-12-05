@@ -1,0 +1,30 @@
+Source: The texts of the Apache License 2.0 and the GNU General Public License version 3 as held by SPDX in the
+        license-list-data repository, files text/Apache-2.0.txt and text/GPL-3.0-only.txt, each at the last commit
+        that touched it: Apache-2.0 at b8d6af45ad2fcfed61bb85a8ad068aa4a77eadf9 (2021-02-28T03:26:39Z);
+        GPL-3.0-only at 60fbd82486310a2d0d70dd4d2cca1165c14d59b5 (2023-06-09T02:47:57Z).
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: 2026-12-05 02:36 UTC by bc76ee, with `gh api` (raw content), in the same fetch as
+        rounds/2026-12-05-approved-licences-transfer-covenant-beneficiary-spdx-snapshot.txt (agenda 88); the last
+        commit of each file was looked up again after 12:24 UTC and is the one named above.
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with each file's
+        line numbers. SPDX's texts are copies of the licences; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. Trial T221 of the 1.6 draft (agenda 89, item E) adds to Section 10.2 that leaving in
+place a notice that came with material received is, by itself, passing it on, even where one adds material
+of one's own beside it, so that a company that keeps the root licence file of a fork does not dedicate its own
+additions. The Apache License 2.0, an OSI-approved licence, keeps its own notices on the original work and
+states in Section 4 that a redistributor may put its own modifications under additional or different terms.
+GPL-3.0 Section 5(c) is the contrast: it is a condition that the entire modified work be licensed under
+the GPL, which ACD does not impose (it imposes no conditions).
+
+----- begin verbatim: Apache-2.0, line 33 (opening of Section 4) and line 43 (last paragraph of Section 4) -----
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+[lines 34-42 not copied]
+     You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+----- end verbatim -----
+
+----- begin verbatim: GPL-3.0-only, line 80 (heading of Section 5) and line 87 (Section 5(c)) -----
+5. Conveying Modified Source Versions.
+[lines 81-86 not copied]
+     c) You must license the entire work, as a whole, under this License to anyone who comes into possession of a copy. This License will therefore apply, along with any applicable section 7 additional terms, to the whole of the work, and all its parts, regardless of how they are packaged. This License gives no permission to license the work in any other way, but it does not invalidate such permission if you have separately received it.
+----- end verbatim -----
