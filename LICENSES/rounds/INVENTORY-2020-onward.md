@@ -114,6 +114,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-04 | 英国の制定法 | **観測（CDPA 1988 s.101・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt` |
 | 2026-12-05 | 日本の法律 | **観測（著作権法 95 条・二次使用料・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-95-secondary-use-fee-snapshot.txt` |
 | 2026-12-05 | カナダ・ブラジル・中国の法律 | **観測（席 4 の人格権: カナダ 14.1 条・ブラジル 24 条・27 条・中国 10 条・22 条・WebFetch の逐語）** | `2026-12-05-seat4-moral-rights-canada-brazil-china-snapshot.txt` |
+| 2026-12-05 | EU の法律 | **観測（GDPR 7 条 3 項・17 条 1 項・21 条 1 項・EU 採択時の版・WebFetch の逐語）** | `2026-12-05-eu-gdpr-7-17-21-as-adopted-snapshot.txt` |
+| 2026-12-05 | カナダの法律 | **観測（カナダ著作権法 13 条 4 項・7 項・WebFetch の逐語）** | `2026-12-05-ca-copyright-act-s13-assignment-licence-writing-snapshot.txt` |
 | 2026-12-05 | 日本の法律 | **観測（著作権法 95 条の二・三の 2029 年の版と現行の版・新しい二次使用料・e-Gov の API 第 2 版・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-95-2-95-3-2029-new-secondary-use-fees-snapshot.txt` |
 | 2026-12-05 | 日本の法律 | **観測（著作権法 113 条 8 項・2 条 1 項 22 号・e-Gov の API 第 2 版・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-113-8-2-1-22-rights-management-information-snapshot.txt` |
 | 2026-12-05 | 日本の法律 | **観測（著作権法 120 条の 2・123 条・e-Gov の API 第 2 版・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-120-2-123-rmi-crime-complaint-snapshot.txt` |
