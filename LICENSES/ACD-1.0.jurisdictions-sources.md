@@ -403,3 +403,18 @@ Work（データセット、文書）である。ドイツの UrhG 42 条（`rou
 
 **Lost?** [`QUESTION-INDEX.md`](QUESTION-INDEX.md) indexes every worked entry in this directory by
 the question it answers. [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) is the jurisdiction-by-jurisdiction reading this file was split from.
+
+### 9l. 権利管理情報（RMI）の除去への権利者の授権 —— シンガポール・英国・EU指令・ドイツの条文を照合した（2026-12-05）
+
+草案 §5.2 は technological measure のみを対象とし、RMI の除去・改変を明示的に授権する文言は草案に無い（1.6 草案の現物を 2026-12-05 に確認）。その前提として、RMI の除去・改変の禁止に「権利者の権限なく」という要件が条文の内側にあるかを 4 法域で照合した。いずれも本照合で一次資料の本文を直接読み、逐語で確かめた範囲だけを書く。
+
+**シンガポール（Copyright Act 2021・Part 7 Division 3）**: 411 条は、RMI の除去・改変が本条の侵害になるのは (a) knowingly、(b) *without the rights owner's authority*、(c) 除去・改変が rights infringement を *induce, enable, facilitate or conceal* することを知り又は合理的に知るべき場合の 3 要件が揃うときに限るとし、412 条・413 条も同じ *without the rights owner's authority* を繰り返す。定義 409 条 (a)(iii) は RMI に *information about the terms and conditions of use of the copy* を含み、408 条の *rights owner* は著作権者と独占ライセンシーを含む。適用は 410 条により電子形式の RMI に限られる。読んだ本文は Wikisource 収録の官報本文の転載（https://en.wikisource.org/wiki/Copyright_Act_2021/Part_7 ）であり、SSO（Singapore Statutes Online）の現行統合本文そのものとの条ごとの照合はしていない。
+
+**英国（CDPA 1988 s.296ZG・legislation.gov.uk の Latest available (Revised) 版。本文に未適用の既知の変更は無いと頁が示す）**: (1) は *knowingly and without authority* に電子 RMI を除去・改変し、侵害を *inducing, enabling, facilitating or concealing* すると知り又は信じる理由がある場合に適用され、(2) の頒布類型も *without authority* を繰り返す。定義 (7)(b) は RMI に *information about the terms and conditions of use of the work* を含む。
+
+**EU（情報社会指令 2001/29/EC Art.7・EUR-Lex 公式本文）**: 7 条 1 項は、加盟国が法的保護を与える対象を *any person knowingly performing without authority* による (a) 電子 RMI の除去・改変と (b) RMI が無権限で除去・改変された著作物等の頒布等とし、侵害を誘発等することを知り又は知る合理的な理由があることを要件とする。7 条 2 項の定義も *information about the terms and conditions of use* を含む。これは指令水準の確認であり、加盟国の実施条文は国ごとに文言が異なり得る（次項のドイツがその例）。
+
+**ドイツ（UrhG §95c・連邦司法省 gesetze-im-internet の公式本文）**: (1) は権利者由来の権利管理情報の除去・改変を禁じるが、要件は *wissentlich unbefugt*（故意に無権限で）＋侵害を *veranlasst, ermöglicht, erleichtert oder verschleiert* することの認識であり、「権利者の同意なく（ohne Zustimmung des Rechtsinhabers）」という語は §95c には無い。(2) の定義も *Informationen über die Modalitäten und Bedingungen für die Nutzung* を含む。*unbefugt* が権限の不存在を指すと読むのが通常の文理だが、その解釈を裏付ける判例・コンメンタールは本照合では直接確認していないため、ドイツについて「授権で外れる」とは断定せず、文言水準に留める。
+
+**ACD への当てはめの限り**: 上の 3 法域（SG・UK・EU 指令）では、Dedicator が当該権利の rights owner／rightholder である範囲で、RMI 除去の明示の授権は構成要件を外す方向に条文の内側で働く。ドイツは留保付きで同方向に読めるが同意の語は条文に無い。いずれの法域でも、定義が「利用の条件に関する情報」を含むため、ACD のライセンス条件・通知自体が RMI になり得る構造は共通する（ただし電子形式等の適用要件があり、テキストの同梱が直ちに該当するとは断定しない）。授権の効きは Dedicator 自身の権利の範囲に限られ、共著者・実演家等の他者の RMI には及ばない。日本との非対称（113 条 8 項に権限による除外も scienter も文言上無い）は 1 冊目 §2e に書いた。RMI 除去の明示授権を草案に加えるか自体は、本照合では決めていない（§2.6 の人格権との整合確認が先に要る）。
+
