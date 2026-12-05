@@ -1,0 +1,27 @@
+Source: https://www.legislation.gov.uk/eur/2016/679/article/7/adopted
+        https://www.legislation.gov.uk/eur/2016/679/article/17/adopted
+        https://www.legislation.gov.uk/eur/2016/679/article/21/adopted
+Law: Regulation (EU) 2016/679 (General Data Protection Regulation), as adopted by the EU
+Articles: Article 7, Article 17, Article 21 (3 sections below; 3 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-05 13:09:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: a93bdfef4b5a2d635765e3d758a4c7f37be0d2fd4c01411830aade892aeffdeb (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.5, 6.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Regulation (EU) 2016/679 Article 7 (conditions for consent, as adopted) =====
+"The data subject shall have the right to withdraw his or her consent at any time."
+（注）URL: https://www.legislation.gov.uk/eur/2016/679/article/7/adopted （legislation.gov.uk の "Original (As adopted by EU)" の版・HTTP 200）。頁の Status の文（逐語）: "This is the original version as it was originally adopted in the EU."。逐語の片は 7(3) の第 1 文。
+===== Regulation (EU) 2016/679 Article 17 (right to erasure, as adopted) =====
+"The data subject shall have the right to obtain from the controller the erasure of personal data"
+（注）URL: https://www.legislation.gov.uk/eur/2016/679/article/17/adopted （同じ版・HTTP 200）。逐語の片は 17(1) の冒頭。続き（要約）: 遅滞なく、次のいずれかの理由が当たるときは、管理者は消す義務を負う。
+===== Regulation (EU) 2016/679 Article 21 (right to object, as adopted) =====
+"The data subject shall have the right to object, on grounds relating to his or her particular situation, at any time"
+（注）URL: https://www.legislation.gov.uk/eur/2016/679/article/21/adopted （同じ版・HTTP 200）。逐語の片は 21(1) の第 1 文の前半。続き（要約）: 6 条 1 項 (e)(f) に基づく処理（それに基づくプロファイリングを含む）に対して。
+（注）この版は英国の頁が載せる EU の採択時の本文で、EU の官報（EUR-Lex）の頁そのものではない（EUR-Lex は 202 の空・前の記録のとおり）。英国で保持された版の写しは rounds/2026-12-04-uk-retained-gdpr-7-17-21-rome-i-4-snapshot.txt。
+（注）取得時刻は 2026-12-05 13:08〜13:10 UTC の間（カナダの写しと同じ取得）。ヘッダの Retrieved の 13:09 UTC はその幅の中の 1 点で、測った時刻ではない。
