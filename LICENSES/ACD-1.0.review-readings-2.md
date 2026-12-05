@@ -446,7 +446,7 @@ census の候補の外の未読の会話の 1 本（"License-review Digest, Vol 
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"I have to agree with Eric here - it seems likely you will have to choose between OSI approval and the protections you seek for your interests through these terms. Please can you succinctly explain why having your license be approved by OSI is important to you?"* | Simon Phipps 氏 2020-12-11 | **期待（提出の動機）。** 審査者は提出者に、承認がなぜ大事かを直接尋ねることがある。`against.md` #161 は、提出の理由が審査の入力になりうるとした（Fontana 氏 2019 など）。ACD の提出でも同じ問いが来うるので、答えを先に持っておく |
+| *"I have to agree with Eric here - it seems likely you will have to choose between OSI approval and the protections you seek for your interests through these terms. Please can you succinctly explain why having your license be approved by OSI is important to you?"* | Simon Phipps 氏 2020-12-11 | **期待（提出の動機）。** Phipps 氏は、提出者自身の利益を守る条項と OSI 承認の両立が難しそうだと述べた上で、なぜ承認が重要なのかを短く説明するよう求めた。ACD への比較では、誰のどの利益を条項で守ろうとするのかも論点になる。`against.md` #161 は、提出の理由が審査の入力になりうるとした（Fontana 氏 2019 など）。ACD の提出でも同じ問いが来うるので、答えを先に持っておく |
 
 **読み。** Phipps 氏は、ViraTrace の提出者が条項で守ろうとする利益と承認の両立を疑い、なぜ承認が重要なのかを本人に尋ねた。ACD でオーナー自身の動機を確認する理由は B14 にある。この通は他の提出の回答者を指定していない。
 
