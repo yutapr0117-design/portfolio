@@ -399,6 +399,12 @@ Work（データセット、文書）である。ドイツの UrhG 42 条（`rou
 
 **ACD への当てはめの限り**: 527条の経路は、1987年4月10日より前に1911年法3条の proviso のための書面通知を完了していた者だけが入り得る閉じた経路であり、新規の Dedicator や利用者がこの条によって ACD の surrender や licence を覆すことは構造上できない。525条も同じく1987年4月10日より前の作成・処分に限られる。したがって Part 12 Division 3 のこの2条は、現代の著作物への献呈に対する法定の復帰や強制的な複製の根拠にはならない。**限界**: 読んだのは制定時（2021年）の官報本文であり、SSO（Singapore Statutes Online）の現行統合本文そのものの条ごとの直接照合はしていない —— 「SSO の現行本文で逐語の一致を確認した」とは書かない。WIPO Lex の現行版レコード（SG195・2025-03-09改正反映）が挙げる改正法は3法のみであり、この2条の実質変更を示す材料は得られていないが、それは変更が無いことの証明ではない。
 
+### 9k. 米国 §205(e) と *Great Bowery*（2026）—— §205(e)(1) への言及は仮定例と脚注に留まり、優先順位の判断は無いことを判決本文で照合した（2026-12-05）
+
+17 U.S.C. §205(e) について、条文と判決本文を 2026-12-05 に直接読んで照合した。条文（uscode.house.gov の公式本文 https://uscode.house.gov/us/usc/119-120/t17/s205/ ・(e) の全文を逐語で確認）は、非独占ライセンスが競合する著作権所有権の移転に優先するのは、そのライセンスが *“evidenced by a written instrument signed by the owner of the rights licensed or such owner’s duly authorized agent”* であり、かつ (1) 移転の実行前に取得されたか、(2) 移転の記録前に善意・無通知で取得された場合であるとする。判決 *Great Bowery Inc. v. Consequence Sound LLC*, No. 24-12482 (11th Cir. May 5, 2026) のスリップ意見書（全 25 頁・govinfo 収録 https://www.govinfo.gov/content/pkg/USCOURTS-ca11-24-12482/pdf/USCOURTS-ca11-24-12482-0.pdf ・11–12 頁・20–22 頁を逐語で確認）で §205(e) への言及は 2 か所のみである。(i) 21 頁脚注 4 は、非独占ライセンスを与えた後も権利者が §106 の権利の所有者であり続け、後に他者へ独占ライセンスを与え得るという本文の命題に付され、このシナリオは §205(e)(1) で具体的に想定されていると付言するのみである。(ii) 22 頁の本文は *“To illustrate, suppose …”* で始まる仮定例の中で、先行する非独占ライセンスの範囲内に留まる限り後の独占ライセンシーはその被許諾者を訴えられない「かもしれない（might）」とし、*“See generally § 205(e)(1)”* と一般的に引くのみである。裁判所は Great Bowery が独占ライセンスを受けたか自体を本意見書では判断しないと明言しており、優先順位を §205(e) で決していない。§205(e) の署名書面要件に関する判断は意見書に無く、条文本文の引用も無い。また 12 頁は、非独占ライセンスは所有権の移転ではなく、その本質は不行使の約束であるとする（*“In essence, a nonexclusive license is a covenant not to sue [for infringement]”* —— Patry §5:127 の引用経由の言明である）。
+
+**ACD への当てはめの限り**: (1) この判決を §205(e) の控訴院レベルの「適用」として引いてはならない。書けるのは「第 11 巡回区は仮定例と脚注で §205(e)(1) に言及したに留まり、優先順位を同条で判断していない」までである。(2) 12 頁の位置付けは、ACD-1.6 草案 §2.5 の covenant の設計（本照合で草案本文そのものを読み、§2.5 が *“The Dedicator covenants not to assert or exercise against You”* と定めることを確認した）と同方向の控訴院の言明として、Patry の引用経由である留保付きで使える。(3) 公衆への献呈文面（同 §2.4 は *“Everyone holds these licences directly from the Dedicator”* とする）が §205(e) の署名のある書面の要件を満たすかは、Great Bowery でも未判断であり、未確定のままである。公の許諾への §205(e) 適用を正面から論じた学術文献は、調査の探索範囲（一般ウェブ検索）では特定できなかった（論考データベースの直接検索は未了であり、「文献が無い」とは書かない）。節番号は、§9j（シンガポール）に続けて §9k とした。
+
 ---
 
 **Lost?** [`QUESTION-INDEX.md`](QUESTION-INDEX.md) indexes every worked entry in this directory by
