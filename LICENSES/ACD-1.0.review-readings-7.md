@@ -338,7 +338,7 @@ cd が `submission-osd.md` の早見表の OSD 3 の行に「The second limb …
 | 発言 | 誰が | 向き |
 | :-- | :-- | :-- |
 | *"you are imposing a obligation that runs with the output, which has never been acceptable in an open source license."* | Pamela Chestek 氏 2025-05-17（`license-review`・ModelGo の改訂の審査） | **支える側。** 続けて、新しい領域なので出来ないとは言えないが理由を要するとも述べた |
-| *"I think that imposing anything on the output of the model is against the OSD as it is a restriction on the use of the licensed subject matter."* | Carlo Piana 氏 2025-05-14（同） | **支える側** |
+| *"I think that imposing anything on the output of the model is against the OSD as it is a restriction on the use of the licensed subject matter."* | Carlo Piana 氏 2025-05-14（同） | **支える側。** Piana 氏が OSD に反すると考えた理由は、出力への義務が許諾対象であるモデル自体の使い方を制限する点にある。出力に言及するだけの定義や許可にも同じ評価が及ぶとはいえない |
 | *"I do not believe that putting conditions on output of a model is workable and, where the output is not a derivative work under copyright law, it violates OSD9, "License Must Not Restrict Other Software.""* | Chestek 氏 2025-12-05（ModelGo の 2 度目の再提出。`ACD-1.0.review-corpus.md` に在る） | **支える側。** 出力への条件を実行しにくいという一般的な懸念と、出力が著作権上の派生物でない場合に OSD 9 に反するという見解を分けて述べた。後者をすべての出力に広げない |
 | *"This is the purview of legislation, an area that we have been careful to avoid overlapping with."* | Chestek 氏 2025-03-02（出力が AI 生成であるとの notice の義務） | **支える側。** AI 生成である旨の表示をライセンスで義務づける案に対し、立法が扱う領域との重なりを問題にした。公衆が利益を受けるという理由だけで条件を退けた発言ではない |
 | *"So can you elaborate how this restriction on output discriminates against a field of endeavor or a person or group?"* | Chestek 氏 2025-12-03（`license-discuss`・Total Reciprocity。Perens 氏が出力の制限を *"pretty clearly a use restriction"* とした返信） | **逆側。** 当該の出力制限がどの活動分野（OSD 6）、またはどの個人・集団（OSD 5）をどう差別するのか、具体的な説明を求めた。適合・違反のどちらもこの質問だけでは決まらない |
