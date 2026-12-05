@@ -120,7 +120,40 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
     * Clauses: 52 to 53. The number of the new clause is counted as a word in
       the total but in no clause (trial T219). (+1 word.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 3850 words, 53 clauses.
+    * Sections 1.7, 2.3, 2.5(b), 7.2(b), and 7.5: the patent licence reaches a
+      Patent Claim that the Dedicator controls when this Dedication is applied
+      or when the Dedicator later acquires or first controls it; the covenant in
+      Section 2.5(b) reaches every Patent Claim that an act Section 2.3
+      describes would infringe as paragraph (a) or (b) of Section 2.3 states,
+      whether or not the Dedicator controls it; Section 1.7 names a claim owned
+      solely or jointly, and a claim owned after applying this Dedication
+      remains a Patent Claim after the Dedicator ceases to own it; Sections
+      7.2(b) and 7.5 name a Patent Claim that Section 2.5(b) reaches (trial
+      T215, item A; errata E91). (+61 words.)
+
+    * Sections 2.5(b) and 7.4: the covenant in Section 2.5(b) also runs to
+      anyone who obtains, directly or indirectly, anything made by an act that
+      Section 2.3 describes, in respect of that thing, and Section 7.4 names
+      that person (trial T215, item B). (+37 words.)
+
+    * Sections 2.1 and 2.4: the licences are irrevocable for the full term of
+      each Covered Right and Patent Claim they reach and any extension,
+      restoration, or revival of that right or claim, in place of the word
+      perpetual, and Section 2.1 ends the same phrase with any of them (trial
+      T216). (+27 words.)
+
+    * Section 10.2: a person applies this Dedication to material only when that
+      person, or another with that person's authority, makes it available with
+      such a notice to someone who receives it neither on that person's behalf
+      nor under an obligation of confidence, or submits it as a Contribution, as
+      Section 10.4 states (trial T220). (+51 words.)
+
+    * Section 10.2: passing on another person's notice applies nothing unless
+      done in a way that a reasonable recipient would understand as applying it,
+      and leaving in place a notice that came with material received is, by
+      itself, passing that notice on (trial T221). (+36 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 4062 words, 53 clauses.
 
   ACD-1.5 restated the whole text: what ACD-1.4 says in several places is said
   once, the preamble and the sentences that explain other sentences are left
@@ -202,7 +235,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
 
    1.5-7. Everyone holds the licences directly from the Dedicator (Section 2.4;
        this draft names them as arising from when the Dedication is applied,
-       item 1.6-12). Wider for recipients.
+       item 1.6-12, and says when that is, item 1.6-23). Wider for recipients.
 
    1.5-8. The covenants as to Moral Rights and as to other claims reach what the
        Dedicator holds (Section 2.5(c)), and a claim that the Dedicator holds or
@@ -297,16 +330,17 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        words give. This is a general bar on implied grants, implied patent
        licences included, and not only a statement of reach. Narrower for
        recipients: a defence resting on an implied licence is lost. Section 6.5
-       says that, except as Section 6.3 states, nothing in Section 6 reduces
-       what any other Section gives. (Restated here: the list read at the gate
-       presented Section 6.1 as standing in for ACD-1.4's Section 11.4; errata
-       E101.)
+       says that, except as Section 6.3 states, Section 6 takes away nothing
+       that another Section gives by its words. (Restated here: the list read at
+       the gate presented Section 6.1 as standing in for ACD-1.4's Section 11.4;
+       errata E101.)
 
    1.5-16. Neither passing on or recording another person's notice with the
        material it applies to, nor mentioning the Dedication, applies it to
-       anything unless done to apply it (Section 10.2; errata E90). Narrower for
-       recipients: a recipient can no longer argue that a person who passed on a
-       notice became a Dedicator by doing so.
+       anything unless done to apply it (Section 10.2; errata E90; this draft
+       asks what a reasonable recipient would understand, item 1.6-24). Narrower
+       for recipients: a recipient can no longer argue that a person who passed
+       on a notice became a Dedicator by doing so.
 
    1.5-17. Each person who made and submits a Contribution, and each person on
        whose authority it is submitted, the submitter's own included, applies
@@ -588,8 +622,9 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        shareholding alone, are outside it; a parent company that may license an
        affiliate's claim by contract is inside it, the same line that
        "licensable" draws in the Apache License 2.0 and the Mozilla Public
-       License 2.0. The same in effect for Patent Claims. The time at which
-       control is judged is unchanged (trial T200).
+       License 2.0. The same in effect for Patent Claims. Section 1.7 judges
+       control at the time in question; Section 2.3 names that time for the
+       patent licence (item 1.6-20).
 
    1.6-8. The consent in Section 2.6 is given at any time, including after the
        Dedicator's death, to acts and to omissions, by anyone who receives the
@@ -627,15 +662,17 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Dedication, whether or not a person has yet received the Work, anything
        derived from it, or a Result, or acted, and whoever supplied it (Section
        2.4). The Dedicator will transfer, exclusively license, or grant a
-       security interest in a Covered Right, or a Patent Claim that Section 2.3
-       reaches, only subject to this Dedication (Section 7.5; item 1.6-19), and
-       liability for a transfer, exclusive licence, or security interest, in
-       each case granted in breach of that, is not limited (Section 8.2(c)).
-       Section 7.2(b) names a claim that was a Patent Claim when it was
-       transferred or licensed, which closes a circle in ACD-1.4 and ACD-1.5 (a
-       claim the Dedicator has transferred is no longer one that Section 2.3
-       reaches). Wider for recipients: a law that protects a licence against a
-       later transferee only if the licence existed before the transfer (Japan's
+       security interest in a Covered Right, or a Patent Claim that Section
+       2.5(b) reaches, only subject to this Dedication (Section 7.5; items
+       1.6-19 and 1.6-20), and liability for a transfer, exclusive licence, or
+       security interest, in each case granted in breach of that, is not limited
+       (Section 8.2(c)). Section 7.2(b) names a Patent Claim that Section 2.5(b)
+       reaches, and a claim that the Dedicator owned after applying this
+       Dedication remains a Patent Claim after it is transferred (Section 1.7;
+       item 1.6-20), which closes a circle in ACD-1.4 and ACD-1.5 (a claim the
+       Dedicator has transferred is no longer one that Section 2.3 reaches).
+       Wider for recipients: a law that protects a licence against a later
+       transferee only if the licence existed before the transfer (Japan's
        Patent Act Article 99, Germany's Copyright Act section 33, the United
        Kingdom's Copyright, Designs and Patents Act section 90(4), among others)
        finds one. Heavier for the Dedicator, whose liability for a transfer in
@@ -643,8 +680,9 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        are named as before: those who receive the Work, anything derived from
        it, or a Result. The words go a step beyond the approved form that
        licenses any person obtaining a copy; a person who comes into existence
-       after the Dedication is applied is protected by the Dedicator's promise
-       in Section 7.2 rather than by the licence having arisen.
+       after the Dedication is applied, and later receives the Work, may rely on
+       the Dedicator's covenant in Section 7.5 as a beneficiary (Section 7.4;
+       item 1.6-19) rather than on the licence having arisen.
 
    1.6-13. A Contribution is submitted to a place whose notice states that
        material submitted for inclusion is dedicated under this Dedication,
@@ -708,7 +746,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
    1.6-19. The beneficiaries named in Section 7.4 may rely on the covenant in
        Section 7.5, moved from the last sentence of Section 7.2 so that the
        beneficiaries' covenants are all covenants and Section 7.2 only binds,
-       which now reaches a Covered Right and a Patent Claim that Section 2.3
+       which now reaches a Covered Right and a Patent Claim that Section 2.5(b)
        reaches, and no other Patent Claim. Wider for recipients, who may enforce
        that promise, and heavier for the Dedicator, whose liability for its
        breach is not limited (Section 8.2(c)); lighter for the Dedicator than
@@ -717,20 +755,127 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        the covenant depends on the law of each place on promises for the benefit
        of a third person. A Dedicator that grants a security interest over
        intellectual property it acquires later, without reserving this
-       Dedication, breaches Section 7.5 as to a Patent Claim that Section 2.3
+       Dedication, breaches Section 7.5 as to a Patent Claim that Section 2.5(b)
        reaches. The covenant binds the Dedicator only: a transferee or secured
        party is not bound by it, and a beneficiary's claim is against the
        Dedicator. None of seven approved licences compared (CAL-1.0, EPL-2.0,
        MPL-2.0, Apache-2.0, OSL-3.0, UPL-1.0, GPL-3.0) has a covenant of this
        kind; CAL-1.0 names beneficiaries among recipients, and EPL-2.0 denies
-       third-party beneficiaries. Limiting it to a Patent Claim that Section 2.3
-       reaches follows the approach of the Apache License 2.0, whose patent
-       licence reaches claims necessarily infringed by the Contribution.
+       third-party beneficiaries. Limiting it to a Patent Claim that Section
+       2.5(b) reaches follows the approach of the Apache License 2.0, whose
+       patent licence reaches claims necessarily infringed by the Contribution.
+       Item 1.6-20 changed the claims named here from those that Section 2.3
+       reaches to those that Section 2.5(b) reaches, which include a claim that
+       the Dedicator owns but cannot license.
 
-  Still open in this draft: E6, E10, E91, and E94 (the reasons are in
+   1.6-20. The patent licence in Section 2.3 reaches a Patent Claim that the
+       Dedicator controls when this Dedication is applied or when the Dedicator
+       later acquires or first controls it, and the covenant in Section 2.5(b)
+       reaches every Patent Claim that an act Section 2.3 describes would
+       infringe as paragraph (a) or (b) of Section 2.3 states, whether or not
+       the Dedicator controls it. Section 1.7 names a claim owned solely or
+       jointly, and a claim that the Dedicator owns at any time after applying
+       this Dedication remains a Patent Claim after the Dedicator ceases to own
+       it; Sections 7.2(b) and 7.5 name a Patent Claim that Section 2.5(b)
+       reaches. Narrower for recipients as to the licence: a claim that the
+       Dedicator owns but cannot license without breaching an obligation to, or
+       making a payment to, another person, such as one already licensed
+       exclusively to another or one co-owned where a co-owner's consent is
+       needed (Japan's Patent Act Article 73(3)), is not licensed, so the
+       Dedicator no longer grants on its words what another agreement forbids it
+       to grant (errata E91). Wider for recipients as to the covenant, which
+       reaches such a claim, and as to a claim that the Dedicator transfers
+       after applying this Dedication, which stays within Sections 2.5(b),
+       7.2(b), and 7.5. The reason for which E91 was left as it was on
+       2026-11-24, that a claim the Dedicator owns would fall out of the licence
+       where a payment is due to an employee inventor under a law such as
+       Germany's Employee Inventions Act or Japan's Patent Act Article 35, is
+       met by the covenant, which reaches such a claim. As to such a claim, a
+       recipient holds a promise not to assert it, not a licence; the promise
+       binds the Dedicator and those that Section 7.2 names, and does not bind
+       another co-owner or an earlier exclusive licensee, which a licence could
+       not bind either. That a claim remains a Patent Claim after the Dedicator
+       ceases to own it licenses no later act and binds a transferee only as
+       Section 7.2(b) states; a breach of Section 7.5 is a claim against the
+       Dedicator (Section 7.4). No approved licence holds a licence and a
+       covenant not to assert over different sets of claims: the GNU General
+       Public License 3.0 (section 11) treats an express covenant not to sue as
+       a patent license, and the Apache License 2.0 and the Mozilla Public
+       License 2.0 limit their grants to claims that the contributor can
+       license.
+
+   1.6-21. The covenant in Section 2.5(b) also runs to anyone who obtains,
+       directly or indirectly, anything made by an act that Section 2.3
+       describes, in respect of that thing, and Section 7.4 names that person
+       among those who may rely on the covenants. Wider for such a person, such
+       as a customer who uses a machine that a recipient built under the patent
+       licence, who no longer needs to rely on the exhaustion of the patent or
+       on an implied licence, which differ from place to place; heavier for the
+       Dedicator. The covenant reaches only that thing, not other products of
+       that person. Where exhaustion already protects such a person, as it may
+       in the United States, the covenant adds nothing. Japan's Intellectual
+       Property High Court (4 October 2023) did not find, in a licence without a
+       covenant not to sue, a duty not to assert the patent against products
+       made with a licensee's machine; the covenant states that duty in words.
+       The GNU General Public License 3.0 (section 11) extends a patent license
+       to downstream recipients.
+
+   1.6-22. Section 2.4 says that the licences are irrevocable for the full term
+       of each Covered Right and Patent Claim they reach and any extension,
+       restoration, or revival of that right or claim, where ACD-1.5 called them
+       irrevocable and perpetual, and Section 2.1 ends the same phrase with any
+       of them. The same in effect: a licence under a right has nothing left to
+       license when the right expires, and expiry is not revocation; where a
+       right has expired, no permission is needed. The surrender in Section 2.1
+       and the licences in Section 2.4 now state their length in the same words,
+       and the licences have a term, which narrows the footing for reading them
+       as a perpetual undertaking that a party may end under a law such as
+       Article 1210 of the French Civil Code; whether that article reaches a
+       licence of intellectual property is not settled. The GNU General Public
+       License 3.0 (section 2) grants rights for the term of copyright; the
+       Apache License 2.0 and the BSD-2-Clause-Patent licence call their grants
+       perpetual.
+
+   1.6-23. A person applies this Dedication to material only when that person,
+       or another with that person's authority, makes the material available,
+       with a notice that Section 10.1 describes, to someone who receives it
+       neither on that person's behalf nor under an obligation of confidence, or
+       submits it as a Contribution, as Section 10.4 states (Section 10.2).
+       Narrower for recipients, and lighter for a person who places a notice:
+       placing a notice on material kept to oneself, or showing material, under
+       an obligation of confidence, to a reviewer, an auditor, or a contractor,
+       applies nothing, and nor does a copy that leaks without authority. Under
+       the words before this item, placing a notice could be read as applying
+       the Dedication, with the licences arising for everyone at once (item
+       1.6-12) before anyone had received the material. A delivery to a single
+       customer, or a private message to a friend under no obligation of
+       confidence, applies it, so a recipient who relies on the notice there
+       holds the licences. When material was made available is a question of
+       fact, and an obligation of confidence may be implied, as within an
+       employment, where a case can be read either way. The time at which the
+       licences arise under Section 2.4, and so the time at which a law such as
+       Japan's Patent Act Article 99 asks whether a licence existed before a
+       transfer, is that time.
+
+   1.6-24. Passing on or recording another person's notice, or mentioning this
+       Dedication, applies it only if done in a way that a reasonable recipient
+       would understand as applying it, where ACD-1.5 asked whether it was done
+       to apply it, and leaving in place a notice that came with material
+       received is, by itself, passing that notice on, even where one adds
+       material of one's own beside it (Section 10.2). Narrower for recipients
+       where a person meant to apply the Dedication but did not do so in a way
+       that a reasonable recipient would understand; wider where a person who
+       appeared to apply it says afterwards that the intent was absent, or that
+       the notice was a copy left by habit. A company that forks a project and
+       leaves its root notice in place does not dedicate what it adds; a
+       recipient holds no licence from it for that material, as under ACD-1.0.
+       Who the reasonable recipient is, and what that person saw, are questions
+       of fact.
+
+  Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md). Still open as to the list of changes read at
   the gate: E98, E101, E102, E104, and E105 -- restated in items 1.5-3, 1.5-15,
   1.5-17, 1.5-25(a), and 1.5-32 of this list.
 
-  Closed in this draft: E87 (item 1.6-5), E96 (item 1.6-6), E99 (item 1.6-1),
-  E100 (item 1.6-3), and E103 (item 1.6-2).
+  Closed in this draft: E87 (item 1.6-5), E91 (item 1.6-20), E96 (item 1.6-6),
+  E99 (item 1.6-1), E100 (item 1.6-3), and E103 (item 1.6-2).

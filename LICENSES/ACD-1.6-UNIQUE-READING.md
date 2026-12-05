@@ -49,7 +49,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.4（T195） | 別の読み: 許諾を渡した中間の配布者が、許諾者になる | 一意 | 根拠: 2.4 の *"holds these licences directly from the Dedicator, whoever supplied the Work"* —— 誰が供給したかを問わず献呈者から直接持つ（機械層が割った *from whomever* の形を避けた）
 - §2.4（T195） | 別の読み: *"any of those things"* が許諾を指す | 一意 | 根拠: 2.4 の *"whether or not that person has yet received any of those things or acted"* —— *those things* は同じ文の *"the Work, anything derived from it, or a Result"* を受ける（許諾は *these licences*・採掘）
 - §2.4（T195） | 別の読み: 適用の後に生まれた人や会社にも、適用の時に許諾が生じた | 法の側 | 根拠: 居なかった者に許諾が生じたと言えるかは法域が決め（特許法 99 条の「発生後に取得した者」の物差し）、その者を守るのは 7.5 の約束（7.4 の受益者として・議題 88 で 7.2 の末から分けた・ドシエ・jurisdictions）
-- §7.4（T195） | 別の読み: 新しい 2.4 の *Everyone* が受益者になり、何も受け取っていない者も約束を援用できる | 一意 | 根拠: 7.4 の *"You, and anyone who receives the Work, anything derived from it, or a Result"* —— 受益者は列で名指し、2.4 を指さない（機械層）
+- §7.4（T195） | 別の読み: 新しい 2.4 の *Everyone* が受益者になり、何も受け取っていない者も約束を援用できる | 一意 | 根拠: 7.4 の *"anyone who receives the Work, anything derived from it, or a Result"* —— 受益者は列で名指し、2.4 を指さない（機械層）。議題 89 で列に *"anyone who obtains, directly or indirectly, anything made by an act that Section 2.3 describes"* を足した（T215 の項 B）—— これも列で、2.4 を指さない
 - §8.2(c)（T195） | 別の読み: 7.5 の約束の違反の責任は、主張・行使でないので制限の内 | 一意 | 根拠: 8.2(c) の *"or for a transfer, exclusive licence, or security interest, in each case granted in breach of Section 7.5"*（*in each case* で 3 つ全部に掛ける —— 機械層）（機械層の L3）
 - §1.11（T196） | 別の読み: 場の通知がこの献呈を名指すだけで、提出が献呈されると言わない場への提出も Contribution | 一意 | 根拠: 1.11 の *"a notice that states that material submitted for inclusion is dedicated under this Dedication, including its patent licence"*
 - §10.2（T198） | 別の読み: 他人が置いた「All rights reserved」の表示も、何も他の条件に置かない | 一意 | 根拠: 10.2 の *"that the Dedicator placed"* —— 献呈者が置いた表示だけ（他人の表示は 6.1 の他人の権利の側・ドシエ）
@@ -62,7 +62,20 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 ### 19.6 議題 87 の採用が残した食い違いの直し（議題 88・T219・2026-12-05・本文 28）
 
 - §7.5（T219） | 別の読み: 7.4 の受益者が頼れる約束に 7.2 の (a)〜(d) が入り、献呈者が承継人の遵守を保証する | 一意 | 根拠: 7.4 の *"the covenants in Sections 2.5, 5.1, 5.2, 5.3, and 7.5"* —— 約束の文は 7.5 に分け、7.2 は「縛る」だけの条（機械層の測りで割れを見つけて分けた）
-- §7.5（T219） | 別の読み: 献呈に服させてのみ譲渡する約束が、作品と無関係な特許にも及ぶ | 一意 | 根拠: 7.5 の *"a Patent Claim that Section 2.3 reaches"*（束ごとの比べ読みの両席が独立に HIGH）
+- §7.5（T219） | 別の読み: 献呈に服させてのみ譲渡する約束が、作品と無関係な特許にも及ぶ | 一意 | 根拠: 7.5 の *"a Patent Claim that Section 2.5(b) reaches"*（束ごとの比べ読みの両席が独立に HIGH・議題 88 の語は 2.3 が届く請求項で、議題 89 の T215 ⑦ で 2.5(b) が届く請求項へ —— 因果の限りは 2.5(b) が持つので、無関係な特許に及ばないことは変わらない）
 - §10.1 の例（T219） | 別の読み: 例の通知の提出の文は、寄与を受け付けない場にも Contribution の規則を課す | 一意 | 根拠: 10.1 の *"for example"* —— 例は型で、寄与が来なければ 1.11 と 10.4 は働かない
 - §10.4（T219） | 別の読み: *"submitted for inclusion but is not a Contribution"* が、献呈者自身の物や献呈者が他所から取り込んだ物まで特定の約束に入れる | 一意 | 根拠: 10.4 の *"that was submitted for inclusion"* —— 他人が取り込みのために提出した物だけで、献呈者自身の物も、提出でなく取り込んだ物も入らない
+
+### 19.7 特許の枝・存続期間・適用の時・10.2 の外形（議題 89・T215・T216・T220・T221・2026-12-05・本文 28）
+
+- §2.3（T215） | 別の読み: 許諾の届く請求項を献呈者が支配するかを、受け手が行為をする時に測る | 一意 | 根拠: 2.3 の *"controls when this Dedication is applied or when the Dedicator later acquires or first controls it"* —— 時を名指す
+- §2.5(b)（T215） | 別の読み: 2.3 の (a)(b) を借りると柱書の支配の限りまで運び、許諾できない請求項が約束からも外れる | 一意 | 根拠: 2.5(b) の *"whether or not the Dedicator controls it"*
+- §2.5(b)（T215 の項 B） | 別の読み: 下流の取得者への約束が、その者の他の製品にまで及ぶ | 一意 | 根拠: 2.5(b) の *"in respect of that thing"*
+- §1.7（T215） | 別の読み: 手放した後も Patent Claim であることが、新しい行為への許諾や、7.2(b) を越えて譲受人への拘束を生む | 一意 | 根拠: 2.3 の許諾は *"controls when this Dedication is applied"* の時に生じ、譲受人を縛るのは 7.2(b) の *"a Patent Claim that Section 2.5(b) reaches"* だけ
+- §5.4(a)（T215） | 別の読み: 5.4(a) の *"outside what Section 2.3 reaches"* が、2.3 の外で 2.5(b) の内の請求項（所有するが許諾できない）を約束から外す | 一意 | 根拠: 5.4 の柱書 *"Sections 2.5(d) and 5.1 do not reach"* —— 2.5(b) を名指さない
+- §2.4（T216） | 別の読み: *"revival of that right or claim"* の先行詞が *"the full term"* | 一意 | 根拠: *"each Covered Right and Patent Claim they reach and any extension, restoration, or revival of that right or claim"* —— *that right or claim* は権利と請求項だけを受ける
+- §10.2（T220） | 別の読み: 手元の file に通知を置いただけで適用になり、全ての者に許諾が生じる | 一意 | 根拠: 10.2 の *"only when that person, or another with that person's authority, makes the material available"* —— 必要条件
+- §10.2（T220・T221） | 別の読み: 他人の通知つきの物を渡すだけで、第 1 文の字面を満たして適用になる | 一意 | 根拠: 第 1 文は *"only when"* の必要条件で、渡す場面は *"unless done in a way that a reasonable recipient would understand as applying it"* が決める
+- §10.2（T221） | 別の読み: fork の root の通知を残して足した物まで献呈する | 一意 | 根拠: *"Leaving in place a notice that came with material received is, by itself, passing that notice on, even where one adds material of one's own beside it."*
+- §10.2（T220） | 別の読み: 招待制の場への提出は「他の人への提供」でないので、10.4 の適用と食い違う | 一意 | 根拠: 10.2 の *"or submits it as a Contribution, as Section 10.4 states"*
 
