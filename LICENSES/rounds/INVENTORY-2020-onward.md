@@ -112,6 +112,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-03 | ベルギー下院の採択文 | **観測（ベルギー 2022-06-19 の法の第 4 条・第 5 条・下院の第 2 読会の採択文の PDF から手元で取り出した逐語・官報の公布文は照らしていない）** | `2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt` |
 | 2026-12-04 | 英国の制定法 | **観測（CDPA 1988 s.101・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt` |
 | 2026-12-05 | 日本の法律 | **観測（著作権法 95 条・二次使用料・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-95-secondary-use-fee-snapshot.txt` |
+| 2026-12-05 | 米国と日本の法律 | **観測（17 USC 1201(b)・著作権法 30 条 1 項 2 号・WebFetch の逐語）** | `2026-12-05-us-1201b-jp-chosakukenho-30-copy-control-circumvention-snapshot.txt` |
 | 2026-12-04 | 英国の判例 | **観測（Tillman v Egon Zehnder [2019] UKSC 32・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-uk-tillman-v-egon-zehnder-2019-uksc-32-severance-snapshot.txt` |
 | 2026-12-04 | 米国の判例 | **観測（Quanta・Bowman・Specht・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-us-quanta-bowman-specht-snapshot.txt` |
 | 2026-12-04 | 日本の法律 | **観測（著作権法 2 条 1 項 20 号・21 号・113 条 6 項・120 条の 2・WebFetch の逐語）** | `2026-12-04-jp-chosakukenho-2-1-20-21-113-6-120-2-tpm-snapshot.txt` |
