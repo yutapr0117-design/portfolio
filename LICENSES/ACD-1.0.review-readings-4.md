@@ -37,7 +37,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"A "dead" license is one which is no longer used for any projects."* | Nelson 氏 2004-12-13 | **不利な面（B2）。** 使用が無いことを、承認を外す理由として論じた記録 |
+| *"A "dead" license is one which is no longer used for any projects."* | Nelson 氏 2004-12-13 | **不利な面（B2）。** 引用は、どのプロジェクトにも使われなくなった状態を「dead」と呼ぶ定義である。この一文だけでは、使用が途絶えれば承認が外れるという規則や、新規申請に必要な採用件数までは示せない |
 | *"What purpose does a license serve if nobody uses it?"* | Nelson 氏 2004-12-14 | **不利な面（B2）。** 問いの前提は利用者がいないことである。ACD にはこのリポジトリでの利用が 1 件あるので、比較すべき不利な点は、独立した採用やそれを必要とする需要をどこまで示せるかである |
 | *"There's a whole bunch of requirements to gain certification which are outside the OSD."* | Nelson 氏 2004-12-14 | 不利な面。承認の要件は OSD の外にもあるという、license approval committee の委員長の発言（`submission-osd.md` 冒頭の Nelson 氏 2009 と同じ線） |
 | *"From this perspective, I would vote for categorizing licenses into "Active" vs "Legacy". I would also support an additional annotation of "Reusable" to indicate licenses which people should consider for (b)."* | Ernest Prabhakar 氏 2004-12-14 | **有利な面。** 「自分のコードを出す人が選ぶ」再利用できるライセンスという分類。ACD は誰でも本文を変えずに適用できるように書いてある（§16.3）。これは提案された注記の用途に対応するが、ACD に注記が付いた記録ではない |
