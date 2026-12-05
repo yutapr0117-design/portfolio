@@ -13,18 +13,18 @@ ACD-1.6 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
 
     * It has had no legal review, like 1.0, 1.1, 1.2, 1.3, 1.4 and 1.5.
     * It has not been posted to any list.
-    * It is the text of ACD-1.5 with the changes that LICENSES/CHANGES-
-      ACD-1.6.txt lists first, as changes from ACD-1.5, and with its own version
-      number and the identifiers that name it. The rest of that file lists the
-      differences from ACD-1.4, the version to be submitted, including those
-      that came in with ACD-1.5.
+    * It is the text of ACD-1.5 with the changes that
+      LICENSES/CHANGES-ACD-1.6-FROM-1.5.txt lists, and with its own version
+      number and the identifiers that name it. LICENSES/CHANGES-ACD-1.6.txt
+      lists the differences from ACD-1.4, the version to be submitted, including
+      those that came in with ACD-1.5.
     * Clause numbers follow ACD-1.5, not ACD-1.0. Citations to an earlier
       version must keep using that version's text.
     * Changes are recorded in LICENSES/ACD-1.6-CHANGELIST.md.
 
-  The list of changes is in LICENSES/CHANGES-ACD-1.6.txt: the changes from
-  ACD-1.5, one entry per change with its word count, and the differences
-  from ACD-1.4, each with the direction of its effect.
+  The changes from ACD-1.5, one entry per change with its word count, are in
+  LICENSES/CHANGES-ACD-1.6-FROM-1.5.txt, and the differences from ACD-1.4, each
+  with the direction of its effect, are in LICENSES/CHANGES-ACD-1.6.txt.
 
   Still open in this draft: E6 (whether the patent licence for results needs to
   reach outputs as well as the use of the Work -- examined and deliberately not
