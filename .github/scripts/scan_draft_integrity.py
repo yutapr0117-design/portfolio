@@ -46,6 +46,8 @@ from moved_clauses import clauses, working_draft  # noqa: E402
 
 DEF = re.compile(r'^"([A-Z][\w\- ]+?)" means\b')
 INLINE_DEF = re.compile(r'\(\s*(?:the|each|a|an)?\s*"([A-Z][\w\- ]+?)"\s*\)')
+# 文の中の定義 (「… are together the "Work-Based Material".」・「… is called the "X"」・1.6 の T217 の形): be 動詞か called の後の引用符の語
+INLINE_DEF2 = re.compile(r'\b(?:are|is)\s+(?:together\s+|collectively\s+|called\s+|referred to as\s+)?the\s+"([A-Z][\w\- ]+?)"')
 # 大文字で始まっても定義を要しない語 (法の語・固有の語・条の名に使う語)。足すときは理由を 1 語で書く
 NOT_TERMS = {
     "Section", "Sections", "I", "AS", "IS", "OF", "THE", "ANY", "OR", "AND", "IN", "NO", "TO", "IT", "ITS",
@@ -122,7 +124,7 @@ def defined_terms(cl: dict[str, str]) -> dict[str, str]:
         m = DEF.match(text)
         if m:
             terms[re.sub(r"^The ", "", m.group(1))] = key  # "The Steward" は文中で the Steward と書かれる
-        for t in INLINE_DEF.findall(text):
+        for t in INLINE_DEF.findall(text) + INLINE_DEF2.findall(text):
             terms.setdefault(re.sub(r"^The ", "", t), key)
     return terms
 
@@ -145,9 +147,9 @@ def scan(text: str) -> dict[str, list]:
     for key, t in cl.items():
         t2 = re.sub(r'"[^"]*"|\[[^\]]*\]', " ", t)  # 引用符の中 (定義の語・例) と雛形の穴 ([Name or pseudonym]・議題 87) は数えない
         t2 = re.sub(r"^[A-Z][\w\- ]{0,40}?\. ", "", t2)  # 条の名 ("Dedication. …")
-        for m in re.finditer(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b", t2):
+        for m in re.finditer(r"\b[A-Z][a-z]+(?:(?:\s+|-)[A-Z][a-z]+)*\b", t2):  # 「Work-Based Material」は 1 つの語
             w = " ".join(m.group(0).split())
-            if w in known or all(x in known for x in w.split()):
+            if w in known or all(x in known for x in w.split()) or all(x in known for x in re.split(r"[\s-]+", w)):
                 continue
             if m.start() == 0 or re.search(r"[.:;!?(]\s*$", t2[:m.start()]):  # 文頭の 1 語は大文字で当然
                 w = " ".join(w.split()[1:])
@@ -340,6 +342,8 @@ def selftest_errors() -> list[str]:
     det = scan(text.replace("Any request,\n       preference, or expectation that binds You is void.", "Any request,\n       preference, or expectation that person holds is void."))
     if [w for _k, w, _s in det["I"] if w == "that"]:
         errs.append("(I) 指示の限定詞の that (that person) を関係詞と数えた")
+    if any("Based" in w for _k, w in scan(text.replace('"Unused Thing" means nothing.', '"Unused Thing" means nothing. The Work and any copy are together the "Work-Based Material". The Work-Based Material is free.'))["B"]):
+        errs.append("(B) 文の中の定義 (are together the \"X\") を読まない")
     if any("Name" in w for _k, w in scan(text.replace("Any work of art is a work.", "Any work of art is a work by [Name or Pseudonym].") )["B"]):
         errs.append("(B) 雛形の穴 [Name or Pseudonym] を未定義の語と数えた")
     if sorted(w for _k, w, _s in res["I"]) != ["in each case", "that"]:
@@ -364,7 +368,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {15 - len(errs)} passed / 15")
+        print(f"draft integrity self-test: {16 - len(errs)} passed / 16")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
