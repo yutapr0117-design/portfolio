@@ -473,7 +473,7 @@ census の `DECIDERS` は差出人の表示名を大文字小文字を区別し�
 
 | 発言 | 誰が | 当たり方 |
 | :-- | :-- | :-- |
-| *"I am very keen to understand what needed fixing and why, and I don't see a red-line in your submission."* | Simon Phipps 氏 2008-03-27（`license-review`・CDDL を下敷きにした提出への返信。当時は Sun の側で CDDL の steward として書いた —— 決める側になったのは後で、この通は審査者の立場の文ではない） | **求め（redline と理由）。** 下敷きの版から何を直したか、なぜかを、redline で見せよ |
+| *"I am very keen to understand what needed fixing and why, and I don't see a red-line in your submission."* | Simon Phipps 氏 2008-03-27（`license-review`・CDDL を下敷きにした提出への返信。当時は Sun の側で CDDL の steward として書いた —— 決める側になったのは後で、この通は審査者の立場の文ではない） | **求め（redline と理由）。** CDDL の steward が知りたかったのは、何を直す必要があり、なぜ必要だったかである。同氏は差分の欠落も指摘した。ACD の比較資料でも、変更箇所を示す差分と、その必要性を説明する理由は別の役割を持つ |
 | *"For the non-attorneys, is there a summary somewhere of what changed and why?"* | Josh Berkus 氏 2010-11-18（`license-review`・MPL 2 Alpha 3 の早期の審査）。同じスレッドで Luis Villa 氏は 1.1 からの master redline を作って添えた（2010-11-19） | **求め（法律家でない読み手のための要約）。** 差の「何」と「なぜ」を、法律家でない審査者が読める形で |
 | *"ask that Luis advise the list of changes with a red-line diff between this version and the final release version"* | Simon Phipps 氏 2011-08-28（MPL 2.0 RC1 の承認の勧め） | **求め（RC1 と正式版の差）。** Phipps 氏は、承認を勧めたリリース候補と正式リリース版の差をリストに redline で知らせるよう求めた。この引用が対象とするのは当該リリースまでの差分である |
 | *"Please explain what has changed between the version that was not approved and this version, and how you have addressed the reasons given for rejection, as well as the other issues raised by the license-review list"* | Pamela Chestek 氏 2022-03-21（委員長・YATeam Public License の再提出） | **求め（差と、指摘への答え）。** 前の版から何が変わったか、指摘にどう答えたか |
