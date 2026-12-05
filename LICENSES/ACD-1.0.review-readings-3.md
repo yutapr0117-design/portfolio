@@ -82,7 +82,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | *"If the request is no legal meaning, why do you need your license approved? If the request indeed has legal import, what problem is it solving?"* | Nelson 氏 2001-11-14（"Wonka Public Licence"・ライセンスに依頼の文を入れた提出へ） | **型（§10.3）。** Wonka の提出者が本文に入れた依頼について、法的な効果と必要性を問うた。ACD-1.4 §10.3 自体は表示を依頼する文ではない。献呈者が別に表した希望も許諾条件にならないと明示する条項で、比較するならその区別を本文に置く必要性が論点になる。関連する二択の問い（`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.6 が 2015 年の形で当てた型の 2001 年の形）。ACD の §10.3 は Dedicator の依頼が条件でないことを述べる条で、依頼そのものを本文に入れてはいない |
 | *"I think it's possible to create any number of licenses that violate the spirit of the OSD while following the letter."*、*"It still makes a _wonderful_ manifesto, its success speaks for that. But to apply it blindly would be foolhardy."* | Bruce Perens 氏 2001-11-13（"Fails OSD #1."） | **見込み。** Perens 氏は、文言を満たしても趣旨に反するライセンスを作ることは可能だと考え、機械的な適用を戒めた。この通が述べるのは起草上の可能性であり、特定のライセンスに対する理事会の判断ではない（OSET 2015・`review-readings-2.md` §1.241 と同じ線の 14 年前の形） |
 
-**読み。** 2001 年の決める側は、OSD が法の文ではないこと、精神と文字の差、本文に法的な意味の無い文を置くことへの問いを、すでに述べていた。
+**読み。** 2001 年の決める側は、OSD が法的な要件を扱いながら、確定前に法律家が関与しなかったという Nelson 氏の指摘、精神と文字の差、本文に法的な意味の無い文を置くことへの問いを、すでに述べていた。
 
 **逆側。** Nelson 氏の「OSD は法律家の手を経ていない」は、だから起草に法律家は要らない、という意味ではなく、書き直すなら法律家が要る、という意味である（同じ通）。B1 の有利な材料としては使えない。
 
