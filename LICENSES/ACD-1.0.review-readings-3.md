@@ -149,7 +149,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | *"Note that, for public policy reasons, under the Copyright Act all licenses are terminable "at any time during a period of five years beginning at the end of thirty-five years from the date of execution of the grant...." 17 U.S.C. 203(a)(3). This is true even if the license states that it is "perpetual.""* | Rosen 氏 2003-01-25 | **不利な面（#152）。** 本文の *perpetual* は、米国の終了権を越えられない、とリストの上で法律家が述べた記録 |
 | *"I think licenses should be written so as to be subject to both copyright law and contract law. Fuzziness in licenses is bad."* | Rosen 氏 2003-01-26 | **不利な面（#321）。** 著作権法と契約法の両方に服するように書け、とした。ACD の §2.3 は本文の効力に受諾行為を要しないと述べるが、契約が成立するかの法的分類をこの条だけでは決めない（`review-readings-2.md` §1.261・2026-12-01 訂正） |
 
-**読み。** 撤回の可否について、2003 年の法律家は「明示する」ことと「法定の終了権は越えられない」ことを同じ通で述べた。ACD の §2.2・§4.1 は前者の形で、後者は `against.md` #152 と `jurisdictions.md` が扱う。
+**読み。** Rosen 氏が明示したのは許諾期間（perpetual）であり、同じ通で法定の終了権にも言及した。ACD §4.1 の期間については前者と比較できる。§2.2 の撤回不能性とは別の論点で、後者は `against.md` #152 と `jurisdictions.md` が扱う。
 
 **逆側。** 203 条の終了権は、作者の生前の許諾についての米国の規定で、ACD の §3 の放棄（許諾ではない）に及ぶかは別の問いである。Rosen 氏の「契約法にも服するように」は、ACD の設計（条件を持たず受諾を求めない）とは逆の向きで、§5 の約束を契約なしに立たせる ACD の形は、この線では弱く見える。
 
