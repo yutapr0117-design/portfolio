@@ -1,0 +1,37 @@
+Source: https://www.planalto.gov.br/ccivil_03/leis/l9610.htm
+Law: Lei nº 9.610, de 19 de fevereiro de 1998 (Lei de Direitos Autorais)
+Articles: 4, 49, 50 (3 sections below; 14 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-05 13:41:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. The page's accented letters arrived garbled and were restored by the fetching agent (see the
+        notes). Re-fetch and compare before relying on the exact wording.
+Body-SHA256: b944ab35bbc7fdd04ae8ae586af3ecdbb2958afb620555b7aad2470c5338547f (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.2, 2.4, 10.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Lei 9.610/1998 art. 4 (interpretação restritiva) =====
+"Art. 4º Interpretam-se restritivamente os negócios jurídicos sobre os direitos autorais."
+（注）4 条の全文。
+===== Lei 9.610/1998 art. 49 (transferência dos direitos de autor) =====
+"Art. 49. Os direitos de autor poderão ser total ou parcialmente transferidos a terceiros, por ele ou por seus sucessores,"
+"a título universal ou singular, pessoalmente ou por meio de representantes com poderes especiais,"
+"por meio de licenciamento, concessão, cessão ou por outros meios admitidos em Direito, obedecidas as seguintes limitações:"
+"I - a transmissão total compreende todos os direitos de autor, salvo os de natureza moral e os expressamente excluídos por lei;"
+"II - somente se admitirá transmissão total e definitiva dos direitos mediante estipulação contratual escrita;"
+"III - na hipótese de não haver estipulação contratual escrita, o prazo máximo será de cinco anos;"
+"IV - a cessão será válida unicamente para o país em que se firmou o contrato, salvo estipulação em contrário;"
+"V - a cessão só se operará para modalidades de utilização já existentes à data do contrato;"
+"VI - não havendo especificações quanto à modalidade de utilização, o contrato será interpretado restritivamente,"
+"entendendo-se como limitada apenas a uma que seja aquela indispensável ao cumprimento da finalidade do contrato."
+（注）49 条の柱書（3 片を空白 1 つでつなぐと原文）と I〜VI 号（I と VI は 2 片をつないだ形）。柱書は「licenciamento（許諾）・concessão・cessão（譲渡）ほか」による移転に、この制限を当てる。V 号と IV 号の主語は cessão（譲渡）。
+===== Lei 9.610/1998 art. 50 (cessão por escrito) =====
+"Art. 50. A cessão total ou parcial dos direitos de autor, que se fará sempre por escrito, presume-se onerosa."
+"§ 1º Poderá a cessão ser averbada à margem do registro a que se refere o art. 19 desta Lei,"
+"ou, não estando a obra registrada, poderá o instrumento ser registrado em Cartório de Títulos e Documentos."
+（注）50 条の柱書と 1 項。
+（注）URL: https://www.planalto.gov.br/ccivil_03/leis/l9610.htm （ブラジル大統領府の法令の頁・HTTP 200・79,109 字のうち 3 つの条は先頭の 39,939 字の逐語の中に在った）。**文字コード**: 頁の字は崩れて届き、アクセント記号・º・§ は「�」で返った（例: 届いたままでは "Art. 4� Interpretam-se restritivamente os neg�cios jur�dicos sobre os direitos autorais."）。上の片は、取得したエージェントが「�」を元の字に戻した読みで、語そのものは頁のとおり。字の戻しは頁の字ではないので、頁で照らしてから頼ること。3 つの条の近くに「Redação dada」「Vide」の改正の注は無い（取得したエージェントの報告）。頁の末尾の文: "Este texto não substitui o publicado no DOU de 20.2.1998"（アクセントは戻した読み）。
+（注）取得時刻は 2026-12-05 13:40〜13:41 UTC の間（取得したエージェントを送ったのは date -u の 13:40:10 の後で、13:41:28 より前に返った）。ヘッダの Retrieved の 13:41 UTC はその幅の中の 1 点で、測った時刻ではない。
