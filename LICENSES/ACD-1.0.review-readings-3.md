@@ -162,7 +162,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
 | *"I did send a copy of the license to FSF at the same time as I submitted the license to the OSI board for its approval."* | Lawrence Rosen 氏 2003-09-27（AFL 2.0 について） | **手順の先例（#328）。** OSI への提出と並べて FSF に送った。`review-readings-2.md` §1.235 の Mozilla（2010）より 7 年早い |
-| *"Actually, the new AFL version 2.0 (...) doesn't contain that mutual defense clause because some key folks really hated it and refused to use any license that contained it."* | Rosen 氏 2003-09-27（URL は省いた） | **有利な面（#46 の逆側）。** 広い特許の報復の条項は、使う人が拒んだので外された。ACD は報復の条項を持たない（§8.2） |
+| *"Actually, the new AFL version 2.0 (...) doesn't contain that mutual defense clause because some key folks really hated it and refused to use any license that contained it."* | Rosen 氏 2003-09-27（URL は省いた） | **有利な面（#46 の逆側）。** 広い特許の報復の条項は、一部の重要な関係者がその条項を含むライセンスの利用を拒んだため、2.0 で外されたという起草者の説明である。採用者全体の調査結果ではない。ACD は報復の条項を持たない（§8.2） |
 | *"The theory behind this clause is that you need to consider carefully before you sue an open source licensor for patent infringement."* | Rosen 氏 2003-09-28 | **不利な面（#46）。** 残した狭い終了の条項の理由。ACD はこの抑止も持たない |
 
 **読み。** Rosen 氏が OSI 理事会に承認を申請した時点で、FSF にも AFL の写しを送った。FSF に正式な審査や一覧への掲載を申請したかどうかは、この発言からは分からない。報復の条項の範囲は、採用者の拒否で狭められた。
