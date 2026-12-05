@@ -440,6 +440,18 @@ def run(ctx):
         "「意図した Check が捕捉するか」を検証しない vacuous な meta-QA へ退行する" + _import_error399,
     )
 
+    # ADVISORY の枝を名指す mutation の印 (2026-12-05・ADVISORY): 名前の Check の枝の札 (「Check 508 (冊の宣言・ADVISORY)」) が ADVISORY を
+    #   名乗るのに "advisory": True が無いと、probe は BLOCKING の RED を待ち、warning が鳴っても SURVIVED と数える (週次 run 47460580378 の
+    #   shard 5/8)。印の有る逆向き (札に ADVISORY が無い・warning で数える 464b など) は正しいことがあるので見ない
+    try:
+        from mutation_samples import MUTATIONS as _mut399a
+    except Exception:  # noqa: BLE001 — import の壊れは上と同じく Check 362 が名指す
+        _mut399a = []
+    _miss399a = [x["name"][:80] for x in _mut399a
+                 if re.match(r"Check \d+[a-z]*\s*\([^)]*ADVISORY[^)]*\)", x["name"]) and not x.get("advisory")]
+    check(not _miss399a, f"Check 399 (ADVISORY の印・ADVISORY): ADVISORY の枝を名指す mutation はどれも advisory の印を持つ",
+          f"Check 399 (ADVISORY の印・ADVISORY): ADVISORY の枝を名指すのに advisory の印が無い mutation: {_miss399a[:4]}。"
+          "\"advisory\": True を足す (無いと probe は warning を数えず SURVIVED にする)", blocking=False)
 
     # ── 420. E2E_MUTATIONS の find が対象 file 内で一意 (probe が的を外さない) ──────────
     # mutation_probe は replace(find, replace, 1) = 先頭 1 件しか置換しない。behavior mutation は
