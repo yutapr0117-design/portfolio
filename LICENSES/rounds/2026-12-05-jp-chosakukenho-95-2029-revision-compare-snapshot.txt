@@ -1,0 +1,28 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20290623_508AC0000000048?elm=MainProvision-Article_95&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_95&law_full_text_format=json
+Law: 著作権法（昭和四十五年法律第四十八号）・e-Gov 法令 API 第 2 版の版ごとの本文
+Articles: 第九十五条 (2 sections below; 6 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-05 08:56:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: fc4c03ec7d8bcf8de098680d406e215425452b0b61f881447f72246dd7c6dd4f (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 3.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 著作権法 第九十五条 (2029-06-23 施行予定の版・345AC0000000048_20290623_508AC0000000048) =====
+「次項から第四項まで、次条第一項及び第九十五条の三第一項において同じ。」
+「第一項の二次使用料を受ける権利は、国内において実演を業とする者の相当数を構成員とする団体（その連合体を含む。）でその同意を得て文化庁長官が指定するものがあるときは、当該団体によつてのみ行使することができる。」
+「第九十五条第一項の放送事業者等」
+「第九十五条第五項の団体」
+（注）URL: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20290623_508AC0000000048?elm=MainProvision-Article_95&law_full_text_format=json 。逐語の片は順に、第一項第一文の括弧書きの末尾、第五項、第十二項第二文の中の 2 つの語。版の情報（返ったとおり）: amendment_scheduled_enforcement_date "2029-06-23"・amendment_enforcement_date null・current_revision_status "UnEnforced"・amendment_enforcement_comment「公布の日から起算して三年を超えない範囲内において政令で定める日」・amendment_law_title「著作権法の一部を改正する法律」（令和八年法律第四十八号）・amendment_promulgate_date 2026-06-24。
+（注）取得したエージェントの比べ（要約）: 項の数は 14 で、現行の版と同じ。第五項〜第十二項（第十二項第二文を含む）は、現行の版と語ごとに同じ。違いは第一項第一文の括弧書きで、2029 年の版は「次条第一項及び第九十五条の三第一項」にも同じ定義を及ぼす。第九十五条の二・第九十五条の三・第九十七条の 2029 年の版は取得していないので、そこに 95 条の項を準用する文があるかは確かめていない。
+===== 著作権法 第九十五条 (現行の版・345AC0000000048_20260624_508AC0000000048) =====
+「次項から第四項までにおいて同じ。」
+「第一項の二次使用料を受ける権利は、国内において実演を業とする者の相当数を構成員とする団体（その連合体を含む。）でその同意を得て文化庁長官が指定するものがあるときは、当該団体によつてのみ行使することができる。」
+（注）URL: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048_20260624_508AC0000000048?elm=MainProvision-Article_95&law_full_text_format=json 。逐語の片は順に、第一項第一文の括弧書きの末尾と第五項。版の情報: amendment_enforcement_date "2026-06-24"・current_revision_status "CurrentEnforced"。第五項は、同じ日の第 1 版の API の写し rounds/2026-12-05-jp-chosakukenho-95-secondary-use-fee-snapshot.txt と同じ文で、その写しの「返った本文が現行の版のものか結べない」は、この写しで現行の版の ID に結べた（第五項について）。
+（注）同じ時に e-Gov の API 第 2 版の keyword（第九十五条第六項）も取った（要約）。著作権法の当たりは現行の版だけで、2029 年の版の当たりは無かった。現行の版にも「第九十五条第六項から第十四項までの規定は、第一項の二次使用料及び前項の団体について準用する。」などの準用の文が在る（当たりは条の番号を返さないので、どの条かはこの写しでは確かめていない）。だから「未施行の改正で、新しい二次使用料の規定が 95 条の項を準用する」という読みは、現行の版の準用と区別して確かめる必要がある。
+（注）取得時刻は 2026-12-05 08:54〜08:57 UTC の間（取得したエージェントを送ったのは commit b4ce11d1 の時刻 08:54:12 UTC の後で、date -u の 08:57:39 より前）。ヘッダの Retrieved の 08:56 UTC はその幅の中の 1 点で、測った時刻ではない。
