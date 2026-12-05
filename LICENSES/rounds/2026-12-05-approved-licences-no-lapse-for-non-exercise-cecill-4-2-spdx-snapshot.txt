@@ -1,0 +1,88 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, fetched from the main branch (whose head at the time of the last fetch was
+        cc4fe1ac462bd3ad3c81a07234baf7d9541ee871, 2026-11-25T23:43:02Z). The CeCILL-2.1 file was last touched by
+        bea3336f41f566f06872536a08004a7b661572c7 (2020-11-17T00:02:48Z).
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: 2026-12-05 by bc76ee, with `gh api` (raw content): seven files at 02:36 UTC, nine more at 10:05 UTC, and
+        the rest at 13:22 UTC (all from main).
+Form: BYTE COPY of the CeCILL-2.1 lines below as returned by the GitHub API (no model in between), with the file's
+        line numbers. The counts were made by a script over the same bytes (whitespace collapsed, case ignored),
+        not by a model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. Trial T225 of the 1.6 draft (agenda 90) adds to Section 2.4 that the licences "do not lapse
+for any failure to exercise them", so that section 19(4) of India's Copyright Act, 1957 (applied to licences by
+section 30A), under which an assignment not exercised within a year is deemed to lapse "unless otherwise specified",
+has its "otherwise specified". The question was whether an OSI-approved licence already says that its grant does not
+lapse for non-exercise. In the 56 approved texts counted below, no sentence does (0). The nearest shape is
+CeCILL-2.1 Article 4.2, which fixes the term as the whole legal term of protection.
+
+----- begin verbatim: CECILL-2.1, lines 173-176 (Article 4.2) -----
+      4.2 TERM
+
+The Agreement shall remain in force for the entire legal term of
+protection of the economic rights over the Software.
+----- end verbatim -----
+
+----- counts (script; approved texts only; terms: laps / failure to exercise or use / non-use / not exercis / abandon / forfeit) -----
+0BSD                   0  
+AFL-3.0                0  
+AGPL-3.0-only          0  
+APSL-2.0               0  
+Apache-1.1             0  
+Apache-2.0             0  
+Artistic-2.0           1  forfeit
+BSD-2-Clause           0  
+BSD-2-Clause-Patent    0  
+BSD-3-Clause           0  
+BSL-1.0                0  
+BlueOak-1.0.0          0  
+CAL-1.0                0  
+CDDL-1.0               0  
+CECILL-2.1             0  
+CPL-1.0                0  
+ECL-2.0                0  
+EFL-2.0                0  
+EPL-1.0                0  
+EPL-2.0                0  
+EUPL-1.2               0  
+GPL-2.0-only           0  
+GPL-3.0-only           0  
+ISC                    0  
+LGPL-2.1-only          0  
+LGPL-3.0-only          0  
+LPPL-1.3c              0  
+LiLiQ-P-1.1            0  
+MIT                    0  
+MIT-0                  0  
+MPL-1.1                0  
+MPL-2.0                0  
+MS-PL                  0  
+MS-RL                  0  
+MulanPSL-2.0           0  
+NCSA                   0  
+NPOSL-3.0              0  
+OFL-1.1                0  
+OLDAP-2.8              0  
+OSET-PL-2.1            0  
+OSL-3.0                0  
+PHP-3.01               0  
+PostgreSQL             0  
+Python-2.0             0  
+QPL-1.0                0  
+RPL-1.5                0  
+SPL-1.0                0  
+Sleepycat              0  
+UPL-1.0                0  
+Unicode-3.0            0  
+Unlicense              0  
+W3C-20150513           0  
+Watcom-1.0             0  
+Xnet                   0  
+ZPL-2.0                0  
+Zlib                   0  
+----- end counts -----
+
+WHAT THE COUNTS SHOW AND DO NOT SHOW. No approved text counted here says that its grant does not lapse for a failure to
+exercise it. The hits are of other kinds: "forfeit" in Artistic-2.0 (invalid instructions), "abandon" in none of the
+approved texts (CC0-1.0, which uses "waives, abandons, and surrenders", is not OSI-approved and is not counted). Texts that
+are not counted: CC-BY-4.0 and CC0-1.0 (not OSI-approved). 56 texts are not the whole approved list.
