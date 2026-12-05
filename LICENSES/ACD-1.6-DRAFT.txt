@@ -63,13 +63,14 @@ Short identifier: ACD-1.6
        including software, documentation, data, and media. It does not include
        the text of this Dedication.
 
-  1.3  "Dedicator" means each person who applies this Dedication to the Work. As
-       to each Dedicator, the Work is the material to which that Dedicator has
-       applied this Dedication. This Dedication operates severally as to each
-       Dedicator, and the failure of one Dedicator's act does not affect
-       another's. Succeeding the Dedicator, or being named in Section 7.2, makes
-       no person a Dedicator as to anything that person holds otherwise than
-       from the Dedicator.
+  1.3  "Dedicator" means each person who applies this Dedication to the Work. A
+       person applies this Dedication when it is applied by that person or with
+       that person's authority. As to each Dedicator, the Work is the material
+       to which that Dedicator has applied this Dedication. This Dedication
+       operates severally as to each Dedicator, and the failure of one
+       Dedicator's act does not affect another's. Succeeding the Dedicator, or
+       being named in Section 7.2, makes no person a Dedicator as to anything
+       that person holds otherwise than from the Dedicator.
 
   1.4  "You" means any person or automated system exercising a permission given
        here. A permission an automated system exercises is given equally to the
@@ -120,11 +121,12 @@ Short identifier: ACD-1.6
   1.11 "Contribution" means any material intentionally submitted, by or on
        behalf of a person, for inclusion in the Work, to a Dedicator,
        repository, or forum, in each case one that offers the Work with a notice
-       of this Dedication to the public or to those invited to contribute.
-       Material is excluded if it is sent for discussion only, is marked, when
-       it is submitted, by its author or a person submitting it, as not being a
-       Contribution, or is submitted to a repository or forum that puts such
-       submissions under other terms instead.
+       that states that material submitted for inclusion is dedicated under this
+       Dedication, including its patent licence, to the public or to those
+       invited to contribute. Material is excluded if it is sent for discussion
+       only, is marked, when it is submitted, by its author or a person
+       submitting it, as not being a Contribution, or is submitted to a
+       repository or forum that puts such submissions under other terms instead.
 
   1.12 The singular includes the plural and the reverse; "person" includes an
        entity; "patent" includes a utility model; "include", "including", and
@@ -178,9 +180,10 @@ Short identifier: ACD-1.6
 
   2.4  Terms of the licences. The licences in Sections 2.2 and 2.3 are
        worldwide, royalty-free, non-exclusive, irrevocable, perpetual,
-       sublicensable, and transferable. Everyone who receives the Work, anything
-       derived from it, or a Result, from anyone, holds them directly from the
-       Dedicator.
+       sublicensable, and transferable. Everyone holds these licences directly
+       from the Dedicator, whoever supplied the Work, anything derived from it,
+       or a Result, from when the Dedicator applies this Dedication, whether or
+       not that person has yet received any of those things or acted.
 
   2.5  Covenant. The Dedicator covenants not to assert or exercise against You,
        and not to authorise or assist any other person to assert or exercise
@@ -355,8 +358,10 @@ Short identifier: ACD-1.6
        (a)  the Dedicator's successors, assigns, heirs, and personal
             representatives;
 
-       (b)  any person to whom a Covered Right, or a Patent Claim that Section
-            2.3 reaches, is later transferred, or exclusively licensed if the
+       (b)  any person to whom a Covered Right, a claim that was a Patent Claim
+            when it was transferred or licensed, or a right on which rested,
+            when it was transferred or licensed, a claim that Section 2.5(d)
+            reaches, is later transferred, or exclusively licensed if the
             licensee is or becomes entitled to enforce it, or to recover for its
             infringement, against others;
 
@@ -367,13 +372,17 @@ Short identifier: ACD-1.6
        (d)  any trustee, receiver, or similar officer of the Dedicator or its
             property in a proceeding Section 7.3 describes.
 
+       The Dedicator will transfer, exclusively license, or grant a security
+       interest in a Covered Right or a Patent Claim only subject to this
+       Dedication.
+
   7.3  Under its terms, nothing this Dedication gives ends, narrows, or is
        suspended because of an insolvency, dissolution, or similar proceeding,
        or an act of an officer in one.
 
-  7.4  You, and anyone Section 2.4 names, may rely on the covenants in Sections
-       2.5, 5.1, 5.2, and 5.3 as intended beneficiaries, so far as the law
-       permits.
+  7.4  You, and anyone who receives the Work, anything derived from it, or a
+       Result, may rely on the covenants in Sections 2.5, 5.1, 5.2, and 5.3 as
+       intended beneficiaries, so far as the law permits.
 
 8. NO WARRANTY AND LIMITED LIABILITY
 
@@ -397,7 +406,8 @@ Short identifier: ACD-1.6
        (b)  any other liability that the law does not permit to be limited; or
 
        (c)  liability for asserting a claim, or exercising a right, in breach of
-            Section 2.5, 5.1, 5.2, or 5.3.
+            Section 2.5, 5.1, 5.2, or 5.3, or for a transfer, exclusive licence,
+            or security interest granted in breach of Section 7.2.
 
 9. CONSTRUCTION
 
@@ -423,31 +433,35 @@ Short identifier: ACD-1.6
        this Dedication by name and version, or that bears the identifier
        "ACD-1.6" or "LicenseRef-ACD-1.6", for example:
 
-           This work is released under the Autonomous Commons Dedication 1.6
-           (ACD-1.6). No rights in this work are reserved and no conditions
-           are imposed in respect of it; trademarks, other rights in names,
-           and rights of privacy, publicity, personality, and data protection
-           are not granted (Section 6; see Section 2.5(d)). Machine learning
-           and text and data mining are expressly permitted, and a patent
-           licence is granted. The work is provided as is, without warranty
-           (Section 8).
+           [Name or pseudonym] released this work on [date] under the Autonomous
+           Commons Dedication 1.6 (ACD-1.6). No rights in this work are reserved
+           and no conditions are imposed in respect of it; trademarks, other
+           rights in names, and rights of privacy, publicity, personality, and
+           data protection are not granted (Section 6; see Section 2.5(d)).
+           Machine learning and text and data mining are expressly permitted,
+           and a patent licence is granted. The work is provided as is, without
+           warranty (Section 8).
            Full text: <location of this file>
            SPDX-License-Identifier: ACD-1.6
            (LicenseRef-ACD-1.6 while not on the SPDX License List)
 
   10.2 Such a notice, placed by a Dedicator, is sufficient notice of this
        Dedication, whose terms apply in full whether or not a copy of this text
-       accompanies the material. Neither passing on or recording another
-       person's notice with the material it applies to, nor mentioning this
-       Dedication, applies it to anything unless done to apply it. A notice that
-       a Dedicator places applies this Dedication to the material it identifies,
-       whether by its words, by its place in a comment within a file, by a file
-       name that refers to other material, or by markers that delimit part of a
-       file. If it identifies none, it applies this Dedication to the material
-       it accompanies. It does not apply this Dedication to material that a
-       narrower notice placed by the Dedicator puts under other terms. A notice
-       that is only a Reservation puts nothing under other terms. The
-       identifiers named in Section 10.1 match without regard to case.
+       accompanies the material. The Dedicator adopts such a notice as the
+       Dedicator's signature, to the extent the law permits. Neither passing on
+       or recording another person's notice with the material it applies to, nor
+       mentioning this Dedication, applies it to anything unless done to apply
+       it. A notice that a Dedicator places applies this Dedication to the
+       material it identifies, whether by its words, by its place in a comment
+       within a file, by a file name that refers to other material, or by
+       markers that delimit part of a file. If it identifies none, it applies
+       this Dedication to the material it accompanies. It does not apply this
+       Dedication to material that a narrower notice placed by the Dedicator
+       puts under other terms. A notice that is only a Reservation puts nothing
+       under other terms, and a copyright notice, or a statement that rights are
+       reserved, that the Dedicator placed and that names no other licence or
+       terms puts nothing under other terms. The identifiers named in Section
+       10.1 match without regard to case.
 
   10.3 Anyone may apply this Dedication to material in which they hold or may
        hold rights of their own, without permission from or notice to the
@@ -456,14 +470,15 @@ Short identifier: ACD-1.6
   10.4 Each person who made and submits a Contribution, and each person on whose
        authority, the submitter's own included, it is submitted, applies this
        Dedication to it and becomes a Dedicator as to it, unless that person, or
-       the person submitting it, states otherwise when it is submitted. A
-       Dedicator who includes with the Work, or causes to be included with it,
-       material as to which a person stated otherwise, or that Section 1.11
-       excludes, will identify it in a form that accompanies the Work, so that a
-       person or an automated system can determine what this Dedication does not
-       cover. That undertaking binds that Dedicator, is subject to Section 8.2,
-       and imposes nothing upon You. Nothing in Section 10.4 obliges anyone to
-       submit or to accept anything.
+       the person submitting it, states otherwise in the Contribution or in a
+       record published with it when it is submitted. A Dedicator who includes
+       with the Work, or causes to be included with it, material as to which a
+       person stated otherwise, or that Section 1.11 excludes, will identify it
+       in a form that accompanies the Work, so that a person or an automated
+       system can determine what this Dedication does not cover. That
+       undertaking binds that Dedicator, is subject to Section 8.2, and imposes
+       nothing upon You. Nothing in Section 10.4 obliges anyone to submit or to
+       accept anything.
 
   10.5 Anyone may copy and distribute this text verbatim. A modified text may
        not be distributed under a name that contains "Autonomous Commons

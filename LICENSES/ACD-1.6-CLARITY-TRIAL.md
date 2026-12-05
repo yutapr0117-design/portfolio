@@ -458,7 +458,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **反例（ドシエ）**: —（待ち）
 **前例と法源（採掘・2026-12-04・写しは PR 7536・7538 と既存の rounds）**: 著作権法 63 条の 2（`rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt`）、特許法 99 条（*「通常実施権は、その発生後にその特許権若しくは専用実施権又はその特許権についての専用実施権を取得した者に対しても、その効力を有する。」*・本文 28 が `rounds/2026-11-19-jp-chosakukenho-19-20-30-4-tokkyoho-68-78-94-99-snapshot.txt` で確かめた）、UrhG 33 条 *"Ausschließliche und einfache Nutzungsrechte bleiben gegenüber später eingeräumten Nutzungsrechten wirksam."*、PatG 15 条 3 項、BGB 151 条、CDPA s.90(4)、Patents Act 1977 s.33（登録していない先の取引は、知らずに登録した後の取得者に負ける —— 「知らなかった」が要件）、Code civil 1199 *"Le contrat ne crée d'obligations qu'entre les parties."*、CPI L613-9 *"doivent, pour être opposables aux tiers, être inscrits sur un registre"*（登録の前でも、取得の時に知っていた第三者には対抗できる —— 英 s.33 と同じ型で、ACD の通知は公なので「知っていた」側に寄る）。承認済みの前例: UPL（2015）と MIT は *"to any person obtaining a copy"* —— 「写しを得た者」に向けて許し、「適用の時に全ての者について」と書く承認済みの形は見つかっていない。(a) の 2.4 の文は承認済みの形より一歩先の書き方になる —— 新しさ（B10）の材料にも、説明の負担にもなる。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +49・重複 −1。**割れ**: 2.4 の新しい文（適用の時・全ての者）と既存の文（*Everyone who receives …, holds them*）は、時点と範囲（受け取った者か全ての者か）で食い違って読める（読み B）。7.4 の *anyone Section 2.4 names* も「全ての者」へ広がる（参照の往復）。**閉じる案（機械層）**: 2 文を 1 文に —— *"Everyone holds them directly from the Dedicator from when the Dedicator applies this Dedication, whether or not that person has yet received the Work, anything derived from it, or a Result, or acted, and from whomever that person receives it."*
-**採否（合議）**: —（待ち）
+**採否（合議・議題 87・2026-12-05・5 / 0 / 0）**: **採った** —— 2.4 を *"Everyone holds these licences directly from the Dedicator, whoever supplied the Work, anything derived from it, or a Result, from when the Dedicator applies this Dedication, whether or not that person has yet received any of those things or acted."*、7.2 の末に担保までの約束、7.2(b) の循環の直し、7.4 を列で名指す、8.2(c) に 7.2 の違反。条件（機械層・採掘）: *from whomever* の掛かり・*any of them* の 2 義・7.4 の広がり・8.2(c) の L3 を語で閉じた。
 
 ## 19. T196 —— 寄与: 提出だけで献呈者になる 10.4 を、場の通知の明示か寄与者の積極の表示に結ぶ（束 L・3 席が独立に挙げた・T188・T192 と同じ条・2026-12-04・本文 28）
 
@@ -479,7 +479,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **反例（ドシエ）**: —（待ち）
 **前例と法源（採掘・2026-12-04・写しは PR 7536・7538 と既存の rounds）**: BGB 305c 条・305 条 2 項 *"Allgemeine Geschäftsbedingungen werden nur dann Bestandteil eines Vertrags, wenn der Verwender bei Vertragsschluss"*・308 条 5 号、Code civil 1119 *"n'ont effet à l'égard de l'autre que si elles ont été portées à la connaissance de celle-ci et si elle les a acceptées."*、CPI L131-2・L131-3、民法 548 条の 2 第 2 項。Specht v. Netscape は取れなかった（未確かめ）。承認済みの前例: Apache-2.0 §5 *"Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License"* —— 最も広く使われる形も沈黙の型。ただし宛先は *to the Licensor* で、場の通知ではない。(a) は Apache より寄与者に親切な形になる（逆側: 寄与の量が減る・B2）。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) と別段の表示の場所で +23。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 87・2026-12-05・5 / 0 / 0）**: **採った (a) と別段の表示の場所**。条件（統合・ドシエ）: このリポジトリの寄与の場の通知を 1.6 の適用の日に直す手順（CHANGELIST）・ADOPTING に 1 段。
 
 ## 20. T197 —— 人格権の同意を、行為の列挙と「意に沿う」の宣言で具体にする（束 L・3 席が独立に挙げた・T191 と同じ条・2026-12-04・本文 28）
 
@@ -522,7 +522,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **反例（ドシエ）**: —（待ち）
 **前例（採掘・2026-12-04）**: **有利な前例が在る** —— Unicode License v3 の審査で、提出者の Smith 氏 2023-08-23 の理由の 3 *"The "All rights reserved" statement has been removed, as it is no longer required under Berne and is also misleading given the permissive nature of the license."*（`rounds/2017-11-license-review-unicode-data-files-observed-1of3.txt`・写しでは引用符が ? に化けている）。同じ文は 2023-11-12 の委員会の通（その時の委員長 Chestek 氏）にも在る。Perens 氏 2024-01-29（SADL）*"Although "All Rights Reserved" was necessary once, all rights are now reserved automatically the moment pen is set to paper"*。承認された版で、決める側の通った理由が「許容型と並ぶと誤解を招く」。逆側: Unicode は文を消したのであって、残っている表示の効果を本文で決めた例ではない。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +22。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 87・2026-12-05・5 / 0 / 0）**: **採った** —— *that the Dedicator placed* を入れた形（ドシエ）。10.2 の Reservation の文に続けた。
 
 ## 22. T199 —— 職務上の作品: 権限ある者による適用を、権利を持つ者の適用とする規則が 1.3 に無い（束 L・席 3 H5・2026-12-04・本文 28）
 
@@ -541,7 +541,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **反例（ドシエ）**: —（待ち）
 **前例と法源（採掘・2026-12-04・写しは PR 7536・7538 と既存の rounds）**: 著作権法 15 条 2 項（jurisdictions の写し）、民法 109 条（1 項の本文とただし書・PR 7538）。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +17（1.3 の第 1 文の後）。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 87・2026-12-05・5 / 0 / 0）**: **採った** —— 1.3 の第 2 文。逆側（一般の方針と授権・表見代理）は一覧の 1.6-15 と UNIQUE-READING §19.5。
 
 ## 23. T200 —— 特許の許諾の逃げ道: 1.7 の *at the time in question*・共有・譲渡の後の請求項（束 L・席 1 H2・席 3 M8・台帳 LH-28・T187 と同じ条・2026-12-04・本文 28）
 
@@ -581,7 +581,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **反例（ドシエ）**: —（待ち）
 **前例と法源（採掘・2026-12-04・写しは PR 7536・7538 と既存の rounds）**: 17 U.S.C. 205 条 (e)、E-SIGN 15 U.S.C. 7006(5) *"an electronic sound, symbol, or process, attached to or logically associated with a contract or other record"* … *"and executed or adopted by a person with the intent to sign the record."* と 7001(a)(1) *"may not be denied legal effect, validity, or enforceability solely because it is in electronic form"*、CDPA s.87(2)、民法 550 条。承認済みの前例: UPL・MIT・ECL 1.0 は通知の雛形に *"Copyright (c) <year> <copyright holders>"* を置く —— 許諾者の名と年が通知の一部になる形は承認済みに多く、(a) はこの型に揃う。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +20（例の [Name] と [date]・署名の文は 10.1 の末）。未定義の大文字 0 → 1 は例の *[Name]*（雛形の穴）。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 87・2026-12-05・5 / 0 / 0）**: **採った** —— 例は *[Name or pseudonym]*（ドシエ）、署名の文は例の外の 10.2 の第 2 文（機械層）。*so far as* は「いまの状態」の語と読まれる（468r）ので *to the extent the law permits* にした。*adopts* は E-SIGN 7006 条 (5) の *adopted* に揃う（採掘）。
 
 ## 25. T202 —— 6.5 の「6 は他の条が与えるものを減らさない」と、他の条を限る 6.1・6.4 のどちらが例外か（束 L・台帳 LH-26・HIGH・L1・2026-12-04・本文 28）
 
@@ -626,7 +626,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **反例（ドシエ）**: —（待ち）
 **前例（採掘・2026-12-04）**: T202 と同じ —— 「内部の矛盾」の型だけで、個別の前例は 0。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +11。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 87・2026-12-05・5 / 0 / 0）**: **採った** —— 2.5(d) の請求は「譲渡・許諾の時に届いていた」で決める（T195 の 7.2(b) と同じ循環・機械層）。
 
 ## 27. T204 —— 語形の揺れ: 同じことを違う語で言う所（束 L の L2・機械層の数 PR 7535 の (F)(G)・2026-12-04・本文 28）
 
