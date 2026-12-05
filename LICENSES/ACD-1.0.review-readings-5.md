@@ -48,7 +48,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| [*"Every license we approve imposes a cost on all software distributors,"*](rounds/2007-11-license-discuss-nelson-every-licence-a-cost-observed.txt#L38-L38)（2007-11-15・同じ通は Simplified BSD と FreeBSD の両方を承認する意味は無いと続ける）| Nelson 氏（当時の license approval committee の委員長）| **不利（B2・B10）**。新しいライセンスはそれだけで費用であり、既存と同じ効果なら承認の理由が無い。ACD は既存に無い効果（B10 の G1）を示す必要がある |
+| [*"Every license we approve imposes a cost on all software distributors,"*](rounds/2007-11-license-discuss-nelson-every-licence-a-cost-observed.txt#L38-L38)（2007-11-15・同じ通は Simplified BSD と FreeBSD の両方を承認する意味は無いと続ける）| Nelson 氏（当時の license approval committee の委員長）| **不利（B2・B10）**。Nelson 氏が費用を負うと述べたのは、承認したライセンスを扱うソフトウェア頒布者である。提出者が新しい文書を起草する費用とは異なり、既存と同じ効果なら承認の理由が無い。ACD は既存に無い効果（B10 の G1）を示す必要がある |
 | *"One of the guiding principles in recent years for OSI's approval of open source licenses has been the demonstration of uniqueness."*（2007-04-04）| Rosen 氏 | Rosen 氏が当時の指針の一つとして挙げたのは、独自性を示すことだった。ACD の比較対象と主張する効果は B10 に示す。2007 年の発言はその比較結果を検証したものではない。独自性は ACD が答えるべき問いとして残り、答えは B10 の承認済み 141 本との比較に置いている |
 | *"I would agree that "GPLv2 or later" is outside our scope, because we cannot predict whether future versions of the GPL will be OSD-compliant or not."*（2007-12-15）| Tiemann 氏 | **有利**。ACD は「or later」の条を持たない（新しい版は §16.4・§16.5 の Steward が新しい名と識別子で出し、前の版の適用は §2.2 で変わらない）。審査は提出された 1 つの本文に対して閉じる |
 
