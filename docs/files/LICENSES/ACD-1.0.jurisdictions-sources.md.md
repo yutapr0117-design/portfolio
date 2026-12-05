@@ -1,8 +1,8 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-sources.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-02
-last-updated: 2026-12-02
+last-updated: 2026-12-05
+last-updated: 2026-12-05
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (元の文書)
 ---
 
@@ -29,6 +29,8 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (元の文書)
 - ドイツの研究 TDM の留保不要という説明をプログラム自体の分析へ広げない。UrhG 69d 条 6 項の 60d 条からの除外と、4 項・44b 条の別経路を区別する（2026-12-01・AI による公式本文の直接照合）。
 
 法的助言ではない。元の文書の §10（この文書の限界）がこの文書にも当たる。
+
+**2026-12-05**: §9d 以降を `ACD-1.0.jurisdictions-sources-2.md` へ無改変で移した（この冊が行の予算 400 を越えたため）。新しい照合の節は 2 冊目の末尾へ。
 
 ## Change impact
 
