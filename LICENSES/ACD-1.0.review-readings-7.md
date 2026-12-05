@@ -496,7 +496,7 @@ ACD は確定した版の本文をバイトで動かさず（`FROZEN.md`・Check
 | 発言 | 誰が | 向き |
 | :-- | :-- | :-- |
 | *"So really the only legally operative language you have is a poor attempt at rewriting the MIT license."* | Pamela Chestek 氏 2026-03-29（`license-discuss`・AIAL v2。同じ通の「1 つの文書に 3 つの目的」の部分は against #105 に在る） | **不利。** 法的に作用する唯一の部分が MIT の不出来な書き直しだ、という批判である。ACD の独自性を示すには、目的を説明する文と、既存の許諾に対して実際の法的効果を加える条項を区別する |
-| *"It's not the writing style that is the problem, it is the inexactness with which it is done that is the problem."*、Blue Oak を *"a plain language license written by … all highly skilled open source lawyers"* と呼ぶ | Chestek 氏 2026-06-09（Mutualist・§1.491） | 平易な語の書き直しそのものは問わない。問うのは正確さと、書く人の技量 |
+| *"It's not the writing style that is the problem, it is the inexactness with which it is done that is the problem."*、Blue Oak を *"a plain language license written by … all highly skilled open source lawyers"* と呼ぶ | Chestek 氏 2026-06-09（Mutualist・§1.491） | 平易な語の書き直しそのものは問わない。Mutualist への具体的な批判は表現の不正確さである。Blue Oak の起草者の経験は平易な起草の比較例として挙げたもので、起草者の肩書だけで ACD の文面の正確さを判定する基準にはならない |
 | *"No existing license boasted all of those features, particularly including plain language drafting and a strong patent grant, so we wrote this one."* | Luis Villa 氏 2023-11（Blue Oak の `license-review` の提出の通。Blue Oak は 2024 年に承認） | **提出者は平易な起草と強い特許許諾の組合せを gap として説明した**。どの単一の先行本文に何を足したか、またそれが承認の決め手だったかは、この引用では示していない |
 
 **読み。** 走査の範囲では、効果を変えずに短くしただけの書き直しを受け入れた決める側の文は見つからなかった。Blue Oak の提出文は法律家による起草を開示し、複数の先行ライセンスと比べた特長の組合せを述べていた。[2024-01-19 の理事会議事録](https://opensource.org/meeting-minutes/2024-01-19)は委員会の勧告を受けて承認したことを記録するが、法律家の起草や特許許諾の追加を独立した承認条件とは述べていない。2026 年に決める側が見た書き直しは「出来の悪い書き直し」と呼ばれた。Perens 氏 2017-10-23 の、同じ効果で短いだけのライセンスの承認は *"an active disservice"* という文は B3 に在る。
