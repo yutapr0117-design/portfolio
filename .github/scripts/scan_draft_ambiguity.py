@@ -291,6 +291,18 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     >>> cases['14.2'] = cases['14.2'].replace('does not limit:', 'does limit:')
     >>> limiter_gaps(cases)[0][2]
     ['5.1', '2.5', '8.6']
+
+    本文が約束と名指す条 (7.4 の "the covenants in Sections …") は、主語の型に当たらなくても約束に数える (2026-12-05):
+
+    >>> declared = {'3.1': 'The Dedicator has made no reservation and will make none.',
+    ...             '5.1': promise['5.1'], '7.4': 'Anyone may rely on the covenants in Sections 3.1 and 5.1.',
+    ...             '8.2': 'THE DEDICATOR IS NOT LIABLE ARISING OUT OF THIS DEDICATION. Section 8.2 does not limit: '
+    ...                    '(c) liability for asserting a claim in breach of Section 5.1.'}
+    >>> limiter_gaps(declared)[0][2]
+    ['3.1']
+    >>> declared['8.2'] = declared['8.2'].replace('of Section 5.1.', 'of Section 3.1 or 5.1.')
+    >>> limiter_gaps(declared)
+    []
     """
     out = []
     # 責任を外す条だけ (保証の否認と依拠の否認は約束の違反の責任を外さないので数えない・初版は §6.3 と §13.2 で 26 件の雑音)
@@ -300,6 +312,13 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
                 if re.search(r"\bDedicator(?:'s)?(?: further| also| irrevocably)? (?:covenants?|will not|undertakes?|agrees? not)\b", v)
                 # 名詞の「undertaking」で Dedicator を縛る条も約束 (2026-11-19・2f: §2.6 "This undertaking binds that Dedicator" を見落とした)
                 or re.search(r"\b(?:undertaking|covenant|promise) binds (?:only )?(?:that|the) Dedicator\b", v)]
+    # 本文が自分で約束と呼ぶ条も数える (2026-12-05・統合の依頼・議題 90 の T209): 7.4 の "the covenants in Sections 2.5, 5.1, … and 7.5"
+    #   が名指す条。主語の型 (Dedicator covenants / will not …) に当たらない約束 (T209 の 3.1 *and will make none*) は、8.2(c) の例外の
+    #   列から落としても黙っていた。名指しは約束の集合を広げるだけで、例外を閉じる側 (does not limit … in breach of …) の読みは変えない
+    declared = {n for v in flat.values()
+                for grp in re.findall(r"\bcovenants? in Sections? (\d+\.\d+(?:(?:, | or | and |, or |, and )\d+\.\d+)*)", v)
+                for n in re.findall(r"\d+\.\d+", grp)}
+    promises += [k for k in sorted(declared, key=lambda s: tuple(map(int, s.split(".")))) if k in flat and k not in promises]
     for lk in limiters:
         # 同じ節の他の条が置く例外も数える (T83 は §14.1 の免責の例外を §14.2 に置いた)。
         sib = " ".join(v for c, v in flat.items() if c.split(".")[0] == lk.split(".")[0])

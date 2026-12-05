@@ -607,6 +607,15 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 
+_MUTATIONS_TAIL.append({
+    "name": "Check 468ab: 草案の §7.4 が約束と名指す条の 5.3 を 4.1 に替える —— 本文が約束と呼ぶのに §8.2(c) の例外の列が名指さない条が"
+            "できる。主語の型 (Dedicator covenants …) だけで約束を数えていた間は黙った (2026-12-05・統合の依頼・議題 90 の T209 の 3.1 の型)",
+    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
+    "find": "       5.1, 5.2, 5.3, and 7.5 as intended beneficiaries",
+    "replace": "       5.1, 5.2, 4.1, and 7.5 as intended beneficiaries",
+    "check": CHECK,
+})
+
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
