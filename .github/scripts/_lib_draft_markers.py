@@ -51,7 +51,7 @@ EFFECT_MARKERS_468U = (
     # 1.4 §8.2・§10.4: 特許訴訟でも終わらない
     ("4.1", "for any reason, including litigation by You against anyone"),
     # 1.4 §4.6・§5.3: 受け手は Dedicator から直接
-    ("2.4", "from anyone, holds them directly from the Dedicator"),
+    ("2.4", "holds these licences directly from the Dedicator, whoever supplied"),  # 議題 87 の T195 (2026-12-05・1 文の 2.4)
     # 1.4 §5.1・§5.2(d)・§8.6・§12.2: 第三者を通じた主張と、行使 (T115)
     ("2.5", "not to authorise or assist any other person to assert or exercise"),
     ("2.5", "any Patent Claim that Section 2.3 reaches"),
