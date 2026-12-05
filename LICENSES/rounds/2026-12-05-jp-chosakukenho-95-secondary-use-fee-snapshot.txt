@@ -1,0 +1,24 @@
+Source: https://laws.e-gov.go.jp/api/1/articles;lawId=345AC0000000048;article=95
+Law: 著作権法（昭和四十五年法律第四十八号）
+Articles: 著作権法 第九十五条 (1 sections below; 8 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-05 00:40:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 124ff691a2521be3c47bb4d2b57f0d54fa9b4c1fb032849e9363eaff72bf337a (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 3.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 著作権法 第九十五条 (商業用レコードの二次使用) =====
+「当該実演（第七条第一号から第六号までに掲げる実演で著作隣接権の存続期間内のものに限る。次項から第四項までにおいて同じ。）に係る実演家に二次使用料を支払わなければならない。」
+「第一項の二次使用料を受ける権利は、国内において実演を業とする者の相当数を構成員とする団体（その連合体を含む。）でその同意を得て文化庁長官が指定するものがあるときは、当該団体によつてのみ行使することができる。」
+「第五項の団体は、権利者から申込みがあつたときは、その者のためにその権利を行使することを拒んではならない。」
+「第五項の団体は、前項の申込みがあつたときは、権利者のために自己の名をもつてその権利に関する裁判上又は裁判外の行為を行う権限を有する。」
+「文化庁長官は、第五項の団体に対し、政令で定めるところにより、第一項の二次使用料に係る業務に関して報告をさせ、若しくは帳簿、書類その他の資料の提出を求め、」
+「第五項の団体が同項の規定により権利者のために請求することができる二次使用料の額は、毎年、当該団体と放送事業者等又はその団体との間において協議して定めるものとする。」
+「前項の協議が成立しないときは、その当事者は、政令で定めるところにより、同項の二次使用料の額について文化庁長官の裁定を求めることができる。」
+「第六十七条第七項（第一号に係る部分に限る。）及び第八項、第六十八条第三項、第七十条、第七十一条（第二号に係る部分に限る。）並びに第七十二条から第七十四条までの規定は、前項の裁定及び二次使用料について準用する。」
+（注）URL: https://laws.e-gov.go.jp/api/1/articles;lawId=345AC0000000048;article=95 。逐語の片は順に、第一項の後半・第五項・第七項・第八項・第九項の前半・第十項・第十一項・第十二項の第一文。要約で返ったもの: 第一項の前半は、放送事業者等が商業用レコードを用いて放送・有線放送を行ったときの支払の義務の要件。第二項〜第四項は条約の締約国の範囲と期間。第六項は指定の団体の要件（営利を目的としない・任意の加入と脱退・平等の議決権・業務の遂行の能力）。第九項の後半は文化庁長官の勧告。第十二項の第二文は準用の読み替え。第十三項は独占禁止法の適用除外（ただし書つき）、第十四項は政令への委任。
+（注）施行日・最終改正・未施行の改正の情報: API の応答（DataRoot / Result / ApplData / LawContents）に、その属性も注記も無い（LawNum も空）。だからこの写しは、この条文がいつ時点の本文かを示さない。未施行の改正が 95 条を変えるかは、この写しでは確かめられない。
+（注）取得時刻は 2026-12-05 00:39〜00:41 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 00:40 UTC はその幅の中の 1 点で、測った時刻ではない。
