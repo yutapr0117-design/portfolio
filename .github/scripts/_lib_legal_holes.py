@@ -27,6 +27,33 @@ def ledger_path(licenses: Path, version: str) -> Path:
     return licenses / f"ACD-{version}-LEGAL-HOLES.md"
 
 
+def ledger_paths(licenses: Path, version: str) -> list[Path]:
+    """台帳の冊の全部: 本冊 (ACD-<版>-LEGAL-HOLES.md) と、続きの冊 (ACD-<版>-LEGAL-HOLES-<名>.md・閉じた行の冊など)。
+    2026-12-05 (ドシエの頼み): 本冊が byte の advisory (160,000) の手前に来たので、閉じた行を 2 冊目へ移しても、数え・閉じた根拠の照らし・
+    次の手の口・入口の数が両方を読む。本冊が無ければ空 (続きの冊だけでは台帳と見ない)。"""
+    main = ledger_path(licenses, version)
+    if not main.exists():
+        return []
+    return [main] + sorted(p for p in licenses.glob(f"ACD-{version}-LEGAL-HOLES-*.md") if p.is_file())
+
+
+def ledger_text(licenses: Path, version: str) -> str:
+    """全部の冊の文をつないだもの (行は冊をまたいで 1 つの台帳として数える)。"""
+    return "\n".join(p.read_text(encoding="utf-8") for p in ledger_paths(licenses, version))
+
+
+def duplicate_rows(licenses: Path, version: str) -> list[str]:
+    """2 冊以上に在る LH の番号 (閉じた行を移したのに本冊から消し忘れた形)。"""
+    seen: dict[str, str] = {}
+    out = []
+    for p in ledger_paths(licenses, version):
+        for r in rows(p.read_text(encoding="utf-8")):
+            if r["LH"] in seen and seen[r["LH"]] != p.name:
+                out.append(f"{r['LH']} が {seen[r['LH']]} と {p.name} の両方に在る")
+            seen.setdefault(r["LH"], p.name)
+    return out
+
+
 def rows(text: str) -> list[dict[str, str]]:
     out = []
     for line in text.splitlines():
@@ -89,7 +116,9 @@ LAW_WORDS = re.compile(r"\b(?:to the (?:fullest|maximum|greatest) extent (?:the 
                        r"applicable law|cannot be (?:waived|excluded)|statut\w+|mandatory|non-waivable|waiv\w+|irrevocab\w+|liab\w+)", re.I)
 
 
-NEXT_STEP = re.compile(r"\bT\d+|^(?:本文|採掘|ドシエ|統合|機械層)へ")
+# 「案」の欄の頭の「<持ち場>へ」に加え、欄の途中の「**次の手（議題 92）**: <持ち場>へ」も読む (2026-12-05・ドシエの頼み:
+#   頭だけを読んでいたので、途中に次の手を書いた 6 行 —— LH-17・21・25・46・52・54 —— を「次の手が無い」と数えた)
+NEXT_STEP = re.compile(r"\bT\d+|(?:^|次の手[^:：|]{0,20}[:：]\**\s*)(?:本文|採掘|ドシエ|統合|機械層)へ")
 
 
 def no_next_step(text: str) -> list[str]:
@@ -127,6 +156,37 @@ def rows_by_reading(text: str) -> tuple[dict[str, int], list[str]]:
         else:
             nodate.append(r["LH"])
     return dict(sorted(c.items())), nodate
+
+
+# 読みの回 (2026-12-05・ドシエの頼み・議題 92 の (3)): 発見元の欄の「N 回目・YYYY-MM-DD」(ドシエが揃えた書き方)。
+#   行の回は、その形の最も早い回 (前の回で見つけた行を後の回で見つけ直しても、後の回の新しい行に数えない)。
+#   「LH-8 の 1 回目（…）から分けた・2 回目・…」の行は、分けた回 (2 回目) の新しい行。重さは欄の（HIGH）（MEDIUM）（LOW）の最も重いもの
+ROUND = re.compile(r"(\d+) 回目・(20\d\d-\d\d-\d\d)")
+SEVERITY = ("HIGH", "MEDIUM", "LOW")
+
+
+def rows_by_round(text: str) -> tuple[dict[int, dict[str, int]], list[str]]:
+    """{回: {"行": n, "HIGH": a, "MEDIUM": b, "LOW": c, "重さ無し": d}} と、回の書き方の無い行。"""
+    out: dict[int, dict[str, int]] = {}
+    none = []
+    for r in rows(text):
+        if "_bad" in r:
+            continue
+        rs = [int(m.group(1)) for m in ROUND.finditer(r["発見元"])]
+        if not rs:
+            none.append(r["LH"])
+            continue
+        sev = next((s for s in SEVERITY if f"（{s}）" in r["発見元"]), "重さ無し")
+        d = out.setdefault(min(rs), {"行": 0, "HIGH": 0, "MEDIUM": 0, "LOW": 0, "重さ無し": 0})
+        d["行"] += 1
+        d[sev] += 1
+    return dict(sorted(out.items())), none
+
+
+def exhausted(by_round: dict[int, dict[str, int]]) -> bool:
+    """議題 92 (3): 同じ型の読み手の 2 回続けての読みで、新しい HIGH・MEDIUM の行が 0 (最後の 2 回とも)。回が 2 つに満たなければ偽。"""
+    last = [by_round[k] for k in sorted(by_round)[-2:]]
+    return len(last) == 2 and all(d["HIGH"] + d["MEDIUM"] == 0 for d in last)
 
 
 def uncovered_law_clauses(clauses: dict[str, str], text: str) -> list[str]:
@@ -179,7 +239,7 @@ def entrance_sites(root: Path, today: str | None = None) -> tuple[list[dict], li
     led = ledger_path(L, v)
     if not led.exists():
         return [], []
-    real = ledger_counts(led.read_text(encoding="utf-8"))
+    real = ledger_counts(ledger_text(L, v))  # 続きの冊 (閉じた行の冊など) も数える
     today = today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     sites, probs = [], []
     for name in ENTRANCE:
@@ -243,17 +303,22 @@ def advisory(root: Path) -> tuple[bool, str]:
     led = ledger_path(L, v)
     if not led.exists():
         return True, f"ACD-{v} の台帳 (LEGAL-HOLES) は置かれていない"
-    text = led.read_text(encoding="utf-8")
+    vols = ledger_paths(L, v)
+    text = ledger_text(L, v)
     trial = "\n".join(p.read_text(encoding="utf-8") for p in sorted(L.glob("ACD-*TRIAL*.md")))
     cl = clauses(drafts[0].read_text(encoding="utf-8"))
     errs = problems(text, cl, trial, root)
+    errs += duplicate_rows(L, v)
     errs += [f"閉じた根拠の引用が草案に無い {x}" for x in closed_basis_missing(text, cl)]
     unc = uncovered_law_clauses(cl, text)
     nxt = no_next_step(text)
-    head = (f"ACD-{v} の台帳: {summary(text)}・法に預けた条のうち L4 の行が覆わない条 {len(unc)}" + (f" {unc}" if unc else "")
+    head = (f"ACD-{v} の台帳" + (f"（{len(vols)} 冊）" if len(vols) > 1 else "") + f": {summary(text)}・法に預けた条のうち L4 の行が覆わない条 {len(unc)}" + (f" {unc}" if unc else "")
             + f"・次の手の無い開いている行 {len(nxt)}" + (f" {nxt}" if nxt else ""))
     byday, nodate = rows_by_reading(text)
     head += "・読みごとの新しい行 " + " / ".join(f"{d}: {n}" for d, n in byday.items()) + f"（発見元に日付の無い行 {len(nodate)}）"
+    byr, noround = rows_by_round(text)
+    head += ("・読みの回ごとの新しい行 " + " / ".join(f"{k} 回目 {d['行']}（HIGH {d['HIGH']}・MEDIUM {d['MEDIUM']}・LOW {d['LOW']}）" for k, d in byr.items())
+             + f"（回の書き方の無い行 {len(noround)}）・2 回続けて新しい HIGH・MEDIUM 0: " + ("満たす" if exhausted(byr) else "まだ"))
     return (not errs, head + ("" if not errs else f" —— 照らしの外れ {len(errs)}: {errs[:6]}"))
 
 
@@ -299,6 +364,27 @@ def selftest_errors() -> list[str]:
         errs.append("読みごとの新しい行の数え")
     if no_next_step(head + ok) != ["LH-4"]:  # LH-1 は T187・LH-4 は「—」(開いている・起草の問い)
         errs.append(f"次の手の無い開いている行: {no_next_step(head + ok)}")
+    mid = ok.replace("| — | 開いている（起草の問い・欠陥ではない） |", "| 読みの結び。**次の手（議題 92）**: 統合へ（合議） | 開いている（起草の問い・欠陥ではない） |")
+    if no_next_step(head + mid) != []:
+        errs.append(f"欄の途中の「次の手: <持ち場>へ」を読まない: {no_next_step(head + mid)}")
+    rd = (ok.replace("| y | 全般 | — | T187 |", "| 2 回目・2026-12-05・席 1 4（HIGH）・席 2 M7（MEDIUM） | 全般 | — | T187 |", 1)
+            .replace("| y | DE | rounds/law.txt | 本文へ |", "| LH-1 の 1 回目（2026-12-04）から分けた・2 回目・2026-12-05・席 4 M2（MEDIUM） | DE | rounds/law.txt | 本文へ |", 1)
+            .replace("| y | 全般 | — | — | 開いている（起草の問い", "| 1 回目・2026-12-04・席 2 L3（LOW）・2 回目・2026-12-05・席 1 9（HIGH） | 全般 | — | — | 開いている（起草の問い", 1))
+    byr, nor = rows_by_round(head + rd)
+    if (byr.get(2, {}).get("行"), byr.get(2, {}).get("HIGH"), byr.get(2, {}).get("MEDIUM"), byr.get(1, {}).get("行"), len(nor)) != (2, 1, 1, 1, 4):
+        errs.append(f"読みの回ごとの数え (最も早い回・分けた行・重さ): {byr} / 回の無い行 {nor}")
+    if exhausted(byr) or not exhausted({1: {"HIGH": 0, "MEDIUM": 0}, 2: {"HIGH": 0, "MEDIUM": 0}}) or exhausted({2: {"HIGH": 0, "MEDIUM": 0}}):
+        errs.append("2 回続けて新しい HIGH・MEDIUM 0 の判定")
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        L = Path(td)
+        (L / "ACD-9.6-LEGAL-HOLES.md").write_text(head + ok, encoding="utf-8")
+        (L / "ACD-9.6-LEGAL-HOLES-CLOSED.md").write_text(head + "| LH-9 | L1 | 9.3 | x | y | 全般 | — | — | 閉じた（効果が 1 つに決まる） |\n", encoding="utf-8")
+        if ledger_counts(ledger_text(L, "9.6")) != (8, 4, 2, 2) or duplicate_rows(L, "9.6"):
+            errs.append(f"続きの冊を数えない: {ledger_counts(ledger_text(L, '9.6'))}")
+        (L / "ACD-9.6-LEGAL-HOLES-CLOSED.md").write_text(head + "| LH-5 | L1 | 9.3 | x | y | 全般 | — | — | 閉じた（効果が 1 つに決まる） |\n", encoding="utf-8")
+        if not duplicate_rows(L, "9.6"):
+            errs.append("2 冊に在る同じ LH の番号を拾わない")
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
     errs += entrance_selftest_errors()  # 入口の数の文 (議題 82・2026-12-05)
@@ -314,7 +400,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {16 - len(e)} passed / 16")
+        print(f"legal-holes self-test: {20 - len(e)} passed / 20")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)
