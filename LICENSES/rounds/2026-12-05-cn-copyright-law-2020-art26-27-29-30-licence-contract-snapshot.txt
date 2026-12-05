@@ -1,0 +1,42 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/21065
+Law: 中华人民共和国著作权法（2020 年 11 月 11 日修正）
+Articles: 第二十六条, 第二十七条, 第二十九条, 第三十条 (4 sections below; 18 lines of verbatim passages, 6 note lines)
+Retrieved: 2026-12-05 13:44:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: f788e4f0d42f112161cb056f514848bf07647e6413a93d3e7081634bb1145d39 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.2, 2.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 中华人民共和国著作权法 第二十六条 (许可使用合同) =====
+「使用他人作品应当同著作权人订立许可使用合同，本法规定可以不经许可的除外。」
+「许可使用合同包括下列主要内容：」
+「（一）许可使用的权利种类；」
+「（二）许可使用的权利是专有使用权或者非专有使用权；」
+「（三）许可使用的地域范围、期间；」
+「（四）付酬标准和办法；」
+「（五）违约责任；」
+「（六）双方认为需要约定的其他内容。」
+（注）26 条の全文。
+===== 中华人民共和国著作权法 第二十七条 (权利转让合同) =====
+「转让本法第十条第一款第五项至第十七项规定的权利，应当订立书面合同。」
+「权利转让合同包括下列主要内容：」
+「（一）作品的名称；」
+「（二）转让的权利种类、地域范围；」
+「（三）转让价金；」
+「（四）交付转让价金的日期和方式；」
+「（五）违约责任；」
+「（六）双方认为需要约定的其他内容。」
+（注）27 条の全文。
+===== 中华人民共和国著作权法 第二十九条 (未明确许可的权利) =====
+「许可使用合同和转让合同中著作权人未明确许可、转让的权利，未经著作权人同意，另一方当事人不得行使。」
+（注）29 条の全文。
+===== 中华人民共和国著作权法 第三十条 (付酬标准) =====
+「使用作品的付酬标准可以由当事人约定，也可以按照国家著作权主管部门会同有关部门制定的付酬标准支付报酬。」
+（注）30 条の第 1 文。第 2 文（要約）: 当事者の定めがはっきりしないときは、国の主管部門の定めた基準で報酬を払う。
+（注）取得時刻は 2026-12-05 13:44〜13:45 UTC の間（取得したエージェントを送ったのは date -u の 13:44:15 の後で、13:44:55 より前に返った）。ヘッダの Retrieved の 13:44 UTC はその幅の中の 1 点で、測った時刻ではない。
+（注）URL: https://www.wipo.int/wipolex/en/legislation/details/21065 （WIPO Lex・HTTP 200・中国語の本文は頁に HTML のまま載る・題の行「中华人民共和国著作权法 (2020年11月11日修正)」）。条の番号は 2020 年の本文の番号。全国人大の頁（npc.gov.cn・flk.npc.gov.cn）では照らしていない。10 条・22 条の写しは rounds/2026-11-30-cn-copyright-law-10-22-ncac-snapshot.txt と rounds/2026-12-05-seat4-moral-rights-canada-brazil-china-snapshot.txt に在る。
