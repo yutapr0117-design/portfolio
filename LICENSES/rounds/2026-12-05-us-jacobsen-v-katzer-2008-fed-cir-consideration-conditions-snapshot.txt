@@ -1,0 +1,22 @@
+Source: https://www.cafc.uscourts.gov/opinions-orders/08-1001.pdf
+Law: Jacobsen v. Katzer, 535 F.3d 1373 (Fed. Cir. 2008), No. 2008-1001
+Articles: No. 2008-1001 (1 sections below; 6 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-05 14:24:00 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 0552f5dd05d066c4681515c0d59ba595b3137d6549e2101e93a52c9659c76122 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.4, 4.1, 5.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Jacobsen v. Katzer, 535 F.3d 1373 (Fed. Cir. 2008), No. 2008-1001 (consideration in open source licensing; conditions) =====
+"The lack of money changing hands in open source licensing should not be presumed to mean that there is no economic consideration, however."
+"There are substantial benefits, including economic benefits, to the creation and distribution of copyrighted works under public licenses that range far beyond traditional license royalties."
+"For example, program creators may generate market share for their programs by providing certain components free of charge."
+"Similarly, a programmer or company may increase its national or international reputation by incubating open source projects."
+"Copyright holders who engage in open source licensing have the right to control the modification and distribution of copyrighted material."
+"Having determined that the terms of the Artistic License are enforceable copyright conditions, we remand"
+（注）取り出し: 連邦巡回区控訴裁判所の判決の PDF（https://www.cafc.uscourts.gov/opinions-orders/08-1001.pdf ・HTTP 200・www の無い host は TLS の証明書の検証で失敗した）。PDF の bytes の sha256 は 07b1a7dbf9da6f5b74feb5a8128341966e4ff2779aa2e8beba8c5cb7936de101（65,735 バイト）。repo の pdf_text.py で手元で取り出した（字化け 0）。取り出しが語の中に入れた空白（"ther e"・"considerat ion"・"cr eation"・"r ange"・"reput ation"・"lic ensing"・"materi al"・"t he"）はつないだ。片は判決の 7 頁あたり（約因）と、結論の段（条件）から取った。
+（注）読みの限り（要約ではなく、この写しの範囲の言い方）: 裁判所が経済上の約因として挙げる例は、許諾者の側の利益（市場の占有・評判・改良）である。受け手の義務を約因とする議論とは別の筋で、受け手に条件を課さないこと（ACD 1.6 草案 4.1）では塞がれない。ただしこの文は、Artistic License の条件が著作権の条件として執行できるかを決めた判決の中の文で、無償の許諾が撤回できるかを決めたものではない。
+（注）取得時刻: PDF は 2026-12-05 14:24:34 UTC に保存された（取得の道具が保存した file の名の数）。
