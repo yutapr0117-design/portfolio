@@ -201,7 +201,40 @@ def failure_excerpt(stdout: str, stderr: str, limit: int = 4) -> str:
 
 
 SLOW_SECONDS = 30   # 489d: 上限 (LIMIT_SECONDS) の半分。1 本だけで測った時間で鳴らす
+SAMPLE_ROWS = 4     # mutation-probe の速い経路で、表を回す道具そのものを打つ mutation に回す行の数 (rows_for_target)
 LIMIT_SECONDS = 60  # 489: 1 行の上限
+
+
+def rows_for_target(rows, scripts, target: str):
+    r"""mutation-probe の速い経路 (CHECK489_TARGET・2026-12-05): mutation を当てた file を名指す行と、その file を直接 import する道具の行だけ。
+    当てた file が道具でない (LICENSES の文書など) か、当たる行が無ければ空 —— 呼ぶ側は全部の行を回す。間接の import で効く行を
+    落としても、probe は名指しの Check が捕まらなければ gate 全体で取り直すので、判定は変わらない (速さだけの絞り込み)。
+
+    >>> import tempfile, pathlib
+    >>> d = pathlib.Path(tempfile.mkdtemp())
+    >>> _ = (d / "tool_a.py").write_text("import _lib_x\n"); _ = (d / "tool_b.py").write_text("print(1)\n"); _ = (d / "_lib_x.py").write_text("")
+    >>> rows = [(["tool_a.py", "--self-test"], "a"), (["tool_b.py"], "b"), (["_lib_x.py"], "x")]
+    >>> [r[0][0] for r in rows_for_target(rows, d, ".github/scripts/_lib_x.py")]
+    ['tool_a.py', '_lib_x.py']
+    >>> rows_for_target(rows, d, "LICENSES/ACD-1.6-DRAFT.txt")
+    []
+    >>> len(rows_for_target(rows * 3, d, ".github/scripts/_lib_ci_probe_table.py"))
+    4
+    """
+    import re
+    from pathlib import Path
+    tp = Path(target)
+    if tp.suffix != ".py":
+        return []
+    if tp.name == "_lib_ci_probe_table.py":  # 表を回す道具そのもの: どの行にも同じに効くので、先頭の数行で鳴るかを見る (489d の閾値ほか)
+        return list(rows[:SAMPLE_ROWS])
+    pat = re.compile(rf"^\s*(?:from\s+{re.escape(tp.stem)}\s+import|import\s+{re.escape(tp.stem)}\b)", re.M)
+    kept = []
+    for row in rows:
+        src = scripts / row[0][0]
+        if row[0][0] == tp.name or (src.is_file() and pat.search(src.read_text(encoding="utf-8"))):
+            kept.append(row)
+    return kept
 
 
 def run_rows(rows, root, scripts, workers: int | None = None):
@@ -221,6 +254,8 @@ def run_rows(rows, root, scripts, workers: int | None = None):
     from concurrent.futures import ThreadPoolExecutor
 
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+    if os.environ.get("CHECK489_TARGET"):  # mutation-probe の速い経路だけ (rows_for_target・空なら全部の行)
+        rows = rows_for_target(rows, scripts, os.environ["CHECK489_TARGET"]) or rows
 
     def one(row):
         args, _want = row
