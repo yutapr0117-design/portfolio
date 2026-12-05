@@ -63,7 +63,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"Since the BSD and Apache license are so permissive in respects to redistribution of derivatives, it's entirely possible for a redistributor to remove all attribution in the codebase."*、*"So most would never be aware that the software they are using has an upstream source. I would consider this a bad thing."* | Brian Behlendorf 氏 1999-09-03（"advertising clauses"） | **不利な面（§10.2）。** 上流の出所が分からなくなることを、当時の理事は悪いことと書いた。ACD は §10.2 で帰属も通知も求めない |
+| *"Since the BSD and Apache license are so permissive in respects to redistribution of derivatives, it's entirely possible for a redistributor to remove all attribution in the codebase."*、*"So most would never be aware that the software they are using has an upstream source. I would consider this a bad thing."* | Brian Behlendorf 氏 1999-09-03（"advertising clauses"） | **不利な面（§10.2）。** 上流の出所が分からなくなることを、当時の理事は悪いことと書いた。ACD は §10.2 で帰属も通知も求めないため、下流で出所を知りにくくなるという懸念は比較できる。一方、この投稿は BSD・Apache の各版の表示条項を逐条で検討した記録ではなく、それらがあらゆる表示の削除を許す根拠としては使えない |
 | *"Giving credit is an inexpensive way of spread the benefits of participation in an open source project, and costs the current developers essentially nothing."* | Behlendorf 氏 2001-03-20（"Apache vs. BSD licenses"） | Behlendorf 氏が費用は小さいと述べた対象は、当時の開発者が貢献を明示する行為である。下流の頒布者が表示保持義務を履行する費用は、この発言では評価していない |
 
 **読み。** `against.md` #41・#326 と §3e（FSF の 0BSD への注意）が記録した「表示を外せることの費用」は、1999 年の理事の言葉にも在る。
