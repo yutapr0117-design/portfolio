@@ -92,10 +92,11 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       submission to a place that puts submissions under other terms, which
       ACD-1.0 reached if the Dedicator maintained the place, and as to a
       submission to a place whose notice does not say that submissions are
-      dedicated; lighter for contributors, who see that before submitting. A
-      contrary statement is made in the Contribution or in a record published
-      with it, where ACD-1.0's Section 2.6 said only "at the time of
-      submission".
+      dedicated; lighter for contributors, who see that before submitting.
+      Section 10.4 has a Dedicator identify material excluded by Section 1.11 or
+      submitted for inclusion but not a Contribution (item 1.6-18). A contrary
+      statement is made in the Contribution or in a record published with it,
+      where ACD-1.0's Section 2.6 said only "at the time of submission".
 
    6. Section 2.1, third sentence (items 1.5-26 and 1.6-6; ACD-1.5 and this
       draft): the right to remuneration surrendered is one "under the Covered
@@ -285,32 +286,34 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       available, but nothing on silence, delay, or non-enforcement. Wider for
       recipients.
 
-  22. Section 7.2 (items 1.5-23, 1.6-2, 1.6-12, and 1.6-17; ACD-1.5 and this
-      draft): the whole Dedication binds successors and transferees, and a later
-      exclusive licensee of a Covered Right or a Patent Claim is bound if it is
-      or becomes entitled to enforce it, or to recover for its infringement,
-      against others. Wider for recipients than ACD-1.0, whose Section 2.8 bound
-      only a person to whom a right is transferred, and only as to Sections 3,
-      4, 6 and 8 (errata E46 and E49). The Dedicator also promises to transfer,
-      exclusively license, or grant a security interest in a Covered Right or a
-      Patent Claim only subject to the Dedication, with unlimited liability for
-      a breach (Section 8.2(c)), and a later holder of a right on which a claim
-      that Section 2.5(d) reaches rested is bound: wider for recipients and
-      heavier for the Dedicator than ACD-1.0, which had neither. A person
-      entitled to exercise or enforce the Dedicator's Moral Rights after death
-      is bound as to Sections 2.5(c) and 2.6, "however that entitlement arose";
-      ACD-1.0's Section 12.4 bound such a person as to "the covenant in Section
-      12.2" only, which applied only where its Section 12.1 did not: wider for
-      recipients. ACD-1.0's Section 2.8 sentence that "A transferee takes
-      subject to them" is not repeated: narrower in express words only.
+  22. Sections 7.2 and 7.5 (items 1.5-23, 1.6-2, 1.6-12, 1.6-17, and 1.6-19;
+      ACD-1.5 and this draft): the whole Dedication binds successors and
+      transferees, and a later exclusive licensee of a Covered Right or a Patent
+      Claim is bound if it is or becomes entitled to enforce it, or to recover
+      for its infringement, against others. Wider for recipients than ACD-1.0,
+      whose Section 2.8 bound only a person to whom a right is transferred, and
+      only as to Sections 3, 4, 6 and 8 (errata E46 and E49). The Dedicator also
+      covenants, in Section 7.5, to transfer, exclusively license, or grant a
+      security interest in a Covered Right, or a Patent Claim that Section 2.3
+      reaches, only subject to the Dedication, with unlimited liability for a
+      breach (Section 8.2(c)) that the beneficiaries in Section 7.4 may rely on,
+      and a later holder of a right on which a claim that Section 2.5(d) reaches
+      rested is bound: wider for recipients and heavier for the Dedicator than
+      ACD-1.0, which had neither. A person entitled to exercise or enforce the
+      Dedicator's Moral Rights after death is bound as to Sections 2.5(c) and
+      2.6, "however that entitlement arose"; ACD-1.0's Section 12.4 bound such a
+      person as to "the covenant in Section 12.2" only, which applied only where
+      its Section 12.1 did not: wider for recipients. ACD-1.0's Section 2.8
+      sentence that "A transferee takes subject to them" is not repeated:
+      narrower in express words only.
 
-  23. Section 7.4 (items 1.5-28 and 1.6-12; ACD-1.5 and this draft): You, and
-      anyone who receives the Work, anything derived from it, or a Result, may
-      rely on the covenants in Sections 2.5, 5.1, 5.2, and 5.3. ACD-1.0's
-      Section 5.3 let the covenants in its Sections 5.1 and 5.2 "be relied upon
-      by You and by anyone who receives the Work from You, directly or
-      indirectly", and did not name its Section 12.2. Wider for recipients of a
-      derived work or a Result, and as to the covenant on Moral Rights.
+  23. Section 7.4 (items 1.5-28, 1.6-12, and 1.6-19; ACD-1.5 and this draft):
+      You, and anyone who receives the Work, anything derived from it, or a
+      Result, may rely on the covenants in Sections 2.5, 5.1, 5.2, and 5.3.
+      ACD-1.0's Section 5.3 let the covenants in its Sections 5.1 and 5.2 "be
+      relied upon by You and by anyone who receives the Work from You, directly
+      or indirectly", and did not name its Section 12.2. Wider for recipients of
+      a derived work or a Result, and as to the covenant on Moral Rights.
 
   24. Sections 8.1 and 8.2 (item 1.5-21; ACD-1.4 and ACD-1.5): the warranties
       and the kinds of loss are named in shorter lists, and Section 8.2 names
@@ -345,7 +348,9 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       and no conditions are imposed. Machine learning and text and data mining
       are expressly permitted, and a patent licence is granted." No difference
       in what is given: the notice is an example. The suggested notice now names
-      the Dedicator, or a pseudonym, and the date.
+      the Dedicator, or a pseudonym, and the date, and says that material
+      submitted for inclusion is dedicated, including its patent licence (item
+      1.6-18).
 
   27. Section 10.2 (items 1.5-16, 1.5-31, 1.6-14, and 1.6-16; ACD-1.5 and this
       draft): passing on or recording another person's notice, or mentioning the
