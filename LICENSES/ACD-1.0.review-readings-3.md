@@ -194,7 +194,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| 承認済みの BSD 型のライセンスが増えていることは *"ludicrous"* で、*"OSI should simply refuse to do it anymore!"*（原文の引用符は写しで文字化けしているので、その部分は逐語で引かない） | Lawrence Rosen 氏 2020-08-18（OSI の役職に無い時期。Nelson 氏の付け替えの提案に反対する通の中で *"Although I do agree that ..."* と付け加えた一文） | **不利な面（B10）。** 条件の少ない許可型のライセンスが似たまま増えることに、OSI はもう承認を出すべきでない、とした。ACD は条件の無い許可型の文書で、0BSD・MIT-0・Unlicense と同じ棚に置かれうる |
+| 承認済みの BSD 型のライセンスが増えていることは *"ludicrous"* で、*"OSI should simply refuse to do it anymore!"*（原文の引用符は写しで文字化けしているので、その部分は逐語で引かない） | Lawrence Rosen 氏 2020-08-18（OSI の役職に無い時期。Nelson 氏の付け替えの提案に反対する通の中で *"Although I do agree that ..."* と付け加えた一文） | **不利な面（B10）。** 似た BSD 型が増えることについて、これ以上承認しないよう求めた個人の意見である。独自の効果を持つ許容型も含め一律に打ち切るという OSI の方針を示したものではない。ACD は条件の無い許可型の文書で、0BSD・MIT-0・Unlicense と同じ棚に置かれうる |
 | *"For such a short license, BSD has an awful lot of variations."* | Josh Berkus 氏 2020-08-21（*"Gotta be the bikeshed problem."* と続く軽い一言） | Berkus 氏は BSD の短さに比べて変種が多いと述べた。この発言は変種の数についての所感であり、Rosen 氏の承認停止案への賛否は示していない |
 | 似た BSD 型の 2 つのうち片方へ寄せる再許諾の試みを提案し、法に反すると認めたうえで *"The question is what harm is created and what benefit is created, not whether a law exists or not."* と書いた | Russell Nelson 氏 2020-08-17・19 | 経過（B10）。Nelson 氏（元の理事）が示したのは、二つのライセンスの片方へ寄せる提案である。権利者の同意や再許諾の実施、ライセンス数の減少を確認した記録ではない |
 
