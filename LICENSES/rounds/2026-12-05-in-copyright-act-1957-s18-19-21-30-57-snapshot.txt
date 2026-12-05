@@ -1,0 +1,43 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/22949
+Law: The Copyright Act, 1957 (India), Act No. 14 of 1957
+Articles: section 18, section 19, section 21, section 30, section 57 (5 sections below; 19 lines of verbatim passages, 7 note lines)
+Retrieved: 2026-12-05 13:16:00 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: c5b96b50002cf78a04c354fc43f049cd8a0fa9ad52c21f8dd96dded8e53d1896 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.2, 2.4, 2.6, 3.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright Act 1957 India section 18 (provisos to sub-section 1 on new media and royalties) =====
+"Provided further that no such assignment shall be applied to any medium or mode of exploitation of the work which did not exit or was not in commercial use at the time when the assignment was made, unless the assignment specifically referred to such medium or mode of exploitation of the work"
+"Provided also that the author of the literary or musical work included in a cinematograph film shall not assign or waive the right to receive royalties to be shared on an equal basis with the assignee of copyright"
+（注）18 条 1 項の但し書の 2 つ。2 つ目の片は、映画に入る著作物の著作者の使用料の但し書の前半で、続き（要約）: 映画館での映画と一緒の公衆への伝達以外の利用について。法定の相続人と著作権の管理団体へのほかは、反する合意は無効とする。録音物（映画の一部でないもの）について同じ形の但し書がもう 1 つ在る。"did not exit" は PDF の字のとおり。
+===== Copyright Act 1957 India section 19 (mode of assignment) =====
+"No assignment of the copyright in any work shall be valid unless it is in writing signed by the assignor or by his duly authorised agent."
+"The assignment of copyright in any work shall identify such work, and shall specify the rights assigned and the duration and territorial extent of such assignment."
+"The assignment of copyright in any work shall also specify the amount of royalty and any other consideration payable, to the author or his legal heirs during the currency of the assignment"
+"Where the assignee does not exercise the rights assigned to him under any of the other sub-sections of this section within period of one year from the date of assignment,"
+"the assignment in respect of such right shall be deemed to have lapsed after the expiry of the said period unless otherwise specified in the assignment."
+"If the period of assignment is not stated, it shall be deemed to be five years from the date of assignment."
+"If the territorial extent of assignment of the rights is not specified, it shall be presumed to extend within India."
+"The assignment of copyright in any work contrary to the terms and conditions of the rights already assigned to a copyright society in which the author of the work is a member shall be void."
+（注）逐語の片は順に、19 条の 1 項・2 項・3 項の前半・4 項（2 片）・5 項・6 項・8 項。3 項の続き（要約）: 譲渡は当事者が合意した条件で改訂・延長・終了に服する。7 項（要約）: 2 項〜6 項は 1994 年の改正法の施行の前の譲渡に当てない。9 項・10 項（要約）: 映画・録音物を作るための譲渡は、著作者が使用料の等しい取り分を求める権利に影響しない。
+===== Copyright Act 1957 India section 21 (right of author to relinquish copyright) =====
+"The author of a work may relinquish all or any of the rights comprised in the copyright in the work by giving notice in the prescribed form to"
+"the Registrar of Copyrights or by way of public notice and thereupon such rights shall, subject to the provisions of sub-section (3), cease to exist from the date of the notice."
+"The relinquishment of all or any of the rights comprised in the copyright in a work shall not affect any rights subsisting in favour of any person on the date of notice referred to in sub-section (1)."
+（注）逐語の片は 21 条 1 項（2 片）と 3 項。2 項・2A 項（要約）: 登録官は通知を官報に載せ、14 日以内に著作権局の web に 3 年以上載せる。
+===== Copyright Act 1957 India section 30 (licences by owners of copyright and section 30A) =====
+"The owner of the copyright in any existing work or the prospective owner of the copyright in any future work may grant any interest in the right by licence in writing by him or by his duly authorised agent"
+"The provisions of sections 19 and 19A shall, with any necessary adaptations and modifications, apply in relation to a licence under section 30 as they apply in"
+（注）2 つ目の片は 30A 条の冒頭で、続き（要約）: 著作権の譲渡に当たるのと同じように。30 条の但し書（要約）: 将来の著作物の許諾は、著作物ができた時に効力を生じる。
+===== Copyright Act 1957 India section 57 (author special rights) =====
+"Independently of the author's copyright and even after the assignment either wholly or partially of the said copyright, the author of a work shall have the right"
+"to claim authorship of the work; and"
+"to restrain or claim damages in respect of any distortion, mutilation, modification or other act in relation to the said work"
+"if such distortion, mutilation, modification or other act would be prejudicial to his honour or reputation"
+（注）逐語の片は 57 条 1 項の柱書・(a)・(b)。57 条に放棄の語は無い（取り出した全文で waive / relinquish を数えると、18 条の但し書 2 つと 21 条だけに在る）。
+（注）取り出し: WIPO Lex の details/22949 の英語の本文の PDF（"The Copyright Act, 1957"・WIPO Lex の版の行 "(Act No. 14 of 1957, amended up to Act No. 18 of 2023)"・頁は "This text has been amended and a consolidated version is not yet available in WIPO Lex." とも書く）。PDF の bytes の sha256 は 05f47cc9ca63dfee32153beb07b12241298c92f6cadf3caed805887a3f843c4a（534,087 バイト）。PDF の脚注に Jan Vishwas (Amendment of Provisions) Act, 2023 (18 of 2023) の削除が在る。repo の pdf_text.py で手元で取り出した（字化け 0）。取り出しは語の中に余計な空白を入れる（"w ork"・"age nt" など）ので、空白をつないだ。改正の印の数字と角括弧（"1 [(1)]" など）は外した。アポストロフィは PDF の曲がった形（’）をまっすぐ（'）にした。
+（注）取得時刻は 2026-12-05 13:16〜13:17 UTC の間（取得したエージェントを送ったのは date -u の 13:15:52 の後で、13:17:50 より前に PDF を保存した）。ヘッダの Retrieved の 13:16 UTC はその幅の中の 1 点で、測った時刻ではない。
