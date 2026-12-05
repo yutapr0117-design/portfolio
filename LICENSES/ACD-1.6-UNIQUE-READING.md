@@ -77,5 +77,8 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §10.2（T220） | 別の読み: 手元の file に通知を置いただけで適用になり、全ての者に許諾が生じる | 一意 | 根拠: 10.2 の *"only when that person, or another with that person's authority, makes the material available"* —— 必要条件
 - §10.2（T220・T221） | 別の読み: 他人の通知つきの物を渡すだけで、第 1 文の字面を満たして適用になる | 一意 | 根拠: 第 1 文は *"only when"* の必要条件で、渡す場面は *"unless done in a way that a reasonable recipient would understand as applying it"* が決める
 - §10.2（T221） | 別の読み: fork の root の通知を残して足した物まで献呈する | 一意 | 根拠: *"Leaving in place a notice that came with material received is, by itself, passing that notice on, even where one adds material of one's own beside it."*
-- §10.2（T220） | 別の読み: 招待制の場への提出は「他の人への提供」でないので、10.4 の適用と食い違う | 一意 | 根拠: 10.2 の *"or submits it as a Contribution, as Section 10.4 states"*
+- §10.2（T220） | 別の読み: 公開のサイトに置いた時点でまだ誰も取得していなければ適用が無く、2.4 の許諾は最初の取得の時に生じる | 一意 | 根拠: 10.2 の *"to the public or to someone who receives it"* —— 公衆への提供で決まり、取得を待たない
+- §10.2（T220） | 別の読み: 提出の肢の主語が、直前の受け取る人（*someone who*）に掛かる | 一意 | 根拠: 受け身の *"or when it is submitted as a Contribution"* —— 主語を持たない
+- §10.2（T220） | 別の読み: 範囲の文の *applies* が「通知を置けば適用する」と読め、頭の文と 2 つの時が立つ | 一意 | 根拠: *"At the time Section 10.2 states, a notice that a Dedicator places applies this Dedication to the material it identifies"*
+- §10.2（T220） | 別の読み: 招待制の場への提出は「他の人への提供」でないので、10.4 の適用と食い違う | 一意 | 根拠: 10.2 の *"or when it is submitted as a Contribution, as Section 10.4 states"*
 

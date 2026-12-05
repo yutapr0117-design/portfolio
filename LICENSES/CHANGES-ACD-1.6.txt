@@ -144,16 +144,18 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
 
     * Section 10.2: a person applies this Dedication to material only when that
       person, or another with that person's authority, makes it available with
-      such a notice to someone who receives it neither on that person's behalf
-      nor under an obligation of confidence, or submits it as a Contribution, as
-      Section 10.4 states (trial T220). (+51 words.)
+      such a notice to the public or to someone who receives it neither on that
+      person's behalf nor under an obligation of confidence, or when it is
+      submitted as a Contribution, as Section 10.4 states, and a notice that a
+      Dedicator places applies it at that time to the material the notice
+      identifies (trial T220). (+63 words.)
 
     * Section 10.2: passing on another person's notice applies nothing unless
       done in a way that a reasonable recipient would understand as applying it,
       and leaving in place a notice that came with material received is, by
       itself, passing that notice on (trial T221). (+36 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 4062 words, 53 clauses.
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 4074 words, 53 clauses.
 
   ACD-1.5 restated the whole text: what ACD-1.4 says in several places is said
   once, the preamble and the sentences that explain other sentences are left
@@ -836,26 +838,32 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Apache License 2.0 and the BSD-2-Clause-Patent licence call their grants
        perpetual.
 
-   1.6-23. A person applies this Dedication to material only when that person,
-       or another with that person's authority, makes the material available,
-       with a notice that Section 10.1 describes, to someone who receives it
-       neither on that person's behalf nor under an obligation of confidence, or
-       submits it as a Contribution, as Section 10.4 states (Section 10.2).
-       Narrower for recipients, and lighter for a person who places a notice:
-       placing a notice on material kept to oneself, or showing material, under
-       an obligation of confidence, to a reviewer, an auditor, or a contractor,
-       applies nothing, and nor does a copy that leaks without authority. Under
-       the words before this item, placing a notice could be read as applying
-       the Dedication, with the licences arising for everyone at once (item
-       1.6-12) before anyone had received the material. A delivery to a single
+   1.6-23. 1.6-23. A person applies this Dedication to material only when that
+       person, or another with that person's authority, makes the material
+       available, with a notice that Section 10.1 describes, to the public or to
+       someone who receives it neither on that person's behalf nor under an
+       obligation of confidence, or when it is submitted as a Contribution, as
+       Section 10.4 states, and a notice that a Dedicator places applies the
+       Dedication at that time to the material the notice identifies (Section
+       10.2). Narrower for recipients, and lighter for a person who places a
+       notice: placing a notice on material kept to oneself, or showing
+       material, under an obligation of confidence, to a reviewer, an auditor,
+       or a contractor, applies nothing, and nor does a copy that leaks without
+       authority. Under the words before this item, placing a notice could be
+       read as applying the Dedication, with the licences arising for everyone
+       at once (item 1.6-12) before anyone had received the material. Placing
+       it, with a notice, where the public may obtain it applies it at once,
+       whether or not anyone has yet obtained it. A delivery to a single
        customer, or a private message to a friend under no obligation of
        confidence, applies it, so a recipient who relies on the notice there
-       holds the licences. When material was made available is a question of
-       fact, and an obligation of confidence may be implied, as within an
-       employment, where a case can be read either way. The time at which the
-       licences arise under Section 2.4, and so the time at which a law such as
-       Japan's Patent Act Article 99 asks whether a licence existed before a
-       transfer, is that time.
+       holds the licences; a delivery under a contract that binds the customer
+       to confidence does not, and the contract governs what the customer may
+       do. When material was made available is a question of fact, and an
+       obligation of confidence may be implied, as within an employment, where a
+       case can be read either way. The time at which the licences arise under
+       Section 2.4, and so the time at which a law such as Japan's Patent Act
+       Article 99 asks whether a licence existed before a transfer, is that
+       time.
 
    1.6-24. Passing on or recording another person's notice, or mentioning this
        Dedication, applies it only if done in a way that a reasonable recipient
