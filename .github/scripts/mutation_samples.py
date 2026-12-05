@@ -571,6 +571,7 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / ".github" / "scripts" / "_lib_applied_clause_refs.py",
     "find": "        if miss[d] > 2 * miss[best] + 5:\n",
     "replace": "        if False:\n",
+    "advisory": True,  # ADVISORY の枝 (warning で数える・2026-12-05 の週次 run 47460580378 で印の付け忘れが SURVIVED に見えた)
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
