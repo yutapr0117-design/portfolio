@@ -32,6 +32,7 @@ that seem to address the same issue"* (採掘の献策)。人が 1 条ずつ読�
     python3 .github/scripts/scan_draft_integrity.py                       # いまの草案
     python3 .github/scripts/scan_draft_integrity.py LICENSES/ACD-1.4.txt  # ほかの本文
     python3 .github/scripts/scan_draft_integrity.py --summary             # 各欄の件数だけ (1 行)
+    python3 .github/scripts/scan_draft_integrity.py --compare BEFORE AFTER   # 試作の前後 (候補の欄が増えないか・合議の条件)
     python3 .github/scripts/scan_draft_integrity.py --self-test
 """
 from __future__ import annotations
@@ -69,7 +70,8 @@ TOPICS = {  # 束の名 → 語形の正規表現 (採掘の献策 2026-12-04 �
 REF = re.compile(r"\bSections?\s+(\d+(?:\.\d+)?(?:\([a-z]\))?(?:(?:,\s*|\s+(?:and|or|to)\s+)\d+(?:\.\d+)?(?:\([a-z]\))?)*)")
 CONTENT = re.compile(r"\b(?:[Tt]he|[Aa]ny|[Aa]|[Ee]ach)\s+((?:[a-z]+\s+)?[a-z]+)\s+(?:in|under|of|granted by|given by|made by|that)\s+Section\s+(\d+\.\d+)(?:\([a-z]\))?(?!\s+(?:reaches|describes|names|binds|states|gives|makes))")
 ABSTRACT = {"purposes", "purpose", "terms", "clarification", "effect", "meaning", "application", "scope", "extent", "operation",
-            "words", "text", "reading", "rest", "remainder", "part", "parts", "breach", "breaches", "violation"}  # 「a breach of Section 3.1」は条の違反  # 「the terms of Section N」は条の中の語を名指さない
+            "words", "text", "reading", "rest", "remainder", "part", "parts", "breach", "breaches", "violation",
+            "sentence", "sentences", "paragraph", "paragraphs", "clause", "clauses", "list"}  # 「the last sentence of Section 7.2」は条の部分を名指す  # 「a breach of Section 3.1」は条の違反  # 「the terms of Section N」は条の中の語を名指さない
 _S = r"(?:[^.]|\.(?=\S))*"  # 文の中身 (「2.2」の点では切らない)
 PRIORITY = re.compile(r"(?:(?<=\.\s)|^)" + _S + r"\b(?:notwithstanding|subject to|except as|[Nn]othing in " + _S + r"\b(?:reduces|limits|affects|restricts)|prevails?|does not limit|without limiting)\b" + _S + r"\.(?=\s|$)")
 # (I) 3 項以上の並びの後ろに置いた修飾 (that / which / who / by which / 過去分詞ほか) —— 最後の項だけに掛かるか (last antecedent)、
@@ -303,6 +305,45 @@ def summary(res: dict[str, list]) -> str:
             f"並びの後ろの修飾 {sum(1 for x in res['I'] if x[1] != 'in each case')} / 並びの包含 {len(res['J'])} / 中身を借りる参照 {len(res['K'])} / 受け手に義務を課す形 {len(res['L'])}")
 
 
+# 欄の 2 つの種類 (2026-12-05): 合議の条件「採用の前後で欄が増えない」は、欠陥の候補の欄にだけ掛かる。一覧の欄 (優先の文・事柄の束・
+#   中身を借りる参照・定義語の数) は条を足せば正しく増える —— 議題 86・87・88 の測りで、一覧の増えを欠陥と読み違えかけた
+DEFECT_FIELDS = ("使われない定義", "未定義の大文字の語", "参照の宙づり", "名指した条に名詞が無い", "定義語の小文字の用法",
+                 "保全の範囲の中の制限の文", "並びの後ろの修飾", "並びの包含", "受け手に義務を課す形")
+INVENTORY_FIELDS = ("定義語", "優先の文", "事柄の束", "中身を借りる参照")
+
+
+def counts(res: dict[str, list]) -> dict[str, int]:
+    return {"定義語": len(res["A"]), "使われない定義": sum(1 for _t, _h, u in res["A"] if not u),
+            "未定義の大文字の語": len({w for _k, w in res["B"]}), "参照の宙づり": len(res["C"]), "名指した条に名詞が無い": len(res["D"]),
+            "優先の文": len(res["E"]), "事柄の束": len(res["F"]), "定義語の小文字の用法": len(res["G"]), "保全の範囲の中の制限の文": len(res["H"]),
+            "並びの後ろの修飾": sum(1 for x in res["I"] if x[1] != "in each case"), "並びの包含": len(res["J"]),
+            "中身を借りる参照": len(res["K"]), "受け手に義務を課す形": len(res["L"])}
+
+
+def compare(before: str, after: str) -> tuple[bool, str]:
+    """試作を採る前と後を比べ、欠陥の候補の欄が増えないかを判定し、増えた欄の新しい行を並べる (一覧の欄は数だけ)。"""
+    rb, ra = scan(before), scan(after)
+    cb, ca = counts(rb), counts(ra)
+    up = [f for f in DEFECT_FIELDS if ca[f] > cb[f]]
+    lines = ["# 候補の欄（増えないこと）: " + " / ".join(f"{f} {cb[f]}→{ca[f]}" for f in DEFECT_FIELDS),
+             "# 一覧の欄（条を足せば増える・欠陥ではない）: " + " / ".join(f"{f} {cb[f]}→{ca[f]}" for f in INVENTORY_FIELDS)]
+    def defect_lines(res):  # 候補の欄の節 ((A) の使われない行・(B)(C)(D)(G)(H)(I)(J)(L)) の行だけ
+        out, keep = [], False
+        for ln in render(Path("x"), res).split("\n"):
+            if ln.startswith("## ("):
+                keep = ln[4] in "BCDGHIJL" or ln[4] == "A"
+            elif keep and ln.startswith("- ") and (not ln.startswith('- "') or "使われない" in ln):
+                out.append(ln)
+        return out
+    old_lines = set(defect_lines(rb))
+    new = [ln for ln in defect_lines(ra) if ln not in old_lines]
+    if up:
+        lines.append("# 増えた候補の欄: " + ", ".join(up) + " —— 新しい行（読む・道具の誤検出なら道具を直す）:")
+        lines += ["  " + ln[:200] for ln in new]
+    lines.append("# 判定: " + ("候補の欄は増えない" if not up else f"候補の欄が {len(up)} つ増えた"))
+    return not up, "\n".join(lines)
+
+
 def selftest_errors() -> list[str]:
     rule = "-" * 80
     text = ("H\n" + rule + "\n1. DEFINITIONS\n\n"
@@ -354,6 +395,12 @@ def selftest_errors() -> list[str]:
         errs.append(f"(K) 中身を借りる参照: {res['K']}")
     if [k for k, _s in res["L"]] != ["4.1"]:
         errs.append(f"(L) 受け手に義務を課す形: {res['L']}")
+    ok_c, msg_c = compare(text, text.replace("Any work of art is a work.", "Any work of art is a work. A request, preference, or expectation that binds is void."))
+    if ok_c or "並びの後ろの修飾" not in msg_c.split("増えた候補の欄: ")[-1]:
+        errs.append(f"--compare が増えた候補の欄を名指さない: {msg_c[-200:]}")
+    ok_i, _m = compare(text, text.replace("may speak, except as Section 2.1 states.", "may speak, except as Section 2.1 states. Nothing here prevails."))
+    if not ok_i:
+        errs.append("--compare が一覧の欄の増えを欠陥と数えた")
     names = {n for n, _h, _f in res["F"]}
     if not {"撤回不能", "法の許す限り"} <= names:
         errs.append(f"(F) 事柄の束: {names}")
@@ -364,11 +411,19 @@ def main(argv: list[str]) -> int:
     if any(a in ("-h", "--help") for a in argv):
         print(__doc__)
         return 0
+    if "--compare" in argv:
+        a = [x for x in argv if not x.startswith("--")]
+        if len(a) != 2:
+            print("使い方: scan_draft_integrity.py --compare BEFORE AFTER", file=sys.stderr)
+            return 2
+        ok, msg = compare(Path(a[0]).read_text(encoding="utf-8"), Path(a[1]).read_text(encoding="utf-8"))
+        print(msg)
+        return 0 if ok else 1
     if "--self-test" in argv:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {16 - len(errs)} passed / 16")
+        print(f"draft integrity self-test: {18 - len(errs)} passed / 18")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()

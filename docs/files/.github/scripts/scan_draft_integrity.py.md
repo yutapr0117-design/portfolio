@@ -21,7 +21,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (照らす本文) / .github/scripts/sc
 
 - `python3 .github/scripts/scan_draft_integrity.py` —— いまの草案の全欄
 - `python3 .github/scripts/scan_draft_integrity.py --summary LICENSES/ACD-1.4.txt` —— 各欄の件数を 1 行で（版の比べ）
-- `python3 .github/scripts/scan_draft_integrity.py --self-test` —— 16 対照（Check 489 の表）
+- `python3 .github/scripts/scan_draft_integrity.py --self-test` —— 18 対照（Check 489 の表）
 
 ## Constraints
 
@@ -36,3 +36,5 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (照らす本文) / .github/scripts/sc
 
 - 本文: 試作を採る前後で `--summary` を比べ、欄の件数が増えていないかを見る。
 - ドシエ: (H)・(E)・(F) の行を台帳の L1〜L3 の候補に使う。
+
+**2026-12-05（`--compare BEFORE AFTER`）**: 試作を採る前と後を比べ、欄を 2 種類に分けて出す —— 候補の欄（使われない定義・未定義の大文字の語・参照の宙づり・名詞の無い参照・定義語の小文字の用法・保全の範囲の中の制限の文・並びの後ろの修飾・並びの包含・受け手に義務を課す形）は合議の条件「採用の前後で増えない」が掛かり、増えた欄の新しい行を並べる（増えれば rc=1）。一覧の欄（定義語・優先の文・事柄の束・中身を借りる参照）は条を足せば正しく増えるので数だけ出す。議題 86〜88 の測りで、一覧の欄の増えを欠陥と読み違えかけたため。
