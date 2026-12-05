@@ -839,7 +839,7 @@ census の unquoted-decider（候補の外の会話の、ドシエが 1 文も�
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
 | *"I think you are absolutely right, and "may not" should be changed to "must not" everywhere. As evidence that "may not" means "must not" in this document, however, consider clause 6."* | John Cowan 氏 2001-02-16（"Wording in Open Source Definition"・OSD 自身の語について） | **割れの型。** "may not" は禁止（must not）とも、可能性（might not）とも読める。Cowan 氏は、同じ文書の中の対の文（一般の原則が "must not"、例が "may not"）から、その文書では禁止の意味だと読めると示した —— 文書の中の別の文が読みを閉じる、の型 |
-| *"It would be better to word this "must not" rather than "may not", which latter is subject to misreading."* | John Cowan 氏 2003-09-25（Open Source Software Alliance License の審査） | **同じ型の 2 度目。** 審査で提出の文に対し、"may not" を "must not" に替えるよう求めた |
+| *"It would be better to word this "must not" rather than "may not", which latter is subject to misreading."* | John Cowan 氏 2003-09-25（Open Source Software Alliance License の審査） | **同じ型の 2 度目。** Cowan 氏は提出文のこの箇所で禁止の意味を明確にするため、"may not" を "must not" に替えるよう勧めた。ACD に当てる場合も、禁止を課す条文と、許可を与えないことを述べる条文では置換後の意味が異なる |
 
 **公表された ACD-1.4 との照合。** §2.2 は `Nothing in this Dedication permits` とし、献呈が撤回や追加条件を許すかを明示した。§16.4 は改変本文を特定の名・識別子で配る場合に `may not be distributed` を残している。以下の二例は改訂前の草案を比較した記録である。
 
