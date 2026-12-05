@@ -303,6 +303,25 @@ def unexpected_count_failures(messages: list[tuple[str, str]]) -> list[str]:
     return list(dict.fromkeys(problems))
 
 
+def volume_named_problem(licenses: Path, ver: str, volume: str) -> str | None:
+    r"""凍結の冒頭 (ACD-<版>.txt) と一覧の pointer (CHANGES-ACD-<版>.txt) が、付録の冊を名指すか (議題 91 の条件 2)。在る file だけを見る。
+
+    >>> import tempfile
+    >>> d = Path(tempfile.mkdtemp())
+    >>> _ = (d / "ACD-9.9.txt").write_text("its appendix, LICENSES/ACD-9.9-CHANGELIST-APPENDIX.md, keeps\n", encoding="utf-8")
+    >>> _ = (d / "CHANGES-ACD-9.9.txt").write_text("kept in the appendix of LICENSES/ACD-9.9-CHANGELIST.md.\n", encoding="utf-8")
+    >>> volume_named_problem(d, "9.9", "ACD-9.9-CHANGELIST-APPENDIX.md")
+    'CHANGES-ACD-9.9.txt (凍結の冒頭か一覧の pointer) が付録の冊 ACD-9.9-CHANGELIST-APPENDIX.md を名指さない'
+    >>> _ = (d / "CHANGES-ACD-9.9.txt").write_text("kept in the appendix of\n  LICENSES/ACD-9.9-CHANGELIST-APPENDIX.md.\n", encoding="utf-8")
+    >>> volume_named_problem(d, "9.9", "ACD-9.9-CHANGELIST-APPENDIX.md") is None
+    True
+    """
+    for named in (licenses / f"ACD-{ver}.txt", licenses / f"CHANGES-ACD-{ver}.txt"):
+        if named.exists() and volume not in " ".join(named.read_text(encoding="utf-8").split()):
+            return f"{named.name} (凍結の冒頭か一覧の pointer) が付録の冊 {volume} を名指さない"
+    return None
+
+
 def branch_expected(out: str, red: set[str]) -> set[str]:
     r"""RED の番号のうち、その番号の RED の全部が EXPECTED_BRANCH の枝の名を持つもの (枝だけが一覧に入る)。
 
@@ -391,9 +410,8 @@ def rehearse(tree: Path) -> list[str]:
     if not vol.exists():
         return [f"確定した ACD-{ver} の付録の冊 {vol.name} が作られていない"]
     cl = vol.read_text(encoding="utf-8")
-    for named in (tree / "LICENSES" / f"ACD-{ver}.txt", tree / "LICENSES" / f"CHANGES-ACD-{ver}.txt"):
-        if named.exists() and vol.name not in " ".join(named.read_text(encoding="utf-8").split()):
-            return [f"{named.name} (凍結の冒頭か一覧の pointer) が付録の冊 {vol.name} を名指さない"]
+    if (miss := volume_named_problem(tree / "LICENSES", ver, vol.name)):
+        return [miss]
     problem = appendix_problem(cl, header)
     if problem:
         return [f"確定した ACD-{ver} の CHANGELIST: {problem}"]

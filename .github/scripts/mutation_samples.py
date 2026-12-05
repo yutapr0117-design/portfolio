@@ -590,6 +590,22 @@ _MUTATIONS_TAIL.append({
     "replace": "    return False\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 453: FREEZE-DATA の行の形から確定時点の付録の冊 (-CHANGELIST-APPENDIX.md) を外す —— 確定の道具が pin した付録の冊の行で"
+            "凍結の表が読めなくなり、確定の日に凍結の照らし全体が止まる (2026-12-05・議題 91 の条件 1)",
+    "file": ROOT / ".github" / "scripts" / "_lib_freeze_data.py",
+    "find": "(?:\\.(?:txt|spdx\\.xml|machine\\.json)|-CHANGELIST-APPENDIX\\.md))\", line)",
+    "replace": "(?:\\.(?:txt|spdx\\.xml|machine\\.json)))\", line)",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 504b: 確定の予行が、凍結の冒頭と一覧の pointer が付録の冊を名指すかを見ない形へ —— 道具の文の型が古い CHANGELIST の付録を"
+            "名指したまま確定しても予行が通る (2026-12-05・議題 91 の条件 2)",
+    "file": ROOT / ".github" / "scripts" / "rehearse_version_freeze.py",
+    "find": "        if named.exists() and volume not in \" \".join(named.read_text(encoding=\"utf-8\").split()):\n",
+    "replace": "        if False:\n",
+    "check": CHECK,
+})
 
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
