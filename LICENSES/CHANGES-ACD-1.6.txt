@@ -67,7 +67,36 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
     * Section 6.5: Section 6 takes away nothing that another Section gives by
       its words, except as Section 6.3 states (trial T202). (+1 word.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 3636 words, 52 clauses.
+    * Sections 2.4, 7.2, 7.4, and 8.2(c): everyone holds the licences directly
+      from the Dedicator from when the Dedicator applies this Dedication; the
+      Dedicator will transfer, exclusively license, or grant a security interest
+      in a Covered Right or a Patent Claim only subject to this Dedication, and
+      liability for doing otherwise is not limited; Section 7.2(b) names a claim
+      that was a Patent Claim when it was transferred or licensed; Section 7.4
+      names its beneficiaries (trial T195). (+73 words.)
+
+    * Sections 1.11 and 10.4: a Contribution is submitted to a place whose
+      notice states that material submitted for inclusion is dedicated under
+      this Dedication, including its patent licence, and a contrary statement is
+      made in the Contribution or in a record published with it (trial T196).
+      (+23 words.)
+
+    * Section 10.2: a copyright notice, or a statement that rights are reserved,
+      that names no other licence or terms puts nothing under other terms; the
+      Dedicator adopts its notice as its signature, to the extent the law
+      permits (trials T198 and T201). (+44 words.)
+
+    * Section 1.3: a person applies this Dedication when it is applied by that
+      person or with that person's authority (trial T199). (+17 words.)
+
+    * Section 10.1: the example notice names the Dedicator, or a pseudonym, and
+      the date (trial T201). (+4 words.)
+
+    * Section 7.2(b): a later transferee or exclusive licensee of a right on
+      which rested a claim that Section 2.5(d) reaches is bound (trial T203).
+      (+17 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 3814 words, 52 clauses.
 
   ACD-1.5 restated the whole text: what ACD-1.4 says in several places is said
   once, the preamble and the sentences that explain other sentences are left
@@ -565,6 +594,74 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        could be read against Sections 6.1, 6.2, and 6.4, each of which limits
        what this Dedication gives. The same in effect: those Sections state what
        the words of the other Sections do not give.
+
+   1.6-12. The licences arise for everyone from when the Dedicator applies this
+       Dedication, whether or not a person has yet received the Work, anything
+       derived from it, or a Result, or acted, and whoever supplied it (Section
+       2.4). The Dedicator will transfer, exclusively license, or grant a
+       security interest in a Covered Right or a Patent Claim only subject to
+       this Dedication (Section 7.2), and liability for a transfer, exclusive
+       licence, or security interest granted in breach of that is not limited
+       (Section 8.2(c)). Section 7.2(b) names a claim that was a Patent Claim
+       when it was transferred or licensed, which closes a circle in ACD-1.4 and
+       ACD-1.5 (a claim the Dedicator has transferred is no longer one that
+       Section 2.3 reaches). Wider for recipients: a law that protects a licence
+       against a later transferee only if the licence existed before the
+       transfer (Japan's Patent Act Article 99, Germany's Copyright Act section
+       33, the United Kingdom's Copyright, Designs and Patents Act section
+       90(4), among others) finds one. Heavier for the Dedicator, whose
+       liability for a transfer in breach of Section 7.2 is not limited. The
+       beneficiaries in Section 7.4 are named as before: those who receive the
+       Work, anything derived from it, or a Result. The words go a step beyond
+       the approved form that licenses any person obtaining a copy; a person who
+       comes into existence after the Dedication is applied is protected by the
+       Dedicator's promise in Section 7.2 rather than by the licence having
+       arisen.
+
+   1.6-13. A Contribution is submitted to a place whose notice states that
+       material submitted for inclusion is dedicated under this Dedication,
+       including its patent licence (Section 1.11), and a contrary statement is
+       made in the Contribution or in a record published with it (Section 10.4).
+       Narrower for recipients: material submitted to a place whose notice names
+       this Dedication but does not say that submissions are dedicated is not a
+       Contribution. Lighter for contributors, who see before submitting that
+       they dedicate and license patents. A place that already uses this
+       Dedication needs to state it in its notice; this repository will do so on
+       the day it applies ACD-1.6. The Apache License 2.0 binds a submission
+       without such a notice.
+
+   1.6-14. A copyright notice, or a statement that rights are reserved, that the
+       Dedicator placed and that names no other licence or terms puts nothing
+       under other terms (Section 10.2). Wider for recipients: a file that
+       carries a customary line reserving all rights is not taken out of this
+       Dedication. Heavier for a Dedicator who meant such a line to keep a file
+       out; to do so it must name other terms. A notice that another person
+       placed is not reached.
+
+   1.6-15. A person applies this Dedication when it is applied by that person or
+       with that person's authority (Section 1.3), as Section 10.4 already said
+       of a Contribution. Wider for recipients: an employer that holds the
+       rights in a work its employee published under this Dedication with its
+       authority is a Dedicator. Heavier for such an employer. Whether authority
+       was given is a question of fact, and whether a general policy allowing
+       employees to contribute to open source authorises a patent licence
+       depends on that policy; this text does not decide apparent authority.
+
+   1.6-16. The example notice names the Dedicator, or a pseudonym, and the date
+       (Section 10.1), and the Dedicator adopts its notice as its signature, to
+       the extent the law permits (Section 10.2). The same in effect where the
+       law requires no signature. Wider for recipients where a law requires a
+       signed writing for a licence or a waiver to hold against a later
+       transferee or to be effective. Whether a notice adopted as a signature
+       satisfies a particular law's formalities is for that law.
+
+   1.6-17. A later transferee or exclusive licensee of a right on which rested,
+       when it was transferred or licensed, a claim that Section 2.5(d) reaches
+       is bound (Section 7.2(b)). Wider for recipients: a Dedicator cannot have
+       a claim it promised not to assert, such as a right of publicity in a
+       voice in the Work, asserted by an agency to which it later licensed that
+       right exclusively. Where the law does not let such a right be
+       transferred, only an exclusive licensee is reached.
 
   Still open in this draft: E6, E10, E91, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md). Still open as to the list of changes read at
