@@ -1,0 +1,19 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/21497
+Law: Patents Act 1990 (Cth), Compilation No. 49 (26 August 2021)
+Articles: section 189 (1 sections below; 3 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-05 14:14:00 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 7bd46832cc48b9f87b0b16a59b039f1bfbe4c8501d44c72d4e0928830640f1cb (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.3, 7.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Patents Act 1990 Australia section 189 (power of patentee to deal with patent) =====
+"A patentee may, subject only to any rights appearing in the Register to be vested in another person, deal with the patent as the absolute owner of it and give good discharges for any consideration for any such dealing."
+"This section does not protect a person who deals with a patentee otherwise than as a purchaser in good faith for value and without notice of any fraud on the part of the patentee."
+"Equities in relation to a patent may be enforced against the patentee except to the prejudice of a purchaser in good faith for value."
+（注）逐語の片は 189 条 1 項・2 項・3 項。2A 項・4 項（要約）: PPSA の担保権の記録と衡平法上の権利の扱い。
+（注）取り出し: WIPO Lex の details/21497 の英語の本文の PDF（表紙 "Patents Act 1990 No. 83, 1990 Compilation No. 49 Compilation date: 26 August 2021 Includes amendments up to: Act No. 154, 2020 Registered: 23 September 2021"・連邦議会法制局の作成）。PDF の bytes の sha256 は eb8168d19955264684c1ccc607b0cebf5dadc8ada4d58690dd6adfaae7ae78b3（1,700,062 バイト）。repo の pdf_text.py で手元で取り出した（字化け 0）。取り出しが語の中に入れた空白（"paten tee"）はつないだ。2021-08-26 の後の改正がこの条を変えたかは、この写しでは確かめていない。
+（注）取得時刻: PDF は 2026-12-05 14:14:33 UTC に保存された（取得の道具が保存した file の名の数）。
