@@ -1,0 +1,149 @@
+ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
+
+  This list states each change that this draft makes to ACD-1.5, the version
+  applied to this repository since 2026-12-04, one entry per change with the
+  number of words it adds or removes in the text of the Dedication. Until
+  2026-12-05 it was the first part of LICENSES/CHANGES-ACD-1.6.txt; it was moved
+  here so that that file keeps one list, the differences from ACD-1.4, the
+  version to be submitted, each with the direction of its effect. The reasons
+  for each change are in LICENSES/ACD-1.6-CHANGELIST.md (in Japanese).
+
+  Changes in this draft, relative to ACD-1.5:
+
+    * Section 2.3: the material that a Contribution was submitted for inclusion
+      in, with which its combination is reached under Section 2.3(a), is taken
+      as it stood when the Contribution was first included in it or, if it never
+      was, when it was submitted (trial T175; errata E99). (+37 words.)
+
+    * Section 7.2(b): a later exclusive licensee is bound only if the licensee
+      is or becomes entitled to enforce the right or claim, or to recover for
+      its infringement, against others (trial T185; errata E103). (+18 words.)
+
+    * Section 2.5(c): the covenant as to Moral Rights reaches any Moral Rights
+      in the Work, not only the Dedicator's own (trial T177; errata E100). (-3
+      words.)
+
+    * Section 5.4(b): an obligation not to make a false representation that
+      Section 6.3 describes is outside the covenants in Sections 2.5(d) and 5.1
+      (trial T186; errata E87). (+13 words.)
+
+    * Section 6.4: the permission that the law requires for another person's
+      personal data, likeness, voice, or performance is not the Dedicator's to
+      give in the Dedicator's capacity as a Dedicator (trial T173). (+7 words.)
+
+    * Section 2.1: the surrender and the waiver of rights to compensation,
+      remuneration, levy, or royalty reach such a right whether it arose before
+      or after this Dedication was applied, borrowing the form that CC0 1.0 uses
+      for existing as well as future claims, applied here to rights to
+      compensation rather than to claims (trial T174; errata E96). (+10 words.)
+
+    * Section 1.7: the Dedicator controls a claim or right if it has the right,
+      without breaching an obligation to or paying another person, to license it
+      as Sections 2.3 and 2.4 state if it is a claim of a patent, and otherwise
+      to make the covenant in Section 2.5 as to it; Section 2.5(d) keeps "holds
+      or controls" (trial T187). (+22 words.)
+
+    * Section 2.6: the consent is given at any time, including after the
+      Dedicator's death, to acts and omissions, by anyone who receives a Result
+      as well, and names modification, translation, combination with other
+      material, and use in training a model, whether foreseen or not (trials
+      T191, T171, and T197). (+29 words.)
+
+    * Section 5.6: the terms or measures that Section 5.5 names do not restrict
+      what may be done with a copy of the Work (trial T205). (+2 words.)
+
+    * Section 6.1: the bar on implied grants does not displace an exception or
+      limitation that a statute places on a right, or exhaustion (trial T176).
+      (+21 words.)
+
+    * Section 6.5: Section 6 takes away nothing that another Section gives by
+      its words, except as Section 6.3 states (trial T202). (+1 word.)
+
+    * Sections 2.4, 7.2, 7.4, and 8.2(c): everyone holds the licences directly
+      from the Dedicator from when the Dedicator applies this Dedication; the
+      Dedicator will transfer, exclusively license, or grant a security interest
+      in a Covered Right or a Patent Claim only subject to this Dedication, and
+      liability for doing otherwise is not limited; Section 7.2(b) names a claim
+      that was a Patent Claim when it was transferred or licensed; Section 7.4
+      names its beneficiaries (trial T195). (+76 words.)
+
+    * Sections 1.11 and 10.4: a Contribution is submitted to a place whose
+      notice states that material submitted for inclusion is dedicated under
+      this Dedication, including its patent licence, and a contrary statement is
+      made in the Contribution or in a record published with it (trial T196).
+      (+23 words.)
+
+    * Section 10.2: a copyright notice, or a statement that rights are reserved,
+      that names no other licence or terms puts nothing under other terms; the
+      Dedicator adopts its notice as its signature, to the extent the law
+      permits (trials T198 and T201). (+44 words.)
+
+    * Section 1.3: a person applies this Dedication when it is applied by that
+      person or with that person's authority (trial T199). (+17 words.)
+
+    * Section 10.1: the example notice names the Dedicator, or a pseudonym, and
+      the date (trial T201). (+4 words.)
+
+    * Section 7.2(b): a later transferee or exclusive licensee of a right on
+      which rested a claim that Section 2.5(d) reaches is bound (trial T203).
+      (+17 words.)
+
+    * Section 10.1: the example notice says that material submitted for
+      inclusion is dedicated under this Dedication, including its patent
+      licence, so that a place that uses the example meets Section 1.11 (trial
+      T219). (+15 words.)
+
+    * Section 10.4: a Dedicator also identifies material that was submitted for
+      inclusion but is not a Contribution; Section 1.11 places the words naming
+      the public and those invited to contribute next to the offer of the Work
+      (trial T219). (+11 words.)
+
+    * Section 7.4: the beneficiaries may rely on the covenant in Section 7.5 as
+      well (trial T219). (+1 word.)
+
+    * Section 7.5 (new; moved from the last sentence of Section 7.2): the
+      Dedicator covenants to transfer, exclusively license, or grant a security
+      interest only subject to this Dedication, as to a Covered Right or a
+      Patent Claim that Section 2.3 reaches, not every Patent Claim; Section
+      8.2(c) names Section 7.5 (trial T219). (+5 words.)
+
+    * Clauses: 52 to 53. The number of the new clause is counted as a word in
+      the total but in no clause (trial T219). (+1 word.)
+
+    * Sections 1.7, 2.3, 2.5(b), 7.2(b), and 7.5: the patent licence reaches a
+      Patent Claim that the Dedicator controls when this Dedication is applied
+      or when the Dedicator later acquires or first controls it; the covenant in
+      Section 2.5(b) reaches every Patent Claim that an act Section 2.3
+      describes would infringe as paragraph (a) or (b) of Section 2.3 states,
+      whether or not the Dedicator controls it; Section 1.7 names a claim owned
+      solely or jointly, and a claim owned after applying this Dedication
+      remains a Patent Claim after the Dedicator ceases to own it; Sections
+      7.2(b) and 7.5 name a Patent Claim that Section 2.5(b) reaches (trial
+      T215, item A; errata E91). (+61 words.)
+
+    * Sections 2.5(b) and 7.4: the covenant in Section 2.5(b) also runs to
+      anyone who obtains, directly or indirectly, anything made by an act that
+      Section 2.3 describes, in respect of that thing, and Section 7.4 names
+      that person (trial T215, item B). (+37 words.)
+
+    * Sections 2.1 and 2.4: the licences are irrevocable for the full term of
+      each Covered Right and Patent Claim they reach and any extension,
+      restoration, or revival of that right or claim, in place of the word
+      perpetual, and Section 2.1 ends the same phrase with any of them (trial
+      T216). (+27 words.)
+
+    * Section 10.2: a person applies this Dedication to material only when that
+      person, or another with that person's authority, makes it available with
+      such a notice to the public or to someone who receives it neither on that
+      person's behalf nor under an obligation of confidence, or when it is
+      submitted as a Contribution, as Section 10.4 states, and a notice that a
+      Dedicator places applies it at that time to the material the notice
+      identifies or, if it identifies none, accompanies (trial T220). (+60
+      words.)
+
+    * Section 10.2: passing on another person's notice applies nothing unless
+      done in a way that a reasonable recipient would understand as applying it,
+      and leaving in place a notice that came with material received is, by
+      itself, passing that notice on (trial T221). (+36 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 4071 words, 53 clauses.

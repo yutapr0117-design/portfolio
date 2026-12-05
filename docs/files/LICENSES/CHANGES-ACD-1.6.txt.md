@@ -1,7 +1,7 @@
 ---
 file: LICENSES/CHANGES-ACD-1.6.txt
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-04
+last-updated: 2026-12-05
 canonical-ref: LICENSES/ACD-1.6-DRAFT.txt / LICENSES/ACD-1.6-CHANGELIST.md
 ---
 
@@ -22,6 +22,8 @@ ACD-1.4 から ACD-1.6 草案への英文の変更一覧（1 つの一覧・議�
 ## Constraints
 
 一覧の引用・条番号・語数を同じ版の本文と照合する。
+
+**2026-12-05（議題 93）**: 第 1 部（1.5 からの変更の箇条・語数つき）を `CHANGES-ACD-1.6-FROM-1.5.txt` へ移した。この冊は 1.4 からの差の単一の一覧（議題 71）だけを持つ。
 
 ## Change impact
 
