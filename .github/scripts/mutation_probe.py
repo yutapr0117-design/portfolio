@@ -68,7 +68,7 @@ from mutation_samples import MUTATIONS, E2E_MUTATIONS  # noqa: E402 (ROOT/CHECK 
 ANCHOR_ORPHAN_MARKER = "Check 362:"
 
 
-def run_gate(only: str | None = None) -> tuple[int, str]:
+def run_gate(only: str | None = None, target: str | None = None) -> tuple[int, str]:
     """Run the consistency checker; return (exit code, combined output). 0 = green.
 
     `only` を渡すと、その module の Check だけを走らせる (probe_scope.py の import hook)。
@@ -77,8 +77,11 @@ def run_gate(only: str | None = None) -> tuple[int, str]:
     env = dict(os.environ)
     # 全体の基準線・取り直し・復元確認には、呼び出し元で残った絞込みを引き継がない。
     env.pop("CHECK_ONLY_MODULE", None)
+    env.pop("CHECK489_TARGET", None)
     if only:
         env["CHECK_ONLY_MODULE"] = only
+        if target:  # 速い経路では 489 の表を当てた file の行に絞る (2026-12-05・_lib_ci_probe_table.rows_for_target)
+            env["CHECK489_TARGET"] = target
     r = run_command(
         [sys.executable, str(CHECK)],
         cwd=str(ROOT),
@@ -374,7 +377,7 @@ def main() -> int:
             _only = module_of_check(m["name"])
             if m.get("advisory"):
                 # ADVISORY の Check を名指す mutation は、その Check の warning が新しく出たかで数える (named_warning_fired)
-                _rc, _out = run_gate(_only) if _only else run_gate()
+                _rc, _out = run_gate(_only, str(f.relative_to(ROOT))) if _only else run_gate()
                 if _only and (not gate_completed(_rc, _out, allow_scope=True) or not named_warning_fired(m["name"], _out, _base_out)):
                     _rc, _out = run_gate(); _full = True
                 if not gate_completed(_rc, _out, allow_scope=True):
@@ -386,7 +389,7 @@ def main() -> int:
                     survived.append(m["name"])
                     print(f"  SURVIVED: {m['name']}  <-- ADVISORY の warning が出ない")
                 continue
-            _rc, _out = run_gate(_only) if _only else (1, "")
+            _rc, _out = run_gate(_only, str(f.relative_to(ROOT))) if _only else (1, "")
             if _only and gate_completed(_rc, _out, allow_scope=True) and caught_by_real_check(_out) and named_check_fired(m["name"], _out):
                 print(f"  caught  : {m['name']}")
                 continue
