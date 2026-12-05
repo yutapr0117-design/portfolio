@@ -128,12 +128,12 @@ def appendix_volume_mirror(v: str, date: str) -> str:
 
 def budget_with_volume(budget: str, v: str, lines: int) -> str:
     """file-size-budget の §2 表と BUDGET-DATA に付録の冊の行を足す (議題 91 の条件 5)。予算は 900 か、冊の行数を 100 へ切り上げた値の
-    大きい方 —— 凍結した冊は伸びないので、確定の日から warning を鳴らし続けない (365 と 454 は FREEZE-DATA の pin で外れる)。"""
+    大きい方で、hard ceiling 未満の 999 で止める (Check 443)。凍結した冊は伸びず、365・454・443・52 は FREEZE-DATA の pin で外れる。"""
     import math
     f = f"LICENSES/{appendix_volume_name(v)}"
     if f in budget:
         return budget
-    cap = max(900, math.ceil((lines + 1) / 100) * 100)
+    cap = min(max(900, math.ceil((lines + 1) / 100) * 100), 999)  # hard ceiling (1000) 未満 (Check 443・#7894 の予行で 1000 を書いて止めた)
     row_tbl = (f"| `{f}` | {lines} | {cap} | `advisory` | ACD-{v} の確定時点の草案ヘッダ（英語の変更の一覧）の逐語の付録（議題 91）。"
                "FREEZE-DATA が sha256 で固定するので伸びない —— Check 365 と 454 は pin で外れる（予算は登録の印として置く）。 |\n")
     tbl_anchor = f"| `LICENSES/ACD-{v}-CHANGELIST.md` |"

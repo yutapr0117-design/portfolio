@@ -236,6 +236,7 @@ def run(ctx):
         _bm52 = re.search(r"<!--\s*BUDGET-DATA(.*?)-->", _btext52, re.DOTALL)
         if _bm52:
             _over52: list[str] = []
+            _pin52 = frozen_pinned(ROOT)
             _missing52: list[str] = []
             _checked52 = 0
             for _raw52 in _bm52.group(1).strip().split("\n"):
@@ -256,6 +257,8 @@ def run(ctx):
                 if not _fp52.exists():
                     _missing52.append(_path52)
                     continue
+                if _path52 in _pin52:
+                    continue  # 凍結した記録 (FREEZE-DATA の pin) は書き換えられない —— 予算を越えても直せないので鳴らさない (議題 91)
                 _actual52 = len(_fp52.read_text(encoding="utf-8").splitlines())
                 _checked52 += 1
                 if _actual52 > _limit_n52:
@@ -564,7 +567,8 @@ def run(ctx):
                 # (警告すべき BLOCKING がそもそも存在しないため)。Check 365 と同じ集合で判定する。
                 if (_pp443.name in CEILING_EXEMPT_NAMES
                         or _pp443.suffix in CEILING_EXEMPT_EXTS
-                        or any(_rel443.startswith(_pfx) for _pfx in CEILING_EXEMPT_PREFIXES)):
+                        or any(_rel443.startswith(_pfx) for _pfx in CEILING_EXEMPT_PREFIXES)
+                        or _rel443 in frozen_pinned(ROOT)):  # 凍結した記録 (FREEZE-DATA の pin) は 365 の外 = 早期警告の意味が無い (議題 91)
                     continue
                 _b443 = int(_parts443[1].replace(",", ""))
                 if _b443 >= HARD_CEILING:
