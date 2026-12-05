@@ -112,6 +112,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-03 | ベルギー下院の採択文 | **観測（ベルギー 2022-06-19 の法の第 4 条・第 5 条・下院の第 2 読会の採択文の PDF から手元で取り出した逐語・官報の公布文は照らしていない）** | `2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt` |
 | 2026-12-04 | 英国の制定法 | **観測（CDPA 1988 s.101・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt` |
 | 2026-12-05 | 日本の法律 | **観測（著作権法 95 条・二次使用料・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-95-secondary-use-fee-snapshot.txt` |
+| 2026-12-05 | 日本の法律 | **観測（著作権法 113 条 8 項・2 条 1 項 22 号・e-Gov の API 第 2 版・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-113-8-2-1-22-rights-management-information-snapshot.txt` |
 | 2026-12-05 | 日本の法律 | **観測（著作権法 95 条の 2029 年の版と現行の版・e-Gov の API 第 2 版・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-95-2029-revision-compare-snapshot.txt` |
 | 2026-12-05 | ドイツと EU（英国で保持された版）の法律 | **観測（UrhG 31 条・VGG 11 条・指令 2014/26/EU 5 条・WebFetch の逐語）** | `2026-12-05-de-urhg-31-vgg-11-crm-directive-5-exclusive-and-cmo-snapshot.txt` |
 | 2026-12-05 | SPDX が保持する OSL-3.0 | **観測（OSL-3.0 §7 の権原の保証 Warranty of Provenance と、それ以外の保証の否定・GitHub の API で byte のまま・commit b8d6af4 に固定・LH-16 の救いの案の前例）** | `2026-12-05-osl-3-0-warranty-of-provenance-spdx-snapshot.txt` |
