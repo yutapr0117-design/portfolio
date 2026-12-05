@@ -751,4 +751,51 @@ MUTATIONS_ARCHIVE7 = [
     "replace": "Russell Nelson 氏（委員長）2002-08-02",
     "check": CHECK,
 },
+
+    {
+    "name": "Check 506: 法律家への問いの判例 (Mission Product Holdings v. Tempnology) の段落から、rounds/ の写しの path を消す —— 記憶で書いた判例と区別がつかなくなる (2026-11-29・議題 39)",
+    "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL-LAW.md",  # 問い 8 の米国の段は 2026-11-30 に法の側の分冊へ移った (72・PR 72/qfc-law-split)
+    "find": "rounds/2026-11-16-us-bankruptcy-tempnology-and-365n-snapshot.txt",
+    "replace": "the bankruptcy snapshot",
+    "check": CHECK,
+},
+    {
+    "name": "Check 506: FAQ の根拠の無い段落に日本語の判例の形 (知財高裁 令和5年) を足す —— 外からの PR が出典の無い判例を足した型 (#4325・7f) を、日本語の引き方でも止める (2026-11-29・議題 39)",
+    "file": ROOT / "LICENSES" / "FAQ.md",
+    "find": "職務著作や譲渡で雇用主が持つ権利は、あなた自身の適用だけでは与えられない",
+    "replace": "職務著作や譲渡で雇用主が持つ権利は（知財高裁 令和5年の判決のとおり）、あなた自身の適用だけでは与えられない",
+    "check": CHECK,
+},
+    {
+    "name": "Check 507: reland の表の衝突の行ごとの 3-way を外す —— main と PR が同じ塊の別々の行を変えると、PR 側の古い行まで足して行が 2 つずつになる (2026-11-29・#4367 の載せ直しで B1〜B3 が二重になった)",
+    "file": ROOT / ".github" / "scripts" / "safe_merge.py",
+    "find": "if bl and len(o) == len(bl) == len(t):",
+    "replace": "if False and bl and len(o) == len(bl) == len(t):",
+    "check": CHECK,
+},
+    {
+    "name": "Check 506: QFC の Vorschaubilder I（I ZR 69/08）の段から写しの在りか（rounds/ の path）を消す —— BGH の前置きの無い"
+            "事件番号も判例として拾うので RED になるはず。それまでの 506 は ZR の番号を「BGH」の後ろでしか拾わず、仏の破毀院の番号"
+            "（n° 05-19.294）・EU の C-30/14 も拾わなかった (2026-11-29・72 の依頼・閉じた PR 4433)。2026-11-30 に判決を読んで写しを置いたので、消す句を「未読」の明示から写しの在りかへ替えた（7f）",
+    "file": ROOT / "LICENSES" / "QUESTIONS-FOR-COUNSEL.md",
+    "find": "(I ZR 69/08, *Vorschaubilder I*; read on 2026-11-30 from a publisher's PDF of the full judgment, passages in `rounds/2026-11-30-de-bgh-i-zr-69-08-vorschaubilder-einwilligung-snapshot.txt`: the consent gives the person consented to no right of any kind, needs no declaration of intent aimed at that effect, and in that case was read as addressed to an indefinite circle of persons)",
+    "replace": "(I ZR 69/08, *Vorschaubilder I*)",
+    "check": CHECK,
+},
+    {
+    "name": "Check 474 (474c): 分冊 SUBMISSION-MATERIALS-OBJECTIONS.md の §2 の見出しを変える —— 474c が読む §2 は元の冊の見出しだけ"
+            "（表の無い段落）になり、表の #N が 0 件。0 件を RED にする枝 (2026-11-29・7f の問い) が無ければ緑のまま通っていた形",
+    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS-OBJECTIONS.md",
+    "find": "## 2. 先に自分から名指すと良い反論（審査者が見つける前に）",
+    "replace": "## 2. 先に名指すと良い反論（審査者が見つける前に）",
+    "check": CHECK,
+},
+    {
+    "name": "Check 470d: 外向きの面の一覧 _OUTWARD470B から QUESTION-INDEX.md を外す —— 冒頭で clause-numbers を宣言する文書が引用の照合の外に"
+            "出るので RED になるはず (2026-11-30・PR 4575 の前は実際にこの形で、別の AI の PR 27 本が直しに来るまで見えなかった)",
+    "file": ROOT / ".github" / "scripts" / "checks_license_quotation.py",
+    "find": '"READY-TO-SUBMIT.md", "QUESTION-INDEX.md",',
+    "replace": '"READY-TO-SUBMIT.md",',
+    "check": CHECK,
+},
 ]
