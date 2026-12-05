@@ -34,7 +34,10 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し（合議にかける）**: **(a)**。理由: 否認（法がどう扱うかを保証しない）と約束・信頼（献呈者自身が効かないと主張しない）を本文の語で分ければ、8.1 を足場にする主張が消える。逆側: 語が増える（B3）。保証の否認の文に例外を置くと、否認そのものが弱く読まれる懸念 —— 例外は献呈者自身の主張（5.3）と信頼の目的（7.1）だけで、法の効果の保証は否認されたまま。
 
-**反例（ドシエ）**: —（待ち）
+**反例（ドシエ・2026-12-05）**: 小さい反例が立つ —— 7.1 の「依拠を意図する」を 8.1 の否認の外に置くと、条が効かなかったときに「依拠させた表示が偽だった」と不実表示（英の型）を言う足場になりうる。否認が残ることを同じ文に。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に: 8.1 の第 2 文の後に *"Section 8.1 does not limit Section 5.3 or the reliance that Section 7.1 invites, and neither of those Sections warrants that any Section is effective."*（+25）。
+**測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: +25・候補の欄は増えない。
 **前例と法源（採掘・2026-12-04）**: 法源は既存の写し —— 米 Restatement (Second) of Contracts 90 条（`rounds/2026-11-16-us-restatement-90-promissory-estoppel-snapshot.txt`・合理的に予見される信頼）、英 Harvey v Dunbar [2017] EWCA Civ 60（`rounds/2026-11-17-harvey-v-dunbar-2017-ewca-civ-60-promissory-estoppel-snapshot.txt`）。決める側の前例の候補は Piana 氏 2012-03（MXM・CC0・estoppel・`rounds/2012-03-license-review-mxm-cc0-piana-agnostic-estoppel-observed.txt`）—— まだ写しで当てていない。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +8。
 **採否（合議）**: —（待ち）
@@ -51,7 +54,10 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し（合議にかける）**: **(a′)**。理由: (1) 授権・助力の違反は、主張の違反と同じ害（受け手が訴えられる）を受け手に与える —— 責任の線をそこで切る理由が無い。(2) (a) は 1.5 が意図して絞った範囲を全部に戻し、献呈者に重い（B2）。(a′) は害が同じ型の 2 つだけを足す。逆側: (a′) は語が増える（B3）。(a) より複雑で、列挙の外の違反（5.2 の授権の文の違反など）を残す読みを作る。T195 で 7.2 の約束を 8.2(c) に加えるなら同じ文で。
 
-**反例（ドシエ）**: —（待ち）
+**反例（ドシエ・2026-12-05）**: **反例が立つ** —— *assist* に、法が強いる協力（証言・文書の提出命令に従うこと）が入ると、献呈者は法に従っただけで上限の無い責任を負う。8.2(c) は議題 87・88 で 7.5 の違反も持ったので、列を足すなら同じ文で数を測る。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しを **(a″)** に: 8.2(c) を *"liability for asserting a claim or exercising a right, or, other than as the law requires, authorising or assisting another person to do either, in breach of Section 2.5, 5.1, 5.2, or 5.3, for imposing a term in breach of Section 5.1, or for a transfer, exclusive licence, or security interest, in each case granted in breach of Section 7.5."* —— 課す違反の肢は 5.1 だけ（5.2 は手段をかけないとは約束しない —— 回避を許し、法を持ち出さない）。
+**測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: +24（36 → 60）・候補の欄は増えない。採る PR で台帳 LH-37 の閉じた根拠の引用を新しい語に（*or exercising a right in* が外れる）。mutation の anchor 1 件（468ab の 8.2 の列）は機械層が切り直す。
 **前例と法源（採掘・2026-12-04）**: 本文の中の関係の問いで、前例の型は readings-8 の「内部の矛盾」（PR 7557）—— Berkus 氏 2020-03-27 *"clauses (3) and (4) directly contradict each other, something that any drafting expert would have pointed out."*（写しは PR 7557 で置く）。個別の前例は 0。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a′) +15。8.2(c) に T195（7.2）・T209（3.1）を組むと、末が *or for a breach of Section 3.1, 5.3, or 7.2* になり、3.1 と 7.2 は「主張」でなく違反の全部が制限の外 —— 合議で形を決める点。
 **採否（合議）**: —（待ち）
@@ -66,7 +72,9 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し（合議にかける）**: **(c)**、(b) を並べる。理由: (1) 1.6 の線は、献呈者が自分で主張する違反（8.2(c)）だけを責任の制限の外に置き、手間の怠りは制限の内に置く —— 第三者の権利が混じる危険は 6.1 が言うとおり受け手の側にもあり、ACD に固有でない（どのライセンスの寄与でも同じ）。(2) 約束は特定の履行（名指しを直す）を求める道として残る —— 損害賠償だけが制限される。逆側: (c) は席 3 の場面（献呈者が名指しを怠り、受け手が訴えられる）で受け手に救済が無い —— 台帳の状態は「残る（政策で残す: 献呈者の手間の怠りに無制限の責任を負わせない・特定の履行の道は残る / 逆側: 名指しを怠った献呈者の寄与で訴えられた受け手に損害賠償の道が無い）」と書く —— 「語で閉じない（法の限り）」とは分ける（統合の勧め・2026-12-04）。(a)(b) は受け手を守るが、献呈者の手間の怠りに無制限の責任を負わせる。
 
-**反例（ドシエ）**: —（待ち）
+**反例（ドシエ・2026-12-05）**: (c)（変えない・政策で残す）を支える。ただし逆側が議題 88 の B で重くなった: 10.4 の名指しの範囲が「提出されたが Contribution でない物」まで広がったので、怠りの場面が増え、受け手の救済の無さも広がる。台帳の「残る（政策で残す）」の逆側にそれを足し、特定の履行の道（名指しを直させる）を逐条に。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しは **(c)** のまま。逆側に議題 88 の B の広がりを書き、逐条に特定の履行の道を 1 行。
 **前例と法源（採掘・2026-12-04）**: 本文の中の関係の問いで、前例の型は readings-8 の「内部の矛盾」（PR 7557）—— Berkus 氏 2020-03-27 *"clauses (3) and (4) directly contradict each other, something that any drafting expert would have pointed out."*（写しは PR 7557 で置く）。個別の前例は 0。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: 推しが変えないので 0。
 **採否（合議）**: —（待ち）
@@ -81,7 +89,10 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し（合議にかける）**: **(a)**。理由: (1) 将来の留保を約束で止めれば、前もっての撤回が効くかに頼らない。(2) 約束を受益者が使え（7.4）、破れば責任の制限の外（8.2(c)）—— 2.5・5.x の約束と同じ扱い。逆側: (a) 献呈者に重い —— 自分のサイト全体に robots.txt で AI の学習を拒む献呈者は、Work の頁を除外する手間を負う（ただし 3.1 第 2 文は既に「Work に結びついた信号を留保と読まない」と言う）。約束が DSM 4 条 3 項の法の上の留保の効力そのものを消すかは法の問いで、閉じない部分は (ii) の行。
 
-**反例（ドシエ）**: —（待ち）
+**反例（ドシエ・2026-12-05）**: **反例が立つ** —— 出版社の献呈者が後にカタログ全体の TDM の留保（TDMRep・機械可読の宣言）に加わると、Work の頁が入れば約束の違反で、8.2(c) の外の上限の無い責任 —— 7.2 で承継人も縛られる。3.1 第 2 文（Work に結びついた信号を留保と読まない）が一部受けるが、Work を名指さない一般の留保を外す 1 句を約束の文に。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に: 3.1 第 1 文を *"The Dedicator makes no Reservation in respect of the Work, and will make none; a Reservation that does not identify the Work is not one in respect of the Work."*（+20）、7.4 と 8.2(c) の約束の列に 3.1（+2）。
+**測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: +22・候補の欄は増えない。採る PR で冒頭の一覧（FROM-1.5 の箇条）に §3.1 を名指す（468n）。逆側（機械層）: 468ab の約束の検出は *covenants / will not / undertakes / agrees not* の形だけを拾い、3.1 の *will make none* を約束と見ない —— 8.2(c) から 3.1 を落としても黙る（採用の後に機械層が塞ぐ）。
 **前例と法源（採掘・2026-12-04）**: 法源は既存の写し `rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt` の DSM 指令 4 条 3 項 *"The exception or limitation provided for in paragraph 1 shall apply on condition that the use of works"* … *"has not been expressly reserved by their rightholders"* … *"in an appropriate manner, such as machine-readable means in the case of content made publicly available online."*。AI Act 53 条 1 項 (c) の写しは無い。決める側の前例は 0。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +6（3.1・7.4・8.2(c)）。
 **採否（合議）**: —（待ち）
@@ -96,7 +107,10 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し（合議にかける）**: **(a)**、(b) を並べる。理由: (1) 例外を条件なしに書けば、独の透明性の読み（救済の句が不透明）で条ごと落ちる道が細る —— 例外の範囲は 309 条 7 号・消費者契約法 8 条が免責を許さない範囲に揃う。(2) 米英で故意・重過失の免責が許される場面でも、それを免責しないことは献呈者にとって大きな負担ではない（承認済みの多くのライセンスは免責の語だけを持ち、裁判所が限る）。(3) (b) は全部の免責を軽過失に絞り、米の使い手が期待する広い免責（Apache §8 の型）から離れる —— 法域ごとに重さが逆になる。逆側: (a) 献呈者に重い —— 故意・重過失・生命身体の責任を、免責が許される法域でも負う。語が増える（B3）。独の透明性で 8.2 全体が落ちる読みは (a) でも残りうる（救済の句は本体の頭にも在る）—— 閉じない部分は (ii)。T189（8.1 の否認）と同じ束 4 で。
 
-**反例（ドシエ）**: —（待ち）
+**反例（ドシエ・2026-12-05）**: L2 の反例 —— *gross negligence* は英国の法で独立の概念として定まらないとされる（記憶・写し無し）—— 英国の読み手には語が空になる。UCTA 2 条 1 項の型（過失による死・身体の傷害）と *fraud or wilful misconduct* で書き、*gross negligence* を使わない形を (a″) として並べる。
+
+**反例を受けた本文の見直し（2026-12-05）**: (a″) は、独 BGB 309 条 7 号 (b)（約款で重過失の責任を外せない）の上で 8.2 を条ごと落とす道を開き直すので採らない。gross negligence は残し、UCTA 2 条 1 項の型と fraud を並べる **(a‴)**: *"liability for fraud, wilful misconduct, or gross negligence, or for death or personal injury, in either case resulting from negligence;"* —— 英国では例外が 1 つ空になるだけで害は無い。*in either case* は、*resulting from negligence* が *death* にも掛かるかの割れ（1.5 の UNIQUE-READING の旧 (a) の型・米の series-qualifier の割れ）を閉じる（機械層）。逆側: 条件（*where the law does not permit …*）を外すので、外せる法域でも献呈者は重過失の責任を負う（B2）。
+**測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: ±0（*resulting from negligence* だけの形は −3 で候補の欄が 1 つ増えた —— *in either case* で増えない）。
 **前例と法源（採掘・2026-12-04）**: 法源: BGB 307 条・309 条（既存の写し `rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt`）、消費者契約法 8 条 3 項 *「当該条項において事業者、その代表者又はその使用する者の重大な過失を除く過失による行為にのみ適用されることを明らかにしていないものは、無効とする。」*（PR 7538）—— **3 項は、一部免除の条項が「重過失を除く過失にのみ適用」と明らかにしないと無効と言うので、(a) だけでは事業者の献呈者が消費者に向く場面で 3 項を満たさず、満たすのは (b)**。決める側: Chestek 氏 2023-02-18（readings-2 §1.258）と、2025-10-06 の「法の許す限りの句は冗長」（写しは PR 7557 で置く）。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +7。guard の 8.2 の目印（*TO THE FULLEST EXTENT THE LAW PERMITS* と (b) の *that the law does not permit to be limited*）は両方残る。消える *where the law does not permit it to be excluded* は目印でない —— 意図した消しで、法の救済の句は (b) が保つ。
 **採否（合議）**: —（待ち）
@@ -111,7 +125,10 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し（合議にかける）**: **(a)**。理由: (1) (c) の「結果は同じ」は正しいが、改訂を禁じる法域で「改訂せよ」と指示する文は、条全体を不透明と読ませる足場になる（独 307 条）—— 法が許す所に限ると書けば、本文が法と食い違わない。(2) (b) は改訂を許す法域（米の blue pencil 以外の多く）での救済を失う。逆側: +5 語（B3）。改訂を許すかを法域ごとに受け手が調べることになる —— ただしそれは (c) でも同じ。
 
-**反例（ドシエ）**: —（待ち）
+**反例（ドシエ・2026-12-05）**: (a) を支える —— Tillman の「削れるが書き足さない」の下で、(a) なら英国は改訂でなく切り離しに落ち、9.2 第 2 文の切り離しの肢と揃う。反例なし。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しは **(a)** のまま: 9.2 第 1 文の *"is to be reformed there"* の後に *"where the law permits,"*。
+**測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: +4・候補の欄は増えない。
 **前例と法源（採掘・2026-12-04）**: 法源: BGB 306 条 2 項（既存の写し）。指令 93/13 の 6 条と CJEU C-618/10 の写しは無い。決める側: Piana 氏 2012-03-06（CC0 の審査）*"This is NOT a clause that resolves contradictions. This is standard language in any agreement I know, and it is called \"severability clause\""* —— 写しはまだ確かめていない。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +5。
 **採否（合議）**: —（待ち）
@@ -126,7 +143,10 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し（合議にかける）**: **(a)**。理由: (1) 受け皿（2.5 の約束・2.7 の独立）は、許しが効かない所で働くためにある —— You の定義がその所で人を外すのは、2.7 の目的と食い違う。(2) *purports to permit* は 2.5 で既に使う語で、新しい語を作らない。逆側: You が広がる —— 許しの外の行為（献呈の範囲の外）をする者まで You と読まれないよう、*an act that this Dedication permits or purports to permit* に限る。T190 の made available の定義が You を使うので、合わせて読む。
 
-**反例（ドシエ）**: —（待ち）
+**反例（ドシエ・2026-12-05・議題 89 の採用の語で当てた）**: 推しを支える —— 10.2 の *someone who receives it*（適用の引き金）と You（守る相手）は役が違うので、並んでも食い違わない。むしろ (a) は、2.1 の放棄が効いた法域で「許しを行使する」者が居なくなり（許しが要らない）、2.5 の *"against You"* が空になる読みを閉じる。逆側: 献呈者自身も「許す行為をする者」に入るが、自分への約束で害は無い。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しは **(a)** のまま。
+**測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: +11・重複 +2（*this Dedication permits or purports to permit* の族に 1.4 が入る —— 2.5・5.2 と同じ語・同じ対象のそろえ）・候補の欄は増えない。
 **前例と法源（採掘・2026-12-04）**: 本文の中の関係の問いで、前例の型は readings-8 の「内部の矛盾」（PR 7557）—— Berkus 氏 2020-03-27 *"clauses (3) and (4) directly contradict each other, something that any drafting expert would have pointed out."*（写しは PR 7557 で置く）。個別の前例は 0。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +11・重複 +2。
 **採否（合議）**: —（待ち）
@@ -141,7 +161,10 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し（合議にかける）**: **(a)**。理由: 後の狭い通知が既に献呈した素材に及ばないことを、7.1 との優先の読みに頼らず 10.2 の語で決める。逆側: 同じ版の中で、献呈の通知より後に（別の commit で）置いた狭い通知の扱いが、置いた順の事実に依る —— 受け手は履歴を読むことになる（T175 の反例 (3) と同じ型の判定の負担）。
 
-**反例（ドシエ）**: —（待ち）
+**反例（ドシエ・2026-12-05・議題 89 の採用の語で当てた）**: 時の句は受け継がれない読みが強い —— *"At the time Section 10.2 states, a notice … applies this Dedication to the material it identifies, …"* の時の句は、次の文の *"It does not apply this Dedication to material that a narrower notice placed by the Dedicator puts under other terms"* の狭い通知が「いつ置かれたか」を限らない —— 適用の後に置いた狭い通知が既に献呈した素材を外すと論じる足場が残る（7.1 と 4.1 が反対に働くが、10.2 の中の語では割れる）。台帳 LH-34。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に: *"It does not apply this Dedication to material that a narrower notice that the Dedicator placed no later than the time Section 10.2 states puts under other terms."* —— 文をまたぐ指示語（*that time*）は受ける先が同じ文に無いと近い別の時を拾う型なので、明示の形（統合の勧め）。
+**測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: +8（*that time* の形は +5 —— 明示の形は +3 重い）・候補の欄は増えない。道具の限界: 先行詞の検査は *that/those/such ＋ Section* だけを見るので、*that time* の形の「増えない」は安全の証拠ではない。採る PR で台帳 LH-34 の閉じた根拠の引用を新しい語に。
 **前例と法源（採掘・2026-12-04）**: 本文の中の関係の問いで、前例の型は readings-8 の「内部の矛盾」（PR 7557）—— Berkus 氏 2020-03-27 *"clauses (3) and (4) directly contradict each other, something that any drafting expert would have pointed out."*（写しは PR 7557 で置く）。個別の前例は 0。 同じ事柄を別々の場所が扱う型（Fontana 氏 2014-04-13）にも当たる。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +6。
 **採否（合議）**: —（待ち）
@@ -156,7 +179,9 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し（合議にかける）**: **(b)**、(a) を並べる。理由: (1) (a) の *in part … in combination with other material* は、Work が小さな要素にすぎない組み合わせの請求項まで許諾に入れ、献呈者に重い（Apache の *by combination* は寄与者の寄与と Work の組み合わせに限る —— 任意の素材との組み合わせではない）。E6 と T175 の流れ（1.4 で原因の線を引き、1.5・1.6 で狭めた）を戻す。(2) 現の語は「Work の中身が原因」で、システムの中でも原因の線は引ける。逆側: (b) は席 1 の反対の読み（寄与以外は組み合わせが外れる）を残す —— 逐条に「*caused by subject matter in the Work* はシステムの中の侵害も含む」と 1 行書くのが条件。統合の勧め（2026-12-04）: 反対の読み（組み合わせの語は寄与にだけ在り、他では外れる）が本当に立つかを、先にドシエの反例で当てる —— 立たなければ台帳は「閉じた（効果が 1 つに決まる）」、立てば「残る（政策で残す: <理由と逆側>）」。(a) は受け手に広く、システムの請求項の争いを語で閉じる。
 
-**反例（ドシエ）**: —（待ち）
+**反例（ドシエ・2026-12-05）**: (b)（変えない）を支える。逐条の 1 行は必須 —— 2.3(a) は *"caused by subject matter in the Work"* で、2.3(b) の *"however much or little"* に当たる語を持たない —— システムの請求項で「Work だけが原因」を求める読みが立つ。逐条に「原因の一部であれば足りる」と書くのが条件（T175・E6 の線は崩さない）。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しは **(b)** のまま。採るなら逐条に「原因の一部であれば足りる」を 1 行（条件）。
 **前例と法源（採掘・2026-12-04）**: **承認済みの前例が在る（有利・(a) の側）** —— UPL（2015 承認）の許諾は *"(b) any piece of software and/or hardware listed in the"* LARGER_WORKS の file に挙げたものに及ぶ（`rounds/2014-04-to-2015-02-license-review-upl-cited-observed-1of3.txt`）。ソフトウェアとハードウェアの組み合わせへ許諾を広げる形が承認済みに在る。ただし UPL は挙げた物に限り、(a) の *in combination with other material* は限らない —— 推しの (b) の理由 (1)（任意の素材との組み合わせは献呈者に重い）は残り、(a) を採るなら「挙げた物」の型に寄せる形が中間の案になる。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: 推しが変えないので 0。
 **採否（合議）**: —（待ち）
@@ -394,3 +419,109 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **反例を受けた本文の見直し（2026-12-05）**: 推しを **(a′)**: (a) に 1 文を添える —— *"Leaving in place a notice that came with material received is, by itself, passing it on, even where one adds material of one's own beside it."*（語数は測りで）。客観の基準は新しく置いた通知に効き、受け取った通知を残すことは足した物があっても渡すことにとどまる。逆側: 足した物に通知を自分で置かなかった会社の足し物は、献呈されない（受け手は fork の足し物に許諾を持たない —— 1.0 から同じ）。
 **測定（機械層）**: —（待ち）
 **採否（合議・議題 89・2026-12-05・5 / 0 / 0）**: **(a′) を採った** —— *passing that notice on*（機械層 —— *it* が *material received* に掛かる読みを閉じる）。T220 と同じ 10.2 の段。guard と 468u の目印の追従は機械層。語数 +36。
+
+## 47. T222 —— 他人に排他的に与えた後の献呈は、その範囲で何も与えない —— 受け手は献呈者が権利を持つかを確かめられない（台帳 LH-16・束 L 第 2 部・2026-12-05・本文 28）
+
+**文（1.6 草案）**: 8.1 *"THE DEDICATOR DOES NOT WARRANT THAT ANY RIGHT SUBSISTS IN THE WORK, THAT THE DEDICATOR HOLDS ANY RIGHT IN IT, OR THAT ANY SECTION OF THIS DEDICATION IS EFFECTIVE IN ANY JURISDICTION."*、6.1 第 2 文 *"This Dedication affects no right held by a person other than the Dedicator, except as Section 7.2 states, and is no representation that the Work is free of such rights."*。
+
+**隙（台帳 LH-16・採掘の写し PR 7784）**: 献呈者が先に他人へ排他的に与えていれば、その範囲の後の献呈は何も与えない —— 独 UrhG 31 条 3 項 *"unter Ausschluss aller anderen Personen"*（排他的な利用権は他の全ての者を除いて利用する権利を与える）。受け手は、献呈者が権利を持つか・先に排他的に与えていないかを確かめられない。読み手の救いの案は「献呈者は、献呈する権利を持ち、排他的に与えていないと表明する」で、前例は承認済みの OSL-3.0 §7（Warranty of Provenance）。ただし 8.1 の「権利を持つとは保証しない」と内部で食い違う。
+
+**形**:
+- (a) 8.1 の例外として表明を足す: *"The Dedicator represents that, when it applies this Dedication, it has not exclusively licensed or transferred to another person any right that this Dedication would otherwise reach."*（語数は測りで）—— 8.1 の否認の外に置く。
+- (b) 変えない —— 権利の不在と先の排他的な処分の危険は、6.1 第 2 文と 8.1 が受け手の側に置くと明示している（設計の選択）。台帳は「残る（政策で残す: CC0 型の献呈で献呈者は表明しない・承認済みの多数も表明しない）」。
+
+**本文の推し（合議にかける）**: **(b)**、(a) を並べる。理由: (1) ACD は CC0 型の献呈で、8.1 が「権利を持つとは保証しない」と明示し、6.1 第 2 文が他人の権利の危険を受け手に置く —— 表明を足すとこの設計と内部で食い違う。(2) 承認済みの多数（MIT・Apache-2.0・CC0・BSD+Patent）は provenance を表明しない。OSL-3.0 §7 は承認済みの中の例外の側。(3) (a) は個人の献呈者に「排他的に与えていない」の事実の負担を負わせ、表明の違反は 8.2 の責任の制限との関係（表明の違反は保証の違反か）も新しく問う —— 採用（B2）に効く。
+
+**逆側（同じ重さで）**: (b) 受け手は先の排他的な処分を確かめる手段を持たず、献呈を信じて使った後に排他的ライセンシーに訴えられうる —— 6.1 が「表明でない」と言うので、信頼の救いは一般法の禁反言（7.1 の信頼の目的）に頼る。OSL-3.0 §7 の型は承認済みに在るので、(a) は承認の妨げではない。献呈者が会社で、権利の管理が整っている場合は、表明の負担は軽い —— 個人と会社で負担が違う。
+
+**前例（採掘）**: OSL-3.0 §7（承認済み・provenance の表明）/ MIT・Apache-2.0・CC0・BSD+Patent（表明しない）—— 決める側が provenance の表明の有無を論じた文は採掘に頼む。
+**反例（ドシエ）**: —（待ち）
+**測定（機械層）**: —（待ち。(a) の語数と 8.1・8.2 との関係の割れ）
+**採否（合議）**: —（待ち。議題 90）
+
+## 48. T223 —— 権利管理情報（RMI）の除去・改変を、1.6 は名指して許していない —— 約束（不行使）は「権限」ではない（台帳 LH-65・束 L 第 2 部・2026-12-05・本文 28）
+
+**文（1.6 草案）**: 5.2 *"The Dedicator authorises the circumvention of any such measure applied, at any time, by or on behalf of the Dedicator to a copy of the Work that has been made available, for the purpose of any use that this Dedication permits or purports to permit, and waives any power under such a law to forbid it."*（技術的手段だけ）、4.2 *"You need not know of or accept this Dedication, give attribution, reproduce a notice, …"*、2.5(d) *"any other claim, known or unknown, that treats a use of the Work or of any Result, which this Dedication permits or purports to permit, as wrongful, …"*、2.6（人格権の放棄と、侵害になる行為への同意）。
+
+**隙（台帳 LH-65・Muse の PR 7814・PR 7821（RMI の 4 法域の対照）・ドシエの 7 便目）**: 権利管理情報（著作物・著作者・権利者・利用の条件を特定する情報）の除去・改変は、多くの法域で著作権の侵害とは別の規定が禁じる —— 米 17 U.S.C. 1202 条 (b)（*without the authority of the copyright owner or the law*・法定損害賠償がある）、EU 情報社会指令 7 条 1 項（*without authority*）、英 CDPA 296ZG、日本の著作権法 113 条 8 項（故意の除去・改変を、その情報に係る権利の侵害とみなす）。1.6 は技術的手段の回避は 5.2 で名指して許すが、RMI は名指さない。献呈者自身の請求は 2.5(d)（許された使用を違法とする他の請求をしない）・2.5(a)・2.6 で受けるが、これは**約束（不行使）**であって、米・EU・英の条文が構成要件に置く**権限（authority）**ではない —— 承継人や、献呈者を通さずに請求できる者に対して、除去が「権限なく」行われたと論じる足場が残る。ACD の通知そのもの（利用の条件の情報）が RMI になりうるので、4.2 で「通知を再現しなくてよい」と書いた所と、通知を外した行為が RMI の除去として禁じられる所が噛み合わない。
+
+**形**:
+- (a) 5.2 に第 3 文: *"The Dedicator likewise authorises the removal or alteration, other than to make it false, of any information that identifies the Work, its author, a holder of a right in it, or terms of its use, and waives any power under a law concerning such information to forbid it."*（+48 語・split() で数えた）—— 技術的手段の文と同じ形（許し + 法の力の放棄）。偽にする改変は外す（1202 条 (a) の虚偽の情報・5.4(b) の虚偽の言明の除外と揃う）。他人の権利に係る情報は 6.1 第 2 文（献呈者以外の権利に触れない）で外れる。
+- (b) 草案を変えず、逐条に「4.2・2.5(d)・2.6 が献呈者の側の請求を受ける」と書く。
+- (c) 変えない。
+
+**本文の推し（合議にかける）**: **(a)**、(b) を並べる。理由: (1) 米・EU・英の条文は「権限なく」を構成要件に置くので、名指した許しがあれば除去は違反にならない —— 約束（誰が請求しないか）ではなく、行為そのものが適法になる（5.2 が技術的手段で採った形と同じ）。(2) ACD は通知の保持を求めない設計（4.2）で、通知を外すことを RMI の法が別に禁じるなら、設計の約束が別の法で裏から崩れる —— 同じ設計の中の食い違いを語で閉じる。(3) 法定損害賠償（1202 条）は承継人にとって請求の動機になる —— 7.2 が承継人を縛る範囲（Covered Rights）に RMI の請求が入るかは読みが割れるので、行為を適法にする方が強い。
+
+**逆側（同じ重さで）**: (a) +48 語（B3・束 L は既に +181 前後）。承認済みのライセンス（CC0・Unlicense・0BSD・MIT）に RMI の除去を名指して許す文は無い —— 新しさの不利（採掘に前例を頼む）。「偽にする改変」の境（著作者名を消して自分の名を置くのは改変か、新しい虚偽の付加か）は事実の争いを残す。**日本は語で閉じない**: 113 条 8 項は権限による除外を条文に持たない（技術的手段の 30 条 1 項 2 号の「権利者の意思に基づく」とは逆の形）—— 「侵害とみなす」は、その情報に係る権利の侵害とみなす形なので、権利者の許し（2.5(a)・2.6 の同意）があれば侵害にならない、と読む足場はあるが、確立していない（本文の読み・判例の写し無し）。刑事（120 条の 2）の側と告訴の要否は写しで確かめていない（採掘に頼む）—— 台帳 LH-65 は日本の側を「残る（語で閉じない）」で持つ。(b) は語を増やさないが、約束は権限でない、という隙をそのまま残す。
+
+**前例（採掘・2026-12-05・readings-9 §1.536）**: 承認済みの 15 本と、承認済みでない CC0-1.0（SPDX の byte・採掘の §1.536 の訂正 —— CC0 は 2012 年に取り下げで承認済みでない）に、通知・RMI の除去を明文で許す文は **0**（新しさの不利）。明文で禁じるのは MPL-2.0 §3.4・EPL-2.0 §3.3、保持の条件を持たないのは 0BSD・MIT-0・Unlicense（承認済み）と CC0-1.0（承認済みでない）。**有利**: 委員会の報告（Fontana 氏・2015-10-13）は 0BSD を *"the implicit permission to remove license notices"* と呼び、反対を退けて承認 —— (a) の明文の許しはこの黙示を言葉にする形。「許し + 自分の法の力の放棄」の型は承認済みの GPL-3.0 §3（*"you waive any legal power to forbid circumvention of technological measures"*・技術的手段）。**不利**: Chestek 氏 2022-09-19（当時の委員長）*"The duty to keep the notice is a contractual duty."*。Chestek 氏 2026-08-31 の「ライセンスが法の帰結を押し付ける」への異議は、他人の請求が無いことを前提にするライセンスに向いたもので、献呈者自身の力の放棄（GPL-3.0 §3 の型）には当たりにくい（採掘の訂正）。日本: 113 条 8 項の罪は営利の目的を要し（120 条の 2 第五号）、親告罪（123 条 1 項）—— 刑事の側は軽い（民事と、献呈者でない者の告訴は残る）。
+**反例（ドシエ・2026-12-05）**: (1) 「偽にする改変」の境が割れる（改変版の見出しで献呈者の名を外して自分の名を書く・「Copyright 献呈者・MIT」と書き替える）—— 6.3 と語を揃える。(2) *a holder of a right in it* は Work の中の他人の写真のクレジットや vendored の file の著作権者の行まで語の上で含む —— 1202 条 (b) の権限はその他人にしか無いので許しは効かず、受け手を誤らせる。献呈者（またはその権限で）が付けた情報に限る（10.2 の *placed by the Dedicator* と揃う）。(3) 日本の一歩 —— 著作者名の除去は 2.6 の同意（*act or omission*）が同じ人格権に在るので「同意のある人格権の侵害」とみなすことになるかが核。2.6 の同意がその情報にも及ぶことを逐条で結ぶ（閉じはしない）。(4) 刑事（日本 120 条の 2・米 1204 条）は waiver で止まらない —— 逐条に 1 行。(5) 4.2 の *reproduce a notice* を求めない文と同じ向き —— 噛み合いの穴を閉じる点は (a) の理由として正しい。
+**測定（機械層・2026-12-05）**: (a) +48・重複 0・候補の欄は増えない。読みの割れ: 第 3 文の *likewise* が第 2 文の限り（献呈者がかけた手段・許された用途のため）を引き継ぐかで割れる。第 2 文は献呈者がかけた手段に限るのに第 3 文は誰が付けた情報かを限らない。*other than to make it false* の掛かり（一部の除去で残りが偽になる場面）。閉じる案: *for the same purpose* で明示・付けた人を第 2 文と揃える・*an alteration that does not make false*。
+
+**反例と測りを受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に: 5.2 の第 3 文 *"The Dedicator also authorises, for the same purpose, the removal or alteration of any information that was attached to a copy of the Work by or on behalf of the Dedicator and that identifies the Work, its author, a holder of a right in it, or terms of its use, other than an alteration that makes a false representation that Section 6.3 describes, and waives any power under a law concerning such information to forbid it."*（+76 語・split()）—— *for the same purpose*（第 2 文の許された用途）、*by or on behalf of the Dedicator*（第 2 文と同じ付けた人・ドシエの (2)）、境は 6.3 の語（ドシエの (1)）、除外は改変だけに掛かる形（機械層）。逐条に (3)（2.6 の同意がその情報の人格権の側に及ぶ）と (4)（刑事は waiver で止まらない）。逆側: +76 語は (a) より 28 語重い（B3 —— 束 4 の表に）。6.3 の型は偽の言明の全部より狭いので、6.3 の型に当たらない偽の改変（自分の名を著作者として書く）は語の上で許しの内に入る —— 1202 条 (a) の偽の CMI は別の要件（侵害を助ける意図）で、許しはそれを適法にしない（逐条に）。
+**採否（合議）**: —（待ち。議題 90）
+
+## 49. T224 —— 守秘の下の寄与: 10.2 の提出の肢に守秘の外しが無く、守秘で出した寄与が提出の時に全ての者へ献呈される（台帳 LH-9・束 L 第 2 部・ドシエ・統合・2026-12-05・本文 28）
+
+**文（議題 89 の採用の後の 1.6 草案・PR 7894）**: 10.2 *"A person applies this Dedication to material only when that person, or another with that person's authority, makes the material available, with such a notice, to the public or to someone who receives it neither on that person's behalf nor under an obligation of confidence, or when it is submitted as a Contribution, as Section 10.4 states."*、1.11 *"… to a Dedicator, repository, or forum, in each case one that offers the Work, to the public or to those invited to contribute, with a notice that states that material submitted for inclusion is dedicated under this Dedication, including its patent licence. Material is excluded if it is sent for discussion only, is marked, …, as not being a Contribution, or is submitted to a repository or forum that puts such submissions under other terms instead."*、2.4 *"from when the Dedicator applies this Dedication, whether or not that person has yet received any of those things or acted."*。
+
+**隙（ドシエ・統合・2026-12-05・議題 87 の T195・T196 から在った割れを議題 89 が言い直した）**: 提供の肢は守秘の下の受け手を外すが、提出の肢は外さない。公開のプロジェクトの非公開の fork（顧客の個別の直し）を、NDA の下の受託者だけに開き、CONTRIBUTING に ACD の提出の献呈を書いておくと、受託者が守秘の下で出した patch は Contribution で、提出の時に献呈され、2.4 で受託者の特許の許諾が全ての者に生じる —— 当事者が守秘で持つつもりの物と、その特許が、誰も受け取れないうちに全員へ撤回できない形で開く。提供の肢との非対称で、守秘の場への寄与だけが早く献呈される。Work が非公開の物だけなら、まだ適用されていないので「Work を提供する場」が無く Contribution にならない（1.2・1.11）—— 割れが立つのは、公開の Work の非公開の場（fork・社内の inner source の写し）。
+
+**形**:
+- (a) 10.2 の提出の肢を、守秘の下の提出では遅らせる: *"or when it is submitted as a Contribution, as Section 10.4 states, other than under an obligation of confidence, in which case when it is made available as this Section states"*（語数は測りで）—— 寄与は Contribution のまま、適用の時だけが提供の肢へ寄る。
+- (b) 1.11 の除外に *"or is submitted under an obligation of confidence"* を足す（+6 前後）—— 守秘の下の提出は Contribution でない。
+- (c) 変えない —— 寄与者は場の通知を見て出している（1.11 は明示を求める）。NDA と通知の食い違いは当事者の間の問いで、本文が決めない。
+
+**本文の推し（合議にかける）**: **(a)**、(b)・(c) を並べる。理由: (1) (a) は提供の肢と同じ線（守秘の下では適用しない）を提出の肢に引き、非対称を閉じる。寄与者が場の通知で献呈に同意したことは保ち、時だけを、守秘が解けて提供された時へ寄せる。(2) (b) は守秘の下の提出を Contribution から外すので、後でその場の持ち主が Work を公開するとき、10.4 第 2 文の特定の約束（提出されたが Contribution でない物を特定する）が守秘の寄与の全部に掛かる —— inner source の会社に重い（B2）。(a) なら特定の約束は生じない。
+
+**逆側（同じ重さで）**: (a) 語が増え（B3）、10.2 の頭の文が長くなる。「守秘の下」が黙示の守秘（雇用・業務委託の中）で割れうる —— 提供の肢と同じ割れを提出の肢にも持ち込む。守秘が解けた後、誰が「提供」したか（場の持ち主か寄与者か）で適用の時が割れうる —— *"when it is made available as this Section states"* は提供した人を問わない読みにしたい（測り）。(c) は、受託者の特許が守秘の段で全員に開く場面を残す。承認済みのライセンス（Apache-2.0 §5 の *"intentionally submitted for inclusion"*）は守秘を論じない —— 前例は採掘に。
+
+**前例（採掘）**: —（待ち。Apache-2.0 §5・CLA の型で、守秘の下の提出を外す文の有無）
+**反例（ドシエ・2026-12-05）**: **(a) は「誰が提供したか」で時が割れる** —— 守秘の下の提出の後、場の持ち主（会社）が Work を公開する。(a) の *"in which case when it is made available as this Section states"* は 10.2 第 1 文の主語 *"that person, or another with that person's authority"* を受けるので、寄与者自身が提供しない限り、会社の公開が「寄与者の権限の下の提供」かが問いになる —— inner source の取り決めが公開を授権したかで、(i) 公開の時に適用、(ii) 永久に適用されない、に割れる。案: 時の起点を寄与者の行為でなく、寄与が入った素材の公開に結ぶ。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に: *"…, or when it is submitted as a Contribution, as Section 10.4 states, other than under an obligation of confidence, in which case when the material it was submitted for inclusion in, with it included, is first made available as this Section states"*（語数は測りで）。寄与者は場の通知で同意しているので、場の持ち主の公開で時が来るのは同意の範囲。取り込まれなかった守秘の寄与は公開されないので献呈されない（T188 の却下された寄与と揃う）。逆側: 寄与者の手の外の行為で献呈の時が決まる —— 逐条に「守秘の下の寄与者は、場の持ち主の公開の時に献呈者になる」と 1 行。10.2 の頭の文がさらに長くなる（B3）—— 1 文に詰めず、10.4 の側に時の文を置く形（*"A Contribution submitted under an obligation of confidence is submitted, for Section 10.2, when the material it was submitted for inclusion in is first made available with it included."*）も測る。
+**測定（機械層）**: —（待ち。(a) の語数と、*in which case* の掛かり）
+**採否（合議）**: —（待ち。議題 90）
+
+## 50. T225 —— 2.4 は「まだ行為していなくても持つ」と言うが、「行使しないことで失効しない」とは言わない —— インド著作権法 19 条 4 項（30A 条で許諾に準用）の「別段の定め」の席が空く（採掘の PR 7917・束 L 第 2 部・議題 92 の (i)・2026-12-05・本文 28）
+
+**文（議題 89 の採用の後の 1.6 草案・PR 7912）**: 2.4 *"The licences in Sections 2.2 and 2.3 are worldwide, royalty-free, non-exclusive, sublicensable, and transferable, and are irrevocable for the full term of each Covered Right and Patent Claim they reach and any extension, restoration, or revival of that right or claim. Everyone holds these licences directly from the Dedicator, whoever supplied the Work, anything derived from it, or a Result, from when the Dedicator applies this Dedication, whether or not that person has yet received any of those things or acted."*、4.1 *"No permission given here terminates or narrows, under this Dedication, for any reason, including litigation by You against anyone."*。
+
+**隙（採掘の写し・PR 7917）**: インド著作権法 19 条 4 項 *"Where the assignee does not exercise the rights … within period of one year …"*・*"… shall be deemed to have lapsed after the expiry of the said period unless otherwise specified in the assignment."*、30A 条が 19 条を許諾に準用する。2.4 の *"whether or not that person has yet received any of those things or acted"* は「行為していなくても持つ」とは言うが、「行使しないことで失効しない」とは言わない。4.1 の「どんな理由でも終わらない」は *under this Dedication*（この献呈の下で）の限りを持ち、法の既定の失効は外さない。19 条 4 項の「別段の定め」（*unless otherwise specified*）に当たる文が無いと読まれうる —— 許諾を受けて 1 年使わなかった受け手の許諾が、法の既定で失効すると論じる足場。
+
+**形**:
+- (a) 2.4 第 1 文の末に *", and do not lapse for any failure to exercise them"*（+10・split()）—— *them* の掛かりが割れる（ドシエ）ので下の (a′) に替えた。
+- (b) 変えない —— 30A 条の準用が献呈のような一方的な公衆への許諾に当たるか自体が条文から決まらない。4.1 と 7.1（撤回できない・沈黙や不行使で狭めない）で足りると読む。
+
+**本文の推し（合議にかける）**: **(a)**。理由: (1) 19 条 4 項は「別段の定め」を求める形なので、本文の明示の 1 句が法の既定を外す —— 法が許す範囲で語で閉じられる型（議題 81 の閉じ方の「どの読みでも同じ効果」）。(2) 7.1 の *non-enforcement by the Dedicator* は献呈者の不行使で、受け手の不行使ではない —— 受け手の側の不行使を言う文は 1.6 に無い。(3) 同じ型の既定の失効を持つ法域（受け手の不行使で許諾が消える既定）に一般に効く。
+
+**逆側（同じ重さで）**: (a) 30A 条が当たらないなら不要な語（+10・B3）。19 条 5 項（期間を書かなければ 5 年）・6 項（地域を書かなければ国内）は、ACD が期間（議題 89 の C）と worldwide を書くので当たらない向き（有利・採掘）—— 19 条 4 項だけが残る。インドの他の当たり（21 条の通知・公の告知による放棄の法定の道は §2.1 に有利・57 条の人格権に放棄の語が無い・18 条の新しい媒体の制限は LH-10・19 条 8 項は LH-16・18 条の但し書と 19 条 9・10 項の使用料の放棄の禁止は LH-18 の型）は語で閉じない側。
+
+**前例（採掘・2026-12-05 13:22 UTC・PR 7919）**: SPDX の byte の本文 58 本（うち OSI 承認済み 56）で、「行使しないことで失効しない」を言う文は承認済みに **0**（*laps*・*failure to exercise / use*・*non-use*・*not exercis*・*abandon*・*forfeit* で数えた）—— 新しい一歩（B10 の小さな新しさ・逆側へ）。一番近い型は CeCILL-2.1 §4.2 *"The Agreement shall remain in force for the entire legal term of protection of the economic rights over the Software."*（承認済み・仏法の方式を意識した本文 —— 議題 89 の C の存続期間の前例にもなる）。承認済みは *survive termination*・*remain in full force* を多く持つが、行使しないことによる失効を名指すものは無い。
+**反例（ドシエ・2026-12-05）**: **(a) を支える反例（推しを強める）** —— 2.4 は議題 87 の T195 で *"Everyone holds these licences … whether or not that person has yet received any of those things or acted"* になった: 許諾は全ての者に在り、その大半は行使しない。19 条 4 項を 30A 条で許諾に準用すると、行使しない者の許諾が 1 年で失効する読みが立つ（献呈を適用して 1 年後に初めて使う者が「もう失効した」と言われる）。T195 で入れた「全ての者に生じる」がこの穴を広げたので、(a) の 1 句は T195 の対で要る。**語の割れ**: 2.4 第 1 文の末に足すと *them* が *right or claim* に掛かる読みが立つ —— 別の文にする。逆側: (1) 30A 条の準用が相手を名指さない一方的な公衆への許しに当たるかは条文から決まらない（インドの写しで 19 条 4 項と 30A 条の逐語を確かめてから閉じる・採掘）。(2) インドの 30 条は許諾を「書面で」と言う —— T201 の署名として採る文が受ける向きだが、写しで別に当てる（台帳の新しい行の候補・LH-42 の隣）。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に: 2.4 第 1 文の後に別の文 *"None of these licences lapses because it is not exercised."*（+10・split() で数えた値）—— ドシエの *None of them* の *them* を *these licences* と名指し（2.4 第 2 文の *these licences* と同じ語）、行使の主体も問わない。
+**測定（機械層）**: —（待ち。(a) の +10 と *them* の先行詞 —— 2.4 第 1 文の *the licences*）
+**採否（合議）**: —（待ち。議題 90）
+
+## 51. T226 —— 8 の免責・責任の制限が、4.1 の「受け手に何の制限も課さない」と 9.1 の「受け手に多く与える読みが勝つ」に食い違う（法域の読み 2 回目 席 2 H3・席 4 H5 が独立に・束 L 第 2 部・2026-12-05・本文 28）
+
+**文（議題 89 の採用の後の 1.6 草案）**: 4.1 *"This Dedication imposes no condition, obligation, or restriction upon You in respect of the Work or of any Result, other than in Your capacity as a Dedicator or so far as Section 7.2 binds You."*、4.2 *"You need not know of or accept this Dedication, …"*、8.2 *"TO THE FULLEST EXTENT THE LAW PERMITS, THE DEDICATOR IS NOT LIABLE, ON ANY LEGAL THEORY, …"*、9.1 *"Where a provision can, as to the Work or any Result, be read in more than one way, the reading that gives You more prevails."*、10.1 の例の通知 *"The work is provided as is, without warranty (Section 8)."*。
+
+**隙（2 回目の読み・2026-12-05・`portfolio-29-tools/legal-r2/`）**: **席 2（独仏）H3** —— 受け手の請求を外すことは受け手への制限で、4.1 は「制限を課さない」と言い、9.1 は割れを受け手に多く与える側で解けと言う —— 8 に不利に解かれ、献呈者は免責を失う。受け手は「知らなくても・受け入れなくてもよい」（4.2）ので、免責に同意していない。仏の不法行為の責任は契約で外せない（記憶・写し無し）。**席 4（中韓印伯加豪）H5** —— 同意しない者を免責は縛らない。中国民法典 496 条（注意を促す義務 —— 怠れば条項は契約の内容にならない）・497 条、韓国の約款規制法 3 条・7 条が、知らせない免責を外す（記憶・写し無し）。例の通知は *without warranty* だけを言う。席 4 の直しの案のうち *"as a condition of relying on any permission"*（8.2 を許しの条件にする）は 4.1 の設計（条件を課さない）と正面から食い違うので採らない。
+
+**形**:
+- (a) 4.1 の末を *"…, other than in Your capacity as a Dedicator, so far as Section 7.2 binds You, or as Section 8 states."*（+4 前後）、9.1 の末に *"Section 9.1 does not apply to Section 8."*（+7）—— 席 2 の直しの案。
+- (b) 10.1 の例の通知を *"The work is provided as is, without warranty, and its Dedicator's liability is limited (Section 8)."*（+6）—— 席 4 の案の向き（注意を促す）を例に。*limited* はドシエの反例で (b′) *excluded or limited* に替えた。
+- (c) 変えない —— 8 は献呈者が与えないもの（保証と責任）を言う文で、受け手の行為を制限しない、と逐条で書く。
+
+**本文の推し（合議にかける）**: **(a) と (b)**。理由: (1) 4.1 と 9.1 は受け手に広く読ませるための文で、8 まで受け手に有利に読ませる働きは設計の外 —— 2 席が独立に挙げた内部の食い違いで、語で閉じる型（議題 81 の閉じ方）。(2) (b) は語数が小さく、例の通知を使う献呈者の通知で免責に注意を促す —— 中国 496 条・韓国の約款規制法の「知らせない免責」の足場を細る（効くかは法の問い）。(3) (c) の「8 は制限でない」は読みとして成り立つが、席 2 の「請求を外すのは制限」の読みと割れたまま残る。
+
+**逆側（同じ重さで）**: (a) 4.1 に 8 を名指すと、「8 は受け手への制限」と本文が認める形になる —— 4.2 の「受け入れなくてよい」と並ぶので、受け入れていない者への免責が法でどこまで効くか（仏の不法行為・中国 496 条・韓国）は法の層に残る（語で閉じない —— 台帳）。9.1 を 8 に当てないと、8 の割れ（例: 8.2(a) の例外の範囲）は通常の解釈で解かれ、受け手に有利な解き方の約束が無くなる。(b) は例の通知を使わない献呈者には効かない。承認済みのライセンス（MIT・Apache-2.0 の *"AS IS"* と責任の制限）は受け手の同意を前提にしない形で同じ免責を置く —— 同じ型の不確かさは承認済みにも在る（前例は採掘に）。
+
+**前例（採掘）**: —（待ち。承認済みで免責と「条件を課さない」の両方を持つ文の並べ方・CC0 の *"Affirmer disclaims responsibility"* の型）
+**反例（ドシエ・2026-12-05）**: (1) 9.1 を 8 から丸ごと外すと第 3 文（作成者に不利な解釈を使わない）も外れ、8 は通常の解釈に戻る —— 多くの法域で免責の条は作成者に不利に（狭く）読まれる（独 305c 条 2 項・93/13 の 5 条は消費者について強行 —— 台帳 LH-13）ので、8.2(a) の割れは受け手に不利に解かれにくい（むしろ逆）。反例が立つのは、作成者に不利な解釈を免責の条で狭く使う法域（英国の商事の契約での限定的な扱いなど —— 記憶・写し無し）で、そこでは割れが語の通常の意味で解かれる。割れそのものは T210 で消す（同じ議題に）。(2) 4.1 の *or as Section 8 states* は本文が「8 は受け手への制限」と認める形 —— 受け入れていない受け手への免責の効き目（仏の不法行為・中国民法典 496 条・韓国の約款規制法）は法の層で、台帳は新しい行でなく LH-12（免責）に足す。(3) (b) の *limited* は 8.2 の働き（法の許す限り責任を負わない＝除外）の逆の言い過ぎ —— *excluded or limited*（+2）。逆側: 例の通知を長くすると使う献呈者が削る。(4) (c) を退ける理由は推しのとおり —— 2 席が独立に割れを挙げた以上、逐条だけでは閉じない。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しは **(a) と (b′)**。(a) はそのまま —— 割れの元（8.2(a) の条件の句の掛かり）は T210 の (a‴)（*in either case*・条件を外す）が消すので、9.1 を 8 に当てなくても割れは残らない（T210 と同じ議題で採る条件）。(b′) 例の通知を *"The work is provided as is, without warranty, and its Dedicator's liability is excluded or limited (Section 8)."*（+8）。
+**測定（機械層）**: —（待ち。(a) の 4.1 の並びの読点と、9.1 の追加の文の *Section 9.1* の自己参照）
+**採否（合議）**: —（待ち。議題 90）
