@@ -265,7 +265,7 @@ cd が `submission-osd.md` の早見表の OSD 3 の行に「The second limb …
 
 | 発言 | 誰が | 当たり方 |
 | :-- | :-- | :-- |
-| *"Each licensee receives his or her license directly from the licensor. There is no chain."* | Lawrence Rosen 氏 2016-08-16（`license-discuss`・U.S. Army Research Laboratory の会話。Apache・GPL・MPL について） | **§2.4 の支え（1.5 の番号）。** *"Everyone who receives the Work, anything derived from it, or a Result, from anyone, holds them directly from the Dedicator."* と同じ構造 |
+| *"Each licensee receives his or her license directly from the licensor. There is no chain."* | Lawrence Rosen 氏 2016-08-16（`license-discuss`・U.S. Army Research Laboratory の会話。Apache・GPL・MPL について） | **§2.4 の支え（1.5 の番号）。** *"Everyone who receives the Work, anything derived from it, or a Result, from anyone, holds them directly from the Dedicator."* のうち、中間配布者を経由して受け取っても許諾元が変わらない構造に対応する。Rosen 氏が述べたのは各 licensee の許諾元であり、ACD 独自の Result が許諾対象に入るかは扱っていない |
 | *"All persons who obtain a copy of the Software receive a license directly from the Licensor."* | Rosen 氏 2002-06-26（同・AFL） | **2.4 の支え。** 直接の許諾を条文で述べる型の起草者の文 |
 | *"That's why I objected to the sublicensing provision in a recently-approved license. Most licenses nowadays fortunately are directly from the licensor to the licensee. Sublicensing not involved."* | Rosen 氏 2015-03-11（同） | **2.4 の *sublicensable* の不利な側。** Chestek 氏 2025-10-23 と同じ向き。対する側は Smith 氏 2026-01-03（*sublicense* が無いのは劣る・§1.481）—— 直接の許諾と *sublicensable* の両方を書く今の形は、どちらの人の言う欠けも作らない代わりに、Rosen 氏の言う余分を 1 語持つ |
 | *"The alternative is to propogate a right to sublicense, which is more complicated so it's generally not handled that way."* | Bruce Perens 氏 2002-10-26（同） | 直接の許諾の側 |
