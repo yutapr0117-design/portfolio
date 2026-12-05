@@ -330,6 +330,7 @@ def main() -> int:
 
     survived: list[str] = []
     drifted: list[str] = []
+    stale: list[str] = []
     crashed: list[str] = []
     misattributed: list[str] = []
 
@@ -367,6 +368,14 @@ def main() -> int:
             drifted.append(m["name"])
             print(f"  DRIFT  : {m['name']} — find-anchor absent (probe needs updating)")
             continue
+        # 前提 (premise) が崩れた mutation は当てずに STALE と名指す (2026-12-05・統合の提案): 「存在しない番号を足す」型は、data の伸びで
+        #   足した番号が実在の節へ解決すると、Check が鈍っていなくても SURVIVED に見える (471 (e) の §42)
+        if callable(m.get("premise")):
+            _ok_pre, _why_pre = m["premise"]()
+            if not _ok_pre:
+                stale.append(f"{m['name']} —— {_why_pre}")
+                print(f"  STALE  : {m['name']} —— 前提が古い ({_why_pre})")
+                continue
         _tm, _full = time.monotonic(), False  # 1 件の所要と、gate 全体で取り直したか (遅い件の名指し・2026-12-05)
         try:
             f.write_text(mutated, encoding="utf-8")
@@ -426,6 +435,11 @@ def main() -> int:
         print(f"{len(drifted)} mutation(s) DRIFTED (anchors missing) — update mutation_probe.py:")
         for d in drifted:
             print(f"  - {d}")
+        return 1
+    if stale:
+        print(f"{len(stale)} mutation(s) STALE (premise no longer holds — the data grew; pick another value in the mutation):")
+        for s_ in stale:
+            print(f"  - {s_}")
         return 1
     if crashed:
         print(f"{len(crashed)} mutation(s) CRASHED the gate (incomplete or abnormal checker run):")
