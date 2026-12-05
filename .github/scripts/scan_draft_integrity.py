@@ -208,7 +208,15 @@ def scan(text: str) -> dict[str, list]:
             # 「… or acted, and from whomever that person receives it」の that は指示の限定詞 (that person) で関係詞ではない (議題 87 の測りの誤検出)
             if m.group(3) == "that" and re.match(r"\s+(?:person|persons|Dedicator|right|claim|copy|material|notice|licence|act|Work)\b", t[m.end():]):
                 continue
-            if len(re.split(r",\s+(?:or\s+|and\s+)?|\s+(?:or|and)\s+", m.group(1))) >= 3:
+            items = [x for x in re.split(r",\s+(?:or\s+|and\s+)?|\s+(?:or|and)\s+", m.group(1)) if x.strip()]
+            # 前置詞で始まる項と始まらない項が混ざる形は並びでない (「available, with such a notice, to the public or to someone who」
+            #   は読点で挟んだ前置詞句・議題 89 の採用の測りの誤検出)。全部が前置詞で始まる並び (by X, by Y, or by Z) は数える
+            _P = r"(?:to|with|by|for|from|in|on|under|of|at|through|without)\b"
+            items[0] = re.sub(r"^\s*" + _P + r"\s*", "", items[0])  # 最初の項の頭の前置詞は並びの前の語 (of any model, …)
+            prep = [bool(re.match(_P, x.strip())) for x in items]
+            if (not prep[0] and any(prep[1:-1])) or {x.strip() for x in items} & {"now", "in future"}:
+                continue  # 真ん中だけの前置詞句 (読点で挟んだ挿入) と、時の副詞の対 (now or in future) は並びでない
+            if len(items) >= 3:
                 out["I"].append((key, m.group(3), " ".join(m.group(0).split())[-140:]))
     out["L"] = [(key, " ".join(s.split())[:170]) for key, t in cl.items()
                 for s in re.findall(r"(?:[^.]|\.(?=\S))+\.(?=\s|$)", t) if OBLIGE.search(s) and not OBLIGE_NOT.search(s)]
@@ -397,6 +405,10 @@ def selftest_errors() -> list[str]:
         errs.append(f"(J) 並びの包含: {res['J']}")
     if not any(k == "2.2" and tg == "2.1" for k, _s, tg, _v, _h in res["K"]) and not any(tg == "2.1" for _k, _s, tg, _v, _h in res["K"]):
         errs.append(f"(K) 中身を借りる参照: {res['K']}")
+    mix = scan(text.replace("Any request,\n       preference, or expectation that binds You is void.",
+                            "Any request is void. It makes the work available, with a notice, to the public or to someone who asks."))
+    if any(w == "who" for _k, w, _s in mix["I"]):
+        errs.append("(I) 読点で挟んだ前置詞句を並びの項と読む")
     if [k for k, _s in res["L"]] != ["4.1"]:
         errs.append(f"(L) 受け手に義務を課す形: {res['L']}")
     ok_c, msg_c = compare(text, text.replace("Any work of art is a work.", "Any work of art is a work. A request, preference, or expectation that binds is void."))
@@ -427,7 +439,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {19 - len(errs)} passed / 19")
+        print(f"draft integrity self-test: {20 - len(errs)} passed / 20")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
