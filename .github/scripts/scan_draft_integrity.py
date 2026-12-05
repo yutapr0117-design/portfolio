@@ -143,7 +143,7 @@ def scan(text: str) -> dict[str, list]:
         out["A"].append((term, home, users))
     known = {f for t in terms for f in _forms(t)} | NOT_TERMS
     for key, t in cl.items():
-        t2 = re.sub(r'"[^"]*"', " ", t)  # 引用符の中 (定義の語・例) は数えない
+        t2 = re.sub(r'"[^"]*"|\[[^\]]*\]', " ", t)  # 引用符の中 (定義の語・例) と雛形の穴 ([Name or pseudonym]・議題 87) は数えない
         t2 = re.sub(r"^[A-Z][\w\- ]{0,40}?\. ", "", t2)  # 条の名 ("Dedication. …")
         for m in re.finditer(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b", t2):
             w = " ".join(m.group(0).split())
@@ -200,6 +200,9 @@ def scan(text: str) -> dict[str, list]:
     out["I"] = []
     for key, t in cl.items():
         for m in SERIES.finditer(t):
+            # 「… or acted, and from whomever that person receives it」の that は指示の限定詞 (that person) で関係詞ではない (議題 87 の測りの誤検出)
+            if m.group(3) == "that" and re.match(r"\s+(?:person|persons|Dedicator|right|claim|copy|material|notice|licence|act|Work)\b", t[m.end():]):
+                continue
             if len(re.split(r",\s+(?:or\s+|and\s+)?|\s+(?:or|and)\s+", m.group(1))) >= 3:
                 out["I"].append((key, m.group(3), " ".join(m.group(0).split())[-140:]))
     out["L"] = [(key, " ".join(s.split())[:170]) for key, t in cl.items()
@@ -334,6 +337,11 @@ def selftest_errors() -> list[str]:
         errs.append(f"(H) takes away nothing の形を拾わない: {alt['H']}")
     if [(k, k2) for k, _sc, k2, _s in res["H"]] != [("3.2", "3.1")]:
         errs.append(f"(H) 保全の範囲の中の制限の文: {res['H']}")
+    det = scan(text.replace("Any request,\n       preference, or expectation that binds You is void.", "Any request,\n       preference, or expectation that person holds is void."))
+    if [w for _k, w, _s in det["I"] if w == "that"]:
+        errs.append("(I) 指示の限定詞の that (that person) を関係詞と数えた")
+    if any("Name" in w for _k, w in scan(text.replace("Any work of art is a work.", "Any work of art is a work by [Name or Pseudonym].") )["B"]):
+        errs.append("(B) 雛形の穴 [Name or Pseudonym] を未定義の語と数えた")
     if sorted(w for _k, w, _s in res["I"]) != ["in each case", "that"]:
         errs.append(f"(I) 並びの後ろの修飾: {res['I']}")
     if not any({k1, k2} == {"3.3", "3.4"} for k1, _a, k2, _b in res["J"]):
@@ -356,7 +364,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {13 - len(errs)} passed / 13")
+        print(f"draft integrity self-test: {15 - len(errs)} passed / 15")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
