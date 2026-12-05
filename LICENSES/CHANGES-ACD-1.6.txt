@@ -73,7 +73,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
       in a Covered Right or a Patent Claim only subject to this Dedication, and
       liability for doing otherwise is not limited; Section 7.2(b) names a claim
       that was a Patent Claim when it was transferred or licensed; Section 7.4
-      names its beneficiaries (trial T195). (+73 words.)
+      names its beneficiaries (trial T195). (+76 words.)
 
     * Sections 1.11 and 10.4: a Contribution is submitted to a place whose
       notice states that material submitted for inclusion is dedicated under
@@ -96,7 +96,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
       which rested a claim that Section 2.5(d) reaches is bound (trial T203).
       (+17 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 3814 words, 52 clauses.
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 3817 words, 52 clauses.
 
   ACD-1.5 restated the whole text: what ACD-1.4 says in several places is said
   once, the preamble and the sentences that explain other sentences are left
@@ -601,15 +601,15 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        2.4). The Dedicator will transfer, exclusively license, or grant a
        security interest in a Covered Right or a Patent Claim only subject to
        this Dedication (Section 7.2), and liability for a transfer, exclusive
-       licence, or security interest granted in breach of that is not limited
-       (Section 8.2(c)). Section 7.2(b) names a claim that was a Patent Claim
-       when it was transferred or licensed, which closes a circle in ACD-1.4 and
-       ACD-1.5 (a claim the Dedicator has transferred is no longer one that
-       Section 2.3 reaches). Wider for recipients: a law that protects a licence
-       against a later transferee only if the licence existed before the
-       transfer (Japan's Patent Act Article 99, Germany's Copyright Act section
-       33, the United Kingdom's Copyright, Designs and Patents Act section
-       90(4), among others) finds one. Heavier for the Dedicator, whose
+       licence, or security interest, in each case granted in breach of that, is
+       not limited (Section 8.2(c)). Section 7.2(b) names a claim that was a
+       Patent Claim when it was transferred or licensed, which closes a circle
+       in ACD-1.4 and ACD-1.5 (a claim the Dedicator has transferred is no
+       longer one that Section 2.3 reaches). Wider for recipients: a law that
+       protects a licence against a later transferee only if the licence existed
+       before the transfer (Japan's Patent Act Article 99, Germany's Copyright
+       Act section 33, the United Kingdom's Copyright, Designs and Patents Act
+       section 90(4), among others) finds one. Heavier for the Dedicator, whose
        liability for a transfer in breach of Section 7.2 is not limited. The
        beneficiaries in Section 7.4 are named as before: those who receive the
        Work, anything derived from it, or a Result. The words go a step beyond
