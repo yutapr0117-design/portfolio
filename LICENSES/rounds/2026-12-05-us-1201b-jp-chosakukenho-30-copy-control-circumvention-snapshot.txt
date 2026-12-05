@@ -1,0 +1,37 @@
+Source: https://www.law.cornell.edu/uscode/text/17/1201
+        https://laws.e-gov.go.jp/api/1/articles;lawId=345AC0000000048;article=30
+Law: 17 U.S.C. (United States Code, Title 17) and 著作権法（昭和四十五年法律第四十八号）
+Articles: §1201, 第三十条 (2 sections below; 14 lines of verbatim passages, 6 note lines)
+Retrieved: 2026-12-05 02:44:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 40c921ad80cdc70b7ae33f42caf436f31a23f0959d1dbc640926c9adb1d6658f (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §1201 (trafficking ban and the two definitions of circumvention) =====
+"No person shall manufacture, import, offer to the public, provide, or otherwise traffic in any technology"
+"is primarily designed or produced for the purpose of circumventing protection afforded by a technological measure"
+"that effectively protects a right of a copyright owner under this title in a work or a portion thereof;"
+"means avoiding, bypassing, removing, deactivating, or otherwise impairing a technological measure; and"
+"if the measure, in the ordinary course of its operation, prevents, restricts, or otherwise limits"
+"the exercise of a right of a copyright owner under this title."
+"means to descramble a scrambled work, to decrypt an encrypted work, or otherwise to avoid, bypass,"
+"remove, deactivate, or impair a technological measure, without the authority of the copyright owner; and"
+（注）URL: https://www.law.cornell.edu/uscode/text/17/1201 （Cornell LII）。逐語の片は順に、(b)(1) の冒頭、(b)(1)(A)（2 片）、(b)(2)(A) の "to circumvent protection afforded by a technological measure" の定義、(b)(2)(B) の定義（2 片）、比べるための (a)(3)(A) の "to circumvent a technological measure" の定義（2 片）。
+（注）取得したエージェントの報告（要約）: (b)(2)(A) と (b)(2)(B) に、著作権者の authority や permission の語は無い。"without the authority of the copyright owner" の句は (a)(3)(A) に在り、(b)(2)(A) には無い。また、取得の道具の出力は 49,372 字のうち先頭の 39,944 字で切れていた。上の片はどれも切れる前の逐語の部分から取った（道具が付けた要約は「(b) が無い」と誤っていたので使っていない）。
+（注）頁に版や「いつまで」の日付の表示は無い（取得したエージェントの報告）。
+===== 著作権法 第三十条 (私的使用のための複製) =====
+「著作権の目的となつている著作物（以下この款において単に「著作物」という。）は、個人的に又は家庭内その他これに準ずる限られた範囲内において使用すること」
+「（以下「私的使用」という。）を目的とするときは、次に掲げる場合を除き、その使用する者が複製することができる。」
+「技術的保護手段の回避（第二条第一項第二十号に規定する信号の除去若しくは改変その他の当該信号の効果を妨げる行為（記録又は送信の方式の変換に伴う技術的な制約によるものを除く。）を行うこと」
+「又は同号に規定する特定の変換を必要とするよう変換された著作物、実演、レコード若しくは放送若しくは有線放送に係る音若しくは影像の復元を行うことにより、当該技術的保護手段によつて防止される行為を可能とし、」
+「又は当該技術的保護手段によつて抑止される行為の結果に障害を生じないようにすること（著作権等を有する者の意思に基づいて行われるものを除く。）をいう。」
+「により可能となり、又はその結果に障害が生じないようになつた複製を、その事実を知りながら行う場合」
+（注）URL: https://laws.e-gov.go.jp/api/1/articles;lawId=345AC0000000048;article=30 。逐語の片は順に、第一項の柱書（2 片）と第一項第二号（4 片）。第二号は、その中の括弧書きで「技術的保護手段の回避」を定義し、その定義から「著作権等を有する者の意思に基づいて行われるもの」を除く。「許諾」の語は第二号に無い（取得したエージェントの報告）。
+（注）施行日・最終改正・未施行の改正の情報: 第 1 版の API の応答に無い（LawNum も空）。著作権法の現行の版と未施行の改正は、同じ日の写し rounds/2026-12-05-jp-chosakukenho-95-secondary-use-fee-snapshot.txt の注が、e-Gov の API 第 2 版から書いている。返った 30 条の本文がその現行の版のものかは、応答からは結べない。
+（注）取得時刻は 2026-12-05 02:43〜02:44 UTC の間（取得したエージェントを送ったのは前の commit の時刻 02:43:22 UTC の後で、date -u の 02:44:25 より前）。ヘッダの Retrieved の 02:44 UTC はその幅の中の 1 点で、測った時刻ではない。
