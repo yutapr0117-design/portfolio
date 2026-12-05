@@ -9,8 +9,12 @@ r"""measure_trial.py — 試作の置き換えを草案に当て、測りを 1 �
 **入力** (JSON): `[{"old": "…", "new": "…", "clause": "7.2" (任意), "nocase": true (任意), "count": 1 (任意・既定 1)}, …]`
   - old は空白を均して当てる (草案の 80 桁の折り返しを跨ぐ)。clause を書くとその条の中だけで当てる。count は当たる回数 (違えば止める)。
 
-**出すもの**: 語数の差 (条の本文の split)・重複・そろえ残し・全称の句・許可の声・guard の消え・468u の目印の消え・scan_draft_integrity の
-候補の欄の判定。AFTER の草案は --out に書く (省けば scratch の一時の file)。
+**出すもの**: 語数の差 (条の本文の split)・重複・先行詞の無い指示語・比較と照応の句・許可の声・文が変わった所の代名詞と時の指示語・変更された
+条を参照する箇所・そろえ残し・全称の句・外した文に依拠する外向きのドシエ・条ごとの効果の語の増減 (以上は `--compare` の行で、見出しごとに
+12 行まで)・guard の消え・468u の目印の消え・scan_draft_integrity の候補の欄の判定。AFTER の草案は --out に書く (省けば scratch の一時の file)。
+
+2026-12-05: 報告は `--compare` の 5 つの見出しの 1 行目だけを拾い、代名詞の行を落としていた —— 議題 90 で統合が問うた T213 の *that time* と
+T225 の *them* の先行詞に答える行がそこに在った (測りを手で `--compare` に回し直して見つけた)。
 
 使い方:
     python3 .github/scripts/measure_trial.py --edits trial.json                    # いまの草案に当てる
@@ -69,15 +73,65 @@ def _run(args: list[str]) -> str:
     return r.stdout + r.stderr
 
 
+# `--compare` の見出しのうち報告に入れるもの。見出しの後の「#   ・」「#   ⚠」の行は、見出しごとに cap 行まで
+_KEEP = ("# 差", "# 先行詞の無い指示語", "# 変更・新設・移動の候補文の比較・照応の句", "# 許可の声", "# 文の出現か直前の文が変わった候補の代名詞",
+         "# 変更された条を参照する箇所", "# そろえ残し", "# 新しく入った句と", "# 新しく入った全称", "# 外した文に依拠するドシエの箇所")
+
+
+def pick_compare(text: str, cap: int = 12) -> list[str]:
+    r"""measure_clause_overlap --compare の出力から報告に入れる行を選ぶ (見出しの説明の「 —— 」から後は落とす)。
+
+    >>> t = ("# Before x\n# 差: 語 +3\n# 文の出現か直前の文が変わった候補の代名詞: 2 (読み直す)\n#   ・ §2.4 'them'\n#   ・ §2.4 'it'\n"
+    ...      "# 未知の見出し\n#   ・ 落とす\n## 条ごとの語数と、効果を運ぶ語の増減 (x)\n### §2.4 (変更: 85 → 95 語)\n- 除外・限定: not 1→2")
+    >>> pick_compare(t)[1:4]
+    ['# 文の出現か直前の文が変わった候補の代名詞: 2 (読み直す)', "#   ・ §2.4 'them'", "#   ・ §2.4 'it'"]
+    >>> pick_compare(t)[4:]
+    ['## 条ごとの語数と、効果を運ぶ語の増減 (x)', '### §2.4 (変更: 85 → 95 語)', '- 除外・限定: not 1→2']
+    >>> pick_compare(t, cap=1)[2:4]
+    ["#   ・ §2.4 'them'", '#   …ほか 1 行 (--compare で全部)']
+    """
+    out: list[str] = []
+    keep, n, extra, tail = False, 0, 0, False
+    for ln in text.splitlines() + ["# "]:
+        if ln.startswith(("# ", "## ")) and extra:
+            out.append(f"#   …ほか {extra} 行 (--compare で全部)")
+            extra = 0
+        if ln.startswith("## "):
+            keep, tail = False, ln.startswith("## 条ごとの語数")
+            out += [ln] if tail else []
+        elif tail:
+            out += [ln] if ln.startswith(("### ", "- ")) else []
+        elif ln.startswith("#   "):
+            n += keep
+            if keep and n <= cap:
+                out.append(ln)
+            elif keep:
+                extra += 1
+        elif ln.startswith("# "):
+            keep, n = ln.startswith(_KEEP), 0
+            out += [re.sub(r" —— .*", "", ln)] if keep else []
+    return out
+
+
+def guard_lost(before_out: str, after_out: str) -> list[str]:
+    r"""--guard の ⚠ の行のうち、試作で新しく消えたものだけ (前から消えていた句は数えない・468u の目印と同じ扱い)。
+
+    2026-12-05: AFTER だけを照らしていたので、道具の版と草案の版が違う (main の道具で PR の草案を測る) と、試作に関係の無い消えが
+    出た (T225 (a′) を #7912 の草案で測って 2 件)。
+
+    >>> guard_lost("#   ⚠ §2.5: 'a'", "#   ⚠ §2.5: 'a'\n#   ⚠ §9.1: 'b'")
+    ["#   ⚠ §9.1: 'b'"]
+    """
+    gone = {ln.strip() for ln in before_out.splitlines() if "⚠" in ln}
+    return [ln.strip() for ln in after_out.splitlines() if "⚠" in ln and ln.strip() not in gone]
+
+
 def report(before: Path, after: Path) -> str:
     out = []
     cmp_ = _run([str(SCRIPTS / "measure_clause_overlap.py"), "--compare", str(before), str(after)])
-    for key in ("# 差", "そろえ残し (", "新しく入った句と", "新しく入った全称", "許可の声"):
-        line = next((ln for ln in cmp_.splitlines() if key in ln), "")
-        if line:
-            out.append(re.sub(r" —— .*", "", line))
-    guard = _run([str(SCRIPTS / "measure_clause_overlap.py"), "--guard", str(after)])
-    lost = [ln.strip() for ln in guard.splitlines() if "⚠" in ln]
+    out += pick_compare(cmp_)
+    lost = guard_lost(_run([str(SCRIPTS / "measure_clause_overlap.py"), "--guard", str(before)]),
+                      _run([str(SCRIPTS / "measure_clause_overlap.py"), "--guard", str(after)]))
     out.append(f"# guard の消え: {len(lost)}" + ("" if not lost else " —— " + " / ".join(l[:120] for l in lost)))
     from _lib_draft_markers import EFFECT_MARKERS_468U
     from moved_clauses import clauses
@@ -108,7 +162,18 @@ def selftest_errors() -> list[str]:
     _out, probs = apply_edits(draft, [{"old": "is free", "new": "x", "clause": "9.9"}])
     if not probs:
         errs.append("無い条を名指した置き換えを止めない")
+    cmp_ = ("# 差: 語 +10\n# 文の出現か直前の文が変わった候補の代名詞: 1 (読み直す)\n#   ・ §2.4 [文が変わった] 'them': …exercise them.…\n"
+            "# 変更された条を参照する箇所: 3 (内容を述べる形 0)\n#   ・ a\n#   ・ b\n#   ・ c\n")
+    if "#   ・ §2.4 [文が変わった] 'them': …exercise them.…" not in pick_compare(cmp_):
+        errs.append("--compare の代名詞の行を報告に入れない (2026-12-05 までの穴)")
+    if pick_compare(cmp_, cap=2)[-1] != "#   …ほか 1 行 (--compare で全部)":
+        errs.append("見出しごとの上限を越えた行の数を書かない")
+    if guard_lost("#   ⚠ §2.5: 'a'", "#   ⚠ §2.5: 'a'\n#   ⚠ §9.1: 'b'") != ["#   ⚠ §9.1: 'b'"]:
+        errs.append("前から消えていた guard の句を試作の消えに数える (2026-12-05 までの穴)")
     return errs
+
+
+SELFTEST_CASES = 7
 
 
 def main(argv: list[str]) -> int:
@@ -119,7 +184,7 @@ def main(argv: list[str]) -> int:
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"measure-trial self-test: {4 - len(e)} passed / 4")
+        print(f"measure-trial self-test: {SELFTEST_CASES - len(e)} passed / {SELFTEST_CASES}")
         return 1 if e else 0
     def opt(name, default=None):
         return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else default

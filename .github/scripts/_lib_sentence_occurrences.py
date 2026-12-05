@@ -32,6 +32,9 @@ def selftest():
         ('削除後の不変の前後関係', pronoun_shift(added, old) == []),
         ('移動の候補を残す', any('移動' in row[3] for row in pronoun_shift(old, moved))),
         ('新設された条', changed_sentences({}, {'2.1': first}) == [('2.1', 'A licence is granted.'), ('2.1', 'It is irrevocable.')]),
+        ('時の指示語を拾う', [row[1] for row in pronoun_shift({'10.3': 'The time is fixed. A notice binds.'},
+                                                          {'10.3': 'The time is fixed. A notice binds no later than that time.'})]
+         == ['that time']),
     ]
     return len(cases), [name for name, ok in cases if not ok]
 
