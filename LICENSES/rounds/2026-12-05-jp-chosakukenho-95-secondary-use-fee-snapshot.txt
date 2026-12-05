@@ -4,7 +4,7 @@ Articles: 著作権法 第九十五条 (1 sections below; 8 lines of verbatim pa
 Retrieved: 2026-12-05 00:40:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
 Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
         quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
-Body-SHA256: 7eec29015e012368f6231fb8a9304c7d788f07b280cb3abc8da3a554b1d94dd2 (of this file's text below the rule, not of the official source)
+Body-SHA256: cdf96bb1bf02fc3a2a383c849aa54dd8f46c52f5c4f5be7ec10e33517e03aed9 (of this file's text below the rule, not of the official source)
 Applied to: ACD-1.4 Sections 3.2
 
 WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
@@ -20,5 +20,5 @@ WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
 「前項の協議が成立しないときは、その当事者は、政令で定めるところにより、同項の二次使用料の額について文化庁長官の裁定を求めることができる。」
 「第六十七条第七項（第一号に係る部分に限る。）及び第八項、第六十八条第三項、第七十条、第七十一条（第二号に係る部分に限る。）並びに第七十二条から第七十四条までの規定は、前項の裁定及び二次使用料について準用する。」
 （注）URL: https://laws.e-gov.go.jp/api/1/articles;lawId=345AC0000000048;article=95 。逐語の片は順に、第一項の後半・第五項・第七項・第八項・第九項の前半・第十項・第十一項・第十二項の第一文。要約で返ったもの: 第一項の前半は、放送事業者等が商業用レコードを用いて放送・有線放送を行ったときの支払の義務の要件。第二項〜第四項は条約の締約国の範囲と期間。第六項は指定の団体の要件（営利を目的としない・任意の加入と脱退・平等の議決権・業務の遂行の能力）。第九項の後半は文化庁長官の勧告。第十二項の第二文は準用の読み替え。第十三項は独占禁止法の適用除外（ただし書つき）、第十四項は政令への委任。
-（注）施行日・最終改正・未施行の改正の情報: 上の第 1 版の API の応答（DataRoot / Result / ApplData / LawContents）に、その属性も注記も無い（LawNum も空）。同じ日（2026-12-05 00:4x UTC）に e-Gov の法令 API の第 2 版 https://laws.e-gov.go.jp/api/2/law_revisions/345AC0000000048 （JSON）を取り、次の値を得た（値は返ったとおり）: 現行の版は current_revision_status が CurrentEnforced の law_revision_id 345AC0000000048_20260624_508AC0000000048・amendment_enforcement_date 2026-06-24・amendment_law_title「著作権法の一部を改正する法律」・amendment_law_num「令和八年法律第四十八号」・updated 2026-10-27T16:03:39+09:00。未施行（UnEnforced）は 3 件: 2027-04-01「学校教育法等の一部を改正する法律」（令和八年法律第三十七号）、2028-06-13「民事関係手続等における情報通信技術の活用等の推進を図るための関係法律の整備に関する法律」（令和五年法律第五十三号）、2029-06-23「著作権法の一部を改正する法律」（令和八年法律第四十八号）。第 1 版の API が返す本文が、この現行の版（2026-06-24 施行）のものかは、応答からは結べない（第 1 版は版の ID を返さない）。未施行の 3 件が 95 条を変えるかは、この写しでは確かめていない。
+（注）施行日・最終改正・未施行の改正の情報: 上の第 1 版の API の応答（DataRoot / Result / ApplData / LawContents）に、その属性も注記も無い（LawNum も空）。同じ日（2026-12-05 00:42〜00:46 UTC の間・この写しの PR を作った後で、その値を足した commit の時刻 00:46:19 UTC より前）に e-Gov の法令 API の第 2 版 https://laws.e-gov.go.jp/api/2/law_revisions/345AC0000000048 （JSON）を取り、次の値を得た（値は返ったとおり）: 現行の版は current_revision_status が CurrentEnforced の law_revision_id 345AC0000000048_20260624_508AC0000000048・amendment_enforcement_date 2026-06-24・amendment_law_title「著作権法の一部を改正する法律」・amendment_law_num「令和八年法律第四十八号」・updated 2026-10-27T16:03:39+09:00。未施行（UnEnforced）は 3 件: 2027-04-01「学校教育法等の一部を改正する法律」（令和八年法律第三十七号）、2028-06-13「民事関係手続等における情報通信技術の活用等の推進を図るための関係法律の整備に関する法律」（令和五年法律第五十三号）、2029-06-23「著作権法の一部を改正する法律」（令和八年法律第四十八号）。第 1 版の API が返す本文が、この現行の版（2026-06-24 施行）のものかは、応答からは結べない（第 1 版は版の ID を返さない）。未施行の 3 件が 95 条を変えるかは、この写しでは確かめていない。
 （注）取得時刻は 2026-12-05 00:39〜00:41 UTC の間（取得したエージェントの実行の幅）。ヘッダの Retrieved の 00:40 UTC はその幅の中の 1 点で、測った時刻ではない。
