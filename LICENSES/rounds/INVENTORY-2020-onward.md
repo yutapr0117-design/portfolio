@@ -112,6 +112,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-03 | ベルギー下院の採択文 | **観測（ベルギー 2022-06-19 の法の第 4 条・第 5 条・下院の第 2 読会の採択文の PDF から手元で取り出した逐語・官報の公布文は照らしていない）** | `2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt` |
 | 2026-12-04 | 英国の制定法 | **観測（CDPA 1988 s.101・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt` |
 | 2026-12-05 | 日本の法律 | **観測（著作権法 95 条・二次使用料・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-95-secondary-use-fee-snapshot.txt` |
+| 2026-12-05 | ドイツと EU（英国で保持された版）の法律 | **観測（UrhG 31 条・VGG 11 条・指令 2014/26/EU 5 条・WebFetch の逐語）** | `2026-12-05-de-urhg-31-vgg-11-crm-directive-5-exclusive-and-cmo-snapshot.txt` |
+| 2026-12-05 | SPDX が保持する OSL-3.0 | **観測（OSL-3.0 §7 の権原の保証 Warranty of Provenance と、それ以外の保証の否定・GitHub の API で byte のまま・commit b8d6af4 に固定・LH-16 の救いの案の前例）** | `2026-12-05-osl-3-0-warranty-of-provenance-spdx-snapshot.txt` |
 | 2026-12-05 | 米国の法律 | **観測（UCC 9-321・WebFetch の逐語）** | `2026-12-05-us-ucc-9-321-licensee-ordinary-course-snapshot.txt` |
 | 2026-12-05 | SPDX が保持する承認済みの 7 本 | **観測（CAL-1.0 §2.3・§5.2・§7.4 の受益者の明示と、EPL-2.0 §7 の受益者の否定・7 本に「譲渡を許諾に服させる」約束の語が無いことの数え・GitHub の API で byte のまま・議題 88 の前例）** | `2026-12-05-approved-licences-transfer-covenant-beneficiary-spdx-snapshot.txt` |
 | 2026-12-04 | 英国の判例 | **観測（Tillman v Egon Zehnder [2019] UKSC 32・WebFetch の逐語の片と要約の注で、バイト単位の写しではない）** | `2026-12-04-uk-tillman-v-egon-zehnder-2019-uksc-32-severance-snapshot.txt` |

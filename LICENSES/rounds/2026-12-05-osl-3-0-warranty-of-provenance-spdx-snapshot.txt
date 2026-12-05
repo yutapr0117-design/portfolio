@@ -1,0 +1,18 @@
+Source: The text of the Open Software License 3.0 as held by SPDX in the license-list-data repository,
+        file text/OSL-3.0.txt, at the last commit that touched it,
+        b8d6af45ad2fcfed61bb85a8ad068aa4a77eadf9 (2021-02-28T03:26:39Z),
+        https://github.com/spdx/license-list-data/blob/b8d6af45ad2fcfed61bb85a8ad068aa4a77eadf9/text/OSL-3.0.txt
+Retrieved: 2026-12-05 02:36 UTC by bc76ee, with `gh api` (raw content), in the same fetch as
+        rounds/2026-12-05-approved-licences-transfer-covenant-beneficiary-spdx-snapshot.txt (agenda 88).
+Form: BYTE COPY of line 29 of the file as returned by the GitHub API (no model in between). SPDX's text is a
+        copy of the licence; it is not the steward's own file.
+
+WHY THIS FILE EXISTS. Ledger LH-16 of ACD-1.6-LEGAL-HOLES.md (an author who has already granted exclusive
+rights, for example to a collecting society or a publisher, gives nothing by applying the Dedication) records
+a reader's remedy: a representation that the Dedicator holds the rights and has not granted them exclusively.
+This OSI-approved licence states such a promise of title as a warranty and then disclaims every other warranty,
+in one section. The 1.6 draft's Section 8.1 disclaims warranties without that exception.
+
+----- begin verbatim (line 29, Section 7) -----
+7) Warranty of Provenance and Disclaimer of Warranty. Licensor warrants that the copyright in and to the Original Work and the patent rights granted herein by Licensor are owned by the Licensor or are sublicensed to You under the terms of this License with the permission of the contributor(s) of those copyrights and patent rights. Except as expressly stated in the immediately preceding sentence, the Original Work is provided under this License on an "AS IS" BASIS and WITHOUT WARRANTY, either express or implied, including, without limitation, the warranties of non-infringement, merchantability or fitness for a particular purpose. THE ENTIRE RISK AS TO THE QUALITY OF THE ORIGINAL WORK IS WITH YOU. This DISCLAIMER OF WARRANTY constitutes an essential part of this License. No license to the Original Work is granted by this License except under this disclaimer.
+----- end verbatim -----
