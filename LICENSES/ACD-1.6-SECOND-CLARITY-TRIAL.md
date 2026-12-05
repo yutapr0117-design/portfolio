@@ -201,3 +201,148 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **反例（ドシエ・2026-12-04）**: (a) を支える —— 氏名を表示しないことは不作為で、豪 s 195AWA(3) の語とも揃う。T191・T197 と 1 つの語に。
 **測定（機械層）**: —（待ち）
 **採否（合議・議題 86・2026-12-05）**: **(a) を採った** —— T197 の 2.6 の 1 文に入れた。
+
+## 40. T215 —— 特許の許諾と約束の枝を分ける: 許諾は「許諾できる」請求項、約束は「所有する」請求項（T200 と errata E91 を 1 つに・台帳 LH-28・LH-51・2026-12-05・本文 28）
+
+**文（議題 86 の後の 1.6 草案）**: 1.7 *"Patent Claims" means claims of patents that the Dedicator owns or controls, now or at any later time.* と第 2 文の control の定義（議題 86 で請求と権利に開いた）。2.3 は Patent Claims の下で許諾し、2.5(b) は *"any Patent Claim that Section 2.3 reaches"* を主張しない約束。7.2(b) は *"a Patent Claim that Section 2.3 reaches"* の後の譲受人・排他的ライセンシーを縛る。
+
+**隙 3 つ**:
+1. **E91（LH-51・全版）**: *owns* には *controls* の限り（他人への義務に背かず支払いも生じずに）が無いので、自分が所有し他人に排他的に許諾済みの請求項、共有者の同意の要る請求項（日 特許法 73 条 3 項）も語の上で許諾され、他の合意に背く。Apache-2.0・MPL-2.0 は *licensable* な請求項に限り、GPL-3.0 11 条は ACD と同じ *owned or controlled*。E91 は 2026-11-24 に「変えない」と決めた —— *licensable* の形は、従業員の発明の法定の報酬（独 ArbnErfG・日 特許法 35 条）や関係会社への名目の支払いで、所有者の請求項が落ちる。特許の許諾は ACD が足す核（B10）なので、所有する請求項は条件なしに残す、が理由。
+2. **時点（LH-28・席 1 H2）**: control は *at the time in question* で決まるので、献呈者の受けた許諾（licence-in）が終われば Patent Claim でなくなり、2.4 の *perpetual*・4.1 の「どんな理由でも狭まらない」と並ぶ。所有をやめた請求項（関係会社へ先に譲渡）も同じ。
+3. **共有（席 3 M8）**: 共有の請求項は、他の共有者の同意なしに許諾できないので control しない。*own* するかも割れる。
+
+**ドシエの反例（T200 (a) へ・2026-12-04）**: 「一度 Patent Claim になったら残る」は、control の請求項（licence-in）で言い過ぎ —— 献呈者がもう許諾できないのに、語の上では許諾が続く形になり、特許の持ち主（第三者）は縛られず、受け手に「許諾されている」と誤らせる。残るのは *owns* に限るのがよい。*solely or jointly* は E91 と衝突する（共有の請求項を許諾に入れると、共有者の同意なしの許諾になる）—— 「許諾は licensable、約束は owns」と枝を分ける形がどちらも満たす。
+
+**形**:
+- (a) 枝を分ける（ドシエの案を本文が語にした）:
+  - 1.7 第 1 文はそのまま（Patent Claims = 所有するか control する請求項）。
+  - 2.3 の許諾を *"a Patent Claim that the Dedicator controls"* に限る（所有していても、排他的な許諾や共有で許諾できない請求項は許諾に入らない）。
+  - 2.5(b) の約束を *"any Patent Claim, in respect of any act that Section 2.3 describes"* に —— 所有する請求項は、許諾できなくても主張しない（共有者の献呈者が自分で訴えない約束は、他の共有者の同意なしにできる）。
+  - 1.7 に *"A claim that the Dedicator owns, solely or jointly, at any time after applying this Dedication remains a Patent Claim after the Dedicator ceases to own it."* —— 時点の逃げ道（関係会社へ先に譲渡）を所有の側で閉じる。control の請求項（licence-in）は残らない。
+  - 7.2(b) は T195 の循環の直し（*a claim that was a Patent Claim when it was transferred or licensed*）と組む。
+- (b) T200 (a) の形（一度 Patent Claim なら残る + *solely or jointly*）—— ドシエの反例で言い過ぎ。
+- (c) 変えない（E91 の 2026-11-24 の判断のまま・LH-28 は残る）。
+
+**本文の推し（合議にかける）**: **(a)**。理由: (1) E91 を「変えない」とした理由（所有する請求項を条件なしに残す —— 法定の報酬で落ちない）は、約束の枝が所有する請求項を条件なしに持つので保たれる。受け手は献呈者から訴えられない。(2) 許諾の枝は、許諾すれば他の合意に背く請求項を外すので、E91 の食い違い（語の上で他の合意に背く許諾）が閉じる —— Apache・MPL の licensable の線。(3) 所有の側だけが時点を越えて残るので、ドシエの反例（licence-in の請求項で許諾が続く誤り）が立たない。(4) 共有の請求項は約束の枝で受け、許諾の枝では共有者の同意の有無で決まる —— 73 条 3 項と食い違わない。
+
+**逆側（同じ重さで）**: (a) 受け手に狭い所が在る —— 所有していても許諾できない請求項（排他的に許諾済み・共有・法定の報酬が生じる）は、許諾でなく約束だけになる。約束は献呈者を縛るが、排他的ライセンシーや他の共有者は縛らない（7.2(b) の外の既存の権利）—— ただしそれは許諾があっても同じ（献呈者は持たない権利を与えられない）。約束は 7.2(a) の承継人を縛るが、所有をやめた後の新しい持ち主は 7.2(b) の範囲でしか縛られない。法定の報酬で落ちる請求項について、受け手は「許諾」でなく「主張しない約束」だけを持つ —— 約束で足りるか（消尽・下流の受け手）は、約束が 7.4 で受益者に及ぶことと、2.4 の *from anyone* で決まる。語が増える（B3・測りで）。2.3 と 2.5(b) の範囲が分かれるので、読み手は 2 つの枝を往復する（逐条に表を 1 つ）。(c) は E91 の食い違いと LH-28 の時点の逃げ道を残す。
+
+**項 B の条件（ドシエ・2026-12-05）**: 議題 87 で 7.4 の受益者を *"You, and anyone who receives the Work, anything derived from it, or a Result"* に戻すので、項 B を採るなら 7.4 の列にも ⑤ と同じ句（*anyone who obtains, directly or indirectly, anything made by an act that Section 2.3 describes*）を足す —— Work を含まない製法の物（2.3(a) の因果で作られただけの物）を得た顧客が受益者の列の外になる食い違いを防ぐ。採らないならそのまま。
+
+**合議へのかけ方（統合の勧め・2026-12-05）**: 1 つの議題で、票を 2 つの項に分ける —— **項 A = ①②③④⑥**（許諾は licensable の時点・約束は所有の全部・所有をやめた後も約束の枝で残る・7.2(b) の循環と届き —— 互いに噛み合う 1 組なので一緒に採るか採らないか）、**項 B = ⑤**（約束の相手に下流の顧客 —— 範囲を新しく広げる政策の判断で、受け手に広く献呈者に重い。承認済みの型に在るかの前例が要る）。束ねると、⑤ に反対の人が A の技術の直しまで止め、A に賛成の人が ⑤ の広げを黙って通すことになる。
+
+**前例（採掘・2026-12-05・アーカイブで確かめた。写しは PR 7571 で置いた）**:
+- **項 A**: (1) 承認済みのライセンスで、許諾と不主張の約束を**別の範囲**で持つ形は **0** —— GPL-3.0 §11 は逆に 2 つを 1 つに束ねる（*"A \"patent license\" is any express agreement or commitment, however denominated, not to enforce a patent (such as an express permission to practice a patent or covenant not to sue for patent infringement)."*）。Apache §3・MPL-2.0 2.1(b) は許諾だけで、約束の枝を持たない —— 枝を分けるのは承認済みに無い一歩先の形（逆側に書く）。(2) 決める側が *owned or controlled* と *licensable* の違いを論じた文は実質 0 —— 近いのは Rosen 氏 2012-02-20（CC0 の審査）*"A patent is owned or licensable by the distributor of the software."*（`rounds/2012-02-license-review-cc0-submission-patent-statements-observed.txt`）が 2 つを並べて扱う文と、Smith 氏 2016-01-21（BSD+Patent）の時点（*"already acquired or hereafter acquired"*）の文。排他的に許諾済み・共有の請求項を論じた決める側の文は 0。共有者が自分で訴えない約束に同意が要るかの法源は写しの中に無い —— 73 条 3 項は許諾・専用実施権の設定・持分の譲渡・質権を挙げ、不行使の約束を名指さない（その読みは法源でなく我々の読み）。(3) 所有をやめた後も所有していた時の請求項が残る形は、承認済みの文で 0 —— 時点の語は「後に得たもの」の側だけ（GPL-3.0・BSD+Patent・MPL）。譲渡の後に残るかは本文でなく法が決める（UrhG 33 条・特許法 99 条・17 U.S.C. 205 条 (e)・英 s.33・CPI L613-9 —— どれも写しが在る）。
+- **項 B**: (1) 承認済みのライセンスが下流の受け手を名指す形は **在る（有利）** —— GPL-3.0 §11（OSI への提出の通 `rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt`・DiBona 氏 2007-06-29） *"then the patent license you grant is automatically extended to all recipients of the covered work and works based on it."* と *"to extend the patent license to downstream recipients."*。(2) 決める側が下流・消尽を論じた文: Smith 氏 2025-02-10（MGB・`rounds/2025-02-license-review-mgb-smith-cannot-contract-around-patent-exhaustion-observed.txt`）*"if you can't contract around patent exhaustion, I don't see that you could contract around patent exhaustion of equivalents"*、Smith 氏 2025-09-29、GPLv3 の第 3 討議草案の理由書（FSF・2007）の文 *"To the extent that they are grounded in legal doctrines of patent exhaustion or implied patent license, such limits necessarily will vary substantially across jurisdictions."* —— Fontana 氏が 2026-08-15（OpenMDW の審査）に GPLv2 の限りの話として引いた（本人の地の文ではない・通の中の年は "March 2027" と書かれ、2007 の書き誤りと読める・`rounds/2026-08-license-review-openmdw-fontana-exhaustion-implied-license-vary-observed.txt`）。消尽は法域で違うので、下流の保護を消尽に任せず約束で名指す項 B の向きを支える。逆側: Smith 氏は米国では消尽を契約で外せないと書く —— 米国では項 B が無くても下流は消尽で守られうる。(3) 法源: 知財高裁 2023-10-04（`rounds/2026-11-19-jp-ip-high-court-2023-10-04-r3-ne-10061-non-assert-snapshot.txt`・判決要旨の片）*「実施許諾契約においては特許権侵害の排除及び予防は特許権者である一審被告が行うこととされており、不起訴の合意に関する条項もないから、」*・*「一審被告は、実施許諾契約に基づき、一審原告が販売した機械装置により本件の特許権を実施して生産された当該製品に対し、本件の特許権を行使してはならないとの義務を負うと解することはできない。」* —— 不起訴の条項の無い許諾から、許諾を受けた者の装置で作られた下流の製品への行使を妨げる義務を導かなかった。逆側: 判決の全文でなく要旨の片で、事案は米国特許の行使。
+
+**反例（ドシエ・2026-12-05）**: (1) **約束の枝だけの請求項で困る場面が 2 つ在る**。(a) 下流の顧客 —— 受け手 A が 2.3 の行為で装置を作り顧客 B に売る。B は装置を使うだけで、この献呈の許しを行使する者（1.4 の You）に当たらない読みがある。許諾の枝なら消尽が B を守るが、約束の枝だけだと、約束から消尽を生じさせる読み（米 TransCore —— 写しは無い）は日本・ドイツで確かめが無く、知財高裁 2023-10-04（`rounds/2026-11-19-jp-ip-high-court-2023-10-04-r3-ne-10061-non-assert-snapshot.txt`）は、不起訴の条項の無い許諾から下流の第三者への権利行使を妨げる義務を導かなかった —— 本文が明示しない保護を裁判所は補わない向き。(b) 後の譲受人 —— ① で許諾を control の請求項に限ると、所有するが許諾できない請求項は「Section 2.3 が届く Patent Claim」でなくなり、7.2(b) の列から外れる。売られた後の持ち主は 7.2(b) にも縛られない。(2) **① と ③ の時点が割れる（L1）** —— ① の control を受け手の行為の時に測ると、譲渡や licence-in の終わりの後の行為には許諾が無い。T195 の 2.4 は許諾が適用の時に在ると言う —— どちらの時点で測るかで許諾の有無が割れる。(3) 共有者の約束 —— 73 条 3 項の語（専用実施権の設定・通常実施権の許諾）に約束は無いので、本文の読みは語の上で立つ。逆側: 公衆への不行使の約束が実質の許諾として 73 条 3 項に当たると読まれる余地 —— 当たっても、約束は共有者自身を縛る契約の効果として残り、他の共有者は単独で行使できる（受け手の守りは約束した共有者の分だけ）。米 35 U.S.C. 262 は共有者が同意なしに許諾できるので、① の control は米国の共有者に成り立つ —— 許諾の枝が米国で広く日本で狭い（法域で分かれるのは正しい結果）。
+
+**反例を受けた本文の見直し（2026-12-05）**: (a) を 6 つの語の組にする。① は時を名指す: *"a Patent Claim that the Dedicator controls when the licence arises"*（適用の時。後に取得した請求項は取得の時）—— ③ の「所有をやめた後も Patent Claim のまま」は約束の枝と 7.2(b) の届きだけを保ち、新しい行為への許諾を約束しない形になる。⑤ 2.5(b) の約束の相手を *"against You, or against anyone who obtains, directly or indirectly, anything made by an act that Section 2.3 describes"* へ広げる（下流の顧客 —— 知財高裁 2023-10-04 の向きに本文の明示で答える）。⑥ 7.2(b) の列を *"a Patent Claim that Section 2.5(b) reaches"* へ（約束の枝の全部を覆う —— 売られた後の持ち主も縛る）。推しは (a)（6 つの組）のまま。
+
+**反例の 2 巡目（ドシエ・2026-12-05）と直し**: **② は因果の限りを落としていた** —— いまの 2.5(b) の *"any Patent Claim that Section 2.3 reaches, in respect of any act that Section 2.3 describes"* は、*that Section 2.3 reaches* が 2.3 の因果の限り（(a) Work の中身が原因の侵害・(b) Work が教える・学ばれた特徴）を運んでいる。② で所有する請求項の全部を入れるために *that Section 2.3 reaches* を外すと、因果の限りも落ちる —— 下流の顧客 B が自分で足した機能で献呈者の無関係の特許 X を侵害しても、B の使用は「2.3 の行為」（派生した物の使用）なので約束が X に届き、⑤ がそれを下流まで広げる。⑤ そのものは行為で限られているが、行為の側では限りが効かない（改造した物の使用もまだ派生した物の使用）—— 限りは「届く請求項」の側に在る。**② を直す**: *"any Patent Claim that an act Section 2.3 describes would infringe as paragraph (a) or (b) of Section 2.3 states"* —— 因果の限りを control と切り離して約束の枝に残す（所有するが許諾できない請求項も入り、因果の外は入らない）。⑥ の 7.2(b) の *"a Patent Claim that Section 2.5(b) reaches"* も、この ② の形なら因果の限りを持ったまま揃う。測り: ② の新しい語と 2.3 の (a)(b) の往復（L3）が 1 つ増える —— そろえ残しに数えてもらう。逆側を足す: ⑤ は約束の相手を You の外へ広げる —— 7.4 の受益者の範囲（*anyone Section 2.4 names*）と並ぶ 2 つ目の列になる（揃えるなら 2.4 の列に「2.3 の行為で作られた物を得た者」を足す形も測る）。語数は ① の時の句・⑤・⑥ で増える（B3・測りで）。
+**測定（機械層・2026-12-05・基は PR 7565 の後の 1.6 草案・`measure_clause_overlap.py --compare`）**: 項 A（①②③④⑥）**+59**（① +9・② +13・③ +27・④⑥ +10）/ 項 B（⑤）**+17** / A+B **+76**。重複: A −1・B ±0。そろえ残し・全称の句・許可の声は 0。guard: ② で 468u の目印 1 つ（§2.5 *any Patent Claim that Section 2.3 reaches*）が消える —— 採るなら機械層が句の一覧を合わせる。scan_draft_integrity: 未定義・宙づり・名詞の無い参照・優先の文・保全・義務の形は増えない。道具の盲点: ② の *as paragraph (a) or (b) of Section 2.3 states* を中身を借りる参照として読まない —— この L3 の往復は人が読む。**割れ 4 つ（機械層）と本文の直し**: (a) ② は 2.3 の (a)(b) を借りるが、(a)(b) は柱書を受ける断片で、① の後の柱書は *controls when the licence arises* を持つ —— ② が柱書の control も運び、許諾できない請求項が約束からも外れる読み（② の狙いが消える）。→ ② の末に *", whether or not the Dedicator controls it"*（+7）。(b) ③ だけが *solely or jointly* を言い、1.7 第 1 文の *owns* が単独の所有に限るという対比の読み。→ 第 1 文を *"owns, solely or jointly, or controls"*（+3）。③ は ① と一緒でなければ噛み合わない（① が無いと 2.3 がもう持たない請求項を許諾する形）—— 項 A を束ねる理由。(c) ① の *when the licence arises* は、いまの 2.4 が許諾の生じる時を言わないので、適用の時か受け手ごとの時かで割れ、後に取得した請求項の時も決まらない（§40 の注は本文に無い）。→ ① を *"controls when this Dedication is applied or, for a claim the Dedicator acquires later, when the Dedicator acquires it"*（① より +11 前後）。T195 の 2.4 の 1 文（適用の時に全ての者について）と組むと揃う。(d) 項 A は直しを入れて +80 前後（測り直し）。
+**採否（合議）**: —（待ち）
+
+## 41. T216 —— 2.4 の *perpetual* と 2.1 の存続期間の語: 同じことを 2 つの言い方で書き、仏 Code civil 1210 の「永続の約束」と読まれうる（束 L の L4・法の隙の読み 1 回目 席 2 H2・採掘・2026-12-05・本文 28）
+
+**文（1.6 草案）**: 2.1 *"The Dedicator irrevocably surrenders all Covered Rights, for their full term and any extension, restoration, or revival of it, …"*、2.4 *"The licences in Sections 2.2 and 2.3 are worldwide, royalty-free, non-exclusive, irrevocable, perpetual, sublicensable, and transferable."*。
+
+**隙**: (1) 仏 Code civil 1210 *"Les engagements perpétuels sont prohibés."* と 1211（期間の定めの無い契約は各当事者がいつでも終えられる）—— 2.4 の *perpetual* は、期間の定めの無い永続の約束と読まれ、通知で終えられる契約へ落とされうる（席 2 H2・写しは PR 7536）。(2) 本文の中で、放棄（2.1）は存続期間の語で、許諾（2.4）は *perpetual* で書く —— 同じ「権利が続く限り」を 2 つの言い方で言うと、違う長さと読ませる。
+
+**前例（採掘）**: GPL-3.0 §2 *"All rights granted under this License are granted for the term of copyright on the Program, and are irrevocable provided the stated conditions are met."*（PR 7571 の写し）—— 存続期間の語で書く承認済みの形。逆側: Apache-2.0・BSD+Patent は *perpetual* のまま承認されている。決める側の議論は 0。
+
+**形**:
+- (a) 2.4 を *"The licences in Sections 2.2 and 2.3 are worldwide, royalty-free, non-exclusive, sublicensable, and transferable, and are irrevocable for the full term of each Covered Right and Patent Claim they reach and any extension, restoration, or revival of it."* へ（語数は測りで）—— 2.1 と同じ存続期間の語に揃え、*perpetual* を消す。*each right they reach* だと 2.3 の届く請求項（Patent Claim）を「権利」と読まない余地がある（ドシエの反例 (1)）ので、2 つを名指す。
+- (b) *perpetual* を残し、*"for the full term of each right they reach"* を足す（両方を持つ）。
+- (c) 変えない。
+
+**本文の推し（合議にかける）**: **(a)**。理由: (1) 2.1 と 2.4 が同じ長さを同じ語で言い、違う長さの読みが消える。(2) 期間が「各権利の存続期間」と定まるので、期間の定めの無い永続の約束（1210・1211）の読みの足場が細る —— GPL-3.0 §2 の承認済みの形。(3) 特許の許諾は特許の存続期間で終わるのが法の帰結で、*perpetual* はそれ以上を約束していない —— 効果は同じ。
+
+**逆側（同じ重さで）**: (a) 承認済みの多数（Apache-2.0・BSD+Patent・MIT 系）の *perpetual* から離れる —— 「承認済みの語から離れた」と読まれる費用。1210 が知財の許諾に当たるかは法の問いで、写しからは決まらない（台帳の (ii) の行 —— 当たらなければ (a) の利得は本文の中の揃えだけ）。存続期間の後も続く約束（2.5 の約束・7.1）とどう並ぶかを逐条で書く（約束は権利が消えれば対象が無い）。(b) は 2 つの言い方を両方持ち、割れを増やす。
+
+**反例（ドシエ・2026-12-05）**: (1) 立つ（小）—— *each right they reach* は、2.3 が届く *Patent Claim*（請求項）を「権利」でないと読む余地がある。読みが割れても特許権の期間で同じに落ちるが、語で閉じるなら *each Covered Right and Patent Claim they reach* —— (a) をこの形に直した。(2) 弱い —— 国ごとに先に切れる権利は、切れた国で公有になり許しが要らなくなるだけで、満了を撤回と取り違えても受け手に害は無い（存続期間を言わない *perpetual* の方が、権利の無い国で何を許すのかという空の問いを残していた）。逐条に 1 行（「期間の満了は撤回でない。満了した所では許しが要らない」）。(3) 支える材料 —— 仏 1210 条の読みでは、権利の存続期間を期間とする約束は期限のある約束で「永続の約束」に当たらない読みが強い（条文の語からは決まらない —— 台帳 LH-7 は開いたまま）。T216 はその読みに語で乗る。(4) 小さい穴 —— EU の補充的保護証明書（SPC）は特許と別の権利として与えられるので、*any extension … of it* に入るかが割れうる。1.12 に *"and a supplementary protection certificate"* を足す形を (d) として並べる（医薬・農薬の特許を持つ採用者は少ないので、採らない判断もありうる —— 推しは逐条に割れを書くだけ）。(5) 並び —— 2.5 の約束と 7.1 の *made irrevocably* は期間を言わないが、権利が尽きた後は約束の対象が無いだけで食い違いではない。2.6 の同意は議題 86 A の *at any time, including after the Dedicator's death* が期間を受け、2.4 の語に掛からない（T216 の影響の外）。
+**測定（機械層・2026-12-05）**: (a) **+22**・重複 +1（2.1 と同じ 4 語の連なり —— 揃える向き）。468u の目印は消えない。**割れ（機械層）**: *revival of it* の *it* は、*each Covered Right and Patent Claim*（each の配分で単数）に掛かる読みと、*the full term* に掛かる読みに割れる。**2.1 の同じ句 *for their full term and any extension, restoration, or revival of it* はもう割れている**（*their* が複数なので、単数の *it* の先行詞は *full term* しか無い）—— T216 は 2.1 に揃える向きだが、割れも一緒に写す。→ **(a′)** 両方を直す: 2.4 は *"… and any extension, restoration, or revival of that right or claim"*、2.1 は *"… for their full term and any extension, restoration, or revival of any of them"*（語数は測りで）。推しを (a′) に替える。
+**採否（合議）**: —（待ち）
+
+## 42. T217 —— 対象の並び（Work・派生物・Result）が 5 つの形で 12 回出る: 1 つの定義の語に寄せるか（束 4 の最初の試作・台帳 LH-57・LH-5・2026-12-05・本文 28）
+
+**文（議題 87 の後の 1.6 草案・機械層の数え）**: *of the Work or of any Result* ×5（2.5(a)(d)・4.1・4.4・5.1・5.4・8.2 —— 6 条の族）、*the Work or any Result* ×2（9.1）、*the Work, anything derived from it, or a Result* ×3（2.4・2.6・7.4）、*… and any Result* ×1（2.3）、*the Work or anything derived from it* ×1（2.3(a)）。
+
+**隙と長さ**: (1) 長さ —— 1 つの定義の語にすると約 −39 語（機械層の見立て・束 4 で一番大きい 1 つ）。(2) 台帳 LH-57（L2・L3）—— 9.1 の有利な読みの規則は *As to the Work or any Result* で派生物を持たず、2.3・2.4 の並びの *anything derived from it* について有利な読みが及ぶかが割れる。LH-5（2.6 の受け手の列 —— T191 で閉じた）と同じ型。(3) 機械層の逆側 —— 5 つの形は範囲が違い、1 つの語に寄せると派生物を持たない形の条（9.1・4.1・5.1 ほか）が派生物まで広がる。
+
+**条ごとの読み（本文 28）**: 派生物を持たない形が意図して狭いかを 1 つずつ —— 2.5(a)(d)・5.1・5.4・8.2 は「Work か Result の**使用**」を言う。派生物の使用は、派生物が Work の一部を含む限り Work の使用で、含まない部分は Dedicator の権利の外（1.3・6.1）—— 派生物を名指しても名指さなくても範囲は同じと読める。4.1・4.4 は「Work か Result について条件を課さない」—— 受け手が派生物に加えた自分の部分に、献呈者はそもそも条件を課せない。9.1 は「Work か Result について最も広く読む」—— 派生物を名指さない理由は見当たらない（LH-57 の割れは意図でなく、Result の語が入った 1.5 で並びを揃えなかった残り）。
+
+**形**:
+- (a) 1.2 に定義の 1 文を足す: *"The Work, anything derived from it, and any Result are together the "Covered Material"."*（仮の語・語数は測りで）—— 12 か所を *Covered Material* に替える（反例を受けて (a′) へ —— 下の見直し）。派生物を持たなかった条は派生物まで名指す（上の読みでは範囲は同じか、LH-57 を閉じる向き）。
+- (b) 寄せずに、9.1 の 2 か所だけに *anything derived from it* を足す（+8 前後）—— LH-57 を閉じ、長さは減らない。
+- (c) 変えない。
+
+**本文の推し（合議にかける）**: **(a)**、(b) を並べる。理由: (1) 長さの一番大きい 1 つ（約 −39 語）で、束 L で足した +181 の 2 割を取り返す。(2) 5 つの形の違いを読む余地（LH-5・LH-57 の型）が、1 つの語で全部消える —— 法的な隙を閉じる向き（議題 81）と長さ（B3）が同じ向きに働く珍しい 1 つ。(3) 条ごとの読みでは、派生物を名指すことで範囲が変わる条は 9.1 だけで、そこは割れを閉じる向き。
+
+**逆側（同じ重さで）**: (a) 新しい定義の語が 1 つ増え、読み手は 1.2 と各条を往復する（承認済みの多くは *the Work* と *Derivative Works* を別に定義する —— Apache-2.0）。*Covered Material* は 1.6 の *Covered Rights* と語が似て、権利と物を取り違えさせうる（語は測りと反例で選ぶ）。4.1・4.4 で派生物を名指すと「受け手が派生物に加えた自分の部分にも、献呈は条件を課さないと言う」—— 献呈者の権利の外の物について語る形になり、6.1（他人の権利に影響しない）と並べて読ませる種。2.5(a) の Covered Right の主張を派生物の使用にまで名指すと、派生物の受け手の権利（受け手が自分で書いた部分）を献呈者が主張しない約束と読む余地 —— 献呈者はその権利を持たないので実害は無いが、文の上では奇妙。468u の効果の根拠の句（2.4・2.6 の並び）を落とさないか `--guard` で見る。
+
+**反例（ドシエ・2026-12-05）**: (1) **2.5(d) は範囲が変わる** —— *"treats a use of the Work or of any Result … as wrongful … by reason of its being such a use or of what the Work contains"* に派生物を足すと、fork を作った者が足した部分（献呈者の私的な情報を足して晒す・献呈者の声を合成して足す）でその fork の頒布を違法とする請求が、*by reason of its being such a use* の肢で約束に入ると論じる足場ができる —— 9.1 で広い読みが勝つ。虚偽の言明は 5.4(b) が外すので名誉毀損は外れるが、真実の私的情報・声のプライバシー・パブリシティは外れない。2.5(d) の請求の根は *what the Work contains* に在るべきで、派生物の足した部分は献呈者の手の外。2.5(a)・5.1・5.4・8.2 は実害なし（Covered Rights は Work の中の権利だけ・8.2 は献呈者の責任の制限が広がる向き）。(2) 4.1・4.4 は無害だが、公有や許しを述べる文（2.1・2.2）に新しい語を入れないこと —— 置き換える箇所を条ごとに先に固定して測る。(3) 語 —— *Covered Material* は *Covered Rights* と 1 語違いで「Covered Rights の対象の物」と読ませる（実際は受け手の足した部分を含む —— 台帳 LH-49・LH-50 の隣の L2 の型）。候補は *Work-Based Material*、または名を作らない言い方。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に替える —— 置き換える箇所を先に固定し、**2.5(d) は今の *the Work or of any Result* のまま**（請求の根を *what the Work contains* に保つ）。2.1・2.2 には入れない。語は *Work-Based Material*（仮・測りと 2 巡目の反例で決める）。置き換える箇所: 2.3・2.4・2.6・7.4 の並び（派生物と Result を含む形・同じ範囲）、2.5(a)・4.1・4.4・5.1・5.4・8.2 の *of the Work or of any Result*（派生物を足しても範囲が変わらないとドシエと本文が読んだ所）、9.1 の 2 か所（LH-57 を閉じる向き）。−39 の見込みは 2.5(d) を外した分だけ減る（測り直し）。逆側に、定義の語が 1 つ増え読み手が抱える語が増える費用を −39 前後の得と並べて書く。
+**測定（機械層・2026-12-05・(a) の形 —— 2.5(d) を外す前・名は *Covered Material*）**: **正味 −33 語**（定義の文 +14 を引いた後）・重複 −23・そろえ残し 0。**取りこぼし 2 か所**: 5.1 と 8.2 に読点つきの *of the Work, or of any Result* が残る —— 替えるなら 14 か所。**目印の消え**: 468u 3 句（2.3・2.6・5.4）と 468d 1 句（§4）—— どれも効果は同じ範囲かそれより広いので、採るなら目印を新しい語の形へ合わせる（機械層が採用の PR に足す）。**scan_draft_integrity**: (J) 並びの包含 3 → 1（残るのは 1.6 ↔ 6.4 の privacy の並びで T217 の外）—— LH-5 と LH-57 の型は消える。(B) の新しい大文字の語は定義の形を道具が読まない誤検出。**(a′) の測り（機械層・2026-12-05）**: 置き換え 14 か所（2.3 ×2・2.4・2.5(a)・2.6・4.1・4.4・5.1〔読点つき〕・5.4・7.4・8.2〔大文字の *OF THE WORK OR OF ANY RESULT*〕・9.1 ×2）、2.5(d)・2.1・2.2 は触らない、定義は 1.2 の末尾に *"… are together the "Work-Based Material"."*。**正味 −36 語**・重複 −22・そろえ残し 0。目印の消えは (a) と同じ 4 句（機械層が採用の PR で新しい語へ合わせる）。並びの包含 3 → 1、並びの後ろの修飾は 3 のまま。**2.5(d) の書き分け**: 道具の欄には出ない。同じ 2.5 の中で (a) が新しい語、(d) が *the Work or of any Result* と書き分けるので、(d) が派生物を意図して外すと読む方が強い（書き分けが意図の証拠になる）—— 逐条に「派生物で足された中身を理由とする請求を約束に入れないため」と 1 行。逆側（機械層）: 書き分けが「(d) で守られる受け手は派生物の受け手を含まない」とまで読まれると、派生物の受け手が 2.5(d) の約束の外に落ちる —— 約束の範囲（*a use of the Work*）と守られる人（You）は別なので、逐条の 1 行に「受け手の範囲は変えない」も書く。残る族は 15。T217 の後に残る族は 16（上位は *under a right of privacy, publicity, or personality*・*to the fullest extent the law permits*・*The Dedicator covenants not to assert*・*copy of the Work that has been made available*・*The work is provided as is, without warranty*）—— 束 4 の次の試作の材料。
+**採否（合議）**: —（待ち。束 L 第 2 部と T215・T216 の後・束 4 の議題）
+
+## 43. T218 —— 効果を運ばない文と句を消す（束 4 の 2 つ目の試作・ドシエの目利き・2026-12-05・本文 28）
+
+**材料**: ドシエが起こした読み手（opus・本文と 1.5 の CHANGELIST の消した語の型だけを渡した・門とは別）は 76 行を挙げ、うち「失うもの無し」31 行。ドシエが決定・errata・台帳に当て直すと **13 行は失うものが在った**（10.7 全文は 4.1 と 10.5 の自己矛盾を解く唯一の文 —— 台帳 LH-63、8.2(b) は T210 の穴そのもの、6.1 の消尽・2.4 の *or acted*・6.4 の立場の限りは合議で入れたばかり ほか）。審査者が探す語（2.2 *for any purpose whatsoever*・4.2 第 2 文 ほか）は別の欄。安全に残るのは 13 行・108 語（`acd-compact/tools-657c/bundle4-inert-spans-1205.md`）。
+
+**本文 28 の当て直し（由来の `git log -S` と外向きの引用の数え・2026-12-05）**:
+
+| # | 条 | span | 語 | 由来 | 外向きの引用 | 本文の判断 |
+| --: | :-- | :-- | --: | :-- | :-- | :-- |
+| 1 | 1.2 | *including software, documentation, data, and media* | 6 | 1.5 の述べ直し（T143〜T146） | 1.5 の読みの冊だけ | 消す |
+| 2 | 1.3 | *Succeeding the Dedicator, or* | 4 | **1.5 の議題 17・18（e4）で意図して入れた** —— errata E98 の場所 | errata-2・1.5 の冊・門の報告 | **理由を確かめてから**（承継人は 7.2(a) で名指されるが、入れた理由が「承継しても自分の物の Dedicator にならない」を承継そのものについて言うことなら残す） |
+| 6 | 1.6 | *now or in future,* | 4 | 1.0 から | 13 冊（1.4・1.0 の記録） | 消す（*holds or may come to hold* と *whether or not presently known or subsisting* が受ける）—— 外向きの引用は 1.0・1.4 の版の文として正しいまま |
+| 9 | 1.8 | *parameter set, weight, embedding,* | 4 | 1.0 から | 24 冊 | **残す** —— 効果は無い（どれも data）が、AI のモデルを扱う採用者と審査者が探す語（B10 の新しさの説明の足場） |
+| 20 | 2.2 | *and sublicense* | 1 | 1.0 から | 5 冊（SUBMISSION-MATERIALS は 1.4 の文） | 消す（2.4 *sublicensable*）—— 逆側: MIT 型の許諾の列を見慣れた読み手は *sublicense* を許諾の列に探す |
+| 33 | 3.2 | *You need not determine which parts of the Work are so generated, and no permission given here depends on the answer.* | 21 | 1.4 §9.3 の残り | 1.5 の試作の冊だけ | 消す（4.1 と 1.2 が受ける）—— 逆側: 機械生成の部分の判定の負担を受け手に負わせないことを明示する唯一の文で、AI 生成のコードを含む Work の受け手が探す |
+| 34 | 3.2 | *Where a right this Dedication reaches subsists, or is later held to subsist, this Dedication applies to it.* | 18 | **1.3 の errata E35〜E38 の直し（d624df84）で意図して入れた** | 1.5 の試作・jurisdictions-sources（PR 7693 が 1.5 §3.2 の文として逐語で引く —— 1.5 の版を名乗るので照合は 1.5 に当たる） | **理由を確かめてから**（E35〜E38 のどれの直しか） |
+| 38 | 4.3 | *including terms incompatible with this Dedication* | 6 | 1.4 以前 | 0 | 消す（*on any terms You choose* が受ける） |
+| 39 | 4.3 | *Those terms govern what You give and do not narrow what the Dedicator gives.* | 14 | 1.5 の述べ直し | errata-2・1.5 の読みの冊 | 消す（2.4 の新しい文 *whoever supplied the Work* が受ける —— 議題 87 の後で重なった・ドシエの (c) 型） |
+| 41 | 4.4 | *including for attribution or citation,* | 5 | **1.5 の議題 24（7 回目の読みの M1〜M4・M8）で入れた** | 0 | **理由を確かめてから** |
+| 56 | 6.4 | *Section 2.5(d) is a promise not to assert; it grants no such permission.* | 13 | 1.5 の述べ直し（T146 —— 他の条を説明する文） | 1.6 の試作・台帳・against-2 | 消す（第 1 文が 2.5(d) を含む文書全体に掛かる）—— 逆側: against-2 と台帳の引用の行を直す |
+| 57 | 6.5 | *Section 6 imposes no condition upon You, and,* | 6 | **1.5 の議題 19・21（h2）で入れた** | 1.6 の試作だけ | **理由を確かめてから**（4.1 が受けるが、6 の中の制限の文が条件と読まれる読みを閉じるために置いたなら残す —— T202 と同じ条） |
+| 59 | 7.1 | *and that reliance is its purpose* | 6 | 1.4 以前（1.4 §6.5・§12.3 の目的の文と同型） | 1.6 の試作の 2 冊目だけ | 消す（*intending that others rely on it* が受ける —— Restatement 90 条の型の禁反言は依拠の意図で足りる） |
+
+**形**:
+- (a) 「消す」の 8 行を消す（#1・#6・#20・#33・#38・#39・#56・#59 —— 75 語）。理由を確かめる 4 行（#2・#34・#41・#57 —— 33 語）は、由来の commit の理由が立たないと確かめた行だけを足す。#9 は残す。
+- (b) 13 行を全部消す（108 語）。
+- (c) 消さない。
+
+**本文の推し（合議にかける）**: **(a)**。理由: (1) 目利きの読み手が「失うもの無し」とした行の 4 割は、決定・errata・台帳に当てると失うものが在った —— 残る 13 行にも同じ確かめを掛けると、4 行は意図して入れた語だった。理由を確かめずに消すと、同じ型の取り違えになる。(2) (a) は確かめ済みの 75 語を先に取り返す（束 L の +181 の 4 割）。
+
+**逆側（同じ重さで）**: 効果を運ばない語にも、読み手が探す働き（#9・#20・#33）がある —— 長さ（B3）と読み手の探しやすさの張りで、消すと「明示が無い」と読まれる余地を作る。#33 は AI 生成の部分の判定の負担を受け手に負わせないことの唯一の明示で、消すと 4.1 から導くことになる。外向きの冊が 1.6 の文として引く所（#56 の台帳・against-2）は同じ PR で直す。**台帳 LH-63**: 10.7 は消さない（4.1 と 10.5 の自己矛盾を解く唯一の文 —— 束 4 で 10.7 を削る案が出たら止まる）。
+
+**4 行の由来の当て（ドシエ・2026-12-05）**: **#2 は残す** —— 議題 18 の T160（1.5 の試作の冊）: 末文を否定形にしたのは、肯定形だと管財人・相続人に Dedicator の地位を与え、別の否定形だと権利を 1 つ譲り受けた人の自分の寄与まで消したから。語を消しても 7.2(a) が *successors* を名指すので効果は同じだが、そこは 1.5 の門の HIGH（E98・合併した会社の特許）の場所で、消すと読み手は 1.3 と 7.2(a) を往復して「承継」を拾うことになる（L3）—— 4 語の得より明示を採る。**#34 は消せる（逆側つき）** —— 由来は errata E72（1.4 で閉じた）: 1.0〜1.3 の「Sections 3 to 8 and 12 apply to it in full」が、残りの条は権利の在る所でしか働かないという反対解釈を招いた。E72 が退けたのは他の条を名指す形と列だけを消す形で、文を全部消す形は論じていない。いまの 3 つの定義はどれも将来の語を持つ（1.6 *may come to hold … whether or not presently known or subsisting*・1.7 *now or at any later time*・1.5 *now or in future*）ので、1.5 の試作が「重複と判定しない」とした理由（*a right this Dedication reaches* は Covered Rights より広い）は定義で答えられる。逆側: 3.2 第 1 文の *asserts none in it* だけが残ると、機械生成の部分を「献呈者が権利を主張しない = 献呈の外」と読む余地 —— 定義の将来の語が受けるので効果は同じだが、一覧の項に E72 の由来と並べて書く。**#41 は残す** —— 由来は 1.4 §10.3 の *including a request for attribution or citation*（1.5 で語を縮めた）。法の効果は *however phrased* と 4.1 で同じだが、学術のデータ・科学の成果物で最も多い「引用してほしい」の依頼を名指す、採用者と審査者が探す句（#9 と同じ扱い）。**#57 は今は残す** —— 議題 86 C（T202）で 6.5 を採ったばかりで、採った文の一部を消すのは議題が要る。6 の見出しが *LIMITS* で、6.3 を「You への行為の制限」と読む読み手に節の中で答える文。
+
+**由来を受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に —— 確かめ済みの 8 行（75 語）と #34（18 語）の **9 行・93 語**を消す。#2・#9・#41・#57 は残す。#6 と #34 は「1.6 の定義の将来の語が受ける」で揃う（同じ理由で消す 2 つ）。
+**測定（機械層）**: —（待ち。8 行を消した形の `--guard`〔468u・468d の目印〕と正味の語数）
+**採否（合議）**: —（待ち。束 L 第 2 部と T215・T216 の後・束 4 の議題で T217 と並べる）
+
+## 44. T219 —— 議題 87 の採用が残した食い違い 3 つ: 10.1 の例の通知・10.4 の特定の約束・7.4 と 7.2（束ごとの比べ読み 席 B・2026-12-05・本文 28）
+
+**材料（束ごとの比べ読み・統合が 01:38 UTC に起動・席 B の先渡し・門には渡さない）**:
+- (1) **HIGH**: 10.1 の例の通知に、1.11 が求める「提出物は特許の許諾を含めて献呈される」の文が無い。例のとおりに通知を置いた場では外からの寄与が Contribution に当たらず、寄与者の許諾が生じない。議題 87 の T196 で 1.11 を変えたとき、例を追わなかった。10.4 の特定の約束も「別段の表示か 1.11 の除外」だけで、この場合（場の通知に明示が無く Contribution にならなかった提出物）を拾わない。
+- (2) **一覧 1.6-12 の不正確**: *"a person who comes into existence after the Dedication is applied is protected by the Dedicator's promise in Section 7.2"* —— 7.4 は受益者が頼れる約束を 2.5・5.1・5.2・5.3 に限り、7.2 を入れていない。8.2(c) が上限なしにした 7.2 の違反の責任を、明示に主張できる人がいない（議題 87 の条件で 7.4 を 2.4 から切った裏側）。
+
+**形**:
+- (A) 10.1 の例の通知に 1 文: *"Material submitted for inclusion in this work is dedicated under ACD-1.6, including its patent licence."*（語数は測りで）—— 例のとおりに置けば 1.11 の場の通知になる。
+- (B) 10.4 第 2 文の *"or that Section 1.11 excludes"* を *"or that was submitted for inclusion but is not a Contribution"* へ（語数は測りで）—— 1.11 の除外の文に当たる物に加え、場の通知に明示が無く Contribution にならなかった提出物も特定する。献呈者自身の物は「提出された」物でないので入らない。
+- (C) 7.4 の約束の列に 7.2 を足す: *"the covenants in Sections 2.5, 5.1, 5.2, 5.3, and 7.2"*（+2 前後）—— 受益者（受け取った人）が、献呈に服させずに譲渡した献呈者の違反を主張できる。一覧 1.6-12 の文は、7.2 の約束が受益者に及ぶことを書く形へ直す。
+- (D) 7.2 の最後の文の約束の目的語を *"a Covered Right, or a Patent Claim that Section 2.3 reaches"* へ（+5 前後）—— いまの *"a Covered Right or a Patent Claim"* は、1.7 の Patent Claims（献呈者が持つ・支配する特許の請求項の全部）に及び、2.3 が届かない作品と無関係な特許まで「献呈に服させてのみ譲渡」の約束に入る（比べ読みの両席が独立に HIGH: 席 A「1 つの寄与を授権して献呈者になった雇用者が、貸し手に特許の全体を担保に入れると、作品と無関係な特許まで上限なしの違反」、席 B *"for any Patent Claim, whether or not C 2.3 reaches it"*）。**D は C の前提** —— C だけ採ると、この広すぎる約束を受益者が訴えられる。7.2(b) の *a claim that was a Patent Claim when it was transferred or licensed* は、縛るのが「この献呈に」なので無関係な特許に何も課さない（害は無い）—— 揃えは T215 の ⑥ で。
+- (C′) 7.4 は変えず、一覧 1.6-12 の文を「7.2 の約束は献呈者の義務で、受け手が主張できるかは一般法が決める」へ直すだけ。
+
+**本文の推し（合議にかける）**: **(A)・(B)・(C)・(D)**（D は C の前提）。理由: (1) (A)(B) は議題 87 の T196 の決定（場の通知の明示を求める）を本文の中で揃える直しで、決定の向きを変えない —— 例が 1.11 を満たさないのは、本文の中の食い違い（議題 81 の型）。(2) (C) は議題 87 の T195 の目的（献呈者が献呈に服させずに譲渡しない）を実効にする —— 8.2(c) で責任を上限なしにしたのに、それを主張できる人を本文が名指さないのは、約束を半分にする。受益者は 7.4 の列の人（受け取った人）のままなので、議題 87 の条件（7.4 を 2.4 の *Everyone* へ広げない）は保つ。
+
+**逆側（同じ重さで）**: (A) 例の通知が長くなる（B3）。寄与を受け付けない場（個人の公開物）も例の文を写すと、Contribution の規則が働く場だと示すことになる —— 害は無い（寄与が来なければ働かない）が、例の文に「寄与を受け付ける場では」を添えるかは測りと反例で。(B) 献呈者が、自分が受け付けた外の物が Contribution かを判定する手間を負う（1.11 の明示の有無で決まるので判定は易しい）。(C) 献呈者に重い —— 受益者が 7.2 の違反で献呈者を訴えうる（8.2(c) で上限なし）。7.4 の受益者の約束が 1 つ増えるので、第三者のための契約を要する法域（日 民法 537 条）での読みは 2.5 などと同じ限り（台帳 LH-62）。(C′) は 7.2 の約束の実効を一般法に委ねる。
+
+**一覧の直し（単独編集者・同じ採用の PR で・比べ読みの両席）**: 1.5-36（2.6 はいま *a Result* を名指す —— 議題 86 で閉じた差を「名指さない」と書いたまま）、1.5-7（*Everyone who receives* は 2.4 のいまの語を狭く言う）、1.6-13（*Lighter for contributors* だけで、場の通知の外の私信での除外が効かなくなる重い側を書かない）、1.5-17（10.4 の別段の表示の場所の要件を落とす・席 A）、1.6-9（*The same for measures that a third party applies* —— 5.5(b)・5.6 は献呈者が適用する手段だけ・席 B）、1.5-21（8.2 が Result の使用まで責任の除外を広げた件 —— 献呈者自身のモデルのサービスが Result —— を部分しか書かない・席 A）、7.2(b) の *later* が適用の前の譲受人を外すと読める（席 A・LOW —— 1.6-2 が既に書く）。
+
+**反例（ドシエ）**: —（待ち）
+**測定（機械層）**: —（待ち）
+**採否（合議）**: —（待ち。議題 87 の採用の直しとして、束 L 第 2 部より先に）
