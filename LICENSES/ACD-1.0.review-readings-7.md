@@ -101,7 +101,7 @@ cd が `submission-osd.md` の早見表の OSD 3 の行に「The second limb …
 | 発言 | 誰が | 当たり方 |
 | :-- | :-- | :-- |
 | *"#3 says explicitly that a license has to allow redistribution under the same terms as the license of the original software."* | Russell Nelson 氏 2004-09-21（`license-discuss`・"compatibility and the OSD"） | **支え。** 後半は「同じ条件で配ることを許す」の要件。ACD-1.4 の §4.5 *"You may distribute the Work, and any adaptation or collection containing it, under any terms You choose"* は ACD 自身の条件を含むので、それを許す |
-| *"The license is permitted to restrict modifications to only those that allow the work to be distributed under the original license. So, *no,* the OSD does not require that a license permit *all* modifications."* | Bruce Perens 氏 2022-09-19（`license-discuss`・LinShare の帰属の通知） | **支え（向きの確認）。** OSD 3 は「元のライセンスで配れること」を守る条件で、それより広い許しを求めない。ACD は改変にも頒布にも条件を置かない（§4.2・§10.1）ので、この範囲の内に在る |
+| *"The license is permitted to restrict modifications to only those that allow the work to be distributed under the original license. So, *no,* the OSD does not require that a license permit *all* modifications."* | Bruce Perens 氏 2022-09-19（`license-discuss`・LinShare の帰属の通知） | **支え（向きの確認）。** Perens 氏が許容し得るとしたのは、元のライセンスで頒布できる改変に限定する条件である。他の種類の改変制限まで許すとの説明ではない。ACD は改変にも頒布にも条件を置かない（§4.2・§10.1）ので、この範囲の内に在る |
 
 3 通目の Smith 氏 2018-06-14（YetiForce）は OSD 3 の本文を引いて不適合を指摘した通で、後半の読みは述べていない。
 
