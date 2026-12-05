@@ -98,7 +98,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | *"OSI *certifies* software. OSI *approves* licenses. This is a legally significant distinction."* | Lawrence Rosen 氏 2001-09-26（"click, click, boom"・§1.301 と同じ通） | **見込み（B15）。** 承認の対象はライセンスで、認証の対象はソフトウェアだと分けた。ソフトウェアに使えるライセンスなら、他のものにも及ぶことは承認の可否と別の問いになりうる |
 | *"The word "modifications" has legal significance under copyright law. It is one example of what is considered a "derivative work.""*、*"I believe that lawyers should say "derivative work" when they mean both a modification and a translation. Otherwise the license is ambiguous."* | Rosen 氏 2001-12-07（"Does "modification" include translation to another HLL?"） | **有利な面（§4.2）。** 1.4 草案の §4.2 は *"adapt, translate, modify, create derivative and collective works from"* と、翻訳・改変・二次的著作物を全部並べており、この注文に当たらない |
 
-**読み。** B15（主題適格）の論点は 2001 年に既に在り、当時は決めていなかった。Rosen 氏の区別（ライセンスを承認し、ソフトウェアを認証する）は、2021 年の CERN-OHL の理由書の「ソフトウェアに使えるように書かれているので承認できる」（`ACD-OSI-BOTTLENECKS-EXTERNAL.md` B15）と同じ線の、20 年前の形である。
+**読み。** B15（主題適格）の論点は 2001 年に既に在り、当時は決めていなかった。Rosen 氏の区別（ライセンスを承認し、ソフトウェアを認証する）は、2021 年の CERN-OHL の理由書の「ソフトウェアに使えるように書かれているので承認できる」（`ACD-OSI-BOTTLENECKS-EXTERNAL.md` B15）と比較できる。ただし 2001 年の発言は評価の対象を区別したものであり、ソフトウェアにも使えることを承認理由に挙げたのは後年の CERN-OHL の記録である。
 
 **逆側。** Nelson 氏の文は決めていないと言っているだけで、受け入れるとも書いていない。Rosen 氏の区別も、ソフトウェア以外に及ぶライセンスを承認するとは述べていない。同じ会話で Nelson 氏は、ソースのための定義と、ソースから機械的に作られた派生物の頒布のための定義の、2 つの OSD が要ると書いた（2001-10-03・要約） —— 議論の対象はソースとそこから機械的に作られた派生物の頒布だった。計算利用の結果であるモデルが Work の派生物に当たるかは、この提案からは定まらない（ACD-1.4 §6.4）。
 
