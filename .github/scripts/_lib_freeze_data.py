@@ -10,7 +10,8 @@ def freeze_rows(frozen: str) -> list[tuple[str, str]]:
         raise ValueError("FREEZE-DATA の完了した表が一意でない (未完了・重複の表を確認する)")
     rows, paths = [], set()
     for line in tables[0].group(1).splitlines():
-        match = re.fullmatch(r"([0-9a-f]{64})  (LICENSES/ACD-\d+\.\d+\.(?:txt|spdx\.xml|machine\.json))", line)
+        # 版の成果物 3 種と、確定時点の草案ヘッダの逐語の付録の冊 (議題 91・2026-12-05・ACD-<版>-CHANGELIST-APPENDIX.md)
+        match = re.fullmatch(r"([0-9a-f]{64})  (LICENSES/ACD-\d+\.\d+(?:\.(?:txt|spdx\.xml|machine\.json)|-CHANGELIST-APPENDIX\.md))", line)
         if not match:
             raise ValueError("FREEZE-DATA の行が SHA-256 と版の成果物の path の形でない")
         sha, path = match.groups()
@@ -40,6 +41,8 @@ def freeze_record_selftest_errors() -> list[str]:
              ("duplicate row", table.replace(row, row + row), None),
              ("bad row", table.replace(row, row + "broken pin\n"), None),
              ("invalid artifact", table.replace("ACD-9.8.txt", "ACD-9.8.FAQ.md"), None),
+             ("appendix volume", table.replace(row, row + "3" * 64 + "  LICENSES/ACD-9.9-CHANGELIST-APPENDIX.md\n"), 2),
+             ("other changelist volume", table.replace(row, row + "3" * 64 + "  LICENSES/ACD-9.9-CHANGELIST-2.md\n"), None),
              ("empty table", table.replace(row, ""), None),
              ("pin outside empty table", table.replace(row, "") + row, None))
     errors = []

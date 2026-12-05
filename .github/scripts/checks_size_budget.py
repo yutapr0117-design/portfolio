@@ -189,6 +189,18 @@ CEILING_EXEMPT_EXTS = frozenset([
 CEILING_EXEMPT_PREFIXES = ("js/quiz/", ".well-known/", "e2e/portfolio.spec.js-snapshots/")
 
 
+def frozen_pinned(root) -> set[str]:
+    """LICENSES/FROZEN.md の FREEZE-DATA が sha256 で固定した file (repo からの相対 path)。凍結で書き換えられない記録なので、
+    肥大化の上限 (365) と予算の要求 (454) から外す (議題 91 の甲′・2026-12-05: 確定の付録の冊は版ごとの一覧の逐語で、1,000 行を越えうる)。
+    除外は OK の文に数と名で出す (黙らせ放題にしない)。"""
+    import re as _re
+    p = root / "LICENSES" / "FROZEN.md"
+    if not p.is_file():
+        return set()
+    m = _re.search(r"^<!-- FREEZE-DATA:[^\n]*-->\n```\n(.*?)^```$", p.read_text(encoding="utf-8"), _re.M | _re.S)
+    return {ln.split(None, 1)[1].strip() for ln in (m.group(1).splitlines() if m else []) if _re.match(r"^[0-9a-f]{64}\s+\S", ln)}
+
+
 def run(ctx):
     """Execute this module's checks against the shared context."""
     ROOT = ctx.ROOT
@@ -463,11 +475,20 @@ def run(ctx):
         )
         _tracked365 = [ln for ln in _ls365.stdout.split("\0") if ln]
         _over365 = []
+        _pin365 = frozen_pinned(ROOT)
+        _pin_over365 = []
         for _rel in _tracked365:
             _p365 = ROOT / _rel
             if not _p365.is_file():
                 continue
             if _p365.name in _a_names or _p365.suffix in _bin_exts:
+                continue
+            if _rel in _pin365:  # 凍結した記録 (FREEZE-DATA の pin)・書き換えられないので肥大化の上限の外 (議題 91)
+                try:
+                    if len(_p365.read_text(encoding="utf-8", errors="replace").splitlines()) > _CEIL365:
+                        _pin_over365.append(_rel)
+                except OSError:
+                    pass
                 continue
             if any(_rel.startswith(pfx) for pfx in _excl_pfx):
                 continue
@@ -479,7 +500,9 @@ def run(ctx):
                 _over365.append(f"{_rel} ({_n365}行)")
         check(
             not _over365,
-            f"Check 365: 全非 A 追跡テキストファイル ≤{_CEIL365} 行 (capstone BLOCKING)",
+            f"Check 365: 全非 A 追跡テキストファイル ≤{_CEIL365} 行 (capstone BLOCKING)"
+            + (f" —— FREEZE-DATA が pin した凍結の記録 {len(_pin_over365)} 本は {_CEIL365} 行を越えるが除外 (書き換えられない・議題 91): "
+               f"{_pin_over365[:4]}" if _pin_over365 else f" —— FREEZE-DATA が pin した凍結の file {len(_pin365)} 本は除外の対象 (いま上限を越えるもの 0)"),
             f"Check 365: {len(_over365)} ファイルが {_CEIL365} 行超。肥大化解消後に merge せよ: "
             + ", ".join(_over365[:5]),
             blocking=True,
@@ -583,8 +606,9 @@ def run(ctx):
         _ls454 = _sp454.run(["git", "ls-files", "-z"], cwd=str(ROOT),
                             capture_output=True, text=True, check=True)
         _missing454 = []
+        _pin454 = frozen_pinned(ROOT)
         for _rel454 in (ln for ln in _ls454.stdout.split("\0") if ln):
-            if _rel454 in _registered454:
+            if _rel454 in _registered454 or _rel454 in _pin454:  # 凍結した記録は予算を持たない (書き換えられない・議題 91)
                 continue
             _p454 = ROOT / _rel454
             if not _p454.is_file():

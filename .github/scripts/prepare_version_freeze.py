@@ -215,8 +215,8 @@ def frozen_header(v: str, prev: str, nxt: str, date: str, pw: int, pc: int, w: i
             bullet(f"Clause references in this file are to ACD-{v}. Citations to an earlier version must keep using that "
                    "version's text; matching numbers across versions do not establish matching provisions."),
             bullet(f"Every change from ACD-{prev}, with what it closes and what it cost in words, is recorded in "
-                   f"LICENSES/ACD-{v}-CHANGELIST.md. That record is in Japanese; its appendix keeps, word for word and in "
-                   "English, the change list this file carried while it was a draft."),
+                   f"LICENSES/ACD-{v}-CHANGELIST.md. That record is in Japanese; its appendix, LICENSES/ACD-{v}-CHANGELIST-APPENDIX.md, "
+                   "keeps, word for word and in English, the change list this file carried while it was a draft."),
             bullet(f"ACD-{prev}: {pw:,} words, {pc} clauses. This version: {w:,} words, {c} clauses."),
         ] + [bullet(n) for n in notes]),
         "  The terms begin below.",
@@ -727,14 +727,18 @@ def main() -> int:
     # 裏面は旧版の散文を複写せず、版・役割・確定日から作る (#5432)。書込みの前に作っておく (途中で止まる半端な状態を残さない)
     from _lib_freeze_companions import freeze_companions
     mirror_texts = freeze_companions(v, prev, nxt, args.date, changes_pointer=changes_path.exists())
-    from _lib_freeze_extra_lists import extra_lists, changelist_note, write_extras, index_rows
+    from _lib_freeze_extra_lists import (extra_lists, changelist_note, write_extras, index_rows, appendix_volume_name, budget_with_volume,
+                                         appendix_volume_text, appendix_volume_mirror, changelist_appendix_pointer)
     extras = {p.name: p.read_text(encoding="utf-8") for p in extra_lists(L, v)}
     for rel in (*APPLY_FILES, "LICENSES/README.md", "LICENSES/REVIEWERS.md", "LICENSES/ACD-1.0.errata.md",
                 "LICENSES/AS-OF.md", "LICENSES/QUESTIONS-FOR-COUNSEL.md"):
         (ROOT / rel).read_text(encoding="utf-8")
 
     (L / f"ACD-{v}.txt").write_text(frozen_header(v, prev, nxt, args.date, pw, pc, w, c, ([gate_note] if gate_note else []) + args.frozen_note) + RULE + body, encoding="utf-8")
-    changelist.write_text(appendix(head, header) + (changelist_note(v, list(extras)) if extras else ""), encoding="utf-8")
+    # 逐語の付録は別の冊へ (議題 91・2026-12-05): 本体に足すと確定の日に 1,000 行 (Check 365) を越える。冊は FREEZE-DATA が pin する
+    (L / appendix_volume_name(v)).write_text(appendix_volume_text(v, appendix(head, header)[len(head):], args.date), encoding="utf-8")
+    mirror_texts[appendix_volume_name(v) + ".md"] = appendix_volume_mirror(v, args.date)
+    changelist.write_text(head + changelist_appendix_pointer(v) + (changelist_note(v, list(extras)) if extras else ""), encoding="utf-8")
     draft_path.write_text(pointer(v, nxt, prev, args.date), encoding="utf-8")
     # 草案の「Still open」は errata の状態と照合される (Check 468) ので、文を引き継ぎ、版の列だけ足す。
     # 段の終わり (空行) までだけを写す (2026-11-26・#4171): 草案の冒頭が「Still open」の後に別の段 (「E88 is closed here …」) を
@@ -753,7 +757,7 @@ def main() -> int:
         changes_path.write_text(
             f"ACD-{v} -- CHANGES FROM ACD-{prev}. THIS LIST HAS BEEN FROZEN WITH ACD-{v}.\n\n"
             + para(f"ACD-{v} was frozen on {args.date}. This list is kept word for word in the appendix of "
-                   f"LICENSES/ACD-{v}-CHANGELIST.md. The list for the next version is LICENSES/CHANGES-ACD-{nxt}.txt.") + "\n",
+                   f"LICENSES/{appendix_volume_name(v)}. The list for the next version is LICENSES/CHANGES-ACD-{nxt}.txt.") + "\n",
             encoding="utf-8")
     write_extras(L, v, extras, args.date, mirror_texts)  # 付録は別の冊へ (CHANGELIST の 1,000 行の内・_lib_freeze_extra_lists)
     (L / f"ACD-{nxt}-CHANGELIST.md").write_text(
@@ -795,7 +799,7 @@ def main() -> int:
 
     frozen = L / "FROZEN.md"
     pins = [f"{hashlib.sha256((L / n).read_bytes()).hexdigest()}  LICENSES/{n}"
-            for n in (f"ACD-{v}.txt", f"ACD-{v}.machine.json", f"ACD-{v}.spdx.xml") if (L / n).exists()]
+            for n in (f"ACD-{v}.txt", f"ACD-{v}.machine.json", f"ACD-{v}.spdx.xml", appendix_volume_name(v)) if (L / n).exists()]
     at = tables[0].end(1)
     frozen.write_text(freeze_record[:at] + "\n".join(pins) + "\n" + freeze_record[at:], encoding="utf-8")
 
@@ -808,6 +812,9 @@ def main() -> int:
         rows = rows.replace(row, f"| **次版に反映するものの集約点（{nxt}）** | [`ACD-{nxt}-CHANGELIST.md`](ACD-{nxt}-CHANGELIST.md) |\n"
                             f"| {v} の変更の記録 | [`ACD-{v}-CHANGELIST.md`](ACD-{v}-CHANGELIST.md) |\n", 1)
     index.write_text(index_rows(rows, v, list(extras)), encoding="utf-8")
+    bud = ROOT / "docs" / "architecture" / "file-size-budget.md"  # 付録の冊を予算に載せる (議題 91 の条件 5)
+    bud.write_text(budget_with_volume(bud.read_text(encoding="utf-8"), v,
+                                      len((L / appendix_volume_name(v)).read_text(encoding="utf-8").splitlines())), encoding="utf-8")
     finish(v, prev, nxt, args.date, c)
     print(f"ACD-{v} を確定した ({w:,} 語・{c} 条)。次の草案は ACD-{nxt}-DRAFT.txt。git add のあと consistency の RED を順に直す。")
     print(f"提出対象を切り替える日に読む行は `prepare_version_freeze.py --report {v}` が出す。")

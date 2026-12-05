@@ -222,7 +222,7 @@ def rehearsal_clock_selftest_errors() -> list[str]:
         (tree / "LICENSES/ACD-9.9-DRAFT.txt").write_text(header + "-" * 80 + "\nSynthetic body\n", encoding="utf-8")
         (tree / "LICENSE").write_text("SPDX-License-Identifier: LicenseRef-ACD-9.8\nthis repository applied ACD-9.8\n", encoding="utf-8")
         (tree / "llms-full.txt").write_text("this repository applied ACD-9.8\n", encoding="utf-8")
-        (tree / "LICENSES/ACD-9.9-CHANGELIST.md").write_text(
+        (tree / "LICENSES/ACD-9.9-CHANGELIST-APPENDIX.md").write_text(  # 付録は別の冊 (議題 91)
             "## 付録: 確定時点の草案ヘッダ（逐語）\n\n```\n" + header.rstrip() + "\n```\n", encoding="utf-8")
         (tree / "LICENSES/CHANGES-ACD-9.10.txt").write_text("Synthetic next list\n", encoding="utf-8")
         (tree / "LICENSES/history.md").write_text("**2001-01-01 追記**: ACD-9.10-DRAFT.txt\n", encoding="utf-8")
@@ -385,7 +385,15 @@ def rehearse(tree: Path) -> list[str]:
         return ["確定の道具の出力に、確定の日に mutation-probe を回す一行 (PROBE_LINE) が無い"]
     # 付録に変更の一覧の箇条が逐語で入ったか (2026-11-20・30: 一覧を草案の外 CHANGES-ACD-N.M.txt へ出した後、道具が草案の
     #   ファイルだけを読むと付録から一覧が落ちる)。箇条が一つ残るだけでも旧照合は通った。外の CHANGES も戻した事前の全文と照らす (#5809)
-    cl = (tree / "LICENSES" / f"ACD-{ver}-CHANGELIST.md").read_text(encoding="utf-8")
+    # 逐語の付録は別の冊 (議題 91・ACD-<版>-CHANGELIST-APPENDIX.md)。凍結の冒頭と一覧の pointer がその冊を名指すかも照らす
+    from _lib_freeze_extra_lists import appendix_volume_name
+    vol = tree / "LICENSES" / appendix_volume_name(ver)
+    if not vol.exists():
+        return [f"確定した ACD-{ver} の付録の冊 {vol.name} が作られていない"]
+    cl = vol.read_text(encoding="utf-8")
+    for named in (tree / "LICENSES" / f"ACD-{ver}.txt", tree / "LICENSES" / f"CHANGES-ACD-{ver}.txt"):
+        if named.exists() and vol.name not in " ".join(named.read_text(encoding="utf-8").split()):
+            return [f"{named.name} (凍結の冒頭か一覧の pointer) が付録の冊 {vol.name} を名指さない"]
     problem = appendix_problem(cl, header)
     if problem:
         return [f"確定した ACD-{ver} の CHANGELIST: {problem}"]
@@ -472,7 +480,7 @@ def rehearsal_tree_selftest_errors() -> list[str]:
                 (root / "LICENSES").mkdir(parents=True)
                 (root / "LICENSES" / f"ACD-{version}-DRAFT.txt").write_text(header + "-" * 80 + "\nSynthetic body\n", encoding="utf-8")
                 (root / "LICENSE").write_text(f"SPDX-License-Identifier: LicenseRef-{applied}\n", encoding="utf-8")
-            (target / "LICENSES/ACD-9.9-CHANGELIST.md").write_text(
+            (target / "LICENSES/ACD-9.9-CHANGELIST-APPENDIX.md").write_text(  # 付録は別の冊 (議題 91)
                 "## 付録: 確定時点の草案ヘッダ（逐語）\n\n```\n" + header.rstrip() + "\n```\n", encoding="utf-8")
             (target / "LICENSES/CHANGES-ACD-9.10.txt").write_text("Synthetic next list\n", encoding="utf-8")
 

@@ -688,7 +688,8 @@ def run(ctx):
             )
         # 版の成果物の拡張子だけ (2026-11-12・監査 #182): 旧版は `ACD-<版>.<英字>` の形を全部通し、ドシエの
         #   `FAQ.md` / `errata.md` / `against.md` も凍結対象に足せた。足すと正しい手順で直せない file が増える
-        _shape453 = re.compile(r"^LICENSES/ACD-\d+\.\d+\.(?:txt|spdx\.xml|machine\.json)$")
+        #   確定時点の草案ヘッダの逐語の付録の冊 (議題 91・2026-12-05) も版の記録として固定する (書き換えられない付録)
+        _shape453 = re.compile(r"^LICENSES/ACD-\d+\.\d+(?:\.(?:txt|spdx\.xml|machine\.json)|-CHANGELIST-APPENDIX\.md)$")
         _odd453 = sorted(_p for _p in _paths453 - _EXPECT453 if not _shape453.match(_p))
         if _odd453:
             _bad453.append(
