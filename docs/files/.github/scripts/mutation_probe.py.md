@@ -90,3 +90,5 @@ Linux の CI / ローカル実行では `/proc` の親子関係と開始時刻�
 中断は `INTERRUPTED` と表示し、SIGINT は 130、SIGTERM は 143 で終了する。捕捉成功の件数や `Net is healthy` の結論には加えない。これは中断した検査を完了扱いにするものではない。SIGKILL / 電源断からの復旧や、検査外で独立して起動されたプロセスの管理は対象外。
 
 Check 489 から `mutation_interrupt_selftest.py --self-test` を実行する。実 runner を一時 repository へ写し、正常実行、両 signal、連続中断、baseline 中断について、復元・子孫停止・停止より先に復元しないこと・終了コード・結論を確認する。実 repository や凍結資料へ mutation を当てない。
+
+**2026-12-05（前提 premise・STALE）**: mutation の entry に `"premise": <callable>`（`mutation_samples_common.no_section_numbered("98")` ほか）を書けば、probe は当てる前にその前提を確かめ、崩れていれば当てずに `STALE` と名指して止める（rc=1・黙って SURVIVED と数えない）。「存在しない番号を足す」型の mutation は、試作の冊や記録の冊の節が伸びると足した番号が実在の節へ解決し、Check が鈍っていなくても SURVIVED に見える（471 (e) の §42 が試作の冊の「## 42.」で解決した・統合の提案）。

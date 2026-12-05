@@ -3,7 +3,7 @@
 rotate_mutation_samples.py が受け皿の余裕を実測して選び、埋まったら次を起こす。
 **新しい mutation は mutation_samples.py の tail へ足すこと** (ここは退避先)。
 """
-from mutation_samples_common import ROOT, CHECK, CURRENT_DRAFT, CURRENT_CHANGES, CURRENT_DRAFT_VER, PREVIOUS_VER, FROZEN_PREVIOUS, APPLIED_ID, APPLIED_DATE, SUBMISSION_TARGET, NEXT_CHECK  # noqa: F401 (entry 内で参照)
+from mutation_samples_common import ROOT, CHECK, CURRENT_DRAFT, CURRENT_CHANGES, CURRENT_DRAFT_VER, PREVIOUS_VER, FROZEN_PREVIOUS, APPLIED_ID, APPLIED_DATE, SUBMISSION_TARGET, NEXT_CHECK, no_section_numbered  # noqa: F401 (entry 内で参照)
 
 MUTATIONS_ARCHIVE6 = [
     {
@@ -425,6 +425,7 @@ MUTATIONS_ARCHIVE6 = [
     "file": ROOT / 'LICENSES' / 'ACD-1.0.jurisdictions.md',
     "find": '終了権（17 U.S.C. §203）',
     "replace": '終了権（17 U.S.C. §203、§98）',
+    "premise": no_section_numbered("98"),  # 前提: どの冊の見出しも節 98 を持たない (無いと SURVIVED に見える・STALE で名指す)
 },
     {
     "name": 'Check 498 (a): errata 冒頭の 2 つ目の数を 2 にする —— 460 (l) は "N items are recorded" の N しか読まず、動機の失敗は 2 つ目の数だった',
