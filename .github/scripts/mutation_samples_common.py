@@ -71,30 +71,6 @@ def _no_other_side() -> str:
 
 NO_OTHER_SIDE = _no_other_side()
 
-def no_section_numbered(number: str):
-    r"""mutation の前提 (premise): LICENSES/*.md のどの見出しも節 <number> を持たない (Check 471 (e) の _allnum471 と同じ見出しの形)。
-
-    「存在しない番号を足す」型の mutation は、試作の冊や記録の冊の節が伸びると、足した番号が実在の節へ解決して SURVIVED に見える
-    (2026-12-05: 試作の冊に「## 42.」が増え、471 (e) の mutation の §42 が解決した)。probe は当てる前にこの前提を確かめ、崩れていれば
-    STALE と名指して止める (黙って SURVIVED と数えない・統合の提案)。
-
-    >>> import re
-    >>> bool(re.match(_HEAD_RE, "## 42. T217 —— …")) and bool(re.match(_HEAD_RE, "### §9k. …"))
-    True
-    """
-    def premise() -> tuple[bool, str]:
-        for p in sorted((ROOT / "LICENSES").glob("*.md")):
-            for line in p.read_text(encoding="utf-8").split("\n"):
-                m = re.match(_HEAD_RE, line)
-                if m and m.group(1) == number:
-                    return False, f"{p.name} の見出しが節 {number} を持つ"
-        return True, ""
-    return premise
-
-
-_HEAD_RE = r"^#{1,6}\s+\**\s*\u00a7?\s*([0-9]+(?:\.[0-9]+)*[a-z]{0,2}|[A-Z](?:\.[0-9]+)*[a-z]{0,2})[ .\uff0e\u3000]"
-
-
 def find_spans(m: dict, text: str) -> list[tuple[int, int]]:
     """mutation の find が当たる範囲。まず逐語で当て、無ければ作業中の草案に限り、空白 (折り返しと字下げ) を畳んで当てる。
 
