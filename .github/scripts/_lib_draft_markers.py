@@ -54,7 +54,7 @@ EFFECT_MARKERS_468U = (
     ("2.4", "holds these licences directly from the Dedicator, whoever supplied"),  # 議題 87 の T195 (2026-12-05・1 文の 2.4)
     # 1.4 §5.1・§5.2(d)・§8.6・§12.2: 第三者を通じた主張と、行使 (T115)
     ("2.5", "not to authorise or assist any other person to assert or exercise"),
-    ("2.5", "any Patent Claim that Section 2.3 reaches"),
+    ("2.5", "any Patent Claim that an act Section 2.3 describes would infringe"),  # 議題 89 の A (2026-12-05・2.5(b) を 2.3 の (a)(b) と control から切った)
     ("2.5", "as wrongful, or as without legal basis, by reason of its being such a use or of what the Work contains"),
     ("2.5", "that another person holds through the Dedicator"),
     ("5.4", "Sections 2.5(d) and 5.1 do not reach"),
@@ -88,7 +88,7 @@ EFFECT_MARKERS_468U = (
     ("10.2", "applies this Dedication to the material it identifies"),
     ("10.2", "in a comment within a file"),
     # errata E90: 他人の notice を渡す・記録する・名を挙げるだけでは適用でない
-    ("10.2", "nor mentioning this Dedication, applies it to anything unless done to apply it"),
+    ("10.2", "unless done in a way that a reasonable recipient would understand as applying it"),  # 議題 89 の E (2026-12-05・10.2 の外形)
     # 回帰で閉じた句 (5.4 の列)
     ("5.4", "a term about a Contribution, other than one restricting, or imposing an obligation in respect of, use of the Work or of any Result, asked of the person submitting it"),
 )
