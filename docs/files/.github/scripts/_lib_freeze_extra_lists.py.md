@@ -33,3 +33,5 @@ canonical-ref: .github/scripts/prepare_version_freeze.py (確定の道具) / LIC
 ## Audience-specific notes
 
 - 機械層: 確定の予行（rehearse_version_freeze）で 2 つ目の file が付録に入り pointer になることを見る。
+
+**2026-12-05（議題 91 の甲′）**: 確定時点の草案ヘッダ（英語の変更の一覧を含む）の逐語の付録を、CHANGELIST の本体でなく別の冊 `ACD-<版>-CHANGELIST-APPENDIX.md` に書く（`appendix_volume_name` / `appendix_volume_text` / `appendix_volume_mirror`）。CHANGELIST の末尾には案内の節（「付録の在りか」）。冊は FREEZE-DATA が pin し（Check 453 の形・`_lib_freeze_data` が許す）、README の索引と予算（`budget_with_volume` —— 900 か冊の行数を 100 へ切り上げた値）に載る。凍結の冒頭の文と一覧の pointer がこの冊を名指す。

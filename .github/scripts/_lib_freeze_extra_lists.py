@@ -87,8 +87,64 @@ def write_extras(licenses: Path, v: str, extras: dict[str, str], date: str, mirr
 def index_rows(readme: str, v: str, names: list[str]) -> str:
     """LICENSES/README.md の表で「<版> の変更の記録」の行の直後に、別の冊の行を足す (Check 459: 索引に無い文書は到達できない)。"""
     anchor = f"| {v} の変更の記録 | [`ACD-{v}-CHANGELIST.md`](ACD-{v}-CHANGELIST.md) |\n"
-    add = "".join(f"| {v} の ACD-{_base(n)} からの差の一覧（確定時点・逐語） | [`{appendix_file(v, n)}`]({appendix_file(v, n)}) |\n" for n in names)
+    add = f"| {v} の確定時点の草案ヘッダ（逐語の付録・議題 91） | [`{appendix_volume_name(v)}`]({appendix_volume_name(v)}) |\n"
+    add += "".join(f"| {v} の ACD-{_base(n)} からの差の一覧（確定時点・逐語） | [`{appendix_file(v, n)}`]({appendix_file(v, n)}) |\n" for n in names)
     return readme.replace(anchor, anchor + add, 1) if anchor in readme else readme
+
+
+def appendix_volume_name(v: str) -> str:
+    """確定時点の草案ヘッダ (変更の一覧を含む) の逐語の付録を置く冊 (議題 91・2026-12-05)。CHANGELIST に付録を足すと、1.6 の確定の日に
+    1,052 行 (本体 255 + ヘッダ 49 + 一覧 736) で Check 365 に当たる見込みだった。付録の大きさを本体と切り離す。"""
+    return f"ACD-{v}-CHANGELIST-APPENDIX.md"
+
+
+def appendix_volume_text(v: str, appendix_body: str, date: str) -> str:
+    """付録の冊の本文。appendix_body は prepare_version_freeze.appendix() が返す「## 付録: 確定時点の草案ヘッダ（逐語）」以下。"""
+    return (f"---\nfile: LICENSES/{appendix_volume_name(v)}\naudience: ai, human (提出者), 監査人, 第三者全般\nlast-updated: {date}\n"
+            f"reachable-via: ACD-{v}-CHANGELIST.md\ncanonical-ref: LICENSES/ACD-{v}.txt / LICENSES/ACD-{v}-CHANGELIST.md / LICENSES/FROZEN.md\n---\n\n"
+            f"# ACD-{v} CHANGELIST —— 確定時点の草案ヘッダ（逐語の付録）\n\n"
+            f"ACD-{v} は {date} に確定・凍結した。確定直前の草案の冒頭（英語の変更の一覧を含む）を、下の付録に 1 字も変えずに置く。"
+            f"変更を採った理由と費用は `ACD-{v}-CHANGELIST.md`、この冊の byte は `FROZEN.md` の FREEZE-DATA が sha256 で固定する。\n\n"
+            + appendix_body.lstrip("\n"))
+
+
+def changelist_appendix_pointer(v: str) -> str:
+    """CHANGELIST の末尾に足す、付録の冊への案内の節 (見出しは「付録: 確定時点の」で始めない = 逐語の付録と数えない)。"""
+    f = appendix_volume_name(v)
+    return f"\n\n## 付録の在りか\n\n確定時点の草案ヘッダ（英語の変更の一覧を含む）の逐語は、別の冊 [`{f}`]({f}) に置いた（議題 91）。\n"
+
+
+def appendix_volume_mirror(v: str, date: str) -> str:
+    f = appendix_volume_name(v)
+    return (f"---\nfile: LICENSES/{f}\naudience: ai, human (新卒), 監査人, 第三者全般\nlast-updated: {date}\n"
+            f"canonical-ref: LICENSES/ACD-{v}-CHANGELIST.md / LICENSES/ACD-{v}.txt / LICENSES/FROZEN.md\n---\n\n# LICENSES/{f}\n\n"
+            f"## What\n\nACD-{v} の確定 ({date}) の時点の草案ヘッダ（英語の変更の一覧を含む）の逐語の保存先。凍結した本文の冒頭が名指す付録。\n\n"
+            "## Why\n\nCHANGELIST の本体に付録を足すと確定の日に 1,000 行を越えるので、付録を別の冊にした（議題 91）。\n\n"
+            "## How\n\n付録の ``` の塊が確定直前の全文。Check 470b はこの塊を引用の照らしの源に読む。確定の予行が塊と確定直前のヘッダの一致を照らす。\n\n"
+            "## Constraints\n\nFREEZE-DATA が sha256 で固定する。書き換えない。\n\n"
+            "## Change impact\n\n付録の見出しの形を変えると 470b と確定の予行が読めなくなる。\n\n"
+            "## Audience-specific notes\n\n- **監査人**: 凍結した版の変更の一覧は、この付録の逐語で読む。\n")
+
+
+def budget_with_volume(budget: str, v: str, lines: int) -> str:
+    """file-size-budget の §2 表と BUDGET-DATA に付録の冊の行を足す (議題 91 の条件 5)。予算は 900 か、冊の行数を 100 へ切り上げた値の
+    大きい方 —— 凍結した冊は伸びないので、確定の日から warning を鳴らし続けない (365 と 454 は FREEZE-DATA の pin で外れる)。"""
+    import math
+    f = f"LICENSES/{appendix_volume_name(v)}"
+    if f in budget:
+        return budget
+    cap = max(900, math.ceil((lines + 1) / 100) * 100)
+    row_tbl = (f"| `{f}` | {lines} | {cap} | `advisory` | ACD-{v} の確定時点の草案ヘッダ（英語の変更の一覧）の逐語の付録（議題 91）。"
+               "FREEZE-DATA が sha256 で固定するので伸びない —— Check 365 と 454 は pin で外れる（予算は登録の印として置く）。 |\n")
+    tbl_anchor = f"| `LICENSES/ACD-{v}-CHANGELIST.md` |"
+    i = budget.find(tbl_anchor)
+    if i >= 0:
+        j = budget.index("\n", i) + 1
+        budget = budget[:j] + row_tbl + budget[j:]
+    data_anchor = f"LICENSES/ACD-{v}-CHANGELIST.md | 900 | advisory\n"
+    if data_anchor in budget:
+        budget = budget.replace(data_anchor, data_anchor + f"{f} | {cap} | advisory\n", 1)
+    return budget
 
 
 def selftest_errors() -> list[str]:
