@@ -1,0 +1,30 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/21757
+Law: 中华人民共和国民法典（2020 年 5 月 28 日採択・2021 年 1 月 1 日施行）
+Articles: 第四百九十六条, 第四百九十七条, 第九百九十二条 (3 sections below; 9 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-05 14:15:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 5f26908545b03cbb4136f12bc644dcd3cd411fe52a5478573e73bfe0e2de1e36 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.5, 4.2, 6.4, 8.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 中华人民共和国民法典 第四百九十六条 (格式条款) =====
+「格式条款是当事人为了重复使用而预先拟定，并在订立合同时未与对方协商的条款。」
+「采用格式条款订立合同的，提供格式条款的一方应当遵循公平原则确定当事人之间的权利和义务，」
+「并采取合理的方式提示对方注意免除或者减轻其责任等与对方有重大利害关系的条款，按照对方的要求，对该条款予以说明。」
+「提供格式条款的一方未履行提示或者说明义务，致使对方没有注意或者理解与其有重大利害关系的条款的，对方可以主张该条款不成为合同的内容。」
+（注）496 条の全文（第二段は 3 片をつなぐと原文）。
+===== 中华人民共和国民法典 第四百九十七条 (格式条款无效) =====
+「有下列情形之一的，该格式条款无效：」
+「（一）具有本法第一编第六章第三节和本法第五百零六条规定的无效情形；」
+「（二）提供格式条款一方不合理地免除或者减轻其责任、加重对方责任、限制对方主要权利；」
+「（三）提供格式条款一方排除对方主要权利。」
+（注）497 条の全文。
+===== 中华人民共和国民法典 第九百九十二条 (人格权不得放弃) =====
+「人格权不得放弃、转让或者继承。」
+（注）992 条の全文。URL: https://www.wipo.int/wipolex/en/legislation/details/21757 （WIPO Lex・HTTP 200・中国語の本文は頁に HTML のまま載る・2020-05-28 採択・2021-01-01 施行）。496・497 条は offset 39934 から、992 条は offset 79868 から読んだ逐語の中に在った（取得したエージェントの報告）。全国人大の頁と gov.cn の記事（404）では照らしていない。
+（注）取得時刻は 2026-12-05 14:05〜14:17 UTC の間（取得したエージェントを送ったのは date -u の 14:05:16 の後で、14:16:57 より前に返った）。ヘッダの Retrieved の 14:15 UTC はその幅の中の 1 点で、測った時刻ではない。

@@ -1,0 +1,30 @@
+Source: https://www.planalto.gov.br/ccivil_03/leis/l9279.htm
+        https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm
+Law: Lei nº 9.279/1996 (Propriedade Industrial) e Código Civil (Lei nº 10.406/2002)
+Articles: 61, 62, 11 (3 sections below; 6 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-05 14:10:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept as passages. What it summarised (the fetching agent could quote at most 125 characters at a
+        time from these sources) is kept only in note lines marked （注） and labelled as a summary; those lines are not
+        the law's words. The pages' accented letters arrived garbled and were restored by the
+        fetching agent (see the notes). Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 00aa477d773b00c96b8de99077016b44fdb88901f068737838e1ec23b107535c (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.3, 2.5, 6.4, 7.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Lei 9.279/1996 art. 61 (licença voluntária) =====
+"Art. 61. O titular de patente ou o depositante poderá celebrar contrato de licença para exploração."
+（注）61 条の柱書。
+===== Lei 9.279/1996 art. 62 (averbação no INPI) =====
+"Art. 62. O contrato de licença deverá ser averbado no INPI para que produza efeitos em relação a terceiros."
+"§ 1º A averbação produzirá efeitos em relação a terceiros a partir da data de sua publicação."
+"§ 2º Para efeito de validade de prova de uso, o contrato de licença não precisará estar averbado no INPI."
+（注）62 条の柱書と 1 項・2 項。URL: https://www.planalto.gov.br/ccivil_03/leis/l9279.htm （ブラジル大統領府の法令の頁・HTTP 200・117,708 字のうち 61〜63 条は先頭の 39,939 字の逐語の中に在った）。近くに「Redação dada」「Vide」の改正の注は無い（取得したエージェントの報告）。63 条（要約）: 許諾された特許への改良は作った者に属し、相手方に許諾の優先権がある。
+===== Código Civil art. 11 (direitos da personalidade) =====
+"Art. 11. Com exceção dos casos previstos em lei, os direitos da personalidade são intransmissíveis e irrenunciáveis,"
+"não podendo o seu exercício sofrer limitação voluntária."
+（注）民法典（Lei 10.406/2002）11 条の全文（2 片を空白 1 つでつなぐと原文）。URL: https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm （HTTP 200・686,081 字のうち 11 条は先頭の 39,924 字の逐語の中に在った）。11 条の近くに改正の注は無い。
+（注）**文字コード**: どちらの頁も字が崩れて届き、アクセント記号・º・§ は「�」で返った（例: 届いたままでは "Art. 61. O titular de patente ou o depositante poder� celebrar contrato de licen�a para explora��o."）。上の片は取得したエージェントが「�」を元の字に戻した読みで、語そのものは頁のとおり。頁で照らしてから頼ること。
+（注）取得時刻は 2026-12-05 14:05〜14:17 UTC の間（取得したエージェントを送ったのは date -u の 14:05:16 の後で、14:16:57 より前に返った）。ヘッダの Retrieved の 14:10 UTC はその幅の中の 1 点で、測った時刻ではない。

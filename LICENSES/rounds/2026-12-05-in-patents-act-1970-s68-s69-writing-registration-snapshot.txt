@@ -1,0 +1,21 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/22960
+Law: The Patents Act, 1970 (India), Act No. 39 of 1970
+Articles: section 68, section 69 (2 sections below; 3 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-05 14:14:00 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: de0f1f9dee2af3632cae3efcdec0214cb02f00afb76664c0fce6fb95cc995334 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.3, 10.2, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Patents Act 1970 India section 68 (assignments not valid unless in writing) =====
+"An assignment of a patent or of a share in a patent, a mortgage, licence or the creation of any other interest in a patent shall not be valid unless the same were in writing and the agreement between the parties concerned is reduced to the form of a document embodying all the terms and conditions governing their rights and obligations and duly executed."
+（注）68 条の全文（2005 年の改正法で置き換えられた条・PDF の脚注 "Subs. by Act 15 of 2005, s. 49, for section 68 (w.e.f. 1-1-2005)"）。
+===== Patents Act 1970 India section 69 (registration of assignments and licences) =====
+"Where any person becomes entitled by assignment, transmission or operation of law to a patent or to a share in a patent or becomes entitled as a mortgagee, licensee or otherwise to any other interest in a patent, he shall apply in writing in the prescribed manner to the Controller for the registration of his title or, as the case may be, of notice of his interest in the register."
+"Except for the purposes of an application under sub-section (1) or of an application to rectify the register, a document in respect of which no entry has been made in the register under sub-section (3) shall not be admitted by the Controller or by any court as evidence of the title of any person to a patent or to a share or interest therein unless the Controller or the court, for reasons to be recorded in writing, otherwise directs."
+（注）逐語の片は 69 条 1 項と 5 項。
+（注）取り出し: WIPO Lex の details/22960 の英語の本文の PDF（"The Patents Act, 1970"・版の行 "(Act No. 39 of 1970, amended up to Act No. 18 of 2023)"）。PDF の bytes の sha256 は bd585b402db59cd1d386a8db79b415d04b771dc027406e9356bb087ae09e68f7（678,068 バイト）。repo の pdf_text.py で手元で取り出した（字化け 0）。取り出しが語の中に入れた空白（"partie s"・"tra nsmission"・"hi s"・"se ction"）はつないだ。
+（注）取得時刻: PDF は 2026-12-05 14:14:33 UTC に保存された（取得の道具が保存した file の名の数）。
