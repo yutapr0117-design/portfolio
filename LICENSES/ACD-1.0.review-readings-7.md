@@ -287,7 +287,7 @@ cd が `submission-osd.md` の早見表の OSD 3 の行に「The second limb …
 | 発言 | 誰が | 向き |
 | :-- | :-- | :-- |
 | *"The grant extends only to claims that are embodied in the Original Work."* | Lawrence Rosen 氏 2002-07-28（`license-discuss`・OSL 1.0） | **具現の側。** 起草者の説明。AFL と OSL は承認された |
-| *"The only criteria is that those patent claims must be "embodied in the Original Work as furnished by the Licensor.""* | Rosen 氏 2016-01-21（`license-review`・BSD+Patent の審査で AFL / OSL 3.0 を説明） | **具現の側** |
+| *"The only criteria is that those patent claims must be "embodied in the Original Work as furnished by the Licensor.""* | Rosen 氏 2016-01-21（`license-review`・BSD+Patent の審査で AFL / OSL 3.0 を説明） | **許諾者が提供した版が基準。** Rosen 氏の説明では、具現の有無を判定する対象は許諾者が提供した状態の Original Work である。その後の改変で初めて具現する特徴にも及ぶという説明には使えない |
 | *"is the patent grant language of the license correct and successful in granting a patent license on any concepts embodied in the code released, and only on those? It's more than a bit opaque to non-lawyers."* | Josh Berkus 氏 2016-01-19（同） | **具現の側と、読めるか。** 審査で問われた 2 点がここに揃う |
 | *"The definition of ?essential patent claims? is a unbounded patent license to the distributor?s entire portfolio with no boundaries as to scope."* | McCoy Smith 氏 2018-09-26（`license-review`・C-FSL。疑問符はアーカイブの文字化け） | **広い射程への不利な側。** 既に記録した Smith 氏 2025-05（*"reluctant to grant an open-ended patent license"*）と同じ向き |
 | *"The Apache License 2.0 patent license grant is more precisely scoped"* | Richard Fontana 氏 2014-04-13（`license-review`・UPL。*"this is not a criticism of any of those three licenses"* と断る） | 射程の精確さを比べた文。UPL は承認された |
