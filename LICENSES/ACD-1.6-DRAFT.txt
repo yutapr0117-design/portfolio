@@ -32,17 +32,16 @@ ACD-1.6 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
   and 1.5 in their descriptors, and it must be closed again for each new version
   because each version carries its own descriptor), and E94 (Section 2.2 names
   several acts of making a changed work and one word for the object passed on --
-  examined and deliberately left as it is). Still open as to the list of changes
-  that was read at the gate (LICENSES/CHANGES-ACD-1.5.txt, kept as it was read):
-  E98, E101, E102, E104, and E105 -- items where the readers found that the list
-  states a change without saying which way it goes, misstates it, or leaves it
-  out; LICENSES/CHANGES-ACD-1.6.txt restates them as differences from ACD-1.4.
+  examined and deliberately left as it is).
 
   Closed in this draft: E87 (Section 5.4(b)), E91 (Sections 1.7, 2.3, and
   2.5(b)), E96 (Section 2.1), E99 (Section 2.3), E100 (Section 2.5(c)), and E103
   (Section 7.2(b)), E99, E100 and E103 found by the readers at the gate of
   ACD-1.5; LICENSES/CHANGES-ACD-1.6.txt states their direction, and this draft
   changes the text.
+  E98, E101, E102, E104, and E105, which concern the list of changes read at
+  the gate (LICENSES/CHANGES-ACD-1.5.txt, kept as it was read), are closed in
+  LICENSES/CHANGES-ACD-1.6.txt, which restates each with its direction.
 
 --------------------------------------------------------------------------------
 
