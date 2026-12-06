@@ -413,7 +413,7 @@ census の候補の外で、話題の語（撤回・放棄）に当たる未読�
 | [*"All that is, is a promise to yourself, and it's not binding, any more than your publishing a promise never to tell a lie is.  You may look bad if you break it, but there can't be any legal liability."*](rounds/2003-05-license-discuss-language-question-cowan-promise-observed.txt#L21-L23) | John Cowan 氏 2003-05-08（本文が許諾を取り消せないと明記している、という提出者の返答へ） | **逆側（§2.2）。** ACD-1.0 §2.2 は *"This Dedication is irrevocable."* と書く。公表版 1.4 §2.2 は *"This Dedication is made irrevocably."* とし、献呈者による撤回や追加条件をこの文書が許さないと続ける。Cowan 氏の見方では、その一文だけでは拘束しない。ACD はこれに §2.5（1.0 でも §2.5・他者の依拠を目的とし、撤回を主張しないと約束し、法が認める範囲で禁反言に服する）と §3.1（権利の放棄）を重ねて答えている |
 | *"Furthermore, if the author transfers the copyright to a corporation whose chartered purpose is to maintain the license, then the corporation would be unable to revoke it through lack of appropriate powers."* | John Cowan 氏 2003-05-07 | **B12 の材料。** 撤回を防ぐ一つの形として、許諾の維持を目的とする法人へ著作権を移すことを挙げた。ACD-1.4 は §1.4 で個人と法人のいずれも Dedicator になれると定める。§16.5 の Steward はライセンス文書を管理する役で、Work の著作権を維持目的の法人に移転する仕組みではない。Cowan 氏の案の前提は ACD の適用だけでは成立しない |
 
-**読み。** 2003 年の議論は、「取り消せない」という本文の一文の効力を疑い、撤回の後に初めて出会う者の扱いを問題にした。ACD はこの疑いを見越して、§2.2 の一文だけでなく、§2.5 の約束と禁反言、§3.1 の放棄を重ねている。
+**読み。** 2003 年の議論は、「取り消せない」という本文の一文の効力を疑い、撤回の後に初めて出会う者の扱いを問題にした。ACD の本文でこの問いに対応する箇所を探すと、§2.2 の一文だけでなく、§2.5 の約束と禁反言、§3.1 の放棄を重ねている。
 
 **逆側。** Cowan 氏は法律家でないと断っており、これは決める側の判断ではない。一方で、問 (i) の Rosen 氏 2003（法律家）も同じ向きのことを書いており、二人の見方は一致する。§2.5 の禁反言について、Rosen 氏は 2004 年に、約束的禁反言は契約の法理で GPL のような単純な許諾には関係が無いと書いた（`against.md` #236）。ACD の重ねた答えがどの法域で効くかは、法律家の問いのまま残る。
 
