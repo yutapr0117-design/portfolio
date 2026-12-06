@@ -541,6 +541,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **反例（ドシエ・2026-12-05）**: (a) を支える —— *ACD-1.6 OR MIT* は「代わりに」でないので外れない。逆側: 「ACD-1.6・商用は別の許諾を要する」のような条件を足す通知は、(a) では file の全部を献呈し、足した条件は 7.1・5.1 で効かない —— 献呈者が条件を足したつもりで全部を出す罠なので、逐条に「外すには *instead* と書く」。
 
+**追加の反例・条文候補（AI 起草・2026-12-07・未合議）**: (a) の "a notice that adds terms" は、ACD と別条件の論理積を意図的に選んだ場合と、単なる要望を同じにする。受け手が SPDX の `LicenseRef-ACD-1.6 AND MIT` を見れば OR とは違い、両方の条件を満たすと読む。ACD 本文はその表示を ACD 単独の適用に変える権原を自動では持たない。別候補 (d): *"A notice offering this Dedication as an independent alternative does not put the material under other terms instead. A notice expressly withholding independent permission under this Dedication puts the material under other terms instead. A request described in Section 4.4 does not by itself do so."* 既存の時点制限は保持する。期待する読み: OR は ACD の許諾を残す、AND または明示的な条件付きのみの提示は独立した ACD 適用を成立させない、単なる引用希望は外さない。既適用後の AND は既存許諾を撤回しない (4.1/7.1)。逆側: AND と条件付き提示の部分は (a) より狭いが、献呈者の明示した意思と受け手の識別を一致させる。OSI OSD 1・3・7（https://opensource.org/osd）に対して ACD そのものへ追加義務を入れるのでなく、適用の有無を分ける。ADOPTING と逐条へ OR/AND/追加要望/後発通知の4例を反映するのが採用条件。語数・機械チェック未実行。
+
 **測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: (a) +24（2 文目は直後の *"A notice that is only a Reservation puts nothing under other terms"* と同じ型で 1 文に畳める）・(b) +4・(c) +23（議題 90 の H の採用の文の末に当てた）。
 
 ## 53. T228 —— 10.2 の fork の足し物: 「通知を置いたままにするだけでは何も適用しない」か「通知の範囲に足して印の無い物は献呈される」か（台帳 LH-72・2 回目の読み 内部 2（H）・席 1 M13・席 4 M11・議題 89 の E の採用が持ち込んだ割れ・政策の選び・議題 95）
