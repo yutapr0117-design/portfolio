@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.6-GATE.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
 last-updated: 2026-12-04
-canonical-ref: LICENSES/ACD-1.5-GATE.md (写した元の門) / LICENSES/ACD-1.6-CHANGELIST.md (合議の記録・議題 76)
+canonical-ref: LICENSES/ACD-1.5-GATE.md (写した元の門) / LICENSES/ACD-1.6-CHANGELIST-2.md (合議の記録・議題 76)
 ---
 
 # ACD-1.6 を出す版に替える前の門

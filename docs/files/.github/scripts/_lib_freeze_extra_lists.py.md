@@ -2,7 +2,7 @@
 file: .github/scripts/_lib_freeze_extra_lists.py
 audience: ai, human, auditors
 last-updated: 2026-12-04
-canonical-ref: .github/scripts/prepare_version_freeze.py (確定の道具) / LICENSES/ACD-1.6-CHANGELIST.md (合議の記録・議題 80)
+canonical-ref: .github/scripts/prepare_version_freeze.py (確定の道具) / LICENSES/ACD-1.6-CHANGELIST-2.md (合議の記録・議題 80)
 ---
 
 # .github/scripts/_lib_freeze_extra_lists.py
