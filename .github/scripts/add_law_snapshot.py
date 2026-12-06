@@ -361,6 +361,17 @@ def main(argv: list[str]) -> int:
         print(f"STOP: --why / --row に `#N` の形の番号がある: {hashed}。PR 番号なら `PR 4320` の形で、不利な事実なら against の番号を確かめてから書く")
         return 1
 
+    # --law / --articles / --why / --row / --who は mirror (docs/files/…) の日本語の文に入る。ハングル・キリル文字などは Check 450 が
+    #   止める (2026-12-06・採掘の #8126 で当たった)。原語の名は写しの本文の区切り (rounds/ は 450 の対象外) に在れば足りる —— 書く前に止める
+    from _lib_script_ranges import NON_JAPANESE_RE
+    odd = sorted({f"--{k}: {ch!r}" for k in ("law", "why", "row", "who", "articles")
+                  for v in ([getattr(o, k)] if isinstance(getattr(o, k), str) else getattr(o, k))
+                  for ch in NON_JAPANESE_RE.findall(v)})
+    if odd:
+        print(f"STOP: mirror の文に入る引数に、日本語の文に置けない文字 (Check 450) がある: {odd[:6]}。英語 (ラテン文字) の名で書く —— "
+              "原語の名は写しの本文の区切り (rounds/ は Check 450 の対象外) に在れば足りる")
+        return 1
+
     body = Path(o.body).read_text(encoding="utf-8").strip("\n") + "\n"
     heads = DIV.findall(body)
     if not heads:
