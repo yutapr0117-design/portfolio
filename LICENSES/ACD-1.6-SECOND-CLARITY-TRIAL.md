@@ -629,6 +629,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(a)**。理由: 放棄が他人を強める所だけを語で外し、許諾と約束は残す —— 受け手は少なくとも献呈者の持分について許諾を持つ。逆側: 公有化の宣言（2.1）が共有の権利で欠ける —— 1 人の献呈では Work を公有にできないのは法の帰結で同じ。民法 255 条・264 条の写しを採掘へ。
 
+**追加の反例・条文候補（AI 起草・2026-12-07・未合議）**: (a) は surrender の例外だけなので、直後の waiver によって同じ持分が他の共有者に帰属する法域では抜け道が残る。独 UrhG §8(4) は Verzicht に伴う持分の増加を規定する（台帳 LH-68 の保存資料）。候補: 2.1 の両方の行為に掛かる独立文 *"Neither the surrender nor the waiver applies to a share in a jointly held right to the extent that the act would cause another holder to acquire or increase a share in that right."* 反例: A/B 共有、A の waiver により B の持分増加→waiver も除外、2.2 と 2.5 は独立して残る。単独権利には例外なし。共有者全員の許可が必要なら A の許諾だけでは足りない (6.1)。受け手には持分増加の回避、献呈者には放棄範囲の縮小。根拠: https://www.gesetze-im-internet.de/urhg/__8.html 。 語数・機械チェック未実行。
+
 **測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +14。
 
 ## 59. T234 —— 寄与者の書面と署名（台帳 LH-71・席 4 H4（H）・席 2 M4・議題 94）
