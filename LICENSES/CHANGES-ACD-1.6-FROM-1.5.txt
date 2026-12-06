@@ -202,4 +202,77 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       exclude, and the example notice says that each Dedicator's liability is
       excluded or limited (trial T226). (+12 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 4299 words, 53 clauses.
+    * Section 10.2: a narrower notice puts material under other terms only if it
+      does so instead of this Dedication; a notice that adds terms, or expresses
+      anything Section 4.4 describes, puts nothing under other terms (trial
+      T227). (+24 words.)
+
+    * Section 10.2: leaving in place a notice that came with material received
+      does not by itself apply this Dedication to anything (trial T228). (+2
+      words.)
+
+    * Section 10.4: a contrary statement is made when the Contribution is
+      submitted, and a statement withholding any part of what this Dedication
+      gives withholds all of it (trial T229). (+23 words.)
+
+    * Section 1.11: the notice of the place states that what is dedicated
+      includes the patent licence (trial T230). (+3 words.)
+
+    * Section 5.4(d): the words asked of the person submitting a Contribution
+      are placed before the exception (trial T231). (+1 words.)
+
+    * Section 2.5(b): the covenant also reaches a claim of a patent that the
+      Dedicator is entitled to enforce, and the Dedicator may assist its owner
+      as a contract made before applying this Dedication requires (trial T232).
+      (+75 words.)
+
+    * Section 2.1: a share in a co-owned right whose surrender would pass to
+      another holder is not surrendered (trial T233). (+14 words.)
+
+    * Section 10.4: a person who submits a Contribution adopts the notice of the
+      place and the submission as that person's signature, to the extent the law
+      permits (trial T234). (+30 words.)
+
+    * Section 6.1: it excludes no licence that the law implies from the
+      Dedicator's own supply of anything other than the Work (trial T235). (+19
+      words.)
+
+    * Section 8.1: it begins TO THE FULLEST EXTENT THE LAW PERMITS, and its two
+      sentences are one (trial T236). (+8 words.)
+
+    * Section 2.6: the waiver, consent, and covenant reach another work of the
+      Dedicator as contained in the Work (trial T237). (+12 words.)
+
+    * Section 5.4(b): the claim for a false statement or representation is one
+      that Section 6.3 describes (trial T238). (+2 words.)
+
+    * Section 7.2(a): successors and the like are bound as to what they acquire
+      after this Dedication is applied (trial T239). (+10 words.)
+
+    * Section 10.1: the example notice says that it summarises and that the full
+      text governs (trial T240). (+7 words.)
+
+    * Section 1.12: use of the Work or of a Result includes every act that
+      Section 2.2 or 2.3 names (trial T241). (+17 words.)
+
+    * Section 9.1: anything derived from the Work is named beside the Work and
+      any Result (trial T242). (+8 words.)
+
+    * Section 5.4(a): the exception for names is for a name used as an
+      indication of origin (trial T243). (+6 words.)
+
+    * Section 7.2(c): after the Dedicator's death or dissolution (trial T244).
+      (+2 words.)
+
+    * Section 8.2(c): imposing an obligation in breach of Section 5.1, as
+      Section 5.1 says (trial T249). (0 words.)
+
+    * Section 2.6: the consent names omitting the author's name (trial T251).
+      (+4 words.)
+
+    * Sections 7.4 and 7.6 (new): the Dedicator covenants to sign a document
+      that a public register requires for a licence to be recorded; the covenant
+      is subject to Section 8.2 and requires no identity to be made public
+      (trial T248). (+62 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 4628 words, 54 clauses.

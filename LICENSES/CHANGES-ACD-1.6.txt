@@ -863,6 +863,95 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        limitation binds a recipient who did not accept it is for each law;
        Section 4.2 says that a recipient need not accept this Dedication.
 
+   1.6-37. A narrower notice puts material under other terms only if it does so
+       instead of this Dedication; a notice that adds terms, or expresses a
+       request that Section 4.4 describes, puts nothing under other terms;
+       leaving in place a notice that came with material received does not by
+       itself apply the Dedication (Section 10.2). Wider for recipients as to a
+       file offered under this Dedication or another licence; a Dedicator who
+       wants a file outside must say instead. A company that forks a project and
+       leaves its notice does not dedicate what it adds.
+
+   1.6-38. A statement withholding any part of what the Dedication gives
+       withholds all of it, and a person who submits a Contribution adopts the
+       notice of the place and the submission as signature, to the extent the
+       law permits (Section 10.4). Lighter for a contributor who withholds the
+       patent licence, whose Contribution is then not dedicated at all; whether
+       adoption satisfies a law that requires a signed writing is for that law.
+
+   1.6-39. The notice of a place states that what is dedicated includes the
+       patent licence (Section 1.11). Narrower for recipients as to a place
+       whose notice names only this Dedication; heavier for the person offering
+       the Work, who must say so.
+
+   1.6-40. Section 5.4 places the words asked of the person submitting before
+       the exception in paragraph (d), limits paragraph (b) to a false statement
+       or representation that Section 6.3 describes, and limits the names in
+       paragraph (a) to a name used as an indication of origin. Wider for
+       recipients as to other false statements and a person's own name, now
+       within the covenant in Section 2.5(d); heavier for the Dedicator.
+
+   1.6-41. The covenant in Section 2.5(b) also reaches a claim of a patent that
+       the Dedicator is entitled to enforce, such as one licensed to it
+       exclusively, and the Dedicator may assist its owner to assert it as a
+       contract made before applying the Dedication requires. Wider for
+       recipients; a Dedicator that asserts such a claim itself still breaches
+       the covenant, which may conflict with a licence that requires it to sue.
+
+   1.6-42. A share in a co-owned right whose surrender would pass to another
+       holder is not surrendered (Section 2.1); it is still licensed and covered
+       by the covenants. Avoids strengthening a co-owner who did not dedicate,
+       as a surrender of a share may under Japan's Civil Code.
+
+   1.6-43. Section 6.1 excludes no licence that the law implies from the
+       Dedicator's own supply of anything other than the Work, such as a device
+       that contains it. Wider for recipients of such a thing; the Dedication
+       itself still gives nothing by implication (errata E101).
+
+   1.6-44. Section 8.1 begins TO THE FULLEST EXTENT THE LAW PERMITS, and the
+       disclaimer of title is part of the same sentence. The same in effect as
+       intended; it closes a reading in which a law that binds a disclaimer only
+       to an extent defeats Section 8.1 as a whole. Under a law that voids such
+       a term entirely, Section 9.2 may or may not save it.
+
+   1.6-45. The consent in Section 2.6 names omitting the author's name, and the
+       waiver, consent, and covenant reach another work of the Dedicator as it
+       is contained in the Work. Wider for recipients where a law asks for
+       consent to specified kinds of act, and as to an earlier version that the
+       Work contains; not as to that version used outside the Work.
+
+   1.6-46. Successors and the like are bound as to what they acquire after the
+       Dedication is applied, and a person entitled to Moral Rights after the
+       Dedicator's dissolution is bound as after death (Section 7.2(a) and (c)).
+       Narrower for recipients as to what a successor held before; wider as to a
+       Dedicator that is an entity.
+
+   1.6-47. The example notice says that it summarises and that the full text
+       governs (Section 10.1). The same in effect; it closes a reading in which
+       the summary that no rights are reserved prevails over the exceptions in
+       Sections 5.4 and 6.
+
+   1.6-48. Use of the Work or of a Result includes every act that Section 2.2 or
+       2.3 names (Section 1.12). Wider for recipients: the covenants in Section
+       2.5 reach distribution, adaptation, and sale.
+
+   1.6-49. Section 9.1 names anything derived from the Work. Wider for
+       recipients of a derived work.
+
+   1.6-50. Section 8.2(c) speaks of imposing an obligation in breach of Section
+       5.1, as Section 5.1 does. The same in effect as intended.
+
+   1.6-51. The Dedicator covenants to sign, on request and at the requester's
+       expense, a document that a public register requires for a licence to be
+       recorded; the covenant is subject to Section 8.2, so the remedy is to
+       have it signed, and it requires no identity to be made public (Section
+       7.6), and the beneficiaries in Section 7.4 may rely on it. Wider for
+       recipients where recording a licence protects it against a later
+       transferee; heavier for the Dedicator. No approved licence has such a
+       covenant. A pseudonymous Dedicator may leave it without effect where a
+       register needs a legal name, and some laws give no register for a
+       non-exclusive licence.
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
