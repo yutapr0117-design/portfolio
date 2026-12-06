@@ -3,7 +3,7 @@ Law: Lov om ophavsret (Danish Copyright Act), Consolidate Act No. 1093 of 20 Aug
 Articles: 3, 55 d, 65(6) of LBK nr 1093; section 1 items 2 and 37 and section 3(1) of LOV nr 676 (8 passages below)
 Retrieved: 2026-12-06 by Muse, with the browser, reading the page text.
 Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
-Body-SHA256: c0261091f2896f0f68c9e552149b5b67edc6febe5816e635318df801f7b60098 (of this file's text below the rule, not of the official source)
+Body-SHA256: c4979e42a1d0005f2d269e3cca588d3eb001d372854eed41e329057dd2f06488 (of this file's text below the rule, not of the official source)
 Applied to: ACD-1.5 draft Sections 2.5, 2.6; ACD-1.4 Sections 12.1, 12.2
 
 WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
