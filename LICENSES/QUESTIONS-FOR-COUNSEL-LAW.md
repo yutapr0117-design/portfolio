@@ -307,7 +307,7 @@ Article 8(3) bars derogation by an agreement under Article 14. For obligations g
 naming no law therefore does not forgo a choice that Article 14 permits; this does not settle the law
 for every ACD right or dispute worldwide. On the contract side, if the Dedication is a contract at all, Rome I, Article 4(2)
 points to the law of the country *"where the party required to effect the characteristic performance of
-the contract has his habitual residence"*; for a grant, that is the Dedicator
+the contract has his habitual residence"*; treating the grant as the characteristic performance would point to the Dedicator, but Article 4(2) does not itself classify a public dedication or identify its characteristic performer. This is a hypothesis for counsel, not a determination by the Regulation
 (`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`). Whether it is a contract is not settled by
 these texts. Article 4(2) applies only where Article 4(1) does not determine the law; Article 4(3) displaces
 it where the contract is manifestly more closely connected with another country; Article 4(4) applies the
