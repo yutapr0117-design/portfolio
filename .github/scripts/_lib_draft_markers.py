@@ -90,7 +90,7 @@ EFFECT_MARKERS_468U = (
     # errata E90: 他人の notice を渡す・記録する・名を挙げるだけでは適用でない
     ("10.2", "unless done in a way that a reasonable recipient would understand as applying it"),  # 議題 89 の E (2026-12-05・10.2 の外形)
     # 回帰で閉じた句 (5.4 の列)
-    ("5.4", "a term about a Contribution, other than one restricting, or imposing an obligation in respect of, use of the Work or of any Result, asked of the person submitting it"),
+    ("5.4", "a term, asked of the person submitting a Contribution, about that Contribution, other than one restricting, or imposing an obligation in respect of, use of the Work or of any Result"),  # 議題 94 の T231 (2026-12-07・語順)
 )
 
 # 468r の語と除外 (条, 句)。除外は語ではなく句で持つ: 同じ語を別の構文で使えば鳴り、句を書き換えたら読み直しの合図になる。
