@@ -1,0 +1,78 @@
+Source: https://www.legislation.gov.uk/ukpga/2015/15/section/31
+        https://www.legislation.gov.uk/ukpga/2015/15/section/33
+        https://www.legislation.gov.uk/ukpga/2015/15/section/47
+Law: Consumer Rights Act 2015 (United Kingdom)
+Articles: s.31, s.33, s.47 (3 sections below; 56 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-06 10:48:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 811a5688c436f0d20bc17f78d83b2dee0689b74420d6eb5bb34ece69c6a99a85 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.4, 8.1, 8.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Consumer Rights Act 2015 s.31 (Liability that cannot be excluded or restricted, goods) =====
+"A term of a contract to supply goods is not binding on the consumer to the extent that it would exclude or restrict"
+"the trader's liability arising under any of these provisions—"
+"section 9 (goods to be of satisfactory quality);"
+"section 10 (goods to be fit for particular purpose);"
+"section 11 (goods to be as described);"
+"section 12 (other pre-contract information included in contract);"
+"section 13 (goods to match a sample);"
+"section 14 (goods to match a model seen or examined);"
+"section 15 (installation as part of conformity of the goods with the contract);"
+"section 16 (goods not conforming to contract if digital content does not conform);"
+"section 17 (trader to have right to supply the goods etc);"
+"section 28 (delivery of goods);"
+"section 29 (passing of risk)."
+"That also means that a term of a contract to supply goods is not binding on the consumer to the extent that it would—"
+"exclude or restrict a right or remedy in respect of a liability under a provision listed in subsection (1),"
+"make such a right or remedy or its enforcement subject to a restrictive or onerous condition,"
+"allow a trader to put a person at a disadvantage as a result of pursuing such a right or remedy, or"
+"exclude or restrict rules of evidence or procedure."
+"The reference in subsection (1) to excluding or restricting a liability also includes"
+"preventing an obligation or duty arising or limiting its extent."
+"An agreement in writing to submit present or future differences to arbitration is not to be regarded"
+"as excluding or restricting any liability for the purposes of this section."
+"Subsection (1)(i), and subsection (2) so far as it relates to liability under section 17,"
+"do not apply to a term of a contract for the hire of goods."
+"But an express term of a contract for the hire of goods is not binding on the consumer to the extent that it would"
+"exclude or restrict a term that section 17 requires to be treated as included in the contract,"
+"unless it is inconsistent with that term (and see also section 62 (requirement for terms to be fair))."
+"See Schedule 3 for provision about the enforcement of this section."
+（注）URL: https://www.legislation.gov.uk/ukpga/2015/15/section/31（HTTP 200・Latest available (Revised)・"Consumer Rights Act 2015, Section 31 is up to date with all changes known to be in force on or before 26 November 2026."）。上の 28 行は、取得したエージェントが「切れ目なく連続した逐語の片」として返したもの（1 片 125 字以内）: 1〜13 行が (1)（柱書と (a)〜(k)）、14〜18 行が (2)、19〜20 行が (3)、21〜22 行が (4)、23〜24 行が (5)、25〜27 行が (6)、28 行が (7)。段落の記号は片に含めていない。
+===== Consumer Rights Act 2015 s.33 (Contracts covered by this Chapter) =====
+"This Chapter applies to a contract for a trader to supply digital content to a consumer, if it is supplied"
+"or to be supplied for a price paid by the consumer."
+"This Chapter also applies to a contract for a trader to supply digital content to a consumer, if—"
+"it is supplied free with goods or services or other digital content for which the consumer pays a price, and"
+"it is not generally available to consumers unless they have paid a price for it"
+"or for goods or services or other digital content."
+"The references in subsections (1) and (2) to the consumer paying a price include references to the consumer"
+"using, by way of payment, any facility for which money has been paid."
+（注）URL: https://www.legislation.gov.uk/ukpga/2015/15/section/33（HTTP 200・Latest available (Revised)・"Consumer Rights Act 2015, Section 33 is up to date with all changes known to be in force on or before 05 December 2026."）。上の 8 行は連続した逐語の片: 1〜2 行が (1)、3〜6 行が (2)（柱書・(a)・(b)）、7〜8 行が (3)。(4) 以下は取っていない（取得したエージェントは (8) が 46 条の適用を限らないと述べると報告した —— 逐語として数えない）。
+===== Consumer Rights Act 2015 s.47 (Liability that cannot be excluded or restricted, digital content) =====
+"A term of a contract to supply digital content is not binding on the consumer to the extent that it would"
+"exclude or restrict the trader's liability arising under any of these provisions—"
+"section 34 (digital content to be of satisfactory quality),"
+"section 35 (digital content to be fit for particular purpose),"
+"section 36 (digital content to be as described),"
+"section 37 (other pre-contract information included in contract), or"
+"section 41 (trader's right to supply digital content)."
+"That also means that a term of a contract to supply digital content is not binding on the consumer"
+"to the extent that it would—"
+"exclude or restrict a right or remedy in respect of a liability under a provision listed in subsection (1),"
+"make such a right or remedy or its enforcement subject to a restrictive or onerous condition,"
+"allow a trader to put a person at a disadvantage as a result of pursuing such a right or remedy, or"
+"exclude or restrict rules of evidence or procedure."
+"The reference in subsection (1) to excluding or restricting a liability also includes"
+"preventing an obligation or duty arising or limiting its extent."
+"An agreement in writing to submit present or future differences to arbitration is not to be regarded"
+"as excluding or restricting any liability for the purposes of this section."
+"See Schedule 3 for provision about the enforcement of this section."
+"For provision limiting the ability of a trader under a contract within section 46 to exclude"
+"or restrict the trader's liability under that section, see section 62."
+（注）URL: https://www.legislation.gov.uk/ukpga/2015/15/section/47（HTTP 200・Latest available (Revised)・"Consumer Rights Act 2015, Section 47 is up to date with all changes known to be in force on or before 05 December 2026."）。上の 20 行は連続した逐語の片: 1〜7 行が (1)（柱書と (a)〜(e)）、8〜13 行が (2)、14〜15 行が (3)、16〜17 行が (4)、18 行が (5)、19〜20 行が (6)。
+（注）読み: 31 条と 47 条は、取引業者が消費者と結ぶ供給の契約の条項が法定の責任（品質・目的適合・説明どおり・供給の権利ほか）を外す・限る限りで、その条項は消費者を拘束しないとする —— 条項全体を無効にせず「限りで（to the extent that）」効かない形で、T236（8.1 に「法の許す限り」）の語と噛み合う。(3) は義務の発生を妨げることも外すことに入れる。33 条は、デジタル・コンテンツの章を、対価を払う供給と、対価を払う物・サービスと併せた無償の供給で、かつ対価を払わなければ一般に手に入らないものに限る（(2)(b)）—— 誰でも無償で取れる Work の献呈そのものには及ばない読み（有利）。逆側: 事業者が Work を有償の製品に組み込んで出し、その組み込んだ形が対価なしには手に入らない所（5.4(c) の場面）では 47 条（物なら 31 条）が及び、8.1 の否認はその限りで消費者を拘束しない。46 条（装置やほかのデジタル・コンテンツへの損害）は取っていない。
+（注）取得時刻は 2026-12-06 10:46:53〜10:48:31 UTC の間（直前の commit の時刻と、直後の date -u の値・31 条と 47 条を先に、33 条を後に取った）。ヘッダの Retrieved はその幅の中の 1 点。
