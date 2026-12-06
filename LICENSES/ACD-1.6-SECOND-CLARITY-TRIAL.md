@@ -677,6 +677,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(a)**。理由: 末文の目的（献呈していない別の作品に放棄を広げない）を保ちつつ、Work に含まれる部分は Work として扱う —— 1.2 の Work（*every separable part of it*）と揃う。逆側: +11。
 
+**追加の反例・条文候補（AI 起草・2026-12-07・未合議）**: 旧版の一部が Work に含まれるとき、(a) の例外はその部分に関する人格権を旧版単独の改変にも広げる読みが残る。候補: *"The waiver, the consent, and the covenant in Section 2.5(c) extend to no other work of the Dedicator except in respect of acts or omissions concerning the part of that other work as contained in the Work."* 反例: 第2版の中の旧版表現の改変→対象、未献呈の第1版を別途入手して単独改変→対象外、第三者の人格権→2.5(c) の不行使約束と2.6の本人同意を区別。逆側: 旧版を抽出して別途改変した場面の境界は1.2の separable part と合わせて評価する。法が許さない人格権の放棄はなお無効となり得る。OSD 3 の改変自由の明確化。 語数・機械チェック未実行。
+
 **測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: 機械層の形 *"except as to any part of it that the Work contains"* +11 を推す —— ドシエの形 *"except as to that work as contained in the Work"* は小文字の *that work* で候補の欄が 1 つ増える。統合の下書き 6 もこの T に。
 
 （採否は各節とも待ち。議題 94。）
