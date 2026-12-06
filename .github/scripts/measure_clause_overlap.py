@@ -271,8 +271,19 @@ _PERMIT = re.compile(r"\b(?:is|are)(?: or (?:becomes?|will be|may become))? (?:p
 _AS_MAY = re.compile(r"\bas (?:an? |the )?\w+(?: \w+)? may\b", re.I)
 
 
+# 関係節の中の「is entitled」(「any claim … that the Dedicator is entitled to enforce」) は名詞句を限るだけで、何も許していない
+#   (2026-12-06・議題 94 の T232 (a′) の測りで、関係節を許可の声と数えた誤検出)。条件の節 (if the licensee is entitled) は数える
+_REL_PERMIT = re.compile(r"\b(?:that|which|whom)\s+(?:the |a |an |any |that |each )?[\w'’-]+\s+(?:is|are)"
+                         r"(?: or (?:becomes?|will be|may become))? (?:permitted|allowed|entitled|authori[sz]ed)\b", re.I)
+
+
 def permit_count(s: str) -> int:
-    """許可の声の数。比較の句 "as <名詞句> may …" を先に外してから数える。
+    """許可の声の数。比較の句 "as <名詞句> may …" と関係節の中の "is entitled" ほかを先に外してから数える。
+
+    >>> permit_count("any claim of a patent that the Dedicator is entitled to enforce")
+    0
+    >>> permit_count("a right which a licensee is permitted to use")
+    0
 
     >>> permit_count("exclusively licensed if the licensee is entitled to enforce it")
     1
@@ -281,7 +292,7 @@ def permit_count(s: str) -> int:
     >>> permit_count("in which they hold or may hold rights")
     0
     """
-    return len(_PERMIT.findall(_AS_MAY.sub(" ", s)))
+    return len(_PERMIT.findall(_REL_PERMIT.sub(" ", _AS_MAY.sub(" ", s))))
 
 
 def changed_sentences(cb: dict[str, str], ca: dict[str, str]) -> list[tuple[str, str]]:
