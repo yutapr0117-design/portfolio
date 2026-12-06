@@ -1,0 +1,18 @@
+Source: https://www.gesetze-im-internet.de/arbnerfg/__9.html
+Law: Gesetz über Arbeitnehmererfindungen (ArbnErfG), Deutschland
+Articles: § 9 (1 sections below; 2 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-06 15:18:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 0dcb22b2207c491e134527b3b9adf9df94502f0d03fd12224401a3a53c3f89a7 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.7, 2.3, 2.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== ArbnErfG § 9 (Vergütung bei Inanspruchnahme) =====
+"Der Arbeitnehmer hat gegen den Arbeitgeber einen Anspruch auf angemessene Vergütung, sobald der Arbeitgeber die Diensterfindung in Anspruch genommen hat."
+"Für die Bemessung der Vergütung sind insbesondere die wirtschaftliche Verwertbarkeit der Diensterfindung, die Aufgaben und die Stellung des Arbeitnehmers im Betrieb sowie der Anteil des Betriebes an dem Zustandekommen der Diensterfindung maßgebend."
+（注）URL: https://www.gesetze-im-internet.de/arbnerfg/__9.html（HTTP 200）。1 行目が 1 項、2 行目が 2 項。取得したエージェントは 1 片 125 字以内の連続した逐語の片で返し、項ごとに結んだ。頁の法の名の「ü」は取得の段階で化けたが、条の本文は化けていないと報告された。
+（注）読み（台帳 LH-67 (c)・CHANGES の 1.6-20 の E91 の段）: 報酬の請求権は、使用者が職務発明を請求した時（in Anspruch genommen）に生じる —— 使用者の許諾の行為に結ばれていない。日本の特許法 35 条 4 項（rounds/2026-12-06-jp-tokkyoho-35-shokumu-hatsumei-e-gov-api-v2-snapshot.txt）と同じ型で、無償の献呈そのものは法の上で新しい支払いを生まない。額は「経済的な利用可能性」ほかで量る（2 項）—— 実際の収入でなく可能性で量るので、無償の献呈が額を下げるとは言い切れない（逆側）。報酬の指針（Vergütungsrichtlinien）と判例の写しは無い。
+（注）取得時刻は 2026-12-06 15:16:36〜15:18:40 UTC の間（前後の date -u の値）。ヘッダの Retrieved はその幅の中の 1 点。
