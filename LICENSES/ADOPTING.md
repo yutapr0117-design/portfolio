@@ -186,9 +186,11 @@ writing that identifies the Work can help where the law asks for one signature:
   route can concern a transfer already executed when the licence was taken. (The wording is in
   `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt`, from the Copyright Office's text of Title 17; it
   confirms the words of the statute, not ACD's effect.) The licence itself need not be recorded, and dating a public notice does not, by
-  itself, establish when a particular recipient obtained the licence. A signed application is
-  therefore the route by which the §4.1 licence can prevail over a later transferee under that
-  statute. On the history Muse reports (we have not read the sources), the signed-writing requirement
+  itself, establish when a particular recipient obtained the licence. A qualifying signed instrument is necessary to invoke this particular priority rule, but is
+  not sufficient without one of its two timing and notice routes. Section 205(e) does not itself
+  determine whether an unsigned non-exclusive licence was validly granted or whether an effective
+  surrender left any copyright to transfer. Keep the grant, the recipient's acquisition evidence,
+  and the competing transfer distinct; do not treat a signature as a guarantee of priority. On the history Muse reports (we have not read the sources), the signed-writing requirement
   was not in the 1965 bill: in 1967 the House committee, while recognising that transferees have
   practical problems with outstanding non-exclusive licences, concluded that the burdens of any
   requirement to record them would outweigh the limited advantages, and accepted a proposal of
