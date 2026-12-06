@@ -146,4 +146,60 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       and leaving in place a notice that came with material received is, by
       itself, passing that notice on (trial T221). (+36 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 4071 words, 53 clauses.
+    * Section 8.1: it does not limit Section 5.3 or the reliance that Section
+      7.1 invites, and neither of those Sections warrants that any Section is
+      effective (trial T206). (+25 words.)
+
+    * Section 8.2(c): liability is not limited for authorising or assisting
+      another person, other than as the law requires, to assert a claim or
+      exercise a right in breach of Section 2.5, 5.1, 5.2, or 5.3, for imposing
+      a term in breach of Section 5.1, or for making a Reservation in breach of
+      Section 3.1 (trials T207 and T209). (+33 words.)
+
+    * Section 7.4: the beneficiaries are named without the word You and may rely
+      on the covenant in Section 3.1 and the undertaking in Section 10.4 (trials
+      T208, T209, and T212). (+5 words.)
+
+    * Section 3.1: the Dedicator will make no Reservation that identifies the
+      Work (trial T209). (+8 words.)
+
+    * Section 8.2(a): liability for fraud, wilful misconduct, or gross
+      negligence, or for death or personal injury resulting from negligence, is
+      not limited, whether or not the law permits it to be excluded (trial
+      T210). (0 words.)
+
+    * Section 9.2: a provision is reformed only where the law permits (trial
+      T211). (+4 words.)
+
+    * Sections 1.4 and 10.4: You is every person or automated system, whether or
+      not exercising a permission, and the undertaking in Section 10.4 imposes
+      nothing upon anyone else (trial T212). (+4 words.)
+
+    * Section 9.1: it does not apply to Section 8, or operate in favour of a
+      person in that person's capacity as a Dedicator or as a person Section 7.2
+      binds (trials T212 and T226). (+29 words.)
+
+    * Section 10.2: a narrower notice puts material under other terms only if
+      placed no later than the time Section 10.2 states, or, for a Contribution,
+      its submission (trial T213). (+14 words.)
+
+    * Section 5.2: the Dedicator also authorises the removal or alteration of
+      information that identifies the Work, its author, a holder of a right in
+      it, or terms of its use, attached by or on behalf of the Dedicator, other
+      than an alteration that makes a false representation that Section 6.3
+      describes, and waives any power under a law concerning such information to
+      forbid it (trial T223). (+51 words.)
+
+    * Section 10.4: a Contribution submitted under an obligation of confidence
+      is submitted, for Section 10.2, when the material it was submitted for
+      inclusion in is first made available with it included (trial T224). (+33
+      words.)
+
+    * Section 2.4: none of the licences lapses because it is not exercised
+      (trial T225). (+10 words.)
+
+    * Sections 4.1 and 10.1: Section 4.1 names Section 8 among what it does not
+      exclude, and the example notice says that each Dedicator's liability is
+      excluded or limited (trial T226). (+12 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 4299 words, 53 clauses.
