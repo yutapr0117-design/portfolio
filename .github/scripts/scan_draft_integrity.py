@@ -94,6 +94,42 @@ BORROW = re.compile(r"\b(?:as|what|that|which|whom|anyone|the persons?)\s+(?:Sec
 OBLIGE = re.compile(r"\b(?:You|Your|anyone|any person|a recipient|the recipient)\b[^.]{0,60}\b(?:must|shall|will|agrees?|undertakes?|"
                     r"is required|are required|is obliged|needs? to|has to|have to|is responsible)\b")
 OBLIGE_NOT = re.compile(r"\b(?:need not|is not required|are not required|no obligation|nothing)\b")
+# (M) 献呈者の資格の限りの無い You の文 (2026-12-06・議題 90 の G の測りで見つけた 10.4 の型): 献呈者も You に入る (1.4 の You は
+#   許しを使う者・G の後は全員) ので、(M1) 同じ条が献呈者を縛りつつ「You に何も課さない」と言う文、(M2) 「You に最も少なく課す・You に
+#   多く与える読み」の解釈の規則は、4.1 の *other than in Your capacity as a Dedicator* の限りが無いと、献呈者が自分の約束を狭く読めと言える
+#   足場になる。限り (capacity as a / that Dedicator・anyone else・その条を名指して献呈者に効かせない文) があれば数えない
+_BINDS_DED = re.compile(r"\bbinds? (?:only )?(?:that|the|each|a) Dedicator\b|\bDedicator(?:'s)?(?: also| further)? (?:covenants?|undertakes?|agrees? to)\b")
+_NOTHING_YOU = re.compile(r"\b(?:imposes?|places?) (?:nothing|no (?:condition|obligation|restriction)[^.]{0,40}?) upon You\b")
+_FAVOUR_YOU = re.compile(r"\bleast obligation upon You\b|\bgives You more\b")
+_CAPACITY = re.compile(r"capacity as (?:a|that) Dedicator|\bupon anyone else\b")
+
+
+def capacity_gaps(cl: dict[str, str]) -> list[tuple[str, str, str]]:
+    """(条, M1|M2, 文)。
+
+    >>> capacity_gaps({"10.4": "That undertaking binds that Dedicator and imposes nothing upon You."})[0][:2]
+    ('10.4', 'M1')
+    >>> capacity_gaps({"10.4": "That undertaking binds that Dedicator and imposes nothing upon anyone else."})
+    []
+    >>> capacity_gaps({"4.1": "This imposes no condition upon You, other than in Your capacity as a Dedicator. The Dedicator covenants."})
+    []
+    >>> capacity_gaps({"9.1": "It imposes the least obligation upon You. The reading that gives You more prevails."})[0][:2]
+    ('9.1', 'M2')
+    >>> capacity_gaps({"9.1": "The reading that gives You more prevails. It does not operate in favour of a person in that person's capacity as a Dedicator."})
+    []
+    """
+    out = []
+    for k, v in cl.items():
+        flat = " ".join(v.split())
+        if _CAPACITY.search(flat):
+            continue
+        sents = re.findall(r"(?:[^.]|\.(?=\S))+\.(?=\s|$)", flat)
+        if _BINDS_DED.search(flat):
+            out += [(k, "M1", s.strip()[:170]) for s in sents if _NOTHING_YOU.search(s)]
+        out += [(k, "M2", s.strip()[:170]) for s in sents if _FAVOUR_YOU.search(s)][:1]
+    return out
+
+
 # 定義した 1 語の語を、小文字で普通の意味に使う所 (定義の語か普通の語か読みが割れる候補・(G))
 LOWER_OK = {"you", "dedication"}  # you は定義語の小文字形が文中に出ない (文頭以外の you は無い前提で数えない)・dedication は名の一部
 
@@ -141,7 +177,7 @@ def _forms(term: str) -> list[str]:
 def scan(text: str) -> dict[str, list]:
     cl = clauses(text)
     terms = defined_terms(cl)
-    out: dict[str, list] = {k: [] for k in "ABCDEFGHIJKL"}
+    out: dict[str, list] = {k: [] for k in "ABCDEFGHIJKLM"}
     for term, home in sorted(terms.items(), key=lambda kv: [int(x) for x in kv[1].split(".")]):
         pat = re.compile(r"\b(?:" + "|".join(re.escape(f) for f in _forms(term)) + r")\b")
         users = [k for k, t in cl.items() if k != home and pat.search(t)]
@@ -220,6 +256,7 @@ def scan(text: str) -> dict[str, list]:
                 out["I"].append((key, m.group(3), " ".join(m.group(0).split())[-140:]))
     out["L"] = [(key, " ".join(s.split())[:170]) for key, t in cl.items()
                 for s in re.findall(r"(?:[^.]|\.(?=\S))+\.(?=\s|$)", t) if OBLIGE.search(s) and not OBLIGE_NOT.search(s)]
+    out["M"] = capacity_gaps(cl)
     out["K"] = []
     for key, t in cl.items():
         for m in BORROW.finditer(t):
@@ -290,6 +327,8 @@ def render(path: Path, res: dict[str, list]) -> str:
     lines += [f"- §{k}（{w}）: …{s}" for k, w, s in amb]
     lines.append(f"\n## (L) 受け手に義務を課す形の文 {len(res['L'])}（4.1 の「条件・義務・制限を課さない」と同じ本文で当てられない候補）")
     lines += [f"- §{k}: {s}" for k, s in res["L"]]
+    lines.append(f"\n## (M) 献呈者の資格の限りの無い You の文 {len(res['M'])}（M1: 献呈者を縛る条の「You に何も課さない」・M2: You に有利に読む規則 —— 献呈者も You に入る）")
+    lines += [f"- §{k}（{kind}）: {s}" for k, kind, s in res["M"]]
     lines.append(f"\n## (K) 中身を借りる参照 {len(res['K'])}（名指した条が名指した文の前提どおりのことを言っているか —— 台帳 L3 の材料）")
     lines += [f"- §{k} 「…{s}」 → §{tg}（{verb}）: {head}…" for k, s, tg, verb, head in res["K"]]
     lines.append(f"\n## (J) 並びの包含 {len(res['J'])}（ある条の並びが別の条の並びの真部分集合 —— 1 項が落ちた候補）")
@@ -311,13 +350,13 @@ def summary(res: dict[str, list]) -> str:
     return (f"定義語 {len(res['A'])}（使われない {unused}）/ 未定義の大文字の語 {len({w for _k, w in res['B']})} / 参照の宙づり {len(res['C'])} / "
             f"名指した条に名詞が無い {len(res['D'])} / 優先の文 {len(res['E'])}（全体に掛かる {glob}）/ 事柄の束 {len(res['F'])} / "
             f"定義語の小文字の用法 {len(res['G'])} / 保全の範囲の中の制限の文 {len(res['H'])} / "
-            f"並びの後ろの修飾 {sum(1 for x in res['I'] if x[1] != 'in each case')} / 並びの包含 {len(res['J'])} / 中身を借りる参照 {len(res['K'])} / 受け手に義務を課す形 {len(res['L'])}")
+            f"並びの後ろの修飾 {sum(1 for x in res['I'] if x[1] != 'in each case')} / 並びの包含 {len(res['J'])} / 中身を借りる参照 {len(res['K'])} / 受け手に義務を課す形 {len(res['L'])} / 献呈者の資格の限りの無い You {len(res['M'])}")
 
 
 # 欄の 2 つの種類 (2026-12-05): 合議の条件「採用の前後で欄が増えない」は、欠陥の候補の欄にだけ掛かる。一覧の欄 (優先の文・事柄の束・
 #   中身を借りる参照・定義語の数) は条を足せば正しく増える —— 議題 86・87・88 の測りで、一覧の増えを欠陥と読み違えかけた
 DEFECT_FIELDS = ("使われない定義", "未定義の大文字の語", "参照の宙づり", "名指した条に名詞が無い", "定義語の小文字の用法",
-                 "保全の範囲の中の制限の文", "並びの後ろの修飾", "並びの包含", "受け手に義務を課す形")
+                 "保全の範囲の中の制限の文", "並びの後ろの修飾", "並びの包含", "受け手に義務を課す形", "献呈者の資格の限りの無い You")
 INVENTORY_FIELDS = ("定義語", "優先の文", "事柄の束", "中身を借りる参照")
 
 
@@ -326,7 +365,7 @@ def counts(res: dict[str, list]) -> dict[str, int]:
             "未定義の大文字の語": len({w for _k, w in res["B"]}), "参照の宙づり": len(res["C"]), "名指した条に名詞が無い": len(res["D"]),
             "優先の文": len(res["E"]), "事柄の束": len(res["F"]), "定義語の小文字の用法": len(res["G"]), "保全の範囲の中の制限の文": len(res["H"]),
             "並びの後ろの修飾": sum(1 for x in res["I"] if x[1] != "in each case"), "並びの包含": len(res["J"]),
-            "中身を借りる参照": len(res["K"]), "受け手に義務を課す形": len(res["L"])}
+            "中身を借りる参照": len(res["K"]), "受け手に義務を課す形": len(res["L"]), "献呈者の資格の限りの無い You": len(res["M"])}
 
 
 def compare(before: str, after: str) -> tuple[bool, str]:
@@ -417,6 +456,10 @@ def selftest_errors() -> list[str]:
     ok_i, _m = compare(text, text.replace("may speak, except as Section 2.1 states.", "may speak, except as Section 2.1 states. Nothing here prevails."))
     if not ok_i:
         errs.append("--compare が一覧の欄の増えを欠陥と数えた")
+    if [x[:2] for x in capacity_gaps({"10.4": "That undertaking binds that Dedicator and imposes nothing upon You.",
+                                      "9.1": "It imposes the least obligation upon You.",
+                                      "4.1": "No condition upon You, other than in Your capacity as a Dedicator."})] != [("10.4", "M1"), ("9.1", "M2")]:
+        errs.append("(M) 献呈者の資格の限りの無い You の文")
     names = {n for n, _h, _f in res["F"]}
     if not {"撤回不能", "法の許す限り"} <= names:
         errs.append(f"(F) 事柄の束: {names}")
@@ -439,7 +482,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {20 - len(errs)} passed / 20")
+        print(f"draft integrity self-test: {21 - len(errs)} passed / 21")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
