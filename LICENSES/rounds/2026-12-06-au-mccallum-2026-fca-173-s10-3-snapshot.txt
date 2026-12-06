@@ -3,7 +3,7 @@ Law: McCallum v Projector Films Pty Ltd (Liability Hearing) [2026] FCA 173 (Fede
 Articles: paragraphs [637], [648], [689], [690], [692], [693] (8 passages below)
 Retrieved: 2026-12-06 by Muse, with the browser, reading the page text.
 Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
-Body-SHA256: 8ddf45c87d2f33fda0c01b2c20da117b8f6d72406171429b1701931a7449f6ae (of this file's text below the rule, not of the official source)
+Body-SHA256: 10f18d0aee3a43f0f701645a4ee27cb035fb48c9591d9187aa7d2dda38792497 (of this file's text below the rule, not of the official source)
 Applied to: ACD-1.5 draft Sections 2.5, 2.6; ACD-1.4 Sections 12.1, 12.2
 
 WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
