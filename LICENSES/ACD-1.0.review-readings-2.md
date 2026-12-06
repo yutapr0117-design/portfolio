@@ -604,7 +604,7 @@ census の候補の外の未読の会話の 1 本（"License-review Digest, Vol 
 
 **読み。** 切った抜き出しで「論点なし」とした会話にも、ACD に当たる文が残っていた。撤回について、Cowan 氏は 2003 年には本文の一文の効力を疑い、2004 年には共同体の期待と依拠を歯止めとした。ACD の §2.2 と §2.5 の重ね方は、この両方に答える形である。
 
-**逆側。** Cowan 氏も Berkus 氏も、文を書いた時点で決める側の役にあったかは、この節では確かめていない（Berkus 氏は "the burden is on you to prove to a majority of the OSI board" と、提出者が説得すべき相手を理事会とした）。Linksvayer 氏の文は CC の側の報告で、FSF がその後に CC0 の特許の除外をどう扱ったか（2022 年の Fedora の変更など）は別の問いである。FSF の現在の見解は、FSF の一次資料に当てるまで読みに使わない。
+**逆側。** Cowan 氏も Berkus 氏も、文を書いた時点で決める側の役にあったかは、この節では確かめていない（Berkus 氏は "the burden is on you to prove to a majority of the OSI board" と、提出者が説得すべき相手を理事会とした）。Linksvayer 氏の文は CC の側の報告で、2022 年の Fedora の変更は別組織の判断である。FSF 自身がその後 CC0 の特許の除外をどう評価したかを確認するには、FSF の日付付きの資料が要る。FSF の現在の見解は、FSF の一次資料に当てるまで読みに使わない。
 
 **この節が establish しないこと。** 当て直しは語で当てたもので、語に当たらない読み落としは残りうる（測り方の限界）。
 
