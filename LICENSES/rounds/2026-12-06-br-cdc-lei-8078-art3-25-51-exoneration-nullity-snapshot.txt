@@ -1,0 +1,28 @@
+Source: https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm
+Law: Lei 8.078 de 1990, Código de Defesa do Consumidor (Brasil)
+Articles: Art. 3, Art. 25, Art. 51 (3 sections below; 5 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-06 10:59:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. The page reached the fetch tool with encoding damage
+        (the ordinal sign and accented letters arrived as U+FFFD), and the fetching agent restored the standard
+        characters: the accents in the passages are its restoration, not checked against the bytes. Re-fetch and
+        compare before relying on the exact wording.
+Body-SHA256: 22c041244377df33bacb24080d8ee501cebd09863d63c1f649f878fdea8cce65 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 8.1, 8.2, 9.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Lei 8.078 Art. 3 (fornecedor e serviço) =====
+"Fornecedor é toda pessoa física ou jurídica, pública ou privada, nacional ou estrangeira, bem como os entes despersonalizados, que desenvolvem atividade de produção, montagem, criação, construção, transformação, importação, exportação, distribuição ou comercialização de produtos ou prestação de serviços."
+"Serviço é qualquer atividade fornecida no mercado de consumo, mediante remuneração, inclusive as de natureza bancária, financeira, de crédito e securitária, salvo as decorrentes das relações de caráter trabalhista."
+（注）1 行目が 3 条の柱書、2 行目が 3 条 § 2º。取得したエージェントは連続した逐語の片（1 片 125 字以内）で返し、片の継ぎ目の空白で結んだ。
+===== Lei 8.078 Art. 25 (cláusula de exoneração) =====
+"É vedada a estipulação contratual de cláusula que impossibilite, exonere ou atenue a obrigação de indenizar prevista nesta e nas seções anteriores."
+===== Lei 8.078 Art. 51 (cláusulas nulas, inciso I) =====
+"São nulas de pleno direito, entre outras, as cláusulas contratuais relativas ao fornecimento de produtos e serviços que:"
+"impossibilitem, exonerem ou atenuem a responsabilidade do fornecedor por vícios de qualquer natureza dos produtos e serviços ou impliquem renúncia ou disposição de direitos. Nas relações de consumo entre o fornecedor e o consumidor pessoa jurídica, a indenização poderá ser limitada, em situações justificáveis;"
+（注）1 行目が 51 条の柱書、2 行目が 51 条 I（号の記号 "I - " は片の外）。取り消し線の旧い語は頁に無いと報告された。
+（注）URL: https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm（HTTP 200・text/html・93,018 字の頁のうち最初の 39,930 字を逐語で読んだ範囲に 4 つの条が在る）。**字の注意**: 取得の段階で º とアクセントの付いた字が "�" に化けて返り、取得したエージェントがそれを標準の字（º・ç・ã・é ほか）へ戻したと報告した。語と語順は変えていないと報告されたが、bytes で照らしていない —— 字の綴り（アクセント）は取得したエージェントの復元で、逐語の照合の前に取り直して確かめる。
+（注）読み（LH-76 の伯の側）: 51 条 I は、供給（fornecimento）に関する契約の条項のうち、供給者の瑕疵の責任を外す・弱めるものを当然に無効とし、25 条は賠償の義務を外す条項の約定を禁じる。3 条 § 2º はサービスを「報酬と引き換えに（mediante remuneração）」消費の市場で提供される活動とする —— 対価の無い献呈そのものは消費の関係の外に置かれる読み（有利・英 CRA 33 条 (2)(b) と同じ向き）。逆側: 事業者が Work を組み込んだ製品を消費者に供給する所（5.4(c) の場面）では、その製品の瑕疵について 8.1・8.2 は当然に無効と読まれうる。「当然に無効（nulas de pleno direito）」は条項の全体に及ぶ語で、英 CRA の「限りで」とは形が違う —— 9.2 の切り離しが受けるかは写しが答えない。法人の消費者には正当な場合に限って賠償の制限を許す。
+（注）取得時刻は 2026-12-06 10:58:01〜11:00:13 UTC の間（直前の commit の時刻と、直後の date -u の値）。ヘッダの Retrieved はその幅の中の 1 点。
