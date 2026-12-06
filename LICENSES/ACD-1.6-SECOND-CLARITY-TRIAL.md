@@ -40,7 +40,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: +25・候補の欄は増えない。
 **前例と法源（採掘・2026-12-04）**: 法源は既存の写し —— 米 Restatement (Second) of Contracts 90 条（`rounds/2026-11-16-us-restatement-90-promissory-estoppel-snapshot.txt`・合理的に予見される信頼）、英 Harvey v Dunbar [2017] EWCA Civ 60（`rounds/2026-11-17-harvey-v-dunbar-2017-ewca-civ-60-promissory-estoppel-snapshot.txt`）。決める側の前例の候補は Piana 氏 2012-03（MXM・CC0・estoppel・`rounds/2012-03-license-review-mxm-cc0-piana-agnostic-estoppel-observed.txt`）—— まだ写しで当てていない。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +8。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(a′) を採った**（+25）。
 
 ## 30. T207 —— 8.2(c) が「主張・行使」の違反だけを責任の制限の外に置き、授権・助力と利用規約の違反は制限の内に置く（席 1 M4・T195 と同じ条・2026-12-04・本文 28）
 
@@ -60,7 +60,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: +24（36 → 60）・候補の欄は増えない。採る PR で台帳 LH-37 の閉じた根拠の引用を新しい語に（*or exercising a right in* が外れる）。mutation の anchor 1 件（468ab の 8.2 の列）は機械層が切り直す。
 **前例と法源（採掘・2026-12-04）**: 本文の中の関係の問いで、前例の型は readings-8 の「内部の矛盾」（PR 7557）—— Berkus 氏 2020-03-27 *"clauses (3) and (4) directly contradict each other, something that any drafting expert would have pointed out."*（写しは PR 7557 で置く）。個別の前例は 0。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a′) +15。8.2(c) に T195（7.2）・T209（3.1）を組むと、末が *or for a breach of Section 3.1, 5.3, or 7.2* になり、3.1 と 7.2 は「主張」でなく違反の全部が制限の外 —— 合議で形を決める点。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(a″) を採った** —— D（T209）の *for making a Reservation in breach of Section 3.1* の肢と同じ 8.2(c) に（計 +33）。採る PR で台帳 LH-37 の閉じた根拠の引用を新しい語に（ドシエ）、mutation の anchor（機械層）。
 
 ## 31. T208 —— 10.4 の名指しの約束が「8.2 に服する」ので、除いた素材の作者に訴えられた受け手は献呈者に何も求められない（席 3 M4・2026-12-04・本文 28）
 
@@ -77,7 +77,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **反例を受けた本文の見直し（2026-12-05）**: 推しは **(c)** のまま。逆側に議題 88 の B の広がりを書き、逐条に特定の履行の道を 1 行。
 **前例と法源（採掘・2026-12-04）**: 本文の中の関係の問いで、前例の型は readings-8 の「内部の矛盾」（PR 7557）—— Berkus 氏 2020-03-27 *"clauses (3) and (4) directly contradict each other, something that any drafting expert would have pointed out."*（写しは PR 7557 で置く）。個別の前例は 0。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: 推しが変えないので 0。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(c′) を採った** —— 8.2 の制限は変えず、7.4 の列に *"the undertaking in Section 10.4"*（2 回目の読みの席 3 L12・内部 M7 —— 受け手が特定の履行を求められないなら (c) の理由が空、のドシエの訂正）。
 
 ## 32. T209 —— 3.1 は留保を「していない」と言い過去の留保を撤回するが、将来の留保をしない約束が無い（席 3 M7・2026-12-04・本文 28）
 
@@ -95,7 +95,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: +22・候補の欄は増えない。採る PR で冒頭の一覧（FROM-1.5 の箇条）に §3.1 を名指す（468n）。逆側（機械層）: 468ab の約束の検出は *covenants / will not / undertakes / agrees not* の形だけを拾い、3.1 の *will make none* を約束と見ない —— 8.2(c) から 3.1 を落としても黙る（採用の後に機械層が塞ぐ）。
 **前例と法源（採掘・2026-12-04）**: 法源は既存の写し `rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt` の DSM 指令 4 条 3 項 *"The exception or limitation provided for in paragraph 1 shall apply on condition that the use of works"* … *"has not been expressly reserved by their rightholders"* … *"in an appropriate manner, such as machine-readable means in the case of content made publicly available online."*。AI Act 53 条 1 項 (c) の写しは無い。決める側の前例は 0。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +6（3.1・7.4・8.2(c)）。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **短い形を採った** —— *"…, and will make none that identifies the Work."*（限りは約束の側だけ —— 3.1 の第 3 文の撤回・信頼の否認には掛からない・ドシエの反例 1）、8.2(c) へは列でなく *for making a Reservation in breach of Section 3.1* の肢（ドシエの反例 2）、7.4 の列に 3.1。
 
 ## 33. T210 —— 8.2 の免責の例外が「法が許さない所」の救済の句に頼る —— 独の透明性・日の消費者契約法で条ごと落ちうる（席 2 M3・席 3 M2・席 1 M8・束 4・T189 と同じ条・2026-12-04・本文 28）
 
@@ -113,7 +113,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: ±0（*resulting from negligence* だけの形は −3 で候補の欄が 1 つ増えた —— *in either case* で増えない）。
 **前例と法源（採掘・2026-12-04）**: 法源: BGB 307 条・309 条（既存の写し `rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt`）、消費者契約法 8 条 3 項 *「当該条項において事業者、その代表者又はその使用する者の重大な過失を除く過失による行為にのみ適用されることを明らかにしていないものは、無効とする。」*（PR 7538）—— **3 項は、一部免除の条項が「重過失を除く過失にのみ適用」と明らかにしないと無効と言うので、(a) だけでは事業者の献呈者が消費者に向く場面で 3 項を満たさず、満たすのは (b)**。決める側: Chestek 氏 2023-02-18（readings-2 §1.258）と、2025-10-06 の「法の許す限りの句は冗長」（写しは PR 7557 で置く）。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +7。guard の 8.2 の目印（*TO THE FULLEST EXTENT THE LAW PERMITS* と (b) の *that the law does not permit to be limited*）は両方残る。消える *where the law does not permit it to be excluded* は目印でない —— 意図した消しで、法の救済の句は (b) が保つ。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(a‴) を採った**（*in either case*・±0）—— (a″) はドシエが取り下げた（gross negligence を残す理由を受けて）。
 
 ## 34. T211 —— 9.2 の「最小限に改訂する」は、改訂を禁じる法（独 BGB 306 条 2 項・指令 93/13）で使えない（席 2 M4・席 3 M2・2026-12-04・本文 28）
 
@@ -131,7 +131,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: +4・候補の欄は増えない。
 **前例と法源（採掘・2026-12-04）**: 法源: BGB 306 条 2 項（既存の写し）。指令 93/13 の 6 条と CJEU C-618/10 の写しは無い。決める側: Piana 氏 2012-03-06（CC0 の審査）*"This is NOT a clause that resolves contradictions. This is standard language in any agreement I know, and it is called \"severability clause\""* —— 写しはまだ確かめていない。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +5。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(a) を採った**（+4）。
 
 ## 35. T212 —— 「You」が「許しを行使する者」なので、許しが効かない所で受け皿の約束の相手から外れる（席 2 M5・2026-12-04・本文 28）
 
@@ -149,7 +149,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: +11・重複 +2（*this Dedication permits or purports to permit* の族に 1.4 が入る —— 2.5・5.2 と同じ語・同じ対象のそろえ）・候補の欄は増えない。
 **前例と法源（採掘・2026-12-04）**: 本文の中の関係の問いで、前例の型は readings-8 の「内部の矛盾」（PR 7557）—— Berkus 氏 2020-03-27 *"clauses (3) and (4) directly contradict each other, something that any drafting expert would have pointed out."*（写しは PR 7557 で置く）。個別の前例は 0。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +11・重複 +2。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **機械層の組を採った** —— 1.4 を席 2 の *"every person or automated system, whether or not exercising a permission given here"*、9.1 に内部 H3 の文（N の「9.1 は 8 に当てない」と 1 つの文に畳んだ —— *"Section 9.1 does not apply to Section 8, or operate in favour of a person in that person's capacity as a Dedicator or as a person Section 7.2 binds."*）、10.4 の *"imposes nothing upon anyone else"*。G に伴い 7.4 から *You,* を外した —— You が全員になると、7.4 の先頭の You が受益者を全世界に広げ、議題 87（T195）の「新しい 2.4 の Everyone へ広がるのを切る」限りが黙って崩れるため（統合が決定の趣旨の内と読んだ）。
 
 ## 36. T213 —— 10.2 の narrower notice に時の限りが無い —— 後で付けた狭い通知が、既に献呈した素材を外すと読める（席 1 M2・T190 と同じ束・2026-12-04・本文 28）
 
@@ -167,7 +167,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **測定（機械層・2026-12-05・measure_trial・議題 89 の採用の後の草案 PR 7912 の head に当てた）**: +8（*that time* の形は +5 —— 明示の形は +3 重い）・候補の欄は増えない。道具の限界: 先行詞の検査は *that/those/such ＋ Section* だけを見るので、*that time* の形の「増えない」は安全の証拠ではない。採る PR で台帳 LH-34 の閉じた根拠の引用を新しい語に。
 **前例と法源（採掘・2026-12-04）**: 本文の中の関係の問いで、前例の型は readings-8 の「内部の矛盾」（PR 7557）—— Berkus 氏 2020-03-27 *"clauses (3) and (4) directly contradict each other, something that any drafting expert would have pointed out."*（写しは PR 7557 で置く）。個別の前例は 0。 同じ事柄を別々の場所が扱う型（Fontana 氏 2014-04-13）にも当たる。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) +6。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(a′) を採った** —— 明示の時の句と、寄与は *"or, for a Contribution, its submission"*（ドシエの反例 4・L と組む）。採る PR で台帳 LH-34 の閉じた根拠の引用を新しい語に（ドシエ）。
 
 ## 37. T214 —— 2.3(a) の組み合わせの語が寄与にだけ在り、Work と装置のシステムの請求項が外れると読める（席 1 M6・2026-12-04・本文 28）
 
@@ -184,7 +184,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **反例を受けた本文の見直し（2026-12-05）**: 推しは **(b)** のまま。採るなら逐条に「原因の一部であれば足りる」を 1 行（条件）。
 **前例と法源（採掘・2026-12-04）**: **承認済みの前例が在る（有利・(a) の側）** —— UPL（2015 承認）の許諾は *"(b) any piece of software and/or hardware listed in the"* LARGER_WORKS の file に挙げたものに及ぶ（`rounds/2014-04-to-2015-02-license-review-upl-cited-observed-1of3.txt`）。ソフトウェアとハードウェアの組み合わせへ許諾を広げる形が承認済みに在る。ただし UPL は挙げた物に限り、(a) の *in combination with other material* は限らない —— 推しの (b) の理由 (1)（任意の素材との組み合わせは献呈者に重い）は残り、(a) を採るなら「挙げた物」の型に寄せる形が中間の案になる。
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: 推しが変えないので 0。
-**採否（合議）**: —（待ち）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(b) 変えない** —— 逐条に「原因の一部であれば足りる」を 1 行（条件）。台帳 LH-44 は「残る（政策で残す）」。
 
 ## 38. T176 —— 6.1 第 1 文の黙示の排除が、法が権利に置く限り（消尽など）まで外すと読める（束 2・門の差 G3・errata E101・法の隙の読み 1 回目 席 1 H2・2026-12-04・本文 28）
 
@@ -437,7 +437,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **前例（採掘）**: OSL-3.0 §7（承認済み・provenance の表明）/ MIT・Apache-2.0・CC0・BSD+Patent（表明しない）—— 決める側が provenance の表明の有無を論じた文は採掘に頼む。
 **反例（ドシエ）**: —（待ち）
 **測定（機械層）**: —（待ち。(a) の語数と 8.1・8.2 との関係の割れ）
-**採否（合議）**: —（待ち。議題 90）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(b) 変えない** —— 台帳 LH-16 は「残る（政策で残す）」。逆側: 受け手は先の排他的な処分を確かめられない・OSL-3.0 §7 の型は承認済みに在る。
 
 ## 48. T223 —— 権利管理情報（RMI）の除去・改変を、1.6 は名指して許していない —— 約束（不行使）は「権限」ではない（台帳 LH-65・束 L 第 2 部・2026-12-05・本文 28）
 
@@ -459,7 +459,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **測定（機械層・2026-12-05）**: (a) +48・重複 0・候補の欄は増えない。読みの割れ: 第 3 文の *likewise* が第 2 文の限り（献呈者がかけた手段・許された用途のため）を引き継ぐかで割れる。第 2 文は献呈者がかけた手段に限るのに第 3 文は誰が付けた情報かを限らない。*other than to make it false* の掛かり（一部の除去で残りが偽になる場面）。閉じる案: *for the same purpose* で明示・付けた人を第 2 文と揃える・*an alteration that does not make false*。
 
 **反例と測りを受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に: 5.2 の第 3 文 *"The Dedicator also authorises, for the same purpose, the removal or alteration of any information that was attached to a copy of the Work by or on behalf of the Dedicator and that identifies the Work, its author, a holder of a right in it, or terms of its use, other than an alteration that makes a false representation that Section 6.3 describes, and waives any power under a law concerning such information to forbid it."*（+76 語・split()）—— *for the same purpose*（第 2 文の許された用途）、*by or on behalf of the Dedicator*（第 2 文と同じ付けた人・ドシエの (2)）、境は 6.3 の語（ドシエの (1)）、除外は改変だけに掛かる形（機械層）。逐条に (3)（2.6 の同意がその情報の人格権の側に及ぶ）と (4)（刑事は waiver で止まらない）。逆側: +76 語は (a) より 28 語重い（B3 —— 束 4 の表に）。6.3 の型は偽の言明の全部より狭いので、6.3 の型に当たらない偽の改変（自分の名を著作者として書く）は語の上で許しの内に入る —— 1202 条 (a) の偽の CMI は別の要件（侵害を助ける意図）で、許しはそれを適法にしない（逐条に）。
-**採否（合議）**: —（待ち。議題 90）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **機械層の畳む形 (a″) を採った**（+51）—— 5.2 第 2 文に、手段と情報を *in each case applied or attached* で並べ、献呈者が付けた限りを両方に掛ける。前例の欄は「承認済みの 15 本に明文の許しは 0」（CC0-1.0 は承認済みでない —— 採掘の訂正）。
 
 ## 49. T224 —— 守秘の下の寄与: 10.2 の提出の肢に守秘の外しが無く、守秘で出した寄与が提出の時に全ての者へ献呈される（台帳 LH-9・束 L 第 2 部・ドシエ・統合・2026-12-05・本文 28）
 
@@ -481,7 +481,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **反例を受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に: *"…, or when it is submitted as a Contribution, as Section 10.4 states, other than under an obligation of confidence, in which case when the material it was submitted for inclusion in, with it included, is first made available as this Section states"*（語数は測りで）。寄与者は場の通知で同意しているので、場の持ち主の公開で時が来るのは同意の範囲。取り込まれなかった守秘の寄与は公開されないので献呈されない（T188 の却下された寄与と揃う）。逆側: 寄与者の手の外の行為で献呈の時が決まる —— 逐条に「守秘の下の寄与者は、場の持ち主の公開の時に献呈者になる」と 1 行。10.2 の頭の文がさらに長くなる（B3）—— 1 文に詰めず、10.4 の側に時の文を置く形（*"A Contribution submitted under an obligation of confidence is submitted, for Section 10.2, when the material it was submitted for inclusion in is first made available with it included."*）も測る。
 **測定（機械層）**: —（待ち。(a) の語数と、*in which case* の掛かり）
-**採否（合議）**: —（待ち。議題 90）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(a′) を 10.4 の側の形で採った**（+33）。
 
 ## 50. T225 —— 2.4 は「まだ行為していなくても持つ」と言うが、「行使しないことで失効しない」とは言わない —— インド著作権法 19 条 4 項（30A 条で許諾に準用）の「別段の定め」の席が空く（採掘の PR 7917・束 L 第 2 部・議題 92 の (i)・2026-12-05・本文 28）
 
@@ -502,7 +502,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **反例を受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に: 2.4 第 1 文の後に別の文 *"None of these licences lapses because it is not exercised."*（+10・split() で数えた値）—— ドシエの *None of them* の *them* を *these licences* と名指し（2.4 第 2 文の *these licences* と同じ語）、行使の主体も問わない。
 **測定（機械層）**: —（待ち。(a) の +10 と *them* の先行詞 —— 2.4 第 1 文の *the licences*）
-**採否（合議）**: —（待ち。議題 90）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(a′) を採った**（+10）。
 
 ## 51. T226 —— 8 の免責・責任の制限が、4.1 の「受け手に何の制限も課さない」と 9.1 の「受け手に多く与える読みが勝つ」に食い違う（法域の読み 2 回目 席 2 H3・席 4 H5 が独立に・束 L 第 2 部・2026-12-05・本文 28）
 
@@ -524,4 +524,4 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **反例を受けた本文の見直し（2026-12-05）**: 推しは **(a) と (b′)**。(a) はそのまま —— 割れの元（8.2(a) の条件の句の掛かり）は T210 の (a‴)（*in either case*・条件を外す）が消すので、9.1 を 8 に当てなくても割れは残らない（T210 と同じ議題で採る条件）。(b′) 例の通知を *"The work is provided as is, without warranty, and its Dedicator's liability is excluded or limited (Section 8)."*（+8）。
 **測定（機械層）**: —（待ち。(a) の 4.1 の並びの読点と、9.1 の追加の文の *Section 9.1* の自己参照）
-**採否（合議）**: —（待ち。議題 90）
+**採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(a) と (b′) を採った** —— 9.1 は G の文と 1 つに畳んだ、例の通知は *each Dedicator's liability is excluded or limited*。T210 と同じ議題で採った（割れの元を T210 が消す条件）。前例（採掘 PR 7949）: 0BSD・MIT-0・Unlicense が条件の無い許しと免責を並べ受諾を求めない —— 9.1 との組み合わせの前例ではない。
