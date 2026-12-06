@@ -354,3 +354,17 @@ T48（2026-11-09）は、*"Paragraphs (a) and (b) do not reach a service through
 
 **逆側**: (1) 1.7 は *"The Dedicator controls a claim if, and only if, at the time in question, the Dedicator has the right to license it as Sections 2.3 and 2.4 state without breaching an obligation to, or incurring a payment to, another person"* と定める。これは特許の請求項のための定義だが、語の形（*controls a claim*）は 2.5(d) の *controls* にも及ぶと読める。及ぶなら、子への義務に反せずには子の請求を許諾できない親・後見人は「支配する」に入らず、矛盾は小さくなる —— ただしその読みそのものが割れる（2.5(d) の *claim* は請求で、1.7 の *claim* は特許の請求項）。(2) 6.1 の *except as Section 7.2 states* に 2.5(d) が無いのは、他人の請求を意図して外したとも、名指し漏れとも読める（T187 で決める）。(3) 読み手 1 体の読みで、法廷の読みではない。
 
+
+## 3zj. 1.1 と 1.4 が持ち込んだ欠陥 —— 献呈者が You を兼ねるとき、名指しの約束の「You に何も課さない」と解釈の規則の「You に最も少ない義務」が、献呈者自身の約束に向く（2026-12-06）
+
+**なに**: (i) 1.1 が名指しの約束を足し（*"this undertaking binds the Dedicator and imposes nothing upon You"*・1.1〜1.3 §2.6）、1.4 が *"This undertaking binds that Dedicator, is subject to Section 14, and imposes nothing upon You."*（§2.6）、1.5 が 10.4 に同じ文を置いた。You は「許しを行使する者」（1.0〜1.4 の §1.4 *"any person or entity exercising permissions under this Dedication"*・1.5 の 1.4 *"any person or automated system exercising a permission given here"*）なので、他人の素材の許しを行使する献呈者（共同の献呈者・寄与を取り込む fork の持ち主）は You でもあり、同じ文が「その献呈者を縛る」と「You に何も課さない」を同じ人に言う。(ii) 1.4 は E63 を閉じるため §15.1 を *"the least obligation upon You"* にした（1.5 は 9.1）。献呈者が You でもあるとき、この規則と第 2 文 *"the reading that gives You more prevails"*（1.5）は、献呈者が自分の約束（名指し・譲渡の約束・2.5 の約束）を狭く読めと言う足場になる。1.4 の §10.1 と 1.5 の 4.1 は *"other than in Your capacity as a Dedicator"* を持つが、§2.6 / 10.4 と §15.1 / 9.1 は持たない。
+
+**1.0 に在るか**: (i) の名指しの約束は 1.0 に無い（1.1 から）。(ii) の *"upon You"* は 1.0 に無い —— 1.0 の §15.1 は *"the least obligation that its words allow"* で誰も名指さず、その欠陥は errata E63（1.4 草案で閉じた）が持つ。ここに記録するのは、1.4 の閉じ方（*upon You*）が献呈者を兼ねる You に届かない残りと、1.1 からの約束の文の型。
+
+**重さ**: Low〜Medium（自己矛盾）。名指しの約束は「その献呈者を縛る」と特定して言うので、特定の文が勝つと読むのが自然。ただし 1.4 の §10.1 が同じ場面のために *other than in Your capacity as a Dedicator* を足したことが、その限りを持たない文は献呈者の役を外さないという反対の読みの足場になる（3ze と同じ型）。
+
+**見つけ方**: 1.6 草案の議題 90 の G の反例（ドシエ・2026-12-05 —— You を全員に広げると献呈者が常に You になる）、2 回目の法の隙の読みの内部の席の 3（HIGH・独立に）、機械層の `scan_draft_integrity` の欄 (M)（PR 8100・凍結した版にも同じ型が在ると拾った）。台帳 LH-38。
+
+**状態**: 1.1〜1.5 は凍結のまま未修正。1.6 は議題 90 の G で閉じる（9.1 に献呈者の資格の限りを入れ、7.4 の *You,* を外す組・採用待ち）。
+
+**逆側**: (1) 9.1 / §15.1 は *"As to the Work"*（1.4 *"in respect of the Work"*）と限るので、献呈者の約束はその規則の外と読む道がある —— 献呈者の約束も Work についての約束なので、道は細い。(2) 名指しの約束の違反の責任は §14 / 8.2 が制限するので、害は特定の履行（名指しを直させる）の側に寄る —— その履行を受け手が求められるかは 7.4 / §2.8 の受益者の列に名指しの約束が在るか次第（議題 90 の C の (c′)）。
