@@ -393,6 +393,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-03〜04 | `license-review` | **観測（2 つの提出への最初の返信 2 通・元のライセンスとの差、使う（使うと表明する）プロジェクト、手順の項目、何を達成したいか）** | `2026-03-to-04-license-review-first-questions-observed.txt` |
 | 2026-12-06 | デンマーク著作権法 | **観測（3 条・55 d 条・65 条 6 項・LOV 676 の該当の項を WIPO Lex の本文で・モデルを通した読み取りで byte でない）** | `2026-12-06-dk-ophavsret-lbk1093-s3-s65-s55d-lov676-snapshot.txt` |
 | 2026-12-06 | 日本の法 | **観測（特許法 35 条・e-Gov 法令 API 第 2 版・現行の版）** | `2026-12-06-jp-tokkyoho-35-shokumu-hatsumei-e-gov-api-v2-snapshot.txt` |
+| 2026-12-06 | インドの法 | **観測（インド契約法 25 条・WIPO Lex の英語の PDF を手元で取り出した）** | `2026-12-06-in-contract-act-1872-s25-consideration-gift-actually-made-snapshot.txt` |
 | 2026-12-06 | 英国の法 | **観測（英 1977 年特許法 33 条の逐語・legislation.gov.uk）** | `2026-12-06-uk-patents-act-1977-s33-verbatim-1-3c-4-snapshot.txt` |
 | 2026-12-06 | ドイツとフランスの法 | **観測（独 UrhG 8 条・仏 CPI L113-3 の逐語）** | `2026-12-06-de-urhg-8-fr-cpi-l113-3-coauthors-share-waiver-snapshot.txt` |
 | 2026-12-06 | 英国の法 | **観測（英 CRA 2015 31 条・33 条・47 条の逐語）** | `2026-12-06-uk-cra-2015-s31-s33-s47-non-excludable-liability-snapshot.txt` |
