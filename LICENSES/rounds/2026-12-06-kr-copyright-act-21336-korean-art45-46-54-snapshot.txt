@@ -1,0 +1,29 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/23632
+Law: Republic of Korea Copyright Act, official Korean text, Act No. 21336 of 10 February 2026
+Articles: Article 45, Article 46, Article 54 (3 sections below; 9 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-05 14:28:52 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 6d3689cfc108d21b1033c7b20cd52e0dcd69af25204c66cbb87f6938a59bbfb0 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 7.2, 7.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Article 45 (transfer of author's property right) =====
+"제45조(저작재산권의 양도) ①저작재산권은 전부 또는 일부를 양도할 수 있다."
+"②저작재산권의 전부를 양도하는 경우에 특약이 없는 때에는 제22조에 따른 2차적저작물을 작성하여 이용할 권리는 포함되지 아니한 것으로 추정한다. 다만, 프로그램의 경우 특약이 없으면 2차적저작물작성권도 함께 양도된 것으로 추정한다.<개정 2009. 4. 22., 2023. 8. 8.>"
+===== Article 46 (licence to use a work) =====
+"제46조(저작물의 이용허락) ①저작재산권자는 다른 사람에게 그 저작물의 이용을 허락할 수 있다."
+"②제1항의 규정에 따라 허락을 받은 자는 허락받은 이용 방법 및 조건의 범위 안에서 그 저작물을 이용할 수 있다."
+"③제1항의 규정에 따른 허락에 의하여 저작물을 이용할 수 있는 권리는 저작재산권자의 동의 없이 제3자에게 이를 양도할 수 없다."
+===== Article 54 (registration of changes in rights and effect) =====
+"제54조(권리변동 등의 등록ㆍ효력) 다음 각 호의 사항은 이를 등록할 수 있으며, 등록하지 아니하면 제3자에게 대항할 수 없다. <개정 2011. 12. 2., 2023. 8. 8.>"
+"1. 저작재산권의 양도(상속 그 밖의 일반승계의 경우는 제외한다) 또는 처분제한"
+"2. 제57조에 따른 배타적발행권 또는 제63조에 따른 출판권의 설정ㆍ이전ㆍ변경ㆍ소멸 또는 처분제한"
+"3. 저작재산권, 제57조에 따른 배타적발행권 및 제63조에 따른 출판권을 목적으로 하는 질권의 설정ㆍ이전ㆍ변경ㆍ소멸 또는 처분제한"
+（注）取り出し: WIPO Lex の details/23632 の韓国語の本文の PDF（kr348ko_1.pdf・頁の頭は国家法令情報センターの「저작권법 [시행 2026. 8. 11.] [법률 제21336호, 2026. 2. 10., 일부개정]」）を、取得の道具が保存した bytes から repo の pdf_text.py で手元で取り出した（字化け 0）。PDF の bytes の sha256 は ff38e47fd37cf771e4101d5f0d116e6d9c35c45756cc6411390ce011bf3c1526（269,773 バイト）。行の折り返しで語の中に入った空白（「권리 는」「것 으로」「변경ㆍ 소멸」）は詰めた。
+（注）照合: 45 条の改正の印は 2009-04-22 と 2023-08-08、54 条は 2011-12-02 と 2023-08-08、46 条には印が無い。2024 年の英訳（Act No. 20358・2024-02-27 まで・rounds/2026-12-05-kr-copyright-act-art45-46-54-english-2024-snapshot.txt）より後に、この 3 つの条を変えた改正は 21336 までに無い。英訳の 3 つの条の読み（46 条 3 項の同意なしの譲渡の禁止・54 条の列に利用の許諾が無い）は、21336 の韓国語と同じ。
+（注）残り: law.go.kr の現行の版は「저작권법 [시행 2026. 10. 29.] [법률 제21595호, 2026. 4. 28., 일부개정]」（2026-12-06 に頁の版の行だけを読んだ）。条の本文は頁の JavaScript が埋めるので取得の道具に返らず、21595 の改正がこの 3 つの条を変えたかは確かめていない。
+（注）読み（LH-69 の韓国の側）: 54 条の登録できる事項に、非排他の利用の許諾（46 条）は入っていない —— 著作権では、非排他の許諾を登録して後の譲受人に対抗する道が無い（特許法 118 条の通常実施権の登録とは違う）。後の譲受人に対する受け手の立場は登録でなく、許諾の効力が譲渡の後に及ぶかの問いになる（韓国の判例の写しは無い）。T248（登録の書類に署名する約束）は、韓国の著作権の側では効く場が無い。
+（注）取得時刻: PDF は 2026-12-05 14:28:52 UTC に保存された（取得の道具が保存した file の名の数）。取り出しと照合は 2026-12-06 10:54 UTC（date -u）。
