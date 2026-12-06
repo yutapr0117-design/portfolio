@@ -397,6 +397,16 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
         if not hdr and chg_p.exists():
             src_p, src_t = chg_p, chg_p.read_text(encoding="utf-8")
             hdr = re.search(r"ACD-(\d+\.\d+): (\d+) words, (\d+) clauses\. This draft: (\d+) words, (\d+) clauses\.", src_t)
+        # 議題 93 (2026-12-05) の後は、要約の行が CHANGES の案内の行が名指す冊 (CHANGES-ACD-<版>-FROM-<直前の版>.txt) に在る。
+        #   2026-12-06 に本文が「60 か所のうち実測と違う 0」と出たのに FROM-1.5 の行は古いまま (sync が照らしていなかった)
+        if not hdr and chg_p.exists():
+            for name in merged_from_names(chg_p.read_text(encoding="utf-8")):
+                fp = chg_p.with_name(name)
+                if fp.exists():
+                    src_p, src_t = fp, fp.read_text(encoding="utf-8")
+                    hdr = re.search(r"ACD-(\d+\.\d+): (\d+) words, (\d+) clauses\. This draft: (\d+) words, (\d+) clauses\.", src_t)
+                    if hdr:
+                        break
         if hdr and (lic / f"ACD-{hdr.group(1)}.txt").exists():
             pb = (lic / f"ACD-{hdr.group(1)}.txt").read_text(encoding="utf-8").split(RULE, 1)[-1]
             prev = (len(pb.split()), len(set(re.findall(r"^  (\d+\.\d+) ", pb, re.M))))
