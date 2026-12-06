@@ -24,6 +24,7 @@ def tools489(draft_version: str) -> tuple:
         (["_lib_legal_holes.py", "--self-test"], r"legal-holes self-test: 20 passed / 20"),
         (["scan_draft_integrity.py", "--self-test"], r"draft integrity self-test: 22 passed / 22"),
         (["measure_trial.py", "--self-test"], r"measure-trial self-test: 7 passed / 7"),
+        (["compare_changes_items.py", "--self-test"], r"compare-changes-items self-test: 5 passed / 5"),
         (["list_open_items.py", "--self-test-pass-fail"], r"self-test: [1-9]\d* passed; 0 failed"),
         (["list_open_items.py", "--self-test-advisory"], r"self-test: [1-9]\d* passed; 0 failed"),
         (["make_redline.py", "--identity-self-test"], r"redline identity self-test: [1-9]\d* passed"),
