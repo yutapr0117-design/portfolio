@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/scan_draft_integrity.py
 audience: ai, human, auditors
-last-updated: 2026-12-04
+last-updated: 2026-12-06
 canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (照らす本文) / .github/scripts/scan_draft_terms.py (語の揺れの掃引)
 ---
 
@@ -38,3 +38,5 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (照らす本文) / .github/scripts/sc
 - ドシエ: (H)・(E)・(F) の行を台帳の L1〜L3 の候補に使う。
 
 **2026-12-05（`--compare BEFORE AFTER`）**: 試作を採る前と後を比べ、欄を 2 種類に分けて出す —— 候補の欄（使われない定義・未定義の大文字の語・参照の宙づり・名詞の無い参照・定義語の小文字の用法・保全の範囲の中の制限の文・並びの後ろの修飾・並びの包含・受け手に義務を課す形）は合議の条件「採用の前後で増えない」が掛かり、増えた欄の新しい行を並べる（増えれば rc=1）。一覧の欄（定義語・優先の文・事柄の束・中身を借りる参照）は条を足せば正しく増えるので数だけ出す。議題 86〜88 の測りで、一覧の欄の増えを欠陥と読み違えかけたため。
+
+2026-12-06: (M) 献呈者の資格の限りの無い You の文を足した（候補の欄）。献呈者も You に入るので、(M1) 献呈者を縛る条の「You に何も課さない」と、(M2) You に有利に読む解釈の規則は、4.1 の *other than in Your capacity as a Dedicator* の限りが無いと、献呈者が自分の約束を狭く読めと言える足場になる（議題 90 の G の測りで見つけた 10.4 の型）。main の 1.6 草案で 9.1（M2）と 10.4（M1）の 2 件、議題 90 の採用の形（9.1 の G・N の文・10.4 の *anyone else*）で 0。確定した 1.4（2.6・15.1）と 1.5（9.1・10.4）にも同じ型が在る。
