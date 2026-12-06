@@ -1,0 +1,17 @@
+ベネズエラ著作権法（Ley sobre el Derecho de Autor・1993）の 5 条・58 条・60 条の写し
+取得: 2026-12-06・Muse
+出典: WIPO Lex 収録の英訳本文 VE010EN（Law on Copyright, of August 14, 1993・Source: Gaceta Oficial de la República de Venezuela, No. 4.638 Extraordinario, of October 1, 1993・Entry into force: October 15, 1993）
+読んだ範囲: 5 条第 2 段、58 条、60 条（いずれも全文）。スペイン語正文は読んでいない（英訳である点の留保付き）。
+
+Article 5, second paragraph:
+"The rights of moral character shall be inalienable, unattachable, unrenounceable and imprescriptible."
+
+Article 58 (Section 4: Right to Revoke the Transfer):
+"Notwithstanding any provision to the contrary, and even after the publication of the work, the author shall have, in relation to the assignee of his right or, as the case may be, in relation to the said assignee's successors in title, the moral right to revoke the assignment; he may not however exercise that right without indemnifying them for any prejudice sustained thereby.
+This right shall lapse on the death of the author.
+The court may reduce the amount of any payment that the author may have agreed to make to the assignee for the exercise of the right referred to in the first paragraph of this Article when the said amount has been set prior to the time at which the right concerned was exercised.
+The right provided for in this Article shall not be applicable to assignments effected in relation to works created in the course of employment relations as provided in Article 59 of this Law."
+
+Article 60 (Section 6: Consent to Exploitation by Public Announcement):
+"The author may publicly consent to the exploitation of his work by any person; that authorization may however be revoked on just grounds in the manner in which it was granted or in an equivalent manner.
+Revocation shall not be binding on those persons who in good faith had started exploiting the work before it was pronounced. Nevertheless, those persons may not put in hand exploitation that is different in form or extent from that which was in progress at the time of the revocation."
