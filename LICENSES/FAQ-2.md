@@ -299,6 +299,8 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 付いていないかは自分で確かめる必要がある。** このライセンスはそれを肩代わりしない ——
 §13.2（無保証）と §2.7（保有する権利にのみ及ぶ）が、その限界を条文で述べている。
 
+**EU の法定例外と ACD の許諾を分ける**: [Directive (EU) 2019/790 Article 4(1)–(3)](https://eur-lex.europa.eu/eli/dir/2019/790/oj) の TDM 例外は、適法にアクセスできる著作物等についての複製・抽出を対象とし、権利者が適切に留保していないことを条件とする。留保が無いだけでアクセスが適法になるわけではなく、同条の例外だけから生成物の配布まで許されるとも言えない。ACD による権利者自身の明示の許諾は別の根拠であり、第三者の権利・アクセスに関する法的根拠を補うものではない。これは ACD が課す追加条件ではない。
+
 **Application (ACD-1.4).** A hosting provider adds a default no-training header to every response. Does that alone establish a reservation by the Dedicator of the Dedicator's rights? Section 6.2 addresses the signal whoever placed it, so far as the Dedicator's Covered Rights and patent claims are concerned. The provider could separately hold a right of its own. Whether it exercised that right and whether the Dedicator can withdraw anything are separate questions. [§6.2](ACD-1.4.txt#L338-L346) [§6.3](ACD-1.4.txt#L348-L355)
 
 **適用例（ACD-1.4）**　配信事業者が既定で付ける学習拒否ヘッダーは、§6.2 により、適用者の Covered Rights と特許請求項に関する限り、Reservation とは読まない。配信事業者が自ら持つ権利を行使して留保した場合、適用者にはそれを撤回する力が無く、§6.3 もその力を与えようとしない。依拠しない旨の宣言はこの場合も与えられる（§6.3）。
