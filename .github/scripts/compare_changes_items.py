@@ -18,7 +18,8 @@ from collections import Counter
 from pathlib import Path
 
 ITEM = re.compile(r"(?m)^ {3}(1\.\d+-\d+)\. ")
-DIRECTION = re.compile(r"\b(wider|narrower|heavier|lighter)(?: for ([a-z ]+?))?(?=[:.,;)]|\s+(?:and|but|in|as|where|than)\b)|\b(neither)\b", re.I)
+DIRECTION = re.compile(r"\b(wider|narrower|heavier|lighter)(?: for ([a-z ]+?))?(?=[:.,;)]|\s+(?:and|but|in|as|where|than)\b)|\b(neither|the same in effect)\b", re.I)
+# 「The same in effect」だけを向きに数える。並べの語 (1.6-1 の *draws the same line*) は向きでない (2026-12-07・本文と決めた)
 SECTION = re.compile(r"(?:(ACD-\d+\.\d+)'s )?Sections? (\d+\.\d+(?:\([a-z]\))?)")
 
 
@@ -69,6 +70,9 @@ def selftest_errors() -> list[str]:
         errs.append("ACD-1.4 の条をこの版の条に変えたのを拾わない")
     if not any("項の番号" in x for x in compare(before, before.replace("   1.6-2. Other (Section 9.1). Neither.\n\n", ""))):
         errs.append("項を落としたのを拾わない")
+    same = ("   1.6-3. It draws the same line as BSD+Patent (Section 2.3). The same in effect.\n")
+    if dict(profile(items(same)["1.6-3"])[0]) != {"the same in effect": 1}:
+        errs.append(f"「The same in effect」だけを向きに数え、並べの the same を数えない: {dict(profile(items(same)['1.6-3'])[0])}")
     if items(before).get("1.6-2") != "Other (Section 9.1). Neither.":
         errs.append(f"項の切り出し: {items(before)}")
     return errs
@@ -82,7 +86,7 @@ def main(argv: list[str]) -> int:
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"compare-changes-items self-test: {5 - len(e)} passed / 5")
+        print(f"compare-changes-items self-test: {6 - len(e)} passed / 6")
         return 1 if e else 0
     a = [x for x in argv if not x.startswith("--")]
     if len(a) != 2:

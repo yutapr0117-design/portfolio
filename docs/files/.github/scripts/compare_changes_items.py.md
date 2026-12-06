@@ -9,7 +9,7 @@ canonical-ref: LICENSES/CHANGES-ACD-1.6.txt (照らす一覧) / LICENSES/ACD-1.6
 
 ## What
 
-英語の変更の一覧（`CHANGES-ACD-*.txt`）を締める前と後で、項（1.5-N / 1.6-N）ごとに突き合わせる。照らすのは 3 つ: 項の番号の集合、項ごとの向きの語（Wider / Narrower / Heavier / Lighter for … と neither）、項が名指す条（この版の条と ACD-1.4 の条を区別）。
+英語の変更の一覧（`CHANGES-ACD-*.txt`）を締める前と後で、項（1.5-N / 1.6-N）ごとに突き合わせる。照らすのは 3 つ: 項の番号の集合、項ごとの向きの語（Wider / Narrower / Heavier / Lighter for …・neither・The same in effect —— 並べの *the same*（*draws the same line*）は数えない）、項が名指す条（この版の条と ACD-1.4 の条を区別）。
 
 ## Why
 
@@ -17,7 +17,7 @@ canonical-ref: LICENSES/CHANGES-ACD-1.6.txt (照らす一覧) / LICENSES/ACD-1.6
 
 ## How
 
-`python3 .github/scripts/compare_changes_items.py BEFORE AFTER` —— 違いを並べ、違いが在れば rc=1。`--self-test` は 5 件（言い換えだけ / 向きの入れ替え / 条の版の取り違え / 項の落とし / 項の切り出し）。
+`python3 .github/scripts/compare_changes_items.py BEFORE AFTER` —— 違いを並べ、違いが在れば rc=1。`--self-test` は 6 件（言い換えだけ / 向きの入れ替え / 条の版の取り違え / 項の落とし / 項の切り出し）。
 
 ## Constraints
 
