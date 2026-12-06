@@ -525,3 +525,353 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **反例を受けた本文の見直し（2026-12-05）**: 推しは **(a) と (b′)**。(a) はそのまま —— 割れの元（8.2(a) の条件の句の掛かり）は T210 の (a‴)（*in either case*・条件を外す）が消すので、9.1 を 8 に当てなくても割れは残らない（T210 と同じ議題で採る条件）。(b′) 例の通知を *"The work is provided as is, without warranty, and its Dedicator's liability is excluded or limited (Section 8)."*（+8）。
 **測定（機械層）**: —（待ち。(a) の 4.1 の並びの読点と、9.1 の追加の文の *Section 9.1* の自己参照）
 **採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(a) と (b′) を採った** —— 9.1 は G の文と 1 つに畳んだ、例の通知は *each Dedicator's liability is excluded or limited*。T210 と同じ議題で採った（割れの元を T210 が消す条件）。前例（採掘 PR 7949）: 0BSD・MIT-0・Unlicense が条件の無い許しと免責を並べ受諾を求めない —— 9.1 との組み合わせの前例ではない。
+
+## 52. T227 —— 10.2 の狭い通知に *instead* が無く、「MIT でも出す」「引用を求める」の file が Work から外れる（台帳 LH-73・2 回目の読み 内部 1（H）・議題 94・2026-12-05・本文 28）
+
+**文（議題 90 の採用の後の 1.6 草案）**: 10.2 *"It does not apply this Dedication to material that a narrower notice that the Dedicator placed no later than the time Section 10.2 states, or, for a Contribution, its submission, puts under other terms."*、*"… a copyright notice, or a statement that rights are reserved, that the Dedicator placed and that names no other licence or terms puts nothing under other terms."*、4.4 *"a request, preference, or expectation … however phrased, including for attribution or citation, is not a condition"*、1.11 *"puts such submissions under other terms instead"*。
+
+**隙（内部 1・H）**: 根に ACD の通知、1 つの file の頭に献呈者が「引用を求める」か「MIT でも出す」と書くと、10.2 ではその file が Work から外れ（放棄も許諾も 2.3 の特許の許諾も無い）、4.4 は「引用の求めは条件でない」と言う —— 4.4 は *in respect of the Work* でしか働かないので、どちらの条を先に当てるかで結果が変わる（輪）。10.2 は 1.11 の *instead* を持たないので、追加のライセンスを出すだけ（二重ライセンス）でも file が外れる。
+
+**形**:
+- (a) *"… puts under other terms instead of this Dedication. A notice that adds terms to this Dedication, or expresses anything that Section 4.4 describes, puts nothing under other terms."*（内部の案・語数は測りで）。
+- (b) *instead of this Dedication* だけ（二重ライセンスを閉じ、4.4 との輪は逐条）。
+- (c) 変えない。
+
+**本文の推し**: **(a)**。理由: 二重ライセンス（*ACD-1.6 OR MIT*）は採用の普通の形で、それで file が外れるのは採用（B2）に重い。4.4 の求めが 10.2 で外す読みは、同じ本文の中の輪で語で閉じる型。逆側: 「条件を足す通知」（*use requires …* を条件として書く）も外さないので、献呈者が本当に別の条件で出したい file を ACD から外すには「代わりに」と書く要がある —— 逐条に。
+
+**反例（ドシエ・2026-12-05）**: (a) を支える —— *ACD-1.6 OR MIT* は「代わりに」でないので外れない。逆側: 「ACD-1.6・商用は別の許諾を要する」のような条件を足す通知は、(a) では file の全部を献呈し、足した条件は 7.1・5.1 で効かない —— 献呈者が条件を足したつもりで全部を出す罠なので、逐条に「外すには *instead* と書く」。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: (a) +24（2 文目は直後の *"A notice that is only a Reservation puts nothing under other terms"* と同じ型で 1 文に畳める）・(b) +4・(c) +23（議題 90 の H の採用の文の末に当てた）。
+
+## 53. T228 —— 10.2 の fork の足し物: 「通知を置いたままにするだけでは何も適用しない」か「通知の範囲に足して印の無い物は献呈される」か（台帳 LH-72・2 回目の読み 内部 2（H）・席 1 M13・席 4 M11・議題 89 の E の採用が持ち込んだ割れ・政策の選び・議題 95）
+
+**文**: 10.2 *"Neither passing on or recording another person's notice with the material it applies to, nor mentioning this Dedication, applies it to anything unless done in a way that a reasonable recipient would understand as applying it. Leaving in place a notice that came with material received is, by itself, passing that notice on, even where one adds material of one's own beside it."*
+
+**隙**: F が D の repository を fork し、根の通知（file を名指さない —— *the material it accompanies*）を残して自分の file を足す。読み A（内部）: *by itself* なので F は何も適用していない（足し物は献呈されない）。読み B（席 1・席 4）: 木の全体に掛かる 1 つの根の通知は、合理的な受け手には足し物への適用と読まれる —— F は足し物を献呈し、その特許も許諾した。受け手はどちらか分からない。
+
+**形（政策の選び）**:
+- (A) 足し物は献呈されない: *"Leaving in place a notice that came with material received, even where one adds material of one's own beside it, does not by itself apply this Dedication to anything."*（内部の案）—— 受け手は fork の足し物に許諾を持たない（1.0 から同じ）。足し手の意図しない献呈（とくに特許）を避ける —— 採用（B2・B10 の怖れ）に軽い。
+- (B) 通知の範囲に足して印の無い物は献呈される: *"One who adds material within the scope of a notice that came with material received, and does not mark it as under other terms, applies this Dedication to it."*（席 1・席 4 の向き）—— 受け手は fork の全体を 1 つの条件で使える。足し手は気づかずに献呈者になりうる（特許の許諾まで）。
+
+**本文の推し**: **(A)**、(B) を並べる。理由: (1) 議題 89 の E は「受け取った通知を残すことは渡すこと」を言う向きで決めた —— (A) はその向きを語で言い切る（*by itself* の割れを閉じる）。(2) 特許の許諾は ACD の核（B10）で、意図しない献呈は採用の怖れの真ん中 —— (B) は fork する会社に重い。(3) 受け手の不利（足し物に許諾が無い）は、他のライセンス（Apache-2.0・MIT）の fork と同じで、足し物の条件は足し手の通知で決まる。逆側: (A) は受け手が fork の中の物を file ごとに確かめる要がある —— 木の全体を 1 つの通知で使えない。
+
+**反例（ドシエ・2026-12-05）**: (A) の重い側をもう 1 つ —— 新しい file だけでなく、D の通知を頭に持つ file の中に F が足した変更も、(A) では「残すだけ」で献呈されない。fork の受け手は同じ file の中のどの行に許諾が在るかを知れない。Apache-2.0・MIT の fork も同じなので (A) の推しは崩れない —— ただし ADOPTING と FAQ に「通知を残しても自分の変更は献呈されない —— 献呈するなら自分の通知を足す」を 1 行書くのが条件。(B) を選ぶなら、*within the scope of a notice* が file の中の変更を拾い、特許の許諾も伴う（B10 の怖れの真ん中）と逆側に書く。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: (A) +2（10.2 の *"is, by itself, passing that notice on"* の文を置き換える形）・(B) +29。**議題 95**。
+
+## 54. T229 —— 10.4 の一部だけの別段の表示（「特許の許諾を除く」）（台帳 LH-79・2 回目の読み 内部 5（M）・議題 94）
+
+**文**: 10.4 *"…, unless that person, or the person submitting it, states otherwise in the Contribution or in a record published with it when it is submitted."*、1.11 *"is marked, when it is submitted, by its author or a person submitting it, as not being a Contribution"*。
+
+**隙**: 寄与者が「特許の許諾を除く」と書く。これが *states otherwise* なら、寄与者は何も献呈しない（著作権も）のに、その物は Contribution のまま。当たらないなら表示は効果が無い。*when it is submitted* が *states* に掛かるか *published* だけに掛かるかも割れる。
+
+**形**: (a) *"…, unless that person, or the person submitting it, states, when it is submitted, in the Contribution or in a record published with it, that that person does not apply this Dedication to it; a statement withholding only part of what this Dedication gives is of no effect."*（内部の案・語数は測りで）。(b) 変えない。
+
+**本文の推し**: **(a)**。理由: 一部だけの留保は 4.1（条件を課さない）の設計と合わず、効果の無い表示と書けば受け手は何を持つか分かる。時の句を *states* の直後に置き、掛かりの割れを閉じる。逆側: 一部を留保したい寄与者は寄与をやめるか、全部を外すしかない —— 寄与者に重い（10.4 の特定の約束で、外した物は特定される）。
+
+**反例（ドシエ・2026-12-05）**: **(a) の「一部の留保は効果が無い」は逆の罠** —— 「特許の許諾を除く」と明示した寄与者に、その明示に反して特許の許諾まで献呈させる。明示に反する献呈は、不意打ち・不公正の論（BGB 305c 条・93/13 の型）で特許の部分ごと争われる。案: *"a statement withholding any part of what this Dedication gives withholds all of it"* —— 一部を留保すれば全部を外し、その物は 10.4 の「別段の表示をした物」として特定される。寄与者の意図しない献呈も、受け手の不確かさも生じない。
+
+**反例を受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に: *"…, unless that person, or the person submitting it, states, when it is submitted, in the Contribution or in a record published with it, that that person does not apply this Dedication to it; a statement withholding any part of what this Dedication gives withholds all of it."*（語数は測りで）。逆側: 一部を留保したい寄与者は寄与の全部が外れる —— 寄与者にもう一度選ばせる形（10.4 の特定の約束で、外れた物は特定される）。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: (a′) +23。T234 と 10.4 の同じ文の末を触る —— T234 を後ろに。
+
+## 55. T230 —— 1.11 の場の通知が特許の許諾を名指す要があるか（台帳 LH-74・2 回目の読み 内部 6（M）・席 1 12（M）・議題 94）
+
+**文**: 1.11 *"… with a notice that states that material submitted for inclusion is dedicated under this Dedication, including its patent licence."*
+
+**隙**: 場の通知が特許の許諾を名指す要があるのか、献呈の対象に特許の許諾が含まれると言っているだけなのかが割れる。要るなら、「寄与は ACD-1.6 で」とだけ書いた場の寄与は Contribution にならず、寄与者は何も献呈しない。
+
+**形**: (a) *"… is dedicated under this Dedication, whether or not the notice mentions its patent licence."*（内部の案）。(b) 要ることを明示: *"… a notice that states that material submitted for inclusion is dedicated under this Dedication and that this includes its patent licence"* —— 議題 87 の T196 の目的（沈黙の同意の組み入れ・不意打ちを閉じる）に合う向き。(c) 変えない。
+
+**本文の推し**: **(b)**、(a) を並べる。理由: T196（議題 87）は、寄与者が提出の前に特許の許諾まで知るように場の通知の明示を求めた —— (a) はその目的を外す。(b) は要件を割れずに言い、10.1 の例の通知（議題 88 で *including its patent licence* を持つ）を使う場は満たす。逆側: (b) は「ACD-1.6 で」とだけ書いた既存の場の寄与を Contribution から外す —— 受け手に狭い（その場の持ち主は通知を直す・このリポジトリは 1.6 の適用の日に直す予定）。
+
+**統合の見立て（2026-12-05）**: (b) を推す —— (1) 議題 87 の T196 の決定の向き（寄与者は提出の前に特許の許諾を見る・Apache §5 の沈黙の型より厚い）を言い切る形で、(a) はその決定を裏返す。(2) 「既存の場が外れる」逆側は 1.6 では小さい —— 1.6 は確定していないので 1.6 の通知を置いた既存の場は無く、このリポジトリは 1.6 を適用する日に寄与の場の通知も直す手順を確定の手順に持つ（議題 87 の条件）。例の通知（議題 88 の A）を写す採用者は満たす。(3) 席 1 M12・内部 M6 が挙げたのは「要るかが割れる」ことで、どちらの向きでも明示すれば閉じる —— 閉じる向きは決定の向きに合わせる。逆側（一覧に）: 「ACD-1.6 で受け付ける」とだけ書いた場では寄与が Contribution にならず、受け手は寄与者の特許の許諾を得ない —— ADOPTING の段（ドシエ）に「場の通知は特許の許諾を名指すこと」を明示する。
+
+**反例（ドシエ・2026-12-05）**: (b) を支える —— T196 の向きを言い切ると、LH-9 の不意打ちの論（BGB 305c 条）にも効く（寄与者は提出の前に特許の許諾を告げられている）。逆側 2 つ: (1) 「寄与は ACD-1.6・特許の許諾は CONTRIBUTING を見よ」のように参照で言う場の通知が *states* を満たすかは割れる —— 逐条に「参照で足りる / 足りない」を 1 行。(2) 1.4・1.5 の通知を持つ場が 1.6 へ移るときは通知の書き直しが要る —— ADOPTING の段（ドシエ）で受ける。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: (a) +5・(b) +3。
+
+## 56. T231 —— 5.4(d) の *asked of the person submitting it* の掛かり（台帳 LH-80・2 回目の読み 内部 8（M）・議題 94）
+
+**文**: 5.4(d) *"a term about a Contribution, other than one restricting, or imposing an obligation in respect of, use of the Work or of any Result, asked of the person submitting it."*
+
+**隙**: 末の *asked of the person submitting it* が *other than* の節に掛かる読みでは、公衆に課す寄与の部分の使用の制限が 5.1 の外になる。
+
+**形**: (a) *"(d) a term, asked of the person submitting a Contribution, about that Contribution, other than one restricting, or imposing an obligation in respect of, use of the Work or of any Result."*（内部の案・±0 前後）。(b) 変えない。
+
+**本文の推し**: **(a)**。理由: 語順を変えるだけで掛かりが 1 つに決まる（±0 前後）。逆側: なし（効果は 1.4 の 5.2(d) からの意図どおり）。
+
+**反例（ドシエ・2026-12-05）**: (a) に反例なし。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: T231 +1（guard と 468u の 5.4(d) の句が 1 つずつ消える —— 採る PR で機械層が追従）。
+
+（前例・採否は各節とも待ち。T228 は議題 95、ほかは議題 94。）
+
+## 57. T232 —— 1.7 の control の外に残る保有（排他的ライセンシーとして行使できる請求項・再許諾を禁じる受けた許諾・職務発明の報酬・専用実施権）（台帳 LH-67・2 回目の読み 席 1 4（H）・席 3 3（H）・議題 94・2026-12-06・本文 28）
+
+**文**: 1.7 *"The Dedicator controls a claim or right if, and only if, at the time in question, the Dedicator has the right, without breaching an obligation to, or incurring a payment to, another person, to license it …"*、2.5(b) *"any Patent Claim that an act Section 2.3 describes would infringe … whether or not the Dedicator controls it"*。
+
+**隙**: (a) 献呈者が排他的ライセンシーとして行使できる請求項は、所有も支配もしないので Patent Claim でなく、2.3 も 2.5(b) も届かない —— 献呈者が受け手を訴えられる。(b) 受けた許諾が再許諾を禁じる請求項も同じ。(c) 職務発明の報酬の規程が許諾に支払いを生じさせる会社の請求項は所有するので 2.5(b) の約束だけ（議題 89 の A の設計どおり）。(d) 専用実施権を設定した日本の請求項（特許法 68 条但し書）は所有するので約束だけで、約束は専用実施権者を縛らない。
+
+**形**: (a) 2.5(b) の末に *"and any such claim that the Dedicator is entitled to enforce"*（+11）—— 約束の枝だけを、行使できる請求項に広げる（許諾は広げない —— ライセンサーとの契約に背く許諾を作らない）。(b) 1.7 の control を *"or is entitled to enforce"*（+5・席 1）—— 許諾まで広げる。(c) 1.7 の支払いに *"other than its employees or inventors"*（+6・席 3）—— 職務発明の報酬では control を外さない。(d) 変えない。
+
+**本文の推し**: **(a)**、(c) を並べる。理由: (1) 排他的ライセンシーとして訴えない約束は、献呈者自身の行為の約束で、ライセンサーとの契約に背かない（訴えないだけ）—— 席 1 の穴を、許諾を広げずに閉じる。(2) (c) は議題 89 の A で「法定の報酬で落ちる請求項は約束が受ける」と決めた設計を裏返す —— 推さず並べる。(3) (d) の専用実施権者は法の層（献呈者は与えた物を与え直せない —— 許諾でも同じ）で、残る。逆側: (a) +11（B3）・排他的ライセンシーが訴えない約束が、ライセンサーとの契約の「侵害を排除する義務」に背く場面はありうる（契約の中身による —— 逐条に）。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: (b) 1.7 *or is entitled to enforce* +4・(c) *other than the Dedicator's employees* +5（*its* だと *another person* を拾う割れ）。**(a) の 2.5(b) 末の *"and any such claim that the Dedicator is entitled to enforce"* は空振りの読み** —— *such claim* が Patent Claim（1.7 で所有か支配）を受け、排他的ライセンシーとして行使できるだけの請求項は入らない。直した形 **(a′)** *"and any claim of a patent that the Dedicator is entitled to enforce and that such an act would infringe"* +20。ドシエの反例（約束の柱書の「授権・助力しない」が、ライセンス契約の訴えへの協力を 2.5 の違反にする）を受けて、(a′) には T207 と同じ限り *"other than as the law, or a contract made before the Dedicator applies this Dedication, requires"* を添える形も測る。LH-28 の残り（1.7 の *now* —— ドシエ (5)）と統合の下書き 3 もこの T に。
+
+## 58. T233 —— 共有の持分の放棄が他の共有者を強める（民法 255 条）（台帳 LH-68・席 3 2（H）・席 2 M7・席 4 M8・議題 94）
+
+**文**: 2.1 *"The Dedicator irrevocably surrenders all Covered Rights, …"*。
+
+**隙**: 1 人の共有者の献呈は Work の許諾にならない（著作権法 65 条 2 項・特許法 73 条 3 項）—— これは 6.1 第 2 文（他人の権利に影響しない）が受ける法の層。加えて 2.1 の持分の放棄は、日本では他の共有者に帰属する（民法 255 条・264 条 —— 写しは無い）—— 献呈に同意しなかった共有者を強め、受け手は前より悪くなる。
+
+**形**: (a) 2.1 の放棄から *"except a share in a co-owned right whose surrender would pass to another holder"*（+14・席 3）を外す —— その持分は許諾（2.2）と約束（2.5）で受ける。(b) 変えない。
+
+**本文の推し**: **(a)**。理由: 放棄が他人を強める所だけを語で外し、許諾と約束は残す —— 受け手は少なくとも献呈者の持分について許諾を持つ。逆側: 公有化の宣言（2.1）が共有の権利で欠ける —— 1 人の献呈では Work を公有にできないのは法の帰結で同じ。民法 255 条・264 条の写しを採掘へ。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +14。
+
+## 59. T234 —— 寄与者の書面と署名（台帳 LH-71・席 4 H4（H）・席 2 M4・議題 94）
+
+**文**: 10.2 *"The Dedicator adopts such a notice as the Dedicator's signature, to the extent the law permits."*、10.4（寄与者は提出で献呈者になる）。
+
+**隙**: 寄与者は何にも署名せず、場の通知はリポジトリのもの —— 印 30 条・30A 条（許諾の書面）・伯 49〜50 条・豪 195AWA 条（人格権の同意の書面）の書面の要件を満たさない読み。10.2 の「署名として採る」は献呈者が置いた通知にだけ掛かり、寄与者の提出には掛からない。
+
+**形**: (a) 10.4 に *"A person who submits a Contribution adopts the notice of the place to which it is submitted, and the submission, as that person's signature, to the extent the law permits."*（+30）—— 10.2 の献呈者の署名と同じ型を寄与者に。(b) 1.11 に sign-off の行を要件に（席 4 —— 提出の形を変え、sign-off の無い提出は Contribution でなくなる）。(c) 変えない。
+
+**本文の推し**: **(a)**。理由: 書面の要件に語で近づける形を、提出の形を変えずに（寄与者の手間を増やさずに）持つ —— T201（議題 87）の献呈者の署名と揃う。逆側: 署名として採る宣言が書面の要件を満たすかは各法の問い（10.2 と同じ・LH-42）。+30（B3）。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +30（T229 の後ろに当てた）。
+
+## 60. T235 —— 6.1 の黙示の排除が、献呈者自身の供給から法が生じさせる黙示の許諾まで否定する（台帳 LH-75・席 4 M3・席 1 8・議題 94）
+
+**文**: 6.1 *"This Dedication gives nothing by implication beyond what its words give, and does not displace an exception or limitation that a statute places on a right, or the exhaustion of a right."*
+
+**隙**: 献呈者が Work を組み込んだ装置を売るとき、その販売から法が生じさせる黙示の特許の許諾・法的禁反言（米 Wang・TransCore、加 Eli Lilly v Novopharm）まで 6.1 が否定すると論じる足場になる。
+
+**形**: (a) 6.1 第 1 文の末に *", but excludes no licence that the law implies from the Dedicator's own supply"*（+13・席 4）。(b) 変えない —— 6.1 は「この献呈が」黙示で与えないと言うだけで、献呈の外の販売から生じる許諾は別、と逐条。
+
+**本文の推し**: **(a)**。理由: 「この献呈が与えるもの」と「献呈者の他の行為から法が生じさせるもの」を語で分ける —— 受け手の救済を献呈の外で奪わない。errata E101（6.1 は黙示の付与の一般の禁止で受け手に狭い）の向きは、この献呈について保つ。逆側: +13・*supply* の範囲（無償の配布を含むか）は割れうる —— 逐条に「この献呈の下の配布を除く献呈者の販売・提供」。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +13。ドシエの反例: *supply* は無償の配布も拾う読みが強い —— *"from the Dedicator's sale or other supply of an article, other than by making the Work available"* に。
+
+## 61. T236 —— 8.1 の否認に「法の許す限り」が無い（台帳 LH-76・席 4 M5・席 1 17・議題 94）
+
+**文**: 8.1 *"THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OR CONDITION OF ANY KIND, …"*、8.2 *"TO THE FULLEST EXTENT THE LAW PERMITS, …"*。
+
+**隙**: 8.2 は句を持ち 8.1 は持たない —— 事業者が物・サービスと併せて Work を出す所（英 CRA 2015 31 条・47 条、豪 ACL 64 条・29 条 1 項 (m)）で、8.1 を条ごと落とす読み・誤解を招く表示の読みを招く。
+
+**形**: (a) 8.1 の頭に *"TO THE FULLEST EXTENT THE LAW PERMITS,"*（+7）。(b) 変えない（2.7 の「法の許す限り」が受ける）。
+
+**本文の推し**: **(a)**。理由: 8.2 が既に持つ句と揃えるだけで、新しい不透明は作らない（独の救済の句の不透明の読み —— LH-12 —— は 8.2 と同じ）。2.7 は遠い。逆側: +7。CRA・ACL の写しを採掘へ。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: (a) +7・(b) 2 文を 1 文に +8（重複 +3 = 8.2 と同じ句）—— 推しは (b)（句が権原の否認の第 2 文にも掛かる・英 CRA 17 条）。統合の下書き 2 もこの T に。採掘の写し（PR 8124 の CRA 31・47 条）: 法定の責任を外す条項を「限りで」拘束しない —— 条項全体は無効にならず、この句と噛み合う。
+
+## 62. T237 —— 2.6 末文が、Work に含まれる献呈していない旧版の表現まで人格権の放棄から外す（台帳 LH-78・席 3 8（M）・議題 94）
+
+**文**: 2.6 末文 *"The waiver, the consent, and the covenant in Section 2.5(c) extend to no other work of the Dedicator."*
+
+**隙**: 第 2 版を献呈し第 1 版はしていないとき、第 2 版の改変は第 1 版の表現の改変でもあり、献呈者が第 1 版の同一性保持権で訴える読み。経済的な権利は「Work の中の権利」で届くが、人格権は末文で他の作品から外れる。
+
+**形**: (a) 末文に *"except so far as that work is contained in the Work"*（+11・席 3）。(b) 変えない。
+
+**本文の推し**: **(a)**。理由: 末文の目的（献呈していない別の作品に放棄を広げない）を保ちつつ、Work に含まれる部分は Work として扱う —— 1.2 の Work（*every separable part of it*）と揃う。逆側: +11。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: 機械層の形 *"except as to any part of it that the Work contains"* +11 を推す —— ドシエの形 *"except as to that work as contained in the Work"* は小文字の *that work* で候補の欄が 1 つ増える。統合の下書き 6 もこの T に。
+
+（採否は各節とも待ち。議題 94。）
+
+## 63. T238 —— 5.4(b) の除外を 6.3 の型に限る（LH-33・統合 5・議題 94・2026-12-06・本文 28）
+
+**文**: 5.4(b) *"a claim for a false statement or representation (Section 6.3), or an obligation not to make a false representation that Section 6.3 describes"*
+
+**隙**: 括弧の *(Section 6.3)* が「6.3 が述べる」に限られず、虚偽の言明の請求の全部を 2.5(d) から外すと読める（内部 L11）。
+
+**形**: (a) *"a claim for making, or an obligation not to make, a false representation that Section 6.3 describes"*（ドシエ）/ (b) *"a claim for a false statement or representation that Section 6.3 describes"*（統合・議題 90 の K の 5.2 と同じ語）
+
+**本文の推し**: (b) —— 語の型を 5.2 にそろえ、6.3 第 2 文の *false statement* とも揃う。
+
+**逆側（同じ重さで）**: 6.3 の外の虚偽の言明の請求は 2.5(d) の約束の内に入る —— 受け手に広く、献呈者に重い。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +2。
+**採否（合議）**: —（待ち。議題 94）
+
+## 64. T239 —— 1.3 末文 —— 承継人は献呈者から得た物を 7.2 で縛られるが、自分の物の献呈者にならない（LH-40・議題 94・2026-12-06・本文 28）
+
+**文**: 1.3 *"Succeeding the Dedicator, or being named in Section 7.2, makes no person a Dedicator as to anything that person holds otherwise than from the Dedicator."*
+
+**隙**: 「Dedicator から得た物については献呈者」と読ませる。
+
+**形**: 本文の答え（2026-12-06）: 意図は「承継人は献呈者から得た物を 7.2 で縛られるが、自分の物について献呈者にならない」。形: 7.2(a) に *"as to what they acquire after this Dedication is applied"*（機械層が測った形）か、1.3 末文をドシエの *"binds a person only as Section 7.2 states and makes no person a Dedicator"*。
+
+**本文の推し**: 7.2(a) の形 —— 1.3 末文は 1.5-3 の項（1.5 の門の一覧）が引く語なので残し、7.2 の側で時を言う。
+
+**逆側（同じ重さで）**: 承継の後に初めて支配した請求項は 2.3 に入らない（献呈者から得た物でない）—— 1.7 末文（所有をやめても Patent Claim）・7.2(b)・7.5 が受ける範囲で足りる。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +10（7.2(a) の形）。
+**採否（合議）**: —（待ち。議題 94）
+
+## 65. T240 —— 10.1 の例の通知の要約が全文と食い違う（LH-36・議題 94・2026-12-06・本文 28）
+
+**文**: 10.1 の例 *"No rights in this work are reserved and no conditions are imposed in respect of it"*
+
+**隙**: 通知の要約と 5.4(a)・6.3 の除外が食い違う（内部 16）。
+
+**形**: 例の末に *"This notice summarises; the full text governs."*
+
+**本文の推し**: (a) —— 例の中で全文が勝つと言う。議題 90 の N の例の通知の語の後ろに当てた。
+
+**逆側（同じ重さで）**: 例が長くなる（使う献呈者が削る）。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +7。
+**採否（合議）**: —（待ち。議題 94）
+
+## 66. T241 —— 2.5(a)(d) の *use* が 2.2 の列の狭い意味に読まれる（LH-30・統合 10・議題 94・2026-12-06・本文 28）
+
+**文**: 2.5(a) *"in respect of any use of the Work or of any Result"*、2.5(d) *"treats a use of the Work"*
+
+**隙**: 受け皿の約束が配布・改変・販売に届かない読み（席 1 L16・内部 M9・席 2 L2）。
+
+**形**: (a) 1.12 に *use* の定義 *"\"Use\" of the Work or of a Result includes every act that Section 2.2 or 2.3 names."* / (b) 2.5(a) だけ *any act in relation to*
+
+**本文の推し**: (a) —— 2.5(a)(d) の両方に効く。
+
+**逆側（同じ重さで）**: 定義語にしない小文字の定義（LH-49 の型）。重複 +4。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: (a) +18・(b) +2（2.5(d) に届かない）。
+**採否（合議）**: —（待ち。議題 94）
+
+## 67. T242 —— 9.1 の対象の並びに派生物が無い（LH-57・議題 94・2026-12-06・本文 28）
+
+**文**: 9.1 *"As to the Work or any Result"*（2 か所）
+
+**隙**: 翻案・改変物に有利な読みが及ばない読み。
+
+**形**: *"As to the Work, anything derived from it, or any Result"*（2 か所）
+
+**本文の推し**: (a) —— 議題 90 の G の後の 9.1 に当てた。T217（対象の並びを 1 つの定義語に・束 4）を採るならそれで閉じる。
+
+**逆側（同じ重さで）**: 重複 +8（同じ並びが 9.1 で 2 回）。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +8。
+**採否（合議）**: —（待ち。議題 94）
+
+## 68. T243 —— 5.4(a) の名の権利が個人の氏名権まで外す（LH-19・議題 94・2026-12-06・本文 28）
+
+**文**: 5.4(a) *"anything done under rights in a trademark or a name"*
+
+**隙**: 個人の氏名権（独 BGB 12 条）まで 2.5(d) の外になる読み。
+
+**形**: *"a trademark or a name used as an indication of origin"*
+
+**本文の推し**: (a) —— 出所を示す名に限る。
+
+**逆側（同じ重さで）**: 芸名のブランドは除外の内（意図どおり）。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +7。
+**採否（合議）**: —（待ち。議題 94）
+
+## 69. T244 —— 7.2(c) の *death* —— 法人の献呈者は死なず解散する（統合 7・席 3 L10・議題 94・2026-12-06・本文 28）
+
+**文**: 7.2(c) *"after the Dedicator's death"*
+
+**隙**: 法人の著作者の人格権の後の持ち主が 7.2(c) の外。日本では死後は遺族が自分の権利（60 条・116 条）で訴える（語で閉じない後半）。
+
+**形**: *"after the Dedicator's death or dissolution"*
+
+**本文の推し**: (a)。2.6 の *after the Dedicator's death* も揃えるかは読みで（機械層）。
+
+**逆側（同じ重さで）**: 遺族の固有の権利は語で閉じない（2.6 の死後の同意が 60 条の但し書を支える —— 有利）。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +2。
+**採否（合議）**: —（待ち。議題 94）
+
+## 70. T249 —— 8.2(c) の *imposing a term* と 5.1 の *obligation* の語の差（統合 4 の残り・LH-23 系・議題 94・2026-12-06・本文 28）
+
+**文**: 8.2(c) *"for imposing a term in breach of Section 5.1"*、5.1 *"impose … an obligation that this Dedication does not itself impose"*
+
+**隙**: 「term でない obligation」を課したときに 8.2(c) の外に落ちる読み（議題 90 の B の語）。
+
+**形**: *"for imposing an obligation in breach of Section 5.1"*
+
+**本文の推し**: (a) —— 5.1 の語にそろえる。
+
+**逆側（同じ重さで）**: なし。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: ±0。
+**採否（合議）**: —（待ち。議題 94）
+
+## 71. T245 —— 5.2・7.1 の *made available* —— 10.2 の「提供」の定義を借りると NDA の受け手が外れる（統合 9・内部 L13・議題 95・2026-12-06・本文 28）
+
+**文**: 5.2・7.1 *"a copy of the Work that has been made available"*
+
+**隙**: 議題 89 の D で 10.2 が「提供」を守秘の受け手を外す形で定めたので、その意味を借りると守秘の下で写しを受けた受け手が 5.2 と 7.1 を失う。
+
+**形**: (a) *"…made available, by anyone, to anyone"*（3 か所）/ (b) 10.2 の定義が 5.2・7.1 に及ばないと書く / (c) 変えない
+
+**本文の推し**: **議題 95（政策の選び）** —— 漏れた写しまで 7.1 の「狭めない」が及ぶ向きは議題 87 の D2 で避けた向きと張る。
+
+**逆側（同じ重さで）**: (a) は漏れた写しも守る —— 献呈者に重い。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: (a) +12。
+**採否（合議）**: —（待ち。議題 95）
+
+## 72. T246 —— 2.6 の同意の *whether foreseen or not* —— 強行の法と広さの張り（2 回目の読みの 4 席・議題 95・2026-12-06・本文 28）
+
+**文**: 2.6 *"…, whether foreseen or not."*
+
+**隙**: 予見できない改変への事前の包括の同意を強行の法が許さない法域（仏・独・日の一部の読み）で、条ごと落ちる足場。
+
+**形**: (a) 語を外す / (b) 変えない（政策で残す —— 2.7 の「法の許す限り」と 9.2 の切り離しが受ける）
+
+**本文の推し**: **議題 95** —— 本文の推しは (b)（効く所で最大に、効かない所は法の限りで）。
+
+**逆側（同じ重さで）**: (b) は強行の法の法域で同意の全体が争われる足場を残す。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: 語なし。
+**採否（合議）**: —（待ち。議題 95）
+
+## 73. T247 —— 2.3(b) の立証の負担 —— 献呈者に重い推定の要否（2 回目の読みの 3 席・議題 95・2026-12-06・本文 28）
+
+**文**: 2.3(b) *"That the Work was processed, or was the starting point for what was made, does not by itself show that a feature was learned or extracted from it."*
+
+**隙**: 特徴が Work から学ばれたかの立証の負担が誰にあるかを言わない。
+
+**形**: (a) 受け手に有利な推定を置く / (b) 変えない（政策で残す —— E6 の線）
+
+**本文の推し**: **議題 95** —— 本文の推しは (b)（2.3(b) の末文は推定を置かない設計・E6 は意図して狭めない）。
+
+**逆側（同じ重さで）**: (b) は受け手に立証が重い場面を残す。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: 語なし。
+**採否（合議）**: —（待ち。議題 95）
+
+## 74. T248 —— 登録に要る書類に署名する約束（LH-69（採掘の下書き）・議題 95・2026-12-06・本文 28）
+
+**文**: （文なし —— 新しい条 7.6）
+
+**隙**: 登録で後の譲受人に対抗する法域（英 CDPA 33 条・特許の登録）で、献呈者の署名が要る。
+
+**形**: (a) *"7.6  The Dedicator covenants to sign, on request and at the requester's expense, any document that a public register requires for a licence that Section 2.2 or 2.3 gives the requester to be recorded in it."*（36 語）と 7.4 の列に 7.6 / (b) 60 語の形（人格権の放棄の書面にも）/ 仮名の献呈者の扱い: (i) 開示を求めない / (ii) 求める
+
+**本文の推し**: **議題 95** —— 本文の推しは (a)・8.2(c) に入れない（救済は特定の履行）。仮名の扱いは票に。
+
+**逆側（同じ重さで）**: 承認済み 56 本に同じ型は 0（新しさ）。韓国著作権法 54 条は非排他の許諾を登録の事項に入れない（採掘 PR 8126）—— 法域と権利の種類によって登録の道が無い所がある（逐条）。英 33 条 (1)(c) は「知らなかった」の要件つき・(4) は申請の時（採掘 PR 8118）。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: 新しい条 —— 条を足した草案で測る。
+**採否（合議）**: —（待ち。議題 95）
+
+## 75. T250 —— 3.1 の約束の外に残る、Work を特定しない signal と「他人に置かせる」（統合 8 の残り・席 3 L13・議題 95・2026-12-06・本文 28）
+
+**文**: 3.1 *"…, and will make none that identifies the Work."*
+
+**隙**: サイト全体の robots の指示（Work を特定しない）と、他人に置かせることが約束の外（AI Act 53 条の提供者の方針の義務で、指示が在れば Work が避けられる）。
+
+**形**: (a) 約束を広げる（Work を含むサイト全体の留保と、置かせることも約束の内に）/ (b) 変えない（政策で残す —— 議題 90 の D の向き）
+
+**本文の推し**: **議題 95** —— 本文の推しは (b)（献呈者がサイト全体の TDM の留保を置けなくなる重さ —— 出版社の採用）。
+
+**逆側（同じ重さで）**: (b) はサイト全体の robots で Work が学習から外れる場面を残す。
+
+**測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: (a) は語で測る。
+**採否（合議）**: —（待ち。議題 95）
