@@ -573,6 +573,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **反例を受けた本文の見直し（2026-12-05）**: 推しを **(a′)** に: *"…, unless that person, or the person submitting it, states, when it is submitted, in the Contribution or in a record published with it, that that person does not apply this Dedication to it; a statement withholding any part of what this Dedication gives withholds all of it."*（語数は測りで）。逆側: 一部を留保したい寄与者は寄与の全部が外れる —— 寄与者にもう一度選ばせる形（10.4 の特定の約束で、外れた物は特定される）。
 
+**追加の反例・条文候補（AI 起草・2026-12-07・未合議）**: (a′) の "withholds all of it" は、A と B が共同で提出した寄与で A だけが特許を留保したとき、B の独立の献呈まで外す読みを残す。1.3 の各献呈者ごとの効力を優先する候補: *"A statement withholding any part of what this Dedication gives is a statement that the person on whose behalf it is made does not apply this Dedication to the material that the statement identifies. It does not affect another person's application of this Dedication."* 10.4 の時点と権限の要件を維持する。試験例: (i) A が A の特許だけを除外→A の ACD 全体が不成立、B の許諾は存続。(ii) A が権限なく B の留保を宣言→B の適用を変更しない。(iii) A が寄与の中の明示した別個の file のみ除外→それ以外の A の素材は対象。共同権利について B 単独で全体を許諾できるとはしない (6.1、LH-68)。逆側: 不明確な表示で寄与の一部が外れ得るため 10.4 の識別義務を人・素材別に確かめる必要。OSD 7 の直接許諾の連続性を守る。語数・機械チェック未実行。
+
 **測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: (a′) +23。T234 と 10.4 の同じ文の末を触る —— T234 を後ろに。
 
 ## 55. T230 —— 1.11 の場の通知が特許の許諾を名指す要があるか（台帳 LH-74・2 回目の読み 内部 6（M）・席 1 12（M）・議題 94）
