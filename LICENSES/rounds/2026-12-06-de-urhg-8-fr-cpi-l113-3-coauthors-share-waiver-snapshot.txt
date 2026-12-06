@@ -1,0 +1,39 @@
+Source: https://www.gesetze-im-internet.de/urhg/__8.html
+        https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278883
+Law: Urheberrechtsgesetz (Deutschland) und Code de la propriété intellectuelle (France)
+Articles: § 8, L113-3 (2 sections below; 19 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-06 10:44:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 2ef9205e205addbcd21e166f712df84232c03bd32a174ab5b4705c5f63421f57 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.3, 2.1, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== UrhG § 8 (Miturheber) =====
+"Haben mehrere ein Werk gemeinsam geschaffen, ohne daß sich ihre Anteile gesondert verwerten lassen,"
+"so sind sie Miturheber des Werkes."
+"Das Recht zur Veröffentlichung und zur Verwertung des Werkes steht den Miturhebern zur gesamten Hand zu;"
+"Änderungen des Werkes sind nur mit Einwilligung der Miturheber zulässig."
+"Ein Miturheber darf jedoch seine Einwilligung zur Veröffentlichung, Verwertung oder Änderung"
+"nicht wider Treu und Glauben verweigern."
+"Jeder Miturheber ist berechtigt, Ansprüche aus Verletzungen des gemeinsamen Urheberrechts geltend zu machen;"
+"er kann jedoch nur Leistung an alle Miturheber verlangen."
+"Die Erträgnisse aus der Nutzung des Werkes gebühren den Miturhebern"
+"nach dem Umfang ihrer Mitwirkung an der Schöpfung des Werkes,"
+"wenn nichts anderes zwischen den Miturhebern vereinbart ist."
+"Ein Miturheber kann auf seinen Anteil an den Verwertungsrechten (§ 15) verzichten."
+"Der Verzicht ist den anderen Miturhebern gegenüber zu erklären."
+"Mit der Erklärung wächst der Anteil den anderen Miturhebern zu."
+（注）URL: https://www.gesetze-im-internet.de/urhg/__8.html（HTTP 200・転送なし）。上の 14 行は、取得したエージェントが「切れ目なく連続した逐語の片」として返したもの（1 片 125 字以内の制限の下）: 1〜2 行が 1 項、3〜8 行が 2 項、9〜11 行が 3 項、12〜14 行が 4 項。頁は 8 条だけを持つ。
+（注）読み: 4 項は、共同著作者が利用権の持分を放棄できるとし、その放棄は他の共同著作者に対して表示し、表示によって持分は他の共同著作者に帰属する（zuwachsen）。1 人の共同著作者の ACD の献呈が「放棄」と読まれると、持分は公衆でなく他の共同著作者へ行く —— 韓国著作権法 48 条 3 項（rounds/2026-11-30-kr-extinction-abandonment-scope-snapshot.txt）と同じ型（LH-68・T233）。逆側（有利）: 2 項は、共同著作者が公表・利用・改変への同意を信義に反して拒めないとする。2 項の後半は、各共同著作者が侵害の請求を立てられ、ただし全員への給付だけを求められるとする。
+===== CPI L113-3 (oeuvre de collaboration) =====
+"L'oeuvre de collaboration est la propriété commune des coauteurs."
+"Les coauteurs doivent exercer leurs droits d'un commun accord."
+"En cas de désaccord, il appartient à la juridiction civile de statuer."
+"Lorsque la participation de chacun des coauteurs relève de genres différents, chacun peut, sauf convention contraire,"
+"exploiter séparément sa contribution personnelle, sans toutefois porter préjudice à l'exploitation de l'oeuvre commune."
+（注）URL: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278883（HTTP 200・頁は "En vigueur au 06/12/2026"・"En vigueur depuis le 03 juillet 1992"・"Création Loi 92-597 1992-07-01 annexe JORF 3 juillet 1992"）。依頼に書いた LEGIARTI000006278881 は L113-1 だった（取得したエージェントが頁の目次から L113-3 の ID を引き直した）。上の 5 行は、連続した逐語の片で 4 つの段の全部（4 段目は 2 片）。
+（注）読み: 共同の著作物は共同著作者の共有の物で、権利は合意で行使し、合意できなければ民事の裁判所が決める。1 人の共同著作者の献呈は、他の共同著作者の合意が無ければ Work の許諾にならない（LH-68 の仏の側）。逆側（有利）: 寄与の種類が違うとき、各人は自分の寄与を別に利用できる（反対の合意が無い限り・共同の著作物の利用を害さない限り）—— 自分の寄与の部分だけの献呈はその範囲で立つ読み。
+（注）取得時刻は 2026-12-06 10:43:03〜10:44:58 UTC の間（直前の commit の時刻と、直後の date -u の値）。ヘッダの Retrieved はその幅の中の 1 点。
