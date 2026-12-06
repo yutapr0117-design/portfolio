@@ -397,3 +397,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-06 | 英国の法 | **観測（英 CRA 2015 31 条・33 条・47 条の逐語）** | `2026-12-06-uk-cra-2015-s31-s33-s47-non-excludable-liability-snapshot.txt` |
 | 2026-12-06 | McCallum v Projector Films [2026] FCA 173 の 10.3 | **観測（判決の 10.3 の段落を連邦裁判所の公式の本文で・モデルを通した読み取りで byte でない）** | `2026-12-06-au-mccallum-2026-fca-173-s10-3-snapshot.txt` |
 | 2026-12-06 | ベネズエラ著作権法（WIPO Lex の英訳） | **観測（5 条第 2 段・58 条・60 条・英訳・スペイン語正文は照らしていない）** | `2026-12-06-ve-ley-derecho-autor-arts5-58-60-snapshot.txt` |
+| 2026-12-06 | SPDX が保持する承認済みの 56 本 | **観測（立証の負担・推定の語は 0・made available の行為者を名指す受け身は APSL-2.0 と Watcom-1.0 の 2 本・登録や署名の約束は 0・スクリプトの数え・議題 95 の T245・T247・T248 の前例）** | `2026-12-06-approved-licences-burden-made-available-registration-spdx-snapshot.txt` |

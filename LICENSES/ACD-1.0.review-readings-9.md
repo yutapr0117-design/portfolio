@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-9.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-05
+last-updated: 2026-12-06
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-8.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -55,3 +55,24 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** T223 が審査で受け入れられるか。RMI の理論が学習に当たるか。
 
 **反映**: 1c（T223 の前例の欄: 明文の許しは承認済みの 15 本に 0・0BSD の黙示の許しの承認と委員会の報告・「許し + 自分の法の力の放棄」は GPL-3.0 §3 の型・本文役へ）/ 台帳 LH-65（日本の刑事は営利の目的と告訴を要する・米国の 1202 条は知って行う除去だけ・ドシエ役へ）/ B10（T223 の第 3 文は新しい一歩・ドシエ役へ）。
+
+## 1.537 議題 95 の前例 —— 承認済みの 56 本に、立証の負担や推定を置く文は 0、登録の書類に署名する約束も 0。made available の行為者を名指す受け身は APSL-2.0 と Watcom-1.0 の 2 本だけ（T245・T247・T248・2026-12-06）
+
+**方法**: 議題 95（政策の選び）にかける 3 つの試作の前例を、§1.535・§1.536 と同じ 56 本（SPDX の license-list-data・main の head cc4fe1ac）で数えた。`gh api` で byte のまま取り直し（2026-12-06 09:57:34〜09:58:01 UTC）、スクリプトで語の群を当てた。数えと引いた行は [写し](rounds/2026-12-06-approved-licences-burden-made-available-registration-spdx-snapshot.txt) に在る。
+
+| 試作 | 問い | 当てた語 | 結果 |
+| :-- | :-- | :-- | :-- |
+| T247（1.6 草案の §2.3(b)） | 立証の負担や推定を、許諾者か受け手のどちらかに置く文が在るか | *burden of proof*・*presum*・*onus*・*must / shall prove* | **0 本** |
+| T245（1.6 草案の §5.2・§7.1） | *made available* が、誰の手で公開されたかを名指すか | *made / making / make … available* | 23 本に在る。受け身で行為者を名指すのは APSL-2.0 と Watcom-1.0 だけ（[*"made available by Apple under this License"*](rounds/2026-12-06-approved-licences-burden-made-available-registration-spdx-snapshot.txt#L16-L16)）。Apache-2.0 と ECL-2.0 は行為者でなく許諾に結ぶ（[*"made available under the License"*](rounds/2026-12-06-approved-licences-burden-made-available-registration-spdx-snapshot.txt#L24-L24)）。ほかの受け身は行為者を持たない。能動の用法は受け手を行為者にする（CDDL-1.0・RPL-1.5） |
+| T248（1.6 草案の §7.5 の後に新しく置く約束の案） | 登録・記録に要る書類に署名する約束が在るか | *regist*・*recordal*・*further assurance*・*perfect*・*execute any*・*sign any* | **0 本**。当たった 4 本は別の用法（EUPL-1.2 の登録された事務所、MPL-1.1・SPL-1.0 の米国で登録した法人、OLDAP-2.8 の登録商標） |
+
+**読み。**
+- (T247) 承認済みの本文は、立証の負担を本文で配らない。§2.3(b) の末文（処理されたことだけでは、特徴を学んだ・取り出したことを示さない）は、推定を置くのではなく、一つの事実から結論を引かないと書く形で、推定を置く本文が無いことと合う。献呈者に重い推定を足す案は、承認済みに前例の無い一歩になる（新しさの不利）。「変えない」は前例どおりである。
+- (T245) 行為者を名指さない受け身は、承認済みで多数の形である（有利 —— 名指さなくても審査で読まれてきた）。名指す型は、Apple・Sybase が自分の出した物を定義する文で、許諾者の手による公開に限る形である。§5.2 で「献呈者の手で、または献呈者の授権で」と限る肢にも、限らない肢にも、それぞれ前例の型が在る。どちらを選ぶかは前例では決まらない。
+- (T248) 署名の約束は承認済みに 0 で、新しさの不利（T223 と同じ型）。法の層の写しは、効く所と効かない所を分けて示す。韓国の特許の通常実施権は登録で後の取得者に対抗できる（118 条・既存の写し）。韓国の著作権の非排他の許諾は、登録できる事項の列に無い（54 条・PR 8126 の写し）。英国の特許は、登録の無い許諾でも、後の者が知っていれば負けず、登録の申請は登録として扱われる（33 条 (1)(c)・(4)・PR 8118 の写し）。
+
+**逆側。** (1) 56 本は承認済みの一覧の全部ではない。0 は当てた本文の範囲の 0 である。(2) 語の数えは、言い換えた文を拾わない。立証の配分を語でなく構造で行う本文（「〜を示した場合に限り」の形）は拾っていない。(3) 前例が 0 であることは、審査がその条を退けた記録ではない。
+
+**この節が establish しないこと。** 議題 95 の票がどちらに落ちるか。T248 の約束が各法域で特定の履行で強制できるか。
+
+**反映**: 1c（議題 95 の T245・T247・T248 の前例の欄: 立証の負担の文は 56 本に 0・made available の行為者は APSL-2.0 と Watcom-1.0 だけ・署名の約束は 0・本文役へ）/ 台帳 LH-69（T248 の効く場: 韓国の著作権は 54 条の列に非排他の許諾が無い・英国は 33 条 (1)(c) の知っていた者に負けない・ドシエ役へ）。
