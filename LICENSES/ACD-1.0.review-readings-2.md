@@ -382,7 +382,7 @@ portfolio-1c の T69（1.4 草案の §2.6 に、除外する素材を示す形�
 | *"Not only were they approved, they were originally written at the behest of the same OSI board of directors that approved those early licenses."* / *"As you can tell, we went through several iterations."* | Lawrence Rosen 氏 2013-11-26 | **有利な面（版の数・`against.md` #320）。** 1 人の起草者のライセンスが、版を重ねながら複数の版で承認された。この証言から分かるのは、改版を重ねても承認に至った例があることまでである。ACD の改版頻度が審査でどう評価されるか、他に改版が問題になった案件があるかは、この例だけでは決まらない |
 | *"As I understand it, however, FOSS licensing is forever, so deprecation wasn't supposed to mean any licensing changes to FOSS software that had already been distributed voluntarily under those licenses."* | Lawrence Rosen 氏 2013-11-27（旧版を勧めないとしたのは作者の意向で、OSI のサイトから消すことではなかった、と同じ通で） | **有利な面。** 版を改めても既に配った物の許諾は変わらない、という考えで、ACD の §2.2（1.0 でも §2.2・取り消せない）と、このリポジトリの `LICENSE` が書く *"Everything those versions gave away stays given away"*（2026-11-23 までは "Everything ACD-1.0 gave away …"・1.4 の適用で直った語）と同じ線である |
 
-**読み。** 版を重ねることそのものは、承認の記録の上では異例でない。OSL と AFL は、理事会の求めに応じて 1 人の起草者が書き直しを重ね、複数の版が承認された。旧版を勧めなくなっても、既に配った物の許諾は残る。
+**読み。** Rosen 氏によれば、理事会が求めたのは OSL と AFL の当初の起草で、その後に複数の版が承認された。各回の書き直しを理事会が求めたか、こうした経過がどの程度一般的かは、この証言からは分からない。旧版を勧めなくなっても、既に配った物の許諾は残る。
 
 **逆側。** Rosen 氏は法律家で、OSL と AFL の初期の版は理事会の求めで書かれた。ACD は法律家でない者の起草で（B1）、理事会の求めで書いたものではない。また OSL と AFL の版の改めは数年にわたり、ACD は 3 か月足らずで 5 つの本文を出している（`against.md` #320 の Kuhn 氏 2018 は、35 日での置き換えを手続きの問題とした）。版の数ではなく、版を改める速さが問われうる点は、この先例では答えられない。
 
