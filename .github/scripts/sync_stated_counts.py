@@ -80,7 +80,9 @@ def reviewers_short_path_sites() -> list[dict]:
     合計は 472m の幅 (10 語) を越えたときだけ 10 の位に丸めて書き直す (並行 PR がこの行で衝突し続けないように)。値が変われば
     測った日をその日 (UTC) へ。the licence の行と 2 つ目の行は 472h と読む費用の照合が持つので書き換えない。
     """
-    rv = ROOT / "LICENSES" / "REVIEWERS.md"
+    rv, om = ROOT / "LICENSES" / "REVIEWERS.md", ROOT / "LICENSES" / "ACD-1.0.objection-map.md"
+    if not (rv.is_file() and om.is_file()):
+        return []  # 一時の資料 (--self-test-inputs) には無い —— 無ければ照らさない
     text = rv.read_text(encoding="utf-8")
     mp = re.search(r"\(ACD-1\.0\.objection-map\.md\) \| \*\*([\d,]+)\*\* \|", text)
     lic = re.search(r"\(ACD-\d+\.\d+\.txt\) \| \*\*([\d,]+)\*\* \| the licence\b", text)
@@ -88,7 +90,7 @@ def reviewers_short_path_sites() -> list[dict]:
     sm = re.search(r"\*\*≈ ([\d,]+) words\*\* \*\(`wc -w`, (\d{4}-\d{2}-\d{2})\.\)\*", text)
     if not (mp and lic and two and sm):
         return []
-    real = len((ROOT / "LICENSES" / "ACD-1.0.objection-map.md").read_text(encoding="utf-8").split())
+    real = len(om.read_text(encoding="utf-8").split())
     total = int(lic.group(1).replace(",", "")) + int(two.group(1)) + real
     said = int(sm.group(1).replace(",", ""))
     new_sum = sm.group(1) if abs(total - said) <= 10 else f"{round(total, -1):,}"
