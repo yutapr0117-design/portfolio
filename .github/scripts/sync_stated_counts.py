@@ -72,6 +72,37 @@ def reviewers_size_sites() -> list[dict]:
                             (3, new_x, "倍率 (書いた語数 ÷ 表の the licence の語数)"))]
 
 
+def reviewers_short_path_sites() -> list[dict]:
+    """REVIEWERS.md の短い経路の表の objection-map の語数と、3 行の合計「**≈ N words**」と、その測った日 (Check 472m が照らす)。
+
+    2026-12-06 (統合の依頼): Muse の #8086 が objection-map を直して 6,651 → 6,662 語になり、472m が赤になった —— この表は
+    --apply の照らしの外で、objection-map を触る PR のたびに同じ赤が出ていた。objection-map の語数は実測 (split) にそろえ、
+    合計は 472m の幅 (10 語) を越えたときだけ 10 の位に丸めて書き直す (並行 PR がこの行で衝突し続けないように)。値が変われば
+    測った日をその日 (UTC) へ。the licence の行と 2 つ目の行は 472h と読む費用の照合が持つので書き換えない。
+    """
+    rv = ROOT / "LICENSES" / "REVIEWERS.md"
+    text = rv.read_text(encoding="utf-8")
+    mp = re.search(r"\(ACD-1\.0\.objection-map\.md\) \| \*\*([\d,]+)\*\* \|", text)
+    lic = re.search(r"\(ACD-\d+\.\d+\.txt\) \| \*\*([\d,]+)\*\* \| the licence\b", text)
+    two = re.search(r"\| ~(\d+) \|", text)
+    sm = re.search(r"\*\*≈ ([\d,]+) words\*\* \*\(`wc -w`, (\d{4}-\d{2}-\d{2})\.\)\*", text)
+    if not (mp and lic and two and sm):
+        return []
+    real = len((ROOT / "LICENSES" / "ACD-1.0.objection-map.md").read_text(encoding="utf-8").split())
+    total = int(lic.group(1).replace(",", "")) + int(two.group(1)) + real
+    said = int(sm.group(1).replace(",", ""))
+    new_sum = sm.group(1) if abs(total - said) <= 10 else f"{round(total, -1):,}"
+    new_map = f"{real:,}"
+    changed = new_map != mp.group(1) or new_sum != sm.group(1)
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    def site(m, i, new, what):
+        return {"path": rv, "line": text[:m.start()].count("\n") + 1, "abs": True, "start": m.start(i), "end": m.end(i),
+                "old": m.group(i), "new": new, "what": what}
+    return [site(mp, 1, new_map, "REVIEWERS の短い経路の表の objection-map の語数"),
+            site(sm, 1, new_sum, "REVIEWERS の短い経路の 3 行の合計 (472m の幅 10 語を越えたときだけ)"),
+            site(sm, 2, today if changed else sm.group(2), "REVIEWERS の短い経路の測った日")]
+
+
 def asof_sites() -> list[dict]:
     """AS-OF の「候補 N 本のうち M 本を読んだ。K 本は読んでいない」(Check 498 (h) と同じ数え方・2026-11-15・50 の依頼)。
 
@@ -185,7 +216,7 @@ def main(argv: list[str]) -> int:
         return 2
     sites, bad = length_sites(ROOT / "LICENSES", is_against, "all")
     from _lib_legal_holes import entrance_sites  # 入口の 3 冊の台帳の数 (議題 82・2026-12-05): 値が変われば日付もその日へ
-    sites += count_sites(ROOT / "LICENSES") + defects_sites() + reviewers_size_sites() + asof + entrance_sites(ROOT)[0]
+    sites += count_sites(ROOT / "LICENSES") + defects_sites() + reviewers_size_sites() + reviewers_short_path_sites() + asof + entrance_sites(ROOT)[0]
     if bad:
         print("\n".join(f"ERROR: {b}" for b in bad))
         return 2
