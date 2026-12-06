@@ -485,7 +485,7 @@ census の候補の外の未読の会話の 1 本（"License-review Digest, Vol 
 | *"We generally very strongly discourage the creation of new open source licenses.  There are too many already, and each new license increases the burden on developers and legal departments.  There should be a convincing reason why no existing license will even come close to serving your purposes before you try creating a new license, IMHO."* | Karl Fogel 氏 2013-05-03（提出の動機を尋ねた同じ通で） | **B10 の定型。** 新しいライセンスへの基本の姿勢で、2008 年の Nelson 氏（§1.238）、2010 年の Perens 氏（§1.236）と同じ線 |
 | *"1. Submit before final, whenever possible, to allow for revisions based on feedback"* / *"**2. Clearly state rationale for a new license**"* / *"**3. Compare to and contrast with the most similar OSI-approved license(s)**"* / *"4. Provide results of any legal analysis available"* / *"**5. Recommend which license proliferation category is appropriate**"* | Luis Villa 氏 2013-05-07（承認の規則の頁を示して） | **手順の材料（規則の過去の版）。** Villa 氏が引いた 2013 年の手順の第 1 項は、可能な場合に確定前に提出し、意見を受けて改訂できるようにするというものだった。すべての提出に未確定版を要求する文言ではない。ACD は版を確定して凍結し、指摘は次の版で直す手順を取る（`REVISION-PROTOCOL.md`）。審査に出す版は凍結されるが、次の版で改訂できるので、「意見で改訂できる」という趣旨とは食い違わない。2〜5 は現行の提出の文書（`submission-reference.md` の増殖の区分の推薦など）が答えている |
 
-**読み。** Villa 氏は当時の提出手順を五つ列挙し、新設の理由・最も近い承認済みライセンスとの比較・増殖の区分案を太字にした。太字だけが必須だという区分はこの通にはない。法的分析は入手できる結果を示す項目である。1 の「可能なら確定前に出す」は、ACD が `license-discuss` に先に出した経路（2026-08）と、次の版で改訂する手順に合う。
+**読み。** Villa 氏は当時の提出手順を五つ列挙し、新設の理由・最も近い承認済みライセンスとの比較・増殖の区分案を太字にした。太字だけが必須だという区分はこの通にはない。法的分析は入手できる結果を示す項目である。1 の「可能なら確定前に出す」と ACD の 2026-08 の `license-discuss` への投稿が共通するのは、確定前に意見を求める点である。事前相談の日付を正式な `license-review` 提出日としては数えない。
 
 **逆側。** 4 の「法的な分析の結果」は、ACD には出せるものが無い（B1）。また、規則の 1 を「審査中の本文を直接直す」と読む審査者には、凍結して次の版で直す手順は遅く見えうる（§1.230 の C-FSL で、指摘が改訂版で扱われないことが延期の理由になった）。
 
