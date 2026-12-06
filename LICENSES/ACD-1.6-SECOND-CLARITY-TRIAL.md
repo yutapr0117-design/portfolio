@@ -641,6 +641,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(a)**。理由: 書面の要件に語で近づける形を、提出の形を変えずに（寄与者の手間を増やさずに）持つ —— T201（議題 87）の献呈者の署名と揃う。逆側: 署名として採る宣言が書面の要件を満たすかは各法の問い（10.2 と同じ・LH-42）。+30（B3）。
 
+**追加の反例・条文候補（AI 起草・2026-12-07・未合議）**: (a) の署名は submitter 自身にしか帰属しないため、会社の従業員が会社の特許を含む寄与を提出しても会社の書面要件が満たされたとは限らない。候補: *"A person submitting a Contribution adopts the submission as that person's signature. Where that person acts with authority to sign on behalf of another person, the submission is also adopted as that other person's signature to the extent the law permits."* 場の通知の版と提出記録を結び付けることは任意の採用実務とし、受け手の義務にしない。反例: 署名権限のない従業員→会社の署名を擬制しない、正規代理人→法が許せば帰属、bot→運営者の権限と記録を別に確認。17 USC §205(e) は署名だけで優先関係を保証しない。https://www.law.cornell.edu/uscode/text/17/205 。逆側: 権限の立証は残り、文言だけで方式を治癒できない。 語数・機械チェック未実行。
+
 **測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +30（T229 の後ろに当てた）。
 
 ## 60. T235 —— 6.1 の黙示の排除が、献呈者自身の供給から法が生じさせる黙示の許諾まで否定する（台帳 LH-75・席 4 M3・席 1 8・議題 94）
