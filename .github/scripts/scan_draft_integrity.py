@@ -252,6 +252,13 @@ def scan(text: str) -> dict[str, list]:
             prep = [bool(re.match(_P, x.strip())) for x in items]
             if (not prep[0] and any(prep[1:-1])) or {x.strip() for x in items} & {"now", "in future"}:
                 continue  # 真ん中だけの前置詞句 (読点で挟んだ挿入) と、時の副詞の対 (now or in future) は並びでない
+            # 動詞の並び (place, or ask another person to place,) の後の目的語は並びの項でない (2026-12-06・統合の下書き 8 の測りの誤検出):
+            #   前の項に不定詞 (… to <動詞>) が在り、限定詞で始まる最初の項から後だけを名詞の並びとして数える
+            _DET = r"(?:a|an|the|any|every|each|such|no)\b"
+            j = next((i for i, x in enumerate(items) if i and re.match(_DET, x.strip())), None)
+            if (j and not re.match(_DET, items[0].strip()) and not any(re.match(_DET, x.strip()) for x in items[1:j])
+                    and any(re.search(r"\bto \w+\s*$", x) for x in items[:j])):
+                items = items[j:]
             if len(items) >= 3:
                 out["I"].append((key, m.group(3), " ".join(m.group(0).split())[-140:]))
     out["L"] = [(key, " ".join(s.split())[:170]) for key, t in cl.items()
@@ -456,6 +463,9 @@ def selftest_errors() -> list[str]:
     ok_i, _m = compare(text, text.replace("may speak, except as Section 2.1 states.", "may speak, except as Section 2.1 states. Nothing here prevails."))
     if not ok_i:
         errs.append("--compare が一覧の欄の増えを欠陥と数えた")
+    verbs = scan(text.replace("Any work of art is a work.", "Any work of art is a work. The Dedicator will not place, or ask another person to place, a notice or signal that binds."))
+    if any(k == "3.2" or "ask another person" in s for k, _w, s in verbs["I"] if "place" in s):
+        errs.append("(I) 動詞の並びの後の目的語を並びの項と読む")
     if [x[:2] for x in capacity_gaps({"10.4": "That undertaking binds that Dedicator and imposes nothing upon You.",
                                       "9.1": "It imposes the least obligation upon You.",
                                       "4.1": "No condition upon You, other than in Your capacity as a Dedicator."})] != [("10.4", "M1"), ("9.1", "M2")]:
@@ -482,7 +492,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {21 - len(errs)} passed / 21")
+        print(f"draft integrity self-test: {22 - len(errs)} passed / 22")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
