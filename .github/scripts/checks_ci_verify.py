@@ -773,9 +773,9 @@ def run(ctx):
         _bad489.append(f"census header syntax: {_hdr489.failed} failed / {_hdr489.attempted} attempted")
     from _lib_freeze_scope import selftest_errors as _scope_selftest489
     _bad489 += _scope_selftest489()
-    from _lib_draft_counts import apply_sites_selftest_errors
+    from _lib_draft_counts_selftests import apply_sites_selftest_errors
     _bad489.extend(apply_sites_selftest_errors())
-    from _lib_draft_counts import length_claim_scope_selftest
+    from _lib_draft_counts_selftests import length_claim_scope_selftest
     _bad489 += length_claim_scope_selftest()[0]
     from checks_license_corpus import quotation_count_errors
     _bad489.extend(f"corpus quotation scope: {item}" for item in quotation_count_errors())
