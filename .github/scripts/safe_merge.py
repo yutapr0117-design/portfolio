@@ -452,6 +452,27 @@ def _diff_lines(rng: list[str], files: list[str] | None = None) -> dict[str, tup
     return out
 
 
+def _sentences(rev: str, path: str) -> set[str]:
+    """rev の path の文を、空白を均して文の区切り (. ; : ! ? 。) で割った集合 (無ければ空)。"""
+    r = run(["git", "show", f"{rev}:{path}"], check=False)
+    if r.returncode != 0:
+        return set()
+    flat = " ".join(r.stdout.split())
+    return {s for s in re.split(r"(?<=[.;:!?。])\s+", flat) if len(s) >= 10}
+
+
+def _sentence_revert(path: str, sha: str, head: str) -> bool:
+    """行の比べで巻き戻しに見えたものを、文の単位で確かめる (2026-12-06・統合の依頼): 折り返しの段落 (草案の .txt) は、
+    後の PR が同じ段の別の文を書き換えて段を折り返し直すと、行がたまたま古い折り返しと一致する (#8120 が 67faf43d を
+    「巻き戻す」と止まった偽の当たり —— 67faf43d の足した言葉は #8120 にそのまま在った)。commit が足した文の半分以上が head に無く、
+    消した文の半分以上が head に戻っているときだけ巻き戻しと読む。"""
+    before, after, now = _sentences(f"{sha}^", path), _sentences(sha, path), _sentences(head, path)
+    added, removed = after - before, before - after
+    if not added or not removed:
+        return True  # 文の単位で差が出ない (表の行の入れ替えなど) なら、行の比べの判定のまま
+    return len(added - now) / len(added) >= 0.5 and len(removed & now) / len(removed) >= 0.5
+
+
 def revert_check(head: str, base: str, days: int = 4) -> list[str]:
     """PR が main の最近の commit を巻き戻していないか (2026-11-23・6d の依頼・fc)。
 
@@ -484,7 +505,7 @@ def revert_check(head: str, base: str, days: int = 4) -> list[str]:
             lost = (ca & pr_rm) - moved
             gone = len(lost) / len(ca)
             restored = len(cr) >= 3 and len(cr & pa) / len(cr) >= 0.5
-            if gone >= 0.5 and restored:
+            if gone >= 0.5 and restored and _sentence_revert(f, sha, head):
                 found.append(f"{sha[:8]} ({subj[:50]}) の {f}: 足した {len(ca)} 行のうち {len(lost)} 行を消し、"
                              f"消した {len(cr)} 行のうち {len(cr & pa)} 行を戻す")
     return found
@@ -504,7 +525,8 @@ def revert_selftest_errors() -> list[str]:
              ("same-subject-no-change", "docs: correct evidence", "unchanged", False),
              ("same-subject-move", "docs: correct evidence", "move", False),
              ("same-subject-unrelated", "docs: correct evidence", "unrelated", False),
-             ("below-half-revert", "docs: correct evidence", "one-line", False))
+             ("below-half-revert", "docs: correct evidence", "one-line", False),
+             ("rewrap-keeps-meaning", "docs: correct evidence", "rewrap", False))
     for label, title, action, expected in cases:
         with tempfile.TemporaryDirectory(prefix="revert-identity-") as directory:
             root = Path(directory)
@@ -518,6 +540,9 @@ def revert_selftest_errors() -> list[str]:
 
             before = [f"Clause {i}: prior evidence wording.\n" for i in range(3)]
             after = [f"Clause {i}: corrected evidence wording.\n" for i in range(3)]
+            if action == "rewrap":  # 1 つの文の段: commit が語を足して折り返し直し、PR が意味を保ったまま古い折り返しの行へ戻る
+                before = ["alpha bravo charlie\n", "delta echo foxtrot\n", "golf hotel india\n", "juliet kilo lima.\n"]
+                after = ["alpha NEWWORD bravo\n", "charlie delta echo\n", "foxtrot golf hotel\n", "india juliet kilo\n", "lima.\n"]
             source = root / "evidence.txt"
             git("init", "-q")
             source.write_text("".join(before), encoding="utf-8")
@@ -531,6 +556,8 @@ def revert_selftest_errors() -> list[str]:
                 source.write_text("".join(before), encoding="utf-8")
             elif action == "forward":
                 source.write_text("".join(after).replace("corrected", "further verified"), encoding="utf-8")
+            elif action == "rewrap":
+                source.write_text("alpha NEWWORD\nbravo charlie\n" + "".join(before[1:]), encoding="utf-8")
             elif action == "one-line":
                 source.write_text(before[0] + "".join(after[1:]), encoding="utf-8")
             elif action == "move":
