@@ -1,0 +1,33 @@
+Source: https://www.legislation.gov.uk/ukpga/1977/37/section/33
+Law: Patents Act 1977 (United Kingdom)
+Articles: Patents Act 1977 s.33 (1 sections below; 16 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-06 09:59:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 78e2002c65a1543794e515226402b3f4a3ff9cf6f9f5c5ed8d080b5a44248ff1 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 7.2, 7.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Patents Act 1977 s.33 (Effect of registration and the like on rights in patents, subsections 1 3 and 4) =====
+"Any person who claims to have acquired the property in a patent or application for a patent"
+"by virtue of any transaction, instrument or event to which this section applies"
+"shall be entitled as against any other person who claims to have acquired that property"
+"by virtue of an earlier transaction, instrument or event to which this section applies"
+"if, at the time of the later transaction, instrument or event—"
+"the earlier transaction, instrument or event was not registered, or"
+"in the case of any application which has not been published, notice of the earlier transaction,"
+"instrument or event had not been given to the comptroller, and"
+"in any case, the person claiming under the later transaction, instrument or event,"
+"did not know of the earlier transaction, instrument or event."
+"This section applies to the following transactions, instruments and events:—"
+"the grant, assignment or assignation of a licence or sub-licence,"
+"or mortgage of a licence or sub-licence, under a patent or application;"
+"Where an application for the registration of a transaction, instrument or event has been made,"
+"but the transaction, instrument or event has not been registered, then, for the purposes of subsection (1)(a) above,"
+"registration of the application shall be treated as registration of the transaction, instrument or event."
+（注）上の 16 行は、取得したエージェントが「切れ目なく連続した逐語の片」として返したもの（1 片 125 字以内の制限の下）。順に: 1〜5 行が (1) の柱書、6 行が (1)(a)、7〜8 行が (1)(b)、9〜10 行が (1)(c) で (1) の終わり（(c) の後に語は無いと報告された）、11 行が (3) の柱書、12〜13 行が (3)(c)、14〜16 行が (4)。段落の記号 (a)〜(c) は片に含めていない（頁では記号と語の間に空白が無い）。(3)(a)(b)(d) 以下と (2) は取っていない。
+（注）読み: 後の取引の者が勝つのは、後の取引の時に (a) 先の取引が登録されておらず、かつ (c) 後の者が先の取引を知らなかったとき —— 「and」で結ばれるので、登録の無い許諾も、後の譲受人が知っていれば負けない。(4) は、登録の申請をした時点で (1)(a) の登録として扱う。12-04 の写し（要約の注）の読みと同じで、逐語で裏づけた。
+（注）版: 頁は "Latest available (Revised)"。"Patents Act 1977, Section 33 is up to date with all changes known to be in force on or before 28 November 2026. There are changes that may be brought into force at a future date."（未施行の変更の欄の 1 件は 56 条の改正で、33 条の語ではないと報告された）。
+（注）取得時刻は 2026-12-06 09:58:01〜10:00:09 UTC の間（前後の date -u の値）。ヘッダの Retrieved はその幅の中の 1 点。
