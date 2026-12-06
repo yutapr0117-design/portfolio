@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.6-GATE.md
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-12-04
-canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (合議の記録・議題 76) / LICENSES/ACD-1.5-GATE.md (写した元の門) / .github/scripts/_lib_gate_pin.py (Check 504)
+canonical-ref: LICENSES/ACD-1.6-CHANGELIST-2.md (合議の記録・議題 76) / LICENSES/ACD-1.5-GATE.md (写した元の門) / .github/scripts/_lib_gate_pin.py (Check 504)
 ---
 
 # LICENSES/ACD-1.6-GATE.md
@@ -37,7 +37,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (合議の記録・議題 76) / LI
 
 ## Touch points
 
-- `LICENSES/ACD-1.6-CHANGELIST.md`（合議の記録・議題 76）
+- `LICENSES/ACD-1.6-CHANGELIST-2.md`（合議の記録・議題 76）
 - `LICENSES/ACD-1.5-GATE.md`（写した元の門）
 - `.github/scripts/prepare_gate_reading.py`（`--new-gate`・`--check`・`--out`）
 - `.github/scripts/_lib_gate_pin.py`（Check 504）
