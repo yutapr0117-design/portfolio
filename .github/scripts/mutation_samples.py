@@ -611,16 +611,16 @@ _MUTATIONS_TAIL.append({
     "name": "Check 468ab: 草案の §7.4 が約束と名指す条の 5.3 を 4.1 に替える —— 本文が約束と呼ぶのに §8.2(c) の例外の列が名指さない条が"
             "できる。主語の型 (Dedicator covenants …) だけで約束を数えていた間は黙った (2026-12-05・統合の依頼・議題 90 の T209 の 3.1 の型)",
     "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
-    "find": "       5.3, and 7.5, and the undertaking in Section 10.4, as intended",  # 議題 90 (2026-12-06・7.4 に 3.1 と 10.4)
-    "replace": "       4.1, and 7.5, and the undertaking in Section 10.4, as intended",
+    "find": "       5.3, 7.5, and 7.6, and the undertaking in Section 10.4, as intended",  # 議題 95 (2026-12-07・7.4 に 7.6)
+    "replace": "       4.1, 7.5, and 7.6, and the undertaking in Section 10.4, as intended",
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
     "name": "Check 468ab: 草案の §8.2(c) の留保の肢が名指す 3.1 を 5.3 に替える —— §7.4 が約束と名指す §3.1 (将来の留保をしない) の違反まで §8.2 が"
             "免責する形になる。主語の型で 3.1 を拾えないので、#7947 の前は黙った (2026-12-06・議題 90 の D)",
     "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
-    "find": "            of Section 3.1, or for a transfer, exclusive licence, or security",
-    "replace": "            of Section 5.3, or for a transfer, exclusive licence, or security",
+    "find": "            breach of Section 3.1, or for a transfer, exclusive licence, or\n",  # 議題 94 (2026-12-07・8.2(c) の折り返し)
+    "replace": "            breach of Section 5.3, or for a transfer, exclusive licence, or\n",
     "check": CHECK,
 })
 
