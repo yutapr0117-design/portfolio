@@ -1,0 +1,32 @@
+Source: https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca0173
+Law: McCallum v Projector Films Pty Ltd (Liability Hearing) [2026] FCA 173 (Federal Court of Australia, Shariff J, 27 February 2026), section 10.3
+Articles: paragraphs [637], [648], [689], [690], [692], [693] (8 passages below)
+Retrieved: 2026-12-06 by Muse, with the browser, reading the page text.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 8ddf45c87d2f33fda0c01b2c20da117b8f6d72406171429b1701931a7449f6ae (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.5 draft Sections 2.5, 2.6; ACD-1.4 Sections 12.1, 12.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+
+----- begin fetched passages -----
+===== paragraph [637] (distinction between ss 195AW and 195AWA) =====
+1. "The distinction between ss 195AW and 195AWA is an important one. Whereas the former contemplates the right holder giving a general consent in relation to all acts or omissions, the latter requires specification of the relevant acts or omissions. It is an important distinction when considering the effect of a general waiver."
+
+===== paragraph [648] (construction of cl 6.2, first sentence) =====
+2. "Thus, in my view, on its proper construction, the first sentence of cl 6.2 is to be interpreted as meaning that Mr McCallum was seeking to renounce all his moral or other similar rights in the Documentary and the Development Materials to which he was entitled under any laws throughout the world forever. Properly construed, the first sentence of cl 6.2 is a general waiver of moral rights."
+
+===== paragraph [689] (general waiver inconsistent with Part IX) =====
+3. "For the foregoing reasons, it is my view that the scheme of Part IX is inconsistent with a right holder being able to grant a general waiver of moral rights and such a waiver would be contrary to the public policy reflected in that scheme."
+4. "I am not satisfied that the moral rights conferred by the Copyright Act may be waived in general terms."
+
+===== paragraph [690] (invalid to that extent; other waiver or estoppel not considered) =====
+5. "It follows that I am satisfied that the first sentence of cl 6.2 is invalid to the extent that it seeks to give rise to a general waiver of moral rights under the Copyright Act. It may have force in other jurisdictions, but those matters were not argued."
+6. "Further, as I mentioned at the outset of the analysis, I have not been called upon to consider whether some other form of waiver or estoppel as against the assertion of moral rights would be consistent with the Copyright Act."
+
+===== paragraph [692] (s 195AW all-acts consent question not decided) =====
+7. "It is notable that commentators have suggested that a consent to all or any acts or omissions giving rise to an infringement within the meaning of s 195AW may in effect amount to something akin to a general waiver: Lindgren K, Rothnie W and Lahore J, Copyright and Designs (LexisNexis Butterworths, 2004) at [48,195]. It is unnecessary to decide that question because that is not what the first sentence of cl 6.2 does."
+
+===== paragraph [693] (cl 6.2 first sentence is not that consent) =====
+8. "The difficulty with the respondent's contention is that the words of the clause do not say that Mr McCallum is consenting to all acts or omissions that would otherwise infringe any moral rights. Rather, in its terms, the first sentence of cl 6.2 is a blanket and general waiver by which the parties were agreeing that Mr McCallum would renounce all of his rights altogether."
+(Read in this retrieval: paragraphs [637]-[697] (section 10.3) and the caption, orders and table of contents at the head of the judgment. The rest of the judgment was not read, and the appeal position was not checked.)
