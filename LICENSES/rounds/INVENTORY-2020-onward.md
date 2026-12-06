@@ -392,5 +392,6 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-07 | 一次資料（OSI のサイト）| **McCoy Smith 氏の記事 *Patents and Open Source*（2025-12-04）→ スナップショット** | *"(with or without defensive termination provisions)"* と、CC0 の特許の除外への懸念を述べる。同じ記事は Apache-2.0 の防御的終了を肯定する |
 | 2026-03〜04 | `license-review` | **観測（2 つの提出への最初の返信 2 通・元のライセンスとの差、使う（使うと表明する）プロジェクト、手順の項目、何を達成したいか）** | `2026-03-to-04-license-review-first-questions-observed.txt` |
 | 2026-12-06 | デンマーク著作権法 | **観測（3 条・55 d 条・65 条 6 項・LOV 676 の該当の項を WIPO Lex の本文で・モデルを通した読み取りで byte でない）** | `2026-12-06-dk-ophavsret-lbk1093-s3-s65-s55d-lov676-snapshot.txt` |
+| 2026-12-06 | 英国の法 | **観測（英 1977 年特許法 33 条の逐語・legislation.gov.uk）** | `2026-12-06-uk-patents-act-1977-s33-verbatim-1-3c-4-snapshot.txt` |
 | 2026-12-06 | McCallum v Projector Films [2026] FCA 173 の 10.3 | **観測（判決の 10.3 の段落を連邦裁判所の公式の本文で・モデルを通した読み取りで byte でない）** | `2026-12-06-au-mccallum-2026-fca-173-s10-3-snapshot.txt` |
 | 2026-12-06 | ベネズエラ著作権法（WIPO Lex の英訳） | **観測（5 条第 2 段・58 条・60 条・英訳・スペイン語正文は照らしていない）** | `2026-12-06-ve-ley-derecho-autor-arts5-58-60-snapshot.txt` |
