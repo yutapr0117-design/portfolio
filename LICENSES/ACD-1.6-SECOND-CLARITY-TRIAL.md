@@ -653,6 +653,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(a)**。理由: 「この献呈が与えるもの」と「献呈者の他の行為から法が生じさせるもの」を語で分ける —— 受け手の救済を献呈の外で奪わない。errata E101（6.1 は黙示の付与の一般の禁止で受け手に狭い）の向きは、この献呈について保つ。逆側: +13・*supply* の範囲（無償の配布を含むか）は割れうる —— 逐条に「この献呈の下の配布を除く献呈者の販売・提供」。
 
+**追加の反例・条文候補（AI 起草・2026-12-07・未合議）**: (a) の supply に限定すると、販売以外の表示・約束・行為に基づく legal estoppel が落ちる。候補: 6.1 第1文の後に *"Nothing in this Dedication excludes any licence, estoppel, or other defence that the law supplies independently of this Dedication."* 反例: 権利者の個別の販売約束から生じる禁反言→保持、ACD の文言のみを根拠に明示範囲外の特許を主張→追加付与なし、第三者の権利→6.1 のまま。既存 E101 の「本文からの黙示付与はない」を維持。逆側: 独立性の争いは残るが、法が与える抗弁を ACD が奪う解釈を防ぐ。台帳 LH-75 の De Forest / TransCore 保存資料に照合すること。 語数・機械チェック未実行。
+
 **測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +13。ドシエの反例: *supply* は無償の配布も拾う読みが強い —— *"from the Dedicator's sale or other supply of an article, other than by making the Work available"* に。
 
 ## 61. T236 —— 8.1 の否認に「法の許す限り」が無い（台帳 LH-76・席 4 M5・席 1 17・議題 94）
