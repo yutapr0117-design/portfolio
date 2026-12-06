@@ -41,7 +41,7 @@ In ACD-1.4, a mirror may redistribute an unchanged copy without carrying a notic
 submits a Contribution becomes a Dedicator as to it, unless they state otherwise at the time of submission (§2.6).
 A Dedicator who includes material that this Dedication does not cover — because the person submitting it stated otherwise
 at the time of submission, or because §1.9 excludes it from being a Contribution — undertakes to identify it in a form that accompanies the Work (§2.6). That undertaking binds that Dedicator and
-*"imposes nothing upon You"*: a downstream mirror does not take it on by copying.
+*"imposes nothing upon You"*: a downstream mirror does not take it on by copying. The same words, read for a Dedicator who is also You (for example a project owner who includes another person's opted-out contribution), say that the undertaking binds that person and that nothing is imposed on that person; that clash, and the matching one in §15.1 (*"the least obligation upon You"*), are recorded as a defect that ACD-1.1 and ACD-1.4 brought in (`ACD-1.1-SELF-AUDIT.md`, the entry headed 3zj, in Japanese). The better reading is that the specific undertaking governs, and no lawyer has checked it.
 
 The following analysis tests those provisions against the [Open Source Definition](https://opensource.org/osd).
 
