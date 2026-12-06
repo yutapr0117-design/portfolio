@@ -107,8 +107,8 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       Patent Claim that Section 2.3 reaches, not every Patent Claim; Section
       8.2(c) names Section 7.5 (trial T219). (+5 words.)
 
-    * Clauses: 52 to 53. The number of the new clause is counted as a word in
-      the total but in no clause (trial T219). (+1 word.)
+    * Clauses: 52 to 54. The numbers of the two new clauses are counted as words
+      in the total but in no clause (trials T219 and T248). (+2 words.)
 
     * Sections 1.7, 2.3, 2.5(b), 7.2(b), and 7.5: the patent licence reaches a
       Patent Claim that the Dedicator controls when this Dedication is applied
@@ -273,6 +273,6 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Sections 7.4 and 7.6 (new): the Dedicator covenants to sign a document
       that a public register requires for a licence to be recorded; the covenant
       is subject to Section 8.2 and requires no identity to be made public
-      (trial T248). (+62 words.)
+      (trial T248). (+61 words.)
 
     * ACD-1.5: 3479 words, 52 clauses. This draft: 4628 words, 54 clauses.
