@@ -407,6 +407,11 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
                     hdr = re.search(r"ACD-(\d+\.\d+): (\d+) words, (\d+) clauses\. This draft: (\d+) words, (\d+) clauses\.", src_t)
                     if hdr:
                         break
+        if not hdr and chg_p.exists():
+            # 無いと黙る gate は RED にする (安全網の規律 (3)・2026-12-06): 議題 93 の分冊の後、要約の行を探す場所が古いままで
+            #   sync は「差 0」と言い、FROM-1.5 の語数は古いまま残った (#8123 で直した)。次に置き場所が動いたときに黙らない
+            errs.append(f"要約の行 (ACD-<前版>: N words, M clauses. This draft: …) が {drafts[0].name} にも {chg_p.name} にも、"
+                        "その案内の行が名指す冊にも無い —— 書き直す場所を見失っている (置き場所を動かしたなら length_sites を直す)")
         if hdr and (lic / f"ACD-{hdr.group(1)}.txt").exists():
             pb = (lic / f"ACD-{hdr.group(1)}.txt").read_text(encoding="utf-8").split(RULE, 1)[-1]
             prev = (len(pb.split()), len(set(re.findall(r"^  (\d+\.\d+) ", pb, re.M))))
