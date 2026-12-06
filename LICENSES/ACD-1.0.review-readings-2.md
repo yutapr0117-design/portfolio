@@ -501,7 +501,7 @@ census の候補の外の未読の会話の 1 本（"License-review Digest, Vol 
 | *"My personal view is that this revised version should not be characterized as an OSI-approved license, even if the revisions here are justifiably considered 'merely editorial'. You could say it's very similar to an OSI-approved license, and point out the degree of similarity."* | Richard Fontana 氏 2013-09-10 | **手順の材料（承認の後の版）。** Fontana 氏は、今回の改訂版を編集上の変更にとどまるとしても承認済みと呼ぶべきでなく、承認済み本文との類似性を説明できると個人の見解を述べた。ACD の §16.4（1.0 でも §16.4）が「名と識別子は 1 つの固定した本文を指し続ける」と書くのは、この版識別の考え方に合う。同時に、承認の後に ACD の版を改めれば、その版は改めて審査を要する |
 | [*"I think that's roughly right, though I'm open to alternative points of view. (I'd make an exception for cases where there is no "standard" license (i.e., the BSDs/MITs) where clarifying the default text we present can be a useful service to the community and doesn't make life substantially more difficult for those trying to handle the number of licenses out there.)"*](rounds/2013-09-license-review-miros-villa-roughly-right-observed.txt#L56-L61) | Luis Villa 氏 2013-09-11 | **同じ向き。** Villa 氏は異論に開かれていると断り、標準本文のない BSD・MIT 系について OSI の掲載文を明確にする場合を例外の候補に挙げた。この通は例外の範囲を確定する決定ではない。挙がった候補は標準の本文の無い BSD・MIT 系で、ACD はその候補に入らない |
 
-**読み。** 承認は特定の本文に付き、版を改めれば承認は引き継がれない。ACD が 1.0 から 1.4 まで版を重ねてきたことは、承認の後には「版ごとに審査」という費用に変わる。
+**読み。** この往復で Fontana 氏が問題にしたのは、改訂版を承認済みと表示できるかである。ACD で同じ問いが出たときは承認対象の本文と改訂箇所を示せる。すべての編集上の訂正が同じ再審査を要するか、その費用がどれほどかは、この往復では決まらない。
 
 **逆側。** 承認を受けた版で版の改めを止めれば、この費用は生じない。ただし欠陥が見つかったときに直せない（直せば未承認の版になる）。ACD の手順（凍結して次の版で直す）は、承認の後にはそのまま「次の版も出す」ことになり、`against.md` #320（短い間の版の多さ）の費用と重なる。
 
