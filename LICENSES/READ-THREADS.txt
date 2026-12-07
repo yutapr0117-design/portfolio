@@ -44,10 +44,10 @@
 1999-07-29	keeping patentable algorithm free	1999-07-31T17:00Z
 1999-07-31	Put it in laymen's terms	1999-08-02T00:07Z
 1999-08-01	Is this license open source?	1999-08-02T03:52Z
-1999-08-10	RFC soon on essay "Does Free Software Production in a Bazaar obey the Law of Diminishing R
+1999-08-10	RFC soon on essay "Does Free Software Production in a Bazaar obey the Law of Diminishing R	1999-08-22T22:41Z
 1999-08-10	RFC soon on essay "Does Free Software Production in a Bazaar obey the Law of Diminishing Returns?"	1999-08-22T22:41Z
 1999-08-11	Essay RFC delayed.	1999-09-11T07:26Z
-1999-08-16	RFC soon on essay "Does Free Software Production in a Bazaarobey the Law of Diminishing Re
+1999-08-16	RFC soon on essay "Does Free Software Production in a Bazaarobey the Law of Diminishing Re	1999-08-20T17:20Z
 1999-08-16	RFC soon on essay "Does Free Software Production in a Bazaarobey the Law of Diminishing Returns?"	1999-08-20T17:20Z
 1999-08-30	Oversimplifications in HtN	1999-09-10T04:28Z
 1999-08-30	support requirement	1999-08-31T22:44Z
@@ -319,8 +319,8 @@
 2004-12-15	For Approval: CDDL - license stewardship	2004-12-15T18:26Z
 2004-12-25	For Approval: MN Open Content License 1.0	2004-12-28T17:54Z
 2004-12-27	License Committee Report for December 2004	2005-01-12T18:34Z
-2005-01-05	question about copying small amounts of code from BSD, MIT o r Apache 1.1 licensed open so
-2005-01-05	question about copying small amounts of code from BSD, MIT or Apache 1.1 licensed open sou
+2005-01-05	question about copying small amounts of code from BSD, MIT o r Apache 1.1 licensed open so	2005-01-07T06:56Z
+2005-01-05	question about copying small amounts of code from BSD, MIT or Apache 1.1 licensed open sou	2005-01-06T15:38Z
 2005-01-05	question about copying small amounts of code from BSD, MIT or Apache 1.1 licensed open source...	2005-01-06T15:38Z
 2005-01-05	question about copying small amounts of code from BSD, MIT o r Apache 1.1 licensed open source...	2005-01-07T06:56Z
 2005-01-12	request feedback on a new licence profile	2005-01-12T20:37Z
@@ -491,7 +491,7 @@
 2007-11-01	Microsoft's Open Source Licenses	2007-11-03T20:45Z
 2007-11-01	Communication skills	2007-11-16T17:37Z
 2007-11-13	What should the License Result Communication Process be?	2007-11-14T20:17Z
-2007-11-13	GPL v3 FUD,
+2007-11-13	GPL v3 FUD,	2007-12-01T05:06Z
 2007-11-13	FOR APPROVAL: The license of Multics	2007-12-15T02:04Z
 2007-11-14	Improving the License Approval Proces	2007-11-15T08:13Z
 2007-11-15	Simplified BSD license	2007-11-16T06:29Z
