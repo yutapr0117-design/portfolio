@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_census_rows.py
 audience: ai, human, auditors
-last-updated: 2026-12-03
+last-updated: 2026-12-07
 canonical-ref: .github/scripts/census_decision_statements.py (re-export) / .github/scripts/checks_license_stated_counts.py (Check 498 (h)/(h2)) / LICENSES/READ-THREADS*.txt / LICENSES/THREAD-CANDIDATES*.txt
 ---
 
@@ -34,3 +34,5 @@ canonical-ref: .github/scripts/census_decision_statements.py (re-export) / .gith
 
 - 採掘・統合: 使い方は変わらない（`census_decision_statements.py threads` / `record_read.py`）。
 - 機械層: census がまた 950 行に近づいたら、次は `threads`（約 200 行）と規則・レビュー不在（`rules` / `noreview`）で分ける。
+
+2026-12-07: READ-THREADS の行に任意の 3 列目「どの通まで読んだか」（UTC の時刻）。record_read が書き（`--through`・省けば写しの最後の通）、読了の後に届いた通を読んだときは行の 3 列目だけを進める。census の threads は「読了の後に届いた通のある会話」と「3 列目の無い読了の行」を数え、ゲート 6c は前者が在れば止める（§1.522 の Apertus のスレッドの 5 通目が「読んだ」に隠れた型）。

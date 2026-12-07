@@ -194,6 +194,12 @@ def gate_6c() -> list[str]:
     read = {(k, d) for k, d, _t in read_rows(L)} & cand
     if len(cand) - len(read):
         out.append(f"未読のスレッドが {len(cand) - len(read)} 本ある (候補 {len(cand)} 本のうち {len(read)} 本を読んだ)")
+    # 読了の後に届いた通 (2026-12-07): 読んだ会話に、READ-THREADS の 3 列目 (どの通まで読んだか) より後の通が在れば未読と同じに止める
+    from census_decision_statements import conversations, late_after_read
+    from _lib_census_rows import read_throughs
+    late, _undated = late_after_read(conversations(), read_rows(L), read_throughs(L))
+    if late:
+        out.append(f"読了の後に届いた通のある会話が {len(late)} 本ある: " + "; ".join(f"{d} {t[:40]}" for d, t, _a, _b in late[:5]))
     _n, bad, pending = reflect_field_misses(L)
     if bad or pending:
         out.append(f"§1.242 以降の節の反映の欄が欠けるか未定: {len(bad)} 件・未定 {len(pending)} 件")

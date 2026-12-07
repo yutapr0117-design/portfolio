@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/census_decision_statements.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-07
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (§1.140 が rules の出力を読んだ記録) / LICENSES/AUDIT-LEDGER.md
 ---
 
@@ -94,3 +94,5 @@ OSI の 2 つのリストのアーカイブ全数から、決める側の発言�
 **「途中に決める側」を出来事の形に絞った（2026-11-12・portfolio-00 の測定）**: 82 本のうち 68 本は bare の *approved*（*OSI-approved licenses*・仮定の *would be approved*）だけで入っていた。途中の通には `DECISION_EVENT`（*was / has been … approved / rejected*、*the board / we / the OSI has … approved / rejected*、*board resolution*、*resolved that* など）だけを当てる。最初の通が決める側という強い条件がある「決める側の文書の形」は `DECISION` のまま（絞ると 6 本が落ちた）。絞った日の main で途中の側は 82 → 12 件。
 
 **ヘッダの構文（2026-12-01）**: `field` は RFC 5322 §§2.2.3 / 3.6 / 4.5 の大文字小文字・コロン後の空白なしや tab・折返しを受け付ける。From / Date / Subject / Message-ID の同じ値を表記だけで欠落させず、本文中の同名行と X-From は読まない。Check 489 が合成ヘッダの8対照を実行する。現アーカイブ全体の新しい件数はこの修正だけから推測せず、取得物で再測定する。
+
+2026-12-07: READ-THREADS の行に任意の 3 列目「どの通まで読んだか」（UTC の時刻）。record_read が書き（`--through`・省けば写しの最後の通）、読了の後に届いた通を読んだときは行の 3 列目だけを進める。census の threads は「読了の後に届いた通のある会話」と「3 列目の無い読了の行」を数え、ゲート 6c は前者が在れば止める（§1.522 の Apertus のスレッドの 5 通目が「読んだ」に隠れた型）。
