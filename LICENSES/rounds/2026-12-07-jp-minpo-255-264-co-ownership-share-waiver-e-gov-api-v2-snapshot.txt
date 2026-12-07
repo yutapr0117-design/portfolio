@@ -1,0 +1,20 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_255&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_264&law_full_text_format=json
+Law: 民法（明治二十九年法律第八十九号）
+Articles: 第二百五十五条, 第二百六十四条 (2 sections below; 2 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-07 03:24:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 13a50b3eb0d4efd841287498aeda2c1cc1d253c4ba967aeae5e7e990d2697896 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.3, 2.1, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 民法 第二百五十五条 (持分の放棄及び共有者の死亡) =====
+「共有者の一人が、その持分を放棄したとき、又は死亡して相続人がないときは、その持分は、他の共有者に帰属する。」
+===== 民法 第二百六十四条 (準共有) =====
+「この節（第二百六十二条の二及び第二百六十二条の三を除く。）の規定は、数人で所有権以外の財産権を有する場合について準用する。ただし、法令に特別の定めがあるときは、この限りでない。」
+（注）出典: e-Gov 法令 API 第 2 版 law_data/129AC0000000089?elm=MainProvision-Article_255 と Article_264（HTTP 200・JSON）。版: law_revision_id "129AC0000000089_20260624_508AC0000000045"・current_revision_status "CurrentEnforced"（民法等の一部を改正する法律・2026-06-24 施行）。各条は 1 項で、文は 125 字以内なので 1 片ずつ返った。
+（注）読み（台帳 LH-68・T233）: 264 条は共有の節（262 条の 2・262 条の 3 を除く）を所有権以外の財産権の準共有に準用する —— 著作権・特許権の共有に 255 条が及ぶ（ただし書の「法令に特別の定め」は、著作権法 65 条・特許法 73 条が行使と処分の同意を定める所で、持分の放棄の帰属についての定めは写しの範囲に無い）。1 人の共有者の献呈が持分の放棄と読まれれば、持分は公衆でなく他の共有者に帰属する —— 独 UrhG 8 条 4 項・韓 48 条 3 項と同じ型で、3 法域目。逆側: 献呈を「放棄」でなく許諾と不行使の約束と読めば 255 条は当たらない（ACD は 2.1 の放棄と 2.2・2.3 の許諾を並べる）。判例の写しは無い。
+（注）取得時刻は 2026-12-07 03:20:34〜03:27:34 UTC の間（前後の date -u の値・4 本を並べて取った）。ヘッダの Retrieved はその幅の中の 1 点。
