@@ -292,6 +292,8 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 > mirroring, and forking are all ordinary uses. If You are also a Dedicator of material in that
 > distribution, Section 4.5's last sentence does not permit You to impose on that material
 > anything Section 5 forbids. Section 10.1 likewise excepts Your capacity as a Dedicator.
+> Keeping the original notice in place is not, by itself, a statement that You dedicate Your own
+> changes or additions. If You want them dedicated, put Your own notice on them; if You do not, mark them.
 
 **ただし §4.6** —— あなたが付けた条件は「あなたが与えるもの」を規律し、Dedicator が既に与えたものを狭めず、
 **受領者と本 Dedication の関係を切らない**。fork を閉じた条件で配っても、元の Work に
