@@ -413,7 +413,7 @@ MUTATIONS_ARCHIVE7 = [
     "name": "Check 498 (h): READ-THREADS.txt から読了の行を 1 つ消す —— AS-OF の 3 つの数は和が合ったまま残り、旧版 (同じ文の中の"
             "算術だけ) は読了の一覧と AS-OF の食い違いを見なかった (2026-11-15・2f が気付き 50 が提案)",
     "file": ROOT / "LICENSES" / "READ-THREADS.txt",
-    "find": "1999-04-24\tAPSL 1.1 certification...\n",
+    "find": "1999-04-24\tAPSL 1.1 certification...\t1999-04-26T03:29Z\n",
     "replace": "",
     "check": CHECK,
 },
@@ -421,8 +421,8 @@ MUTATIONS_ARCHIVE7 = [
     "name": "Check 498 (h): 2010 年以後に始まった会話の行を READ-THREADS.txt (2009 年まで) にも置く —— 読了の集合も件数も変わらない"
             "ので、年の照合が無ければ通り、record_read の重複の照合 (書く file の中だけ) もすり抜ける (2026-11-16・年で 2 つに分けたとき)",
     "file": ROOT / "LICENSES" / "READ-THREADS.txt",
-    "find": "2009-12-08\tOKL4 license\n",
-    "replace": "2009-12-08\tOKL4 license\n2010-01-19\tmove licenses to voluntarily retired list?\n",
+    "find": "2009-12-08\tOKL4 license\t2009-12-19T12:20Z\n",
+    "replace": "2009-12-08\tOKL4 license\t2009-12-19T12:20Z\n2010-01-19\tmove licenses to voluntarily retired list?\n",
     "check": CHECK,
 },
     {
