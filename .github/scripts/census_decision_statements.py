@@ -576,6 +576,7 @@ GAP_DAYS = 90
 
 # 読了と候補の一覧の file の選び方・行の読み方・入力の揃い (2026-11-16〜) は _lib_census_rows.py へ分けた (2026-12-03・Check 52)。
 #   同じ名をここから re-export する (candidate_rows の source は上の定義の指紋に入るので、移した先で 1 字も変えていない)
+from _lib_census_rows import conv_for, late_after_read  # noqa: E402,F401 (2026-12-08 に移した・本体 952 行で Check 52)
 from _lib_census_rows import (READ_THREADS_SPLIT, _list_rows, candidate_rows, read_rows, read_threads_file_for,  # noqa: E402,F401
                               read_threads_files, reading_inventory_problems, split_file_for, split_files, split_rows)
 
@@ -662,58 +663,6 @@ def message_key(sender, date, body, message_id):
     if len(mids) == 1:
         return ("message-id", mids[0])
     return ("content", sender, _when(date) or date, " ".join(body.split()))
-
-
-def conv_for(convs, key, date):
-    """読了の行 (件名の key・会話の始まりの日付) が指す会話。key が完全に一致する会話が無ければ、行の key で始まる key の会話のうち
-    始まりの日付が同じものが 1 つだけのとき、それに当てる (2026-12-08・統合の依頼): READ-THREADS の件名は途中で切れているか、
-    後置き (*, was For Approval: MLL …*) を落とした形があり、backfill で 7 行が当たらなかった。2 つ以上に当たれば当てない。
-    AS-OF の件数を数える側 (threads の to_conv) は変えない。
-
-    >>> convs = {"gpl v3 fud was for approval mll": [("2007-11-13", None, [])], "gpl v3 fud other": [("2008-01-01", None, [])]}
-    >>> conv_for(convs, "gpl v3 fud", "2007-11-13")[0]
-    '2007-11-13'
-    >>> conv_for({"a b c d": [("2020-01-01", None, [])], "a b c e": [("2020-01-01", None, [])]}, "a b c", "2020-01-01") is None
-    True
-    """
-    exact = next((c for c in convs.get(key, []) if c[0] == date), None)
-    if exact is not None or len(key) < 6:
-        return exact
-    hits = [c for k, cs in convs.items() if k != key and k.startswith(key) for c in cs if c[0] == date]
-    return hits[0] if len(hits) == 1 else None
-
-
-def late_after_read(convs, read_rows_, throughs):
-    """読了の後に届いた通のある会話 [(始まり, 件名, どの通まで, 最後の通)] と、どの通まで読んだかの無い読了の行の数
-    (2026-12-07・統合の依頼): 読了はスレッドの単位なので、読んだ後に届いた通は「読んだ」に入ったまま見えなかった。
-
-    >>> import datetime as dt
-    >>> u = dt.timezone.utc
-    >>> convs = {"k": [("2026-12-01", dt.datetime(2026, 12, 3, 4, 4, tzinfo=u), [])]}
-    >>> late_after_read(convs, [("k", "2026-12-01", "Apertus")], {("k", "2026-12-01"): "2026-12-03T01:40Z"})
-    ([('2026-12-01', 'Apertus', '2026-12-03T01:40Z', '2026-12-03T04:04Z')], 0)
-    >>> late_after_read(convs, [("k", "2026-12-01", "Apertus")], {("k", "2026-12-01"): "2026-12-03T04:04Z"})
-    ([], 0)
-    >>> late_after_read(convs, [("k", "2026-12-01", "Apertus")], {})
-    ([], 1)
-    >>> secs = {"k": [("2026-12-01", dt.datetime(2026, 12, 3, 4, 4, 59, tzinfo=u), [])]}
-    >>> late_after_read(secs, [("k", "2026-12-01", "Apertus")], {("k", "2026-12-01"): "2026-12-03T04:04Z"})
-    ([], 0)
-    """
-    late, undated = [], 0
-    for key, date, title in read_rows_:
-        through = throughs.get((key, date))
-        conv = conv_for(convs, key, date)
-        if not through:
-            undated += 1
-            continue
-        if conv is None or conv[1] is None:
-            continue
-        t = datetime.datetime.strptime(through.rstrip("Z"), "%Y-%m-%dT%H:%M:%S" if through.count(":") == 2 else "%Y-%m-%dT%H:%M")
-        # 3 列目は分の単位なので、通の時刻も分へ切って比べる (同じ分の通を「後」と数えない・2026-12-07: 秒で比べて 928 件を誤って数えた)
-        if conv[1].astimezone(datetime.timezone.utc).replace(second=0, microsecond=0) > t.replace(tzinfo=datetime.timezone.utc):
-            late.append((date, title, through, conv[1].astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")))
-    return late, undated
 
 
 def threads(out):
