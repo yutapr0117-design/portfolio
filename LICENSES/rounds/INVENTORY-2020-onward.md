@@ -110,6 +110,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-30 | ドイツ連邦通常裁判所の判決 | **観測（BGH I ZR 69/08 Vorschaubilder I の Leitsatz c) と同意・撤回の段・RWS の判決の写しの PDF から字を取り出した）** | `2026-11-30-de-bgh-i-zr-69-08-vorschaubilder-einwilligung-snapshot.txt` |
 | 2026-11-30 | Washington Legislature（州制定法） | RCW 62A.1-201(b)(10) 顕著性の事情全体・裁判所の判断（短い原文片） | `2026-11-30-us-conspicuousness-scope-snapshot.txt` |
 | 2026-12-01 | 米国連邦巡回区 | **観測（TransCore v. ETC（Fed. Cir. 2009）の判決 PDF から手元で取り出した判示 6 文・無条件の訴えない約束は販売を authorize し消尽を起こす・形でなく何を authorize するかを問う・FAQ の特許の判例の段の法源）** | `2026-12-01-us-transcore-v-etc-2009-fed-cir-exhaustion-covenant-snapshot.txt` |
+| 2026-12 | `license-discuss` | **観測（license-discuss から 1 通・Roland Turner 氏 2026-12-03・参照で取り込む変えられる条件）** | `2026-12-license-discuss-apertus-aup-turner-incorporation-by-reference-observed.txt` |
 | 2026-12-03 | ベルギー下院の採択文 | **観測（ベルギー 2022-06-19 の法の第 4 条・第 5 条・下院の第 2 読会の採択文の PDF から手元で取り出した逐語・官報の公布文は照らしていない）** | `2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt` |
 | 2026-12-04 | 英国の制定法 | **観測（CDPA 1988 s.101・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt` |
 | 2026-12-05 | 日本の法律 | **観測（著作権法 95 条・二次使用料・WebFetch の逐語）** | `2026-12-05-jp-chosakukenho-95-secondary-use-fee-snapshot.txt` |
