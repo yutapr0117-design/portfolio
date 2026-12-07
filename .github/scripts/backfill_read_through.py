@@ -38,7 +38,7 @@ def first_added(root: Path = ROOT) -> dict[str, int]:
 
 def plan(root: Path = ROOT) -> tuple[list[tuple[Path, int, str, str, float]], list[str]]:
     """[(file, 行番号, 旧い行, 新しい行, commit と最後の通の差 (時間))] と、埋められない行。"""
-    from census_decision_statements import conversations, title_key
+    from census_decision_statements import conv_for, conversations, title_key
     from _lib_census_rows import _split, split_files
     convs = conversations()
     added = first_added(root)
@@ -53,7 +53,7 @@ def plan(root: Path = ROOT) -> tuple[list[tuple[Path, int, str, str, float]], li
             if through:
                 continue
             ct = added.get(f"{date}\t{title}")
-            conv = next((c for c in convs.get(title_key(title), []) if c[0] == date), None)
+            conv = conv_for(convs, title_key(title), date)  # 切れた件名・後置きを落とした件名は前方一致で 1 つに決まるとき (2026-12-08)
             if ct is None or conv is None:
                 skipped.append(f"{date}\t{title[:60]} ({'commit が見つからない' if ct is None else '写しに会話が無い'})")
                 continue
