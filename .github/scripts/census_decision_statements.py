@@ -664,6 +664,25 @@ def message_key(sender, date, body, message_id):
     return ("content", sender, _when(date) or date, " ".join(body.split()))
 
 
+def conv_for(convs, key, date):
+    """読了の行 (件名の key・会話の始まりの日付) が指す会話。key が完全に一致する会話が無ければ、行の key で始まる key の会話のうち
+    始まりの日付が同じものが 1 つだけのとき、それに当てる (2026-12-08・統合の依頼): READ-THREADS の件名は途中で切れているか、
+    後置き (*, was For Approval: MLL …*) を落とした形があり、backfill で 7 行が当たらなかった。2 つ以上に当たれば当てない。
+    AS-OF の件数を数える側 (threads の to_conv) は変えない。
+
+    >>> convs = {"gpl v3 fud was for approval mll": [("2007-11-13", None, [])], "gpl v3 fud other": [("2008-01-01", None, [])]}
+    >>> conv_for(convs, "gpl v3 fud", "2007-11-13")[0]
+    '2007-11-13'
+    >>> conv_for({"a b c d": [("2020-01-01", None, [])], "a b c e": [("2020-01-01", None, [])]}, "a b c", "2020-01-01") is None
+    True
+    """
+    exact = next((c for c in convs.get(key, []) if c[0] == date), None)
+    if exact is not None or len(key) < 6:
+        return exact
+    hits = [c for k, cs in convs.items() if k != key and k.startswith(key) for c in cs if c[0] == date]
+    return hits[0] if len(hits) == 1 else None
+
+
 def late_after_read(convs, read_rows_, throughs):
     """読了の後に届いた通のある会話 [(始まり, 件名, どの通まで, 最後の通)] と、どの通まで読んだかの無い読了の行の数
     (2026-12-07・統合の依頼): 読了はスレッドの単位なので、読んだ後に届いた通は「読んだ」に入ったまま見えなかった。
@@ -684,7 +703,7 @@ def late_after_read(convs, read_rows_, throughs):
     late, undated = [], 0
     for key, date, title in read_rows_:
         through = throughs.get((key, date))
-        conv = next((c for c in convs.get(key, []) if c[0] == date), None)
+        conv = conv_for(convs, key, date)
         if not through:
             undated += 1
             continue
