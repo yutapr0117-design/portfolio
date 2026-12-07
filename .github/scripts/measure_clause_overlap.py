@@ -277,6 +277,11 @@ _REL_PERMIT = re.compile(r"\b(?:that|which|whom)\s+(?:the |a |an |any |that |eac
                          r"(?: or (?:becomes?|will be|may become))? (?:permitted|allowed|entitled|authori[sz]ed)\b", re.I)
 
 
+# 行為や文書を主語にして、それが何に当たりうるかを言う may (「an act that this Dedication permits may accept it」・「may constitute」)
+#   は、誰にも許しを与えない可能性の may (2026-12-08・議題 97 の T258 の測りで、許可の声と数えた誤検出)
+_MAY_CHAR = re.compile(r"\bmay (?:accept|constitute|amount to|count as|be treated as|operate as)\b", re.I)
+
+
 def permit_count(s: str) -> int:
     """許可の声の数。比較の句 "as <名詞句> may …" と関係節の中の "is entitled" ほかを先に外してから数える。
 
@@ -284,6 +289,10 @@ def permit_count(s: str) -> int:
     0
     >>> permit_count("a right which a licensee is permitted to use")
     0
+    >>> permit_count("an act that this Dedication permits may accept it")
+    0
+    >>> permit_count("You may distribute the Work")
+    1
 
     >>> permit_count("exclusively licensed if the licensee is entitled to enforce it")
     1
@@ -292,7 +301,7 @@ def permit_count(s: str) -> int:
     >>> permit_count("in which they hold or may hold rights")
     0
     """
-    return len(_PERMIT.findall(_REL_PERMIT.sub(" ", _AS_MAY.sub(" ", s))))
+    return len(_PERMIT.findall(_MAY_CHAR.sub(" ", _REL_PERMIT.sub(" ", _AS_MAY.sub(" ", s)))))
 
 
 def changed_sentences(cb: dict[str, str], ca: dict[str, str]) -> list[tuple[str, str]]:
