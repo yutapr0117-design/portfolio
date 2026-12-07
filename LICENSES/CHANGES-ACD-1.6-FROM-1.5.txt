@@ -275,4 +275,34 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       is subject to Section 8.2 and requires no identity to be made public
       (trial T248). (+61 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 4628 words, 54 clauses.
+    * Section 10.4: a statement withholding any part of what this Dedication
+      gives withholds all of it for the person on whose behalf it is made, and
+      does not affect another person's application of this Dedication (trial
+      T253). (+19 words.)
+
+    * Section 1.11: the notice of the place is one available to the person
+      submitting the material before it is submitted (trial T254). (+11 words.)
+
+    * Section 7.5: the covenant also reaches a right on which rests, when it is
+      transferred or licensed, a claim that Section 2.5(d) reaches (trial T255).
+      (+17 words.)
+
+    * Section 10.2: a narrower notice placed by another with the Dedicator's
+      authority counts as the Dedicator's (trial T256). (+6 words.)
+
+    * Section 4.2: so far as the law requires acceptance for a licence in
+      Section 2.2 or 2.3 to arise, this Dedication is an offer to everyone that
+      is not revocable, the Dedicator waives notice of acceptance, and an act
+      that this Dedication permits may accept it (trial T258). (+44 words.)
+
+    * Section 2.5(d): the contract that limits assistance is measured as it
+      stood when the Dedicator applied this Dedication (trial T259). (+1 words.)
+
+    * Section 2.3: the licence reaches a Patent Claim at any later time when the
+      Dedicator controls it, not only when it first does (trial T260). (+4
+      words.)
+
+    * Section 1.7: the Dedicator owns or controls a claim when it applies this
+      Dedication or at any later time (trial T260). (+5 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 4735 words, 54 clauses.
