@@ -1,0 +1,18 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/21757
+Law: 中华人民共和国民法典（2020 年 5 月 28 日採択・2021 年 1 月 1 日施行）
+Articles: 第四百九十八条 (1 sections below; 1 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-07 03:26:31 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 4676201e0b2b4ce35f9faacc0e43364a7a1887ce9506e1b4a013c9cf9c4e4709 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 8.1, 8.2, 9.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 民法典 第四百九十八条 (格式条款的解释) =====
+「对格式条款的理解发生争议的，应当按照通常理解予以解释。对格式条款有两种以上解释的，应当作出不利于提供格式条款一方的解释。格式条款和非格式条款不一致的，应当采用非格式条款。」
+（注）取り出し: WIPO Lex の details/21757（"Year of Version 2021"・2021-01-01 施行）の中国語の本文の PDF（cn417zh_1.pdf）を、取得の道具が保存した bytes から repo の pdf_text.py で手元で取り出した（字化け 0・空白を詰めた）。PDF の bytes の sha256 は cb631e06c8d3a9d2821fe7a73d3f0c08168b42ead99661fb7b616c9a0df9146c（1,221,160 バイト・保存は 2026-12-07 03:26:31 UTC）。同じ取り出しの 496 条は、12-05 の写し（rounds/2026-12-05-cn-civil-code-496-497-992-standard-terms-personality-snapshot.txt）の語と照らした。
+（注）見出しの「格式条款的解释」は、この写しで条の中身から付けた名で、法典の条に見出しは無い。
+（注）読み（台帳 LH-13・席 4 M2）: 約款の解釈に争いがあれば通常の理解で解し、二通り以上に読めれば提供した側に不利に解し、約款と個別の条項が食い違えば個別の条項による。ACD を約款と読む場合、読みの割れる所は献呈者に不利に（受け手に有利に）解される —— 9.1 の「最も広い許しと最も少ない義務」の読みと同じ向き（有利）。逆側: 8.1・8.2 の免責の語が割れれば、献呈者に不利に（免責を狭く）解される。献呈が「合同（契約）」に当たるか、単独の行為かは、この写しでは決まらない。
+（注）取得時刻は 2026-12-07 03:20:34〜03:27:34 UTC の間（前後の date -u の値・4 本を並べて取った）。ヘッダの Retrieved はその幅の中の 1 点。
