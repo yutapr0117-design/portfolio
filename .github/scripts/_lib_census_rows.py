@@ -10,6 +10,7 @@ read_rows, candidate_rows, split_files …` の利用側 (Check 498 (h)/(h2)・g
 """
 from __future__ import annotations
 
+import re
 import datetime
 import sys
 
@@ -62,16 +63,43 @@ def candidate_rows(licenses=None):
     return split_rows("THREAD-CANDIDATES", licenses)
 
 
+# 読了の行の任意の 3 列目「どの通まで読んだか」(最後に読んだ通の時刻・UTC・2026-12-07・統合の依頼): 読了の後に同じ会話へ届いた通を
+#   census が「読了の後の通」として数える (§1.522 の Apertus のスレッドで、4 通を読んだ後の 5 通目が見えなかった)
+THROUGH = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z")
+
+
+def _split(line):
+    """(日付, 件名, どの通まで読んだか|None)。3 列目は時刻の形のときだけ (件名にタブが在っても件名に残す)。"""
+    date, rest = line.rstrip("\n").split("\t", 1)
+    title, _sep, tail = rest.rpartition("\t")
+    if _sep and THROUGH.fullmatch(tail.strip()):
+        return date, title, tail.strip()
+    return date, rest, None
+
+
 def _list_rows(path):
     """READ-THREADS.txt / THREAD-CANDIDATES.txt の行 [(件名の key, 日付, 件名)] (会話ごとに 1 行・同じ件名は複数行ありうる)。"""
     rows = []
     if path.exists():
         for line in open(path, encoding="utf-8"):
             if line.strip() and not line.startswith("#") and "\t" in line:
-                date, title = line.rstrip("\n").split("\t", 1)
+                date, title, _through = _split(line)
                 if len(_host().title_key(title)) >= 6:
                     rows.append((_host().title_key(title), date, title))
     return rows
+
+
+def read_throughs(licenses=None):
+    """{(件名の key, 日付): どの通まで読んだか} —— 3 列目を持つ読了の行だけ。"""
+    out = {}
+    for path in split_files("READ-THREADS", licenses):
+        if path.exists():
+            for line in open(path, encoding="utf-8"):
+                if line.strip() and not line.startswith("#") and "\t" in line:
+                    date, title, through = _split(line)
+                    if through:
+                        out[(_host().title_key(title), date)] = through
+    return out
 
 
 def reading_inventory_problems(licenses=None):

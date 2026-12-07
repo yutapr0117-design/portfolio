@@ -664,6 +664,35 @@ def message_key(sender, date, body, message_id):
     return ("content", sender, _when(date) or date, " ".join(body.split()))
 
 
+def late_after_read(convs, read_rows_, throughs):
+    """読了の後に届いた通のある会話 [(始まり, 件名, どの通まで, 最後の通)] と、どの通まで読んだかの無い読了の行の数
+    (2026-12-07・統合の依頼): 読了はスレッドの単位なので、読んだ後に届いた通は「読んだ」に入ったまま見えなかった。
+
+    >>> import datetime as dt
+    >>> u = dt.timezone.utc
+    >>> convs = {"k": [("2026-12-01", dt.datetime(2026, 12, 3, 4, 4, tzinfo=u), [])]}
+    >>> late_after_read(convs, [("k", "2026-12-01", "Apertus")], {("k", "2026-12-01"): "2026-12-03T01:40Z"})
+    ([('2026-12-01', 'Apertus', '2026-12-03T01:40Z', '2026-12-03T04:04Z')], 0)
+    >>> late_after_read(convs, [("k", "2026-12-01", "Apertus")], {("k", "2026-12-01"): "2026-12-03T04:04Z"})
+    ([], 0)
+    >>> late_after_read(convs, [("k", "2026-12-01", "Apertus")], {})
+    ([], 1)
+    """
+    late, undated = [], 0
+    for key, date, title in read_rows_:
+        through = throughs.get((key, date))
+        conv = next((c for c in convs.get(key, []) if c[0] == date), None)
+        if not through:
+            undated += 1
+            continue
+        if conv is None or conv[1] is None:
+            continue
+        t = datetime.datetime.strptime(through.rstrip("Z"), "%Y-%m-%dT%H:%M:%S" if through.count(":") == 2 else "%Y-%m-%dT%H:%M")
+        if conv[1] > t.replace(tzinfo=datetime.timezone.utc):
+            late.append((date, title, through, conv[1].astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")))
+    return late, undated
+
+
 def threads(out):
     listed = subprocess.check_output(["git", "-C", str(REPO), "ls-files", "LICENSES"], text=True).split()
     seen_in_dossier = set()
@@ -791,6 +820,12 @@ def threads(out):
     #   書けるようにする (語の当たりの数は、候補の閾値 8 を越えた分だけ「読まずにドシエに語が入った」ことを示す)
     for r in sorted((r for r in kept if not is_read(r)), key=lambda r: r["start"]):
         print(f"  候補の外・未読: {r['start']}\t{r['title']}  (ドシエの語 {r['dossier_hits']}・決める側の語 {r['decider_words']})")
+    from _lib_census_rows import read_throughs
+    late, undated = late_after_read(convs, read_rows(), read_throughs())
+    print(f"読了の後に届いた通のある会話 {len(late)} 件（READ-THREADS の 3 列目より後の通・ゲート 6c が止める）・"
+          f"どの通まで読んだかの無い読了の行 {undated} 行（判定しない）")
+    for d, title, through, last in late:
+        print(f"  読了の後の通: {d}\t{title}  ({through} まで読んだ・最後の通 {last})")
     print(f"READ-THREADS の行で、日付が会話の始まりと違う {len(off)} 行（期間内の日付だけ会話へ対応づけた）" + ("" if not off else ""))
     for o in off:
         print(f"  {o}")

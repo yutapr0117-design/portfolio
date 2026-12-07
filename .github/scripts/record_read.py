@@ -227,6 +227,7 @@ def main(argv: list[str]) -> int:
     # 記録の日付は UTC の約束 (OSI-EVENTS と同じ)。JST の朝やローカルの日付で 1 日ずれて止まらないように (2026-12-03・採掘の指摘)
     today = utc_today()
     ap.add_argument("--date", default=today.isoformat(), help="読了日 (YYYY-MM-DD・UTC の実行日以前)")
+    ap.add_argument("--through", help="どの通まで読んだか (UTC・2026-12-03T04:04Z)。省けば、写しの中のその会話の最後の通の時刻 (2026-12-07)")
     ap.add_argument("--dry-run", action="store_true")
     o = ap.parse_args(argv)
     if not o.no_thread and not (o.start and o.subject):
@@ -261,6 +262,7 @@ def record_in_tree(o: argparse.Namespace, root: Path, env: dict[str, str]) -> in
     # 書く file は会話の始まりの年で選ぶ (2026-11-16 に 2 つに分けた)。--no-thread は行を足さない
     rt = read_threads_file_for(o.start or "0000", L)
     rtt = rt.read_text(encoding="utf-8")
+    advanced = False
     if not o.no_thread:
         # --start は census の会話の始まりの日付 (THREAD-CANDIDATES の行の日付) でなければならない (Check 498 (h) は
         #   (件名の key, 日付) の組で照らす)。最初の通の日付 (アーカイブの月の境で別の日になる) を渡すと、候補の外の
@@ -276,12 +278,34 @@ def record_in_tree(o: argparse.Namespace, root: Path, env: dict[str, str]) -> in
         if not same:
             print("注意: この件名は THREAD-CANDIDATES に無い。取得済みの会話との一致を確認し、候補外の読了として記録する。件数は census で確かめる")
             outside_read = True
-        row = f"{o.start}\t{o.subject}"
+        # どの通まで読んだか (3 列目・2026-12-07): 読了の後に同じ会話へ届いた通を census が数え、ゲート 6c が止める
+        through = o.through
+        if not through:
+            from census_decision_statements import conversations
+            conv = next((c for c in conversations().get(title_key(o.subject), []) if c[0] == o.start), None)
+            if conv and conv[1] is not None:
+                import datetime as _dt
+                through = conv[1].astimezone(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        from _lib_census_rows import THROUGH, read_throughs
+        if through and not THROUGH.fullmatch(through):
+            print(f"STOP: --through は 2026-12-03T04:04Z の形 (UTC): {through}")
+            return 2
+        row = f"{o.start}\t{o.subject}" + (f"\t{through}" if through else "")
         if (title_key(o.subject), o.start) in {(k, d) for k, d, _t in read_rows(L)}:
-            print(f"STOP: READ-THREADS に既に在る: {row}")
-            return 1
+            old = read_throughs(L).get((title_key(o.subject), o.start))
+            if not through or (old and old >= through):
+                print(f"STOP: READ-THREADS に既に在る: {row}" + (f" (どの通まで: {old})" if old else ""))
+                return 1
+            # 読了の後に届いた通を読んだ: 行の 3 列目だけを進める (行は足さない・件数は動かない)
+            lines = rtt.split("\n")
+            i = next(i for i, ln in enumerate(lines) if ln.startswith(f"{o.start}\t") and title_key(ln.split("\t")[1]) == title_key(o.subject))
+            lines[i] = row
+            rtt = "\n".join(lines)
+            print(f"どの通まで読んだかを進めた: {old or '(無し)'} → {through}")
+            advanced = True  # 下の差し込みを飛ばす
         # 並べ直さずに、日付が新しい行より前の位置へ 1 行だけ差し込む (全体を並べ直すと同じ日付の行の順が動き、
         #   差分が 31 行になった・2026-11-15 の試し)
+    if not o.no_thread and not advanced:
         lines = rtt.split("\n")
         at = next((i for i, ln in enumerate(lines) if ln and not ln.startswith("#") and ln[:10] > o.start), None)
         if at is None:
