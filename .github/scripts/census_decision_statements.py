@@ -927,4 +927,7 @@ if __name__ == "__main__":
         sys.exit(1 if errors else 0)
     if len(sys.argv) not in (3, 4) or sys.argv[1] not in ("rules", "threads", "noreview") or sys.argv[3:] not in ([], ["--pin"]):
         sys.exit(__doc__)
+    # 出力の名が「--」で始まるのは、旗を出力の位置へ置いた形 (2026-12-08・採掘: `threads --pin` で repo の直下に --pin* の 5 file を書いた)
+    if sys.argv[2].startswith("-"):
+        sys.exit(f"STOP: 出力の名 {sys.argv[2]!r} が「-」で始まる —— 用法は `{sys.argv[1]} <出力.json> [--pin]` (出力を先に・--pin は後)")
     {"rules": rules, "threads": threads, "noreview": noreview}[sys.argv[1]](sys.argv[2])
