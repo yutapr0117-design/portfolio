@@ -394,6 +394,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-03〜04 | `license-review` | **観測（2 つの提出への最初の返信 2 通・元のライセンスとの差、使う（使うと表明する）プロジェクト、手順の項目、何を達成したいか）** | `2026-03-to-04-license-review-first-questions-observed.txt` |
 | 2026-12-06 | デンマーク著作権法 | **観測（3 条・55 d 条・65 条 6 項・LOV 676 の該当の項を WIPO Lex の本文で・モデルを通した読み取りで byte でない）** | `2026-12-06-dk-ophavsret-lbk1093-s3-s65-s55d-lov676-snapshot.txt` |
 | 2026-12-07 | 日本の法 | **観測（民法 255 条・264 条・e-Gov 法令 API 第 2 版・現行の版）** | `2026-12-07-jp-minpo-255-264-co-ownership-share-waiver-e-gov-api-v2-snapshot.txt` |
+| 2026-12-07 | 米国の法 | **観測（米 18 U.S.C. 1030 (a)(2)・(e)(6)・Cornell LII の写し）** | `2026-12-07-us-18-usc-1030-cfaa-a2-e6-cornell-snapshot.txt` |
 | 2026-12-07 | 英国の法 | **観測（英 Computer Misuse Act 1990 1 条・17 条 5 項）** | `2026-12-07-uk-computer-misuse-act-1990-s1-s17-5-unauthorised-access-snapshot.txt` |
 | 2026-12-07 | 中国の法 | **観測（中国民法典 498 条・WIPO Lex の中国語の PDF を手元で取り出した）** | `2026-12-07-cn-civil-code-498-standard-terms-contra-proferentem-snapshot.txt` |
 | 2026-12-06 | ドイツの法 | **観測（独 従業者発明法 9 条）** | `2026-12-06-de-arbnerfg-9-employee-invention-compensation-snapshot.txt` |

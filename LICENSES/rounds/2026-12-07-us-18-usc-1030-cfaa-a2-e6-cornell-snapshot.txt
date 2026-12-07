@@ -1,0 +1,20 @@
+Source: https://www.law.cornell.edu/uscode/text/18/1030
+Law: 18 U.S.C. 1030 (Computer Fraud and Abuse Act), from Cornell LII
+Articles: 18 U.S.C. 1030 (1 sections below; 3 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-07 03:24:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 5eecef3445389f68e8469589de49938bb3fbe8dcfe285fb5475fc32eb971a9a6 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 18 U.S.C. 1030 (Fraud and related activity in connection with computers, subsections a2 and e6) =====
+"intentionally accesses a computer without authorization or exceeds authorized access, and thereby obtains—"
+"information from any protected computer;"
+"the term “exceeds authorized access” means to access a computer with authorization and to use such access to obtain or alter information in the computer that the accesser is not entitled so to obtain or alter;"
+（注）1 行目が (a)(2) の柱書、2 行目が (a)(2)(C)、3 行目が (e)(6)（連続した 2 片を継ぎ目なく結んだ）。
+（注）出典: Cornell LII（https://www.law.cornell.edu/uscode/text/18/1030・HTTP 200）—— 公式でない写し。uscode.house.gov の頁は HTTP 404 だった。頁に版の日付の行は無い。公式の U.S. Code と照らしていない。
+（注）読み（台帳 LH-61・2 回目の席 1 15・LOW）: 罪は、権限なしに、または権限を越えてアクセスし情報を得ること。「権限を越える」は、権限のあるアクセスを使って、取得・改変の権原の無い情報を得ること。献呈者の計算機について 5.2 が与えるのは技術的手段の回避と権利管理情報の除去の授権で、献呈者の計算機へのアクセスの授権ではない —— 献呈は CFAA の権限を作らない（逆側でも有利でもなく、射程の外）。公開した写しを手元で扱うことは、他人の計算機へのアクセスではない。判例（Van Buren 2021 ほか）の写しは無い。
+（注）取得時刻は 2026-12-07 03:20:34〜03:27:34 UTC の間（前後の date -u の値・4 本を並べて取った）。ヘッダの Retrieved はその幅の中の 1 点。
