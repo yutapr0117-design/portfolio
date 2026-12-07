@@ -1,0 +1,32 @@
+Source: https://www.legislation.gov.uk/ukpga/1990/18/section/1
+        https://www.legislation.gov.uk/ukpga/1990/18/section/17
+Law: Computer Misuse Act 1990 (United Kingdom)
+Articles: s.1, s.17 (2 sections below; 12 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-07 03:24:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: ab5231760e7fa2398354fd4c611d3bb1958ed1ba05c92130a3a08598d6bbc1ed (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Computer Misuse Act 1990 s.1 (Unauthorised access to computer material) =====
+"A person is guilty of an offence if—"
+"(a)he causes a computer to perform any function with intent to secure access to any program or data held in any computer or to enable any such access to be secured;"
+"(b)the access he intends to secure or to enable to be secured, is unauthorised; and"
+"(c)he knows at the time when he causes the computer to perform the function that that is the case."
+"The intent a person has to have to commit an offence under this section need not be directed at—"
+"(a)any particular program or data;"
+"(b)a program or data of any particular kind; or"
+"(c)a program or data held in any particular computer."
+（注）1〜4 行が 1 条 1 項、5〜8 行が 2 項。取得したエージェントは連続した逐語の片で返し、頁が角括弧と脚注の印（[F1]・[F2]）で示す挿入の語（"or to enable any such access to be secured"・"or to enable to be secured,"）は、括弧と印を外して語だけを残したと報告した。段落の記号 (a)〜(c) は頁のとおり語に付けたまま。
+===== Computer Misuse Act 1990 s.17 (Interpretation, subsection 5) =====
+"Access of any kind by any person to any program or data held in a computer is unauthorised if—"
+"(a)he is not himself entitled to control access of the kind in question to the program or data; and"
+"(b)he does not have consent to access by him of the kind in question to the program or data from any person who is so entitled"
+"but this subsection is subject to section 10."
+（注）17 条 5 項。最後の句は頁で角括弧と脚注の印 [F2] の挿入で、括弧と印を外したと報告された。
+（注）URL: https://www.legislation.gov.uk/ukpga/1990/18/section/1 と /section/17（HTTP 200・Latest available (Revised)・"There are currently no known outstanding effects for the Computer Misuse Act 1990, Section 1."・同 Section 17）。
+（注）読み（台帳 LH-61・2 回目の席 1 15・LOW）: 権限の無いアクセスは、アクセスの種類を制御する権原を持たず、権原を持つ者の同意も無いアクセス。献呈者が権原を持つ程の、献呈者の手で公開した写しのプログラム・データについては、5.2 の授権がその「同意」に当たりうる（有利）。逆側: 他人の計算機（配信の場・献呈者でない者が制御するもの）の上のデータは、献呈者が権原を持たないので 5.2 では同意にならない。17 条 5 項は 10 条（法執行の権限）に服する。刑事の判例の写しは無い。
+（注）取得時刻は 2026-12-07 03:20:34〜03:27:34 UTC の間（前後の date -u の値・4 本を並べて取った）。ヘッダの Retrieved はその幅の中の 1 点。
