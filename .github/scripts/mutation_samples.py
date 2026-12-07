@@ -619,8 +619,8 @@ _MUTATIONS_TAIL.append({
     "name": "Check 468ab: 草案の §8.2(c) の留保の肢が名指す 3.1 を 5.3 に替える —— §7.4 が約束と名指す §3.1 (将来の留保をしない) の違反まで §8.2 が"
             "免責する形になる。主語の型で 3.1 を拾えないので、#7947 の前は黙った (2026-12-06・議題 90 の D)",
     "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
-    "find": "            breach of Section 3.1, or for a transfer, exclusive licence, or\n",  # 議題 94 (2026-12-07・8.2(c) の折り返し)
-    "replace": "            breach of Section 5.3, or for a transfer, exclusive licence, or\n",
+    "find": "breach of Section 3.1, or for a transfer",  # 議題 94 (2026-12-07・8.2(c) の折り返し・362 のため改行を含めない 1 行の句)
+    "replace": "breach of Section 5.3, or for a transfer",
     "check": CHECK,
 })
 
