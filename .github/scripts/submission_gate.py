@@ -261,7 +261,26 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from prepare_version_freeze import gate_6c
     out += [f"段 6c: {x}" for x in gate_6c()]
+    out += exhausted_problems(version)
     out += attachment_problems(version)
+    return out
+
+
+def exhausted_problems(version: str, licenses: Path | None = None) -> list[str]:
+    """議題 98 (2026-12-08・オーナー「法的なツッコミどころを潰し尽くした上で … 本申請に出します」): 議題 92 の「潰し尽くした」 ——
+    その版の台帳の開いている行 0・写しで確かめた最後の 2 回の読みが新しい HIGH・MEDIUM 0・その 2 回が提出する本文 (区切り線より下の
+    SHA-256) に当てたもの —— が満たされなければ止める。台帳 (ACD-<版>-LEGAL-HOLES.md) が無ければ止める (無いと黙らない)。"""
+    lic = licenses or L
+    num = version.removeprefix("ACD-")
+    from _lib_legal_holes import exhausted_status, ledger_paths, ledger_text, round_table_problems
+    if not ledger_paths(lic, num):
+        return [f"潰し尽くした (議題 92・98): {version} の台帳 ACD-{num}-LEGAL-HOLES.md が無い"]
+    text = ledger_text(lic, num)
+    out = [f"潰し尽くした (議題 92・98): 読みの回の表 —— {x}" for x in round_table_problems(text)]
+    sha = attachment(version)[2] if (lic / f"{version}.txt").exists() else None  # 凍結した版の本文が無ければ sha は照らさない
+    ok, why = exhausted_status(text, sha)
+    if not ok:
+        out.append(f"潰し尽くした (議題 92・98): {why}")
     return out
 
 
@@ -329,6 +348,7 @@ def clock_selftest_errors() -> list[str]:
                 patch.object(module, "attachment_problems", return_value=[]), \
                 patch.object(freeze, "ROOT", root), patch.object(freeze, "L", lic), \
                 patch.object(freeze, "working_draft", return_value=draft), patch.object(freeze, "gate_6c", return_value=[]), \
+                patch.dict(gate.__globals__, {"exhausted_problems": lambda *_a, **_k: []}), \
                 patch.object(gates, "L", lic), patch.object(gates, "working_draft", return_value=draft):
             for local_zone in (datetime.timezone.utc, datetime.timezone(datetime.timedelta(hours=9))):
                 with patch.object(datetime, "date", LocalDate), patch.object(datetime, "datetime", FixedNow):
