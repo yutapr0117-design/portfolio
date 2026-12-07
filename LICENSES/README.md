@@ -92,6 +92,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 1.6 草案の 1.5 からの変更の箇条（語数つき・2026-12-05 に CHANGES-ACD-1.6.txt から分けた・議題 93） | [`CHANGES-ACD-1.6-FROM-1.5.txt`](CHANGES-ACD-1.6-FROM-1.5.txt) |
 | 1.6 草案に入れる変更の試作（Before / After・欠陥・逆側・反例・採否） | [`ACD-1.6-CLARITY-TRIAL.md`](ACD-1.6-CLARITY-TRIAL.md) —— どの項目を試作するかは CHANGELIST の「取り込む項目の全数」の表（議題 70）が決める |
 | 1.6 草案の試作の 2 冊目（§28 から・束 L の MEDIUM と束 2 の残り） | [`ACD-1.6-SECOND-CLARITY-TRIAL.md`](ACD-1.6-SECOND-CLARITY-TRIAL.md) —— 1 冊目が 800 行を越えたので節の単位で分けた（1.4 の SECOND / THIRD と同じ型） |
+| 1.6 草案の試作の 3 冊目（§77 から・議題 97 の種） | [`ACD-1.6-THIRD-CLARITY-TRIAL.md`](ACD-1.6-THIRD-CLARITY-TRIAL.md) —— 2 冊目が予算の手前に来たので節の単位で分けた |
 | 「1.6 草案の法的な隙や矛盾はどこに在り、どう閉じるか」（束 L・議題 81） | [`ACD-1.6-LEGAL-HOLES.md`](ACD-1.6-LEGAL-HOLES.md) —— 隙ごとに型・条・発見元・法源・案・状態。「無くした」と言えるのは当てた範囲まで |
 | 「閉じた隙の行はどこか」（束 L の続きの冊・2026-12-06） | [`ACD-1.6-LEGAL-HOLES-CLOSED.md`](ACD-1.6-LEGAL-HOLES-CLOSED.md) —— 状態が「閉じた」の行だけ（本冊が byte の advisory を越えたので移した・Check 504 は 2 冊を合わせて数える） |
 | 1.6 草案で動かした条の「最も強い別の読み」（動かしていない条は 1.5 の冊） | [`ACD-1.6-UNIQUE-READING.md`](ACD-1.6-UNIQUE-READING.md) |
