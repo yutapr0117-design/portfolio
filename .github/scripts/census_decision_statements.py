@@ -677,6 +677,9 @@ def late_after_read(convs, read_rows_, throughs):
     ([], 0)
     >>> late_after_read(convs, [("k", "2026-12-01", "Apertus")], {})
     ([], 1)
+    >>> secs = {"k": [("2026-12-01", dt.datetime(2026, 12, 3, 4, 4, 59, tzinfo=u), [])]}
+    >>> late_after_read(secs, [("k", "2026-12-01", "Apertus")], {("k", "2026-12-01"): "2026-12-03T04:04Z"})
+    ([], 0)
     """
     late, undated = [], 0
     for key, date, title in read_rows_:
@@ -688,7 +691,8 @@ def late_after_read(convs, read_rows_, throughs):
         if conv is None or conv[1] is None:
             continue
         t = datetime.datetime.strptime(through.rstrip("Z"), "%Y-%m-%dT%H:%M:%S" if through.count(":") == 2 else "%Y-%m-%dT%H:%M")
-        if conv[1] > t.replace(tzinfo=datetime.timezone.utc):
+        # 3 列目は分の単位なので、通の時刻も分へ切って比べる (同じ分の通を「後」と数えない・2026-12-07: 秒で比べて 928 件を誤って数えた)
+        if conv[1].astimezone(datetime.timezone.utc).replace(second=0, microsecond=0) > t.replace(tzinfo=datetime.timezone.utc):
             late.append((date, title, through, conv[1].astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")))
     return late, undated
 
