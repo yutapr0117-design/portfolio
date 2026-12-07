@@ -53,7 +53,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Dedicator now or in future, and its Section 2.8 binds the Dedicator's
        successors, so a recipient could argue that the successor's own claims
        were reached. A claim that the Dedicator itself acquires later is reached
-       however it is acquired (Section 1.7, "now or at any later time"), so the
+       however it is acquired (Section 1.7, "or at any later time"), so the
        result of a merger depends on which company survives it. Wider for
        recipients as to utility models. (Restated here: the list read at the
        gate did not state the direction; errata E98.)
@@ -853,6 +853,35 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        covenant. A pseudonymous Dedicator may leave it without effect where a
        register needs a legal name, and some laws give no register for a
        non-exclusive licence.
+
+   1.6-52. Where a law requires acceptance for a licence in Section 2.2 or 2.3
+       to arise, this Dedication is an offer to everyone that is not revocable,
+       the Dedicator waives notice of acceptance, and an act that this
+       Dedication permits may accept it (Section 4.2). Wider for recipients
+       where a law asks for acceptance and its notice; it does not say that a
+       person who does not know of the Dedication has accepted it. Whether an
+       act accepts, and whether a gratuitous offer can be withdrawn, are for
+       that law.
+
+   1.6-53. A statement withholding what the Dedication gives withholds it only
+       for the person on whose behalf it is made (Section 10.4), and the notice
+       of a place counts only if the person submitting could see it before
+       submitting (Section 1.11). Wider for recipients as to a co-contributor
+       who withheld nothing; narrower as to a place that adds its notice later.
+
+   1.6-54. The covenant in Section 7.5 also reaches a right on which rests, when
+       it is transferred or licensed, a claim that Section 2.5(d) reaches, as
+       Section 7.2(b) does; a narrower notice placed by another with the
+       Dedicator's authority counts (Section 10.2); and the contract that limits
+       assistance in Section 2.5(d) is measured as it stood when the Dedication
+       was applied. Wider for recipients; heavier for the Dedicator.
+
+   1.6-55. The patent licence reaches a claim at any later time when the
+       Dedicator controls it, including one controlled again after control was
+       lost (Section 2.3), and Section 1.7 names the time as when the Dedicator
+       applies this Dedication or later. Wider for recipients; heavier for a
+       Dedicator that controls a claim for a time, though a licence still cannot
+       exceed what the Dedicator holds (Section 6.1).
 
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).

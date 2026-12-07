@@ -89,14 +89,14 @@ Short identifier: ACD-1.6
        or personality.
 
   1.7  "Patent Claims" means claims of patents that the Dedicator owns, solely
-       or jointly, or controls, now or at any later time. The Dedicator controls
-       a claim or right if, and only if, at the time in question, the Dedicator
-       has the right, without breaching an obligation to, or incurring a payment
-       to, another person, to license it as Sections 2.3 and 2.4 state if it is
-       a claim of a patent, and otherwise to make as to it the covenant in
-       Section 2.5. A claim that the Dedicator owns, solely or jointly, at any
-       time after applying this Dedication remains a Patent Claim after the
-       Dedicator ceases to own it.
+       or jointly, or controls, when the Dedicator applies this Dedication or at
+       any later time. The Dedicator controls a claim or right if, and only if,
+       at the time in question, the Dedicator has the right, without breaching
+       an obligation to, or incurring a payment to, another person, to license
+       it as Sections 2.3 and 2.4 state if it is a claim of a patent, and
+       otherwise to make as to it the covenant in Section 2.5. A claim that the
+       Dedicator owns, solely or jointly, at any time after applying this
+       Dedication remains a Patent Claim after the Dedicator ceases to own it.
 
   1.8  "Result" means any model, parameter set, weight, embedding, output, or
        other data, in each case resulting, directly or indirectly, from
@@ -120,7 +120,8 @@ Short identifier: ACD-1.6
   1.11 "Contribution" means any material intentionally submitted, by or on
        behalf of a person, for inclusion in the Work, to a Dedicator,
        repository, or forum, in each case one that offers the Work, to the
-       public or to those invited to contribute, with a notice that states that
+       public or to those invited to contribute, with a notice, available to the
+       person submitting the material before it is submitted, that states that
        material submitted for inclusion is dedicated under this Dedication and
        that this includes its patent licence. Material is excluded if it is sent
        for discussion only, is marked, when it is submitted, by its author or a
@@ -160,8 +161,8 @@ Short identifier: ACD-1.6
        otherwise practise or transfer the Work, anything derived from it, and
        any Result. The licence reaches a Patent Claim that the Dedicator
        controls when this Dedication is applied or when the Dedicator later
-       acquires or first controls it, and that such an act would infringe, on
-       any theory:
+       acquires it or at any later time controls it, and that such an act would
+       infringe, on any theory:
 
        (a)  as to the Work or anything derived from it, where the infringement
             is caused by subject matter in the Work, including, where the Work
@@ -218,8 +219,8 @@ Short identifier: ACD-1.6
             Dedicator from assisting the owner of a claim of a patent that the
             Dedicator is entitled to enforce, but does not own, to assert or
             exercise it, as required by a contract that the Dedicator made
-            before applying this Dedication, as that contract stands when the
-            assistance is given.
+            before applying this Dedication, as that contract stood when the
+            Dedicator applied this Dedication.
 
   2.6  Moral Rights. The Dedicator also waives all the Dedicator's Moral Rights
        in the Work, and consents, at any time, including after the Dedicator's
@@ -266,9 +267,13 @@ Short identifier: ACD-1.6
 
   4.2  In particular, You need not know of or accept this Dedication, give
        attribution, reproduce a notice, state changes, disclose source, license
-       anything on any terms, or inform anyone of anything. This Dedication
-       limits no permission by field of endeavour, jurisdiction, purpose, scale,
-       or the identity of any person, group, or technology.
+       anything on any terms, or inform anyone of anything. So far as the law
+       requires acceptance for a licence in Section 2.2 or 2.3 to arise, this
+       Dedication is an offer to everyone that is not revocable, the Dedicator
+       waives notice of acceptance, and an act that this Dedication permits may
+       accept it. This Dedication limits no permission by field of endeavour,
+       jurisdiction, purpose, scale, or the identity of any person, group, or
+       technology.
 
   4.3  You may distribute the Work, and any adaptation or collection containing
        it, on any terms You choose, including terms incompatible with this
@@ -410,8 +415,9 @@ Short identifier: ACD-1.6
        beneficiaries, so far as the law permits.
 
   7.5  The Dedicator covenants to transfer, exclusively license, or grant a
-       security interest in a Covered Right, or a Patent Claim that Section
-       2.5(b) reaches, only subject to this Dedication.
+       security interest in a Covered Right, a Patent Claim that Section 2.5(b)
+       reaches, or a right on which rests, when it is transferred or licensed, a
+       claim that Section 2.5(d) reaches, only subject to this Dedication.
 
   7.6  The Dedicator covenants to sign, on request and at the requester's
        expense, any document that a public register requires for a licence that
@@ -511,16 +517,16 @@ Short identifier: ACD-1.6
        its words, by its place in a comment within a file, by a file name that
        refers to other material, or by markers that delimit part of a file, and,
        if it identifies none, to the material it accompanies. It does not apply
-       this Dedication to material that a narrower notice that the Dedicator
-       placed no later than the time Section 10.2 states, or, for a
-       Contribution, its submission, puts under other terms instead of this
-       Dedication. A notice that adds terms to this Dedication, or expresses
-       anything that Section 4.4 describes, puts nothing under other terms. A
-       notice that is only a Reservation puts nothing under other terms, and a
-       copyright notice, or a statement that rights are reserved, that the
-       Dedicator placed and that names no other licence or terms puts nothing
-       under other terms. The identifiers named in Section 10.1 match without
-       regard to case.
+       this Dedication to material that a narrower notice that the Dedicator, or
+       another with the Dedicator's authority, placed no later than the time
+       Section 10.2 states, or, for a Contribution, its submission, puts under
+       other terms instead of this Dedication. A notice that adds terms to this
+       Dedication, or expresses anything that Section 4.4 describes, puts
+       nothing under other terms. A notice that is only a Reservation puts
+       nothing under other terms, and a copyright notice, or a statement that
+       rights are reserved, that the Dedicator placed and that names no other
+       licence or terms puts nothing under other terms. The identifiers named in
+       Section 10.1 match without regard to case.
 
   10.3 Anyone may apply this Dedication to material in which they hold or may
        hold rights of their own, without permission from or notice to the
@@ -532,20 +538,22 @@ Short identifier: ACD-1.6
        the person submitting it, states, when it is submitted, in the
        Contribution or in a record published with it, that that person does not
        apply this Dedication to it; a statement withholding any part of what
-       this Dedication gives withholds all of it. A person who submits a
-       Contribution adopts the notice of the place to which it is submitted, and
-       the submission, as that person's signature, to the extent the law
-       permits. A Contribution submitted under an obligation of confidence is,
-       for Section 10.2, submitted when the material it was submitted for
-       inclusion in is first made available, with it included, as that Section
-       states. A Dedicator who includes with the Work, or causes to be included
-       with it, material as to which a person stated otherwise, or that Section
-       1.11 excludes, or that was submitted for inclusion but is not a
-       Contribution, will identify it in a form that accompanies the Work, so
-       that a person or an automated system can determine what this Dedication
-       does not cover. That undertaking binds that Dedicator, is subject to
-       Section 8.2, and imposes nothing upon anyone else. Nothing in Section
-       10.4 obliges anyone to submit or to accept anything.
+       this Dedication gives withholds all of it for the person on whose behalf
+       it is made, and does not affect another person's application of this
+       Dedication. A person who submits a Contribution adopts the notice of the
+       place to which it is submitted, and the submission, as that person's
+       signature, to the extent the law permits. A Contribution submitted under
+       an obligation of confidence is, for Section 10.2, submitted when the
+       material it was submitted for inclusion in is first made available, with
+       it included, as that Section states. A Dedicator who includes with the
+       Work, or causes to be included with it, material as to which a person
+       stated otherwise, or that Section 1.11 excludes, or that was submitted
+       for inclusion but is not a Contribution, will identify it in a form that
+       accompanies the Work, so that a person or an automated system can
+       determine what this Dedication does not cover. That undertaking binds
+       that Dedicator, is subject to Section 8.2, and imposes nothing upon
+       anyone else. Nothing in Section 10.4 obliges anyone to submit or to
+       accept anything.
 
   10.5 Anyone may copy and distribute this text verbatim. A modified text may
        not be distributed under a name that contains "Autonomous Commons
