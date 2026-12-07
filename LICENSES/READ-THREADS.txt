@@ -22,560 +22,560 @@
 #   in rounds/, no citation) has no row and counts as unread.
 # 2026-11-16: split by the year the conversation began, before the 1,000-line ceiling (Check 365). This file holds
 #   conversations begun before 2010; READ-THREADS-2010.txt holds 2010 onward. Tools read both (read_rows in census_decision_statements.py).
-1999-04-14	Get ready....
-1999-04-14	Copyright
-1999-04-15	Stop. Stop, stop, stop, stop, stop
-1999-04-19	APSL 1.1 available for comment.
-1999-04-24	APSL 1.1 certification...
-1999-04-27	SGI OpenVault
-1999-04-28	GNU GPL and Open Source Definition
-1999-04-30	Please help me out
-1999-05-03	Archive?
-1999-05-03	code and design
-1999-05-11	A new open source license
-1999-05-12	XXX PUBLIC LICENSE
-1999-05-19	making money off your GPL-ed code
-1999-05-27	GPL kernel clients
-1999-06-16	GPL for Ftwalk
-1999-07-06	License certification request
-1999-07-06	New Licensing Model?
-1999-07-12	IBM Public License
-1999-07-13	Zeratec Public License
-1999-07-29	keeping patentable algorithm free
-1999-07-31	Put it in laymen's terms
-1999-08-01	Is this license open source?
+1999-04-14	Get ready....	1999-04-19T04:12Z
+1999-04-14	Copyright	1999-04-15T05:01Z
+1999-04-15	Stop. Stop, stop, stop, stop, stop	1999-04-15T19:22Z
+1999-04-19	APSL 1.1 available for comment.	1999-04-21T00:12Z
+1999-04-24	APSL 1.1 certification...	1999-04-26T03:29Z
+1999-04-27	SGI OpenVault	1999-04-28T17:15Z
+1999-04-28	GNU GPL and Open Source Definition	1999-04-28T16:28Z
+1999-04-30	Please help me out	1999-05-03T07:36Z
+1999-05-03	Archive?	1999-05-03T20:46Z
+1999-05-03	code and design	1999-05-03T16:32Z
+1999-05-11	A new open source license	1999-05-18T00:05Z
+1999-05-12	XXX PUBLIC LICENSE	1999-05-18T03:42Z
+1999-05-19	making money off your GPL-ed code	1999-05-20T20:07Z
+1999-05-27	GPL kernel clients	1999-05-28T12:22Z
+1999-06-16	GPL for Ftwalk	1999-06-20T11:09Z
+1999-07-06	License certification request	1999-07-07T09:22Z
+1999-07-06	New Licensing Model?	1999-07-08T19:15Z
+1999-07-12	IBM Public License	1999-07-14T19:37Z
+1999-07-13	Zeratec Public License	1999-07-14T23:31Z
+1999-07-29	keeping patentable algorithm free	1999-07-31T17:00Z
+1999-07-31	Put it in laymen's terms	1999-08-02T00:07Z
+1999-08-01	Is this license open source?	1999-08-02T03:52Z
 1999-08-10	RFC soon on essay "Does Free Software Production in a Bazaar obey the Law of Diminishing R
-1999-08-10	RFC soon on essay "Does Free Software Production in a Bazaar obey the Law of Diminishing Returns?"
-1999-08-11	Essay RFC delayed.
+1999-08-10	RFC soon on essay "Does Free Software Production in a Bazaar obey the Law of Diminishing Returns?"	1999-08-22T22:41Z
+1999-08-11	Essay RFC delayed.	1999-09-11T07:26Z
 1999-08-16	RFC soon on essay "Does Free Software Production in a Bazaarobey the Law of Diminishing Re
-1999-08-16	RFC soon on essay "Does Free Software Production in a Bazaarobey the Law of Diminishing Returns?"
-1999-08-30	Oversimplifications in HtN
-1999-08-30	support requirement
-1999-09-01	The Essay is Done.
-1999-09-01	Simple Public License, draft
-1999-09-03	advertising clauses
-1999-09-03	Simple Public License, second draft
-1999-09-09	ATT SOURCE CODE AGREEMENT Version 1.2C
-1999-09-10	agreement to comply
-1999-09-19	Who gets stuck with advocacy?
-1999-09-19	Oversimplifications in HtN -- Philosophy and biology
-1999-09-20	How about license-review@opensource.org?
-1999-09-21	Corel: No "internal" exemption in GPL
-1999-09-23	license-review mailing list
-1999-10-10	Question about GNU/Linux & the advertising clause of BSD
-1999-10-11	GNU License for Hardware
-1999-10-12	GPL + advertising clause
-1999-10-13	"rights" and "freedoms"
-1999-10-14	YAOSL - Yet Another Open Source License
-1999-10-16	Accusations, accusations, always accusations
-1999-10-17	Some general principles of naming
-1999-10-18	Free World Licence.
-1999-11-06	OpenDesk.com License Proposal
-1999-11-09	SOS license
-1999-11-13	Moral Rights
-1999-11-15	Apple Public Source License - is it OSI certified?
-1999-11-15	MIT license vs Dynamic Linking
-1999-11-15	Draft 1 of the OpenDesk.com Public Source License
-1999-11-15	Can you alter the MIT license?
-1999-11-18	OSI Certification Process
-1999-11-19	3dfx license
-1999-11-22	Dual Licensing
-1999-11-26	the skinny -- a LEGAL *nightmare*
-1999-11-30	Proprietary software for Linux
-2000-02-13	License Approval Process
-2000-02-21	Dominion Games needs help
-2000-03-03	How To Break The GPL
-2000-03-22	Again - How To Break The GPL
-2000-03-28	Licenses versus contracts
-2000-03-28	The position RMS takes...
-2000-03-29	Wired Article on the GPL
-2000-04-02	Dynamic and Static Linking
-2000-04-04	Simple Public License, Please Review
-2000-04-05	OSI board asleep at the switch?
-2000-04-11	Apache v. GPL
-2000-05-22	The LaTeX Project Public License
-2000-07-22	prohibiting use that would result in death or personal injury
-2000-07-22	Plan 9 license
-2000-08-07	Public Domain and liability
-2000-08-07	The different between GPL and non-license
-2000-08-08	License Approval Process
-2000-08-08	StarOffice under the GPL ?
-2000-08-10	Abandonment
-2000-08-12	Serious trademark trouble.
-2000-08-14	List of Licenses -- as of 8-14-00
-2000-08-17	Does Sun adopt Gnome ?
-2000-08-27	Status of Vovida VOCAL License?.
-2000-08-30	OpenSales -- DRAFT developers agreement
-2000-09-04	NASM Public Licence - What do you guys think?
-2000-09-04	Qt and the GPL
-2000-09-05	The "M" word...money.
-2000-09-06	NASM Licence
-2000-09-08	Proposal for OSI Certification: The SteelBlue License
-2000-09-11	License List -- as of 9-11-00
-2000-10-28	revised GPL?
-2000-11-01	LGPL clarification
-2000-11-28	Modifying existing licenses in minor ways
-2000-12-09	Directory for open-source software
-2001-01-15	Request for approval: IPL 1.0
-2001-01-15	Misunderstanding of the basics?
-2001-01-16	Open Source *Game* Programming?
-2001-01-18	OSI compliance requiring software to be "free beer"?
-2001-01-18	OpenDivX license
-2001-01-19	To the keepers of the holy grail of Open Source
-2001-01-19	Cherry-picking license proposals
-2001-01-22	trademarked logos and GPL
-2001-02-12	Converting/Splitting Code - Open to Closed
-2001-02-15	boomberg bloopers
-2001-02-21	Assigning copyright
-2001-02-22	Transfer of Copyright
-2001-02-22	What is Copyleft?
-2001-03-20	Apache vs. BSD licenses
-2001-03-27	Subscription/Service Fees - OSD Intent
-2001-04-04	APSL 1.2
-2001-04-12	Certification Mark: OSI Certified
-2001-04-22	tomsrtbt license, take 4
-2001-06-10	so waht? Re: WG: MSFT and GNU questions
-2001-06-17	SUN Binary Code License
-2001-06-21	Copyright & License Questions
-2001-06-25	Interesting Microsoft license clause re open source
-2001-07-05	QPL-ed library linking with a GPL-ed library.
-2001-07-24	License for approval
-2001-07-27	"Perl Artistic License"
-2001-07-30	approved licenses web page not being updated
-2001-08-05	X.Net, Inc. License
-2001-08-07	VENTURE CAPITAL
-2001-08-08	Quick Reference For Choosing a Free Software License
-2001-08-10	approval time
-2001-08-27	License Counseling
-2001-08-31	License backlog - OSI is making itself irrellevant
-2001-09-05	newsforge story
-2001-09-10	copyright discussion
-2001-09-21	OSI mark. was[Re: Backlog assistance?]
-2001-09-21	Backlog assistance?
-2001-09-22	YAPL is bad
-2001-09-25	Section 2 source distribution terms
-2001-09-25	click, click, boom
-2001-09-27	forums
-2001-09-28	News. was[Re: forums]
-2001-10-18	fileset without makefiles Open Source?!
-2001-10-30	Intel's proposed BSD + Patent License
-2001-10-30	Article on open-source licenses (and the OSI)
-2001-10-31	Response to comments on Intel's proposed BSD+Patent license
-2001-11-05	Wonka Public Licence
-2001-11-07	CMGPL licence
-2001-11-08	Public domain
-2001-11-13	Spirit of OSD - was[Fails OSD #1.]
-2001-11-13	Fails OSD #1. [Re: OSD compliant shareware]
-2001-11-14	OSD/OpenSource.org Translations
-2001-11-18	Please discuss the PSF license
-2001-11-25	free database licenses
-2001-12-07	Does "modification" include translation to another HLL?
-2001-12-10	license-ish vs. Bill of Rights-ish
-2001-12-12	Discussion: ADPL
-2002-01-09	paradox Open Source / Open Content
-2002-01-16	NCSA Open Source License
-2002-01-20	Advertising Clauses in Licenses
-2002-02-11	OpenE License
-2002-02-26	I don't mean to whine, but
-2002-03-01	Limiting the use of an OpenSource application
-2002-03-06	Off topic question re Export controls
-2002-03-06	request for approval of APPOSL - going by the numbers.
-2002-03-13	OSD modification regarding what license can require of user
-2002-03-14	OSD modification regarding what license can require of
-2002-03-15	Static v. Dynamic Linking -- redux
-2002-03-15	"source code" button
-2002-04-25	Discuss: Request for OSI approval
-2002-05-06	violation of GPLv2 - remedies?
-2002-05-22	Proposed License-RPL
-2002-05-29	discuss: Bento Poetic License (resubmission)
-2002-06-06	UnitedLinux and "open source"
-2002-06-09	Do I know what I'm talking about?
-2002-08-02	Legal soundness comes to open source distribution
-2002-08-02	OSL Version 1.0 dated 8/2/2002
-2002-08-04	A practical example of a click-wrap license
-2002-08-06	A new "use" clause in the OSD
-2002-08-06	Open Source Click-Wrap Notice
-2002-08-06	why does allowing click-through licenses "just feel wrong" to me?
-2002-08-11	click once, accept all licenses.
-2002-09-12	Addendums to the LGPL
-2002-09-30	discuss: OCLC Office of Research Open Source License
-2002-10-03	Moral Rights
-2002-10-03	Modified Artistic License (eNetwizard Content Application Server)
-2002-10-03	Simplified Artistic License (A Proposed Compromise)
-2002-10-06	Procedure for using an approved license
-2002-10-15	RPL version 1.1
-2002-10-20	Warranty
-2002-10-22	OSI certification mark and BSD licence
-2002-10-23	Revised versions of the OSL and AFL
-2002-10-24	BXAPL - request for comments
-2002-10-24	Copyright
-2002-10-25	a proposed change to the OSD
-2002-10-28	click-wrap is legally supportable?
-2002-10-28	Approval Request: RPSL 1.0
-2002-10-29	Right to Use
-2002-10-29	Manifestation of Assent
-2002-10-30	Manifestation of Assent and the OSL
-2002-11-05	Approval Requested for AFL 1.2 and OSL 1.1
-2002-11-08	a data licensing problem
-2002-11-12	"Derivative Work" for Software Defined
-2002-11-14	W3C Patent Policy
-2003-01-17	Model Code for the OSD
-2003-01-19	OSD Model Code -- Article 1 (Free Distribution)
-2003-01-25	from advogato, open source licenses revokable?
-2003-03-05	legal issues under GPL
-2002-11-20	time frame between request for approval and acknowledgement of request?
-2002-11-22	The OSD and commercial use
-2003-03-13	Optimal license for Java projects ...
-2003-03-14	Compatibility of the ASL and LGPL in the specific case of Java
-2003-03-14	Please add "Public Domain" to "license" list
-2003-03-14	What about LGPL? Re: Compatibility of the AFL with the GPL
-2003-03-17	What happens when the copyright expires ?
-2003-03-20	IETF Patent Licenses are RAND
-2003-03-21	Defense against Patents
-2003-03-27	Licensing Model: open downstream apps or proprietary license
-2003-04-02	violating a license b4 product release
-2003-04-14	Licensing Model: Joint Copyright Assignments
-2003-04-23	License Approval Committee
-2003-04-28	study of GNU GPL vs MS EULA
-2003-05-06	Language question
-2003-06-04	commercial application development
-2003-07-06	Open source and trademarks
-2003-07-09	is it just summertime?
-2003-07-16	Academic Free License version 2.0
-2003-07-16	license idea (revised)
-2003-07-16	license idea
-2003-08-05	proposal: DotGNU Trademark License
-2003-08-06	Apple Public Source License 2.0 submitted for OSI approval
-2003-08-12	Can abandonment be irrevocable?
-2003-08-27	Open Source Licensing
-2003-09-07	Selecting an open source license
-2003-09-12	Commercial Open Source- state of play
-2003-09-13	Corba interfaces and GPL freedom
-2003-09-26	please discuss EU DataGrid
-2003-09-27	Termination for Patent Action
-2003-10-29	That Notorious Suit (Slightly OT)
-2003-11-07	For Approval: HAL, Hermes Attribution License
-2003-12-06	Court Forces SCO to Show Code Within 30 Days
-2003-12-13	Clarification of GPL
-2003-12-20	For Approval: CUA Office Public License
-2004-01-14	IBM's open patent licensing policy
-2004-01-16	Promotion of software patents == opposition to Open Source.
-2004-01-26	PCT (Patents, Copyright, Trademark) policy and Open Source
-2004-01-27	Public domain mistake?
-2004-02-01	IBM and Patents
-2004-02-08	For Approval: Simple Permissive License
-2004-02-11	Initial Developer's Public License
-2004-02-12	For Approval: NASA Open Source Agreement Version 1.1
-2004-02-12	Copyright Act preempts the wave theory of light
-2004-02-13	Inappropriate postings from non-lawyers
-2004-02-17	License Committee report
-2004-02-25	Licenses and subterfuge
-2004-03-01	Question regarding modules/pluggins license?
-2004-03-03	Help with license decision for "cluster" of similar projects
-2004-03-08	Adaptive Public License
-2004-03-12	disclosure of known defects
-2004-03-12	Revisions to NASA Open Source Agreement (NOSA)
-2004-03-12	proposal: DotGNU Trademark License
-2004-03-13	A must read for license law
-2004-03-14	LAB Public License proposal
-2004-03-19	Use Reciprocal Public License or new license
-2004-04-08	License for a document or presentation?
-2004-04-25	US & CA govt use of PDF fill-in forms
-2004-05-06	Why "open-source" means "free to distribute"?
-2004-05-06	Submitting a new license or using the current ones
-2004-05-06	"open-source" x "free software"
-2004-05-09	looking for a license
-2004-05-11	Browsewrap Agreements
-2004-05-17	FYI: Next draft of MySQL FLOSS license exception
-2004-05-24	For approval: wxWindows-to-wxWidgets license name change
-2004-06-04	Creative Commons Attribution
-2004-06-04	Dual licensing
-2004-06-07	For Approval: Educational Community License
-2004-06-11	KDE violates IBM patent
-2004-06-14	OSD #6 (fields of endeavor) and research vs commercial rights
-2004-06-16	Effect of the MySQL FLOSS License Exception?
-2004-06-22	The Affero GPL (AGPL)
-2004-06-28	testing kit conformance as a condition of distribution
-2004-07-22	Creative Commons 2.0 license suite
-2004-07-23	Help Selecting License
-2004-08-11	License for Massively Multiplayer Games?
-2004-08-19	Redistribution constraint
-2004-09-02	For Approval: mindmason license (MML)
-2004-10-15	ISC copyright for BIND
-2004-10-18	question about bsd-style license requirements - accidental recipr ocity?
-2004-10-22	looking for a license
-2004-11-01	certification mark for "mirbsdksh"?
-2004-11-05	License question: Open Software License 2.1
-2004-11-06	Definition of open source
-2004-11-08	License Committee Report
-2004-11-15	Community certification complementary currency license (CCCCL)
-2004-11-29	For Approval: Some License Or Another
-2004-12-01	For Approval: Common Development and Distribution License (CDDL)
-2004-12-02	Dual licensing with two copyleft licenses
-2004-12-02	Including open source within a larger package
-2004-12-05	Feedback on the OPPL
-2004-12-08	Basic GPL Question (Newbie Warning)
-2004-12-09	pruning "dead" licenses
-2004-12-15	For Approval: CDDL - license stewardship
-2004-12-25	For Approval: MN Open Content License 1.0
-2004-12-27	License Committee Report for December 2004
+1999-08-16	RFC soon on essay "Does Free Software Production in a Bazaarobey the Law of Diminishing Returns?"	1999-08-20T17:20Z
+1999-08-30	Oversimplifications in HtN	1999-09-10T04:28Z
+1999-08-30	support requirement	1999-08-31T22:44Z
+1999-09-01	The Essay is Done.	1999-09-20T15:39Z
+1999-09-01	Simple Public License, draft	1999-09-02T18:06Z
+1999-09-03	advertising clauses	1999-09-03T17:59Z
+1999-09-03	Simple Public License, second draft	1999-09-04T06:25Z
+1999-09-09	ATT SOURCE CODE AGREEMENT Version 1.2C	1999-09-10T22:22Z
+1999-09-10	agreement to comply	1999-09-10T20:40Z
+1999-09-19	Who gets stuck with advocacy?	1999-09-22T21:37Z
+1999-09-19	Oversimplifications in HtN -- Philosophy and biology	1999-10-02T20:10Z
+1999-09-20	How about license-review@opensource.org?	1999-09-24T02:25Z
+1999-09-21	Corel: No "internal" exemption in GPL	1999-09-23T17:09Z
+1999-09-23	license-review mailing list	1999-09-23T16:58Z
+1999-10-10	Question about GNU/Linux & the advertising clause of BSD	1999-10-11T06:03Z
+1999-10-11	GNU License for Hardware	1999-10-26T17:17Z
+1999-10-12	GPL + advertising clause	1999-10-13T03:58Z
+1999-10-13	"rights" and "freedoms"	1999-10-21T18:02Z
+1999-10-14	YAOSL - Yet Another Open Source License	1999-10-15T23:32Z
+1999-10-16	Accusations, accusations, always accusations	1999-10-27T14:57Z
+1999-10-17	Some general principles of naming	1999-10-20T01:03Z
+1999-10-18	Free World Licence.	1999-10-21T05:23Z
+1999-11-06	OpenDesk.com License Proposal	1999-11-08T19:11Z
+1999-11-09	SOS license	1999-11-11T03:38Z
+1999-11-13	Moral Rights	1999-11-13T13:58Z
+1999-11-15	Apple Public Source License - is it OSI certified?	1999-11-15T18:16Z
+1999-11-15	MIT license vs Dynamic Linking	1999-11-17T06:01Z
+1999-11-15	Draft 1 of the OpenDesk.com Public Source License	1999-12-05T19:42Z
+1999-11-15	Can you alter the MIT license?	1999-11-17T10:40Z
+1999-11-18	OSI Certification Process	1999-11-19T22:37Z
+1999-11-19	3dfx license	1999-11-22T13:16Z
+1999-11-22	Dual Licensing	1999-11-29T07:11Z
+1999-11-26	the skinny -- a LEGAL *nightmare*	1999-11-26T08:33Z
+1999-11-30	Proprietary software for Linux	1999-12-01T20:28Z
+2000-02-13	License Approval Process	2000-02-16T17:20Z
+2000-02-21	Dominion Games needs help	2000-02-23T17:37Z
+2000-03-03	How To Break The GPL	2000-03-08T09:17Z
+2000-03-22	Again - How To Break The GPL	2000-03-23T02:55Z
+2000-03-28	Licenses versus contracts	2000-03-29T14:59Z
+2000-03-28	The position RMS takes...	2000-03-30T15:03Z
+2000-03-29	Wired Article on the GPL	2000-04-05T00:46Z
+2000-04-02	Dynamic and Static Linking	2000-04-05T17:12Z
+2000-04-04	Simple Public License, Please Review	2000-04-06T16:41Z
+2000-04-05	OSI board asleep at the switch?	2000-04-08T18:52Z
+2000-04-11	Apache v. GPL	2000-04-12T08:08Z
+2000-05-22	The LaTeX Project Public License	2000-05-24T02:50Z
+2000-07-22	prohibiting use that would result in death or personal injury	2000-07-27T06:23Z
+2000-07-22	Plan 9 license	2000-09-05T07:19Z
+2000-08-07	Public Domain and liability	2000-08-22T02:58Z
+2000-08-07	The different between GPL and non-license	2000-08-10T21:17Z
+2000-08-08	License Approval Process	2000-08-18T02:19Z
+2000-08-08	StarOffice under the GPL ?	2000-08-10T08:21Z
+2000-08-10	Abandonment	2000-08-11T02:29Z
+2000-08-12	Serious trademark trouble.	2000-08-13T02:54Z
+2000-08-14	List of Licenses -- as of 8-14-00	2000-08-17T17:56Z
+2000-08-17	Does Sun adopt Gnome ?	2000-08-18T12:19Z
+2000-08-27	Status of Vovida VOCAL License?.	2000-08-28T07:44Z
+2000-08-30	OpenSales -- DRAFT developers agreement	2000-09-01T16:19Z
+2000-09-04	NASM Public Licence - What do you guys think?	2000-09-05T01:05Z
+2000-09-04	Qt and the GPL	2000-09-12T02:17Z
+2000-09-05	The "M" word...money.	2000-09-06T03:28Z
+2000-09-06	NASM Licence	2000-10-19T20:55Z
+2000-09-08	Proposal for OSI Certification: The SteelBlue License	2000-09-09T17:09Z
+2000-09-11	License List -- as of 9-11-00	2000-09-19T15:03Z
+2000-10-28	revised GPL?	2000-11-03T04:00Z
+2000-11-01	LGPL clarification	2000-11-02T15:57Z
+2000-11-28	Modifying existing licenses in minor ways	2000-12-17T05:41Z
+2000-12-09	Directory for open-source software	2000-12-09T20:02Z
+2001-01-15	Request for approval: IPL 1.0	2001-01-15T18:43Z
+2001-01-15	Misunderstanding of the basics?	2001-01-16T01:20Z
+2001-01-16	Open Source *Game* Programming?	2001-01-18T20:01Z
+2001-01-18	OSI compliance requiring software to be "free beer"?	2001-01-18T19:38Z
+2001-01-18	OpenDivX license	2001-01-22T08:21Z
+2001-01-19	To the keepers of the holy grail of Open Source	2001-01-23T20:02Z
+2001-01-19	Cherry-picking license proposals	2001-01-22T19:43Z
+2001-01-22	trademarked logos and GPL	2001-01-26T00:04Z
+2001-02-12	Converting/Splitting Code - Open to Closed	2001-02-19T13:28Z
+2001-02-15	boomberg bloopers	2001-02-19T20:20Z
+2001-02-21	Assigning copyright	2001-02-23T05:10Z
+2001-02-22	Transfer of Copyright	2001-02-23T05:55Z
+2001-02-22	What is Copyleft?	2001-02-26T11:52Z
+2001-03-20	Apache vs. BSD licenses	2001-03-22T15:47Z
+2001-03-27	Subscription/Service Fees - OSD Intent	2001-04-01T23:35Z
+2001-04-04	APSL 1.2	2001-04-07T13:00Z
+2001-04-12	Certification Mark: OSI Certified	2001-04-13T00:34Z
+2001-04-22	tomsrtbt license, take 4	2001-04-22T19:41Z
+2001-06-10	so waht? Re: WG: MSFT and GNU questions	2001-06-11T14:19Z
+2001-06-17	SUN Binary Code License	2001-06-20T08:12Z
+2001-06-21	Copyright & License Questions	2001-06-22T03:49Z
+2001-06-25	Interesting Microsoft license clause re open source	2001-06-29T10:56Z
+2001-07-05	QPL-ed library linking with a GPL-ed library.	2001-07-05T13:47Z
+2001-07-24	License for approval	2001-07-24T10:18Z
+2001-07-27	"Perl Artistic License"	2001-08-01T22:40Z
+2001-07-30	approved licenses web page not being updated	2001-08-05T13:19Z
+2001-08-05	X.Net, Inc. License	2001-08-09T17:11Z
+2001-08-07	VENTURE CAPITAL	2001-08-13T16:12Z
+2001-08-08	Quick Reference For Choosing a Free Software License	2001-08-13T20:43Z
+2001-08-10	approval time	2001-08-13T15:55Z
+2001-08-27	License Counseling	2001-08-28T10:29Z
+2001-08-31	License backlog - OSI is making itself irrellevant	2001-09-02T17:51Z
+2001-09-05	newsforge story	2001-09-07T15:52Z
+2001-09-10	copyright discussion	2001-09-12T05:13Z
+2001-09-21	OSI mark. was[Re: Backlog assistance?]	2001-09-23T08:10Z
+2001-09-21	Backlog assistance?	2001-09-24T22:08Z
+2001-09-22	YAPL is bad	2001-09-26T17:32Z
+2001-09-25	Section 2 source distribution terms	2001-10-03T19:18Z
+2001-09-25	click, click, boom	2001-09-28T20:06Z
+2001-09-27	forums	2001-10-03T13:25Z
+2001-09-28	News. was[Re: forums]	2001-09-29T18:31Z
+2001-10-18	fileset without makefiles Open Source?!	2001-10-19T02:34Z
+2001-10-30	Intel's proposed BSD + Patent License	2001-11-06T22:08Z
+2001-10-30	Article on open-source licenses (and the OSI)	2001-10-31T01:53Z
+2001-10-31	Response to comments on Intel's proposed BSD+Patent license	2001-11-04T12:52Z
+2001-11-05	Wonka Public Licence	2001-11-16T08:58Z
+2001-11-07	CMGPL licence	2001-11-07T23:47Z
+2001-11-08	Public domain	2001-11-08T21:21Z
+2001-11-13	Spirit of OSD - was[Fails OSD #1.]	2001-11-18T01:10Z
+2001-11-13	Fails OSD #1. [Re: OSD compliant shareware]	2001-11-19T14:02Z
+2001-11-14	OSD/OpenSource.org Translations	2001-11-15T21:44Z
+2001-11-18	Please discuss the PSF license	2001-11-20T17:17Z
+2001-11-25	free database licenses	2001-11-27T20:31Z
+2001-12-07	Does "modification" include translation to another HLL?	2001-12-08T05:13Z
+2001-12-10	license-ish vs. Bill of Rights-ish	2001-12-14T06:30Z
+2001-12-12	Discussion: ADPL	2001-12-13T16:45Z
+2002-01-09	paradox Open Source / Open Content	2002-01-17T15:46Z
+2002-01-16	NCSA Open Source License	2002-01-22T00:13Z
+2002-01-20	Advertising Clauses in Licenses	2002-02-13T17:05Z
+2002-02-11	OpenE License	2002-02-27T20:38Z
+2002-02-26	I don't mean to whine, but	2002-02-27T03:11Z
+2002-03-01	Limiting the use of an OpenSource application	2002-03-04T05:55Z
+2002-03-06	Off topic question re Export controls	2002-03-08T17:29Z
+2002-03-06	request for approval of APPOSL - going by the numbers.	2002-03-09T10:50Z
+2002-03-13	OSD modification regarding what license can require of user	2002-03-19T21:17Z
+2002-03-14	OSD modification regarding what license can require of	2002-03-19T20:13Z
+2002-03-15	Static v. Dynamic Linking -- redux	2002-03-17T05:40Z
+2002-03-15	"source code" button	2002-04-05T00:41Z
+2002-04-25	Discuss: Request for OSI approval	2002-04-29T00:11Z
+2002-05-06	violation of GPLv2 - remedies?	2002-05-13T21:12Z
+2002-05-22	Proposed License-RPL	2002-05-23T18:04Z
+2002-05-29	discuss: Bento Poetic License (resubmission)	2002-07-25T19:20Z
+2002-06-06	UnitedLinux and "open source"	2002-06-29T11:02Z
+2002-06-09	Do I know what I'm talking about?	2002-06-09T20:54Z
+2002-08-02	Legal soundness comes to open source distribution	2002-08-15T12:35Z
+2002-08-02	OSL Version 1.0 dated 8/2/2002	2002-08-03T04:40Z
+2002-08-04	A practical example of a click-wrap license	2002-08-06T15:55Z
+2002-08-06	A new "use" clause in the OSD	2002-08-07T20:16Z
+2002-08-06	Open Source Click-Wrap Notice	2002-08-13T09:39Z
+2002-08-06	why does allowing click-through licenses "just feel wrong" to me?	2002-08-08T13:37Z
+2002-08-11	click once, accept all licenses.	2002-08-12T12:03Z
+2002-09-12	Addendums to the LGPL	2002-09-12T01:52Z
+2002-09-30	discuss: OCLC Office of Research Open Source License	2002-10-02T12:18Z
+2002-10-03	Moral Rights	2002-10-07T13:49Z
+2002-10-03	Modified Artistic License (eNetwizard Content Application Server)	2002-10-04T04:39Z
+2002-10-03	Simplified Artistic License (A Proposed Compromise)	2002-10-03T21:17Z
+2002-10-06	Procedure for using an approved license	2002-10-21T15:09Z
+2002-10-15	RPL version 1.1	2002-10-22T21:20Z
+2002-10-20	Warranty	2002-10-21T15:15Z
+2002-10-22	OSI certification mark and BSD licence	2002-10-22T18:45Z
+2002-10-23	Revised versions of the OSL and AFL	2002-10-24T01:17Z
+2002-10-24	BXAPL - request for comments	2002-10-31T21:00Z
+2002-10-24	Copyright	2002-11-01T11:35Z
+2002-10-25	a proposed change to the OSD	2002-11-03T19:20Z
+2002-10-28	click-wrap is legally supportable?	2002-10-29T04:51Z
+2002-10-28	Approval Request: RPSL 1.0	2002-11-21T18:48Z
+2002-10-29	Right to Use	2002-10-30T06:12Z
+2002-10-29	Manifestation of Assent	2002-10-30T17:48Z
+2002-10-30	Manifestation of Assent and the OSL	2002-10-31T16:19Z
+2002-11-05	Approval Requested for AFL 1.2 and OSL 1.1	2002-11-23T23:43Z
+2002-11-08	a data licensing problem	2002-11-10T07:49Z
+2002-11-12	"Derivative Work" for Software Defined	2003-01-18T12:34Z
+2002-11-14	W3C Patent Policy	2002-11-15T17:29Z
+2003-01-17	Model Code for the OSD	2003-01-20T19:29Z
+2003-01-19	OSD Model Code -- Article 1 (Free Distribution)	2003-01-22T17:06Z
+2003-01-25	from advogato, open source licenses revokable?	2003-01-27T09:07Z
+2003-03-05	legal issues under GPL	2003-03-07T12:04Z
+2002-11-20	time frame between request for approval and acknowledgement of request?	2002-11-22T04:20Z
+2002-11-22	The OSD and commercial use	2003-01-02T12:21Z
+2003-03-13	Optimal license for Java projects ...	2003-03-15T06:22Z
+2003-03-14	Compatibility of the ASL and LGPL in the specific case of Java	2003-03-15T00:52Z
+2003-03-14	Please add "Public Domain" to "license" list	2003-03-18T10:01Z
+2003-03-14	What about LGPL? Re: Compatibility of the AFL with the GPL	2003-03-17T13:52Z
+2003-03-17	What happens when the copyright expires ?	2003-03-18T00:36Z
+2003-03-20	IETF Patent Licenses are RAND	2003-03-21T04:12Z
+2003-03-21	Defense against Patents	2003-03-22T01:00Z
+2003-03-27	Licensing Model: open downstream apps or proprietary license	2003-03-29T06:06Z
+2003-04-02	violating a license b4 product release	2003-04-05T12:43Z
+2003-04-14	Licensing Model: Joint Copyright Assignments	2003-04-16T00:36Z
+2003-04-23	License Approval Committee	2003-04-24T22:52Z
+2003-04-28	study of GNU GPL vs MS EULA	2003-05-02T03:04Z
+2003-05-06	Language question	2003-05-15T18:45Z
+2003-06-04	commercial application development	2003-06-05T22:16Z
+2003-07-06	Open source and trademarks	2003-07-06T21:11Z
+2003-07-09	is it just summertime?	2003-07-10T15:51Z
+2003-07-16	Academic Free License version 2.0	2003-08-02T02:21Z
+2003-07-16	license idea (revised)	2003-07-16T23:06Z
+2003-07-16	license idea	2003-07-16T18:45Z
+2003-08-05	proposal: DotGNU Trademark License	2003-08-06T06:22Z
+2003-08-06	Apple Public Source License 2.0 submitted for OSI approval	2003-08-06T16:43Z
+2003-08-12	Can abandonment be irrevocable?	2003-08-19T19:27Z
+2003-08-27	Open Source Licensing	2003-08-27T19:10Z
+2003-09-07	Selecting an open source license	2003-09-08T10:20Z
+2003-09-12	Commercial Open Source- state of play	2003-09-29T11:41Z
+2003-09-13	Corba interfaces and GPL freedom	2003-09-17T06:58Z
+2003-09-26	please discuss EU DataGrid	2003-10-11T03:34Z
+2003-09-27	Termination for Patent Action	2003-09-28T15:37Z
+2003-10-29	That Notorious Suit (Slightly OT)	2003-11-15T14:59Z
+2003-11-07	For Approval: HAL, Hermes Attribution License	2003-11-07T18:13Z
+2003-12-06	Court Forces SCO to Show Code Within 30 Days	2003-12-08T05:15Z
+2003-12-13	Clarification of GPL	2003-12-17T03:19Z
+2003-12-20	For Approval: CUA Office Public License	2003-12-22T10:07Z
+2004-01-14	IBM's open patent licensing policy	2004-01-15T19:12Z
+2004-01-16	Promotion of software patents == opposition to Open Source.	2004-01-20T00:48Z
+2004-01-26	PCT (Patents, Copyright, Trademark) policy and Open Source	2004-02-02T14:32Z
+2004-01-27	Public domain mistake?	2004-01-28T02:48Z
+2004-02-01	IBM and Patents	2004-02-02T15:20Z
+2004-02-08	For Approval: Simple Permissive License	2004-02-10T18:38Z
+2004-02-11	Initial Developer's Public License	2004-02-14T10:34Z
+2004-02-12	For Approval: NASA Open Source Agreement Version 1.1	2004-02-17T22:16Z
+2004-02-12	Copyright Act preempts the wave theory of light	2004-02-16T20:25Z
+2004-02-13	Inappropriate postings from non-lawyers	2004-02-13T20:54Z
+2004-02-17	License Committee report	2004-04-14T22:28Z
+2004-02-25	Licenses and subterfuge	2004-02-29T19:09Z
+2004-03-01	Question regarding modules/pluggins license?	2004-03-01T16:51Z
+2004-03-03	Help with license decision for "cluster" of similar projects	2004-03-08T19:36Z
+2004-03-08	Adaptive Public License	2004-04-17T05:08Z
+2004-03-12	disclosure of known defects	2004-03-15T18:35Z
+2004-03-12	Revisions to NASA Open Source Agreement (NOSA)	2004-03-15T15:57Z
+2004-03-12	proposal: DotGNU Trademark License	2004-03-15T07:15Z
+2004-03-13	A must read for license law	2004-03-16T17:02Z
+2004-03-14	LAB Public License proposal	2004-03-18T14:12Z
+2004-03-19	Use Reciprocal Public License or new license	2004-03-19T21:34Z
+2004-04-08	License for a document or presentation?	2004-04-14T15:50Z
+2004-04-25	US & CA govt use of PDF fill-in forms	2004-04-27T05:21Z
+2004-05-06	Why "open-source" means "free to distribute"?	2004-05-28T03:49Z
+2004-05-06	Submitting a new license or using the current ones	2004-05-07T01:58Z
+2004-05-06	"open-source" x "free software"	2004-05-07T14:53Z
+2004-05-09	looking for a license	2004-05-10T15:56Z
+2004-05-11	Browsewrap Agreements	2004-05-12T05:56Z
+2004-05-17	FYI: Next draft of MySQL FLOSS license exception	2004-05-18T12:35Z
+2004-05-24	For approval: wxWindows-to-wxWidgets license name change	2004-05-28T03:18Z
+2004-06-04	Creative Commons Attribution	2004-06-16T03:01Z
+2004-06-04	Dual licensing	2004-06-16T03:27Z
+2004-06-07	For Approval: Educational Community License	2004-08-30T20:57Z
+2004-06-11	KDE violates IBM patent	2004-06-11T18:13Z
+2004-06-14	OSD #6 (fields of endeavor) and research vs commercial rights	2004-06-15T17:54Z
+2004-06-16	Effect of the MySQL FLOSS License Exception?	2004-06-19T15:29Z
+2004-06-22	The Affero GPL (AGPL)	2004-08-04T17:22Z
+2004-06-28	testing kit conformance as a condition of distribution	2004-07-04T01:06Z
+2004-07-22	Creative Commons 2.0 license suite	2004-07-23T23:13Z
+2004-07-23	Help Selecting License	2004-07-24T17:41Z
+2004-08-11	License for Massively Multiplayer Games?	2004-08-12T12:14Z
+2004-08-19	Redistribution constraint	2004-08-23T09:14Z
+2004-09-02	For Approval: mindmason license (MML)	2004-09-05T06:59Z
+2004-10-15	ISC copyright for BIND	2004-10-18T14:24Z
+2004-10-18	question about bsd-style license requirements - accidental recipr ocity?	2004-10-19T19:59Z
+2004-10-22	looking for a license	2004-10-24T22:44Z
+2004-11-01	certification mark for "mirbsdksh"?	2004-11-03T19:47Z
+2004-11-05	License question: Open Software License 2.1	2004-11-06T05:13Z
+2004-11-06	Definition of open source	2004-11-08T16:46Z
+2004-11-08	License Committee Report	2004-11-10T01:05Z
+2004-11-15	Community certification complementary currency license (CCCCL)	2004-11-17T05:19Z
+2004-11-29	For Approval: Some License Or Another	2004-12-02T04:54Z
+2004-12-01	For Approval: Common Development and Distribution License (CDDL)	2004-12-15T13:26Z
+2004-12-02	Dual licensing with two copyleft licenses	2004-12-03T19:20Z
+2004-12-02	Including open source within a larger package	2004-12-07T16:36Z
+2004-12-05	Feedback on the OPPL	2004-12-16T00:58Z
+2004-12-08	Basic GPL Question (Newbie Warning)	2004-12-12T19:50Z
+2004-12-09	pruning "dead" licenses	2004-12-15T05:48Z
+2004-12-15	For Approval: CDDL - license stewardship	2004-12-15T18:26Z
+2004-12-25	For Approval: MN Open Content License 1.0	2004-12-28T17:54Z
+2004-12-27	License Committee Report for December 2004	2005-01-12T18:34Z
 2005-01-05	question about copying small amounts of code from BSD, MIT o r Apache 1.1 licensed open so
 2005-01-05	question about copying small amounts of code from BSD, MIT or Apache 1.1 licensed open sou
-2005-01-05	question about copying small amounts of code from BSD, MIT or Apache 1.1 licensed open source...
-2005-01-05	question about copying small amounts of code from BSD, MIT o r Apache 1.1 licensed open source...
-2005-01-12	request feedback on a new licence profile
-2005-01-14	brainstorming
-2005-01-27	open source medical software
-2005-02-09	Russ Nelson's public relations
-2005-02-09	Best base license to pick?
-2005-03-01	Question Regarding Derived Works
-2005-03-02	Three new proposed OSD terms
-2005-03-03	Three new proposed OSD terms (next steps?)
-2005-03-04	Should the three new criteria be in the OSD?
-2005-03-04	Comparing OSI to OASIS and W3C
-2005-03-08	An explanation of the difficulty of solving license proliferation in one sentence
-2005-03-09	An explanation of the difficulty of solving licenseproliferation in one sentence
-2005-03-21	Which license is recommended?
-2005-03-25	restricting the use of open source software
-2005-03-29	"De-approve" the Intel Open Source License
-2005-04-07	A prototype License Wizard up and running
-2005-04-07	License Wizard; previously Re: An explanation of the difficulty of solving licenseproliferation in one sentence
-2005-04-09	"Open Source Constitution"?
-2005-04-09	Proposed new OSD item - patent termination
-2005-04-10	Two new licenses - OVPL & OVLPL
-2005-04-11	OSI's war on corporate licenses
-2005-04-11	Official License Anti-Proliferation policy?
-2005-04-12	Mistaken statement about MPL?
-2005-04-13	OSL 2.1 for textbooks
-2005-04-13	asymmetry?
-2005-04-24	Copy-Back License draft for discussion
-2005-04-25	Build bright lines
-2005-04-25	Why do you need copy-back?
-2005-04-26	Aharonian's theory of non-copyrightability of software
-2005-04-26	Patent Act of 2005
-2005-04-28	NPO Developers License
-2005-06-03	For Approval: Open Vendor Public License (OVPL) and Open Vendor Lesser Public License (OVLPL)
-2005-07-10	OSI-approved license that assigns contributor copyright to me
-2005-07-12	Are implicit dual-licensing agreements inherently anti-open?
-2005-07-21	OVPL - wrap-up of objections
-2005-07-22	OVPL and open ownership
-2005-07-27	URL for archive of license-proliferation list
-2005-08-09	OVPL and the OSI Board on Thursday
-2005-08-10	DRAFT: OSL version 3.0
-2005-08-19	license selection process...
-2005-08-21	Bruce Perens rejected from license-proliferation committee.
-2005-08-22	License proliferation committee
-2005-08-23	more info on license proliferation committe members
-2005-08-23	Change ot topic, back to OVPL
-2005-08-25	OVPL & "Otherwise Make Available"
-2005-08-25	Contracts vs. bare licenses
-2005-08-31	License Proliferation
-2005-08-31	There is a separate list for license proliferation discussions
-2005-09-01	Proposal: criteria for license approval
-2005-09-03	License Proliferation Committee Response
-2005-09-06	When can licenses be revoked?
-2005-09-08	License Committee Report for September 2005
-2005-09-09	Best way to add a branding requirement.
-2005-09-09	Policy Questions
-2005-09-09	Pre-existing purpose and value vs Adminstrative rules
-2005-09-10	Submitted for Approval: OSL 3.0 and AFL 3.0
-2005-09-12	board action on License Committee Report for September 2005
-2005-09-12	OSL for libraries
-2005-09-13	For Approfal: OSL 3.0 and AFL 3.0
-2005-09-13	OVPL summary
-2005-09-15	External deployment / Otherwise Make Available
-2005-09-15	OSL 3.0 questions
-2005-09-15	Status of ACE License Submission
-2005-09-16	OSL 3.0: informing licensees of their rights
-2005-09-19	selling GPL sources
-2005-09-22	Restrictions in license
-2005-09-25	Governance and responsibility
-2005-09-26	Moving Forward
-2005-10-06	For Approval: MindTree Public License
-2005-10-17	Board meeting?
-2005-10-30	Educational Community License question
-2005-11-09	Licensing question
-2005-11-10	Contributor Agreements
-2005-11-11	OVPL vote results
-2005-11-14	Questions to OSI Board quorum
-2005-11-16	License in question
-2005-11-25	Open Source and Contributor Agreements
-2005-11-26	OPEN Source
-2005-11-30	GPL v3
-2005-12-09	For Approval: Microsoft Community License
-2006-01-19	Question Regarding GPL
-2006-02-14	Help in choosing appropriate open-source license...
-2006-02-17	OSL 3.0: informing licensees of their rights
-2006-03-11	Looking for license stewards
-2006-04-15	Free Software Licenses not approved as Open Sourse License
-2006-04-20	Open Source Initiative Certification for GPL 3.0]
-2006-04-21	BitTorrent
-2006-04-24	Suggested addition to the open-source definition
-2006-05-03	License issue with our customer]
-2006-05-08	License Discussion for the Broad Institute Public License (BIPL)
-2006-07-10	For Approval: TrueCrypt Collective License Version 2.0
-2006-07-11	Policy for attribution
-2006-07-28	Discussing a license
-2006-08-07	License Approval
-2006-09-26	Restriction on distribution by Novell?
-2006-11-07	APL license - What about the enforced logos?
-2006-11-27	For Approval: Generic Attribution Provision
-2006-11-29	Redefining GPL?
-2006-11-30	OSI logo if I use GNU GDL for our group?
-2006-12-29	Jbilling: Possible unauthorised use of OSI Certified service mark
-2007-01-12	non-military use license
-2007-01-16	Dispelling BSD License Misconceptions (fwd)
-2007-01-18	Strange Messages from Amazon.com
-2007-01-18	IETF IP Contribution Policy
-2007-01-19	SocialText AGAINST paper wiki page
-2007-01-19	SocialText license discussion--call for closure of arguments
-2007-01-22	Request for Comment http://www.buni.org/mediawiki/index.php/GAP_Against
-2007-01-24	delite me from your mailing list
-2007-01-25	DELETE ME FROM THE MAILING LIST
-2007-01-30	InfoWorld: Pentaho opens up further (Exhibit B to real MPL)
-2007-01-31	Badgeware licences, Take Two
-2007-02-01	update on attribution license discussion
-2007-02-05	Attribution & the Adaptive Public License
-2007-02-05	Introducing Open Solutions Alliance
-2007-02-23	Alfresco shifts to GPL
-2007-03-05	Followup on Exhibit B licences
-2007-03-07	For Approval: Common Precertification Development and Distribution License
-2007-03-08	For Approval: Socialtext Public License ("STPL")
-2007-03-13	For Approval: Artistic License 2.0
-2007-03-15	For Approval: Simple Public License (SimPL)
-2007-04-04	AFL 3.0
-2007-04-13	What exactly is "redistribution?"
-2007-04-21	Creative Commons style open source licenses?
-2007-04-22	Radical Suggestion
-2007-04-22	License Proliferation Dissatisfaction
-2007-05-10	Choosing a license
-2007-05-14	Patent Liability Insurance
-2007-05-21	For Approval: ECL 2.0
-2007-06-04	Simplified BSD license
-2007-06-05	License Committee Report for May 2007
-2007-06-20	when is an open source license open source?
-2007-06-25	For Approval: Common Public Attribution License (CPAL)
-2007-06-28	Politics-Free Licence ;)
-2007-07-07	Do I need to inform my employer before contributing to an Open Source Project?
-2007-07-07	why is taking open-source code closed expensive?
-2007-07-12	searchable list archives?
-2007-07-15	LGPL 2.1 + GPL 3 = problems?
-2007-07-23	License Committee Report for July 2007
-2007-07-30	OSI approves CPAL at OSCON 2007
-2007-07-30	jurisdiction and venue
-2007-07-31	GPLv3, LGPLv3 Review
-2007-07-31	what *is* the approval process?
-2007-07-31	inconsistency in OSD- software (#2) v. licenses/rights (every other plank)
-2007-07-31	conducting a sane and efficient GPLv3, LGPLv3 Review
-2007-08-01	GPLv3, again Re: what *is* the approval process?
-2007-08-10	For Approval: Microsoft Community License
-2007-08-10	For Approval: Microsoft Permissive License
-2007-08-16	Question about the GPL v3
-2007-08-21	MS-PL/GPL compatibility,
-2007-08-22	Groklaw's OSI item
-2007-08-24	(OT) - Major Blow to Copyleft Theory
-2007-09-03	Noise filter,
-2007-09-04	License Committee Report for August 2007
-2007-09-07	For Approval: The Simplified BSD License
-2007-09-10	a plea
-2007-09-11	RPL 1.5 discussion
-2007-09-15	For Approval: Boost Software License - Version 1.0 - August 17th, 2003
-2007-09-30	Question on OSI position on BSD/MIT licenses
-2007-10-02	For Approval: Microsoft Public License
-2007-10-02	For Approval: Microsoft Reciprocal License
-2007-10-11	BSD-like licenses and the OSI approval process
-2007-10-12	SFLC will love the 7th Circuit
-2007-10-18	Blogger claiming "shared source" is approved by OSI
-2007-10-18	Microsoft claiming "shared source" is approved by OSI
-2007-10-18	rms@1407.org claiming "licenses aren't contracts" and that...
-2007-11-01	Microsoft's Open Source Licenses
-2007-11-01	Communication skills
-2007-11-13	What should the License Result Communication Process be?
+2005-01-05	question about copying small amounts of code from BSD, MIT or Apache 1.1 licensed open source...	2005-01-06T15:38Z
+2005-01-05	question about copying small amounts of code from BSD, MIT o r Apache 1.1 licensed open source...	2005-01-07T06:56Z
+2005-01-12	request feedback on a new licence profile	2005-01-12T20:37Z
+2005-01-14	brainstorming	2005-01-18T13:05Z
+2005-01-27	open source medical software	2005-02-02T19:36Z
+2005-02-09	Russ Nelson's public relations	2005-02-10T07:55Z
+2005-02-09	Best base license to pick?	2005-02-12T08:58Z
+2005-03-01	Question Regarding Derived Works	2005-03-03T00:09Z
+2005-03-02	Three new proposed OSD terms	2005-03-08T17:48Z
+2005-03-03	Three new proposed OSD terms (next steps?)	2005-03-04T17:22Z
+2005-03-04	Should the three new criteria be in the OSD?	2005-03-10T01:43Z
+2005-03-04	Comparing OSI to OASIS and W3C	2005-03-04T20:50Z
+2005-03-08	An explanation of the difficulty of solving license proliferation in one sentence	2005-03-15T05:27Z
+2005-03-09	An explanation of the difficulty of solving licenseproliferation in one sentence	2005-04-01T16:47Z
+2005-03-21	Which license is recommended?	2005-03-23T20:06Z
+2005-03-25	restricting the use of open source software	2005-04-04T21:58Z
+2005-03-29	"De-approve" the Intel Open Source License	2005-03-30T12:50Z
+2005-04-07	A prototype License Wizard up and running	2005-04-11T03:20Z
+2005-04-07	License Wizard; previously Re: An explanation of the difficulty of solving licenseproliferation in one sentence	2005-04-08T05:38Z
+2005-04-09	"Open Source Constitution"?	2005-04-10T10:21Z
+2005-04-09	Proposed new OSD item - patent termination	2005-04-10T10:57Z
+2005-04-10	Two new licenses - OVPL & OVLPL	2005-04-11T18:48Z
+2005-04-11	OSI's war on corporate licenses	2005-04-19T05:45Z
+2005-04-11	Official License Anti-Proliferation policy?	2005-04-18T18:45Z
+2005-04-12	Mistaken statement about MPL?	2005-04-12T21:48Z
+2005-04-13	OSL 2.1 for textbooks	2005-04-19T06:08Z
+2005-04-13	asymmetry?	2005-04-19T05:37Z
+2005-04-24	Copy-Back License draft for discussion	2005-04-27T01:37Z
+2005-04-25	Build bright lines	2005-04-25T17:26Z
+2005-04-25	Why do you need copy-back?	2005-04-26T00:33Z
+2005-04-26	Aharonian's theory of non-copyrightability of software	2005-04-27T17:50Z
+2005-04-26	Patent Act of 2005	2005-04-26T18:26Z
+2005-04-28	NPO Developers License	2005-04-29T04:35Z
+2005-06-03	For Approval: Open Vendor Public License (OVPL) and Open Vendor Lesser Public License (OVLPL)	2005-06-30T18:35Z
+2005-07-10	OSI-approved license that assigns contributor copyright to me	2005-07-17T13:22Z
+2005-07-12	Are implicit dual-licensing agreements inherently anti-open?	2005-07-24T12:40Z
+2005-07-21	OVPL - wrap-up of objections	2005-07-22T10:40Z
+2005-07-22	OVPL and open ownership	2005-07-27T13:30Z
+2005-07-27	URL for archive of license-proliferation list	2005-08-03T22:19Z
+2005-08-09	OVPL and the OSI Board on Thursday	2005-08-22T08:06Z
+2005-08-10	DRAFT: OSL version 3.0	2005-08-16T17:38Z
+2005-08-19	license selection process...	2005-08-19T23:23Z
+2005-08-21	Bruce Perens rejected from license-proliferation committee.	2005-08-23T16:17Z
+2005-08-22	License proliferation committee	2005-08-23T02:13Z
+2005-08-23	more info on license proliferation committe members	2005-08-23T06:25Z
+2005-08-23	Change ot topic, back to OVPL	2005-09-02T03:00Z
+2005-08-25	OVPL & "Otherwise Make Available"	2005-08-29T18:26Z
+2005-08-25	Contracts vs. bare licenses	2005-08-25T17:14Z
+2005-08-31	License Proliferation	2005-09-24T04:14Z
+2005-08-31	There is a separate list for license proliferation discussions	2005-09-01T19:42Z
+2005-09-01	Proposal: criteria for license approval	2005-09-01T17:40Z
+2005-09-03	License Proliferation Committee Response	2005-09-06T10:06Z
+2005-09-06	When can licenses be revoked?	2005-09-09T17:35Z
+2005-09-08	License Committee Report for September 2005	2005-09-12T16:26Z
+2005-09-09	Best way to add a branding requirement.	2005-09-12T02:15Z
+2005-09-09	Policy Questions	2005-09-14T04:50Z
+2005-09-09	Pre-existing purpose and value vs Adminstrative rules	2005-09-12T11:40Z
+2005-09-10	Submitted for Approval: OSL 3.0 and AFL 3.0	2005-09-12T17:53Z
+2005-09-12	board action on License Committee Report for September 2005	2005-09-14T16:08Z
+2005-09-12	OSL for libraries	2005-09-12T17:26Z
+2005-09-13	For Approfal: OSL 3.0 and AFL 3.0	2005-09-14T14:35Z
+2005-09-13	OVPL summary	2005-09-28T23:11Z
+2005-09-15	External deployment / Otherwise Make Available	2005-09-16T10:14Z
+2005-09-15	OSL 3.0 questions	2005-09-15T22:17Z
+2005-09-15	Status of ACE License Submission	2005-09-22T19:20Z
+2005-09-16	OSL 3.0: informing licensees of their rights	2005-09-16T02:03Z
+2005-09-19	selling GPL sources	2005-09-20T23:32Z
+2005-09-22	Restrictions in license	2005-10-10T00:25Z
+2005-09-25	Governance and responsibility	2005-09-27T10:53Z
+2005-09-26	Moving Forward	2005-09-26T18:17Z
+2005-10-06	For Approval: MindTree Public License	2005-10-16T17:45Z
+2005-10-17	Board meeting?	2005-10-18T16:51Z
+2005-10-30	Educational Community License question	2005-11-07T06:23Z
+2005-11-09	Licensing question	2005-11-10T04:46Z
+2005-11-10	Contributor Agreements	2005-12-05T09:44Z
+2005-11-11	OVPL vote results	2005-11-12T17:17Z
+2005-11-14	Questions to OSI Board quorum	2005-11-18T00:10Z
+2005-11-16	License in question	2005-11-17T21:59Z
+2005-11-25	Open Source and Contributor Agreements	2005-12-02T01:12Z
+2005-11-26	OPEN Source	2005-12-03T16:29Z
+2005-11-30	GPL v3	2006-01-27T18:43Z
+2005-12-09	For Approval: Microsoft Community License	2005-12-12T03:02Z
+2006-01-19	Question Regarding GPL	2006-01-22T10:28Z
+2006-02-14	Help in choosing appropriate open-source license...	2006-02-15T06:35Z
+2006-02-17	OSL 3.0: informing licensees of their rights	2006-03-02T23:14Z
+2006-03-11	Looking for license stewards	2006-03-11T12:52Z
+2006-04-15	Free Software Licenses not approved as Open Sourse License	2006-04-25T04:43Z
+2006-04-20	Open Source Initiative Certification for GPL 3.0]	2006-05-01T16:09Z
+2006-04-21	BitTorrent	2006-04-25T04:32Z
+2006-04-24	Suggested addition to the open-source definition	2006-05-01T03:31Z
+2006-05-03	License issue with our customer]	2006-05-23T19:26Z
+2006-05-08	License Discussion for the Broad Institute Public License (BIPL)	2006-05-19T11:56Z
+2006-07-10	For Approval: TrueCrypt Collective License Version 2.0	2006-07-15T17:16Z
+2006-07-11	Policy for attribution	2006-07-13T01:44Z
+2006-07-28	Discussing a license	2006-08-01T18:47Z
+2006-08-07	License Approval	2006-08-12T17:48Z
+2006-09-26	Restriction on distribution by Novell?	2006-09-29T05:23Z
+2006-11-07	APL license - What about the enforced logos?	2006-12-21T03:44Z
+2006-11-27	For Approval: Generic Attribution Provision	2006-12-02T01:15Z
+2006-11-29	Redefining GPL?	2006-12-02T03:31Z
+2006-11-30	OSI logo if I use GNU GDL for our group?	2006-12-01T06:29Z
+2006-12-29	Jbilling: Possible unauthorised use of OSI Certified service mark	2006-12-31T01:27Z
+2007-01-12	non-military use license	2007-01-13T16:26Z
+2007-01-16	Dispelling BSD License Misconceptions (fwd)	2007-01-18T03:02Z
+2007-01-18	Strange Messages from Amazon.com	2007-01-24T23:34Z
+2007-01-18	IETF IP Contribution Policy	2007-01-24T19:27Z
+2007-01-19	SocialText AGAINST paper wiki page	2007-01-23T16:55Z
+2007-01-19	SocialText license discussion--call for closure of arguments	2007-01-24T21:32Z
+2007-01-22	Request for Comment http://www.buni.org/mediawiki/index.php/GAP_Against	2007-01-23T17:48Z
+2007-01-24	delite me from your mailing list	2007-01-25T02:00Z
+2007-01-25	DELETE ME FROM THE MAILING LIST	2007-01-29T22:30Z
+2007-01-30	InfoWorld: Pentaho opens up further (Exhibit B to real MPL)	2007-02-01T06:05Z
+2007-01-31	Badgeware licences, Take Two	2007-02-01T06:22Z
+2007-02-01	update on attribution license discussion	2007-02-25T03:05Z
+2007-02-05	Attribution & the Adaptive Public License	2007-02-07T10:00Z
+2007-02-05	Introducing Open Solutions Alliance	2007-02-19T20:05Z
+2007-02-23	Alfresco shifts to GPL	2007-02-23T22:50Z
+2007-03-05	Followup on Exhibit B licences	2007-03-15T16:13Z
+2007-03-07	For Approval: Common Precertification Development and Distribution License	2007-03-07T20:14Z
+2007-03-08	For Approval: Socialtext Public License ("STPL")	2007-03-28T06:28Z
+2007-03-13	For Approval: Artistic License 2.0	2007-03-16T12:34Z
+2007-03-15	For Approval: Simple Public License (SimPL)	2007-05-31T18:20Z
+2007-04-04	AFL 3.0	2007-04-05T15:49Z
+2007-04-13	What exactly is "redistribution?"	2007-04-14T04:14Z
+2007-04-21	Creative Commons style open source licenses?	2007-04-23T17:18Z
+2007-04-22	Radical Suggestion	2007-04-23T05:00Z
+2007-04-22	License Proliferation Dissatisfaction	2007-04-28T15:38Z
+2007-05-10	Choosing a license	2007-05-14T17:17Z
+2007-05-14	Patent Liability Insurance	2007-05-17T00:05Z
+2007-05-21	For Approval: ECL 2.0	2007-06-05T00:40Z
+2007-06-04	Simplified BSD license	2007-06-05T18:31Z
+2007-06-05	License Committee Report for May 2007	2007-06-12T06:10Z
+2007-06-20	when is an open source license open source?	2007-06-27T20:20Z
+2007-06-25	For Approval: Common Public Attribution License (CPAL)	2007-06-29T21:32Z
+2007-06-28	Politics-Free Licence ;)	2007-06-29T20:15Z
+2007-07-07	Do I need to inform my employer before contributing to an Open Source Project?	2007-07-07T22:00Z
+2007-07-07	why is taking open-source code closed expensive?	2007-07-09T13:57Z
+2007-07-12	searchable list archives?	2007-07-13T02:49Z
+2007-07-15	LGPL 2.1 + GPL 3 = problems?	2007-07-16T05:11Z
+2007-07-23	License Committee Report for July 2007	2007-08-01T20:34Z
+2007-07-30	OSI approves CPAL at OSCON 2007	2007-07-31T21:36Z
+2007-07-30	jurisdiction and venue	2007-07-31T03:58Z
+2007-07-31	GPLv3, LGPLv3 Review	2007-08-17T14:36Z
+2007-07-31	what *is* the approval process?	2007-09-04T16:17Z
+2007-07-31	inconsistency in OSD- software (#2) v. licenses/rights (every other plank)	2007-08-01T11:55Z
+2007-07-31	conducting a sane and efficient GPLv3, LGPLv3 Review	2007-08-04T13:49Z
+2007-08-01	GPLv3, again Re: what *is* the approval process?	2007-08-03T15:20Z
+2007-08-10	For Approval: Microsoft Community License	2007-08-22T01:09Z
+2007-08-10	For Approval: Microsoft Permissive License	2007-10-10T04:52Z
+2007-08-16	Question about the GPL v3	2007-08-19T20:58Z
+2007-08-21	MS-PL/GPL compatibility,	2007-08-28T18:15Z
+2007-08-22	Groklaw's OSI item	2007-08-29T21:49Z
+2007-08-24	(OT) - Major Blow to Copyleft Theory	2007-08-30T12:28Z
+2007-09-03	Noise filter,	2007-09-09T19:15Z
+2007-09-04	License Committee Report for August 2007	2007-09-13T14:07Z
+2007-09-07	For Approval: The Simplified BSD License	2007-11-16T03:15Z
+2007-09-10	a plea	2007-09-16T05:49Z
+2007-09-11	RPL 1.5 discussion	2007-09-26T17:13Z
+2007-09-15	For Approval: Boost Software License - Version 1.0 - August 17th, 2003	2007-11-18T06:14Z
+2007-09-30	Question on OSI position on BSD/MIT licenses	2007-10-05T22:49Z
+2007-10-02	For Approval: Microsoft Public License	2007-10-17T14:29Z
+2007-10-02	For Approval: Microsoft Reciprocal License	2007-10-11T03:34Z
+2007-10-11	BSD-like licenses and the OSI approval process	2007-10-24T15:19Z
+2007-10-12	SFLC will love the 7th Circuit	2007-10-16T14:32Z
+2007-10-18	Blogger claiming "shared source" is approved by OSI	2007-10-23T21:45Z
+2007-10-18	Microsoft claiming "shared source" is approved by OSI	2007-10-18T15:45Z
+2007-10-18	rms@1407.org claiming "licenses aren't contracts" and that...	2007-10-20T13:17Z
+2007-11-01	Microsoft's Open Source Licenses	2007-11-03T20:45Z
+2007-11-01	Communication skills	2007-11-16T17:37Z
+2007-11-13	What should the License Result Communication Process be?	2007-11-14T20:17Z
 2007-11-13	GPL v3 FUD,
-2007-11-13	FOR APPROVAL: The license of Multics
-2007-11-14	Improving the License Approval Proces
-2007-11-15	Simplified BSD license
-2007-11-21	Open Source vs opensource
-2007-11-21	Call for Votes: New OSI-Editors List
-2007-11-22	Question on OSD #5
-2007-11-26	public? Re: Call for Votes: New OSI-Editors List
-2007-11-28	Editorial Board
-2007-11-28	license categories,
-2007-11-30	Editorial Board, Take 2 - vs. Trac Maintainers
-2007-11-30	Take 3: Editors and Trackers
-2007-12-03	When to evaluate dual licenses
-2007-12-07	EULA and Modifed BSD
-2007-12-19	Æsthetic Permissive License - For Approval
-2007-12-21	Microsoft use of the term "Open Source"
-2008-01-02	Code of Conduct for OSI Mailing Lists
-2008-01-02	New Moderation Policy Re: Code of Conduct for OSI Mailing Lists
-2008-01-07	OSL 3.0 Explained
-2008-01-08	Free vs. Open Re: OSI enforcement?
-2008-01-09	DRAFT FAQ: Free vs. Open
-2008-01-10	Our Purpose (Re: DRAFT FAQ: Free vs. Open)
-2008-01-15	GPL issue at my work place
-2008-01-18	FAQ - GPL Case Law? : GPL issue at my work place
-2008-01-25	(OT) - NOT A Major Blow to Copyleft Theory
-2008-01-28	compatibility Re: License committee report for January 2008
-2008-01-30	For approval: GNU Affero General Public License
-2008-02-04	Boost Software License -- when can it be approved?
-2008-02-09	encforceability of Open Source Licences (Re: (OT) - NOT A Major Blow to Copyleft Theory)
-2008-02-13	For Approval: Anonymous Hero Public License
-2008-02-13	Open Source Licenses and Embrace-Extend-Extinguish
-2008-02-16	OSI Logo - Terms of Use
-2008-03-01	Public domain software is not open-source?
-2008-03-10	MS continued attack on OSD #6
-2008-03-11	License committee report for March 2008
-2008-03-11	Affero Licence/AGPL
-2008-03-14	Censure Re: Affero Licence/AGPL
-2008-03-17	Request for approval: EUPL (European Union Public Licence) Questions
-2008-03-17	Removal Re: Censure Re: Affero Licence/AGPL
-2008-03-27	License for approval
-2008-03-31	Open Source Content License (OSCL)
-2008-03-31	Open Source Content License (OSCL) - Other/Miscellaneous licenses
-2008-04-01	Speaking of Calling Things Open Source When They Aren't...
-2008-04-02	Open source licenses, using licensed source code under new licenses
-2008-04-03	Sendmail licence
-2008-05-08	UOML License - ticket # 137
-2008-05-14	License Committee Report for May 2008
-2008-05-27	Approval of IWL - Consolidated Response
-2008-06-03	Question and review
-2008-07-01	Past submissions
-2008-07-02	GPL, COPYING file
-2008-07-05	For (Legacy?) Approval: The MirOS Licence
-2008-07-09	Legacy? Re: For Approval: The MirOS Licence
-2008-07-09	REMOVE (entirely) the Artistic License 1.0?
-2008-07-14	distributing GPL libreries
-2008-08-04	Creative Commons
-2008-08-05	restarting License (anti-)Proliferation
-2008-08-13	Strong Court Ruling Upholds the Artistic License (fwd)
-2008-08-31	Open Source Newbie
-2008-09-02	KnowledgeHives Open Source License
-2008-09-03	The Rails Wheels licencing system and Open Source
-2008-09-07	License Committee Report for September 2008
-2008-10-29	question before attempting an update on AFL
-2008-11-05	For approval: SIL Open Font License 1.1
-2008-11-11	License Committee Report for November 2008
-2009-01-09	caGrid Open Source License For Legacy Approval
-2009-01-10	Freeing my code... need some guidance
-2009-01-21	EUPL status
-2009-01-21	TGPPL, deterring licence proliferation by withholding the stamp of OSD-conformance
-2009-02-27	WTFPL approval, please?
-2009-03-05	What do you recommend?
-2009-03-14	Serious Open Source (SOS) License -- Injunctive Relief clause
-2009-03-17	DISA to open source administrative software
-2009-03-25	GPL with the Classpath exception - clarification needed
-2009-04-14	MXMPL *is* open source
-2009-05-29	For Approval By: S-GPL
-2009-06-01	For Approval 36 Open Software License Request
-2009-08-03	How do I choose a licence
-2009-08-28	Open Source and Free Software 2009
-2009-08-29	combining software under different licenses
-2009-09-01	License Committee Report for September 2009
-2009-09-09	Request for Legacy Approval for the LaTeX Project Public Licence
-2009-09-11	For Approval: TVA Open Source License
-2009-10-02	question about AGPLv3, OSLv3, the keyword 'communicate'
-2009-10-05	Use of LGPL images in proprietary software?
-2009-11-03	Legacy Approval - BlackBox Component Builder Open Source License
-2009-11-27	License Committee Report for December 2009
-2009-12-08	OKL4 license
+2007-11-13	FOR APPROVAL: The license of Multics	2007-12-15T02:04Z
+2007-11-14	Improving the License Approval Proces	2007-11-15T08:13Z
+2007-11-15	Simplified BSD license	2007-11-16T06:29Z
+2007-11-21	Open Source vs opensource	2007-11-21T22:10Z
+2007-11-21	Call for Votes: New OSI-Editors List	2007-11-27T15:41Z
+2007-11-22	Question on OSD #5	2007-12-17T14:57Z
+2007-11-26	public? Re: Call for Votes: New OSI-Editors List	2007-11-28T19:20Z
+2007-11-28	Editorial Board	2007-11-30T17:51Z
+2007-11-28	license categories,	2007-12-13T23:00Z
+2007-11-30	Editorial Board, Take 2 - vs. Trac Maintainers	2007-12-01T02:06Z
+2007-11-30	Take 3: Editors and Trackers	2007-12-05T05:34Z
+2007-12-03	When to evaluate dual licenses	2007-12-15T16:12Z
+2007-12-07	EULA and Modifed BSD	2007-12-15T02:01Z
+2007-12-19	Æsthetic Permissive License - For Approval	2007-12-30T18:36Z
+2007-12-21	Microsoft use of the term "Open Source"	2008-01-02T05:01Z
+2008-01-02	Code of Conduct for OSI Mailing Lists	2008-01-02T22:21Z
+2008-01-02	New Moderation Policy Re: Code of Conduct for OSI Mailing Lists	2008-01-08T13:36Z
+2008-01-07	OSL 3.0 Explained	2008-02-07T17:56Z
+2008-01-08	Free vs. Open Re: OSI enforcement?	2008-01-12T00:07Z
+2008-01-09	DRAFT FAQ: Free vs. Open	2008-01-13T21:47Z
+2008-01-10	Our Purpose (Re: DRAFT FAQ: Free vs. Open)	2008-01-11T23:55Z
+2008-01-15	GPL issue at my work place	2008-01-19T16:33Z
+2008-01-18	FAQ - GPL Case Law? : GPL issue at my work place	2008-01-18T22:18Z
+2008-01-25	(OT) - NOT A Major Blow to Copyleft Theory	2008-02-10T19:59Z
+2008-01-28	compatibility Re: License committee report for January 2008	2008-01-29T12:48Z
+2008-01-30	For approval: GNU Affero General Public License	2008-02-01T12:45Z
+2008-02-04	Boost Software License -- when can it be approved?	2008-02-06T18:59Z
+2008-02-09	encforceability of Open Source Licences (Re: (OT) - NOT A Major Blow to Copyleft Theory)	2008-02-15T17:49Z
+2008-02-13	For Approval: Anonymous Hero Public License	2008-02-13T20:21Z
+2008-02-13	Open Source Licenses and Embrace-Extend-Extinguish	2008-02-14T23:27Z
+2008-02-16	OSI Logo - Terms of Use	2008-02-23T20:47Z
+2008-03-01	Public domain software is not open-source?	2008-03-07T16:32Z
+2008-03-10	MS continued attack on OSD #6	2008-03-27T06:54Z
+2008-03-11	License committee report for March 2008	2008-04-02T19:56Z
+2008-03-11	Affero Licence/AGPL	2008-03-14T18:08Z
+2008-03-14	Censure Re: Affero Licence/AGPL	2008-03-16T14:31Z
+2008-03-17	Request for approval: EUPL (European Union Public Licence) Questions	2008-03-17T22:38Z
+2008-03-17	Removal Re: Censure Re: Affero Licence/AGPL	2008-03-17T22:48Z
+2008-03-27	License for approval	2008-06-01T23:54Z
+2008-03-31	Open Source Content License (OSCL)	2008-03-31T21:58Z
+2008-03-31	Open Source Content License (OSCL) - Other/Miscellaneous licenses	2008-04-19T13:16Z
+2008-04-01	Speaking of Calling Things Open Source When They Aren't...	2008-04-24T14:57Z
+2008-04-02	Open source licenses, using licensed source code under new licenses	2008-04-05T00:23Z
+2008-04-03	Sendmail licence	2008-04-04T02:17Z
+2008-05-08	UOML License - ticket # 137	2008-05-15T05:56Z
+2008-05-14	License Committee Report for May 2008	2008-08-22T02:18Z
+2008-05-27	Approval of IWL - Consolidated Response	2008-06-15T09:19Z
+2008-06-03	Question and review	2008-06-10T13:44Z
+2008-07-01	Past submissions	2008-07-02T10:26Z
+2008-07-02	GPL, COPYING file	2008-07-02T17:42Z
+2008-07-05	For (Legacy?) Approval: The MirOS Licence	2008-07-09T21:34Z
+2008-07-09	Legacy? Re: For Approval: The MirOS Licence	2008-07-14T02:18Z
+2008-07-09	REMOVE (entirely) the Artistic License 1.0?	2008-07-10T20:11Z
+2008-07-14	distributing GPL libreries	2008-07-15T22:09Z
+2008-08-04	Creative Commons	2008-08-05T08:51Z
+2008-08-05	restarting License (anti-)Proliferation	2008-10-05T22:48Z
+2008-08-13	Strong Court Ruling Upholds the Artistic License (fwd)	2008-08-18T02:23Z
+2008-08-31	Open Source Newbie	2008-09-04T11:58Z
+2008-09-02	KnowledgeHives Open Source License	2008-09-03T13:08Z
+2008-09-03	The Rails Wheels licencing system and Open Source	2008-09-04T21:34Z
+2008-09-07	License Committee Report for September 2008	2008-11-13T17:32Z
+2008-10-29	question before attempting an update on AFL	2008-10-31T20:51Z
+2008-11-05	For approval: SIL Open Font License 1.1	2008-11-11T17:29Z
+2008-11-11	License Committee Report for November 2008	2008-11-17T17:20Z
+2009-01-09	caGrid Open Source License For Legacy Approval	2009-02-06T21:35Z
+2009-01-10	Freeing my code... need some guidance	2009-01-15T15:47Z
+2009-01-21	EUPL status	2009-02-03T03:11Z
+2009-01-21	TGPPL, deterring licence proliferation by withholding the stamp of OSD-conformance	2009-01-25T02:37Z
+2009-02-27	WTFPL approval, please?	2009-02-27T15:59Z
+2009-03-05	What do you recommend?	2009-03-06T01:17Z
+2009-03-14	Serious Open Source (SOS) License -- Injunctive Relief clause	2009-03-18T19:44Z
+2009-03-17	DISA to open source administrative software	2009-03-21T15:48Z
+2009-03-25	GPL with the Classpath exception - clarification needed	2009-03-28T13:58Z
+2009-04-14	MXMPL *is* open source	2009-04-14T20:54Z
+2009-05-29	For Approval By: S-GPL	2009-05-29T16:37Z
+2009-06-01	For Approval 36 Open Software License Request	2009-06-01T22:59Z
+2009-08-03	How do I choose a licence	2009-08-10T19:54Z
+2009-08-28	Open Source and Free Software 2009	2009-08-29T02:10Z
+2009-08-29	combining software under different licenses	2009-08-30T21:01Z
+2009-09-01	License Committee Report for September 2009	2009-11-18T10:10Z
+2009-09-09	Request for Legacy Approval for the LaTeX Project Public Licence	2009-10-25T08:12Z
+2009-09-11	For Approval: TVA Open Source License	2009-09-12T00:39Z
+2009-10-02	question about AGPLv3, OSLv3, the keyword 'communicate'	2009-10-04T00:04Z
+2009-10-05	Use of LGPL images in proprietary software?	2009-10-06T18:51Z
+2009-11-03	Legacy Approval - BlackBox Component Builder Open Source License	2009-11-03T15:45Z
+2009-11-27	License Committee Report for December 2009	2010-02-05T17:27Z
+2009-12-08	OKL4 license	2009-12-19T12:20Z

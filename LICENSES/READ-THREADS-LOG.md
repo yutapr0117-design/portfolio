@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READ-THREADS-LOG.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-04
+last-updated: 2026-12-07
 canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の唯一の「読んだ」の源) / LICENSES/AS-OF.md (「未読スレッドの残り」の件数と直近の 1 件)
 ---
 
@@ -17,6 +17,10 @@ canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の�
 
 **新しく読んだら**: この一覧の先頭に 1 件を足し、`AS-OF.md` のセルの「直近の 1 件」と件数を入れ替える。
 件名は同じ commit で `READ-THREADS.txt` にも足す（census が「読んだ」と数えるのはそちらだけ）。
+
+## 2026-12-07 の読了（新しいものが上）
+
+- 2026-12-03 に Submission: Python-2.0.1（`license-review` 2026-03〜05・4 通）を `review-readings-8.md` §1.518 へ（委員長 Smith 氏 2026-05-14「前に承認された版との違いと、なぜ変えたか」・ブロックを入れ替えるだけの diff では足りない = 議題 62）
 
 ## 2026-12-04 の読了（新しいものが上）
 
