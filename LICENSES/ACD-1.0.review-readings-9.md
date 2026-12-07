@@ -76,3 +76,22 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** 議題 95 の票がどちらに落ちるか。T248 の約束が各法域で特定の履行で強制できるか。
 
 **反映**: 1c（議題 95 の T245・T247・T248 の前例の欄: 立証の負担の文は 56 本に 0・made available の行為者は APSL-2.0 と Watcom-1.0 だけ・署名の約束は 0・本文役へ）/ 台帳 LH-69（T248 の効く場: 韓国の著作権は 54 条の列に非排他の許諾が無い・英国は 33 条 (1)(c) の知っていた者に負けない・ドシエ役へ）。
+
+## 1.538 Apertus のスレッドの 5 通目 —— 参照で取り込む条件が後から変えられるなら、取り込む本文は最初から OSD に適合しない。拘束する参照は特定の版だけ（Roland Turner 氏 2026-12-03・参加者・2026-12-06）
+
+**方法**: `readings-8.md` §1.522 は、`license-discuss` の 2026-12 の写し（2026-12-03 01:40 UTC の取得）で "Comments on Apertus LLM Acceptable Use Policy" の 4 通を読んだ。統合の日次の取得（`OSI-EVENTS-2026-12.md` の 12-04 の行）が、その後に 5 通目（Roland Turner 氏 2026-12-03 04:04 UTC・12:04 +0800）が届いたことを記録していた。census はスレッドの単位で読了と数えるので、5 通目は本文で読まれていなかった。全文を [受領文](rounds/2026-12-license-discuss-apertus-aup-turner-incorporation-by-reference-observed.txt) に置いて読んだ。ACD の語は 0。
+
+| 原文 | 誰・いつ | ACD への当て |
+| :-- | :-- | :-- |
+| [*"incorporated by reference can be altered then the incorporating licence cannot be considered OSD compliant in the first place."*](rounds/2026-12-license-discuss-apertus-aup-turner-incorporation-by-reference-observed.txt#L82-L83) | Roland Turner 氏 2026-12-03（参加者・決める側の DECIDERS ではない） | Apertus の AUP を「再頒布の時に有効な版」で取り込む形への論。後から変えられる条件を参照で取り込むと、許諾者が OSD のどの項目でも後から外せる、とした |
+| [*"if the reference is to be binding then only a specific version of that document can be referred to."*](rounds/2026-12-license-discuss-apertus-aup-turner-incorporation-by-reference-observed.txt#L87-L88) | 同 | ITU-R の無線通信規則の例: 拘束する参照は特定の版だけで、「X の最新版」は手引きとしてしか参照できない |
+
+**読み。**
+- 1.6 草案の §10.1 の通知は、名と版、または識別子 "ACD-1.6" で特定の版を名指し、「後の版でもよい」の型を持たない。Steward が出す新しい版（§10.5(c)）は別の本文で、既に適用した版の条件を変えない。§7.1 は、献呈者の後の条件・制限・沈黙・不執行が、公開した写しについて与えたものを狭めることを許さない。§5.1 で献呈者は、AUP を含む付随の手段で義務を課さないと約束する。Turner 氏の論の有利な側に立つ（参照で取り込む変えられる条件を持たない）。
+- 同じ通は、OSD の適合は取り込んだ条件を含む全体で見るとした。ACD が本文の外に置くもの（FAQ・逐条の説明・ADOPTING）は、本文が取り込まない説明で、拘束しない —— 審査で「取り込んでいるか」と問われたら、本文に参照の語が無いことで答えられる。
+
+**逆側。** (1) Turner 氏は参加者で、決める側ではない。スレッドは Apertus についてで、ACD には触れていない。(2) §10.4 の「別段の表示」は、寄与の提出の時に公開する記録を見る。提出の時の記録に固定され、後から変えられる参照ではない。けれども、記録が本文の外に在ることは、Turner 氏の型の問いを招きうる。(3) 「後の版でもよい」を持たないことは、Steward が欠陥を直した版へ既存の利用者が移れないことでもある（GPL の *or any later version* の利点の裏）。
+
+**この節が establish しないこと。** 決める側が同じ論を採るか。§10.4 の記録が審査で「参照による取り込み」と読まれるか。
+
+**反映**: 入口（想定問答: 参照で取り込む条件を持たない —— §10.1 が版を名指し、§7.1 が後の条件で狭めさせない・ドシエ役へ）/ `against.md` の候補（後の版の型を持たないことの裏 —— 欠陥を直した版へ既存の利用者が移れない・ドシエ役へ）。

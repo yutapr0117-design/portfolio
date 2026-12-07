@@ -1,0 +1,99 @@
+Source: OSI license-discuss public archive, 2026-December.txt
+Retrieved: 2026-12-06 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-07)
+Source-copy-mtimes-UTC: license-discuss-2026-December.txt=2026-12-06T03:47:10Z
+Messages: 1 selected from 5 subject-filter matches.
+Subject-filter: literal "Comments on Apertus LLM Acceptable Use Policy"
+Selected-subjects: ["Comments on Apertus LLM Acceptable Use Policy"]
+Senders: Roland Turner
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From roland at rolandturner.com  Thu Dec  3 04:04:17 2026
+From: roland at rolandturner.com (Roland Turner)
+Date: Thu, 3 Dec 2026 12:04:17 +0800
+Subject: [License-discuss] Comments on Apertus LLM Acceptable Use Policy
+In-Reply-To: 
+ <70be48a1be101fd6a7102302b5b306c637944324.camel@david-woolley.me.uk>
+References: <e1fadc27-b590-48db-ab03-5b1a8d27a062@maffulli.net>
+ <70be48a1be101fd6a7102302b5b306c637944324.camel@david-woolley.me.uk>
+Message-ID: <e2ab3486-c8da-4fe3-a5da-d689e6f4cc9b@rolandturner.com>
+
+On 3/12/26 08:15, David Woolley wrote:
+> On Wed, 2026-12-02 at 17:26 +0100, Stefano Maffulli wrote:
+>> upon any redistribution of
+>>      Apertus to: (a)
+>>      make available to your recipient of Apertus the AUP in force at
+>> the
+>>      time of the
+>>      redistribution; (b) condition the redistribution on the recipient
+>>      accepting the AUP by
+>>      an express act of assent; and (c) contractually require the
+>>      recipient to pass on the
+>>      obligations in (a)–(c) identically to any subsequent recipient
+>> upon
+>>      each of its own
+>>      redistributions (back-to-back).
+> This is really part of the licence and it allows them to change the
+> acceptable use to, for example, exclude fields of endeavour, such as
+> commercial, or military, so it means they are not giving a permanent
+> licence on open source terms; they can block the ability to
+> redistribute, at an arbitrary point in the future, and have that change
+> binding on people who already received the licence.
+
+
+Agreed:
+
+  * "condition the redistribution on" is a licence term on the licensee
+    and subsequent/sub-licensees, not a policy that controls how the
+    licensor operates
+  * "in force at the time of the redistribution" means that essential
+    terms of the licence are missing, and they can be anything lawful
+    that the licensor decides to conjure in the future.
+
+
+Terms of that latter kind arise in a lot of agreements, and courts in 
+some jurisdictions will uphold them subject to varying levels of 
+scrutiny and conscionability limitation, but I'd suggest that any 
+program (OSI or otherwise) that's seeking to ensure that a licence 
+upholds the criteria of a specific definition must of necessity decline 
+all licenses with this "batteries not included" logic.
+
+It's not just free redistribution and non-discrimination of fields of 
+endeavour that could be retrospectively infringed, it's all of it: 
+access to source code at all, creation and distribution of derived 
+works, discrimination against persons or groups, technology limitations, 
+etc. Even if language were embedded that limited the binding scope of 
+the included-by-reference AUP in force at the time to be only those 
+terms compliant with the OSD (and noting that this would move 
+interpretation of the OSD in the first instance from the OSI to a court) 
+there are still fundamental alterations of terms possible:
+
+  * Addition or removal of transitive ("viral") terms for derived works.
+  * Addition or removal of terms for SaaS use generally (e.g. Affero terms)
+  * Addition or removal of user data access terms for SaaS use in
+    processing personal data (e.g. CAL terms)
+  * Addition or removal of patent terms
+  * etc.
+
+
+So, yes, I'd agree that assessment of OSD compliance can only be 
+determined by assessment of the entire terms of the licence, including 
+terms incorporated by reference. Further, I'd agree that where terms 
+incorporated by reference can be altered then the incorporating licence 
+cannot be considered OSD compliant in the first place.
+
+(A loosely analogous practice arises with ITU-R's development of its 
+Radio Regulations: external documents are routinely incorporated by 
+reference, but if the reference is to be binding then only a specific 
+version of that document can be referred to. "The current version of X" 
+references can be made, but only ever as guidance, they're never 
+binding, and for quite the same reason: governments won't sign treaties 
+whose terms can be unilaterally amended at a later date.)
+
+
+- Roland
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20261203/b9cf9dcd/attachment-0001.htm>
+
