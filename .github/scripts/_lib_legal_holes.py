@@ -189,6 +189,56 @@ def exhausted(by_round: dict[int, dict[str, int]]) -> bool:
     return len(last) == 2 and all(d["HIGH"] + d["MEDIUM"] == 0 for d in last)
 
 
+# 読みの回の表 (議題 98・2026-12-08): 新しい行が 0 の回は台帳に行が残らないので、回そのものを表に置く。列は
+#   | N 回目 | 日付 | 草案の sha (区切り線より下の本文の SHA-256 の頭)・語数 | 読み手 | 新しい HIGH | 新しい MEDIUM | 写しで確かめた日 |
+ROUND_ROW = re.compile(r"(?m)^\|\s*(\d+) 回目\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|\s*([0-9a-f]{8,64})・([\d,]+) 語\s*\|([^|]*)\|"
+                       r"\s*(\d+)\s*\|\s*(\d+)\s*\|\s*([^|]*?)\s*\|\s*$")
+
+
+def round_table(text: str) -> list[dict]:
+    """表の行 [{n, date, sha, words, readers, high, medium, confirmed}] (回の順)。"""
+    out = [{"n": int(m.group(1)), "date": m.group(2), "sha": m.group(3), "words": int(m.group(4).replace(",", "")),
+            "readers": m.group(5).strip(), "high": int(m.group(6)), "medium": int(m.group(7)),
+            "confirmed": m.group(8) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", m.group(8)) else ""} for m in ROUND_ROW.finditer(text)]
+    return sorted(out, key=lambda r: r["n"])
+
+
+def round_table_problems(text: str) -> list[str]:
+    """写しで確かめた回の HIGH・MEDIUM の数が、台帳の行 (発見元の最も早い回) の数と合うか。表に無い回に HIGH・MEDIUM の行が在れば知らせる。"""
+    by, _none = rows_by_round(text)
+    tab = round_table(text)
+    out = []
+    for r in tab:
+        if not r["confirmed"]:
+            continue
+        got = by.get(r["n"], {"HIGH": 0, "MEDIUM": 0})
+        if (got["HIGH"], got["MEDIUM"]) != (r["high"], r["medium"]):
+            out.append(f"読みの回 {r['n']} 回目: 表は HIGH {r['high']}・MEDIUM {r['medium']}、台帳の行は HIGH {got['HIGH']}・MEDIUM {got['MEDIUM']}")
+    for n, d in by.items():
+        if n not in {r["n"] for r in tab} and d["HIGH"] + d["MEDIUM"]:
+            out.append(f"読みの回 {n} 回目の行 (HIGH {d['HIGH']}・MEDIUM {d['MEDIUM']}) が読みの回の表に無い")
+    return out
+
+
+def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]:
+    """議題 92 の「潰し尽くした」(議題 98 で提出の門の条件): 開いている行 0・写しで確かめた最後の 2 回が新しい HIGH・MEDIUM 0・
+    (body_sha を渡せば) その 2 回が同じ本文 (区切り線より下の SHA-256) に当てたもの。理由の文も返す。"""
+    _n, _closed, _left, open_ = ledger_counts(text)
+    done = [r for r in round_table(text) if r["confirmed"]]
+    why = []
+    if open_:
+        why.append(f"開いている行 {open_}")
+    last = done[-2:]
+    if len(last) < 2:
+        why.append(f"写しで確かめた読みの回が {len(last)} 回")
+    elif any(r["high"] + r["medium"] for r in last):
+        why.append("最後の 2 回に新しい HIGH・MEDIUM: " + " / ".join(f"{r['n']} 回目 {r['high']}・{r['medium']}" for r in last))
+    if body_sha and last and any(not body_sha.startswith(r["sha"]) for r in last):
+        why.append("最後の 2 回の本文の sha が提出する版の本文と違う: " + " / ".join(f"{r['n']} 回目 {r['sha'][:8]}" for r in last)
+                   + f" ↔ {body_sha[:8]}")
+    return (not why), ("満たす" if not why else "まだ（" + "・".join(why) + "）")
+
+
 def uncovered_law_clauses(clauses: dict[str, str], text: str) -> list[str]:
     """法に預けた語を持つ条 (第 1 節を除く) のうち、台帳の型に L4 を持つ行の「条」の欄が覆わない条。"""
     cov = {c for r in rows(text) if "_bad" not in r and "L4" in r["型"] for c in re.findall(r"(?<![\d.])(\d+\.\d+)", r["条"])}
@@ -316,9 +366,10 @@ def advisory(root: Path) -> tuple[bool, str]:
             + f"・次の手の無い開いている行 {len(nxt)}" + (f" {nxt}" if nxt else ""))
     byday, nodate = rows_by_reading(text)
     head += "・読みごとの新しい行 " + " / ".join(f"{d}: {n}" for d, n in byday.items()) + f"（発見元に日付の無い行 {len(nodate)}）"
+    errs += round_table_problems(text)
     byr, noround = rows_by_round(text)
     head += ("・読みの回ごとの新しい行 " + " / ".join(f"{k} 回目 {d['行']}（HIGH {d['HIGH']}・MEDIUM {d['MEDIUM']}・LOW {d['LOW']}）" for k, d in byr.items())
-             + f"（回の書き方の無い行 {len(noround)}）・2 回続けて新しい HIGH・MEDIUM 0: " + ("満たす" if exhausted(byr) else "まだ"))
+             + f"（回の書き方の無い行 {len(noround)}）・潰し尽くした（議題 92・98・読みの回の表）: " + exhausted_status(text)[1])
     return (not errs, head + ("" if not errs else f" —— 照らしの外れ {len(errs)}: {errs[:6]}"))
 
 
@@ -385,6 +436,18 @@ def selftest_errors() -> list[str]:
         (L / "ACD-9.6-LEGAL-HOLES-CLOSED.md").write_text(head + "| LH-5 | L1 | 9.3 | x | y | 全般 | — | — | 閉じた（効果が 1 つに決まる） |\n", encoding="utf-8")
         if not duplicate_rows(L, "9.6"):
             errs.append("2 冊に在る同じ LH の番号を拾わない")
+    tab = ("| 1 回目 | 2026-12-04 | aaaaaaaa・3,000 語 | 3 席 | 1 | 0 | 2026-12-04 |\n"  # rd の LH-4 は 1 回目の行 (重さは HIGH)
+           "| 2 回目 | 2026-12-05 | bbbbbbbb・4,071 語 | 5 席 | 1 | 1 | 2026-12-05 |\n")
+    led = head + tab + rd
+    if round_table_problems(led):  # rd の 2 回目の新しい行は HIGH 1・MEDIUM 1 (上の読みの回ごとの数え)
+        errs.append(f"読みの回の表と台帳の行の照らし: {round_table_problems(led)}")
+    if not round_table_problems(led.replace("| 5 席 | 1 | 1 |", "| 5 席 | 0 | 1 |")):
+        errs.append("表の HIGH の数と台帳の行の食い違いを拾わない")
+    closed = led.replace("| 開いている |", "| 閉じた（効果が 1 つに決まる） |").replace("| 開いている（起草の問い・欠陥ではない） |", "| 閉じた（効果が 1 つに決まる） |")
+    zero = closed + "| 3 回目 | 2026-12-09 | cccccccc・4,700 語 | 5 席 | 0 | 0 | 2026-12-09 |\n| 4 回目 | 2026-12-10 | cccccccc・4,700 語 | 5 席 | 0 | 0 | 2026-12-10 |\n"
+    if not exhausted_status(zero, "cccccccc" + "0" * 56)[0] or exhausted_status(zero, "dddddddd" + "0" * 56)[0] \
+            or exhausted_status(zero.replace("| 0 | 0 | 2026-12-10 |", "| 0 | 0 |  |"))[0] or exhausted_status(led)[0]:
+        errs.append("潰し尽くしたの判定 (最後の 2 回・sha・確かめた日・開いている行)")
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
     errs += entrance_selftest_errors()  # 入口の数の文 (議題 82・2026-12-05)
@@ -400,7 +463,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {20 - len(e)} passed / 20")
+        print(f"legal-holes self-test: {22 - len(e)} passed / 22")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)
