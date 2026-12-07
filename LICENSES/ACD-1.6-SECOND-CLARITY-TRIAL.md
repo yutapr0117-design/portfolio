@@ -232,7 +232,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **文（議題 86 の後の 1.6 草案）**: 1.7 *"Patent Claims" means claims of patents that the Dedicator owns or controls, now or at any later time.* と第 2 文の control の定義（議題 86 で請求と権利に開いた）。2.3 は Patent Claims の下で許諾し、2.5(b) は *"any Patent Claim that Section 2.3 reaches"* を主張しない約束。7.2(b) は *"a Patent Claim that Section 2.3 reaches"* の後の譲受人・排他的ライセンシーを縛る。
 
 **隙 3 つ**:
-1. **E91（LH-51・全版）**: *owns* には *controls* の限り（他人への義務に背かず支払いも生じずに）が無いので、自分が所有し他人に排他的に許諾済みの請求項、共有者の同意の要る請求項（日 特許法 73 条 3 項）も語の上で許諾され、他の合意に背く。Apache-2.0・MPL-2.0 は *licensable* な請求項に限り、GPL-3.0 11 条は ACD と同じ *owned or controlled*。E91 は 2026-11-24 に「変えない」と決めた —— *licensable* の形は、従業員の発明の法定の報酬（独 ArbnErfG・日 特許法 35 条）や関係会社への名目の支払いで、所有者の請求項が落ちる。特許の許諾は ACD が足す核（B10）なので、所有する請求項は条件なしに残す、が理由。
+1. **E91（LH-51・全版）**: *owns* には *controls* の限り（他人への義務に背かず支払いも生じずに）が無いので、自分が所有し他人に排他的に許諾済みの請求項、共有者の同意の要る請求項（日 特許法 73 条 3 項）も語の上で許諾され、他の合意に背く。Apache-2.0・MPL-2.0 は *licensable* な請求項に限り、GPL-3.0 11 条は ACD と同じ *owned or controlled*。E91 は 2026-11-24 に「変えない」と決めた —— *licensable* の形は、従業員の発明の法定の報酬（独 ArbnErfG・日 特許法 35 条）や関係会社への名目の支払いで、所有者の請求項が落ちる。特許の許諾は ACD が足す核（B10）なので、所有する請求項は条件なしに残す、が理由。（**2026-12-06 訂正・採掘の写し PR 8136**: 日 特許法 35 条 4 項の相当の利益は使用者に権利を取得させた時に生じ、許諾の行為には結ばれない —— 法が許諾に支払いを生じさせるのでなく、会社の規程の中身が生じさせうるだけ。正しくは「法や規程の下で許諾に支払いが生じるとき」。独 ArbnErfG は写しが無く、報酬が請求の時か許諾の時かは書かない。1.7 の control の効き目の読みは変わらない）
 2. **時点（LH-28・席 1 H2）**: control は *at the time in question* で決まるので、献呈者の受けた許諾（licence-in）が終われば Patent Claim でなくなり、2.4 の *perpetual*・4.1 の「どんな理由でも狭まらない」と並ぶ。所有をやめた請求項（関係会社へ先に譲渡）も同じ。
 3. **共有（席 3 M8）**: 共有の請求項は、他の共有者の同意なしに許諾できないので control しない。*own* するかも割れる。
 
@@ -884,4 +884,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **形**: 列に *"omitting the author's name"*。*misstating* は別人の作に見せる帰属への同意と読まれ、6.3・5.4(b) の虚偽の表示の除外と張るので入れない。
 
+**前例（採掘・2026-12-06・承認済み 56 本を SPDX の byte で script で数えた）**: 人格権に触れるのは EUPL-1.2 の一般の不行使だけ（*"In the countries where moral rights apply, the Licensor waives his right to exercise his moral right to the extent allowed by law in order to make effective the licence of the economic rights here above listed."*）—— 著作者の名を示さないことのような個々の行為を名指す文は 0 本（新しさの不利。ただし語の目的は豪 195AWA 条 (3)(a) の特定の類型への同意の要件）。委員長 Chestek 氏 2024-03-13 *"only the EUPL has an accommodation for moral rights"*（readings-7 §1.504）と一致 —— 人格権を扱わないことを理由に 1 本だけを退けない読みにも立つ（有利）。
 **採否（合議・議題 94・2026-12-06・5 / 0 / 0）**: **採った**（+4）。台帳 LH-77 は「残る（政策で残す・議題 95 の T246）」—— 列の部分は閉じた。
