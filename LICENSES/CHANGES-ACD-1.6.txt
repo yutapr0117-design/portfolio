@@ -405,20 +405,24 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        which that material could be read as it later grows (Section 9.1); wider
        for recipients than ACD-1.4, under which whether the combination was
        reached was a divided reading (errata E95); lighter for contributors,
-       whose licence is fixed when their Contribution is taken in; the claims
-       counted include those acquired later (Section 1.7).
+       whose licence is fixed when their Contribution is taken in, though a
+       Contribution never taken in, one that is rejected for example, still
+       licenses the combination as that material stood when it was submitted;
+       the claims counted include those acquired later (Section 1.7).
 
    1.6-2. A person to whom a Covered Right or a Patent Claim is later
        exclusively licensed is bound only if that person is or becomes entitled
        to enforce it, or to recover for its infringement, against others
        (Section 7.2(b)). Wider for recipients than ACD-1.4, which names only a
-       person to whom a right is transferred; narrower for recipients, and
-       lighter for an exclusive licensee who can do neither, than ACD-1.5, which
-       binds every later exclusive licensee (item 1.5-23). An exclusive licensee
-       that can neither enforce the right nor recover for its infringement is
-       bound by none of the covenants, Section 5.1 included. Narrower for
-       recipients as to a person licensed before the Dedication was applied, who
-       is not named.
+       person to whom a right is transferred (where the law treats an exclusive
+       licence as a transfer, as United States copyright law may, ACD-1.4
+       reached such a licensee as well); narrower for recipients, and lighter
+       for an exclusive licensee who can do neither, than ACD-1.5, which binds
+       every later exclusive licensee (item 1.5-23). An exclusive licensee that
+       can neither enforce the right nor recover for its infringement is bound
+       by none of the covenants, Section 5.1 included. Narrower for recipients
+       as to a person licensed before the Dedication was applied, who is not
+       named.
 
    1.6-3. The covenant not to assert or exercise Moral Rights against You, and
        not to authorise or assist another person to do so, reaches any Moral
@@ -464,14 +468,14 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        does not permit to be waived in advance is not waived by these words.
 
    1.6-7. Section 1.7 defines control for a claim or right of any kind: the
-       right, without breaching an obligation to or paying another person, to
-       license it as Sections 2.3 and 2.4 state if it is a claim of a patent,
-       and otherwise to make as to it the covenant in Section 2.5. Narrower for
-       recipients than a reading of ACD-1.5 under which control in Section
-       2.5(d) had its ordinary sense: control by guardianship, or by
-       shareholding alone, is outside it. The same in effect for Patent Claims;
-       Section 2.3 names the time of control for the patent licence (item
-       1.6-20).
+       right, without breaching an obligation to, or incurring a payment to,
+       another person, to license it as Sections 2.3 and 2.4 state if it is a
+       claim of a patent, and otherwise to make as to it the covenant in Section
+       2.5. Narrower for recipients than a reading of ACD-1.5 under which
+       control in Section 2.5(d) had its ordinary sense: control by
+       guardianship, or by shareholding alone, is outside it. The same in effect
+       for Patent Claims; Section 2.3 names the time of control for the patent
+       licence (item 1.6-20).
 
    1.6-8. The consent in Section 2.6 is given at any time, including after the
        Dedicator's death, to acts and to omissions, by anyone who receives the
@@ -506,17 +510,18 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        the words of the other Sections do not give.
 
    1.6-12. The licences arise for everyone from when the Dedicator applies this
-       Dedication, whether or not a person has yet received the Work, anything
-       derived from it, or a Result, or acted (Section 2.4); the Dedicator
-       covenants to transfer, exclusively license, or grant a security interest
-       only subject to this Dedication (Section 7.5), with liability for a
-       breach not limited (Section 8.2(c)); and Section 7.2(b) names a Patent
-       Claim that Section 2.5(b) reaches, which closes a circle in which a
-       transferred claim was no longer one that Section 2.3 reaches (Section
+       Dedication, whether or not a person to whom they run has yet received the
+       Work, anything derived from it, or a Result, or acted (Section 2.4); the
+       Dedicator covenants to transfer, exclusively license, or grant a security
+       interest only subject to this Dedication (Section 7.5), with liability
+       for a breach not limited (Section 8.2(c)); and Section 7.2(b) names a
+       Patent Claim that Section 2.5(b) reaches, which closes a circle in which
+       a transferred claim was no longer one that Section 2.3 reaches (Section
        1.7). Wider for recipients where a law protects a licence against a later
        transferee only if it existed before the transfer; heavier for the
        Dedicator. The beneficiaries in Section 7.4 are named in a list (items
-       1.6-21 and 1.6-27).
+       1.6-21 and 1.6-27). The words go a step beyond the approved form that
+       licenses any person obtaining a copy.
 
    1.6-13. A Contribution is submitted to a place whose notice states that
        material submitted for inclusion is dedicated under this Dedication,
@@ -601,9 +606,14 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        owns but cannot license without breaching an obligation or paying another
        person, over which they hold only the covenant; wider for recipients as
        to the covenant on such a claim and as to a claim transferred after
-       applying the Dedication. The covenant does not bind another co-owner or
-       an earlier exclusive licensee; a breach of Section 7.5 is a claim against
-       the Dedicator by a beneficiary under Section 7.4, and Section 7.2 binds a
+       applying the Dedication. No approved licence holds a licence and a
+       covenant not to assert over different sets of claims: the GNU General
+       Public License 3.0 (section 11) treats an express covenant not to sue as
+       a patent license, and the Apache License 2.0 and the Mozilla Public
+       License 2.0 limit their grants to claims that the contributor can
+       license. The covenant does not bind another co-owner or an earlier
+       exclusive licensee; a breach of Section 7.5 is a claim against the
+       Dedicator by a beneficiary under Section 7.4, and Section 7.2 binds a
        transferee only as it states.
 
    1.6-21. The covenant in Section 2.5(b) also runs to anyone who obtains,
@@ -726,9 +736,9 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        (Section 5.2). Wider for recipients where a law forbids removing such
        information without the right holder's authority; heavier for the
        Dedicator; it matches Section 4.2, under which a recipient need not
-       reproduce a notice. Information that someone else attached is not
-       reached, and a law with no exception for authority is not closed by these
-       words.
+       reproduce a notice. No approved licence states such an authority in
+       words. Information that someone else attached is not reached, and a law
+       with no exception for authority is not closed by these words.
 
    1.6-34. A Contribution submitted under an obligation of confidence is treated
        as submitted, for Section 10.2, when the material it was submitted for
