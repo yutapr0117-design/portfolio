@@ -1,0 +1,28 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/21425
+Law: Ley 312 de Derecho de Autor y Derechos Conexos (Nicaragua), texto consolidado de 25 de junio de 2020
+Articles: Artículo 19, Artículo 20, Artículo 46, Artículo 47, Artículo 49 (5 sections below; 8 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-08 12:42:42 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: fb81aebc7d854bb1c9d94b3e166b64e38e4b408a04876c23867be679e100462d (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.2, 2.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Ley 312 Artículo 19 (derechos morales) =====
+"Artículo 19 Corresponde al autor los siguientes derechos morales:"
+"1) Derecho a la paternidad, en virtud del cual debe ser reconocido como tal, en particular el derecho a que se indique su nombre en los ejemplares de su obra, y en la medida de lo posible, de forma habitual en relación con cualquier uso público de su obra."
+"2) Derecho a la integridad, que le faculta para exigir que se respete la integridad de la obra, por lo que podrá oponerse a toda deformación, mutilación u otra modificación de la obra cuando pueda causar o cause perjuicio a su honor, legítimo interés o reputación."
+"4) Derecho de retiro o arrepentimiento, que le permite retirar la obra de circulación, previa indemnización de daños y perjuicios a los titulares de derechos de explotación de la obra."
+===== Ley 312 Artículo 20 (irrenunciables) =====
+"Artículo 20 Los derechos morales son irrenunciables e inalienables."
+===== Ley 312 Artículo 46 (cesión limitada) =====
+"Artículo 46 Los derechos patrimoniales pueden ser objeto de cesión por actos entre vivos en exclusividad o sin ella, quedando limitada al derecho o derechos concedidos, a las modalidades de explotación expresamente previstas y al tiempo y ámbito territorial. A efectos de su cesión, los derechos se consideran independientes entre sí."
+===== Ley 312 Artículo 47 (duración de cinco años) =====
+"Artículo 47 Cuando en el contrato no se indicará la duración, quedará limitado a cinco años. Si no se hubiere expresado el ámbito territorial, se tendrá por tal el país de su otorgamiento; y si no especificaren de modo concreto las modalidades de explotación, el cesionario sólo podrá explotar la obra en la modalidad que se deduzca necesariamente del propio contrato."
+===== Ley 312 Artículo 49 (forma escrita) =====
+"Artículo 49 Toda transferencia debe formalizarse por escrito."
+（注）取り出し: WIPO Lex の details/21425（"Law No. 312 on Copyright and Neighboring Rights (consolidated text of June 25, 2020)"・WIPO Lex No. NI053）のスペイン語の本文の PDF（ni053es.pdf・頭に "TEXTO CONSOLIDADO, LEY DE DERECHO DE AUTOR Y DERECHOS CONEXOS LEY N°. 312, aprobada el 25 de junio de 2020"）を、取得の道具が保存した bytes から repo の pdf_text.py で手元で取り出した（字化け 0）。PDF の bytes の sha256 は f19fe2155f69db96906d1124f3ad8731c098b41121ff32f54a9a178e513a0718（321,278 バイト・保存は 2026-12-08 12:42:42 UTC）。語の中の空白は、空白を除いた文字の列の一致を script で確かめてから戻した。19 条は 1・2・4 号だけ（3 号の公表と 5 号以下は置いていない）。
+（注）読み（議題 99）: 19 条 4 号は、権利者への損害の賠償を先にして、流通から引き揚げる権利を置き、20 条は人格権を放棄も譲渡もできないとする —— 2.2 の取り消せない許諾に対する撤回の道が条文で残る（不利・L4・コロンビア 30 条 E 号と同じ型）。46 条・47 条は譲渡を定めた権利・態様・期間・地域に限り、期間の定めが無ければ 5 年、地域の定めが無ければその国、態様の定めが無ければ契約から必ず導かれる態様だけとする（不利・コロンビア 183 条・エクアドル 167 条と同じ型）。49 条はすべての移転を書面とする。逆側: 46〜49 条の語は「譲渡（cesión・transferencia）」で、許諾にそのまま当たるかは条文からは決まらない（許諾は譲渡でない読み・有利）。
+（注）取得時刻: PDF は 2026-12-08 12:42:42 UTC に保存された（取得の道具が保存した file の名の数）。取り出しは 12:44 UTC（date -u）。
