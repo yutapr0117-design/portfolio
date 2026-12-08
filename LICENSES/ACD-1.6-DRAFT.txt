@@ -133,19 +133,21 @@ Short identifier: ACD-1.6
        entity; "patent" includes a utility model; "include", "including", and
        "in particular" do not limit what precedes them; and a law includes that
        law as amended or replaced. In this Dedication, use of the Work or of a
-       Result includes every act that Section 2.2 or 2.3 names.
+       Result includes every act that Section 2.2 or 2.3 names. A time stated by
+       reference to applying this Dedication is the first time the Dedicator
+       applied it to any part of the Work.
 
 2. DEDICATION, LICENCE, AND COVENANT
 
   2.1  Dedication. The Dedicator irrevocably surrenders all Covered Rights,
        except a share in a co-owned right whose surrender would pass to another
        holder, for their full term and any extension, restoration, or revival of
-       any of them, and places the Work in the public domain in each
-       jurisdiction that gives effect to such an act. The Dedicator likewise
-       waives any Covered Right that the law permits to be waived but not
-       surrendered. The surrender and the waiver include any right, whether it
-       arose before or after this Dedication was applied, under the Covered
-       Rights to compensation, remuneration, levy, or royalty.
+       any of them, and, subject to that exception, places the Work in the
+       public domain in each jurisdiction that gives effect to such an act. The
+       Dedicator likewise waives any Covered Right that the law permits to be
+       waived but not surrendered. The surrender and the waiver include any
+       right, whether it arose before or after this Dedication was applied,
+       under the Covered Rights to compensation, remuneration, levy, or royalty.
 
   2.2  Licence. The Dedicator grants You a licence to exercise all Covered
        Rights for any purpose whatsoever, in source, object, or any other form,
@@ -154,7 +156,9 @@ Short identifier: ACD-1.6
        reverse engineer, reproduce, extract, re-utilise, adapt, modify,
        translate, arrange, prepare derivative and collective works of, perform,
        display, broadcast, communicate to the public, publish, distribute, lend,
-       rent, sell, and sublicense the Work and any adaptation of it.
+       rent, sell, and sublicense the Work and any adaptation of it. The purpose
+       of this Dedication is that every type of use, known or unknown, be
+       permitted as fully as if no Covered Right subsisted.
 
   2.3  Patent licence. The Dedicator grants You a licence under the Patent
        Claims to make any Computational Use of the Work, and to make, have made,
@@ -166,9 +170,11 @@ Short identifier: ACD-1.6
        infringe, on any theory:
 
        (a)  as to the Work or anything derived from it, where the infringement
-            is caused by subject matter in the Work, including, where the Work
-            is a Contribution, by its combination with the material it was
-            submitted for inclusion in; and
+            is caused by subject matter in the Work, alone or combined with
+            material with which it is designed, documented, or reasonably
+            expected to be used, including, where the Work is a Contribution, by
+            its combination with the material it was submitted for inclusion in;
+            and
 
        (b)  as to Computational Use or a Result, where the infringing feature is
             one that the Work teaches or embodies, that is extracted from its
@@ -198,7 +204,12 @@ Short identifier: ACD-1.6
        against You:
 
        (a)  any Covered Right, in respect of any use of the Work or of any
-            Result;
+            Result. Paragraph (a) does not require the Dedicator to withdraw a
+            right from, or to act against, a collective management organisation
+            to which the Dedicator assigned or entrusted it before applying this
+            Dedication, while that assignment or entrustment continues on the
+            terms then agreed or as later changed without the Dedicator's
+            agreement;
 
        (b)  any Patent Claim that an act Section 2.3 describes would infringe as
             paragraph (a) or (b) of Section 2.3 states, whether or not the
@@ -318,8 +329,10 @@ Short identifier: ACD-1.6
 
        (a)  a claim for patent infringement outside what Section 2.3 reaches, or
             anything done under rights in a trademark or a name used as an
-            indication of origin, other than under a right of privacy,
-            publicity, or personality;
+            indication of origin, other than a claim that rests only on
+            retaining a notice that came with the Work, or on omitting
+            attribution, and other than under a right of privacy, publicity, or
+            personality;
 
        (b)  a claim for a false statement or representation that Section 6.3
             describes, or an obligation not to make a false representation that
@@ -354,8 +367,8 @@ Short identifier: ACD-1.6
        a right, or the exhaustion of a right, but excludes no licence that the
        law implies from the Dedicator's own supply of anything other than the
        Work. This Dedication affects no right held by a person other than the
-       Dedicator, except as Section 7.2 states, and is no representation that
-       the Work is free of such rights.
+       Dedicator, except as Sections 2.5(d) and 7.2 state, and is no
+       representation that the Work is free of such rights.
 
   6.2  This Dedication grants no right in a trademark, trade name, logo, or
        personal name. Section 6.2 does not restrict nominative reference,
@@ -397,10 +410,12 @@ Short identifier: ACD-1.6
             or licensed, a claim that Section 2.5(d) reaches, is later
             transferred, or exclusively licensed if the licensee is or becomes
             entitled to enforce it, or to recover for its infringement, against
-            others;
+            others, or in whose favour a security interest in it is granted, if
+            that person becomes entitled to enforce it;
 
        (c)  as to Sections 2.5(c) and 2.6, any person entitled to exercise or
-            enforce the Dedicator's Moral Rights in the Work after the
+            enforce the Dedicator's Moral Rights in the Work, or any protection
+            of the Dedicator's personal interests as an author, after the
             Dedicator's death or dissolution, however that entitlement arose;
             and
 
@@ -474,9 +489,11 @@ Short identifier: ACD-1.6
 
   9.2  A provision held invalid or unenforceable in a jurisdiction is to be
        reformed there, where the law permits, to the minimum extent necessary to
-       make it valid and enforceable while preserving its purpose. If it cannot
-       be reformed, it is to be treated as severed there only, and the remainder
-       as continuing in full force everywhere.
+       make it valid and enforceable while preserving its purpose, but no
+       reformation narrows a permission given to You beyond what that
+       jurisdiction requires. If it cannot be reformed, it is to be treated as
+       severed there only, and the remainder as continuing in full force
+       everywhere.
 
   9.3  This Dedication specifies no governing law and no forum. This English
        text prevails over any translation.
