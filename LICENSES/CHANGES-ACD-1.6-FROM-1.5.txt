@@ -305,4 +305,34 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 1.7: the Dedicator owns or controls a claim when it applies this
       Dedication or at any later time (trial T260). (+5 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 4735 words, 54 clauses.
+    * Section 2.5(b): the covenant on a claim of a patent that the Dedicator is
+      entitled to enforce reaches only what an act Section 2.3 describes would
+      infringe as paragraph (a) or (b) of Section 2.3 states, and the sentence
+      on assisting its owner is placed in paragraph (b) (trial T261). (+9
+      words.)
+
+    * Section 8.2(a): liability for death or personal injury resulting from
+      negligence, or for fraud, wilful misconduct, or gross negligence (trial
+      T262). (-3 words.)
+
+    * Section 1.12: use of the Work or of a Result is not a quoted term (trial
+      T263). (+3 words.)
+
+    * Section 4.2: the offer is made also on behalf of, and binds, every person
+      Section 7.2 names, and does not lapse on the Dedicator's death,
+      dissolution, or any transfer (trial T265). (+27 words.)
+
+    * Sections 7.6 and 10.4: Section 8.2 does not limit an order to perform the
+      covenant or undertaking (trial T266). (+18 words.)
+
+    * Section 1.11: the notice of the place is one shown, where the material is
+      submitted, to the person submitting it, or to the system through which it
+      is submitted, before it is submitted (trial T267). (+13 words.)
+
+    * Section 7.2(a): successors and the like are bound as to what they acquire
+      from the Dedicator (trial T269). (+3 words.)
+
+    * Section 10.1: the example notice says that Section 2.5(d) covenants not to
+      assert some of the rights it does not grant (trial T270). (+7 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 4812 words, 54 clauses.
