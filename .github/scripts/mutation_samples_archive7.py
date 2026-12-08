@@ -3,7 +3,7 @@
 rotate_mutation_samples.py が受け皿の余裕を実測して選び、埋まったら次を起こす。
 **新しい mutation は mutation_samples.py の tail へ足すこと** (ここは退避先)。
 """
-from mutation_samples_common import ROOT, CHECK, CURRENT_DRAFT, CURRENT_DRAFT_VER, CURRENT_CHANGES, PREVIOUS_VER, FROZEN_PREVIOUS, UNIQUE_READING, APPLIED_ID, APPLIED_DATE, SUBMISSION_TARGET, NEXT_CHECK, NO_OTHER_SIDE  # noqa: F401 (entry 内で参照)
+from mutation_samples_common import ROOT, CHECK, CURRENT_DRAFT, CURRENT_DRAFT_VER, CURRENT_CHANGES, CURRENT_CHANGES_LIST, PREVIOUS_VER, FROZEN_PREVIOUS, UNIQUE_READING, APPLIED_ID, APPLIED_DATE, SUBMISSION_TARGET, NEXT_CHECK, NO_OTHER_SIDE  # noqa: F401 (entry 内で参照)
 
 MUTATIONS_ARCHIVE7 = [
     {
@@ -796,6 +796,58 @@ MUTATIONS_ARCHIVE7 = [
     "file": ROOT / ".github" / "scripts" / "checks_license_quotation.py",
     "find": '"READY-TO-SUBMIT.md", "QUESTION-INDEX.md",',
     "replace": '"READY-TO-SUBMIT.md",',
+    "check": CHECK,
+},
+
+    {
+    "name": "Check 470b: errata の E67 の引用の前の「1.4 draft as adopted on 2026-11-08」の日付を外す —— 引用はその日の 1.4 草案にだけ在り、"
+            "どの凍結した版にも逐語で無いので RED になるはず。日付つきの草案の名乗りの例外 (議題 43・#4618) が、日付の無い「1.4 draft」まで通すほど"
+            "広くないことを見る (2026-11-30)",
+    "file": ROOT / "LICENSES" / "ACD-1.0.errata-2.md",
+    "find": '**1.4 draft as adopted on 2026-11-08: *"Section 5 does not reach',
+    "replace": '**1.4 draft: *"Section 5 does not reach',
+    "check": CHECK,
+},
+    {
+    "name": "Check 470c: errata の E23 の行から「1.2 草案で閉じた」の版の名を外す —— 引用 *\"A transferee takes subject to them, Section 6 included.\"* は"
+            " 1.2・1.3 にだけ在り、行が名乗る版は 1.0 / 1.1 だけになるので RED になるはず。errata の表の行が名乗る版の例外 (議題 43・#4618) が、"
+            "行が名乗らない版まで通すほど広くないことを見る (2026-11-30)",
+    "file": ROOT / "LICENSES" / "ACD-1.0.errata.md",
+    "find": "（移転されるのは既に負担の付いた権利である） **1.2 草案で閉じた",
+    "replace": "（移転されるのは既に負担の付いた権利である） **草案で閉じた",
+    "check": CHECK,
+},
+    {
+    "name": "Check 456b: sync_size_table.py の --help の guard を消す —— --help を渡すと予算表を書き換える本処理が走る (2026-11-30・議題 46・#4743 の 25 本の 1 つ)",
+    "file": ROOT / ".github" / "scripts" / "sync_size_table.py",
+    "find": "    import sys as _sys_help\n    if any(_a in (\"-h\", \"--help\") for _a in _sys_help.argv[1:]):\n        print(__doc__ or 'sync_size_table.py (docstring なし)')\n        _sys_help.exit(0)\n",
+    "replace": "",
+    "check": CHECK,
+},
+    {
+    "name": "Check 464b: 適用中の版の逐条から errata E53 の引用を崩す (E53 → E-53) —— 題の範囲が適用中の版を含む errata を逐条が引かない形"
+            " (2026-11-30 に 1.4 の逐条から 9 件が落ちていた・72 の観測)。file は適用中の ID から導く (確定の日に古い逐条を打ち続けない・479e)。"
+            "2026-12-04 に 1.5 を適用し、1.5 の逐条が 1 度だけ引く E53 へ付け替えた (1.4 の逐条の「欠陥（errata E96」の形は 1.5 の逐条に無い)",
+    "file": ROOT / "LICENSES" / f"{APPLIED_ID}.clause-reference.md",
+    "find": "3 つだけが届かない（E53）",
+    "replace": "3 つだけが届かない（E-53）",
+    "advisory": True,
+    "check": CHECK,
+},
+    {
+    "name": "Check 504b: 門の固定の後の履歴の照らし (history_problems) を空にする —— 日付の逆転・消した結果・git の失敗・浅い履歴を見逃す形 (2026-12-01・"
+            "別の AI の #5064 を d7 が採った)。504b の自己検査 (一時の完全な git の 6 例) が名指しで捕まえる",
+    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
+    "find": "def history_problems(v: str, since: str, result: re.Match) -> list[str]:\n",
+    "replace": "def history_problems(v: str, since: str, result: re.Match) -> list[str]:\n    return []\n",
+    "check": CHECK,
+},
+    {
+    "name": "Check 489: paraphrase_sheet の範囲の展開を両端だけに戻す —— 「Sections 4.1 to 4.6」が 4.1 と 4.6 だけになり、言い換えの表から中間の条が"
+            "黙って落ちる (2026-11-30 まで 88 件・36 冊・中間の条 228・#4993 / #5005)。--self-test (doctest) が Check 489 の道具の一覧で毎回回る (#5001 の案)",
+    "file": ROOT / ".github" / "scripts" / "paraphrase_sheet.py",
+    "find": 'candidates = [k for k in known if a <= numeric(k) <= b]',
+    "replace": 'candidates = [k for k in known if numeric(k) in (a, b)]',
     "check": CHECK,
 },
 ]
