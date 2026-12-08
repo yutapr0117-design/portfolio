@@ -1,0 +1,18 @@
+Source: https://www.gesetze-im-internet.de/urhg/__54.html
+Law: Urheberrechtsgesetz (UrhG), Deutschland
+Articles: § 54 (1 sections below; 2 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-08 02:14:31 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: ec2380f727e54e80f28ea550b1d2cb9de0c600a2d65d11eeb3363491aa4595be (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.7
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== UrhG § 54 (Vergütungspflicht) =====
+"Lässt die Art des Werkes eine nach § 53 Absatz 1 oder 2 oder den §§ 60a bis 60f erlaubte Vervielfältigung erwarten, so hat der Urheber des Werkes gegen den Hersteller von Geräten und von Speichermedien, deren Typ allein oder in Verbindung mit anderen Geräten, Speichermedien oder Zubehör zur Vornahme solcher Vervielfältigungen benutzt wird, Anspruch auf Zahlung einer angemessenen Vergütung."
+"Der Anspruch nach Absatz 1 entfällt, soweit nach den Umständen erwartet werden kann, dass die Geräte oder Speichermedien im Geltungsbereich dieses Gesetzes nicht zu Vervielfältigungen benutzt werden."
+（注）URL: https://www.gesetze-im-internet.de/urhg/__54.html（HTTP 200）。1 行目が 1 項、2 行目が 2 項。取得したエージェントが連続した逐語の片で返し、項ごとに結んだ。
+（注）読み（3 回目の席・LH-92 —— 集管の委任と法定の報酬）: 私的複製（53 条 1 項・2 項）と教育・研究の例外（60a〜60f 条）で許された複製が見込まれる著作物について、著作者は機器と記録媒体の製造者に相当の報酬を請求できる。請求の相手は製造者で、受け手（利用者）ではない —— ACD の受け手に義務は生じない（有利）。逆側: この請求権は 63a 条で事前に放棄できず、集管だけが行使できる（rounds/2026-12-04-unwaivable-remuneration-de-uk-fr-db-art10-snapshot.txt の 63a 条）—— 献呈者の 2.1 の放棄はこの報酬に届かない（2.7 の「法の許す限り」で外に落ちる・LH-18 と同じ型）。仏 L311-1（私的複製の報酬）も同じ 12-04 の写しに在る。
+（注）取得時刻は 2026-12-08 01:59:00〜02:14:31 UTC の間（直前の commit の時刻と、直後の date -u の値）。ヘッダの Retrieved はその幅の中の 1 点。
