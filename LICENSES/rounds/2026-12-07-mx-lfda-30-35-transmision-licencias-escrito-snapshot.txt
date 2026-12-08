@@ -1,0 +1,30 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/23966
+Law: Ley Federal del Derecho de Autor (México), texto vigente de la Cámara de Diputados, Última Reforma DOF 14-05-2026
+Articles: Artículo 30, Artículo 31, Artículo 32, Artículo 33, Artículo 34, Artículo 35 (6 sections below; 8 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-07 13:49:42 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py --per-font (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: eeba8107513533897fa0675d59760450239e5a34480d71b2eb7a29d738cf9789 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.2, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== LFDA Artículo 30 (transmisión y licencias de uso) =====
+"Artículo 30.- El titular de los derechos patrimoniales puede, libremente, conforme a lo establecido por esta Ley, transferir sus derechos patrimoniales u otorgar licencias de uso exclusivas o no exclusivas."
+"Toda transmisión de derechos patrimoniales de autor será onerosa y temporal. En ausencia de acuerdo sobre el monto de la remuneración o del procedimiento para fijarla, así como sobre los términos para su pago, la determinarán los tribunales competentes."
+"Los actos, convenios y contratos por los cuales se transmitan derechos patrimoniales y las licencias de uso deberán celebrarse, invariablemente, por escrito, de lo contrario serán nulos de pleno derecho."
+===== LFDA Artículo 31 (participación o remuneración) =====
+"Artículo 31.- Toda transmisión de derechos patrimoniales deberá prever en favor del autor o del titular del derecho patrimonial, en su caso, una participación proporcional en los ingresos de la explotación de que se trate, o una remuneración fija y determinada. Este derecho es irrenunciable."
+===== LFDA Artículo 32 (inscripción para efectos contra terceros) =====
+"Artículo 32.- Los actos, convenios y contratos por los cuales se transmitan derechos patrimoniales deberán inscribirse en el Registro Público del Derecho de Autor para que surtan efectos contra terceros."
+===== LFDA Artículo 33 (término) =====
+"Artículo 33.- A falta de estipulación expresa, toda transmisión de derechos patrimoniales se considera por el término de 5 años. Soló (sic DOF 24-12-1996) podrá pactarse excepcionalmente por más de 15 años cuando la naturaleza de la obra o la magnitud de la inversión requerida así lo justifique."
+===== LFDA Artículo 34 (obra futura) =====
+"Artículo 34.- La producción de obra futura sólo podrá ser objeto de contrato cuando se trate de obra determinada cuyas características deben quedar establecidas en él. Son nulas la transmisión global de obra futura, así como las estipulaciones por las que el autor se comprometa a no crear obra alguna."
+===== LFDA Artículo 35 (licencia en exclusiva) =====
+"Artículo 35.- La licencia en exclusiva deberá otorgarse expresamente con tal carácter y atribuirá al licenciatario, salvo pacto en contrario, la facultad de explotar la obra con exclusión de cualquier otra persona y la de otorgar autorizaciones no exclusivas a terceros."
+（注）取り出し: WIPO Lex の details/23966（"Federal Law on Copyright, (amended up to the Decree of May 14, 2026)"・"Year of Version 2026"）のスペイン語の本文の PDF（mx270es_0.pdf）を、取得の道具が保存した bytes から repo の pdf_text.py --per-font で手元で取り出した（字化け 0・既定の表は ToUnicode の食い違いで止まったので font ごとの表で読んだ）。PDF は下院（Cámara de Diputados）の統合本文そのもので、頭に「Última Reforma DOF 14-05-2026」と在る —— DOF の官報ではない。PDF の bytes の sha256 は dc3455d9ae8635350c35d302d64424a6de598b17236f3fc180011944c153e791（907,129 バイト・保存は 2026-12-07 13:49:42 UTC）。取り出しは語の中と句読点の前に空白を入れる（「pa trimoniales」「t érminos」「remuneració n」「fut ura」「d e」「explot ar」「Artículo 30. -」ほか）ので詰めた。33 条の「Soló ( sic DOF 24 - 12 - 1996 )」は本文の注記で、空白だけを詰めて残した。
+（注）照合: jurisdictions-2 §8b のメキシコの段（Muse・2026-12-04・12-07 の追記 PR 8220）が読んだと書く 30 条 3 段・32 条・34 条の読みは、この文言と一致する。下院の頁（diputados.gob.mx）はこちらの経路から ECONNREFUSED で、同じ本文を WIPO Lex の写しで照らした。
+（注）読み（台帳に行が無い —— ドシエへ）: (1) 30 条 3 段: 利用の許諾（licencias de uso）は書面で結ばなければ当然に無効 —— ACD の 2.2・2.3 の許諾は、公に置いた通知と本文で成る。「書面で結ぶ（celebrarse por escrito）」を、署名の無い公開の書面が満たすかは、この写しでは決まらない（T201 の「通知を署名として採る」が受ける向き）。(2) 30 条 2 段・31 条・33 条: 財産権の「移転（transmisión）」は有償で期限つき、報酬の権利は放棄できず、定めが無ければ 5 年 —— 2.1 の放棄（surrender）や献呈を移転と読まれれば、無償・永続の両方に当たる。許諾（licencia）には 30 条 3 段の書面だけが条文で当たり、有償・期限の条は「transmisión」の語で書かれている（有利な読み）。(3) 34 条: 将来の著作物の包括的な移転と、創作しない約束は無効 —— ACD は移転でなく、創作を縛らないので当たりにくい。10.4 の将来の寄与は個々の提出ごとの適用で、包括的な移転ではない（有利）。逆側: 判例と、許諾に移転の条が類推されるかの写しは無い。
+（注）取得時刻: PDF は 2026-12-07 13:49:42 UTC に保存された（取得の道具が保存した file の名の数）。取り出しは同日 13:50 UTC（date -u）。
