@@ -193,8 +193,10 @@ def exhausted(by_round: dict[int, dict[str, int]]) -> bool:
 #   ドシエの判断 (1 回目の行から分けた行・読みの回の外の行を数えない) で、発見元の書き方からは決まらない —— 判断は表に、照らしは道具に。列は
 #   | N 回目 | 日付 | 草案の sha (区切り線より下の本文の SHA-256 の頭)・語数 | 読み手 | 新しい HIGH の行 | 新しい MEDIUM の行 | 数えない行 (理由) | 写しで確かめた日 |
 #   LH の列は「LH-67, LH-68」「LH-66・69・70」「LH-82〜85」の形。括弧の中 (理由) の LH は数えない。空は — か空欄
-ROUND_ROW = re.compile(r"(?m)^\|\s*(\d+) 回目\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|\s*([0-9a-f]{8,64})・([\d,]+) 語\s*\|([^|]*)\|"
-                       r"([^|]*)\|([^|]*)\|([^|]*)\|\s*([^|]*?)\s*\|\s*$")
+# sha の欄は注を許す (欄の中の「<sha>・N 語」を探す・2026-12-08: ドシエが「（区切り線より下・main 67faf43d）」の注を足し、表を 0 行と読んだ)
+ROUND_ROW = re.compile(r"(?m)^\|\s*(\d+) 回目\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|[^|]*?([0-9a-f]{8,64})・([\d,]+) 語[^|]*\|([^|]*)\|"
+                       r"([^|]*)\|([^|]*)\|([^|]*)\|[ \t]*([^|\n]*?)[ \t]*\|[ \t]*$")
+ROUND_LIKE = re.compile(r"(?m)^\|\s*\d+ 回目\s*\|.*$")
 
 
 def lh_ids(cell: str) -> list[int]:
@@ -234,6 +236,13 @@ def round_table_problems(text: str) -> list[str]:
     """表の LH が台帳に在るか・同じ LH が 2 つの回の新しい行に無いか (BLOCKING の材料)。"""
     have = {int(r["LH"].split("-")[1]) for r in rows(text) if "_bad" not in r}
     out, seen = [], {}
+    # 読めない表の行と、表の無い台帳 (無いと黙らない・安全網の規律 (3)・2026-12-08 ドシエの問い)
+    parsed = {m.start() for m in ROUND_ROW.finditer(text)}
+    out += [f"読みの回の表の行が読めない (列の数・sha・語数の形): {m.group(0)[:80]}" for m in ROUND_LIKE.finditer(text)
+            if m.start() not in parsed]
+    if not round_table(text) and any(re.match(r"(?:LH-\d+ の .*?から分けた(?:（[^）]*）)?・)?\d+ 回目・", r["発見元"])
+                                     for r in rows(text) if "_bad" not in r):
+        out.append("台帳に読みの回の行 (発見元が「N 回目・」) が在るのに、読みの回の表が無い (議題 98)")
     for r in round_table(text):
         for col in ("high", "medium", "skip"):
             for x in r[col]:
@@ -488,6 +497,12 @@ def selftest_errors() -> list[str]:
     led = head + tab + rd
     if round_table_problems(led) or round_unlisted(led):
         errs.append(f"読みの回の表の照らし: {round_table_problems(led)} / {round_unlisted(led)}")
+    noted = led.replace("| aaaaaaaa・3,000 語 |", "| aaaaaaaa・3,000 語（読み手に渡した形・main 0a116401e） |")
+    if len(round_table(noted)) != 2 or round_table_problems(noted):
+        errs.append("sha の欄の注を許さない")
+    if not any("読めない" in x for x in round_table_problems(led.replace("| aaaaaaaa・3,000 語 |", "| aaaaaaaa |"))) \
+            or not any("表が無い" in x for x in round_table_problems(head + rd)):
+        errs.append("読めない表の行・表の無い台帳を黙って通す")
     if not round_table_problems(led.replace("| LH-4 | — | — |", "| LH-4, LH-99 | — | — |")) \
             or not round_table_problems(led.replace("| LH-4 | — | — |", "| LH-1 | — | — |")):
         errs.append("表の LH が台帳に無い・2 つの回に在る、を拾わない")
@@ -516,7 +531,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {23 - len(e)} passed / 23")
+        print(f"legal-holes self-test: {25 - len(e)} passed / 25")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)
