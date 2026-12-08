@@ -231,3 +231,67 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(a)**。理由: 約束が在ることを消すと、通知の読み手が 2.5(d) を知らない —— 約束と許しを分けて言う。(i) は例の通知の末の *"This notice summarises; the full text governs."*（議題 94 の T240）が受ける —— 変えない。逆側: 例の通知が長くなる。
 
+## 96. T271 —— 集中管理団体に権利を任せた献呈者は、2.5 の「授権・助力しない」を破り続ける（台帳 LH-92・3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 席 2 M4・ドシエの突き合わせ・議題 101・2026-12-08・本文 28）
+
+**文**: 2.5 柱書 *"…and not to authorise or assist any other person to assert or exercise against You:"* / 2.1 第 3 文 *"…include any right … to compensation, remuneration, levy, or royalty …"*
+
+**隙**: 法定の報酬の請求は事前に放棄できず（独 UrhG 63a 条ほか・仏 CPI L311-1 —— 席 2 の記憶から）、管理団体の会員は献呈の前に請求と、ときに排他的な権利まで団体へ譲っている。団体が受け手から徴収を続けると、献呈者は 2.5 の「授権・助力しない」を破り続け（団体への委任は授権と読める）、8.2(c) で責任は限られない。特許には献呈の前の契約を除く文（2.5(b) の末・議題 94・100）があるのに、著作権と団体には無い。
+
+**形**: (a) 2.5 の末（(d) の後の段落か (a) の末）に *"Section 2.5 does not require the Dedicator to withdraw a right from, or to act against, a collective management organisation to which the Dedicator assigned or entrusted it before applying this Dedication, while that assignment or entrustment continues on the terms then agreed."*（+40 前後）—— 特許の助力の限りと同じ型（時点を献呈の時の契約に）。(b) 席 2 の案 —— 2.1 と 2.5 に *"other than a claim that the law makes unwaivable or requires a collecting society to administer"*（各 +14）。(c) 変えない（L4 —— 法が強いる徴収は 8.2(c) の *other than as the law requires* が受ける）。
+
+**本文の推し**: **(a)**。理由: (1) 献呈者が団体を辞めないことを違反にしない —— 罠を閉じる。(2) (b) は 2.1 の放棄の範囲を狭め、放棄できる請求まで外しうる。(3) 法が団体の管理を強いる請求（拡大集中許諾・強制管理）は 8.2(c) の *other than as the law requires* に既に入る —— (a) は任意の委任の部分を受ける。逆側: (a) は受け手に狭い —— 団体の徴収は続き、受け手は献呈者を訴えられない。2.2 は献呈者が既に譲った権利を与えない（6.1・献呈者が持つ権利だけ）ことは変わらない。ADOPTING に「団体の会員は、委ねた権利の献呈が効かないことがある」の 1 行（ドシエ）。
+
+## 97. T272 —— fork が受け取った通知を保つことに、商標・不正表示の請求が約束の外で立つ（台帳 LH-33 の開け直し・3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 席 1 M3・議題 101・2026-12-08・本文 28）
+
+**文**: 5.4(a) *"…anything done under rights in a trademark or a name used as an indication of origin"* / 6.3 *"…retaining a notice that accompanied or was contained in the Work, is [not] a false statement … under this Dedication"*（席 1 の引用）。
+
+**隙**: fork が「[名] released this work」の通知を残す。その名が商標なら、商標や偽の推奨（Lanham 法 43 条 (a)・passing off —— 記憶から）の請求が 5.4(a) で約束の外に残る。6.3 は「この献呈の下では」偽でないと言うだけ。議題 94 の T238 は 5.4(b) の範囲だけを決めた。
+
+**形**: (a) 5.4(a) に *"other than a claim that rests on retaining a notice that came with the Work, or on omitting attribution"*（+18 前後・席 1 の案を本文で直した）。(b) 変えない。
+
+**本文の推し**: **(a)**。理由: 通知を残すことと名を示さないことは 4.2・6.3 が許す行為で、その行為に約束の外の請求が残るのは 4.2 の *need not* と張る。逆側: 献呈者の商標の行使を一部止める（5.4(a) の除外の狭まり —— 献呈者に重い）。Work と無関係な商品の出所の表示としての使用は外のまま。
+
+## 98. T273 —— 2.2 の許諾の目的を言う文（独 31 条 5 項の目的譲渡の法理・仏 L131-3 の特定）（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 席 2 H2・席 4 M2・議題 101・2026-12-08・本文 28）
+
+**文**: 2.2 *"…for any purpose whatsoever, in source, object, or any other form, and by any means now known or later devised."*
+
+**隙**: 独 UrhG 31 条 5 項は、利用の種類が個別に名指されていなければ契約の目的から範囲を決め（9.1 で外せない）、仏 CPI L131-3 は各権利と範囲・目的・場所・期間の特定を求める（無償の公衆への許諾に当たるかは定まらない —— 席 2・記憶から）。著作者が後に生まれた利用の形は入らないと言い争う場面。
+
+**形**: 2.2 の末に席 2 の文 *"The purpose of this Dedication is that every type of use, known or unknown, be permitted as fully as if no Covered Right subsisted."*（+23）。
+
+**本文の推し**: 採る。理由: 31 条 5 項は契約の目的で範囲を量るので、目的を語で言えば法理が許諾を広げる側に働く。逆側: (i) 仏 L131-6（予見しない形の条項は利益の分配を要する）と独 31a 条 4 項（未知の利用の撤回権）は語で閉じない（L4）。(ii) *as if no Covered Right subsisted* は 6 の除外（商標・プライバシー —— Covered Rights でないもの）に触れない —— 文は Covered Rights の内だけを言う。(iii) 語数（B3）。
+
+## 99. T274 —— 2.3(a) の組み合わせが寄与にだけ在り、他の装置・ソフトとの組み合わせの特許が外れる（T264 と組・3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 席 1 H5・席 4 M3・議題 101・2026-12-08・本文 28）
+
+**文**: 2.3(a) *"…caused by subject matter in the Work, including, where the Work is a Contribution, by its combination …"*
+
+**隙**: 組み合わせを寄与にだけ名指すので、Work を他の装置・ソフトと組み合わせて初めて侵害する請求項（ドライバと装置）は 2.3 の外と読める。議題 100 で 6.1 の *other than the Work*（T264）を変えないと決めたので、黙示の許諾でも受けない。
+
+**形**: (a) 2.3(a) の *"the Work"* の後に席 1 の *"alone or combined with material with which it is designed, documented, or reasonably expected to be used"*（+16）。(b) 変えない（政策で残す —— 組み合わせの特許は承認済みの多くも外す）。
+
+**本文の推し**: **合議 —— 本文は (a)**。理由: ACD の特許の許諾は Work の使用を守るためのもので、Work が想定する使い方（文書に書いた組み合わせ）での侵害を残すと、献呈者がドライバを出して装置との組み合わせで訴える罠が残る。逆側: (a) は献呈者の特許の届きを大きく広げる（*reasonably expected* は事実の争い）—— Apache-2.0 §3 は寄与と Work の組み合わせに限る（採掘に前例の数えを頼む）。新しさの不利（B10）。
+
+## 100. T275 —— 2.3(b) の *teaches or embodies* の肢が因果を要さず、末の文を空にする（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 内部 M4・議題 101・2026-12-08・本文 28）
+
+**隙**: 特徴が *"that the Work teaches or embodies"* なら因果なしに入り、末の文（処理されたことだけでは学習・抽出の証にならない）は *learned / extracted* の肢にしか意味を持たない。他のデータから学んだモデルの技法を Work の文書も述べていると、許諾の内か外かが割れる。
+
+**形**: (a) *"one that the Work teaches or embodies and that is extracted from or learned from its content"*（席の案）。(b) 末の文を消す。(c) 変えない（議題 95 の T247 —— 立証の負担を政策で残した —— と同じ線）。
+
+**本文の推し**: **合議 —— 本文は (c)**。理由: *teaches or embodies* は 1.4 の 8.4 から続く広い肢で、因果を要さないのは設計（受け手が因果を立証できない場面を受ける —— T247 の逆側と同じ）。末の文は *learned / extracted* の肢の立証を言い、両立する。逆側: 献呈者に重い（他から学んだモデルにも許諾が及ぶ）—— 節と台帳に「設計」と書く。
+
+## 101. T276 —— 1.3・10.2 の *authority* が実際の授権か表見の授権かを言わない（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 席 4 M4・席 1 M6・席 3 H2・議題 101・2026-12-08・本文 28）
+
+**隙**: 従業員が授権なく会社の作品に通知を置くと、表見の授権で会社が献呈者になるかが割れる（席 4）。日本では職務著作の権利は会社に在り、授権の無い従業員の献呈は何も献呈しない（席 3）。
+
+**形**: (a) *"with that person's actual or apparent authority"*（席 4・+3）。(b) 変えない（授権の有無と範囲は法と事実の問い —— 逐条 1.3 の行のまま）。
+
+**本文の推し**: **(b)**。理由: *apparent* を語で足すと、授権の無い者の献呈を会社に負わせる方へ本文が倒す —— 会社の権利を本人の意思なく献呈させる読み（6.1 の *affects no right held by a person other than the Dedicator* と張る）。表見の法理が働く法では語が無くても働く。逆側: 受け手に狭い（表見の授権を語で主張できない）—— 台帳は「残る（政策）」。
+
+## 102. T277 —— 人格権の強行の法で、2.6 に「名を示さないことを選ぶ」・7.2(c) に死後の人格的利益（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 席 4 H3・席 3 M3・議題 101・2026-12-08・本文 28）
+
+**隙**: 伯・中・韓の人格権は譲れず放棄できず（席 4）、日本の死後の人格的利益（60 条・116 条 —— 席 3・記憶から）は遺族が自分の資格で行使するので「the Dedicator's Moral Rights」でなく、7.2(c) は縛らない。2.6 の同意は名指した行為への権利の行使として残る（中・韓で強い）。
+
+**形**: (a) 2.6 に席 4 の *"and, where the law lets an author choose, elects to be unnamed"*（+11）。(b) 7.2(c) に席 3 の *"or any protection of the Dedicator's personal interests as an author"*（+11）。
+
+**本文の推し**: **(a)(b) とも採る**。理由: (a) は放棄でなく、法が許す著作者の選択（氏名を表示しない権利の行使）を前もってする —— 強行の法でも効く余地が残る。(b) は遺族の行使に 2.6 の同意を「著作者の意思」の証として届かせる（日 60 条ただし書の型）。逆側: 名誉を害する改変への包括の同意は公序で無効になりうる（日 民法 90 条・著作権法 113 条 11 項 —— 記憶から）—— 語で閉じない（L4・2.7）。伯 24 条 VI の流通からの撤回は 7.1 の取消不能を迂回する（L4）。
+
