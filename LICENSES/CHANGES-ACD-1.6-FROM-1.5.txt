@@ -335,4 +335,41 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 10.1: the example notice says that Section 2.5(d) covenants not to
       assert some of the rights it does not grant (trial T270). (+7 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 4812 words, 54 clauses.
+    * Section 2.5(a): the covenant does not require the Dedicator to withdraw a
+      right from, or to act against, a collective management organisation to
+      which it assigned or entrusted the right before applying this Dedication,
+      while that continues on the terms then agreed or as later changed without
+      the Dedicator's agreement (trial T271). (+51 words.)
+
+    * Section 5.4(a): a claim that rests only on retaining a notice that came
+      with the Work, or on omitting attribution, is not excepted as a claim
+      under rights in a name (trial T272). (+21 words.)
+
+    * Section 2.2: the purpose of this Dedication is that every type of use,
+      known or unknown, be permitted as fully as if no Covered Right subsisted
+      (trial T273). (+24 words.)
+
+    * Section 2.3(a): the infringement may be caused by subject matter in the
+      Work alone or combined with material with which it is designed,
+      documented, or reasonably expected to be used (trial T274). (+17 words.)
+
+    * Section 7.2(c): any person entitled to any protection of the Dedicator's
+      personal interests as an author (trial T277). (+11 words.)
+
+    * Section 6.1: except as Sections 2.5(d) and 7.2 state (trial T278). (+2
+      words.)
+
+    * Section 2.1: the Work is placed in the public domain subject to the
+      exception for a co-owned share (trial T280). (+4 words.)
+
+    * Section 9.2: no reformation narrows a permission given to You beyond what
+      that jurisdiction requires (trial T281). (+14 words.)
+
+    * Section 1.12: a time stated by reference to applying this Dedication is
+      the first time the Dedicator applied it to any part of the Work (trial
+      T282). (+23 words.)
+
+    * Section 7.2(b): a person in whose favour a security interest is granted,
+      if that person becomes entitled to enforce it (trial T284). (+19 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 4998 words, 54 clauses.
