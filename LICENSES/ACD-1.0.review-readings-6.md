@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-6.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-03
+last-updated: 2026-12-08
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-2.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -373,6 +373,8 @@ census の `DECIDERS` は差出人の表示名を大文字小文字を区別し�
 **逆側。** 支えの 2 例はどちらも自分の許諾の範囲に掛ける文で、献呈の上に置く ACD とは土台が違う。反例の Chestek 氏 2022 は OLL の特許の条の 1 文への問いで、§11.4 のような範囲の総括の文に同じ問いが向くかは確かめていない。
 
 **この節が establish しないこと。** 黙示の排除の文が、どの法域で黙示の特許許諾の認定を止めるか（Smith 氏 2016 は米国では止めないことがあると書いた）。語の段落の外に、この 55 通が別の論点を持つこと。
+
+**追加の照合（2026-12-08・Muse）**: 表の BSD+Patent の行が「承認された本文と同じ語かは照らしていない」とした点は、SPDX のライセンス一覧に載る BSD-2-Clause-Patent の本文（https://spdx.org/licenses/BSD-2-Clause-Patent.html ）で照らした。その文は *"Except as expressly stated above, no rights or licenses from any copyright holder or contributor is granted under this license, whether expressly, by implication, estoppel or otherwise."* で、Smith 氏 2017-03-14 の提出文からの引用と逐語で一致する。したがって「T135 の型は承認済みの型の中に在る」という支えは、提出文経由ではなく承認本文そのもので確かめられた。同じ行の EPL-2.0 の提出文については本照合では照らしていない。
 
 **反映**: 1c（T135 の節の「審査者の文」の欄へ: 支え = BSD+Patent 2017・EPL-2.0 2017・Smith 氏 2016 の「置いても害は小さい」の側、反例 = Chestek 氏 2022「与えていないものを与えないと言う必要は無い」・Perens 氏 2012 の estoppel・Smith 氏 2016 の「止めない」の側。T136 の節の「審査者の文」の欄へ: Chestek 氏 2022 の「2 つの許諾の期間を違う語で書くな」・5e へ）/ against #330（T136 の perpetual の段に Chestek 氏 2022 の同じ文を・cd へ）/ 1c（前文の *"dedications to the public domain either withhold patent rights expressly or say nothing"* に限定を足す 1.5 の候補・5e へ。**5e の判断（2026-11-23）**: 1.0 から同じ文なので errata に次の番号で記録し、1.5 の試作で *"dedications to the public domain in common use"*（+3 語）を出す）。本文は変えない。
 
