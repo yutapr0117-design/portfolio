@@ -98,7 +98,7 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.aga
 
 1. **法的レビューを受けていない。** 弁護士の確認を経ていない。とくに §12（人格権）は日本法の
    学説状況に依存する。提出パケットの「Honest disclosures」節でこれを**先に自分から述べて**いる。
-   法律家の分析は 2007-12 に提出手順の要件から外れた（`review-rules.md` §1.141）。代わりに、次の草案の法的な隙と矛盾を台帳 `ACD-1.6-LEGAL-HOLES.md` に全数で置き、どの読みでも効果が 1 つに決まるか、一次の法源の写しで確かめた行だけを閉じる（2026-12-08 の台帳の数え〔Check 504〕: 92 行 —— 閉じた 39・残る 27・開いている 26）。逆側: 決める側は今もレビューを勧め（Piana 氏 2026-11-30 *"Maybe some legal review from a FOSS licensing expert would be beneficial at some point, before submission."*）、本文が法的に健全に使えることを物差しにする（同じ通 *"We only accept licenses that are ready to be used in a legally sound way."*）—— 台帳は法律家の読みの代わりと主張しない。
+   法律家の分析は 2007-12 に提出手順の要件から外れた（`review-rules.md` §1.141）。代わりに、次の草案の法的な隙と矛盾を台帳 `ACD-1.6-LEGAL-HOLES.md` に全数で置き、どの読みでも効果が 1 つに決まるか、一次の法源の写しで確かめた行だけを閉じる（2026-12-08 の台帳の数え〔Check 504〕: 92 行 —— 閉じた 43・残る 29・開いている 20）。逆側: 決める側は今もレビューを勧め（Piana 氏 2026-11-30 *"Maybe some legal review from a FOSS licensing expert would be beneficial at some point, before submission."*）、本文が法的に健全に使えることを物差しにする（同じ通 *"We only accept licenses that are ready to be used in a legally sound way."*）—— 台帳は法律家の読みの代わりと主張しない。
 2. **実使用が薄い。** 本リポジトリ 1 件のみ。SPDX は「相当程度の実使用」を求め、2026-10-27 に改めた収録指針は、起草者だけ・個人のプロジェクトだけの利用をそれに含めないと明記した（`rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt`・`against-2.md` #296）。
 3. **dedication 型への委員会の慎重論。** CC0 の経緯があるので、形式そのものが論点になりうる。
    §2.4（§3・§4・§5・§6 は互いに独立）/ §4.4 / §4.6 がこれへの直接の対処で、前文（informative・条文ではない）が §3・§4・§5 を同じ権利への 3 つの footing と述べる（2026-11-29 に本文に当てて直した）。
