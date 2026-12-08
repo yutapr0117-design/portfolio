@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-8.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-03
+last-updated: 2026-12-08
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-7.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -295,6 +295,8 @@ B&P Code 22757.1 条の covered provider は、州内で公に利用できる Ge
 **この節が establish しないこと。** 1.5 §1.3 の除外が審査で受け入れられること。後に取得する請求項の明文が承認に必要であること。
 
 **反映**: 1c（本文は変えない —— 1.5 §1.7 は取得の方法を限らない。1.6 の変更の一覧の項 3 に、§1.3 の向き・境目・存続する会社で分かれる逆側を書く・本文役へ）/ §1.524（時点の限定の 2 つ目の支え）/ errata なし。
+
+**追加の照合（2026-12-08）**: §1.524 の逆側 (4) とこの節の逆側 (4) が「この節では照らしていない」としていた点について、SPDX のライセンス一覧に載る BSD-2-Clause-Patent の本文を本ランで読み、Smith 氏が 2017-03-14 に出した本文と照らした。*"already acquired or hereafter acquired"* の句は承認本文にも逐語で在る（*"those patent claims, already acquired or hereafter acquired, licensable by such copyright holder or contributor"*）。組み合わせの文も、承認本文の *"if, at the time the Contribution is added, such addition causes such combination to be necessarily infringed. The patent license shall not apply to any other combinations which include the Contribution."* と、2017-03-14 本文の組み合わせの文と逐語で一致する。ただし承認本文は組み合わせの相手を *"combination of their Contribution(s) with the work of authorship to which such Contribution(s) was added by such copyright holder or contributor"* と定義づけてから上の文に続け、本照合で読んだ範囲はこの特許許諾の段のみである（本文の他の部分は未読）。§1.524 が引く 2016-01-27 本文の *"copyrighted material"* の語は承認本文には無く、2017-03-14 本文で *"Contribution"* に替わった語であることが、この照合で確かめられた範囲である。
 
 ## 1.526 排他的ライセンシーを約束に縛るなら、どの排他的ライセンシーか ——「第三者に請求を行使する権利を与えられた」者（OWFa 3.1.3・Rosen 氏 2013）と、無限定の「patent licensee」は広すぎるという指摘（McCoy Smith 氏 2020-01）（門の MEDIUM の 1.5 §7.2(b)・1.6 の種・2026-12-04）
 
