@@ -46,7 +46,7 @@ EFFECT_MARKERS_468U = (
     ("2.3", "was the starting point for what was made, does not by itself show that a feature was learned or extracted from it"),
     # 1.4 §8.1 (T16〜T20)・§8.3・§8.5
     ("2.3", "otherwise practise or transfer the Work, anything derived from it, and any Result"),
-    ("2.3", "caused by subject matter in the Work, including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in"),
+    ("2.3", "caused by subject matter in the Work, alone or combined with material with which it is designed, documented, or reasonably expected to be used, including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in"),  # 議題 101 の T274 (2026-12-08・組み合わせて使うことが予定された素材)
     ("1.7", "if, and only if"),
     # 1.4 §8.2・§10.4: 特許訴訟でも終わらない
     ("4.1", "for any reason, including litigation by You against anyone"),
