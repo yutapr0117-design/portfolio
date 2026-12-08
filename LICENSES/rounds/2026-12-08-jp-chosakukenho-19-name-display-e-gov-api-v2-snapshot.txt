@@ -1,0 +1,20 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?elm=MainProvision-Article_19&law_full_text_format=json
+Law: 著作権法（昭和四十五年法律第四十八号）
+Articles: 第十九条 (1 sections below; 4 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-08 04:00:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 098e8e750584179143b50501f75b1c1bcad7ad23a146b23615fc80aa425ee1c5 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 著作権法 第十九条 (氏名表示権) =====
+「著作者は、その著作物の原作品に、又はその著作物の公衆への提供若しくは提示に際し、その実名若しくは変名を著作者名として表示し、又は著作者名を表示しないこととする権利を有する。その著作物を原著作物とする二次的著作物の公衆への提供又は提示に際しての原著作物の著作者名の表示についても、同様とする。」
+「２　著作物を利用する者は、その著作者の別段の意思表示がない限り、その著作物につきすでに著作者が表示しているところに従つて著作者名を表示することができる。」
+「３　著作者名の表示は、著作物の利用の目的及び態様に照らし著作者が創作者であることを主張する利益を害するおそれがないと認められるときは、公正な慣行に反しない限り、省略することができる。」
+「４　第一項の規定は、次の各号のいずれかに該当するときは、適用しない。」
+（注）出典: e-Gov 法令 API 第 2 版 law_data/345AC0000000048?elm=MainProvision-Article_19（HTTP 200・JSON）。版: law_revision_id "345AC0000000048_20260624_508AC0000000048"・CurrentEnforced（著作権法の一部を改正する法律・令和八年法律第四十八号・2026-06-24 施行）。4 項の 3 つの号（情報公開と公文書館の場面）は置いていない。項の番号と本文の間の全角空白はこの写しで入れた。12-04 の写し（rounds/2026-11-19-jp-chosakukenho-19-20-30-4-tokkyoho-68-78-94-99-snapshot.txt）は 1 項・3 項だけだった。
+（注）読み（議題 101 の T277 —— 2.6 に「名を示されないことを選ぶ」）: 1 項は著作者に、名を表示するかしないかを選ぶ権利を置く —— T277 の「選ぶ」は、この権利の行使と同じ向き（有利）。2 項は、著作者の別段の意思表示が無い限り、利用者が著作者の既にした表示に従って名を表示できるとする —— 献呈者が既に名を表示した Work では、利用者がその表示に従って名を出すことも許される。「名を示されないことを選ぶ」は献呈の後の選びで、既にした表示を取り消さない読み（逆側）。3 項は、創作者であることを主張する利益を害さず公正な慣行に反しなければ、表示を省略できるとする —— 2.6 の名を示さないことへの同意（T251）が届かない所でも、3 項の省略が受けうる（有利）。
+（注）取得時刻は 2026-12-08 03:42:24〜04:01:47 UTC の間（鼓動の開始の date -u と、本文を書いた時の date -u）。ヘッダの Retrieved はその幅の中の 1 点。
