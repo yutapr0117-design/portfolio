@@ -1,0 +1,20 @@
+Source: https://cdn.ca9.uscourts.gov/datastore/opinions/2014/08/18/12-56628.pdf
+Law: Nguyen v. Barnes and Noble Inc., 763 F.3d 1171 (9th Cir. 2014), No. 12-56628
+Articles: No. 12-56628 (1 sections below; 4 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-08 02:49:37 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py --per-font (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: f3ff7e80d089bdbf770344b83ba2dbab853c7e12201d30bfb1f6d225ca8ca071 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.11, 4.2, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Nguyen v. Barnes and Noble, 763 F.3d 1171 (9th Cir. 2014), No. 12-56628 (browsewrap and constructive notice) =====
+"“[m]utual manifestation of assent, whether by written or spoken word or by conduct, is the touchstone of contract.”"
+"In light of the lack of controlling authority on point, and in keeping with courts’ traditional reluctance to enforce browsewrap agreements against individual consumers,"
+"we therefore hold that where a website makes its terms of use available via a conspicuous hyperlink on every page of the website but otherwise provides no notice to users nor prompts them to take any affirmative action to demonstrate assent, even close proximity of the hyperlink to relevant buttons users must click on—without more—is insufficient to give rise to constructive notice."
+"While failure to read a contract before agreeing to its terms does not relieve a party of its obligations under the contract, Gillman v. Chase Manhattan Bank, N.A., 73 N.Y.2d 1, 11 (1988), the onus must be on website owners to put users on notice of the terms to which they wish to bind consumers."
+（注）取り出し: 第 9 巡回区控訴裁判所の公式の頁（https://cdn.ca9.uscourts.gov/datastore/opinions/2014/08/18/12-56628.pdf）の PDF を、取得の道具が保存した bytes から repo の pdf_text.py --per-font で手元で取り出した（既定の表は字化け 27,741 字で、font ごとの表で字化け 0）。PDF の bytes の sha256 は d867b1e557d0afa943532c36507e379523e404f05f26d59f1f7abe8e37a0d6f2（124,655 バイト・保存は 2026-12-08 02:49:37 UTC）。取り出しは語の中に空白を入れる（「ag reement」「hy perlink」ほか）ので、空白を除いた文字の列が判決の文と一致することを script で確かめてから、語の区切りを戻した。1 行目は判決が Specht（2d Cir. 2002）から引いた文。2 行目と 3 行目の間の脚注の印「2」は外した。冒頭の職員の要約（"This summary constitutes no part of the opinion of the court."）には同じ趣旨の文が在るが、引いたのは判決の本文の段。
+（注）読み（3 回目の席・T267 —— 1.11 の場の通知を *shown … before it is submitted* に）: 頁の全てに目立つ hyperlink で条件を置いても、利用者に通知せず、同意を示す肯定の行為も求めないなら、ボタンの近くに置くだけでは推定的な通知にならない —— 通知の責めは頁の持ち主に在る。ACD は受け手に同意を求めない（4.2）ので、受け手の側の義務の成立は問題にならない（有利）。逆側: 1.11 の寄与の場の通知で「提出を同意と読む」所（10.4）は、提出者に示す通知の形が問われる —— T267 の「提出の前に示す」はこの判決の線に寄る。肯定の行為は求めない（T267 の決定）ので、Nguyen の「肯定の行為を促さない」型と同じ側に立つ所は残る（寄与者の同意の成立は 10.4 の提出の行為に掛かる）。
+（注）取得時刻: PDF は 2026-12-08 02:49:37 UTC に保存された（取得の道具が保存した file の名の数）。取り出しは 02:51 UTC（date -u）。
