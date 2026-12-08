@@ -149,6 +149,8 @@ def split_hazards(cl: dict[str, str]) -> list[tuple[str, str, str]]:
     ['N3']
     >>> split_hazards({"8.2": "(a) liability for fraud or wilful misconduct;"})
     []
+    >>> split_hazards({"8.2": "(c) liability for asserting a claim, or for a transfer, exclusive licence, or security interest, in each case granted in breach of Section 7.5."})
+    []
     """
     out = []
     for k, v in cl.items():
@@ -162,7 +164,12 @@ def split_hazards(cl: dict[str, str]) -> list[tuple[str, str, str]]:
             m = _EACH.search(seg)
             # 前の「, or」の群が 2 つ以上 (8.2(a) の「…, or gross negligence, or for death or personal injury」) —— 名詞の 1 つの並び
             #   (model, parameter set, …, or other data) は「, or」が 1 つなので数えない (1.4 の 6.4・8.4 の雑音を外した)
-            if m and seg[:m.start()].count(", or ") >= 2:
+            # 過去分詞の修飾 (granted / made) は許諾・行為の名詞にしか付かないので、前置詞を繰り返す群 (「, or for」) が 2 つ以上のときだけ
+            #   (2026-12-08: 8.2(c) の「…, or for a transfer, exclusive licence, or security interest, in each case granted …」を、内側の
+            #   並びの「, or security interest」まで群に数えて当てた誤検出)
+            groups = seg[:m.start()].count(", or for ") if m and re.match(r"in (?:either|each) case (?:granted|made)\b", m.group(0)) \
+                else seg[:m.start()].count(", or ") if m else 0
+            if m and groups >= 2:
                 out.append((k, "N2", seg[max(0, m.start() - 120):m.end() + 30]))
     body = " ".join(" ".join(v.split()) for k, v in cl.items() if not k.startswith("1."))
     for k, v in cl.items():
