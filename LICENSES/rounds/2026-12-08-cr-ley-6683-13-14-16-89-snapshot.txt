@@ -1,0 +1,28 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/21963
+Law: Ley 6683 sobre Derechos de Autor y Derechos Conexos (Costa Rica), modificada hasta la Ley 9957 de 2021
+Articles: Artículo 13, Artículo 14, Artículo 16, Artículo 89 (4 sections below; 9 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-08 12:43:07 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py --per-font (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 52677b86f957bd241160f571c6b7694bce080d92c0875a0cb3af773af8621e73 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.2, 2.6, 9.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Ley 6683 Artículo 13 (derecho moral) =====
+"Artículo 13°.-Independientemente de sus derechos patrimoniales, incluso después de su cesión, el autor conservará sobre la obra un derecho personalísimo, inalienable e irrenunciable y perpetuo, denominado derecho moral."
+===== Ley 6683 Artículo 14 (facultades del derecho moral) =====
+"Artículo 14°.- El derecho moral comprende las siguientes facultades:"
+"a) A menos que se acuerde de otra manera, mantener la obra inédita, pudiendo aplazar, por testamento, su publicación y reproducción durante un lapso hasta de cincuenta (50) años posteriores a su muerte."
+"b) Reivindicar la autoría de la obra."
+"c) Oponerse a cualquier deformación, mutilación u otra modificación de la obra o a cualquier atentado a esta que cause perjuicio a su honor o a su reputación."
+"d) A menos que se acuerde de otra manera, retirar la obra de la circulación, previa indemnización a los perjudicados con su acción."
+"Los derechos morales son independientes de los derechos patrimoniales del autor. Los derechos mencionados en los incisos a) y d) anteriores, solo serán ejercitados una vez que se haya pagado una compensación apropiada a los terceros que puedan ser afectados por dichas acciones, a menos que se acuerde de otra manera."
+===== Ley 6683 Artículo 16 (interpretación restrictiva) =====
+"Artículo 16°.- 1.- Al autor de la obra literaria o artística le corresponde el derecho exclusivo de utilizarla. Los contratos sobre derechos de autor se interpretarán siempre restrictivamente y al adquirente no se le reconocerán derechos más amplios que los expresamente citados, salvo cuando resulten necesariamente de la naturaleza de sus términos;"
+===== Ley 6683 Artículo 89 (enajenación por instrumento) =====
+"Artículo 89°. - Todo acto de enajenación de una obra literaria o artística o de derecho conexo, sea total o parcial, deberá constar en instrumento público o privado, ante dos testigos."
+（注）取り出し: WIPO Lex の details/21963（"Law No. 6683 of October 14, 1982, on Copyright and Related Rights"・"(amended up to Law No. 9957 of April 14, 2021)"・"Amended up to: December 1, 2021"・WIPO Lex No. CR124）のスペイン語の本文の PDF（cr124es_1.pdf）を、取得の道具が保存した bytes から repo の pdf_text.py --per-font で手元で取り出した（既定の表は ToUnicode の食い違いで止まった・font ごとで字化け 0）。PDF の bytes の sha256 は 79a37d53427f7e144938992557f660957e7122390fdcc8fad9c5dbb7226b7c88（269,038 バイト・保存は 2026-12-08 12:43:07 UTC）。同じ頁の WTO の表紙の PDF（cr124es-wto_1・77,833 バイト）は本文でないので使っていない。語の中の空白は、空白を除いた文字の列が PDF の文と一致することを script で確かめてから戻した。14 条は 2008 年の Ley 8686 で改正された文（PDF の注記）。16 条は 1 項の初めの文だけ。
+（注）読み（議題 99）: 13 条は人格権を譲渡も放棄もできない永続の権利とする（不利・L4）。14 条 d 号の「流通からの引き揚げ」と a 号の「未公表で保つ」には「別段の合意が無い限り（A menos que se acuerde de otra manera）」が付き、末尾は第三者への補償が先と定める —— 撤回の権利を合意で外せる型で、コロンビア 30 条 E 号・ニカラグア 19 条 4 号（どちらも外せない）より有利。ただし ACD は受け手と合意しない（4.2）ので、献呈者の一方の表示が「合意」に当たるかは条文からは決まらない（逆側）。16 条は契約を常に狭く解す（9.1 と張る・コロンビア 78 条と同じ型）。89 条は譲渡を公の書面か 2 人の証人の前の私の書面とする —— 許諾は譲渡でない読み（有利）。
+（注）取得時刻: PDF は 2026-12-08 12:43:07 UTC に保存された（取得の道具が保存した file の名の数）。取り出しは 12:44 UTC（date -u）。
