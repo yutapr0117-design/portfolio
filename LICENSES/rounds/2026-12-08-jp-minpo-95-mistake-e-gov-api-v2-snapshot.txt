@@ -1,0 +1,24 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_95&law_full_text_format=json
+Law: 民法（明治二十九年法律第八十九号）
+Articles: 第九十五条 (1 sections below; 8 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-08 01:53:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: d3c6e3b9633fb58aab26f635ec603bf92cba52cb696fc30c85a4a39033c204ea (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 10.1, 10.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 民法 第九十五条 (錯誤) =====
+「意思表示は、次に掲げる錯誤に基づくものであって、その錯誤が法律行為の目的及び取引上の社会通念に照らして重要なものであるときは、取り消すことができる。」
+「一　意思表示に対応する意思を欠く錯誤」
+「二　表意者が法律行為の基礎とした事情についてのその認識が真実に反する錯誤」
+「２　前項第二号の規定による意思表示の取消しは、その事情が法律行為の基礎とされていることが表示されていたときに限り、することができる。」
+「３　錯誤が表意者の重大な過失によるものであった場合には、次に掲げる場合を除き、第一項の規定による意思表示の取消しをすることができない。」
+「一　相手方が表意者に錯誤があることを知り、又は重大な過失によって知らなかったとき。」
+「二　相手方が表意者と同一の錯誤に陥っていたとき。」
+「４　第一項の規定による意思表示の取消しは、善意でかつ過失がない第三者に対抗することができない。」
+（注）出典: e-Gov 法令 API 第 2 版 law_data/129AC0000000089?elm=MainProvision-Article_95（HTTP 200・JSON）。版: law_revision_id "129AC0000000089_20260624_508AC0000000045"・CurrentEnforced。号の番号（一・二）と項の番号（２〜４）は API の ItemTitle と ParagraphNum で、本文と番号の間の全角空白はこの写しで入れた。
+（注）読み（3 回目の席・T268）: 錯誤による意思表示は、目的と取引の通念に照らして重要なら取り消せる。表意者の重大な過失なら原則取り消せない（3 項）。取消しは善意・無過失の第三者に対抗できない（4 項）—— 献呈者が通知を誤って置いた（別の素材に置いた・版を誤った）とき、受け手が善意・無過失なら取消しを主張されない読み（有利・受け手を守る）。逆側: 重要な錯誤で取り消された献呈は、その後の利用者には及ばない。10.2 の語で錯誤そのものは閉じない（T268 は変えない —— 法の層）。
+（注）取得時刻は 2026-12-08 01:51:55〜01:54:08 UTC の間（直前の commit の時刻と、直後の date -u の値）。ヘッダの Retrieved はその幅の中の 1 点。
