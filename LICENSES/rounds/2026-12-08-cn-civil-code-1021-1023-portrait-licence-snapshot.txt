@@ -1,0 +1,21 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/21757
+Law: 中华人民共和国民法典（2020 年 5 月 28 日採択・2021 年 1 月 1 日施行）
+Articles: 第一千零二十一条, 第一千零二十二条, 第一千零二十三条 (3 sections below; 3 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-07 03:26:31 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: ca5fb5686daf8df73b7e3619c304eefe5d85565695e695458ae4fb03bbdc3af6 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.6, 6.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 民法典 第一千零二十一条 (肖像许可使用合同的解释) =====
+「第一千零二十一条当事人对肖像许可使用合同中关于肖像使用条款的理解有争议的，应当作出有利于肖像权人的解释。」
+===== 民法典 第一千零二十二条 (肖像许可使用合同的期限与解除) =====
+「第一千零二十二条当事人对肖像许可使用期限没有约定或者约定不明确的，任何一方当事人可以随时解除肖像许可使用合同，但是应当在合理期限之前通知对方。当事人对肖像许可使用期限有明确约定，肖像权人有正当理由的，可以解除肖像许可使用合同，但是应当在合理期限之前通知对方。因解除合同造成对方损失的，除不可归责于肖像权人的事由外，应当赔偿损失。」
+===== 民法典 第一千零二十三条 (姓名与声音的参照适用) =====
+「第一千零二十三条对姓名等的许可使用，参照适用肖像许可使用的有关规定。对自然人声音的保护，参照适用肖像权保护的有关规定。」
+（注）取り出し: 2026-12-07 に保存した WIPO Lex の中国語の本文の PDF（cn417zh_1.pdf・sha256 cb631e06…・rounds/2026-12-07-cn-civil-code-498-standard-terms-contra-proferentem-snapshot.txt と同じ bytes）を、repo の pdf_text.py で手元で取り出した（空白を詰めた）。見出しはこの写しで条の中身から付けた名で、法典の条に見出しは無い。1023 条の末の「第五章名誉权和荣誉权」は次の章の題なので落とした。
+（注）読み（3 回目の席・2.6 の同意と人格の側）: 肖像の許諾の契約の読みが割れれば肖像権者に有利に解し（1021 条）、期限の定めが無いか不明なら、どちらの当事者もいつでも解除でき（合理的な期間の前の通知を要する）、期限の定めが在っても正当な理由があれば肖像権者は解除できる（1022 条）。氏名の許諾と声の保護に準用する（1023 条）—— Work に人の肖像・氏名・声が含まれるとき、2.6 の同意（取り消せない）を肖像の許諾と読まれれば、期限の定めの無い許諾はいつでも解除されうる（不利）。逆側: ACD の 2.6 は著作者人格権の同意で、肖像権（人格権の別の権利）を許諾しない（6.4 の人格の側の除外と合わせて読む）—— 肖像権者が Work の作者でない限り、1022 条の解除は Work の許諾に及ばない読み。
+（注）取り出しは 2026-12-08 01:54 UTC（date -u）。PDF は 2026-12-07 03:26:31 UTC に保存された。
