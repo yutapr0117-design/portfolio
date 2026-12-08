@@ -142,7 +142,9 @@ def insert_row(rounds: Path, key: str, row: str, date_re: str = r"\d{4}-\d{2}(?:
     # 同じ受領文の行が既に在れば足さない (2026-12-07・統合の依頼): add_law_snapshot は在庫表を stage するので、作り直すときに
     #   `git restore` (作業木だけ) で戻すと、stage に残った行の上へもう 1 行が入る。reference_problems (CI) は捕まえるが、書く前に止める
     have = all_text(rounds) if rounds.exists() else ""
-    dup = [n for n in re.findall(r"`([^`]+)`", row) if f"`{n}`" in have]
+    # 照らすのは受領文の file 名 (拡張子を持つ名) だけ —— 行の 2 列目の `license-review` (リストの名) まで照らすと、同じリストの行が
+    #   在庫表に 1 つでも在れば必ず止まった (2026-12-08・採掘: add_round が全部止まった)
+    dup = [n for n in re.findall(r"`([^`/\s]+\.[A-Za-z0-9]+)`", row) if f"`{n}`" in have]
     if dup:
         raise ValueError(f"在庫表に同じ受領文の行が既に在る: {dup} —— 作り直すなら、前の行を `git restore --staged --worktree <分冊>` で戻してから")
     path = band_file(rounds, key)
@@ -212,6 +214,14 @@ def self_test() -> list[str]:
         if result != (path, original.count("\n")) or path.read_text(encoding="utf-8") != original + row + "\n" or \
                 stat.S_IMODE(path.stat().st_mode) != 0o640:
             bad.append("normal insertion loses previous rows, position, or permissions")
+        lists = "| 2026-11 | `license-review` | other | `other.txt` |"  # 同じリストの名を持つ別の受領文の行は止めない (2026-12-08)
+        path.write_text(original + row + "\n", encoding="utf-8")
+        try:
+            insert_row(rounds, "2026-11", row.replace("`new.txt`", "`x.txt`").replace("archive", "`license-review`"))
+            insert_row(rounds, "2026-11", lists)
+        except ValueError as exc:
+            bad.append(f"a row naming the same list but another file was refused: {exc}")
+        path.write_text(original + row + "\n", encoding="utf-8")
         try:  # 同じ受領文の 2 度目の行は足さない (2026-12-07)
             insert_row(rounds, "2026-11", row)
             bad.append("a second row for the same file was inserted")
