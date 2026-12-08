@@ -398,6 +398,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-06 | デンマーク著作権法 | **観測（3 条・55 d 条・65 条 6 項・LOV 676 の該当の項を WIPO Lex の本文で・モデルを通した読み取りで byte でない）** | `2026-12-06-dk-ophavsret-lbk1093-s3-s65-s55d-lov676-snapshot.txt` |
 | 2026-12-07 | 日本の法 | **観測（民法 255 条・264 条・e-Gov 法令 API 第 2 版・現行の版）** | `2026-12-07-jp-minpo-255-264-co-ownership-share-waiver-e-gov-api-v2-snapshot.txt` |
 | 2026-12-08 | 日本の法 | **観測（民法 95 条・e-Gov 法令 API 第 2 版・現行の版）** | `2026-12-08-jp-minpo-95-mistake-e-gov-api-v2-snapshot.txt` |
+| 2026-12-08 | 米国の判決 | **観測（Nguyen v. Barnes and Noble〔9th Cir. 2014〕・判決の PDF を手元で取り出した）** | `2026-12-08-us-nguyen-v-barnes-noble-2014-9th-cir-browsewrap-snapshot.txt` |
 | 2026-12-08 | 米国の法 | **観測（米 15 U.S.C. 1125(a)(1)・Lanham 法 43 条 (a)・Cornell LII の写し）** | `2026-12-08-us-15-usc-1125-a1-lanham-43a-cornell-snapshot.txt` |
 | 2026-12-08 | ドイツの法 | **観測（独 UrhG 54 条・私的複製の機器の報酬）** | `2026-12-08-de-urhg-54-device-levy-snapshot.txt` |
 | 2026-12-08 | 中国の法 | **観測（中国民法典 1021〜1023 条・WIPO Lex の中国語の PDF を手元で取り出した）** | `2026-12-08-cn-civil-code-1021-1023-portrait-licence-snapshot.txt` |
