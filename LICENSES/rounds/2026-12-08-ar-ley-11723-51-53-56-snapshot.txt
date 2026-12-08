@@ -1,0 +1,24 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/21169
+Law: Ley 11.723 Régimen Legal de la Propiedad Intelectual (Argentina), modificada hasta la Ley 27.588 de 2020
+Articles: Art. 51, Art. 52, Art. 53, Art. 56 (4 sections below; 5 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-08 04:50:19 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 68218fe63266035daac6f2525af4d5af2b9ad7ac6f9288e62dcb8c5fbadcb817 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.2, 2.6, 7.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Ley 11.723 Art. 51 (enajenación) =====
+"Art. 51. — El autor o sus derechohabientes pueden enajenar o ceder total o parcialmente su obra. Esta enajenación es válida sólo durante el término establecido por la Ley y confiere a su adquirente el derecho a su aprovechamiento económico sin poder alterar su título, forma y contenido."
+===== Ley 11.723 Art. 52 (fidelidad y mención del nombre) =====
+"Art. 52. — Aunque el autor enajenare la propiedad de su obra, conserva sobre ella el derecho a exigir la fidelidad de su texto y título, en las impresiones, copias o reproducciones, como asimismo la mención de su nombre o seudónimo como autor."
+===== Ley 11.723 Art. 53 (inscripción como requisito de validez) =====
+"Art. 53. — La enajenación o cesión de una obra literaria, científica o musical, sea total o parcial, debe inscribirse en el Registro Nacional de Propiedad Intelectual, sin cuyo requisito no tendrá validez."
+===== Ley 11.723 Art. 56 (intérpretes) =====
+"Art. 56. — El intérprete de una obra literaria o musical, tiene el derecho de exigir una retribución por su interpretación difundida o retransmitida mediante la radiotelefonía, la televisión, o bien grabada o impresa sobre disco, película, cinta, hilo o cualquier otra substancia o cuerpo apto para la reproducción sonora o visual. No llegándose a un acuerdo, el monto de la retribución quedará establecido en juicio sumario por la autoridad judicial competente."
+"El intérprete de una obra literaria o musical está facultado para oponerse a la divulgación de su interpretación, cuando la reproducción de la misma sea hecha en forma tal que pueda producir grave e injusto perjuicio a sus intereses artísticos."
+（注）取り出し: WIPO Lex の details/21169（"Law No. 11.723 of September 30, 1933, on Legal Intellectual Property Regime (Copyright Law, as amended up to Law No. 27.588 of December 16, 2020)"・"Including amendment(s) up to: December 16, 2020"）のスペイン語の本文の PDF（ar223es.pdf）を、取得の道具が保存した bytes から repo の pdf_text.py で手元で取り出した（字化け 0）。PDF の bytes の sha256 は c981974e3dbe1af6c7a4647b1233b43c42aefcbb5b48f4ec181410a953ca32d2（338,374 バイト・保存は 2026-12-08 04:50:19 UTC）。取り出しは字ごとに空白を入れるので、空白を除いた文字の列が PDF の文と一致することを script で確かめてから語の区切りを戻した。取得したエージェントは、details の頁の中のスペイン語の本文（Infoleg 由来）の日付（1933-09-28・2020-11-11）が PDF のリンクの名の日付（1933-09-30・2020-12-16）と違うと報告した —— どちらが正しいかは決めていない。56 条は 1 段目と 2 段目の 1 文目（合唱・管弦楽の指揮者の文は置いていない）。
+（注）読み（議題 99・T248 の型）: 53 条は、文学・科学・音楽の著作物の譲渡（enajenación o cesión）を国の知的財産登録所に登録しなければ有効でないとする —— 登録の欠けは効力そのものに及ぶ（英・韓の対抗要件より強い）。ACD の 2.1 の放棄と 2.2 の許諾が「譲渡」に当たるかは写しでは決まらない —— 許諾は譲渡でない読み（有利）。51 条は譲渡を法の定める期間に限り、取得者に題・形・内容を変えさせない。52 条は、譲渡の後も著作者に本文と題の忠実さと名の表示を求める権利を残す —— 2.6 の改変への同意と名を示さないことへの同意（T251）に当たる（不利・L4）。56 条は実演家の報酬と、重大で不当な害を生む頒布への反対の権利（実演が Work に含まれる所で当たる）。
+（注）取得時刻: PDF は 2026-12-08 04:50:19 UTC に保存された（取得の道具が保存した file の名の数）。取り出しは 04:51 UTC（date -u）。

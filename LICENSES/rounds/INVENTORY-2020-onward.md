@@ -398,6 +398,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-06 | デンマーク著作権法 | **観測（3 条・55 d 条・65 条 6 項・LOV 676 の該当の項を WIPO Lex の本文で・モデルを通した読み取りで byte でない）** | `2026-12-06-dk-ophavsret-lbk1093-s3-s65-s55d-lov676-snapshot.txt` |
 | 2026-12-07 | 日本の法 | **観測（民法 255 条・264 条・e-Gov 法令 API 第 2 版・現行の版）** | `2026-12-07-jp-minpo-255-264-co-ownership-share-waiver-e-gov-api-v2-snapshot.txt` |
 | 2026-12-08 | 日本の法 | **観測（民法 95 条・e-Gov 法令 API 第 2 版・現行の版）** | `2026-12-08-jp-minpo-95-mistake-e-gov-api-v2-snapshot.txt` |
+| 2026-12-08 | アルゼンチンの法 | **観測（アルゼンチン Ley 11.723 の 51〜53・56 条・WIPO Lex の PDF を手元で取り出した）** | `2026-12-08-ar-ley-11723-51-53-56-snapshot.txt` |
 | 2026-12-08 | コロンビアの法 | **観測（コロンビア Ley 23 de 1982 の 30・77・78・183・187・188 条・WIPO Lex の PDF を手元で取り出した）** | `2026-12-08-co-ley-23-1982-30-77-78-183-187-188-snapshot.txt` |
 | 2026-12-08 | 日本の法 | **観測（著作権法 19 条・e-Gov 法令 API 第 2 版・現行の版）** | `2026-12-08-jp-chosakukenho-19-name-display-e-gov-api-v2-snapshot.txt` |
 | 2026-12-08 | フランスの法 | **観測（仏 商法典 L632-1 条・疑わしい期間の無効）** | `2026-12-08-fr-code-de-commerce-l632-1-periode-suspecte-snapshot.txt` |
