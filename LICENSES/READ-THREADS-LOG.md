@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READ-THREADS-LOG.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-07
+last-updated: 2026-12-08
 canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の唯一の「読んだ」の源) / LICENSES/AS-OF.md (「未読スレッドの残り」の件数と直近の 1 件)
 ---
 
@@ -17,6 +17,12 @@ canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の�
 
 **新しく読んだら**: この一覧の先頭に 1 件を足し、`AS-OF.md` のセルの「直近の 1 件」と件数を入れ替える。
 件名は同じ commit で `READ-THREADS.txt` にも足す（census が「読んだ」と数えるのはそちらだけ）。
+
+## 2026-12-08 の読了（新しいものが上）
+
+- 2026-12-08 に "License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"（`license-review` 2026-12-06〜07・提出と Fleming 氏・McCoy Smith 氏の 3 通）を `review-readings-9.md` §1.539 で読んだ（AI が書いた提出への反応・出自を偽るな・審査の場を法の編集者と思うな・学習に別の許しが要る法の根拠）（候補は 861 → 862・読んだ候補外の会話を母数に入れた）
+
+- 2026-12-07 に "Comments on Apertus LLM Acceptable Use Policy"（`license-discuss` 2026-12-02〜03）の 5 通目（Roland Turner 氏 2026-12-03 04:04 UTC）を `review-readings-9.md` §1.538 で読み、READ-THREADS の 3 列目を 2026-12-03T04:04Z へ進めた（§1.522 は 12-03 01:40 UTC の取得で 4 通・backfill は 00:15Z で埋めていた）
 
 ## 2026-12-07 の読了（新しいものが上）
 

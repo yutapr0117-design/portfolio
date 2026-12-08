@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-9.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-06
+last-updated: 2026-12-08
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-8.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -95,3 +95,26 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** 決める側が同じ論を採るか。§10.4 の記録が審査で「参照による取り込み」と読まれるか。
 
 **反映**: 入口（想定問答: 参照で取り込む条件を持たない —— §10.1 が版を名指し、§7.1 が後の条件で狭めさせない・ドシエ役へ）/ `against.md` の候補（後の版の型を持たないことの裏 —— 欠陥を直した版へ既存の利用者が移れない・ドシエ役へ）。
+
+## 1.539 AIDL-1.0 の提出（`license-review` 2026-12-06〜07）—— 一目で「Claude が書いた提出」と読まれ、理事の McCoy Smith 氏（個人の資格）は文の出自を偽るなと書き、審査の場を法の編集者と思うなと書き、学習に別の許しが要る法の根拠を問うた（B14・B1・B10・§6・2026-12-08）
+
+**方法**: 統合の日次の取得（2026-12-08 00:49 UTC）で `license-review` の 2026-12 が初めて取れ、census が未読 1 本（このスレッド）を出した。提出（Wang Pu 氏・2026-12-06 00:13 +0800）、Kevin P. Fleming 氏の返信（12-07）、McCoy Smith 氏の返信（12-07）の 3 通を全文で読み、[提出](rounds/2026-12-license-review-aidl-1-0-submission-wang-pu-observed.txt)・[Fleming 氏](rounds/2026-12-license-review-aidl-1-0-fleming-written-by-claude-observed.txt)・[Smith 氏](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt) に無改変で置いた。提出の添付 7 つは scrubbed で、リストに載ったのは本文だけ。ACD の語は 0。Smith 氏は 2025-06〜2026-06 の理事会の名簿の全てに載る理事で、審査には個人の資格で加わる（`against.md` #186）。Fleming 氏は決める側の一覧に無い参加者。
+
+| 原文 | 誰・いつ | ACD への当て |
+| :-- | :-- | :-- |
+| [*"It had to happen eventually... a license submission written by Claude."*](rounds/2026-12-license-review-aidl-1-0-fleming-written-by-claude-observed.txt#L33-L33) | Fleming 氏 2026-12-07（参加者） | 提出は弱点を先に述べ、採用者 0 と法律家のレビュー無しを開示し、LicenseRef の仮の識別子を書き、OSD を逐条で扱う —— ACD のドシエと同じ書き方で、それが一目で AI の文と読まれた（B14） |
+| [*"Was it drafted by the submitter, or by an AI system? You should not misrepresent the origin of this text."*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L194-L195) | Smith 氏 2026-12-07（理事・個人の資格） | 提出は *"It was drafted by the submitter"* と書いていた。出自の問いは、決める側の人が名指して問う論点になった（B14） |
+| [*"You should not expect the OSI or members of the license review list to be the legal editors for your license drafts."*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L225-L226) | 同 | B1 の「提出は法律家の目を通す経路ではない」（Chestek 氏 2023 *"not for workshopping a license"*）と同じ向き |
+| [*"Under what intellectual property regime is a separate permission needed"*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L83-L83) for "training?" | 同 | 学習の明示の許し（AIDL の 3.1(d)・ACD の §6）に、法の根拠を問う |
+| [*"license not be applicable to any software or documentation developed with the assistance of Generative AI?"*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L39-L40)（Why wouldn't every OSI approved … の続き） | 同 | 「AI の開発」という種類を新しいライセンスの理由にすることへの問い（B10） |
+
+**読み。**
+- (B14) 審査の場は、AI が書いた提出を形で見分け、決める側の人は出自を名指して問い、偽るなと書いた。ACD の開示（本文は AI のエージェントが起草した —— `REVIEWERS.md` の "AI drafting and the lists"・`ACD-1.0.submission.md` §E.1）は AIDL の「提出者が書いた」と逆の側に立つ（有利）。逆側（不利・重い）: ACD のドシエの書き方は AIDL と同じ形で、同じく一目で読まれる。読まれることは開示が先に在れば偽りにはならないが、moderator の告知（AI が大半を書いた投稿は拒否する・`AS-OF-INSTRUMENTS.md`）の下で、送る文はオーナーが自分の言葉で書く（`REVISION-PROTOCOL.md` ゲート 0）—— この線の重さが、実際の審査の通で裏づいた。
+- (B1) Smith 氏の「法の編集者と思うな」は、委員長の 2023 年の文と同じ向き。逆側（有利）: 同じ Smith 氏は 2019-03-15 に、提出者に法律家を求めるのは参入の障壁で、法律家の起草やレビューは質の保証にならないと書いた（`reviewer-positions.md`）—— 求めているのは法律家ではなく、審査の場に起草の直しを預けないこと。ACD は 5 席の読み・台帳・写しで直しを提出の前に済ませる側に在る。
+- (§6・B10) 「学習に別の許しが要る法は何か」への ACD の答えは在る: EU の DSM 指令 4 条 3 項は、権利者が機械可読の手段で留保しない限りの例外で（`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`）、ACD の §3.1 は献呈者が留保しないと約束し、§6 は留保の無いことを明文にする —— 許しが要るのではなく、留保されない確かさを与える、と答える形。答えを入口の想定問答に置く必要がある（同じ問いが ACD に来うる）。「AI の開発」という種類を理由にする書き方は、Smith 氏の最初の問いで崩れる —— ACD の新しさは種類でなく、献呈の構造（§2・§3・§8）に置く（B10 の既存の線）。
+
+**逆側。** (1) Smith 氏は個人の資格で、理事会の判断ではない。(2) スレッドは 12-07 で止まっていて、提出者の答えも委員会の勧告も無い。(3) Fleming 氏は参加者で、決める側ではない。(4) 添付（AIDL の本文）は scrubbed で読めず、Smith 氏が「Apache-2.0 と本文の関係が薄い」と書いた比べは照らせない。
+
+**この節が establish しないこと。** AIDL の結果。AI が書いた提出を審査が退けるという規則（そのような規則の文は無い —— 在るのは moderator の告知と、この通の問い）。
+
+**反映**: B14（実際の審査の通で、決める側の人が出自を名指して問い「偽るな」と書いた —— 開示の線とゲート 0 の重さの裏づけ・ドシエ役へ）/ 入口（想定問答: 学習に別の許しが要る法の根拠 —— DSM 指令 4 条 3 項の留保と §3.1・§6・ドシエ役へ）/ B1（Smith 氏 2026 の「法の編集者と思うな」と 2019 の「法律家を求めるのは障壁」を並べる）。
