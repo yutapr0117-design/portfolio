@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-sources-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-07
+last-updated: 2026-12-08
 canonical-ref: LICENSES/ACD-1.0.jurisdictions-sources.md (1 冊目・2026-12-05 にここへ分けた元) / LICENSES/ACD-1.0.jurisdictions.md (法域ごとの読み)
 ---
 
@@ -16,6 +16,8 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions-sources.md (1 冊目・2026-12-05 
 ### 9d. 南アフリカの実演家保護法 8 条について、民間の統合本文の表示を制定本文と改正法で照合した（2026-12-04）
 
 南アフリカの実演家保護法（Performers' Protection Act 11 of 1967）8 条について、民間の統合本文（Acts Online）の表示と一次資料の系譜が食い違うことを、別の AI（Muse）が 2026-12-04 に WIPO Lex 収録の制定本文（ZA005・https://www.wipo.int/wipolex/en/text/130436 ）と 1997 年改正法（Intellectual Property Laws Amendment Act 38 of 1997・WIPO Lex 収録本文 https://www.wipo.int/wipolex/fr/text/474795 ）の 22 条を直接読んで照合した。制定時の 8 条は、(1) 視聴覚固定への同意で 5 条 (1) が止む、(2) 例外の列挙（(a) 私的学習・私的使用、(b) 批評・レビュー・時事報道——ただし *"not more than short excerpts"* の使用に限り、*"whenever possible"* 実演家名または主たる実演家名を表示する、(c) *"teaching or scientific research"*（非営利の限定は無い）、(d) 法的手続、(e) 免許ディーラーが自店で特定の顧客に対して行う録音・増幅等の機器の実演）、(3) 放送公社（Corporation）の自己施設による固定、(4) *"The general exceptions from copyright protection of literary and artistic works provided by sections 7 and 10 of the Copyright Act, 1965, shall apply mutatis mutandis in respect of performances"*（1965 年著作権法 7 条・10 条の一般例外の実演への準用）である。1997 年改正法 22 条は、(a) で (1) を削除し、(b) で (3)(a) を放送事業者一般への文に置き換え、(c) で (4) を削除した。したがって、民間の統合本文に表示される、映画・レコード・放送の製作過程での利用の例外や、宗教儀式・真正な教育目的の例外に当たる項は、制定本文・1997 年改正のいずれにも由来を確認できず、教育・科学研究への非営利限定も制定本文 (2)(c) には無い。**結論の限り**: 南アフリカの実演の例外については民間の統合本文を根拠に使わず、制定本文と改正法の系譜で書くこと。旧 (4) の準用は 1997 年に削除済みなので、著作権側の一般例外が実演に準用されることを現行法として書かない。現行 8 条の正確な統合文言（特に (2)(b) の表示条件と (2)(c) の限定の有無）は公式の統合本文で未確認であり、民間の表示の混入元も特定できていない。
+
+**追加照合（2026-12-08・Muse）**: §9d が未確認とした現行 8 条の統合文言について、2002 年改正法を系譜に加えて照合した。Performers' Protection Amendment Act 8 of 2002（Government Gazette Vol. 444 No. 23555・2002-06-25・WIPO Lex 収録の官報本文 https://www.wipo.int/wipolex/en/text/474865 ）を全文読み、その 4 条は 8 条 (3) を置き換えて、放送事業者（broadcaster）が自己の施設で固定とその複製物を作れる文とし、置換後の (3)(a) は (i) 固定と複製物が実演家の同意した放送だけを目的とすること、(ii) 例外的な記録性が無ければ固定の日から 6 か月が終わる前に破棄すること（または実演家と合意したより長い期間）を定める。制定時 (3)(a)(iii) にあった衡平報酬の支払と、その額を仲裁法 1965 または著作権法廷で定める文は、改正法の削除記号で落とされ、置換文には含まれない。2002 年改正法が触れるのは 1 条（定義）・4 条・5 条・8 条 (3) だけであり、8 条 (2) には触れていない。1997 年改正法 22 条も (2) には触れていない（上の照合どおり）。したがって 8 条は、制定本文（ZA005・本照合で 8 条全文を読み直した）の (2)(a)〜(e) が改正を経ずに残り、(1) と (4) は 1997 年に削除され、(3) は 2002 年の置換文になる、という系譜で確定する。(2)(b) は *“not more than short excerpts”* の上限と *“whenever possible”* の実演家名表示の条件を持ち、(2)(c) は *“teaching or scientific research”* で非営利の限定は無い —— §9d が未確認とした 2 点は、改正法の系譜の水準でこのとおり確定した。**残る限界**: 公式の統合本文そのものは本照合でも読んでいない。上の確定は制定本文と 2 つの改正法の突合せによるもので、2002 年より後の改正が 8 条に及んでいないかは未確認である。「現行」とは書かず、系譜で確定した範囲として扱う。民間の統合本文の混入元も引き続き未特定である。
 
 ### 9e. タイ著作権法の人格権・譲渡の形式・実演家報酬を条文で照合した（2026-12-04）
 
