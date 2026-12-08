@@ -1,0 +1,28 @@
+Source: https://www.legislation.gov.uk/ukpga/1988/48/section/173
+        https://www.legislation.gov.uk/ukpga/1977/37/section/36
+Law: Copyright, Designs and Patents Act 1988 and Patents Act 1977 (United Kingdom)
+Articles: s.173, s.36 (2 sections below; 9 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-08 01:53:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: ab30eedfb3b8a1a3441d0f74dbf3862e2fe5f36608a0cde95ae4983c4a214294 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.3, 2.2, 2.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== CDPA 1988 s.173 (Construction of references to copyright owner) =====
+"Where different persons are (whether in consequence of a partial assignment or otherwise) entitled to different aspects of copyright in a work, the copyright owner for any purpose of this Part is the person who is entitled to the aspect of copyright relevant for that purpose."
+"Where copyright (or any aspect of copyright) is owned by more than one person jointly, references in this Part to the copyright owner are to all the owners, so that, in particular, any requirement of the licence of the copyright owner requires the licence of all of them."
+（注）1 行目が 173 条 1 項、2 行目が 2 項。取得したエージェントが連続した逐語の片で返し、項ごとに結んだ。URL: https://www.legislation.gov.uk/ukpga/1988/48/section/173（HTTP 200・"There are currently no known outstanding effects for the Copyright, Designs and Patents Act 1988, Section 173."）。
+===== Patents Act 1977 s.36 (Co-ownership of patents and applications for patents) =====
+"Where a patent is granted to two or more persons, each of them shall, subject to any agreement to the contrary, be entitled to an equal undivided share in the patent."
+"Where two or more persons are proprietors of a patent, then, subject to the provisions of this section and subject to any agreement to the contrary—"
+"each of them shall be entitled, by himself or his agents, to do in respect of the invention concerned, for his own benefit and without the consent of or the need to account to the other or others, any act which would apart from this subsection and section 55 below, amount to an infringement of the patent concerned; and"
+"any such act shall not amount to an infringement of the patent concerned."
+"Subject to the provisions of sections 8 and 12 above and section 37 below and to any agreement for the time being in force, where two or more persons are proprietors of a patent one of them shall not without the consent of the other or others"
+"amend the specification of the patent or apply for such an amendment to be allowed or for the patent to be revoked, or"
+"grant a licence under the patent or assign or mortgage a share in the patent or in Scotland cause or permit security to be granted over it."
+（注）1 行目が 36 条 1 項、2〜4 行目が 2 項（柱書・(a)・(b)）、5〜7 行目が 3 項（柱書・(a)・(b)）。頁の (a)(b) の挿入の角括弧と脚注の印 [F1] は外したと報告された（"Words in s. 36(3)(a)(b) inserted (1.10.2005) by Patents Act 2004 (c. 16)"）。取得したエージェントは 3 項 (a) の語が頁の文に 2 度現れたと報告した（組版の重複と見て、1 度だけ置いた —— 印刷の版で確かめていない）。URL: https://www.legislation.gov.uk/ukpga/1977/37/section/36（HTTP 200・"Patents Act 1977, Section 36 is up to date with all changes known to be in force on or before 07 December 2026."）。
+（注）読み（3 回目の席・LH-68 の英国の側）: 共同の著作権では、権利者の許諾を要する所は全員の許諾を要する（CDPA 173 条 2 項）。共有の特許では、各共有者は自分で実施できるが（36 条 2 項）、他の共有者の同意なく許諾を与えられない（3 項 (b)）—— 1 人の共有者の献呈は Work の許諾にならない（日 著作権法 65 条・特許法 73 条 3 項、独 UrhG 8 条、仏 L113-3 と同じ型）。逆側（有利）: 36 条 2 項で、各共有者は他の同意なく自分で実施でき、その実施は侵害でない。
+（注）取得時刻は 2026-12-08 01:51:55〜01:54:08 UTC の間（直前の commit の時刻と、直後の date -u の値）。ヘッダの Retrieved はその幅の中の 1 点。
