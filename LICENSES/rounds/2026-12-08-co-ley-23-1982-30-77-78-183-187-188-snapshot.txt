@@ -1,0 +1,36 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/21317
+Law: Ley 23 de 1982 sobre derechos de autor (Colombia), modificada hasta la Ley 1915 de 2018
+Articles: Artículo 30, Artículo 77, Artículo 78, Artículo 183, Artículo 187, Artículo 188 (6 sections below; 15 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-08 04:50:11 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 9a747a57162a8c108c9ae13996b4d2df0ec7a1d1db0e4cf530ddc824c41a6555 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.2, 2.6, 9.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Ley 23 de 1982 Artículo 30 (derechos morales) =====
+"Artículo 30º. El autor tendrá sobre su obra un derecho perpetuo, inalienable, e irrenunciable para:"
+"A. Reivindicar en todo tiempo la paternidad de su obra y, en especial, para que se indique su nombre o seudónimo cuando se realice cualquiera de los actos mencionados en el artículo 12 de esta Ley."
+"B. A oponerse a toda deformación, mutilación u otra modificación de la obra, cuando tales actos puedan causar o acusen perjuicio a su honor o a su reputación, o la obra se demerite, y a pedir reparación por esto;"
+"C. A Conservar su obra inédita o anónima hasta su fallecimiento, o después de él cuando así lo ordenase por disposición testamentaria;"
+"D. A modificarla, antes o después de su publicación;"
+"E. A retirarla de la circulación o suspender cualquier forma de utilización aunque ella hubiere sido previamente autorizada."
+"Parágrafo 1º. Los derechos anteriores no pueden ser renunciados ni cedidos. Los autores al transferir a autorizar el ejercicio de sus derechos patrimoniales no conceden sino los de goce y disposición a que se refiere el respectivo contrato, conservando los derechos consagrados en el presente artículo."
+"Parágrafo 4º. Los derechos mencionados en los numerales d) y e) solo podrán ejercitarse a cambio de indemnizar previamente a terceros los perjuicios que se les pudiere ocasionar."
+===== Ley 23 de 1982 Artículo 77 (formas de utilización independientes) =====
+"Artículo 77º. Las distintas formas de utilización de la obra, son independientes entre ellas; la autorización del autor para una formas de utilización no se extiende a las demás."
+===== Ley 23 de 1982 Artículo 78 (interpretación restrictiva) =====
+"Artículo 78º. La interpretación de los negocios jurídicos sobre derechos de autor será siempre restrictiva. No se admite el reconocimiento de derechos más amplios de los expresamente concedidos por el autor en el instrumento respectivo."
+===== Ley 23 de 1982 Artículo 183 (acuerdos sobre derechos patrimoniales) =====
+"Los derechos patrimoniales de autor o conexos pueden transferirse, o licenciarse por acto entre vivos, quedando limitada dicha transferencia o licencia a las modalidades de explotación previstas y al tiempo y ámbito territorial que se determinen contractualmente. La falta de mención del tiempo limita la transferencia o licencia a cinco (5) años, y la del ámbito territorial, al país en el que se realice la transferencia o licencia."
+"Los actos o contratos por los cuales se transfieren, parcial o totalmente, los derechos patrimoniales de autor o conexos deberán constar por escrito como condición de validez."
+"Será ineficaz toda estipulación en virtud de la cual el autor transfiera de modo general o indeterminable la producción futura, o se obligue a restringir su producción intelectual o a no producir. Será ineficaz toda estipulación que prevea formas de explotación o modalidades de utilización de derechos patrimoniales de autor o conexos, que sean inexistentes o desconocidas al tiempo de convenir la transferencia, autorización o licencia."
+===== Ley 23 de 1982 Artículo 187 (dominio público) =====
+"Artículo 187º. Pertenecen al dominio público: 1. Las obras cuyo período de protección esté agotado; 2. Las obras folclóricas y tradicionales de autores desconocidos. 3. Las obras cuyos autores hayan renunciado a sus derechos, y 4. Las obras extranjeras que no gocen de protección en la República."
+===== Ley 23 de 1982 Artículo 188 (renuncia por escrito y publicada) =====
+"Artículo 188º. Para los efectos del numeral 3 del artículo anterior, la renuncia por los autores o herederos, a los derechos patrimoniales de la obra deberá presentarse por escrito y publicarse. Siempre y cuando esta renuncia no sea contraria a las obligaciones contraídas anteriormente."
+（注）取り出し: WIPO Lex の details/21317（"Law No. 23 of 1982 on Copyright (as amended up to Law No. 1915 of 2018)"・"Year of Version 2018"・2018-07-12 の改正まで）のスペイン語の本文の PDF（co136es.pdf・リンクの名は "Ley N° 23 de 1982 sobre Derechos de Autor (modificada por la Ley N° 1915 de 2018)"）を、取得の道具が保存した bytes から repo の pdf_text.py で手元で取り出した（字化け 0）。PDF の bytes の sha256 は 8fb8868d9da78134394ec97894536737630f5057fa45f52efb94eb9b2ef1ae58（425,498 バイト・保存は 2026-12-08 04:50:11 UTC）。取り出しは語の中に空白を入れる（「Reivin dicar」「la mue rte」「ine ficaz」ほか）ので、空白を除いた文字の列が PDF の文と一致することを script で確かめてから語の区切りを戻した。30 条は柱書・A〜E・1 項・4 項（2 項・3 項は置いていない）。183 条は Ley 1955 de 2019 の 181 条で改正された文（PDF の注記 "Modificado por el art 181, Ley 1955 de 2019"）の 3 つの段で、題と旧い文は置いていない。30 条 1 項の "al transferir a autorizar" は原文のまま。
+（注）読み（議題 99 の中南米の補いの席・台帳 LH-47）: (1) 187 条 3 号と 188 条は、著作者が財産権を放棄した著作物を公有とし、その放棄は書面で示し公表すること、先の義務に反しないことを求める —— ACD の書面で公表する通知はこの方式に乗る読み（有利・ACD の 2.1 の放棄の足場）。(2) 30 条は人格権を永続・譲渡できず・放棄できない権利とし、E 号は既に許諾した利用でも流通から引き揚げ利用を止める権利を置く（4 項で第三者への事前の損害の賠償が条件）—— 2.2 の取り消せない許諾に対する著作者の撤回の道が条文で残る（不利・L4）。(3) 183 条は、許諾を予め定めた利用の態様・期間・地域に限り、期間の定めが無ければ 5 年、地域の定めが無ければその国に限る。未知の利用形態の条項と将来の作品の包括的な移転は効力を持たない —— 2.2 の *now known or later devised* と期間の定めに当たる（不利・仏 L131-6 と同じ型）。77 条・78 条は許諾を利用の形ごとに独立させ、狭く解する（ACD の 9.1 の広い読みの規則と張る）。逆側: 187 条 3 号の放棄による公有化の後は、183 条の許諾の規則は放棄した財産権に当たらない読み。
+（注）取得時刻: PDF は 2026-12-08 04:50:11 UTC に保存された（取得の道具が保存した file の名の数）。取り出しは 04:51 UTC（date -u）。
