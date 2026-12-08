@@ -16,7 +16,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 ### 19.1 §2.3 と §7.2（束 1・議題 74・2026-12-04・本文 28）
 
 - §2.3 末文（T175） | 別の読み: 寄与の一部だけが取り込まれた（cherry-pick・squash）とき、*"when the Contribution was first included in it"* が寄与の全体について満たされ、取り込まれなかった部分との組み合わせも取り込みの時の素材で測られる —— または逆に、寄与の全体が提出の時で測られる | 試作 T175 で入った | 根拠: §1.2 は Work にその分けられる各部分を含め、1.3 第 2 文で寄与の Dedicator の Work は寄与そのものなので、取り込まれた部分と取り込まれなかった部分は Work の別の部分として読み、取り込まれた部分は取り込みの時、取り込まれなかった部分は *"if the Contribution was never included in it"* の側（提出の時）で測る。逆側: 分けられない形で一部だけ取り込まれた寄与は割れが残る（ドシエの反例・逐条に書いた）
-- §2.3 末文（T175） | 別の読み: *"first included in it"* の取り込みは、提出先の素材への取り込みでなく、作業中の branch への取り込みでも足りる | 一意 | 根拠: *"the material it was submitted for inclusion in"* は 1.11 が名指す提出先（Dedicator・repository・forum で、*"offers the Work, to the public or to those invited to contribute, with a notice, available to the person submitting the material before it is submitted, that states that material submitted for inclusion is dedicated under this Dedication"* もの（議題 87 で 1.11 の語が変わり、議題 97 の T254 で通知の時を足した））の素材で、取り込みはその素材への取り込みを言う。逆側: repository の既定の branch と公開した版がずれる運用では、どちらを「その素材」と読むかが割れうる
+- §2.3 末文（T175） | 別の読み: *"first included in it"* の取り込みは、提出先の素材への取り込みでなく、作業中の branch への取り込みでも足りる | 一意 | 根拠: *"the material it was submitted for inclusion in"* は 1.11 が名指す提出先（Dedicator・repository・forum で、*"offers the Work, to the public or to those invited to contribute"* もの（議題 87 で 1.11 の語が変わり、議題 97 の T254・議題 100 の T267 で通知の時と示す相手を足した））の素材で、取り込みはその素材への取り込みを言う。逆側: repository の既定の branch と公開した版がずれる運用では、どちらを「その素材」と読むかが割れうる
 - §7.2(b)（T185） | 別の読み: *"is or becomes entitled to enforce it, or to recover for its infringement, against others"* の *it* が、Covered Right か Patent Claim でなく、排他的な許諾そのものを指す | 一意 | 根拠: 先行する名詞は *"a Covered Right, a claim that was a Patent Claim when it was transferred or licensed, or a right on which rested"* の列で（議題 87 で 7.2(b) の語が変わった）、*enforce* と *infringement* の目的語になれるのは権利か請求項だけ（許諾は侵害されない）
 - §7.2(b)（T185） | 別の読み: 行使の資格を判定する時点 —— 許諾の時に行使できない者は、後から資格を得ても縛られない | 試作 T185 で入った | 根拠: *"is or becomes entitled"* が資格を得た時から縛る（ドシエの反例を閉じた語）。逆側: 資格を得る前の行為は約束違反にならない —— その間は受け手を訴える資格も無いので害は生じない
 - §7.2(b)（T185） | 別の読み: 行使できるかは当事者適格の法で決まるので、同じ排他的ライセンシーが国によって縛られたり縛られなかったりする | 法の側 | 根拠: 採掘の材料（readings-8 §1.526・jurisdictions）—— 英国 CDPA s.101 は書面の排他的ライセンシーに訴える権利を与え、日本の著作権法 112 条 1 項は差止めの請求者に独占的ライセンシーを挙げない（賠償は判例の問い・確かめていない）。受け手の守りは、どの国でも「受け手を訴えられる者は縛られる」で揃う
@@ -116,4 +116,11 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §10.4（T253） | 別の読み: 共同の寄与で A の留保が B の献呈を外す | 一意 | 根拠: *"does not affect another person's application of this Dedication"*
 - §1.11（T254） | 別の読み: 提出の後に場が置いた通知で、先の提出が献呈になる | 一意 | 根拠: *"available to the person submitting the material before it is submitted"*
 - §1.7（T260） | 別の読み: *now* を読む時と取り、適用の時に支配した請求項が外れる | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time"*
+
+### 19.11 法の隙の読み 3 回目の A 節（議題 100・2026-12-08・本文 28）
+
+- §2.5(b)（T261） | 別の読み: 行使できる請求項の約束が、Work と無関係な献呈者の全特許に及ぶ | 一意 | 根拠: 第 2 の肢にも *"as paragraph (a) or (b) of Section 2.3 states"*
+- §8.2(a)（T262） | 別の読み: 詐欺・故意の例外が過失から生じた場合に限られる | 一意 | 根拠: *"liability for death or personal injury resulting from negligence, or for fraud, wilful misconduct, or gross negligence"* —— 限りの句は *death or personal injury* の直後で、詐欺の肢は後ろ —— 直前の語だけに掛ける読み（過失によらない死亡）は文の上で立つが、承認済み 6 本と UCTA 2 条 1 項の同じ並びは両方に掛けて読まれる
+- §4.2（T265） | 別の読み: 献呈者の死亡・解散・譲渡の後に初めて行為する者には承諾する申込みが無い | 一意 | 根拠: *"does not lapse on the Dedicator's death, dissolution, or any transfer"*
+- §7.6・§10.4（T266） | 別の読み: 8.2 の下で約束の救済が無い | 一意 | 根拠: *"which does not limit an order to perform it"*
 

@@ -883,6 +883,40 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Dedicator that controls a claim for a time, though a licence still cannot
        exceed what the Dedicator holds (Section 6.1).
 
+   1.6-56. The covenant in Section 2.5(b) on a claim of a patent that the
+       Dedicator is entitled to enforce reaches only what an act Section 2.3
+       describes would infringe as paragraph (a) or (b) of Section 2.3 states,
+       and the sentence on assisting the owner of such a claim is placed in
+       paragraph (b). Narrower for recipients than the words of item 1.6-41,
+       which could reach every patent the Dedicator owns; the same as intended.
+
+   1.6-57. Section 8.2(a) excepts liability for death or personal injury
+       resulting from negligence, or for fraud, wilful misconduct, or gross
+       negligence. The same as intended: the words in the draft for item 1.6-29
+       could be read to except fraud only where it resulted from negligence. The
+       order is that of six approved licences and of the Unfair Contract Terms
+       Act 1977, section 2(1).
+
+   1.6-58. Where a law requires acceptance, the offer in Section 4.2 is made
+       also on behalf of, and binds, every person Section 7.2 names, and does
+       not lapse on the Dedicator's death, dissolution, or any transfer. Wider
+       for recipients who first act after such an event; whether a transferee
+       who did not consent is bound is for that law.
+
+   1.6-59. Section 8.2 does not limit an order to perform the covenant in
+       Section 7.6 or the undertaking in Section 10.4 (Sections 7.6 and 10.4),
+       and the notice of a place counts only if shown, where the material is
+       submitted, to the person submitting it or to the system through which it
+       is submitted (Section 1.11). Wider for recipients as to the remedy;
+       narrower as to a place whose notice is only somewhere to be found. An
+       order made after a recipient has been sued does not undo the loss.
+
+   1.6-60. Successors and the like are bound as to what they acquire from the
+       Dedicator (Section 7.2(a)); use is no longer a quoted term (Section
+       1.12); and the example notice says that Section 2.5(d) covenants not to
+       assert some of the rights it does not grant (Section 10.1). The same in
+       effect; narrower for recipients as to what an heir held of its own.
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
