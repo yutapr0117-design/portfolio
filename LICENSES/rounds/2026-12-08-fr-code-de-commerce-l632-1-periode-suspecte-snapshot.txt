@@ -1,0 +1,19 @@
+Source: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045178091
+Law: Code de commerce (France)
+Articles: Article L632-1 (1 sections below; 3 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-08 02:50:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 9630eb8dcc805d63dd0cbf11b60ef91beb5a89671f1a0332b28eadc8c6758e51 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.2, 7.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Code de commerce Article L632-1 (nullités de la période suspecte) =====
+"I. ― Sont nuls, lorsqu'ils sont intervenus depuis la date de cessation des paiements, les actes suivants :"
+"1° Tous les actes à titre gratuit translatifs de propriété mobilière ou immobilière ;"
+"2° Tout contrat commutatif dans lequel les obligations du débiteur excèdent notablement celles de l'autre partie ;"
+（注）URL: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045178091（HTTP 200・"En vigueur depuis le 15 mai 2022"・"Modifié par LOI n°2022-172 du 14 février 2022 - art. 5"・頁は 2026-12-08 に有効と表示）。依頼に書いた LEGIARTI000049471626 は HTTP 404 で、取得したエージェントが法典の目次から L632-1 の ID を引き直した。I の柱書と 1°・2° だけを置いた（3° 以下と II は取っていない）。
+（注）読み（3 回目の席 2 M1・LH-56）: 支払停止の日の後の、動産・不動産の所有を移す無償の行為は当然に無効（1°）。ACD の 2.1 の放棄と 2.2・2.3 の許諾が「所有を移す無償の行為」に当たるかは、写しでは決まらない —— 許諾は所有を移さない（有利な読み）。逆側: 支払停止の後に献呈した著作物の放棄は、所有を移す無償の行為と読まれうる（日 破産法 160 条 3 項・独 InsO 134 条と同じ型・LH-56）。
+（注）取得時刻は 2026-12-08 02:48:50〜02:51:35 UTC の間（鼓動の開始の date -u と、本文を書いた時の date -u）。ヘッダの Retrieved はその幅の中の 1 点。
