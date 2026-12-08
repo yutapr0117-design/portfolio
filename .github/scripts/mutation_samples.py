@@ -633,6 +633,15 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 
+_MUTATIONS_TAIL.append({
+    "name": "Check 468ae: (逆向き) 1.0 からの差の一覧に CHANGES に無い番号 1.6-999 の名指しを足す —— 項を消したか振り直したのに"
+            "古い番号が残る形 (2026-12-08)",
+    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
+    "find": "Dedicator controls it (item 1.6-55).",
+    "replace": "Dedicator controls it (item 1.6-55, 1.6-999).",
+    "check": CHECK,
+})
+
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

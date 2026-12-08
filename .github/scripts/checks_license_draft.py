@@ -323,6 +323,14 @@ def run(ctx):
                 _ids468ae = re.findall(r"(?m)^ {3}(\d+\.\d+-\d+)\. ", _ch468ae.read_text(encoding="utf-8"))
                 _named468ae = set(re.findall(r"\b(\d+\.\d+-\d+)\b", _ft468ae))
                 _miss468ae = [_i for _i in _ids468ae if _i not in _named468ae]
+                # 逆向き (2026-12-08): FROM-1.0 が名指す番号が CHANGES に無い —— 項を消した・番号を振り直したのに古い番号が残る形
+                _stale468ae = sorted(_named468ae - set(_ids468ae), key=lambda _x: tuple(map(int, re.split(r"[.-]", _x))))
+                check(
+                    not _stale468ae,
+                    f"Check 468ae (逆向き): {_f10468ae.name} が名指す項の番号はすべて {_ch468ae.name} に在る",
+                    f"Check 468ae (逆向き): {_f10468ae.name} が {_ch468ae.name} に無い項の番号を名指す: {_stale468ae[:12]}。項を消したか番号を振り直したなら、1.0 からの差の一覧の名指しも直す",
+                    blocking=True,
+                )
                 check(
                     bool(_ids468ae) and not _miss468ae,
                     f"Check 468ae: {_f10468ae.name} が名乗る「every item」のとおり、{_ch468ae.name} の項 {len(_ids468ae)} がすべて名指されている",
