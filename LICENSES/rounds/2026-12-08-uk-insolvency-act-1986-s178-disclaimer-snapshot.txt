@@ -1,0 +1,24 @@
+Source: https://www.legislation.gov.uk/ukpga/1986/45/section/178
+Law: Insolvency Act 1986 (United Kingdom)
+Articles: s.178 (1 sections below; 8 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-08 02:50:00 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 72ec897eae2db89fe05ccde39166c8bf18ae534f51e69532606cf8dbea358be5 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 7.3, 7.5, 7.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Insolvency Act 1986 s.178 (Power to disclaim onerous property) =====
+"This and the next two sections apply to a company that is being wound up in England and Wales."
+"Subject as follows, the liquidator may, by the giving of the prescribed notice, disclaim any onerous property and may do so notwithstanding that he has taken possession of it, endeavoured to sell it, or otherwise exercised rights of ownership in relation to it."
+"The following is onerous property for the purposes of this section—"
+"(a)any unprofitable contract, and"
+"any other property of the company which is unsaleable or not readily saleable or is such that it may give rise to a liability to pay money or perform any other onerous act."
+"A disclaimer under this section—"
+"(a)operates so as to determine, as from the date of the disclaimer, the rights, interests and liabilities of the company in or in respect of the property disclaimed; but"
+"(b)does not, except so far as is necessary for the purpose of releasing the company from any liability, affect the rights or liabilities of any other person."
+（注）1 行目が 1 項、2 行目が 2 項、3〜5 行目が 3 項（柱書・(a)・(b)）、6〜8 行目が 4 項（柱書・(a)・(b)）。取得したエージェントが連続した逐語の片で返し、継ぎ目で結んだ。5 行目の (b) の記号は片に含まれていなかった。URL: https://www.legislation.gov.uk/ukpga/1986/45/section/178（HTTP 200・"Insolvency Act 1986, Section 178 is up to date with all changes known to be in force on or before 05 December 2026."）。
+（注）読み（3 回目の席 1 H6・LH-56 —— 倒産）: 清算人は不採算の契約と、金を払う・負担の重い行為をする責任を生みうる財産を、通知で放棄できる。放棄は会社の権利と責任を放棄の日から終わらせるが、会社を責任から解く範囲を除き、他の者の権利と責任に影響しない（4 項 (b)）—— 献呈者の会社が清算されても、既に与えた許諾（受け手の権利）は 4 項 (b) で残る読み（有利）。逆側: 7.5・7.6 の献呈者の約束（将来の行為の義務）は「不採算の契約」として放棄されうる —— 約束の側は清算で終わりうる（LH-56 の「残る」と同じ向き）。
+（注）取得時刻は 2026-12-08 02:48:50〜02:51:35 UTC の間（鼓動の開始の date -u と、本文を書いた時の date -u）。ヘッダの Retrieved はその幅の中の 1 点。
