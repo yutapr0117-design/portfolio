@@ -87,6 +87,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        一意は辿れる根拠、試作は T 番号、法の側は行き先（問い N・§18・jurisdictions）を持つ。数え方は measure_legal_uncertainty.section19()。 (BLOCKING)
        **468ad は、§19 が「試作 Tnn で入った」と言う T が、作業中の版の CHANGELIST に名指されていることを見る** —— 台帳が「本文に入った」と
        言う試作が変更の記録に無いと、§19 の合格の線（開いている試作 0）が記録の無い変更の上に立つ（2026-11-20）。 (BLOCKING)
+       **468ae は、1.0 からの差の一覧（CHANGES-ACD-<版>-FROM-1.0.txt）が「CHANGES のすべての項を覆う」と言うとき、CHANGES の項の番号
+       （1.5-N / 1.6-N）がすべて名指されていることを見る** —— 議題 90 の後の採用で FROM-1.0 に足し忘れ、20 項（議題 97 の後は 24 項）が
+       名指されないまま「every item」と言っていた（2026-12-08・本文の見つけ・統合の提案）。 (BLOCKING)
 """
 import json
 import re
@@ -310,6 +313,24 @@ def run(ctx):
              if _c468ac["行"] else "Check 468ac: §19 の行が 1 つも読めない（UNIQUE-READING の改名・節の見出しの変更なら section19() を直す）"),
             blocking=True,
         )
+
+        # ── 468ae: 1.0 からの差の一覧が「every item」と言うなら、CHANGES の項の番号がすべて名指されている (2026-12-08) ──
+        _ch468ae = _dr468.with_name("CHANGES-" + _dr468.name.replace("-DRAFT.txt", ".txt"))
+        _f10468ae = _ch468ae.with_name(_ch468ae.name.replace(".txt", "-FROM-1.0.txt"))
+        if _ch468ae.exists() and _f10468ae.exists():
+            _ft468ae = _f10468ae.read_text(encoding="utf-8")
+            if re.search(r"cover\s+every\s+item\s+of\s+LICENSES/" + re.escape(_ch468ae.name), _ft468ae):
+                _ids468ae = re.findall(r"(?m)^ {3}(\d+\.\d+-\d+)\. ", _ch468ae.read_text(encoding="utf-8"))
+                _named468ae = set(re.findall(r"\b(\d+\.\d+-\d+)\b", _ft468ae))
+                _miss468ae = [_i for _i in _ids468ae if _i not in _named468ae]
+                check(
+                    bool(_ids468ae) and not _miss468ae,
+                    f"Check 468ae: {_f10468ae.name} が名乗る「every item」のとおり、{_ch468ae.name} の項 {len(_ids468ae)} がすべて名指されている",
+                    (f"Check 468ae: {_f10468ae.name} は {_ch468ae.name} の「every item」を覆うと言うが、名指していない項が {len(_miss468ae)}: "
+                     f"{_miss468ae[:12]}。採用で CHANGES に項を足したら、1.0 からの差の一覧にも同じ項を足すか、まとめる項に番号を書く"
+                     if _ids468ae else f"Check 468ae: {_ch468ae.name} の項が 1 つも読めない（項の書き方を変えたなら正規表現を直す）"),
+                    blocking=True,
+                )
 
         # ── 468ad: §19 が「試作 Tnn で入った」と言う T が CHANGELIST に名指されている (2026-11-20) ──
         _u468ad = sorted((ROOT / "LICENSES").glob("ACD-1.*-UNIQUE-READING.md"))[-1:]

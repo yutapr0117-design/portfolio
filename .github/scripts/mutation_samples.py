@@ -624,6 +624,15 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 
+_MUTATIONS_TAIL.append({
+    "name": "Check 468ae: 1.0 からの差の一覧から項 1.6-55 の名指しを外す —— 「every item」と言いながら CHANGES の 1 項を名指さない形へ "
+            "(2026-12-08・議題 90 の後の採用で 20 項・議題 97 の後で 24 項が漏れていた型)",
+    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
+    "find": "Dedicator controls it (item 1.6-55).",
+    "replace": "Dedicator controls it (item 1.6-5).",
+    "check": CHECK,
+})
+
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
