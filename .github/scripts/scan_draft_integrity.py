@@ -313,6 +313,10 @@ def scan(text: str) -> dict[str, list]:
             if (j and not re.match(_DET, items[0].strip()) and not any(re.match(_DET, x.strip()) for x in items[1:j])
                     and any(re.search(r"\bto \w+\s*$", x) for x in items[:j])):
                 items = items[j:]
+            # 最後の項が前置詞 1 語 (「…, or in whose favour …」「…, or to whom …」) は関係節の肢の始まりで、名詞の並びの最後の項でない
+            #   (2026-12-08・議題 102 の T284 の 7.2(b) の誤検出)
+            if items and items[-1].strip().lower() in {"in", "to", "for", "with", "by", "from", "of", "on", "under", "through", "at"}:
+                continue
             if len(items) >= 3:
                 out["I"].append((key, m.group(3), " ".join(m.group(0).split())[-140:]))
     out["L"] = [(key, " ".join(s.split())[:170]) for key, t in cl.items()
@@ -520,6 +524,9 @@ def selftest_errors() -> list[str]:
     ok_i, _m = compare(text, text.replace("may speak, except as Section 2.1 states.", "may speak, except as Section 2.1 states. Nothing here prevails."))
     if not ok_i:
         errs.append("--compare が一覧の欄の増えを欠陥と数えた")
+    rel = scan(text.replace("Any work of art is a work.", "Any work of art is a work. It binds a person to whom it is sold, a licensee, or in whose favour a charge is granted."))
+    if any(w == "whose" for _k, w, _s in rel["I"]):
+        errs.append("(I) 関係節の肢の並び (or in whose) を並びの後ろの修飾と読む")
     verbs = scan(text.replace("Any work of art is a work.", "Any work of art is a work. The Dedicator will not place, or ask another person to place, a notice or signal that binds."))
     if any(k == "3.2" or "ask another person" in s for k, _w, s in verbs["I"] if "place" in s):
         errs.append("(I) 動詞の並びの後の目的語を並びの項と読む")
@@ -553,7 +560,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {23 - len(errs)} passed / 23")
+        print(f"draft integrity self-test: {24 - len(errs)} passed / 24")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
