@@ -1,0 +1,34 @@
+Source: OSI license-review public archive, 2026-December.txt
+Retrieved: 2026-12-08 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-08)
+Source-copy-mtimes-UTC: license-review-2026-December.txt=2026-12-08T00:50:22Z
+Messages: 1 selected from 3 subject-filter matches.
+Subject-filter: literal "License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"
+Selected-subjects: ["License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"]
+Senders: Kevin P. Fleming
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From lists.osi-license-review at kevin.km6g.us  Mon Dec  7 12:21:38 2026
+From: lists.osi-license-review at kevin.km6g.us (Kevin P. Fleming)
+Date: Mon, 07 Dec 2026 07:21:38 -0500
+Subject: [License-review] License submission: AIDL-1.0 (AI-Assisted
+ Development
+ License), Version 1.0
+In-Reply-To: <tencent_C09C97F645127AD7F4B7E6E9288389BAC005@qq.com>
+References: <tencent_C09C97F645127AD7F4B7E6E9288389BAC005@qq.com>
+Message-ID: <ecf82e47-a6f4-4b0b-9206-095ba58bca9d@app.fastmail.com>
+
+On Sat, Dec 5, 2026, at 11:13, PlainFate via License-review wrote:
+> To: OSI License Review Committee
+> From: Wang Pu, plainfate at qq.com
+> GitHub: github.com/plainfate
+> Date: 2026-12-05
+> Subject: License submission: AIDL-1.0 (AI-Assisted Development 
+> License), Version 1.0
+>
+> This letter is the body of the submission email. The seven attachments carry the
+> detail; the four arguments for a new license are set out here in full, so that a
+> reader who reads only this message can form a view.
+
+It had to happen eventually... a license submission written by Claude.
+
