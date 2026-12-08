@@ -135,6 +135,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(a)**。理由: (1) 議題 94 の決定の意図（排他的ライセンシーとして行使できる請求項）に語を合わせる —— 所有する請求項は前半（Patent Claim）が受ける。(2) 限りの文を受ける段に置く。逆側: 所有しない請求項にも因果の限りが掛かり、議題 94 の採用より受け手に狭い —— ただしそれが決定の意図。
 
+**反例を受けた見直し（統合・2026-12-08）**: 統合の問い —— 所有するが 1.7 の control を欠く請求項（先に他人へ排他的に許諾した請求項）が両方の肢から漏れないか。漏れない: 1.7 の Patent Claims は *"claims of patents that the Dedicator owns, solely or jointly, or controls"* で、所有すれば control を欠いても Patent Claim —— 第 1 の肢（*whether or not the Dedicator controls it*・因果の限りつき）が受け、2 回目の LH-67 の逃げは戻らない。所有する請求項は第 1 の肢が受けるので、第 2 の肢に「所有しない」と書く要は無い。**推しを (b) へ変えた**: 第 2 の肢に因果の句だけ *"…that such an act would infringe as paragraph (a) or (b) of Section 2.3 states"*（+9）を足し、限りの文を (b) の末へ。ドシエ: 反例なし。
+
 ## 87. T262 —— 8.2(a) の *in either case* が、詐欺・故意まで「過失から生じた」に限る（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A2・5 席全部 —— 内部 H1・席 1 L1・席 2 M3・席 3 M8・席 4 L2・議題 100・2026-12-08・本文 28）
 
 **文**: 8.2(a) *"liability for fraud, wilful misconduct, or gross negligence, or for death or personal injury, in either case resulting from negligence;"*
@@ -144,6 +146,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **形**: (a) 順を入れ替える —— *"liability for death or personal injury resulting from negligence, or for fraud, wilful misconduct, or gross negligence;"*（−3・UCTA 2 条 1 項と同じ句の並び —— 限りの句が直前の名詞句に掛かり、① は後ろで限りの外）。(b) *in either case* を消す（−3・席の案 —— death に掛かるかの割れが戻る）。(c) *"or for death or personal injury that results from negligence"*（−2・関係節）。
 
 **本文の推し**: **(a)**。逆側: (a) も death に掛かるかを語で決めるのでなく、法の句と同じ形に戻すだけ —— 英米では法の句と同じなので、読みは法に従う。台帳の行は「閉じた」。
+
+**反例を受けた見直し（ドシエ・採掘・2026-12-08・1 往復）**: ドシエは並べ替えで *resulting from negligence* が直前の *personal injury* だけに掛かる読み（過失によらない死亡まで例外に入る）が立つとして *"…death or personal injury, in either case resulting from negligence, or for fraud, …"* を出した。採掘の前例 —— 承認済み 6 本（CDDL-1.0・MPL-1.1・MPL-2.0・OSET-PL-2.1・RPL-1.5・SPL-1.0）が *"liability for death or personal injury resulting from such party's negligence"* と同じ並びで、UCTA 2 条 1 項も同じ —— を受け、ドシエが条件を外した。**決めた形は (a) の並べ替え**（−3）。逆側（節と台帳の 8.2(a) の行）: 直前の語だけに掛ける読みは文の上では立つが、承認済み 6 本と UCTA 2 条 1 項の同じ語は両方に掛かるものとして読まれている —— 草案は同じ並びで同じ読みに乗り、語で決めてはいない。
 
 ## 88. T263 —— 1.12 の *"Use"*（議題 94 の T241）と 2.5 の小文字の *use*（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A3・席 3 L2・席 4 L1・議題 100・2026-12-08・本文 28）
 
@@ -175,6 +179,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: 採る。逆側: 席 1 自身が「部分的」と書く —— 同意しない譲受人を縛るかは語で決まらない（L4 の層・台帳 LH-8 と同じ型）。語数が重い（B3）。
 
+**反例を受けた見直し（ドシエ・2026-12-08）**: 採否は変えない。逆側に米 Restatement §48（申込者の死亡で承諾の力が終わる —— 語で外せるかは定まらない・採掘の写し待ち）を台帳 LH-70 の法の層へ。日 民法 526 条・独 BGB 153 条は語と同じ向きの既定（申込者の死亡で失効しないのが原則 —— どちらも記憶からで写しで確かめる）。
+
 ## 91. T266 —— 7.6 と 10.4 の約束は 7.4 で受益者が頼れるのに、8.2 に服して救済が無いと読まれる（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A6・内部 M3・席 1 M4・席 3 L3・席 4 H2・議題 100・2026-12-08・本文 28）
 
 **文**: 7.6 *"That covenant is subject to Section 8.2 …"* / 10.4 *"That undertaking binds that Dedicator, is subject to Section 8.2, and imposes nothing upon anyone else."* / 8.2 *"…NOT LIABLE, ON ANY LEGAL THEORY, FOR ANY LOSS OR DAMAGE …"*
@@ -185,6 +191,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(a)**。理由: 議題 95・90 の政策（損害の責任は制限する）を保ち、席が読んだ「救済が無い」だけを閉じる。逆側: 履行の命令（特定履行）を出すかは法と裁判所の裁量（コモンローでは損害が十分なら出さない）—— 語は「8.2 が制限しない」と言うだけで、命令を約束しない。
 
+**反例を受けた見直し（統合・ドシエ・2026-12-08）**: 統合 —— *which does not limit an order to perform it* は 7.6（署名）には効くが、10.4（除外の物を特定する約束）には事後に効かない: 受け手が既に寄与者に訴えられた後に「特定せよ」の命令を得ても損害は戻らない。**逆側として受ける** —— 4 席の「救済が無い」の指摘は 10.4 については残る（政策の逆側・台帳へ）。ドシエ: 反例なし（履行の命令は 8.2 の *LOSS OR DAMAGE* に当たらない・7.6 は求めた者に直接向く）。
+
 ## 92. T267 —— 1.11 の *available to*（議題 97 の T254）が、同意より弱い（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A7・席 1 H4・席 2 H3・席 4 M5・議題 100・2026-12-08・本文 28）
 
 **文**: 1.11 *"with a notice, available to the person submitting the material before it is submitted, that states …"*
@@ -194,6 +202,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **形**: (a) *"displayed conspicuously to, and acknowledged by,"*（席 1）。(b) *"expressly drawn to the attention of, and affirmed in the submission by,"*（席 2）。(c) *"shown, where the material is submitted, to the person submitting it before it is submitted"*（本文 —— 提出の場で示す・肯定の行為は求めない）。(d) 変えない。
 
 **本文の推し**: **(c)**。理由: (a)(b) は寄与者の肯定の行為を要し、PR の流れの多くで 10.4 の適用が細る（受け手に狭い）。(c) は「どこかに在る」から「提出の場で示された」へ強め、組み入れの多くの基準の「示す」側を満たす。逆側: 肯定の行為を要する法（同意の要件）では (c) でも足りない —— 台帳の行は「残る（語で閉じない）」の部分を持つ（L4）。
+
+**反例を受けた見直し（ドシエ・2026-12-08）**: 自動の提出（bot・AI の agent —— 1.4 は automated system を You に入れる）で「示された」相手が人か system かを決めない。**決めた形**: *"shown, where the material is submitted, to the person submitting it, or to the system through which it is submitted, before it is submitted"*（(c) に +8）—— 逐条の 1 行でなく語で。system に示されれば足り、それを動かす者が見たかは問わない。
 
 ## 93. T268 —— 10.2 の「条件を足す通知は何も外さない」（議題 94 の T227・議題 97 の T252）と錯誤（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A8・席 3 M2・議題 100・2026-12-08・本文 28）
 
