@@ -398,6 +398,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-06 | デンマーク著作権法 | **観測（3 条・55 d 条・65 条 6 項・LOV 676 の該当の項を WIPO Lex の本文で・モデルを通した読み取りで byte でない）** | `2026-12-06-dk-ophavsret-lbk1093-s3-s65-s55d-lov676-snapshot.txt` |
 | 2026-12-07 | 日本の法 | **観測（民法 255 条・264 条・e-Gov 法令 API 第 2 版・現行の版）** | `2026-12-07-jp-minpo-255-264-co-ownership-share-waiver-e-gov-api-v2-snapshot.txt` |
 | 2026-12-08 | 日本の法 | **観測（民法 95 条・e-Gov 法令 API 第 2 版・現行の版）** | `2026-12-08-jp-minpo-95-mistake-e-gov-api-v2-snapshot.txt` |
+| 2026-12-08 | 英国の法 | **観測（英 CDPA 173 条・特許法 1977 年 36 条・共同の権利）** | `2026-12-08-uk-cdpa-s173-patents-act-1977-s36-co-ownership-snapshot.txt` |
 | 2026-12-07 | メキシコの法 | **観測（メキシコ LFDA 30〜35 条・下院の統合本文の PDF を WIPO Lex から手元で取り出した）** | `2026-12-07-mx-lfda-30-35-transmision-licencias-escrito-snapshot.txt` |
 | 2026-12-07 | 米国の法 | **観測（米 18 U.S.C. 1030 (a)(2)・(e)(6)・Cornell LII の写し）** | `2026-12-07-us-18-usc-1030-cfaa-a2-e6-cornell-snapshot.txt` |
 | 2026-12-07 | 英国の法 | **観測（英 Computer Misuse Act 1990 1 条・17 条 5 項）** | `2026-12-07-uk-computer-misuse-act-1990-s1-s17-5-unauthorised-access-snapshot.txt` |
