@@ -130,6 +130,53 @@ def capacity_gaps(cl: dict[str, str]) -> list[tuple[str, str, str]]:
     return out
 
 
+# (N) 採用が持ち込む割れの 3 つの型 (2026-12-08・3 回目の読みが見つけ、measure_trial が「増えない」と出していた・統合の依頼):
+#   (N1) 並びの肢の一方だけが限りを持つ —— 「any X … as paragraph (a) of Section N states …, and any Y …」の第 2 の肢に限りが掛かるか
+#   (N2) in either case / in each case の後の修飾が、前の 2 つ以上の「or」の群のどれに掛かるか (8.2(a) の *in either case resulting from*)
+#   (N3) 第 1 節で引用符つきで定めた 1 語の大小が、本文の用法と違う (1.12 の "Use" と本文の use)
+_LIMIT = re.compile(r"\bas (?:paragraph|Section)[^,;]*? states\b")
+_EACH = re.compile(r"\bin (?:either|each) case (?:resulting|arising|caused|that|which|where|so far|granted|made)\b")
+
+
+def split_hazards(cl: dict[str, str]) -> list[tuple[str, str, str]]:
+    """(条, N1|N2|N3, 抜粋)。
+
+    >>> split_hazards({"2.5": "(b) any Claim that an act would infringe as paragraph (a) of Section 2.3 states, and any claim that the Dedicator is entitled to enforce;"})[0][1]
+    'N1'
+    >>> split_hazards({"8.2": "(a) liability for fraud, or gross negligence, or for death or personal injury, in either case resulting from negligence;"})[0][1]
+    'N2'
+    >>> [x[1] for x in split_hazards({"1.12": '"Use" of the Work includes every act.', "2.5": "any use of the Work"})]
+    ['N3']
+    >>> split_hazards({"8.2": "(a) liability for fraud or wilful misconduct;"})
+    []
+    """
+    out = []
+    for k, v in cl.items():
+        flat = " ".join(v.split())
+        for seg in re.split(r"(?<=[;:])\s+|(?<=\.)\s+(?=[A-Z(])", flat):
+            limbs = re.split(r",\s+(?:and|or)\s+(?=any\b)", seg)
+            if len(limbs) >= 2 and sum(1 for x in limbs if re.sub(r"^\(\w\)\s*", "", x).startswith("any")) >= 2:
+                lim = [bool(_LIMIT.search(x)) for x in limbs]
+                if any(lim) and not all(lim):
+                    out.append((k, "N1", seg[:170]))
+            m = _EACH.search(seg)
+            # 前の「, or」の群が 2 つ以上 (8.2(a) の「…, or gross negligence, or for death or personal injury」) —— 名詞の 1 つの並び
+            #   (model, parameter set, …, or other data) は「, or」が 1 つなので数えない (1.4 の 6.4・8.4 の雑音を外した)
+            if m and seg[:m.start()].count(", or ") >= 2:
+                out.append((k, "N2", seg[max(0, m.start() - 120):m.end() + 30]))
+    body = " ".join(" ".join(v.split()) for k, v in cl.items() if not k.startswith("1."))
+    for k, v in cl.items():
+        if not k.startswith("1."):
+            continue
+        for w in re.findall(r'"([A-Za-z]+)"', v):
+            other = w.lower() if w[0].isupper() else w.capitalize()
+            # 大文字の複語の一部 (Computational Use) は数えない —— 直前の語が大文字で始まる出現を除く
+            same = [m for m in re.finditer(rf"\b{w}\b", body) if not re.search(r"\b[A-Z][a-z]+ $", body[max(0, m.start() - 30):m.start()])]
+            if not same and re.search(rf"\b{other}\b", body):
+                out.append((k, "N3", f'"{w}" と定め、本文は {other}'))
+    return out
+
+
 # 定義した 1 語の語を、小文字で普通の意味に使う所 (定義の語か普通の語か読みが割れる候補・(G))
 LOWER_OK = {"you", "dedication"}  # you は定義語の小文字形が文中に出ない (文頭以外の you は無い前提で数えない)・dedication は名の一部
 
@@ -177,7 +224,7 @@ def _forms(term: str) -> list[str]:
 def scan(text: str) -> dict[str, list]:
     cl = clauses(text)
     terms = defined_terms(cl)
-    out: dict[str, list] = {k: [] for k in "ABCDEFGHIJKLM"}
+    out: dict[str, list] = {k: [] for k in "ABCDEFGHIJKLMN"}
     for term, home in sorted(terms.items(), key=lambda kv: [int(x) for x in kv[1].split(".")]):
         pat = re.compile(r"\b(?:" + "|".join(re.escape(f) for f in _forms(term)) + r")\b")
         users = [k for k, t in cl.items() if k != home and pat.search(t)]
@@ -264,6 +311,7 @@ def scan(text: str) -> dict[str, list]:
     out["L"] = [(key, " ".join(s.split())[:170]) for key, t in cl.items()
                 for s in re.findall(r"(?:[^.]|\.(?=\S))+\.(?=\s|$)", t) if OBLIGE.search(s) and not OBLIGE_NOT.search(s)]
     out["M"] = capacity_gaps(cl)
+    out["N"] = split_hazards(cl)
     out["K"] = []
     for key, t in cl.items():
         for m in BORROW.finditer(t):
@@ -336,6 +384,8 @@ def render(path: Path, res: dict[str, list]) -> str:
     lines += [f"- §{k}: {s}" for k, s in res["L"]]
     lines.append(f"\n## (M) 献呈者の資格の限りの無い You の文 {len(res['M'])}（M1: 献呈者を縛る条の「You に何も課さない」・M2: You に有利に読む規則 —— 献呈者も You に入る）")
     lines += [f"- §{k}（{kind}）: {s}" for k, kind, s in res["M"]]
+    lines.append(f"\n## (N) 採用が持ち込む割れ {len(res['N'])}（N1: 並びの一方だけの限り・N2: in either / each case の掛かり・N3: 定義語の大小）")
+    lines += [f"- §{k}（{kind}）: {s}" for k, kind, s in res["N"]]
     lines.append(f"\n## (K) 中身を借りる参照 {len(res['K'])}（名指した条が名指した文の前提どおりのことを言っているか —— 台帳 L3 の材料）")
     lines += [f"- §{k} 「…{s}」 → §{tg}（{verb}）: {head}…" for k, s, tg, verb, head in res["K"]]
     lines.append(f"\n## (J) 並びの包含 {len(res['J'])}（ある条の並びが別の条の並びの真部分集合 —— 1 項が落ちた候補）")
@@ -357,13 +407,13 @@ def summary(res: dict[str, list]) -> str:
     return (f"定義語 {len(res['A'])}（使われない {unused}）/ 未定義の大文字の語 {len({w for _k, w in res['B']})} / 参照の宙づり {len(res['C'])} / "
             f"名指した条に名詞が無い {len(res['D'])} / 優先の文 {len(res['E'])}（全体に掛かる {glob}）/ 事柄の束 {len(res['F'])} / "
             f"定義語の小文字の用法 {len(res['G'])} / 保全の範囲の中の制限の文 {len(res['H'])} / "
-            f"並びの後ろの修飾 {sum(1 for x in res['I'] if x[1] != 'in each case')} / 並びの包含 {len(res['J'])} / 中身を借りる参照 {len(res['K'])} / 受け手に義務を課す形 {len(res['L'])} / 献呈者の資格の限りの無い You {len(res['M'])}")
+            f"並びの後ろの修飾 {sum(1 for x in res['I'] if x[1] != 'in each case')} / 並びの包含 {len(res['J'])} / 中身を借りる参照 {len(res['K'])} / 受け手に義務を課す形 {len(res['L'])} / 献呈者の資格の限りの無い You {len(res['M'])} / 採用が持ち込む割れ {len(res['N'])}")
 
 
 # 欄の 2 つの種類 (2026-12-05): 合議の条件「採用の前後で欄が増えない」は、欠陥の候補の欄にだけ掛かる。一覧の欄 (優先の文・事柄の束・
 #   中身を借りる参照・定義語の数) は条を足せば正しく増える —— 議題 86・87・88 の測りで、一覧の増えを欠陥と読み違えかけた
 DEFECT_FIELDS = ("使われない定義", "未定義の大文字の語", "参照の宙づり", "名指した条に名詞が無い", "定義語の小文字の用法",
-                 "保全の範囲の中の制限の文", "並びの後ろの修飾", "並びの包含", "受け手に義務を課す形", "献呈者の資格の限りの無い You")
+                 "保全の範囲の中の制限の文", "並びの後ろの修飾", "並びの包含", "受け手に義務を課す形", "献呈者の資格の限りの無い You", "採用が持ち込む割れ")
 INVENTORY_FIELDS = ("定義語", "優先の文", "事柄の束", "中身を借りる参照")
 
 
@@ -372,7 +422,7 @@ def counts(res: dict[str, list]) -> dict[str, int]:
             "未定義の大文字の語": len({w for _k, w in res["B"]}), "参照の宙づり": len(res["C"]), "名指した条に名詞が無い": len(res["D"]),
             "優先の文": len(res["E"]), "事柄の束": len(res["F"]), "定義語の小文字の用法": len(res["G"]), "保全の範囲の中の制限の文": len(res["H"]),
             "並びの後ろの修飾": sum(1 for x in res["I"] if x[1] != "in each case"), "並びの包含": len(res["J"]),
-            "中身を借りる参照": len(res["K"]), "受け手に義務を課す形": len(res["L"]), "献呈者の資格の限りの無い You": len(res["M"])}
+            "中身を借りる参照": len(res["K"]), "受け手に義務を課す形": len(res["L"]), "献呈者の資格の限りの無い You": len(res["M"]), "採用が持ち込む割れ": len(res["N"])}
 
 
 def compare(before: str, after: str) -> tuple[bool, str]:
@@ -466,6 +516,10 @@ def selftest_errors() -> list[str]:
     verbs = scan(text.replace("Any work of art is a work.", "Any work of art is a work. The Dedicator will not place, or ask another person to place, a notice or signal that binds."))
     if any(k == "3.2" or "ask another person" in s for k, _w, s in verbs["I"] if "place" in s):
         errs.append("(I) 動詞の並びの後の目的語を並びの項と読む")
+    if [x[1] for x in split_hazards({"2.5": "(b) any Claim that it would infringe as paragraph (a) of Section 2.3 states, and any claim that it enforces;",
+                                      "8.2": "(a) liability for fraud, or gross negligence, or for death or injury, in either case resulting from negligence;",
+                                      "1.12": '"Use" of the Work includes every act.', "2.2": "any use of the Work"})] != ["N1", "N2", "N3"]:
+        errs.append("(N) 採用が持ち込む割れの 3 つの型")
     if [x[:2] for x in capacity_gaps({"10.4": "That undertaking binds that Dedicator and imposes nothing upon You.",
                                       "9.1": "It imposes the least obligation upon You.",
                                       "4.1": "No condition upon You, other than in Your capacity as a Dedicator."})] != [("10.4", "M1"), ("9.1", "M2")]:
@@ -492,7 +546,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {22 - len(errs)} passed / 22")
+        print(f"draft integrity self-test: {23 - len(errs)} passed / 23")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
