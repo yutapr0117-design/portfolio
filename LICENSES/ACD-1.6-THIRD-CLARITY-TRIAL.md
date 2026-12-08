@@ -241,6 +241,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(a)**。理由: (1) 献呈者が団体を辞めないことを違反にしない —— 罠を閉じる。(2) (b) は 2.1 の放棄の範囲を狭め、放棄できる請求まで外しうる。(3) 法が団体の管理を強いる請求（拡大集中許諾・強制管理）は 8.2(c) の *other than as the law requires* に既に入る —— (a) は任意の委任の部分を受ける。逆側: (a) は受け手に狭い —— 団体の徴収は続き、受け手は献呈者を訴えられない。2.2 は献呈者が既に譲った権利を与えない（6.1・献呈者が持つ権利だけ）ことは変わらない。ADOPTING に「団体の会員は、委ねた権利の献呈が効かないことがある」の 1 行（ドシエ）。
 
+**反例を受けた見直し（統合・ドシエ・採掘・2026-12-08）**: ドシエ —— *on the terms then agreed* は団体が総会で規則・委任の範囲を改めたとき（会員は従う）に「その時の条件」でなくなり、献呈者が選んでいない改定で違反に落ちる → **決めた形** *"…while that assignment or entrustment continues on the terms then agreed or as later changed without the Dedicator's agreement."*（+7・献呈者が自分で広げる道は閉じたまま）。統合の逆側 —— 団体が先の委任に基づいて受け手から使用料・補償金（公の演奏・私的複製）を取りうる: 受け手が献呈された Work に払う場面が残る（ADOPTING の集管の段に 1 句・ドシエ）。採掘: 承認済みに前例 0（EU 2014/26 指令 5 条・独 VGG 11 条の写しは既存）。
+
 ## 97. T272 —— fork が受け取った通知を保つことに、商標・不正表示の請求が約束の外で立つ（台帳 LH-33 の開け直し・3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 席 1 M3・議題 101・2026-12-08・本文 28）
 
 **文**: 5.4(a) *"…anything done under rights in a trademark or a name used as an indication of origin"* / 6.3 *"…retaining a notice that accompanied or was contained in the Work, is [not] a false statement … under this Dedication"*（席 1 の引用）。
@@ -250,6 +252,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **形**: (a) 5.4(a) に *"other than a claim that rests on retaining a notice that came with the Work, or on omitting attribution"*（+18 前後・席 1 の案を本文で直した）。(b) 変えない。
 
 **本文の推し**: **(a)**。理由: 通知を残すことと名を示さないことは 4.2・6.3 が許す行為で、その行為に約束の外の請求が残るのは 4.2 の *need not* と張る。逆側: 献呈者の商標の行使を一部止める（5.4(a) の除外の狭まり —— 献呈者に重い）。Work と無関係な商品の出所の表示としての使用は外のまま。
+
+**反例を受けた見直し（ドシエ・採掘・2026-12-08）**: ドシエ —— *rests on* は、通知を残しつつ「公式の版」と宣伝した fork への請求まで約束の内と読む余地 → **決めた形** *"rests only on"*（+1・6.3 第 2 文と揃う）。採掘の前例: 商標の除外を出所の表示の側で外す型は承認済み 7 本（Apache-2.0・ECL-2.0・EUPL-1.2・MPL-2.0・OSET-PL-2.1・MulanPSL-2.0・CAL-1.0）。
 
 ## 98. T273 —— 2.2 の許諾の目的を言う文（独 31 条 5 項の目的譲渡の法理・仏 L131-3 の特定）（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 席 2 H2・席 4 M2・議題 101・2026-12-08・本文 28）
 
@@ -295,3 +299,58 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(a)(b) とも採る**。理由: (a) は放棄でなく、法が許す著作者の選択（氏名を表示しない権利の行使）を前もってする —— 強行の法でも効く余地が残る。(b) は遺族の行使に 2.6 の同意を「著作者の意思」の証として届かせる（日 60 条ただし書の型）。逆側: 名誉を害する改変への包括の同意は公序で無効になりうる（日 民法 90 条・著作権法 113 条 11 項 —— 記憶から）—— 語で閉じない（L4・2.7）。伯 24 条 VI の流通からの撤回は 7.1 の取消不能を迂回する（L4）。
 
+**採否の決め方（統合・2026-12-08）**: 便が 3 往復行き違ったので、合議の手順どおり統合が決めた —— **7.2(c) の *"or any protection of the Dedicator's personal interests as an author"* だけを採り、2.6 の部分（*elects to be unnamed* も統合の同意の形も）は採らない**。理由: 既存の 2.6 *every act or omission … including omitting the author's name*（議題 94 の T251）が、選ばれた表示に反して名を示すことも「行為」として同意に入れ、受からない場面を誰も挙げられなかった —— +20 語は列と重なる（LH-23 の surplusage の型）。逆側: 日 19 条の選びの権利を名指す語は無い。既にした表示に従って名を出すことは 19 条 2 項で許される（採掘）。
+
+## 103. T278 —— 6.1 の「献呈者以外の者の権利に影響しない」が、2.5(d) の「献呈者を通して持つ者」の請求と張る（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 内部 L1・議題 102・2026-12-08・本文 28）
+
+**隙**: 2.5(d) は *"or that another person holds through the Dedicator"* の請求に届くと言い、6.1 は *"affects no right held by a person other than the Dedicator, except as Section 7.2 states"* と言う。献呈者を通して請求を持つ者（取立ての代理人など —— 席の例）は 7.2(b) の譲受人・排他的ライセンシーでなく、6.1 の読みでは縛られない。
+
+**形**: 6.1 の *"except as Section 7.2 states"* を *"except as Sections 2.5(d) and 7.2 state"*（+2）。
+
+**本文の推し**: 採る。逆側: 献呈者を通して持つ者を縛れるかは、その者の権原の法（代理・信託）による —— 語は 6.1 と 2.5(d) の食い違いだけを閉じる。
+
+## 104. T279 —— 4.1 の除外の列の掛かりと *or as Section 8 states*（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 内部 L2・議題 102・2026-12-08・本文 28）
+
+**隙**: *"other than in Your capacity as a Dedicator, so far as Section 7.2 binds You, or as Section 8 states"* —— *so far as Section 7.2 binds You* が第 1 の肢を限るのか別の肢かが割れる。8 は You に何も課さない（責任の制限は献呈者の側）。
+
+**形**: (a) *"other than in Your capacity as a Dedicator, or so far as Section 7.2 binds You"*（*or as Section 8 states* を消し *or* を前へ・−3）。(b) 変えない。
+
+**本文の推し**: **(b)**。理由: *or as Section 8 states* は議題 90 の T226 で入れた —— 責任の制限が 4.1 の禁じる「制限」と読まれる割れを閉じるため（逐条 4.1 の行）。消すとその割れが戻る。掛かりは 3 つの肢の並び（, … , or …）で読める。逆側: 内部の席は 8 が You に何も課さないので要らないと読んだ —— 節に理由を書く。
+
+## 105. T280 —— 2.1 が共有の持分を除いて放棄しつつ、Work を公有に置くと言う（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 内部 L3・議題 102・2026-12-08・本文 28）
+
+**形**: *"and places the Work in the public domain"* を *"and, subject to that exception, places the Work in the public domain"*（+4）。
+
+**本文の推し**: 採る。逆側なし（議題 94 の T233 の意図どおり）。
+
+## 106. T281 —— 9.2 の最小の改訂が許しを狭め、4.1 の「どんな理由でも狭まらない」と張る（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 内部 L4・席 3 M8・席 2 M3・議題 102・2026-12-08・本文 28）
+
+**形**: (a) 9.2 に *"but no reformation narrows a permission given to You beyond what that jurisdiction requires"*（+14・内部）。(b) 変えない。
+
+**本文の推し**: **(a)**。理由: 9.2 の改訂は効かない条を効く形にする道で、効く許しまで狭める読みを閉じる。逆側: 法が許しを狭める所では法が勝つ（4.1 の *under this Dedication* と同じ層）—— 語は「法が求める以上に」だけを言う。
+
+## 107. T282 —— 1.7・2.5(d)・7.2(a) の「献呈を当てた時」が、版ごとの適用のどれかを言わない（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 内部 L5・議題 102・2026-12-08・本文 28）
+
+**隙**: 10.2 の下で献呈者は版を出すたびに当てうる。*"when the Dedicator applies this Dedication"*・*"before applying this Dedication"*・*"after this Dedication is applied"* がどの適用かを言わず、1 回目と 2 回目の間に結んだ契約が 2 回目の版で助力の限りの内に入る読み。
+
+**形**: (a) 各所を *"first applies this Dedication to any part of the Work"* の形へ（各 +6 前後）。(b) 1.12 に定義の 1 文 *"A time stated by reference to applying this Dedication is the first time the Dedicator applied it to any part of the Work."*（+20 前後・1 か所）。
+
+**本文の推し**: **(b)**。理由: 所が 4 つ以上あり（1.7・2.3・2.5(d)・7.2(a)・T271 の 2.5 の末）、1 つの定義で揃える方が漏れない。逆側: 後の版で初めて加えた部分（別の作品に近い大きな追加）の時点も最初の適用に寄る —— 献呈者に重い（後の版の前の契約も限りの外）。
+
+## 108. T283 —— 7.4 の受益者の頭と 2.4 の「全ての者」（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 内部 L6・議題 102・2026-12-08・本文 28）
+
+**本文の推し**: **変えない（政策で残す）**。理由: 7.4 の頭を *You* にしないのは議題 90 の T212（You が全員になったので、受益者を全員に広げない —— 逐条 7.4 の行）。2.4 の許諾は全員が持ち、約束に頼れるのは受け取った者 —— 許諾と約束の差は設計。逆側: 受け取っていない者は約束に頼れない（台帳に「政策」）。
+
+## 109. T284 —— 7.2(b) が担保権者を縛らない（7.5 は担保の設定を名指す）（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 内部 L7・議題 102・2026-12-08・本文 28）
+
+**形**: 7.2(b) の *"is later transferred, or exclusively licensed …"* の列に *"or in whose favour a security interest in it is granted, if that person becomes entitled to enforce it"*（+16 前後）。
+
+**本文の推し**: 採る。理由: 7.5 の約束は担保の設定を服させるが、担保権者が実行して権利を行使できるようになった時に縛る語が無い —— 実行で移った者は *transferred* で受かるが、実行の前の担保権者の行使（差止め）が外れる。逆側: 担保権者に重い（担保の価値が下がる）—— 7.5 が献呈者に服させているので、担保権者は設定の時に知りうる。
+
+## 110. T285 —— 5.5(b) と 5.1 の接続（クローラの禁止）・5.2 の第三者の保護手段（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 席 3 M6・席 1 L3・議題 102・2026-12-08・本文 28）
+
+**本文の推し**: **変えない（政策で残す）**。理由: 5.5(b) はサービスへのアクセスの条件（クローラの禁止を含む）を 5.1 の外に置く設計—— サービスの条件は Work の写しでできることを制限しない（5.6）。5.2 は献呈者が付けた手段だけを言い、第三者が付けた手段は 6.1 の *affects no right held by a person other than the Dedicator* の層。逆側: クローラの禁止で取れない写しは、受け手が別の所から得るしかない —— 台帳に「政策」。
+
+## 111. T286 —— 2.5(d) にデータ保護を名指すか（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb・4,735 語・ee0dab8d） 席 1 M8・席 2 M5・席 3 M7・議題 102・2026-12-08・本文 28）
+
+**本文の推し**: **変えない（政策で残す）**。理由: データ保護の権利は献呈者が他人の分を放棄できず、本人の分も多くの法で同意の撤回が残る（GDPR 7 条 3 項）—— 2.5(d) に名指すと撤回できない約束を装う。6.4 は許しを与えないと言い、2.5(d) は privacy・publicity・personality の請求を名指す（データ保護は名指さない）。逆側: 献呈者自身の個人データについて受け手は約束を持たない —— 台帳に「政策・法の層（L4）」。
