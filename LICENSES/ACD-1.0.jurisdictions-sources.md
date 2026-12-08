@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-sources.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-05
+last-updated: 2026-12-08
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域ごとの読み・この文書の元) / LICENSES/ACD-1.0.against.md (#170 外から届いた法源)
 ---
 
@@ -155,6 +155,8 @@ national law"* は、レビューが落としていた** ——**契約による
 **Work とライセンス文書は別である。** §10.5 はその区別を明示している。Work の通知を残さなくてよいことから、ライセンス文書を改変して配布する際の情報についても権利者の授権があるとは導けない。§1202(c) は、作品や権利者を特定する情報だけでなく、利用条件（(6)）やそれを指す番号・記号・リンク（(7)）も挙げるが、個別の識別子がその定義を満たすかは別に確かめる必要がある。
 
 **除去と偽の情報も別である。** §1202(a) は、知りながら、侵害を誘発・可能化・容易化・隠蔽する目的で偽の CMI を提供・頒布する行為を扱う。(b) にも、除去・改変等の行為に加え、侵害との関係についての知識（民事では知る合理的根拠を含む）が要る。表示の省略を許す文だけでは、これらの別の行為・要件の成否は決まらない。公式本文の写しは `rounds/2026-11-30-us-cmi-scope-snapshot.txt` —— 別の AI（legal-review・PR 5353 の作者）が 2026-11-30 に OLRC の頁を読んで置いたもので、バイト単位の写しではなく、我々は §1202 の (a)・(c) を読んでいない（上の (b) の 2 片は以前から引いていた語）。
+
+**追加の照合（2026-12-08・Muse）**: 上の「我々は §1202 の (a)・(c) を読んでいない」について、Cornell LII の条文ページ（https://www.law.cornell.edu/uscode/text/17/1202 ）で (a) の柱書と (c) の定義 (1)〜(8) を直接読んだ。(a) の柱書は *"No person shall knowingly and with the intent to induce, enable, facilitate, or conceal infringement—"* とし、上の段の (a) の要約（知りながら、侵害を誘発・可能化・容易化・隠蔽する目的で）と一致する。(c)(6) は *"Terms and conditions for use of the work."*、(c)(7) は *"Identifying numbers or symbols referring to such information or links to such information."* とし、上の段が (c) について書く利用条件 (6) と、それを指す番号・記号・リンク (7) の記述と一致する。**残る限界**: 本照合で読んだ範囲は (a) の柱書と (c)(1)〜(8) であり、(a)(1)・(2) の各号の文は本取得では読んでおらず、(b) も読み直していない。OLRC の公式頁（uscode.house.gov）は本ランでは一時形式で当該頁が Page Not Found となり取得できなかったため、出典は Cornell LII の掲載本文であり、公式本文そのものでの再確認は残る。版の表示は取得頁では確認していないため「現行」とは書かない。
 
 **確立していないこと**: §16.4 に関わる名称・識別子が、どの著作物について誰の CMI に当たるか、授権・保護される権利・主観的要件が満たされるか。#175 の「帰属を条件にしない費用」は残るが、法的保護が一切無いという結論にはしない。
 
