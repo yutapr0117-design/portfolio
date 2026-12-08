@@ -124,3 +124,100 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **反例（ドシエ・2026-12-07）**: 賛成。条件は逐条の 1 行「献呈者の権利を超えて許諾は届かない（6.1）」—— 一時だけ支配する請求項（再許諾つきの 3 年の排他的許諾）では、再許諾は元の許諾と共に終わる。*first controls* にも同じ型で、T260 の新しい害ではない（台帳 LH-28 の逆側）。
 
 **採否（合議・議題 97・2026-12-07・5 / 0 / 0・条件つき）**: §77 T252 = 変えない (B)・§78 T253 = 採った（+19・6.1 の 1 文は統合の条件）・§79 T254 = 採った（+11）・§80 T255 = 採った（+17・逐条の 1 行はドシエ）・§81 T256 = 採った（+6）・§82 T257 = 変えない (B)・§83 T258 = 採った（直した形 —— 機械層の +30 は直す前の縮めた (b) の測りで、条の名指しと *not revocable* を足した形は採用の前に測り直す・前例の 1 行は採掘）・§84 T259 = 採った（+1）・§85 T260 = 採った（(a) +4・(b) +4・(b) は *the Dedicator*・逐条の 1 行はドシエ）。束 +92（機械層）。機械層の条件: 468r の状態の語（*so far*）を STATE_EXEMPT_468R へ、`_PERMIT` の誤検出（*may accept*）の直し。決定の行は統合が書く（議題 94 の決定の行の取り違え（統合）と、議題 94 の採用での LH-28 の残りの落とし（本文）の訂正 2 つを含む）。
+
+## 86. T261 —— 2.5(b) の後半（議題 94 の T232）が、因果の限りの外で献呈者の全特許に約束を及ぼす（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A1・内部 H2・席 1 M1・議題 100・2026-12-08・本文 28）
+
+**文**: 2.5(b) *"…as paragraph (a) or (b) of Section 2.3 states, whether or not the Dedicator controls it, and any claim of a patent that the Dedicator is entitled to enforce and that such an act would infringe, in respect of any such act, …"*
+
+**隙**: 所有者も自分の特許を「行使できる」ので、後半は献呈者が所有する全ての特許に、2.3 の (a)(b) の因果の限りなしに約束を及ぼす（受け手の派生物の自前の機能が、Work と無関係な献呈者の特許を侵害しても訴えられない読み）。狙いは排他的ライセンシーとして行使できる請求項（2 冊目 §57）。2.5(d) の末の *"Paragraph (b) does not prevent … but does not own"* と 5.4(a) の *"outside what Section 2.3 reaches"* は狭い読みを示すが、9.1 は広い読みへ倒す（内部の席）。限りの文が (d) の中に在る置き場も同じ採用の型（席 2 L2）。
+
+**形**: (a) 後半を *"and any claim of a patent that the Dedicator does not own but is entitled to enforce and that such an act would infringe as paragraph (a) or (b) of Section 2.3 states"*（+13 前後）とし、2.5(d) の末の文 *"Paragraph (b) does not prevent …"* を (b) の末へ移す（±0）。(b) 因果の句だけ足す（+9 前後）。
+
+**本文の推し**: **(a)**。理由: (1) 議題 94 の決定の意図（排他的ライセンシーとして行使できる請求項）に語を合わせる —— 所有する請求項は前半（Patent Claim）が受ける。(2) 限りの文を受ける段に置く。逆側: 所有しない請求項にも因果の限りが掛かり、議題 94 の採用より受け手に狭い —— ただしそれが決定の意図。
+
+## 87. T262 —— 8.2(a) の *in either case* が、詐欺・故意まで「過失から生じた」に限る（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A2・5 席全部 —— 内部 H1・席 1 L1・席 2 M3・席 3 M8・席 4 L2・議題 100・2026-12-08・本文 28）
+
+**文**: 8.2(a) *"liability for fraud, wilful misconduct, or gross negligence, or for death or personal injury, in either case resulting from negligence;"*
+
+**由来**: 議題 90 の T210 (a‴)（採用 4de89b36・2 冊目 §33）。*in either case* は「*resulting from negligence* が *death* にも掛かるか」の割れを閉じるために機械層が置いた —— その意図は ② の中の death と injury の 2 つだったが、語は 2 つの *or for* の肢（① 詐欺・故意・重過失、② 死亡・身体の傷害）を受けると読め、① まで過失に限る。5 席が独立にこの読みを挙げた。
+
+**形**: (a) 順を入れ替える —— *"liability for death or personal injury resulting from negligence, or for fraud, wilful misconduct, or gross negligence;"*（−3・UCTA 2 条 1 項と同じ句の並び —— 限りの句が直前の名詞句に掛かり、① は後ろで限りの外）。(b) *in either case* を消す（−3・席の案 —— death に掛かるかの割れが戻る）。(c) *"or for death or personal injury that results from negligence"*（−2・関係節）。
+
+**本文の推し**: **(a)**。逆側: (a) も death に掛かるかを語で決めるのでなく、法の句と同じ形に戻すだけ —— 英米では法の句と同じなので、読みは法に従う。台帳の行は「閉じた」。
+
+## 88. T263 —— 1.12 の *"Use"*（議題 94 の T241）と 2.5 の小文字の *use*（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A3・席 3 L2・席 4 L1・議題 100・2026-12-08・本文 28）
+
+**文**: 1.12 *""Use" of the Work or of a Result includes every act that Section 2.2 or 2.3 names."* / 2.5(a) *"in respect of any use of the Work"*・2.5(d) *"treats a use of the Work"*。
+
+**隙**: 引用符と文頭の大文字で *Use* が定義語に見え、本文の小文字の *use* に当たらない読み（定義語は大文字で使う型 —— Work・Result）。
+
+**形**: *"In this Dedication, use of the Work or of a Result includes every act that Section 2.2 or 2.3 names."*（+2・引用符を外す）。
+
+**本文の推し**: 採る。逆側なし（効果は議題 94 の意図どおり）。
+
+## 89. T264 —— 6.1 の *other than the Work*（議題 94 の T235）が、Work そのものの供給からの黙示の許諾を除く（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A4・席 1 H5・席 4 M3・議題 100・2026-12-08・本文 28）
+
+**文**: 6.1 *"…but excludes no licence that the law implies from the Dedicator's own supply of anything other than the Work."*
+
+**隙**: 語は Work の供給から法が生じさせる黙示の許諾（Met-Coil・Wang v Mitsubishi —— 席 1 の記憶から）を除く。献呈者がドライバを出し、ドライバと装置の組み合わせの特許で使う者を訴える場面（席 1）—— 2.3(a) が組み合わせを寄与にだけ名指すので、許諾の外に落ちうる。
+
+**形**: (a) *other than the Work* を消す（−4・席 1）。(b) 変えない（政策で残す）。
+
+**本文の推し**: **合議にかける・本文は (b)**。理由: T235 の狙いは errata E101（献呈は語の外で何も与えない —— 黙示の許諾の割れを閉じる）を裏から戻さないこと。(a) は Work の供給からの黙示の許諾を生かし、どこまでかが法ごとに割れる。席 1 の場面は 2.3(a) の組み合わせの問い（B 節・席 1 H5 の前半）で受ける。逆側: (b) は、組み合わせの特許で受け手が語の許諾も黙示の許諾も持たない場面を残す —— 2.3(a) の組み合わせの議題で閉じるまで台帳は開いている。
+
+## 90. T265 —— 4.2 の申込み（議題 97 の T258）が、献呈者の死亡・解散・譲渡で失効し、承継人は申込み手でない（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A5・席 1 H2・席 4 H1・議題 100・2026-12-08・本文 28）
+
+**文**: 4.2 *"So far as the law requires acceptance for a licence in Section 2.2 or 2.3 to arise, this Dedication is an offer to everyone that is not revocable, …"* / 2.4 *"…whether or not that person has yet received any of those things or acted"*。
+
+**隙**: 承諾を要する法で、献呈者の死亡・解散・権利の譲渡の後に初めて行為する者には、承諾する申込みが無い（米 Restatement §48 の申込みの失効 —— 記憶から）。譲受人は申込みをしておらず、7.2 は譲受人を申込み手にしない。*not revocable* は撤回を閉じるが失効を閉じない。知らない者の行為は承諾にならない（席 4・R v Clarke —— 記憶から）は *may accept* の設計どおり（法に預けた）。
+
+**形**: 4.2 の末に席 1 の文 *"The offer is made also on behalf of, and binds, every person Section 7.2 names, and does not lapse on the Dedicator's death, dissolution, or any transfer."*（+27）。
+
+**本文の推し**: 採る。逆側: 席 1 自身が「部分的」と書く —— 同意しない譲受人を縛るかは語で決まらない（L4 の層・台帳 LH-8 と同じ型）。語数が重い（B3）。
+
+## 91. T266 —— 7.6 と 10.4 の約束は 7.4 で受益者が頼れるのに、8.2 に服して救済が無いと読まれる（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A6・内部 M3・席 1 M4・席 3 L3・席 4 H2・議題 100・2026-12-08・本文 28）
+
+**文**: 7.6 *"That covenant is subject to Section 8.2 …"* / 10.4 *"That undertaking binds that Dedicator, is subject to Section 8.2, and imposes nothing upon anyone else."* / 8.2 *"…NOT LIABLE, ON ANY LEGAL THEORY, FOR ANY LOSS OR DAMAGE …"*
+
+**隙**: 議題 95（7.6 を 8.2(c) に入れない）と議題 90（10.4 の約束は 8.2 の制限の内）は政策で決めたが、4 席が「受益者に頼らせて救済が無い」の食い違いと読んだ。8.2 が制限するのは損害の責任で、履行を求める救済（署名させる・特定させる）は 8.2 の外 —— 議題 95 の理由（救済は署名させること）はこの読みだったが、語に無い。
+
+**形**: (a) 7.6 と 10.4 の *subject to Section 8.2* の後に *", which does not limit an order to perform it"*（各 +8）—— 政策を変えず、救済が在ることを語で言う。(b) 7.6・10.4 を 8.2(c) の列へ（政策の見直し —— 損害の責任も制限しない）。(c) 7.4 の受益者から外す。
+
+**本文の推し**: **(a)**。理由: 議題 95・90 の政策（損害の責任は制限する）を保ち、席が読んだ「救済が無い」だけを閉じる。逆側: 履行の命令（特定履行）を出すかは法と裁判所の裁量（コモンローでは損害が十分なら出さない）—— 語は「8.2 が制限しない」と言うだけで、命令を約束しない。
+
+## 92. T267 —— 1.11 の *available to*（議題 97 の T254）が、同意より弱い（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A7・席 1 H4・席 2 H3・席 4 M5・議題 100・2026-12-08・本文 28）
+
+**文**: 1.11 *"with a notice, available to the person submitting the material before it is submitted, that states …"*
+
+**隙**: 「見られた」は約款の組み入れの基準（米 browsewrap・独 BGB 305 条 2 項・中 民法典 496 条・韓 約款規制法 3 条 —— 記憶から）より弱く、寄与者が献呈に同意したと言えない法がある。
+
+**形**: (a) *"displayed conspicuously to, and acknowledged by,"*（席 1）。(b) *"expressly drawn to the attention of, and affirmed in the submission by,"*（席 2）。(c) *"shown, where the material is submitted, to the person submitting it before it is submitted"*（本文 —— 提出の場で示す・肯定の行為は求めない）。(d) 変えない。
+
+**本文の推し**: **(c)**。理由: (a)(b) は寄与者の肯定の行為を要し、PR の流れの多くで 10.4 の適用が細る（受け手に狭い）。(c) は「どこかに在る」から「提出の場で示された」へ強め、組み入れの多くの基準の「示す」側を満たす。逆側: 肯定の行為を要する法（同意の要件）では (c) でも足りない —— 台帳の行は「残る（語で閉じない）」の部分を持つ（L4）。
+
+## 93. T268 —— 10.2 の「条件を足す通知は何も外さない」（議題 94 の T227・議題 97 の T252）と錯誤（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A8・席 3 M2・議題 100・2026-12-08・本文 28）
+
+**隙**: 足した条件を見た受け手は善意の第三者でないので、献呈者が錯誤で全体を取り消す（日 民法 95 条 —— 記憶から・写しは要確認）。T252 の政策 (B)（献呈して条件を外す）の逆側の新しい型。
+
+**本文の推し**: **変えない（政策で残す・T252 の (B) のまま）**。理由: 錯誤の取消しは本文の語で閉じない（L4）—— 語で閉じる道は T252 の (A)（論理積を尊重して外す）で、議題 97 が選ばなかった。ADOPTING の 1 行（*AND* の通知は全部を献呈する —— 外すなら *instead*）が錯誤の足場を細くする（知らされた献呈者の錯誤は重過失に当たりうる —— 95 条 3 項）。台帳は「残る（政策）」へ。
+
+## 94. T269 —— 7.2(a) の *as to what they acquire*（議題 97 の T239）に *from the Dedicator* が無い（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A9・席 3 L1・議題 100・2026-12-08・本文 28）
+
+**文**: 7.2(a) *"the Dedicator's successors, assigns, heirs, and personal representatives, as to what they acquire after this Dedication is applied;"*
+
+**隙**: 承継人が適用の後に誰から得たものでも縛る読み（相続人の自前の権利まで）。
+
+**形**: *"as to what they acquire from the Dedicator after this Dedication is applied"*（+3）。
+
+**本文の推し**: 採る。逆側なし（議題 94 の意図どおり）。
+
+## 95. T270 —— 10.1 の例の通知の要約が広すぎ、*see Section 2.5(d)* が誤導する（3 回目の法域の読み（議題 92・2026-12-08・草案 main 249e77fb の区切り線より下・4,735 語・sha256 の頭 ee0dab8de24ef9eb・統合の束ね A 節） A10・内部 L8・席 2 L4・席 1 M8・議題 100・2026-12-08・本文 28）
+
+**文**: 10.1 *"No rights in this work are reserved and no conditions are imposed in respect of it; trademarks, other rights in names, and rights of privacy, publicity, personality, and data protection are not granted (Section 6; see Section 2.5(d))."*
+
+**隙**: (i) *No rights … are reserved* は 6 の除外と並ぶと「全部出した」と読ませる。(ii) *see Section 2.5(d)* は「2.5(d) が許す」と読ませうる —— 2.5(d) は約束（主張しない）で許しではない（6.4 の第 2 文）。
+
+**形**: (a) 括弧を *"(Section 6, though Section 2.5(d) covenants not to assert some of them)"*（+7）。(b) *"(Section 6)"* だけにする（−3）。
+
+**本文の推し**: **(a)**。理由: 約束が在ることを消すと、通知の読み手が 2.5(d) を知らない —— 約束と許しを分けて言う。(i) は例の通知の末の *"This notice summarises; the full text governs."*（議題 94 の T240）が受ける —— 変えない。逆側: 例の通知が長くなる。
+
