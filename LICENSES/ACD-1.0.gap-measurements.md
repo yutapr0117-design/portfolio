@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.gap-measurements.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 後任 AI
-last-updated: 2026-12-03
+last-updated: 2026-12-08
 canonical-ref: LICENSES/ACD-1.0.comparison.md (切り出し元・条項比較) / LICENSES/ACD-1.0.gap-census.md (同じ 141 本への 3 gap の全数表)
 ---
 
@@ -814,6 +814,8 @@ CC0 の審査（`license-review` 2012-02）の中の、特許の除外の理由�
 **2024 年にも同じ需要が出ている（2026-11-08 追記）。** 学術医療機関 Mass General Brigham の Marvin Barksdale 氏は 2024-11-18 の `license-discuss` で、過去 5 年の発明の開示の約半数を出願する機関として、Apache-2.0 について *"MGB's long time stance has been to restrict it's use across the system due to patent overreach and the litigious nature of some in the community"* と述べ、特許の許諾を使うのに必要なものへ狭める案を出した（`rounds/2024-11-license-discuss-academic-medical-center-patents-observed.txt`）。Pamela Chestek 氏（個人として）は判例の *"A nonexclusive patent license is simply a promise not to sue for infringement."* を引き、Apache と案の範囲について *"I don't see any legal difference between the two"* と答えた。Apache-2.0 の範囲でも採らない機関があるので、§8.4 の伸びはその層をさらに遠ざける（#311）。逆側: 審査に近い 2 人（Chestek 氏と Lukas Atkinson 氏）は、狭める文言に法的な差を認めなかった。この層の懸念は文言を工夫しても解けない、という読みになる。
 
 **この節が establish しないこと。** CC の説明は Perens 氏の要約で、CC の文書は読んでいない。どれも 2012 年と 2024 年の個人の発言で、OSI の決定ではない。
+
+**追加の照合（2026-12-08・Muse）**: 上の「CC の文書は読んでいない」のうち、CC0 1.0 のリーガルコード本文そのものは本ランで読んだ（Creative Commons 公式の本文 https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt ）。4a は *"No trademark or patent rights held by Affirmer are waived, abandoned, surrendered, licensed or otherwise affected by this document."* と定め、特許・商標の権利が CC0 によって放棄・許諾等されないことは本文そのもので確定する。ただし本節の論点である「CC が 4a を置いた理由」の説明文書は引き続き読んでおらず、理由の帰属は Perens 氏の要約のままである。
 
 ## 1.154 UPL の審査 —— 作品を超えて届く特許許諾が、何を問われて承認されたか（2014-04〜2015-02）（2026-11-08）
 
