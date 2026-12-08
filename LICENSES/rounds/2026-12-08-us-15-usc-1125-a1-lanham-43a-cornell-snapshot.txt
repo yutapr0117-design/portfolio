@@ -1,0 +1,21 @@
+Source: https://www.law.cornell.edu/uscode/text/15/1125
+Law: 15 U.S.C. 1125 (Lanham Act section 43), from Cornell LII
+Articles: 15 U.S.C. 1125 (1 sections below; 4 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-08 02:14:31 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 4a4e3ae6a496be1c05e2b80fd01d5d0c9e217473c0e69dc2e3a552b4b2c4539b (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.4, 6.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 15 U.S.C. 1125 (False designations of origin, subsection a1) =====
+"(1) Any person who, on or in connection with any goods or services, or any container for goods, uses in commerce any word, term, name, symbol, or device, or any combination thereof, or any false designation of origin, false or misleading description of fact, or false or misleading representation of fact, which—"
+"is likely to cause confusion, or to cause mistake, or to deceive as to the affiliation, connection, or association of such person with another person, or as to the origin, sponsorship, or approval of his or her goods, services, or commercial activities by another person, or"
+"in commercial advertising or promotion, misrepresents the nature, characteristics, qualities, or geographic origin of his or her or another person’s goods, services, or commercial activities,"
+"shall be liable in a civil action by any person who believes that he or she is or is likely to be damaged by such act."
+（注）1 行目が (a)(1) の柱書、2 行目が (A)、3 行目が (B)、4 行目が結びの語。取得したエージェントが連続した逐語の片で返し、継ぎ目で結んだ（(A)・(B) の記号は片の外）。
+（注）出典: Cornell LII（https://www.law.cornell.edu/uscode/text/15/1125・HTTP 200）—— 公式でない写し。頁に版の日付の行は無い。公式の U.S. Code と照らしていない。
+（注）読み（3 回目の席・LH-33 —— 5.4(b) を 6.3 の型に限る）: 商取引で、出所・提携・後援・承認について混同や誤認を生む表示を使う者は、損害を受けると信じる者の民事の訴えに服する。ACD の 6.3 は、虚偽の表示（出所・作者の偽り）を 2.5(c)・2.5(d)・2.6 の外に置く —— 献呈者は 43 条 (a) の請求を手放さない（有利・受け手が献呈者の名で出所を偽ることを許していない）。逆側: 43 条 (a) は商取引での使用に限り、作者の表示を外すだけ（名を示さない）は「偽りの出所の表示」に当たらないことが多い（Dastar 2003 は写しが無い）—— 6.3 と 2.6 の名を示さない同意（T251）は食い違わない読み。
+（注）取得時刻は 2026-12-08 01:59:00〜02:14:31 UTC の間（直前の commit の時刻と、直後の date -u の値）。ヘッダの Retrieved はその幅の中の 1 点。
