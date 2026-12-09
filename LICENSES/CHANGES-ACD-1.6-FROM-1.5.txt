@@ -372,4 +372,24 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 7.2(b): a person in whose favour a security interest is granted,
       if that person becomes entitled to enforce it (trial T284). (+19 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 4998 words, 54 clauses.
+    * Section 6.1: it gives no patent licence by implication beyond what its
+      words give, and excludes no licence that the law implies from the
+      Dedicator's own supply of the Work or anything else (trial T287). (+2
+      words.)
+
+    * Section 10.2: leaving in place a notice that came with material received
+      is not, by itself, making anything available with such a notice (trial
+      T288). (+2 words.)
+
+    * Section 10.2: a notice that adds terms puts nothing under other terms
+      except as to a statement that Section 10.4 describes (trial T289). (+9
+      words.)
+
+    * Section 1.12: a time stated by reference to applying this Dedication is,
+      as to any material, the time the Dedicator applied it to that material
+      (trial T290). (0 words.)
+
+    * Section 1.11: the notice of the place is shown to the person submitting
+      the material, not to a system (trial T291). (-9 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5002 words, 54 clauses.
