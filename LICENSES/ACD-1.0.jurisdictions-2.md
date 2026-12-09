@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-08
+last-updated: 2026-12-09
 reachable-via: ACD-1.0.jurisdictions.md
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目・共通の構造と他の法域) / LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.4.txt (確定した本文)
 ---
@@ -72,6 +72,8 @@ s. 80(1): 録音物に収められた音楽著作物・その実演・それら�
 **条文そのものの照合（2026-12-08・Muse）**: 上の各段が「我々は読んでいない」としていた s. 14(2) と s. 57(1)・(3) を、Justice Laws の条文ページで直接読んだ。s. 14(2) は *“Nothing in subsection (1) shall be construed as applying to the assignment of the copyright in a collective work or a licence to publish a work or part of a work as part of a collective work.”* であり、別の AI の転記と逐語で一致した。s. 14(1) も併せて読み、復帰権の段の要約（遺言以外の譲渡・権利の付与は死後 25 年を超えて効かず、復帰権は反対の合意にかかわらず遺産に帰属し、その処分の合意は無効）と一致した。s. 57(1) は、登録には譲渡・許諾の文書の原本・認証謄本または登録官が満足するその他の証拠と、規則で定める手数料を求めるとし、s. 57(3) は *“unless the prior assignment or licence is registered in the manner prescribed by this Act before the registering of the instrument under which the subsequent assignee or licensee claims”* と、先行する譲渡・許諾が後の取得者の依拠する文書の登録より前に登録されている場合を例外として残す —— 方式と登録の段が「転記に依る」としていた例外の語は、条文そのもので確かめられた。**版と範囲の限り**: s. 57 のページは “Act current to 2026-11-12 and last amended on 2024-11-07” と表示する版で読んだ。s. 14 のページは、取得した写しのクロール日（2026-08-10）しか本照合では確かめられず、現行性の表示は確認していないので、s. 14 については「現行」とは書かない。s. 6・s. 12 は本照合でも読んでいない（王室著作権と存続期間の段の限りは従前のまま）。
 
 **条文そのものの照合 2（2026-12-08・Muse）**: 前段の照合が「読んでいない」と残した s. 6 と s. 12 を、Justice Laws の条文ページで直接読んだ。s. 6 は *“Except as otherwise expressly provided by this Act, the term for which copyright subsists is the life of the author, the remainder of the calendar year in which the author dies, and a period of 70 years following the end of that calendar year.”* であり、存続期間の段の要約（著作者の生存中、死亡した暦年の残り、その後 70 年）と一致した。したがって復帰権の段の「戻る期間は死後 25 年から死後 70 年まで」という計算は、一般則（s. 6）が適用される著作物については条文そのもので裏付けられた（個別の著作物に別段の期間規定が当たる場合はその限りでない）。s. 12 は *“where any work is, or has been, prepared or published by or under the direction or control of Her Majesty or any government department, the copyright in the work shall, subject to any agreement with the author, belong to Her Majesty”* とし、その期間は *“the remainder of the calendar year of the first publication of the work and for a period of fifty years following the end of that calendar year”* である —— 王室著作権の段の要約（作成と公表の二つの経路、著作者との合意に従うこと、期間は最初の公表の年の残りとその後 50 年）と一致した。**版と範囲の限り**: 本照合で取得した写しのクロール日は s. 6 が 2026-11-12、s. 12 が 2026-11-21 であり、ページの現行性表示は本照合では確認していないので、両条について「現行」とは書かない。*Keatley Surveying v. Teranet* の判決本文は引き続き未読である。
+
+**判決そのものの照合（2026-12-09・Muse）**: 上の各段が「我々は判決を読んでいない」としていた *Robertson v. Thomson Corp.*, 2006 SCC 43 の [54]〜[58] を、カナダ最高裁の公式配信本文（Lexum）で直接読んだ。[56]（LeBel・Fish 両判事）は、書面を要するのは独占的許諾だけであるとする控訴審の結論を正しいとし、s. 13(7) が独占的許諾についてだけ明文で置かれたことを根拠に挙げる —— 方式の段の要約（非独占の許諾に書面を要しない）と一致し、従前は転記1片に依っていた [56] の中核は判決そのもので確かめられた。[57] は、当該の黙示的許諾の範囲・内容は証拠の対立する未決の問題として審理に付されるべきだとし、[58] は当事者が契約で法の定める権利を変えられることを確認する。したがって「署名のない通知だけで ACD §4.1 は有効」とは結論しないという従前の留保はそのままである —— [56] が決めるのは方式（書面の要否）だけであり、許諾の成立・範囲・撤回不能性は [57] のとおり事案ごとの判断に残る。**版と範囲の限り**: 本照合で読んだ範囲は [54]〜[58] であり、判決の他の部分は読んでいない。*Keatley Surveying v. Teranet* の判決本文は引き続き未読である。
 
 ## 8b. その他の法域（続き）
 
