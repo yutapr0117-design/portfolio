@@ -254,6 +254,7 @@ AI がやること:
 | 4 | 「OSI の承認がなぜ大事か」への答えを自分の言葉で持っておく（Phipps 氏 2020-12・`review-readings-2.md` §1.244） | 8 | `SUBMISSION-MATERIALS.md` §1 の「なぜ OSI の承認が大事か」の行 |
 | 5 | `license-review` へ送る | 9 | `SUBMISSION-MATERIALS.md` §0 の順 |
 | 6 | 審査の問いに自分の言葉で答える（代理の参加はうまくいかなかったと委員が書いた・2020-02-28） | 10 | `SUBMISSION-MATERIALS.md` §0 の 0c、§2 の「答えは本文の語を引いて書く」 |
+| 7 | 入口の文書（`REVIEWERS.md`・`ACD-1.0.submission.md`・`READY-TO-SUBMIT.md`・`FAQ.md`）を、自分の言葉で書き直すこともできる（記録であって、必須でも依頼でもない。AI は書き直さず、オーナーの声の見本も置かない —— 議題 106 の (d)・2026-12-09。委員の Chestek 氏が開示の後の AI の往復を不満とし、その射程が添付に及ぶかは決まらない） | 8 | `ACD-1.0.against-2.md` #340、`ACD-1.0.objection-map.md` の id と理由の file（議題 106 の (c′)） |
 
 **機械の門の状態**: 2026-11-16 の main で、確定の道具（`prepare_version_freeze.py` の gate_6c）は何も止めなかった（未読 0・反映の欠け 0・未定 0・写しの鮮度）。確定の日に取り直して同じであることが条件で、`REVISION-PROTOCOL.md` §3.6 の 6c が正本である。行為 1 の 30 日（段 6b）は、まだ始まっていない。**2026-11-23 注**: 1.4 の確定は、提出ではないので `--not-for-submission` で gate_6b・gate_6c を外して行った（どちらも 1.4 について満たされたわけではない）。2026-11-23 に d7 が census の照合の穴（決める側の表示名の大小文字・約 224 通）を見つけたので、提出の日の 6c は修正後の census で取り直す（`AS-OF.md` の未読の行）。
 
