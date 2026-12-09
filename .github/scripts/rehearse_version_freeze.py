@@ -52,7 +52,7 @@ def freeze_orphan_groups(mutations: list[dict], root: Path, draft: Path, applied
     version = match.group(1) if match else "UNRESOLVED"
     retired = {
         f"LICENSES/ACD-{version}-CHANGELIST.md": {"468x", "468z"},
-        f"LICENSES/CHANGES-ACD-{version}.txt": {"468b", "504"},
+        f"LICENSES/CHANGES-ACD-{version}.txt": {"468", "468b", "504"},  # 468: 案内の行の mutation (次版の一覧は確定の直後に案内の行を持たない・2026-12-09)
         f"LICENSES/CHANGES-ACD-{version}-FROM-1.0.txt": {"468ae"},  # 次版の 1.0 からの差の一覧は確定の直後は空 (2026-12-08)
         f"LICENSES/ACD-{version}-EARLY-CLARITY-TRIAL.md": {"468y"},
         f"LICENSES/ACD-{version}-GATE.md": {"504"},

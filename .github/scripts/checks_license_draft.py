@@ -122,6 +122,18 @@ def run(ctx):
     if _dr468.exists():
         _t468 = with_changes(_dr468)  # 外へ出した変更の一覧も冒頭として読む (2026-11-20・案 A の準備)
         _bad468 = clause_map_self_test()[0]
+        # 案内の行 (議題 93・107) が名指す冊が無ければ、そのまま名指す (2026-12-09・機械層): merge_from_lists は案内の行を残すだけなので、
+        #   冊の名を打ち間違えると 468 は「冒頭に語数の申告が無い」・468i・362 の anchor の外れとして別の言葉で赤くなり、原因を名指さなかった
+        from _lib_draft_counts import merged_from_names as _mfn468
+        _ch468 = _dr468.with_name("CHANGES-" + _dr468.name.replace("-DRAFT.txt", ".txt"))
+        if _ch468.exists():
+            _bad468 += [f"{_ch468.name} の案内の行が名指す冊 {_n} が無い (冊の名の打ち間違いか、冊を消した)"
+                        for _n in _mfn468(_ch468.read_text(encoding="utf-8")) if not (_ch468.parent / _n).exists()]
+            # 案内の行に似ているが形に合わない行 (版の食い違い・冊の名の型の外) は戻されず、黙って残る
+            from _lib_draft_counts import FROM_MARKER as _fm468
+            _bad468 += [f"{_ch468.name} の案内の行に似た行が形に合わない (戻されない): {_l.strip()[:90]}"
+                        for _l in _ch468.read_text(encoding="utf-8").splitlines()
+                        if re.match(r"  \((?:The changes from|Items) .*are in LICENSES/CHANGES-ACD-", _l) and not _fm468.match(_l)]
         _comps468nb, _uses468d = [], {}  # 468n (箇条ごと) のまとまりと定義語の使用回数。OK の行に数を出す
         for _phrase in ("NOT IN FORCE", "NOT SUBMITTED", "NOT APPLIED"):
             if _phrase not in _t468:
