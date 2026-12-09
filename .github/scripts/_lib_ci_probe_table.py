@@ -28,6 +28,10 @@ def tools489(draft_version: str) -> tuple:
         (["compare_objection_rows.py", "--self-test"], r"compare-objection-rows self-test: 6 passed / 6"),
         (["list_open_items.py", "--self-test-pass-fail"], r"self-test: [1-9]\d* passed; 0 failed"),
         (["list_open_items.py", "--self-test-advisory"], r"self-test: [1-9]\d* passed; 0 failed"),
+        # 本体を最後まで回す (2026-12-09・統合の指摘): self-test だけでは、写しのヘッダの新しい形 (Applied to の `;`) で本体が
+        #   ValueError で落ちても緑のままで、全部の改善項目の一覧が 3 日黙って落ちていた (4557bbf41 から)
+        (["list_open_items.py"], r"(?m)^# ACD の開いている項目（list_open_items.py の出力"),
+        (["measure_law_coverage.py"], r"(?m)^# 提出対象のどの条にも当たっていない法令・判例の写し \d+"),
         (["make_redline.py", "--identity-self-test"], r"redline identity self-test: [1-9]\d* passed"),
         (["make_redline.py", "--change-items-self-test"], r"redline change items self-test: [1-9]\d* passed"),
         (["moved_clauses.py", "--effect-stamp-self-test"], r"effect-stamp self-test: [1-9]\d* passed"),

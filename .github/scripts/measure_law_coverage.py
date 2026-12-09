@@ -129,14 +129,22 @@ def s18_rows() -> list[tuple[str, str]]:
     return out
 
 
-def applied_to(head: str) -> tuple[str, set[str]] | None:
+def applied_to(head: str, prefer: str | None = None) -> tuple[str, set[str]] | None:
     """先頭の版と条だけを読む。括弧内の別版への対応は宣言した条に混ぜない。
+
+    `;` で版を並べた形 (「Applied to: ACD-1.5 draft Sections 2.5, 2.6; ACD-1.4 Sections 12.1, 12.2」・2026-12-06 の 4557bbf41 で
+    2 本の写しが持つ) は、prefer (提出対象の版) の組を、無ければ先頭の組を返す (2026-12-09・機械層): 初版は 1 つの版の形しか読まず
+    ValueError で落ち、list_open_items が 3 日黙って落ちていた。括弧の形で別版を書く写しと同じく、読み替えは target_numbers が持つ。
 
     >>> applied_to('Applied to: ACD-1.4 Sections 12.1, 12.2 (ACD-1.5 draft Sections 2.5, 2.6)') == ('1.4', {'12.1', '12.2'})
     True
     >>> applied_to('Applied to: ACD-1.5 draft Section 1.5')
     ('1.5', {'1.5'})
     >>> applied_to('Source: https://example.org/') is None
+    True
+    >>> applied_to('Applied to: ACD-1.5 draft Sections 2.5, 2.6; ACD-1.4 Sections 12.1, 12.2', '1.4') == ('1.4', {'12.1', '12.2'})
+    True
+    >>> applied_to('Applied to: ACD-1.5 draft Sections 2.5, 2.6; ACD-1.4 Sections 12.1, 12.2') == ('1.5', {'2.5', '2.6'})
     True
     >>> applied_to('Applied to: ACD-1.4 Section 1.50x')
     Traceback (most recent call last):
@@ -146,11 +154,14 @@ def applied_to(head: str) -> tuple[str, set[str]] | None:
     line = re.search(r"^Applied to:.*$", head, re.M)
     if not line:
         return None
-    m = re.fullmatch(r"Applied to: ACD-(\d+\.\d+)(?: draft)? Sections? "
-                     r"(\d+\.\d+(?:,\s*\d+\.\d+)*)(?:\s*\([^\n]*\))?\s*", line.group(0))
+    seg = r"ACD-(\d+\.\d+)(?: draft)? Sections? (\d+\.\d+(?:,\s*\d+\.\d+)*)"
+    m = re.fullmatch(rf"Applied to: {seg}((?:;\s*ACD-\d+\.\d+(?: draft)? Sections? \d+\.\d+(?:,\s*\d+\.\d+)*)*)"
+                     r"(?:\s*\([^\n]*\))?\s*", line.group(0))
     if not m:
         raise ValueError("Applied to の版と条を読み取れない")
-    return m.group(1), set(re.findall(r"\d+\.\d+", m.group(2)))
+    groups = [(m.group(1), m.group(2))] + re.findall(seg, m.group(3))
+    v, cl = next((g for g in groups if g[0] == prefer), groups[0])
+    return v, set(re.findall(r"\d+\.\d+", cl))
 
 
 # 法域の台帳 (ACD-1.*.jurisdictions*.md) の段は、写しを引き始めた 2026-11-16 以降、1.4 の番号で書かれている (file の名は 1.0)。
@@ -227,7 +238,7 @@ def snapshots() -> dict[str, set[str]]:
     snaps = {p.name: set() for p in sorted((L / "rounds").glob("*-snapshot.txt"))}
     for name in snaps:
         head = (L / "rounds" / name).read_text(encoding="utf-8")[:2000]
-        a = applied_to(head)
+        a = applied_to(head, submission_target_version(L))
         if a:
             snaps[name] |= target_numbers(*a)
     for c, line in s18_rows():
@@ -270,7 +281,7 @@ def unapplied() -> list[tuple[str, str]]:
                     cited.setdefault(s, set()).update(target_numbers(version.group(1), set(re.findall(r"(\d+\.\d+)", header))))
     out = []
     for p in sorted((L / "rounds").glob("*-snapshot.txt")):
-        a = applied_to(p.read_text(encoding="utf-8")[:2000])
+        a = applied_to(p.read_text(encoding="utf-8")[:2000], submission_target_version(L))
         if not a:
             continue
         version, clauses = a
