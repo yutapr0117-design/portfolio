@@ -95,8 +95,10 @@ def compare(before: str, after: str, reasoning: str | None = None) -> list[str]:
                 out.append(f"[{h}] 判定が違う: {rb_['key'][:40]} —— 前 **{rb_['verdict']}** / 後 **{ra_['verdict']}**")
             if rb_["refs"] is not None and rb_["refs"] != ra_["refs"]:
                 out.append(f"[{h}] 記録の番号が違う: {rb_['key'][:40]} —— 前 {sorted(rb_['refs'])} / 後 {sorted(ra_['refs'] or [])}")
-            if reasoning is not None and ra_["id"]:
-                sec = sections.get(ra_["id"])
+            # 節を求めるのは、判定の列が理由の file の #o<n> へリンクする行だけ (縮めた行・#8304 の形)。id だけの行は前の列のまま
+            link = re.search(r"\]\([^)]*#(o\d+)\)", ra_["full"]) if reasoning is not None else None
+            if link:
+                sec = sections.get(link.group(1).upper())
                 if sec is None:
                     out.append(f"[{h}] 理由の file に ### {ra_['id']} の節が無い: {rb_['key'][:40]}")
                 elif " ".join(rb_["full"].split()) not in sec:
@@ -125,10 +127,11 @@ def selftest_errors() -> list[str]:
     after = (short.replace("| Objection | Source | Where it lands on ACD | Record |\n|---|---|---|---|\n",
                            "| id | Objection | Source | Where it lands on ACD | Record |\n|---|---|---|---|---|\n")
              .replace('| *"you need a lawyer"*', '| O1 | *"you need a lawyer"*').replace('| *"why another one?"*', '| O2 | *"why another one?"*'))
-    reason = "### O1\n\n**No legal review.** A long reasoning follows here.\n\n### O2\n\n**The reason to add one more.** More reasoning.\n"
+    after = after.replace("True; see reasoning.", "True. [Full reasoning](r.md#o1)")  # O1 は縮めた行 (リンクあり)・O2 は id だけ
+    reason = "### O1\n\n**No legal review.** A long reasoning follows here.\n"
     if compare(before, after, reason):
         errs.append(f"id の列を足した後の形と理由の file で違いを出す: {compare(before, after, reason)}")
-    if not any("無改変" in x for x in compare(before, after, reason.replace("More reasoning.", "Edited."))):
+    if not any("無改変" in x for x in compare(before, after, reason.replace("A long reasoning", "An edited reasoning"))):
         errs.append("理由の file の節が前の判定の列の全文を持たないのを拾わない")
     return errs
 
@@ -147,11 +150,12 @@ def main(argv: list[str]) -> int:
     if len(a) not in (2, 3):
         print(__doc__)
         return 2
-    before, after = (Path(x).read_text(encoding="utf-8") for x in a)
     rp = argv[argv.index("--reasoning") + 1] if "--reasoning" in argv else None
-    if rp:
-        a = [x for x in a if x != rp]
-        before, after = (Path(x).read_text(encoding="utf-8") for x in a)
+    a = [x for x in a if x != rp]  # 先に --reasoning の path を除く (初版は 3 つを 2 つへ unpack して落ちた・ドシエ)
+    if len(a) != 2:
+        print(__doc__)
+        return 2
+    before, after = (Path(x).read_text(encoding="utf-8") for x in a)
     diff = compare(before, after, Path(rp).read_text(encoding="utf-8") if rp else None)
     tb = tables(before)
     print("# 表 " + " / ".join(f"{h[:30]} {len(r)} 行" for h, r in tb.items()) + f"・違い {len(diff)}")
