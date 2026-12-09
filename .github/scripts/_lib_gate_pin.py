@@ -175,7 +175,10 @@ def current(v: str, gate_text: str) -> dict[str, str]:
     """いまの 4 つの sha。"""
     draft = (ROOT / "LICENSES" / f"ACD-{v}-DRAFT.txt").read_text(encoding="utf-8")
     changes = ROOT / "LICENSES" / f"CHANGES-ACD-{v}.txt"
-    return {"body": body_sha(draft), "changes": _sha(changes.read_text(encoding="utf-8")) if changes.exists() else "",
+    # 一覧は案内の行が名指す冊を元の位置へ戻した文で数える (2026-12-09・機械層): 議題 93 で第 1 部 (FROM-<直前の確定版>) を別の冊へ
+    #   移してから、生の file の sha は分けた冊の編集を拾わず、印が「一覧は動いていない」と言えた。案内の行の無い一覧 (1.5 まで) は同じ sha
+    from _lib_draft_counts import merge_from_lists
+    return {"body": body_sha(draft), "changes": _sha(merge_from_lists(changes)) if changes.exists() else "",
             "text": _sha(_block(gate_text, "GATE-TEXT") or ""), "prompt": _sha(_block(gate_text, "GATE-PROMPT") or "")}
 
 
@@ -248,7 +251,10 @@ def _moved_after(v: str, since: str) -> list[str]:
     **限界**: 両方の日を昔にした形は見えない。その形でも sha が変わるので、印の差分は必ず残る。
     """
     out = []
-    for rel, sha in ((f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha),
+    from _lib_draft_counts import merged_from_names
+    ch = ROOT / "LICENSES" / f"CHANGES-ACD-{v}.txt"
+    merged = [(f"LICENSES/{n}", _sha) for n in merged_from_names(ch.read_text(encoding="utf-8"))] if ch.exists() else []
+    for rel, sha in ((f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha), *merged,
                      (f"LICENSES/ACD-{v}-GATE.md", _gate_material_sha)):
         log = _git("log", "--full-history", "--format=%H %aI %cI", "--", rel).splitlines()
         if not log:
@@ -354,6 +360,18 @@ def history_selftest_errors() -> list[str]:
             commit("older author header")
             if not _moved_after("1.5", "2026-11-27"):
                 errors.append("out-of-order author dates concealed a changed body")
+            # 2026-12-09: 案内の行が名指す冊 (議題 93) の項も一覧の印に入り、冊の編集も固定期間の中の変更と数える
+            moved_part = lic / "CHANGES-ACD-1.5-FROM-1.4.txt"
+            changes.write_text("changes\n  (The changes from ACD-1.4 are in LICENSES/CHANGES-ACD-1.5-FROM-1.4.txt.)\n", encoding="utf-8")
+            moved_part.write_text("Title\n\n  Changes in this draft\n  item A\n", encoding="utf-8")
+            commit("split the list", "2026-11-20")
+            before_sha = current("1.5", material)["changes"]
+            moved_part.write_text("Title\n\n  Changes in this draft\n  item B\n", encoding="utf-8")
+            commit("edit the moved part", "2026-11-29")
+            if current("1.5", material)["changes"] == before_sha:
+                errors.append("the list's pin did not cover the part the pointer line names")
+            if not any("FROM-1.4" in moved for moved in _moved_after("1.5", "2026-11-27")):
+                errors.append("an edit to the part the pointer line names was not seen in the fixed period")
             gate.write_text("<!-- GATE-RESULT: date=2026-11-28 unlisted-high=0 partly-high=0 listed-high=0 "
                             "listed-high-agreed=0 models=one,two reports=fixture.txt -->", encoding="utf-8")
             commit("synthetic result")
