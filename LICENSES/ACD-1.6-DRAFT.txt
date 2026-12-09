@@ -121,21 +121,21 @@ Short identifier: ACD-1.6
        behalf of a person, for inclusion in the Work, to a Dedicator,
        repository, or forum, in each case one that offers the Work, to the
        public or to those invited to contribute, with a notice, shown, where the
-       material is submitted, to the person submitting it, or to the system
-       through which it is submitted, before it is submitted, that states that
-       material submitted for inclusion is dedicated under this Dedication and
-       that this includes its patent licence. Material is excluded if it is sent
-       for discussion only, is marked, when it is submitted, by its author or a
-       person submitting it, as not being a Contribution, or is submitted to a
-       repository or forum that puts such submissions under other terms instead.
+       material is submitted, to the person submitting it before it is
+       submitted, that states that material submitted for inclusion is dedicated
+       under this Dedication and that this includes its patent licence. Material
+       is excluded if it is sent for discussion only, is marked, when it is
+       submitted, by its author or a person submitting it, as not being a
+       Contribution, or is submitted to a repository or forum that puts such
+       submissions under other terms instead.
 
   1.12 The singular includes the plural and the reverse; "person" includes an
        entity; "patent" includes a utility model; "include", "including", and
        "in particular" do not limit what precedes them; and a law includes that
        law as amended or replaced. In this Dedication, use of the Work or of a
        Result includes every act that Section 2.2 or 2.3 names. A time stated by
-       reference to applying this Dedication is the first time the Dedicator
-       applied it to any part of the Work.
+       reference to applying this Dedication is, as to any material, the time
+       the Dedicator applied it to that material.
 
 2. DEDICATION, LICENCE, AND COVENANT
 
@@ -362,12 +362,12 @@ Short identifier: ACD-1.6
 
 6. LIMITS
 
-  6.1  This Dedication gives nothing by implication beyond what its words give,
-       and does not displace an exception or limitation that a statute places on
-       a right, or the exhaustion of a right, but excludes no licence that the
-       law implies from the Dedicator's own supply of anything other than the
-       Work. This Dedication affects no right held by a person other than the
-       Dedicator, except as Sections 2.5(d) and 7.2 state, and is no
+  6.1  This Dedication gives no patent licence by implication beyond what its
+       words give, and does not displace an exception or limitation that a
+       statute places on a right, or the exhaustion of a right, but excludes no
+       licence that the law implies from the Dedicator's own supply of the Work
+       or anything else. This Dedication affects no right held by a person other
+       than the Dedicator, except as Sections 2.5(d) and 7.2 state, and is no
        representation that the Work is free of such rights.
 
   6.2  This Dedication grants no right in a trademark, trade name, logo, or
@@ -532,8 +532,8 @@ Short identifier: ACD-1.6
        this Dedication, applies it to anything unless done in a way that a
        reasonable recipient would understand as applying it. Leaving in place a
        notice that came with material received, even where one adds material of
-       one's own beside it, does not by itself apply this Dedication to
-       anything. At the time Section 10.2 states, a notice that a Dedicator
+       one's own beside it, is not, by itself, making anything available with
+       such a notice. At the time Section 10.2 states, a notice that a Dedicator
        places applies this Dedication to the material it identifies, whether by
        its words, by its place in a comment within a file, by a file name that
        refers to other material, or by markers that delimit part of a file, and,
@@ -541,13 +541,14 @@ Short identifier: ACD-1.6
        this Dedication to material that a narrower notice that the Dedicator, or
        another with the Dedicator's authority, placed no later than the time
        Section 10.2 states, or, for a Contribution, its submission, puts under
-       other terms instead of this Dedication. A notice that adds terms to this
-       Dedication, or expresses anything that Section 4.4 describes, puts
-       nothing under other terms. A notice that is only a Reservation puts
-       nothing under other terms, and a copyright notice, or a statement that
-       rights are reserved, that the Dedicator placed and that names no other
-       licence or terms puts nothing under other terms. The identifiers named in
-       Section 10.1 match without regard to case.
+       other terms instead of this Dedication. Except as to a statement that
+       Section 10.4 describes, a notice that adds terms to this Dedication, or
+       expresses anything that Section 4.4 describes, puts nothing under other
+       terms. A notice that is only a Reservation puts nothing under other
+       terms, and a copyright notice, or a statement that rights are reserved,
+       that the Dedicator placed and that names no other licence or terms puts
+       nothing under other terms. The identifiers named in Section 10.1 match
+       without regard to case.
 
   10.3 Anyone may apply this Dedication to material in which they hold or may
        hold rights of their own, without permission from or notice to the

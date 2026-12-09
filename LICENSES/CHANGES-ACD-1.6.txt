@@ -952,6 +952,30 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        same in effect for the first two; the last is heavier for a Dedicator who
        adds new files in a later release.
 
+   1.6-66. Section 6.1 gives no patent licence by implication beyond what its
+       words give, and excludes no licence that the law implies from the
+       Dedicator's own supply of the Work or anything else. Wider for
+       recipients: a licence that a law implies from supplying the Work itself,
+       and the uses a law reads into a grant as necessary to its purpose, are no
+       longer excluded. Heavier for the Dedicator, whose patents may be reached
+       by such a licence beyond Section 2.3.
+
+   1.6-67. A contributor's statement that narrows what this Dedication gives is
+       decided by Section 10.4, under which it withholds all of it, and not by
+       the sentence in Section 10.2 under which a notice that adds terms puts
+       nothing under other terms; leaving in place a notice received is not, by
+       itself, making anything available with such a notice (Section 10.2).
+       Narrower for recipients as to a Contribution with a careless notice; the
+       same as intended for forks.
+
+   1.6-68. A time stated by reference to applying this Dedication is, as to any
+       material, the time the Dedicator applied it to that material (Section
+       1.12), where item 1.6-65 fixed the first application; and the notice of a
+       place must be shown to the person submitting the material, not only to a
+       system (Section 1.11). Narrower for recipients as to a submission that no
+       person saw; lighter for a Dedicator who joins a collective management
+       organisation between two releases.
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
