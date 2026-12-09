@@ -475,3 +475,53 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない（政策で残す・議題 89 の A）**。理由: 許諾は献呈者が許諾できる（control の）請求項に限り、所有するが許諾できない請求項（先に排他的に許諾した請求項）は 2.5(b) の約束が受ける —— 献呈者は持たない権利を与えられず、*owns or* と書くと排他的ライセンシーとの契約に背く許諾を語が装う。約束は 7.2(b) で後の譲受人を縛る（席 3 が「約束は特許と共に移らない」と読んだのは 7.2(b) を見ていない読み —— 節に書く）。逆側: 所有する請求項の受け手は許諾でなく約束だけを持つ（台帳 LH-67 のまま）。
 
 **採否（合議・議題 104・2026-12-09・5 / 0 / 0）**: **変えない**（議題 89 の A）。
+
+## 119. T293 —— 2.5(a) の管理団体への委任（議題 101 の T271）に、委ねた部分を示す約束も徴収の放棄も無い —— 10.1 の例の *No rights … are reserved* が言い過ぎになる（台帳 LH-93・4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 席 3 H3（HIGH）・席 1 M4・席 2 M2・席 4 M5・補い M3・議題 105・2026-12-09・本文 28）
+
+**隙**: 受け手はどの部分に団体の使用料が掛かるかを知れず、例の通知は「何も留保しない」と言う（6 席すべて）。
+
+**形**: (a) 2.5(a) の末の文に CC BY 4.0 の 2(b)(3) の第 1 文の型 —— *"…; but the Dedicator waives, so far as it can, any right to collect royalties from You for the use of the Work, whether directly or through such an organisation"*（+28 前後）。(b) 10.4 と同じ形の示す約束 —— *"The Dedicator will identify, in a form that accompanies the Work, the rights it so assigned or entrusted."*（+18 前後）。(c) 席 3 の *"withdraw … at the earliest time those terms allow"* —— T271 の理由（団体を辞めないことを違反にしない）を裏返すので採らない。
+
+**本文の推し**: **(a)(b)**。前例（採掘・PR 8301 の写し）: CC BY 4.0 の 2(b)(3) *"To the extent possible, the Licensor waives any right to collect royalties from You for the exercise of the Licensed Rights, whether directly or through a collecting society under any voluntary or waivable statutory or compulsory licensing scheme."* —— 承認済みではない（起草の前例・承認の前例でない）。CC0-1.0 には *collect* の語が 0。承認済み 56 本（SPDX の byte）に集管の委任を扱う文は 0（56 本は承認済みの一覧の全部ではない）。逆側: (b) の示す約束に前例は無い（新しさの不利）。(a) は放棄できない強制の徴収を止めない —— 受け手が払う場面は残る（議題 101 の統合の逆側）。示す約束の違反は 10.4 と同じく 8.2 の制限の内。
+
+## 120. T294 —— 2.3 の *anything derived from it* に定義が無い（台帳 LH-95・4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 席 3 M4・席 1 L7・議題 105・2026-12-09・本文 28）
+
+**本文の推し**: **変えない（政策で残す）**。理由: 定義を置けば範囲が狭まる向きに倒れる（文書が教える方法を新しく書いた実装を「派生」から外す読みを語が作る）—— 9.1 の広い読みと 2.3(b) の *teaches or embodies*（T275 で設計と決めた）が受ける。逆側: 「派生」の範囲は法ごとに割れ、受け手が派生でないと論じられる場面は残る（台帳 LH-54・E6 の隣 —— 統合の言う議題の候補）。
+
+**前例（採掘・2026-12-09・承認済み 56 本の SPDX の byte・cc4fe1ac・道具は再現できる）**: (1) *derived from* の語は 17 本に在り、大半は BSD-3-Clause の *"products derived from this software"* のように定義なしで使う。(2) 派生を定義する文は 10 本で、どれも著作物の側の行為か著作の性質で測る —— Apache-2.0（*"as a whole, an original work of authorship"*）・OSL-3.0・AFL-3.0・NPOSL-3.0 の 1(b)（*"translate, adapt, alter, transform, modify, or arrange the Original Work, thereby creating derivative works"*）・GPL・LGPL・AGPL・Unlicense の 6 本は著作権法に結ぶ。(3) 特許の許諾が作品の外の派生物へ伸びる承認済みの文は OSL-3.0・AFL-3.0・NPOSL-3.0 の 2 条だけ（請求項を *"embodied in the Original Work as furnished by the Licensor"* に絞り、*"the Original Work and Derivative Works"* へ許諾 —— 2.3(a) の *caused by subject matter in the Work* に最も近い型）。(4) 文書が教える方法を新しく書いた実装を派生に入れる文も、独立の実装を名指す文も 0 本。逆側: 56 本は承認済みの全部ではない。
+
+**読み（両側）**: (i) OSL 型の定義を置けば前例は在るが、席 1 の場面（新しく書いた実装）は派生に入らない向きで閉じる —— 受け手に狭い。(ii) 広い定義は前例 0 の新しさ。(iii) 定義なしで 9.1 に任せるのは BSD 型の多数と同じ。**新しく書いた実装は 2.3 が受けるか**: 2.3 は *"practise or transfer the Work, anything derived from it, and any Result"* の許諾で、(a) の因果（Work の中の主題が侵害を引き起こす）を要する。文書が教える方法を新しく書いた実装は、(a) の読みでは Work の主題（方法）が侵害を引き起こすので届くと読める（有利）。逆側: 「Work を実施する」ではなく別の実装を実施しているとして、*practise … the Work* の外と論じられる —— 2.3(b) の *teaches or embodies* は Result の肢で、Work の文書から作った実装には直に掛からない。台帳 LH-95 は「残る（政策・語で閉じない部分）」の候補。
+
+## 121. T295 —— 4.1 の *or as Section 8 states*（台帳 LH-98・4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 内部 L1・議題 105・2026-12-09・本文 28）
+
+**本文の推し**: **変えない**（議題 102 の T279 と同じ —— 議題 90 の T226 の理由）。
+
+## 122. T296 —— 5.4(a) の除外の対象が「行為」で例外が「請求」、2 つ目の *other than* の係り先が割れる（台帳 LH-99・4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 席 4 L2・議題 105・2026-12-09・本文 28）
+
+**形**: プライバシーの肢を括弧で名詞句の直後へ —— *"anything done under rights in a trademark or a name used as an indication of origin (other than a right of privacy, publicity, or personality), other than a claim that rests only on retaining a notice that came with the Work, on omitting attribution, or on nominative reference that Section 6.2 describes;"*（T299 と一緒に）。
+
+**本文の推し**: 採る（効果は同じ・係り先を括弧で決める）。
+
+## 123. T297 —— 7.2(b) の *is later transferred* が何より後かを言わない（台帳 LH-100・4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 内部 L5・議題 105・2026-12-09・本文 28）
+
+**形**: *"is later transferred"* → *"is, after this Dedication is applied, transferred"*（+4・7.2(a) と揃える）。
+
+**本文の推し**: 採る。逆側: 適用の前の譲受人は縛られない —— 1.6-2 の逆側のまま（語で明らかにしただけ）。*if that person becomes entitled to enforce it* の掛かりは直前の担保の肢 —— 排他的許諾の肢は自前の *if* を持つので割れない。
+
+## 124. T298 —— 1.11 の *instead* と 5.4(d)（寄与の契約を求める場が「他の条件に置く」になり、寄与が 1 つも生じない読み）（4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 内部 M6・議題 105・2026-12-09・本文 28）
+
+**形**: 1.11 の末に *"; a term that Section 5.4(d) describes does not by itself put submissions under other terms"*（+15 前後）。
+
+**本文の推し**: 採る。逆側: CLA が寄与を別の許諾（Apache の CLA の型）で受けると明示する場は、*instead* のまま外れる —— 語は 5.4(d) の条件（寄与についての条件）だけを外す。
+
+## 125. T299 —— 6.2 の指名的な言及と 5.4(a)（「X の library で作った」と書いた受け手を X が商標で訴える場面を約束が受けない）（4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 内部 M4・議題 105・2026-12-09・本文 28）
+
+**形**: 5.4(a) の例外に *"or on nominative reference that Section 6.2 describes"*（+8 前後・T296 の形に入れた）。
+
+**本文の推し**: 採る。逆側: 献呈者に重い（商標の行使の一部を止める —— T272 と同じ向き）。
+
+## 126. T300 —— 10.1 の例の通知の *"Section 2.5(d) covenants not to assert some of them"*（議題 100 の T270）が、データ保護まで約束が及ぶと読ませる（4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 席 3 M7・議題 105・2026-12-09・本文 28）
+
+**形**: *"(Section 6, though Section 2.5(d) covenants not to assert some claims of privacy, publicity, or personality)"*（+5 前後）。
+
+**本文の推し**: 採る。逆側: 例の通知が長くなる。
