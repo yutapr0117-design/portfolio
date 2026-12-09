@@ -386,7 +386,7 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 別の権利や許諾・代理の権限を一切持たないとは決まらない。ACD が授与する範囲を支える権利・権限が
 実際にあるかを契約と事実で確認するのであり、「献呈は空」と一律に結論しない。"in the course of employment"
 かも事実の問いである。詳しくは
-[`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §2・§3・§5・§7。法律家の助言は得ていない。
+[`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §2・§5・§7 と [`ACD-1.0.jurisdictions-2.md`](ACD-1.0.jurisdictions-2.md) §3（2026-12-09 に移した）。法律家の助言は得ていない。
 
 **ただし 4 国の定めは、どれも雇用契約等による別段の定めを留保している。**日本の著作権法 15 条 2 項は「その作成の時における契約、勤務規則その他に別段の定めがない限り」とし、ドイツの UrhG 69b 条 1 項は「sofern nichts anderes vereinbart ist」（別段の合意が無い限り）とし、英国の CDPA 1988 s.11(2) は「subject to any agreement to the contrary」とし、米国の 17 U.S.C. §201(b) は「unless the parties have expressly agreed otherwise in a written instrument signed by them」とする。したがって雇用契約で別に定めれば、上の向きは変わる —— ただし動くものが国で違う。日本では著作者が（15 条 2 項）、ドイツでは財産的な権能の行使の権限が（69b 条 1 項 *"ausschließlich der Arbeitgeber zur Ausübung aller vermögensrechtlichen Befugnisse"* —— 著作者も著作権も社員に残る）、英国では最初の権利者が（s.11(2)・著作者は社員のまま）動き、米国の職務著作では雇用者が著作者とみなされる（*"is considered the author"*）ままで、合意で動くのは権利の所有（*"owns all of the rights comprised in the copyright"*）だけである。ACD では、適用した人が、権利を持つ（または持ちうる）限りで Dedicator になる（1.4 §1.4・寄与は §2.6）ので、結論の向きは同じ。（2026-11-29・portfolio-72 の照合で、動くものを国ごとに分け、§1.4 の言い換えを本文に合わせた。）日本 15 条・独 69b 条の逐語は `rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt`、米国 §201(b) は `rounds/2026-11-19-us-17-usc-101-wmfh-106-201-snapshot.txt`（cornell の頁からの逐語の片・2026-11-19 に portfolio-72 が取得）、英国 s.11(2) の語は、別の AI（Muse）が legislation.gov.uk の現行版で確かめたと書く —— rounds/ に写しは無く、我々は照合していない。
 
