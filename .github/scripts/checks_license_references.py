@@ -129,6 +129,15 @@ def _quote_key471l(quote):
     return _norm471l(quote.replace("**", ""))[:40].rstrip(".…")
 
 
+def _last_quote471l(line, link_start):
+    """link の直前の引用 (*"…"*)。直前の引用が 12 字未満なら None (照らさない)。
+
+    2026-12-09 (採掘): 初版は 12 字以上の引用だけを拾い、直前の短い引用 (against-2.md:135 の *"up front"*・8 字) を飛ばして、同じ行の
+    前の別の人の長い引用をその link の写しに当て、偽の warning を出した。短い引用は鍵が弱いので照らさないが、前の引用へも戻らない。"""
+    quotes = [q.group(1) for q in re.finditer(r'\*"([^"]+)"\*', line) if q.end() <= link_start]
+    return quotes[-1] if quotes and len(quotes[-1]) >= 12 else None
+
+
 def _quote_key_regressions471l():
     """強調つきの引用が正しい行で一致し、別の行では一致しないことの正負対照。"""
     cases = [("The OSI **does not currently have a process for de-listing** licenses",
@@ -138,8 +147,16 @@ def _quote_key_regressions471l():
              ("The OSI **does not currently have a process for de-listing** licenses",
               "form of encouragement of Michael Tiemann to promote the license", False),
              ("plain quote without emphasis here", "a plain quote without emphasis here", True)]
-    return [f"引用の鍵の対照 {i}" for i, (quote, span, want) in enumerate(cases, 1)
-            if (_quote_key471l(quote) in _norm471l(span.replace("\n", " "))) != want]
+    out = [f"引用の鍵の対照 {i}" for i, (quote, span, want) in enumerate(cases, 1)
+           if (_quote_key471l(quote) in _norm471l(span.replace("\n", " "))) != want]
+    # 直前の引用が短いなら前の長い引用へ戻らない (2026-12-09・against-2.md:135 の形)
+    line = ('A: *"This AI-written correspondence was not reviewed"* ([x](a.txt#L26-L28)); B wants it *"up front"* '
+            '([y](b.txt#L28-L28)).')
+    if _last_quote471l(line, line.index("([y]")) is not None:
+        out.append("直前の短い引用を飛ばして前の長い引用を当てた")
+    if _last_quote471l(line, line.index("([x]")) != "This AI-written correspondence was not reviewed":
+        out.append("直前の長い引用を拾わない")
+    return out
 
 
 def _duplicate_heads471j(text):
@@ -605,11 +622,11 @@ def run(ctx):
                     if _span471l is None:
                         _bad471l.append(f"{_where471l}: 行の範囲が無い ({'file が無い' if _L471l is None else f'{_count471l} 行'})")
                         continue
-                    _q471l = [q for q in re.finditer(r'\*"([^"]{12,})"\*', _ln471l) if q.end() <= _m471l.start()]
+                    _q471l = _last_quote471l(_ln471l, _m471l.start())
                     if _q471l and _m471l.group(1).endswith(".txt"):
                         _pairs471l += 1
-                        if _quote_key471l(_q471l[-1].group(1)) not in _norm471l(" ".join(_span471l)):
-                            _bad471l.append(f"{_where471l}: 直前の引用の頭「{_q471l[-1].group(1)[:30]}…」がその行 (±1) に無い")
+                        if _quote_key471l(_q471l) not in _norm471l(" ".join(_span471l)):
+                            _bad471l.append(f"{_where471l}: 直前の引用の頭「{_q471l[:30]}…」がその行 (±1) に無い")
         check(
             not _bad471l,
             f"Check 471l: 行への link {_links471l} 本の範囲が対象に在り、直前の引用との組 {_pairs471l} 本で引用がその行に在る",
