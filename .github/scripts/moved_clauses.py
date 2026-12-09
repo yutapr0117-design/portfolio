@@ -592,7 +592,7 @@ def command_selftest() -> tuple[int, list[str]]:
             scripts, lic = root / ".github/scripts", root / "LICENSES"
             scripts.mkdir(parents=True)
             lic.mkdir()
-            for name in ("moved_clauses.py", "_lib_gate_pin.py"):
+            for name in ("moved_clauses.py", "_lib_gate_pin.py", "_lib_draft_counts.py", "_lib_errata_closure.py", "_lib_clause_map.py"):
                 shutil.copy2(repo / ".github/scripts" / name, scripts / name)
             # No real draft, reading, pin or result is copied into this repository.
             prefix = "Synthetic CLI fixture\n" + "-" * 80 + "\n1. TERMS\n"

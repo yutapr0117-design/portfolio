@@ -33,6 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _lib_dossier import submission_target_version  # noqa: E402
 import _lib_gate_pin as gate_pin  # noqa: E402
+from _lib_draft_counts import merge_from_lists  # noqa: E402
 from _lib_gate_pin import PIN, RESULT, _block, _sha, gate_file, pin_problems  # noqa: E402
 from moved_clauses import RULE, ROOT, working_draft  # noqa: E402
 
@@ -405,7 +406,9 @@ def main(argv: list[str]) -> int:
         return 1
     changes = ROOT / "LICENSES" / f"CHANGES-ACD-{v}.txt"
     files = {"candidate.txt": below_rule(d.read_text(encoding="utf-8")),
-             "listed-changes.txt": changes.read_text(encoding="utf-8")}
+             # 案内の行が名指す冊 (議題 93 の FROM-<直前の確定版>) を元の位置へ戻した文を渡す (2026-12-09・機械層): 生の file を渡すと、
+             #   読み手は「変更は別の冊に在る」の 1 行だけを受け取り、分けた冊の項を読まない。印 (_lib_gate_pin.current) も同じ文で数える
+             "listed-changes.txt": merge_from_lists(changes)}
     pin = ctx["pin"]
     # 印と同じ計算 (_lib_gate_pin._sha = 空白を畳んだ sha256) で照らす。初版は一覧を生の sha で計算して、正しい一覧を「印と違う」と止めた
     got_body, got_changes = _sha(files["candidate.txt"]), _sha(files["listed-changes.txt"])
