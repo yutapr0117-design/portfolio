@@ -1,0 +1,49 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, fetched from the main branch (whose head at the time of the fetch was
+        cc4fe1ac462bd3ad3c81a07234baf7d9541ee871, 2026-11-25T23:43:02Z).
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: 2026-12-06 by bc76ee, with `gh api` (raw content): all 56 files between 09:57:34 and 09:58:01 UTC (from main);
+        the same bytes as rounds/2026-12-06-approved-licences-burden-made-available-registration-spdx-snapshot.txt.
+        Counted on 2026-12-09 by the script below, which ran before 05:19:44 UTC (date -u).
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with the files' line
+        numbers. The counts were made by a script over the same bytes (whitespace collapsed, case ignored), not by a
+        model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. Agenda 105 of the 1.6 draft adopted T293(b): where the Dedicator assigned or entrusted rights to a
+collective management organisation before the dedication, the Dedicator will identify, in a form that accompanies
+the Work, the material and the rights so assigned or entrusted. The decision recorded that this promise had no
+precedent. The question was whether any of the same 56 approved texts requires a party to disclose, with the
+distribution, a third party's right that is needed to exercise the licence.
+
+----- begin verbatim: MPL-1.1, lines 63-64 (Section 3.4(a), Third Party Claims) -----
+          (a) Third Party Claims
+          If Contributor has knowledge that a license under a third party's intellectual property rights is required to exercise the rights granted by such Contributor under Sections 2.1 or 2.2, Contributor must include a text file with the Source Code distribution titled "LEGAL" which describes the claim and the party making the claim in sufficient detail that a recipient will know whom to contact. If Contributor obtains such knowledge after the Modification is made available as described in Section 3.2, Contributor shall promptly modify the LEGAL file in all copies Contributor makes available thereafter and shall take other steps (such as notifying appropriate mailing lists or newsgroups) reasonably calculated to inform those who received the Covered Code that new knowledge has been obtained.
+----- end verbatim -----
+
+----- begin verbatim: SPL-1.0, line 75 (Section 3.4(a), Third Party Claims) -----
+          (a) Third Party Claims. If Contributor has knowledge that a license under a third party's intellectual property rights is required to exercise the rights granted by such Contributor under Sections 2.1 or 2.2, Contributor must include a text file with the Source Code distribution titled "../LEGAL'' which describes the claim and the party making the claim in sufficient detail that a recipient will know whom to contact. If Contributor obtains such knowledge after the Modification is made available as described in Section 3.2, Contributor shall promptly modify the LEGAL file in all copies Contributor makes available thereafter and shall take other steps (such as notifying appropriate mailing lists or newsgroups) reasonably calculated to inform those who received the Covered Code that new knowledge has been obtained.
+----- end verbatim -----
+
+----- begin verbatim: RPL-1.5, lines 93-95 (Section 6.3(a), Third Party Claims) -----
+     6.3 Intellectual Property Matters.
+
+          a. Third Party Claims. If You have knowledge that a license to a third party's intellectual property right is required to exercise the rights granted by this License, You must include a human-readable file with Your distribution that describes the claim and the party making the claim in sufficient detail that a recipient will know whom to contact.
+----- end verbatim -----
+
+----- counts (script; approved texts only; only licences with a 1 are listed, the other 53 have 0 in every column;
+      K = "describes the claim and the party making the claim"; W = "whom to contact"; U = "obtains such knowledge after",
+      the duty to update the file on later knowledge) -----
+licence                  K   W   U
+MPL-1.1                  1   1   1
+RPL-1.5                  1   1   0
+SPL-1.0                  1   1   1
+TOTAL (of 56)            3   3   2
+----- end counts -----
+
+WHAT THE COUNTS SHOW AND DO NOT SHOW. Three approved texts require a party who knows that a third party's right is
+needed to exercise the licence to put, with the distribution, a file that describes the claim and the party making it
+in enough detail that a recipient will know whom to contact; MPL-1.1 and SPL-1.0 add a duty to update the file on
+later knowledge. A right entrusted to a collective management organisation is such a third-party right. The duty in
+these texts is triggered by knowledge and binds a contributor or licensee as a condition; T293(b) is a covenant of
+the Dedicator and is not tied to knowledge. MPL-2.0 does not keep this clause; this file does not record why. The 56
+texts are not every OSI-approved licence.
