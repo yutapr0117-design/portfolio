@@ -142,4 +142,8 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.5(a)（T293） | 別の読み: 放棄が団体を通した徴収まで及び、末文（団体に反して動かない）と張る | 一意 | 根拠: *"any right to collect royalties directly from You"* —— 直接の徴収だけ。献呈の後の新しい頼みは柱書の *"not to authorise or assist"* が閉じる。委ねた素材と権利を示す約束は、知っていれば示す義務の型が承認済み 3 本（MPL-1.1・SPL-1.0 の 3.4(a)・RPL-1.5 —— 寄与者の義務）に在り、許諾する側の約束としては 0（新しさの不利・採掘の照合 PR 8323）
 - §5.4(a)（T296） | 別の読み: 2 つ目の *other than* がプライバシーの肢か商標の肢か | 一意 | 根拠: *"indication of origin (other than a right of privacy, publicity, or personality), other than a claim that rests only on"* —— プライバシーの肢を括弧で名詞句の直後に置いた
 - §1.11（T298） | 別の読み: 寄与の契約を求める場が「他の条件に置く」になり寄与が生じない | 一意 | 根拠: *"a term that Section 5.4(d) describes does not by itself do so"*
-
+- §2.3（T294） | 別の読み: 文書が教える方法を新しく書いた実装は「派生」でなく、特許の許諾の外 | 試作 T294 | 根拠: *"anything derived from it"* に定義を置かない（議題 105・政策・台帳 LH-95 は残る）—— 2.3(a) の因果で届く読みと、*practise … the Work* の外と論じる読みが割れる
+- §4.1（T295） | 別の読み: *or as Section 8 states* の参照の先が定まらない | 一意 | 根拠: *"or as Section 8 states"* —— 8 の責任の制限を 4.1 の禁じる制限と読ませない（議題 90 の T226・逐条 4.1 の行・議題 105 で変えない）
+- §7.2(b)（T297） | 別の読み: 献呈の前の譲受人も縛る | 一意 | 根拠: *"is, after this Dedication is applied, transferred"*
+- §5.4(a)（T299） | 別の読み: fork の「X の library で作った」に、X の商標の請求が約束の外で立つ | 一意 | 根拠: *"or on nominative reference that Section 6.2 describes"*
+- §10.1（T300） | 別の読み: 例の通知が、データ保護まで 2.5(d) の約束が及ぶと読ませる | 一意 | 根拠: *"Section 2.5(d) covenants not to assert some claims of privacy, publicity, or personality"*
