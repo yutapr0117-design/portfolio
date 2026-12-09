@@ -15,12 +15,17 @@ from _lib_clause_map import read_clause_map
 RULE = "-" * 80
 
 
-FROM_MARKER = re.compile(r"(?m)^  \(The changes from ACD-(\d+\.\d+) are in LICENSES/(CHANGES-ACD-\d+\.\d+-FROM-\d+\.\d+\.txt)\.\)$")
+# 案内の行の 2 つの形 (どちらも冊の中身を元の位置へ戻す):
+#   議題 93: 「  (The changes from ACD-<x> are in LICENSES/CHANGES-ACD-<v>-FROM-<x>.txt.)」—— 冊の「  Changes in this draft」の行から下
+#   議題 107 (2026-12-09): 「  (Items <x>-1 to <x>-<n> are in LICENSES/CHANGES-ACD-<v>-ITEMS-<x>.txt.)」—— 冊の最初の「   <x>-1. 」の行から下
+#     (1.4 → 1.5 の差の述べ直しの項 <x>-N を byte のまま移す。FROM- にしないのは、道具が FROM-<x> を「x を基準にした差の冊」と読むから)
+FROM_MARKER = re.compile(r"(?m)^  \((?:The changes from ACD-(?P<base>\d+\.\d+)|Items (?P<items>\d+\.\d+)-1 to (?P=items)-\d+) are in "
+                         r"LICENSES/(?P<name>CHANGES-ACD-\d+\.\d+-(?:FROM-(?P=base)|ITEMS-(?P=items))\.txt)\.\)$")
 
 
 def merged_from_names(changes_text: str) -> list[str]:
     """CHANGES-ACD-<版>.txt の案内の行が名指す、元の位置へ戻す一覧の冊 (議題 93: 第 1 部 = 直前の確定版からの変更の冊)。"""
-    return [m.group(2) for m in FROM_MARKER.finditer(changes_text)]
+    return [m.group("name") for m in FROM_MARKER.finditer(changes_text)]
 
 
 def merge_from_lists(ch: Path) -> str:
@@ -29,11 +34,12 @@ def merge_from_lists(ch: Path) -> str:
     はいままでと同じ文を読む。案内の行の無い冊 (FROM-1.0 ほか) は戻さない。冊が無ければ案内の行をそのまま残す (Check が名指す)。"""
     text = ch.read_text(encoding="utf-8")
     def body(m):
-        f = ch.with_name(m.group(2))
+        f = ch.with_name(m.group("name"))
         if not f.exists():
             return m.group(0)
         text_f = f.read_text(encoding="utf-8").rstrip("\n")
-        at = text_f.find("\n  Changes in this draft")  # 題名の行と冊の説明の段落は差し戻さない
+        # 題名の行と冊の説明の段落は差し戻さない。ITEMS-<x> は最初の項 (「   <x>-1. 」) の行から下
+        at = text_f.find(f"\n   {m.group('items')}-1. ") if m.group("items") else text_f.find("\n  Changes in this draft")
         return text_f[at + 1:] if at >= 0 else m.group(0)
     return FROM_MARKER.sub(body, text)
 
