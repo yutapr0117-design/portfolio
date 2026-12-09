@@ -418,7 +418,8 @@ _ADOPTED470B = re.compile(r"\b1\.\d draft as adopted on \d{4}-\d{2}-\d{2}|\bas a
                           r"|ACD-1\.\d-DRAFT\.txt@[0-9a-f]{7,40}")
 # 470b の対象: 審査者・法律家に出す、本文を「いまの文」として引く文書 (errata・against・試作の冊は途中の草案を歴史として引くので外す)
 _OUTWARD470B = ("ACD-1.0.submission*.md", "REVIEWERS*.md", "ACD-1.*-CLAUSE-REFERENCE-DRAFT.md", "ACD-1.*.clause-reference*.md", "FAQ*.md",
-                "ACD-1.0.review-responses*.md", "ACD-1.0.objection-map.md", "SUBMISSION-MATERIALS*.md", "READY-TO-SUBMIT.md", "QUESTION-INDEX.md",
+                "ACD-1.0.review-responses*.md", "ACD-1.0.objection-map*.md",  # *: 議題 106 で理由の列を移した -reasoning も面に (2026-12-09)
+                "SUBMISSION-MATERIALS*.md", "READY-TO-SUBMIT.md", "QUESTION-INDEX.md",
                 "QUESTIONS-FOR-PRACTITIONERS.md", "ADOPTING.md",  # 議題 42 の 72 の条件の数えで出た外向きの 2 冊 (2026-11-30)
                 # 議題 43 の最初の段 (5/0/0・2026-11-30): 面に入れても 470b・470c・506 が 0 件の 6 冊。against・errata の家族と jurisdictions は
                 #   470b の 9 件の直しと errata の 470c の例外の後に入れる (残りの段)
