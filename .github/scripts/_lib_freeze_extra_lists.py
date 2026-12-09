@@ -44,10 +44,15 @@ def merged_pointer_mirror(name: str, v: str, date: str) -> str:
 def merged_pointer_text(name: str, v: str, date: str) -> str:
     """差し戻す冊を確定の日に pointer にした本文 (その一覧は草案ヘッダの一部として付録の冊に在る)。"""
     import textwrap
-    base = re.fullmatch(r"CHANGES-ACD-\d+\.\d+-FROM-(\d+\.\d+)\.txt", name).group(1)
-    body = (f"ACD-{v} was frozen on {date}. This list of the changes from ACD-{base} is kept word for word, as part of the draft header, "
+    items = re.fullmatch(r"CHANGES-ACD-\d+\.\d+-ITEMS-(\d+\.\d+)\.txt", name)
+    if items:  # 議題 107: 項 <x>-N の冊
+        what, head = f"the items {items.group(1)}-N", f"ITEMS {items.group(1)}-N"
+    else:
+        base = re.fullmatch(r"CHANGES-ACD-\d+\.\d+-FROM-(\d+\.\d+)\.txt", name).group(1)
+        what, head = f"the changes from ACD-{base}", f"CHANGES FROM ACD-{base}"
+    body = (f"ACD-{v} was frozen on {date}. This list of {what} is kept word for word, as part of the draft header, "
             f"in the appendix of LICENSES/{appendix_volume_name(v)}.")
-    return (f"ACD-{v} -- CHANGES FROM ACD-{base}. THIS LIST HAS BEEN FROZEN WITH ACD-{v}.\n\n"
+    return (f"ACD-{v} -- {head}. THIS LIST HAS BEEN FROZEN WITH ACD-{v}.\n\n"
             + textwrap.fill(body, width=78, initial_indent="  ", subsequent_indent="  ", break_on_hyphens=False, break_long_words=False) + "\n")
 
 
@@ -202,6 +207,31 @@ def selftest_errors() -> list[str]:
         mir = pointer_mirror("CHANGES-ACD-9.6-FROM-9.0.txt", "9.6", "2026-12-31")
         if "canonical-ref: LICENSES/ACD-9.6-CHANGELIST-FROM-9.0.md" not in mir or "## Audience-specific notes" not in mir:
             errors.append("mirror の形")
+        # 議題 107 (2026-12-09): 案内の行の 2 つの形 (ITEMS-<x> と FROM-<x>) が両方とも元の位置へ戻り、移す前の一覧と byte で同じになる
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from _lib_draft_counts import merge_from_lists, merged_from_names
+        items = "   9.5-1. First restated item,\n       wrapped.\n\n   9.5-2. Second restated item.\n"
+        part1 = "   Changes in this draft, relative to ACD-9.5:\n\n    * Section 1.1: a change.\n"
+        whole = "ACD-9.6 -- CHANGES.\n\n  Intro.\n\n" + part1 + "\n  What differs from ACD-9.4:\n\n" + items + "\n   9.6-1. New item.\n"
+        split = whole.replace(part1, "  (The changes from ACD-9.5 are in LICENSES/CHANGES-ACD-9.6-FROM-9.5.txt.)\n").replace(
+            items, "  (Items 9.5-1 to 9.5-2 are in LICENSES/CHANGES-ACD-9.6-ITEMS-9.5.txt.)\n")
+        (lic / "CHANGES-ACD-9.6.txt").write_text(split, encoding="utf-8")
+        (lic / "CHANGES-ACD-9.6-FROM-9.5.txt").write_text("ACD-9.6 -- CHANGES FROM ACD-9.5.\n\n  About this list.\n\n" + part1.replace("   Changes", "  Changes"), encoding="utf-8")
+        (lic / "CHANGES-ACD-9.6-ITEMS-9.5.txt").write_text("ACD-9.6 -- ITEMS 9.5-N.\n\n  About these items.\n\n" + items, encoding="utf-8")
+        merged = merge_from_lists(lic / "CHANGES-ACD-9.6.txt")
+        if merged != whole.replace("   Changes in this draft", "  Changes in this draft"):
+            errors.append("案内の行の 2 つの形を元の位置へ byte で戻さない")
+        if merged_from_names(split) != ["CHANGES-ACD-9.6-FROM-9.5.txt", "CHANGES-ACD-9.6-ITEMS-9.5.txt"]:
+            errors.append(f"案内の行が名指す冊の順: {merged_from_names(split)}")
+        if merged_from_names("  (Items 9.5-1 to 9.5-2 are in LICENSES/CHANGES-ACD-9.6-ITEMS-9.4.txt.)\n"):
+            errors.append("項の版と冊の名の版が違う案内の行を拾う")
+        if [q.name for q in merged_lists(lic, "9.6")] != ["CHANGES-ACD-9.6-FROM-9.5.txt", "CHANGES-ACD-9.6-ITEMS-9.5.txt"] \
+                or [q.name for q in extra_lists(lic, "9.6")] != ["CHANGES-ACD-9.6-FROM-9.0.txt"]:
+            errors.append("ITEMS の冊を差し戻す冊に数えない (または 2 つ目の一覧の付録に数える)")
+        if not merged_pointer_text("CHANGES-ACD-9.6-ITEMS-9.5.txt", "9.6", "2026-12-31").startswith(
+                "ACD-9.6 -- ITEMS 9.5-N. THIS LIST HAS BEEN FROZEN WITH ACD-9.6."):
+            errors.append("ITEMS の冊の pointer の形")
     return errors
 
 
@@ -210,5 +240,5 @@ def run_selftest() -> int:
     errs = selftest_errors()
     for e in errs:
         print(e, file=sys.stderr)
-    print(f"extra-lists self-test: {4 - len(errs)} passed / 4")
+    print(f"extra-lists self-test: {9 - len(errs)} passed / 9")
     return 1 if errs else 0
