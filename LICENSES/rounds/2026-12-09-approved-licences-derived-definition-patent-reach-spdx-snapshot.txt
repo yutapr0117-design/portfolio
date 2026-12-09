@@ -1,0 +1,105 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, fetched from the main branch (whose head at the time of the fetch was
+        cc4fe1ac462bd3ad3c81a07234baf7d9541ee871, 2026-11-25T23:43:02Z).
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: 2026-12-06 by bc76ee, with `gh api` (raw content): all 56 files between 09:57:34 and 09:58:01 UTC (from main);
+        the same bytes as rounds/2026-12-06-approved-licences-burden-made-available-registration-spdx-snapshot.txt.
+        Counted on 2026-12-09 by the script below, which ran before 03:19:33 UTC (date -u).
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with the files' line
+        numbers. The counts were made by a script over the same bytes (whitespace collapsed, case ignored), not by a
+        model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. Agenda 105 of the 1.6 draft weighs LH-95: Section 2.3 grants a patent licence for "the Work,
+anything derived from it, and any Result", and "derived" has no definition, so a new implementation of a method
+the Work teaches can be argued not to be derived. The question was what the same 56 approved texts say: whether
+they use "derived from", whether they define derivation, and whether a patent licence reaches derived things.
+
+----- begin verbatim: OSL-3.0, line 11 (Section 1(b), the definition of "Derivative Works") -----
+     b) to translate, adapt, alter, transform, modify, or arrange the Original Work, thereby creating derivative works ("Derivative Works") based upon the Original Work;
+----- end verbatim -----
+
+----- begin verbatim: OSL-3.0, line 19 (Section 2, the patent licence) -----
+2) Grant of Patent License. Licensor grants You a worldwide, royalty-free, non-exclusive, sublicensable license, under patent claims owned or controlled by the Licensor that are embodied in the Original Work as furnished by the Licensor, for the duration of the patents, to make, use, sell, offer for sale, have made, and import the Original Work and Derivative Works.
+----- end verbatim -----
+
+----- begin verbatim: Apache-2.0, line 23 (Section 1, the definition of "Derivative Works") -----
+"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+----- end verbatim -----
+
+----- begin verbatim: UPL-1.0, line 5 (the grant, patent rights and Larger Works) -----
+Subject to the condition set forth below, permission is hereby granted to any person obtaining a copy of this software, associated documentation and/or data (collectively the "Software"), free of charge and under any and all copyright rights in the Software, and any and all patent rights owned or freely licensable by each licensor hereunder covering either (i) the unmodified Software as contributed to or provided by such licensor, or (ii) the Larger Works (as defined below), to deal in both
+----- end verbatim -----
+
+----- counts (script; approved texts only; 1 = present; D = "derived from" + it/the/such/this/that/any; F = a sentence
+      that defines derivative works / modified version / modifications ("… means", or OSL/AFL's "creating derivative works
+      ("Derivative Works")"); C = derivation tied to copyright law; I = "independently developed / implemented / created /
+      written") -----
+licence                  D   F   C   I
+0BSD                     0   0   0   0
+AFL-3.0                  1   1   0   0
+AGPL-3.0-only            0   0   1   0
+APSL-2.0                 1   1   0   0
+Apache-1.1               1   0   0   0
+Apache-2.0               0   1   0   0
+Artistic-2.0             1   1   0   0
+BSD-2-Clause-Patent      0   0   0   0
+BSD-2-Clause             0   0   0   0
+BSD-3-Clause             1   0   0   0
+BSL-1.0                  0   0   0   0
+BlueOak-1.0.0            0   0   0   0
+CAL-1.0                  0   0   0   0
+CDDL-1.0                 0   0   0   0
+CECILL-2.1               1   0   0   0
+CPL-1.0                  0   0   0   0
+ECL-2.0                  0   1   0   0
+EFL-2.0                  0   0   0   0
+EPL-1.0                  0   0   0   0
+EPL-2.0                  0   0   0   0
+EUPL-1.2                 0   0   0   0
+GPL-2.0-only             1   0   1   0
+GPL-3.0-only             0   0   1   0
+ISC                      0   0   0   0
+LGPL-2.1-only            1   0   1   0
+LGPL-3.0-only            0   0   1   0
+LPPL-1.3c                1   0   0   0
+LiLiQ-P-1.1              0   0   0   0
+MIT-0                    0   0   0   0
+MIT                      0   0   0   0
+MPL-1.1                  0   1   0   0
+MPL-2.0                  0   1   0   0
+MS-PL                    0   0   0   0
+MS-RL                    0   0   0   0
+MulanPSL-2.0             0   0   0   0
+NCSA                     1   0   0   0
+NPOSL-3.0                1   1   0   0
+OFL-1.1                  0   0   0   0
+OLDAP-2.8                0   0   0   0
+OSET-PL-2.1              0   0   0   0
+OSL-3.0                  1   1   0   0
+PHP-3.01                 1   0   0   0
+PostgreSQL               0   0   0   0
+Python-2.0               0   0   0   0
+QPL-1.0                  0   0   0   0
+RPL-1.5                  1   1   0   0
+SPL-1.0                  0   1   0   0
+Sleepycat                1   0   0   0
+UPL-1.0                  0   0   0   0
+Unicode-3.0              0   0   0   0
+Unlicense                0   0   1   0
+W3C-20150513             0   0   0   0
+Watcom-1.0               1   1   0   0
+Xnet                     0   0   0   0
+ZPL-2.0                  1   0   0   0
+Zlib                     0   0   0   0
+TOTAL (of 56)            17  12  6   0
+----- end counts -----
+
+WHAT THE COUNTS SHOW AND DO NOT SHOW. Most texts that say "derived from" do not define it (BSD-3-Clause's "products
+derived from this software"). The texts that define derivation measure it by acts on the work or by authorship
+(OSL/AFL 1(b): translate, adapt, alter, transform, modify, or arrange the Original Work; Apache-2.0: an original work of
+authorship based on or derived from the Work), or tie it to copyright law. Among the patent licences, only OSL-3.0,
+AFL-3.0 and NPOSL-3.0 reach "Derivative Works", and they limit the claims to those "embodied in the Original Work as
+furnished by the Licensor". No approved text says that a new implementation of a method the work teaches is derived,
+and none names independent implementation. The 56 texts are not every OSI-approved licence. A licence that defines
+derivation by acts on the work would, if copied, close LH-95 in the direction that a newly written implementation is
+not derived; that choice is policy and is not decided by these counts.
