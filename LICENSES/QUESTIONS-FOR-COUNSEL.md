@@ -167,7 +167,7 @@ werden braucht"*), and a person who does not know of an offer cannot accept it; 
 article 527 raises the same question. Does such a recipient hold the §4 permission? If not, does the
 public dedication still work as a unilateral consent of the kind the German Federal Court of Justice
 recognised in 2010 (I ZR 69/08, *Vorschaubilder I*; read on 2026-11-30 from a publisher's PDF of the full judgment, passages in `rounds/2026-11-30-de-bgh-i-zr-69-08-vorschaubilder-einwilligung-snapshot.txt`: the consent gives the person consented to no right of any kind, needs no declaration of intent aimed at that effect, and in that case was read as addressed to an indefinite circle of persons), and if so, can the Dedicator revoke that consent
-despite §2.2, given that the court says such a consent can be revoked for the future (*"Eine Einwilligung kann zwar mit Wirkung für die Zukunft widerrufen werden (vgl. § 183 Satz 1 BGB)."*)? (`jurisdictions.md` §2 and §3; `against-2.md` #321.)
+despite §2.2, given that the court says such a consent can be revoked for the future (*"Eine Einwilligung kann zwar mit Wirkung für die Zukunft widerrufen werden (vgl. § 183 Satz 1 BGB)."*)? (`jurisdictions.md` §2 and `jurisdictions-2.md` §3; `against-2.md` #321.)
 
 (k) A licence of no fixed duration (added 2026-11-23). §4.1 and §8.1 grant an *"irrevocable, perpetual"* licence.
 A list participant who is a lawyer wrote on `license-review` (2025-02-24, on another submission) that in some
@@ -784,7 +784,7 @@ alone is therefore insufficient; this return rule does not itself decide whether
 Is applying ACD a gratuitous performance that an
 administrator can avoid if the Dedicator becomes insolvent within four years? If so, does avoidance reach the
 permissions of recipients who already hold copies, or only future use? §2.9 cannot prevent this, because the
-statute gives the administrator the power (`jurisdictions.md` §3; the statutory text is in
+statute gives the administrator the power (`jurisdictions-2.md` §3; the statutory text is in
 `rounds/2026-11-16-inso-103-129-134-143-gesetze-im-internet-snapshot.txt`).
 
 ## 9. Does the limitation of liability reach a breach of the Dedicator's own covenants? (§14.1, §5, §8.6, §12.2)
@@ -835,7 +835,7 @@ are different standards of liability for gifts versus an exchange"*; German civi
 donor's statutory liability to intent and gross negligence. The gift classification and standard-terms
 controls can overlap: section 521 does not establish that a disclaimer escapes sections 305 to 310.
 Could ACD be a gift governed by section 521 and also contain standard terms whose attempted exclusion
-of that liability fails? Which classifications and controls apply remains open (`jurisdictions.md` §3;
+of that liability fails? Which classifications and controls apply remains open (`jurisdictions-2.md` §3;
 corrected 2026-11-30 by PR 5183, whose author is another AI).
 
 If ACD is a gift, can a donor's statutory revocation (for gross ingratitude in Germany and France, or for a gift not made in writing in Japan) reach the licences, including the patent licence of §8, and does an un-notarised dedication fall within France's notarial form, an indirect gift, or neither? ACD-1.4 (T85) says the licences are not terminable *"under this Dedication"* on any ground, so the text no longer speaks for what the law may allow. *The statutory paragraphs (German civil code sections 530 and 533; Code civil articles 931, 953, 955 and 960; Japan's civil code articles 549 and 550), moved unchanged on 2026-12-02, are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 9: the law side".*

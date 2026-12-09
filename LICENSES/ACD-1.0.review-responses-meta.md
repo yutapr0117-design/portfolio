@@ -273,11 +273,11 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > These are separate textual responses to the objection, not a conclusion that the
 > user's position is necessarily the same as under an effective permissive licence.
 > Section 4 must be read on its own terms, and its formation and effect assessed
-> alongside the unresolved questions in `ACD-1.0.jurisdictions.md` §3. This is also
+> alongside the unresolved questions in `ACD-1.0.jurisdictions-2.md` §3. This is also
 > the answer to the question of what a court should do with the whole instrument if
 > it dislikes dedications: read Section 4.
 
-**なぜこう答えるか**: 具体的な法域で条文を辿り、**本文が何を与えると述べ、どの効力の確認が残るか**を分けて示す。独立した層を置いたという設計だけから、ドイツで実際に機能するという結論は出せない。残る問いは `ACD-1.0.jurisdictions.md` §3 と揃える。
+**なぜこう答えるか**: 具体的な法域で条文を辿り、**本文が何を与えると述べ、どの効力の確認が残るか**を分けて示す。独立した層を置いたという設計だけから、ドイツで実際に機能するという結論は出せない。残る問いは `ACD-1.0.jurisdictions-2.md` §3 と揃える。
 
 **2026-11-28 追記（ドイツの答えの裏づけを深める）**: 上の答えで述べた UrhG 42 条 の撤回について、2026-11-28 の調査で次の 2 点が分かった。（42 条の写し: `rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt` —— 1 項と 2 項の逐語。下で引く 3 項（補償と担保）の文は別の写し `rounds/2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt` で逐語に照合した。2026-11-29 に portfolio-7f が足し、同日 cb が 3 項の写しを足した。）
 

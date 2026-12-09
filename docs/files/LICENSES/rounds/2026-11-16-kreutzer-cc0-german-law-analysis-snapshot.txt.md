@@ -25,7 +25,7 @@ WebFetch が PDF を読めず保存したので、Python の標準ライブラ�
 
 ## Change impact
 
-この写しを引く問い 1・5、`jurisdictions.md` のドイツの節、THIRD §18.1 の §3・§4 と §18.2 の §5 の行を直すときは、元の PDF で確かめる。
+この写しを引く問い 1・5、`jurisdictions-2.md` のドイツの節（§3・2026-12-09 に移した）、THIRD §18.1 の §3・§4 と §18.2 の §5 の行を直すときは、元の PDF で確かめる。
 
 ## Audience-specific notes
 

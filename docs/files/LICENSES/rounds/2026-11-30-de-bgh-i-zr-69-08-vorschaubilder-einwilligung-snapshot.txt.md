@@ -13,7 +13,7 @@ BGH, Urteil vom 29.04.2010 – I ZR 69/08 (Vorschaubilder I; BGHZ 185, 291) の 
 
 ## Why
 
-§2.3（知らない受け手）を §4 の契約でなく権利者の一方的な同意（schlichte Einwilligung）として読む道と、その同意が将来に向かって撤回できるという §2.2 との食い違いの一次資料。jurisdictions.md §3 と QUESTIONS-FOR-COUNSEL の (j) が 2026-11-16 から「未読」で引いていた。（当てる 1.5 草案の条: §2.2, §2.3, §4.1）
+§2.3（知らない受け手）を §4 の契約でなく権利者の一方的な同意（schlichte Einwilligung）として読む道と、その同意が将来に向かって撤回できるという §2.2 との食い違いの一次資料。jurisdictions-2.md §3 と QUESTIONS-FOR-COUNSEL の (j) が 2026-11-16 から「未読」で引いていた。（当てる 1.5 草案の条: §2.2, §2.3, §4.1）
 
 ## How
 
