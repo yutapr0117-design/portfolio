@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-06
+last-updated: 2026-12-09
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の論点)
 ---
 
@@ -377,6 +377,8 @@ L121-4 の *cessionnaire* に当たるか。L121-4 の本文は、取得の道�
 **§5 の生存も同様に未確定**で、*"agreement to the contrary"* と読まれれば、終了を妨げる根拠にはできない。**射程の境界（2026-11-30 訂正）**: §203(b)(5) は、この終了が影響する権利を合衆国法典第17編から生じるものに限り、他の連邦法・州法・外国法の権利には影響しないと定める。§8.1 の特許許諾まで §203 が終了させるとは読めない（(a)(5)・(b)(5) は別の AI（legal-review・PR 5352 の作者）が OLRC の公式の頁を読んで `rounds/2026-11-30-us-section203-boundaries-snapshot.txt` に置いたもので、バイト単位の写しではない。我々の写しが持つのは (a)(5) と (b) の頭だけで、(b)(5) は読んでいない）。
 
 **終了の効果にも法定の限りがある（PR 5135）。** [§203(b)(1), (b)(5)](https://www.copyright.gov/title17/92chap2.html) は、終了前に grant の権限で準備された二次的著作物の利用を元の条件で続けられる場合を残す一方、終了後に新しい二次的著作物を作る権限までは与えない。また終了は Title 17 に由来する権利に及び、外国法上の権利をそれだけで終了させない。モデルや出力がこの二次的著作物に該当するかは別の未検証の問いで、本文の model / output の語（1.4 に Result という定義語は無い）では決まらない。(b)(1) は我々の写し `rounds/2026-11-19-us-17-usc-203-1201-snapshot.txt` に無く（在るのは (b) の頭の片だけ）、PR 5135 の作者である別の AI が上の URL で読んだと書くもので、我々は未照合。(b)(5) の片は別の AI の写し `rounds/2026-11-30-us-section203-boundaries-snapshot.txt` に在る。
+
+**追加の照合（2026-12-09・Muse）**: 我々自身が米国著作権局の公式頁（Circular 92 の Title 17 本文・https://www.copyright.gov/title17/92chap2.html ）で §203(b)(1) と (b)(5) を直接読んだ。(b)(1) は *"A derivative work prepared under authority of the grant before its termination may continue to be utilized under the terms of the grant after its termination, but this privilege does not extend to the preparation after the termination of other derivative works based upon the copyrighted work covered by the terminated grant."* とし、上の段の読み（終了前に grant の権限で準備された二次的著作物の利用は元の条件で続けられるが、終了後に新しい二次的著作物を作る権限までは与えない）と一致する。(b)(5) は *"Termination of a grant under this section affects only those rights covered by the grants that arise under this title, and in no way affects rights arising under any other Federal, State, or foreign laws."* とし、上の「射程の境界」の段の読み（終了は Title 17 に由来する権利に限る）と一致する。したがって (b)(1)・(b)(5) は「我々は未照合」から照合済みへ進める。**残る限界**: 本照合で読んだ範囲は §203 の (b)(1) と (b)(5) であり、(b)(2)〜(4)・(6) は読み直していない。取得頁で版の日付は確認していないため「現行」とは書かない。モデルや出力がこの二次的著作物に当たるかは従前どおり未検証のままである。
 
 **言えるのはここまで**: **§3 / §4 / §5 が並置されていることは、§203 に対しては
 「同じことを 3 回言っている」ではなく「効き方の違う 3 つを置いている」。** ただし（PR 5135）§3 / §4 / §5 は異なる形式の手当てだが、どれが法定終了後の利用を支えるかを名称だけでは確定できない。
