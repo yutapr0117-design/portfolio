@@ -1,0 +1,109 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, fetched from the main branch (whose head at the time of the fetch was
+        cc4fe1ac462bd3ad3c81a07234baf7d9541ee871, 2026-11-25T23:43:02Z).
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: 2026-12-06 by bc76ee, with `gh api` (raw content): all 56 files between 09:57:34 and 09:58:01 UTC (from main);
+        the same bytes as rounds/2026-12-06-approved-licences-burden-made-available-registration-spdx-snapshot.txt.
+        Counted on 2026-12-09 by the script below, which ran before 09:19:53 UTC (date -u).
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with the files' line
+        numbers. The counts were made by a script over the same bytes (whitespace collapsed, case ignored, and the
+        box characters "*" at the start or end of a line removed, which MPL-2.0 uses around its disclaimers), not by a
+        model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. Agenda 108 of the 1.6 draft is to weigh, among others, T193 and T170. T193: Section 2.3(b) is
+followed by "That the Work was processed, or was the starting point for what was made, does not by itself show that a
+feature was learned or extracted from it", a sentence that reads as a rule on how evidence is weighed; the proposal is
+to rewrite it as a rule on scope. T170: the draft limits several provisions by what the law permits, in several
+different phrasings; the proposal is to gather them in Section 2.7. The question was what the same 56 approved texts
+do in each case.
+
+----- begin verbatim: GPL-2.0-only, line 49 (Section 2, mere aggregation) -----
+In addition, mere aggregation of another work not based on the Program with the Program (or with a work based on the Program) on a volume of a storage or distribution medium does not bring the other work under the scope of this License.
+----- end verbatim -----
+
+----- begin verbatim: GPL-3.0-only, line 46 (Section 0, conveying) -----
+To “convey” a work means any kind of propagation that enables other parties to make or receive copies. Mere interaction with a user through a computer network, with no transfer of a copy, is not conveying.
+----- end verbatim -----
+
+----- begin verbatim: GPL-3.0-only, line 91 (Section 5, aggregate) -----
+A compilation of a covered work with other separate and independent works, which are not by their nature extensions of the covered work, and which are not combined with it such as to form a larger program, in or on a volume of a storage or distribution medium, is called an “aggregate” if the compilation and its resulting copyright are not used to limit the access or legal rights of the compilation's users beyond what the individual works permit. Inclusion of a covered work in an aggregate does not cause this License to apply to the other parts of the aggregate.
+----- end verbatim -----
+
+----- begin verbatim: LPPL-1.3c, line 120 (Current Maintainer) -----
+A change in the Current Maintainer does not, of itself, alter the fact that the Work is distributed under the LPPL license.
+----- end verbatim -----
+
+----- begin verbatim: CECILL-2.1, lines 371-374 (Article 8.1, the only "evidence") -----
+8.1 Subject to the provisions of Article 8.2, the Licensee shall be
+entitled to claim compensation for any direct loss it may have suffered
+from the Software as a result of a fault on the part of the relevant
+Licensor, subject to providing evidence thereof.
+----- end verbatim -----
+
+----- begin verbatim: GPL-3.0-only, line 195 (Section 15, disclaimer) -----
+THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM “AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+----- end verbatim -----
+
+----- begin verbatim: GPL-3.0-only, line 198 (Section 16, limitation) -----
+IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+----- end verbatim -----
+
+----- counts A (T193; script; approved texts only; only licences with a 1 are listed, the others have 0 in every
+      column; SHOW = "does / shall / will not (by itself) show / establish / prove / demonstrate / constitute evidence";
+      EVID = the word "evidence"; SCOPE = a sentence saying that a fact alone does not bring something within the
+      licence: GPL/LGPL "mere aggregation … does not bring", GPL/LGPL/AGPL-3.0 "mere interaction … is not conveying" or
+      "does not cause this License to apply", Apache/ECL "shall not include works that remain separable … merely link",
+      LPPL "does not, of itself, alter") -----
+licence                  S   E   C   (S = SHOW, E = EVID, C = SCOPE)
+AGPL-3.0-only            0   0   1
+Apache-2.0               0   0   1
+CECILL-2.1               0   1   0
+ECL-2.0                  0   0   1
+GPL-2.0-only             0   0   1
+GPL-3.0-only             0   0   1
+LGPL-2.1-only            0   0   1
+LGPL-3.0-only            0   0   1
+LPPL-1.3c                0   0   1
+TOTAL (of 56)            0   1   8
+----- end counts A -----
+
+----- counts B (T170; script; approved texts only; a phrase that limits a provision by what the law permits, allows,
+      requires or prohibits: "to the (fullest / maximum) extent permitted / allowed by (applicable) law", "to the extent
+      (applicable) law permits / allows / prohibits", "unless / except as required by (applicable) law", "as / so far as
+      the (applicable) law permits / allows", "where the law permits", "as permitted by law"; for each licence the
+      number of occurrences, the number of distinct forms, and the forms) -----
+licences: 22 occurrences: 33
+AFL-3.0           1  1 forms  ['to the extent applicable law prohibits']
+AGPL-3.0-only     2  2 forms  ['to the extent permitted by applicable law', 'unless required by applicable law']
+Apache-2.0        3  1 forms  ['unless required by applicable law']
+Artistic-2.0      1  1 forms  ['unless required by law']
+BlueOak-1.0.0     1  1 forms  ['as far as the law allows']
+CAL-1.0           1  1 forms  ['as far as the law allows']
+CDDL-1.0          1  1 forms  ['to the extent applicable law prohibits']
+ECL-2.0           3  1 forms  ['unless required by applicable law']
+EPL-2.0           2  1 forms  ['to the extent permitted by applicable law']
+EUPL-1.2          2  2 forms  ['as far as the applicable law permits', 'to the extent allowed by law']
+GPL-2.0-only      2  2 forms  ['to the extent permitted by applicable law', 'unless required by applicable law']
+GPL-3.0-only      2  2 forms  ['to the extent permitted by applicable law', 'unless required by applicable law']
+LGPL-2.1-only     2  2 forms  ['to the extent permitted by applicable law', 'unless required by applicable law']
+LGPL-3.0-only     2  2 forms  ['to the extent permitted by applicable law', 'unless required by applicable law']
+LPPL-1.3c         1  1 forms  ['unless required by applicable law']
+MPL-1.1           1  1 forms  ['to the extent applicable law prohibits']
+MPL-2.0           1  1 forms  ['to the extent applicable law prohibits']
+NPOSL-3.0         1  1 forms  ['to the extent applicable law prohibits']
+OSET-PL-2.1       1  1 forms  ['to the extent applicable law prohibits']
+OSL-3.0           1  1 forms  ['to the extent applicable law prohibits']
+RPL-1.5           1  1 forms  ['to the extent applicable law prohibits']
+SPL-1.0           1  1 forms  ['to the extent applicable law prohibits']
+----- end counts B -----
+
+WHAT THE COUNTS SHOW AND DO NOT SHOW. (A) No approved text says that a fact does not show, prove or establish
+something; the only "evidence" is CeCILL-2.1's claimant who must provide evidence of loss. Eight texts use the scope
+form instead: a fact alone does not bring a work within the licence, is not conveying, or does not alter that the work
+is licensed. LPPL-1.3c's "does not, of itself, alter" is the nearest wording to ACD's "does not by itself show", but
+it states a legal effect, not what a fact proves. (B) Twenty-two texts limit a provision by what the law permits, at
+most three times and in at most two forms; where a text uses two forms, each has its own place (GPL: "to the extent
+permitted by applicable law" in the warranty disclaimer, "unless required by applicable law" in the limitation of
+liability). Every text puts the phrase at the provision it limits; none gathers it in one general clause, in these
+counts. The 56 texts are not every OSI-approved licence. Whether a critic who rejects the evidence form would accept
+the scope form is not decided by these counts.
