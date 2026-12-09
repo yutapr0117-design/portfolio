@@ -2,7 +2,7 @@
 file: .github/scripts/compare_changes_items.py
 audience: ai, human, auditors
 last-updated: 2026-12-06
-canonical-ref: LICENSES/CHANGES-ACD-1.6.txt (照らす一覧) / LICENSES/ACD-1.6-CHANGELIST.md (議題 96 の決定)
+canonical-ref: LICENSES/CHANGES-ACD-1.6.txt (照らす一覧) / LICENSES/ACD-1.6-CHANGELIST-2.md (議題 96 の決定)
 ---
 
 # .github/scripts/compare_changes_items.py
