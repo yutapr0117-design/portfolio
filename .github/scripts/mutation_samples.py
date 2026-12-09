@@ -278,7 +278,7 @@ _MUTATIONS_TAIL.append({
 _MUTATIONS_TAIL.append({
     "name": "Check 471l: 引用の鍵で強調 (**) を外さない形へ戻す —— objection-map の Fontana 氏・Mulan の勧告の引用が、写しの行は正しいのに"
             "「その行に無い」と出る (2026-12-03 にドシエが報告した誤検出 2 件)。自己対照 (引用の鍵の対照 1・2) と実物の 2 件で鳴る",
-    "file": ROOT / ".github" / "scripts" / "checks_license_references.py",
+    "file": ROOT / ".github" / "scripts" / "_lib_line_links.py",  # 2026-12-09 に部品を分けた
     "find": "return _norm471l(quote.replace(\"**\", \"\"))[:40]",
     "replace": "return _norm471l(quote)[:40]",
     "advisory": True,
