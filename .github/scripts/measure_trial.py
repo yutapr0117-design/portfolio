@@ -126,6 +126,18 @@ def guard_lost(before_out: str, after_out: str) -> list[str]:
     return [ln.strip() for ln in after_out.splitlines() if "⚠" in ln and ln.strip() not in gone]
 
 
+def closed_basis_lost(before: str, after: str, ledger: str) -> list[str]:
+    """試作の後の草案で、台帳の閉じた行の根拠の引用 (案の欄の *"…"*) が新しく草案から消える行 (前から消えていた行は数えない)。
+
+    2026-12-09 (統合の依頼): 4 回目の読みの A の 3 つは、閉じた行 (LH-75・72・79) の根拠の語を直す試作になる。どの閉じた行が再開の
+    候補になるかが、ドシエが台帳を突き合わせるまで見えなかった。
+    """
+    from moved_clauses import clauses
+    from _lib_legal_holes import closed_basis_missing
+    gone = set(closed_basis_missing(ledger, clauses(before)))
+    return [x for x in closed_basis_missing(ledger, clauses(after)) if x not in gone]
+
+
 def report(before: Path, after: Path) -> str:
     out = []
     cmp_ = _run([str(SCRIPTS / "measure_clause_overlap.py"), "--compare", str(before), str(after)])
@@ -140,6 +152,14 @@ def report(before: Path, after: Path) -> str:
     b = clauses(before.read_text(encoding="utf-8"))
     gone = [(k, p) for k, p in gone if " ".join(p.split()) in b.get(k, "")]  # 前から無い句は数えない
     out.append(f"# 468u の目印の消え: {len(gone)}" + ("" if not gone else " —— " + " / ".join(f"§{k} *{p[:60]}*" for k, p in gone)))
+    try:
+        from moved_clauses import working_draft
+        from _lib_legal_holes import ledger_text
+        ver = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", Path(working_draft()).name).group(1)
+        lost = closed_basis_lost(before.read_text(encoding="utf-8"), after.read_text(encoding="utf-8"), ledger_text(ROOT / "LICENSES", ver))
+        out.append(f"# 閉じた行の根拠の引用が試作で消える行 (再開の候補): {len(lost)}" + ("" if not lost else " —— " + " / ".join(x[:90] for x in lost)))
+    except (AttributeError, OSError):
+        out.append("# 閉じた行の根拠の引用: 台帳を読めない (照らさない)")
     integ = _run([str(SCRIPTS / "scan_draft_integrity.py"), "--compare", str(before), str(after)])
     out += [ln for ln in integ.splitlines() if ln.startswith(("# 候補", "# 判定", "# 増えた", "  - "))]
     return "\n".join(out)
@@ -170,10 +190,16 @@ def selftest_errors() -> list[str]:
         errs.append("見出しごとの上限を越えた行の数を書かない")
     if guard_lost("#   ⚠ §2.5: 'a'", "#   ⚠ §2.5: 'a'\n#   ⚠ §9.1: 'b'") != ["#   ⚠ §9.1: 'b'"]:
         errs.append("前から消えていた guard の句を試作の消えに数える (2026-12-05 までの穴)")
+    from moved_clauses import RULE
+    head = "| LH | 型 | 条 | 隙 | 発見元 | 法域 | 一次の法源 | 案 | 状態 |\n|---|---|---|---|---|---|---|---|---|\n"
+    led = head + '| LH-1 | L1 | 1.1 | x | y | 全般 | — | 根拠: *"is free and open to all"* | 閉じた（効果が 1 つに決まる） |\n'
+    d0 = "H\n" + RULE + "\n1. A\n\n  1.1  The Work is free and open to all.\n"
+    if closed_basis_lost(d0, d0.replace("free and open", "free"), led) != ["LH-1: *is free and open to all*"] or closed_basis_lost(d0, d0, led):
+        errs.append(f"閉じた根拠の引用が試作で消える行: {closed_basis_lost(d0, d0.replace('free and open', 'free'), led)}")
     return errs
 
 
-SELFTEST_CASES = 7
+SELFTEST_CASES = 8
 
 
 def main(argv: list[str]) -> int:
