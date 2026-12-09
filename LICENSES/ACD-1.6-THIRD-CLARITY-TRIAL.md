@@ -414,6 +414,10 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(c)**。理由: (1) T235 の狙い（errata E101 —— 献呈が語の外で許しを足す読みを閉じる）は特許の側の問い（2.3 の届きの外を黙示で広げない）で、著作権の側の法の補いまで外す要は無い —— (b) は第 1 の句を狙いの範囲に戻す。(2) 法が献呈者自身の供給（Work を含む）から生じさせる黙示の許諾は、献呈者の行為から法が導くもので、献呈の語が足すものでない —— (a) で E101 と張らない。逆側: (a) は 2.3 の因果の限り（議題 89・94・100）の外の特許にも、法が黙示の許諾を見るなら届かせる —— 献呈者に重い。どこまでかは法ごとに割れる（L4）。
 
+**前例（採掘・2026-12-08・承認済み 56 本の byte で数えた）**: 黙示の許諾を否定する型は 5 本 —— CPL-1.0・EPL-1.0・EPL-2.0（*"Recipient receives no rights or licenses to the intellectual property of any Contributor under this Agreement, whether expressly, by implication, estoppel or otherwise"*）・BSD-2-Clause-Patent・ECL-2.0。残す型は 3 本 —— GPL-3.0・AGPL-3.0・LGPL-3.0 §11（*"Nothing in this License shall be construed as excluding or limiting any implied license or other defenses to infringement that may otherwise be available to you under applicable patent law."*）で、特許の文脈。(b) は §11 の向き、変えない案は 5 本の向きで、どちらも前例の外でない。逆側: 否定の型の 5 本はどれも条件つきのライセンスで、条件の無い献呈に同じ型を置いた効き目の前例は無い。著作権の側の「目的に要る利用」を残すと書いた承認済みの文も無い —— (b) は新しさの不利。
+
+**突き合わせ（ドシエ・PR 8286）**: 台帳 LH-75 は閉じたまま（4 席の読みは逆側に足した）。補いの席の 6.1 の読みは新しい行 **LH-101**（補いの席の行 —— 「2 回続けて 0」には数えないが、開いている数には入る・議題 99）。この節の番号を LH-101 に当てる（統合の条件 (a)）。
+
 ## 114. T288 —— 10.2 の fork の文（議題 95 の T228）が、第 1 文と逆の答えを出す（台帳 LH-72 の当て直し・4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 内部 H1（HIGH）・議題 104・2026-12-08・本文 28）
 
 **文**: 10.2 第 1 文 *"A person applies this Dedication to material only when that person … makes the material available, with such a notice, …"* / 第 5 文 *"Leaving in place a notice that came with material received, even where one adds material of one's own beside it, does not by itself apply this Dedication to anything."* / *"a notice that a Dedicator places applies … if it identifies none, to the material it accompanies"*。
@@ -424,6 +428,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(a)**。逆側: 足した物を献呈したと思った下流の受け手は、A の file に許しを持たない —— 議題 95 の (A) の逆側のまま（ADOPTING の 1 行）。
 
+**突き合わせ（ドシエ・PR 8286）**: 第 1 文の *"only when"* は必要条件を言うので、第 5 文（それだけでは適用しない）と食い違わない —— 台帳 LH-72 は閉じたまま、隙でないと判じた。**この節は隙を閉じる試作でなく、その判じを語で明らかにする試作**（統合の条件 (a)）。(a) の語は、第 1 文の要件に第 5 文を直に結び、内部の席の読み（第 1 文が満たされる）を語の上で立たなくする。
+
 ## 115. T289 —— 10.4 の「一部の留保は全部を留保する」（議題 94 の T229）と 10.2 の「条件を足す通知は何も外さない」（議題 94 の T227）が、同じ通知に逆の答え（台帳 LH-79 の当て直し・4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 内部 H2（HIGH）・席 3 M9・議題 104・2026-12-08・本文 28）
 
 **隙**: 寄与の file の頭に「ACD-1.6, non-commercial only」。10.2 では条件を足す通知で、file は全部献呈される。10.4 では「与えるものの一部を留保する文」で、何も献呈されない。どちらが勝つかを言わない。
@@ -431,6 +437,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **形**: 10.4 の *"a statement withholding any part of what this Dedication gives withholds all of it …"* の前に *"a statement that only adds terms, or expresses anything that Section 4.4 describes, withholds nothing;"*（+15・内部の席）。
 
 **本文の推し**: 採る —— 10.2 と同じ線（条件を足すのは留保でない）に 10.4 を揃える。逆側: 「特許の許諾を除く」のような除外は条件の足しでなく留保で、全部を外す（T229 のまま）—— 足しと除外の境は事実の問い。
+
+**反例を受けた見直し（統合・2026-12-08）と番号（ドシエ・PR 8286 → LH-97）**: 統合 —— 「ACD-1.6, non-commercial only」は使用を狭める点で「留保」とも読める（内部の席の例そのもの）—— 使用の条件・制限を述べる文が「足す」側だと語で言う形を測る。**直した形**: *"a statement that only adds terms, such as a condition on or a limit to use of the Work, or expresses anything that Section 4.4 describes, withholds nothing;"*（+28 —— script で測った・前の +15 に *such as a condition on or a limit to use of the Work* の +13）。「非商用に限る」は使用の条件・制限 = 足す側、「特許の許諾を除く」は与えるものの一部の除外 = 留保（T229 のまま）、と語で分ける。逆側: 寄与者の意図（非商用だけ）より広く献呈される —— 10.2 の既存の政策（T227）と同じ向き。境（条件か除外か）は事実の問いとして残る。台帳の行は LH-97（発見元「T227 と T229 の組」）。
 
 ## 116. T290 —— 1.12 の「最初の適用の時」（議題 102 の T282）が、後の素材の時点を最初の献呈へ遡らせる（4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 席 2 M1・内部 M2・議題 104・2026-12-08・本文 28）
 
@@ -440,6 +448,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(a)**。理由: 部分ごとの時点は 10.2・2.4 と揃い、席 2 の集管の罠も閉じる。逆側: 議題 102 で統合が懸念した逃げ（後の file の献呈の前に結んだ契約が、その file については「献呈の前の契約」に入る）が開く —— ただしその file はまだ献呈されていなかったので、献呈の前の契約に従うことは逃げでなく、献呈の時の条件どおり（T259 の狙い —— 献呈の後の改定で広げない —— は保たれる）。
 
+**番号（ドシエ・PR 8286）**: 台帳 LH-94（4 回目の新しい行）。
+
 ## 117. T291 —— 1.11 の *"or to the system through which it is submitted"*（議題 100 の T267）（4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 席 2 H3・席 3 M8・席 4 M6・席 1 M5・議題 104・2026-12-08・本文 28）
 
 **隙**: system に示しただけの通知は寄与者の意思表示でなく、組み入れ（独 BGB 305 条 2 項・305c 条 1 項 —— 記憶から）と書面の要件（仏 L131-2・L131-3）を満たさない（席 2）。4 席がそろって語を消すか人へ向ける案。
@@ -447,6 +457,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **形**: (a) *", or to the system through which it is submitted,"* を消す（−9）。(b) 変えない。
 
 **本文の推し**: **(a)**。理由: 議題 100 でドシエが足した句は、自動の提出で「誰に示したか」を決めるためだったが、system に示すだけでは寄与者に向かない —— 4 席の指摘のとおり、語で寄与者の側を弱めていた。自動の提出では、それを動かす人（*the person submitting it*）に示されたかで決まる。逆側: 人が見ない自動の提出は Contribution にならない（受け手に狭い）—— 1.4 の自動の system の You と 1.11 の寄与は別の問い。
+
+**反例を受けた見直し（統合・2026-12-08）と番号（ドシエ・PR 8286 → LH-96）**: 逆側 —— agent だけが出した PR で、人が通知を見ていなければ寄与にならず、議題 100 で T267 が拾いたかった場面が外れる。席 3 の形 *"where an automated system submits it, to the person operating that system"* を採らない理由: 1.4 は自動の system の行使をそれが代わりに動く者に帰し、10.4 は *"by or on behalf of"* の提出を受けるので、system を動かす者は既に *"the person submitting it"* —— 席 3 の形は既存の語と重なる。
 
 ## 118. T292 —— 2.3 の許諾は *controls* だけを言い、1.7 は *owns … or controls*（4 回目の法域の読み（議題 92・98・2026-12-08・草案 main ab6af82a・4,998 語・783023ea） 席 3 M1・席 4 M1・席 1 M2・議題 104・2026-12-08・本文 28）
 
