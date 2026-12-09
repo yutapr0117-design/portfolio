@@ -1,0 +1,47 @@
+Source: OSI license-review public archive, 2026-December.txt
+Retrieved: 2026-12-09 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-09)
+Source-copy-mtimes-UTC: license-review-2026-December.txt=2026-12-09T01:04:27Z
+Messages: 1 selected from 8 subject-filter matches.
+Subject-filter: literal "License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"
+Selected-subjects: ["License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"]
+Senders: M.samet Duman
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From dumanmehmetsamet at icloud.com  Mon Dec  7 13:03:47 2026
+From: dumanmehmetsamet at icloud.com (M.samet Duman)
+Date: Mon, 7 Dec 2026 16:03:47 +0300
+Subject: [License-review] License submission: AIDL-1.0 (AI-Assisted
+ Development License), Version 1.0
+In-Reply-To: <ecf82e47-a6f4-4b0b-9206-095ba58bca9d@app.fastmail.com>
+References: <ecf82e47-a6f4-4b0b-9206-095ba58bca9d@app.fastmail.com>
+Message-ID: <D1C2361A-207F-4204-855B-586703DD7B40@icloud.com>
+
+I won’t even bother to read the license text.
+
+--
+Samet
+
+> Kevin P. Fleming via License-review <license-review at lists.opensource.org> şunları yazdı (7 Ara 2026 15:23):
+> 
+> ﻿On Sat, Dec 5, 2026, at 11:13, PlainFate via License-review wrote:
+>> To: OSI License Review Committee
+>> From: Wang Pu, plainfate at qq.com
+>> GitHub: github.com/plainfate
+>> Date: 2026-12-05
+>> Subject: License submission: AIDL-1.0 (AI-Assisted Development
+>> License), Version 1.0
+>> 
+>> This letter is the body of the submission email. The seven attachments carry the
+>> detail; the four arguments for a new license are set out here in full, so that a
+>> reader who reads only this message can form a view.
+> 
+> It had to happen eventually... a license submission written by Claude.
+> 
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+> 
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+

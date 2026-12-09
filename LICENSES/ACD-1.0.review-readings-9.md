@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-9.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-08
+last-updated: 2026-12-09
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-8.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -118,3 +118,25 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** AIDL の結果。AI が書いた提出を審査が退けるという規則（そのような規則の文は無い —— 在るのは moderator の告知と、この通の問い）。
 
 **反映**: B14（実際の審査の通で、決める側の人が出自を名指して問い「偽るな」と書いた —— 開示の線とゲート 0 の重さの裏づけ・ドシエ役へ）/ 入口（想定問答: 学習に別の許しが要る法の根拠 —— DSM 指令 4 条 3 項の留保と §3.1・§6・ドシエ役へ）/ B1（Smith 氏 2026 の「法の編集者と思うな」と 2019 の「法律家を求めるのは障壁」を並べる）。
+
+## 1.540 AIDL-1.0 の続き（`license-review` 2026-12-07〜08）—— 提出者が「AI が全部を書き、考えと決定は自分」と開示した後に、決める側の Chestek 氏が「AI が書いた往復は人が見えないので不満、非母語の英語でも人が書いた文がよい」と書いた（B14・入口・2026-12-09）
+
+**方法**: 統合の 12-09 01:0x UTC の日次の取得で `license-review` の 12 月が変わり（`17391938` → `fb592ccc`）、§1.539 のスレッドに 5 通が増えた。5 通を全文で読み、[提出者の開示](rounds/2026-12-license-review-aidl-1-0-submitter-deepseek-disclosure-observed.txt)・[提出者の謝罪](rounds/2026-12-license-review-aidl-1-0-submitter-apology-observed.txt)・[Fleming 氏](rounds/2026-12-license-review-aidl-1-0-fleming-disclose-purpose-up-front-observed.txt)・[Duman 氏](rounds/2026-12-license-review-aidl-1-0-duman-wont-read-observed.txt)・[Chestek 氏](rounds/2026-12-license-review-aidl-1-0-chestek-ai-written-correspondence-observed.txt) に無改変で置いた。ACD の語は 0。Chestek 氏は委員で、2025-03 まで委員長（`reviewer-positions.md`）。
+
+| 原文 | 誰・いつ | ACD への当て |
+| :-- | :-- | :-- |
+| [*"the ideas and the decisions were mine."*](rounds/2026-12-license-review-aidl-1-0-submitter-deepseek-disclosure-observed.txt#L23-L23) | 提出者（PlainFate）2026-12-07 | Fleming 氏の「Claude が書いた」への返事で、DeepSeek が探し・読み・起草し、考えと決定は自分だと開示した。ACD の開示（本文は AI のエージェントが起草した —— `REVIEWERS.md` の "AI drafting and the lists"）と同じ型の開示 |
+| [*"This AI-written correspondence is equally dissatisfying - this is a collaborative, human discipline, so it is dissatisfying to not even see the human reflected in the correspondence. I would much rather see an email written by a non-native English speaker, with all its faults, than an AI-generated text."*](rounds/2026-12-license-review-aidl-1-0-chestek-ai-written-correspondence-observed.txt#L24-L28) | Pamela Chestek 氏 2026-12-08（委員・2025-03 まで委員長） | **開示の後の文**。開示は不満を解かず、往復（correspondence）にも人が見えることを求めた。非母語の英語の不備は、AI の文より望ましいとした |
+| [*"it would have been appropriate to indicate that up front so that the list members could decide whether to engage with the email thread or not."*](rounds/2026-12-license-review-aidl-1-0-fleming-disclose-purpose-up-front-observed.txt#L28-L28) | Kevin P. Fleming 氏 2026-12-08（参加者） | 提出者が「承認を期待していなかった・試したかった」と書いたことへ。目的を先に言うべきだった |
+| [*"And you can withdraw the license, just send an email saying so."*](rounds/2026-12-license-review-aidl-1-0-chestek-ai-written-correspondence-observed.txt#L30-L30) | Chestek 氏 同 | 提出者が「取り下げる立場に無い」と書いたことへ。取り下げはメールで足りる |
+
+**読み。**
+- (B14・重い) 決める側の人が、AI の開示が在っても、往復の文が AI の文であること自体を不満とした。§1.539 の Smith 氏（出自を偽るな）は偽りを問題にしたが、Chestek 氏は偽りの無い開示の後でも人の文を求めた —— 開示だけでは足りない。ACD のゲート 0（オーナーが自分の言葉で書いて送る・AI は送る文を完成品として示さない —— `REVISION-PROTOCOL.md`）は、この文で決める側の人の言葉として裏づく。返信（議論の往復）も同じで、オーナーの非母語の英語で書くことは、Chestek 氏の言葉では欠点でなく望ましい側（入口の根拠になる・有利）。
+- (提出の目的) Fleming 氏の「目的を先に言え」は、ACD が承認を求める本当の提出であることを冒頭で言う形で答えられる（ACD は試しの投稿ではない）。逆側: ACD の提出の材料（ドシエ・入口の文書）は大半を AI が書いた —— 送る 1 通をオーナーが書いても、添付と入口の文書が AI の文であることは変わらない。Chestek 氏の文の射程が「往復」（correspondence）だけか、提出の材料にも及ぶかは、この通からは決まらない。
+- (取り下げ) Chestek 氏は、取り下げは提出者のメールで足りると書いた —— 提出の後の取り下げの手続きの記録（ACD に要るのは取り下げではないが、提出者の立場を言う文の材料）。
+
+**逆側。** (1) Chestek 氏は委員として書いたが、理事会の判断ではない。(2) 提出者は中学生と書き、承認を期待していなかった —— ACD の場面（本当の提出・成人のオーナー）とは違う。Chestek 氏の不満が、目的を偽った提出への反応と重なっている所がある。(3) Duman 氏は本文を読まないと書いた（参加者・AI の文への拒否の 1 例）。
+
+**この節が establish しないこと。** AI が書いた提出を委員会が退けるという規則（そのような規則の文は無い —— 在るのは moderator の告知と、この委員の文）。Chestek 氏の文が提出の材料（添付・ドシエ）にも及ぶか。
+
+**反映**: B14（決める側の Chestek 氏 2026-12-08: 開示の後でも AI が書いた往復は不満・非母語の英語の人の文がよい —— ゲート 0 の裏づけ・ドシエ役へ）/ 入口（想定問答: オーナーは自分の英語で書く・目的を先に言う —— ドシエ役へ）/ `against.md` の候補（ACD の提出の材料の大半が AI の文であることと、Chestek 氏の文の射程 —— ドシエ役へ）。

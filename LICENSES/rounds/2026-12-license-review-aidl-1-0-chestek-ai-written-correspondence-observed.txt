@@ -1,0 +1,102 @@
+Source: OSI license-review public archive, 2026-December.txt
+Retrieved: 2026-12-09 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-09)
+Source-copy-mtimes-UTC: license-review-2026-December.txt=2026-12-09T01:04:27Z
+Messages: 1 selected from 8 subject-filter matches.
+Subject-filter: literal "License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"
+Selected-subjects: ["License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"]
+Senders: Pamela Chestek
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Tue Dec  8 17:50:21 2026
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Tue, 8 Dec 2026 09:50:21 -0800
+Subject: [License-review] License submission: AIDL-1.0 (AI-Assisted
+ Development License), Version 1.0
+In-Reply-To: <tencent_5ED45EE6AAB4E7921FBB15BFDB4F66197308@qq.com>
+References: <tencent_C09C97F645127AD7F4B7E6E9288389BAC005@qq.com>
+ <ecf82e47-a6f4-4b0b-9206-095ba58bca9d@app.fastmail.com>
+ <tencent_4FD446E610B40F92B4BB93BF074F63193F08@qq.com>
+ <8230aa50-85a4-4e68-bc93-7a166c5de353@app.fastmail.com>
+ <tencent_5ED45EE6AAB4E7921FBB15BFDB4F66197308@qq.com>
+Message-ID: <4406066f-d0cf-4c26-830d-c8010626579d@chesteklegal.com>
+
+This AI-written correspondence is equally dissatisfying - this is a 
+collaborative, human discipline, so it is dissatisfying to not even see 
+the human reflected in the correspondence. I would much rather see an 
+email written by a non-native English speaker, with all its faults, than 
+an AI-generated text.
+
+And you can withdraw the license, just send an email saying so.
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+4641 Post St.
+Unit 4316
+El Dorado Hills, CA 95762
++1 919-800-8033
+pamela at chesteklegal.com
+www.chesteklegal.com
+
+On 12/8/2026 6:29 AM, PlainFate via License-review wrote:
+>
+> You're right, and I'm very sorry.
+>
+>
+> I should have said up front that I was submitting this to learn how 
+> the review process works and whether a license of this kind could be 
+> approved at all — not because I expected it to be adopted. That was 
+> mine to disclose, and I didn't say it, so you all spent real time on 
+> something I hadn't framed honestly. That's on me.
+>
+> Thank you for the replies I've had. I've learned more from them than I 
+> expected. I won't add anything further to the thread unless someone 
+> wants me to.I don't have any standing to withdraw it — all I could do 
+> was send it. What happens to it from here is up to you.
+>
+> And finally,I really am sorry to all of you — truly sorry for the time 
+> you spent on this. A mistake like this won't happen again, and I hope 
+> you can forgive me.
+>
+> 原始邮件
+> ------------------------------------------------------------------------
+> 发件人：Kevin P. Fleming <lists.osi-license-review at kevin.km6g.us>
+> 发件时间：2026年12月8日 21:52
+> 收件人：License-review <license-review at lists.opensource.org>
+> 抄送：PlainFate <plainfate at qq.com>
+> 主题：Re: [License-review] License submission: AIDL-1.0 (AI-Assisted 
+> Development License), Version 1.0
+>
+>
+> On Mon, Dec 7, 2026, at 07:54, PlainFate via License-review wrote:
+>
+>     And I did not really expect it to be approved. I mainly wanted to
+>     see whether a
+>     license like this could survive a serious review, and what the
+>     objections would
+>     be.
+>
+>
+> The participants on this list are all volunteering their time, so 
+> posting something "just to see whether it could survive" is 
+> disrespectful of their efforts. If your goal was to learn how the 
+> process works and whether a license of this type could be approvable, 
+> in order to publish that information or even just for your own 
+> education, it would have been appropriate to indicate that up front so 
+> that the list members could decide whether to engage with the email 
+> thread or not.
+>
+>
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261208/0d928520/attachment.htm>
+
