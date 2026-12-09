@@ -584,6 +584,9 @@ def run(ctx):
         #   `file.md` §N.M の形は別の文書の節なので見ない (実測: PEER-REVIEW-WATCH.md §3.9)。
         _om472k = ROOT / "LICENSES" / "ACD-1.0.objection-map.md"
         _ot472k = _om472k.read_text(encoding="utf-8") if _om472k.exists() else ""
+        #   議題 106 (2026-12-09): 行ごとの理由の全文を -reasoning へ移したので、その条も同じ面として当てる
+        _or472k = ROOT / "LICENSES" / "ACD-1.0.objection-map-reasoning.md"
+        _ot472k += "\n" + (_or472k.read_text(encoding="utf-8") if _or472k.exists() else "")
         _tm472k = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", (ROOT / "LICENSES" / "ACD-1.0.submission.md").read_text(encoding="utf-8"))
         _tg472k = _tm472k.group(1) if _tm472k else "?"
         _tp472k = ROOT / "LICENSES" / f"{_tg472k}.txt"

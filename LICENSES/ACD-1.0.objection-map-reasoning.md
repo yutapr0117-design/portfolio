@@ -1,0 +1,88 @@
+---
+file: LICENSES/ACD-1.0.objection-map-reasoning.md
+audience: OSI license-review / license-discuss participants, licence reviewers, auditors
+last-updated: 2026-12-09
+clause-numbers: ACD-1.4
+reachable-via: ACD-1.0.objection-map.md
+canonical-ref: LICENSES/ACD-1.0.objection-map.md (the map; each row id here is a row there)
+---
+
+# The full reasoning behind rows of the objection map
+
+Each section below is the whole of the "Where it lands on ACD" cell of the row with the same id in [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md), as it stood before that cell was cut to the verdict and the sentences that carry its cost (agenda 106, 2026-12-09). The text is moved unchanged. The verdict in bold is the same in both places. **This is our reasoning, not a reviewer's finding**; the map states which objections land, and this page only shows why we read each one as we do.
+
+### O3
+
+**§8 + §10.2 is that combination**, though neither message addresses ACD. The chain-of-custody cost is real and we admit it. To Berkus's question, what specific use needs this, we can describe one: a work published to be learned from, as this repository is, where a notice condition has no settled way through training. We document one example and cannot show a second, and we have no evidence of adopters exercising the patent rights. Recent permissive approvals (0BSD, BSD-2-Clause-Patent, MIT-0, OSC) each differ from a neighbour by one point, but all four reuse an existing text (`ACD-1.0.gap-measurements.md` §1.137)
+
+### O5
+
+**How an AI-drafted text may be received.** Chestek quoted AFN’s restriction on direct monetisation as the basis for her OSD concern; the “AI slop” judgment before it gives no separate basis, so a text without that restriction can still meet the first reaction. ACD says how it was drafted, and by which model (Claude, an Anthropic model; #319), and asks to be read as text
+
+### O6
+
+**Lands on how ACD is first read.** Atkinson continued with other reasons: the licence is not reusable (it is specific to the submitter’s company and names its products), and its structure is unclear. Before he wrote, Josh Berkus (then committee chair; replying to the submitter from his personal account on 2025-12-29) had cited OSD 6; no decider’s reply to Atkinson’s point about AI drafting is in the archive copy. ACD discloses its drafting. Its [§16.3](ACD-1.4.txt) lets unrelated projects adopt the text, and no company or product is named as a prerequisite for doing so.
+
+### O10
+
+**The §3 + §4 + §4.4 structure itself.** The answer takes four clauses (§2.4, §3, §4, §4.4); §4.4 grants the licence independently of whether §3 is effective. *(2026-11-29: this cell said "§11.3 anticipates it"; neither version's §11.3 is about this question.)* Her message also challenges the consistency of a full-release statement with retained rights. That additional question does not replace the structural question. `ACD-1.0.comparison.md` §1.7 compares the acts, rights and effects of BSD-3-Clause's name-use condition, Apache-2.0 §6 and ACD's retained interests; it does not rank them as stronger or weaker or treat the comparison as resolving the §3 + §4 question. An article on OSI's site named these two parts in 2017: *"disclaim ownership for the jurisdictions where that is possible, and then grant a copyright license that has the same practical effect"*. It is one author's article, not a decision
+
+### O24
+
+**§2.6 is such a clause.** Pamela Chestek answered in the same thread: *"I am in favor of an express statement in the license and agree that the statement should be inbound=outbound"*. §2.6 is inbound=outbound and leaves the rest to project governance. It also makes a contributor a Dedicator as to that Contribution, unless they state otherwise at the time of submission, which asks more than the usual clause *(2026-11-29: matched to the ACD-1.4 text.)*
+
+### O26
+
+**The opening of ACD is read hardest.** An unclear §1 definition propagates wherever clauses use it. In the revised OSCL, Chestek no longer saw a clear grant of a copyright licence. Trace ACD’s defined rights through the acts in [§4.2](ACD-1.4.txt).
+
+### O27
+
+**§1.3 (§1.2 in 1.0) also puts many kinds of material under one text.** The harm he names needs a clause that some of the material cannot justify; ACD's material-specific clauses only remove duties or add permissions (§1.125). That is our reading, and the steward's defence he was answering is not a committee finding. The chair said in 2024 that the area *"needs room to develop"*, which may not happen if OSI dictates *"whether that is a single license for all components or separate licenses"*. His objection is later
+
+### O34
+
+**ACD has no upgrade clause**, and a new version does not reach a work already dedicated. Rosen answered the same distrust of one person with section 16 of AFL and OSL, which §16.4 resembles. Kuhn also says OSI should consider *"who the license steward is"*, and [§16.5](ACD-1.4.txt) provides for assignment, but no successor is named
+
+### O35
+
+**The outcome to prepare for, and it is not a rejection.** The two parts are joined by *and*, and the hold lifts if *"one or more projects begin using this license or express an interest in doing so"*. A lack of shared wording does not establish that ACD is not a close variant in its grants, conditions or legal effect. The patent combination in the first table is the substantive gap offered for review; whether the difference is sufficient remains for OSI. It has one use, this repository, which is the steward's own. The OSC License was approved on use its submitter's client had planned, but Piana in 2026 (*"not having an active project"*) points the other way. Non-use alone has not been a ground: the Committee wrote in its rationale for MIT-0 (2020) that it is *"not a basis for rejection that the OSI has applied in the past"*
+
+### O38
+
+**§1.3 (§1.2 in 1.0) lists audiovisual material, and expressly includes software: both source and object [code](ACD-1.4.txt).** The Committee stated a test for CERN-OHL in 2021: *"they are written such that they can be used for software, so they are appropriate for the OSI's review"*, though software was not their primary use. In 2024 OSI's Executive Director said review may reach *"non-software artifacts like datasets, documentation, and model parameters"*. Mulan's definition had no software in it. ACD's list is wider than CERN's, and the list cannot be narrowed without losing non-code assets
+
+### O42
+
+**The form ACD takes.** §8.1 goes straight from the Dedicator to You, depends on no copyright licence (§2.4), and does not travel with a copy or a notice (§2.3, §10.2). It reaches what is derived from the Work where the infringement is caused by subject matter contained in the Work as made available by the Dedicator, not what someone reinvents or adds. *(2026-11-29: matched to the ACD-1.4 text.)* No review has tested this form
+
+### O44
+
+**§8.5 reaches an affiliate's patent only if the Dedicator controls it** —— that is, can license it without breaching an obligation to, or incurring a payment to, another person; separate ownership alone does not settle [control](ACD-1.4.txt) under this definition, but a separate owner that withholds that power puts the patent outside. *(2026-11-29: matched to the ACD-1.4 text.)* Apache-2.0 counts affiliates in its Legal Entity, so ACD is narrower here; UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent do not reach affiliates either
+
+### O62
+
+**ACD asks for no assent (§2.3), so where this holds its disclaimers may not bind.** The cost falls on the Dedicator, as for every approved licence that asks for no assent. Where applicable law does not permit a liability to be excluded, Section 14.2 limits it to the greatest extent that law permits. Whether a warranty disclaimer binds without assent remains a separate question for local counsel
+
+### O63
+
+**Approval is a floor, not a place on an adopter's list.** ACD asks to be judged against the OSD and is on no downstream list we know of, so each adopter would review it under its own policy (B2). The dedication type itself is already on at least one foundation's accepted list (`review-readings.md` §1.181)
+
+### O64
+
+**Lands in part.** ACD has one recorded adoption (B2), no demonstrated community answering this concern, and no legal review (B1). The statement names a combination of concerns; it does not make legal soundness the sole approval criterion. It names *obvious* problems, not the absence of review. MirOS was approved the next year without a community (`review-readings.md` §1.182). Explanation corrected 2026-12-01
+
+### O66
+
+**Lands in part.** 0BSD plus a patent grant and a note on machine learning would do most of what ACD does. The additional text still needs legal review; SPDX representation does not require a listed exception in every format (see `REVIEWERS.md`, which cites SPDX 2.3.1 Annex D.4.4: the machine-readable form need not wait for exception-list registration). Scanner support is a separate, unmeasured question
+
+### O67
+
+**Mostly answered.** [§10.2](ACD-1.4.txt) expressly permits recipients to omit notices. The committee weighed it and approved 0BSD (2015, noting CC0 has it too), and in 2020 named the property and approved MIT-0 because *"no one raised a substantive objection"*. Earlier, the chair recommended Boost, which drops the notice from binaries (Russ Nelson, 2008-01-09: *"Recommend: Approval"*), and in 2015 the chair answered the provenance objection: *"I don't actually think this is a problem, in practice"* (`review-readings-6.md` §1.458). No board policy was ever adopted, so a prominent instrument could still be the first to raise it
+
+### O70
+
+**Lands in part, on a different word.** In ACD-1.4 *"term"* is used for how long the Covered Rights subsist (§3.2), once as *"contractual term"* in the list of what may be a Reservation (§1.10), and in §2.2's *"impose any further term, condition, or restriction"*; none is a duration of the licence. *(2026-11-29: matched to the ACD-1.4 text.)* The nearer target is *"perpetual"* in §4.1 and §8.1, the stated duration of the copyright and patent grants. He added that the point was *"not probably something relevant to the approval of the license"*, and Apache-2.0 carries the same word
+
+### O72
+
+**Lands in part.** No law gives a separate right in training; ACD-1.4 §6.1 names Computational Use because, where no text-and-data-mining exception applies, training involves reproduction and extraction that copyright and database rights reach. Naming it can still be read as implying that a separate permission is needed, and the answer belongs in the clause-by-clause notes and the FAQ rather than in the licence; the answer is now in the row for Section 2.2 of [`ACD-1.5.clause-reference.md`](ACD-1.5.clause-reference.md) (in Japanese)
