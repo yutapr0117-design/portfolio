@@ -320,7 +320,10 @@ def run(ctx):
         if _ch468ae.exists() and _f10468ae.exists():
             _ft468ae = _f10468ae.read_text(encoding="utf-8")
             if re.search(r"cover\s+every\s+item\s+of\s+LICENSES/" + re.escape(_ch468ae.name), _ft468ae):
-                _ids468ae = re.findall(r"(?m)^ {3}(\d+\.\d+-\d+)\. ", _ch468ae.read_text(encoding="utf-8"))
+                # 項の集合は案内の行が名指す冊 (議題 93 の FROM-<x>・議題 107 の ITEMS-<x>) を元の位置へ戻した文で組む (2026-12-09・機械層):
+                #   元の冊だけを読むと、ITEMS の冊へ移した 1.5-N を「無い項」と数え、順向きは項が消えたまま緑になる
+                from _lib_draft_counts import merge_from_lists as _mfl468ae
+                _ids468ae = re.findall(r"(?m)^ {3}(\d+\.\d+-\d+)\. ", _mfl468ae(_ch468ae))
                 _named468ae = set(re.findall(r"\b(\d+\.\d+-\d+)\b", _ft468ae))
                 _miss468ae = [_i for _i in _ids468ae if _i not in _named468ae]
                 # 逆向き (2026-12-08): FROM-1.0 が名指す番号が CHANGES に無い —— 項を消した・番号を振り直したのに古い番号が残る形
