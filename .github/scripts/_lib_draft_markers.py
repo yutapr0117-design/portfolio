@@ -102,6 +102,7 @@ STATE_EXEMPT_468R = (
     ("4.1", "so far as Section 7.2 binds You"), ("5.3", "so far as the law allows"), ("7.4", "so far as the law permits"),  # 範囲の語
     ("1.6", "whether or not presently known or subsisting"),   # 範囲の語
     ("4.2", "So far as the law requires acceptance"),  # 範囲の語 (議題 97 の T258・2026-12-07・決定の条件 —— 4.1・5.3・7.4 と同じ扱い)
+    ("2.5", "so far as it can"),  # 範囲の語 (議題 105 の T293・2026-12-09・決定の条件 —— 徴収の放棄の限度で、いまの状態の語でない)
 )
 
 
