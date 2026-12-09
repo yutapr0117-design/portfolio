@@ -591,6 +591,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 
+_MUTATIONS_TAIL.append({
+    "name": "Check 468: 変更の一覧の案内の行が無い冊を名指す —— merge_from_lists は案内の行を残すだけなので、冊の名を打ち間違えると冒頭の 1.5 からの"
+            "変更が黙って草案の冒頭から落ちる (2026-12-09・議題 107 の道具の後・機械層)",
+    "file": CURRENT_CHANGES,
+    "find": f"  (The changes from ACD-{PREVIOUS_VER} are in LICENSES/CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-{PREVIOUS_VER}.txt.)\n",
+    "replace": f"  (The changes from ACD-0.9 are in LICENSES/CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-0.9.txt.)\n",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
