@@ -1,0 +1,68 @@
+Source: OSI license-review public archive, 2026-December.txt
+Retrieved: 2026-12-09 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-09)
+Source-copy-mtimes-UTC: license-review-2026-December.txt=2026-12-09T01:04:27Z
+Messages: 1 selected from 8 subject-filter matches.
+Subject-filter: literal "License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"
+Selected-subjects: ["License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"]
+Senders: =?utf-8?B?UGxhaW5GYXRl?=
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From plainfate at qq.com  Mon Dec  7 12:54:02 2026
+From: plainfate at qq.com (=?utf-8?B?UGxhaW5GYXRl?=)
+Date: Mon, 7 Dec 2026 20:54:02 +0800
+Subject: [License-review] License submission: AIDL-1.0 (AI-Assisted
+ Development License), Version 1.0
+In-Reply-To: <ecf82e47-a6f4-4b0b-9206-095ba58bca9d@app.fastmail.com>
+References: <tencent_C09C97F645127AD7F4B7E6E9288389BAC005@qq.com>
+	<ecf82e47-a6f4-4b0b-9206-095ba58bca9d@app.fastmail.com>
+Message-ID: <tencent_4FD446E610B40F92B4BB93BF074F63193F08@qq.com>
+
+Not quite — it was DeepSeek, the Chinese open-source model, not Claude. The
+rest is fair: essentially all of it was AI-written. The model did the searching,
+the reading, the drafting; the ideas and the decisions were mine.
+
+
+Honestly, my English is not good enough to have written this on my own. I am a
+middle-school student, and I do not have much time, so my replies here may be
+slow.
+
+
+And I did not really expect it to be approved. I mainly wanted to see whether a
+license like this could survive a serious review, and what the objections would
+be.
+
+
+But this is what I actually wanted to say. It is the AI era already. So why
+should AI not write a license for a project that AI helped build? At the very
+least, a project that adopts it can state plainly what its users are getting,
+instead of saying nothing and letting people assume it was written by hand.
+Being open about it seems to be the whole point.
+         原始邮件
+         
+       
+发件人：Kevin P. Fleming <lists.osi-license-review at kevin.km6g.us&gt;
+发件时间：2026年12月7日 20:21
+收件人：License-review <license-review at lists.opensource.org&gt;
+抄送：PlainFate <plainfate at qq.com&gt;
+主题：Re: [License-review] License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0
+
+
+
+       On&nbsp;Sat,&nbsp;Dec&nbsp;5,&nbsp;2026,&nbsp;at&nbsp;11:13,&nbsp;PlainFate&nbsp;via&nbsp;License-review&nbsp;wrote:
+&gt;&nbsp;To:&nbsp;OSI&nbsp;License&nbsp;Review&nbsp;Committee
+&gt;&nbsp;From:&nbsp;Wang&nbsp;Pu,&nbsp;plainfate at qq.com
+&gt;&nbsp;GitHub:&nbsp;github.com/plainfate
+&gt;&nbsp;Date:&nbsp;2026-12-05
+&gt;&nbsp;Subject:&nbsp;License&nbsp;submission:&nbsp;AIDL-1.0&nbsp;(AI-Assisted&nbsp;Development&nbsp;
+&gt;&nbsp;License),&nbsp;Version&nbsp;1.0
+&gt;
+&gt;&nbsp;This&nbsp;letter&nbsp;is&nbsp;the&nbsp;body&nbsp;of&nbsp;the&nbsp;submission&nbsp;email.&nbsp;The&nbsp;seven&nbsp;attachments&nbsp;carry&nbsp;the
+&gt;&nbsp;detail;&nbsp;the&nbsp;four&nbsp;arguments&nbsp;for&nbsp;a&nbsp;new&nbsp;license&nbsp;are&nbsp;set&nbsp;out&nbsp;here&nbsp;in&nbsp;full,&nbsp;so&nbsp;that&nbsp;a
+&gt;&nbsp;reader&nbsp;who&nbsp;reads&nbsp;only&nbsp;this&nbsp;message&nbsp;can&nbsp;form&nbsp;a&nbsp;view.
+
+It&nbsp;had&nbsp;to&nbsp;happen&nbsp;eventually...&nbsp;a&nbsp;license&nbsp;submission&nbsp;written&nbsp;by&nbsp;Claude.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261207/e064cbd3/attachment.htm>
+

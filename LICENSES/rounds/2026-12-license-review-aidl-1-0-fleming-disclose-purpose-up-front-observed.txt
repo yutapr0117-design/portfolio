@@ -1,0 +1,32 @@
+Source: OSI license-review public archive, 2026-December.txt
+Retrieved: 2026-12-09 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-09)
+Source-copy-mtimes-UTC: license-review-2026-December.txt=2026-12-09T01:04:27Z
+Messages: 1 selected from 8 subject-filter matches.
+Subject-filter: literal "License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"
+Selected-subjects: ["License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"]
+Senders: Kevin P. Fleming
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From lists.osi-license-review at kevin.km6g.us  Tue Dec  8 13:52:10 2026
+From: lists.osi-license-review at kevin.km6g.us (Kevin P. Fleming)
+Date: Tue, 08 Dec 2026 08:52:10 -0500
+Subject: [License-review] License submission: AIDL-1.0 (AI-Assisted
+ Development
+ License), Version 1.0
+In-Reply-To: <tencent_4FD446E610B40F92B4BB93BF074F63193F08@qq.com>
+References: <tencent_C09C97F645127AD7F4B7E6E9288389BAC005@qq.com>
+ <ecf82e47-a6f4-4b0b-9206-095ba58bca9d@app.fastmail.com>
+ <tencent_4FD446E610B40F92B4BB93BF074F63193F08@qq.com>
+Message-ID: <8230aa50-85a4-4e68-bc93-7a166c5de353@app.fastmail.com>
+
+On Mon, Dec 7, 2026, at 07:54, PlainFate via License-review wrote:
+> And I did not really expect it to be approved. I mainly wanted to see whether a
+> license like this could survive a serious review, and what the objections would
+> be.
+
+The participants on this list are all volunteering their time, so posting something "just to see whether it could survive" is disrespectful of their efforts. If your goal was to learn how the process works and whether a license of this type could be approvable, in order to publish that information or even just for your own education, it would have been appropriate to indicate that up front so that the list members could decide whether to engage with the email thread or not.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261208/2293c7e7/attachment.htm>
+
