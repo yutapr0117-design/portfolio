@@ -1,0 +1,76 @@
+"""Check 471l の行への link の照らしの部品 (checks_license_references.py から分けた・2026-12-09・機械層)。
+
+**なぜ分けたか**: 471l の直し (#8305) で checks_license_references.py が 654 行になり Check 52 の advisory (650) を越えた。
+予算を上げて黙らせず (CLAUDE.md §7 の教訓 (8))、純粋な部品 (行の範囲・引用の鍵・直前の引用の取り出しと、その正負対照) をここへ移した。
+byte で同じ関数を移しただけで、Check の判定は変わらない。
+"""
+from __future__ import annotations
+
+import re
+
+
+def _line_span471l(text, first, last):
+    """実在する 1-based の行範囲と前後 1 行。終端改行は余分な行を作らない。"""
+    lines = [line.removesuffix("\r") for line in text.split("\n")]
+    if lines[-1] == "":
+        lines.pop()
+    if not 1 <= first <= last <= len(lines):
+        return len(lines), None
+    return len(lines), lines[max(0, first - 2):last + 1]
+
+
+def _line_span_regressions471l():
+    """最初・最後・空行・末尾改行・CRLF の正負対照を実際の範囲読取へ渡す。"""
+    cases = [("one\ntwo\n", 0, 1, 2, None), ("one\ntwo\n", 1, 3, 2, None),
+             ("one\ntwo\n", 3, 3, 2, None), ("one\ntwo\n", 2, 1, 2, None),
+             ("", 1, 1, 0, None), ("one\ntwo\n", 1, 1, 2, ["one", "two"]),
+             ("one\ntwo", 2, 2, 2, ["one", "two"]),
+             ("one\n\n", 2, 2, 2, ["one", ""]),
+             ("one\r\ntwo\r\n", 2, 2, 2, ["one", "two"]),
+             ("one\ftwo\n", 2, 2, 1, None),
+             ("one\u2028two\n", 2, 2, 1, None),
+             ("one\ntwo\nthree\nfour\nfive\n", 3, 3, 5, ["two", "three", "four"])]
+    return [f"行範囲対照 {i}" for i, (text, first, last, count, span) in enumerate(cases, 1)
+            if _line_span471l(text, first, last) != (count, span)]
+
+
+def _norm471l(text):
+    """NFKC・空白の畳み込み・小文字。引用と写しの行の両側に同じ形で当てる。"""
+    import unicodedata
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text)).strip().lower()
+
+
+def _quote_key471l(quote):
+    """引用の頭 40 字の鍵。引用の中の強調 (`**…**`) は我々が足した印で写しに無いので、比べる前に外す
+    (2026-12-03: objection-map の Fontana 氏・Mulan の勧告の 2 件が、写しの行は正しいのに外れと出た)。"""
+    return _norm471l(quote.replace("**", ""))[:40].rstrip(".…")
+
+
+def _last_quote471l(line, link_start):
+    """link の直前の引用 (*"…"*)。直前の引用が 12 字未満なら None (照らさない)。
+
+    2026-12-09 (採掘): 初版は 12 字以上の引用だけを拾い、直前の短い引用 (against-2.md:135 の *"up front"*・8 字) を飛ばして、同じ行の
+    前の別の人の長い引用をその link の写しに当て、偽の warning を出した。短い引用は鍵が弱いので照らさないが、前の引用へも戻らない。"""
+    quotes = [q.group(1) for q in re.finditer(r'\*"([^"]+)"\*', line) if q.end() <= link_start]
+    return quotes[-1] if quotes and len(quotes[-1]) >= 12 else None
+
+
+def _quote_key_regressions471l():
+    """強調つきの引用が正しい行で一致し、別の行では一致しないことの正負対照。"""
+    cases = [("The OSI **does not currently have a process for de-listing** licenses",
+              "OSI approval. The OSI does not currently have a process for de-listing\nlicenses, and", True),
+             ("as open culture licenses, are **not appropriate for OSI approval**",
+              "the licenses, as       open culture licenses, are not appropriate", True),
+             ("The OSI **does not currently have a process for de-listing** licenses",
+              "form of encouragement of Michael Tiemann to promote the license", False),
+             ("plain quote without emphasis here", "a plain quote without emphasis here", True)]
+    out = [f"引用の鍵の対照 {i}" for i, (quote, span, want) in enumerate(cases, 1)
+           if (_quote_key471l(quote) in _norm471l(span.replace("\n", " "))) != want]
+    # 直前の引用が短いなら前の長い引用へ戻らない (2026-12-09・against-2.md:135 の形)
+    line = ('A: *"This AI-written correspondence was not reviewed"* ([x](a.txt#L26-L28)); B wants it *"up front"* '
+            '([y](b.txt#L28-L28)).')
+    if _last_quote471l(line, line.index("([y]")) is not None:
+        out.append("直前の短い引用を飛ばして前の長い引用を当てた")
+    if _last_quote471l(line, line.index("([x]")) != "This AI-written correspondence was not reviewed":
+        out.append("直前の長い引用を拾わない")
+    return out
