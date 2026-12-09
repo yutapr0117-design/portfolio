@@ -611,6 +611,26 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        person saw; lighter for a Dedicator who joins a collective management
        organisation between two releases.
 
+   1.6-69. Where the Dedicator assigned or entrusted a right to a collective
+       management organisation before applying this Dedication, it waives, so
+       far as it can, any right to collect royalties directly from You, and will
+       identify the material and the rights concerned when it includes that
+       material in the Work (Section 2.5(a)). Wider for recipients, who learn
+       where such an organisation may still collect; heavier for the Dedicator.
+       Three approved licences oblige a contributor to say what it knows of
+       claims by others; none has such an undertaking by the person who
+       licenses.
+
+   1.6-70. Section 5.4(a) no longer excepts a claim that rests only on
+       nominative reference that Section 6.2 describes, and places its exception
+       for privacy, publicity, and personality in brackets; Section 7.2(b) binds
+       a person to whom a right is transferred after this Dedication is applied;
+       Section 1.11 says that a term that Section 5.4(d) describes does not by
+       itself put submissions under other terms; and the example notice in
+       Section 10.1 names the claims that Section 2.5(d) reaches. Wider for
+       recipients as to nominative reference and contributor agreements; the
+       same in effect otherwise.
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 

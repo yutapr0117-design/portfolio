@@ -263,7 +263,10 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       them. The covenant does not require the Dedicator to act against a
       collective management organisation to which it entrusted a right before
       applying the Dedication (item 1.6-61). Narrower for recipients than
-      ACD-1.0, which said nothing of such an organisation.
+      ACD-1.0, which said nothing of such an organisation. The Dedicator waives,
+      so far as it can, collecting royalties directly from You and will identify
+      what it entrusted to a collective management organisation (item 1.6-69).
+      Wider for recipients than ACD-1.0.
 
   13. Sections 2.5(c) and 2.6 (items 1.5-8, 1.6-3, and 1.6-8; ACD-1.5 and this
       draft): the Dedicator waives the Dedicator's Moral Rights and consents to
@@ -376,7 +379,9 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       Wider for recipients as to other false statements and a person's own name,
       which ACD-1.0 did not reach; heavier for the Dedicator. A claim that rests
       only on retaining a notice or omitting attribution is not excepted (item
-      1.6-62). Wider for recipients than ACD-1.0.
+      1.6-62). Wider for recipients than ACD-1.0. A claim that rests only on
+      nominative reference is not excepted (item 1.6-70). Wider for recipients
+      than ACD-1.0.
 
   20. Section 6.1 (items 1.5-15 and 1.6-10; ACD-1.5 and this draft): the
       Dedication gives nothing by implication beyond what its words give.

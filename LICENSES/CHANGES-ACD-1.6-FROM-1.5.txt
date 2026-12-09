@@ -392,4 +392,25 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 1.11: the notice of the place is shown to the person submitting
       the material, not to a system (trial T291). (-9 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5002 words, 54 clauses.
+    * Section 2.5(a): the Dedicator waives, so far as it can, any right to
+      collect royalties directly from You for the use of the Work, and will
+      identify the material and the rights it assigned or entrusted to a
+      collective management organisation when it includes that material in the
+      Work (trial T293). (+51 words.)
+
+    * Section 5.4(a): the exception for a right of privacy, publicity, or
+      personality is placed in brackets, and a claim that rests only on
+      nominative reference that Section 6.2 describes is not excepted (trial
+      T296). (+5 words.)
+
+    * Section 7.2(b): a person to whom a right is transferred after this
+      Dedication is applied (trial T297). (+4 words.)
+
+    * Section 1.11: a term that Section 5.4(d) describes does not by itself put
+      submissions under other terms (trial T298). (+12 words.)
+
+    * Section 10.1: the example notice says that Section 2.5(d) covenants not to
+      assert some claims of privacy, publicity, or personality (trial T300). (+4
+      words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5078 words, 54 clauses.

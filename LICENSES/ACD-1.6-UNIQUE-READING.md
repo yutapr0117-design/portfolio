@@ -137,3 +137,9 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §10.2（T288） | 別の読み: fork が自分の file を根の通知とともに提供すれば、第 1 文でその file が献呈される | 一意 | 根拠: *"is not, by itself, making anything available with such a notice"*
 - §1.12（T290） | 別の読み: 後のリリースの素材の時点が最初の献呈まで遡る | 一意 | 根拠: *"as to any material, the time the Dedicator applied it to that material"*
 
+### 19.14 法の隙の読み 4 回目の残り（議題 105・2026-12-09・本文 28）
+
+- §2.5(a)（T293） | 別の読み: 放棄が団体を通した徴収まで及び、末文（団体に反して動かない）と張る | 一意 | 根拠: *"any right to collect royalties directly from You"* —— 直接の徴収だけ。献呈の後の新しい頼みは柱書の *"not to authorise or assist"* が閉じる。委ねた素材と権利を示す約束は、知っていれば示す義務の型が承認済み 3 本（MPL-1.1・SPL-1.0 の 3.4(a)・RPL-1.5 —— 寄与者の義務）に在り、許諾する側の約束としては 0（新しさの不利・採掘の照合 PR 8323）
+- §5.4(a)（T296） | 別の読み: 2 つ目の *other than* がプライバシーの肢か商標の肢か | 一意 | 根拠: *"indication of origin (other than a right of privacy, publicity, or personality), other than a claim that rests only on"* —— プライバシーの肢を括弧で名詞句の直後に置いた
+- §1.11（T298） | 別の読み: 寄与の契約を求める場が「他の条件に置く」になり寄与が生じない | 一意 | 根拠: *"a term that Section 5.4(d) describes does not by itself do so"*
+
