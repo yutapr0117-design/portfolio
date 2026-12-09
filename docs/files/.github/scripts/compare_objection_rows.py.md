@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.0.objection-map.md (照らす表) / LICENSES/ACD-1
 
 ## What
 
-objection-map の表（### の見出しごと）を縮める前と後で、行ごとに突き合わせる: (i) 行の集合（鍵は最初の列の最初の引用の頭 60 字と Source の列）—— 行を落とさない・表をまたいで動かない、(ii) 判定（3 列目の頭の太字）、(iii) Record の列の #N と §1.NN の集合。
+objection-map の表（### の見出しごと）を縮める前と後で、行ごとに突き合わせる: (i) 行の集合（前後の行は Objection / Statement の列の文字列で組にする —— 空白を均す・同じ文字列は表の中の順）—— 行を落とさない・表をまたいで動かない、(ii) 判定（3 列目の頭の太字）、(iii) Record の列の #N と §1.NN の集合。
 
 ## Why
 
@@ -17,7 +17,7 @@ objection-map の表（### の見出しごと）を縮める前と後で、行�
 
 ## How
 
-`python3 .github/scripts/compare_objection_rows.py <前> <後>` —— 違いを並べ、違いが在れば rc=1。`--self-test` は 4 件（縮めただけ・判定の入れ替え・記録の番号の落とし・表をまたぐ移動）。
+`python3 .github/scripts/compare_objection_rows.py <前> <後>` —— 違いを並べ、違いが在れば rc=1。`--reasoning <理由の file>` を足すと、後の行の id ごとに `### O<id>` の節が前の判定の列の全文を無改変で持つかも照らす。列は見出しの名で読む（議題 106 の後の形の先頭の id の列でずれない）。`--self-test` は 6 件（縮めただけ・判定の入れ替え・記録の番号の落とし・表をまたぐ移動・id の列と理由の file の後の形・理由の節の改変）。
 
 ## Constraints
 
