@@ -256,6 +256,29 @@ def snapshots() -> dict[str, set[str]]:
     return snaps
 
 
+def ledger_cited() -> dict[str, set[tuple[str, str]]]:
+    """束 L の台帳 (ACD-<版>-LEGAL-HOLES*.md) の「一次の法源」の欄が名指す写し → {(版, 条)} (版は冊の名・条はその行の「条」の列)。
+
+    2026-12-09 (統合・ドシエ): 12-04 以降の束 L の写しの多くはヘッダに 1.6 の条を名乗り、台帳の法源の欄から引かれている。この数えは
+    §18・jurisdictions・§19 だけを見て台帳を見ていなかったので、list_open_items の「当てていない」が条ごとに 183 件ふくらんでいた。"""
+    from _lib_legal_holes import rows
+    out: dict[str, set[tuple[str, str]]] = {}
+    for f in sorted(L.glob("ACD-*-LEGAL-HOLES*.md")):
+        m = re.fullmatch(r"ACD-(\d+\.\d+)-LEGAL-HOLES(?:-[A-Z]+)?\.md", f.name)
+        if not m:
+            continue
+        for r in rows(f.read_text(encoding="utf-8")):
+            if "_bad" in r:
+                continue
+            nums = set(re.findall(r"\d+\.\d+", r.get("条", "")))
+            for s in snapshot_names(r.get("一次の法源", "")):
+                out.setdefault(s, set()).update((m.group(1), c) for c in nums)
+    return out
+
+
+UNMAPPED = "対応表に条が無い"
+
+
 def unapplied() -> list[tuple[str, str]]:
     """写しのヘッダの Applied to が挙げる条のうち、§18 のその条の行も、jurisdictions*.md の段 (写しの名とその §x.y を持つ段) も、§19 の行も
     その写しを引いていない組 (写し, 条) (2026-11-20)。「取ったが、その条の読みにまだ当てていない」を数える。"""
@@ -279,6 +302,7 @@ def unapplied() -> list[tuple[str, str]]:
                 header = re.sub(r"（[^）]*）|\([^)]*\)", "", h.group(1))
                 for s in snapshot_names(line):
                     cited.setdefault(s, set()).update(target_numbers(version.group(1), set(re.findall(r"(\d+\.\d+)", header))))
+    ledger = ledger_cited()  # 束 L の台帳は写しのヘッダと同じ版の番号で条を書くので、版と条の組で照らす (読み替えない)
     out = []
     for p in sorted((L / "rounds").glob("*-snapshot.txt")):
         a = applied_to(p.read_text(encoding="utf-8")[:2000], submission_target_version(L))
@@ -291,13 +315,14 @@ def unapplied() -> list[tuple[str, str]]:
         # ヘッダが提出対象と別の版の条番号を名乗る写し (「Applied to: ACD-1.5 draft Sections 2.5, 2.6」) は、読みの台帳 (§18・jurisdictions・
         #   §19) が提出対象の番号で書かれているので、CLAUSE-MAP で提出対象の番号へ読み替えてから照らす (2026-11-29・d7): 1.5 草案は番号を
         #   総替えしたので、11-28 以降に置いた写しは、当てた段落が在るのに「当てていない」と出ていた (12 組・7e の報告)
+        own = ledger.get(p.name, set())
         for c in sorted(clauses, key=ckey):
             targets = target_numbers(version, {c})
-            hit = cited.get(p.name, set()) & targets
+            hit = cited.get(p.name, set()) & targets or (version, c) in own
             if not hit and c not in withdrawn:
                 label = c
                 if version != submission_target_version(L):
-                    mapped = '§' + ' / §'.join(sorted(targets, key=ckey)) if targets else '対応表に条が無い'
+                    mapped = '§' + ' / §'.join(sorted(targets, key=ckey)) if targets else UNMAPPED
                     label += f"（ACD-{version} の番号・提出対象では {mapped}）"
                 out.append((p.name, label))
     return out
