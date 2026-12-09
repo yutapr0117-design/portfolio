@@ -90,6 +90,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 合議の記録の前半（1.6・議題 68〜81） | [`ACD-1.6-CHANGELIST-2.md`](ACD-1.6-CHANGELIST-2.md) —— 1.6 の CHANGELIST が byte の advisory を越えたので、2026-12-04 の決定の行はこちら（議題 82 から下は元の冊） |
 | 1.6 草案と ACD-1.0（list に出した版）の効果の差（正味・1.0 に対する向き） | [`CHANGES-ACD-1.6-FROM-1.0.txt`](CHANGES-ACD-1.6-FROM-1.0.txt) —— 1.4 からの差は `CHANGES-ACD-1.6.txt`。比べる版ごとに一覧を分けた（議題 80） |
 | 1.6 草案の 1.5 からの変更の箇条（語数つき・2026-12-05 に CHANGES-ACD-1.6.txt から分けた・議題 93） | [`CHANGES-ACD-1.6-FROM-1.5.txt`](CHANGES-ACD-1.6-FROM-1.5.txt) |
+| 1.6 草案の 1.4 からの差のうち 1.5 で入った項（1.5-1〜1.5-36・2026-12-09 に CHANGES-ACD-1.6.txt から byte のまま分けた・議題 107） | [`CHANGES-ACD-1.6-ITEMS-1.5.txt`](CHANGES-ACD-1.6-ITEMS-1.5.txt) |
 | 1.6 草案に入れる変更の試作（Before / After・欠陥・逆側・反例・採否） | [`ACD-1.6-CLARITY-TRIAL.md`](ACD-1.6-CLARITY-TRIAL.md) —— どの項目を試作するかは CHANGELIST の「取り込む項目の全数」の表（議題 70）が決める |
 | 1.6 草案の試作の 2 冊目（§28 から・束 L の MEDIUM と束 2 の残り） | [`ACD-1.6-SECOND-CLARITY-TRIAL.md`](ACD-1.6-SECOND-CLARITY-TRIAL.md) —— 1 冊目が 800 行を越えたので節の単位で分けた（1.4 の SECOND / THIRD と同じ型） |
 | 1.6 草案の試作の 3 冊目（§77 から・議題 97 の種） | [`ACD-1.6-THIRD-CLARITY-TRIAL.md`](ACD-1.6-THIRD-CLARITY-TRIAL.md) —— 2 冊目が予算の手前に来たので節の単位で分けた |
