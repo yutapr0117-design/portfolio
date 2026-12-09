@@ -583,6 +583,14 @@ _MUTATIONS_TAIL.append({
 })
 
 _MUTATIONS_TAIL.append({
+    "name": "Check 468ae: 1.0 からの差の一覧から、ITEMS の冊へ移した項 1.5-36 の名指しを外す —— 項の集合を元の冊だけで組むと、移した項の"
+            "名指しが消えても緑のまま (2026-12-09・議題 107 の分冊)",
+    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
+    "find": "(items 1.5-36 and 1.6-8)",
+    "replace": "(item 1.6-8)",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 468ae: (逆向き) 1.0 からの差の一覧に CHANGES に無い番号 1.6-999 の名指しを足す —— 項を消したか振り直したのに"
             "古い番号が残る形 (2026-12-08)",
     "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
