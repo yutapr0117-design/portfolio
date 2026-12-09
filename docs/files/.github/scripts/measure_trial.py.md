@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_trial.py
 audience: ai, human, auditors
-last-updated: 2026-12-05
+last-updated: 2026-12-09
 canonical-ref: .github/scripts/measure_clause_overlap.py (語数・重複・guard) / .github/scripts/scan_draft_integrity.py (候補の欄の判定)
 ---
 
@@ -35,3 +35,5 @@ measure_clause_overlap / scan_draft_integrity の出力の行の形を変えた�
 ## Audience-specific notes
 
 - 本文: 試作の節の「測定」の欄に、この報告の行をそのまま写せる。
+
+2026-12-09: 報告に「閉じた行の根拠の引用が試作で消える行（再開の候補）」を足した —— 台帳の閉じた行の「**根拠**:」の後の引用が、試作の後の草案から新しく消える行（前から消えていた行は数えない）。4 回目の読みの A の 3 つ（6.1・10.2・10.4）は閉じた行 LH-75・72・79 の根拠の語を直すので、試作を測った時点で再開の候補が出る。

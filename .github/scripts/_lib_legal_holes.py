@@ -135,7 +135,12 @@ def closed_basis_missing(text: str, clauses: dict[str, str]) -> list[str]:
     for r in rows(text):
         if "_bad" in r or not r["状態"].startswith("閉じた（効果が 1 つに決まる"):
             continue
-        for q in re.findall(r'\*"([^"]{12,}?)"\*', r["案"]):
+        # 「**根拠**:」の印が在れば、その後の引用だけが閉じた根拠 (議題 92 の (b)・2026-12-09): 読み手の案で採らなかった形の引用を
+        #   外れと数えない。印の無い行は全部の引用を照らす (移る期間に黙らない)。引用の中の \" (1.12 の \"Use\") で切れない
+        cell = r["案"]
+        mark = re.search(r"\*\*根拠\*\*\s*[:：]|根拠\s*[:：]", cell)
+        cell = cell[mark.end():] if mark else cell
+        for q in (x.replace('\\"', '"') for x in re.findall(r'\*"((?:[^"\\]|\\.){12,}?)"\*', cell)):
             frags = [" ".join(f.split()) for f in re.split(r"\s*(?:…|\.\.\.)\s*", q) if len(f.split()) >= 3]
             if frags and not all(f in flat for f in frags):
                 out.append(f"{r['LH']}: *{q[:60]}*")
@@ -467,6 +472,11 @@ def selftest_errors() -> list[str]:
                             {"1.7": "the licence arises when applied"}) != [] or not closed_basis_missing(
             head + ok.replace("| T189 | 閉じた（効果が 1 つに決まる・T189） |", '| *"words that left the draft"* T189 | 閉じた（効果が 1 つに決まる・T189） |'), cl):
         errs.append("閉じた根拠の引用の照らし")
+    marked = head + ('| LH-9 | L1 | 1.7 | x | y | 全般 | — | 読み手の案 *"words never adopted by the draft"*（採らない）。**根拠**: '
+                     '*"the \\"licence\\" arises when"* | 閉じた（効果が 1 つに決まる） |\n')
+    if closed_basis_missing(marked, {"1.7": 'the "licence" arises when applied'}) \
+            or not closed_basis_missing(marked.replace("**根拠**: ", ""), {"1.7": 'the "licence" arises when applied'}):
+        errs.append("「根拠:」の印の後の引用だけを照らす・引用の中の \\\" で切れない")
     if rows_by_reading(head + ok.replace("| y | 全般 | — | T187 |", "| 席 2（2026-12-04） | 全般 | — | T187 |", 1))[0] != {"2026-12-04": 1}:
         errs.append("読みごとの新しい行の数え")
     if no_next_step(head + ok) != ["LH-4"]:  # LH-1 は T187・LH-4 は「—」(開いている・起草の問い)
@@ -531,7 +541,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {25 - len(e)} passed / 25")
+        print(f"legal-holes self-test: {26 - len(e)} passed / 26")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)
