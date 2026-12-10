@@ -438,6 +438,8 @@ or incapable of waiver, Section 12.1 does not apply … and instead the Dedicato
 §1.10 は「機械可読な信号・プロトコル要素・ヘッダ」を広く含む書き方にしてあるが、**将来の
 標準に自動的に追随するとは主張していない**。
 
+**1.6 草案 §5.6 の T305 —— データベースの権は譲れるので、献呈者の不主張の約束は譲受人に届くかが問いになる（2026-12-10 追記・Hermes・Issue 8395・我々の読み）**: 指令 96/9 の [7 条](https://www.legislation.gov.uk/eudr/1996/9/article/7/adopted) 3 項は *"The right referred to in paragraph 1 may be transferred, assigned or granted under contractual licence."*、4 項後段は *"Protection of databases under the right provided for in paragraph 1 shall be without prejudice to rights existing in respect of their contents."* と書く（2026-12-10 に legislation.gov.uk の採択時の英文で 7 条の全文を読んだ・`rounds/2026-11-16-eu-database-directive-snapshot.txt` の [2] と一致）。英国では [1997 年規則 23 条](https://www.legislation.gov.uk/uksi/1997/3032/regulation/23/made) が CDPA 90〜93 条をデータベースの権に当て、[90 条 4 項](https://www.legislation.gov.uk/ukpga/1988/48/section/90) が承継人を縛るのは *"A licence granted by a copyright owner"* である（同日に読んだ）。1.6 草案 §5.6 末文 *"The Dedicator will not assert a right in that material against the extraction or re-utilisation of what is the Work."* の対象は献呈者の別の素材の権で、§1.6 の Covered Right（*"every right in the Work"*）ではない。約束を譲受人に及ぼす §7.2(b) と、献呈者がこの献呈に服させてしか譲らないと約す §7.5 の列は Covered Right・Patent Claim・§2.5(d) の請求が載る権利だけを名指すので、献呈者がそのデータベースを譲ると、約束は §7.2(a) の *assigns* と *to the fullest extent the law permits* の限りでしか譲受人に届かない（約束の相対効は LH-8 の根）。**逆側**: 英国で T305 が 90 条 4 項の *licence* と読まれれば善意有償の買主を除いて承継人を縛る。sui generis のデータベースの権は EU・英国など限られた法域のものである。1.4（出す版）には同じ約束が無いので、問いは 1.6 草案だけに在る。語で閉じるかは 5 人の判断。**未読**: 加盟国の実装の譲渡の条、英国の covenant と licence を分ける判例。
+
 ---
 
 ### 6a. 放棄できない報酬請求権 —— §3.2 が名指しで surrender すると書いているもの（2026-09-19 に原典で確認）
