@@ -30,8 +30,9 @@ MUTATIONS_ARCHIVE6 = [
     {
     "name": "Check 468: §2.3 (b) の末文の does not by itself show を shows へ —— 処理しただけ・起点にしただけの特徴まで許諾に入る (468u の目印)",
     "file": CURRENT_DRAFT,
-    "find": "made, does not by itself show that a",
-    "replace": "made, shows that a",
+    # 2026-12-10: 議題 108 の T193 で §2.3 の末文が *A feature is not learned or extracted from the Work merely because …* になった
+    "find": "A feature is not learned or extracted",
+    "replace": "A feature is learned or extracted",
 },
     {
     "name": "Check 444n: REUSE.toml の全 file への宣言を前の版へ戻す —— 2026-09-23〜11-08 に実際にこの状態だった (どの Check も読んでいなかった)",
