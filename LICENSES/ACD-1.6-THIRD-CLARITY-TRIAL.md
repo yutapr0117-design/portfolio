@@ -591,11 +591,17 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: 採る（2.6 だけ）。残す 6 か所は逐条に 1 行ずつ。逆側: 2.6 の *material* は、Work でない献呈者の素材（5.5(a) の語）と同じ語になる —— 2.6 の限りは「Work に含まれた部分を除いて、ほかに及ばない」で、5.5(a) と向きが揃う。
 
+**後記（議題 109・2026-12-10・5 / 0 / 0）**: 5.4(a) の *name*（出所の表示としての名・人格の権利は括弧で約束の内）と 6.2 の *personal name*（与えない）は役が違うので揃えない —— 逐条の 5.4・6.2 に「名の 2 つの型」を 1 行ずつ（採用の PR で）。
+
 ## 131. T301 —— 9.2 の切り離しの単位（台帳 LH-13・1 回目の席 2・2 回目の席 1・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 **文**: 9.2 *"A provision held invalid or unenforceable in a jurisdiction is to be reformed there …. If it cannot be reformed, it is to be treated as severed there only …"*
 **隙**: *provision* が条か文か句かを言わず、無効の句が条ごと落ちる読み（BGB 306 条 2 項 —— 無効の条を法律の規定で置き換える）。
 **形**: *"A provision"* → *"A Section, or any part of one,"*（+4）。
 **本文の推し**: 採る。逆側: 単位を細かくすると、残った部分が元の目的と違う働きをする読み —— *"while preserving its purpose"* が受ける。
+
+**反例を受けた見直し（ドシエ・2026-12-10）**: *"A Section, or any part of one"* だと 1 語（*not*）だけを切り離す読みが立ち、切り離しの第 2 文に目的の限りが掛からない —— **直した形** *"A Section, or any part of one that can stand alone,"*（+9）。
+
+**前例（採掘・承認済み 56 本・写しは PR 8362 の後）**: 切り離しの文は 19 本。*provision* を単位にするのが 17 本（うち APSL-2.0・Watcom-1.0 は *"any provision of this License, or portion thereof"*）。GPL-2.0・LGPL-2.1 の *"If any portion of this section is held invalid … the balance of the section is intended to apply"* が最も近い。15 本は *"reformed only to the extent necessary"* の型。一部を単位にするのは 4 本 —— 前例は在る（有利）。逆側: 多数は *provision* のまま。
 
 ## 132. T302 —— 1.11 の *the Work* が寄与者にとって何か（台帳 LH-20・1 回目・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 **文**: 1.11 *"submitted … for inclusion in the Work, to a Dedicator, repository, or forum, in each case one that offers the Work"*
@@ -603,12 +609,16 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **形**: *"for inclusion in the Work of a Dedicator, to that Dedicator or to a repository or forum that offers that Work, to the public …"*（+3 前後・形は測る）。
 **本文の推し**: 採る。逆側: 献呈者が複数いるプロジェクトで、どの献呈者の Work かを提出者が知らない —— 通知の場が名指す Work で足りる。
 
+**反例を受けた見直し（ドシエ・2026-12-10）**: LICENSE の file だけを置いた新しい repository への最初の寄与は、まだ献呈者の Work が無いので Contribution にならない —— **直した形** *"for inclusion in the Work of a Dedicator or in material offered with a notice of this Dedication, to a Dedicator, repository, or forum that offers that Work or material"*（+11）。
+
 ## 133. T303 —— 5.5(a) が献呈者自身の Result の条件を 2.2・2.4・2.5(a) からも守るか（台帳 LH-29・1 回目・他の AI PR 8160・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 **文**: 5.5 *"Sections 2.5(d), 5.1, and 5.2 do not reach: (a) the Dedicator's rights in material, other than the Work, that the Dedicator makes or makes available, including a Result"*
 **隙**: 5.5 は 2.5(d)・5.1・5.2 だけを外すので、2.2・2.4・2.5(a) が献呈者のモデルの権利を許諾・約束に入れる読み。
 **読み**: 2.2 と 2.5(a) は Covered Rights（1.5 —— Work の中の権利）だけを扱い、Result の中の献呈者の別の権利は Covered Rights でない —— 2 条は Result の権利に届かない。ただし語で言っていない。
 **形**: 5.6 の末に *"Section 2 reaches such material only as to a copy of the Work it contains."*（+12）。
 **本文の推し**: 採る（効果は同じ・語で言う）。逆側: 2.3 の特許の許諾は Result の実施に届く（*practise … any Result*）—— この文は 2.3 を狭めない形にする要がある（「Section 2」を「Sections 2.1, 2.2, and 2.5(a)」に —— 測る）。
+
+**反例を受けた見直し（ドシエ・2026-12-10）**: 本文の「Sections 2.1, 2.2, and 2.5(a) … only as to a copy of the Work」は、2.2 の *any adaptation* と、写しでない形で Work の表現を具えた Result（翻案・学習で具えたもの）を外す —— **直した形**（ドシエ）*"Section 2 grants, surrenders, or covenants nothing as to a right in such material other than a Covered Right."*（T305 と合わせて +40）—— 権利の種類で言うので、Result に入った Work の表現は Covered Right の側に残り、2.3 の特許の許諾（Covered Right でない）も狭めない。
 
 ## 134. T304 —— 6.1 の「献呈者以外の者の権利に影響しない」と、本文の文の上の許し（10.3・10.5）（台帳 LH-39・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 **文**: 6.1 *"This Dedication affects no right held by a person other than the Dedicator, except as Sections 2.5(d) and 7.2 state"* / 10.3 *"without permission from or notice to the authors of this Dedication"* / 10.5 *"Anyone may copy and distribute this text verbatim."*
@@ -619,6 +629,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **前例**:
 - 承認済み 8 本（GPL-2.0・GPL-3.0・LGPL-2.1・LGPL-3.0・AGPL-3.0・Artistic-2.0・OLDAP-2.8・LPPL-1.3c）が文書の写しを許す文を持つ（*"Everyone is permitted to copy and distribute verbatim copies of this license document"* の型 —— ACD の 10.5 と同じ型）。7 本は冒頭（本文の 0〜1% の位置・著作権表示の直後）、OLDAP-2.8 だけ末尾（98% の位置・*"Permission to copy and distribute verbatim copies of this document is granted."*）。LPPL-1.3c は *"Everyone is allowed to distribute verbatim copies of this license document, but modification of it is not allowed"*（copy の語が無い）。どれも条項の中ではない。
 - 逆側: 6.1（他人の権利に影響しない）との関係を書く例は無い —— T304 の 6.1 の例外に 10.3・10.5 を足す形は新しさの不利。
+
+**反例を受けた見直し（ドシエ・2026-12-10）**: 6.1 の例外に 10.3・10.5 を並べると、献呈者の献呈が本文の作者・Steward の権利に影響する形になり、層が混ざる —— **直した形**: 6.1 は変えず、10.7 の末に *"Section 6.1 does not limit the permissions in Sections 10.3 and 10.5, which the authors of this text give."*（+19）。
 
 ## 135. T305 —— 5.6 の Work を含む素材が、更新を続けるデータベースとして自分の sui generis の権利を持つ（台帳 LH-46・1 回目の席 3・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 **文**: 5.6 *"A copy of any part of the Work contained in that material remains the Work, and nothing in Section 5.5 lets the terms or measures it names restrict what may be done with that copy."*
@@ -635,6 +647,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **形**: 2.1 の第 1 文の後に補いの席の *"The surrender transfers no right to any person."*（+7）。
 **本文の推し**: 採る（一部だけ閉じる）。逆側: 法が放棄を認めない所で 2.2 の許諾に落ちると、許諾は移転の規律（書面・期限）に当たりうる —— 語で閉じない（L4・LH-11 の隣）。
 
+**前例（採掘）**: 放棄が誰にも権利を移さないと言う承認済みの文は 0 本、CC0 にも無い —— 新しさの不利。逆側の読み: 文の無い 56 本でも放棄・許諾が移転と読まれた記録は見ていない（採掘の数えは文の在る無しで、読まれ方は数えていない）。
+
 ## 137. 議題 108 の束（議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 
 | T | 条 | 語の差 | 台帳 | 本文の推し |
@@ -650,3 +664,6 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 | T306 | 2.1 | +8 | LH-102 | 採る（一部だけ閉じる） |
 
 計 **+74 → 5,152 語**（5,078 から・80 桁の外 0）。台帳の本文の種 14 行のうち 12 行をこの束が受け、LH-25（同じ事柄の組）・LH-17（準拠法）は統合の束 4（政策）。**5 回目の前に閉じきる行と「残る」へ移す行**: 語で閉じる見込み —— LH-2・35・32・23・50・49・13・20・29・39・46（11）／一部だけ閉じて残る —— LH-102（移転の規律の層は L4）・LH-46 の法の層（指令の権利そのもの）は「残る（語で閉じない）」の部分を持つ。突き合わせ（ドシエ）が権威。
+
+**見直しの後の束（2026-12-10）**: T301 +9・T302 +11・T303+T305 +40・T304 +19（10.7 へ）に替わり、**計 +105 → 5,183 語**（前の +74 から +31・80 桁の外 0）。4.2 の T265（申込みは失効しない）の逆側に、ケベック民法 1392 条（申込者の死亡・破産で申込みが失効 —— 別の AI の PR 8361 の写し）を米 Restatement §48 と並べる —— 語で外せるかは読んだ条では答えが出ない（採用の後の逐条 4.2 の行に）。
+
