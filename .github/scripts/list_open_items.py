@@ -20,6 +20,8 @@
   10. SELF-AUDIT の 🔴 の項で「**1.4 草案で閉じた（…）**」の印の無いもの (「**起草では閉じない**」は起草の外として別の状態)、
      試作の文書の「先に登録する反例」で「**反例の結果**」の段の無いもの (印の語は 1c が決めた・2026-11-16)。
   11. --advisory を付けると、consistency を回して ADVISORY の警告を足す (重い・約 2 分)。
+  12. GitHub で開いている issue と PR (gh で読む・2026-12-10 のオーナーの依頼「issue も PR も常に 0 に」)。gh が無いか
+     認証が無い所 (CI) では「数えていない」と 1 行で名指す (0 と言わない)。
 **担当の候補** は役の名で出す (目安): 本文・ドシエ (register と B と反例)・統合 (入口と手順)・採掘 (未読と合成)・機械層。
 内部の割り振りは 2026-11-15 の 5 人のセッションの名 (本文 = 1c、ドシエ = 30、統合 = 50、採掘 = 2f、機械層 = 9b) で書かれているが、
 セッションの名はセッションが替わるたびに古くなるので、表に出す所 (table) で担当の欄だけを役の名へ読み替える (2026-11-27・7e の依頼)。
@@ -478,6 +480,37 @@ ROLE_OF = {"1c": "本文", "30": "ドシエ", "50": "統合", "2f": "採掘", "9
 _ROLE_RE = re.compile(r"(?<![0-9A-Za-z#§.])(" + "|".join(ROLE_OF) + r")(?![0-9A-Za-z.])")
 
 
+def github_rows(issues: list[dict], prs: list[dict]) -> list[tuple[str, str, str, str]]:
+    """gh の JSON (issue: number・title、PR: number・title・headRefName) を一覧の行にする。担当の候補は branch の頭 (役の名でなく
+    作った人の印 —— セッションの名は替わるので、統合が読み替える)。
+
+    >>> github_rows([{"number": 7, "title": "持ち越し: 468ah の mutation"}],
+    ...             [{"number": 9, "title": "feat: x", "headRefName": "c203/x-1210"}])
+    [('issue #7', '開いている issue', '持ち越し: 468ah の mutation', '統合 (閉じる PR に Closes #N)'), ('PR #9', '開いている PR', 'feat: x', 'c203 (列)')]
+    """
+    out = [(f"issue #{i['number']}", "開いている issue", i["title"][:100], "統合 (閉じる PR に Closes #N)") for i in issues]
+    out += [(f"PR #{x['number']}", "開いている PR", x["title"][:100], f"{x.get('headRefName', '').split('/')[0] or '?'} (列)") for x in prs]
+    return out
+
+
+def github_items() -> list[tuple[str, str, str, str]]:
+    """GitHub の開いている issue と PR (オーナーの依頼「issue も PR も常に 0 に」・2026-12-10・採掘と機械層の提案)。gh が読めなければ、
+    0 と言わずに「数えていない」の 1 行を返す (無いと黙る gate にしない)。"""
+    import json
+    import subprocess
+    try:
+        rows = []
+        for kind, fields in (("issue", "number,title"), ("pr", "number,title,headRefName")):
+            cp = subprocess.run(["gh", kind, "list", "--state", "open", "--limit", "200", "--json", fields], cwd=ROOT,
+                                capture_output=True, text=True, timeout=30)
+            if cp.returncode != 0:
+                raise RuntimeError(cp.stderr.strip()[:80] or f"rc={cp.returncode}")
+            rows.append(json.loads(cp.stdout or "[]"))
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
+        return [("gh", "数えていない", f"gh で issue と PR を読めない ({exc}) —— 0 とは言わない", "統合 (gh の在る手元で回す)")]
+    return github_rows(*rows)
+
+
 def as_role(who: str) -> str:
     """担当の欄のセッションの名を役の名へ (「材料は 30」→「材料は ドシエ」)。項目や内容の欄には当てない (30 日・§30 などを壊す)。"""
     return _ROLE_RE.sub(lambda m: ROLE_OF[m.group(1)], who)
@@ -535,7 +568,8 @@ def main(argv: list[str]) -> int:
               ("合議の記録の議題番号の抜け", agenda_gap_items()),
               ("オーナーにしかできない行為", owner_items()), ("法律家と実務家への問い（未回答）", question_items()),
               ("法的解釈の台帳で手を打てる行（§18 の法源・② の未着手・③ の行き先なし、§19 の開いている試作）", legal_uncertainty_items()),
-              ("閉じた印の無い SELF-AUDIT の 🔴 と、答えの記録の無い先に登録した反例", candidate_items())]
+              ("閉じた印の無い SELF-AUDIT の 🔴 と、答えの記録の無い先に登録した反例", candidate_items()),
+              ("GitHub で開いている issue と PR（オーナーの依頼: 常に 0）", github_items())]
     if advisory is not None:
         groups.append(("ADVISORY の警告", advisory))
     groups.append(("外部に依る register の行（EXTERNAL・我々の側でできることは行の「潰し方」に在る）", external))
