@@ -65,12 +65,29 @@ LGPL-3.0-only            0   1   0   1
 RPL-1.5                  0   0   1   0
 TOTAL (of 56)            2   4   3   3
 ----- end counts -----
+----- counts B (script; the same bytes; a promise or statement about transferees, successors or heirs, looked for with
+      "transferee(s)", "successor(s)", "assignee(s)", "binding upon", "subscribe to the obligations" and "subject to this
+      License/Agreement", then read; T = the licensor undertakes to have transferees take on its obligations; H = the
+      dedication is said to be made to the detriment of heirs and successors; the other hits were not about the
+      licensor's rights: LGPL-2.1 "successor of the GNU Library Public License", CECILL-2.1's warranty "binding upon
+      itself") -----
+licence                  T   H
+CECILL-2.1               1   0
+Unlicense                0   1
+TOTAL (of 56)            1   1
+----- end counts B -----
 
 WHAT THE COUNTS SHOW AND DO NOT SHOW. The earlier "0 of 56" is wrong. Two approved texts have the licensor itself
 undertake not to enforce or waive the exercise of a right: CECILL-2.1 (patents, with a duty to bind transferees) and
 EUPL-1.2 (moral rights, to the extent allowed by law). Four more have the person who conveys the work waive the legal
 power to forbid circumvention (GPL-3.0, LGPL-3.0, AGPL-3.0, CAL-1.0). None of these texts names such a term in its
-limitation of liability to keep it outside the limitation; CECILL-2.1 8.2 limits the Licensor's liability "to the
-commitments made under this Agreement", which can be read either to include or to leave untouched an undertaking
-like the one in its patent clause. So a non-assertion term has approved ancestry, but keeping it outside a limitation
-of liability, as T308 does, still has none. The 56 texts are not every OSI-approved licence.
+limitation of liability to keep it outside the limitation. CECILL-2.1 8.2 limits the Licensor's liability "to the
+commitments made under this Agreement", and has two readings: (i) the liability for breaching a commitment, such as
+the undertaking in its patent clause, stays, because it is a liability "to the commitments"; (ii) the clause only
+bounds the scope of liability to what the Agreement commits to, and says nothing either way about a breach of the
+undertaking. The text does not choose between them. So a non-assertion term has approved ancestry, but keeping it outside a limitation
+of liability, as T308 does, still has none. Counts B: one approved text, CECILL-2.1, has the licensor undertake to
+bind transferees (of its patents) to its obligations -- an ancestor for a promise of the kind in Section 7.5 of the 1.6
+draft, limited to patents; the transfer-covenant count of 2026-12-05 looked at seven texts and did not include it.
+The Unlicense's "to the detriment of our heirs and successors" says what the dedication does, not what the author
+promises. The 56 texts are not every OSI-approved licence.
