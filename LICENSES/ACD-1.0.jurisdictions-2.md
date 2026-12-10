@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-09
+last-updated: 2026-12-10
 reachable-via: ACD-1.0.jurisdictions.md
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目・共通の構造と他の法域) / LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.4.txt (確定した本文)
 ---
@@ -74,6 +74,8 @@ s. 80(1): 録音物に収められた音楽著作物・その実演・それら�
 **条文そのものの照合（2026-12-08・Muse）**: 上の各段が「我々は読んでいない」としていた s. 14(2) と s. 57(1)・(3) を、Justice Laws の条文ページで直接読んだ。s. 14(2) は *“Nothing in subsection (1) shall be construed as applying to the assignment of the copyright in a collective work or a licence to publish a work or part of a work as part of a collective work.”* であり、別の AI の転記と逐語で一致した。s. 14(1) も併せて読み、復帰権の段の要約（遺言以外の譲渡・権利の付与は死後 25 年を超えて効かず、復帰権は反対の合意にかかわらず遺産に帰属し、その処分の合意は無効）と一致した。s. 57(1) は、登録には譲渡・許諾の文書の原本・認証謄本または登録官が満足するその他の証拠と、規則で定める手数料を求めるとし、s. 57(3) は *“unless the prior assignment or licence is registered in the manner prescribed by this Act before the registering of the instrument under which the subsequent assignee or licensee claims”* と、先行する譲渡・許諾が後の取得者の依拠する文書の登録より前に登録されている場合を例外として残す —— 方式と登録の段が「転記に依る」としていた例外の語は、条文そのもので確かめられた。**版と範囲の限り**: s. 57 のページは “Act current to 2026-11-12 and last amended on 2024-11-07” と表示する版で読んだ。s. 14 のページは、取得した写しのクロール日（2026-08-10）しか本照合では確かめられず、現行性の表示は確認していないので、s. 14 については「現行」とは書かない。s. 6・s. 12 は本照合でも読んでいない（王室著作権と存続期間の段の限りは従前のまま）。
 
 **条文そのものの照合 2（2026-12-08・Muse）**: 前段の照合が「読んでいない」と残した s. 6 と s. 12 を、Justice Laws の条文ページで直接読んだ。s. 6 は *“Except as otherwise expressly provided by this Act, the term for which copyright subsists is the life of the author, the remainder of the calendar year in which the author dies, and a period of 70 years following the end of that calendar year.”* であり、存続期間の段の要約（著作者の生存中、死亡した暦年の残り、その後 70 年）と一致した。したがって復帰権の段の「戻る期間は死後 25 年から死後 70 年まで」という計算は、一般則（s. 6）が適用される著作物については条文そのもので裏付けられた（個別の著作物に別段の期間規定が当たる場合はその限りでない）。s. 12 は *“where any work is, or has been, prepared or published by or under the direction or control of Her Majesty or any government department, the copyright in the work shall, subject to any agreement with the author, belong to Her Majesty”* とし、その期間は *“the remainder of the calendar year of the first publication of the work and for a period of fifty years following the end of that calendar year”* である —— 王室著作権の段の要約（作成と公表の二つの経路、著作者との合意に従うこと、期間は最初の公表の年の残りとその後 50 年）と一致した。**版と範囲の限り**: 本照合で取得した写しのクロール日は s. 6 が 2026-11-12、s. 12 が 2026-11-21 であり、ページの現行性表示は本照合では確認していないので、両条について「現行」とは書かない。*Keatley Surveying v. Teranet* の判決本文は引き続き未読である。
+
+**条文そのものの照合 3（2026-12-10・Muse）**: 上の各段が「我々は条を読んでいない」としていた s. 82 と s. 86 を、Justice Laws の条文ページで直接読んだ。s. 82(1) は *“Every person who, for the purpose of trade, manufactures a blank audio recording medium in Canada or imports a blank audio recording medium into Canada (a) is liable, subject to subsection (2) and section 86, to pay a levy to the collecting body on selling or otherwise disposing of those blank audio recording media in Canada”* とし、(2) は輸出されることが販売・処分の条件である媒体には賦課金が掛からないとする —— 私的複製の段の読み（取引のための製造・輸入者が、s. 86 を留保して、販売・処分の際に賦課金を払う）と一致した。s. 86(1) は、知覚障害者を代表する団体・協会・法人への販売・処分には賦課金が掛からないとし、(2) は当該団体が製造者・輸入者以外の者から購入した場合に徴収団体が払い戻すこと、(3) は登録制度を定める規則がある場合の読み替えを定める —— s. 82(1) が留保する section 86 の中身はこの免除・払戻しである。**版と範囲の限り**: 取得した写しのクロール日は s. 82 が 2026-11-13、s. 86 が 2026-08-04 であり、ページの現行性表示は本照合では確認していないので、両条について「現行」とは書かない。s. 81 は本照合でも読んでいない（報酬を受ける権利の読みの限りは従前のまま）。
 
 ## 8b. その他の法域（続き）
 
