@@ -159,7 +159,11 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       recipients than ACD-1.0, which asked for no notice. A contributor's
       narrowing statement withholds all of it (item 1.6-67); the notice of a
       place must be shown to the person submitting (item 1.6-68). Narrower for
-      recipients than ACD-1.0 as to a careless or unseen statement.
+      recipients than ACD-1.0 as to a careless or unseen statement. A person who
+      only passes on material with another person's notice does not apply the
+      Dedication to it, and a first contribution to material offered with a
+      notice counts (items 1.6-71 and 1.6-73). Lighter for such a person than
+      ACD-1.0's Section 2.6; wider for recipients as to a first contribution.
 
    7. Section 2.1, third sentence (items 1.5-26 and 1.6-6; ACD-1.5 and this
       draft): the right to remuneration surrendered is one "under the Covered
@@ -403,7 +407,11 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       by implication beyond what its words give, and excludes no licence that
       the law implies from the Dedicator's own supply of the Work or anything
       else (item 1.6-66). Wider for recipients than ACD-1.0, whose Section 2.7
-      reached only rights the Dedicator holds.
+      reached only rights the Dedicator holds. Section 2 reaches other material
+      of the Dedicator only through a Covered Right, the Dedicator will not
+      assert a database right in it against extracting what is the Work, and the
+      surrender transfers no right (items 1.6-73 and 1.6-74). Wider for
+      recipients than ACD-1.0 as to such a database.
 
   21. Section 6.3, second sentence (item 1.5-14; ACD-1.5): omitting attribution
       alone is not a false statement. ACD-1.0's Section 11.3 had no such
@@ -531,7 +539,9 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       15.1, which spoke of the widest permission. No reformation narrows a
       permission beyond what the law of the place requires (item 1.6-65);
       ACD-1.0's Section 15.4 reformed to the minimum extent. Wider for
-      recipients.
+      recipients. A Section, or any part of one that can stand alone, is
+      reformed or severed (item 1.6-72); ACD-1.0's Section 15.4 spoke of a
+      provision. The same in effect.
 
   28. Section 10.1 (items 1.5-22 and 1.6-16; ACD-1.5 and this draft): the
       suggested notice says that the work is provided as is, and points to
