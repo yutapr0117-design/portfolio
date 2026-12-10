@@ -626,6 +626,15 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 468ag: 逐条の冊から 7.4 の行の T204 の名指しを外す —— 主表で草案へ入れた試作が逐条の冊に出ない形 (2026-12-10・#8391 が"
+            "消した鳴り残りの 1 件を戻す。逐条の冊が議題 97 で止まっていた型)",
+    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-CLAUSE-REFERENCE-DRAFT.md",
+    "find": "7.4 の句は T204 を含む —— 定義語の揺れの試作 T204 の 7.4 の分",  # 同じ文に 2 度出る (片方だけ外すと鳴らない)
+    "replace": "7.4 の句は定義語の揺れを含む —— 定義語の揺れの試作の 7.4 の分",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
