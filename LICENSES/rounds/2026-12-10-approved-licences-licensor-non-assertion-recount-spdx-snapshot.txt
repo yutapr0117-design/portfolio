@@ -1,0 +1,76 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, fetched from the main branch (whose head at the time of the fetch was
+        cc4fe1ac462bd3ad3c81a07234baf7d9541ee871, 2026-11-25T23:43:02Z).
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: 2026-12-06 by bc76ee, with `gh api` (raw content): all 56 files between 09:57:34 and 09:58:01 UTC (from main);
+        the same bytes as rounds/2026-12-06-approved-licences-burden-made-available-registration-spdx-snapshot.txt.
+        Counted on 2026-12-10 by the script below, which ran before 06:56:17 UTC (date -u).
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with the files' line
+        numbers. The counts were made by a script over the same bytes (whitespace collapsed, case ignored), not by a
+        model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. Agenda 108 of the 1.6 draft adopted T308 (Section 5.6's covenant not to assert a database right
+against extraction of the Work joins the covenants that Section 8.2(c) keeps outside the limitation of liability and
+that Section 7.4 lets recipients rely on). Mining wrote on 2026-12-10 that approved texts have no covenant by the
+licensor not to assert its rights (0 of 56), counting only "will not assert", "agrees not to assert" and "covenant not
+to sue". The integration session re-applied other wordings to the same bytes and found such terms. This file counts
+again with the wider vocabulary and CORRECTS that 0.
+
+----- begin verbatim: CECILL-2.1, lines 187-191 (Article 5, Scope of rights granted: the Licensor undertakes not to enforce its patents) -----
+components, the Licensor undertakes not to enforce the rights granted by
+these patents against successive Licensees using, exploiting or
+modifying the Software. If these patents are transferred, the Licensor
+undertakes to have the transferees subscribe to the obligations set
+forth in this paragraph.
+----- end verbatim -----
+
+----- begin verbatim: EUPL-1.2, lines 48-49 (Section 2, Scope of the rights granted by the Licence: the Licensor waives the exercise of moral rights) -----
+In the countries where moral rights apply, the Licensor waives his right to exercise his moral right to the extent allowed
+by law in order to make effective the licence of the economic rights here above listed.
+----- end verbatim -----
+
+----- begin verbatim: GPL-3.0-only, line 73 (Section 3, Protecting Users' Legal Rights From Anti-Circumvention Law: the conveyor waives that legal power) -----
+When you convey a covered work, you waive any legal power to forbid circumvention of technological measures to the extent such circumvention is effected by exercising rights under this License with respect to the covered work, and you disclaim any intention to limit operation or modification of the work as a means of enforcing, against the work's users, your or third parties' legal rights to forbid circumvention of technological measures.
+----- end verbatim -----
+
+----- begin verbatim: CAL-1.0, lines 199-203 (Section 4.2.3, No Legal or Contractual Measures that Limit Access: You waive the legal power to forbid circumvention) -----
+You may not contractually restrict a Recipient's ability to
+independently exercise the permissions granted under this License. You
+waive any legal power to forbid circumvention of technical protection
+measures that include use of the Work, and You waive any claim that
+the capabilities of the Work were limited or modified as a means of
+----- end verbatim -----
+
+----- begin verbatim: CECILL-2.1, lines 376-377 (Article 8.2: the limitation of liability, which names no such covenant) -----
+8.2 The Licensor's liability is limited to the commitments made under
+this Agreement and shall not be incurred as a result of in particular:
+----- end verbatim -----
+
+----- counts (script; approved texts only; only licences with a 1 are listed, the others have 0 in every column;
+      L = the licensor's own undertaking not to enforce, or waiver of the exercise of, a substantive right ("Licensor
+      undertakes not to enforce", "Licensor waives his right to exercise"); D = the person who conveys or distributes
+      waives the legal power to forbid circumvention of technological measures; J = a waiver of a jury trial (procedure,
+      not a covenant not to assert a right; listed only to show it was looked at and set aside); N = the three wordings
+      of the first count ("will not assert", "agree(s) not to assert", "covenant(s) not to sue"), which in GPL-3.0,
+      LGPL-3.0 and AGPL-3.0 appear only inside the definition of "patent license") -----
+licence                  L   D   J   N
+AGPL-3.0-only            0   1   0   1
+CAL-1.0                  0   1   0   0
+CECILL-2.1               1   0   0   0
+CPL-1.0                  0   0   1   0
+EPL-1.0                  0   0   1   0
+EUPL-1.2                 1   0   0   0
+GPL-3.0-only             0   1   0   1
+LGPL-3.0-only            0   1   0   1
+RPL-1.5                  0   0   1   0
+TOTAL (of 56)            2   4   3   3
+----- end counts -----
+
+WHAT THE COUNTS SHOW AND DO NOT SHOW. The earlier "0 of 56" is wrong. Two approved texts have the licensor itself
+undertake not to enforce or waive the exercise of a right: CECILL-2.1 (patents, with a duty to bind transferees) and
+EUPL-1.2 (moral rights, to the extent allowed by law). Four more have the person who conveys the work waive the legal
+power to forbid circumvention (GPL-3.0, LGPL-3.0, AGPL-3.0, CAL-1.0). None of these texts names such a term in its
+limitation of liability to keep it outside the limitation; CECILL-2.1 8.2 limits the Licensor's liability "to the
+commitments made under this Agreement", which can be read either to include or to leave untouched an undertaking
+like the one in its patent clause. So a non-assertion term has approved ancestry, but keeping it outside a limitation
+of liability, as T308 does, still has none. The 56 texts are not every OSI-approved licence.
