@@ -252,6 +252,30 @@ def negated_condition_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
     return out
 
 
+EXCEPTION = re.compile(r"\b(?:except(?: as (?:to|in))?|other than(?: as)?|save as|unless|but not)\b[^.;]{0,80}?\bSections? (\d+\.\d+)", re.I)
+
+
+def exception_cycles(flat: dict[str, str]) -> list[tuple[str, str]]:
+    """(s) 2 つの条が互いを例外として名指す組 (A は「B が述べる場合を除き」・B は「A が述べる場合を除き」) —— どちらの例外が先に
+    効くかを本文が決めず、読みが循環する (2026-12-10・議題 108 の T192 (a′) にドシエが当てた反例: 10.4 の *other than as Section
+    10.2 states* と 10.2 の T289 *Except as to a statement that Section 10.4 describes*)。Check 468af (ADVISORY) が 0 を保つ。
+    優先の語 (subject to / notwithstanding) の循環は (j) が見る。
+
+    >>> exception_cycles({'10.2': 'Except as to a statement that Section 10.4 describes, a notice adds nothing.',
+    ...                   '10.4': 'Each person applies it, other than as Section 10.2 states.'})
+    [('10.2', '10.4')]
+    >>> exception_cycles({'10.2': 'Except as to a statement that Section 10.4 describes, a notice adds nothing.',
+    ...                   '10.4': 'Each person applies it, other than to material passed on; see Section 10.2.'})
+    []
+    """
+    edges: dict[str, set[str]] = {}
+    for k, v in flat.items():
+        for m in EXCEPTION.finditer(v):
+            if m.group(1) != k.split("(")[0]:
+                edges.setdefault(k, set()).add(m.group(1))
+    return sorted({tuple(sorted((a, b))) for a, rs in edges.items() for b in rs if a in edges.get(b, set())})
+
+
 def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     """(k) 責任を外す条が、同じ節のどの条も例外として名指していない Dedicator の約束の条 (問い 9 (a) の型)。
     Check 468ab が 0 を保つ (T83・T88 で 0 にした)。参照だけでは例外・優先関係を証明しない。
@@ -475,6 +499,9 @@ def main(argv: list[str]) -> int:
         for k in prom_q:
             if k not in restated:
                 found["q"].append(f"§{k}: Dedicator の約束の条なのに、承継人を縛ると言い直す文（{', '.join('§' + x for x in sorted(restated))} を名指す）に無い")
+    # (s) 互いを例外として名指す組 (Check 468af が 0 を保つ・ADVISORY)
+    for a, b in exception_cycles(flat):
+        found["s"].append(f"⚠ §{a} ⇄ §{b}: 互いを例外として名指す —— どちらの例外が先に効くかを本文が決めない")
     # (r) 否定の条件が or の並びに掛かる (Check 468ab が 0 を保つ)
     for k, c in negated_condition_hits(flat):
         found["r"].append(f"§{k}: 「{c[:120]}」 —— 否定が or の並びの両方に掛かるか片方か")
@@ -503,6 +530,7 @@ def main(argv: list[str]) -> int:
              "n": "指示の限定詞 (these / those / such) の名詞が同じ条のその前に無い",
              "o": "同じ働きの除外が片方にだけ (同じ節の約束の項どうしの除外の食い違い)",
              "q": "承継人を縛ると言い直す文 (the persons Section 2.8 names) に名指されない約束",
+             "s": "互いを例外として名指す 2 つの条 (except / other than as / unless … Section N.M の輪)",
              "r": "否定の条件が \"X or Y\" に掛かる (両方か片方か)"}
     for typ, name in names.items():
         xs = found.get(typ, [])
