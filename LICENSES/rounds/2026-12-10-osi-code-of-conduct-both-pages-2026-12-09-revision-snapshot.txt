@@ -1,0 +1,164 @@
+Source: https://opensource.org/code-of-conduct ("Code of Conduct for OSI Mailing Lists")
+        https://opensource.org/codeofconduct
+Retrieved: 2026-12-10 by the integration session's daily fetch (.github/scripts/fetch_osi_watch.py, which stores each
+        page's bytes as returned): /code-of-conduct at 03:48:09 UTC and /codeofconduct at 03:48:18 UTC (file mtimes,
+        12:48 JST). The 2026-12-09 fetch of the same tool (01:03:38 and 01:03:47 UTC) is used for the comparison.
+        Raw HTML sha256 (2026-12-10): code-of-conduct 655541bf353d0518cc4ac30f2dff2f606e996ca90df7767c92fef138759b524c
+                                      codeofconduct   a40a57a17a4205c07d2a4ba2c04cf00d0e4ee16240fe8a4d0a3a4849c797773a
+        The tool's own content-sha256 (over its extracted content): code-of-conduct 2205017510…ea148,
+        codeofconduct 0c82d960f2…32590 (both in the fetch's summary.json).
+Page self-reports (2026-12-10): "Page created on February 6, 2013 | Last modified on December 9, 2026" (/code-of-conduct)
+        and "Page created on November 19, 2007 | Last modified on December 9, 2026" (/codeofconduct).
+Form: The bodies below are TEXT EXTRACTED BY A SCRIPT from those bytes (no model in between): script, style, svg and
+        noscript removed, block tags turned into line breaks, HTML entities decoded, runs of spaces collapsed. Each body
+        begins at the page's own "Page created on" line and ends immediately before the site footer that starts with
+        "Get involved" -- the same cut as rounds/2026-09-13-osi-code-of-conduct-pre-update-snapshot.txt and
+        rounds/2026-09-15-osi-mailing-list-code-of-conduct-snapshot.txt. CONTROL: the 2026-12-09 body of /codeofconduct
+        cut this way equals the 2026-09-13 snapshot word for word; the 2026-12-09 body of /code-of-conduct equals the
+        2026-09-15 snapshot except that the September file kept HTML entities (&#8217;, &#8211;) undecoded.
+
+WHY THIS FILE EXISTS. On 2026-09-09 the OSI moderators wrote that the Code of Conduct would be updated to better reflect
+the use of AI (rounds/2026-09-09-license-review-osi-moderators-observed.txt). Both pages now say they were modified on
+2026-12-09. The owner's plan is to take any rule revision into the version that is submitted. This file keeps the
+revised text and what changed.
+
+----- changes from the 2026-12-09 fetch to the 2026-12-10 fetch (script; the same on both pages) -----
+/code-of-conduct:
+  - Page created on February 6, 2013 | Last modified on May 4, 2023
+  + Page created on February 6, 2013 | Last modified on December 9, 2026
+  - 1. List members are often busy people. As a result, we value concision and clarity. Emails that are brief and to the point take more time to write, but are repaid many times over when other members of the list make the same effort.
+  + 1. List participants are often busy people. As a result, we value concision and clarity. Emails that are brief and to the point take more time to write, but are repaid many times over when other participants of the list make the same effort.
+  - 3. New members are welcome, but should be careful to respect the time and energy of long-time list members by doing research in FAQs and with search engines before asking questions.
+  + 3. New participants are welcome, but should be careful to respect the time and energy of long-time list participants by doing research in FAQs and with search engines before asking questions.
+  - 1. List discussions often involve interested parties. We expect participants to be aware when they are conflicted due to employment or other projects they are involved in, and disclose those interests to other project members.
+  + 1. List discussions often involve interested parties. We expect participants to be aware when they are conflicted due to employment or other projects they are involved in, and disclose those interests to other project participants.
+  - Most members of the OSI community always comply with this code, not because of the existence of the code, but because they have long experience participating in open source communities where the conduct described above is normal and expected. However, failure to observe the code may be grounds for reprimand, probation, or removal from the lists.
+  + Most participants of the OSI community always comply with this code, not because of the existence of the code, but because they have long experience participating in open source communities where the conduct described above is normal and expected. However, failure to observe the code may be grounds for reprimand, probation, or removal from the lists.
+  - * *Direct contact*: it is always appropriate to email a list member, mention that you think their behavior was out of line, and (if necessary) point them to this document.
+  - * *On-list*: discussing conduct on-list, either as part of another message or as a standalone thread, is always acceptable. Note, though, that approaching the person directly can be better, as it tends to make them less defensive, and it respects the time of other list members, so you probably want to try direct contact first.
+  + * *Direct contact*: it is always appropriate to email a list participant, mention that you think their behavior was out of line, and (if necessary) point them to this document.
+  + * *On-list*: discussing conduct on-list, either as part of another message or as a standalone thread, is always acceptable. Note, though, that approaching the person directly can be better, as it tends to make them less defensive, and it respects the time of other list participants, so you probably want to try direct contact first.
+  - 1. Chapter 6 of Producing OSS, by alumnus OSI board member Karl Fogel, describes common best practices for mailing list participation,
+  + 1. Chapter 6 of Producing OSS, by alumnus OSI board director Karl Fogel, describes common best practices for mailing list participation,
+/codeofconduct:
+  - Page created on November 19, 2007 | Last modified on November 2, 2023
+  + Page created on November 19, 2007 | Last modified on December 9, 2026
+  - List members are often busy people. As a result, we value concision and clarity. Emails that are brief and to the point take more time to write, but are repaid many times over when other members of the list make the same effort.
+  + List participants are often busy people. As a result, we value concision and clarity. Emails that are brief and to the point take more time to write, but are repaid many times over when other participants of the list make the same effort.
+  - New members are welcome, but should be careful to respect the time and energy of long-time list members by doing research in FAQs and with search engines before asking questions.
+  + New participants are welcome, but should be careful to respect the time and energy of long-time list participants by doing research in FAQs and with search engines before asking questions.
+  - List discussions often involve interested parties. We expect participants to be aware when they are conflicted due to employment or other projects they are involved in, and disclose those interests to other project members.
+  + List discussions often involve interested parties. We expect participants to be aware when they are conflicted due to employment or other projects they are involved in, and disclose those interests to other project participants.
+  - Most members of the OSI community always comply with this code, not because of the existence of the code, but because they have long experience participating in open source communities where the conduct described above is normal and expected. However, failure to observe the code may be grounds for reprimand, probation, or removal from the lists.
+  + Most participants of the OSI community always comply with this code, not because of the existence of the code, but because they have long experience participating in open source communities where the conduct described above is normal and expected. However, failure to observe the code may be grounds for reprimand, probation, or removal from the lists.
+  - Direct contact: it is always appropriate to email a list member, mention that you think their behavior was out of line, and (if necessary) point them to this document.
+  - On-list: discussing conduct on-list, either as part of another message or as a standalone thread, is always acceptable. Note, though, that approaching the person directly can be better, as it tends to make them less defensive, and it respects the time of other list members, so you probably want to try direct contact first.
+  + Direct contact: it is always appropriate to email a list participant, mention that you think their behavior was out of line, and (if necessary) point them to this document.
+  + On-list: discussing conduct on-list, either as part of another message or as a standalone thread, is always acceptable. Note, though, that approaching the person directly can be better, as it tends to make them less defensive, and it respects the time of other list participants, so you probably want to try direct contact first.
+  - Chapter 6 of Producing OSS, by alumnus OSI board member Karl Fogel, describes common best practices for mailing list participation,
+  + Chapter 6 of Producing OSS, by alumnus OSI board director Karl Fogel, describes common best practices for mailing list participation,
+----- end changes -----
+
+----- counts (script) -----
+page               member(s) 12-09 -> 12-10   participant(s) 12-09 -> 12-10   words 12-09 -> 12-10   AI/artificial/LLM/generative/model/chatbot in 12-10
+code-of-conduct    9 -> 0                   2 -> 10                         789 -> 789              0
+codeofconduct      9 -> 0                   2 -> 10                         769 -> 769              0
+----- end counts -----
+
+----- begin extracted text: /code-of-conduct, 2026-12-10 -----
+Page created on February 6, 2013 | Last modified on December 9, 2026
+Introduction
+——————-
+The OSI’s mailing lists aim to facilitate constructive discussion of issues related to open source and further the goals of the OSI. We can achieve this, in part, by behaving well towards each other, so that the broadest diversity of participants – both amateur and professional, new and experienced – feel that the lists are welcoming and useful.
+This code of conduct helps maintain that environment by capturing the conduct we aspire to when we participate in discussions at OSI.
+We Strive To:
+————-
+*Be friendly and patient*
+1. We are volunteers, and so a sense of fun is part of why we do what we do. Be positive and engaging, rather than snarky.
+2. If someone asks for help it is because they need it. Politely suggest specific documentation or more appropriate venues where appropriate. Avoid aggressive or vague responses.
+*Be civil and considerate*
+1. Disagreement is no excuse for poor conduct or personal attacks. A community where people feel uncomfortable is not a productive one.
+2. If you would not feel comfortable saying something to a co-worker or acquaintance, it is probably not appropriate on an OSI list either.
+*Assume good faith*
+1. Remember that licensing questions are often very complex and difficult to assess. If you disagree, please do so politely, by disputing logical errors and factual premises rather than by attacking individuals.
+2. If something seems outrageous, check that you did not misinterpret it. Ask for clarification, rather than assuming the worst.
+*Respect time and attention*
+1. List participants are often busy people. As a result, we value concision and clarity. Emails that are brief and to the point take more time to write, but are repaid many times over when other participants of the list make the same effort.
+2. Conversations should remain focused and on-topic. If you must change the topic, start a new thread by changing the topic line of your emails. Also, avoid flooding the list with long threads by reading the entire thread first, instead of responding quickly to many emails in a short period of time.
+3. New participants are welcome, but should be careful to respect the time and energy of long-time list participants by doing research in FAQs and with search engines before asking questions.
+*Disclose potential conflicts*
+1. List discussions often involve interested parties. We expect participants to be aware when they are conflicted due to employment or other projects they are involved in, and disclose those interests to other project participants.
+2. When in doubt, over-disclose. Perceived conflicts of interest are important to address, so that the lists’ decisions are credible even when unpopular, difficult or favorable to the interests of one group over another.
+Interpretation
+————–
+This code is not exhaustive or complete. It is not a rulebook; it serves to distill our common understanding of a collaborative, shared environment and goals. We expect it to be followed in spirit as much as in the letter.
+Enforcement
+———–
+Most participants of the OSI community always comply with this code, not because of the existence of the code, but because they have long experience participating in open source communities where the conduct described above is normal and expected. However, failure to observe the code may be grounds for reprimand, probation, or removal from the lists.
+If you have concerns about someone’s conduct:
+* *Direct contact*: it is always appropriate to email a list participant, mention that you think their behavior was out of line, and (if necessary) point them to this document.
+* *On-list*: discussing conduct on-list, either as part of another message or as a standalone thread, is always acceptable. Note, though, that approaching the person directly can be better, as it tends to make them less defensive, and it respects the time of other list participants, so you probably want to try direct contact first.
+* *Moderators*: You can reach the list moderators through the addresses they use for on-list communication.
+Further Context
+—————
+Other resources, while not formally part of this code of conduct, can provide useful context and guidance for good behavior.
+1. Chapter 6 of Producing OSS, by alumnus OSI board director Karl Fogel, describes common best practices for mailing list participation,
+particularly [“You Are What You Write”](http://producingoss.com/en/communications.html#you-are-what-you-write) and [“Avoiding Common
+Pitfalls”](http://producingoss.com/en/common-pitfalls.html).
+2. [RFC 1855](https://www.ietf.org/rfc/rfc1855.txt), particularly section 2.1.1 (“User Guidelines for mail”), also provides useful
+guidelines for sending good emails.
+3. [The Ubuntu Code of Conduct](http://www.ubuntu.com/project/about-ubuntu/conduct) provides useful guidance for group leaders.
+This policy was inspired by [the GNOME Code of Conduct](https://live.gnome.org/CodeOfConduct/), [the Mozilla Community Participation
+Guidelines](https://www.mozilla.org/about/policies/participation.html), [the Ubuntu Code of Conduct](http://www.ubuntu.com/project/about-ubuntu/conduct), and other codes listed at [the OpenHatch list of project codes of conduct](https://openhatch.org/wiki/Project_codes_of_conduct).
+----- end extracted text -----
+
+----- begin extracted text: /codeofconduct, 2026-12-10 -----
+Page created on November 19, 2007 | Last modified on December 9, 2026
+Introduction
+The OSI’s mailing lists aim to facilitate constructive discussion of issues related to open source and further the goals of the OSI. We can achieve this, in part, by behaving well towards each other, so that the broadest diversity of participants – both amateur and professional, new and experienced – feel that the lists are welcoming and useful.
+This code of conduct helps maintain that environment by capturing the conduct we aspire to when we participate in discussions at OSI.
+We Strive To:
+Be friendly and patient
+We are volunteers, and so a sense of fun is part of why we do what we do. Be positive and engaging, rather than snarky.
+If someone asks for help it is because they need it. Politely suggest specific documentation or more appropriate venues where appropriate. Avoid aggressive or vague responses.
+Be civil and considerate
+Disagreement is no excuse for poor conduct or personal attacks. A community where people feel uncomfortable is not a productive one.
+If you would not feel comfortable saying something to a co-worker or acquaintance, it is probably not appropriate on an OSI list either.
+Assume good faith
+Remember that licensing questions are often very complex and difficult to assess. If you disagree, please do so politely, by disputing logical errors and factual premises rather than by attacking individuals.
+If something seems outrageous, check that you did not misinterpret it. Ask for clarification, rather than assuming the worst.
+Respect time and attention
+List participants are often busy people. As a result, we value concision and clarity. Emails that are brief and to the point take more time to write, but are repaid many times over when other participants of the list make the same effort.
+Conversations should remain focused and on-topic. If you must change the topic, start a new thread by changing the topic line of your emails. Also, avoid flooding the list with long threads by reading the entire thread first, instead of responding quickly to many emails in a short period of time.
+New participants are welcome, but should be careful to respect the time and energy of long-time list participants by doing research in FAQs and with search engines before asking questions.
+Disclose potential conflicts
+List discussions often involve interested parties. We expect participants to be aware when they are conflicted due to employment or other projects they are involved in, and disclose those interests to other project participants.
+When in doubt, over-disclose. Perceived conflicts of interest are important to address, so that the lists’ decisions are credible even when unpopular, difficult or favorable to the interests of one group over another.
+Interpretation
+This code is not exhaustive or complete. It is not a rulebook; it serves to distill our common understanding of a collaborative, shared environment and goals. We expect it to be followed in spirit as much as in the letter.
+Enforcement
+Most participants of the OSI community always comply with this code, not because of the existence of the code, but because they have long experience participating in open source communities where the conduct described above is normal and expected. However, failure to observe the code may be grounds for reprimand, probation, or removal from the lists.
+If you have concerns about someone’s conduct:
+Direct contact: it is always appropriate to email a list participant, mention that you think their behavior was out of line, and (if necessary) point them to this document.
+On-list: discussing conduct on-list, either as part of another message or as a standalone thread, is always acceptable. Note, though, that approaching the person directly can be better, as it tends to make them less defensive, and it respects the time of other list participants, so you probably want to try direct contact first.
+Moderators: You can reach the list moderators by email:
+Pamela Chestek, [email protected]
+Simon Phipps, [email protected]
+Further Context
+Other resources, while not formally part of this code of conduct, can provide useful context and guidance for good behavior.
+Chapter 6 of Producing OSS, by alumnus OSI board director Karl Fogel, describes common best practices for mailing list participation,
+particularly “You Are What You Write” and “Avoiding Common
+Pitfalls”.
+RFC 1855, particularly section 2.1.1 (“User Guidelines for mail”), also provides useful
+guidelines for sending good emails.
+The Ubuntu Code of Conduct provides useful guidance for group leaders.
+This policy was inspired by the GNOME Code of Conduct, the Mozilla Community Participation
+Guidelines, the Ubuntu Code of Conduct, and other codes listed at the OpenHatch list of project codes of conduct.
+----- end extracted text -----
+
+WHAT THIS SHOWS AND DOES NOT SHOW. The revision of 2026-12-09 replaces "member(s)" with "participant(s)" in eight
+places and "board member" with "board director" once, on both pages; nothing else in the text changed, and the word
+counts are unchanged. The revised text contains none of the words AI, artificial, LLM, generative, model or chatbot, so
+the update the moderators announced on 2026-09-09 is not in this revision. This file does not show whether another
+page (a moderation policy, the list information pages) was changed on the same day; the daily fetch does not watch
+those pages.
