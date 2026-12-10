@@ -607,6 +607,15 @@ _MUTATIONS_TAIL.append({
     "replace": f"  (The changes from ACD-0.9 are in LICENSES/CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-0.9.txt.)\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 468af: 例外の語の型から *other than (as)* を外す —— 議題 108 の T192 (a′) の 10.2 ⇄ 10.4 の輪を拾わなくなり、"
+            "自己対照で鳴る (2026-12-10。草案に当てる形は、引かれた句・語数・80 桁で 468 / 470 / 489 を巻き込んだので、検出の側に当てる)",
+    "file": ROOT / ".github" / "scripts" / "scan_draft_ambiguity.py",
+    "find": "except(?: as (?:to|in))?|other than(?: as)?|save as|unless|but not",
+    "replace": "except(?: as (?:to|in))?|save as|unless|but not",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

@@ -90,6 +90,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        **468ae は、1.0 からの差の一覧（CHANGES-ACD-<版>-FROM-1.0.txt）が「CHANGES のすべての項を覆う」と言うとき、CHANGES の項の番号
        （1.5-N / 1.6-N）がすべて名指されていることを見る** —— 議題 90 の後の採用で FROM-1.0 に足し忘れ、20 項（議題 97 の後は 24 項）が
        名指されないまま「every item」と言っていた（2026-12-08・本文の見つけ・統合の提案）。 (BLOCKING)
+       **468af は、互いを例外として名指す 2 つの条（例外の輪）が無いことを見る** —— 10.4 に *other than as Section 10.2 states* を足すと、
+       10.2 の *Except as to a statement that Section 10.4 describes* と輪になり、どちらの例外が先に効くかを本文が決めない（2026-12-10・
+       議題 108 の T192 (a′) にドシエが当てた反例）。型は scan_draft_ambiguity.exception_cycles。 (ADVISORY)
 """
 import json
 import re
@@ -310,6 +313,25 @@ def run(ctx):
              f"否定の条件が or の並びに掛かる句: {[(_k, _c[:60]) for _k, _c in _r468ab]}。"
              "\"this Section\" は \"Section N.M\" と名指し、免責の例外の列に約束の条を足せ (scan_draft_ambiguity.py で確かめる)"),
             blocking=True,
+        )
+
+        # ── 468af: 互いを例外として名指す 2 つの条が無い (2026-12-10・ADVISORY・議題 108 の T192 (a′) の反例) ──
+        #   型の定義は scan_draft_ambiguity.exception_cycles (道具と Check が同じ関数)。他人の PR を止めうる BLOCKING は合議にかける決まりなので ADVISORY
+        from scan_draft_ambiguity import exception_cycles as _ec468af
+        _cyc468af = _ec468af(_flat468ab)
+        # 自己対照 (無いと黙る gate にしない): 議題 108 の T192 (a′) の形を拾い、(a) の形を拾わないこと
+        _ctl468af = (_ec468af({"10.2": "Except as to a statement that Section 10.4 describes, a notice adds nothing.",
+                               "10.4": "Each person applies it, other than as Section 10.2 states."}) == [("10.2", "10.4")]
+                     and not _ec468af({"10.2": "Except as to a statement that Section 10.4 describes, a notice adds nothing.",
+                                       "10.4": "Each person applies it, other than to material passed on; see Section 10.2."}))
+        check(
+            not _cyc468af and _ctl468af,
+            "Check 468af: 草案に、互いを例外として名指す 2 つの条 (例外の輪) が無い (自己対照: T192 (a′) の形を拾い (a) の形を拾わない)",
+            (f"Check 468af (ADVISORY): 互いを例外として名指す条の組: {_cyc468af} —— どちらの例外が先に効くかを本文が決めない。片方の例外を、"
+             "相手の条を名指さない語 (例外にする場面そのもの) で書け (scan_draft_ambiguity.py の (s))" if _ctl468af else
+             "Check 468af (ADVISORY): 自己対照が通らない —— exception_cycles が T192 (a′) の輪を拾わないか (a) の形を輪と数える。"
+             "scan_draft_ambiguity.EXCEPTION を直せ"),
+            blocking=False,
         )
 
         # ── 468ac: §19 の行がすべて形に合い、分類ごとの根拠を持つ (2026-11-19・50 の指摘「無いと黙る」) ──
