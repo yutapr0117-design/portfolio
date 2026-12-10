@@ -96,6 +96,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 1.6 草案の試作の 3 冊目（§77 から・議題 97 の種） | [`ACD-1.6-THIRD-CLARITY-TRIAL.md`](ACD-1.6-THIRD-CLARITY-TRIAL.md) —— 2 冊目が予算の手前に来たので節の単位で分けた |
 | 「1.6 草案の法的な隙や矛盾はどこに在り、どう閉じるか」（束 L・議題 81） | [`ACD-1.6-LEGAL-HOLES.md`](ACD-1.6-LEGAL-HOLES.md) —— 隙ごとに型・条・発見元・法源・案・状態。「無くした」と言えるのは当てた範囲まで |
 | 「閉じた隙の行はどこか」（束 L の続きの冊・2026-12-06） | [`ACD-1.6-LEGAL-HOLES-CLOSED.md`](ACD-1.6-LEGAL-HOLES-CLOSED.md) —— 状態が「閉じた」の行だけ（本冊が byte の advisory を越えたので移した・Check 504 は 2 冊を合わせて数える） |
+| 台帳の状態の欄と決定の記録のずれ（2026-12-10・Hermes） | [`ACD-1.6-LEDGER-STATUS-CROSSCHECK.md`](ACD-1.6-LEDGER-STATUS-CROSSCHECK.md) —— LH-17・LH-25 が 109 の決定のあと `開いている` のまま。台帳は編集しない |
 | 1.6 草案で動かした条の「最も強い別の読み」（動かしていない条は 1.5 の冊） | [`ACD-1.6-UNIQUE-READING.md`](ACD-1.6-UNIQUE-READING.md) |
 | 1.6 草案で動かした条の逐条リファレンス（動かしていない条は 1.5 の逐条） | [`ACD-1.6-CLAUSE-REFERENCE-DRAFT.md`](ACD-1.6-CLAUSE-REFERENCE-DRAFT.md) |
 | 1.5 の変更の記録 | [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) |
