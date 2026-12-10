@@ -133,7 +133,9 @@ def changelist_after_selftest() -> tuple[int, list[str]]:
 
     def inspect():
         checks = []
-        ctx = SimpleNamespace(ROOT=root, check=lambda ok, good, bad, **kw: checks.append((ok, good, bad)))
+        # ADVISORY の照らし (blocking=False) は正常対照の失敗に数えない (2026-12-10・機械層): main で ADVISORY が鳴るだけで
+        #   (468ag の逐条の追い付き・468af の例外の輪) 489 (BLOCKING) が赤になり、468 系の ADVISORY の mutation も 489 を巻き込んだ
+        ctx = SimpleNamespace(ROOT=root, check=lambda ok, good, bad, blocking=True, **kw: checks.append((ok or not blocking, good, bad)))
         draft.run(ctx)
         return [bad for ok, _, bad in checks if not ok]
 

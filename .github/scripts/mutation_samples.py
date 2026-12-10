@@ -617,6 +617,15 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 468ag: 主表の「草案へ入れた」の行の読み方から日付の前置きを外す —— 「草案へ入れた（2026-12-04・議題 74）」の行を数えず、"
+            "逐条の冊の追い付きの照らしが黙って狭まる。doctest の自己対照で鳴る (2026-12-10)",
+    "file": ROOT / ".github" / "scripts" / "_lib_clause_reference.py",
+    "find": "ADOPTED = re.compile(r\"草案へ入れた（(?:[^）]*?・)?議題",
+    "replace": "ADOPTED = re.compile(r\"草案へ入れた（議題",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
