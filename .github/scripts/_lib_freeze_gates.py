@@ -195,8 +195,13 @@ def gate_6c() -> list[str]:
     if len(cand) - len(read):
         out.append(f"未読のスレッドが {len(cand) - len(read)} 本ある (候補 {len(cand)} 本のうち {len(read)} 本を読んだ)")
     # 読了の後に届いた通 (2026-12-07): 読んだ会話に、READ-THREADS の 3 列目 (どの通まで読んだか) より後の通が在れば未読と同じに止める
+    import census_decision_statements as _cds
     from census_decision_statements import conversations, late_after_read
     from _lib_census_rows import read_throughs
+    # census の写しの既定は cwd 相対の "archive-cache"、このゲートの既定は ~/osi-archive-cache で、2 つが食い違っていた (2026-12-10・
+    #   統合の #8371): 写しの在る機械で候補入力の照らしを通ると、conversations() が別の場所を見て SystemExit で止まり、
+    #   list_open_items (Check 489 の本体の行) が赤になった。上で確かめた同じ写しを census にも見せる
+    _cds.CACHE = cache
     late, _undated = late_after_read(conversations(), read_rows(L), read_throughs(L))
     if late:
         out.append(f"読了の後に届いた通のある会話が {len(late)} 本ある: " + "; ".join(f"{d} {t[:40]}" for d, t, _a, _b in late[:5]))
