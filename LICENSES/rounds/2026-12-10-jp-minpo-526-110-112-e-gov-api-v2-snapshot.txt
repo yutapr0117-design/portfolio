@@ -1,21 +1,32 @@
 Source: https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_526&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?asof=2020-03-31&elm=MainProvision-Article_526&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?asof=2020-04-01&elm=MainProvision-Article_526&law_full_text_format=json
         https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_110&law_full_text_format=json
         https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_112&law_full_text_format=json
 Law: 民法（明治二十九年法律第八十九号）
-Articles: 第五百二十六条, 第百十条, 第百十二条 (3 sections below; 4 lines of verbatim passages, 4 note lines)
-Retrieved: 2026-12-10 06:45:36 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Articles: 第五百二十六条, 第百十条, 第百十二条 (5 sections below; 7 lines of verbatim passages, 6 note lines)
+Retrieved: 2026-12-10 06:54:11 UTC by bc76ee, with the WebFetch tool, one page at a time.
 Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
         quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
-Body-SHA256: 4f082bf23badd245ca53f8f5fd3338918fbf263dd07f3edb4cc55f15f43e2f79 (of this file's text below the rule, not of the official source)
+Body-SHA256: 0e2238a39ba3c67fd07ac07e9bca066c9ee9fb076e3c656c1fdd168c1096a4f9 (of this file's text below the rule, not of the official source)
 Applied to: ACD-1.6 draft Sections 1.3, 9.3, 10.4
 
 WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
 
 ----- begin fetched passages -----
-===== 民法 第五百二十六条 (申込者の死亡等) =====
+===== 民法 第五百二十六条 (申込者の死亡等・2026-06-24 の版) =====
 「申込者が申込みの通知を発した後に死亡し、意思能力を有しない常況にある者となり、又は行為能力の制限を受けた場合において、申込者がその事実が生じたとすればその申込みは効力を有しない旨の意思を表示していたとき、又はその相手方が承諾の通知を発するまでにその事実が生じたことを知ったときは、その申込みは、その効力を有しない。」
-（注）取得したエージェントは 125 字以内の連続した逐語の片で返し、片の継ぎ目で結んだ。版は 129AC0000000089_20260624_508AC0000000045（令和八年法律第四十五号・施行 2026-06-24）。取得は 2026-12-10 06:43:50 UTC から 06:45:36 UTC の間（date -u で挟んだ）。
+（注）取得したエージェントは 125 字以内の連続した逐語の片で返し、片の継ぎ目で結んだ。取得は 2026-12-10 06:43:50 UTC から 06:45:36 UTC の間（date -u で挟んだ）。版の ID 129AC0000000089_20260624_508AC0000000045（令和八年法律第四十五号・施行 2026-06-24）は、取得の時点の民法全体の版で、526 条がその改正で変わったことを意味しない。526 条のこの文は 2020-04-01 から在る —— 下の 2 つの区切り（e-Gov の時点指定 asof で同じ条を取った）で確かめた。どの改正法がこの文を入れたかは版の ID からは決まらない（2020-04-01 の版の ID は令和元年法律第三十四号を名指すが、同じ日に平成二十九年法律第四十四号の主な部分も施行された）。
 （注）読み（LH-17・5 回目の席 3 M8）: 申込者の死亡で申込みは当然には失効しない —— 申込者が失効の意思を表示していたか、相手方が承諾の通知を発するまでに死亡を知ったときに限り失効する。日本法が献呈者の居所の法になる場面では、献呈者の死亡だけで献呈（申込みと読むなら）が失効する読みは、この条の上では立たない（有利）。逆側: 承諾の通知を要する契約の型に当てはめた読みで、受け手が通知を発しない献呈で「承諾の通知を発するまで」がいつかは条文から決まらない。
+
+===== 民法 第五百二十六条 (旧条・隔地者間の契約の成立時期・asof 2020-03-31) =====
+「隔地者間の契約は、承諾の通知を発した時に成立する。」
+「２　申込者の意思表示又は取引上の慣習により承諾の通知を必要としない場合には、契約は、承諾の意思表示と認めるべき事実があった時に成立する。」
+（注）https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?asof=2020-03-31&elm=MainProvision-Article_526&law_full_text_format=json 。版の ID 129AC0000000089_20200301_429AC0000000044（平成二十九年法律第四十四号・施行 2020-03-01 の版）。取得は 2026-12-10 06:53:34 UTC から 06:54:11 UTC の間（date -u で挟んだ）。この時点の 526 条は契約の成立時期の条で、申込者の死亡の規律は無い。
+
+===== 民法 第五百二十六条 (今の文・申込者の死亡等・asof 2020-04-01) =====
+「申込者が申込みの通知を発した後に死亡し、意思能力を有しない常況にある者となり、又は行為能力の制限を受けた場合において、申込者がその事実が生じたとすればその申込みは効力を有しない旨の意思を表示していたとき、又はその相手方が承諾の通知を発するまでにその事実が生じたことを知ったときは、その申込みは、その効力を有しない。」
+（注）https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?asof=2020-04-01&elm=MainProvision-Article_526&law_full_text_format=json 。版の ID 129AC0000000089_20200401_501AC0000000034（令和元年法律第三十四号・施行 2020-04-01）。取得は同じ幅。文は 2026-06-24 の版（上の区切り）と同じ。
 
 ===== 民法 第百十条 (権限外の行為の表見代理) =====
 「前条第一項本文の規定は、代理人がその権限外の行為をした場合において、第三者が代理人の権限があると信ずべき正当な理由があるときについて準用する。」
