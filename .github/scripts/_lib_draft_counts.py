@@ -763,9 +763,13 @@ def stale_draft_quotes(root: Path) -> list[tuple[str, str, str]]:
                 if re.search(r"(?<![\d.§])(?:ACD-)?1\.[" + older + r"](?![\d])|earlier version|T\d+ ?(?:の前|より前)|before T\d+|as adopted on"
                              r"|氏 \d{4}-\d{2}", fl[:m.start()] + fl[m.end():m.end() + 40]):
                     continue
+                # §19 の行の「根拠:」の後の引用は、定義から作業中の草案の文 (2026-12-09・ドシエの依頼): 試作で入って後の採用で消えた語は
+                #   凍結した版のどれにも無いので、「ACD の文の引用か」の 4 割の照らしで外れ、議題 104 の採用で語が消えた 3 行 (§10.2 T228・
+                #   §6.1 T235・§1.12 T282) が素通りした。根拠の引用は 4 割の照らしを外して照らす。「改まった」の注の行 (歴史の行) は除く
+                basis = f in uniq and fl.startswith("- §") and 0 <= fl.find("根拠") < m.start() and "改まった" not in fl
                 for fr in re.split(r"\s*(?:…|\.\.\.)\s*", m.group(1)):
                     nf, gs = n(fr), g(fr)
-                    if len(fr.split()) >= 5 and nf not in d and gs and len(gs & G) >= 0.4 * len(gs):
+                    if len(fr.split()) >= 5 and nf not in d and gs and (basis or len(gs & G) >= 0.4 * len(gs)):
                         out.append((f, fl[:60], fr))
     return out
 
