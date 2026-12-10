@@ -696,3 +696,189 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **形**: 8.2(c) *"in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6"*（+1）・7.4 *"Sections 2.5, 3.1, 5.1, 5.2, 5.3, 5.6, 7.5, and 7.6"*（+1）。
 
 **採否（議題 108 の中身として・2026-12-10・統合・ドシエ・採掘・本文が賛成）**: 採った（+2）。同じ型の約束を同じ扱いに（議題 90 の T207・T208 と同じ線）。**前例（採掘）**: ライセンサー自身の不主張の約束は承認済み 56 本に 0、それを責任の制限の外に置く型も 0。CC BY 4.0（承認済みでない）は 2(b)(1) の不主張を §5 の制限から外さない逆の向き —— 足すかは内部の一貫性で決まる。逆側: 献呈者に重い・新しい型の面が広がる。逐条: 7.4 に入ると 5.6 の受け手に向いた文も受益の対象になる（ドシエ）。
+
+## 139. T309 —— 2.5(a) の示す約束に救済の置き場が無く、献呈の時に在った素材を拾わない（A1・内部 L15・席 1 #6・席 2 M6・席 3 M7）（台帳 LH-103・MEDIUM・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
+
+**文**: 2.5(a) *"…and will identify, in a form that accompanies the Work, the material and the rights it so assigned or entrusted, when it includes that material in the Work"*
+
+**隙**: (i) 時 —— *when it includes* は献呈の時に既に Work に在った素材を拾わない。(ii) 救済 —— 7.6・10.4 と違い「8.2 に服し、8.2 は履行の命令を制限しない」が無い。4 席は 8.2(c) の列に入れよと言う。
+
+**形**: (a) 時を *"when it applies this Dedication to, or includes in the Work, that material"*（+6 前後）＋ 10.4 の型の文 *"That undertaking is subject to Section 8.2, which does not limit an order to perform it."*（+14）。(b) (a) の時の直し＋ 8.2(c) に *"or for failing to identify material as Section 2.5(a) requires"*（+10）。
+- **(a) の語（10.4・7.6 と byte で揃える・機械層の 468ah の order の型）**: 2.5(a) の末を *"…, and will identify, in a form that accompanies the Work, the material and the rights it so assigned or entrusted, when it applies this Dedication to, or includes in the Work, that material. That undertaking is subject to Section 8.2, which does not limit an order to perform it;"* —— *is subject to Section 8.2, which does not limit an order to perform it* は 10.4 *"That undertaking binds that Dedicator, is subject to Section 8.2, which does not limit an order to perform it, and imposes nothing upon anyone else."*・7.6 *"That covenant is subject to Section 8.2, which does not limit an order to perform it, and …"* と同じ byte。468ah（いまの main で gap 1 = §2.5 *will identify*）が 0 になる。主語は 10.4 と同じ *That undertaking*（2.5 柱書の *covenants* と分ける —— 示すのは不主張の約束でなく行為の約束）。
+- **468ah の試作の当たり（機械層・2026-12-10）: gap 1 → 0**（order 2 → 3 = §2.5・§7.6・§10.4・act 1 = §7.5・subject 0）。468ah は約束の後から、その肢の終わり（「; (b) 」の型）か条の終わりまでで読む —— A1 の文は (a) の約束だけを order に入れ、(b) 以下に肯定の約束が足されれば gap のまま残る（doctest）。468ah の PR は PR 8388 の後。
+- **ドシエの突き合わせ（LH-103）が足した 2 点**: (i) 10.4 の *"so that a person or an automated system can determine what this Dedication does not cover"* に当たる語が無い → (a) に *"so that a person or an automated system can determine them"*（+9 前後）を足す。(ii) 7.4 の *the covenants in Sections 2.5* にこの約束が入るか割れる（10.4 は *the undertaking in Section 10.4* と別に名指す）→ 7.4 の *"and the undertaking in Section 10.4"* を *"and the undertakings in Sections 2.5(a) and 10.4"*（+2）。逆側: 7.4 に名指すと受益者が履行を求められる —— 10.4 と同じ扱いで、損害は 8.2 の制限の内のまま。
+
+**本文の推し**: **(a)**。理由: 10.4 の示す約束（同じ型 —— 除外の素材を示す）と 7.6 は議題 95・100 で「8.2 の制限の内・履行の命令は制限しない」に揃えた。2.5(a) だけ 8.2(c) に入れると、同じ型の約束が 2 つの扱いに割れる（T308 の逆 —— T308 は不主張の約束を不主張の約束と揃えた）。
+
+**逆側**: (a) は損害が 8.2 の制限の内 —— 示さなかったために受け手が団体に払った分は取り戻せない読み（4 席の言う隙が半分残る）。(b) は献呈者に重く、10.4 との扱いが割れる。
+- 席 1・3 の「献呈の前の排他的許諾・担保権も示す対象に」: 別の型（集管でない先の許諾）—— 7.2(b) の時点の政策（議題 105 の T297）と台帳の「残る」の行に寄る。採るなら別の T。
+
+## 140. T310 —— 2.1 が委ねただけの権利を使用料ごと放棄し、2.5(a) は団体が徴収を続ける前提 —— どちらが勝つかを言わない（A2・内部 H1）（台帳 LH-93・LH-92 の当て直し —— 閉じた根拠 2.7 で立つ・新しい行でない・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
+
+**文**: 2.1 *"The surrender and the waiver include any right … to compensation, remuneration, levy, or royalty."* / 2.5(a) *"does not require the Dedicator to withdraw a right from … a collective management organisation to which the Dedicator assigned or entrusted it … but the Dedicator waives, so far as it can, any right to collect royalties directly from You"*
+
+**隙**: 譲渡した権利は献呈者が持たないので Covered Rights の外（1.6 の *holds or may come to hold* —— 戻った時に放棄される）。割れるのは **委ねた（entrusted）だけの権利**: 献呈者が持つので 2.1 が放棄し、2.5(a) は団体の管理の続きを前提にする。
+
+**形**: (a) 2.1 の第 4 文の末に *", other than a right entrusted to a collective management organisation while Section 2.5(a) applies to it"*（+14 前後・内部の案）。(b) 2.1 が勝つ —— 2.5(a) の *directly from You* を *from You, directly or through that organisation* に（議題 105 でドシエの反例で外した形 —— 末文と張り、信託譲渡では空）。
+
+**本文の推し**（ドシエの突き合わせの後に改めた）: **試作を出さない** —— 台帳では LH-93・LH-92 の閉じた根拠（2.7）で立つ当て直しで、新しい行でない。(a) は 2.1 の放棄を狭める（受け手に狭い）ので、閉じた根拠で足りるなら足さない方が広い。合議で「語をさらに足す」となれば (a)。（前の推しは (a) —— 議題 101・105 の政策と揃える向き）
+
+**逆側**: (a) は受け手に狭い —— 委ねた権利は委任が続く間、放棄の外で、2.1 の「公有に置く」が部分で外れる（示す約束 T293 (b) が受け手に知らせる）。逆に (a) の *while* は委任が終われば放棄に入る —— 時の割れは無いか（委任の終わりの後に生じた使用料の権利は放棄に入る・前に生じたものは？ —— 第 4 文の *whether it arose before or after* と掛け合わせて読む）。
+
+## 141. T311 —— 5.6 の第 3 文が、素材に含まれた Work の写しの人格権まで外す（A3・内部 M7）（台帳 LH-104・MEDIUM・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
+
+**文**: 5.6 *"Section 2 grants, surrenders, or covenants nothing as to a right in such material other than a Covered Right or a Patent Claim."*
+
+**隙**: Moral Rights は Covered Rights の外（1.6）なので、製品に埋め込んだ Work の写しの人格権について 2.5(c)・2.6 が届かない読み。
+
+**形**: (a) *"other than a Covered Right, a Moral Right in the Work, or a Patent Claim"*（+6）。(b) 内部の案 *", or a right in a copy of the Work that such material contains"*（+12）—— *a right in a copy* は Covered Rights 以外の権（データ保護・商標）まで拾いうる。
+
+**本文の推し**（ドシエの突き合わせの後に改めた）: **(b′)** *"other than a Covered Right, a Patent Claim, or a right as to a copy of the Work that such material contains"*（+11 前後）—— LH-104 は人格権（2.5(c)・2.6）に加えて **2.5(d) の請求**（privacy などで Covered Right でも Patent Claim でもない）も写しについて外れると読む。(a) の *a Moral Right in the Work* は 2.5(d) を拾わない。前に (b) を「広すぎ」としたが、A3 の検証と同じ理由（5.6 の第 3 文は除外の例外で、2 が言う所を戻すだけで足さない —— 2.5(d) は自分の語 *treats a use … as wrongful* で限られ、商標・データ保護の権を 2 が与えることにはならない）で、広い語でもどの読みでも同じ効果。
+- （前の推しは (a) —— 2.5(c)・2.6 の目的語 *Moral Rights in the Work* と同じ語）
+- **統合の懸念（2026-12-10）と、改めた推し (c″)**: (b′) の *as to* は広い —— 献呈者が製品の素材に持つ権利のうち写しに「関わる」もの（回避を禁じる権利・製品のデータベースの権・編集物の著作権の写しに当たる部分）も *a right as to a copy* と読め、2.1・2.5 がそれらに及ぶ —— **A4 の (a)(b)（採らなかった）を裏口から入れる読み**。
+  - **(c″) *"other than a right in the Work, a Covered Right, or a Patent Claim"*（+5）を推す**。5.5(a) の *"the Dedicator's rights in material, other than the Work"* の補集合（Work の上の権利）と同じ線で、5.5 と 5.6 が同じ集合を言う。5.6 の第 2 文 *"A copy … contained in that material remains the Work"* があるので、埋め込んだ写しの人格権は *a right in the Work* に入る。回避を禁じる権利は手段に付く権で Work の上の権利でない（5.5(b) が手段を別に扱う）、製品のデータベースの権と編集物の著作権は素材（データベース・選択と配列）の上の権 —— どれも *in the Work* に入らず、A4 と張らない。データベースの中の Work の抽出は T305 の不主張の約束が別に受ける。
+  - **2.5(d) の請求（LH-104 がドシエの足した点）**: privacy などの請求は「Work の上の権利」とも「素材の上の権利」とも厳密には言えない —— 5.6 の第 3 文の *a right in such material* に入らないと読めば最初から外れず、入ると読めば同じ理由（写しは Work のまま）で *a right in the Work* にも入る。**どの読みでも同じ効果**。
+  - (i) 内部の元の案 *"a right in a copy of the Work that such material contains"*（*in*）も A4 と張らない（回避の権・データベースの権は写しの上の権でない）。前に「広すぎ」とした理由（データ保護・商標の権を拾う）は、除外の例外が 2 の言う所を戻すだけなので当たらなかった。(c″) を推すのは、5.5(a) の語の線と揃い（*the Work* —— 第 2 文で写しは Work）、語数が少ないから。
+  - **機械層の測り（2026-12-10）**: +5 語・重複 +0（99 → 99・族 42）・候補の欄 0・許可の声 0・新しい全称 0・guard の消え 0・468u の消え 0・例外の輪 0・468ab の k 0・468ah は 2.5 の 1 件のまま（A3 と無関係）・80 桁は採る PR の折り返しで 0。**再開の候補 1: LH-29** —— 閉じた根拠の引用（T303 の 5.6 第 3 文）が新しい語で消える → 採る PR でドシエが根拠の引用を新しい文へ移す。
+  - **定義の外の「権利」まで戻すか（統合の問い・2026-12-10）**: *right in the Work* の形は草案に 1.6 の定義の 1 か所だけで、5.6 の *a right in the Work* は 1.6 の外の権利（献呈者が持たない・他人の権利）を指すと読める。**効果は広がらない —— どの読みでも同じ効果**: 除外の例外なので、他人の権利を戻しても、2 がその権利について言う所だけが戻る —— 2.5(c) は誰の人格権でも献呈者が主張・授権・助力しない約束（他人の権利そのものに触れない）、2.5(d) は末文 *"reaches only a claim that the Dedicator holds or controls, or that another person holds through the Dedicator"* で自分で限る。6.1 は *"affects no right held by a person other than the Dedicator, except as Sections 2.5(d) and 7.2 state"* —— 他人の権利への効果は 6.1 の例外の所だけで、5.6 が戻す語はそれを足さない（統合の見立てに同意）。
+  - **ドシエの反例（LH-104・2026-12-10）と、改めた形 (c‴)**: 2.5(d) の請求（privacy・publicity・personality）は権利の目的が人で、*a right in the Work* に入ると言い切れない（人格権とは違う —— 統合の見立て）。「素材の上の権利」と読むと (c″) の除外に入ったまま戻らない。選べる形は (a) 第 3 文の末に *"; this does not limit Section 2 as to a copy of the Work that such material contains"*（+15 前後・ドシエ）と (b) (c″) の列に *"or a claim that Section 2.5(d) describes"*（+7 前後）。**本文の推しは (b)** —— *"other than a right in the Work, a Covered Right, a Patent Claim, or a claim that Section 2.5(d) describes"*。**機械層の測り（2026-12-10）: (b) +10・重複 +2・新しい句の重なり 0・例外の辺 5.6 → 2.5 が 1 本増えるが輪 0**（(c″) +5・重複 +0、(a) ドシエ +22・重複 +3 —— (a) の回避の権の向きは、5.2 が Section 5 で (a) が戻すのは Section 2 だけなので掛からない）。3 形とも再開の候補は LH-29。統合は (b) で進めてよいと見る。理由: (1) 2.5(d) の自分の限り（*treats a use of the Work … as wrongful*・末文の *holds or controls, or … holds through the Dedicator*）がそのまま掛かり、新しい範囲の語を作らない。(2) (a) は *as to a copy* —— A3 で捨てた語を使い、「第 3 文を制限しない」の向きでも、写しに「関わる」素材の権の請求まで 2 の外に出さない読みを足す。(3) 語が少ない。
+    - (b) の逆向きの読み: データベースの権に基づく請求が Work の抽出を違法と扱うなら「2.5(d) が述べる請求」と読め、5.6 の除外の外に出る —— ただし 5.5(a) が *"Sections 2.5(d), 5.1, and 5.2 do not reach: (a) the Dedicator's rights in material, other than the Work"* と別に外し、抽出と再利用は T305 の不主張の約束が受けるので効果は同じ。回避の禁止の請求は、Work の使用でなく回避を違法と扱う請求で、仮に 2.5(d) の請求と読んでも 5.5(b) *"the terms or measures that the Dedicator applies to that material"* が手段を別に外す —— A4 と張らない。特別法の 5.6 の例外が一般の 5.5 に勝つと論じる読みには、5.5 の方が手段・素材の権を名指す特別の文だと答えられる（どちらも名指しの文で、5.6 は「除外しない」と言うだけで「届く」と言わない）。
+  - 逆向きの読み: *a right in the Work* と *a Covered Right* を並べると、1.6 の *"every right in the Work that the Dedicator holds"* と重なる冗長（surplusage）の読み —— 並べた *a right in the Work* は献呈者のものに限らず人格権も含む広い語と読ませる向きで、効果は (b′) の人格権・2.5(d) の部分と同じ。
+- **誰の人格権か（統合の検証・2026-12-10）**: 定義 1.5 の Moral Rights は *"the rights of an author or performer …"* で献呈者に限らない。2.6 は *"all the Dedicator's Moral Rights in the Work"*（献呈者のもの）、2.5(c) は *"any Moral Rights in the Work"*（誰のものでも・T177）。5.6 の第 3 文は「2 は … 以外について何も与えない」という**除外の例外**なので、*a Moral Right in the Work* を献呈者でない著作者の人格権まで含むと読んでも、献呈者のものに限ると読んでも、**5.6 は 2 が言う所を戻すだけで足さない** —— 献呈者でない著作者の人格権には 2.5(c) の約束（主張・助力しない）だけが届き、2.6 の放棄・同意は届かない（2 の今の範囲のまま）。どの読みでも同じ効果。*the Dedicator's* を付けると 2.5(c) の約束が埋め込んだ写しに届かなくなる（狭い向きの割れを作る）ので付けない。
+
+**逆側**: *a Moral Right in the Work* が素材の側の人格権（製品の著作者の人格権）まで含むか —— *in the Work* が限る。2.6 は献呈者自身の人格権、2.5(c) は誰の人格権でも（T177）—— 5.6 の除外の外に置くのは「2 が言う所まで」で、広げない。
+
+## 142. T312 —— 製品の暗号を破って Work を取り出すとき、回避の禁止の法が「素材の権利」か「写しでする行為」か（A4・内部 M8）（台帳 LH-43 の当て直し —— 閉じた根拠 5.6 の第 2 文で立つ・新しい行でない・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
+
+**文**: 5.5(b) *"the terms or measures that the Dedicator applies to that material"* / 5.6 *"nothing in Section 5.5 lets the terms or measures it names restrict what may be done with that copy"* / *"The Dedicator will not assert a right in that material against the extraction or re-utilisation of what is the Work."*
+
+**形**: (a) 5.6 の末文を *"…will not assert a right in that material, or a law against circumventing a measure applied to it, against the extraction or re-utilisation of what is the Work."*（+11 前後）。(b) 内部の案 *"Section 5.2 applies to any measure so far as it restricts access to or extraction of that copy."*（+17）。(c) 変えない（5.5(b) は 5.2 の外と言い切る —— 製品の保護は献呈者の権）。
+
+**本文の推し**（ドシエの突き合わせの後）: **(c) 変えない** —— 台帳では LH-43 の閉じた根拠（5.6 の第 2 文 *nothing in Section 5.5 lets the terms or measures it names restrict what may be done with that copy*）で立つ当て直し。(a)(b) は製品全体の保護を破る読みを開く逆側が重い。合議の票は政策として。
+
+**逆側**: (a)(b) は「Work を取り出すため」と言えば製品全体の保護を破れる読みを開く —— 製品の他の部分の複製・利用は 5.5(a) の権のまま（取り出しの後の利用は守られない）だが、回避の行為そのものは 1 回で全体を開ける。(c) は 5.6 の第 2 文（写しでできることを制限しない）と張ったまま —— 内部の言う割れが残る。
+
+## 143. T313 —— 1.11 の「非寄与の印」と 10.4 の「適用しない表示」が同じ語で逆の結果（A5・内部 H2・席 3 M6 の隣）（台帳 LH-105・HIGH・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
+
+**文**: 1.11 *"is marked, when it is submitted, by its author or a person submitting it, as not being a Contribution"* / 10.4 *"unless that person, or the person submitting it, states … that that person does not apply this Dedication to it; … does not affect another person's application"*
+
+**隙**: 従業員が「ACD では出さない」と書くと、10.4 ならその人だけが外れ、1.11 なら寄与ごと外れて誰も適用しない。共著者の 1 人が全員の許諾を消せる。10.4 の *the person submitting it … that that person* は、出すだけの人が作った人を外せる。
+
+**形**（統合の検証を受けて 10.2 の語に揃えた・2026-12-10）: 1.11 の *"by its author or a person submitting it"* を *"by, or with the authority of, every person who would apply this Dedication to it under Section 10.4"*（+10 前後）。10.4 の *"unless that person, or the person submitting it, states"* を *"unless that person, or another with that person's authority, states"*（+1）—— 10.2 の *"that person, or another with that person's authority"*・*"the Dedicator, or another with the Dedicator's authority"* と同じ型（内部 L14 の 10.2 *placed by a Dedicator* に *or with its authority* を足す案とも語の型が揃う）。前の下書きの *on that person's behalf* は 10.2 に無い語で、「代理」と「権限」で違う範囲を意図したと読む余地を作るので替えた。
+- **機械層の注（2026-12-10）**: 1.11 の *under Section 10.4* は例外の語ではないので 468af の辺にならない。10.4 の *unless* の後 200 字に *Section N.M* を入れる形にすると辺になる —— 入れるなら輪（10.4 ⇄ その条）を見る。全部の測りは議題の材料の PR の語で（PR が出たら機械層へ一言）。
+
+**逆側**（10.4 の直し）: 出すだけの人（作っていない・自分の権限で出す）は 10.4 の *the submitter's own included* で自分が適用者なので、自分の分は *that person* として外せる（今と同じ）。権限の無い提出者は作った人を外せない —— 作った人が外したいときは自分で表示する。
+
+**逆側**: 1 人で作って出した人の印は今と同じ（every person = その人）。共同の寄与で、全員の分を出す権限の無い人の印は寄与を外さない —— 外したい共著者は自分の分を 10.4 で外す。印を全員の名で付けたかの立証は事実の問い。
+
+## 144. T314 —— 2.1 の共有の持分の除外で、共有者の全員が献呈すると、どの持分も放棄されない（A6・内部 M11）（台帳 LH-108・MEDIUM・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
+
+**文**: 2.1 *"except a share in a co-owned right whose surrender would pass to another holder"*
+
+**形**: (a) 内部の案 *"…would pass to another holder that has not surrendered its share under this Dedication"*（+8）—— 時の割れ: A が先に適用した時は B がまだ放棄していないので A の持分は外れ、後に B が適用しても A の持分は外れたまま、B の持分は A へ移る（A は放棄していない）—— 堂々巡りが残る。(b) *"…would pass to another holder, until every holder of that right has applied this Dedication to it"*（+11）—— 最後の共有者が適用した時に全部の持分が放棄される。
+
+**本文の推し**: **(b)**、ただし (2) を受けて *"…until every other holder of that right has applied this Dedication to its share or is bound by it under Section 7.2"*。**機械層の測り（2026-12-10）: +22 語**・重複 +0・候補の欄は増えない・許可の声 0・新しい全称 0・guard の消え 0・468u の消え 0・再開の候補 0・**例外の輪 0**（7.2 は 2.1 を名指さない）。副産物: 468af の窓（80 字）が 2.1 の *except … Section 7.2*（約 180 字）を辺として数えていなかった —— 468ah の PR で窓を 200 字に（main も A6 も輪 0 のまま）。
+- ドシエ（LH-108）の注: *would pass*（法による帰属）と T306 *The surrender transfers no right to any person* の並びも揃えうる —— *would pass* は放棄の効果として法が他の共有者に帰属させること（独 UrhG 8 条 4 項・日 民法 255 条の型）で、献呈者が「移す」のではない。T306 は献呈者の行為が移転でないと言うので食い違わないが、1 句 *"would, by law, accrue to another holder"*（+2）で揃えられる（合議の材料に並べる）。
+- **時の 2 つの読み（統合の確かめ・2026-12-10）**: (i) 各献呈の時に判断する読み —— 内部の案は A 先・B 後で両方外れる。(ii) 時を通して判断する読み —— A の放棄は B の放棄に、B の放棄は A の放棄に掛かる輪で、解が 2 つ（両方放棄／両方しない）。どちらでも内部の案は目的を果たさない。(b) は条件を相手の「放棄」でなく「適用」という外の事実に置くので、どちらの読みでも t2 に両方が放棄される（統合が賛成）。
+- 逆向きの読み:
+  1. **放棄の時を他人が決める**: A の持分の放棄の時は B の適用で決まる。t1〜t2 の間 A の持分は 2.2・2.3 の許諾と 2.5 の約束が受ける（受け手は困らない）。2.4 の *irrevocable* とは張らない —— A が t1 にした適用は撤回できず、条件は放棄の起きる時を遅らせるだけで、A に取り消す道を開かない。ただし、放棄に条件を付けることを許さない法（単独行為の放棄は即時で無条件 —— 法域の記憶から・写しは無い）では、条件付きの放棄が効かない読みが立つ —— 2.7（放棄できない所は許諾と約束）と 9.2 が受ける（法の層）。
+  2. **every holder の時点**: t1〜t2 の間に C が A か B から持分を得ると、C は献呈者でなく 7.2(b) で縛られる者なので *has applied* に当たらない読みが立ち、条件が永久に満たされない。A の外れた持分も Covered Right（1.6 —— 放棄の除外であって Covered Rights の除外ではない）なので、C は 7.2(b) の *a Covered Right … transferred* で縛られる → *or is bound by it under Section 7.2* を足す。逆側: C が縛られるのは移った持分についての献呈で、C 自身が放棄したことにはならない —— 2.1 の放棄の主語は献呈者（A）で、A がもう持たない持分に A の放棄が届くかは 7.2 の「縛る」の中身の読み（台帳の 7.2 の行・法の層）。法定の承継（相続）は 7.2(a) の *heirs* が受ける。
+  3. **一度満たされた until は戻らない**: 満たされた時に持分は放棄され公有に入るので、その後に「適用しない者」へ移る持分が残らない —— 戻りは起きない。満たされる前に、縛られない者（7.2 の外 —— 例: 放棄の前の差押えの買受人）へ持分が移ると条件は満たされない（今の語と同じ帰結 —— 悪化しない）。
+
+## 145. T315 —— 4.2 の申込みが 2.2・2.3 の許諾にしか掛からない（A7・席 1 H2）（台帳 LH-62・LH-70 —— 既存の行に新しい案・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
+
+**文**: 4.2 *"So far as the law requires acceptance for a licence in Section 2.2 or 2.3 to arise"*
+
+**形**: 席 1 の案 *"So far as the law requires acceptance for any surrender, grant, waiver, consent, or covenant in this Dedication to arise or bind"*（+9）。
+
+**逆側**: 放棄（2.1）を「承諾が要るなら申込み」と並べると、単独の行為である放棄を契約と読ませる足場になる（独 Verzicht・日 権利の放棄）—— *So far as the law requires* が条件で受けるが、放棄を外して *"for any licence, consent, waiver, or covenant"* とする案も並べる。
+
+## 146. T316 —— 10.4 の守秘の寄与の時の輪と、提出と公開の間の特許の譲渡（A8・内部 M10）（台帳 LH-106・MEDIUM・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
+
+**文**: 10.4 *"A Contribution submitted under an obligation of confidence is, for Section 10.2, submitted when the material it was submitted for inclusion in is first made available, with it included, as that Section states."*
+
+**隙**: (a) 輪 —— 10.2 は 10.4 へ送り、10.4 は 10.2 へ返す。10.2 の *"that person, or another with that person's authority"* に場の持ち主の公開が入るか。(b) 提出と公開の間に寄与者が特許を譲ると、みなしの時に何も持たず、7.2・7.5 は適用の後だけ。(c) 打ち消しは *when it is submitted*、狭い通知はみなしの時 —— 時が 2 つ。
+
+**形**: 内部の案 *"…, as to every right the person held when it was submitted, and Sections 7.2 and 7.5 apply from submission"*（+19 前後）＋ (a) の輪は *"first made available, by anyone, with it included"*（+2）。
+
+**逆側**: 寄与者に重い —— 公開されなかった寄与のために提出の後の譲渡が縛られる（公開されなければ適用は生じないので、7.2・7.5 だけが先に効く形にしない —— 「公開されたときに、提出の時から」と書く）。
+
+## 147. T317 —— 2.3 の (a) と (b) を繋ぐ and（5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 M3・議題 111 の材料・本文 28）
+
+**隙**: 内部 M3: 2.3 の *"(a) …; and (b) …"* —— and を「両方を要する」と読むと (a) だけ満たす請求項（Work と専用の機械の組み合わせ）に許諾が無い
+
+**形**: (a) の末の *; and* を *; or*
+
+**本文の見立て**: 語で閉じる候補。ただし 2.5(b) の *as paragraph (a) or (b) of Section 2.3 states* が既に「どちらか」と読む足場 —— 2.3 だけが and なのは割れ
+
+**逆側**: *or* にすると、(a)・(b) の両方に当たる請求項がどちらの肢で測られるかの選びを受け手がする（有利）。献呈者の側が「狭い方の肢で測れ」と言う足場は無くなる
+
+## 148. T318 —— 2.3 の owns と controls（議題 89 の政策を語で言い切る）（5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 M4・席 2 H2・席 4 H4・議題 111 の材料・本文 28）
+
+**隙**: 内部 M4・席 2 H2・席 4 H4: 2.3 の第 1 文 *licence under the Patent Claims*（1.7 で所有 or 支配）と第 2 文 *reaches a Patent Claim that the Dedicator controls*
+
+**形**: *"The licence reaches only a Patent Claim that the Dedicator controls"*（+1）
+
+**本文の見立て**: 議題 89 の政策（所有するが支配しない請求項は約束だけ・LH-51）を語で言い切るだけ —— 政策は変えない
+
+**逆側**: 先の排他的ライセンシーが居る請求項は、受け手は約束（2.5(b)）だけ —— 先の排他的ライセンシーは縛られない（7.2(b) は適用の後だけ・議題 105 の T297 の政策）
+
+## 149. T319 —— 6.1 の例外の列に 2.3（5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 M5・議題 111 の材料・本文 28）
+
+**隙**: 内部 M5: 6.1 の *affects no right held by a person other than the Dedicator, except as Sections 2.5(d) and 7.2 state* と、支配するだけの請求項の許諾（2.3）・所有しない請求項の約束（2.5(b)）
+
+**形**: **(a″)** 例外の列を *"except as Sections 2.3, 2.5(d), and 7.2 state"*（+1・統合の推し）。(a) *Sections 2.3, 2.5, and 7.2* と (b′) *2.5(b)* は採らない
+
+**本文の見立て**: 2.3 を名指せば、支配だけの請求項の持ち主が 6.1 を盾にする場面（内部 M5）を閉じ、T304 の 10.7 の名指しの後の反対解釈の足場も消える。2.3 の届く上限は 1.7 の *controls*（義務に反さず支払いも生じずに許諾できる）が持つので、「支配を与えた契約を超える許諾をした」と本文が言う読みは語の上で立ちにくい（統合の見立て）。**2.5(d) が例外に在る理由と 2.5(b) に無い理由**: 2.5(d) は *"Paragraph (d) reaches only a claim that the Dedicator holds or controls, or that another person holds through the Dedicator"* —— 献呈者を通して請求を持つ者（取立ての代理人など）にまで届くと**本文自身が言う**ので、6.1 の「他人の権利に影響しない」と食い違い、T278（議題 102）で名指した。2.5(b) は献呈者の不主張の約束で、持ち主の権利には何も触れない（*whether or not the Dedicator controls it* は約束の対象の範囲で、持ち主を縛る語ではない）—— 名指すと「2.5 の約束が持ち主の権利にも及ぶ」と読ませる割れを新しく作る（適用していない持ち主を縛る読み・6.1 の目的と逆）
+
+**逆側**: (a″) の逆側: 支配だけの請求項の持ち主は 6.1 が守る他人の権利の外に出る —— 持ち主が 1.7 の *controls* の当てはめ（支払いの有無など）を争う場が 6.1 から 1.7 へ移るだけで、争い自体は残る
+
+## 150. T320 —— 1.6 に「手放した後も Covered Right」が無い（台帳 LH-107・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 M6・議題 111 の材料・本文 28）
+
+**隙**: 内部 M6: 1.6 に、1.7 の「手放した後も Patent Claim」に当たる文が無い —— 譲受人が「もう Covered Right でない」と 2.5(a) から外れると論じる
+
+**形**: 1.6 の末に *"A right remains a Covered Right after the Dedicator ceases to hold it."*（+10）
+
+**本文の見立て**: 語で閉じる候補（1.7 と対）
+
+**逆側**: 献呈者が手放した権利も Covered Right のまま —— 2.5 の「授権・助力しない」が、手放した後の権利の持ち主への助力（譲渡契約の担保責任の履行など）まで縛る読み（献呈者に重い）。7.5 の約束（献呈に服させてのみ譲る）があれば足りるか
+
+## 151. T321 —— 10.2 の placed by a Dedicator に権限ある者（5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 L14・議題 111 の材料・本文 28）
+
+**隙**: 内部 L14: 10.2 の *placed by a Dedicator*（2 か所）に *or with its authority* が無い
+
+**形**: 2 か所に *", or another with the Dedicator's authority,"*（10.2 の型・各 +6）
+
+**本文の見立て**: 1.3 の T199（権限ある者の適用はその人の適用）は「適用」で、「通知を置く」ではない —— 語で揃える候補（A5 と同じ語の型）
+
+**逆側**: 権限の範囲の外で置いた通知（代理の越権）は献呈者の通知でない —— 今と同じ
+
+## 152. T322 —— 1.7 の末文の時を第 1 文の語へ（5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 L16・議題 111 の材料・本文 28）
+
+**隙**: 内部 L16: 1.7 の末 *owns … at any time after applying* と柱書 *when the Dedicator applies this Dedication or at any later time*
+
+**形**: 末の *"at any time after applying this Dedication"* を第 1 文と同じ語 *"when the Dedicator applies this Dedication or at any later time"*（+4）—— **統合の検証（2026-12-10）を受けて直した**: 内部の案 *at or after the time it applies* は第 1 文と違う語で同じ時を言い、LH-25（Fontana 氏の型）の小さな食い違いをまた 1 つ作る
+
+**本文の見立て**: 語で閉じる候補（同じ時を同じ語で言う）
+
+**逆側**: 適用の時に譲った請求項も「手放した後も Patent Claim」 —— 献呈者が適用と同時に譲る回り道を閉じる（受け手に有利・献呈者に重い）
+
+## 153. T323 —— 1.3 で承継人が献呈者と読める（5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 L17・席 1 #11（繰り返し出る型）・議題 111 の材料・本文 28）
+
+**隙**: 内部 L17・席 1 #11（繰り返し出る型）: 1.3 *"makes no person a Dedicator as to anything that person holds otherwise than from the Dedicator"* は、承継人が承継した物について献呈者だと含む
+
+**形**: *"makes no person a Dedicator; Section 7.2 states how such a person is bound"*（内部の案）
+
+**本文の見立て**: 台帳 LH-40（閉じた）の読みと照らす —— 承継人を献呈者に入れる読みは 9.1 の「献呈者の立場の側に働かない」・4.1 の除外に効く。語で閉じる候補
+
+**逆側**: 承継人を献呈者から外すと、承継人が「自分は献呈者でないので 2.5 の約束を負わない」と論じる足場 —— 7.2 の *binds* が受ける（7.4 の受益者が頼れる約束は献呈者の約束で、承継人には 7.2 経由）
+
+## 154. T324 —— 10.3・10.7 の作者と Steward（政策の候補）（台帳 LH-109・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 L18・議題 111 の材料・本文 28）
+
+**隙**: 内部 L18: 10.3 の *authors of this Dedication*・10.7 の *authors of this text*・*the Steward*
+
+**形**: 10.3・10.7 の作者を *the Steward* に揃える
+
+**本文の見立て**: 政策の候補 —— 10.6 は Steward を「最初に公開した者」と定め、作者（起草者）と別の人でありうる（本文の上の権利は作者が持ち、Steward が持つとは限らない）。揃えると、作者が与えていない許しを Steward が与えると読ませる
+
+**逆側**: 揃えない逆側: 作者が誰かを本文が定めないので、受け手が許しの与え手を特定できない（10.5 の許しは誰からでも同じ —— 文書の写しの許し）
