@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: OSI license-discuss / license-review participants, licence reviewers, anyone arriving from the mailing list
-last-updated: 2026-12-09
+last-updated: 2026-12-10
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to be submitted) / LICENSES/ACD-1.5.txt (applied since 2026-12-04; not for submission) / LICENSES/FROZEN.md (freeze + venue, single source) / LICENSES/rounds/2026-08-26-license-discuss-sent.txt (what was actually sent) / LICENSES/ACD-1.0.submission.md (the packet prepared for license-review)
 ---
@@ -219,7 +219,7 @@ analysis in this directory, much of which was written against 1.0; this page cit
 
 ## Status
 
-**ACD-1.0 was posted to `license-discuss` on 2026-08-26 and received ([the message as sent](rounds/2026-08-26-license-discuss-sent.txt)). No responses in the archive when last read, 2026-12-09 01:03 UTC.** (The November archives held seven messages on `license-discuss` and one on `license-review`, all on other licences. The December `license-discuss` archive held six, on two other topics — a file-level copyleft question and comments on the Apertus LLM acceptable use policy; the December `license-review` archive held nine, on AIDL-1.0 — see `OSI-EVENTS-2026-12.md`.) That list is for general
+**ACD-1.0 was posted to `license-discuss` on 2026-08-26 and received ([the message as sent](rounds/2026-08-26-license-discuss-sent.txt)). No responses in the archive when last read, 2026-12-10 03:47 UTC.** (The November archives held seven messages on `license-discuss` and one on `license-review`, all on other licences. The December `license-discuss` archive held six, on two other topics — a file-level copyleft question and comments on the Apertus LLM acceptable use policy; the December `license-review` archive held nine, on AIDL-1.0 — see `OSI-EVENTS-2026-12.md`.) That list is for general
 discussion — it is **not** the approval venue. Nothing has been submitted to `license-review`,
 and nothing has been submitted to SPDX. SPDX asks for substantial real-world use, this work has
 one adopter, and we are not submitting something that does not meet the stated bar.
