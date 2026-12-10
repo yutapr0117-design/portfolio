@@ -252,7 +252,7 @@ def negated_condition_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
     return out
 
 
-EXCEPTION = re.compile(r"\b(?:except(?: as (?:to|in))?|other than(?: as)?|save as|unless|but not)\b[^.;]{0,200}?\bSections? (\d+\.\d+)", re.I)  # 窓 200 字 (2026-12-10: 2.1 の *except a share … under Section 7.2* は約 180 字)
+EXCEPTION = re.compile(r"\b(?:except(?: as (?:to|in))?|other than(?: as)?|save as|unless|but not)\b[^.;]{0,200}?\bSections? (\d+\.\d+(?:\([a-z]\))?(?:(?:,? (?:and|or) |, )\d+\.\d+(?:\([a-z]\))?)*)", re.I)  # 窓 200 字 (2026-12-10: 2.1 の *except a share … under Section 7.2* は約 180 字)
 
 
 def exception_cycles(flat: dict[str, str]) -> list[tuple[str, str]]:
@@ -269,12 +269,19 @@ def exception_cycles(flat: dict[str, str]) -> list[tuple[str, str]]:
     >>> exception_cycles({'10.2': 'Except as to a statement that Section 10.4 describes, a notice adds nothing.',
     ...                   '10.4': 'Each person applies it, other than to material passed on; see Section 10.2.'})
     []
+    >>> exception_cycles({'6.1': 'Nothing is implied, except as Sections 2.3, 2.5(d), and 7.2 state.',
+    ...                   '7.2': 'It binds successors, other than as Section 6.1 states.'})
+    [('6.1', '7.2')]
     """
     edges: dict[str, set[str]] = {}
     for k, v in flat.items():
         for m in EXCEPTION.finditer(v):
-            if m.group(1) != k.split("(")[0]:
-                edges.setdefault(k, set()).add(m.group(1))
+            # 列 (*Sections 2.3, 2.5(d), and 7.2*) の全部の番号を辺にする (2026-12-10: 初版は最初の番号だけで、6.1 → 2.5・7.2 を見落とした)
+            #   限界: 窓の中の *in breach of Section 2.5, 5.1, …* (8.2(c)) のような、例外でない名指しも辺になる (main で 8.2 → 2.5・5.1・5.2・
+            #   5.3・5.6)。相手が 8.2 を例外の語で名指さない限り輪にならないので、誤った輪は出ない (main・111 の束・A6 で輪 0 を確かめた)
+            for n in re.findall(r"\d+\.\d+", m.group(1)):
+                if n != k.split("(")[0]:
+                    edges.setdefault(k, set()).add(n)
     return sorted({tuple(sorted((a, b))) for a, rs in edges.items() for b in rs if a in edges.get(b, set())})
 
 
