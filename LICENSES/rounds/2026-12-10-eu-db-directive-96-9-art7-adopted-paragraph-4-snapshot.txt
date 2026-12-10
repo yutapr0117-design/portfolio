@@ -1,0 +1,20 @@
+Source: https://www.legislation.gov.uk/eudr/1996/9/article/7/adopted
+Law: Directive 96/9/EC (legal protection of databases, as adopted)
+Articles: Article 7 (1 sections below; 5 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-10 13:13:55 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: ebe13a62f3486395c239a40530c9962767b46b93ebab2488d6521c20319bad71 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.6, 7.2, 7.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Directive 96/9/EC Article 7 (Object of protection, as adopted) =====
+"Member States shall provide for a right for the maker of a database which shows that there has been"
+"For the purposes of this Chapter:"
+"The right referred to in paragraph 1 may be transferred, assigned or granted under contractual licence."
+"The right provided for in paragraph 1 shall apply irrespective of the eligibility of that database for protection by copyright or by other rights. Moreover, it shall apply irrespective of eligibility of the contents of that database for protection by copyright or by other rights. Protection of databases under the right provided for in paragraph 1 shall be without prejudice to rights existing in respect of their contents."
+"The repeated and systematic extraction and/or re-utilization of insubstantial parts of the contents of the database"
+（注）NOT THE WHOLE ARTICLE. 1・2・3・5 行目は、それぞれ第 1 項・第 2 項・第 3 項・第 5 項の冒頭（第 3 項は全文の 1 文）。4 行目は第 4 項の全文（3 文）。取得したエージェントは 125 字以内の連続した逐語の片で返し、片の継ぎ目で結んだ。legislation.gov.uk の採択時の版（/adopted）。最初の取得は 60 秒で切れ、1 回取り直した。取得は 2026-12-10 13:11:58 UTC から 13:13:55 UTC の間（date -u で挟んだ）。
+（注）照らし: Hermes の PR 8396 が引く 4 項後段 *Protection of databases under the right provided for in paragraph 1 shall be without prejudice to rights existing in respect of their contents.* は、4 行目の第 3 文と逐語で一致する。3 項は rounds/2026-11-16-eu-database-directive-snapshot.txt の [2] とも一致する。読み（T305・LH-110）: データベースの権は譲れる（3 項）—— 5.6 の不主張の約束が譲受人に届くかが問いになる。4 項後段は、データベースの権が中身の権（Work の権）に影響しないと言う。
