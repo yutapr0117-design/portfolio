@@ -99,6 +99,8 @@ and very legalese, **is appropriate**"*。**境界は「補助か、代筆か」
 （[*"We'll be updating it to better reflect the use of AI."*](rounds/2026-09-09-license-discuss-osi-moderators-observed.txt#L37-L38) / [*"We'll share more details soon."*](rounds/2026-09-09-license-discuss-osi-moderators-observed.txt#L41)）。
 **更新前の本文は 2026-09-09 に保存済み**（`AS-OF.md`）なので、**出れば差分で読める。**
 
+**2026-12-09 の改定（`ACD-1.0.review-readings-9.md` §1.541・[写し](rounds/2026-12-10-osi-code-of-conduct-both-pages-2026-12-09-revision-snapshot.txt)）**: 行動規範の 2 頁の Last modified が 2026-12-09 に変わった。差分は語の置き換え（members → participants）だけで、予告の *better reflect the use of AI* に当たる文は無い。opensource.org の `/lists`（2024-03-26）と公開の場の方針（2023-01-25）も変わらず、AI・moderation の文は 0。lists.opensource.org の listinfo は未確認（取得を拒まれた域）。**読みは 2 つ立つ —— (i) 別の手入れで、予告の AI の更新はまだ来る、(ii) 12-09 の改定で手入れは終わり、行動規範に AI の新しい規則は置かれなかった（B14 は 9 月の告知と運用の側に残る）。どちらも頁から決まらず、オーナーの条件（ルール改定の後に、それを取り込んだ版を出す）を満たした証拠ではない** —— どちらの読みでも、B14 は 2026-09-09 の告知（list への投稿）の側に在る。
+
 **再開の判断材料（決めるのは steward・AI は提案しかしない）**
 
 | 条件 | 満たされたと言えるか |
