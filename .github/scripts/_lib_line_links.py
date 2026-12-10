@@ -51,8 +51,16 @@ def _last_quote471l(line, link_start):
 
     2026-12-09 (採掘): 初版は 12 字以上の引用だけを拾い、直前の短い引用 (against-2.md:135 の *"up front"*・8 字) を飛ばして、同じ行の
     前の別の人の長い引用をその link の写しに当て、偽の warning を出した。短い引用は鍵が弱いので照らさないが、前の引用へも戻らない。"""
-    quotes = [q.group(1) for q in re.finditer(r'\*"([^"]+)"\*', line) if q.end() <= link_start]
-    return quotes[-1] if quotes and len(quotes[-1]) >= 12 else None
+    quotes = [q for q in re.finditer(r'\*"([^"]+)"\*', line) if q.end() <= link_start]
+    if not quotes or len(quotes[-1].group(1)) < 12:
+        return None
+    # 引用の終わりからリンクのラベルの頭までが 300 字を越えれば、その引用はこのリンクのものでない (2026-12-10・統合の指摘):
+    #   against-2.md:136 の [MPL-1.1 §3.4(a)](…#L20) はラベルが条の名で、約 700 字前の *"any right to compensation…"* を当てていた。
+    #   main の 503 組で測ると 300 字を越える組は 2 件で、どちらもこの誤検出 (160〜300 字に正しい組が 1 件在るので 300 にした)
+    label = line.rfind("[", 0, link_start)
+    if (label if label >= 0 else link_start) - quotes[-1].end() > 300:
+        return None
+    return quotes[-1].group(1)
 
 
 def _quote_key_regressions471l():
@@ -73,4 +81,7 @@ def _quote_key_regressions471l():
         out.append("直前の短い引用を飛ばして前の長い引用を当てた")
     if _last_quote471l(line, line.index("([x]")) != "This AI-written correspondence was not reviewed":
         out.append("直前の長い引用を拾わない")
+    far = 'A: *"any right to compensation, remuneration"* ' + "x" * 320 + " [MPL-1.1 §3.4(a)](b.txt#L20-L20)"
+    if _last_quote471l(far, far.index("](b.txt")) is not None:
+        out.append("300 字を越えて離れた引用をラベルが条の名のリンクに当てた")
     return out
