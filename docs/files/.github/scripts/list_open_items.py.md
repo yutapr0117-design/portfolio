@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/list_open_items.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-10
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.against-2.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-OSI-BOTTLENECKS.md / .github/scripts/prepare_version_freeze.py
 ---
 
@@ -76,3 +76,5 @@ errata は `prepare_version_freeze.errata_closures` の共通判定を受ける�
 ## Audience-specific notes
 
 - **AI / 後任**: 一覧の数を外向きの文書に書き写さない（すぐ古くなる）。必要なら道具の名と日付を添えて引く。
+
+2026-12-10: 「GitHub で開いている issue と PR」の節を足した（オーナーの依頼「issue も PR も常に 0 に」・採掘と機械層の提案）。gh で open の issue と PR を読み、担当の候補は issue は統合（閉じる PR に `Closes #N`）、PR は branch の頭。gh が無いか認証が無い所（CI）では「数えていない」の 1 行を出し、0 とは言わない。
