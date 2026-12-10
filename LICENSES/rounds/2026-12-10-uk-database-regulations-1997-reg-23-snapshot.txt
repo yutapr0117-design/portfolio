@@ -1,0 +1,16 @@
+Source: https://www.legislation.gov.uk/uksi/1997/3032/regulation/23/made
+Law: Copyright and Rights in Databases Regulations 1997 (SI 1997/3032, as made)
+Articles: regulation 23 (1 sections below; 1 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-10 13:13:55 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: ef349d8529a36306418583cfea883e43024ee0b72728cfc4f987f5867c3495cb (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.6, 7.2, 7.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright and Rights in Databases Regulations 1997 regulation 23 (Application of copyright provisions to database right, as made) =====
+"The following provisions of the 1988 Act— sections 90 to 93 (dealing with rights in copyright works); sections 96 to 98 (rights and remedies of copyright owner); sections 101 and 102 (rights and remedies of exclusive licensee); apply in relation to database right and databases in which that right subsists as they apply in relation to copyright and copyright works."
+（注）規則 23 条の全文（1 文・頁では 3 つの項目が記号なしの箇条で並ぶ）。取得したエージェントは 125 字以内の連続した逐語の片で返し、片の継ぎ目で結んだ。legislation.gov.uk の制定時の版（/made）。the 1988 Act は Copyright, Designs and Patents Act 1988。取得は 2026-12-10 13:11:58 UTC から 13:13:55 UTC の間（date -u で挟んだ）。
+（注）照らし: Hermes の PR 8396 の「規則 23 条が CDPA 90〜93 条をデータベースの権に当てる」は、この文と合う（96〜98 条・101〜102 条も当てる）。読み（T305・LH-110）: 90 条 4 項（rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt）がデータベースの権にも当たり、承継人を縛るのは *A licence granted by a copyright owner* —— 5.6 の不主張の約束（許諾でない約束）が同じ扱いを受けるかは条から決まらない。
