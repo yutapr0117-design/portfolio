@@ -393,4 +393,4 @@
 2026-10-11	Pre-submission discussion: Zero-Clause BSD with Patent Grant (0BSD-P)	2026-10-16T12:50Z
 2026-11-28	FL-Copyleft License v1.0 - lightweight copyleft proposal	2026-11-30T22:43Z
 2026-12-02	Comments on Apertus LLM Acceptable Use Policy	2026-12-03T04:04Z
-2026-12-06	License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0	2026-12-08T17:50Z
+2026-12-06	License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0	2026-12-09T06:27Z

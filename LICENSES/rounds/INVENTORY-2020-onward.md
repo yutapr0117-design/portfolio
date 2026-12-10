@@ -110,6 +110,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-30 | ドイツ連邦通常裁判所の判決 | **観測（BGH I ZR 69/08 Vorschaubilder I の Leitsatz c) と同意・撤回の段・RWS の判決の写しの PDF から字を取り出した）** | `2026-11-30-de-bgh-i-zr-69-08-vorschaubilder-einwilligung-snapshot.txt` |
 | 2026-11-30 | Washington Legislature（州制定法） | RCW 62A.1-201(b)(10) 顕著性の事情全体・裁判所の判断（短い原文片） | `2026-11-30-us-conspicuousness-scope-snapshot.txt` |
 | 2026-12-01 | 米国連邦巡回区 | **観測（TransCore v. ETC（Fed. Cir. 2009）の判決 PDF から手元で取り出した判示 6 文・無条件の訴えない約束は販売を authorize し消尽を起こす・形でなく何を authorize するかを問う・FAQ の特許の判例の段の法源）** | `2026-12-01-us-transcore-v-etc-2009-fed-cir-exhaustion-covenant-snapshot.txt` |
+| 2026-12 | `license-review` | **観測（AIDL-1.0 のスレッドの Piana 氏の 1 通・2026-12-09・スレッドを閉じ提出者を moderation に）** | `2026-12-license-review-aidl-1-0-piana-close-and-moderate-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review から 1 通・提出者 2026-12-08・謝罪）** | `2026-12-license-review-aidl-1-0-submitter-apology-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review から 1 通・提出者 2026-12-07・AI の開示）** | `2026-12-license-review-aidl-1-0-submitter-deepseek-disclosure-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review から 1 通・Duman 氏 2026-12-07）** | `2026-12-license-review-aidl-1-0-duman-wont-read-observed.txt` |
@@ -439,3 +440,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-09 | SPDX が保持する OSI 承認済みのライセンスの本文（56 本） | **観測（証拠の評価の文 0・範囲の文 8・*evidence* 1 と、法の許す限りの句 22 本 33 か所（1 本に多くて 3 か所・2 形）のスクリプトの数え・代表の行を byte のまま・議題 108 の T193・T170 の前例）** | `2026-12-09-approved-licences-evidence-scope-and-extent-of-law-spdx-snapshot.txt` |
 | 2026-12-09 | SPDX が保持する OSI 承認済みのライセンスの本文（56 本） | **観測（寄与と寄与者の定義 —— 代わりに出された者が許諾者 2・origin の句 3・寄与から外す文 3・作る・持つ 8・頒布 3・寄与した者 1 のスクリプトの数え・Apache-2.0・EPL-1.0・EPL-2.0・MPL-2.0 の定義を byte のまま・議題 108 の T192 の前例）** | `2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt` |
 | 2026-12-09 | SPDX が保持する OSI 承認済みのライセンスの本文（56 本）と CC0-1.0・CC BY 4.0（どちらも承認済みでない） | **観測（データベースの sui generis の権は承認済みに 0・CC0 1(vi) と CC BY 4.0 §4 を byte のまま・本文の逐語の写しを許す文 8 本（冒頭 7・末尾 1）のスクリプトの数え・議題 108 の LH-46・LH-39 の前例）** | `2026-12-09-approved-licences-database-rights-and-license-text-copying-spdx-snapshot.txt` |
+| 2026-12-10 | OSI の行動規範の 2 頁（opensource.org の /code-of-conduct と /codeofconduct） | **観測（2026-12-09 の改定 —— member(s) を participant(s) へ 8 か所・board member を board director へ 1 か所・AI 等の語は 0・統合の日次の取得の byte からスクリプトで本文と差分を取り出した・12-09 の本文は 9 月の写しと一致（対照））** | `2026-12-10-osi-code-of-conduct-both-pages-2026-12-09-revision-snapshot.txt` |

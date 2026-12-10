@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-9.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-09
+last-updated: 2026-12-10
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-8.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -140,3 +140,23 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** AI が書いた提出を委員会が退けるという規則（そのような規則の文は無い —— 在るのは moderator の告知と、この委員の文）。Chestek 氏の文が提出の材料（添付・ドシエ）にも及ぶか。
 
 **反映**: B14（決める側の Chestek 氏 2026-12-08: 開示の後でも AI が書いた往復は不満・非母語の英語の人の文がよい —— ゲート 0 の裏づけ・ドシエ役へ）/ 入口（想定問答: オーナーは自分の英語で書く・目的を先に言う —— ドシエ役へ）/ `against.md` の候補（ACD の提出の材料の大半が AI の文であることと、Chestek 氏の文の射程 —— ドシエ役へ）。
+
+## 1.541 OSI の行動規範の改定（2026-12-09）と、AIDL-1.0 のスレッドの Piana 氏（2026-12-09）—— 改定は member を participant へ置き換えただけで AI の文は無い。決める側の Piana 氏は試しの投稿のスレッドを閉じ、提出者を一定期間 moderation にするよう求めた（B14・2026-12-10）
+
+**方法**: 統合の 12-10 03:48 UTC の日次の取得で、行動規範の 2 頁（`/code-of-conduct`・`/codeofconduct`）の *Last modified* が 2026-12-09 に変わり、`license-review` の 12 月が `fb592ccc` → `da2262da` に変わった。2 頁は日次の道具が保った byte から、9 月の写しと同じ切り方で本文を取り出し、12-09 の取得と比べた（[写し](rounds/2026-12-10-osi-code-of-conduct-both-pages-2026-12-09-revision-snapshot.txt)）。Piana 氏の 1 通は[無改変で置いた](rounds/2026-12-license-review-aidl-1-0-piana-close-and-moderate-observed.txt)。ACD の語は 0。
+
+| 原文 | 誰・いつ | ACD への当て |
+| :-- | :-- | :-- |
+| [*"We'll be updating it to better reflect the use of AI."*](rounds/2026-09-09-license-review-osi-moderators-observed.txt#L37-L38) | OSI moderators 2026-09-09 | 予告。オーナーの計画（ルールの改定を取り込んだ版を本申請に出す）の合図の候補だった |
+| [*"List participants are often busy people."*](rounds/2026-12-10-osi-code-of-conduct-both-pages-2026-12-09-revision-snapshot.txt#L86-L86)（`/code-of-conduct` の本文・12-09 までは *"List members"*） | 行動規範 2026-12-09 の改定 | 2 頁とも *member(s)* → *participant(s)* 8 か所と *board member* → *board director* 1 か所だけ。語数は変わらない（789・769）。AI・artificial・LLM・generative・model・chatbot の語は新しい本文に 0（[写しの数え](rounds/2026-12-10-osi-code-of-conduct-both-pages-2026-12-09-revision-snapshot.txt#L63-L65)） |
+| [*"I think this conversation has wasted enough of list members' time and shall be closed, the submitter moderated for a period of time."*](rounds/2026-12-license-review-aidl-1-0-piana-close-and-moderate-observed.txt#L25-L25) | Carlo Piana 氏 2026-12-09（*"personal stance/capacity"* と自分で書く） | 試しの投稿への決める側の判断の提案。§1.540 の Chestek 氏・Fleming 氏の後 |
+| [*"If one wants to learn how the process works, they can read many years of list discussions and can even politely ask for advice. Poking the list for test is not within the realm of acceptable actions, methinks."*](rounds/2026-12-license-review-aidl-1-0-piana-close-and-moderate-observed.txt#L27-L27) | 同 | 過程を知る道は、長年の議論を読むことと、丁寧に助言を求めること |
+
+**読み。**
+- (ルールの改定) 12-09 の行動規範の改定は、9 月の予告の「AI の使い方の反映」を含まない。オーナーの「ルール改定を取り込んでから本申請」の合図としては、**この改定は取り込むべき中身を持たない**（語の置き換えだけで、ACD の提出の材料の規則の文は変わらない）。予告の更新はまだ来ていない —— 監視は続く。B14（moderators の 2026-09-09 の告知）は、行動規範の本文ではなく告知と運用の側に在るまま。
+- (Piana 氏) 試しの投稿は許される行為の外、とする決める側の人の文。ACD は試しの投稿ではなく、承認を求める本当の提出（§1.540 の Fleming 氏の「目的を先に言え」と同じく、冒頭で言える）。Piana 氏が勧める「長年の議論を読む」は、ACD の採掘が既にしていること（候補 862 本の全部を読んだ —— `AS-OF.md`）で、有利な材料。
+- 逆側: Piana 氏は個人の立場と書き、理事会や委員会の判断ではない。モデレーションの提案が実際に行われたかは、この通からは分からない。行動規範が *participants* へ改めたことが、AI が書いた投稿の扱い（B14）について何かを意味するかは、本文に語が無いので読めない —— 意味を読み込まない。
+
+**この節が establish しないこと。** 予告された AI の更新が取りやめになったこと（改定に無いのは「まだ」かもしれない）。同じ日に、日次の監視の外の頁（moderation の方針・list の情報の頁）が変わらなかったこと。
+
+**反映**: B14（行動規範は 2026-12-09 に改定されたが AI の文は無い —— 告知の側の規則のまま・ドシエへ）/ 入口（試しの投稿ではないことを冒頭で言う —— §1.540 と同じ・ドシエへ）/ なし（ルール改定の取り込み: 取り込む中身が無いことを AS-OF の行動規範の行に書く —— 統合の日次の PR）。
