@@ -1,0 +1,32 @@
+---
+file: .github/scripts/_lib_draft_advisory_checks.py
+audience: ai, human, auditors
+last-updated: 2026-12-10
+canonical-ref: .github/scripts/checks_license_draft.py (Check 468 の枝) / .github/scripts/scan_draft_ambiguity.py / .github/scripts/_lib_clause_reference.py
+---
+
+# .github/scripts/_lib_draft_advisory_checks.py
+
+## What
+
+作業中の版の草案について、ADVISORY の 3 つの枝を回す `run(check, _flat468ab, _dr468)`: Check 468af（互いを例外として名指す 2 つの条 —— 例外の輪）、Check 468ag（CHANGELIST の主表で草案へ入れた試作の T 番号が逐条の下書きに出るか）、Check 468ah（Dedicator の肯定の約束が免責の例外の行為の型に当たるか・履行の命令の文で受けた約束は別に数える）。どれも自己対照（無いと黙る gate にしない）を同じ枝で回す。
+
+## Why
+
+2026-12-10 に 3 つを足して `checks_license_draft.py` が 924 行になり、Check 52 の advisory（900 行）を越えた。予算を上げて黙らせず（CLAUDE.md §7 の教訓 (8)）、byte のまま関数へ移した。
+
+## How
+
+`checks_license_draft.py` の Check 468 の中から、468ab の平らにした条と作業中の草案の path と check を渡して呼ぶ。
+
+## Constraints
+
+3 つとも ADVISORY。BLOCKING に上げるなら合議（他人の PR を止めうる新しい規則）。型の定義は scan_draft_ambiguity（exception_cycles・affirmative_gaps・affirmative_promises）と _lib_clause_reference が持つ。
+
+## Change impact
+
+型を変えるなら定義の側を直す。ここは照らしと文だけ。
+
+## Audience-specific notes
+
+- **機械層**: 468 系の ADVISORY の枝を足すときはここへ。
