@@ -57,8 +57,9 @@ MUTATIONS_ARCHIVE4 = [
     "file": CURRENT_DRAFT,
     # 語を足すと 468 の語数申告の face が先に拾い帰属が曖昧になる (初版で実測)。語を変えずに 2 行を
     # 1 行へ繋いで 80 桁を超えさせ、468l だけを狙う。
-    "find": "formality, this Dedication is revocable or ineffective. So far as the law\n       allows,",
-    "replace": "formality, this Dedication is revocable or ineffective. So far as the law allows,",
+    # 2026-12-10: 議題 108 の T170 (ii) が 5.3 の *So far as the law allows* を変えるので、108 が触らない §9 の折り返しへ移した
+    "find": "or any Result, this Dedication\n       is to be con",
+    "replace": "or any Result, this Dedication is to be con",
     "check": CHECK,
 },
     {

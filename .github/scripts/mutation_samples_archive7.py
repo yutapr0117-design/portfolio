@@ -317,8 +317,9 @@ MUTATIONS_ARCHIVE7 = [
     {
     "name": "Check 468r: §5.3 の除外の句を書き換える —— 句で持つ除外が条から消えたら、読み直しの合図として RED (2026-11-12・1.5 の書き直しで §6.4 → §5.3)",
     "file": CURRENT_DRAFT,
-    "find": "formality, this Dedication is revocable or ineffective. So far as the law",
-    "replace": "formality, this Dedication is revocable or ineffective. As far as the law",
+    # 2026-12-10: 議題 108 の T170 (ii) で 5.3 の除外の句が消える (免除の行も消す) ので、残る 4.2 の除外の句へ移した (同じ趣旨)
+    "find": "of anything. So far as the law",  # 1 行の中 (句は折り返しをまたぐので、句全体に当てると 2 行を繋いで 468l も鳴る)
+    "replace": "of anything. As far as the law",
     "check": CHECK,
 },
     {
@@ -451,8 +452,9 @@ MUTATIONS_ARCHIVE7 = [
     {
     "name": "Check 468ab: 草案の §8.2 の例外の列から 2.5 を外す —— §2.5 の約束 (権利を主張しない) の違反まで §8.2 が免責する形に戻る (T88 で閉じた問い 9 (a) の型・2026-11-16・1.5 の書き直しで §14.2 → §8.2)",
     "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
-    "find": "            do either, in breach of Section 2.5, 5.1, 5.2, or 5.3, for imposing",  # 議題 90 (2026-12-06・8.2(c) に授権・助力と 5.1・3.1 の肢)
-    "replace": "            do either, in breach of Section 5.1, 5.2, or 5.3, for imposing",
+    # 議題 90 (2026-12-06・8.2(c) に授権・助力と 5.1・3.1 の肢)。2026-12-10: 議題 108 の T308 が列の末に 5.6 を足すので、前後で残る頭へ
+    "find": "in breach of Section 2.5, 5.1, 5.2,",
+    "replace": "in breach of Section 5.1, 5.2,",
     "check": CHECK,
 },
     {
