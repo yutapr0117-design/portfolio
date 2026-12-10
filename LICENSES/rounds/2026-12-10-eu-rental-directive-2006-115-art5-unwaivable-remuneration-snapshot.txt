@@ -1,0 +1,20 @@
+Source: https://www.legislation.gov.uk/eudr/2006/115/article/5
+Law: Directive 2006/115/EC (rental and lending right, codified version)
+Articles: Article 5 (1 sections below; 5 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-10 06:48:17 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 77ca25f5bbfedaaf199bf135d87997e3eecd4c610962a3d54c00775c18be889e (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Directive 2006/115/EC Article 5 (Unwaivable right to equitable remuneration) =====
+"The right to obtain an equitable remuneration for rental cannot be waived by authors or performers."
+"Where an author or performer has transferred or assigned his rental right"
+"The administration of this right to obtain an equitable remuneration may be entrusted"
+"Member States may regulate whether and to what extent administration by collecting societies"
+"Since IP completion day (31 December 2020 11.00 p.m.) no amendments have been applied to this version."
+（注）NOT THE WHOLE ARTICLE. 1 行目は第 2 項の全文（1 文）。2〜4 行目はそれぞれ第 1 項・第 3 項・第 4 項の冒頭の逐語で、各項の残りは写していない（取得したエージェントが条の全文を連続した片で返すことを、出所の引用の上限を理由に断った）。5 行目は頁の版の注記（legislation.gov.uk の Latest available (Revised)・EU の保持された版）。頁は EUR-Lex の EU の版とは別の英国の版だと書く。取得は 2026-12-10 06:47:20 UTC から 06:48:17 UTC の間（date -u で挟んだ・同じ頁を 1 回取り、2 回目の便は 1 回目の読みから返した）。
+（注）読み（5 回目の席 3 L3）: 貸与の公正な報酬を受ける権利は著作者・実演家が放棄できない（第 2 項）—— 2.1 の放棄の一覧の *remuneration* のうち、この権利には放棄が及ばない（席 3 の読みと合う）。第 1 項は、権利を映画・レコードの製作者へ移した後に残る報酬の権利で、ACD の献呈（許諾と放棄）がこれを移すかは条から決まらない。Luksan（C-277/10）の写しは無い（CURIA・EUR-Lex は前の回に取れなかった経路で、取っていない）。
