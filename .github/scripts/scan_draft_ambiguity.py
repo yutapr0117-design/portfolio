@@ -252,14 +252,16 @@ def negated_condition_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
     return out
 
 
-EXCEPTION = re.compile(r"\b(?:except(?: as (?:to|in))?|other than(?: as)?|save as|unless|but not)\b[^.;]{0,80}?\bSections? (\d+\.\d+)", re.I)
+EXCEPTION = re.compile(r"\b(?:except(?: as (?:to|in))?|other than(?: as)?|save as|unless|but not)\b[^.;]{0,200}?\bSections? (\d+\.\d+)", re.I)  # 窓 200 字 (2026-12-10: 2.1 の *except a share … under Section 7.2* は約 180 字)
 
 
 def exception_cycles(flat: dict[str, str]) -> list[tuple[str, str]]:
     """(s) 2 つの条が互いを例外として名指す組 (A は「B が述べる場合を除き」・B は「A が述べる場合を除き」) —— どちらの例外が先に
     効くかを本文が決めず、読みが循環する (2026-12-10・議題 108 の T192 (a′) にドシエが当てた反例: 10.4 の *other than as Section
     10.2 states* と 10.2 の T289 *Except as to a statement that Section 10.4 describes*)。Check 468af (ADVISORY) が 0 を保つ。
-    優先の語 (subject to / notwithstanding) の循環は (j) が見る。
+    優先の語 (subject to / notwithstanding) の循環は (j) が見る。例外の語から *Section N.M* までの窓は 200 字 (2026-12-10 に 80 字から
+    広げた: 議題 108 の後の A6 の試作で、2.1 の *except a share in a co-owned right … under Section 7.2* が約 180 字あり、80 字の窓は
+    2.1 → 7.2 を例外の辺として数えていなかった。広げても main と A6 の輪は 0 のまま)。
 
     >>> exception_cycles({'10.2': 'Except as to a statement that Section 10.4 describes, a notice adds nothing.',
     ...                   '10.4': 'Each person applies it, other than as Section 10.2 states.'})
@@ -274,6 +276,61 @@ def exception_cycles(flat: dict[str, str]) -> list[tuple[str, str]]:
             if m.group(1) != k.split("(")[0]:
                 edges.setdefault(k, set()).add(m.group(1))
     return sorted({tuple(sorted((a, b))) for a, rs in edges.items() for b in rs if a in edges.get(b, set())})
+
+
+LIMITED_ACTS = re.compile(r"\b(?:assert|exercis|authoris|authoriz|assist|impos|reserv|transfer|licen[cs]|grant)", re.I)
+
+
+AFFIRMATIVE = re.compile(r"\b(?:will (?!not\b|be\b|make none\b)|covenants? to |undertakes? to )(\w+)")
+
+
+def affirmative_promises(flat: dict[str, str]) -> list[tuple[str, str, str, str]]:
+    r"""Dedicator の肯定の約束 (*will* + 動詞・*covenants to* + 動詞・*undertakes to* + 動詞) を [(条, 動詞, 区分, 断片)] で返す。区分:
+    "order" = 条が「8.2 は履行の命令を制限しない」(*does not limit an order to perform*) と言う (T266 の型 —— 7.6・10.4)、
+    "subject" = 条が Section 8 に服すると言う、"act" = 動詞が免責の例外の行為の型 (LIMITED_ACTS) に当たる、"gap" = どれでもない
+    (例外の列が条を名指していても、例外は行為の責任だけを外すので、不作為の違反は免責の内に残る)。
+
+    >>> sorted(c for _k, _v, c, _s in affirmative_promises({
+    ...     '7.6': 'The Dedicator covenants to sign it. That covenant is subject to Section 8.2, which does not limit an order to perform it.',
+    ...     '2.5': 'The Dedicator covenants not to assert it, and will identify the rights.',
+    ...     '5.6': 'The Dedicator will not assert a right.'}))
+    ['gap', 'order']
+    >>> sorted((k, c) for k, _v, c, _s in affirmative_promises({'2.5': 'The Dedicator covenants: (a) it will identify X. That undertaking '
+    ...     'is subject to Section 8.2, which does not limit an order to perform it; (b) it will notify Y; (c) nothing.'}))
+    [('2.5', 'gap'), ('2.5', 'order')]
+    """
+    out = []
+    for k, v in flat.items():
+        if not re.search(r"\bDedicator\b", v):
+            continue
+        for m in AFFIRMATIVE.finditer(v):
+            # 区分は約束の後から、その肢の終わり (「; (b) 」の型) か条の終わりまでで読む (2026-12-10・本文の A1: 2.5(a) の中の
+            #   *That undertaking is subject to Section 8.2, which does not limit an order to perform it;* —— 条の頭でなく肢の中の次の文)。
+            #   条の全体で読むと、同じ条の別の肢の文で別の約束まで order に数える
+            end = re.compile(r";\s*(?:and |or )?\([a-z]\)\s").search(v, m.end())
+            span = v[m.start():end.start() if end else len(v)]
+            kind = ("order" if re.search(r"\bdoes not limit an order to perform\b", span)
+                    else "subject" if re.search(r"\bsubject to Section 8\b", span) else None)
+            out.append((k, m.group(1), kind or ("act" if LIMITED_ACTS.match(m.group(1)) else "gap"),
+                        v[max(0, m.start() - 4):m.end() + 40].strip()))
+    return out
+
+
+def affirmative_gaps(flat: dict[str, str]) -> list[tuple[str, str, str]]:
+    r"""(t) 肯定の約束のうち、免責の例外の行為の型に当たらず、条が履行の命令の文も Section 8 に服するとも言わないもの (affirmative_promises
+    の "gap")。2026-12-10・5 回目の読みで 4 席が 2.5(a) の *will identify* に当てた・統合の依頼。Check 468ah (ADVISORY) が 0 を保つ。
+
+    >>> limit = 'THE DEDICATOR IS NOT LIABLE UNDER THIS DEDICATION, except liability for asserting a claim in breach of Section 2.5.'
+    >>> affirmative_gaps({'2.5': 'The Dedicator covenants not to assert it, and will identify the rights it assigned.', '8.2': limit})
+    [('2.5', 'identify', 'and will identify the rights it assigned.')]
+    >>> affirmative_gaps({'10.4': 'That Dedicator will identify it. That undertaking binds that Dedicator, is subject to Section 8.', '8.2': limit})
+    []
+    >>> affirmative_gaps({'5.6': 'The Dedicator will not assert a right.', '3.1': 'The Dedicator will make none.', '8.2': limit})
+    []
+    """
+    if not any(re.search(r"NOT LIABLE|is not liable", v) for v in flat.values()):
+        return []
+    return [(k, verb, snip) for k, verb, kind, snip in affirmative_promises(flat) if kind == "gap"]
 
 
 def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
@@ -502,6 +559,9 @@ def main(argv: list[str]) -> int:
     # (s) 互いを例外として名指す組 (Check 468af が 0 を保つ・ADVISORY)
     for a, b in exception_cycles(flat):
         found["s"].append(f"⚠ §{a} ⇄ §{b}: 互いを例外として名指す —— どちらの例外が先に効くかを本文が決めない")
+    # (t) 免責の例外の行為の型に当たらない肯定の約束 (Check 468ah が 0 を保つ・ADVISORY)
+    for k, verb, snip in affirmative_gaps(flat):
+        found["t"].append(f"§{k}: *will {verb}* —— 免責の条の例外は行為 (主張・行使・授権・助力ほか) の責任だけを外す: 「{snip[:90]}」")
     # (r) 否定の条件が or の並びに掛かる (Check 468ab が 0 を保つ)
     for k, c in negated_condition_hits(flat):
         found["r"].append(f"§{k}: 「{c[:120]}」 —— 否定が or の並びの両方に掛かるか片方か")
@@ -531,6 +591,7 @@ def main(argv: list[str]) -> int:
              "o": "同じ働きの除外が片方にだけ (同じ節の約束の項どうしの除外の食い違い)",
              "q": "承継人を縛ると言い直す文 (the persons Section 2.8 names) に名指されない約束",
              "s": "互いを例外として名指す 2 つの条 (except / other than as / unless … Section N.M の輪)",
+             "t": "免責の例外の行為の型に当たらない肯定の約束 (will identify ほか —— 不作為の違反は免責の内に残る)",
              "r": "否定の条件が \"X or Y\" に掛かる (両方か片方か)"}
     for typ, name in names.items():
         xs = found.get(typ, [])
