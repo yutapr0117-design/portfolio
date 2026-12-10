@@ -541,3 +541,112 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: 採る。逆側: 例の通知が長くなる。
 
 **採否（合議・議題 105・2026-12-09・5 / 0 / 0）**: **採った**（+4）—— ADOPTING と FAQ の例の写しを揃える（ドシエ）。
+
+## 127. T192 の測り直し —— 10.4 ↔ 10.2: 他人の ACD の物を通知ごと渡しただけの人（台帳 LH-2・LH-35・1 冊目 §15・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
+
+**今の文**: 10.4 *"Each person who made and submits a Contribution, and each person on whose authority, the submitter's own included, it is submitted, applies this Dedication to it and becomes a Dedicator as to it, …"* / 10.2 *"Neither passing on or recording another person's notice with the material it applies to, nor mentioning this Dedication, applies it to anything unless done in a way that a reasonable recipient would understand as applying it."*（1 冊目 §15 は 10.2 を議題 94〜95 の前の *"unless done to apply it"* で引いていた —— 今の語はこれ）。
+
+**形**: (a′)（1 冊目 §15 の推し）*"…applies this Dedication to it, other than as Section 10.2 states, …"* —— **採らない**: 議題 104 の T289 で 10.2 に *"Except as to a statement that Section 10.4 describes"* を置いたので、10.4 から 10.2 を指すと 2 本の矢が互いを指す輪になり、寄与の頭に「ACD-1.6, non-commercial only」と書いた場面でどちらが決めるかが語の上で回る（ドシエの先回りの反例・LH-97 で閉じた割れの別の形）。**(a) の語**: *"…applies this Dedication to it, other than to material that the person only passed on with another person's notice of this Dedication, and becomes a Dedicator as to it, …"*（+17）。
+
+**本文の推し**: **(a) の語**（ドシエ・統合と同じ）。逆側: 同じ規則（他人の通知を渡しただけでは適用しない）を 10.2 と 10.4 の 2 か所に別の語で書く費用（Fontana 2014 の型）—— 輪の割れより軽い。手を入れた部分（*passed on* と *made* の境）は事実の問い。
+
+**前例**:
+- **渡しただけの人を寄与者にしない型・5 本**: Apache-2.0・ECL-2.0 *"authorized to submit on behalf of the copyright owner"* と、寄与者は *"on behalf of whom a Contribution has been received"*／EPL-1.0・EPL-2.0・CPL-1.0 *"A Contribution 'originates' from a Contributor if it was added to the Program by such Contributor itself or anyone acting on such Contributor's behalf."*。EPL-1.0・CPL-1.0 はさらに *"Contributions do not include additions to the Program which: (i) are separate modules of software distributed in conjunction with the Program under their own license agreement, and (ii) are not derivative works of the Program."* —— T192 の「他人の ACD の物を通知ごと渡した人」に最も近い型。
+- **作った・持つ人に結ぶ型・8 本**: MPL-1.1・MPL-2.0（*creates, contributes to the creation of, or owns*）・SPL-1.0・APSL-2.0・Watcom-1.0・RPL-1.5・CDDL-1.0・OSET-PL-2.1（最初の便の 6 本は 2 本が落ちていた —— 採掘の訂正）。
+- **写しの TOTAL の行**（PR 8350 `rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt`）: B 2（Apache・ECL）・O 3（EPL-1.0・EPL-2.0・CPL）・X 3（寄与から外す文）・C 8（作る・持つ）・D 3（頒布）・A 1（Artistic）。EPL-2.0 の外す文は *"changes or additions to the Program that are not Modified Works"* で、EPL-1.0・CPL-1.0 の「別の module」の形とは違う。
+- **渡しただけの人も入りうる型**: Artistic-2.0、CPL・EPL-1.0 の寄与者の定義（ただし Contribution の origin の句で絞られる）。
+- 読み（両側）: 推しの (a′) は、EPL・CPL の「別の module は寄与でない」と、Apache の「代わりに出された者が許諾者」の両方に支えられる（有利）。逆側: EPL・CPL の除外は「別の module で、かつ派生物でない」の 2 条件 —— 他人の物に手を入れた部分の扱い（*passed on* と *made* の境）は残る。
+
+## 128. T193 の測り直し —— 2.3(b) の *does not by itself show*（台帳 LH-32・1 冊目 §16・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
+
+**形**: (a) *"A feature is not learned or extracted from the Work merely because the Work was processed, or was the starting point for what was made."*（−3）—— 証拠の評価の形を、範囲の形へ。(b) 献呈者の約束にする（向きが逆になるので採らない）。(c) 変えない。
+
+**本文の推し**: **(a)**（1 冊目 §16 のまま・測りが −3 で変わらない）。
+
+**前例**:
+- 証拠の評価の型（does not … show / establish / prove / constitute evidence）は 0 本。*evidence* の語は CeCILL-2.1 の 1 本で、評価の文ではない。
+- 範囲の文の型（ある事実だけでは許諾の範囲が変わらない）は 8 本: GPL-2.0・LGPL-2.1 *"mere aggregation … does not bring the other work under the scope"*／GPL-3.0・LGPL-3.0・AGPL-3.0 *"Mere interaction … is not conveying"*・*"Inclusion of a covered work in an aggregate does not cause this License to apply …"*／Apache-2.0・ECL-2.0 *"shall not include works that remain separable from, or merely link"*／LPPL-1.3c *"A change in the Current Maintainer does not, of itself, alter the fact that …"*（*of itself* が ACD の *by itself* に最も近い・法的な効果の文）。
+- 読み: 推し (a)（範囲・効果の文へ）には承認済みに型が在る。いまの *show* の形は前例 0（有利に動く向き）。逆側: 範囲の文にすると受け手の側の事実（学んだ・抽出した）を本文が定義で決めることになり、強く読まれうる。Piana 氏・Smith 氏の批判が範囲の文の形も退けるかは、この数えでは決まらない。
+
+## 129. T170 の測り直し・T204 の 7.4 —— 法の許す限りの句の形を揃える（台帳 LH-23・LH-50・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
+
+**草案の置き場（script で数えた）**: *TO THE FULLEST EXTENT THE LAW PERMITS* 2（8.1・8.2）・*to the fullest extent the law permits* 2（2.7・7.2）・*to the extent the law permits* 2（10.2・10.4）・*so far as the law permits* 1（7.4）・*So far as the law allows* 1（5.3）・*where the law permits* 1（9.2）・別向きの *So far as the law requires* 1（4.2）。
+**前例（採掘・承認済み 56 本・写しの数え PR 8341）**: 句は **22 本・33 か所**（最初の便の「17 本・31 か所」は誤りで、写しの数えで直した —— MPL-2.0 の *maximum extent possible* は法の許す限りの句でない）。1 本の中の形は多くて 2 種類（2 種類なら場所で役を分ける —— GPL 系は保証の否認に *to the extent permitted by applicable law*、責任に *unless required by applicable law*）。全体に掛かる 1 条に寄せる型の承認済みの例は、まだ見ていない。
+**(i) 2.7 に寄せる**: 2.7 は *"Each surrender, grant, permission, waiver, consent, authorisation, withdrawal, disclaimer, and covenant … to the fullest extent the law permits"* と言うが、7.2 の「縛る」・7.4 の「頼る」・10.2 と 10.4 の「署名として採る」・5.3 の禁反言はこの列の語に入らない —— 寄せるには 2.7 の列を広げる要があり、各所の句を消すと 2.7 まで戻る読みの費用が生じる（採掘の逆側）。
+**(ii) 各所に置いたまま形を揃える（推し）**: 5.3 *So far as the law allows* → *To the fullest extent the law permits*（+2）・7.4 *so far as the law permits* → *to the fullest extent the law permits*（+2・T204 の 7.4 をここへ寄せる）・10.2 と 10.4 *to the extent the law permits* → *to the fullest extent the law permits*（各 +1）—— 計 +6。9.2 の *where the law permits* は役が違う（改訂が許される所かの条件）ので残す。8.1・8.2 の大文字は目立たせる要（UCTA・UCC の型）で残す。結果: 同じ機能の句は 1 つの形（*to the fullest extent the law permits*・大文字を含めて 6 か所）と、別の役の 2 つ（9.2・4.2）—— 前例の「1〜2 種類」の型。逆側: *allows* と *permits*、*fullest* の有無の差に意図があった所が均される —— 5.3 の禁反言は「法が許す」でなく「法が認める」と読む余地があったが、効果は同じ向き。
+**逆側の 1 行（統合・2026-12-09）**: 10.2 と 10.4 の「署名として採る」に *fullest* を付けると、強行の方式の法（署名・書面の要件）と張る強さが 1 段上がって読まれうる —— 「法が許す最大限まで署名とみなす」と読まれ、方式を回避する意図と見られる向き。効果は同じ（法が許さない所では署名にならない）。
+**機械層に見てほしい点（統合）**: (1) 468r の STATE_EXEMPT_468R は句の語で免除している（4.2・105 の 2.5(a)）—— 7.4・5.3・10.2・10.4 の語を変えると免除の行き先が変わるか新しく当たるか。(2) 7.4 の *as intended beneficiaries, so far as the law permits* が guard か anchor の句か。
+**揃えない 1 つ（機械層・統合・2026-12-09）**: (ii) を採ると、*so far as the law* の形は 4.2 の *So far as the law requires acceptance* だけが残る。4.2 は「法が受諾を求める限り」という条件（受諾が要るかどうか）で、効果の限度（どこまで効くか）ではないので揃えない。読み手が「なぜ 4.2 だけ違う」と問いうる —— 答えは役の違い（条件か限度か）。
+**採る PR で機械層が直すもの**: STATE_EXEMPT_468R の 5.3・7.4 の 2 行を消す（*to the fullest extent the law permits* は 7.2・8.1・8.2 で今も緑）／archive4 の 468l の mutation の find（5.3 の文・草案 325〜326 行）を (ii) の触らない条の折り返しへ切り直す（Check 362）。採る日は「載せる・作業中」を先に。
+
+**測り（105 の採用の後）**: (ii) は計 +4（5.3・7.4・10.2・10.4）。T204 の (a)（7.4）はここに寄せた —— T204 の (b)（10.4 の *submitter's own*）は採らない（1 冊目 §27 の推しのまま）。
+
+**本文の推し**: **(ii)**。
+
+## 130. T307 —— 定義語と同じ綴りの小文字（台帳 LH-49・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
+
+**草案の小文字（script で数えた）**: *work* ×6・*works* ×1・*reservation* ×1 —— 2.6 *"no other work of the Dedicator"*・6.3 *"associated with a work"*・10.1 の例の通知の *this work* ×4・2.2 *"derivative and collective works"*・1.10 *"a reservation under Article 4(3)"*。
+
+**形**: 2.6 だけを *"no other material of the Dedicator"* へ（±0）—— 定義語の Work（1.2 —— 献呈者が当てた素材）と紛れる 1 か所。ほかは残す: 6.3 は一般の意味（どの作品でも）、2.2 は法の語（derivative works）、例の通知は通知の読み手の語、1.10 は指令の語（Article 4(3) の留保）を Reservation の定義の中で名指す。
+
+**本文の推し**: 採る（2.6 だけ）。残す 6 か所は逐条に 1 行ずつ。逆側: 2.6 の *material* は、Work でない献呈者の素材（5.5(a) の語）と同じ語になる —— 2.6 の限りは「Work に含まれた部分を除いて、ほかに及ばない」で、5.5(a) と向きが揃う。
+
+## 131. T301 —— 9.2 の切り離しの単位（台帳 LH-13・1 回目の席 2・2 回目の席 1・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
+**文**: 9.2 *"A provision held invalid or unenforceable in a jurisdiction is to be reformed there …. If it cannot be reformed, it is to be treated as severed there only …"*
+**隙**: *provision* が条か文か句かを言わず、無効の句が条ごと落ちる読み（BGB 306 条 2 項 —— 無効の条を法律の規定で置き換える）。
+**形**: *"A provision"* → *"A Section, or any part of one,"*（+4）。
+**本文の推し**: 採る。逆側: 単位を細かくすると、残った部分が元の目的と違う働きをする読み —— *"while preserving its purpose"* が受ける。
+
+## 132. T302 —— 1.11 の *the Work* が寄与者にとって何か（台帳 LH-20・1 回目・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
+**文**: 1.11 *"submitted … for inclusion in the Work, to a Dedicator, repository, or forum, in each case one that offers the Work"*
+**隙**: 1.2・1.3 で Work は各献呈者の素材なので、寄与者から見たプロジェクトは寄与者の「the Work」でない。
+**形**: *"for inclusion in the Work of a Dedicator, to that Dedicator or to a repository or forum that offers that Work, to the public …"*（+3 前後・形は測る）。
+**本文の推し**: 採る。逆側: 献呈者が複数いるプロジェクトで、どの献呈者の Work かを提出者が知らない —— 通知の場が名指す Work で足りる。
+
+## 133. T303 —— 5.5(a) が献呈者自身の Result の条件を 2.2・2.4・2.5(a) からも守るか（台帳 LH-29・1 回目・他の AI PR 8160・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
+**文**: 5.5 *"Sections 2.5(d), 5.1, and 5.2 do not reach: (a) the Dedicator's rights in material, other than the Work, that the Dedicator makes or makes available, including a Result"*
+**隙**: 5.5 は 2.5(d)・5.1・5.2 だけを外すので、2.2・2.4・2.5(a) が献呈者のモデルの権利を許諾・約束に入れる読み。
+**読み**: 2.2 と 2.5(a) は Covered Rights（1.5 —— Work の中の権利）だけを扱い、Result の中の献呈者の別の権利は Covered Rights でない —— 2 条は Result の権利に届かない。ただし語で言っていない。
+**形**: 5.6 の末に *"Section 2 reaches such material only as to a copy of the Work it contains."*（+12）。
+**本文の推し**: 採る（効果は同じ・語で言う）。逆側: 2.3 の特許の許諾は Result の実施に届く（*practise … any Result*）—— この文は 2.3 を狭めない形にする要がある（「Section 2」を「Sections 2.1, 2.2, and 2.5(a)」に —— 測る）。
+
+## 134. T304 —— 6.1 の「献呈者以外の者の権利に影響しない」と、本文の文の上の許し（10.3・10.5）（台帳 LH-39・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
+**文**: 6.1 *"This Dedication affects no right held by a person other than the Dedicator, except as Sections 2.5(d) and 7.2 state"* / 10.3 *"without permission from or notice to the authors of this Dedication"* / 10.5 *"Anyone may copy and distribute this text verbatim."*
+**隙**: 10.3・10.5 は本文の作者と Steward（献呈者以外の者）の文の上の権利について許しを与えるので、6.1 の語では効かない読み。
+**形**: 6.1 の例外を *"except as Sections 2.5(d), 7.2, 10.3, and 10.5 state"*（+3）。
+**本文の推し**: 採る。逆側: 本文の作者が献呈者でないとき、その許しは本文の作者の申込み —— 10.5 の許しは本文が自分で言う（10.7 と同じ層）。
+
+**前例**:
+- 承認済み 8 本（GPL-2.0・GPL-3.0・LGPL-2.1・LGPL-3.0・AGPL-3.0・Artistic-2.0・OLDAP-2.8・LPPL-1.3c）が文書の写しを許す文を持つ（*"Everyone is permitted to copy and distribute verbatim copies of this license document"* の型 —— ACD の 10.5 と同じ型）。7 本は冒頭（本文の 0〜1% の位置・著作権表示の直後）、OLDAP-2.8 だけ末尾（98% の位置・*"Permission to copy and distribute verbatim copies of this document is granted."*）。LPPL-1.3c は *"Everyone is allowed to distribute verbatim copies of this license document, but modification of it is not allowed"*（copy の語が無い）。どれも条項の中ではない。
+- 逆側: 6.1（他人の権利に影響しない）との関係を書く例は無い —— T304 の 6.1 の例外に 10.3・10.5 を足す形は新しさの不利。
+
+## 135. T305 —— 5.6 の Work を含む素材が、更新を続けるデータベースとして自分の sui generis の権利を持つ（台帳 LH-46・1 回目の席 3・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
+**文**: 5.6 *"A copy of any part of the Work contained in that material remains the Work, and nothing in Section 5.5 lets the terms or measures it names restrict what may be done with that copy."*
+**隙**: 中身が Work でも、データベースの権利（指令 96/9 の 7 条・10 条 3 項 —— 記憶から）で抽出・再利用を止められる。
+**形**: 5.6 の末に席 3 の *"The Dedicator will not assert a right in that material against the extraction or re-utilisation of what is the Work."*（+17）。
+**本文の推し**: 採る。逆側: 献呈者のデータベースの構造・選択（Work でない部分）への権利は残る —— 語は Work である中身だけ。
+
+**前例**:
+- 承認済み 56 本で前例 0（*sui generis* 0・*96/9* 0・*database* は PostgreSQL の製品名の 1 つだけ）。56 本は全部ではない。
+- 起草の前例（承認済みでない）: CC0-1.0 1(vi) *"database rights (such as those arising under Directive 96/9/EC …)"* / CC BY 4.0 1(j) の定義と §4 *"Section 2(a)(1) grants You the right to extract, reuse, reproduce, and Share all or a substantial portion of the contents of the database"*・(b) *"the database in which You have Sui Generis Database Rights (but not its individual contents) is Adapted Material"* —— LH-46 の場面に語でじかに当たるのは CC BY 4.0 §4。逆側: どちらも承認済みでない（新しさの不利）。
+
+## 136. T306 —— 2.1 の放棄が移転（*transmisión*）と読まれる（台帳 LH-102・補いの席・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
+**隙**: メキシコ LFDA 30 条（有償・期限つき）・33 条の移転の規律が、放棄を移転と読むと当たる（写しの逐語つき・補いの席）。
+**形**: 2.1 の第 1 文の後に補いの席の *"The surrender transfers no right to any person."*（+7）。
+**本文の推し**: 採る（一部だけ閉じる）。逆側: 法が放棄を認めない所で 2.2 の許諾に落ちると、許諾は移転の規律（書面・期限）に当たりうる —— 語で閉じない（L4・LH-11 の隣）。
+
+## 137. 議題 108 の束（議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
+
+| T | 条 | 語の差 | 台帳 | 本文の推し |
+| :-- | :-- | :-- | :-- | :-- |
+| T192 | 10.4 | +17 | LH-2・35 | (a) の語 |
+| T193 | 2.3(b) | −3 | LH-32 | (a) |
+| T170 (ii)・T204 | 5.3・7.4・10.2・10.4 | +4 | LH-23・50 | (ii) |
+| T307 | 2.6 | ±0 | LH-49 | 2.6 だけ |
+| T301 | 9.2 | +5 | LH-13 | 採る |
+| T302 | 1.11 | +2 | LH-20 | 採る |
+| T303・T305 | 5.6 | +39 | LH-29・46 | 採る |
+| T304 | 6.1 | +2 | LH-39 | 採る |
+| T306 | 2.1 | +8 | LH-102 | 採る（一部だけ閉じる） |
+
+計 **+74 → 5,152 語**（5,078 から・80 桁の外 0）。台帳の本文の種 14 行のうち 12 行をこの束が受け、LH-25（同じ事柄の組）・LH-17（準拠法）は統合の束 4（政策）。**5 回目の前に閉じきる行と「残る」へ移す行**: 語で閉じる見込み —— LH-2・35・32・23・50・49・13・20・29・39・46（11）／一部だけ閉じて残る —— LH-102（移転の規律の層は L4）・LH-46 の法の層（指令の権利そのもの）は「残る（語で閉じない）」の部分を持つ。突き合わせ（ドシエ）が権威。
