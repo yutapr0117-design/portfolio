@@ -43,7 +43,7 @@ EFFECT_MARKERS_468U = (
     ("1.8", "A copy of the Work in any form, including object code compiled from it and a copy contained in a Result, is not itself a Result"),
     ("2.3", "one that the Work teaches or embodies, that is extracted from its content, or that is learned from its content by processing it"),
     ("2.3", "alone or together with other material, however much or little of the Work was used"),
-    ("2.3", "was the starting point for what was made, does not by itself show that a feature was learned or extracted from it"),
+    ("2.3", "not learned or extracted from the Work merely because the Work was processed, or was the starting point for what was made"),  # 議題 108 の T193 (2026-12-10)
     # 1.4 §8.1 (T16〜T20)・§8.3・§8.5
     ("2.3", "otherwise practise or transfer the Work, anything derived from it, and any Result"),
     ("2.3", "caused by subject matter in the Work, alone or combined with material with which it is designed, documented, or reasonably expected to be used, including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in"),  # 議題 101 の T274 (2026-12-08・組み合わせて使うことが予定された素材)
@@ -99,7 +99,7 @@ STATE_WORDS_468R = (r"unresolved|unsettled|uncertain|currently|presently|at pres
                     r"|not yet|so far|now fails|increasingly|in most jurisdictions|common use|remains? open|open question"
                     r"|undecided|not (?:been )?(?:settled|decided)|to date|at the time of writing|for now|recent(?:ly)?|nowadays|still")
 STATE_EXEMPT_468R = (
-    ("4.1", "so far as Section 7.2 binds You"), ("5.3", "so far as the law allows"), ("7.4", "so far as the law permits"),  # 範囲の語
+    ("4.1", "so far as Section 7.2 binds You"),  # 範囲の語 (5.3・7.4 の so far as the law … は議題 108 の T170 (ii) で to the fullest extent へ・2026-12-10 に外した)
     ("1.6", "whether or not presently known or subsisting"),   # 範囲の語
     ("4.2", "So far as the law requires acceptance"),  # 範囲の語 (議題 97 の T258・2026-12-07・決定の条件 —— 4.1・5.3・7.4 と同じ扱い)
     ("2.5", "so far as it can"),  # 範囲の語 (議題 105 の T293・2026-12-09・決定の条件 —— 徴収の放棄の限度で、いまの状態の語でない)
