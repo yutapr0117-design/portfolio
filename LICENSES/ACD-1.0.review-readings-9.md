@@ -153,10 +153,10 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | [*"If one wants to learn how the process works, they can read many years of list discussions and can even politely ask for advice. Poking the list for test is not within the realm of acceptable actions, methinks."*](rounds/2026-12-license-review-aidl-1-0-piana-close-and-moderate-observed.txt#L27-L27) | 同 | 過程を知る道は、長年の議論を読むことと、丁寧に助言を求めること |
 
 **読み。**
-- (ルールの改定) 12-09 の行動規範の改定は、9 月の予告の「AI の使い方の反映」を含まない。オーナーの「ルール改定を取り込んでから本申請」の合図としては、**この改定は取り込むべき中身を持たない**（語の置き換えだけで、ACD の提出の材料の規則の文は変わらない）。予告の更新はまだ来ていない —— 監視は続く。B14（moderators の 2026-09-09 の告知）は、行動規範の本文ではなく告知と運用の側に在るまま。
+- (ルールの改定) 12-09 の行動規範の改定は、9 月の予告の「AI の使い方の反映」を含まない。オーナーの「ルール改定を取り込んでから本申請」の合図としては、**この改定は取り込むべき中身を持たない**（語の置き換えだけで、ACD の提出の材料の規則の文は変わらない）。この改定の後に 2 つの読みが並び、頁はどちらも決めない —— (i) 別の手入れで、予告の AI の更新はまだ来る。(ii) 12-09 の改定で手入れは終わり、行動規範に AI の新しい規則は置かれなかった（B14 は 9 月の告知と運用の側に残る）。どちらも頁から決まらず、オーナーの条件（ルールの改定を取り込んでから本申請）を満たした証拠ではない（`AS-OF.md` の行動規範の行と同じ語）。「取り込むべき中身を持たない」は 12-09 の改定そのものについての事実で、条件の判断ではない。B14（moderators の 2026-09-09 の告知）は、行動規範の本文ではなく告知と運用の側に在るまま。
 - (Piana 氏) 試しの投稿は許される行為の外、とする決める側の人の文。ACD は試しの投稿ではなく、承認を求める本当の提出（§1.540 の Fleming 氏の「目的を先に言え」と同じく、冒頭で言える）。Piana 氏が勧める「長年の議論を読む」は、ACD の採掘が既にしていること（候補 862 本の全部を読んだ —— `AS-OF.md`）で、有利な材料。
 - 逆側: Piana 氏は個人の立場と書き、理事会や委員会の判断ではない。モデレーションの提案が実際に行われたかは、この通からは分からない。行動規範が *participants* へ改めたことが、AI が書いた投稿の扱い（B14）について何かを意味するかは、本文に語が無いので読めない —— 意味を読み込まない。
 
-**この節が establish しないこと。** 予告された AI の更新が取りやめになったこと（改定に無いのは「まだ」かもしれない）。同じ日に、日次の監視の外の頁（moderation の方針・list の情報の頁）が変わらなかったこと。
+**この節が establish しないこと。** (i) と (ii) のどちらか（予告の AI の更新がまだ来るのか、手入れが終わったのか）。日次の監視の外の頁については、2026-12-10 に web-fetch で確かめた範囲に限る —— opensource.org の `/lists`（*"Last modified on March 26, 2024"*）と公開の場の方針 `/public_archives_policy/`（*"Last modified on January 25, 2023"*）は変わっておらず、どちらにも moderation・AI の文は無い。`/lists` の license-review・license-discuss の項の「Code of Conduct」のリンク先 `/codeofconduct/licensing/` は HTTP 404（古いリンク）。lists.opensource.org の listinfo（リストの設定と運用の側）は見ていない —— 「規則が無い」とは書かず、「opensource.org の頁に文が無い」とだけ書く。
 
 **反映**: B14（行動規範は 2026-12-09 に改定されたが AI の文は無い —— 告知の側の規則のまま・ドシエへ）/ 入口（試しの投稿ではないことを冒頭で言う —— §1.540 と同じ・ドシエへ）/ なし（ルール改定の取り込み: 取り込む中身が無いことを AS-OF の行動規範の行に書く —— 統合の日次の PR）。
