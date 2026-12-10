@@ -631,6 +631,34 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        recipients as to nominative reference and contributor agreements; the
        same in effect otherwise.
 
+   1.6-71. A person does not apply this Dedication to material that the person
+       only passed on with another person's notice of this Dedication (Section
+       10.4), as Section 10.2 already said; and a feature is not learned or
+       extracted from the Work merely because the Work was processed or was the
+       starting point (Section 2.3(b)). Lighter for a person who passes on
+       another's material; the same in effect for 2.3(b), said as a matter of
+       scope.
+
+   1.6-72. The phrase to the fullest extent the law permits replaces three other
+       forms in Sections 5.3, 7.4, 10.2, and 10.4; Section 9.2 reforms or severs
+       a Section, or any part of one that can stand alone; Section 2.6 speaks of
+       no other material of the Dedicator. The same in effect.
+
+   1.6-73. Material may be submitted for inclusion in material offered with a
+       notice of this Dedication (Section 1.11); Section 2 grants, surrenders,
+       or covenants nothing as to a right in other material of the Dedicator
+       other than a Covered Right or a Patent Claim, and the Dedicator will not
+       assert a right in that material against the extraction or re-utilisation
+       of what is the Work (Section 5.6), a covenant that Section 7.4 names and
+       that Section 8.2(c) does not limit. Wider for recipients as to a first
+       contribution and a database that contains the Work; heavier for the
+       Dedicator.
+
+   1.6-74. Section 6.1 does not limit the permissions in Sections 10.3 and 10.5
+       (Section 10.7), and the surrender transfers no right to any person
+       (Section 2.1). The same in effect as intended; no approved licence says
+       the second.
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 

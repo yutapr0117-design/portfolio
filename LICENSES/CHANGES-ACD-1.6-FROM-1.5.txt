@@ -413,4 +413,40 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       assert some claims of privacy, publicity, or personality (trial T300). (+4
       words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5078 words, 54 clauses.
+    * Section 10.4: a person does not apply this Dedication to material that the
+      person only passed on with another person's notice of this Dedication
+      (trial T192). (+17 words.)
+
+    * Section 2.3(b): a feature is not learned or extracted from the Work merely
+      because the Work was processed, or was the starting point for what was
+      made (trial T193). (-3 words.)
+
+    * Sections 5.3, 7.4, 10.2, and 10.4 say to the fullest extent the law
+      permits (trial T170). (+4 words.)
+
+    * Section 9.2: a Section, or any part of one that can stand alone, is
+      reformed or severed (trial T301). (+9 words.)
+
+    * Section 1.11: material may be submitted for inclusion in the Work of a
+      Dedicator or in material offered with a notice of this Dedication (trial
+      T302). (+11 words.)
+
+    * Section 5.6: Section 2 grants, surrenders, or covenants nothing as to a
+      right in such material other than a Covered Right or a Patent Claim, and
+      the Dedicator will not assert a right in that material against the
+      extraction or re-utilisation of what is the Work (trial T303). (+43
+      words.)
+
+    * Sections 7.4 and 8.2(c): the covenant in Section 5.6 is named among those
+      on which beneficiaries may rely and whose breach is not limited (trial
+      T308). (+2 words.)
+
+    * Section 10.7: Section 6.1 does not limit the permissions in Sections 10.3
+      and 10.5, which the authors of this text give (trial T304). (+19 words.)
+
+    * Section 2.1: the surrender transfers no right to any person (trial T306).
+      (+8 words.)
+
+    * Section 2.6: no other material of the Dedicator (trial T307). (0 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5188 words, 54 clauses.

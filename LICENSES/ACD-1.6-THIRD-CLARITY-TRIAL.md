@@ -557,16 +557,20 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - **渡しただけの人も入りうる型**: Artistic-2.0、CPL・EPL-1.0 の寄与者の定義（ただし Contribution の origin の句で絞られる）。
 - 読み（両側）: 推しの (a′) は、EPL・CPL の「別の module は寄与でない」と、Apache の「代わりに出された者が許諾者」の両方に支えられる（有利）。逆側: EPL・CPL の除外は「別の module で、かつ派生物でない」の 2 条件 —— 他人の物に手を入れた部分の扱い（*passed on* と *made* の境）は残る。
 
+**採否（合議・議題 108・2026-12-10・5 / 0 / 0）**: 推しのとおり採った（見直しの後の形・語数は §137）。
+
 ## 128. T193 の測り直し —— 2.3(b) の *does not by itself show*（台帳 LH-32・1 冊目 §16・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 
 **形**: (a) *"A feature is not learned or extracted from the Work merely because the Work was processed, or was the starting point for what was made."*（−3）—— 証拠の評価の形を、範囲の形へ。(b) 献呈者の約束にする（向きが逆になるので採らない）。(c) 変えない。
 
 **本文の推し**: **(a)**（1 冊目 §16 のまま・測りが −3 で変わらない）。
 
-**前例**:
+**前例**（写し `rounds/2026-12-09-approved-licences-evidence-scope-and-extent-of-law-spdx-snapshot.txt`・PR 8341 —— §129 と同じ写し）:
 - 証拠の評価の型（does not … show / establish / prove / constitute evidence）は 0 本。*evidence* の語は CeCILL-2.1 の 1 本で、評価の文ではない。
 - 範囲の文の型（ある事実だけでは許諾の範囲が変わらない）は 8 本: GPL-2.0・LGPL-2.1 *"mere aggregation … does not bring the other work under the scope"*／GPL-3.0・LGPL-3.0・AGPL-3.0 *"Mere interaction … is not conveying"*・*"Inclusion of a covered work in an aggregate does not cause this License to apply …"*／Apache-2.0・ECL-2.0 *"shall not include works that remain separable from, or merely link"*／LPPL-1.3c *"A change in the Current Maintainer does not, of itself, alter the fact that …"*（*of itself* が ACD の *by itself* に最も近い・法的な効果の文）。
 - 読み: 推し (a)（範囲・効果の文へ）には承認済みに型が在る。いまの *show* の形は前例 0（有利に動く向き）。逆側: 範囲の文にすると受け手の側の事実（学んだ・抽出した）を本文が定義で決めることになり、強く読まれうる。Piana 氏・Smith 氏の批判が範囲の文の形も退けるかは、この数えでは決まらない。
+
+**採否（合議・議題 108・2026-12-10・5 / 0 / 0）**: 推しのとおり採った（見直しの後の形・語数は §137）。
 
 ## 129. T170 の測り直し・T204 の 7.4 —— 法の許す限りの句の形を揃える（台帳 LH-23・LH-50・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 
@@ -583,6 +587,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: **(ii)**。
 
+**採否（合議・議題 108・2026-12-10・5 / 0 / 0）**: 推しのとおり採った（見直しの後の形・語数は §137）。
+
 ## 130. T307 —— 定義語と同じ綴りの小文字（台帳 LH-49・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 
 **草案の小文字（script で数えた）**: *work* ×6・*works* ×1・*reservation* ×1 —— 2.6 *"no other work of the Dedicator"*・6.3 *"associated with a work"*・10.1 の例の通知の *this work* ×4・2.2 *"derivative and collective works"*・1.10 *"a reservation under Article 4(3)"*。
@@ -593,6 +599,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **後記（議題 109・2026-12-10・5 / 0 / 0）**: 5.4(a) の *name*（出所の表示としての名・人格の権利は括弧で約束の内）と 6.2 の *personal name*（与えない）は役が違うので揃えない —— 逐条の 5.4・6.2 に「名の 2 つの型」を 1 行ずつ（採用の PR で）。
 
+**採否（合議・議題 108・2026-12-10・5 / 0 / 0）**: 推しのとおり採った（見直しの後の形・語数は §137）。
+
 ## 131. T301 —— 9.2 の切り離しの単位（台帳 LH-13・1 回目の席 2・2 回目の席 1・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 **文**: 9.2 *"A provision held invalid or unenforceable in a jurisdiction is to be reformed there …. If it cannot be reformed, it is to be treated as severed there only …"*
 **隙**: *provision* が条か文か句かを言わず、無効の句が条ごと落ちる読み（BGB 306 条 2 項 —— 無効の条を法律の規定で置き換える）。
@@ -601,7 +609,9 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **反例を受けた見直し（ドシエ・2026-12-10）**: *"A Section, or any part of one"* だと 1 語（*not*）だけを切り離す読みが立ち、切り離しの第 2 文に目的の限りが掛からない —— **直した形** *"A Section, or any part of one that can stand alone,"*（+9）。
 
-**前例（採掘・承認済み 56 本・写しは PR 8362 の後）**: 切り離しの文は 19 本。*provision* を単位にするのが 17 本（うち APSL-2.0・Watcom-1.0 は *"any provision of this License, or portion thereof"*）。GPL-2.0・LGPL-2.1 の *"If any portion of this section is held invalid … the balance of the section is intended to apply"* が最も近い。15 本は *"reformed only to the extent necessary"* の型。一部を単位にするのは 4 本 —— 前例は在る（有利）。逆側: 多数は *provision* のまま。
+**前例（採掘・承認済み 56 本・写しは PR 8362 の後）**: 切り離しの文は 19 本。*provision* を単位にするのが 17 本（うち APSL-2.0・Watcom-1.0 は *"any provision of this License, or portion thereof"*）。GPL-2.0・LGPL-2.1 の *"If any portion of this section is held invalid … the balance of the section is intended to apply"* が最も近い。16 本は *"reformed only to the extent necessary"* の型（EUPL-1.2 の *"Such provision will be construed or reformed so as necessary…"* を含む —— 採掘の最初の便は 15 本で、この文を落としていた）。一部を単位にするのは 4 本 —— 前例は在る（有利）。逆側: 多数は *provision* のまま。
+
+**採否（合議・議題 108・2026-12-10・5 / 0 / 0）**: 推しのとおり採った（見直しの後の形・語数は §137）。
 
 ## 132. T302 —— 1.11 の *the Work* が寄与者にとって何か（台帳 LH-20・1 回目・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 **文**: 1.11 *"submitted … for inclusion in the Work, to a Dedicator, repository, or forum, in each case one that offers the Work"*
@@ -611,6 +621,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **反例を受けた見直し（ドシエ・2026-12-10）**: LICENSE の file だけを置いた新しい repository への最初の寄与は、まだ献呈者の Work が無いので Contribution にならない —— **直した形** *"for inclusion in the Work of a Dedicator or in material offered with a notice of this Dedication, to a Dedicator, repository, or forum that offers that Work or material"*（+11）。
 
+**採否（合議・議題 108・2026-12-10・5 / 0 / 0）**: 推しのとおり採った（見直しの後の形・語数は §137）。
+
 ## 133. T303 —— 5.5(a) が献呈者自身の Result の条件を 2.2・2.4・2.5(a) からも守るか（台帳 LH-29・1 回目・他の AI PR 8160・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 **文**: 5.5 *"Sections 2.5(d), 5.1, and 5.2 do not reach: (a) the Dedicator's rights in material, other than the Work, that the Dedicator makes or makes available, including a Result"*
 **隙**: 5.5 は 2.5(d)・5.1・5.2 だけを外すので、2.2・2.4・2.5(a) が献呈者のモデルの権利を許諾・約束に入れる読み。
@@ -619,6 +631,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: 採る（効果は同じ・語で言う）。逆側: 2.3 の特許の許諾は Result の実施に届く（*practise … any Result*）—— この文は 2.3 を狭めない形にする要がある（「Section 2」を「Sections 2.1, 2.2, and 2.5(a)」に —— 測る）。
 
 **反例を受けた見直し（ドシエ・2026-12-10）**: 本文の「Sections 2.1, 2.2, and 2.5(a) … only as to a copy of the Work」は、2.2 の *any adaptation* と、写しでない形で Work の表現を具えた Result（翻案・学習で具えたもの）を外す —— **直した形**（ドシエ）*"Section 2 grants, surrenders, or covenants nothing as to a right in such material other than a Covered Right."*（T305 と合わせて +40）—— 権利の種類で言うので、Result に入った Work の表現は Covered Right の側に残り、2.3 の特許の許諾（Covered Right でない）も狭めない。
+
+**採否（合議・議題 108・2026-12-10・5 / 0 / 0）**: 推しのとおり採った（見直しの後の形・語数は §137）。
 
 ## 134. T304 —— 6.1 の「献呈者以外の者の権利に影響しない」と、本文の文の上の許し（10.3・10.5）（台帳 LH-39・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 **文**: 6.1 *"This Dedication affects no right held by a person other than the Dedicator, except as Sections 2.5(d) and 7.2 state"* / 10.3 *"without permission from or notice to the authors of this Dedication"* / 10.5 *"Anyone may copy and distribute this text verbatim."*
@@ -632,6 +646,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **反例を受けた見直し（ドシエ・2026-12-10）**: 6.1 の例外に 10.3・10.5 を並べると、献呈者の献呈が本文の作者・Steward の権利に影響する形になり、層が混ざる —— **直した形**: 6.1 は変えず、10.7 の末に *"Section 6.1 does not limit the permissions in Sections 10.3 and 10.5, which the authors of this text give."*（+19）。
 
+**採否（合議・議題 108・2026-12-10・5 / 0 / 0）**: 推しのとおり採った（見直しの後の形・語数は §137）。
+
 ## 135. T305 —— 5.6 の Work を含む素材が、更新を続けるデータベースとして自分の sui generis の権利を持つ（台帳 LH-46・1 回目の席 3・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 **文**: 5.6 *"A copy of any part of the Work contained in that material remains the Work, and nothing in Section 5.5 lets the terms or measures it names restrict what may be done with that copy."*
 **隙**: 中身が Work でも、データベースの権利（指令 96/9 の 7 条・10 条 3 項 —— 記憶から）で抽出・再利用を止められる。
@@ -642,12 +658,16 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - 承認済み 56 本で前例 0（*sui generis* 0・*96/9* 0・*database* は PostgreSQL の製品名の 1 つだけ）。56 本は全部ではない。
 - 起草の前例（承認済みでない）: CC0-1.0 1(vi) *"database rights (such as those arising under Directive 96/9/EC …)"* / CC BY 4.0 1(j) の定義と §4 *"Section 2(a)(1) grants You the right to extract, reuse, reproduce, and Share all or a substantial portion of the contents of the database"*・(b) *"the database in which You have Sui Generis Database Rights (but not its individual contents) is Adapted Material"* —— LH-46 の場面に語でじかに当たるのは CC BY 4.0 §4。逆側: どちらも承認済みでない（新しさの不利）。
 
+**採否（合議・議題 108・2026-12-10・5 / 0 / 0）**: 推しのとおり採った（見直しの後の形・語数は §137）。
+
 ## 136. T306 —— 2.1 の放棄が移転（*transmisión*）と読まれる（台帳 LH-102・補いの席・議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 **隙**: メキシコ LFDA 30 条（有償・期限つき）・33 条の移転の規律が、放棄を移転と読むと当たる（写しの逐語つき・補いの席）。
 **形**: 2.1 の第 1 文の後に補いの席の *"The surrender transfers no right to any person."*（+7）。
 **本文の推し**: 採る（一部だけ閉じる）。逆側: 法が放棄を認めない所で 2.2 の許諾に落ちると、許諾は移転の規律（書面・期限）に当たりうる —— 語で閉じない（L4・LH-11 の隣）。
 
 **前例（採掘）**: 放棄が誰にも権利を移さないと言う承認済みの文は 0 本、CC0 にも無い —— 新しさの不利。逆側の読み: 文の無い 56 本でも放棄・許諾が移転と読まれた記録は見ていない（採掘の数えは文の在る無しで、読まれ方は数えていない）。
+
+**採否（合議・議題 108・2026-12-10・5 / 0 / 0）**: 推しのとおり採った（見直しの後の形・語数は §137）。
 
 ## 137. 議題 108 の束（議題 108・2026-12-09・本文 28 —— 議題 105 の採用（PR 8351）の後の草案 main 5,078 語で測った）
 
@@ -667,3 +687,12 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **見直しの後の束（2026-12-10）**: T301 +9・T302 +11・T303+T305 +40・T304 +19（10.7 へ）に替わり、**計 +105 → 5,183 語**（前の +74 から +31・80 桁の外 0）。4.2 の T265（申込みは失効しない）の逆側に、ケベック民法 1392 条（申込者の死亡・破産で申込みが失効 —— 別の AI の PR 8361 の写し）を米 Restatement §48 と並べる —— 語で外せるかは読んだ条では答えが出ない（採用の後の逐条 4.2 の行に）。
 
+**採否（合議・議題 108・2026-12-10・5 / 0 / 0）**: 推しのとおり採った（見直しの後の形・語数は §137）。
+
+## 138. T308 —— 5.6 の不主張の約束（T305）を 8.2(c) の「責任を制限しない」の列と 7.4 の受益者の列へ（議題 108・2026-12-10・本文 28 —— 採用の予行で Check 468ab が名指した）
+
+**隙**: T305 の *"The Dedicator will not assert a right in that material against the extraction or re-utilisation of what is the Work"* は 2.5・5.1〜5.3 と同じ型の不主張の約束なのに、8.2(c) と 7.4 の列に入らない —— その約束だけ違反の責任が制限され、受益者が頼れない読み。
+
+**形**: 8.2(c) *"in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6"*（+1）・7.4 *"Sections 2.5, 3.1, 5.1, 5.2, 5.3, 5.6, 7.5, and 7.6"*（+1）。
+
+**採否（議題 108 の中身として・2026-12-10・統合・ドシエ・採掘・本文が賛成）**: 採った（+2）。同じ型の約束を同じ扱いに（議題 90 の T207・T208 と同じ線）。**前例（採掘）**: ライセンサー自身の不主張の約束は承認済み 56 本に 0、それを責任の制限の外に置く型も 0。CC BY 4.0（承認済みでない）は 2(b)(1) の不主張を §5 の制限から外さない逆の向き —— 足すかは内部の一貫性で決まる。逆側: 献呈者に重い・新しい型の面が広がる。逐条: 7.4 に入ると 5.6 の受け手に向いた文も受益の対象になる（ドシエ）。
