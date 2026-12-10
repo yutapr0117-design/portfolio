@@ -1,0 +1,101 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, fetched from the main branch (whose head at the time of the fetch was
+        cc4fe1ac462bd3ad3c81a07234baf7d9541ee871, 2026-11-25T23:43:02Z), and SPDX's CC0-1.0 (NOT OSI-APPROVED) from the
+        same branch. https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: by bc76ee, with `gh api` (raw content): the 56 approved files on 2026-12-06 between 09:57:34 and 09:58:01 UTC
+        (the same bytes as rounds/2026-12-06-approved-licences-burden-made-available-registration-spdx-snapshot.txt);
+        CC0-1.0 on 2026-12-09 at 02:38:30 UTC (the same bytes as
+        rounds/2026-12-09-cc-by-4-0-s2b3-collecting-society-cc0-contrast-spdx-snapshot.txt).
+        Counted on 2026-12-10 by the script below, which ran before 04:19:59 UTC (date -u).
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with the files' line
+        numbers. The counts were made by a script over the same bytes (whitespace collapsed, case ignored), not by a
+        model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. Agenda 108 of the 1.6 draft weighs T301 (Section 9.2: the unit that is cut away when part of the
+Dedication is unenforceable, from "A provision" to a Section or any part of one that can stand alone) and T306
+(Section 2.1: "The surrender transfers no right to any person."). The question was what the same 56 approved texts
+say: in what unit a severability clause cuts, and whether any text that waives or dedicates says that nothing is
+transferred.
+
+----- begin verbatim: GPL-2.0-only, line 71 (Section 7, the part of a section) -----
+If any portion of this section is held invalid or unenforceable under any particular circumstance, the balance of the section is intended to apply and the section as a whole is intended to apply in other circumstances.
+----- end verbatim -----
+
+----- begin verbatim: APSL-2.0, line 88 (Section 13.5, a provision or portion thereof) -----
+     13.5 Severability.  (a) If for any reason a court of competent jurisdiction finds any provision of this License, or portion thereof, to be unenforceable, that provision of the License will be enforced to the maximum extent permissible so as to effect the economic benefits and intent of the parties, and the remainder of this License will continue in full force and effect.  (b) Notwithstanding the foregoing, if applicable law prohibits or restricts You from fully and/or specifically complying with Sections 2 and/or 3 or prevents the enforceability of either of those Sections, this License will immediately terminate and You must immediately discontinue any use of the Covered Code and destroy all copies of it that are in your possession or control.
+----- end verbatim -----
+
+----- begin verbatim: MPL-2.0, lines 316-318 (Section 9, reformed only to the extent necessary) -----
+This License represents the complete agreement concerning the subject
+matter hereof. If any provision of this License is held to be
+unenforceable, such provision shall be reformed only to the extent
+----- end verbatim -----
+
+----- begin verbatim: EUPL-1.2, lines 148-150 (Section 15, construed or reformed) -----
+If any provision of the Licence is invalid or unenforceable under applicable law, this will not affect the validity or
+enforceability of the Licence as a whole. Such provision will be construed or reformed so as necessary to make it valid
+and enforceable.
+----- end verbatim -----
+
+----- begin verbatim: Unlicense, lines 5-6 (the dedication, with no word on transfer) -----
+In jurisdictions that recognize copyright laws, the author or authors of this software dedicate any and all copyright interest in the software to the public domain. We make this dedication for the benefit of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of relinquishment in perpetuity of all present and future rights to this software under copyright law.
+----- end verbatim -----
+
+----- counts A (T301; script; approved texts only; only licences with a severability sentence are listed; the window is
+      that sentence and the two after it; SEV = a severability sentence; PROV = it cuts by "provision"; PART = it names
+      a part of a provision or section ("any portion of this section", "any provision of this License, or portion
+      thereof"); REFORM = the provision is reformed or enforced to the extent necessary) -----
+licence                  S   V   A   R   (S = SEV, V = PROV, A = PART, R = REFORM)
+AFL-3.0                  1   1   0   1
+APSL-2.0                 1   1   1   1
+CAL-1.0                  1   1   0   1
+CDDL-1.0                 1   1   0   1
+CECILL-2.1               1   1   0   0
+CPL-1.0                  1   1   0   1
+EPL-1.0                  1   1   0   1
+EPL-2.0                  1   1   0   1
+EUPL-1.2                 1   1   0   1
+GPL-2.0-only             1   0   1   0
+LGPL-2.1-only            1   0   1   0
+MPL-1.1                  1   1   0   1
+MPL-2.0                  1   1   0   1
+NPOSL-3.0                1   1   0   1
+OSET-PL-2.1              1   1   0   1
+OSL-3.0                  1   1   0   1
+RPL-1.5                  1   1   0   1
+SPL-1.0                  1   1   0   1
+Watcom-1.0               1   1   1   1
+TOTAL (of 56)            19   17   4   16
+----- end counts A -----
+
+----- counts B (T306; script; texts with a sentence that waives, dedicates, relinquishes, abandons or surrenders a right,
+      or names the public domain; W = such sentences; T = of those, sentences that also say transfer, assign or convey;
+      N = of those, sentences that say no right is transferred, assigned or conveyed) -----
+licence                            W   T   N
+AGPL-3.0-only                      3   1   0
+APSL-2.0                           2   0   0
+Apache-1.1                         1   0   0
+CAL-1.0                            2   0   0
+CECILL-2.1                         1   0   0
+CPL-1.0                            1   0   0
+EPL-1.0                            1   0   0
+EUPL-1.2                           1   0   0
+GPL-2.0-only                       1   0   0
+GPL-3.0-only                       4   1   0
+LGPL-2.1-only                      1   0   0
+LGPL-3.0-only                      4   1   0
+OSET-PL-2.1                        1   0   0
+RPL-1.5                            3   0   0
+Unlicense                          4   0   0
+Watcom-1.0                         2   0   0
+CC0-1.0 (NOT OSI-APPROVED)         7   1   0
+----- end counts B -----
+
+WHAT THE COUNTS SHOW AND DO NOT SHOW. (A) Most severability clauses in approved texts cut by "provision"; four name a
+part: GPL-2.0 and LGPL-2.1 ("any portion of this section … the balance of the section is intended to apply"), and
+APSL-2.0 and Watcom-1.0 ("any provision of this License, or portion thereof"). Most also reform or enforce the provision
+to the extent necessary. T301's unit (a Section, or any part of one that can stand alone) has precedent. (B) No approved
+text that waives or dedicates a right says that nothing is transferred, and CC0-1.0 (not OSI-approved) does not say it
+either. T306's sentence has no precedent. The counts say nothing about whether a waiver without such a sentence has
+been read as a transfer. The 56 texts are not every OSI-approved licence.
