@@ -153,7 +153,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 
 ---
 
-### B.0 Facts for the owner's message (**1,957 words**, measured 2026-12-04 from the line after this heading to §B.1; **material, not a message to send**)
+### B.0 Facts for the owner's message (**2,049 words**, measured 2026-12-12 from the line after this heading to §B.1; **material, not a message to send**)
 
 > **This is not a message.** It is a list of facts and sources, drafted by an AI, for the owner to draw on when he writes his own message to `license-review` in his own words (B14, gate 0 of `REVISION-PROTOCOL.md`). It has no greeting, no first-person sentences and no signature, on purpose. Decision 3b of the five (2026-11-23, 5/0/0) replaced the letter that stood here; that letter, drafted for ACD-1.0, is kept as a record in the history of this file at commit `87c52107474d` and is not to be sent.
 
@@ -216,6 +216,7 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 - Subject matter: the Mulan Open Works Licenses were declined in 2023 on their list of covered works. §1.3 of ACD-1.4 lists audiovisual material beside source and object code; the Committee's 2021 rationale on CERN-OHL found licences not primarily for software *"appropriate for the OSI's review"* because *"they can be used for software"*.
 - Structure: §3 surrenders the Covered Rights, to the fullest extent the law of each jurisdiction permits, and §4 licenses the same rights independently (§4.4), so no recipient has to decide which operated. An article on OSI's site in 2017 proposed this shape; the Committee's 2020 recommendation on the Unlicense records that a dedication taken alone would not be approved.
 - Moral rights: on 2024-03-23 (`license-discuss`, "Question about Blue Oak License") the chairman of Open Source Group Japan, Shuji Sado, wrote that *"the Blue Oak license is not open source, at least not in Japan. It is possible for an author to exercise author's moral rights to stop third parties from modifying the program."* — a permissive licence that grants patents but does not address moral rights. ACD-1.4 waives moral rights where the law permits (§12.1) and, for every jurisdiction, gives a covenant not to exercise them and a consent (§12.2), binding the persons §2.8 names and anyone entitled after the Dedicator's death, to the fullest extent the law permits (§12.4). No lawyer has checked whether this works.
+- Collecting societies (a known limit of ACD-1.4): ACD-1.4 says nothing about a right the author assigned or entrusted to a collective management organisation before applying it. The dedication cannot give what the author no longer holds, so a recipient may still be asked to pay the society, and nothing in ACD-1.4 tells either side which works or rights are affected. `ADOPTING.md` advises leaving such works out; the 1.6 draft adds a waiver of the Dedicator's own direct collection and a promise to identify the material and rights so entrusted (`ACD-1.0.against-2.md` #341).
 - Demand: Bradley Kuhn (2022) asked submitters to show a widespread need and that it is wholly unserved. The second limb is what the measurement above addresses; the first cannot be shown with one adopter.
 
 **7. What is checked mechanically, on every pull request**
