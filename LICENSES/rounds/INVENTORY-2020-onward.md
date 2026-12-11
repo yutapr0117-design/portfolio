@@ -458,3 +458,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-11 | 日本の著作権法 | **観測（著作権法 61 条・117 条・e-Gov API 第 2 版・WebFetch の逐語の片で、バイト単位の写しではない・6 回目の席 3）** | `2026-12-11-jp-chosakukenho-61-117-e-gov-api-v2-snapshot.txt` |
 | 2026-12-11 | ドイツの法律 | **観測（InsO 119 条・BGB 523 条・gesetze-im-internet・WebFetch の逐語の片で、バイト単位の写しではない・6 回目の席 2）** | `2026-12-11-de-inso-119-bgb-523-snapshot.txt` |
 | 2026-12-11 | 英国（スコットランド）の法律 | **観測（Requirements of Writing (Scotland) Act 1995 s.1 (1)(2)・legislation.gov.uk・WebFetch の逐語の片で、バイト単位の写しではない・6 回目の席 1）** | `2026-12-11-uk-scotland-requirements-of-writing-1995-s1-snapshot.txt` |
+| 2026-12-11 | EU 指令（採択時の版） | **観測（営業秘密指令 2016/943 の 3 条の全文・legislation.gov.uk の採択時の版・WebFetch の逐語の片で、バイト単位の写しではない・PR 8480 の照らし）** | `2026-12-11-eu-trade-secrets-directive-2016-943-art3-adopted-snapshot.txt` |
