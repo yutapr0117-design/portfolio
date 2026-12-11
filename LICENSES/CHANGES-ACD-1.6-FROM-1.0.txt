@@ -378,6 +378,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       representation that Section 6.3 describes (item 1.6-33); ACD-1.0 said
       nothing of such information: wider for recipients where a law forbids
       removing it without authority.
+      In this draft, the authorisation concerning identifying information
+      expressly includes a number or code representing it (item 1.6-85).
 
   19. Sections 5.1 and 5.4 to 5.6 (items 1.5-13, 1.6-5, and 1.6-9; ACD-1.4 to
       this draft): Section 5.4 lists what the covenants in Sections 2.5(d) and

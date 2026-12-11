@@ -334,7 +334,8 @@ Short identifier: ACD-1.6
        concerning the circumvention of such a measure. The Dedicator authorises
        the circumvention of any such measure, and the removal or alteration of
        any information that identifies the Work, its author, a holder of a right
-       in it, or terms of its use (other than an alteration that makes a false
+       in it, or terms of its use, including a number or code representing that
+       information (other than an alteration that makes a false
        representation that Section 6.3 describes), in each case applied or
        attached, at any time, by or on behalf of the Dedicator to a copy of the
        Work that has been made available, for the purpose of any use that this

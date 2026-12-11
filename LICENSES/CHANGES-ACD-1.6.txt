@@ -731,6 +731,12 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        dedication. Wider for recipients seeking to verify the affected
        repertoire. (Section 2.5.)
 
+   1.6-85. The authorisation concerning identifying information expressly
+       includes a number or code representing it. Wider for recipients who
+       remove the Dedicator's encoded identifier in a permitted use. The limits
+       on false representations and third-party information still apply.
+       (Section 5.2.)
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
