@@ -514,4 +514,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 4.2: An offer that lapses is renewed while the Dedicator continues
       to offer the Work with its notice. (+22 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5439 words, 54 clauses.
+    * Section 2.6: The list of acts covered by consent expressly includes
+      omission of a performer's name. (+2 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5441 words, 54 clauses.

@@ -711,6 +711,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        interval. An independent mirror cannot renew the offer for the Dedicator.
        (Section 4.2.)
 
+   1.6-81. The list of acts covered by consent expressly includes omission of a
+       performer's name. The same in effect where the existing general consent
+       suffices. Wider for recipients where identifying this type of omission
+       matters. (Section 2.6.)
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 

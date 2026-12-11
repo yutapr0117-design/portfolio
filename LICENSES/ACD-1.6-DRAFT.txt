@@ -254,7 +254,8 @@ Short identifier: ACD-1.6
        in the Work, and consents, at any time, including after the Dedicator's
        death, to every act or omission, by You or by anyone who receives the
        Work, anything derived from it, or a Result, from anyone, that would
-       otherwise infringe them, including omitting the author's name,
+       otherwise infringe them, including omitting the author's or performer's
+       name,
        modification, translation, combination with other material, and use in
        training a model, whether foreseen or not. The waiver, the consent, and
        the covenant in Section 2.5(c) extend to no other material of the

@@ -313,6 +313,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       recipients than ACD-1.0. Section 7.2(c) binds a person entitled to any
       protection of the Dedicator's personal interests as an author (item
       1.6-64). Wider for recipients than ACD-1.0.
+      In this draft, the list of acts covered by consent expressly includes
+      omission of a performer's name (item 1.6-81).
 
   14. Section 2.5(d) (items 1.5-8 and 1.5-9; ACD-1.2 to ACD-1.5): a covenant not
       to assert a claim, other than under a Covered Right, that treats a use of

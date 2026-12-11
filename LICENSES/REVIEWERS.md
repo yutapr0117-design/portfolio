@@ -10,8 +10,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to
 
 ## The short path, and what it costs you
 
-**You are a volunteer. Nothing here is required reading.** Measured 2026-12-07, the analysis in
-this directory — everything except `rounds/` — is **923,242 words**, **157 times the licence** (re-measured by `sync_stated_counts.py`), and
+**You are a volunteer. Nothing here is required reading.** Measured 2026-12-11, the analysis in
+this directory — everything except `rounds/` — is **971,857 words**, **165 times the licence** (re-measured by `sync_stated_counts.py`), and
 more than that in fact, because Japanese is not space-delimited. `rounds/` holds the primary
 sources verbatim so that every quotation can be checked against what was actually sent; **nobody
 is asked to read it.** The whole of it exists so that a claim we make can be checked, **not so
