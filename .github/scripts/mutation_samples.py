@@ -565,6 +565,14 @@ _MUTATIONS_TAIL.append({
     "replace": "at = max(before, key=lambda r: r.group(1)).end()",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 468ah: 肯定の約束の区分を約束の語だけで読む形へ戻す —— その肢の終わりまでを読まないと、2.5(a)・7.6・10.4 の *subject to Section 8.2, which does not limit an order to perform it* を見落とし、3 つとも gap になる (2026-12-12・issue 8405・議題 111 の A1 の採用で gap 0 になった後に登録)",
+    "file": ROOT / ".github" / "scripts" / "scan_draft_ambiguity.py",
+    "find": 'span = v[m.start():end.start() if end else len(v)]',
+    "replace": "span = v[m.start():m.end()]",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
