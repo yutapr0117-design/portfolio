@@ -6,6 +6,8 @@
 """
 from __future__ import annotations
 
+import re
+
 
 def run(check, _flat468ab: dict, _dr468) -> None:
     # ── 468af: 互いを例外として名指す 2 つの条が無い (2026-12-10・ADVISORY・議題 108 の T192 (a′) の反例) ──
@@ -69,5 +71,40 @@ def run(check, _flat468ab: dict, _dr468) -> None:
          f"{[(_k, 'will ' + _v) for _k, _v, _s in _hit468ah]} —— 例外の列が条を名指していても、例外は行為の責任だけを外すので、"
          "この約束の違反 (不作為) は免責の内に残る。免責の例外にその約束の肢を足すか、約束の条が Section 8 に服すると語で言う"
          if _ctl468ah else "Check 468ah (ADVISORY): 自己対照が通らない —— scan_draft_ambiguity.affirmative_gaps の読み方が壊れた"),
+        blocking=False,
+    )
+
+
+def stray_bullets(text: str) -> list[tuple[int, str]]:
+    r"""§19 (一意に定める記録) の区域 (`## 19.` から次の `## ` まで) で、`- §` で始まらない箇条 (`-`・`*`・`+`・番号・字下げした
+    子項目) の (行番号, 頭)。冊の行の形 (`- §x.y | 別の読み: … | 一意/試作/法の側 | 根拠: …`) でない箇条は、reading_rows が `^- §` の
+    行しか見ないので数えられず「形に合わない」とも出ない (2026-12-11・統合の指摘: 外の AI の 25 本が既存の行の下に字下げした子項目
+    `  - **題。** 本文 [法源](…)` を足していた —— 無いと黙る型)。
+
+    >>> stray_bullets("## 19. x\n### 19.1 y\n- §2.3 | 別の読み: a | 一意 | 根拠: b\n  - **題。** 本文\n* 外\n## 20. z\n- 外の区域\n")
+    [(4, '- **題。** 本文'), (5, '* 外')]
+    """
+    out, inside = [], False
+    for i, line in enumerate(text.splitlines(), 1):
+        if line.startswith("## "):
+            inside = line.startswith("## 19.")
+            continue
+        if inside and re.match(r"\s*(?:[-*+]|\d+[.)])\s", line) and not line.startswith("- §"):
+            out.append((i, line.strip()[:80]))
+    return out
+
+
+def run_stray(check, _dr468) -> None:
+    """Check 468ai (ADVISORY): 作業中の版の UNIQUE-READING の §19 の区域に、行の形でない箇条が無い。自己対照を同じ枝で回す。"""
+    ur = _dr468.with_name(_dr468.name.replace("-DRAFT.txt", "-UNIQUE-READING.md"))
+    ctl = stray_bullets("## 19. x\n- §1.1 | 別の読み: a | 一意 | 根拠: b\n  - 子\n") == [(3, "- 子")]
+    hits = stray_bullets(ur.read_text(encoding="utf-8")) if ur.exists() else None
+    check(
+        ctl and hits == [],
+        f"Check 468ai: {ur.name} の §19 の区域の箇条は、どれも冊の行の形 (- §x.y | 別の読み: … | 根拠: …) で始まる",
+        ("Check 468ai (ADVISORY): 自己対照が通らない —— stray_bullets の読み方が壊れた" if not ctl else
+         f"Check 468ai (ADVISORY): {ur.name} が無い" if hits is None else
+         f"Check 468ai (ADVISORY): {ur.name} の §19 の区域に、冊の行の形でない箇条が {len(hits)} 行: {hits[:4]} —— "
+         "measure_legal_uncertainty.reading_rows は `- §` の行しか数えないので、ここに書いた読みは数えられない。行の形に書き直す"),
         blocking=False,
     )

@@ -100,6 +100,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        **468ah は、Dedicator の肯定の約束（will + 動詞）が免責の例外の行為の型に当たるか、Section 8 に服すると言うことを見る** ——
        8.2(c) の例外は主張・行使・授権・助力ほかの行為の責任だけを外すので、列が 2.5 を名指していても、2.5(a) の *will identify*
        の違反（示さない不作為）は免責の内に残った（2026-12-10・5 回目の法域の読みで 4 席）。型は scan_draft_ambiguity.affirmative_gaps。 (ADVISORY)
+       **468ai は、作業中の版の UNIQUE-READING の §19 の区域の箇条が、どれも冊の行の形（`- §x.y | 別の読み: … | 根拠: …`）で始まることを見る** ——
+       reading_rows は `- §` の行しか数えないので、字下げした子項目に書いた読みは数えられず「形に合わない」とも出なかった（2026-12-11・
+       外の AI の 25 本の型・統合の指摘）。本体は _lib_draft_advisory_checks.stray_bullets。 (ADVISORY)
 """
 import json
 import re
@@ -325,6 +328,7 @@ def run(ctx):
         # ── 468af・468ag・468ah (ADVISORY): 本体は _lib_draft_advisory_checks.run (2026-12-10 に分けた・Check 52 の advisory) ──
         import _lib_draft_advisory_checks as _adv468
         _adv468.run(check, _flat468ab, _dr468)
+        _adv468.run_stray(check, _dr468)  # 468ai (ADVISORY・2026-12-12)
 
         # ── 468ac: §19 の行がすべて形に合い、分類ごとの根拠を持つ (2026-11-19・50 の指摘「無いと黙る」) ──
         #   section19() は ROW19 に合う行だけを数えるので、形の崩れた行は開いている試作でも数えられない。直すべき行を 0 に保つ
