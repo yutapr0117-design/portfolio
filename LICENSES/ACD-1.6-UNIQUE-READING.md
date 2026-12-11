@@ -47,6 +47,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 ### 19.5 束 L 第 1 部（議題 87・2026-12-05・本文 28）
 
 - §2.4（T195） | 別の読み: 許諾を渡した中間の配布者が、許諾者になる | 一意 | 根拠: 2.4 の *"holds these licences directly from the Dedicator, whoever supplied the Work"* —— 誰が供給したかを問わず献呈者から直接持つ（機械層が割った *from whomever* の形を避けた）
+  - **南アフリカで契約による非独占許諾を識別。** Copyright Act 98 of 1978 第22条4項の収録本文は、行為から推認される非独占許諾を認め、契約による許諾の撤回には別の規律を置く。改変者が直接許諾を得るという§2.4の設計だけでは、元の権利者とその受け手の間に契約が成立したかは決まらない。 [法源](https://www.wipo.int/wipolex/en/legislation/details/4067)
 - §2.4（T195） | 別の読み: *"any of those things"* が許諾を指す | 一意 | 根拠: 2.4 の *"whether or not that person has yet received any of those things or acted"* —— *those things* は同じ文の *"the Work, anything derived from it, or a Result"* を受ける（許諾は *these licences*・採掘）
 - §2.4（T195） | 別の読み: 適用の後に生まれた人や会社にも、適用の時に許諾が生じた | 法の側 | 根拠: 居なかった者に許諾が生じたと言えるかは法域が決め（特許法 99 条の「発生後に取得した者」の物差し）、その者を守るのは 7.5 の約束（7.4 の受益者として・議題 88 で 7.2 の末から分けた・ドシエ・jurisdictions）
 - §7.4（T195） | 別の読み: 新しい 2.4 の *Everyone* が受益者になり、何も受け取っていない者も約束を援用できる | 一意 | 根拠: 7.4 の *"anyone who receives the Work, anything derived from it, or a Result"* —— 受益者は列で名指し、2.4 を指さない（機械層）。議題 89 で列に *"anyone who obtains, directly or indirectly, anything made by an act that Section 2.3 describes"* を足した（T215 の項 B）—— これも列で、2.4 を指さない
