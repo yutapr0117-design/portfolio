@@ -555,6 +555,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       or for fraud, wilful misconduct, or gross negligence (item 1.6-57);
       ACD-1.0's Section 14.2 excepted liability only where the law does not
       permit it to be limited. Heavier for the Dedicator.
+      In this draft, section 8.1 explicitly preserves consumer guarantees and
+      remedies that cannot be excluded (item 1.6-87).
 
   27. Section 9.1 (item 1.5-12; ACD-1.5): the covenant not to assert a narrower
       reading is left out, and Section 9.1 governs the reading. ACD-1.0's

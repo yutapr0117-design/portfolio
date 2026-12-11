@@ -742,6 +742,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        only. It does not expand the set of patent claims licensed. (Section
        7.4.)
 
+   1.6-87. Section 8.1 explicitly preserves consumer guarantees and remedies
+       that cannot be excluded. The same in legal effect where mandatory
+       protections apply. More explicit for recipients relying on the notice.
+       (Section 8.1.)
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 

@@ -493,6 +493,8 @@ Short identifier: ACD-1.6
        warrants that any Section is effective. The Dedicator has no duty to
        maintain, support, or defend the Work, or to continue to make it
        available.
+       Nothing in Section 8.1 excludes a consumer guarantee or remedy that the
+       law does not permit the Dedicator to exclude.
 
   8.2  TO THE FULLEST EXTENT THE LAW PERMITS, THE DEDICATOR IS NOT LIABLE, ON
        ANY LEGAL THEORY, FOR ANY LOSS OR DAMAGE ARISING OUT OF THIS DEDICATION
