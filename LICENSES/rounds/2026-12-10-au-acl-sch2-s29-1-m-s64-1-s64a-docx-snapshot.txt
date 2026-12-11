@@ -1,0 +1,65 @@
+Source: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/word/4
+        Competition and Consumer Act 2010 (Cth), Compilation No. 168, compilation date 27 October 2026, Authorised
+        Version C2026C00486 registered 09/11/2026 (from the authorised PDF of Volume 3, whose cover lists the volumes);
+        Volume 4 ("Schedules, Endnotes") holds Schedule 2, the Australian Consumer Law. Listed on
+        https://www.legislation.gov.au/C2004A00109/latest/downloads as "Volume 4" (Word, 659 KB, 591 pages).
+Retrieved: 2026-12-10 by bc76ee. The Word file was fetched with the WebFetch tool, which saved the server's bytes as
+        returned (no model in between for the file itself), between 16:51:40 and 16:52:23 UTC (date -u). sha256 of the
+        .docx: 80018b753d9a96975b46ab7392b57a19901427b2d1360ea6d8ad44aef2e59a66.
+Form: TEXT EXTRACTED LOCALLY FROM THE .DOCX BY A SCRIPT (no model in between): the paragraphs of word/document.xml,
+        with the text runs (w:t) joined and tabs and line breaks turned into single spaces, HTML entities decoded. The
+        lines below are whole paragraphs of that text, each in double quotes. The authorised PDF of the same volume
+        (sha256 866a8ff9ee8b1953a8675cb53b0b6bc37deec1c92385448ab116ebe0e8362a37) could not be read by the repository's
+        pdf_text.py (a ToUnicode conflict, and with --per-font no font was found), so the Word file of the same
+        compilation was used. This is not a byte copy of the legislation; re-extract and compare before relying on
+        the exact wording.
+
+WHY THIS FILE EXISTS. In the fifth jurisdictional reading (2026-12-10), seat 4 cited from memory Australian Consumer
+Law s 64A (a term may limit, though not exclude, liability for a failure to comply with a guarantee) and s 29(1)(m)
+(false or misleading representations about the existence, exclusion or effect of a guarantee), for Section 8.2(b) of
+the 1.6 draft, which has no fallback cap where exclusion is void but limitation is allowed. The ledger row is LH-12.
+Earlier routes were closed (austlii 403); the official register's HTML pages are too long for the fetch tool, so the
+per-volume file was used.
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin extracted passages -----
+===== Australian Consumer Law section 29(1)(m) (False or misleading representations about goods or services) =====
+"(1) A person must not, in trade or commerce, in connection with the supply or possible supply of goods or services or in connection with the promotion by any means of the supply or use of goods or services:"
+"(m) make a false or misleading representation concerning the existence, exclusion or effect of any condition, warranty, guarantee, right or remedy (including a guarantee under Division 1 of Part 32); or"
+（注）29 条 (1) の柱書と (m) だけ。(a)〜(l)・(n) 以下は写していない。
+
+===== Australian Consumer Law section 64(1) (Guarantees not to be excluded etc. by contract) =====
+"(1) A term of a contract (including a term that is not set out in the contract but is incorporated in the contract by another term of the contract) is void to the extent that the term purports to exclude, restrict or modify, or has the effect of excluding, restricting or modifying:"
+"(a) the application of all or any of the provisions of this Division; or"
+"(b) the exercise of a right conferred by such a provision; or"
+"(c) any liability of a person for a failure to comply with a guarantee that applies under this Division to a supply of goods or services."
+（注）64 条 (1) の柱書と (a)〜(c)。(2) 以下は写していない。
+
+===== Australian Consumer Law section 64A (Limitation of liability for failures to comply with guarantees) =====
+"(1) A term of a contract for the supply by a person of goods other than goods of a kind ordinarily acquired for personal, domestic or household use or consumption is not void under section 64 merely because the term limits the person’s liability for failure to comply with a guarantee (other than a guarantee under section 51, 52 or 53) to one or more of the following:"
+"(a) the replacement of the goods or the supply of equivalent goods;"
+"(b) the repair of the goods;"
+"(c) the payment of the cost of replacing the goods or of acquiring equivalent goods;"
+"(d) the payment of the cost of having the goods repaired."
+"(2) A term of a contract for the supply by a person of services other than services of a kind ordinarily acquired for personal, domestic or household use or consumption is not void under section 64 merely because the term limits the person’s liability for failure to comply with a guarantee to:"
+"(a) the supplying of the services again; or"
+"(b) the payment of the cost of having the services supplied again."
+"(3) This section does not apply in relation to a term of a contract if the person to whom the goods or services were supplied establishes that it is not fair or reasonable for the person who supplied the goods or services to rely on that term of the contract."
+"(4) In determining for the purposes of subsection (3) whether or not reliance on a term of a contract is fair or reasonable, a court is to have regard to all the circumstances of the case, and in particular to the following matters:"
+"(a) the strength of the bargaining positions of the person who supplied the goods or services and the person to whom the goods or services were supplied (the buyer) relative to each other, taking into account, among other things, the availability of equivalent goods or services and suitable alternative sources of supply;"
+"(b) whether the buyer received an inducement to agree to the term or, in agreeing to the term, had an opportunity of acquiring the goods or services or equivalent goods or services from any source of supply under a contract that did not include that term;"
+"(c) whether the buyer knew or ought reasonably to have known of the existence and extent of the term (having regard, among other things, to any custom of the trade and any previous course of dealing between the parties);"
+"(d) in the case of the supply of goods, whether the goods were manufactured, processed or adapted to the special order of the buyer."
+（注）64A 条の全文（(1)〜(4)）。
+----- end extracted passages -----
+
+WHAT THIS SHOWS AND DOES NOT SHOW. Section 64(1) makes void a contract term that purports to exclude, restrict or
+modify liability for a failure to comply with a consumer guarantee. Section 64A allows a term that limits that
+liability to replacement, repair or their cost (goods) or to supplying the services again or its cost (services), but
+only for goods and services not of a kind ordinarily acquired for personal, domestic or household use, and not where
+the buyer shows reliance on the term is not fair or reasonable. Section 29(1)(m) forbids, in trade or commerce, false or
+misleading representations about the existence, exclusion or effect of a guarantee, right or remedy. Whether a free
+dedication is a "supply" "in trade or commerce" that attracts the guarantees at all is not decided by these words.
+Seat 4's reading (8.2(b) lacks a fallback cap of the s 64A kind) is consistent with the text; whether to add one is a
+drafting choice for the ledger.
