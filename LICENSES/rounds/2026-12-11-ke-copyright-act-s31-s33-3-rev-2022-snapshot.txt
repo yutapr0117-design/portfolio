@@ -1,0 +1,22 @@
+Source: https://copyright.go.ke/sites/default/files/downloads/CopyrightAct12of2001.pdf
+Law: Copyright Act, Chapter 130 (Kenya), Revised Edition 2022
+Articles: section 31, section 33 (2 sections below; 5 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-11 14:00:42 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py --per-font (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 4fbd34aed2f43e2ee4bdb7651e734a69c54c8e04dee574c4907007ab0ab0f36a (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.3, 7.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Kenya Copyright Act section 31 (First ownership of copyright) =====
+"(1) Copyright conferred by sections 23 and 24 shall vest initially in the author: Provided that where a work—"
+"(a) is commissioned by a person who is not the author’s employer under a contract of service; or"
+"(b) not having been so commissioned, is made in the course of the author’s employment under a contract of service,"
+"the copyright shall be deemed to be transferred to the person who commissioned the work or the author’s employer, subject to any agreement between the parties excluding or limiting the transfer."
+（注）31 条 (1) の全文。(2)・(3) は写していない。取り出しの文は語の間の空白が一部落ちていたので空白だけを直し、空白を除いた形で元の取り出しと一致することをスクリプトで確かめた。版は表紙の「LAWS OF KENYA, THE COPYRIGHT ACT, CHAPTER 130, Revised Edition 2022 [2001]」（National Council for Law Reporting）。PDF の sha256 7a9e6a708d34dbb168a9a70cd6c8ee5d62b8f110a924ac8f3c5e5714821a9849。
+
+===== Kenya Copyright Act section 33 (Assignment and licences) =====
+"(3) No assignment of copyright and no exclusive licence to do an act the doing of which is controlled by copyright shall have effect unless it is in writing signed by or on behalf of the assignor, or by or on behalf of the licensor, as the case may be."
+（注）33 条 (3) だけ（同じ空白の直しと照合）。(1)・(2)・(3A) 以下は写していない。読み（外の点検の PR 8462・1.3）: 受託制作・職務の著作物の著作権は、別段の合意が移転を除外・制限しない限り、発注者・使用者へ移ったものとみなされる（31 条 (1)）—— 受託者が自分の名で献呈した物は、発注の契約の権利の条項を見ないと献呈者が権利を持つかが決まらない（PR 8462 の読みと合う）。排他的許諾は書面を要する（33 条 (3)）。
