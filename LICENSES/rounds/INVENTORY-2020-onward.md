@@ -453,3 +453,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-10 | 豪 Competition and Consumer Act 2010 附則 2（Australian Consumer Law） | **観測（29 条 (1)(m)・64 条 (1)・64A 条の全文・legislation.gov.au の編纂版 168 号の第 4 巻の Word 版から手元のスクリプトで取り出し・byte の写しではない・5 回目の席 4・LH-12）** | `2026-12-10-au-acl-sch2-s29-1-m-s64-1-s64a-docx-snapshot.txt` |
 | 2026-12-11 | 日本の商法 | **観測（商法 508 条・e-Gov API 第 2 版・WebFetch の逐語の片で、バイト単位の写しではない・Hermes の PR 8415 の照らし）** | `2026-12-11-jp-shoho-508-e-gov-api-v2-snapshot.txt` |
 | 2026-12-11 | 日本の民法 | **観測（民法 525 条・527 条・e-Gov API 第 2 版・WebFetch の逐語の片で、バイト単位の写しではない・Hermes の PR 8415 の照らし）** | `2026-12-11-jp-minpo-525-527-e-gov-api-v2-snapshot.txt` |
+| 2026-12-11 | 米国の判例 | **観測（Hampton v. Paramount 1960・第 9 巡回区・放棄は明白な行為を要する・Caselaw Access Project の静的なデータ・WebFetch の逐語の片で、バイト単位の写しではない・5 回目の席 1・LH-7）** | `2026-12-11-us-hampton-v-paramount-1960-9th-cir-abandonment-snapshot.txt` |
