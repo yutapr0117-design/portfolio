@@ -670,6 +670,21 @@ class _PerFontContext:
             out = [d for _, d in sorted(self.dicts.items()) if re.search(rb"/Type\s*/Page\b", d)]
         return out
 
+    def content_refs(self, page: bytes) -> list[int]:
+        """頁の /Contents の stream の番号。値が間接の配列 (`/Contents 36811 0 R` → `36811 0 obj [38584 0 R] endobj`) なら、その
+        配列の参照を辿る (PDF 32000-1 §7.7.3.3: Contents は stream か stream の配列で、配列も間接 object でよい)。
+
+        2026-12-11 (採掘・issue 8430): 豪 ACL の公式の第 4 巻の PDF 2.0 は全頁の /Contents が間接の配列で、初版は配列の object を
+        stream として引いて空を返し、--per-font の本文が 591 頁で 590 byte (改行だけ) になった。"""
+        out = []
+        for n in _refs(_entry(page, b"Contents")):
+            if n in self.decoded:
+                out.append(n)
+            else:
+                body = self.dicts.get(n, b"").strip()
+                out += _refs(body) if body.startswith(b"[") else []
+        return out
+
     def resources(self, page: bytes) -> bytes:
         """頁の /Resources。無ければ /Parent を辿って継いだもの (PDF 32000-1 §7.7.3.4)。"""
         d, hops = page, 0
@@ -688,7 +703,7 @@ def text_per_font(data: bytes, hex_only: bool = False) -> tuple[str, dict[str, i
     out = []
     pages = ctx.pages()
     for page in pages:
-        content = b"\n".join(ctx.decoded.get(n, b"") for n in _refs(_entry(page, b"Contents")))
+        content = b"\n".join(ctx.decoded.get(n, b"") for n in ctx.content_refs(page))
         ctx.used += 1
         out.append(_show_text(content, hex_only, _PageFonts(ctx.resources(page), ctx)))
     body = "\n".join(out)
@@ -851,7 +866,12 @@ def self_test() -> tuple[list[str], int]:
              fixture([cmap(b"1 beginbfchar <0041> <0058> endbfchar", b"FFFF")], b"BT /F1 12 Tf <41> Tj (A) Tj ET"), ["XX"]),
             # 頁の順は /Kids の順・資源は /Pages から継ぐ・font の obj は object stream の中・Type0 は鍵の幅 (codespacerange は 1 byte を
             #   名乗る)・Form XObject の字は Do の位置に。番号の順に読むと A B B、資源を継がないと空、Type0 を 1 byte で読むと化ける
-            ("per-font page tree / inherited resources / ObjStm / Type0 key width / Form XObject", _per_font_fixture(), ["B", "A", "B"])):
+            ("per-font page tree / inherited resources / ObjStm / Type0 key width / Form XObject", _per_font_fixture(), ["B", "A", "B"]),
+            # /Contents が間接の配列 (`/Contents 13 0 R` → `13 0 obj [11 0 R] endobj`)。配列の object を stream として引くと頁 4 が空になり
+            #   B / B だけになる (2026-12-11・issue 8430・豪 ACL の第 4 巻の PDF 2.0 の型)
+            ("per-font indirect /Contents array",
+             _per_font_fixture().replace(b"/Contents [11 0 R] >>", b"/Contents 13 0 R >>").replace(
+                 b"trailer\n", b"13 0 obj\n[11 0 R]\nendobj\ntrailer\n"), ["B", "A", "B"])):
         for hex_only in (False, True):
             count += 1
             body, stats = text_per_font(pdf, hex_only=hex_only)

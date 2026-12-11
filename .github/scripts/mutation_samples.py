@@ -565,6 +565,13 @@ _MUTATIONS_TAIL.append({
     "replace": "at = max(before, key=lambda r: r.group(1)).end()",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: pdf_text の --per-font が /Contents の間接の配列を辿らない形へ戻す —— 配列の object を stream として引いて頁の本文が空になる (2026-12-11・issue 8430・豪 ACL の第 4 巻の PDF 2.0)。pdf_text の self-test の間接の配列の場面で鳴る",
+    "file": ROOT / ".github" / "scripts" / "pdf_text.py",
+    "find": 'content = b"\\n".join(ctx.decoded.get(n, b"") for n in ctx.content_refs(page))',
+    "replace": 'content = b"\\n".join(ctx.decoded.get(n, b"") for n in _refs(_entry(page, b"Contents")))',
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
