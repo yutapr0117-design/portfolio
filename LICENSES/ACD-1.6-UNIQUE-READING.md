@@ -95,6 +95,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.4（T225） | 別の読み: 行使しない許諾が法の既定で失効する | 一意 | 根拠: *"None of these licences lapses because it is not exercised."*
 - §10.2（T213） | 別の読み: 適用の後に置いた狭い通知が、献呈済みの素材を外す | 一意 | 根拠: *"placed no later than the time Section 10.2 states, or, for a Contribution, its submission"*
 - §4.1（T226） | 別の読み: 8 の責任の制限が、4.1 の禁じる受け手への制限に当たる | 一意 | 根拠: 4.1 の *"or as Section 8 states"*
+  - **英国で無料同梱されたデジタルコンテンツの保証。** Consumer Rights Act 2015 s.33は代金を払ったデジタルコンテンツに加え、対価を払った商品等と共に供給され、一般にその対価を伴う場合にしか入手できないコンテンツにも及び得る。常時無償公開している版と、購入者専用版を区別してs.47の免責制限を判断する。 [法源の抜粋と版情報](rounds/2026-12-06-uk-cra-2015-s31-s33-s47-non-excludable-liability-snapshot.txt)
 - §8.1（T206） | 別の読み: 5.3・7.1 の信頼を足した文が、どの条も効くという保証になる | 一意 | 根拠: *"and neither of those Sections warrants that any Section is effective"*
 - §9.2（T211） | 別の読み: 改訂を許さない法でも改訂を指示する | 一意 | 根拠: *"is to be reformed there, where the law permits,"* —— 許さない所では第 2 文の切り離し
 
