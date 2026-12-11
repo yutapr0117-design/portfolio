@@ -181,4 +181,5 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §1.7（T322） | 別の読み: 適用の時に譲った請求項は「手放した後も Patent Claim」に入らない | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time remains a Patent Claim"*
 - §1.3（T323） | 別の読み: 承継人が承継した物について献呈者になる | 一意 | 根拠: *"makes no person a Dedicator; Section 7.2 states how such a person is bound"*
 - §7.2(b)・§7.5（T325） | 別の読み: 5.6 の不主張の約束が、献呈者がデータベースを譲ると譲受人に届かない | 一意 | 根拠: *"or a right in material that Section 5.6 describes"*・*"to the extent that Section 5.6 states the Dedicator will not assert it"* —— 逆側: 献呈者に重い・データベースの権は EU・英国など限られた法域
+  - **英国データベース権の承継で準用される条文の範囲。** Database Regulations 1997 reg.23 はCDPAの取引・救済・排他的ライセンシーに関する列挙条文をデータベース権に準用する。別のデータベースを売却した際、法定の許諾承継と§5.6に定める契約上の不行使の負担を同じものと扱わない。後者の承継には追加の根拠を要し得る。 [法源の抜粋と版情報](rounds/2026-12-10-uk-database-regulations-1997-reg-23-snapshot.txt)
 
