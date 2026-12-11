@@ -99,7 +99,7 @@ word. *Covered Rights* is ours: MPL's *Covered* names software, ours names the r
 term reaches copyright, neighbouring and database rights together. *Computational Use* and
 *Machine-Generated Material* are new, and name what ACD adds.
 
-**Why a new licence at all.** Bruce Perens wrote to submitters in 2018, as his own view and not
+**Why a new licence at all.** Bruce Perens wrote to submitters in 2018, as a personal view and not
 an OSI rule, that licences *"duplicative of other licenses in their effect should not be accepted
 any longer, unless it's to meet new developments in case law or solve an obvious legal deficit."*
 ACD's claim is that it is not duplicative (the table above); these two exceptions are a second
@@ -226,7 +226,7 @@ one adopter, and we are not submitting something that does not meet the stated b
 
 **What will be submitted is a later version, not 1.0.** The sequence — post to `license-discuss`,
 collect what the list says, fold it into a revised version, submit **that** to `license-review`,
-and repeat on the review comments — is the plan the owner has held from the outset (his direct
+and repeat on the review comments — is the plan the owner has held from the outset (their direct
 confirmation, 2026-09-09). The owner sent ACD-1.1 to `license-discuss` on 2026-09-17, and **that
 message was rejected by moderation** (`ACD-1.0.against.md` #215), so the list has not received
 that text. **The version to be submitted will itself go to `license-discuss` first, for at least
@@ -238,14 +238,14 @@ Freezing a text is a promise about its bytes, not a statement about which versio
 *"will reject posts where we suspect that an AI has been responsible for all or most of a
 message"* and that the lists *"are being used as a proof-of-concept to demonstrate that an AI
 system can autonomously engage and even draft an open source license for review"*. No name is
-given. **The steward reports that two days earlier a moderator contacted him directly with five questions and that he answered all five that day**; the correspondence continued
+given. **The steward reports that two days earlier a moderator contacted the steward directly with five questions and that the steward answered all five that day**; the correspondence continued
 off-list. A third party's private mail does not belong in a public repository, so `rounds/`
 records those exchanges as dated stubs only (`rounds/README.md`, exception section; `against.md`
 #217). **We do not assert that the notice is about us alone**, but the description fits this
 project, whose licence was drafted by an AI agent (disclosed in `ACD-1.0.submission.md` §E.1
 since before the text was posted). Nothing was sent to either list between 2026-09-09 and
 2026-09-17, when posting resumed with a short ACD-1.1 discussion request in the owner's own words.
-**He says he directs, checks and sends the messages himself.** The [notice](rounds/2026-09-09-license-review-osi-moderators-observed.txt)
+**The steward says they direct, check and send the messages themselves.** The [notice](rounds/2026-09-09-license-review-osi-moderators-observed.txt)
 requires careful author review **and** rejects posts suspected of being wholly or mostly
 AI-written; review alone does not resolve B14. It permits help with comprehension and language.
 **OSI decides the policy.** Verbatim notices: `rounds/`; analysis: `against.md` #119 and
@@ -272,7 +272,7 @@ nothing in it is summarised away** — this is only a map of where the argument 
 | **It is reviewable**: §3 surrenders, §4 grants a licence *independently* (§4.4), so a reader never has to decide whether the surrender worked | **No court has characterised this construction**, in any jurisdiction (#3), and **no submission of this shape has been approved since 2020** (#87). A dedication taken alone is not approvable, and the escape is untested. In 2000 a law teacher on this list wrote that *"The continued vitality of the defense of abandonment is in serious doubt except for, perhaps, copyright disputes occurring under the pre-1976 Copyright Act"* (`ACD-1.0.jurisdictions.md` §5d), which reaches §3 in the United States. That concern is qualified by the later Ninth Circuit decisions now recorded in `ACD-1.0.jurisdictions.md` §5d: the doctrine is still addressed, but neither decision establishes the effectiveness of ACD’s surrender. And because ACD sets no condition, a recipient has no condition met to point to as consideration if the licence is attacked as a revocable bare permission (#324); ACD relies instead on §2.5: a covenant not to assert that, for want of consideration or formality, the Dedication is revocable or ineffective, and an estoppel to the extent the law gives that principle effect; an estoppel, as a doctrine, generally protects only those who relied, while §5.3 lets any recipient rely on the covenant as an intended beneficiary, to the extent a jurisdiction gives effect to such reliance *(2026-11-29: matched to the ACD-1.4 text.)* |
 | **It imposes nothing on a recipient**: §10.1 and §4.3 attach no condition, so no obligation on a recipient as such in respect of the Work can fire in any delivery mode (§10.1 excepts only *"Your capacity as a Dedicator"*) *(2026-11-27: matched to the ACD-1.4 text.)* — the failure that condition-bearing instruments meet in hosted deployment | **The same structure weakens the warranty disclaimer** (#41) and forecloses defensive patent termination (#46). Both costs fall on the adopter, and both follow from the choice to impose no condition — §8.2 says the absence of retaliation *"follows from the structure of this Dedication rather than from a policy preference expressed here"* *(2026-11-27: matched to the ACD-1.4 text.)* |
 | **Anyone can adopt it**: zero project names, no placeholders in the clauses (one blank in §16.1's notice template), no editing of the licence text required — verifiable with the commands below | **One adopter: this repository** (#4). Reusability is a structural property; adoption is a social one, and only the first is shown |
-| **It has a use case**: a work made to be learned from by AI needs, at once, an express permission for computational use (§6.1, §6.2), a patent licence that reaches the models and outputs made from it, under the Dedicator's own claims, where the infringing feature results from the Work's content (§8.4, §8.5), and a licence that does not depend on whether any right subsists in machine-generated material (§9.2, §9.3). OSI's own page on parameters asks for *"an explicit assertion"* (the AI and ML row below) | **The use case is not substantiated.** Josh Berkus, as a Committee member, 2017-10-24, listed the criteria he applied to a new licence, the fourth being *"Has a substantiated use case"*; Richard Fontana added *"Is sufficiently clear and understandable"* the same evening (`ACD-1.0.review-readings-6.md` §1.464). The one use shown is the author's own repository, and the form that invites other projects to say they use or want it (`.github/ISSUE_TEMPLATE/acd-use.yml`) has had no response (#4, B2). In the same week he asked another submitter *"can you explain what the first project you have in mind for this license is?"*, because *"this committee doesn't want to approve a license with no confirmed users."* What is missing is not an explanation of the use but evidence of it. Against that: the first project is this repository, and the Committee's rationale for MIT-0 says OSI *"has historically approved newly drafted licenses not yet in use"* (the Use row below) |
+| **It has a use case**: a work made to be learned from by AI needs, at once, an express permission for computational use (§6.1, §6.2), a patent licence that reaches the models and outputs made from it, under the Dedicator's own claims, where the infringing feature results from the Work's content (§8.4, §8.5), and a licence that does not depend on whether any right subsists in machine-generated material (§9.2, §9.3). OSI's own page on parameters asks for *"an explicit assertion"* (the AI and ML row below) | **The use case is not substantiated.** Josh Berkus, as a Committee member, 2017-10-24, listed the criteria applied to a new licence, the fourth being *"Has a substantiated use case"*; Richard Fontana added *"Is sufficiently clear and understandable"* the same evening (`ACD-1.0.review-readings-6.md` §1.464). The one use shown is the author's own repository, and the form that invites other projects to say they use or want it (`.github/ISSUE_TEMPLATE/acd-use.yml`) has had no response (#4, B2). In the same week, Berkus asked another submitter *"can you explain what the first project you have in mind for this license is?"*, because *"this committee doesn't want to approve a license with no confirmed users."* What is missing is not an explanation of the use but evidence of it. Against that: the first project is this repository, and the Committee's rationale for MIT-0 says OSI *"has historically approved newly drafted licenses not yet in use"* (the Use row below) |
 
 **The published standard for new licences, item by item.** Each line is our answer. Whether it is
 enough is yours to judge.
@@ -346,24 +346,24 @@ reading: a second pass found new ones. That a reading does not stand is our judg
   License Committee, said in a talk OSI's blog published on 2026-11-24 that using an AI is at the
   moment no substitute for using a lawyer to write a licence (our paraphrase of an automatic
   transcript, not checked byte for byte; `ACD-1.0.against.md` #333).
-- **The goal was the owner's; the concrete legal design and the text are an AI's.** He decided
-  to have a licence of his own and said it should aim at external approval; he gave the goal and
+- **The goal was the owner's; the concrete legal design and the text are an AI's.** They decided
+  to have a licence of their own and said it should aim at external approval; they gave the goal and
   the top-level direction, and **did not write a legal specification or supply a list of legal
   requirements**. An AI agent (Claude, an Anthropic model, run through Claude Code) generated the
   concrete legal design and the text and developed it further under a standing delegation. The
   model's maker trains models, and §6.4 and §8.4 favour those who do; we name it so that you can
   read those clauses with that in mind (`ACD-1.0.against.md` #319). **The name ACD-1.0, the generalised instrument and the
-  submission material took shape during that delegated work, and he came to know their concrete
-  state afterwards.** He read the full text of ACD-1.0 and understood it before posting it on 2026-08-26. Whether he has read ACD-1.4 in full — the version that would be submitted — is for him to state when he submits it; this page does not state it for him. He is the
-  Dedicator and the steward and answers for it; **he did not write its clauses**
+  submission material took shape during that delegated work, and they came to know their concrete
+  state afterwards.** They read the full text of ACD-1.0 and understood it before posting it on 2026-08-26. Whether they have read ACD-1.4 in full — the version that would be submitted — is for them to state when they submit it; this page does not state it for them. They are the
+  Dedicator and the steward and answers for it; **they did not write its clauses**
   (`submission.md` §E.1).
-- **Who answers your questions.** The owner, in his own words; the AI that drafted the text does
+- **Who answers your questions.** The owner, in their own words; the AI that drafted the text does
   not post. Pamela Chestek, 2020-02-28: *"the people who wrote the license are ideally the ones
   explaining it to the license-review list because they know the ins and outs. We've had proxies
   participate in the past and it doesn't go well."* By that measure the answer to who wrote it is
-  unusual here: he commissioned the text, publishes it and answers for it as its steward, but did
-  not write the clauses, so he answers from the record rather than from having drafted it. Her word
-  was *ideally*; it is not a requirement. What he answers from is the documented decisions in the change list, trial drafts, errata and adverse record. A reviewer can ask which entry explains a particular choice; where there is no entry, the steward can identify that gap, and he decides what changes in answer to a
+  unusual here: the owner commissioned the text, publishes it and answers for it as its steward, but did
+  not write the clauses, so they answer from the record rather than from having drafted it. The word
+  was *ideally*; it is not a requirement. What they answer from is the documented decisions in the change list, trial drafts, errata and adverse record. A reviewer can ask which entry explains a particular choice; where there is no entry, the steward can identify that gap, and decides what changes in answer to a
   question. We state this here so that you can weigh it before the first question, not after.
 - **One adopter: this repository.** That is the only real-world use. The repository calls itself a public
   experiment in AI orchestration; the licence is not a text written for discussion but the terms
