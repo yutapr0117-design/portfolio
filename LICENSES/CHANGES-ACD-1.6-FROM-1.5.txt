@@ -449,4 +449,66 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
 
     * Section 2.6: no other material of the Dedicator (trial T307). (0 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5188 words, 54 clauses.
+    * Section 2.5(a): the Dedicator will identify the material and rights it
+      assigned or entrusted to a collective management organisation when it
+      applies this Dedication to, or includes in the Work, that material, so
+      that a person or an automated system can determine them; that undertaking
+      is subject to Section 8.2, which does not limit an order to perform it;
+      and Section 7.4 names it (trial T309). (+34 words.)
+
+    * Section 5.6: Section 2 grants, surrenders, or covenants nothing as to a
+      right in such material other than a right in the Work, a Covered Right, a
+      Patent Claim, or a claim that Section 2.5(d) describes (trial T311). (+11
+      words.)
+
+    * Section 5.6: the Dedicator waives any power under a law concerning the
+      circumvention of a measure it applies to that material to forbid that
+      circumvention, to the extent it is effected by exercising, as to what is
+      the Work, a permission this Dedication gives (trial T312). (+43 words.)
+
+    * Sections 1.11 and 10.4: material marked as not being a Contribution is
+      excluded only as to the person who marks it and as to any person with
+      whose authority it is marked, and a statement under Section 10.4 may be
+      made by another with that person's authority (trial T313). (+14 words.)
+
+    * Section 2.1: a share in a co-owned right whose surrender would pass to
+      another holder is excepted only until every other holder has applied this
+      Dedication to its share or is bound by it under Section 7.2 (trial T314).
+      (+22 words.)
+
+    * Section 4.2: the offer extends to any licence, consent, waiver, or
+      covenant in this Dedication (trial T315). (+4 words.)
+
+    * Section 10.4: a Contribution submitted under an obligation of confidence
+      is submitted when the material is first made available by anyone with it
+      included, the Dedication so applied reaches every right the person held
+      when it was submitted, and Sections 7.2 and 7.5 then apply as from its
+      submission (trial T316). (+27 words.)
+
+    * Section 2.3: paragraphs (a) and (b) are joined by or (trial T317). (0
+      words.)
+
+    * Section 2.3: the licence reaches only a Patent Claim that the Dedicator
+      controls (trial T318). (+1 words.)
+
+    * Section 6.1: the exception names Section 2.3 (trial T319). (+1 words.)
+
+    * Section 1.6: a right that is a Covered Right when the Dedicator applies
+      this Dedication or at any later time remains one after the Dedicator
+      ceases to hold it (trial T320). (+27 words.)
+
+    * Section 10.2: a notice placed by another with the Dedicator's authority
+      counts as the Dedicator's (trial T321). (+12 words.)
+
+    * Section 1.7: the last sentence states the time in the words of the first
+      (trial T322). (+4 words.)
+
+    * Section 1.3: succeeding the Dedicator, or being named in Section 7.2,
+      makes no person a Dedicator; Section 7.2 states how such a person is bound
+      (trial T323). (-2 words.)
+
+    * Sections 7.2(b) and 7.5: a right in material that Section 5.6 describes is
+      named, and Section 7.5 reaches it to the extent that Section 5.6 states
+      the Dedicator will not assert it (trial T325). (+31 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5417 words, 54 clauses.
