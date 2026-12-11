@@ -580,6 +580,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       recipients. A Section, or any part of one that can stand alone, is
       reformed or severed (item 1.6-72); ACD-1.0's Section 15.4 spoke of a
       provision. The same in effect.
+      In this draft, priority of the English text is expressly limited by
+      applicable law (item 1.6-88).
 
   28. Section 10.1 (items 1.5-22 and 1.6-16; ACD-1.5 and this draft): the
       suggested notice says that the work is provided as is, and points to

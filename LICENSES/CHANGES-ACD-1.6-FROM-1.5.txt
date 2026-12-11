@@ -535,4 +535,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 8.1: Section 8.1 explicitly preserves consumer guarantees and
       remedies that cannot be excluded. (+20 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5514 words, 54 clauses.
+    * Section 9.3: Priority of the English text is expressly limited by
+      applicable law. (+7 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5521 words, 54 clauses.

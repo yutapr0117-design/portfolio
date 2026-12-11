@@ -747,6 +747,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        protections apply. More explicit for recipients relying on the notice.
        (Section 8.1.)
 
+   1.6-88. Priority of the English text is expressly limited by applicable law.
+       Wider for recipients where mandatory rules on consumer terms prevent a
+       different language version from being displaced. English otherwise
+       remains the reference text. (Section 9.3.)
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
