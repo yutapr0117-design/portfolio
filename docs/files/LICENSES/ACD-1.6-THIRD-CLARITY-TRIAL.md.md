@@ -27,7 +27,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md / LICENSES/ACD-1.6-SECOND-CLARI
 ## Change impact
 
 - 採った変更は草案の冒頭の一覧・`CHANGES-ACD-1.6-FROM-1.5.txt`・`CHANGES-ACD-1.6.txt`・`ACD-1.6-CHANGELIST.md` の主表へ同じ commit で（Check 468s・468n）。
-- 1,000 行の手前（Check 365）で 4 冊目へ分ける。
+- 1,000 行の手前（Check 365）で 4 冊目へ分ける —— 2026-12-11 に §156 から `ACD-1.6-FOURTH-CLARITY-TRIAL.md` へ分けた（3 冊目は §77〜§155 で閉じる）。
 
 ## Audience-specific notes
 
