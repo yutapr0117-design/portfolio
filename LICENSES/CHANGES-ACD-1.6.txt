@@ -721,6 +721,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        as barring a complaint. The copyright permissions are unchanged. (Section
        6.4.)
 
+   1.6-83. Retaining an existing notice, like omitting attribution, is protected
+       when that fact alone is alleged. Narrower for distributors who add a
+       separate false endorsement and invoke retention as a defence. (Section
+       6.3.)
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 

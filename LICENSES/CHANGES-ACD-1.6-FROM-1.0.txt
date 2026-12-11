@@ -441,6 +441,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       alone is not a false statement. ACD-1.0's Section 11.3 had no such
       sentence; its Section 10.2 said "You need not give attribution". Wider for
       recipients in express words.
+      In this draft, retaining an existing notice, like omitting attribution, is
+      protected when that fact alone is alleged (item 1.6-83).
 
   22. Section 6.4 (item 1.6-4; this draft): the permission that the law requires
       for another person's personal data, likeness, voice, or performance

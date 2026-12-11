@@ -404,9 +404,9 @@ Short identifier: ACD-1.6
 
   6.3  Sections 2.5(c), 2.5(d), and 2.6 do not extend to a false representation
        that the Dedicator authored, endorsed, approved, sponsored, or is
-       associated with a work. Neither omitting attribution alone, nor retaining
-       a notice that accompanied or was contained in the Work, is a false
-       statement or representation under this Dedication.
+       associated with a work. Omitting attribution or retaining a notice that
+       accompanied or was contained in the Work does not, by itself, constitute
+       a false statement or representation under this Dedication.
 
   6.4  This Dedication grants no permission under the law of data protection or
        under a right of privacy, publicity, or personality. Where the Work
