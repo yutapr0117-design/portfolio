@@ -1,0 +1,21 @@
+Source: https://www.law.cornell.edu/uscode/text/17/203
+Law: 17 U.S.C. (United States Code, Title 17)
+Articles: §203(a)(3), §203(a)(4) (2 sections below; 4 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-11 17:50:16 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: d7e64f9948c23bdb9c884d24c2a08a1008976b194ac06e3277d941c98a2fc831 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §203(a)(3) (period of termination) =====
+"Termination of the grant may be effected at any time during a period of five years beginning at the end of thirty-five years from the date of execution of the grant; or, if the grant covers the right of publication of the work, the period begins at the end of thirty-five years from the date of publication of the work under the grant or at the end of forty years from the date of execution of the grant, whichever term ends earlier."
+（注）Cornell LII の頁。取得したエージェントは 125 字以内の連続した逐語の片で返し、片の継ぎ目で結んだ。取得は 2026-12-11 17:49:21 UTC から 17:50:16 UTC の間（date -u で挟んだ）。対照: 冒頭の片は rounds/2026-11-19-us-17-usc-203-1201-snapshot.txt の (a)(3) と一致する。
+
+===== 17 U.S.C. §203(a)(4) (notice of termination) =====
+"The termination shall be effected by serving an advance notice in writing, signed by the number and proportion of owners of termination interests required under clauses (1) and (2) of this subsection, or by their duly authorized agents, upon the grantee or the grantee’s successor in title."
+"(A) The notice shall state the effective date of the termination, which shall fall within the five-year period specified by clause (3) of this subsection, and the notice shall be served not less than two or more than ten years before that date. A copy of the notice shall be recorded in the Copyright Office before the effective date of termination, as a condition to its taking effect."
+"(B) The notice shall comply, in form, content, and manner of service, with requirements that the Register of Copyrights shall prescribe by regulation."
+（注）同じ取得。読み（台帳 LH-7・PR 8630 が「写しに無い」とした所）: 終了は付与の実行から 35 年の後の 5 年の間（出版の権利を含む付与は、出版から 35 年か実行から 40 年の早い方の後）に、効力の日の 2 年以上 10 年以内の前に書面の通知を送り、効力の日の前に著作権局に記録して効力を生じる —— 2.1・2.4 の irrevocable は 203 条の終了の権利を外せない（(a)(5)・11-30 の写し）が、終了には期間・通知・記録の要件が在る。逆側: 献呈（公衆への許諾）が 203 条の「grant」に当たるか、誰に通知を送るか（grantee が不特定）は条から決まらない。
