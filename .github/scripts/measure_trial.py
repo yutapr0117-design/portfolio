@@ -160,6 +160,11 @@ def report(before: Path, after: Path) -> str:
         out.append(f"# 閉じた行の根拠の引用が試作で消える行 (再開の候補): {len(lost)}" + ("" if not lost else " —— " + " / ".join(x[:90] for x in lost)))
     except (AttributeError, OSError):
         out.append("# 閉じた行の根拠の引用: 台帳を読めない (照らさない)")
+    # 同じ列を持つ条の組の片落ち (2026-12-12・6 回目の読みの内部 L4 と議題 112 の LH-113): 試作が新しく持ち込んだものだけ
+    from compare_parallel_clauses import new_asymmetries
+    par = new_asymmetries(before.read_text(encoding="utf-8"), after.read_text(encoding="utf-8"))
+    out.append(f"# 試作が持ち込んだ、同じ列を持つ条の組の片落ち: {len(par)}"
+               + ("" if not par else " —— " + " / ".join(f"§{a} ⇄ §{b}「{x[:40]}」/「{y[:40]}」" for a, b, x, y in par[:4])))
     integ = _run([str(SCRIPTS / "scan_draft_integrity.py"), "--compare", str(before), str(after)])
     out += [ln for ln in integ.splitlines() if ln.startswith(("# 候補", "# 判定", "# 増えた", "  - "))]
     return "\n".join(out)
