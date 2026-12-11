@@ -126,7 +126,9 @@ def _inserted(text: str, key: str, row: str, date_re: str) -> tuple[str, int]:
     found = list(re.finditer(rf"^\| ({date_re})[^|]*\|.*$", text, re.M))
     before = [r for r in found if r.group(1) <= key]
     if before:
-        at = max(before, key=lambda r: r.group(1)).end()
+        # 同じ日付の中では最後の行の後へ (2026-12-11・issue 8424・採掘の見つけ): max は同じ値なら最初の要素を返すので、
+        #   初版は「その日付の最初の行」の直後へ差し込み、同じ日付の行が足した順の逆に並び、次の日付の行がその日付の途中に入った
+        at = max(before, key=lambda r: (r.group(1), r.start())).end()
     elif found:
         at = found[0].start() - 1
     else:
@@ -289,6 +291,13 @@ sys.exit(0)
         if not result.startswith(original) or any(result.count(r) != 1 for r in added) or \
                 set(rounds.iterdir()) != before_files:
             bad.append("parallel successful writes lose or duplicate an inventory row")
+    # 同じ日付の行が複数ある在庫へ足すと、その日付の最後の行の後に入り、次の日付の行もその後に入る (issue 8424)
+    text = HEADER + "| 2026-12-10 | a | A | `a.txt` |\n| 2026-12-10 | b | B | `b.txt` |\n| 2026-12-12 | c | C | `c.txt` |\n"
+    same, _ = _inserted(text, "2026-12-10", "| 2026-12-10 | n | N | `n.txt` |", r"\d{4}-\d{2}(?:-\d{2})?")
+    nxt, _ = _inserted(text, "2026-12-11", "| 2026-12-11 | m | M | `m.txt` |", r"\d{4}-\d{2}(?:-\d{2})?")
+    order = lambda s: [l.split("|")[2].strip() for l in s.splitlines() if l.startswith("| 2026-12")]
+    if order(same) != ["a", "b", "n", "c"] or order(nxt) != ["a", "b", "m", "c"]:
+        bad.append(f"same-date rows are not appended after the last row of that date: {order(same)} / {order(nxt)}")
     return bad
 
 
@@ -298,6 +307,6 @@ if __name__ == "__main__":
         errors = self_test()
         for error in errors:
             print(f"FAIL: {error}")
-        print(f"self-test: {6 - len(errors)} / 6 inventory checks passed")
+        print(f"self-test: {7 - len(errors)} / 7 inventory checks passed")
         raise SystemExit(1 if errors else 0)
     print(__doc__)

@@ -643,6 +643,13 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 465: rounds/ の在庫の差込み位置を「その日付の最初の行の直後」へ戻す —— 同じ日付の行が足した順の逆に並び、次の日付の行がその日付の途中に入る (2026-12-11・issue 8424・採掘の見つけ)。Check 465 が回す _lib_rounds_inventory.self_test の同じ日付の場面で鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_rounds_inventory.py",
+    "find": 'at = max(before, key=lambda r: (r.group(1), r.start())).end()',
+    "replace": "at = max(before, key=lambda r: r.group(1)).end()",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
