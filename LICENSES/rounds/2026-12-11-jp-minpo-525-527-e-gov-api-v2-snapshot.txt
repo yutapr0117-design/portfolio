@@ -1,0 +1,22 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_525&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_527&law_full_text_format=json
+Law: 民法（明治二十九年法律第八十九号）
+Articles: 第五百二十五条, 第五百二十七条 (2 sections below; 4 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-11 00:49:06 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 246c100007974d23e319dc63f5ae25e5f7b43bd311ae9c21f6259a17b30ab441 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 4.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 民法 第五百二十五条 (承諾の期間の定めのない申込み) =====
+「承諾の期間を定めないでした申込みは、申込者が承諾の通知を受けるのに相当な期間を経過するまでは、撤回することができない。ただし、申込者が撤回をする権利を留保したときは、この限りでない。」
+「２　対話者に対してした前項の申込みは、同項の規定にかかわらず、その対話が継続している間は、いつでも撤回することができる。」
+「３　対話者に対してした第一項の申込みに対して対話が継続している間に申込者が承諾の通知を受けなかったときは、その申込みは、その効力を失う。ただし、申込者が対話の終了後もその申込みが効力を失わない旨を表示したときは、この限りでない。」
+（注）e-Gov の法令 API 第 2 版。版の ID 129AC0000000089_20260624_508AC0000000045 は取得の時点の民法全体の版で、この条がその改正で変わったことを意味しない。取得は 2026-12-11 00:48:27 UTC から 00:49:06 UTC の間（date -u で挟んだ）。読み: 1 項は撤回できない期間の規定で、失効の規定ではない。4.2 の *not revocable* は撤回の権利を留保しない形で、1 項のただし書に当たらない。
+
+===== 民法 第五百二十七条 (承諾の通知を必要としない場合における契約の成立時期) =====
+「申込者の意思表示又は取引上の慣習により承諾の通知を必要としない場合には、契約は、承諾の意思表示と認めるべき事実があった時に成立する。」
+（注）同じ版・同じ取得の幅。読み: 4.2 は承諾の通知を要しないと申込者として表示する —— この条で、使う行為（承諾の意思表示と認めるべき事実）の時に成立する。商法 508 条 1 項の「承諾の通知を発しなかったとき」が、通知を要しない申込みに当たるかは条から決まらない（Hermes の逆側 (1)）。

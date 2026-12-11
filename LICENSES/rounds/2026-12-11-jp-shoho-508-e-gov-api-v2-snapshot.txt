@@ -1,0 +1,17 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/132AC0000000048?elm=MainProvision-Article_508&law_full_text_format=json
+Law: 商法（明治三十二年法律第四十八号）
+Articles: 第五百八条 (1 sections below; 2 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-11 00:49:06 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: d7767add3c6eaf49363b36e1adc1364a5170ba6117dbc2c35ee7091cc47c729c (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 4.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 商法 第五百八条 (隔地者間における契約の申込み) =====
+「商人である隔地者の間において承諾の期間を定めないで契約の申込みを受けた者が相当の期間内に承諾の通知を発しなかったときは、その申込みは、その効力を失う。」
+「２　民法第五百二十四条の規定は、前項の場合について準用する。」
+（注）e-Gov の法令 API 第 2 版。版の ID 132AC0000000048_20261202_508AC0000000090（令和八年法律第九十号・施行 2026-12-02）は取得の時点の商法全体の版で、508 条がその改正で変わったことを意味しない（民法 526 条の写しと同じ注）。取得したエージェントは 125 字以内の連続した逐語の片で返した。取得は 2026-12-11 00:48:27 UTC から 00:49:06 UTC の間（date -u で挟んだ）。
+（注）照らし: Hermes の PR 8415 が引く 1 項は、この文と逐語で一致する（Hermes は API 第 1 版で読んだ —— 版の ID が無い）。読み: 1 項が当たるのは「承諾の通知を発しなかった」ときで、4.2 は承諾の通知を要しないと言う —— 通知を要しない申込みに 1 項の失効が当たるかは条から決まらない（民法 527 条の写しを見よ・Hermes の逆側 (1)）。
