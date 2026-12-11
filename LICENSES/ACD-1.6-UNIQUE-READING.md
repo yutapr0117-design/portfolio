@@ -127,6 +127,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 ### 19.12 法の隙の読み 3 回目の B 節（議題 101・102・2026-12-08・本文 28）
 
 - §2.5(a)（T271） | 別の読み: 集管に任せたままの献呈者が 2.5 の「授権・助力しない」を破り続ける | 一意 | 根拠: *"Paragraph (a) does not require the Dedicator to withdraw a right from, or to act against, a collective management organisation"*
+  - **管理委託後に残る非営利利用の個別許諾。** VGG §11および指令2014/26/EU第5条3項には、管理委託した権利でも非営利の利用について本人が許諾できる仕組みがある。この限定的な許諾余地を、§2.2で営利利用を含む全権利を本人が再許諾できる証拠として使えない。委託した権利・利用類型ごとに確認する。 [法源の抜粋と版情報](rounds/2026-12-05-de-urhg-31-vgg-11-crm-directive-5-exclusive-and-cmo-snapshot.txt)
 - §5.4(a)（T272） | 別の読み: fork が通知を保つことに献呈者の商標の請求が約束の外で立つ | 一意 | 根拠: *"other than a claim that rests only on retaining a notice that came with the Work"*
 - §2.2（T273） | 別の読み: 目的の文が、名指していない利用の種類を許諾の外に置く（目的で範囲を量る法で狭く読む） | 一意 | 根拠: *"every type of use, known or unknown, be permitted as fully as if no Covered Right subsisted"*
 - §1.12（T282） | 別の読み: 「献呈を当てた時」が後の版の適用の時 | 一意 | 根拠: *"the first time the Dedicator applied it to any part of the Work"* —— **2026-12-09: 議題 104 の T290 で素材ごとの時点へ改まった（今の根拠は 19.13 の T290 の行）**
