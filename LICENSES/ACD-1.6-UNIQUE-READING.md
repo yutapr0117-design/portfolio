@@ -112,6 +112,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 ### 19.10 法の隙の読み 2 回目の残りと他の AI の提案（議題 97・2026-12-07・本文 28）
 
 - §4.2（T258） | 別の読み: 献呈を知らずに使った者が承諾者になり、承諾者としての義務を負う | 一意 | 根拠: *"an act that this Dedication permits may accept it"* —— 承諾とみなさず、法に預ける
+  - **米国でダウンロードの近くに利用規約リンクだけがある例。** Nguyen v Barnes & Noble は、各画面に目立つリンクがありボタンの近くにあったことだけでは、同事件の仲裁条項への同意を認めなかった。§4.2で利用を許されることと、別契約の裁判手続条項への同意は別であり、クリックしたボタンの表示と追加の告知を確認する。 [法源の抜粋と版情報](rounds/2026-12-08-us-nguyen-v-barnes-noble-2014-9th-cir-browsewrap-snapshot.txt)
 - §4.2（T258） | 別の読み: 2.5 の約束まで承諾を要する申込みになる | 一意 | 根拠: *"for a licence in Section 2.2 or 2.3 to arise"*（T315 の前の語） —— 許諾だけ
 - §10.4（T253） | 別の読み: 共同の寄与で A の留保が B の献呈を外す | 一意 | 根拠: *"does not affect another person's application of this Dedication"*
 - §1.11（T254） | 別の読み: 提出の後に場が置いた通知で、先の提出が献呈になる | 一意 | 根拠: *"available to the person submitting the material before it is submitted"*（T267 の前の語）
