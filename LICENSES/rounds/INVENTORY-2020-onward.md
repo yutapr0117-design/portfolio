@@ -110,6 +110,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-30 | ドイツ連邦通常裁判所の判決 | **観測（BGH I ZR 69/08 Vorschaubilder I の Leitsatz c) と同意・撤回の段・RWS の判決の写しの PDF から字を取り出した）** | `2026-11-30-de-bgh-i-zr-69-08-vorschaubilder-einwilligung-snapshot.txt` |
 | 2026-11-30 | Washington Legislature（州制定法） | RCW 62A.1-201(b)(10) 顕著性の事情全体・裁判所の判断（短い原文片） | `2026-11-30-us-conspicuousness-scope-snapshot.txt` |
 | 2026-12-01 | 米国連邦巡回区 | **観測（TransCore v. ETC（Fed. Cir. 2009）の判決 PDF から手元で取り出した判示 6 文・無条件の訴えない約束は販売を authorize し消尽を起こす・形でなく何を authorize するかを問う・FAQ の特許の判例の段の法源）** | `2026-12-01-us-transcore-v-etc-2009-fed-cir-exhaustion-covenant-snapshot.txt` |
+| 2026-12 | `license-review` | **観測（AIDL-1.0 の提出者の取り下げの 1 通・2026-12-09・決める側の批判の後）** | `2026-12-license-review-aidl-1-0-submitter-withdrawal-observed.txt` |
 | 2026-12 | `license-review` | **観測（AIDL-1.0 のスレッドの Piana 氏の 1 通・2026-12-09・スレッドを閉じ提出者を moderation に）** | `2026-12-license-review-aidl-1-0-piana-close-and-moderate-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review から 1 通・提出者 2026-12-08・謝罪）** | `2026-12-license-review-aidl-1-0-submitter-apology-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review から 1 通・提出者 2026-12-07・AI の開示）** | `2026-12-license-review-aidl-1-0-submitter-deepseek-disclosure-observed.txt` |

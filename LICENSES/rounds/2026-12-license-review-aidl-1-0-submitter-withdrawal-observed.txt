@@ -1,0 +1,54 @@
+Source: OSI license-review public archive, 2026-December.txt
+Retrieved: 2026-12-11 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-11)
+Source-copy-mtimes-UTC: license-review-2026-December.txt=2026-12-11T00:49:57Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "Withdrawal of License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"
+Selected-subjects: ["Withdrawal of License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0"]
+Senders: =?utf-8?B?UGxhaW5GYXRl?=
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From plainfate at qq.com  Wed Dec  9 12:50:40 2026
+From: plainfate at qq.com (=?utf-8?B?UGxhaW5GYXRl?=)
+Date: Wed, 9 Dec 2026 20:50:40 +0800
+Subject: [License-review] Withdrawal of License submission: AIDL-1.0
+ (AI-Assisted Development License), Version 1.0
+Message-ID: <tencent_AC29669852B39943D0324902EC56FEFA3D0A@qq.com>
+
+Dear License Review Committee,
+
+
+I am writing to formally withdraw my license submission AIDL-1.0 (AI-Assisted Development License), Version 1.0, originally submitted under the subject:
+
+
+“[License-review] License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0”
+
+
+Please treat this submission as withdrawn from formal review. I will revise it and resubmit in the future if appropriate.
+
+
+Please confirm receipt of this withdrawal.
+
+
+Thank you for the feedback and discussion.
+
+
+Best regards,
+Wang Pu
+
+
+
+
+
+
+
+
+
+
+
+PlainFate
+plainfate at qq.com
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261209/8a0c85f3/attachment.htm>
+
