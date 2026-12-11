@@ -70,6 +70,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 - §2.3（T215） | 別の読み: 許諾の届く請求項を献呈者が支配するかを、受け手が行為をする時に測る | 一意 | 根拠: 2.3 の *"controls when this Dedication is applied or when the Dedicator later acquires it or at any later time controls it"*（議題 97 の T260 で取り戻しを）—— 時を名指す
 - §2.5(b)（T215） | 別の読み: 2.3 の (a)(b) を借りると柱書の支配の限りまで運び、許諾できない請求項が約束からも外れる | 一意 | 根拠: 2.5(b) の *"whether or not the Dedicator controls it"*
+  - **英国で特許の不行使表明を実施の同意と読める範囲。** Pfizer v Moderna [2024] EWHC 1648 (Pat) は当該特許の不行使表明を解釈し、単なる不提訴と法的な同意とを区別できる場面も認めた。§2.5(b)の約束が第三者所有の請求項にも関係するとき、約束の発信者が誰か、その権限・対象行為を調べず所有者自身の授権に読み替えない。 [法源の抜粋と版情報](rounds/2026-12-01-uk-pfizer-v-moderna-2024-ewhc-1648-paras-183-192-197-annex1-snapshot.txt)
 - §2.5(b)（T215 の項 B） | 別の読み: 下流の取得者への約束が、その者の他の製品にまで及ぶ | 一意 | 根拠: 2.5(b) の *"in respect of that thing"*
 - §1.7（T215） | 別の読み: 手放した後も Patent Claim であることが、新しい行為への許諾や、7.2(b) を越えて譲受人への拘束を生む | 一意 | 根拠: 2.3 の許諾は *"controls when this Dedication is applied"* の時に生じ、譲受人を縛るのは 7.2(b) の *"a Patent Claim that Section 2.5(b) reaches"* だけ
 - §5.4(a)（T215） | 別の読み: 5.4(a) の *"outside what Section 2.3 reaches"* が、2.3 の外で 2.5(b) の内の請求項（所有するが許諾できない）を約束から外す | 一意 | 根拠: 5.4 の柱書 *"Sections 2.5(d) and 5.1 do not reach"* —— 2.5(b) を名指さない
