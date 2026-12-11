@@ -173,6 +173,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §1.11（T313） | 別の読み: 共著者の 1 人の印で寄与の全部が外れる | 一意 | 根拠: *"is excluded as to that person, and as to any person with whose authority that person marks it"*
 - §10.4（T313・T316） | 別の読み: 出すだけの人が作った人を外す／守秘の寄与の時が 10.2 との輪になり、提出と公開の間の譲受人が縛られない | 一意 | 根拠: *"or another with that person's authority"*・*"first made available by anyone"*・*"Sections 7.2 and 7.5 then apply as from its submission"*
 - §2.1（T314） | 別の読み: 共有者の全員が献呈しても、どの持分も放棄されない | 一意 | 根拠: *"until every other holder of that right has applied this Dedication to its share or is bound by it under Section 7.2"* —— 逆側: 条件付きの放棄を許さない法では 2.7 が受ける（法の層）
+  - **日本で共有持分の放棄と公有化の結果を区別。** 民法255条は共有者が持分を放棄した場合にその持分が他の共有者に帰属するとし、264条は所有権以外の財産権への準用を別段の定めに留保する。二人のうち一人が放棄した時、その持分が誰にも属さなくなるとは限らない。適用対象の知財法と他の共有者の同意を確認する。 [法源の抜粋と版情報](rounds/2026-12-07-jp-minpo-255-264-co-ownership-share-waiver-e-gov-api-v2-snapshot.txt)
 - §4.2（T315） | 別の読み: 約束・同意・放棄に承諾の道が無い | 一意 | 根拠: *"for any licence, consent, waiver, or covenant in this Dedication to arise or bind"* —— *surrender* は列に入れない（公有にする一方の行為を申込みと読ませない）
 - §2.3（T317・T318） | 別の読み: (a) と (b) の両方を要する／所有するが支配しない請求項に許諾が届く | 一意 | 根拠: *"; or (b)"*・*"The licence reaches only a Patent Claim that the Dedicator controls"*
 - §6.1（T319） | 別の読み: 支配だけの請求項の持ち主が 6.1 を盾にする | 一意 | 根拠: *"except as Sections 2.3, 2.5(d), and 7.2 state"* —— 2.5(b) は持ち主の権利に触れないので名指さない
