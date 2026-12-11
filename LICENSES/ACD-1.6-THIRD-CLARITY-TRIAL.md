@@ -713,6 +713,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **逆側**: (a) は損害が 8.2 の制限の内 —— 示さなかったために受け手が団体に払った分は取り戻せない読み（4 席の言う隙が半分残る）。(b) は献呈者に重く、10.4 との扱いが割れる。
 - 席 1・3 の「献呈の前の排他的許諾・担保権も示す対象に」: 別の型（集管でない先の許諾）—— 7.2(b) の時点の政策（議題 105 の T297）と台帳の「残る」の行に寄る。採るなら別の T。
 
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
+
 ## 140. T310 —— 2.1 が委ねただけの権利を使用料ごと放棄し、2.5(a) は団体が徴収を続ける前提 —— どちらが勝つかを言わない（A2・内部 H1）（台帳 LH-93・LH-92 の当て直し —— 閉じた根拠 2.7 で立つ・新しい行でない・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
 
 **文**: 2.1 *"The surrender and the waiver include any right … to compensation, remuneration, levy, or royalty."* / 2.5(a) *"does not require the Dedicator to withdraw a right from … a collective management organisation to which the Dedicator assigned or entrusted it … but the Dedicator waives, so far as it can, any right to collect royalties directly from You"*
@@ -724,6 +726,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**（ドシエの突き合わせの後に改めた）: **試作を出さない** —— 台帳では LH-93・LH-92 の閉じた根拠（2.7）で立つ当て直しで、新しい行でない。(a) は 2.1 の放棄を狭める（受け手に狭い）ので、閉じた根拠で足りるなら足さない方が広い。合議で「語をさらに足す」となれば (a)。（前の推しは (a) —— 議題 101・105 の政策と揃える向き）
 
 **逆側**: (a) は受け手に狭い —— 委ねた権利は委任が続く間、放棄の外で、2.1 の「公有に置く」が部分で外れる（示す約束 T293 (b) が受け手に知らせる）。逆に (a) の *while* は委任が終われば放棄に入る —— 時の割れは無いか（委任の終わりの後に生じた使用料の権利は放棄に入る・前に生じたものは？ —— 第 4 文の *whether it arose before or after* と掛け合わせて読む）。
+
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 変えない（政策で残す）。
 
 ## 141. T311 —— 5.6 の第 3 文が、素材に含まれた Work の写しの人格権まで外す（A3・内部 M7）（台帳 LH-104・MEDIUM・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
 
@@ -750,6 +754,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **見直し（議題 111・ドシエの反例 1・2026-12-10）**: 推しの行が (b′) のまま残っていた（本文の落ち）。**最終の推しは (b)** *"other than a right in the Work, a Covered Right, a Patent Claim, or a claim that Section 2.5(d) describes"*。3 形を並べる —— (b′) *a right as to a copy*（+11 前後）: *as to* が回避の権・製品のデータベースの権・編集物の著作権の写しに当たる部分まで拾い、A4（§142・変えない）を裏口から入れる（統合の懸念）—— 捨てた。(c″) *a right in the Work*（+5・重複 +0）: 5.5(a) の *other than the Work* の補集合と同じ線だが、2.5(d) の請求（privacy など —— 目的が人）を拾うと言い切れない（ドシエの反例）。(b)（+10・重複 +2・新しい句の重なり 0・例外の辺 5.6 → 2.5 が 1 本増えるが輪 0）: 2.5(d) の自分の限りがそのまま掛かる。3 形とも再開の候補は LH-29（採る PR でドシエが根拠の引用を移す）。
 
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
+
 ## 142. T312 —— 製品の暗号を破って Work を取り出すとき、回避の禁止の法が「素材の権利」か「写しでする行為」か（A4・内部 M8）（台帳 LH-43 の当て直し —— 閉じた根拠 5.6 の第 2 文で立つ・新しい行でない・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
 
 **文**: 5.5(b) *"the terms or measures that the Dedicator applies to that material"* / 5.6 *"nothing in Section 5.5 lets the terms or measures it names restrict what may be done with that copy"* / *"The Dedicator will not assert a right in that material against the extraction or re-utilisation of what is the Work."*
@@ -761,6 +767,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **逆側**: (a)(b) は「Work を取り出すため」と言えば製品全体の保護を破れる読みを開く —— 製品の他の部分の複製・利用は 5.5(a) の権のまま（取り出しの後の利用は守られない）だが、回避の行為そのものは 1 回で全体を開ける。(c) は 5.6 の第 2 文（写しでできることを制限しない）と張ったまま —— 内部の言う割れが残る。
 
 **見直し（議題 111・採掘の前例・2026-12-10）—— (a″) を並べ、推しを (a″) に改める**: (a) の型には承認済みの前例が 4 本在る —— GPL-3.0・LGPL-3.0・AGPL-3.0 の §3 *"you waive any legal power to forbid circumvention of technological measures to the extent such circumvention is effected by exercising rights under this License with respect to the covered work"* と CAL-1.0 の 4.2.3（採掘・`rounds/2026-12-10-approved-licences-licensor-non-assertion-recount-spdx-snapshot.txt` の 38〜40 行目・PR 8389）。**前例の書き分け（採掘・5.2 の型に揃えた後）**: GPL-3.0 §3 は**概念の型が同じ**で、絞りの骨組み *to the extent* と *circumvention is effected by exercising* が逐語（順に 15 語・写しの 33 行目）—— 5.2 の型に揃えたので中核の *any legal power to forbid circumvention of* は一致しない。CAL-1.0 の 4.2.3 は**概念の型が同じで絞りは無い**（*"You waive any legal power to forbid circumvention of technical protection measures that include use of the Work"*・38〜40 行目）。逆側: GPL-3.0 は頒布する者の放棄、(a″) は献呈者の放棄 —— 主語と場面が違う。GPL-3.0 は「このライセンスの権利の行使でする回避の限り」と絞るので、(a) の逆側（Work を取り出す名目で製品全体の保護を破る）はその絞りを語に入れて受けられる。**(a″)** 5.6 の末文の後に *"The Dedicator waives any legal power to forbid circumvention of a measure it applies to that material, to the extent the circumvention is effected by exercising, as to what is the Work, a permission this Dedication gives."*（GPL-3.0 の型・機械層の測り +37）。**語は 5.2 の型に揃える（機械層の試し・本文の推し・2026-12-10 に 5 人が一致）**: *"The Dedicator waives any power under a law concerning the circumvention of a measure it applies to that material to forbid that circumvention, to the extent the circumvention is effected by exercising, as to what is the Work, a permission this Dedication gives."*（+43・5.2 *"… and waives any power under such a law, or under a law concerning such information, to forbid either."* と共有の 4 語の連なり 4・468r 0・例外の輪 0・468ab 0・468ah は *waives* を数えない・再開の候補 0・*applies to that material* は 5.5 と同じ物を指す揃い）—— 同じ文書の中の 2 つの回避の放棄が違う語（*legal power* と *power under … law*）だと、違う範囲を意図したと読む余地が立つ（LH-25 の型）。*legal power* の広さ（契約の力・人格権の力まで入るか）の割れも、*under a law concerning the circumvention* が力の源を言って閉じる。逆側: GPL-3.0 §3 との逐語の一致（中核 7 語と絞りの骨組みの 18 語）は、中核の 7 語が崩れて絞りの骨組みだけになる —— 審査者に見慣れた語の利は減る。**本文の推しを (c) から (a″) に改める** —— 理由: (1) 前例 4 本の型で、新しさの不利が無い。(2) 絞り（*to the extent … as to what is the Work*）で、回避が Work の権利の行使である範囲だけを外し、製品の他の部分の複製・利用は 5.5(a) の権のまま。(3) (c) の閉じた根拠（5.6 の第 2 文）は「条件と手段が写しでできることを制限しない」で、法の回避の禁止の力を献呈者が持ち出さないとは言わない —— 読みで立つが語では立たない。**絞りの範囲（ドシエ (i)）**: 放棄は Work の中身の抽出・再利用のための回避に限り、Work でない部分への回避の禁止の主張は献呈者に残る（5.5(b)）。逆側（ドシエの条件 1）: 手段は事実として破られる —— 回避の行為は技術の上で 1 回で全体を開け、絞りは法の上の放棄の範囲を限るだけで、開いた後に製品の他の部分を写す行為は守られない（受け手がそこで止まるかは事実）。GPL-3.0 §3 も同じ交換をしている。5.6 の第 2 文とは層が違う（第 2 文は条件と手段 —— 契約と技術の層、(a″) は回避を禁じる法の力 —— 法の層）ので重複でない（統合の見立て・ドシエが同意）。台帳 LH-43 は閉じたまま、根拠の引用を (a″) の語へ移す（採用の後のドシエの閉じの便）。5.2 の回避の授権（献呈者が Work に付けた手段）と並ぶ 2 つ目の回避の文になる —— 5.2 は Section 5 の約束、(a″) は 5.6 の素材の手段で、対象が違う。
+
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
 
 ## 143. T313 —— 1.11 の「非寄与の印」と 10.4 の「適用しない表示」が同じ語で逆の結果（A5・内部 H2・席 3 M6 の隣）（台帳 LH-105・HIGH・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
 
@@ -777,6 +785,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **見直し（議題 111・ドシエの反例 3・2026-12-10）**: 「全員の権限で」の要件は、共著者の 1 人が見つからない場面や、権限の無い提出者（bot・取り込みの係）の印が効かない場面で寄与者に重い。**形を人ごとに替える（ドシエの案）**: 1.11 の除外の列から *"is marked, when it is submitted, by its author or a person submitting it, as not being a Contribution,"* を外し、末に *"Material that a person marks, when it is submitted, as not being a Contribution is excluded as to that person, and as to any person with whose authority that person marks it."*（+15 前後）。10.4 の *"or another with that person's authority"* は前の形のまま。10.4 の人ごとの規則（*does not affect another person's application*）と同じ線になり、LH-105 の逆の結果（印なら寄与ごと外れ、表示ならその人だけ）が消える。逆側: 共著者の 1 人が寄与の全部を外したいときは、他の共著者の権限が要る —— 今の語（著作者の 1 人の印で全部が外れる）より寄与者の側の手間が増える。権限の無い bot の印は誰も外さない（作った人が自分で印を付ける）。**機械層の測り**: +13・重複 +0・輪 0・再開の候補 0。
 
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
+
 ## 144. T314 —— 2.1 の共有の持分の除外で、共有者の全員が献呈すると、どの持分も放棄されない（A6・内部 M11）（台帳 LH-108・MEDIUM・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
 
 **文**: 2.1 *"except a share in a co-owned right whose surrender would pass to another holder"*
@@ -791,6 +801,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   2. **every holder の時点**: t1〜t2 の間に C が A か B から持分を得ると、C は献呈者でなく 7.2(b) で縛られる者なので *has applied* に当たらない読みが立ち、条件が永久に満たされない。A の外れた持分も Covered Right（1.6 —— 放棄の除外であって Covered Rights の除外ではない）なので、C は 7.2(b) の *a Covered Right … transferred* で縛られる → *or is bound by it under Section 7.2* を足す。逆側: C が縛られるのは移った持分についての献呈で、C 自身が放棄したことにはならない —— 2.1 の放棄の主語は献呈者（A）で、A がもう持たない持分に A の放棄が届くかは 7.2 の「縛る」の中身の読み（台帳の 7.2 の行・法の層）。法定の承継（相続）は 7.2(a) の *heirs* が受ける。
   3. **一度満たされた until は戻らない**: 満たされた時に持分は放棄され公有に入るので、その後に「適用しない者」へ移る持分が残らない —— 戻りは起きない。満たされる前に、縛られない者（7.2 の外 —— 例: 放棄の前の差押えの買受人）へ持分が移ると条件は満たされない（今の語と同じ帰結 —— 悪化しない）。
 
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
+
 ## 145. T315 —— 4.2 の申込みが 2.2・2.3 の許諾にしか掛からない（A7・席 1 H2）（台帳 LH-62・LH-70 —— 既存の行に新しい案・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
 
 **文**: 4.2 *"So far as the law requires acceptance for a licence in Section 2.2 or 2.3 to arise"*
@@ -800,6 +812,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **逆側**: 放棄（2.1）を「承諾が要るなら申込み」と並べると、単独の行為である放棄を契約と読ませる足場になる（独 Verzicht・日 権利の放棄）—— *So far as the law requires* が条件で受けるが、放棄を外して *"for any licence, consent, waiver, or covenant"* とする案も並べる。
 
 **見直し（議題 111・ドシエの反例 4・2026-12-10）**: 席 1 の案の *surrender* は「放棄は承諾まで生じない」と読ませる余地がある。受けるのは 2.1 の一方性（*The Dedicator irrevocably surrenders* —— 相手を要しない文）と 2.7 の *in its own right*（放棄が効かない所でも許諾と約束はそれ自体として立つ）—— *So far as the law requires* が条件なので、承諾を要しない法では放棄に申込みの読みが掛からない。それでも割れを作らない方を推すなら、放棄を外す案 *"for any licence, consent, waiver, or covenant"* を推す。 **決定（議題 111・5 / 0 / 0・統合の条件）**: 放棄を外す案 *"So far as the law requires acceptance for any licence, consent, waiver, or covenant in this Dedication to arise or bind"* —— 放棄は申込みの列に入らないので「放棄は承諾を待たない」の 1 行（ドシエの条件 4）は要らない（放棄の一方性は 2.1 の語が持つ）。
+
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
 
 ## 146. T316 —— 10.4 の守秘の寄与の時の輪と、提出と公開の間の特許の譲渡（A8・内部 M10）（台帳 LH-106・MEDIUM・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b）・議題 111 の材料・本文 28）
 
@@ -811,6 +825,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 寄与者に重い —— 公開されなかった寄与のために提出の後の譲渡が縛られる（公開されなければ適用は生じないので、7.2・7.5 だけが先に効く形にしない —— 「公開されたときに、提出の時から」と書く）。
 
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
+
 ## 147. T317 —— 2.3 の (a) と (b) を繋ぐ and（5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 M3・議題 111 の材料・本文 28）
 
 **隙**: 内部 M3: 2.3 の *"(a) …; and (b) …"* —— and を「両方を要する」と読むと (a) だけ満たす請求項（Work と専用の機械の組み合わせ）に許諾が無い
@@ -820,6 +836,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の見立て**: 語で閉じる候補。ただし 2.5(b) の *as paragraph (a) or (b) of Section 2.3 states* が既に「どちらか」と読む足場 —— 2.3 だけが and なのは割れ
 
 **逆側**: *or* にすると、(a)・(b) の両方に当たる請求項がどちらの肢で測られるかの選びを受け手がする（有利）。献呈者の側が「狭い方の肢で測れ」と言う足場は無くなる
+
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
 
 ## 148. T318 —— 2.3 の owns と controls（議題 89 の政策を語で言い切る）（5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 M4・席 2 H2・席 4 H4・議題 111 の材料・本文 28）
 
@@ -831,6 +849,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 先の排他的ライセンシーが居る請求項は、受け手は約束（2.5(b)）だけ —— 先の排他的ライセンシーは縛られない（7.2(b) は適用の後だけ・議題 105 の T297 の政策）
 
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
+
 ## 149. T319 —— 6.1 の例外の列に 2.3（5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 M5・議題 111 の材料・本文 28）
 
 **隙**: 内部 M5: 6.1 の *affects no right held by a person other than the Dedicator, except as Sections 2.5(d) and 7.2 state* と、支配するだけの請求項の許諾（2.3）・所有しない請求項の約束（2.5(b)）
@@ -840,6 +860,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の見立て**: 2.3 を名指せば、支配だけの請求項の持ち主が 6.1 を盾にする場面（内部 M5）を閉じ、T304 の 10.7 の名指しの後の反対解釈の足場も消える。2.3 の届く上限は 1.7 の *controls*（義務に反さず支払いも生じずに許諾できる）が持つので、「支配を与えた契約を超える許諾をした」と本文が言う読みは語の上で立ちにくい（統合の見立て）。**2.5(d) が例外に在る理由と 2.5(b) に無い理由**: 2.5(d) は *"Paragraph (d) reaches only a claim that the Dedicator holds or controls, or that another person holds through the Dedicator"* —— 献呈者を通して請求を持つ者（取立ての代理人など）にまで届くと**本文自身が言う**ので、6.1 の「他人の権利に影響しない」と食い違い、T278（議題 102）で名指した。2.5(b) は献呈者の不主張の約束で、持ち主の権利には何も触れない（*whether or not the Dedicator controls it* は約束の対象の範囲で、持ち主を縛る語ではない）—— 名指すと「2.5 の約束が持ち主の権利にも及ぶ」と読ませる割れを新しく作る（適用していない持ち主を縛る読み・6.1 の目的と逆）
 
 **逆側**: (a″) の逆側: 支配だけの請求項の持ち主は 6.1 が守る他人の権利の外に出る —— 持ち主が 1.7 の *controls* の当てはめ（支払いの有無など）を争う場が 6.1 から 1.7 へ移るだけで、争い自体は残る
+
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
 
 ## 150. T320 —— 1.6 に「手放した後も Covered Right」が無い（台帳 LH-107・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 M6・議題 111 の材料・本文 28）
 
@@ -853,6 +875,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **見直し（議題 111・ドシエの反例 2・2026-12-10）**: *"A right remains a Covered Right after the Dedicator ceases to hold it."* は、適用の前に手放した権利まで拾い、6.1（他人の権利に影響しない）と張る。**形を 1.7 の時の語（T322 で揃える語）に合わせる**: *"A right that is a Covered Right when the Dedicator applies this Dedication or at any later time remains one after the Dedicator ceases to hold it."*（+17 前後）—— 1.7 の末文（T322 の後）*"A claim that the Dedicator owns, solely or jointly, when the Dedicator applies this Dedication or at any later time remains a Patent Claim after the Dedicator ceases to own it."* と同じ時の語で同じ型。逆側: 1.6 の *may come to hold* があるので、適用の後に初めて持った権利も手放した後に残る —— 献呈者が取得してすぐ譲る回り道を閉じる（献呈者に重い）。**機械層の測り**: +27・重複 +2（1.7 と揃えた重なり）・輪 0。**2.1 の放棄が譲受人の手の権利まで広がるか（統合の検証）**: 広がらない —— 2.1 *The Dedicator irrevocably surrenders all Covered Rights* は献呈者の行為で、献呈者が持つ時（適用の時か、*may come to hold* の権利を初めて持った時）に効く。放棄が効いた権利は公有に入り、譲る物が残らない。放棄が効かなかった権利（法が放棄を許さない所）は献呈者の手で 2.2 の許諾の下に残り、譲受人は 7.2(b) で縛られる —— 放棄が譲受人の手で新しく効くことはない（献呈者は持たない権利を放棄できない・6.1 *affects no right held by a person other than the Dedicator, except as Sections 2.5(d) and 7.2 state*）。新しい文が変えるのは、手放した後もその権利が 2.5(a)・7.2(b)・7.5 の *Covered Right* の語に当たり続けることだけ。限りの句（*for Sections 2.5(a), 7.2(b), and 7.5*）を足すと読みは閉じるが、列挙の反対解釈（他の条では Covered Right でない）を作るので足さない。
 
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
+
 ## 151. T321 —— 10.2 の placed by a Dedicator に権限ある者（5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 L14・議題 111 の材料・本文 28）
 
 **隙**: 内部 L14: 10.2 の *placed by a Dedicator*（2 か所）に *or with its authority* が無い
@@ -862,6 +886,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の見立て**: 1.3 の T199（権限ある者の適用はその人の適用）は「適用」で、「通知を置く」ではない —— 語で揃える候補（A5 と同じ語の型）
 
 **逆側**: 権限の範囲の外で置いた通知（代理の越権）は献呈者の通知でない —— 今と同じ
+
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
 
 ## 152. T322 —— 1.7 の末文の時を第 1 文の語へ（5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 L16・議題 111 の材料・本文 28）
 
@@ -873,6 +899,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 適用の時に譲った請求項も「手放した後も Patent Claim」 —— 献呈者が適用と同時に譲る回り道を閉じる（受け手に有利・献呈者に重い）
 
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
+
 ## 153. T323 —— 1.3 で承継人が献呈者と読める（5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 L17・席 1 #11（繰り返し出る型）・議題 111 の材料・本文 28）
 
 **隙**: 内部 L17・席 1 #11（繰り返し出る型）: 1.3 *"makes no person a Dedicator as to anything that person holds otherwise than from the Dedicator"* は、承継人が承継した物について献呈者だと含む
@@ -883,6 +911,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 承継人を献呈者から外すと、承継人が「自分は献呈者でないので 2.5 の約束を負わない」と論じる足場 —— 7.2 の *binds* が受ける（7.4 の受益者が頼れる約束は献呈者の約束で、承継人には 7.2 経由）
 
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
+
 ## 154. T324 —— 10.3・10.7 の作者と Steward（政策の候補）（台帳 LH-109・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） 内部 L18・議題 111 の材料・本文 28）
 
 **隙**: 内部 L18: 10.3 の *authors of this Dedication*・10.7 の *authors of this text*・*the Steward*
@@ -892,6 +922,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の見立て**: 政策の候補 —— 10.6 は Steward を「最初に公開した者」と定め、作者（起草者）と別の人でありうる（本文の上の権利は作者が持ち、Steward が持つとは限らない）。揃えると、作者が与えていない許しを Steward が与えると読ませる
 
 **逆側**: 揃えない逆側: 作者が誰かを本文が定めないので、受け手が許しの与え手を特定できない（10.5 の許しは誰からでも同じ —— 文書の写しの許し）
+
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 変えない（政策で残す）。
 
 ## 155. T325 —— 5.6 末文（T305）の不主張の約束の対象（献呈者の別の素材の権）が、7.2(b) の縛る列と 7.5 の約束の列に無い（台帳 LH-110・Hermes の issue 8395・5 回目の法域の読み（議題 92・98・2026-12-10・草案 main 176bc8f2・5,188 語・eeae1d8b） の後・議題 111 の材料・本文 28）
 
@@ -906,3 +938,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **逆側**: 献呈者に重い（データベースを譲るたびにこの献呈に服させる義務 —— 違反の責任は 8.2(c) の 7.5 の肢で制限の外）。新しい型の面が広がる（T308 の逆側と同じ）。英国で T305 が CDPA 90 条 4 項の *licence* と読まれる場面では 7.2(b) は重ねになる（害は無い）。sui generis のデータベースの権は EU・英国など限られた法域の権。1.4（出す版）には同じ約束が無く、問いは 1.6 草案だけ（Hermes）。
 
 **前例**: 採掘に（ライセンサーの不主張・不行使の約束を承継人に及ぼす文 —— CECILL-2.1 *"If these patents are transferred, the Licensor undertakes to have the transferees subscribe to the obligations"* が 7.5 の型・PR 8389 の写し）。
+
+**採否（合議・議題 111・2026-12-10・5 / 0 / 0）**: 採った（見直しの後の形・語数は CHANGELIST の主表）。
