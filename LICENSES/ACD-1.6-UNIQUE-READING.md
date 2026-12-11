@@ -20,6 +20,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §7.2(b)（T185） | 別の読み: *"is or becomes entitled to enforce it, or to recover for its infringement, against others"* の *it* が、Covered Right か Patent Claim でなく、排他的な許諾そのものを指す | 一意 | 根拠: 先行する名詞は *"a Covered Right, a claim that was a Patent Claim when it was transferred or licensed, or a right on which rested"*（T215 の前の語） の列で（議題 87 で 7.2(b) の語が変わった）、*enforce* と *infringement* の目的語になれるのは権利か請求項だけ（許諾は侵害されない）
 - §7.2(b)（T185） | 別の読み: 行使の資格を判定する時点 —— 許諾の時に行使できない者は、後から資格を得ても縛られない | 試作 T185 で入った | 根拠: *"is or becomes entitled"* が資格を得た時から縛る（ドシエの反例を閉じた語）。逆側: 資格を得る前の行為は約束違反にならない —— その間は受け手を訴える資格も無いので害は生じない
 - §7.2(b)（T185） | 別の読み: 行使できるかは当事者適格の法で決まるので、同じ排他的ライセンシーが国によって縛られたり縛られなかったりする | 法の側 | 根拠: 採掘の材料（readings-8 §1.526・jurisdictions）—— 英国 CDPA s.101 は書面の排他的ライセンシーに訴える権利を与え、日本の著作権法 112 条 1 項は差止めの請求者に独占的ライセンシーを挙げない（賠償は判例の問い・確かめていない）。受け手の守りは、どの国でも「受け手を訴えられる者は縛られる」で揃う
+  - **英国の排他的ライセンシーに対する既存の抗弁。** CDPA 101条は許諾後の侵害について排他的ライセンシーに訴権を認め、被告は権利者本人に対して使えた抗弁を同条の訴えでも使える。先に有効に成立した§2.2の許諾を被告が示す場面と、後のライセンシーに§5の約束を積極的に履行させる場面では、必要な根拠が違う。 [法源の抜粋と版情報](rounds/2026-12-04-cdpa-1988-s101-exclusive-licensee-snapshot.txt)
 
 ### 19.2 §2.5(c)・§5.4(b)・§6.4（束 2・議題 79・2026-12-04・本文 28）
 
