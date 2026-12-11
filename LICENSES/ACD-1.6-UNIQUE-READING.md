@@ -114,6 +114,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §4.2（T258） | 別の読み: 献呈を知らずに使った者が承諾者になり、承諾者としての義務を負う | 一意 | 根拠: *"an act that this Dedication permits may accept it"* —— 承諾とみなさず、法に預ける
 - §4.2（T258） | 別の読み: 2.5 の約束まで承諾を要する申込みになる | 一意 | 根拠: *"for a licence in Section 2.2 or 2.3 to arise"*（T315 の前の語） —— 許諾だけ
 - §10.4（T253） | 別の読み: 共同の寄与で A の留保が B の献呈を外す | 一意 | 根拠: *"does not affect another person's application of this Dedication"*
+  - **ドイツで共同寄与の部分を別々に利用できる場合。** UrhG §8(1) の共同著作の要件には、各人の寄与を別々に利用できないことが含まれる。一つのPRで同時に提出された独立した二ファイルと、分離利用できない共同制作物では、片方の著作者の留保後に残る許諾の実用上の範囲が違う。 [法源の抜粋と版情報](rounds/2026-12-06-de-urhg-8-fr-cpi-l113-3-coauthors-share-waiver-snapshot.txt)
 - §1.11（T254） | 別の読み: 提出の後に場が置いた通知で、先の提出が献呈になる | 一意 | 根拠: *"available to the person submitting the material before it is submitted"*（T267 の前の語）
 - §1.7（T260） | 別の読み: *now* を読む時と取り、適用の時に支配した請求項が外れる | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time"*
 
