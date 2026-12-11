@@ -91,6 +91,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §3.1（T209） | 別の読み: 約束の限り（Work を名指す）が撤回と信頼の否認にも掛かる | 一意 | 根拠: 限りは *"and will make none that identifies the Work"* の約束の句の中だけで、第 3 文は *"any Reservation in respect of the Work"* のまま
 - §8.2(a)（T210） | 別の読み: *resulting from negligence* が *personal injury* だけに掛かり、*death* は原因を問わない | 一意 | 根拠: *"in either case resulting from negligence"*（T262 の前の語）
 - §5.2（T223） | 別の読み: 他人が付けた権利管理情報の除去まで許す | 一意 | 根拠: *"in each case applied or attached, at any time, by or on behalf of the Dedicator"*
+  - **日本の権利管理情報が形式変換で失われる場合。** 著作権法113条8項2号には故意の除去・改変のほか、記録・送信方式の変換に伴う技術上の制約その他のやむを得ない場合について除外がある。単にタグが消えたという出力だけで違反とせず、意図と変換時の制約を確認する。§5.2の授権範囲は別に判定する。 [法源の抜粋と版情報](rounds/2026-12-05-jp-chosakukenho-113-8-2-1-22-rights-management-information-snapshot.txt)
 - §10.4（T224） | 別の読み: 守秘の下の寄与が提出の時に献呈される | 一意 | 根拠: *"A Contribution submitted under an obligation of confidence is, for Section 10.2, submitted when the material it was submitted for inclusion in is first made available"*
 - §2.4（T225） | 別の読み: 行使しない許諾が法の既定で失効する | 一意 | 根拠: *"None of these licences lapses because it is not exercised."*
 - §10.2（T213） | 別の読み: 適用の後に置いた狭い通知が、献呈済みの素材を外す | 一意 | 根拠: *"placed no later than the time Section 10.2 states, or, for a Contribution, its submission"*
