@@ -511,4 +511,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       named, and Section 7.5 reaches it to the extent that Section 5.6 states
       the Dedicator will not assert it (trial T325). (+31 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5417 words, 54 clauses.
+    * Section 4.2: An offer that lapses is renewed while the Dedicator continues
+      to offer the Work with its notice. (+22 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5439 words, 54 clauses.

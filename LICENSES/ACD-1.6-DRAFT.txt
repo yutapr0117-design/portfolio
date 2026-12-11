@@ -304,6 +304,8 @@ Short identifier: ACD-1.6
        on the Dedicator's death, dissolution, or any transfer. This Dedication
        limits no permission by field of endeavour, jurisdiction, purpose, scale,
        or the identity of any person, group, or technology.
+       While the Dedicator continues to offer the Work with its notice, the
+       Dedicator renews an offer under Section 4.2 if it lapses.
 
   4.3  You may distribute the Work, and any adaptation or collection containing
        it, on any terms You choose, including terms incompatible with this

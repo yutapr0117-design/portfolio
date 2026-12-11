@@ -706,6 +706,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        recipients; heavier for the Dedicator, whose transfer of a right does not
        end the covenants on it.
 
+   1.6-80. An offer that lapses is renewed while the Dedicator continues to
+       offer the Work with its notice. Wider for later recipients in that
+       interval. An independent mirror cannot renew the offer for the Dedicator.
+       (Section 4.2.)
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
