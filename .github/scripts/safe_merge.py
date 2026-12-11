@@ -350,6 +350,22 @@ def resolve_numbers_only(text: str, *, path: str | None = None) -> tuple[str | N
     return (None if bad else out), bad
 
 
+def closing_lines(body: str) -> list[str]:
+    r"""元の PR の本文から、GitHub が issue を閉じる語の行 (close / fix / resolve の語形 + `#N`) と `Refs #N` の行を、書かれた順に返す。
+    載せ直しの PR の本文へ写す (2026-12-11・統合の指摘: #8429 → #8431 の載せ直しで `Closes #8424` が落ち、merge で issue が閉じなかった
+    —— 議題 110 の I-2・I-3 の型は「閉じる PR の本文に Closes #N」で issue を閉じるので、載せ直しで落ちると issue が開いたまま残る)。
+
+    >>> closing_lines("本文。\n\nCloses #8424\nfixes #12 and more\n  Refs #7\nsee #9\n🤖 Generated")
+    ['Closes #8424', 'fixes #12 and more', 'Refs #7']
+    >>> closing_lines("Resolved #3, closed #4") == ['Resolved #3, closed #4']
+    True
+    >>> closing_lines(None)
+    []
+    """
+    return [ln.strip() for ln in (body or "").splitlines()
+            if re.match(r"\s*(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|refs?)\s+#\d+", ln, re.I)]
+
+
 def reland(pr: str, info: dict) -> int:
     """衝突した PR を、いまの main から新しい branch へ cherry-pick し、数の行だけの衝突を解いて新しい PR を出す。
 
@@ -419,10 +435,14 @@ def reland(pr: str, info: dict) -> int:
                   ("\n".join(errors) if errors else validation_diagnostic(c)))
             return 1
         run(["git", "push", "-q", "-u", "origin", new], cwd=wt)
-        title = json.loads(run(["gh", "pr", "view", pr, "--json", "title"]).stdout)["title"]
+        meta = json.loads(run(["gh", "pr", "view", pr, "--json", "title,body"]).stdout)
+        title = meta["title"]
+        # 元の本文の Closes / Fixes / Resolves / Refs の行を写す (closing_lines の注) —— 落とすと merge で issue が閉じない
+        carried = closing_lines(meta.get("body"))
         url = run(["gh", "pr", "create", "-B", "main", "-H", new, "-t", title, "-b",
                    f"#{pr} をいまの main へ載せ直したもの (safe_merge.py --reland)。数の行だけの衝突は main 側を採り、"
-                   "sync_stated_counts.py --apply で実測から書き直した。行を足しただけの衝突は両方を残した。"]).stdout.strip()
+                   "sync_stated_counts.py --apply で実測から書き直した。行を足しただけの衝突は両方を残した。"
+                   + ("\n\n" + "\n".join(carried) if carried else "")]).stdout.strip()
         run(["gh", "pr", "close", pr, "-c", f"いまの main と数の行で衝突したので {url} に載せ直しました (safe_merge.py --reland)。"])
         print(f"RELANDED: #{pr} → {url} (CI を待ってから safe_merge.py で merge する)")
         # 新しい PR は列に入っていない (2026-11-29・d7): 0 で終わると、PR を並べて順に回す列は次の PR へ進み、新しい PR が
