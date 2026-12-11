@@ -97,6 +97,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §4.1（T226） | 別の読み: 8 の責任の制限が、4.1 の禁じる受け手への制限に当たる | 一意 | 根拠: 4.1 の *"or as Section 8 states"*
 - §8.1（T206） | 別の読み: 5.3・7.1 の信頼を足した文が、どの条も効くという保証になる | 一意 | 根拠: *"and neither of those Sections warrants that any Section is effective"*
 - §9.2（T211） | 別の読み: 改訂を許さない法でも改訂を指示する | 一意 | 根拠: *"is to be reformed there, where the law permits,"* —— 許さない所では第 2 文の切り離し
+  - **英国で切り離しが条項の書き直しになる境界。** Tillman [2019] UKSC 32 は雇用契約の競業制限を扱い、残りの語の追加・修正なしに削除できるかを問う。§9.2に基づき免責額や期間を書き足す提案は、数語を切り離す操作とは異なる。同判決だけでオープンライセンスの全面的な再形成権限を導かない。 [法源の抜粋と版情報](rounds/2026-12-04-uk-tillman-v-egon-zehnder-2019-uksc-32-severance-snapshot.txt)
 
 ### 19.9 法の隙の読み 2 回目（議題 94・95・2026-12-06・本文 28）
 
