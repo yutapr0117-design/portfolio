@@ -149,6 +149,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §7.2(b)（T297） | 別の読み: 献呈の前の譲受人も縛る | 一意 | 根拠: *"is, after this Dedication is applied, transferred"*
 - §5.4(a)（T299） | 別の読み: fork の「X の library で作った」に、X の商標の請求が約束の外で立つ | 一意 | 根拠: *"or on nominative reference that Section 6.2 describes"*
 - §10.1（T300） | 別の読み: 例の通知が、データ保護まで 2.5(d) の約束が及ぶと読ませる | 一意 | 根拠: *"Section 2.5(d) covenants not to assert some claims of privacy, publicity, or personality"*
+  - **EUで肖像写真が生体認証データとして扱われる条件。** GDPR前文51・4条14号・9条1項では写真一般と、固有識別を可能にする又は確認する技術的処理・その目的が問題になる生体データとを分ける。同じ顔写真でも一般画像分類への入力と本人認証への利用で評価が異なる。§10.1の通知はどちらの処理根拠も供給しない。 [法源](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/)
 
 ### 19.15 本文の種（議題 108・2026-12-10・本文 28）
 
