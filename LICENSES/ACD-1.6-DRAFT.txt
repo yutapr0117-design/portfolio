@@ -220,8 +220,9 @@ Short identifier: ACD-1.6
             terms then agreed or as later changed without the Dedicator's
             agreement, but the Dedicator waives, so far as it can, any right to
             collect royalties directly from You for the use of the Work, and
-            will identify, in a form that accompanies the Work, the material and
-            the rights it so assigned or entrusted, when it applies this
+            will identify, in a form that accompanies the Work, the
+            organisation, the material, and the rights it so assigned or
+            entrusted, when it applies this
             Dedication to, or includes in the Work, that material, so that a
             person or an automated system can determine them. That undertaking
             is subject to Section 8.2, which does not limit an order to perform

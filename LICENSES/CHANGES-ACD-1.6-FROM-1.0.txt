@@ -289,6 +289,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       material and rights left with a collective management organisation, in a
       form a person or an automated system can read (item 1.6-75). Wider for
       recipients than ACD-1.0, which said nothing of such organisations.
+      In this draft, the identification undertaking also names the collective
+      management organisation (item 1.6-84).
 
   13. Sections 2.5(c) and 2.6 (items 1.5-8, 1.6-3, and 1.6-8; ACD-1.5 and this
       draft): the Dedicator waives the Dedicator's Moral Rights and consents to

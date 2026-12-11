@@ -726,6 +726,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        separate false endorsement and invoke retention as a defence. (Section
        6.3.)
 
+   1.6-84. The identification undertaking also names the collective management
+       organisation. Heavier for a Dedicator that entrusted rights before
+       dedication. Wider for recipients seeking to verify the affected
+       repertoire. (Section 2.5.)
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
