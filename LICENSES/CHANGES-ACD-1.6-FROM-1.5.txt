@@ -538,4 +538,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 9.3: Priority of the English text is expressly limited by
       applicable law. (+7 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5521 words, 54 clauses.
+    * Section 3.1: Absence or withdrawal of a mining reservation does not by
+      itself authorise access to a computer, account or service. (+18 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5539 words, 54 clauses.

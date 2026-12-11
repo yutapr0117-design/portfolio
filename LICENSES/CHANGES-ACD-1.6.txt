@@ -752,6 +752,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        different language version from being displaced. English otherwise
        remains the reference text. (Section 9.3.)
 
+   1.6-89. Absence or withdrawal of a mining reservation does not by itself
+       authorise access to a computer, account or service. The same in effect
+       for recipients with lawful access and for the licences given in Section
+       2. (Section 3.1.)
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
