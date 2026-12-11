@@ -78,6 +78,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §10.2（T220・T221） | 別の読み: 他人の通知つきの物を渡すだけで、第 1 文の字面を満たして適用になる | 一意 | 根拠: 第 1 文は *"only when"* の必要条件で、渡す場面は *"unless done in a way that a reasonable recipient would understand as applying it"* が決める
 - §10.2（T221） | 別の読み: fork の root の通知を残して足した物まで献呈する | 一意 | 根拠: *"Leaving in place a notice that came with material received, even where one adds material of one's own beside it, is not, by itself, making anything available with such a notice."*（議題 95 の T228・議題 104 の T288 で第 1 文の要件に結んだ）
 - §10.2（T220） | 別の読み: 公開のサイトに置いた時点でまだ誰も取得していなければ適用が無く、2.4 の許諾は最初の取得の時に生じる | 一意 | 根拠: 10.2 の *"to the public or to someone who receives it"* —— 公衆への提供で決まり、取得を待たない
+  - **米国の放棄を公然と示す行為と限定的な配布。** Hampton v Paramount は放棄意思を示す外形的な行為を要求し、問題のフィルムの取引から放棄を認めなかった。権利者自身による明示の公開通知と、限定された相手への有体物の販売とは異なる証拠である。同判決は§10.2形式の通知そのものを判断していない。 [法源の抜粋と版情報](rounds/2026-12-11-us-hampton-v-paramount-1960-9th-cir-abandonment-snapshot.txt)
 - §10.2（T220） | 別の読み: 提出の肢の主語が、直前の受け取る人（*someone who*）に掛かる | 一意 | 根拠: 受け身の *"or when it is submitted as a Contribution"* —— 主語を持たない
 - §10.2（T220） | 別の読み: 範囲の文の *applies* が「通知を置けば適用する」と読め、頭の文と 2 つの時が立つ | 一意 | 根拠: *"At the time Section 10.2 states, a notice that a Dedicator places applies this Dedication to the material it identifies"*（T321 の前の語）
 - §10.2（T220） | 別の読み: 識別の無い通知（最も多い形）だけが、時の句を受け継がず「置いた時に適用」と読める | 一意 | 根拠: 1 つの文の *"and, if it identifies none, to the material it accompanies"* —— 頭の *"At the time Section 10.2 states"* が両方の目的語を支配する
