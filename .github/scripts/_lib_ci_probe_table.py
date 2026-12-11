@@ -27,6 +27,7 @@ def tools489(draft_version: str) -> tuple:
         (["compare_changes_items.py", "--self-test"], r"compare-changes-items self-test: 6 passed / 6"),
         (["compare_objection_rows.py", "--self-test"], r"compare-objection-rows self-test: 6 passed / 6"),
         (["lint_external_rows.py", "--self-test"], r"lint-external-rows self-test: 5 passed / 5"),
+        (["compare_parallel_clauses.py", "--self-test"], r"compare-parallel-clauses self-test: 4 passed / 4"),
         (["list_open_items.py", "--self-test-pass-fail"], r"self-test: [1-9]\d* passed; 0 failed"),
         (["list_open_items.py", "--self-test-advisory"], r"self-test: [1-9]\d* passed; 0 failed"),
         # 本体を最後まで回す (2026-12-09・統合の指摘): self-test だけでは、写しのヘッダの新しい形 (Applied to の `;`) で本体が
