@@ -1,0 +1,99 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, from the main branch at commit cc4fe1ac462bd3ad3c81a07234baf7d9541ee871 (2026-11-25T23:43:02Z).
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: by bc76ee, with `gh api` (raw content) at that same commit, the 56 approved files on 2026-12-11 between
+        12:41:03 and 12:41:24 UTC (file times; the earlier copy of 2026-12-06 had been cleared from the scratchpad).
+        Control: the 5 verbatim blocks of rounds/2026-12-10-approved-licences-severability-unit-and-surrender-
+        transfer-spdx-snapshot.txt that quote approved texts are byte-equal to the same lines of this fetch.
+        Counted on 2026-12-11 by the script below, which ran before 23:10:32 UTC (date -u).
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with the files' line
+        numbers. The counts were made by a script over the same bytes (whitespace collapsed, case ignored), not by a
+        model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. Agenda 112 of the 1.6 draft weighs T332 (Section 5.2: whether the rights management information
+that a recipient may not remove or alter includes "a number or code representing that information", in the type of
+17 U.S.C. 1202(c)(7), WCT Article 12(2) and Directive 2001/29/EC Article 7(2)). The trial left the precedent check to
+the mining seat. The question was what the same 56 approved texts say: whether any defines rights management
+information or protects numbers or codes, and whether any lets an identifier, a link, or machine-readable metadata
+stand for or carry the licence terms or the notice.
+
+----- begin verbatim: BlueOak-1.0.0, lines 28-30 (Notices: the text of this license or a link) -----
+any part of this software from you, with or without
+changes, also gets the text of this license or a link to
+<https://blueoakcouncil.org/license/1.0.0>.
+----- end verbatim -----
+
+----- begin verbatim: Python-2.0, line 49 (CNRI section 2: a handle and a URL in place of the licence agreement) -----
+     Alternately, in lieu of CNRIs License Agreement, Licensee may substitute the following text (omitting the quotes): "Python 1.6, beta 1, is made available subject to the terms and conditions in CNRIs License Agreement. This Agreement may be located on the Internet using the following unique, persistent identifier (known as a handle): 1895.22/1011. This Agreement may also be obtained from a proxy server on the Internet using the URL:http://hdl.handle.net/1895.22/1011".
+----- end verbatim -----
+
+----- begin verbatim: CAL-1.0, lines 3-7 (the licence applies to a Work marked with an SPDX-License-Identifier notice) -----
+*This Cryptographic Autonomy License (the "License") applies to any
+Work whose owner has marked it with any of the following notices, or a
+similar demonstration of intent:*
+
+SPDX-License-Identifier: CAL-1.0
+----- end verbatim -----
+
+----- begin verbatim: OFL-1.1, line 29 (the notice and licence may be in machine-readable metadata fields) -----
+2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
+----- end verbatim -----
+
+----- begin verbatim: MPL-2.0, lines 200-204 (Section 3.4: the substance of license notices may not be removed or altered) -----
+You may not remove or alter the substance of any license notices
+(including copyright notices, patent notices, disclaimers of warranty,
+or limitations of liability) contained within the Source Code Form of
+the Covered Software, except that You may alter any license notices to
+the extent required to remedy known factual inaccuracies.
+----- end verbatim -----
+
+----- begin verbatim: MPL-2.0, lines 358-360 (Exhibit A: the notice names an address where the licence text is found) -----
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+----- end verbatim -----
+
+----- counts (T332; script; approved texts only; a text is counted once per column; only texts with a hit are listed;
+      M = "management information"; N = "number(s) or code(s)/symbol(s)"; I = "identifier", "handle" or "SPDX";
+      U = "URI", "URL" or an http(s) address; K = "the text of this license or a link" or "link to <"; D = "metadata") -----
+licence                  M   N   I   U   K   D
+AGPL-3.0-only            0   0   0   1   0   0
+APSL-2.0                 0   0   0   1   0   0
+Apache-1.1               0   0   0   1   0   0
+Apache-2.0               0   0   0   1   0   0
+BlueOak-1.0.0            0   0   0   1   1   0
+CAL-1.0                  0   0   1   0   0   0
+CECILL-2.1               0   0   0   1   0   0
+ECL-2.0                  0   0   0   1   0   0
+GPL-3.0-only             0   0   0   1   0   0
+LGPL-3.0-only            0   0   0   1   0   0
+LPPL-1.3c                0   0   0   1   0   0
+LiLiQ-P-1.1              0   0   1   0   0   0
+MPL-1.1                  0   0   0   1   0   0
+MPL-2.0                  0   0   0   1   0   0
+MulanPSL-2.0             0   0   0   1   0   0
+NCSA                     0   0   0   1   0   0
+OFL-1.1                  0   0   0   0   0   1
+PHP-3.01                 0   0   0   1   0   0
+Python-2.0               0   0   1   1   0   0
+SPL-1.0                  0   0   0   1   0   0
+Unlicense                0   0   0   1   0   0
+W3C-20150513             0   0   0   1   0   0
+ZPL-2.0                  0   0   0   1   0   0
+TOTAL (of 56)            0   0   3   20   1   1
+----- end counts -----
+
+WHAT THE COUNTS SHOW AND DO NOT SHOW. No approved text uses the words "management information", and none speaks of
+numbers, codes or symbols that represent information (M and N are 0). T332's words have no approved precedent; their
+type is the statutes' (17 U.S.C. 1202(c)(7) "Identifying numbers or symbols referring to such information or links to
+such information", WCT Article 12(2) "any numbers or codes that represent such information"). What the approved texts do
+have is the neighbouring type in which an identifier, a link or metadata stands for or carries the licence terms or the
+notice: BlueOak-1.0.0 lets a link to the licence replace its text, Python-2.0 (CNRI's part) lets a notice with a handle
+and a URL replace the licence agreement, CAL-1.0 applies to a Work marked with an SPDX-License-Identifier notice, and
+OFL-1.1 lets the notice and licence sit in machine-readable metadata fields. Read by hand, not by the script: ten texts
+recommend a notice that names an address where the licence text is found (AGPL-3.0, APSL-2.0, Apache-2.0, ECL-2.0,
+GPL-3.0, LGPL-3.0, MPL-1.1, MPL-2.0, MulanPSL-2.0, SPL-1.0), and MPL-2.0 forbids removing or altering "the substance of
+any license notices", so its Exhibit A address is inside a notice it protects. The other U hits are the steward's own
+address, a trademark policy, a placeholder (NCSA) or a pointer for more information. The I hit for LiLiQ-P-1.1 is the
+French verb "identifier", not an identifier. The counts say nothing about whether a court would treat an identifier
+that a licence names as part of a notice. The 56 texts are not every OSI-approved licence.

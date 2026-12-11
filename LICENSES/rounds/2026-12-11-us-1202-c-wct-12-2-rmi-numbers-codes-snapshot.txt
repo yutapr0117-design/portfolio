@@ -1,0 +1,27 @@
+Source: https://www.law.cornell.edu/uscode/text/17/1202
+        https://www.wipo.int/wipolex/en/text/295166
+Law: 17 U.S.C. §1202(c) (United States Code, Title 17) and the WIPO Copyright Treaty (1996)
+Articles: §1202(c), Article 12(2) (2 sections below; 8 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-11 23:08:23 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: e2a09e4252d0783360c4c745d83533f697890eba7752b48386e5f538f1914ec9 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §1202(c) (Definition of copyright management information) =====
+"As used in this section, the term “copyright management information” means any of the following information conveyed in connection with copies or phonorecords of a work or performances or displays of a work, including in digital form, except that such term does not include any personally identifying information about a user of a work or of a copy, phonorecord, performance, or display of a work:"
+"(1) The title and other information identifying the work, including the information set forth on a notice of copyright."
+"(2) The name of, and other identifying information about, the author of a work."
+"(3) The name of, and other identifying information about, the copyright owner of the work, including the information set forth in a notice of copyright."
+"(6) Terms and conditions for use of the work."
+"(7) Identifying numbers or symbols referring to such information or links to such information."
+"(8) Such other information as the Register of Copyrights may prescribe by regulation, except that the Register of Copyrights may not require the provision of any information concerning the user of a copyrighted work."
+（注）Cornell LII の頁（https://www.law.cornell.edu/uscode/text/17/1202）。(4)・(5)（実演家・視聴覚著作物の表示）は写していない。取得したエージェントは 125 字以内の連続した逐語の片で返し、片の継ぎ目で結んだ。取得は 2026-12-11 23:07:42 UTC から 23:08:23 UTC の間（date -u で挟んだ）。対照: (c) の柱書・(2)・(3)・(6) は rounds/2026-11-19-us-17-usc-1202-1203-snapshot.txt の片と一致する。前の写しに無かったのは (c)(7) と (c)(8)、柱書の "including in digital form" 以下。
+
+===== WIPO Copyright Treaty Article 12(2) (rights management information) =====
+"(2) As used in this Article, “rights management information” means information which identifies the work, the author of the work, the owner of any right in the work, or information about the terms and conditions of use of the work, and any numbers or codes that represent such information, when any of these items of information is attached to a copy of a work or appears in connection with the communication of a work to the public."
+（注）WIPO Lex の WCT の正文（https://www.wipo.int/wipolex/en/text/295166・1996-12-20 ジュネーブ採択）。同じ取得。注の印 [9] は頁のリンクで、写していない。
+（注）読み（議題 112 の T332・5.2）: 米 1202 条 (c)(7) は「情報を指す識別の番号・記号」と「情報へのリンク」を、WCT 12 条 (2) と InfoSoc 指令 7 条 (2)（rounds/2026-11-19-eu-infosoc-2001-29-art-6-7-snapshot.txt）は「情報を表す番号・符号」を、権利管理情報に含める —— T332 の語（*a number or code representing that information*）は WCT・指令の型にそろい、1202 条 (c)(7) の「リンク」は入らない。逆側: 5.2 は献呈者が受け手に許す範囲の約束で、法の定義に依らない —— 法がすでに番号・符号を権利管理情報に含めるなら、語を足さなくても同じ読みが立つ見込み（T332 の逆側と同じ）。

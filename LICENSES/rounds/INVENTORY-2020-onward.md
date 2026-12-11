@@ -462,3 +462,5 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-11 | フィリピンの法律 | **観測（フィリピン RA 10372 の 8 条・改正後の知的財産法 180 条・lawphil・WebFetch の逐語の片で、バイト単位の写しではない・PR 8473 の照らし）** | `2026-12-11-ph-ra-10372-s8-ipc-180-snapshot.txt` |
 | 2026-12-11 | ケニアの法律 | **観測（ケニア著作権法 31 条 (1)・33 条 (3)(4)(7)(9)・Revised Edition 2022 の公式 PDF から pdf_text.py で取り出し・PR 8462・8507・8517 の照らし）** | `2026-12-11-ke-copyright-act-s31-s33-3-rev-2022-snapshot.txt` |
 | 2026-12-11 | 米国法典 | **観測（17 U.S.C. §203(a)(3)・(a)(4) の全文・Cornell LII・WebFetch の逐語の片で、バイト単位の写しではない・LH-7）** | `2026-12-11-us-17-usc-203-a3-a4-notice-recordation-snapshot.txt` |
+| 2026-12-11 | 米国法典と条約 | **観測（17 U.S.C. §1202(c) の (1)〜(3)・(6)〜(8) と WIPO 著作権条約 12 条 (2)・権利管理情報の定義の番号・符号・リンク・WebFetch の逐語の片で、バイト単位の写しではない・議題 112 の T332）** | `2026-12-11-us-1202-c-wct-12-2-rmi-numbers-codes-snapshot.txt` |
+| 2026-12-11 | SPDX が保持する OSI 承認済みのライセンスの本文（56 本） | **観測（権利管理情報の語 0・情報を表す番号・符号の語 0 と、識別子・リンク・メタデータが条件や通知の代わりに立つ型 4 本（BlueOak-1.0.0・Python-2.0・CAL-1.0・OFL-1.1）のスクリプトの数え・MPL-2.0 の 3.4 と Exhibit A ほか 5 本の行を byte のまま・議題 112 の T332 の前例）** | `2026-12-11-approved-licences-rmi-numbers-codes-identifier-link-spdx-snapshot.txt` |
