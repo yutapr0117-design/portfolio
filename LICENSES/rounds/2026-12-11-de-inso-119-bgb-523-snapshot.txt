@@ -1,0 +1,21 @@
+Source: https://www.gesetze-im-internet.de/inso/__119.html
+        https://www.gesetze-im-internet.de/bgb/__523.html
+Law: Insolvenzordnung (InsO) and Bürgerliches Gesetzbuch (BGB)
+Articles: InsO § 119, BGB § 523 (2 sections below; 3 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-11 04:39:10 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 19c5530d29c4ccf8aa033c54443683c71d2b90fff42fb50579e9075d533c5545 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 7.3, 8.1, 8.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== InsO § 119 (Unwirksamkeit abweichender Vereinbarungen) =====
+"Vereinbarungen, durch die im voraus die Anwendung der §§ 103 bis 118 ausgeschlossen oder beschränkt wird, sind unwirksam."
+（注）gesetze-im-internet.de。取得は 2026-12-11 04:36:44 UTC から 04:39:10 UTC の間（date -u で挟んだ・頁は 1 回ずつ）。読み（6 回目の席 2）: 倒産管財人の選択権（103 条 —— 11-16 の写しに在る）などを前もって外す合意は無効 —— 7.3 の「倒産で何も終わらない」が 103〜118 条の適用を外す合意と読まれれば効かない。逆側: 7.3 は献呈の効果の文で、双務契約の未履行の選択（103 条）に当たるかが先の問い。134 条（無償の給付の否認）は 11-16 と 12-04 の写しに在る。
+
+===== BGB § 523 (Haftung für Rechtsmängel) =====
+"(1) Verschweigt der Schenker arglistig einen Mangel im Recht, so ist er verpflichtet, dem Beschenkten den daraus entstehenden Schaden zu ersetzen."
+"(2) Hatte der Schenker die Leistung eines Gegenstandes versprochen, den er erst erwerben sollte, so kann der Beschenkte wegen eines Mangels im Recht Schadensersatz wegen Nichterfüllung verlangen, wenn der Mangel dem Schenker bei dem Erwerb der Sache bekannt gewesen oder infolge grober Fahrlässigkeit unbekannt geblieben ist. Die für die Haftung des Verkäufers für Rechtsmängel geltenden Vorschriften des § 433 Abs. 1 und der §§ 435, 436, 444, 452, 453 finden entsprechende Anwendung."
+（注）同じ取得の幅。読み（6 回目の席 2）: 贈与者は権利の瑕疵について、悪意で黙っていた場合に責任を負う（1 項）—— 席 2 の「献呈者は詐欺的な隠蔽のときだけ権原について責任を負う」と合う。8.2 の否認が詐欺を外していること（8.2(a)）と向きが揃う。521 条・524 条は 11-16 の写しに在る。

@@ -1,0 +1,23 @@
+Source: https://www.legislation.gov.uk/ukpga/1995/7/section/1
+Law: Requirements of Writing (Scotland) Act 1995
+Articles: section 1 (1 sections below; 8 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-11 04:39:10 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 6b76c74b70415736564be18f1048f29906d3bd00419cfa3949deeabb55929052 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 4.2, 9.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Requirements of Writing (Scotland) Act 1995 section 1 (Writing required for certain contracts, obligations, trusts, conveyances and wills) =====
+"(1)Subject to subsection (2) below and any other enactment, writing shall not be required for the constitution of a contract, unilateral obligation or trust."
+"(2)Subject to [[subsection] (3)] below, a written document [which is a traditional document] complying with section 2 [or an electronic document complying with section 9B] of this Act shall be required for—"
+"(a)the constitution of—"
+"(i)a contract or unilateral obligation for the creation, transfer, variation or extinction of [a real right] in land;"
+"(ii)a gratuitous unilateral obligation except an obligation undertaken in the course of business; and"
+"(iii)a trust whereby a person declares himself to be sole trustee of his own property or any property which he may acquire;"
+"(b)the creation, transfer, variation or extinction of [a real right] in land otherwise than by the operation of a court decree, enactment or rule of law; and"
+"(c)the making of any will, testamentary trust disposition and settlement or codicil."
+（注）legislation.gov.uk の Latest available (Revised)。頁は 2026-12-08 までの施行済みの改正を反映と書く。角括弧は頁の編集の括弧、脚注の印（F1〜F14）は外した。(2)(ba)（Land Registration etc. (Scotland) Act 2012 の合意）と (3) 以下は写していない。取得は 2026-12-11 04:36:44 UTC から 04:39:10 UTC の間（date -u で挟んだ）。
+（注）読み（6 回目の席 1）: スコットランド法では無償の片務の義務は承諾なしに拘束するが、業として負うものでなければ書面（2 条に従う文書）を要する（(2)(a)(ii)）—— 席 1 の読みと合う。ACD の献呈（署名の無い通知）が 2 条の書面に当たるかは、この条からは決まらない。準拠法を選ばない 9.3 の下で、スコットランド法が当たる場面に限る。

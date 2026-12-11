@@ -1,0 +1,22 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?elm=MainProvision-Article_61&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?elm=MainProvision-Article_117&law_full_text_format=json
+Law: 著作権法（昭和四十五年法律第四十八号）
+Articles: 第六十一条, 第百十七条 (2 sections below; 4 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-11 04:39:10 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: d011874781866784c19b7b7f2026a0a611cc2a930989bb6e34799fba337b638e (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.6, 2.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 著作権法 第六十一条 (著作権の譲渡) =====
+「著作権は、その全部又は一部を譲渡することができる。」
+「２　著作権を譲渡する契約において、第二十七条又は第二十八条に規定する権利が譲渡の目的として特掲されていないときは、これらの権利は、譲渡した者に留保されたものと推定する。」
+（注）e-Gov の法令 API 第 2 版。版の ID 345AC0000000048_20260624_508AC0000000048 は取得の時点の著作権法全体の版。取得は 2026-12-11 04:36:44 UTC から 04:39:10 UTC の間（date -u で挟んだ）。読み（6 回目の席 3）: 著作権を譲り受けた献呈者でも、譲渡の契約が翻訳・翻案の権利（27 条・28 条）を特掲しなければ、それらは譲渡人に残ると推定される —— 献呈者がその権利を持たない場面が生じる（1.6 の「持つ権利」の外）。
+
+===== 著作権法 第百十七条 (共同著作物等の権利侵害) =====
+「共同著作物の各著作者又は各著作権者は、他の著作者又は他の著作権者の同意を得ないで、第百十二条の規定による請求又はその著作権の侵害に係る自己の持分に対する損害の賠償の請求若しくは自己の持分に応じた不当利得の返還の請求をすることができる。」
+「２　前項の規定は、共有に係る著作権又は著作隣接権の侵害について準用する。」
+（注）同じ版・同じ取得の幅。読み: 共有者の 1 人が献呈しても、他の共有者は自分だけで差止め・持分の損害の賠償を求められる。65 条（共有著作権の行使）は 11-29 の写しに在る。
