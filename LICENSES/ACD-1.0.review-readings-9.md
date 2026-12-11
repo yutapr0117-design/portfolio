@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-9.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-10
+last-updated: 2026-12-11
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-8.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -160,3 +160,18 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** (i) と (ii) のどちらか（予告の AI の更新がまだ来るのか、手入れが終わったのか）。日次の監視の外の頁については、2026-12-10 に web-fetch で確かめた範囲に限る —— opensource.org の `/lists`（*"Last modified on March 26, 2024"*）と公開の場の方針 `/public_archives_policy/`（*"Last modified on January 25, 2023"*）は変わっておらず、どちらにも moderation・AI の文は無い。`/lists` の license-review・license-discuss の項の「Code of Conduct」のリンク先 `/codeofconduct/licensing/` は HTTP 404（古いリンク）。lists.opensource.org の listinfo（リストの設定と運用の側）は見ていない —— 「規則が無い」とは書かず、「opensource.org の頁に文が無い」とだけ書く。
 
 **反映**: B14（行動規範は 2026-12-09 に改定されたが AI の文は無い —— 告知の側の規則のまま・ドシエへ）/ 入口（試しの投稿ではないことを冒頭で言う —— §1.540 と同じ・ドシエへ）/ なし（ルール改定の取り込み: 取り込む中身が無いことを AS-OF の行動規範の行に書く —— 統合の日次の PR）。
+
+## 1.542 AIDL-1.0 の取り下げ（`license-review` 2026-12-09）—— 決める側の批判（§1.540・§1.541）の後に、提出者が正式な審査から取り下げた（B14・2026-12-11）
+
+**方法**: 統合の 12-11 の日次の取得で `license-review` の 12 月が `da2262da` → `3cdec9fc` に変わり、新しい件名の 1 通が増えた。[無改変で置いた](rounds/2026-12-license-review-aidl-1-0-submitter-withdrawal-observed.txt)。census の候補は 862 本のまま —— このスレッドは提出者の 1 通だけで、決める側の文を含まないので候補の外。ACD の語は 0。
+
+| 原文 | 誰・いつ | ACD への当て |
+| :-- | :-- | :-- |
+| [*"Please treat this submission as withdrawn from formal review. I will revise it and resubmit in the future if appropriate."*](rounds/2026-12-license-review-aidl-1-0-submitter-withdrawal-observed.txt#L27-L27) | 提出者（PlainFate・署名は Wang Pu）2026-12-09 | §1.540 の Chestek 氏の [*"And you can withdraw the license, just send an email saying so."*](rounds/2026-12-license-review-aidl-1-0-chestek-ai-written-correspondence-observed.txt#L30-L30) のとおり、メールで取り下げた |
+
+**読み。** (B14) AI が書いた提出は、決める側の 2 人（Chestek 氏・Piana 氏）と参加者の批判の後、提出者自身が取り下げた。委員会が却下したのではない —— 却下の判断の記録は無い。ACD の場面との違い（試しの投稿ではない・オーナーが自分の言葉で書いて送る —— ゲート 0）は §1.540・§1.541 のまま。
+**逆側。** 取り下げは提出者の選びで、委員会が AI の書いた提出を却下する規則の記録にはならない（§1.541 の「establish しないこと」と同じ）。提出者は「直して出し直す」と書いた —— 同じ提出者の次の版が来れば、決める側が AI の書いた文をどう扱うかを見る材料になる（監視を続ける）。
+
+**この節が establish しないこと。** 委員会が取り下げを受けたこと（受領の確認の通はアーカイブに無い）。AI の書いた提出の扱いの規則。
+
+**反映**: B14（AIDL-1.0 は決める側の批判の後に提出者が取り下げた・却下の記録は無い —— ドシエへ）/ なし（ACD の本文と入口の変更は無い・次の版の監視は統合の日次で）。
