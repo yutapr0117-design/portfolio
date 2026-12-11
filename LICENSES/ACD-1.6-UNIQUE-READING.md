@@ -181,4 +181,4 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §1.7（T322） | 別の読み: 適用の時に譲った請求項は「手放した後も Patent Claim」に入らない | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time remains a Patent Claim"*
 - §1.3（T323） | 別の読み: 承継人が承継した物について献呈者になる | 一意 | 根拠: *"makes no person a Dedicator; Section 7.2 states how such a person is bound"*
 - §7.2(b)・§7.5（T325） | 別の読み: 5.6 の不主張の約束が、献呈者がデータベースを譲ると譲受人に届かない | 一意 | 根拠: *"or a right in material that Section 5.6 describes"*・*"to the extent that Section 5.6 states the Dedicator will not assert it"* —— 逆側: 献呈者に重い・データベースの権は EU・英国など限られた法域
-
+- §4.2（T326） | 別の読み: 承諾の期間を定めない申込みが相当の期間で失効する（商法 508 条 1 項の型） | 法の側 | 根拠: *"can be accepted for the full term of each right it concerns, including a right on which rests a claim it concerns"* —— 承諾の期間を関わる権利と請求の載る権利ごとの存続期間として定める。508 条を当事者が外せるかは条から決まらない（法の層・行き先: jurisdictions §2 の商法 508 条の段）

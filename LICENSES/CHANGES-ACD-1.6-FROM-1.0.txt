@@ -268,7 +268,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       an unexercised licence as lapsed unless the licence says otherwise. The
       offer in Section 4.2 extends to every licence, consent, waiver, and
       covenant (item 1.6-79). Wider for recipients where a law requires
-      acceptance.
+      acceptance. The offer can be accepted for the full term of each right it
+      concerns (item 1.6-80).
 
   12. Sections 2.5(a) and 4.1 (item 1.5-19; ACD-1.5): as to a model or an
       output, a covenant and an absence of conditions. ACD-1.0's Section 6.4

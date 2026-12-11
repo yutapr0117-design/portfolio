@@ -706,6 +706,13 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        recipients; heavier for the Dedicator, whose transfer of a right does not
        end the covenants on it.
 
+   1.6-80. The offer in Section 4.2 can be accepted for the full term of each
+       right it concerns, including a right on which rests a claim it concerns,
+       where a law that requires acceptance would otherwise let an offer with no
+       stated period lapse after a reasonable time. Wider for recipients who
+       first act long after the Dedication was applied. Whether such a law lets
+       a stated period run as long as the term of a right is for that law.
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 

@@ -301,9 +301,11 @@ Short identifier: ACD-1.6
        is not revocable, the Dedicator waives notice of acceptance, and an act
        that this Dedication permits may accept it. The offer is made also on
        behalf of, and binds, every person Section 7.2 names, and does not lapse
-       on the Dedicator's death, dissolution, or any transfer. This Dedication
-       limits no permission by field of endeavour, jurisdiction, purpose, scale,
-       or the identity of any person, group, or technology.
+       on the Dedicator's death, dissolution, or any transfer, and can be
+       accepted for the full term of each right it concerns, including a right
+       on which rests a claim it concerns. This Dedication limits no permission
+       by field of endeavour, jurisdiction, purpose, scale, or the identity of
+       any person, group, or technology.
 
   4.3  You may distribute the Work, and any adaptation or collection containing
        it, on any terms You choose, including terms incompatible with this
