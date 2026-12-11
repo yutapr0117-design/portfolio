@@ -87,6 +87,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 - §1.4・§7.4（T212） | 別の読み: You が全員になり、7.4 の受益者も全世界に広がる | 一意 | 根拠: 7.4 は *"Anyone who receives the Work, anything derived from it, or a Result, or who obtains"* —— You を使わず列で名指す
 - §9.1（T212・T226） | 別の読み: 献呈者が 9.1 で自分の約束を狭く読ませる / 8 の免責が受け手に有利に狭く読まれる | 一意 | 根拠: *"Section 9.1 does not apply to Section 8, or operate in favour of a person in that person's capacity as a Dedicator"*
+  - **中国の個別合意と定型条項の優先関係。** 民法典498条には通常の理解、複数の解釈がある場合の提供者に不利な解釈に加え、定型条項と個別条項が衝突する場合は個別条項に従う規律がある。上流から直接得た§2.2の許諾と、別当事者間で交渉された有償サービス条項の衝突を§9.1だけで処理しない。 [法源の抜粋と版情報](rounds/2026-12-07-cn-civil-code-498-standard-terms-contra-proferentem-snapshot.txt)
 - §8.2(c)（T207） | 別の読み: 法が強いる協力（証言・文書の提出）で上限の無い責任を負う | 一意 | 根拠: *"other than as the law requires"*
 - §3.1（T209） | 別の読み: 約束の限り（Work を名指す）が撤回と信頼の否認にも掛かる | 一意 | 根拠: 限りは *"and will make none that identifies the Work"* の約束の句の中だけで、第 3 文は *"any Reservation in respect of the Work"* のまま
 - §8.2(a)（T210） | 別の読み: *resulting from negligence* が *personal injury* だけに掛かり、*death* は原因を問わない | 一意 | 根拠: *"in either case resulting from negligence"*（T262 の前の語）
