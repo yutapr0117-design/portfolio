@@ -158,6 +158,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §9.2（T301） | 別の読み: 無効の 1 語（*not*）だけを切り離す | 一意 | 根拠: *"any part of one that can stand alone"*
 - §1.11（T302） | 別の読み: 献呈者の Work がまだ無い新しい repository への最初の寄与は Contribution でない | 一意 | 根拠: *"or in material offered with a notice of this Dedication"*
 - §5.6（T303） | 別の読み: 2 条が献呈者の Result の別の権利まで許諾する／逆に 2.3 の特許の許諾を Result について外す | 一意 | 根拠: *"Section 2 grants, surrenders, or covenants nothing as to a right in such material other than a Covered Right or a Patent Claim"*（T311 の前の語） —— *or a Patent Claim* が 2.3・2.5(b) を残す（ドシエの条件）
+  - **EUで情報の生成費とデータベースへの投資を区別。** BHB v William Hill（C-203/02）はデータを作るための費用と、既存資料の取得・検証・提示への投資を区別する。モデルが大量の数値を生成したことだけでは、生成者の新たなデータベース権を立証できない。§5.6で外部の権利を論じる前提として、投資の内訳を調べる。 [法源](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62002CJ0203)
 - §5.6（T305） | 別の読み: 更新を続けるデータベースの権で、中身である Work の抽出を止める | 一意 | 根拠: *"The Dedicator will not assert a right in that material against the extraction or re-utilisation of what is the Work"* —— 逆側: 献呈者に重い（T308 で 7.4 と 8.2(c) の列に入り、違反の責任は制限されない）。ライセンサー自身の不主張・不行使の約束は承認済み 56 本に 2（CECILL-2.1・EUPL-1.2）で、責任の制限の外に名指す型は 0（採掘・PR 8389 の写し）
 - §8.2(c)・§7.4（T308） | 別の読み: 5.6 の不主張の約束だけが責任の制限の内で、受益者が頼れない | 一意 | 根拠: *"in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6"*・*"Sections 2.5, 3.1, 5.1, 5.2, 5.3, 5.6, 7.5, and 7.6"*
 - §10.7（T304） | 別の読み: 6.1 の「献呈者以外の者の権利に影響しない」が 10.3・10.5 の本文の作者の許しを空にする | 一意 | 根拠: *"Section 6.1 does not limit the permissions in Sections 10.3 and 10.5, which the authors of this text give"*
