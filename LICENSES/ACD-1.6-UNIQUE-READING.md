@@ -129,6 +129,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.5(a)（T271） | 別の読み: 集管に任せたままの献呈者が 2.5 の「授権・助力しない」を破り続ける | 一意 | 根拠: *"Paragraph (a) does not require the Dedicator to withdraw a right from, or to act against, a collective management organisation"*
 - §5.4(a)（T272） | 別の読み: fork が通知を保つことに献呈者の商標の請求が約束の外で立つ | 一意 | 根拠: *"other than a claim that rests only on retaining a notice that came with the Work"*
 - §2.2（T273） | 別の読み: 目的の文が、名指していない利用の種類を許諾の外に置く（目的で範囲を量る法で狭く読む） | 一意 | 根拠: *"every type of use, known or unknown, be permitted as fully as if no Covered Right subsisted"*
+  - **コスタリカの厳格解釈でも契約の性質上必要な利用を検討。** Ley 6683 第16条は、明示されていない権利を広く認めない一方、条項の性質から必然的に導かれる場合を留保する。配布を明記したプログラムの通常の複製と、無関係な作品を広告に転用する場合を、明示の有無だけで一律に扱わない。 [法源の抜粋と版情報](rounds/2026-12-08-cr-ley-6683-13-14-16-89-snapshot.txt)
 - §1.12（T282） | 別の読み: 「献呈を当てた時」が後の版の適用の時 | 一意 | 根拠: *"the first time the Dedicator applied it to any part of the Work"* —— **2026-12-09: 議題 104 の T290 で素材ごとの時点へ改まった（今の根拠は 19.13 の T290 の行）**
 
 ### 19.13 法の隙の読み 4 回目（議題 104・2026-12-09・本文 28）
