@@ -1,0 +1,32 @@
+Source: https://static.case.law/f2d/279/cases/0100-01.json
+        https://static.case.law/f2d/279/CasesMetadata.json
+Law: Hampton v. Paramount Pictures Corp., 279 F.2d 100 (9th Cir. 1960)
+Articles: paragraph 5, paragraph 19, paragraph 20, paragraph 21, paragraph 22, paragraph 24 (6 sections below; 6 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-11 02:01:50 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 2d9c3b0a41f4aee2c9d06b84597444b0d994d3d421dbf413fd19f61fcfd64fef (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Hampton v. Paramount Pictures Corp. paragraph 5 (the appellant's contentions) =====
+"Hampton appeals, contending: (1) By contract between Paramount and Kodascope the latter had been given power to sell a 16 mm. print of “The Covered Wagon” to Hampton for commercial exhibition; (2) Paramount abandoned its rights to the release of substandard-size prints of the film in question; (3) Paramount is estopped to enjoin the exhibition of the film by Hampton; and (4) the action is barred because of laches on the part of Paramount."
+
+===== Hampton v. Paramount Pictures Corp. paragraph 19 (abandonment argued) =====
+"Appellant argues further, however, that Paramount abandoned its right to “The Covered Wagon” at least as to the release of 16 mm. films."
+
+===== Hampton v. Paramount Pictures Corp. paragraph 20 (abandonment requires an overt act) =====
+"Rights gained under the Copyright Law, 17 U.S.C.A. § 1 et seq., may be abandoned. Abandonment of such rights, however, must be manifested by some overt act indicative of a purpose to surrender the rights and allow the public to copy."
+
+===== Hampton v. Paramount Pictures Corp. paragraph 21 (no overt act here) =====
+"Evidence of such an overt act is here totally lacking."
+
+===== Hampton v. Paramount Pictures Corp. paragraph 22 (Egner relied on) =====
+"On this abandonment question appellant relies upon Egner v. E. C. Schirmer Music Co., 1 Cir., 139 F.2d 398. Affirming a judgment for the defendant in a copyright infringement suit, the court of appeals said: “* * * this [1921] publication and sale with the consent of Gruber amounted to such a general publication as to dedicate the song to the public and worked an abandonment of Gruber’s common-law right to a copyright.”"
+
+===== Hampton v. Paramount Pictures Corp. paragraph 24 (conclusion on abandonment) =====
+"In our opinion the trial court did not err in concluding that Paramount did not abandon its rights under “The Covered Wagon” copyright."
+（注）Source は Caselaw Access Project の静的なデータ（static.case.law・case id 2019790・file 0100-01・279 F.2d 100, pages 100-105・decided 1960-06-02・Docket No. 16486）。段の番号は取得したエージェントが "HAMLEY, Circuit Judge." を第 1 段として数えたもので、判決の原本に段の番号は無い。取得したエージェントは 125 字以内の連続した逐語の片で返し、片の継ぎ目で結んだ。取得は 2026-12-11 02:00:30 UTC から 02:01:50 UTC の間（date -u で挟んだ）。前の回は law.resource.org の F.2d の頁が 404・CourtListener・Justia は 403 だった。
+（注）読み（5 回目の席 1・LH-7）: 米国では著作権法上の権利は放棄できるが、権利を手放して公衆に写させる目的を示す明白な行為（overt act）を要する（第 20 段）。ACD 2.1 の書かれた放棄（Covered Rights を surrender する文書）は、その明白な行為に当たる読みが立つ（席 1 の「2.1 は米で放棄として働きうる」・有利）。逆側: この判決は放棄を否定した事案（明白な行為が無かった）で、書かれた放棄が明白な行為に当たると判じたものではない。1960 年の旧法（17 U.S.C.A. § 1 et seq.）の下の判断で、1976 年法の下で同じかはこの写しからは決まらない。
