@@ -16,13 +16,16 @@ def run(check, _flat468ab: dict, _dr468) -> None:
     _ctl468af = (_ec468af({"10.2": "Except as to a statement that Section 10.4 describes, a notice adds nothing.",
                            "10.4": "Each person applies it, other than as Section 10.2 states."}) == [("10.2", "10.4")]
                  and not _ec468af({"10.2": "Except as to a statement that Section 10.4 describes, a notice adds nothing.",
-                                   "10.4": "Each person applies it, other than to material passed on; see Section 10.2."}))
+                                   "10.4": "Each person applies it, other than to material passed on; see Section 10.2."})
+                 # 列の後ろの番号 (2026-12-10 の #8408 の直し): *Sections 2.3, 2.5(d), and 7.2* の 7.2 との輪も拾う
+                 and _ec468af({"6.1": "Nothing is implied, except as Sections 2.3, 2.5(d), and 7.2 state.",
+                               "7.2": "It binds successors, other than as Section 6.1 states."}) == [("6.1", "7.2")])
     check(
         not _cyc468af and _ctl468af,
         "Check 468af: 草案に、互いを例外として名指す 2 つの条 (例外の輪) が無い (自己対照: T192 (a′) の形を拾い (a) の形を拾わない)",
         (f"Check 468af (ADVISORY): 互いを例外として名指す条の組: {_cyc468af} —— どちらの例外が先に効くかを本文が決めない。片方の例外を、"
          "相手の条を名指さない語 (例外にする場面そのもの) で書け (scan_draft_ambiguity.py の (s))" if _ctl468af else
-         "Check 468af (ADVISORY): 自己対照が通らない —— exception_cycles が T192 (a′) の輪を拾わないか (a) の形を輪と数える。"
+         "Check 468af (ADVISORY): 自己対照が通らない —— exception_cycles が T192 (a′) の輪か列の後ろの番号との輪を拾わないか、(a) の形を輪と数える。"
          "scan_draft_ambiguity.EXCEPTION を直せ"),
         blocking=False,
     )
