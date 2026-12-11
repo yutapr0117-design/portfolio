@@ -122,6 +122,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.5(b)（T261） | 別の読み: 行使できる請求項の約束が、Work と無関係な献呈者の全特許に及ぶ | 一意 | 根拠: 第 2 の肢にも *"as paragraph (a) or (b) of Section 2.3 states"*
 - §8.2(a)（T262） | 別の読み: 詐欺・故意の例外が過失から生じた場合に限られる | 一意 | 根拠: *"liability for death or personal injury resulting from negligence, or for fraud, wilful misconduct, or gross negligence"* —— 限りの句は *death or personal injury* の直後で、詐欺の肢は後ろ —— 直前の語だけに掛ける読み（過失によらない死亡）は文の上で立つが、承認済み 6 本と UCTA 2 条 1 項の同じ並びは両方に掛けて読まれる
 - §4.2（T265） | 別の読み: 献呈者の死亡・解散・譲渡の後に初めて行為する者には承諾する申込みが無い | 一意 | 根拠: *"does not lapse on the Dedicator's death, dissolution, or any transfer"*
+  - **日本で申込者の死亡を相手方が知った時点。** 民法526条は、申込者による失効の意思表示に加え、相手方が承諾の通知を発するまでに死亡等を知った場合を規定する。献呈者が亡くなった日だけで§4.2の申込みの失効は説明できない。承諾通知を要しない設計にどう適用されるかは別に残る。 [法源の抜粋と版情報](rounds/2026-12-10-jp-minpo-526-110-112-e-gov-api-v2-snapshot.txt)
 - §7.6・§10.4（T266） | 別の読み: 8.2 の下で約束の救済が無い | 一意 | 根拠: *"which does not limit an order to perform it"*
 
 ### 19.12 法の隙の読み 3 回目の B 節（議題 101・102・2026-12-08・本文 28）
