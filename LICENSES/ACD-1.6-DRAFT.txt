@@ -553,7 +553,8 @@ Short identifier: ACD-1.6
            data protection are not granted (Section 6, though Section 2.5(d)
            covenants not to assert some claims of privacy, publicity, or
            personality). Machine learning and text and data mining are expressly
-           permitted, and a patent licence is granted. The work is provided as
+           permitted, and the patent licence in Section 2.3 covers only the
+           claims and acts it describes. The work is provided as
            is, without warranty, and each Dedicator's liability is excluded or
            limited (Section 8). Material submitted for inclusion in this work is
            dedicated under ACD-1.6, including its patent licence. This notice

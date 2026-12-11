@@ -600,6 +600,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       effect. The example notice says that Section 2.5(d) covenants not to
       assert some of the rights it does not grant, and use is no longer a quoted
       term in Section 1.12 (item 1.6-60). The same in effect.
+      In this draft, the example directs readers to the claims and acts
+      specified in Section 2.3 (item 1.6-91).
 
   29. Section 10.2 (items 1.5-16, 1.5-31, 1.6-14, 1.6-16, 1.6-23, and 1.6-24;
       ACD-1.5 and this draft): passing on or recording another person's notice,

@@ -544,4 +544,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 10.4: The identifying notice distinguishes excluded interests when
       the same material also carries dedicated interests. (+10 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5549 words, 54 clauses.
+    * Section 10.1: The example directs readers to the claims and acts specified
+      in Section 2.3. (+9 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5558 words, 54 clauses.

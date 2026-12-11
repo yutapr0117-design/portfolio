@@ -762,6 +762,10 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        includes mixed-rights material. Wider for recipients relying on the
        interests actually dedicated. (Section 10.4.)
 
+   1.6-91. The example directs readers to the claims and acts specified in
+       Section 2.3. The same in legal effect. It no longer suggests that every
+       patent associated with the Work is licensed. (Section 10.1.)
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
