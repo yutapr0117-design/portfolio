@@ -148,6 +148,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §4.1（T295） | 別の読み: *or as Section 8 states* の参照の先が定まらない | 一意 | 根拠: *"or as Section 8 states"* —— 8 の責任の制限を 4.1 の禁じる制限と読ませない（議題 90 の T226・逐条 4.1 の行・議題 105 で変えない）
 - §7.2(b)（T297） | 別の読み: 献呈の前の譲受人も縛る | 一意 | 根拠: *"is, after this Dedication is applied, transferred"*
 - §5.4(a)（T299） | 別の読み: fork の「X の library で作った」に、X の商標の請求が約束の外で立つ | 一意 | 根拠: *"or on nominative reference that Section 6.2 describes"*
+  - **米国で真の依存関係の表示が推薦表示に変わる場合。** Lanham Act §43(a)(1)(A) は出所・関係・スポンサー等について混同を生じさせるおそれを問う。READMEの依存ライブラリ一覧に事実を記す場合と、製品広告の認証ロゴとして表示する場合は判断材料が異なる。§6.2が残す指名的言及だけで後者まで許諾されたとは読めない。 [法源の抜粋と版情報](rounds/2026-12-08-us-15-usc-1125-a1-lanham-43a-cornell-snapshot.txt)
 - §10.1（T300） | 別の読み: 例の通知が、データ保護まで 2.5(d) の約束が及ぶと読ませる | 一意 | 根拠: *"Section 2.5(d) covenants not to assert some claims of privacy, publicity, or personality"*
 
 ### 19.15 本文の種（議題 108・2026-12-10・本文 28）
