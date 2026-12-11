@@ -71,6 +71,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.3（T215） | 別の読み: 許諾の届く請求項を献呈者が支配するかを、受け手が行為をする時に測る | 一意 | 根拠: 2.3 の *"controls when this Dedication is applied or when the Dedicator later acquires it or at any later time controls it"*（議題 97 の T260 で取り戻しを）—— 時を名指す
 - §2.5(b)（T215） | 別の読み: 2.3 の (a)(b) を借りると柱書の支配の限りまで運び、許諾できない請求項が約束からも外れる | 一意 | 根拠: 2.5(b) の *"whether or not the Dedicator controls it"*
 - §2.5(b)（T215 の項 B） | 別の読み: 下流の取得者への約束が、その者の他の製品にまで及ぶ | 一意 | 根拠: 2.5(b) の *"in respect of that thing"*
+  - **米国の消尽後に新品を製造する場合。** Quanta と Bowman が区別するのは、適法に販売された個体の使用・再販売と、新しい特許製品の製造である。購入した機器と同型の機器を新製する人は、最初の売買だけに依拠できず、§2.3の製造許諾または別の根拠が自らの行為に届くかを調べる。 [法源の抜粋と版情報](rounds/2026-12-04-us-quanta-bowman-specht-snapshot.txt)
 - §1.7（T215） | 別の読み: 手放した後も Patent Claim であることが、新しい行為への許諾や、7.2(b) を越えて譲受人への拘束を生む | 一意 | 根拠: 2.3 の許諾は *"controls when this Dedication is applied"* の時に生じ、譲受人を縛るのは 7.2(b) の *"a Patent Claim that Section 2.5(b) reaches"* だけ
 - §5.4(a)（T215） | 別の読み: 5.4(a) の *"outside what Section 2.3 reaches"* が、2.3 の外で 2.5(b) の内の請求項（所有するが許諾できない）を約束から外す | 一意 | 根拠: 5.4 の柱書 *"Sections 2.5(d) and 5.1 do not reach"* —— 2.5(b) を名指さない
 - §2.4（T216） | 別の読み: *"revival of that right or claim"* の先行詞が *"the full term"* | 一意 | 根拠: *"each Covered Right and Patent Claim they reach and any extension, restoration, or revival of that right or claim"* —— *that right or claim* は権利と請求項だけを受ける
