@@ -716,6 +716,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        suffices. Wider for recipients where identifying this type of omission
        matters. (Section 2.6.)
 
+   1.6-82. Section 2.5(d) does not limit complaints to a data protection
+       authority. Wider for data subjects who might otherwise read the covenant
+       as barring a complaint. The copyright permissions are unchanged. (Section
+       6.4.)
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 

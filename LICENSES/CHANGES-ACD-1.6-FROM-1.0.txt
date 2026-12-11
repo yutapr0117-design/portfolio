@@ -451,6 +451,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       effect for recipients as to what this Dedication gives under those laws;
       as to the Dedicator's own claims under a right of privacy, publicity, or
       personality, see item 14.
+      In this draft, section 2.5(d) does not limit complaints to a data
+      protection authority (item 1.6-82).
 
   23. Section 7.1 (item 1.5-27; ACD-1.5): nothing lets a further term or
       restriction, silence, delay, or non-enforcement by the Dedicator narrow

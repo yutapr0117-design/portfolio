@@ -517,4 +517,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 2.6: The list of acts covered by consent expressly includes
       omission of a performer's name. (+2 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5441 words, 54 clauses.
+    * Section 6.4: Section 2.5(d) does not limit complaints to a data protection
+      authority. (+19 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5460 words, 54 clauses.

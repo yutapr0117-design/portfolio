@@ -414,6 +414,8 @@ Short identifier: ACD-1.6
        any permission that law requires is not the Dedicator's to give in the
        Dedicator's capacity as a Dedicator. Section 2.5(d) is a promise not to
        assert; it grants no such permission.
+       Nothing in Section 2.5(d) limits a data subject's right to complain to a
+       supervisory authority under data protection law.
 
   6.5  Section 6 imposes no condition upon You, and, except as Section 6.3
        states, takes away nothing that another Section gives by its words.
