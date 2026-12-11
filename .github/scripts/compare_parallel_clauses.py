@@ -28,7 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 INFLECT = {frozenset(p) for p in (("rest", "rests"), ("rests", "rested"), ("rest", "rested"), ("is", "was"),
                                    ("applies", "applied"), ("is", "has been"))}
-LIMIT = re.compile(r"^,?\s*(?:to the extent|so far as|only\b|except|other than|unless|provided|in each case|as to)", re.I)
+# *only subject to this Dedication* は 7.5 の約束の末 (限りの句ではない —— 2026-12-12 の議題 112 の予行で誤って 1 件出た)
+LIMIT = re.compile(r"^,?\s*(?:to the extent|so far as|only\b(?! subject to this Dedication)|except|other than|unless|provided|in each case|as to)", re.I)
 
 
 def _tok(s: str) -> list[str]:
