@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/pdf_text.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-03
+last-updated: 2026-12-11
 canonical-ref: .github/scripts/add_law_snapshot.py (--pdf-tool が名指す道具) / LICENSES/rounds/ (写しの置き場)
 ---
 
@@ -62,3 +62,5 @@ PDF を読むだけで、何も書かない。
 ## Related
 
 - `.github/scripts/add_law_snapshot.py`（`--pdf-tool`）
+
+2026-12-11（issue 8430・採掘の見つけ）: `--per-font` が頁の `/Contents` の参照の先が配列の object（`36811 0 obj [38584 0 R] endobj`）のとき、その配列を辿るようにした（PDF 32000-1 §7.7.3.3）。豪 ACL の公式の第 4 巻（PDF 2.0・591 頁）は全頁がこの形で、それまで本文が空（590 byte）だった。直した後は 591 頁・font 9・字化け 0・約 1.0 MB。self-test に間接の配列の場面。
