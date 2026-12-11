@@ -180,5 +180,6 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §10.2（T321） | 別の読み: 代理人の置いた通知が範囲の規則の外 | 一意 | 根拠: *"placed by a Dedicator, or another with the Dedicator's authority"*
 - §1.7（T322） | 別の読み: 適用の時に譲った請求項は「手放した後も Patent Claim」に入らない | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time remains a Patent Claim"*
 - §1.3（T323） | 別の読み: 承継人が承継した物について献呈者になる | 一意 | 根拠: *"makes no person a Dedicator; Section 7.2 states how such a person is bound"*
+  - **カナダの死後25年の復帰と集合著作物の例外。** Copyright Act 14(1) は著作者が最初の権利者の場合の所定の処分を対象とし、14(2) は集合著作物の著作権譲渡や、その一部として作品を掲載する許諾を除く。死後25年という時点を§7.2のすべての承継・すべての作品に当てはめない。 [法源](https://laws-lois.justice.gc.ca/eng/acts/C-42/section-14.html?txthl=june)
 - §7.2(b)・§7.5（T325） | 別の読み: 5.6 の不主張の約束が、献呈者がデータベースを譲ると譲受人に届かない | 一意 | 根拠: *"or a right in material that Section 5.6 describes"*・*"to the extent that Section 5.6 states the Dedicator will not assert it"* —— 逆側: 献呈者に重い・データベースの権は EU・英国など限られた法域
 
