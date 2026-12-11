@@ -454,3 +454,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-11 | 日本の商法 | **観測（商法 508 条・e-Gov API 第 2 版・WebFetch の逐語の片で、バイト単位の写しではない・Hermes の PR 8415 の照らし）** | `2026-12-11-jp-shoho-508-e-gov-api-v2-snapshot.txt` |
 | 2026-12-11 | 日本の民法 | **観測（民法 525 条・527 条・e-Gov API 第 2 版・WebFetch の逐語の片で、バイト単位の写しではない・Hermes の PR 8415 の照らし）** | `2026-12-11-jp-minpo-525-527-e-gov-api-v2-snapshot.txt` |
 | 2026-12-11 | 米国の判例 | **観測（Hampton v. Paramount 1960・第 9 巡回区・放棄は明白な行為を要する・Caselaw Access Project の静的なデータ・WebFetch の逐語の片で、バイト単位の写しではない・5 回目の席 1・LH-7）** | `2026-12-11-us-hampton-v-paramount-1960-9th-cir-abandonment-snapshot.txt` |
+| 2026-12-11 | 日本の特許法 | **観測（特許法 77 条・100 条・e-Gov API 第 2 版・WebFetch の逐語の片で、バイト単位の写しではない・6 回目の席 3）** | `2026-12-11-jp-tokkyoho-77-100-e-gov-api-v2-snapshot.txt` |
+| 2026-12-11 | 日本の著作権法 | **観測（著作権法 61 条・117 条・e-Gov API 第 2 版・WebFetch の逐語の片で、バイト単位の写しではない・6 回目の席 3）** | `2026-12-11-jp-chosakukenho-61-117-e-gov-api-v2-snapshot.txt` |
+| 2026-12-11 | ドイツの法律 | **観測（InsO 119 条・BGB 523 条・gesetze-im-internet・WebFetch の逐語の片で、バイト単位の写しではない・6 回目の席 2）** | `2026-12-11-de-inso-119-bgb-523-snapshot.txt` |
+| 2026-12-11 | 英国（スコットランド）の法律 | **観測（Requirements of Writing (Scotland) Act 1995 s.1 (1)(2)・legislation.gov.uk・WebFetch の逐語の片で、バイト単位の写しではない・6 回目の席 1）** | `2026-12-11-uk-scotland-requirements-of-writing-1995-s1-snapshot.txt` |

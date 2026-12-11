@@ -1,0 +1,25 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/334AC0000000121?elm=MainProvision-Article_77&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/334AC0000000121?elm=MainProvision-Article_100&law_full_text_format=json
+Law: 特許法（昭和三十四年法律第百二十一号）
+Articles: 第七十七条, 第百条 (2 sections below; 7 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-11 04:39:10 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: e39b07b0b9ad6f80ce6890b8d322616bf9338eb03d8dad4188af0ed9c6f8510d (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.7, 2.3, 2.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 特許法 第七十七条 (専用実施権) =====
+「特許権者は、その特許権について専用実施権を設定することができる。」
+「２　専用実施権者は、設定行為で定めた範囲内において、業としてその特許発明の実施をする権利を専有する。」
+「３　専用実施権は、実施の事業とともにする場合、特許権者の承諾を得た場合及び相続その他の一般承継の場合に限り、移転することができる。」
+「４　専用実施権者は、特許権者の承諾を得た場合に限り、その専用実施権について質権を設定し、又は他人に通常実施権を許諾することができる。」
+「５　第七十三条の規定は、専用実施権に準用する。」
+（注）e-Gov の法令 API 第 2 版。版の ID 334AC0000000121_20260624_508AC0000000046 は取得の時点の特許法全体の版（この条がその改正で変わったことを意味しない）。取得は 2026-12-11 04:36:44 UTC から 04:39:10 UTC の間（date -u で挟んだ）。読み（6 回目の席 3）: 先に専用実施権を設定した特許権者は、その範囲で実施を専有させているので、2.3 の許諾を自分の判断だけでは与えられない（4 項の型）—— 席 3 の「1.7 の controls を欠く」の読みと合う。73 条（共有）は 12-04 の写しに在る。
+
+===== 特許法 第百条 (差止請求権) =====
+「特許権者又は専用実施権者は、自己の特許権又は専用実施権を侵害する者又は侵害するおそれがある者に対し、その侵害の停止又は予防を請求することができる。」
+「２　特許権者又は専用実施権者は、前項の規定による請求をするに際し、侵害の行為を組成した物（物を生産する方法の特許発明にあつては、侵害の行為により生じた物を含む。第百二条第一項において同じ。）の廃棄、侵害の行為に供した設備の除却その他の侵害の予防に必要な行為を請求することができる。」
+（注）同じ版・同じ取得の幅。読み: 専用実施権者は自分で差止めを求められる（席 3 の読みと合う）—— 献呈者の約束（2.5）は専用実施権者を縛らない。99 条（通常実施権の当然対抗）は 11-19 の写しに在る。
