@@ -1,0 +1,23 @@
+Source: https://www.legislation.gov.uk/eur/2016/679/article/77/adopted
+        https://www.legislation.gov.uk/eur/2016/679/article/79/adopted
+Law: Regulation (EU) 2016/679 (General Data Protection Regulation), as adopted by the EU
+Articles: Article 77, Article 79 (2 sections below; 5 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-11 23:20:10 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 8ddfe7bf482c02207f83e7fd194e6b9a2cbedee5e1f3e2b0e1f5fde90d974e89 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.5, 6.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Regulation (EU) 2016/679 Article 77 (Right to lodge a complaint with a supervisory authority) =====
+"every data subject shall have the right to lodge a complaint with a supervisory authority"
+（注・要約で、法の語ではない）1 項は "Without prejudice to any other administrative or judicial remedy" で始まり、データ主体は、自分の個人データの処理がこの規則に反すると考えるときに、特に常居所・勤務地・侵害の疑いの地の加盟国の監督機関へ苦情を申し立てる権利を持つ、と言う。2 項は、苦情を受けた監督機関が進み具合と結果（78 条の司法救済の可能性を含む）を申立人に知らせる、と言う。
+（注）legislation.gov.uk の採択時の版（頁の状態の欄は "This is the original version as it was originally adopted in the EU"）。取得したエージェントは 125 字以内の 1 片だけを逐語で返し、片を連ねた全文は返さなかった —— 全文はこの写しに無い。取得は 2026-12-11 23:19:08 UTC から 23:20:10 UTC の間（date -u で挟んだ）。
+
+===== Regulation (EU) 2016/679 Article 79 (Right to an effective judicial remedy against a controller or processor) =====
+"Without prejudice to any available administrative or non-judicial remedy,"
+"including the right to lodge a complaint with a supervisory authority pursuant to Article 77"
+（注・要約で、法の語ではない）1 項は、上の 2 片の後に、処理がこの規則に反したためにこの規則の権利を侵されたと考えるデータ主体は、実効的な司法救済の権利を持つ、と続く。2 項は、管理者・処理者が拠点を持つ加盟国か、データ主体の常居所の加盟国の裁判所に訴えを起こせる（公権力を行使する公の機関である場合を除く）と言う。2 片は別々に返された。取得したエージェントは、1 項の冒頭から "pursuant to Article 77" までを約 165 字と数え、それは 2 片を続けた長さと合う（間に語が無いことの照合はこれだけ）。
+（注）同じ取得。読み（議題 112 の T330・6.4 と 2.5(d)）: 苦情の権利（77 条）は司法救済（79 条）と別に立ち、互いに他を妨げない —— 2.5(d) の「主張しない」が裁判所での請求を指すなら、監督機関への苦情は語の上で別の手続きである。どちらの条も、データ主体が苦情の権利を放棄できるかを言わない（放棄できないとする根拠はこの写しに無い）。承認済み 56 本（SPDX の cc4fe1ac・12-11 の取得）に personal data・data protection・privacy・supervisory・data subject・complain の語は 0 本 —— 外の PR の (a) の語は承認済みに前例が無い。
