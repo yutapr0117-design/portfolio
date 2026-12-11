@@ -173,7 +173,7 @@ MUTATIONS_ARCHIVE6 = [
     {
     "name": "Check 473b: 否定済みの文を米綴りの license で戻す —— 句の照合が英綴り・大文字小文字の完全一致だけだった",
     "file": ROOT / "LICENSES" / "REVIEWERS.md",
-    "find": "He decided\n  to have a licence of his own and said it should aim at external approval;",
+    "find": "They decided\n  to have a licence of their own and said it should aim at external approval;",
     "replace": "The agent determined that the repository needed a license and\n  the owner said it should aim at external approval;",
 },
     {
