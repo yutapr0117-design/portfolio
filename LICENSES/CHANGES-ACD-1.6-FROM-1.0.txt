@@ -170,6 +170,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       mark that material is not a Contribution excludes it only for the person
       who makes it, and a Contribution submitted in confidence binds from
       submission once it is made available (item 1.6-77). Wider for recipients.
+      In this draft, the identifying notice distinguishes excluded interests
+      when the same material also carries dedicated interests (item 1.6-90).
 
    7. Section 2.1, third sentence (items 1.5-26 and 1.6-6; ACD-1.5 and this
       draft): the right to remuneration surrendered is one "under the Covered

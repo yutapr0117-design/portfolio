@@ -619,7 +619,8 @@ Short identifier: ACD-1.6
        its submission. A Dedicator who includes with the Work, or causes to be
        included with it, material as to which a person stated otherwise, or that
        Section 1.11 excludes, or that was submitted for inclusion but is not a
-       Contribution, will identify it in a form that accompanies the Work, so
+       Contribution, will identify the material and, where only some interests
+       are excluded, those interests, in a form that accompanies the Work, so
        that a person or an automated system can determine what this Dedication
        does not cover. That undertaking binds that Dedicator, is subject to
        Section 8.2, which does not limit an order to perform it, and imposes

@@ -757,6 +757,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        for recipients with lawful access and for the licences given in Section
        2. (Section 3.1.)
 
+   1.6-90. The identifying notice distinguishes excluded interests when the same
+       material also carries dedicated interests. Heavier for a Dedicator that
+       includes mixed-rights material. Wider for recipients relying on the
+       interests actually dedicated. (Section 10.4.)
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
