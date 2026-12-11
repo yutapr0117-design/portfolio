@@ -459,5 +459,5 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-11 | ドイツの法律 | **観測（InsO 119 条・BGB 523 条・gesetze-im-internet・WebFetch の逐語の片で、バイト単位の写しではない・6 回目の席 2）** | `2026-12-11-de-inso-119-bgb-523-snapshot.txt` |
 | 2026-12-11 | 英国（スコットランド）の法律 | **観測（Requirements of Writing (Scotland) Act 1995 s.1 (1)(2)・legislation.gov.uk・WebFetch の逐語の片で、バイト単位の写しではない・6 回目の席 1）** | `2026-12-11-uk-scotland-requirements-of-writing-1995-s1-snapshot.txt` |
 | 2026-12-11 | EU 指令（採択時の版） | **観測（営業秘密指令 2016/943 の 3 条の全文・legislation.gov.uk の採択時の版・WebFetch の逐語の片で、バイト単位の写しではない・PR 8480 の照らし）** | `2026-12-11-eu-trade-secrets-directive-2016-943-art3-adopted-snapshot.txt` |
-| 2026-12-11 | ケニアの法律 | **観測（ケニア著作権法 31 条 (1)・33 条 (3)・Revised Edition 2022 の公式 PDF から pdf_text.py で取り出し・PR 8462 の照らし）** | `2026-12-11-ke-copyright-act-s31-s33-3-rev-2022-snapshot.txt` |
 | 2026-12-11 | フィリピンの法律 | **観測（フィリピン RA 10372 の 8 条・改正後の知的財産法 180 条・lawphil・WebFetch の逐語の片で、バイト単位の写しではない・PR 8473 の照らし）** | `2026-12-11-ph-ra-10372-s8-ipc-180-snapshot.txt` |
+| 2026-12-11 | ケニアの法律 | **観測（ケニア著作権法 31 条 (1)・33 条 (3)(4)(7)(9)・Revised Edition 2022 の公式 PDF から pdf_text.py で取り出し・PR 8462・8507・8517 の照らし）** | `2026-12-11-ke-copyright-act-s31-s33-3-rev-2022-snapshot.txt` |

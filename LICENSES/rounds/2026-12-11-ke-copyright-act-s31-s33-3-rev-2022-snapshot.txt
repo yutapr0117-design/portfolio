@@ -1,11 +1,11 @@
 Source: https://copyright.go.ke/sites/default/files/downloads/CopyrightAct12of2001.pdf
 Law: Copyright Act, Chapter 130 (Kenya), Revised Edition 2022
-Articles: section 31, section 33 (2 sections below; 5 lines of verbatim passages, 2 note lines)
+Articles: section 31, section 33 (2 sections below; 8 lines of verbatim passages, 3 note lines)
 Retrieved: 2026-12-11 14:00:42 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py --per-font (repo).
 Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
         heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
-Body-SHA256: 4fbd34aed2f43e2ee4bdb7651e734a69c54c8e04dee574c4907007ab0ab0f36a (of this file's text below the rule, not of the official source)
-Applied to: ACD-1.6 draft Sections 1.3, 7.2
+Body-SHA256: b2601d3bf246d171041cea43c1538f3c39cc45b0d1a6e7db1075e0adb70ba112 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.3, 2.4, 7.2
 
 WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
 
@@ -19,4 +19,8 @@ WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
 
 ===== Kenya Copyright Act section 33 (Assignment and licences) =====
 "(3) No assignment of copyright and no exclusive licence to do an act the doing of which is controlled by copyright shall have effect unless it is in writing signed by or on behalf of the assignor, or by or on behalf of the licensor, as the case may be."
-（注）33 条 (3) だけ（同じ空白の直しと照合）。(1)・(2)・(3A) 以下は写していない。読み（外の点検の PR 8462・1.3）: 受託制作・職務の著作物の著作権は、別段の合意が移転を除外・制限しない限り、発注者・使用者へ移ったものとみなされる（31 条 (1)）—— 受託者が自分の名で献呈した物は、発注の契約の権利の条項を見ないと献呈者が権利を持つかが決まらない（PR 8462 の読みと合う）。排他的許諾は書面を要する（33 条 (3)）。
+"(4) A non-exclusive licence to do an act the doing of which is controlled by copyright may be written or oral, or may be inferred from conduct, and may be revoked at any time, but a licence granted by contract shall not be revoked, either by the person who granted the licence or his successor in title, except as the contract may provide, or by a further contract."
+"(7) Where an agreement for license of copyright does not specify the period of license, the license shall terminate after three years."
+"(9) A licence granted in respect of any copyright by the person who, in relation to the matters to which the licence relates, is the owner of the copyright, shall be binding upon every successor in title to his interest in the copyright, except a purchaser in good faith and without notice, actual or constructive, of the licence, or a person deriving title from such purchaser and any reference in this Act to the doing of anything in relation to any copyright, with or without the licence of the owner of the copyright, shall be construed accordingly."
+（注）33 条の (3)・(4)・(7)・(9)（同じ空白の直しと照合）。(1)・(2)・(3A)・(5)・(6)・(8)・(10) は写していない。版は Revised Edition 2022 で、統合の言う WIPO Lex KE045 の 2022-12-31 時点の版（jurisdictions-sources-2 §9p）と同じ文かは、この写しでは照らしていない。
+（注）読み: 受託制作・職務の著作物の著作権は、別段の合意が移転を除外・制限しない限り、発注者・使用者へ移ったものとみなされる（31 条 (1)・外の点検の PR 8462）。排他的許諾は書面を要する（(3)）。非排他の許諾は口頭でも行為からでもよく、いつでも撤回できるが、契約による許諾は撤回できない（(4)・撤回の行 LH-7）—— 対価の無い献呈が「契約による許諾」に当たるかで割れる。期間を定めない許諾は 3 年で終わる（(7)・外の点検の PR 8507）—— 2.4 は期間（権利の存続の全期間）を定めるので当たらない読み。許諾は権利の承継人を縛るが、善意で通知を知らない買主は除く（(9)・PR 8517）。
