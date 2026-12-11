@@ -42,6 +42,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.6（T191・T171・T197） | 別の読み: 同意は、名誉を害する利用（日 著作権法 113 条 11 項）にも及ぶ | 法の側 | 根拠: 同意の届く範囲は法の許す限り（2.7）。名誉・声望を害する利用への事前の包括の同意が有効かは法域が決める（jurisdictions・束 L の台帳の「残る（語で閉じない）」の行）。「意に沿う」の宣言は、この読みを強めるので採らなかった（議題 86）
 - §5.6（T205） | 別の読み: *"the terms or measures it names"* の *measures* が、5.5(b) の名指す手段でなく、第三者（配信の場）の技術的手段も含む | 一意 | 根拠: 5.6 の *"the terms or measures it names"* —— *it names* は 5.5 が名指すものに限り、5.5(b) は *"the terms or measures that the Dedicator applies"* なので献呈者が当てた手段だけ。第三者の手段は 5.2 の約束の外（ドシエの反例）
 - §6.1 第 1 文（T176） | 別の読み: *does not displace … an exception or limitation that a statute places on that right* が、判例の黙示の許諾や禁反言も外さないと言う | 一意 | 根拠: 6.1 の *"an exception or limitation that a statute places on a right, or the exhaustion of a right"* —— 関係節は最初の項（例外・制限）の中に閉じ、消尽は判例で決まる国でも名指しの内（並びの順を機械層の scan_draft_integrity の指摘で入れ替えた）。名指すのは消尽と法令（statute）の例外・制限だけで、判例が献呈から導く許諾・禁反言は第 1 文の前半が閉じる（EPL-2.0 と同じ線）
+  - **EUでソフトウェアのバックアップを契約で禁じた例。** ソフトウェア指令5条2項・8条は、使用権を持つ人による使用に必要なバックアップと、これに反する契約条項を扱う。権利者の§2.2の授権が争われても、使用資格と必要性を満たすバックアップの根拠を§6.1が排除したと読まない。第三者への一般配布には同じ例外を転用しない。 [法源](https://eur-lex.europa.eu/eli/dir/2009/24/oj/eng)
 - §6.5（T202） | 別の読み: 9.1 で広く読んだ他の条の許しは「語が与えるもの」で、6.2・6.4 はそれを取り去れない | 一意 | 根拠: 6.5 の *"gives by its words"* と 6.1 の *"beyond what its words give"* —— 9.1 は語の許す最も広い読みを選ぶ規則で、語の外を与えない（6.1 と同じ尺度）。6.2・6.4 は語が与えないもの（商標・データ保護の許し）を言う
 
 ### 19.5 束 L 第 1 部（議題 87・2026-12-05・本文 28）
