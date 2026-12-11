@@ -63,6 +63,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: *limits it* が 5.6 の第 2 文（条件と手段は写しでできることを制限しない）や第 3 文（2 は … 以外について何も与えない）まで「限り」に数えるか —— どれも献呈者の素材の権を Work の写しについて限る文で、効果は同じ向き（受け手に広い）。献呈者に重い（譲るたびに回避の力の放棄も服させる）。
 
+**見直し（議題 112・統合・2026-12-11）**: *limits* は 5.6 の第 3 文（2 は … 以外について何も与えない）・第 4 文（不主張）・第 5 文（回避の力の放棄）の全部を受ける語で、7.5 の今の「主張しない範囲」より広い。逆側: 7.2(b) の縛りに第 3 文の「何も与えない」まで入るか —— 第 3 文は 2 の側を限る文で、譲受人を縛る中身を足さない（譲受人が負うのは第 4・5 文の不主張と放棄）。献呈者に重い向き（譲るたびに回避の力の放棄も服させる）。**機械層の測り（採用の予行・2026-12-11）**: 468r 0（*limits it* は状態の語でない）・例外の輪 0・6 回目の片落ち（7.2(b) と 7.5）は閉じた。
+
 ## 160. T330 —— 2.5(d) の約束が、データ主体（献呈者）の監督機関への苦情を止めると読まれる（外の PR 8521・統合が閉じた・議題 112 の材料・本文 28）
 
 **文**: 6.4 *"Section 2.5(d) is a promise not to assert; it grants no such permission."*
@@ -106,6 +108,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: 本文の案で採る。
 
 **逆側**: 「その人」を名で示させると、仮名で寄与した人の身元を晒す場面 —— 7.6 の *does not require the Dedicator to make public an identity that the Dedicator has not made public* と同じ限りが要るか（反例へ）。
+
+**見直し（議題 112・統合の検証・2026-12-11）—— 身元の限りを 7.6 と同じ型で足す**: *those persons* を示す約束は、公にしていない身元を明かさせる読みが立つ —— 7.6 は *"does not require the Dedicator to make public an identity that the Dedicator has not made public"* と言い、10.1 の例の通知は *[Name or pseudonym]* を許すので、10.4 だけが身元を求めると扱いが割れる。10.4 の約束の主語も献呈者なので 7.6 の 10 語をそのまま写し、末だけを身元の主に合わせる: 10.4 の約束の文を *"That undertaking binds that Dedicator, is subject to Section 8.2, which does not limit an order to perform it, does not require the Dedicator to make public an identity that those persons have not made public, and imposes nothing upon anyone else."*（+17・T333 は計 +29）。短い案 *"those persons, by name or pseudonym"*（+4・統合）は 10.1 と同じ概念で短いが、仮名を持たない人に実名を求める読みが残る —— 7.6 型はそれも閉じる。逆側: 公にしていない身元の分は、受け手は「外れた」ことだけを知り、誰の分かは判別できない（判別と身元の保護の交換で、7.6 と同じ側）。
 
 ## 164. T334 —— 許諾の保持者が 7.6 の登録の約束を頼れるか（外の PR 8537・統合が閉じた・議題 112 の材料・本文 28）
 
