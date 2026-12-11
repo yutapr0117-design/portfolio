@@ -529,4 +529,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 5.2: The authorisation concerning identifying information
       expressly includes a number or code representing it. (+8 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5472 words, 54 clauses.
+    * Section 7.4: A direct licensee may invoke the recording covenant even
+      before receiving a copy or Result. (+22 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5494 words, 54 clauses.

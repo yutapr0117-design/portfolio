@@ -463,6 +463,8 @@ Short identifier: ACD-1.6
        2.3 describes, may rely on the covenants in Sections 2.5, 3.1, 5.1, 5.2,
        5.3, 5.6, 7.5, and 7.6, and the undertakings in Sections 2.5(a) and 10.4,
        as intended beneficiaries, to the fullest extent the law permits.
+       A holder of a licence under Section 2.2 or 2.3 may also rely on Section
+       7.6 for the recording of that licence.
 
   7.5  The Dedicator covenants to transfer, exclusively license, or grant a
        security interest in a Covered Right, a Patent Claim that Section 2.5(b)

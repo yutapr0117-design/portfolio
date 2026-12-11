@@ -737,6 +737,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        on false representations and third-party information still apply.
        (Section 5.2.)
 
+   1.6-86. A direct licensee may invoke the recording covenant even before
+       receiving a copy or Result. Wider for that licensee as to Section 7.6
+       only. It does not expand the set of patent claims licensed. (Section
+       7.4.)
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
