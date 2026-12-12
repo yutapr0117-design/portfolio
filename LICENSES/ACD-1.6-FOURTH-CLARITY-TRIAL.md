@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.4　事業限定の先使用権と再許諾（合議前の試案・未採番）**
+
+献呈者が先使用者として他社工場で製造できるとき、その地位ごと移転可能と読まれないか。 先使用者は自己の事業上の需要のために実施できるが、権限の相続・売却は事業とともにする場合に限られる。 [ドイツ特許法 §12(1)](https://www.gesetze-im-internet.de/englisch_patg/englisch_patg.html)
+
+英文案（19 語）　`Transferability here concerns the licences granted by this Dedication and does not transfer a personal defence of prior use.`
+
+比較　先使用者の事業の売却と第三者への単なるソース移転を分ける。　審査の観点　[OSD 7・8](https://opensource.org/osd)
