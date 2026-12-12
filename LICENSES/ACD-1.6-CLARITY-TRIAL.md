@@ -223,6 +223,14 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **外向きの冊への当て（ドシエ・2026-12-04）**: ADOPTING の利用規約の段に、LICENSE の雛形（義務を課さずに虚偽の表示の法を残す書き方）を置くのはドシエの PR —— (b) を採っても (a) を採っても要る。
 **採否（合議・議題 79・2026-12-04・5 / 0 / 0）**: **最終の形を採った** —— 5.4(b) を *"(b) a claim for a false statement or representation (Section 6.3), or an obligation not to make a false representation that Section 6.3 describes;"* へ（+13 語）。経緯: 4 人は 1 巡目に (a)（括弧の *(Section 6.3)* を錨に）を推したが、括弧は請求の肢を限っていない（1.5 の UNIQUE-READING §5.4(b)・1.4 の SECOND の名誉毀損）ので、本文が義務の肢を語で限る (a″) を出し、機械層の測り（*a representation that Section 6.3 describes* を中身だけと読む割れ）で *false* を残した。条件: 統合 —— 1.6-N の向きは「受け手に重い・法の上の請求は 6.3 で既に残っていた」（1.6-5）、採掘 —— 一覧に「受け手の自由ではなく献呈者の約束を狭める変更」、ドシエ —— 請求の肢と義務の肢の非対称を逐条に、機械層 —— 4.3 の下でも課せることを逐条に（UNIQUE-READING §19.2）。
 
+**追試（未採番・合議前）　§5.4(c)　写しの供給代金と、下流の再配布だけを原因とする課金を分ける**
+
+一度だけ媒体を渡した献呈者が、受領者のミラーから第三者が複製するたびに「供給料」を請求する。providing a copy の主語が定まらず、末尾の that 以下が service だけを修飾すると、5.1 に対する例外を下流にも使えてしまう。 OSD 1 は販売や無償頒布を制約するロイヤルティを認めない。比較対象の Artistic 2.0 は配布・サポートの対価とライセンス料を定義で分け、GPLv3 4節は自ら渡す写しの価格を自由にしている。　[Artistic License 2.0 定義・7節](https://opensource.org/license/Artistic-2.0) ／ [GPLv3 4・10節](https://opensource.org/license/gpl-3-0)
+
+**英文の置換案**　§5.4 `a payment You agreed to make for providing a copy or for a service that is not permission to use the Work` → `a payment You agreed to make for supplying a copy or providing a service, but not a fee for permission to use the Work or a fee triggered solely by Your redistribution of the Work`
+
+**判定例と逆側**　献呈者から実際に買った二枚目の媒体、独立の有償配信役務、当初の代金の分割払いは残す。利用者の再配布だけで献呈者への債務が増える例は5.4(c)で救わない。 受領者を保護する。委託配信の実費を数量で算定する契約には、何の給付の対価かを判断する余地が残る。　[OSD 1・7](https://opensource.org/osd)。FAQ の有償配布例に、販売者自身の価格設定と献呈者への上納の違いを示す。　単独測定（基点 785ffbc）では条数は不変、語数 +13、条をまたぐ重複 +0。検出項目の増加・台帳の閉じた根拠の引用消失ともに0。
+
 ## 9. T178 —— 1.4 §5.2(c) の「許しを狭く主張しない」約束が 1.5 で外れた（門の差 G10・束 3・2026-12-04・本文 28）
 
 **文**: 1.4 §5.2 *"The Dedicator further covenants that the Dedicator will not, in respect of the Work: … (c) assert that any permission granted here is narrower than Section 15.1 requires it to be read; …"*（1.0 から在る）。1.5 は T146 の述べ直しでこの約束を外し、読み方は 9.1 *"As to the Work or any Result, this Dedication is to be construed to give the widest permission and impose the least obligation upon You that its words allow. … No rule applies that construes this Dedication against its drafter, or a grant narrowly against the grantee."* に任せた。1.5 の 5.3 は *"The Dedicator covenants not to assert that, for want of consideration or formality, this Dedication is revocable or ineffective. So far as the law allows, the Dedicator is estopped from doing so."*。
