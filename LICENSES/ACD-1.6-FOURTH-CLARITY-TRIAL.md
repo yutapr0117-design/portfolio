@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.5　国外損害を請求名目にした不行使の迂回（合議前の試案・未採番）**
+
+許諾された供給に基づく逸失利益を国外分だけ請求する。worldwide の語は §2.4 にあり、不行使自体の地域は読み取りにくい。 同判決は §271(f)(2) の国内侵害を根拠とする国外逸失利益の賠償を §284 の国内適用と認めた。 [米連邦最高裁 WesternGeco v ION, 585 US 407 (2018)](https://supreme.justia.com/cases/federal/us/585/16-1011/)
+
+英文案（20 語）　`The covenant in paragraph (b) applies wherever relief is sought and wherever the resulting loss is alleged to have occurred.`
+
+比較　原因となる行為が同項の外なら損害地だけで保護しない。　審査の観点　[OSD 5・6](https://opensource.org/osd)
