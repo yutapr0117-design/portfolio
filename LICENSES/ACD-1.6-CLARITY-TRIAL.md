@@ -194,6 +194,14 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **測定（機械層）**: —（待ち）
 **採否（合議・議題 79・2026-12-04・5 / 0 / 0）**: **(b) 変えない** —— T186 と組で決めた。反例 (1)（1.5 で個人の名に基づく「推薦を装うな」の 1 行が 5.1 を破る）の害は T186 で塞いだ。
 
+**追試（未採番・合議前）　§6.2　商標を兼ねる同梱画像にも著作権の許諾を残す**
+
+献呈者が作成したロゴ画像を含む画面を、派生版で描画・縮小・置換する。no right in a … logo が図柄の著作権まで外すと、1.6 の著作権と 2.2 の改変許諾に穴が開く。 米国著作権局は創作性を備えたロゴ図案が著作権・商標双方の対象となり得ると説明する。カナダ最高裁 Euro-Excellence では包装上の図案の著作権が争点になった。後者は事案の比較に限り、ACDの許諾範囲を判示したものではない。　[米国著作権局 Logo FAQ](https://www.copyright.gov/help/faq/faq-protect.html) ／ [カナダ最高裁 2007 SCC 37・事実関係](https://decisions.scc-csc.ca/scc-csc/scc-csc/en/2377/1/document.do#page=2)
+
+**英文の置換案**　§6.2 `a trademark, trade name, logo, or personal name.` → `a trademark, trade name, logo, or personal name. The Dedicator's copyright in artwork in the Work remains a Covered Right even when the artwork serves as a mark.`
+
+**判定例と逆側**　同梱された献呈者自身の図柄は著作権の限りで改変できる。第三者の素材、独立した商標権、派生版を公式製品と偽る表示には新たな許可を与えない。 画像を含む改変版の配布者を保護する。原作者が図案を献呈の対象から外すなら、10.2 の適切な別表示が必要になる。　[OSD 1・3・8](https://opensource.org/osd)。ADOPTING の対象ファイル例で、図案の複製とブランド使用を区別する。　単独測定（基点 785ffbc）では条数は不変、語数 +20、条をまたぐ重複 +0。検出項目の増加・台帳の閉じた根拠の引用消失ともに0。
+
 ## 8. T186 —— 5.1 の約束に、虚偽の表示をしない消極の義務の例外が無い（errata E87・束 2・1.5 の T138 を新しい前例で当て直す・2026-12-04・本文 28）
 
 **文（凍結した 1.5 と 1.6 草案で同じ）**: 5.1 *"The Dedicator covenants that it will not, by contract, terms of service, acceptable-use policy, access condition, registration requirement, or any other collateral means, impose, in respect of the Work, or of any Result by reason of its being a Result, an obligation that this Dedication does not itself impose."*。5.4(b) は *"a claim for a false statement or representation (Section 6.3)"* を 2.5(d) と 5.1 の外に置くが、外に置くのは**請求**で、利用規約で課す**義務**ではない。
