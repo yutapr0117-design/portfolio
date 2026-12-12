@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.4　再許諾と再委託先の選定承認（合議前の試案・未採番）**
+
+処理受託者が外部に分析を再委託する。sublicensable を根拠に管理者の承認も得たと主張する。 別の処理者の利用に対する事前の個別又は一般の書面承認や、必要な義務の引継ぎが規定される。 [EU GDPR 28条2〜4項](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679)
+
+英文案（14 語）　`Authority to sublicense does not constitute authorisation to engage another processor of personal data.`
+
+比較　処理委託を伴わないソフトウェアのみの再配布に承認要件を追加しない。　審査の観点　[OSD 7・9](https://opensource.org/osd)
