@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§1.11　コード共有サイトの法定除外と提出先の範囲（合議前の試案・未採番）**<br>公開開発サイトが特定のサービス規制から除かれることを理由に、投稿が Contribution でもないと主張された。 オープンソースのソフトウェア開発・共有プラットフォームをオンラインコンテンツ共有サービス提供者の定義から除く規定がある。 [EU DSM指令 第2条6号・17条](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0790)<br>英文案（16 語）　`A forum need not be classified by law as a content-sharing service to receive a Contribution.`<br>比較　メールでの提出にも本文の提出先・事前表示等の要件を同じく当てる。規制対象のサービスへの限定を避ける。　審査の観点　[OSD 10](https://opensource.org/osd)
