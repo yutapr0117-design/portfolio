@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.1　献呈前に発生済みの報酬債務と免除契約（合議前の試案・未採番）**
+
+献呈前から未払いの報酬があり、§2.1 の過去分への放棄が単独行為として効力を持たない場合を考える。 債権者が債務者との契約で債務を免除すると債務関係が消滅する。 [ドイツ民法 §397](https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html)
+
+英文案（19 語）　`Where agreement is needed, the Dedicator offers each debtor release of the remuneration debts expressly covered by this Section.`
+
+比較　§4.2 の申込みの列にない放棄の補完案。既に他に帰属した債権や別の役務対価は含めない。　審査の観点　[OSD 1](https://opensource.org/osd)
