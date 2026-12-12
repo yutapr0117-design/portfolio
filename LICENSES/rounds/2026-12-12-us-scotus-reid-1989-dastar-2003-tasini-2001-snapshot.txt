@@ -1,0 +1,35 @@
+Source: https://www.law.cornell.edu/supremecourt/text/490/730
+        https://www.law.cornell.edu/supremecourt/text/539/23
+        https://www.law.cornell.edu/supremecourt/text/533/483
+Law: Community for Creative Non-Violence v. Reid (1989), Dastar v. Twentieth Century Fox (2003), and New York Times v. Tasini (2001) (U.S. Supreme Court)
+Articles: Reid, Dastar, Tasini (3 sections below; 9 lines of verbatim passages, 7 note lines)
+Retrieved: 2026-12-12 08:35:12 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: bd3ac62fa5427c973921f4726afb45c65ca8d5d9a5766801be6e468aa6f13106 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.3, 5.4, 6.1, 6.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Community for Creative Non-Violence v. Reid, 490 U.S. 730 (1989) (who is an "employee" for a work made for hire) =====
+"the term "employee" should be understood in light of the general common law of agency"
+"the classification of a particular hired party should be made with reference to agency law."
+（注）Cornell LII（https://www.law.cornell.edu/supremecourt/text/490/730）・1989-06-05 判決・法廷意見は Marshall 判事（全員一致）。2 片は法廷意見の段 19・段 22 から別々に返された逐語。頁の取得は段 30 ほどで切れ、彫刻家が独立の請負人だったという当てはめの部分は逐語で読めていない（取得の道具が足した要約は使っていない）—— 当てはめはこの写しに無い。
+（注）読み（台帳 LH-41・外の PR 3 回目の「写しを取る候補」）: 米国では、雇われた者が職務著作（work made for hire）の「被用者」かは一般の代理法で決まる —— 通知を置いた人が被用者なら Work の著作者は使用者で、置いた人は何も持たない（1.3 が切り離す場面）。被用者でなければ、置いた人が著作者として権利を持つ。逆側: どちらに当たるかは事実の問いで、草案の語では決まらない。
+
+===== Dastar Corp. v. Twentieth Century Fox Film Corp., 539 U.S. 23 (2003) ("origin of goods" in Lanham Act §43(a)) =====
+"is incapable of connoting the person or entity that originated the ideas or communications"
+"is the producer of the tangible product sold in the marketplace"
+"the phrase refers to the producer of the tangible goods that are offered for sale"
+"and not to the author of any idea, concept, or communication embodied in those goods"
+（注）Cornell LII（https://www.law.cornell.edu/supremecourt/text/539/23）・2003-06-02 判決・法廷意見は Scalia 判事（Breyer 判事は加わらず、ほかの全員が同調）。4 片は法廷意見の段 10（1・2 片目）・段 19（3・4 片目）から別々に返された逐語で、頁は終わりまで読めた。同じ取得。
+（注）読み（台帳 LH-33・5.4(b) と 6.3）: Lanham Act 43 条 (a)(1)(A) の「出所（origin of goods）」は、市場で売られる有体の商品の製造者を指し、そこに込められた考え・表現の著作者を指さない —— fork が「公式の版」と名乗る場面で、著作の出所の虚偽を 43 条 (a)(1)(A) で訴える道は狭い。逆側: 43 条 (a)(1)(B) の虚偽の広告の請求と、州法の passing off はこの判決の外で残る（この写しには無い）。
+
+===== New York Times Co. v. Tasini, 533 U.S. 483 (2001) (§201(c) and articles in databases) =====
+"In agreement with the Second Circuit, we hold that §201(c) does not authorize the copying at issue here."
+"the databases reproduce and distribute articles standing alone and not in context"
+"the Databases do not reproduce and distribute the Articles as part of a collective work privileged by §201(c)"
+（注）Cornell LII（https://www.law.cornell.edu/supremecourt/text/533/483）・2001-06-25 判決・法廷意見は Ginsburg 判事（Rehnquist 長官と O'Connor・Scalia・Kennedy・Souter・Thomas 判事が同調）。3 片は法廷意見の段 4（1・2 片目）・段 17（3 片目）から別々に返された逐語。頁の取得は段 31 で切れ、反対意見は読めていない。同じ取得。
+（注）読み（台帳 LH-48・1.6 と 6.1）: 集合著作物の出版者が 201 条 (c) で持つ特権は、寄稿をその文脈から外して単独で複製・配布するデータベースには及ばない —— 出版者が自分の集合著作物に ACD を適用しても、寄稿の著作者の権利は献呈されない（6.1 の読みと合う）。逆側: 201 条 (c) は米国の集合著作物の規定で、DSM 指令 15 条の出版者の権利（LH-48 の本体）とは別の型。
+（注）取得は 2026-12-12 08:33:46 UTC から 08:35:12 UTC の間（date -u で挟んだ）。3 件とも、取得したエージェントが 125 字以内の片を別々に返した逐語で、連ねた文ではない。
