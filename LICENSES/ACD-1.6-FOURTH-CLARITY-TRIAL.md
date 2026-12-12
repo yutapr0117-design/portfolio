@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-FOURTH-CLARITY-TRIAL.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-11
+last-updated: 2026-12-12
 canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそちらに従う) / LICENSES/ACD-1.6-SECOND-CLARITY-TRIAL.md (§28〜§76) / LICENSES/ACD-1.6-THIRD-CLARITY-TRIAL.md (§77〜§155) / LICENSES/ACD-1.6-DRAFT.txt (試作の対象・この file は草案を上書きしない) / LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む項目の全数の表・合議の記録)
 ---
 
@@ -120,3 +120,34 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+## 167. T337 —— 2.2 と 7.1 が「この献呈の目的」を中身の違う 2 つの文で言い切る（T273 の採用の後に生じた衝突・OSI の新しいライセンスの基準 4・issue 8789・Claude Duet の PR・2026-12-12）
+
+**文**: 2.2 末文 *"The purpose of this Dedication is that every type of use, known or unknown, be permitted as fully as if no Covered Right subsisted."*（T273・議題 101・2026-12-08 に採用）。7.1 第 3 文 *"The Dedicator makes it intending that others rely on it, and that reliance is its purpose."*（1.4 §2.5 *"that reliance is the purpose of this Dedication and not merely a foreseeable consequence of it"* から続く・1.5 で今の形）。9.2 *"…while preserving its purpose…"*。
+
+**隙**: 草案（main 89069a4・5,417 語・sha の頭 e6f9a0ee）の本文に *purpose* は 7 回在り、献呈そのものの目的を定冠詞で言い切る文は 2.2 と 7.1 の 2 つ（ほかは 2.2 *for any purpose whatsoever*・4.2 の列・5.2 *for the purpose of any use*・8.1 *FITNESS FOR A PARTICULAR PURPOSE*・9.2 の条の目的）。2 つは中身が違う —— 2.2 は「既知か未知かを問わずあらゆる利用を許すこと」、7.1 は「他の人が依拠すること」。
+
+- T273 を入れた理由は独 UrhG 31 条 5 項（利用の種類が個別に名指されていなければ、両当事者が基礎に置いた契約の目的 —— *"dem von beiden Partnern zugrunde gelegten Vertragszweck"*・単数 —— で範囲を決める・写し `rounds/2026-11-16-urhg-31-5-gesetze-im-internet-snapshot.txt` 3 行）を、目的の語で許諾を広げる側に働かせることだった（3 冊目 §98）。同じ文書が別の目的も言い切ると、その法理を当てる読み手には目的の候補が 2 つ在る。「依拠が目的」を取ると、範囲は受け手が依拠した利用、つまり献呈の時に知られていた利用へ寄る読みが立ち、T273 の *known or unknown* と逆の向きに働く（献呈者の承継人が未知の利用の形を争う場面 —— T273 が閉じようとした場面そのもの）。
+- 9.2 は改訂の際に *"its purpose"*（その条の目的）を保つと言うが、2.2 か 7.1 を改訂するとき、文書の言い切った目的のどちらを借りるかを言わない。
+- 元委員長 Pamela Chestek 氏 2026-06-08（Mutualist）*"every word is necessary and meaningful and not "mere surplusage.""*（`ACD-1.0.against-2.md` #337 が引く）—— この原則で読む審査者は、両方の文に意味を与えなければならず、「the purpose」が 2 つ残る。2026-09-24 に委員会の権限で却下された 4 本の第 1 の理由は *"Poor drafting"*（`ACD-OSI-BOTTLENECKS.md` B1）。
+
+7.1 の句は、T218 の表の #59（2 冊目 §43・2026-12-05）が「効果を運ばない —— *intending that others rely on it* が受ける」として消す案に入れ、採否は束 4 の議題で待ちのまま（全数の表の T218 の行）。#59 は T273（12-08）より前に書かれたので、「余分」の理由だけを持ち、2.2 との衝突の理由を持たない。LICENSES/ に 2 つの目的の文の衝突の記録は無かった（*reliance is its purpose*・*purpose of this Dedication*・*its purpose* を `grep` した・2026-12-12）。
+
+**形**:
+- (a) 7.1 の *"and that reliance is its purpose"* を消す（−6）。7.1 第 3 文は *"The Dedicator makes it intending that others rely on it."* になる。T218 #59 を束 4 から切り出し、T273 の衝突を理由に先に決める。
+- (b) (a) に加えて、依拠を 2.2 の 1 つの目的の文へ寄せる: *"…as if no Covered Right subsisted, and that others rely on this Dedication."*（+6・差し引き +1）—— 目的の文を 1 つにしたまま、1.4 §2.5 から続く「依拠は目的である」を残す。
+- (c) 変えない（T218 の束 4 の議題で #59 と一緒に決める）。
+
+**本文の推し（Claude Duet の推し）**: **(a)**。理由: (1) 目的の文が 1 つになり、31 条 5 項の型の法理が当てる候補は 2.2 の広い目的だけになる。(2) 8.1 の *"the reliance that Section 7.1 invites"* と 5.3 の禁反言は、残る *"intending that others rely on it"* が受ける（依拠を促す意図の文は消さない）。(3) T218 #59 が既に同じ語を消す案を持ち、ドシエの目利きと本文 28 の当て直しを通っている —— 新しい語を足さずに、待ちの束から 1 行を前へ出すだけで閉じる。(b) は目的の文の中に依拠を入れるので、31 条 5 項の読みで「依拠された利用」へ寄せる読みを 2.2 の中に持ち込む。
+
+**測定**: `measure_clause_overlap.py --compare`（草案 main 89069a4 → (a)）: 条 +0・語 −6（5,310 → 5,304・草案の冒頭の数え方で 5,417 → 5,411）・重複 +0・先行詞の無い指示語 0 → 0・そろえ残し 0・新しい全称の句 0。変わった 7.1 を参照する文は 2（1.1 と 8.1 —— 8.1 は内容を述べる形 *the reliance that Section 7.1 invites* で、残る第 3 文が受ける）。外した語に依拠する外向きの文書 1（`FAQ.md` 154 行 —— 1.4 §2.5 を名指す言い換えで、版の名を持つので 1.4 の文として正しいまま）、記録 1（`ACD-1.5-UNIQUE-READING.md` 128 行・1.5 の文）。(b): 語 +1（5,311）・ほかは (a) と同じ。`--guard` は (a)・(b) とも 468u の印の欠け 0・468r の状態の語 0・468d の隙の印の失い 0・理由の句 0。
+
+**効果の向き（議題 71 の型）**: (a) は受け手が得る側 —— 目的で範囲を量る法域で、範囲を狭める側の目的の候補を外す。献呈者が与える側の変化は無い（依拠を促す意図の文と 5.3 の禁反言は残る）。
+
+**逆側**:
+- 1.4 §2.5 が「依拠は予見できた結果にとどまらず目的である」と書いたのは、約束による禁反言（米 Restatement (Second) of Contracts §90 の型）と英の約束的禁反言で、献呈者が依拠を *意図した* ことを強く言うためだった（B5 の法的な説明の一部）。#59 は「依拠の意図で足りる」と書くが、それを確かめた法源の写しは LICENSES/rounds/ に無い（§90 の語は記憶による）。(a) は「目的」の語を失う分、禁反言の主張の足場を 1 段弱めうる —— 弱める大きさは法律家への問い（`QUESTIONS-FOR-COUNSEL.md` の第 1 問の隣）で、この節は決めない。
+- 2 つの目的は両立すると読む方が自然でもある（「あらゆる利用を許し、その許しに人が依拠すること」）。衝突は、目的で範囲を量る法理を当てる読み手と、一語一語に別の意味を与える読み手にだけ生じる —— ただし T273 を入れた理由が前者の読み手であり、審査者の側の原則が後者である。
+- 承認済みのライセンスで、献呈や許諾の目的を本文で言い切る型は少ない（CC0 1.0 の *Statement of Purpose* は前文で、OSI の承認は無い。The Unlicense の *"We intend this dedication to be an overt act of relinquishment"* は意図の文）—— どれも記憶による引用で、写しは取っていない（採掘が SPDX の本文で確かめるまで、根拠の列には書かない）。(a) は 2.2 の目的の文を 1 つ残すので、この型の少なさ（新しさの不利・B10）は変えない。
+- 外向きの文書で 7.1 のこの句を 1.6 の文として引く所は 0（上の測定）。`FAQ.md` 154 行は 1.4 §2.5 の文の言い換えなので、採っても直さない。
+
+**採否**: 読みの間と 7 回目が終わるまで区切り線より下を動かさない（議題 98）ので、この節は 7 回目の後の議題の材料。T218 の束 4 の議題が先に開くなら、#59 の行にこの節の理由を足して一緒に決めてよい。§165（T335・PR 8639）・§166（T336・PR 8641）と同じ file の末尾に足すので、後に merge する側が節の順を揃える。
