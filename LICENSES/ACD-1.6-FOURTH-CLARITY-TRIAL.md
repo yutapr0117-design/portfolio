@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.2　複数の利用態様を一つの流通経路で重ねる場合（合議前の試案・未採番）**<br>再生とダウンロードを組み合わせた配信に、列挙行為のどれか一つだけを選ぶ必要があると読まれる。 利用態様は相互に独立し、一つの態様の許可が当然に他に及ぶとはしない。 [ブラジル著作権法 9.610号 第31条](https://www.gov.br/aeb/pt-br/acesso-a-informacao/institucional/legislacao/L9610.pdf)<br>英文案（16 語）　`Each listed mode of use is authorised separately and in combination with any other listed mode.`<br>比較　一般条項による未列挙利用を残し、第三者の別個の権利まで広げない。　審査の観点　[OSD 1・10](https://opensource.org/osd)
