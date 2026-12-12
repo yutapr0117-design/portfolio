@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§1.6　放送用の一時録音が保存資料になったとき（合議前の試案・未採番）**<br>放送の権限を有する局が自ら一時録音し保存した。記録の保存権限だけで収録作品全体を公開献呈できるか。 自己の設備による自己の放送のための一時録音と、例外的な資料価値に基づく保存を認める。 [インド著作権法 52条1項(z)](https://www.wipo.int/wipolex/en/legislation/details/22949)<br>英文案（16 語）　`Authority to retain an archival recording alone does not establish ownership of rights in its contents.`<br>比較　放送局固有の録音の権利と、原稿等の外部権利を分ける。放送保護の期間の問題とは独立。　審査の観点　[OSD 8・9](https://opensource.org/osd)
