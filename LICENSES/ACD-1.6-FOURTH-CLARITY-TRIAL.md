@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§1.6　在庫に連動して回復した処分権と将来取得条項（合議前の試案・未採番）**<br>出版契約中に献呈した作者が、版の消尽後に従前から保有する権利を再び処分できるようになった。may come to hold は既有権への制限解除を含むか。 契約の対象となる版の数や部数に補充規定があり、版の消尽には在庫が総部数の一割未満という基準がある。 [ブラジル著作権法 9.610号 第56条・63条](https://www.gov.br/aeb/pt-br/acesso-a-informacao/institucional/legislacao/L9610.pdf)<br>英文案（22 語）　`A grant also takes effect when a prior legal restraint on granting a right already held comes to an end, where permitted.`<br>比較　期間中の無権限行為を遡って有効にせず、権利取得と処分可能性回復の時間差だけに対応する。　審査の観点　[OSD 1・7](https://opensource.org/osd)
