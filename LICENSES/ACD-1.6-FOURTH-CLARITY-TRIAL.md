@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§7.6　署名請求権だけを別人に切り離して譲渡できるか（合議前の試案・未採番）**
+
+登録対象の利用権を持たない事業者が、署名を請求する権利だけを譲り受け、自分の名で登録する書類を求めた。 他の債権者への履行で内容が変わる場合などには債権譲渡が制限される。 [ドイツ民法 §399](https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html)
+
+英文案（16 語）　`Assignment of a request alone does not change the identity of the licensee to be recorded.`
+
+比較　代理提出は妨げない。登録名義人と代理手続を行う者の地位を区別する。　審査の観点　[OSD 7](https://opensource.org/osd)
