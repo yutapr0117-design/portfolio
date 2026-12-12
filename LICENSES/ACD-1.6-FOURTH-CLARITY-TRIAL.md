@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§8.1　保守義務の否定と販売者の更新提供（合議前の試案・未採番）**<br>作者が有料で継続提供も行うとき、保守不要を根拠に契約適合性の維持に必要な更新まで拒めるか。 事業者に必要な更新の通知・提供を求める。供給形態で対象期間が異なる。 [EU デジタル・コンテンツ指令 第8条2項](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0770)<br>英文案（21 語）　`The absence of a maintenance undertaking here does not displace duties attached by law to a separate supply of digital content.`<br>比較　無償の作者一般にサポート義務を作らない。継続サービスと単発提供を分ける。　審査の観点　[OSD 6](https://opensource.org/osd)
