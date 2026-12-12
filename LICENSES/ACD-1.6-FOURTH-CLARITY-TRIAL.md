@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§5.5　サービス終了後に利用者作成物を取り出す権利（合議前の試案・未採番）**<br>サービス上で利用者の作った独自素材に Work の写しがないとき、外部素材の例外により一切の返還請求も失うように見える。 契約終了後、一定の例外を除き、消費者が提供・作成した非個人データのコンテンツの利用制限や取出しが問題となる。 [EU デジタル・コンテンツ指令 第16条3〜4項](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0770)<br>英文案（17 語）　`Exclusion of service terms from these covenants does not extinguish a statutory right to retrieve user-created material.`<br>比較　§5.6 の Work 抽出と、別個の法定の返還対象とを区別する。　審査の観点　[OSD 8・9](https://opensource.org/osd)
