@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.5　製法による物の加工後の取得者を保護する限界（合議前の試案・未採番）**
+
+ACD手順で作った部材をさらに加工して出荷する。§2.5(b) の that thing が加工後も同一物か不明である。 特許製法による物について、後続工程で実質的に変化した物や他製品の些細で非本質的な部品になった物を同項は除く。 [米国 35 USC §271(g)](https://www.law.cornell.edu/uscode/text/35/271)
+
+英文案（23 語）　`The protection for a recipient continues to the extent a claim against the processed article rests on the original making of that thing.`
+
+比較　後工程そのものに別特許がある例では不行使を広げない。法定の除外と契約の保護を区別する。　審査の観点　[OSD 1・3](https://opensource.org/osd)
