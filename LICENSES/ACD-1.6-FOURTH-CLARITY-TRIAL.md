@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§1.8　モデルの重みを公開しない配布で法定特例を表示する場合（合議前の試案・未採番）**
+
+重みを Result と定義し、コードにACDを付けただけで汎用AIモデルの公開要件を満たしたと説明される。 特例はライセンスの内容に加え、重みを含むパラメータ、アーキテクチャ及び利用情報の公開等を要し、システミックリスクを有するモデルには適用されない。 [EU AI規則 第53条2項・前文102](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng)
+
+英文案（15 語）　`Classification as a Result neither publishes its parameters nor certifies eligibility for any statutory exception.`
+
+比較　公開を新たなライセンス条件にはしない。コードを改変できることとモデル資料の入手可能性を別に判定する。　審査の観点　[OSD 2・6](https://opensource.org/osd)
