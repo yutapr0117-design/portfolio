@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§7.2　差押対象が収益だけの場合の債権者の拘束（合議前の試案・未採番）**<br>収益のみを差し押さえた債権者が創作物自体の権利を取得したのと同じく、§7.2(b) によって縛られるか。 利用権の担保化と、著作者の利用権自体に対する差押禁止、果実等への差押えを区別する。 [スペイン知的財産法 第53条](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930)<br>英文案（16 語）　`Attachment of proceeds alone does not confer entitlement to enforce the underlying right within paragraph (b).`<br>比較　権利そのものの実行権限を得る担保権者の規律は維持する。　審査の観点　[OSD 1・7](https://opensource.org/osd)
