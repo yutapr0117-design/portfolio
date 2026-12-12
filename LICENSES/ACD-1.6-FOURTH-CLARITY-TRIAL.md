@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§4.2　ソース非開示と個別の自動決定に関する説明（合議前の試案・未採番）**
+
+モデル提供者が説明を求められ、ソースを開示しなくてよい条文だけを引用して説明を全面拒絶した。 GDPR15条1項(h)に関し、実際に用いた手順・原則を本人が理解できる形で説明すること等を判示した。 [EU司法裁判所 Dun & Bradstreet Austria C-203/22 主文](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62022CJ0203)
+
+英文案（19 語）　`Freedom from source disclosure under this Dedication does not determine a person’s right to an explanation of a decision.`
+
+比較　説明の要求を直ちにソース公開義務へ変えない。営業秘密の扱いも法に残す。　審査の観点　[OSD 2・6](https://opensource.org/osd)
