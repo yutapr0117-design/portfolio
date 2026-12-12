@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§7.6　登録で保たれる匿名性と個人データの開示先（合議前の試案・未採番）**
+
+仮名の献呈者がデータの提供先でもある。§7.6 の非公表を根拠にデータ主体への開示先回答を拒めるか。 GDPR15条1項(c)について実際の受領者の特定を原則とし、特定不能や明らかに根拠を欠く又は過剰な請求等を区別した。 [EU司法裁判所 Österreichische Post C-154/21 主文](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62021CJ0154)
+
+英文案（10 語）　`The limit on public identification here concerns registration assistance alone.`
+
+比較　公開登録と個別の法定回答を分ける。受領者名簿の作成を一律に義務付けない。　審査の観点　[OSD 5・7](https://opensource.org/osd)
