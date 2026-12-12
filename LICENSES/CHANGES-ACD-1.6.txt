@@ -706,6 +706,35 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        recipients; heavier for the Dedicator, whose transfer of a right does not
        end the covenants on it.
 
+   1.6-80. The offer in Section 4.2 can be accepted for the full term of each
+       right it concerns, including a right on which rests a claim it concerns,
+       where a law that requires acceptance would otherwise let an offer with no
+       stated period lapse after a reasonable time. Wider for recipients who
+       first act long after the Dedication was applied. Whether such a law lets
+       a stated period run as long as the term of a right is for that law.
+
+   1.6-81. A mark that material is not a Contribution counts only if it is in
+       the material or in a record published with it (Section 1.11), as a
+       statement under Section 10.4 does; and where material is excluded only as
+       to some persons, the Dedicator identifies those persons, without being
+       required to make public an identity they have not made public (Section
+       10.4). Wider for recipients, who can see what is excluded; heavier for
+       contributors, whose private notes no longer exclude. Where an identity is
+       not public, recipients learn only that material is excluded.
+
+   1.6-82. Section 5.6 refers to a claim that Section 2.5(d) reaches, as
+       Sections 7.2(b) and 7.5 do, so that a claim Section 5.5(a) excludes is
+       not brought back; and Sections 7.2(b) and 7.5 reach a right in material
+       that Section 5.6 describes to the extent that Section 5.6 limits it,
+       including the waiver of a power to forbid circumvention. The same in
+       effect for recipients as to the Dedicator; heavier for the Dedicator,
+       whose transferee is bound to the same extent.
+
+   1.6-83. The Dedicator also identifies the organisation that holds rights it
+       assigned or entrusted (Section 2.5(a)), and information that identifies
+       the Work includes a number or code representing it (Section 5.2). Wider
+       for recipients; slightly heavier for the Dedicator.
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 

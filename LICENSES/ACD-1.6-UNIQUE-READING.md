@@ -169,7 +169,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 - §2.5(a)（T309） | 別の読み: 示す約束の違反に救済が無い／適用の時に既に Work に在った素材を拾わない | 一意 | 根拠: *"when it applies this Dedication to, or includes in the Work, that material, so that a person or an automated system can determine them. That undertaking is subject to Section 8.2, which does not limit an order to perform it"* —— 逆側: 損害は 8.2 の制限の内（10.4 と同じ扱い・政策）
 - §7.4（T309） | 別の読み: 2.5(a) の示す約束が *the covenants in Sections 2.5* に入るか割れる | 一意 | 根拠: *"the undertakings in Sections 2.5(a) and 10.4"*
-- §5.6（T311・T312） | 別の読み: 埋め込んだ写しの人格権・2.5(d) の請求が第 3 文で外れる／回避の禁止の法の力で Work の取り出しを止める | 一意 | 根拠: *"other than a right in the Work, a Covered Right, a Patent Claim, or a claim that Section 2.5(d) describes"*・*"to the extent the circumvention is effected by exercising, as to what is the Work, a permission this Dedication gives"* —— 逆側: 手段は事実として 1 回で破られる（放棄の範囲だけを限る・GPL-3.0 §3 と同じ交換）
+- §5.6（T311・T312） | 別の読み: 埋め込んだ写しの人格権・2.5(d) の請求が第 3 文で外れる／回避の禁止の法の力で Work の取り出しを止める | 一意 | 根拠: *"other than a right in the Work, a Covered Right, a Patent Claim, or a claim that Section 2.5(d) describes"*（T328 の前の語）・*"to the extent the circumvention is effected by exercising, as to what is the Work, a permission this Dedication gives"* —— 逆側: 手段は事実として 1 回で破られる（放棄の範囲だけを限る・GPL-3.0 §3 と同じ交換）
 - §1.11（T313） | 別の読み: 共著者の 1 人の印で寄与の全部が外れる | 一意 | 根拠: *"is excluded as to that person, and as to any person with whose authority that person marks it"*
 - §10.4（T313・T316） | 別の読み: 出すだけの人が作った人を外す／守秘の寄与の時が 10.2 との輪になり、提出と公開の間の譲受人が縛られない | 一意 | 根拠: *"or another with that person's authority"*・*"first made available by anyone"*・*"Sections 7.2 and 7.5 then apply as from its submission"*
 - §2.1（T314） | 別の読み: 共有者の全員が献呈しても、どの持分も放棄されない | 一意 | 根拠: *"until every other holder of that right has applied this Dedication to its share or is bound by it under Section 7.2"* —— 逆側: 条件付きの放棄を許さない法では 2.7 が受ける（法の層）
@@ -180,7 +180,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §10.2（T321） | 別の読み: 代理人の置いた通知が範囲の規則の外 | 一意 | 根拠: *"placed by a Dedicator, or another with the Dedicator's authority"*
 - §1.7（T322） | 別の読み: 適用の時に譲った請求項は「手放した後も Patent Claim」に入らない | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time remains a Patent Claim"*
 - §1.3（T323） | 別の読み: 承継人が承継した物について献呈者になる | 一意 | 根拠: *"makes no person a Dedicator; Section 7.2 states how such a person is bound"*
-- §7.2(b)・§7.5（T325） | 別の読み: 5.6 の不主張の約束が、献呈者がデータベースを譲ると譲受人に届かない | 一意 | 根拠: *"or a right in material that Section 5.6 describes"*・*"to the extent that Section 5.6 states the Dedicator will not assert it"* —— 逆側: 献呈者に重い・データベースの権は EU・英国など限られた法域
+- §7.2(b)・§7.5（T325） | 別の読み: 5.6 の不主張の約束が、献呈者がデータベースを譲ると譲受人に届かない | 一意 | 根拠: *"or a right in material that Section 5.6 describes"*・*"to the extent that Section 5.6 states the Dedicator will not assert it"*（T329 の前の語） —— 逆側: 献呈者に重い・データベースの権は EU・英国など限られた法域
 
 ### 19.17 外の読みの材料（`acd16-review/` の PR・2026-12-11・本文 28）
 
@@ -210,3 +210,14 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.4 | 別の読み: ケニアで、期間を特定しない許諾は 3 年で終わる（著作権法 33 条 7 項）ので、2.4 の許諾も 3 年で終わる | 一意 | 根拠: 2.4 *"irrevocable for the full term of each Covered Right and Patent Claim they reach"* —— 期間を特定している（写しは rounds/ に無い —— 採掘が取る・ケニアの条は `ACD-1.0.jurisdictions-sources-2.md` §9p が WIPO Lex KE045 で読んだ）（PR 8507・別の AI の材料・本文が行の形に書き直して採った）
 - §10.7 | 別の読み: 10.5 が本文の写しと配布を許すと、第三者が独自に作った翻訳の文案の権利（ベルヌ条約 2 条 3 項）まで許したことになる | 一意 | 根拠: 10.7 *"Section 6.1 does not limit the permissions in Sections 10.3 and 10.5, which the authors of this text give"* —— 許すのは本文の作者で、第三者の翻訳者の権利は 6.1 の他人の権利のまま（写しは rounds/ に無い —— WIPO の条約の本文）（PR 8511・別の AI の材料・本文が行の形に書き直して採った）
 - §2.4 | 別の読み: EU の不利用による撤回権（DSM 指令 22 条）で、長く使わなかった受け手への 2.4 の許諾を撤回できる | 一意 | 根拠: 22 条 1 項は排他的に許諾・移転した権利の不利用を扱い、2.4 の許諾は全ての者へのもので排他的でない（*"irrevocable for the full term of each Covered Right and Patent Claim they reach"*）。別に交わした排他的な契約があれば、その契約に当てる（写し `rounds/2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt`）（PR 8519・別の AI の材料・本文が行の形に書き直して採った）
+
+### 19.19 法の隙の読み 6 回目と外の材料（議題 112・本文 28）
+
+- §4.2（T326） | 別の読み: 承諾の期間を定めない申込みが相当の期間で失効する（商法 508 条 1 項の型） | 法の側 | 根拠: *"can be accepted for the full term of each right it concerns, including a right on which rests a claim it concerns"* —— 承諾の期間を関わる権利と請求の載る権利ごとの存続期間として定める。508 条を当事者が外せるかは条から決まらない（法の層・行き先: jurisdictions §2 の商法 508 条の段）
+- §1.11（T327） | 別の読み: 私信で「寄与でない」と伝えれば、10.4 の公開の記録の限りを迂回して外せる | 一意 | 根拠: *"in the material or in a record published with it"* —— 10.4 と同じ置き場所
+- §5.6（T328） | 別の読み: 5.6 の第 3 文が 5.5(a) で外した献呈者自身の Result の請求を戻す | 一意 | 根拠: *"or a claim that Section 2.5(d) reaches"* —— 7.2(b)・7.5 と同じ語で、5.5 が限った後の範囲
+- §7.2(b)・§7.5（T329） | 別の読み: 7.5 の限りに回避の力の放棄が入らず、7.2(b) は限りなく縛る | 一意 | 根拠: *"to the extent that Section 5.6 limits it"* —— 両方に同じ句。*limits* は 5.6 の不主張と回避の力の放棄の両方を受ける
+- §2.5(a)（T331） | 別の読み: 受け手が使用料の請求の相手を知れない | 一意 | 根拠: *"the organisation, the material, and the rights it so assigned or entrusted"*
+- §5.2（T332） | 別の読み: 権利管理情報を表す番号・符号だけを外すことは授権の外 | 一意 | 根拠: *"including a number or code representing that information"*
+- §10.4（T333） | 別の読み: 一部の人だけが外した素材で、誰の分が外れたかを受け手が判別できない | 一意 | 根拠: *"where it is excluded only as to some persons, those persons"* —— 身元は *"does not require the Dedicator to make public an identity that those persons have not made public"*（7.6 と同じ型）。公にしていない身元の分は「外した」とだけ示す
+
