@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§7.5　後順位の担保権者に付す留保の実行時点（合議前の試案・未採番）**
+
+後の有償抵当権者が先行処分を知らない場合、only subject to を単なる内心の留保と解する余地がある。 同条は対象になる譲渡等の記録時期と通知の有無を後の購入者・抵当権者に対する効力に関連付ける。 [米国 35 USC §261 最終段落](https://www.law.cornell.edu/uscode/text/35/261)
+
+英文案（19 語）　`The Dedicator must communicate that limitation to the secured party no later than the grant of the security interest.`
+
+比較　非独占許諾の全てに登録が必要とはしない。担保設定者の新たな通知負担と第三者対抗リスクの間で比較する。　審査の観点　[OSD 7](https://opensource.org/osd)
