@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§7.1　公開後の消去と残存コピーへの許諾（合議前の試案・未採番）**
+
+公開者に消去義務が生じ、転載先にも対応を求めた。全ての写しの著作権許諾が遡及して消えるか。 公表した管理者が消去義務を負う場合に、他の管理者への合理的な通知措置を定め、表現の自由等の例外も置く。 [EU GDPR 17条2・3項](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679)
+
+英文案（14 語）　`Erasing personal data pursuant to law does not itself revoke a permission under copyright.`
+
+比較　消去義務への抗弁を設けない。非個人部分を残した版を再利用する際にも許諾を保つ。　審査の観点　[OSD 3・7](https://opensource.org/osd)
