@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§5.6　同一媒体の独立ソフトに抽出の約束が及ぶか（合議前の試案・未採番）**<br>無関係な別製品を同じ媒体で配った。material の語から、その別製品単独に関する権利まで行使できないと読む余地がある。 指令はソフトウェア保護と他の法規の併存を認める。別製品の条件を縛るかはOSD第9項の固有の審査点となる。 [EU ソフトウェア指令 第8条1項](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0024)<br>英文案（19 語）　`Mere distribution alongside the Work does not subject a separate program to these covenants as to its independent use.`<br>比較　組込み済みのWorkの抽出を妨げる条件には従前の約束を維持する。　審査の観点　[OSD 8・9](https://opensource.org/osd)
