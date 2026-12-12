@@ -1,0 +1,26 @@
+Source: https://www.law.cornell.edu/uscode/text/17/203
+        https://www.law.cornell.edu/supremecourt/text/495/207
+Law: Stewart v. Abend, 495 U.S. 207 (1990), and 17 U.S.C. §203(a)(2)
+Articles: §203(a)(2), Stewart v. Abend (2 sections below; 6 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-12 00:42:45 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 75dc5fa63b1fbd68507faa458b1cc1503e2b0dbf4a0889d18bd6840f34135556 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §203(a)(2) (who owns and exercises the termination interest of a dead author) =====
+"Where an author is dead, his or her termination interest is owned, and may be exercised, as follows:"
+（注・要約で、法の語ではない）(A) 配偶者は、生存する子・孫がいなければ全部を、いれば半分を持つ。(B) 生存する子と、死んだ子の生存する子は、配偶者がいなければ全部を、いれば半分を分けて持つ。(C) 子と孫の権利は株分けで分けて行使し、死んだ子の分はその子らの過半数でだけ行使できる。(D) 配偶者・子・孫がいなければ、遺言執行者・遺産管理人・人格代表者・受託者が全部を持つ。(a)(1) は、1 人の著作者の付与は本人が、本人が死んでいれば (a)(2) でその終了の権益の半分を超えて持つ者が終了させられる、と言う。
+（注）Cornell LII（https://www.law.cornell.edu/uscode/text/17/203）。取得したエージェントは柱書の 1 片だけを逐語で返し、(a)(1) と (A)〜(D) は要約で返した —— (a)(1)・(a)(2) の全文はこの写しに無い。取得は 2026-12-12 00:41:29 UTC から 00:42:45 UTC の間（date -u で挟んだ）。
+
+===== Stewart v. Abend, 495 U.S. 207 (1990) (an assignment of renewal rights when the author dies before the renewal period) =====
+"An assignee of the renewal rights takes only an expectancy:"
+"These results follow not because the author's assignment is invalid but because he had only an expectancy to assign;"
+"his death, prior to the renewal period, terminates his interest in the renewal which by § 24 vests in the named classes."
+"to provide the author's family a "new estate" if the author died before the renewal period arrived."
+"After Miller Music, if the author dies before the commencement of the renewal period, the assignee holds nothing."
+（注）Cornell LII の判決の頁（https://www.law.cornell.edu/supremecourt/text/495/207・No. 88-2102・1990-01-09 弁論・1990-04-24 判決・法廷意見は O'Connor 判事、Brennan・Marshall・Blackmun・Kennedy 判事が同調、White 判事は結論に同意、Stevens 判事が反対意見で Rehnquist 長官と Scalia 判事が同調）。5 片は、取得したエージェントが法廷意見の段 11（1 片目）・段 19（2〜3・5 片目）・段 20（4 片目）から別々に返した逐語で、連ねた文ではない。段の番号は頁の段の番号で、U.S. Reports の頁ではない。段 19 の 2・3 片目は、法廷意見が先例（Miller Music, 1960）を引いた文の内か外かを、片からは決められない。エージェントは段 25 より後を逐語で読んでおらず、その後の要約は使っていない。同じ取得。
+（注）読み（台帳 LH-7・ドシエの PR 8635 が「写しは無い」とした所）: 1909 年法の更新期間の権利を譲った著作者が、更新期間の始まる前に死ぬと、譲受人は何も持たない —— 更新の権利は法定の承継人へ「新しい財産」として行く。1978 年以後の作品には更新期間が無い（更新の制度は 1909 年法の下の作品に残る —— 17 U.S.C. 304 条の話で、この写しには無い）ので、ACD の献呈の受け手に当たるのは、1978 年より前に公表され更新期間に係る作品を献呈する場面に限られる見込み（ドシエの「実害は小さい」と合う）。逆側: 203 条 (a)(5) の「反対の合意にかかわらず」と同じく、法が承継人へ直接に権利を与える型で、献呈の語では閉じない。
