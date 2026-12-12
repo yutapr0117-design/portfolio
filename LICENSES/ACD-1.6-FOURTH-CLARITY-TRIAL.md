@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§10.2　同じ保護を受ける設計資料と実装への通知（合議前の試案・未採番）**<br>利用マニュアルと準備資料もプログラムと同じ保護を受けるため、実装だけを名指す通知でも両方に及ぶという読みが生じる。 プログラムの範囲に準備資料を含め、技術文書・利用マニュアルにも同じ章の保護を認める。 [スペイン知的財産法 第96条1項](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930)<br>英文案（19 語）　`Common legal treatment of code and documentation does not of itself extend a notice identifying only one of them.`<br>比較　ディレクトリ全体を明示した通知は妨げない。保護の分類と通知の範囲とを分ける。　審査の観点　[OSD 2・8](https://opensource.org/osd)
