@@ -481,6 +481,14 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a) と別段の表示の場所で +23。
 **採否（合議・議題 87・2026-12-05・5 / 0 / 0）**: **採った (a) と別段の表示の場所**。条件（統合・ドシエ）: このリポジトリの寄与の場の通知を 1.6 の適用の日に直す手順（CHANGELIST）・ADOPTING に 1 段。
 
+**追試（未採番・合議前）　§1.11　寄与前の通知で適用版を特定し、掲載先の差替えを遡及させない**
+
+提出時に「最新版のACD・特許許諾を含む」とだけ表示し、リンク先を提出後に1.5から1.6へ差し替えた。10.4 は提出先の通知を署名に取り込むが、1.11 の表示で版をどう確定するかが曖昧である。 米第9巡回区 Douglas はウェブ上の改訂だけから継続利用による同意を導くことを退けた。日本でも定型約款に該当すれば変更の合理性等と効力発生時期・周知が問題となる。両者は版の識別を検討する比較材料である。　[Douglas v. U.S. District Court, 495 F.3d 1062, 1066–67](https://law.justia.com/cases/federal/appellate-courts/ca9/06-75424/0675424-2011-02-25.html) ／ [日本 民法548条の4](https://laws.e-gov.go.jp/law/129AC0000000089)
+
+**英文の置換案**　§1.11 `that states that material submitted for inclusion is dedicated` → `that identifies this version of the Dedication and states that material submitted for inclusion is dedicated`
+
+**判定例と逆側**　提出前に版を特定できるメールや固定参照で足りる。後日に表示だけを変更しても旧寄与を自動で再献呈させない。既存の10.1の例は版を識別できる。 寄与の成立範囲を狭め得る。版を判別できなかった投稿には10.4末段の区別の負担が残る。通常の受領者には同意操作を求めない。　[OSD 7・10](https://opensource.org/osd)。ADOPTING の投稿例に版の明記と、版を特定できる固定参照を並べる。　単独測定（基点 785ffbc）では条数は不変、語数 +7、条をまたぐ重複 +0。検出項目の増加・台帳の閉じた根拠の引用消失ともに0。
+
 ## 20. T197 —— 人格権の同意を、行為の列挙と「意に沿う」の宣言で具体にする（束 L・3 席が独立に挙げた・T191 と同じ条・2026-12-04・本文 28）
 
 **文（1.6 草案）**: 2.6 *"The Dedicator also waives all the Dedicator's Moral Rights in the Work, and consents to every act, by You or by anyone who receives the Work or anything derived from it, from anyone, that would otherwise infringe them."*。
