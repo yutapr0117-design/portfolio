@@ -434,9 +434,9 @@ Short identifier: ACD-1.6
 
        (b)  any person to whom a Covered Right, a Patent Claim that Section
             2.5(b) reaches, or a right on which rested, when it was transferred
-            or licensed, a claim that Section 2.5(d) reaches, or a right in
-            material that Section 5.6 describes, to the extent that Section 5.6
-            limits it, is, after this Dedication is applied, transferred, or
+            or licensed, a claim that Section 2.5(d) reaches, or, to the extent
+            that Section 5.6 limits it, a right in material that Section 5.6
+            describes, is, after this Dedication is applied, transferred, or
             exclusively licensed if the licensee is or becomes entitled to
             enforce it, or to recover for its infringement, against others, or
             in whose favour a security interest in it is granted, if that person
@@ -464,9 +464,9 @@ Short identifier: ACD-1.6
   7.5  The Dedicator covenants to transfer, exclusively license, or grant a
        security interest in a Covered Right, a Patent Claim that Section 2.5(b)
        reaches, or a right on which rests, when it is transferred or licensed, a
-       claim that Section 2.5(d) reaches, or a right in material that Section
-       5.6 describes, to the extent that Section 5.6 limits it, only subject to
-       this Dedication.
+       claim that Section 2.5(d) reaches, or, to the extent that Section 5.6
+       limits it, a right in material that Section 5.6 describes, only subject
+       to this Dedication.
 
   7.6  The Dedicator covenants to sign, on request and at the requester's
        expense, any document that a public register requires for a licence that
@@ -615,8 +615,10 @@ Short identifier: ACD-1.6
        cover. That undertaking binds that Dedicator, is subject to Section 8.2,
        which does not limit an order to perform it, does not require the
        Dedicator to make public an identity that those persons have not made
-       public, and imposes nothing upon anyone else. Nothing in Section 10.4
-       obliges anyone to submit or to accept anything.
+       public, and imposes nothing upon anyone else. The Dedicator may identify
+       those persons by the name, pseudonym, or other identifier under which
+       they submitted the material. Nothing in Section 10.4 obliges anyone to
+       submit or to accept anything.
 
   10.5 Anyone may copy and distribute this text verbatim. A modified text may
        not be distributed under a name that contains "Autonomous Commons
