@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.3　製法推定の反証と特許許諾の援用（合議前の試案・未採番）**
+
+同一製品について製法の開示を拒むと §2.3 の因果が契約上確定するという読みを検討する。 製法特許で相当の蓋然性と合理的な調査の不成功を裁判所が認める場合、立証負担が転換する。 [米国 35 USC §295](https://www.law.cornell.edu/uscode/text/35/295)
+
+英文案（17 語）　`This Section creates no presumption about the process used and requires no disclosure of a manufacturing process.`
+
+比較　法定の推定自体は排除しない。供給者の営業秘密を利用条件として提出させない。　審査の観点　[OSD 6・7](https://opensource.org/osd)
