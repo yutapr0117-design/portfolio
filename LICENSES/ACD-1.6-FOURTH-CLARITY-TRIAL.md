@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.4　全世界許諾と域外への再移転（合議前の試案・未採番）**
+
+国外ミラーに個人データ入りの記録を同期した。worldwide を移転の適法性まで保証する文言と読めるか。 第三国等への移転について、さらに別の国等への再移転を含め第5章の要件がある。 [EU GDPR 44条](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679)
+
+英文案（18 語）　`Worldwide describes the territorial reach of the licences and supplies no mechanism for international transfers of personal data.`
+
+比較　地域別の受領制限を設けず、外部法上の移転要件に限る。　審査の観点　[OSD 5・6](https://opensource.org/osd)
