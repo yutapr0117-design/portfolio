@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§4.1　特許無効手続での失権と許諾の存続（合議前の試案・未採番）**
+
+当事者系レビューの最終書面決定後に同じ理由を主張できないことが、訴訟時の許諾の消滅と混同される。 同項は申立人や利害関係者等につき、主張した又は合理的に主張できた理由について一定の再争を遮断する。 [米国 35 USC §315(e)](https://www.law.cornell.edu/uscode/text/35/315)
+
+英文案（15 語）　`An adjudicative bar on repeating a challenge does not terminate any permission under this Dedication.`
+
+比較　再争を保証せず、§5.3 の献呈者に対する禁反言とも分ける。　審査の観点　[OSD 5・7](https://opensource.org/osd)
