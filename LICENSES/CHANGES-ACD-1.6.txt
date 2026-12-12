@@ -720,7 +720,8 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        required to make public an identity they have not made public (Section
        10.4). Wider for recipients, who can see what is excluded; heavier for
        contributors, whose private notes no longer exclude. Where an identity is
-       not public, recipients learn only that material is excluded.
+       not public, the Dedicator may identify those persons by the name,
+       pseudonym, or other identifier under which they submitted the material.
 
    1.6-82. Section 5.6 refers to a claim that Section 2.5(d) reaches, as
        Sections 7.2(b) and 7.5 do, so that a claim Section 5.5(a) excludes is

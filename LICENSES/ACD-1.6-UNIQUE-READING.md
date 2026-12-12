@@ -216,8 +216,8 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §4.2（T326） | 別の読み: 承諾の期間を定めない申込みが相当の期間で失効する（商法 508 条 1 項の型） | 法の側 | 根拠: *"can be accepted for the full term of each right it concerns, including a right on which rests a claim it concerns"* —— 承諾の期間を関わる権利と請求の載る権利ごとの存続期間として定める。508 条を当事者が外せるかは条から決まらない（法の層・行き先: jurisdictions §2 の商法 508 条の段）
 - §1.11（T327） | 別の読み: 私信で「寄与でない」と伝えれば、10.4 の公開の記録の限りを迂回して外せる | 一意 | 根拠: *"in the material or in a record published with it"* —— 10.4 と同じ置き場所
 - §5.6（T328） | 別の読み: 5.6 の第 3 文が 5.5(a) で外した献呈者自身の Result の請求を戻す | 一意 | 根拠: *"or a claim that Section 2.5(d) reaches"* —— 7.2(b)・7.5 と同じ語で、5.5 が限った後の範囲
-- §7.2(b)・§7.5（T329） | 別の読み: 7.5 の限りに回避の力の放棄が入らず、7.2(b) は限りなく縛る | 一意 | 根拠: *"to the extent that Section 5.6 limits it"* —— 両方に同じ句。*limits* は 5.6 の不主張と回避の力の放棄の両方を受ける
+- §7.2(b)・§7.5（T329） | 別の読み: 7.5 の限りに回避の力の放棄が入らず、7.2(b) は限りなく縛る | 一意 | 根拠: *"or, to the extent that Section 5.6 limits it, a right in material that Section 5.6 describes"* —— 両方に同じ句を最後の項の中に置き、Covered Right と Patent Claim の項に限りが掛からない（ドシエの反例）。*limits* は 5.6 の不主張と回避の力の放棄の両方を受ける
 - §2.5(a)（T331） | 別の読み: 受け手が使用料の請求の相手を知れない | 一意 | 根拠: *"the organisation, the material, and the rights it so assigned or entrusted"*
 - §5.2（T332） | 別の読み: 権利管理情報を表す番号・符号だけを外すことは授権の外 | 一意 | 根拠: *"including a number or code representing that information"*
-- §10.4（T333） | 別の読み: 一部の人だけが外した素材で、誰の分が外れたかを受け手が判別できない | 一意 | 根拠: *"where it is excluded only as to some persons, those persons"* —— 身元は *"does not require the Dedicator to make public an identity that those persons have not made public"*（7.6 と同じ型）。公にしていない身元の分は「外した」とだけ示す
+- §10.4（T333） | 別の読み: 一部の人だけが外した素材で、誰の分が外れたかを受け手が判別できない | 一意 | 根拠: *"where it is excluded only as to some persons, those persons"* —— 身元は *"does not require the Dedicator to make public an identity that those persons have not made public"*（7.6 と同じ型）。公にしていない身元の分は、提出の時の名・仮名・識別子で示せる（*"The Dedicator may identify those persons by the name, pseudonym, or other identifier under which they submitted the material"* —— ドシエの反例）
 

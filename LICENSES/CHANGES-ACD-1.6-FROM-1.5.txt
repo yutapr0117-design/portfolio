@@ -536,4 +536,4 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       an identity that those persons have not made public (trial T333). (+29
       words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5492 words, 54 clauses.
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5511 words, 54 clauses.
