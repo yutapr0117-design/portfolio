@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.2　相互運用のため得た情報を組み込んだ別製品の販売（合議前の試案・未採番）**<br>他のプログラムを有償頒布しただけで、相互運用のための複製や分析が許されなくなると読まれる。 相互運用のために必要な情報取得・利用等の要件の下で、情報を取り込んだ他のプログラムが販売等されても適用を認める。 [カナダ著作権法 30.61条1・2項](https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/C-42.xml)<br>英文案（15 語）　`Sale of an interoperable product does not narrow permission to study or adapt the Work.`<br>比較　目的限定の法定例外をACDの条件にしない。必要性を超えた第三者情報の公開は別に判断する。　審査の観点　[OSD 1・6](https://opensource.org/osd)
