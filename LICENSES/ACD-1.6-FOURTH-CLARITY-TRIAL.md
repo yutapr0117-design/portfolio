@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§4.2　生成された中間ファイルだけをソースと呼ぶ場合（合議前の試案・未採番）**<br>改変に使う原ファイルを伏せ、機械生成された中間形式だけを提供した。ソース開示不要の文が、入手可能性まで保証したとの説明に使われる。 指令はプログラムの表現と複製権を扱う。改変に適した形式が現に入手できるかはOSD第2項で別に検討する。 [EU ソフトウェア指令 2009/24/EC 第1条2項・4条1項(a)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0024)<br>英文案（17 語）　`Permission to distribute source does not represent that the preferred form for making changes has been supplied.`<br>比較　配布物の入手性をライセンスの許可範囲から切り分ける。新たなソース提供条件は置かない。　審査の観点　[OSD 2](https://opensource.org/osd)
