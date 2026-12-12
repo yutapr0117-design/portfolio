@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-FOURTH-CLARITY-TRIAL.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-11
+last-updated: 2026-12-12
 canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそちらに従う) / LICENSES/ACD-1.6-SECOND-CLARITY-TRIAL.md (§28〜§76) / LICENSES/ACD-1.6-THIRD-CLARITY-TRIAL.md (§77〜§155) / LICENSES/ACD-1.6-DRAFT.txt (試作の対象・この file は草案を上書きしない) / LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む項目の全数の表・合議の記録)
 ---
 
@@ -120,3 +120,44 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+## 165. T335 —— 1.6 草案の 45 語を超える文の割合が、出す版 1.4 より高くなった —— 意味を変えずに 6 文を分ける（against #329・B3・OSI の新しいライセンスの基準 4・issue 8638・Claude Duet の PR・2026-12-12）
+
+**文**: 草案（main 785ffbc・5,417 語）の本文（1. DEFINITIONS から END OF TERMS まで）を `measure_clause_clarity.py` の同じ定義で量った値。against #329（審査者が基準 4 の「文法と構文の明晰さ」で長い文を問う）と B3（長さ）が見る数。
+
+| 版 | 文 | 平均語数 | 45 語を超える文 | 最長 | 従属の語を 2 つ以上持つ文 |
+| :-- | --: | --: | --: | --: | --: |
+| 1.0 | 175 | 26.0 | 10.3% | 81 | 61.1% |
+| 1.4（出す版） | 191 | 28.9 | 14.7%（28） | 93 | 60.7% |
+| 1.5 | 151 | 22.8 | 6.0%（9） | 58 | 66.7% |
+| 1.6 草案 | 182 | 29.6 | 15.9%（29） | 118 | 86.2% |
+| 1.6 草案 + この試作 | 189 | 28.5 | 12.7%（24） | 118 | 91.7% |
+
+比べる側（2026-09-28・2026-11-23 の `--fetch` の記録の値・今日は spdx.org が取れず取り直していない）: 平均 OSL-3.0 24.4・MPL-2.0 24.7・CDDL-1.0 25.4・Apache-2.0 31.3・EPL-2.0 34.2、45 語を超える文 CDDL-1.0 10.2%・OSL-3.0 13.4%・MPL-2.0 13.5%（Apache-2.0・EPL-2.0 は 14.7% より上）。`--diff`（1.5 → 1.6 草案）で本文 +1,938 語・45 語を超える新しい文 24。LICENSES/ で 15.9・29.6 を grep して 0 件 —— 記録の無い後退。
+
+**隙**: 草案の 45 語を超える文の割合（15.9%）は出す版 1.4（14.7%）と比べる側のどれよりも高く、平均も 1.4 を越えた。議題 98 の後に足した語（6 回目までの読み）が、1 文の中の but・and・; の継ぎ足しで入った所が多い。
+
+**形**: 意味を変えずに、`but` / `; ` / `, except` の継ぎ目で 6 文を分ける（議題 112 が触れる 1.11・4.2・5.2・5.6・7.2(b)・7.4〜7.6・10.4 と、台帳の開いた行の 2.3・2.5(b)(d)・2.6・8.2(c)・10.2 には触れない）。
+
+- 1.5（51 → 44 + 9・+2）: *"…confers on an author or performer, now or in future, including a right the law declares inalienable."* → *"…confers on an author or performer, now or in future. Moral Rights include a right the law declares inalienable."*
+- 2.1（79 → 45 + 40・+6）: *"The Dedicator irrevocably surrenders all Covered Rights, except a share in a co-owned right whose surrender would pass to another holder, until every other holder of that right has applied this Dedication to its share or is bound by it under Section 7.2, for their full term …, and, subject to that exception, places the Work in the public domain …"* → *"Subject to the exception that follows, the Dedicator irrevocably surrenders all Covered Rights, for their full term and any extension, restoration, or revival of any of them, and places the Work in the public domain in each jurisdiction that gives effect to such an act. That exception is a share in a co-owned right whose surrender would pass to another holder, and lasts until every other holder of that right has applied this Dedication to its share or is bound by it under Section 7.2."*
+- 2.5(a)（118 → 51 + 23 + 45・+1）: *"…without the Dedicator's agreement, but the Dedicator waives, so far as it can, any right to collect royalties directly from You for the use of the Work, and will identify, …"* → *"…without the Dedicator's agreement. The Dedicator nevertheless waives, so far as it can, any right to collect royalties directly from You for the use of the Work. The Dedicator will identify, in a form that accompanies the Work, the material and the rights it so assigned or entrusted, …"*（次の *"That undertaking is subject to Section 8.2 …"* はそのまま）
+- 6.1（54 → 35 + 20・+1）: *"…or the exhaustion of a right, but excludes no licence that the law implies…"* → *"…or the exhaustion of a right. It nevertheless excludes no licence that the law implies…"*
+- 9.2（57 → 43 + 13・−1）: *"…while preserving its purpose, but no reformation narrows a permission…"* → *"…while preserving its purpose. No reformation narrows a permission…"*
+- 10.1 の例の通知（49 → 16 + 33・±0）: *"…are imposed in respect of it; trademarks, other rights in names, …"* → *"…are imposed in respect of it. Trademarks, other rights in names, …"*
+
+計 +9 語（`measure_clause_overlap.py` の数え方で 5,310 → 5,319・草案の冒頭の数え方で 5,417 → 5,426）。`measure_clause_overlap.py --guard`: 468u の印の欠け 0・468r の状態の語 0・468d の隙の印の失い 0・理由の句 0。`--compare` の照応の候補 20 は、どれも分けた後の文の中で同じ物を指す（2.1 の *their / them / its* は Covered Rights と共有者、2.5 の *it / them* は献呈者と素材と権、6.1 の *It* は 6.1 の第 1 文の主語、9.2 の *it / its* は条項、10.1 の *it* は Work）。§10.7 が 6.1 を名指す文（*"Section 6.1 does not limit the permissions in Sections 10.3 and 10.5"*）は、6.1 の効果を変えないので影響しない。
+
+**本文の推し（Claude Duet の推し）**: 6 つとも採る。45 語を超える文が 29 → 24 になり、割合 12.7% は 1.4（14.7%）より下で、比べる側では CDDL-1.0（10.2%）の次になる。語は +9 で B3（長さ）への費用は小さい。
+
+**逆側**:
+- 測る道具は明晰さの代わりの数で、明晰さの判定ではない（against #329 の審査者が見るのは読み手の理解）。分けた文の数え方は `sentences()` の正規表現に依る —— *"Moral Rights include …"* のような短い文は割合を下げるが、読む手間を減らすとは限らない。
+- 従属の語を 2 つ以上持つ文の割合は 86.2% → 91.7% に上がる（分けた後の短い文に従属の語が残らず、長い方の文に集まるため）—— この数では悪化と読める。
+- 2.1 は *except* の語が消え、例外を後ろの文へ送る。「Subject to the exception that follows」で前の文が例外に従うことは言うが、放棄の文が例外を含まない形で先に完結して読まれる余地（意味の変化と読む人）。1.6 の T229・T313 で共有の持分の扱いを動かした文なので、反例の担当が当てる。
+- 6.1 の *nevertheless* と 2.5(a) の *nevertheless* は、元の *but* の対比を残すための語で、+1 ずつの費用。
+- 2.5(a) の第 3 文は T331（団体の名を示す約束・+2）が触れる句と同じ —— 両方を採るなら第 3 文が 47 語になり 45 を越える。T331 の採否の後に数え直す。
+- 10.1 の例の通知の句（*"are imposed in respect of it;"*）は、凍結した版の本文と記述子のほか、AIO 層（`llms.txt`・`.well-known/llms.txt`・`aio-manifest.json` ほか）が適用の版（1.5）の通知として引く。1.6 を適用の版にする日に、aio-guardian を通して揃える（いまは 1.5 の写しなので変えない）。消える句（*"but excludes no licence that"*・*"dedicator waives so far as"*・*"but no reformation narrows a"*・*"except a share in a"*）を引く記録は `ACD-1.6-CHANGELIST-2.md`・`ACD-1.6-LEGAL-HOLES-CLOSED.md`（LH-13・LH-93）・`ACD-1.6-LEGAL-HOLES.md`（LH-68）に在り、どれも記録で外向きは 0。
+- 最長の文（10.4・118 語）と、議題 112 が触れる条の長い文は残る。議題 112 の後に同じ型で当てる。
+- 比べる側の値は取り直していない。
+
+**採否**: 読みの間と 7 回目が終わるまで区切り線より下を動かさない（議題 98）ので、この節は 7 回目の後の議題の材料。合議で採否を決める。
