@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§1.11　短い投稿画面から将来取得特許への予期しない波及（合議前の試案・未採番）**
+
+投稿者には特許許諾があることだけが表示される。将来取得分まで及ぶ旨が予期しない定型条項になる場合を検証する。 契約の外観等から相手方が予想しなくてよいほど異例な定型条項は契約に組み込まれない。 [ドイツ民法 第305c条1項](https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html)
+
+英文案（15 語）　`The submission notice describes that the patent licence can reach claims first controlled after submission.`
+
+比較　将来分に限定した開示案。旧通知の有効性を揺らすため、新しい成立要件にするより通知例への採用も比較する。　審査の観点　[OSI・予期しない要件の審査](https://opensource.org/licenses/review-process)
