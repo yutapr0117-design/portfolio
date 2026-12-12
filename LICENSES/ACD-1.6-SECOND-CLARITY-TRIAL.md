@@ -483,6 +483,14 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **測定（機械層）**: —（待ち。(a) の語数と、*in which case* の掛かり）
 **採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(a′) を 10.4 の側の形で採った**（+33）。
 
+**追試（未採番・合議前）　§10.4　守秘下の寄与を第三者が漏らしても特許許諾の時点を動かさない**
+
+公開解禁日を定めた寄与を受けた後、別の者がACD通知付きの試作版を解禁前に配布した。by anyone と10.2の授権要件の関係次第で、許諾と7.2・7.5の遡及を無断公開が始動させる。 EU営業秘密指令4条3項(b)は守秘義務違反による開示を扱う。シンガポール控訴院 I-Admin 第61段落も情報の秘密性と取得状況等を検討する。いずれも漏えいだけでACDの成立時点を決める根拠にはならない。　[EU指令2016/943 第2・4・5条](https://eur-lex.europa.eu/eli/dir/2016/943/oj/eng) ／ [I-Admin (2020) SGCA 32 para 61](https://www.elitigation.sg/gd/s/2020_SGCA_32)
+
+**英文の置換案**　§10.4 `first made available by anyone, with it included, as that Section states` → `first made available by anyone, with it included, as that Section states, at a time when the terms of submission permit that disclosure of the Contribution`
+
+**判定例と逆側**　解禁前の漏えいだけでは発効せず、解禁日を迎えただけでも発効しない。解禁後に寄与を含む版を認められた範囲で初めて提供した時を使う。単独の別の献呈は妨げない。 寄与者を保護する一方、受領者が非公開の解禁条件を確認できない危険がある。公開済み通知への信頼を優先すべきか検討する。公益通報の適法性は扱わない。　[OSD 7・10](https://opensource.org/osd)。ADOPTING に無断流出・解禁日・正規配布の三時点を載せる。LH-106の中間譲渡対策は残す。　単独測定（基点 785ffbc）では条数は不変、語数 +14、条をまたぐ重複 +0。検出項目の増加・台帳の閉じた根拠の引用消失ともに0。
+
 ## 50. T225 —— 2.4 は「まだ行為していなくても持つ」と言うが、「行使しないことで失効しない」とは言わない —— インド著作権法 19 条 4 項（30A 条で許諾に準用）の「別段の定め」の席が空く（採掘の PR 7917・束 L 第 2 部・議題 92 の (i)・2026-12-05・本文 28）
 
 **文（議題 89 の採用の後の 1.6 草案・PR 7912）**: 2.4 *"The licences in Sections 2.2 and 2.3 are worldwide, royalty-free, non-exclusive, sublicensable, and transferable, and are irrevocable for the full term of each Covered Right and Patent Claim they reach and any extension, restoration, or revival of that right or claim. Everyone holds these licences directly from the Dedicator, whoever supplied the Work, anything derived from it, or a Result, from when the Dedicator applies this Dedication, whether or not that person has yet received any of those things or acted."*、4.1 *"No permission given here terminates or narrows, under this Dedication, for any reason, including litigation by You against anyone."*。
