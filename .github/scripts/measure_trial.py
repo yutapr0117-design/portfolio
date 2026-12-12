@@ -160,6 +160,13 @@ def report(before: Path, after: Path) -> str:
         out.append(f"# 閉じた行の根拠の引用が試作で消える行 (再開の候補): {len(lost)}" + ("" if not lost else " —— " + " / ".join(x[:90] for x in lost)))
     except (AttributeError, OSError):
         out.append("# 閉じた行の根拠の引用: 台帳を読めない (照らさない)")
+    # 文の長さ (measure_clause_clarity の定義・2026-12-12・issue 8638): 45 語超の割合・平均・最長の前後 —— B3・against #329 の主張が試作で崩れないか
+    try:
+        from measure_clause_clarity import body as _cbody, row as _crow
+        rb, ra = _crow("before", _cbody(before.read_text(encoding="utf-8"))), _crow("after", _cbody(after.read_text(encoding="utf-8")))
+        out.append(f"# 文の長さ (measure_clause_clarity): 45 語超 {rb[5]}% → {ra[5]}%・平均 {rb[2]} → {ra[2]} 語・最長 {rb[4]} → {ra[4]} 語・文 {rb[1]} → {ra[1]}")
+    except ValueError as exc:
+        out.append(f"# 文の長さ: 測れない ({exc})")
     # 同じ列を持つ条の組の片落ち (2026-12-12・6 回目の読みの内部 L4 と議題 112 の LH-113): 試作が新しく持ち込んだものだけ
     from compare_parallel_clauses import new_asymmetries
     par = new_asymmetries(before.read_text(encoding="utf-8"), after.read_text(encoding="utf-8"))

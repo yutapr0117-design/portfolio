@@ -340,6 +340,23 @@ def affirmative_gaps(flat: dict[str, str]) -> list[tuple[str, str, str]]:
     return [(k, verb, snip) for k, verb, kind, snip in affirmative_promises(flat) if kind == "gap"]
 
 
+def orphan_that_person(flat: dict[str, str]) -> list[tuple[str, str]]:
+    r"""(w) 文の中に先行詞の名詞 *person* が無いまま *that person* を使う文 [(条, 文の頭)] (2026-12-12・issue 8640 (Claude Duet)): 2.4 の
+    *"Everyone holds these licences directly …, whether or not that person has yet received …"* は *Everyone* を *that person* で受け、
+    1.12 の *"person" includes an entity* の規則が *everyone* に掛かるかで読みが割れる。Check 468aj (ADVISORY) が 0 を保つ。
+
+    >>> orphan_that_person({'2.4': 'Everyone holds it, whether or not that person has received it. Each person may use it, and that person may sue.'})
+    [('2.4', 'Everyone holds it, whether or not that person has received it.')]
+    """
+    out = []
+    for k, v in flat.items():
+        for s in re.split(r"(?<=[.;])\s+(?=[A-Z(])", v):
+            m = re.search(r"\bthat person\b", s)
+            if m and not re.search(r"\bpersons?\b", s[:m.start()]):
+                out.append((k, s.strip()[:120]))
+    return out
+
+
 def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     """(k) 責任を外す条が、同じ節のどの条も例外として名指していない Dedicator の約束の条 (問い 9 (a) の型)。
     Check 468ab が 0 を保つ (T83・T88 で 0 にした)。参照だけでは例外・優先関係を証明しない。
