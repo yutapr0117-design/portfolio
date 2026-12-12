@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§1.11　未成年者が受領から寄与に移る時点（合議前の試案・未採番）**
+
+単なる利用と異なり、修正の提出は §7.6 の署名等の負担を生み得る。リポジトリの事前表示だけで未成年者を拘束できるか。 法律上の利益のみを得る場合を除く未成年者の意思表示には法定代理人の同意が問題となり、必要な同意のない契約には追認の規律がある。 [ドイツ民法 §§107–108](https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html)
+
+英文案（18 語）　`Notice to a submitter does not substitute for any consent required for that person to make the dedication.`
+
+比較　利用者全員の年齢照合を条件にしない。寄与の効力だけを個別に検討する。　審査の観点　[OSD 5・7](https://opensource.org/osd)
