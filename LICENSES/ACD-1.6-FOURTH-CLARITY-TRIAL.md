@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§1.4　自動システムの運用者を法定代理人と読めるか（合議前の試案・未採番）**
+
+域外の汎用AIモデル提供者の代わりにモデルを動かす利用者が、on whose behalf の一語でEUの認定代理人になるという読みが生じる。 同条の適用場面では書面の委任に基づく代理人の選任が問われ、一定の公開モデルには例外もある。 [EU AI規則 第54条1・6項](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng)
+
+英文案（15 語）　`Giving a permission to an operator does not appoint that operator as a statutory representative.`
+
+比較　実際に別途委任した場合を残し、単なる運用者に意図しない義務を負わせない。　審査の観点　[OSD 5・6](https://opensource.org/osd)
