@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§1.7　一請求項の放棄後に他の請求項をどう扱うか（合議前の試案・未採番）**
+
+権利を失った後も Patent Claim であり続けるという末文が、法定放棄により消えた排他権まで再生させるように見える。 特許権者は一つの完全な請求項や期間の全部・末尾を法定の方式で放棄できる。 [米国 35 USC §253(a)–(b)](https://www.law.cornell.edu/uscode/text/35/253)
+
+英文案（14 語）　`Continued classification as a Patent Claim does not restore any disclaimed claim or term.`
+
+比較　譲渡のように第三者に権利が残る場面では、契約上の保護を存続させる。　審査の観点　[OSD 7](https://opensource.org/osd)
