@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.5　誤った事実の訂正と利用を違法とする請求（合議前の試案・未採番）**
+
+献呈者が経歴データの誤記の訂正を求めると、what the Work contains を理由に不行使違反と読める。 本人には不正確な個人データの訂正や目的に応じた不完全なデータの補完を求める権利がある。 [EU GDPR 16条](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679)
+
+英文案（17 語）　`A request to correct inaccurate personal data does not of itself allege that a use is wrongful.`
+
+比較　利用そのものに対する差止請求を訂正と称した場合には実質を検討する。　審査の観点　[OSD 6](https://opensource.org/osd)
