@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§8.1　無権代理人自身の責任が免責に含まれるか（合議前の試案・未採番）**
+
+献呈権限を証明できない代理人が、権原を保証しないという §8.1 を自己の責任にも援用した。 無権代理人は一定の場合に履行又は損害賠償の責任を負う。相手方の認識等による例外もある。 [日本 民法117条](https://laws.e-gov.go.jp/law/129AC0000000089)
+
+英文案（18 語）　`A disclaimer by a Dedicator does not by itself protect a person falsely purporting to represent that Dedicator.`
+
+比較　権利の存否を保証しないことと、代理権のない行為者の固有の責任を別に扱う。　審査の観点　[OSI・予期しない要件の審査](https://opensource.org/licenses/review-process)
