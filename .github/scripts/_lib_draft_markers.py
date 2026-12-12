@@ -76,7 +76,7 @@ EFFECT_MARKERS_468U = (
     ("6.5", "takes away nothing that another Section gives by its words"),  # 議題 86 の C (2026-12-05・6.1 と同じ尺度)
     # 1.4 §10.1 (T120)・§2.6 (T116)・§14.2
     ("4.1", "other than in Your capacity as a Dedicator"),
-    ("10.4", "That undertaking binds that Dedicator, is subject to Section 8.2, which does not limit an order to perform it, and imposes nothing upon anyone else"),  # 議題 100 の T266 (2026-12-08・特定の履行の命令を 8.2 が制限しない)  # 議題 90 の G (2026-12-06・You が全員なので献呈者を外す)
+    ("10.4", "That undertaking binds that Dedicator, is subject to Section 8.2, which does not limit an order to perform it, does not require the Dedicator to make public an identity that those persons have not made public, and imposes nothing upon anyone else"),  # 議題 112 の T333 (2026-12-12・7.6 型の身元の限り)  # 議題 100 の T266 (2026-12-08・特定の履行の命令を 8.2 が制限しない)  # 議題 90 の G (2026-12-06・You が全員なので献呈者を外す)
     ("8.2", "TO THE FULLEST EXTENT THE LAW PERMITS"),
     ("8.2", "that the law does not permit to be limited"),
     # 1.4 §15.2 (T129)・§16.3 (E2)

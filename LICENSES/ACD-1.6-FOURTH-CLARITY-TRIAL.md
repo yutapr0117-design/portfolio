@@ -27,6 +27,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **採否**: 議題 111 の採用（PR 8422）の merge に間に合わなかった（統合が (b) で 9fb7270f のまま列に入れた —— 本文が 1 往復の形で足した commit は PR の無い branch に残り、main には無い）。**6 回目の読みの後の議題へ**（6 回目の A と並べる）。採用の script は `28-adopt-t326.py`（main から新しい branch で回し直す）。
 
+**採否（合議・議題 112）**: 採った（語数は CHANGELIST の主表）。
+
 ## 157. T327 —— 1.11 の非寄与の印は置く所を問わず、10.4 の打ち消しは公開の記録に限る —— 迂回できる（台帳 LH-112・HIGH・6 回目の法域の読み（議題 92・98・2026-12-11・草案 main e790d68f・5,417 語・3d924391） 内部 H2・席 3 #13・議題 112 の材料・本文 28）
 
 **文**: 1.11 *"Material that a person marks, when it is submitted, as not being a Contribution is excluded as to that person, and as to any person with whose authority that person marks it."*（議題 111 の T313）/ 10.4 *"states, when it is submitted, in the Contribution or in a record published with it"*
@@ -39,6 +41,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 私信で「寄与でない」と伝えた人の印が効かなくなる —— 寄与者に重い（作った人は素材か公開の記録に印を付ける）。10.4 と語が 1 語違う（*material* / *Contribution*）—— 指す物が違うので同じ物を違う語で言う型（LH-25）ではない。
 
+**採否（合議・議題 112）**: 採った（語数は CHANGELIST の主表）。
+
 ## 158. T328 —— 5.6 の *a claim that Section 2.5(d) describes*（T311）が、5.5(a) で外した献呈者自身の Result の請求を戻す（台帳 LH-113・MEDIUM・6 回目の法域の読み（議題 92・98・2026-12-11・草案 main e790d68f・5,417 語・3d924391） 内部 M4・議題 112 の材料・本文 28）
 
 **文**: 5.6 *"other than a right in the Work, a Covered Right, a Patent Claim, or a claim that Section 2.5(d) describes"* / 5.5 *"Sections 2.5(d), 5.1, and 5.2 do not reach: (a) the Dedicator's rights in material, other than the Work, that the Dedicator makes or makes available, including a Result"* / 7.2(b)・7.5 *"a claim that Section 2.5(d) reaches"*
@@ -50,6 +54,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: 採る。同じ文書の中で 2.5(d) の請求を指す語が *describes* と *reaches* の 2 つになっていた（LH-25 の型）—— 1 つにする。7.2(b)・7.5 の *"a right in material that Section 5.6 describes"* は 5.6 が述べる素材の権を指す別の物で、*describes* のままでよい（5.6 は権を「届く」と言わない）。
 
 **逆側**: LH-104 の埋め込んだ写しの場面を戻さないか（ドシエ）—— 写しは 5.6 の第 2 文で Work のままで、その使用への 2.5(d) の請求は「Work の使用」の側にあり、5.5(a) の除外に入らないので *reaches* に入る。外れるのは 5.5(a) の献呈者自身の Result の請求だけ（意図どおり）。
+
+**採否（合議・議題 112）**: 採った（語数は CHANGELIST の主表）。
 
 ## 159. T329 —— 7.5 の限り（*will not assert*）に T312 の回避の力の放棄が入らず、7.2(b) には限りが無い（台帳 LH-114・Hermes の issue 8464・6 回目の法域の読み（議題 92・98・2026-12-11・草案 main e790d68f・5,417 語・3d924391） 内部 L4・議題 112 の材料・本文 28）
 
@@ -65,6 +71,10 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **見直し（議題 112・統合・2026-12-11）**: *limits* は 5.6 の第 3 文（2 は … 以外について何も与えない）・第 4 文（不主張）・第 5 文（回避の力の放棄）の全部を受ける語で、7.5 の今の「主張しない範囲」より広い。逆側: 7.2(b) の縛りに第 3 文の「何も与えない」まで入るか —— 第 3 文は 2 の側を限る文で、譲受人を縛る中身を足さない（譲受人が負うのは第 4・5 文の不主張と放棄）。献呈者に重い向き（譲るたびに回避の力の放棄も服させる）。**機械層の測り（採用の予行・2026-12-11）**: 468r 0（*limits it* は状態の語でない）・例外の輪 0・6 回目の片落ち（7.2(b) と 7.5）は閉じた。
 
+
+**見直し（議題 112・ドシエの反例・2026-12-12）**: 列の末に置いた限り（*"…, or a right in material that Section 5.6 describes, to the extent that Section 5.6 limits it"*）は、最後の項だけか列の全部に掛かるかが語で決まらない —— 全部に掛かると Covered Right と Patent Claim を服させて譲る約束が縮む（9.1 が受け手に有利な側を採らせるので害は小さいが、7.2(b) に同じ句を足すと割れが 2 か所）。この割れは T325 から在った。**限りを最後の項の中へ**: *"…, or, to the extent that Section 5.6 limits it, a right in material that Section 5.6 describes"*（±0）—— 7.2(b) と 7.5 で同じ置き方。逆側: *it* が先行詞（*a right*）より前に来る —— 機械層の先行詞の照らしで当たれば括弧の形 *"(to the extent that Section 5.6 limits it)"* に替える。
+**採否（合議・議題 112）**: 採った（語数は CHANGELIST の主表）。
+
 ## 160. T330 —— 2.5(d) の約束が、データ主体（献呈者）の監督機関への苦情を止めると読まれる（外の PR 8521・統合が閉じた・議題 112 の材料・本文 28）
 
 **文**: 6.4 *"Section 2.5(d) is a promise not to assert; it grants no such permission."*
@@ -77,6 +87,10 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: (b) のままだと「苦情も主張に当たる」と論じる余地が語の上に残る —— 2.7 の読みに頼る。
 
+
+**見直し（議題 112・採掘の照らし・2026-12-12）**: GDPR 77・79 条の写し（PR 8634）は、苦情の権利を放棄できるかを言わない —— 「放棄できない権利の型で 2.7 が受ける」の根拠は写しに無かった。**変えない理由を替える**: 2.5(d) は *"not to assert or exercise against You … any other claim … that treats a use … as wrongful"* と、受け手に対して請求を主張・行使しない約束で、監督機関への苦情は 77 条の別の手続き（機関への申立て）—— 語の上で 2.5(d) の請求の主張に当たらない読みが先に立つ。逆側: 苦情を「受け手に対する権利の行使」と読む余地は残る（その時に 2.7 が受けるかは判例・指針が要る —— 採掘が取る）。1 つの権利だけを名指すと反対解釈の種になる理由は前のまま。
+**採否（合議・議題 112）**: 変えない。
+
 ## 161. T331 —— 2.5(a) の示す約束に管理団体の名が無い（外の PR 8528・統合が閉じた・台帳 LH-103 の隣・議題 112 の材料・本文 28）
 
 **文**: 2.5(a) *"will identify, in a form that accompanies the Work, the material and the rights it so assigned or entrusted"*
@@ -87,6 +101,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 献呈者に軽く重い（団体の名を書く）。団体の名は公の情報で、私的な情報を出させない。
 
+**採否（合議・議題 112）**: 採った（語数は CHANGELIST の主表）。
+
 ## 162. T332 —— 5.2 の権利管理情報に、その情報を表す番号・符号が入るか（外の PR 8531・統合が閉じた・台帳 LH-65 の隣・議題 112 の材料・本文 28）
 
 **文**: 5.2 *"or terms of its use (other than an alteration that makes a false representation that Section 6.3 describes)"*
@@ -96,6 +112,10 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: 弱く採る —— 1202 条 (c) の定義に揃い、メタデータの識別子だけを外す場面で授権の範囲が割れない。
 
 **逆側**: 情報を「表す」番号が情報そのものに入るかは今の語でも読める（効果は同じ見込み）—— 語が増えるだけの面（新しい句 1 つ）。前例の照らしは採掘へ。
+
+
+**見直し（議題 112・採掘の照らし・2026-12-12）**: 前の注の *identifying numbers or symbols referring to such information*（1202 条 (c)）は、11-19 の 1202 条の写しに (c)(7) が無く、写しに無い文を引いていた —— PR 8634 が (c)(7) の写しを足した（全文 *"… or links to such information."*）。承認済み 56 本に権利管理情報の語も番号・符号の語も 0（前例なし）。**注を「WCT 12 条 (2)・InfoSoc 7 条 (2) の型」に直す**: T332 の *number or code* はその型で、1202 条 (c)(7) はリンクも含む —— T332 はリンクを含めない（リンクの先の情報は献呈者が付けた情報と限らず、5.2 の授権の範囲を広げる）。逆側: 米国でリンクだけを外す場面は 5.2 の語の外に残る。
+**採否（合議・議題 112）**: 採った（語数は CHANGELIST の主表）。
 
 ## 163. T333 —— 10.4 の示す約束が、一部の人だけの除外を示すかを言わない（外の PR 8545・統合が閉じた・台帳 LH-105 の隣・議題 112 の材料・本文 28）
 
@@ -111,6 +131,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **見直し（議題 112・統合の検証・2026-12-11）—— 身元の限りを 7.6 と同じ型で足す**: *those persons* を示す約束は、公にしていない身元を明かさせる読みが立つ —— 7.6 は *"does not require the Dedicator to make public an identity that the Dedicator has not made public"* と言い、10.1 の例の通知は *[Name or pseudonym]* を許すので、10.4 だけが身元を求めると扱いが割れる。10.4 の約束の主語も献呈者なので 7.6 の 10 語をそのまま写し、末だけを身元の主に合わせる: 10.4 の約束の文を *"That undertaking binds that Dedicator, is subject to Section 8.2, which does not limit an order to perform it, does not require the Dedicator to make public an identity that those persons have not made public, and imposes nothing upon anyone else."*（+17・T333 は計 +29）。短い案 *"those persons, by name or pseudonym"*（+4・統合）は 10.1 と同じ概念で短いが、仮名を持たない人に実名を求める読みが残る —— 7.6 型はそれも閉じる。逆側: 公にしていない身元の分は、受け手は「外れた」ことだけを知り、誰の分かは判別できない（判別と身元の保護の交換で、7.6 と同じ側）。
 
+**採否（合議・議題 112）**: 採った（語数は CHANGELIST の主表）。
+
 ## 164. T334 —— 許諾の保持者が 7.6 の登録の約束を頼れるか（外の PR 8537・統合が閉じた・議題 112 の材料・本文 28）
 
 **文**: 7.6 *"The Dedicator covenants to sign, on request and at the requester's expense, any document that a public register requires for a licence that Section 2.2 or 2.3 gives the requester to be recorded in it."* / 7.4 *"may rely on the covenants in Sections 2.5, 3.1, 5.1, 5.2, 5.3, 5.6, 7.5, and 7.6"*
@@ -120,3 +142,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**採否（合議・議題 112）**: 変えない。

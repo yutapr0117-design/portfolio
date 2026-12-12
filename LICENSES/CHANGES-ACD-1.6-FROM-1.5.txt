@@ -511,4 +511,30 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       named, and Section 7.5 reaches it to the extent that Section 5.6 states
       the Dedicator will not assert it (trial T325). (+31 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5417 words, 54 clauses.
+    * Section 4.2: the offer can be accepted for the full term of each right it
+      concerns, including a right on which rests a claim it concerns (trial
+      T326). (+23 words.)
+
+    * Section 1.11: a mark that material is not a Contribution counts only if it
+      is in the material or in a record published with it (trial T327). (+10
+      words.)
+
+    * Section 5.6: a claim that Section 2.5(d) reaches, in place of one that it
+      describes (trial T328). (0 words.)
+
+    * Sections 7.2(b) and 7.5: a right in material that Section 5.6 describes is
+      named to the extent that Section 5.6 limits it (trial T329). (+3 words.)
+
+    * Section 2.5(a): the Dedicator also identifies the organisation (trial
+      T331). (+2 words.)
+
+    * Section 5.2: information that identifies the Work includes a number or
+      code representing it (trial T332). (+8 words.)
+
+    * Section 10.4: where material is excluded only as to some persons, the
+      Dedicator identifies those persons, without being required to make public
+      an identity that those persons have not made public, and may identify them
+      by the name, pseudonym, or other identifier under which they submitted the
+      material (trial T333). (+48 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5511 words, 54 clauses.
