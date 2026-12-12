@@ -533,7 +533,8 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
 
     * Section 10.4: where material is excluded only as to some persons, the
       Dedicator identifies those persons, without being required to make public
-      an identity that those persons have not made public (trial T333). (+29
-      words.)
+      an identity that those persons have not made public, and may identify them
+      by the name, pseudonym, or other identifier under which they submitted the
+      material (trial T333). (+48 words.)
 
     * ACD-1.5: 3479 words, 52 clauses. This draft: 5511 words, 54 clauses.
