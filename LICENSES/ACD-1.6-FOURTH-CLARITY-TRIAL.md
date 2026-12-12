@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§10.2　デモ用の模擬公開が本物の献呈に見える場合（合議前の試案・未採番）**
+
+発表者と相手が模擬行為と了解している研修用の配布に正式な通知が付く。後日、第三者がそのアーカイブを入手した。 相手方と通じて外形だけを作った意思表示は無効となり、隠された行為はそれ自体で評価する。 [ドイツ民法 §117](https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html)
+
+英文案（21 語）　`A notice clearly presented as part of a simulation does not apply this Dedication merely by appearing in the simulated material.`
+
+比較　秘密の動機だけで通常の公開を撤回できないよう、外から識別できる模擬例に絞る。　審査の観点　[OSD 7・10](https://opensource.org/osd)
