@@ -103,6 +103,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        **468ai は、作業中の版の UNIQUE-READING の §19 の区域の箇条が、どれも冊の行の形（`- §x.y | 別の読み: … | 根拠: …`）で始まることを見る** ——
        reading_rows は `- §` の行しか数えないので、字下げした子項目に書いた読みは数えられず「形に合わない」とも出なかった（2026-12-11・
        外の AI の 25 本の型・統合の指摘）。本体は _lib_draft_advisory_checks.stray_bullets。 (ADVISORY)
+       **468aj は、草案の *that person* がどれも同じ文に先行詞の名詞 *person* を持つことを見る** —— 2.4 の *Everyone … that person* は、
+       1.12 の *"person" includes an entity* が *everyone* に掛かるかで読みが割れる（2026-12-12・issue 8640・外の AI の指摘）。 (ADVISORY)
 """
 import json
 import re
@@ -329,6 +331,7 @@ def run(ctx):
         import _lib_draft_advisory_checks as _adv468
         _adv468.run(check, _flat468ab, _dr468)
         _adv468.run_stray(check, _dr468)  # 468ai (ADVISORY・2026-12-12)
+        _adv468.run_antecedent(check, _flat468ab)  # 468aj (ADVISORY・2026-12-12・issue 8640)
 
         # ── 468ac: §19 の行がすべて形に合い、分類ごとの根拠を持つ (2026-11-19・50 の指摘「無いと黙る」) ──
         #   section19() は ROW19 に合う行だけを数えるので、形の崩れた行は開いている試作でも数えられない。直すべき行を 0 に保つ

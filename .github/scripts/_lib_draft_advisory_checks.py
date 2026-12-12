@@ -108,3 +108,19 @@ def run_stray(check, _dr468) -> None:
          "measure_legal_uncertainty.reading_rows は `- §` の行しか数えないので、ここに書いた読みは数えられない。行の形に書き直す"),
         blocking=False,
     )
+
+
+def run_antecedent(check, _flat468ab) -> None:
+    """Check 468aj (ADVISORY): 先行詞の名詞 *person* の無い文で *that person* を使わない (scan_draft_ambiguity の (w))。自己対照つき。"""
+    from scan_draft_ambiguity import orphan_that_person
+    ctl = (orphan_that_person({"2.4": "Everyone holds it, whether or not that person has received it."}) != []
+           and orphan_that_person({"2.4": "Each person holds it, whether or not that person has received it."}) == [])
+    hits = orphan_that_person(_flat468ab)
+    check(
+        ctl and not hits,
+        "Check 468aj: 草案の *that person* は、どれも同じ文に先行詞の名詞 *person* を持つ",
+        ("Check 468aj (ADVISORY): 自己対照が通らない —— orphan_that_person の読み方が壊れた" if not ctl else
+         f"Check 468aj (ADVISORY): 先行詞の名詞 *person* の無い文で *that person* を使う: {[(k, h[:70]) for k, h in hits]} —— "
+         "*everyone* / *anyone* を *that person* で受けると、1.12 の *\"person\" includes an entity* が及ぶかで読みが割れる (issue 8640)"),
+        blocking=False,
+    )
