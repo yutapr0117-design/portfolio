@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.3　実施を分担するサーバーと顧客の許諾（合議前の試案・未採番）**
+
+機能の一部を顧客、残りを配信者が行う。such an act を一人の全工程に限ると、法が複数人の行為を一人に帰属させる場面が不明になる。 判決は直接侵害のない誘引責任を否定し、直接侵害の帰属基準自体は決めなかった。 [米連邦最高裁 Limelight v Akamai, 572 US 915 (2014)](https://supreme.justia.com/cases/federal/us/572/915/)
+
+英文案（17 語）　`An act includes steps treated together as infringement under applicable law, even if different persons perform them.`
+
+比較　分担だけで侵害を作らず、各人に対する許諾と法上の帰属を分ける。　審査の観点　[OSD 7](https://opensource.org/osd)
