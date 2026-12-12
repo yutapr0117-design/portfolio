@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.3　実装に専用の交換部品だけを供給する者（合議前の試案・未採番）**
+
+設計図を改変せず頒布もせず、その実装に専用の部品だけを供給した。部品自体が Work の派生物でない場合に §2.3(a) の組合せだけで届くか。 米国の寄与侵害は重要部分、特別な適応についての認識、実質的な非侵害用途のある汎用品か等を問う。 [米国 35 USC §271(c)](https://www.law.cornell.edu/uscode/text/35/271)
+
+英文案（25 語）　`This licence includes supplying a component to the extent that supply would constitute contributory infringement by reason of an act within paragraph (a) or (b).`
+
+比較　単体に掛かる無関係な特許に許諾が広がるのを防ぐ。　審査の観点　[OSD 8・9](https://opensource.org/osd)
