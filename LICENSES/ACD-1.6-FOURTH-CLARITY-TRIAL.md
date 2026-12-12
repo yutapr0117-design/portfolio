@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.3　試験実施者への手段提供と受領者の資格（合議前の試案・未採番）**
+
+受領者が試験目的で行う行為自体は非侵害でも、専用品を提供する側に請求が及び得る。§2.3(a) の因果を受領者の侵害だけで判定できるか。 ドイツでは §11 第1〜3号の行為者を、間接侵害規定の適用上、実施権限者扱いしない。 [ドイツ特許法 §10(1)–(3)](https://www.gesetze-im-internet.de/englisch_patg/englisch_patg.html)
+
+英文案（16 語）　`For paragraph (a), assess infringement by the supplier even where a statutory exception protects the recipient.`
+
+比較　米国の直接侵害を前提とする誘引と異なり、供給自体に掛かる請求を個別に審査する。　審査の観点　[OSD 6](https://opensource.org/osd)
