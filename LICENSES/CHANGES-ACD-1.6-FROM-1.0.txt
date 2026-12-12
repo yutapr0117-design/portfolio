@@ -170,6 +170,9 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       mark that material is not a Contribution excludes it only for the person
       who makes it, and a Contribution submitted in confidence binds from
       submission once it is made available (item 1.6-77). Wider for recipients.
+      A mark that material is not a Contribution counts only in the material or
+      a published record, and the Dedicator identifies the persons for whom
+      material is excluded (item 1.6-81).
 
    7. Section 2.1, third sentence (items 1.5-26 and 1.6-6; ACD-1.5 and this
       draft): the right to remuneration surrendered is one "under the Covered
@@ -268,7 +271,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       an unexercised licence as lapsed unless the licence says otherwise. The
       offer in Section 4.2 extends to every licence, consent, waiver, and
       covenant (item 1.6-79). Wider for recipients where a law requires
-      acceptance.
+      acceptance. The offer can be accepted for the full term of each right it
+      concerns (item 1.6-80).
 
   12. Sections 2.5(a) and 4.1 (item 1.5-19; ACD-1.5): as to a model or an
       output, a covenant and an absence of conditions. ACD-1.0's Section 6.4
@@ -286,7 +290,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       Wider for recipients than ACD-1.0. The Dedicator will also identify
       material and rights left with a collective management organisation, in a
       form a person or an automated system can read (item 1.6-75). Wider for
-      recipients than ACD-1.0, which said nothing of such organisations.
+      recipients than ACD-1.0, which said nothing of such organisations. The
+      Dedicator also identifies the organisation (item 1.6-83).
 
   13. Sections 2.5(c) and 2.6 (items 1.5-8, 1.6-3, and 1.6-8; ACD-1.5 and this
       draft): the Dedicator waives the Dedicator's Moral Rights and consents to
@@ -371,7 +376,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       on behalf of the Dedicator, other than an alteration that makes a false
       representation that Section 6.3 describes (item 1.6-33); ACD-1.0 said
       nothing of such information: wider for recipients where a law forbids
-      removing it without authority.
+      removing it without authority. Information that identifies the Work
+      includes a number or code representing it (item 1.6-83).
 
   19. Sections 5.1 and 5.4 to 5.6 (items 1.5-13, 1.6-5, and 1.6-9; ACD-1.4 to
       this draft): Section 5.4 lists what the covenants in Sections 2.5(d) and
@@ -404,7 +410,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       than ACD-1.0. Section 2 still reaches a right in the Work and a claim that
       Section 2.5(d) describes as to a copy of the Work in other material, and
       the Dedicator waives its power under circumvention law as far as that copy
-      is used under this Dedication (item 1.6-76). Wider for recipients.
+      is used under this Dedication (item 1.6-76). Wider for recipients. Section
+      5.6 refers to a claim that Section 2.5(d) reaches (item 1.6-82).
 
   20. Section 6.1 (items 1.5-15 and 1.6-10; ACD-1.5 and this draft): the
       Dedication gives nothing by implication beyond what its words give.
@@ -493,7 +500,9 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       Dedicator (item 1.6-60). Wider for recipients as to the remedy; narrower
       than ACD-1.0's Section 2.8 as to what an heir held of its own. Sections
       7.2(b) and 7.5 also reach a right in other material that Section 5.6
-      describes (item 1.6-76). Heavier for the Dedicator.
+      describes (item 1.6-76). Heavier for the Dedicator. Sections 7.2(b) and
+      7.5 reach a right in that material to the extent Section 5.6 limits it
+      (item 1.6-82).
 
   25. Section 7.4 (items 1.5-28, 1.6-12, 1.6-19, 1.6-21, and 1.6-27; ACD-1.5 and
       this draft): anyone who receives the Work, anything derived from it, or a
