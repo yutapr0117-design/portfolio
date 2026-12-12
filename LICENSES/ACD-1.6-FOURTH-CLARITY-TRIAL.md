@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§7.1　内心の留保を知る一人の受領者と他の利用者（合議前の試案・未採番）**
+
+公開者が一社だけに「本当は許すつもりがない」と伝えていた。その一社との事情が全利用者に波及するか。 心裡留保だけでは原則無効にならず、相手が留保を知っていた場合は別に扱う。 [ドイツ民法 §116](https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html)
+
+英文案（17 語）　`Knowledge of an undisclosed intention is assessed separately for each recipient wherever that knowledge matters by law.`
+
+比較　一社の認識を他の直接許諾の消滅原因にしない。そもそも相手方のある表示に当たるかは留保する。　審査の観点　[OSD 5・7](https://opensource.org/osd)
