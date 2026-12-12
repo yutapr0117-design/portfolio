@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§7.2　自ら利用せず請求回収だけを行う権利者（合議前の試案・未採番）**<br>侵害賠償だけを事業にする契約上の権利者が、作品を一度も使わないので §7.2(b) に入らないと主張する。 同判決は権利を自ら利用していないことだけで執行手段を否定せず、濫用等の審査を残した。 [EU司法裁判所 Mircom C-597/19 主文2](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62019CJ0597)<br>英文案（15 語）　`A person otherwise within paragraph (b) need not exploit the Work personally to be bound.`<br>比較　契約上の権利取得と単なる取立代理を分ける。個々の請求の適法性を認定しない。　審査の観点　[OSD 7](https://opensource.org/osd)
