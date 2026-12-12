@@ -62,6 +62,14 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare`・基は 1.6 草案 52 条 3,446 語・guard の欠け 0・そろえ残し 0）**: (a′) +15。8.2(c) に T195（7.2）・T209（3.1）を組むと、末が *or for a breach of Section 3.1, 5.3, or 7.2* になり、3.1 と 7.2 は「主張」でなく違反の全部が制限の外 —— 合議で形を決める点。
 **採否（合議・議題 90・2026-12-05・5 / 0 / 0）**: **(a″) を採った** —— D（T209）の *for making a Reservation in breach of Section 3.1* の肢と同じ 8.2(c) に（計 +33）。採る PR で台帳 LH-37 の閉じた根拠の引用を新しい語に（ドシエ）、mutation の anchor（機械層）。
 
+**追試（未採番・合議前）　§2.5　法が強制する証拠提出を不行使約束の違反からも外す**
+
+第三者の提訴後、献呈者が裁判所の文書提出命令に従った。8.2(c) は法の要求する助力を損害賠償制限の例外から外すが、2.5 の assist には同じ明文がなく、契約違反の確認や差止めを求められる余地が残る。 日本の民訴法220・223条は文書提出義務と提出命令を区別し、不要部分等を除外できる。米連邦民訴規則45条にも召喚状に対する異議・保護や、正当な理由を欠く不履行への制裁の規定がある。　[日本 民事訴訟法220・223・225条](https://laws.e-gov.go.jp/law/408AC0000000109) ／ [米国 FRCP 45(d)・(g)](https://www.law.cornell.edu/rules/frcp/rule_45)
+
+**英文の置換案**　§2.5 `Covenant. The Dedicator covenants` → `Covenant. For purposes of this Section, assistance excludes giving evidence to the extent required by law. The Dedicator covenants`
+
+**判定例と逆側**　有効な命令が対象とする部分だけを提出する例は助力から除く。任意の訴訟資金、追加資料の自発的な提出、私契約上の協力だけではこの例外を使えない。 献呈者の非金銭的な負担を減らす。請求の授権そのものは除外しない。法的義務が実際に生じたか、異議が認められたかは個別に残る。　[OSI 審査手続の予期しない要件](https://opensource.org/licenses/review-process)。逐条表では2.5の違反の成否を先に、8.2(c)の責任の範囲を次に扱う。　単独測定（基点 785ffbc）では条数は不変、語数 +15、条をまたぐ重複 +0。検出項目の増加・台帳の閉じた根拠の引用消失ともに0。
+
 ## 31. T208 —— 10.4 の名指しの約束が「8.2 に服する」ので、除いた素材の作者に訴えられた受け手は献呈者に何も求められない（席 3 M4・2026-12-04・本文 28）
 
 **文**: 10.4 *"That undertaking binds that Dedicator, is subject to Section 8.2, and imposes nothing upon You."*。
