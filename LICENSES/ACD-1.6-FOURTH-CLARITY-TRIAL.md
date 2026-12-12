@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§8.2　取消し後の信頼損害と免責の効力（合議前の試案・未採番）**
+
+誤った通知を信じた事業者が移行費用を支出した。通知が取り消された後も同じ表示に含まれる免責だけを独立に援用できるか。 一定の無効・取消しについて信頼損害の賠償を定め、履行利益による上限や相手方の認識等による除外がある。 [ドイツ民法 §122](https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html)
+
+英文案（15 語）　`This Section does not of itself survive avoidance of the declaration on which it depends.`
+
+比較　§2.7 の独立性を免責にまで機械的に広げず、別個に成立した合意の効力は残す。　審査の観点　[OSI・予期しない要件の審査](https://opensource.org/licenses/review-process)
