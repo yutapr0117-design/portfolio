@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§8.2　非財産的損害と免責の強行法留保（合議前の試案・未採番）**
+
+個人データの不適切な再利用に対し、損害が軽いことだけで免責できると説明された。 GDPR82条では違反のみで足りず、非財産的損害について一定の重大性を一律に要求することもできない。 [EU司法裁判所 Österreichische Post C-300/21 主文1・2](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62021CJ0300)
+
+英文案（16 語）　`This Section sets no threshold of seriousness for harm for which liability cannot lawfully be limited.`
+
+比較　§8.2(a) の重過失という行為者側の要件と、被害の程度を混同しない。　審査の観点　[OSI・予期しない要件の審査](https://opensource.org/licenses/review-process)
