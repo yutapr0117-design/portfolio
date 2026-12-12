@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§4.2　初期選択済みの保存同意と利用開始（合議前の試案・未採番）**
+
+配布ページで保存への同意欄が選択済みだった。ACD利用の開始を別の端末保存への積極的な同意と結びつけてよいか。 判決は問題となった事前選択による同意を退け、情報が個人データかを問わなかった。 [EU司法裁判所 Planet49 C-673/17 主文1・2](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62017CJ0673)
+
+英文案（16 語）　`Acceptance of a permission here is not consent to storing or accessing information on a device.`
+
+比較　独立の同意が不要な保存もある。許諾の成立を画面操作には依存させない。　審査の観点　[OSD 7・10](https://opensource.org/osd)
