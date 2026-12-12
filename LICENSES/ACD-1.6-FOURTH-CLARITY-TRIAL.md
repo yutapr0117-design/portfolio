@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-FOURTH-CLARITY-TRIAL.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-11
+last-updated: 2026-12-12
 canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそちらに従う) / LICENSES/ACD-1.6-SECOND-CLARITY-TRIAL.md (§28〜§76) / LICENSES/ACD-1.6-THIRD-CLARITY-TRIAL.md (§77〜§155) / LICENSES/ACD-1.6-DRAFT.txt (試作の対象・この file は草案を上書きしない) / LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む項目の全数の表・合議の記録)
 ---
 
@@ -120,3 +120,37 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+## 166. T336 —— 1.12 の「*person* は団体を含む」が *anyone / everyone / someone / whoever* に掛からず、2.4 の *that person* には先行詞が無い（OSI の新しいライセンスの基準 4・OSD 7・issue 8640・Claude Duet の PR・2026-12-12）
+
+**文**: 1.12 *"…; "person" includes an entity; …"*。2.4 *"Everyone holds these licences directly from the Dedicator, whoever supplied the Work, anything derived from it, or a Result, from when the Dedicator applies this Dedication, whether or not that person has yet received any of those things or acted."*
+
+**隙**: 1.12 の規則は語 *person* にしか掛からない。草案（main 785ffbc・5,417 語）の本文（1. DEFINITIONS から END OF TERMS まで）は、権利や義務の主体を *anyone*（12）・*everyone*（2）・*whoever*（2）・*someone*（1）の計 17 か所でも名指す（`grep -o -i -w`・2026-12-12）。1.12 が *person* についてだけ団体を含むと書いたので、書かなかった語は団体を含まないという反対解釈が立つ。団体が入るかで効果が変わる文:
+
+- 2.4 *Everyone holds these licences directly from the Dedicator* —— 直接の許諾（OSD 7 を支える文）。団体の受け手は 2.2 の *You*（1.4・1.12 で団体を含む）からも許諾を得るが、「直接に」を言うのはこの文だけ。
+- 4.2 *an offer to everyone* —— 承諾を要する法域で、団体が申込みの相手か。
+- 7.4 *Anyone who receives the Work … may rely on the covenants … as intended beneficiaries* —— 第三者のための約束を頼れる者。モデルを訓練する受け手の多くは会社。
+- 10.3 *Anyone may apply this Dedication* と 10.5 *Anyone may copy and distribute this text verbatim* —— 9.1（広い読みを取る規則）は *As to the Work* に限り、10.7 が 10.3・10.5 を Work の条件の外に置くので、ここには 9.1 が届かない。会社が自分のコードに ACD を当てる場面（B2 の採用）がこの文に依る。
+- 2.5(b) *against anyone who obtains*・2.6 *by anyone who receives*・3.1 *whoever placed it there*・10.2 *to someone who receives it* —— どれも団体を含む読みが意図の読み。
+
+あわせて、2.4 の *that person* は、草案の *that person('s)* 15 か所のうち、同じ文に先行詞になる名詞 *person* を持たない唯一の文である（条ごとに文を分けて数えた・2026-12-12）。先行詞の候補は量化の *Everyone*・*whoever*（供給した者）・*the Dedicator* の 3 つで、供給した者と読むと「供給した者がまだ受け取っていなくても」の意味の薄い文になる。
+
+**形**:
+- (a) 1.12 の規則を広げる: *"person" includes an entity* → *"person" includes an entity, and so do "anyone", "everyone", "someone", and "whoever"*（+8）。
+- (b) 2.4 の主語: *"Everyone holds these licences"* → *"Each person holds these licences"*（+1）—— *that person* に先行詞を与え、(a) が無くても 2.4 は 1.12 の規則に入る。
+- (c) 17 か所の語を *any person* などへ置き換える —— 議題 112 の条（4.2・7.4・10.4）の本文に触れ、+17 前後。採らない。
+
+**本文の推し（Claude Duet の推し）**: (a) と (b) を採る（+9 語）。(a) は 1 か所で 17 か所を覆い、9.1 が届かない 10.3・10.5 を含めて、読み手が 9.1 に頼らずに済む。(b) は基準 4 の文法の点（量化の主語を *that person* で受ける）を閉じる。議題 112 の条の本文には触れない（1.12 の規則が 4.2・7.4 に掛かることは効果の向きとして下に書く）。
+
+**測定**: `measure_clause_overlap.py --compare`（草案 main 785ffbc → (a)+(b)）: 条 +0・語 +9（5,310 → 5,319・草案の冒頭の数え方で 5,417 → 5,426）・重複 +0・先行詞の無い指示語 0 → 0・そろえ残し 0・新しい全称の句 0。`--guard`: 468u の印の欠け 0・468r の状態の語 0・468d の隙の印の失い 0・理由の句 0。照応の候補 4（1.12 の *them*・2.4 の *these / it / those*）は、どれも文の中の同じ物を指す。
+
+**効果の向き（議題 71 の型）**: どの文でも、団体を含めることは許しと約束の相手を広げる側（受け手が得る）。1 つだけ献呈者が与える側に動く —— 10.2 *"to someone who receives it neither on that person's behalf nor under an obligation of confidence"* は、団体に渡したときにも献呈が当たると読ませる。団体を含まない読みでは、会社だけに渡した素材には献呈が当たらない余地が在った。意図の読みと同じだが、変更の一覧に載せるなら向きを書く。
+
+**逆側**:
+- 普通の英語の *anyone* は会社を含むと読まれることが多く、9.1 は Work についての多くの文（2.4・2.5(b)・2.6・7.4）を既に受け手に多い読みへ寄せる。反対解釈は弱い論で、+9 語は B3（長さ）への費用。採らない理由として十分か、合議で量る。
+- 先例の型: 承認済みのライセンスは受け手を名指すときに団体を明示することが多い —— GPL-3.0 §0 *""Licensees" and "recipients" may be individuals or organizations"*、MPL-2.0 1.12 *""You" (or "Your") means an individual or a legal entity exercising rights under this License"*、Apache-2.0 の *"Legal Entity"* と *"You"* の定義。米国の 1 U.S.C. §1 は *person* と並べて *whoever* も会社を含むと定める —— *whoever* を別に書いたことは、*person* の規則が *whoever* に及ぶと立法者が考えなかった読みを支える。**どれも記憶による引用で、この環境から spdx.org・law.cornell.edu を取れず、写しは取っていない**（採掘が `add_law_snapshot.py` と SPDX の本文で確かめるまで、根拠の列には書かない）。*anyone* の語を 1.12 の型の規則で団体へ広げた承認済みのライセンスの数は数えていない。
+- (a) は *automated system* を含めない。1.4 は *You* に自動化されたシステムを含めるが、2.4・7.4 の主体は人と団体で、自動化されたシステムの許しは 1.4 の第 2 文で人に帰る —— 変わらない。
+- (b) の *Each person* は外向きの文書が引く *Everyone holds these licences* の言い換えを古くする（`measure_clause_overlap.py` の照合で外向き 5・記録 7 —— 外向きは `ACD-1.0.against.md` 141 の行、`ACD-1.0.review-responses-clauses.md` 42 行、`QUESTIONS-FOR-COUNSEL-LAW.md` 58・97・147 行）。どれも出す版 1.4 か 1.6 の 2.4 の言い換えで、採る commit で直すか、版の名を添える。
+- 1.12 は 1.6 の T 番号で動かした行が多い条ではないが、6 回目の法域の読みの草案（e790d68f）にも在る —— 7 回目の読みの草案に入れるなら、議題 98 の順で 7 回目の後の議題に乗せる。
+
+**採否**: 読みの間と 7 回目が終わるまで区切り線より下を動かさない（議題 98）ので、この節は 7 回目の後の議題の材料。合議で採否を決める。§165（T335・PR 8639）と同じ file の末尾に足すので、後に merge する側が節の順を揃える。
