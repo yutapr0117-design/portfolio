@@ -499,16 +499,39 @@ def github_items() -> list[tuple[str, str, str, str]]:
     import json
     import subprocess
     try:
-        rows = []
+        rows, capped = [], []
         for kind, fields in (("issue", "number,title"), ("pr", "number,title,headRefName")):
-            cp = subprocess.run(["gh", kind, "list", "--state", "open", "--limit", "200", "--json", fields], cwd=ROOT,
-                                capture_output=True, text=True, timeout=30)
-            if cp.returncode != 0:
-                raise RuntimeError(cp.stderr.strip()[:80] or f"rc={cp.returncode}")
-            rows.append(json.loads(cp.stdout or "[]"))
+            # 上限ちょうどが返ったら、上限を上げて取り直し、それでも上限ちょうどなら「上限に当たった」と名指す (2026-12-12・統合の指摘:
+            #   既定の 30 の罠は 200 で避けたが、200 ちょうどを 200 件と言うと「多いと黙る」—— 外の PR の波は 12-11 に 105 まで来た)
+            for limit in (200, 2000):
+                cp = subprocess.run(["gh", kind, "list", "--state", "open", "--limit", str(limit), "--json", fields], cwd=ROOT,
+                                    capture_output=True, text=True, timeout=60)
+                if cp.returncode != 0:
+                    raise RuntimeError(cp.stderr.strip()[:80] or f"rc={cp.returncode}")
+                got = json.loads(cp.stdout or "[]")
+                if len(got) < limit:
+                    break
+            rows.append(got)
+            note = capped_note(kind, len(got), limit)
+            if note:
+                capped.append(note)
     except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
         return [("gh", "数えていない", f"gh で issue と PR を読めない ({exc}) —— 0 とは言わない", "統合 (gh の在る手元で回す)")]
-    return github_rows(*rows)
+    return capped + github_rows(*rows)
+
+
+def capped_note(kind: str, n: int, limit: int) -> tuple[str, str, str, str] | None:
+    """取った数が上限ちょうどなら、「上限以上」と名指す行 (多いと黙る形にしない)。
+
+    >>> capped_note("pr", 2000, 2000)[1]
+    '上限に当たった'
+    >>> capped_note("issue", 12, 200) is None
+    True
+    """
+    if n < limit:
+        return None
+    return (kind, "上限に当たった", f"開いている {kind} が {limit} 以上 (gh の --limit {limit} を返した) —— 数は {limit} 以上として読む",
+            "統合 (gh で数え直す)")
 
 
 def as_role(who: str) -> str:
