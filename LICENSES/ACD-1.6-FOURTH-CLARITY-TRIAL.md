@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§7.4　元の契約相手も受益者への履行を請求できるか（合議前の試案・未採番）**
+
+ミラー運営者が下流の利用者のために履行を求めた。受益者名簿を請求できる者の限定列挙と読む余地がある。 別段の意思が認められない限り、第三者に請求権があっても要約者は第三者への給付を求め得る。 [ドイツ民法 §335](https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html)
+
+英文案（13 語）　`Naming beneficiaries does not exclude a promisee’s right to require performance for them.`
+
+比較　要約者の既存の請求権を残す。単なる仲介者全員に訴権を新設しない。　審査の観点　[OSD 7](https://opensource.org/osd)
