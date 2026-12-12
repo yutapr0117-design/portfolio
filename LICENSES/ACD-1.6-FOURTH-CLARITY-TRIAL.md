@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§5.1　第三者の申立てによるアクセス遮断命令（合議前の試案・未採番）**<br>献呈者が通信仲介者でもあり第三者による裁判上の遮断命令に従った。追加アクセス条件を課すことと同一視されるか。 権利保護と適法なアクセスの均衡等の条件の下で、措置を特定しない命令が許容され得るとした。 [EU司法裁判所 UPC Telekabel Wien C-314/12 主文](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62012CJ0314)<br>英文案（16 語）　`Compliance with a binding judicial order is not of itself the imposition of a collateral term.`<br>比較　自ら遮断を請求・支援した場合の §2.5 の責任や過剰な自主条件は残す。　審査の観点　[OSD 5・7](https://opensource.org/osd)
