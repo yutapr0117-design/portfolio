@@ -771,6 +771,14 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **測定（機械層・2026-12-06・議題 90 の採用の後の草案 b381bb48・measure_trial）**: +7。
 **採否（合議・議題 94・2026-12-06・5 / 0 / 0）**: **採った**（+6）。
 
+**追試（未採番・合議前）　§5.4(a)　商標ポリシーによる表示義務に5.1の保護が届くようにする**
+
+献呈者が商標に関する別契約を使い、出所を偽っていない派生版にも原作者名の表示を強制する。5.4(a)の例外の例外は claim だけを挙げる。訴える前に条件を課す行為は5.1の外に残り得る。 EU商標規則14条は商品等の特定・参照を誠実な商慣行の範囲で保護する。Gillette は用途を示す必要性や誠実性を検討した。ここでの提案は献呈者の契約上の約束に限り、商標法自体を拡張しない。　[EU商標規則2017/1001 第14条](https://eur-lex.europa.eu/eli/reg/2017/1001/oj/eng) ／ [EU司法裁判所 Gillette C-228/03](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62003CJ0228)
+
+**英文の置換案**　§5.4 `other than a claim that rests only on retaining a notice that came with the Work, on omitting attribution, or on nominative reference that Section 6.2 describes` → `other than a claim that rests only on retaining a notice that came with the Work, on omitting attribution, or on nominative reference that Section 6.2 describes, and other than an obligation imposed solely to prohibit any of those acts or omissions`
+
+**判定例と逆側**　帰属を省くことだけを禁じる契約には5.1が働く。公式認証を偽る表示を禁じる5.4(b)や別の独立した混同防止目的は残す。 請求前の条件設定も制約する。複合目的の条項では solely の評価が残る。6.2で図案を複製できるかには触れない。　[OSD 1・3・7](https://opensource.org/osd)。REVIEWERS に、侵害請求をする場合と、請求せず別契約で条件を課す場合の対照を追加する。　単独測定（基点 785ffbc）では条数は不変、語数 +15、条をまたぐ重複 +0。検出項目の増加・台帳の閉じた根拠の引用消失ともに0。
+
 ## 69. T244 —— 7.2(c) の *death* —— 法人の献呈者は死なず解散する（統合 7・席 3 L10・議題 94・2026-12-06・本文 28）
 
 **文**: 7.2(c) *"after the Dedicator's death"*
