@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.5　公開後・登録前の補償金を不行使の対象に含めるか（合議前の試案・未採番）**
+
+公開出願の現実の通知を受けた後に実装を配布した。§2.5(b) の would infringe は特許発行前の期間を落とし得る。 登録時の発明と公開発明が実質的に同じ場合などに、公開期間について合理的ロイヤルティの請求が生じ得る。 [米国 35 USC §154(d)(1)–(2)](https://www.law.cornell.edu/uscode/text/35/154)
+
+英文案（20 語）　`Paragraph (b) also covers compensation for earlier acts after dedication that would fall within it had the patent already issued.`
+
+比較　献呈前の行為を除き、発行に至った請求項だけに結びつける。§5.4(a) による対象外特許の留保は保つ。　審査の観点　[OSD 1](https://opensource.org/osd)
