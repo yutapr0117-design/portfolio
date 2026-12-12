@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.1　上流の報酬調整請求と無償配布の区別（合議前の試案・未採番）**
+
+原作者が契約した報酬が後の収益に比べ著しく低かった。献呈後の追加報酬請求を下流全員の料金にできるか。 一定の契約当事者や承継人に対する追加報酬の仕組みを定める。比較可能な団体協約の有無やプログラム著作者の除外に注意する。 [EU DSM指令 第20条・23条](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0790)
+
+英文案（18 語）　`Adjustment of remuneration under a separate exploitation contract does not by itself create a fee under this Dedication.`
+
+比較　別契約の救済を否定せず、ACDでの再配布に料金を導入しない。　審査の観点　[OSD 1](https://opensource.org/osd)
