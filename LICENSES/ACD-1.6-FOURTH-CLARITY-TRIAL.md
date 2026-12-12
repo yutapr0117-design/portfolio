@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§6.3　パロディーと虚偽の関与表示の区別（合議前の試案・未採番）**<br>原作を想起させる改変だけで原作者の賛同を偽ったことになると、パロディーで人格権同意が広く外れる。 判決は原作を想起させながら違いが明らかで、ユーモア又は揶揄を表現するという特徴を挙げ、権利利益の衡量も求めた。 [EU司法裁判所 Deckmyn C-201/13 主文](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62013CJ0201)<br>英文案（15 語）　`Evoking the Work for parody is not by itself a representation of the Dedicator’s endorsement.`<br>比較　現実に賛同を偽る表示への例外は残す。判決を虚偽表示についての直接の判示とは扱わない。　審査の観点　[OSD 3・6](https://opensource.org/osd)
