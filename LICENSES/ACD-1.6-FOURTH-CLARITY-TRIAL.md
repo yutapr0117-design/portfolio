@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§1.6　保護期間満了後の美術品の忠実な複製（合議前の試案・未採番）**
+
+公有の絵画を忠実にスキャンしACDを表示した。デジタル化すれば新たな排他権があるとの含意を避けたい。 期間満了の視覚芸術作品を複製した素材は、それ自体が独創的である場合を除き著作権又は関連権の対象としない。 [EU DSM指令 2019/790 第14条](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0790)
+
+英文案（15 語）　`A notice on a reproduction does not imply that reproduction created a new exclusive right.`
+
+比較　創作的な解説や独自の編集の権利は別途評価する。　審査の観点　[OSD 1・3](https://opensource.org/osd)
