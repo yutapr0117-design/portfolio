@@ -311,6 +311,14 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む
 **測定（機械層・2026-12-04・`measure_clause_overlap.py --compare` と `--guard`・BEFORE は 1.6 草案 52 条 3,446 語・guard は欠け 0・そろえ残し・全称の句・許可の声は 0）**: (a) −7 語（2.3(a) の置換と 2.3 末の後半を消す分）。外した文に依拠する外向きの行は 2 か所で、どちらも別の版の記述（submission-reference は 1.0、ADOPTING は 1.5）—— 書き換えは要らない。
 **採否（合議）**: —（待ち）
 
+**追試（未採番・合議前）　§2.3　特許の因果関係を同じ請求項への別の実施にも流用できるか**
+
+同一請求項を、元の実装と、その該当機能を全て外した派生版で別々に実施する。派生版では無関係な追加機能だけが原因となる。一方の行為で請求項が一度対象になれば、別の行為にも許諾が及ぶと読める。 米国法と英国法はいずれも無権限の実施行為を列挙する。Apache 2.0 の請求項を選ぶ構造も比較した。ACDの許諾を行為単位にするかは設計判断であり、各国法からは自動的に決まらない。　[米国 35 USC 271(a)](https://www.law.cornell.edu/uscode/text/35/271) ／ [英国 Patents Act 1977 s.60(1)](https://www.legislation.gov.uk/ukpga/1977/37/section/60) ／ [Apache 2.0 3節](https://opensource.org/license/apache-2-0)
+
+**英文の置換案**　§2.3 `The licence reaches only a Patent Claim that the Dedicator controls` → `For each act, the licence reaches only a Patent Claim that the Dedicator controls` ／ §2.3 `and that such an act would infringe, on any theory:` → `and that the act in question would infringe, on any theory:`
+
+**判定例と逆側**　先に頒布した版の対象行為は保護する。後の版はその版の行為を (a) 又は (b) に照らす。単に製品から切り出しただけなら、同じ因果関係のある実施を失わせない。 請求項全体を許す読みより狭い。2.5(b) の行為別の不行使と揃える案であり、同一請求項であれば無関係な追加実装も許す方針なら採らない。　[OSD 3・7・8](https://opensource.org/osd)。REVIEWERS の特許例に、請求項と行為者を固定して原因となる機能だけを変えた二版を並べる。　単独測定（基点 785ffbc）では条数は不変、語数 +4、条をまたぐ重複 -1。検出項目の増加・台帳の閉じた根拠の引用消失ともに0。
+
 ## 12. T189 —— 8.1 の否認の列挙から 1.4 §13.1 の *ACCURACY, OR ABSENCE OF ERRORS OR DEFECTS* と §13.3 の *update, correct* が落ちた（1.5 の門の席・LOW・束 1 の比べ読みの席 B・束 4・2026-12-04・本文 28）
 
 **文**: 1.6 草案 8.1 *"INCLUDING ANY WARRANTY OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE."* と *"The Dedicator has no duty to maintain, support, or defend the Work, or to continue to make it available."*。1.4 §13.1 *"INCLUDING WITHOUT LIMITATION ANY WARRANTY OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, OR ABSENCE OF ERRORS OR DEFECTS."*、§13.3 *"The Dedicator has no duty to maintain, update, correct, support, defend, or continue to make the Work available."*。落ちたのは 1.5 の述べ直し（T143〜T146）で、1.5 の門の報告（`GATE-REPORTS-1.5.txt` の 14・LOW）が名指し、一覧は 1.5-21 の「the longer lists」で書いた。
