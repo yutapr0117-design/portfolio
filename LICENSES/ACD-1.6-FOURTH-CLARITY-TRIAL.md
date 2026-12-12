@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.4　実施権の放棄と他の受領者の地位（合議前の試案・未採番）**
+
+質権の付いた通常実施権を一人が放棄しようとする。irrevocable が利用者による放棄の自由や他の者の地位にどう影響するか。 通常実施権者が質権者のいる実施権を放棄する場合にはその承諾が必要である。 [日本 特許法97条3項](https://laws.e-gov.go.jp/law/334AC0000000121)
+
+英文案（15 語）　`A licensee’s effective relinquishment of its own licence leaves every other person’s direct licence intact.`
+
+比較　個人の放棄の成立も再取得の可否も決めず、他の受領者の独立性だけを保障する。　審査の観点　[OSD 7](https://opensource.org/osd)
