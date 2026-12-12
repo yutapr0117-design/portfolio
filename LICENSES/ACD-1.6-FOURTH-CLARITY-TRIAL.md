@@ -87,6 +87,14 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 献呈者に軽く重い（団体の名を書く）。団体の名は公の情報で、私的な情報を出させない。
 
+**追試（未採番・合議前）　§2.5(a)　権利者が委任していない拡大集中許諾を表示の約束から切り分ける**
+
+権利者が管理団体と契約していなくても、法の仕組みで当該作品が許諾の対象になる。これだけで、献呈時に全ての管理対象を識別して添付する義務や先行委任の例外が生じるか。 DSM指令12条1項は一定の分野で非授権者の権利にも及ぶ制度を加盟国が設け得るとし、3項(c)は非授権者が容易かつ実効的に除外できることを求める。各国の導入と制度の対象範囲は別に確認する。　[EU DSM指令2019/790 第12条1〜4項](https://eur-lex.europa.eu/eli/dir/2019/790/oj/eng) ／ [英国 拡大集中許諾規則2014](https://www.legislation.gov.uk/uksi/2014/2588/contents)
+
+**英文の置換案**　§2.5 `That undertaking is subject to Section 8.2, which does not limit an order to perform it;` → `That undertaking is subject to Section 8.2, which does not limit an order to perform it. A statutory extension of collective licensing to unrepresented holders does not by itself constitute an assignment or entrustment by the Dedicator;`
+
+**判定例と逆側**　法定の拡張だけなら自らした委任には数えない。別に委任した権利があればその分は表示する。ACD表示自体に制度からの離脱や第三者の報酬消滅の効果を持たせない。 知らない外部制度の網羅調査をACDの義務にしない反面、利用者が添付情報から全ての徴収可能性を判断できるわけではない。　[OSD 1・7](https://opensource.org/osd)。ADOPTING に、表示がないことは法定徴収の不存在を保証しないと添える。　単独測定（基点 785ffbc）では条数は不変、語数 +21、条をまたぐ重複 +0。検出項目の増加・台帳の閉じた根拠の引用消失ともに0。
+
 ## 162. T332 —— 5.2 の権利管理情報に、その情報を表す番号・符号が入るか（外の PR 8531・統合が閉じた・台帳 LH-65 の隣・議題 112 の材料・本文 28）
 
 **文**: 5.2 *"or terms of its use (other than an alteration that makes a false representation that Section 6.3 describes)"*
