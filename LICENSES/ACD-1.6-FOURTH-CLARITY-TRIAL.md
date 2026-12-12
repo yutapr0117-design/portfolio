@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§3.1　データ処理への異議を学習留保として撤回しない（合議前の試案・未採番）**
+
+本人がダイレクトマーケティングに関連するプロファイリングへ異議を唱えた。機械学習にも関わるため Reservation と扱われ得る。 直接マーケティングへの異議があれば、その目的での処理を停止する規律がある。 [EU GDPR 21条1〜3項](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679)
+
+英文案（18 語）　`An objection to processing personal data is not, solely for that reason, a Reservation of intellectual property rights.`
+
+比較　同じ通知が著作権の留保も含む場合は、各部分を別に読む。　審査の観点　[OSD 6](https://opensource.org/osd)
