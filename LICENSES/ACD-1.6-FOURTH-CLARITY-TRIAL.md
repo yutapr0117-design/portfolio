@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§10.2　配布処理が識別子を誤変換した場合（合議前の試案・未採番）**
+
+変換サービスが別ライセンスの指定をACDの表示に誤変換した。表示を署名とする文が伝達の錯誤まで治癒するように見える。 伝達に使った人又は設備による誤伝達について、錯誤による取消しの規律を適用し得る。 [ドイツ民法 §120](https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html)
+
+英文案（14 語）　`Adoption as a signature does not by itself authenticate a notice altered in transmission.`
+
+比較　発信時から正しかった通知の忠実な機械転記は妨げない。　審査の観点　[OSD 10](https://opensource.org/osd)
