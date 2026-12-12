@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§6.4　表現の自由との調整が許諾の必須条件に見える場合（合議前の試案・未採番）**
+
+学術的・芸術的な公開で法定の特例があるのに、§6.4 の列挙だけで常に個別同意が必須と説明される。 加盟国の法により表現・情報の自由とデータ保護を調整し、必要な適用除外等を設ける規定がある。 [EU GDPR 85条](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679)
+
+英文案（17 語）　`This Section does not presume that consent is required where applicable law protects the expression in question.`
+
+比較　報道等の全事例を一括免除せず、各国の調整規定を確認する。　審査の観点　[OSD 6](https://opensource.org/osd)
