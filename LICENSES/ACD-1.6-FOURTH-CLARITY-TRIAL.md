@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§1.9　出力の作成と自動決定の重なり（合議前の試案・未採番）**
+
+信用スコアを算出し別の会社がそれに強く依拠して契約を決める。Result を作るだけなら自動決定ではないと読まれた。 判決は当該の依拠関係の下で算出自体がGDPR22条1項の自動決定に当たるとした。 [EU司法裁判所 SCHUFA C-634/21 主文](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62021CJ0634)
+
+英文案（18 語）　`Classifying an operation as Computational Use does not determine whether it constitutes an automated decision about a person.`
+
+比較　用途別の禁止を設けず、外部法の分類と許諾上の分類の併存を示す。　審査の観点　[OSD 6](https://opensource.org/osd)
