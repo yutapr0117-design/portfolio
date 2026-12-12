@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.3　国外での組立てと単一部品の輸出（合議前の試案・未採番）**
+
+複数部品のうち中心部品一つを輸出する。§2.3 の export が外国特許に加え輸出国の全請求項まで当然に届くという読みが生じる。 §271(f)(1) の substantial portion は量的な基準で、複数部品の一つだけでは足りない。 [米連邦最高裁 Life Technologies v Promega, 580 US 140 (2017)](https://supreme.justia.com/cases/federal/us/580/14-1538/)
+
+英文案（20 語）　`For an export, assess each claim under the law governing that claim, including any rule governing supply for assembly abroad.`
+
+比較　専用品に関する同条(f)(2)は別に検討する。構成部品の数をACDの条件にはしない。　審査の観点　[OSD 1・8](https://opensource.org/osd)
