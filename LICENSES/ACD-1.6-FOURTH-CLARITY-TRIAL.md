@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§1.4　共同運用者の責任を全処理段階へ広げない（合議前の試案・未採番）**
+
+公開サイトが外部機能を埋め込み送信後の処理には関わらない。双方に等しく許諾することから全処理の共同管理まで推定される。 旧指令下で共同決定した処理に限って管理者となり得る旨を示した。 [EU司法裁判所 Fashion ID C-40/17 主文2](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62017CJ0040)
+
+英文案（12 語）　`Equal permission does not establish joint control of any particular processing operation.`
+
+比較　収集・送信と受信後の分析を分ける。実態による共同管理の判定を妨げない。　審査の観点　[OSD 6・9](https://opensource.org/osd)
