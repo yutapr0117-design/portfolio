@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§9.2　定型条項の不組入れと残部の補充順序（合議前の試案・未採番）**
+
+成立後の無効だけを想定すると、そもそも組み込まれなかった条項を最小限に書き換えて復活させる危険がある。 残部存続と法規による補充を定め、維持が受忍不能な場合には契約全体の無効も定める。 [ドイツ民法 §306(2)–(3)](https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html)
+
+英文案（17 語）　`This Section does not incorporate an excluded term or displace a rule of law supplying its place.`
+
+比較　不組入れを独立に扱う。盛り込まれた条項の無効を巡る通常の分離とは処理順が違う。　審査の観点　[OSI・予期しない要件の審査](https://opensource.org/licenses/review-process)
