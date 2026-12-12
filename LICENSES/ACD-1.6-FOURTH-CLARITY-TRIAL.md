@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§8.1　権利侵害で購入ソフトが使えなくなった場合（合議前の試案・未採番）**<br>第三者の知的財産権侵害で機能が利用不能になった。非侵害保証の否定だけで販売者への救済請求まで遮断できるか。 第三者の権利による利用制限について、契約不適合に関する救済又は国内法による無効等の扱いが規定される。 [EU デジタル・コンテンツ指令 第10条](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0770)<br>英文案（18 語）　`The disclaimer of non-infringement does not decide remedies against a trader for restricted use of supplied digital content.`<br>比較　侵害があっても原著作者からの新しい許諾は発生しない。救済の相手を特定する。　審査の観点　[OSD 1・7](https://opensource.org/osd)
