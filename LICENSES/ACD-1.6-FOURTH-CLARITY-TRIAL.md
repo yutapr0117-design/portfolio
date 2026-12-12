@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§1.7　一地域だけの上流権限で世界許諾が成立する範囲（合議前の試案・未採番）**
+
+上流の特許実施許諾が国内の一区域だけを対象とする。§1.7 が §2.4 の全世界許諾を要するなら、可能な区域までゼロになる。 同法は地域の一部の実施許諾と、許諾範囲を超える実施への権利行使を認める。 [ドイツ特許法 §15(2)–(3)](https://www.gesetze-im-internet.de/englisch_patg/englisch_patg.html)
+
+英文案（21 語）　`Control is assessed separately for each territory in which the Dedicator can grant all the permissions stated here for that territory.`
+
+比較　受け手の所在地による選別を許さない。現行の一括判定より許諾が広がり得るため政策判断が要る。　審査の観点　[OSD 5・6](https://opensource.org/osd)
