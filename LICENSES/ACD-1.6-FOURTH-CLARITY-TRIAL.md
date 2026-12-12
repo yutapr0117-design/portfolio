@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§7.5　権利本体を移さず既発生の損害賠償債権だけを譲渡した場合（合議前の試案・未採番）**
+
+権利移転の限定列挙を利用して、過去の許諾行為に関する金銭債権だけを第三者へ譲る例を検証する。 譲渡時点で旧債権者に対して成立していた抗弁を新債権者にも主張できる。 [ドイツ民法 §404](https://www.gesetze-im-internet.de/englisch_bgb/englisch_bgb.html)
+
+英文案（20 語）　`The same undertaking applies to a separate assignment of an accrued demand arising from an assertion prohibited by Section 2.5.`
+
+比較　法定の抗弁承継に加え、譲渡元の契約責任を明らかにする拡張案。対象外の正当な債権を除く。　審査の観点　[OSD 1・7](https://opensource.org/osd)
