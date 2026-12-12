@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.4　標準必須特許の別途交渉を利用開始条件とする読み（合議前の試案・未採番）**<br>標準必須特許の一部が §2.3 に含まれるのに、実施前に別の料率交渉を求められた。 判決は支配的事業者のFRAND確約下の差止請求等の手順を扱い、既に与えた無償許諾の成立条件は定めていない。 [EU司法裁判所 Huawei v ZTE C-170/13 主文1・2](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62013CJ0170)<br>英文案（17 語）　`No separate negotiation of standard-essential patent terms is required for a claim and act already licensed here.`<br>比較　対象外の標準必須特許の条件を決めない。競争法上の論点との混同を避ける。　審査の観点　[OSD 1・7](https://opensource.org/osd)
