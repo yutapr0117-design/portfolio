@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.2　市販のアクセシブル版が後発した場合の改変権（合議前の試案・未採番）**<br>読み上げ向けの版を作成中に同種の市販版が現れた。許諾まで消えるか。 知覚障害に対応する特別な形式で商業的に入手可能な場合、所定の代替形式に関する例外の適用が制限される。 [カナダ著作権法 32条1・2項](https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/C-42.xml)<br>英文案（17 語）　`Availability of a commercial accessible edition does not withdraw permission to make or distribute another accessible edition.`<br>比較　例外固有の市場要件を直接許諾の条件としない。第三者の録音の利用には別に根拠が要る。　審査の観点　[OSD 3・5](https://opensource.org/osd)
