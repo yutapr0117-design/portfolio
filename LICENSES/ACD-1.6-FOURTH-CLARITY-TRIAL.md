@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§4.2　製品への特許番号表示を暗黙の義務とする読み（合議前の試案・未採番）**
+
+利用者の製品に特許表示がないと献呈者の他の侵害者に対する賠償に影響し得る。notice の省略に特許表示も含むか。 同項は対象製品の表示や侵害者への通知に応じて賠償範囲を制限する。 [米国 35 USC §287(a)](https://www.law.cornell.edu/uscode/text/35/287)
+
+英文案（18 語）　`No licence here requires You to mark an article with a patent number or a patent information address.`
+
+比較　第三者に対する賠償額の問題を、再配布者の表示条件に転換しない。別の権利者に対する約束には触れない。　審査の観点　[OSD 1・7](https://opensource.org/osd)
