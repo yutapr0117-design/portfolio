@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§7.2　冒認等を理由に移転を受ける真正権利者（合議前の試案・未採番）**
+
+真正権利者への法定移転も §7.2(b) の transferred に含むと、元の無権限者の約束が全面的に及ぶように見える。 同条の移転前の実施者の保護には善意・実施又は準備・事業範囲等の要件があり、相当の対価の問題も残る。 [日本 特許法79条の2](https://laws.e-gov.go.jp/law/334AC0000000121)
+
+英文案（23 語）　`A person recovering title independently of the Dedicator is bound only to the extent the law preserves the prior grant against that person.`
+
+比較　任意の譲受人に対する §7.5 の縛りは維持する。真正権利者の既存の義務を免除しない。　審査の観点　[OSD 7](https://opensource.org/osd)
