@@ -120,3 +120,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§4.3　改変版を元と同じ条件で配布できることを明記する案（合議前の試案・未採番）**<br>incompatible の例だけが示され、改変者が各自の追加分にも同じACDを選べるかが明記されていない。 改変行為と複製物の公衆への頒布は別の支分権として扱われる。OSD第3項は同一条件での頒布可能性を問う。 [EU ソフトウェア指令 第4条1項(b)・(c)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0024)<br>英文案（19 語）　`You may distribute a modified version on these same terms, including by applying this Dedication to Your own changes.`<br>比較　自分の変更への適用は選択であり、他者の追加分を無断で献呈したり、自動的に寄与者になったりしない。　審査の観点　[OSD 3](https://opensource.org/osd)
