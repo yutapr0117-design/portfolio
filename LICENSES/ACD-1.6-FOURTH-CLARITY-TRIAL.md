@@ -120,3 +120,11 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: **変えない** —— 7.6 の約束の相手は *the requester*（許諾を持つ者）で、7.4 が既に 7.6 を名指す（議題 95 の T248 の節で検討した形）。足すと 7.4 の列と別の 2 つ目の名指しになる（LH-25）。
 
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
+
+**§2.2　可搬化された会話記録に他人の発言を含む例（合議前の試案・未採番）**
+
+本人がエクスポートで受け取った記録を一括して公開する。受領権限だけで第三者の発言を献呈できるか。 可搬性は本人が提供したデータに関する一定の処理に限られ、他者の権利や自由を害してはならない。 [EU GDPR 20条1・4項](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679)
+
+英文案（15 語）　`Receipt through a data portability mechanism does not confer authority to license another person’s contributions.`
+
+比較　本人の記述への独立した適用を妨げない。データ取得と著作権許諾の連鎖を別々に追う。　審査の観点　[OSD 8・9](https://opensource.org/osd)
