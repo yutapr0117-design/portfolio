@@ -21,6 +21,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        (k) 草案の CHANGELIST の「## 語数の内訳」が述べる前版の語数と差・束の表の合計・名指した N 束の和・1.0 の語数と差が、
        表と size() の実測に一致すること。束の名前は表で一意で、文が名指す各束は別々の1行へ対応すること
        (2026-11-15・9b。50 が「増えた語の大半」の 263 ≠ 148 + 118 に気付いた) /
+       (m) 作業中の草案の語数 (size()) が CHANGELIST の冊の印 <!-- WORD-CAP: ACD-<版> N --> を超えないこと —— 印が無ければ ADVISORY
+       で名指す (2026-12-13・議題 114・オーナーの依頼 issue 8820・材料は Claude Duet の #8821) /
        (i) AS-OF の「答えていない問い」の行の「**N 件**」が、状態の欄の「**Q1**」「**Q2**」… の数と
        一致し、番号が 1 から N まで欠けず、各件が「；」で終わり、届いた日・`rounds/<file>`（実在）・§（私信の stub を
        指す件は § を書かず「—」）と、
@@ -459,6 +461,19 @@ def run(ctx):
                                     ("1.0 の語数", sn(old_k.group(1)), w_10), ("1.0 からの差", sn(old_k.group(2)) * (1 if old_k.group(3) == "長い" else -1), w_k - w_10)):
                 if got != want:
                     bad.append(f"(k) ACD-{ver_k}-CHANGELIST.md の語数の内訳: {what} {got} / 表と実測から {want}")
+    # (m) 語数の上限 (2026-12-13・議題 114・オーナーの依頼 issue 8820・材料は Claude Duet の #8821): 作業中の草案の語数 (size()・
+    #   草案の冒頭の *This draft* と同じ数え) が CHANGELIST の冊の印 <!-- WORD-CAP: ACD-<版> N --> を超えたら RED。超える隙は errata で開示する。
+    #   印が無い作業中の版は ADVISORY で名指す (無いと黙る gate にしない・次版を開いた日に全員の PR を止めない)
+    import _lib_word_cap as _wc_m
+    bad += [f"(m) word-cap self-test: {_x_m}" for _x_m in (["doctest が失敗"] if __import__("doctest").testmod(_wc_m, verbose=False).failed else [])]
+    if ver_k and drafts_k:
+        _bad_m, _cap_m = _wc_m.problems(ver_k, [text(_p_m) for _p_m in sorted(L.glob(f"ACD-{ver_k}-CHANGELIST*.md"))],
+                                        size(text(drafts_k[0]))[0])
+        bad += [f"(m) {_x_m}" for _x_m in _bad_m]
+        check(_cap_m is not None, f"Check 498 (m) (ADVISORY): ACD-{ver_k} の語数の上限の印が在る ({_cap_m} 語)",
+              f"Check 498 (m) (ADVISORY): ACD-{ver_k} の CHANGELIST の冊に語数の上限の印 <!-- WORD-CAP: ACD-{ver_k} N --> が無い"
+              " —— 議題 114 は作業中の版に上限を置く。印が無いと 498 (m) は上限を照らさない", blocking=False)
+
     # (l) redline を数えたと述べる文 ("Counted on `REDLINE-…`: of ACD-x.y's N clauses, A changed …, B is new … and C are unchanged;
     #   D clauses of 1.0 no longer stand") の数が、その redline の条ごとの見出しから数えた値と一致すること (2026-11-23・cd の依頼)。
     #   redline は凍結どうしの出力だが、make_redline を直して作り直すと数が動く (#3952 で一度作り直した)。against #331 がこの形
