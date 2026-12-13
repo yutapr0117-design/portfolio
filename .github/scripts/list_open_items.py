@@ -20,6 +20,7 @@
   10. SELF-AUDIT の 🔴 の項で「**1.4 草案で閉じた（…）**」の印の無いもの (「**起草では閉じない**」は起草の外として別の状態)、
      試作の文書の「先に登録する反例」で「**反例の結果**」の段の無いもの (印の語は 1c が決めた・2026-11-16)。
   11. --advisory を付けると、consistency を回して ADVISORY の警告を足す (重い・約 2 分)。
+  13. 台帳の閉じた行で、根拠の引用が作業中の草案に無いもの (Check 504 の ADVISORY と同じ数え方・2026-12-13)。
   12. GitHub で開いている issue と PR (gh で読む・2026-12-10 のオーナーの依頼「issue も PR も常に 0 に」)。gh が無いか
      認証が無い所 (CI) では「数えていない」と 1 行で名指す (0 と言わない)。
 **担当の候補** は役の名で出す (目安): 本文・ドシエ (register と B と反例)・統合 (入口と手順)・採掘 (未読と合成)・機械層。
@@ -480,6 +481,32 @@ ROLE_OF = {"1c": "本文", "30": "ドシエ", "50": "統合", "2f": "採掘", "9
 _ROLE_RE = re.compile(r"(?<![0-9A-Za-z#§.])(" + "|".join(ROLE_OF) + r")(?![0-9A-Za-z.])")
 
 
+def closed_basis_items() -> list[tuple[str, str, str, str]]:
+    """台帳の「閉じた」行のうち、根拠の引用 (「**根拠**:」の後の *"…"*) が作業中の草案に無い行 (Check 504 の ADVISORY の枝と同じ数え方・
+    2026-12-13・統合とドシエ): 採用の PR は台帳の便を後に回すので、便が来ないと外れが残る —— heartbeat の 1 回の一覧で見えるように。"""
+    from moved_clauses import clauses, working_draft
+    from _lib_legal_holes import closed_basis_missing, ledger_text
+    draft = working_draft()
+    ver = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", draft.name).group(1)
+    rows = []
+    for x in closed_basis_missing(ledger_text(L, ver), clauses(draft.read_text(encoding="utf-8"))):
+        lh, quote = x.split(":", 1)[0], x.split(":", 1)[1].strip()
+        rows.append((lh, "閉じた根拠の引用が草案に無い", f"{quote[:80]} —— {gone_in(quote, draft)}", "ドシエ (根拠の引用を採用の語へ当て直す)"))
+    return rows
+
+
+def gone_in(quote: str, draft: Path) -> str:
+    """引用の頭の 3 語が草案から消えた直近の commit (統合の依頼: 採用の merge の後・台帳の便の前の「当て直し待ち」と、放置された外れを
+    見分ける手がかり)。草案は折り返すので頭の 3 語だけを `git log -S` に渡す。浅い clone (CI) や見つからないときは「経緯不明」。"""
+    import subprocess
+    words = re.findall(r"[A-Za-z0-9'()\-]+", quote.strip("*\" "))[:3]
+    if len(words) < 3:
+        return "経緯不明"
+    cp = subprocess.run(["git", "log", "-1", "-S", " ".join(words), "--format=%h %cs %s", "--", str(draft.relative_to(ROOT))],
+                        cwd=ROOT, capture_output=True, text=True)
+    return f"消えた commit {cp.stdout.strip()[:70]}" if cp.returncode == 0 and cp.stdout.strip() else "経緯不明"
+
+
 def github_rows(issues: list[dict], prs: list[dict]) -> list[tuple[str, str, str, str]]:
     """gh の JSON (issue: number・title、PR: number・title・headRefName) を一覧の行にする。担当の候補は branch の頭 (役の名でなく
     作った人の印 —— セッションの名は替わるので、統合が読み替える)。
@@ -592,6 +619,7 @@ def main(argv: list[str]) -> int:
               ("オーナーにしかできない行為", owner_items()), ("法律家と実務家への問い（未回答）", question_items()),
               ("法的解釈の台帳で手を打てる行（§18 の法源・② の未着手・③ の行き先なし、§19 の開いている試作）", legal_uncertainty_items()),
               ("閉じた印の無い SELF-AUDIT の 🔴 と、答えの記録の無い先に登録した反例", candidate_items()),
+              ("台帳の閉じた行で、根拠の引用が草案に無いもの（Check 504 の ADVISORY・ドシエの便で当て直す）", closed_basis_items()),
               ("GitHub で開いている issue と PR（オーナーの依頼: 常に 0）", github_items())]
     if advisory is not None:
         groups.append(("ADVISORY の警告", advisory))
