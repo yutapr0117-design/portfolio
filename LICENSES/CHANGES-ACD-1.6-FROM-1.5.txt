@@ -593,8 +593,8 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 2.4: each person holds these licences directly from the Dedicator
       (trial T336). (+1 words.)
 
-    * Section 7.1: the words "and that reliance is its purpose" are removed, so
-      that Section 2.2 states the only purpose of this Dedication (trial T337).
-      (-6 words.)
+    * Section 7.1: it no longer states that reliance is the purpose of this
+      Dedication, so that Section 2.2 states its only purpose (trial T337). (-6
+      words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5636 words, 54 clauses.
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5640 words, 54 clauses.
