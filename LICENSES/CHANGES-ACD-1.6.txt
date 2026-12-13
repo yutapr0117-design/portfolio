@@ -775,6 +775,18 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Section 8.1 applies to the fullest extent the law permits; and Section
        2.7 names limitation. Wider for recipients.
 
+   1.6-88. Six long sentences are split, without change of effect (Sections 1.5,
+       2.1, 2.5(a), 6.1, 9.2, and the example notice in Section 10.1); Section
+       2.4 says that each person holds these licences directly from the
+       Dedicator, so that the rule of Section 1.12 that a person includes an
+       entity applies to it; and Section 7.1 no longer states a second purpose
+       of this Dedication, so that Section 2.2 states the only one. Section 7.1
+       still says that the Dedicator makes the Dedication intending that others
+       rely on it, which is the reliance Section 8.1 refers to. The same in
+       effect for recipients. Whether "anyone", "everyone", "someone", and
+       "whoever" include an entity is not stated (disclosed in the list of known
+       limits of this version).
+
   Still open in this draft: E6, E10, E94, and E106 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 

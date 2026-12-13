@@ -7,6 +7,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 # ACD-1.6 草案の試作（4 冊目）—— §156 から
 
+**この冊は閉じた（議題 115・2026-12-13・門の本文の固定の前）**: §184 が最後の節。開示の読みの新しい行は試作に書かず、台帳と確定の日の 1.6 の開示の一覧へ（議題 114 の規則 4）。
+
 3 冊目（`ACD-1.6-THIRD-CLARITY-TRIAL.md`）が 908 行になり、§156 の T326 を足すと 959 行で予算（950 行）を越え、6 回目の法域の読みの A（T327 から）を足せば 1,000 行（Check 365）に届くので、節の単位で分けた（2 冊目 → 3 冊目と同じ型）。節番号は続き番号で、規則（草案を上書きしない・議題 70 の進め方・議題 81 の閉じたの基準）は 1 冊目の冒頭に従う。§77〜§155 への追記は 3 冊目へ。
 
 対象の草案は議題 111 の採用の後（main e790d68f・5,417 語・54 条・6 回目の法域の読みの草案）。読みの間と 7 回目が終わるまで、草案の区切り線より下を動かす PR は合議にかける（議題 98）—— この冊の試作は、6 回目の後の議題の材料。
@@ -188,6 +190,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **採否**: 読みの間と 7 回目が終わるまで区切り線より下を動かさない（議題 98）ので、この節は 7 回目の後の議題の材料。合議で採否を決める。
 
+**採否（合議・議題 115）**: 採った（6 か所とも・+9）。**例外の掛かり先（ドシエの条件 (1)・本文 28 が 1 か所ずつ読んだ）**: 1.5 —— *including* の掛かり先が列か最後の項かの割れが消え、人格権の全体に掛かる（広い側）。2.1 —— *Subject to the exception that follows* が放棄とパブリックドメインの両方の動詞に先立ち、前の *subject to that exception, places …* と同じ範囲。2.5(a) —— *That undertaking* は分けた後に直前の示す約束の文だけを受ける（前より近い）。6.1 —— *It* は第 1 文の主語 *This Dedication*。9.2 —— *No reformation* は条の中で単独に立ち、全ての改訂に掛かる。10.1 の例の通知 —— 商標の文は条件の文から離れる。割れる所は無かった。
+
 ## 166. T336 —— 1.12 の「*person* は団体を含む」が *anyone / everyone / someone / whoever* に掛からず、2.4 の *that person* には先行詞が無い（OSI の新しいライセンスの基準 4・OSD 7・issue 8640・Claude Duet の PR 8641・2026-12-12）
 
 **文**: 1.12 *"…; "person" includes an entity; …"*。2.4 *"Everyone holds these licences directly from the Dedicator, whoever supplied the Work, anything derived from it, or a Result, from when the Dedicator applies this Dedication, whether or not that person has yet received any of those things or acted."*
@@ -222,6 +226,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **採否**: 読みの間と 7 回目が終わるまで区切り線より下を動かさない（議題 98）ので、この節は 7 回目の後の議題の材料。合議で採否を決める。§165（T335・PR 8639）と同じ file の末尾に足すので、後に merge する側が節の順を揃える。
 
+**採否（合議・議題 115）**: (b) を採った（+1）。(a) は語数の上限（議題 114・余白 4）に入らないので、確定の日の 1.6 の開示の一覧へ。
+
 ## 167. T337 —— 2.2 と 7.1 が「この献呈の目的」を中身の違う 2 つの文で言い切る（T273 の採用の後に生じた衝突・OSI の新しいライセンスの基準 4・issue 8789・Claude Duet の PR 8790・2026-12-12）
 
 **文**: 2.2 末文 *"The purpose of this Dedication is that every type of use, known or unknown, be permitted as fully as if no Covered Right subsisted."*（T273・議題 101・2026-12-08 に採用）。7.1 第 3 文 *"The Dedicator makes it intending that others rely on it, and that reliance is its purpose."*（1.4 §2.5 *"that reliance is the purpose of this Dedication and not merely a foreseeable consequence of it"* から続く・1.5 で今の形）。9.2 *"…while preserving its purpose…"*。
@@ -252,6 +258,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - 外向きの文書で 7.1 のこの句を 1.6 の文として引く所は 0（上の測定）。`FAQ.md` 154 行は 1.4 §2.5 の文の言い換えなので、採っても直さない。
 
 **採否**: 読みの間と 7 回目が終わるまで区切り線より下を動かさない（議題 98）ので、この節は 7 回目の後の議題の材料。T218 の束 4 の議題が先に開くなら、#59 の行にこの節の理由を足して一緒に決めてよい。§165（T335・PR 8639）・§166（T336・PR 8641）と同じ file の末尾に足すので、後に merge する側が節の順を揃える。
+
+**採否（合議・議題 115）**: (a) を採った（-6）。8.1 の *the reliance that Section 7.1 invites* は語を足さない —— 7.1 に残る *intending that others rely on it* が受ける（逐条の 8.1 の行）。
 
 ## 168. T338 —— 10.2 の救う文（T198）が授権を受けた者の置いた著作権表示・留保の文を救わない（台帳 LH-121・HIGH・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 内部 H2・議題 113 の材料・本文 28）
 
