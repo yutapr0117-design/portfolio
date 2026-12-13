@@ -555,9 +555,10 @@ Short identifier: ACD-1.6
            is, without warranty, and each Dedicator's liability is excluded or
            limited (Section 8). Material submitted for inclusion in this work is
            dedicated under ACD-1.6, including its patent licence. This notice
-           summarises; the full text governs. Full text: <location of this file>
-           SPDX-License-Identifier: ACD-1.6 (LicenseRef-ACD-1.6 while not on the
-           SPDX License List)
+           summarises; the full text governs.
+           Full text: <location of this file>
+           SPDX-License-Identifier: ACD-1.6
+           (LicenseRef-ACD-1.6 while not on the SPDX License List)
 
   10.2 A person applies this Dedication to material only when that person, or
        another with that person's authority, makes the material available, with
