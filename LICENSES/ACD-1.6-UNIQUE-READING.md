@@ -227,7 +227,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 - §7.4（T208） | 別の読み: 10.4 の示す約束を怠られた受け手が、約束の相手でないので献呈者に何も求められない | 一意 | 根拠: *"and the undertakings in Sections 2.5(a) and 10.4, as intended beneficiaries"* —— 受け手は受益者として依拠する（救済は 8.2 に服し、履行の命令は 19.11 の T266 の行）
 - §5.4(d)（T231） | 別の読み: *asked of the person submitting it* が条件でなく Contribution に掛かり、提出者に求めない条件まで除外に入る | 一意 | 根拠: *"(d) a term, asked of the person submitting a Contribution, about that Contribution"* —— 掛かりの句を例外の前に置いた
-- §2.1（T233・T280） | 別の読み: 共有の持分の放棄が他の共有者の持分を強める（民法 255 条の型）／持分を除いて放棄しつつ Work の全体を公有に置くと言う | 一意 | 根拠: *"except a share in a co-owned right whose surrender would pass to another holder"* と *"and, subject to that exception, places the Work in the public domain"* —— 持分の終わりは 19.16 の T314 の行
+- §2.1（T233・T280） | 別の読み: 共有の持分の放棄が他の共有者の持分を強める（民法 255 条の型）／持分を除いて放棄しつつ Work の全体を公有に置くと言う | 一意 | 根拠: *"except a share in a co-owned right whose surrender would pass to another holder"*（T335 の前の語） と *"and, subject to that exception, places the Work in the public domain"*（T335 の前の語） —— 持分の終わりは 19.16 の T314 の行
 - §10.4（T234） | 別の読み: 寄与者の提出は書面と署名を欠き、方式を求める法の下で献呈が効かない | 法の側 | 根拠: *"A person who submits a Contribution adopts the notice of the place to which it is submitted, and the submission, as that person's signature"* —— 満たすかは各法の方式が決める（10.2 の T201 の行と同じ型・jurisdictions）
 - §8.1（T236） | 別の読み: 限りの無い否認が、消費者の法（英 CRA・豪 ACL）の下で条ごと効かない | 法の側 | 根拠: *"TO THE FULLEST EXTENT THE LAW PERMITS, THE WORK IS PROVIDED"* —— 否認は法の許す範囲で効き、その外は 9.2 が受ける（消費者の法で否認がどこまで効くかは QUESTIONS の問い 9）
 - §5.4(b)（T238） | 別の読み: 除外が 6.3 の外の虚偽の言明の請求まで外す | 一意 | 根拠: *"(b) a claim for a false statement or representation that Section 6.3 describes"*
@@ -244,7 +244,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §1.12（T263） | 別の読み: 引用符つきの *"Use"* は定義語で、2.5 の小文字の *use* は別の狭い意味 | 一意 | 根拠: *"In this Dedication, use of the Work or of a Result includes every act that Section 2.2 or 2.3 names."* —— 引用符を外して 1 つの語にした
 - §2.3(a)（T274） | 別の読み: 他の装置やソフトとの組み合わせで初めて侵害する請求項が、許諾の外 | 一意 | 根拠: *"alone or combined with material with which it is designed, documented, or reasonably expected to be used"*
 - §6.1（T278） | 別の読み: 「献呈者以外の者の権利に影響しない」が、2.5(d) の献呈者を通して持つ者の請求の約束を打ち消す | 一意 | 根拠: *"except as Sections 2.3, 2.5(d), and 7.2 state"*（今の語）
-- §9.2（T281） | 別の読み: 最小の改訂が許しを狭め、4.1 の「どの理由でも狭まらない」と張る | 一意 | 根拠: *"but no reformation narrows a permission given to You beyond what that jurisdiction requires"*
+- §9.2（T281） | 別の読み: 最小の改訂が許しを狭め、4.1 の「どの理由でも狭まらない」と張る | 一意 | 根拠: *"but no reformation narrows a permission given to You beyond what that jurisdiction requires"*（T335 の前の語）
 - §7.2(b)（T284） | 別の読み: 担保権者が担保を実行して権利を得ても縛られない（7.5 は担保の設定を名指す） | 一意 | 根拠: *"or in whose favour a security interest in it is granted, if that person becomes entitled to enforce it"*
 
 ### 19.21 法の隙の読み 7 回目・読みの回の外・外の材料（議題 113・本文 28）
