@@ -50,12 +50,12 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.4（T195） | 別の読み: *"any of those things"* が許諾を指す | 一意 | 根拠: 2.4 の *"whether or not that person has yet received any of those things or acted"* —— *those things* は同じ文の *"the Work, anything derived from it, or a Result"* を受ける（許諾は *these licences*・採掘）
 - §2.4（T195） | 別の読み: 適用の後に生まれた人や会社にも、適用の時に許諾が生じた | 法の側 | 根拠: 居なかった者に許諾が生じたと言えるかは法域が決め（特許法 99 条の「発生後に取得した者」の物差し）、その者を守るのは 7.5 の約束（7.4 の受益者として・議題 88 で 7.2 の末から分けた・ドシエ・jurisdictions）
 - §7.4（T195） | 別の読み: 新しい 2.4 の *Everyone* が受益者になり、何も受け取っていない者も約束を援用できる | 一意 | 根拠: 7.4 の *"anyone who receives the Work, anything derived from it, or a Result"* —— 受益者は列で名指し、2.4 を指さない（機械層）。議題 89 で列に *"anyone who obtains, directly or indirectly, anything made by an act that Section 2.3 describes"* を足した（T215 の項 B）—— これも列で、2.4 を指さない
-- §8.2(c)（T195） | 別の読み: 7.5 の約束の違反の責任は、主張・行使でないので制限の内 | 一意 | 根拠: 8.2(c) の *"or for a transfer, exclusive licence, or security interest, in each case granted in breach of Section 7.5"*（*in each case* で 3 つ全部に掛ける —— 機械層）（機械層の L3）
+- §8.2(c)（T195） | 別の読み: 7.5 の約束の違反の責任は、主張・行使でないので制限の内 | 一意 | 根拠: 8.2(c) の *"or for a transfer, exclusive licence, or security interest, in each case granted in breach of Section 7.5"*（T368 の前の語）（*in each case* で 3 つ全部に掛ける —— 機械層）（機械層の L3）
 - §1.11（T196） | 別の読み: 場の通知がこの献呈を名指すだけで、提出が献呈されると言わない場への提出も Contribution | 一意 | 根拠: 1.11 の *"that states that material submitted for inclusion is dedicated under this Dedication and that this includes its patent licence"*（議題 94 の T230 で明示に・議題 97 の T254 で *a notice* と *that states* の間に通知の時が入った）
 - §10.2（T198） | 別の読み: 他人が置いた「All rights reserved」の表示も、何も他の条件に置かない | 一意 | 根拠: 10.2 の *"that the Dedicator placed"* —— 献呈者が置いた表示だけ（他人の表示は 6.1 の他人の権利の側・ドシエ）
 - §1.3（T199） | 別の読み: 従業員の OSS 寄与を許す一般の方針が、特許を含む献呈の授権になる | 法の側 | 根拠: 1.3 の *"with that person's authority"* は授権の在る時だけで、授権の中身（特許に及ぶか）は事実と法の問い。表見代理は本文が決めない（ドシエ・jurisdictions）
 - §10.2（T201） | 別の読み: 署名として採る文が、方式の法の求める書面を満たす | 法の側 | 根拠: 10.2 の *"to the extent the law permits"*（T170 の前の語） —— 満たすかは各法の方式が決める（E-SIGN 7006 条 (5) の *adopted* に揃えた語・民法 550 条は電磁的記録の同視を持たない・jurisdictions）
-- §7.2(b)（T203） | 別の読み: 譲渡の後は 2.5(d) の届く請求でなくなるので、後の持ち主は縛られない | 一意 | 根拠: 7.2(b) の *"a right on which rested, when it was transferred or licensed, a claim that Section 2.5(d) reaches"* —— 譲渡・許諾の時に届いていたかで決める（機械層）
+- §7.2(b)（T203） | 別の読み: 譲渡の後は 2.5(d) の届く請求でなくなるので、後の持ち主は縛られない | 一意 | 根拠: 7.2(b) の *"a right on which rested, when it was transferred or licensed, a claim that Section 2.5(d) reaches"*（T363 の前の語） —— 譲渡・許諾の時に届いていたかで決める（機械層）
 - §10.1 の例（T201） | 別の読み: 例の *[Name or pseudonym]* と *[date]* を埋めない通知は、10.1 の通知でない | 一意 | 根拠: 10.1 の *"for example"* —— 例は型で、要件は *"names this Dedication by name and version, or that bears the identifier"* だけ。名と日付は署名と書面の読みを支える任意の語
 - §10.4（T196） | 別の読み: 別段の表示は、寄与の中か一緒に公開した記録の中でなければ効かないので、私信の表示は効かない | 一意 | 根拠: 10.4 の *"states, when it is submitted, in the Contribution or in a record published with it"*（議題 94 の T229 で時の句を前へ） —— 私信だけの表示は、受け手が寄与が外れたかを知れないので、この語で外した（法の隙の読み 1 回目 席 1 H3）
 
@@ -68,7 +68,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 ### 19.7 特許の枝・存続期間・適用の時・10.2 の外形（議題 89・T215・T216・T220・T221・2026-12-05・本文 28）
 
-- §2.3（T215） | 別の読み: 許諾の届く請求項を献呈者が支配するかを、受け手が行為をする時に測る | 一意 | 根拠: 2.3 の *"controls when this Dedication is applied or when the Dedicator later acquires it or at any later time controls it"*（議題 97 の T260 で取り戻しを）—— 時を名指す
+- §2.3（T215） | 別の読み: 許諾の届く請求項を献呈者が支配するかを、受け手が行為をする時に測る | 一意 | 根拠: 2.3 の *"controls when this Dedication is applied or when the Dedicator later acquires it or at any later time controls it"*（T358 の前の語）（議題 97 の T260 で取り戻しを）—— 時を名指す
 - §2.5(b)（T215） | 別の読み: 2.3 の (a)(b) を借りると柱書の支配の限りまで運び、許諾できない請求項が約束からも外れる | 一意 | 根拠: 2.5(b) の *"whether or not the Dedicator controls it"*
 - §2.5(b)（T215 の項 B） | 別の読み: 下流の取得者への約束が、その者の他の製品にまで及ぶ | 一意 | 根拠: 2.5(b) の *"in respect of that thing"*
 - §1.7（T215） | 別の読み: 手放した後も Patent Claim であることが、新しい行為への許諾や、7.2(b) を越えて譲受人への拘束を生む | 一意 | 根拠: 2.3 の許諾は *"controls when this Dedication is applied"* の時に生じ、譲受人を縛るのは 7.2(b) の *"a Patent Claim that Section 2.5(b) reaches"*（T339 の前の語） だけ
@@ -177,7 +177,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.3（T317・T318） | 別の読み: (a) と (b) の両方を要する／所有するが支配しない請求項に許諾が届く | 一意 | 根拠: *"; or (b)"*・*"The licence reaches only a Patent Claim that the Dedicator controls"*
 - §6.1（T319） | 別の読み: 支配だけの請求項の持ち主が 6.1 を盾にする | 一意 | 根拠: *"except as Sections 2.3, 2.5(d), and 7.2 state"* —— 2.5(b) は持ち主の権利に触れないので名指さない
 - §1.6（T320） | 別の読み: 手放した後の権利は Covered Right でなく、2.5(a)・7.2(b) の外 | 一意 | 根拠: *"A right that is a Covered Right when the Dedicator applies this Dedication or at any later time remains one after the Dedicator ceases to hold it"* —— 2.1 の放棄は譲受人の手で新しく効かない（献呈者が持つ時に効く）
-- §10.2（T321） | 別の読み: 代理人の置いた通知が範囲の規則の外 | 一意 | 根拠: *"placed by a Dedicator, or another with the Dedicator's authority"*
+- §10.2（T321） | 別の読み: 代理人の置いた通知が範囲の規則の外 | 一意 | 根拠: *"placed by a Dedicator, or another with the Dedicator's authority"*（T365 の前の語）
 - §1.7（T322） | 別の読み: 適用の時に譲った請求項は「手放した後も Patent Claim」に入らない | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time remains a Patent Claim"*
 - §1.3（T323） | 別の読み: 承継人が承継した物について献呈者になる | 一意 | 根拠: *"makes no person a Dedicator; Section 7.2 states how such a person is bound"*
 - §7.2(b)・§7.5（T325） | 別の読み: 5.6 の不主張の約束が、献呈者がデータベースを譲ると譲受人に届かない | 一意 | 根拠: *"or a right in material that Section 5.6 describes"*（T329 の前の語）・*"to the extent that Section 5.6 states the Dedicator will not assert it"*（T329 の前の語） —— 逆側: 献呈者に重い・データベースの権は EU・英国など限られた法域
@@ -239,7 +239,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §8.2(c)（T249） | 別の読み: 8.2(c) の語（条件を課す）と 5.1 の語（義務）がずれ、5.1 に反して義務を課した責任が制限の内に入る | 一意 | 根拠: *"for imposing an obligation in breach of Section 5.1"*（T342 の前の語）
 - §2.6（T251） | 別の読み: 同意の列に名を示さないことが無く、氏名表示権への同意が列の外 | 一意 | 根拠: *"including omitting the author's name, modification, translation"* —— *misstating* は入れない（6.3・5.4(b) の虚偽の表示の除外と張る）
 - §7.5（T255） | 別の読み: 約束の目的に 2.5(d) の請求が載る権利が無く、その権利を譲ると約束が切れる | 一意 | 根拠: *"or a right on which rests, when it is transferred or licensed, a claim that Section 2.5(d) reaches"* —— 時点は譲る時
-- §10.2（T256） | 別の読み: 献呈者の授権を受けた者が置いた狭い通知は、献呈者の通知に数えない | 一意 | 根拠: *"a narrower notice that the Dedicator, or another with the Dedicator's authority, placed"*
+- §10.2（T256） | 別の読み: 献呈者の授権を受けた者が置いた狭い通知は、献呈者の通知に数えない | 一意 | 根拠: *"a narrower notice that the Dedicator, or another with the Dedicator's authority, placed"*（T365 の前の語）
 - §2.5 末文（T259） | 別の読み: 助力の限りの契約を、献呈の後に改めた形で量る（後の改訂で約束を狭められる） | 一意 | 根拠: *"as that contract stood when the Dedicator applied this Dedication"*
 - §1.12（T263） | 別の読み: 引用符つきの *"Use"* は定義語で、2.5 の小文字の *use* は別の狭い意味 | 一意 | 根拠: *"In this Dedication, use of the Work or of a Result includes every act that Section 2.2 or 2.3 names."* —— 引用符を外して 1 つの語にした
 - §2.3(a)（T274） | 別の読み: 他の装置やソフトとの組み合わせで初めて侵害する請求項が、許諾の外 | 一意 | 根拠: *"alone or combined with material with which it is designed, documented, or reasonably expected to be used"*
@@ -249,7 +249,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 ### 19.21 法の隙の読み 7 回目・読みの回の外・外の材料（議題 113・本文 28）
 
-- §10.2（T338） | 別の読み: 権限の無い者が置いた通知が献呈を救う | 一意 | 根拠: *"that the Dedicator, or another with the Dedicator's authority, placed"*
+- §10.2（T338） | 別の読み: 権限の無い者が置いた通知が献呈を救う | 一意 | 根拠: *"that the Dedicator, or another with the Dedicator's authority, placed"*（T365 の前の語）
 - §7.2(b)・§7.5（T339） | 別の読み: 特許の譲受人が Patent Claim の数えの外の請求で縛られない | 一意 | 根拠: *"a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches"* —— 両方に同じ句。公開された出願の仮の権利は errata で開示（LH-117）
 - §1.11（T340） | 別の読み: 私信で「討議だけ」と言えば外せる | 一意 | 根拠: *"if it is marked, when it is sent, in the material or in a record published with it, as being for discussion only"*
 - §1.12（T341） | 別の読み: 請求項の無い登録意匠が 2.3 の許諾に入らない | 法の側 | 根拠: *"and the design that a registered design protects is its claim"* —— 語の上は一意。登録意匠を特許と同じ枠で扱うことを各法域が受けるかは法の層（行き先: jurisdictions §5 の登録意匠の段）
@@ -274,4 +274,18 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §10.1（T335） | 別の読み: 例の通知の商標の文が条件の文の一部に読める | 一意 | 根拠: *"Trademarks, other rights in names, and rights of privacy, publicity, personality, and data protection are not granted"* —— 独立の文
 - §2.4（T336） | 別の読み: *that person* の先行詞が供給した者（*whoever*）になる | 一意 | 根拠: *"Each person holds these licences directly from the Dedicator"*
 - §7.1（T337） | 別の読み: 依拠が献呈の目的で、目的の法理（UrhG 31 条 5 項の型）が依拠された利用へ範囲を寄せる | 一意 | 根拠: *"The Dedicator makes it intending that others rely on it."* —— 目的を言い切る文は 2.2 だけ
+
+### 19.23 同じ効果のまま短くする（議題 116・オーナー 2026-12-14・本文 28）
+
+- §1.2（T355） | 別の読み: 例示が消えて、データや媒体が Work に入るかが分からない | 一意 | 根拠: *"in any medium and form, and every separable part of it"*
+- §1.6（T356） | 別の読み: 将来の権利が Covered Rights に入らない | 一意 | 根拠: *"holds or may come to hold"*・*"whether or not presently known or subsisting"*
+- §2.3（T358） | 別の読み: 後に得た請求項が許諾の外 | 一意 | 根拠: *"controls when this Dedication is applied or at any later time"*
+- §2.3(b)（T369） | 別の読み: *by processing* が *extracted* にも掛かり、手で取り出した特徴が外れる | 一意 | 根拠: *"that is extracted from its content, or that is learned from its content by processing it alone or with other material"* —— 別の節
+- §2.5(b)（T359） | 別の読み: 2 つ目の請求の肢に 2.3 の限りが掛からない | 一意 | 根拠: *"and that such an act would infringe as Section 2.3 states"*
+- §5.2（T367） | 別の読み: 放棄の主体が献呈そのもの | 一意 | 根拠: *"The Dedicator waives any power under such a law"*
+- §5.6（T362） | 別の読み: 回避の放棄が手段を問う | 一意 | 根拠: *"to the extent the circumvention is done in order to exercise"*
+- §7.2(b)（T363） | 別の読み: 7.5 の現在形で、7.2(b) の過去の譲渡の時の請求が外れる | 一意 | 根拠: *"a right or claim that Section 7.5 describes"* —— 7.5 の *when it is transferred* は 7.2(b) の譲渡の時に当たる
+- §8.2(c)（T368） | 別の読み: 他人に主張させた責任が制限の内に入る | 一意 | 根拠: *"liability for asserting a claim or exercising a right, or, other than as the law requires, authorising or assisting another person to do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6"* —— 行為の列は前のまま
+- §10.2（T365） | 別の読み: 授権を受けた者の置いた通知が条の途中の文に入らない | 一意 | 根拠: *"In Section 10.2, a notice placed with a Dedicator's authority is placed by that Dedicator."*
+- §10.4（T366） | 別の読み: 作って提出した者が献呈者にならない | 一意 | 根拠: *"Each person on whose authority, the submitter's own included, a Contribution is submitted"*
 

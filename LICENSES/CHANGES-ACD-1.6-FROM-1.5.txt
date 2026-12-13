@@ -597,4 +597,41 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       Dedication, so that Section 2.2 states its only purpose (trial T337). (-6
       words.)
 
+    * Section 1.2: the list of examples of a separable part is removed (trial
+      T355). (-6 words.)
+
+    * Section 1.6: the words "now or in future" are removed, the rest of the
+      sentence reaching future rights (trial T356). (-4 words.)
+
+    * Section 2.3: the time of a later acquisition is no longer named apart from
+      any later time (trial T358). (-9 words.)
+
+    * Section 2.5(b): the second reference to paragraphs (a) and (b) of Section
+      2.3 is shortened to Section 2.3 (trial T359). (-5 words.)
+
+    * Section 5.6: the waiver of a power under a law on circumvention is
+      reworded (trial T362). (-1 words.)
+
+    * Section 7.2(b): the list of rights and claims refers to the list in
+      Section 7.5 instead of repeating it (trial T363). (-49 words.)
+
+    * Section 10.2: a notice placed with a Dedicator's authority is placed by
+      that Dedicator, stated once at the end of the section (trial T365). (-9
+      words.)
+
+    * Section 10.4: the first sentence names each person on whose authority, the
+      submitter's own included, a Contribution is submitted (trial T366). (-8
+      words.)
+
+    * Section 5.2: the long second sentence is split in two (trial T367). (+1
+      words.)
+
+    * Section 8.2(c): the liability for imposing a condition, making a
+      Reservation, or a transfer in breach of the Dedication is named as a
+      breach of a covenant in Section 3.1, 5.1, or 7.5 (trial T368). (-26
+      words.)
+
+    * Section 2.3(b): processing the Work with other material is named in one
+      word fewer (trial T369). (-1 words.)
+
     * ACD-1.5: 3479 words, 52 clauses. This draft: 5640 words, 54 clauses.
