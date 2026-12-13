@@ -124,3 +124,20 @@ def run_antecedent(check, _flat468ab) -> None:
          "*everyone* / *anyone* を *that person* で受けると、1.12 の *\"person\" includes an entity* が及ぶかで読みが割れる (issue 8640)"),
         blocking=False,
     )
+
+
+def run_purpose(check, _flat468ab) -> None:
+    """Check 468ak (ADVISORY): 献呈の目的を言い切る句が 1 つの条だけに在る (scan_draft_ambiguity の (x))。自己対照つき。"""
+    from scan_draft_ambiguity import purpose_declarations
+    ctl = (len(purpose_declarations({"2.2": "The purpose of this Dedication is x.", "7.1": "that reliance is its purpose."})) == 2
+           and purpose_declarations({"9.2": "while preserving its purpose."}) == [])
+    hits = purpose_declarations(_flat468ab)
+    clauses_ = sorted({k for k, _p in hits})
+    check(
+        ctl and len(clauses_) <= 1,
+        f"Check 468ak: 献呈の目的を言い切る句は {len(clauses_)} つの条だけに在る {clauses_}",
+        ("Check 468ak (ADVISORY): 自己対照が通らない —— purpose_declarations の読み方が壊れた" if not ctl else
+         f"Check 468ak (ADVISORY): 献呈の目的を言い切る句が {len(clauses_)} つの条に在る: {hits} —— 中身の違う 2 つの *the purpose* が残り、"
+         "全ての語に意味を与える読み (against #337) では両方を活かさねばならない。1 つの目的の文へ寄せる (issue 8789)"),
+        blocking=False,
+    )
