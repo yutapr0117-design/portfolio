@@ -68,7 +68,9 @@ TOPICS = {  # 束の名 → 語形の正規表現 (採掘の献策 2026-12-04 �
     "保証": r"\b(?:warrant\w*|WARRANT\w*|representations?\b|REPRESENTATIONS?)",
 }
 REF = re.compile(r"\bSections?\s+(\d+(?:\.\d+)?(?:\([a-z]\))?(?:(?:,\s*|\s+(?:and|or|to)\s+)\d+(?:\.\d+)?(?:\([a-z]\))?)*)")
-CONTENT = re.compile(r"\b(?:[Tt]he|[Aa]ny|[Aa]|[Ee]ach)\s+((?:[a-z]+\s+)?[a-z]+)\s+(?:in|under|of|granted by|given by|made by|that)\s+Section\s+(\d+\.\d+)(?:\([a-z]\))?(?!\s+(?:reaches|describes|names|binds|states|gives|makes))")
+CONTENT = re.compile(r"\b(?:[Tt]he|[Aa]ny|[Aa]|[Ee]ach)\s+((?:[a-z]+\s+)?[a-z]+)\s+(?:in|under|of|granted by|given by|made by|that)\s+Sections?\s+(\d+\.\d+(?:\([a-z]\))?(?:(?:,\s*|,?\s+(?:and|or)\s+)\d+\.\d+(?:\([a-z]\))?)*)(?!\s+(?:reaches|describes|names|binds|states|gives|makes))")
+# 列の全部の条を見る (2026-12-14・議題 116 の T368 (c) の測り: *a covenant in Section 3.1, 5.1, or 7.5* の頭の条だけを見て、(i) の
+#   *… in Section 2.5, 3.1, …* では 3.1 を見ずに黙った)。複数形 *Sections* の列も読む
 ABSTRACT = {"purposes", "purpose", "terms", "clarification", "effect", "meaning", "application", "scope", "extent", "operation",
             "words", "text", "reading", "rest", "remainder", "part", "parts", "breach", "breaches", "violation",
             "sentence", "sentences", "paragraph", "paragraphs", "clause", "clauses", "list"}  # 「the last sentence of Section 7.2」は条の部分を名指す  # 「a breach of Section 3.1」は条の違反  # 「the terms of Section N」は条の中の語を名指さない
@@ -262,7 +264,8 @@ def scan(text: str) -> dict[str, list]:
                 elif ref.isdigit() and ref not in secs:
                     out["C"].append((key, f"Section {ref}", "節が無い"))
         for m in CONTENT.finditer(t):
-            noun, target = m.group(1), m.group(2)
+          noun = m.group(1)
+          for target in re.findall(r"\d+\.\d+", m.group(2)):
             words = noun.split()
             head = words[0] if len(words) == 2 and words[1].endswith("ed") else words[-1]  # 「identifiers named in」の named は名詞でない
             stem = re.sub(r"(?:ers|er|ions|ion|ings|ing|ed|s)$", "", head) if len(head) > 5 else head  # waiver → waiv (waives に当たる)
@@ -487,6 +490,10 @@ def selftest_errors() -> list[str]:
         errs.append(f"(C) 宙づり: {whys}")
     if not any(t == "2.1" and "covenant" in s for _k, s, t in res["D"]):
         errs.append(f"(D) 名指した条の名詞: {res['D']}")
+    # 列の 2 番目以降の条も見る (2026-12-14): 「the licence in Sections 2.1 and 3.1」は 2.1 に licence が在り 3.1 に無い
+    lst = scan(text.replace("This Dedication gives nothing by implication.", "This Dedication gives nothing by implication; the licence in Sections 2.1 and 3.4 stands."))
+    if [(k, tg) for k, _s, tg in lst["D"] if "Sections 2.1 and 3.4" in _s] != [("3.1", "3.4")]:
+        errs.append(f"(D) 列の 2 番目以降の条: {lst['D']}")
     if not any(scope == "全体" for _k, scope, _t, _s in res["E"]) or "互いに相手の条を名指す優先の対: [('2.1', '2.2')]" not in render(Path("x"), res):
         errs.append(f"(E) 優先の文: {res['E']}")
     if sorted({w for _k, term, w in res["G"] if term == "Work"}) != ["work"]:
@@ -560,7 +567,7 @@ def main(argv: list[str]) -> int:
         errs = selftest_errors()
         for e in errs:
             print(e, file=sys.stderr)
-        print(f"draft integrity self-test: {24 - len(errs)} passed / 24")
+        print(f"draft integrity self-test: {25 - len(errs)} passed / 25")
         return 1 if errs else 0
     args = [a for a in argv if not a.startswith("--")]
     path = Path(args[0]) if args else working_draft()
