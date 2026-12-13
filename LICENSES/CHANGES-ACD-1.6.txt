@@ -736,6 +736,45 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        the Work includes a number or code representing it (Section 5.2). Wider
        for recipients; slightly heavier for the Dedicator.
 
+   1.6-84. Section 1.12 counts a registered design as a patent and the design it
+       protects as its claim, so that a registered design with no claims is
+       excluded from the Dedication by Section 1.6 and licensed by Section 2.3;
+       Sections 7.2(b) and 7.5 bind a successor as to a claim of a patent, or a
+       right to enforce one, that Section 2.5(b) reaches; and Section 5.4(a)
+       refers to what Sections 2.3 and 2.5(b) reach. Wider for recipients. A
+       claim based on a published application before grant is not yet named
+       (disclosed in the errata).
+
+   1.6-85. Sections 4.1, 4.4 and 5.1 reach anything derived from the Work, as
+       Sections 2.4 and 9.1 do; Sections 5.1 and 8.2(c) refer to a condition,
+       obligation, or restriction; Section 5.4(a) also excludes an obligation
+       not to retain a notice, omit attribution, or make nominative reference;
+       and Section 5.4(c) refers to a payment for a copy that the Dedicator
+       provides or for a service of the Dedicator, in either case not for
+       permission to use the Work. Wider for recipients; heavier for a Dedicator
+       who would add terms. A term of a service that limits only the rate or
+       technical means of obtaining a copy of the Work is not yet addressed
+       (disclosed in the list of known limits of this version).
+
+   1.6-86. A notice saves the Dedication under Section 10.2 only if the
+       Dedicator, or another with the Dedicator's authority, placed it; material
+       is excluded as being for discussion only if it is so marked when it is
+       sent (Section 1.11); and where material is excluded only as to some
+       persons, the Dedicator also identifies whether any of them is not
+       identified (Section 10.4), so that recipients can tell that material is
+       excluded as to a person on whose authority it was marked, such as an
+       employer. Heavier for contributors and the Dedicator; clearer for
+       recipients.
+
+   1.6-87. The waiver of a power to forbid circumvention in Section 5.6 reaches
+       circumvention done in order to exercise, as to what is the Work, a
+       permission this Dedication gives, in place of the words of GPL-3.0,
+       LGPL-3.0 and AGPL-3.0 (effected by exercising), so that the waiver also
+       works where a measure encloses the Work with other material; a response
+       that proposes different terms does not end the offer in Section 4.2;
+       Section 8.1 applies to the fullest extent the law permits; and Section
+       2.7 names limitation. Wider for recipients.
+
   Still open in this draft: E6, E10, and E94 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 

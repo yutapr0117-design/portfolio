@@ -537,4 +537,53 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       by the name, pseudonym, or other identifier under which they submitted the
       material (trial T333). (+48 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5511 words, 54 clauses.
+    * Section 10.2: a notice saves the Dedication only if the Dedicator, or
+      another with the Dedicator's authority, placed it (trial T338). (+6
+      words.)
+
+    * Sections 7.2(b) and 7.5: a claim of a patent, or a right to enforce one,
+      that Section 2.5(b) reaches is named with a Patent Claim (trial T339).
+      (+24 words.)
+
+    * Section 1.11: material is excluded as being for discussion only if it is
+      so marked when it is sent, in the material or in a record published with
+      it (trial T340). (+16 words.)
+
+    * Section 1.12: "patent" includes a registered design, and the design that
+      it protects is its claim (trial T341). (+15 words.)
+
+    * Sections 5.1 and 8.2(c): a condition, obligation, or restriction, in place
+      of an obligation (trial T342). (+6 words.)
+
+    * Section 5.6: the waiver reaches circumvention done in order to exercise,
+      as to what is the Work, a permission this Dedication gives (trial T344).
+      (+2 words.)
+
+    * Section 5.4(a): a claim for patent infringement outside what Sections 2.3
+      and 2.5(b) reach (trial T345). (+2 words.)
+
+    * Sections 4.1, 4.4 and 5.1: the Work, anything derived from it, or any
+      Result (trial T346). (+9 words.)
+
+    * Section 4.2: a response that proposes different terms does not end the
+      offer (trial T347). (+11 words.)
+
+    * Section 5.4(a): an obligation not to retain a notice, omit attribution, or
+      make nominative reference is excluded with the claim (trial T348). (+10
+      words.)
+
+    * Section 5.4(c): a payment for a copy that the Dedicator provides or for a
+      service of the Dedicator, in either case not for permission to use the
+      Work (trial T349). (+8 words.)
+
+    * Section 8.1: the Dedicator has no duty to maintain, to the fullest extent
+      the law permits (trial T351). (+7 words.)
+
+    * Section 2.7: limitation is named with withdrawal, disclaimer, and covenant
+      (trial T353). (+1 words.)
+
+    * Section 10.4: where material is excluded only as to some persons, the
+      Dedicator also identifies whether any of them is not identified (trial
+      T354). (+8 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5636 words, 54 clauses.
