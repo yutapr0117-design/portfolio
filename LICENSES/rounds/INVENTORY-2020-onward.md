@@ -475,3 +475,6 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-13 | インドの法律 | **観測（印 著作権法 20 条・WIPO Lex の PDF から pdf_text.py で取り出し・外の PR 8655）** | `2026-12-13-in-copyright-act-1957-s20-manuscript-bequest-snapshot.txt` |
 | 2026-12-13 | アンデス共同体の決定 | **観測（アンデス共同体決定 351 号 8〜10 条・WIPO Lex のスペイン語の PDF から pdf_text.py で取り出し・外の PR 8669）** | `2026-12-13-andean-decision-351-arts-8-10-wipo-snapshot.txt` |
 | 2026-12-13 | オーストラリアの法律 | **観測（豪 著作権法 202 条・Compilation No. 65 の Word 文書からスクリプトで取り出し・外の PR 8644）** | `2026-12-13-au-copyright-act-1968-s202-groundless-threats-docx-snapshot.txt` |
+| 2026-12-13 | 米国法典 | **観測（35 U.S.C. §154(d) の仮の権利・Cornell LII・WebFetch の短い逐語の片と要約の注で、全文の写しではない・外の PR 8665）** | `2026-12-13-us-35-usc-154-d-provisional-rights-snapshot.txt` |
+| 2026-12-13 | ドイツの法律 | **観測（BGB 107 条・108 条・gesetze-im-internet・WebFetch の短い逐語の片と要約の注で、全文の写しではない・外の PR 8700）** | `2026-12-13-de-bgb-107-108-minor-consent-snapshot.txt` |
+| 2026-12-13 | EU 規則 | **観測（EU 商標規則 2017/1001 の 14 条の採択時の版・legislation.gov.uk・WebFetch の短い逐語の片と要約の注で、全文の写しではない・外の PR 8781）** | `2026-12-13-eu-eutmr-2017-1001-art14-as-adopted-snapshot.txt` |

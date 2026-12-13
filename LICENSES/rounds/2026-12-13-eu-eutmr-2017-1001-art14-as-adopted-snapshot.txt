@@ -1,0 +1,19 @@
+Source: https://www.legislation.gov.uk/eur/2017/1001/article/14/adopted
+Law: Regulation (EU) 2017/1001 (EU trade mark), as adopted by the EU
+Articles: Article 14 (1 sections below; 3 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-13 02:53:59 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 765ee2460af2ca51e477834f0afbf3337efd369c9ebde4fb382cf1d789ac1d8e (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Regulation (EU) 2017/1001 Article 14 (Limitation of the effects of an EU trade mark) =====
+"(c)the EU trade mark for the purpose of identifying or referring to goods or services as those of the proprietor of that"
+"Paragraph 1 shall only apply where the use made by the third party is in accordance with honest practices"
+"in industrial or commercial matters."
+（注・要約で、法の語ではない）1 項は、EU 商標が、第三者が業として (a) 自然人である第三者の名・住所、(b) 識別力の無い標識か、種類・品質・量・用途・価値・地理的出所・生産の時その他の特徴を示す標識、(c) 商標の持ち主の商品・役務として識別し指し示すための商標（特に付属品・部品など製品の用途を示すのに必要なとき）を使うことを止められない、と言う。(c) の片は始めの 120 字ほどで、残りは写していない。2 項は 2 片で間に語は無い（取得したエージェントの言）。
+（注）legislation.gov.uk の採択時の版（https://www.legislation.gov.uk/eur/2017/1001/article/14/adopted・頁は "as it was originally adopted in the EU" と言う）。"(c)the" の空白の無さは頁のまま。取得は 2026-12-13 02:52:16 UTC から 02:53:59 UTC の間（date -u で挟んだ）。
+（注）読み（外の PR 8781・開け直しの候補・5.4(a)）: 商標の持ち主の商品を指し示すための使用は、公正な慣行に合う限り止められない —— 5.4(a) の名の使用の除外と、出所を示す名の使用（指し示しの使用）の境目の比べ。Gillette（C-228/03）は経路が閉じていて写しが無い。
