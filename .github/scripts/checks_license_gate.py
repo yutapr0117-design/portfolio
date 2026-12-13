@@ -12,6 +12,16 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
        504b は、EFFECT-DIFF の印の high が通る条件と、現行の門に反する再読・印の更新を診断が勧めないことを作り物で当てる。
        **逆側**: 誤字 1 つの直しでも日数が数え直しになる (丁の趣旨)。印の since だけを昔へ書き換える形は、浅い履歴の CI からは見えず、
        確定の道具が git の履歴で見る。
+  509. **本文に語を足す試作の節が「詰め直し」の段を持つこと** (ADVISORY・2026-12-13・オーナーの戒め「杜撰な改善の結果やん」・
+       材料は Claude Duet の #8858 —— BLOCKING へ上げるのは議題 116 の決定の後):
+       1.5 → 1.6 草案の +2,157 語の約 9 割は、議題 87〜113 で法の隙を閉じるたびに既存の文へ語を継ぎ足し、詰め直さなかった分である
+       (issue 8859・段の規則は議題 116 で REVISION-PROTOCOL へ入る)。作業中の版の試作の冊 (`ACD-<版>-*CLARITY-TRIAL.md`) の節 `## N. T<番号>` のうち、
+       T356 以降の節に `**詰め直し` で始まる段 (`**詰め直し（本文）**:` のような書き方も) が無いものを名指す (段は、足す語が既存の文の書き直しで済まないか・同じ条の
+       要らなくなった語を消したか・正味の語数を書く)。509b は作り物の冊で、段の無い新しい節を見つけること・在る節と T355 以前の節を
+       通すことを当てる。
+       **逆側**: 段が在るかを見るだけで、書いた中身が正しいか (本当に詰め直したか) は見ない —— **中身が空の段でも通る**。
+       中身は反例の担当と合議が読む。
+       T355 以前の節は遡って求めない (書いた時に規則が無かった)。
 """
 
 
@@ -96,6 +106,32 @@ def effect_diff_guidance_failures():
     return bad
 
 
+REWRITE_FLOOR = 356  # T356 から「詰め直し」の段を求める (2026-12-13・issue 8859・議題 116)
+
+
+def rewrite_note_problems(text: str, floor: int = REWRITE_FLOOR) -> list[int]:
+    """509: 試作の冊の節 `## N. T<番号>` のうち、floor 以降で `**詰め直し**` の段が無い節の T の番号。"""
+    import re
+    missing = []
+    parts = re.split(r"(?m)^(?=## )", text)
+    for part in parts:
+        m = re.match(r"## \d+\.\s+T(\d+)", part)
+        if m and int(m.group(1)) >= floor and not re.search(r"(?m)^\*\*詰め直し", part):  # 前方一致 (「**詰め直し（本文）**:」も)
+            missing.append(int(m.group(1)))
+    return missing
+
+
+def rewrite_note_selftest_errors() -> list[str]:
+    """509b: 作り物の冊で、段の無い新しい節だけを見つけることを当てる。"""
+    sample = ("# 冊\n\n## 1. T355 —— 古い節\n\n**形**: x\n\n"
+              "## 2. T356 —— 段が在る\n\n**詰め直し**: 正味 −9\n\n"
+              "## 2b. T358 —— 書き方の違う段\n\n**詰め直し（本文）**: 正味 0\n\n"
+              "## 3. T357 —— 段が無い\n\n**形**: y\n**逆側**: 詰め直し は本文の中の語\n\n"
+              "## 4. 表 —— 試作でない節\n\nz\n")
+    got = rewrite_note_problems(sample)
+    return [] if got == [357] else [f"509b: 作り物の冊で {got} を返した (期待は [357])"]
+
+
 def run(ctx):
     check = ctx.check
 
@@ -164,3 +200,20 @@ def run(ctx):
         f"Check 504b: EFFECT-DIFF の high の条件の不整合 {_bad504b}、本文移動の誤った案内 {_guidance504b}",
         blocking=True,
     )
+
+    # ── 509. 本文に語を足す試作の節が「詰め直し」の段を持つこと (ADVISORY) ─────────
+    _v509 = working_draft().name.split("-")[1]
+    _miss509 = {}
+    for _f509 in sorted((ctx.ROOT / "LICENSES").glob(f"ACD-{_v509}-*CLARITY-TRIAL.md")):
+        _m = rewrite_note_problems(_f509.read_text(encoding="utf-8"))
+        if _m:
+            _miss509[_f509.name] = _m
+    _self509 = rewrite_note_selftest_errors()
+    check(
+        not _miss509 and not _self509,
+        f"Check 509: ACD-{_v509} の試作の節 (T{REWRITE_FLOOR} 以降) はすべて「詰め直し」の段を持つ (509b の作り物 1 冊も通る)",
+        f"Check 509 (ADVISORY): 「詰め直し」の段の無い試作の節 {_miss509} {_self509}。語を足すなら、既存の文の書き直しで済まないか・"
+        "同じ条の要らなくなった語を消したか・正味の語数を `**詰め直し**:` の段に書く (issue 8859・議題 116)",
+        blocking=False,
+    )
+
