@@ -467,3 +467,11 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-11 | EU 規則 | **観測（GDPR 77 条・79 条の採択時の版・legislation.gov.uk・WebFetch の短い逐語の片と要約の注で、全文の写しではない・議題 112 の T330）** | `2026-12-11-eu-gdpr-77-79-complaint-and-judicial-remedy-as-adopted-snapshot.txt` |
 | 2026-12-12 | 米国の判例と法典 | **観測（Stewart v. Abend（1990・最高裁・法廷意見の 5 片）と 17 U.S.C. §203(a)(2) の柱書・Cornell LII・WebFetch の短い逐語の片と要約の注で、全文の写しではない・LH-7）** | `2026-12-12-us-stewart-v-abend-1990-renewal-expectancy-203-a2-snapshot.txt` |
 | 2026-12-12 | 米国の判例 | **観測（米最高裁の Reid（1989）・Dastar（2003）・Tasini（2001）の法廷意見の片・Cornell LII・WebFetch の短い逐語の片で、全文の写しではない・台帳 LH-41・LH-33・LH-48）** | `2026-12-12-us-scotus-reid-1989-dastar-2003-tasini-2001-snapshot.txt` |
+| 2026-12-13 | 英国の法律 | **観測（英 CDPA 1988 の 178 条の computer-generated・employment の定義・legislation.gov.uk・WebFetch の逐語の片で、バイト単位の写しではない・外の PR 8654）** | `2026-12-13-uk-cdpa-1988-s178-computer-generated-employment-snapshot.txt` |
+| 2026-12-13 | フィリピンの法律 | **観測（比 知的財産法 178.4 条・179 条・WIPO Lex の 2015 年版の PDF から PDFKit で取り出し・外の PR 8498・8659）** | `2026-12-13-ph-ra-8293-s178-4-s179-wipo-2015-snapshot.txt` |
+| 2026-12-13 | アイルランドの法律 | **観測（愛 著作権及び関連する権利法 2000 の 114 条・Revised Acts・WebFetch の短い逐語の片と要約の注で、全文の写しではない・外の PR 8647）** | `2026-12-13-ie-crra-2000-s114-privacy-photographs-films-snapshot.txt` |
+| 2026-12-13 | ブラジルの法律 | **観測（伯 著作権法 9.610 号の 17 条・52 条・88 条・Planalto・WebFetch の逐語の片で、バイト単位の写しではない・外の PR 8662・8650）** | `2026-12-13-br-lei-9610-art17-52-88-obra-coletiva-snapshot.txt` |
+| 2026-12-13 | カナダの法律 | **観測（加 著作権法 41.22 条の全文・Justice Canada の XML を gh api で取りスクリプトで取り出し・外の PR 8653・議題 112 の T332 の型の比べ）** | `2026-12-13-ca-copyright-act-s41-22-rmi-justice-xml-snapshot.txt` |
+| 2026-12-13 | インドの法律 | **観測（印 著作権法 20 条・WIPO Lex の PDF から pdf_text.py で取り出し・外の PR 8655）** | `2026-12-13-in-copyright-act-1957-s20-manuscript-bequest-snapshot.txt` |
+| 2026-12-13 | アンデス共同体の決定 | **観測（アンデス共同体決定 351 号 8〜10 条・WIPO Lex のスペイン語の PDF から pdf_text.py で取り出し・外の PR 8669）** | `2026-12-13-andean-decision-351-arts-8-10-wipo-snapshot.txt` |
+| 2026-12-13 | オーストラリアの法律 | **観測（豪 著作権法 202 条・Compilation No. 65 の Word 文書からスクリプトで取り出し・外の PR 8644）** | `2026-12-13-au-copyright-act-1968-s202-groundless-threats-docx-snapshot.txt` |

@@ -1,0 +1,34 @@
+Source: https://www.planalto.gov.br/ccivil_03/leis/l9610.htm
+Law: Lei nº 9.610, de 19 de fevereiro de 1998 (Lei de Direitos Autorais)
+Articles: art. 17, art. 52, art. 88 (3 sections below; 14 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-13 02:41:02 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 7c36a5c3cbd8b0244dc7fd8957d79257be4007b95f0f371027c3757ccd1a42d3 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 4.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Lei nº 9.610 art. 17 (participações individuais em obras coletivas) =====
+"Art. 17. É assegurada a proteção às participações individuais em obras coletivas."
+"§ 1º Qualquer dos participantes, no exercício de seus direitos morais, poderá proibir que se indique ou anuncie seu nome"
+"na obra coletiva, sem prejuízo do direito de haver a remuneração contratada."
+"§ 2º Cabe ao organizador a titularidade dos direitos patrimoniais sobre o conjunto da obra coletiva."
+"O contrato com o organizador especificará a contribuição do participante, o prazo para entrega ou realização,"
+（注）§ 1º は 2 片で間に語は無い（取得したエージェントの言）。最後の片は § 3º の冒頭で、残り（報酬と履行の条件）は写していない。
+
+===== Lei nº 9.610 art. 52 (omissão do nome do autor) =====
+"Art. 52. A omissão do nome do autor, ou de co-autor, na divulgação da obra não presume o anonimato"
+"ou a cessão de seus direitos."
+
+===== Lei nº 9.610 art. 88 (obra coletiva publicada) =====
+"Art. 88. Ao publicar a obra coletiva, o organizador mencionará em cada exemplar:"
+"I - o título da obra;"
+"II - a relação de todos os participantes, em ordem alfabética, se outra não houver sido convencionada;"
+"III - o ano de publicação;"
+"IV - o seu nome ou marca que o identifique."
+"Parágrafo único. Para valer-se do disposto no § 1º do art. 17, deverá o participante notificar o organizador, por escrito,"
+"até a entrega de sua participação."
+（注）Planalto の統合本文（https://www.planalto.gov.br/ccivil_03/leis/l9610.htm）。頁の文字は Latin-1 を UTF-8 と読んだ化けがあり、取得したエージェントがアクセントと § º を戻した —— 戻しの正しさはこの写しでは照らしていない。17・52・88 条に "(Redação dada ...)" の注記は無い（エージェントの言）。片は別々に返された逐語で、エージェントは片の間に語が無いと言うが、連ねた全文ではない。取得は 2026-12-13 02:39:33 UTC から 02:41:02 UTC の間（§ 1º の片は同じ取得から後で返された）。
+（注）読み: 17 条 § 1º と 88 条（外の PR 8662・4.2）—— 集合著作の参加者は、名を示さないよう求められる（書面で、寄与を渡すまでに主催者へ通知する）。主催者は各部に参加者の一覧を示す。4.2 の帰属の不要は、主催者が出版者として負う法の義務と参加者の意思を消さない。52 条（外の PR 8650・4.2 と 2.1）—— 名を省いても匿名や権利の譲渡は推定されない。4.2 の表示の不要から、誰が権利者かの推定は働かない（2.1 の *"The surrender transfers no right to any person."* とも合う）。

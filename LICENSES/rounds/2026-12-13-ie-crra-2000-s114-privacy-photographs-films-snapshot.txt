@@ -1,0 +1,20 @@
+Source: https://revisedacts.lawreform.ie/eli/2000/act/28/section/114/revised/en/html
+Law: Copyright and Related Rights Act 2000 (Ireland), Revised Acts
+Articles: section 114 (1 sections below; 4 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-13 02:41:02 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: e1b3815b88172788fbd33c8e92b134689f83660c59718ff998e7af87a0c2c561 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 6.1, 6.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright and Related Rights Act 2000 section 114 (Right to privacy in photographs and films) =====
+"Right to privacy in photographs and films."
+"Subject to the exceptions specified in subsection (3), a person who, for private and domestic purposes, commissions"
+"the act of making available to the public, or authorising the making available to the public,"
+"shall not be infringed by an act which under section 52, 71, 72, 76 or 88 would not infringe the copyright in the work."
+（注・要約で、法の語ではない）(1) 私的・家庭の目的で写真・映画を依頼した者は、その作品に著作権があるとき、作品やその写しを公衆に提供されない権利を持つ。(2) 依頼者の権限なく公衆への提供をし、または授権することは、(3) に服して (1) の権利を侵害する。(3) 52・71・72・76・88 条で著作権を侵害しない行為は (1) の権利を侵害しない。
+（注）Revised Acts（https://revisedacts.lawreform.ie/eli/2000/act/28/section/114/revised/en/html）。頁に「〜まで更新」の日付は無い。取得したエージェントは見出しと (1)〜(3) の短い片だけを逐語で返し、残りは要約 —— 全文の写しではない。2・3・4 片目はそれぞれ (1)・(2)・(3) の片。取得は 2026-12-13 02:39:33 UTC から 02:41:02 UTC の間（date -u で挟んだ）。
+（注）読み（外の PR 8647・6.4）: 依頼者は画面に写っていなくても、私的な写真・映画の公衆への提供を止める権利を持つ —— 6.4 第 2 文の列挙（personal data・likeness・voice・performance）だけで第三者を拾うと見落とす。依頼者の権利は 6.4 第 1 文の *right of privacy* が受け、献呈者（写真家）の献呈は依頼者の同意の代わりにならない（6.1）。

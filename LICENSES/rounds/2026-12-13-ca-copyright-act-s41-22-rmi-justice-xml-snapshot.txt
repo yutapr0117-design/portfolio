@@ -1,0 +1,30 @@
+Source: https://github.com/justicecanada/laws-lois-xml/blob/c9cac9129b7dd42752ea5b0c62202c283c10a416/eng/acts/C-42.xml
+Law: Copyright Act (Canada), R.S.C. 1985, c. C-42 (Justice Canada laws-lois-xml)
+Articles: section 41.22 (1 sections below; 11 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-13 between 02:39:32 and 02:39:33 UTC (date -u) by bc76ee, with `gh api` (raw content) of
+        eng/acts/C-42.xml in justicecanada/laws-lois-xml (the last commit touching that path: c9cac9129b7d,
+        2025-07-31). sha256 of the XML: f11ed71225384799274abc5ce84fa7fe3d55dbdc8fbf218d054cb7efa3ecc701.
+Form: TEXT EXTRACTED LOCALLY FROM THE XML BY A SCRIPT (no model in between): the Section element labelled 41.22,
+        its Label and Text runs joined, the marginal notes and the historical note dropped. The XML's Statute element
+        says lims:current-date="2025-07-24". This is not a byte copy of the Act; re-extract and compare before
+        relying on the exact wording.
+Body-SHA256: c040e70d297bf5424f06bba6d4a65afebffd60a79faf587686a796048e06b418 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.2, 6.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright Act (Canada) section 41.22 (Prohibition — rights management information) =====
+"(1) No person shall knowingly remove or alter any rights management information in electronic form without the consent of the owner of the copyright in the work, the performer’s performance or the sound recording, if the person knows or should have known that the removal or alteration will facilitate or conceal any infringement of the owner’s copyright or adversely affect the owner’s right to remuneration under section 19."
+"(2) The owner of the copyright in a work, a performer’s performance fixed in a sound recording or a sound recording is, subject to this Act, entitled to all remedies — by way of injunction, damages, accounts, delivery up and otherwise — that are or may be conferred by law for the infringement of copyright against a person who contravenes subsection (1)."
+"(3) The copyright owner referred to in subsection (2) has the same remedies against a person who, without the owner’s consent, knowingly does any of the following acts with respect to any material form of the work, the performer’s performance fixed in a sound recording or the sound recording and knows or should have known that the rights management information has been removed or altered in a way that would give rise to a remedy under that subsection:"
+"(a) sells it or rents it out;"
+"(b) distributes it to an extent that the copyright owner is prejudicially affected;"
+"(c) by way of trade, distributes it, exposes or offers it for sale or rental or exhibits it in public;"
+"(d) imports it into Canada for the purpose of doing anything referred to in any of paragraphs (a) to (c); or"
+"(e) communicates it to the public by telecommunication."
+"(4) In this section, rights management information means information that"
+"(a) is attached to or embodied in a copy of a work, a performer’s performance fixed in a sound recording or a sound recording, or appears in connection with its communication to the public by telecommunication; and"
+"(b) identifies or permits the identification of the work or its author, the performance or its performer, the sound recording or its maker or the holder of any rights in the work, the performance or the sound recording, or concerns the terms or conditions of the work’s, performance’s or sound recording’s use."
+（注）Justice Canada の laws-lois-xml の eng/acts/C-42.xml（その path の最後の commit c9cac9129b7d・2025-07-31）を gh api で byte のまま取り、41.22 条の要素の文をスクリプトで取り出した（見出しと履歴の注 "2012, c. 20, s. 47" は写していない）。XML の Statute 要素は lims:current-date="2025-07-24"・lims:lastAmendedDate="2024-11-07" —— 2025-07-24 より後の改正は分からない。XML の sha256 f11ed71225384799274abc5ce84fa7fe3d55dbdc8fbf218d054cb7efa3ecc701。取得は 2026-12-13 02:39:32〜02:39:33 UTC。
+（注）読み（外の PR 8653・5.2 と 6.1）: 除去・改変の禁止は、著作権者の同意が無いことと、侵害を助け隠すか 19 条の報酬（録音の公の実演・放送の報酬）を害すると知る・知るべきだったことを要件にする —— 5.2 の献呈者の授権は献呈者が付けた情報について同意を与えるが、他の持ち主の 19 条の報酬に響く分は、その人の同意の問い（6.1）。(4) の定義は「識別を可能にする（permits the identification）」情報を含み、番号・符号の語は無い（議題 112 の T332 の型 —— WCT 12 条 (2) は番号・符号を名指す）。
