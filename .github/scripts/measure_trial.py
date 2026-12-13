@@ -167,6 +167,10 @@ def report(before: Path, after: Path) -> str:
         out.append(f"# 文の長さ (measure_clause_clarity): 45 語超 {rb[5]}% → {ra[5]}%・平均 {rb[2]} → {ra[2]} 語・最長 {rb[4]} → {ra[4]} 語・文 {rb[1]} → {ra[1]}")
     except ValueError as exc:
         out.append(f"# 文の長さ: 測れない ({exc})")
+    # 同じ定義語の組み合わせの言い方の揺れ (2026-12-13・7 回目の読みの M6 / LH-129): 試作が新しく持ち込んだものだけ
+    from phrase_variants import new_variants
+    pv = new_variants(before.read_text(encoding="utf-8"), after.read_text(encoding="utf-8"))
+    out.append(f"# 試作が持ち込んだ、同じ定義語の組み合わせの言い方の揺れ: {len(pv)}" + ("" if not pv else " —— " + " / ".join(x[:90] for x in pv[:3])))
     # 同じ列を持つ条の組の片落ち (2026-12-12・6 回目の読みの内部 L4 と議題 112 の LH-113): 試作が新しく持ち込んだものだけ
     from compare_parallel_clauses import new_asymmetries
     par = new_asymmetries(before.read_text(encoding="utf-8"), after.read_text(encoding="utf-8"))
