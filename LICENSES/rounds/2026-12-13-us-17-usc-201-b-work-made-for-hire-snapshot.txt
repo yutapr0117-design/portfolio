@@ -1,0 +1,16 @@
+Source: https://www.law.cornell.edu/uscode/text/17/201
+Law: 17 U.S.C. (United States Code, Title 17)
+Articles: §201(b) (1 sections below; 1 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-13 06:19:50 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: b6e23fd8b1900f3e9d0612ffbfd0ab925bd1142d9cb2e07b7eeabb794368a4c8 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.11, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §201(b) (Works Made for Hire) =====
+"In the case of a work made for hire, the employer or other person for whom the work was prepared is considered the author for purposes of this title, and, unless the parties have expressly agreed otherwise in a written instrument signed by them, owns all of the rights comprised in the copyright."
+（注）Cornell LII（https://www.law.cornell.edu/uscode/text/17/201）。取得したエージェントは 125 字以内の連続した逐語の 3 片で返し、片の継ぎ目に空白 1 つを置いて結んだ。(a)・(c)〜(e) は写していない。取得は 2026-12-13 06:19:24 UTC から 06:19:50 UTC の間（date -u で挟んだ）。
+（注）読み（Hermes の #8829・issue 8823・10.4 の T333 ↔ 1.11）: 職務著作では使用者が著作者とみなされ、書面の別段の合意が無ければ著作権の全部を持つ —— 従業員が印を付けて寄与から外した素材の権利は、印を付けた本人でなく使用者に在る。10.4 が「一部の人だけ」の除外を示すとき、その人が権限を与えた使用者を示すかは語から決まらない（#8829 の論点）。日本の著作権法 15 条は rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt。Reid（何が work made for hire の「被用者」か）は rounds/2026-12-12-us-scotus-reid-1989-dastar-2003-tasini-2001-snapshot.txt。
