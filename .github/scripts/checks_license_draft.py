@@ -105,6 +105,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        外の AI の 25 本の型・統合の指摘）。本体は _lib_draft_advisory_checks.stray_bullets。 (ADVISORY)
        **468aj は、草案の *that person* がどれも同じ文に先行詞の名詞 *person* を持つことを見る** —— 2.4 の *Everyone … that person* は、
        1.12 の *"person" includes an entity* が *everyone* に掛かるかで読みが割れる（2026-12-12・issue 8640・外の AI の指摘）。 (ADVISORY)
+       **468ak は、献呈の目的を言い切る句（*The purpose of this Dedication is* / *is its purpose*）が 1 つの条だけに在ることを見る** ——
+       2.2 末文（T273）と 7.1（1.4 §2.5 から）が中身の違う 2 つの目的を言い切っていた（2026-12-13・issue 8789・外の AI の指摘）。 (ADVISORY)
 """
 import json
 import re
@@ -332,6 +334,7 @@ def run(ctx):
         _adv468.run(check, _flat468ab, _dr468)
         _adv468.run_stray(check, _dr468)  # 468ai (ADVISORY・2026-12-12)
         _adv468.run_antecedent(check, _flat468ab)  # 468aj (ADVISORY・2026-12-12・issue 8640)
+        _adv468.run_purpose(check, _flat468ab)  # 468ak (ADVISORY・2026-12-13・issue 8789)
 
         # ── 468ac: §19 の行がすべて形に合い、分類ごとの根拠を持つ (2026-11-19・50 の指摘「無いと黙る」) ──
         #   section19() は ROW19 に合う行だけを数えるので、形の崩れた行は開いている試作でも数えられない。直すべき行を 0 に保つ

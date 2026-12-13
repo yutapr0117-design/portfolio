@@ -355,6 +355,21 @@ def orphan_that_person(flat: dict[str, str]) -> list[tuple[str, str]]:
             if m and not re.search(r"\bpersons?\b", s[:m.start()]):
                 out.append((k, s.strip()[:120]))
     return out
+PURPOSE_DECL = re.compile(r"\bThe (purpose|intent|intention|aim|object|goal) of this Dedication is\b"
+                          r"|\bis (?:its|the) (purpose|intent|intention|aim|object|goal)(?: of this Dedication)?\b", re.I)
+
+
+def purpose_declarations(flat: dict[str, str]) -> list[tuple[str, str]]:
+    r"""(x) 献呈の目的 (purpose / intent / aim …) を言い切る句 [(条, 句)] —— 2 つ以上の条に在れば、中身の違う 2 つの *the purpose* が残る
+    (2026-12-13・issue 8789 (Claude Duet): 2.2 末文の *The purpose of this Dedication is that every type of use … be permitted* と
+    7.1 の *that reliance is its purpose*。Chestek 氏の「全ての語に意味がある」読みでは両方に意味を与えねばならない)。
+    「preserving its purpose」のような目的を指すだけの句は数えない。Check 468ak (ADVISORY) が 1 条以下を保つ。
+
+    >>> purpose_declarations({'2.2': 'The purpose of this Dedication is that use be permitted.', '7.1': 'and that reliance is its purpose.',
+    ...                       '9.2': 'reformed while preserving its purpose.'})
+    [('2.2', 'The purpose of this Dedication is'), ('7.1', 'is its purpose')]
+    """
+    return [(k, m.group(0)) for k, v in flat.items() for m in PURPOSE_DECL.finditer(v)]
 
 
 def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
