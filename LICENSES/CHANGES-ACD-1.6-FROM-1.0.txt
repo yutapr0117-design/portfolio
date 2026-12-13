@@ -100,7 +100,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       which fixed no such time. A right remains a Covered Right after the
       Dedicator ceases to hold it, and a successor is bound without becoming a
       Dedicator (item 1.6-79). Heavier for the Dedicator than ACD-1.0, which
-      named no successors.
+      named no successors. A registered design counts as a patent, and the
+      design it protects as its claim (item 1.6-84).
 
    3. Section 1.4 (item 1.6-31; this draft): You is every person or automated
       system, whether or not exercising a permission given here. ACD-1.0's
@@ -172,7 +173,10 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       submission once it is made available (item 1.6-77). Wider for recipients.
       A mark that material is not a Contribution counts only in the material or
       a published record, and the Dedicator identifies the persons for whom
-      material is excluded (item 1.6-81).
+      material is excluded (item 1.6-81). A mark that material is for discussion
+      only counts only if made when it is sent, and the Dedicator identifies
+      whether any person for whom material is excluded is not identified (item
+      1.6-86).
 
    7. Section 2.1, third sentence (items 1.5-26 and 1.6-6; ACD-1.5 and this
       draft): the right to remuneration surrendered is one "under the Covered
@@ -272,7 +276,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       offer in Section 4.2 extends to every licence, consent, waiver, and
       covenant (item 1.6-79). Wider for recipients where a law requires
       acceptance. The offer can be accepted for the full term of each right it
-      concerns (item 1.6-80).
+      concerns (item 1.6-80). A response that proposes different terms does not
+      end the offer (item 1.6-87).
 
   12. Sections 2.5(a) and 4.1 (item 1.5-19; ACD-1.5): as to a model or an
       output, a covenant and an absence of conditions. ACD-1.0's Section 6.4
@@ -360,7 +365,9 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       of the Dedication has accepted it. The offer is made also on behalf of,
       and binds, every person Section 7.2 names, and does not lapse on the
       Dedicator's death, dissolution, or any transfer (item 1.6-58). Wider for
-      recipients than ACD-1.0, which said nothing of an offer.
+      recipients than ACD-1.0, which said nothing of an offer. Sections 4.1, 4.4
+      and 5.1 reach anything derived from the Work, and Section 5.1 refers to a
+      condition, obligation, or restriction (item 1.6-85).
 
   18. Section 5.2 (item 1.5-11; ACD-1.5): the covenant on technological measures
       speaks of a copy that has been made available, and authorises
@@ -411,7 +418,10 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       Section 2.5(d) describes as to a copy of the Work in other material, and
       the Dedicator waives its power under circumvention law as far as that copy
       is used under this Dedication (item 1.6-76). Wider for recipients. Section
-      5.6 refers to a claim that Section 2.5(d) reaches (item 1.6-82).
+      5.6 refers to a claim that Section 2.5(d) reaches (item 1.6-82). Section
+      5.4 is narrowed as to notices, payments, and patent claims, and Section
+      5.6 reaches circumvention done in order to exercise a permission (items
+      1.6-84, 1.6-85 and 1.6-87).
 
   20. Section 6.1 (items 1.5-15 and 1.6-10; ACD-1.5 and this draft): the
       Dedication gives nothing by implication beyond what its words give.
@@ -502,7 +512,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       7.2(b) and 7.5 also reach a right in other material that Section 5.6
       describes (item 1.6-76). Heavier for the Dedicator. Sections 7.2(b) and
       7.5 reach a right in that material to the extent Section 5.6 limits it
-      (item 1.6-82).
+      (item 1.6-82). Sections 7.2(b) and 7.5 also reach a claim of a patent, or
+      a right to enforce one, that Section 2.5(b) reaches (item 1.6-84).
 
   25. Section 7.4 (items 1.5-28, 1.6-12, 1.6-19, 1.6-21, and 1.6-27; ACD-1.5 and
       this draft): anyone who receives the Work, anything derived from it, or a
@@ -549,7 +560,9 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       excepts liability for death or personal injury resulting from negligence,
       or for fraud, wilful misconduct, or gross negligence (item 1.6-57);
       ACD-1.0's Section 14.2 excepted liability only where the law does not
-      permit it to be limited. Heavier for the Dedicator.
+      permit it to be limited. Heavier for the Dedicator. Section 8.1 applies to
+      the fullest extent the law permits, and Section 2.7 names limitation
+      (items 1.6-85 and 1.6-87).
 
   27. Section 9.1 (item 1.5-12; ACD-1.5): the covenant not to assert a narrower
       reading is left out, and Section 9.1 governs the reading. ACD-1.0's
@@ -619,7 +632,9 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       Wider for recipients as to a file offered under this Dedication or another
       licence; a Dedicator who wants a file outside must say instead. A notice
       placed with the Dedicator's authority counts as the Dedicator's (item
-      1.6-77). The same in effect.
+      1.6-77). The same in effect. A notice saves the Dedication only if the
+      Dedicator, or another with the Dedicator's authority, placed it (item
+      1.6-86).
 
   30. Section 10.5 (item 1.5-30; ACD-1.1 to ACD-1.5: the Steward from ACD-1.1,
       the identifier rule from ACD-1.4, distribution of a new version by anyone
