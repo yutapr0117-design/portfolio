@@ -197,7 +197,9 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       co-owner who did not dedicate. The public domain is subject to the
       exception for a co-owned share (item 1.6-65). The same in effect. A share
       in a co-owned right is surrendered once every other holder has applied
-      this Dedication or is bound by it (item 1.6-79). Wider for recipients.
+      this Dedication or is bound by it (item 1.6-79). Wider for recipients. The
+      first sentence of Section 2.1 is split in two, without change of effect
+      (item 1.6-88).
 
    8. Sections 2.2 and 7.1, database extraction and withdrawal (item 1.5-32;
       errata E105): ACD-1.0's Section 7.2 said "You may extract and re-utilise
@@ -277,7 +279,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       covenant (item 1.6-79). Wider for recipients where a law requires
       acceptance. The offer can be accepted for the full term of each right it
       concerns (item 1.6-80). A response that proposes different terms does not
-      end the offer (item 1.6-87).
+      end the offer (item 1.6-87). Section 2.4 says that each person holds these
+      licences directly (item 1.6-88).
 
   12. Sections 2.5(a) and 4.1 (item 1.5-19; ACD-1.5): as to a model or an
       output, a covenant and an absence of conditions. ACD-1.0's Section 6.4
@@ -476,7 +479,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       further term, condition, or restriction, in respect of any copy of the
       Work that has been made available" -- the same limit to a copy made
       available, but nothing on silence, delay, or non-enforcement. Wider for
-      recipients.
+      recipients. Section 7.1 no longer states that reliance is the purpose of
+      this Dedication; Section 2.2 states its purpose (item 1.6-88).
 
   24. Sections 7.2 and 7.5 (items 1.5-23, 1.6-2, 1.6-12, 1.6-17, and 1.6-19;
       ACD-1.5 and this draft): the whole Dedication binds successors and
