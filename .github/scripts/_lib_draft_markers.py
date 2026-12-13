@@ -45,7 +45,7 @@ EFFECT_MARKERS_468U = (
     ("2.3", "alone or with other material, however much or little of the Work was used"),  # 議題 116 の T369 (2026-12-14・*together* を落とした)
     ("2.3", "not learned or extracted from the Work merely because the Work was processed, or was the starting point for what was made"),  # 議題 108 の T193 (2026-12-10)
     # 1.4 §8.1 (T16〜T20)・§8.3・§8.5
-    ("2.3", "otherwise practise or transfer the Work, anything derived from it, and any Result"),
+    ("2.3", "otherwise practise or transfer Covered Material"),  # 議題 117 の材料 (2026-12-14・Claude Duet の構造の書き直し: 1.13 の Covered Material に寄せた —— 中身は前の並びと同じ)
     ("2.3", "caused by subject matter in the Work, alone or combined with material with which it is designed, documented, or reasonably expected to be used, including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in"),  # 議題 101 の T274 (2026-12-08・組み合わせて使うことが予定された素材)
     ("1.7", "if, and only if"),
     # 1.4 §8.2・§10.4: 特許訴訟でも終わらない
@@ -71,13 +71,16 @@ EFFECT_MARKERS_468U = (
     ("2.7", "cumulatively, for every jurisdiction, and to the fullest extent the law permits, whether or not another is effective"),
     ("2.7", "need not determine which of them is effective"),
     # 1.4 §12.2・§11.4: 下流の受け手まで / 約束と与えないものの境
-    ("2.6", "anyone who receives the Work, anything derived from it, or a Result"),  # 議題 86 の A (2026-12-05・2.4 と同じ並び)
+    ("2.6", "anyone who receives Covered Material"),  # 議題 86 の A (2026-12-05・2.4 と同じ並び)・議題 117 の材料で 1.13 の定義語へ (2.4・7.4 と同じ語)
     ("6.4", "Section 2.5(d) is a promise not to assert; it grants no such permission"),
     ("6.5", "takes away nothing that another Section gives by its words"),  # 議題 86 の C (2026-12-05・6.1 と同じ尺度)
     # 1.4 §10.1 (T120)・§2.6 (T116)・§14.2
     ("4.1", "other than in Your capacity as a Dedicator"),
-    ("10.4", "That undertaking binds that Dedicator, is subject to Section 8.2, which does not limit an order to perform it, does not require the Dedicator to make public an identity that those persons have not made public, and imposes nothing upon anyone else"),  # 議題 112 の T333 (2026-12-12・7.6 型の身元の限り)  # 議題 100 の T266 (2026-12-08・特定の履行の命令を 8.2 が制限しない)  # 議題 90 の G (2026-12-06・You が全員なので献呈者を外す)
+    ("10.4", "That undertaking binds that Dedicator, does not require the Dedicator to make public an identity that those persons have not made public, and imposes nothing upon anyone else"),  # 議題 112 の T333 (2026-12-12・7.6 型の身元の限り)  # 議題 100 の T266 (2026-12-08・特定の履行の命令を 8.2 が制限しない)  # 議題 90 の G (2026-12-06・You が全員なので献呈者を外す)
     ("8.2", "TO THE FULLEST EXTENT THE LAW PERMITS"),
+    ("8.2", "Section 8.2 does not limit an order to perform a covenant or undertaking in this Dedication"),  # 議題 117 の材料 (2026-12-14・2.5(a)・7.6・10.4 の 3 つの従属の文を寄せた 1 文 —— 履行の命令を免責の外に置く効果は同じ)
+    ("1.12", "An act done with a person's authority is also that person's act"),  # 議題 117 の材料 (2026-12-14・1.3・1.11・10.2・10.4 の授権の句を寄せた 1 文)
+    ("1.13", "\"Covered Material\" means the Work, anything derived from it, and any Result"),  # 議題 117 の材料 (2026-12-14・8 か所の並びを寄せた定義)
     ("8.2", "that the law does not permit to be limited"),
     # 1.4 §15.2 (T129)・§16.3 (E2)
     ("9.2", "treated as severed there only"),
@@ -136,7 +139,7 @@ GAP_MARKERS_468D = {
         "asserts none in it",
         "need not determine which parts of the Work",
         "depends on the answer"),
-    4: ("imposes no condition, obligation, or restriction upon You in respect of the Work, anything derived from it, or any Result",),  # 議題 113 の T346 (2026-12-13・gap を広げた —— register B10 の主張は変わらない)
+    4: ("imposes no condition, obligation, or restriction upon You in respect of Covered Material",),  # 議題 113 の T346 (2026-12-13・gap を広げた —— register B10 の主張は変わらない)
 }
 GAP_WORDS_468D = ("model", "parameter set", "weight", "embedding", "output")
 
