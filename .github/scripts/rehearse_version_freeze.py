@@ -56,7 +56,8 @@ def freeze_orphan_groups(mutations: list[dict], root: Path, draft: Path, applied
         f"LICENSES/CHANGES-ACD-{version}-FROM-1.0.txt": {"468ae"},  # 次版の 1.0 からの差の一覧は確定の直後は空 (2026-12-08)
         f"LICENSES/ACD-{version}-EARLY-CLARITY-TRIAL.md": {"468y"},
         f"LICENSES/ACD-{version}-GATE.md": {"504"},
-        f"LICENSES/ACD-{version}-CLAUSE-REFERENCE-DRAFT.md": {"468y", "468ag"},  # 468ag: 次版の逐条の下書きは確定の直後は空 (2026-12-10)
+        f"LICENSES/ACD-{version}-CLAUSE-REFERENCE-DRAFT.md": {"468y", "468ag"},
+        f"LICENSES/ACD-{version}-UNIQUE-READING.md": {"468al"},  # 468al: 次版の UNIQUE-READING は確定の直後に採った試作の行を持たない (2026-12-13)  # 468ag: 次版の逐条の下書きは確定の直後は空 (2026-12-10)
     }
     groups = {kind: [] for kind in ("retire", "repair", "unexpected")}
     for mutation in mutations:
