@@ -141,3 +141,23 @@ def run_purpose(check, _flat468ab) -> None:
          "全ての語に意味を与える読み (against #337) では両方を活かさねばならない。1 つの目的の文へ寄せる (issue 8789)"),
         blocking=False,
     )
+
+
+def run_ur_trials(check, _dr468) -> None:
+    """Check 468al (ADVISORY): CHANGELIST の主表で草案へ入れた試作 (T 番号) が、作業中の版の UNIQUE-READING (§19 の一意に定める記録)
+    に出る (468ag と同じ照らし方・本体は _lib_clause_reference)。冊の頭の「条を動かす PR は同じ commit で行を足す」が、議題 94〜102 の
+    6 回の採用で守られず 25 件の行が落ちていたのを、ドシエが #8803 で見つけて足した (2026-12-13) —— 落ちたことに誰も気づかなかった型。"""
+    import _lib_clause_reference as cr
+    ur = _dr468.with_name(_dr468.name.replace("-DRAFT.txt", "-UNIQUE-READING.md"))
+    cl = "".join(p.read_text(encoding="utf-8") for p in sorted(_dr468.parent.glob(_dr468.name.replace("-DRAFT.txt", "-CHANGELIST*.md"))))
+    miss = cr.missing_trials(cl, ur.read_text(encoding="utf-8")) if ur.exists() else None
+    n = sum(len(v) for v in cr.adopted_trials(cl).values())
+    check(
+        miss == {},
+        f"Check 468al: 主表で草案へ入れた試作 {n} 件 (T 番号) がすべて {ur.name} に出る",
+        (f"Check 468al (ADVISORY): {ur.name} が無い" if miss is None else
+         f"Check 468al (ADVISORY): 主表で草案へ入れたのに UNIQUE-READING に無い試作 (議題: T): "
+         + "; ".join(f"議題 {a}: " + "・".join("T" + t for t in ts) for a, ts in miss.items())
+         + "。冊の頭は「条を動かす PR は同じ commit で行を足す」と言う —— 採用の PR で §19 の行を足す"),
+        blocking=False,
+    )
