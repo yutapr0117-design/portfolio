@@ -775,7 +775,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Section 8.1 applies to the fullest extent the law permits; and Section
        2.7 names limitation. Wider for recipients.
 
-   1.6-88. Nine passages are shortened without changing what they give: an
+   1.6-88. Twelve passages are shortened without changing what they give: an
        example list in Section 1.2; "now or in future" in Section 1.6; the
        last sentence of Section 1.7, which now refers back to its first
        sentence; a time in Section 2.3 that "at any later time" already
@@ -783,10 +783,12 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        restatement in Section 4.3, which Sections 2.4 and 7.1 already state;
        in Section 7.2(b), the list of rights, which now refers to the same
        list in Section 7.5; in Section 10.2, a phrase on authority repeated in
-       four sentences, which a single sentence now states; and in Section
-       10.4, a phrase on the person who made and submits a Contribution, which
-       that sentence already covers. The same in effect for recipients and
-       for the Dedicator.
+       four sentences, which a single sentence now states; in Section 10.4,
+       a phrase on the person who made and submits a Contribution, which that
+       sentence already covers; the three sentences of the offer in Section
+       4.2, now one; two sentences of Section 5.6, now one; and the covenant
+       to sign in Section 7.6, now one sentence. The same in effect for
+       recipients and for the Dedicator.
 
   Still open in this draft: E6, E10, E94, and E106 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).

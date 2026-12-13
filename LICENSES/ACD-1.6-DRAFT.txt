@@ -300,15 +300,14 @@ Short identifier: ACD-1.6
        anything on any terms, or inform anyone of anything. So far as the law
        requires acceptance for any licence, consent, waiver, or covenant in this
        Dedication to arise or bind, this Dedication is an offer to everyone that
-       is not revocable, the Dedicator waives notice of acceptance, and an act
-       that this Dedication permits may accept it. The offer is made also on
-       behalf of, and binds, every person Section 7.2 names, and does not lapse
-       on the Dedicator's death, dissolution, or any transfer, and can be
-       accepted for the full term of each right it concerns, including a right
-       on which rests a claim it concerns. A response that proposes different
-       terms does not end the offer. This Dedication limits no permission by
-       field of endeavour, jurisdiction, purpose, scale, or the identity of any
-       person, group, or technology.
+       is not revocable, made also on behalf of, and binding, every person
+       Section 7.2 names; the Dedicator waives notice of acceptance; it may be
+       accepted, including by an act that this Dedication permits, for the full
+       term of each right it concerns, including a right on which rests a claim
+       it concerns; and neither the Dedicator's death, dissolution, or any
+       transfer, nor a response that proposes different terms, ends the offer.
+       This Dedication limits no permission by field of endeavour, jurisdiction,
+       purpose, scale, or the identity of any person, group, or technology.
 
   4.3  You may distribute the Work, and any adaptation or collection containing
        it, on any terms You choose. Section 4.3 does not permit a person to
@@ -385,10 +384,10 @@ Short identifier: ACD-1.6
        other than a right in the Work, a Covered Right, a Patent Claim, or a
        claim that Section 2.5(d) reaches. The Dedicator will not assert a right
        in that material against the extraction or re-utilisation of what is the
-       Work. The Dedicator waives any power under a law concerning the
-       circumvention of a measure it applies to that material to forbid that
-       circumvention, to the extent the circumvention is done in order to
-       exercise, as to what is the Work, a permission this Dedication gives.
+       Work, and waives any power under a law on circumvention to forbid the
+       circumvention of a measure it applies to that material, to the extent the
+       circumvention is done to exercise, as to what is the Work, a permission
+       this Dedication gives.
 
 6. LIMITS
 
@@ -468,12 +467,11 @@ Short identifier: ACD-1.6
        2.5(d) reaches, or, to the extent that Section 5.6 limits it, a right in
        material that Section 5.6 describes, only subject to this Dedication.
 
-  7.6  The Dedicator covenants to sign, on request and at the requester's
-       expense, any document that a public register requires for a licence that
-       Section 2.2 or 2.3 gives the requester to be recorded in it. That
-       covenant is subject to Section 8.2, which does not limit an order to
-       perform it, and does not require the Dedicator to make public an identity
-       that the Dedicator has not made public.
+  7.6  The Dedicator covenants, subject to Section 8.2, which does not limit an
+       order to perform it, to sign, on request and at the requester's expense,
+       any document that a public register requires for a licence that Section
+       2.2 or 2.3 gives the requester to be recorded in it, but need not make
+       public an identity that the Dedicator has not made public.
 
 8. NO WARRANTY AND LIMITED LIABILITY
 

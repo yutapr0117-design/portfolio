@@ -107,11 +107,11 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §6.1（T235） | 別の読み: Work の写しの無償の配布から法が黙示の許諾を生じさせる | 一意 | 根拠: *"from the Dedicator's own supply of anything other than the Work"* —— **2026-12-09: 議題 104 の T287 で語と効果が改まった（今の読みは 19.13 の T287 の行 —— 法が Work の供給から生む黙示の許諾は外さない）**
 - §2.6（T237） | 別の読み: Work に含まれた旧版を外で使う行為にも放棄が及ぶ | 一意 | 根拠: *"except as to any part of it as contained in the Work"*
 - §1.12（T241） | 別の読み: *use* が 2.2 の列の狭い意味で、2.5 の受け皿の約束が配布・改変に届かない | 一意 | 根拠: *""Use" of the Work or of a Result includes every act that Section 2.2 or 2.3 names"*（T263 の前の語 —— 今の根拠は 19.20 の T263 の行）
-- §7.6（T248） | 別の読み: 仮名の献呈者に身元を公にさせる | 一意 | 根拠: *"does not require the Dedicator to make public an identity that the Dedicator has not made public"*
+- §7.6（T248） | 別の読み: 仮名の献呈者に身元を公にさせる | 一意 | 根拠: *"does not require the Dedicator to make public an identity that the Dedicator has not made public"*（T357 の前の語。T357 で 2 文を 1 文にし *"but need not make public an identity that the Dedicator has not made public"*）
 
 ### 19.10 法の隙の読み 2 回目の残りと他の AI の提案（議題 97・2026-12-07・本文 28）
 
-- §4.2（T258） | 別の読み: 献呈を知らずに使った者が承諾者になり、承諾者としての義務を負う | 一意 | 根拠: *"an act that this Dedication permits may accept it"* —— 承諾とみなさず、法に預ける
+- §4.2（T258） | 別の読み: 献呈を知らずに使った者が承諾者になり、承諾者としての義務を負う | 一意 | 根拠: *"an act that this Dedication permits may accept it"*（T357 の前の語。T357 で *"it may be accepted, including by an act that this Dedication permits, for the full term"*） —— 承諾とみなさず、法に預ける
 - §4.2（T258） | 別の読み: 2.5 の約束まで承諾を要する申込みになる | 一意 | 根拠: *"for a licence in Section 2.2 or 2.3 to arise"*（T315 の前の語） —— 許諾だけ
 - §10.4（T253） | 別の読み: 共同の寄与で A の留保が B の献呈を外す | 一意 | 根拠: *"does not affect another person's application of this Dedication"*
 - §1.11（T254） | 別の読み: 提出の後に場が置いた通知で、先の提出が献呈になる | 一意 | 根拠: *"available to the person submitting the material before it is submitted"*（T267 の前の語）
@@ -121,7 +121,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 - §2.5(b)（T261） | 別の読み: 行使できる請求項の約束が、Work と無関係な献呈者の全特許に及ぶ | 一意 | 根拠: 第 2 の肢にも *"as paragraph (a) or (b) of Section 2.3 states"*
 - §8.2(a)（T262） | 別の読み: 詐欺・故意の例外が過失から生じた場合に限られる | 一意 | 根拠: *"liability for death or personal injury resulting from negligence, or for fraud, wilful misconduct, or gross negligence"* —— 限りの句は *death or personal injury* の直後で、詐欺の肢は後ろ —— 直前の語だけに掛ける読み（過失によらない死亡）は文の上で立つが、承認済み 6 本と UCTA 2 条 1 項の同じ並びは両方に掛けて読まれる
-- §4.2（T265） | 別の読み: 献呈者の死亡・解散・譲渡の後に初めて行為する者には承諾する申込みが無い | 一意 | 根拠: *"does not lapse on the Dedicator's death, dissolution, or any transfer"*
+- §4.2（T265） | 別の読み: 献呈者の死亡・解散・譲渡の後に初めて行為する者には承諾する申込みが無い | 一意 | 根拠: *"does not lapse on the Dedicator's death, dissolution, or any transfer"*（T357 の前の語。T357 で *"neither the Dedicator's death, dissolution, or any transfer, nor a response that proposes different terms, ends the offer"*）
 - §7.6・§10.4（T266） | 別の読み: 8.2 の下で約束の救済が無い | 一意 | 根拠: *"which does not limit an order to perform it"*
 
 ### 19.12 法の隙の読み 3 回目の B 節（議題 101・102・2026-12-08・本文 28）
@@ -213,7 +213,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 ### 19.19 法の隙の読み 6 回目と外の材料（議題 112・本文 28）
 
-- §4.2（T326） | 別の読み: 承諾の期間を定めない申込みが相当の期間で失効する（商法 508 条 1 項の型） | 法の側 | 根拠: *"can be accepted for the full term of each right it concerns, including a right on which rests a claim it concerns"* —— 承諾の期間を関わる権利と請求の載る権利ごとの存続期間として定める。508 条を当事者が外せるかは条から決まらない（法の層・行き先: jurisdictions §2 の商法 508 条の段）
+- §4.2（T326） | 別の読み: 承諾の期間を定めない申込みが相当の期間で失効する（商法 508 条 1 項の型） | 法の側 | 根拠: *"can be accepted for the full term of each right it concerns, including a right on which rests a claim it concerns"*（T357 の前の語。T357 で *"it may be accepted, including by an act that this Dedication permits, for the full term"*） —— 承諾の期間を関わる権利と請求の載る権利ごとの存続期間として定める。508 条を当事者が外せるかは条から決まらない（法の層・行き先: jurisdictions §2 の商法 508 条の段）
 - §1.11（T327） | 別の読み: 私信で「寄与でない」と伝えれば、10.4 の公開の記録の限りを迂回して外せる | 一意 | 根拠: *"in the material or in a record published with it"* —— 10.4 と同じ置き場所
 - §5.6（T328） | 別の読み: 5.6 の第 3 文が 5.5(a) で外した献呈者自身の Result の請求を戻す | 一意 | 根拠: *"or a claim that Section 2.5(d) reaches"* —— 7.2(b)・7.5 と同じ語で、5.5 が限った後の範囲
 - §7.2(b)・§7.5（T329） | 別の読み: 7.5 の限りに回避の力の放棄が入らず、7.2(b) は限りなく縛る | 一意 | 根拠: *"or, to the extent that Section 5.6 limits it, a right in material that Section 5.6 describes"* —— 両方に同じ句を最後の項の中に置き、Covered Right と Patent Claim の項に限りが掛からない（ドシエの反例）。*limits* は 5.6 の不主張と回避の力の放棄の両方を受ける
@@ -254,11 +254,11 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §1.11（T340） | 別の読み: 私信で「討議だけ」と言えば外せる | 一意 | 根拠: *"if it is marked, when it is sent, in the material or in a record published with it, as being for discussion only"*
 - §1.12（T341） | 別の読み: 請求項の無い登録意匠が 2.3 の許諾に入らない | 法の側 | 根拠: *"and the design that a registered design protects is its claim"* —— 語の上は一意。登録意匠を特許と同じ枠で扱うことを各法域が受けるかは法の層（行き先: jurisdictions §5 の登録意匠の段）
 - §5.1・§8.2(c)（T342） | 別の読み: 義務でない条件・制限なら課せる | 一意 | 根拠: *"a condition, obligation, or restriction that this Dedication does not itself impose"*
-- §5.6（T344） | 別の読み: Work と別の素材を一緒に包む手段の回避で放棄が働かない | 一意 | 根拠: *"to the extent the circumvention is done in order to exercise, as to what is the Work, a permission this Dedication gives"*
+- §5.6（T344） | 別の読み: Work と別の素材を一緒に包む手段の回避で放棄が働かない | 一意 | 根拠: *"to the extent the circumvention is done in order to exercise, as to what is the Work, a permission this Dedication gives"*（T357 の前の語。T357 で *"to the extent the circumvention is done to exercise"*）
 - §5.4(a)（T345・T348） | 別の読み: 2.5(b) の請求が特許の侵害の除外に入る／指示的な使用をしない義務を課せる | 一意 | 根拠: *"outside what Sections 2.3 and 2.5(b) reach"*・*"or an obligation not to do any of those things"*
 - §4.1（T346） | 別の読み: 派生物には条件を課せる | 一意 | 根拠: *"in respect of the Work, anything derived from it, or any Result"* —— 2.4 と同じ型
 - §4.4（T346） | 別の読み: 派生物についての依頼・希望は条件になる | 一意 | 根拠: *"in respect of the Work, anything derived from it, or any Result, however phrased"* —— 4.1 と同じ型
-- §4.2（T347） | 別の読み: 条件つきの答えが申込みを終わらせる（反対申込みの型） | 法の側 | 根拠: *"A response that proposes different terms does not end the offer."* —— 申込みの存続を定める。法がこの定めを受けるかは法の層（行き先: jurisdictions §2 の商法 508 条の段）
+- §4.2（T347） | 別の読み: 条件つきの答えが申込みを終わらせる（反対申込みの型） | 法の側 | 根拠: *"A response that proposes different terms does not end the offer."*（T357 の前の語。T357 で *"nor a response that proposes different terms, ends the offer"*） —— 申込みの存続を定める。法がこの定めを受けるかは法の層（行き先: jurisdictions §2 の商法 508 条の段）
 - §5.4(c)（T349） | 別の読み: 末の句が写しにも掛かり、写しの代金も外れる | 一意 | 根拠: *"for a copy that the Dedicator provides or for a service of the Dedicator, in either case not for permission to use the Work"*
 - §8.1（T351） | 別の読み: 法が保守の義務を課す所でも義務が無いと言い張る | 一意 | 根拠: *"To the fullest extent the law permits"*
 - §2.7（T353） | 別の読み: 8.2 の責任の制限が分離の列に入らない | 一意 | 根拠: *"withdrawal, disclaimer, limitation, and covenant"*
@@ -279,3 +279,10 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §10.2（T356） | 別の読み: 授権の句を末の 1 文に移したので、献呈者の授権で他人が置いた通知は、第 2 文〜第 5 文の「献呈者が置いた通知」に入らない | 一意 | 根拠: *"In Section 10.2, a notice placed with a Dedicator's authority is placed by that Dedicator."* —— 条の全体に掛かる定めで、置かれた場所（条の末）は範囲を限らない（1.12 の見出しと同じく、位置は意味を作らない）
 - §10.4（T356） | 別の読み: *who made and submits* を消したので、作って出した人がこの文で献呈者にならない | 一意 | 根拠: *"Each person on whose authority, the submitter's own included, a Contribution is submitted"* —— 提出者は常に自分の授権で出すので必ず入る。作ったが出していない人は前も後も「その授権で出された人」に当たる時だけ入る
 
+
+### 19.24 一から書き直した 3 か所（T357・Claude Duet の PR・合議の採否待ち）
+
+- §4.2（T357） | 別の読み: 全期間の句が「許す行為による承諾」にだけ掛かり、明示の承諾は全期間に及ばない | 一意 | 根拠: *"it may be accepted, including by an act that this Dedication permits, for the full term of each right it concerns"* —— 主語は申し出で、行為による承諾は *including* の中の 1 つの型。全期間はどの承諾にも掛かる
+- §4.2（T357） | 別の読み: *neither … nor* の列は死亡・解散・移転だけを受け、異なる条件の応答は申し出を終わらせる | 一意 | 根拠: *"neither the Dedicator's death, dissolution, or any transfer, nor a response that proposes different terms, ends the offer"* —— *nor* の後の応答も同じ述語 *ends the offer* の否定に入る
+- §5.6（T357） | 別の読み: 1 文にしたので、回避の禁止の権能の放棄も「抽出と再利用」に対してだけ働く | 一意 | 根拠: *"and waives any power under a law on circumvention to forbid the circumvention of a measure it applies to that material, to the extent the circumvention is done to exercise, as to what is the Work, a permission this Dedication gives"* —— 放棄は *and waives* の別の述語で、限りは自分の *to the extent* の句が言う
+- §7.6（T357） | 別の読み: *but need not make public* は約束の限りでなく、身元を公にしない時は署名の約束そのものが外れる | 一意 | 根拠: *"but need not make public an identity that the Dedicator has not made public"* —— *need not* が外すのは公にすることだけで、署名の約束は残る

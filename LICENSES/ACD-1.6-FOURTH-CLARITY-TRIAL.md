@@ -592,3 +592,55 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **採否**: 5 人の合議で決める。T355 と同じ PR に別の commit で載る（採らなければその commit だけを revert する）。
 
+
+## 187. T357 —— 2.5・5.6・7.2・4.2・7.5・7.6 を条ごとに一から書き直す（束 4 の 5 つ目の試作・オーナーの目標 −2,000 語・Claude Duet の issue と PR・番号は仮）
+
+**依頼**: 統合 2026-12-13（オーナーの目標は −2,000 語のまま）—— 6 つの条を条ごとに一から書き直し、条ごとに要った語と要らなかった語の実数を出す。Check が一字一句を固定している句も、効果を保てるなら同じ PR で Check の固定値を直してよい（旧値と新値を並べる）。議題 115 で採った T335〜T337 の文（2.5(a) の文を含む）は触らない。
+
+**基準**: 台帳で閉じた隙を 1 つも開けない。書き直した文で、前の文が運んだ効果を 1 つずつ数え、すべて残るときだけ採る。
+
+**形（3 つ）**:
+
+| # | 条 | Before | After | 語 | 効果が同じか強まる理由 |
+| --: | :-- | :-- | :-- | --: | :-- |
+| 1 | 4.2 | 申し出の 3 つの文（「The offer is made also on behalf of, and binds, every person Section 7.2 names, and does not lapse on the Dedicator's death, dissolution, or any transfer, and can be accepted for the full term …」「A response that proposes different terms does not end the offer.」） | *"this Dedication is an offer to everyone that is not revocable, made also on behalf of, and binding, every person Section 7.2 names; the Dedicator waives notice of acceptance; it may be accepted, including by an act that this Dedication permits, for the full term of each right it concerns, including a right on which rests a claim it concerns; and neither the Dedicator's death, dissolution, or any transfer, nor a response that proposes different terms, ends the offer"* | −9 | 8 つの効果（法が承諾を要するときだけ・取り消せない・7.2 の者に代わり縛る・承諾の通知の放棄・許す行為が承諾になる・どの承諾も各権利の全期間・その権利に依る請求を含む・死亡・解散・移転と異なる条件の応答で終わらない）をそれぞれ 1 度ずつ言う。最初の案（「an act that this Dedication permits may accept it for the full term」・−12）は全期間を行為による承諾にだけ掛け、明示の承諾の期間を言わなくなったので戻した |
+| 2 | 5.6 | 不主張の約束の文と「The Dedicator waives any power under a law concerning the circumvention of a measure it applies to that material to forbid that circumvention, to the extent the circumvention is done in order to exercise …」の文 | *"The Dedicator will not assert a right in that material against the extraction or re-utilisation of what is the Work, and waives any power under a law on circumvention to forbid the circumvention of a measure it applies to that material, to the extent the circumvention is done to exercise, as to what is the Work, a permission this Dedication gives."* | −4 | 主語（献呈者）と対象（その物）を 2 度立てていた。放棄の対象（その物に掛けた手段の回避を禁じる権能）と限り（Work の部分に許しを行使する限り）は同じ |
+| 3 | 7.6 | 署名の約束の文と「That covenant is subject to Section 8.2, which does not limit an order to perform it, and does not require the Dedicator to make public an identity …」の文 | *"The Dedicator covenants, subject to Section 8.2, which does not limit an order to perform it, to sign, … but need not make public an identity that the Dedicator has not made public."* | −7 | 2 文目は約束を主語に従属を言い直すだけだった。8.2 への従属・履行の命令を制限しない・身元を公にしない、の 3 つは同じ文に残る |
+
+計 **−20 語**（5,510 → 5,490）。T355・T356 と合わせて −146 語（5,636 → 5,490）。
+
+**Check の固定値（旧 → 新）**:
+
+| Check | 旧値 | 新値 | 効果 |
+| :-- | :-- | :-- | :-- |
+| 468ab（`scan_draft_ambiguity.limiter_gaps` の閉じ方の型） | 約束が 8.2 に従うと言う形は「(This/That/The) (undertaking/covenant/promise) … is subject to Section 8.2」だけ | それか「Dedicator (covenants/undertakes), subject to Section 8.2」 | 約束の動詞に従属を直に付けた 7.6 の新しい文を、前の 2 文の形と同じく「免責が名指して外した約束」に数える。従属を言わない約束は前と同じく RED（doctest に両方を足した） |
+
+468u（効果の目印）の句は 1 つも動かしていない。
+
+**条ごとの実数（議題 87〜113 の伸びのうち、要った語と要らなかった語）**: 伸びは T355 の前の草案（5,636 語）と 1.5 の差。要らなかった語は、効果を保ったまま書き直しで消せた語（T355・T356・T357 の合計）。要った語は、書き直しても消せなかった語で、それぞれが下の効果を運ぶ。
+
+| 条 | 1.5 | T355 の前 | 伸び | 要らなかった（消せた） | 要った（残った） | 残った語が運ぶもの |
+| :-- | --: | --: | --: | --: | --: | :-- |
+| 2.5 | 149 | 406 | +257 | 8（T355 の (b)） | 249 | 集中管理団体の例外と直接の徴収の放棄と名指しの約束（(a)・T335 の文を含むので触らない）・特許の請求の範囲と下流の取得者・助力の契約の例外と時点（(b)）・請求の源の権利の後の持ち主（(d)） |
+| 4.2 | 52 | 161 | +109 | 9（T357） | 100 | 上の 8 つの効果 |
+| 5.6 | 49 | 150 | +101 | 4（T357） | 97 | 計算的な使用への適用・写しは Work のまま・2 条が与えない権利の範囲・抽出の不主張・回避の禁止の権能の放棄とその限り |
+| 7.2 | 91 | 204 | +113 | 49（T355 の (b)） | 64 | (b) の移転・排他的な許諾・担保の 3 つの型とその条件、(c) の死亡・解散の後の人格権の行使者。(b) を書き直した案は正味 −1 で、担保の条件を広げたので戻した |
+| 7.5 | 0 | 76 | +76 | 0 | 76 | 移転の約束の対象の 4 つの型（Covered Right・特許の請求・2.5(d) の請求の源の権利・5.6 の物の権利）。7.2(b) がこの列を借りるので、ここを縮めると 7.2(b) の範囲も動く |
+| 7.6 | 0 | 70 | +70 | 7（T357） | 63 | 登録に要る書類への署名の約束・費用は求める側・8.2 に従うが履行の命令は制限しない・身元を公にしない |
+| 計 | 341 | 1,067 | +726 | **77** | **649** | |
+
+**反例を当てて見送ったもの**:
+- 7.2(b) を「to whom a right or claim that Section 7.5 describes is transferred, exclusively licensed, or charged」のように 3 つの型を 1 つの動詞の列にする案 —— 正味 −1 で、担保の権利者が「執行できるようになった時」だけ縛られるという条件が排他的な許諾の条件と混ざり、担保を受けただけの者まで縛る読みが立った。
+- 7.5 を 7.2(b) の列と 1 つの定義語にする案 —— 定義語の定義（約 20 語）が要り、2 か所の参照で得は 5 語に満たない。T355 の「同じ列を 2 度書かない」は既に 7.2(b) で使った。
+- 4.2 の第 1 文（「You need not know of or accept …」）と 2.1 の重なり —— 2.1 は T335（議題 115）が触れる。
+- 5.6 の「Section 5.5 applies even where …」の文を 5.5 へ移す案 —— 語は同じで、5.5 の文が長くなるだけ。
+- 2.5(b) の「when the Dedicator applied this Dedication」を受け身の「when this Dedication was applied」にする案（−1）—— 献呈者が複数いるとき（1.3 は献呈者ごとに別々に働くと言う）、受け身はほかの献呈者の適用の時と読める。1.12 が「献呈者が適用した時」と決めるので結論は同じだが、1 語のために読みの問いを 1 つ増やすので戻した。
+
+**逆側**:
+- 4.2 は 1 文が 97 語になった（前は 3 文で最長 56 語）。文の長さの数（REVIEWERS の平均と最長）は伸びる向きに動く。
+- 7.6 の「but need not make public」は前の「does not require the Dedicator to make public」より短いが、約束の文の中の但し書きになったので、身元を公にしないことが約束の範囲の限りなのか別の規則なのかを読み手が考える。どちらに読んでも、署名の求めが身元の公開を強いることは無い。
+- 反例の担当（ドシエ）の当てはまだ無い。
+
+**詰め直し**: 3 つとも語を減らす変更で、足した語は 4.2 の「it may be accepted, including by」と「neither … nor」、7.6 の「but need not」だけ。どれも前の文の主語と動詞を置き換えたもので、新しい効果は足していない。足すだけの形（T265・T347 が 4.2 に 1 文ずつ、T326 が同じ申し出に句を、T303・T312・T344 が 5.6 に句を、T266 が 7.6 に従属の文を足した形）を、条に 1 回の文へ詰め直した。
+
+**採否**: 5 人の合議で決める。T355・T356 と同じ PR に 1 つの commit で載る（数の帳簿が条をまたぐため。1 つの条だけを採らないときは、上の形の表のその行を戻し、数を `sync_stated_counts.py --apply` で揃え直す）。
