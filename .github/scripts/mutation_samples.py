@@ -596,6 +596,15 @@ _MUTATIONS_TAIL.append({
     "replace": "    if c is not None and words > c + 1:\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 468am: 見直しの行のずれの閾値を上げて拾わなくする (best >= 3 → best >= 300) —— 隣の節の語を引く見直しの行を通す形"
+            " (2026-12-13・本文の #8826 の 1 つずれ。doctest の自己対照が外れて 468am が名指す)",
+    "file": ROOT / ".github" / "scripts" / "_lib_draft_advisory_checks.py",
+    "find": "        if best >= 3 and best > 2 * mine:\n",
+    "replace": "        if best >= 300 and best > 2 * mine:\n",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
