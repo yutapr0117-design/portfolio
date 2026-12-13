@@ -252,3 +252,195 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - 外向きの文書で 7.1 のこの句を 1.6 の文として引く所は 0（上の測定）。`FAQ.md` 154 行は 1.4 §2.5 の文の言い換えなので、採っても直さない。
 
 **採否**: 読みの間と 7 回目が終わるまで区切り線より下を動かさない（議題 98）ので、この節は 7 回目の後の議題の材料。T218 の束 4 の議題が先に開くなら、#59 の行にこの節の理由を足して一緒に決めてよい。§165（T335・PR 8639）・§166（T336・PR 8641）と同じ file の末尾に足すので、後に merge する側が節の順を揃える。
+
+## 168. T338 —— 10.2 の救う文（T198）が授権を受けた者の置いた著作権表示・留保の文を救わない（台帳 LH-121・HIGH・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 内部 H2・議題 113 の材料・本文 28）
+
+**文**: 10.2 *"a copyright notice, or a statement that rights are reserved, that the Dedicator placed and that names no other licence or terms puts nothing under other terms"*（T198）と、同じ条の *"a narrower notice that the Dedicator, or another with the Dedicator's authority, placed"*（T256）・*"Such a notice, placed by a Dedicator, or another with the Dedicator's authority"*（T321）
+
+**隙**: 救う文だけが授権の語を持たない —— 反対解釈で、社員の editor の定型（「Copyright Acme. All rights reserved.」）が救いの外の狭い通知になり、file ごと外れる。議題 97 の T256 と議題 111 の T321 の追い漏れ。
+
+**形**: 救う文の *that the Dedicator placed* を *"that the Dedicator, or another with the Dedicator's authority, placed"*（+6・同じ条の 2 か所と同じ語）。
+
+**本文の推し**: 採る（同じ条の 3 つ目の同じ語・LH-83 の型で 9.1 に頼らず語で閉じる）。
+
+**逆側**: 授権を受けた者が意図して file を外したいときは、他の条件を名指すか *instead of* と書く（10.2 の今の線）—— 外す道は残る。
+
+## 169. T339 —— 7.2(b)・7.5 が 2.5(b) の第 2 の肢（行使できる請求）と出願の段に届かない（台帳 LH-122・LH-117（HIGH・読みの回の外）・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 席 3 M1・席 4 M1・内部 M1・外の PR 8692・8665・議題 113 の材料・本文 28）
+
+**文**: 2.5(b) *"and any claim of a patent that the Dedicator is entitled to enforce"* / 7.2(b)・7.5 *"a Patent Claim that Section 2.5(b) reaches"* / 1.7 *"claims of patents that the Dedicator owns, solely or jointly, or controls"*
+
+**隙**: (i) 献呈者が所有も支配もしないが行使できる請求（排他的実施権者・専用実施権者）は Patent Claim でないので、その実施権を譲ると 7.2(b)・7.5 が届かない（LH-122）。(ii) 出願中に特許を受ける権利を譲ると、献呈者は特許を一度も所有も支配もしないので 1.7・2.3・7.2(b)・7.5 のどれも届かない。公開から登録までの補償金の請求も 2.5(b) の *would infringe* の外に落ちうる（LH-117）。
+
+**形**: (a) 7.2(b)・7.5 の列を *"a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches"*（各 +11・席 3 の形・ドシエ）。(b) 1.7 に出願の段を入れる —— *"claims of patents, and claims in applications for patents, that the Dedicator owns …"*（+6）と、2.5(b) の末に *"or that, while an application is pending, would give rise to a right to compensation"* の型（+14 前後）。
+
+**本文の推し**: (a) を採る（3 席が独立に）。(b) は別の試作として測る —— 出願の段の権利は国で性質が違う（日 特許法 33・34 条・EPC 71〜74 条・米 35 U.S.C. 154 条 (d)）。
+
+**逆側**: 献呈者に重い（行使の権を譲るたびに服させる）。出願の語を足すと、出願の権利の譲渡の方式（日 34 条 4 項の届出など）を 7.5 の約束が呼び込む。
+
+## 170. T340 —— 1.11 の討議だけの除外は印も置く所も要さない（台帳 LH-123・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 席 1 #8・内部 M9・議題 113 の材料・本文 28）
+
+**文**: 1.11 *"Material is excluded if it is sent for discussion only"* / 同じ条の *"Material that a person marks, when it is submitted, in the material or in a record published with it, as not being a Contribution"*（T327）
+
+**隙**: merge された patch について寄与者が後から「討議だけだった」と言えば外れる読み —— T327 の印と揃わず、下流は判別できない。
+
+**形**: *"Material is excluded if it is marked, when it is sent, in the material or in a record published with it, as being for discussion only"*（+14 前後・T327 と同じ置き場所）。
+
+**本文の推し**: 採る（T327 と対）。
+
+**逆側**: 討議の場の断片に印を求めると、印の無い断片が寄与の向きへ倒れる（送り手に重い）—— 1.11 の *submitted for inclusion* の要件が討議を外す読みで足りるかと並べて合議。
+
+## 171. T341 —— 意匠権が 1.6 の列挙にも除外にも無い（台帳 LH-124・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 席 3 M9・議題 113 の材料・本文 28）
+
+**文**: 1.6 *"sui generis database rights, rights against unfair extraction, and any similar right"* / 1.12 *"\"patent\" includes a utility model"*
+
+**隙**: open hardware の CAD の file に在る献呈者の意匠が、Work の中の権利でなく製品の上の権利と読まれると、2.1〜2.3 が届かず 2.5(d) の約束だけが残る。
+
+**形**: (a) 1.6 の列に *"registered and unregistered design rights"*（+5・席の案）。(b) 1.12 を *"\"patent\" includes a utility model and a registered design"*（+3・ドシエの反例の推し）—— 登録意匠を特許の側で受け、未登録は 1.6 の *any similar right* で受ける。(c) 変えない。
+
+**本文の推し**: (b) を推す（ドシエの反例を受けて (a) から改めた）—— (a) だと米国の意匠特許は *patent rights* の除外で 2.3 の許諾、EU・日本の登録意匠は 1.6 で放棄と、同じ意匠の扱いが法域で割れる。(b) は登録意匠を全ての法域で特許の側（2.3・2.5(b)）に寄せる。
+
+**逆側**: 列に足すと、列に無い他の権利（半導体の回路配置など）を反対解釈で外す種になる（T153 の理由）—— *and any similar right* が残るので弱い。
+
+## 172. T342 —— 5.1 が義務だけを禁じ、4.1 の条件・制限と揃わない（台帳 LH-125・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 内部 M2・議題 113 の材料・本文 28）
+
+**文**: 5.1 *"impose, in respect of the Work, or of any Result by reason of its being a Result, an obligation that this Dedication does not itself impose"* / 4.1 *"imposes no condition, obligation, or restriction"* / 8.2(c) *"for imposing an obligation in breach of Section 5.1"*
+
+**隙**: 義務でないアクセスの条件（例: model を学習させたことのない account だけが download できる）が 5.1 の外に落ちる。
+
+**形**: 5.1 と 8.2(c) を *"a condition, obligation, or restriction"*（各 +4）。
+
+**本文の推し**: 採る（4.1 と同じ語）。
+
+**逆側**: 5.5 の献呈者自身の役務・素材の条件の除外と境を引き直す要 —— 5.5 は 5.1 を名指して外すので、広がった 5.1 の目的語にもそのまま掛かる。
+
+## 173. T343 —— 写しを取ること（自動の収集）が 5.6 の「写しでできること」に入るか（台帳 LH-126・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 席 2 #13・議題 113 の材料・本文 28）
+
+**文**: 5.5(b) *"other than as to a copy of the Work that the service provides"* / 5.6 *"restrict what may be done with that copy"*
+
+**隙**: 利用規約という契約で写しの取得を禁じ、知的財産の権利が無くても契約で縛る読み。
+
+**形**: 5.6 を *"restrict obtaining that copy, by automated means or otherwise, or what may be done with it"*（+9 前後・席の案）。
+
+**本文の推し**: 合議 —— 取得の手段の条件（負荷・認証）と取得そのものの禁止を分けるか。T342（LH-125）と同じ境目（写しを渡す部分の運用の限り）なので 1 つの議題で決める（ドシエ）。
+
+**逆側**: 献呈者の役務の運用を守る条件まで外す向き。
+
+## 174. T344 —— 5.6 の回避の力の放棄（T312）が「許しの行使で行う回避」に限られ、空になる読み（台帳 LH-127（列 2 の開け直しの候補・弱い）・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 内部 M3・議題 113 の材料・本文 28）
+
+**文**: 5.6 *"to the extent the circumvention is effected by exercising, as to what is the Work, a permission this Dedication gives"* / 5.2 *"for the purpose of any use"*
+
+**隙**: 回避そのものは許しの行使でないと読むと、放棄の働く場面が空になる。
+
+**形**: (a) *"is for the purpose of exercising"*（±0・席の案）。(b) 変えない —— GPL-3.0 §3 と同じ語（前例・議題 111 の 5 人の一致）。(c) ドシエの案 —— *"to the extent the circumvention gives access only to what is the Work, in order to exercise a permission this Dedication gives"*（範囲と目的の両方・+3 前後）。
+
+**本文の推し**: 合議 —— 前例の語の利と読みの割れの交換。本文は (c) 寄り（ドシエの反例）: 目的だけの (a) は幅が広がり、(b) は割れが残る。(c) は範囲（Work だけを開く回避）で限り、目的で働かせる —— GPL-3.0 の *effected by exercising* の骨組みは崩れる。
+
+**逆側**: (a) は製品の Work でない部分の回避まで「Work を取り出す目的」と言い張れる幅を広げる（T312 が限りを置いた理由）。
+
+## 175. T345 —— 5.4(a) が 2.3 に結んだまま —— 主張しないと約束した請求を課金の根拠にできる（台帳 LH-128・LOW・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 内部 L5・議題 113 の材料・本文 28）
+
+**文**: 5.4(a) *"a claim for patent infringement outside what Section 2.3 reaches"* / 2.5(b) *"whether or not the Dedicator controls it"*
+
+**隙**: 所有するが支配しない請求を利用規約の課金の根拠にすること（主張でない契約の義務）が 5.1 の外に残る。
+
+**形**: *"outside what Sections 2.3 and 2.5(b) reach"*（+2）。
+
+**本文の推し**: 採る（LH-51・T318 の許諾と約束の枝を 5.4(a) でも同じに）。
+
+**逆側**: 受け手に広い・献呈者に重い。
+
+## 176. T346 —— 4.1・4.4・5.1 に *anything derived from it* が無い（台帳 LH-129・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 席 4 M6（fable）・議題 113 の材料・本文 28）
+
+**文**: 4.1・4.4 *"in respect of the Work or of any Result"*・5.1 *"in respect of the Work, or of any Result"* / 2.3・2.4・9.1 の並び *"the Work, anything derived from it, or a Result"*
+
+**隙**: 手で作った翻案について、条件を課さない（4.1）・望みを条件にしない（4.4）・副次の手段で義務を課さない（5.1）が及ばないと読ませる反対解釈。
+
+**形**: (a) 3 条に *", anything derived from it,"* を足す（各 +4）。(b) 1.12 に *"a reference to the Work includes anything derived from it"*（席の案）。
+
+**本文の推し**: (a) を推す —— (b) の定義の一括は *the Work* を翻案と区別して使う所（5.6 第 2 文 *remains the Work*・2.6 の末）の意味を動かし、2.1 の放棄を献呈者自身の後の翻案の権利まで広げる（ドシエの反例）。
+
+**逆側**: 語が 3 か所で増える（+12）。9.1（T242）が既に受け手の読みを選ぶ —— LH-83 の型（語で閉じる）に揃えるかの選び。**語形の辞書の測り（`phrase_variants.py`・機械層の PR 8812・main 5,511 語）**: Work と Result の言い方は 4 つ（*Work or Result* —— 1.12・2.5・4.1・4.4・5.4／*Work, anything derived from it, or Result* —— 2.4・2.6・7.4・9.1／*…, and Result* —— 2.3／*Work, or Result* —— 5.1）。(a) を当てると **3 つに減る**（5.1 の型が消え、4.1・4.4・5.1 が 2.4 の型へ）。残る *Work or Result*（1.12・2.5・5.4）は 1.12 の *use of the Work or of a Result*・2.5(a) の *any use of the Work or of any Result* で、*use* の定義（T241・T263）が翻案の行為を含むので揃えなくてよい。`--compare` の「試作が持ち込んだ言い方の揺れ」は 0。
+
+## 177. T347 —— 4.2 の申込みに条件を付けて答えた者は、後に元の申込みを承諾できない（台帳 LH-116・LOW（読みの回の外）・外の PR 8719・議題 113 の材料・本文 28）
+
+**文**: 4.2 *"can be accepted for the full term of each right it concerns, including a right on which rests a claim it concerns"*（T326）
+
+**隙**: 条件や変更を付けた答えが拒絶とみなされ（日 民法 528 条の型）、その人に対して申込みが失効する読み。
+
+**形**: 4.2 の末に *"A response that proposes different terms does not end the offer."*（+10 前後）。
+
+**本文の推し**: 採る（T326 の目的 —— 申込みが開いたままであること —— と同じ線）。
+
+**逆側**: 拒絶の法の効果を語で外せるかは各法（法の層・写しは 525〜527 条まで）。
+
+## 178. T348 —— 5.4(a) の例外の例外が請求だけを挙げ、義務の側の対が無い（台帳 LH-118（読みの回の外・MEDIUM）・外の PR 8781・議題 113 の材料・本文 28）
+
+**文**: 5.4(a) *"other than a claim that rests only on retaining a notice that came with the Work, on omitting attribution, or on nominative reference that Section 6.2 describes"* / 5.4(b) *"or an obligation not to make a false representation"*
+
+**隙**: 商標の別の契約で、出所を偽らない派生版にも原作者の名の表示を強いる義務が、5.4(a) の「商標の権利の下でする行為」として 5.1 の外に残りうる。
+
+**形**: *"other than a claim or obligation that rests only on …"*（+2）。
+
+**本文の推し**: 採る（5.4(b) と対・LH-99・T296 の隣）。
+
+**逆側**: 商標の正当な使用条件（混同を防ぐ表示）まで 5.1 の内に入れる読み —— *rests only on* の限りが受ける。
+
+## 179. T349 —— 5.4(c) の主語と掛かり（台帳 LH-119（読みの回の外・MEDIUM）・外の PR 8777・議題 113 の材料・本文 28）
+
+**文**: 5.4(c) *"a payment You agreed to make for providing a copy or for a service that is not permission to use the Work"*
+
+**隙**: 写しを渡すのが献呈者か You か、末の *that is not permission to use the Work* が service だけか両方かが語で決まらない —— You の配布の対価と読むとロイヤルティの型を 5.1 の外に置く。
+
+**形**: *"a payment You agreed to make to the Dedicator for a copy that the Dedicator provides, or for a service, that is not permission to use the Work"*（+8 前後）。
+
+**本文の推し**: 採る（主語と対象を言う）。
+
+**逆側**: どの読みでも You が自分で約した支払いに限る —— 約していない第三者には当たらない。
+
+## 180. T350 —— 未成年者の寄与の献呈（台帳 LH-120（読みの回の外・LOW）・外の PR 8700・議題 113 の材料・本文 28）
+
+**文**: 10.4 *"Each person who made and submits a Contribution … applies this Dedication to it"*
+
+**隙**: 法定代理人の同意の無い未成年者の献呈は効かないか取り消しうる（独 BGB 107・108 条の型）。
+
+**形**: 変えない —— 行為能力は各法（法の層）。
+
+**本文の推し**: 変えない。
+
+**逆側**: 取り消されると、その寄与の分の献呈が外れ、下流は判別できない —— 10.4 の示す約束が受けるかは場の運用。
+
+## 181. T351 —— 8.1 末文の保守の文が頭の句の外（台帳 外の PR 8749（統合の表 B・本文へ）・外の PR 8749・議題 113 の材料・本文 28）
+
+**文**: 8.1 *"The Dedicator has no duty to maintain, support, or defend the Work, or to continue to make it available."*（頭の *TO THE FULLEST EXTENT THE LAW PERMITS* の外の文）
+
+**隙**: 保守の義務を否む末文は、法が保守の義務を課す所でも言い切る —— 受けるのは 2.7 だけ。
+
+**形**: 末文の頭に *"To the fullest extent the law permits, "*（+6）。
+
+**本文の推し**: 採る（同じ条の頭の句と揃える）。
+
+**逆側**: 語が増える —— 2.7 が既に受けるので効果は同じ見込み。
+
+## 182. T352 —— Covered Rights の側に、制限が解けた後に許諾が効く時点の語が無い（台帳 外の PR 8770（統合の表 B・LOW・本文へ）・外の PR 8770・議題 113 の材料・本文 28）
+
+**文**: 1.6 *"every right in the Work that the Dedicator holds or may come to hold"* / 1.7 *"when the Dedicator applies this Dedication or at any later time"*
+
+**隙**: 先の排他的許諾が終わって献呈者の権利が自由になった時に、許諾が効く時点を言う語が無い。
+
+**形**: 変えない —— 1.6 の *may come to hold* が「持つ時」を受け、2.4 *"from when the Dedicator applies this Dedication"* が許諾を立てる。
+
+**本文の推し**: 変えない。
+
+**逆側**: 先の排他的許諾の間は、受け手は 7.2(b) の外の先の実施権者に縛られない献呈者の約束だけを持つ —— 時点の割れは法の層。
+
+## 183. T353 —— 2.7 の列は *disclaimer* で、8.2 の責任の制限を名指さない（台帳 外の PR 8696（統合の表 B・本文へ）・外の PR 8696・議題 113 の材料・本文 28）
+
+**文**: 2.7 *"Each surrender, grant, permission, waiver, consent, authorisation, withdrawal, disclaimer, and covenant in this Dedication is given in its own right"*
+
+**隙**: 8.2 の責任の制限は *disclaimer* と別の語で、2.7 の独立の列に入らないと読む余地。
+
+**形**: 2.7 の列に *"limitation"*（+1）を足す。
+
+**本文の推し**: 採る（8.1 の否認と 8.2 の制限を同じ扱いに）。
+
+**逆側**: 2.7 の列が長くなる —— 9.2 の切り離しが 8.2 を受けるので効果は同じ見込み。
