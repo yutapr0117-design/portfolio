@@ -341,6 +341,13 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
     #   長さの行を「N.M 草案は」から「確定した ACD-N.M は」へ書き直す)。旧版は草案の名乗りだけを読んだので、書き直した日に
     #   照らす行が 0 になり「1 つも見つからない」で RED になった (確定の予行で実測)
     labels = [(f"{ver} 草案は", (title, ops), outward)]
+    # 英語の入口の草案の形 (2026-12-13・issue 8830): REVIEWERS.md と README.md の英語の段は "The 1.6 draft has 5,511 words
+    #   and 54 clauses" と現在形で書く。日本語の名乗りしか読まないと、草案が動くたびに入口の数だけが黙って古くなる
+    #   (下の確定した本文の英語の形と同じ穴)。数え方は題名から (title) と条の数 (clauses)
+    labels.append((f"The {ver} draft has ", (title, ops), [
+        (rf"The {re.escape(ver)} draft has ([\d,]+) words", [title], "題名からの語数 (草案・英語)"),
+        (rf"The {re.escape(ver)} draft has [\d,]+ words and (\d+) clauses", [clauses], "条の数 (草案・英語)"),
+    ]))
     for fp in sorted(lic.glob("ACD-[0-9]*.[0-9]*.txt")):
         fv = re.match(r"ACD-(\d+\.\d+)\.txt$", fp.name)
         if not fv:
