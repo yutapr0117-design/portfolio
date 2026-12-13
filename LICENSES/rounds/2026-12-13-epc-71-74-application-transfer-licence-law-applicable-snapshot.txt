@@ -1,0 +1,25 @@
+Source: https://link.epo.org/web/EPC_17th_edition_2020_en.pdf
+Law: Convention on the Grant of European Patents (European Patent Convention), 17th edition, November 2020
+Articles: Article 71, Article 72, Article 73, Article 74 (4 sections below; 4 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-13 04:51:08 UTC by bc76ee, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: e1cecbea3f4e8d0400e9620a042ec48d21e571403e927f4580b64b13acdd6feb (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.7, 7.2, 7.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== European Patent Convention Article 71 (Transfer and constitution of rights) =====
+"A European patent application may be transferred or give rise to rights for one or more of the designated Contracting States."
+
+===== European Patent Convention Article 72 (Assignment) =====
+"An assignment of a European patent application shall be made in writing and shall require the signature of the parties to the contract."
+
+===== European Patent Convention Article 73 (Contractual licensing) =====
+"A European patent application may be licensed in whole or in part for the whole or part of the territories of the designated Contracting States."
+
+===== European Patent Convention Article 74 (Law applicable) =====
+"Unless this Convention provides otherwise, the European patent application as an object of property shall, in each designated Contracting State and with effect for such State, be subject to the law applicable in that State to national patent applications."
+（注）EPO の EPC 第 17 版（2020 年 11 月・独英仏の 3 言語の版）の PDF（https://link.epo.org/web/EPC_17th_edition_2020_en.pdf・sha256 5478c8440501acecc16ef90bc46a1fdcf4fc073524e8494cf0ef0f7956bbfffc）を pdf_text.py で取り出した英文の欄。行の折り返しのハイフン（"trans-ferred"・"applica-tion" など）と改行だけを結び、ハイフンと空白を除いた形で取り出しと一致することをスクリプトで確かめた。条に付く規則（Rules 22〜24・85）は写していない。epo.org の条ごとの頁（/en/legal/epc/2020/a71.html ほか）は、取得の窓が案内の部分で埋まり、本文が逐語で返らなかった。取得は 2026-12-13 04:49:05 UTC から 04:51:08 UTC の間（date -u で挟んだ）。
+（注）読み（本文の 7 回目の後の種 1・外の PR 8692・HIGH の候補・1.7・7.2(b)・7.5）: 欧州特許出願は、指定国ごとに譲渡でき（71 条）、許諾でき（73 条）、財産としては各指定国の国内出願の法に服する（74 条）。出願の譲渡は書面で当事者の署名を要する（72 条）—— 出願の段の権利は、特許の請求項（1.7 *claims of patents*）と別の財産として扱われる。献呈者が献呈の後に出願を譲渡したとき、譲受人を 7.2(b)・7.5 で縛るには、出願（とそこから成る請求項）を語が名指すかが要る（種 1 の見立てと合う）。逆側: 出願の性質は 74 条で国ごとに決まる —— 日本の特許法 33・34 条（特許を受ける権利・出願前の承継の対抗）は、このセッションでは取得の経路が閉じていて写しが無い。
