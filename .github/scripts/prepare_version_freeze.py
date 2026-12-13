@@ -703,6 +703,14 @@ def main() -> int:
         print("凍結の門「効果の差の読み」が満たされていない:\n" + "\n".join(f"  - {x}" for x in undone))
         if not args.rehearsal:
             return 2
+    # 確定の日の開示の一覧 (議題 115 の決定 A・2026-12-14): 台帳の残る行を全部 1 行ずつ載せた ACD-<版>.known-limits.md が無いか、
+    #   LH の番号で 1 対 1 でなければ止める (予行は知らせるだけ —— 下書きは repo の外に在り、確定の日に置く)。--despite-failed-gate では外さない
+    from _lib_known_limits import problems as known_limit_problems
+    limits = known_limit_problems(L, v, required=True)[0]
+    if limits:
+        print("確定の日の開示の一覧が整っていない (議題 115 の A):\n" + "\n".join(f"  - {x}" for x in limits))
+        if not args.rehearsal:
+            return 2
     prev = versions[-1]
     # 付録へ写す冒頭は、草案の外の変更の一覧 (CHANGES-ACD-N.M.txt) をもとの位置へ戻した文 (2026-11-20・30 の指摘: 草案のファイル
     #   だけを読むと付録から一覧が落ち、frozen_header の "its appendix keeps … the change list" が偽になる)

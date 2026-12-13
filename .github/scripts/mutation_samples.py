@@ -632,6 +632,15 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 510: 開示の一覧に載っていない残る行を数えなくする (miss = []) —— 台帳の残る行の載せ漏れを通す形"
+            " (2026-12-14・議題 115 の A。doctest の載せ漏れの例が外れて 510 が名指す)",
+    "file": ROOT / ".github" / "scripts" / "_lib_known_limits.py",
+    "find": "    miss = [x for x in rest if x not in names]\n",
+    "replace": "    miss = []\n",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

@@ -22,6 +22,12 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
        **逆側**: 段が在るかを見るだけで、書いた中身が正しいか (本当に詰め直したか) は見ない —— **中身が空の段でも通る**。
        中身は反例の担当と合議が読む。
        T355 以前の節は遡って求めない (書いた時に規則が無かった)。
+  510. **確定の日の開示の一覧 `ACD-<版>.known-limits.md` が台帳の「残る」行と LH の番号で 1 対 1 であること** (ADVISORY・2026-12-14・
+       議題 115 の決定 A): 確定の日に、台帳の残る行 (政策で残す・語で閉じない) を全部、英語の一覧に 1 行ずつ載せる。載せ漏れは行の数に出ない
+       ので番号で照らす (載っていない残る行・残る行でない番号・2 度の名指し)。一覧の下書きは repo の外に在るので、**必須にするのは確定の
+       道具** (`prepare_version_freeze.py` が、無いか 1 対 1 でなければ止める・予行は知らせるだけ)。この Check は、一覧が無い間は OK の文で
+       「まだ無い・確定で止まる・残る行 N」と名指し (無いと黙る gate にしない)、在れば外れを ADVISORY で出す。本体は `_lib_known_limits`。
+       **逆側**: 一覧の各行の中身 (効果・逆側・2 文以内) は見ない —— ドシエと合議が読む。
 """
 
 
@@ -214,6 +220,20 @@ def run(ctx):
         f"Check 509: ACD-{_v509} の試作の節 (T{REWRITE_FLOOR} 以降) はすべて「詰め直し」の段を持つ (509b の作り物 1 冊も通る)",
         f"Check 509 (ADVISORY): 「詰め直し」の段の無い試作の節 {_miss509} {_self509}。語を足すなら、既存の文の書き直しで済まないか・"
         "同じ条の要らなくなった語を消したか・正味の語数を `**詰め直し**:` の段に書く (issue 8859・議題 116)",
+        blocking=False,
+    )
+
+    # ── 510. 確定の日の開示の一覧が台帳の「残る」行と 1 対 1 であること (ADVISORY) ─────────
+    from _lib_known_limits import problems as _kl510
+    import doctest as _dt510
+    import _lib_known_limits as _klm510
+    _bad510, _state510 = _kl510(ctx.ROOT / "LICENSES", _v509, required=False)
+    if _dt510.testmod(_klm510, verbose=False).failed:
+        _bad510 = _bad510 + ["_lib_known_limits の doctest が外れた"]
+    check(
+        not _bad510,
+        f"Check 510: {_state510}",
+        f"Check 510 (ADVISORY): 確定の日の開示の一覧の外れ: {_bad510} —— 台帳の残る行を 1 行ずつ載せる (議題 115 の A)",
         blocking=False,
     )
 
