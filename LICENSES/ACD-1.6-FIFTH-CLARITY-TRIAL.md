@@ -392,3 +392,115 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 推しの「採る」（T368 を含む）で −146（T357 を足すと −159）→ 5,494（5,481）—— 1 か所ずつの数の和で、組の正確な数は機械層が測る。正確な数は機械層が組で測る（文を分けた所と 45 語超の文の割合も）。
 
 **採否の全体（議題 116・2026-12-14）**: 採った 11 で -117 語 → 5,523 語（余白 121）。
+
+## 202. T371 —— 7.4 の *the covenants in Sections … 3.1* の 3.1 に *covenant* の語が無い（機械層の PR 8871（名指した条に名詞が無い）・議題 117の材料・本文 28・2026-12-14）
+
+**文**: 3.1 第 1 文
+
+**形**: 前 *"and will make none that identifies the Work."* → 後 *"and covenants to make none that identifies the Work."*
+
+**語数**: +1
+
+**詰め直し**: 7.4・8.2(c) の名指しを言い換える形（*the covenants in Sections 2.5, … and the promise in Section 3.1*）は語が増え、2 つの列がずれる。3.1 の側で 1 語足すのが短い。
+
+**掛かり先**: *covenants to make none* の主語は *The Dedicator*（割れない）。
+
+**504**: 機械層の当て直し待ち
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る —— 選ぶ人が 7.4 の列から 3.1 を開くと、約束の語が在る。
+
+**逆側**: 5.6 の *will not assert*（7.4 の列に在る）も同じ型 —— 5.6 は議題 116 で 2 文のまま詰めたので、同じ形（*covenants not to assert*・+1）を並べて測る。
+
+## 203. T372 —— 10.7 の *the permissions in Sections 10.3 and 10.5* の 10.5 に *permission* の語が無い（機械層の PR 8871・議題 117の材料・本文 28・2026-12-14）
+
+**文**: 10.5 第 1 文
+
+**形**: 前 *"Anyone may copy and distribute this text verbatim."* → 後 *"Anyone has permission to copy and distribute this text verbatim."*
+
+**語数**: +2
+
+**詰め直し**: 10.7 の側を *what Sections 10.3 and 10.5 permit* にする形（−1）は、続く *which the authors of this text give* の先行詞が無くなる。10.5 の側が短い。
+
+**掛かり先**: 主語は *Anyone*（割れない）。
+
+**504**: 機械層の当て直し待ち
+
+**ドシエの当て直し**: 
+
+**本文の推し**: **変えない推し** —— *may* は許しの語で、10.7 の *permissions* がそれを受ける読みが先に立つ。呼び方の問いに 2 語を使うほどの得が無い。
+
+**逆側**: 道具は名指しの名詞の在りかで照らすので、名指しを続ける（読む人の判定の行に残る）。
+
+## 204. T373 —— T336 (a) を語で閉じる —— *anyone / everyone / someone / whoever* を 1.12 の「person は団体を含む」に入れる（台帳 LH-131・known-limits §1 の 3 行目）（議題 115 で上限に入らず開示に回した分・議題 117の材料・本文 28・2026-12-14）
+
+**文**: 1.12
+
+**形**: 前 *""person" includes an entity;"* → 後 *""person" includes an entity, and so do "anyone", "everyone", "someone", and "whoever";"*
+
+**語数**: +8
+
+**詰め直し**: 17 か所の語を *any person* へ替える形は +17 前後。1.12 の 1 か所が短い。
+
+**掛かり先**: *and so do* は *"person" includes an entity* の規則を 4 つの語に及ぼす（割れない）。
+
+**504**: LH-131（開示）を閉じる —— known-limits から外す（ドシエ）
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る —— 選ぶ人の会社が 10.3 で ACD を当てられるか（*Anyone may apply*）を語から直に読める。
+
+**逆側**: 9.1 が届かない 10.3・10.5 の読みは閉じるが、*automated system* は含めない（1.4 の第 2 文で人に帰る —— 前と同じ）。
+
+## 205. T374 —— T343 を語で閉じる —— 献呈者の役務の規約が写しの取得を速さと手段だけで限ることを 5.1 の外に置く（台帳 LH-126・known-limits §1 の 2 行目）（議題 113 で上限に入らず開示に回した分・議題 117の材料・本文 28・2026-12-14）
+
+**文**: 5.5(b) の末
+
+**形**: 前 *"other than as to a copy of the Work that the service provides."* → 後 *"other than as to a copy of the Work that the service provides, beyond limiting only the rate or means of obtaining it."*
+
+**語数**: +10
+
+**詰め直し**: ドシエの議題 113 の形（*", other than a term that limits only the rate or technical means of obtaining that copy and imposes no condition, obligation, or restriction on its use"*・+26）を、*only* が「使い方に何も課さない」を運ぶ形に詰めた（−16）。
+
+**掛かり先**: *it* は *a copy of the Work*（割れない）。*beyond* は「写しについての規約」の中で、速さと手段の限りだけを 5.1 の外に戻す。
+
+**504**: LH-126（開示）を閉じる —— known-limits から外す（ドシエ）
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る —— 役務の運営者（選ぶ人の多く）が「速さの限りは 5.1 に背くか」を語から直に読める。
+
+**逆側**: ドシエの形にあった *imposes no condition … on its use* の明示を *only* に頼る —— 速さの限りを口実に使い方を縛る規約は *only* の外で 5.1 に戻る読みが立つが、明示より 1 段弱い（ドシエの反例を待つ）。
+
+## 206. T375 —— T339 (b) を語で閉じる —— 特許の出願の段（登録の前の譲渡・公開から登録までの仮の権利）を名指す（台帳 LH-117・errata E106）（議題 113 で上限に入らず開示に回した分・議題 117の材料・本文 28・2026-12-14）
+
+**文**: 1.12 または 1.7
+
+**形**: 前 *"(a) "patent" includes a utility model and a registered design,／(b) "Patent Claims" means claims of patents that"* → 後 *"(a) "patent" includes a utility model, a registered design, and an application for any of them,／(b) "Patent Claims" means claims of patents and of applications for patents that"*
+
+**語数**: (a) +6／(b) +5
+
+**詰め直し**: (a) は 1.12 の定義に 1 か所足すので、*claim of a patent* を名指す 2.5(b)・7.2(b)・7.5 の全部に及ぶ。(b) は 1.7 の Patent Claim だけ。
+
+**掛かり先**: (a) *any of them* は列の 3 つ（特許・実用新案・登録意匠）を受ける（割れない）。**審査で変わる請求項**（採掘の照らし）: 1.7 の *claims of patents that the Dedicator owns … or controls, when the Dedicator applies this Dedication or at any later time* が、出願の時の請求項も、補正の後の請求項も、登録の後の請求項も、それぞれ献呈者が持つ時の形で受ける —— T375 は時を言い足さない（1.7 の時の句が運ぶ）。
+
+**504**: LH-117 と E106 —— 閉じれば草案の冒頭の Still open から E106 を外す（errata の行は残す —— 1.0 にも在る欠陥）
+
+**ドシエの当て直し**: 
+
+**本文の推し**: (a) —— 出願中の譲渡を受けた者も 7.2(b) で縛られ、公開から登録までの仮の権利（35 U.S.C. 154 条 (d)・写しは rounds/）も *claim of a patent* として 2.5(b) の約束に入る。
+
+**逆側**: 出願は権利でない法域が多く、「出願の請求項の許諾」が何を運ぶかは法の層 —— 写しは 35 U.S.C. 154 条 (d)（`rounds/2026-12-13-us-35-usc-154-d-provisional-rights-snapshot.txt`・公開から登録までの合理的な実施料）と EPC 71〜74 条（`rounds/2026-12-13-epc-71-74-application-transfer-licence-law-applicable-snapshot.txt`・出願の移転と実施許諾）。日本は特許法 35 条の写しだけ（「特許を受ける権利」と「仮専用実施権」を名指す）で、33・34・34 条の 2・34 条の 3・65 条（出願の権利の移転・仮通常実施権・補償金）は写しが無い。154 条 (d) の仮の権利は発行後に特許の一部として行使されるので、T375 が無くても 2.5(b) で受ける読みは在る —— T375 が足すのは出願そのものの譲渡の段（EPC 71〜74 条の型・採掘）。ドシエと採掘の反例を待つ。
+
+## 207. 議題 117の推しの組（本文 28・2026-12-14）
+
+| 節 | T | 条 | 語 | 推し |
+| :-- | :-- | :-- | --: | :-- |
+| 202 | T371 | 3.1 | +1 | 採る（5.6 の *covenants not to assert* も並べて測る） |
+| 203 | T372 | 10.5 | +2 | 変えない |
+| 204 | T373 | 1.12 | +8 | 採る（LH-131 を閉じる） |
+| 205 | T374 | 5.5(b) | +10 | 採る（LH-126 を閉じる） |
+| 206 | T375 (a) | 1.12 | +6 | 採る（LH-117・E106 を閉じる） |
+
+採るで +25 → 5,548 語（余白 96）。議題 116 で 117 語を詰めた後に、開示に回した 3 件のうち語で閉じられるものを閉じる —— オーナーの物差し（同じ効果なら短い方）は、効果が違う所（隙を閉じる語）には当たらない。足す 3 件は、どれも「詰め直し」の欄で書き直しの形（17 か所の置き換え・+26 の形）より短い。
