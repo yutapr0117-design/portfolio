@@ -297,14 +297,40 @@ def unobtainable_rows(text: str) -> list[str]:
     return [r["LH"] for r in rows(text) if "_bad" not in r and r["一次の法源"].startswith("写しが取れない")]
 
 
+DISCLOSURE_READING = re.compile(r"<!--\s*DISCLOSURE-READING:\s*(\d+)\s*-->")
+
+
 def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]:
     """議題 92 の「潰し尽くした」(議題 98 で提出の門の条件): 開いている行 0・写しで確かめた最後の 2 回が新しい HIGH・MEDIUM 0・
-    (body_sha を渡せば) その 2 回が同じ本文 (区切り線より下の SHA-256) に当てたもの。理由の文も返す。"""
+    (body_sha を渡せば) その 2 回が同じ本文 (区切り線より下の SHA-256) に当てたもの。理由の文も返す。
+
+    2026-12-13 (オーナーの委任・ACD-1.6-CHANGELIST-2.md の「語数の上限と、上限に入らない隙の開示」節): 台帳に
+    <!-- DISCLOSURE-READING: <回> --> が在れば、読みの回を止めて開示に切り替えた後の形で照らす —— 開いている行 0・印の回が
+    表に在り写しで確かめ済みで最後の回・(body_sha を渡せば) その回の本文の sha が提出する本文と一致。その回の新しい行は
+    本文を動かさず errata で開示する (状態は「残る」) ので、HIGH・MEDIUM の数は問わない。開いている行が残れば開示が終わっていない。"""
     _n, _closed, _left, open_ = ledger_counts(text)
     done = [r for r in round_table(text) if r["confirmed"]]
     why = []
     if open_:
         why.append(f"開いている行 {open_}")
+    marks = DISCLOSURE_READING.findall(text)
+    if marks:
+        n = int(marks[-1])
+        table = round_table(text)
+        hit = [r for r in table if r["n"] == n]
+        if len(set(marks)) > 1:
+            why.append(f"開示の読みの印が 2 つ以上: {sorted(set(marks))}")
+        if not hit:
+            why.append(f"開示の読みの印の {n} 回目が読みの回の表に無い")
+        else:
+            if not hit[0]["confirmed"]:
+                why.append(f"開示の読み ({n} 回目) を写しで確かめた日が空")
+            if table[-1]["n"] != n:
+                why.append(f"開示の読み ({n} 回目) の後に読みの回が在る ({table[-1]['n']} 回目)")
+            if body_sha and not body_sha.startswith(hit[0]["sha"]):
+                why.append(f"開示の読み ({n} 回目) の本文の sha {hit[0]['sha'][:8]} が提出する版の本文 {body_sha[:8]} と違う")
+        note = f"（開示の読み {n} 回目で照らす・写しが取れない行 {len(unobtainable_rows(text))}・0 の数に入れない）"
+        return (not why), ("満たす" + note if not why else "まだ（" + "・".join(why) + "）" + note)
     last = done[-2:]
     if len(last) < 2:
         why.append(f"写しで確かめた読みの回が {len(last)} 回")
@@ -546,6 +572,17 @@ def selftest_errors() -> list[str]:
     if not exhausted_status(zero, "cccccccc" + "0" * 56)[0] or exhausted_status(zero, "dddddddd" + "0" * 56)[0] \
             or exhausted_status(zero.replace("| — | — | — | 2026-12-10 |", "| — | — | — |  |"))[0] or exhausted_status(led)[0]:
         errs.append("潰し尽くしたの判定 (最後の 2 回・sha・確かめた日・開いている行)")
+    # 開示の読みの印 (2026-12-13): 最後の回が新しい HIGH を出していても、開いている行 0 なら印の回で満たす。印の回の後に回が在る・
+    # sha が違う・確かめた日が空・開いている行が在る・印の回が表に無い、のどれでも満たさない
+    disc = (closed + "| 3 回目 | 2026-12-09 | cccccccc・4,700 語 | 5 席 | LH-4 | — | — | 2026-12-09 |\n"
+            "<!-- DISCLOSURE-READING: 3 -->\n").replace("| 1 回目 | 2026-12-04 | aaaaaaaa・3,000 語 | 3 席 | LH-4 |", "| 1 回目 | 2026-12-04 | aaaaaaaa・3,000 語 | 3 席 | — |")
+    if not exhausted_status(disc, "cccccccc" + "0" * 56)[0] or exhausted_status(disc, "dddddddd" + "0" * 56)[0] \
+            or exhausted_status(disc.replace("| LH-4 | — | — | 2026-12-09 |", "| LH-4 | — | — |  |"))[0] \
+            or exhausted_status(disc.replace("DISCLOSURE-READING: 3", "DISCLOSURE-READING: 2"))[0] \
+            or exhausted_status(disc.replace("DISCLOSURE-READING: 3", "DISCLOSURE-READING: 9"))[0] \
+            or exhausted_status(led + "<!-- DISCLOSURE-READING: 2 -->\n")[0] \
+            or exhausted_status(disc.replace("| 閉じた（効果が 1 つに決まる） |", "| 開いている |", 1))[0]:
+        errs.append("開示の読みの印の判定 (印の回・最後の回・sha・確かめた日・開いている行)")
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
     errs += entrance_selftest_errors()  # 入口の数の文 (議題 82・2026-12-05)

@@ -21,6 +21,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        (k) 草案の CHANGELIST の「## 語数の内訳」が述べる前版の語数と差・束の表の合計・名指した N 束の和・1.0 の語数と差が、
        表と size() の実測に一致すること。束の名前は表で一意で、文が名指す各束は別々の1行へ対応すること
        (2026-11-15・9b。50 が「増えた語の大半」の 263 ≠ 148 + 118 に気付いた) /
+       (m) 草案の CHANGELIST の冊 (ACD-<版>-CHANGELIST*.md) が <!-- WORD-CAP: ACD-<版> <N> --> で語数の上限を述べるとき、
+       草案の実測 (size()・区切り線より下を題名から) が N を超えないこと。印の版が草案の版と違う・値が 2 つ以上も RED
+       (2026-12-13・オーナーの委任「語数に上限を決め、超える穴は errata で開示」・Claude Duet。印が無い版は上限を述べていない) /
        (i) AS-OF の「答えていない問い」の行の「**N 件**」が、状態の欄の「**Q1**」「**Q2**」… の数と
        一致し、番号が 1 から N まで欠けず、各件が「；」で終わり、届いた日・`rounds/<file>`（実在）・§（私信の stub を
        指す件は § を書かず「—」）と、
@@ -160,6 +163,29 @@ def redline_count_selftest_errors():
     cases += [("empty source", claim, "", True), ("missing header", claim, source.split("\n", 1)[1], True)]
     return [f"redline count self-test {name}" for name, text, redline, want_bad in cases
             if bool(redline_count_problems(text, redline)) != want_bad]
+
+
+_WORD_CAP = re.compile(r"<!--\s*WORD-CAP:\s*(ACD-\d+\.\d+)\s+(\d+)\s*-->")
+
+
+def word_cap_problems(version, texts, words):
+    """498 (m): 草案の版 version (例 "1.6") の CHANGELIST の冊の本文 texts が述べる語数の上限と、草案の実測 words を照らす。"""
+    marks = [(v, int(n)) for body in texts for v, n in _WORD_CAP.findall(body)]
+    out = [f"WORD-CAP の印の版 {v} が草案の版 ACD-{version} と違う" for v, _n in marks if v != f"ACD-{version}"]
+    caps = sorted({n for v, n in marks if v == f"ACD-{version}"})
+    if len(caps) > 1:
+        out.append(f"WORD-CAP の値が 2 つ以上: {caps}")
+    elif caps and words > caps[0]:
+        out.append(f"草案 ACD-{version} は {words} 語で、語数の上限 {caps[0]} 語を {words - caps[0]} 語超える"
+                   "（上限に入らない隙は本文に足さず errata で開示する・ACD-1.6-CHANGELIST-2.md の「語数の上限」節）")
+    return out
+
+
+def word_cap_selftest_errors():
+    cap = "<!-- WORD-CAP: ACD-1.6 5644 -->"
+    cases = (([cap], 5644, False), ([cap], 5645, True), ([], 9999, False), (["<!-- WORD-CAP: ACD-1.5 5644 -->"], 10, True),
+             ([cap, "<!-- WORD-CAP: ACD-1.6 5600 -->"], 10, True), ([cap, cap], 5511, False))
+    return [f"word cap self-test: {c!r} {w}" for c, w, expected in cases if bool(word_cap_problems("1.6", c, w)) != expected]
 
 
 def run(ctx):
@@ -459,6 +485,12 @@ def run(ctx):
                                     ("1.0 の語数", sn(old_k.group(1)), w_10), ("1.0 からの差", sn(old_k.group(2)) * (1 if old_k.group(3) == "長い" else -1), w_k - w_10)):
                 if got != want:
                     bad.append(f"(k) ACD-{ver_k}-CHANGELIST.md の語数の内訳: {what} {got} / 表と実測から {want}")
+    # (m) 語数の上限 (2026-12-13・オーナーの委任・Claude Duet): 法域の読みのたびに語で閉じて本文が 3,551 → 5,511 語に伸び、
+    #   7 回とも新しい HIGH が出た。上限は CHANGELIST の冊の印が持ち、超える採用を RED にする (印の無い版は照らさない)
+    bad += [f"(m) {problem}" for problem in word_cap_selftest_errors()]
+    if ver_k and drafts_k:
+        bad += [f"(m) {problem}" for problem in word_cap_problems(
+            ver_k, [text(cp) for cp in sorted(L.glob(f"ACD-{ver_k}-CHANGELIST*.md"))], size(text(drafts_k[0]))[0])]
     # (l) redline を数えたと述べる文 ("Counted on `REDLINE-…`: of ACD-x.y's N clauses, A changed …, B is new … and C are unchanged;
     #   D clauses of 1.0 no longer stand") の数が、その redline の条ごとの見出しから数えた値と一致すること (2026-11-23・cd の依頼)。
     #   redline は凍結どうしの出力だが、make_redline を直して作り直すと数が動く (#3952 で一度作り直した)。against #331 がこの形
