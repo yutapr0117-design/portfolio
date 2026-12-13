@@ -277,6 +277,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 献呈者に重い（行使の権を譲るたびに服させる）。出願の語を足すと、出願の権利の譲渡の方式（日 34 条 4 項の届出など）を 7.5 の約束が呼び込む。
 
+**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: (a) の語は席 3 の形 *"a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches"*（各 +12・計 +24）。7.2⇄7.5 の片落ち 0（機械層）。(b) 出願の段は上限（議題 114）の余白に入らないので、この議題では足さない —— LH-117 は errata で開示する側（逆側: 出願中の譲渡 1 つで特許の許諾を外せる読みが残る）。
+
 ## 170. T340 —— 1.11 の討議だけの除外は印も置く所も要さない（台帳 LH-123・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 席 1 #8・内部 M9・議題 113 の材料・本文 28）
 
 **文**: 1.11 *"Material is excluded if it is sent for discussion only"* / 同じ条の *"Material that a person marks, when it is submitted, in the material or in a record published with it, as not being a Contribution"*（T327）
@@ -288,6 +290,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: 採る（T327 と対）。
 
 **逆側**: 討議の場の断片に印を求めると、印の無い断片が寄与の向きへ倒れる（送り手に重い）—— 1.11 の *submitted for inclusion* の要件が討議を外す読みで足りるかと並べて合議。
+
+**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: 語は *"Material is excluded if it is marked, when it is sent, in the material or in a record published with it, as being for discussion only"*（+16・機械層）。
 
 ## 171. T341 —— 意匠権が 1.6 の列挙にも除外にも無い（台帳 LH-124・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 席 3 M9・議題 113 の材料・本文 28）
 
@@ -301,6 +305,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 列に足すと、列に無い他の権利（半導体の回路配置など）を反対解釈で外す種になる（T153 の理由）—— *and any similar right* が残るので弱い。
 
+**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: **(b) は請求項の無い登録意匠を 2.3 に入れない**（ドシエの自分の案への反例: 2.3 が届くのは *claims of patents* で、EU・日本の登録意匠は請求項を持たない —— 機械層も Patent Claim の数えに連れないと測った）。**改めた推し (c)**: 1.12 を *"\"patent\" includes a utility model and a registered design, and the design that a registered design protects is its claim"*（+15）—— 1.6 の *exclude patent rights* で登録意匠を放棄の外に出し、請求項を言うので 1.7・2.3・2.5(b)・7.2(b)・7.5 の *claim* が受ける。
+
 ## 172. T342 —— 5.1 が義務だけを禁じ、4.1 の条件・制限と揃わない（台帳 LH-125・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 内部 M2・議題 113 の材料・本文 28）
 
 **文**: 5.1 *"impose, in respect of the Work, or of any Result by reason of its being a Result, an obligation that this Dedication does not itself impose"* / 4.1 *"imposes no condition, obligation, or restriction"* / 8.2(c) *"for imposing an obligation in breach of Section 5.1"*
@@ -312,6 +318,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: 採る（4.1 と同じ語）。
 
 **逆側**: 5.5 の献呈者自身の役務・素材の条件の除外と境を引き直す要 —— 5.5 は 5.1 を名指して外すので、広がった 5.1 の目的語にもそのまま掛かる。
+
+**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: 5.1 と 8.2(c) の語は各 +3（機械層）。5.5 は条番号で 5.1 を外すので、広がった目的語にも掛かる。
 
 ## 173. T343 —— 写しを取ること（自動の収集）が 5.6 の「写しでできること」に入るか（台帳 LH-126・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 席 2 #13・議題 113 の材料・本文 28）
 
@@ -325,6 +333,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 献呈者の役務の運用を守る条件まで外す向き。
 
+**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: ドシエの推し —— 5.6 の席の案でなく **5.5(b) の末に *", other than a term that limits only the rate or technical means of obtaining that copy and imposes no condition, obligation, or restriction on its use"*（+26）**（T342 が入ると、規約の取得の禁止は 5.5(b) の *other than as to a copy* で 5.1 に戻る読みが強くなり、残る問いは速度・認証の限りだけ）。**上限（議題 114・5,644 語）**: これを足すと議題 113 の後の草案は 5,654 語で上限を越える —— **この議題では足さず、errata で開示する**（LH-126 は読みの回で数えない行）。逆側: 規約の取得の禁止が 5.5(b) で 5.1 に戻る読みに頼る（T342 の後に強くなる）。
+
 ## 174. T344 —— 5.6 の回避の力の放棄（T312）が「許しの行使で行う回避」に限られ、空になる読み（台帳 LH-127（列 2 の開け直しの候補・弱い）・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 内部 M3・議題 113 の材料・本文 28）
 
 **文**: 5.6 *"to the extent the circumvention is effected by exercising, as to what is the Work, a permission this Dedication gives"* / 5.2 *"for the purpose of any use"*
@@ -336,6 +346,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: 合議 —— 前例の語の利と読みの割れの交換。本文は (c) 寄り（ドシエの反例）: 目的だけの (a) は幅が広がり、(b) は割れが残る。(c) は範囲（Work だけを開く回避）で限り、目的で働かせる —— GPL-3.0 の *effected by exercising* の骨組みは崩れる。
 
 **逆側**: (a) は製品の Work でない部分の回避まで「Work を取り出す目的」と言い張れる幅を広げる（T312 が限りを置いた理由）。
+
+**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: (c) の *gives access only to what is the Work* は、Work と別の素材を一緒に包む手段（電子書籍の容器など）の回避で *only* に当たらず放棄が働かない（ドシエの自分の案への反例 —— T312 の *as to what is the Work* は効果の範囲で限ってこれを避けていた）。**改めた推し (d)**: *"to the extent the circumvention is done in order to exercise, as to what is the Work, a permission this Dedication gives"*（+2）—— 目的で働かせ、範囲は T312 のまま。GPL-3.0 §3 の骨組みからの離れは *effected by* → *done in order to* の 1 か所。逆側: 前例の語の利を手放す。
 
 ## 175. T345 —— 5.4(a) が 2.3 に結んだまま —— 主張しないと約束した請求を課金の根拠にできる（台帳 LH-128・LOW・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 内部 L5・議題 113 の材料・本文 28）
 
@@ -385,6 +397,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 商標の正当な使用条件（混同を防ぐ表示）まで 5.1 の内に入れる読み —— *rests only on* の限りが受ける。
 
+**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: 語は *"A response that proposes different terms does not end the offer."*（+10）。
+
 ## 179. T349 —— 5.4(c) の主語と掛かり（台帳 LH-119（読みの回の外・MEDIUM）・外の PR 8777・議題 113 の材料・本文 28）
 
 **文**: 5.4(c) *"a payment You agreed to make for providing a copy or for a service that is not permission to use the Work"*
@@ -397,6 +411,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: どの読みでも You が自分で約した支払いに限る —— 約していない第三者には当たらない。
 
+**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: ドシエの形 —— *"…, or on nominative reference that Section 6.2 describes, or an obligation not to do any of those things"*（+10）（「義務が指示的な使用に基づく」は語が噛み合わない）。
+
 ## 180. T350 —— 未成年者の寄与の献呈（台帳 LH-120（読みの回の外・LOW）・外の PR 8700・議題 113 の材料・本文 28）
 
 **文**: 10.4 *"Each person who made and submits a Contribution … applies this Dedication to it"*
@@ -408,6 +424,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: 変えない。
 
 **逆側**: 取り消されると、その寄与の分の献呈が外れ、下流は判別できない —— 10.4 の示す約束が受けるかは場の運用。
+
+**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: ドシエの形 —— *"a payment You agreed to make for a copy that the Dedicator provides or for a service of the Dedicator, in either case not for permission to use the Work"*（+8）—— 末の句の掛かりを割らない。
 
 ## 181. T351 —— 8.1 末文の保守の文が頭の句の外（台帳 外の PR 8749（統合の表 B・本文へ）・外の PR 8749・議題 113 の材料・本文 28）
 
@@ -444,3 +462,5 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: 採る（8.1 の否認と 8.2 の制限を同じ扱いに）。
 
 **逆側**: 2.7 の列が長くなる —— 9.2 の切り離しが 8.2 を受けるので効果は同じ見込み。
+
+**議題 113 の束と上限（本文 28・2026-12-13・確定の道具の size()）**: 採る推しの全部（T338・T339 (a)・T340・T341 (c)・T342・T344 (d)・T345・T346 (a)・T347・T348・T349・T351・T353）で **+117 → 5,628 語**（上限 5,644 まで余白 16）。T343 を足すと 5,654 語で越えるので errata へ。T339 (b)（出願の段・LH-117）も errata へ。T350・T352 は変えない。数えに入る 7 行（LH-121〜125・127・129）は全部語で閉じる。
