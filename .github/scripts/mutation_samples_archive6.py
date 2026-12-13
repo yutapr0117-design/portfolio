@@ -255,8 +255,9 @@ MUTATIONS_ARCHIVE6 = [
     {
     "name": "Check 468u: §4.1 から「other than in Your capacity」を落とす —— Dedicator の役の約束まで §4.1 が外す読みが戻る (T120・1.5 の書き直しで §6.4 の目印から付け替えた)",
     "file": CURRENT_DRAFT,
-    "find": "derived from it, or any Result, other than in Your capacity as a",
-    "replace": "derived from it, or any Result, as a",
+    # 2026-12-14: Claude Duet の構造の書き直し (T371) が「the Work, anything derived from it, or any Result」を Covered Material へ寄せたので追従
+    "find": "in respect of Covered Material, other than in Your capacity as a",
+    "replace": "in respect of Covered Material, as a",
 },
     {
     "name": 'Check 161: robots.txt に Disallow: /portfolio/ を足す —— サイトは /portfolio/ の下に在るので全サイトの拒否なのに、/ と /* だけを全拒否と見ていた',

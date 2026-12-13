@@ -575,7 +575,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       (items 1.6-85 and 1.6-87). Section 8.2(c) names the liability for imposing
       a condition, making a Reservation, or a transfer in breach of the
       Dedication as a breach of a covenant in Section 3.1, 5.1, or 7.5 (item
-      1.6-89).
+      1.6-89). Section 8.2 does not limit an order to perform a covenant or
+      undertaking, stated once for every covenant and undertaking (item 1.6-90).
 
   27. Section 9.1 (item 1.5-12; ACD-1.5): the covenant not to assert a narrower
       reading is left out, and Section 9.1 governs the reading. ACD-1.0's

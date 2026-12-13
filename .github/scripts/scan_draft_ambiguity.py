@@ -291,6 +291,9 @@ LIMITED_ACTS = re.compile(r"\b(?:assert|exercis|authoris|authoriz|assist|impos|r
 AFFIRMATIVE = re.compile(r"\b(?:will (?!not\b|be\b|make none\b)|covenants? to |undertakes? to )(\w+)")
 
 
+GENERAL_ORDER = re.compile(r"\bSection \d+(?:\.\d+)? does not limit an order to perform (?:a|any|every) covenant or undertaking\b")
+
+
 def affirmative_promises(flat: dict[str, str]) -> list[tuple[str, str, str, str]]:
     r"""Dedicator の肯定の約束 (*will* + 動詞・*covenants to* + 動詞・*undertakes to* + 動詞) を [(条, 動詞, 区分, 断片)] で返す。区分:
     "order" = 条が「8.2 は履行の命令を制限しない」(*does not limit an order to perform*) と言う (T266 の型 —— 7.6・10.4)、
@@ -305,8 +308,17 @@ def affirmative_promises(flat: dict[str, str]) -> list[tuple[str, str, str, str]
     >>> sorted((k, c) for k, _v, c, _s in affirmative_promises({'2.5': 'The Dedicator covenants: (a) it will identify X. That undertaking '
     ...     'is subject to Section 8.2, which does not limit an order to perform it; (b) it will notify Y; (c) nothing.'}))
     [('2.5', 'gap'), ('2.5', 'order')]
+
+    免責の条の一般の文 (*Section 8.2 does not limit an order to perform a covenant or undertaking*) は全ての約束に掛かる:
+
+    >>> sorted(c for _k, _v, c, _s in affirmative_promises({'2.5': 'The Dedicator will identify the rights.', '7.6': 'The Dedicator '
+    ...     'covenants to sign it.', '8.2': 'Section 8.2 does not limit an order to perform a covenant or undertaking in this Dedication.'}))
+    ['order', 'order']
     """
     out = []
+    # 免責の条が全ての約束について履行の命令を制限しないと言う一般の文 (議題 117 の材料・Claude Duet の構造の書き直し: 2.5(a)・7.6・10.4
+    #   の 3 か所の *is subject to Section 8.2, which does not limit an order to perform it* を 8.2 の 1 文に寄せた) は、全ての約束を order にする
+    general = any(GENERAL_ORDER.search(v) for v in flat.values())
     for k, v in flat.items():
         if not re.search(r"\bDedicator\b", v):
             continue
@@ -316,7 +328,7 @@ def affirmative_promises(flat: dict[str, str]) -> list[tuple[str, str, str, str]
             #   条の全体で読むと、同じ条の別の肢の文で別の約束まで order に数える
             end = re.compile(r";\s*(?:and |or )?\([a-z]\)\s").search(v, m.end())
             span = v[m.start():end.start() if end else len(v)]
-            kind = ("order" if re.search(r"\bdoes not limit an order to perform\b", span)
+            kind = ("order" if general or re.search(r"\bdoes not limit an order to perform\b", span)
                     else "subject" if re.search(r"\bsubject to Section 8\b", span) else None)
             out.append((k, m.group(1), kind or ("act" if LIMITED_ACTS.match(m.group(1)) else "gap"),
                         v[max(0, m.start() - 4):m.end() + 40].strip()))
@@ -433,6 +445,13 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     >>> declared['8.2'] = declared['8.2'].replace('in breach of Section 3.1 or 5.1.', 'in breach of Section 5.1, or for a breach of a covenant in Section 3.1.')
     >>> limiter_gaps(declared)
     []
+
+    同じ節の一般の文 (*Section 14 does not limit an order to perform a covenant or undertaking*) は約束の側の従属の文の代わりになる:
+
+    >>> limiter_gaps({'5.1': promise['5.1'], '14.1': limit + ' Section 14 does not limit an order to perform a covenant or undertaking.'})
+    []
+    >>> limiter_gaps({'5.1': promise['5.1'], '14.1': limit + ' Section 14 does not limit an order to perform a covenant.'})[0][2]
+    ['5.1']
     """
     out = []
     # 責任を外す条だけ (保証の否認と依拠の否認は約束の違反の責任を外さないので数えない・初版は §6.3 と §13.2 で 26 件の雑音)
@@ -477,6 +496,10 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
         treatment = (r"\b(?:(?:This|That|The) (?:undertaking|covenant|promise) "
                      r"(?:binds (?:only )?(?:that|the) Dedicator, )?is subject to Section "
                      r"|Dedicator (?:covenants?|undertakes?), subject to Section )" + target)
+        # 同じ節が全ての約束について履行の命令を制限しないと言う一般の文を置けば、約束の側の従属の文と同じ効果で閉じる
+        #   (議題 117 の材料・Claude Duet: 2.5(a)・7.6・10.4 の従属の文を 8.2 の 1 文に寄せた)
+        if re.search(r"\bSection " + target + r" does not limit an order to perform (?:a|any|every) covenant or undertaking\b", sib):
+            continue
         open_ = [pk for pk in promises if pk != lk and pk not in named and pk.split(".")[0] not in named
                  and not re.search(treatment, flat[pk], re.I)]
         if open_:

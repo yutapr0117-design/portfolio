@@ -107,8 +107,9 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       Patent Claim that Section 2.3 reaches, not every Patent Claim; Section
       8.2(c) names Section 7.5 (trial T219). (+5 words.)
 
-    * Clauses: 52 to 54. The numbers of the two new clauses are counted as words
-      in the total but in no clause (trials T219 and T248). (+2 words.)
+    * Clauses: 52 to 55. The numbers of the three new clauses are counted as
+      words in the total but in no clause (trials T219, T248, and T371). (+3
+      words.)
 
     * Sections 1.7, 2.3, 2.5(b), 7.2(b), and 7.5: the patent licence reaches a
       Patent Claim that the Dedicator controls when this Dedication is applied
@@ -634,4 +635,33 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 2.3(b): processing the Work with other material is named in one
       word fewer (trial T369). (-1 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5523 words, 54 clauses.
+    * Sections 1.13, 2.3, 2.4, 2.6, 4.1, 4.4, 7.4, and 9.1: the Work, anything
+      derived from it, and any Result are defined once as Covered Material, and
+      the eight places that listed them use that term; the reach of each is the
+      same (trial T371). (-45 words.)
+
+    * Sections 1.12, 1.3, 1.11, 10.2, and 10.4: one rule in Section 1.12 makes
+      an act done with a person's authority also that person's act, replacing
+      the words on authority in Sections 1.3, 1.11, 10.2, and 10.4, so that no
+      provision can be read as excluding acts done with authority by not naming
+      them (trial T372). (-51 words.)
+
+    * Sections 8.2, 2.5(a), 7.6, and 10.4: one sentence in Section 8.2 says that
+      it does not limit an order to perform a covenant or undertaking, replacing
+      the three sentences that said so of Sections 2.5(a), 7.6, and 10.4 (trial
+      T373). (-29 words.)
+
+    * Section 7.4: anyone who receives Covered Material may rely on every
+      covenant and undertaking in this Dedication, instead of a list of Sections
+      that had to be kept complete (trial T374). (-13 words.)
+
+    * Sections 2.7, 10.2, and 10.4: Section 2.7 names adoption, so that the
+      adoption of a notice as a signature is given to the fullest extent the law
+      permits without repeating those words in Sections 10.2 and 10.4 (trial
+      T375). (-13 words.)
+
+    * Section 8.1: the statement that the Dedicator has no duty to maintain the
+      Work is a disclaimer that Section 2.7 gives to the fullest extent the law
+      permits, and no longer repeats those words (trial T376). (-7 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5366 words, 55 clauses.

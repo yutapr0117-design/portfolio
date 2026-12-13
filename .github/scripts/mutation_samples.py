@@ -472,12 +472,13 @@ _MUTATIONS_TAIL.append({
 })
 
 _MUTATIONS_TAIL.append({
-    "name": "Check 468ab: 草案の §7.4 が約束と名指す条の 5.3 を 4.1 に替える —— 本文が約束と呼ぶのに §8.2(c) の例外の列が名指さない条が"
-            "できる。主語の型 (Dedicator covenants …) だけで約束を数えていた間は黙った (2026-12-05・統合の依頼・議題 90 の T209 の 3.1 の型)",
+    "name": "Check 468ab: 草案の §8.2 の一般の一文から「undertaking」を落とす —— 7.6・10.4 の約束 (That covenant / That undertaking) が"
+            "履行の命令の例外から外れる。主語の型 (Dedicator covenants …) だけで約束を数えていた間は黙った (2026-12-05・統合の依頼・議題 90 の T209 の 3.1 の型。"
+            "2026-12-14: Claude Duet の構造の書き直し T373・T374 が 7.4 の条の列と各条の「subject to Section 8.2」を一般の一文へ寄せたので付け替えた)",
     "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
     # 議題 95 (2026-12-07・7.4 に 7.6)。2026-12-10: 議題 108 の T308 が 5.3 の後に 5.6 を足すので、前後で残る列の頭へ
-    "find": "3.1, 5.1, 5.2, 5.3,",
-    "replace": "3.1, 5.1, 5.2, 4.1,",
+    "find": "an order to perform a covenant or undertaking",
+    "replace": "an order to perform a covenant or",
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
