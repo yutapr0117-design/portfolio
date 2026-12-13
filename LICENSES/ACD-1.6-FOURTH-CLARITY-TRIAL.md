@@ -115,6 +115,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 
 **見直し（議題 112・採掘の照らし・2026-12-12）**: 前の注の *identifying numbers or symbols referring to such information*（1202 条 (c)）は、11-19 の 1202 条の写しに (c)(7) が無く、写しに無い文を引いていた —— PR 8634 が (c)(7) の写しを足した（全文 *"… or links to such information."*）。承認済み 56 本に権利管理情報の語も番号・符号の語も 0（前例なし）。**注を「WCT 12 条 (2)・InfoSoc 7 条 (2) の型」に直す**: T332 の *number or code* はその型で、1202 条 (c)(7) はリンクも含む —— T332 はリンクを含めない（リンクの先の情報は献呈者が付けた情報と限らず、5.2 の授権の範囲を広げる）。逆側: 米国でリンクだけを外す場面は 5.2 の語の外に残る。
+
+**後記（議題 112 の決定の行・採掘・2026-12-13）**: T332 の前例の最も近い型は MPL-2.0 の 3.4（*"You may not remove or alter the substance of any license notices"* の型）と Exhibit A（通知の文の雛形）—— 決定の行に書いた。カナダ著作権法 41.22 条 (4) の権利管理情報の定義は「識別を可能にする」情報で、番号・符号の語を持たない（写しは採掘の PR 8800）—— T332 の *number or code* は WCT 12 条 (2)・InfoSoc 7 条 (2) と同じ側で、カナダの定義は語を持たずに同じ範囲を言う型。
 **採否（合議・議題 112）**: 採った（語数は CHANGELIST の主表）。
 
 ## 163. T333 —— 10.4 の示す約束が、一部の人だけの除外を示すかを言わない（外の PR 8545・統合が閉じた・台帳 LH-105 の隣・議題 112 の材料・本文 28）
@@ -144,3 +146,109 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **逆側**: 7.4 の受益者の列（Work・派生物・Result を受けた者・2.3 の行為で作られた物を得た者）に「許諾の保持者」の語は無い —— ただ 2.2・2.3 の許諾は全ての者が持つ（2.4）ので、受け手はどの読みでも列に入る。
 
 **採否（合議・議題 112）**: 変えない。
+
+## 165. T335 —— 1.6 草案の 45 語を超える文の割合が、出す版 1.4 より高くなった —— 意味を変えずに 6 文を分ける（against #329・B3・OSI の新しいライセンスの基準 4・issue 8638・Claude Duet の PR 8639・2026-12-12）
+
+**文**: 草案（main 785ffbc・5,417 語）の本文（1. DEFINITIONS から END OF TERMS まで）を `measure_clause_clarity.py` の同じ定義で量った値。against #329（審査者が基準 4 の「文法と構文の明晰さ」で長い文を問う）と B3（長さ）が見る数。
+
+| 版 | 文 | 平均語数 | 45 語を超える文 | 最長 | 従属の語を 2 つ以上持つ文 |
+| :-- | --: | --: | --: | --: | --: |
+| 1.0 | 175 | 26.0 | 10.3% | 81 | 61.1% |
+| 1.4（出す版） | 191 | 28.9 | 14.7%（28） | 93 | 60.7% |
+| 1.5 | 151 | 22.8 | 6.0%（9） | 58 | 66.7% |
+| 1.6 草案 | 182 | 29.6 | 15.9%（29） | 118 | 86.2% |
+| 1.6 草案 + この試作 | 189 | 28.5 | 12.7%（24） | 118 | 91.7% |
+
+比べる側（2026-09-28・2026-11-23 の `--fetch` の記録の値・今日は spdx.org が取れず取り直していない）: 平均 OSL-3.0 24.4・MPL-2.0 24.7・CDDL-1.0 25.4・Apache-2.0 31.3・EPL-2.0 34.2、45 語を超える文 CDDL-1.0 10.2%・OSL-3.0 13.4%・MPL-2.0 13.5%（Apache-2.0・EPL-2.0 は 14.7% より上）。`--diff`（1.5 → 1.6 草案）で本文 +1,938 語・45 語を超える新しい文 24。LICENSES/ で 15.9・29.6 を grep して 0 件 —— 記録の無い後退。
+
+**隙**: 草案の 45 語を超える文の割合（15.9%）は出す版 1.4（14.7%）と比べる側のどれよりも高く、平均も 1.4 を越えた。議題 98 の後に足した語（6 回目までの読み）が、1 文の中の but・and・; の継ぎ足しで入った所が多い。
+
+**形**: 意味を変えずに、`but` / `; ` / `, except` の継ぎ目で 6 文を分ける（議題 112 が触れる 1.11・4.2・5.2・5.6・7.2(b)・7.4〜7.6・10.4 と、台帳の開いた行の 2.3・2.5(b)(d)・2.6・8.2(c)・10.2 には触れない）。
+
+- 1.5（51 → 44 + 9・+2）: *"…confers on an author or performer, now or in future, including a right the law declares inalienable."* → *"…confers on an author or performer, now or in future. Moral Rights include a right the law declares inalienable."*
+- 2.1（79 → 45 + 40・+6）: *"The Dedicator irrevocably surrenders all Covered Rights, except a share in a co-owned right whose surrender would pass to another holder, until every other holder of that right has applied this Dedication to its share or is bound by it under Section 7.2, for their full term …, and, subject to that exception, places the Work in the public domain …"* → *"Subject to the exception that follows, the Dedicator irrevocably surrenders all Covered Rights, for their full term and any extension, restoration, or revival of any of them, and places the Work in the public domain in each jurisdiction that gives effect to such an act. That exception is a share in a co-owned right whose surrender would pass to another holder, and lasts until every other holder of that right has applied this Dedication to its share or is bound by it under Section 7.2."*
+- 2.5(a)（118 → 51 + 23 + 45・+1）: *"…without the Dedicator's agreement, but the Dedicator waives, so far as it can, any right to collect royalties directly from You for the use of the Work, and will identify, …"* → *"…without the Dedicator's agreement. The Dedicator nevertheless waives, so far as it can, any right to collect royalties directly from You for the use of the Work. The Dedicator will identify, in a form that accompanies the Work, the material and the rights it so assigned or entrusted, …"*（次の *"That undertaking is subject to Section 8.2 …"* はそのまま）
+- 6.1（54 → 35 + 20・+1）: *"…or the exhaustion of a right, but excludes no licence that the law implies…"* → *"…or the exhaustion of a right. It nevertheless excludes no licence that the law implies…"*
+- 9.2（57 → 43 + 13・−1）: *"…while preserving its purpose, but no reformation narrows a permission…"* → *"…while preserving its purpose. No reformation narrows a permission…"*
+- 10.1 の例の通知（49 → 16 + 33・±0）: *"…are imposed in respect of it; trademarks, other rights in names, …"* → *"…are imposed in respect of it. Trademarks, other rights in names, …"*
+
+計 +9 語（`measure_clause_overlap.py` の数え方で 5,310 → 5,319・草案の冒頭の数え方で 5,417 → 5,426）。`measure_clause_overlap.py --guard`: 468u の印の欠け 0・468r の状態の語 0・468d の隙の印の失い 0・理由の句 0。`--compare` の照応の候補 20 は、どれも分けた後の文の中で同じ物を指す（2.1 の *their / them / its* は Covered Rights と共有者、2.5 の *it / them* は献呈者と素材と権、6.1 の *It* は 6.1 の第 1 文の主語、9.2 の *it / its* は条項、10.1 の *it* は Work）。§10.7 が 6.1 を名指す文（*"Section 6.1 does not limit the permissions in Sections 10.3 and 10.5"*）は、6.1 の効果を変えないので影響しない。
+
+**本文の推し（Claude Duet の推し）**: 6 つとも採る。45 語を超える文が 29 → 24 になり、割合 12.7% は 1.4（14.7%）より下で、比べる側では CDDL-1.0（10.2%）の次になる。語は +9 で B3（長さ）への費用は小さい。
+
+**逆側**:
+- 測る道具は明晰さの代わりの数で、明晰さの判定ではない（against #329 の審査者が見るのは読み手の理解）。分けた文の数え方は `sentences()` の正規表現に依る —— *"Moral Rights include …"* のような短い文は割合を下げるが、読む手間を減らすとは限らない。
+- 従属の語を 2 つ以上持つ文の割合は 86.2% → 91.7% に上がる（分けた後の短い文に従属の語が残らず、長い方の文に集まるため）—— この数では悪化と読める。
+- 2.1 は *except* の語が消え、例外を後ろの文へ送る。「Subject to the exception that follows」で前の文が例外に従うことは言うが、放棄の文が例外を含まない形で先に完結して読まれる余地（意味の変化と読む人）。1.6 の T229・T313 で共有の持分の扱いを動かした文なので、反例の担当が当てる。
+- 6.1 の *nevertheless* と 2.5(a) の *nevertheless* は、元の *but* の対比を残すための語で、+1 ずつの費用。
+- 2.5(a) の第 3 文は T331（団体の名を示す約束・+2）が触れる句と同じ —— 両方を採るなら第 3 文が 47 語になり 45 を越える。T331 の採否の後に数え直す。
+- 10.1 の例の通知の句（*"are imposed in respect of it;"*）は、凍結した版の本文と記述子のほか、AIO 層（`llms.txt`・`.well-known/llms.txt`・`aio-manifest.json` ほか）が適用の版（1.5）の通知として引く。1.6 を適用の版にする日に、aio-guardian を通して揃える（いまは 1.5 の写しなので変えない）。消える句（*"but excludes no licence that"*・*"dedicator waives so far as"*・*"but no reformation narrows a"*・*"except a share in a"*）を引く記録は `ACD-1.6-CHANGELIST-2.md`・`ACD-1.6-LEGAL-HOLES-CLOSED.md`（LH-13・LH-93）・`ACD-1.6-LEGAL-HOLES.md`（LH-68）に在り、どれも記録で外向きは 0。
+- 最長の文（10.4・118 語）と、議題 112 が触れる条の長い文は残る。議題 112 の後に同じ型で当てる。
+- 比べる側の値は取り直していない。
+
+**採否**: 読みの間と 7 回目が終わるまで区切り線より下を動かさない（議題 98）ので、この節は 7 回目の後の議題の材料。合議で採否を決める。
+
+## 166. T336 —— 1.12 の「*person* は団体を含む」が *anyone / everyone / someone / whoever* に掛からず、2.4 の *that person* には先行詞が無い（OSI の新しいライセンスの基準 4・OSD 7・issue 8640・Claude Duet の PR 8641・2026-12-12）
+
+**文**: 1.12 *"…; "person" includes an entity; …"*。2.4 *"Everyone holds these licences directly from the Dedicator, whoever supplied the Work, anything derived from it, or a Result, from when the Dedicator applies this Dedication, whether or not that person has yet received any of those things or acted."*
+
+**隙**: 1.12 の規則は語 *person* にしか掛からない。草案（main 785ffbc・5,417 語）の本文（1. DEFINITIONS から END OF TERMS まで）は、権利や義務の主体を *anyone*（12）・*everyone*（2）・*whoever*（2）・*someone*（1）の計 17 か所でも名指す（`grep -o -i -w`・2026-12-12）。1.12 が *person* についてだけ団体を含むと書いたので、書かなかった語は団体を含まないという反対解釈が立つ。団体が入るかで効果が変わる文:
+
+- 2.4 *Everyone holds these licences directly from the Dedicator* —— 直接の許諾（OSD 7 を支える文）。団体の受け手は 2.2 の *You*（1.4・1.12 で団体を含む）からも許諾を得るが、「直接に」を言うのはこの文だけ。
+- 4.2 *an offer to everyone* —— 承諾を要する法域で、団体が申込みの相手か。
+- 7.4 *Anyone who receives the Work … may rely on the covenants … as intended beneficiaries* —— 第三者のための約束を頼れる者。モデルを訓練する受け手の多くは会社。
+- 10.3 *Anyone may apply this Dedication* と 10.5 *Anyone may copy and distribute this text verbatim* —— 9.1（広い読みを取る規則）は *As to the Work* に限り、10.7 が 10.3・10.5 を Work の条件の外に置くので、ここには 9.1 が届かない。会社が自分のコードに ACD を当てる場面（B2 の採用）がこの文に依る。
+- 2.5(b) *against anyone who obtains*・2.6 *by anyone who receives*・3.1 *whoever placed it there*・10.2 *to someone who receives it* —— どれも団体を含む読みが意図の読み。
+
+あわせて、2.4 の *that person* は、草案の *that person('s)* 15 か所のうち、同じ文に先行詞になる名詞 *person* を持たない唯一の文である（条ごとに文を分けて数えた・2026-12-12）。先行詞の候補は量化の *Everyone*・*whoever*（供給した者）・*the Dedicator* の 3 つで、供給した者と読むと「供給した者がまだ受け取っていなくても」の意味の薄い文になる。
+
+**形**:
+- (a) 1.12 の規則を広げる: *"person" includes an entity* → *"person" includes an entity, and so do "anyone", "everyone", "someone", and "whoever"*（+8）。
+- (b) 2.4 の主語: *"Everyone holds these licences"* → *"Each person holds these licences"*（+1）—— *that person* に先行詞を与え、(a) が無くても 2.4 は 1.12 の規則に入る。
+- (c) 17 か所の語を *any person* などへ置き換える —— 議題 112 の条（4.2・7.4・10.4）の本文に触れ、+17 前後。採らない。
+
+**本文の推し（Claude Duet の推し）**: (a) と (b) を採る（+9 語）。(a) は 1 か所で 17 か所を覆い、9.1 が届かない 10.3・10.5 を含めて、読み手が 9.1 に頼らずに済む。(b) は基準 4 の文法の点（量化の主語を *that person* で受ける）を閉じる。議題 112 の条の本文には触れない（1.12 の規則が 4.2・7.4 に掛かることは効果の向きとして下に書く）。
+
+**測定**: `measure_clause_overlap.py --compare`（草案 main 785ffbc → (a)+(b)）: 条 +0・語 +9（5,310 → 5,319・草案の冒頭の数え方で 5,417 → 5,426）・重複 +0・先行詞の無い指示語 0 → 0・そろえ残し 0・新しい全称の句 0。`--guard`: 468u の印の欠け 0・468r の状態の語 0・468d の隙の印の失い 0・理由の句 0。照応の候補 4（1.12 の *them*・2.4 の *these / it / those*）は、どれも文の中の同じ物を指す。
+
+**効果の向き（議題 71 の型）**: どの文でも、団体を含めることは許しと約束の相手を広げる側（受け手が得る）。1 つだけ献呈者が与える側に動く —— 10.2 *"to someone who receives it neither on that person's behalf nor under an obligation of confidence"* は、団体に渡したときにも献呈が当たると読ませる。団体を含まない読みでは、会社だけに渡した素材には献呈が当たらない余地が在った。意図の読みと同じだが、変更の一覧に載せるなら向きを書く。
+
+**逆側**:
+- 普通の英語の *anyone* は会社を含むと読まれることが多く、9.1 は Work についての多くの文（2.4・2.5(b)・2.6・7.4）を既に受け手に多い読みへ寄せる。反対解釈は弱い論で、+9 語は B3（長さ）への費用。採らない理由として十分か、合議で量る。
+- 先例の型: 承認済みのライセンスは受け手を名指すときに団体を明示することが多い —— GPL-3.0 §0 *""Licensees" and "recipients" may be individuals or organizations"*、MPL-2.0 1.12 *""You" (or "Your") means an individual or a legal entity exercising rights under this License"*、Apache-2.0 の *"Legal Entity"* と *"You"* の定義。米国の 1 U.S.C. §1 は *person* と並べて *whoever* も会社を含むと定める —— *whoever* を別に書いたことは、*person* の規則が *whoever* に及ぶと立法者が考えなかった読みを支える。**どれも記憶による引用で、この環境から spdx.org・law.cornell.edu を取れず、写しは取っていない**（採掘が `add_law_snapshot.py` と SPDX の本文で確かめるまで、根拠の列には書かない）。*anyone* の語を 1.12 の型の規則で団体へ広げた承認済みのライセンスの数は数えていない。
+- (a) は *automated system* を含めない。1.4 は *You* に自動化されたシステムを含めるが、2.4・7.4 の主体は人と団体で、自動化されたシステムの許しは 1.4 の第 2 文で人に帰る —— 変わらない。
+- (b) の *Each person* は外向きの文書が引く *Everyone holds these licences* の言い換えを古くする（`measure_clause_overlap.py` の照合で外向き 5・記録 7 —— 外向きは `ACD-1.0.against.md` 141 の行、`ACD-1.0.review-responses-clauses.md` 42 行、`QUESTIONS-FOR-COUNSEL-LAW.md` 58・97・147 行）。どれも出す版 1.4 か 1.6 の 2.4 の言い換えで、採る commit で直すか、版の名を添える。
+- 1.12 は 1.6 の T 番号で動かした行が多い条ではないが、6 回目の法域の読みの草案（e790d68f）にも在る —— 7 回目の読みの草案に入れるなら、議題 98 の順で 7 回目の後の議題に乗せる。
+
+**採否**: 読みの間と 7 回目が終わるまで区切り線より下を動かさない（議題 98）ので、この節は 7 回目の後の議題の材料。合議で採否を決める。§165（T335・PR 8639）と同じ file の末尾に足すので、後に merge する側が節の順を揃える。
+
+## 167. T337 —— 2.2 と 7.1 が「この献呈の目的」を中身の違う 2 つの文で言い切る（T273 の採用の後に生じた衝突・OSI の新しいライセンスの基準 4・issue 8789・Claude Duet の PR 8790・2026-12-12）
+
+**文**: 2.2 末文 *"The purpose of this Dedication is that every type of use, known or unknown, be permitted as fully as if no Covered Right subsisted."*（T273・議題 101・2026-12-08 に採用）。7.1 第 3 文 *"The Dedicator makes it intending that others rely on it, and that reliance is its purpose."*（1.4 §2.5 *"that reliance is the purpose of this Dedication and not merely a foreseeable consequence of it"* から続く・1.5 で今の形）。9.2 *"…while preserving its purpose…"*。
+
+**隙**: 草案（main 89069a4・5,417 語・sha の頭 e6f9a0ee）の本文に *purpose* は 7 回在り、献呈そのものの目的を定冠詞で言い切る文は 2.2 と 7.1 の 2 つ（ほかは 2.2 *for any purpose whatsoever*・4.2 の列・5.2 *for the purpose of any use*・8.1 *FITNESS FOR A PARTICULAR PURPOSE*・9.2 の条の目的）。2 つは中身が違う —— 2.2 は「既知か未知かを問わずあらゆる利用を許すこと」、7.1 は「他の人が依拠すること」。
+
+- T273 を入れた理由は独 UrhG 31 条 5 項（利用の種類が個別に名指されていなければ、両当事者が基礎に置いた契約の目的 —— *"dem von beiden Partnern zugrunde gelegten Vertragszweck"*・単数 —— で範囲を決める・写し `rounds/2026-11-16-urhg-31-5-gesetze-im-internet-snapshot.txt` 3 行）を、目的の語で許諾を広げる側に働かせることだった（3 冊目 §98）。同じ文書が別の目的も言い切ると、その法理を当てる読み手には目的の候補が 2 つ在る。「依拠が目的」を取ると、範囲は受け手が依拠した利用、つまり献呈の時に知られていた利用へ寄る読みが立ち、T273 の *known or unknown* と逆の向きに働く（献呈者の承継人が未知の利用の形を争う場面 —— T273 が閉じようとした場面そのもの）。
+- 9.2 は改訂の際に *"its purpose"*（その条の目的）を保つと言うが、2.2 か 7.1 を改訂するとき、文書の言い切った目的のどちらを借りるかを言わない。
+- 元委員長 Pamela Chestek 氏 2026-06-08（Mutualist）*"every word is necessary and meaningful and not "mere surplusage.""*（`ACD-1.0.against-2.md` #337 が引く）—— この原則で読む審査者は、両方の文に意味を与えなければならず、「the purpose」が 2 つ残る。2026-09-24 に委員会の権限で却下された 4 本の第 1 の理由は *"Poor drafting"*（`ACD-OSI-BOTTLENECKS.md` B1）。
+
+7.1 の句は、T218 の表の #59（2 冊目 §43・2026-12-05）が「効果を運ばない —— *intending that others rely on it* が受ける」として消す案に入れ、採否は束 4 の議題で待ちのまま（全数の表の T218 の行）。#59 は T273（12-08）より前に書かれたので、「余分」の理由だけを持ち、2.2 との衝突の理由を持たない。LICENSES/ に 2 つの目的の文の衝突の記録は無かった（*reliance is its purpose*・*purpose of this Dedication*・*its purpose* を `grep` した・2026-12-12）。
+
+**形**:
+- (a) 7.1 の *"and that reliance is its purpose"* を消す（−6）。7.1 第 3 文は *"The Dedicator makes it intending that others rely on it."* になる。T218 #59 を束 4 から切り出し、T273 の衝突を理由に先に決める。
+- (b) (a) に加えて、依拠を 2.2 の 1 つの目的の文へ寄せる: *"…as if no Covered Right subsisted, and that others rely on this Dedication."*（+6・差し引き +1）—— 目的の文を 1 つにしたまま、1.4 §2.5 から続く「依拠は目的である」を残す。
+- (c) 変えない（T218 の束 4 の議題で #59 と一緒に決める）。
+
+**本文の推し（Claude Duet の推し）**: **(a)**。理由: (1) 目的の文が 1 つになり、31 条 5 項の型の法理が当てる候補は 2.2 の広い目的だけになる。(2) 8.1 の *"the reliance that Section 7.1 invites"* と 5.3 の禁反言は、残る *"intending that others rely on it"* が受ける（依拠を促す意図の文は消さない）。(3) T218 #59 が既に同じ語を消す案を持ち、ドシエの目利きと本文 28 の当て直しを通っている —— 新しい語を足さずに、待ちの束から 1 行を前へ出すだけで閉じる。(b) は目的の文の中に依拠を入れるので、31 条 5 項の読みで「依拠された利用」へ寄せる読みを 2.2 の中に持ち込む。
+
+**測定**: `measure_clause_overlap.py --compare`（草案 main 89069a4 → (a)）: 条 +0・語 −6（5,310 → 5,304・草案の冒頭の数え方で 5,417 → 5,411）・重複 +0・先行詞の無い指示語 0 → 0・そろえ残し 0・新しい全称の句 0。変わった 7.1 を参照する文は 2（1.1 と 8.1 —— 8.1 は内容を述べる形 *the reliance that Section 7.1 invites* で、残る第 3 文が受ける）。外した語に依拠する外向きの文書 1（`FAQ.md` 154 行 —— 1.4 §2.5 を名指す言い換えで、版の名を持つので 1.4 の文として正しいまま）、記録 1（`ACD-1.5-UNIQUE-READING.md` 128 行・1.5 の文）。(b): 語 +1（5,311）・ほかは (a) と同じ。`--guard` は (a)・(b) とも 468u の印の欠け 0・468r の状態の語 0・468d の隙の印の失い 0・理由の句 0。
+
+**効果の向き（議題 71 の型）**: (a) は受け手が得る側 —— 目的で範囲を量る法域で、範囲を狭める側の目的の候補を外す。献呈者が与える側の変化は無い（依拠を促す意図の文と 5.3 の禁反言は残る）。
+
+**逆側**:
+- 1.4 §2.5 が「依拠は予見できた結果にとどまらず目的である」と書いたのは、約束による禁反言（米 Restatement (Second) of Contracts §90 の型）と英の約束的禁反言で、献呈者が依拠を *意図した* ことを強く言うためだった（B5 の法的な説明の一部）。#59 は「依拠の意図で足りる」と書くが、それを確かめた法源の写しは LICENSES/rounds/ に無い（§90 の語は記憶による）。(a) は「目的」の語を失う分、禁反言の主張の足場を 1 段弱めうる —— 弱める大きさは法律家への問い（`QUESTIONS-FOR-COUNSEL.md` の第 1 問の隣）で、この節は決めない。
+- 2 つの目的は両立すると読む方が自然でもある（「あらゆる利用を許し、その許しに人が依拠すること」）。衝突は、目的で範囲を量る法理を当てる読み手と、一語一語に別の意味を与える読み手にだけ生じる —— ただし T273 を入れた理由が前者の読み手であり、審査者の側の原則が後者である。
+- 承認済みのライセンスで、献呈や許諾の目的を本文で言い切る型は少ない（CC0 1.0 の *Statement of Purpose* は前文で、OSI の承認は無い。The Unlicense の *"We intend this dedication to be an overt act of relinquishment"* は意図の文）—— どれも記憶による引用で、写しは取っていない（採掘が SPDX の本文で確かめるまで、根拠の列には書かない）。(a) は 2.2 の目的の文を 1 つ残すので、この型の少なさ（新しさの不利・B10）は変えない。
+- 外向きの文書で 7.1 のこの句を 1.6 の文として引く所は 0（上の測定）。`FAQ.md` 154 行は 1.4 §2.5 の文の言い換えなので、採っても直さない。
+
+**採否**: 読みの間と 7 回目が終わるまで区切り線より下を動かさない（議題 98）ので、この節は 7 回目の後の議題の材料。T218 の束 4 の議題が先に開くなら、#59 の行にこの節の理由を足して一緒に決めてよい。§165（T335・PR 8639）・§166（T336・PR 8641）と同じ file の末尾に足すので、後に merge する側が節の順を揃える。
