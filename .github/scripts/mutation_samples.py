@@ -588,6 +588,14 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 498 (m): 語数の上限の比べを 1 語ゆるめる (words > c → words > c + 1) —— 上限をちょうど 1 語超えた草案を通す形"
+            " (2026-12-13・議題 114。doctest の 5645 語の例が落ち、(m) の self-test として 498 に帰属する)",
+    "file": ROOT / ".github" / "scripts" / "_lib_word_cap.py",
+    "find": "    if c is not None and words > c:\n",
+    "replace": "    if c is not None and words > c + 1:\n",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
