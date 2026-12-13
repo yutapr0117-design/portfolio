@@ -1,19 +1,21 @@
 ---
 file: .github/scripts/checks_license_gate.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-03
-canonical-ref: LICENSES/ACD-1.5-CHANGELIST-3.md (合議の記録・議題 29) / LICENSES/ACD-1.5-CHANGELIST-3.md (合議の記録・議題 31) / docs/architecture/check-repository-consistency-map.md (504)
+last-updated: 2026-12-13
+canonical-ref: LICENSES/ACD-1.5-CHANGELIST-3.md (合議の記録・議題 29) / LICENSES/ACD-1.5-CHANGELIST-3.md (合議の記録・議題 31) / docs/architecture/check-repository-consistency-map.md (504) / docs/architecture/check-repository-consistency-map-2.md (509) / LICENSES/REVISION-PROTOCOL.md §1.6 (509)
 ---
 
 # .github/scripts/checks_license_gate.py
 
 ## What
 
-出す版を替える前の最後の門（`LICENSES/ACD-<版>-GATE.md`）の固定が保たれていることを守る Check 504 だけを持つ split module。
+出す版を替える前の最後の門（`LICENSES/ACD-<版>-GATE.md`）の固定が保たれていることを守る Check 504 と、本文に語を足す試作の節が「詰め直し」の段を持つことを守る Check 509（2026-12-13）を持つ split module。
 
 ## Why
 
 議題 29 の丁 = 門を次の読みの前に固定し、7 日置き、未使用の読み手 2 体で 1 回だけ読む。動かしたのに数え直さない形・結果の後に固定し直す形・門の文を薄めた形を止める。
+
+Check 509 は、1.5 → 1.6 草案の +2,157 語の約 9 割が、法の隙を閉じるたびに既存の文へ語を継ぎ足して詰め直さなかった分だったことへのオーナーの戒め（「杜撰な改善の結果やん」）を機械の床にする。T356 以降の試作の節に `**詰め直し**:` の段が無ければ RED。段の中身の正しさは見ない。
 
 ## How (usage)
 
