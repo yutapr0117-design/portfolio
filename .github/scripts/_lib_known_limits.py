@@ -77,6 +77,15 @@ def problems(licenses: Path, version: str, required: bool) -> tuple[list[str], s
     return out, f"{path.name} は台帳の残る行 {len(rest)} と 1 対 1"
 
 
+def freeze_step(licenses: Path, version: str) -> bool:
+    """確定の道具の段 (prepare_version_freeze が呼ぶ): 一覧が無いか台帳の残る行と 1 対 1 でなければ、外れを出して False。
+    予行かどうかは呼び手が決める (予行は知らせるだけ —— 下書きは repo の外に在り、確定の日に置く)。--despite-failed-gate では外さない。"""
+    limits = problems(licenses, version, required=True)[0]
+    if limits:
+        print("確定の日の開示の一覧が整っていない (議題 115 の A):\n" + "\n".join(f"  - {x}" for x in limits))
+    return not limits
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test"]:
         import doctest
