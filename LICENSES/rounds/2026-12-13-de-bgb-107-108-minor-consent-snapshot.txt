@@ -1,0 +1,24 @@
+Source: https://www.gesetze-im-internet.de/bgb/__107.html
+        https://www.gesetze-im-internet.de/bgb/__108.html
+Law: Bürgerliches Gesetzbuch (BGB), gesetze-im-internet.de
+Articles: § 107, § 108 (2 sections below; 4 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-13 02:53:59 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: d6a2a8e66eedd55396afdffe0dadd2a98215d9c2a116c78299824f3c85c1fb6f (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.3, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== BGB § 107 (Einwilligung des gesetzlichen Vertreters) =====
+"Der Minderjährige bedarf zu einer Willenserklärung, durch die er nicht lediglich einen rechtlichen Vorteil erlangt,"
+"der Einwilligung seines gesetzlichen Vertreters."
+（注）2 片で間に語は無い（取得したエージェントの言）。
+
+===== BGB § 108 (Vertragsschluss ohne Einwilligung) =====
+"Schließt der Minderjährige einen Vertrag ohne die erforderliche Einwilligung des gesetzlichen Vertreters,"
+"so hängt die Wirksamkeit des Vertrags von der Genehmigung des Vertreters ab."
+（注・要約で、法の語ではない）(1) は上の 2 片。(2) 相手方が代理人に追認を求めると、追認・拒絶は相手方にだけでき、その前に未成年者へした追認・拒絶は効力を失う。追認は求めを受けてから 2 週間以内に限り、されなければ拒絶とみなす。(3) 未成年者が完全な行為能力を得れば、本人の追認が代理人の追認に代わる。
+（注）gesetze-im-internet.de（https://www.gesetze-im-internet.de/bgb/__107.html・https://www.gesetze-im-internet.de/bgb/__108.html）。取得は 2026-12-13 02:52:16 UTC から 02:53:59 UTC の間（date -u で挟んだ）。§ 107 は 1 段落。
+（注）読み（外の PR 8700・LOW の候補・10.4 と 1.3）: 未成年者が単に法律上の利益を得るのでない意思表示（権利を手放す献呈はこれに当たる読み）には法定代理人の同意が要り、同意の無い契約は追認まで効力が定まらない —— 未成年の寄与者の献呈・寄与は、親の同意が無ければ効力が定まらない読みが立つ。逆側: 献呈が契約か単独行為かで § 108 と § 111（単独行為の型・この写しの外で、写していない）のどちらに当たるかが割れる。

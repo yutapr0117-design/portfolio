@@ -1,0 +1,22 @@
+Source: https://www.law.cornell.edu/uscode/text/35/154
+Law: 35 U.S.C. (United States Code, Title 35)
+Articles: §154(d) (1 sections below; 6 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-13 02:53:59 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: a55916b724399032e3b7d160bec5a9fde31ac926f872729e241005c58a38696d (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 35 U.S.C. §154(d) (Provisional rights) =====
+(d)(1) "a patent shall include the right to obtain a reasonable royalty from any person who,"
+(d)(1) "during the period beginning on the date of publication of the application for such patent under section 122(b)"
+(d)(1) "and ending on the date the patent is issued"
+(d)(1)(A)(i) "makes, uses, offers for sale, or sells in the United States the invention as claimed in the published patent application"
+(d)(1)(B) "had actual notice of the published patent application and, in a case in which the right arising under this paragraph"
+(d)(2) "substantially identical to the invention as claimed in the published patent application"
+（注・要約で、法の語ではない）(1) の (A)(i) の残りと (A)(ii)、(B) の残り（他の言語で公開された国際出願の英訳の条件）は写していない。(2) は、(1) の権利は特許で請求された発明が公開された出願で請求された発明と実質的に同一であるときに限り生じる、と言う。
+（注）Cornell LII（https://www.law.cornell.edu/uscode/text/35/154）。取得したエージェントは 125 字以内の片を別々に返した —— 連ねた全文ではない。行の頭の (d)(1) などは写しの側で付けた印で、片の語ではない。取得は 2026-12-13 02:52:16 UTC から 02:53:59 UTC の間（date -u で挟んだ）。
+（注）読み（外の PR 8665・MEDIUM の候補・2.3）: 出願の公開から特許の発行までの間に、公開された出願の発明を実施し、その出願を実際に知っていた者に、特許権者は合理的なロイヤルティを求められる（請求の発明が実質的に同一のとき）—— 献呈者が公開の後・発行の前に Work を献呈したとき、2.3 の許諾がこの仮の権利の請求に届くかは、2.3 の「請求項」の語が発行前の権利を含むかで割れうる。日本の特許法 65 条（補償金）はこの回で取れていない。
