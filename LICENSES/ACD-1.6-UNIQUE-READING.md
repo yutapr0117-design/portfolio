@@ -154,7 +154,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 - §10.4（T192） | 別の読み: 他人の ACD の物を通知ごと渡しただけの人が、10.4 で献呈者になる | 一意 | 根拠: *"other than to material that the person only passed on with another person's notice of this Dedication"*
 - §2.3(b)（T193） | 別の読み: 処理されたことだけで学ばれたと「示される」—— 証拠の評価を本文が決める | 一意 | 根拠: *"A feature is not learned or extracted from the Work merely because the Work was processed"* —— 範囲の形
-- §7.4（T170） | 別の読み: *so far as* と *to the fullest extent* が違う限りを言う | 一意 | 根拠: 同じ役の句は *"to the fullest extent the law permits"* の 1 つの形（9.2 *where the law permits* と 4.2 *So far as the law requires* は役が違う）
+- §7.4（T170・T204） | 別の読み: *so far as* と *to the fullest extent* が違う限りを言う（7.4 だけが違う語で同じ限りを言うと、違う限りと読ませる —— 語形の揺れの試作 T204 の 7.4 の分を T170 (ii) に含めて採った・逐条の冊の 7.4 の行と同じ） | 一意 | 根拠: 同じ役の句は *"to the fullest extent the law permits"* の 1 つの形（9.2 *where the law permits* と 4.2 *So far as the law requires* は役が違う）
 - §9.2（T301） | 別の読み: 無効の 1 語（*not*）だけを切り離す | 一意 | 根拠: *"any part of one that can stand alone"*
 - §1.11（T302） | 別の読み: 献呈者の Work がまだ無い新しい repository への最初の寄与は Contribution でない | 一意 | 根拠: *"or in material offered with a notice of this Dedication"*
 - §5.6（T303） | 別の読み: 2 条が献呈者の Result の別の権利まで許諾する／逆に 2.3 の特許の許諾を Result について外す | 一意 | 根拠: *"Section 2 grants, surrenders, or covenants nothing as to a right in such material other than a Covered Right or a Patent Claim"*（T311 の前の語） —— *or a Patent Claim* が 2.3・2.5(b) を残す（ドシエの条件）
