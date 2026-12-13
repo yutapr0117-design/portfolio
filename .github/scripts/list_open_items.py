@@ -485,26 +485,45 @@ def closed_basis_items() -> list[tuple[str, str, str, str]]:
     """台帳の「閉じた」行のうち、根拠の引用 (「**根拠**:」の後の *"…"*) が作業中の草案に無い行 (Check 504 の ADVISORY の枝と同じ数え方・
     2026-12-13・統合とドシエ): 採用の PR は台帳の便を後に回すので、便が来ないと外れが残る —— heartbeat の 1 回の一覧で見えるように。"""
     from moved_clauses import clauses, working_draft
-    from _lib_legal_holes import closed_basis_missing, ledger_text
+    from _lib_legal_holes import closed_basis_missing_frags, ledger_text
     draft = working_draft()
     ver = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", draft.name).group(1)
-    rows = []
-    for x in closed_basis_missing(ledger_text(L, ver), clauses(draft.read_text(encoding="utf-8"))):
-        lh, quote = x.split(":", 1)[0], x.split(":", 1)[1].strip()
-        rows.append((lh, "閉じた根拠の引用が草案に無い", f"{quote[:80]} —— {gone_in(quote, draft)}", "ドシエ (根拠の引用を採用の語へ当て直す)"))
-    return rows
+    missing = closed_basis_missing_frags(ledger_text(L, ver), clauses(draft.read_text(encoding="utf-8")))
+    gone = gone_in(missing, draft)
+    return [(lh, "閉じた根拠の引用が草案に無い", f"*{frags[0][:70]}* —— {gone.get(lh, '経緯不明')}", "ドシエ (根拠の引用を採用の語へ当て直す)")
+            for lh, frags in missing]
 
 
-def gone_in(quote: str, draft: Path) -> str:
-    """引用の頭の 3 語が草案から消えた直近の commit (統合の依頼: 採用の merge の後・台帳の便の前の「当て直し待ち」と、放置された外れを
-    見分ける手がかり)。草案は折り返すので頭の 3 語だけを `git log -S` に渡す。浅い clone (CI) や見つからないときは「経緯不明」。"""
+def gone_in(missing: list[tuple[str, list[str]]], draft: Path, limit: int = 600) -> dict[str, str]:
+    """{LH: 「消えた commit …」}: 草案を触った first-parent の commit を新しい方から辿り、その行の断片が全部草案 (区切り線より下・空白を均す)
+    に在った最後の commit の 1 つ新しい commit を「消えた commit」とする (2026-12-13・統合の照らし: 初版は引用の頭の 3 語で `git log -S`
+    を引き、頭が今も在る引用 6 行中 5 行の帰属を外した —— 当て直し待ちを「古い採用＝放置」と逆向きに読ませた)。
+    浅い clone (CI) や辿りきれないときは「経緯不明」。"""
     import subprocess
-    words = re.findall(r"[A-Za-z0-9'()\-]+", quote.strip("*\" "))[:3]
-    if len(words) < 3:
-        return "経緯不明"
-    cp = subprocess.run(["git", "log", "-1", "-S", " ".join(words), "--format=%h %cs %s", "--", str(draft.relative_to(ROOT))],
-                        cwd=ROOT, capture_output=True, text=True)
-    return f"消えた commit {cp.stdout.strip()[:70]}" if cp.returncode == 0 and cp.stdout.strip() else "経緯不明"
+    try:
+        rel = str(Path(draft).resolve().relative_to(ROOT.resolve()))
+    except ValueError:  # 合成の repo の self-test では草案が ROOT の外に在る —— 辿らずに「経緯不明」
+        return {}
+    log = subprocess.run(["git", "log", "--first-parent", f"-{limit}", "--format=%H %cs %s", "--", rel], cwd=ROOT,
+                         capture_output=True, text=True)
+    commits = [ln.split(" ", 2) for ln in log.stdout.splitlines() if ln.strip()] if log.returncode == 0 else []
+    texts: dict[str, str] = {}
+
+    def body(sha: str) -> str:
+        if sha not in texts:
+            cp = subprocess.run(["git", "show", f"{sha}:{rel}"], cwd=ROOT, capture_output=True, text=True)
+            raw = cp.stdout if cp.returncode == 0 else ""
+            texts[sha] = " ".join(raw.split("-" * 80, 1)[-1].split())
+        return texts[sha]
+    out = {}
+    for lh, frags in missing:
+        for i, (sha, day, subj) in enumerate(commits):
+            if all(f in body(sha) for f in frags):
+                if i > 0:
+                    n_sha, n_day, n_subj = commits[i - 1]
+                    out[lh] = f"消えた commit {n_sha[:9]} {n_day} {n_subj[:50]}"
+                break
+    return out
 
 
 def github_rows(issues: list[dict], prs: list[dict]) -> list[tuple[str, str, str, str]]:

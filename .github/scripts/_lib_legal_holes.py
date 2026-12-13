@@ -147,6 +147,26 @@ def closed_basis_missing(text: str, clauses: dict[str, str]) -> list[str]:
     return out
 
 
+def closed_basis_missing_frags(text: str, clauses: dict[str, str]) -> list[tuple[str, list[str]]]:
+    """closed_basis_missing と同じ照らしで、外れた行ごとに (LH, 草案に無い断片の全部) を返す (切らない・2026-12-13: list_open_items が
+    「消えた commit」を引用の全体で辿るため —— 頭の 3 語で辿ると、頭が今も在る引用の消えた所を取り違えた)。"""
+    flat = " ".join(" ".join(clauses.values()).split())
+    out = []
+    for r in rows(text):
+        if "_bad" in r or not r["状態"].startswith("閉じた（効果が 1 つに決まる"):
+            continue
+        cell = r["案"]
+        mark = re.search(r"\*\*根拠\*\*\s*[:：]|根拠\s*[:：]", cell)
+        cell = cell[mark.end():] if mark else cell
+        miss = []
+        for q in (x.replace('\\"', '"') for x in re.findall(r'\*"((?:[^"\\]|\\.){12,}?)"\*', cell)):
+            frags = [" ".join(f.split()) for f in re.split(r"\s*(?:…|\.\.\.)\s*", q) if len(f.split()) >= 3]
+            miss += [f for f in frags if f not in flat]
+        if miss:
+            out.append((r["LH"], miss))
+    return out
+
+
 def rows_by_reading(text: str) -> tuple[dict[str, int], list[str]]:
     """読みごとの新しい行の数 (議題 92 の (3)): 発見元の欄の最も早い日付で行を数える。日付の無い行は名指す (読みの日付と席を書けば数えられる)。
     「潰し尽くした」は、同じ型の読み手の 2 回続けての読みで新しい HIGH・MEDIUM の行が 0 —— その日付の行の数がこの数え。"""
