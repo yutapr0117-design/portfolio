@@ -478,3 +478,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-13 | 米国法典 | **観測（35 U.S.C. §154(d) の仮の権利・Cornell LII・WebFetch の短い逐語の片と要約の注で、全文の写しではない・外の PR 8665）** | `2026-12-13-us-35-usc-154-d-provisional-rights-snapshot.txt` |
 | 2026-12-13 | ドイツの法律 | **観測（BGB 107 条・108 条・gesetze-im-internet・WebFetch の短い逐語の片と要約の注で、全文の写しではない・外の PR 8700）** | `2026-12-13-de-bgb-107-108-minor-consent-snapshot.txt` |
 | 2026-12-13 | EU 規則 | **観測（EU 商標規則 2017/1001 の 14 条の採択時の版・legislation.gov.uk・WebFetch の短い逐語の片と要約の注で、全文の写しではない・外の PR 8781）** | `2026-12-13-eu-eutmr-2017-1001-art14-as-adopted-snapshot.txt` |
+| 2026-12-13 | 欧州特許条約 | **観測（EPC 71〜74 条・欧州特許出願の譲渡・書面と署名・許諾・各指定国の法・EPO の第 17 版の PDF から pdf_text.py で取り出し・本文の 7 回目の後の種 1・外の PR 8692）** | `2026-12-13-epc-71-74-application-transfer-licence-law-applicable-snapshot.txt` |
