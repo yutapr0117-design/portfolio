@@ -177,7 +177,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.3（T317・T318） | 別の読み: (a) と (b) の両方を要する／所有するが支配しない請求項に許諾が届く | 一意 | 根拠: *"; or (b)"*・*"The licence reaches only a Patent Claim that the Dedicator controls"*
 - §6.1（T319） | 別の読み: 支配だけの請求項の持ち主が 6.1 を盾にする | 一意 | 根拠: *"except as Sections 2.3, 2.5(d), and 7.2 state"* —— 2.5(b) は持ち主の権利に触れないので名指さない
 - §1.6（T320） | 別の読み: 手放した後の権利は Covered Right でなく、2.5(a)・7.2(b) の外 | 一意 | 根拠: *"A right that is a Covered Right when the Dedicator applies this Dedication or at any later time remains one after the Dedicator ceases to hold it"* —— 2.1 の放棄は譲受人の手で新しく効かない（献呈者が持つ時に効く）
-- §10.2（T321） | 別の読み: 代理人の置いた通知が範囲の規則の外 | 一意 | 根拠: *"placed by a Dedicator, or another with the Dedicator's authority"*
+- §10.2（T321） | 別の読み: 代理人の置いた通知が範囲の規則の外 | 一意 | 根拠: *"placed by a Dedicator, or another with the Dedicator's authority"*（T356 の前の語。T356 で句を消し、条の末に *"In Section 10.2, a notice placed with a Dedicator's authority is placed by that Dedicator."* —— 範囲の規則の通知にも掛かる）
 - §1.7（T322） | 別の読み: 適用の時に譲った請求項は「手放した後も Patent Claim」に入らない | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time remains a Patent Claim"*（T355 の前の語。T355 で末文は *"A claim that the Dedicator so owns remains a Patent Claim"* —— *so* が第 1 文の *"when the Dedicator applies this Dedication or at any later time"* を運ぶ）
 - §1.3（T323） | 別の読み: 承継人が承継した物について献呈者になる | 一意 | 根拠: *"makes no person a Dedicator; Section 7.2 states how such a person is bound"*
 - §7.2(b)・§7.5（T325） | 別の読み: 5.6 の不主張の約束が、献呈者がデータベースを譲ると譲受人に届かない | 一意 | 根拠: *"or a right in material that Section 5.6 describes"*（T329 の前の語）・*"to the extent that Section 5.6 states the Dedicator will not assert it"*（T329 の前の語） —— 逆側: 献呈者に重い・データベースの権は EU・英国など限られた法域
@@ -239,7 +239,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §8.2(c)（T249） | 別の読み: 8.2(c) の語（条件を課す）と 5.1 の語（義務）がずれ、5.1 に反して義務を課した責任が制限の内に入る | 一意 | 根拠: *"for imposing an obligation in breach of Section 5.1"*（T342 の前の語）
 - §2.6（T251） | 別の読み: 同意の列に名を示さないことが無く、氏名表示権への同意が列の外 | 一意 | 根拠: *"including omitting the author's name, modification, translation"* —— *misstating* は入れない（6.3・5.4(b) の虚偽の表示の除外と張る）
 - §7.5（T255） | 別の読み: 約束の目的に 2.5(d) の請求が載る権利が無く、その権利を譲ると約束が切れる | 一意 | 根拠: *"or a right on which rests, when it is transferred or licensed, a claim that Section 2.5(d) reaches"* —— 時点は譲る時
-- §10.2（T256） | 別の読み: 献呈者の授権を受けた者が置いた狭い通知は、献呈者の通知に数えない | 一意 | 根拠: *"a narrower notice that the Dedicator, or another with the Dedicator's authority, placed"*
+- §10.2（T256） | 別の読み: 献呈者の授権を受けた者が置いた狭い通知は、献呈者の通知に数えない | 一意 | 根拠: *"a narrower notice that the Dedicator, or another with the Dedicator's authority, placed"*（T356 の前の語。T356 で *"a narrower notice that the Dedicator placed"* と条の末の授権の規則）
 - §2.5 末文（T259） | 別の読み: 助力の限りの契約を、献呈の後に改めた形で量る（後の改訂で約束を狭められる） | 一意 | 根拠: *"as that contract stood when the Dedicator applied this Dedication"*
 - §1.12（T263） | 別の読み: 引用符つきの *"Use"* は定義語で、2.5 の小文字の *use* は別の狭い意味 | 一意 | 根拠: *"In this Dedication, use of the Work or of a Result includes every act that Section 2.2 or 2.3 names."* —— 引用符を外して 1 つの語にした
 - §2.3(a)（T274） | 別の読み: 他の装置やソフトとの組み合わせで初めて侵害する請求項が、許諾の外 | 一意 | 根拠: *"alone or combined with material with which it is designed, documented, or reasonably expected to be used"*
@@ -249,7 +249,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 ### 19.21 法の隙の読み 7 回目・読みの回の外・外の材料（議題 113・本文 28）
 
-- §10.2（T338） | 別の読み: 権限の無い者が置いた通知が献呈を救う | 一意 | 根拠: *"that the Dedicator, or another with the Dedicator's authority, placed"*
+- §10.2（T338） | 別の読み: 権限の無い者が置いた通知が献呈を救う | 一意 | 根拠: *"that the Dedicator, or another with the Dedicator's authority, placed"*（T356 の前の語。T356 で *"that the Dedicator placed"* と条の末の授権の規則 —— 授権の無い者の置いた通知は救わない）
 - §7.2(b)・§7.5（T339） | 別の読み: 特許の譲受人が Patent Claim の数えの外の請求で縛られない | 一意 | 根拠: *"a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches"* —— 両方に同じ句。公開された出願の仮の権利は errata で開示（LH-117）
 - §1.11（T340） | 別の読み: 私信で「討議だけ」と言えば外せる | 一意 | 根拠: *"if it is marked, when it is sent, in the material or in a record published with it, as being for discussion only"*
 - §1.12（T341） | 別の読み: 請求項の無い登録意匠が 2.3 の許諾に入らない | 法の側 | 根拠: *"and the design that a registered design protects is its claim"* —— 語の上は一意。登録意匠を特許と同じ枠で扱うことを各法域が受けるかは法の層（行き先: jurisdictions §5 の登録意匠の段）
