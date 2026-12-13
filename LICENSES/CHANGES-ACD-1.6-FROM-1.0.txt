@@ -303,10 +303,12 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       acts that would infringe them, and covenants not to assert or exercise any
       Moral Rights in the Work against You, and not to authorise or assist any
       other person to do so; each is given in its own right and for every
-      jurisdiction (Section 2.7). Wider for recipients than ACD-1.0, under
-      which, where the waiver in its Section 12.1 operated, the Dedicator waived
-      and agreed not to assert Moral Rights in the Work, and, where it did not,
-      its Section 12.2 left only a covenant not to exercise them; neither
+      jurisdiction (Section 2.7). ACD-1.0's Section 12.1 said: "To the fullest
+      extent permitted by the law of each jurisdiction, the Dedicator waives and
+      agrees not to assert Moral Rights in the Work." Where that waiver did not
+      apply, its Section 12.2 said instead that "the Dedicator covenants not to
+      exercise Moral Rights in the Work against You or against any person who
+      receives the Work from You." Wider for recipients than ACD-1.0: neither
       promise reached authorising or assisting another person, and ACD-1.0 gave
       no consent. Heavier for a company that applies the Dedication, which may
       not help its employee-authors bring such a claim against a recipient. The
@@ -458,12 +460,14 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
   22. Section 6.4 (item 1.6-4; this draft): the permission that the law requires
       for another person's personal data, likeness, voice, or performance
       contained in the Work is not the Dedicator's to give in the Dedicator's
-      capacity as a Dedicator. ACD-1.0's Section 11.4 said so of the personal
-      data, likeness, voice, or performance of any person, the Dedicator's own
-      included (errata E43), and without the limit of capacity. The same in
-      effect for recipients as to what this Dedication gives under those laws;
-      as to the Dedicator's own claims under a right of privacy, publicity, or
-      personality, see item 14.
+      capacity as a Dedicator. ACD-1.0's Section 11.4 said: "Where the Work
+      contains personal data, or the likeness, voice, or performance of a
+      person, any permission those laws require is not the Dedicator's to give
+      and this Dedication does not purport to give it." It said so of any
+      person, the Dedicator's own included (errata E43), and without the limit
+      of capacity. The same in effect for recipients as to what this Dedication
+      gives under those laws; as to the Dedicator's own claims under a right of
+      privacy, publicity, or personality, see item 14.
 
   23. Section 7.1 (item 1.5-27; ACD-1.5): nothing lets a further term or
       restriction, silence, delay, or non-enforcement by the Dedicator narrow
