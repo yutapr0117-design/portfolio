@@ -59,7 +59,7 @@ EFFECT_MARKERS_468U = (
     ("2.5", "that another person holds through the Dedicator"),
     ("5.4", "Sections 2.5(d) and 5.1 do not reach"),
     ("5.5", "Sections 2.5(d), 5.1, and 5.2 do not reach"),
-    ("5.4", "claim for patent infringement outside what Section 2.3 reaches"),
+    ("5.4", "claim for patent infringement outside what Sections 2.3 and 2.5(b) reach"),  # 議題 113 の T345 (2026-12-13・2.5(b) の第 2 の肢も外の側へ)
     # 1.4 §5.2 末段 (E67)
     ("5.5", "rights in material, other than the Work, that the Dedicator makes or makes available, including a Result"),
     ("5.5", "to a service through which the Dedicator runs the Work for others"),
@@ -136,7 +136,7 @@ GAP_MARKERS_468D = {
         "asserts none in it",
         "need not determine which parts of the Work",
         "depends on the answer"),
-    4: ("imposes no condition, obligation, or restriction upon You in respect of the Work or of any Result",),
+    4: ("imposes no condition, obligation, or restriction upon You in respect of the Work, anything derived from it, or any Result",),  # 議題 113 の T346 (2026-12-13・gap を広げた —— register B10 の主張は変わらない)
 }
 GAP_WORDS_468D = ("model", "parameter set", "weight", "embedding", "output")
 

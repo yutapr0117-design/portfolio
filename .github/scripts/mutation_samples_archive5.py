@@ -729,8 +729,8 @@ MUTATIONS_ARCHIVE5 = [
     {
     "name": "Check 468u: §5.4 (a) の patent を落とす —— 除外が特許でない侵害まで広がり、§2.5 (d) の約束が空になる (1.5 の書き直しで §5.1 → §5.4)",
     "file": CURRENT_DRAFT,
-    "find": "a claim for patent infringement outside what Section 2.3 reaches, or",
-    "replace": "a claim for infringement outside what Section 2.3 reaches, or",
+    "find": "a claim for patent infringement outside what Sections 2.3 and 2.5(b) reach, or",
+    "replace": "a claim for infringement outside what Sections 2.3 and 2.5(b) reach, or",
     "check": CHECK,
 },
     {
