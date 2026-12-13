@@ -606,11 +606,11 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
-    "name": "Check 460 (x): 入口 (REVIEWERS) の文の長さの平均を実測からずらす (29.9 → 29.8) —— 草案の文の長さを述べる入口の数が"
+    "name": "Check 460 (x): 入口 (REVIEWERS) の文の長さの平均を実測からずらす (30.4 → 30.3) —— 草案の文の長さを述べる入口の数が"
             "古いまま残る形 (2026-12-13・Claude Duet の #8838 の文を _lib_clarity_sites が照らす)",
     "file": ROOT / "LICENSES" / "REVIEWERS.md",
-    "find": "on the mean (29.9 words against 28.9)",
-    "replace": "on the mean (29.8 words against 28.9)",
+    "find": "on the mean (30.4 words against 28.9)",  # 議題 113 の採用で草案が 5,636 語に（sync_stated_counts が 29.9 → 30.4）
+    "replace": "on the mean (30.3 words against 28.9)",
     "check": CHECK,
 })
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
