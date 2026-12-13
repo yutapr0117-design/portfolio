@@ -1,0 +1,24 @@
+Source: https://www.legislation.gov.au/C1968A00063/2026-04-02/2026-04-02/text/original/word
+Law: Copyright Act 1968 (Cth), Compilation No. 65 (C2026C00138, compilation date 2 April 2026)
+Articles: section 202 (1 sections below; 3 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-13 by bc76ee. The Word file (listed on https://www.legislation.gov.au/C1968A00063/latest/downloads
+        as one volume, 598 KB, 701 pages) was fetched with the WebFetch tool, which saved the server's bytes as
+        returned (no model in between for the file itself), between 02:41:02 and 02:44:10 UTC (date -u). sha256 of
+        the .docx: 4e8de9f3b194d7fef46d77679116e9f1c8019fd5306fd5526f89115a5eca0b0e.
+Form: TEXT EXTRACTED LOCALLY FROM THE .DOCX BY A SCRIPT (no model in between): the paragraphs of word/document.xml,
+        with the text runs (w:t) joined and tabs and line breaks turned into single spaces. The lines below are whole
+        paragraphs of that text, each in double quotes. The file's cover says Compilation No. 65, compilation date
+        2 April 2026, includes amendments Act No. 29, 2026. This is not a byte copy of the legislation; re-extract
+        and compare before relying on the exact wording.
+Body-SHA256: a5ed0eed6be1db702ba142b0eec16576406f381dbfd49beb55537efcaa73b46c (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.5, 8.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright Act 1968 (Cth) section 202 (Groundless threats of legal proceedings in relation to copyright infringement) =====
+"(1) Where a person, by means of circulars, advertisements or otherwise, threatens a person with an action or proceeding in respect of an infringement of copyright, then, whether the person making the threats is or is not the owner of the copyright or an exclusive licensee, a person aggrieved may bring an action against the firstmentioned person and may obtain a declaration to the effect that the threats are unjustifiable, and an injunction against the continuance of the threats, and may recover such damages (if any) as he or she has sustained, unless the firstmentioned person satisfies the court that the acts in respect of which the action or proceeding was threatened constituted, or, if done, would constitute, an infringement of copyright."
+"(2) The mere notification of the existence of a copyright does not constitute a threat of an action or proceeding within the meaning of this section."
+"(3) Nothing in this section renders a barrister or solicitor of the High Court, or of the Supreme Court of a State or Territory, liable to an action under this section in respect of an act done by him or her in his or her professional capacity on behalf of a client."
+（注）(4)・(5) と 202A 条は写していない。"firstmentioned" は Word の文のまま（印刷の版のハイフンは Word の文に無い）。
+（注）読み（外の PR 8644・2.5 と 8.2(c)）: 著作権侵害の訴えを根拠なく予告された者は、予告が不当である旨の宣言・差止め・損害を求められる（予告した者が権利者でも）。権利が在ることの単なる通知は予告に当たらない（(2)）—— 2.5 の *not to assert … against You* は提訴の予告にも当たると読め、持つ権利や献呈の範囲を事実どおりに説明する通知は当たらない。逆側: 202 条は予告された者の救済で、献呈の約束の違反の責任（8.2(c)）とは別の道。

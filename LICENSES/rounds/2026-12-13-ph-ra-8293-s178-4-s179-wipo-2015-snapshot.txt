@@ -1,0 +1,25 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/18399
+Law: Intellectual Property Code of the Philippines, Republic Act No. 8293 (2015 Edition, WIPO Lex)
+Articles: section 178.4, section 179 (2 sections below; 2 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-13 by bc76ee. The English PDF that the Source names (ph198en.pdf, "Republic Act No. 8293
+        (2015 Edition)", amended up to Republic Act No. 10372) was fetched with the WebFetch tool, which saved the
+        server's bytes as returned, between 02:41:02 and 02:44:10 UTC (date -u). sha256 of the PDF:
+        fed091c82515f36a6e56d35981edaa7ef241be723afe6805c6f5e3bed95ce2d1.
+Form: TEXT EXTRACTED LOCALLY with macOS PDFKit (PDFDocument page text, by a swift script; no model in between),
+        line breaks joined. The repository's pdf_text.py stopped on a ToUnicode conflict (code 0x0), also with
+        --per-font, so it could not be used as a second reading. This is not a byte copy of the PDF; re-extract and
+        compare before relying on the exact wording.
+Body-SHA256: 56034fcfefea192b7aa57216664e69d5935ff3863cec8a3f363166e02a4c257b (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.3, 10.2, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Intellectual Property Code of the Philippines section 178.4 (works commissioned by a person other than an employer) =====
+"178.4. In the case of a work commissioned by a person other than an employer of the author and who pays for it and the work is made in pursuance of the commission, the person who so commissioned the work shall have ownership of the work, but the copyright thereto shall remain with the creator, unless there is a written stipulation to the contrary;"
+（注）WIPO Lex の「Republic Act No. 8293 (2015 Edition)」（RA 10372 までの改正を含む・2013-03-22 まで）の英文の PDF の 86 頁。
+
+===== Intellectual Property Code of the Philippines section 179 (Anonymous and Pseudonymous Works) =====
+"SEC. 179. Anonymous and Pseudonymous Works. - For purposes of this Act, the publishers shall be deemed to represent the authors of articles and other writings published without the names of the authors or under pseudonyms, unless the contrary appears, or the pseudonyms or adopted name leaves no doubts as to the author’s identity, or if the author of the anonymous works discloses his identity. (Sec. 7, P.D. 49)"
+（注）同じ PDF の 87 頁。行の折り返しだけを結んだ。lawphil の頁（https://lawphil.net/statutes/repacts/ra1997/ra_8293_1997.html）は 179 条の手前で逐語が切れ、取得の道具の要約は "leaves no doubt" と返した —— PDF は "leaves no doubts"。要約の片は使っていない。対照: 同じ PDF の 180.1 の文は rounds/2026-12-11-ph-ra-10372-s8-ipc-180-snapshot.txt の RA 10372 の 8 条の 180.1 と、文頭の大小文字を除いて一致する。
+（注）読み: 178.4（外の PR 8498・10.4）—— 雇用の外で発注し対価を払った者は作品（物）を持つが、書面の別段の定めが無ければ著作権は創作者に残る。発注者が依頼した図版を提出しただけでは、創作者の献呈にならない（10.4 の献呈者は権利を持つ者）。179 条（外の PR 8659・10.2 と 1.3）—— 名を示さないか筆名で出された文書は出版者が著作者を代表するとみなされるが、筆名が著作者を疑いなく示すときは当たらない。出版者の代表が献呈の行為（1.3 第 2 文の授権）まで及ぶかは条から決まらない。

@@ -1,0 +1,23 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/9445
+Law: Decisión N° 351 de la Comisión del Acuerdo de Cartagena (Comunidad Andina), Régimen Común sobre Derecho de Autor y Derechos Conexos (1993)
+Articles: Artículo 8, Artículo 9, Artículo 10 (3 sections below; 3 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-13 by bc76ee, from the PDF at the Source (fetched with the WebFetch tool, which saved the server's
+        bytes, between 02:41:02 and 02:44:10 UTC, date -u), extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 61d380666e43c9232f62e865e28a42294788b97e17ab9384fbd63131b8841056 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.3, 10.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Decisión 351 Comunidad Andina Artículo 8 (presunción de autoría) =====
+"Artículo 8.- Se presume autor, salvo prueba en contrario, la persona cuyo nombre, seudónimo u otro signo que la identifique, aparezca indicado en la obra."
+
+===== Decisión 351 Comunidad Andina Artículo 9 (titularidad de una persona distinta del autor) =====
+"Artículo 9.- Una persona natural o jurídica, distinta del autor, podrá ostentar la titularidad de los derechos patrimoniales sobre la obra de conformidad con lo dispuesto por las legislaciones internas de los Países Miembros."
+
+===== Decisión 351 Comunidad Andina Artículo 10 (obras creadas por encargo o bajo relación laboral) =====
+"Artículo 10.- Las personas naturales o jurídicas ejercen la titularidad originaria o derivada, de conformidad con la legislación nacional, de los derechos patrimoniales de las obras creadas por su encargo o bajo relación laboral, salvo prueba en contrario."
+（注）WIPO Lex の details 9445（Decisión N° 351・1993-12-17 採択・1993-12-21 の Gaceta Oficial del Acuerdo de Cartagena 145 号で公布）が名指すスペイン語の PDF（can010es.pdf・sha256 dadfde4ae8c97cd93096cf1d3301cae8fcee425f6a3d6dc51f82b3f74a8674a0）を pdf_text.py で取り出した。条の番号と本文の間の改行、語の中に入った空白（"ident ifique"・"di stinta"・"sobr e"）と二重の空白だけを直した。
+（注）読み（外の PR 8669・10.1 と 1.3）: 作品に名・筆名・その他の識別の記号が示された者は、反証が無い限り著作者と推定される（8 条）—— 10.1 の例の通知の *[Name or pseudonym]* にこの推定が及ぶかは法域が決める。通知に置かれた法人が権利者かは国内法が決め（9 条）、発注・雇用の作品の権利は国内法に従い発注者・使用者が持つ（10 条・反証が無い限り）—— 1.3 第 2 文の授権は別に確かめる。逆側: 決定 351 号は加盟国（ボリビア・コロンビア・エクアドル・ペルー）の国内法と並んで働き、どちらが先に立つかはこの写しから決まらない。
