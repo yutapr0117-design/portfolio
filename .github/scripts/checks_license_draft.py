@@ -109,6 +109,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        2.2 末文（T273）と 7.1（1.4 §2.5 から）が中身の違う 2 つの目的を言い切っていた（2026-12-13・issue 8789・外の AI の指摘）。 (ADVISORY)
        **468al は、CHANGELIST の主表で「草案へ入れた（議題 N）」の行の T 番号が、作業中の版の UNIQUE-READING に出ることを見る**（468ag と
        同じ照らし方）—— 議題 94〜102 の 6 回の採用で 25 件の行が落ちていた（2026-12-13・ドシエの #8803）。 (ADVISORY)
+       **468am は、試作の冊の「見直し」の行の引用が隣の節の試作の語を引いていないことを見る**（節の番号が 1 つずれる型・2026-12-13・
+       本文の #8826 で §178〜180 がずれていたのをドシエが見つけた）。 (ADVISORY)
 """
 import json
 import re
@@ -338,6 +340,7 @@ def run(ctx):
         _adv468.run_antecedent(check, _flat468ab)  # 468aj (ADVISORY・2026-12-12・issue 8640)
         _adv468.run_purpose(check, _flat468ab)  # 468ak (ADVISORY・2026-12-13・issue 8789)
         _adv468.run_ur_trials(check, _dr468)  # 468al (ADVISORY・2026-12-13・ドシエの #8803)
+        _adv468.run_review_shift(check, _dr468)  # 468am (ADVISORY・2026-12-13・本文の頼み・#8826 の 1 つずれ)
 
         # ── 468ac: §19 の行がすべて形に合い、分類ごとの根拠を持つ (2026-11-19・50 の指摘「無いと黙る」) ──
         #   section19() は ROW19 に合う行だけを数えるので、形の崩れた行は開いている試作でも数えられない。直すべき行を 0 に保つ

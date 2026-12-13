@@ -161,3 +161,61 @@ def run_ur_trials(check, _dr468) -> None:
          + "。冊の頭は「条を動かす PR は同じ commit で行を足す」と言う —— 採用の PR で §19 の行を足す"),
         blocking=False,
     )
+
+
+def review_line_shifts(text: str) -> list[str]:
+    r"""試作の冊の「**見直し…」の行が、隣の節の試作の語を引いている所 (Check 468am・2026-12-13・本文の頼み)。
+
+    本文の #8826 (議題 113 の見直し) で §178・179・180 の見直しの行が T347・T348・T349 の語になっていた (1 つずれ・ドシエが見つけた)。
+    見直しの行の斜体の引用の語 (4 字以上・ありふれた語を除く) と、各節の見直しの行の外の斜体の引用の語の重なりを、自分の節と前後 2 節で数え、
+    隣の重なりが 3 語以上で自分の 2 倍を超えるときに名指す (承認済みライセンスの語や別の条の語を引く正当な見直しを拾わない閾値 ——
+    2026-12-13 に全 10 冊で当て、ずれの 3 件だけが出た)。
+
+    >>> sec = lambda n, t, body, rev: f"## {n}. {t} —— x\n\n{body}\n\n**見直し**: {rev}\n\n"
+    >>> doc = (sec(1, "T1", "*alpha bravo charlie delta*", "*alpha bravo charlie*")
+    ...        + sec(2, "T2", "*echo foxtrot golf hotel*", "*india juliet kilo*")
+    ...        + sec(3, "T3", "*india juliet kilo lima*", "*mike november oscar*"))
+    >>> review_line_shifts(doc)
+    ['§2 (T2) の見直しの行の引用が §3 の試作の語と 3 語重なり、自分の節とは 0 語']
+    """
+    import re
+    secs = [(m.group(1), m.group(2), m.start()) for m in re.finditer(r"^## (\d+)\. (T\d+)[^\n]*", text, re.M)]
+    ital = re.compile(r"(?<!\*)\*(?!\*)([^*\n]+?)(?<!\*)\*(?!\*)")
+    stop = {"that", "this", "with", "which", "from", "have", "does", "their", "there", "other", "only", "section", "shall",
+            "under", "these", "those", "such", "when", "what", "were", "been", "being", "into", "upon", "them", "they",
+            "work", "result", "dedication", "dedicator"}
+
+    def words(s: str) -> set[str]:
+        return {w.lower() for w in re.findall(r"[A-Za-z]{4,}", s)} - stop
+
+    bodies = [(n, t, text[s:(secs[i + 1][2] if i + 1 < len(secs) else len(text))]) for i, (n, t, s) in enumerate(secs)]
+    own = [words(" ".join(ital.findall("\n".join(x for x in b.split("\n") if not x.startswith("**見直し"))))) for _, _, b in bodies]
+    out = []
+    for i, (n, t, b) in enumerate(bodies):
+        revs = [x for x in b.split("\n") if x.startswith("**見直し")]
+        q = words(" ".join(ital.findall(" ".join(revs))))
+        if not q:
+            continue
+        mine = len(q & own[i])
+        near = [(len(q & own[j]), bodies[j][0]) for j in range(max(0, i - 2), min(len(bodies), i + 3)) if j != i]
+        best, k = max(near, default=(0, ""))
+        if best >= 3 and best > 2 * mine:
+            out.append(f"§{n} ({t}) の見直しの行の引用が §{k} の試作の語と {best} 語重なり、自分の節とは {mine} 語")
+    return out
+
+
+def run_review_shift(check, _dr468) -> None:
+    """Check 468am (ADVISORY): 作業中の版の試作の冊の見直しの行が、隣の節の試作の語を引いていない (review_line_shifts)。"""
+    import doctest
+    runner = doctest.DocTestRunner(verbose=False)
+    for t in doctest.DocTestFinder().find(review_line_shifts, "review_line_shifts", globs={"review_line_shifts": review_line_shifts}):
+        runner.run(t, out=lambda _s: None)
+    ver = _dr468.name.replace("-DRAFT.txt", "")
+    hits = (["review_line_shifts の自己対照 (doctest) が外れた"] if runner.failures else []) + [f"{p.name}: {h}" for p in sorted(_dr468.parent.glob(f"{ver}-*TRIAL*.md")) for h in review_line_shifts(p.read_text(encoding="utf-8"))]
+    check(
+        not hits,
+        f"Check 468am: {ver} の試作の冊の見直しの行は、どれも隣の節の試作の語を引いていない",
+        f"Check 468am (ADVISORY): 見直しの行が隣の節の試作の語を引く (節の番号が 1 つずれた形): {hits[:4]}"
+        " —— 採用の script は T ごとに語を持つので草案には写らないが、読み手は節の見直しを取り違える",
+        blocking=False,
+    )
