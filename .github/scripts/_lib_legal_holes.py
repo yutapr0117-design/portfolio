@@ -54,6 +54,71 @@ def duplicate_rows(licenses: Path, version: str) -> list[str]:
     return out
 
 
+def misplaced_rows(licenses: Path, version: str) -> list[str]:
+    r"""台帳の冊ごとの行の置き場所 (2026-12-13・ドシエの 4 冊への分冊 #8818): 続きの冊 REMAINING は「残る」の行だけ、CLOSED / CLOSED-<N>
+    は「閉じた」の行だけを持ち、CLOSED の冊どうしは LH の番号の範囲が冊の順に重ならない (LH-60 まで CLOSED・LH-61 から CLOSED-2)。
+    本冊は、REMAINING と CLOSED の冊が両方在るときに限り「開いている」の行だけを持つ (分けていない版の本冊は何でも持つ)。
+    行を動かす道具は無く、ドシエが手で移すので、移し忘れ (閉じたのに本冊に残る・番号の逆の冊へ入る) を行き先とともに名指す
+    (閉じた行は上端がその番号以上の最初の CLOSED の冊へ・どの上端も越えるなら最後の CLOSED の冊へ範囲を広げる)。
+
+    >>> import tempfile
+    >>> h = "| LH | 型 | 条 | 隙 | 発見元 | 法域 | 一次の法源 | 案 | 状態 |\n|---|---|---|---|---|---|---|---|---|\n"
+    >>> r = lambda n, s: f"| LH-{n} | L1 | 1.1 | x | y | 全般 | — | — | {s} |\n"
+    >>> with tempfile.TemporaryDirectory() as td:
+    ...     L = Path(td)
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text(h + r(1, "開いている") + r(2, "閉じた（効果が 1 つに決まる）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text(h + r(3, "残る（政策で残す）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-CLOSED.md").write_text(h + r(4, "閉じた（x）") + r(9, "閉じた（x）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-CLOSED-2.md").write_text(h + r(7, "閉じた（x）") + r(8, "残る（x）"))
+    ...     misplaced_rows(L, "9.6")
+    ['LH-2 (本冊・閉じた → CLOSED へ)', 'LH-8 (CLOSED-2・残る → REMAINING へ)', 'CLOSED と CLOSED-2 の番号の範囲が重なる (LH-9 ≥ LH-7)']
+    """
+    vols = ledger_paths(licenses, version)
+    if len(vols) < 2:
+        return []
+    base = f"ACD-{version}-LEGAL-HOLES"
+    name = {p: (p.stem[len(base) + 1:] if p.stem != base else "") for p in vols}
+    split = any(n == "REMAINING" for n in name.values()) and any(re.fullmatch(r"CLOSED(?:-\d+)?", n) for n in name.values())
+    want = {"REMAINING": "残る"}
+    out, ranges, bad = [], [], []
+    for p in vols:
+        n = name[p]
+        need = ("開いている" if split else None) if n == "" else want.get(n) or ("閉じた" if re.fullmatch(r"CLOSED(?:-\d+)?", n) else None)
+        nums = []
+        for row in rows(p.read_text(encoding="utf-8")):
+            if "_bad" in row:
+                continue
+            st = row.get("状態", "")
+            m = re.match(r"LH-(\d+)", row.get("LH", ""))
+            if need and not st.startswith(need):
+                bad.append((row.get("LH", "?"), int(m.group(1)) if m else 0, n or "本冊", st[:st.find("（")] if "（" in st else st[:6]))
+            elif m and n.startswith("CLOSED"):
+                nums.append(int(m.group(1)))
+        if n.startswith("CLOSED") and nums:
+            ranges.append((int(n[7:] or 1), n, min(nums), max(nums)))
+    ranges.sort()
+    closed = [r[1] for r in ranges] or sorted((x for x in name.values() if x.startswith("CLOSED")), key=lambda x: int(x[7:] or 1))
+
+    def dest(num: int, st: str) -> str:
+        # 行き先 (2026-12-13・ドシエの頼み): 閉じた行は、上端がその番号以上の最初の CLOSED の冊 (無ければ最後の冊へ・範囲を広げる)
+        if st.startswith("開いている"):
+            return "本冊"
+        if st.startswith("残る"):
+            return "REMAINING" if "REMAINING" in name.values() else "本冊"
+        if st.startswith("閉じた") and closed:
+            for _, c, _, cmax in ranges:
+                if num <= cmax:
+                    return c
+            return f"{closed[-1]}（最後の CLOSED の冊・範囲を広げる）" if ranges and num > ranges[-1][3] else closed[-1]
+        return "?"
+    out += [f"{lh} ({book}・{st} → {dest(num, st)} へ)" for lh, num, book, st in bad]
+    ranges.sort()
+    for (_, a, _, amax), (_, b, bmin, _) in zip(ranges, ranges[1:]):
+        if amax >= bmin:
+            out.append(f"{a} と {b} の番号の範囲が重なる (LH-{amax} ≥ LH-{bmin})")
+    return out
+
+
 def rows(text: str) -> list[dict[str, str]]:
     out = []
     for line in text.splitlines():
@@ -437,6 +502,7 @@ def advisory(root: Path) -> tuple[bool, str]:
     cl = clauses(drafts[0].read_text(encoding="utf-8"))
     errs = problems(text, cl, trial, root)
     errs += duplicate_rows(L, v)
+    errs += [f"置き場所の違う行 {x}" for x in misplaced_rows(L, v)]  # 2026-12-13・4 冊への分冊
     errs += [f"閉じた根拠の引用が草案に無い {x}" for x in closed_basis_missing(text, cl)]
     unc = uncovered_law_clauses(cl, text)
     nxt = no_next_step(text)
@@ -549,6 +615,12 @@ def selftest_errors() -> list[str]:
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
     errs += entrance_selftest_errors()  # 入口の数の文 (議題 82・2026-12-05)
+    import doctest  # 冊ごとの置き場所 (misplaced_rows・2026-12-13) の doctest
+    _f = doctest.DocTestRunner(verbose=False)
+    for _t in doctest.DocTestFinder().find(misplaced_rows, "misplaced_rows", globs={"misplaced_rows": misplaced_rows, "Path": Path}):
+        _f.run(_t, out=lambda s: None)
+    if _f.failures:
+        errs.append("misplaced_rows の doctest が外れた (冊ごとの置き場所)")
     return errs
 
 
@@ -561,7 +633,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {26 - len(e)} passed / 26")
+        print(f"legal-holes self-test: {27 - len(e)} passed / 27")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)
