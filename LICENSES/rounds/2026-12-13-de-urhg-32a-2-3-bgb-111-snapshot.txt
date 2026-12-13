@@ -1,0 +1,23 @@
+Source: https://www.gesetze-im-internet.de/urhg/__32a.html
+        https://www.gesetze-im-internet.de/bgb/__111.html
+Law: Urheberrechtsgesetz (UrhG) and Bürgerliches Gesetzbuch (BGB), gesetze-im-internet.de
+Articles: § 32a, § 111 (2 sections below; 3 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-13 05:10:25 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 269c56b01e8f1b876063f168acce370a6c714b21bb777c05b9e912ba1e6de6d9 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.11, 2.1, 2.7, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== UrhG § 32a (Weitere Beteiligung des Urhebers) =====
+"(2) Hat der andere das Nutzungsrecht übertragen oder weitere Nutzungsrechte eingeräumt und ergibt sich die unverhältnismäßig niedrige Vergütung des Urhebers aus den Erträgnissen oder Vorteilen eines Dritten, so haftet dieser dem Urheber unmittelbar nach Maßgabe des Absatzes 1 unter Berücksichtigung der vertraglichen Beziehungen in der Lizenzkette. Die Haftung des anderen entfällt."
+"(3) Auf die Ansprüche nach den Absätzen 1 und 2 kann im Voraus nicht verzichtet werden. Die Anwartschaft hierauf unterliegt nicht der Zwangsvollstreckung; eine Verfügung über die Anwartschaft ist unwirksam. Der Urheber kann aber unentgeltlich ein einfaches Nutzungsrecht für jedermann einräumen."
+（注）gesetze-im-internet.de（https://www.gesetze-im-internet.de/urhg/__32a.html）。取得したエージェントは 125 字以内の連続した逐語の片で返し、片の継ぎ目に空白 1 つを置いて結んだ。1 項と 4 項は写していない。
+（注）読み（7 回目の台帳 LH-18 の注・fable の独仏の席）: 著作者の報酬が利用の収益に比べて著しく低いとき、ライセンスの連鎖の下流の第三者が著作者に直接、追加の報酬の責任を負う（2 項）。この請求は事前に放棄できない（3 項 1 文）—— 献呈の約束で消えない側。**ただし 3 項 3 文は、著作者が誰にでも無償で単純な利用権を与えることを許す** —— 無償の献呈そのものは 3 項に反しない読み（有利）。逆側: 3 文は無償の許諾を許すだけで、下流の有償の利用者への 2 項の請求を消すかは言わない。
+
+===== BGB § 111 (Einseitige Rechtsgeschäfte) =====
+"Ein einseitiges Rechtsgeschäft, das der Minderjährige ohne die erforderliche Einwilligung des gesetzlichen Vertreters vornimmt, ist unwirksam. Nimmt der Minderjährige mit dieser Einwilligung ein solches Rechtsgeschäft einem anderen gegenüber vor, so ist das Rechtsgeschäft unwirksam, wenn der Minderjährige die Einwilligung nicht in schriftlicher Form vorlegt und der andere das Rechtsgeschäft aus diesem Grunde unverzüglich zurückweist. Die Zurückweisung ist ausgeschlossen, wenn der Vertreter den anderen von der Einwilligung in Kenntnis gesetzt hatte."
+（注）https://www.gesetze-im-internet.de/bgb/__111.html 。同じ形の片を結んだ。取得は 2026-12-13 05:09:38 UTC から 05:10:25 UTC の間（date -u で挟んだ・32a 条も同じ）。
+（注）読み（LH-120 の逆側・外の PR 8700）: 未成年者が法定代理人の同意なくした単独行為は無効（1 文）—— 108 条（契約・追認まで未定）と違い、追認で生き返らない。献呈が単独行為と読まれれば、未成年の寄与者の同意の無い献呈は無効の側。逆側: 献呈が契約（4.2 の申込みへの承諾）と読まれれば 108 条の側（rounds/2026-12-13-de-bgb-107-108-minor-consent-snapshot.txt）。
