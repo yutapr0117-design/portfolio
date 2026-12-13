@@ -402,7 +402,11 @@ def rehearse(tree: Path) -> list[str]:
                            "--not-for-submission", "--rehearsal"],
                           cwd=tree, text=True, capture_output=True, env=rehearsal_env)
     if tool.returncode != 0:
-        return [f"確定の道具が止まった: {(tool.stderr or tool.stdout)[-300:]}"]
+        # 止めの行 (STOP: …) から先を出す (2026-12-13: 末尾 300 字だけを出し、一覧の途中の 1 行 (Check 464b の E53) を原因のように見せた ——
+        #   本当の止めは「既知の版切替と関係のない mutation の anchor が壊れた: Check 468al …」だった)
+        msg = tool.stderr or tool.stdout
+        at = msg.rfind("STOP:")
+        return [f"確定の道具が止まった: {msg[at:at + 600] if at >= 0 else msg[-300:]}"]
     # 確定の日の probe の一行 (2026-11-24): 規則が出力から消えると、確定の日に probe を回す手掛かりが無くなる
     if "gh workflow run mutation-probe.yml" not in tool.stdout:
         return ["確定の道具の出力に、確定の日に mutation-probe を回す一行 (PROBE_LINE) が無い"]
