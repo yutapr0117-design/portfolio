@@ -78,8 +78,8 @@ Short identifier: ACD-1.6
   1.5  "Moral Rights" means the rights of an author or performer to be
        identified, to object to derogatory treatment, to control first
        publication, and any other right of a personal character that the law
-       confers on an author or performer, now or in future, including a right
-       the law declares inalienable.
+       confers on an author or performer, now or in future. Moral Rights include
+       a right the law declares inalienable.
 
   1.6  "Covered Rights" means every right in the Work that the Dedicator holds
        or may come to hold, anywhere in the world, now or in future, whether or
@@ -149,18 +149,18 @@ Short identifier: ACD-1.6
 
 2. DEDICATION, LICENCE, AND COVENANT
 
-  2.1  Dedication. The Dedicator irrevocably surrenders all Covered Rights,
-       except a share in a co-owned right whose surrender would pass to another
-       holder, until every other holder of that right has applied this
-       Dedication to its share or is bound by it under Section 7.2, for their
-       full term and any extension, restoration, or revival of any of them, and,
-       subject to that exception, places the Work in the public domain in each
-       jurisdiction that gives effect to such an act. The surrender transfers no
-       right to any person. The Dedicator likewise waives any Covered Right that
-       the law permits to be waived but not surrendered. The surrender and the
-       waiver include any right, whether it arose before or after this
-       Dedication was applied, under the Covered Rights to compensation,
-       remuneration, levy, or royalty.
+  2.1  Dedication. Subject to the exception that follows, the Dedicator
+       irrevocably surrenders all Covered Rights, for their full term and any
+       extension, restoration, or revival of any of them, and places the Work in
+       the public domain in each jurisdiction that gives effect to such an act.
+       That exception is a share in a co-owned right whose surrender would pass
+       to another holder, and lasts until every other holder of that right has
+       applied this Dedication to its share or is bound by it under Section 7.2.
+       The surrender transfers no right to any person. The Dedicator likewise
+       waives any Covered Right that the law permits to be waived but not
+       surrendered. The surrender and the waiver include any right, whether it
+       arose before or after this Dedication was applied, under the Covered
+       Rights to compensation, remuneration, levy, or royalty.
 
   2.2  Licence. The Dedicator grants You a licence to exercise all Covered
        Rights for any purpose whatsoever, in source, object, or any other form,
@@ -206,11 +206,11 @@ Short identifier: ACD-1.6
        worldwide, royalty-free, non-exclusive, sublicensable, and transferable,
        and are irrevocable for the full term of each Covered Right and Patent
        Claim they reach and any extension, restoration, or revival of that right
-       or claim. None of these licences lapses because it is not exercised.
-       Everyone holds these licences directly from the Dedicator, whoever
-       supplied the Work, anything derived from it, or a Result, from when the
-       Dedicator applies this Dedication, whether or not that person has yet
-       received any of those things or acted.
+       or claim. None of these licences lapses because it is not exercised. Each
+       person holds these licences directly from the Dedicator, whoever supplied
+       the Work, anything derived from it, or a Result, from when the Dedicator
+       applies this Dedication, whether or not that person has yet received any
+       of those things or acted.
 
   2.5  Covenant. The Dedicator covenants not to assert or exercise against You,
        and not to authorise or assist any other person to assert or exercise
@@ -222,11 +222,11 @@ Short identifier: ACD-1.6
             to which the Dedicator assigned or entrusted it before applying this
             Dedication, while that assignment or entrustment continues on the
             terms then agreed or as later changed without the Dedicator's
-            agreement, but the Dedicator waives, so far as it can, any right to
-            collect royalties directly from You for the use of the Work, and
-            will identify, in a form that accompanies the Work, the
-            organisation, the material, and the rights it so assigned or
-            entrusted, when it applies this Dedication to, or includes in the
+            agreement. The Dedicator nevertheless waives, so far as it can, any
+            right to collect royalties directly from You for the use of the
+            Work. The Dedicator will identify, in a form that accompanies the
+            Work, the organisation, the material, and the rights it so assigned
+            or entrusted, when it applies this Dedication to, or includes in the
             Work, that material, so that a person or an automated system can
             determine them. That undertaking is subject to Section 8.2, which
             does not limit an order to perform it;
@@ -399,11 +399,11 @@ Short identifier: ACD-1.6
 
   6.1  This Dedication gives no patent licence by implication beyond what its
        words give, and does not displace an exception or limitation that a
-       statute places on a right, or the exhaustion of a right, but excludes no
-       licence that the law implies from the Dedicator's own supply of the Work
-       or anything else. This Dedication affects no right held by a person other
-       than the Dedicator, except as Sections 2.3, 2.5(d), and 7.2 state, and is
-       no representation that the Work is free of such rights.
+       statute places on a right, or the exhaustion of a right. It nevertheless
+       excludes no licence that the law implies from the Dedicator's own supply
+       of the Work or anything else. This Dedication affects no right held by a
+       person other than the Dedicator, except as Sections 2.3, 2.5(d), and 7.2
+       state, and is no representation that the Work is free of such rights.
 
   6.2  This Dedication grants no right in a trademark, trade name, logo, or
        personal name. Section 6.2 does not restrict nominative reference,
@@ -431,8 +431,7 @@ Short identifier: ACD-1.6
   7.1  This Dedication is made irrevocably. Nothing in it lets a further term or
        restriction, silence, delay, or non-enforcement by the Dedicator narrow
        what it gives as to any copy of the Work that has been made available.
-       The Dedicator makes it intending that others rely on it, and that
-       reliance is its purpose.
+       The Dedicator makes it intending that others rely on it.
 
   7.2  This Dedication binds, to the fullest extent the law permits:
 
@@ -531,9 +530,9 @@ Short identifier: ACD-1.6
   9.2  A Section, or any part of one that can stand alone, held invalid or
        unenforceable in a jurisdiction is to be reformed there, where the law
        permits, to the minimum extent necessary to make it valid and enforceable
-       while preserving its purpose, but no reformation narrows a permission
-       given to You beyond what that jurisdiction requires. If it cannot be
-       reformed, it is to be treated as severed there only, and the remainder as
+       while preserving its purpose. No reformation narrows a permission given
+       to You beyond what that jurisdiction requires. If it cannot be reformed,
+       it is to be treated as severed there only, and the remainder as
        continuing in full force everywhere.
 
   9.3  This Dedication specifies no governing law and no forum. This English
@@ -547,7 +546,7 @@ Short identifier: ACD-1.6
 
            [Name or pseudonym] released this work on [date] under the Autonomous
            Commons Dedication 1.6 (ACD-1.6). No rights in this work are reserved
-           and no conditions are imposed in respect of it; trademarks, other
+           and no conditions are imposed in respect of it. Trademarks, other
            rights in names, and rights of privacy, publicity, personality, and
            data protection are not granted (Section 6, though Section 2.5(d)
            covenants not to assert some claims of privacy, publicity, or
@@ -556,10 +555,9 @@ Short identifier: ACD-1.6
            is, without warranty, and each Dedicator's liability is excluded or
            limited (Section 8). Material submitted for inclusion in this work is
            dedicated under ACD-1.6, including its patent licence. This notice
-           summarises; the full text governs.
-           Full text: <location of this file>
-           SPDX-License-Identifier: ACD-1.6
-           (LicenseRef-ACD-1.6 while not on the SPDX License List)
+           summarises; the full text governs. Full text: <location of this file>
+           SPDX-License-Identifier: ACD-1.6 (LicenseRef-ACD-1.6 while not on the
+           SPDX License List)
 
   10.2 A person applies this Dedication to material only when that person, or
        another with that person's authority, makes the material available, with

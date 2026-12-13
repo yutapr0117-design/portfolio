@@ -264,3 +264,14 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.7（T353） | 別の読み: 8.2 の責任の制限が分離の列に入らない | 一意 | 根拠: *"withdrawal, disclaimer, limitation, and covenant"*
 - §10.4（T354） | 別の読み: 一部の人は示していないとだけ書いて名指しを省く | 一意 | 根拠: *"those persons, and whether any of them is not identified"* —— 名指しを残し、名の無い者の有無を必ず言わせる
 
+### 19.22 門の本文の固定の前の 3 本（議題 115・Claude Duet の材料・本文 28）
+
+- §1.5（T335） | 別の読み: *including* が最後の項（その他の人格的な権利）だけに掛かり、名指した権利の譲れない部分を外す | 一意 | 根拠: *"Moral Rights include a right the law declares inalienable."* —— 独立の文で全体に掛かる
+- §2.1（T335） | 別の読み: 共有の持分の例外がパブリックドメインの文には掛からない | 一意 | 根拠: *"Subject to the exception that follows, the Dedicator irrevocably surrenders all Covered Rights, … and places the Work in the public domain"* —— 1 つの前置きが両方の動詞に掛かる
+- §2.5(a)（T335） | 別の読み: 使用料の放棄が示す約束の条件になる | 一意 | 根拠: *"The Dedicator nevertheless waives, so far as it can, any right to collect royalties directly from You"* —— 別の文
+- §6.1（T335） | 別の読み: 黙示の許諾を外さない句が保全の範囲（例外・消尽）の中の制限に読める | 一意 | 根拠: *"It nevertheless excludes no licence that the law implies"* —— *It* は *This Dedication*
+- §9.2（T335） | 別の読み: 狭めない改訂の限りが目的を保つ改訂の中だけに掛かる | 一意 | 根拠: *"No reformation narrows a permission given to You beyond what that jurisdiction requires."* —— 独立の文で全ての改訂に掛かる
+- §10.1（T335） | 別の読み: 例の通知の商標の文が条件の文の一部に読める | 一意 | 根拠: *"Trademarks, other rights in names, and rights of privacy, publicity, personality, and data protection are not granted"* —— 独立の文
+- §2.4（T336） | 別の読み: *that person* の先行詞が供給した者（*whoever*）になる | 一意 | 根拠: *"Each person holds these licences directly from the Dedicator"*
+- §7.1（T337） | 別の読み: 依拠が献呈の目的で、目的の法理（UrhG 31 条 5 項の型）が依拠された利用へ範囲を寄せる | 一意 | 根拠: *"The Dedicator makes it intending that others rely on it."* —— 目的を言い切る文は 2.2 だけ
+
