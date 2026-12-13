@@ -787,6 +787,17 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        "whoever" include an entity is not stated (disclosed in the list of known
        limits of this version).
 
+   1.6-89. Eleven provisions are shortened without change of effect: words that
+       repeated what another provision already says are removed or replaced by a
+       reference (Sections 1.2, 1.6, 2.3, 2.3(b), 2.5(b), 7.2(b), 10.2, and
+       10.4); Section 5.2 is split; Section 5.6 is reworded; and Section 8.2(c)
+       names the liability for imposing a condition, making a Reservation, or a
+       transfer in breach of the Dedication as a breach of a covenant in Section
+       3.1, 5.1, or 7.5, keeping the acts of asserting, exercising, authorising,
+       and assisting as they were. The same in effect for recipients. Section
+       7.2(b) now reaches a right or claim that Section 7.5 describes, so that
+       the two lists cannot drift apart.
+
   Still open in this draft: E6, E10, E94, and E106 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
