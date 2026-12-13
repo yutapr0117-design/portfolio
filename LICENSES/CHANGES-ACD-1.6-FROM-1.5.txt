@@ -618,4 +618,14 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       claim that Section 7.5 describes", so that the two lists cannot drift
       apart (trial T355). (-49 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5527 words, 54 clauses.
+    * Section 10.2 no longer says "or another with the Dedicator's authority"
+      in four sentences; it says once, at its end, that a notice placed with a
+      Dedicator's authority is placed by that Dedicator (trial T356). (-9
+      words.)
+
+    * Section 10.4 no longer says "who made and submits a Contribution, and
+      each person"; a person on whose authority a Contribution is submitted,
+      "the submitter's own included", already includes each person who made
+      and submits one (trial T356). (-8 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5510 words, 54 clauses.

@@ -273,3 +273,9 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.5(b)（T355） | 別の読み: *so infringe* が 2.3 の (a)(b) でなく一般の侵害を指し、因果の限りが外れる | 一意 | 根拠: *"and that such an act would so infringe"* の *so* は同じ段の直前の *"would infringe as paragraph (a) or (b) of Section 2.3 states"* を受ける
 - §4.3（T355） | 別の読み: 相容れない条件を例示する句と、配り手の条件が献呈者の許しを狭めないと言う文を消したので、相容れない条件では配れず、配り手の条件が献呈者の許しを狭める | 一意 | 根拠: *"on any terms You choose"* は条件を限らない（1.12）。献呈者の許しは 2.4 *"Everyone holds these licences directly from the Dedicator"* と 7.1 が言い、配り手の条件は届かない
 - §7.2(b)（T355） | 別の読み: *a right or claim that Section 7.5 describes* が 7.5 の約束の対象のうち献呈者が持つ物に限られ、譲受人の側から見た列にならない | 一意 | 根拠: 7.5 の列は権利の種類を述べ、持ち主を限らない（*"a Covered Right, a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches"* で始まる）。7.2(b) は *"is, after this Dedication is applied, transferred, or exclusively licensed"* で譲渡・許諾の時を足す
+
+### 19.23 語を詰めた 2 か所（T356・Claude Duet の PR・合議の採否待ち）
+
+- §10.2（T356） | 別の読み: 授権の句を末の 1 文に移したので、献呈者の授権で他人が置いた通知は、第 2 文〜第 5 文の「献呈者が置いた通知」に入らない | 一意 | 根拠: *"In Section 10.2, a notice placed with a Dedicator's authority is placed by that Dedicator."* —— 条の全体に掛かる定めで、置かれた場所（条の末）は範囲を限らない（1.12 の見出しと同じく、位置は意味を作らない）
+- §10.4（T356） | 別の読み: *who made and submits* を消したので、作って出した人がこの文で献呈者にならない | 一意 | 根拠: *"Each person on whose authority, the submitter's own included, a Contribution is submitted"* —— 提出者は常に自分の授権で出すので必ず入る。作ったが出していない人は前も後も「その授権で出された人」に当たる時だけ入る
+

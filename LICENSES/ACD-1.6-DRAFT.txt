@@ -557,62 +557,61 @@ Short identifier: ACD-1.6
        such a notice, to the public or to someone who receives it neither on
        that person's behalf nor under an obligation of confidence, or when it is
        submitted as a Contribution, as Section 10.4 states. Such a notice,
-       placed by a Dedicator, or another with the Dedicator's authority, is
-       sufficient notice of this Dedication, whose terms apply in full whether
-       or not a copy of this text accompanies the material. The Dedicator adopts
-       such a notice as the Dedicator's signature, to the fullest extent the law
-       permits. Neither passing on or recording another person's notice with the
-       material it applies to, nor mentioning this Dedication, applies it to
-       anything unless done in a way that a reasonable recipient would
-       understand as applying it. Leaving in place a notice that came with
-       material received, even where one adds material of one's own beside it,
-       is not, by itself, making anything available with such a notice. At the
-       time Section 10.2 states, a notice that a Dedicator, or another with the
-       Dedicator's authority, places applies this Dedication to the material it
+       placed by a Dedicator, is sufficient notice of this Dedication, whose
+       terms apply in full whether or not a copy of this text accompanies the
+       material. The Dedicator adopts such a notice as the Dedicator's
+       signature, to the fullest extent the law permits. Neither passing on or
+       recording another person's notice with the material it applies to, nor
+       mentioning this Dedication, applies it to anything unless done in a way
+       that a reasonable recipient would understand as applying it. Leaving in
+       place a notice that came with material received, even where one adds
+       material of one's own beside it, is not, by itself, making anything
+       available with such a notice. At the time Section 10.2 states, a notice
+       that a Dedicator places applies this Dedication to the material it
        identifies, whether by its words, by its place in a comment within a
        file, by a file name that refers to other material, or by markers that
        delimit part of a file, and, if it identifies none, to the material it
        accompanies. It does not apply this Dedication to material that a
-       narrower notice that the Dedicator, or another with the Dedicator's
-       authority, placed no later than the time Section 10.2 states, or, for a
-       Contribution, its submission, puts under other terms instead of this
-       Dedication. Except as to a statement that Section 10.4 describes, a
-       notice that adds terms to this Dedication, or expresses anything that
-       Section 4.4 describes, puts nothing under other terms. A notice that is
-       only a Reservation puts nothing under other terms, and a copyright
-       notice, or a statement that rights are reserved, that the Dedicator, or
-       another with the Dedicator's authority, placed and that names no other
-       licence or terms puts nothing under other terms. The identifiers named in
-       Section 10.1 match without regard to case.
+       narrower notice that the Dedicator placed no later than the time Section
+       10.2 states, or, for a Contribution, its submission, puts under other
+       terms instead of this Dedication. Except as to a statement that Section
+       10.4 describes, a notice that adds terms to this Dedication, or expresses
+       anything that Section 4.4 describes, puts nothing under other terms. A
+       notice that is only a Reservation puts nothing under other terms, and a
+       copyright notice, or a statement that rights are reserved, that the
+       Dedicator placed and that names no other licence or terms puts nothing
+       under other terms. In Section 10.2, a notice placed with a Dedicator's
+       authority is placed by that Dedicator. The identifiers named in Section
+       10.1 match without regard to case.
 
   10.3 Anyone may apply this Dedication to material in which they hold or may
        hold rights of their own, without permission from or notice to the
        authors of this Dedication.
 
-  10.4 Each person who made and submits a Contribution, and each person on whose
-       authority, the submitter's own included, it is submitted, applies this
-       Dedication to it, other than to material that the person only passed on
-       with another person's notice of this Dedication, and becomes a Dedicator
-       as to it, unless that person, or another with that person's authority,
-       states, when it is submitted, in the Contribution or in a record
-       published with it, that that person does not apply this Dedication to it;
-       a statement withholding any part of what this Dedication gives withholds
-       all of it for the person on whose behalf it is made, and does not affect
-       another person's application of this Dedication. A person who submits a
-       Contribution adopts the notice of the place to which it is submitted, and
-       the submission, as that person's signature, to the fullest extent the law
-       permits. A Contribution submitted under an obligation of confidence is,
-       for Section 10.2, submitted when the material it was submitted for
-       inclusion in is first made available by anyone, with it included, as that
-       Section states; the Dedication so applied reaches every right the person
-       held when it was submitted, and Sections 7.2 and 7.5 then apply as from
-       its submission. A Dedicator who includes with the Work, or causes to be
-       included with it, material as to which a person stated otherwise, or that
-       Section 1.11 excludes, or that was submitted for inclusion but is not a
-       Contribution, will identify it, and, where it is excluded only as to some
-       persons, those persons, and whether any of them is not identified, in a
-       form that accompanies the Work, so that a person or an automated system
-       can determine what this Dedication does not cover. That undertaking binds
+  10.4 Each person on whose authority, the submitter's own included, a
+       Contribution is submitted applies this Dedication to it, other than to
+       material that the person only passed on with another person's notice of
+       this Dedication, and becomes a Dedicator as to it, unless that person, or
+       another with that person's authority, states, when it is submitted, in
+       the Contribution or in a record published with it, that that person does
+       not apply this Dedication to it; a statement withholding any part of what
+       this Dedication gives withholds all of it for the person on whose behalf
+       it is made, and does not affect another person's application of this
+       Dedication. A person who submits a Contribution adopts the notice of the
+       place to which it is submitted, and the submission, as that person's
+       signature, to the fullest extent the law permits. A Contribution
+       submitted under an obligation of confidence is, for Section 10.2,
+       submitted when the material it was submitted for inclusion in is first
+       made available by anyone, with it included, as that Section states; the
+       Dedication so applied reaches every right the person held when it was
+       submitted, and Sections 7.2 and 7.5 then apply as from its submission. A
+       Dedicator who includes with the Work, or causes to be included with it,
+       material as to which a person stated otherwise, or that Section 1.11
+       excludes, or that was submitted for inclusion but is not a Contribution,
+       will identify it, and, where it is excluded only as to some persons,
+       those persons, and whether any of them is not identified, in a form that
+       accompanies the Work, so that a person or an automated system can
+       determine what this Dedication does not cover. That undertaking binds
        that Dedicator, is subject to Section 8.2, which does not limit an order
        to perform it, does not require the Dedicator to make public an identity
        that those persons have not made public, and imposes nothing upon anyone
