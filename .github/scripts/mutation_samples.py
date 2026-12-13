@@ -641,6 +641,14 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: scan_draft_integrity の「名指した条に名詞が無い」を列の頭の条だけに戻す —— *a covenant in Section 2.5, 3.1, …* の"
+            "3.1 を見ずに黙る形 (2026-12-14・議題 116 の T368 の測り。self-test の列の例が落ちる)",
+    "file": ROOT / ".github" / "scripts" / "scan_draft_integrity.py",
+    "find": "          for target in re.findall(r\"\\d+\\.\\d+\", m.group(2)):\n",
+    "replace": "          for target in re.findall(r\"\\d+\\.\\d+\", m.group(2))[:1]:\n",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
