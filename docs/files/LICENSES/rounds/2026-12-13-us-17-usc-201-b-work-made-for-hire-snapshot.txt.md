@@ -9,7 +9,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## What
 
-17 U.S.C. (United States Code, Title 17) の §201(b) を 2026-12-13 06:20:10 UTC に WebFetch で取得した結果（bc76ee）。この写しは 2026-12-13 に保存した。バイト単位の写しではない。
+17 U.S.C. (United States Code, Title 17) の §201(b) を 2026-12-13 06:19:24〜06:19:50 UTC に WebFetch で取得した結果（bc76ee）。この写しは 2026-12-13 に保存した。バイト単位の写しではない。
 
 ## Why
 
