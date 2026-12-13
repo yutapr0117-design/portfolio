@@ -109,6 +109,11 @@ def validation_diagnostic(result):
     return f"exit={result.returncode}\n" + "\n".join((result.stdout + "\n" + result.stderr).splitlines()[-12:])[:3000]
 
 
+# 確定の予行の止めの文 (2026-12-14・統合の報告): --reland はこの止めでは走らない。予行の赤は PR の中身の欠陥で、いまの main へ載せ直しても
+#   同じ赤が残る —— #8861 (議題 115 の採用・445e) が載せ直されて #8862 になり、元の PR が閉じた
+REHEARSAL_STOP = "確定の予行が一覧の外で止まる"
+
+
 def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
     """一時的な worktree を base に作り head を merge して consistency を回す。worktree は必ず消す。"""
     tmp = Path(tempfile.mkdtemp(prefix=f"safe-merge-{pr}-"))
@@ -171,7 +176,7 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
                     return True, (f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑。確定の予行は赤だが、"
                                   f"同じ赤が main だけでも出る (帰属は main・この PR は足していない):\n" + "\n".join(sorted(errs)[:4]) + warn_note)
                 new = sorted(errs - base_errs)
-                return False, (f"STOP: #{pr} をいまの main ({base[:8]}) に重ねると、確定の予行が一覧の外で止まる (次の確定を止める・"
+                return False, (f"STOP: #{pr} をいまの main ({base[:8]}) に重ねると、{REHEARSAL_STOP} (次の確定を止める・"
                                f"main だけでは出ない赤 {len(new)} 件、または未完了の実行):\n" + ("\n".join(new[:4]) if new else validation_diagnostic(r)))
             return True, f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑・確定の予行も通る" + warn_note
         return True, f"OK: #{pr} ({head[:8]}) をいまの main ({base[:8]}) に重ねて consistency は緑" + warn_note
@@ -628,6 +633,7 @@ def command_mode_errors():
         (["123"], True, True, 0, ["merge"], False, False),
         (["123", "--reland"], False, True, 3, ["reland"], False, False),
         (["123", "--reland"], True, False, 3, ["reland"], False, False),
+        (["123", "--reland"], "rehearsal", True, 1, [], False, False),  # 確定の予行の赤では載せ直さない (2026-12-14・#8861)
         (["--resolve", "FILE"], True, True, 0, [], True, False),
     )
     bad = []
@@ -654,8 +660,10 @@ def command_mode_errors():
                 code, output = 1, "tree\nfixture.md\n"
             return subprocess.CompletedProcess(cmd, code, output, "")
 
-        def fake_overlay(*unused):
+        def fake_overlay(*unused, overlay_ok=overlay_ok):
             calls.append(["overlay"])
+            if overlay_ok == "rehearsal":
+                return False, f"STOP: #123 をいまの main に重ねると、{REHEARSAL_STOP} (fixture)"
             return overlay_ok, "fixture overlay"
 
         def fake_reland(*unused):
@@ -773,6 +781,9 @@ def main(argv: list[str]) -> int:
         base = run(["git", "rev-parse", "origin/main"]).stdout.strip()
         ok, msg = overlay_check(pr, head, base)
         print(msg)
+        if not ok and options.reland and REHEARSAL_STOP in msg:
+            print(f"STOP: 確定の予行の赤は載せ直しても残るので --reland を走らせない (#{pr} は開いたまま・PR の branch で直す)")
+            return 1
         if not ok and options.reland:
             # 数の行だけの衝突なら、新しい branch へ載せ直して新しい PR を出す (merge はしない・50 の依頼)。
             #   衝突しなくても、重ねた形が数の行で赤のこともある (AS-OF の件数が main 側のまま 498 (h) で赤・#3222・2f の依頼)。

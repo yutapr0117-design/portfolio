@@ -614,6 +614,14 @@ _MUTATIONS_TAIL.append({
     "replace": "sentences are longer than ACD-1.4's on the mean (9",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 507: safe_merge の確定の予行の止めで --reland を止める分岐を外す —— 予行の赤の PR を載せ直して元の PR を閉じる形"
+            " (2026-12-14・#8861 が #8862 へ載せ直された。command_mode_errors の rehearsal の例が落ちる)",
+    "file": ROOT / ".github" / "scripts" / "safe_merge.py",
+    "find": "        if not ok and options.reland and REHEARSAL_STOP in msg:\n",
+    "replace": "        if False:\n",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
