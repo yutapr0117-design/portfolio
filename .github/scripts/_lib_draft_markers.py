@@ -42,7 +42,7 @@ EFFECT_MARKERS_468U = (
     ("1.8", "in each case resulting, directly or indirectly, from automated processing of the Work"),
     ("1.8", "A copy of the Work in any form, including object code compiled from it and a copy contained in a Result, is not itself a Result"),
     ("2.3", "one that the Work teaches or embodies, that is extracted from its content, or that is learned from its content by processing it"),
-    ("2.3", "alone or together with other material, however much or little of the Work was used"),
+    ("2.3", "alone or with other material, however much or little of the Work was used"),  # 議題 116 の T369 (2026-12-14・*together* を落とした)
     ("2.3", "not learned or extracted from the Work merely because the Work was processed, or was the starting point for what was made"),  # 議題 108 の T193 (2026-12-10)
     # 1.4 §8.1 (T16〜T20)・§8.3・§8.5
     ("2.3", "otherwise practise or transfer the Work, anything derived from it, and any Result"),
