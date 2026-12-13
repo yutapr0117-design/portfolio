@@ -138,7 +138,7 @@ def closed_basis_lost(before: str, after: str, ledger: str) -> list[str]:
     return [x for x in closed_basis_missing(ledger, clauses(after)) if x not in gone]
 
 
-def report(before: Path, after: Path) -> str:
+def report(before: Path, after: Path, source: Path | None = None) -> str:
     out = []
     cmp_ = _run([str(SCRIPTS / "measure_clause_overlap.py"), "--compare", str(before), str(after)])
     out += pick_compare(cmp_)
@@ -167,6 +167,16 @@ def report(before: Path, after: Path) -> str:
         out.append(f"# 文の長さ (measure_clause_clarity): 45 語超 {rb[5]}% → {ra[5]}%・平均 {rb[2]} → {ra[2]} 語・最長 {rb[4]} → {ra[4]} 語・文 {rb[1]} → {ra[1]}")
     except ValueError as exc:
         out.append(f"# 文の長さ: 測れない ({exc})")
+    # 語数の上限までの余白 (2026-12-13・議題 114): 採用の PR の CI で初めて 498 (m) が赤くなる形にしない
+    import re as _re_cap
+    from _lib_word_cap import margin_line
+    from prepare_version_freeze import size as _size_cap
+    _src_cap = source or before  # before は一時の写しなので、版と CHANGELIST の在りかは元の草案から取る
+    _v_cap = _re_cap.match(r"ACD-(\d+\.\d+)-DRAFT", _src_cap.name)
+    if _v_cap:
+        _cls_cap = [p.read_text(encoding="utf-8") for p in sorted(_src_cap.parent.glob(f"ACD-{_v_cap.group(1)}-CHANGELIST*.md"))]
+        out.append(margin_line(_v_cap.group(1), _cls_cap, _size_cap(before.read_text(encoding="utf-8"))[0],
+                               _size_cap(after.read_text(encoding="utf-8"))[0]))
     # 同じ定義語の組み合わせの言い方の揺れ (2026-12-13・7 回目の読みの M6 / LH-129): 試作が新しく持ち込んだものだけ
     from phrase_variants import new_variants
     pv = new_variants(before.read_text(encoding="utf-8"), after.read_text(encoding="utf-8"))
@@ -247,7 +257,7 @@ def main(argv: list[str]) -> int:
     after = Path(opt("--out") or tmp / "after-draft.txt")
     after.write_text(text, encoding="utf-8")
     print(f"# 置き換え {len(edits)} 件を {draft.name} に当てた → {after}")
-    print(report(before, after))
+    print(report(before, after, draft))
     return 0
 
 
