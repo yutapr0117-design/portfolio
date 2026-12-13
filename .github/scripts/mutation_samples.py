@@ -614,6 +614,16 @@ _MUTATIONS_TAIL.append({
     "replace": "sentences are longer than ACD-1.4's on the mean (9",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 509: 試作の節の「詰め直し」の段の有無を見なくする (and not re.search → and False) —— 継ぎ足しの戒め"
+            " (REVISION-PROTOCOL §1.6) の段の無い新しい節を通す形 (2026-12-13・Claude Duet・オーナー「杜撰な改善の結果やん」。"
+            "509b の作り物の冊が [357] を返さなくなって 509 が名指す)",
+    "file": ROOT / ".github" / "scripts" / "checks_license_gate.py",
+    "find": "        if m and int(m.group(1)) >= floor and not re.search(",
+    "replace": "        if m and int(m.group(1)) >= floor and False and not re.search(",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

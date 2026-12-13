@@ -398,6 +398,10 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     []
     >>> gaps(covenant=promise['5.1'] + ' This covenant is not subject to Section 14.')
     [['5.1']]
+    >>> gaps(covenant='The Dedicator covenants, subject to Section 14, to sign it.')
+    []
+    >>> gaps(covenant='The Dedicator covenants, subject to Section 15, to sign it.')
+    [['5.1']]
     >>> cases = {**promise, '2.5': promise['5.1'], '8.6': promise['5.1'], '14.1': limit,
     ...          '14.2': "Section 14 does not limit the Dedicator's liability for asserting a claim, "
     ...                  'or exercising a right, in breach of a covenant in Section 2.5, 5, or 8.6.'}
@@ -461,8 +465,11 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
                                       liability.group(1), re.I):
                     named.update(re.findall(r"\d+(?:\.\d+)?", grp))
         # 約束の側は、その約束を主語に免責への従属を明示した場合だけ閉じる。名指しだけでは足りない。
-        treatment = (r"\b(?:This|That|The) (?:undertaking|covenant|promise) "
-                     r"(?:binds (?:only )?(?:that|the) Dedicator, )?is subject to Section " + target)
+        # 約束の動詞に直に従属を付けた形 (*The Dedicator covenants, subject to Section 8.2, …, to sign*) も同じ効果で閉じる
+        #   (2026-12-13・T357・Claude Duet: 7.6 の 2 文を 1 文にした。前の形の 2 文目は約束を主語に従属を言い直すだけだった)
+        treatment = (r"\b(?:(?:This|That|The) (?:undertaking|covenant|promise) "
+                     r"(?:binds (?:only )?(?:that|the) Dedicator, )?is subject to Section "
+                     r"|Dedicator (?:covenants?|undertakes?), subject to Section )" + target)
         open_ = [pk for pk in promises if pk != lk and pk not in named and pk.split(".")[0] not in named
                  and not re.search(treatment, flat[pk], re.I)]
         if open_:
