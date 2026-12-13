@@ -1,0 +1,330 @@
+---
+file: LICENSES/ACD-1.6-FIFTH-CLARITY-TRIAL.md
+audience: 次のセッションの実装者（一次読者）/ 監査人
+last-updated: 2026-12-14
+canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそちらに従う) / LICENSES/ACD-1.6-SECOND-CLARITY-TRIAL.md (§28〜§76) / LICENSES/ACD-1.6-THIRD-CLARITY-TRIAL.md (§77〜§155) / LICENSES/ACD-1.6-FOURTH-CLARITY-TRIAL.md (§156〜§184) / LICENSES/ACD-1.6-DRAFT.txt
+---
+
+# ACD-1.6 草案の試作（5 冊目）—— §185 から
+
+4 冊目は議題 115 で閉じた（門の本文の固定の前）。この冊は議題 116（issue 8860・草案を同じ効果のまま短くする）の材料で、節番号は続き番号。規則は 1 冊目の冒頭に従う（草案を上書きしない・合議で採る）。
+
+**物差し（オーナー 2026-12-14）**: 「同じ内容を指すなら、短い文字数の方がライセンスを選ぶ人は理解しやすいです。ライセンスを審査する人や、承認後に私たちのライセンスを使う人の事を考えてください。」—— 効果が同じなら短い方を採る。「効果が同じ」は 1 か所ずつ当てた結果としてだけ書き、閉じた隙の根拠の引用（Check 504）を失う詰めは、同じ効果のより短い別の形を探す（ドシエ）。
+
+**各節の欄**: 文（いまの草案）・形（前 / 後）・語数（議題 115 の後の main 5,640 語に当てた・`prepare_version_freeze.size()` の数え）・**詰め直し**（足す語を書き直しで済ませられないか・他の語を要らなくしないか・正味 —— Claude Duet の issue 8859 の段）・504（閉じた行の根拠の引用が消えるか —— 機械層が当て直す）・ドシエの当て直し（閉じたままでいられる理由 —— 空欄はドシエの反例の便で埋める）・本文の推し・逆側。
+
+**Claude Duet の PR 8858 の写し方**: PR 8858 は議題 115 の採用より前の main から切られていて、差分をそのまま当てると採用（2.4 の *Each person*・T335 で分けた文・7.1 の句）を戻す。この冊は、PR の base と PR の head と今の main を 3 方向で重ね（`git merge-file`・衝突 0）、Duet が変えた 12 か所だけを今の main の語の上に写した —— 議題 115 の採用は戻らない（重ねた草案と今の main の違いは 12 か所の条の中だけで、2.4・2.5(a)・6.1・7.1・9.2・10.1 の例の通知は同じ）。
+
+**手順の注（議題 115 の教訓）**: 10.1 の例の通知の段は、*Full text:* と *SPDX-License-Identifier:* の行を行頭に保って置き換える（段落を 80 桁に折り直すと確定の予行の Check 445e が赤になる）。
+
+**数の全体**: Claude Duet の 12 か所を重ねると 5,640 → 5,494（−146）。本文の推しの組は §201 の表。
+
+## 185. T355 —— 1.2 の例示の列（software, documentation, data, and media）（Claude Duet の PR 8858・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 1.2 の定義の末
+
+**形**: 前 *"every separable part of it, including software, documentation, data, and media."* → 後 *"every separable part of it."*
+
+**語数**: −6
+
+**詰め直し**: 例示の列は 1.12 の *include* が限らないと定めるので効果を運ばない。*in any medium and form* が列の各物を含む。
+
+**504**: 機械層の当て直し待ち（ドシエ: LOW）
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る。
+
+**逆側**: 選ぶ人が「データにも当たるか」を定義で一目で見られなくなる —— 逐条の 1.2 の行に例を残す。
+
+## 186. T356 —— 1.6 の *now or in future*（Claude Duet の PR 8858・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 1.6 の末
+
+**形**: 前 *"anywhere in the world, now or in future, whether or not presently known or subsisting."* → 後 *"anywhere in the world, whether or not presently known or subsisting."*
+
+**語数**: −4
+
+**詰め直し**: *holds or may come to hold* が今と将来を、*whether or not presently … subsisting* が未発生の権利を受ける。
+
+**504**: 機械層の当て直し待ち
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る。
+
+**逆側**: 時の語が 1 か所減り、将来の権利に及ぶことを 2 つの句から組み立てて読む。
+
+## 187. T357 —— 1.7 末文の時と共有の句（Claude Duet の PR 8858・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 1.7 末文
+
+**形**: 前 *"A claim that the Dedicator owns, solely or jointly, when the Dedicator applies this Dedication or at any later time remains a Patent"* → 後 *"A claim that the Dedicator so owns remains a Patent"*
+
+**語数**: −13
+
+**詰め直し**: *so* が 1.7 の前の文の「所有する時」を受ける。T322 の 4 語（7.2(b) と同じ型の繰り返し）を含む。
+
+**504**: 機械層の当て直し待ち（ドシエ: 機械層へ —— *so* の先行の照らし）
+
+**ドシエの当て直し**: 
+
+**本文の推し**: *so* が前の文の「単独か共有か・適用の時か後か」の全部を受けると機械層が照らせたら採る。
+
+**逆側**: *so* の先が割れると、共有の請求項・後に得た請求項が外れる読みが立つ（LH-27・LH-28 の型）。
+
+## 188. T358 —— 2.3 柱書の取得の時の句（Claude Duet の PR 8858・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 2.3 の柱書
+
+**形**: 前 *"controls when this Dedication is applied or when the Dedicator later acquires it or at any later time controls it, and that such"* → 後 *"controls when this Dedication is applied or at any later time, and that such"*
+
+**語数**: −9
+
+**詰め直し**: 取得の時は「後のいずれかの時」の 1 つなので重なる（T260 の部分集合の時の句）。
+
+**504**: 機械層の当て直し待ち
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る。
+
+**逆側**: 「後に得た請求項」を名指す語が消え、選ぶ人が 1.7 と組み合わせて読む。
+
+## 189. T359 —— 2.5(b) の 2 つ目の *as paragraph (a) or (b) of Section 2.3 states*（Claude Duet の PR 8858・ドシエの反例・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 2.5(b) の第 1 文
+
+**形**: 前 *"and that such an act would infringe as paragraph (a) or (b) of Section 2.3 states, in respect of"* → 後 *"(a) Duet: and that such an act would so infringe, in respect of（−8）／(b) ドシエ: and that such an act would infringe as Section 2.3 states, in respect of"*
+
+**語数**: (a) −8／(b) −5
+
+**詰め直し**: (b) は同じ段の 1 つ目の句を残し、2 つ目を「2.3 が述べるとおり」に縮める。
+
+**504**: **(a) は LH-86 の根拠が消える**（ドシエ: *so* で 2.3 の限りが落ちる）。(b) は *as Section 2.3 states* が 2.3 の (a)(b) の両方を受ける
+
+**ドシエの当て直し**: 
+
+**本文の推し**: (b)。
+
+**逆側**: (b) は (a) より 3 語長い。*as Section 2.3 states* が柱書の時の句まで受けると読む余地（機械層の照らし）。
+
+## 190. T360 —— 4.2 の申込みの 3 文を 1 文に（Claude Duet の PR 8858・ドシエの新しい詰め（LH-111・LH-116）・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 4.2 の第 2〜4 文
+
+**形**: 前 *"this Dedication is an offer to everyone that is not revocable, the Dedicator waives notice of acceptance, and an act that this Dedication permits may accept it. The offer is made also on behalf of, and binds, every person Section 7.2 names, and does not lapse on … transfer, and can be accepted for the full term … A response that proposes different terms does not end the offer."* → 後 *"this Dedication is an offer to everyone that is not revocable, made also on behalf of, and binding, every person Section 7.2 names; the Dedicator waives notice of acceptance; it may be accepted, including by an act that this Dedication permits, for the full term …; and neither the Dedicator's death, dissolution, or any transfer, nor a response that proposes different terms, ends the offer."*
+
+**語数**: −9
+
+**詰め直し**: 承諾の仕方・期間・終わらない事由を 1 つの文に集める。
+
+**504**: LH-111（期間）・LH-116（条件つきの答え）の根拠の語は残る —— 機械層が当て直す
+
+**ドシエの当て直し**: 
+
+**本文の推し**: **採らない推し**（ドシエも同じ —— 文の数を保って重なりだけを詰める）—— 語は −9 だが、45 語を超える文が 1 つ増える（3 文が 1 文になり 100 語前後）。選ぶ人と審査者の読みやすさ（オーナーの物差し）では 3 文の方がよい。
+
+**逆側**: −9 を手放す。短い 3 文のままの別の詰め（*that is not revocable* → *irrevocable*・−2）は本文がさらに探す。
+
+## 191. T361 —— 4.3 の *including terms incompatible …* と第 2 文（Claude Duet の PR 8858・ドシエの反例・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 4.3
+
+**形**: 前 *"on any terms You choose, including terms incompatible with this Dedication. Those terms govern what You give and do not narrow what the Dedicator gives."* → 後 *"on any terms You choose."*
+
+**語数**: −20
+
+**詰め直し**: *any terms* が両立しない条件を含み、4.1・7.1 が献呈者の許しを狭めないことを受ける。
+
+**504**: 機械層の当て直し待ち
+
+**ドシエの当て直し**: 
+
+**本文の推し**: **残す推し**（ドシエ）—— 選ぶ人の最もよくある問い（「GPL で配っていいか」「その条件は献呈者の許しを狭めるか」）に、この 2 文が直に答える。
+
+**逆側**: −20 を手放す。
+
+## 192. T362 —— 5.6 の回避の文（Claude Duet の PR 8858・ドシエの新しい詰め（LH-43・LH-127）・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 5.6 の第 4・5 文
+
+**形**: 前 *"of what is the Work. The Dedicator waives any power under a law concerning the circumvention of a measure it applies to that material to forbid that circumvention, to the extent the circumvention is done in order to exercise"* → 後 *"of what is the Work, and waives any power under a law on circumvention to forbid the circumvention of a measure it applies to that material, to the extent the circumvention is done to exercise"*
+
+**語数**: −4
+
+**詰め直し**: 主語の繰り返しと *in order* を落とす。
+
+**504**: LH-127 の根拠（*done in order to exercise, as to what is the Work*・議題 113 の T344 (d)）が *done to exercise* に変わる —— 機械層が当て直す
+
+**ドシエの当て直し**: 
+
+**本文の推し**: *and waives* と *a law on circumvention* は採る（−3）。*in order* は残す（目的の句は T344 (d) で GPL-3.0 から離れた理由そのもの）。
+
+**逆側**: *done to exercise* の方が短いが、目的の読みが手段の読みにも割れる。
+
+## 193. T363 —— 7.2(b) の列を 7.5 へ寄せる（Claude Duet の PR 8858・ドシエの反例・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 7.2(b)
+
+**形**: 前 *"any person to whom a Covered Right, a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches, or a right on which rested, when it was transferred or licensed, a claim that Section 2.5(d) reaches, or, to the extent that Section 5.6 limits it, a right in material that Section 5.6 describes, is,"* → 後 *"any person to whom a right or claim that Section 7.5 describes is,"*
+
+**語数**: −49
+
+**詰め直し**: 同じ列を 7.5 と 2 度書いた語（T203・T284・T297・T325・T339 が 1 件ずつ足した）。次に E106 の出願の語を足すときも 1 か所で済む。
+
+**504**: 機械層の当て直し待ち（LH-122 ほか）
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る（一番大きい詰め）。
+
+**逆側**: **時制**（ドシエ）: 7.5 は *rests, when it is transferred*、7.2(b) は *rested, when it was transferred* —— 7.5 を通して読むと「譲渡の時に請求が載っていた権利」を同じに受けるかを機械層とドシエが照らす。
+
+## 194. T364 —— 7.6 の 8.2 の文を約束の中へ（Claude Duet の PR 8858・ドシエの新しい詰め（LH-69）・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 7.6
+
+**形**: 前 *"The Dedicator covenants to sign, on request … to be recorded in it. That covenant is subject to Section 8.2, which does not limit an order to perform it, and does not require the Dedicator to make public an identity"* → 後 *"The Dedicator covenants, subject to Section 8.2, which does not limit an order to perform it, to sign, on request … to be recorded in it, but need not make public an identity"*
+
+**語数**: −7
+
+**詰め直し**: 2 文を 1 文にし、主語と *That covenant* を落とす。
+
+**504**: LH-69 の根拠の語が動く —— 機械層が当て直す。468ah は *covenants, subject to Section N,* の形を数える（機械層の scan の直し）
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る。
+
+**逆側**: 約束の文の頭に限りが来るので、選ぶ人は「何を約束するか」より先に「どこまでか」を読む。
+
+## 195. T365 —— 10.2 の授権の句を 1 つの文へ（Claude Duet の PR 8858・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 10.2 の 4 つの文
+
+**形**: 前 *"placed by a Dedicator, or another with the Dedicator's authority, …（4 か所）"* → 後 *"4 か所の句を消し、条の末に *In Section 10.2, a notice placed with a Dedicator's authority is placed by that Dedicator.*"*
+
+**語数**: −9
+
+**詰め直し**: T256・T321・T338 が 1 か所ずつ足した同じ句。
+
+**504**: LH-121（議題 113 の T338）の根拠の語が条の末の文へ移る —— ドシエが当て直す
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る。
+
+**逆側**: 定義の文が条の末に来るので、最初の文（*placed by a Dedicator*）を読んだ人は末まで読まないと授権の者が入ると分からない。
+
+## 196. T366 —— 10.4 の第 1 文の主語（Claude Duet の PR 8858・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 10.4 の第 1 文
+
+**形**: 前 *"Each person who made and submits a Contribution, and each person on whose authority, the submitter's own included, it is submitted, applies"* → 後 *"Each person on whose authority, the submitter's own included, a Contribution is submitted applies"*
+
+**語数**: −8
+
+**詰め直し**: 作って提出した者は *the submitter's own* に入る。
+
+**504**: 機械層の当て直し待ち（LH-38・LH-105 の周り）
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る。
+
+**逆側**: 「作った人」を名指す語が消え、作ったが自分で提出しない人（受託者）が外れることは前と同じだが、選ぶ人が「作った人は入るか」を語から直に読めない。
+
+## 197. T367 —— 5.2 の 115 語の文を分ける（機械層の地図 PR 8863（根拠の印の無い 45 語超の文）・本文の形・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 5.2 の第 2 文
+
+**形**: 前 *"for the purpose of any use that this Dedication permits or purports to permit, and waives any power under such a law"* → 後 *"for the purpose of any use that this Dedication permits or purports to permit. It waives any power under such a law"*
+
+**語数**: ±0
+
+**詰め直し**: 語を足さずに文を分ける。115 語 → 96 + 19。
+
+**504**: 根拠の印は無い（地図）
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る。
+
+**逆側**: 96 語の文はまだ長い。*including a number or code representing that information (other than …)* の括弧を別の文にするのは +6 前後で、余白を食う。
+
+## 198. T368 —— 8.2(c) の行為の列を条番号の列に（機械層の地図 PR 8863・本文の形・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 8.2(c)
+
+**形**: 前 *"liability for asserting a claim or exercising a right, or, other than as the law requires, authorising or assisting another person to do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6, for imposing a condition, obligation, or restriction in breach of Section 5.1, for making a Reservation in breach of Section 3.1, or for a transfer, exclusive licence, or security interest, in each case granted in breach of Section 7.5."* → 後 *"liability for a breach of a covenant in Section 2.5, or of Section 3.1, 5.1, 5.2, 5.3, 5.6, or 7.5, other than by authorising or assisting another person as the law requires."*
+
+**語数**: −41
+
+**詰め直し**: 行為を 1 つずつ名指す代わりに、違反の条を名指す。**2.5 は *a covenant in* で限る** —— 2.5(a) の示す約束（*That undertaking is subject to Section 8.2*）は制限の内に残すため。
+
+**504**: 根拠の印は無い（地図）。ただし 8.2(c) を名指す台帳の行（7.4・7.5 の約束の責任）を機械層が当て直す
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る —— 選ぶ人には「どの約束を破ると責任が残るか」が条の番号で一目で分かる。
+
+**逆側**: **広がる読み**: 5.2 の *authorises* と *waives* は約束でない —— 「5.2 の違反」が何かが割れる。前の形は行為（主張・行使）で限っていた。5.3 の禁反言の文も同じ。ドシエの反例を待つ。
+
+## 199. T369 —— 2.3(b) の 3 つの *that is*（機械層の地図 PR 8863・本文の形・議題 116の材料・本文 28・2026-12-14）
+
+**文**: 2.3(b) の第 1 文
+
+**形**: 前 *"where the infringing feature is one that the Work teaches or embodies, that is extracted from its content, or that is learned from its content by processing it alone or together with other material,"* → 後 *"where the infringing feature is one that the Work teaches or embodies, or that is extracted or learned from its content by processing it alone or with other material,"*
+
+**語数**: −5
+
+**詰め直し**: *extracted* と *learned* を 1 つの関係節にまとめる。
+
+**504**: 根拠の印は無い（地図）。LH-24・LH-54 は第 2 文を引く —— 第 1 文の詰めでは消えない見込み（機械層が当て直す）
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 採る。
+
+**逆側**: *by processing it* が *extracted* にも掛かる —— 抽出も処理による、と読める（広い側・抽出が処理によらない場面は考えにくい）。
+
+## 200. T370 —— 束 4 の残り（T217・T218）と開示に回した 3 件（2 冊目 §43 の表・議題 113・115・議題 116の材料・本文 28・2026-12-14）
+
+**文**: —— 
+
+**形**: 前 *"T217・T218 の表の行（#1〜#58・#59 は議題 115 で採った）"* → 後 *"機械層が議題 115 の後の main に当て直し、根拠の印の無い行だけをこの冊の続きに 1 行 1 節で出す"*
+
+**語数**: ——
+
+**詰め直し**: 詰めて空いた余白で、開示に回した T336 (a)（+8・LH-131）・T343（+26・LH-126）・T339 (b)（+11 × 2・LH-117・E106）を語で閉じられるかを同じ議題で測る。
+
+**504**: ——
+
+**ドシエの当て直し**: 
+
+**本文の推し**: 詰めの採否の後に、空いた余白で 3 件を測る（閉じれば開示の一覧と E106 から外す）。
+
+**逆側**: 語で閉じると、詰めで得た短さの一部を使う。オーナーの物差しでは、3 件の効果（団体・写しの取得・出願）が選ぶ人にとって語に在る方が分かりやすいかを、件ごとに量る。
+
+## 201. 本文の推しの組（議題 116・本文 28・2026-12-14）
+
+| 節 | T | 条 | 語 | 推し |
+| :-- | :-- | :-- | --: | :-- |
+| 185 | T355 | 1.2 | −6 | 採る |
+| 186 | T356 | 1.6 | −4 | 採る |
+| 187 | T357 | 1.7 | −13 | 機械層の照らしの後 |
+| 188 | T358 | 2.3 | −9 | 採る |
+| 189 | T359 | 2.5(b) | −5 | (b) ドシエの形 |
+| 190 | T360 | 4.2 | −9 | 採らない（45 語超が増える） |
+| 191 | T361 | 4.3 | −20 | 残す |
+| 192 | T362 | 5.6 | −3 | 一部（*in order* は残す） |
+| 193 | T363 | 7.2(b) | −49 | 採る |
+| 194 | T364 | 7.6 | −7 | 採る |
+| 195 | T365 | 10.2 | −9 | 採る |
+| 196 | T366 | 10.4 | −8 | 採る |
+| 197 | T367 | 5.2 | ±0 | 採る（文を分ける） |
+| 198 | T368 | 8.2(c) | −41 | 反例の後 |
+| 199 | T369 | 2.3(b) | −5 | 採る |
+
+推しの「採る」だけで −105 前後（T357・T368 を足すと −159 前後）→ 5,535 前後（5,481 前後）。正確な数は機械層が組で測る（文を分けた所と 45 語超の文の割合も）。
