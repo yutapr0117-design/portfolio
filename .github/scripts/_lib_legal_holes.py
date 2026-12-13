@@ -670,7 +670,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {27 - len(e)} passed / 27")
+        print(f"legal-holes self-test: {28 - len(e)} passed / 28")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)
