@@ -569,6 +569,15 @@ _MUTATIONS_TAIL.append({
     "replace": "          for target in re.findall(r\"\\d+\\.\\d+\", m.group(2))[:1]:\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 468ah: 肯定の約束の読みで *covenants to make none* を除かない形に戻す —— 否定の約束 (3.1・議題 117 の T371) を"
+            "肯定の約束の gap と読む (2026-12-14。468ah の自己対照が落ちる)",
+    "file": ROOT / ".github" / "scripts" / "scan_draft_ambiguity.py",
+    "find": "AFFIRMATIVE = re.compile(r\"\\b(?:will |covenants? to |undertakes? to )(?!not\\b|be\\b|make none\\b)(\\w+)\")",
+    "replace": "AFFIRMATIVE = re.compile(r\"\\b(?:will (?!not\\b|be\\b|make none\\b)|covenants? to |undertakes? to )(\\w+)\")",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

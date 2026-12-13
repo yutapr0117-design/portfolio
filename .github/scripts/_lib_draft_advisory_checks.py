@@ -58,7 +58,9 @@ def run(check, _flat468ab: dict, _dr468) -> None:
     _lim468ah = "THE DEDICATOR IS NOT LIABLE UNDER THIS DEDICATION, except liability for asserting a claim in breach of Section 2.5."
     _ctl468ah = (bool(_ag468ah({"2.5": "The Dedicator will identify the rights it assigned.", "8.2": _lim468ah}))
                  and not _ag468ah({"10.4": "That Dedicator will identify it. That undertaking binds that Dedicator, is subject to Section 8.",
-                                   "8.2": _lim468ah}))
+                                   "8.2": _lim468ah})
+                 # 否定の約束 (*covenants to make none*) は肯定の約束でない (2026-12-14・議題 117 の T371)
+                 and not _ag468ah({"3.1": "The Dedicator makes no Reservation, and covenants to make none.", "8.2": _lim468ah}))
     _hit468ah = _ag468ah(_flat468ab)
     from scan_draft_ambiguity import affirmative_promises as _ap468ah
     _all468ah = _ap468ah(_flat468ab)
