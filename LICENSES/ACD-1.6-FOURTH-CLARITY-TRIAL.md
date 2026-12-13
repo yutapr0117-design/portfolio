@@ -279,6 +279,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: (a) の語は席 3 の形 *"a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches"*（各 +12・計 +24）。7.2⇄7.5 の片落ち 0（機械層）。(b) 出願の段は上限（議題 114）の余白に入らないので、この議題では足さない —— LH-117 は errata で開示する側（逆側: 出願中の譲渡 1 つで特許の許諾を外せる読みが残る）。
 
+**採掘の条件（議題 113 の票・c1・2026-12-13）**: (b)（出願の段・LH-117）を errata で開示するときは、法源を書き分ける —— EPC 71〜74 条（出願の移転・実施許諾・準拠法 —— `rounds/2026-12-13-epc-71-74-application-transfer-licence-law-applicable-snapshot.txt`）と 35 U.S.C. 154 条 (d)（公開された出願の仮の権利 —— `rounds/2026-12-13-us-35-usc-154-d-provisional-rights-snapshot.txt`）は写しが在り、日本の特許法（65 条の補償金の請求）は e-Gov の権限で閉じていて写しが無い。
+
 ## 170. T340 —— 1.11 の討議だけの除外は印も置く所も要さない（台帳 LH-123・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 席 1 #8・内部 M9・議題 113 の材料・本文 28）
 
 **文**: 1.11 *"Material is excluded if it is sent for discussion only"* / 同じ条の *"Material that a person marks, when it is submitted, in the material or in a record published with it, as not being a Contribution"*（T327）
@@ -349,6 +351,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: (c) の *gives access only to what is the Work* は、Work と別の素材を一緒に包む手段（電子書籍の容器など）の回避で *only* に当たらず放棄が働かない（ドシエの自分の案への反例 —— T312 の *as to what is the Work* は効果の範囲で限ってこれを避けていた）。**改めた推し (d)**: *"to the extent the circumvention is done in order to exercise, as to what is the Work, a permission this Dedication gives"*（+2）—— 目的で働かせ、範囲は T312 のまま。GPL-3.0 §3 の骨組みからの離れは *effected by* → *done in order to* の 1 か所。逆側: 前例の語の利を手放す。
 
+**採掘の条件（議題 113 の票・c2・2026-12-13）**: 逆側に足す —— 今の *effected by exercising* は承認済みの GPL-3.0・LGPL-3.0・AGPL-3.0 の 3 本の語（GPL-3.0 §3 *"to the extent such circumvention is effected by exercising rights under this License with respect to the covered work"*）で、(d) の *done in order to exercise* に替えると、その前例から外れる。審査者は前例の語との違いを理由として読むので、外れる理由（目的で働かせる —— Work と別の素材を一緒に包む手段でも放棄が働く）を errata ではなく変更の説明（CHANGES）に書く。
+
 ## 175. T345 —— 5.4(a) が 2.3 に結んだまま —— 主張しないと約束した請求を課金の根拠にできる（台帳 LH-128・LOW・7 回目の法域の読み（議題 92・98・2026-12-13・草案 main 344d94e2・5,511 語） 内部 L5・議題 113 の材料・本文 28）
 
 **文**: 5.4(a) *"a claim for patent infringement outside what Section 2.3 reaches"* / 2.5(b) *"whether or not the Dedicator controls it"*
@@ -385,6 +389,9 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 拒絶の法の効果を語で外せるかは各法（法の層・写しは 525〜527 条まで）。
 
+**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: 語は *"A response that proposes different terms does not end the offer."*（+11 —— 前の見直しの +10 は数え違い）。
+
+
 ## 178. T348 —— 5.4(a) の例外の例外が請求だけを挙げ、義務の側の対が無い（台帳 LH-118（読みの回の外・MEDIUM）・外の PR 8781・議題 113 の材料・本文 28）
 
 **文**: 5.4(a) *"other than a claim that rests only on retaining a notice that came with the Work, on omitting attribution, or on nominative reference that Section 6.2 describes"* / 5.4(b) *"or an obligation not to make a false representation"*
@@ -397,7 +404,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: 商標の正当な使用条件（混同を防ぐ表示）まで 5.1 の内に入れる読み —— *rests only on* の限りが受ける。
 
-**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: 語は *"A response that proposes different terms does not end the offer."*（+10）。
+**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: ドシエの形 —— *"…, or on nominative reference that Section 6.2 describes, or an obligation not to do any of those things"*（+10）（「義務が指示的な使用に基づく」は語が噛み合わない）。
+
 
 ## 179. T349 —— 5.4(c) の主語と掛かり（台帳 LH-119（読みの回の外・MEDIUM）・外の PR 8777・議題 113 の材料・本文 28）
 
@@ -411,7 +419,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **逆側**: どの読みでも You が自分で約した支払いに限る —— 約していない第三者には当たらない。
 
-**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: ドシエの形 —— *"…, or on nominative reference that Section 6.2 describes, or an obligation not to do any of those things"*（+10）（「義務が指示的な使用に基づく」は語が噛み合わない）。
+**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: ドシエの形 —— *"a payment You agreed to make for a copy that the Dedicator provides or for a service of the Dedicator, in either case not for permission to use the Work"*（+8）—— 末の句の掛かりを割らない。
+
 
 ## 180. T350 —— 未成年者の寄与の献呈（台帳 LH-120（読みの回の外・LOW）・外の PR 8700・議題 113 の材料・本文 28）
 
@@ -424,8 +433,6 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **本文の推し**: 変えない。
 
 **逆側**: 取り消されると、その寄与の分の献呈が外れ、下流は判別できない —— 10.4 の示す約束が受けるかは場の運用。
-
-**見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: ドシエの形 —— *"a payment You agreed to make for a copy that the Dedicator provides or for a service of the Dedicator, in either case not for permission to use the Work"*（+8）—— 末の句の掛かりを割らない。
 
 ## 181. T351 —— 8.1 末文の保守の文が頭の句の外（台帳 外の PR 8749（統合の表 B・本文へ）・外の PR 8749・議題 113 の材料・本文 28）
 
@@ -464,3 +471,15 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **逆側**: 2.7 の列が長くなる —— 9.2 の切り離しが 8.2 を受けるので効果は同じ見込み。
 
 **議題 113 の束と上限（本文 28・2026-12-13・確定の道具の size()）**: 採る推しの全部（T338・T339 (a)・T340・T341 (c)・T342・T344 (d)・T345・T346 (a)・T347・T348・T349・T351・T353）で **+117 → 5,628 語**（上限 5,644 まで余白 16）。T343 を足すと 5,654 語で越えるので errata へ。T339 (b)（出願の段・LH-117）も errata へ。T350・T352 は変えない。数えに入る 7 行（LH-121〜125・127・129）は全部語で閉じる。
+
+## 184. T354 —— 一部の人だけの除外を示す約束が、名の無い者（権限を与えた使用者）の分も外れたことを言わせない（台帳 LH-130・Hermes の issue 8823・jurisdictions の PR 8829・議題 113・本文 28）
+
+**文**: 10.4 *"…, and, where it is excluded only as to some persons, those persons, in a form that accompanies the Work, so that a person or an automated system can determine what this Dedication does not cover"* と T333 の 2 文（*"does not require the Dedicator to make public an identity that those persons have not made public"*・*"…by the name, pseudonym, or other identifier under which they submitted the material"*）
+
+**隙**: 1.11 の非寄与の印は *"as to any person with whose authority that person marks it"* と、権限を与えた者（職務著作の使用者 —— 17 U.S.C. 201 条 (b)・著作権法 15 条 2 項）の分も外す。その者には提出の識別子が無く、公にしていない身元を示す義務も無い —— 下流は「提出した人の分だけが外れた」と読み、使用者の分も外れていることを判別できない（10.4 の目的句と張る）。1.4 は除外を素材ごとに決めるので、この割れは 1.6 の人ごとの除外（T313）で生じた。
+
+**形**: (a) 台帳の案 *"and, where a person so excluded is not identified, that the material is also excluded as to a person not identified"*（+17 前後）。(b) *"…, those persons, or that some of them are not identified, …"*（+8）。(c) **ドシエの反例の形** *"…, those persons, and whether any of them is not identified, in a form that accompanies the Work, …"*（+8・確定の道具の size()）。
+
+**本文の推し**: (c)。(b) の *or* は選びを与え、名指しの約束を飲み込む —— 識別子の分かる人まで名指さず「一部の人は示していない」とだけ書いて約束を果たせる読みが立つ（ドシエの反例・統合も賛成）。(c) は名指しを残し、名の無い者が居るかを必ず言わせ、居ないときも「居ない」と言わせる。動詞は 10.4 の *will identify* を共にし、468ah は 10.4 の *identify* の order のまま 0（機械層）。(a) は (c) の倍の語で、上限（議題 114・余白 8）に入らない。
+
+**逆側**: 誰の分かは分からない（身元の限り —— 7.6 型 —— を保つための代価）。献呈者の書くことが 1 つ増える。*identify whether* は *identify* に節を取らせる言い方で、*state whether* より 1 語短いが硬い。
