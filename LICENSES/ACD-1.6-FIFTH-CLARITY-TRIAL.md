@@ -29,6 +29,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **詰め直し**: 例示の列は 1.12 の *include* が限らないと定めるので効果を運ばない。*in any medium and form* が列の各物を含む。
 
+**掛かり先**: 動かない —— 列を消すだけで、*every separable part of it* の主語・先行詞は同じ（割れない）。
+
 **504**: 機械層の当て直し待ち（ドシエ: LOW）
 
 **ドシエの当て直し**: 
@@ -46,6 +48,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **語数**: −4
 
 **詰め直し**: *holds or may come to hold* が今と将来を、*whether or not presently … subsisting* が未発生の権利を受ける。
+
+**掛かり先**: *whether or not presently known or subsisting* は前と同じく *every right* に掛かる（割れない）。
 
 **504**: 機械層の当て直し待ち
 
@@ -65,6 +69,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **詰め直し**: *so* が 1.7 の前の文の「所有する時」を受ける。T322 の 4 語（7.2(b) と同じ型の繰り返し）を含む。
 
+**掛かり先**: *so* の先は前の文の「単独か共有か・適用の時か後か」—— 機械層の先行の照らしの後に決める（割れうる）。
+
 **504**: 機械層の当て直し待ち（ドシエ: 機械層へ —— *so* の先行の照らし）
 
 **ドシエの当て直し**: 
@@ -82,6 +88,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **語数**: −9
 
 **詰め直し**: 取得の時は「後のいずれかの時」の 1 つなので重なる（T260 の部分集合の時の句）。
+
+**掛かり先**: *or at any later time* は *owns or controls* を受ける（採掘の読み・割れない）。
 
 **504**: 機械層の当て直し待ち
 
@@ -101,6 +109,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **詰め直し**: (b) は同じ段の 1 つ目の句を残し、2 つ目を「2.3 が述べるとおり」に縮める。
 
+**掛かり先**: (b) *as Section 2.3 states* は 2.3 の (a) と (b) の両方を受ける（割れない）。(a) の *so* は同じ段の直前の *would infringe as paragraph (a) or (b) of Section 2.3 states* を受けるが、限りの語が消える（LH-86）。
+
 **504**: **(a) は LH-86 の根拠が消える**（ドシエ: *so* で 2.3 の限りが落ちる）。(b) は *as Section 2.3 states* が 2.3 の (a)(b) の両方を受ける
 
 **ドシエの当て直し**: 
@@ -118,6 +128,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **語数**: −9
 
 **詰め直し**: 承諾の仕方・期間・終わらない事由を 1 つの文に集める。
+
+**掛かり先**: 3 文を 1 文にすると、後の節の *it* が *offer* か *this Dedication* かが割れる（採らない推しの理由の 1 つ）。
 
 **504**: LH-111（期間）・LH-116（条件つきの答え）の根拠の語は残る —— 機械層が当て直す
 
@@ -137,6 +149,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **詰め直し**: *any terms* が両立しない条件を含み、4.1・7.1 が献呈者の許しを狭めないことを受ける。
 
+**掛かり先**: 動かない（残す推し）。
+
 **504**: 機械層の当て直し待ち
 
 **ドシエの当て直し**: 
@@ -154,6 +168,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **語数**: −4
 
 **詰め直し**: 主語の繰り返しと *in order* を落とす。
+
+**掛かり先**: *and waives* の主語は前の文の *The Dedicator*（割れない）。*a law on circumvention* は前の *a law concerning the circumvention* と同じ法を指す。
 
 **504**: LH-127 の根拠（*done in order to exercise, as to what is the Work*・議題 113 の T344 (d)）が *done to exercise* に変わる —— 機械層が当て直す
 
@@ -173,6 +189,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **詰め直し**: 同じ列を 7.5 と 2 度書いた語（T203・T284・T297・T325・T339 が 1 件ずつ足した）。次に E106 の出願の語を足すときも 1 か所で済む。
 
+**掛かり先**: **時制**（採掘・ドシエ）: 7.5 の列は *"a right on which rests, when it is transferred or licensed, a claim that Section 2.5(d) reaches"*。7.2(b) が *"a right or claim that Section 7.5 describes"* と引くと、*when it is transferred* は 7.2(b) の譲渡の時と読め、前の *rested, when it was transferred* と同じ時点を指す —— 割れない（ドシエも反例が立たなかった）。逆側: 現在形の *rests* を「7.2(b) を読む今」と読む余地 —— 逐条の 7.2 の行に 1 文書く。
+
 **504**: 機械層の当て直し待ち（LH-122 ほか）
 
 **ドシエの当て直し**: 
@@ -190,6 +208,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **語数**: −7
 
 **詰め直し**: 2 文を 1 文にし、主語と *That covenant* を落とす。
+
+**掛かり先**: *subject to Section 8.2, which does not limit an order to perform it* は *covenants* に掛かり、*but need not make public* の主語は *The Dedicator*（割れない）。
 
 **504**: LH-69 の根拠の語が動く —— 機械層が当て直す。468ah は *covenants, subject to Section N,* の形を数える（機械層の scan の直し）
 
@@ -209,6 +229,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **詰め直し**: T256・T321・T338 が 1 か所ずつ足した同じ句。
 
+**掛かり先**: 条の末の *In Section 10.2, a notice placed with a Dedicator's authority is placed by that Dedicator* は、条の中の *placed by a Dedicator*・*the Dedicator placed* の全部に掛かる（割れない）。第 1 文の *that person, or another with that person's authority, makes* は通知の置き方でなく公開の行為なので残る。
+
 **504**: LH-121（議題 113 の T338）の根拠の語が条の末の文へ移る —— ドシエが当て直す
 
 **ドシエの当て直し**: 
@@ -227,6 +249,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **詰め直し**: 作って提出した者は *the submitter's own* に入る。
 
+**掛かり先**: 主語は *Each person on whose authority, the submitter's own included, a Contribution is submitted* の 1 つ（割れない）。
+
 **504**: 機械層の当て直し待ち（LH-38・LH-105 の周り）
 
 **ドシエの当て直し**: 
@@ -239,11 +263,13 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **文**: 5.2 の第 2 文
 
-**形**: 前 *"for the purpose of any use that this Dedication permits or purports to permit, and waives any power under such a law"* → 後 *"for the purpose of any use that this Dedication permits or purports to permit. It waives any power under such a law"*
+**形**: 前 *"for the purpose of any use that this Dedication permits or purports to permit, and waives any power under such a law"* → 後 *"for the purpose of any use that this Dedication permits or purports to permit. The Dedicator waives any power under such a law"*
 
-**語数**: ±0
+**語数**: +1（採掘の照らしで *It* を *The Dedicator* に）
 
-**詰め直し**: 語を足さずに文を分ける。115 語 → 96 + 19。
+**詰め直し**: 文を分ける。115 語 → 96 + 20。
+
+**掛かり先**: **割れる（採掘）**: 新しい文の *It* の直前の名詞は関係節の *this Dedication* で、6.1 の *It nevertheless excludes* など草案の他の *It* の文も *This Dedication* を受けるので、「この献呈が放棄する」と読める。**形を *"The Dedicator waives any power under such a law, or under a law concerning such information, to forbid either."* に直した（+1）** —— *to forbid either* は前と同じく回避と除去・改変の 2 つを受ける。
 
 **504**: 根拠の印は無い（地図）
 
@@ -257,11 +283,13 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **文**: 8.2(c)
 
-**形**: 前 *"liability for asserting a claim or exercising a right, or, other than as the law requires, authorising or assisting another person to do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6, for imposing a condition, obligation, or restriction in breach of Section 5.1, for making a Reservation in breach of Section 3.1, or for a transfer, exclusive licence, or security interest, in each case granted in breach of Section 7.5."* → 後 *"liability for a breach of a covenant in Section 2.5, or of Section 3.1, 5.1, 5.2, 5.3, 5.6, or 7.5, other than by authorising or assisting another person as the law requires."*
+**形**: 前 *"liability for asserting a claim or exercising a right, or, other than as the law requires, authorising or assisting another person to do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6, for imposing a condition, obligation, or restriction in breach of Section 5.1, for making a Reservation in breach of Section 3.1, or for a transfer, exclusive licence, or security interest, in each case granted in breach of Section 7.5."* → 後 *"liability for a breach of a covenant in Section 2.5, 3.1, 5.1, 5.2, 5.3, 5.6, or 7.5, other than by authorising or assisting another person as the law requires."*（ドシエの反例の形・本文の初めの形は *a covenant in Section 2.5, or of Section 3.1, …* で −41）
 
-**語数**: −41
+**語数**: −44
 
 **詰め直し**: 行為を 1 つずつ名指す代わりに、違反の条を名指す。**2.5 は *a covenant in* で限る** —— 2.5(a) の示す約束（*That undertaking is subject to Section 8.2*）は制限の内に残すため。
+
+**掛かり先**: *a covenant in* が列の全部に掛かる（ドシエの形）。*other than by authorising or assisting another person as the law requires* は *breach* に掛かる（前の *other than as the law requires, authorising or assisting* と同じ効果）。
 
 **504**: 根拠の印は無い（地図）。ただし 8.2(c) を名指す台帳の行（7.4・7.5 の約束の責任）を機械層が当て直す
 
@@ -269,17 +297,19 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: 採る —— 選ぶ人には「どの約束を破ると責任が残るか」が条の番号で一目で分かる。
 
-**逆側**: **広がる読み**: 5.2 の *authorises* と *waives* は約束でない —— 「5.2 の違反」が何かが割れる。前の形は行為（主張・行使）で限っていた。5.3 の禁反言の文も同じ。ドシエの反例を待つ。
+**逆側**: 本文の初めの形（*or of Section 3.1, 5.1, 5.2 …*）は、5.2 の *authorises* と *waives*・5.6 の *waives*・5.3 の禁反言が約束でないので「5.2 の違反」が割れた —— ドシエの形は *a covenant in* を列の全部に掛けて割れを消し、7.4 の受益者の列（*the covenants in Sections 2.5, 3.1, 5.1, 5.2, 5.3, 5.6, 7.5, and 7.6*）と同じ並びになる（7.6 は今の 8.2(c) と同じく外す）。2.5(a)・10.4 は草案が *undertaking* と呼ぶので入らない —— 逐条の 8.2 の行に 1 文。**残る点**: 3.1（*will make none*）と 5.6（*will not assert*）は本文に *covenants* の語を持たず、約束であることは 7.4 の列が名指して決める。台帳 LH-37・LH-103 ほかはドシエの閉じの便で当て直す。
 
 ## 199. T369 —— 2.3(b) の 3 つの *that is*（機械層の地図 PR 8863・本文の形・議題 116の材料・本文 28・2026-12-14）
 
 **文**: 2.3(b) の第 1 文
 
-**形**: 前 *"where the infringing feature is one that the Work teaches or embodies, that is extracted from its content, or that is learned from its content by processing it alone or together with other material,"* → 後 *"where the infringing feature is one that the Work teaches or embodies, or that is extracted or learned from its content by processing it alone or with other material,"*
+**形**: 前 *"where the infringing feature is one that the Work teaches or embodies, that is extracted from its content, or that is learned from its content by processing it alone or together with other material,"* → 後 *"where the infringing feature is one that the Work teaches or embodies, or that is extracted from its content or learned from it by processing it alone or with other material,"*（ドシエの反例の形・本文の初めの形は *extracted or learned from its content by processing* で −5）
 
-**語数**: −5
+**語数**: −3
 
 **詰め直し**: *extracted* と *learned* を 1 つの関係節にまとめる。
+
+**掛かり先**: 本文の初めの形は *by processing* が *extracted* にも掛かる読みが立ち、人が手で取り出した特徴が外れる（受け手に狭い —— ドシエの反例）。ドシエの形は前と同じく *by processing* が *learned* にだけ掛かり、*extracted from its content* は手段を問わない（割れない）。
 
 **504**: 根拠の印は無い（地図）。LH-24・LH-54 は第 2 文を引く —— 第 1 文の詰めでは消えない見込み（機械層が当て直す）
 
@@ -287,7 +317,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **本文の推し**: 採る。
 
-**逆側**: *by processing it* が *extracted* にも掛かる —— 抽出も処理による、と読める（広い側・抽出が処理によらない場面は考えにくい）。
+**逆側**: ドシエの形は本文の初めの形より 2 語長い（−3 と −5）。
 
 ## 200. T370 —— 束 4 の残り（T217・T218）と開示に回した 3 件（2 冊目 §43 の表・議題 113・115・議題 116の材料・本文 28・2026-12-14）
 
@@ -317,14 +347,14 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 | 188 | T358 | 2.3 | −9 | 採る |
 | 189 | T359 | 2.5(b) | −5 | (b) ドシエの形 |
 | 190 | T360 | 4.2 | −9 | 採らない（45 語超が増える） |
-| 191 | T361 | 4.3 | −20 | 残す |
+| 191 | T361 | 4.3 | −20 | 残す（合議で決める —— ドシエは「残す」の推しを取り下げ、本文の理由に従う） |
 | 192 | T362 | 5.6 | −3 | 一部（*in order* は残す） |
 | 193 | T363 | 7.2(b) | −49 | 採る |
 | 194 | T364 | 7.6 | −7 | 採る |
 | 195 | T365 | 10.2 | −9 | 採る |
 | 196 | T366 | 10.4 | −8 | 採る |
-| 197 | T367 | 5.2 | ±0 | 採る（文を分ける） |
-| 198 | T368 | 8.2(c) | −41 | 反例の後 |
-| 199 | T369 | 2.3(b) | −5 | 採る |
+| 197 | T367 | 5.2 | +1 | 採る（文を分ける・*The Dedicator waives*） |
+| 198 | T368 | 8.2(c) | −44 | 採る（ドシエの形） |
+| 199 | T369 | 2.3(b) | −3 | 採る（ドシエの形） |
 
-推しの「採る」だけで −105 前後（T357・T368 を足すと −159 前後）→ 5,535 前後（5,481 前後）。正確な数は機械層が組で測る（文を分けた所と 45 語超の文の割合も）。
+推しの「採る」（T368 を含む）で −146（T357 を足すと −159）→ 5,494（5,481）—— 1 か所ずつの数の和で、組の正確な数は機械層が測る。正確な数は機械層が組で測る（文を分けた所と 45 語超の文の割合も）。
