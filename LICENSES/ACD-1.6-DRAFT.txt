@@ -30,9 +30,11 @@ ACD-1.6 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
   reach outputs as well as the use of the Work -- examined and deliberately not
   narrowed), E10 (the machine-readable descriptor; closed for 1.1, 1.2, 1.3, 1.4
   and 1.5 in their descriptors, and it must be closed again for each new version
-  because each version carries its own descriptor), and E94 (Section 2.2 names
+  because each version carries its own descriptor), E94 (Section 2.2 names
   several acts of making a changed work and one word for the object passed on --
-  examined and deliberately left as it is).
+  examined and deliberately left as it is), and E106 (a claim based on a
+  published patent application, before grant, is not named in Sections 7.2(b)
+  and 7.5 -- left open by the word cap of agenda 114 and disclosed).
 
   Closed in this draft: E87 (Section 5.4(b)), E91 (Sections 1.7, 2.3, and
   2.5(b)), E96 (Section 2.1), E99 (Section 2.3), E100 (Section 2.5(c)), and E103

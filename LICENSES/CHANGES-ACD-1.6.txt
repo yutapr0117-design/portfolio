@@ -775,7 +775,7 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Section 8.1 applies to the fullest extent the law permits; and Section
        2.7 names limitation. Wider for recipients.
 
-  Still open in this draft: E6, E10, and E94 (the reasons are in
+  Still open in this draft: E6, E10, E94, and E106 (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
   Closed in this draft: E87 (item 1.6-5), E91 (item 1.6-20), E96 (item 1.6-6),
