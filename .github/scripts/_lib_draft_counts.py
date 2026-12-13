@@ -513,7 +513,11 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
                             (r"B3 は上の ([+−-]\d+)", [d_pre - p_pre], "確定の判断の材料: 前文からの差")):
                         for m in re.finditer(rx, line):
                             add(cl, ln + 1, line, m, vals, what)
-    return sites, errs
+    # 入口の文の長さ (平均・45 語超の割合・最長・中央値) (2026-12-13・Claude Duet の #8838 の文・統合とドシエの賛成): 語数と同じく
+    #   採用のたびに動くので、場所を同じ一覧に入れて 460 (x) が照らし sync_stated_counts --apply が書き直す (比べの語は人が書く)
+    from _lib_clarity_sites import clarity_sites
+    cs, ce = clarity_sites(lic, skip)
+    return sites + cs, errs + ce
 
 
 def apply_sites(sites: list[dict]) -> int:
