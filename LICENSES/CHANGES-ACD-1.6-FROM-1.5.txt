@@ -586,4 +586,36 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       Dedicator also identifies whether any of them is not identified (trial
       T354). (+8 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5636 words, 54 clauses.
+    * Section 1.2 no longer says "including software, documentation, data,
+      and media"; "in any medium and form, and every separable part of it"
+      already reaches each of them (trial T355). (-6 words.)
+
+    * Section 1.6: "now or in future" is dropped; "holds or may come to hold"
+      and "whether or not presently known or subsisting" already reach a
+      future right (trial T355). (-4 words.)
+
+    * Section 1.7: the last sentence says "so owns", referring to the first
+      sentence's "owns, solely or jointly, ... when the Dedicator applies this
+      Dedication or at any later time", in place of repeating it (trial T355).
+      (-13 words.)
+
+    * Section 2.3 no longer says "or when the Dedicator later acquires it",
+      since the time of acquiring a claim is a later time, and "at any later
+      time" no longer repeats "controls it" (trial T355). (-9 words.)
+
+    * Section 2.5(b): "would so infringe" in place of repeating "would infringe
+      as paragraph (a) or (b) of Section 2.3 states" in the same paragraph
+      (trial T355). (-8 words.)
+
+    * Section 4.3 no longer says "including terms incompatible with this
+      Dedication", and no longer says "Those terms govern what You give and do
+      not narrow what the Dedicator gives"; "on any terms You choose" already
+      includes such terms, and Sections 2.4 and 7.1 already state that the
+      Dedicator's grant is not narrowed (trial T355). (-20 words.)
+
+    * Section 7.2(b): the rights and claims a later holder is bound as to are
+      named once, in Section 7.5, and Section 7.2(b) refers to "a right or
+      claim that Section 7.5 describes", so that the two lists cannot drift
+      apart (trial T355). (-49 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5527 words, 54 clauses.

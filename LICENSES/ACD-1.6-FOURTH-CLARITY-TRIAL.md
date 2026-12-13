@@ -514,3 +514,44 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 **逆側**: 誰の分かは分からない（身元の限り —— 7.6 型 —— を保つための代価）。献呈者の書くことが 1 つ増える。*identify whether* は *identify* に節を取らせる言い方で、*state whether* より 1 語短いが硬い。
 
 **採否（合議・議題 113）**: 採った（語数は CHANGELIST の主表）。
+
+## 185. T355 —— 法的な効果を変えずに語を詰める 7 つ（束 4（長さ）の 3 つ目の試作・オーナーの依頼 2026-12-13・Claude Duet の issue と PR・番号は仮で、本文が割り振り直してよい）
+
+**依頼**: オーナー 2026-12-13「ACD-1.5.txtとACD-1.6-DRAFT.txtは両方ともに10.7までなのに、法的な改善の反映の度に文字数が増えたの？ 同じ内容でも言い回しや記載の仕方などの様々な方法で幾らでも数を減らし、内容は同等以上を維持する方法は幾らでもあります。」
+
+**実測（草案 main e566bc8・5,636 語・区切り線より下・`_lib_draft_counts.length_sites` と同じ数え）**: 1.5 の 3,479 語から +2,157 語。条の構成は同じ（1.5 の 52 条に 7.5・7.6 を足した 54 条）。増えた語の 9 割（+2,000）は束 L（法の隙の読み 1〜7 回目と外の材料）で、1 件ずつ足した語が積み上がった。長さを取り返す束 4（T217・T218）は 2026-12-05 に試作と反例まで進んだが、合議にかからないまま束 L が続いた（主表の「束 L の語数と隙の重さ」の節の「束 4 で取り返せるかは、その測りが出るまで言えない」のまま）。条ごとの増分の上位: 2.5 +257・10.4 +238・10.2 +216・4.2 +109・7.2 +113・5.6 +101・1.11 +93・2.3 +76・7.5 +76（新しい条）・7.6 +70（新しい条）。
+
+**形（7 つ・どれも T335〜T337 の文〔1.5・2.1・2.5(a)・6.1・9.2・10.1 の例・1.12・2.4・2.2 末文・7.1〕には触れない）**:
+
+| # | 条 | Before | After | 語 | 効果が同じか強まる理由 |
+| --: | :-- | :-- | :-- | --: | :-- |
+| 1 | 1.2 | *"…and every separable part of it, including software, documentation, data, and media."* | *"…and every separable part of it."* | −6 | *including* の列は例示で、1.12 が *include* を限らないと定める。*in any medium and form, and every separable part of it* が列の各物を既に含む（T218 #1・ドシエの目利き 2026-12-05 で「消す」） |
+| 2 | 1.6 | *"…anywhere in the world, now or in future, whether or not presently known or subsisting."* | *"…anywhere in the world, whether or not presently known or subsisting."* | −4 | *holds or may come to hold* が今と将来の保有を、*whether or not presently known or subsisting* が未知・未発生の権利を受ける（T218 #6）。末文（T320 の時の限り）は変えない |
+| 3 | 1.7 末文 | *"A claim that the Dedicator owns, solely or jointly, when the Dedicator applies this Dedication or at any later time remains a Patent Claim after the Dedicator ceases to own it."* | *"A claim that the Dedicator so owns remains a Patent Claim after the Dedicator ceases to own it."* | −13 | *so* は同じ条の第 1 文の *owns, solely or jointly, … when the Dedicator applies this Dedication or at any later time* を受ける。単独か共有か・時の限り（適用の前だけの所有は入らない）・control を含めない、の 3 つが同じ |
+| 4 | 2.3 柱書 | *"…controls when this Dedication is applied or when the Dedicator later acquires it or at any later time controls it, and…"* | *"…controls when this Dedication is applied or at any later time, and…"* | −9 | 取得の時は「後のいずれかの時」の 1 つなので、*when the Dedicator later acquires it* は *at any later time* の部分集合（T260 が *first controls* を *at any later time controls* に替えた時の残り）。動詞 *controls* は文の頭の 1 つが両方の時に掛かる —— 1.7 第 1 文 *when the Dedicator applies this Dedication or at any later time* と同じ形。取り戻した支配（LH-28 の内部 12）も *at any later time* が受けるまま |
+| 5 | 2.5(b) | 2 つ目の *"…and that such an act would infringe as paragraph (a) or (b) of Section 2.3 states, in respect of any such act,…"* | *"…and that such an act would so infringe, in respect of any such act,…"* | −8 | *so* は同じ段の直前の *would infringe as paragraph (a) or (b) of Section 2.3 states* を受ける。因果の限り（1.6-56 が狭めた範囲）は同じ |
+| 6 | 4.3 | *"…on any terms You choose, including terms incompatible with this Dedication. Those terms govern what You give and do not narrow what the Dedicator gives. Section 4.3 does not permit…"* | *"…on any terms You choose. Section 4.3 does not permit…"* | −20 | *any terms* は相容れない条件を含む（1.12 の *include* と同じく例示を足しても広がらない —— T218 #38）。献呈者の許しが狭まらないことは 2.4 *"Everyone holds these licences directly from the Dedicator, whoever supplied the Work…"* と 7.1 *"Nothing in it lets a further term or restriction … narrow what it gives"* が言う（T218 #39・議題 87 の後で重なった） |
+| 7 | 7.2(b) | *"any person to whom a Covered Right, a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches, or a right on which rested, when it was transferred or licensed, a claim that Section 2.5(d) reaches, or, to the extent that Section 5.6 limits it, a right in material that Section 5.6 describes, is, after this Dedication is applied, transferred, …"* | *"any person to whom a right or claim that Section 7.5 describes is, after this Dedication is applied, transferred, …"* | −49 | 7.5 は同じ列（*a Covered Right, a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches, or a right on which rests, when it is transferred or licensed, a claim that Section 2.5(d) reaches, or, to the extent that Section 5.6 limits it, a right in material that Section 5.6 describes*）を持つ。2.5(d) の肢の時点は 7.5 でも「譲渡・許諾の時」で、5.6 の肢の *to the extent* も 7.5 の列の項の一部として 7.2(b) へ入る。**強まる側**: 列が 1 か所になり、7.2(b) と 7.5 がずれる道が無くなる（議題 112 の T329 が「同じ句で」と揃え、議題 113 の T339 が両方に +24 を足した —— 次に E106 の出願の語を足すときも 1 か所で済む） |
+
+計 **−109 語**（5,636 → 5,527・上限 5,644 の余白 8 → 117）。条の数は 54 のまま。
+
+**測り（Claude Duet・2026-12-13）**: `sync_stated_counts.py --apply` で外向きの数を揃えた。入口の文の長さは平均 30.4 → 30.0、45 語を超える文の割合は 17.4% → 17.5%（短い文を 1 つ消したので割合は少し上がる —— 長い文は 1 つも増えていない）。7.2(b) の文は 70 語前後から 41 語へ縮む。
+
+**見送ったもの（理由つき）**:
+- 3.2 の *"You need not determine which parts of the Work are so generated, and no permission given here depends on the answer."* を *"You need not determine which parts are so generated."* に（−12）—— Check 468d が §3 の隙の中身（B10 の立証 `gap-measurements.md` が依拠する句）として守る。変えるなら register B10 の主張を同時に書き換える議題が要る。
+- 6.4 末文 *"Section 2.5(d) is a promise not to assert; it grants no such permission."*（−13・T218 #56）—— Check 468u が効果の根拠の句として守る（CLARITY-TRIAL 試作 e の効果の保存）。
+- T218 #20（2.2 の *and sublicense*・−1）—— 2.4 の *sublicensable* が受けるが、MIT 型の許諾の列に慣れた審査者が探す語。1 語の得より明示を採る。
+- T218 #59（7.1 の *and that reliance is its purpose*・−6）—— T337（議題 115）が持つ。
+- T217 (a′)（*Work-Based Material* の定義で 3 つ組を寄せる）—— いまの草案で *the Work, anything derived from it, or any Result* の形は 9 か所（2.3・2.4・2.6・4.1・4.4・5.1・7.4・9.1 ×2）。寄せると正味 −30 前後の見込みだが、新しい定義の語が 1 つ増え、2.4 の文は T336 が触れ、468u の目印 3 句が動く。合議で決める大きさの変更なので、材料として残す。
+- 10.2 の授権の句（*or another with the Dedicator's authority* が 4 回・*that person's* が 1 回）を 1 つの規則に寄せる（−14 前後）—— T338 が授権の語の欠けを 1 か所ずつ閉じたばかりで、規則の形が 10.2 の他の文（他人の通知を渡すだけの文 ほか）に掛かる範囲を反例で確かめていない。
+- *"is subject to Section 8.2, which does not limit an order to perform it"* の 3 回（2.5(a)・7.6・10.4）を 8.2 に 1 回で寄せる（−13 前後）—— 2.5(a) の undertaking は 8.2(c) の *in breach of Section 2.5* に入るのでその文が効果を運ぶ。寄せる形は 8.2(c) の範囲を書き換えることになり、2.5(a) の文は T335 が触れる。
+- 10.2 の *"puts nothing under other terms"* の 3 回を 1 文に（−4 前後）—— 寄せると後ろの関係節 *that the Dedicator … placed* が留保だけの通知にも掛かる読みが立つ（いまは誰が置いても何も外さない）。
+
+**逆側**:
+- *so owns*・*so infringe*・*a right or claim that Section 7.5 describes* は、読み手に同じ条の前の句か 7.5 を引かせる。語は減るが、1 文で完結しない。7.2(b) は「縛られる人」の文で 7.5 は「献呈者の約束」の文なので、前者が後者の列を借りる形になる（列の置き場所としては、約束の側 7.5 が列を持つ方が 8.2(c) の *in breach of Section 7.5* とも揃う）。
+- 4.3 の *including terms incompatible with this Dedication* は、強いコピーレフトに慣れた読み手が「相容れない条件で配ってよいか」を探す句（1.4 の FAQ と submission-osd が引く）。*any terms* で効果は同じだが、明示は減る。
+- 1.2 の列は、ソフトウェア以外の素材（データ・メディア）にも当たることを見せる例示だった。*in any medium and form* と 1.8・1.9 の Result の定義が受ける。
+- どれも 1.5 からの効果の差を作らないので、`CHANGES-ACD-1.6.txt` には 1 項（1.6-88）で「効果は同じ」と書く。門の読み手が 1.5 と 1.6 を比べるとき、効果の差の無い語の差が 7 か所増える。
+- 反例の担当（ドシエ）の当ては、この PR の時点でまだ無い。
+
+**採否**: 5 人の合議で決める（GATE-PIN の前に入れるか、採らずに閉じるか）。議題 115 が採った T335・T336 (b)・T337 (a)（+4 語・PR 8855 の行）とは触れる文が別なので、両方を入れると 5,531 語前後（余白 113 前後）。採らないなら、この節を材料として残し PR を閉じる。

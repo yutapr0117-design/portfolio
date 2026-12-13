@@ -32,7 +32,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
   a reading that compares ACD-1.0 with this draft as a whole is to be made
   before this draft is offered for submission. The words that items 1.5-12,
   1.5-18, 1.5-21 and 1.5-32 take out were already in ACD-1.0, so they are items
-  here, not entries in that paragraph.
+  here, not entries in that paragraph. Item 1.6-88 shortens wording without a
+  difference in effect, so it adds nothing to the items here.
 
   Differences in effect from ACD-1.0, taken as a whole:
 

@@ -55,7 +55,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §10.2（T198） | 別の読み: 他人が置いた「All rights reserved」の表示も、何も他の条件に置かない | 一意 | 根拠: 10.2 の *"that the Dedicator placed"* —— 献呈者が置いた表示だけ（他人の表示は 6.1 の他人の権利の側・ドシエ）
 - §1.3（T199） | 別の読み: 従業員の OSS 寄与を許す一般の方針が、特許を含む献呈の授権になる | 法の側 | 根拠: 1.3 の *"with that person's authority"* は授権の在る時だけで、授権の中身（特許に及ぶか）は事実と法の問い。表見代理は本文が決めない（ドシエ・jurisdictions）
 - §10.2（T201） | 別の読み: 署名として採る文が、方式の法の求める書面を満たす | 法の側 | 根拠: 10.2 の *"to the extent the law permits"*（T170 の前の語） —— 満たすかは各法の方式が決める（E-SIGN 7006 条 (5) の *adopted* に揃えた語・民法 550 条は電磁的記録の同視を持たない・jurisdictions）
-- §7.2(b)（T203） | 別の読み: 譲渡の後は 2.5(d) の届く請求でなくなるので、後の持ち主は縛られない | 一意 | 根拠: 7.2(b) の *"a right on which rested, when it was transferred or licensed, a claim that Section 2.5(d) reaches"* —— 譲渡・許諾の時に届いていたかで決める（機械層）
+- §7.2(b)（T203） | 別の読み: 譲渡の後は 2.5(d) の届く請求でなくなるので、後の持ち主は縛られない | 一意 | 根拠: 7.2(b) の *"a right on which rested, when it was transferred or licensed, a claim that Section 2.5(d) reaches"*（T355 の前の語。T355 で 7.2(b) は 7.5 の列 *"a right on which rests, when it is transferred or licensed, a claim that Section 2.5(d) reaches"* を借りる）—— 譲渡・許諾の時に届いていたかで決める（機械層）
 - §10.1 の例（T201） | 別の読み: 例の *[Name or pseudonym]* と *[date]* を埋めない通知は、10.1 の通知でない | 一意 | 根拠: 10.1 の *"for example"* —— 例は型で、要件は *"names this Dedication by name and version, or that bears the identifier"* だけ。名と日付は署名と書面の読みを支える任意の語
 - §10.4（T196） | 別の読み: 別段の表示は、寄与の中か一緒に公開した記録の中でなければ効かないので、私信の表示は効かない | 一意 | 根拠: 10.4 の *"states, when it is submitted, in the Contribution or in a record published with it"*（議題 94 の T229 で時の句を前へ） —— 私信だけの表示は、受け手が寄与が外れたかを知れないので、この語で外した（法の隙の読み 1 回目 席 1 H3）
 
@@ -68,7 +68,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 ### 19.7 特許の枝・存続期間・適用の時・10.2 の外形（議題 89・T215・T216・T220・T221・2026-12-05・本文 28）
 
-- §2.3（T215） | 別の読み: 許諾の届く請求項を献呈者が支配するかを、受け手が行為をする時に測る | 一意 | 根拠: 2.3 の *"controls when this Dedication is applied or when the Dedicator later acquires it or at any later time controls it"*（議題 97 の T260 で取り戻しを）—— 時を名指す
+- §2.3（T215） | 別の読み: 許諾の届く請求項を献呈者が支配するかを、受け手が行為をする時に測る | 一意 | 根拠: 2.3 の *"controls when this Dedication is applied or when the Dedicator later acquires it or at any later time controls it"*（議題 97 の T260 で取り戻しを・T355 の前の語。T355 で *"controls when this Dedication is applied or at any later time"*）—— 時を名指す
 - §2.5(b)（T215） | 別の読み: 2.3 の (a)(b) を借りると柱書の支配の限りまで運び、許諾できない請求項が約束からも外れる | 一意 | 根拠: 2.5(b) の *"whether or not the Dedicator controls it"*
 - §2.5(b)（T215 の項 B） | 別の読み: 下流の取得者への約束が、その者の他の製品にまで及ぶ | 一意 | 根拠: 2.5(b) の *"in respect of that thing"*
 - §1.7（T215） | 別の読み: 手放した後も Patent Claim であることが、新しい行為への許諾や、7.2(b) を越えて譲受人への拘束を生む | 一意 | 根拠: 2.3 の許諾は *"controls when this Dedication is applied"* の時に生じ、譲受人を縛るのは 7.2(b) の *"a Patent Claim that Section 2.5(b) reaches"*（T339 の前の語） だけ
@@ -178,7 +178,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §6.1（T319） | 別の読み: 支配だけの請求項の持ち主が 6.1 を盾にする | 一意 | 根拠: *"except as Sections 2.3, 2.5(d), and 7.2 state"* —— 2.5(b) は持ち主の権利に触れないので名指さない
 - §1.6（T320） | 別の読み: 手放した後の権利は Covered Right でなく、2.5(a)・7.2(b) の外 | 一意 | 根拠: *"A right that is a Covered Right when the Dedicator applies this Dedication or at any later time remains one after the Dedicator ceases to hold it"* —— 2.1 の放棄は譲受人の手で新しく効かない（献呈者が持つ時に効く）
 - §10.2（T321） | 別の読み: 代理人の置いた通知が範囲の規則の外 | 一意 | 根拠: *"placed by a Dedicator, or another with the Dedicator's authority"*
-- §1.7（T322） | 別の読み: 適用の時に譲った請求項は「手放した後も Patent Claim」に入らない | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time remains a Patent Claim"*
+- §1.7（T322） | 別の読み: 適用の時に譲った請求項は「手放した後も Patent Claim」に入らない | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time remains a Patent Claim"*（T355 の前の語。T355 で末文は *"A claim that the Dedicator so owns remains a Patent Claim"* —— *so* が第 1 文の *"when the Dedicator applies this Dedication or at any later time"* を運ぶ）
 - §1.3（T323） | 別の読み: 承継人が承継した物について献呈者になる | 一意 | 根拠: *"makes no person a Dedicator; Section 7.2 states how such a person is bound"*
 - §7.2(b)・§7.5（T325） | 別の読み: 5.6 の不主張の約束が、献呈者がデータベースを譲ると譲受人に届かない | 一意 | 根拠: *"or a right in material that Section 5.6 describes"*（T329 の前の語）・*"to the extent that Section 5.6 states the Dedicator will not assert it"*（T329 の前の語） —— 逆側: 献呈者に重い・データベースの権は EU・英国など限られた法域
 
@@ -264,3 +264,12 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.7（T353） | 別の読み: 8.2 の責任の制限が分離の列に入らない | 一意 | 根拠: *"withdrawal, disclaimer, limitation, and covenant"*
 - §10.4（T354） | 別の読み: 一部の人は示していないとだけ書いて名指しを省く | 一意 | 根拠: *"those persons, and whether any of them is not identified"* —— 名指しを残し、名の無い者の有無を必ず言わせる
 
+### 19.22 語を詰めた 7 か所（T355・Claude Duet の PR・合議の採否待ち・本文 28）
+
+- §1.2（T355） | 別の読み: 例示の列 *including software, documentation, data, and media* を消したので、データやメディアは Work に入らない | 一意 | 根拠: *"in any medium and form, and every separable part of it"* と 1.12 の *include* の規則 —— 列は例示で、範囲を作っていなかった
+- §1.6（T355） | 別の読み: *now or in future* を消したので、適用の後に生じる権利は Covered Right でない | 一意 | 根拠: *"holds or may come to hold"* と *"whether or not presently known or subsisting"* —— 将来の保有と未発生の権利を受ける。時の限りは末文（T320）が持つ
+- §1.7 末文（T355） | 別の読み: *so owns* が第 1 文の *owns* だけを受け、*solely or jointly* と時の限りを落とす | 一意 | 根拠: *"A claim that the Dedicator so owns"* の *so* は第 1 文の、単独か共有かと適用の時かその後かを言う所有の句の全体を受ける。control は第 1 文でも所有の外なので、末文に入らない
+- §2.3（T355） | 別の読み: *at any later time* が *is applied* に掛かり、後の取得の時の支配を外す | 一意 | 根拠: *"controls when this Dedication is applied or at any later time"* —— 2 つの時はどちらも文の頭の *controls* に掛かる（1.7 第 1 文と同じ形）。取得はその後の時の 1 つ
+- §2.5(b)（T355） | 別の読み: *so infringe* が 2.3 の (a)(b) でなく一般の侵害を指し、因果の限りが外れる | 一意 | 根拠: *"and that such an act would so infringe"* の *so* は同じ段の直前の *"would infringe as paragraph (a) or (b) of Section 2.3 states"* を受ける
+- §4.3（T355） | 別の読み: 相容れない条件を例示する句と、配り手の条件が献呈者の許しを狭めないと言う文を消したので、相容れない条件では配れず、配り手の条件が献呈者の許しを狭める | 一意 | 根拠: *"on any terms You choose"* は条件を限らない（1.12）。献呈者の許しは 2.4 *"Everyone holds these licences directly from the Dedicator"* と 7.1 が言い、配り手の条件は届かない
+- §7.2(b)（T355） | 別の読み: *a right or claim that Section 7.5 describes* が 7.5 の約束の対象のうち献呈者が持つ物に限られ、譲受人の側から見た列にならない | 一意 | 根拠: 7.5 の列は権利の種類を述べ、持ち主を限らない（*"a Covered Right, a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches"* で始まる）。7.2(b) は *"is, after this Dedication is applied, transferred, or exclusively licensed"* で譲渡・許諾の時を足す
