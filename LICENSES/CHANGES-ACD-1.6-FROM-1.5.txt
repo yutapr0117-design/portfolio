@@ -634,4 +634,4 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 2.3(b): processing the Work with other material is named in one
       word fewer (trial T369). (-1 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5640 words, 54 clauses.
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5523 words, 54 clauses.
