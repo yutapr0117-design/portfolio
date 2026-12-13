@@ -427,6 +427,12 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     >>> declared['8.2'] = declared['8.2'].replace('of Section 5.1.', 'of Section 3.1 or 5.1.')
     >>> limiter_gaps(declared)
     []
+
+    行為の列と約束の違反の列を並べる形 (議題 116 の T368 (c)・*or for a breach of a covenant in Section 3.1*) も例外として読む:
+
+    >>> declared['8.2'] = declared['8.2'].replace('in breach of Section 3.1 or 5.1.', 'in breach of Section 5.1, or for a breach of a covenant in Section 3.1.')
+    >>> limiter_gaps(declared)
+    []
     """
     out = []
     # 責任を外す条だけ (保証の否認と依拠の否認は約束の違反の責任を外さないので数えない・初版は §6.3 と §13.2 で 26 件の雑音)
@@ -460,7 +466,8 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
                 liability = re.match(r"(?:\([a-z]\)\s*)?(?:the Dedicator's )?liability\b(.*)", part, re.I)
                 if not liability:
                     continue
-                for grp in re.findall(r"\b(?:in|for) breach of(?: a covenant in)? Sections? "
+                # *for a breach of a covenant in Section 3.1, 5.1, or 7.5* (2026-12-14・議題 116 の T368 (c)) の冠詞も読む
+                for grp in re.findall(r"\b(?:in|for) (?:a )?breach of(?: a covenant in)? Sections? "
                                       r"(\d+(?:\.\d+)?(?:(?:, | or | and |, or |, and )\d+(?:\.\d+)?)*)",
                                       liability.group(1), re.I):
                     named.update(re.findall(r"\d+(?:\.\d+)?", grp))

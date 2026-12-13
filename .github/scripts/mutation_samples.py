@@ -484,8 +484,8 @@ _MUTATIONS_TAIL.append({
     "name": "Check 468ab: 草案の §8.2(c) の留保の肢が名指す 3.1 を 5.3 に替える —— §7.4 が約束と名指す §3.1 (将来の留保をしない) の違反まで §8.2 が"
             "免責する形になる。主語の型で 3.1 を拾えないので、#7947 の前は黙った (2026-12-06・議題 90 の D)",
     "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
-    "find": "breach of Section 3.1, or for a transfer",  # 議題 94 (2026-12-07・8.2(c) の折り返し・362 のため改行を含めない 1 行の句)
-    "replace": "breach of Section 5.3, or for a transfer",
+    "find": "covenant in Section 3.1, 5.1, or 7.5",  # 議題 116 の T368 (c) (2026-12-14・約束の違反の列へ移った・362 のため 1 行の句)
+    "replace": "covenant in Section 5.3, 5.1, or 7.5",
     "check": CHECK,
 })
 
@@ -610,8 +610,8 @@ _MUTATIONS_TAIL.append({
             "実測と違う形 (2026-12-13・Claude Duet の #8838 の文を _lib_clarity_sites が照らす)。anchor は値でなく句 —— 値は採用のたびに"
             "動くので、値に anchor すると議題 113 の採用で孤立した (#8845・安全網の規律 (5))",
     "file": ROOT / "LICENSES" / "REVIEWERS.md",
-    "find": "sentences are longer than ACD-1.4's on the mean (",
-    "replace": "sentences are longer than ACD-1.4's on the mean (9",
+    "find": "the mean (",  # 議題 116 (2026-12-14): 比べの語は項ごとに並べ替わる (longer → shorter) ので、向きの語にも anchor しない
+    "replace": "the mean (9",
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
