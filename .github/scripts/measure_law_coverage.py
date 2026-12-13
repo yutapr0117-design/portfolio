@@ -264,7 +264,8 @@ def ledger_cited() -> dict[str, set[tuple[str, str]]]:
     from _lib_legal_holes import rows
     out: dict[str, set[tuple[str, str]]] = {}
     for f in sorted(L.glob("ACD-*-LEGAL-HOLES*.md")):
-        m = re.fullmatch(r"ACD-(\d+\.\d+)-LEGAL-HOLES(?:-[A-Z]+)?\.md", f.name)
+        # 続きの冊の名は CLOSED-2 のように数を持ちうる (2026-12-13・ドシエの分冊の案: REMAINING・CLOSED-2)
+        m = re.fullmatch(r"ACD-(\d+\.\d+)-LEGAL-HOLES(?:-[A-Z0-9]+)*\.md", f.name)
         if not m:
             continue
         for r in rows(f.read_text(encoding="utf-8")):
