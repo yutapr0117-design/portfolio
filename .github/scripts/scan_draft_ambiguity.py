@@ -288,7 +288,9 @@ def exception_cycles(flat: dict[str, str]) -> list[tuple[str, str]]:
 LIMITED_ACTS = re.compile(r"\b(?:assert|exercis|authoris|authoriz|assist|impos|reserv|transfer|licen[cs]|grant)", re.I)
 
 
-AFFIRMATIVE = re.compile(r"\b(?:will (?!not\b|be\b|make none\b)|covenants? to |undertakes? to )(\w+)")
+# 否定の約束 (*will not*・*will make none*・*covenants to make none*) は肯定の約束でない (2026-12-14・議題 117 の T371:
+#   3.1 の *will make none* を *covenants to make none* にすると、*covenants to* の側だけ除外が無く 468ah が 3.1 を gap と読んだ)
+AFFIRMATIVE = re.compile(r"\b(?:will |covenants? to |undertakes? to )(?!not\b|be\b|make none\b)(\w+)")
 
 
 def affirmative_promises(flat: dict[str, str]) -> list[tuple[str, str, str, str]]:
@@ -305,6 +307,8 @@ def affirmative_promises(flat: dict[str, str]) -> list[tuple[str, str, str, str]
     >>> sorted((k, c) for k, _v, c, _s in affirmative_promises({'2.5': 'The Dedicator covenants: (a) it will identify X. That undertaking '
     ...     'is subject to Section 8.2, which does not limit an order to perform it; (b) it will notify Y; (c) nothing.'}))
     [('2.5', 'gap'), ('2.5', 'order')]
+    >>> affirmative_promises({'3.1': 'The Dedicator makes no Reservation, and covenants to make none that identifies the Work.'})
+    []
     """
     out = []
     for k, v in flat.items():
