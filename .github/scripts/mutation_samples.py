@@ -606,11 +606,12 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
-    "name": "Check 460 (x): 入口 (REVIEWERS) の文の長さの平均を実測からずらす (30.4 → 30.3) —— 草案の文の長さを述べる入口の数が"
-            "古いまま残る形 (2026-12-13・Claude Duet の #8838 の文を _lib_clarity_sites が照らす)",
+    "name": "Check 460 (x): 入口 (REVIEWERS) の文の長さの平均の頭に 1 桁を足す (30.4 → 930.4) —— 草案の文の長さを述べる入口の数が"
+            "実測と違う形 (2026-12-13・Claude Duet の #8838 の文を _lib_clarity_sites が照らす)。anchor は値でなく句 —— 値は採用のたびに"
+            "動くので、値に anchor すると議題 113 の採用で孤立した (#8845・安全網の規律 (5))",
     "file": ROOT / "LICENSES" / "REVIEWERS.md",
-    "find": "on the mean (30.4 words against 28.9)",
-    "replace": "on the mean (30.3 words against 28.9)",
+    "find": "sentences are longer than ACD-1.4's on the mean (",
+    "replace": "sentences are longer than ACD-1.4's on the mean (9",
     "check": CHECK,
 })
 MUTATIONS = MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
