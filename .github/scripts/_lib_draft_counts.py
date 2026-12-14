@@ -387,8 +387,14 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
             # 各出現から次の名乗りまでを読む。同じ版の繰返しも別の範囲にする。
             claims = sorted((m.start(), label, values, rxs) for label, values, rxs in labels
                             for m in re.finditer(re.escape(label), line))
+            # 別の版の草案の名乗り (「1.6 草案は」で、いまの草案が 1.7 のとき) は、前の名乗りの範囲を終える (2026-12-14・issue 8890):
+            #   確定の直後は「出す計画の 1.6 草案は 5,523 語…」が名乗りとして読まれなくなり、その数を手前の「確定した ACD-1.4 は」が
+            #   1.4 の数として読んで 460 (x) を RED にした (確定の予行・Check 489 の自己検査も連れて RED)。この名乗りは数を照らさない ——
+            #   確定の日の作業 (prepare_version_freeze の案内の (1)) が「確定した ACD-N.M は」へ書き直したとき、凍結した本文で照らす
+            stops = [m.start() for m in re.finditer(r"(?<![\d.])(\d+\.\d+) 草案は", line) if m.group(1) != ver]
             for ci, (a, label, (_lt, lops), rxs) in enumerate(claims):
                 end = claims[ci + 1][0] if ci + 1 < len(claims) else len(line)
+                end = min([end] + [s for s in stops if s > a])
                 cut = re.search(r"\*\*20\d\d-\d\d-\d\d|（20\d\d-\d\d-\d\d", line[a:end])
                 b = a + cut.start() if cut else end
                 spans = []
