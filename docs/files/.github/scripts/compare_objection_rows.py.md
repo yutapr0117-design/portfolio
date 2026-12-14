@@ -2,7 +2,7 @@
 file: .github/scripts/compare_objection_rows.py
 audience: ai, human, auditors
 last-updated: 2026-12-09
-canonical-ref: LICENSES/ACD-1.0.objection-map.md (照らす表) / LICENSES/ACD-1.6-CHANGELIST.md (議題 106 の決定)
+canonical-ref: LICENSES/ACD-1.0.objection-map.md (照らす表) / LICENSES/ACD-1.6-CHANGELIST-3.md (議題 106 の決定)
 ---
 
 # .github/scripts/compare_objection_rows.py
