@@ -1,0 +1,18 @@
+Source: https://www.legislation.gov.uk/eudr/2019/790/introduction/adopted
+Law: Directive (EU) 2019/790 (Copyright in the Digital Single Market), as adopted
+Articles: Recital (16) (1 sections below; 2 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-14 06:11:56 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: f75b700707158362f97719e8cd4f2e3750a76915fb2951102312f407f588ae4d (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Directive (EU) 2019/790 Recital (16) (measures to ensure the security and integrity of systems) =====
+"the security and integrity of their systems or databases could be jeopardised"
+"including through IP address validation or user authentication"
+（注・要約で、法の語ではない）前文 16 は、3 条（研究のための TDM の例外）について、アクセスの求めとダウンロードの数が多くなりうることから、権利者は自分のシステム・データベースの安全と完全性が害される危険があるときに手段を講じてよいと言う。その手段は、適法にアクセスできる者だけがデータに届くようにするために使え、釣り合いがとれ、安全と完全性に要る範囲を越えず、例外の実効を損なわないものでなければならない。
+（注）legislation.gov.uk の採択時の版の前文（https://www.legislation.gov.uk/eudr/2019/790/introduction/adopted）。取得したエージェントは 2 つの短い片だけを逐語で返し、残りは要約 —— 全文の写しではない。取得は 2026-12-14 06:10:33 UTC から 06:11:56 UTC の間（date -u で挟んだ）。EU の Publications Office の CELEX の頁は RDF のメタデータしか返さなかった。前文 18 と 4 条は rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt に在る。
+（注）読み（Hermes の PR 8906・jurisdictions §6・議題 117 の T374・議題 118 の T383 の案）: 権利者の手段は、3 条の研究の例外では「安全と完全性」の目的に限られる —— 4 条（一般の TDM）では前文 18 が、機械可読の手段（ウェブサイトの利用規約を含む）での留保と、留保を守らせる手段を認める。5.5(b) の「取得の速度・技術の手段だけを限る条件」の例外に、自動の収集を禁じる規約が入るかの比べの材料。

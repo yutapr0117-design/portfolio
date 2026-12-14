@@ -486,3 +486,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-14 | 英国の判例 | **観測（英 Newzbin [2010] EWHC 608 (Ch) の 89・90 段・authorise の意味・Find Case Law・WebFetch の短い逐語の片で、全文の写しではない・Hermes の PR 8886）** | `2026-12-14-uk-newzbin-2010-ewhc-608-ch-authorise-snapshot.txt` |
 | 2026-12-14 | 日本の法律 | **観測（特許法 33 条・34 条 1〜4 項・34 条の 3 第 1・2 項・65 条 1 項・e-Gov API 第 2 版・WebFetch の逐語・LH-117・E106）** | `2026-12-14-jp-tokkyoho-33-34-34-3-65-e-gov-api-v2-snapshot.txt` |
 | 2026-12-14 | 日本の法律 | **観測（意匠法 28 条 1〜3 項・e-Gov API 第 2 版・WebFetch の逐語・LH-124）** | `2026-12-14-jp-ishoho-28-e-gov-api-v2-snapshot.txt` |
+| 2026-12-14 | EU 指令（採択時の版） | **観測（DSM 指令 2019/790 の前文 16・採択時の版・legislation.gov.uk・WebFetch の短い逐語の片と要約の注で、全文の写しではない・Hermes の PR 8906）** | `2026-12-14-eu-dsm-2019-790-recital-16-as-adopted-snapshot.txt` |
