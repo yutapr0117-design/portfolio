@@ -57,6 +57,8 @@ def length_claim_scope_selftest() -> tuple[list[str], int]:
         ("draft last", b + "、" + d, b + "、" + d, 2),
         ("wrong frozen before draft", b.replace("14", "99") + "、" + d, b + "、" + d, 2),
         ("wrong draft after frozen", b + "、" + d.replace("12", "99"), b + "、" + d, 2),
+        # 確定した版の草案の名乗りが残る行 (確定の直後・issue 8890): 手前の「確定した ACD-1.4 は」がその数を読まない
+        ("old draft name after frozen", b + "、1.4 草案は題名から 99 語", b + "、1.4 草案は題名から 99 語", 1),
         ("English", "ACD-1.0 has 10 words; ACD-1.4 has 14 words", "ACD-1.0 has 10 words; ACD-1.4 has 14 words", 2),
         ("English reversed wrong", "ACD-1.4 has 99 words; ACD-1.0 has 10 words", "ACD-1.4 has 14 words; ACD-1.0 has 10 words", 2),
         ("mixed language", a + "; ACD-1.4 has 99 words", a + "; ACD-1.4 has 14 words", 2),
