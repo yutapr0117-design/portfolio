@@ -32,9 +32,10 @@ ACD-1.6 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
   and 1.5 in their descriptors, and it must be closed again for each new version
   because each version carries its own descriptor), E94 (Section 2.2 names
   several acts of making a changed work and one word for the object passed on --
-  examined and deliberately left as it is), and E106 (a claim based on a
-  published patent application, before grant, is not named in Sections 7.2(b)
-  and 7.5 -- left open by the word cap of agenda 114 and disclosed).
+  examined and deliberately left as it is), and E106 (ii) (a right to
+  compensation while a patent application is pending is not named; (i), a
+  transfer of an application before grant, is closed in Sections 1.7, 7.2(b),
+  and 7.5).
 
   Closed in this draft: E87 (Section 5.4(b)), E91 (Sections 1.7, 2.3, and
   2.5(b)), E96 (Section 2.1), E99 (Section 2.3), E100 (Section 2.5(c)), and E103
@@ -100,7 +101,9 @@ Short identifier: ACD-1.6
        otherwise to make as to it the covenant in Section 2.5. A claim that the
        Dedicator owns, solely or jointly, when the Dedicator applies this
        Dedication or at any later time remains a Patent Claim after the
-       Dedicator ceases to own it.
+       Dedicator ceases to own it, and a claim of a patent later granted on an
+       application that the Dedicator owned or controlled at such a time is a
+       Patent Claim.
 
   1.8  "Result" means any model, parameter set, weight, embedding, output, or
        other data, in each case resulting, directly or indirectly, from
@@ -138,13 +141,14 @@ Short identifier: ACD-1.6
        person, and as to any person with whose authority that person marks it.
 
   1.12 The singular includes the plural and the reverse; "person" includes an
-       entity; "patent" includes a utility model and a registered design, and
-       the design that a registered design protects is its claim; "include",
-       "including", and "in particular" do not limit what precedes them; and a
-       law includes that law as amended or replaced. In this Dedication, use of
-       the Work or of a Result includes every act that Section 2.2 or 2.3 names.
-       A time stated by reference to applying this Dedication is, as to any
-       material, the time the Dedicator applied it to that material.
+       entity, and so do "anyone", "everyone", "someone", and "whoever";
+       "patent" includes a utility model and a registered design, and the design
+       that a registered design protects is its claim; "include", "including",
+       and "in particular" do not limit what precedes them; and a law includes
+       that law as amended or replaced. In this Dedication, use of the Work or
+       of a Result includes every act that Section 2.2 or 2.3 names. A time
+       stated by reference to applying this Dedication is, as to any material,
+       the time the Dedicator applied it to that material.
 
 2. DEDICATION, LICENCE, AND COVENANT
 
@@ -270,12 +274,12 @@ Short identifier: ACD-1.6
 
 3. MACHINE LEARNING RESERVATIONS AND MACHINE-GENERATED MATERIAL
 
-  3.1  The Dedicator makes no Reservation in respect of the Work, and will make
-       none that identifies the Work. No notice, metadata, protocol element,
-       header, robots directive, or other signal associated with the Work,
-       whoever placed it there, is to be read as a Reservation of the Covered
-       Rights or Patent Claims. The Dedicator withdraws any Reservation in
-       respect of the Work that the Dedicator has the power to withdraw,
+  3.1  The Dedicator makes no Reservation in respect of the Work, and covenants
+       to make none that identifies the Work. No notice, metadata, protocol
+       element, header, robots directive, or other signal associated with the
+       Work, whoever placed it there, is to be read as a Reservation of the
+       Covered Rights or Patent Claims. The Dedicator withdraws any Reservation
+       in respect of the Work that the Dedicator has the power to withdraw,
        whenever made, and disclaims reliance on every Reservation in respect of
        the Work.
 
@@ -377,7 +381,8 @@ Short identifier: ACD-1.6
        (b)  the terms or measures that the Dedicator applies to that material,
             or to a service through which the Dedicator runs the Work for
             others, other than as to a copy of the Work that the service
-            provides.
+            provides, except a term limiting only the rate or technical means of
+            obtaining it.
 
   5.6  Section 5.5 applies even where use of that material or service is a
        Computational Use. A copy of any part of the Work contained in that
@@ -385,12 +390,12 @@ Short identifier: ACD-1.6
        measures it names restrict what may be done with that copy. Section 2
        grants, surrenders, or covenants nothing as to a right in such material
        other than a right in the Work, a Covered Right, a Patent Claim, or a
-       claim that Section 2.5(d) reaches. The Dedicator will not assert a right
-       in that material against the extraction or re-utilisation of what is the
-       Work. The Dedicator waives any power under a law on circumvention to
-       forbid the circumvention of a measure it applies to that material, to the
-       extent the circumvention is done in order to exercise, as to what is the
-       Work, a permission this Dedication gives.
+       claim that Section 2.5(d) reaches. The Dedicator covenants not to assert
+       a right in that material against the extraction or re-utilisation of what
+       is the Work. The Dedicator waives any power under a law on circumvention
+       to forbid the circumvention of a measure it applies to that material, to
+       the extent the circumvention is done in order to exercise, as to what is
+       the Work, a permission this Dedication gives.
 
 6. LIMITS
 
@@ -436,12 +441,12 @@ Short identifier: ACD-1.6
             representatives, as to what they acquire from the Dedicator after
             this Dedication is applied;
 
-       (b)  any person to whom a right or claim that Section 7.5 describes is,
-            after this Dedication is applied, transferred, or exclusively
-            licensed if the licensee is or becomes entitled to enforce it, or to
-            recover for its infringement, against others, or in whose favour a
-            security interest in it is granted, if that person becomes entitled
-            to enforce it;
+       (b)  any person to whom a right, claim, or application that Section 7.5
+            describes is, after this Dedication is applied, transferred, or
+            exclusively licensed if the licensee is or becomes entitled to
+            enforce it, or to recover for its infringement, against others, or
+            in whose favour a security interest in it is granted, if that person
+            becomes entitled to enforce it;
 
        (c)  as to Sections 2.5(c) and 2.6, any person entitled to exercise or
             enforce the Dedicator's Moral Rights in the Work, or any protection
@@ -466,8 +471,10 @@ Short identifier: ACD-1.6
        security interest in a Covered Right, a Patent Claim, or a claim of a
        patent or a right to enforce one, that Section 2.5(b) reaches, or a right
        on which rests, when it is transferred or licensed, a claim that Section
-       2.5(d) reaches, or, to the extent that Section 5.6 limits it, a right in
-       material that Section 5.6 describes, only subject to this Dedication.
+       2.5(d) reaches, an application on which a claim that Section 2.5(b) would
+       reach may be granted, or, to the extent that Section 5.6 limits it, a
+       right in material that Section 5.6 describes, only subject to this
+       Dedication.
 
   7.6  The Dedicator covenants to sign, on request and at the requester's
        expense, any document that a public register requires for a licence that

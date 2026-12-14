@@ -634,4 +634,22 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 2.3(b): processing the Work with other material is named in one
       word fewer (trial T369). (-1 words.)
 
+    * Sections 3.1 and 5.6: the Dedicator covenants to make no Reservation that
+      identifies the Work, and covenants not to assert a right in the material
+      against the extraction or re-utilisation of what is the Work (trial T371).
+      (+2 words.)
+
+    * Section 1.12: the rule that a person includes an entity applies also to
+      anyone, everyone, someone, and whoever (trial T373). (+8 words.)
+
+    * Section 5.5(b): a term of the Dedicator's service that limits only the
+      rate or technical means of obtaining a copy of the Work is outside Section
+      5.1 (trial T374). (+13 words.)
+
+    * Sections 1.7, 7.5, and 7.2(b): a claim of a patent later granted on an
+      application that the Dedicator owned or controlled is a Patent Claim, and
+      such an application can be transferred only subject to this Dedication
+      (trial T375). (+40 words.)
+
     * ACD-1.5: 3479 words, 52 clauses. This draft: 5523 words, 54 clauses.
+      Both are counted from the title, below the separator line.
