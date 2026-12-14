@@ -434,15 +434,29 @@ def pin_blockers(licenses: Path, v: str) -> list[str]:
     ([], [])
     >>> c
     ['台帳の開いている行 2 (LH-1・LH-3) —— 閉じてから GATE-PIN を打つ (議題 120)']
+
+    列の崩れた行 (状態を読めない) も止める —— 黙って外すと、開いている行が崩れたまま通る (ドシエの反例):
+
+    >>> with tempfile.TemporaryDirectory() as td:
+    ...     L = Path(td)
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text(h + r(1, "閉じた（x）") + "| LH-4 | L1 | 1.1 | x | 開いている |\n")
+    ...     d = pin_blockers(L, "9.6")
+    >>> d
+    ['台帳の列の崩れた行 1 (LH-4) —— 状態を読めないので、直してから GATE-PIN を打つ (議題 120)']
     """
     if not (licenses / f"ACD-{v}-LEGAL-HOLES.md").exists():  # 台帳の無い版 (と台帳の道具を持たない作り物の木) は止めない
         return []
     from _lib_legal_holes import ledger_paths, ledger_text, rows
     if not ledger_paths(licenses, v):
         return []
-    ids = sorted({r["LH"] for r in rows(ledger_text(licenses, v)) if "_bad" not in r and r["状態"].startswith("開いている")},
-                 key=lambda x: int(x[3:]))
-    return [f"台帳の開いている行 {len(ids)} ({'・'.join(ids)}) —— 閉じてから GATE-PIN を打つ (議題 120)"] if ids else []
+    rs = rows(ledger_text(licenses, v))
+    ids = sorted({r["LH"] for r in rs if "_bad" not in r and r["状態"].startswith("開いている")}, key=lambda x: int(x[3:]))
+    # 列の崩れた行は状態を読めないので、開いているかもしれない行として止める (2026-12-14・ドシエの反例: 黙って外すと、状態が
+    #   「開いている」でも列が崩れていれば数えられず GATE-PIN が通る —— 安全網の規律 (3)「無いと黙る」gate にしない)
+    bad = sorted({r["LH"] for r in rs if "_bad" in r}, key=lambda x: int(x[3:]) if x[3:].isdigit() else 0)
+    out = [f"台帳の開いている行 {len(ids)} ({'・'.join(ids)}) —— 閉じてから GATE-PIN を打つ (議題 120)"] if ids else []
+    out += [f"台帳の列の崩れた行 {len(bad)} ({'・'.join(bad)}) —— 状態を読めないので、直してから GATE-PIN を打つ (議題 120)"] if bad else []
+    return out
 
 
 def repin(today: datetime.date | None = None) -> str:
