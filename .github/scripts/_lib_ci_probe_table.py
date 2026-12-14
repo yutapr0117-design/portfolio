@@ -29,6 +29,7 @@ def tools489(draft_version: str) -> tuple:
         (["lint_external_rows.py", "--self-test"], r"lint-external-rows self-test: 5 passed / 5"),
         (["compare_parallel_clauses.py", "--self-test"], r"compare-parallel-clauses self-test: 4 passed / 4"),
         (["phrase_variants.py", "--self-test"], r"phrase-variants self-test: 3 passed / 3"),
+        (["measure_pr_tree.py", "--self-test"], r"measure-pr-tree self-test: 3 passed / 3"),
         (["_lib_known_limits.py", "--self-test"], r"known-limits self-test: 10 passed / 10"),
         (["long_sentence_map.py", "--self-test"], r"long-sentence-map self-test: 5 passed / 5"),
         (["_lib_word_cap.py", "--self-test"], r"word-cap self-test: 9 passed / 9"),
