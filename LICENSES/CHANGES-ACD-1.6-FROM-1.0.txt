@@ -48,60 +48,53 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       Dedication when it is applied with that person's authority: wider for
       recipients as to an employer that authorised it.
 
-   2. Section 1.3, last sentence, and Section 1.12 (item 1.5-3; ACD-1.5):
-      successors and transferees whom Section 7.2 binds count only the claims
-      they received from the Dedicator, and utility models are named. ACD-1.0's
-      Section 8.1 granted under "every patent claim owned or controlled by the
-      Dedicator, now or in future", and its Section 2.8 bound "the Dedicator's
-      successors, assigns, heirs, and personal representatives, and any person
-      to whom a Covered Right or a patent claim in the Work is transferred".
-      Narrower for recipients: a company that succeeds the Dedicator licenses
-      only what it holds from the Dedicator, not its own claims. Wider for
-      recipients as to utility models, which ACD-1.0 did not name. Section 1.7
-      now says when the Dedicator controls a claim or right: when it may,
-      without breaching an obligation to or paying another person, license a
-      patent claim as Sections 2.3 and 2.4 state, or make the covenant in
-      Section 2.5 as to any other claim (item 1.6-7). ACD-1.0 did not define
-      "controlled": narrower for recipients as to a claim that the Dedicator
-      could license only by breaching such an obligation, and as to a claim of
-      another person that the Dedicator governs only as guardian or as a
-      shareholder. Section 2.3 now licenses a claim only if the Dedicator
-      controls it when the Dedication is applied or when the Dedicator later
-      acquires or first controls it, and the covenant in Section 2.5(b) reaches
-      every claim that an act Section 2.3 describes would infringe as Section
-      2.3 states, whether or not the Dedicator controls it, and runs also to
-      anyone who obtains, directly or indirectly, anything made by such an act,
-      in respect of that thing (items 1.6-20 and 1.6-21; errata E91). Against
-      ACD-1.0, whose Section 8.1 licensed every claim owned or controlled:
-      narrower for recipients as to a claim that the Dedicator owns but cannot
-      license without breaching an obligation or paying another person, over
-      which they now hold a covenant, not a licence; wider for a person who
-      obtains something made under the patent licence, whom ACD-1.0 did not
-      name. A claim that the Dedicator owns after applying the Dedication
-      remains a Patent Claim after the Dedicator ceases to own it: wider for
-      recipients. Section 1.12 says that use of the Work or of a Result includes
-      every act that Section 2.2 or 2.3 names (item 1.6-48), so the covenants in
-      Section 2.5 reach distribution, adaptation, and sale; ACD-1.0 did not
-      define use. Wider for recipients. The covenant in Section 2.5(b) also
-      reaches a claim of a patent that the Dedicator is entitled to enforce, and
-      the Dedicator may still assist its owner as a contract made before
-      applying this Dedication, as that contract then stood, requires (items
-      1.6-41 and 1.6-54); the licence reaches a claim at any later time when the
-      Dedicator controls it (item 1.6-55). ACD-1.0 said none of this. Wider for
-      recipients; heavier for the Dedicator. That covenant reaches only what an
-      act Section 2.3 describes would infringe as paragraph (a) or (b) of
-      Section 2.3 states (item 1.6-56): narrower for recipients than the words
-      of item 1.6-41, still wider than ACD-1.0. Section 7.2(b) binds a secured
-      creditor once entitled to enforce, and Section 1.12 fixes a time stated by
-      reference to applying the Dedication at its first application (items
-      1.6-64 and 1.6-65). Wider for recipients than ACD-1.0. A time stated by
-      reference to applying the Dedication is, as to any material, the time it
-      was applied to that material (item 1.6-68). The same in effect as ACD-1.0,
-      which fixed no such time. A right remains a Covered Right after the
-      Dedicator ceases to hold it, and a successor is bound without becoming a
-      Dedicator (item 1.6-79). Heavier for the Dedicator than ACD-1.0, which
-      named no successors. A registered design counts as a patent, and the
-      design it protects as its claim (item 1.6-84).
+   2. Sections 1.3, 1.7, 1.12, 2.3, 2.5(b), and 7.2 (ACD-1.5 and this draft).
+      ACD-1.0's Section 8.1 granted under "every patent claim owned or
+      controlled by the Dedicator, now or in future", and its Section 2.8 bound
+      "the Dedicator's successors, assigns, heirs, and personal representatives,
+      and any person to whom a Covered Right or a patent claim in the Work is
+      transferred". Section 7.2(a) binds successors as to what they acquire from
+      the Dedicator after this Dedication is applied. Succession alone does not
+      make anyone a Dedicator. Narrower for recipients as to a successor's own
+      claims (items 1.5-3 and 1.6-79). Section 7.2(b) also binds a secured
+      creditor who becomes entitled to enforce (item 1.6-64). A Covered Right
+      remains one after the Dedicator ceases to hold it (item 1.6-79). Wider for
+      recipients. Section 1.7 defines control. The Dedicator must be able,
+      without breaching an obligation to another person or incurring a payment
+      to that person, to license a patent claim as Sections 2.3 and 2.4 state
+      or, for any other claim or right, to make the covenant in Section 2.5
+      (item 1.6-7). ACD-1.0 did not define control. Acting as a guardian or
+      shareholder alone does not suffice. The licence in Section 2.3 reaches
+      only a Patent Claim the Dedicator controls when this Dedication is applied
+      or at any later time, including when it regains control (items 1.6-20,
+      1.6-55, and 1.6-89). Section 2.5(b) covers both Patent Claims, whether
+      controlled or not, and patent claims the Dedicator is entitled to enforce.
+      For the licence and both parts of the covenant, an act Section 2.3
+      describes must be one that would infringe the claim as Section 2.3(a) or
+      (b) states. For an owned claim that meets that test but cannot be licensed
+      for want of control, recipients have only the covenant. Narrower than
+      ACD-1.0 as to such a licence. Wider for anyone who obtains, directly or
+      indirectly, anything made by such an act. The covenant protects that
+      person as to that thing (items 1.6-20 and 1.6-21, errata E91). For a claim
+      the Dedicator can enforce but does not own, it may assist the owner as
+      required by a contract it made before applying this Dedication, as that
+      contract stood when it applied this Dedication (items 1.6-41, 1.6-54, and
+      1.6-56). A claim owned at application or later remains a Patent Claim
+      after disposal. If the Dedicator owns or controls a patent application
+      when it applies this Dedication or later, a claim of a patent later
+      granted on that application is also a Patent Claim (Section 1.7, item
+      1.6-90). If only the transferee controls the resulting claim, the covenant
+      can apply under the test above without a licence from the Dedicator (see
+      item 24 below). Wider for recipients and heavier for the Dedicator.
+      Compensation while an application is pending is not named (errata E106
+      (ii)). Section 1.12 measures application separately for each material
+      (item 1.6-68 supersedes the first-application rule in item 1.6-65). Use
+      includes every act in Section 2.2 or 2.3, including distribution,
+      adaptation, and sale (item 1.6-48). A patent includes a utility model and
+      a registered design, whose protected design counts as its claim (items
+      1.5-3 and 1.6-84). Wider for recipients. The rule that a person includes
+      an entity also applies to anyone, everyone, someone, and whoever (item
+      1.6-90).
 
    3. Section 1.4 (item 1.6-31; this draft): You is every person or automated
       system, whether or not exercising a permission given here. ACD-1.0's
@@ -404,12 +397,15 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       Section 2.6 also said that no instrument, assignment, or agreement "may be
       required of them as a condition of the Contribution being accepted", so
       heavier for a contributor, of whom a term that does not restrict use of
-      the Work or of a Result may now be asked. Narrower for recipients of a
-      service that provides a copy, as to terms other than those about that copy
-      (Section 5.5(b)); Section 5.6 keeps a copy of the Work free of the terms
-      and the measures that Section 5.5 names. As to Section 2.5(d), wider for
-      recipients: ACD-1.0 had no covenant as to claims other than under Covered
-      Rights, so these exceptions limit a promise that ACD-1.0 did not make.
+      the Work or of a Result may now be asked. Narrower for recipients as to
+      service terms. For a copy of the Work the Dedicator's service provides,
+      Section 5.5(b) excludes from Section 5.1 a term limiting only the rate or
+      technical means of obtaining the copy. Other terms about the copy are not
+      excluded by Section 5.5(b) (item 1.6-90). Section 5.6 keeps the terms and
+      measures in Section 5.5 from restricting what may be done with the copy.
+      As to Section 2.5(d), wider for recipients. ACD-1.0 had no covenant as to
+      claims other than under Covered Rights, so these exceptions limit a
+      promise that ACD-1.0 did not make.
       Section 5.4 limits the names in paragraph (a) to a name used as an
       indication of origin and paragraph (b) to a false statement or
       representation that Section 6.3 describes, and places the words asked of
@@ -610,9 +606,7 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       governs (item 1.6-47); ACD-1.0's Section 16.1 example did not. The same in
       effect. The example notice says that Section 2.5(d) covenants not to
       assert some of the rights it does not grant, and use is no longer a quoted
-      term in Section 1.12 (item 1.6-60). The same in effect. Section 5.5(b)
-      keeps a term that limits only the rate or technical means of obtaining a
-      copy outside Section 5.1 (item 1.6-90).
+      term in Section 1.12 (item 1.6-60). The same in effect.
 
   29. Section 10.2 (items 1.5-16, 1.5-31, 1.6-14, 1.6-16, 1.6-23, and 1.6-24;
       ACD-1.5 and this draft): passing on or recording another person's notice,
