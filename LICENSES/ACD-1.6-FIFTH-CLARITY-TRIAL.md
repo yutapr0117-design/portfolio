@@ -852,3 +852,29 @@ Claude Duet の PR 8884 は議題 116 の採用の後（5,523）から切られ�
 **逆側**: (b) では、認証（account）や API の鍵を求める役務の規約も 5.1 に戻り、献呈者が課せない（献呈者に重い —— 1.4 の 5.2(b) と同じ重さ）。(a) は認証・鍵を残せるが +6 で、自動の手段に条件を付ける規約が残る（ドシエ）。安全のための認証（DSM 指令前文 16）も (b) では 5.1 に戻る。
 
 **採否（合議・議題 118）**: (b) を採った。
+
+## 218. T384 —— 2.3(a) の寄与の時点（T175）が一般の組み合わせの肢（T274）に掛からない（台帳 LH-132・Claude Duet の PR 8923・issue 8916・議題 119の材料・本文 28・2026-12-14）
+
+**文**: 2.3(a) *"…where the infringement is caused by subject matter in the Work, alone or combined with material with which it is designed, documented, or reasonably expected to be used, including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in;"* と、2.3 の末の時点の文 *"The material that a Contribution was submitted for inclusion in is taken as it stood when the Contribution was first included in it or, if the Contribution was never included in it, when the Contribution was submitted."*
+
+**隙**: 時点の文が固めるのは提出先の素材だけで、前の一般の肢（T274・閉じた LH-44 の根拠）に時点が無い。寄与が提出先のプロジェクトと「設計上組み合わさる」と読めば、取り込みの後に育ったプロジェクトまで寄与者の特許の許諾が届く読みが立ち、9.1 は受け手に広い側へ傾く（Duet の PR 8923 が CHANGES 1.6-1 に開示した）。
+
+**形**:
+- (A) ドシエ: 寄与のときの相手を提出先の素材だけにする 1 文を足す（+7 前後・Apache-2.0 §3 の形）。
+- (A′) **本文 —— 足さずに書き換えて閉じる**: (a) の *", including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in"* を外し、末の時点の文を *"Where the Work is a Contribution, the only material in paragraph (a) is the material it was submitted for inclusion in, taken as it stood when the Contribution was first included in it or, if the Contribution was never included in it, when the Contribution was submitted."* に替える（**−9**）。
+- (A″) (A′) の末を *"…as it stood when the Contribution was first included in it or, if never included, when submitted."* に詰める（**−18**）。
+- (B) 時点を一般の肢にも掛ける（ドシエ・逆側: 最初に取り込まれた時が無い素材で読みが増える）。
+
+**語数**: 議題 118 の採用の後の草案（5,490）に当てて、(A′) −9・(A″) −18。
+
+**詰め直し**: (A) は足して閉じる。(A′) は (a) の *including …* の句が時点の文と同じ相手（提出先の素材）を 2 度名指していたのを 1 か所にまとめ、限りの語（*the only material*）を入れて閉じる —— オーナーの物差し（同じ効果なら短い方）に沿い、隙も閉じる。
+
+**掛かり先**: (A′) *the only material in paragraph (a)* は、寄与のときの (a) の組み合わせの相手の全部を提出先の素材に限る —— 一般の肢（*designed, documented, or reasonably expected to be used*）は寄与でない Work にだけ残る。*taken as it stood when …* は前の文と同じ時点。(A″) の *if never included, when submitted* は主語の省略（*the Contribution was*）を読み手が補う —— 割れは小さいが、逐条の読みに頼る。
+
+**504**: LH-44（T274 の根拠 —— 寄与でない Work の一般の肢は残るので閉じたまま）・LH-132（閉じる）—— 機械層が当て直す。
+
+**ドシエの当て直し**: 
+
+**本文の推し**: (A′)（−9）。(A″) は −9 の上乗せだが省略の読みが増える。
+
+**逆側**: 寄与が提出先のほかに「設計上組み合わさる」素材（たとえば寄与が別のライブラリと組み合わせる前提で書かれた場合）が、寄与者の特許の許諾から外れる —— 受け手に狭い（ドシエの (A) と同じ逆側・Apache-2.0 §3 も提出先の Work に限る）。Chestek 氏 2025-02-14（個人の立場）が「寄与の時点に許諾したものに限る」形を OSI が受け入れる形として挙げた（`review-readings-8.md` §1.524 —— Duet の PR 8923 が引く）。
