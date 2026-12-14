@@ -668,5 +668,5 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 5.5(b): only a term limiting the rate of obtaining a copy of the
       Work is outside Section 5.1 (trial T383). (-3 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5586 words, 54 clauses.
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5490 words, 55 clauses.
       Both are counted from the title, below the separator line.
