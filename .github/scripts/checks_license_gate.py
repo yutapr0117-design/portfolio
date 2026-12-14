@@ -172,6 +172,14 @@ def run(ctx):
     _bad504b += report_selftest_errors()
     from _lib_gate_pin import marker_selftest_errors
     _bad504b += marker_selftest_errors()  # 区切りと印の数え方 (2026-12-03・PR 5206 の書き直し)
+    import doctest as _dt504p
+    from _lib_gate_pin import pin_blockers as _pb504
+    from pathlib import Path as _P504p
+    _r504p = _dt504p.DocTestRunner(verbose=False)
+    for _t504p in _dt504p.DocTestFinder().find(_pb504, "pin_blockers", globs={"pin_blockers": _pb504, "Path": _P504p}):
+        _r504p.run(_t504p, out=lambda _s: None)
+    if _r504p.failures:
+        _bad504b.append("GATE-PIN を打たない理由 (台帳の開いている行・議題 120) の自己検査が外れた")
     from _lib_gate_pin import must_say_selftest_errors
     _bad504b += must_say_selftest_errors()  # 門の文の必須の句を版によらない形で (2026-12-04・1.6 の門の文)
     import doctest

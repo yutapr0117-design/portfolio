@@ -595,6 +595,14 @@ _MUTATIONS_TAIL.append({
     "replace": "in breach of Section 2.5, 5.2, 5.3, or 5.6, or for a",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 504b: GATE-PIN を打たない理由から台帳の開いている行を外す —— 開いている隙を残したまま門の本文を固定する形"
+            " (2026-12-14・議題 120。pin_blockers の doctest が落ちて 504b の自己検査が名指す)",
+    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
+    "find": "if \"_bad\" not in r and r[\"状態\"].startswith(\"開いている\")},",
+    "replace": "if \"_bad\" not in r and r[\"状態\"].startswith(\"開いていない\")},",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

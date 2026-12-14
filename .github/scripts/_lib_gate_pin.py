@@ -415,6 +415,36 @@ def gate_problems(v: str, today: datetime.date | None = None) -> list[str]:
     return bad
 
 
+def pin_blockers(licenses: Path, v: str) -> list[str]:
+    r"""GATE-PIN を打たない理由 (議題 120・2026-12-14・ドシエの発議): 台帳の「開いている」行が在れば、その LH の番号を名指す。
+    門は本文を固定して 7 日後に 1 回だけ読むので、開いている隙を残したまま固定すると、閉じる便が本文を動かした日に固定が崩れる
+    (読み直しは 1 回だけ —— 議題 31)。台帳の無い版は止めない。
+
+    >>> import tempfile
+    >>> h = "| LH | 型 | 条 | 隙 | 発見元 | 法域 | 一次の法源 | 案 | 状態 |\n|---|---|---|---|---|---|---|---|---|\n"
+    >>> r = lambda n, s: f"| LH-{n} | L1 | 1.1 | x | y | 全般 | — | — | {s} |\n"
+    >>> with tempfile.TemporaryDirectory() as td:
+    ...     L = Path(td)
+    ...     a = pin_blockers(L, "9.6")
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text(h + r(1, "残る（政策で残す）") + r(2, "閉じた（効果が 1 つに決まる）"))
+    ...     b = pin_blockers(L, "9.6")
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text(h + r(1, "開いている") + r(3, "開いている（起草の問い）"))
+    ...     c = pin_blockers(L, "9.6")
+    >>> a, b
+    ([], [])
+    >>> c
+    ['台帳の開いている行 2 (LH-1・LH-3) —— 閉じてから GATE-PIN を打つ (議題 120)']
+    """
+    if not (licenses / f"ACD-{v}-LEGAL-HOLES.md").exists():  # 台帳の無い版 (と台帳の道具を持たない作り物の木) は止めない
+        return []
+    from _lib_legal_holes import ledger_paths, ledger_text, rows
+    if not ledger_paths(licenses, v):
+        return []
+    ids = sorted({r["LH"] for r in rows(ledger_text(licenses, v)) if "_bad" not in r and r["状態"].startswith("開いている")},
+                 key=lambda x: int(x[3:]))
+    return [f"台帳の開いている行 {len(ids)} ({'・'.join(ids)}) —— 閉じてから GATE-PIN を打つ (議題 120)"] if ids else []
+
+
 def repin(today: datetime.date | None = None) -> str:
     """印の 4 つの sha と since を、いまの草案・一覧・文で書き直す (動かした日に数え直す)。結果が在れば書き直さない。"""
     d = working_draft()
@@ -424,6 +454,9 @@ def repin(today: datetime.date | None = None) -> str:
     r = RESULT.search(t)
     if r and r["date"]:
         raise SystemExit("結果 (GATE-RESULT) が在る。読みは 1 回だけなので、数え直さない")
+    blockers = pin_blockers(d.parent, v)
+    if blockers:
+        raise SystemExit("GATE-PIN を打たない: " + " / ".join(blockers))
     p = PIN.search(t)
     now = current(v, t)
     day = (today or datetime.datetime.now(datetime.timezone.utc).date()).isoformat()
