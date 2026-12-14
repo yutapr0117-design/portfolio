@@ -514,3 +514,303 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 | 206 | T375 (a) | 1.12 | +6 | 採る（LH-117・E106 を閉じる） |
 
 採るで +25 → 5,548 語（余白 96）。議題 116 で 117 語を詰めた後に、開示に回した 3 件のうち語で閉じられるものを閉じる —— オーナーの物差し（同じ効果なら短い方）は、効果が違う所（隙を閉じる語）には当たらない。足す 3 件は、どれも「詰め直し」の欄で書き直しの形（17 か所の置き換え・+26 の形）より短い。
+
+## 208. T376 —— Work・派生物・Result の並びを 1 つの定義に（Claude Duet の構造の書き直し・議題 118の材料・本文 28・2026-12-14）
+
+**文**: 1.13（新）・2.3・2.4・2.6・4.1・4.4・7.4・9.1（2 か所）
+
+**形**: 前 *"the Work, anything derived from it, or any Result"*（8 か所・2.3 は *and*・2.4・2.6・7.4 は *a Result*）→ 後 1.13 *"\"Covered Material\" means the Work, anything derived from it, and any Result."* と、8 か所の *Covered Material*。2.4 の *any of those things* は *any of it*。
+
+**語数**: −44（定義 +12・条番号 +1・8 か所で −57）
+
+**詰め直し**: 同じ 3 つの並びを 8 か所で書いていた（議題 86 の A が 2.4・2.6 の並びを揃え、議題 113 の T346 が 4.1 の gap を広げた —— どれも「同じ並び」を求めた語）。定義 1 つにすれば、並びが条ごとにずれる余地（LH-129 の型）が無くなる。
+
+| 隙 | 前の文 | 後の文 | 効果が保たれる理由 |
+| :-- | :-- | :-- | :-- |
+| LH-129（4.1・4.4・5.1 ↔ 2.3・2.4・9.1） | 4.1 「in respect of the Work, anything derived from it, or any Result」 | 4.1 「in respect of Covered Material」 | 定義の中身は前の並びと同じ 3 つ。条ごとに並びを書かないので、ずれが生まれない |
+| LH-5（2.4 ↔ 2.6） | 2.6 「anyone who receives the Work, anything derived from it, or a Result」 | 2.6 「anyone who receives Covered Material」 | 2.4・2.6・7.4 が同じ語を使う（議題 86 の A の目的を語で保つ） |
+| LH-57（9.1 ↔ 2.3・2.4） | 9.1 「As to the Work, anything derived from it, or any Result」 | 9.1 「As to Covered Material」 | 解釈の規則の届く範囲は同じ 3 つ |
+
+**反例（本文の当て）**: (1) *anything derived from it* の *it* が定義の中で Work を指すか —— 定義の文の中で直前の名詞は Work だけで割れない。(2) 1.3 の「献呈者ごとの Work」—— 定義は *the Work* を使うので献呈者ごとに読む。(3) 5.1 の *any Result by reason of its being a Result* は限りが違うので寄せない（そのまま）。(4) 2.3(a) の *as to the Work or anything derived from it*（Result を含まない）は寄せない。 (5) 2.6・7.4 の *receives Covered Material* が三つ全部を受けた者に限る読み —— *material* は数えない名詞で、定義の *and* は名指す物の集まりを作るので、そのどれかを受ければ Covered Material を受けたことになる（CC BY 4.0 の *Licensed Material* と同じ型）。1.12 の *The singular includes the plural* もこの向き。読みの冊の 1.13（新設） の行に書いた。
+
+**逆側**: 読み手は 1.13 を引かないと Covered Material に Result が入ると分からない。定義語が 12 から 13 に増える。Covered Rights と語が似る。
+
+**採否（合議・議題 118の材料）**: 未決。
+
+**本文の照らし（議題 118・2026-12-14）**: 1.13 *Covered Material* が 2.3・2.4・2.6・4.1・4.4・7.4・9.1 の並びを受ける。議題 116 の T346 で揃えた *the Work, anything derived from it, or any Result* の型を 1 語の定義に替える —— 外向きの文書と逐条が引く並びの語（UNIQUE-READING・FAQ）を同じ commit で直す要がある。
+
+## 209. T377 —— 授権の句を 1.12 の 1 文に（Claude Duet の構造の書き直し・議題 118の材料・本文 28・2026-12-14）
+
+**文**: 1.12（新しい文）・1.3・1.11・10.2（2 か所）・10.4（2 か所）
+
+**形**: 後 1.12 *"An act done with a person's authority is also that person's act."* を足し、次を消す —— 1.3 「A person applies this Dedication when it is applied by that person or with that person's authority.」・1.11 「, and as to any person with whose authority that person marks it」・10.2 「, or another with that person's authority,」と T365 の「In Section 10.2, a notice placed with a Dedicator's authority is placed by that Dedicator.」・10.4 「on whose authority, the submitter's own included, a Contribution is submitted」→「who submits a Contribution」と「, or another with that person's authority,」。
+
+**語数**: −51（+12・−63）
+
+**詰め直し**: T221・T256・T313・T321・T327・T338・T365・T366 が、授権の語の無い条の反対解釈（LH-83・LH-121 の型）を 1 か所ずつ閉じてきた。一般の規則 1 文なら、授権の語を持たない条が残らない —— 反対解釈の型そのものが消える。
+
+| 隙 | 前の文 | 後の文 | 効果が保たれる理由 |
+| :-- | :-- | :-- | :-- |
+| LH-41（1.3・10.3 ↔ 10.4・職務著作と授権） | 1.3 「A person applies this Dedication when it is applied by that person or with that person's authority.」 | 1.12 「An act done with a person's authority is also that person's act.」 | 従業員が使用者の授権で置いた通知は使用者の適用 —— 1.12 が全ての行為に掛ける |
+| LH-83（10.2 ↔ 1.3） | 10.2 「In Section 10.2, a notice placed with a Dedicator's authority is placed by that Dedicator.」 | 1.12 の同じ文 | 狭い通知・救う文の全部に授権の者が入る。10.2 だけの規則でなくなり、他の条との差も無い |
+| LH-121（10.2 の救う文） | 同上 | 同上 | 同上 |
+| LH-105・LH-130（1.11 ↔ 10.4） | 1.11 「is excluded as to that person, and as to any person with whose authority that person marks it」 | 1.11 「is excluded as to that person」と 1.12 | 授権で付けた印は授権した者の印でもある —— 外れるのは印を付けた者と授権した者で同じ |
+| LH-9・LH-71（10.4・寄与の適用） | 10.4 「Each person on whose authority, the submitter's own included, a Contribution is submitted applies」 | 10.4 「Each person who submits a Contribution applies」と 1.12 | 授権した者も提出した者（1.12）。提出した本人も入る |
+
+**反例（本文の当て）**: (1) 授権の無い第三者の漏洩 —— 1.12 は授権のある行為だけを帰すので、10.2 の *only when that person makes* は前と同じく漏洩を適用にしない。(2) 6.1 の *the Dedicator's own supply* —— 代理人の供給も献呈者の供給と読める。前の語でも代理の法で同じに読めるが、語の上で受け手に広がる側の 1 点として記す。(3) 4.1 の *litigation by You* —— 代理人の訴えも You の訴え（許しは縮まないので影響なし）。(4) 1.4 の自動の系の文は別の規則のまま。 (5) 許しを「授権」と読む読み —— 2.2 の許しで受け手が渡す行為を「献呈者の授権による行為」と読み、献呈者がその都度適用したと数える読み。*authority* は代理の語で、許し（licence）とは別の語であること、10.2 の *Neither passing on or recording another person's notice … applies it to anything* が渡す行為を名指して外していることで閉じる。前の 1.3・10.2・10.4 も同じ *authority* の語だったので、この読みの強さは前と同じ。広がったのは掛かる条の数で、2.5・5.x の約束では代理人の主張も献呈者の主張になる（受け手に有利な側）。
+
+**逆側**: 1.12 は全ての条に掛かる一般の規則なので、10.2・10.4 だけを読む人は授権の者が入ると条の中では見えない。
+
+**採否（合議・議題 118の材料）**: 未決。
+
+**本文の照らし（議題 118・2026-12-14）**: **Hermes の反例（PR 8886・jurisdictions §7）**: 著作権の語で *authorise* は「行為をする権利を与える」こと（英 CDPA 16 条 2 項・CBS v Amstrad を引く Newzbin [2010] EWHC 608 (Ch) 89〜90 段落）。1.12 の *"An act done with a person's authority is also that person's act"* をこの語で読むと、2.2 の許しの内で受け手がした行為が献呈者の行為にもなり、献呈者自身の 5.1・3.1 の違反として 8.2(c) で制限の外に出る読みが立つ —— 前の語では授権が掛かるのは適用・印・提出だけだった。**本文の推し**: 一般の文にするなら、掛かる行為を「適用・印・提出・通知を置くこと」に限る語が要り、−51 の多くが戻る —— 変えない向き（合議で）。**議題 117 との重なり**: 1.12 は議題 117 の T373（*and so do "anyone" …*）と同じ段 —— 3 方向で重ねると衝突 1 で、両方の語を残せる。
+
+## 210. T378 —— 履行の命令を制限しない、を 8.2 の 1 文に（Claude Duet の構造の書き直し・議題 118の材料・本文 28・2026-12-14）
+
+**文**: 8.2（新しい段）・2.5(a)・7.6・10.4
+
+**形**: 後 8.2 の (c) の後に *"Section 8.2 does not limit an order to perform a covenant or undertaking in this Dedication."* を置き、2.5(a) 「That undertaking is subject to Section 8.2, which does not limit an order to perform it」・7.6 「is subject to Section 8.2, which does not limit an order to perform it, and」・10.4 「is subject to Section 8.2, which does not limit an order to perform it,」を消す。
+
+**語数**: −29（+16・−45）
+
+**詰め直し**: T266・T309・T333 が約束ごとに同じ従属の文を足した。2.5(a) に無かった時に反対解釈（LH-103）が立った —— 8.2 の 1 文なら全ての約束に掛かり、足し忘れの型が消える。
+
+| 隙 | 前の文 | 後の文 | 効果が保たれる理由 |
+| :-- | :-- | :-- | :-- |
+| LH-103（2.5(a) の示す約束 ↔ 7.6・10.4・8.2(c)） | 2.5(a) 「That undertaking is subject to Section 8.2, which does not limit an order to perform it」 | 8.2 「Section 8.2 does not limit an order to perform a covenant or undertaking in this Dedication.」 | 損害の責任は 8.2 に入り（前と同じ）、履行の命令は 8.2 の外（前と同じ）。約束ごとの書き分けが無くなる |
+| LH-38・LH-106・LH-130（10.4 の示す約束） | 10.4 「That undertaking binds that Dedicator, is subject to Section 8.2, which does not limit an order to perform it, does not require」 | 10.4 「That undertaking binds that Dedicator, does not require」と 8.2 の文 | 同上。身元の限りと「他の者に何も課さない」は 10.4 に残る |
+| LH-69 の周り（7.6） | 7.6 「That covenant is subject to Section 8.2, which does not limit an order to perform it, and does not require」 | 7.6 「That covenant does not require」と 8.2 の文 | 同上。身元の限りは 7.6 に残る |
+
+**反例（本文の当て）**: (1) 8.2(c) が名指す約束（2.5・3.1・5.1・5.2・5.3・5.6・7.5）—— 違反の責任はもともと 8.2 の外なので、命令の文が増えても効果は変わらない。(2) 身元の限りを 8.2 へ一般に寄せる形は採らない —— 2.5(a) の団体の名にまで限りが及び、受け手の側が狭まる（§215 の表）。(3) 「命令」がどの法域の救済かは前と同じ語（法の層）。
+
+**機械層**: 468ab・468ah の道具（`scan_draft_ambiguity.py` の limiter_gaps・affirmative_promises）は、同じ節の一般の文（*Section 8.2 does not limit an order to perform a covenant or undertaking*）を約束の側の従属の文と同じに読む（doctest を足した）。
+
+**逆側**: 約束の文だけを読む人には、8.2 が損害の責任を限ることが見えない（8.2 は全ての責任に掛かるので前も同じ）。
+
+**採否（合議・議題 118の材料）**: 未決。
+
+**本文の照らし（議題 118・2026-12-14）**: **ドシエの反例**: 2.5(a) の示す約束は草案が *undertaking* と呼び、7.4 が covenant と並べ分ける（議題 116 の T368 で 8.2(c) の (c) を採った理由の 1 つ）。8.2 の 1 文に寄せると、*That undertaking is subject to Section 8.2* の名指しが消え、7.4・8.2(c) の covenant / undertaking の読みを当て直す要がある。
+
+## 211. T379 —— 7.4 の約束の条番号の列（Claude Duet の構造の書き直し・議題 118の材料・本文 28・2026-12-14）
+
+**文**: 7.4
+
+**形**: 前 「the covenants in Sections 2.5, 3.1, 5.1, 5.2, 5.3, 5.6, 7.5, and 7.6, and the undertakings in Sections 2.5(a) and 10.4, as intended beneficiaries」 → 後 「every covenant and undertaking in this Dedication as an intended beneficiary」
+
+**語数**: −13
+
+**詰め直し**: 約束を足すたびに列を直す必要があった（T209・T309 が足した）。いまの列は草案の約束の全部と一致する（2.5・3.1・5.1・5.2・5.3・5.6・7.5・7.6 と 2.5(a)・10.4 の示す約束）—— 「全ての約束」と言えば効果は同じで、足し忘れ（LH-103 の 7.4 の面）が起きない。
+
+**反例（本文の当て）**: 列の外の約束が草案に無いことを確かめた（*covenant*・*will*・*undertak* の全数）。468ab の道具は 7.4 の列から 3.1 の約束を拾っていた —— 列が無くなっても、3.1 は 8.2(c) が名指し、*will make none* は affirmative_promises が拾う。
+
+**逆側**: どの約束に依拠できるかを、読み手は本文の全部から拾う。
+
+**採否（合議・議題 118の材料）**: 未決。
+
+**本文の照らし（議題 118・2026-12-14）**: 7.4 の列を *every covenant and undertaking* にすると、議題 117 の T371 で 3.1・5.6 に covenant の語を置いた理由（7.4 と 8.2(c) の名指しの名詞）が 7.4 の側では要らなくなる —— 8.2(c) の (c) の列は条番号のまま残るので、T371 は無駄にならない。
+
+## 212. T380 —— 署名の採用の限りの句を 2.7 の列へ（Claude Duet の構造の書き直し・議題 118の材料・本文 28・2026-12-14）
+
+**文**: 2.7・10.2・10.4
+
+**形**: 2.7 の列に *adoption* を足し、10.2 「The Dedicator adopts such a notice as the Dedicator's signature, to the fullest extent the law permits.」・10.4 「…as that person's signature, to the fullest extent the law permits.」の限りの句を消す。
+
+**語数**: −13（+1・−14）
+
+**詰め直し**: 2.7 は列の各物を *to the fullest extent the law permits* で与える。署名の採用を列に入れれば、同じ句を 2 か所で言わずに済む。
+
+| 隙 | 前の文 | 後の文 | 効果が保たれる理由 |
+| :-- | :-- | :-- | :-- |
+| LH-71（寄与の書面と署名・残る） | 10.4 「as that person's signature, to the fullest extent the law permits」 | 10.4 「as that person's signature」と 2.7 の *adoption* | 限りは 2.7 が同じ語で与える。法の層の残りは変わらない |
+| LH-42（署名の無い通知・残る） | 10.2 「as the Dedicator's signature, to the fullest extent the law permits」 | 10.2 「as the Dedicator's signature」と 2.7 | 同上 |
+
+**反例（本文の当て）**: 2.7 の *given in its own right … whether or not another is effective* が採用にも掛かる —— 採用が他の文と独立に立つのは前の読みと同じ向き（署名の採用が無効でも許しは残る）。5.3 の禁反言・7.2 の拘束・7.4 の依拠は列に入れない（*given* の目的語にならない —— そのまま）。
+
+**逆側**: 10.2・10.4 だけを読む人に限りが見えない。
+
+**採否（合議・議題 118の材料）**: 未決。
+
+**本文の照らし（議題 118・2026-12-14）**: **ドシエの反例（議題 108 の T170）**: 2.7 の列に *adoption* を足すと、議題 108 で *To the fullest extent the law permits* を 2.7 に寄せた時に採らなかった型（*given* が合わない語）と同じ問いが立つ —— 署名の採用は「与える」ものでない。
+
+## 213. T381 —— 8.1 の保守の義務の否認（Claude Duet の構造の書き直し・議題 118の材料・本文 28・2026-12-14）
+
+**文**: 8.1 の末文
+
+**形**: 前 「To the fullest extent the law permits, the Dedicator has no duty to maintain」 → 後 「The Dedicator has no duty to maintain」
+
+**語数**: −7
+
+**詰め直し**: 義務の否認は 2.7 の *disclaimer* で、2.7 が同じ限りで与える。大文字の否認（8.1・8.2 の頭）は目立たせる語なので残す。
+
+**反例（本文の当て）**: LH-45（8.1 ↔ 5.3・7.1）の根拠は 8.1 の第 2 文で、この句ではない。*no duty* を否認と読まない読み（義務の不在の宣言）でも、法が義務を課す所では 9.2 の改め方が同じ限りに縮める。
+
+**逆側**: 末文が限りを持たないので、強行法の義務まで否認すると読まれる余地を 2.7 と 9.2 に頼る。
+
+**採否（合議・議題 118の材料）**: 未決。
+
+**本文の照らし（議題 118・2026-12-14）**: 8.1 の *To the fullest extent the law permits*（議題 113 の T351）を 2.7 に任せる —— T351 を足した理由（外の PR 8749）と逆向きの詰め。
+
+## 214. T382 —— 1.5 の *now or in future*（候補）（Claude Duet の構造の書き直し・議題 118の材料・本文 28・2026-12-14）
+
+**文**: 1.5
+
+**形**: 前 「confers on an author or performer, now or in future.」 → 後 「confers on an author or performer.」
+
+**語数**: −4
+
+**詰め直し**: 1.12 の *a law includes that law as amended or replaced* が将来の法を受けると読めるので候補にした。
+
+**反例（本文の当て）**: errata E50 —— 1.6 が時の語を持ち 1.5 が持たないと、反対解釈で人格権の定義が今の権利に止まる。T356 で 1.6 の *now or in future* は落ちたが、1.6 には *holds or may come to hold* と *whether or not presently known or subsisting* が残る。1.5 から落とすと E50 の型が戻る。
+
+**本文の推し**: 採らない（閉じた隙を開ける）。
+
+**本文の照らし（議題 118・2026-12-14）**: 変えない（Duet も同じ推し —— errata E50 を開き直す）。
+
+## 215. 構造の書き直しの全体と、−2,000 語に届かない分（議題 118の材料・本文 28・2026-12-14）
+
+
+**同じ議題 117 の §202〜§207（T371〜T375）との関係**: 互いに独立に採れる。T379 で 7.4 の条の列が消えるので、T371（3.1 に *covenant* の語）の理由のうち 7.4 の側は消え、8.2(c) の *a covenant in Section 3.1* の側は残る。T372（10.5）は触らない条。T373 と T375 は 1.12 に語を足し、T377 も 1.12 に 1 文を足すので、両方を採るなら本文の役が 1.12 の並びを 1 つの commit で決める。T374（5.5(b)）は触らない条。§207 の推しの組（+25）と合わせると 5,366 + 25 = 5,391 語の見込み（測っていない・語の置き場が重ならない前提）。
+**数**: 5,523 → 5,366（−157・T376〜T381）。45 語を超える文を新しく作っていない（8.2 の新しい文は 16 語、1.12 の文は 12 語）。
+
+**Check の固定値の新旧（道具の値・効果を保つ書き直し）**:
+
+| Check | 前 | 後 |
+| :-- | :-- | :-- |
+| 468u §2.3 | 「otherwise practise or transfer the Work, anything derived from it, and any Result」 | 「otherwise practise or transfer Covered Material」 |
+| 468u §2.6 | 「anyone who receives the Work, anything derived from it, or a Result」 | 「anyone who receives Covered Material」 |
+| 468u §10.4 | 「That undertaking binds that Dedicator, is subject to Section 8.2, which does not limit an order to perform it, does not require …」 | 「That undertaking binds that Dedicator, does not require …」 |
+| 468u（新） | —— | §8.2 の一般の文・§1.12 の授権の文・1.13（新設） の定義 |
+| 468d gap 4 | 「… upon You in respect of the Work, anything derived from it, or any Result」 | 「… upon You in respect of Covered Material」 |
+| 468ab・468ah | 約束の側の *That covenant is subject to Section 8.2* か 8.2(c) の名指し | それに加え、同じ節の *Section 8.2 does not limit an order to perform a covenant or undertaking* |
+
+**−2,000 語に届かない理由（実数）**: 1.5 → 1.6 の +2,044 語（議題 116 の後）のうち、CHANGELIST の主表で「草案へ入れた」行の語を、その行の T を名指す台帳の行に割ると（同じ行の T は等分、1 つの T を複数の LH が名指すときも等分）、閉じた隙 82 行に 1,560 語、残る行 28 行に 503 語、どの行にも当たらない T に −15 語が当たる。−2,000 語（3,523 語・1.5 より +44）にするには、閉じた隙の 1,560 語のうち 1,400 語前後を消すことになり、構造の書き直し（−157）の後でも、閉じた隙のほぼ全部を開ける。この冊の書き直しは閉じた隙を 1 つも開けない範囲で −157 で止まった。
+
+**閉じた隙ごとの語（議題 116 の後の main・多い順・概数）**:
+
+| 隙 | 条 | 語 |
+| :-- | :-- | --: |
+| LH-64 | 2.4 ↔ 7.1・10.1（適用の時点と公表） | 84 |
+| LH-41 | 1.3・10.3 ↔ 10.4 | 65 |
+| LH-93 | 2.5(a) 末文 ↔ 10.1 の例 | 65 |
+| LH-28 | 1.7 *at the time in question* ↔ 2.4・4.1 | 63 |
+| LH-69 | 7.2(b)・7.5・2.3 | 62 |
+| LH-106 | 10.4 第 3 文 ↔ 1.12・1.7・2.3・7.2(b) | 38 |
+| LH-130 | 10.4 ↔ 1.11 | 37 |
+| LH-34 | 3.1 ↔ 10.2 | 36 |
+| LH-110 | 5.6 末文 ↔ 7.2(b)・7.5 | 36 |
+| LH-37 | 8.2(c) ↔ 5.1 | 36 |
+| LH-103 | 2.5(a) 末（示す約束） ↔ 7.6・10.4・8.2(c)・7.4 | 35 |
+| LH-105 | 1.11 ↔ 10.4 | 34 |
+| LH-107 | 1.6 ↔ 1.7 末文・2.5(a) | 33 |
+| LH-82 | 7.5 ↔ 7.2(b)・2.5(d) | 33 |
+| LH-108 | 2.1 | 33 |
+| LH-38 | 10.4 ↔ 4.1 | 31 |
+| LH-114 | 5.6 末文 ↔ 7.5・7.2(b)・8.2(c) | 31 |
+| LH-33 | 5.4(b) ↔ 6.3 | 30 |
+| LH-122 | 7.2(b)・7.5 ↔ 2.5(b) | 28 |
+| LH-85 | 2.5 末文（T232 の限り） | 28 |
+| LH-51 | 1.7 *owns* ↔ *controls* | 27 |
+| LH-13 | 9.1・9.2 | 27 |
+| LH-31 | 2.4 ↔ 1.3・1.6・10.3 | 26 |
+| LH-92 | 2.5 柱書・2.1・2.7 | 26 |
+| LH-45 | 8.1 ↔ 5.3・7.1 | 25 |
+| LH-116 | 4.2 | 24 |
+| LH-27 | 2.5(d)・6.1 ↔ 7.2(b) | 24 |
+| LH-75 | 6.1 ↔ 2.3・2.5(b) | 24 |
+| LH-129 | 4.1・4.4・5.1 ↔ 2.3・2.4・9.1 | 23 |
+| LH-79 | 10.4 ↔ 1.11 | 21 |
+| LH-86 | 2.5(b) 第 2 の肢 | 20 |
+| LH-123 | 1.11 | 19 |
+| LH-72 | 10.2 | 18 |
+| LH-73 | 10.2 ↔ 4.4・1.11 | 18 |
+| LH-44 | 2.3(a) | 18 |
+| LH-127 | 5.6 末文 | 17 |
+| LH-43 | 5.5(b)・5.6 ↔ 5.2 | 16 |
+| LH-67 | 1.7・2.3・2.5(b) | 15 |
+| LH-124 | 1.6・1.12 | 15 |
+| LH-97 | 10.4 ↔ 10.2 | 14 |
+| LH-76 | 8.1 ↔ 8.2・5.4(c) | 14 |
+| LH-100 | 7.2(b) | 14 |
+| LH-121 | 10.2 | 13 |
+| LH-74 | 1.11 | 13 |
+| LH-83 | 10.2 ↔ 1.3 | 13 |
+| LH-94 | 1.12 末文 ↔ 10.2・2.4・2.5・2.1 | 12 |
+| LH-111 | 4.2 | 12 |
+| LH-99 | 5.4(a) | 11 |
+| LH-2 | 10.4 ↔ 10.2 | 11 |
+| LH-90 | 10.1 の例 | 11 |
+| LH-20 | 1.11 | 11 |
+| LH-118 | 5.4(a) ↔ 5.1 | 11 |
+| LH-104 | 5.6 第 3 文 ↔ 2.5(c)・2.6・2.5(d) | 11 |
+| LH-29 | 5.5(a) ↔ 2.2・2.4・2.5(a)・1.9 | 11 |
+| LH-81 | 2.4 | 10 |
+| LH-30 | 2.2 ↔ 2.5(a)・2.5(d)・5.4(d) | 10 |
+| LH-39 | 6.1 ↔ 10.3・10.5 | 10 |
+| LH-40 | 1.3 ↔ 7.2 | 9 |
+| LH-57 | 9.1 ↔ 2.3・2.4 | 9 |
+| LH-35 | 10.2 ↔ 10.4 | 8 |
+| LH-78 | 2.6 末文 ↔ 1.2 | 8 |
+| LH-112 | 1.11 ↔ 10.4 | 8 |
+| LH-119 | 5.4(c) | 8 |
+| LH-3 | 1.7 第 2 文 ↔ 2.5(d)・5.4・8.2(c) | 7 |
+| LH-36 | 10.1 の通知の例 ↔ 5.4(a) | 7 |
+| LH-66 | 1.4 ↔ 2.2・2.4・2.5 | 6 |
+| LH-14 | 1.4・2.5 | 6 |
+| LH-125 | 5.1 ↔ 4.1・8.2(c) | 6 |
+| LH-53 | 2.1（放棄の時の範囲） | 5 |
+| LH-5 | 2.4 ↔ 2.6（7.4 は 2.4 を指す） | 5 |
+| LH-89 | 2.5 末文の位置 | 4 |
+| LH-113 | 5.6 第 3 文 ↔ 5.5(a) | 4 |
+| LH-80 | 5.4(d) | 3 |
+| LH-19 | 5.4(a)・6.2 | 3 |
+| LH-128 | 5.4(a) ↔ 2.5(b) | 2 |
+| LH-50 | 全体（語形の揺れ） | 2 |
+| LH-26 | 6.5 ↔ 6.1・6.4 | 1 |
+| LH-101 | 6.1 第 1 文 | 1 |
+| LH-23 | 2.7・7.2 柱書・8.2 | 1 |
+| LH-87 | 8.2(a) | -2 |
+| LH-32 | 2.3(a) ↔ 2.3(b) | -2 |
+| LH-96 | 1.11 | -2 |
+
+**残る行（語で閉じない / 政策で残す）の語**:
+
+| 行 | 条 | 語 | 状態 |
+| :-- | :-- | --: | :-- |
+| LH-8 | 4.2・2.4・7.2(b)・8.2(c)・7.5 | 77 | 残る（語で閉じない: 後の権利者を縛るか |
+| LH-65 | 5.2（技術的手段と別の権利管理情報） | 59 | 残る（語で閉じない: 日 著作権法 11 |
+| LH-9 | 10.4・1.11・10.2 | 55 | 残る（語で閉じない: 約款の組み入れと不 |
+| LH-6 | 2.5(c)・2.6・7.2(c)・4.2・10.1 | 36 | 残る（語で閉じない: 人格権の核は法域の |
+| LH-88 | 4.2（申込み） | 36 | 残る（語で閉じない: 米のコモン・ローは |
+| LH-70 | 4.2・2.4・2.2 | 36 | 残る（語で閉じない: 最初の使用の前と、 |
+| LH-7 | 2.4・7.1・2.5・5.3・2.1・2.2・4.1・7.5 | 27 | 残る（語で閉じない: 無償の許しの撤回と |
+| LH-42 | 10.1・2.2・2.6・10.2 | 26 | 残る（語で閉じない: 英 CDPA 87 |
+| LH-22 | 9.1・2.2 | 24 | 残る（語で閉じない: 目的譲渡の原則は許 |
+| LH-117 | 1.7・2.3・2.5(b)・7.2(b)・7.5 | 14 | 残る（政策で残す: 語数の上限・erra |
+| LH-71 | 1.11・10.2・10.4 | 13 | 残る（語で閉じない: 特別の方式〔印 3 |
+| LH-46 | 5.5(a)・5.6 | 12 | 残る（語で閉じない: 他の権利者のデータ |
+| LH-68 | 1.6・2.1・2.2・7.3・1.3・2.3・10.4 | 11 | 残る（語で閉じない: 共有の著作権と特許 |
+| LH-98 | 4.1 | 10 | 残る（政策で残す: 4.1 の参照を変え |
+| LH-109 | 10.3・10.6・10.7 | 10 | 残る（政策で残す: 本文の作者と Ste |
+| LH-1 | 2.5(d) 末文 ↔ 6.1 第 2 文・6.4 | 9 | 残る（政策で残す: 承認済みの lice |
+| LH-12 | 8.1・8.2・4.2 | 8 | 残る（語で閉じない: 消費者への全部の免 |
+| LH-77 | 2.6 | 8 | 残る（政策で残す: 予見の有無を問わない |
+| LH-25 | 人格・プライバシー（1.6・2.5(d)・5.4(a)・6.2・6.3・6.4・ | 8 | 残る（政策で残す: 同じ事柄を扱う条の組 |
+| LH-4 | 5.2（2 か所）・7.1 | 7 | 残る（政策で残す: made avail |
+| LH-18 | 2.1・2.5(a) | 5 | 残る（語で閉じない: 法が放棄を許さない |
+| LH-84 | 8.1 ↔ 8.2 | 4 | 残る（政策で残す: 保証の否認は献呈者が |
+| LH-102 | 2.1・2.2・7.6 | 4 | 残る（語で閉じない: 放棄を認めない法で |
+| LH-91 | 10.2（条件を足す通知） | 3 | 残る（政策で残す: 条件を足す通知は条件 |
+| LH-62 | 7.4 | 2 | 残る（語で閉じない: 第三者のための約束 |
+| LH-49 | 全体（定義語の小文字） | 1 | 残る（政策で残す: 小文字の work |
+| LH-131 | 1.12 ↔ 4.2・7.4・10.3・10.5 ほか | 0 | 残る（政策で残す: 語数の上限・確定の日 |
+| LH-24 | 2.3(b) | -2 | 残る（政策で残す: 立証の負担を本文で決 |
+
+**逆側**: 割り方は CHANGELIST の T と台帳の名指しによる概数で、1 つの語が複数の隙を閉じる所（例: 2.7・8.2(c)）は等分した。隙ごとの最小の語は、行ごとの書き直しを当てないと決まらない —— この表は「いまの語」であって「要る語の下限」ではない。
+
+**本文の照らし（議題 118・2026-12-14）**: 数は議題 117 の採用の後の main（5,586）に 3 方向で重ねた木で測り直す —— §216。
+
+## 216. 議題 118の数（3 方向で重ねた木・本文 28・2026-12-14）
+
+Claude Duet の PR 8884 は議題 116 の採用の後（5,523）から切られた。議題 117 の採用の後の main（5,586）・PR の base・PR の head を `git merge-file` で 3 方向に重ねると、ぶつかりは 1（1.12 —— 議題 117 の T373 の *and so do "anyone", "everyone", "someone", and "whoever"* と、Duet の授権の帰属の文・1.13 の新設）。両方の語を残して解くと **5,586 → 5,429（−157・55 条）** —— Duet の −157 と一致（議題 117 の語は戻らない）。機械層の `measure_pr_tree.py 8884` で照らす。
+
+**オーナーの物差しとの張り**: −157 は「同じ効果なら短い方」の向きだが、T377（−51）は Hermes の反例で効果が動く読みが立ち、T378（−29）は議題 116 の T368 の covenant / undertaking の読みを当て直す要がある —— この 2 つを外すと −77 前後。−2,000 には閉じた隙の 1,560 語を外すことになり両立しない（§215 の表）。
