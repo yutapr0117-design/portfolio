@@ -8,6 +8,7 @@ r"""measure_pr_tree.py — PR の head を **いまの main と merge した木*
 出すもの: 衝突の有無・草案の語数 (size()・上限と余白)・文の長さ (平均・中央値・最長・45 語超の割合・45 語超の文の数)・468ah の
 肯定の約束の gap・閉じた根拠の外れ (504)・台帳の残る行の数 (510)・(--limits で) known-limits の下書きとの 1 対 1。main の同じ値と並べる。
 --full は merge した木で consistency を回す (一時の commit から worktree を作り、終わったら消す・ref は作らない)。
+衝突の木は測らず終了 1。merge-tree の異常は終了 2。--full は consistency の終了コードを返す。
 **限り**: 表の数は main の版の道具 (scan_draft_ambiguity など) で数える —— PR が道具も変える (#8884 の 468ah の読み) なら、
 PR の道具での結果は --full の consistency が出す。
 
@@ -18,6 +19,7 @@ PR の道具での結果は --full の consistency が出す。
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 import tempfile
@@ -79,6 +81,27 @@ def numbers(lic: Path, version: str, limits: Path | None = None) -> dict:
     return out
 
 
+def clean_tree(result: subprocess.CompletedProcess) -> str:
+    r"""merge-tree は衝突時にも先頭に木の ID を出す。メッセージの言語には依存しない。
+
+    >>> def result(rc, out):
+    ...     return subprocess.CompletedProcess([], rc, out, "")
+    >>> oid = "a" * 40
+    >>> clean_tree(result(0, oid + "\n")) == oid
+    True
+    >>> clean_tree(result(1, oid + "\n衝突あり\n"))
+    ''
+    >>> clean_tree(result(128, ""))
+    ''
+    >>> clean_tree(result(0, ""))
+    ''
+    """
+    lines = result.stdout.splitlines()
+    if result.returncode or not lines or not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", lines[0]):
+        return ""
+    return lines[0]
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         import doctest
@@ -91,20 +114,37 @@ def main(argv: list[str]) -> int:
     pr, full = argv[0], "--full" in argv
     limits = Path(argv[argv.index("--limits") + 1]).expanduser() if "--limits" in argv else None
     git("fetch", "-q", "origin", "main")
+    base = git("rev-parse", "FETCH_HEAD").stdout.strip()
     git("fetch", "-q", "origin", f"pull/{pr}/head")
     head = git("rev-parse", "FETCH_HEAD").stdout.strip()
-    mt = git("merge-tree", "--write-tree", "origin/main", head, check=False)
-    tree = mt.stdout.splitlines()[0] if mt.stdout else ""
-    conflicts = [ln for ln in mt.stdout.splitlines() if ln.startswith("CONFLICT")]
-    print(f"# PR #{pr} (head {head[:8]}) を origin/main と merge した木: " + ("衝突 0" if not conflicts else f"衝突 {len(conflicts)}"))
-    for c in conflicts[:8]:
-        print(f"  {c}")
-    from moved_clauses import working_draft
-    import re
-    version = re.match(r"ACD-(\d+\.\d+)-DRAFT", working_draft().name).group(1)
+    mt = git("merge-tree", "--write-tree", base, head, check=False)
+    tree = clean_tree(mt)
+    label = f"# PR #{pr} (head {head[:8]}) を origin/main ({base[:8]}) と merge した木"
+    if not tree:
+        conflict = mt.returncode == 1
+        reason = "衝突あり" if conflict else f"merge-tree の異常 (rc={mt.returncode})"
+        print(f"{label}: {reason}。語数・台帳・consistency は測定しない。", file=sys.stderr)
+        for line in (mt.stderr + "\n" + mt.stdout).strip().splitlines()[:12]:
+            print(f"  {line}", file=sys.stderr)
+        return 1 if conflict else 2
+    print(f"{label}: 衝突 0")
+    # checkout 側の版を使うと、確定を挟んだときに旧版の pointer を数えてしまう。
+    versions = []
+    for ref in (base, tree):
+        paths = git("ls-tree", "-r", "--name-only", "-z", ref, "--", "LICENSES/").stdout.split("\0")
+        active = [m[1] for path in paths if (m := re.fullmatch(r"LICENSES/ACD-(\d+\.\d+)-DRAFT\.txt", path))
+                  and "HAS BEEN FROZEN" not in git("show", f"{ref}:{path}").stdout.split("\n", 1)[0]]
+        if len(active) != 1:
+            print(f"{ref[:8]} の作業中の草案が一つに定まらない: {active}", file=sys.stderr)
+            return 2
+        versions.append(active[0])
+    if versions[0] != versions[1]:
+        print(f"草案の版が異なるため比較できない: {versions}", file=sys.stderr)
+        return 2
+    version = versions[0]
     rows = {}
     with tempfile.TemporaryDirectory(prefix="pr-tree-") as td:
-        for name, ref in (("main", "origin/main"), (f"#{pr}", tree)):
+        for name, ref in (("main", base), (f"#{pr}", tree)):
             d = Path(td) / name.strip("#")
             d.mkdir()
             extract(ref, d, version)
@@ -116,16 +156,21 @@ def main(argv: list[str]) -> int:
               f"{n['affirmative_gaps'] or 0} | {n['closed_basis_misses'] or 0} | {n['remaining']} |")
     if limits:
         print(f"# known-limits の下書き ({limits.name}) と #{pr} の木の台帳: {rows[f'#{pr}'].get('known_limits')}")
-    if full and tree:
-        commit = git("commit-tree", tree, "-p", "origin/main", "-m", f"measure_pr_tree #{pr}").stdout.strip()
-        wt = Path(tempfile.mkdtemp(prefix="pr-tree-wt-")) / "wt"
-        git("worktree", "add", "-q", "--detach", str(wt), commit)
-        try:
-            c = subprocess.run([sys.executable, "-B", ".github/scripts/check_repository_consistency.py"], cwd=wt, text=True, capture_output=True)
-            bad = [ln[:200] for ln in c.stdout.splitlines() if ln.startswith(("ERROR", "WARNING"))]
-            print(f"# merge した木の consistency: rc={c.returncode}" + ("" if not bad else "\n" + "\n".join(f"  {b}" for b in bad)))
-        finally:
-            git("worktree", "remove", "--force", str(wt), check=False)
+    if full:
+        commit = git("commit-tree", tree, "-p", base, "-m", f"measure_pr_tree #{pr}").stdout.strip()
+        with tempfile.TemporaryDirectory(prefix="pr-tree-wt-") as td:
+            wt = Path(td) / "wt"
+            git("worktree", "add", "-q", "--detach", str(wt), commit)
+            try:
+                c = subprocess.run([sys.executable, "-B", ".github/scripts/check_repository_consistency.py"],
+                                   cwd=wt, text=True, capture_output=True)
+                bad = [ln[:200] for ln in c.stdout.splitlines() if ln.startswith(("ERROR", "WARNING"))]
+                print(f"# merge した木の consistency: rc={c.returncode}" + ("" if not bad else "\n" + "\n".join(f"  {b}" for b in bad)))
+                if c.returncode and c.stderr:
+                    print(c.stderr[-2000:], file=sys.stderr)
+                return c.returncode
+            finally:
+                git("worktree", "remove", "--force", str(wt), check=False)
     return 0
 
 
