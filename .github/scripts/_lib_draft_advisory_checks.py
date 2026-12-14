@@ -65,10 +65,12 @@ def run(check, _flat468ab: dict, _dr468) -> None:
     from scan_draft_ambiguity import affirmative_promises as _ap468ah
     _all468ah = _ap468ah(_flat468ab)
     _ord468ah = sorted({_k for _k, _v, _c, _s in _all468ah if _c == "order"})
+    _gen468ah = sorted({_k for _k, _v, _c, _s in _all468ah if _c == "general"})  # 一般の文だけが受ける約束 (後で足した約束も黙ってここへ入る)
     check(
         _ctl468ah and not _hit468ah,
         f"Check 468ah: 草案の Dedicator の肯定の約束 {len(_all468ah)} 件は、免責の例外の行為の型に当たるか、Section 8 に服すると言う "
-        f"(うち履行の命令の文 —— 8.2 does not limit an order to perform —— で受けた約束の条: {_ord468ah})",
+        f"(うち履行の命令の文 —— 8.2 does not limit an order to perform —— で受けた約束の条: {_ord468ah}"
+        + (f"・免責の条の一般の文だけが受ける約束の条: {_gen468ah} —— 新しく足した約束もここへ黙って入るので、増えたら読む" if _gen468ah else "") + ")",
         (f"Check 468ah (ADVISORY): 免責の例外の行為の型 (主張・行使・授権・助力・義務・留保・譲渡・許諾) に当たらない肯定の約束: "
          f"{[(_k, 'will ' + _v) for _k, _v, _s in _hit468ah]} —— 例外の列が条を名指していても、例外は行為の責任だけを外すので、"
          "この約束の違反 (不作為) は免責の内に残る。免責の例外にその約束の肢を足すか、約束の条が Section 8 に服すると語で言う"
