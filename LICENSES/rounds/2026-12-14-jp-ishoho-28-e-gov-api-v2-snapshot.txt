@@ -1,0 +1,18 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/334AC0000000125?elm=MainProvision-Article_28&law_full_text_format=json
+Law: 意匠法（昭和三十四年法律第百二十五号）
+Articles: 第二十八条 (1 sections below; 3 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-14 05:12:01 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 389ac72ba127250384ea5fa2ef184da8a3f20014e618562fa5e9014e9923b3d0 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.12, 2.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 意匠法 第二十八条 (通常実施権) =====
+「意匠権者は、その意匠権について他人に通常実施権を許諾することができる。」
+「２　通常実施権者は、この法律の規定により又は設定行為で定めた範囲内において、業としてその登録意匠又はこれに類似する意匠の実施をする権利を有する。」
+「３　特許法第七十三条第一項（共有）、第九十七条第三項（放棄）及び第九十九条（通常実施権の対抗力）の規定は、通常実施権に準用する。」
+（注）e-Gov の法令 API 第 2 版（https://laws.e-gov.go.jp/api/2/law_data/334AC0000000125?elm=MainProvision-Article_28&law_full_text_format=json）。版の ID 334AC0000000125_20260521_504AC0000000048（取得の時点の意匠法全体の版）。取得は 2026-12-14 05:10:46 UTC から 05:12:01 UTC の間（date -u で挟んだ）。
+（注）読み（台帳 LH-124）: 意匠権の通常実施権には、特許法 73 条 1 項（共有）・97 条 3 項（放棄）・99 条（当然対抗）が準用される —— 1.12 で *patent* に登録意匠を含めた 1.6 の献呈の許諾は、意匠でも特許と同じ型の対抗を受ける読み。特許法 73 条は rounds/2026-12-04-jp-tokkyoho-73-shohisha-8-tsusokuho-8-chosakukenho-113-minpo-109-snapshot.txt、99 条は rounds/2026-11-19-jp-chosakukenho-19-20-30-4-tokkyoho-68-78-94-99-snapshot.txt に在る。97 条は写していない。

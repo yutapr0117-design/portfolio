@@ -1,0 +1,38 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/334AC0000000121?elm=MainProvision-Article_33&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/334AC0000000121?elm=MainProvision-Article_34&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/334AC0000000121?elm=MainProvision-Article_34_3&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/334AC0000000121?elm=MainProvision-Article_65&law_full_text_format=json
+Law: 特許法（昭和三十四年法律第百二十一号）
+Articles: 第三十三条, 第三十四条, 第三十四条の三, 第六十五条 (4 sections below; 11 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-14 05:12:01 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 8f554ae52e229306bfa12192e58d678081ec78ff1fc3fc6eb725a31733280335 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.7, 2.5, 7.2, 7.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 特許法 第三十三条 (特許を受ける権利) =====
+「特許を受ける権利は、移転することができる。」
+「２　特許を受ける権利は、質権の目的とすることができない。」
+「３　特許を受ける権利が共有に係るときは、各共有者は、他の共有者の同意を得なければ、その持分を譲渡することができない。」
+「４　特許を受ける権利が共有に係るときは、各共有者は、他の共有者の同意を得なければ、その特許を受ける権利に基づいて取得すべき特許権について、仮専用実施権を設定し、又は他人に仮通常実施権を許諾することができない。」
+
+===== 特許法 第三十四条 (第一項〜第四項) =====
+「特許出願前における特許を受ける権利の承継は、その承継人が特許出願をしなければ、第三者に対抗することができない。」
+「２　同一の者から承継した同一の特許を受ける権利について同日に二以上の特許出願があつたときは、特許出願人の協議により定めた者以外の者の承継は、第三者に対抗することができない。」
+「３　同一の者から承継した同一の発明及び考案についての特許を受ける権利及び実用新案登録を受ける権利について同日に特許出願及び実用新案登録出願があつたときも、前項と同様とする。」
+「４　特許出願後における特許を受ける権利の承継は、相続その他の一般承継の場合を除き、特許庁長官に届け出なければ、その効力を生じない。」
+（注）34 条は 7 項で、5〜7 項は写していない。JSON に見出しの要素は無い。
+
+===== 特許法 第三十四条の三 (仮通常実施権) 第一項・第二項 =====
+「特許を受ける権利を有する者は、その特許を受ける権利に基づいて取得すべき特許権について、その特許出願の願書に最初に添付した明細書、特許請求の範囲又は図面に記載した事項の範囲内において、他人に仮通常実施権を許諾することができる。」
+「２　前項の規定による仮通常実施権に係る特許出願について特許権の設定の登録があつたときは、当該仮通常実施権を有する者に対し、その特許権について、当該仮通常実施権の設定行為で定めた範囲内において、通常実施権が許諾されたものとみなす。」
+（注）34 条の 3 は 12 項で、3 項以下は写していない。
+
+===== 特許法 第六十五条 (出願公開の効果等) 第一項 =====
+「特許出願人は、出願公開があつた後に特許出願に係る発明の内容を記載した書面を提示して警告をしたときは、その警告後特許権の設定の登録前に業としてその発明を実施した者に対し、その発明が特許発明である場合にその実施に対し受けるべき金銭の額に相当する額の補償金の支払を請求することができる。当該警告をしない場合においても、出願公開がされた特許出願に係る発明であることを知つて特許権の設定の登録前に業としてその発明を実施した者に対しては、同様とする。」
+（注）65 条は 6 項で、2 項以下は写していない。1 項の第 1 文は、取得したエージェントが 3 片に分けて返した（間に語は無い）。
+（注）e-Gov の法令 API 第 2 版（https://laws.e-gov.go.jp/api/2/law_data/334AC0000000121?elm=MainProvision-Article_33&law_full_text_format=json ほか、条ごとの JSON）。版の ID 334AC0000000121_20260624_508AC0000000046 は取得の時点の特許法全体の版（この条がその改正で変わったことを意味しない）。取得は 2026-12-14 05:10:46 UTC から 05:12:01 UTC の間（date -u で挟んだ）。
+（注）読み（台帳 LH-117・errata E106・議題 117 の T375）: 特許を受ける権利は移転でき（33 条 1 項）、出願の前の承継は承継人が出願しなければ第三者に対抗できず（34 条 1 項）、出願の後の承継は届け出なければ効力を生じない（34 条 4 項）—— 出願の段の権利は、特許権と別に譲渡される財産（EPC 71〜74 条の写しと同じ型）。仮通常実施権は登録で通常実施権とみなされる（34 条の 3 第 2 項）。出願公開の後・登録の前の実施には補償金の請求が立つ（65 条 1 項）—— 米 154 条 (d) の仮の権利に当たる日本の型で、登録の前から請求の根拠が条に在る（米国は発行の後に特許の一部として行使）。逆側: 補償金の請求が 2.5(b) の *claim of a patent* に入るかは語から決まらない（E106 (ii) の残り）。
