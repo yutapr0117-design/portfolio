@@ -348,6 +348,19 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
         (rf"The {re.escape(ver)} draft has ([\d,]+) words", [title], "題名からの語数 (草案・英語)"),
         (rf"The {re.escape(ver)} draft has [\d,]+ words and (\d+) clauses", [clauses], "条の数 (草案・英語)"),
     ]))
+    # 英語の入口の条文の数え (2026-12-14・issue 8890 (Claude Duet)・統合の依頼): 題名からの数え (5,523 < GPL-3.0 の 5,644) だけを
+    #   書くと、条文 (第 1 条から END OF TERMS の手前) で GPL-3.0 より長いこと (5,512 > 4,617) が外向きの文書から抜ける。言い方は
+    #   "The 1.6 draft's clauses (from Section 1 to END OF TERMS) have 5,512 words, 895 more than GPL-3.0's 4,617" の 1 つに決め、
+    #   3 つの数を照らす (短くなったら "N fewer than" —— 向きの語を人が書き換える)
+    labels.append((f"The {ver} draft's clauses ", (title, ops), [
+        (rf"The {re.escape(ver)} draft's clauses \(from Section 1 to END OF TERMS\) have ([\d,]+) words", [ops], "条文の語数 (草案・英語)"),
+        (rf"The {re.escape(ver)} draft's clauses \(from Section 1 to END OF TERMS\) have [\d,]+ words, ([\d,]+) more than GPL-3\.0's",
+         [ops - g_ops], "条文の GPL-3.0 との差 (草案・英語)"),
+        (rf"The {re.escape(ver)} draft's clauses \(from Section 1 to END OF TERMS\) have [\d,]+ words, ([\d,]+) fewer than GPL-3\.0's",
+         [g_ops - ops], "条文の GPL-3.0 との差 (草案・英語・短い側)"),
+        (rf"The {re.escape(ver)} draft's clauses \(from Section 1 to END OF TERMS\) have [\d,]+ words, [\d,]+ (?:more|fewer) than GPL-3\.0's ([\d,]+)",
+         [g_ops], "GPL-3.0 の条文の語数 (英語)"),
+    ]))
     for fp in sorted(lic.glob("ACD-[0-9]*.[0-9]*.txt")):
         fv = re.match(r"ACD-(\d+\.\d+)\.txt$", fp.name)
         if not fv:
