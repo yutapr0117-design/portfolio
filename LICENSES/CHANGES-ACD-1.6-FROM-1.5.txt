@@ -653,7 +653,10 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
 
     * Section 1.13 (new) defines Covered Material as the Work, anything derived
       from it, or any Result, and Sections 2.3, 2.4, 2.6, 4.1, 4.4, 7.4, and 9.1
-      use it in place of the list (trial T376). (-44 words.)
+      use it in place of the list (trial T376). (-45 words.)
+
+    * The number of the new definition is counted as one word of the text (trial
+      T376). (+1 word.)
 
     * Section 8.2 says once that it does not limit an order to perform a
       covenant or undertaking, in place of the same words in Sections 2.5(a),
@@ -668,5 +671,5 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Section 5.5(b): only a term limiting the rate of obtaining a copy of the
       Work is outside Section 5.1 (trial T383). (-3 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5586 words, 54 clauses.
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5490 words, 55 clauses.
       Both are counted from the title, below the separator line.
