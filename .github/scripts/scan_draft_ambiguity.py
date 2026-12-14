@@ -437,6 +437,33 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     >>> declared['8.2'] = declared['8.2'].replace('in breach of Section 3.1 or 5.1.', 'in breach of Section 5.1, or for a breach of a covenant in Section 3.1.')
     >>> limiter_gaps(declared)
     []
+
+    T368 (c) の二つの列。2.5(a) の undertaking の従属は 2.5 の不主張を覆わない。
+    5.1 は行為 (条件の執行) と約束の違反 (課すこと) の双方に要る。
+
+    >>> mixed = {'2.5': 'The Dedicator covenants not to assert or exercise a right. The Dedicator will identify it. '
+    ...                 'That undertaking is subject to Section 8.2.',
+    ...          '5.1': 'The Dedicator covenants that it will not, by contract, impose a condition.',
+    ...          '5.2': promise['5.1'], '3.1': promise['5.1'], '7.5': promise['5.1']}
+    >>> def omissions(acts='2.5, 5.1, or 5.2', covenants='3.1, 5.1, or 7.5'):
+    ...     clause = (limit + ' Section 8.2 does not limit: (c) liability for asserting a claim or exercising a right, '
+    ...               f'in breach of Section {acts}, or for a breach of a covenant in Section {covenants}.')
+    ...     return [row[2] for row in limiter_gaps({**mixed, '8.2': clause})]
+    >>> omissions()
+    []
+    >>> omissions(acts='5.1 or 5.2')
+    [['2.5']]
+    >>> omissions(acts='2.5 or 5.2')
+    [['5.1']]
+    >>> omissions(covenants='3.1 or 7.5')
+    [['5.1']]
+    >>> omissions(acts='2.5 or 5.2', covenants='3.1 or 7.5')
+    [['5.1']]
+    >>> omissions(acts='5.2, 2.5, or 5.1', covenants='7.5, 3.1, or 5.1')
+    []
+    >>> mixed['7.6'] = 'The Dedicator covenants to sign it. That covenant is subject to Section 8.2.'
+    >>> omissions()
+    []
     """
     out = []
     # 責任を外す条だけ (保証の否認と依拠の否認は約束の違反の責任を外さないので数えない・初版は §6.3 と §13.2 で 26 件の雑音)
@@ -459,6 +486,7 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
         top = lk.split(".")[0]
         target = r"(?:" + re.escape(lk) + "|" + re.escape(top) + r")(?=\s|[,.;]|$)(?!\.\d)"
         named = set()
+        split_gaps = set()
         # 条番号の点では文を切らない。明示の「does not limit」の文の、違反の責任の対象だけを読む。
         # 単なる See / excludes / 別の節の免責 / 次の文の参照は、例外として扱わない。
         for sentence in re.split(r"\.(?!\d)(?:\s+|$)", sib):
@@ -471,18 +499,33 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
                 if not liability:
                     continue
                 # *for a breach of a covenant in Section 3.1, 5.1, or 7.5* (2026-12-14・議題 116 の T368 (c)) の冠詞も読む
-                for grp in re.findall(r"\b(?:in|for) (?:a )?breach of(?: a covenant in)? Sections? "
-                                      r"(\d+(?:\.\d+)?(?:(?:, | or | and |, or |, and )\d+(?:\.\d+)?)*)",
-                                      liability.group(1), re.I):
-                    named.update(re.findall(r"\d+(?:\.\d+)?", grp))
+                acts, covenants = set(), set()
+                for kind, grp in re.findall(
+                        r"\b(?:in|for) (?:a )?breach of( a covenant in)? Sections? "
+                        r"(\d+(?:\.\d+)?(?:(?:, | or | and |, or |, and )\d+(?:\.\d+)?)*)",
+                        liability.group(1), re.I):
+                    (covenants if kind else acts).update(re.findall(r"\d+(?:\.\d+)?", grp))
+                named.update(acts, covenants)
+                # 議題 116・T368 (c) の同じ肢に二つの列がある場合だけ。和集合では 5.1 の片落ちが見えず、
+                # 2.5 の消失も (a) の That undertaking is subject to ... で隠れる。旧版の単独の列には求めない。
+                if acts and covenants and re.search(r"\basserting a claim or exercising a right\b", part, re.I):
+                    for pk in promises:
+                        wording = flat[pk]
+                        if (pk not in acts and re.search(r"\bDedicator covenants not to assert or exercise\b", wording, re.I)
+                                and re.search(r"\bThat undertaking\b", wording, re.I)):
+                            split_gaps.add(pk)
+                        if ((pk not in acts or pk not in covenants)
+                                and re.search(r"\bcovenants that it will not\b[^.;]*\bimpose\b[^.;]*\ba condition\b", wording, re.I)):
+                            split_gaps.add(pk)
         # 約束の側は、その約束を主語に免責への従属を明示した場合だけ閉じる。名指しだけでは足りない。
         # 約束の動詞に直に従属を付けた形 (*The Dedicator covenants, subject to Section 8.2, …, to sign*) も同じ効果で閉じる
         #   (2026-12-13・T357・Claude Duet: 7.6 の 2 文を 1 文にした。前の形の 2 文目は約束を主語に従属を言い直すだけだった)
         treatment = (r"\b(?:(?:This|That|The) (?:undertaking|covenant|promise) "
                      r"(?:binds (?:only )?(?:that|the) Dedicator, )?is subject to Section "
                      r"|Dedicator (?:covenants?|undertakes?), subject to Section )" + target)
-        open_ = [pk for pk in promises if pk != lk and pk not in named and pk.split(".")[0] not in named
-                 and not re.search(treatment, flat[pk], re.I)]
+        open_ = [pk for pk in promises if pk != lk and
+                 (pk in split_gaps or (pk not in named and pk.split(".")[0] not in named
+                                       and not re.search(treatment, flat[pk], re.I)))]
         if open_:
             m = re.search(r"arising out of this dedication[^,.]*|this dedication", flat[lk], re.I)
             out.append((lk, m.group(0)[:60], open_))
@@ -553,7 +596,7 @@ def main(argv: list[str]) -> int:
         for m in re.finditer(r"\band/or\b", v):
             found["i"].append(f"§{k}")
     for lk, phrase, open_ in limiter_gaps(flat):
-        found["k"].append(f"§{lk} の射程「{phrase}」が、Dedicator の約束の条 {len(open_)} を名指して外していない: "
+        found["k"].append(f"§{lk} の射程「{phrase}」で、Dedicator の約束の条 {len(open_)} の名指しが足りない (行為と約束の両列を確認): "
                           + ", ".join("§" + x for x in open_))
     # (l) 同じ条の中の "X or Y" と "X and Y"
     for k, v in flat.items():
