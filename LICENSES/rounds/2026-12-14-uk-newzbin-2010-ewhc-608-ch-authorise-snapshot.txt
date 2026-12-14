@@ -1,0 +1,20 @@
+Source: https://caselaw.nationalarchives.gov.uk/ewhc/ch/2010/608
+Law: Twentieth Century Fox Film Corp v Newzbin Ltd [2010] EWHC 608 (Ch) (England and Wales High Court, Chancery Division)
+Articles: Newzbin (1 sections below; 5 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-14 00:23:51 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: ee554aa7306be5f53f4ecc8f8c049cd6bffa43a88b00f5f8645b5a5af256ec4f (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.12, 2.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Twentieth Century Fox Film Corp v Newzbin Ltd [2010] EWHC 608 (Ch) (what "authorise" means) =====
+"an authorisation means a grant or purported grant, which may be express or implied,"
+"of the right to do the act complained of."
+"In my judgment it is clear from this passage that"
+"“authorise” means the grant or purported grant of the right to do the act complained of."
+"It does not extend to mere enablement, assistance or even encouragement."
+（注）The National Archives の Find Case Law（https://caselaw.nationalarchives.gov.uk/ewhc/ch/2010/608）・Chancery Division・Mr Justice Kitchin・2010-03-29・Case No HC08C03346。1・2 片目は 89 段で、CBS Songs v Amstrad [1988] AC 1013 の Lord Templeman の判示の引用（1 文を 2 片に分けた・間に語は無い）。3〜5 片目は 90 段（3・4 片目は 1 文を 2 片に分けた・5 片目は次の文）。頁の取得は 2 回（はじめから、と 70,000 字目から）で、89・90 段は 2 回目の逐語の範囲に在る。取得は 2026-12-14 00:22:32 UTC から 00:23:51 UTC の間（date -u で挟んだ）。
+（注）読み（Hermes の PR 8886・jurisdictions §7・PR 8884 の T377）: 英国の著作権の語で *authorise* は「問題の行為をする権利を与えること（またはそう装うこと）」で、単に可能にする・助ける・励ますことには及ばない —— 1.12 の一般の授権の 1 文（人の授権でした行為はその人の行為）を、著作権の *authorise* の狭い意味で読むか、代理の授権の意味で読むかを分ける材料。CDPA 16 条 2 項は rounds/2026-11-19-cdpa-1988-s16-s92-licence-snapshot.txt、17 U.S.C. 106 条の柱書は rounds/2026-11-19-us-17-usc-101-wmfh-106-201-snapshot.txt に在る。逆側: 第 1 審の判決で、上級審の判断ではない（89 段が引く CBS Songs は貴族院）。
