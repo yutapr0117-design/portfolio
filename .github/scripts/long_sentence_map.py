@@ -47,32 +47,50 @@ def basis_frags(ledger: str) -> dict[str, list[str]]:
 
 
 def sentence_map(draft: str, frags: dict[str, list[str]], show_all: bool = False) -> list[tuple[str, int, str, list[str]]]:
-    r"""[(条, 語数, 文の頭, [LH])]。根拠の断片が文を跨ぐときは、断片の頭 3 語を含む文に印を付ける。
+    r"""[(条, 語数, 文の頭, [LH])]。根拠の断片全体があるとき、重なった各文に印を付ける。
 
     >>> d = ("x\n" + "-" * 80 + "\n1. DEFINITIONS\n\n  1.1  " + " ".join(["w"] * 50) + " alpha bravo charlie. Short one here now.\n"
-    ...      "  1.2  Delta echo foxtrot golf.\n\nEND OF TERMS\n")
-    >>> sentence_map(d, {"LH-1": ["alpha bravo charlie"], "LH-2": ["delta echo foxtrot"]})
-    [('1.1', 54, '1.1 w w w w w w w', ['LH-1'])]
-    >>> [x[0] for x in sentence_map(d, {"LH-2": ["Delta echo foxtrot"]}, show_all=True)]
-    ['1.1', '1.2']
+    ...      "  1.2  Delta echo foxtrot golf. Short one here now.\n\nEND OF TERMS\n")
+    >>> sentence_map(d, {"LH-1": ["alpha bravo charlie"], "LH-2": ["delta echo foxtrot"],
+    ...                  "LH-3": ["w w w w w w missing"], "LH-4": ["bravo charlie. Short one"]})
+    [('1.1', 54, '1.1 w w w w w w w', ['LH-1', 'LH-4'])]
+    >>> [(k, ids) for k, _, _, ids in sentence_map(d, {"LH-2": ["Delta echo foxtrot"],
+    ...     "LH-7": ["alpha bravo charlie. Short one here now."], "LH-9": ["Short one here now."]}, show_all=True)]
+    [('1.1', ['LH-7']), ('1.1', ['LH-7', 'LH-9']), ('1.2', ['LH-2']), ('1.2', ['LH-9'])]
     """
     from measure_clause_clarity import body, sentences
     from moved_clauses import clauses
-    cl = {k: " ".join(v.split()) for k, v in clauses(draft).items()}
+    source = body(draft)
+    flat = " ".join(source.split())
+    # 文と条を同じ座標で読む。条番号を含む文の語数は入口と同じ。引用は条番号や節の見出しに当てない。
+    ranges = []
+    cursor = 0
+    for key, clause in clauses(draft).items():
+        start = flat.index(f"{key} {clause}", cursor)
+        cursor = start + len(key) + 1 + len(clause)
+        matches = []
+        for lh, fragments in frags.items():
+            for frag in fragments:
+                if not frag:
+                    continue
+                at = clause.find(frag)
+                while at != -1:
+                    left = start + len(key) + 1 + at
+                    matches.append((left, left + len(frag), lh))
+                    at = clause.find(frag, at + 1)
+        ranges.append((start, cursor, key, matches))
+
     out = []
-    for s in sentences(body(draft)):
-        num = re.match(r"(\d+\.\d+)\s+", s)
-        if num:  # 条の頭の文は番号を持つ (番号は語に数えない —— measure_clause_clarity の数えに合わせて数には入れたまま)
-            s_body = s[num.end():]
-        else:
-            s_body = s
+    cursor = 0
+    for s in sentences(source):
+        start = flat.index(s, cursor)
+        cursor = start + len(s)
         n = len(s.split())
-        key = num.group(1) if num else next((k for k, v in cl.items() if s_body[:60] in v), "?")
-        # 断片の全体が文に在るか、6 語を超える断片は頭の 6 語が在れば (文を跨ぐ根拠)。頭の 3 語は *the Dedicator controls* のような
-        #   ありふれた並びで余計な印を付けた (2026-12-14 の初版)
-        hit = sorted({lh for lh, fs in frags.items() for f in fs
-                      if f in s_body or (len(f.split()) > 6 and " ".join(f.split()[:6]) in s_body)}, key=lambda x: int(x[3:]))
-        if n > LONG or (show_all and hit):
+        if n <= LONG and not show_all:
+            continue
+        key, matches = next(((k, ms) for a, b, k, ms in ranges if a <= start < b), ("?", []))
+        hit = sorted({lh for a, b, lh in matches if a < cursor and start < b}, key=lambda x: int(x[3:]))
+        if n > LONG or hit:
             out.append((key, n, " ".join(s.split()[:8]), hit))
     return out
 
