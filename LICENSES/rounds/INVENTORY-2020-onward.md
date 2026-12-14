@@ -481,3 +481,5 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-13 | 欧州特許条約 | **観測（EPC 71〜74 条・欧州特許出願の譲渡・書面と署名・許諾・各指定国の法・EPO の第 17 版の PDF から pdf_text.py で取り出し・本文の 7 回目の後の種 1・外の PR 8692）** | `2026-12-13-epc-71-74-application-transfer-licence-law-applicable-snapshot.txt` |
 | 2026-12-13 | ドイツの法律 | **観測（UrhG 32a 条 2・3 項と BGB 111 条・gesetze-im-internet・WebFetch の逐語の片で、バイト単位の写しではない・7 回目の台帳 LH-18・LH-120）** | `2026-12-13-de-urhg-32a-2-3-bgb-111-snapshot.txt` |
 | 2026-12-13 | 米国法典 | **観測（17 U.S.C. §201(b)・Cornell LII・WebFetch の連続した逐語の片で、バイト単位の写しではない・Hermes の PR 8829）** | `2026-12-13-us-17-usc-201-b-work-made-for-hire-snapshot.txt` |
+| 2026-12-13 | 米国の判例 | **観測（米最高裁の Lockhart（2016）と Facebook v. Duguid（2021）・修飾の掛かりの準則・Cornell LII・WebFetch の短い逐語の片で、全文の写しではない・Hermes の PR 8880）** | `2026-12-13-us-scotus-lockhart-2016-duguid-2021-modifier-canons-snapshot.txt` |
+| 2026-12-13 | 英国の法律 | **観測（英 Consumer Rights Act 2015 の 69 条 1 項・legislation.gov.uk・WebFetch の逐語の片で、バイト単位の写しではない・Hermes の PR 8880）** | `2026-12-13-uk-consumer-rights-act-2015-s69-1-contra-proferentem-snapshot.txt` |
