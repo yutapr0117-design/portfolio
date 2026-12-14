@@ -46,7 +46,8 @@ EFFECT_MARKERS_468U = (
     ("2.3", "not learned or extracted from the Work merely because the Work was processed, or was the starting point for what was made"),  # 議題 108 の T193 (2026-12-10)
     # 1.4 §8.1 (T16〜T20)・§8.3・§8.5
     ("2.3", "otherwise practise or transfer Covered Material"),
-    ("2.3", "caused by subject matter in the Work, alone or combined with material with which it is designed, documented, or reasonably expected to be used, including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in"),  # 議題 101 の T274 (2026-12-08・組み合わせて使うことが予定された素材)
+    ("2.3", "caused by subject matter in the Work, alone or combined with material with which it is designed, documented, or reasonably expected to be used"),  # 議題 119 の T384 (2026-12-14・一般の肢・LH-44)
+    ("2.3", "Where the Work is a Contribution, the only material in paragraph (a) is the material it was submitted for inclusion in"),  # 議題 119 の T384 (寄与の組み合わせの相手を提出先の素材に限る・LH-132)
     ("1.7", "if, and only if"),
     # 1.4 §8.2・§10.4: 特許訴訟でも終わらない
     ("4.1", "for any reason, including litigation by You against anyone"),
