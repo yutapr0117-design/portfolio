@@ -403,30 +403,30 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       heavier for a contributor, of whom a term that does not restrict use of
       the Work or of a Result may now be asked. Narrower for recipients as to
       service terms. For a copy of the Work the Dedicator's service provides,
-      Section 5.5(b) excludes from Section 5.1 a term limiting only the rate or
-      technical means of obtaining the copy. Other terms about the copy are not
-      excluded by Section 5.5(b) (item 1.6-90). Section 5.6 keeps the terms and
-      measures in Section 5.5 from restricting what may be done with the copy.
-      As to Section 2.5(d), wider for recipients. ACD-1.0 had no covenant as to
-      claims other than under Covered Rights, so these exceptions limit a
-      promise that ACD-1.0 did not make.
-      Section 5.4 limits the names in paragraph (a) to a name used as an
-      indication of origin and paragraph (b) to a false statement or
-      representation that Section 6.3 describes, and places the words asked of
-      the person submitting before the exception in paragraph (d) (item 1.6-40).
-      Wider for recipients as to other false statements and a person's own name,
-      which ACD-1.0 did not reach; heavier for the Dedicator. A claim that rests
-      only on retaining a notice or omitting attribution is not excepted (item
-      1.6-62). Wider for recipients than ACD-1.0. A claim that rests only on
-      nominative reference is not excepted (item 1.6-70). Wider for recipients
-      than ACD-1.0. Section 2 still reaches a right in the Work and a claim that
-      Section 2.5(d) describes as to a copy of the Work in other material, and
-      the Dedicator waives its power under circumvention law as far as that copy
-      is used under this Dedication (item 1.6-76). Wider for recipients. Section
-      5.6 refers to a claim that Section 2.5(d) reaches (item 1.6-82). Section
-      5.4 is narrowed as to notices, payments, and patent claims, and Section
-      5.6 reaches circumvention done in order to exercise a permission (items
-      1.6-84, 1.6-85 and 1.6-87).
+      Section 5.5(b) excludes from Section 5.1 only a term limiting the rate of
+      obtaining the copy; a term forbidding automated collection or requiring an
+      account is not excluded (items 1.6-90 and 1.6-91). Section 5.6 keeps the
+      terms and measures in Section 5.5 from restricting what may be done with
+      the copy. As to Section 2.5(d), wider for recipients. ACD-1.0 had no
+      covenant as to claims other than under Covered Rights, so these exceptions
+      limit a promise that ACD-1.0 did not make. Section 5.4 limits the names in
+      paragraph (a) to a name used as an indication of origin and paragraph (b)
+      to a false statement or representation that Section 6.3 describes, and
+      places the words asked of the person submitting before the exception in
+      paragraph (d) (item 1.6-40). Wider for recipients as to other false
+      statements and a person's own name, which ACD-1.0 did not reach; heavier
+      for the Dedicator. A claim that rests only on retaining a notice or
+      omitting attribution is not excepted (item 1.6-62). Wider for recipients
+      than ACD-1.0. A claim that rests only on nominative reference is not
+      excepted (item 1.6-70). Wider for recipients than ACD-1.0. Section 2 still
+      reaches a right in the Work and a claim that Section 2.5(d) describes as
+      to a copy of the Work in other material, and the Dedicator waives its
+      power under circumvention law as far as that copy is used under this
+      Dedication (item 1.6-76). Wider for recipients. Section 5.6 refers to a
+      claim that Section 2.5(d) reaches (item 1.6-82). Section 5.4 is narrowed
+      as to notices, payments, and patent claims, and Section 5.6 reaches
+      circumvention done in order to exercise a permission (items 1.6-84, 1.6-85
+      and 1.6-87).
 
   20. Section 6.1 (items 1.5-15 and 1.6-10; ACD-1.5 and this draft): the
       Dedication gives nothing by implication beyond what its words give.
@@ -539,7 +539,9 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       Result and those who obtain something made under the patent licence.
       Beneficiaries can also rely on promises about Moral Rights, Reservations,
       extraction and re-utilisation, transfers, signing for registration, and
-      identifying material under Sections 2.5(a) and 10.4.
+      identifying material under Sections 2.5(a) and 10.4. Section 7.4 names
+      every covenant and undertaking in this Dedication, and Section 1.13
+      defines Covered Material (item 1.6-91).
 
   26. Sections 8.1 and 8.2 (item 1.5-21; ACD-1.4 and ACD-1.5): the warranties
       and the kinds of loss are named in shorter lists, and Section 8.2 names
@@ -549,31 +551,32 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       that cannot be excluded "to the greatest extent that law permits".
       Probably heavier for the Dedicator, who loses that sentence and the longer
       lists, although Section 8.2 still limits liability to the fullest extent
-      the law permits; lighter as to the use of a Result.
-      ACD-1.0's Section 14.1 limited liability for loss or damage "ARISING OUT
-      OF THIS DEDICATION", including breach of a covenant. Section 8.2(c) leaves
-      two kinds of liability outside the limit. The first is for asserting a
-      claim or exercising a right, or, other than as the law requires,
-      authorising or assisting another person to do either, in breach of Section
-      2.5, 5.1, 5.2, 5.3, or 5.6. ACD-1.4 already excepted assertion and
-      exercise in Section 14.2. This draft adds authorisation and assistance and
-      extends the exception to Section 5.6 (items 1.6-26 and 1.6-73). The second
-      is for a breach of a covenant in Section 3.1, 5.1, or 7.5 (items 1.6-19,
-      1.6-26, 1.6-50, 1.6-85, and 1.6-89). Section 5.1 appears twice. The first
-      list covers enforcement of a condition, obligation, or restriction. The
-      second covers its imposition. This is wider for recipients and heavier for
-      the Dedicator. The undertakings in Sections 2.5(a) and 10.4 and the
-      covenant in Section 7.6 remain subject to Section 8.2, which does not
-      limit an order to perform them (items 1.6-27, 1.6-51, 1.6-59, and 1.6-75).
-      Section 8.1 does not limit Section 5.3 or the reliance Section 7.1 invites
-      (item 1.6-25). Section 8.1 begins TO THE FULLEST EXTENT THE LAW PERMITS
-      (item 1.6-44). ACD-1.0 used a similar qualification in Section 14.1 for
+      the law permits; lighter as to the use of a Result. ACD-1.0's Section 14.1
+      limited liability for loss or damage "ARISING OUT OF THIS DEDICATION",
+      including breach of a covenant. Section 8.2(c) leaves two kinds of
+      liability outside the limit. The first is for asserting a claim or
+      exercising a right, or, other than as the law requires, authorising or
+      assisting another person to do either, in breach of Section 2.5, 5.1, 5.2,
+      5.3, or 5.6. ACD-1.4 already excepted assertion and exercise in Section
+      14.2. This draft adds authorisation and assistance and extends the
+      exception to Section 5.6 (items 1.6-26 and 1.6-73). The second is for a
+      breach of a covenant in Section 3.1, 5.1, or 7.5 (items 1.6-19, 1.6-26,
+      1.6-50, 1.6-85, and 1.6-89). Section 5.1 appears twice. The first list
+      covers enforcement of a condition, obligation, or restriction. The second
+      covers its imposition. This is wider for recipients and heavier for the
+      Dedicator. The undertakings in Sections 2.5(a) and 10.4 and the covenant
+      in Section 7.6 remain subject to Section 8.2, which does not limit an
+      order to perform them (items 1.6-27, 1.6-51, 1.6-59, and 1.6-75). Section
+      8.1 does not limit Section 5.3 or the reliance Section 7.1 invites (item
+      1.6-25). Section 8.1 begins TO THE FULLEST EXTENT THE LAW PERMITS (item
+      1.6-44). ACD-1.0 used a similar qualification in Section 14.1 for
       liability but omitted it from Section 13.1 on warranties. Section 2.7
       names limitation (item 1.6-87). Section 8.2(a) excepts liability for death
       or personal injury resulting from negligence, or for fraud, wilful
       misconduct, or gross negligence (items 1.6-29 and 1.6-57). ACD-1.0's
       Section 14.2 excepted liability only where the law does not permit it to
-      be limited. Heavier for the Dedicator.
+      be limited. Heavier for the Dedicator. Section 8.2 says once that it does
+      not limit an order to perform a covenant or undertaking (item 1.6-91).
 
   27. Section 9.1 (item 1.5-12; ACD-1.5): the covenant not to assert a narrower
       reading is left out, and Section 9.1 governs the reading. ACD-1.0's
