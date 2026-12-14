@@ -348,6 +348,13 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
         (rf"The {re.escape(ver)} draft has ([\d,]+) words", [title], "題名からの語数 (草案・英語)"),
         (rf"The {re.escape(ver)} draft has [\d,]+ words and (\d+) clauses", [clauses], "条の数 (草案・英語)"),
     ]))
+    # 英語の条文の数え (2026-12-14・issue 8890): 語数の上限は題名からの数えだけを守るので、入口と B3 は条文の数えも書く
+    #   (GPL-3.0 の題名からの数は前文を含み、草案には前文が無い)。照らさないと草案が動くたびにこの数だけが古くなる
+    ops_en = rf"The {re.escape(ver)} draft's terms, from Section 1 up to END OF TERMS, have "
+    labels.append((f"The {ver} draft's terms", (title, ops), [
+        (ops_en + r"([\d,]+) words", [ops], "条文の語数 (草案・英語)"),
+        (ops_en + r"[\d,]+ words, ([\d,]+) more than GPL-3\.0's", [ops - g_ops], "条文の GPL-3.0 との差 (草案・英語)"),
+    ]))
     for fp in sorted(lic.glob("ACD-[0-9]*.[0-9]*.txt")):
         fv = re.match(r"ACD-(\d+\.\d+)\.txt$", fp.name)
         if not fv:
