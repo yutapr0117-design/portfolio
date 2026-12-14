@@ -17,7 +17,9 @@ PR の head を `git merge-tree` でいまの main と重ねた木から、草�
 
 ## How
 
-`python3 .github/scripts/measure_pr_tree.py <PR> [--limits <path>] [--full]`／`--self-test`（doctest 3・Check 489 の表）。
+`python3 .github/scripts/measure_pr_tree.py <PR> [--limits <path>] [--full]`／`--self-test`（doctest 9・Check 489 の表）。
+
+比較に使う main と PR の commit を表示する。衝突時は衝突記号や両案を語数に含めないよう、表と `--full` の実行を省き、終了コード 1 を返す。merge-tree の異常、作業中の草案が一意でない場合、両側の草案の版が違う場合は 2。衝突がなければ、通常は 0、`--full` では consistency の終了コードを返す。
 
 ## Constraints
 
