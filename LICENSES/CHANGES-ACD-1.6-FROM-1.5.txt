@@ -651,5 +651,22 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       such an application can be transferred only subject to this Dedication
       (trial T375). (+40 words.)
 
+    * Section 1.13 (new) defines Covered Material as the Work, anything derived
+      from it, or any Result, and Sections 2.3, 2.4, 2.6, 4.1, 4.4, 7.4, and 9.1
+      use it in place of the list (trial T376). (-44 words.)
+
+    * Section 8.2 says once that it does not limit an order to perform a
+      covenant or undertaking, in place of the same words in Sections 2.5(a),
+      7.6, and 10.4 (trial T378). (-29 words.)
+
+    * Section 7.4: anyone who receives Covered Material may rely on every
+      covenant and undertaking in this Dedication (trial T379). (-13 words.)
+
+    * Section 8.1: the words "To the fullest extent the law permits" are
+      removed, Section 2.7 applying to the disclaimer (trial T381). (-7 words.)
+
+    * Section 5.5(b): only a term limiting the rate of obtaining a copy of the
+      Work is outside Section 5.1 (trial T383). (-3 words.)
+
     * ACD-1.5: 3479 words, 52 clauses. This draft: 5586 words, 54 clauses.
       Both are counted from the title, below the separator line.
