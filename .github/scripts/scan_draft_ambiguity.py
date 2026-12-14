@@ -391,6 +391,24 @@ def purpose_declarations(flat: dict[str, str]) -> list[tuple[str, str]]:
     return [(k, m.group(0)) for k, v in flat.items() for m in PURPOSE_DECL.finditer(v)]
 
 
+def limiter_general_only(flat: dict[str, str]) -> list[str]:
+    r"""免責の条の一般の文 (*Section N does not limit an order to perform a covenant or undertaking*) だけが閉じている約束の条 (2026-12-14・
+    議題 118 の T378・機械層の逆側): 一般の文を外すと limiter_gaps が名指す約束。一般の文が在る限り、後で足した約束もここへ黙って入る
+    ので、Check 468ab の OK の文が別に名指す (BLOCKING の判定には入れない)。
+
+    >>> limit = 'THE DEDICATOR IS NOT LIABLE FOR DAMAGE ARISING OUT OF THIS DEDICATION.'
+    >>> limiter_general_only({'5.1': 'The Dedicator covenants not to sue You.',
+    ...                       '14.1': limit + ' Section 14 does not limit an order to perform a covenant or undertaking.'})
+    ['5.1']
+    >>> limiter_general_only({'5.1': 'The Dedicator covenants not to sue You.', '14.1': limit})
+    []
+    """
+    without = {k: re.sub(r"[^.]*\bdoes not limit an order to perform (?:a|any|every) covenant or undertaking\b[^.]*\.", "", v)
+               for k, v in flat.items()}
+    closed = {pk for _lk, _p, op in limiter_gaps(flat) for pk in op}
+    return sorted({pk for _lk, _p, op in limiter_gaps(without) for pk in op} - closed, key=lambda s: tuple(map(int, s.split("."))))
+
+
 def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     """(k) 責任を外す条が、同じ節のどの条も例外として名指していない Dedicator の約束の条 (問い 9 (a) の型)。
     Check 468ab が 0 を保つ (T83・T88 で 0 にした)。参照だけでは例外・優先関係を証明しない。
