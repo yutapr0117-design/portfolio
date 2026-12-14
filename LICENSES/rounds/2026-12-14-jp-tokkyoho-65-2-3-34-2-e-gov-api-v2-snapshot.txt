@@ -1,0 +1,24 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/334AC0000000121?elm=MainProvision-Article_65&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/334AC0000000121?elm=MainProvision-Article_34_2&law_full_text_format=json
+Law: 特許法（昭和三十四年法律第百二十一号）
+Articles: 第六十五条, 第三十四条の二 (2 sections below; 4 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-14 07:07:58 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: efe609eea24bb49d20bb01fd28a7ef0ecbb88e7d19e57da458f5b141d99af545 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.7, 2.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 特許法 第六十五条 (出願公開の効果等) 第二項・第三項 =====
+「２　前項の規定による請求権は、特許権の設定の登録があつた後でなければ、行使することができない。」
+「３　特許出願人は、その仮専用実施権者又は仮通常実施権者が、その設定行為で定めた範囲内において当該特許出願に係る発明を実施した場合については、第一項に規定する補償金の支払を請求することができない。」
+（注）65 条は 6 項。1 項は rounds/2026-12-14-jp-tokkyoho-33-34-34-3-65-e-gov-api-v2-snapshot.txt。4〜6 項は写していない。
+
+===== 特許法 第三十四条の二 (仮専用実施権) 第一項・第二項 =====
+「特許を受ける権利を有する者は、その特許を受ける権利に基づいて取得すべき特許権について、その特許出願の願書に最初に添付した明細書、特許請求の範囲又は図面に記載した事項の範囲内において、仮専用実施権を設定することができる。」
+「２　仮専用実施権に係る特許出願について特許権の設定の登録があつたときは、その特許権について、当該仮専用実施権の設定行為で定めた範囲内において、専用実施権が設定されたものとみなす。」
+（注）34 条の 2 は 8 項で、3 項以下は写していない。
+（注）e-Gov の法令 API 第 2 版（https://laws.e-gov.go.jp/api/2/law_data/334AC0000000121?elm=MainProvision-Article_65&law_full_text_format=json・同じ形の Article_34_2）。版の ID 334AC0000000121_20260624_508AC0000000046（取得の時点の特許法全体の版）。取得は 2026-12-14 07:07:12 UTC から 07:07:58 UTC の間（date -u で挟んだ）。
+（注）読み（台帳 LH-117・errata E106 (ii)）: 出願公開の後・登録の前の実施についての補償金の請求権は 1 項で生じるが、2 項で登録の後でなければ行使できない —— 35 U.S.C. 154 条 (d)（公開から発行までの実施への合理的な実施料を、発行の後に特許の一部として行使）と同じ型。3 項は、仮専用・仮通常実施権者がその範囲で実施した場合は補償金を請求できないとする —— 献呈の許諾が仮通常実施権に当たるかは法の層。34 条の 2 の仮専用実施権は登録で専用実施権とみなされる（2 項・34 条の 3 の仮通常実施権と対）。採掘は 12-14 に一度、1 項だけを読んで「登録の前から請求できる点で 154 条 (d) と違う」と統合に送ったが、2 項で誤りと分かった（統合の指摘）。
