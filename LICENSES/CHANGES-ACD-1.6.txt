@@ -826,6 +826,18 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Section 2.5(b). A right to compensation while an application is pending
        is not named (errata E106 (ii)).
 
+   1.6-91. Rules repeated across sections are stated once: Section 1.13 defines
+       Covered Material (the Work, anything derived from it, or any Result);
+       Section 8.2 says once that it does not limit an order to perform a
+       covenant or undertaking; Section 7.4 names every covenant and undertaking
+       in this Dedication; and Section 8.1 relies on Section 2.7 for the extent
+       the law permits. The same in effect for recipients. Section 5.5(b) now
+       keeps outside Section 5.1 only a term limiting the rate of obtaining a
+       copy of the Work, so that a term of the Dedicator's service forbidding
+       automated collection, or requiring an account, is reached by Section 5.1.
+       Wider for recipients; heavier for a Dedicator whose service requires
+       authentication.
+
   Still open in this draft: E6, E10, E94, and E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
