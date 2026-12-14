@@ -523,7 +523,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       (item 1.6-82). Sections 7.2(b) and 7.5 also reach a claim of a patent, or
       a right to enforce one, that Section 2.5(b) reaches (item 1.6-84). Section
       7.2(b) refers to the list in Section 7.5 instead of repeating it (item
-      1.6-89).
+      1.6-89). Sections 7.2(b) and 7.5 also reach an application on which a
+      claim that Section 2.5(b) would reach may be granted (item 1.6-90).
 
   25. Section 7.4 (items 1.5-28, 1.6-12, 1.6-19, 1.6-21, and 1.6-27; ACD-1.5 and
       this draft): anyone who receives the Work, anything derived from it, or a
@@ -612,7 +613,9 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       governs (item 1.6-47); ACD-1.0's Section 16.1 example did not. The same in
       effect. The example notice says that Section 2.5(d) covenants not to
       assert some of the rights it does not grant, and use is no longer a quoted
-      term in Section 1.12 (item 1.6-60). The same in effect.
+      term in Section 1.12 (item 1.6-60). The same in effect. Section 5.5(b)
+      keeps a term that limits only the rate or technical means of obtaining a
+      copy outside Section 5.1 (item 1.6-90).
 
   29. Section 10.2 (items 1.5-16, 1.5-31, 1.6-14, 1.6-16, 1.6-23, and 1.6-24;
       ACD-1.5 and this draft): passing on or recording another person's notice,

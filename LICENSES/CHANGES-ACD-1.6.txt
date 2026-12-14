@@ -26,7 +26,8 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
   once, the preamble and the sentences that explain other sentences are left
   out, and the clauses are renumbered (LICENSES/CLAUSE-MAP-1.4-1.5.tsv). ACD-1.4
   has 5,879 words and 80 clauses, ACD-1.5 has 3,479 words and 52 clauses, and
-  ACD-1.0 has 4,896 words.
+  ACD-1.0 has 4,896 words, each counted from the title, below the separator
+  line.
 
   What we know to differ in effect from ACD-1.4 (this list is kept by hand, and
   readers have found omissions in it; the two texts are the authority):
@@ -798,7 +799,25 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        7.2(b) now reaches a right or claim that Section 7.5 describes, so that
        the two lists cannot drift apart.
 
-  Still open in this draft: E6, E10, E94, and E106 (the reasons are in
+   1.6-90. Three limits disclosed under the word cap are closed in words: the
+       rule that a person includes an entity now applies to anyone, everyone,
+       someone, and whoever (Section 1.12), so that a company can apply this
+       Dedication under Section 10.3; a term of the Dedicator's service that
+       limits only the rate or technical means of obtaining a copy of the Work
+       is outside Section 5.1, and any other term as to that copy is not
+       (Section 5.5(b)); and a claim of a patent later granted on an application
+       that the Dedicator owned or controlled is a Patent Claim (Section 1.7),
+       and such an application can be transferred only subject to this
+       Dedication, binding the transferee (Sections 7.5 and 7.2(b)). Sections
+       3.1 and 5.6 say "covenants", as Sections 7.4 and 8.2(c) name them. Wider
+       for recipients; heavier for the Dedicator, whose transferee of an
+       application is bound, including as to claims that the transferee adds by
+       amendment, within Section 2.3(a) and (b). The licence in Section 2.3 does
+       not reach such a transferee's patent; recipients have the covenant in
+       Section 2.5(b). A right to compensation while an application is pending
+       is not named (errata E106 (ii)).
+
+  Still open in this draft: E6, E10, E94, and E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
   Closed in this draft: E87 (item 1.6-5), E91 (item 1.6-20), E96 (item 1.6-6),
