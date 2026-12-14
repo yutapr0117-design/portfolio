@@ -354,6 +354,11 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
     labels.append((f"The {ver} draft's terms", (title, ops), [
         (ops_en + r"([\d,]+) words", [ops], "条文の語数 (草案・英語)"),
         (ops_en + r"[\d,]+ words, ([\d,]+) more than GPL-3\.0's", [ops - g_ops], "条文の GPL-3.0 との差 (草案・英語)"),
+        # 短くなった後の言い方と、括弧の中の GPL-3.0 の数 (2026-12-14・機械層: #8896 の言い方を Duet の #8893 の形へ寄せた。
+        #   題名からの差と同じ穴 —— 草案が GPL-3.0 を下回ると "more than" の数は負になり、言い方の外の数として黙る)
+        (ops_en + r"[\d,]+ words, ([\d,]+) fewer than GPL-3\.0's", [g_ops - ops], "条文の GPL-3.0 との差 (草案・英語・短い側)"),
+        (ops_en + r"[\d,]+ words, [\d,]+ (?:more|fewer) than GPL-3\.0's counted the same way \(([\d,]+)\)", [g_ops],
+         "GPL-3.0 の条文の語数 (英語)"),
     ]))
     for fp in sorted(lic.glob("ACD-[0-9]*.[0-9]*.txt")):
         fv = re.match(r"ACD-(\d+\.\d+)\.txt$", fp.name)

@@ -578,6 +578,14 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 英語の条文の数えの括弧の中の GPL-3.0 の数を読まなくする —— *counted the same way (4,617)* の数が古いまま黙る形"
+            " (2026-12-14・issue 8890。length_claim_scope_selftest の English terms の例が落ちる)",
+    "file": ROOT / ".github" / "scripts" / "_lib_draft_counts.py",
+    "find": "than GPL-3\\.0's counted the same way \\(([\\d,]+)\\)\", [g_ops],",
+    "replace": "than GPL-3\\.0's counted ZZZ the same way \\(([\\d,]+)\\)\", [g_ops],",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
