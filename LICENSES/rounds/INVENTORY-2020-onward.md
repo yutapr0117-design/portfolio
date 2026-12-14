@@ -484,3 +484,5 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-13 | 米国の判例 | **観測（米最高裁の Lockhart（2016）と Facebook v. Duguid（2021）・修飾の掛かりの準則・Cornell LII・WebFetch の短い逐語の片で、全文の写しではない・Hermes の PR 8880）** | `2026-12-13-us-scotus-lockhart-2016-duguid-2021-modifier-canons-snapshot.txt` |
 | 2026-12-13 | 英国の法律 | **観測（英 Consumer Rights Act 2015 の 69 条 1 項・legislation.gov.uk・WebFetch の逐語の片で、バイト単位の写しではない・Hermes の PR 8880）** | `2026-12-13-uk-consumer-rights-act-2015-s69-1-contra-proferentem-snapshot.txt` |
 | 2026-12-14 | 英国の判例 | **観測（英 Newzbin [2010] EWHC 608 (Ch) の 89・90 段・authorise の意味・Find Case Law・WebFetch の短い逐語の片で、全文の写しではない・Hermes の PR 8886）** | `2026-12-14-uk-newzbin-2010-ewhc-608-ch-authorise-snapshot.txt` |
+| 2026-12-14 | 日本の法律 | **観測（特許法 33 条・34 条 1〜4 項・34 条の 3 第 1・2 項・65 条 1 項・e-Gov API 第 2 版・WebFetch の逐語・LH-117・E106）** | `2026-12-14-jp-tokkyoho-33-34-34-3-65-e-gov-api-v2-snapshot.txt` |
+| 2026-12-14 | 日本の法律 | **観測（意匠法 28 条 1〜3 項・e-Gov API 第 2 版・WebFetch の逐語・LH-124）** | `2026-12-14-jp-ishoho-28-e-gov-api-v2-snapshot.txt` |
