@@ -66,6 +66,9 @@ def length_claim_scope_selftest() -> tuple[list[str], int]:
         ("current after date", b + " **2026-11-01** 記録。条文では 5 語長いまま", b + " **2026-11-01** 記録。条文では 5 語長いまま", 2),
         ("two current tails", b + "で条文では 5 語長いまま、" + a + "で条文では 1 語長いまま", b + "で条文では 5 語長いまま、" + a + "で条文では 1 語長いまま", 4),
         ("leading current modifier", "条文では 5 語長いままの" + b, "条文では 5 語長いままの" + b, 2),
+        # 英語の条文の数え (2026-12-14・issue 8890 の Duet の形): 語数・差・括弧の中の GPL-3.0 の数の 3 つ
+        ("English terms", "The 1.5 draft's terms, from Section 1 up to END OF TERMS, have 6 words, 3 more than GPL-3.0's counted the same way (3)", "The 1.5 draft's terms, from Section 1 up to END OF TERMS, have 6 words, 3 more than GPL-3.0's counted the same way (3)", 3),
+        ("English terms wrong", "The 1.5 draft's terms, from Section 1 up to END OF TERMS, have 9 words, 1 more than GPL-3.0's counted the same way (7)", "The 1.5 draft's terms, from Section 1 up to END OF TERMS, have 6 words, 3 more than GPL-3.0's counted the same way (3)", 3),
     ]
     errors = []
     with TemporaryDirectory(prefix="acd-length-claims-") as directory:
