@@ -58,8 +58,9 @@ MUTATIONS_ARCHIVE4 = [
     # 語を足すと 468 の語数申告の face が先に拾い帰属が曖昧になる (初版で実測)。語を変えずに 2 行を
     # 1 行へ繋いで 80 桁を超えさせ、468l だけを狙う。
     # 2026-12-10: 議題 108 の T170 (ii) が 5.3 の *So far as the law allows* を変えるので、108 が触らない §9 の折り返しへ移した
-    "find": "or any Result, this Dedication\n       is to be con",
-    "replace": "or any Result, this Dedication is to be con",
+    # 2026-12-14: 議題 118 の T376 が 9.1 を *As to Covered Material* にしたので、9.1 の 1 行目と 2 行目の継ぎ目へ移した
+    "find": "to give the\n       widest permission",
+    "replace": "to give the widest permission",
     "check": CHECK,
 },
     {
