@@ -64,17 +64,18 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       to that person, to license a patent claim as Sections 2.3 and 2.4 state
       or, for any other claim or right, to make the covenant in Section 2.5
       (item 1.6-7). ACD-1.0 did not define control. Acting as a guardian or
-      shareholder alone does not suffice. The licence in Section 2.3 reaches
-      only a Patent Claim the Dedicator controls when this Dedication is applied
-      or at any later time, including when it regains control (items 1.6-20,
-      1.6-55, and 1.6-89). Section 2.5(b) covers both Patent Claims, whether
-      controlled or not, and patent claims the Dedicator is entitled to enforce.
-      For the licence and both parts of the covenant, an act Section 2.3
-      describes must be one that would infringe the claim as Section 2.3(a) or
-      (b) states. For an owned claim that meets that test but cannot be licensed
-      for want of control, recipients have only the covenant. Narrower than
-      ACD-1.0 as to such a licence. Wider for anyone who obtains, directly or
-      indirectly, anything made by such an act. The covenant protects that
+      shareholder alone does not suffice. The licence in Section 2.3 requires
+      control of the Patent Claim (items 1.6-20 and 1.6-89). At application or
+      at any later time, a Patent Claim meets this requirement whenever the
+      Dedicator controls it (item 1.6-55). This includes cases where the
+      Dedicator regains control. Section 2.5(b) covers both Patent Claims,
+      whether controlled or not, and patent claims the Dedicator is entitled to
+      enforce. For the licence and both parts of the covenant, an act Section
+      2.3 describes must be one that would infringe the claim as Section 2.3(a)
+      or (b) states. For an owned claim that meets that test but cannot be
+      licensed for want of control, recipients have only the covenant. Narrower
+      than ACD-1.0 as to such a licence. Wider for anyone who obtains, directly
+      or indirectly, anything made by such an act. The covenant protects that
       person as to that thing (items 1.6-20 and 1.6-21, errata E91). For a claim
       the Dedicator can enforce but does not own, it may assist the owner as
       required by a contract it made before applying this Dedication, as that
