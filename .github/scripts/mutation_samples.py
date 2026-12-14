@@ -392,15 +392,6 @@ _MUTATIONS_TAIL.append({
 })
 
 _MUTATIONS_TAIL.append({
-    "name": "Check 468ab: 草案の §7.4 が約束と名指す条の 5.3 を 4.1 に替える —— 本文が約束と呼ぶのに §8.2(c) の例外の列が名指さない条が"
-            "できる。主語の型 (Dedicator covenants …) だけで約束を数えていた間は黙った (2026-12-05・統合の依頼・議題 90 の T209 の 3.1 の型)",
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
-    # 議題 95 (2026-12-07・7.4 に 7.6)。2026-12-10: 議題 108 の T308 が 5.3 の後に 5.6 を足すので、前後で残る列の頭へ
-    "find": "3.1, 5.1, 5.2, 5.3,",
-    "replace": "3.1, 5.1, 5.2, 4.1,",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
     "name": "Check 468ab: 草案の §8.2(c) の留保の肢が名指す 3.1 を 5.3 に替える —— §7.4 が約束と名指す §3.1 (将来の留保をしない) の違反まで §8.2 が"
             "免責する形になる。主語の型で 3.1 を拾えないので、#7947 の前は黙った (2026-12-06・議題 90 の D)",
     "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
