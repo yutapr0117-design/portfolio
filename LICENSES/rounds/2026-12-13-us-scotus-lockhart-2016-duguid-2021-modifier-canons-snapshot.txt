@@ -1,0 +1,25 @@
+Source: https://www.law.cornell.edu/supremecourt/text/14-8358
+        https://www.law.cornell.edu/supremecourt/text/19-511
+Law: Lockhart v. United States (2016) and Facebook, Inc. v. Duguid (2021) (U.S. Supreme Court)
+Articles: Lockhart, Duguid (2 sections below; 5 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-13 17:20:05 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 075ef032e18b0125abdfc3ad43372de9fb2f4eaae96669500f6cd5feef52d550 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 8.2, 9.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Lockhart v. United States, 577 U.S. 347 (2016) (the rule of the last antecedent) =====
+"a limiting clause or phrase . . . should ordinarily be read as modifying only the noun or phrase"
+"that it immediately follows."
+"is not an absolute and can assuredly be overcome by other indicia of meaning."
+（注）Cornell LII（https://www.law.cornell.edu/supremecourt/text/14-8358）・2016-03-01 判決・法廷意見は Sotomayor 判事（Roberts 長官と Kennedy・Thomas・Ginsburg・Alito 判事が同調）、Kagan 判事が反対意見で Breyer 判事が同調。1・2 片目は法廷意見の Part II-A（"Consider the text." で始まる段）の 1 文で、取得したエージェントが 2 片に分けて返した（間に語は無い）。3 片目は同じ Part II-A（"Of course, as with any canon of statutory interpretation" で始まる段）で、Barnhart v. Thomas, 540 U.S. 20, 26 の引用。同じ語は要旨（syllabus）にも在るが、要旨は判決の一部でない。
+
+===== Facebook, Inc. v. Duguid, 592 U.S. ___ (2021), No. 19-511 (the series-qualifier canon) =====
+"normally applies to the entire series."
+"The rule of the last antecedent is context dependent."
+（注）Cornell LII（https://www.law.cornell.edu/supremecourt/text/19-511）・2021-04-01 判決・法廷意見は Sotomayor 判事（Roberts 長官と Thomas・Breyer・Kagan・Gorsuch・Kavanaugh・Barrett 判事が同調）、Alito 判事は結論に同意。1 片目は法廷意見の Part II-A で、列の末の修飾語が列の全部に掛かると言う文の一部（Scalia & Garner, Reading Law 147 の引用）。2 片目は同じ Part II-A（"Contrary to Duguid's view" で始まる段）で、補足意見ではなく法廷意見。
+（注）取得は 2026-12-13 17:18:54 UTC から 17:20:05 UTC の間（date -u で挟んだ）。2 判決とも、取得したエージェントが返した短い逐語の片で、全文の写しではない。
+（注）読み（Hermes の PR 8880・jurisdictions-2 §3 の末・8.2(c) の *in breach of* の掛かり）: 直前の句に掛ける準則（Lockhart）は (b)（他人の主張・行使に掛かる読み）を、列の全部に掛ける準則（Duguid）は (a)（献呈者の授権・助力に掛かる読み）を指し、どちらも推定にとどまる（*not an absolute*・*context dependent*）—— 議題 116 が (b) を消す (i) を採らず (c) を採った判断の法の側の材料（#8880 の読みと合う）。

@@ -1,0 +1,17 @@
+Source: https://www.legislation.gov.uk/ukpga/2015/15/section/69
+Law: Consumer Rights Act 2015 (UK), as revised on legislation.gov.uk
+Articles: section 69 (1 sections below; 2 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-13 17:20:05 UTC by bc76ee, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 15cd7015255d6dd8e9b64b208bcb08846e176efbf8514d1f34c53b8cce92bf09 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 8.2, 9.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Consumer Rights Act 2015 section 69 (Contract terms that may have different meanings) =====
+"If a term in a consumer contract, or a consumer notice, could have different meanings,"
+"the meaning that is most favourable to the consumer is to prevail."
+（注）legislation.gov.uk の "Latest available (Revised)" の版（頁は 2026-12-13 以前に施行の変更まで反映と言う）。69 条 1 項だけで、2 項は写していない。2 片で間に語は無い（取得したエージェントの言）。取得は 2026-12-13 17:18:54 UTC から 17:20:05 UTC の間（date -u で挟んだ）。
+（注）読み（Hermes の PR 8880）: 消費者契約・消費者への通知の条項が複数の意味を持ちうるとき、消費者に最も有利な意味が勝つ —— 8.2(c) の *in breach of* が割れたとき、受け手が消費者なら (b)（責任を制限の外に残す広い読み）が選ばれうる。逆側: 消費者契約に限られ、ACD の献呈が消費者契約に当たるかは確立していない（rounds/2026-11-16-consumer-rights-act-2015-s2-s61-s65-legislation-gov-uk-snapshot.txt の 2 条・61 条）。BGB 305c 条 2 項は rounds/2026-11-19-bgb-305c-directive-93-13-art5-berne-5-2-snapshot.txt の L21。
