@@ -586,6 +586,15 @@ _MUTATIONS_TAIL.append({
     "replace": "than GPL-3\\.0's counted ZZZ the same way \\(([\\d,]+)\\)\", [g_ops],",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 468ab: 草案の §8.2(c) の行為の列から 5.1 を外す —— 5.1 が約束の違反の列にも在るので、二つの列の和集合で読むと片落ちが"
+            "隠れる形 (2026-12-14・議題 116 の T368 (c)・Codex の #8902 が列を分けて照らす前は黙った)。逆側: 新しい照らしは 2.5 の *covenants not "
+            "to assert or exercise* と 5.1 の *covenants that it will not … impose … a condition* の語形に寄り、語形が変わると黙って前の読みへ戻る",
+    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
+    "find": "in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6, or for a",
+    "replace": "in breach of Section 2.5, 5.2, 5.3, or 5.6, or for a",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
