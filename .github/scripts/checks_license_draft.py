@@ -317,7 +317,7 @@ def run(ctx):
         #   例外として名指さない Dedicator の約束を残すと、文字どおりにはその約束の違反まで免責する (問い 9 (a)・T83 と T88 で 13 → 0)。
         #   型の定義は scan_draft_ambiguity.py の this_section_hits / limiter_gaps (道具と Check が同じ関数を使う)
         from measure_clause_overlap import clauses as _cl468ab
-        from scan_draft_ambiguity import limiter_gaps, negated_condition_hits, this_section_hits
+        from scan_draft_ambiguity import limiter_gaps, limiter_general_only, negated_condition_hits, this_section_hits
         _flat468ab = {_k: " ".join(_v.split()) for _k, _v in _cl468ab(_t468).items()}
         _h468ab, _k468ab = this_section_hits(_flat468ab), limiter_gaps(_flat468ab)
         # (r) 否定の条件が "X or Y" に掛かる (2026-11-20・1c の 4 巡目・T126 で §14.2 を 0 にした): 「どちらも許さない場合」と
@@ -325,7 +325,9 @@ def run(ctx):
         _r468ab = negated_condition_hits(_flat468ab)
         check(
             not _h468ab and not _k468ab and not _r468ab,
-            "Check 468ab: 草案に、小項の中の \"this Section\"・約束を例外にしない免責の条・否定の条件が or の並びに掛かる句が無い",
+            "Check 468ab: 草案に、小項の中の \"this Section\"・約束を例外にしない免責の条・否定の条件が or の並びに掛かる句が無い"
+            + (f" (うち免責の条の一般の文 —— does not limit an order to perform a covenant or undertaking —— だけが閉じている約束の条: "
+               f"{limiter_general_only(_flat468ab)} —— 後で足した約束もここへ黙って入るので、増えたら読む)" if limiter_general_only(_flat468ab) else ""),
             (f"Check 468ab: 読みが割れる型が戻った —— 小項の中の \"this Section\": {[_k for _k, _c in _h468ab]} / "
              f"免責の条が例外にしていない Dedicator の約束: {[(_lk, _o) for _lk, _p, _o in _k468ab]} / "
              f"否定の条件が or の並びに掛かる句: {[(_k, _c[:60]) for _k, _c in _r468ab]}。"
