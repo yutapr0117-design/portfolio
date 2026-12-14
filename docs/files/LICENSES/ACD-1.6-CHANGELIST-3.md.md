@@ -1,0 +1,32 @@
+---
+file: LICENSES/ACD-1.6-CHANGELIST-3.md
+audience: ai, human (新卒), 監査人, 第三者全般
+last-updated: 2026-12-14
+canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md / LICENSES/ACD-1.6-CHANGELIST-2.md / LICENSES/README.md
+---
+
+# LICENSES/ACD-1.6-CHANGELIST-3.md
+
+## What
+
+1.6 の CHANGELIST の 3 冊目。合議の記録の議題 104〜111 の行を、元の冊から 1 字も変えずに移した置き場。議題 68〜103 は 2 冊目、議題 112 から下は元の冊に在る。
+
+## Why
+
+元の冊は 2026-12-14 に議題 117 の決定の行を足すと byte の上限（Check 495a・200,000）を越えるので、2 冊目と同じく古い議題の行を出した（CLAUDE.md の安全網の規律 (8)）。
+
+## How (usage)
+
+議題 104〜111 の決定を引くときはこの冊を名指す。新しい議題の行はここには足さない（元の冊の末尾へ）。
+
+## Constraints
+
+行は無改変。合議の記録の道具は `ACD-*-CHANGELIST*.md` の glob で各冊を読む。
+
+## Change impact
+
+元の冊の合議の記録の節の冒頭がこの冊を指す。`LICENSES/README.md` の索引に 1 行。
+
+## Audience-specific notes
+
+- 監査人: 移した行の byte は元の冊の行と同じ（git の差で確かめられる）。
