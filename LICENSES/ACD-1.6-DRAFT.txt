@@ -155,8 +155,8 @@ Short identifier: ACD-1.6
   2.1  Dedication. With one exception, the Dedicator irrevocably surrenders all
        Covered Rights, for their full terms including any extension, restoration
        or revival, and places the Work in the public domain in each jurisdiction
-       that gives effect to such an act. The exception covers a share in a
-       co-owned right whose surrender would pass to another holder until every
+       that gives effect to such an act. A co-owner's share is excepted if
+       surrender would pass that share to another holder, but only until every
        other holder of that right has applied this Dedication to its share or is
        bound by it under Section 7.2. Surrender transfers no rights. The
        Dedicator likewise waives any Covered Right that the law permits to be
