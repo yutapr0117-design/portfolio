@@ -43,7 +43,6 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (当てる本文) / LICENSES/ACD-1.6-C
 
 | LH | 型 | 条（1.6 草案） | 隙 | 発見元（型・読み） | 法域 | 一次の法源 | 案 | 状態 |
 |---|---|---|---|---|---|---|---|---|
-| LH-132 | L1 | 2.3(a)・2.3 の末の文・9.1 | 2.3 の末の文 *"The material that a Contribution was submitted for inclusion in is taken as it stood when the Contribution was first included in it"*（T175）が時点を固めるのは、(a) の後の肢 *"including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in"* の素材だけ。前の肢 *"alone or combined with material with which it is designed, documented, or reasonably expected to be used"*（T274・閉じた LH-44 の根拠）には時点が無い。寄与にとって、後に育ったプロジェクトは「合理的に予期される」組み合わせの相手に当たるので、時点の文の効果（寄与者は取り込みの時の素材との組み合わせだけに許諾する）が前の肢から抜けて読める。9.1 *the reading that gives You more prevails* は広い読みに傾く。採った 2 つの語（T175 は議題 74、T274 は議題 101）の組が当てられていなかった型 | 読みの回の外（Claude Duet の PR 8923・issue 8916・2026-12-14・ドシエが main の草案で照らした）（MEDIUM） | 全般 | 前例: Apache-2.0 §3 *"by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted"*（提出先の素材だけ）。Chestek 氏 2025-02（個人の立場・`ACD-1.0.review-readings-8.md` §1.524）は寄与の時点に限る形を受け入れる形として挙げる。1.5 の門の不合格（E99・`ACD-1.5-GATE.md`）と同じ型 | 本文へ（議題 119・T384）: (A) 末の文を *"Where the Work is a Contribution, the only material in Section 2.3(a) is the material it was submitted for inclusion in, taken as it stood when …"*（+7 前後・Apache-2.0 §3 と同じ形）—— 逆側: 寄与が設計上組み合わさる他の素材（動かすハードウェアなど）との組み合わせは外れ、受け手に狭い。(B) 時点を前の肢にも掛ける —— 逆側: 「最初に取り込まれた時」が無い素材で読みが 1 つ増える。ドシエの推しは (A) | 開いている |
 
 ## 当てた範囲と、まだ当てていないもの（2026-12-04）
 
