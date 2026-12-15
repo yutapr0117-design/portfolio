@@ -362,7 +362,10 @@ def unobtainable_rows(text: str) -> list[str]:
     return [r["LH"] for r in rows(text) if "_bad" not in r and r["一次の法源"].startswith("写しが取れない")]
 
 
-DISCLOSURE_READING = re.compile(r"<!--\s*DISCLOSURE-READING:\s*(\d+)\s*-->")
+# 印の回の後に名前つきの sha を書ける (2026-12-15・統合の決め): raw-sha256 は区切り線より下の bytes (提出の添付の照らしと同じ・
+#   submission_gate が渡す側)、body-sha256 は空白を畳む GATE-PIN の側 (記録として書く・照らしは raw だけ)。名前の無い古い形も読む
+DISCLOSURE_READING = re.compile(r"<!--\s*DISCLOSURE-READING:\s*(\d+)((?:\s+[A-Za-z0-9-]+=[^\s>]*)*)\s*-->")
+DISCLOSURE_KEYS = ("raw-sha256", "body-sha256")
 
 
 def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]:
@@ -378,9 +381,19 @@ def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]
     why = []
     if open_:
         why.append(f"開いている行 {open_}")
-    marks = DISCLOSURE_READING.findall(text)
+    found = DISCLOSURE_READING.findall(text)
+    marks = [m for m, _attrs in found]
     if marks:
         n = int(marks[-1])
+        attrs = dict(a.split("=", 1) for a in found[-1][1].split())
+        unknown = sorted(set(attrs) - set(DISCLOSURE_KEYS))
+        if unknown:  # 読めない名前は黙って捨てない (綴りの誤りで照らしが外れる)
+            why.append(f"開示の読みの印に読めない名前: {unknown} (使えるのは {list(DISCLOSURE_KEYS)})")
+        raw = attrs.get("raw-sha256", "")
+        if raw and not re.fullmatch(r"[0-9a-f]{8,64}", raw):
+            why.append(f"開示の読みの印の raw-sha256 が 8〜64 字の 16 進でない: {raw[:20]}")
+        elif raw and body_sha and not body_sha.startswith(raw):
+            why.append(f"開示の読みの印の raw-sha256 {raw[:8]} が提出する版の本文 (区切り線より下の bytes) {body_sha[:8]} と違う")
         table = round_table(text)
         hit = [r for r in table if r["n"] == n]
         if len(set(marks)) > 1:
@@ -649,6 +662,14 @@ def selftest_errors() -> list[str]:
             or exhausted_status(led + "<!-- DISCLOSURE-READING: 2 -->\n")[0] \
             or exhausted_status(disc.replace("| 閉じた（効果が 1 つに決まる） |", "| 開いている |", 1))[0]:
         errs.append("開示の読みの印の判定 (印の回・最後の回・sha・確かめた日・開いている行)")
+    # 名前つきの sha (2026-12-15): raw-sha256 は提出の本文と照らし、body-sha256 は照らさない (記録)。読めない名前・形の崩れた raw は止める
+    named = lambda attrs: disc.replace("<!-- DISCLOSURE-READING: 3 -->", f"<!-- DISCLOSURE-READING: 3 {attrs} -->")
+    good = "cccccccc" + "0" * 56
+    if not exhausted_status(named("raw-sha256=cccccccc0000 body-sha256=eeeeeeee"), good)[0] \
+            or exhausted_status(named("raw-sha256=dddddddd body-sha256=eeeeeeee"), good)[0] \
+            or exhausted_status(named("raw-sha=cccccccc"), good)[0] \
+            or exhausted_status(named("raw-sha256=zz"), good)[0]:
+        errs.append("開示の読みの印の名前つきの sha (raw で照らす・body は照らさない・読めない名前と崩れた形で止める)")
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
     errs += entrance_selftest_errors()  # 入口の数の文 (議題 82・2026-12-05)
@@ -670,7 +691,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {28 - len(e)} passed / 28")
+        print(f"legal-holes self-test: {29 - len(e)} passed / 29")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)

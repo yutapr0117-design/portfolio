@@ -594,6 +594,14 @@ _MUTATIONS_TAIL.append({
     "replace": "if \"_bad\" not in r and r[\"状態\"].startswith(\"開いていない\")},",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 開示の読みの印の raw-sha256 を提出の本文と照らさなくする —— 印が別の本文の sha を名指しても潰し尽くしたと読む形"
+            " (2026-12-15・統合の決め。legal-holes の self-test の名前つきの sha の例が落ちる)",
+    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
+    "find": "        elif raw and body_sha and not body_sha.startswith(raw):\n",
+    "replace": "        elif False:\n",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
