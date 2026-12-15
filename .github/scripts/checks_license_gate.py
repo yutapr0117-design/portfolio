@@ -236,7 +236,10 @@ def run(ctx):
     import doctest as _dt510
     import _lib_known_limits as _klm510
     _bad510, _state510 = _kl510(ctx.ROOT / "LICENSES", _v509, required=False)
-    if _dt510.testmod(_klm510, verbose=False).failed:
+    import contextlib as _cl510, io as _io510
+    with _cl510.redirect_stdout(_io510.StringIO()):  # doctest の失敗の報告を consistency の出力へ混ぜない (498 (m) の CRASHED と同じ型)
+        _fail510 = _dt510.testmod(_klm510, verbose=False).failed
+    if _fail510:
         _bad510 = _bad510 + ["_lib_known_limits の doctest が外れた"]
     check(
         not _bad510,
