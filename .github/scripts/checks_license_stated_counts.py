@@ -465,7 +465,12 @@ def run(ctx):
     #   草案の冒頭の *This draft* と同じ数え) が CHANGELIST の冊の印 <!-- WORD-CAP: ACD-<版> N --> を超えたら RED。超える隙は errata で開示する。
     #   印が無い作業中の版は ADVISORY で名指す (無いと黙る gate にしない・次版を開いた日に全員の PR を止めない)
     import _lib_word_cap as _wc_m
-    bad += [f"(m) word-cap self-test: {_x_m}" for _x_m in (["doctest が失敗"] if __import__("doctest").testmod(_wc_m, verbose=False).failed else [])]
+    # doctest は失敗の報告を標準出力へ書くので、黙って回す (2026-12-14・週次 probe: 498 (m) の mutation で報告が consistency の出力に
+    #   混ざり、検査が「正常完了しなかった」(CRASHED) と数えられた —— 捕捉したのに帰属できない形)
+    import contextlib as _cl_m, io as _io_m
+    with _cl_m.redirect_stdout(_io_m.StringIO()):
+        _fail_m = __import__("doctest").testmod(_wc_m, verbose=False).failed
+    bad += [f"(m) word-cap self-test: {_x_m}" for _x_m in (["doctest が失敗"] if _fail_m else [])]
     if ver_k and drafts_k:
         _bad_m, _cap_m = _wc_m.problems(ver_k, [text(_p_m) for _p_m in sorted(L.glob(f"ACD-{ver_k}-CHANGELIST*.md"))],
                                         size(text(drafts_k[0]))[0])

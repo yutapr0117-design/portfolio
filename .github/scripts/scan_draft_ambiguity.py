@@ -397,9 +397,12 @@ def limiter_general_only(flat: dict[str, str]) -> list[str]:
     ので、Check 468ab の OK の文が別に名指す (BLOCKING の判定には入れない)。
 
     >>> limit = 'THE DEDICATOR IS NOT LIABLE FOR DAMAGE ARISING OUT OF THIS DEDICATION.'
-    >>> limiter_general_only({'5.1': 'The Dedicator covenants not to sue You.',
+    >>> limiter_general_only({'5.1': 'The Dedicator covenants to sign it.',
     ...                       '14.1': limit + ' Section 14 does not limit an order to perform a covenant or undertaking.'})
     ['5.1']
+    >>> limiter_general_only({'3.1': 'The Dedicator makes no Reservation, and covenants to make none.',
+    ...                       '14.1': limit + ' Section 14 does not limit an order to perform a covenant or undertaking.'})
+    []
     >>> limiter_general_only({'5.1': 'The Dedicator covenants not to sue You.', '14.1': limit})
     []
     """
@@ -500,8 +503,13 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
 
     同じ節の一般の文 (*Section 14 does not limit an order to perform a covenant or undertaking*) は約束の側の従属の文の代わりになる:
 
-    >>> limiter_gaps({'5.1': promise['5.1'], '14.1': limit + ' Section 14 does not limit an order to perform a covenant or undertaking.'})
+    >>> limiter_gaps({'5.1': 'The Dedicator covenants to sign it.', '14.1': limit + ' Section 14 does not limit an order to perform a covenant or undertaking.'})
     []
+
+    一般の文は履行の命令だけを言うので、否定の約束 (主張しない) は閉じない —— 列に無ければ違反の責任が免責の内に残る:
+
+    >>> limiter_gaps({'5.1': promise['5.1'], '14.1': limit + ' Section 14 does not limit an order to perform a covenant or undertaking.'})[0][2]
+    ['5.1']
     >>> limiter_gaps({'5.1': promise['5.1'], '14.1': limit + ' Section 14 does not limit an order to perform a covenant.'})[0][2]
     ['5.1']
     """
@@ -512,7 +520,10 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     promises = [k for k, v in flat.items()
                 if re.search(r"\bDedicator(?:'s)?(?: further| also| irrevocably)? (?:covenants?|will not|undertakes?|agrees? not)\b", v)
                 # 名詞の「undertaking」で Dedicator を縛る条も約束 (2026-11-19・2f: §2.6 "This undertaking binds that Dedicator" を見落とした)
-                or re.search(r"\b(?:undertaking|covenant|promise) binds (?:only )?(?:that|the) Dedicator\b", v)]
+                or re.search(r"\b(?:undertaking|covenant|promise) binds (?:only )?(?:that|the) Dedicator\b", v)
+                # 主語の後に別の動詞を挟んで並ぶ約束 (2026-12-15: 3.1 *The Dedicator makes no Reservation …, and covenants to make none*。
+                #   7.4 の約束の列 (T379 で消えた) が名指している間は declared で拾えた —— 週次 probe の MISATTRIBUTED)
+                or re.search(r"\bThe Dedicator\b[^.;]{0,120}?,? and covenants?\b", v)]
     # 本文が自分で約束と呼ぶ条も数える (2026-12-05・統合の依頼・議題 90 の T209): 7.4 の "the covenants in Sections 2.5, 5.1, … and 7.5"
     #   が名指す条。主語の型 (Dedicator covenants / will not …) に当たらない約束 (T209 の 3.1 *and will make none*) は、8.2(c) の例外の
     #   列から落としても黙っていた。名指しは約束の集合を広げるだけで、例外を閉じる側 (does not limit … in breach of …) の読みは変えない
@@ -567,9 +578,12 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
         #   (議題 117・118 の T378・Claude Duet: 2.5(a)・7.6・10.4 の従属の文を 8.2 の 1 文に寄せた)。ただし 8.2(c) の二つの列の片落ち
         #   (split_gaps・Codex の #8902) は一般の文では閉じない —— 列は行為の責任の例外で、一般の文は履行の命令だけを言う
         general_here = re.search(r"\bSection " + target + r" does not limit an order to perform (?:a|any|every) covenant or undertaking\b", sib)
+        # 一般の文が守るのは履行の命令だけで、損害の責任ではない (2026-12-15・週次 probe の MISATTRIBUTED 2 件): 否定の約束 (主張しない・
+        #   留保をしない・課さない) を持つ条は、8.2(c) の列に無ければ違反の責任が免責の内に残る —— 一般の文では閉じない
+        negative = re.compile(r"\b(?:covenants? not to|will not|covenants? that it will not|agrees? not to|(?:covenants? to|will) make none)\b", re.I)
         open_ = [pk for pk in promises if pk != lk and
-                 (pk in split_gaps or (not general_here and pk not in named and pk.split(".")[0] not in named
-                                       and not re.search(treatment, flat[pk], re.I)))]
+                 (pk in split_gaps or ((not general_here or negative.search(flat[pk])) and pk not in named
+                                       and pk.split(".")[0] not in named and not re.search(treatment, flat[pk], re.I)))]
         if open_:
             m = re.search(r"arising out of this dedication[^,.]*|this dedication", flat[lk], re.I)
             out.append((lk, m.group(0)[:60], open_))
