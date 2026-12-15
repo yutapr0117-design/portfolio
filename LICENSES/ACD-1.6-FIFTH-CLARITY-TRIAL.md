@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-FIFTH-CLARITY-TRIAL.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-14
+last-updated: 2026-12-15
 canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそちらに従う) / LICENSES/ACD-1.6-SECOND-CLARITY-TRIAL.md (§28〜§76) / LICENSES/ACD-1.6-THIRD-CLARITY-TRIAL.md (§77〜§155) / LICENSES/ACD-1.6-FOURTH-CLARITY-TRIAL.md (§156〜§184) / LICENSES/ACD-1.6-DRAFT.txt
 ---
 
@@ -880,3 +880,30 @@ Claude Duet の PR 8884 は議題 116 の採用の後（5,523）から切られ�
 **逆側**: 寄与が提出先のほかに「設計上組み合わさる」素材（たとえば寄与が別のライブラリと組み合わせる前提で書かれた場合）が、寄与者の特許の許諾から外れる —— 受け手に狭い（ドシエの (A) と同じ逆側・Apache-2.0 §3 も提出先の Work に限る）。Chestek 氏 2025-02-14（個人の立場）が「寄与の時点に許諾したものに限る」形を OSI が受け入れる形として挙げた（`review-readings-8.md` §1.524 —— Duet の PR 8923 が引く）。
 
 **採否（合議・議題 119）**: (A′) を採った（-9 → 5,481 語）。
+
+## 219. T384 (A′) の引き金 —— *Where the Work is a Contribution* は素材の身分で決まり、通知で献呈された Work が後の提出で寄与になると (a) の一般の肢が外れる（Hermes の反例・Issue 8953・Issue 8860 の決定を助ける・議題 119 の採用の後の草案 5,481 に当てた・2026-12-15）
+
+**文**: 2.3 の末 *"Where the Work is a Contribution, the only material in paragraph (a) is the material it was submitted for inclusion in"*（議題 119 の T384 (A′)）。前の形は (a) の中の足す句 *"including, where the Work is a Contribution, by its combination with the material it was submitted for inclusion in"* だった。
+
+**隙**: 引き金は献呈の経路ではなく、1.11 の身分で決まる。1.11 *"means any material intentionally submitted, by or on behalf of a person, for inclusion in the Work of a Dedicator"* は、提出する人を権利者にも権利者の授権を得た者にも限らない。(1) **第三者の取り込み**: A が通知でライブラリを献呈した（10.1）。A は、そのライブラリと、それが動く前提の装置との組み合わせで初めて侵害される請求項を持つ。そのあと B が、そのライブラリを ACD の通知を示すプロジェクトへ提出した。10.4 *"other than to material that the person only passed on with another person's notice of this Dedication"* により、B は献呈者にならない。それでもライブラリは 1.11 の寄与になる。1.3 *"As to each Dedicator, the Work is the material to which that Dedicator has applied this Dedication."* により、A の Work はそのライブラリなので、引き金が引かれる。すると A の (a) の相手は提出先の素材だけになり、装置との組み合わせの請求項が外れて読める。A も受け手も何もしていないのに、B の行為で全員への許諾が狭まる。(2) **献呈者自身の後の提出**: A が通知で献呈したあと、自分で提出した場合も同じく引き金が引かれる。献呈のときに届いていた請求項が、提出の後に外れて読める。これは 2.4 *"are irrevocable for the full term of each Covered Right and Patent Claim they reach"* と文の上でぶつかる。前の足す句は相手を足すだけだったので、(1)・(2) とも許諾は狭まらなかった —— **効果が動く**。
+
+**前例との違い（一次の本文・Apache License 2.0 を https://www.apache.org/licenses/LICENSE-2.0.txt で 2026-12-15 に読んだ）**: §1 は「"Contribution" shall mean any work of authorship, including the original version of the Work … that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner.」と書き、§3 の限りは「by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted.」と書く。Apache の限りは、権利者か授権を得た者の提出にだけ掛かるので、(1) は Apache では起きない。LH-132 の閉じの欄と §218 の逆側の「Apache-2.0 §3 と同じ幅」は、(1) の場面では当たらない。
+
+**形（案・合議が決める）**:
+- (a) 引き金を経路に替える。2.3 の末を、案 *"Where the Dedicator applied this Dedication to the Work only as a Contribution, the only material in paragraph (a) is the material it was submitted for inclusion in, taken as it stood when …"*（後ろは今の文のまま）にする。(1) では、A は寄与として献呈していないので引き金が引かれない。(2) では *only* により引き金が引かれない。
+- (b) 文は今のままにし、ドシエ（CHANGES 1.6-92 の開示）に「引き金は素材の身分で決まる」と書く（本文 ±0）。
+- (c) 足す句の形に戻す（LH-132 が開く）。
+
+**語数**: 5,481 に当てて、(a) +7（*Where the Work is a Contribution,* の 6 語を 13 語に替える・`prepare_version_freeze.size()` の空白区切りで数えた）→ 5,488・余白 156。(b)・(c) は本文 ±0（(c) は LH-132 が開くので数えない）。
+
+**詰め直し**: (a) の +7 は、今の 6 語（*Where the Work is a Contribution,*）を置き換えて足しており、新しい文は立てていない。*to the Work* を落とせば +4（5,485・余白 159）になる。ただし *applied this Dedication* の目的語を読み手が補うことになる —— (A″) と同じ型の省略なので、推しは +7。同じ条の中で要らなくなる語は無い（時点の句と *the only material* は、LH-132 を閉じた根拠なので残す）。
+
+**掛かり先**: (a) の案の「only as a Contribution」は「その献呈者がその Work に献呈を当てた経路が提出だけのとき」に掛かる。通知でも献呈した人の Work には一般の肢が残る。*taken as it stood when …* は今の文と同じ時点。
+
+**504**: LH-132 の根拠の引用（*"Where the Work is a Contribution, the only material in paragraph (a) is the material it was submitted for inclusion in, taken as it stood when the Contribution was first included in it"*）は、(a) では前の 6 語が変わる —— 機械層が当て直す。LH-44 は一般の肢の引用なので動かない。
+
+**逆側**: (1) 9.1 *"Where a provision can, as to Covered Material, be read in more than one way, the reading that gives You more prevails."* により、引き金を「10.4 で寄与として献呈されたとき」と読む別の読みが立てば、受け手に多く与える読みが勝ち、(1)・(2) とも効果は前と同じになりうる。2.4 とのぶつかりも、その別の読みを支える。ドイツで約款と読まれれば、BGB 305c 条 2 項（https://www.gesetze-im-internet.de/bgb/__305c.html・2026-12-15 に読んだ）「Zweifel bei der Auslegung Allgemeiner Geschäftsbedingungen gehen zu Lasten des Verwenders.」も同じ向きに働く。ただしこれは T384 の前は要らなかった 9.1 の救いに頼る形で、(A″) を「逐条の読みに頼る」として採らなかったのと同じ型の弱さ。1.11 は身分を客観の事実で定めているので、経路の読みは語から遠い。(2) (1) の場面で取り込みが 1.11 の通知の要件（提出の前に提出者へ示された通知）を満たすかは、提出先の事実で決まる。満たさなければ寄与にならない。(3) (a) の逆側: (2) の場面の A には、一般の肢を通して取り込みの後に育ったプロジェクトまで許諾が届く（LH-132 の型が、通知でも献呈した人にだけ戻る。その人は通知で広く献呈しているので、狭める理由は弱い）。(4) Apache は元の版も Contribution に含めるので、許諾の幅は一般に ACD より狭い。これは承認の可否より、「同じ効果」「Apache と同じ幅」という記録の正しさの論点である。
+
+**読んでいないもの**: 9.1 のような当事者が定めた解釈の規則を、法廷が定義の客観の語より先に当てるかの判例（米・英・独・日）。
+
+**採否**: （合議・本文の役が決める）
