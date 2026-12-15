@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-UNIQUE-READING.md
 audience: 次のセッションの実装者（一次読者）/ 監査人 / 法律家
-last-updated: 2026-12-04
+last-updated: 2026-12-16
 canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UNIQUE-READING.md（1.6 草案で動かしていない条の行）/ .github/scripts/measure_legal_uncertainty.py（section19 が行を数える）
 ---
 
@@ -41,7 +41,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.6（T191・T171・T197） | 別の読み: 列挙（*including modification, translation, …*）の外の行為は同意の外 | 一意 | 根拠: 2.6 の *"every act or omission"* と *"including modification, translation"*（T251 の前の語 —— 今の列は 19.20 の T251 の行） —— *including* は例示で、同意は侵害しうる行為と不作為の全部。列挙は予見できる同意だけを認める法の読みで、予見されていた行為を示す
 - §2.6（T191・T171・T197） | 別の読み: 同意は、名誉を害する利用（日 著作権法 113 条 11 項）にも及ぶ | 法の側 | 根拠: 同意の届く範囲は法の許す限り（2.7）。名誉・声望を害する利用への事前の包括の同意が有効かは法域が決める（jurisdictions・束 L の台帳の「残る（語で閉じない）」の行）。「意に沿う」の宣言は、この読みを強めるので採らなかった（議題 86）
 - §5.6（T205） | 別の読み: *"the terms or measures it names"* の *measures* が、5.5(b) の名指す手段でなく、第三者（配信の場）の技術的手段も含む | 一意 | 根拠: 5.6 の *"the terms or measures it names"* —— *it names* は 5.5 が名指すものに限り、5.5(b) は *"the terms or measures that the Dedicator applies"* なので献呈者が当てた手段だけ。第三者の手段は 5.2 の約束の外（ドシエの反例）
-- §6.1 第 1 文（T176） | 別の読み: *does not displace … an exception or limitation that a statute places on that right* が、判例の黙示の許諾や禁反言も外さないと言う | 一意 | 根拠: 6.1 の *"an exception or limitation that a statute places on a right, or the exhaustion of a right"* —— 関係節は最初の項（例外・制限）の中に閉じ、消尽は判例で決まる国でも名指しの内（並びの順を機械層の scan_draft_integrity の指摘で入れ替えた）。名指すのは消尽と法令（statute）の例外・制限だけで、判例が献呈から導く許諾・禁反言は第 1 文の前半が閉じる（EPL-2.0 と同じ線）
+- §6.1 第 1 文（T176） | 別の読み: *does not displace … an exception or limitation that a statute places on that right* が、判例の黙示の許諾や禁反言も外さないと言う | 一意 | 根拠: 6.1 の *"statutory exceptions, statutory limitations and exhaustion of rights"* —— statutory は例外と制限にそれぞれ付き、消尽は判例で決まる国でも名指しの内（並びの順を機械層の scan_draft_integrity の指摘で入れ替えた）。名指すのは消尽と法令（statute）の例外・制限だけで、判例が献呈から導く許諾・禁反言は第 1 文の前半が閉じる（EPL-2.0 と同じ線）
 - §6.5（T202） | 別の読み: 9.1 で広く読んだ他の条の許しは「語が与えるもの」で、6.2・6.4 はそれを取り去れない | 一意 | 根拠: 6.5 の *"gives by its words"* と 6.1 の *"beyond what its words give"* —— 9.1 は語の許す最も広い読みを選ぶ規則で、語の外を与えない（6.1 と同じ尺度）。6.2・6.4 は語が与えないもの（商標・データ保護の許し）を言う
 
 ### 19.5 束 L 第 1 部（議題 87・2026-12-05・本文 28）
@@ -56,8 +56,8 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §1.3（T199） | 別の読み: 従業員の OSS 寄与を許す一般の方針が、特許を含む献呈の授権になる | 法の側 | 根拠: 1.3 の *"with that person's authority"* は授権の在る時だけで、授権の中身（特許に及ぶか）は事実と法の問い。表見代理は本文が決めない（ドシエ・jurisdictions）
 - §10.2（T201） | 別の読み: 署名として採る文が、方式の法の求める書面を満たす | 法の側 | 根拠: 10.2 の *"to the extent the law permits"*（T170 の前の語） —— 満たすかは各法の方式が決める（E-SIGN 7006 条 (5) の *adopted* に揃えた語・民法 550 条は電磁的記録の同視を持たない・jurisdictions）
 - §7.2(b)（T203） | 別の読み: 譲渡の後は 2.5(d) の届く請求でなくなるので、後の持ち主は縛られない | 一意 | 根拠: 7.2(b) の *"a right on which rested, when it was transferred or licensed, a claim that Section 2.5(d) reaches"*（T363 の前の語） —— 譲渡・許諾の時に届いていたかで決める（機械層）
-- §10.1 の例（T201） | 別の読み: 例の *[Name or pseudonym]* と *[date]* を埋めない通知は、10.1 の通知でない | 一意 | 根拠: 10.1 の *"for example"* —— 例は型で、要件は *"names this Dedication by name and version, or that bears the identifier"* だけ。名と日付は署名と書面の読みを支える任意の語
-- §10.4（T196） | 別の読み: 別段の表示は、寄与の中か一緒に公開した記録の中でなければ効かないので、私信の表示は効かない | 一意 | 根拠: 10.4 の *"states, when it is submitted, in the Contribution or in a record published with it"*（議題 94 の T229 で時の句を前へ） —— 私信だけの表示は、受け手が寄与が外れたかを知れないので、この語で外した（法の隙の読み 1 回目 席 1 H3）
+- §10.1 の例（T201） | 別の読み: 例の *[Name or pseudonym]* と *[date]* を埋めない通知は、10.1 の通知でない | 一意 | 根拠: 10.1 の *"for example"* —— 例は型で、要件は *"giving this Dedication's name and version or the identifier"* だけ。名と日付は署名と書面の読みを支える任意の語
+- §10.4（T196） | 別の読み: 別段の表示は、寄与の中か一緒に公開した記録の中でなければ効かないので、私信の表示は効かない | 一意 | 根拠: 10.4 の *"states at submission, directly or through someone acting with that person's authority, in the Contribution or a record published with it"*（議題 94 の T229 で時の句を前へ、短縮案でも時の句は states の直後） —— 私信だけの表示は、受け手が寄与が外れたかを知れないので、この語で外した（法の隙の読み 1 回目 席 1 H3）
 
 ### 19.6 議題 87 の採用が残した食い違いの直し（議題 88・T219・2026-12-05・本文 28）
 
@@ -73,7 +73,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.5(b)（T215 の項 B） | 別の読み: 下流の取得者への約束が、その者の他の製品にまで及ぶ | 一意 | 根拠: 2.5(b) の *"in respect of that thing"*
 - §1.7（T215） | 別の読み: 手放した後も Patent Claim であることが、新しい行為への許諾や、7.2(b) を越えて譲受人への拘束を生む | 一意 | 根拠: 2.3 の許諾は *"controls when this Dedication is applied"* の時に生じ、譲受人を縛るのは 7.2(b) の *"a Patent Claim that Section 2.5(b) reaches"*（T339 の前の語） だけ
 - §5.4(a)（T215） | 別の読み: 5.4(a) の *"outside what Section 2.3 reaches"*（T345 の前の語） が、2.3 の外で 2.5(b) の内の請求項（所有するが許諾できない）を約束から外す | 一意 | 根拠: 5.4 の柱書 *"Sections 2.5(d) and 5.1 do not reach"* —— 2.5(b) を名指さない
-- §2.4（T216） | 別の読み: *"revival of that right or claim"* の先行詞が *"the full term"* | 一意 | 根拠: *"each Covered Right and Patent Claim they reach and any extension, restoration, or revival of that right or claim"* —— *that right or claim* は権利と請求項だけを受ける
+- §2.4（T216） | 別の読み: *"revival of that right or claim"* の先行詞が *"the full term"* | 一意 | 根拠: *"each Covered Right and Patent Claim they reach, including any extension, restoration or revival of that right or claim"* —— *that right or claim* は権利と請求項だけを受ける
 - §10.2（T220） | 別の読み: 手元の file に通知を置いただけで適用になり、全ての者に許諾が生じる | 一意 | 根拠: 10.2 の *"only when that person, or another with that person's authority, makes the material available"* —— 必要条件
 - §10.2（T220・T221） | 別の読み: 他人の通知つきの物を渡すだけで、第 1 文の字面を満たして適用になる | 一意 | 根拠: 第 1 文は *"only when"* の必要条件で、渡す場面は *"unless done in a way that a reasonable recipient would understand as applying it"* が決める
 - §10.2（T221） | 別の読み: fork の root の通知を残して足した物まで献呈する | 一意 | 根拠: *"Leaving in place a notice that came with material received, even where one adds material of one's own beside it, is not, by itself, making anything available with such a notice."*（議題 95 の T228・議題 104 の T288 で第 1 文の要件に結んだ）
@@ -90,30 +90,30 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §8.2(c)（T207） | 別の読み: 法が強いる協力（証言・文書の提出）で上限の無い責任を負う | 一意 | 根拠: *"other than as the law requires"*
 - §3.1（T209） | 別の読み: 約束の限り（Work を名指す）が撤回と信頼の否認にも掛かる | 一意 | 根拠: 限りは *"and will make none that identifies the Work"*（T371 の前の語） の約束の句の中だけで、第 3 文は *"any Reservation in respect of the Work"* のまま
 - §8.2(a)（T210） | 別の読み: *resulting from negligence* が *personal injury* だけに掛かり、*death* は原因を問わない | 一意 | 根拠: *"in either case resulting from negligence"*（T262 の前の語）
-- §5.2（T223） | 別の読み: 他人が付けた権利管理情報の除去まで許す | 一意 | 根拠: *"in each case applied or attached, at any time, by or on behalf of the Dedicator"*
-- §10.4（T224） | 別の読み: 守秘の下の寄与が提出の時に献呈される | 一意 | 根拠: *"A Contribution submitted under an obligation of confidence is, for Section 10.2, submitted when the material it was submitted for inclusion in is first made available"*
+- §5.2（T223） | 別の読み: 他人が付けた権利管理情報の除去まで許す | 一意 | 根拠: *"In both cases this authorisation covers only measures or information applied or attached at any time by or on behalf of the Dedicator"*
+- §10.4（T224） | 別の読み: 守秘の下の寄与が提出の時に献呈される | 一意 | 根拠: *"For Section 10.2, a Contribution submitted under an obligation of confidence counts as submitted when the material it was submitted for inclusion in is first made available"*
 - §2.4（T225） | 別の読み: 行使しない許諾が法の既定で失効する | 一意 | 根拠: *"None of these licences lapses because it is not exercised."*
 - §10.2（T213） | 別の読み: 適用の後に置いた狭い通知が、献呈済みの素材を外す | 一意 | 根拠: *"placed no later than the time Section 10.2 states, or, for a Contribution, its submission"*
 - §4.1（T226） | 別の読み: 8 の責任の制限が、4.1 の禁じる受け手への制限に当たる | 一意 | 根拠: 4.1 の *"or as Section 8 states"*
 - §8.1（T206） | 別の読み: 5.3・7.1 の信頼を足した文が、どの条も効くという保証になる | 一意 | 根拠: *"and neither of those Sections warrants that any Section is effective"*
-- §9.2（T211） | 別の読み: 改訂を許さない法でも改訂を指示する | 一意 | 根拠: *"is to be reformed there, where the law permits,"* —— 許さない所では第 2 文の切り離し
+- §9.2（T211） | 別の読み: 改訂を許さない法でも改訂を指示する | 一意 | 根拠: *"is, where lawful, reformed there"* —— 許さない所では切り離しの文が働く
 
 ### 19.9 法の隙の読み 2 回目（議題 94・95・2026-12-06・本文 28）
 
 - §10.2（T227） | 別の読み: *ACD-1.6 OR MIT* の file が Work から外れる | 一意 | 根拠: *"puts under other terms instead of this Dedication"*
 - §10.2（T228） | 別の読み: fork の根の通知を残して足した物が献呈される | 一意 | 根拠: *"does not by itself apply this Dedication to anything"* —— **2026-12-09: この根拠の語は議題 104 の T288 で改まった（今の根拠は 19.13 の T288 の行）**
 - §10.4（T229） | 別の読み: 「特許の許諾を除く」と書いた寄与者が、明示に反して特許まで献呈する | 一意 | 根拠: *"a statement withholding any part of what this Dedication gives withholds all of it for the person on whose behalf it is made"*（議題 97 の T253 で人ごとに）
-- §2.5(b)（T232） | 別の読み: 献呈の前の契約が求める限り、献呈者が自分で訴えることも約束の外 | 一意 | 根拠: 限りは *"from assisting the owner of a claim of a patent … to assert or exercise it"* —— 助力だけ
+- §2.5(b)（T232） | 別の読み: 献呈の前の契約が求める限り、献呈者が自分で訴えることも約束の外 | 一意 | 根拠: 限りは *"from assisting the owner in asserting or exercising a patent claim"* —— 助力だけ
 - §6.1（T235） | 別の読み: Work の写しの無償の配布から法が黙示の許諾を生じさせる | 一意 | 根拠: *"from the Dedicator's own supply of anything other than the Work"* —— **2026-12-09: 議題 104 の T287 で語と効果が改まった（今の読みは 19.13 の T287 の行 —— 法が Work の供給から生む黙示の許諾は外さない）**
 - §2.6（T237） | 別の読み: Work に含まれた旧版を外で使う行為にも放棄が及ぶ | 一意 | 根拠: *"except as to any part of it as contained in the Work"*
 - §1.12（T241） | 別の読み: *use* が 2.2 の列の狭い意味で、2.5 の受け皿の約束が配布・改変に届かない | 一意 | 根拠: *""Use" of the Work or of a Result includes every act that Section 2.2 or 2.3 names"*（T263 の前の語 —— 今の根拠は 19.20 の T263 の行）
-- §7.6（T248） | 別の読み: 仮名の献呈者に身元を公にさせる | 一意 | 根拠: *"does not require the Dedicator to make public an identity that the Dedicator has not made public"*
+- §7.6（T248） | 別の読み: 仮名の献呈者に身元を公にさせる | 一意 | 根拠: *"The Dedicator need not thereby make public an identity it has not already made public"*
 
 ### 19.10 法の隙の読み 2 回目の残りと他の AI の提案（議題 97・2026-12-07・本文 28）
 
-- §4.2（T258） | 別の読み: 献呈を知らずに使った者が承諾者になり、承諾者としての義務を負う | 一意 | 根拠: *"an act that this Dedication permits may accept it"* —— 承諾とみなさず、法に預ける
+- §4.2（T258） | 別の読み: 献呈を知らずに使った者が承諾者になり、承諾者としての義務を負う | 一意 | 根拠: *"An act this Dedication permits may accept the offer"* —— 承諾とみなさず、法に預ける
 - §4.2（T258） | 別の読み: 2.5 の約束まで承諾を要する申込みになる | 一意 | 根拠: *"for a licence in Section 2.2 or 2.3 to arise"*（T315 の前の語） —— 許諾だけ
-- §10.4（T253） | 別の読み: 共同の寄与で A の留保が B の献呈を外す | 一意 | 根拠: *"does not affect another person's application of this Dedication"*
+- §10.4（T253） | 別の読み: 共同の寄与で A の留保が B の献呈を外す | 一意 | 根拠: *"leaving others' applications unaffected"*
 - §1.11（T254） | 別の読み: 提出の後に場が置いた通知で、先の提出が献呈になる | 一意 | 根拠: *"available to the person submitting the material before it is submitted"*（T267 の前の語）
 - §1.7（T260） | 別の読み: *now* を読む時と取り、適用の時に支配した請求項が外れる | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time"*
 
@@ -121,14 +121,14 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 - §2.5(b)（T261） | 別の読み: 行使できる請求項の約束が、Work と無関係な献呈者の全特許に及ぶ | 一意 | 根拠: 第 2 の肢にも *"as paragraph (a) or (b) of Section 2.3 states"*
 - §8.2(a)（T262） | 別の読み: 詐欺・故意の例外が過失から生じた場合に限られる | 一意 | 根拠: *"liability for death or personal injury resulting from negligence, or for fraud, wilful misconduct, or gross negligence"* —— 限りの句は *death or personal injury* の直後で、詐欺の肢は後ろ —— 直前の語だけに掛ける読み（過失によらない死亡）は文の上で立つが、承認済み 6 本と UCTA 2 条 1 項の同じ並びは両方に掛けて読まれる
-- §4.2（T265） | 別の読み: 献呈者の死亡・解散・譲渡の後に初めて行為する者には承諾する申込みが無い | 一意 | 根拠: *"does not lapse on the Dedicator's death, dissolution, or any transfer"*
+- §4.2（T265） | 別の読み: 献呈者の死亡・解散・譲渡の後に初めて行為する者には承諾する申込みが無い | 一意 | 根拠: *"It survives the Dedicator's death or dissolution or any transfer"*
 - §7.6・§10.4（T266） | 別の読み: 8.2 の下で約束の救済が無い | 一意 | 根拠: *"which does not limit an order to perform it"*（T378 の前の語）
 
 ### 19.12 法の隙の読み 3 回目の B 節（議題 101・102・2026-12-08・本文 28）
 
 - §2.5(a)（T271） | 別の読み: 集管に任せたままの献呈者が 2.5 の「授権・助力しない」を破り続ける | 一意 | 根拠: *"Paragraph (a) does not require the Dedicator to withdraw a right from, or to act against, a collective management organisation"*
 - §5.4(a)（T272） | 別の読み: fork が通知を保つことに献呈者の商標の請求が約束の外で立つ | 一意 | 根拠: *"other than a claim that rests only on retaining a notice that came with the Work"*
-- §2.2（T273） | 別の読み: 目的の文が、名指していない利用の種類を許諾の外に置く（目的で範囲を量る法で狭く読む） | 一意 | 根拠: *"every type of use, known or unknown, be permitted as fully as if no Covered Right subsisted"*
+- §2.2（T273） | 別の読み: 目的の文が、名指していない利用の種類を許諾の外に置く（目的で範囲を量る法で狭く読む） | 一意 | 根拠: *"permit every use, known or unknown, as fully as if no Covered Right subsisted"*
 - §1.12（T282） | 別の読み: 「献呈を当てた時」が後の版の適用の時 | 一意 | 根拠: *"the first time the Dedicator applied it to any part of the Work"* —— **2026-12-09: 議題 104 の T290 で素材ごとの時点へ改まった（今の根拠は 19.13 の T290 の行）**
 
 ### 19.13 法の隙の読み 4 回目（議題 104・2026-12-09・本文 28）
@@ -136,7 +136,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §10.2（T289） | 別の読み: 寄与者の「ACD-1.6, non-commercial only」が、10.2 では全部の献呈、10.4 では何も献呈しない | 一意 | 根拠: *"Except as to a statement that Section 10.4 describes, a notice that adds terms … puts nothing under other terms"* —— 寄与者の文は 10.4 が決める
 - §10.2（T288） | 別の読み: fork が自分の file を根の通知とともに提供すれば、第 1 文でその file が献呈される | 一意 | 根拠: *"is not, by itself, making anything available with such a notice"*
 - §1.12（T290） | 別の読み: 後のリリースの素材の時点が最初の献呈まで遡る | 一意 | 根拠: *"as to any material, the time the Dedicator applied it to that material"*
-- §6.1（T287） | 別の読み: 第 1 の句を特許に限ったので、著作権の側では献呈が語の外の許しを足す（目的に要る利用を法が補う働きを、献呈の語が広げる） | 一意 | 根拠: *"This Dedication gives no patent licence by implication beyond what its words give"* は語の外へ足さない対象を特許に限る文で、著作権の側の許しを足す文ではない —— 2.2 は *"every type of use, known or unknown"* を既に語で許し、法が補う働き（コスタリカ 16 条の型）を外さないだけ。逆の読み（法の黙示が Work の供給から生じる）は意図した効果で、*"excludes no licence that the law implies from the Dedicator's own supply of the Work or anything else"* が語で言う
+- §6.1（T287） | 別の読み: 第 1 の句を特許に限ったので、著作権の側では献呈が語の外の許しを足す（目的に要る利用を法が補う働きを、献呈の語が広げる） | 一意 | 根拠: *"This Dedication gives no patent licence by implication beyond what its words give"* は語の外へ足さない対象を特許に限る文で、著作権の側の許しを足す文ではない —— 2.2 は *"every use, known or unknown"* を既に語で許し、法が補う働き（コスタリカ 16 条の型）を外さないだけ。逆の読み（法の黙示が Work の供給から生じる）は意図した効果で、*"excludes no licence that the law implies from the Dedicator's own supply of the Work or anything else"* が語で言う
 - §1.11（T291） | 別の読み: agent が出した提出は、通知が提出に使う system に示されていれば寄与になる | 一意 | 根拠: 1.11 は通知が *"shown, where the material is submitted, to the person submitting it before it is submitted"* ことを求め、system の肢は消えた —— 人が通知を受けていなければ寄与にならない（逆側: 議題 100 の T267 が拾いたかった場面が外れる・ADOPTING の 1.6 の段の (4)）
 
 ### 19.14 法の隙の読み 4 回目の残り（議題 105・2026-12-09・本文 28）
@@ -161,9 +161,9 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §5.6（T305） | 別の読み: 更新を続けるデータベースの権で、中身である Work の抽出を止める | 一意 | 根拠: *"The Dedicator will not assert a right in that material against the extraction or re-utilisation of what is the Work"*（T371 の前の語） —— 逆側: 献呈者に重い（T308 で 7.4 と 8.2(c) の列に入り、違反の責任は制限されない）。ライセンサー自身の不主張・不行使の約束は承認済み 56 本に 2（CECILL-2.1・EUPL-1.2）で、責任の制限の外に名指す型は 0（採掘・PR 8389 の写し）
 - §8.2(c)・§7.4（T308） | 別の読み: 5.6 の不主張の約束だけが責任の制限の内で、受益者が頼れない | 一意 | 根拠: *"in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6"*・*"Sections 2.5, 3.1, 5.1, 5.2, 5.3, 5.6, 7.5, and 7.6"*（T379 の前の語）
 - §10.7（T304） | 別の読み: 6.1 の「献呈者以外の者の権利に影響しない」が 10.3・10.5 の本文の作者の許しを空にする | 一意 | 根拠: *"Section 6.1 does not limit the permissions in Sections 10.3 and 10.5, which the authors of this text give"*
-- §2.1（T306） | 別の読み: 放棄が移転と読まれ、移転の規律（書面・期限・対価）が当たる | 法の側 | 根拠: *"The surrender transfers no right to any person."* —— 承認済みに前例 0（CC0 にも無い・新しさの不利）・法が放棄を移転と扱うかは jurisdictions（メキシコ 30 条・33 条）
+- §2.1（T306） | 別の読み: 放棄が移転と読まれ、移転の規律（書面・期限・対価）が当たる | 法の側 | 根拠: *"Surrender transfers no rights."* —— 承認済みに前例 0（CC0 にも無い・新しさの不利）・法が放棄を移転と扱うかは jurisdictions（メキシコ 30 条・33 条）
 - §5.3（T170） | 別の読み: *so far as the law allows* と *to the fullest extent the law permits* で禁反言の及ぶ限りが違う | 一意 | 根拠: *"To the fullest extent the law permits, the Dedicator is estopped from doing so"* —— 同じ役の句は 1 つの形
-- §2.6（T307） | 別の読み: *no other work of the Dedicator* の *work* が定義語の Work と読まれる | 一意 | 根拠: *"no other material of the Dedicator"*
+- §2.6（T307） | 別の読み: *no other work of the Dedicator* の *work* が定義語の Work と読まれる | 一意 | 根拠: *"exclude the Dedicator's other material"*
 
 ### 19.16 法の隙の読み 5 回目の語で閉じる型（議題 111・2026-12-10・本文 28）
 
@@ -173,13 +173,13 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §1.11（T313） | 別の読み: 共著者の 1 人の印で寄与の全部が外れる | 一意 | 根拠: *"is excluded as to that person, and as to any person with whose authority that person marks it"*
 - §10.4（T313・T316） | 別の読み: 出すだけの人が作った人を外す／守秘の寄与の時が 10.2 との輪になり、提出と公開の間の譲受人が縛られない | 一意 | 根拠: *"or another with that person's authority"*・*"first made available by anyone"*・*"Sections 7.2 and 7.5 then apply as from its submission"*
 - §2.1（T314） | 別の読み: 共有者の全員が献呈しても、どの持分も放棄されない | 一意 | 根拠: *"until every other holder of that right has applied this Dedication to its share or is bound by it under Section 7.2"* —— 逆側: 条件付きの放棄を許さない法では 2.7 が受ける（法の層）
-- §4.2（T315） | 別の読み: 約束・同意・放棄に承諾の道が無い | 一意 | 根拠: *"for any licence, consent, waiver, or covenant in this Dedication to arise or bind"* —— *surrender* は列に入れない（公有にする一方の行為を申込みと読ませない）
+- §4.2（T315） | 別の読み: 約束・同意・放棄に承諾の道が無い | 一意 | 根拠: *"for any licence, consent, waiver or covenant here to arise or bind"* —— *surrender* は列に入れない（公有にする一方の行為を申込みと読ませない）
 - §2.3（T317・T318） | 別の読み: (a) と (b) の両方を要する／所有するが支配しない請求項に許諾が届く | 一意 | 根拠: *"; or (b)"*・*"The licence reaches only a Patent Claim that the Dedicator controls"*
-- §6.1（T319） | 別の読み: 支配だけの請求項の持ち主が 6.1 を盾にする | 一意 | 根拠: *"except as Sections 2.3, 2.5(d), and 7.2 state"* —— 2.5(b) は持ち主の権利に触れないので名指さない
+- §6.1（T319） | 別の読み: 支配だけの請求項の持ち主が 6.1 を盾にする | 一意 | 根拠: *"Except as Sections 2.3, 2.5(d) and 7.2 state"* —— 2.5(b) は持ち主の権利に触れないので名指さない
 - §1.6（T320） | 別の読み: 手放した後の権利は Covered Right でなく、2.5(a)・7.2(b) の外 | 一意 | 根拠: *"A right that is a Covered Right when the Dedicator applies this Dedication or at any later time remains one after the Dedicator ceases to hold it"* —— 2.1 の放棄は譲受人の手で新しく効かない（献呈者が持つ時に効く）
 - §10.2（T321） | 別の読み: 代理人の置いた通知が範囲の規則の外 | 一意 | 根拠: *"placed by a Dedicator, or another with the Dedicator's authority"*（T365 の前の語）
-- §1.7（T322） | 別の読み: 適用の時に譲った請求項は「手放した後も Patent Claim」に入らない | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time remains a Patent Claim"*
-- §1.3（T323） | 別の読み: 承継人が承継した物について献呈者になる | 一意 | 根拠: *"makes no person a Dedicator; Section 7.2 states how such a person is bound"*
+- §1.7（T322） | 別の読み: 適用の時に譲った請求項は「手放した後も Patent Claim」に入らない | 一意 | 根拠: *"upon applying this Dedication or later remains a Patent Claim"*
+- §1.3（T323） | 別の読み: 承継人が承継した物について献呈者になる | 一意 | 根拠: *"Neither succession nor listing in Section 7.2 makes anyone a Dedicator. Section 7.2 specifies whom it binds and how"*
 - §7.2(b)・§7.5（T325） | 別の読み: 5.6 の不主張の約束が、献呈者がデータベースを譲ると譲受人に届かない | 一意 | 根拠: *"or a right in material that Section 5.6 describes"*（T329 の前の語）・*"to the extent that Section 5.6 states the Dedicator will not assert it"*（T329 の前の語） —— 逆側: 献呈者に重い・データベースの権は EU・英国など限られた法域
 
 ### 19.17 外の読みの材料（`acd16-review/` の PR・2026-12-11・本文 28）
@@ -198,7 +198,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §5.4(a) | 別の読み: 6.2 が指名的な言及を制限しないので、製品広告に認証のロゴとして出す表示まで許される | 法の側 | 根拠: Lanham Act 43 条 (a)(1)(A) は出所・関係・後援の混同のおそれを問う —— README の依存の一覧に事実を書くことと、製品の広告に認証のロゴとして出すことは別の事実。6.2 は指名的な言及を「制限しない」と言うだけで、混同を生む表示を許諾しない（出所の表示の権は 5.4(a) で約束の外）（写し `rounds/2026-12-08-us-15-usc-1125-a1-lanham-43a-cornell-snapshot.txt`・行き先: jurisdictions の米国の段）（PR 8470・別の AI の材料・本文が行の形に書き直して採った）
 - §7.2(b) | 別の読み: フィリピンで「排他的」と名の付く許諾を受けた者は、許諾の外の媒体の侵害も訴えられ、7.2(b) に縛られる | 法の側 | 根拠: RA 10372 による改正後の知的財産法 180.4 条は、排他的ライセンシーに許諾の範囲内で許諾者の権利と救済を認める —— 7.2(b) の *entitled to enforce it* は許諾の範囲で測る（写しは rounds/ に無い —— 採掘が取る・行き先: jurisdictions）（PR 8473・別の AI の材料・本文が行の形に書き直して採った）
 - §7.2(c) | 別の読み: 日本で、7.2(c) が縛る死後の人格的利益の保護の持ち主は遺族だけ | 法の側 | 根拠: 著作権法 116 条 3 項は、著作者・実演家が遺言で遺族に代わる者を指定できると定める —— 7.2(c) の *however that entitlement arose* はその指定の者にも届く（台帳 LH-6・写し `rounds/2026-12-04-jp-minpo-548-2-chosakukenho-18-116-snapshot.txt`・行き先: jurisdictions の日本の段）（PR 8476・別の AI の材料・本文が行の形に書き直して採った）
-- §6.1 | 別の読み: 6.1 の「語の外に黙示で与えない」が、EU のソフトウェアのバックアップの法定の例外まで外す | 一意 | 根拠: 6.1 *"does not displace an exception or limitation that a statute places on a right"* —— ソフトウェア指令 5 条 2 項（使用に必要なバックアップ）と 8 条（それに反する契約の条項は無効）を実施する国内法の例外は外れない（写し `rounds/2026-11-19-eu-software-directive-2009-24-art-5-6-8-snapshot.txt`）（PR 8484・別の AI の材料・本文が行の形に書き直して採った）
+- §6.1 | 別の読み: 6.1 の「語の外に黙示で与えない」が、EU のソフトウェアのバックアップの法定の例外まで外す | 一意 | 根拠: 6.1 *"preserves statutory exceptions, statutory limitations and exhaustion of rights"* —— ソフトウェア指令 5 条 2 項（使用に必要なバックアップ）と 8 条（それに反する契約の条項は無効）を実施する国内法の例外は外れない（写し `rounds/2026-11-19-eu-software-directive-2009-24-art-5-6-8-snapshot.txt`）（PR 8484・別の AI の材料・本文が行の形に書き直して採った）
 
 ### 19.18 外の読みの材料・2 回目（`acd16-review/` の PR・2026-12-12・本文 28）
 
@@ -206,7 +206,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 - §1.11 | 別の読み: 中国で、提出の前に場の通知が在るだけで、寄与の献呈の条件が契約の内容になる | 法の側 | 根拠: 民法典 496 条は、定型条項のうち相手方に重大な利害のある事項について合理的な注意の喚起と、求めに応じた説明を求め、それを欠いて相手方が注意しなかったか理解しなかったときは、その条項が契約の内容にならないと主張できる。497 条の無効とは段が違う —— 1.11 の *"to the person submitting it before it is submitted"* は注意の喚起の事実の一つで、説明の求めへの応答までは言わない（台帳 LH-9・写し `rounds/2026-12-05-cn-civil-code-496-497-992-standard-terms-personality-snapshot.txt`・行き先: jurisdictions の中国の段）（PR 8497・別の AI の材料・本文が行の形に書き直して採った）
 - §1.12 | 別の読み: メキシコで、1.12 の素材ごとの適用の時は、将来の作品の包括の移転（LFDA 34 条で無効）に当たる | 一意 | 根拠: 1.12 *"as to any material, the time the Dedicator applied it to that material"* —— 適用は素材ごとの行為で、作者が今後作る作品をまとめて囲い込まない。後に作った別の作品には別の適用が要る（写し `rounds/2026-12-07-mx-lfda-30-35-transmision-licencias-escrito-snapshot.txt`）（PR 8499・別の AI の材料・本文が行の形に書き直して採った）
-- §2.5(a) | 別の読み: 作曲者が 2.5(a) で直接の徴収を放棄すると、歌手（実演家）の放送の報酬の請求（アルゼンチン 11.723 号法 56 条）も消える | 一意 | 根拠: 6.1 *"This Dedication affects no right held by a person other than the Dedicator"* —— 献呈者でない実演家の請求には届かない。権利者と行為を分けて記録する（写し `rounds/2026-12-08-ar-ley-11723-51-53-56-snapshot.txt`）（PR 8501・別の AI の材料・本文が行の形に書き直して採った）
+- §2.5(a) | 別の読み: 作曲者が 2.5(a) で直接の徴収を放棄すると、歌手（実演家）の放送の報酬の請求（アルゼンチン 11.723 号法 56 条）も消える | 一意 | 根拠: 6.1 *"this Dedication leaves other persons' rights unaffected"* —— 献呈者でない実演家の請求には届かない。権利者と行為を分けて記録する（写し `rounds/2026-12-08-ar-ley-11723-51-53-56-snapshot.txt`）（PR 8501・別の AI の材料・本文が行の形に書き直して採った）
 - §2.4 | 別の読み: ケニアで、期間を特定しない許諾は 3 年で終わる（著作権法 33 条 7 項）ので、2.4 の許諾も 3 年で終わる | 一意 | 根拠: 2.4 *"irrevocable for the full term of each Covered Right and Patent Claim they reach"* —— 期間を特定している（写しは rounds/ に無い —— 採掘が取る・ケニアの条は `ACD-1.0.jurisdictions-sources-2.md` §9p が WIPO Lex KE045 で読んだ）（PR 8507・別の AI の材料・本文が行の形に書き直して採った）
 - §10.7 | 別の読み: 10.5 が本文の写しと配布を許すと、第三者が独自に作った翻訳の文案の権利（ベルヌ条約 2 条 3 項）まで許したことになる | 一意 | 根拠: 10.7 *"Section 6.1 does not limit the permissions in Sections 10.3 and 10.5, which the authors of this text give"* —— 許すのは本文の作者で、第三者の翻訳者の権利は 6.1 の他人の権利のまま（写しは rounds/ に無い —— WIPO の条約の本文）（PR 8511・別の AI の材料・本文が行の形に書き直して採った）
 - §2.4 | 別の読み: EU の不利用による撤回権（DSM 指令 22 条）で、長く使わなかった受け手への 2.4 の許諾を撤回できる | 一意 | 根拠: 22 条 1 項は排他的に許諾・移転した権利の不利用を扱い、2.4 の許諾は全ての者へのもので排他的でない（*"irrevocable for the full term of each Covered Right and Patent Claim they reach"*）。別に交わした排他的な契約があれば、その契約に当てる（写し `rounds/2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt`）（PR 8519・別の AI の材料・本文が行の形に書き直して採った）
@@ -218,8 +218,8 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §5.6（T328） | 別の読み: 5.6 の第 3 文が 5.5(a) で外した献呈者自身の Result の請求を戻す | 一意 | 根拠: *"or a claim that Section 2.5(d) reaches"* —— 7.2(b)・7.5 と同じ語で、5.5 が限った後の範囲
 - §7.2(b)・§7.5（T329） | 別の読み: 7.5 の限りに回避の力の放棄が入らず、7.2(b) は限りなく縛る | 一意 | 根拠: *"or, to the extent that Section 5.6 limits it, a right in material that Section 5.6 describes"* —— 両方に同じ句を最後の項の中に置き、Covered Right と Patent Claim の項に限りが掛からない（ドシエの反例）。*limits* は 5.6 の不主張と回避の力の放棄の両方を受ける
 - §2.5(a)（T331） | 別の読み: 受け手が使用料の請求の相手を知れない | 一意 | 根拠: *"the organisation, the material, and the rights it so assigned or entrusted"*
-- §5.2（T332） | 別の読み: 権利管理情報を表す番号・符号だけを外すことは授権の外 | 一意 | 根拠: *"including a number or code representing that information"*
-- §10.4（T333） | 別の読み: 一部の人だけが外した素材で、誰の分が外れたかを受け手が判別できない | 一意 | 根拠: *"where it is excluded only as to some persons, those persons"* —— 身元は *"does not require the Dedicator to make public an identity that those persons have not made public"*（7.6 と同じ型）。公にしていない身元の分は、提出の時の名・仮名・識別子で示せる（*"The Dedicator may identify those persons by the name, pseudonym, or other identifier under which they submitted the material"* —— ドシエの反例）
+- §5.2（T332） | 別の読み: 権利管理情報を表す番号・符号だけを外すことは授権の外 | 一意 | 根拠: *"Such information includes any number or code representing it"*
+- §10.4（T333） | 別の読み: 一部の人だけが外した素材で、誰の分が外れたかを受け手が判別できない | 一意 | 根拠: *"if excluded only for some persons, those persons"* —— 身元は *"does not require the Dedicator to make public an identity that those persons have not made public"*（7.6 と同じ型）。公にしていない身元の分は、提出の時の名・仮名・識別子で示せる（*"The Dedicator may use the names, pseudonyms or other identifiers under which they submitted it"* —— ドシエの反例）
 
 ### 19.20 議題 94〜102 の採用で行の無かった条（2026-12-13・ドシエの照合）
 
@@ -228,7 +228,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §7.4（T208） | 別の読み: 10.4 の示す約束を怠られた受け手が、約束の相手でないので献呈者に何も求められない | 一意 | 根拠: *"and the undertakings in Sections 2.5(a) and 10.4, as intended beneficiaries"*（T379 の前の語） —— 受け手は受益者として依拠する（救済は 8.2 に服し、履行の命令は 19.11 の T266 の行）
 - §5.4(d)（T231） | 別の読み: *asked of the person submitting it* が条件でなく Contribution に掛かり、提出者に求めない条件まで除外に入る | 一意 | 根拠: *"(d) a term, asked of the person submitting a Contribution, about that Contribution"* —— 掛かりの句を例外の前に置いた
 - §2.1（T233・T280） | 別の読み: 共有の持分の放棄が他の共有者の持分を強める（民法 255 条の型）／持分を除いて放棄しつつ Work の全体を公有に置くと言う | 一意 | 根拠: *"except a share in a co-owned right whose surrender would pass to another holder"*（T335 の前の語） と *"and, subject to that exception, places the Work in the public domain"*（T335 の前の語） —— 持分の終わりは 19.16 の T314 の行
-- §10.4（T234） | 別の読み: 寄与者の提出は書面と署名を欠き、方式を求める法の下で献呈が効かない | 法の側 | 根拠: *"A person who submits a Contribution adopts the notice of the place to which it is submitted, and the submission, as that person's signature"* —— 満たすかは各法の方式が決める（10.2 の T201 の行と同じ型・jurisdictions）
+- §10.4（T234） | 別の読み: 寄与者の提出は書面と署名を欠き、方式を求める法の下で献呈が効かない | 法の側 | 根拠: *"The submitter adopts both the notice of the place of submission and the submission as their signature"* —— 満たすかは各法の方式が決める（10.2 の T201 の行と同じ型・jurisdictions）
 - §8.1（T236） | 別の読み: 限りの無い否認が、消費者の法（英 CRA・豪 ACL）の下で条ごと効かない | 法の側 | 根拠: *"TO THE FULLEST EXTENT THE LAW PERMITS, THE WORK IS PROVIDED"* —— 否認は法の許す範囲で効き、その外は 9.2 が受ける（消費者の法で否認がどこまで効くかは QUESTIONS の問い 9）
 - §5.4(b)（T238） | 別の読み: 除外が 6.3 の外の虚偽の言明の請求まで外す | 一意 | 根拠: *"(b) a claim for a false statement or representation that Section 6.3 describes"*
 - §7.2(a)（T239・T269） | 別の読み: 承継人が献呈者から得ていない自分の物まで、また献呈の前に得た物まで縛られる | 一意 | 根拠: *"as to what they acquire from the Dedicator after this Dedication is applied"*
@@ -237,13 +237,13 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §5.4(a)（T243） | 別の読み: 名の権利の除外が、個人の氏名権（人格の側）まで外す | 一意 | 根拠: *"a trademark or a name used as an indication of origin"* —— 出所を示す名に限る
 - §7.2(c)（T244・T277） | 別の読み: 法人の献呈者は死なないので当たらない／死後の人格的利益の保護（人格権でない形）を持つ者が縛られない | 一意 | 根拠: *"or any protection of the Dedicator's personal interests as an author, after the Dedicator's death or dissolution"*
 - §8.2(c)（T249） | 別の読み: 8.2(c) の語（条件を課す）と 5.1 の語（義務）がずれ、5.1 に反して義務を課した責任が制限の内に入る | 一意 | 根拠: *"for imposing an obligation in breach of Section 5.1"*（T342 の前の語）
-- §2.6（T251） | 別の読み: 同意の列に名を示さないことが無く、氏名表示権への同意が列の外 | 一意 | 根拠: *"including omitting the author's name, modification, translation"* —— *misstating* は入れない（6.3・5.4(b) の虚偽の表示の除外と張る）
+- §2.6（T251） | 別の読み: 同意の列に名を示さないことが無く、氏名表示権への同意が列の外 | 一意 | 根拠: *"Examples include omitting the author's name, modification, translation"* —— *misstating* は入れない（6.3・5.4(b) の虚偽の表示の除外と張る）
 - §7.5（T255） | 別の読み: 約束の目的に 2.5(d) の請求が載る権利が無く、その権利を譲ると約束が切れる | 一意 | 根拠: *"or a right on which rests, when it is transferred or licensed, a claim that Section 2.5(d) reaches"* —— 時点は譲る時
 - §10.2（T256） | 別の読み: 献呈者の授権を受けた者が置いた狭い通知は、献呈者の通知に数えない | 一意 | 根拠: *"a narrower notice that the Dedicator, or another with the Dedicator's authority, placed"*（T365 の前の語）
 - §2.5 末文（T259） | 別の読み: 助力の限りの契約を、献呈の後に改めた形で量る（後の改訂で約束を狭められる） | 一意 | 根拠: *"as that contract stood when the Dedicator applied this Dedication"*
 - §1.12（T263） | 別の読み: 引用符つきの *"Use"* は定義語で、2.5 の小文字の *use* は別の狭い意味 | 一意 | 根拠: *"In this Dedication, use of the Work or of a Result includes every act that Section 2.2 or 2.3 names."* —— 引用符を外して 1 つの語にした
 - §2.3(a)（T274） | 別の読み: 他の装置やソフトとの組み合わせで初めて侵害する請求項が、許諾の外 | 一意 | 根拠: *"alone or combined with material with which it is designed, documented, or reasonably expected to be used"*
-- §6.1（T278） | 別の読み: 「献呈者以外の者の権利に影響しない」が、2.5(d) の献呈者を通して持つ者の請求の約束を打ち消す | 一意 | 根拠: *"except as Sections 2.3, 2.5(d), and 7.2 state"*（今の語）
+- §6.1（T278） | 別の読み: 「献呈者以外の者の権利に影響しない」が、2.5(d) の献呈者を通して持つ者の請求の約束を打ち消す | 一意 | 根拠: *"Except as Sections 2.3, 2.5(d) and 7.2 state"*（今の語）
 - §9.2（T281） | 別の読み: 最小の改訂が許しを狭め、4.1 の「どの理由でも狭まらない」と張る | 一意 | 根拠: *"but no reformation narrows a permission given to You beyond what that jurisdiction requires"*（T335 の前の語）
 - §7.2(b)（T284） | 別の読み: 担保権者が担保を実行して権利を得ても縛られない（7.5 は担保の設定を名指す） | 一意 | 根拠: *"or in whose favour a security interest in it is granted, if that person becomes entitled to enforce it"*
 
@@ -267,22 +267,22 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 ### 19.22 門の本文の固定の前の 3 本（議題 115・Claude Duet の材料・本文 28）
 
 - §1.5（T335） | 別の読み: *including* が最後の項（その他の人格的な権利）だけに掛かり、名指した権利の譲れない部分を外す | 一意 | 根拠: *"Moral Rights include a right the law declares inalienable."* —— 独立の文で全体に掛かる
-- §2.1（T335） | 別の読み: 共有の持分の例外がパブリックドメインの文には掛からない | 一意 | 根拠: *"Subject to the exception that follows, the Dedicator irrevocably surrenders all Covered Rights, … and places the Work in the public domain"* —— 1 つの前置きが両方の動詞に掛かる
+- §2.1（T335） | 別の読み: 共有の持分の例外がパブリックドメインの文には掛からない | 一意 | 根拠: *"With one exception, the Dedicator irrevocably surrenders all Covered Rights, … and places the Work in the public domain"* —— 1 つの前置きが両方の動詞に掛かる
 - §2.5(a)（T335） | 別の読み: 使用料の放棄が示す約束の条件になる | 一意 | 根拠: *"The Dedicator nevertheless waives, so far as it can, any right to collect royalties directly from You"* —— 別の文
 - §6.1（T335） | 別の読み: 黙示の許諾を外さない句が保全の範囲（例外・消尽）の中の制限に読める | 一意 | 根拠: *"It nevertheless excludes no licence that the law implies"* —— *It* は *This Dedication*
-- §9.2（T335） | 別の読み: 狭めない改訂の限りが目的を保つ改訂の中だけに掛かる | 一意 | 根拠: *"No reformation narrows a permission given to You beyond what that jurisdiction requires."* —— 独立の文で全ての改訂に掛かる
+- §9.2（T335） | 別の読み: 狭めない改訂の限りが目的を保つ改訂の中だけに掛かる | 一意 | 根拠: *"Reformation narrows Your permissions only as that jurisdiction requires."* —— 独立の文で全ての改訂に掛かる
 - §10.1（T335） | 別の読み: 例の通知の商標の文が条件の文の一部に読める | 一意 | 根拠: *"Trademarks, other rights in names, and rights of privacy, publicity, personality, and data protection are not granted"* —— 独立の文
 - §2.4（T336） | 別の読み: *that person* の先行詞が供給した者（*whoever*）になる | 一意 | 根拠: *"Each person holds these licences directly from the Dedicator"*
-- §7.1（T337） | 別の読み: 依拠が献呈の目的で、目的の法理（UrhG 31 条 5 項の型）が依拠された利用へ範囲を寄せる | 一意 | 根拠: *"The Dedicator makes it intending that others rely on it."* —— 目的を言い切る文は 2.2 だけ
+- §7.1（T337） | 別の読み: 依拠が献呈の目的で、目的の法理（UrhG 31 条 5 項の型）が依拠された利用へ範囲を寄せる | 一意 | 根拠: *"The Dedicator intends others to rely on it."* —— 目的を言い切る文は 2.2 だけ
 
 ### 19.23 同じ効果のまま短くする（議題 116・オーナー 2026-12-14・本文 28）
 
-- §1.2（T355） | 別の読み: 例示が消えて、データや媒体が Work に入るかが分からない | 一意 | 根拠: *"in any medium and form, and every separable part of it"*
+- §1.2（T355） | 別の読み: 例示が消えて、データや媒体が Work に入るかが分からない | 一意 | 根拠: *"in any medium and form, including each separable part"*
 - §1.6（T356） | 別の読み: 将来の権利が Covered Rights に入らない | 一意 | 根拠: *"holds or may come to hold"*・*"whether or not presently known or subsisting"*
 - §2.3（T358） | 別の読み: 後に得た請求項が許諾の外 | 一意 | 根拠: *"controls when this Dedication is applied or at any later time"*
 - §2.3(b)（T369） | 別の読み: *by processing* が *extracted* にも掛かり、手で取り出した特徴が外れる | 一意 | 根拠: *"that is extracted from its content, or that is learned from its content by processing it alone or with other material"* —— 別の節
 - §2.5(b)（T359） | 別の読み: 2 つ目の請求の肢に 2.3 の限りが掛からない | 一意 | 根拠: *"and that such an act would infringe as Section 2.3 states"*
-- §5.2（T367） | 別の読み: 放棄の主体が献呈そのもの | 一意 | 根拠: *"The Dedicator waives any power under such a law"*
+- §5.2（T367） | 別の読み: 放棄の主体が献呈そのもの | 一意 | 根拠: *"The Dedicator waives any power under laws on such circumvention or information"*
 - §5.6（T362） | 別の読み: 回避の放棄が手段を問う | 一意 | 根拠: *"to the extent the circumvention is done in order to exercise"*
 - §7.2(b)（T363） | 別の読み: 7.5 の現在形で、7.2(b) の過去の譲渡の時の請求が外れる | 一意 | 根拠: *"a right or claim that Section 7.5 describes"*（T375 の前の語） —— 7.5 の *when it is transferred* は 7.2(b) の譲渡の時に当たる
 - §8.2(c)（T368） | 別の読み: 他人に主張させた責任が制限の内に入る | 一意 | 根拠: *"liability for asserting a claim or exercising a right, or, other than as the law requires, authorising or assisting another person to do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6"* —— 行為の列は前のまま
@@ -292,7 +292,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 ### 19.24 開示に回した 3 件を語で閉じる・呼び方（議題 117・本文 28）
 
 - §3.1（T371） | 別の読み: 3.1 は約束でなく、7.4 の受益者が頼れない | 一意 | 根拠: *"and covenants to make none that identifies the Work"*
-- §5.6（T371） | 別の読み: 5.6 の不主張は約束でない | 一意 | 根拠: *"The Dedicator covenants not to assert a right in that material"*
+- §5.6（T371） | 別の読み: 5.6 の不主張は約束でない | 一意 | 根拠: *"The Dedicator covenants not to assert rights in that material"*
 - §1.12（T373） | 別の読み: *Anyone may apply this Dedication* の *Anyone* に会社が入らない | 一意 | 根拠: *"and so do "anyone", "everyone", "someone", and "whoever""*
 - §5.5(b)（T374） | 別の読み: 規約に同意した account からだけ取れる、が取得の手段の限りに入る | 一意 | 根拠: *"except a term limiting only the rate or technical means of obtaining it"*（T383 の前の語） —— 同意は技術の手段でない
 - §1.7（T375） | 別の読み: 出願を譲った後の譲受人の登録の請求項が Patent Claim でない | 一意 | 根拠: *"a claim of a patent later granted on an application that the Dedicator owned or controlled at such a time is a Patent Claim"*
@@ -314,3 +314,9 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 - §2.3（T385） | 別の読み: 通知で献呈された Work を他人が取り込むと寄与になり、許諾が後から縮む | 一意 | 根拠: *"Where the Dedicator applies this Dedication to the Work only as Section 10.4 states"*
 
+### 短縮案の照合（議題 116 の続き・採否は未定）
+
+- §3.2 | 別の読み: 人が生成箇所を編集すると、その箇所の判定を利用者に求められる | 一意 | 根拠: *"regardless of human direction, review or editing"* と *"You need not determine which parts of the Work are so generated."*。許しも判定結果に依存しない。
+- §6.3 | 別の読み: 帰属表示を省くこと自体が虚偽表示になる | 一意 | 根拠: *"Neither omitting attribution alone nor retaining a notice that accompanied or was contained in the Work is a false statement or representation here."*。虚偽の推奨表示を別途加えた場合は省略だけの事例から外れる。
+- §10.5 | 別の読み: 識別子を小文字にすれば変更版にも同じ番号を振れる | 一意 | 根拠: 名と識別子の二つの制限の末尾に *"regardless of case"* が掛かる。作成と頒布は別の文。
+- §10.6 | 別の読み: 役割を譲り受けた全員が並行して管理者になる | 一意 | 根拠: *"after assignment, the last assignee of that role from its holder"* はその役割の保有者から最後に譲り受けた者だけを名指す。
