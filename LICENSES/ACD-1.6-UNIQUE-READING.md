@@ -308,5 +308,9 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 ### 19.26 2.3(a) の寄与の時点（議題 119・本文 28）
 
-- §2.3（T384） | 別の読み: 寄与が設計上組み合わさる素材として、取り込みの後に育ったプロジェクトまで許諾が届く | 一意 | 根拠: *"Where the Work is a Contribution, the only material in paragraph (a) is the material it was submitted for inclusion in, taken as it stood when the Contribution was first included in it"*
+- §2.3（T384） | 別の読み: 寄与が設計上組み合わさる素材として、取り込みの後に育ったプロジェクトまで許諾が届く | 一意 | 根拠: *"Where the Work is a Contribution, the only material in paragraph (a) is the material it was submitted for inclusion in, taken as it stood when the Contribution was first included in it"*（T385 の前の語）
+
+### 19.27 T384 の引き金（議題 121・本文 28）
+
+- §2.3（T385） | 別の読み: 通知で献呈された Work を他人が取り込むと寄与になり、許諾が後から縮む | 一意 | 根拠: *"Where the Dedicator applies this Dedication to the Work only as Section 10.4 states"*
 

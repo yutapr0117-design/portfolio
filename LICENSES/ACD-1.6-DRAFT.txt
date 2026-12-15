@@ -200,10 +200,11 @@ Short identifier: ACD-1.6
             A feature is not learned or extracted from the Work merely because
             the Work was processed, or was the starting point for what was made.
 
-       Where the Work is a Contribution, the only material in paragraph (a) is
-       the material it was submitted for inclusion in, taken as it stood when
-       the Contribution was first included in it or, if the Contribution was
-       never included in it, when the Contribution was submitted.
+       Where the Dedicator applies this Dedication to the Work only as Section
+       10.4 states, the only material in paragraph (a) is the material it was
+       submitted for inclusion in, taken as it stood when the Contribution was
+       first included in it or, if the Contribution was never included in it,
+       when the Contribution was submitted.
 
   2.4  Terms of the licences. The licences in Sections 2.2 and 2.3 are
        worldwide, royalty-free, non-exclusive, sublicensable, and transferable,
