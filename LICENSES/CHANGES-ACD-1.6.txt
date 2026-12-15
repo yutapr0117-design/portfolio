@@ -850,6 +850,13 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        and than the general words alone would be. The same as Apache-2.0 Section
        3 in limiting the combination to the work submitted to.
 
+   1.6-93. The limit in Section 2.3 to the material a Contribution was submitted
+       for inclusion in applies only where the Dedicator applies this Dedication
+       to the Work only as Section 10.4 states (item 1.6-92). A Work dedicated
+       by a notice that another person later submits to a project keeps the
+       general words of Section 2.3(a), so that its licence does not narrow
+       after it was given. Wider for recipients than item 1.6-92 alone.
+
   Still open in this draft: E6, E10, E94, and E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
