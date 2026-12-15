@@ -256,7 +256,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §5.1・§8.2(c)（T342） | 別の読み: 義務でない条件・制限なら課せる | 一意 | 根拠: *"a condition, obligation, or restriction that this Dedication does not itself impose"*
 - §5.6（T344） | 別の読み: Work と別の素材を一緒に包む手段の回避で放棄が働かない | 一意 | 根拠: *"to the extent the circumvention is done in order to exercise, as to what is the Work, a permission this Dedication gives"*
 - §5.4(a)（T345・T348） | 別の読み: 2.5(b) の請求が特許の侵害の除外に入る／指示的な使用をしない義務を課せる | 一意 | 根拠: *"outside what Sections 2.3 and 2.5(b) reach"*・*"or an obligation not to do any of those things"*
-- §4.1（T346） | 別の読み: 派生物には条件を課せる | 一意 | 根拠: *"in respect of the Work, anything derived from it, or any Result"* —— 2.4 と同じ型
+- §4.1（T346） | 別の読み: 派生物には条件を課せる | 一意 | 根拠: *"in respect of the Work, anything derived from it, or any Result"*（T376 の前の語 —— 今は *"upon You in respect of Covered Material"* と 1.13 の定義・*or* で並べるので一意は同じ） —— 2.4 と同じ型
 - §4.4（T346） | 別の読み: 派生物についての依頼・希望は条件になる | 一意 | 根拠: *"in respect of the Work, anything derived from it, or any Result, however phrased"*（T376 の前の語） —— 4.1 と同じ型
 - §4.2（T347） | 別の読み: 条件つきの答えが申込みを終わらせる（反対申込みの型） | 法の側 | 根拠: *"A response that proposes different terms does not end the offer."* —— 申込みの存続を定める。法がこの定めを受けるかは法の層（行き先: jurisdictions §2 の商法 508 条の段）
 - §5.4(c)（T349） | 別の読み: 末の句が写しにも掛かり、写しの代金も外れる | 一意 | 根拠: *"for a copy that the Dedicator provides or for a service of the Dedicator, in either case not for permission to use the Work"*
