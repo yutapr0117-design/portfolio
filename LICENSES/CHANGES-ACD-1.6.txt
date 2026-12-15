@@ -838,6 +838,18 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Wider for recipients; heavier for a Dedicator whose service requires
        authentication.
 
+   1.6-92. Where the Work is a Contribution, the only material in Section 2.3(a)
+       with which its combination is reached is the material it was submitted
+       for inclusion in, taken as it stood when the Contribution was first
+       included in it, or when it was submitted if it was never included
+       (Section 2.3). The general words of Section 2.3(a) on material with which
+       the Work is designed, documented, or reasonably expected to be used
+       remain for a Work that is not a Contribution. Narrower for recipients
+       than the draft before this change, which could be read to reach a project
+       that grew after the Contribution was included (item 1.6-1); the same as
+       Apache-2.0 Section 3 in limiting the combination to the work submitted
+       to. Lighter for contributors.
+
   Still open in this draft: E6, E10, E94, and E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 

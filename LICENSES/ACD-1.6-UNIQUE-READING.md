@@ -306,3 +306,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §8.1（T381） | 別の読み: 法が保守の義務を課す所でも義務が無いと言い張る | 一意 | 根拠: 2.7 *"to the fullest extent the law permits"* が 8.1 の *disclaimer* に掛かる
 - §5.5(b)（T383） | 別の読み: 自動の収集を禁じる規約が 5.1 の外 | 一意 | 根拠: *"except a term limiting only the rate of obtaining it"*
 
+### 19.26 2.3(a) の寄与の時点（議題 119・本文 28）
+
+- §2.3（T384） | 別の読み: 寄与が設計上組み合わさる素材として、取り込みの後に育ったプロジェクトまで許諾が届く | 一意 | 根拠: *"Where the Work is a Contribution, the only material in paragraph (a) is the material it was submitted for inclusion in, taken as it stood when the Contribution was first included in it"*
+
