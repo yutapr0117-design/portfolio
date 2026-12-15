@@ -1,5 +1,5 @@
 ---
-file: LICENSES/ACD-1.6-COMPACT-READING.md
+file: LICENSES/ACD-1.6-COMPACT-TRIAL.md
 audience: ACD-1.6 の本文を比べる人 / ドシエの読み手 / 検証担当
 last-updated: 2026-12-16
 canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（作業中の本文）/ LICENSES/ACD-1.6-CHANGELIST.md（決定の記録）

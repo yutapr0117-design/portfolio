@@ -1,11 +1,11 @@
 ---
-file: LICENSES/ACD-1.6-COMPACT-READING.md
+file: LICENSES/ACD-1.6-COMPACT-TRIAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-12-16
 canonical-ref: LICENSES/ACD-1.6-DRAFT.txt / LICENSES/ACD-1.6-CHANGELIST.md / LICENSES/ACD-1.6-FIFTH-CLARITY-TRIAL.md
 ---
 
-# LICENSES/ACD-1.6-COMPACT-READING.md
+# LICENSES/ACD-1.6-COMPACT-TRIAL.md
 
 ## What
 
