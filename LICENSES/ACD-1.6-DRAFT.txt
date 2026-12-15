@@ -190,9 +190,7 @@ Short identifier: ACD-1.6
        (a)  as to the Work or anything derived from it, where the infringement
             is caused by subject matter in the Work, alone or combined with
             material with which it is designed, documented, or reasonably
-            expected to be used, including, where the Work is a Contribution, by
-            its combination with the material it was submitted for inclusion in;
-            or
+            expected to be used; or
 
        (b)  as to Computational Use or a Result, where the infringing feature is
             one that the Work teaches or embodies, that is extracted from its
@@ -201,10 +199,10 @@ Short identifier: ACD-1.6
             A feature is not learned or extracted from the Work merely because
             the Work was processed, or was the starting point for what was made.
 
-       The material that a Contribution was submitted for inclusion in is taken
-       as it stood when the Contribution was first included in it or, if the
-       Contribution was never included in it, when the Contribution was
-       submitted.
+       Where the Work is a Contribution, the only material in paragraph (a) is
+       the material it was submitted for inclusion in, taken as it stood when
+       the Contribution was first included in it or, if the Contribution was
+       never included in it, when the Contribution was submitted.
 
   2.4  Terms of the licences. The licences in Sections 2.2 and 2.3 are
        worldwide, royalty-free, non-exclusive, sublicensable, and transferable,
