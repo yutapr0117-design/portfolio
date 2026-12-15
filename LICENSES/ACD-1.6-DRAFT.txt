@@ -77,7 +77,8 @@ Short identifier: ACD-1.6
   1.5  "Moral Rights" means the rights of authors or performers to be
        identified, to object to derogatory treatment and to control first
        publication, and all other rights of a personal character the law confers
-       on them now or in future, including inalienable rights.
+       on them now or in future. Moral Rights include a right the law declares
+       inalienable.
 
   1.6  "Covered Rights" means every right in the Work that the Dedicator holds
        or may later hold anywhere in the world, whether or not presently known
@@ -123,28 +124,28 @@ Short identifier: ACD-1.6
   1.11 "Contribution" means any material intentionally submitted, by or on
        behalf of a person, for inclusion in the Work of a Dedicator or in
        material offered with a notice of this Dedication, to a Dedicator,
-       repository or forum offering that Work or material publicly or to invited
-       contributors. The offer qualifies only with a notice, shown, where the
-       material is submitted, to the person submitting it before it is
-       submitted, that states that material submitted for inclusion is dedicated
-       under this Dedication and that this includes its patent licence. Material
-       is excluded if it is marked, when it is sent, in the material or in a
-       record published with it, as being for discussion only, or is submitted
-       to a repository or forum applying other terms instead to such
-       submissions. A Section 5.4(d) term alone does not do so. Material that a
-       person marks, when it is submitted, in the material or in a record
+       repository, or forum that offers that Work or material, to the public or
+       to those invited to contribute, with a notice, shown, where the material
+       is submitted, to the person submitting it before it is submitted, that
+       states that material submitted for inclusion is dedicated under this
+       Dedication and that this includes its patent licence. Material is
+       excluded if it is marked, when it is sent, in the material or in a record
+       published with it, as being for discussion only, or is submitted to a
+       repository or forum that puts such submissions under other terms instead;
+       a term that Section 5.4(d) describes does not by itself do so. Material
+       that a person marks, when it is submitted, in the material or in a record
        published with it, as not being a Contribution is excluded as to that
        person, and as to any person with whose authority that person marks it.
 
-  1.12 Singular and plural include each other; "person" includes an entity, and
-       so do "anyone", "everyone", "someone", and "whoever"; "patent" includes a
-       utility model and a registered design, and the design that a registered
-       design protects is its claim; "include", "including", and "in particular"
-       are non-exhaustive. A law includes its amended and replacement versions.
-       In this Dedication, use of the Work or of a Result includes every act
-       that Section 2.2 or 2.3 names. A time stated by reference to applying
-       this Dedication is, as to any material, the time the Dedicator applied it
-       to that material.
+  1.12 The singular includes the plural and the reverse; "person" includes an
+       entity, and so do "anyone", "everyone", "someone", and "whoever";
+       "patent" includes a utility model and a registered design, and the design
+       that a registered design protects is its claim; "include", "including",
+       and "in particular" are non-exhaustive. A law includes its amended and
+       replacement versions. In this Dedication, use of the Work or of a Result
+       includes every act that Section 2.2 or 2.3 names. A time stated by
+       reference to applying this Dedication is, as to any material, the time
+       the Dedicator applied it to that material.
 
   1.13 "Covered Material" means the Work, anything derived from it, or any
        Result.
@@ -153,15 +154,15 @@ Short identifier: ACD-1.6
 
   2.1  Dedication. With one exception, the Dedicator irrevocably surrenders all
        Covered Rights, for their full terms including any extension, restoration
-       or revival, and places the Work in the public domain wherever that act
-       takes effect. The exception covers a share in a co-owned right whose
-       surrender would pass to another holder until every other holder of that
-       right has applied this Dedication to its share or is bound by it under
-       Section 7.2. Surrender transfers no rights. The Dedicator likewise waives
-       Covered Rights the law allows to be waived but not surrendered. The
-       surrender and the waiver include any right, whether it arose before or
-       after this Dedication was applied, under the Covered Rights to
-       compensation, remuneration, levy, or royalty.
+       or revival, and places the Work in the public domain in each jurisdiction
+       that gives effect to such an act. The exception covers a share in a
+       co-owned right whose surrender would pass to another holder until every
+       other holder of that right has applied this Dedication to its share or is
+       bound by it under Section 7.2. Surrender transfers no rights. The
+       Dedicator likewise waives any Covered Right that the law permits to be
+       waived but not surrendered. The surrender and the waiver include any
+       right, whether it arose before or after this Dedication was applied,
+       under the Covered Rights to compensation, remuneration, levy, or royalty.
 
   2.2  Licence. The Dedicator grants You a licence to exercise all Covered
        Rights for any purpose whatsoever, in source, object or any other form,
@@ -202,11 +203,11 @@ Short identifier: ACD-1.6
   2.4  Terms of the licences. The licences in Sections 2.2 and 2.3 are
        worldwide, royalty-free, non-exclusive, sublicensable, and transferable.
        They are irrevocable for the full term of each Covered Right and Patent
-       Claim they reach, including any extension, restoration or revival. None
-       of these licences lapses because it is not exercised. Each person holds
-       these licences directly from the Dedicator, whoever supplied Covered
-       Material, from when the Dedicator applies this Dedication, even without
-       prior receipt or action by that person.
+       Claim they reach, including any extension, restoration or revival of that
+       right or claim. None of these licences lapses because it is not
+       exercised. Each person holds these licences directly from the Dedicator,
+       whoever supplied Covered Material, from when the Dedicator applies this
+       Dedication, even without prior receipt or action by that person.
 
   2.5  Covenant. The Dedicator covenants not to assert or exercise against You,
        and not to authorise or assist any other person to assert or exercise
@@ -297,25 +298,26 @@ Short identifier: ACD-1.6
        permission given here terminates or narrows, under this Dedication, for
        any reason, including litigation by You against anyone.
 
-  4.2  You need not know of or accept this Dedication, give attribution,
-       reproduce a notice, state changes, disclose source, license anything on
-       any terms, or inform anyone of anything. So far as the law requires
-       acceptance for any licence, consent, waiver or covenant here to arise or
-       bind, this Dedication is an irrevocable offer to everyone. The Dedicator
-       waives notice of acceptance. An act this Dedication permits may accept
-       the offer. The offer also binds and is made on behalf of everyone Section
-       7.2 names. It survives the Dedicator's death or dissolution or any
-       transfer, and can be accepted for the full term of each right it
-       concerns, including a right on which rests a claim it concerns. A
-       response that proposes different terms does not end the offer. This
-       Dedication limits no permission by field of endeavour, jurisdiction,
-       purpose, scale, or the identity of any person, group, or technology.
+  4.2  In particular, You need not know of or accept this Dedication, give
+       attribution, reproduce a notice, state changes, disclose source, license
+       anything on any terms, or inform anyone of anything. So far as the law
+       requires acceptance for any licence, consent, waiver or covenant here to
+       arise or bind, this Dedication is an offer to everyone that is not
+       revocable. The Dedicator waives notice of acceptance. An act this
+       Dedication permits may accept the offer. The offer is also made on behalf
+       of, and binds, everyone Section 7.2 names. It survives the Dedicator's
+       death or dissolution or any transfer, and can be accepted for the full
+       term of each right it concerns, including a right on which rests a claim
+       it concerns. A response that proposes different terms does not end the
+       offer. This Dedication limits no permission by field of endeavour,
+       jurisdiction, purpose, scale, or the identity of any person, group, or
+       technology.
 
   4.3  You may distribute the Work, and any adaptation or collection containing
-       it, on any terms You choose, even terms incompatible with this
-       Dedication. Those terms govern what You give without narrowing what the
-       Dedicator gives. Section 4.3 does not authorise anyone to impose what
-       Section 5 forbids them to impose.
+       it, on any terms You choose, including terms incompatible with this
+       Dedication. Those terms govern what You give and do not narrow what the
+       Dedicator gives. Section 4.3 does not permit a person to impose what
+       Section 5 forbids that person to impose.
 
   4.4  Under this Dedication no request, preference or expectation the Dedicator
        expresses about Covered Material, however phrased, including for
@@ -521,8 +523,8 @@ Short identifier: ACD-1.6
        unenforceable in a jurisdiction is, where lawful, reformed there as
        little as necessary for validity and enforceability while preserving its
        purpose. Reformation narrows Your permissions only as that jurisdiction
-       requires. If reformation is impossible, that Section or part is treated
-       as severed there only. The remainder continues in full force everywhere.
+       requires. If it cannot be reformed, it is treated as severed there only.
+       The remainder continues in full force everywhere.
 
   9.3  This Dedication specifies no governing law and no forum. This English
        text prevails over any translation.
@@ -553,9 +555,9 @@ Short identifier: ACD-1.6
        another with that person's authority, makes the material available, with
        such a notice, to the public or to someone who receives it neither on
        that person's behalf nor under an obligation of confidence, or when it is
-       submitted as a Contribution under Section 10.4. Such a notice placed by a
-       Dedicator is sufficient notice of this Dedication. All terms apply even
-       without an accompanying copy of this text. The Dedicator adopts that
+       submitted as a Contribution, as Section 10.4 states. Such a notice placed
+       by a Dedicator is sufficient notice of this Dedication. All terms apply
+       even without an accompanying copy of this text. The Dedicator adopts that
        notice as its signature, to the fullest extent the law permits. Passing
        on or recording another's notice with the material it covers, or
        mentioning this Dedication, applies it to nothing unless done in a way
@@ -563,22 +565,21 @@ Short identifier: ACD-1.6
        place a notice that came with material received, even where one adds
        material of one's own beside it, is not, by itself, making anything
        available with such a notice. At the time Section 10.2 states, a
-       Dedicator's notice applies this Dedication to the material it identifies
-       by its words, placement in a comment within a file, a filename
-       referencing other material, or markers delimiting part of a file. If it
-       identifies none, it applies this Dedication to the material it
-       accompanies. It does not apply this Dedication to material that a
-       narrower notice that the Dedicator placed no later than the time Section
-       10.2 states, or, for a Contribution, its submission, puts under other
-       terms instead of this Dedication. Except as to a statement that Section
-       10.4 describes, a notice that adds terms to this Dedication, or expresses
-       anything Section 4.4 describes, puts nothing under other terms. A notice
-       that is only a Reservation puts nothing under other terms, and a
-       copyright notice, or a statement that rights are reserved, that the
-       Dedicator placed and that names no other licence or terms puts nothing
-       under other terms. In Section 10.2, a notice placed with a Dedicator's
-       authority is placed by that Dedicator. Section 10.1 identifiers are
-       case-insensitive.
+       Dedicator's notice applies this Dedication to the material it identifies,
+       whether by its words, by its place in a comment within a file, a filename
+       referencing other material, or markers delimiting part of a file, and, if
+       it identifies none, to the material it accompanies. It does not apply
+       this Dedication to material that a narrower notice that the Dedicator
+       placed no later than the time Section 10.2 states, or, for a
+       Contribution, its submission, puts under other terms instead of this
+       Dedication. Except as to a statement that Section 10.4 describes, a
+       notice that adds terms to this Dedication, or expresses anything Section
+       4.4 describes, puts nothing under other terms. A notice that is only a
+       Reservation puts nothing under other terms, and a copyright notice, or a
+       statement that rights are reserved, that the Dedicator placed and that
+       names no other licence or terms puts nothing under other terms. In
+       Section 10.2, a notice placed with a Dedicator's authority is placed by
+       that Dedicator. Section 10.1 identifiers are case-insensitive.
 
   10.3 Anyone may apply this Dedication to material in which they hold or may
        hold rights of their own, without permission from or notice to the
@@ -601,17 +602,18 @@ Short identifier: ACD-1.6
        included, as that Section states; the Dedication so applied reaches every
        right the person held when it was submitted, and Sections 7.2 and 7.5
        then apply as from its submission. The following applies when a Dedicator
-       includes or causes inclusion with the Work of material covered by a
-       contrary statement, excluded under Section 1.11, or submitted for
-       inclusion but not a Contribution. The Dedicator will identify that
-       material and, if excluded only for some persons, those persons, and
-       whether any of them is not identified, in a form that accompanies the
-       Work, so a person or an automated system can determine what this
-       Dedication excludes. That undertaking binds that Dedicator, does not
-       require the Dedicator to make public an identity that those persons have
-       not made public, and imposes nothing upon anyone else. The Dedicator may
-       use the names, pseudonyms or other identifiers under which they submitted
-       it. Section 10.4 obliges nobody to submit or accept anything.
+       includes or causes inclusion with the Work of material as to which a
+       person stated otherwise, that Section 1.11 excludes, or that was
+       submitted for inclusion but is not a Contribution. The Dedicator will
+       identify that material and, if excluded only for some persons, those
+       persons, and whether any of them is not identified, in a form that
+       accompanies the Work, so a person or an automated system can determine
+       what this Dedication excludes. That undertaking binds that Dedicator,
+       does not require the Dedicator to make public an identity that those
+       persons have not made public, and imposes nothing upon anyone else. The
+       Dedicator may use the names, pseudonyms or other identifiers under which
+       they submitted it. Section 10.4 obliges nobody to submit or accept
+       anything.
 
   10.5 Anyone may copy and distribute this text verbatim. Anyone may freely
        modify this text. Modified texts may be distributed under any name and
@@ -631,9 +633,9 @@ Short identifier: ACD-1.6
             identifier that no earlier text published by the Steward or a former
             Steward, other than a draft identified as such, has borne.
 
-  10.6 "The Steward" means whoever first published this text under its name and
-       identifier or, after assignment, the last assignee of that role from its
-       holder.
+  10.6 "The Steward" means the person who first published this text under its
+       name and identifier or, after assignment, the last assignee of that role
+       from its holder.
 
   10.7 Sections 10.5 and 10.6 concern this text as a document. They are not
        terms of the Work and impose nothing upon You in respect of the Work.
