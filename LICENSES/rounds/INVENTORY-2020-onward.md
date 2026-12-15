@@ -488,3 +488,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-14 | 日本の法律 | **観測（意匠法 28 条 1〜3 項・e-Gov API 第 2 版・WebFetch の逐語・LH-124）** | `2026-12-14-jp-ishoho-28-e-gov-api-v2-snapshot.txt` |
 | 2026-12-14 | EU 指令（採択時の版） | **観測（DSM 指令 2019/790 の前文 16・採択時の版・legislation.gov.uk・WebFetch の短い逐語の片と要約の注で、全文の写しではない・Hermes の PR 8906）** | `2026-12-14-eu-dsm-2019-790-recital-16-as-adopted-snapshot.txt` |
 | 2026-12-14 | 日本の法律 | **観測（特許法 65 条 2・3 項と 34 条の 2 第 1・2 項・e-Gov API 第 2 版・WebFetch の逐語・LH-117・E106 (ii)）** | `2026-12-14-jp-tokkyoho-65-2-3-34-2-e-gov-api-v2-snapshot.txt` |
+| 2026-12-15 | OSI の理事会 | **観測（OSI 理事会 2026-10-23 の議事録・License Committee の報告・WebFetch の短い逐語の片で、全文の写しではない・統合の 12-15 の日次）** | `2026-12-15-osi-board-minutes-2026-10-23-snapshot.txt` |

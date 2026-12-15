@@ -472,6 +472,16 @@ of communication with their submitters**."*
 
 **この節が establish しないこと。** 4 本の本文や審査を我々は読んでいない（Project Tick の v2 までは `review-readings.md` §1.205・§1.206）。*"Poor drafting"* が何を指したかは議事録に無い。ModelGo / OpenMDW の決定はこの議事録に無い —— 載らなかったことは、決まらなかったことを意味しない（§0 と同じ規律）。
 
+## 4b. 次の回（2026-10-23）—— 「今月、承認すべきライセンスは無い」（2026-12-15 に取り込み）
+
+一次資料は `rounds/2026-12-15-osi-board-minutes-2026-10-23-snapshot.txt`（WebFetch の短い逐語の片・全文の写しではない）。議事録の承認は 2026-11-20、頁の掲出は 2026-12-14（統合の 12-15 の日次が見つけた）。
+
+> *"McCoy presents updates from the License Committee. There is no license to approve this month."*
+
+**読み。** §4a の 4 本の却下（2026-09-24）の次の回で、License Committee（McCoy Smith 氏）の報告は「承認すべきライセンスは無い」の 1 文だった。承認・却下の決定、名指しのライセンス、行動規範、AI の項は議事録に無い（取得したエージェントの言）。委任による却下の報告もこの回には無い。
+
+**この節が establish しないこと。** 議事録に載らないことは、審査が動いていないことを意味しない —— ModelGo・OpenMDW の扱いはこの議事録に無い（§0・§4a と同じ規律）。「承認すべきライセンスが無い」は、その月に理事会へ上がった承認の案件が無いということで、license-review の審査の数を言わない。
+
 ## 5. 公開 12 回で読める決定（告知メールより多い）
 
 | 日付 | 決定 | 対象 | 記録された理由 |
