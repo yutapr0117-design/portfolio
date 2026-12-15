@@ -225,14 +225,13 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       every use, known or unknown, be permitted, and Section 2.3(a) reaches the
       Work combined with material with which it is designed, documented, or
       reasonably expected to be used (item 1.6-63). Wider for recipients than
-      ACD-1.0, whose Section 8.1 did not name a combination. Only the material a
-      Contribution was submitted for inclusion in is taken at a fixed time, so
-      the project as it later grows can be read to be reached through the words
-      of item 1.6-63 (a divided reading; item 1.6-1). The patent licence reaches
-      only a controlled claim, and paragraphs (a) and (b) are alternatives (item
-      1.6-78). The same in effect as intended. Where the Work is a Contribution,
-      the only material with which its combination is reached is the material it
-      was submitted for inclusion in (item 1.6-92).
+      ACD-1.0, whose Section 8.1 did not name a combination. Where the Work is a
+      Contribution, those words do not apply: the only material with which its
+      combination is reached is the material it was submitted for inclusion in,
+      at the time stated above, and not the project as it later grows or other
+      material (item 1.6-92). The patent licence reaches only a controlled
+      claim, and paragraphs (a) and (b) are alternatives (item 1.6-78). The same
+      in effect as intended.
 
   10. Section 2.3(b) (item 1.5-6; ACD-1.4 and ACD-1.5): as to a Result, the
       patent licence reaches a feature that the Work teaches or embodies, that

@@ -44,14 +44,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        whose licence is fixed when their Contribution is taken in, though a
        Contribution never taken in, one that is rejected for example, still
        licenses the combination as that material stood when it was submitted;
-       the claims counted include those acquired later (Section 1.7). Only the
-       material the Contribution was submitted for inclusion in is taken at a
-       fixed time. Section 2.3(a) also reaches material with which the Work
-       is reasonably expected to be used (item 1.6-63), with no time stated,
-       and a Contribution to a project is expected to be used with the project
-       as it later grows; so the grown project can be read to be reached
-       through those words, and Section 9.1 favours that reading. Whether the
-       time fixed here limits them is a divided reading (issue 8916).
+       the claims counted include those acquired later (Section 1.7). For a
+       Contribution, that material is the only material with which its
+       combination is reached: the general words of Section 2.3(a) (item
+       1.6-63) do not reach the project as it grows after that time, or other
+       material (item 1.6-92).
 
    1.6-2. A person to whom a Covered Right or a Patent Claim is later
        exclusively licensed is bound only if that person is or becomes entitled
@@ -579,9 +576,9 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        material with which it is designed, documented, or reasonably expected to
        be used. Wider for recipients; heavier for the Dedicator. A law that
        requires each use to be named, or lets an author revoke a grant for
-       unknown uses, is not closed by these words. For a Contribution, these
-       words can be read to reach the project as it grows after the time item
-       1.6-1 fixes.
+       unknown uses, is not closed by these words. They do not apply to a
+       Contribution, for which Section 2.3 names the only material (items 1.6-1
+       and 1.6-92).
 
    1.6-64. Section 7.2(b) binds a person in whose favour a security interest is
        granted once entitled to enforce the right, Section 7.2(c) binds a person
@@ -843,12 +840,15 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        for inclusion in, taken as it stood when the Contribution was first
        included in it, or when it was submitted if it was never included
        (Section 2.3). The general words of Section 2.3(a) on material with which
-       the Work is designed, documented, or reasonably expected to be used
-       remain for a Work that is not a Contribution. Narrower for recipients
-       than the draft before this change, which could be read to reach a project
-       that grew after the Contribution was included (item 1.6-1); the same as
-       Apache-2.0 Section 3 in limiting the combination to the work submitted
-       to. Lighter for contributors.
+       the Work is designed, documented, or reasonably expected to be used (item
+       1.6-63) apply only to a Work that is not a Contribution. ACD-1.4 and
+       ACD-1.5 did not name a Contribution's combination with other material;
+       their "caused by subject matter" in the Work can be read to reach it, as
+       errata E95 records for the material a Contribution was submitted for, and
+       this draft's "alone or combined with" the named material does not.
+       Narrower for recipients, and lighter for contributors, than that reading
+       and than the general words alone would be. The same as Apache-2.0 Section
+       3 in limiting the combination to the work submitted to.
 
   Still open in this draft: E6, E10, E94, and E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
