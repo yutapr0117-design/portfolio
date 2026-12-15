@@ -215,37 +215,31 @@ Short identifier: ACD-1.6
        against You:
 
        (a)  any Covered Right for any use of the Work or any Result. Paragraph
-
-       (a)  does not require the Dedicator to withdraw a right from, or to act
-            against, a collective management organisation to which the Dedicator
-            assigned or entrusted it before applying this Dedication, while that
-            assignment or entrustment continues on the terms then agreed or as
-            later changed without the Dedicator's agreement. The Dedicator
-            nevertheless waives, so far as it can, any right to collect
-            royalties directly from You for the use of the Work. The Dedicator
-            will identify, in a form that accompanies the Work, the
+            (a) does not require the Dedicator to withdraw a right from, or to
+            act against, a collective management organisation to which the
+            Dedicator assigned or entrusted it before applying this Dedication,
+            while that assignment or entrustment continues on the terms then
+            agreed or as later changed without the Dedicator's agreement. The
+            Dedicator nevertheless waives, so far as it can, any right to
+            collect royalties directly from You for the use of the Work. The
+            Dedicator will identify, in a form that accompanies the Work, the
             organisation, the material, and the rights it so assigned or
             entrusted, when it applies this Dedication to, or includes in the
             Work, that material, so that a person or an automated system can
             determine them;
 
        (b)  any Patent Claim that an act Section 2.3 describes would infringe as
-            paragraph
-
-       (a)  or
-
-       (b)  of Section 2.3 states, whether or not the Dedicator controls it, and
-            any claim of a patent that the Dedicator is entitled to enforce and
-            that such an act would infringe as Section 2.3 states, for any such
-            act, or against anyone obtaining, directly or indirectly, anything
-            made by an act Section 2.3 describes, in respect of that thing.
-            Paragraph
-
-       (b)  does not prevent the Dedicator from assisting the owner in asserting
-            or exercising a patent claim the Dedicator is entitled to enforce
-            but does not own, as required by a contract the Dedicator made
-            before applying this Dedication, as that contract stood when the
-            Dedicator applied this Dedication;
+            paragraph (a) or (b) of Section 2.3 states, whether or not the
+            Dedicator controls it, and any claim of a patent that the Dedicator
+            is entitled to enforce and that such an act would infringe as
+            Section 2.3 states, for any such act, or against anyone obtaining,
+            directly or indirectly, anything made by an act Section 2.3
+            describes, in respect of that thing. Paragraph (b) does not prevent
+            the Dedicator from assisting the owner in asserting or exercising a
+            patent claim the Dedicator is entitled to enforce but does not own,
+            as required by a contract the Dedicator made before applying this
+            Dedication, as that contract stood when the Dedicator applied this
+            Dedication;
 
        (c)  any Moral Rights in the Work; or
 
@@ -253,10 +247,9 @@ Short identifier: ACD-1.6
             any Result permitted or purportedly permitted here, as wrongful, or
             as without legal basis, by reason of its being such a use or of what
             the Work contains, including claims under privacy, publicity or
-            personality rights. Paragraph
-
-       (d)  reaches only a claim that the Dedicator holds or controls, or that
-            another person holds through the Dedicator.
+            personality rights. Paragraph (d) reaches only a claim that the
+            Dedicator holds or controls, or that another person holds through
+            the Dedicator.
 
   2.6  Moral Rights. The Dedicator waives all its Moral Rights in the Work. The
        Dedicator consents, at any time, even after the Dedicator's death, to
