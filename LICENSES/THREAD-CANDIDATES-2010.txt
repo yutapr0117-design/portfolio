@@ -1,7 +1,7 @@
 # Candidate conversations of the census, begun in 2010 or later (split from THREAD-CANDIDATES.txt on 2026-11-16).
 # Format and history: see the header of THREAD-CANDIDATES.txt. census_decision_statements.py --pin writes the row to the file of its start year.
 # census-definition: f9fd1106a4ee3996 (census_decision_statements.py の候補の定義。変えたら --pin で回し直す)
-# census-input-sha256: 73aa4bee3c144ebe693541fa6507ad8be4ff90dd06e87812e582380faa473741
+# census-input-sha256: e05f86f814b73f204f95872212b67534ea299915d25ba61eabdfbe2e4c6fcb20
 2010-01-19	move licenses to voluntarily retired list?
 2010-01-19	updating the GPL's status in http://www.opensource.org/licenses/category ?
 2010-02-25	Licensing question
@@ -368,3 +368,4 @@
 2026-11-28	FL-Copyleft License v1.0 - lightweight copyleft proposal
 2026-12-02	Comments on Apertus LLM Acceptable Use Policy
 2026-12-06	License submission: AIDL-1.0 (AI-Assisted Development License), Version 1.0
+2026-12-15	Request for approval: PMP-SBsSL 1.1
