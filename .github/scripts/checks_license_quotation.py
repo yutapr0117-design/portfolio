@@ -423,13 +423,11 @@ _OUTWARD470B = ("ACD-1.0.submission*.md", "REVIEWERS*.md", "ACD-1.*-CLAUSE-REFER
                 "QUESTIONS-FOR-PRACTITIONERS.md", "ADOPTING.md",  # 議題 42 の 72 の条件の数えで出た外向きの 2 冊 (2026-11-30)
                 # 議題 43 の最初の段 (5/0/0・2026-11-30): 面に入れても 470b・470c・506 が 0 件の 6 冊。against・errata の家族と jurisdictions は
                 #   470b の 9 件の直しと errata の 470c の例外の後に入れる (残りの段)
-                "ACD-1.0.comparison.md", "ACD-OSI-BOTTLENECKS.md", "ACD-OSI-BOTTLENECKS-B3.md", "ACD-OSI-BOTTLENECKS-B8.md",
+                "ACD-1.0.comparison.md", "ACD-OSI-BOTTLENECKS*.md",  # register と分冊は glob (2026-12-16: 切り出すたびの足し忘れを無くす)
                 "EXAMPLES.md",  # 議題 61 (2026-12-03): 1.4 の本文を架空の事実に当てる例 42 本。審査者に条の番号で読ませる外向きの冊
-                "ACD-OSI-BOTTLENECKS-B10.md", "ACD-OSI-BOTTLENECKS-POSTING.md",
-                "ACD-OSI-BOTTLENECKS-B6.md",  # B6 を 2026-12-15 に切り出した (ドシエ・切り出し元と同じ面)
                 # 議題 43 の残りの段 (2026-11-30): errata・against の家族・jurisdictions・BOTTLENECKS-EXTERNAL。前提の直し (470b の 9 件・
                 #   against の 470c 5 件・errata:65 の案の語を backtick へ) と照合の側の 2 つの例外 (#4618) の後に入れた
-                "ACD-1.0.errata*.md", "ACD-1.0.against*.md", "ACD-1.0.jurisdictions.md", "ACD-1.0.jurisdictions-2.md", "ACD-OSI-BOTTLENECKS-EXTERNAL.md",
+                "ACD-1.0.errata*.md", "ACD-1.0.against*.md", "ACD-1.0.jurisdictions.md", "ACD-1.0.jurisdictions-2.md",
                 "QUESTIONS-FOR-COUNSEL*.md")  # 分冊 (法の側の段・72 の案・2026-11-30) も同じ面
 
 
