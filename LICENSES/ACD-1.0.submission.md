@@ -153,7 +153,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 
 ---
 
-### B.0 Facts for the owner's message (**2,117 words**, measured 2026-12-16 from the line after this heading to §B.1; **material, not a message to send**)
+### B.0 Facts for the owner's message (**2,127 words**, measured 2026-12-16 from the line after this heading to §B.1; **material, not a message to send**)
 
 > **This is not a message.** It is a list of facts and sources, drafted by an AI, for the owner to draw on when he writes his own message to `license-review` in his own words (B14, gate 0 of `REVISION-PROTOCOL.md`). It has no greeting, no first-person sentences and no signature, on purpose. Decision 3b of the five (2026-11-23, 5/0/0) replaced the letter that stood here; that letter, drafted for ACD-1.0, is kept as a record in the history of this file at commit `87c52107474d` and is not to be sent.
 
@@ -201,7 +201,7 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 - Of the 141 OSI-approved texts on SPDX List 3.29.0 (deprecated identifiers excluded), the three with no condition on the licensee — 0BSD, MIT-0, the Unlicense — never use the word *patent*, and all seven whose patent grant reaches beyond the work carry a condition (`ACD-1.0.gap-measurements.md` §1.97, §1.133).
 - §6, §7 and §9 state what a broad permission may already give (§6.5: §6 *"states expressly what Sections 3 to 5 and 8 would in any event permit"*, while it *"operates on its own footing"*); they are not grounds of uniqueness. None of the 141 names machine learning or text and data mining.
 - Nearest approach: CERN-OHL-P-2.0's patent licence (its §6.1) reaches Products, and its §1.4 defines a Product as what arises *"from the use, application or processing of Covered Source"*, which can be read to reach a model. It does not name models, and it has conditions (`ACD-OSI-BOTTLENECKS-B10.md`, `ACD-1.0.gap-measurements.md`).
-- Nearest approved licences: in effect, the Unlicense, MIT-0 and 0BSD (and CC0, which is not approved); in patent terms, UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent, each differing by one kind of condition.
+- Nearest approved licences: in effect, the Unlicense, MIT-0 and 0BSD (and CC0, which is not approved); in patent terms, UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent, each differing by one kind of condition; why each does not fit, CC0 included, is in `ACD-1.0.comparison.md`.
 
 **5. History on these lists**
 
