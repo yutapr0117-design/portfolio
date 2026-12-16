@@ -199,4 +199,4 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **この節が establish しないこと。** PMP-SBsSL の結論（12-15 の時点で審査は始まったばかり）。Chestek 氏の「事業体の名」の規則の出典。Piana 氏の人格権の読みがイタリア法の外でも同じか（本人は *"where they exist"* と限る）。ACD の同意の重ねが審査で足りると読まれること。
 
-**反映**: 入口・提出の材料（CC0 との比べを B.0 か REVIEWERS から指しているか —— ドシエへ）/ なし（人格権は 2.6・2.7 と開示の一覧の LH-6 が既に持つ・名は当たらない）/ 議題 116 の材料（Chestek 氏の specificity —— 本文と統合へ）。
+**反映**: 入口・提出の材料（CC0 との比べ —— REVIEWERS は既に `comparison.md` を指す。B.0 は CC0 の名だけで冊を指していなかったので、ドシエが PR 8984 で *Nearest approved licences* の行に冊を足した）/ なし（人格権は 2.6・2.7 と開示の一覧の LH-6 が既に持つ・名は当たらない）/ 議題 116 の材料（Chestek 氏の specificity —— 本文と統合へ）。
