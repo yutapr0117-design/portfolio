@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READY-TO-SUBMIT.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-discuss・license-review participants / 監査人
-last-updated: 2026-12-04
+last-updated: 2026-12-16
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.against.md (不利な事実) / LICENSES/ACD-1.0.errata.md (既知の欠陥)
 ---
@@ -98,7 +98,7 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.aga
 
 1. **法的レビューを受けていない。** 弁護士の確認を経ていない。とくに §12（人格権）は日本法の
    学説状況に依存する。提出パケットの「Honest disclosures」節でこれを**先に自分から述べて**いる。
-   法律家の分析は 2007-12 に提出手順の要件から外れた（`review-rules.md` §1.141）。代わりに、次の草案の法的な隙と矛盾を台帳 `ACD-1.6-LEGAL-HOLES.md`（本冊は開いている行を持ち、残る行は `ACD-1.6-LEGAL-HOLES-REMAINING.md`、閉じた行は `ACD-1.6-LEGAL-HOLES-CLOSED.md` と `ACD-1.6-LEGAL-HOLES-CLOSED-2.md` —— 2026-12-13 に 4 冊に分けた）に全数で置き、どの読みでも効果が 1 つに決まるか、一次の法源の写しで確かめた行だけを閉じる（2026-12-15 の台帳の数え〔Check 504〕: 133 行 —— 閉じた 89・残る 43・開いている 1）。開いている行の数は、まだ見つかっていない行について何も言わない。読みは 7 回目で止めた —— 議題 114（2026-12-13・オーナーの依頼）が、台帳の終わりの条件（同じ 5 席の読みで新しい HIGH・MEDIUM の行が 2 回続けて 0）を、草案の語数の上限と、確定する版の errata で開いている行を全部開示することに置き換えた。探しは収束していない（6 回目は 2 行・7 回目は 7 行・台帳の読みの回の表）。逆側: 決める側は今もレビューを勧め（Piana 氏 2026-11-30 *"Maybe some legal review from a FOSS licensing expert would be beneficial at some point, before submission."*）、本文が法的に健全に使えることを物差しにする（同じ通 *"We only accept licenses that are ready to be used in a legally sound way."*）—— 台帳は法律家の読みの代わりと主張しない。
+   法律家の分析は 2007-12 に提出手順の要件から外れた（`review-rules.md` §1.141）。代わりに、次の草案の法的な隙と矛盾を台帳 `ACD-1.6-LEGAL-HOLES.md`（本冊は開いている行を持ち、残る行は `ACD-1.6-LEGAL-HOLES-REMAINING.md`、閉じた行は `ACD-1.6-LEGAL-HOLES-CLOSED.md` と `ACD-1.6-LEGAL-HOLES-CLOSED-2.md` —— 2026-12-13 に 4 冊に分けた）に全数で置き、どの読みでも効果が 1 つに決まるか、一次の法源の写しで確かめた行だけを閉じる（2026-12-15 の台帳の数え〔Check 504〕: 133 行 —— 閉じた 89・残る 43・開いている 1）。残る行は、英語の一覧 `ACD-1.6.known-limits.md` に 1 行ずつ載せた（議題 115 の A・Check 510 が台帳と LH の番号で 1 対 1 に照らす）。英語の入口（`REVIEWERS.md`）と提出の材料（`ACD-1.0.submission.md` B.0 の 1）の両方から指す —— 台帳が日本語だけなら、審査者は残した隙を読めない。開いている行の数は、まだ見つかっていない行について何も言わない。読みは 7 回目で止めた —— 議題 114（2026-12-13・オーナーの依頼）が、台帳の終わりの条件（同じ 5 席の読みで新しい HIGH・MEDIUM の行が 2 回続けて 0）を、草案の語数の上限と、確定する版の errata で開いている行を全部開示することに置き換えた。探しは収束していない（6 回目は 2 行・7 回目は 7 行・台帳の読みの回の表）。逆側: 決める側は今もレビューを勧め（Piana 氏 2026-11-30 *"Maybe some legal review from a FOSS licensing expert would be beneficial at some point, before submission."*）、本文が法的に健全に使えることを物差しにする（同じ通 *"We only accept licenses that are ready to be used in a legally sound way."*）—— 台帳は法律家の読みの代わりと主張しない。
 2. **実使用が薄い。** 本リポジトリ 1 件のみ。SPDX は「相当程度の実使用」を求め、2026-10-27 に改めた収録指針は、起草者だけ・個人のプロジェクトだけの利用をそれに含めないと明記した（`rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt`・`against-2.md` #296）。
 3. **dedication 型への委員会の慎重論。** CC0 の経緯があるので、形式そのものが論点になりうる。
    §2.4（§3・§4・§5・§6 は互いに独立）/ §4.4 / §4.6 がこれへの直接の対処で、前文（informative・条文ではない）が §3・§4・§5 を同じ権利への 3 つの footing と述べる（2026-11-29 に本文に当てて直した）。
