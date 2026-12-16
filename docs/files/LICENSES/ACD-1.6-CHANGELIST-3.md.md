@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md / LICENSES/ACD-1.6-CHANGELIST-2.md
 
 ## What
 
-1.6 の CHANGELIST の 3 冊目。合議の記録の議題 104〜111 の行を、元の冊から 1 字も変えずに移した置き場。議題 68〜103 は 2 冊目、議題 112 から下は元の冊に在る。
+1.6 の CHANGELIST の 3 冊目。合議の記録の議題 104〜116 の行を、元の冊から 1 字も変えずに移した置き場。議題 68〜103 は 2 冊目、議題 117 から下は元の冊に在る。
 
 ## Why
 
