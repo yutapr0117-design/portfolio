@@ -43,7 +43,6 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (当てる本文) / LICENSES/ACD-1.6-C
 
 | LH | 型 | 条（1.6 草案） | 隙 | 発見元（型・読み） | 法域 | 一次の法源 | 案 | 状態 |
 |---|---|---|---|---|---|---|---|---|
-| LH-133 | L2 | 2.3 の末の文・1.11・10.2・10.4 | 議題 119 の T384 の引き金 *"Where the Work is a Contribution"* は 1.11 の身分（提出された素材）で決まり、誰が提出したかを限らない。A が通知で献呈した Work を B が別のプロジェクトへ提出すると、その Work は「寄与」になり、A の許諾の組み合わせの相手が提出先の素材だけに縮む読みが立つ —— 後から許諾が縮む（受け手に狭い）。直す語の主語を人にしないと、逆の向きの割れも立つ: B の適用は 10.4 だけでも、Work について全体で問えば A の通知があるので *only* が偽になり、B の特許が一般の肢で育ったプロジェクトまで届く（寄与者に重い） | 読みの回の外（Claude Hermes の PR 8954・5 冊目 §219・2026-12-15・本文が開くよう頼んだ）（MEDIUM） | 全般 | — | 本文へ（議題 121・issue 8958）: (i) *"Where this Dedication applies to the Work only as Section 10.4 states, …"*（+6）—— ドシエの反例: 主語が無く、誰の適用かが割れる。ドシエの案 *"Where the Dedicator applies this Dedication to the Work only as Section 10.4 states, …"*（+8）—— 1.3 の *applies* と 10.2 の *as Section 10.4 states* に当たる。Hermes の (a) *only as a Contribution* は 1.11 の身分に戻る。逆側: 献呈者自身が通知でも適用していれば *only* が偽で一般の肢が残る —— 自分の fork に通知を置いてから提出した寄与者は寄与の限りを失う（寄与者に重い） | 開いている |
 
 ## 当てた範囲と、まだ当てていないもの（2026-12-04）
 
