@@ -88,7 +88,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **次版の草案（作業場）** | [`ACD-1.6-DRAFT.txt`](ACD-1.6-DRAFT.txt) |
 | **次版に反映するものの集約点（1.6）** | [`ACD-1.6-CHANGELIST.md`](ACD-1.6-CHANGELIST.md) |
 | 合議の記録の前半（1.6・議題 68〜81） | [`ACD-1.6-CHANGELIST-2.md`](ACD-1.6-CHANGELIST-2.md) —— 1.6 の CHANGELIST が byte の advisory を越えたので、2026-12-04 の決定の行はこちら（議題 82 から下は元の冊） |
-| 合議の記録の中ほど（1.6・議題 104〜111） | [`ACD-1.6-CHANGELIST-3.md`](ACD-1.6-CHANGELIST-3.md) —— 1.6 の CHANGELIST が byte の上限に届いたので、2026-12-14 にこちらへ（それより後の行は元の冊） |
+| 合議の記録の中ほど（1.6・議題 104〜116） | [`ACD-1.6-CHANGELIST-3.md`](ACD-1.6-CHANGELIST-3.md) —— 1.6 の CHANGELIST が byte の上限に届いたので、2026-12-14 にこちらへ（それより後の行は元の冊） |
 | 1.6 草案と ACD-1.0（list に出した版）の効果の差（正味・1.0 に対する向き） | [`CHANGES-ACD-1.6-FROM-1.0.txt`](CHANGES-ACD-1.6-FROM-1.0.txt) —— 1.4 からの差は `CHANGES-ACD-1.6.txt`。比べる版ごとに一覧を分けた（議題 80） |
 | 1.6 草案の 1.5 からの変更の箇条（語数つき・2026-12-05 に CHANGES-ACD-1.6.txt から分けた・議題 93） | [`CHANGES-ACD-1.6-FROM-1.5.txt`](CHANGES-ACD-1.6-FROM-1.5.txt) |
 | 1.6 草案の 1.4 からの差のうち 1.5 で入った項（1.5-1〜1.5-36・2026-12-09 に CHANGES-ACD-1.6.txt から byte のまま分けた・議題 107） | [`CHANGES-ACD-1.6-ITEMS-1.5.txt`](CHANGES-ACD-1.6-ITEMS-1.5.txt) |
