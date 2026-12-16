@@ -314,3 +314,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 - §2.3（T385） | 別の読み: 通知で献呈された Work を他人が取り込むと寄与になり、許諾が後から縮む | 一意 | 根拠: *"Where the Dedicator applies this Dedication to the Work only as Section 10.4 states"*
 
+### 19.28 *the Contribution* の先行詞（議題 122・本文 28）
+
+- §2.3（T386） | 別の読み: 同じ献呈者の寄与が 2 つあると時点と提出先が割れる／他人の寄与まで含む | 一意 | 根拠: *"for each of the Dedicator's Contributions"*・*"when that Contribution was first included in it"*
+

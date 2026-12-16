@@ -857,6 +857,12 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        general words of Section 2.3(a), so that its licence does not narrow
        after it was given. Wider for recipients than item 1.6-92 alone.
 
+   1.6-94. Section 2.3 states the limit to the material a Contribution was
+       submitted for inclusion in for each of the Dedicator's Contributions, so
+       that where the Dedicator submits more than one, each is taken as it stood
+       when that Contribution was first included or submitted (item 1.6-92). The
+       same in effect as intended; the words name which Contribution is meant.
+
   Still open in this draft: E6, E10, E94, and E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
