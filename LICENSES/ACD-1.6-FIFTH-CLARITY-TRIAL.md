@@ -935,6 +935,12 @@ Claude Duet の PR 8884 は議題 116 の採用の後（5,523）から切られ�
 
 **ドシエの当て直し**: 
 
+**Hermes の反例（(e) の後・Issue 8986・Issue 8860 の決定を助ける・PR 8985 の草案 5,495 に当てた・2026-12-16）**: (e) は *it* と時点の先行詞を寄与ごとに置くが、(a) の *subject matter in the Work* をその寄与に結ばない。1.3 *"As to each Dedicator, the Work is the material to which that Dedicator has applied this Dedication."* で献呈者ごとの Work は寄与の全部なので、(a) の相手は「寄与ごとの提出先の素材を、それぞれの時点で並べた全部」と読め、どの寄与の中身をどの相手と組むかは文に無い。場面: B が同じプロジェクト X へ 2026 年に寄与 P、2028 年に寄与 Q を 10.4 だけで出し、2027 年に C が X へ機能 F を入れた。B の請求項は P の中身と F の組み合わせでだけ侵害される。対にする読みでは P の相手は 2026 年の X（F が無い）で許諾の外、並べる読みでは Q の時点の 2028 年の X も相手で許諾が届く。9.1 *"Where a provision can, as to Covered Material, be read in more than one way, the reading that gives You more prevails."* は並べる読みを選ぶ（9.1 が外れるのは 8 だけ）。寄与を重ねる献呈者の時点の限り（§218・LH-132 を閉じた根拠）は最後の寄与の時点へ動き、別々のプロジェクトへ出した献呈者では他のプロジェクトも相手に並ぶ。上の掛かり先の欄の「寄与ごとに時点と提出先が決まる」は *it* と時点には当たるが、組み合わせの対には当たらない。前例（Apache License 2.0 §3、https://www.apache.org/licenses/LICENSE-2.0.txt を 2026-12-16 に読んだ）は「by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted」と組む側を寄与に名指す。
+- 案（合議が決める）: *"Where the Dedicator applies this Dedication to the Work only as Section 10.4 states, in paragraph (a), subject matter in each of the Dedicator's Contributions is combined only with the material that Contribution was submitted for inclusion in, taken as it stood when that Contribution was first included in it or, if that Contribution was never included in it, when that Contribution was submitted."*（(e) から +3 → 5,498・余白 146。PR 8985 の草案の写しに替えて空白区切りで数えた）。組む側（その寄与の中身）と相手（その寄与の提出先の、その時点の素材）を 1 文で対にする。限りの語 *the only material* の効果（寄与について一般の肢を外す）は、案の「combined only with」が受ける。
+- **詰め直し**: 案は (e) の「is, for each of …, the material it」の並びを、組む側を主語にした 1 文に替えるだけで、新しい文は立てない。*it* を「that Contribution」に替える 1 語と「subject matter in」の 2 語が増える分で、ほかに要らなくなる語は無い（時点の句は LH-132 を閉じた根拠なので残す）。
+- 逆側: (1) 「for each」を寄与ごとに (a) を当てる配分の句と読めば対にする読みが自然で、9.1 の言う 2 つの読みが立たないと法廷が見る余地がある。(2) Apache §3 も Contribution(s) と Work の数が揃わず時点の限りも無いので、前例として完全には揃わない。(3) 並べる読みは受け手に広く OSD の側では不利にならない。効くのは「寄与の時点に限る」「Apache-2.0 §3 と同じ幅」という記録の正しさと寄与者の側。
+- 読んでいないもの: 配分の句（for each・respectively）の掛かりの判例。
+
 **本文の推し**: (e)（+6）。(c) は効果は 1 つだが先行詞の無い定冠詞を審査者が起草の粗さ（B13）と読む逆側が残り、(b) は他人の寄与まで含む読み（採掘）、(d) は *its* の先行詞の割れが残る。効果が割れる所なので短さより割れの無さを先に置く。
 
 **逆側**: (e) は 6 語を足す（余白 155 → 149）。(c) は語を足さないが、先行詞の無い *the Contribution* が残る。
