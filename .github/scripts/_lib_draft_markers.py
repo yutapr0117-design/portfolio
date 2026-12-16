@@ -47,7 +47,7 @@ EFFECT_MARKERS_468U = (
     # 1.4 §8.1 (T16〜T20)・§8.3・§8.5
     ("2.3", "otherwise practise or transfer Covered Material"),
     ("2.3", "caused by subject matter in the Work, alone or combined with material with which it is designed, documented, or reasonably expected to be used"),  # 議題 119 の T384 (2026-12-14・一般の肢・LH-44)
-    ("2.3", "Where the Dedicator applies this Dedication to the Work only as Section 10.4 states, the only material in paragraph (a) is, for each of the Dedicator's Contributions, the material it was submitted for inclusion in"),  # 議題 122 の T386 (2026-12-16・寄与ごとの時点・議題 121 の主語つきの引き金)
+    ("2.3", "Where the Dedicator applies this Dedication to the Work only as Section 10.4 states, the only material in paragraph (a) with which subject matter in each of the Dedicator's Contributions is combined is the material that Contribution was submitted for inclusion in"),  # 議題 124 (2026-12-16・外の素材だけを寄与ごとに対に・議題 121/122 の経路と時点)
     ("1.7", "if, and only if"),
     # 1.4 §8.2・§10.4: 特許訴訟でも終わらない
     ("4.1", "for any reason, including litigation by You against anyone"),
